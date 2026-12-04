@@ -1,90 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C71B606A33B
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 16:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9309606A333
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 16:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kt5cCaa2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YksHw/+9
 Received: by kanga.kvack.org (Postfix)
-	id D338F6B05B3; Fri,  4 Dec 2026 11:48:18 -0500 (EST)
+	id B379E6B05B5; Fri,  4 Dec 2026 11:48:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D0A746B05B4; Fri,  4 Dec 2026 11:48:18 -0500 (EST)
+	id AC1726B05B7; Fri,  4 Dec 2026 11:48:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C20FC6B05B5; Fri,  4 Dec 2026 11:48:18 -0500 (EST)
+	id 9B07F6B05BA; Fri,  4 Dec 2026 11:48:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 940E26B05B3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:48:18 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2CDE31C3C16
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:48:18 +0000 (UTC)
-X-FDA: 85506883476.24.005D839
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 6AF8880011
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:48:16 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kt5cCaa2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 2C9606B05B5
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:48:22 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B88CD804F3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:48:21 +0000 (UTC)
+X-FDA: 85506883602.07.D0EC984
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 1166C1C000B
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:48:19 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="YksHw/+9";
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796402896;
-	b=eR6OwBeyOJdBfq8O2CVkkQpAjaN76zWZ/BGkz6HAmaQBHG4j4v252lUSaTS+As380JyTo8
-	ZKAQm+AcHw0N0W+5Aus5SJMa8mHxdtNu9Ujgh1FhasF6oANfZKvsQ8nvzfVqcWE3gOiav5
-	Tb4EnDC9XBcSx8fFTHQDOrjWfMOt8Vo=
+	t=1796402900;
+	b=X0iAVzhRr4x9uzBENUPMVzqo/ZqtniwCxZ+sAImoK+KaQicBQ7D2UZCWbqvjzHSnLKAtqp
+	RcIBh637SgyD3H236NGPp7RqQt3nDxJJlO0fpyfpjqhVBEai2QvFZoQ2Ib4Dt84swA0ey3
+	tfuYenxQyo3YjK4ilQAB+bRfLV0Gqe8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796402896;
+	s=arc-20220608; t=1796402900;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IW6/DMi14WyMFtcwaEOqw/A7t2yjm4JJSww6ILCCxjM=;
-	b=waaOjGguPSVfzlwfg4m+VGPuCNiBLNEK5w+XM6659VC+GZrTQWoXEgIbxQWrdIYxr04LVS
-	QgIaVdtqlP3Ves1BQlP+XF4og0/Iih4qT2bI0nc4Wv9v1Igm5fP7Vr0tPH9C1srmLz0vBr
-	R08rEwbDCM7u4lNOcW/UOoz4toIzTec=
+	bh=+U/gPduvawK5jA84Cg/c0zxCJw6VH6p4v+y0XG4qNLg=;
+	b=dfaCh3OE2SlXUuKmMtS+W0X5eNmrjeD3cis04LCCwElOtdXpdrr1/jvtBRVktgzvpGYr54
+	5Tq3fm4tTSDKo98dOX2OVOxi4619YlizIRtAhk4aTduMsxOwAeDf4SlMpuvncTH1XRhadM
+	vav/OIbhwEkPX30rL2cEmiqdHkW7HOg=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kt5cCaa2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="YksHw/+9";
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AE01F4372F;
-	Fri,  4 Dec 2026 16:48:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B151C1F00931;
-	Fri,  4 Dec 2026 16:48:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EF938612A4;
+	Fri,  4 Dec 2026 16:48:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6ED41F0093A;
+	Fri,  4 Dec 2026 16:48:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402895;
-	bh=IW6/DMi14WyMFtcwaEOqw/A7t2yjm4JJSww6ILCCxjM=;
+	s=k20260515; t=1796402898;
+	bh=+U/gPduvawK5jA84Cg/c0zxCJw6VH6p4v+y0XG4qNLg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kt5cCaa2p7a1RGcF3P/TDeKnUjWEDMV5IKkTcwliCi+pYQ8oJN4kqXIBiqUiQYZjm
-	 7eIPmaXeu/gz/bAbvtVjQV1YAjJJ30NuDfOwLCIdN/9J5pnthSLlVi3UUjiS6rv+3T
-	 td1YnVtiFtOpduk6vY35Up/8lfkhjm5EULWN4UxkSs1reDyD7H0aRukmT6Ib5YHuIC
-	 +lrr6UuQtZmsY9D27M8+m19P9cWMVkhQwPchkzYLlhA/XAW+HdjAeuumNHqrj6iuC8
-	 1ky/Judd2nCogmYfDO/9cuO3TYlitN4Yb1KdBwK6Dcz/RmPdTJhmUsgmuUBrPMMGFy
-	 56ldP8DcsJn6Q==
-Message-ID: <sashiko-outbox-250220@kernel.org>
+	b=YksHw/+96WrStw/XJVea5Y95UUYLaXxpjHToA31cDv9ERw4hJF64WxST29fPJyXVZ
+	 WQ2nQkeXZnHmiyvTN1mgbFhuxANF/swJEZvtv68wC4zPufD2aS/wqGbEi70cLAkdTE
+	 S3EV0271Rb0d/b4GYQqSUnc1fNk6qjo5pswAzdfQ6wPntmuYy6v5pzuditgGN7ru9i
+	 /8ZG17KNSmgy+19ZB4OP5ANah0/NnJAEm+tGSVTBkoO6sL94oU8NctqF/3JT2Wlg+3
+	 QPRTxE+AAKDiRSp/GP8EfeMGAebqOZ4MH1Q195x3gxXuFnLZxWoha5FczzHjxz4FkJ
+	 RQZ2GL8qdYO9w==
+Message-ID: <sashiko-outbox-250222@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 02/14] mm: xswap support for zswap
+Subject: Re: [PATCH v8 04/14] mm, swap: use a VM_SPARSE cluster array for
+ xswap devices
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Baoquan He" <baoquan.he@linux.dev>, linux-mm@kvack.org
-Cc: akpm@linux-foundation.org, david@kernel.org, corbet@lwn.net, chrisl@kernel.org, kasong@tencent.com, urezki@gmail.com, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, baohua@kernel.org, youngjun.park@lge.com, kunwu.chan@gmail.com, klarasmodin@gmail.com, "Kunwu
- Chan" <chentao@kylinos.cn>, "Baoquan He" <hebaoquan@kylinos.cn>
-In-Reply-To: <20261203164336.864691-3-baoquan.he@linux.dev>
+Cc: akpm@linux-foundation.org, david@kernel.org, corbet@lwn.net, chrisl@kernel.org, kasong@tencent.com, urezki@gmail.com, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, baohua@kernel.org, youngjun.park@lge.com, kunwu.chan@gmail.com, klarasmodin@gmail.com, "Baoquan
+ He" <hebaoquan@kylinos.cn>
+In-Reply-To: <20261203164336.864691-5-baoquan.he@linux.dev>
 References: <20261203164336.864691-1-baoquan.he@linux.dev>
- <20261203164336.864691-3-baoquan.he@linux.dev>
+ <20261203164336.864691-5-baoquan.he@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:48:14 +0000
-X-Rspamd-Server: rspam02
+Date: Fri, 04 Dec 2026 16:48:17 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 1166C1C000B
 X-Rspam-User:
+X-Stat-Signature: q8zcymy1ijbpw4dqrqbmi69trsa3qy5m
 X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: u4ep8nqwbe1hand19pg9k5b4y9a8oqnn
-X-Rspamd-Queue-Id: 6AF8880011
-X-HE-Tag: 1796402896-694574
-X-HE-Meta: U2FsdGVkX188kmnZpcGM+IwO1NxUZmEMI6HlL5G/daBh575j4Rk+AJKOaPKF82DL3ZrgNnyYYiLaEaW/H5iNKWKR9c3vBqDo5JholJwEFJeqqVd+cX4XizHMKTwwX4L8JggES8z8zfM5bXv16ilJdNS3cU4bqBqpCM1I1/1cyZkar24soHZBZ3qwCmZwjKKGKgRcnKUyiUINY/ARK3wGaMyOoBoYAtzIyINDHOAeM34NZGhOFWp6rXxW2nS2KA7q5n9iEdWH5uoA3YUSPF/ffzrzOTz3s4YlNi4+50mN1oT8P+eri69zOFDoImNS81Z/Z8P2u17feMukmVhtBeX2cP3X2aFWtz1HXy+mJfmFqDwvGp7gGR5f/2t7NCk+NUvTQ+LuGUqxcPwZbE6BVEypc3l6IED0Aa87P+RsFpJsZV/Zpkvu56Fr3sgLAJTtUKnk0yY99aKQueZa4f5tQ+R+IlxrNFF9zGXqSX2xRB8xswcbd7W/xq29xqiDqToJ+L1IQR4ILkoYTXqTL0QE4Rl9te3SE98R/P9Jw4uVtwbueiYlXhtS2cupR2dC5vOQbbcxUEWxjW/ObVzhcP1Gh75h8FdmolfPXhW3G2f2HUh2XhSMA+qKUpMHmYwhDcrfYMiQ5EHSpj1sYG/bnNWGBHH1Otk9+iAJXFbgkfDJ3irvjnp7wiayAMeq92HsuU3xtwC/17P4lyczrSuuSXKmjUX0RN16gGs1XTK6+8VQqLc9QNtdIzYXh2u4NANTBbFjoUE4Pd/t9AHLChae+9MKly7Jpb/Bg6MCZD75ZfFduhtfwZDa0JVN/EnzP+KP7hBAHoHP7Ic7iEnDJZAXzE8CkRsPkHJ+nfse6IS5Se2lnLgaoz8PFopvy+pjs1u/utm3shbwGOL43XFHLmr9XyHKIQQ2bzdonliFRTPYi7o8qnFeXFflqH4fQtY7HT46eNibT+c7yUjxPet0iURF+k85aQF
- kGXAZ/TH
- WB76+gNgHcX9LIyITxebr2Axotmsgd3tLQSeo1Z9V34h+ISrjJkAmTcwpFWoC+U/dqR7gPr7oj5SnrczJ6GgQlDv/zxEECuVxgKEtvLIJ8E61gN7IpgiymrZrO3NQ0RjmS/g3uycOFs2hqi9qc8u/ip5VJSX/k6Tlm4rHMo/O4jd8fU7TqK2RmqNJdMXPaF54AwAshGA+Y23JADEK0sX48Jrwi/lHQLynCIt2TiuLUMAZVDgF4fsli7L0KM731x8UlCvvnq5SgkgkKWXMyLWsS8ZGmLG+muUXa5TVLJA+Ly11s0cWpsCAyncobLtAEVnuaQdEwhTqZP8F11KJRMiyHXsbLNakBMSf0X3pNyahjQ0gagAi8SnZKn8aDfgCZLYPy6/Jncx+eEOBwajkbvADnTD2PB7ttVNZTV5LqVTrgLKRsWANHSxPKhoiK0kfAxsHFRThqucxaxkIEmhtDscZnxH6AiTJ2+4Bhcy4HnE05cn57DfX8XHVGAh36LKsTB2NfQVl6S8EY1lEURUmJ/rYmzta5HVzoYlmScvAsC4/R2QEFsxSxbbN+Vb8/SvDvdOBSq0cXEo1B+PEJ3ZOO8V65cPbE3t/P9yFa6ES/3M1fsBX/i9qggVs6GSZs1OSA5gWpCuxS1FOdIDQecZddDGr2csLesrHhuSQHqOv91HOsxiGoTnq6RIu1Zf8S2P6ZxJZYzDzM5FkzS1dailW4uptkFGRY/adSfpN7p3KHlm/LnWo0aVuWrSB8WM50h2CX/qF1GoLWS29oV4nx8dNKVx0wbryILq5lVZnxK7Jk2Diu5HBwwVcGG+HynvvM/902G0CBaYL4MILGGndgy1haRHN+lb9Wi8ZorfjaD7zxuwr7OV9oe7Hf4S5uHw+Co4gAh7cpwwf7rbh/4weBJw=
+X-HE-Tag: 1796402899-9713
+X-HE-Meta: U2FsdGVkX19pWaO6eM8+gZqBx+hFupIsJEG5SqLqyUHjjjslotYJc1rszEg+G/hZE+dOJpqWrHbHA0ywiRw+B9nPh6/vqeVCuqXKyF+jzC/PdpP+F5BkxkYAeuvBvV0cErdKc6azc9HZRirmwVjs8cuGEvQt3Cz40sju2awMKQe75f+zw9P3oRa7mpET0L/PgzVY3aGLmkhOo+2fh/ofTig1s8ezLmxqi72iOZ9EzesFinTAdUadLmxT+UbDh+/ou32DMA3U4v12yvocQbD2jUCy1EVtrOJd2fo5UfQBMI9x2ZZ8a0eoYpiZg+6S+GbaOgc+L469zhp4PtdBvx2vjDOWnMDZXk5MOGhfvxcj3oyvHIo8S/bhC0aWoaHn6+WbV7igrh+cMEtol+prkmAugtcV3b+qkJM49ZFkrGQlXjb2LGoLEm644RLTUM2uLGVLJjtx57oQ9LU/9pOxgKwR1X79Ft+Pn3z1W9vfvfMHjJ8XvFx08VMhG8CZ1YGC0rmbQWiv+JmJ9wKLy11f5UydaL38QTaXVcyYEsFm72lEGpTiqMsad8LNwuPaU7o0APRSxlkWgcaCXP+SWIfPQDZQD2EwyfLK1BYwowDbYaWIF5eYsWS3FDDF6AoUpw2hTDbFr3xckyCeFdL5VWR2gNQNiLc+ZvR4gFg5DrntNDZd8YTjJNs8pClpeHdUFj/QwWvGCN6vyPkeBDFAhqbubGt5QdTLbn7em1i4/SSVqxbNCDbiR/m87cUVzQSkIak0hsxcYYQ7qnzSGH0fo4YLEkxvqWJBoZKrk0/Q9nY/oNYPYeu52raLNsznT72NZf+NTpKwNjcTTys/aLq4Rz+RtKYcvYAhzF2vWN7YzwWYxa4b592ip+OY6bpjdrQ8c+FTWslxtcbspD79whpMCMWKvpSgTykNiTYAnhi2akB2N2IL1+dvEDOoIlhb+ubSIeYJlTz4CwqVNuofFnzdjvolz8o
+ WVmCI+tL
+ PbUvQQw0UuiuSCWgyAiTJHAKs6CVt7e3sa/zNJhGsMlXgKMrYx8bhAp+k9UjLoThzYfJqq3b+XX1BNEtMnmo4iv69PdvimHXBqNs3l9aWTVgQizZ04nFPtt221b5JZsWeppE/ypWcymMBCPxpU8DRhnHFKJo4YBWQQPkOOv9ijLwwpyNAxCEBR4tMPoelprDeb/xNEcXnSG2t0ZI0CFXewblrZTMsoLmhSvjKdb4/4NLUISe9yF4tybMw9UbB/cHorhF7xxvnuPxAtxJ5nu7cq0JGgriF+S15CyF0ORwpC0fwdAgby+/dGJczIjZ28+Hec+4j6yKTfr2MqaCvOGeGkrbAmVLPXWcyYChSHqOmREmzbU2MAMONbyNmB1JhFz8w3uhrGiihBuheDh9IIBUAxRbGpn1cH6cBFlNS3/XA746wX6R5gGvUrs98+kctThke3YWwKKdtux8UbpaawirUM8kxvRDjqVmk/rW+iR40/1ARZnNc9WqL2n2kq9mamEAvKvfvUZTafsXM1xe7XrtlwbsfnwEIKBHSohsBcxpcdYVMNjQy+5+bPI6se40KBKwPLVDBG/5nzH2cTFC4B7T+5duAyHDWvnJ4uSdfZMWHW9pbdvynePDrIuj49u8I0v0E5ku66j59i9I/NfZJ1eOTvUK7nKCXUydPnwVmoRdJibVdOsKNSIrNp0fzj76WFRQuJjVLKxNkjxrIUiMV5fRnmgU7JlFtjuJhEJ9cr2KhEr/13+L0CqUECgDqwEz0CnwjgRP0Vhjab2SAD6jokxaGzuJIsfm35P8UWRYx3XAns3xyE4NywoQ03q+r1fYWu7DrjMrdb1W1u5TMp/nlx5nMEknaPiZG8L5RQEFtUxGUUgybs4mMu0ewgWFWLuGVxiXYXdAgojLEErMWgGCoIq9L81N9/rOljC1w2mZu
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,139 +95,187 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] mm/zswap: unnecessary zswap_lru_del() locking and LRU alloc
-  for xswap entries
-- [Medium] mm: zswap_store() queues shrink_worker() on empty LRU when
-  xswap fills pool
-- [Low] mm: unmentioned add_to_avail_list() bug fix and /proc/swaps
-  change
-- [Low] mm: zswap_store() calls shrink_memcg() without checking
-  nr_real_swapfiles
+- [Medium] mm: spurious SIGBUS in do_swap_page() for stale xswap entries
+- [Low] mm: duplicated xswap cluster setup and teardown in swapfile.c
+- [Low] mm: data race on area->pages in vm_area_grow_pages() vs
+  show_busy_info()
 --
 
-commit 9c57f7ef12d862357f940d3c5e67abd20d6102eb
-Author: Chris Li <chrisl@kernel.org>
+commit 870c51b1a2136c162ae15350e3332e819a3a39bd
+Author: Baoquan He <hebaoquan@kylinos.cn>
 
-mm: xswap support for zswap
+mm, swap: use a VM_SPARSE cluster array for xswap devices
 
-This commit adds core swap and zswap support for extendable swap devices
-(SWP_XSWAP) that have no backing storage, skipping writeback, readahead,
-and zswap LRU insertion for xswap entries while tracking active non-xswap
-devices via nr_real_swapfiles.
+This commit adds CONFIG_XSWAP and backs an xswap device's cluster_info
+array with a VM_SPARSE | VM_ALLOC vmalloc area mapped lazily in chunks.
+It also updates get_swap_device(), find_next_to_unuse(),
+wait_for_allocation(), and free_swap_cluster_info() to bound accesses by
+nr_clusters_mapped.
 
 > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index d59fa82208620..558c4b75bf928 100644
+> index 35a079f2bb767..de2feaa2a6287 100644
 > --- a/mm/swapfile.c
 > +++ b/mm/swapfile.c
 
 [ ... ]
 
-> @@ -1323,10 +1331,11 @@ static void add_to_avail_list(struct swap_info_st=
-ruct *si, bool swapon)
->  	/*
->  	 * When device is full and device is on the plist, only one updater will
->  	 * see (inuse_pages =3D=3D si->pages) and will call del_from_avail_list=
-. If
-> -	 * that updater happen to be here, just skip adding.
-> +	 * that updater happen to be here, just skip adding.  @val still has
-> +	 * the off-list bit, so compare its counter part.
->  	 */
->  	pages =3D si->pages;
-> -	if (val =3D=3D pages) {
-> +	if ((val & SWAP_USAGE_COUNTER_MASK) =3D=3D pages) {
->  		/* Just like the cmpxchg in del_from_avail_list */
->  		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
->  					    pages | SWAP_USAGE_OFFLIST_BIT))
-
-[Severity: Low]
-Should this fix in add_to_avail_list() be split into its own commit?
-
-Because atomic_long_fetch_and_relaxed() returns the value before clearing
-SWAP_USAGE_OFFLIST_BIT, the old (val =3D=3D pages) check was always false a=
-nd
-let a full swap device be added back to swap_avail_head.  Splitting it out
-lets it carry Fixes: b228386cf237 ("mm, swap: clean up plist removal and
-adding") for stable backports.  Also, the new "xswap" Type column value
-added to /proc/swaps by swap_type_str() is not mentioned in the commit
-message.
-
-[ ... ]
-
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index 6a66b898ab470..52f350b2c452f 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-
-[ ... ]
-
-> @@ -1598,7 +1617,8 @@ static bool zswap_store_page(struct folio *folio, l=
-ong index,
->  	entry->objcg =3D objcg;
->  	entry->referenced =3D true;
->  	INIT_LIST_HEAD(&entry->lru);
-> -	zswap_lru_add(entry);
-> +	if (can_writeback)
-> +		zswap_lru_add(entry);
+> @@ -1983,6 +1992,20 @@ struct swap_info_struct *get_swap_device(swp_entry=
+_t entry)
+>  	offset =3D swp_offset(entry);
+>  	if (offset >=3D si->max)
+>  		goto put_out;
+> +#ifdef CONFIG_XSWAP
+> +	if (si->flags & SWP_XSWAP) {
+> +		/* Pairs with the release store in xswap_map_clusters(). */
+> +		unsigned long mapped =3D smp_load_acquire(&si->nr_clusters_mapped);
+> +
+> +		/*
+> +		 * xswap maps cluster_info lazily.  A stale entry can point
+> +		 * past nr_clusters_mapped; reject it before anything
+> +		 * dereferences cluster_info.
+> +		 */
+> +		if (offset / SWAPFILE_CLUSTER >=3D mapped)
+> +			goto put_out;
+> +	}
+> +#endif
 > =20
->  	return true;
+>  	return si;
 
 [Severity: Medium]
-Can zswap_entry_free() skip zswap_lru_del() for xswap entries?
+Can jumping to put_out here cause a spurious SIGBUS in do_swap_page()?
 
-zswap_store_page() never adds SWP_XSWAP entries to zswap_list_lru, but
-zswap_entry_free() still calls zswap_lru_del() unconditionally on every
-xswap swap-in and slot invalidation.  list_lru_del() then does the memcg
-XArray lookup and takes the shared per-(memcg, node) l->lock spinlock
-only to see list_empty(&entry->lru) is true; during slot freeing via
-swap_range_free(), that lock is acquired per page while holding ci->lock.
+CPU0                              CPU1
+do_swap_page()
+  pte_unmap_same(vmf)
+                                  swapoff()
+                                    unuse_mm() /* mmap_read_lock */
+                                    /* replaces swap PTE */
+                                  swapon() /* xswap, reuses slot */
+                                    xswap_map_clusters()
+  get_swap_device(entry)
+    goto put_out  <-- returns ERR_PTR(-EIO)
+  ret =3D VM_FAULT_SIGBUS
 
-Similarly, zswap_store() unconditionally calls memcg_list_lru_alloc() for
-xswap folios that will never be placed on zswap_list_lru.  Gating both on
-!(__swap_entry_to_info(...)->flags & SWP_XSWAP) avoids the lock contention
-and unused per-memcg list_lru allocations.
+do_swap_page() drops the page table lock in pte_unmap_same() before
+calling get_swap_device(entry) under mmap_read_lock or the per-VMA read
+lock.  Because unuse_mm() only takes mmap_read_lock, a concurrent
+swapoff() followed by swapon() of an xswap device can reuse the same
+swap_info[] slot with nr_clusters_mapped initialized to
+XSWAP_GROW_CLUSTERS.
+
+When do_swap_page() then passes the stale entry, put_out logs a
+"Bad swap offset entry" error and returns ERR_PTR(-EIO), which
+do_swap_page() turns directly into VM_FAULT_SIGBUS without re-locking
+the page table lock to check whether the PTE changed.
 
 [ ... ]
 
-> @@ -1667,7 +1687,7 @@ bool zswap_store(struct folio *folio)
->  	zswap_pool_put(pool);
->  put_objcg:
->  	obj_cgroup_put(objcg);
-> -	if (!ret && zswap_pool_reached_full)
-> +	if (!ret && zswap_pool_reached_full && atomic_read(&nr_real_swapfiles))
->  		queue_work(shrink_wq, &zswap_shrink_work);
->  check_old:
->  	/*
-
-[Severity: Medium]
-Does gating zswap_shrink_work on nr_real_swapfiles cause shrink_worker() to
-spin when xswap fills the zswap pool?
-
-When both xswap and a real swap device are active, xswap entries can fill
-the zswap pool to zswap_max_pages() without putting any entries on
-zswap_list_lru.  Every subsequent rejected zswap_store() sees
-zswap_pool_reached_full and nr_real_swapfiles > 0 and re-queues
-zswap_shrink_work back-to-back while reclaim keeps retrying xswap folios.
-
-On each wakeup, shrink_worker() runs MAX_RECLAIM_RETRIES full passes over
-every online memcg and NUMA node, taking and dropping l->lock on every
-allocated empty list_lru_one (or 16 empty root LRU walks when memcg is
-disabled).  Gating the wakeup on whether zswap_list_lru actually has
-entries would avoid this background spin.
+> @@ -3724,6 +3846,69 @@ static int setup_swap_clusters_info(struct swap_in=
+fo_struct *si,
+>  	int err =3D -ENOMEM;
+>  	unsigned long i;
+> =20
+> +#ifdef CONFIG_XSWAP
+> +	if (si->flags & SWP_XSWAP) {
+> +		unsigned long size =3D PAGE_ALIGN(nr_clusters * sizeof(*cluster_info));
+> +		struct vm_struct *vm;
+> +
+> +		vm =3D get_vm_area(size, VM_SPARSE | VM_ALLOC);
+> +		if (!vm)
+> +			goto err;
+> +
+> +		cluster_info =3D vm->addr;
+> +		si->cluster_vm =3D vm;
+> +		si->nr_clusters_max =3D nr_clusters;
+> +		si->cluster_info =3D cluster_info;
+> +
+> +		/* Must be initialized before xswap_map_clusters() locks it. */
+> +		mutex_init(&si->xswap_lock);
+> +
+> +		err =3D xswap_map_clusters(si, 0, min_t(unsigned long,
+> +					XSWAP_GROW_CLUSTERS, nr_clusters));
+> +		if (err)
+> +			goto err_free_vm;
 
 [Severity: Low]
-Should the synchronous shrink_memcg() call in zswap_store() also check
-nr_real_swapfiles?
+Is there a data race on area->pages between the initial
+xswap_map_clusters() call and /proc/vmallocinfo?
 
-When no real swap device is active (nr_real_swapfiles =3D=3D 0) and a cgroup
-hits memory.zswap.max, dirty xswap folios already in swapcache still reach
-zswap_store() and call shrink_memcg() synchronously.  Because zswap_store()
-allocated list_lru_one entries for the cgroup, shrink_memcg() starts a
-block plug and takes l->lock on every NUMA node even though zswap_list_lru
-is empty and no writeback target exists.
+get_vm_area() inserts the vm_struct onto vn->busy.head without
+VM_UNINITIALIZED, making it immediately visible to show_busy_info().
+On the first grow, vm_area_grow_pages() assigns area->pages without
+vn->busy.lock:
+
+mm/vmalloc.c:vm_area_grow_pages() {
+    ...
+		if (!old) {
+			area->pages =3D pages;
+		} else {
+			memcpy(pages, old, area->nr_pages * sizeof(*pages));
+			spin_lock(&vn->busy.lock);
+			area->pages =3D pages;
+			spin_unlock(&vn->busy.lock);
+    ...
+}
+
+Concurrently, show_busy_info() reads v->pages under vn->busy.lock in
+is_vmalloc_addr(v->pages), which can trigger a KCSAN report or an
+inconsistent vpages tag.  Taking vn->busy.lock around area->pages =3D pages
+in the !old branch too would close the race.
+
+[ ... ]
+
+> +		INIT_LIST_HEAD(&si->free_clusters);
+> +		INIT_LIST_HEAD(&si->full_clusters);
+> +		INIT_LIST_HEAD(&si->discard_clusters);
+> +		for (i =3D 0; i < SWAP_NR_ORDERS; i++) {
+> +			INIT_LIST_HEAD(&si->nonfull_clusters[i]);
+> +			INIT_LIST_HEAD(&si->frag_clusters[i]);
+> +		}
+> +
+> +		/*
+> +		 * Cluster 0 holds the header slot, which is marked bad, so it
+> +		 * is not entirely free.  si->max is cluster aligned, so no
+> +		 * cluster holds a slot past the end of the device.
+> +		 */
+> +		for (i =3D 0; i < si->nr_clusters_mapped; i++) {
+> +			struct swap_cluster_info *ci =3D &cluster_info[i];
+> +
+> +			if (ci->count) {
+> +				ci->flags =3D CLUSTER_FLAG_NONFULL;
+> +				list_add_tail(&ci->list, &si->nonfull_clusters[0]);
+> +			} else {
+> +				ci->flags =3D CLUSTER_FLAG_FREE;
+> +				list_add_tail(&ci->list, &si->free_clusters);
+> +			}
+> +		}
+> +
+> +		return 0;
+> +
+> +err_free_vm:
+> +		vfree(si->cluster_info);
+> +		si->cluster_vm =3D NULL;
+> +		si->cluster_info =3D NULL;
+> +		si->nr_clusters_mapped =3D 0;
+> +		return err;
+> +	}
+> +#endif /* CONFIG_XSWAP */
+
+[Severity: Low]
+Can the xswap path share the cluster list initialization, insertion loop,
+and error cleanup with the non-xswap path below?
+
+The list setup and cluster insertion loop here duplicate the ones at the
+end of setup_swap_clusters_info(), and err_free_vm duplicates the xswap
+teardown in free_swap_cluster_info() while omitting per-cluster table
+cleanup, so jumping to the existing err label would also clean up
+cluster 0's table on error.  The same per-cluster table freeing loop is
+also duplicated between the xswap and non-xswap branches in
+free_swap_cluster_info().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203164336.8646=
-91-1-baoquan.he@linux.dev?part=3D2
+91-1-baoquan.he@linux.dev?part=3D4
 
