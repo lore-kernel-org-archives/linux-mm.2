@@ -1,99 +1,145 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08539606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 17:17:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54FC5606A32F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 17:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUPfaHGB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhmyuoQX
 Received: by kanga.kvack.org (Postfix)
-	id DE8A16B05B9; Fri,  4 Dec 2026 12:17:29 -0500 (EST)
+	id 5944C6B05B2; Fri,  4 Dec 2026 12:23:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D99DE6B05BA; Fri,  4 Dec 2026 12:17:29 -0500 (EST)
+	id 544816B05B4; Fri,  4 Dec 2026 12:23:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CAF996B05BB; Fri,  4 Dec 2026 12:17:29 -0500 (EST)
+	id 432E56B05B8; Fri,  4 Dec 2026 12:23:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 99BAC6B05B9
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:17:29 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3830D1A0475
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:17:28 +0000 (UTC)
-X-FDA: 85506956976.10.C350469
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 838BD160010
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:17:26 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aUPfaHGB;
-	spf=pass (imf08.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 17E356B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:23:58 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9D1A31404DF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:23:57 +0000 (UTC)
+X-FDA: 85506973314.30.9C9BB50
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id CB8DB1C000C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:23:55 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZhmyuoQX;
+	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796404646;
-	b=zZlGtZt1NC5llhGAgvyXDaHXBl1NcOa70/o2wLvWdyW2MlWJWA8G9hsqDOglVGYa6L0iJc
-	KW4trsv1+xNkM+pU9qDj+8YDnlHhBKSLQQIVGZHHrtVQ+IVdNa2PTnvyMMAsZSdaW9YluR
-	b9vQYjuK1vCSYIOd4ZQbADO46ARkYdo=
+	t=1796405035;
+	b=UtC1ipjWRJtOTfP8+bgPkpSnUQ9PuhmiLo9Ax9c7Pf7eJYc/EsRSqZt4B+bpU+Odxwch8+
+	jP/zYwcq2cmbIRScCqaZgSA2rMe2mdTl/YFEKjQfRVmJxQHayX7EkTrLFQL91fsVyzR69p
+	YCis6EBwcf7P0btpG9CxX7zypFW1QII=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796404646;
+	s=arc-20220608; t=1796405035;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=t39x0PhPigcfjQFHPYhjl85pot9XgmrTTsmbxc872P4=;
-	b=XU2n0wgOi4jNmHHNltA/MiaV++qtzX0kKrP8LzcXeyd/6+Am4EBA+nyG0I6qzs8R5I5uYs
-	GvEUPP2TUkpspV8S10nqvjasAqzpeH2n/2QRa9xRWeA+j7llH3l7jseHEVdhivLffFLCCD
-	VJGOZ/Ff5/5vLls9hGQ840UVT1TkC+E=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=AcZeisMWzugpc/YBft+nrKY7Ay5aer6oJilxnUWDoNw=;
+	b=UNcCs+lqv9CpKd45s37J54pCsf2cFgpWQmxfE2oYli+WDgPhfrq942YBZ4kUandYuAaTTb
+	0NkKwxgqnB5XJ0PcG1IqGnD9SpwglkAuPAK3KDMSqmmJtYZxqS94xhhbTk9X8TtRa4zBQN
+	wSX7WJ8RORZW71zgGtWQsW0KvHsASyY=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aUPfaHGB;
-	spf=pass (imf08.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZhmyuoQX;
+	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B2AF44081F;
-	Fri,  4 Dec 2026 17:17:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE9711F0093B;
-	Fri,  4 Dec 2026 17:17:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CA3DA61F38;
+	Fri,  4 Dec 2026 17:23:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032121F0093B;
+	Fri,  4 Dec 2026 17:23:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404645;
-	bh=t39x0PhPigcfjQFHPYhjl85pot9XgmrTTsmbxc872P4=;
-	h=From:Date:Subject:To:Cc;
-	b=aUPfaHGBiyFKEIjCI5M4lhQxrUpJfCw/4olBzYMioscXi6yrncm0zjIFNcwLQlpFM
-	 WLvjOd8L+hUXdHlRb/mfpdkbaUmxD4djKkRbf0TSmzttQ6/WOYapAYoKZGqeZn0J77
-	 /xFGf9V4a2/RYt1anTHPVOjhuzH+gCxgK3O9nUyKzOxOO7CR/fnwOnamm+BHLqfujf
-	 SjjFYNwzaM3HUZyj/37cfP+0b4ztJGfxSA1ztTDXNsZuqIAA0zP0uR2+f/wWgiaEAX
-	 xvZymD+lHjUPxVGIBkY4qee6UruYFe1pNT8+QxGhIMwLQjQ8Vc6Gr7cGb2qrMNMmm6
-	 955pnm4lrZSOA==
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Fri, 04 Dec 2026 18:17:19 +0100
-Subject: [PATCH] mm, slab: guarantee kmalloc alignment for
- kmem_buckets_alloc()
+	s=k20260515; t=1796405034;
+	bh=AcZeisMWzugpc/YBft+nrKY7Ay5aer6oJilxnUWDoNw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZhmyuoQX/XnQe3web/yRNayisM1fEQ9Tu5YQ5TiH1M+rZ59ONf/5uAwqsV4Dz9/Dp
+	 jSvQtyS2ZMCBLUP/Vu2ZR/vGnO5iYBuk+7IEFgNTt0x1pViuqnLV2//0+5PWIJsQlO
+	 LeeMjxs3f8Fcvljrg+wscH7KC7P2TnICd9eWGa29Jzpionyx0y60v7T4txcFafwvHf
+	 Hsc8FFwbS/zHgU6vR8rHvSxF0VziyLmjo+vcACmSBBroj9dpeYGbsa0QKjSLZtc221
+	 Ig7Ge4eKCid78aU6MhaUjebQ1+O1Qr11VZ//KrrmqYNfxXmEgOTXMt1QWTr4tO4n7f
+	 euFKKunYYol2A==
+Message-ID: <c83e5dbd-9649-4133-8d7d-0092928d0572@kernel.org>
+Date: Fri, 4 Dec 2026 18:23:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/shmem: bypass swap readahead for zswap
+To: Yosry Ahmed <yosry@kernel.org>, Usama Arif <usama.arif@linux.dev>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, hughd@google.com,
+ baolin.wang@linux.alibaba.com, hannes@cmpxchg.org, nphamcs@gmail.com,
+ chengming.zhou@linux.dev, chrisl@kernel.org, kasong@tencent.com,
+ baohua@kernel.org, shikemeng@huaweicloud.com, baoquan.he@linux.dev,
+ youngjun.park@lge.com, alex@ghiti.fr, linux-mm@kvack.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, rkeilty@meta.com,
+ atish.patra@linux.dev, dgreid@meta.com
+References: <axLYJ4jGuzVBHqZK@gremlin>
+ <20261204153215.3310837-1-usama.arif@linux.dev>
+ <CAO9r8zMNJ8kr1a2H+yF_Wa7GHoZ6vdSCVnc1RPjdD8y2TYgL8A@mail.gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <CAO9r8zMNJ8kr1a2H+yF_Wa7GHoZ6vdSCVnc1RPjdD8y2TYgL8A@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-buckets-align-fix-v1-1-1526f39fde03@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAJ71EmsC/yXMQQqDMBCF4avIrDsQo8nCq0gXOh11VKJktBQkd
- 29sl9+D91+gHIUVmuKCyG9R2UJG+SiApi6MjPLKBmusL62psT9p4UOxW2UMOMgHmdzgK0eVsQ7
- yb4+c51+zff6tZz8zHXcIUvoC0sBoh3UAAAA=
-X-Change-ID: 20261204-buckets-align-fix-ec5f635c3025
-To: Harry Yoo <harry@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Kees Cook <kees@kernel.org>, 
- Catalin Marinas <catalin.marinas@arm.com>, 
- Chris Down <chris@chrisdown.name>, Koichiro Den <koichiro.den@gmail.com>, 
- Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, sashiko-bot@kernel.org, 
- stable@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-X-Mailer: b4 0.16.0
-X-Stat-Signature: 47coj4ccaitxoxbfdsogzctnwmdadjsq
 X-Rspam-User:
-X-Rspamd-Queue-Id: 838BD160010
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: CB8DB1C000C
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 91tnmnezhocf53kogxzzfoc4wgysgn3p
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796404646-625362
-X-HE-Meta: U2FsdGVkX1972TDrVrshWA1W53nWYCG6oqv9dJxmjQOSgNNHb/mLcV8rA+k/d7KgFxGoY2GIS2hFOozH6nvMbXiLvi6+bn6jBdZbm91m6p4FvWDfUzaq9cDw295alWvWwQQy0lwMmsWzA0y1szg4BGJhJYLBjqYMBaiTAy1R/j9D4BNH2yOBmhAojhnT7l3Z5n/WeTJDol/zib3ucdaX553ylEFGU8uNgYW2fduA6Li1JpnlWcEn43xkgvYoFetoKMoGqP5KN0ISJlOxaznYOmOOfMqe0bYZmzEGvP+pMFRDIz8nwwpUATtxx41j/O9jvbxrpCelRfG505EaYTLYNPT9NMLxFlu/9FkW/HntoJogmlJcuDYPQ+4iRip7sCmRCeJPlW6GkrW11c/boRH+vN0ZmjKfNajC6PnOdI/wmQBRXLFhfZo680O+CjmtOISgiQAKhOHGA6Ouo94pY3dnqr6cZyHltgW6Vg1YNzgAZabz5Hwvq1lsetdB9XV4JJvI92OC6DmO+jvS2EUZts8RI/3vKycECAGmBkIf0f2m15J/zBLqP4NL59JLKuBSU4h7xPR66BAdIyz24yW27xK/0bkGJ1+B8XgVb/5/XDQ6O8R4r4i2gpQq/1OIJDtIXS3nTcmclAjd3jgNZzH0w10IAC4aoYNCjNOfVrtqGHbj+QY20uKjWD8FHSv8v+ZCbp+UZD2Uzt4NUxpEAh6HuIAcpSd7BYM3Ac6KSpOI1cJ7vDOQBuEbEq6sjou5HhHXLcWXj8IRg5lMCxxeMNKwvDrhKjEJbGaZhkAuyWViTrZWdaFcr9fP5ot00q8aZ0sk0BEXjq5rLsvaE+FrSHioq2Ks3Mevu+Ls8C7ERfYkgka4hhoepOQeJF85GkXATPIA9gB77BS8LmH468YcOisMTtOCZL0Bz7TXHBLzT0VFpoAoDJkY9Vb95p1s7shy9xY1HKVky8dloSJtN85Sw4rEbJO
- FRwSZX1H
- W378XKj7e4hz2OJHOfgkbGkKYiJTwDXJfU8Cc18beeN+yCksHNlFSXxjVlj2aRAqkqk6j6mItHm4sVh2ogg6Mu+Jjy55tSX4HDuEf5nsh2nRzZE7WGVfB2xq574un41SjQRG7lbmek8OVmYExrKOV+i2n60a89iEr/p3YiUetRzp2B9AP7Ynt1n9bognh0VcsCN2EUmW70sb8DXgUf9VIOpQVjOHDT3YF6ixyHH+sCtj0IpaEYHQwkxKgN/y2m3nFYpcqcmanBQiRYCPPuepWcTT9uJkJvPShKeNrWhOny8xPUit3IeZlY1eDJmx4jpauOS1VGVqlx8OyMzy3gwCHCO8sFYzzauPowbHwmiCitJS36b/+UV679Z1CS/epcVsEaQa5wrDzswyq9IhefkYJghA2pjAYvtyUtaLlLhLcDfdzydurvs6SJgLQr1jBANIyu7RNEB1tOyo/nY8zYNYecXQap92mjF5fk1SYNcb/aT0kFfi+ziXjwm8pjR4K5wZK2oSG41kTLG0kt39ZtMipoSlRbhSOOkw0yA98pFMOPSTDhrwfbqup3W/Ylfop4VpDgmPfM0vnuwr9+P4o7ZGDR8mOaw==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796405035-798250
+X-HE-Meta: U2FsdGVkX19FsfDIGCLdFcVm23D+r/InHT7++wCbRSATrQj7VE4ogSIWs6q6IwS4iE9CdYaaIZ/roSCwsr3VoByTzFJYPdX0gsXVoDnN9I6Iq0uUxScv8IL4LdJ8smmA5rGovWZ7BP2psBlMbTonliaizbSHuWaY2UYxx9Fl8iPFNAuARCv8ctVtXD+jKVZS2ASUsPVCqsUO9oxuKOqdsQrPIcbMbwABzBbhy7ThJl0Wf6+FOL2ZhW8L4vKZ8D6Xgt/8r7gZalItwEBGWzzGUn31Tk7Az38Qh1h+7brlJzMFvKVJF2PD7xLr30LbmK8hiHBFwb8Do5SkUGv5eEoZMZo5xAC7RpkgXNDdKhMb1vmEWm2lsYFWWJ8NbjRzKish3TZHiSPJ8l1uE9UttTHY0Xe3CRkM0zXRtcvJ/Vm2OTBfWW5xtso9/hDm5CKwm1J9Fimpq7JAp8YgxnYWI++bHCKNFT6S2wCIIvkdWx8WCb/HVllJM/2IMQrg3u7XngI9k1CImZKD3w2QMo36S/qaoRe8oQ4nktVPYUlCW9VZJXRknjMsP97TBQSWT6ciSiuSaFm9YmUcdwVcc/U15cRk/6308OnfNNFb0YI7t4ZrE5FRY96B2qHs3B87LAR0D6lmiIHw/La1dLenZcZybddadg5pxyzBuDjm/PdqoxL2uVSX99atT3U3gM6HQNNLF0Ram4igZNqe/U5YLs97MECHR1UYjzg2IlO/oTYOp1RlyihfelPyTpHVvmozUJFiH4y2sr40HqW+5KLe4UMLdSwl47e6lzX7eFm35WKwKhhig7BwE8gUaS16+JlwGJoK5saiNShh2za9flb0ZZBb/8NnGCd4koZmJZDP722n8RgM79x8yBoDC6aP+WOyiwcwRe6Z9iyf2hRSIWYOhVqQ8O5pOKHheFV0DTRiyW3uU5oA0EIBn6ZNjhJ9uMzT9m2kfpmiCzo+CozRGRZ6DP5S/MX
+ pub9I+5l
+ 63XxdZEifFIkEVraTUhuSc622xfU6A2wIYJdw3aQUuQWOfGr8kyAjn+Xw5zGHmDfzupCL6LSVhE7XfeGPuy3CgavzJAEwP6VT+95Yn5gYsKBuxG+KOmO2jGyX663nthRzNv8asPhFFktGxzXqK/N5wQxqucLjOrci3zOiJMasNk+2qVWu+A7jFUwOYRwwM8loOHDFVFnYSvyI8fBMFuAqZCeshcCQyUQ/h3tQqQIk9givmtRG4Bvt0eJ+/24LQEIDbUySRN8ValLFqNrad3qSff/BdXT/y5ywXammC3WWPn5kq58RhufXOQ/s4wqK7amkS8L41ZtZPrdg4jN0iuFgLP6Wxj34vrGnRT7NpPpcM28zy3gqmheTH1Pp6UjZjzyFcP+qaIqgdMcec1+cQptbjKN+d4/SLI13uBcnmh1Ho4ylO9aU8FtNX9B4yfx+jcCwYA2BWSZaXMEPjBQvvBp7BxLluLYvpoarnPKUQ901mmbZBcc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,125 +148,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sashiko report for my patch suggested that it broke
-__assume_kmalloc_alignment for kmem_buckets_alloc_node_track_caller().
-However it seems to me that's already the case for kmem_buckets_alloc()
-which does have this annotation but indeed the buckets are created with
-no special alignment.
+On 12/4/26 17:03, Yosry Ahmed wrote:
+>> Yes the patch depends on [1] that introduced swap_entry_synchronous().
+>>
+>> David and Andrew, could the patch go on whichever branch [1] went into?
+>>
+>> Also this is a slightly broader topic. I always used to send non fixes
+>> on top of mm-new. Should I still do this?
+>>
+>> I see mm-new, but then I also see feature branches in [2] (or is that
+>> just sub system fixes?). [2] also doesnt have a zswap tree.
+> 
+> Yeah I also wanted to ask at some point which tree/branch will be used
+> to route zswap (and zsmalloc) changes.
 
-Since kmem_buckets work like a private kmalloc() array of caches, it
-makes sense that they provide the same alignment guarantees, which
-actually goes beyond ARCH_KMALLOC_MINALIGN guaranteed by
-__assume_kmalloc_alignment.
+Yeah, I'm dropping it again, I didn't realize the dependency.
 
-Thus ensure same guarantees are provided by extracting the code from
-create_boot_cache() to kmalloc_cache_align() and have
-kmem_buckets_create() use it, with bit of a cleanup and comment
-clarifying that __kmalloc_minalign() is observed too (I initially
-thought it wasn't either).
+I only compiled the integration branch that goes into -next, not core/for-next.
 
-As a side-effect, the non-kmalloc boot caches (kmem_cache and
-kmem_cache_node) will now be aligned only to arch_slab_minalign()
-instead of ARCH_KMALLOC_MINALIGN, but that's sufficient for those.
+So Andrew should just take it.
 
-Reported-by: sashiko-bot@kernel.org
-Closes: https://lore.kernel.org/all/sashiko-outbox-247997@kernel.org/
-Fixes: b32801d1255b ("mm/slab: Introduce kmem_buckets_create() and family")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
----
-Based on/intended for slab/for-7.5/misc. Not urgent for rc hotfix.
----
- mm/slab_common.c | 39 ++++++++++++++++++++++++++++-----------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+-- 
+Cheers,
 
-diff --git a/mm/slab_common.c b/mm/slab_common.c
-index 71ac646349e3..41d0edd0285c 100644
---- a/mm/slab_common.c
-+++ b/mm/slab_common.c
-@@ -149,6 +149,17 @@ static unsigned int calculate_alignment(slab_flags_t flags,
- 	return ALIGN(align, sizeof(void *));
- }
- 
-+/*
-+ * kmalloc caches guarantee alignment of at least the largest power-of-two
-+ * divisor of the size. For power-of-two sizes, it is the size itself.
-+ */
-+static inline unsigned int kmalloc_cache_align(unsigned int size)
-+{
-+	unsigned int align = ARCH_KMALLOC_MINALIGN;
-+
-+	return max(align, 1U << (ffs(size) - 1));
-+}
-+
- /*
-  * Find a mergeable slab cache
-  */
-@@ -461,15 +472,19 @@ kmem_buckets *kmem_buckets_create(const char *name, slab_flags_t flags,
- 		char *short_size, *cache_name;
- 		unsigned int cache_useroffset, cache_usersize;
- 		unsigned int size, aligned_idx;
-+		struct kmem_cache *ref_kmalloc_cache;
- 
--		if (!kmalloc_caches[KMALLOC_NORMAL][idx])
-+		ref_kmalloc_cache = kmalloc_caches[KMALLOC_NORMAL][idx];
-+
-+		if (!ref_kmalloc_cache)
- 			continue;
- 
--		size = kmalloc_caches[KMALLOC_NORMAL][idx]->object_size;
-+		/* Includes possible size adjustment due to __kmalloc_minalign() */
-+		size = ref_kmalloc_cache->object_size;
- 		if (!size)
- 			continue;
- 
--		short_size = strchr(kmalloc_caches[KMALLOC_NORMAL][idx]->name, '-');
-+		short_size = strchr(ref_kmalloc_cache->name, '-');
- 		if (WARN_ON(!short_size))
- 			goto fail;
- 
-@@ -483,11 +498,18 @@ kmem_buckets *kmem_buckets_create(const char *name, slab_flags_t flags,
- 
- 		aligned_idx = __kmalloc_index(size, false);
- 		if (!(*b)[aligned_idx]) {
-+			/*
-+			 * buckets should provide the same alignment guarantees
-+			 * as kmalloc to prevent surprises when converting
-+			 * kmalloc users to it
-+			 */
-+			unsigned int align = kmalloc_cache_align(size);
-+
- 			cache_name = kasprintf(GFP_KERNEL, "%s-%s", name, short_size + 1);
- 			if (WARN_ON(!cache_name))
- 				goto fail;
- 			(*b)[aligned_idx] = kmem_cache_create_usercopy(cache_name, size,
--					0, flags, cache_useroffset,
-+					align, flags, cache_useroffset,
- 					cache_usersize, ctor);
- 			kfree(cache_name);
- 			if (WARN_ON(!(*b)[aligned_idx]))
-@@ -713,16 +735,11 @@ void __init create_boot_cache(struct kmem_cache *s, const char *name,
- 		unsigned int useroffset, unsigned int usersize)
- {
- 	int err;
--	unsigned int align = ARCH_KMALLOC_MINALIGN;
-+	unsigned int align = 0;
- 	struct kmem_cache_args kmem_args = {};
- 
--	/*
--	 * kmalloc caches guarantee alignment of at least the largest
--	 * power-of-two divisor of the size. For power-of-two sizes,
--	 * it is the size itself.
--	 */
- 	if (flags & SLAB_KMALLOC)
--		align = max(align, 1U << (ffs(size) - 1));
-+		align = kmalloc_cache_align(size);
- 	kmem_args.align = calculate_alignment(flags, align, size);
- 
- #ifdef CONFIG_HARDENED_USERCOPY
-
----
-base-commit: 152bb61a6134d1d2b736cead67f653ce57ba559b
-change-id: 20261204-buckets-align-fix-ec5f635c3025
-
+David
 
