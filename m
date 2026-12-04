@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5972A606A335
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBD0F606A683
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t/HCF6qJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AoA0OJfS
 Received: by kanga.kvack.org (Postfix)
-	id 4FF876B05B5; Fri,  4 Dec 2026 02:18:36 -0500 (EST)
+	id 0450F6B05B6; Fri,  4 Dec 2026 02:18:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4D7E46B05B6; Fri,  4 Dec 2026 02:18:36 -0500 (EST)
+	id F37376B05B7; Fri,  4 Dec 2026 02:18:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 415646B05B7; Fri,  4 Dec 2026 02:18:36 -0500 (EST)
+	id DFF4A6B05B8; Fri,  4 Dec 2026 02:18:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 214DB6B05B5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:18:36 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id A5F67160233
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:18:35 +0000 (UTC)
-X-FDA: 85505447790.10.FA584FF
-Received: from mta1.migadu.com (out-47.mta1.migadu.com [95.215.58.47])
-	by imf19.hostedemail.com (Postfix) with ESMTP id BA1E71A0009
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:18:32 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="t/HCF6qJ";
-	spf=pass (imf19.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.47 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C36876B05B6
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:18:38 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4F8C3802AB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:18:38 +0000 (UTC)
+X-FDA: 85505447916.25.C556469
+Received: from mta0.migadu.com (out-119.mta0.migadu.com [91.218.175.119])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 3B7131C0009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:18:36 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AoA0OJfS;
+	spf=pass (imf18.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.119 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796368714;
-	b=xI6LGSr2qwUuQ/VFAgs1c5Dzs7j8x44vOtBSJA0oQjBMdCFB3TPTk8GRT/K4/ZV4LqkyF1
-	iCrXbhmNIAQS6yJaI1OOVBpYQvCMdGfGhubglSTRNfQlncixoU/lLJ/Aj6euhxBZkKwqxS
-	B+BmG3NToWOZabq5F/5J7eGzTRZsH4Q=
+	t=1796368716;
+	b=yZ6sU19+ExNMAUOiN6uf8pu78c8JTUkABrbiXnh2gQw+9oRRYYEJ3HlK2Ve4j2z57jHZk1
+	CGArgmm3xVFDIIB5qa5cpfmCT2kD72KdRk/G/sfZmxMw4rxkxQHJ3Ic4/8BHIZZKxbmDXo
+	RBDOieta/dE83Eqra9KkdShjigbGfWo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796368714;
+	s=arc-20220608; t=1796368716;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=NG/lCyPS2SdyPa7jUI15lXmRSNg2iYggRdG6fliqSHI=;
-	b=sKtQijBZNpAtTPYqwB2iv/8c2wYR34hXX60t66tqAzOl/CkeksyVAzFEnUqp2+WzSehN/j
-	Bbisp5we+E46IviIrMrmiVsMdGLLVRMFz+c5fXugucRU+pZW7WPVAV25s8RQxwQdSasEji
-	VMyqJ5SyxlgxymclWw2pmGGjt3UOZR0=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=dqbJ0CR1vs11rb9GYYLr0AryAalAflrmNVEOlL+CAqA=;
+	b=VC2zSFhCT+gv4Hm4vs7dOW5nscp3hGmrqQ8Vm61JbUdGeDQ93CzGJNIgslqJ3sjO5A4Iac
+	jb34s+EtzB0YmBDIEJ42/3hTjZLjsRX93rJpyWVppdbmxOKZdniBXL3Yc4l18DHDdK5+fV
+	17Mb/uYTLVA4MDIYVZxMyIvb5El0Vro=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="t/HCF6qJ";
-	spf=pass (imf19.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.47 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
+	imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AoA0OJfS;
+	spf=pass (imf18.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.119 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=ULPS2nREZt+obO051zjaGVuMaYjI0qBUFnEcFenBQdY=;
+DKIM-Signature: a=rsa-sha256; bh=mzdhJ9qum5/bwSN/dmDvc16AmyMWBohL93qA28+pXuE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796368711; v=1; x=1796973511;
- b=t/HCF6qJ7Q2kJ9we2x9ubKWXtx8s4LzpPbsWNuQ5fVfCXDYfu7WnTE+k4Yo0ioNYdEyi9J/9
- qN7wlI3BdhJvTh/24y0pEwCByPk4CXJnatZoyqZ2nLVMDbakErYcMJQ6TRQY238laoK+ekpY1Z7
- jsA1fFqqNF7Hp9eBCB1n/J5s=
+ t=1796368714; v=1; x=1796973514;
+ b=AoA0OJfSelqUgfWYAOFDNgDXcDB7f1R75gp390NfdgOruYRwgz112pZi/h8XqvwNdKsC2Fb5
+ R/7Q/4fuYPUFmfOjLoTScsbP1TWzluwI8OlW/G19eU+X/veDfliiZ/E5jWpPcD6g5mp6Y89SwzF
+ 8TcEl3RxHOWdfC3Gj3hPRanM=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 4ef55a4993031340;
-	Fri, 04 Dec 2026 07:18:31 +0000
-X-Mizu-Trace-ID: 4ef55a4993031340
+Received: by smtp.migadu.com with ESMTPS id cdb65f14498677c1;
+	Fri, 04 Dec 2026 07:18:34 +0000
+X-Mizu-Trace-ID: cdb65f14498677c1
 X-Migadu-Flow: FLOW_OUT
 From: "Hui Zhu" <hui.zhu@linux.dev>
 To: Johannes Weiner <hannes@cmpxchg.org>,
@@ -71,26 +71,29 @@ To: Johannes Weiner <hannes@cmpxchg.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>
-Subject: [PATCH v2 0/2] mm: memcg: fix memory.high allocator throttling
-Date: Fri,  4 Dec 2026 15:18:18 +0800
-Message-ID: <cover.1796367145.git.zhuhui@kylinos.cn>
+Cc: Hui Zhu <zhuhui@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] mm: memcg: fix zero throttle delay on 32-bit kernels
+Date: Fri,  4 Dec 2026 15:18:19 +0800
+Message-ID: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796367145.git.zhuhui@kylinos.cn>
+References: <cover.1796367145.git.zhuhui@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: i8ocqdxugjzcw96xuq4o6xrienyrssqj
+X-Stat-Signature: h7rrrt7simshh3q8krip3sywq3g3h6p7
 X-Rspam-User:
-X-Rspamd-Queue-Id: BA1E71A0009
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796368712-347754
-X-HE-Meta: U2FsdGVkX1+rTPD0zVNIdCZJ68aHolmoKasn3elYecnPqtOLwN7Zl3kLiNeuTntB7an7PhHe/oBQOSGGCNgRaR4WrWb+G9hQIi8nk5zPFZxYwE5BicmnuN2IFDrAOrzH8yDPNVkuPi1aZuVbLx28W2VjUji7IyKN6VpOA2RZXN1b3Sj4tzMaj/U8SzaxC3sAXo0zKqdvJCgAhH8uKKq4qUxR7sMq/cW+Mcs9tUw9g2niF4fBTRI6riwfwQ8HGvD4VZFulJMPBmQ8PUCDOz7qMExxAC3B3/4hiwh10Rp41seaBgqjUxNSthTp7e30XPhc0UlV7Ga2cJBYoBTSKfvfpyUVwIZvyXrEzG5gA1Ymf3cVV+xYkHjDjjeBbu6DC3s8IdkEkAxfZ+ztkgD2pBo//9TNC+siKXdzrJpZsNSr6wEKEnXfKmHzOIuNPIx5rUr8niyEx/BMC3fjpxqkfQWKqf1NQ+BUx7Z2NScxgERenc+aWeAVynehA1DcYthQKMgPSvD9SvRKd7Qs5DfjLn6L3jKdeO3yWm7hCx+1S5OiDJZpdX60ESfLHfOaFJ8MRHVRN92f+3TWYZ7KvmP6iWPmJin8KacUAKGdQoHsOAVRrxFnQQtdA7tf9BNXQwQ7fyuGrFQr+g5wvLtjS3OmuO/kYTydKtnpN2lsIAnsAHUaq2x40cCzIj/0Ui732AGrnJtuSjkFbZHnS0jS+VJQkTXAODO8mKoirgdgYLljN8D5dXRpvfYGMmz9SsvBWyCZFtOT/DaOAvUUepbRDcR4uM2hOJCHZ++E3Bv15ISusZi5nh3zYkig/4HygTbO2wQni6z9NOUgMWEDmgf1eGECIogOjeX4wtexrmYOjF8YQNrXs8rYc0fcfdVR2rWzlRWgq6y0OrDvKtOhcDHBoPt7WNvJZJbIW8sNZed32igE6bbYnX4nVAn0RKPKbbNskg05sFZdM5yYUM69jA9aGd74Iwj
- C7SVhpQz
- NMEcSxU03r9lSeYV1RkkCOPhMqpSTNDmDfjK8A+Fn9LupuHaUKvk4wtWzZMAkHzXoeSV+k5M1XDEoTXTA+lVILjD8SDLa/bzHin5lpmWQvRMObKt7l3p3fg/aiGwfvV6qcDqufDHsDWOdMFKWATQZA+5J7wcEgkcqvQ9dGFtDaaZDQRuv2Ityx/sia4zGVgJfhdRNKGz7IH+X0gAfPZ8/mz8Y2etLZPaAx1U8y3fmBIyt0rdEdHKP4Iv1qIva7dvgzJkx5qfWZjbx57W+bpLPiBVMs/eQwrfQesfNbyi5rc7DDgyUkDW/i4R1ssGDR61MwkTx6LMR7Z8/1VgGKhqVN41ftJxnanibYp4k7EFWyCllnLxSWlPAHuZlFPtnkLcuGs3rE4gYL6F6R7uBd0oMUc1yCA==
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 3B7131C0009
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796368716-647674
+X-HE-Meta: U2FsdGVkX1+nB1edkqbS2/58b4iHDlj6HRdgU5w6p0iEkhd9tnMeG3gkaR11wlg6LTBPX5/VrZ1hFNjlqk9p8FE6mqYWjhNwT+UoZK+SbS3fTezUQGzAqvhx7mhD879l40fLhQO1QcLuwgM1UeMGyoCHdH8df3kOhEUmLUjNQan+qUE5e76uIqbKCqw5IQHPrmyA1PEo1ZF6SwwYvx5D1DkOkrnTUXprP4lMssMuNktmzS5GumQJKKzkpcmyWiF7m2RiHpQaijqyC5YyL9VSNMY15EfMKgat4IH+Gn34RtUiHEdBPSrNbHNPAv8AC/NKGkzRR46fa+pTr/tjOimVIWlZ0mEj9h2K4lnzSOyP25twbN2vvE3ERp1+cunh7cnzrk9qR3uIsD9KkvjGxt9kyq4iW76XEdCFWE8lMFDC44xBwopo+a9AGKXvzU7mcAjn/D92Qnmxzpbdwe1oLi85yLW5rQhzd1Bh2Okk6DT7k27z62OeqljgYj5YlBNIQ42W7flqtOaszHUhP0C+8tu5ss3exKsOS59B3TSdYkAT/BLMa3uNqFwvptVvrfG7eZs2ZrU2o+SIn+SWJx/LoHu8m9gsUpDs6xWOVX7qI0FTvnxFBhnPmi8dBS4VJo1CZ9oy8F7DsQ3sGMqRkyx7NMd5M92czp+cqEF5DdGLVz+1bBkCSglO+DljzlAe0QpD3Q08fG9U0LP81UPZIrSNvpBkjNSErxv6owxhkLkDRkD4JAOcg1L8v7hO1fKg+U1jCyqT84Hv75rZS+CAkOMd/ZPzSnmOGXwMscvYg6T+c+NLgEy63sNEptfgNUL84RqKG0v/VwRxWgBsnx+RTlA3kWYTEDYpO5yjG+HumTGtH0SX/tEkxrcCwveqipMiNyrE5Gs8JXgzAUNjRhTUH2EHqMwITwMynwoglOaZOY+FITYsP/cJZxMLzQpamNawmmKx1HrKeKBS3gBr8/oRejC81S2
+ FEZUEyBx
+ A8z4JeQxkT3VuxqdB2jIBP3e8HpmumaCG+deYiOeMlikyaiQzkhnVnqb8DBehYsJx/RYPCSzRIl6VCzULXhN1oYyUF03+LmZXQih+aNocUvqud27lXiowtlYKT90Y5gplSv67KXqfFCne7JqOxEi6oZWBwKB/X7GmXfkTNpNigJEq3yh3yThUwj8vga54jv7XFjaa98KmrCFTKikM7jb2hZOXCV9EflA8hgVrgsrmiAVkrslvx/83p+dF98TzBlXoDrsWx9BzuJjV4vkUL2A/iHsSE9YYGreEYvGTi0ZZQB9rtFNOjZcnDpYLOCAsqo48qzmrM8F//A3gpPGeICLkz22G6SEam5s4TxMBJgJp7BEx+9PaBI1uBg1PppmDU+4nofOyYff6Pi8FODBi7cW3cOKUx7yB3iNn+r7wJejIwA3ZN6A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,55 +104,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Hui Zhu <zhuhui@kylinos.cn>
 
-calculate_high_delay() turns how far a cgroup is over memory.high or
-memory.swap.high into a sleep penalty. Two independent defects corrupt
-that penalty, and since the caller treats "penalty_jiffies <= HZ / 100"
-as "nothing to do", a small result silently skips both the throttle and
-the MAX_RECLAIM_RETRIES reclaim loop.
+calculate_high_delay() stores max_overage * max_overage * HZ, computed as
+u64, into an unsigned long before shifting it right by 34 bits in total.
+On 32-bit kernels the store truncates the value to its low 32 bits, so the
+shift always yields zero: memory.high and memory.swap.high throttling is
+completely inert there. And since the caller reads "penalty_jiffies <=
+HZ / 100" as "nothing to do", the MAX_RECLAIM_RETRIES reclaim loop is
+skipped as well.
 
-1/2: the u64 product is stored into an unsigned long before being shifted
-right 34 bits, so on 32-bit kernels it truncates to zero and throttling is
-completely inert there. Broken since v5.6.
+Keep the intermediate in u64 so the shifts see the full width. Also make
+the function return u64, and the caller's penalty_jiffies u64, so the
+value is narrowed only after the caller has clamped it to
+MEMCG_MAX_HIGH_DELAY_JIFFIES. Nothing changes on 64-bit kernels, where
+unsigned long is already 64 bits wide.
 
-2/2: the u64 product itself wraps once a cgroup is about 130x over its
-limit (at HZ=1000), leaving an arbitrary result that can be exactly zero.
-memory.high has no lower bound, so a one-page limit with a few MB of usage
-gets there. Affects 64-bit kernels too. Broken since v5.4.
+Fixes: e26733e0d0ec ("mm, memcg: throttle allocators based on ancestral memory.high")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+---
+ mm/memcontrol.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-v2 reworks both per Johannes Weiner's review [3] of Zhang Jiao's earlier
-patch [1]: the v1 overage cap is replaced by check_mul_overflow(), and
-calculate_high_delay() and the caller's penalty_jiffies are now u64, so
-the value is narrowed only after the caller's clamp. That also drops v1's
-in-function min(), which was undoing commit ff144e69f733 ("mm/memcg: move
-penalty delay clamping out of calculate_high_delay()"). The series is now
-9 insertions and 5 deletions instead of 19 and 2.
-
-The two problems stay separate patches: different regressions with
-different Fixes tags and stable lifetimes (e26733e0d0ec, v5.6, for the
-32-bit truncation; 0e4b01df8659, v5.4, for the overflow). Both are Cc'd to
-stable.
-
-This series consolidates the earlier duplicate work: Song Hu reported the
-overflow, proposed check_mul_overflow() [2] and co-developed the fix, and
-Zhang Jiao posted the first fix [1]. I offered Zhang Jiao a combined series
-with the overflow fix under his name and followed up a week later, but had
-no reply, so I am carrying it forward under my own name with credit to
-both.
-
-Verified: built for arm64 and for arm (multi_v7_defconfig plus MEMCG) with
-W=1, no warnings; checkpatch --strict is clean. The arithmetic matches
-exact 128-bit results across the whole tuning table and a 28M-case sweep:
-the reworked version is correct on every case, while the current code is
-wrong on 1439 of them at 64-bit and on all of them at 32-bit. Neither
-patch was run on real 32-bit hardware.
-
-Hui Zhu (2):
-  mm: memcg: fix zero throttle delay on 32-bit kernels
-  mm: memcg: fix memory.high throttle lost to u64 overflow
-
- mm/memcontrol.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 84f4a8fd4d16..2625107a1096 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2573,10 +2573,10 @@ static u64 swap_find_max_overage(struct mem_cgroup *memcg)
+  * Get the number of jiffies that we should penalise a mischievous cgroup which
+  * is exceeding its memory.high by checking both it and its ancestors.
+  */
+-static unsigned long calculate_high_delay(unsigned int nr_pages,
+-					  u64 max_overage)
++static u64 calculate_high_delay(unsigned int nr_pages,
++				u64 max_overage)
+ {
+-	unsigned long penalty_jiffies;
++	u64 penalty_jiffies;
+ 
+ 	if (!max_overage)
+ 		return 0;
+@@ -2611,7 +2611,7 @@ static unsigned long calculate_high_delay(unsigned int nr_pages,
+  */
+ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+ {
+-	unsigned long penalty_jiffies;
++	u64 penalty_jiffies;
+ 	unsigned long pflags;
+ 	unsigned long nr_reclaimed;
+ 	unsigned int nr_pages = current->memcg_nr_pages_over_high;
 -- 
 2.53.0
 
