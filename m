@@ -1,162 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E044C606A33C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5ED3C606A682
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lPhftO6U
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=CR7Kllfl;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+jXWcera
 Received: by kanga.kvack.org (Postfix)
-	id 15D126B05B3; Fri,  4 Dec 2026 06:41:13 -0500 (EST)
+	id 380C36B05B4; Fri,  4 Dec 2026 06:41:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 134E16B05B4; Fri,  4 Dec 2026 06:41:13 -0500 (EST)
+	id 331346B05B7; Fri,  4 Dec 2026 06:41:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 022F36B05B7; Fri,  4 Dec 2026 06:41:12 -0500 (EST)
+	id 26E0F6B05B8; Fri,  4 Dec 2026 06:41:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BF4ED6B05B3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:41:12 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 084996B05B4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:41:59 -0500 (EST)
 Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4DEC44038C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:41:12 +0000 (UTC)
-X-FDA: 85506109584.07.1FDB084
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 65462100008
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:41:10 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=lPhftO6U;
-	spf=pass (imf05.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8F98440387
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:41:58 +0000 (UTC)
+X-FDA: 85506111516.07.BD96D39
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 686F3140007
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:41:56 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=konsulko.se header.s=rsa2 header.b=CR7Kllfl;
+	dkim=pass header.d=konsulko.se header.s=ed2 header.b=+jXWcera;
+	spf=none (imf23.hostedemail.com: domain of vitaly.wool@konsulko.se has no SPF policy when checking 46.30.211.244) smtp.mailfrom=vitaly.wool@konsulko.se;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796384470;
-	b=BKRs/QvNvrlVSU/o3cnNmnIvM9W8x2dWLo8cWhF7O7jOw7nZ2aKjyWtiV2QMuFTGeW6VqY
-	Ah2Tgl9KevVw/jqLRaHBEZjpN7Arh9L5fPy+x3YlI3lIxowoo9cOlBAMn7my1CkDz4NLSU
-	06eeyJcdcM3HMLaylPl52m9+/eWrgfI=
+	t=1796384517;
+	b=3dYysXozgAZzFXAnM0EdFxlGEa9NHLiuSfCL8rd4AoVXNROPn1U5QAaqxRAtWdvBoizmVX
+	NCRTO0TNWEHq1JJPFfAvYEh4U/Uh2dkKm6h4wfjK0CXUQfoWW8Zu/1Wmi8Kx9z5f4+narM
+	Ao1lKOGlUOYkIUHIwqDBOxeIBcWvMq8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796384470;
+	s=arc-20220608; t=1796384517;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hNLBJhp8o/m3dUKts4p9OvFI19NmtVc78TKZK0mEorA=;
-	b=Y34AU3HI0CMs3rAs0ea+WZajKmswbedul80Cr4ZYC6puHyUv9VjQxmuYN1zhad4TJbJIBt
-	wbfOuzjmZYIBMTXjLdzzrG8SvKMO0tKwfjWtssqZNS9lAL0q+Xk7l2LxpgaNbZjADbcU6E
-	ryn7jOW9qbnnEDB5fmK2so1aHt3joVA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=4KL74VQZIxdN0Cb5H8PBY20zyUb9SYC0i3PPEg0WSZM=;
+	b=Xz/6okqO/Ay9LuhsCpNcJBB5y34pKtEMcXaoO83suX4PZtViaFeHKX7YTp52iWvWQTtSsY
+	NBi0R6iVYd6JpMUd6U/NJp3/xXORsJt0nUrEVdoeoOstUDmVbKDMyVRDy/nHMIVqp205j0
+	BC1GQLWC6d/Puhz52JMQ5YMjZTnq6Kk=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=lPhftO6U;
-	spf=pass (imf05.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4b467581b98so6333245e9.0
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 03:41:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796384469; x=1796989269; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hNLBJhp8o/m3dUKts4p9OvFI19NmtVc78TKZK0mEorA=;
-        b=lPhftO6UCqD5Py2Y/gIctN3c2B5BLSnSuogcoejKlwdyslLmhUCzz7ta3a2e/jQb8l
-         bUSBSfTOAkZZLgo8hj12QaonFPH8yXZFKLdzCV9Z6Zol7WtaKMjWLefUiFdN7DxSRVBI
-         pOHyjxG0sUN6D7pDx5zJa7HOPqLfoOn7XIcxLiPep+LqRBeQUCTe2ouW5j1QN0ii9wD1
-         iA81ZMloZu9dSIvNT+F6FdamoCEv9ipyvAP6tE5XZPIxJx1sQbFwb3XboJRRQiD39QKS
-         GfnY7PfSpxxKU+580R0NEwLWDGCF9bECcaWEaz9mKzIPcW9MBOpPMxnxu2VY4Gc3KKaI
-         JBVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796384469; x=1796989269;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hNLBJhp8o/m3dUKts4p9OvFI19NmtVc78TKZK0mEorA=;
-        b=saSiWKXGYtz6tSHJobJslRl8Fl0a0OyFqPLsyNmxnUA28H5lfafHXlkv/wCEUbMBfo
-         auz6KXy6ZI+rQStp8BS9Rk3Kk3g/RwcQld8maPxKWcf00/Lj31cqnLFCSLw/KjyTxmlK
-         H+C4K8Hchm4MA6tK4qT2Oz/0k5RQF/1qdIOfNb+dnBfcxG1+1Xq8ijihstHm4wwuMwGb
-         TxoWfUhY4N+48cOoG5VHs6vNdq2/k0F1Lo/qtGJRWGGmB8w4+e5MeKpACBJtVL1r41Ou
-         3v4l0hIk4boUkoVdKeg3+D0wDU3BRYer2vt+9qKnkiZ1BIp+gsLvklGxASCTmQ2fTW00
-         OyiQ==
-X-Gm-Message-State: APuU4Z9xzvY3WCRQFe//qov9SBXTunyr+K6svOX56J9e1Wm/ChFKfaTp
-	NbKRzJHAbIQjbrf0oh4SX9KQUNRxaPaStgf1Hl7OCmF4pfAnGug7c1QC
-X-Gm-Gg: AZFdTZdvpBmc3zZt0laPQIbPlPKW6j4QNqhi34/2Elu7zzZ9tQd+JU4RVhfEvaIL9YK
-	1wEWe5a+UpiExXh17Z9DBpj08olbFdmKx45DUDxO+X29Ld6ppHBQ+S7oP8gy75OM8tSI/IwR7tb
-	aawqqyMvsSUz1/xASN8uQ5n3L0GJFFrPq7Kvzj4uX6m0lwWlC/p4X4JE4FfJl3jZii876fGtLTd
-	noHvQ4VCbQSxTMHPPCvU7D4IAC2HLWgI+hn+1o8P2YMd5mMciIP2hPu6syyeKMt22AGQjE6D1jJ
-	l3Owkwjsk/RqRQRqDg6NbHjRKF7K9vfQCmbgfcOcxRPHr//KecqCKMS0pv/mplgGWujoULWMm2e
-	ddSu0w05wv6K1YjDD1PnDMNGZSiJs45aDhjnwRpUjlpEJSypwMxSlCDjxCFtrbnOrRJ3P+VKJjY
-	YTp3wYEaUbZqzP7jC2Ev2lyCN+XN5dlsBKz4xzmAwX3Xh/liVGbv2fcLey348vNyeorbuG3VX9v
-	AB6/OkZLNax7029kbKs0wz21ucIRD2ACFFbsbpSNWrbHClzLdcJZEBkX5VE+XsNmFCHTqBP9fDr
-	daB7TX0F7YMfy3RkYRAXKiC0OFl9Jx05u9vsIQUGUfmJQFd+7XKqVZNmTGeJF9f9K+uneQyj44Z
-	l
-X-Received: by 2002:a05:600d:82e4:b0:4a7:76fa:87e9 with SMTP id 5b1f17b1804b1-4bbeb8eb938mr32488795e9.21.1796384468867;
-        Fri, 04 Dec 2026 03:41:08 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2acc6esm52439305e9.14.2026.12.04.03.41.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:41:08 -0800 (PST)
-Message-ID: <7fee97df-8ea7-4044-a3b8-bda2a59a3b52@gmail.com>
-Date: Fri, 4 Dec 2026 12:41:05 +0100
+	imf23.hostedemail.com;
+	dkim=pass header.d=konsulko.se header.s=rsa2 header.b=CR7Kllfl;
+	dkim=pass header.d=konsulko.se header.s=ed2 header.b=+jXWcera;
+	spf=none (imf23.hostedemail.com: domain of vitaly.wool@konsulko.se has no SPF policy when checking 46.30.211.244) smtp.mailfrom=vitaly.wool@konsulko.se;
+	dmarc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796384513; x=1796989313;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=4KL74VQZIxdN0Cb5H8PBY20zyUb9SYC0i3PPEg0WSZM=;
+	b=CR7KllflhqvX/+qYVGtrol/cx6Ka2xUlXeMH2O8/QB2ZfPnbbhQB+5lyvh7aOixPC2gi2ZJJ0bYm4
+	 nIJX9GaX/BgkHieoDCvNeU4SEPnh6mYGka81j0k+gS9WNcvZpSodz/g5HiCE9Uh0BCDY18h0AxgKTv
+	 uUcxmydUQhzT3fLaOwCOGYAMF9D/IVH4nfTPZRu1DyUSogI6/g9ehbOzXM5jTGsPyJpF8YjLvgA7FT
+	 nmdDBFaBulYnRPoMyOvOCCMuozd1r6AMqlVnY87n9nYgvUfiVPTwGxwWkgx+ok6beKobNO28tcMO3D
+	 R86x3Dw76ZRgZx4Sq2FidJs0CN9RbFQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796384513; x=1796989313;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=4KL74VQZIxdN0Cb5H8PBY20zyUb9SYC0i3PPEg0WSZM=;
+	b=+jXWceraZAEicPoY8xHrJd54JdDSxgP7fxkBC0WdjJRsiAsEnRLEHibZ4UDoTzEk/2dYYRIGk4C6r
+	 BjtQKUxDg==
+X-HalOne-ID: af3776b6-efd7-11f1-9281-816d8bbe17ea
+Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
+	by mailrelay6.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id af3776b6-efd7-11f1-9281-816d8bbe17ea;
+	Fri, 04 Dec 2026 11:41:52 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Jens Axboe <axboe@kernel.dk>,
+	Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Vitaly Wool <vitaly.wool@konsulko.se>
+Subject: [PATCH v3 0/3] rust: block: add rbrd, a RAM backed block driver
+Date: Fri,  4 Dec 2026 12:41:44 +0100
+Message-ID: <20261204114147.243508-1-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 29/35] mm/hugetlb: don't share page tables of a VMA
- during mprotect()
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ps4rda9w36bnoox5umc1uj885quosg15
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 686F3140007
 X-Rspam-User:
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 65462100008
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796384470-713629
-X-HE-Meta: U2FsdGVkX18rdLI3umxSHvDWiUc2j53LzXex3dW76/WsJLC/hUr1M+T8QVesfgAZ5lH9o8NPiG7Lox0j/VMUrHspGI/bE6TM32LDceG+BnLJflTV3Xip4iajLZOaYYZUxC/LHOBNOe4IAiHY/zXHLMcLTw6er1E7p2rUGonmCk4hyiCQmMPaxJYOi9JBH0bsGerPpOIv9K3jD/l7Ygw1JOCateYadbSnRUALJeHT5ZUxKQefBkA4AuBj6uGSBzxFSDM9QAa8dfEFuZwxqf48CB+fEKD9YC0mE8iiGSlEYjEOpuVFHqbWLRL8Ih3Frc/pKkcn4V7CG++PXr37JqiBbgQL9GA/9tbiVUMbkOvBhkNyQUA25RDHBQLpaF53b55O+LYKnaeL995aN4AmJP/7raLcDU9JQWtOjx1KYv+KUTigi68pbLpMvIr7I5BIvj6socjOwvVg4UHngsRlL4/8d5DV0cAZH2Jc310sHorMpvRHzcOlyuxNJxQofaoSXFwyrO4dX5JDbiYQYVdTu68/LMPnsDyqosNiIA/MgTGSuPDINUpkIxEoaQtOdHz256Ynrecatr+cznM5qGpccE91TizrIvrcVs717KWlKf28rHCGOxFqAsflpEuzm90JRZ0KTNUd/1iEdwkOeHCZEzNeiQIZyusHWi5FM7lQtn5B2uWSrTWKFB3A9uI2qHcj6iE6rMP2vQ0LeL5za/Fg8BWA4FShGgA+7HSk51KW2UGC5mffwElfJT6Hp64BIJQyVV/NKkY3kEQiFGbLeJhNRvfMNAY6oCeVF8ObsEAKr/JShqKkqnptB9FrWojP9BgXxGyvkCjGc0LkYW9DVEhtUMKNxyVEuS3EVxXTQceRVCAt5XepX4E6eo17vHhRj7IT+IVvXwa0vWQt0PEkw1Tu0a/ih36X9iid+KotfP73591VvocWcMEsg8M0ESqL+B+iMoQE8Lcq5sObO9LaANy/l8c
- 5IzmMpcK
- Zu58It2TMOznGLKHbGiQPOLklfvXQw51BA4RNy7wPYSEOWds/ZtTgKU4hiSUCQK06x1jAG1KTuU8m4yT10Zsac/N/4aRC29NUtyR/WqM3vCvzEcxvOiVrwNiCqQJ15HmFnH8pAyEF925lL7pwrgxsqoEsthhMeaPmia8uo6yJvhMt4WK/IW3tihwMQRza5H4G6w6aydYZinSWJVzNzU3WLQT6kBYeedfQ0twf9T/1F1x54SDfNGQYMxOBPmm+i3ykTh/0XuHEKqVhfn7cE7ArfqIfLb2vZq5c69x87ZT+wd7sOZ9IZy2E7K1G5C80aIle/PV02DoeHPS8BqSASiOgjpUBtXPWjA9k0diy3uL7ubYDjV9AcjhFta71VuOj8THV8ol8ai295trHo+hHAEYv4Ihd2Uz3lKOfpXzmLBYRys0yq8z9IueQNhyUjxMmSowS9SFvLF1eCT5viGPG4Ondyj5ljv6BCe2qeoFoDfA499yFO9KAin8Kw0/LR+dZ9bM5i7FsyioXbdIDhTq/XGJpVb6HsJReA/AAGz9hurXQybAg+gtZe78G2m+3NrNK2GCahOa/4j4SmU0Wp6gr5kTAdKAK++HNUnehoWaDklRYdAzKWFYu0sY83Jh3gK1K3+3zwUkkhmITR35LcHir3d/XIO5Tp8Tk3AVRWwuT7+DzDgt7j3SxGuPsn8PONWy5Lgvhv4nwHG1FqKpFrPPmLFG8Tb0PV+B+xVy8pvlM9LxV7Ju+GbbRgsFA7VWon0k5TMe9ShVj9tUMMU/95ChsBldGqEWEHw==
+X-Stat-Signature: nwx9ikhfj1mgs4zpr5fi9kicukzhiuwc
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796384516-633397
+X-HE-Meta: U2FsdGVkX19fUbiEAEb+xGNhn2ysCWzE4UN0D92p/GLYDATs5dHYjBQ8aeFJXZAymF71StiaHYMEZtbQLFds1wG4imJMnXx3+vfNPx3AUe0aBLvT5rpdt+q7fqmAqF4tp1kHXnP7hsB9STeMqlJDYx+LyfC+ANK0IYN8laOnMA8WZCQnVN5G9PJqxlKkK6fMwNDD2MatIoAbKPoJHBfk7iNkp1M7/hU6+S15x7o3GDHGd5PDLqkqH6xZYa04Ztnf+2CBHQ7iRh1PTzZxipDjCQlC68UCf6ONj0vGvPgpaJGJIBAKF6hm/0u5G63a/4eSRoIAXmUfc2ZlK+wR8HfGa5RHi2/dFf+MgsGzoWjuQUFB/FxT5KBC9pzX9VNUwL6fNja2fPfs2SfX4sl6dfZCrKvRyo1KoS+7c4pf6n0dGjgHVvPhyL/1MaIgbkW4k21lhdWPLzH+yS0qrCLQAZxHU89PnJZPR4x6gFbmm1/hbXORmmHYIpwn5APScmJXWSz/Vdxi213Vc5OlKH5xcdn2lK5xZ6GQL3oesQtCnpwTPsHKKU7Nl5sup6JahU1/JKJe7cmO/bA2Z53unGRvkqTlAWXBaQHmHcNKYe/7cMBhGvF4geS8AMurQIS1lcX5yf/Cb2H9PvorqV4maDYWlQADPFrrsVxhCp9kDxRGd1EOlPSsVLHH3oiRpxYiRURVHBGG0vHgiTePd1rOG9xCRnVsUdFenUqaGpKDOe+kL8EUmR+kE8byv9LAXKnk+5Pwlm0ZFBjAueaQPglKQCHF0HNPSq27bmpqIXXjBYaC3KI72Pl2KAFOwvROtfv3KH0Sn3LKUuUxOlbRemde7qOHtXcKBibdUgbbrF8Em6sAXqxALph7DOIS1pB/W/tu/H7uFD9b54zYQ//YNbh9zd52JFWZB5ovmnHKknECy2ihzBOcVESjlwWKz1UnocwlveTZUxNPvtJvPDyx8U02P2uLCkc
+ 129huaoD
+ iRcvSkx5IHb9o7uiisoRgrAPTg8h9qKU23gowWPhffc76h4aV+D9dLZrcJQDvI3k5AQpOM7yDHyQaH0Q45+ckimJp/Ou3ANHNn43v6z5pHTfAk5Kl7yhGrgrsJUOWY7bzQP5YrRibqnuYUUViSDL2d9qPxU3uwlOWxYJosS+9L2QBtasyaaNDbxpEHoQUUdQbkiiZH+AJZ3V6x1Z3ZgfEEiM/zf38ZPKLgM3Je8f9HMG5WGFYWUsSz2+9QUaHB2IWAEsX6EUH4k+GTD4beM5SNS65pEec7CDRggVE9gQhFjmtslzO3HlKmPUXPeNVL4Oxiau/Q31ItxRhiM7nwGfM6FAJ06jF8tt6KLtKh5y87w0jj4CNybV39zNGEueJz463lZLtnZaXh1JaxoY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -165,63 +119,115 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> When mprotect() of a shared hugetlb mapping races with a hugetlb fault
-> in another process that can share the same PMD table, we can end up with
-> page table entries that don't match the VMA flags, such as writable ones
-> in a PROT_READ mapping or PROT_NONE ones in accessible VMAs.
-> 
-> huge_pmd_share() takes i_mmap_rwsem and shares a PMD table if the flags
-> of the two VMAs match, so while that lock is held the entries in a
-> table have to match the flags of its VMA.
-> 
-> However, mprotect_fixup() stores the new flags without i_mmap_rwsem, and
-> only hugetlb_change_protection() takes it. A fault in between shares a
-> table that still has the old entries, and the walk then unshares the
-> table instead of changing them:
-> 
->     process A                        process C
->     VMA is RW, entries are RW        VMA is R, PUD is empty
->     =========================        ======================
->     mprotect_fixup()
->       VMA flags = R
->                                      huge_pmd_share()
->                                        i_mmap_lock_read()
->                                        flags match, take A's table
->                                        i_mmap_unlock_read()
->       hugetlb_change_protection()
->         i_mmap_lock_write()
->         huge_pmd_unshare()
->           clear A's PUD, return 1
->         skip the entries
->                                      VMA is R, entries are RW
-> 
-> mprotect() changes both the flags and the entries while holding the
-> mmap lock in write mode.
-> 
-> Let's fix it by only sharing the page tables of another VMA if we can
-> try-read-lock the mmap lock of its mm. If the trylock fails, we simply
-> try the next VMA, or allocate our own page table.
-> 
-> A trylock is fine, as we hold i_mmap_rwsem, which is usually taken under
-> the mmap lock.
-> 
-> This has medium urgency, as it can result in endless page fault loops if
-> mprotect() races with PMD table sharing and we end up with PROT_NONE
-> entries in accessible VMAs. If the kernel accesses such memory, for
-> example in copy_to_user(), the loop happens in the kernel and the task
-> cannot be killed.
-> 
-> Fixes: 39dde65c9940 ("[PATCH] shared page table for hugetlb page")
-> Cc: <stable@vger.kernel.org>
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+This series adds rbrd, a RAM backed block driver written in Rust that
+works like brd, together with the Rust abstractions it needs:
 
-LGTM:
+1) a `Guarded` page kind: a reference counted page whose data is only
+   accessed under a bit spinlock in `page->private`. A guard gives
+   access to the page data as a byte slice while the lock is held, and
+   `try_get_raw()` takes a speculative reference for lock-free lookups;
+2) a `discard_granularity` option for `GenDiskBuilder`;
+3) the driver itself, configured through configfs like rnull. Its pages
+   are kept in a flat array of atomic page pointers, so finding, adding
+   or removing a page takes no lock.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Unlike brd, rbrd never lets a read and a write copy the same page at
+the same time: each copy holds the page's bit spinlock. brd allows
+this race, so a read that overlaps a write can return a torn mix of
+old and new data. In Rust the race would also be undefined behaviour.
 
+This guarantee costs very little now. Under parallel load rbrd matches
+brd: with 16 or more threads, writes run at 98-100% of brd's rate, and
+64k I/O runs at 99-103% (O_DIRECT, 1 GiB device, 24 vCPU KVM guest on
+a Xeon host pinned to one NUMA node, both drivers on the same kernel,
+median of 3 boots, kIOPS):
+
+  test                   brd    rbrd   rbrd/brd
+  write 4k, 16 threads  5572    5468     98%
+  write 4k, 48 threads  5444    5333     98%
+  randwrite 4k, 24 thr  5797    5789    100%
+  randwrite 4k, 48 thr  5727    5735    100%
+  read 64k, 24 threads   264     270    102%
+  read 64k, 48 threads   262     266    102%
+  write 64k, 24 threads  258     259    101%
+  randwrite 64k, 24 thr  263     270    103%
+
+rbrd was stress tested with data verification on 4k and 512-byte
+block devices while a third device was created, used and removed in a
+loop, on a normal kernel and on a KASAN, lockdep and kmemleak build:
+no errors, no leaks and a clean dmesg. The Rust doctests, including
+the new `alloc_guarded()` example, pass.
+
+Changes since v2:
+- The module is built from rbrd.o, so that its name is rbrd, as in
+  module!. v2 built rbrd_mod.o: when built in, modules.builtin listed
+  rbrd_mod.ko while the modinfo strings were prefixed with "rbrd.", so
+  modinfo could not show the module's information under either name. The
+  Makefile also gets its SPDX line.
+- New patch 2 adds GenDiskBuilder::discard_granularity(), and rbrd sets
+  the granularity to PAGE_SIZE, like brd. It defaulted to the physical
+  block size, so a device with 512-byte blocks advertised a 512-byte
+  granularity although rbrd only frees whole pages, and the block layer
+  split discards larger than the maximum discard size at 512-byte
+  boundaries, leaving the page across the split allocated.
+- lookup_page() retries, like brd_lookup_page(), when try_get_raw()
+  finds the page's reference count at zero. A discard has emptied the
+  slot by then, but a writer may have refilled it, and returning None
+  reported that slot as empty: reads returned zeroes, and writes made a
+  needless GFP_NOWAIT allocation, which could fail the write.
+- The size is a usize rather than a u64: core formats a u64 by dividing
+  it, which 32-bit kernels do not provide (on 32-bit ARM,
+  __aeabi_uldivmod is a stub that BUG()s), so reading back a size of
+  1000 MiB or more oopsed, with the device's configuration mutex held.
+  The number of pages of a device has to fit in a usize anyway.
+
+Changes since v1:
+- Rebased onto rnull-v7.4-rc2, which provides bio segment iteration
+  and request accessors, so the v1 patch adding them is dropped.
+- The per-page locking of v1 is replaced by a new `Guarded` page kind:
+  a reference counted page whose data is only accessed under a bit
+  spinlock in `page->private`. A `Page<Guarded>` only dereferences to
+  `Page<Base>`, so safe code cannot reach its data in other ways, such
+  as `with_page_as_sysmem_local()` or mapping it with
+  `vm_insert_page()`, and `lock_data()` is safe. The lock guard
+  exposes the page data as `&[u8]` / `&mut [u8]`.
+- rbrd copies with the `Segment` read/write API, reads unwritten
+  sectors from a zeroed page and allocates zeroed pages with
+  `Page::alloc_guarded()`.
+
+The series is based on rnull-v7.4-rc2 from
+https://github.com/metaspace/linux. The patches were written with the
+Claude Code AI coding assistant, which also did the testing.
+
+Igor Belousov (2):
+  rust: page: add guarded pages
+  block: rust: add `discard_granularity` option to `GenDiskBuilder`
+
+Vitaly Wool (2):
+  rust: block: add rbrd, a RAM backed block driver
+
+ MAINTAINERS                      |   1 +
+ drivers/block/Kconfig            |   1 +
+ drivers/block/Makefile           |   1 +
+ drivers/block/rbrd/Kconfig       |  17 ++
+ drivers/block/rbrd/Makefile      |   3 +
+ drivers/block/rbrd/configfs.rs   | 195 +++++++++++++
+ drivers/block/rbrd/rbrd.rs       | 483 +++++++++++++++++++++++++++++++
+ rust/helpers/bit_spinlock.c      |  13 +
+ rust/helpers/helpers.c           |   1 +
+ rust/helpers/page.c              |   5 +
+ rust/kernel/block/mq/gen_disk.rs |  13 +
+ rust/kernel/page.rs              | 235 +++++++++++++++
+ 12 files changed, 968 insertions(+)
+ create mode 100644 drivers/block/rbrd/Kconfig
+ create mode 100644 drivers/block/rbrd/Makefile
+ create mode 100644 drivers/block/rbrd/configfs.rs
+ create mode 100644 drivers/block/rbrd/rbrd.rs
+ create mode 100644 rust/helpers/bit_spinlock.c
+
+
+base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
 -- 
-cheers,
-jose a. p-a
+2.39.5
+
 
