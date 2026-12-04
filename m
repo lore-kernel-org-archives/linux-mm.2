@@ -1,146 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06FC5606A689
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:44:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8344D606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:54:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RnybSvcZ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lQHN4iBw
 Received: by kanga.kvack.org (Postfix)
-	id 0532E6B05B2; Fri,  4 Dec 2026 13:44:42 -0500 (EST)
+	id A7B6B6B05BC; Fri,  4 Dec 2026 13:54:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0043B6B05C7; Fri,  4 Dec 2026 13:44:41 -0500 (EST)
+	id A2B7F6B05BD; Fri,  4 Dec 2026 13:54:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E35906B05C8; Fri,  4 Dec 2026 13:44:41 -0500 (EST)
+	id 920846B05BE; Fri,  4 Dec 2026 13:54:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id C3C236B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:44:41 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 667FC6B05BC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:54:22 -0500 (EST)
 Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id C6643C057B
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:44:40 +0000 (UTC)
-X-FDA: 85507176720.08.74E5B39
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
-	by imf19.hostedemail.com (Postfix) with ESMTP id CC4F91A0012
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:44:38 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=RnybSvcZ;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of surenb@google.com designates 209.85.160.177 as permitted sender) smtp.mailfrom=surenb@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796409878;
-	b=NWazEyD/DdSicc4p0BbjvCVUopFeuYedjfEfw4UKDPUQa2DmIuRk+e2+2tN4uYXELymaAa
-	ihO/Wwh/8kIgiSYT+U/gFL7gyqzD6xdhy05doAx23sd65v6MBUEyyMm8GvpktEt20q7Rir
-	IuHdu6Xb9bP1jW2yGiOVU4AiEcABGUU=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796409878;
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id F1ADBA809C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:54:21 +0000 (UTC)
+X-FDA: 85507201122.08.2CBB943
+Received: from mta1.migadu.com (out-97.mta1.migadu.com [95.215.58.97])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 685A2100004
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:54:18 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=lQHN4iBw;
+	spf=pass (imf05.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.97 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796410460;
+	b=BmQYwtilTXsByWEkoTGimPJniNbxT8zIN4L63tvVOunrbNmJiBjr29Q6J4HPC0EP/dNdF1
+	FBa/eb+guwPjmvwc++NZSIvVqOiRQn66ZTLRb1fTYfFlVKh+TVbeNeTeYOIoTHHqUWBpOd
+	d2mi0OLL7XaedwyVUnS4wKzEAxvRE9I=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796410460;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vEzUFMWWa5cdJvwZY7/uDApCnMlXoC2ND1xJJ+/hx3U=;
-	b=1gwGGYfRKsZ5e06aIdyDQvisrp7H6w9ZgXp91or1CoBMdv483+z4Fc1fQa1VpMj/gvggWi
-	Bo0q6PLe4238ss83FBsG6jRdveO2redjqj20MUXnBeAGoHbsodYGBR1vZ9kn7AsDjdx6E4
-	wXENmabUE6/EWysR4wGQy+KSgSh2qPU=
-ARC-Authentication-Results: i=2;
-	imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=RnybSvcZ;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of surenb@google.com designates 209.85.160.177 as permitted sender) smtp.mailfrom=surenb@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55df91cf1e0so19911cf.0
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 10:44:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796409878; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gmoo+orJ8l7x5Cile/7Ovpl4KOBDGbv/uGgqbJLTnPMFKlw3pKNn+JiRu1dE32/8t1
-         jwIzoN6ilcTk8rtvhlxUuvI0gPgWt3Vm4SGY/FFZoseQokpYkSDx0c7aN0AFCPVAQuA0
-         H5SB1iJsmLB1sPBDPj7h/kZQ+03JLilFjoK48f7/02RHO7tAKHRmvK9EWkixNHOAhnqa
-         t5NHKJGCeZMao7jREJVK3UKlJbEP7LnvTA/htnvSnIXH2TYXK+jGm3i0nyZR0EgaLGlG
-         j44cLUWXBMf5G4VG3UbJp/rTSLfsijXtCEwQwJ917nc9agyBaMPzaA5AWpwSMJDahnWh
-         2W+A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vEzUFMWWa5cdJvwZY7/uDApCnMlXoC2ND1xJJ+/hx3U=;
-        fh=B5QdiN0aaheFbaEjHNs+g2XqbsSHLt1YwnSyp/XPF20=;
-        b=UffSdj9NG4qzHVp/wkAtMGgyV6nryjBURkazFol2qrrdCVSxQQzgcb8qDAPiI9R7j3
-         P2EEAK16lIpL1rgSmcCNBg2poE6iUlF+OGx2k2sSFsFjxeO7MRK5lV4s562NMT8civQJ
-         70N+DczC1SaHsssaAHo24eq5hlgg+x8yK/GUHw4ZNEfDu6l6z7WaKjshfq3ge/gjdCKg
-         bYr9fjCNTg8+e+QaZppBB5hs95viRUDncfMG26swx4K2A6WCOyiYRPi7fqLhZWiol8g0
-         MdR+KDU63j1PzgQoc+3H9yESvdM5BHuWBCFBhqfo+MZLmqJ7uo/ZcZa2vhbGhvwfKIHs
-         e/Mw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796409878; x=1797014678; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vEzUFMWWa5cdJvwZY7/uDApCnMlXoC2ND1xJJ+/hx3U=;
-        b=RnybSvcZBN32HTFgKJCLm5njrGlmtiLQuA5YHGD1eGSHeGFeBXa2SqK+cFvTCpsWRW
-         n4lLpcpcRo4jhqKm8RHPc2wgicLNRDTtywevTuLLrXaJ0OlxQlQN4XhxLvgYoEhkAVzH
-         WPJ8sPFMSc6ukxStFuo7F8zayHHIuH+Xm6M9aDJC9B1zP/AfyE7lMA50WijFxEcA5gG1
-         IfM3wm8yJ7RD1mbHYyJDfReBhVUefvaNc71z8H3LOmnYzs8sw2epA/d6c5SBkiMOXRoc
-         LpOoluUKFCD22eF64DP+6dvmJJBFVewU0k/fnGH85b+ObRR6Q+YQToNsJq3GjEr1YMAF
-         Fp6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409878; x=1797014678;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vEzUFMWWa5cdJvwZY7/uDApCnMlXoC2ND1xJJ+/hx3U=;
-        b=fANJsSPoQm+wq2xA4zQE34Icjb7eg5seflk5406rHItTXhQMd45qw6PJwpKweS81bX
-         3f8KQLi8r+GvCQvGUB+3NxDkTnM9wZDSHDTEYEgkzY94EUzni4WOkoU7Qo+9qo9ySyot
-         Ky2RFypPwX0OYDBTgTrRKJFsSZf5ALkW5JNe7ipQr2+nicRazzeT2kW+6YSGfckb0j6i
-         jXy7sRiVNId6Y3wtWGV8J14f4NrZV70GeKL446s3Kv+cirpaL2AiGr0gwGzthEgqQ4pN
-         frjNPYC284JCPQyjVBY38Loi7x4seC9mCmqHHAU3uj9Z34ulAAtwBGn1dq7x94AWGC2A
-         yhzg==
-X-Forwarded-Encrypted: i=1; AL+hErG6Np0qTGSgBv9oFZPcF8FdFTk70MWidEHMxzI/xQYATIWMDom9fOW8z34Us20H4raBnzX4f6xy+g==@kvack.org
-X-Gm-Message-State: APuU4Z/8YlRS/l7nZfvH8ItaNJLvgeDpr4F+dEww2S0q7ycAFktc8+Kb
-	YcswxnjJMwSI1mCeWM057LvRWaPrL7nY04VQKhUlrKj/Ogc++gbwoRHVKwK6XBe3ktf6zK2xOSu
-	lR99ilF38GnbFJC5/Fp8ifzzpmvGr9shUxZG3+n3w
-X-Gm-Gg: AZFdTZc7HWvcdgLvowuPDNfElfIu5OWlFyJq2VIUPQ+yxdoq16Kz6aQ4iLVAs5zHR0r
-	HFlGJ73GIa+L8C21uVop45iEchofeErgles0lwedA+x0tR6IC2Lv/nr7G56Xc/iyk/6YobrM2hZ
-	WkHu0y440BJj/BFuO9Pqi/P7MzsFWlvRdrP6z7b5mWwNanujOBO94Mc9XRqAxNx/aghT4wE0am6
-	rft+TeeCs9AMrpcc9U/BQgqwDin4UU9oTYR9ApsESf3rO6ElR4F88GG3ty3nCZV3Rkt61jnuUkN
-	b9qusKzifbccFOvqtclsRRzAGbOJW32XfFD//zXhZd1PhzUmmlnHm1UFxKDxckeiQDI2xX4Omdo
-	Ko5T+eK8EjGiDhNrmAK0Yw3qRRWJM4d+HDxnZAvIxANC53HafJUHsgELUC8086+8UJXngJJQ=
-X-Received: by 2002:a05:622a:5149:b0:55c:1ea6:e5e7 with SMTP id
- d75a77b69052e-55e47d64fbamr679001cf.13.1796409877134; Fri, 04 Dec 2026
- 10:44:37 -0800 (PST)
+	bh=stoMLBPVOH/HTQF2F/np20n5xuEfOOVIHeG+Do2cJr0=;
+	b=hnJFByRVTKLURd+Buv53hiJhAoGOPduSM8SdBQblK9Oegx585Bv540pJriE6DyB/Jc7MWO
+	hS3U+bjAxrOx1QG11n6dOepGNijVKC1g3HxHDht0U9FRQybISTk+bpCUKUi/a7f6UzzGSm
+	qCJRrGn9Q5pHIDHKyd/AIOsDyqGdQkA=
+ARC-Authentication-Results: i=1;
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=lQHN4iBw;
+	spf=pass (imf05.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.97 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=qAgBq2pLMC4eBgLItGvjvVzhf1VvIhqybQC25z50QSc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796410457; v=1; x=1797015257;
+ b=lQHN4iBwRSAkf97P2N8yJM/V2dqjCDGLrbEbTKbh/vIeIXM5txf0/+by69iRcUgW1GiCy3ED
+ gAqG7IuYeS23jN6GFBM2iDE5zH7ssjpMImiUy6pO2S/rBDfR7nVQhuwla+gWikWbiTSnWTpbrZQ
+ ti/ipGe57xlpNwUCpGETHpOs=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 6e7863c71a334fc5;
+	Fri, 04 Dec 2026 18:54:16 +0000
+X-Mizu-Trace-ID: 6e7863c71a334fc5
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 4 Dec 2026 10:54:15 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
+	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 00/12] cgroup: don't hold cgroup_mutex for cgroup.kill
+ and cgroup.freeze
+Message-ID: <axML9VzRlxntlPq2@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204015630.4095988-1-surenb@google.com> <20261204015630.4095988-4-surenb@google.com>
- <mvkhkf55gdfdd2bqml36h5meyoetwtizpheog7efpsdir2ye4w@3uq6hbydvfwe>
-In-Reply-To: <mvkhkf55gdfdd2bqml36h5meyoetwtizpheog7efpsdir2ye4w@3uq6hbydvfwe>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Fri, 4 Dec 2026 10:44:26 -0800
-X-Gm-Features: Aa3M54ovFtRfoAvuNRUHLPBnGix_J1sAtmQs8sXq9cnX5PyYtQtQ-HahKyBL66U
-Message-ID: <CAJuCfpF63+Ns4kQr-DHAvmHckjsmwGcyYLBeRLnoqeb159ufXg@mail.gmail.com>
-Subject: Re: [PATCH 3/3] mm/show_mem: avoid unsafe locking when reporting
- allocation profiling
-To: "Liam R. Howlett" <liam@infradead.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, hao.ge@linux.dev, 
-	vbabka@kernel.org, hannes@cmpxchg.org, brendan.jackman@linux.dev, 
-	ziy@nvidia.com, bigeasy@linutronix.de, clrkwllms@kernel.org, 
-	rostedt@goodmis.org, pasha.tatashin@soleen.com, pyyjason@gmail.com, 
-	usamaarif642@gmail.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 X-Rspam-User:
-X-Stat-Signature: ukie9y948u147itmewqpy83yfjiy8zen
-X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: CC4F91A0012
-X-HE-Tag: 1796409878-325220
-X-HE-Meta: U2FsdGVkX1/ZvwRxTCN5SKqCtFplXr5+1APVHqpzkhVdGn8BNFbsY/+zKTo+7hOh4AwddKfG+IAJ6t7AwUWeIztU3aUcb8KR6748TJojOmpoDuAeqgefH5EP4E3Y74LCB2kaI8/5Cgzz6vhhSwTlQlbHJQ5eZGbFsmaHBp97rRRhTH9jQgXKiHl2m+W0zMzzPedpi8gzMBbpB90PJ0U3b/bkUAp6Ci3Aio6VODAsKRzohmaKJs/CfNeputnNzvUwmVGNM51Wmrwcc61rLw1ayIxMddqUZleG/nEzG+WiymDQvwf9cNfeOnPF9njaZ8t14DUNjZJLcYoY9E7WlAfuU4D2aCD024ItNnj7mFi97zCCzjY62hZui/GhJPali7rEPkLy5ia7eHstalreoKgIUTMmO9y2ydbVS45ZfuxrrPdGLWUv4EFF4iAj2sfdY/EfXEtOhhASZ2W8B/AKyxwaqB3QWAYEllsah8bjGzeNgpdb4A28V8BKrveoCnxVLf3OgoDbE078b3wEhQ7v2oInvKkCb9NpxAtnQ4r4wgG0G5MoBSWGbkozUOsOsVovt75P6GmDK+f0+9I4/g848OM8DKMS9W8W6doE/OT+/8PWx2+K40gDiRGx4cnoApRw9o3AFTfRuEX2YeD0X9UTaA8WXrhiMEJcgOnmdpCyfrERhSl80Lwdv+RE5HCewccmCCQMC3VKk+6u3wN8+JqV1fkDcG6Ogn4DgxwFn6KfG9tTPbPmKGVHKbOMp410UB9dGVuQorpck7dZio9XgjK9bOR3N7WOChzxq0vVhUli1l89C9gHgDhAsf2CjSTJ4eUiLQwctLib8LKDCcsP856qE71VLVVSZjzBwSlnUliv17PXqR97fFMB8PSglPK7LOg4eKAEvtXQLebYMcvO3UoLusGwV2QOriHS6QU2aeYZ4UKkT+A9LLkoZ37Pjzhd8GnmQ5FjaYZYyhXLFsZk1Qe6mGX
- vrUALIuJ
- BTYKmWWlcBbOUIMah69MVyc+Ps7L11vcGUMftGaMcoktd58RdqjvSGblNUo1luibKujX1J1vXb8DvQ5pO0854WtvE7jVjHhJPNhMhBrNq7K+kWRmBSInQbvsicG1AY2iTRxSbAda9LRZbiYSkrDsXWPrbegUkHIpWOiOnYj6RBH8lTADfUg6JcfZlB53ySnQvIlwastHKLEQp8C/NM4JdJI0E7sms6gNMdEU1THn8P2C3QUZTVGEZHHWIW4z5U5j3f6T7k9ysjuh3c+tcGK59j3ybajzh4YEeC5j50f081hvl6WsmXop13YtC3XR1li56G7WUEapreAhbkgepKFVB53EbHtg8ft6Pn9FTocG02stTpAbJLV2jUV4AiANSYUHZLn1FPluRL7lhChirP0fXwV/fiYgRII6ST1A56vkdMPh+XoXctzpDJP5ARJDj8efEeW3eYqlu8nAEg+QVvzvFif5gHz1dRZEAnlWpnY/8A/acwH/a0wNpCYDjl5VG8uwDcdq8R2qn3pj0AFJ+4714cnHTuM1W14wE530lk3OIdSItuVvsO+yomqzqqpguJFzPteGf9fwBi5UnRo4dyF++92FdyynmhToYPxhuGhq43hXxJr0PbxF0le4bi/7M3vb699GowGPc+RAxnIZboYTFnjSEdQ==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 685A2100004
+X-Stat-Signature: sq8jajbbksf9iz5kzyz4j4xu3acnipti
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796410458-613721
+X-HE-Meta: U2FsdGVkX1/d62jD59dt1ojTD+rT9ZmXiV65/xt9mfeOovlnJsvDFRxThaG2cG5Wza4VQq6DJxT8A5m4T6qJ7ppgRiLDJmI4UyWzTIhSvQ11p5JxfVn5PkaTThM/InYgVLQEEfIfX5A48SwbiOtdiJ6LPLmNCVN4Yga3rKGJlF5Ih5Mdlvo/5Hsb7CrjsUdfVtJmD+SHjJRd9QGvzWDK/0yis0Cr6noqCiF0YXvj+n/dsXxpot5p9l6hXsZzNaEoXfwyrqSr0V5aWuWisyV7b0Sq/PEOJZDLYvqHc277LdY3xgqtanDGvWnFfV3jvK4jSb8ujkHw8wm0zLQDlGZb3W3CvwEYandPCnd6MK2JwcwZ/AnHu/Yhk/y71ELapdDqv6G6V6wCBNkuwCKF9ZqldrBDrYz2gFr57l9WmecRkgFK09U67hIJySC8qmw7FpfHwHpS18Ftb+ZasfRG0L+uBM1kwEnzip7+OQ4IqCkPEAoqZC86qTcWl6PIxhITQxX9g4dIwBgqmdBdN9DsVzHagX4/KscQ64V8PSiQX0yz+fHx9h5HEgsvGnHDrzXxUM6xtnlpWPtoPj0WymJLPNcg5Zc7yIiZd3iyCb6SsAsH+kB/zMAxFwzCVk2P7ZcLsj/vidmJnRS23+gUxgwe3teixRH5lTpFfVvXKbnvo2Dbbg1yjIqqDiZu823M97EXis41O6gOvgcCPsDxRvTS45//2CESevTNUrXt0dA30kMNTB2HKUykJMMxAajbiBlrpV/EohdFWj5zgVhp2PLPy1P6CdSQyzYmTDyb8ajNE5W5sVdvkJBgiNYGabmnLrVQ7MARy9zgYQGzcS02NZp/zlEqqjDmHPqy9AlU3Ao/86/c11Kb9ztZtvWWwMiOBD4wfm/1o8UBgKAORHQHarY8H0i1a9lLt/xHyHdFzWp5naZtpgFMaAUAd7JMMa+VnqSJ3Hy8MaMbotkPF3Rb2RaF0np
+ AoZigJVu
+ EJzpeZWY7kWQ1fdvOflpODCw1+eJaL+1z3VyNY6BNdNcKgV94+DHDARw/B+V8sDLdipNtV9KtSW5Ns9tjrDsCuHqyUgFl8jyAcAozqmzSieALLP8FfXMqINgz0YfapSvDN9n2SETmD0XYIH7uTbvG8uG23ulfAk7szngbIl5wTuH0DbvpGvJKyWYG/jcyewXl3eXU4tifUJrZdgmjcU4bjXztZzRoRvtTblF7wJr4IbV5tU57j9szVEOAHE/akbEULjJ0BdrHbOQ0baszFk+R0tuFj5KBiApP9nJaX+1/8fB1QRkUJGSfMHDs0YaqXgi7dTXsIxcMjhcPxM8BK+l7Rfzgknml6yUr3rm8G+mvS/mEzPLDY3Us0kxk/PE58IR8PxJwvhm4x69+WWQJFvEjj5x0AxXqGDBqg9eMPPyUd7bUvSxXADl2OQJw4M0jgP21SqMu+pflSCT+EdbuJmLDufYXhZk7OATjgGmHK5itShiPLSjJ4CGFQjLuAdHYD27lkxzsbR4z/Ldl5bSX+kDwUA160DQJ6UUYNx0q7d6jE/L5nrM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,176 +98,191 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026 at 6:48=E2=80=AFPM Liam R. Howlett <liam@infradead.org>=
- wrote:
->
-> On 26/12/03 05:56PM, Suren Baghdasaryan wrote:
-> > With CONFIG_MEM_ALLOC_PROFILING=3Dy, __show_mem() reports the top memor=
-y
-> > allocation tags. __show_mem() can be reached from any context, includin=
-g
-> > hardirq, NMI and panic, and the locking used for the report is not safe
-> > in all of them:
-> >
-> > 1. __show_mem() takes mem_alloc_profiling_spinlock with spin_trylock().
-> >    On PREEMPT_RT spinlock_t is based on rtmutex and must not be acquire=
-d,
-> >    even with a trylock, from hardirq or NMI context.
-> >
-> > 2. alloc_tag_top_users() takes alloc_tag_cttype->mod_lock with
-> >    down_read_trylock() and drops it with up_read(). The trylock never
-> >    blocks, but if a writer (module load/unload) queues up in the
-> >    meantime, up_read() has to take the rwsem's wait_lock and wake the
-> >    writer, which takes scheduler locks. From NMI this can deadlock if
-> >    the NMI interrupted a holder of one of those locks, and during panic
-> >    such a holder might have been stopped on another CPU. On PREEMPT_RT,
-> >    __rwbase_read_unlock() additionally uses raw_spin_lock_irq() and
-> >    raw_spin_unlock_irq(), enabling interrupts for a caller which had
-> >    them disabled.
-> >
-> > Replace mem_alloc_profiling_spinlock with an atomic flag, which is safe
-> > in every context.
-> >
-> > Skip the report instead of trylocking the alloc_tag_cttype->mod_lock
-> > when dropping the lock would not be safe: in NMI, during panic, and on
-> > PREEMPT_RT in hardirq context or with interrupts disabled.
-> >
-> > As a result the "Memory allocations" section is no longer printed by
-> > __show_mem() calls made from those contexts. Reports printed on OOM are
-> > not affected, including with panic_on_oom, since dump_header() runs
-> > before panic().
-> >
-> > Fixes: 8147bc15b409 ("mm/show_mem: add trylock while printing alloc inf=
-o")
-> > Fixes: 1438d349d16b ("lib: add memory allocations report in show_mem()"=
-)
->
-> This probably needs to be split, if not now then when it's applied to
-> 6.12.
+Sorry, I forgot to mention in the cover letter, so writing it now. If we think
+this series is too late for this cycle then we can delay the last three patches
+and pickup the first 9 patches which are fixes and corresponding tests.
 
-I don't want to split them because each individual patch would fix
-only part of the problem, so they would be dependent on each other.
-For 6.12 and earlier versions I can prepare backports which have only
-the relevant parts.
-Which reminds me that I missed CC'ing stable@. Will add that in the
-next version. Thanks!
-
->
-> > Closes: https://sashiko.dev/#/bug/linux-852c758c-0935-4ef7-b76a-6a9c8cd=
-55b2a
-> > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-> > ---
-> >  mm/alloc_tag.c | 30 +++++++++++++++++++++++++++++-
-> >  mm/show_mem.c  | 11 ++++++++---
-> >  2 files changed, 37 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
-> > index 7c12053445fe..b04c987f15c4 100644
-> > --- a/mm/alloc_tag.c
-> > +++ b/mm/alloc_tag.c
-> > @@ -6,6 +6,8 @@
-> >  #include <linux/kallsyms.h>
-> >  #include <linux/module.h>
-> >  #include <linux/mutex.h>
-> > +#include <linux/panic.h>
-> > +#include <linux/preempt.h>
-> >  #include <linux/compat.h>
-> >  #include <linux/page_ext.h>
-> >  #include <linux/pgalloc_tag.h>
-> > @@ -610,6 +612,31 @@ void alloc_tag_trace_mem_free(const void *ptr, str=
-uct alloc_tag *tag,
-> >  }
-> >  EXPORT_SYMBOL(alloc_tag_trace_mem_free);
-> >
-> > +/*
-> > + * Trylocking the module list never blocks, but unlocking it can: if a=
- writer
-> > + * queued up after a successful trylock, up_read() has to take the rws=
-em's
-> > + * wait_lock to wake the writer.
-> > + */
-> > +static bool alloc_tag_can_trylock_module_list(void)
-> > +{
-> > +     /*
-> > +      * Not safe from NMI (might have interrupted the lock holder).
-> > +      * Not safe during panic (the lock holder might have been stopped
-> > +      * on another CPU).
-> > +      */
-> > +     if (in_nmi() || panic_in_progress())
-> > +             return false;
-> > +
-> > +     /*
-> > +      * On PREEMPT_RT the unlock slow path uses raw_spin_lock_irq() an=
-d
-> > +      * raw_spin_unlock_irq() which would enable interrupts unconditio=
-nally.
-> > +      */
-> > +     if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_hardirq() || irqs_disabl=
-ed()))
-> > +             return false;
-> > +
-> > +     return true;
-> > +}
-> > +
-> >  size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, b=
-ool can_sleep)
-> >  {
-> >       struct codetag_iterator iter;
-> > @@ -622,7 +649,8 @@ size_t alloc_tag_top_users(struct codetag_bytes *ta=
-gs, size_t count, bool can_sl
-> >
-> >       if (can_sleep)
-> >               codetag_lock_module_list(alloc_tag_cttype);
-> > -     else if (!codetag_trylock_module_list(alloc_tag_cttype))
-> > +     else if (!alloc_tag_can_trylock_module_list() ||
-> > +              !codetag_trylock_module_list(alloc_tag_cttype))
-> >               return 0;
-> >
-> >       iter =3D codetag_get_ct_iter(alloc_tag_cttype);
-> > diff --git a/mm/show_mem.c b/mm/show_mem.c
-> > index b938cbcd774a..1c369c539665 100644
-> > --- a/mm/show_mem.c
-> > +++ b/mm/show_mem.c
-> > @@ -433,9 +433,14 @@ void __show_mem(unsigned int filter, const nodemas=
-k_t *nodemask,
-> >       printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_p=
-ages));
-> >  #endif
-> >  #ifdef CONFIG_MEM_ALLOC_PROFILING
-> > -     static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
-> > +     /*
-> > +      * Prevents concurrent reports from interleaving. Use an atomic i=
-nstead
-> > +      * of a lock to keep it valid in any context, including hardirq, =
-NMI,
-> > +      * and on PREEMPT_RT.
-> > +      */
-> > +     static atomic_t mem_alloc_profiling_busy;
-> >
-> > -     if (spin_trylock(&mem_alloc_profiling_spinlock)) {
-> > +     if (!atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1)) {
-> >               struct codetag_bytes tags[10];
-> >               size_t i, nr;
-> >
-> > @@ -462,7 +467,7 @@ void __show_mem(unsigned int filter, const nodemask=
-_t *nodemask,
-> >                                                 ct->lineno, ct->functio=
-n);
-> >                       }
-> >               }
-> > -             spin_unlock(&mem_alloc_profiling_spinlock);
-> > +             atomic_set(&mem_alloc_profiling_busy, 0);
->
-> atomic_set_release(), I think?
-
-Ack. Will fix in the next revision.
-Thanks!
-
->
-> >       }
-> >  #endif
-> >  }
-> > --
-> > 2.56.1.987.g2ec0ab4260-goog
-> >
+On Fri, Dec 04, 2026 at 10:40:29AM -0800, Shakeel Butt wrote:
+> cgroup.kill and cgroup.freeze take cgroup_mutex and hold it while they
+> walk every task of the subtree. cgroup.kill is how userspace OOM
+> killers, service managers and container runtimes stop a workload, often
+> when the system is already under pressure. Waiting for cgroup_mutex
+> makes the kill as slow as the slowest cgroup operation on the machine.
+> 
+> In the Meta fleet:
+> 
+>  - Over the last ten days we recorded several hung-task reports of
+>    tasks blocked for more than 120 seconds in cgroup_kill_write(),
+>    waiting for cgroup_mutex. The writers were systemd, two userspace OOM
+>    killers (oomd and systemd-oomd), buck2 (a build system) and our
+>    container agent.
+> 
+>  - In the reports that named the mutex owner, the owner was a
+>    mkdir or rmdir that was itself waiting for kernfs_rwsem to add or
+>    remove cgroup files. Two more were a mkdir reclaiming memory while it
+>    allocated memcg state.
+> 
+>  - Over four weeks, a D-state sampler saw cgroup.kill writers waiting
+>    for cgroup_mutex for up to 61 minutes.
+> 
+> There is work to shorten the kernfs_rwsem waits, but cgroup.kill doesn't
+> need cgroup_mutex in the first place. It needs every task that is in the
+> subtree when the kill starts to get SIGKILL, including tasks that fork
+> or move while the kill runs. This series keeps that guarantee without
+> cgroup_mutex, and moves cgroup.freeze off cgroup_mutex as well. After
+> it, these writes don't wait for other cgroup operations (a freeze write
+> only waits for other freeze writes), and other cgroup operations don't
+> wait for a kill or freeze walk.
+> 
+> Patches 1-6 fix bugs found while auditing these paths and in the
+> reviews of v1. They don't depend on the rest and can be taken first.
+> Patches 1-5 are tagged for stable; patch 5 needs patch 4.
+> 
+>  1. A failed migration can make a task walk miss a task that never left
+>     the cgroup, for example a cgroup.procs reader.
+>  2. A child forked while cgroup.kill walks its parent's cgroup can
+>     survive the kill.
+>  3. cgroup.kill of a cgroup below a threaded cgroup can kill processes
+>     that live outside of it.
+>  4. A cgroup with its own tasks and child cgroups reports frozen=1 while
+>     part of its subtree still runs, and can stay frozen=1 after a thaw.
+>  5. rmdir of a cgroup whose last task is still exiting breaks the
+>     ancestors' frozen counts, so they can stop reporting frozen=1.
+>  6. cgroup_leave_frozen() tests the freeze trap bit without siglock.
+> 
+> Patches 7 and 8 add selftests for bugs 1 and 4. Patch 9 tests cgroup.kill
+> in threaded cgroups, which must keep working, and below them (bug 3).
+> Patch 10 splits the kernfs active reference handling out of
+> cgroup_kn_lock_live(). Patch 11 moves cgroup.kill off cgroup_mutex and
+> patch 12 does the same for cgroup.freeze. Both walks rely on patch 1.
+> 
+> Without cgroup_mutex, cgroup.kill (patch 11) keeps its guarantees this
+> way:
+> 
+>  - Fork: a child forked while a walk runs is killed, as in patch 2, with
+>    counters so that several walks can overlap.
+>  - Migration: a task that leaves a cgroup in a subtree being killed is
+>    killed when the move commits, so moves out of the tree and inside it
+>    can't escape. A task that moves in from outside may or may not be
+>    killed; it arrived after the kill started.
+>  - CLONE_INTO_CGROUP: a child placed outside the subtree by a parent
+>    inside it is killed.
+>  - pid namespaces: a task killed by a move or a fork is killed the way
+>    the walk would kill it. The walk sends SIGKILL from the writer, so a
+>    pid namespace init is spared only if the cgroup.kill writer is inside
+>    its pid namespace.
+>  - Threaded cgroups: a cgroup can't switch to threaded while it, or a
+>    cgroup below it, is being killed. Otherwise a thread from outside
+>    could join the tree, and killing that thread would kill its whole
+>    process. A cgroup must be empty to switch, and cgroup.kill returns
+>    right away for an empty tree. cgroup.kill refuses threaded cgroups and
+>    the cgroups below them, as patch 3 does with cgroup_mutex.
+> 
+> Three behaviours change, and patch 11 documents them:
+> 
+>  - A process moved out of a tree while the tree is being killed now gets
+>    SIGKILL during the move. Before, the move waited until the kill was
+>    done.
+>  - A process in the tree that creates a child outside it with
+>    CLONE_INTO_CGROUP gets a child that is killed right away. Before, the
+>    fork waited until the kill was done, and then failed.
+>  - Writing "threaded" to cgroup.type fails with EBUSY while the cgroup,
+>    or a cgroup below it, is being killed. Before, it waited until the
+>    kill was done. The cgroup has to be empty to switch, so this needs a
+>    kill and a switch that run at the same time.
+> 
+> cgroup.freeze (patch 12) gets a mutex of its own for writers. New
+> cgroups inherit the freeze state under css_set_lock. The walk sets the
+> new state of every cgroup in the tree before it walks the tasks, and
+> then walks only the cgroups whose state it changed and that have tasks.
+> Each task is set to the state of the cgroup it is in at that moment.
+> 
+> Testing, in an 8 CPU VM with lockdep:
+> 
+>  - reproducers for bugs 1-5: 1, 3, 4 and 5 need no kernel changes, 2
+>    needs a sleep added by a debug patch. Bug 6 was found by reading the
+>    code. The new selftests in patches 7, 8 and 9 fail without patches 1,
+>    4 and 3;
+>  - Tejun's reproducers from the review of v1 pass;
+>  - race tests that widen each new window with sleeps from the same debug
+>    patch, including migrations that fail, pid namespace inits that move
+>    or create threads in cgroups the walk has passed, an ancestor that
+>    switches to threaded, and cgroups created below a subtree the freeze
+>    walk skipped. Each passes, and fails with its protection turned off;
+>  - a random stress test (freeze, kill, migrations that succeed and fail,
+>    fork, clone3, pid namespace inits, mkdir and rmdir), followed by
+>    checks that the tree freezes and empties;
+>  - the test_freezer, test_kill and test_core selftests;
+>  - KCSAN in strict mode, with no reports in the changed code.
+> 
+> Changes since v2, from the reviews by Sashiko and Andrew Morton, and
+> Andrew's testing of v2 on a 64-CPU guest:
+>  - New patch 3 (Sashiko, Andrew): cgroup.kill below a threaded cgroup
+>    could kill processes that live outside of it. Mainline has this too,
+>    so it is a separate fix for stable, with a selftest in patch 9.
+>  - Patch 11 (Sashiko, Andrew): a switch to threaded also fails with
+>    EBUSY while a cgroup below it is being killed.
+>  - Patch 11 (Sashiko): the fork path decides whether its SIGKILL is
+>    forced the way the walk does, by the cgroup.kill writer.
+>  - Patch 12 (Andrew): the task pass skips branches without tasks, and
+>    the state pass updates their frozen state. With 1,024 empty children,
+>    a freeze or thaw write takes a median of 183 us, against 416 us in v2
+>    and 273 us before the series.
+>  - Patch 12 (Sashiko): the task pass walks only the cgroups whose state
+>    the state pass changed.
+>  - Patch 8 (Sashiko, Andrew): check cg_name() results before using them.
+>  - Patch 1: Sashiko reported the failed migration bug on v1 as well.
+>  - Rebased on cgroup/for-next 7e16ab5a117a.
+> 
+> Changes since v1, from Tejun's review (patch numbers as in v3):
+>  - New patch 1: a failed migration could make the kill and freeze walks
+>    skip a task. The bug is in css_task_iter and mainline has it since
+>    5ee01f1a7343, so it is a separate fix for stable, with a selftest
+>    (patch 7).
+>  - Patch 11: a task that leaves a tree being killed is killed the way
+>    the walk would kill it, so the cgroup.kill writer's pid namespace
+>    decides whether a pid namespace init dies.
+>  - Patch 11: cgroup.kill returns 0 right away for an empty tree, and
+>    CGRP_THREADED is set only when a switch to threaded succeeds, so a
+>    switch that fails can't make cgroup.kill fail with EOPNOTSUPP.
+>  - Patch 11: document the CLONE_INTO_CGROUP case.
+>  - Patch 12: set the state of the whole tree before walking the tasks,
+>    so a frozen task moved ahead of the walk doesn't run again.
+>  - Patch 5: the stable tag names patch 4.
+> 
+> v2: https://lore.kernel.org/r/20261130173425.4117363-1-shakeel.butt@linux.dev
+> v1: https://lore.kernel.org/r/20261129183524.1052436-1-shakeel.butt@linux.dev
+> 
+> Shakeel Butt (12):
+>   cgroup: don't lose a task in css_task_iter when a migration fails
+>   cgroup: kill a child forked while cgroup.kill runs
+>   cgroup: refuse cgroup.kill below a threaded cgroup
+>   cgroup/freezer: check own tasks and descendants for the frozen state
+>   cgroup/freezer: don't update the frozen state of removed cgroups
+>   cgroup/freezer: test the freeze trap bit under siglock
+>   selftests/cgroup: test cgroup.procs reads across a failed migration
+>   selftests/cgroup: test the frozen state of a cgroup with tasks and
+>     children
+>   selftests/cgroup: test cgroup.kill in and below a threaded cgroup
+>   cgroup: factor out cgroup_kn_break_active() and
+>     cgroup_kn_unbreak_active()
+>   cgroup: don't hold cgroup_mutex for cgroup.kill
+>   cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
+> 
+>  Documentation/admin-guide/cgroup-v2.rst       |  17 +-
+>  include/linux/cgroup-defs.h                   |  30 +-
+>  include/linux/cgroup.h                        |   4 +-
+>  include/linux/sched/task.h                    |   1 +
+>  kernel/cgroup/cgroup.c                        | 500 +++++++++++++++---
+>  kernel/cgroup/freezer.c                       | 249 ++++++---
+>  tools/testing/selftests/cgroup/test_core.c    | 154 ++++++
+>  tools/testing/selftests/cgroup/test_freezer.c | 108 ++++
+>  tools/testing/selftests/cgroup/test_kill.c    | 127 +++++
+>  9 files changed, 1023 insertions(+), 167 deletions(-)
+> 
+> 
+> base-commit: 7e16ab5a117a40032257a6bdd8e47e9cdacf4dca
+> -- 
+> 2.53.1-Meta
+> 
 
