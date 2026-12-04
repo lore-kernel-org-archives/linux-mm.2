@@ -1,108 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE7CC606A334
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:22:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8040606A33A
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YO9UJ3K/
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fmpByxjK
 Received: by kanga.kvack.org (Postfix)
-	id 6473C6B05B2; Thu,  3 Dec 2026 22:22:13 -0500 (EST)
+	id E11BD6B05B4; Thu,  3 Dec 2026 22:23:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5F7AE6B05B3; Thu,  3 Dec 2026 22:22:13 -0500 (EST)
+	id DC1E56B05B5; Thu,  3 Dec 2026 22:23:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 50D706B05B4; Thu,  3 Dec 2026 22:22:13 -0500 (EST)
+	id CFF736B05B6; Thu,  3 Dec 2026 22:23:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 362296B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:22:13 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E37AE140240
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:22:11 +0000 (UTC)
-X-FDA: 85504852062.10.E6461D7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id D5B9F16000F
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:22:09 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="YO9UJ3K/";
-	spf=pass (imf08.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A2E8E6B05B4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:23:14 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 297E91A024E
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:23:14 +0000 (UTC)
+X-FDA: 85504854708.09.D5B9E3E
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 0FAD280007
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:23:11 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=fmpByxjK;
+	spf=pass (imf02.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796354530;
-	b=cHaLt/+YMAQiPp0hNhbyZE36cVQaiyVIenFa0DTas0xk3KIKC8caTdndbS97PU1XeEH6q8
-	cxZabg0jUpXq7TkvcB1G52GF3VsuI67TX0McKP7Jqrbo61BG16zANlwBux6hkBhIPMqlmT
-	tr92ExhpWX/0MZlsczt3KvmX9rYJh5g=
+	t=1796354592;
+	b=TpBQbMGNMuyxivs00BQn3NQ+yzooJ5MehKTAWNbweqwnUdRcf3AHxgQfz5TjNgE/sEhxYJ
+	bsZ7CHQKCHS7dAqnkF0V+9sXc0UI1O3OGGb3hBqoDP792gDkoUzJeRIBuSEsXgffwhFhIk
+	A0JfbC9BCcUMMiP8+M1iQ+quD2a0w8A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796354530;
+	s=arc-20220608; t=1796354592;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zylnNX43svfN0jRa0zz+ip9xcGxd8hNFlTfdyTHavjs=;
-	b=JaAWnMiLrtgtk+9jG7biPegpIMbPuHnqkGlERlNw6Df+LA2ZKh8OhxQ1G1AUdXf3UbBLxP
-	7AMu9iSQzPMk+p0+cRl7LeySNMs50cPKwL1G+RBFRT3pFoaK1GlZzSuP9CeQeQ5g0pRfEp
-	9Otp6BIWkbgiu7p7yyS2mJNq7vgL3lg=
+	bh=56FneCIReiUYhkPMhZZUNyJr0mfy5pAYJj1WwXeo3l0=;
+	b=ysj4lQyhMZAL2Gqtf5vHYyX//YGcyCY1daalMABKvNURWCmTPomRDMW6eOpl/GYSb9SDNT
+	+ntkJhM99L6xwkKDSLl5QKS+zkLiOFbckInSHIp7Bsilr8/mPK7FTaAnzMvVExfXbbItX6
+	/vU0pyX+nlmhkBx3izzT+mFTDKnLteg=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="YO9UJ3K/";
-	spf=pass (imf08.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B2C32457F6
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:22:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DE491F0093B
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:22:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796354528;
-	bh=zylnNX43svfN0jRa0zz+ip9xcGxd8hNFlTfdyTHavjs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YO9UJ3K/pRl367srBreF0++dI7BQqY97u29IIx6zg0HorcuNmhGj0GyVqLzm53sxE
-	 rbSInuZsARAApgXFhEimpya4u/pvfb20bHarcj3VSTdSZDp4XSroypUlWg3AAt9hzr
-	 AGpzF/1MaRdBukmTgHT6HZgqlvQj0mTGWF9BsqkDB8pq4qRNvd5k72UYCCLibCfvUT
-	 /B+EX6MsJPzHWKYw4CCk7xrMjH8sA4vK+jtlyE26fqObBMtIbZ1/aY5ddmg3bwZN3j
-	 PYzlMVbIHAm3RgTlmKkScOtAcjmtGxyeGP7WP2yursSAQRJJtDvHspUnrWt7U13kL5
-	 wI4HrGb4+B9vg==
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921e49d62d4so867316d6.0
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 19:22:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH82gvQ3qErCNJGGYHmSwk450ZUDfq4a1Uj0ZIDotTGCXLdT/tL0yBJWXN94umCfgW+tDRyOy5Eag==@kvack.org
-X-Gm-Message-State: APuU4Z+NIVpx6ZITFGBecP8xN6GaEGK3h4j1pik6rAjtfLMZMTa58MCP
-	YB4yiVcXUqoOsOAthS/uo3q9EB8s2mFYajdRQjhc9y0BpxhlrloMHul1PPbmHIXcAdEtQWnkWOr
-	0vZZKWGibPXhfdh52m12ufHd1c1/HrUc=
-X-Received: by 2002:ad4:576d:0:b0:921:152a:b102 with SMTP id
- 6a1803df08f44-921e23b9effmr12566436d6.3.1796354527822; Thu, 03 Dec 2026
- 19:22:07 -0800 (PST)
+	imf02.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=fmpByxjK;
+	spf=pass (imf02.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=56FneCIReiUYhkPMhZZUNyJr0mfy5pAYJj1WwXeo3l0=; b=fmpByxjKyUxmWjORdevFz9q0SP
+	Fmo6KcoeaCPeWwgnn4ox5ti/pNzBcKyvddk1eYRacGrocilu5y0pJ7t1zBOHNQJ3/3Jh0AuP6Y5Xb
+	LZ6qUzrnMv9sCRTnhp8Tt2mMfQ+spBSqTsXxX2H+3IPYEMv7uchSG8+IyRxwKdbiBJ70/qqSZ/R0m
+	sDYcDKZ/mgbag8hfbma8SMzexxiUSOeT8MDiT1yXQtYPu4fEsmwlYpjK7RzoNyZGzDWU399e2pGUj
+	jaCppr7nXOf4vCGnb9MBwdxSFZsaWreCldUwNlXSVhELproTBtvFxVFQvf0GHQl74YOWp5nIdgT4A
+	TRAYegUw==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZJt5-0000000GWNr-3HDe;
+	Fri, 04 Dec 2026 03:23:08 +0000
+Date: Thu, 3 Dec 2026 22:23:05 -0500
+From: "Liam R. Howlett" <liam@infradead.org>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, Jan Kara <jack@suse.cz>, 
+	Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	David Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Harrison Crosse <harrison@crosse.dev>
+Subject: Re: [PATCH 1/3] mm: gup: handle fault retries in __mm_populate()
+Message-ID: <5tquqhc2n25vmdevfqsq76ws6r2cb4ifp2b3pz4fs6mrhjgio4@uktohq7tjr56>
+References: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
+ <20261203-infinite_mm_populate-v1-1-da5f1bccb3a2@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203180253.2129141-1-usama.arif@linux.dev>
- <20261203120318.93fa59f7c29f7a030338df8f@linux-foundation.org> <ec0854ea-944e-4848-add9-061f60f5dc6b@linux.dev>
-In-Reply-To: <ec0854ea-944e-4848-add9-061f60f5dc6b@linux.dev>
-From: Barry Song <baohua@kernel.org>
-Date: Fri, 4 Dec 2026 11:21:55 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xT57UEuQbU3An9hWe+xvgQyBUOh7--OF-WjUuY52i88g@mail.gmail.com>
-X-Gm-Features: Aa3M54o-i3h4aDS_K48akcjL_PYi81-OJS7bwwITCoRD4nAsfqdcSy4a77M_Snc
-Message-ID: <CAGsJ_4xT57UEuQbU3An9hWe+xvgQyBUOh7--OF-WjUuY52i88g@mail.gmail.com>
-Subject: Re: [PATCH] mm/shmem: bypass swap readahead for zswap
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, hughd@google.com, david@kernel.org, 
-	baolin.wang@linux.alibaba.com, hannes@cmpxchg.org, yosry@kernel.org, 
-	nphamcs@gmail.com, chengming.zhou@linux.dev, chrisl@kernel.org, 
-	kasong@tencent.com, shikemeng@huaweicloud.com, baoquan.he@linux.dev, 
-	youngjun.park@lge.com, alex@ghiti.fr, linux-mm@kvack.org, riel@surriel.com, 
-	shakeel.butt@linux.dev, kernel-team@meta.com, rkeilty@meta.com, 
-	atish.patra@linux.dev, dgreid@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-infinite_mm_populate-v1-1-da5f1bccb3a2@arm.com>
+X-Stat-Signature: am3acmkapfkzadomgeu6k9e8mefw7hqd
 X-Rspam-User:
-X-Rspamd-Queue-Id: D5B9F16000F
-X-Rspamd-Server: rspam03
-X-Stat-Signature: smwpus9rurdgjk5ui8t6itdqkmj8mknc
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796354529-531476
-X-HE-Meta: U2FsdGVkX18oFjidwfdRdJB1qmzziZ8tIVPhJnwSh9t8+HkeLMwlkr82ZMv4R7RDXCQ15E03kky06/DTVl80begiIrW80tir8xn3E+1x++oCc+r2IYLJWZTaauHyYxtfupWxdHDHKqs9H0Xn6pWf58BF8/OZdMvrKzm1ns4uakYFi5S79JnoMDI+L7bFKheVdklt98lOuYfizJhO79lBmbwsfpuH36yaMuaB+mwoMzf6GXy0vjZKwYdx47KK2l0jUkboU42Aa4zEtJRPJqHbO9PrqBzY4cCtc4w5xF3JLwpyiiEt+8tTjDIF/6k9d/XHMMVvdK3iqDL90KZzcZIT0UxBHbbzQl2hyZWrtdR6JboLiJfBNYix9u4/LrX+x1OcJWgaKZzmoyeqNxrPLzIhdLSXo2vHyajN/8LS8pMMrTJavy/F8S2IF+cW5gwWr6tsTRqfCXR2qxyNyi+ifpHwkWE3h34BgvOQAM4C/3XP9IJF8W2l8LtvCNeIBh8YUlSlCfnSibTRKoyhdXWht823qfZpe0s1kgwU2M+QG1vutDsNfd3z1qKNvtOjC4MoYrr46goZwswmvI/WYTdFuBsAsYU3LV3L/mGloHI4CpH1gAyN+w1ZggqREv//S5jsMueeRkntWhX9urKRVhn7+soKJGUVwFepC2fiPIVK465qUzxyNkZg+/5IoMRHbuCt3ynffaS28VIWQCWKgq3AzJAedmnCx0dWjtJmD5Tyo5q61zPn9rGiyIj1qGiqvf4T5ttfnUXomK8wQyN9H1fNbf736RiEHAi6etEvV3wcjQLWSO3YPFov7aPbkstvdsczrkGUsUPUN89BirbrkZ6Nn56MjDVpKhcgAe5ppJLbgWfnVnUvySGktHW6Ey1wZKgB61g3acaboJ59lsxHHzU1+9FS79CJ3yxgO572GWyJ8nrot00Cyva0cbVkCDPm8k5oPQm7383jmFR02hOXJaICp07
- DBJgj960
- YP1ta3Fh5OAb1wYNRDGDqwAc8Nlm0koU72RvcXua78G52bMVSxGA6EVt0kv9fgQ/uxjamQZbMZiJdKEfPpAYoOJxoxPFNkin6sRsSyger5JfLO9CFk6VgacU8z7wrMcJKiHfPvcEMgo6KBUF6RNNEb79rqrTZlnZeJB6aygebD3/aYpTqnlQe1qyu10ZYabl4i5PkqqtxvtOvl0SWn4tpbEluKy6yL6RyIxl8iELVvG1+lA8UpKbEBDqayDu+B4yDOa+aeRrj87Lsch4aU1xIg1pbq/nbM2Ek4tHyzDRP5rMhVPV0Si9AkTDHPlUsiMg+hWxf19W/lmqNuKWxVvSa9Ent9eRg97ObQsUzzTnWgY6fEr7SzFU0jsPkwQWbWmGfq6VsmIRkGfUm3D6F+smnH+UauISdr7GtD9t77slscKcFeaUctVVk7b8nxBkyWIkjSam9+yHHwv76jrCHb/FAD+UJuHHtqIhxU/4l0HN0e+clmCbJFCfxuZDS6xahHGs9BZk9A+5ITJp2ZxWIgcIZhc0ckf2KaH9u6SzE
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 0FAD280007
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796354591-137824
+X-HE-Meta: U2FsdGVkX19gNEd0Gflk36TP6RbGqGu3DDQz6IF7vQVbOvPWrGf40IHT8tPAfKIuJ7+4gmifWgcwJ1O57Jvx9hibeG2XgFKkiwf4L2re5OUQYOoewpuFNVZSUQVIRYSLYm3Mu8BTZnisDCzv7D6GhP5BNbc/VCwNZOpAIXN3eZBgC0nOyyY2u4CesrPoH1LQuOBim688EbFdjs0k6aXDZhbAdlIWPvupnzizmt+ruB8ZxRLW39GGrNZ2z2R2+WKMopJXrpUjfgXi3fDQWwgPfBTtUecFUh5ShYITSPwZnAJguBBPV79Z4heVTnsBVOvPLIKhn6aacMEo3y/rGbnynz8x42dHGMT8YuYqD3uowE/VNuLxGMeOA/E5HbPVdoBncyegJ90gvp6nQBbWQ+QT2CZ8E2qAfSql9aSbR/lr3dlChtRJgugIC2oNaX1HXdOirv2yL6oc7s3tzj6oXUX6JUxIr/puryqk+8YHh4Ddfopyn42Luxt7k/QHHzurMyaA2hQhwuEU8MpIv0TswuVgzogP/pRDRKO+UVxnFAu6TJZ475pjb/smCWr4H+/rLMbJRo7K7/xPUyaQCk8K9iayTR8qGhbP4KeIsm4S5vqidNYeHG9v67iQgM2IAluhkeSvMt81zlOE1Gwov5liV/h3wEZk/auOhto/8wKXRHeOFqDYwHR7uSWVMab6/jGQwYxz79YXMwL6kLIZGtRJmLnO67NjMZnrm6VQ2rIN85TMD6JVFi/lbayyH8HDTeoKb4kIjcieVrDtq6An8o/5GVhEoqY2bsVIhItTnLucw1RWcmo1rONCFTQ0/d+E4HllP/+0zL0cCzoyLJO0fZNJz+85Yb/oacOEcYVS39KSCWbPqtoyQiVEbdcPMzgRBcIw0JoX32pQQbX2BUHBLF2wPPJqZPeY4D1NaEP5HI+BPybTTE19vqzt3UIqotmy+tt2/2b8ySpz+GTIU+FD9S8FaZ1
+ lovNjAij
+ +7u0U7EazyzRfp+chRujpkVFLbvyHiGMrtpuJ7NNpaqNzFi+EgbXoSEbQWyLvqhtYA3Md4Rkkl0ymBcj8Pooa90i536gOr46j35j8g0Faep9HLkjnYGh89f9XZLpxAjKm6JHNk8xg2zfHAI/5hAsj+IZKqbt/MCT0H28MbI1pZKvfKZ7v1ygSutBXuIBtIeS3oNnykqX/oGV591RB/s1fDhK/5J02pTy+ms14uYZBwaeEyb6bOtmylfpZIIzPvoQIgsfeyYTFy/Mon//dMwTozjwxwL6ElvYrbOTqSnsT6YObjBg8au9SXfdWD189XMXuxZa9upwWfLArsGXpYL1VRoyRpvwmYmLpYXhJZx2eZwDWPHxbdvq2Wb472DwUrRBz8+N+qSehhojdCVX8RsvgCVOMZNwWxFubVUrPnGPaupHcAPyT2kcu4a0btz7fRq9Jcm21U4YInAfixYIL8rbZHiJWYhvmoTHnfpqxcH1VgYMD2nl7+imL/HSkeSsXiqJfU32iKNEANhtfOISuBxxeBunHUN4wn0uoPBur5eJsEg7jikSbe72HYqTqUj9+PT8YGaeIegmCACcKZqBlyYCw6IGBBFPRMoWmgDxp+NUs9CKZYH0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,49 +99,131 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 4, 2026 at 4:07=E2=80=AFAM Usama Arif <usama.arif@linux.dev> wr=
-ote:
->
->
->
-> On 03/12/2026 12:03, Andrew Morton wrote:
-[...]
+On 26/12/03 03:17PM, Yeoreum Yun wrote:
+> When populating a file mapping whose reads repeatedly fail,
+> __mm_populate() can retry the same page indefinitely.
+> 
+> On the first fault, filemap_fault() may drop mmap_lock before reading
+> the page and return VM_FAULT_RETRY without reporting the read error.
+> __get_user_pages() then returns the number of pages processed, which
+> may be zero. However, __mm_populate() retries the faulting page without
+> FOLL_TRIED, allowing this sequence to repeat indefinitely.
+> 
+> To address this, track whether __get_user_pages() dropped mmap_lock
+> After reacquiring the lock and looking up the VMA again, retry a single
+> page with FOLL_TRIED.
+> 
+> Fixes: 6b4c9f446981 ("filemap: drop the mmap_sem for all blocking operations")
 
-> >> --- a/mm/shmem.c
-> >> +++ b/mm/shmem.c
-> >> @@ -2570,8 +2570,8 @@ static int shmem_swapin_folio(struct inode *inod=
-e, pgoff_t index,
-> >>      /* Look it up and read it in.. */
-> >>      folio =3D swap_cache_get_folio(swap);
-> >>      if (!folio) {
-> >> -            if (data_race(si->flags & SWP_SYNCHRONOUS_IO)) {
-> >> -                    /* Direct swapin skipping swap cache & readahead =
-*/
-> >> +            if (swap_entry_synchronous(si, swap)) {
-> >> +                    /* Skip readahead: synchronous device or zswap */
-> >>                      folio =3D shmem_swap_alloc_folio(inode, vmf, inde=
-x,
-> >>                                                     swap, order, gfp);
-> >>              } else {
-> >
-> > So I'll add this as a squashable fix against Alexandre's "mm: bypass
-> > swap readahead for zswap" if that's OK.
->
->
-> Ah its not really a fix, it can go in separately.
+Cc: Stable ?
 
-I agree this is not a fix. It's essentially the same thing in two
-different modules.
+> Co-developed-by: Harrison Crosse <harrison@crosse.dev>
 
-BTW, the do_swap_page() change is still in mm-unstable. Is the
-referenced commit ID stable?
+You are missing Harrison's signed-off-by here.
 
-I checked today's mm-unstable and found the following:
-"Object 7ed825f0f766 is not on branch mm-unstable"
+> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+> ---
+>  mm/gup.c | 27 ++++++++++++++++++++++-----
+>  1 file changed, 22 insertions(+), 5 deletions(-)
+> 
+> diff --git a/mm/gup.c b/mm/gup.c
+> index ec0bc9920216..d2ff0b667e37 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -1886,7 +1886,7 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
+>  }
+>  
+>  /**
+> - * populate_vma_page_range() -  populate a range of pages in the vma.
+> + * __populate_vma_page_range() -  populate a range of pages in the vma.
+>   * @vma:   target vma
+>   * @start: start address
+>   * @end:   end address
 
-So I think we should update the changelog to drop the commit ID.
+Please add @retry: to the documentation, it'll create a warning for the
+docs people otherwise.
 
-Otherwise,
+> @@ -1905,8 +1905,8 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
+>   * If @locked is non-NULL, it must held for read only and may be
+>   * released.  If it's released, *@locked will be set to 0.
+>   */
+> -long populate_vma_page_range(struct vm_area_struct *vma,
+> -		unsigned long start, unsigned long end, int *locked)
+> +static long __populate_vma_page_range(struct vm_area_struct *vma,
+> +		unsigned long start, unsigned long end, int *locked, bool retry)
+>  {
+>  	struct mm_struct *mm = vma->vm_mm;
+>  	unsigned long nr_pages = (end - start) / PAGE_SIZE;
+> @@ -1949,8 +1949,10 @@ long populate_vma_page_range(struct vm_area_struct *vma,
+>  	else
+>  		gup_flags |= FOLL_FORCE;
+>  
+> -	if (locked)
+> +	if (locked) {
+>  		gup_flags |= FOLL_UNLOCKABLE;
+> +		gup_flags |= (retry) ? FOLL_TRIED : 0;
+> +	}
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+An if statement is longer, but worth it here, imo.
+
+>  
+>  	/*
+>  	 * We made sure addr is within a VMA, so the following will
+> @@ -1962,6 +1964,13 @@ long populate_vma_page_range(struct vm_area_struct *vma,
+>  	return ret;
+>  }
+>  
+> +
+
+double blank line.
+
+> +long populate_vma_page_range(struct vm_area_struct *vma,
+> +		unsigned long start, unsigned long end, int *locked)
+> +{
+> +	return __populate_vma_page_range(vma, start, end, locked, false);
+> +}
+> +
+>  /*
+>   * faultin_page_range() - populate (prefault) page tables inside the
+>   *			  given range readable/writable
+> @@ -2028,10 +2037,12 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
+>  	struct vm_area_struct *vma = NULL;
+>  	int locked = 0;
+>  	long ret = 0;
+> +	bool tried = false;
+>  
+>  	end = start + len;
+>  
+>  	for (nstart = start; nstart < end; nstart = nend) {
+> +		unsigned long populate_end;
+>  		/*
+>  		 * We want to fault in pages for [nstart; end) address range.
+>  		 * Find first corresponding VMA.
+> @@ -2058,8 +2069,14 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
+>  		 * Now fault in a range of pages. populate_vma_page_range()
+>  		 * double checks the vma flags, so that it won't mlock pages
+>  		 * if the vma was already munlocked.
+> +		 *
+> +		 * If we dropped the mmap_lock due to VM_FAULT_RETRY, retry only
+> +		 * the faulting page with FOLL_TRIED, so the fault handler
+> +		 * reports errors instead of making us retry forever.
+>  		 */
+> -		ret = populate_vma_page_range(vma, nstart, nend, &locked);
+> +		populate_end = (tried) ? nstart + PAGE_SIZE : nend;
+> +		ret = __populate_vma_page_range(vma, nstart, populate_end, &locked, tried);
+> +		tried = !locked;
+
+if the lock is dropped and another thread unmaps or moves the page, the
+retry will look up the vma at or after the start address and will hit
+the wrong one.
+
+The initial patch saved the retry_addr to avoid this.
+
+>  		if (ret < 0) {
+>  			if (ignore_errors) {
+>  				ret = 0;
+> 
+> -- 
+> 2.43.0
+> 
 
