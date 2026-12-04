@@ -1,68 +1,68 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDDBD606A334
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:14:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDF1F606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:14:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLzYzWcV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mrk8baYk
 Received: by kanga.kvack.org (Postfix)
-	id 421BC6B05B7; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
+	id ED0CD6B05B1; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3D28E6B05B6; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
+	id E816C6B05B6; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 30FAA6B05B7; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
+	id D96806B05B8; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id B410F6B05B1
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:14:41 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5346CC029D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:14:41 +0000 (UTC)
-X-FDA: 85505891562.16.3CEDDB2
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf07.hostedemail.com (Postfix) with ESMTP id B403A40007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:14:39 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JLzYzWcV;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B509A6B05B1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 41BE21A030C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:14:42 +0000 (UTC)
+X-FDA: 85505891604.05.81EAF53
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id A2D22100007
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:14:40 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mrk8baYk;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796379279;
-	b=bn8cZaX0xkJBkTPWm1AP0bla/bwWVzaTqdCcgFPBJcQ4SQoUj7kZ3lkwqveeYKPeErlb+v
-	FLgHWmzDrw1V3DFciuhz61i7v1vJeaGBX5gTOFb6V1EiGFwQw72vlqW7+WiuNTEbyRJwGQ
-	heE2G+cysiGreF2n7luEG3KP0xQJWT8=
+	t=1796379280;
+	b=KO/N4Rdywp+3hQLVNGYNLDUe8eVpEKf/Ed7i+voMBq2bmYztOH12i2iDVDNqCrhXwUrJcW
+	XuciDvZJuFhKYQqmq8VEMLhJZgWiWVUzcZJYMT1JYJHwhlFgDeYa5Rz+w91rPzfg98JDTG
+	FAMlbvtT2qNQhvCCwGiLdbgPeWAwCEE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796379279;
+	s=arc-20220608; t=1796379280;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+XYdNxd4Q5Tz077dD4US57WMEdMSX151LqYjHvQ0H1s=;
-	b=sp001IVb4hgp9Cc4R0CUNPPP9S3L0E5uk7mz+MOb3q/OMFzHHh2qCKJNMbHvM8N+8GWU8/
-	JTgnZy/6TTEt/DHDTKJiVfCleFl3w4g/OEp4qO91LMH5aEi/KmYjtyKHs7PIhT8d/jy0Ho
-	qHoSYcSeYcEFUEkqN5QguJCsx5g57Oo=
+	bh=YmW4ZDpdxXtJ4fFSy6jG5570SDNKkJvwPYHkco1+m+Q=;
+	b=nc+VY6SWN4bs3gvUbqONcj6nomKxzc/JbsKe82QsQpxAESmAKgAy1Zx8y8ePKkMC44aII+
+	NNrnjpmO8i6m15+iprgL1EgZqWmaoP4XP3mISZu4nJGUqh9+Ef7VqiUqyGvS1uX/t6DzZg
+	x5mBuNphxL17/Tpf9Cmg8qejEP+b/Sg=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JLzYzWcV;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mrk8baYk;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E7E8F62363;
-	Fri,  4 Dec 2026 10:14:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 140201F000C2;
-	Fri,  4 Dec 2026 10:14:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id EA5CA4454F;
+	Fri,  4 Dec 2026 10:14:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D0671F000C2;
+	Fri,  4 Dec 2026 10:14:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796379278;
-	bh=+XYdNxd4Q5Tz077dD4US57WMEdMSX151LqYjHvQ0H1s=;
+	s=k20260515; t=1796379279;
+	bh=YmW4ZDpdxXtJ4fFSy6jG5570SDNKkJvwPYHkco1+m+Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JLzYzWcVNg5X9+3KnLr77k8v5tDOJXmD50tMm4l6Jdvw/dRdwBfBJUae+h2ZDfCfT
-	 K3JlV1q1CB4w4vwD2Zjs97iUL0283KtLMqNOwALqRc4kKoXODSLLQ9Nd9U6P8wnTNh
-	 +ENm9FrjkKczYrv1jrTCI0pcDwW5j0iIwweF7jos/I7R3IV2GufJkO+HR7/sd6JifR
-	 Uzmv6Lpp2mkjtW9vcFgj/vFI1GJKeMq5+DygbMdrpT83R8bacebR/6likIT30p2YiI
-	 kuIfH8UZR65RLAxWcwLIgDXOLMLdlz506NXkC0QJsgGwAvIGT9Y07Im/NATj7hraaR
-	 7ZzrvWaJJsC1g==
-Message-ID: <sashiko-outbox-249581@kernel.org>
+	b=Mrk8baYkfzXAuxMS/k8tWZ+HFC/QDwwtPiI2pvE4v/pd/SGIuBPHGTqZLOxolY+VO
+	 W+7ZTutgyIUg691ijGXFxyoQ3EFdl9U3kpua2kIU8MFfkvXQhMOnEcj94F/RzaX6s7
+	 iCJfwl7NJvIXt7XgY/CQD6SDElIlUB+fthdIVwkpze7xWVvXjcuvPN6KnC01682eKe
+	 g/DmvU2hj2K2C97cOcPCRyUnbQ4wC9sYvM5twbnPNZRPlLWANMd45ek4Mkz2Tm9cxu
+	 bYm/AJenmy3Mk7G/sfNKuWBW6KI2N89znASwcNaKyw8XKW5lKczWp2C0sCdrsoAgdJ
+	 qRIdcRCCWzScA==
+Message-ID: <sashiko-outbox-249582@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 3/4] zsmalloc: add deferred threshold compaction
+Subject: Re: [RFC PATCH 4/4] zram: add compact_threshold sysfs attribute
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Yosry
  Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Barry Song" <baohua@kernel.org>
@@ -70,24 +70,24 @@ Cc: "Brian Geffon" <bgeffon@google.com>, "Minchan Kim" <minchan@kernel.org>, "Ri
  Chang" <richardycc@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Chengming
  Zhou" <chengming.zhou@linux.dev>, "Xueyuan Chen" <xueyuan.chen21@gmail.com>, "Xueyuan
  Chen" <xueyuan.chen@vivo.com>, "Nanzhe Zhao" <nzzhao@126.com>, linux-mm@kvack.org
-In-Reply-To: <20261203101411.3609533-4-senozhatsky@chromium.org>
+In-Reply-To: <20261203101411.3609533-5-senozhatsky@chromium.org>
 References: <20261203101411.3609533-1-senozhatsky@chromium.org>
- <20261203101411.3609533-4-senozhatsky@chromium.org>
+ <20261203101411.3609533-5-senozhatsky@chromium.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:14:37 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: B403A40007
-X-Rspam-User:
-X-Stat-Signature: qpd8ynojq9okohgszyic4ymywzgenm7w
+Date: Fri, 04 Dec 2026 10:14:38 +0000
+X-Stat-Signature: 4aayha31qdx5kp95d4bxa8y58zbtrz3o
 X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796379279-170255
-X-HE-Meta: U2FsdGVkX1+pgNKvgJiCNCuGje7a1otZbDfN2UlznaeQTkUUNbh+03ZbxybcdoUDJ7FPtn6Ug4/IXPUL11cEtgbctaSuDS5K2mMoA1RZwW7Y5SXEiGsA0iBtzSERrm49EMLdsSrwRiry61FrJvVxSBQeGMNtwdxokmRbTTMUGi6QcyJrLJaIpzHkJqBZunC1eQSGpJH8FpxJt+12KeEIVq+SjUwaBina3avouPRmbEc/+Z/Ta8djnc1yoONCbOHiG4oR8ZL0eeoHnH+8G6+kjfy4f42VjSUMgHM3TSX/2MgNS9SU0iMCz3Ihhr0UR/aVL9gLHmCsTiF7/jqrnv57Ok8SYR6GnTlGKpQAh3IBwYsAKPABJQV4Oqa2zyu46ki0cS9D5W0V2fTxogaUMrTiBokDz+h6xBNMDtg1Mcc6rOaJjw41pCwkW4aEKTORWd5d/jdpSPONYB5n2dRmFmLMdeogwUHuCHpbtznOlBBZr85MyxV7hLxgHDeIpR7b/HTkv2DsKH9voDbmBd+KSEoWzf82AWP6Ioe5REE4C23r0OKsL/n8OkDpiE3Z4PRoIyw94K0Si/ReVGukdbKElFcwY06m8/iB7aJElAroxoAQTZYr/44t6rVSAdF9l0chWTwUpFlSZ5EXtrXnWs+omaRBGzAJ6LzJXwl9aSyn6kPlm7MSCpFAASOFJDn6D97Jat2Wl5wv9UfmwRwimQ+LlkKz6IJtrEIVQlnO5nO/v5M17Ek7gQf+6L1EPMaE99dHPNL6+U16Dh7TNY6grpVzsFNvR+/VaxtBOl4g4VV6hm59LuqvMdS7IzptpXw36E8i8M+WSbTHfmwgvy6p4tabpo+NB9fabzeF1t7u0dQL0dO58fWwGDsH4UqOe5KZy05mLAvwTEsY4UIjAiESUxpD3offD+e7tLxc2Ixzs/R5yXx1VhKyMQkD5pN5u6bQnA+WAQdMDOu6eDKO9pb2XtiAVOW
- o5YGdj0R
- wM8YvDqTtdBoTrxO0NxZzYCwjscEgEoo+nYKNYE8Ruo07HExE7jqbi3+zBg8/Gte5tv2hDfwQs2PJ0CbmdPZEKSt/mKCPH8zz4JlE98sZfKydmuMsUSqA7yqwDf0nraLA0IC6hdLCIahSO5NbJlNK4GoVoBWxub6iWcFIodZScXiGypo3oEkJfxhOr0MEREJWsV2sOdEYQp3nrypUVue7SBmH055AQB6yBCsNADESGODxeFPEvcRMUtDv3KUobPByKQwZwwekY1NyQsEUdQ/aDO4UvjchfS5bRrHIsOgNrwL2AC/7x0x3k3vFm5A5eNPJ1C09VqbwLL0aXmI8dj/Qxy8VcvPd4cEJo6aD8d7+8COJUHwW3yBRjt1Cn5izpQl3XofA8e6MYOWHwvo1QN+iOaoJz9cBc4ClQ9wNCpmuRRfakQKd9ebOZ0fOemzst91HA3VlDnWyBw5UBgnb5lk8ROQ06XkZ1AS8+iQTxCPTI29J1T/HrC+Dv3wg45j1Tki73aXMXaZs2SzZOQl3SF7t6iQRHs4Kv+jb+ESJknmJx3sn8lqR0klyYhuahLGAuouyNMU9/VuGLCWLh0gb7d283t2rHbkapvIhGRqpnqnbaw+Tquj4XnuC6b6mVg8/lwwacqySalJWhND0fKUReQNfD6OpdbvrufOo6o+yfDqkFz8Gky3LmgtFr+HM7AgaDNkStSGSu5FlW+C6eQDFCY4tcIEuleGCpbH9pGDmJ2aze1cpAx0pRBinvRzHp8pA5siGbaW++WOhfP9lw8mY2HbSGw6un2EvFx4porUiLtwooKfd1/sG+CR8MF1he/6KGD+0rwzErCzKavGWih4RjSKa9c8fW/2tnmj58RJ9RaxT2QAQSG4smanBcV87A2PG31xXLMbByL0wQQ1hPrCiKj9BXaG1ejgRfK+h0PjcHDMt4/dSQWV0U7LC2HhZ/w==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: A2D22100007
+X-HE-Tag: 1796379280-802255
+X-HE-Meta: U2FsdGVkX18Iw6IPVGHsdFYWb3JYAgD2onEd8Nb0wIwm2RJbZTsxiownqr9nYGYwYpzy3VDiZmoLizQ15w482v0X/hvukX6dSMvt7G6PmaiTCJEH5GJy1RU9KSWuqot1dFTKkxr6zXgV/gEFzDtbznmmb+29QuilCbxJxGe8NYuBts3qarUVgd/l0nEHgG5BFHHXRG/MDsxTKcL3jb1cvWzfpVPcV3611BWj/Q3T0BI5TVEeWc0N8BWDTxwvCirGcTeJedysBiuoO1KOOYNm7uRGX6xlL9xcUw4L+ggp0zHexrs67jq0DjQA8aWMuwWSEqurfve7C21i8c6OEM4VDEFRoTYpSZxhcq92BuRfgJDX7noW7PWVH1XCYD9wz8K1nJ8ErADrb0YxmPtwTW4BaYv23eTFPSegdWqXsZs+uZO4wg5SWozoj1tL1rpreHyit/T1tuzixp/pq8+doj8kH5C8v1TtOofrcpWnwAesIiWdpw44IZNeVCdGnINNMqhGtrVZeOQNyios1MXBngYhpM/TQSzpmcT1L3Qe9Smaq5NN+oHOa+xTC0Od21H+guso1Mrx1TdRNDq3TdPZQy4XPUG/J3BY34NEKg7p2IFTwAHC353qx8U+UC4Lq9WIO6VfwHdIIP4FosfKa0AE6TCTQPiWiCavJiKk6o+xMHfj/lC44chsVFXg0rY1T0jI0O1QqLyWvF96i79o+JCRf5zjor/vA0FXjOr6todBSTUstpRggzsIcjNnj0ELgv7Lx72yop7zS/lFiBEkTacBDJA10KJVf5ASV48QC9dX6ge7J+nyilwQooFiLl9JwZSTeARRnYzFAvnVcPTKRaAs7Or+u+c0D4i/Z5x2xmXMmcFhF72baWN2j8zZKEINWD+410zMPNblUDt0w4c+cFAHJQUZztzD58HOd9HtbcU+03WvC0tc/mL200LFL3miOm2G9y5NuMo4zoHy4ToUckb6mFi
+ PPgfAHC4
+ MO8ItUQCQmiSbiTelBj8I4eao+VFLl3VevGL+uLdlMHko/onr8qnA9pmwEbI7kXzk9ur1ngiyO16IfxLjrkfj61jV9Gr/FHI11/1YvKesIfjO5fL53GjBSJ2Fu7AkvjLHR9waUOoW09zj4xFZxQl1sYCoTF134ZIcAw6cZs18L+rXkGHo2Gma7Ctyc6S50IQz2coikaluE30BPZIzht7whSma0A2dtkDEgMomu9GLRJQtglQGF3EVPDq3nYKrU3v3fRhHs0yVrhzb4rdRjPdW4AgFZ4pZDdkl8iqFy7y9dLayfPXUCzSmEmT1l3S61m1AfhRpde0TvYOb3aB2/3GaUMNaCq8NKriNdvU8tFCSX9t2Z43dFFyFV7i5gyiQnxfYICzfRRfCA6B+YfCdp34729Dk6AjP33z/XXcXV+uVBsNytQAZ30wlWDlBL0U1TxQse9a1SKqHVOZGqtlwIwdjM5fFE/wgj28fQz+yldJjFV2kZ6AFF+2wcGS5BiESqcTMlAo639dP6F9uFXoUk3nTZyyyud02EGBcy5d1Bte1ndHF774mpM0fpt6y/4fUrrGXze4NfV4nAuHLjZcM2xQj5Jm+HBOy0qpoepswiFWNmWcYctE3qvEE9EKDK728YeyBC2MOafyXQZXnCao9Y+iuvXET+c9M78eU/WZyLSSPjYVsd8xPkDbLJEzh9s7h6r3IZJhf82mhZVQFwfKNfId0CfbWgbOTQPidcRKXYUjoosczsIwVJD+wuQGflzReW4p6KIHgiK+VV5Z4UtGOdbNAmqqHeVny4XAh75Kdl3IzocA6huPAIV7jdSpPJ8+YCdt+LE3H4s8nsrfQnQ9ZWcamvizivm+feNJVgHXzbGyEBkJ2bV4jjzPvjHJbDWa2r+CIds71G6duYTA+hVFsLjDocMuAQICo5U/UMDFrqC08dsw90Rj0LW0XlDrjaA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,126 +97,50 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] zsmalloc: zs_set_compact_threshold() never schedules
-  compaction on idle pool
-- [Medium] zsmalloc: freeing whole zspages shrinks total_pages without
-  scheduling compact
-- [Medium] zsmalloc: false sharing between pages_allocated and
-  compact_threshold/work
-- [Low] zsmalloc: zs_set_compact_threshold() lacks kernel-doc and
-  changelog coverage
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] zram: compact_threshold ABI doc uses internal macro and omits
+  valid range
 --
 
-commit 6c8a6f9143072a471636aef6ee685db38822eec1
+commit 45192552c92b313d87a6a0c3bbe74b27e88a52d9
 Author: Sergey Senozhatsky <senozhatsky@chromium.org>
 
-zsmalloc: add deferred threshold compaction
+zram: add compact_threshold sysfs attribute
 
-This commit adds per-pool delayed compaction work queued after partial
-zs_free() calls to compact pools whose reclaimable pages exceed a
-configurable percentage threshold.  It also exports
-zs_set_compact_threshold() to adjust or disable the threshold at runtime.
+This commit adds a compact_threshold sysfs attribute for zram devices to
+configure zsmalloc's deferred compaction threshold at runtime.
 
-Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6Ok=
-fEfsmJHzDHLPS3FCUQg@mail.gmail.com [1]
-
-> diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-> index c0bad8214853f..6c9211d1fae09 100644
-> --- a/mm/zsmalloc.c
-> +++ b/mm/zsmalloc.c
-
-[ ... ]
-
-> @@ -276,6 +278,8 @@ struct zs_pool {
->  	struct zs_pool_stats stats;
+> diff --git a/Documentation/ABI/testing/sysfs-block-zram b/Documentation/A=
+BI/testing/sysfs-block-zram
+> index 1ea9018a627f2..84a924f4e8d28 100644
+> --- a/Documentation/ABI/testing/sysfs-block-zram
+> +++ b/Documentation/ABI/testing/sysfs-block-zram
+> @@ -57,6 +57,15 @@ Description:
+>  		allocator zrm uses. The allocator moves some objects so that
+>  		it could free fragment space.
 > =20
->  	struct dentry *stat_dentry;
-> +	unsigned int compact_threshold;
-> +	struct delayed_work compact_work;
->  #ifdef CONFIG_COMPACTION
->  	struct work_struct free_work;
->  #endif
-
-[Severity: Medium]
-Can placing compact_threshold and compact_work here cause cacheline false
-sharing with pages_allocated on 64-bit 8K, 16K, and 64K page kernels?
-
-On those configurations ZS_SIZE_CLASSES is 256 (8K) or 257 (16K/64K),
-putting pages_allocated, compact_threshold, and compact_work.work.data in
-the same 64-byte cacheline (offsets 2048..2111).
-
-Every partial zs_free() now reads compact_threshold and
-compact_work.work.data via maybe_schedule_compact(), bouncing that
-cacheline against concurrent atomic updates to pages_allocated in
-zs_store() and full-zspage zs_free() even when compact_threshold is 0.
-
-Aligning compact_threshold and compact_work (or pages_allocated) to a
-separate cacheline would avoid the contention.
-
-[ ... ]
-
-> @@ -1498,6 +1505,10 @@ void zs_free(struct zs_pool *pool, struct zs_handl=
-e *handle)
->  		__free_zspage_lockless(zspage_to_free);
->  		atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
->  	}
-> +
-> +	/* Created a hole in a partial zspage, check if compaction is needed */
-> +	if (fullness !=3D ZS_INUSE_RATIO_0)
-> +		maybe_schedule_compact(pool, class);
->  }
-
-[Severity: Medium]
-Can skipping maybe_schedule_compact() when fullness =3D=3D ZS_INUSE_RATIO_0
-leave pool fragmentation above compact_threshold indefinitely?
-
-async_compact_pool() checks the pool-wide ratio pages_to_free * 100 >=3D
-total_pages * threshold, so freeing whole zspages shrinks total_pages and
-can push existing waste in other classes above the threshold.
-
-If fragmented non-huge classes sit below 5% alongside many huge-class
-objects (objs_per_zspage =3D=3D 1), freeing the huge objects always hits
-ZS_INUSE_RATIO_0 and never queues compact_work; maybe_schedule_compact()
-only checks the freed class anyway, stranding pages until a partial free.
-
-[ ... ]
-
-> +int zs_set_compact_threshold(struct zs_pool *pool, unsigned int threshol=
-d)
-> +{
-> +	if (WARN_ON_ONCE(threshold >=3D 100))
-> +		return -EINVAL;
-> +
-> +	WRITE_ONCE(pool->compact_threshold, threshold);
-> +	if (!threshold)
-> +		cancel_delayed_work_sync(&pool->compact_work);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should zs_set_compact_threshold() schedule compact_work when enabling or
-lowering threshold on an already-fragmented pool?
-
-Because maybe_schedule_compact() is only called from partial zs_free(),
-enabling deferred compaction (0 to non-zero) or tightening the threshold
-on an idle pool leaves existing fragmentation above the new threshold
-indefinitely until a future partial free happens.
-
-> +EXPORT_SYMBOL_GPL(zs_set_compact_threshold);
+> +What:		/sys/block/zram<id>/compact_threshold
+> +Date:		December 2026
+> +Contact:	Sergey Senozhatsky <senozhatsky@chromium.org>
+> +Description:
+> +		The compact_threshold file is read-write and specifies the
+> +		zsmalloc pool fragmentation percentage threshold for deferred
+> +		background compaction. Default is ZS_DEFAULT_COMPACT_THRESHOLD;
+> +		"0" disables deferred compaction. Can be changed at runtime.
 
 [Severity: Low]
-Should zs_set_compact_threshold() have a kernel-doc comment documenting
-its parameter semantics (0 disables, 1..99 is the pool-wide percentage,
->=3D 100 returns -EINVAL) and its sleeping contract?
+Should this ABI documentation state the numeric default (5) instead of
+the kernel-internal macro ZS_DEFAULT_COMPACT_THRESHOLD, and document the
+valid 0-99 input range?
 
-When threshold is 0, cancel_delayed_work_sync() sleeps and cannot be
-called from atomic context or while holding locks taken by
-async_compact_pool().  The commit message also omits the new
-zs_set_compact_threshold() API and ZS_DEFAULT_COMPACT_THRESHOLD constant.
+ZS_DEFAULT_COMPACT_THRESHOLD is defined in include/linux/zsmalloc.h and
+is not exposed to userspace.  In addition, compact_threshold_store()
+rejects values >=3D 100 with -EINVAL, so users reading "percentage
+threshold" without an upper bound will get an unexpected error if they
+write 100.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203101411.3609=
-533-1-senozhatsky@chromium.org?part=3D3
+533-1-senozhatsky@chromium.org?part=3D4
 
