@@ -1,111 +1,156 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FE8B606A338
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 06:04:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 025B9606A32C
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 06:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rWV0StCK
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gRkDn+eh
 Received: by kanga.kvack.org (Postfix)
-	id 101E16B00EF; Fri,  4 Dec 2026 01:04:06 -0500 (EST)
+	id 243906B05B2; Fri,  4 Dec 2026 01:07:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0B32C6B05B1; Fri,  4 Dec 2026 01:04:06 -0500 (EST)
+	id 1CD136B05B3; Fri,  4 Dec 2026 01:07:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EE3B96B05B2; Fri,  4 Dec 2026 01:04:05 -0500 (EST)
+	id 0735A6B05B4; Fri,  4 Dec 2026 01:07:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D318B6B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:04:05 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 591A28029A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:04:05 +0000 (UTC)
-X-FDA: 85505260050.07.9AB16F5
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 94A051C0007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:03:59 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=rWV0StCK;
-	spf=pass (imf20.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.130 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id CE2E46B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:07:57 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3D78212027C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:07:57 +0000 (UTC)
+X-FDA: 85505269794.02.19EFAB7
+Received: from mta1.migadu.com (out-135.mta1.migadu.com [95.215.58.135])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 082A44000C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:07:54 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gRkDn+eh;
+	spf=pass (imf12.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.135 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796364242;
-	b=Mwnn1v+eakztun8uUuEzJx5cA+BHBuxzTc/CY9CKlzwoe6ybZzAQqJ6u24il/LRKiJn5kx
-	uOmJ76WLThYqsT76S/FllCYd/quhDeAQlKZKxLhSUWTx4gKoHwJA51ycvaN0sFKNGGapXi
-	Swpa37rk92WNDpl8Cst2MhH7y6BnAXM=
+	t=1796364475;
+	b=lIujHlKvAyoMREs6riixBVldzf3V63sJrjX8jzuNj9S5fVQy81gnt0GCAAP9NTSn/yfFjl
+	seE+V58AAQiMJEFBrqyElStBua7OTtnh1K8CKsVohV8WP+M5KEr/aN7V4BhAinEtqhCEJN
+	snO1jk9Tyo6MzuSNC2Pr1mhk6fuzzso=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796364242;
+	s=arc-20220608; t=1796364475;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mAOHDYqfW58jdJbYjXiWxn/A+6JC4fjzkR/E9fHmybM=;
-	b=wPIermKB4tBm9aGy3WTkYU8qW/W2QzapqatsSjYoiInflvB81nIAwCE8xWzKwNVAvN/nGZ
-	f3A03DUAfST5LH6M0AjUqAg4Ya+WbEjBrjRffra/1qvr0ggsswrztwvjQMngCfpOxGAJ5Z
-	gOSAf4QQcW6etRgkdwtiI58flJhuqC0=
+	bh=oj7ttRfr76Nva7TAkaGYKcQ1y2/49N5c7qpVNFIACOE=;
+	b=yo0WDA4bGy3CtU4fikgexDehmnLjFPm/6bn3RdKw8BFu4Z2PRzJPbmqezAldNpIV2dEoyJ
+	vdts9mIQm3qdxzeR/LCfMVGYZEb70XTjj4p8VhhsvaEXxMFSb3SeN5K9cE82vxMru50Ujh
+	i2MAH3glJGI0nwN5B4lvckrmRwxZEtg=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=rWV0StCK;
-	spf=pass (imf20.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.130 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796364237; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=mAOHDYqfW58jdJbYjXiWxn/A+6JC4fjzkR/E9fHmybM=;
-	b=rWV0StCKZEojp3HO6yKc//dCQFUht0ly9Wo6huPPCecXNP64xFAcZ0qQCFrr1aSTaXvzpo/7xe/kx19gdHGDpHtlYfOnXEUq3hbqPgW2OwJWKRzd8EjOiEJE/GgowAhS01Gh5e59hNjiHYcLeuAsK/nrfZJM5SKQHjRI/rrUk6s=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=34;SR=0;TI=SMTPD_---0XGGDdGU_1796364232;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGGDdGU_1796364232 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 14:03:54 +0800
-Date: Fri, 4 Dec 2026 14:03:52 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Nicolas Pitre <nico@fluxnic.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
-	Jan Kara <jack@suse.cz>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org, linux-mm@kvack.org,
-	selinux@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] mm/memory: store the PFN of CoW PFNMAP mappings
- in the anon page offset
-Message-ID: <axJXyCUYbI04U4FG@U-V2QX163P-2032.local>
-References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
- <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
+	imf12.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gRkDn+eh;
+	spf=pass (imf12.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.135 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=oj7ttRfr76Nva7TAkaGYKcQ1y2/49N5c7qpVNFIACOE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796364473; v=1; x=1796969273;
+ b=gRkDn+ehic6C+/MGaIdga1iFdRJfxzAiBoJLzBtaCk8N5u1qq7Rlxh+GjHqKHmnli6E0Slh1
+ k6BRyIrXIxQxZed9CwjHhmUZLEQxv73tWnv0KfuQhHgMfVaha4v9SCOofaHtSCHDFFjCKVAnO8r
+ foW8V4Unj/xteCmDlizIEeGk=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 344330138389be0e;
+	Fri, 04 Dec 2026 06:07:52 +0000
+X-Mizu-Trace-ID: 344330138389be0e
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 94A051C0007
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 03/35] mm/hugetlb: restore the reservation when racing
+ with another reservation
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:07:28 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0A765535-0FF3-4E75-9DBB-A2F5EF95D586@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-Rspam-User:
-X-Stat-Signature: mthuz8m1obxnqr1h6gkcjyy7qyk9r1s6
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 082A44000C
+X-Rspamd-Server: rspam03
+X-Stat-Signature: h4z4bauns3ky83ja9y1yaifhggwsxbg1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796364239-973296
-X-HE-Meta: U2FsdGVkX19KIFyFzzw2YUpoS0djBe43/OYLagsMopevWj+J/btxBF/kokiUYxV2yZyIyEH/Y73/TGxKDZ5wirmvZrIl+pZMAu1jPu99gpaozBjDKakW71CsqNcnbnlSN1YnxbHkWLtd+orkpS54eV5hb0e1deyc97FRyGjGu0P6gnCDalaxX1gnEv7CPPCsFd5EQ/zCKDEq+KBA1zafEsaUcxyFBgeZsIE8I5JGLiRQHmq4Eb8LbERIRE8D2lk+ZzW/NXOrNbtyme1SewclvD2iAeC5Lw+vRxezc6e8cJx5VUeVluRa248ZwN1MimP0IP2GvuoRJzqAWQhyZVxDAVPDbzTa9fVgBZnTfI17ld7aVrQmhgkhcuO7ZyR5aF3U+/NW6cry9eg2WM9WUkmWp3QsIa/cdwmUaqZzLIAazCQQCmGGr67uvxbqapzbzdf49TElNobjSVJWaOZxxP97psSs1QX37q4y4BLgRviqd8YVhtinYEiqs0z58xIoRZov6mODRQFysnVSNyT2sAcDj9sQTxPDCtjn4zOreTMmIRBFPI0TAa3SzZmzsWRKSZwkp2lbKHvCL1bsAmEas/JxoiU2zWLTDSrpt0ZtXOYvGNcoY9AhGahYY2L/zQPogzwVn75x3+O/ptsMLsS96/8UAlzciTptfZXgPAtbtAfmknDWvHKf7HlLCSqjyXUAhIpVUtxuf0YzqhpQhsEcOaglHGpdOlsC7KSBk3aDfgM747vUyIiduAjgfmmENAJgOyySfdar9z/biueGdfrA6ICQ0nIoz3qV9VmivySg905joEHG5cG+1prh2/hPc5JJRHQOWrDDubJ6+ZJ0eqx1WmeJtttkA5VPsDJtkSpsbitiV9AciI+8VuIAAhQsw/mywpXcGrgryf3a9ojQIod/wJz5ikgmVeyKsQw+teosPiEJLKQOc5lVMKiSKWpYZOpMqOG/bzzXX94Y5Fzerh2RNjA
- TE7W71wt
- hTWzdlAS46lZDO3TiVN7Di+37pDsixJqx+7Nt9UU7T3gIh6bNMoVCRx3SmkSYCRnBOiSil4Mldo1TyxaMYn8D6jJLn9eTc3JAXbAAy6hMP7YNxiJ/+J5DO28hq92j1HsZXxrZUCv2loqlxcxg/V14l0lCGqgnMg7duEgADP5HyAzCbOuK4fq1uiYFPfoO9Cv5Cb+jQvH8rwVpgxYEMtH8Bt2nWip3BXWRN/KqPqFzHig1FSYRVAFRrhMtamBlNC+vEYg5wfz+348ia/1Q70lv1hc/NlO5sVr2zaB7JWF7Oscfpj/iSiEweYwet/NdttqyKILoKfQPnyLlmzihxsKup390XJt8fIp1jTri1FnCOeu9ckE02xt2eeDi3Mvl18tFBOwwdKREqJzumZkJiOa3DS3DpF8SDUb5FN55Q+LxdV1A8mkvU5Nndnz3vod50VvmSPbqHL2+JK0Dafw/vBKivx/Vzf4diUOuohjh4a/1clZpWWk/6dRUv3j4kF6nRu0QxY0uedpc9k8knZAclI9LFeE+Xc1bTE+oMlX4vg9lOUgeXl+OCXUoW0cVzCH7H9qW7OgskAxcZ3nCYEtoKt7HblVJ+MgPsXLp5PO6TV6IMaN+y2o=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796364474-986739
+X-HE-Meta: U2FsdGVkX1+qljj3Xhow4AFCU5MU8v6cDZbzPATP8Dn7ey4gIkM8cyJs+eiL5JTYwGU6oaamC5FtvvpyjFZ8SVU2vpFaWLtoVpklcKhrFQdZDeVCjQWXQuWp7CFSinZ77GfQbBySwiAlI2jeqyaPbJZt8K4o9UcjIdfdNwyHNbfvoUTZvKWd2XsbR8ItMHyXI6L93eiPkBH7A8/DxXSWQodVnPNcSTVLMeChlHyYBMejq36iHpySJW9L+qX4Nl9rkhY5D3228Fc1W4quTV9Z3MphffnnrjGKb31Vbw1uQJ39n3eO44AGmYA/d1sA4mVCwlqP9zxcdzqcYnBIGl5LopVdjkcWUeqS3/EDQwukexK8uF4LXwaflADYOrmXas7KBb4I3vTZ5SjZN2mHqebfZkytOadQJwOo6FmA6w1II1El0ZN9jvRzwL14++8xNs2Wc/Iz/juj4DCueR5ltPhFsP6N6M1tuhQz56wLJ2EKrq/aNDpPYeoM7YrGifNa5xDEo8cXVPgcuXI6xzwRF83l01TZc9RnfKgqrfqp4xI/XcqcFxIgZqN5MOnI3Ps1H5248mQqcnq8imRwq17BWwzeNPZyzgE7ErZh1uV5Ifmmm7I4gvrZh5dNMW6p0wwAq56UZgnHBC0ccz2rZxwPOYT6s1h5JzdFtnzKMaaOzWd0b/XHjGhGqrJhpcTU8sCC0V1EP2pdK3phhFbIUSX09FN/wRLFqMuxCxMJxIXqB/9Iv447qLM4BYFHewq82+J00SDfo1uFym7aepdKfaCqlyaCf/FKCwKut04pR1Yj8BUOwglC6XSm4+Pda5ECfN+Vt+2hDAKMTvY/AijybvgqavUdb9XxOwYTRbYcbHX3FP+V0mSvtHwl8scWrvSIS8wlF/ETmC8CwaX6Y5TW/t2IbSB7Q0IArwMxPLhRhBRFysxQdqFHlkuT9EVL7ita1ZEycOahvxCz5I6JKV81cZ5llpu
+ BsRnt4uG
+ QCvrmlvdlSBd0qv82JZ3QcUe6PAYjb4Hh+r87eZkbtulnpp5x+zl68/2Lfm8zXk+JStZyWRyXx1fAQrQYW31Q9fiW1v75QUuUx8T2sFc+yR1xTst5UnGkvfJuxU3v9UP2sCS9P6VrUK+XUQfo8XVi/E7EEpqVFTL/i/KcY+9uX/Q1la1804vMTCrxtH0HcMHumgu6+DU00o6kF7TjTRY28sVpaiIwefU2uW/o7cSGK1gU3MffUFfVX8y3uzxREbL+wJumC7BxMS36ze8ShtmMAmqgWYaXY6mNbUhWvXMdT71TUMXdnVfRQW68BlE9l2Sly+W0x2paSgN6hOYstSJxg7M5QKOuEUrqqYRb/2meK2oKUpfLvZEfQ43fETNOze5M0KnxVCtmx5CdU85WtDphOqzBDWmxWvPQPyRBzRIHOPAyXt9ZccqWpxaic8pFl083xoroeAfC/rEg72upDedMnaQMoXuN/jcAgEhgqArW1O/XYvlIQFvGKMvve7e+ySmRRa/UDWhGJGCrj2Gag5/WkQku5JtS69S5wA5vTmo8d2kaQC8Zh5BEoEQS4FdLYiXUDCyJYh1W7+LCO7FQQHyE9jfvmSsqVTh+QvZrWYHgoHlqkDQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,39 +159,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 01:33:25PM +0100, David Hildenbrand (Arm) wrote:
-> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
-> first PFN of the range in CoW mappings, such that __vm_normal_page() can
-> reliably identify CoW'ed anon folios without arch support for pte_special.
-> 
-> However, vm_pgoff is also exposed to user space as the file offset,
-> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
-> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
-> reports PFNs to CAP_SYS_ADMIN.
-> 
-> Consequently, such mappings can leak physical addresses to user space. In
-> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
-> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
-> mapping of /sys/fs/selinux/status can leak PFNs that way.
-> 
-> We don't want to expose the PFNs of mapped pages to user space.
-> 
-> Now that we have the anon page offset per VMA, let's fix it by storing
-> the PFN in there instead. That value is never exported to user space.
-> 
-> We already handle the anon page offset properly during VMA splits etc.
-> Only copy_vma() must be taught to not reset it for VMAs not managed by
-> core mm, which includes any PFNMAP mappings.
-> 
-> This has medium urgency. Do not CC stable, as backports would be tricky
-> either way and not worth it.
-> 
-> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
-> Reported-by: Chris Mason <mason@kernel.org>
+
+
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> When we fault in a folio in a shared hugetlb mapping at an index that =
+is
+> not reserved yet, alloc_hugetlb_folio() can race with
+> hugetlb_reserve_pages() reserving that index, for example, because
+> another process mmap()s the same file without MAP_NORESERVE.
+>=20
+> vma_commit_reservation() will then find the racing reservation in the
+> reserve map after allocating the folio, and we consume that =
+reservation
+> instead: we return our subpool charge, drop a global reservation and
+> uncharge the cgroup reservation of the folio. However, we don't set
+> HPG_restore_reserve on the folio.
+>=20
+> If we then hit an error before the folio gets added to the page cache,
+> restore_reserve_on_error() assumes that alloc_hugetlb_folio() =
+performed
+> the reservation in the reserve map and removes it, and =
+free_huge_folio()
+> doesn't restore the global reservation. The reservation of the racing
+> mmap() is then gone, and a later fault at that index can fail with
+> SIGBUS.
+>=20
+> Reproduced by artificially delaying alloc_hugetlb_folio() right before
+> vma_commit_reservation() during a failing UFFDIO_COPY, while another
+> process mmap()s the same file: once all unreserved huge pages are in
+> use, that process gets SIGBUS when touching its page.
+>=20
+> Let's fix it by setting HPG_restore_reserve, so the error path keeps =
+the
+> reservation in the reserve map and free_huge_folio() restores the =
+global
+> reservation. On success, adding the folio to the page cache clears the
+> flag.
+>=20
+> This has low urgency, as it requires an error after racing with =
+another
+> mapping reserving the same index.
+>=20
+> Fixes: 33039678c8da ("mm/hugetlb: handle races in alloc_huge_page and =
+hugetlb_reserve_pages")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Reviewed-by: Yin Fengwei <fengwei_yin@linux.alibaba.com>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-Regards
-Yin, Fengwei
+Thanks.=
 
