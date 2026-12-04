@@ -1,146 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36F12606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:20:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4942B606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:21:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=VsQRiZW1
 Received: by kanga.kvack.org (Postfix)
-	id 401126B05B5; Fri,  4 Dec 2026 07:20:44 -0500 (EST)
+	id 588FB6B05B4; Fri,  4 Dec 2026 07:21:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3B1566B05BB; Fri,  4 Dec 2026 07:20:44 -0500 (EST)
+	id 5609F6B05BB; Fri,  4 Dec 2026 07:21:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 27AA46B05BC; Fri,  4 Dec 2026 07:20:44 -0500 (EST)
+	id 4765D6B05BC; Fri,  4 Dec 2026 07:21:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id F06086B05BB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:20:43 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 76D9180396
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:20:43 +0000 (UTC)
-X-FDA: 85506209166.18.B7128CC
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id AD4362000D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:20:41 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdifTza2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 1D2646B05B4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:21:11 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id B82211C2390
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:21:10 +0000 (UTC)
+X-FDA: 85506210300.28.A425FBC
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 12B8318000F
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:21:07 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=VsQRiZW1;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf16.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.54 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796386841;
-	b=S7bc42LPLPBTe7zqmUGSqRNqV3uoqY1oRijy8kY2QUFGkXTwb5qnLTbIYZdjn0qzVrV6N2
-	lcpnD3LZkyo337L1SoK28SqcyYUrpNWSQzQ+9BX0U4AIDiAOEgARH0YSJdhd8JGwUONHYE
-	OPaf7lH+ta9tegy9uuN7AJIoK6AOsbs=
+	t=1796386869;
+	b=R1Jp+T1g1F0P9j/MuFTeavqa4IBcJXNPhR81XK1U1Kcy6iw+mtAK5/vAyoKNUwHzBylVwK
+	aa+qZutPMm6S7cvAjG/fK+5lrL1V0T9HC55ImUfCQkgpIqUAXSsFQQu+17c96DS3fUtM5W
+	K843Wz1FcRtcDqDPb+7SwY59QfsLY8A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796386841;
+	s=arc-20220608; t=1796386869;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	b=8PtI82ktYRxq2p2alQU9M6C90MZC08drkuluyuufjLyQJUBJPks9CKkKyxD+bMeMbsoQXl
-	GrotPfyVB0/UZ9zhJu0SZDrfZYrOE614BG2LVImWLI+Rmb86dk4C0CeAV7zCe2NAhvwF2J
-	zVHTjwYqOWbu4FcR9xORIrRMvVlTSHA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=vJfh0wTn5hHcaWJ+l39LgI/x4Rsqt+us+n458JjoNa4=;
+	b=Kxz/67fCHLlJK+rsH3jWtBxCFSC72e0ai8hjwmrvbWB0KyunSk3KfSNmpXliDtZmPV7wMe
+	ZCUt1bk81Lhwpmn8zwqSJJ6utLVbAqccGKR9yX4JwpoZYm51RyM58qInaleTmnv8tfmwMM
+	MzO0j3wOia48X3Kp9pCze6xjVFEky38=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdifTza2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9E6BB45F29;
-	Fri,  4 Dec 2026 12:20:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B63A1F00897;
-	Fri,  4 Dec 2026 12:20:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386840;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UdifTza262FmGXtgshj5eQdROe2aQlwCzmb9ddCmcl8KDx3k1pfszFRssr5MDbWBz
-	 W7PYzg4iekSaBH0wuXPecQ1gyeDNvakIHyZSbxUSrmUAY1KdzClpocTXr1i8Zz0VA/
-	 Oje6QznRn9EU0cido0ilaY3km6kl7dKsQJaDGPFEluF680QwYA1QA46VwkLgPt1TYJ
-	 nevX05TVjc5YOobF2t7DveeXRZLZq9lWInj9pP2lWEaoiObtc/4EhmxktNj9QnSO/l
-	 LlY17Ov4E750nUTdxIYuOuyX3TFGhZFYD71ENPk/g1uupHae1k4YiYvMOqehO8CVnx
-	 /tgAEtzq7gJew==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
+	imf16.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=VsQRiZW1;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf16.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.54 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1aefd1bf74aso516617c88.1
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 04:21:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796386866; x=1796991666; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vJfh0wTn5hHcaWJ+l39LgI/x4Rsqt+us+n458JjoNa4=;
+        b=VsQRiZW1n4OxEGtIy047aF5EvIlsorjFuokZYJwVkZVO+COoRrddS5anrHzNTOAhJ4
+         6aEIakMAm2FFhOxT/F516jzT0ASghxt5tTn/sdUFRU5Yc/dq7ydh2DMuYSoIQLbeygNC
+         t14iBW5kaOBM5WhWjSFnxv6y5N9cO0k7tBd+wbsUxwUbSOklAX/rYhX07lq0wNDWz5Tw
+         /OxlKfEz/7koluEH1Pr849RuySQ4BhtxhgnP8FBMjtFQZxpd4qFzeQDU5xVFMY6zSPoE
+         ihGYIVSqGlmYPNgrD0v5kFm7TBV56TCt3Vxo6jl7nZrZ4khXNVPyEnNB2N+JgKfL+Lzm
+         PLFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796386866; x=1796991666;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vJfh0wTn5hHcaWJ+l39LgI/x4Rsqt+us+n458JjoNa4=;
+        b=u3MWD1df6TMG3s3HTbhtF+U/G7+yJ4HmX3rAnUl3iimVOOpHo8WeIp4DAraO0zHpDv
+         5xIGzjkjqBC1NqveAIXgO+qYJi9ofwr+Z8m0g8uPACvdodxjtpzSorPnqwxzbeNvPdYQ
+         nt7ecldlr3q82WI91iJQmIrnWd7tIlx/qby7cO1/ozGAzPTcesj7viO85pa+1PKt1zej
+         Zia3937aUKnTBWc+7N9nwVrJJyNAxyI+aidzA9t05CZynqSBFInbne+MpcfKEPpzLJq8
+         enCqrmq/NWpnCmU7kfI4z/mxHqN9gWm0z5DtwWoKRD9Y8+jA2bxxGlISiiokdpUuVlEn
+         4Bnw==
+X-Forwarded-Encrypted: i=1; AL+hErHFXJG0Wj6gZwTh2hqp01ot8DqfQ9M+xdlYnXcK6I1sKTGPlKMKEq8TAKN7062KPWr+LpU+svqOsw==@kvack.org
+X-Gm-Message-State: APuU4Z91k4iJGGVg7G8MeAH/iPvQyuCWIEjDE3TNsMHRPhCxuEAEQVWo
+	kcMJwYrExUJqUatyKn7cqIcp+dqIdxC7+7KoM1TRNP+fmv6JhmqL6HCHAXwnknSqU0Y=
+X-Gm-Gg: AZFdTZdD8+5Feo3y9+zH1c9xJ179pCwAq8ueX20mN7Sx1xMdK9Tmm2JFCH1if5Bf0V9
+	EbWfiiykeDZj60zOXLrvWZq6i6nulnBWfJWnu35edm34cWhuH9IDtmEjIxD90DOZAchs2bViol3
+	VADyaWU/AVhxKNE9tLgmXb/RlnRibevBVm8s2Ops5P0l9D/264/NF+Z9WtxALN7m+FR78/pJxOL
+	thUXLJEuTXRLyO/mSx+kDXF63bYQh97ZrE/ivkcaBPMaYwiYksmKNeUNGAJGq69peS910NTATcr
+	JUEq2LlyD6h9An1v46wXXhNzrx0Ay+ma6g9UrMjLW5yYnE52fVSRvuGuqY18Cj5MCJEKuXB7djE
+	NDttHvNMRcL/f8goDwOxDCwYT0W70tadB/icA2Xws/5K9vRk11+vWeFVWHCfEcZFl5VFppF30up
+	A2KqIT41VPkdH9+PlJTjNcnDmUz2QcyM08+IGPV6HNSlggPja19Fw0o3p0/u2wbJ2ORNNe/UWHe
+	3O5dsBcfmwKgkrusIgtNZBMY9ojFmqd2/jP7w4/mKMcRGqmH1i6ytLAzbYerW1PetV9L8b9ftFS
+	TRiGXXRAEGOXrYtmTbOsqg1YSMm/VvwACp+/AjSPNtBgkzMfYrlLTveScJ8UVE3mLus=
+X-Received: by 2002:a05:7022:b1e1:10b0:1b3:be0d:696c with SMTP id a92af1059eb24-1b5d706822bmr1672578c88.1.1796386866245;
+        Fri, 04 Dec 2026 04:21:06 -0800 (PST)
+Received: from G6L4RL2QG9.bytedance.net ([61.213.176.8])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm7111979c88.2.2026.12.04.04.21.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 04:21:05 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Oscar Salvador <osalvador@suse.de>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Mike Rapoport <rppt@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
 	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Joao Martins <joao.m.martins@oracle.com>,
 	linux-mm@kvack.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org,
 	stable@vger.kernel.org,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
-Date: Fri,  4 Dec 2026 13:20:24 +0100
-Message-ID: <179638673541.10322.9211891217991517574.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+	Muchun Song <songmuchun@bytedance.com>
+Subject: [PATCH] mm/hugetlb_vmemmap: fix HWPoison race during vmemmap restore
+Date: Fri,  4 Dec 2026 20:20:56 +0800
+Message-ID: <20261204122056.85384-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+X-Stat-Signature: 76o7zcdi6pcq4pac8r4ha8aqwxbhfrb6
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 8k7p5h4z5citxaddk3mzwi59pgjfkfb1
-X-Rspamd-Queue-Id: AD4362000D
-X-HE-Tag: 1796386841-655542
-X-HE-Meta: U2FsdGVkX18Pw/EyPAiTeBhxh7BTQ5GPQYWa+FbkvWNLCSw3n04pNKeGmpjp4GSi/lIndnkjvWcmRpjKvfGFDRzxLbdwLwJBc4KtH+qb7EH1FOv5mlcftstcayrnimT4eXWLWs5IYJiMXQhqELbjXh5EHyi8PZdMDfaK4kb6kC5+JKXf4JOxxW1sBuistdtiHCXGBgo5hSD2WuN0aeYgNp2YlohWxXd3Um2GoKc/E89vPQrSxHSpwPoPPUUf4cD8xxCbAh/Cv8fQzbOjsX9iXiMzfbGdlxE7roAFVSAzjKoJ4jreDbAvLEb0dT9N/SrBFXKWASiMob5PpcveU+j7UCJIljj2m9nBPYS3uS8euWaNAkWi4GSs7m33NxebLmeqQQxU90YHIjH+N2AvoTpqx5zw4FYOKzw9ByYgHU2C5FDWP/Gz9Nq1u4Hj0gTd8J3QyHWdpl/yeyNszWs7Y+nwMtpBulKvnErmNjG76med/jQAH/iWVEVCBDfRqkb0YaBJi3j7SYxQulMLYkjL4ROAD2KhsYexPZPP4WWAhIXeCKKNCYUiRuZ17sICfe30CZzWxb1184iOhLFoVfE8glL94ZfiKRkCQ6i9Uv3l1cktFp8MN+Sr0lYbJcs98xrOBqs9Sb9FQ0q28PLfi81Fzd+LHqiz9nIXNY9VD+guZ3vrK196cFOB+izjh3eB8JBnPlajVxlRJ/NTfa6QZFMgXCyqoKIepXXGPAAnsAHyN2YkZmeEVswYipbBocdbOsDH8LA3XB5Jh2cs2oM9RnUt1yH32ohn9Uf1J2R84NBbxlXH+yGs/IlHoMOxO8l3RzwKKadOONHDALwNI0DKsdaReHFJY+jOZThtmZr8v3n1hBXyYVNzulnUF9RvXpJW/dE1LmaJEV/eDlS8jESlHKYl11NOO1cELEyc3KgFr4qDpZP3qt6QTiEYJaJLPAgWPwVGpvDcNLfLYxMVqHQtcslPMt0
- AOaMGUUc
- rEFpksWQ+U1K8MXqubTwLy36hi+LYslhaNvkB58FOjga4tqdCIuIxHXw/XlnwpmK28jQvfR7EHawK2n5XnYASy//5ZIugwap5tmN/CVBjEEYllxbHD1TLBRZK9QIppE/ltIg8ayAOaSadbfUxb0rqMDw6ZehzzY2Q3kKTw8n9teurzFwJaSQtidD87eZScTHAeaRhL0p2yi0wwSzIOE5/TqaFtm4za8/5CyfGABeURsJUI72dkm2m3aSkiXMqEvDpXAd3PNHcljL+84goOX77E7mGuA2gHDcgYWh8Fh2FBGMd1nOvAy/6eiwWuGfhow9Cx6mki5z4ZUhyt1nX4ZqkEQnIqZC6hCO6fWu0crf5CD6mW49+r85oWckFAQy97M6Dl9OFa/gwKRUUmxo2MeJ2P8GLWoc8bG7yNuST5lL3N3pWkifEjnYbuVFzuySzYt0UJYTdGrBVxJxryInp9zE2ZoKAZK3Ej/+OJZ8iKFT1Tk+pvxai0+TSG6pSRBFrasdz6vTOiMwPvTeeHpo=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 12B8318000F
+X-HE-Tag: 1796386867-689083
+X-HE-Meta: U2FsdGVkX1/0d0gud9kUDnuG9Tg+GCylKn+JDR4dSBG6zsiIgX7y+z6U8cM0y7m46eDUB1ORLW4p3GzLMXCDlz75LF3c8XkJK+lwv4OQi0llqhHTdG+re1Lx/uO16YCUVLE3YIkN5lGspuK4ZINuyNA3PXfJEPLmaVKZaXndpsnJqkKe0SV0h2x87pnmdKzo45/xRf22PAUJf5hzvVRHRUklFgrW8miV1Jtu3rOQyquSkI/i/Z9Q7Jn1HLoGU+1FEDvHWNZxkoMIqFqFjucca1esjs4zO1ScPjdwXfPCFZkzsb9oAarEfN8owA1GvmYd7KyWKH+iJvX4po9GX6BVui3NntqztwJqCabYO0Ev2eNqG8hTUzOlX8Q+XKmdD6XLRl0j2aUsqCqnoykxAHESwivp0xQvmdMXH5aMebUO+alqkjU6y8GfCmBGjnN00fq2SB+o67STvrFLOjeppIc0fA82XpcC71EUtV28Ak/k8DKlEjQpGsvVEEuVG6wpqLx768/c85wbyJzQavBWESj5uU+2Rdqk+eunC2KJSw6/4OeCZz+OBx3kMJbfIdk9TYrF+ad0RSzOx0QUQpn/dqf6c07/dUKG/6RTyXoxUsYFwoac/ldiw780SJMztZVdL895aRvzFWDgMUq01ZACgeG8bbxIQP5BrDdoH6ClgY2WeqAo26UbweBFU7yG7CL6gYym/OuMug96dVPsalHD8PaXaC4B0qgm5k7UlN07prEw0o3TqztsMziTK9t53KEboeaDGUr2y/pxBugouvPGHOgQMNjlsY04TvN0/oH2xYSXTNYb2bNPOvmshY0G5kXUHvMEFJj76K+QTlb+v2KYWokdyRG0ypSfPuOhkCDLVmb6bvT38DvKxjFALQD2jwTZiWVIxl8K0qmjnhREQ4WnPa2Ibhe8rXv6wr2SfpRS3citL2Np3UI5juiskH5RV5f9A4CG+SBRLQQun90y8IlNni9
+ s4SJH74+
+ xTq0JcyoLSMqKhyd6B6dSwnRSp5qkPPfJIMbB5MNFWQvlIBDR89T8vS2yZE8O4Vs8lHyq1RaY4RNPwxeuXx6g2aByLOq+bFsUMxyLGjWZ3S0TPp5jtqqgymo/CdbfD9SRWrEKndGjhdfSlLwqSirKynpiKTSDKakQ4YirSsFCZVVYIE8ZGCAV4yGIvmORKlfoTH7XdKSSrFLqzO6otGe6pRCtOaV6lF5zAUXYL9BgrhYeQftQrGb6qxHxaM39fzUUA0AnQJF+i04ZxzMliLxZyn3bt6WkqeJaUh9fevXcj9ldVwfHcR0EWVGYEn5ciSFlMKYMBKl7pRTBHluSEstZT6QW552ld0fi7J1twp7Bz+XtzDXbaAqMbgIZnNEFCW6BFPO4QH1uw+J6V7DDREd2gXcxu1zFxA8WcdEDJ3NBdG6TDuFZ/QyM8cJzqHvWyKkBGM9TMxQO9k8pzdLox1miyyEREu8ieq4q7D3lozoOveqRWyj6stq6i+Gmu9uhZRVIwNzMRWCsJuzDWeDofxdeb97hauh6jIof+cubCWmXPKqm8zfFgRZyHhUIB0KJwuOP/gMCCZyZDadtDwrUXtW/VTp3BHuKsfbunjYD2yP9uWcxg59tKfGZIJzyOlqdYrqr10OlSmSxD5C7b1/+Wo+QEMoZxWNeOyxnjxZhLOAPm+Xk4Mc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,95 +127,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 17:07:02 +0000, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
-> 
-> [...]
+folio_clear_hugetlb_hwpoison() skips moving HWPoison state from the head
+to raw tail pages while HPG_vmemmap_optimized is set.  Batched restore
+clears that flag after updating each folio's page tables, but defers the
+TLB flush until the entire batch has been processed.
 
-Applied, thanks!
+A free folio can be selected for the batch before memory failure marks it
+HWPoison.  If hwpoison_filter() later rejects the event after restore has
+cleared HPG_vmemmap_optimized but before the final TLB flush, the cleanup
+path can write a raw tail page through a stale shared mapping:
 
-I fixed up some more patch descriptions:
+CPU 0                         CPU 1
+try_memory_failure_hugetlb()
+  get_huge_page_for_hwpoison()
+    hugetlb_update_hwpoison()
+                              hugetlb_vmemmap_restore_folios()
+                                __hugetlb_vmemmap_restore_folio()
+                                  /* Restore without a TLB flush. */
+                                  folio_clear_hugetlb_vmemmap_optimized()
+  if (hwpoison_filter(p))
+    folio_clear_hugetlb_hwpoison()
+      folio_test_hugetlb_vmemmap_optimized() -> false
+      folio_free_raw_hwp(..., true)
+        /* May use a stale shared TLB mapping. */
+        SetPageHWPoison(raw tail) <-- writes to shared tail page
+                                flush_tlb_all()
 
-- * #1: fixed the subject (p4d|pud|pmd) and the Fixes: tag
-- * #10: fixed a typo in the subject
-- * #12: fixed two typos
-- * #16: minor wording tweaks
-- * #17: fixed the example (pmd_offset()) and a typo
-- * Only kept the link to Christophe's report in #16
+The raw-tail write can fault on a read-only shared mapping or corrupt
+metadata shared by other HugeTLB folios.
 
-@Levi, your SoB was missing on the patches from Dave and me that you sent
-(#1-#7, #12, #15-#17, #20), so I added it.
+Serialize HWPoison cleanup against vmemmap restore with
+vmemmap_remap_rwsem.  Hold the read side across both single-folio and
+batched restore through the final TLB flush, and take the write side while
+checking the optimized state and moving HWPoison to raw tail pages.  The
+state can then become clear only after stale shared translations are gone.
 
-Please shout if you disagree.
+Fixes: c24f188b2289 ("hugetlb: batch TLB flushes when restoring vmemmap")
+Cc: stable@vger.kernel.org
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+---
+ mm/hugetlb_vmemmap.c | 8 +++++++-
+ mm/memory-failure.c  | 2 ++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
+diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+index 336b1405cd6a..66bfd46de289 100644
+--- a/mm/hugetlb_vmemmap.c
++++ b/mm/hugetlb_vmemmap.c
+@@ -382,6 +382,9 @@ static int vmemmap_optimize_folio(const struct folio *folio,
+  * tail page back to distinct backing pages allocated for @folio, while
+  * non-optimizable entries remain unchanged.
+  *
++ * Note: The caller must hold vmemmap_remap_rwsem. If TLB flushing is deferred,
++ * the lock must remain held until the final TLB flush.
++ *
+  * Return: %0 on success, negative error code otherwise.
+  */
+ static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
+@@ -391,13 +394,14 @@ static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
+ 	int ret, nid = folio_nid(folio);
+ 	LIST_HEAD(vmemmap_pages);
+ 
++	rwsem_assert_held(&vmemmap_remap_rwsem);
++
+ 	start += VMEMMAP_OPTIMIZATION_SIZE;
+ 	ret = alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
+ 				      nid, GFP_KERNEL);
+ 	if (ret)
+ 		return ret;
+ 
+-	guard(rwsem_read)(&vmemmap_remap_rwsem);
+ 	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
+ }
+ 
+@@ -435,6 +439,7 @@ static int __hugetlb_vmemmap_restore_folio(struct folio *folio, unsigned long fl
+  */
+ int hugetlb_vmemmap_restore_folio(struct folio *folio)
+ {
++	guard(rwsem_read)(&vmemmap_remap_rwsem);
+ 	return __hugetlb_vmemmap_restore_folio(folio, 0);
+ }
+ 
+@@ -458,6 +463,7 @@ long hugetlb_vmemmap_restore_folios(struct list_head *folio_list,
+ 	long ret = 0;
+ 	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
+ 
++	guard(rwsem_read)(&vmemmap_remap_rwsem);
+ 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
+ 		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
+ 			ret = __hugetlb_vmemmap_restore_folio(folio, flags);
+diff --git a/mm/memory-failure.c b/mm/memory-failure.c
+index 227148d116dd..32d13d216543 100644
+--- a/mm/memory-failure.c
++++ b/mm/memory-failure.c
+@@ -2023,6 +2023,8 @@ static unsigned long folio_free_raw_hwp(struct folio *folio, bool move_flag)
+ 
+ void folio_clear_hugetlb_hwpoison(struct folio *folio)
+ {
++	guard(vmemmap_remap)();
++
+ 	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
+ 		return;
+ 	if (folio_test_hugetlb_vmemmap_optimized(folio))
 
-tree: mm/core.git
-branch: core-7.5.folded
-
-Applied patches will appear soon in mm-next, followed by linux-next.
-
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-        https://git.kernel.org/mm/core/c/76a63570
-[02/20] ARM: mm: make nommu pgd_t a scalar
-        https://git.kernel.org/mm/core/c/de21e5a2
-[03/20] ARM: mm: make 2-level pgd_t a scalar
-        https://git.kernel.org/mm/core/c/88243a1d
-[04/20] ARM: mm: remove custom pgdp_get()
-        https://git.kernel.org/mm/core/c/871f447e
-[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/28d67fd4
-[06/20] MIPS: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/c6d9c3be
-[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
-        https://git.kernel.org/mm/core/c/e051d1ab
-[08/20] LoongArch: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/fcb4277a
-[09/20] RISC-V: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/9e6637be
-[10/20] RISC-V: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
-        https://git.kernel.org/mm/core/c/f78ab32f
-[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascending order from PGD
-        https://git.kernel.org/mm/core/c/d12f330b
-[12/20] x86/mm: Introduce helper for checking direct map 1G page support
-        https://git.kernel.org/mm/core/c/30c870af
-[13/20] x86/mm: Use pgtable_level enum in effective_prot_pXd()
-        https://git.kernel.org/mm/core/c/88b129b3
-[14/20] x86/mm: Carve out the generic compile-time folded pgtable case in effective_prot()
-        https://git.kernel.org/mm/core/c/eabd8260
-[15/20] openrisc: mm: drop __pmd_offset()
-        https://git.kernel.org/mm/core/c/356d139f
-[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
-        https://git.kernel.org/mm/core/c/5a5dc605
-[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
-        https://git.kernel.org/mm/core/c/60d391ea
-[18/20] mm/pgtable: disallow pXd_page() and friends with folded dummy values
-        https://git.kernel.org/mm/core/c/88b2b135
-[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
-        https://git.kernel.org/mm/core/c/7f1e5a45
-[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
-        https://git.kernel.org/mm/core/c/7bd327d2
-
+base-commit: 1a7610248a3802e38124ce66b07eef12277be9a0
 -- 
-Cheers,
+2.54.0
 
-David
 
