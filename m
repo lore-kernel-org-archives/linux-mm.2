@@ -1,161 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83611606A339
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:58:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D104606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vBnQqLeQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMYH9FY2
 Received: by kanga.kvack.org (Postfix)
-	id 8B15A6B00EF; Fri,  4 Dec 2026 06:58:35 -0500 (EST)
+	id AB2D56B05B8; Fri,  4 Dec 2026 07:01:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 860686B05B2; Fri,  4 Dec 2026 06:58:35 -0500 (EST)
+	id A8A666B05BA; Fri,  4 Dec 2026 07:01:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 728956B05BE; Fri,  4 Dec 2026 06:58:35 -0500 (EST)
+	id 9A05E6B05BE; Fri,  4 Dec 2026 07:01:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 4484F6B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:58:35 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 441231C3A4C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:58:33 +0000 (UTC)
-X-FDA: 85506153306.29.C87CC81
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 6D959120005
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:58:31 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=vBnQqLeQ;
-	spf=pass (imf29.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7626E6B05B8
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:01:36 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 05D81A7E0F
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:01:36 +0000 (UTC)
+X-FDA: 85506160992.05.3D1A352
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 6B3F1180011
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:01:33 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gMYH9FY2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796385511;
-	b=F864V5Sh0NXgQ8xan71t5bl+9jdXrKQp+q2wDuZ1L5I9Zj/2PwBHeLpiDp9r9oWdsQRZSu
-	VCwq/CHsPtSWIOcVVheCcVmVfUkW+I3jV85wL3dbNukv0C2yQfk3RX0aHVbBHPFFIKPgZM
-	5oey5rMuLdfUmQ1uqqrQywj6YQrV8Hs=
+	t=1796385693;
+	b=iq7i40lFPrqwVn5E3xPzPQUrTRvKvtEKljFlzL+9021ybxhRRCP0a6EO+1XwTKxZV+Jgpi
+	6kwfj+9W05x8WHNBOYVhRqPMxil92jSPh8mQncy86+NjvMgEgL3QlP+Cp2w+jNpZWZJKnh
+	tSRGhotIIVRvlk/GO/koOvz9JPDaa8g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796385511;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796385693;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=62h6+STNa3szCy3HrqwHwAFdp6PerEEVEzS9QoC/f9c=;
-	b=WoRxlgId3HJYvpJeC2bbMn3PEIM/HZJWdO2JCQoIdEyRPgODF6qQtet98HGOUSxcgh1wxP
-	tFKXHYs4momm1E+gdh7RLcpZAL7dJ8wCLXH1ie45ZgUuENNWGgjxyb6/xwuyLlqGy23zWZ
-	oNIUyy3tQLH4O4oQuOHangAL/CtwOBg=
+	bh=Sx/CgX0FljWO8mnMlRdV9qzxTA2GzCeYyUWj6y+ShpU=;
+	b=ioAcoCxfI7sqjOeAeZ2intc/1uOytOp5LsI+AHfXsT3/Cm/jlyFw4bvH204wDSCsB83lI2
+	FyFqvYbCgGiWhnIl81w5w03xnttRtdc9uHCWfGI8Op/L3mVpWl6od1pyM8SyPrjM6YLUZl
+	UZSHOMnyDxYRgd6s0ug7D2w9dqseu8Y=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=vBnQqLeQ;
-	spf=pass (imf29.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so5732585e9.3
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 03:58:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796385510; x=1796990310; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=62h6+STNa3szCy3HrqwHwAFdp6PerEEVEzS9QoC/f9c=;
-        b=vBnQqLeQWFL6fdpQLHUoAfhy5JgZyfrHgDUzhmqhKqFYxF+g3n7wzWvRqReY+Jiw6C
-         vU6pibugRbkoFFNVPV8eVIdA/MsVjB8WZNX5rPl3A1vY1bfbSLEaiwcEY//dl5hcZkZ9
-         1H7ixT9xZPqjnGPhVviK5y16vVEZX/Z8i1/Su75INJVPjBwv1qDPGuib/Y47ldyRAMNv
-         +ldaPp55aHNBGKTyp6xb4SbSCMiH4y1DWFBnlm61qCpvMHTV7FSYMTzMCZ6CI1y8pK2W
-         JWT8pd8S1SBcwAseU7+hSFJMKq5wi76gTvHs8M5zeI16lTtc/vhe1c6VD9LLMLkVZMz4
-         94Yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796385510; x=1796990310;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=62h6+STNa3szCy3HrqwHwAFdp6PerEEVEzS9QoC/f9c=;
-        b=dwDHh8LZ2PK+fvDwvp6DiC+5xvlU4v2PKQPHsjmYkXKs9uxS0MoU8GVElJJucWALsg
-         bQiBTSHFZI8P59IA7z+wLAY3q2GMj+P57/m3h7M8fwM7ONS2jaBq2cBj4zqpRRorba8s
-         P0OgXOUzntJ2/U7U1FkGBXlVZd+v2MLdbyjLXwtPMD+jOh5d56khpTTn1OaOj5uHzlui
-         YiNlOwFjkP8AvkgYkMBnbY394xajzpl5t95x0s+nA9nxh4YyhWAVK0z5W+Ea21/9Tthh
-         a3+JSxzXVlGjw7kZLPbq4sNdKMnKxls5FnRMmmj1hkhVICuS/JdF68LnF/OWxSh5WZpl
-         GEcQ==
-X-Gm-Message-State: APuU4Z/fJ+JeFJAwk9dDZHBnHeE1KBrxnSHofyuJLcY9+SZlCw1taj19
-	BiAc4Px9hMTdoGRpjmu48c3LzBdQQTvbAlSFD7OAMkYk/6XKP1hBuZSK
-X-Gm-Gg: AZFdTZdxkFB2oXBnYRWmSnE+9qwb/3k7uyyi8rAeWG99p6JpjolXd5BpyW6CQSi1PIf
-	1anQR/DNXG5TTUYOa2THeloCWuA7CCt0ju3HyhpoMecPvZvJZoL2avOiMLuMu2z27Fy1AA4n559
-	N2RalA3V+EQG3HgRnh16rpFu3nzxOaZRY017hDHbjfjMvRHfSvHA0I4PRPb4mYMv/tTdsRUhtMZ
-	SzLuBfMmfB9QTsfxQgwfAsviuZ9bp4m2ga5G/O0XiMqLiORVNCyIXmIMEdN8Il/ebbfwR4WQWiw
-	kXK5mjF9rmKaoc+ItQQ3b9wlbcJa9ZYT/3x3WxdCUFVhyCt5UIkz2hKNHDOj1kFRs0MKF75ffXm
-	9k40PIajQa7yoVku/bZSfup2KOLKG+R9FoAebHgVdExacWNsDHfgotMNKZfTU4WF3zDKtZ+TcKj
-	y1JhYonR/7cqd3ZhqPbcTr3Gh6y/g/zqaLyOVVhpxzNgBMo9nJR3uqMOvB8iv7SHB6fHdlkgdH9
-	9cyEPLmh+WmMZTZv/MimomGJ9vDRlJBoroYpEIjl668S2Rs5kAtQN1gedmoN+20YQiR40JOVlOe
-	RUXyJy7i1MUqFBUMAOQ7KI2M3Kosm0Z0Otas+ZUJnSoCgprAVQDZT87PNe7zXqNnFs4k6v2Grik
-	7
-X-Received: by 2002:a05:600c:34d0:b0:4a1:e6a9:4086 with SMTP id 5b1f17b1804b1-4bbeb602533mr30376805e9.0.1796385509866;
-        Fri, 04 Dec 2026 03:58:29 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm48432435e9.3.2026.12.04.03.58.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:58:29 -0800 (PST)
-Message-ID: <01912241-753a-4a89-bd8d-49c5a870be3d@gmail.com>
-Date: Fri, 4 Dec 2026 12:58:26 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 33/35] mm/hugetlb_cgroup: track in-use folios per
- cgroup
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-33-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-33-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 5n46ec783oap5c3t6g4cm5o7ns5d57wh
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gMYH9FY2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C77BE62196;
+	Fri,  4 Dec 2026 12:01:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6CE1F00897;
+	Fri,  4 Dec 2026 12:01:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385692;
+	bh=Sx/CgX0FljWO8mnMlRdV9qzxTA2GzCeYyUWj6y+ShpU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gMYH9FY22ghJUrqrfTc7OveXd5r82x+9O0Dko8wWurMnv0Pvr23sXnP3Slh96V3c1
+	 WESknNeEa4kvgt/tIdcjF3iIWNEbU1H9QNgj684FjTSWDow4YU7KhndY7I+SceoIcr
+	 PemVYi7YKHhD5jMnabdBZUeZkzZE1rVlMmL6wst95MEFFw31Mh0CqMzShb1f3NVvrA
+	 dtaIYc4XK6Rje8RthXl5BhaAJUW+GUjHfzXXbxKPnB/08s591LEGKEkuM/nzXQI30g
+	 8dFFF9iWoZDxBByRKXRbgWaZyMky+ApMzZQNcUYycP+gB1L0TXwAc9RvuHoCoU4Lm7
+	 l6mfJUNEgcBBg==
+Message-ID: <sashiko-outbox-249744@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] vhost: account the per-device kernel allocations to
+ memcg
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tao Cui" <cui.tao@linux.dev>, "Michael S. Tsirkin" <mst@redhat.com>
+Cc: "Jason Wang" <jasowangio@gmail.com>, =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>, "Stefan
+ Hajnoczi" <stefanha@redhat.com>, "Stefano Garzarella" <sgarzare@redhat.com>, "Bobby
+ Eshleman" <bobbyeshleman@meta.com>, "Mike Christie" <michael.christie@oracle.com>, "Andrey
+ Drobyshev" <andrey.drobyshev@virtuozzo.com>, virtualization@lists.linux.dev, kvm@vger.kernel.org, linux-mm@kvack.org, akpm@linux-foundation.org, cuitao@kylinos.cn
+In-Reply-To: <20261203120106.2607381-1-cui.tao@linux.dev>
+References: <20261203120106.2607381-1-cui.tao@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 12:01:31 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Stat-Signature: ptjekr1ssjiezjxgh659z8psf7y3zf6c
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 6D959120005
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796385511-212655
-X-HE-Meta: U2FsdGVkX18Thxd6WpZHRg9eBvHPscGtImd50zPar4CoqSEFuA12G7/YJM5CnZ4uBF9PbYIUpNz6EB/epEpn6Scg/Ifqx5f2n+Vie0kzps3g/MW9b4c+MPKL1/1GFSEe9H1nPO+efR6cuouScupVw5aU9fuN+SolmVX6cC6g6er+eoF2kmQ7JeARNdKEwitEAxAvzWoE2+zZbKP5wk2PEP6bz6xb29zHbL69p1+vH4V/5A8VBycPj0Ff0HepYgTmvMM0In7bK1HSGVwn8y/l4mAQgbgm/Alu9v1PiMfKMK58U/6Jv6xtHnYiYzDvzaUiNiF/2wdZpoAscWaN8+vvs5RLPcM5oiUpjNbYLL6GFreq+5MLV8X1+NUU0EKLoV8rSuX9bqrRNCKv0RdQ1Ugm9+fn1oKu6wO0OLUi0fREOD3WUMhdAI6qidl7Fid12rD2Q7gy/31KA00bCRdTZnezCHwSeJe9Oxah9WOSJzm9Yz0a9+AHSGyyIXs0TOGZSKAmjN3witPl2rqnQQavncgdcsqI3UI6z7C49f0YQPlKmlj1sXeYN+upweGZEMEkmRK59s3W0xdHGryXbgA5HhIH0v+zQshEmYgh0ceLx6RT+ZdQBMGzEFkxOToHUyz3S09TL9fs6mmzB9yp4O8IE3sada/2OpxNZaEE32tDDPWLigJBuE9RX3H8q6PQDqkeKlUiCxNIawSY9C//Y3Ys+GHspuSOO1nxXlzA70SV5LqTHKcc9cS6LowdOJcCI7quskDJVwLM8VnBOSEV05YqZ2QQMjnr7pp6sUYu6h4zqEtq76PBDNRCEpE76u99YrUUtvOYlj8unSVaB2u48tp7+u9R5/08oHGqEx299QWDsp3zIVzlaFOB9Pci3M1/l3E4906lPUfjZYohwrfA2OUWKmaRAbgkZOdJTKxOayimZGAXujV5KJHbRPdKnJ/cyBktbsVNoNyJ97uq6o40ZZw+lyE
- s8sN6+nE
- 4u5io/qZn0J10zbjeInw4a/xUSoudYjx4YMdIHZ6dMyXM19oKPDH4BcWlibV7/CbKa8pfwxP78CBwGlcWSh+2XB8e2jiptyuaumf5LybzZMcX8WR7ZeS+1T4qhOsUP2UfN5LDYLtEzrUo+WHqzF/ahkjxjYoqSWtEkfwPG7+uR5oJC6n03H4OWUooMZN5oEPJqeZuOHrPOEOvic3MuUvBlxO2z8aeeiC+WEopMfC++4mEJMCu9gbHI9XIKOUILHGOsEiKkUQ0ELKEEyoLTu7ceM5CwhE798Xq3lMAp0ZPHomS0wEnQpHvEqboZffNHD3jmUCn1ew/uzTYDDZyNSXTYx4aAzQ4tbfYh0jBTfIXTE6vSNYA2uvUGT1/pfSIHQOlYh0Et3aqRHyfWkKF1+Rr3vdRZ4iVl5SuddXk9jP1AWMxn41FjZw/QiYQdR0YI8ywPo1jHST4uQZ28to8RuZ4DasJS18gLW9Funh1CaXNbeCY+i9qftI03Csgu3tcP6A654nn2XeC1h1eJxP9gK6gqeZxCLdftpFuWgv5iTAZv/vKewt07qkMC3C1IuNlThGSeFfD9w9J8QctYbZ11Pd8ivHJwoPKXKwl4H5/hVIwZcBRaUmw2bxYitnfm6XpUzz23ubT2wrGgItsy74jmzjvbCvTE0lUhEVl14ohhTmf90OtqmgM6+dCPa9CfVcpA7so4POlggrk8svld8cX0YfB6eEpnJwUObp3bLd56MqMFMImc/ptrMPAIgqHPyN8UNdwOTTOiDsbRZmX4/w+wzYMuxj9W7pxILS6BLmpO0fq3lAqdhfwe+K15JMdXLNuCLMrWs7l
+X-Rspamd-Queue-Id: 6B3F1180011
+X-HE-Tag: 1796385693-755100
+X-HE-Meta: U2FsdGVkX1+G0sYTooCiSjf9ugvsSmzyYZHmhz/XZ5s7Tv2fQ8KNCRbZUs1BAoSa3H8AGoFWcvghxoQ8gC0/hiqw8wMaGay8IHAvs+Tbq8uGPQSWB0Yqq69SyOjXeLUXk6/pLA0srv0oRgAml+t4ztcfpkPNlpM2hxlynCsadfh0rzSPcadVj9wkVW3qTAHxWFNwtvsS02oX0FlX8CV0AuDE491UloHF1l3HvZeQ6/OUbxCCRh4YvruRk2zvTemqzoBGQU7+dRX5YVn3OAZGvcNyQOoG2mSAqfbCRMqkDMDyEHi+Fkg5YU1n2fX1PcZTs643HlSLT2P/TrsjU/SbQqw/FmfRz2lFTkM9cmd6OgqSdrJueMKmrXc5Z2DlZmjqU3DHSWsMBDZPQevb5U6hHDcDMOEpYDXQYM1LyPB1iVTHdhiP1fgMQvxnLm6LAoeqxqcXmCp7tMZoLbW1KflduES7qeSiFSf97eJyvzSxzrq5eZ0jZr9wfWvR0Jjxu7DnT84C0DeIZOzAzF9d9jF973nr6cD/Z2SL+bTojxzedJGs7/HyWg6sF0tNayMzY3la9J6Q2SSdCSeUOEHbBOIcI/aCf1QzBX0nQuPxb+whj9V/it8kJaCRuZI9PeyNavrL7BgfErsm6lgrCiqlI5YAEXRC1biX4HVlEHTW7aEERcqfxkelnqWz3Vjxa4xO/GgYkbuAXLAZOS7E3cqv0Wgzy1RD/xZhqv6m9W8PuwQvwgOHc4I+ycfx95q8WvTYIGfiff678wxyaBxHyEbh50X4P3se+EYzMF2yA99xpxKHFYlN+/FVNytVGoOobRSBlVHEb7E5YRhECTUP4DSKKryB5IAXCwZVDIZ4FJcVMGeHVIUgDuYRIpKScpE4Mk1KDBFB37m6EEPRdEvY8aLh6WMJR5DYPCOeET3lxnir6rc8xRi+XYhoFBEujXxsFj+Dy5KzynRMkxg/Y3lFRfnvs95
+ UVA51uj9
+ eP7AhLOK57oRAM+n1V4xn9VKCLhUXAlbSnTaAvh4jCX46UdYqm/syCNQDGuuwzn1+v9WIq+ui0krBzv8wQWIDSB68RaNEt6BrMMwW9GfCBFDMSxM75ozD9XFZDcdz+kqMZtq60tKSpoyyOIg0oT9hFtiVJdZQggpyD56BPfiBirkI2ZRoCa+uAaPeJ6i4vdoYcGjqjuSrhxNzJh/YBt2K+TLUMPjE4xSJiGluDGLDC79KnIX8p5zZH1987efV58IGkfkGKcG10OsO39DHwMM1fl9FuFzwdXPkY0fM8T/mwyTexobJHnONGk4yzd77+Kf63qQ/CPUhHe+6wYpIdFCsYKKE9JwDaiZad3GzXJj8GV+fmFrOvdsGQQqt9nIGkcwbGws4IuVFWY7zT1NNognSi6hWLVkwtsaO4vvY8xxWpTneEnFVca8Z9/w0hnszE02SWjH6MqXH0hSekgX/rserwLEp8LB759pesFDIl7iHyJh8m0B1UMu4y5aZ0YW3lnxsI+a19Kw6EbAL4iBYT/Oz56yb0yB9l/ujHT9rq+PN+R2XbDnH/Kbw9FS3P3V5xKf5HMEwfCS/5teXiReK0Vdd1miiKtiPNPJ4Ey/KqWUnjSDJa9kiL7oEsI0fzDp+UZpd4eUDYp2yFubi5kVniti32Q6A48ePaKW8tpWJE+pOizYm4HBfZSTXhzmvycglBTVIqLi16R1u9llkKygB9Vcl9Ntco7dehFDQb+7ZP2pPiyBM3qrTA8W2x4nAJdo/VYI0TrBkKuUlTAaXWWD8orNfpK8iz7y3t83zs3Am
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -163,39 +94,146 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> When offlining a hugetlb cgroup, hugetlb_cgroup_css_offline() walks the
-> list of all in-use hugetlb folios of each hstate with hugetlb_lock held
-> and interrupts disabled, to reparent the folios charged to the dying
-> cgroup. With many in-use hugetlb folios, that can keep interrupts
-> disabled for a long time on every hugetlb cgroup removal, even for
-> cgroups that never charged any hugetlb folios.
-> 
-> Let's fix it by keeping in-use folios that are charged to a hugetlb
-> cgroup on per-cgroup lists, so offlining only has to walk the folios of
-> the dying cgroup.
-> 
-> Process in batches to not keep interrupts disabled for too long when a
-> single cgroup has many folios. Use batches of 32, like reclaim does with
-> SWAP_CLUSTER_MAX.
-> 
-> This has low urgency, as it only matters with a lot of hugetlb folios;
-> let's not CC stable.
-> 
-> Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: add lock checks, add HUGETLB_CGROUP_OFFLINE_BATCH, simplify
->   comments and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] vhost/vdpa: __GFP_ACCOUNT in vhost_vdpa_probe() charges wrong
+  memcg
+- [Low] vhost/scsi: persistent per-vq cmd->tvc_log pool buffer left
+  unaccounted
+--
 
-LGTM:
+commit 96c8a4875392fddf28877578e29b8895152689ec
+Author: Tao Cui <cuitao@kylinos.cn>
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+vhost: account the per-device kernel allocations to memcg
 
--- 
-cheers,
-jose a. p-a
+This commit adds __GFP_ACCOUNT / GFP_KERNEL_ACCOUNT to per-device
+allocations across vhost core and the net, scsi, vdpa, and vsock
+backends so resident kernel memory is charged to the owning memcg.
+
+> diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+> index e44044449cef8..d70472a87eae4 100644
+> --- a/drivers/vhost/scsi.c
+> +++ b/drivers/vhost/scsi.c
+> @@ -2000,18 +2000,19 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_=
+virtqueue *vq, int max_cmds)
+>  	if (svq->scsi_cmds)
+>  		return 0;
+> =20
+> -	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL,
+> +	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL_ACCOUNT,
+>  			      NUMA_NO_NODE, false, true))
+>  		return -ENOMEM;
+>  	svq->max_cmds =3D max_cmds;
+> =20
+> -	svq->scsi_cmds =3D kzalloc_objs(*tv_cmd, max_cmds);
+> +	svq->scsi_cmds =3D kzalloc_objs(*tv_cmd, max_cmds, GFP_KERNEL_ACCOUNT);
+>  	if (!svq->scsi_cmds) {
+>  		sbitmap_free(&svq->scsi_tags);
+>  		return -ENOMEM;
+>  	}
+> =20
+> -	svq->upages =3D kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES);
+> +	svq->upages =3D kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES,
+> +				   GFP_KERNEL_ACCOUNT);
+>  	if (!svq->upages)
+>  		goto out;
+> =20
+> @@ -2020,7 +2021,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_vi=
+rtqueue *vq, int max_cmds)
+> =20
+>  		if (vs->inline_sg_cnt) {
+>  			tv_cmd->sgl =3D kzalloc_objs(struct scatterlist,
+> -						   vs->inline_sg_cnt);
+> +						   vs->inline_sg_cnt,
+> +						   GFP_KERNEL_ACCOUNT);
+>  			if (!tv_cmd->sgl) {
+>  				pr_err("Unable to allocate tv_cmd->sgl\n");
+>  				goto out;
+> @@ -2030,7 +2032,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_vi=
+rtqueue *vq, int max_cmds)
+>  		if (vhost_has_feature(vq, VIRTIO_SCSI_F_T10_PI) &&
+>  		    vs->inline_sg_cnt) {
+>  			tv_cmd->prot_sgl =3D kzalloc_objs(struct scatterlist,
+> -							vs->inline_sg_cnt);
+> +							vs->inline_sg_cnt,
+> +							GFP_KERNEL_ACCOUNT);
+>  			if (!tv_cmd->prot_sgl) {
+>  				pr_err("Unable to allocate tv_cmd->prot_sgl\n");
+>  				goto out;
+
+[Severity: Low]
+Should cmd->tvc_log in vhost_scsi_copy_cmd_log() also use
+GFP_KERNEL_ACCOUNT?
+
+drivers/vhost/scsi.c:vhost_scsi_copy_cmd_log() {
+	if (!cmd->tvc_log)
+		cmd->tvc_log =3D kmalloc_objs(*cmd->tvc_log, vq->dev->iov_limit);
+	...
+}
+
+Although allocated lazily on the first logged command, cmd->tvc_log is
+preserved across commands in vhost_scsi_get_cmd() alongside cmd->sgl and
+cmd->prot_sgl, and freed with the per-vq pool in
+vhost_scsi_destroy_vq_cmds().
+
+Without accounting, enabling VHOST_F_LOG_ALL lets a container hold
+16 KiB per command slot (2 MiB for a 128-entry virtqueue) outside its
+memcg limit.
+
+[ ... ]
+
+> diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+> index c729efd108d07..9a5bd454fe7b5 100644
+> --- a/drivers/vhost/vdpa.c
+> +++ b/drivers/vhost/vdpa.c
+
+[ ... ]
+
+> @@ -1689,7 +1689,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdp=
+a)
+>  	    (vdpa->ngroups > 1 || vdpa->nas > 1))
+>  		return -EOPNOTSUPP;
+> =20
+> -	v =3D kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
+> +	v =3D kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
+> +			__GFP_ACCOUNT);
+>  	if (!v)
+>  		return -ENOMEM;
+> =20
+> @@ -1711,7 +1712,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdp=
+a)
+>  	v->dev.release =3D vhost_vdpa_release_dev;
+>  	v->dev.parent =3D &vdpa->dev;
+>  	v->dev.devt =3D MKDEV(MAJOR(vhost_vdpa_major), minor);
+> -	v->vqs =3D kmalloc_objs(struct vhost_virtqueue, v->nvqs);
+> +	v->vqs =3D kmalloc_objs(struct vhost_virtqueue, v->nvqs,
+> +			      GFP_KERNEL_ACCOUNT);
+>  	if (!v->vqs) {
+>  		r =3D -ENOMEM;
+>  		goto err;
+
+[Severity: Medium]
+Won't accounting v and v->vqs in vhost_vdpa_probe() charge the wrong
+memcg?
+
+Unlike the other vhost backends that allocate device state on open(),
+vhost_vdpa_probe() runs on bus probe and frees v and v->vqs only in
+vhost_vdpa_release_dev() when the device is removed.
+
+When a device is created from a non-root provisioning cgroup via
+vdpa_nl_cmd_dev_add_set_doit(), v and v->vqs (~19 KiB per virtqueue) are
+charged to that probing cgroup for the device's lifetime, pinning a
+dying memcg if it exits and risking spurious -ENOMEM on probe.
+
+Conversely, when probed in the root cgroup, containers opening
+/dev/vhost-vdpa-N are never charged for them.  Keeping probe-time
+allocations unaccounted, or moving v->vqs allocation to
+vhost_vdpa_open() and vhost_vdpa_cleanup(), would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203120106.2607=
+381-1-cui.tao@linux.dev?part=3D1
 
