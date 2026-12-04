@@ -1,143 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B6FD606A680
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:59:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6736D606A330
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTfnuMdz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV2L1jgK
 Received: by kanga.kvack.org (Postfix)
-	id E437D6B05E2; Fri,  4 Dec 2026 07:59:52 -0500 (EST)
+	id 7B5636B05E4; Fri,  4 Dec 2026 08:00:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E1B046B05E3; Fri,  4 Dec 2026 07:59:52 -0500 (EST)
+	id 78C856B05E5; Fri,  4 Dec 2026 08:00:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D31866B05E4; Fri,  4 Dec 2026 07:59:52 -0500 (EST)
+	id 6A2816B05E6; Fri,  4 Dec 2026 08:00:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B3B5A6B05E2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:59:52 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3E7046B05E4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:00:23 -0500 (EST)
 Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5B9D7403E5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:59:52 +0000 (UTC)
-X-FDA: 85506307824.25.8CE8DC5
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C43BAA7ECE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:00:22 +0000 (UTC)
+X-FDA: 85506309084.25.8158C2F
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 7768214000F
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:59:50 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DTfnuMdz;
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf14.hostedemail.com (Postfix) with ESMTP id 1AB5E100016
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:00:20 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lV2L1jgK;
+	spf=pass (imf14.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796389190;
-	b=WJyLThZSoR3r+nRgCTbJBEQxbGh1jRI/O9ZB1quns1J56AZRMkKvUotZRlMAgl4j04Ldk1
-	f6iMHMA7MZ2Uan25tpwVaxAPRwx/PMyEehSzfLsh6oCmW7JeOOShw7XRkxSVolU0idzRjY
-	Gmd1H2sIGgTaaE1BfzNFYdk6LBv1870=
+	t=1796389221;
+	b=QI/ETYnFh+i9RF/5Vk+lj63gz/iZTh6apmmTthJnWtXtKXjRilyjKojWtoGrQJtfy2vuqK
+	16a4q/ZH1k/dGO+Mdof4hCrn2H5iFx6WWpM7OKgL2ht0Gj9VO0SZ9PvKBcXjZpJHWPNBsf
+	sS0w2cve732U39nhxu5l60QjP/5ZGtE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796389190;
+	s=arc-20220608; t=1796389221;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tLpEN+dI15k48jyFCnWGjVJRFe8tets2BEbockSI/c4=;
-	b=I4BRctAxb3M2/5NV3eaK2hbGmzzs1uisReD3rqoY2us+R9qWi0wwRntY+v4lAnPq+yoLPx
-	6nfjfj4Ggd92YAb7gTAc9yeuHbl75X5JD9/yX656VSI8kHJzrESiQPjG49uUHHl4bNDdvc
-	46vl2Gm/RsG8UDaPC7EnGWBhlyM+Osk=
+	bh=374rojk9gTR7v2FgxImu66R0mEYxmLFttT2IpvB5N4o=;
+	b=LLXFXx9vmq9KbO79vUHDqGp6yN94bNRudS8lZgjQX3EJRffOVekDp3zISCkQqSwSeDAKyx
+	7pS2tzYi5i8bCf9SoprUNaaIW4aDH1gEYTUOlSMv2qnpBOeSpENLzWh87812BhMOuJDfJs
+	eSXaojnUNxIjNWXQgm1Oyp/GDwwDYLc=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DTfnuMdz;
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lV2L1jgK;
+	spf=pass (imf14.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BCA6145C21;
-	Fri,  4 Dec 2026 12:59:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACA1F1F00933;
-	Fri,  4 Dec 2026 12:59:32 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 607A744EC6;
+	Fri,  4 Dec 2026 13:00:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2442A1F000C2;
+	Fri,  4 Dec 2026 13:00:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389189;
-	bh=tLpEN+dI15k48jyFCnWGjVJRFe8tets2BEbockSI/c4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=DTfnuMdze6qxg6Jfs4MpU6n3DWiKBkJXsOeDDeOnFJR8AxJHhQQk1b2a0QnWxrJLL
-	 lU0jDcY8Rl6GKTnIq0U4iOCY5ZgvNG7UgaNIdSKTGZ97fj6zpHr1mtDJns8RVEoOdS
-	 q6pUmorBGFbOPwdkp0OLd1u97xsZRZvyXwCcws4fw2k1IWgOWVSFKhYwy9PG2SS6Ou
-	 I87dTiMj+jmzLpwV64mWXWsznCM7Rm2pUFDGROoa4expM2aebI7Knsxe/xoGkDTPpg
-	 Gbx+OsN5zmhnLEf2IHSlxyG+BH0z2kliVbbRJ8Jo8X0B6bwhCPrQWb6Hn7zGsqKlyi
-	 c+KOqmzBYWwGA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:22 +0100
-Subject: [PATCH v2 31/31] mm/migrate: use consistent folio locking logic
+	s=k20260515; t=1796389220;
+	bh=374rojk9gTR7v2FgxImu66R0mEYxmLFttT2IpvB5N4o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lV2L1jgKjFnEE0vxVNwYzkkpG1Api1RXDl7ABqZ4YA7wWmD8mKyhc+1fdlvBOiaB6
+	 Oi/g7+TxAv42O+uP3r/1HZmeRbIb3dsWjBVYoHXNLIGsp2u9zo6NWcSFQZmAwH5uJa
+	 hBKJZX28xnZiUz+2DnS+11cYDbnQ6FHTZQ90xl9oPr0BOr1aPaYA3JonkFjDPmf2VB
+	 q/gq+mWRgwEpjXDHK5HenmnC3owMQcUhfrxIJs5UHBelE6v8I/Rf18o4pysjRkOqTI
+	 ISZW9s0PHUQzybwy7Ravs5L9njjgPzgCDwbyG1y29LR+pLHz4tU7hbXRqaeQ6H2OTv
+	 jFdnxGx1jltqA==
+Date: Fri, 4 Dec 2026 13:00:00 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 26/31] mm/ksm: copy KSM folios at swap-in without
+ VM_MERGEABLE
+Message-ID: <axK5PqxT4KRUbpG8@gremlin>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-26-9aad65727632@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-31-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4829; i=david@kernel.org;
- h=from:subject:message-id; bh=KkOQ1ALQw0JxLHGeT0IdIQyYuVFA+U2FC6/HN6WkOrw=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjOGvTq19YxsNN/KzCl5ciZ/hGdUpITwB/kXiPGKV
- Uz7Zi/cUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwEScmBj++wl/fCovF6Gr/O+I
- YIPOowPqblM+F11NanD/Erd4/vqTAowMW9MV8javWOj1ofXhwrUL4me3L62W+sKwoP7X8m/fPu/
- NZAEA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-26-9aad65727632@kernel.org>
 X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 7768214000F
+X-Rspamd-Queue-Id: 1AB5E100016
 X-Rspam-User:
-X-Stat-Signature: 518dwxq37nhzkd3erjqkjn9ih5kmjjxh
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: sh5imxas1wd3zqiu6mekin5ckrekioxr
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796389190-300100
-X-HE-Meta: U2FsdGVkX19Tq2GzrdC7LrFbG6R0c99wAP2azUPViUWDS/jrmvVsvs8+LpDqK3rcrd4fteSCDekai2QVzcCgPEMvCzA5U2DRnIdZZH+VgbGSg8ks8qgZ9F3vbi53txEQgYL9uceDyeRZLL7rznXFbsGq4vCP+EYbnvXAJkWdOY7RFfcX4/foKWWiqQbgxaNn7N2EB2QgiWUPiQQeoU7EKYOj3O52Mg5jV4Gvz1rD2bqzOUzxnKJZfGjVs/wcPKcfFktAV0tolUh3f6E1CRhue3kPkyAC/zXNIBk22CEDrWlS2G4TXXp0Pa2avgLzb533wqYHaFn59tAlfVGND3WJbcbSff6HJLJjet1boJpautf5+7CCIUD1tA/rc6u853HDZ7vDYbGQmdX3mxna6x2BxGFdoBIXC8nMyHdiyHeqIwCoFBoBxBkriFc/HBCfs9QM7SmVG49PJdawj7idapROzdAhfHSRSWLGva8uK1BNvwzen2WoESP1d17gTmaIV7cm8BuAoVp8mNJFKHjx8aT36d/c0ZDY9J90pYnYNvDk6iH0QyJRLUektCyg+IrxEfFtVJfoLv3BzhDp/DuGIErEuBPvvW/o3jW7w8wKL+nQrOTeOZF6Sb+ySZtVQgSgGmHtoDdHG3Kk7m5bikqyTWLNAHZzQQD4Z8mvV9RZvRtLrFRv1avi/UXt8dXYp4yLOx2xAjuHlSsKbMPvOfIy0lbk3Pb7TpP0LHyZl8fo1+vDibjypEIbv3U3X0BWXO5bBmI9nBykE0V+LgWgRbqGJOBOhMAAOyun0G/mDeyoc310vyJV2niM5oyuxU567KwEPHaTjQ8Ux9dD50oK61vUl+qOQ9wzJAfZfuXoYcAvKh68O8so0ZO5Nm7NycAQIPsXt5WmiOXQJZCCK0R2rwcIJKnmZifyBmHYMp4NMVRO4Yx6Yk+zuD7C7VWSAXShfayraYDjLQfxI+W9FqQDym0pP0r
- hIpIdoE2
- hJ3pdfPOr5n98ZzbTsc8y9lXdvh6QP+a04QWydhmXLYhUrQ7W+UflXzBe73m1hE7aKen5QrSxNahNdD7clmqfR9ir8XmCJyVm/dAYn82ysWN5v+jhluZ0LhMe79OmcWVMCD78BCpUAuZIQEGW+WtP5lN3PdKAmVIMgWO2x9oAGEX5Olb7blMsi9LoVf1mYGO6dLzZOf49UDIZ3/Zc3EMJnAeHLsGiWLCYhcN9o+8B2EmQhEO4rrTdAibyJXKufxh1DdKOF5nVCT+OGKRGyRuySW1D+4+tSOr8CrPnn5F0kHIR/MHJfVLB+aU9fi5Y//zVvZo4Vfke1ZFuM3gQARCEq3TnN/tGKJUmA7rqGEm4grUicLsV+Z9mxXwCDNCDrqjHCIvZbE8+o/UJ4Qln0MkYsCLxOgM48cZm9X1aN5FEZkWW8c5XkxjbVEYR9+w+zGhXWasRC8sJQ2lfSbYbsfqaxFjR1W8u0cpNx+R5+2rtA2EffxSjqbYwLSupdyTXc+9MKHbY4ctCprYlXSPUy+SpvsVwzr4zd4IIP7F4XrgAQjZdZpI=
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796389220-386207
+X-HE-Meta: U2FsdGVkX18kjzxBaGOJ1F73rjhznZVhZi21EWgR8wpd72fPFidP77m2H6Ys8YvUGyQ3UdMKcS9W4U/sPKLkw+qqNIWhF8ViYOCOJb96UIifwtoDdA3TDkICnUR1PvWPRfNv1Gv0wcFOQJUK86TSrA/hfZ5eOc/DEo9hjgTLp+f4fn1UfOdwIOfjDvqR8VeSonlkvbZGZ3FHD1WmX52rBOQ/trPRH002qp0CPrbpX5ZiTTG2GRj8Bw20nLvP7yiMPPJRkFqwibZJyfTUS7KwxzIq29u+xumEaV2cRMyXhcVdQf92yTl2Q/jzmxzSZ6ZBMc9xzni/DKcyn/CcrJTtJlU36Z8xnjv5WWY06u9y71P44WYA00oTv3imo/JR8pTehbiqIXZaxNgDJz4MEJ/SMG8vzyp+P2/XIYc+7IjFut6sQYSF45zVhgXlH/w88ef0GYH/qTT8X4mM262YMH3KwK6hRqYasQtkrB7PphTWFjKCMNXKGC6rD1niCAttTwq66H9qTyruEI9au/4p1L1hLUSwNfTBz8omCyiL5JFY6fdoAr7xBDOAVrp9UxqAGjth/mqW+s9FDYzxcgmcLbFVOu5nvJ3P6lMlH0bSDcbC+cjviYWxHrydV5e/Azzp7jItE9xQslBWrQPN3te945WApnwk5wtHOLLYutG5olsV49xkwjtaEtIOzmB/jW0Uj9OTXWAcmWNwUNqGQuXHbB3J1sZ1cdxlZKdXghcSqSzs3Oy2Or5Yhyn6csF9+ESSnUP/1IZkX+qKmkiDmPfNndI2qkXyDsp+lkBjL6dZLrRzJKLlUWLJJ2ADJXWeEFr3J0qiX/XCfjESNihziwl3B0/LontkgRqPkivNxQuV2QvO3vzZwx1A7oddHu9VmMdDqOlJ/s0Q/Ao3lqTncAAN97eRSrc/03tjnl+muKmNQX8lvRAv6l2SGc/FvMzVrfdh1EF9eB1EyNGLj8QjlWSuiMK
+ loEsNfYW
+ GPNDBjlCi5zDaYyoQPUCyWbwA3JRJRMAPwjHH2c6XFgFTap21W3mfnTwBoad2HKkHi+82c5Je7L6G8QbAk2/LsztFg5il0rTL3cn5mnqqQveFibWJxtbpQZmYFUIbhlmRz+j6PCgeH7bkYu/1Zn+KnrOlkY3GR9gRJ1qdilSjQN2JCLLMs5m6ZkxYNcmPvXJSSp3t54vTHz7K+phF0FqozUdyvdeV/2+kvxSt8EL6IPdZMKU9lyt1CFedKyKbFVwZ5y7hYEM98kK/kbcdP+tVsMPF/SQOZXHPlmpYmKGgrEDn0VrxMIiDcICMnAYyXy7jaMVPSn7KZsWh7BXWQ/2wwrR7teB299PDZSHXxdvLza8kOhyNlEks9C1rwKG3jL5AwRQZy1CeR0w3u8qQtZ4duSItnD2vGmnfKtaOSx580LWSLaYkN3NSIi8r1VxbNr3QZPPh6e/cThlziuvsyC3dhL5ROR6F8WSGdp+q2HyWLRY1BsGoQvoYyQf7qPbWeD/CPeJ6VuMvzPkUfLuoVYeqvMfl2mWeN42gXEWuBkvAMbBvBsXrqQuDGY84/5MT76OK5N2V5e0obzrJs48XpS/m4cX6uos8bzgg4HtP+UJSKaH9EXj3P5SCj4J+M20xu2F58vdlnO1H4EedQmlI0o7tti3Rsi7aK/4NhoC3fmiJOX6+WgBPyQzmxWcjhg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,141 +129,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-migrate_folio_unmap() never blocks on the folio lock during direct
-compaction to prevent deadlocks, as the allocating task might hold that
-folio lock itself. Further, in MIGRATE_SYNC_LIGHT mode, it does not wait
-for the folio lock of folios that are not uptodate, as that would
-effectively wait for I/O.
+On Fri, Dec 04, 2026 at 01:50:17PM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+>
+> So far we were under the assumption that only VM_MERGEABLE VMAs may
+> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
+> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
+> rmap walks) relies on related properties: for example that a KSM folio
+> is always mapped at rmap_item->address, also in child processes.
+>
+> We ignored one scenario: when unmerging, break_ksm() skips swap entries.
+> If the KSM folio is still in the swap cache, swapping it in after
+> clearing VM_MERGEABLE will map the KSM folio in a VMA without
+> VM_MERGEABLE.
+>
+> Consequently, rmap walks can miss such folio mappings, resulting in
+> the KSM folio no longer being reclaimable or migratable.
+>
+> Worse, until ksmd notices that VM_MERGEABLE was cleared and drops the
+> rmap_item of the process, rmap walks still look for the KSM folio at the
+> old address. If the rmap_item belongs to the parent process instead,
+> that will never happen. If the process calls mremap() while the kernel
+> is migrating the KSM folio, mremap() moves the migration entry that
+> try_to_migrate() installed, and remove_migration_ptes() will not find it
+> at its new address. Once migration frees the source folio, the moved PTE
+> still holds a migration entry that refers to the freed, and possibly
+> already reused, folio: the next access through that PTE will hang, or
+> worse.
+>
+> Let's fix it by copying KSM folios during swap-in if the VMA lacks
+> VM_MERGEABLE, like we already do while KSM_RUN_UNMERGE is set.
+>
+> Note that mremap() in a VM_MERGEABLE VMA can similarly move a swap entry
+> of a KSM folio, as break_ksm() skips swap entries. But in that case,
+> rmap walks will find the KSM folio again once ksmd scanned the new
+> address, and we cannot end up with a stale migration entry, so we'll
+> leave that for another day.
+>
+> This has medium urgency, as an unprivileged process can trigger a
+> use-after-free if KSM is enabled.
+>
+> Fixes: 5ad6468801d2 ("ksm: let shared pages be swappable")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: code cleanups; clarify comment and description ]
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-However, try_split_folio() blocks on the folio lock in any mode except
-MIGRATE_ASYNC. Consequently, a task that holds the folio lock of a large
-folio while allocating memory could deadlock when direct compaction tries
-splitting that very folio:
+Oops send the tag while you were respinning I think, so:
 
-    folio_lock(A)
-    high-order allocation
-      direct compaction
-        migrate_pages_batch()
-          try_split_folio(A)
-            folio_lock(A)
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-For example, shmem_swapin_folio() can call shmem_replace_folio() with
-the folio lock of a large swapcache folio held, where it will try
-allocating a folio of the same order. Some conditions make this deadlock
-currently impossible: direct compaction skips folios that are not
-smaller than the requested order.
+> ---
+>  mm/ksm.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index 90cc83275764d..509bd78156583 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -3211,8 +3211,9 @@ struct folio *ksm_might_need_to_copy(struct folio *folio, struct page *page,
+>  	 * So test, and copy, the page of the slot.
+>  	 */
+>  	if (folio_test_ksm(folio)) {
+> -		if (folio_stable_node(folio) &&
+> -		    !(ksm_run & KSM_RUN_UNMERGE))
+> +		/* Never place KSM folios into VMAs without VM_MERGEABLE. */
+> +		if (folio_stable_node(folio) && !(ksm_run & KSM_RUN_UNMERGE) &&
+> +		    (vma->vm_flags & VM_MERGEABLE))
+>  			return folio;	/* no need to copy it */
+>  	} else if (folio_anon_rmap_compatible(folio, page, vma, addr)) {
+>  		return folio;		/* still no need to copy it */
+>
+> --
+> 2.56.1
+>
 
-There are no known cases where we could currently deadlock. But it
-should be the right thing to do to make this locking logic consistent in
-migration code.
-
-Let's make it consistent by factoring the locking logic of
-migrate_folio_unmap() out into migrate_try_lock_folio() and using it in
-try_split_folio() as well.
-
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/migrate.c | 71 ++++++++++++++++++++++++++++++------------------------------
- 1 file changed, 35 insertions(+), 36 deletions(-)
-
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 4743bd76e93f4..4bd10c6170d42 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -1255,6 +1255,37 @@ static void migrate_folio_done(struct folio *src,
- 		folio_put(src);
- }
- 
-+static bool migrate_try_lock_folio(struct folio *folio, enum migrate_mode mode)
-+{
-+	if (folio_trylock(folio))
-+		return true;
-+	if (mode == MIGRATE_ASYNC)
-+		return false;
-+
-+	/*
-+	 * It's not safe for direct compaction to call lock_page. For example,
-+	 * during page readahead pages are added locked to the LRU. Later, when
-+	 * the IO completes the pages are marked uptodate and unlocked. However,
-+	 * the queueing could be merging multiple pages for one bio (e.g.
-+	 * mpage_readahead). If an allocation happens for the second or third
-+	 * page, the process can end up locking the same page twice and
-+	 * deadlocking. Rather than trying to be clever about what pages can be
-+	 * locked, avoid the use of lock_page for direct compaction altogether.
-+	 */
-+	if (current->flags & PF_MEMALLOC)
-+		return false;
-+
-+	/*
-+	 * In "light" mode, we can wait for transient locks (eg inserting a page
-+	 * into the page table), but it's not worth waiting for I/O.
-+	 */
-+	if (mode == MIGRATE_SYNC_LIGHT && !folio_test_uptodate(folio))
-+		return false;
-+
-+	folio_lock(folio);
-+	return true;
-+}
-+
- /* Obtain the lock on page, remove all ptes. */
- static int migrate_folio_unmap(struct folio *src, struct folio *dst,
- 		enum migrate_mode mode, struct list_head *ret)
-@@ -1265,36 +1296,8 @@ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
- 	bool locked = false;
- 	bool dst_locked = false;
- 
--	if (!folio_trylock(src)) {
--		if (mode == MIGRATE_ASYNC)
--			goto out;
--
--		/*
--		 * It's not safe for direct compaction to call lock_page.
--		 * For example, during page readahead pages are added locked
--		 * to the LRU. Later, when the IO completes the pages are
--		 * marked uptodate and unlocked. However, the queueing
--		 * could be merging multiple pages for one bio (e.g.
--		 * mpage_readahead). If an allocation happens for the
--		 * second or third page, the process can end up locking
--		 * the same page twice and deadlocking. Rather than
--		 * trying to be clever about what pages can be locked,
--		 * avoid the use of lock_page for direct compaction
--		 * altogether.
--		 */
--		if (current->flags & PF_MEMALLOC)
--			goto out;
--
--		/*
--		 * In "light" mode, we can wait for transient locks (eg
--		 * inserting a page into the page table), but it's not
--		 * worth waiting for I/O.
--		 */
--		if (mode == MIGRATE_SYNC_LIGHT && !folio_test_uptodate(src))
--			goto out;
--
--		folio_lock(src);
--	}
-+	if (!migrate_try_lock_folio(src, mode))
-+		goto out;
- 	locked = true;
- 	if (folio_test_mlocked(src))
- 		old_folio_state |= FOLIO_WAS_MLOCKED;
-@@ -1630,12 +1633,8 @@ static inline int try_split_folio(struct folio *folio, struct list_head *split_f
- {
- 	int rc;
- 
--	if (mode == MIGRATE_ASYNC) {
--		if (!folio_trylock(folio))
--			return -EAGAIN;
--	} else {
--		folio_lock(folio);
--	}
-+	if (!migrate_try_lock_folio(folio, mode))
-+		return -EAGAIN;
- 	rc = split_folio_to_list(folio, split_folios);
- 	folio_unlock(folio);
- 	if (!rc)
-
--- 
-2.56.1
-
+--
+Cheers, Lorenzo
 
