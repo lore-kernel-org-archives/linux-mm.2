@@ -1,121 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52443606A330
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5ADB0606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcGTcvE7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GM+2tfMB
 Received: by kanga.kvack.org (Postfix)
-	id 551E96B05B3; Fri,  4 Dec 2026 17:26:40 -0500 (EST)
+	id C8C0B6B00EF; Fri,  4 Dec 2026 17:33:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4DB926B05B4; Fri,  4 Dec 2026 17:26:40 -0500 (EST)
+	id C3C746B05B1; Fri,  4 Dec 2026 17:33:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3A3AC6B05B5; Fri,  4 Dec 2026 17:26:40 -0500 (EST)
+	id B2BCF6B05B2; Fri,  4 Dec 2026 17:33:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id EDBC76B05B3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:26:39 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 73FE2A0609
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:26:39 +0000 (UTC)
-X-FDA: 85507736118.08.ED3AB5B
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	by imf17.hostedemail.com (Postfix) with ESMTP id B3EA140007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:26:37 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=gcGTcvE7;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of daspreetam4@gmail.com designates 209.85.214.180 as permitted sender) smtp.mailfrom=daspreetam4@gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 753916B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:33:01 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id DE0A0C0635
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:33:00 +0000 (UTC)
+X-FDA: 85507752120.06.6589A34
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf06.hostedemail.com (Postfix) with ESMTP id D67C8180005
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:32:58 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GM+2tfMB;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796423197;
-	b=jPREgAdvss9IyBr3XZN7w9ZlFwadNuFHymKrkcM7jsteMX48fyaafWwXFuBXALvjkVL8YB
-	obbhrQzQ8URg1ujLI6ak8KzAjTrsV8FSA4QiBJv1Rw8/AWu0qqkQjj082teH2rtGsiMMju
-	RGxt6F0I6Uq+n8O380Rbx/oOXmrktxQ=
+	t=1796423579;
+	b=TGONWIEib6T/N5Joi+ZQUyXQA+Qw9pOqY+XdXjOZw8GvmyndTsJm5xDwPaRXdOYEDgHMyT
+	TA4FI6QPxNjle6zcuFbT8JSH8ER2rowayoLaYjZMpsOAfshAu2MveKUB3LMv24GzEgD32w
+	uzZ8PPXdCmDvaEIbKOi/0R1AYWb21R8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796423197;
+	s=arc-20220608; t=1796423579;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=vf6Hzp2TuOG3n4n79grZLa87qDpW+EbOoLSggNcJa0c=;
-	b=R7YeFPpr5qItb6AiF6p8y0mJUrtcAt9XvjP3SBGrzNwpHEYxjxIKjqv9to2zdlpADAUhmw
-	CTtLIZNa3y7bnVE3xapt6k2OUgi5LtfMT/NnWO8Nlk81Nsrm4zmBG7/3/ALhze25VQIA1W
-	D2BwZ8Wi98Jf8e/nUldFiqoMZ3xWCPQ=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=hNXX+t8ZjgCpMLydP0ReUeF3zJaMX9LsosKIKksjXHI=;
+	b=iJLv1V8EEvrTUJWpiijf5sXRHSty9KXGl2JA2slUzg5xXP7VRcV4GPNGocc3ld0b73y60c
+	bvF98YZTuSeYHcayJS/B+C6ScqnmMkEvEgK432rDjdnsQf7KWueXR4cGTZDALHEg3t2HZE
+	5oO9bjgFOUYFP16Zac55g3G5KRKlq+k=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=gcGTcvE7;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of daspreetam4@gmail.com designates 209.85.214.180 as permitted sender) smtp.mailfrom=daspreetam4@gmail.com
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f05b465cd1so10712365ad.3
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 14:26:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796423196; x=1797027996; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vf6Hzp2TuOG3n4n79grZLa87qDpW+EbOoLSggNcJa0c=;
-        b=gcGTcvE7aSjYfLbvOpMMgZW1ChhUpd+ghv3IYm6c10LZpe0f1g/rrZaJDr3XorA/I/
-         +fZ5IIqwV70jpryGzncf0G0NgywmCoZT5IeeMfHhf8CJPNEVfcoFwWsQ0kj9kT1k8lez
-         uQPkOQ79R0Iq950x8tu0TSKPKfkWmb2oerckfQyFgVlTJsCsKu796sT4xYyeI/OwRWtU
-         wNqoCIEoZL2b2V3cx+pHjOUdG1ugw7wmfBNvt8KWTj6/cYZB7MibA2Z51mrW0zLGdmNa
-         HIDl83t2U5ZUN42YasnjuyYPBiG4V0WBCPCN7QJLT4kikCalizlXOHsvpGLuyGHnFZ8q
-         D15A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423196; x=1797027996;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vf6Hzp2TuOG3n4n79grZLa87qDpW+EbOoLSggNcJa0c=;
-        b=nV9E/BvVBhaxJErSaxbwvclXk+z8RP71rcQmEeSFnjA5UvhJ5jdFY4uKh8iQmL5XH3
-         FeQZoWGbxZaViuhQUKQzdhXAbwoi4uF/PTpiKOI27eCiB5nl+UjTtJhiWrHEMpQv/j1l
-         HiEviUuQgLbmdjkrKJ3tkMyDjPZvhnfPTw/S+WFnwyMX+Vt/dv+InmonGqOBw6xwJYNu
-         6KIlFOz0vYccILmw8odpURHKMJCPx2dZaByhzSnkdgnYKnLLVxFer6EH3DTIjxOWTZTv
-         //GU9GZ3sRbtk4/rbt3fmn8bxylrnEjPI6mWmNFBMHyBlooHX/NKFAK3xOm54JpHU+g8
-         3lPQ==
-X-Forwarded-Encrypted: i=1; AL+hErEYXfSJOzy1IL15VfPkPSrz+DCJDCxRSzA37DBCFJF6nesweYyQPSZhMEqOcnwByMowwwCorO5ArQ==@kvack.org
-X-Gm-Message-State: AB4q+uGGtKVmn5+Y2lHEDSEWFGK44lu2UUBBVBuBvjL+agYxI8LGhMxV
-	ybr8HwhqEHWbxJ6O1EjMCRVnXWAiVtw40hbWh4FFGOcqLS4CwcuYd2sX
-X-Gm-Gg: AZFdTZddpL7KWDecg4p3FpzwaP66KWUkG6FJHnzL9UE+VNsJlPwdQSk2Tx50rqJw2bk
-	9+80VIi6svSGm+tGXKUJ6UGanZZqK/tFowwJsd1DPV2VY3Wu9JB06+1gfejuKgmk77P0NBQuMQM
-	baGtdlmRxaEnOqo5rAykLEx8yzKSx7UeV7WhmVx6HDpVvqD4xZu1lD/gm0kSqrYltl6avmjXyel
-	62lWd8/ZmD1EX3pqOv9kfOwFXE3wN0FKGyfNul4e2WRmsWaq1X82XiPBU6vVTNpvFM4FAjr3jpk
-	w2lxR4CY1+xGJ9qQFmfSlw8j8OPWCWV08xhQsVW5Dpa5lZryZaQIhPGtr/eazJ7Oq4p/La9JY1c
-	yvukKyM26FpoTuXTEVDc+pUdpRJKydPD6NckiPEPPbrMzs52zR3rc2vZgcqgHNds1zESX4xgCm9
-	3r1kejFowCp0RT5RKhEdW1QsKcHQffPpWT2xBVwRz6RLc6+aSHDPi6Pm38vOC9UTaLKUodXvLX+
-	Pk37LcgJjz/9HwBcZSbZK+Ifl+OmXKwjO+CZ4km0hGm7FxDkInSUXs150HzuHTnOzs+HNEtDrU9
-	J2HUHIgw6xUJSl9wlNxJhexsLKWRKZg+gtZZeBHBN2x1m2MA1FCWVIdcgJZt3JDH+k5z8OwwH61
-	qvzaZMfkV+KwZ7mpEvw==
-X-Received: by 2002:a17:903:468c:b0:2ea:778e:8652 with SMTP id d9443c01a7336-2f1ba16ba99mr30351375ad.14.1796423196271;
-        Fri, 04 Dec 2026 14:26:36 -0800 (PST)
-Received: from jets-psd-laptop ([2401:4900:ab99:318a:7328:f8e2:460d:b383])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da70sm18858125ad.5.2026.12.04.14.26.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:26:35 -0800 (PST)
-From: Preetam Sundar Das <daspreetam4@gmail.com>
-To: nphamcs@gmail.com
-Cc: hannes@cmpxchg.org,
-	shuah@kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Preetam Sundar Das <daspreetam4@gmail.com>
-Subject: [PATCH] selftests/cachestat: test unaligned and zero-length ranges
-Date: Sat,  5 Dec 2026 03:56:23 +0530
-Message-ID: <20261204222623.50735-1-daspreetam4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GM+2tfMB;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 285B0600F4;
+	Fri,  4 Dec 2026 22:32:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D88F1F00936;
+	Fri,  4 Dec 2026 22:32:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796423577;
+	bh=hNXX+t8ZjgCpMLydP0ReUeF3zJaMX9LsosKIKksjXHI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GM+2tfMBsoNDFkfhd1vN/vByCyENvqjNh/G4cBRQR3mt9E1b+p4jBTSFtJjUHzxAm
+	 a2ZhBiNm7f80hqv0St8dcVB9gRSwPva4UNOMXlPp/QbLvb5UofBoMrr8nrDutq3esR
+	 J6mjd34WiZAVwAncNJhdut6jcGAywdgRUW+JiIdhX74i1xzo+mJXsE3Aqew5hwKUY3
+	 PDPalqePbWbEbQK6l497XsOdv/DrXsDX7yPROuEcP8DiPWsqgcL1n5Ec9mZSpd2PxC
+	 qQkYqnMgq+n/+4umCYXQNRrSo9S7y3NHMh8xDRP+Ilup5R8gPfS8A16rd1kv+KwaAf
+	 Bo7Zs9f2ldK1g==
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfauth.ams.internal (Postfix) with ESMTP id E8A1C198003A;
+	Fri,  4 Dec 2026 17:32:53 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Fri, 04 Dec 2026 17:32:55 -0500
+X-ME-Sender: <xms:lT8Ta4iSj1Y06YRlESedy0x0ehSXpmb_nSfSI3-X4E9yNgHoG5PGRQ>
+    <xme:lT8Ta16HeOBjdCv6iXxiaJ74Hunooz0il3Km6oHlc5N-SwrubYHlGzBgAVRNRt82C
+    barm39lCer7acw3IiS5_WqE5Zm5S-y53GEudMwPXLbKuhfrVHBRiaPZ>
+X-ME-Received: <xmr:lT8Ta9onxIN0xPKsDPS9iyjLtdXUFAU_X7YJ2WfMMsqzKUSHcOLHM0rqeVA>
+X-ME-Proxy-Cause: dmFkZTFiwoWfu2Y0rVF0VcxIHK2Qe32WNCMSeKGAVB0pQyWW8A5HoO8Rz3no/uZdUdmQbL
+    bqMRZNkDpKkeumxXGcK/oIcCa1yU/BNu0Oa3XOO/8nYu/k5f4Kwc9TAC/Zo6cVA6FEFgtd
+    uerWs6j22Wk4tevEKMsr1dM1vnCKDCNVC7PHszw1oNCopWdfWjxNqlAJTfIdiB1ArpzXY1
+    N9RCsUni1idVSJqFSLEKs7Y2jokSEALlVujaJ2i2WWDYvztqgbF+QOFcsJ3czhEmMdWjlN
+    qkqrQGH7KMnL/clrZivbZC4k0GMQTjPKoi4oqhAkvfa0rx04Tjc2uUl40t7QIZ6CEzAjTZ
+    PYJjJMY7Xg8UG/KovVGDDIMwKPpNQhfj8huiCo7jHopMYwzaAGZdkdqmNQotBgDEtG732P
+    XcvGIm6fPurn/OAA/l9qmlWmdRHOzzPwI79rKAc4nV2Ld5E9mmZC2OyOs9UhTjpI/W/9xh
+    fuVGaQ9mWDfIko6l3gtNbkx8HpHHRUuTaJadVEFozczCkCnn+3/tvC4lS/1gzFBUyFWTHJ
+    s25ziNv4YzwJ62q5tiUi19SzUwMLLy/duHi1ZsD+auTS3mLW4qslkS2XzwuKbbBxnpX57J
+    Il26q00FiebMftJpeP+15Cs2VT0gbp3y0eL8rM+UTfrxPgh7okP/zKEuuU9Q
+X-ME-Proxy: <xmx:lT8Ta7Wj7StVZ5PEuUeK4hNPKjnMRupke3W5m2zAIoEaF5FSJWRdvQ>
+    <xmx:lT8Ta06rZ7I0EOPNIax2_J-gZaGrLrHBngpWpe_I5qqEG5qNOM9Mlw>
+    <xmx:lT8Ta51LHnjlXdSb8p96AWKIZOLAxKSpmYz_0kG2tGeKssHGTfIEdg>
+    <xmx:lT8Ta79_ToCR9kE_tn1HQ0WLj4eakcxMtQYZ102_bo5thdhKthtSxQ>
+    <xmx:lT8TaysPIgCvIpiXC_5J4LFrltIqIh3aw47oyF3bmHPXbh8DwxObFKju>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 17:32:52 -0500 (EST)
+Date: Fri, 4 Dec 2026 14:32:51 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Dev Jain <dev.jain@arm.com>, Rik van Riel <riel@surriel.com>
+Cc: Zi Yan <ziy@nvidia.com>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
+	Qi Wu <shijing.wuqi@linux.alibaba.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Mel Gorman <mgorman@techsingularity.net>, linux-mm@kvack.org
+Subject: Re: [PATCH] mm: page_alloc: do not capture HIGHATOMIC pages
+Message-ID: <axM7NP2_6idNMxQ1@shutemov.name>
+References: <20261129142350.123923-1-shijing.wuqi@linux.alibaba.com>
+ <2ec15e68-5993-4186-bf0a-198a5630cfe9@arm.com>
+ <3eec3d9b-bea3-4deb-ad2d-7ece5b85cf4f@kernel.org>
+ <DNB9FFSLL159.2Z1UJ6BMHJ5DB@nvidia.com>
+ <axIeWvZRPpIrmbJY@shutemov.name>
+ <f5355d9d-5d23-4b38-9380-f1a3e20496f5@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: kuob9idwbg8447i5sfynff5wgemmkno1
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f5355d9d-5d23-4b38-9380-f1a3e20496f5@arm.com>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: B3EA140007
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796423197-832947
-X-HE-Meta: U2FsdGVkX1+1kQVSkDMghfpSBIRn6HibULbBTvAnx/H9lhaJA2YMBe/H2/lzxRdgFWo0VsD/fAqUl5jPwPEwTfrJ0YKhyveTQEt93zzszYCy6vY8ro5djYJCKvx+sqJfw4VceVgW4Bwb5YQmOlG39JEM2djzh0LxnQ50+ndpbYMUZ7nEpewwoYnNB4W1qjhjjqBbRHtnqmkPA/3dVgZvfTzlG0IzqBEu+RaDwmP8clsFMINVIqJwjpjh4h0pVjPZVbOj8zbA0NCBiHRQVwZ2ddLoMMEKHX7uhtDJMEFyIGfOhskRmBFwZ8Zbxbz1L/f9YOhe2dJEEBVNBXPJtPdFHvrzzHI5FQYkV+BS50TW9pub2ZnO2FO3CRh28PoTm0wUoPJgRy2qwdRi3ii3Kdry/Q0RftBmOQyynGwVf/DDq8A94edfasBCgAjffnZSt2WiPHUD8UUaycDAwitTOrVDIHbjHJ8MdiFATHr2WoKxKTanM3p+0VhfCGpPoYsFgpVygc4QYTRewQyjcp1cy12rd4TeBMMAwBU0VuyKXOcjI3E9tbFWInEdgajP8k5TCU0n5gRh2CJ64NrTBv66BREu/r/DREWgC0r3RucIpOQPsSwjL5AtU+qrEpPjjsdBhmsI3OSMKI2LlzRuDcV7ivn+O3KTT7ClKEhvko818dQjeIwi8tNrgYg3GJJQVCnILqp3msSURlamt9W8AcWIjG0hRdGjzCNMDkKELzgrqYUdbitb7CwVzGusGkbN/C21BEANciUGuAR6Y60tRHbP5MuiHfdr/fxg0hoZXe0smlNj2EVZ/6861P6uRQmxARp4lahoe0MV1TDqr+SNqVrkm/PUDeWbOAbzFA+jwSP5icRogxGMMPIQ1VPW3BDFXuGdkIU/RK2r5MUf5c77ohAHNgUaoZ1br1zNcHu4ZVfPRUN3zyiPomkMLBECUQUjLHDrV35Y9TGTBizRLi2a8vKYRKc
- R5KLu5nd
- j8BDXeQbXIoViZjsO/ZvizdVnMswAePGdjy95Jx4DCc+tqF+ouE+5rZhSajeLGoBgDysztPu6kx6ZSByODUe9ZL1zJ5ZnRdipxX5aJGZolO2U9j2JsyYc7xQDFdnTIivnc2g2uN/UZASeDZym3FA6s8lWKyrHIjnDZmko6vmzXCRgfCj5zmrCLKfcIn6j2o6mpF4hGqR5HqRNkygm9WpWfEM2BYo4b9W3DN3nHJLk2AMP4hNV/Y+Vzkyhxfx4fEvNIeH+A9Wvjndm6N/GhnDfOasPh0dMerFNzxFXaax9YhgAx2XgHMc+8z3fO1S7+HXbRFtsHQfkUSnY0JxzmM8bU5Iq0pQN2qIWKOK/UP3T0UW7b/qVx80MqwSNi/XKpGxSvbI1ABWigCGujG7uAOQdJEoGb/Vd8embIHH3lqOM7gSF8SHBkhL4wcpAYWrfXozGzFejwd4dAjhQeKzwk4lnoxlQvijQbewHGVu4WmaIle48kpmCpWBypgTwHuiB5R/cbJV1FrpANEQulzvywZwqijnvEcjPvT1QrqB3wYi5oqyj3sTXhF6GDCocJD9rpeBB+gpar+hPGK+isWYKmPKPVCTLbwf9xhtrj58LevuOjsd5tEHFlXIeaGrsaNMzucl+RScl
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: s7rph87hwt3q6juhstsdgdacytruz9ph
+X-Rspamd-Queue-Id: D67C8180005
+X-HE-Tag: 1796423578-415234
+X-HE-Meta: U2FsdGVkX1/OyRsm+OCSlVEseXwRMmhWIuoaedv8PWZFDxwcAq2BsuWf+foyXhnBhf4nUK8RFOx/NuOeyWj0vUPEqxXFeXRyxnl0Bx8uBd0iABPoV0gDtd6p9eIDp30L5tP20v14TUIfYc7DecXgOC8jqOkz+Sp7kqg+NDHHLFopN6//sHU6l1f3m2mYRsqE/Eg2EKo/vkEaSXAjGuCvMnItX8LzMGr1FsFPIHdaxZeNEV/k9L4OKpPY25nvbaSQYThpZm9MZrJ/TtfZq23EKFKJHYE5+Hi9ToVDP3ltU4BS0hV6m0iQiUasfjMJqzdGnbdGjbLDhJ8IzSPbs0zfM9MJ4ZzQOs9JuJYZVXeIarpkXFa1lMusXH5VHJdTHEJmv/p5cNp5GcZ2hA/rJECyvAvNUkHasmjtbN0Dl+3bvY5/NV7+xQWDveimHaOq8O0s4gjIN73yxlALaFB5iLhrFM6JqD0HyuYnlaXD1ZsWcA19d3hyzqDRtn1iHg91PB08DuzKejGGSDPJftDXQt1yN2KjDfHQS2rlTFmtMM7wLTtzSJMH5MVcYY+RG8uTFzqPhtCVDaTYSkDx14r9pGsrzq4i6ENGkKGy8/V1eOZ4y7T3jmzepNNUtzjwDFKmImqs9YQ8MG8H96Zt4GyX/E3Rkqw71Zarx3OlQugk+faXAajMQhFADAx4dDiejXKw2ISEWYRvIeBx/MIr9thU+cp4JXQZfdESFCKFsBtb/R9jiVzl8BE+QQ/Wm/b8GhZy8E/bgcqAnlGf93GtCQopwX5ozppXDkhAOJ4PPMjJi96dZmvCBBpBjPafbz3/Rl6SCnH5AcrtBH4ZEArXDXeiynUHiwE3RMA9CJaDhYHqa8dJBH/ZWNfw9FI16cnPsDZDvfkfJ5X13gO86gC+LD/Ql10kCrd34v+cHo8zaV8UMlB7uQX+XQhG9KtYOgNaw+cp2k8E+6tKPyU5t+K4TX81Ysm
+ jTqbm8/S
+ YlV8bbt5PlkTjqXtX1Pc8MlQ0C8cC6Gpzm76sEwQUcac+qeWoPcc9zZQze10w+RnRnVZ3E5/Z4MeBG34RnvIEy1nzMuFFeGsigfBihbbKOu1AaMp90LqdSIYyWpAMhtm8GbCT+V/3Q8RO1o0ncyrSqoDWYXKvum8N7nD/mXfGgRMIT7wf0FhGo87mFaWP7gIxM+j77nnivwsVw7SECb0tasbND/haGosaYLRA2pV7c471jV1JO94HQXlkKx+j1Vcos5xrJ5lNtm4sqLf47Qnu24LfSH0t90M1vWTVypi5Zewjw4Bq0/meTB4tewRtful9y2jN6ZS9WifyhmEKNO1GzsNMMsu9tkArkcehJ8DCUQeC1egTmZh4mD/I/Kv8bu213C7tFepK+P9k6CVGAY8O7JGW5UN0+SWai3EMPO9T6rTH6gFOst6cPt2OQh7/PPQJCiipbKY4zwZub1yD932/opzn3OmNcsPOHzrYhfBCEQggamaqW4nZLyyqR080IVQMMWK8FSkAoOlZEDhCBi/I96i4M3gXGATTc+Jq0yKfsGfv8eFhG22xWlvEGmUHaLRYruPbt99VzAf2zG59+27Y4kyPNG/OiPTx/tl2oZHP8pUVPfFY2usoTDlRYw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,172 +128,104 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Signed-off-by: Preetam Sundar Das <daspreetam4@gmail.com>
----
- .../selftests/cachestat/test_cachestat.c      | 101 +++++++++++++++---
- 1 file changed, 89 insertions(+), 12 deletions(-)
+On Fri, Dec 04, 2026 at 10:31:49AM +0530, Dev Jain wrote:
+> Looks good at cursory glance. You may want to audit all cases, for example,
+> perhaps we hand out a page which was not supposed to be handed out due to
+> watermark restrictions etc. Essentially, if capc->page == NULL but compaction
+> was indeed able to create the free space, we need to consider the cases where
+> get_page_from_freelist() would definitely fail to get that page due to "restrictions".
 
-diff --git a/tools/testing/selftests/cachestat/test_cachestat.c b/tools/testing/selftests/cachestat/test_cachestat.c
-index 542cd09cb443..c7aa58bdcf7a 100644
---- a/tools/testing/selftests/cachestat/test_cachestat.c
-+++ b/tools/testing/selftests/cachestat/test_cachestat.c
-@@ -18,7 +18,7 @@
+I went through get_page_from_freelist(). With Qi's patch and mine,
+capture does not hand out a page the freelists would refuse.
+
+Watermarks seem to be fine: the captured page was just freed by
+compaction, and the page compaction consumes is the migration target,
+which __isolate_free_page() takes only above min. compaction_suitable()
+already checked the request's watermark and lowmem reserve before
+compaction started. try_to_compact_pages() applies the same cpuset check
+as the freelists.
+
+The difference is the pageblock type.
+
+When the freelists give a whole block to another migratetype,
+try_to_claim_block() converts it; capture does not. Harmless if the
+allocation is freed whole, but a partial free puts pages on the old
+type's freelist: a THP captures a whole unmovable block, a partial
+munmap() splits it, and unmovable allocations fill the freed pages next
+to the remaining movable ones.
+
+Rik, your RFC [1] converts only a movable block taken by a non-movable
+request. The diff below converts in every direction. It needs Qi's
+patch, or it would convert a highatomic block.
+
+The compaction_capture() fixes could go as one series:
+
+  1. Qi's patch, as posted;
+  2. the ALLOC_NOFRAGMENT check from my previous mail;
+  3. move change_pageblock_range() up, no functional change;
+  4. convert a whole captured block.
+
+The diff below is 3 and 4. Rik, are you OK with 4 replacing your 5/5?
+
+Vlastimil, Dev, if it looks good I can submit it. Or Qi's patch can go
+in on its own, ahead of the rest.
+
+[1] https://lore.kernel.org/all/20261007021250.1665929-6-riel@surriel.com/
+
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -545,6 +545,17 @@ static void set_pageblock_migratetype(struct page *page,
+ 				  PAGEBLOCK_MIGRATETYPE_MASK | PAGEBLOCK_ISO_MASK);
+ }
  
- #include "kselftest.h"
++static void change_pageblock_range(struct page *pageblock_page,
++				   int start_order, int migratetype)
++{
++	int nr_pageblocks = 1 << (start_order - pageblock_order);
++
++	while (nr_pageblocks--) {
++		set_pageblock_migratetype(pageblock_page, migratetype);
++		pageblock_page += pageblock_nr_pages;
++	}
++}
++
+ void __meminit init_pageblock_migratetype(struct page *page,
+ 					  enum migratetype migratetype,
+ 					  bool isolate)
+@@ -759,6 +770,14 @@ compaction_capture(struct capture_control *capc, struct page *page,
+ 		trace_mm_page_alloc_extfrag(page, capc->order, order,
+ 					    capc->migratetype, migratetype);
  
--#define NR_TESTS	9
-+#define NR_TESTS	12
++	/*
++	 * The freelists convert a whole block they hand to another
++	 * migratetype, see try_to_claim_block(). Do the same, so that
++	 * pages freed from it later go to the right freelist.
++	 */
++	if (order >= pageblock_order && migratetype != capc->migratetype)
++		change_pageblock_range(page, order, capc->migratetype);
++
+ 	capc->page = page;
+ 	return true;
+ }
+@@ -906,17 +925,6 @@ buddy_merge_likely(unsigned long pfn, unsigned long buddy_pfn,
+ 			NULL) != NULL;
+ }
  
- static const char * const dev_files[] = {
- 	"/dev/zero", "/dev/null", "/dev/urandom",
-@@ -121,8 +121,8 @@ static bool is_on_tmpfs(int fd)
-  * pages.
-  */
- static int test_cachestat(const char *filename, bool write_random, bool create,
--			  bool test_fsync, unsigned long num_pages,
--			  int open_flags, mode_t open_mode)
-+			  bool test_fsync, bool allow_eperm,
-+			  unsigned long num_pages, int open_flags, mode_t open_mode)
- {
- 	size_t PS = sysconf(_SC_PAGESIZE);
- 	int filesize = num_pages * PS;
-@@ -154,10 +154,14 @@ static int test_cachestat(const char *filename, bool write_random, bool create,
- 	ksft_print_msg("Cachestat call returned %ld\n", syscall_ret);
- 
- 	if (syscall_ret) {
--		ksft_print_msg("Cachestat returned non-zero.\n");
--		ret = KSFT_FAIL;
--		goto out1;
+-static void change_pageblock_range(struct page *pageblock_page,
+-				   int start_order, int migratetype)
+-{
+-	int nr_pageblocks = 1 << (start_order - pageblock_order);
 -
-+		if (allow_eperm && errno == EPERM) {
-+			ksft_print_msg("Cachestat denied by permission check.\n");
-+		} else {
-+			ksft_print_msg("Cachestat returned non-zero: %s.\n",
-+				       strerror(errno));
-+			ret = KSFT_FAIL;
-+			goto out1;
-+		}
- 	} else {
- 		print_cachestat(&cs);
- 
-@@ -206,6 +210,60 @@ static int test_cachestat(const char *filename, bool write_random, bool create,
- out:
- 	return ret;
- }
-+
-+/*
-+ * Check that cachestat() accounts for the pages intersecting a byte range.
-+ */
-+static bool check_cachestat_range(int fd, size_t off, size_t len,
-+				  unsigned long expected_pages)
-+{
-+	struct cachestat_range range = { off, len };
-+	struct cachestat cs;
-+
-+	if (syscall(__NR_cachestat, fd, &range, &cs, 0)) {
-+		ksft_print_msg("Cachestat range query failed: %s.\n",
-+			       strerror(errno));
-+		return false;
-+	}
-+
-+	if (cs.nr_cache + cs.nr_evicted != expected_pages) {
-+		ksft_print_msg("Expected %lu pages, got %llu cached and %llu evicted.\n",
-+			       expected_pages, cs.nr_cache, cs.nr_evicted);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static int test_cachestat_ranges(void)
-+{
-+	size_t ps = sysconf(_SC_PAGESIZE);
-+	int fd, ret = 0;
-+
-+	fd = open("tmpfilecachestat-range",
-+		  O_CREAT | O_RDWR | O_TRUNC, 0600);
-+	if (fd < 0) {
-+		ksft_print_msg("Unable to create range test file.\n");
-+		return 0;
-+	}
-+
-+	if (!write_exactly(fd, 4 * ps)) {
-+		ksft_print_msg("Unable to populate range test file.\n");
-+		goto out;
-+	}
-+
-+	if (check_cachestat_range(fd, ps - 1, 2, 2))
-+		ret |= 1;
-+
-+	if (check_cachestat_range(fd, ps, 0, 3))
-+		ret |= 2;
-+
-+out:
-+	close(fd);
-+	unlink("tmpfilecachestat-range");
-+	return ret;
-+}
-+
- const char *file_type_str(enum file_type type)
- {
- 	switch (type) {
-@@ -317,9 +375,9 @@ int main(void)
- 	for (int i = 0; i < 5; i++) {
- 		const char *dev_filename = dev_files[i];
- 
--		if (test_cachestat(dev_filename, false, false, false,
--			4, O_RDONLY, 0400) == KSFT_PASS)
--			ksft_test_result_pass("cachestat works with %s\n", dev_filename);
-+		if (test_cachestat(dev_filename, false, false, false, i >= 3,
-+				   4, O_RDONLY, 0400) == KSFT_PASS)
-+			ksft_test_result_pass("cachestat handles %s\n", dev_filename);
- 		else {
- 			ksft_test_result_fail("cachestat fails with %s\n", dev_filename);
- 			ret = 1;
-@@ -327,7 +385,7 @@ int main(void)
- 	}
- 
- 	if (test_cachestat("tmpfilecachestat", true, true,
--		false, 4, O_CREAT | O_RDWR, 0600) == KSFT_PASS)
-+		false, false, 4, O_CREAT | O_RDWR, 0600) == KSFT_PASS)
- 		ksft_test_result_pass("cachestat works with a normal file\n");
- 	else {
- 		ksft_test_result_fail("cachestat fails with normal file\n");
-@@ -335,7 +393,7 @@ int main(void)
- 	}
- 
- 	switch (test_cachestat("tmpfilecachestat", true, true,
--		true, 4, O_CREAT | O_RDWR, 0600)) {
-+		true, false, 4, O_CREAT | O_RDWR, 0600)) {
- 	case KSFT_FAIL:
- 		ksft_test_result_fail("cachestat fsync fails with normal file\n");
- 		ret = KSFT_FAIL;
-@@ -361,5 +419,24 @@ int main(void)
- 		ksft_test_result_fail("cachestat fails with a mmap file\n");
- 		ret = 1;
- 	}
-+
-+	{
-+		int range_results = test_cachestat_ranges();
-+
-+		if (range_results & 1) {
-+			ksft_test_result_pass("cachestat handles an unaligned range\n");
-+		} else {
-+			ksft_test_result_fail("cachestat handles an unaligned range\n");
-+			ret = 1;
-+		}
-+
-+		if (range_results & 2) {
-+			ksft_test_result_pass("cachestat handles a zero-length range\n");
-+		} else {
-+			ksft_test_result_fail("cachestat handles a zero-length range\n");
-+			ret = 1;
-+		}
-+	}
-+
- 	return ret;
- }
+-	while (nr_pageblocks--) {
+-		set_pageblock_migratetype(pageblock_page, migratetype);
+-		pageblock_page += pageblock_nr_pages;
+-	}
+-}
+-
+ /*
+  * Freeing function for a buddy system allocator.
+  *
 -- 
-2.53.0
-
+  Kiryl Shutsemau / Kirill A. Shutemov
 
