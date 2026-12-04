@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D350606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:09:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7F17606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:10:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEra9FqL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJBrFOe+
 Received: by kanga.kvack.org (Postfix)
-	id 74E306B05C1; Fri,  4 Dec 2026 17:09:30 -0500 (EST)
+	id C7E4B6B05C2; Fri,  4 Dec 2026 17:09:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6D9456B05C2; Fri,  4 Dec 2026 17:09:30 -0500 (EST)
+	id C55C96B05C3; Fri,  4 Dec 2026 17:09:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5EDCC6B05C3; Fri,  4 Dec 2026 17:09:30 -0500 (EST)
+	id B45726B05C4; Fri,  4 Dec 2026 17:09:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1B5CD6B05C1
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:09:30 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 971D11C3DD8
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 938BC6B05C2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:09:31 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2AE181A03AC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:09:31 +0000 (UTC)
+X-FDA: 85507692942.02.2F33587
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 7EC39A0002
 	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:09:29 +0000 (UTC)
-X-FDA: 85507692858.28.307D742
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id E863E40009
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:09:27 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bEra9FqL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gJBrFOe+;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796422168;
-	b=YpVx8yXJ/YbTxiOodNzmbnOSCwpzbgExyBnE9N4c6SljZ39joPjfQxvSeoWYlgJ+yWabGr
-	7sRG6j2kGsdfkEg8SoMJaJQz5aRoUo9fZuq+z3/giBJRuRQ7+Cj5IYCheirnswx1P4MqwF
-	bIKXOdHX4nayvCZqV75XT8HOfrygWoE=
+	t=1796422169;
+	b=ybMqxbqp+MlD3JmRqi7CRi7oUq2GEAWNb+1e/z6xNOAXmZYG0qFfGCzYeljkjPr2NYxR0L
+	yA9FUQEIY5BSZPMSAtIRSFHPMBed82Vr+YwDuHjX+V8r+M34INvE6E8HfJpf4ePT1jKfdJ
+	m18wy39XEIIWXnuvyEo5VWu92nntaJc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796422168;
+	s=arc-20220608; t=1796422169;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kGxU0sJ/hhTt1HuzN0F7SIgQt02p5VMMSCB01sO5CgQ=;
-	b=Sl5acuqm7BXNidWVO9UNWD1o1f1emFJ/G2NG/RIP13yPuDnIV+VKiKjNudFwpLfdMixb1q
-	tAZaTy+39XKQlc4sxN3mUxnCPoFBofTfS5Si+47XOVbPU5bDjC9zcMYKOiYN2Y5IgrOvW2
-	u8+WvW4hS2DnPnRB877jVinxFRBqe58=
+	bh=7hXAlU6cftaCh6D4eoF+ntzb1ZZYmElX5BgpszQYUO4=;
+	b=jE5QbkDRavWh1kwmOvCeW2VxN96sXr+DEQDDn1OcxvRrtPKq0gOJSPsXtQARJiBw9WjWkV
+	H4900085H3mYe6l51RP1OgGuT4v5bX6f5Cu/GCs8Bmq3qPtk3obTn73tTLUuL3wgsl2IMQ
+	KhdH5wWcLrs+V8DyCcpUM//mceLMEz4=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bEra9FqL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gJBrFOe+;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3E22D406C5;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1AF7D62294;
+	Fri,  4 Dec 2026 22:09:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86F821F00936;
 	Fri,  4 Dec 2026 22:09:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4C5E1F00A06;
-	Fri,  4 Dec 2026 22:09:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422167;
-	bh=kGxU0sJ/hhTt1HuzN0F7SIgQt02p5VMMSCB01sO5CgQ=;
+	s=k20260515; t=1796422168;
+	bh=7hXAlU6cftaCh6D4eoF+ntzb1ZZYmElX5BgpszQYUO4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bEra9FqLxFUVyA7rXITlbdhgnBLmoJPaHxoLwR3hpEqM6mlgaggs1f6TJy4H+A1ve
-	 7HKoUBR+r5vqv4AZDa/HG28HXb9qzsMRmKaLnTJ3oMAp8iMuVxCtyI4Du9WzQgGLdv
-	 ELCYb/hWibNHAYfGH6WPxx2TGaGhO6ms1yexLTeQnQgpWg6BhqLwPlNXHL14k9p7OV
-	 UoAkrjC7KpGC446cPw7rnETXh46Y97RUAa2OyPCghsMN5B6a8mCtcuhlRERJO5WOPG
-	 I+SZbafUwhHh9ahzZWYPxEZg7lY20/CVZ1aPxHuuYBDsinK780YaZi158a4199Ttt2
-	 C3uF66DklZLog==
-Message-ID: <sashiko-outbox-250728@kernel.org>
+	b=gJBrFOe+M6bE0eXbpXgaM6P2x7/okfeQ2bNzV87n/Znh+f4RrL0ycvRvrBg8WDwLI
+	 Il0jz2dOXH4E34oHtONdehxNOdiXMWqpfcNMqsoUmg0p6tKexnWKpzFMwbuKjGXqan
+	 GiYR7AK/L+4wPAqaQYUPLbiuYJ/BHDZr4vxPSP10ncNT66wiAIPmnwuVW8uGn4N2wT
+	 R46T9wDVgVE8kFFeV8I4x6blOYh9I6ykFEUI4dLcZccCQcPzCi9hbH5ssIsz/Vdd2o
+	 sNEyzf8ISkmEhP0Z5NMRc/bxG2VS+4I+F2RloFrDkBBUwvuUJz9K0sFcb+3Mm7x7/k
+	 gi0NsnJTk386g==
+Message-ID: <sashiko-outbox-250729@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 10/20] mm, swap: write back vswap zswap entries to
- physical swap
+Subject: Re: [PATCH v7 11/20] mm, swap: reclaim physical slots backing
+ cache-only vswap entries
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nhat Pham" <nphamcs@gmail.com>, linux-mm@kvack.org
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Chris Li" <chrisl@kernel.org>, "Kairui
@@ -84,24 +84,24 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Chris Li" <chrisl@kernel.org>,
  Elver" <elver@google.com>, "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
  =?utf-8?b?Qm9yaXNsYXYgUGV0a292IChBTUQp?= <bp@alien8.de>, "Jeff Layton" <jlayton@kernel.org>, "Tejun
  Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>
-In-Reply-To: <20261203220010.1302207-11-nphamcs@gmail.com>
+In-Reply-To: <20261203220010.1302207-12-nphamcs@gmail.com>
 References: <20261203220010.1302207-1-nphamcs@gmail.com>
- <20261203220010.1302207-11-nphamcs@gmail.com>
+ <20261203220010.1302207-12-nphamcs@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:09:24 +0000
-X-Rspamd-Server: rspam02
+Date: Fri, 04 Dec 2026 22:09:27 +0000
 X-Rspam-User:
+X-Rspamd-Queue-Id: 7EC39A0002
+X-Rspamd-Server: rspam03
+X-Stat-Signature: ugyskhpsdjc44xm9uiaccxdrs8hhcqmo
 X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: sp1qcwywmi471ux1rbqr6j3jhasnn5jn
-X-Rspamd-Queue-Id: E863E40009
-X-HE-Tag: 1796422167-902160
-X-HE-Meta: U2FsdGVkX189SUameZAxuOm1awC7Jr/mGM3InntwfhuT3A3T/JJmCnEMqCFgvpmNlJIwulim8j03L24/exXn3eKRG5QgAXt/jqq+/399+7yS8Q6zEBJM0ygsJtSifm4zUatRDiXl7xTlSK7s6zNCYueX6IPkvavVinldjb5SRU0mlkth0vFaZnF92tFuKU1lKUUpqvg/hQKLpeCXpLSZeCarbI0oEn+RRhr4khdtlV+31FH0Kuqv5WzrOuzUb+RcoDpYLJa0449CwKPKxjTCc+SeQ01xntqZE10pAyPTXaxe8LrBIhtztVBACi4w9KUhfk2rgcdpPtUqKhQ4n+nXQEiyJl2+9lkCldJbErqg/algCcdOnezlM4evLyNwMrMYpAv52bnjwypioGhu3Uj+iI4rwvhBXEQQIEE+fdeUXRQqFtT259P1HhjGOkgRnoK7bDIDtfjxWbBSYrzW7HQjnjbBYedTacbEqo6lJEzyipTjdddrbi8NgrUJ+YKraDIf3v7DiJQ2fKWF29PFi+/oi/OxR5Hg58sQ+I2qHZwwCNTR+4HhOXCHP/sWJILsXwERvfjUbkuq3292ZmwwK4Qut1hYWUd2ar0t/uB7tPOmayO1H5UY1o64FcL5j68QFdHo9A+yoVZLLqTktFFe5O/ZH1/nXVGGjh8IrN87qYZHxWDeybpj4bB8X8P47QCNrlstOm+yp4DWlGuu0qJdI6ulHRKH5XDP117KLfJG0ZXpFl8kY9aEHgIgTtNNrjWMUzwOlmSm8UTs3SWeyGU+LYNtZ3X93k8tJhjp/aEqTSkh3SjnRxI4vlDRkP50xSsh2/qUacq4ngyn7AR49wBmsDpfsyKIpaieUlRYm0OYhsTx2dolysBJt/SEzCmG9BVPh1RuasD7+uhfV7vZ6sWlBFCO+D1VxtASMN8L0cx5BAIk8F2FE6Cxuom3Pg4Nd2j+ttVbFY18e7Auc5GGbtsiBx6
- g8Y2eTX4
- +IzXnAuFcHNAe3KS88ydOgacwon65EYaHYTsm1Z/YH2YjutIxANPvyjgXBJ+SmZs4hleov2rHBznExaM+JcIklKM7nXvK/+KJI12HSA+1EboP7roh5axZv8JDyMiLI8aPM03I1PU1FefxcR9LQIp98OFgF4wfSwq+IUNb1kzxFiLHZQN9TGai5PpPL7O3F+3RqSKulNB/hvX2dLtkNHtyd3X7+TJ2ocq3diCpB3MqayWuKqQTdpe+1D0H4lCY+1WhZaTJn5MERWqpwyI67wTMMVIf2Y07nH+qixi0+s0wzNdfnFYtFP7fu+lmNjmW1hVzYMsyAyi+4TX7RYznkFlCnG4ElYWWxniBjGFsxgezMgGy/Om/VxvbOGDm4X2BxbW3jgvdgzcBg2+ZMwMaXABFJmJmjOipgEzurSef15YYg5r6HQyiCEZWzM/vklMeptNG8TI6rzwpXzqFEIoMAMqVYOvw8+Ny88Lyri3zceP+iDdT0Dl9D4UJ+ic7P4Ta/cuGfwesEKn34Jev3dhT9r4ZPNKZtLRh1cF9N9hTsAeS1QeqmdBsGHYoXqnZxXWhIkLdGGWo5ktqGur0kFCECYTh5qUpb8Gj63pUo4xScn8h6JUIU5200Bq0HbG4McxkJI5vLYJ8Rp1XSRg4M0YHk81BayaZYtDMOrBMY7nYf9O+nrXXhDhIrjkDcjTqtnka5e1ByzyjEwRrH7RA1LEgJEmdiM7lFFlhpqi41cj2jDeXzLfN0SYik0cu/ogL2UwVPQoqWG2b8TKMJIAerj6EuIFpKYELuXVD7LwUUIldboNB1MgaPAnqF0Ypntz6a0Y6pepKS3gCtlqPh0Vg/llFUv+UBI68cA==
+X-HE-Tag: 1796422169-752069
+X-HE-Meta: U2FsdGVkX1/VcGTTeOvk2ZNA6u5iUhFNogPtOagPu3Aize9bJAsN94jPmFKkXrmxQNG23CiXGo4P7STLRfQiKZfGiWr41y2utuMNHIUSGuOSKY7B4iVhVwbTu4Bd49WwbdY7q9GaWomOxCvjktWxSel+SkxeO6DmGHHLrc43oP5++VsGow2hv3UtG9ZHRtrIzq3Y/wZw5toFoGOjXcOqea8eh04aNCvkK+++FeZiyEiN3sP+kxnj0sDLQjwIhBz87tFMuRsDb6tweOJXczK6TtEcMdLtpcQKjYFG/XDM0IA8TvFWaLUAeMc1xwKjL6//G8RQkGGqc9dxeyBhygpOPL//9UZRiNOHjjldlD0zm3lz414BmkK9QYR86Rl8VE/L4UVJjsI+alkQ29F7tusuB12afNE1CfFDlrxQjs66kppO9we78BVRm8/ESyL63Gt/Q+gPKN30Z4oEGWi9W2xOxkaQCrMxYFksobccFi45rSi/2AFGgHqYVTUIobrX6O+YEpneEziF4+6fsRbF70GW4/F5//ReYf5FBsHNLMDyVtjcCPcB44/pw7+QHisZgNhnHAGw3qOsCl77qWn2P/4S8tUOAkRQTjo+/wLBCnoMKRjHFtCtKzWMslrBAoSn195SH0ehV/TECZ+qUai+SsfrxsZzUftgRh2rUdVvorV6dfgZeUYQrSmP72kDoa396dZS7gSySHGBqU4mwepqWtbch2Z6Z3dDM/m9PuBYMwoByjwx6viOuKheeKDXYL5xEwW68bgUdxiUfHkSKJxgDizcPdiL8hhCWjZxXnn8FolMCk8sCj3ujsBZNKk+8jJ13BEA1CbcMaKfOyrqvS3SJwCVNceZ9rW9B08BF5TRARf5YnSH52hZ77OJks+w0yx5Pyu9XxQ4yi9PohlSDEiufj63xNlHHVmbGnkb2q1CUcMWQBjozzILUERPuDyYskeKjwG9mJazYSHWCpfLQIa0/Gi
+ /WurrooX
+ vdBKJ/+EBHmJ48dN5WwDn8nUbc69r2XI3WQlhpFNIauiF6Itu8JhnNlZGl8/KHb8NxAjCuMPQizfR5Bi5pfpj90FxFrbOGEO8o/aSC8rKhdbJUbUsivrASdJv6Nrv5HEZnN1lEIL4x6phv+cT2dEritD0LP0jHOnxshC84Ke4NrlLV4woY5HhpfTX6YAvdvbZMvEFYhZKMxR8m4QVzQTIhk9jf9ZgSYWrbzJhU2I6YTOkZDihWHAYdqN4EwBe8eW7XAdsuhp5AZ7YD9ewqGJQSj4FrCxp0Y5G41fdYhZLjRSiPyjfnVYrCGBq4l5YDE5I6PeUgyo/PXhCM4qGsbmnYaFfdPOELNaS/k9tuxq81wPc0AkreMmVumVMoZsKCvgMZoY+zhC9mYKc43IOtgcF9I5WsxkSG/nEbbKUjE7eXlSGd8X3mNTICmdpbetN7ArPNSHn6RIZv5Um59/Q40f4SCIahtoru3yvAtVDRBNIiA2cqMerTziUHGffTs4RyKnvnAdRCyw184w9ic2vU0zBuB+SbJfBeDCKM6qrCwINWL6u5M9tm7nhiAxZ4vwPD3d70KpaaUAVDJFKueo7s8wjaKUcU8D4LsaRTkMfVViOyYigm/EgGUHAeCnKS9wlppf3ffTzr37LjmEr+st3jkqU85P4qUBPJdd451SQ/xnRVAwZLEj3k1aw5dFaHCiKHxJlcC6J4le560wz9yC9goXhfJnE/ZmwBDKl6Rsz+Kcea1Ai9NyV3biKef92SZ7Bx6H/ADekQQlXqMCQlza55JETzUESCXWCARnauN40X9+saND4x2PKJdrzKb39N+gDACsGqKA1PXMu/RRM/cnYE0WBkzipPA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,139 +111,251 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] mm: zswap: GFP_NOFS reclaim enters FS swapfile via
-  shrink_memcg()
-- [Medium] mm: zswap: shrinker fails to stop scanning on physical swap
-  exhaustion
-- [Medium] mm: zswap: swap_cache_del_folio_rollback() erases workingset
-  shadows
+- [Medium] mm: folio_realloc_swap() omits SWP_RMAP_CACHE_ONLY on
+  zero-count slots
+- [Medium] mm, swap: try_to_reclaim_vswap_backing() overshoots physical
+  run when i > 0
+- [Medium] mm: unconditional cross-cluster atomic RMWs in swap put/dup
+  paths
+- [Medium] mm: try_to_reclaim_vswap_backing() returns 0 on
+  folio_trylock() failure
 --
 
-commit e4671ceb7b90c4ba65b27c95c8ebe7436fb2e260
+commit a8c95eb317dfaa1f58b41d171ec74555600e4670
 Author: Nhat Pham <nphamcs@gmail.com>
 
-mm, swap: write back vswap zswap entries to physical swap
+mm, swap: reclaim physical slots backing cache-only vswap entries
 
-This commit adds support for writing back zswap-backed vswap entries to
-physical swap by allocating physical backing on demand in
-zswap_writeback_entry(), updating the zswap shrinkers to run when
-physical swap is available, and adding swap_cache_del_folio_rollback()
-to restore cgroup v1 swap accounting on writeback failure.
+This commit adds a SWP_RMAP_CACHE_ONLY flag on physical Vswap-tagged swap
+table entries to mark cache-only vswap slots, and extends
+swap_reclaim_full_clusters(), cluster_scan_range(), and
+cluster_reclaim_range() to reclaim their physical backing when swap is more
+than half full.
 
-Link: https://lore.kernel.org/all/sashiko-outbox-181080@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-181081@kernel.org/
+
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 3dca9bd557361..ab65b84a51c7d 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
 
 [ ... ]
 
-> diff --git a/mm/swap_state.c b/mm/swap_state.c
-> index ee3d8fa5c1f3c..f7df517cf66a0 100644
-> --- a/mm/swap_state.c
-> +++ b/mm/swap_state.c
-> @@ -374,6 +374,20 @@ void __swap_cache_del_folio(struct swap_cluster_info=
- *ci, struct folio *folio,
->  	__swap_cache_do_del_folio(ci, folio, entry, shadow);
+> @@ -936,6 +941,55 @@ static int swap_cluster_setup_bad_slot(struct swap_i=
+nfo_struct *si,
+>  	return ret;
 >  }
 > =20
-> +static void swap_cache_del_folio_common(struct folio *folio, bool rollba=
-ck)
+> +/*
+> + * Try to reclaim a Vswap-tagged physical slot backing a vswap entry.
+> + * The physical cluster lock must NOT be held. Returns the backing folio=
+'s
+> + * page count, negated if the slots could not be reclaimed, or 0 if the
+> + * folio could not be shown to own @offset (i.e. there is a race).
+> + */
+> +static int try_to_reclaim_vswap_backing(struct swap_info_struct *si,
+> +					unsigned long offset,
+> +					swp_entry_t vswap_entry)
 > +{
-> +	struct swap_cluster_info *ci;
-> +	swp_entry_t entry =3D folio->swap;
+> +	swp_entry_t phys_base;
+> +	struct folio *folio;
+> +	unsigned int i;
+> +	int ret;
 > +
-> +	ci =3D swap_cluster_lock(__swap_entry_to_info(entry), swp_offset(entry)=
-);
-> +	if (rollback)
-> +		memcg1_swapin_abort(folio, ci);
-> +	__swap_cache_del_folio(ci, folio, entry, NULL, false);
-> +	swap_cluster_unlock(ci);
+> +	folio =3D swap_cache_get_folio(vswap_entry);
+> +	if (!folio)
+> +		return 0;
 > +
-> +	folio_ref_sub(folio, folio_nr_pages(folio));
+> +	if (!folio_trylock(folio)) {
+> +		/* Unvalidated: the folio may not even own @offset. */
+> +		folio_put(folio);
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Should this return a negative value (such as -1) instead of 0 when
+folio_trylock() fails?
+
+Returning 0 conflates a contended locked folio with an already-freed slot.
+In cluster_reclaim_range(), the loop only breaks on < 0, so a locked folio
+at the start of an order > 0 range does not abort the scan; it retries every
+remaining subpage and calls folio_free_swap() on unrelated later folios
+(dirtying and evicting them from swap cache) even though the locked slot
+causes the final null-check loop to fail.
+
+In swap_reclaim_full_clusters(), returning 0 falls through to offset++,
+repeating the unlock, XArray lookup in swap_cache_get_folio(), failed
+folio_trylock(), and relock up to SWAPFILE_CLUSTER times on a locked large
+folio while holding local_lock(&percpu_swap_cluster.lock).
+
+> +	if (!folio_matches_swap_entry(folio, vswap_entry)) {
+> +		folio_unlock(folio);
+> +		folio_put(folio);
+> +		return 0;
+> +	}
+> +
+> +	i =3D vswap_entry.val - folio->swap.val;
+> +	phys_base =3D vswap_to_phys(folio->swap);
+> +	if (!phys_base.val || swp_type(phys_base) !=3D si->type ||
+> +	    swp_offset(phys_base) + i !=3D offset) {
+> +		folio_unlock(folio);
+> +		folio_put(folio);
+> +		return 0;
+> +	}
+> +
+> +	/* The run is ours: skip it all, whether or not the free succeeds. */
+> +	ret =3D folio_nr_pages(folio);
+> +	if (!folio_free_swap(folio))
+> +		ret =3D -ret;
+> +	folio_unlock(folio);
+> +	folio_put(folio);
+> +	return ret;
 > +}
 
 [Severity: Medium]
-Does swap_cache_del_folio_rollback() permanently erase the workingset
-eviction shadow for entries whose writeback aborts?
+Can returning folio_nr_pages(folio) here cause swap_reclaim_full_clusters()
+to overshoot past the end of the folio when i > 0?
 
-zswap_writeback_entry() calls __swap_cache_alloc_folio() before
-folio_realloc_swap(), so __swap_cache_alloc() replaces the swap table
-shadow with the temporary folio and runs workingset_refault().  When
-folio_realloc_swap() then fails, passing NULL as the shadow to
-__swap_cache_del_folio() discards the eviction shadow for the entry that
-remains in zswap while leaving behind spurious refault accounting, which
-degrades thrashing detection and reclaim balance under tight swap.
+swap_reclaim_full_clusters() advances by offset +=3D abs(nr_reclaim), which
+jumps to swp_offset(phys_base) + i + folio_nr_pages(folio) instead of
+swp_offset(phys_base) + folio_nr_pages(folio) and skips i unrelated slots
+after the folio.  This happens on a partially swapped large vswap folio
+where subpages [0, i) still have swap_count > 0 and only subpage i has
+SWP_RMAP_CACHE_ONLY set.
 
-[ ... ]
-
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index 25d4c3f7785ac..54b4ddcf7d733 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
+Returning folio_nr_pages(folio) - i (negated when folio_free_swap() fails)
+would advance to the exact end of the folio's physical run.
 
 [ ... ]
 
-> @@ -1342,7 +1372,7 @@ static unsigned long zswap_shrinker_count(struct sh=
-rinker *shrinker,
->  	if (!zswap_shrinker_enabled || !mem_cgroup_zswap_writeback_enabled(memc=
-g))
->  		return 0;
+> @@ -2076,6 +2156,51 @@ int folio_alloc_swap(struct folio *folio)
+>  	return order ? -E2BIG : -ENOMEM;
+>  }
 > =20
-> -	if (vswap_is_enabled())
-> +	if (!zswap_writeback_possible())
->  		return 0;
+> +static void vswap_mark_cache_only(struct swap_cluster_info *ci,
+> +				  unsigned int ci_off)
+> +{
+> +	struct swap_cluster_info_dynamic *ci_dyn;
+> +	struct swap_cluster_info *pci;
+> +	swp_entry_t phys;
+> +	unsigned long vt;
+> +
+> +	ci_dyn =3D container_of(ci, struct swap_cluster_info_dynamic, ci);
+> +	vt =3D __vtable_get(ci_dyn, ci_off);
+> +
+> +	if (vtable_type(vt) =3D=3D VSWAP_SWAPFILE) {
+> +		phys =3D vtable_to_phys(vt);
+> +		pci =3D __swap_entry_to_cluster(phys);
+> +		swap_rmap_mark_cache_only(pci, swp_cluster_offset(phys));
+> +	}
+> +}
 
 [Severity: Medium]
-Should zswap_shrinker_scan() also check zswap_writeback_possible() and
-return SHRINK_STOP when physical swap is exhausted?
+Does folio_realloc_swap() leave SWP_RMAP_CACHE_ONLY unset when attaching
+physical backing to vswap slots that already have swap_count =3D=3D 0?
 
-do_shrink_slab() calls count_objects() once and then invokes
-scan_objects() in repeated batches, so running out of physical swap
-partway through a batch still enters another full scan batch before
-returning SHRINK_STOP.
+__swap_cluster_alloc_entries() initializes new physical rmap entries with
+SWP_RMAP_CACHE_ONLY cleared, and vswap_mark_cache_only() only sets it on
+1-to-0 transitions when virtual_table already holds VSWAP_SWAPFILE.
+folio_realloc_swap() installs VSWAP_SWAPFILE under ci->lock without
+checking whether any slot is already at count 0.
 
-Two related gaps keep the LRU walk running after swap is exhausted:
-zswap_writeback_entry() returns -ENOMEM when folio_realloc_swap() fails,
-which shrink_memcg_cb() treats as LRU_RETRY rather than stopping the
-walk, so remaining entries allocate and roll back swapcache folios,
-contend on swap locks in swap_sync_discard(), and rotate cold entries to
-the LRU tail.  shrink_memcg() also checks zswap_writeback_possible()
-only once before its for_each_node_state() loop, continuing to scan
-remaining NUMA nodes after swap runs out on an earlier node.
+This happens deterministically for a partially swapped large vswap folio
+entering swap_writeout() with some subpages already at swap_count =3D=3D 0,
+and also on order-0 folios when a concurrent swap_put_entries_cluster()
+drops swap_count from 1 to 0 before folio_realloc_swap() takes ci->lock:
+
+CPU0                              CPU1
+swap_writeout()
+  folio_free_swap() -> false
+  folio_realloc_swap()
+    folio_alloc_phys_swap()
+                                  swap_put_entries_cluster()
+                                    lock(ci->lock)
+                                    vswap_mark_cache_only()  /* VSWAP_NONE =
+*/
+                                    count: 1 -> 0
+                                    unlock(ci->lock)
+    lock(ci->lock)
+    __vtable_set(..., VSWAP_SWAPFILE)  <-- SWP_RMAP_CACHE_ONLY left clear
+    unlock(ci->lock)
+
+Because swap_count is already 0, swap_put_entries_cluster() will not run
+on those slots again, leaving their physical backing invisible to the
+reclaim scanner while the folio remains in swap cache.  Checking for
+swap_count =3D=3D 0 inside the ci->lock loop in folio_realloc_swap() and
+calling swap_rmap_mark_cache_only() would close both paths.
 
 [ ... ]
 
-> @@ -1439,7 +1470,7 @@ static int shrink_memcg(struct mem_cgroup *memcg)
->  	if (!mem_cgroup_zswap_writeback_enabled(memcg))
->  		return -ENOENT;
+> diff --git a/mm/vswap.h b/mm/vswap.h
+> index 080e4bec82802..72b43897faaef 100644
+> --- a/mm/vswap.h
+> +++ b/mm/vswap.h
+> @@ -43,6 +43,37 @@ static inline bool is_vswap_entry(swp_entry_t entry)
+>  	return swap_is_vswap(__swap_entry_to_info(entry));
+>  }
 > =20
-> -	if (vswap_is_enabled())
-> +	if (!zswap_writeback_possible())
->  		return -ENOENT;
+> +/*
+> + * Rmap cache-only helpers for physical cluster Vswap-tagged entries.
+> + * SWP_RMAP_CACHE_ONLY records, inline on the physical swap_table entry,
+> + * that the backing vswap entry has swap_count =3D=3D 0 (swap-cache-only=
+, so
+> + * reclaimable). The physical reclaim scanner reads it directly instead =
+of
+> + * chasing the rmap into the vswap layer and paying the cluster-lookup
+> + * indirection.
+> + *
+> + * Callers hold the vswap cluster lock, not the physical one. The rmap is
+> + * only touched while the vtable holds the slot as SWAPFILE, and that
+> + * window is opened and closed under the vswap cluster lock, so the
+> + * allocator has finished writing the entry by then.
+> + */
+> +static inline void swap_rmap_mark_cache_only(struct swap_cluster_info *c=
+i,
+> +					     unsigned int off)
+> +{
+> +	atomic_long_t *table;
+> +
+> +	table =3D rcu_dereference_protected(ci->table, true);
+> +	atomic_long_or(SWP_RMAP_CACHE_ONLY, &table[off]);
+> +}
+> +
+> +static inline void swap_rmap_clear_cache_only(struct swap_cluster_info *=
+ci,
+> +					      unsigned int off)
+> +{
+> +	atomic_long_t *table;
+> +
+> +	table =3D rcu_dereference_protected(ci->table, true);
+> +	atomic_long_and(~SWP_RMAP_CACHE_ONLY, &table[off]);
+> +}
 
-[Severity: High]
-Can GFP_NOFS direct reclaim now re-enter a filesystem swapfile through
-shrink_memcg() and deadlock?
+[Severity: Medium]
+Are unconditional locked atomic RMWs (atomic_long_or() and atomic_long_and(=
+))
+on remote physical cluster tables needed here?
 
-During GFP_NOFS reclaim, may_enter_fs() allows unbacked vswap folios
-into swap_writeout(), relying on swap_writeout() to reject
-SWAP_OPS_F_REQUIRE_NOFS devices (such as NFS or SMB swapfiles) when
-ctx->nofs is set.  However, swap_writeout() calls zswap_store() before
-that check without propagating ctx->nofs:
+As noted in the comment above, all writes to a Vswap-tagged slot during its
+VSWAP_SWAPFILE window are already serialized by the vswap cluster lock, so
+full locked RMWs dirty remote cachelines and extend ci->lock hold times
+unnecessarily compared to checking the bit and using plain stores.
 
-  shrink_folio_list() [ctx.nofs =3D true]
-    -> swap_writeout()
-      -> zswap_store() [!obj_cgroup_may_zswap()]
-        -> shrink_memcg() [ctl.io_ctx.nofs =3D false]
-          -> zswap_writeback_entry()
-            -> folio_realloc_swap()
-            -> __swap_writeout()
+On swap-in, shmem_swapin_folio() and do_swap_page() (when
+should_try_to_free_swap() is true) call folio_put_swap() and immediately
+delete the folio from swap cache, executing up to 512 remote atomic_long_or=
+()
+operations per 2MB THP only to overwrite those slots with NULL right after.
 
-Now that shrink_memcg() runs whenever get_nr_swap_pages() > 0, hitting
-memory.zswap.max during GFP_NOFS reclaim can allocate a slot on a
-SWAP_OPS_F_REQUIRE_NOFS swapfile and submit writeback while the caller
-holds filesystem locks.
+On swap-out, vswap_clear_cache_only() adds a second pass in
+swap_dup_entries_cluster() and runs atomic_long_and() even when
+SWP_RMAP_CACHE_ONLY is already clear.  Once commit "mm/swap: make vswap
+mandatory" pre-allocates physical backing in folio_alloc_swap(), this hits
+every initial swapout page on non-zswap systems.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203220010.1302=
-207-1-nphamcs@gmail.com?part=3D10
+207-1-nphamcs@gmail.com?part=3D11
 
