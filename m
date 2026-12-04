@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6982B606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF85C606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:20:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa6uWG5Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJVV6liR
 Received: by kanga.kvack.org (Postfix)
-	id 850566B05B1; Fri,  4 Dec 2026 10:18:06 -0500 (EST)
+	id DABCC6B05B6; Fri,  4 Dec 2026 10:20:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 827656B05BD; Fri,  4 Dec 2026 10:18:06 -0500 (EST)
+	id D5C826B05BE; Fri,  4 Dec 2026 10:20:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 763C26B05BE; Fri,  4 Dec 2026 10:18:06 -0500 (EST)
+	id C4B796B05C0; Fri,  4 Dec 2026 10:20:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5A7956B05B1
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:18:06 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4FD1A80466
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:18:05 +0000 (UTC)
-X-FDA: 85506656130.05.4CC0BFD
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 5FAC56B05B6
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:20:32 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E4839A04AE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:20:31 +0000 (UTC)
+X-FDA: 85506662262.17.27F6E63
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id AA34420009
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:18:03 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wa6uWG5Q;
+	by imf26.hostedemail.com (Postfix) with ESMTP id 39EE714000F
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:20:30 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VJVV6liR;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796397483;
-	b=YSZjw7++2F071oaNME2zartYy+FBtcu1fq/s5h71tnHTtX2GBJgMBs718OG8C9p3masBSi
-	WzQjQvhIXfsuqwNRf6eccxCK+RCMOOXE6HoauoFfbCFqzEi6EjWss2i9lb1FICGEf9fhuT
-	66iKXtBn8ZWrWQ+1diMK8jNibY0PtA4=
+	t=1796397630;
+	b=y06HCGX3EnRy3mTOrnvZNZHPbVt/A4w2yZgtzntAZ7EVK1KMUDwrpVNbEf+9VWNjBu5JIJ
+	LfWZjHL8Zb0N+UfUMBuErkltokk/FZ+HFmoYsKev48sYXt5hjTyrbSTkhqdsQeuRFUqP/e
+	ComKrLJEJ4nT6atzXmh6ycnMBJDDpqs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796397483;
+	s=arc-20220608; t=1796397630;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HlhXqHVGzNe5LDUhHCWCQKHswjvCWPjcXTbIIkEg9DY=;
-	b=25+faM9I2fH8ew7gmgr74LxAqkQpeSFLvD5CRrWhT4HUjH5N8kzomIKjB1ymIHydj2hK4C
-	l14ilFwRXu53iwPq8XPQ1GZF2qIgCsDBgMiZXLf4Jdf6XAThR6pIG+18T4MlS0nRb27BtC
-	r2fN+2SSPBK3tmmG32KDilsCjkiuXvw=
+	bh=jsTrgIVrJ05qEZfyCta6mP/pqKnqIFSBKeqmLOxh7L8=;
+	b=MuxsNBKiuzk3k1+jClnJqWZkvdxVFT4rLPzH9MyTZ4Lfem1zMMSq1zSmUVMBLj7KUhnAcI
+	UaDfQodPP3syMEJVBdFtYCdIw7OO2NnB6+Zhjy5KFE2cxiu4ur3KsHKEZLKr3EQ1tYKftm
+	/rvALgQa3vdtcaUHO+4+OKD5r+gQ6QQ=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wa6uWG5Q;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VJVV6liR;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 06EFB40E49;
-	Fri,  4 Dec 2026 15:18:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93DE51F00897;
-	Fri,  4 Dec 2026 15:18:02 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 23F3F45958;
+	Fri,  4 Dec 2026 15:20:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58341F0092C;
+	Fri,  4 Dec 2026 15:20:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397482;
-	bh=HlhXqHVGzNe5LDUhHCWCQKHswjvCWPjcXTbIIkEg9DY=;
+	s=k20260515; t=1796397629;
+	bh=jsTrgIVrJ05qEZfyCta6mP/pqKnqIFSBKeqmLOxh7L8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wa6uWG5QPQTJfQdqRq3g0qe/Edwd3pCoyZ0tFdWvsSc5sHADEYXMspe4YMMjW7zhN
-	 K1NCj/c64RBilE7XoYyPPymj4l+odzItJlOUUq5p9N8zqpst4nKMPvZ9wwUsKuUWno
-	 KhKMmMpArVWMqoxVsZ5SLFO1Gn69sbTd/sHdy3lzHm/+tVmyc7pIdAmb4rxJRVxsEJ
-	 59KH6zw3u61d/HNeU/f4IM7mMgAEoKaJGb2CW7uFae/Nx6PBx+w7437inW2Sf6ahcu
-	 q1GjNqrNTMu8YoPLgpH6Yfx75f+rpCFGeMJN+s2+wfRTHLJIoPQe5UKjvwZViPFfQU
-	 Q+Co8DtejQfSw==
+	b=VJVV6liRuNpG56JozrjFsNryicMkGTN5/jyEm2WyeJa7j4ywCEPPkx1uqOCQz3BrU
+	 D1ZventKZkZp65Rkn1eZnfOK54Wh1qDObQGxOVlUqqneKzVrbyWmHOAAtciCmsXWeI
+	 w5L6LtDKiM+svPJZYAD4t4iMwCHw4rIlxD49d0erveewt2JrzV2piNNPWH/ktClh3X
+	 a28gkeMzKGKA8C2QJi2UpGQGmfQmqu9SGzTTIXeNqXXFEdlnQnO8Md/YllO7hAnEJU
+	 kzeUX6Uaf7Xe3j3Vqz8auRIM/3zv4hg77m3sCaraYaI8fFrLOtswyKAkl6CO1o+D1h
+	 wVL5OLMFk0mnQ==
 From: SJ Park <sj@kernel.org>
 To: Kyuwon Cho <kyuwon.cho@skku.edu>
 Cc: SJ Park <sj@kernel.org>,
@@ -70,27 +70,27 @@ Cc: SJ Park <sj@kernel.org>,
 	sashiko-reviews@lists.linux.dev,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: Re: [PATCH v2 0/4] mm/damon/paddr: prevent address wrap in action walks
-Date: Fri,  4 Dec 2026 07:17:54 -0800
-Message-ID: <20261204151755.582087-1-sj@kernel.org>
+Subject: Re: [PATCH] mm/damon/paddr: calculate action walk endpoints once
+Date: Fri,  4 Dec 2026 07:20:20 -0800
+Message-ID: <20261204152021.582244-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179636379461.1106205.17118044826561378975@skku.edu>
+In-Reply-To: <179636379461.1106205.7227742056101745798@skku.edu>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: z6w6tjt3xsjsa461koeqwf594o6tfooi
+X-Stat-Signature: hcpso31zee8fz17may8m33uszrue6u1x
 X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: AA34420009
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796397483-171268
-X-HE-Meta: U2FsdGVkX18vDMnl1eQsWA21v29Tke9T4hHeccolORXu3bSjxgQb+F17rCNHQqc7i58Syr9WmbWSJvRdybf2XVS1f238UzFTtygDaWQ/TdbpnQaWULJonw4kyg0HfK2I7oBotEZwkBzvQG8RscC0uh67tcVjr4/NNCpKejJXR9XOOj/bp6oTeASlG3QhG5HGyVMS4zfVwTeLKpQ/YxG3/Qk3p824AvVR2872pWS8Sg67XSaRSjaMN0itDaNRTIprdKROxNyi7nBRatRpmxiq42Ig3CAErzSW7ApRnAM5HpxNeoJ5nCYrC0lu9GpIROp1Yqoc6VVmNu3MJOWRXPQgpGMPHKS0maPn4TcqGqFooTGt/KU6xrEFJjl4+xNppU3yAo5WfdSEhVp9723n49pxEmoNv0nkdVDA2VgiCVp7jextpbgFLDZLQx6oCue0oGkWXpLV0O/gAV8gIy/JnKtYoxGlcnRqvgL0W+eFBxO2ZwRDSpCU7FI1otYdSEwnfeUFOuoF7XvnVAydc6cLQjyGWUmrOOak5l4pWKXHLIuP/q3w8ohetXq0V+um0UwMkhm4jOHUXYeh3ZZZS5nPXj2ynN27Hwwg/3ZujmFcJAeK6dZ59Mt17B7oWl6Tv8waYejg0HSBU17l/83f7LpG9oFQVgTGoa5J1J+0ILveQREK0piOWdl3BBJudNgRmpSJgRdGF9K0Eym495i2cdYyAvpIKhDw7HDfWw6IPaMd2LhKzJT9LJ7NLBapyB7gE/EEr9M/2ESZrveRofj5+702uxF6+8KQ3LHFvmiY3ZUa1AFCFuuhTjcS+Tl6b1hMcN9lwcjUkkq8Gy8Zl7cvyqVRCaGWJYwfuahCdLZqTopgHXaioefar1MjPbdzVbyveerAWlYmreENee71zxepg0qWn+m5DVYChQMGyKRblQ4iOkTnvGvwXUFd8w0+xuJ9N6eChfz9v49/tYjhr/VP33BbkQV
- nbmXUrZf
- F1rit/6iNFtJKMMNb5ZocXdtCLeFszuqSmR0e28pfr9PIccVAtnojiPmQ+PFsdtl9pTfESp6OU4x2Axpl00yGCCnwPPfUuJaFNoUllAP2XEwI1ueuSadKjV66/S0Li5QX37j3wWLfN06cjCELz1tCP0C1RBgR1BzMRsXNCx2oezLj06bx8qNcM662o6TrKx8tOMYI3sj+C1jMqU7H0k0lA1yap0aWKrnI02azMWPJJL2DK0SfWwObRuuUmr1XgWES0mwUkrDSNoBhjnD1Io+NJFjnBFb6ALp7NWj6nFHNOYaHwrwSt0qb2pwPZNWWhQMCyYbJVmrKunNVXsttAmxnUVknwOnx4LcXnDXm51/KM/A02Q2eb+DAVOliQa1iOlWj2FPLEcafx91teZhHhz7Dk9MGkQPI6I1otATtszbaENWBb678cAFSuNz7LA==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 39EE714000F
+X-HE-Tag: 1796397630-593878
+X-HE-Meta: U2FsdGVkX18L5/fFeUO/6ESB/d0fNbUvY5r7n9lYDOMHukqcjZyfG92P4nHZWrKhE2v5p4t2osx8zJaoF5lf5a0jg+wBTsl3XSueo7KwgIzV8bpcLKzg56N2g5YTP7EyEHqdtXJrYMkYKB/E0MDVKdpoGj0zGamPw/pvv62t2GRevokZnvhaI5pGouF1XQ4LlbtCGFGopSUmnLQC+a40HWW1cpYTRk8RgpjTYa1OUlVWYKBMRtUF7FgE72IAK+u6uOyizzwh2doX/bwgJ9mSsfrf6ZEywOLtaQlyqL6+OWzb3r2P5IE2a1oE4pPC2oMrgvOJEuXM93FSrLGmFTlduADiKmdhlvuD2iT9Md1Wf5qZ6XLgtbVbJMe/TIveo3bOYTNhjmd/qnoW/fOEVL+2LlxtiPE8LsxNSpMiXoT+ztWwxc8KUBsV7WeAyerZUThkFZkSPWDCWlsG54yH1RmZgDTnKIlXjbq8JdnUfY35u3+neQ2PeP29p5bBiEYBooISVORttAh5jayFzMDe1+xT+U+muSZWoFLZ2BNU0meE+CNukPpkhfXed5qEe8jnhpvD/gVhSnlojyNN+TWGnL6kCXVe+MITfeBjCfv+tINaEzlF8dSkn4tkVHfCDcLuZigXceIn47O8FHFm2vT0H/cPqZahiUjfoGsXhlK98yD0GRQDzA9OoPoCW9zVkZJtHtdIw8pXvKGeaFkaYJGOAM6rxjnZBA4oHCDooHLgGM2DlJ79kpJ/vLlpetYbzyoUHb5dpjFc2mcdhBRAxm3ytk/vgJ6xoHslqp8k5DnAdwyCIMemipjNigl7SmmyQ1WbzIyXknjTYUpAQ1nzFMyF1nZBjO+YlQaiA1pQcvFqT+Juep4wWy3ArlZ5E2EZMiFPZhISAD2lgAH5Prx6p32HQwSJ14z3fnZMkW6AMNPLzx/JWENjvxeX39Y9SFqoSJrZEyYHmejxXunLpQ4QgfgfvV0
+ IM766k9Y
+ aonPb5ONaCW6D/jRBB/x3ZREdRsRny9RhiuDPa3EAGYPZRz8md68GG9D+AOtcUeWrNdQbuGkJC6MNT/4S+3kx2BZUEpAiOCz2p6l58gYnqS/1YElU2+RS8r8Tp4ZPS1rKOAkpcgxD16Q2SEkTkO9GUmjeCMQV6rD87BfFNQks6JnZSXw2RQiDgF0WiB7t4oFVcNmpyIpgWzAY3JjxsRVGR8LmLTMXnbm11U5APTZ/TVQHNPE8/eQ4KaoXLTLCPJFcA+q1chROklr9pssui++xju10E+xhExuS6G6NRrnkN7Quk5/kx/7PjezNT8xVhcdLy1mATiv1bE9OZyDEx+Wk+ahiyTBJnTqdkfSW+U5+ORmqt4SP+/Dd8GgbzljnRp0q+WdyRYWc7ybZ2lSj9dPIiNB0rGEia7TfgoFrxcXBQ0xAAQMgI1WoYrSP2VDAGbgSWQuOEsVRhvKxVpY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,31 +101,19 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hello Kyuwon,
 
+On Fri,  4 Dec 2026 15:47:05 +0900 Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
 
-Thank you for revisioning.  But, from the next time, please don't post a new
-version of a patch without ensuring the discussions on the previous version is
-completed.  Please reply to all comments unless it is clearly there is nothing
-to reply, and share your next version posting plan.  Then wait a sufficient
-time to ensure no person object to the plan.
-
-On Fri,  4 Dec 2026 15:36:55 +0900 Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
-
-> The four physical-address DAMOS action walks can wrap their cursor near
-> PHYS_ADDR_MAX and then scan almost the entire physical address space.
-
-Please mention this is not just one more time iteration, but could be
-indefinite times repeat.
-
-> Split the fixes by introducing commit so each can be backported
-> independently. Each patch open-codes the saturating advance requested by
-> SJ Park and carries its own Fixes and stable tags.
+> The physical-address DAMOS action loops convert the same region end on
+> every iteration. The value cannot change during an action walk.
 > 
-> The conversion-hoisting optimization from v1 is posted separately and is
-> not marked for stable.
+> Move each conversion before its loop and reuse the result for the loop
+> condition and cursor saturation.
 
-I now think the optimization is better to be made together with this series.  I
-left details about that and more comments to patch 1.  Most of the comments
-also be applied to other patches of this series.  Please read and reply.
+I think this is better to be made together with fixes.  Please refer to my
+reply [1] on other thread for more details.  And please don't post new version
+without completing prior discussion, from the next time.
+
+[1] https://lore.kernel.org/20261204151755.582087-1-sj@kernel.org
 
 
 Thanks,
