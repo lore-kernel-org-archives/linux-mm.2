@@ -1,88 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45704606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:55:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A931606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3rllAEV
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WVnnmBzL
 Received: by kanga.kvack.org (Postfix)
-	id 6C5FD6B05B2; Fri,  4 Dec 2026 03:55:33 -0500 (EST)
+	id 5B5606B05B5; Fri,  4 Dec 2026 03:55:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6774D6B05B5; Fri,  4 Dec 2026 03:55:33 -0500 (EST)
+	id 58B876B05B6; Fri,  4 Dec 2026 03:55:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 58CB56B05B6; Fri,  4 Dec 2026 03:55:33 -0500 (EST)
+	id 47B2C6B05B8; Fri,  4 Dec 2026 03:55:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 349686B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:55:33 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id BA569402E8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:55:32 +0000 (UTC)
-X-FDA: 85505692104.22.AE93D92
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 301A51C0003
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:55:31 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J3rllAEV;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 208C46B05B5
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:55:34 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A997E802C2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:55:33 +0000 (UTC)
+X-FDA: 85505692146.28.97AFD36
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	by imf14.hostedemail.com (Postfix) with ESMTP id C3AFE100010
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:55:30 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=WVnnmBzL;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf14.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1796374531;
-	b=6sxqTxoekEbe/AF1J+pi15fAeKyYEivgvE0sIqgZdMbZY/yDlKRpK5X+LGWQQiheIGNHPe
-	haUJWW2gb5+0L/LjlPSMqJYSozIa+B+QKAL5aTl1QEdMzUOb/DL9MGg/ZN+46b/BOyEvRK
-	7N2P1rxGvG+BIbsUt9r0Bv7+2tZNxyU=
+	b=D6E4h34NRfGkBpJZ+nCKc/gEw8Lfi0L3CRKk87F5ddUxpG+PJf4h8RHHog9sHXwzbJssNT
+	Ms2dagKClia+snwGZgaJaRAvhSR+COXGJ65AOgz9GedD7XHaqeF2lnm0bY18kBIIOuhLU7
+	amHOjLV1Y1ahe5mgbZlnZ/Jb/VE0PQ0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796374531;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=l1vkf6R4NBnCgT3F4Vv6wCZTcmQWs3ZQ3zhUQv+k6l4=;
-	b=v5vIaFgWjSB184va3n5DcULxSQGWVI/EAb7QhQ4+DdfIwv0M+za9po7zHjLdmNmBe8pPGn
-	DClDABSmMO7CQK5f8rZbNEC02WPH1KDZApYm64s9xC4SN5mCQ9WzdOk9zC7oNI32K/C70l
-	yVF99jcEOgr9RU4nZ9m/DmKLOQZxRdk=
+	bh=aY7hBVZbGkWl3Fww0usRl25NtLH8flyLKkfkUnpg0S0=;
+	b=P7EPYzVOjd8LP9xweMcflmXg1C+ZCLGdnzUZBKMTC0BjQq9UeZXqoG+MSBQFtqucX7F6Fy
+	t8Q5SbHlzAzxorU8HcmC6oHat4IBQVCqiL6rN2F1TcGPGBXzsSe8/TAbz2xOfupVvYU3Aw
+	HjkIdHrS5N48fvxndhG9XYGr9Zn3Q1Y=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J3rllAEV;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A9C2861137;
-	Fri,  4 Dec 2026 08:55:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279101F000C2;
-	Fri,  4 Dec 2026 08:55:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796374530;
-	bh=l1vkf6R4NBnCgT3F4Vv6wCZTcmQWs3ZQ3zhUQv+k6l4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J3rllAEV2GMFQqUNRRM3EwXqZkjuIVXiidHNVwT95VdqBoVcZMMgB71PM6qQMwu8d
-	 Tk1ZLbL7F9JJJwFcotjRSPCt6EAySfa4l27ndWAgHCyBv5P9s4ln6OHLUIA6LpJnJZ
-	 8WB1Fwyh3DZmKwc4YoeULHN6W98r7nI7K12CWNJbJLTOjoB+I8aa+w73bcBlyzY6aR
-	 tT79ooUWxncbdo7XC8lzRCaYdJZymAmCpPcXbve7UmAHGAxQai5UCto22xey15n0PT
-	 k4ZmHB4K339i/yckpEX7grS9esjMjGLCuoxSG3lHmRzs4Lg/JbBLbqcUJ53gS2B58g
-	 6j9Tfqy7iYSyw==
-Message-ID: <sashiko-outbox-249443@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/vmalloc: skip clearing page array in vfree()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: hu.shengming@zte.com.cn, akpm@linux-foundation.org, urezki@gmail.com
-Cc: linux-mm@kvack.org, baoquan.he@linux.dev, zhang.run@zte.com.cn
-In-Reply-To: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
-References: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 08:55:29 +0000
-X-Rspamd-Server: rspam02
+	imf14.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=WVnnmBzL;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf14.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796374528; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=aY7hBVZbGkWl3Fww0usRl25NtLH8flyLKkfkUnpg0S0=;
+	b=WVnnmBzLmDrFMsqnWIJfc3tvRenqzWbsQrlC2g3LylVM91pcf7AB8NcYlH3dA6KdTHpHKOo9KOHaGEbLpSkcrmEssy61rdO+2GEa6PE7UGl+s/6qwHOJvP8OUIOwmCkDmUsfFbEaOXjlQtGlOjkZMnHtMlHKbzkDEdvztyV8A5A=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGGk4r9_1796374524;
+Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGGk4r9_1796374524 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 16:55:25 +0800
+Message-ID: <3663acfc-354a-4b45-8b9d-095b0d46e5d7@linux.alibaba.com>
+Date: Fri, 4 Dec 2026 16:55:23 +0800
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd()
+ and insert_pud()
+To: Elkin Cruz <elkin@google.com>, David Hildenbrand <david@kernel.org>,
+ Zi Yan <ziy@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com
+References: <20261202200056.3555477-1-elkin@google.com>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: r6nmwhe3kj8hfg78oqpfmc7j4r8r9qpz
-X-Rspamd-Queue-Id: 301A51C0003
-X-HE-Tag: 1796374531-568788
-X-HE-Meta: U2FsdGVkX19vm0Ci5rzjpRj07utnXsRHftGwnTsQeSMNi4bYBmH4bWThprlsOraE7au5QY9q9+8c2533GCZR6GscTu996vSG+CjmqJN0Be4GghsB35yoCOYYI/QEjBN6PjDRa0FfCcRibgTTJ9JmZNWJRPq51z7riNpJvv0rC2pJjHjx3f6mZCBhfBrcaWzCKzA0LOh2TiOTFo8OL/SdhvEwb9GUyAp7jWIcuZh0wZhRkK6WLAPO9OOr98uRPXyT36xwROP4EkCAxXfdwgXItw7rpK3plZp+2EB9KSyij4D0bM+xnSJz7mQ2RRwvox8PU5r8AcWDxcbmmy0DufuCJfaNxUpHwwssBvrFYOAUqgOhjJCiYgstMavZXKqWo6pnRqT6rJfedHnzmTEyGyv3zzgqR81pevFjjeu3u6/0ow0ghG4gu+7VzHVv1T5d3ll2giRhcLqtQY1sz+9aVeKfjVklL4j38zxfa+KaWVZlvem0Ryk6IPZHsVEad8EcPvJDYsLUTrYkzYPuz1SshFIcLcvznxjDgxlhr+UxaHCRGAlBcGmQgqAeR9T9jb0Ha5KCYNpeQUxSu0Uv+gYFZRVQOiFEUCs8MXDHeSMnxAdoJFzJSGRRhjOVyd4o7Tv393Zi2H8UuLv6/x0ZT5PTZCo8wfi0StlmaoA5BVkCvt/JV7eABOW0gRqNoenBW1jL9pJQyDrHHc/tZglJbeh6pqZM608r84KUUYdu0kOmf6N8RRlmeutC0qRzhUix7t20beedzASE5fT3v4hNOAG9yMxJHJK94El8WxLO93iErd2RojunMJV5Q2w9/gty93rhI+0sueec6RawH0fdA3i0GrG4P6NjYm0b9d7r4QSh20bN5lwxwVxmiJgQ6Cc1ftSJnjZTfKyTI0DO8gXFcdAYpJVnoCYFEGh1DakFClDY6AtY3y8OwNTu5xVa/F2ZGld1s0NlZEd4nHGDksG3eqRQHPn
- a0u7I/dx
- 2cQIw6p/KIVmcitZ0lADEAV2bWZ+FEgI6NQP6XiQIZQqxvqbW+3ahQLxIC+BRlu+rN0yuFYuBZUdna6f4C143mI8x8yuFQMsgvNNdXp40w3pzP3vpRchY00atvjC469no8ghHoVf5k3ifCaJsWl2qfQ8dlt4UxjwQ07scdSJN4zU6OugyloYuaEC0XSRY4G9HOkKTyouwzXmZe+X0SiGsHryz41jAeGAEUi6qK4JKVEfG/b3UZEcv8oyKE9R3L4934oyW3t/SUi1eoqSTf3mW/OcuC8Ozr/DdDHCdnuLO48PzW72ksf/QmBzvEo6JVzxNnlumbynwD5ct9Eeie8x/p5NaEsIgE19dS82FAUcjMK4gLJxjw1ROO+lQJPk7Pk3dTQOaComNJDH3vfIurcK2RZ2P124FjpPLz+hF4zikIRp3YrNvsTs5OjngHro8bHdTu9WHJAtKOJEW/H/YR9VG519v9zoZYWHlyLmTZTF1WiEMP+b/uEtOw6d9ml31b/QrVqRJHerPFw4J0rFRnR+GPCdPFB/901zlG4+VXPpD7DnCZfXPTxGtfIVFO9mA9RN7hdCWw5+S0OtDodvHzcvz5nNTbXMdCt+eFhhrPk9C5edt7fPxzCzKmm6bCG4CS9Wntf5Udq/8YOKi+sm1ZSL9dLXulGypO96pz5gf9kvCSlXW9RuYZfMf1+LVkuZjq5nQcWjiVWPQO4jxWAEJJ3+eELIs0aAzHP9TqYSlxO+ksGsuYpQy1DShQk/T3k0vDfZ/ZFh5zJHCvySnMXWAyIdz9/sqUa/tbL4pU0tI5roDSyBnhmHZKWp7CX1UoEbm0E3ehxi8X6IJgAaD83j/hGQlnEfVriDv3pYLYC1ySHJXfSjowdzunoI9RJkcJhIIY0XGZRLxsOkEJAG6V7syCtRYDf+KkB7xfNcuNMgroHKn+PPnqEI=
+X-Rspamd-Queue-Id: C3AFE100010
+X-Stat-Signature: xmnkynoy8bc591uem3c8777skpus4s3f
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796374530-575608
+X-HE-Meta: U2FsdGVkX194Utwt16te5bUtBlduxu5MIIm1ztGIcf6wmiVSfo0OtFfB3JrBm0Vc1EokEJsiuULA2YHeCza50ZNeMFJIVb+NPyFLBDuUjljNrNpiK1q24dMUvE4z5YS2sqFaNP2Yr4H2Ied0eCjxcqlqeb6fHiT2lhOLcriMA14w94AXHMeI9R4o5x3h4LV6ikin9eqZ3kNijGlNbTquBFvezGg+9IEpSK6NRSfiKXuvfDykR4jndtEMNIJUPoVRaRUMyvfjMAL44nDxyZSvumkLDLxZShkrLdkPd9l+3j/+PukmMU1UsfT8dcqYSPZZi5AdlUkp+gUfq+673dLDwuffEFZZ/D51+T/y/GWYzeMBP6xs/41fu7riZJSy7YnAj4LTnUTuDsMGUmGHhDN1xxW7lJ9sdh4ur5Y6Ch0+otPgepP0noFkvfsELodFBuLFq3h8QNZYERDvh4TIaWyqFljWFON6SODIl1O9x0J86JRbP2QO4QQk74hr2fIVxCWP0uj4hrn56Ezcn6IbYfQRUS+h+0WQzeQ7pbFGK1nrpSz2d+4D6dg1jXJmOfeWI9ZgMZPt/ERhiQAORnn1kWFMZyhTg/xwzjiaZhz+pOVRCjB/r/GQ/SQG3+fPBmerIH0amcDwkOgqzIjIC0CvtIz9XLrhotmG8oTQFGoWE0j10CtkpUGX7ftH7UIuAOV89KEz/yIWrpaf0PF9/XU8JqHeZB0pRTPmfoF9/dUfbBnkRejqJYwnxmsBgcgf3wYBgSMOMY176Js9BDAxUDIx8Hk4g4ps5Vm+a58bzJYwCzZm26PzfZHvgDO/IRKpeoSxhwOCmhlyWzN+hf4lU5GOT07h8lDylozKlOHjWblhBQKwcfNbhP2RGc3b7dNgI//EYNaNeGJMDuS5VyVUP0Sx0nXpb+WWDtkb9lRr/AAV3V8+NJ4fKQe/BQzrasWoRzr7CvKJ+qW+5P4KL/MPAeXAasC
+ zoA/vG4x
+ lVfrVj/iBKTLDEOacDLuzSlZYM/ygYSntF7E8PSLkVQKL8seoaMAJU/g9LHj6S6GmyowtsoEkWBxjd4Xle5CZdF1JUDdhqz/fVp5pIBm35rlSRyl9qpDwvZWmrKU5uCwPoQzI0RRSJyCUZjnqlv48KE+45kCgYzoSGoWAfxUbkB2N7piqH3FZWWFsBwiSTsBekv6bqGFP28hUyjtOXHRnvugmYlcaKb8tLsEgQOjDE+mbv5hgyzfJmF77fKBnhqMfU6/Xj1wTDiXCNMquGWE0v0kXZz+CoKQBLtZP6X0R2mg4JCMNQNGdeN2Sp/umf3OjIaKe5pxnQ/cnNzVIy09lUsGxfOsxYi3JMvyQEKZx9jOaoK3S0BGwyfDN83VhJB5fAXTtpyizwdIdVNZn6VccjevZEfDCojs2j9Ul8IJuA1PnAm+JKXLooP8xrMfjUo2uR1KT3l9UIVxAmUS6TEpUV4r8VB0q+0k4EFFhpgVzqVLYQ9DAKu6YcswH1ogjl+76hBmdNkxpsdFGwhI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -90,49 +95,22 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/vmalloc: non-canonical Link URL and transient note in commit
-  message
---
 
-commit c4fd1bc38db7b1ac4f4243db8fcb4a0dc697b4d8
-Author: Shengming Hu <hu.shengming@zte.com.cn>
 
-> mm/vmalloc: skip clearing page array in vfree()
->
-> vm_area_free_pages() clears freed entries in vm->pages[].
-> This is needed by vrealloc() shrink, which retains the array,
-> but not by vfree(), which immediately releases it with kvfree().
->
-> Add a clear_pages parameter to skip clearing when the page
-> array will be freed. Pass false from vfree() and true
-> from vrealloc() shrink.
->
-> On a 64-bit system with 4 KiB pages, this avoids 2 MiB of
-> unnecessary writes when freeing a 1 GiB vmalloc allocation.
->
-> Note that Baoquan He's ongoing VM_SPARSE series adds new
-> callers of this helper. These callers should pass true
-> to preserve the existing clearing behavior.
->
-> Link: https://lore-kernel.gnuweeb.org/linux-mm/20261129150755.191662-1-ba=
-oquan.he@linux.dev/
->
-> Signed-off-by: Shengming Hu <hu.shengming@zte.com.cn>
+On 12/3/26 4:00 AM, Elkin Cruz wrote:
+> insert_pmd() and insert_pud() currently check only that addr lies within
+> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
+> mapping fits below vma->vm_end.
+> 
+> All current in-tree callers already validate VMA end alignment/bounds,
+> so no existing user triggers this. Harden both helpers defensively by
+> requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
+> addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
+> 
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
 
-[Severity: Low]
-Should the note about the ongoing VM_SPARSE series and its Link trailer
-be moved below the --- separator?  Temporary merge-coordination notes
-about an unmerged series do not belong in the permanent changelog.
-
-Also, if the Link trailer is kept, it should use the canonical
-lore.kernel.org URL rather than the lore-kernel.gnuweeb.org mirror to
-avoid link rot in git history.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203165513646NP=
-jqNhu4nc7m3b7zg9wRc@zte.com.cn?part=3D1
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
