@@ -1,88 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B100606A33D
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:32:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9D2A606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:33:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=km3NsQq3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYW6Rywu
 Received: by kanga.kvack.org (Postfix)
-	id 603BC6B05BC; Fri,  4 Dec 2026 06:32:21 -0500 (EST)
+	id CE4A36B05B1; Fri,  4 Dec 2026 06:33:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5DC116B05BD; Fri,  4 Dec 2026 06:32:21 -0500 (EST)
+	id CBC0E6B05B2; Fri,  4 Dec 2026 06:33:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4F1E06B05BE; Fri,  4 Dec 2026 06:32:21 -0500 (EST)
+	id BF9D56B05B4; Fri,  4 Dec 2026 06:33:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 31C6D6B05BC
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:32:21 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id AF3FB140295
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:32:20 +0000 (UTC)
-X-FDA: 85506087240.04.619573E
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 65A486B05B1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:33:37 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id EE3DC40381
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:33:36 +0000 (UTC)
+X-FDA: 85506090432.11.0CB8EF4
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 1B884140007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:32:18 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=km3NsQq3;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf18.hostedemail.com (Postfix) with ESMTP id 5BE5F1C0004
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:33:35 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YYW6Rywu;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796383939;
-	b=41Wr0UEiEtHW4cnHrdd9CN3gejNKJMHQ8YFn62QFFy4a9wcF5j3n3KeElTbLcx39IHs7B5
-	Afw08T+5Oem1vTa11RwQSKR/panSTNzyFFVegWR0+stIHSfp4HTl8M3EtwO6RSNVpI5ysX
-	v4bkmfH4wLwbRW38w1NDgpraSEIgPmw=
+	t=1796384015;
+	b=JKyG1U/VanUJlFhDSmM6v0K+7i/yTItDvKnqKS6yYStCKZzqDjtjLwAMb6qbIPHK+4Cb27
+	JZukTDFpdMGbKm0rPTgyNrTbwaX4wMzi9N4f3BYQyv6+SWNEOBuSkFITV3cdDVL24+rjbN
+	SBCuuHVbExGInR9rZ/qcSkvWgXLU+7I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796383939;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796384015;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HzQVzndOZDTYNKNT3Q9wM76BuZuA75p8H3orN6w5sGQ=;
-	b=ogh1OVJ0FTtjm/MJjgwESM2L5WmXUoqsyuEkZGT2YIVRjc8erBDs4Xb1xGxsu1Nv4HFRnf
-	5vFQV7nem4qLO/DBlwRXQbyvQKGY9CQUsUtNU/cxydN15H6OXvsGCr6SGAhGHFIBxf7gFz
-	d4ssik714sHjXV64UezV3yCcyzJgxtE=
+	bh=Q64JBCpi30bAJjAPvpfWjl8npG3Acc6Dy3T/AwFahx8=;
+	b=8ZuejcMyOHtfATn9uwb/fwVk7gRyrwkj0CawY4fHQsxMnac7KN7oES07cb/r+7iwos+zQ/
+	F9e7uXugmQzzlkg664Q2Rtuh2C2EWyWTkxXYexGknCSV5ui0mH4prPA/G3mnG6Ng6+rfaf
+	DzM5pYnfNVMC0RoTjrTq+aI36iAjF0c=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=km3NsQq3;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YYW6Rywu;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9189D62F80;
-	Fri,  4 Dec 2026 11:32:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2611F000CE;
-	Fri,  4 Dec 2026 11:32:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CF51262FEA;
+	Fri,  4 Dec 2026 11:33:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19BAB1F000CE;
+	Fri,  4 Dec 2026 11:33:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796383938;
-	bh=HzQVzndOZDTYNKNT3Q9wM76BuZuA75p8H3orN6w5sGQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=km3NsQq31NExJwqHK1iiKgPIeG3aMsqvOy97ncpOKnhdN3vUQYrOziyhm2E0x2z0Z
-	 jQicQ3VowelELxWgzlD70/77kfMBsjazpeV6cP0PO7eh4MsF/ul3qoeB9JMLw0ONoK
-	 Pcm4cF83MOAI4gpPB5lZFHuJRCRE5vOeMbxiR6sczLGtavoDV7ANokm4itJbgvNZN8
-	 uc5rueMtcLNcoHhCGl8AS8XaQt0hLilbJNGCjlALcYeaNXp3gao59PRl/nyq/C8eXO
-	 0vNPDaf+zeRWghIEkb8gjxWtdnCk13GD7TKOqIB99gO2FrT1/ZB5v73Sa8kgso2NgR
-	 2Uhd4k03aNZ1g==
-Message-ID: <sashiko-outbox-249688@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm: page_alloc: use correct names in comments
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Li Peng" <pengli01@cestc.cn>, vbabka <vbabka@kernel.org>, hannes <hannes@cmpxchg.org>, surenb <surenb@google.com>, mhocko <mhocko@suse.com>, brendan.jackman <brendan.jackman@linux.dev>, ziy <ziy@nvidia.com>, akpm <akpm@linux-foundation.org>
-Cc: linux-mm <linux-mm@kvack.org>
-In-Reply-To: <202612041514435383505@cestc.cn>
-References: <202612041514435383505@cestc.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 11:32:17 +0000
-X-Stat-Signature: 5h6qpgs9qxjf3umfh5xzkokaczbbrwgk
+	s=k20260515; t=1796384014;
+	bh=Q64JBCpi30bAJjAPvpfWjl8npG3Acc6Dy3T/AwFahx8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YYW6Rywu9fdMhws6sMZO0J//bgnWjahIT3+pNB4Lu6EV96yRHs8/OJbOdC4bX/CR1
+	 uL2pmf/WHFfhVt20ypqDrskn4K2x3ELL4rq9yWcIU6fwBFHuCFBZLGtgzqfRExldoW
+	 IS13atpUw5zVAY3Y/GwahuENmTAXE/VZpWSrsgvKI/2pNFFYpT7L+wzXiy9yaIjGY/
+	 gLTRlPlREB25zgT39KLUgw7aBUGLOQiRGm9oQz8ryUspWaRjRbQ2krzLr1jyJgEuW9
+	 ny+G2Tm7XNm0tpbBpFZU8RJvjJ0x3wsafPCvu6IzVpr/vXiYFU6bh9ZXKKfRs+s5to
+	 Zhn8yIoGzXJmQ==
+Date: Fri, 4 Dec 2026 11:33:32 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Boris Burkov <boris@bur.io>
+Cc: linux-btrfs@vger.kernel.org, kernel-team@fb.com, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org
+Subject: Re: [PATCH] btrfs: add __GFP_NOFAIL to the kvmalloc in split_item
+Message-ID: <axKhvYe05tcd0TEC@thinkstation>
+References: <d70e510bb641c14e48c55a48cf4df518818bd03a.1796340717.git.boris@bur.io>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d70e510bb641c14e48c55a48cf4df518818bd03a.1796340717.git.boris@bur.io>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
+X-Rspamd-Queue-Id: 5BE5F1C0004
+X-Stat-Signature: aiic3nychrhhcpk4gb57nr51xboi8zkq
 X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 1B884140007
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796383938-140031
-X-HE-Meta: U2FsdGVkX19r+iQtZFjs11A+YZLPAaqSMdqN6q8N8GgjTD8OWpTAD0Z4E3kLc9VEE1XnxiIPGg9pvsBR77owySqruiLDhNeIWWONNWx2fuYe6nxHn/RVetekE0UFq7BFTwXLDbnGoWONkcVSzfcXuJ1dUSToDU56NxBlFs6sv3pdF8BMTJKMbcYfaC9cimfEabzZ4sXO6q596muNtjMa20vz4v2O9KTs5/iEDGUPhTnmDWqB3W8xdrd6a+XHPO0U4CVakg68Z4TQXQaddu1/UqeztnIo6nvK1qnUAvFgSdpgzkQGyANdExd6Z3iZ3WT8gFqbsxA4nDVaBjKxBUHbmSD27Yd5jdkGZ+NAfH20i6b2yt2UAIx8a8L0B+laWJbbSXmqpVA/aifu0efVdJqH4jqYtm1snpLLfWXIMK8Bp9Qo+f4m2AUc92g3ih91JdyB9F+/lBiHIliIOnNwtajqKalEoC9yCgVQwvVf4JDxyPycEGadkidXyRPfpjg3N4swo/qOkEjk2mMfC2Q+hZarUd+d93K8xHLrE2qwdH227QG7XMqRfU5Wnirn2Lq24mb31zVBHgKe3gKr42Dkna6LQSxA9o/VLjMSKkyvdQeJ0au9GBRns4sQAGeD36WiUsdDkrLRfnmslhEGnioJ0rozVi/oAw5pRZOhCbpd/07gXtHuO2sfOdBBjskyivdXA9eez5yL4Taa+x9yGWXRtMjrXdqp2nTVJ6wkg76dkQcw906eUjY5Y7UwTRATLKGb6TWJ5h5A9NktYkLaexACPPTsptSTd4NvIxoXUpmcaSwOlHdSoOFgF3owP+J5ImrIRkSdj6ZD899WEEfMIDQq1mo/psnkmhpltbNPUcPH0Z8JWoUI2dyQBjtcvYVFJK74xKlC3m8HJKTIvUt/z4UCnqW9ej304sJLeHJWI2fBP62gwVch8KMwMiWGWV3d9aerQQ/dGTPjB8CTIz/JjqD4iZe
- mcrZvakV
- bnpIPF3XRF5lQddwQEnWfoPMn72mIVZpurimNEYAAgC1B6xRU1FZR726IPmamtbl+9I3dPcNAAqCXojzGfkgmxlVDS948Jc0vJEjVu45LjcqPlSLUAqy3jCkg09rQASgLzsHsT0cFbbdQciOI4QRKaTvHz8cMeud4wM6WH+rQcgpMBjrrC1BP9rdI16joV42cY4oZbg5fS+znPkVQsplQtTs4mG/BkFT9PZkCjN1e6smdGWbqzTWZox96qm0lDjdG/97ZXmLWzGVD+eNAhKP0MpfM1cAFTZ+WNnWA8cC/ki8R61yqcumLU9wMY6gom3XEqIT1PlEQYCmRFzzgDRorqSAfZ0bkbzMhEDxBlPN21Z9HFOfxjasFbv+YofmzyWOm1G5LYEP1OaZ2GPDj8twpw3UQ1yzJSMpvVwRWYnYuYcR68/cKRNcE3XbMZkyATxSr601zUyecpIoN8uhTqamfasxS4gMYXNNRyaRF+CBILxlQdk6sIN6YSiqibV+ue9KgpplsWDvj3UjxH0INitH38b0FY7CP42ewkeYmKD0ldl8pDhGynLOaokVpOsF/3eCojf51q4iYZDzT3dMRVQxegUfFVgMOTlgK6I4/mmo7q3eE7vAq82azq2LpupfqN9kaKB2kzSP1rALfaq5mQLfplXVFy8Ok7f0XpXx8vIWH8kjjmbDII6e39/mS1fqdixiWmGTzoSxB3oWGEo7yAlL48M6MdQPwoymOZX0Ea1O+NR/CVDHYhSDS7Kt6tR3V4iAkflBjePRiCJ/A3WlEIXF+CgDLSDYKPwk3+FDktVOesFvkyVoTmg2HiiQqiFHu8Q5xbMFqov24b8YhRaQ=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796384015-821793
+X-HE-Meta: U2FsdGVkX19ov5UTViLXegfvCMkUNqMjFzJgFcF/wwA+yr9r9iGKbClOmyCnZihdUHuCOmPXc7+IAmd1NlU8MDTGokrJMuWFITTLFAvho3Rp3E6SNgIxXIT2gHmTBCfp8fSiLPBG5t91bch//T5isBhTiqasZTNaizOf7ARuJELOt2nWo3zolNR8ozYOCJ/+BgTZsn0xIfSVtgYo9z8ExIO+FqsIXiS3ZFANtRfY5xsi9jjjEg6GU/awSWqTd9OyJA44o1RfHqWsEs6w6azkSMozLK3Hd9+5UZinTZc2YbEhS0lzf5d+c1PaTMLsvajmx51BTMDXpqTMO7ytq8cUvZk485GPN55PHkg7ZNSsZVO45goBDMpfVlMTsBOAFASqgiZmtXYNslT0DNJVDMKo/cn2ZP8oyiMMujnnqNpMKgPFQZYZqRu73KS3tPA/Gu4jDuovTPjFjzw2KB3OJAp/avpzboOdCS5YFdE9ldI9X2AoJ05D61GqWVOEXzJGvJ1Xn0NzZXLIh2etXod/2YYKV1eQZTNLNIoCRserm0xd4FLW9oNrajCyOSNJ38PUyn3pbN2VdEwzNqFdptY65JIbIglcnNwwVEVlqwTFyfaKnA2zfDQmhgKgzJXICpcomcuYeyHMcpxAfJDtsmApG4vTs1QRULr/Tzfltvu9Hg/E1ReeAQduqQVh0JnWeYJhiaz6uELhLqtft1ey/1Uv1bwzRk4Stg+f0+ssgDnNuFNSOKobokz+lVwZpiJBEi4U/naCcFWUZPFbju1RVjUWs1REfUNTPSBHticuSRDzlQ3pDTzw7ykSlCJ/DV+6v9wEIXCVYQ4NrfV2FQU7S/fCYG2HMc8uggABWfH/YiozEcstxAM+1vipNnrHdLILfFPIDwlzCUom80rij98Ykq17QNNrHdRLFFqimGEFf2YMLzDKty1kfFu7B/kI0jngO2jHVtUJSXlOUJNq5TcKsJgo+QR
+ hA8MMrwC
+ rHi/etHFTHmuedGoGjS2qXScgfpvwkfmLxhi6ukuMhUY+ndI3NhZ4kqG+bYosukzE9x+Bkpt/imuShV96jotKYnVjvIOAL06PyjuNsujT6tDfbZHT3cios+beU9i3f0NzEVPh/1AfIOQMxa7aWd1US5AgFPjEo96I40zU33gRqf7TPHc+7iwhbZ69O8DtvoWtCZFx7o0nmUd3V7MRxss4iA5pDCLtHz/OAq3HBmf9DK34vi8X6B8E5MPGexx2GYGADw0yvVLRJ4+bs1Jj1VHfR0nzcMHw1HpVIPW2vBu5OcWX48vVrcRfRL9tcnkXYahlCQJTpxqYCVVAC4p5QMZlDv+xz++RwdDVixqFq//UZsearhxW4WNWt/WLVIUPC0mYqoA7Xa9uWYt803ZpDZG+GYfOHqYrWbqSDsnnlVhMl6nmXgA0kjDvsWLuQ/5hbDs0szdUHZOgNBY7ODOBr6Yxq8ufw5m/o4E07pWJFhDtTOZYzrvDPgraTPCW5qapgJPZ0mWZhZJl+3syNuO1z1kammr80Td//XQ0aDcZk+GKhDBkTVg2rvy6KcaUf1CZmbAXOqZL3Yy40Y2391p0PJfOrEC5732DuRszbHVv
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -90,67 +92,57 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: struct alloc_context comment in page_alloc.h remains
-  inaccurate
---
+On Thu, Dec 03, 2026 at 03:36:53PM -0800, Boris Burkov wrote:
+> The recent patch
+> b2ba99cf6f7b ("btrfs: use kvmalloc() for b-tree split_item()")
+> 
+> improved the behavior of the split_item() allocation for allocations of
+> order >= 4. However, we have observed that it seems to regress the
+> allocations of order 2 that are more typical for btrfs with 4k page
+> size, 16k nodesize and crc32c checksums (split_item gets called from
+> btrfs_del_csums only currently)
+> 
+> I believe that this is caused by kvmalloc having a path for failing
+> allocations (regardless of order) when fatal_signal_pending() is true on
+> the task as checked by vm_area_alloc_pages():
+> 
+> if (!(gfp & __GFP_NOFAIL) && fatal_signal_pending(current))
+>         break;
 
-commit 13c5027028d24a5e197ab6d511a71cee69960e28
-Author: Li Peng <pengli01@cestc.cn>
+Right.
 
-mm: page_alloc: use correct names in comments
+> reached by the following callchain:
+> kvmalloc(item_size, GFP_NOFS)
+>   __kvmalloc_node_noprof()
+>     __do_kmalloc_node()
+>     __vmalloc_node_range_noprof()
+>       __vmalloc_area_node()
+>         vm_area_alloc_pages()
+> 
+> This results in the same signature of an ENOMEM abort observed in the
+> original patch:
+> 
+> BTRFS: error (device dm-3 state A) in btrfs_del_csums:1053: errno=-12 Out of memory
+> Link: https://lore.kernel.org/linux-btrfs/2ab022c5c7e07345a9fc91915836cbd4ab2d25ef.1788819456.git.wqu@suse.com/
 
-This commit updates the comment above struct alloc_context to replace
-__alloc_pages() with __alloc_frozen_pages_noprof() and preferred_zone
-with preferred_zoneref.
+In this case I think it's fair to specify __GFP_NOFAIL as failing to
+allocate it leads to a disruption and there's no reasonable fallback.
 
-> diff --git a/mm/page_alloc.h b/mm/page_alloc.h
-> index 917653ae14a3d..eecf8430a9e7a 100644
-> --- a/mm/page_alloc.h
-> +++ b/mm/page_alloc.h
-> @@ -69,10 +69,10 @@
->   * family of functions.
->   *
->   * nodemask, migratetype and highest_zoneidx are initialized only once in
-> - * __alloc_pages() and then never change.
-> + * __alloc_frozen_pages_noprof() and then never change.
->   *
-> - * zonelist, preferred_zone and highest_zoneidx are set first in
-> - * __alloc_pages() for the fast path, and might be later changed
-> + * zonelist, preferred_zoneref and highest_zoneidx are set first in
-> + * __alloc_frozen_pages_noprof() for the fast path, and might be later c=
-hanged
->   * in __alloc_pages_slowpath(). All other functions pass the whole struc=
-ture
->   * by a const pointer.
->   */
+https://lore.kernel.org/linux-mm/20211122153233.9924-3-mhocko@kernel.org
 
-[Severity: Low]
-Does this comment still misstate where struct alloc_context is initialized
-and which fields are mutable?
+> I believe we could attempt to also fix this by having a mempool for this
+> csum deletion temporary item buffer, but save that for a follow-up since
+> this is a narrow fix for an immediate problem.
+> 
+> Fixes: b2ba99cf6f7b ("btrfs: use kvmalloc() for b-tree split_item()")
+> Signed-off-by: Boris Burkov <boris@bur.io>
+> ---
 
-These fields are initialized in prepare_alloc_pages() (called by both
-__alloc_frozen_pages_noprof() and alloc_pages_bulk_noprof()), rather than
-directly in __alloc_frozen_pages_noprof().
+For the kvmalloc() part, looks good to me, so:
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
-The two paragraphs also contradict each other on highest_zoneidx, which is
-only set once in prepare_alloc_pages().
-
-Likewise, zonelist never changes after initialization, whereas nodemask is
-updated in __alloc_frozen_pages_noprof(), __alloc_pages_slowpath(), and
-check_retry_cpuset().
-
-Finally, not all other helpers pass struct alloc_context by const pointer;
-check_retry_cpuset() takes a non-const pointer and clears ac->nodemask.
-
-Updating the comment to name prepare_alloc_pages() and separate the
-immutable fields (zonelist, migratetype, highest_zoneidx) from the mutable
-ones would match the current implementation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/2026120415144353835=
-05@cestc.cn?part=3D1
+-- 
+Cheers,
+Harry / Hyeonggon
 
