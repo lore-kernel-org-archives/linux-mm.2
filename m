@@ -1,91 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AA19606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 16:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F936606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 16:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMf1I9nH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCv56AxD
 Received: by kanga.kvack.org (Postfix)
-	id A26D56B05BE; Fri,  4 Dec 2026 11:48:27 -0500 (EST)
+	id A9B9F6B05B9; Fri,  4 Dec 2026 11:48:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9FE486B05BF; Fri,  4 Dec 2026 11:48:27 -0500 (EST)
+	id A26386B05BF; Fri,  4 Dec 2026 11:48:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 93AD56B05C0; Fri,  4 Dec 2026 11:48:27 -0500 (EST)
+	id 962136B05C0; Fri,  4 Dec 2026 11:48:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 679C86B05BE
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:48:27 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id E0DC8404B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:48:26 +0000 (UTC)
-X-FDA: 85506883812.08.90C064C
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 6FBAA6B05B9
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:48:30 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id EEBF7C011A
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:48:29 +0000 (UTC)
+X-FDA: 85506883938.01.2185969
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 4AAB74000F
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:48:25 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dMf1I9nH;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf28.hostedemail.com (Postfix) with ESMTP id 5E6FBC000C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:48:28 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DCv56AxD;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796402905;
-	b=xe0ujzrS/YEjNO5DL6QIkd8QArRkS7ZuQ4YhaREezukSCkCLu1eYK0AJA8MWAF5BbgNhNp
-	WStUBFxi9ZsMrKumLS7AMnAFG12jiWUXzcivnMnIl+C9vGrjxKpuzk1EEUZrwS6Gm+nJm2
-	8RVVhVn1PtOfdmO0q8cM5BlvkAZP1lw=
+	t=1796402908;
+	b=p9zUIopdYnEEfvBnfEeCP00blI+TKEaa48XuGoEDGsQEKOqZKxX3fRP4mmlUc5Am//PCod
+	iFWEa8lwgagoktVc7QlQBW3Gr3Y8c52Osrcy88kuwXnsFVQklkZKoQ8rG29ieCwYdlR5dV
+	EAQEcb54btPsiiFhY/ydtHT5PowE5c8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796402905;
+	s=arc-20220608; t=1796402908;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/r+XfpQEdZSQoXnwSGtDqL21uSIUmg1dOXht5J/UJjc=;
-	b=7UFwMCMh1JlNfnhc5U/rP/3+7KWI4UPtJQYy+m+1vys38URKXZITjefT/4vrjfA6u4jbPh
-	Vn5wz3bW00Z2NK5fNr0x/T+2WJ/H5FUPnKXUcVqvfp/OtnnpbZGHN0yIwGt7H1Uz1fRtIL
-	y3idwW1WEKdoNq5sAbYRPdDIQEES3Ms=
+	bh=QVMp5iGIkL5O3Ohmnkss7+/73m0xgjifwuSizj2G3fM=;
+	b=AGQW1NjWmm+wxv+EeS4KpQfZ6uoUg6eHvG1ExRA/MWdMqxov0uDhh2XFq8ljnqLK9THWHB
+	DGksXey0vrFlKNxpX1Bj5GSiynWuZABsS5Bm0zIbHBDucEXFyed20XKq+/guHsfDqTYDC4
+	VBad+UZmuu97UvpnZSXyRCXwXLSXG6w=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dMf1I9nH;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DCv56AxD;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E342A623D3;
-	Fri,  4 Dec 2026 16:48:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DDDA1F000CE;
-	Fri,  4 Dec 2026 16:48:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DABE8602D4;
+	Fri,  4 Dec 2026 16:48:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F7B51F00936;
+	Fri,  4 Dec 2026 16:48:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402904;
-	bh=/r+XfpQEdZSQoXnwSGtDqL21uSIUmg1dOXht5J/UJjc=;
+	s=k20260515; t=1796402907;
+	bh=QVMp5iGIkL5O3Ohmnkss7+/73m0xgjifwuSizj2G3fM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dMf1I9nH0sxXt/hUBHzceXGNP1sykyvEPpRM6qoeIvXV3/clzfXjqOL7TbJfmdKKO
-	 7T0PIxMP81aZVcmlV5ZdB1UpcJtYYKyP/6LEwlo8ur6zZFQIiATIsCY3iZNwNGClMR
-	 VzF+Q2rjY8gjVnnDLtu3aDIgzKPBP5Jz0XavEXJLl+KrKM+I68e5fVHC3GNf45G+9P
-	 HmX/ZV81atjdc80/rb8oJ2+a5FM6eXDesAEGntdE87tBHef4FpCxjCucPXdxjvb7Tf
-	 E0m7sDUYjwBMdArE128VqpYq3oIcFT5r9xomHOUz/plsoTx1t6ZP7VMMWx9gBmypIW
-	 O6zdCBEnAvqfQ==
-Message-ID: <sashiko-outbox-250227@kernel.org>
+	b=DCv56AxDjoUj8eCd8iqIp+SrlhzLbd7q2gGJP7M7fWZuPrYwH8niItRwuocACoZ3M
+	 9RiU8d+uvasyTdOz4PrGX+dN/gJ7BqIieaKWgMlL8bnTVg3EIp0YlatAkC6a0smJyc
+	 FF7wah35QB0oxRxM9L63Z3c9fGJjmPXO7yNbqLqejaXQAqGwQBUiMpDxpF4tCVBiLS
+	 XaT1EqdLuzXF9CyPzWFFNghSyHNxoaBkIGO8jQfQ+0UFaglxJkzJq7UWCk9DOAkGmO
+	 6ATcDuG4zXMVEFp53Q+7FUV4ifphcYCMc9XCK8skoF/Dy6iLWV7Ky8O5GecX5JiERb
+	 hKtKW4ti320XQ==
+Message-ID: <sashiko-outbox-250229@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 09/14] mm, swap: let the command line set the xswap
- device size
+Subject: Re: [PATCH v8 11/14] mm, swap: add xswap grow trigger on cluster
+ allocation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Baoquan He" <baoquan.he@linux.dev>, linux-mm@kvack.org
 Cc: akpm@linux-foundation.org, david@kernel.org, corbet@lwn.net, chrisl@kernel.org, kasong@tencent.com, urezki@gmail.com, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, baohua@kernel.org, youngjun.park@lge.com, kunwu.chan@gmail.com, klarasmodin@gmail.com, "Baoquan
  He" <hebaoquan@kylinos.cn>
-In-Reply-To: <20261203164336.864691-10-baoquan.he@linux.dev>
+In-Reply-To: <20261203164336.864691-12-baoquan.he@linux.dev>
 References: <20261203164336.864691-1-baoquan.he@linux.dev>
- <20261203164336.864691-10-baoquan.he@linux.dev>
+ <20261203164336.864691-12-baoquan.he@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:48:23 +0000
-X-Stat-Signature: jxhtaaefz88fuet38xafrzb9daweh9ry
+Date: Fri, 04 Dec 2026 16:48:24 +0000
+X-Stat-Signature: 7acgx9ghd3p69kn1bsritqnqdsu7ne6n
+X-Rspam-User:
 X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 4AAB74000F
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796402905-804504
-X-HE-Meta: U2FsdGVkX1/36SRPGmc+Ldt486pfwNnGo3AzE8HyhDLVY5WW1HhZ5+7xpzxZcRpD09YFe1VAjmr/xS3bUBB+zslt3Zofsv6rf/y5yVI0mQiFVr1Zwuj6AhHax/huA1lstS7nCRGSKWooHmcRBXbIf2qPGa8yb1dF8nzbZs1iLWKydSIGZQmKvdL28hm8Olsp7BP9Jd7URa/MnESYbV6xyzXUWllpAjnCXRWEi8Ld1KDbplc7iZtW6dRDbVmTE7UN9K8V068RVMbViObVOhzekiWKIQRAFw9PEboQjaVCq6zsbZgDOguI38qxtaX7Td5VSNKXmx9KUzJHzQKSPBlM7DXQ5GizXqzA1uc/TBDvU37+fd8ePwG9Hsy6KHuTNaf9kL0VPkTbce4hluz7gHxjJKPRc3FTgbtpbz5ssyUM5rDAw3hEN8+VFRUTRefiCmdAc1xyqkgbLbSIst+CaRX8D+9pbsQYUUsW6847mYYnSCQMfSflSNshSUw3Kip8Tfs1KrH0Ob33PnjKeigt91KjXCHHKdjZ5KzlDxuEkx1+vhZ0GE686LlTrXzzEdowJGgTiXIOZ8jeX+8/+CbfPdoKX2RFcRC+F8QE2nu1c30LySgBg578/Jvn4ZAb83ufpCoO31RzklQjyznT+MWMDzF+20jG0KTUMNGKzzcEIzvgWBMyLeSpmV69f1AD5mk3GZ17sp9gdbefZwYtJTcdWwFbjd8GMTcoQ53tT02PX3J9bFqOwIXRoXHXdzW8XU1U1W3RVm/ccc58qiRuMvbkSSYxp1+GjmXrbVErjYXcs+aRDAhT3MUkiPTVaMz650mYGc5pkMAirEsPtvIqGcpNtoMfjMUhbeRkvS8KV0TGU0i65QV4KyU+bIVXG4/VIFTI15WX2IdW2m4/JrVP4ADNnaOLpDUftFPKjr3+bVElfzQMfmhg54/Ul1GaR+SdFSlWomf0T90S6exGKHz35Xq1URs
- Fee873QM
- jJd1qRp9m4cQ4bwvD+j7awPVy9P+7meiUT4VLSrL4x0utcDNq+HXxw4d+UeeC0m+7zXlxENAm75QP+2LXyRkRrnSGCxiHdQ8zTxAKEHxUx79AjZXS6g+7gxMNyQcx/sL7FmW27zNfNCdDzV7ZLHJwwa7OcXf+1wHhXYpouXySqkZAG3BQ7GqX3XpGpY4ITEkpiU3zQB/afBwPUlOb3CO1gy1YzVL4pCH/F0vv1ZtTKEBMhset72n0aH2lalzHB2AqFy7XUrrHDUC9LxMk44lX9g6U1bQE+8+oqGUQjIwWlUhR39uLBeZ6x61OhQpEgALpx5LKvviSP8K6GnQYbmn2EoBPuByv+npxWEwEJmDDiRvzQhnSYbNe6n1I4d24Spfz48LihT/69gSxPyKlVXq5gFDWnlj3ZBqz6abj1ib5eJuT9vedNkRSKYtlVpIbuZb/xFctkb6nKTr+Q+O9z0DvjGejDMyha2TZauWNic7QgLA11PHEbAo5eGiVUS7VRYXljwPEsziIwpg7joRiXyiWzM6ifDNc7EDrnQXggSj4hjco1jlgfUGenFGlfXvXqhiKExrV7wKLD+mNW2EeyeRnifynduouSxMVq6wAz08YbaHjs4normJjgJml8ilvyzcaATQLvPCqsaXD2U3Q2Pp35/14JJ32yBY2Bl8P+5slMGsPt2a8m0yr/G/RPxKsJq54PuiyckPHVZiXKgUUlnjlmaUh7FfVKfHuNNIKuYKeHYtxj1k8KVjDj++X87HSOlrO6KO3nvPK+gsCxHYdfzoYghcqT9usT8CNv3vZmxJ8EL1Z1xdHKO+1NO/gmwtcwM0WHPbkW7sGy+NMmpOhgJ6ZftDPIcWmzhoDOFGhgOZmrXk6iAg=
+X-Rspamd-Queue-Id: 5E6FBC000C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796402908-612897
+X-HE-Meta: U2FsdGVkX1/w6ai1FXq638l4xeuVWVsdwEJxDQGP2S3/Z95MvpewSNZhLjSLdMky4uc6ihqa2BEUjXHVJeq8HNER78RAKjx82skLAFhA374y9iJba8QPXYiVPj18w45Fboc9XGkI4AYlbBgpYz3Oa8BnEBN+wAV4YFTCidmqpXeNSZWIi6vbG2LmV2XrRtAklS0DilHD0li/tdDPhhZu37NVPZAatFq6YV8Qp2d54vZ5LJ6nDoLB0bXqk0uWMVcKiHT1QkKj/kBbCFGgdXErx4ZVb1YaYDLH0XBrKUs544uhDkVf1u+7akpym+HiDzGIZz+OmwDHXgHEsvvDyThOkqNQ24Oht5Sv7H0knBl2iImHD+0BuRsGxKyGsZjahb+6jqdJlyl9pUcEIpsKuxmL9hS5x/K+vzcWBsDCb9IkHs5snsrdDXbe9OmuSFthE4lPiyQTi/GXbX4rR1XxzgsOCGe1JvgdlmZQA27Uky6z96pWa53LmxGV1W9FbLjTJFIqQdO8ztHC+2hN/5oKtTt30Y8kAdIFz2CE/nEs0Wl1lbKpShXMiBjUXxUtAOaVoAj736igd0Jtf5RbFKoOQwhwCFB83dFRe0Bqvz+WEDqhEvsCMilSHm/e56siy6Zi0puH+DR4BYC6PtJyo2zpKyVeJ7BZQ1r9ppT5beEgLsCqyjQx3v02XYymQsXO9j5I0evhEP/HBgg6O/G60nTXhbjs72HmAdHAaPe4g04AB13h3o2QLer6mZC5PSYATnSjdoByG4IY+sUg/CrLgITX3NiX7rlT7JZNDU4Nr9LuAEKkD+j1EtBRBLPp8ACdX3R4hUjdr9/h4oOXEYZeO1gpaCOG1OIO2AkpR66bq5jJTrNt+bEggRnJeBb30la1jsE5klLkRplOnHIpd3OZKjILEvOBiSkY4A+ftjLZ4uea2dqORTNLG1qz/SfKIs+wazbV4/cVtyzx/vBXOQBDgY+NaWZ
+ xdcfAUnK
+ jTInWvi3PdQD3FHViwX2rUzVDmHI0Rpy+1C1UmUQgTtam2q5KQOL1/QEMITXJECdmp0NH9axS8vLLm5INznppNOajdh085gLpZr7ClA79yueqDmmP4M9R/TpSNzM0fZeXDJJZgUi+oMXqzpK1XzeV71BrrnfDVS3+7bHpocgj7S9/sXkqxIc8LMNvYAUpxHyCYdrGOyGKzY3oH87j+ttlOnbQr1Tt4S72gPv9RjRDOOzYwJiwH8h3t6RaDUFA4qkCYvYLp9VSFLKP3OtWuHPxZSma2lsPEeNEXF08I59w5cCsoaEIEZNU2tRjCxcKQXNPzgMp3vZId3QzBh+7oW9N1z/CUX7cJRyb9SUBRHyMGFNrKotIKnm6tC3ANkEof7Zy9xwoNNZW+Nt7GMkboM+61MGoKABoOTjts2j9cauUIjGPvDluInv0TgW3u0qm2UU0/mIlIALl7qqY4/BfmqSCW1Jkfl3vrIfbjx7QcRkO6A1/edrBJzEu6SEsFzbzbSTSSaB7mwzKLxQMPtKRjOMvRMmfEpM2vssUPU3K5swrvqzTQ/9rEhXyCOaohlA+QruM3KaN2Qczbd1JI8CxGkYLoxpL/PYb9cPCYKQrU2QP3ZqIRGXXaJ/KU81ZSmt/v7XGGN9aB6jNqmIK2aLGZVMXdvmeexlMFQTZwwERkcIjhVHUFPBTO2ljPgvu1JdGao6v0+YPpoxjSbgL+YgXzrmd4KzCUFF3vr6Xrqi94m6nZx8uzf7f9jmgroFbn3Yta9Z6eqOvpYQWPA13vrPSfomSLN4zbhsXXOY2R9ykNVdA7pmbsk/RqRiBolOmgRXi79lY3KAM1yyNJvxkyfKf+Ilzzs/wQ9nUtt6KKlA6v7//6ENokPY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,135 +95,182 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] mm, swap: xswap.max=3Dmax exceeds kvmalloc INT_MAX limit in
-  zswap_swapon()
-- [Low] mm, swap: xswap_parse_size() parses percentages with base 0
-  instead of 10
-- [Low] mm, swap: sub-PAGE_SIZE xswap.max=3D falls back to 200% instead of
-  refusing
+- [Medium] mm: xswap_grow() requests multiple chunks when force is true
+- [Medium] mm: xswap forced grow fails prematurely on concurrent bursts
+- [Medium] mm: proactive xswap_grow() stalls concurrent allocators on
+  xswap_lock
+- [Medium] mm: cluster_alloc_swap_entry() rescans lists even when xswap
+  did not grow
+- [Medium] mm: cluster_alloc_swap_entry() grows xswap when free_clusters
+  is non-empty
 --
 
-commit 5bc278987251bcc1f79b53f20a43d0a5be1540cc
+commit b0a141260a703566349e90f3c0ef3c0714bd6db0
 Author: Baoquan He <hebaoquan@kylinos.cn>
 
-mm, swap: let the command line set the xswap device size
+mm, swap: add xswap grow trigger on cluster allocation
 
-This commit adds the xswap.max=3D kernel command-line parameter so users can
-configure the size of a new xswap device as a byte size, a percentage of
-RAM, or "max".  The size is resolved in xswap_create(), refusing explicit
-sizes that exceed the device limit or fall below one cluster.
+This patch adds proactive and fallback growth of the mapped xswap
+cluster_info range in cluster_alloc_swap_entry(), growing toward 65%
+usage in bounded chunks once mapped usage reaches 85% and retrying after
+a forced grow when no cluster is found.
 
 > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index ba899e349e992..6ce5dbb3b1035 100644
+> index 074c5114d129a..4d6a46346b935 100644
 > --- a/mm/swapfile.c
 > +++ b/mm/swapfile.c
 
 [ ... ]
 
-> @@ -74,6 +75,102 @@ static int xswap_destroy_by_name(const char *name);
-
-[ ... ]
-
-> +static int __init xswap_parse_size(const char *str, const char *what)
-> +{
-> +	const char *pct;
-> +	char buf[16];
-> +	unsigned int pct_val;
-> +	unsigned long bytes;
-> +	char *end;
-> +
-> +	pct =3D strchr(str, '%');
-> +	if (!strcmp(str, "max")) {
-> +		xswap_size_max =3D true;
-> +		xswap_size_pct =3D 0;
-> +		xswap_size_bytes =3D 0;
-> +	} else if (pct) {
-> +		size_t len =3D pct - str;
-> +
-> +		if (pct[1] || !len || len >=3D sizeof(buf))
-> +			goto bad;
-> +		memcpy(buf, str, len);
-> +		buf[len] =3D '\0';
-> +		if (kstrtouint(buf, 0, &pct_val) || !pct_val)
-> +			goto bad;
-
-[Severity: Low]
-Should kstrtouint() use base 10 here instead of 0?  With base 0, a
-leading zero triggers octal parsing, so xswap.max=3D050% is silently parsed
-as 40%, while xswap.max=3D080% fails as invalid octal and falls back to the
-200% default.
-
-> +		xswap_size_pct =3D pct_val;
-> +		xswap_size_bytes =3D 0;
-> +		xswap_size_max =3D false;
-> +	} else {
-> +		bytes =3D memparse(str, &end);
-> +		if (*end || bytes < PAGE_SIZE)
-> +			goto bad;
-
-[Severity: Low]
-Does rejecting bytes < PAGE_SIZE here cause sub-page sizes to fall back to
-the 200% default instead of being refused as documented?
-
-xswap_max_setup() discards the error from xswap_parse_size(), leaving
-xswap_size_pct at 200 and xswap_size_set false.  A parameter such as
-xswap.max=3D32K is refused by xswap_create() on a 4 KiB page kernel, but on
-a 64 KiB page kernel it logs a parse error and silently creates a
-200%-of-RAM device on swapon(2).
-
-[ ... ]
-
-> +static unsigned long xswap_size_limit(void)
-> +{
-> +	unsigned long limit =3D swapfile_maximum_size;
-> +
-> +	/* A cluster index is an unsigned int. */
-> +	if (limit / SWAPFILE_CLUSTER > UINT_MAX)
-> +		limit =3D (unsigned long)UINT_MAX * SWAPFILE_CLUSTER;
-> +
-> +	return limit;
-> +}
-> +
-> +static unsigned long xswap_size_pages(void)
-> +{
-> +	unsigned long long pages;
-> +
-> +	if (xswap_size_max)
-> +		return xswap_size_limit();
+> @@ -1325,6 +1345,13 @@ static unsigned long cluster_alloc_swap_entry(stru=
+ct swap_info_struct *si,
+>  	if (order && !(si->flags & SWP_BLKDEV))
+>  		return 0;
+> =20
+> +#ifdef CONFIG_XSWAP
+> +	/* Grow before allocating: mapping pages can sleep. */
+> +	if ((si->flags & SWP_XSWAP) && (si->flags & SWP_WRITEOK) &&
+> +	    xswap_should_grow(si))
+> +		xswap_grow(si, false);
+> +#endif
 
 [Severity: Medium]
-Can xswap.max=3Dmax exceed kvmalloc's INT_MAX limit in zswap_swapon() and
-trigger a WARN_ON_ONCE?
+Does this stall concurrent allocators on si->xswap_lock once usage
+reaches 85%?
 
-On 64-bit kernels with CONFIG_THP_SWAP=3Dy (SWAPFILE_CLUSTER =3D 512 on 4 K=
-iB
-pages), xswap_size_limit() returns 0xffffffffUL * 512 (~8 PiB).
-xswap_create() passes the full si->max to zswap_swapon():
+Since si->nr_clusters_mapped is only updated at the end of
+xswap_publish_clusters(), other CPUs entering cluster_alloc_swap_entry()
+while a grow sleeps in vm_area_grow_pages() also call xswap_grow() and
+block on mutex_lock(&si->xswap_lock) in xswap_map_clusters().
 
-mm/zswap.c:zswap_swapon() {
-	...
-	nr =3D DIV_ROUND_UP(nr_pages, ZSWAP_ADDRESS_SPACE_PAGES);
-	trees =3D kvzalloc_objs(*tree, nr);
-	...
-}
+Those waiters then wake up serially just to fail the stale start_idx
+check with -EAGAIN, instead of allocating from the remaining 15% free
+clusters.  Using mutex_trylock(&si->xswap_lock) for non-forced grows
+would let them proceed while one grow is already in flight.
 
-With ZSWAP_ADDRESS_SPACE_PAGES =3D 16384 and sizeof(struct xarray) >=3D 16,
-nr is 2^27, so kvzalloc_objs() requests at least INT_MAX + 1 bytes without
-__GFP_NOWARN.  __kvmalloc_node_noprof() hits WARN_ON_ONCE and returns
-NULL, causing swapon(2) to fail with -ENOMEM (or panic if panic_on_warn).
+[ ... ]
 
-Even for large sizes below INT_MAX, zswap_swapon() eagerly pins up to
-1-2 GiB of unswappable memory and both zswap_swapon() and zswap_swapoff()
-iterate over all trees without cond_resched().
+> @@ -1397,6 +1424,22 @@ static unsigned long cluster_alloc_swap_entry(stru=
+ct swap_info_struct *si,
+>  		if (found)
+>  			goto done;
+>  	}
+> +
+> +#ifdef CONFIG_XSWAP
+> +	/*
+> +	 * A burst of allocators can hold every mapped cluster while usage is
+> +	 * still below the growth threshold.  Grow and rescan all lists: a
+> +	 * cluster published by another grower may already be on a frag list.
+> +	 */
+> +	if (!found && (si->flags & SWP_XSWAP) &&
+> +	    (READ_ONCE(si->flags) & SWP_WRITEOK) && !retried) {
+> +		retried =3D true;
+> +		if (READ_ONCE(si->nr_clusters_mapped) <
+> +		    READ_ONCE(si->nr_clusters_max))
+> +			xswap_grow(si, true);
+> +		goto new_cluster;
+> +	}
+> +#endif
 
-In addition, setup_swap_clusters_info() reserves ~192-224+ GiB of vmalloc
-space for UINT_MAX clusters, exceeding vmalloc space on 39-bit VA 64-bit
-kernels (e.g., arm64 39-bit VA, riscv64 Sv39).  Adding petabytes of swap
-to total_swap_pages also distorts oom_badness() and vm_commit_limit().
+[Severity: Medium]
+Can a concurrent burst still fail allocation here while unmapped clusters
+remain below si->nr_clusters_max?
+
+Because xswap_grow() collapses -EAGAIN from xswap_map_clusters() to 0
+and retried caps the fallback to a single attempt, excess threads in a
+burst (more than XSWAP_GROW_CLUSTERS) or a thread racing with an
+in-flight grow can lose the newly published clusters and return 0:
+
+CPU0                              CPU1
+cluster_alloc_swap_entry()        cluster_alloc_swap_entry()
+  !found, retried =3D true            !found, retried =3D true
+  xswap_grow(si, true)              xswap_grow(si, true)
+    mapped =3D N                        mapped =3D N
+    xswap_map_clusters(N, ...)
+      mutex_lock(&si->xswap_lock)     mutex_lock(&si->xswap_lock)
+      publish N + chunk
+      mutex_unlock(&si->xswap_lock)
+                                      start_idx !=3D nr_clusters_mapped
+                                      return -EAGAIN (returned as 0)
+  goto new_cluster
+    isolate new clusters
+                                    goto new_cluster
+                                      lists empty, retried =3D=3D true
+                                      return 0  <-- premature -ENOMEM
+
+Once another thread isolates the new clusters (which stay off-list while
+swap_cluster_populate() can sleep), CPU1 cannot retry a forced grow and
+folio_alloc_swap() fails with -ENOMEM despite unmapped clusters
+remaining.
+
+[Severity: Medium]
+Should goto new_cluster be skipped when si->nr_clusters_mapped did not
+advance?
+
+When nr_clusters_mapped has already reached nr_clusters_max, or when
+xswap_grow(si, true) fails with -ENOMEM, this still jumps back to
+new_cluster and repeats the entire scan across all cluster lists and
+swap_reclaim_full_clusters() on every failed allocation.
+
+Snapshotting nr_clusters_mapped before new_cluster and retrying only if
+xswap_grow() succeeded or nr_clusters_mapped increased would avoid the
+redundant pass while still catching clusters published by another grower.
+
+[Severity: Medium]
+Can this grow xswap even when si->free_clusters is not empty?
+
+If swap_cluster_populate() fails (for example with -ENOMEM in
+swap_cluster_alloc_table() or -EAGAIN), it returns the cluster to
+si->free_clusters and returns NULL, which makes alloc_swap_scan_list()
+break out and return 0 while free clusters remain on the list.
+
+When nonfull and frag lists have no slots, cluster_alloc_swap_entry()
+then calls xswap_grow(si, true) without checking list_empty() on
+si->free_clusters, mapping additional permanent vmalloc pages for
+cluster_info even though free clusters are already available.
+
+[ ... ]
+
+> +static unsigned long xswap_grow(struct swap_info_struct *si, bool force)
+> +{
+> +	unsigned long mapped =3D READ_ONCE(si->nr_clusters_mapped);
+> +	unsigned long nr_new, want;
+> +	int ret;
+> +
+> +	lockdep_assert_held(&this_cpu_ptr(&percpu_swap_cluster)->lock);
+> +
+> +	want =3D DIV_ROUND_UP(swap_usage_in_pages(si) * 100,
+> +			    XSWAP_GROW_UNTIL * SWAPFILE_CLUSTER);
+> +	if (want <=3D mapped) {
+> +		if (!force)
+> +			return 0;
+> +		nr_new =3D XSWAP_GROW_CLUSTERS;
+> +	} else {
+> +		nr_new =3D rounddown(want - mapped, XSWAP_GROW_CLUSTERS);
+> +	}
+> +	if (!nr_new)
+> +		nr_new =3D XSWAP_GROW_CLUSTERS;
+> +	if (nr_new > XSWAP_GROW_CHUNKS * XSWAP_GROW_CLUSTERS)
+> +		nr_new =3D XSWAP_GROW_CHUNKS * XSWAP_GROW_CLUSTERS;
+
+[Severity: Medium]
+Should xswap_grow() cap nr_new to a single XSWAP_GROW_CLUSTERS chunk when
+force is true?
+
+Here force is only checked in the want <=3D mapped branch.  Whenever usage
+exceeds 65% (XSWAP_GROW_UNTIL), want > mapped holds and a forced grow
+takes the else branch, requesting up to XSWAP_GROW_CHUNKS (4) chunks
+instead of the single chunk described in the commit message.
+
+Because vm_area_grow_pages() is all-or-nothing under
+memalloc_noreclaim_save() and __GFP_NOMEMALLOC, if the proactive 4-chunk
+grow fails with -ENOMEM under memory pressure, the fallback
+xswap_grow(si, true) repeats the exact same 4-chunk request and starves
+swap allocation even when a single page is available.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203164336.8646=
-91-1-baoquan.he@linux.dev?part=3D9
+91-1-baoquan.he@linux.dev?part=3D11
 
