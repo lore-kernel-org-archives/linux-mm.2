@@ -1,98 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54017606A32F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 04:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F295606A32C
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 04:46:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A6bWYGK3
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=igTTFkGi
 Received: by kanga.kvack.org (Postfix)
-	id 123626B05C1; Thu,  3 Dec 2026 23:37:19 -0500 (EST)
+	id 0EBB96B05C0; Thu,  3 Dec 2026 23:46:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0FBA36B05C2; Thu,  3 Dec 2026 23:37:19 -0500 (EST)
+	id 09BC16B05C1; Thu,  3 Dec 2026 23:46:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0119D6B05C3; Thu,  3 Dec 2026 23:37:18 -0500 (EST)
+	id ECDEA6B05C2; Thu,  3 Dec 2026 23:46:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id B04426B05C1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:37:18 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 12DB1C01B3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:37:18 +0000 (UTC)
-X-FDA: 85505041356.13.E5198E6
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 4036B180003
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:37:16 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=A6bWYGK3;
-	spf=pass (imf24.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id C30DF6B05C0
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:46:40 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 4DFDEA0255
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:46:40 +0000 (UTC)
+X-FDA: 85505064960.28.BD46A5F
+Received: from va-2-18.ptr.blmpb.com (va-2-18.ptr.blmpb.com [209.127.231.18])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 972EC1C0006
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:46:37 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.s=s1 header.b=igTTFkGi;
+	dmarc=pass (policy=quarantine) header.from=fygo.io;
+	spf=pass (imf21.hostedemail.com: domain of colyli@fygo.io designates 209.127.231.18 as permitted sender) smtp.mailfrom=colyli@fygo.io
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796359036;
-	b=fHglzGBRr0grw0n/Db8VvUUn3cmPP8ESTozFDA8vIH0weQL7DPLC/qzQOJwAhMivg0HlDC
-	o0xzFmMmHuClCU8tRTNdaCcQUo+f+xIEfNCvE1Ww3Sw3ezfEXa8RxT6NcnzUBZQt/vtcdf
-	QNLUzBUUuxm699j2FPPWNN31QnOeceM=
+	t=1796359598;
+	b=Fvyf6u05/XQEC5zTqfllPMLjFxUgQSspQyPSKwMGpicVQ8FmkSOinNPlQS7rUpyFN+oZql
+	fEibBqvkA3GGpZcAUq270dxC2a9Z6ZDJBsGHkqRe40GIuh90xLEzkUSyjU1i4l1EU58I4Y
+	PfdMBiFeQ5Z6K5+sF+IB1x7RvADrlqo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796359036;
+	s=arc-20220608; t=1796359598;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lpnAtjRCOT+24LqGS4MQJ92GzvZijkqrjNG6Oc4BLTU=;
-	b=uT6qdyRR9XvQWjPusUumIpdq9QfBZtUWAGu5LNvHC9zDRS7fX7UadyC8yxYPEyokVwppk3
-	ZOfr6z/e0YVQMk9KD+5xsl67kPc460VwpBvOFI3TnvoarbkxZ4X57DVeCGeJzCrt3UrEB/
-	2bNo1TGSEMCNHkbCrpLWDEOOnk8yeMQ=
+	bh=27nzPceHJL00QVCp059CgSyMJ4yvMS15O2tgMia38H8=;
+	b=pwVmuzupJ13Z2ovGf9cTjIlI9USkRvBFAoPLgYfPsiPFDAT2yKfaerybDHlXzjvVL3E5Ox
+	uwXpHScP8RnrG/NXgiAWr5PGOZ9eXvMW0zYksZ46gSARiVfARFYeRBUYea+kWfJk4YoDT3
+	KURwshrE22liyNHy2Ejk5C2P7Seili0=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=A6bWYGK3;
-	spf=pass (imf24.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.s=s1 header.b=igTTFkGi;
+	dmarc=pass (policy=quarantine) header.from=fygo.io;
+	spf=pass (imf21.hostedemail.com: domain of colyli@fygo.io designates 209.127.231.18 as permitted sender) smtp.mailfrom=colyli@fygo.io
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=lpnAtjRCOT+24LqGS4MQJ92GzvZijkqrjNG6Oc4BLTU=; b=A6bWYGK3QTu7HdecEB4a3IYWTZ
-	fLljvly8529NOKLXmF53XhUL84C7dYFxjxMFDF+a9liIOPRlARYLWUenlwqAR5P+M/TvMb7JIjVqE
-	i/86OTUF3Rvvss2QnWCDT3+gl+r2+pZfQyutUQFTcXktvlK60vpFTjMqE5Tyape2lYfSjtfduShbQ
-	jXWr71Ag6mBuSo0fGCtFqGrSTcJn/+iXESIrneL0RjHNedxx24rKrsejacg03ma8ik4YXaCtYEEnm
-	mu41yiexYyRUuHWOqc6PL91mGfLHV5/4GR6tkkfTZJSPO6/BK5/95djYbb0WR/Hj+Djd+fdQehlFe
-	6H4d0sKQ==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZL2i-0000000Ge7o-1TcT;
-	Fri, 04 Dec 2026 04:37:12 +0000
-Date: Thu, 3 Dec 2026 23:37:05 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: Zi Yan <ziy@nvidia.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v2 8/9] mm/rmap: re-enable discarding lazyfree THPs at
- PMD level
-Message-ID: <6wujuk2xzxfjguvf2bzgro5ueq5an2ygxnzptymwwb5mdnjt54@xq5xdocvqmqd>
-References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796359589;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=27nzPceHJL00QVCp059CgSyMJ4yvMS15O2tgMia38H8=;
+ b=igTTFkGiVNy/qP1xq+3sDXoeMw5kZTyuNOAcnpIJ1FDGLrG2ZYEvJ4KmyexRtTA1aWoqT9
+ Da8BhiDi07MZbi+eNYUOsnesAS2kfzFcpgRTICzcl8ReHg1V5zPT6OUtmsdRrYKZHHrXak
+ RBK0d4Pqed2/0TYPsF7HYZt8ChPLYg8hq0JpC5t0U/2K0MAxoj8kUiSvltF2yHndUnbSdY
+ q/nXR24akBGt2V7n70VAqEjhOG2KQxMAOQ5B6BcNg4GwgyBn6ipLpiR6kGgPc0lfNZrZR6
+ AEyqeoL9R5FKdPEvPCCh4VoGVdvqk3Ovags5x6LvVzt86Y9RbQQCDJSgduZN+A==
+Content-Transfer-Encoding: 7bit
+From: "Coly Li" <colyli@fygo.io>
+X-Original-From: Coly Li <colyli@fygo.io>
+In-Reply-To: <179635128328.74470.8992894868872270442@163.com>
+Subject: Re: [PATCH] fork: use IS_ENABLED(CONFIG_BCACHE) when initializing sequential_io
+Date: Fri, 4 Dec 2026 12:46:23 +0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0
+References: <179635128328.74470.8992894868872270442@163.com>
 Content-Disposition: inline
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 4036B180003
+To: "Pengpeng Hou" <hppiscas@163.com>
+Message-Id: <axJFiukG45Rga_Hs@studio.local>
+Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Fri, 04 Dec 2026 04:46:27 +0000
+Cc: "Kees Cook" <kees@kernel.org>, "David Hildenbrand" <david@kernel.org>, 
+	"Ingo Molnar" <mingo@redhat.com>, 
+	"Peter Zijlstra" <peterz@infradead.org>, 
+	"Juri Lelli" <juri.lelli@redhat.com>, 
+	"Vincent Guittot" <vincent.guittot@linaro.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, 
+	"Vlastimil Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, 
+	"Michal Hocko" <mhocko@suse.com>, 
+	"Dietmar Eggemann" <dietmar.eggemann@arm.com>, 
+	"Steven Rostedt" <rostedt@goodmis.org>, 
+	"Ben Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, 
+	"Valentin Schneider" <vschneid@redhat.com>, 
+	"K Prateek Nayak" <kprateek.nayak@amd.com>, <linux-mm@kvack.org>, 
+	<linux-kernel@vger.kernel.org>, 
+	"Kent Overstreet" <kent.overstreet@linux.dev>, 
+	<linux-bcache@vger.kernel.org>
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b1245a4+52d5b3+kvack.org+colyli@fygo.io>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: g9pqaoct5qw9srw9d3b48m3z87ciu9np
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796359036-717792
-X-HE-Meta: U2FsdGVkX18P/gK+P//JK2cuAiYkoroqO+x3ltW7STNcfT7cEQCo/st6YMtZcH5gmJ2Nlcs8AHWuqfXX8ZRmRlhGJIxUcEVfeEmSeuLhi4I8cmz1wJ1YRdnT5nb77RrmDqjgA6fb0A0FaOdvvO8Z3W0BHP7ivkfPbZFGKb4SgK6SoujRx/z3YT9/vZno/hJNj9IGlBZ8ouQYaeae/qW5oVbfUfiLgI+SJbKzTq9KY2yXZFI2xabOpY9gdR/8GPUq1VNxdZuDwRKU2zhej1HHcr5cGQ3votguqlpbtt4OQ34XKQHzUt5Ki44BBMsp19pVpIeQUqxDo+BzHYmGZ/nyK5N30ACa3nJqAxXtDjdOducHy2uzS6B9L7oNcnFINlE4h3e3T0M+rsztzPW7PeOnVmB3Dvd7QlXPtLv2vrTYIfwRhGd9fWmu4HuUQWDnygYRFNc1E0FLRpKN20f5z4uhuQJ4q5BB687B7f3X/nWnllE7d9u2g23LQYvOT6t7EJ/rPVX5uqtHRUfDWDUW/j2Z97l+OQiwhiN8zJFY1b7C4QmBQh11rKXOoWs13fMBYrf2pCaW0Wu1+KTCCJURruo+z9F5dVJj2HDGKGorfXsjJxhNS5bRMolkMc0f+hZIeRFTZsNi/oXOu9+/tRO/Z+Pfl05bGIgSitx1vgurgZhVTB2KHsXjkwYYa+zmvajtdpVkZC1tqr9jZ6RRJ9akpTHvXUdPpJOLmBpGGLgvdxrWE3RTg6APG1LDoWvNL+pCKhNPHMsQN+MHgzufnmtheN7b2+UJylz/5rnMWQ82YSWwa5nhzzCnMmJcsCC/dwMHEFgC0u6PBEmpD/TRqVct3XPvj9YsEcWC2U6bEkadT5MeEjCGFuw4aD4oc2MhdRW/bjzX98EvHih5WByAY4+smrsRJbfSYVjEAPyDHPtoJTFBRGr/cfibFtw1Sp6F0WgEpUtMxkZ/mD0Y8Ph4vEBMba0
- TMM69yN5
- HAfesAY2pZ4/0+ZkX0d2lIbwG4H8KLLB5AF1b/kA/Izpwu1WVSurJU2ktSyV/HSAFE9FsPRWg/E2mMmixxcx4L6LI+X0l7vPJ9IjORCPe32UleBPbdO3TpeqMzPPayTHyFm1lJ5v9jQz0nQKCiF2J9afY8Tj23iTgiYM7zfJpWO14GsZUgjDozAvpvkN/JUXDblxdCNL4CLG0Q3J7pytL2BHJe3RQz62ix4Xs5YHaY3qvuN9brxjOaIo1CteI1zvn3zWxJjybrvrNH2zTC3gNqFUko9+TrbD8ePMtjTK2/hERxcw6cXn/B+5u1mn6/A2vmcy8UEiNMudlzBJnrEmpC/oFmO/oCeD/pYQl7RWICQ+0fpO0MU+IKOtKX/FpnxvClB7RM5n4c8MmDvuiMuvqR+gO2Om4rU7+XXVWSwQpC9igTzjBsdFMpVV47BMpg7oolHbOnXrqi2eUI2RHP2yX1xYnhZMX9yZM5HtoAF51VDWhuody+E0MVrd/AK2LeJZeWZ1TWf+VQHpr99n0qsgQqW+bCekFS0sVBIAgyrTExxj8sZbymuu0iORlHhc6la45l7hXCCUjoBnJMYL2Vf/Rbsw7ohlezaeJbgpCFFiL875z9IKcaFljSUwx8XYlk3yjfMdWp6I/dJwXs40MizKOW4WbvJUcCNMYRWNz0L7QYKBqhE+bJXOpu7Nv3q9Aw5dwiuiaOnn1kuBIx8HhvCaOEO4dTdAyAoKqf3BZ2NlZ1osV8uVpJCMYQ0u1CYssanfJipLtxZE/nHQETpNm4sw2ZO8G4DOLoJj80EwivDEIPwS6NViU2x8kfYPCPVA92v+Vka+1hUS4Ym/NOjcssfO+HgHMCRmOTSw6p2vuhzdrz5i9Tsx9dBw4w+7LuJ31+UshGyEPiR4ecZTM/68=
+X-Rspamd-Queue-Id: 972EC1C0006
+X-Stat-Signature: eb4c1qoqoygdq9986qdd4pj1o3ema9z3
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MSGID_FROM_MTA_HEADER,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796359597-558871
+X-HE-Meta: U2FsdGVkX1/J02lvNiN0kpX0aWd0W/KWtzK5ZZ5f1L3WAGHlUu40FtB32lTgDrosPcWwrech5b2dYDkAP9GgEm+mbBW1gPZZAMW6sV60W0Fm5pNp/xELpAXx1XTZl1sIk/bBManejvEgN0m5z8UvffpEVuGcrOjGqE8dsMEBwG9h2HKqs+Ca2uZmJzf9Q/+aMIfv7fDqNBtf/dYpvCePPbfKpPx6fBZileQFmwr50b9MVN2pGv7jTxUH7jR4+YMccupjn1Hf+KgFb1Q8puuGvQ3wNPjqyWCarZovHNYtAyT0bwYUngJ5jqc0mZsyDLQVPvmPdR+vtjcS6tDFub57FiSrccMuY/yL9hHXg1QsONoYC6TbTtvYRvgq/YRhEY9ClfqouSkMD+F+nHNIWZ34G41CS/bg8fiRX6s+EfGAoWMMOR/XMtvqqXcOv/WVIMlC2WV2dAEupnvjsfFaMDbO4lczsHSMkMaMdPh6Xo9J3HHwyLsehYXhlEGdpXCKoudgfISGXFV68KfMUctBjniUP1dqML22WwX2Y+M4sYTVt0y0dkUtn1zq6og7he8EhsOx9n4W38xWxRok2Hxz3ri/bqk7cvdlFGSj0LImissFaZ0f0FwxN0lRQIVz0kAE9InRLnRS8kNvOr7F11Opndxw2L7+dvq+8utgz4Vks4zqjYY3aLYPe+rEEwrEHBDLRXyuW7lN0IuTKnLF3j3SHZx2IyZaNpAnpMHa/lZIU3UTe2M20HB4d2zI2ZmfAs2a2Nfj3odfwHq+SMgY8NzMZ6zZzW6gt+QLR2MdLtqydUtUzXaXmieJWE4EEA94lNacEv3Vbv9zNU1fQ9Jm50fxM+n+uBPDl+2iNSQeGMXBn2uyp/GbZgdFEfeQ+Z1gaB0shT0tG3MMCTjWXfCBqT4CUY4qyKjGc8Vzyg3P5kOgxsTyogYYqk/wB2BdudjEEAJrcj9ShSRNpTsb52Y4VBnpxa2
+ E/uaS8m9
+ hWJBpAN1c4iLmOV7Ac2ebHW1nmNrEW0wqSY5ksIJLoajM8bzY+lVHqvT3yQHlbvxhe8VH5ePxGXMx/93gl0CEjyS+pcVXV6vrrEK0ZL4Y6PTPt4s1DF/rXcEEigrUmASZaWARDwHRv3Y/D6kgym5nkxDZNyGXI02Zb9EjLMNAbpltUMwp4Ggw+DQOM6MorbBp1QXTS5OsoGNjQ0iOC0O8JQTEjYxWsY8sY4ieP+PwJcTcvhi8lV54W20mxOOivPQasT0aBxw6v0GTQk7QGw33F9t4zecd6JDl5EY4vB4KmQFTzVvZlAPp5eMZQF/+P0bJ0KRMtezZ+TaVzqn8eXn5U5HXu8w1A+0BnaJKqm3LER2EuHYrXuwYrCGIG36mABxNPq95gTcUB09prm7QXsQl/waiRsnl7lTkOaLoZsb1CLY+vXbmuJV8j587y7k0HN4GF7v1SYBec3XFbpnqbni1/q7XZKtAUUa5DePa8L2s40krXTerDD2D0jVPhOJ0D1wEY57fr1jBc5Hf/JlakW6tva6YJ/J/5p3K1LLOcOA5SOxHR/y/iQYyMlE0KYM+vqJCxVvpYPHRD7jYApTSHcPSOXnru16sV6NBK/DBAZ+kBC+95pfbfC8XPx2VJIlelUVtNXQ2Ga0ZbIDHoJk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,78 +107,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26/12/03 11:17PM, Zi Yan wrote:
-> The patch "mm/rmap: don't discard lazyfree THPs at PMD level" disabled
-
-Nit, the hash for the disabling patch would be useful here.
-
-> the PMD-level discard, because it cleared the PMD before checking whether
-> the folio could be discarded, and munmap() or mremap() could skip that
-> transiently none PMD.
+On Fri, Dec 04, 2026 at 10:28:03AM +0800, Pengpeng Hou wrote:
+> When bcache is modular, fork copies the parent's sequential I/O counters
+> but skips the code that resets them for the child. On a miss in the
+> recent-I/O table, bcache folds the inherited count into the average
+> before updating the current count. The average is used to decide whether
+> to bypass the cache.
 > 
-> __discard_anon_folio_pmd_locked() now keeps the PMD invalidated, not
-> cleared, until the discard is committed, GUP-fast no longer follows an
-> invalidated PMD on any architecture, powerpc page table check no longer
-> counts an invalidated PMD as mapped, and sparc64 keeps thp_pte_count
-> balanced when an invalidated PMD is set again or cleared. Discard lazyfree
-> THPs at PMD level again.
+> Reset both counters for modular bcache as well as for built-in bcache.
+> Leave the bypass algorithm unchanged.
 > 
-> Also call update_hiwater_rss() before unmap_huge_pmd_locked(), as the
-> PTE path does before lowering RSS. The PMD path has skipped it since the
-> PMD-level discard was added in commit 735ecdfaf4e8 ("mm/vmscan: avoid
-> split lazyfree THP during shrink_folio_list()"), so a discard could lower
-> RSS without recording the high watermark first, and VmHWM could be
-> under-reported.
+> The issue was found by our static-analysis tool and manually reviewed.
 > 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/patchset/20261015-anon_vma_uaf_fix-v1-0-7b977303b42b%40nvidia.com?part=7
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Lorenzo Stoakes <ljs@kernel.org>
-> Cc: Rik van Riel <riel@surriel.com>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Harry Yoo <harry@kernel.org>
-> Cc: Jann Horn <jannh@google.com>
-> Cc: Lance Yang <lance.yang@linux.dev>
-> Cc: Kyle Zeng <kylebot@openai.com>
-> Cc: linux-mm@kvack.org
-> Cc: linux-kernel@vger.kernel.org
+> Fixes: cafe56359144 ("bcache: A block layer cache")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
+Acked-by: Coly Li <colyli@fygo.io>
 
-Acked-by: Liam R. Howlett (Google) <liam@infradead.org>
+Thanks.
+
+Coly Li
 
 > ---
->  mm/rmap.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
+> The original patch was prepared with Gemini. Codex assisted with this
+> review and revision (Assisted-by: gpt 5).
+> Built fork.o on x86-64 with GCC 11.4 and W=1 (CONFIG_BCACHE=m). No
+> runtime or hardware test was performed.
 > 
-> diff --git a/mm/rmap.c b/mm/rmap.c
-> index f0c17d2e04847..32acae9efc313 100644
-> --- a/mm/rmap.c
-> +++ b/mm/rmap.c
-> @@ -2285,6 +2285,19 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
->  		}
+>  kernel/fork.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index d55a7d21a8fb23b908466b0024aab3f917a6eb7b..cefb6e97b83a4bd9b2f5c94c46e31b5b57d5cebc 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
+>  	p->blocked_on = NULL; /* not blocked yet */
+>  	p->blocked_donor = NULL; /* nobody is boosting p yet */
 >  
->  		if (!pvmw.pte) {
-> +			if (folio_test_lazyfree(folio)) {
-> +				/* Update high watermark before we lower rss */
-> +				update_hiwater_rss(mm);
-> +				if (unmap_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, folio))
-> +					goto walk_done;
-> +				/*
-> +				 * unmap_huge_pmd_locked has either already marked
-> +				 * the folio as swap-backed or decided to retain it
-> +				 * due to GUP or speculative references.
-> +				 */
-> +				goto walk_abort;
-> +			}
-> +
->  			if (flags & TTU_SPLIT_HUGE_PMD) {
->  				/*
->  				 * We temporarily have to drop the PTL and
+> -#ifdef CONFIG_BCACHE
+> +#if IS_ENABLED(CONFIG_BCACHE)
+>  	p->sequential_io	= 0;
+>  	p->sequential_io_avg	= 0;
+>  #endif
 > 
-> -- 
-> 2.53.0
-> 
+> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
