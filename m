@@ -1,94 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C18B8606A339
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 16:30:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3E7C606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 16:34:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C+qZFAfJ
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emOpRYAw
 Received: by kanga.kvack.org (Postfix)
-	id 8ED696B05B4; Fri,  4 Dec 2026 11:30:27 -0500 (EST)
+	id C9EA96B05B1; Fri,  4 Dec 2026 11:34:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8C4DE6B05B5; Fri,  4 Dec 2026 11:30:27 -0500 (EST)
+	id C4FCF6B05B2; Fri,  4 Dec 2026 11:34:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 801406B05B6; Fri,  4 Dec 2026 11:30:27 -0500 (EST)
+	id B66066B05B3; Fri,  4 Dec 2026 11:34:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5D0276B05B4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:30:27 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id EB559A7FEC
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:30:26 +0000 (UTC)
-X-FDA: 85506838452.21.223AD00
-Received: from mta1.migadu.com (out-16.mta1.migadu.com [95.215.58.16])
-	by imf08.hostedemail.com (Postfix) with ESMTP id D449D160018
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:30:21 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=C+qZFAfJ;
-	spf=pass (imf08.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.16 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 4BE7B6B05B1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:34:13 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 93BAF1604D0
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:34:12 +0000 (UTC)
+X-FDA: 85506847944.15.04DF802
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf27.hostedemail.com (Postfix) with ESMTP id A09CB4000F
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:34:10 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=emOpRYAw;
+	spf=pass (imf27.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796401825;
-	b=DiDbj+7IzoPlntYeMagxt5YXWcIRnhl86eDaQhcF3zNvdiNISe4Q+E6hxVKfXBG5G776Nj
-	huD3VfGqyekph7G1472Y5/pwbcXaaKB9dyOWVjzUOw52O2i4L25UH2n2RXMdnUs1qb0Dyd
-	Ft8QYdSK01G1WPuRcSBvIfW75MCYw+Q=
+	t=1796402051;
+	b=bHivjIHpNdj/BbxtS8aJmDUasPuPcs3xGzzZcZM4r/Sb8vi70t2CexPNbw0fK4kBcQAGrq
+	bSII8goG2w1nJ0NdN3c8EyWpaxuvkfFkFhUxhmZlxnUFwFWZIKtoyNpFX8pG1nfAFdxkpp
+	e+CBrN2a7WQApHNSLLmqDV7SLmftejo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796401825;
+	s=arc-20220608; t=1796402051;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zhf6IJ8YvwA5Lmt8n0+gyKOBYgGKVSNYAOEVBDy6Two=;
-	b=KQphVQCUK6aXy/6+gROXc/37s5YmlwykLQeywzzCjPmzISvPQG0Fwy7FgsGJQvE2LUK7zG
-	8rR+kx7NUe/jcT9IgiN0NeowYwbK/FGuFl5+6SPl0bgDfG0vv+EeuFwM9g7ahjP3fO5cBE
-	sfVEeuePDCnFv5+0p10E6iMkiwpiwFA=
+	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=;
+	b=qzBzdNPDzAtnwgJXFAIAZVVDWdX9gIaKYGZKX8EjvRXx2N3F9POc996cw8asHlhnbgIp6U
+	2ES/JUY5Tzk1x/NQDXPZcqEaRwJpe3UoW3UPe4pjxwx4EVhsX+xY5ZBVgQD0gYsiOfSa/0
+	ZoLzjebZf2Uo+wg5vnXItxfRkNodmps=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=C+qZFAfJ;
-	spf=pass (imf08.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.16 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=pRvSABgn8oLlnVDYGiN73koRS9SqQHTUl0LxR34RYy4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796401819; v=1; x=1797006619;
- b=C+qZFAfJBftYR/x20aDfMdUAc9J/MFGxoM6+thnAfe53uJA8EsYLisxKFmKsSHBKP4ACgTIM
- 82QkDXtjDj/Q5W1NBe+23o3ybhNQ2ViJVofqK9PQhcQ1zlxpxAfo5jIs9JMb2U/pg4ehWXKaZCW
- P/rJsTi//FCwuQuur9I1gD+E=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id f35559fefecd7369;
-	Fri, 04 Dec 2026 16:30:17 +0000
-X-Mizu-Trace-ID: f35559fefecd7369
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 08:30:15 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Hui Zhu <hui.zhu@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Chris Down <chris@chrisdown.name>, 
-	zhangjiao2@cmss.chinamobile.com, Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, Hui Zhu <zhuhui@kylinos.cn>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] mm: memcg: fix zero throttle delay on 32-bit
- kernels
-Message-ID: <axLqgRGhO3IbwJRA@linux.dev>
-References: <cover.1796367145.git.zhuhui@kylinos.cn>
- <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
+	imf27.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=emOpRYAw;
+	spf=pass (imf27.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=; b=emOpRYAwM5aVWJakj6gKE+W8XY
+	6yZB9vUHu9cONMp2I5Ppk70MlfJE3w1f1kQpeEkMDa3df/+4D74xB9blrzDggPx5EN5NYeNfMTuDu
+	EpfRoY0wabUaPGdJ7cfredBSIprL/xo3ny+4m7onWIVpz0RiMUAORqkNWw5l0ko2kcAVDWg0xhF1a
+	3MnfLKsw8MdYhheKwrPOWQu94fQdZgxmsq0tJ7xq2GgdKxK1p2tkHm28sM/jgx9b5Ma90HGEn1zyr
+	pOuFMoi+EnE+gRmB2HQWS1ixsI/ViMo9tdxKm6MV1B0nllgXxRphgBGKyH9FFMmYsknv9CqxuPBFN
+	1izGlObA==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZWEQ-00000000wbR-0Ohf;
+	Fri, 04 Dec 2026 16:34:03 +0000
+Date: Fri, 4 Dec 2026 11:33:53 -0500
+From: "Liam R. Howlett" <liam@infradead.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hirotaka Yamagata <hiro@pisnp.net>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-api@vger.kernel.org, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Arnd Bergmann <arnd@arndb.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	cgroups@vger.kernel.org, John Stultz <jstultz@google.com>, 
+	Minchan Kim <minchan@kernel.org>, Alexandre Marciano Gimenez <raging@google.com>, 
+	Tatsuyuki Ishi <ishitatsuyuki@google.com>
+Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE
+ to v7.3-rc1
+Message-ID: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+References: <20261130083407.2669584-1-hiro@pisnp.net>
+ <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
+ <aw2h55kj_h0uC7UA@gremlin>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
+In-Reply-To: <aw2h55kj_h0uC7UA@gremlin>
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: D449D160018
-X-Stat-Signature: uyynwt7p55zifog1yp4c48dkgd7npx3h
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796401821-646278
-X-HE-Meta: U2FsdGVkX1/QfcabzTZPT+hj24Uqc2BakvXtruH5/HNy/OehXvtP35fxrZN9P0BlU8BzyIG7JMNs0VSatG9OaQHVc/ZIm3ToVJvEyXZEwZ5M7Q9xIrm8B7Cu+EScq3mlM1YJBzWBNv+an6M5aUevcs4iWPYkVnSpYcHwDPAqyhpSnI3lt/WhjhIUJmQzaoiFJJndzOcT5AV+X4H06ydwWREW/MeDKhUz7mLyB5GGJ+92O5HaesABdqxcNirhaPBjU5R67Rg2p+yuj1L/f3imAAJxIx8qET2jaxXXP3GuTGhzWvGvhpGGK2RXmM8lBKbhqm6uHK4LP0FoEbEtESAkChI99Uy4BsSMXaL9h/Erw5yYqWBb3JvHg6fJgVHLQAsfs+RQrdpTeZQXzvChae5OFjFk1R2lFXCri7VKdjicZgjRgMk2twQxGQMYSwx0nD5iqwbrT1lRbR2qsqiK3wvToJ+1ddk7+WRH3E9/LbTj3aih90mwAv5Go6XgMri3vSYgPj1cGoR0fWAYfle1eS7duOWRCle2g4+BJPmq9lqchmwWkNUepNOXFEMLAmfDO3M/rw1clcYMarysEmxRZlE0jRiuykHnVgh/1yOQCeKMw8GYO+1/BOjqp5O8+8TgILTnHdR+YDbPkGRXDqCLNaY4xU7n4svQpTs2fkGmJSQQ5EJL0J5VxpZQ57zc06us3rCHtBir/T6nLVaQiXCkWPs2O2e6E/DMM13zJ3VaBeYPMu8uYwE7CTt8olkIKj+pAVvEK1YgNqArtz5yKdwqu3BW2Gy2uMdSbaUFI11KhuCa3+wuzrmp0ymKSnHZ/FobdorVSPWokmmyDsv/gMmIX2BBA2wJ7qaVWs2YhJnneNkz+YowFsue9si4+zpfLMZpEaiL+bIJdNFfyYoselmZXv2b4qEWZlh0/9dusrxBSrMPOc8V9sB0WM9dlhwpq4tVgrysXBHRjt9AiYHASeCgWO7
- OHnrXbix
- QUIDkHD9gjYI20E5Ryve0+uIhfZt06bSPsMynW22D+iWv1DnccK33QExfyAQBWayRzLWG/17bF57Qqm/M3YGYJ0dPXsnXXRL2ozwhHn1Afkny/3LLs6HYtBpopo/Trk4qt73oVYO7eKj9SBYKdby5oBGyC/TcgjjivagEsgKc+sOhiBVfvrUB2Hcwin9cg783+7T/lQEKflVsvBp0a3Wu0QbkU13eCsuNnuqEyj+XRBgisgyIPe8jcpacihs8WQoPduJiMbjk9cmldTaERZTd+FpDxTurhGdZ3RAFtBWoZ8Mx/M3wQl83BYAZvHYOHRANXMY7Q6Zom2Kse1+TMRJW5GL/61rgGn/6jkgk6J7MBlybglP2bxeuOkFctn1Ws1Fk2FEwnTi93fTABZc7GASX6SwhmYsl5oSZZowrPKvuRWbQYIsdjdzE9gcnvlfmgGQIjNYTO98StnemRwfNQUSkUMZLDoqCkqOVBHihrX7kYgtbGCKGQQFtetOg16JpLqf/vyBH
+X-Rspamd-Queue-Id: A09CB4000F
+X-Stat-Signature: aee7znaa3pjg83mpnwn91rmmy85ii735
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796402050-953625
+X-HE-Meta: U2FsdGVkX18Pq5U5baF/SrJunO8Qn3NtAbVYEu9LcfeNieV2Bi3JyHPhBYajggrkBP8CfYftcWrTxCurfRcjPPhS3tP9Bl7toSiPCMgSEW6D4PSZgoNQs6b0s7VAk1NEqpYSgl8ptZO7YwKw2/l1wzR6eugJSFqDvasqfsVYbiN+wgPf/+f/kGQYy+NLxk9TEsE+rCXpSRgMKXcnAx4KSpjyiQ1Uvlq/Ac7jXCiGAeig5a9/QgynoPl8wimkq84YcSOsZI3lfJNZ2uAdECKB0ZyqgWfC50b0VhM2R3bIJKUSPcxhess0hUHK7hJnIuv14dnJdw7dHoYB4Rei46C0J8O/PZxdmRTUWSKgoCnXCRWAdnI60MKKcPrGGxGqEaBZJKSRrNdLzWI6agtZLw9lEuosYxxtAJaRgerJ66jIJEk+Zj1S3gtB0YQak8a1qQIgr2TSgaEcsh9vpEKZ8otSnEfF/iWxFMVv1y4QvkQZ+Kr32L6dulMtXnyOXQj9KDlR1YSKolhfyqtGxGKI0lImSZ5jTbX8PyWW08hMG9K1g0jwhPWVFdPjZvtoMfu3PQussDYzEjmfNKnlZVILxzyDm2oH2h5W4Uk62IyfpRIyZfc3LnHqTD91nxr33eWsWg08/xXjhm+W9QGVQBNImus45hIVH0/ja2V22HrqZjg3sVVQHlB+JgdPgUuuodNHsGxmJMoclDGzcJ95GN5jX1r4BtHKc8wMVRU9vxv3DyykvFdVymgUnIfJr8W6mG4QsrCNRne0ILWguMca/3QqKtCLWkMWf5Ut+f1CUPreTjoikynQP7H7UPKz/FRv2EibBIGmhvCrmAXJ1qgUoSH3qi+2MSwGP+1RQrOHly2Lh0wm5jEUBS3nIm4sZZRk8UErlXfeWOyV8Oh+VPrUmhQx/2tY25BVzkyEe/0dmhy4EHMmHafpjotThXrTBQFARn/FqSc70t9Ub3Svu3y726/nxe8
+ OcrV3b9c
+ MBo1o1IG1KZAvR2IvfoYXaTJBXi2PhJpv0nB2+ITnz8m4XbgfboAKvWMn0//EdgJeVp/Hdlub6pwlg6OBOqHryWxkYjNo00vQyVujkDz/lZlKI5ExZFuTcpkDt0MWkwQ7IbQl8LsIVv9F3ri0D7GBoXoqvaif1x30HEvmDpm6tpS83ObC9JJv4qAXtwG0BBkObTEqYWd+JXvFcSI3UoSDTfM4kqsSMvhlgPMd7XBsbs+6b/V5Guv7DXDK2DNyYM6XD24Y6oVhSA/pF2r3AP1PlufxcK88NfwDw1FTUCZfagOc5uuOZAio4w/W+W5bYTcJ1OxkX/DmYs3dZDZc9Dvxj1rTguURJbeTkOVUg3VffhKDWokbDx9HsD9TuO++csbnDbbBFx76UI+V95S8YigtQzBDxdXgpitbL1EvQqOqOhthWubJsGPMoJl+3nxb6auPICKx4kQ3BC11wrbbnpbdZ5l040WiqOEtUCda4bSsqdVcYm1nAhQHldGvqNevcOA6dZs39YcNl+AjLFeMckkWQIjntvhOlnIPao8XCoWlHnM+GmW/YkUOu1j3wg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,26 +103,104 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 03:18:19PM +0800, Hui Zhu wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
+On 26/11/30 06:18PM, Lorenzo Stoakes (ARM) wrote:
+> On Mon, Nov 30, 2026 at 11:39:45AM +0100, David Hildenbrand (Arm) wrote:
+> > On 11/30/26 09:34, Hirotaka Yamagata wrote:
+> >
+> > Hi,
+> >
+> > > This RFC series revives and modernizes the volatile ranges patchset
+> > > originally proposed by John Stultz and Minchan Kim [1].
+> > >
+> > > Volatile ranges allow userspace caches holding regenerable data (such as
+> > > decoded image bitmaps or other private caches) to mark private anonymous
+> > > memory as safe for the kernel to discard under memory pressure,
+> > > bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
+> > > Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
+> > > which unmarks the range and returns 1 if any pages in the range were
+> > > purged while volatile (or 0 if all pages remained intact).
+> >
+> > We have MAP_DROPPABLE nowadays, I don't think we want more of that.
 > 
-> calculate_high_delay() stores max_overage * max_overage * HZ, computed as
-> u64, into an unsigned long before shifting it right by 34 bits in total.
-> On 32-bit kernels the store truncates the value to its low 32 bits, so the
-> shift always yields zero: memory.high and memory.swap.high throttling is
-> completely inert there. And since the caller reads "penalty_jiffies <=
-> HZ / 100" as "nothing to do", the MAX_RECLAIM_RETRIES reclaim loop is
-> skipped as well.
-> 
-> Keep the intermediate in u64 so the shifts see the full width. Also make
-> the function return u64, and the caller's penalty_jiffies u64, so the
-> value is narrowed only after the caller has clamped it to
-> MEMCG_MAX_HIGH_DELAY_JIFFIES. Nothing changes on 64-bit kernels, where
-> unsigned long is already 64 bits wide.
-> 
-> Fixes: e26733e0d0ec ("mm, memcg: throttle allocators based on ancestral memory.high")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+> Yes exactly.
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+MAP_DROPPABLE is fundamentally different than what they are trying to
+accomplish.  They want to be able to mark something as recoverable from
+the userspaces side of things after the mapping exists.
+
+MAP_DROPPABLE is permanent for the whole vma with no notification to the
+userspace application that it happened, MADV_VOLATILE would be for a
+section at any time.  On reading it sees zeros vs a SIGBUS.
+
+> 
+> And also absolutely no to this pattern of:
+> 
+> 1. Create an unnecessary new file for something
+> 2. Redirect an MADV_xxx to that file, maybe some hooks
+> 3. ???
+> 4. the control of what the MADV_xxx does sits outside of madvise now.
+> 
+
+yes to all of that, plus..
+
+There's a race as noted by the bot.
+
+It holds the anon_vma interval tree lock which would be a problem
+for forked processes (affecting COW users too, I think?)
+
+Checks up front, but not all of them?
+
+> >
+> > >
+> > > Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
+> > > calling MADV_NONVOLATILE before reuse gives userspace deterministic
+> > > notification of whether cached data was lost without having to touch
+> > > every page.
+> >
+> > We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
+> > build something based on that instead?
+> >
+> > We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
+> > case for it. Of course, you can also build it based on MADV_FREE instead.
+> 
+> Well we'd need to have a compelling reason to combine the two I think :P
+> 
+> But in general agree with - check to see what tooling there is already before
+> making a big, invasive change to mm.
+
+This would work, probably.  Since this is the second time this has been
+suggested, it seems like a pattern to spend some time on.
+
+MADV_FREE will allow you to see either someone trying to write to the
+area or faulting it in, which seems to fit the usecase.  The only
+missing piece is that uffd can notify you that you have lost data that
+you are in the process of using - That data that you just reconstructed?
+We wiped that.
+
+That is, MADV_UNFREE does not exist - You cannot say that you're not
+done with something that you thought you were done with.
+
+You might be able to do it this way:
+register uffd for missing faults
+MADV_FREE
+before use MADV_POPULATE_WRITE (-efault == reconstruct it)
+UFFDIO_COPY and populate.
+
+This does work, but it's not ideal.  Really, I think to use this
+meaningfully how they intend, we need an MADV_UNFREE mirror call.  You
+call MADV_UNFREE to set the mappings as stable, then check your local
+tracking if you have to recover what was wiped.  Local side is kept up
+to date by UFFD.
+
+The dropping will probably happen faster than what they wanted here but
+it's a lot less complex.  I'm not really sure how this would benchmark
+compared to the scheme they're proposing.
+
+If performance is important (when isn't it?), then you may want to
+concentrate you efforts at the code paths of uffd and falling back to
+the mmap read lock vs the per-vma locking.  It has been a while, but not
+long enough, since I ventured into uffd.
+
+Thanks,
+Liam
 
