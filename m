@@ -1,113 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 611BA606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 06:47:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACAC5606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 06:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=nDRqQ3U8;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=tYVyZHSi
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=XBI3aBMw
 Received: by kanga.kvack.org (Postfix)
-	id 7EF3D6B05D4; Fri,  4 Dec 2026 01:47:16 -0500 (EST)
+	id A41136B05CE; Fri,  4 Dec 2026 01:50:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7C7876B05D5; Fri,  4 Dec 2026 01:47:16 -0500 (EST)
+	id A1D146B05D0; Fri,  4 Dec 2026 01:50:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6DCB66B05D6; Fri,  4 Dec 2026 01:47:16 -0500 (EST)
+	id 954476B05D6; Fri,  4 Dec 2026 01:50:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 0B2BB6B05D4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:47:16 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 615B5A02A3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:47:13 +0000 (UTC)
-X-FDA: 85505368746.17.9CC8E6A
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
-	by imf10.hostedemail.com (Postfix) with ESMTP id A3B82C000E
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:47:10 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=worksmobile.com header.s=s20171120 header.b=nDRqQ3U8;
-	dkim=pass header.d=skku.edu header.s=naverworks header.b=tYVyZHSi;
-	spf=pass (imf10.hostedemail.com: domain of kyuwon.cho@skku.edu designates 125.209.209.39 as permitted sender) smtp.mailfrom=kyuwon.cho@skku.edu;
-	dmarc=pass (policy=none) header.from=skku.edu
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 63F976B05CE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:50:29 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id E3570140261
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:50:28 +0000 (UTC)
+X-FDA: 85505376936.08.E489FD7
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 55103C0009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:50:25 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=XBI3aBMw;
+	spf=pass (imf28.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.44 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796366831;
-	b=t5oG82zlgjgY2bEOoStjjMbwb53GAhPPrpTDm43CIQnWugLjkM7SJ5W9MdsHFCuSkNbUih
-	ZYeIIFGKAweix0OBf0veRADrNh7lW4ZkmG+XMfKnQP5TwU8ofPbxeqEci4RHZmx0J0v93G
-	OFeqmyVQqJYpdAXMQaqL8uttiiB91dQ=
+	t=1796367027;
+	b=DQcyDRWVrDXtb/kgvW9Tv8sjc2OGFyqY3/ERS+0Co6d72mQaihbamd2Dv+KBY7x+LJBJUR
+	PQCSX+kbL0AtzPT5Eh2bDtGJo6p2KPlTeAgxVQ40x071+nSOEOQ6ySwfsSK6HMOKxbXd40
+	VSVITf0bdjpG/29K+9cKP87b33ppDQs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796366831;
+	s=arc-20220608; t=1796367027;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:references:dkim-signature;
-	bh=pHvmF+f/YVlbvyQ/sES9NHEJwRgk07HeML5YZpRH9TE=;
-	b=dBt6QL8yIcL7WEZa8eJx+aKUXXYI/L3WPukSOb/cEia1WXeOMGjhlfrEsHaVSmgvr7xrF/
-	CM3kBDrATas3MX7Jay0VK+x5A+e5Tqg/3SC1/wK3pycDdIyqWP9TppQM1iYY1/ClNzo+hg
-	YFc86ggaaKYqdhZvUYxuXq83T3eRgpU=
+	bh=X7kq4sQpM8FECME9MiLAzm5RU5M1jxkunnHFTGLmy+8=;
+	b=lAoxRJgPPAJqDbAP/ZvDH7I1TZquBV3OkYphBuxf20zjBYXiojLCys3D+Bdr8/LMiX7U8h
+	GRFRmSF9i6C9Fy7pqWoW0teTSd0LGpLDLd3Z8WtOfC7o4YI+NekymG5yQGyiIZD7kqL6QF
+	OOMFcQAatmZJ2MedTJGNr381XEt6i6w=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=worksmobile.com header.s=s20171120 header.b=nDRqQ3U8;
-	dkim=pass header.d=skku.edu header.s=naverworks header.b=tYVyZHSi;
-	spf=pass (imf10.hostedemail.com: domain of kyuwon.cho@skku.edu designates 125.209.209.39 as permitted sender) smtp.mailfrom=kyuwon.cho@skku.edu;
-	dmarc=pass (policy=none) header.from=skku.edu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796366827;
-	bh=Sf7NfO/jpC7izXjp6hdPrJCEiCszP77C3EEW5P5H9QU=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=nDRqQ3U8MhyikyNCI+2OZ/W4D4N3e0crXczlPX3KMp4EksY/hyPFAQh9RMKYC1efW
-	 +E8cbyEoZ2hX/3eJkhCnK4Xv09lzawqlBeb3UHDMIQbHjALghRNAfH5W774yRWggIr
-	 7Mu6M6R9fCKRflOsMS6hH4GQmaNqL8JmXPmXgGBmKXp4LizXEjuRylCvUXTDC3LE8U
-	 ii4DyjBze4yKwFLdobGa3qEIJc/EdQq2h+Bph+d7SGZ0oVBIIPXEPA1vcbx+TewEiV
-	 nhEzqvrt4db5RqDGuRlNPFjKTU9n2powzOpA/W0duRqI22og3DtOX2KedkvgiUaE7T
-	 V+vHoVznFft3A==
-Received: from kr1-hmac-real-7 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id uEkjVMqYQJOCBhcDYeMzvQ
-  for <linux-mm@kvack.org>;
-  Fri, 04 Dec 2026 06:47:07 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796366826; bh=Sf7NfO/jpC7izXjp6hdPrJCEiCszP77C3EEW5P5H9QU=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=tYVyZHSi1Nh3gOsifnmkn7p8uyTCP1petds8KXOaNK0czGbF/6Kt0UU6FSdIDwZE/
-	 O9gPOj2SHwIHbcIUAwsLJep0sYnv/10wa1KXEA3UqALQcPpf021+U46K8W4MREcQpI
-	 ycRZ7E1Euk+WBue2p3ZRkiQ5vT0r2ucltiIv6hl1XsLDVc9rnjYJtrE+emM5HaZXbn
-	 TxEFLoBTMNVTMq7pimhHX+vOIkesyW0OCVMe6pYbvjApZwQxiSjO+250Q6gHTMm97a
-	 qZPTfKTh4HdLpTeNGRI/0SMDXnRadoZvHo/cW2SxpheXSdbhKJm93VyWOBSNaNoND7
-	 BX3+EUTYKPTAg==
-X-Session-ID: gmDGjhG3TMOjqZn7pTsoZQ
-X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: eqKqKqMlFqJZ+HmrKotd+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id gmDGjhG3TMOjqZn7pTsoZQ
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 06:47:06 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: SJ Park <sj@kernel.org>,
+	imf28.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=XBI3aBMw;
+	spf=pass (imf28.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.44 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso394251a91.3
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 22:50:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796367024; x=1796971824; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X7kq4sQpM8FECME9MiLAzm5RU5M1jxkunnHFTGLmy+8=;
+        b=XBI3aBMwU8Fnix9RAV4f6vjP8i8SIXSeleM7IqJkYInFoj7WSwcK26kVUVg3kgcL+Y
+         UNLbcfMEiunmAH6pGO3gD7RBY7DO48xtqPkkaCZfSulMV16a6bCkgOc50fAqnqQV7Y5Y
+         9ctEnOdiv8zSEeBQoyvrmV2ZSc3XsQnmntBx0VXy53imvFk9xAzqqhVHY8BNqpIDa2H4
+         C7IhjfNy/hTdy++uvkwVdh65NPJG3AeDvysfui3augSysl/mo3+NP8K+j+0LaAjhE6lU
+         FYJwBhwnbIqwLXQ3t4hGdvHH04DcOk/LauqnO1xOhBZe82UDFyWOZCy21au94z2qXmiI
+         8l+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796367024; x=1796971824;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X7kq4sQpM8FECME9MiLAzm5RU5M1jxkunnHFTGLmy+8=;
+        b=sZukYN0MVnGkPJGGg3d9y0W+/nPDIUuIa9opNypIXiDsI8aZ/u3rmC89vCd/RhrEWk
+         FhuZ9jOtJ3N9KiMG329Fm7DHZJYv4T8xiSJTp6L+MtUu/C2Y3LSfXQ/FCvHQSBgwoa3d
+         NM7w7qsxp5W8mhG1Y08RDTEAT2IvtPnyHj0RediYDOd/fa42ogONbbgXSwM4QEFlLM77
+         mhcUz3j4GVaShqz/mOgyJveig34Oyp/t7W0GOw1of4sjJ6hA3GU6u7EHSiBS6GkfvEKF
+         bS31eL/zbcVbD4mPN6thK5Zk0FenwmZUrdkf2U0PkreUWSdgkjz562+Uge+mluNWda5s
+         Vmxw==
+X-Forwarded-Encrypted: i=1; AL+hErHe1AoVaMNUf/9QooFDYIMQZgMj3Fdi0Vf7fTNh6DgEkPKvmq6yVo/p4Y/C3mEuSJSfL4OnJ3bdAg==@kvack.org
+X-Gm-Message-State: APuU4Z/uvyxNJg9J5SMB76mvNTpjkkBE3g2ajDFgHyciHdqdLlKWJYrb
+	GniH8b7sFP8ygKbnJ4wJJHMswtNhJVSjZyOGXMy97bDTvp0TiTQwBy1dPGTtjglGeoA=
+X-Gm-Gg: AZFdTZeYrcAxP79meDzSzyyKeig8ZjIFvtyFueKSHhoQV6x2/fcbALe3VviNYiCC8d1
+	c056gdtisK+VKOJhsNiOaeXqEmWnwA9gHCY93Qv4pC//fSSifTk2lXmMbofmhHVHcelmXW8nZWY
+	Al0/Q9wZJ5eyAv1Z3DA1bYdPpV0zmui/VN8uU3UiplL1WdK1EdDMFMyoERfOCHkvGROHL60x/1D
+	lMIeMbsTsQHalSgstKs5aFLaPSxBynRO5UwnABGXyjDbFr/7gTKfKCPqAXPbXU998qx06sH8bMA
+	9Hi2eu4tZFwu3+zb9ka5/vuUJuw+NXQcFIuc2bOQ4kUP5wgM7UmfZ2cTm6wDFzfCcwXSo+wlDKl
+	iPRhDLeDXPzgZbaUCMQwFdZElyNFtvcCiQAwHK7Kyk9nlFbvyhy90rnDEphCiAyXwNJnS+ZPcfj
+	shp1RqJgSosavid7D4k/hZ9Cgpb/v1DWIcntqT5Vz1bsPpNmSyyapec13kiaT7tFHKK6bVaq5/+
+	3+e24IGTwMt6c1xd89cssPNUTkTQqy74KXTCvWsXIdyhvP4kuRasxw66PxCY+gWd1DhrcymRCzh
+	SafwOVLNa1IENfkKjKLKC3Os0Bu2ETRADvno2p3kx6A720yZYKU=
+X-Received: by 2002:a17:90b:4e8f:b0:3b5:29e:11a1 with SMTP id 98e67ed59e1d1-3b5e06a6307mr966925a91.53.1796367023917;
+        Thu, 03 Dec 2026 22:50:23 -0800 (PST)
+Received: from n232-176-004.byted.org ([36.110.163.103])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm7847684a91.10.2026.12.03.22.50.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:50:23 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>
-Cc: Quanmin Yan <yanquanmin1@huawei.com>,
-	Aveline Noir <jm5905938@gmail.com>,
-	sashiko-bot@kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [PATCH] mm/damon/paddr: calculate action walk endpoints once
-Date: Fri,  4 Dec 2026 15:47:05 +0900
-Message-ID: <179636379461.1106205.7227742056101745798@skku.edu>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	linux-mm@kvack.org,
+	Muchun Song <songmuchun@bytedance.com>
+Subject: [PATCH 0/2] mm: Track vmemmap optimization state in shared backing pages
+Date: Fri,  4 Dec 2026 14:50:07 +0800
+Message-ID: <20261204065009.1392156-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: zrgkc88ydcrea6mxdoo6x1wemt6gz3n8
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: A3B82C000E
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796366830-250933
-X-HE-Meta: U2FsdGVkX1/rLqyoN6F8Zpf7EVIfrVBHvAljlSDWqyN7UHPQySjcaR8bT7GkFtArpCBejFRJxpdBpyudxKX421ax3b6MArNBGTVMO8cbAsw9OKmu+eskeBzv6mA53wz6Hw7Ijnc9o3NpZ3Z30P6ngmBH9qVk1sTfEuCeGGMFw82QLmpQ/sjZbWrJ5PWWa1q7IQ08Xu/RSlsB2Wf1HMnxSa9Nm35kqDClJiEdz0nl+63uRdab+p9BShFYi8Ru8G4zaaiC+iLkf32+IfQqx87YYMTHd2vSdIDL5/NZBfum+pUxKAvWeySBvrqrD+dOH7t6qLBKentKAFYWXjDfcQiEcRvuY8kU3keqvZIoOoiyRmGRC2fRkZmXdySnEr2rfcr3rX8XegeL2+pKwI1o4hKdYKuKwpniaDK2VdIDj73jYIa0KJ9Rm2CyYB1xS4FfByaK2iIcgK1jYNahYNYxGL8kLpr1kqAsDrQK6N2w/63M6+vGkjhve5yF30VXbhIsEnHDnsVDfSelqpTWxEpVBVx5Bl6RAMS9z7QztZfcz9K8NgbDbOfs8FZGtGVV0G34BqbDlF6GnM3znrwumoh4Skj0KxAC8wJz6U72cFiHnZpew9ECuCWqG5/Bncf0gG1zk9hRwRElLENC8PemrzM+wG5XOu6e9lDO947eA/P0hnp+j+YYcbbYSoHoJ26wMl1suRAZHOjccqOVxvu0hDlJBvTffnA6BGSJ7FueGi7DvSCDUTeK/5EN1zlqSajYLIaJnRdFqLippgcJOEK61k+MQp/aYzxvxPiqFDnCxrPVbLP+z/6G7XsblTiRMuL9XKCwCfRKN/9t6jx+s6JLh9yU2pWkvGDWDIDYbD6FJwL2WrbLfObfhorgoawCZwhidR1XLQ5+9FJnPuqqK38EWUWe76A2kmJUMcxKuYB/cm5u6LnAmrOzarFpF16ZTTVETekQGMBouaJB9zK9WCsYFx8ekDc
- jpd/Dnym
- qNbTk8DtUHgS4pc0JDrU0CmRZgIhsQ5KxW+Ta0LkV8LocVDPaY7ZwsclrN2jbRam8tLJQZSbUFOmV6bZwUu4LG+FTcFQ7o4L7YqYFxcZdjyGY8hqW3lfJk/8PjbNJ/qfLdI4mBkTsO/qYwKantV78KiRYb6XCrqkqwBqB3f1OLqeFOqBvqwWCj9KuZplt1bdJTpL/sm35LLr2E15kuwruYJKeOYQpEke4cLdOvsetDTMCP79fbu35fq3AZnEVOXMYkn6xWLFSC5gw0hbjwCtspHaQHlqxrKtxEMUO9p/vN50y+bTM1AyhfKb3ldbEAOtd7L1y8EGN3IUQ6bjr3FxPh5DLLB8MgVplJSE/Z5GnDz58MBs1ll6z8RFUzAkvNHyVr3e1EmBQhN6aPQju5KKliIg3m+rk949DazcuOm6qip+5+2ELpwnEZAtDUHC73SBCQa6CPpTTq3cBAxiGCXb8YZBgfR2fGifi1fIkdC+qjFc0YQfwZSY6KlpgpZaUjXBdnT5ef8gUBWZBLGu+90Z4qAabi/exvBYTXUav8VbYAsKtlnkd63ZUbaCuFox7048qDx7eXhRtyEtuIevJ529ccX/a5Yt1Qvra9IMYHlVCHklaMJmhUQwzkYw93jGoPlfBDei0MIVGGzgsN2F05ElOnlFNUaFjR/7jz5+iWDiBVH+TaolWuPsA1w3okQ==
+X-Rspamd-Queue-Id: 55103C0009
+X-Rspamd-Server: rspam03
+X-Stat-Signature: phpnjt3b9eks76798j5ahe14qp389fqj
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796367025-330108
+X-HE-Meta: U2FsdGVkX191oWyo3kfVd5o0SJsbD8Ha/PniUnv2Hq87SG3saqV90Ctk3lTmPwMnPwu4cMmCy1h3TImOEtUBro/IsNamLSqEV5YSQpA+89NY4k49+yMuop7ObxRsCHBW3XlAcoI6TMUqHaMq8/7x/fcCAd8Apzp/Fodp06tYew5Ky9jSD1P8C2F/gDAkfJdwr4YywhUldgnsbeEyZv+la/YcmizCUDOiNNGSE/N11ml3uAKWGzfjnaCH8iWyczZkgixvTnaI+uVjFy7OIXIkCVTAb+auTy/klFr0VlVEQFbWE7EPXQRgawACdtWEMHCumLsTQQLhXrbN2oTpu31FL7bPGAgCG5vMakRo5T92JcCSUx50NcpzLhyZy9r6Gy65jXGV/eKihKn8ZA9knyG0VY9irHzci0jguYpgMm8CvFGlmqLlvXkYHHTr8/kY4wwCPdzFCBD6rx7zx78mQN94OcHPm7ysHlac330ADBx4Cl+yofTyDcRRuziHrNWzGso3ti7MWpGdvtUYfUWV1mmo5rPOtk15UXPUyz6TGqvUSKMmUkkgaX5W/M5JAA10tAOPznzGkxHZmmvyIJQk3np5MTe0uT1gGRzXc3V4V8lkZazlrpkcFgNl9Vkh7O/nuR8+zlY0OxWhFp1dvFMHfgK3fMhoLnUj4p92q8r46QX9ceCfId6fyTIN73eOCTkcyyQ4ABkKzuiGSCFBadEkHgrEiUcfY2ksgXL5IujpUnql7qIVVPbCXwMutOgM8EnNVglTZMiAoXhJyBl4YvDXITf8ECmYFC4BZ/6Fs++1BX4lvc6wsZxW9xl8qUrJpqgwtpCYNfeb9YCqAtrwDWbzGt0pKrnEpvHWb0hfilmcTiL8JgwV5GKV/07t+tgJI40rmhuUosHHbNgM5/iQ+31qiym3Nb6wHJJhUDPaTyc2/zAugZmFTEuP0jh2Af2rmqa1hyzzI+EvPchTWyLSAEAZQm4
+ 0u4CYgN1
+ kQUw98WBafKEh3PYZsJis0HCmn7+XvlT6sIVOU5PB6ZpDnLt2/ihiVsa229iTJX4JrebAhHgf7Rxzy9DBHvNAWiwf0yCQm5LQXYJ35KckTPdODI6A05LWqRFzs9BgAt0WWvfc/DTXY/se8CVFrRqRS57tW6hYx4U4MpEypMrhLkBtNSt3gxAlDPdDNpsQoOHyDODJCCE8DdQCE0gExuiZESrTJ6PJKX09+8U0TWRUXNoT0cL6jhg5rPC4hsYEpYUBVnCadIQgEOgToqn6CcaXhCQ7VvZA+mXbz124oZY/0m50LoO5WuF1b11O3O145hF+aEI7BgzDVHxtPjP7LbolJIlx/O+JOP5Xyh38ItBKTSoOUFPifX4OmNn9ovokNYIR/zNE/Dx4dFs1KNU6dqjnCfO8derI2mWJgdRIzmQmlnP4mq5WiuvCh8guGEwo+ZDY8yL2i0bQGtwbkIEZzPOas24DQKheraPos+3sw66i6wey48GOziM8rSBRPLQuEAbImH5ZZw9XZzF/+xwoLQ5eCuuheEHsbLHmXwW/ipstdptM9fxs1RMc7ZQrGiQuR2Y8Fgy1JZi0I8vn+Pc79ZCX0VHc+EqGakoH+YUaLOs2Yr54Sax7n/HsHm4L9PRL3YPmRgpC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,73 +130,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The physical-address DAMOS action loops convert the same region end on
-every iteration. The value cannot change during an action walk.
+Folio-based vmemmap optimization currently requires HugeTLB to maintain
+HPG_vmemmap_optimized separately from the vmemmap mapping.  The runtime
+update is counterintuitive: when TLB flushing is deferred, the flag must
+be set before remapping so that it is copied to the replacement head
+page, then cleared if optimization fails.  Boot-time HugeTLB setup also
+needs an explicit transfer from section metadata into the flag.
 
-Move each conversion before its loop and reuse the result for the loop
-condition and cursor saturation.
+The same representation is useful to future shared-vmemmap users [1].
+The FS-DAX prototype currently determines whether a metadata page still
+uses shared backing by looking up its vmemmap PTE and comparing the mapped
+backing page with the shared template.  A future revision can instead
+test the common flag directly through the vmemmap address, avoiding
+page-table identity as the state representation for shared metadata.
 
-Suggested-by: SJ Park <sj@kernel.org>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-This optimization was split from v1 as requested by SJ Park. It applies
-on top of the four fixes in the v2 series:
-https://lore.kernel.org/all/179636379461.1106205.17118044826561378975@skku.edu/
+Reuse PG_owner_2 in the first struct page slot of each shared backing
+page, and provide folio_vmemmap_optimized() as the common query.  Patch 1
+introduces the generic state representation and query.  Patch 2 switches
+HugeTLB to it and removes the private flag and its explicit state updates.
 
-v1: https://lore.kernel.org/all/179614474316.1073623.13833808548597202010@skku.edu/
+[1] https://lore.kernel.org/20260903122128.12264-4-songmuchun@bytedance.com
 
- mm/damon/paddr.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Muchun Song (2):
+  mm/vmemmap-optimization: track optimization state in shared vmemmap
+    pages
+  mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
 
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index 23a8315532b7..f18bbb808f3c 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -342,8 +342,8 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
- 	}
- 
- 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
--	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
--		end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	while (addr < end) {
- 		folio = damon_get_monitor_folio(PHYS_PFN(addr));
- 		if (folio && !folio_test_lru(folio))
- 			goto put_folio;
-@@ -390,8 +390,8 @@ static inline unsigned long damon_pa_de_activate(
- 	struct folio *folio = NULL;
- 
- 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
--	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
--		end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	while (addr < end) {
- 		folio = damon_get_folio(PHYS_PFN(addr));
- 		if (damon_pa_invalid_damos_folio(folio, s)) {
- 			size = PAGE_SIZE;
-@@ -443,8 +443,8 @@ static unsigned long damon_pa_migrate(struct damon_region *r,
- 	struct folio *folio = NULL;
- 
- 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
--	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
--		end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	while (addr < end) {
- 		folio = damon_get_folio(PHYS_PFN(addr));
- 		if (damon_pa_invalid_damos_folio(folio, s)) {
- 			size = PAGE_SIZE;
-@@ -488,8 +488,8 @@ static unsigned long damon_pa_stat(struct damon_region *r,
- 		return 0;
- 
- 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
--	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
--		end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	while (addr < end) {
- 		folio = damon_get_folio(PHYS_PFN(addr));
- 		if (damon_pa_invalid_damos_folio(folio, s)) {
- 			size = PAGE_SIZE;
+ include/linux/hugetlb.h              |  3 --
+ include/linux/page-flags.h           |  6 ++++
+ include/linux/vmemmap-optimization.h | 12 ++++++-
+ mm/hugetlb.c                         | 15 ++++-----
+ mm/hugetlb_vmemmap.c                 | 47 ++++++----------------------
+ mm/memory-failure.c                  |  4 +--
+ mm/sparse-vmemmap.c                  |  1 +
+ 7 files changed, 36 insertions(+), 52 deletions(-)
+
+
+base-commit: 1a7610248a3802e38124ce66b07eef12277be9a0
 -- 
-2.43.0
+2.54.0
 
 
