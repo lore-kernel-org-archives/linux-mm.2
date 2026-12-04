@@ -1,92 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A68D6606A32D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 23:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F950606A32F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 00:00:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y32noRFL
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RzqZstSM
 Received: by kanga.kvack.org (Postfix)
-	id 834626B00EF; Thu,  3 Dec 2026 18:27:22 -0500 (EST)
+	id 965956B00EF; Thu,  3 Dec 2026 19:00:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7E5766B05B1; Thu,  3 Dec 2026 18:27:22 -0500 (EST)
+	id 916666B05B1; Thu,  3 Dec 2026 19:00:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6D3E86B05B2; Thu,  3 Dec 2026 18:27:22 -0500 (EST)
+	id 805956B05B2; Thu,  3 Dec 2026 19:00:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id E2DB56B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:27:21 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 1432A6B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:00:34 -0500 (EST)
 Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 60454401EE
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:27:21 +0000 (UTC)
-X-FDA: 85504260282.26.3B9CC1B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 94588C000D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:27:19 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Y32noRFL;
-	dmarc=none;
-	spf=pass (imf28.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id C1C34140211
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:00:29 +0000 (UTC)
+X-FDA: 85504343778.26.BF3ED1C
+Received: from mta1.migadu.com (out-98.mta1.migadu.com [95.215.58.98])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 6842C4000A
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:00:27 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=RzqZstSM;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of vineet.gupta@linux.dev designates 95.215.58.98 as permitted sender) smtp.mailfrom=vineet.gupta@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796340439;
-	b=JclRh0CoAQGVZq46jP49V4StaUkQeNIa0x/7ch4Nm/C+m3DjF8JlcePSKw3g2gqCPRNjU/
-	JJmGQEbJidqi/X/9eeKyThY+Q+/oa+RPZIDpnR8MA7/MyEyBXpRqcLUFxg9kQtGhLdlK78
-	JEUAiS33dN5gECuoXXhJNH4txl4/fGE=
+	t=1796342428;
+	b=zD/KOLxrXlNk5iVWKQeT+EltqTAPjwaMcEge4RKxRoRRstdki6K8h7qwkYum9gLcLgpbeU
+	36+RN6XVmCQ8DtRCVU3MfJqnCKR4/zyMjHlrI5SjShicct4JygQ0BhWwCshxvuVbbEtGnJ
+	0K/yx7ZUosoteuK0XLqr3ibt9ekthEs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796340439;
+	s=arc-20220608; t=1796342428;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6FHbYx4TC+90xOo5Dg5yCdk3Iml3jeiva2NLIJaBKCM=;
-	b=LufdIMjJjq+HNyIf/7t9QT47CPrlaFYqMih98ZJsvlHBiYnZ0hUXJSVtjTORziXcx53wl+
-	02aoFDLR9z4FhJz2EKhzUHI8sP10flTx7FHXgDfiMYPaq4o/kpVa9hCiFHTC8MyvYr/Fm4
-	qBt/q9e3c4E6Qcq7+d4fYzNGEm5GeDA=
+	bh=SnyPI8s3LaSNPkDyB0P1kuElGDCWTOCTb23k5NKDVOI=;
+	b=fhfQqzq0SvFAU/0pQ2lTe49H6T/6uL0yxPG/XRaK/qlabvf5TJCYo5lRSZv2hAfMUcxV49
+	F2ZQtdRKyP0migp+PqHOqb2TUklC66uwcC5C80EyvX0vM98z3LBH2DwQNhHyQWjtd9IjmQ
+	KlacNUzv2nXw4FYxTerv1h8MXnDGTf0=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Y32noRFL;
-	dmarc=none;
-	spf=pass (imf28.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E0B656011A;
-	Thu,  3 Dec 2026 23:27:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534B61F000C2;
-	Thu,  3 Dec 2026 23:27:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796340438;
-	bh=6FHbYx4TC+90xOo5Dg5yCdk3Iml3jeiva2NLIJaBKCM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y32noRFLU2FLpiMlDrkyLyRZWq0bT5H63EVlR0P4Z8jyq6XyXmBVuZ0KeCUrw/wpf
-	 4mQEmj+jN0LNCQgnmv93o88lzU9mcXgjeF16i/7pKvzz/Xv0A0oJh6LzwHoBnuuDeb
-	 xORBwWeTbmMpz979LuQJoBNWyjURVrZlvexlfX2E=
-Date: Thu, 3 Dec 2026 15:27:17 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Daehyeon Ko <4ncienth@gmail.com>
-Cc: muchun.song@linux.dev, osalvador@suse.de, david@kernel.org,
- tj@kernel.org, hongfu.li@linux.dev, linux-mm@kvack.org,
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2 RESEND] mm/hugetlb_cgroup: prevent use-after-free
- during cgroup offlining
-Message-Id: <20261203152717.67a1fb404c483f2fb1b55560@linux-foundation.org>
-In-Reply-To: <20261106060347.637480-1-4ncienth@gmail.com>
-References: <20261106060347.637480-1-4ncienth@gmail.com>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=RzqZstSM;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of vineet.gupta@linux.dev designates 95.215.58.98 as permitted sender) smtp.mailfrom=vineet.gupta@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=9NGnF5mMRmmI0InvEsdJDOmTwv8WRfqqUyZn0zh3FpA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796342425; v=1; x=1796947225;
+ b=RzqZstSMEy2ptpJUPys+aoqyU63Bc4Z2/d+EM6KI6uNRI94Pd/Jykf596e1PwBa2DFGv2iDj
+ 2qNgv8b+LS6h7Ie1XDiDQujsaHkEsGc4gYbgBWlP25jmHSbYD810dHNj83pv5a4Mk62NE6x+VBa
+ AKCjdPegDMwIXq+TIOZNJhlU=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 15894db2aa4be1e2;
+	Fri, 04 Dec 2026 00:00:22 +0000
+X-Mizu-Trace-ID: 15894db2aa4be1e2
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <c9a5f5ba-fa01-4dbb-a60c-f93abc5da909@linux.dev>
+Date: Thu, 3 Dec 2026 17:00:17 -0700
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, chris@chrisdown.name,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
+ andrii@kernel.org, daniel@iogearbox.net, acme@kernel.org,
+ yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
+ nathan@kernel.org, ndesaulniers@google.com, morbo@google.com,
+ justinstitt@google.com, llvm@lists.linux.dev
+References: <20261117220824.609017-1-vineet.gupta@linux.dev>
+ <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
+ <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
+ <71419c88-4411-4962-946e-d01968e44cfe@linux.dev>
+ <DNAPMU4HJ0JT.2GRZYJ1G9KU29@gmail.com>
+Content-Language: en-US
+From: Vineet Gupta <vineet.gupta@linux.dev>
+In-Reply-To: <DNAPMU4HJ0JT.2GRZYJ1G9KU29@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: arwyy4brqfc67azjtzkrztpfi63qtkyo
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: icekph5jgusbm45kugdfpychn58egphw
-X-Rspamd-Queue-Id: 94588C000D
-X-HE-Tag: 1796340439-456660
-X-HE-Meta: U2FsdGVkX193kxHcTTl8TOnSBlc3tCTJeLP/txeeDvV3tJzGNgvgS3OtXSA6NrcWQY5UjcdQcPyGtBqRHkU2WwQICgnKW80ttB2vRBMMeloJAg6mAGY5IcjEO9CbgXjJ7V3++eDsyBNxvfWKouSDwxRUbswJTM3iaMgsDxw2g+O1gwHa5rB7ix5XtwcaqTKdE0nJPYKREt78hM2sQXStliFsEU1uWTIYcx689kRJV4rvx7LLXXHQwpK4DaBAH2idwqcGoGQhsLVrFbeVBL/ZVU/zs5G+M+fHyLMTFrFG9RaB3OTpIwhd/TSRIl0jqCyCsk41eQ9Vq+bb/y4pTrV6WK8EaKm46s7qOTDuxOiyesEHNhKTprA2lIMZpvreZUTZAhK/fdiKulFDRSKlfuwIL9IBuKNl72JBGH0224Y33mg1raoPyogv2gdCgFGAug+8Dl24cx7UnD4B6wyZrLDT/81lmrbhyG90DEsj32YIGPvoOcDhfmJPlmlhedcWdodvCnUAkGK+WUzUsw4SfynqMyGTVYbfShi76vgWIooleh2nWq0r+RRUtwG/GMlY90gw1MGCtq8UjH5YHbTSb/V1rgZ2Vhd4OcV1iWUFL9Kur6AsX3oPZ80UoFwAnVCfPXfOscwraLeumMNtsS+5L3v5AcauNUN9TyF1+KSMtGI42swsYxMdZrP0H9yELZMMCjx8F2zC9dvcdxccnybBkBWwrFvrtLrRoT5TEEdLxeFzw6oA3geSL6b+6KfsP+JsVDZLZ2yelZQXG5xqRJbC8TiPfJ6LK9gwsciMIf8PlrraxBYGbBzziSpZQPVge6vhmhPQfxbd8mec1f4ycH6eC5cfHmBYPvOYeQ/l489/WslMzjnLUFPMZqbv4wiqYGOv7qL0bw1AGmrDAl2UYo48eGiIJVCcINkmkjVCbWmDKLD58q4k/U/EWRyZ7MIXfa/0CCRMOc5GVu+ON3uqdVSJ8gc
- mY4/WzZ4
- SFCv6x7WiIFzPMcPUMUBmr+60O5foMVB0GOkevLgCB3didi2yMBr4PCFmEiEjq95NlAHf9TtCHdoaKEeIXFU0sbxoc5y74D2FNXDFuuuIh19pQ+iRw7BO+s5kvhUcL+SWeqxjrmZmYI8ZRbgaSMGYgTltmf6XxCZb89RAkrstoJOBtfElcGqoNhKKUxHAkwDtmvoowmpbdXZZNhKxcTxdtPLJeuaVITJ/8jP7eZbZV/gGB94XnGdWgg/RwFNs7YOthq6a3D9QtJBjoXinDUtUYrChcdjI6+Gkfql7N1PbF9azdFtIYx5TRhCa0C2MCe0iD8Sm2+wQb1yePIm4lsKLIjSN9y51L+z7kxy24ALfQSk2MTM5+zOBpDqqLn9D+pjCmKpSoangeLpEb+CNJFf+y8ji4fuawDwh1OedOmH+jzKWRsS6ukvgqzTaI4C7sGNqfZK38RWrZbEvJ33RNmf6a3ZgnXhqc0gR4B7IdBsRQ9fNDRJ13zaDWTC12w==
+X-Rspamd-Queue-Id: 6842C4000A
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796342427-737149
+X-HE-Meta: U2FsdGVkX1/Wmh8q05e3YA9YEYdLHjwJ7Ef8hTZe7X19zodw4osnxHlzeVnCyDvjNDvs4PNlmotrQiFj8w1MbacnEek+fMFT+XHl38NUnGdRkrA/YqPvbLYzM8XSws7/Rq2n2fn8EWVpyHtjpj+6UEvU69GYzmOp8YGxstJDRbQ/7wCjeCbPolJHOOY1Z1jFoHASx2aPGPipmyk6a9s6L0Fo1ITQwP2T/52xHWjzHFe6xRGfKWbSCt2k9x0hvOvaMJ4Mx1fzD6OUM+tGGydGbZNv2X1R7agU5aiFs1q6qJTC2QMjPAsye6saWjL4twiMFsanKJ5XHBZXWnvSu9rR/4UtulKrcHU+h57Tdm2bvBdJ/v+If9OvN+vJnzcV9PFNPOSW37I8WWplFtHZJbCaNzsPN2x6RaspM8YGSujE2c9Jxx99YA6efo/bHkY0bsJbgJaFMOYyUObHLXyxR3OFQdv8C8PDb/fjQKVglrKdUGwCrTqTiEekv8whyMcXiAiW7ct0Bj+oqkfPvcTC7EVHqf9pEjuyD3E/esJvW/kfOG5aPp/3oXRuuWooTijPB5UDx91RPD8F+P/fAR/sNc7l9rj0WOh2wEEE8cOz7D7K4tGMqvDyjpq5FXbjPBoEFlv4lVfLVsJId1dusHhIbX4F2VY9ho53vyoU8GiF8z7oBOCoYKnhc35UNgZlyC107JApKdofMg3LGzX2QyOH6igdTX6awU5PAX011pMUmKYToTAFUcHPicB3gidkuOsJOWndw31wd1gQGFdUp0CaqNMDFlV6x0RRYdWCzqhclkOTmOvuuNK60pDQFuY4nCMFQM2H0ahHR/m+mXQUrK+sHGyRmvrXLrwfzoKqHqQVAazOvk1AbZbyALXwpNZiiqroaDzby8mvL3oduiYwehP1PxtuBxOUaC4tgpOyvredv0FOjLpQAs45Qhm/io8BNtF5ZuaxAxWSreQ1jZ2rPTDP0Ql
+ gLdvg9E1
+ pattMFPJbNqqnlYPBvg9nxh6jSUWYtewKgzNT5wU+IHSBf7jJWu8AZJniCULn5oqcEKDhP4UfLw+6ed9rBaaVpsmHDi5myZTbuz5TInIS1HPcerRfGCrrvBj7ybS0iQd7nJ5Op+3TRCXlr9hYkns5MOy+WSwfpoKrTjhDVMPbzx3rJMkjo5HGYwLm3wc8VJ2SeLeie4xSdj+waTTVs13njkC3l2jaPjeVjfmxmVSQ79w9nLEy5yjW7RFI02ls/fvq4qE8Mp4v+Fkdf1zyF76Y1ljaKJpLYv/6LnkMgCxEUFYCkrsuC6ioj5HsYtaEuhpkxx2+xJdY/kIakD8aegnnbmjeAC+DUlMxdAZzwYpTIWNdsFwO3k1HhwRAprZYx4I07IqsP7Trp5Hya2rBMuHmhCS6p14xyf6Mki5I5pFb2KPtMASewmDyPALp5ol2HzX+doyLutyJbfsuxIyF57ulKzFIet587wG84MPuQmkzNBTeR92GESWB7BCgV4vhtlFKLM0BcS5D8ctieF14PKcQUZhQxRvoQmu0s0vg0MLIBhHRoI1YjW8bEawKkfcX1S0n+df3BgZ6jtHfjbWnKKZ5xDtLOrv9ufW6SP7PY4VHwuMyLvOKLu0MOTirb6RNi/5J5/D/
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,117 +104,82 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri,  6 Nov 2026 15:03:47 +0900 Daehyeon Ko <4ncienth@gmail.com> wrote:
 
-> A normal hugetlb charge obtains the current task's hugetlb cgroup with
-> css_tryget(), charges its page counter, and drops the CSS reference before
-> the folio is committed under hugetlb_lock.
-> 
-> The task can be migrated while the allocation is in progress.  If the old
-> CSS is then offlined, its final active-folio scan can finish before the
-> charge becomes visible.  The allocation can subsequently charge that dying
-> CSS and commit its pointer to the folio.  Once the CSS is freed, uncharging
-> the folio accesses the freed hugetlb_cgroup, including its page counter and
-> per-node usage.
-> 
-> Keep the reference acquired by the charge until commit or cancellation.  At
-> commit time, while holding hugetlb_lock, move an uncommitted charge out of
-> each dying CSS to the first live ancestor.  The hierarchical charge already
-> includes every ancestor, so moving it only requires canceling each dying
-> CSS's local count.
-> 
-> This orders commit against the offline active-folio scan: either the scan
-> runs after commit and reparents the folio, or commit observes the dying CSS
-> after the scan and selects a live ancestor.  The retained reference also
-> keeps the originally selected hugetlb_cgroup alive through this decision.
-> Reservation charges retain their existing CSS lifetime and are not
-> reparented.
-> 
-> On an unmodified v7.3 kernel with a 128-page 2 MiB pool, a
-> capability-free uid 1000 allocator racing administrator rmdir reproduced
-> KASAN writes to a freed hugetlb_cgroup in three of three boots.  Controller
-> disable reproduced the same fault.  With this change, 5,000 rmdir rounds
-> with over 1 million successful faults and 2,000 controller-disable rounds
-> with over 1.6 million successful faults completed without KASAN, LOCKDEP,
-> page-counter, or refcount reports.
-> 
 
-Could we please get some review of this patch?
+On 12/2/26 6:35 PM, Alexei Starovoitov wrote:
+> On Wed, Dec 02, 2026 at 12:04 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+>>> It's really GCC behavior. clang does fine as-is.
+>> Because clang ignores the construct GCC warns about.
+> For the variable, yes.
+> But clang keeps the tag in the type of &var.
+> this_cpu_ptr(&var) gives PTR -> TYPE_TAG 'percpu' -> T.
+> So this commit will remove 140 such valid tags?
+> Doesn't seem fair to clang.
+> I'm probably missing something.
 
-Thanks.
+TL;DR: those tags are worthless: nothing can reach them.
 
-> --- a/mm/hugetlb_cgroup.c
-> +++ b/mm/hugetlb_cgroup.c
-> @@ -310,11 +310,10 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->  		css_put(&h_cg->css);
->  		goto done;
->  	}
-> -	/* Reservations take a reference to the css because they do not get
-> -	 * reparented.
-> +	/*
-> +	 * Hold the CSS reference until commit. Reservations keep it longer
-> +	 * because they are not reparented.
->  	 */
-> -	if (!rsvd)
-> -		css_put(&h_cg->css);
->  done:
->  	*ptr = h_cg;
->  	return ret;
-> @@ -337,9 +336,26 @@ static void __hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
->  					   struct hugetlb_cgroup *h_cg,
->  					   struct folio *folio, bool rsvd)
->  {
-> +	struct hugetlb_cgroup *charged_h_cg = h_cg;
-> +
->  	if (hugetlb_cgroup_disabled() || !h_cg)
-> -		return;
-> +		goto out;
->  	lockdep_assert_held(&hugetlb_lock);
-> +
-> +	/*
-> +	 * A task can be migrated after selecting h_cg. Once offlining starts,
-> +	 * redirect the uncommitted charge to a live ancestor. hugetlb_lock
-> +	 * serializes this decision with the offline scan, which reparents
-> +	 * earlier commits.
-> +	 */
-> +	if (!rsvd) {
-> +		while (css_is_dying(&h_cg->css)) {
-> +			page_counter_cancel(&h_cg->hugepage[idx], nr_pages);
-> +			/* The root CSS never dies. */
-> +			h_cg = parent_hugetlb_cgroup(h_cg);
-> +		}
-> +	}
-> +
->  	__set_hugetlb_cgroup(folio, h_cg, rsvd);
->  	if (!rsvd) {
->  		unsigned long usage =
-> @@ -352,6 +368,9 @@ static void __hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
->  		WRITE_ONCE(h_cg->nodeinfo[folio_nid(folio)]->usage[idx],
->  			   usage + nr_pages);
->  	}
-> +out:
-> +	if (!rsvd && charged_h_cg)
-> +		css_put(&charged_h_cg->css);
->  }
->  
->  void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
-> @@ -419,15 +438,14 @@ static void __hugetlb_cgroup_uncharge_cgroup(int idx, unsigned long nr_pages,
->  					     struct hugetlb_cgroup *h_cg,
->  					     bool rsvd)
->  {
-> -	if (hugetlb_cgroup_disabled() || !h_cg)
-> +	if (!h_cg)
->  		return;
->  
->  	page_counter_uncharge(__hugetlb_cgroup_counter_from_cgroup(h_cg, idx,
->  								   rsvd),
->  			      nr_pages);
->  
-> -	if (rsvd)
-> -		css_put(&h_cg->css);
-> +	css_put(&h_cg->css);
->  }
->  
->  void hugetlb_cgroup_uncharge_cgroup(int idx, unsigned long nr_pages,
-> 
+No variable, struct member or function parameter has that type, so no 
+BTF record points at them.
+The verifier would not use them anyway. It finds a per-cpu variable 
+through the .data..percpu DATASEC, not through a tag, and it reads the 
+percpu tag only on attach function arguments and struct members.
+
+They come from typecasts: the accessor macros cast to the type of &var 
+in __verify_pcpu_ptr():
+
+     const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
+
+clang records the type of each explicit cast in DWARF (GCC does not), 
+and pahole turns it into BTF with nothing pointing at it.
+
+A simplified example:
+
+     #define __tag __attribute__((btf_type_tag("percpu")))
+     struct S { int a; };
+     extern __tag __typeof__(struct S) v;    /* before: tag on the 
+declaration */
+     extern __typeof__(struct S) w;        /* after: no tag */
+     int f(void)
+     {
+         return (__typeof__((&v) + 0))0 != 0;    /* cast only */
+     }
+     int g(void)
+     {
+         return (__typeof__((&w) + 0))0 != 0;
+     }
+
+     $ clang -g -O2 -c t.c -o t.o && pahole -J t.o && bpftool btf dump 
+file t.o format raw
+     [1] TYPE_TAG 'percpu' type_id=3
+     [2] PTR '(anon)' type_id=1
+     [3] STRUCT 'S' size=4 vlen=1
+         'a' type_id=4 bits_offset=0
+     [4] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED
+     [5] PTR '(anon)' type_id=3
+     [6] FUNC_PROTO '(anon)' ret_type_id=4 vlen=0
+     [7] FUNC 'f' type_id=6 linkage=static
+     [8] FUNC 'g' type_id=6 linkage=static
+
+[2] -> [1] is the cast in f(), and nothing refers to [2]. With this 
+patch the kernel looks like g(): its cast is the plain [5], which the 
+kernel needs anyway.
+
+> if not should we push/pop -Wno-attributes around that one construct?
+
+This might be moot given above. Still it would be hard since there is no 
+one place to put it.
+The pragmas cannot go inside DECLARE_PER_CPU()/DEFINE_PER_CPU(), because 
+the caller writes "static" before them and "= init;" after them, so the 
+pop lands in the middle of the declaration, and GCC rejects that:
+
+     error: expected '=', ',', ';', 'asm' or '__attribute__' before 
+'#pragma'
+
+So it would have to wrap each per-cpu declaration of a struct or union 
+type, about 650 of them, at which point we might as well do 
+-Wno-attributes for the whole kernel.
+
+Thx,
+-Vineet
 
