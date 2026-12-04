@@ -1,139 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC369606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F715606A334
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP/mK/Ny
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Y1Esh+bs
 Received: by kanga.kvack.org (Postfix)
-	id E45646B00EF; Fri,  4 Dec 2026 04:47:47 -0500 (EST)
+	id A79236B05B2; Fri,  4 Dec 2026 04:49:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E1D2C6B05B1; Fri,  4 Dec 2026 04:47:47 -0500 (EST)
+	id A29966B05B4; Fri,  4 Dec 2026 04:49:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D0CB66B05B2; Fri,  4 Dec 2026 04:47:47 -0500 (EST)
+	id 966C96B05B5; Fri,  4 Dec 2026 04:49:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A5FF56B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:47:47 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3AF6A1402D2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:47:47 +0000 (UTC)
-X-FDA: 85505823774.15.42055C3
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 78357180004
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:47:45 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NP/mK/Ny";
-	spf=pass (imf24.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 3784F6B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:49:34 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C01861C36E9
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:49:33 +0000 (UTC)
+X-FDA: 85505828226.20.564C82C
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 6DF60A0009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:49:29 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=Y1Esh+bs;
+	spf=pass (imf25.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.132 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796377665;
-	b=ipTZIENWmnqh9ctqR812By/iBkaOpSD+t7Cl1n23Gphzh948dCsgP11yaoeigf8B1ljw1J
-	rpY6E/cSspx8hMpwG9a5SUJPj/xp8w6SP989SeZYMh7Z5vSnvuS7XBLjTLxHI4VQsWQdyT
-	Taoj3zj7yyKiu5KbFT57/lxOhF1b+Jw=
+	t=1796377772;
+	b=1CMaJlCihmEhVpdMBWH1+9FyH7FrngLjty2CeS+49/WXHu3COU7Zm4vcmCOPhLWezI6Xbm
+	FbR01ncHw/VSdyhqdWWOkDp89zIbhnUCsZWiX01GWtDR+zE0gc7Z5qtzBugshrKTSEJAjw
+	/9cHDm6Wg5hP8Wbkb8JBVRo3ONZ2s0Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796377665;
+	s=arc-20220608; t=1796377772;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SMkWVsGyjwmNq8rKQAJm6h7SUPwG7iS3J8P1R0X074g=;
-	b=8Tb6NFg2bzfn5JCmqqqihBmcsYDkUVPzM+8iprzhbGeeUeN9T8y6U33EfsJBJSpHSkPwdI
-	FaFxH+L77tP6Pg6ZkFIepp9zb+RivcG1CIPqiHVXtUmP7/jcuoSZobukz8bT9cd1fHLc+T
-	ve8i9jWHfFE3o2BfOteO9Wvx1yefbB0=
+	bh=J3vUHhVRJsSdbndIQiCvV93SXI3h57sB9uQggB/V6uQ=;
+	b=2il0qhM06tQVefFhOK0314xl+76Y/3F32lMIXoCrtEs6YR1lXruK6iJIiiaqU4TcIoXMex
+	Yrh1jG5NrnBgi80LubSheh3uzkV2V6jfMulwKIDlGK7B7txtmTnCNvuE3uGYjb3dJFFiT9
+	hLbNQAMOOELuH0TaWYXbqmFOHyDmOx8=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NP/mK/Ny";
-	spf=pass (imf24.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E6EA261103;
-	Fri,  4 Dec 2026 09:47:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1B571F000C2;
-	Fri,  4 Dec 2026 09:47:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796377664;
-	bh=SMkWVsGyjwmNq8rKQAJm6h7SUPwG7iS3J8P1R0X074g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NP/mK/NyE9fN8Gf4KsocnMszqzpNkE4308NWGtw/UGW9s7IET6niK4Hxx/0EFOQEk
-	 ke0zxaMSyR9cLbWnIwQAHMNMVy4mwKXCXtape+5iBIyXx7nm0L7QUVDGQLr9vEQVfQ
-	 1lEmdmfPZa8t8zZOXjC08JAZmVPqX8xFHoV38niI4NCG0PwAR9f62gKL9ih/YaPADE
-	 ponc3QPcNowoTAHDQkj+l5vW/zJP0GXs4GudDxA4q/M9pDIOwDbSY3lhcsX+2l2UNF
-	 DVk8z14wI59wsBe51dRzEdEviLg0TkUFg5kcaDWNi4CCpDaUTd8xRXjZwotyGsqStC
-	 KB9nLq7h4tQ2g==
-Message-ID: <5807d8b6-0206-4f29-a0c0-c49f294ed352@kernel.org>
-Date: Fri, 4 Dec 2026 10:47:40 +0100
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=Y1Esh+bs;
+	spf=pass (imf25.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.132 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796377766; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=J3vUHhVRJsSdbndIQiCvV93SXI3h57sB9uQggB/V6uQ=;
+	b=Y1Esh+bsZpczACDleeEH/k2B3zSOA4SYihEEsP+RvBp7a3/ZbJpoYzERsDtexd4zXIHRi76WWULOyu5jO8PLroO0HA9dCm4dHvbenNDcSNEh8uY/vfPKbyAWFTc+WleG61d6tfPFOU4a7CG3Pn4sPB0UV7gx61bwQl2lixBtwUQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R661e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGGtIWl_1796377764;
+Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGGtIWl_1796377764 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 17:49:26 +0800
+Message-ID: <3e173239-73e2-49e9-b0b7-49e40635cc67@linux.alibaba.com>
+Date: Fri, 4 Dec 2026 17:49:24 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/compaction: annotate data race for
- zone->free_area[order].nr_free
-Content-Language: en-US
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>,
- Dev Jain <dev.jain@arm.com>, Zi Yan <ziy@nvidia.com>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>, stable+noautosel@kernel.org
-References: <c2d7ae8fa2bb4eda87566a19f945d11e.1@linux-foundation.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <c2d7ae8fa2bb4eda87566a19f945d11e.1@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v2 8/9] mm/rmap: re-enable discarding lazyfree THPs at PMD
+ level
+To: Zi Yan <ziy@nvidia.com>, David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
+ <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: p1se6obdyyoro3c9rtdqbwsfhkfjsu4i
+X-Stat-Signature: bo3y546pmppcswajw93rcuo1ujf8147m
 X-Rspam-User:
-X-Rspamd-Queue-Id: 78357180004
+X-Rspamd-Queue-Id: 6DF60A0009
 X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796377665-175651
-X-HE-Meta: U2FsdGVkX18IyNzfWgcvixCPqlXV4u4/Dp52Ip2lvA2hRZl7XQ6q4GvdoIOv+DgeR19vbCGFd5//ZqwqwuHEqb680dRno5FpDEt6pAter/bPAfSSevZ9ur5uul8Mmn/omo/NA40y3UoyALR1NRh1nL78/nCx/d1/IhCUpD5S+FDwtwQBDwOqJ81Ey9E2s2WivQEPPJ/0cduKNvPDo5OcJK+8PVPEfCtFor4Ys3RKnUnzFa3J/rCprT7rYw72HANMNrul2nOSldE3bu2Wuyin5Qk8OuAdMsXcVdSKZu1wl6209GpRfLcyFbpnzLQEdVDK3lP3iwffeXpuUAA5caR/jYQ+AakCvsqlWXZO6wcH2FYbXH3gwx5o95AF/xfAWH2f79ji/Pkf6R6PgzHh/bXdgsG7vtEZQAm352UnFQmo1MIggP6f1nFiUfKdCd1pJU3nY9Ad2pFlQkPIJBycHA/6FjS5/+3HwpG9uDPD4A0X2zBu7pRos/qux4G/kEN9inF0/d4/pVFafsCjIrx9E345/5CpRB8kRN5VlmftMqjjpO1aqEL7irvdrE/d5DBnC6hD3tFIqOgM10+eN8zU/0wE/m1DJzQZj9J1MYj86xSE6JkSbf9o0CuuDZmRH/K+mnDQ1LTmVi52/1NxdacpIuMUM5ZTnGg90QXRNwDMz7hFt6wz5JlQHu2ZANrF/NW+f/GO/rO5tRu0nJri4KuUeIjHtKFA9HqWOFK/Uv3v6QV3Av2gHnmSt6N1K2mNMBAqBldGq5o8aE03t2Wah1CejSvoa/iPfVzadifDMvSJQJ7snbZnwPRWK+QnWOIETgih7OuEGLWB8haqeUMcTOjY/OpgCi0a9NgdQGlykrNaiM+GuuC2M3TTPwe7rIyovsWmPjb8MUgEVOgs6aaxnOGN6wtp4k07wmOMegEEIRCMVYexAKFAICJxCYnqw0+FM07rruPua2ybiWV/Z23RJFL8Hoz
- kahFFqvI
- UgO4gTS9v/TQfV8gJB/d/HBAuPB8yqklYAMJ7IdQDP9wDn8ykn1kc9Cep3xjq2muo146yk+quhQzKM9fWMRJNkcs6smSdmTjtU0BtH1IkntZw/8e7snKL0UZIo+7HQj872F2OwGnFxP7ptHqhpNePmbJSOsjFE0ppYVsOlrPHyd6VAyO5Jp1pW8j+WML3AZ+xeuBqRXoOD70YgXJG8eVE4KR0al/QO/sS6nAUBRIb6sqorcK3Mk2eGGrdqmh/bu44SW9SYyKIljnoo/TPnI2U7lrE2CZoPC73BejlLfSdNZkk6fGdsYuh80o06w7p7Mvc3l4LgHX+ajmWoM8MIe+7o8s2qXhvWdpmq6VNJSz4NhXjUoSn9me6AnsEusoQdRlWs12Oz9jYtDy7GtDac4bXiU+YbI+d9Zf4I7F7ZJfMu0ja4neA1IcCBeGEcITsBEuOBiiVBbzmvV4SVrT3DpuZVaX6uM/trgf6d+2KqLlqtHdXxuOkIvHND6yHuysj9czcc4HT0IvDnAi2VsVzC7R0+7lDGM73OmsDbzF7q+qbo6UcVXHb7vJE01SZg4pRlE7zJxxHcwy4IFTIlXPMuGLpHGEy6J5jy7A3NVZ3zOjZZPssqV1c6GoP2naa70gN8eZUmXMWk43qz7uXk4VjlR1I0Th2Hxl4hgDtwvMzC7/Msc4LBraSQWMz6JGirbCVqRf+YxOhdqVzJwjjET4OjymN80RawtOjWcbOQoGPFH6/3/1wzliko4lfp8j1Rvt8YsGwy7cg57kaONf/rvZK5M0cgAydX6yoakaOKqABaW6iX1ty9OVXdJVtgukdbAgIgFxpfHS8bT7Tke1PQO70esMtfDoY4mrb9dbSctvOdfFvyu0syKElikaC+2tdwz2OWUba3qG9VdqUMc8XSOmRwv82yTWqvfR5MqABLKS9a0LNpnwK2xt5mpFBRVIXVryBpBJqVgX9MSE6McBP7GtLzRXhDSk1eq9a
- BY4lcagE
- 0JcycYW/Qh/sGkLIRJV0CpnK24KQQycAck1lqEMbsv74ooqzdX6kaw==
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796377769-683946
+X-HE-Meta: U2FsdGVkX19BWkI3APOtUoZzRWwvTAm3Rg95K7l1fL29nKEl1aW0Mz1UdtVPHDstUC8oaR5TiIbflpMgB6GCeXWc98LtTUwjsGFIY2SSZe4OhJslDeyhhIS25SHqM3MG2Z660cBx7lNQwbhvvjiqbOyTGaERvsobvpBbG0EJlj9CLaAqPhclnLW80HRB7pYRaBXHERKGqKOt6x3lYDP6VsUnBRRwlMHOky/+qoBliHUjO4jFGaIr1E+5H67knQ/LDg4cTbDXlNS9ensHmjLTA0sHzGJ9OtjMdvRMSDF4XstdMc0WFYcyLUIDz5sKfKq0ei5Bgg6Myf5cqsLWQvvHjQuxqeTeilY/WSzn8Q48J3wzPix++8R3MjrCJj5hvQ9bL0t9nZomnGD4Rup26KH1lZPYWUQngFVCaNoVjCVznCGwz1I7PrA/WCsHFOaEenrYYugw66nFmQdIzSB1Go3P5xNyTSVX6aVVlZ1dFfPBq7LRgPHPOTsv9pbdybeUE98f6jiWAL3dhsvxvNJW8GhaGnSt3KRW97vX0X0kJadjLq7/fiK0vTtLkJwCP2RnFaA7fpzQmuSkTLm1XTaERsJ1REsLzc7iRo2/CtlL3XmryfDAlrimsLQBGVoQmmJyAwbySyeFT5Dcq0wopaIufNUE2LVnFNQXCh3a02b/VbYM3IIoV5r7vevq+vlTwV/nX8pwJjewIVPObHmc5WMhA2EGg9fxc3vuPIWwoX4NGsiDyFxZ9axYiiAhmpJZOTD2I04waYfmZplwkRbXmQGYUMfw9IizwXlVBTCoIFZm4HvTT+zq37PXt0R5Gz9EQSHXQ4JdnLXcO6Od0jq5MHqetnvagVNF5jrNgJifOt9MpH8RE5iiFJOBh4A9QFawAZ54TjBWVHrTbjKyrYKoLCMNs2K5pGHUd3uSAP2c1AMzh/oKryE4pA854KojqXmX7zPJo4u1/notF7EQ3M3kp9Asplt
+ 5R0n8lvv
+ aJSsY1grMNsTB/hdY8JzQC22m6WywfoldngoRg9J3WAHR9PYnGBVLxVAY6hLeokUuMtky6wWcaDjdqhw2FjfTyxLhxwD5LjUyNSsdh0Basn0Ju+V2spf5PZQEHhdB1NBq9CZltsoBVFXHGvqNKcEp6FWBplhfgsz3HDzwZSIESy+MErahWjgHLKfyeEuDpsFt/bxEnoHZcrLJkPVqqIhk54U0Iy7kkFe7vkftCy9IXQXLtDrm+2eQmWxf7AMEWANBBTMnwuVu1dMU8Pyh9Mhfn+ZJg1gD7a6/XIPRRrZgewGT1My5qF5CeWUZ+f0h7bQlk56d2WzKYZnj5SOLz/+SGgt/5Jsx2zm5yOCVRbamSPY/zGHwgNPXGvPmtOJSBxKKrQ/FIpDROZDnLYXTniOQ5j6h6PojkBc1eX/43dItExmKd7nzN2XbljlyLOiDGUTDE+gKWO3jQwq9DUzaCTbBmzcWBY7Su4zy51hdPv3PObF/6N9kWgWXNmT1fsxN1m4fReLEtJGBjJoovdTVjGFiiR3szaV+kylQEzMNEeoK8NEbuZDp7JrEJ+cFD6Rzx1+nk4uy41uiNR0n1oP8l9/24ILygDtPG/U5WoUMN+94OPblVw/uxu/qbKP790ipMY5sKVVBFMwaQCfAHuc+wNDTtMzmZ64mtnlyL1EwmJMHVQhQzvR3EI1jC20hJX5j/8+b8sC/6w+PFYnL+Z852R9USDe+s+m6vVi4Kbt0GGzZb0OT7kdw7VFPJfp6Y7VHp+JYbU4KyFmPIN8Is15NoIqpPLJUmplEGhDt9em00yDi0oVULwunQIkFjCpbgsTNRwCxIs+eIZ9GfrFn0kiz01h9nh2ZVA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,108 +100,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 20:47, Andrew Morton wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
+
+
+On 12/4/26 12:17 PM, Zi Yan wrote:
+> The patch "mm/rmap: don't discard lazyfree THPs at PMD level" disabled
+> the PMD-level discard, because it cleared the PMD before checking whether
+> the folio could be discarded, and munmap() or mremap() could skip that
+> transiently none PMD.
 > 
-> KCSAN reports a data-race on nr_free which also exists on mainline:
+> __discard_anon_folio_pmd_locked() now keeps the PMD invalidated, not
+> cleared, until the discard is committed, GUP-fast no longer follows an
+> invalidated PMD on any architecture, powerpc page table check no longer
+> counts an invalidated PMD as mapped, and sparc64 keeps thp_pte_count
+> balanced when an invalidated PMD is set again or cleared. Discard lazyfree
+> THPs at PMD level again.
 > 
->   BUG: KCSAN: data-race in fast_isolate_freepages+0x284/0x1550 mm/compaction.c:1589
+> Also call update_hiwater_rss() before unmap_huge_pmd_locked(), as the
+> PTE path does before lowering RSS. The PMD path has skipped it since the
+> PMD-level discard was added in commit 735ecdfaf4e8 ("mm/vmscan: avoid
+> split lazyfree THP during shrink_folio_list()"), so a discard could lower
+> RSS without recording the high watermark first, and VmHWM could be
+> under-reported.
 > 
->   race at unknown origin, with read to 0xffff9894ff3dcb60 of 8 bytes by task 179078 on cpu 12:
->    fast_isolate_freepages+0x284/0x1550 mm/compaction.c:1589
->    isolate_freepages+0x52/0x650 mm/compaction.c:1722
->    compaction_alloc_noprof+0x36e/0x3e0 mm/compaction.c:1850
->    compaction_alloc+0x21/0x30 mm/compaction.c:1880
->    migrate_folio_unmap+0x7f/0x820 mm/migrate.c:1177
->    migrate_pages_batch+0x37e/0x1200 mm/migrate.c:1762
->    migrate_pages_sync+0xce/0x560 mm/migrate.c:1928
->    migrate_pages+0x8c6/0xc20 mm/migrate.c:2037
->    compact_zone+0x539/0x10b0 mm/compaction.c:2660
->    compact_zone_order+0x1b8/0x230 mm/compaction.c:2795
->    try_to_compact_pages+0x20b/0x630 mm/compaction.c:2851
->    __alloc_pages_direct_compact+0x98/0x2b0 mm/page_alloc.c:3722
->    __alloc_pages_slowpath.constprop.0+0x452/0xdf0 mm/page_alloc.c:4401
->    __alloc_pages_noprof+0x28a/0x2d0 mm/page_alloc.c:4794
->    alloc_pages_mpol_noprof+0x1b1/0x470 mm/mempolicy.c:2270
->    alloc_pages_noprof+0x7a/0xe0 mm/mempolicy.c:2347
->    io_mem_alloc_compound io_uring/io_uring.c:2848 [inline]
->    io_pages_map+0xb9/0x330 io_uring/io_uring.c:2892
->    io_allocate_scq_urings+0x231/0x300 io_uring/io_uring.c:3933
->    io_uring_create+0x29c/0x9c0 io_uring/io_uring.c:4091
->    io_uring_setup+0xb6/0x100 io_uring/io_uring.c:4203
->    __do_sys_io_uring_setup io_uring/io_uring.c:4230 [inline]
->    __se_sys_io_uring_setup io_uring/io_uring.c:4224 [inline]
->    __x64_sys_io_uring_setup+0x66/0xe0 io_uring/io_uring.c:4224
->    x64_sys_call+0x1816/0x1d90 arch/x86/include/generated/asm/syscalls_64.h:426
->    do_syscall_x64 arch/x86/entry/common.c:51 [inline]
->    do_syscall_64+0x70/0x2a0 arch/x86/entry/common.c:81
->    entry_SYSCALL_64_after_hwframe+0x76/0xe0
-> 
->   value changed: 0x00000000000002f4 -> 0x00000000000002f5
-> 
-> nr_free is only updated with zone->lock held, but fast_isolate_freepages()
-> and fast_find_migrateblock() read it locklessly to skip an order that has
-> no free pages.  page_alloc.o is excluded from KCSAN, so the writer is not
-> instrumented and the report is of unknown origin.
-> 
-> The race is benign: a stale zero only skips the order for this round, and
-> a stale non-zero just finds an empty MIGRATE_MOVABLE freelist under the
-> lock.  Annotate both reads with data_race(), following commit af1c31acc853
-> ("mm/vmstat: annotate data race for zone->free_area[order].nr_free"), and
-> say at each site why both stale directions are harmless.
-> 
-> No functional change intended.
-> 
-> Link: https://patch.msgid.link/20261102081919.80625-1-hui.zhu@linux.dev
-> Fixes: 70b44595eafe ("mm, compaction: use free lists to quickly locate a migration source")
-> Fixes: 5a811889de10 ("mm, compaction: use free lists to quickly locate a migration target")
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Reviewed-by: Dev Jain <dev.jain@arm.com>
-> Acked-by: Zi Yan <ziy@nvidia.com>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/patchset/20261015-anon_vma_uaf_fix-v1-0-7b977303b42b%40nvidia.com?part=7
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> To: David Hildenbrand <david@kernel.org>
+> To: Lorenzo Stoakes <ljs@kernel.org>
+> Cc: Rik van Riel <riel@surriel.com>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
 > Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Suren Baghdasaryan <surenb@google.com>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Brendan Jackman <brendan.jackman@linux.dev>
-> Cc: Johannes Weiner <hannes@cmpxchg.org>
-> Cc: <stable+noautosel@kernel.org> # KCSAN annotation only, no functional change
+> Cc: Harry Yoo <harry@kernel.org>
+> Cc: Jann Horn <jannh@google.com>
+> Cc: Lance Yang <lance.yang@linux.dev>
+> Cc: Kyle Zeng <kylebot@openai.com>
+> Cc: linux-mm@kvack.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
 
-Thanks, took it already yesterday from the list after our discussion.
-
-> 
->  mm/compaction.c |   14 ++++++++++++--
->  1 file changed, 12 insertions(+), 2 deletions(-)
-> 
-> --- a/mm/compaction.c~mm-compaction-annotate-data-race-for-zone-free_areanr_free
-> +++ a/mm/compaction.c
-> @@ -1601,7 +1601,12 @@ static void fast_isolate_freepages(struc
->  		unsigned int order_scanned = 0;
->  		unsigned long high_pfn = 0;
->  
-> -		if (!area->nr_free)
-> +		/*
-> +		 * Opportunistic lockless check.  A false non-zero is fine, we
-> +		 * inspect the freelist under the lock.  A false zero is fine,
-> +		 * we just miss this order.
-> +		 */
-> +		if (!data_race(area->nr_free))
->  			continue;
->  
->  		spin_lock_irqsave(&cc->zone->lock, flags);
-> @@ -2031,7 +2036,12 @@ static unsigned long fast_find_migratebl
->  		unsigned long flags;
->  		struct page *freepage;
->  
-> -		if (!area->nr_free)
-> +		/*
-> +		 * Opportunistic lockless check.  A false non-zero is fine, we
-> +		 * inspect the freelist under the lock.  A false zero is fine,
-> +		 * we just miss this order.
-> +		 */
-> +		if (!data_race(area->nr_free))
->  			continue;
->  
->  		spin_lock_irqsave(&cc->zone->lock, flags);
-> _
-
+Make sense to me.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
