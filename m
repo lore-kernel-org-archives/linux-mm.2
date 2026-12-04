@@ -1,133 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0551606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 21:06:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05A13606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 21:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=IYo8KLQH
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VN914g41
 Received: by kanga.kvack.org (Postfix)
-	id 0F9046B05B2; Fri,  4 Dec 2026 16:06:06 -0500 (EST)
+	id 060AD6B05B3; Fri,  4 Dec 2026 16:07:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0A9A46B05B3; Fri,  4 Dec 2026 16:06:06 -0500 (EST)
+	id F2BE76B05B4; Fri,  4 Dec 2026 16:07:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EDAF66B05B4; Fri,  4 Dec 2026 16:06:05 -0500 (EST)
+	id DF3666B05B5; Fri,  4 Dec 2026 16:07:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6E0D36B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:06:05 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id F054D804B5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:06:04 +0000 (UTC)
-X-FDA: 85507533048.05.C117637
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 10BE618000D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:06:02 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=trailofbits.com header.s=google header.b=IYo8KLQH;
-	spf=pass (imf24.hostedemail.com: domain of artem@trailofbits.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=artem@trailofbits.com;
-	dmarc=pass (policy=reject) header.from=trailofbits.com
+	by kanga.kvack.org (Postfix) with ESMTP id BDABC6B05B3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:07:52 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3C88C80607
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:07:52 +0000 (UTC)
+X-FDA: 85507537584.20.65CFE4B
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 67519C000B
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:07:50 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VN914g41;
+	spf=pass (imf28.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796418363;
-	b=hrKVk2EwhvjGgU25Mqkk+VpFnl0dLgdKgXA6XQHF2qeKNUa7Kr3+G12RGXZeceIy9R9kfL
-	/oKYME8+DtfjmtmdaZ/++ueZlRz5ztqHc+v/LVXLDZFJoLE4gBQeUwfPGdkMuYIE/Q/A7Q
-	9BX8ru0NAo/00levGkTG3KbTOCY7CzY=
+	t=1796418470;
+	b=W5eo1HkYnrgRf60n99XqXRqwP9srHxTx4+I34+fn0dAzlsEp4bwmmrf6hZDj+7ZGKiqcyl
+	h+H9JFMe0h6Uezp04I+EwUx/cdWroo4LY9WiNVsYehPYuhGbGs0vqOo6pio5XSe23fFZHH
+	jLQ7cgosCFAWWQnfpmOI4AocXmCCaRo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796418363;
+	s=arc-20220608; t=1796418470;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XSMdA2fGrnK3u9kY8RK6F/EYoffB6fAfmBfa0CtToNI=;
-	b=JT0j+3n0z8r+uYmnabBGs+9FvpU+q4rJ+nlx6O/ZMyIULcifEQuGC9wZZeh7lmgD1lpJ9G
-	r5rlP30ssNRMVi5dCISNhz1ixRLXeFpuf+EC29vh6Whgn65Xh18jkcDIzbEQkABIUM88wi
-	xiwkL+1RcfTaoWNFAV4/CNoLFu8hMBI=
+	bh=7W3rAHJEsS/5rAyB5OkFWxHPIVGDXzLcXtZD90gV8VQ=;
+	b=ON+sQ+7Yb2/5NER3ce7H5y92h3wryCQ0XpcPUxwq7+8abPrqRuqE4mSbcgcl3LbiOcrjJ0
+	xcROGEjiTI9Mty8AxrqVVMva0qJ0sEuUeX5WLhk/ueEi1eZ6gIdvsINCR84qFZwAmyqIpW
+	/9qVhPDwLIVPBfTy8Nb7BnC350FDw9g=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=trailofbits.com header.s=google header.b=IYo8KLQH;
-	spf=pass (imf24.hostedemail.com: domain of artem@trailofbits.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=artem@trailofbits.com;
-	dmarc=pass (policy=reject) header.from=trailofbits.com
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so2029915eec.1
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 13:06:02 -0800 (PST)
+	imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VN914g41;
+	spf=pass (imf28.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8a9f9473029so829351b3a.2
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 13:07:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=trailofbits.com; s=google; t=1796418362; x=1797023162; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796418469; x=1797023269; darn=kvack.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=XSMdA2fGrnK3u9kY8RK6F/EYoffB6fAfmBfa0CtToNI=;
-        b=IYo8KLQH54AD8kOQMuSxTZCHPDtb3XpCEhgPMLJYtORdJO24hQ/GLLOe0g7i0jbiFY
-         Z3qUaPfJZxKIZPMfOLrqUSoQd85HFzQlFiEwPWabr/EXhLZ2V6QzLEDB95lfUC4Gu9Wr
-         k7+ggWF8CfSOM/Yi8vV2nOdlGei/zHJAd4Z1MnAZlUszI1Ukw0yOZXK7DE0ZGnuxbpq3
-         gkCCDTXxcQYkHh6eNzGeDLkpT69X45fq72fLxMnPI9uESJPhqeB/2fgNCg/bF6RzGDAe
-         P1t4FNQkvK7PM5cAANrU3O+f/EmRaYJTQqG9iAZMY4xY0l6iHbrasoWgNUWQdpwSgqPq
-         vZiw==
+        bh=7W3rAHJEsS/5rAyB5OkFWxHPIVGDXzLcXtZD90gV8VQ=;
+        b=VN914g41PA8mDbe5WhpnqF71Vu8CEwlvbmyvcQZaZvV6DFGvbGoxWw68WdtyAJ15fb
+         ykAxkwf/Yzi2mbWvOaorfRTSieSJnPNSkeFfGGNZjZMIEoseEh/QBuPwr7eizgCJcmmm
+         L195YvDK+x1+B10LU1JPls2oj/XjI/ggfJQxBG42OOi2ZXPTgoNWJVcsDfrbQJVB+r5q
+         IYtJnhFk1wPMkV83eBodLDgh6nfR8v5MbnaTMTJwOpPJ3/RRUWg6cF1D0Okd9l0wTpDC
+         8foLQGDbhG1A9rSLHhEb/mQe0jxP82SRIG6PI0Ck5V3dNa4Ns9s9jsOmRZDhpic5xzBR
+         ayDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418362; x=1797023162;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796418469; x=1797023269;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XSMdA2fGrnK3u9kY8RK6F/EYoffB6fAfmBfa0CtToNI=;
-        b=RBl4azOkk0/QRojWQhgMwNVa8n9ffKIiMUA9fUYHyjXQg0gh+dgm20Lhwj6pyexkFG
-         wCMzEho0dqzLN7B2chEelcRs4tyW35hhafK8X60atWHHrfIYxz70v6Ow9p3OCiS62cTZ
-         pACL8gL4/q7hk9RFqicvJ3dF+1PcIGCtsm2bTJu9nMD8nFLxR51lOwRxkC/qCh88hHw5
-         ao3IO5rFBqpFwbwBWvaoQyxbmNDVYqYMFJCI4TrK08fKSeleIrQPYAHUdqR2TDWv8VUP
-         rDapu+LgH8U9XgphEng5aAOC+59gA3hcY8+o4iYVRKtsnbyzRccn8wiPNSTV/3D0p44p
-         rWtQ==
-X-Forwarded-Encrypted: i=1; AL+hErELQV/SpfwIr+vDed7lVnPvSMVQ1GTZhsd7CCI9SkwkJHv2AHRz+gq2phBc6p88BHApojc4HUBi+A==@kvack.org
-X-Gm-Message-State: AB4q+uFnUbKW/uX8k42Yfvz9acd0MhDRhzI5CqHnTeDKCoUvBFdBEmZm
-	Pa6BJuWqo9M+Ym6nVq+bhQcySKF62/+334WHHs5a+bx+/Czc1dXSU+r/lzofZ4j4WBo=
-X-Gm-Gg: AZFdTZeWFXIsgch4nGg4/FgjiLkKI9AquSN3tjsmNCUsKPp5gWoPWJ9mBG0XZ8wXwDO
-	yM3FpKvGQDjEuAjkDOqRf8XKWkqmhH5yPKk0hlkmt61W++9Nu1OLGQKl0SNzVxargyrW/PS8Z+l
-	8zZvvoE5XuW6Fy/m+Wpw+4tha3mdM2+UsC7xXQSGuNtn647ZA5IHOtuXE9YgnkGVNCDiFMn59WB
-	pVSdSlGVWyBmp+sKEOSCQEwpm60OU8ESPWepwWsLVp1VPkENQgeA/bjON6cy3gsDoRRxYOpdgZh
-	EWzTamvsHJLu4m7LafYqnjVW6tjnxbuCcmLr5bTBnhXDj0y+DZ8jwdGBeA+dMbYnLSoEoWKKQlN
-	96VljMKhF/TpPXttKRjna/GXjChrdGZ613UapPI5NqZn51ssQyuZxZdGKSdTnBeriYIcv1NpqDq
-	SSUrUfNj7sesHvReKOcjLE/NwWLPoQcQClK8f6X/buPO0T/WKTdInvSml7GUzfsodZbsyK7mw5S
-	FRkbf4Dg4L+ilEVETjX8fqTAOZGcTn8CIbT33MSrtvN6HRQZyUhZV0DlzYXdNQ4Nq650N9XI+Wu
-	xjgd3Nlx1xCA4fQ7USTJ/Rkg7u7ezCbjy5ASQy+hOO7rOVRdMAPXSjdtmV0wqtDxmFW6zWOarAA
-	HeQ8CYqaM8Ye75tw5hk8p1a3CzhIluOhVk1IDMLBEnz0JMwSJ
-X-Received: by 2002:a05:7301:42a:b0:387:3203:ace4 with SMTP id 5a478bee46e88-3875218b801mr3060714eec.18.1796418361683;
-        Fri, 04 Dec 2026 13:06:01 -0800 (PST)
-Received: from localhost.localdomain ([2603:8003:6d40:6669:5df4:147d:1396:804f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm14878027eec.7.2026.12.04.13.06.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 13:06:01 -0800 (PST)
-From: Artem Dinaburg <artem@trailofbits.com>
-To: stable@vger.kernel.org
-Cc: akpm@linux-foundation.org,
-	brendan.jackman@linux.dev,
-	david@kernel.org,
-	hannes@cmpxchg.org,
-	harshit.m.mogalapalli@oracle.com,
-	linux-mm@kvack.org,
-	ljs@kernel.org,
-	mhocko@suse.com,
-	sashal@kernel.org,
-	surenb@google.com,
-	vbabka@kernel.org,
-	ye.liu@linux.dev,
-	ziy@nvidia.com
-Subject: [PATCH 6.18.y] mm/page_owner: use memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()
-Date: Fri,  4 Dec 2026 16:05:56 -0500
-Message-ID: <20261204210556.47905-1-artem@trailofbits.com>
-In-Reply-To: <20260906181100.reply7-sasha@kernel.org>
-References: <20260906181100.reply7-sasha@kernel.org>
+        bh=7W3rAHJEsS/5rAyB5OkFWxHPIVGDXzLcXtZD90gV8VQ=;
+        b=WEr7ix7RmdxFz6HZFA67V361A/us5xZm60alC/lS6RPuZyVGfqckOa8s7OZb81kRb1
+         ZOrsLO88ACUvCQfu4bSI+zCCsYel6Zaz986uZHNz0/3GG7vg/qgvCouy/J+i/IR4jWBF
+         GCuoD8lDBjDnGzT+J6EQmzaDHvoEZgBV+5A/4wroW0oNuya3zslazKYDLFRn0Og2gTTO
+         XT+J1BJnEl1xbYrkTO84TmRKiUozNCDvPtS3oHojIkOaM+kOye7XToHCShmCH0LDWNIy
+         tYM5+j8ovFaECltd+C68CAMSa/QX4RvwBHmTsCLt2HwDmxvY49ym9aeT92AE7bP+DcNX
+         9+VA==
+X-Forwarded-Encrypted: i=1; AL+hErHrZ3tOKJnA9M58zvbFKxvut7R6thCZkL3pAAKLDGbVIjybx4UcgR7Kgtvt25vnKq31+W/WLGS7Gg==@kvack.org
+X-Gm-Message-State: AB4q+uGW6GryYawVkcCcosv/zV0fqoUyqCJwJmSuQEWGmnnlV5SUHEX3
+	5eqPHlSJQwZQkQUGDB/KdKxO/7sfZyFaWcyubJmKYCi6NcMwiF7ciC9a
+X-Gm-Gg: AZFdTZcSONY2kOxiETiH58+fRQ4lpUWZSSOu2YpE0Xu4kIDvNnWKxT4bF6ec5CpUwz/
+	PATb+JlXxMFBB8m4iF4axdLRVz8fszN3JfvRxTy3OxEPPdxckZNKMS+mWf5l+IEOoou+izkXSfu
+	2KRtqjwax0kpThbtHY6E862CMXq+XAr1DqPeYhFWy1DVLof6wm81HpJPhlXvFpYcJ4HCbHgwzgV
+	G2M7T9wDwRnyEpDVJ3vUtwykX8bG+N1LNsnzXTGR52lVsKbSL7R5UimISVTK6zmbZhWlTFxlsZB
+	q+2HFyGGlifR2xwtcRnMDn6TW3IaG8BLCCcG1/L1T2nQbVRYNIi/9lg6KfIrtyLaq3j2y9M4Skm
+	pp0TWZULKtrZKGAA9BrpWfzjtXdJLyfqcVzUvU5q9oGk6MSJzoVGqdhEnwRSpeL8frIiul79fiv
+	e5hce2rhFYf+99O1hDjbY44+A3kxRqRpup4z0X/nwmeWbk4L7lNIWrdomhCfrAoQGrV7Ed4xpRC
+	0OZPWKF12TPtxRCFNGoxaUwDQ5cqFVkT5ccVQac1IDp8rU9YAo5TROn7f42TAvEF3yXbd2s8+dY
+	kDuX3lod9CEU59X0MNA8fqH6BrGSIBDEqpAZQrgCZnbgFJQO38k2v75RTIVIuqq60ezv78hiWTX
+	JuZjF6ezKCGVNtEtuy5AeX6MxOWP3IZ3YwcQ=
+X-Received: by 2002:a17:90b:3d4d:b0:3b4:1aec:3a43 with SMTP id 98e67ed59e1d1-3b5e06628e7mr2672453a91.25.1796418469228;
+        Fri, 04 Dec 2026 13:07:49 -0800 (PST)
+Received: from localhost ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de134963easm2267834b3a.48.2026.12.04.13.07.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 13:07:48 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 21:07:48 +0000
+Message-Id: <DNC977G2R8GY.14RSSH4WFQYS6@gmail.com>
+Cc: <dennis@kernel.org>, <tj@kernel.org>, <cl@gentwo.org>,
+ <chris@chrisdown.name>, <linux-mm@kvack.org>,
+ <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>, <andrii@kernel.org>,
+ <daniel@iogearbox.net>, <acme@kernel.org>, <yonghong.song@linux.dev>,
+ <eddyz87@gmail.com>, <martin.lau@linux.dev>, <nathan@kernel.org>,
+ <ndesaulniers@google.com>, <morbo@google.com>, <justinstitt@google.com>,
+ <llvm@lists.linux.dev>
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Vineet Gupta" <vineet.gupta@linux.dev>, "Andrew Morton"
+ <akpm@linux-foundation.org>
+In-Reply-To: <c9a5f5ba-fa01-4dbb-a60c-f93abc5da909@linux.dev>
+References: <20261117220824.609017-1-vineet.gupta@linux.dev> <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org> <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com> <71419c88-4411-4962-946e-d01968e44cfe@linux.dev> <DNAPMU4HJ0JT.2GRZYJ1G9KU29@gmail.com> <c9a5f5ba-fa01-4dbb-a60c-f93abc5da909@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 67519C000B
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 10BE618000D
-X-Stat-Signature: 98xi6dozwz1ea48xq8tj7ic47bmakxwh
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796418362-513012
-X-HE-Meta: U2FsdGVkX1/Yvv6kmXGciQ7QjlzHs4xNExEoJIak5DPXRmkEzG4/GgtiNc4CWuR89Q4U4uOrhhqhv45J0vF5nwxT/zN92PwQi3HZDmD3ShObUyYVtyQW5ADazrR+nKHQ4KBu4tbdlJ791ZNyZMzJP3I8qZMemcBdvsJj+sMA8E7qRrmzcOtZaacIBT+ujznqDXoZe+2H2StrNn+sYwWWWfIpmQRnIEucm5ecKp+6SlqboLq+Zy5TxIaJz1LxyeSFkp4aWxDkcmNhollZVWlJp5KymjlN7awEReGCxh7uWIF1DaIQYW7nwH3to6HInu+qhx+0vlQIllWc/v6j4QRJnqv+RowQa+9MqM3+PMpCaVjYbUwm0FzykmgqaH/3SsASyMWOINKNjRxs1J8SyIy9JFRzcRoMjHW+YwYoUdbf9ONU/bRrGk1LJMKpKy9HiGwHojlVnComwteSIqZAGG6u9UloReGd3g43Rwkhi9r6rZp5A2Dz30HR0ZNO32cDFpBNzwxJfamWgkUQpnzlBe9NyQgkzpj8/sonOMfv4la4LFvqo4WoMAUQST4zx4Jj5QFD51iDgIBfdVvs+/xqgRmSI9eWCgPAhkZyTPyQGSs3rrJclO+tThsPmIqaHb+17yBo5wHiPdvimbbZp84lkXqLZRcMervMbN3ax8jQzheWLt4hpdKZ2Ehmvw1DpsDku1+hKvSICE2neHoaSEYIA2Yd/fownx8o0tLW67qV75k4oYIuQzchNLl7TADr31wG//lQnxrvVTghhzJ+/WRend2PtyfDznAFdFti0vU/eUCZJ9Nws4Dsofp6zmIL7i8Yf9Z+USui1Upx6incuux61igpSXXsM2tSrdQOy9pQHb88aEuoZDKlk8C9h1xqus3x0NwcpvkCQwRZuB7/Lz3vffrPTH4rXCUBSx17K/Vfqaiua3hPehUKIPFIZv3VIZHWzAmUnyHqg2NaYBTRE5JegK/
- uzIt/GwW
- HWjuQ7EUN9iOvzGNLRjgzuCPQ6mTTZGhXjZiXTvvMluQegdeOim1DALL5z9DvfmYtNLCjQoBPb5PoOYtbCw82e6m1DdP85vY2Ztj6wYqvs5ILDJj6Z0lzkDaLzto0DCRaz/dc8DFgrcTxhiiBPUcUhA2yqdMPpiz26PMr0boiJp3/OjUm6VuRQ8rrZbgupsSKuXTFJWcOKsl+ZrXILixJVrJGPQcC6vbQNpAWwtpPsYauDuCqRGvYJUxk4MmEpoYCmio/aPPPTxlDHQBMDb+sOHWyM+b4iT7b8dOjQrlEh4Ud31wcvZGagQWqjbfvaJ4zXWmJZu9BFaW9drYnlj4Xfoitv3ahj7NouSqih5TxmTCxw3qJzvrwsW7q/ouh4ZCYzUQPci1U7qJuGF7roU8lauG4coZCtivbq9M5zVHMz53G3DDqVv8EcFHPh3mhr7ofa8FKLwCdZ8MAVSstoPp1BbLXd3cjcRnHlp3NaO4pyJxIoaWtGPj7Vh2rdVB3Fc7Z08XJFRC2CJX7aYSUbpedmLxfdhSPEq1LHmT7g7yayL6sQw9UrIVyHw10VlNdxjGS+si10JjS3003tKhdQhgsEEN1hCK9I2/oALZA/29RqgBrQVVnt8hzt4XAk1LSv3X0/H0GYhO91mMSbvMY3nIPxC5PEPnVeHHchbzLOcerb2yeWe4DoQWNmFAHIMhvcGvg2q9oCGf+s49xmoYp20FPusvZ/9xSrr97vdw/ALKcKg+TXpwwtKX9Lgf0GAX7SD+Urtlr4OrJ+B7/AfwRs4BE7TmafmBeK0nN+A0BUPzg7mC3Jo4+efPnjwBjSaNIuNdGUJMVGqhgPHWT47JufD99uDEZ75+KgKcGRPEv2Huez8xwGNzmEGt2KX4QtxvJa7F6WZCmFGtleN8ESA4VtuVUvCeCqhEuYhpimuG7
+X-Stat-Signature: hi7qosmim68k6477zsewunpqnh71sppq
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796418470-794139
+X-HE-Meta: U2FsdGVkX19ys+JMNt82c8GSlWeI8/Vao+m0KrLosmWjZ71/eG+o+FTfDJpRTi9yEJA8+a0eVbcik3bdxSG+OKlbMRSZDX3L1gQVfrQ0BYmJKIGA4+sPRHETMlLGempg/Y9XA8lX3QS+V1WYHEcW5ysv63HjLrITTSPpM12YSZZJF6FM+KD7tnTy+A/cRchJhXviFTWvEKZXEdDYIu9k08ynqpgVHH9glSO4ZobFrsq0OJv5mLlEqcJEkZD5n7fxzBJLdJoFiDLDvZ1q7VWizIiVzebkEfPND8zO8Ankh5tpD3ES6kQHMrJhsgPKfGEbd1IUKNPU7F9Y0AjQKEz8pVriTA5Pk17jfvIfem04k1zLTd+PgPREFke6+BTGCWr4phki4brQQ+hz4QHNLaxoyYEOx2s4jZ5tBhOaiP985uSIpahoav8vTFw7rMMrk1lV2bRT0gkkRPf+6kQBkzauyS1EVICYjLl+JXilo8a8wPCDXNkNco0ouHUJAXC+WjSsX+0bXu2wdZfTBSnlHxZ2E8CdzIzm66BWEHd+1EXgR5Ta0UIhASEoNPQCzuKdSAWw00LuRoeq2CJtTKTIGKscTvku6tBg2nv/rMmASnrUAUeO3QxcgRCCmW/PiLlkqY1gNKyN4QcwE6mlVmSRxc5LZPVGJPWWjw6ON68AaWUnQn/Cp0puDix6Tc+X1Lgv+Bs5ZdoiI0wPqWxYMsLvVwE4+KrGXGQQEqI4OCx5O7u5zR1Ajvrfxx8meFEBqnfcyIOCLtoZiOMyA67jx04FgupRlXAH5Fc5lOl10OwH5YEoooET+xvlS9aDI3fKto/tmK025tNupS0Jf4AfFy8JpSUseEiVTBMqfo+nUWbU8tWurlMP1qTo9aWXFsiTvWTbhrjtwVluCG5teIcOIHB4kMexbiHYK8dZx8REJunFTA9/FM1MgcxE3AIrM4FneFv13nhkY40Cl51AjfXod2FB5Ii
+ wuwIxGRQ
+ jWsjPdqPd3v4t8Muv/Jh8SWXsblQhmS4evYmmGonwsCmmZ1U6NyckvmJK6qD8ssTG4tXzSVysM4E5xT7Zp9mw7RxHmK6mUJv8ewBk/LT2HrOdQtXMIqNBR5QUOhIclS/GmETKJiYNgfhONdUIC4EQSaHyPXdtwUyp5lRIuRYt6QQRQYgPfrcvBIzWlVhOadzqRz6YZYeafH+t0oFn/7uleh/JpM5slIXw6Pv1jefGi2ZLSZuaRGIOA4E6qoOyNoO39teKdBSaF8ZG+J5k+ddREuZh8O6Y8m3hUGqMvRTcRepm3sbpIFt+NDbfiSfPSb0jmnLOWxLc00GyX1eoTpZ9Fwz0cIpJjRGoUGmgP062rQCf2P3pBd/XMDnFKbfXwYWjyhCDZm/MGkg9lE1icsG6e+17dWaZaK8sGQoVF6GVBW2cpZicGdSwB6n6SgIsorNoARQlRK6hdgb0jp/l5ed/OazC0DJ9492R8IckDaTesyENW5X06h8Ln6Na/UKxKghaMdb+L+udQCU3cuvalpgFHJvkIuniasaQU1U5lF/oXP+P6D/oJi8CVH49Ddxt2rb+Ga6g85zyDxd4xD06abB8qwg+7aXJgO6LT79OFybfqX6qaPobGsEZ1xvxAhf8Yu6VXh/VGpm7/b14+USpTS/RaXKKeBjuAp5dz3Sao/JFdh1ll592QnZX0XRm1evfDc74Vjj8P9eaQe5Slzg+FiOuGYevopvHY5kPDRMhxvNH6heLV67VKU1OZInnWO4W3zDc09tfFPU8Ku7pA98vQPe41UyiT4io2j0alEuC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,110 +132,26 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ye Liu <ye.liu@linux.dev>
-Date: Tue, 14 Jul 2026 09:51:08 +0800
+On Thu, Dec 03, 2026 at 04:00 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+> The verifier would not use them anyway. It finds a per-cpu variable
+> through the .data..percpu DATASEC, not through a tag, and it reads the
+> percpu tag only on attach function arguments and struct members.
+>
+> They come from typecasts: the accessor macros cast to the type of &var
+> in __verify_pcpu_ptr():
+>
+>      const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
 
-[ Upstream commit 90f095b816e25c6a9e4446d299bac5007fdcb3df ]
+I see.
+Pls explain that bit in commit log.
 
-print_page_owner_memcg() reads page->memcg_data via READ_ONCE() at the
-start to guard against tail pages and NULL data.  However, it later
-re-reads page->memcg_data locklessly in two places:
+> So it would have to wrap each per-cpu declaration of a struct or union
+> type, about 650 of them, at which point we might as well do
+> -Wno-attributes for the whole kernel.
 
-1: page_memcg_check(page)
+fair. No pragmas then.
 
-2: PageMemcgKmem(page) (via folio_memcg_kmem(), which includes
-   VM_BUG_ON assertions for tail pages and MEMCG_DATA_OBJEXTS)
+Pls respin as [PATCH bpf-next v3] and cc build folks.
 
-If the page is concurrently freed and reallocated as a THP tail page or
-slab page between these calls, the VM_BUG_ON assertions can trigger on
-CONFIG_DEBUG_VM=y builds, crashing the kernel.
-
-Fix both TOCTOU issues by using the memcg_data snapshot throughout.
-
-Link: https://lore.kernel.org/20260714015117.78351-10-ye.liu@linux.dev
-Fixes: fcf8935832b8 ("mm/page_owner: print memcg information")
-Signed-off-by: Ye Liu <ye.liu@linux.dev>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Cc: Brendan Jackman <jackmanb@google.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: David Hildenbrand (Arm) <david@kernel.org>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-[ Backport to 6.18.y: Commit f1cf8d2f36dc ("mm: memcontrol: eliminate
-the problem of dying memory cgroup for LRU folios") changed ordinary
-folio charges to use obj_cgroup pointers upstream. On 6.18.y, only
-MEMCG_DATA_KMEM denotes an obj_cgroup. Use the same snapshot for the
-charge and its label. For ordinary charges, use the direct mem_cgroup
-pointer. Keep the existing CSS_ONLINE test. ]
-Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
----
-Hi,
-
-Please apply this 6.18.y backport for CVE-2026-93216. The September
-review dropped the earlier version because it treated ordinary memcg
-pointers as obj_cgroup pointers. This version keeps the two encodings
-distinct.
-
-The fix is in mainline from 7.3 and in 7.2.y from 7.2.4. The 6.6.160
-backport handles both charge types. Linux 6.12.114 took the
-unconditional obj_cgroup decoder, which still needs correcting in
-6.12.y. The fix is also missing from 6.1.y.
-
-Compile-tested on 6.18.66 (page_owner.o).
-
-I used an LLM to help prepare this backport and reviewed the result.
-
-Thanks,
-Artem Dinaburg
-
- mm/page_owner.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/mm/page_owner.c b/mm/page_owner.c
-index 4862fc52c5ec8df41d3bcbddf3bb32f05b9434c6..e4bdaaaa9ae21bb9d8a7483c6dc231a21d37f94d 100644
---- a/mm/page_owner.c
-+++ b/mm/page_owner.c
-@@ -504,6 +504,7 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
- {
- #ifdef CONFIG_MEMCG
- 	unsigned long memcg_data;
-+	struct obj_cgroup *objcg;
- 	struct mem_cgroup *memcg;
- 	bool online;
- 	char name[80];
-@@ -513,11 +514,18 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
- 	if (!memcg_data || PageTail(page))
- 		goto out_unlock;
- 
--	if (memcg_data & MEMCG_DATA_OBJEXTS)
-+	if (memcg_data & MEMCG_DATA_OBJEXTS) {
- 		ret += scnprintf(kbuf + ret, count - ret,
- 				"Slab cache page\n");
-+		goto out_unlock;
-+	}
- 
--	memcg = page_memcg_check(page);
-+	if (memcg_data & MEMCG_DATA_KMEM) {
-+		objcg = (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
-+		memcg = objcg ? obj_cgroup_memcg(objcg) : NULL;
-+	} else {
-+		memcg = (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
-+	}
- 	if (!memcg)
- 		goto out_unlock;
- 
-@@ -525,7 +533,7 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
- 	cgroup_name(memcg->css.cgroup, name, sizeof(name));
- 	ret += scnprintf(kbuf + ret, count - ret,
- 			"Charged %sto %smemcg %s\n",
--			PageMemcgKmem(page) ? "(via objcg) " : "",
-+			(memcg_data & MEMCG_DATA_KMEM) ? "(via objcg) " : "",
- 			online ? "" : "offline ",
- 			name);
- out_unlock:
+pw-bot: cr
 
