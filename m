@@ -1,138 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C72F2606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:06:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeCmY5O4
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 82EB2606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:08:38 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id D48B06B05B2; Fri,  4 Dec 2026 04:06:41 -0500 (EST)
+	id 473DC6B05B5; Fri,  4 Dec 2026 04:08:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D20646B05B3; Fri,  4 Dec 2026 04:06:41 -0500 (EST)
+	id 44C066B05B6; Fri,  4 Dec 2026 04:08:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C35A86B05B5; Fri,  4 Dec 2026 04:06:41 -0500 (EST)
+	id 388576B05B7; Fri,  4 Dec 2026 04:08:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5D9AF6B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:06:41 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id CD405402F5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:06:40 +0000 (UTC)
-X-FDA: 85505720160.23.11D03FD
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 0632F100004
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:06:38 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SeCmY5O4;
-	spf=pass (imf05.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 13A3C6B05B5
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:08:37 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5751FC02CE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:08:36 +0000 (UTC)
+X-FDA: 85505725032.02.9248773
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 7D27040008
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:08:34 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
+	spf=pass (imf11.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.41 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796375199;
-	b=0Ihhqp4CuTL9/fCye7qulXgo4jw9CtuLZ04NUESBUdodxf03p0EbM0eR03yAmKzbIWGgv5
-	+Xw9VBhFfJYl/YB+LbC4T7M7Vcah3kiaxBwvb/jk7YD1kdUzI9rzAJL0MuCEZeacJwGesq
-	r5yT7VXiSAnF+FoRzURUgT3K4k5WMPs=
+	t=1796375314;
+	b=FTTdOcSnW5AjpoENOZOP3aA34/xc0la3kI9oIrRj/boviCmE/sRL+T4Q5nbtuGwEmUcJ3b
+	F1t9UimN/ZpYYQ4uoOh7yTphRAUBIITZgUHDrbWZd10i1aWoDlhmZ24YULcbDdYYNjLSEI
+	ntI1KlKsb+Tfnd5A8BPrmj5W699FkeM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796375199;
+	s=arc-20220608; t=1796375314;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bUJbQWXKdl4aSNIzz5ITRakjZD7EhMlXWlROSwGLO0E=;
-	b=N36rc37hkurX7o1P9MPy3rZof0l6Z65R1/84XuQlmumx2fzEqA9wCqA2gGSlF2ES0JpTe+
-	GNz+1+nSifQULCgD3gaxYmAjk+poHE70DdyOe6MDDhwKb2pKZ7/b8wCyL74XqXfzk3ff5/
-	bnharKGW4fcUrZoRDRR6JDS6l9AbgXM=
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rlBzcLOp7FHeMbTymY91qEjEE4TcEz443FB7G8FGsq0=;
+	b=my7PBJVVdeTNtnihS74CLgt5rsI8OtH35stbRLRWEBO2PFfc5mNPbwj14Tiib7q7aG64Zu
+	JXohN2yPBOw9GKQ4vjGsd8WjWx6UeuaTIk+O3foDz5JVz7baFLW2wjfmYZvcbyI5xO7d+E
+	ZFYzJoojmjeEIu3nnnbWitmmi1l9kHo=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SeCmY5O4;
-	spf=pass (imf05.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 48E2741AA2;
-	Fri,  4 Dec 2026 09:06:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030CC1F000C2;
-	Fri,  4 Dec 2026 09:06:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375198;
-	bh=bUJbQWXKdl4aSNIzz5ITRakjZD7EhMlXWlROSwGLO0E=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=SeCmY5O4XydZLsg8klNoD8IzWCFBUHXBdkRT7W8IKIR/YiwrsyIQhc8Tz9Rx7U9Yp
-	 6S1vfVrE6THpLnWYeXOzvzrGmR0F5NehnvMm7iQBf6SwQ3aHANscD7GnX1L3RbutE9
-	 X+Z4z02mv2tIemrf93iZ+ejsVWDIoYEaT6MqC6rAwEnQ62i1dgHJIEtV4GXfU0QjWg
-	 Drta3gNTX1kS+xUpk41pIk41z8qnIdfxpGCulzB4/krPNfBrKeVg+hNv0SdIlzAeQO
-	 YdI9GF7FM9jupZFyDM+gDZEL3l4ZcoIVxWaot/upr0Gf9ngTeb8K94nBJNK1WEsMWj
-	 S+mm9SVX2t46Q==
-Message-ID: <b0320d46-3790-4f72-81e5-402ff3ec9d7a@kernel.org>
-Date: Fri, 4 Dec 2026 10:06:32 +0100
+	imf11.hostedemail.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
+	spf=pass (imf11.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.41 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so4641575e9.0
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 01:08:34 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796375313; x=1796980113;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rlBzcLOp7FHeMbTymY91qEjEE4TcEz443FB7G8FGsq0=;
+        b=XAY4jpN/VJMgBVE4NVPHN/LysKWduFutRsXTkhkLeIBdnEP4KBIvU8QutIgdY72m+6
+         02m7F5hRucHMQqKP4jCUWdJC7+OrV+SIVW02eE1Fq6F2mhS8j+m+i876jH7Ak/498NGV
+         FIo6e482/upIBRUi4mLvs7GWx+mMB8ZGC/r3Ps1611tt8TaahMNcGYerjfwBmWd9K3rm
+         NNURoIj+xyb1700xPOf0oYL/n60z5frFnIIcz2jsyjLkmLbynPgB1X++KZ+5L038eRIb
+         JtxvcW70pwIsV7aQLEbvHyRTPBBp9n1oif9zv7cUBJHHlqIb5trVOKpqZH4yBWrkoZXN
+         EdmQ==
+X-Forwarded-Encrypted: i=1; AL+hErG6+7YKol4blId3NwGUK5TI+a/tQTlyn3/GzRYh9/jOzFgIuTda6gRDgI3/b5wgAgDkjTiWhPB2yA==@kvack.org
+X-Gm-Message-State: APuU4Z+ADGKp2EgNswW5onWbN2DsvtBPvkAa7grdD+klNG0ot6om5ZoH
+	FS11aYCvu3m7EjOLrjvJS93KT5ixD/U8vh5s0davKqsFXOSG9tflOV1GykpWRQ==
+X-Gm-Gg: AZFdTZdd4GhjvA6ahJOAaNQBAo3uqJ5XR6cVgDhn+xcNXx5XbOr2cOiaM4Hkt6E007P
+	ymv1qSxHnNFcwsDYuX2tX2p9rl8ttfTmX7QTJBLZ/m175iHHFKCJWbtLKwLSYiHw7zSxJNOQzSJ
+	L1rzeotdHsRJ5ZMw3xYAZuXHc7PhEIzlosfmm7F7XdGLEnVUbmQl/TaBZHXBQ35J4DeUChEy8Yq
+	ppyskWeivB/W4y/I4eXvmTrySqah+YLPNlX+5d/FP+UK9nB2SAjMM1JhCJSNY5CJiedZZHXd5xH
+	GLLsDMGjL7qbM0l1/ySahvScE+gokeyftirKvvGl87KDAmbsgWhOmhnN63pHRxJiq3RCQ4eOt+S
+	hQud0np8uYddFm6sgjn4jKpPdDY3OCl1IRZP/huK2V+hJRBn0AjtKmSe35ku8hlsU9Y3XAstNB8
+	pMBx1FB97k5rN3nS/gb61xBLho/W38HnUXd7K2z5fFk1gmCt1QMBlzxRUPCqG+R8Y/kHiKeaoaT
+	OSguYt4JFmoEkCOfo5yc9iu5EoYW1IwtFeui6RmFr9+r719OSBajdPUOzUosP3S8NMPtCzj2LIV
+	BtICAGQ4wrGbiU687mEz42rfViLlC2Yoq1TqS3slr6/vSw==
+X-Received: by 2002:a05:600c:19d0:b0:4bb:a9f7:681 with SMTP id 5b1f17b1804b1-4bbeb6fce55mr22139025e9.3.1796375312872;
+        Fri, 04 Dec 2026 01:08:32 -0800 (PST)
+Received: from tiehlicka (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d22sm4260573f8f.39.2026.12.04.01.08.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:08:32 -0800 (PST)
+From: Michal Hocko <mhocko@kernel.org>
+To: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	<linux-mm@kvack.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Chris Mason <mason@kernel.org>
+Subject: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
+Date: Fri,  4 Dec 2026 10:08:27 +0100
+Message-ID: <20261204090827.568530-1-mhocko@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202212147.379270-1-mhocko@kernel.org>
+References: <20261202212147.379270-1-mhocko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/page_alloc: Move PF_MEMALLOC warning to nopage tag
- in the slowpath
-Content-Language: en-US
-To: Wang Wensheng <wsw9603@163.com>, hannes@cmpxchg.org, surenb@google.com,
- mhocko@suse.com, brendan.jackman@linux.dev, ziy@nvidia.com,
- akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com,
- shikemeng@huaweicloud.com, nphamcs@gmail.com, baoquan.he@linux.dev,
- baohua@kernel.org, youngjun.park@lge.com, david@kernel.org,
- linux-mm@kvack.org, Jan Kara <jack@suse.cz>
-References: <20261203142306.468748-1-wsw9603@163.com>
- <20261203142306.468748-3-wsw9603@163.com>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261203142306.468748-3-wsw9603@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: osduwmbpbcxie4aus8c49b9zm3cmqw8d
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 0632F100004
-X-Stat-Signature: in9r7nmrrauko9u9y38gaywekypw3s75
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796375198-303376
-X-HE-Meta: U2FsdGVkX1854aWk/LynFj1WPq+XWqkm9fH3cuekrr9fPnOLWoYXv2WsQajv1vReK20UnwLPQamNE9qQsg2elRuIPYfBiaLTKkNlsijdCPCZTL++y8fY0VdC2Iy/DNylLiJP+kqfyUB5qiZC6ncWxMkB2z6yYWb4YZG2vj8FHxi+a++O/okuubFqvxkWrLSxGe5aozbporn41AmxU/AbM/l97RV0Qk+lVxoX4nKhQbVehOSW8sA9Ae22frss3UyLPvTyRokRiB1dGqCevuF2tWvZ9OVRY5lsVDGZe/29TrSAIR3p9eRPOQMO2fYJ7E4k+R++cxn7xIH0UkIWOCPW//XzUCfJyIUHrvPlWfDrZtboBrdpkBdkoaKaqA3Lz/7dUEAbfaiBBonl+aUhDXBxIqLcfUYYFUJVLlVTZia3eWwsZTjAKjMvJtAbTaBUJgQs3EZ2eHtWwF7b1OpotT3OQtcXIHWrV7Kz9JpcLnFltIsI+Sw09XGklh6TFHMsguvJSi0nHDcpda4M7hB8ZINOIvYgulorHA1ij4/VhDpmhdvS2oEW63c0AftJkCwZ23hPSA8RuLRgsJ1Tbf/oSWk5Y5uKi24YMaLhgjTzCKQyTLFSETtcRaPVEhMuv8uMBD+juOEVron11b2/X0tjSOYlPsPFowlaPoM1dQtu7aaaBSDcqXiQYZuafxEnQPsqtKLfV9p7VAW/wWhHxgGRaG0XtSAjp6jTqpqkpuUug6vU0Tse1VvBpgiuGjF8SoJKiWaJsQCwY06Fs1KKsTOQaSu4m21ZAHFdCWqM4ZziLsYHZ71CdQNGugG6S9gDAVvkdrJtJN1ZnL0ynI9JIPNkkeOcMxGLEfwvpQUdcgA29ZncHNbw1PBRQbF/yB+NZmlorW+d8H5fKmvRQdh9SgPvUsqyNWnMDHjqwOPThHANVGol6q3MrBmZYmPdPloha1OIMH3iaBB1IjjTfKeogXQvTPu
- k/SZWXMn
- spDhXmGro0xrL1bnU0lFJLZp86qIZa4We1GxOqtAmoYU3p73oXqqBtyyek006ge5k6soc6Pqn/+wcppi1fb6CwFvyCUYpEXUw05JFsk0E5C9TD1eFR6u0BWs5DR3b5R7eOWFfaySRUjfM0eiK7k5xyOhGkd+3afmfzjP2dVjrg31tRkpV+owdSmUOCaveAIUo2jMnaGdC93OFQCmyaydM92hKhcPQl2wdLUMbfPhPruadkaHsZGsKFj+jeTCmESJQLtfajyMAnlUxs9coszMq2/1kiTUDYz3uoHdlKKhAXb/3ss/Q7nSYCZYSASWJYXeFAyTKGVR6tjrl+QNhouLisZfWWDUUgZccBUZlcKm/r5mgoO2/Gnwk6DE0K8eqsyTZVcMEvQhsHcaVBTWQ3SNOA6MCFy/oD0euuiiBL7zMQt0iHumxW99Q6Yj9gwWfp0/HlxExOedTxX1SRGJwDaVp76M13OA6lPedZ9AtGmQs3+in1bMi2wxCzEm1RqilnGtnjgukKfCd8U64eGwW/om5ksLK7ZvwC9ShXRCQuMdUSDV3Dpo9sZ//pB2DekJj4J0JrK1lwZ3jvCDtnz0=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 7D27040008
+X-Rspamd-Pre-Result: action=add header;
+	module=dmarc;
+	Action set by DMARC
+X-Rspam: Yes
+X-HE-Tag: 1796375314-81087
+X-HE-Meta: U2FsdGVkX19S1i+E+gn9/Pg0anNwFcmh68OB9fVAwzcGntP+ejqU9DVeaQ9tpx2GPypvV0MXB/0w24a9TrV4iitZaRTwqAHmcY4cLdU1IRFx1cWnCIKGkbqYnHxtFZsL+Itp2oRmRzLKg6KGwNDUdb8jcG6Y2t3KzMjDQa249n9D02BbFR3aAsjJL2PiLZwnpxRKozwYkDWr9z4LULDhK15mX16r2g2tizQ4XBxcB23q3oQsoI/DWh+HkxgDsstQrfiMIuJpMFAJ59AEzpCKEHfbbqOHH2XeMeOoJ7B38MyzKHwxdKzXUg3lpHD/wLzsNiFcJrVhUlyvu6Mxycs8verC1auwp+5Q4KBFUQzQf3+5HpNNXgIcRDaM7Ywaw+HBAJVekhzBiClLor+fg7MrlX3FUB93vYz7STnlGPidMc0NxlY3aEZh8Eph6O3/Ly/U04VmUTXBx1nBSPf3KdRE305jfbr/5I8vGaSsWb05kKk1xudLrxxAh6LWHlJIJipVnYZHV92jYp3OcBbITDOIkSqd7VoFpFM90uXs8QV+bL73Bm8bzUK43RG0+4DHon5mOJKwYLF4uML29ELjkb4uFow57LCLdeD8sjShGr42WFiyZBsiszu3iAwfgR1oCTAixU6cNTN+UReiRZLeb8+wVYpdZH770ywa/X0XzWo0OlO/6qFTqIf15J23VjkdvZ4WVcsEH03e0EPwhE9I0Dy1QGqwbmsLgs/+d+/h+Yeub35a950ttperlg+soXYkJ4t0ldnY1rZCoVHV186x/C0zxewyd75+ssAyYDqQfGcRR789ZsXVB27A6Gp/ZwVz5MXGaUUN3nYzhKnFZfJrOZSJm3bngr5X1nDPbSZNGx/8W1g16y2H7ZEHoRJgNXKlHVNQGU60YUqqGAWvZ8SfXK8e48/KQ02TmYWwMA3qMscQPo/hkpha3Tayj31njiIJ3SfYQYwMwuv9Oi7cJOEfBda
+ NuxvVZjs
+ bVEZ+hUyJ52Bnf+4F4QBBu9olaOi9F3aD0LymNG9FKLNoBb5oV1q2SOkFfo0mQpdhojEyLT9o6xSn+WwggQi/qfHWe1aLs+WqeOQJfPeHeV9zy/gsLMkg3ZWK/0fsTCD0TGEPvgcmN6hBYNGhDwF2RleTtWqkcArWlE7SQaFwK8mLAjBt3zHPV4oxLCq/MFB2TO5whDHIIylZz21PgZxtKyN8nf389frUB3nzjX1eDluY2TmAMgDWwnk3x/vTPWueRbNEDgcs8fagGgUkX4BZYB/LP5AUoqEjsgGMffpk20gzNPV20ec0M5r2Sn0n316c+7YRLCS0SJ9NCLK1QSjbgQrJIREer1qNqdFQeXQ8A1dQH14AydjXmPB7hf/0GNMabq6YchZEdxEjDlkKjdM/mHjyZgZncUMbn+QtJuZFag9d0QS9jK58+Kbjy4xUCc+a3kHJG5fx6GL1em764raWq1Ss/ZJtI/uaV7F6NfofTdhaIIVgyktxWic66ezOyqLREwPEeirOePQSjeIe47/pDxzMpvsgMhc5bLrvfZ3O6GvUzX1CnyVTW/W/zugrgtk3CdQIoxo3lNod9gr6esSc7uYZGlNTBFgXLnQz6QydVybLr88=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,104 +119,93 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 15:23, Wang Wensheng wrote:
-> It is not uncommon to enter __alloc_pages_slowpath() with both
-> PF_MEMALLOC and __GFP_NOFAIL set during memory reclaim. The original
-> warning was placed where an allocation attempt had failed, intended to
-> alert about a potential silent stall: with PF_MEMALLOC, direct reclaim
-> cannot be performed, while __GFP_NOFAIL forces the allocation to keep
-> retrying.
-> 
-> Commit 903edea6c53f ("mm: warn about illegal __GFP_NOFAIL usage in
-> a more appropriate location and manner") moved this warning to the
-> very start of __alloc_pages_slowpath(), before any allocation attempt.
-> This causes frequent false positives: PF_MEMALLOC allows allocations
-> to ignore watermarks, and the fastpath only checks the low watermark,
-> so the first allocation attempt inside the slowpath is likely to
-> succeed.
-> 
-> Move the warning to the nopage label to suppress these false warnings.
-> The following calltrace triggers the spurious warning:
->         __alloc_pages_slowpath
->         __alloc_frozen_pages_noprof
->         __folio_alloc_noprof
->         __filemap_get_folio
->         ext4_mb_load_buddy_gfp
->         ext4_free_blocks
->         ext4_ext_remove_space
->         ext4_ext_truncate
->         ext4_truncate
->         ext4_evict_inode
->         evict
->         iput
->         dentry_unlink_inode
->         __dentry_kill
->         shrink_dentry_list
->         prune_dcache_sb
->         super_cache_scan
->         do_shrink_slab
->         shrink_slab
->         shrink_node
->         do_try_to_free_pages
->         try_to_free_pages
->         __alloc_pages_direct_reclaim
->         __alloc_pages_slowpath
->         __alloc_frozen_pages_noprof
->         __folio_alloc_noprof
->         vma_alloc_zeroed_movable_folio
-> 
-> Fixes: 903edea6c53f ("mm: warn about illegal __GFP_NOFAIL usage in a more appropriate location and manner")
-> Signed-off-by: Wang Wensheng <wsw9603@163.com>
+From: Michal Hocko <mhocko@suse.com>
 
-This is just shooting the messenger. The real fix to this issue is here:
-https://lore.kernel.org/all/20261201105733.18997-1-jack@suse.cz/
+OOM victim could have consumed quite a lot of memory through page tables
+and those are currently released after we set MMF_OOM_SKIP in the
+exit_mmap path. If the memory consumed through the address space is not
+sufficient to recover from the OOM (e.g. most of it is shared memory
+etc.) then we could go after another oom victim even though page tables
+could have released enough memory to prevent from that.
 
-> ---
->  mm/page_alloc.c | 25 ++++++++++++-------------
->  1 file changed, 12 insertions(+), 13 deletions(-)
-> 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index 2fef4092c913..abdf4ba3f757 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -4823,19 +4823,11 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
->  	can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
->  	nofail = gfp_mask & __GFP_NOFAIL;
->  
-> -	if (unlikely(nofail)) {
-> -		/*
-> -		 * We don't support __GFP_NOFAIL without __GFP_DIRECT_RECLAIM,
-> -		 * otherwise, we may result in lockup.
-> -		 */
-> -		WARN_ON_ONCE(!can_direct_reclaim);
-> -		/*
-> -		 * PF_MEMALLOC request from this context is rather bizarre
-> -		 * because we cannot reclaim anything and only can loop waiting
-> -		 * for somebody to do a work for us.
-> -		 */
-> -		WARN_ON_ONCE(current->flags & PF_MEMALLOC);
-> -	}
-> +	/*
-> +	 * We don't support __GFP_NOFAIL without __GFP_DIRECT_RECLAIM,
-> +	 * otherwise, we may result in lockup.
-> +	 */
-> +	WARN_ON_ONCE(unlikely(nofail) && !can_direct_reclaim);
->  
->  restart:
->  	compaction_retries = 0;
-> @@ -5124,6 +5116,13 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
->  		if (page)
->  			goto got_pg;
->  
-> +		/*
-> +		 * PF_MEMALLOC request from this context is rather bizarre
-> +		 * because we cannot reclaim anything and only can loop waiting
-> +		 * for somebody to do a work for us.
-> +		 */
-> +		WARN_ON_ONCE(current->flags & PF_MEMALLOC);
-> +
->  		cond_resched();
->  		goto retry;
->  	}
+Move MMF_OOM_SKIP in exit_mmap path after page tables freeing to capture
+as much memory as possible to be released. We need to wait for RCU
+callbacks to see that memory freed.
+
+In order to prevent oom reaper or process_mrelease to stumble over freed
+page tables they are checking MMF_OOM_SKIP under mmap_lock for read
+which is synchronized with MMF_OOM_SKIP set under exclusive lock after
+page tables are freed.
+
+The move is safe from the forward progress POV too because oom_reaper
+will run concurrently in case the exit path gets stuck and also if RCU
+callbacks are not making forward progress for whatever reason and it
+will bail out by setting MMF_OOM_SKIP. Up until exit_mmap takes the
+exclusive mmap_lock they will cooperate in releasing the address space.
+We are going to see less memory freed by the oom reaper because it
+cannot tear down page tables directly but that should be acceptable.
+Please note that the reaper execution is delayed so the freeing should
+be typically done the exit path.
+
+Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Michal Hocko <mhocko@suse.com>
+---
+ mm/mmap.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+Changes
+since v1
+	- restore tlb_flush_mmu after unmap_vmas
+since v2
+	- dropped rcu_barrier from the oom_reaper path as there might be
+	  an obscure case when RCU grace period might allocate
+	  https://lore.kernel.org/all/ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop/T/#u
+	- set MMF_OOM_SKIP unconditionally in exit_mmap path
+	- reworded the changelog to better describe the actual problem
+	  and explain the coordination and synchronization between exit,
+	  process_mrelease and oom_reaper
+
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 4cb18b217048..eeb39eaeb23a 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
+ 	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+ 	unmap_vmas(&tlb, &unmap);
+ 
+-	/*
+-	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+-	 * killer will only skip this mm if it's already freed all it can.
+-	 */
++	/* Free batched pages during unmap_vmas ASAP for oom victims */
+ 	if (mm_is_oom_victim(mm))
+ 		tlb_flush_mmu(&tlb);
+ 	mmap_read_unlock(mm);
+ 
+-	/*
+-	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+-	 * because the memory has been already unmapped.
+-	 */
+-	mm_flags_set(MMF_OOM_SKIP, mm);
+ 	mmap_write_lock(mm);
+ 	unmap.mm_wr_locked = true;
+ 	mt_clear_in_rcu(&mm->mm_mt);
+@@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
+ 	free_pgtables(&tlb, &unmap);
+ 	tlb_finish_mmu(&tlb);
+ 
++	/*
++	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
++	 * killer will only skip this mm if it's already freed all it can.
++	 */
++	if (mm_is_oom_victim(mm))
++		rcu_barrier();
++	mm_flags_set(MMF_OOM_SKIP, mm);
++
+ 	/*
+ 	 * Walk the list again, actually closing and freeing it, with preemption
+ 	 * enabled, without holding any MM locks besides the unreachable
+-- 
+2.56.1
 
 
