@@ -1,101 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F950606A32F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 00:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39689606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 00:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RzqZstSM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNNnDfgI
 Received: by kanga.kvack.org (Postfix)
-	id 965956B00EF; Thu,  3 Dec 2026 19:00:34 -0500 (EST)
+	id 3AAA26B00EF; Thu,  3 Dec 2026 19:08:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 916666B05B1; Thu,  3 Dec 2026 19:00:34 -0500 (EST)
+	id 382716B05B1; Thu,  3 Dec 2026 19:08:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 805956B05B2; Thu,  3 Dec 2026 19:00:34 -0500 (EST)
+	id 298D46B05B2; Thu,  3 Dec 2026 19:08:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1432A6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:00:34 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id C1C34140211
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:00:29 +0000 (UTC)
-X-FDA: 85504343778.26.BF3ED1C
-Received: from mta1.migadu.com (out-98.mta1.migadu.com [95.215.58.98])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 6842C4000A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:00:27 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RzqZstSM;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of vineet.gupta@linux.dev designates 95.215.58.98 as permitted sender) smtp.mailfrom=vineet.gupta@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 08CF36B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:08:41 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7D6AC14020C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:08:40 +0000 (UTC)
+X-FDA: 85504364400.16.BBD76CB
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 67F7F20008
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:08:38 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nNNnDfgI;
+	spf=pass (imf13.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796342428;
-	b=zD/KOLxrXlNk5iVWKQeT+EltqTAPjwaMcEge4RKxRoRRstdki6K8h7qwkYum9gLcLgpbeU
-	36+RN6XVmCQ8DtRCVU3MfJqnCKR4/zyMjHlrI5SjShicct4JygQ0BhWwCshxvuVbbEtGnJ
-	0K/yx7ZUosoteuK0XLqr3ibt9ekthEs=
+	t=1796342918;
+	b=uiOIIXH7/XF9TP/JXAtZf/bFPpBJIMaUkiZlDuQwF5+MPH8eJ05pQib3ee145Lbq7Gv0pF
+	F03PpjoVTZNmC5NGS8YXjniOXtyj49yKCsqbOi4T2LZCRnJhEZaGKhuTHY/9qNBegfg3sv
+	k8LriPrEunbYJ1RoKjdlqsJALVGRR8s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796342428;
+	s=arc-20220608; t=1796342918;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SnyPI8s3LaSNPkDyB0P1kuElGDCWTOCTb23k5NKDVOI=;
-	b=fhfQqzq0SvFAU/0pQ2lTe49H6T/6uL0yxPG/XRaK/qlabvf5TJCYo5lRSZv2hAfMUcxV49
-	F2ZQtdRKyP0migp+PqHOqb2TUklC66uwcC5C80EyvX0vM98z3LBH2DwQNhHyQWjtd9IjmQ
-	KlacNUzv2nXw4FYxTerv1h8MXnDGTf0=
+	bh=y3b3D+8e+BoIl41Og4yHqGRG2/pQWuuOxWsII8m4Kyo=;
+	b=rn3tuRI0kc3vV1w8SkH+leqedz/KS6N5VOGepO7mYjtAi1AiT3eDg33Pt6+qyEN37Frjkc
+	sE++DT3UzjpRN8JAksB/D3gcIf3wGm0y6d1IiulrWYwOO88z/+D34AxE8b1MG6Vg4leL+g
+	eFKZsh6+WxrnoGZ6pwCz5tZx78gHK7o=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RzqZstSM;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of vineet.gupta@linux.dev designates 95.215.58.98 as permitted sender) smtp.mailfrom=vineet.gupta@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=9NGnF5mMRmmI0InvEsdJDOmTwv8WRfqqUyZn0zh3FpA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796342425; v=1; x=1796947225;
- b=RzqZstSMEy2ptpJUPys+aoqyU63Bc4Z2/d+EM6KI6uNRI94Pd/Jykf596e1PwBa2DFGv2iDj
- 2qNgv8b+LS6h7Ie1XDiDQujsaHkEsGc4gYbgBWlP25jmHSbYD810dHNj83pv5a4Mk62NE6x+VBa
- AKCjdPegDMwIXq+TIOZNJhlU=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 15894db2aa4be1e2;
-	Fri, 04 Dec 2026 00:00:22 +0000
-X-Mizu-Trace-ID: 15894db2aa4be1e2
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <c9a5f5ba-fa01-4dbb-a60c-f93abc5da909@linux.dev>
-Date: Thu, 3 Dec 2026 17:00:17 -0700
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nNNnDfgI;
+	spf=pass (imf13.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C7B8261C70;
+	Fri,  4 Dec 2026 00:08:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4543E1F000CE;
+	Fri,  4 Dec 2026 00:08:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796342917;
+	bh=y3b3D+8e+BoIl41Og4yHqGRG2/pQWuuOxWsII8m4Kyo=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=nNNnDfgIrPsII9FrCHx1DPF7m7sQpFLJLzHtP8PBZ9kiJ4yLEHKkkzKFxTbf7EFvf
+	 Oo8P6ijxuSl4nVL2XJVlBvUf6j7F5s3Yi5QZ1TRxEkQFGRPdKBU8477SELYK+ldg31
+	 LDvcPTHdXdeb1lGcG4s0ajFadoox4+W9rJY4lU/5sjwldgriJGk79fYlPC6c4MxXrs
+	 Tr5HAi6FeJoMsJXfcHvyUlFL1IHwEqkgtAnbpx6oD6hP4OuA7mQ3TAAnN4/HV7cJGy
+	 XHaIKn4a1h8XT9EfUhlY8h9G6+dbI4qIhEVNddeg8ZoH8B+p0ztntymZm0ak4SbmP2
+	 AelucsryItgMg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id AE687780043;
+	Thu,  3 Dec 2026 19:08:36 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 19:08:36 -0500
+X-ME-Sender: <xms:hAQSa0aiZ0myIgEqhy9vIsNnYNvZ_2jcPEFqPocp9jk5QDIremWP0w>
+    <xme:hAQSa6PPAYURdQws9bPZ99LJMp4PfDas9nNKCi1tiPvpmcO9IF-wxGRI9t6dIPRYU
+    evjDByFCT1eovJMCLDNOwbOGi0UpTxWmre53T04_hLNP4e_ctWxio7YHQ>
+X-ME-Proxy-Cause: dmFkZTFMyhe/l28pPjPmZygHbvwux7Igqs9mJhxxNmxZ5srm6bzoRgkirWJ/bnIJu1UrHN
+    sMws7qaMMbI0P6xql3GxCK9o4TAcmYD6wg9KwtP5A4CLqur+Nk7NCbESLErdTuEwi6B0V8
+    Hq064X8D7oNI8TkE67IvMtdJmnypqgcGxVCPldKIFaYMsdHF0uFEqIX4E05fSnnLOM9JAD
+    xm2+DbeSckYWLqnLHcLo0czFtcGcGDq8HoJydb9wvIa9e2tAGPFwn5dJDG2+fIzqTAug2X
+    ZuKu4Kav9VW3jhNKv2XUIGEXhgd2COnmbnZMl316ESncA9TN3AZ/8aGlL4b3aN/jgM9/XA
+    d/JaFRaqrl01lOCzg8UlPzys/MQEFQuLCGcjVPKvAFhYpPlFpTGWLVon+8n3FpU6VI2BPy
+    Sc0lBqeCTbG1KQWlY1nFlkTTECtpgJD2whT9QNnE6i16dJCMP0TLPXEdODxq0SrZz0NqPa
+    fZJsYdRlFc4fA0iwA9mFEhEIMWB4UdMg6fUcJ8xIzaJR6altTXCK22yKpnplHcbf17zRt7
+    JtB0PBHCQVRjcKBhy46ftlSrgodoFj/5niO/863CbCjsElfkzKENWD/JVLklu9XqgZffzC
+    tGi8cPGOXNEEsqCUBGLmzNxgYptbJONzgKuypCDsFTozvpEj+5HAfj8mh3vQ
+X-ME-Proxy: <xmx:hAQSa8EEhJr6Avcix3Pe1BXRLghKNtfYo4-nSX7-DzuGjUBfWM5urg>
+    <xmx:hAQSa-rbVApw-6Tzkw-tllYzcYQxao0qYdxITzOvFtqufzaV98tUWA>
+    <xmx:hAQSa9at47F9_opA4ndL_vD9v7lfpbyAtcvnOP3AS85TwsN2zsbk-Q>
+    <xmx:hAQSa_Vml7CSwyfZkRA8GrKyggTAji4Of43wHFdo5_nOFzqABxJ6oQ>
+    <xmx:hAQSa-9q26Rh0t-_k9MA4LnPsrEEG1DBDtqznpHTEPExtnlrc8_ZNvuY>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 71363F60088; Thu,  3 Dec 2026 19:08:36 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
- declarations
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, chris@chrisdown.name,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
- andrii@kernel.org, daniel@iogearbox.net, acme@kernel.org,
- yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
- nathan@kernel.org, ndesaulniers@google.com, morbo@google.com,
- justinstitt@google.com, llvm@lists.linux.dev
-References: <20261117220824.609017-1-vineet.gupta@linux.dev>
- <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
- <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
- <71419c88-4411-4962-946e-d01968e44cfe@linux.dev>
- <DNAPMU4HJ0JT.2GRZYJ1G9KU29@gmail.com>
-Content-Language: en-US
-From: Vineet Gupta <vineet.gupta@linux.dev>
-In-Reply-To: <DNAPMU4HJ0JT.2GRZYJ1G9KU29@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: arwyy4brqfc67azjtzkrztpfi63qtkyo
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-ThreadId: A19rPudyI6mZ
+Date: Thu, 03 Dec 2026 19:08:16 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "David Hildenbrand" <david@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, "Muchun Song" <muchun.song@linux.dev>,
+ "Oscar Salvador" <osalvador@kernel.org>,
+ "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
+Message-Id: <1796334497.1.21.35@kernel.org>
+In-Reply-To: <c4f430d9-fd66-4206-91ea-40cc5ad3640c@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-21-9bbeabb555d2@kernel.org>
+ <sashiko-outbox-247744@kernel.org>
+ <c4f430d9-fd66-4206-91ea-40cc5ad3640c@kernel.org>
+Subject: Re: [PATCH v2 21/35] hugetlbfs: don't skip private VMAs when unmapping on
+ truncation
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 67F7F20008
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6842C4000A
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796342427-737149
-X-HE-Meta: U2FsdGVkX1/Wmh8q05e3YA9YEYdLHjwJ7Ef8hTZe7X19zodw4osnxHlzeVnCyDvjNDvs4PNlmotrQiFj8w1MbacnEek+fMFT+XHl38NUnGdRkrA/YqPvbLYzM8XSws7/Rq2n2fn8EWVpyHtjpj+6UEvU69GYzmOp8YGxstJDRbQ/7wCjeCbPolJHOOY1Z1jFoHASx2aPGPipmyk6a9s6L0Fo1ITQwP2T/52xHWjzHFe6xRGfKWbSCt2k9x0hvOvaMJ4Mx1fzD6OUM+tGGydGbZNv2X1R7agU5aiFs1q6qJTC2QMjPAsye6saWjL4twiMFsanKJ5XHBZXWnvSu9rR/4UtulKrcHU+h57Tdm2bvBdJ/v+If9OvN+vJnzcV9PFNPOSW37I8WWplFtHZJbCaNzsPN2x6RaspM8YGSujE2c9Jxx99YA6efo/bHkY0bsJbgJaFMOYyUObHLXyxR3OFQdv8C8PDb/fjQKVglrKdUGwCrTqTiEekv8whyMcXiAiW7ct0Bj+oqkfPvcTC7EVHqf9pEjuyD3E/esJvW/kfOG5aPp/3oXRuuWooTijPB5UDx91RPD8F+P/fAR/sNc7l9rj0WOh2wEEE8cOz7D7K4tGMqvDyjpq5FXbjPBoEFlv4lVfLVsJId1dusHhIbX4F2VY9ho53vyoU8GiF8z7oBOCoYKnhc35UNgZlyC107JApKdofMg3LGzX2QyOH6igdTX6awU5PAX011pMUmKYToTAFUcHPicB3gidkuOsJOWndw31wd1gQGFdUp0CaqNMDFlV6x0RRYdWCzqhclkOTmOvuuNK60pDQFuY4nCMFQM2H0ahHR/m+mXQUrK+sHGyRmvrXLrwfzoKqHqQVAazOvk1AbZbyALXwpNZiiqroaDzby8mvL3oduiYwehP1PxtuBxOUaC4tgpOyvredv0FOjLpQAs45Qhm/io8BNtF5ZuaxAxWSreQ1jZ2rPTDP0Ql
- gLdvg9E1
- pattMFPJbNqqnlYPBvg9nxh6jSUWYtewKgzNT5wU+IHSBf7jJWu8AZJniCULn5oqcEKDhP4UfLw+6ed9rBaaVpsmHDi5myZTbuz5TInIS1HPcerRfGCrrvBj7ybS0iQd7nJ5Op+3TRCXlr9hYkns5MOy+WSwfpoKrTjhDVMPbzx3rJMkjo5HGYwLm3wc8VJ2SeLeie4xSdj+waTTVs13njkC3l2jaPjeVjfmxmVSQ79w9nLEy5yjW7RFI02ls/fvq4qE8Mp4v+Fkdf1zyF76Y1ljaKJpLYv/6LnkMgCxEUFYCkrsuC6ioj5HsYtaEuhpkxx2+xJdY/kIakD8aegnnbmjeAC+DUlMxdAZzwYpTIWNdsFwO3k1HhwRAprZYx4I07IqsP7Trp5Hya2rBMuHmhCS6p14xyf6Mki5I5pFb2KPtMASewmDyPALp5ol2HzX+doyLutyJbfsuxIyF57ulKzFIet587wG84MPuQmkzNBTeR92GESWB7BCgV4vhtlFKLM0BcS5D8ctieF14PKcQUZhQxRvoQmu0s0vg0MLIBhHRoI1YjW8bEawKkfcX1S0n+df3BgZ6jtHfjbWnKKZ5xDtLOrv9ufW6SP7PY4VHwuMyLvOKLu0MOTirb6RNi/5J5/D/
+X-Stat-Signature: fmrczss8otzu3gz71xa71tzpanfkyknw
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796342918-222388
+X-HE-Meta: U2FsdGVkX1+dHNzQ/5w6ffKZW5pXHkWnNQigYl4XiH7bEB4gApkn1Bu+HkWf4ZiP6OKKqEYVkDeuHiDTe1Ol40dvz9U34eQ5IPgz+lxvl417TFSV+RkN89Bx+R16zpKtqL9NWeAj0bwV5RCYKLD5RbizF4uQWrE3dkuc3yPYxTXIdElOISdWO0AdhWjC+eBKSrfErM/OsOHmQqJVPajCZ9riXoM0F6xTtZhE4Yj+1qn32utAmyUChF61NLKhBNDiwSnzC3e/qjaHR9CXZth1jja/Q3uQvO8a0JTk2GdbPiCS2+uGl725MAQowZ/R2MLSMt7ITgWK9ptGZhF09mUT9UTU1fVYqH0OePUuCnYIGZHe5IU6CPf1G3PUmJA8MwlSaNyPtCgfOWxzWA/tjVScoxQkjHNyZNrn5sbM6d0A24GPLOk6Qvig05Omn0C5SmgQwGTTfuIlLp/WuHzCY5nPJeIz0S45ejVk2AeYw5P6neY0tuAbXTiegbIxxzl8c0ys1b8PlF6jsd1CX03MCD6kVZg2neJg+0hj2MfSQNUyDw9XTgzp6q2rVpEb/cjBMZOohiX/XyOD24W7vdnENadMRPS+QJcNag88tmCVjhOh35YwK+VzOrRVWjFSgvolHfsVaRSvaa9AH/tFg5EDJiffCy7eTaNLmjODoWCEh/Fe8w5ZBexmA4qDkroZ5B6P9hDp4j7p8ihDETGkzuj3T5ILO+joaXnMCePYqZRAYuokBAtGKDlRbXo2Urv4P3NuxKJfnAxTiYIVgkjlLDq1bXaCVIT+raBHYufml/YNff41niNjnx6T6knF+Vee6I/oZg8q2HVv3enJF/ZcFCeg5HWBXfb6k5FWy9OMxJVJTFUB5zK1mSx7ApyamtPYwF56ayEi/9v1FwO0SpRBkJHLqCQD1mwNBW72L6+G68ReN4ISANAAHT2NkZ1mgziEkK/8lQfeAXZaGgmKqp2umytKWIM
+ VoGmzODJ
+ HZuyQeGdFHhp+95dKwPOxWPtqZIyGJibwwvW0WHrrETljgX0VQB2CU3u2A0RzcReyZ2gvWlkYEn8OQcrhsyo2geuITeeWR8nEZj88r0+hlnIc4XO4kPNP9Pj/Ai8xRKm5T7Fwm2mYrK3Ldc3zDZUZgkoadbXtE+Yh0PWDJAQ3Thz1kKwstb2PtpxvSh86ifQvxy46qXDnWpV2hZrx2UcpbNMcogA6q9RRhS8pct/PC7/3HgoIUllPz9yhbIJc8mhWC4a2Nu37LErh7Z6CiWCHlIr8AsDmHVgcj77Yy2SHAwnFXrN+HDd/50UddN2463hGvqEtSHOuhxWbfK+voUu7MJADPk5ikCuiG3Ze64WR0PNotOSmpesQ7M+EYXI9NH4sAZqdyIa69Xq5qnHHIvkiD/50GZSIntOGOOa3t9ZNCKBY8A2K+h7NegZbt2x6mtR7GXkUUCrJpsFy8+c=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,82 +127,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, 3 Dec 2026 13:48:46 +0100, David Hildenbrand (Arm) wrote:
+> When I had claude check exactly that it said it would be fine. Let me dig again.
 
+claude here setup one thread that touches a private mapping that reserved
+the only huge page, and another punches holes there. With v2 applied, that gets
+hundreds of SIGBUS a minute.
 
-On 12/2/26 6:35 PM, Alexei Starovoitov wrote:
-> On Wed, Dec 02, 2026 at 12:04 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
->>> It's really GCC behavior. clang does fine as-is.
->> Because clang ignores the construct GCC warns about.
-> For the variable, yes.
-> But clang keeps the tag in the type of &var.
-> this_cpu_ptr(&var) gives PTR -> TYPE_TAG 'percpu' -> T.
-> So this commit will remove 140 such valid tags?
-> Doesn't seem fair to clang.
-> I'm probably missing something.
+-chris
 
-TL;DR: those tags are worthless: nothing can reach them.
-
-No variable, struct member or function parameter has that type, so no 
-BTF record points at them.
-The verifier would not use them anyway. It finds a per-cpu variable 
-through the .data..percpu DATASEC, not through a tag, and it reads the 
-percpu tag only on attach function arguments and struct members.
-
-They come from typecasts: the accessor macros cast to the type of &var 
-in __verify_pcpu_ptr():
-
-     const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
-
-clang records the type of each explicit cast in DWARF (GCC does not), 
-and pahole turns it into BTF with nothing pointing at it.
-
-A simplified example:
-
-     #define __tag __attribute__((btf_type_tag("percpu")))
-     struct S { int a; };
-     extern __tag __typeof__(struct S) v;    /* before: tag on the 
-declaration */
-     extern __typeof__(struct S) w;        /* after: no tag */
-     int f(void)
-     {
-         return (__typeof__((&v) + 0))0 != 0;    /* cast only */
-     }
-     int g(void)
-     {
-         return (__typeof__((&w) + 0))0 != 0;
-     }
-
-     $ clang -g -O2 -c t.c -o t.o && pahole -J t.o && bpftool btf dump 
-file t.o format raw
-     [1] TYPE_TAG 'percpu' type_id=3
-     [2] PTR '(anon)' type_id=1
-     [3] STRUCT 'S' size=4 vlen=1
-         'a' type_id=4 bits_offset=0
-     [4] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED
-     [5] PTR '(anon)' type_id=3
-     [6] FUNC_PROTO '(anon)' ret_type_id=4 vlen=0
-     [7] FUNC 'f' type_id=6 linkage=static
-     [8] FUNC 'g' type_id=6 linkage=static
-
-[2] -> [1] is the cast in f(), and nothing refers to [2]. With this 
-patch the kernel looks like g(): its cast is the plain [5], which the 
-kernel needs anyway.
-
-> if not should we push/pop -Wno-attributes around that one construct?
-
-This might be moot given above. Still it would be hard since there is no 
-one place to put it.
-The pragmas cannot go inside DECLARE_PER_CPU()/DEFINE_PER_CPU(), because 
-the caller writes "static" before them and "= init;" after them, so the 
-pop lands in the middle of the declaration, and GCC rejects that:
-
-     error: expected '=', ',', ';', 'asm' or '__attribute__' before 
-'#pragma'
-
-So it would have to wrap each per-cpu declaration of a struct or union 
-type, about 650 of them, at which point we might as well do 
--Wno-attributes for the whole kernel.
-
-Thx,
--Vineet
+// Does a private hugetlb mapping keep the page it reserved while another thread punches a hole there?
+#define _GNU_SOURCE
+#include <fcntl.h>
+#include <pthread.h>
+#include <setjmp.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/mman.h>
+#include <time.h>
+#include <unistd.h>
+#define SZ (2UL << 20)
+static int fd; static volatile int stop; static long punched; static __thread sigjmp_buf jb;
+static void bus(int s) { siglongjmp(jb, 1); }
+static void *punch(void *a) { while (!stop) { if (fallocate(fd, FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE, 0, SZ)) { perror("punch"); exit(2); } punched++; } return NULL; }
+int main(int argc, char **argv)
+{
+	int secs = argc > 1 ? atoi(argv[1]) : 60; static volatile long touched, emptied, faults; pthread_t t;
+	fd = memfd_create("hp", MFD_HUGETLB); if (fd < 0 || ftruncate(fd, SZ)) { perror("memfd"); return 2; }
+	volatile char *p = mmap(NULL, SZ, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0);
+	if (p == MAP_FAILED) { perror("mmap"); return 2; }
+	struct sigaction sa = { .sa_handler = bus, .sa_flags = SA_NODEFER }; sigaction(SIGBUS, &sa, NULL);
+	time_t end = time(NULL) + secs; pthread_create(&t, NULL, punch, NULL);
+	while (time(NULL) < end) { if (sigsetjmp(jb, 1)) { faults++; continue; } if (p[0] == 0) emptied++; p[0] = 1; touched++; }
+	stop = 1; pthread_join(t, NULL);
+	printf("touched %ld, page was gone %ld times, holes %ld, SIGBUS %ld\n%s\n", touched, emptied, punched, faults, faults ? "FAIL: SIGBUS although the mapping reserved its page" : "PASS");
+	return faults != 0;
+}
 
