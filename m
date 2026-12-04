@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDF99606A339
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:53:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 850AD606A33A
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:53:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvW1LWZF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oos0QTgF
 Received: by kanga.kvack.org (Postfix)
-	id 006836B05C6; Fri,  4 Dec 2026 07:53:33 -0500 (EST)
+	id 648BC6B05B4; Fri,  4 Dec 2026 07:53:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F203D6B05C7; Fri,  4 Dec 2026 07:53:32 -0500 (EST)
+	id 5F9446B05B6; Fri,  4 Dec 2026 07:53:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E36EF6B05C8; Fri,  4 Dec 2026 07:53:32 -0500 (EST)
+	id 4E8A36B05C7; Fri,  4 Dec 2026 07:53:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B5BDF6B05C6
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:53:32 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 5036AA7EA8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:53:32 +0000 (UTC)
-X-FDA: 85506291864.09.E1E1640
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 1DE776B05B4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:53:52 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id A0E32403E0
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:53:51 +0000 (UTC)
+X-FDA: 85506292662.05.356A0EE
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 7FC3D20007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:53:30 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kvW1LWZF;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf17.hostedemail.com (Postfix) with ESMTP id BA80F40008
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:53:49 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oos0QTgF;
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796388810;
-	b=DnzlHdcSnKv8eO30lvkvk7s9NOZlD1DvuYJfhudFM4UbXHRiRlFg5PkphQT8BDzCQdkLWO
-	d+mc7E5nXOMqFH4bpepfeXZXyNZCU0V7MVLEjyKartNV5Nz9fNTrxEiqurUb2hQijSEO+2
-	il0RwY0xQ5SVXSzkmAbcf3nloOYZkrw=
+	t=1796388829;
+	b=IrYg4ktrJJals40auifmWERNdtYxwovS9ZCDXfxDPMkjbIUj/4HB+ujgNetgnlqAodiJf7
+	ps3o+lpaaVywnSkL9EXH4DYYRYBX3Jzg7nU+6Fqb7yLppCkT0pW9+aP1/HZmG60zV2pTdM
+	5qXChD/KrnLoWiz2V0TgxdONF7fM0Hs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796388810;
+	s=arc-20220608; t=1796388829;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sIsTS3wSSSG+s2og7yKelBBEPzh7yD1TvuEQZrdRfyo=;
-	b=NeyKR+9ZSfaTYG7WoSAcXSqt0YtjmT5tsXOynT3Eo32y0wWVIqEXTF7HhPNMlEQsaPG7DH
-	EIsMm7eJday+f0K+KofNHeyD3ug28kdnw0uN1o+rKGhlzshNzVbl/WF/b9wPGyxf0BUl/W
-	bbK2qxcpKbDQTFbXE9pis/4IWDVGq04=
+	bh=njV7T8HBFyiA43Q+21GXydbu2dny9gs8tAc4ITjEC/0=;
+	b=CAhSPVjm5gKFj2fV29IRl9iO3N5SI/Mq+rqdmjhHlxSvi4Ht4UY924sNoYO6TCIo5j6ikH
+	vGTWht4a8wX5SDXokQsEtYPQ25eRkY5G9NSq5Y8Kr3/5Crtcg4tT1fwog1bGaWd3eaEAnx
+	Xd8HFGVMTPw61FXwL9s1lW7RuFCVbfA=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kvW1LWZF;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oos0QTgF;
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C5D7B4342B;
-	Fri,  4 Dec 2026 12:53:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 473251F00939;
-	Fri,  4 Dec 2026 12:53:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 13BD444EC7;
+	Fri,  4 Dec 2026 12:53:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73FE1F00A08;
+	Fri,  4 Dec 2026 12:53:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388809;
-	bh=sIsTS3wSSSG+s2og7yKelBBEPzh7yD1TvuEQZrdRfyo=;
+	s=k20260515; t=1796388828;
+	bh=njV7T8HBFyiA43Q+21GXydbu2dny9gs8tAc4ITjEC/0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kvW1LWZF8HFIFVhvHFVk2jyE3Nlj5Y/32qv0tMYp1Pi7rgTZ8dL8M8jfNQ1sDW/I3
-	 ZDf7iS7ldg37FzKGByDMi5M4eWgCOF5HYxZ7RBiMP6NPnrbfraDee0rEbqhkl/ainx
-	 YjdlcZfZZOFCb0JdoJW/xudIOKhizbhNXID3NBJHJ2BmuWOCmA+EA7gOKBLKWWn62X
-	 AgwfSuzNDLfPyD18r3kDzykCljyT7R8U3PLiIWoAz5gdBozytxVv2zu9moikv91WJw
-	 k7HxMMmWzTwthbqRwJYGmPNVrUHZiqFH7syZRjdADY6QkPUF3RPQl0R4gXFARyG8YX
-	 XFmBhfw+srGPg==
+	b=oos0QTgF69XAhwyjJa/wlR9kjgMJ8iO40f5mtx9ObgZ641GlCC4wfTAqZJ3UU61iq
+	 MrIBJ/QNcyLpC5Tali++B/tWfiZsuePyi3Fd5tG9Mf6xrurSJdV1IoJaUQWQLBevFf
+	 q50pucsr+kjLgh8+h7fn9ODenGP3dN0pBJNRhGSS7As6t7kY+ZEObvuzjoH/Fo7PoC
+	 tMX/CT2MVVeymxHydiGejnzQtDiRV+/B5h9LKzK/qVpIDd2KJHAlyAoUN6VWMHBLHj
+	 cbHpUgagFku+uWLcLIcCff769oWsE1adm1qTLi5ff0isjL+yZaofIKks7Z6ZAoEhNp
+	 zwj1b3olZvemA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:01 +0100
-Subject: [PATCH v2 10/31] mm/khugepaged: don't wait for userfaultfd
+Date: Fri, 04 Dec 2026 13:50:02 +0100
+Subject: [PATCH v2 11/31] mm/khugepaged: store new folio before adding it
+ to LRU
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-10-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-11-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -116,30 +117,30 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
  Chris Mason <mason@kernel.org>, 
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1549; i=david@kernel.org;
- h=from:subject:message-id; bh=PSZSMzuyIDKA55xtNsfn/CqOJvdtd82MsvqjLD2jaVg=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1fe1VnrotbTHbhspP9h26XaZXLhH01C6j/xnJkB
- vuWehXGjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACZiMoWRYc2FnTZ3Pyydtyb7
- gMMD9st/c15d8Yy85qCu8000fMmhnfMYGabWTFykHm/UfL9LIp1Xc645V33ICU+OB7wBMnFsgmH
- rOQE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2809; i=david@kernel.org;
+ h=from:subject:message-id; bh=skp0GcgSGxJle9G8EBapdzX+hrgqDmQmyk2aEt9Zgps=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv0/Pu/AuZV/9kjd1ptz/LblT4X6oNwl3p4HNoTI3
+ pzHvK1qcUcpC4MYB4OsmCJLUPB9g5cv19VWu/Exw8xhZQIZwsDFKQATeZPM8N/lxyXBuQLW4lvV
+ t6+6FhlQltr385yP7NlfpZ9vrKjao/WYkeFyevK9pKcpzbFlZgl53tPMnY/Zps6Tu5rxaLqNhuE
+ WVT4A
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Stat-Signature: 7y919zxuqw5esadp3x197tgjned18eks
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: BA80F40008
 X-Rspam-User:
+X-Stat-Signature: 7bjygkqp5h9y3gji9zb9kiodjru7pdtx
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 7FC3D20007
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796388810-571622
-X-HE-Meta: U2FsdGVkX186nqrqRCnvI9pJWhy5VVnI4+UpzX6sdB3nv6gxKXMZikA/sh2Chqmvyejt0izYaw0LVyXDl3PrEYnQOn/Q/J//FWyaCtdqz525E5y3xHDU6wFuBPrgZvDSThC/B0OinjA7mopXZldlUoDCzZTpE5c+EK4vO4Bwg7TVHzGlu9nzxg2+uXdfcIFn4f+BflAVawOV+tSaGBsV0cvIYHUWRnxIPrx8AKO+raEYPAO3PVj/fkVveqzg5C+j2FwBb4O4xLupLP5MaygbnQ+w7j4QTjY5C/hcVGPib1vU/zJ06bg1YwL1sxQh0syKwAPs8ZcS6/dKcnxJR1qgdGXInWyB7QxNtKVZxp7D32CwaR6DkxUq7DNjwMHVE8dTdXOuri2vhV+5uFR52tcLUWFtZDx0vYvMr893AXWWz2LNMUcvxjPHDPxlkVQsUZfkEu7Smm+JuZbz7vxbiWrLpNPf90MieKzs/AJHcqLPKMAGdyNUjbHQPyybxSkaqMZQJymQJBXadvcHk85uBt3lSuC2j8xSPpFAj9fajrSDqKjjJZBd09Dlxj+ehne48Rz8T8tce9dxrgmNDaSeUeiw88tGlFhfHKfHagu2L2nk7ctik6epo47pdD/ACKh02e/fkUEcLWWxG46vlEgDBxieYncalclDprGQZ2CL+yJN7LaLmUlDIjEa2+qO5fkn3z/v/z6xQV+kj2lUe5nrFTvo65hKQLz4WXzdI7SmxhJ+Ne1rVbMCUjqup/nrFm/lty6yHmhf7/onmuqVOyWbM9SupxcVoZtcyz7epgvokfXzxWNu3GoxZE11aNOxFyVhzMmC3aYNMxXDA/2mRWadMmAIfRdvDZ9Y2DhF6ELQgRVHWjxPUh3amMhF0x740nwQUb+T0v3MvLCAWEphtrJzpdjFcrEXGG6JmnuCLjGYe3fEKzW8PVzdXxukMcn3NaGYZ0ggg+iBNXWb8OY9hWbzb2W
- YfL35hvz
- uI1h5FdXOEOYCvBLs6Tuj9UzU+/u08DS1QlydlcIvZW0PDjyIhGVd7IeZtgqf8KipH9eXQ2vE15QgjZhkZYDnruyYRjZWTtPYbyCXiXaME4jkUlKBWKWuw0TvJRRPhtE+mR35N75+mnM6p28qEbaUo/3moXUMzNnpvX4FPl69m1mCr6B13aiDxZ4vPTS+TW1toF/Kx2Ny8nSgUHRXUTcjOw3yVJMv9rPWhYKoWLWi6BAAN85zFa8FcAPkQ4PVy2cREdzwKKSBGq4CwJY3pNrZhCGmJhFIX/aPcza3q649fArvmyTtJ9l8c64mDBRaaPu9aUGWwoSOq/ds7iO1U2o4tB5uFx+qSdxSjmO3NCfuKuuMeE6n29Pxn6UV2p31dvftSHjA/kq84TZp9+CH+3i0u909sHXyYWaqEtQeYPmasrPl5LR2xhyECmWFInFdvMTL+WJENAiYWtTsUrL1QTWqWHu+6Rj157TGGsLHuXahYYqlB7AIhddnZmjYooVM+rf49nnzc+5LD6SIel/Z0pVI0UwpgVNO3RshtcATWhG8ooH/6XC2cK/ZjPms1yLY/HSELs8Q+iSTcUr5bmBxWDPLaGrbqsBiTh3ZtYqp0lHxzunV+LaeGNgaTGTQOYQ4L8O6LNcr
+X-HE-Tag: 1796388829-98694
+X-HE-Meta: U2FsdGVkX18R1ahWHZHx0DqWTyTqsTsx5qiIhcipry6HBoRl3KtHpV5ql1ZqyDDppIaAiArgY/qTIj3mLIXgaQisRWbxent6PF6w4rAohXYOU8aGUOMryxdsourFI5UrUUHDIvzRIXDiUkcDI6Qi/KJ/DEb80bNk7uifT4Z+wdJQEQ9FBwjNthNLXIivnhyNh41ru8718WwEPJDfLyvh8cOkrnvYIu7eg5WAkvniiJzUYEhXvaFR+JdjDnjnpZURnI16qrJOpWVvZp+/Aag0hnvLtqxLpUFlqaxiQ1bPEcLj8WGLzDc5lPP90kNVFlZgDCPkVaHcOTT1DkkT50eOoc4IUu7tP/eTZ6ybyxZlc9SLpimvhC1VmRkoF4zEvWCdbSlc9ZKqRsftjBhVukxKRw8XyE9l1bPyvh/LiH6l/r1TYw1rt81+2q8OvMOBm0HQRPRZ6E2iVNPqa/J30UKuEWcVvUVkKarUT3lVwxbogbNopeptbfeMk6fRCLHM9FBlhIMFgWWCg47YN4f+VcUZegMNW/48JAuk8QqwAydZ/txBY+0Leke7CdFTQy6P8Tj1T9YflKRozSk9BsRA3Y4/PjJE3P/FzlqRscmFx4STM5NCy8IuX6Jh0Jf7+r315A38e259UAiTa6/uLjg8lu/6lEJm8aFr1cy7N9x905bz+z1BEgHq3JI75XFmfP9mGMaLOy6GJmn+iVfZZjSBQNmu/F18xatpV6iIyyxLhHrlEwcOZ/EamAF7/PKYNsPAkNQw8I9RDAKOZtDiozIC3hpM+AyE+xtUdDjbWTmkbxY61FH8Rwft01HJJIYv//nmQI8QpVTKtsFGea7V6lAuGyvKT7Rr9RlKjTpN2V5ptVHVjsaakUcrLZykwMkyP2aAd3u/5JZtfmXDNzHOk0ChefFQKGwinVYjrAVon7vrMqvY4W/dCPHsMRRK1ebM3G4PyegxQv29ouSIaom9x/hDv5K
+ 8ne+50dg
+ uPe8sKX6HBIeBDjWqn+6j8RkZxAOgnP/jwlULdgO4ni91xvARkdjcC1HVM8C9WpJ4tme+o4JeXdy/bWl5YEukEKsMuHGcx5lD648OYK1YR/FqzIDKVH2ZyLQ5HRqfuUHQgnOUMLwmDMfgKMBEwFcyV9hVMdVMdK9UHNPQGbWRv4ejJAGHKma5DKmbbk9xGTuBDapiV9aYOZzYMB2CydeDBOF1KNnvwufLnEkhlyXDrMX9OcjoO/ySx/qXa0jUeyDGBuu6tA+55jg8tt1D017hHG7g6jrEAifCdrSTt2dMm3P2rgkRpwe1pZQ8y5VgPizYeJMMIrt9onJrwtjHjOA/BwYlsxlxQ/Yrx06Kcw0TYXT8/zf9rXD2GuCugGc1PrS1uvoSdXTGE453VhfeRRFT9fOUwkEZ2V98RQXpKKRdTls0I+WsohiaU29MpIycBwuXVtudiUHbPOhTmZgLgaUCafbqOE/8ZpzNfwqVjl8U68hAN3zaoQQJJlS9nIIObbt6He6JVnZjX5n3fegJM84409m8tPE3cqZqmNgms5qY2uZM6rMxM7jIaeQK14/cxvU9OBMPxZVgbA4kp0omeTVdQZpm5whhvtIoc54LcOjqjoPFESbfbhMnCjUbX5Uei8YSvKHzYJRSx0EWnyssbRZmdaa/xUyunCUJtx8Qa31XqZ32Ccw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,50 +149,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
-MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse on a VMA
-registered for both MISSING and WP mode. The fault flags are
-FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
-TASK_UNINTERRUPTIBLE.
+From: Chris Mason <mason@kernel.org>
 
-Consequently, khugepaged or the MADV_COLLAPSE caller can sleep forever,
-if user space never resolves the fault.
+collapse_file() adds the new folio to the LRU before adding it to the
+page cache. If SHM_LOCKed, the folio will be added to the unevictable
+LRU. A concurrent SHM_UNLOCK walks the page cache to make all folios
+evictable again, and can miss the new folio:
 
-Let's fix it by rejecting anything non-present that is uffd related by
-checking pte_swp_uffd_any(), just like in collapse_scan_anon().
+    collapse_file()                  SHM_UNLOCK
+    ===============                  ==========
+    folio_add_lru(new_folio)
+      /* unevictable */
+                                     shmem_unlock_mapping()
+                                       /* misses new_folio */
+    xas_store(&xas, new_folio)
 
-This has medium urgency, as unprivileged users can make khugepaged sleep
-forever.
+Consequently, if SHM_UNLOCK races with a collapse in a SHM_LOCKed SysV
+shared memory segment, the new folio can get stranded on the unevictable
+LRU.
 
-Fixes: 2bad466cc9d9 ("mm/uffd: UFFD_FEATURE_WP_UNPOPULATED")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
+Let's improve it by adding the new folio to the LRU only after adding it
+to the page cache.
+
+There is a more fundamental race that must be sorted out to fix this
+completely: check_move_unevictable_folios() skips folios that are not on
+the LRU without taking the lruvec lock, while lru_add() checks evictability
+before marking the folio as being on the LRU. That affects all folios that
+are added to the LRU, and requires a more generic fix.
+
+This has low urgency, as it only strands a folio on the unevictable LRU.
+No need to CC stable.
+
+Fixes: a2e17cc2efc7 ("mm/khugepaged: maintain page cache uptodate flag")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: simplify description and comment ]
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/khugepaged.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ mm/khugepaged.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 1c439b88879d3..2e8e5b94ce8fc 100644
+index 2e8e5b94ce8fc..a2d13d989a558 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -1185,6 +1185,13 @@ static enum scan_result __collapse_huge_page_swapin(struct mm_struct *mm,
- 			goto out;
- 		}
+@@ -2648,7 +2648,6 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
  
-+		if (pte_swp_uffd_any(vmf.orig_pte)) {
-+			pte_unmap(pte);
-+			mmap_read_unlock(mm);
-+			result = SCAN_PTE_UFFD;
-+			goto out;
-+		}
+ 	if (is_shmem)
+ 		folio_mark_dirty(new_folio);
+-	folio_add_lru(new_folio);
+ 
+ 	/* Join all the small entries into a single multi-index entry. */
+ 	xas_set_order(&xas, start, HPAGE_PMD_ORDER);
+@@ -2656,6 +2655,13 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 	WARN_ON_ONCE(xas_error(&xas));
+ 	xas_unlock_irq(&xas);
+ 
++	/*
++	 * If SHM_LOCKed, the folio will be added to the unevictable LRU. Do
++	 * that after adding it to the page cache, so a concurrent SHM_UNLOCK
++	 * reliably finds it to make it evictable again.
++	 */
++	folio_add_lru(new_folio);
 +
- 		vmf.pte = pte;
- 		vmf.ptl = ptl;
- 		ret = do_swap_page(&vmf);
+ 	/*
+ 	 * Remove pte page tables, so we can re-fault the page as huge.  A
+ 	 * caller that wants the PMD mapped now is told to go and do that.
 
 -- 
 2.56.1
