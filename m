@@ -1,89 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4758606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:51:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45704606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=loVwu8mp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3rllAEV
 Received: by kanga.kvack.org (Postfix)
-	id 007636B05B7; Fri,  4 Dec 2026 03:51:49 -0500 (EST)
+	id 6C5FD6B05B2; Fri,  4 Dec 2026 03:55:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F20816B05B9; Fri,  4 Dec 2026 03:51:48 -0500 (EST)
+	id 6774D6B05B5; Fri,  4 Dec 2026 03:55:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E36B66B05BA; Fri,  4 Dec 2026 03:51:48 -0500 (EST)
+	id 58CB56B05B6; Fri,  4 Dec 2026 03:55:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 837456B05B7
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:51:48 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1DD1E1A0293
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:51:48 +0000 (UTC)
-X-FDA: 85505682696.23.FAA29A2
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 39FC1C0003
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:51:43 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=loVwu8mp;
-	spf=pass (imf22.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.101 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
+	by kanga.kvack.org (Postfix) with ESMTP id 349686B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:55:33 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id BA569402E8
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:55:32 +0000 (UTC)
+X-FDA: 85505692104.22.AE93D92
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 301A51C0003
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:55:31 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J3rllAEV;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796374306;
-	b=srsaIb5OgxDiJd5WZ0698JDrHQPNplMcdi62EwtcaDt02+qckn6CjkY1Mrp1Dy5UwKVpyx
-	9UL4EFmLmpHDKn4r64vnaILydO2zQB+zusysEUMXrxZ6KPE9yoMHqqu7+3TABY2ch55OfE
-	bI+y/M5cTssJDDG5AVu4yws21YhCfh8=
+	t=1796374531;
+	b=6sxqTxoekEbe/AF1J+pi15fAeKyYEivgvE0sIqgZdMbZY/yDlKRpK5X+LGWQQiheIGNHPe
+	haUJWW2gb5+0L/LjlPSMqJYSozIa+B+QKAL5aTl1QEdMzUOb/DL9MGg/ZN+46b/BOyEvRK
+	7N2P1rxGvG+BIbsUt9r0Bv7+2tZNxyU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796374306;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796374531;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oRXXvQHZM/lEJEN3FCv7cWrPGY0fCmWZAq/8RAhylAE=;
-	b=tf9jEVbngWCyLOWFnd3odeiVCvMrCvIBS7sFesIUFoMeHiFd4fvVVgy8I8VYAnrkNt5+JZ
-	3/wg/EakjGMMv0XNopWoc/wAiQrXCJOTDsEjS/QyuT9BBg0mfRHvXTp5xRdeK04Mea4kgC
-	n/Gy+Gm4dx1albAANl8/Q3xOn1q7HPE=
+	bh=l1vkf6R4NBnCgT3F4Vv6wCZTcmQWs3ZQ3zhUQv+k6l4=;
+	b=v5vIaFgWjSB184va3n5DcULxSQGWVI/EAb7QhQ4+DdfIwv0M+za9po7zHjLdmNmBe8pPGn
+	DClDABSmMO7CQK5f8rZbNEC02WPH1KDZApYm64s9xC4SN5mCQ9WzdOk9zC7oNI32K/C70l
+	yVF99jcEOgr9RU4nZ9m/DmKLOQZxRdk=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=loVwu8mp;
-	spf=pass (imf22.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.101 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796374301; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=oRXXvQHZM/lEJEN3FCv7cWrPGY0fCmWZAq/8RAhylAE=;
-	b=loVwu8mpad1ul2UWuKvPUZ+ltW3RqekKFFvDjAtuXe4Qi1ZYeSj0LjxT9iDsztK9D6scrLH0jabKy+cRmItWNiVp7hsBnPUmv8bcrz2VxtcHO9i6VrjOFzsArP7B7IPw3IWw0YxAt3ZhnqR80qB0r3OSRyDSB73V07pPKulF1mo=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R331e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGGk3Jx_1796374298;
-Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGGk3Jx_1796374298 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 16:51:38 +0800
-Message-ID: <dab347df-0a71-44b1-b65f-977a7fa38150@linux.alibaba.com>
-Date: Fri, 4 Dec 2026 16:51:37 +0800
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] tmpfs: escape the space in the mpol mount option
-To: Yifan Feng <evanfengff@gmail.com>, Hugh Dickins <hughd@google.com>,
- David Hildenbrand <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Gregory Price <gourry@gourry.net>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261202001843.71256-1-evanfengff@gmail.com>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261202001843.71256-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 39FC1C0003
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J3rllAEV;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A9C2861137;
+	Fri,  4 Dec 2026 08:55:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279101F000C2;
+	Fri,  4 Dec 2026 08:55:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796374530;
+	bh=l1vkf6R4NBnCgT3F4Vv6wCZTcmQWs3ZQ3zhUQv+k6l4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=J3rllAEV2GMFQqUNRRM3EwXqZkjuIVXiidHNVwT95VdqBoVcZMMgB71PM6qQMwu8d
+	 Tk1ZLbL7F9JJJwFcotjRSPCt6EAySfa4l27ndWAgHCyBv5P9s4ln6OHLUIA6LpJnJZ
+	 8WB1Fwyh3DZmKwc4YoeULHN6W98r7nI7K12CWNJbJLTOjoB+I8aa+w73bcBlyzY6aR
+	 tT79ooUWxncbdo7XC8lzRCaYdJZymAmCpPcXbve7UmAHGAxQai5UCto22xey15n0PT
+	 k4ZmHB4K339i/yckpEX7grS9esjMjGLCuoxSG3lHmRzs4Lg/JbBLbqcUJ53gS2B58g
+	 6j9Tfqy7iYSyw==
+Message-ID: <sashiko-outbox-249443@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/vmalloc: skip clearing page array in vfree()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: hu.shengming@zte.com.cn, akpm@linux-foundation.org, urezki@gmail.com
+Cc: linux-mm@kvack.org, baoquan.he@linux.dev, zhang.run@zte.com.cn
+In-Reply-To: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
+References: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 08:55:29 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: opuf65i9am6tt9nx46n6ph337oheh8gx
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796374303-830821
-X-HE-Meta: U2FsdGVkX18u7lZCfTAmSVusioTqsgERY6VQyydDoRVRZI5F5i5nmM0I9yxuk6rmwchECDVcCvi7UVKzJg9rIL9i/1Wo2pzbTEhNPZOogX7aJ532dD3NXPQ7E+WddJ/GwAjAWwdKj6SuX5zENRJLAeHrMFEAK2MycD/oAGlm7hjtuHLyF8aRtVUZaeRkVz8c/NdFwvi6g2KQ3lMR0iNs9910DORXFaoHe/mexe1RnCa8nlo6AW0Zc6IkjHFsfjmufLrufnmILOMOBCCXQUy2wZnDmn9j6Ly6Ld+4thMkV8v87ltwvyYDN0xTjmcO2xd2cMZ8KzqsSeMour30YNPfMxPAWDeKyX47GA0TfYD+w2Az5KjJg7uYwYfmfcyjH5ixOsNAvlkig3V1EYKBlZ2vvivT0/UtkjCoHrhLw66s1Ypmv06kpmPGwV/Y1ppASp5tm3PU3q1mWP/VuhyWRcraO7wGlC4mwu4OfpRxBdWOqu21QIN5TnwLeYTfBl1sjJrzPOzNwpCP1RUgzQHF8M0a0ZtOtOb1lzVyO/5ZZ84l+kJUqkk3whz1gkoIykT5OpWyTDXol6AFHaNNLbRuVsfs+eGAzPKWm/cEy66HNRhi6KRziDrYE5g5BiL5Oa+6H3aUMp2oYiuj7yhB9XAElPwvMWY351fMo1Fyx2oNnBO4cVlnY5CdXtxyCdACdB2rpnD+GdnlhosjiDkPejCc3VDM/6SsZVqjnKMZc5sOMjxCp1dlB82I0UL37jmp8opihjQ0Q4AyT6PbJ0DBSTRgAD2tKGNVXkNkpsKeCxrVRYznqqFMknFL4bJ1Jofbp7mlEU2qShSeEd1sfuGxo1mQCkoGX/pGZHgK7fabs70CcWmix3EhS8FDvm8/14COVVGR54URhp/kQaGD77LQbM2wO/l1RAeuiW4vCj3hnAkKH0nMu0ZSEVe8cVKAJNFqkUsjXlcGgkg/tjQ4p3jd3ZNyR/b
- gY4W2/ET
- syfi0iPuODP5kmYs2ZLKU3s7cCQQdXHNRmyIm0KcIPC+YDfSxlyJ1D1PZc2ODiDXMGyJOP9F8koMwh4nu66++1FWXH/32aCeNymamCMLTaxPVGB/Ir9Lxi4KWpVeVfD/WoFRpwuo70ngCTuiiI6IJGaQBE1GIVfQdCtlSr7V7yvhGzl72vC8jAsccQsCzk5ODPYyCdmap5QquUT0V2Ntov6f0T38TxTnh76ykBiAKERbAtEXfqUORi1JwPE9Llx+rPxdkjMRKLqtuxyzIpyievAvC79LHIZCxMUMQ3qS4EigXiHV2l77oOc84d2dqY4cDBvxgH7/CVV40hiPlB6x5pcWEoOkz8v5rZLMTYrNE0MqAnj3iDYHSJvV2eaqgB6bNnnmn69Hml4LKXzxLObbncccomMcFbGf2Tl9z7zY7HaEwgU2M+YJ9e0crdejMBtOuC8gpabxabAGyHsir3Ef2EcuF2uiEf2tvcPIz
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: r6nmwhe3kj8hfg78oqpfmc7j4r8r9qpz
+X-Rspamd-Queue-Id: 301A51C0003
+X-HE-Tag: 1796374531-568788
+X-HE-Meta: U2FsdGVkX19vm0Ci5rzjpRj07utnXsRHftGwnTsQeSMNi4bYBmH4bWThprlsOraE7au5QY9q9+8c2533GCZR6GscTu996vSG+CjmqJN0Be4GghsB35yoCOYYI/QEjBN6PjDRa0FfCcRibgTTJ9JmZNWJRPq51z7riNpJvv0rC2pJjHjx3f6mZCBhfBrcaWzCKzA0LOh2TiOTFo8OL/SdhvEwb9GUyAp7jWIcuZh0wZhRkK6WLAPO9OOr98uRPXyT36xwROP4EkCAxXfdwgXItw7rpK3plZp+2EB9KSyij4D0bM+xnSJz7mQ2RRwvox8PU5r8AcWDxcbmmy0DufuCJfaNxUpHwwssBvrFYOAUqgOhjJCiYgstMavZXKqWo6pnRqT6rJfedHnzmTEyGyv3zzgqR81pevFjjeu3u6/0ow0ghG4gu+7VzHVv1T5d3ll2giRhcLqtQY1sz+9aVeKfjVklL4j38zxfa+KaWVZlvem0Ryk6IPZHsVEad8EcPvJDYsLUTrYkzYPuz1SshFIcLcvznxjDgxlhr+UxaHCRGAlBcGmQgqAeR9T9jb0Ha5KCYNpeQUxSu0Uv+gYFZRVQOiFEUCs8MXDHeSMnxAdoJFzJSGRRhjOVyd4o7Tv393Zi2H8UuLv6/x0ZT5PTZCo8wfi0StlmaoA5BVkCvt/JV7eABOW0gRqNoenBW1jL9pJQyDrHHc/tZglJbeh6pqZM608r84KUUYdu0kOmf6N8RRlmeutC0qRzhUix7t20beedzASE5fT3v4hNOAG9yMxJHJK94El8WxLO93iErd2RojunMJV5Q2w9/gty93rhI+0sueec6RawH0fdA3i0GrG4P6NjYm0b9d7r4QSh20bN5lwxwVxmiJgQ6Cc1ftSJnjZTfKyTI0DO8gXFcdAYpJVnoCYFEGh1DakFClDY6AtY3y8OwNTu5xVa/F2ZGld1s0NlZEd4nHGDksG3eqRQHPn
+ a0u7I/dx
+ 2cQIw6p/KIVmcitZ0lADEAV2bWZ+FEgI6NQP6XiQIZQqxvqbW+3ahQLxIC+BRlu+rN0yuFYuBZUdna6f4C143mI8x8yuFQMsgvNNdXp40w3pzP3vpRchY00atvjC469no8ghHoVf5k3ifCaJsWl2qfQ8dlt4UxjwQ07scdSJN4zU6OugyloYuaEC0XSRY4G9HOkKTyouwzXmZe+X0SiGsHryz41jAeGAEUi6qK4JKVEfG/b3UZEcv8oyKE9R3L4934oyW3t/SUi1eoqSTf3mW/OcuC8Ozr/DdDHCdnuLO48PzW72ksf/QmBzvEo6JVzxNnlumbynwD5ct9Eeie8x/p5NaEsIgE19dS82FAUcjMK4gLJxjw1ROO+lQJPk7Pk3dTQOaComNJDH3vfIurcK2RZ2P124FjpPLz+hF4zikIRp3YrNvsTs5OjngHro8bHdTu9WHJAtKOJEW/H/YR9VG519v9zoZYWHlyLmTZTF1WiEMP+b/uEtOw6d9ml31b/QrVqRJHerPFw4J0rFRnR+GPCdPFB/901zlG4+VXPpD7DnCZfXPTxGtfIVFO9mA9RN7hdCWw5+S0OtDodvHzcvz5nNTbXMdCt+eFhhrPk9C5edt7fPxzCzKmm6bCG4CS9Wntf5Udq/8YOKi+sm1ZSL9dLXulGypO96pz5gf9kvCSlXW9RuYZfMf1+LVkuZjq5nQcWjiVWPQO4jxWAEJJ3+eELIs0aAzHP9TqYSlxO+ksGsuYpQy1DShQk/T3k0vDfZ/ZFh5zJHCvySnMXWAyIdz9/sqUa/tbL4pU0tI5roDSyBnhmHZKWp7CX1UoEbm0E3ehxi8X6IJgAaD83j/hGQlnEfVriDv3pYLYC1ySHJXfSjowdzunoI9RJkcJhIIY0XGZRLxsOkEJAG6V7syCtRYDf+KkB7xfNcuNMgroHKn+PPnqEI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,36 +90,49 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/vmalloc: non-canonical Link URL and transient note in commit
+  message
+--
 
+commit c4fd1bc38db7b1ac4f4243db8fcb4a0dc697b4d8
+Author: Shengming Hu <hu.shengming@zte.com.cn>
 
-On 12/2/26 8:18 AM, Yifan Feng wrote:
-> The policy names "weighted interleave" and "prefer (many)" contain a
-> space, and shmem_show_mpol() prints the name as it is.  Readers of
-> /proc/mounts take the space as the end of the options field, so
-> mount(8) reads back mpol=prefer and an unrelated remount replaces the
-> policy:
-> 
->    # mount -t tmpfs -o 'mpol=prefer (many):0-1' none /mnt
->    # grep /mnt /proc/mounts
->    none /mnt tmpfs rw,relatime,inode64,mpol=prefer (many):0-1 0 0
->    # mount -o remount,size=128M /mnt
->    # grep /mnt /proc/mounts
->    none /mnt tmpfs rw,relatime,size=131072k,inode64,mpol=local 0 0
-> 
-> With "weighted interleave" the same remount fails with EINVAL.
-> 
-> Escape the value like the other fields of the line, so that the space
-> is printed as \040.  The mount above is then shown as
-> 
->    none /mnt tmpfs rw,relatime,inode64,mpol=prefer\040(many):0-1 0 0
-> 
-> and keeps its policy over the remount.
-> 
-> Fixes: b27abaccf8e8 ("mm/mempolicy: add MPOL_PREFERRED_MANY for multiple preferred nodes")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-> ---
+> mm/vmalloc: skip clearing page array in vfree()
+>
+> vm_area_free_pages() clears freed entries in vm->pages[].
+> This is needed by vrealloc() shrink, which retains the array,
+> but not by vfree(), which immediately releases it with kvfree().
+>
+> Add a clear_pages parameter to skip clearing when the page
+> array will be freed. Pass false from vfree() and true
+> from vrealloc() shrink.
+>
+> On a 64-bit system with 4 KiB pages, this avoids 2 MiB of
+> unnecessary writes when freeing a 1 GiB vmalloc allocation.
+>
+> Note that Baoquan He's ongoing VM_SPARSE series adds new
+> callers of this helper. These callers should pass true
+> to preserve the existing clearing behavior.
+>
+> Link: https://lore-kernel.gnuweeb.org/linux-mm/20261129150755.191662-1-ba=
+oquan.he@linux.dev/
+>
+> Signed-off-by: Shengming Hu <hu.shengming@zte.com.cn>
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+[Severity: Low]
+Should the note about the ongoing VM_SPARSE series and its Link trailer
+be moved below the --- separator?  Temporary merge-coordination notes
+about an unmerged series do not belong in the permanent changelog.
+
+Also, if the Link trailer is kept, it should use the canonical
+lore.kernel.org URL rather than the lore-kernel.gnuweeb.org mirror to
+avoid link rot in git history.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203165513646NP=
+jqNhu4nc7m3b7zg9wRc@zte.com.cn?part=3D1
 
