@@ -1,102 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C9B9606A32D
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14D34606A69F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:43:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QrNfMN3I
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=my3bbns5
 Received: by kanga.kvack.org (Postfix)
-	id DF9D66B05B7; Fri,  4 Dec 2026 03:41:24 -0500 (EST)
+	id 328656B05B2; Fri,  4 Dec 2026 03:43:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DD01D6B05B8; Fri,  4 Dec 2026 03:41:24 -0500 (EST)
+	id 2D91D6B05B8; Fri,  4 Dec 2026 03:43:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CE6386B05B9; Fri,  4 Dec 2026 03:41:24 -0500 (EST)
+	id 1EF7C6B05B9; Fri,  4 Dec 2026 03:43:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 73A616B05B7
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:41:24 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 15CEF1402AB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:41:24 +0000 (UTC)
-X-FDA: 85505656488.06.2357EA5
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 0A10C140002
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:41:21 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=QrNfMN3I;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf09.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id DA8C06B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:43:41 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 50DBC1202B5
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:43:41 +0000 (UTC)
+X-FDA: 85505662242.04.132AFCA
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id A49F3C000C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:43:39 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=my3bbns5;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796373682;
-	b=fItb2MbpmZwFrtrICcW3Wv2MxIKp+vxoKArDIOZ+HfDxhzAZNkpCeakkO5wIkH/pQFJX+x
-	lMs8UI5VkEBfiO0B7GKgeAszEwelRWeG8ZqcuSs8FDYL3O0e7bQZMIF1s1r2ex+nuzF7mr
-	HuXM1to5akT/ldegscc9qwV3zadVLOc=
+	t=1796373819;
+	b=MYwunFBfXh4kYI7Pum91KNbSbBLdgXI1CFJk50FCTKR/9wlgG2Ld/W5hMRrH9ENLrP2cUm
+	d7rz9vgH9djH4Twr18dJhm8RjMLqXAzqu4fys+lO6YdNR68Bfu3+B2DrOTTJN7s+tNQIq9
+	qjteRW5C42sti3y8zYYfN5yy8cVgd2g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796373682;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796373819;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tcxMrNMG3Eto4+X/ag3gBwwiTviAZTtmJzv+/DrWZXY=;
-	b=8ac3VFvSpTPIKzw90wLavDa7ov3WhDgb9bfDEDFl5eaGrHWEx0gc1IymzmjoO5jCEcIvbT
-	Qx0K/xEcAY8KNWE+GauxqTOkwb6BAd+NU4e6YD1Scrvs8eBbDoCWGmm8fDplkPW8iC13VJ
-	euAGoTSM2QC0eQGCFZSfHr6P2F+3VaI=
+	bh=+8bNnHBOWcWE0+qNHpXZEWVzsCfbPxSIoBBdEEBeFW4=;
+	b=WkJYMJaLSezJbZtN9ulgxLujjXLb+meyBu1nlpp6Vz/xyAaSOlV/906waXt5diARvjBvls
+	zAJgcCH2KrA3UUW+pPs+pANMdVxINNDghvZIcJsEQSo7rRmWqhCMoLwCFHp3ycwuBnWFZT
+	iSSt72++yE6B99rYfNGyo0cokfP3VI8=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=QrNfMN3I;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf09.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 695A214BF;
-	Fri,  4 Dec 2026 00:41:18 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 87DD83F86F;
-	Fri,  4 Dec 2026 00:41:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796373681; bh=lo6PfaZ1Tel5ejrq0jGig5IoLn1MtH+3KjnvE57ObqA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=QrNfMN3Iw0CnxNz6ZYFVWCPIpNyElt1IG3Kdrbpder2jqxaxXBnlOo0pORBnfSBUh
-	 ZIJpKLKbMldQsRlXQsKu+iNfwjI162gaCUAgjzRIsge7RddoqvD6g5jXwzFiFrx/qT
-	 LX1AwELK53FmX0j/LCPiX2gRrRKCZaS0f8qQjZXU=
-Date: Fri, 4 Dec 2026 08:41:16 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "Liam R. Howlett" <liam@infradead.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-	linux-mm@kvack.org, Jan Kara <jack@suse.cz>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Harrison Crosse <harrison@crosse.dev>
-Subject: Re: [PATCH 2/3] mm: gup: remove unused argument in
- populate_vma_page_range()
-Message-ID: <axJ8rKrv_3kVDc7x@e129823.arm.com>
-References: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
- <20261203-infinite_mm_populate-v1-2-da5f1bccb3a2@arm.com>
- <3og3p45fvxyq6lzumt6v4oncaeg5ramgo2vkyaoggjiehql3n4@egk2i32d27f4>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3og3p45fvxyq6lzumt6v4oncaeg5ramgo2vkyaoggjiehql3n4@egk2i32d27f4>
-X-Rspamd-Server: rspam11
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=my3bbns5;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 86F0341663;
+	Fri,  4 Dec 2026 08:43:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7DB1F000C2;
+	Fri,  4 Dec 2026 08:43:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796373818;
+	bh=+8bNnHBOWcWE0+qNHpXZEWVzsCfbPxSIoBBdEEBeFW4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=my3bbns5UC0vjNfugL/Y9aUc7LCj0C11mwcvrKv47WKC0nS3A9/TSAZ0mP9V9Nsl3
+	 hT4kEU/HOcqYShimskK16dI1+E2gXWGeBipGO2nJwboyhJ2Yod5+kaQC7ifp4zOnOc
+	 3OR3sCnIgPj6UpFxlwJau3AkbqYdHCwfxaxFm0AYciWYTUyZ59yf2h6H6C13aUc33y
+	 Nw/OaTdGX5BflIuQDfAiozvcOMj00MeHqSsxzCNNqBWmGwLUVxJf6cVI5FzshrQYyg
+	 D8BaseGmfbodD3bUzazznxHztwF8P6Mp8ThIPtCR5sXKcpYfQZAWmjiBncYV3ZH1pJ
+	 RtxjfinWPShtg==
+Message-ID: <sashiko-outbox-249422@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Naman Jain" <namjain@linux.microsoft.com>, hch@lst.de, david@kernel.org, axboe@kernel.dk, akpm@linux-foundation.org, viro@zeniv.linux.org.uk
+Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org, kbusch@kernel.org, ssengar@linux.microsoft.com, linux-mm@kvack.org, linux-cxl@vger.kernel.org
+In-Reply-To: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 08:43:37 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A49F3C000C
 X-Rspam-User:
-X-Stat-Signature: 6x8tmgccm95nj7aoyst7tebdfenhf57e
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 0A10C140002
-X-HE-Tag: 1796373681-541858
-X-HE-Meta: U2FsdGVkX19EfMUq812vbcasSYGGmng+KV+9bT5PoKonmtIcb+MofqzkUPhe1xAhVuIyESh/2bqdQTUZqD+2835i1dNV8JA2KAm7Htdhf4LKIC4ZfI+2gzU/2fIyklQs7TCxMUVsx7+5zfnLmtSru1Lm3l54uAsi8WCbVqEdeCAtVdx5IFuIzmOByH5wk+09eKIGe5d85aJomMCDLo4lKLoM/RLsOPXP3rekk4Pg5Njeq1SH/K6sVg15tahXfsllVbz2Nj7ihlLwyxxhH+qKrU20bwm4OTZlwLLNmizhjlsog9Xrl6ESCTsP9t0Fmt5rV27U2kh2afJPQGotAcgyJ4kGkVq+TQEPMW87ANlSBOjsfdbv9qV3nKhLq4bC2jCWeSHRDLXPtwQhgLa0rkkKk6kzdRqmsUtl4Cwl4K0UDDHlireBoAtsRl3oo9mZHPLALwK+wS7uohvue3aVtbqV2LOxv6YsVZSrRLaNzCZTsQhdKjqiDGi0QYae8UJ4OOGfowYp+UAMZ6fhyQzXCThh0h58r0H8Oo9cfbzWJkU4gfTpoHmMvbGOovaw5kQd8bBzgTpCgFcQ9FeOPyw95GmCDUj6sIzbBTW6WjlHyxuch5ENtbpaKScCWLAl7WNS3+byrmXu8vXgA4FuSqLZw/6VTtpqG0QX3cBOWxxob88in4F6x1PyoYA8HlAeguGY3YiucMXhrouO8Qt3P1UzHo2F6ugZG6BDacmssyy/OGTwWIql2dtK04sUsSpqmDqOVE8YamYn/bFPUcqcff0E7A/wN87DeUBskwkhSAi8pst1rmJU7yn40NfBjybfhYseAlgB8knbzhVWEYUsPUWFfb4609oncY6QkGvxWWSsxZhNQOLBDLF1rFtWehOlXWERBpvqOiGLa1s9SbRM0vcupNd0AszFo5s7sDHmrGDjcG07VltsUtV1mWz+SDU2X2NSfxw3YuWYJRG4imyMjsJafSo
- aGy2oiy0
- aq/Ts2IQ3hfTB/z8fxNiWbpnEYnwH9WQJpgrVHp1CCeCH91nsNY2fPQmkxqc9dApHliafkJ/XnsS89sl9mPbpZYYscCloX4NoO1IpqB+5izVxIikw/jSiEk/TPR4HA92OvO/6xI9Uk+GqYR7Y1Brj/qyEfS7wqmiNQX+iMbsNftRNAMBqMM8LuKtsfDpYL6RCz3YhmAP/e3gs+obvQssGefEnzG3/xDlXz8f2S5vVP4zRUYF9+NVEma+aV5JKEsuVY7ygBRiLTpz99CPVVQe5wkBUJseIRkosO+aWzau/yWM8Fd1PAhzF+6VqG4QQVJMRig1XhpBYmRyxHit+h2NrvTzgD1eTA4zu8y2bBizLZ8JFkA+BEfpWL4m2C5odTQf6CmB7nEMkrUeL3BNcGUkHqnisUr6vL/IzZx9gEw2YMk3vnoES5xPL3p4O7YQAHs42lNsveaC7sBkOGvfBUhqgu5W9JIu533OeWrvAykDfIli/SdnpcWYQRqnTssqn/4oLQYAnF1To4uJV/72LSMPxV+LTXy3waRyxaCAuV9o5okFq/uqkeElY9h+c0ap6mVzSGxPF
+X-Stat-Signature: zat3w8hsniz1fku84mhpmcxmbehcpfiz
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796373819-51842
+X-HE-Meta: U2FsdGVkX1/5bU1K73kt6raOMs7MPfGMaodHT5/FHIlPCeXGf9TNbLnbiRgcvWBF1XVHIqLKktcOcgRYkxpyQCjP72g6JR93KHjbxXXbK6wHHFDM8CB7mPUY8M+KLA4ZRT3xSIbWPN+l7TZhS4gLezY9KjTibKFURfvlUOKjoCPS+Fc9/iHNrGiUioysHPF5gWJxBpeRDLRu0c9xAtoRw5cxc2a2gZJyIgiZs8ievM6BVOol1dcaJOjqjDmromOApIYvEtSoKuDqiJqi5hAzJFfDV64WuVe+M9hiVnJ1yNa6GeRkDsLzMJFfy7frKYs5b+DxVprvW2eHARqilldrR5ATq2WdftWD5pDIpZkbux2Ka4skDcjwXCi+o2T+kUpejJVls/kCV5MDrZaEnrgF51K0/nRNh4wPRn5blz61WV6nCVVhsG8CBp97+V2Ki5xpQtPQbIMPNM6hbOsDzEiKdMj/d8SkacuUaA2SrcgYC9Dv3SmWl3zRIggYyCsA09SoDDjOPj1q4a2pkFPB4H0H0bMeZ/KYPzAFWu4OgAekgkyOorJXaU8/tuzXCQBSaRYED0ljW13oNkgK2u9OBCvOgoivQIXscdRDsiVnUuZT9ReW3wvj4vp7SVKMGUPHUhXU9OIlXl11n4pFJRHdl6t/EH28P7uBdghMt41hKKyxaS9B4Y5woulB//yO0GGxS/p7+3u4OVAcvC1wzLyVIIpd4kJLHGH8J3BA0sVnR1NagGRqla5sCebtv0Ws2F/OQl/og7Us1/apQw/aCm+CIuJsSlMxghh7Y/ajftNa0Bx5Z/QFPqmKlWBsvKMsMPSfjzT6qkiaAMFmkvpyetgvR/mhz6Ztxsw2Li42SjtQDkZuSKKHJlvTY+uZeVdmiUIDnP9bSediv0va/77JvCKA0JoCUcFVUbZoIYqjzF32nE2qfkS7XkGQfG7wJnfGHgrs/fmzZpoiGPpknlkAJvf0D0b
+ 94+DtIar
+ c/bRngyBYCJgrsrVZLi6mXgefIflKuB4+FNv8QLy4AJGDvEJNGopjsJqKI2Oc7n7t4C8M9xaMnw4w3SG4R0+UdDccl4sDF1P288vGb00KRgWAKRJESGLp0hcI323HD7ZHugZXxf0diLKKsFr0VKh0WVSYuglEWDYXuczSGvqoNy/hJkKxUaV9wtdPmpu8KOALXn0b6QExaW0bMMeCNWhrV0lYU+DpZw9eg23DgsQIselFfWJjbdmDs0vla5dIIbvO6/nNbKC9M6hut8uyXMjzkN5pUif9JWLe4NZ1kZ9orlOAITWFyaczRtkcoZp96j5sTI/AatSTuaytQO7RwvYEINmXvPYjJBp4U3hnft/iFDrjxkrEXk9HD5AP4hfDPtfY+1Vps8yJ6Pshqn0AAAXNp3dPDOUabpyWPNApqrgHcedd/EvNhzrqh490boIT+z11Eljo0/61r1h/4KXyZWprA8kFLwPHSTCFe3Rkxmdn4d0/TMiVKLdrOkuLQBmo2UvzWhcfjGDyhw5WzddotECFrw5ToBHduypVH6w4hZfrFPJlVaTgqKRzMUM3nqsOejBc2jG1YrW/2BeDk9kMNMKNS9qSPmgNd+6IC8r5N8R6yWmOCOMf/SQVLum32HM/lquFrtSjDlr6Lyaai936bX7limoRux20vv4gcI/0uxz+aOfDclz7PhAEcVUYCz6HlYWmyL7z6wdj6sAxhv7LMAS+vIE4jg/E0tlETCf2Y8XXQKsN7p4cKLvTZEqs0CMG5EJ56rModlk7tb1hd9VL0ZMgRW1TaThSB7/cUkM/wYqLiixVjka+4FTmZgVdcpS5n4Vxq5sJTOJlsW8nmGUVzdZa9jKsbjVVbGpQ8OpPsb8ch5W79drb8Aew/v4Qg3NEwR1mEJJk
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,104 +91,63 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 03, 2026 at 10:28:55PM -0500, Liam R. Howlett wrote:
-> On 26/12/03 03:17PM, Yeoreum Yun wrote:
-> > Current users of populate_vma_page_range() set locked argument as NULL
-> > always. Therefore, remove locked argument from it.
-> > 
-> > Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
-> 
-> Nit, the argument is used, it's just always passed through as null.
-> 
-> This also sounds like you found an existing issue, but you've removed
-> the last caller that used to pass a non-NULL argument here.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] iov_iter: inaccurate Fixes trailer cites 38446014648c instead of
+  12da89e8844a
+--
 
-Okay. I'll reparse the commit message.
+commit 41e8c0f2dd22c3f923973ea161eb22f302ba5525
+Author: Naman Jain <namjain@linux.microsoft.com>
 
-> 
-> The code looks good, though.
+> iov_iter: Allow DMA-compatible device pages in bvec extraction
+>
+> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+> in a single bio") made bio_add_page() reject pages from different
+> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+> with compatible DMA mapping requirements.
+>
+> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+> compatible zone device pages") allows these pages in separate bvecs.
+> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+> prevents physically contiguous bvecs from different pgmaps from being
+> merged into one segment.
+>
+> But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+> without checking their DMA compatibility. Direct I/O uses this helper,
+> so a non-atomic request submitted as a single bio transfers only the
+> data before the pgmap boundary and returns fewer bytes than requested.
+>
+> Fix this by moving zone_device_pages_compatible() from blk.h to
+> memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+> zone_device_pages_dma_compatible() to make its purpose clear.
+>
+> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers=
+ in a single bio")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
 
-Thanks.
+[Severity: Low]
+Should the Fixes tag cite 12da89e8844a ("block: open code bio_add_page
+and fix handling of mismatching P2P ranges") instead?
 
-> 
-> > ---
-> >  mm/gup.c      | 4 ++--
-> >  mm/internal.h | 2 +-
-> >  mm/mmap.c     | 4 ++--
-> >  mm/mprotect.c | 2 +-
-> >  4 files changed, 6 insertions(+), 6 deletions(-)
-> > 
-> > diff --git a/mm/gup.c b/mm/gup.c
-> > index d2ff0b667e37..4c0d00c37c21 100644
-> > --- a/mm/gup.c
-> > +++ b/mm/gup.c
-> > @@ -1966,9 +1966,9 @@ static long __populate_vma_page_range(struct vm_area_struct *vma,
-> >  
-> >  
-> >  long populate_vma_page_range(struct vm_area_struct *vma,
-> > -		unsigned long start, unsigned long end, int *locked)
-> > +		unsigned long start, unsigned long end)
-> >  {
-> > -	return __populate_vma_page_range(vma, start, end, locked, false);
-> > +	return __populate_vma_page_range(vma, start, end, NULL, false);
-> >  }
-> >  
-> >  /*
-> > diff --git a/mm/internal.h b/mm/internal.h
-> > index 2132dd593b44..6d1dccd03284 100644
-> > --- a/mm/internal.h
-> > +++ b/mm/internal.h
-> > @@ -945,7 +945,7 @@ struct anon_vma *folio_anon_vma(const struct folio *folio);
-> >  #ifdef CONFIG_MMU
-> >  void unmap_mapping_folio(struct folio *folio);
-> >  extern long populate_vma_page_range(struct vm_area_struct *vma,
-> > -		unsigned long start, unsigned long end, int *locked);
-> > +		unsigned long start, unsigned long end);
-> >  extern long faultin_page_range(struct mm_struct *mm, unsigned long start,
-> >  		unsigned long end, bool write, int *locked);
-> >  bool mlock_future_ok(const struct mm_struct *mm, bool is_vma_locked,
-> > diff --git a/mm/mmap.c b/mm/mmap.c
-> > index 7618e72766a5..4b104217a153 100644
-> > --- a/mm/mmap.c
-> > +++ b/mm/mmap.c
-> > @@ -986,7 +986,7 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
-> >  	if (expand_stack_locked(prev, addr))
-> >  		return NULL;
-> >  	if (vma_test(prev, VMA_LOCKED_BIT))
-> > -		populate_vma_page_range(prev, addr, prev->vm_end, NULL);
-> > +		populate_vma_page_range(prev, addr, prev->vm_end);
-> >  	return prev;
-> >  }
-> >  #else
-> > @@ -1010,7 +1010,7 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
-> >  	if (expand_stack_locked(vma, addr))
-> >  		return NULL;
-> >  	if (vma_test(vma, VMA_LOCKED_BIT))
-> > -		populate_vma_page_range(vma, addr, start, NULL);
-> > +		populate_vma_page_range(vma, addr, start);
-> >  	return vma;
-> >  }
-> >  #endif
-> > diff --git a/mm/mprotect.c b/mm/mprotect.c
-> > index e18d4e12fc34..209efa869174 100644
-> > --- a/mm/mprotect.c
-> > +++ b/mm/mprotect.c
-> > @@ -851,7 +851,7 @@ mprotect_fixup(struct vma_iterator *vmi, struct mmu_gather *tlb,
-> >  	if (vma_flags_test(&new_vma_flags, VMA_WRITE_BIT) &&
-> >  	    vma_flags_test(&old_vma_flags, VMA_LOCKED_BIT) &&
-> >  	    !vma_flags_test_any(&old_vma_flags, VMA_WRITE_BIT, VMA_SHARED_BIT))
-> > -		populate_vma_page_range(vma, start, end, NULL);
-> > +		populate_vma_page_range(vma, start, end);
-> >  
-> >  	vm_stat_account(mm, vma_flags_to_legacy(old_vma_flags), -nrpages);
-> >  	newflags = vma_flags_to_legacy(new_vma_flags);
-> > 
-> > -- 
-> > 2.43.0
-> > 
+Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+in a single bio") only touched bio_add_page() and
+bio_integrity_add_page(), which 41c665aae2b5 ("block: relax pgmap check
+in bio_add_page for compatible zone device pages") already fixed.
 
--- 
-Sincerely,
-Yeoreum Yun
+The separate check in the page-extraction loop came from 12da89e8844a
+("block: open code bio_add_page and fix handling of mismatching P2P
+ranges") and was moved to iov_iter_extract_bvecs() by 91b73c458182
+("iov_iter: extract a iov_iter_extract_bvecs helper from bio code").
+
+With Cc: stable@vger.kernel.org, the current Fixes tag targets older
+stable trees that do not have iov_iter_extract_bvecs() and already carry
+the bio_add_page() fix.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203084315.3776=
+182-1-namjain@linux.microsoft.com?part=3D1
 
