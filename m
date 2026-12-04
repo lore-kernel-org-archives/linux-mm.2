@@ -1,102 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C9AB606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 23:19:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92318606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 23:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mv7lWQWY
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HCEeb02I
 Received: by kanga.kvack.org (Postfix)
-	id 7296C6B05B3; Fri,  4 Dec 2026 18:19:23 -0500 (EST)
+	id 3FCA96B05B2; Fri,  4 Dec 2026 18:22:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6B24F6B05B4; Fri,  4 Dec 2026 18:19:23 -0500 (EST)
+	id 3ADF36B05B4; Fri,  4 Dec 2026 18:22:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 57A556B05B5; Fri,  4 Dec 2026 18:19:23 -0500 (EST)
+	id 275406B05B5; Fri,  4 Dec 2026 18:22:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 1FB336B05B3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:19:23 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 033DE1205FD
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:19:20 +0000 (UTC)
-X-FDA: 85507868922.14.7698761
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 1FAF240007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:19:18 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Mv7lWQWY;
-	spf=pass (imf07.hostedemail.com: domain of dmatlack@google.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=dmatlack@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9BD846B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:22:52 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9BBD6160656
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:22:50 +0000 (UTC)
+X-FDA: 85507877700.22.373AC8D
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	by imf31.hostedemail.com (Postfix) with ESMTP id BCF5920008
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:22:48 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=HCEeb02I;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf31.hostedemail.com: domain of dmatlack@google.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=dmatlack@google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796426359;
-	b=qlwUxXVjJTtx0eXZUFUXkE8ZhS9Fb/M4ijps5TLbW5ADrVJNfrcRHTLwheCB7nYR/013XE
-	mOAXOXrideSq4COHP8rCxROBOL2BMoGAHdq5jnawXaNylwWKA602Sf4ic2rR9fHvJJy89F
-	xsc78ju0tMqq9FGo0e5rJdOCdm9BSJE=
+	t=1796426568;
+	b=m4MSLt7yGBS3/ypgVEvGaRgJb5QqKjLOWFP8zUgF2ZPiB4WLgHIXCbDmFNB0GiZ9+/Tf5/
+	NbATA647CY/UjuWtPmjh5T5E9leUW9cb6TctuVZkp7Uqbn/mivMfZV4asmCBvdtqtu+XRx
+	7UxJzLAkbEXs4mRHJV5NxjEr5UkLUVE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796426359;
+	s=arc-20220608; t=1796426568;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BU9jcQblcKB2wLI25o/UXrd5D8l9ELFkIu4EJD24G3A=;
-	b=CkL8e46MmjJPQi/bli3GL+has+B7EPP3KABIQR24Qkro/dfzCa1fU0xSVag1dWe2lPdojJ
-	2de7ytqXVP0jsyEOlgK48Z9HzHjgui64Obaetxh9QOZ3/+zBNiZRGvpqzxXM+fQ8tk5Xrv
-	ptJ111YyxuvbYovbhOekvpmGBZfrgIc=
+	bh=egEB4tqKAmYu1OVv3TLkXydv5XcabfSGoUbOmkXHZ48=;
+	b=CdiZJa3YZxL9LXvfPj4tJrix3FomTpMhpEvgfclmpJDzgTkWh8QQUJgwrVq9uYlNGMCgnt
+	PU4/Hs6buRlxBrX5lh2NHpS8kppqbpYhh6W2huLXWFPsdONfJH1UIReL2YUfHlwBTLjgcd
+	rLRIMYSj+hyXgHLU6kqBwLxXYtKuhzw=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Mv7lWQWY;
-	spf=pass (imf07.hostedemail.com: domain of dmatlack@google.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=dmatlack@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f01f296937so11270845ad.3
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 15:19:18 -0800 (PST)
+	imf31.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=HCEeb02I;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf31.hostedemail.com: domain of dmatlack@google.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=dmatlack@google.com
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b6b22be970so664391b3a.1
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 15:22:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796426358; x=1797031158; darn=kvack.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
+        d=google.com; s=20260707; t=1796426567; x=1797031367; darn=kvack.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=BU9jcQblcKB2wLI25o/UXrd5D8l9ELFkIu4EJD24G3A=;
-        b=Mv7lWQWYoJTfVLlX030/JtBrVEGmqVAct8Ze6nRXRQWHWSbf3jgN0xvuYq/u4AFbFd
-         zVRJtk6G53KeIaZgOuZPKlRKBym/i/1EijdFQP0qH/2ZxLUyI1lnw493knJhF2b9SnE3
-         V9m8SDb4DzhX476RdojjgO6yobXFiTzpa1MEdHn9zjDFD3IL0/+5RfvvR3DtlpNSgWld
-         IpHVMmkJ9HKzU0n0NQD3ZU8LvSuFeyJ94wY3D1SnsoDjLmpaIXJWCzUzAWALlMV3htYY
-         UDGgZbFbyAkBWFEYfkjm97QUSG1GsAHZSyHXZ7wKsY5zXTywUxgr2tbrK04YKDzWlig7
-         xQ4w==
+        bh=egEB4tqKAmYu1OVv3TLkXydv5XcabfSGoUbOmkXHZ48=;
+        b=HCEeb02I17cU5FATYf9g+Jqvc8ul10P6BFZa6gZ30gYrxKMjWi/IyRWdmfWh7NKzyB
+         UQlB8lFL11OaH4y7vItY7nRu2HVa5Fg/w2BQYTYuQTJPO7JeKSNns+aSErvi7wpyjSLg
+         rNaBTZdWqJyku5vUZzAxKyehQ5L1jMA2fAOMiZ/nB9FAGk8wGSc8wTPW9m6Y95NuhOAo
+         79l/KUPUuFUxutpKCIyYkIdaLytVPdqqRNDJlrRgFMwPOAHG8XwD2ZFgiVJQ8KSFebqx
+         RSuZwVmQVMtDFYxP4ynuE4I30v3+u2xPqeMh3ILRkr2GohPwUwjIiGst4iamXzDwRat7
+         xHdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796426358; x=1797031158;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
+        d=1e100.net; s=20260707; t=1796426567; x=1797031367;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BU9jcQblcKB2wLI25o/UXrd5D8l9ELFkIu4EJD24G3A=;
-        b=MzRUWqC3Qt7bf3JF/fEOwFj9Gl2oqQJ/3gTMP4WREH4N/SQ7E0pQb05sPpgKByK7Dv
-         9rrmTDnrhwX4+XWsWpw8fqroRdFxSeQQTl6eURJ8QvvoR+FWhxEMPZn29gMvoJF6+RSJ
-         V9xG4pmVhCqC4b7FLgc92PYgzSL0uGnSX1DILlA3+5tsCrX8fXQ5M1lO08NEzYXJRy5r
-         RhjWr5ddOpiVtQMD2LwlYGVwzYewxn9X6MD8yaCM5m8FrUxEx3KzjZJ3aHc6AxDnRBbi
-         Q6WLKwz8gKCF81QT7NDGLlcl9h2b+qmgAXUpzv2TAwaD61qCSWShBpZOAM9fQA4JI3+0
-         LMJw==
-X-Forwarded-Encrypted: i=1; AL+hErGFegZfSXJFs1v5+q1O0WcL370UeHMPFIvt1WmWuAsGhY9OlbZqjwDkSI+GHUMLFsAWebDpeLg1fA==@kvack.org
-X-Gm-Message-State: AB4q+uFBjAWFhnYdHMYg63xa7L3UqVs/xBptkVGeGYV9oYbZsP8HcGzF
-	rhq3FW0v2HgKb9Uz+e/v/T2PTYCUT6zYtIdncHOU5XwCOlH5ZcdrNV4wre3RRzwX3w==
-X-Gm-Gg: AZFdTZeeq/gCYrEyvGszOqliK/7dGzDdWLEiG7+dZnyM6RKPL89ZQvbVFiBtX6EDDCD
-	1GbNd+RrLhBL79LXTecbaSGrWvD5ExOLNS/JiNGIycELa/hj/g6Dcqp5AQAbUPkdKWZNAEJH6m/
-	gL0IoPLZYeb4DkxwoZGJkAOX+HzAdpkjoTB+eQpsBBgY+RLWohA7ZVnVFDM4Bulyl4jzi7rxeN3
-	mAMOflHQJL5QqS3Duttuz57e6cOMYafxUYaer6rcuKQlG7t4RXR/XjVG6bNheh/s2gapwVQxuCk
-	E5uBJAPYtfCGwcTK6K16UhyBfD3TaKZl+uVJ27yVdhP2uHnYUBh4+kHLJ4BwPsGZOurf5J2iwyk
-	XQzTImhYOvrnsbkPcIFMF8GFe9LdvBtHJb+kukWKkKhckz4fo/F99APUdKmj2cc10X5sicc32yj
-	xpRx1xUUr9TDSUMPgYuWVi2kpv8Z8HIZRe/8D71Wn4jzuW4WJJIcPBqQc3Ok1L8O+l+ygY+g2ji
-	8yGvkz03MYhc4XvSmyczm8/ZIQ+sVC4lWjTTX0Tt6nvpPkOa7s+RGh8EVgiBfKx5qRuYn3OAhbR
-	HXkPSsvHjf+FxZPV3pmyA+qF9bs4IfGbzW0VeuwFoAPLPWHximXxdKAeHi//pX7D
-X-Received: by 2002:a17:903:9cf:b0:2ef:dc24:c71f with SMTP id d9443c01a7336-2f1ba22acfcmr32820355ad.56.1796426357407;
-        Fri, 04 Dec 2026 15:19:17 -0800 (PST)
+        bh=egEB4tqKAmYu1OVv3TLkXydv5XcabfSGoUbOmkXHZ48=;
+        b=0xbn51meCtsX2gHrTzMVWJ9vyn+oVc96BEGKOcDLFqlTD7C6t6wRc5nmGR3qj+LoOL
+         vWY0Davonff004FKGY3ssr15OG9fOI/LHAFD6BOutsy0Xd3CQj3XpAXISpfiMJknDCKW
+         vSGjqKbErJMx4V8AuWRXZluZyA0R1jSt/wNk/gef02SCqLqPdrWJ+n+B0EZj+Zocf8+i
+         ZyBVW5RXeyXTW08FHV2KA5N5pzJHSF+nzO1FMpLlW+S7Ii99YvtX9lVm0U2ZJn0f6dYt
+         2c46MNv6WwxMju5//UBTZ42pg+bBellJy1cHz7fgrGb0DRMD5OPi7eleFAL0RPO2mOPH
+         n5eg==
+X-Forwarded-Encrypted: i=1; AL+hErEGZMQ6BS5wfg2b//egfm9DkG1nDPWE3Hyr8wFhyRAcaNEVbVU/yq1lxhITOvHrPdlhNf30ja6xtQ==@kvack.org
+X-Gm-Message-State: AB4q+uG8yageHKf31+9laRCT6ijO4UTyzx5d7wuGSluPugJlpT3ZcB9R
+	SSGqyE5y+wtwdqvLHXi0DxMyZN/9jk6gHW5dAXWa5yAEGdj5G4tF7jUxjxikfBbTBQ==
+X-Gm-Gg: AZFdTZeutHojpmKYe3Rml3hJoFJMQ5XiP48sBn3TTkg5DNVrkz4ormS8I9uA6vwy0yZ
+	vWeGCLmgK145EB7eqJGv0V6/AUu6Fl/gLdNu6PL5XWOJHsd4u95/HHkBKZzc7oNydLsyo66L37D
+	2xp0DZt4TWSHwkgfKCunS5OsJ+WcUVxpxnmAQMoDV9qZTQNbaZtZRUXF3ecaQINpKXN7ieMy26X
+	4F3m+Hd3Wjyyt1zkgZTmkS4NvMoo+Ij93/OWPeSWd6q1hlmME7nsH+egVDOPS4arBEqYEz6VX4e
+	QUHwFR9ai1dWgrfZ09WQdVZ2TguRI9XUg5kDPz6nJaNSLwQUoFhVYFYLRqXobW5dlD6VJOvybqr
+	JW9k2VjiBErYPNstrgwzXgw9s/BAdgBTZHF2tZTq+AFjiBnkhV7XjpIfVZqKlxki2xzdLYdfTvT
+	VEZzF5spUrHJiy3zvFGwB0XR+n2WDBq3PLfhPm8tnfdHOVHpwigLK4SFC8sNq/LfPiC5gXgEO9z
+	Co9YvDz4mZzGwjS/CoTOr7SpvIdItYd+883aT0g6UXYOtT65JiT7EYYFSOoiPrO/RPniHo8zuqz
+	rvA85F3XB+RxZcaz6Q0HqSWrtGwpQ79VDcsfwNl8vyIAO3Zfvl8qZ8YDEpmiVv9sdHBWwCHEtdV
+	tJJQ13DYl+Q==
+X-Received: by 2002:a17:90b:2d81:b0:3b5:35eb:5ea4 with SMTP id 98e67ed59e1d1-3b5e06a6759mr2859429a91.55.1796426567083;
+        Fri, 04 Dec 2026 15:22:47 -0800 (PST)
 Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm19387825ad.46.2026.12.04.15.19.16
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166af840sm651056a91.2.2026.12.04.15.22.45
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 15:19:16 -0800 (PST)
+        Fri, 04 Dec 2026 15:22:45 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 15:19:16 -0800
-Message-Id: <DNCBZV1ZN5K6.1MC04V06PFBJV@google.com>
+Date: Fri, 04 Dec 2026 15:22:45 -0800
+Message-Id: <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
+To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
 Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
  <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
  <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
@@ -112,24 +114,22 @@ Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
 Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
  capability registers
 From: "David Matlack" <dmatlack@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
 X-Mailer: aerc 0.21.0
 References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-3-dmatlack@google.com> <axKvTxQBpof4aS5u@wunner.de>
-In-Reply-To: <axKvTxQBpof4aS5u@wunner.de>
+ <20261106004218.604799-3-dmatlack@google.com> <axL-e_DkBm68Osg4@wunner.de>
+In-Reply-To: <axL-e_DkBm68Osg4@wunner.de>
+X-Rspamd-Queue-Id: BCF5920008
+X-Stat-Signature: pgnjnzub1174umm4xujxpucewnxn95pg
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 1FAF240007
-X-Stat-Signature: pekgmwdscz617mrg5a5c8r5cfzgmps54
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796426358-434407
-X-HE-Meta: U2FsdGVkX1+pPtGhJO5pXHA5wf8MvzOvSg66vAkJY0SCWCX8QrszClfS8pwPSMYRkyxVZ0rz7w6/TlKAlafyqMAJa3A2w+1zkT2P2ZwaF94JAntGk/pKBU6jMkrY26Zy8SQl5J2pUY3NEKgBwKKrJaSegVJabbY40Bw9y1MNlNOe7WObuZtncPDwGhVDwbxowuEvdj5hMsHab4Ssz9W9MzEJq/Ckl/HeKlzaT2KATYuA4prLiOHkDwasUAF2jkaZgIid1WFju85aztvkgcp1KBKOEy4kRnlA6Q9tblxxc1dqe+2IgihraToKNQRrtlffBuFoEP6qS7PJHQPvwPfINoSfGspJ/wmwAzI5EsJgu6EyijczVqQqdqqO79tjnlu0qcaFQHYnN2LoQYC7JdkpexYPxyEp/YV7btIiSx1jOfXsWk3XFciLRHsuqA/DyQtKuMLfH4jekJsD8fFBK1O7NG2IrNmDZ21U/gLhzPqO2+WrJUWhFKfat9m+JZgkGDy8aWEYLnKZY3f1wLCjNOP9O4+S5O3DdSv4aFq+BEYPY98L7zYvOPCXv3y6T6iDsv6WuXAoY8UTCjc+nVmxF46rOJvuPT6jRUhS84kEibx5gxfmKrzbv4WQXEHAkinBXOXcOTOva+o3cMkYB3zKl8FUZWKpOcivwe9ePgEVMHpTQyxzmdMiGRlyvUZDqL7kNtqYn54cmnQu9lLrbdG2DdsvVyPSZzyVb0q94LKiSW2/ISC8PjQvweJqPTnJ4zhMEl2LTRdeizRpjaObT0S+rexWRGHFmXXXYKdJ/Nb1Vs6Vx5lWCLiQvyaY3kYliF4nNCgSQgfE+972qSO6+09bn0jmcnfpVtKyQPr14j2wQz/pZnrs7jAy55uQuevxVrCq7uJOFixCZNaWwPvAzUVABpeQkq7RSlhttrhgEIEqpILIHcsstxezgQJeGSdBE6M+Gk2wjGqhevDft12qTxwG0MD
- fxMiWbuJ
- gl597IUBz4JqLp+chYDb7WTRv3xMmDPkAtX2jxTCzAKLxihkBleGuFQHcMgU1Vkv3diAqW0+/TSOQPLhFL/aWGiog6b4hrbqr4I3v8fHb73hRkYx7Zz0620V0HitnJa+2n/K1hFUIo8df5W9DhBWmCe3wB2dv6GcxL47wSCtaDwdYwhxOmH276ocS3GV8kST2zOIZOnQ+5zGPgUMturIM626SFeTRWbzL/0AtViJpKSLE76bYRlsYtmvEynMu9caiTANAYmjEEmAID2mrq97+aLWkUNq01g5Epmknd9x3DB+xVh5DlWqja4dM3hK/o5u0rU8mDMYVKqgVCVs+CY1XE6HcMVgTb+9S3bqgEJijDDfLMyGzm8yHErhfbEHnfRrHvRbS7HyTlcxT6f12zPLfpovoVwbHe54OzmlN926iag5lKBDc/MK2g91eNSbx4MyDWU04ThRKO+BOVastzxmzz0aru2Fl/++RMJBGJbAsZS4co/egxISAHdGkCTYXVAHyBf427Nx1+UQfEjeupt+jlAblURzBTIh1fklgZyTwKvk8EUiOjXJNVwZfEFIzkIV+Ds4+neBDxFf6WQ39gD/YZgoh+Dg0dZSwFYyks7lSLIIg5Wnr3GoV6HQvvg==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796426568-785601
+X-HE-Meta: U2FsdGVkX1999VAv2miWIloygKUOWViSPR/pZvpLpgb8/d6nXALz+W1Xr2z7U0rXtC8MabfVKD5l6AeUH1k/O2BxlmRQq0mvqJPcAyIYfsmZRJcb3F0sic8OmhwL3SznKdo1zHplZmsAl7tAPapwHhycYkEW6EbWGpJ2e1THah8nzg6mhQJukoXHO+94QinvxBAv/mdiFOgT8HFlHj4oYD4ARHPwUzBWzKyehIUFV3Gy0M8IEFauDzoPOU2vNCLWblG9sdARlNfFayeHbIpLPZR9aJP8pRp7gdIA/XDevkKyx2+gH1g2nwewFe8BRtfX/+gtGUrzAYyfOtDxeQLZ+IrwRAKm231rTix7ZFxH955lNH6sYuuhajSI/NGVpj8FqE5fcIJG/1w7cKxitv0hy6PQhC36BXC+1uFRsa8JWNOi40mIsol6IgShyDSONyckR9Bsj++HtVEP/JxhLoJ2EQyTXVfye7/BQNMVHWzPucHQFND+FC3+pt4K+0dh95YWxfrIu3s95suxMCyPU3XgHMFT9QwKJmcRfPb2jkewqs66uOu9niAFWL4xIw9mHzlLtYCUfES9udEw3GFH5K/S2MBRiWYVXN2XE3pFsFwuGT0gOMmWtWXVlBb1ryu8O47QxPIunGBb3YgaU2OXwOfKybmfuTuUCyanh8AkLlLKJQ+7Y+6O4gJXIZTxauK3bMkJK2hrkrIuzp8dKvxfSzn2DvsDyc2Ok/5JD0c3M9GzvqUHEuHhOlsIv2GV+OO+srwsin8kvgUHsUNqIt9l6oBs5iysrkFV+3RvEBez63cMvuzLS9CpYbYNw7IzIlmbDx2g6UJnU/yHyDCIf41txhBrjFGnsYXd5dMg8Svd3b+9NwatBL4EGedBuuVAuM5GDQ7uY0+cfVt2L65CuqECOXnCC+5saFIiAsQAw9AKZJjhgpTBYm/Pzu3VYqErTBvASQ71LQwQeAaTG4gPEhV8MHJ
+ gcfyWfDB
+ XCPfkec+JqR5oJHLZp6ucOppgJeSdgcRoIzh1i4bFwHFNstKIqmoS20r+egxWCrtsG0flztZSKLbV4I6BM+efnPqrUnseG7tPZa0ePM/RIAYwzbTzO8bYiRcMWNeoAtIXv2N6xPe49sAF1l73MLR1fMbUq/H28YxUeL+kNw0aABHSlMQmOSAuas6ZcOGyFwzo9mB7/FWVBLB7cEul0zp22fLJdman41fuR1bfJ6vQ9MiQ1xUsnyVyGtEgJTFLzJHc4Lz2G+3pfkGYNYGXS8tIjQ9OIqdhy/NjFknhInw89lyKEH+Yj4vpfSC/UqiOrt9VQX8vxSyMZ+z25LQ+bRndAOSEkhIX7SVmdWoddMeDsZR8CgNqWG9OLri159iZ88UL3HHjT2KgyEA8aqz0n+lglN3HH8qGXWmglnin7tEIlG/1NJTFH1fzZ74q478bhrbYA+4e+4QvnulamT5bVvz7TS0524vgUydLiuIf7DqeyzmHnehx7doAkqgjg759opHZExZYz2f2b5ef+fj9ICt3EoNbcN8u3IasndK5qX3AGgsS5p7LwMR2CM6yYHUOSUdyI/EtsEe96DgSh0tDq5Apl/BszjhocrpMamutQGfA3zkmr6GBSZDgug0h2Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,75 +138,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 4, 2026 at 4:17 AM PST, Lukas Wunner wrote:
+On Fri Dec 4, 2026 at 9:55 AM PST, Lukas Wunner wrote:
 > On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
->> Embed the bitmap in struct pci_dev rather than allocating it. Every
->> device needs one during enumeration, so allocating it separately saves
->> nothing and only adds a failure path that every caller has to tolerate.
->> The values remain the one allocation, since their number is not known
->> until enumeration is complete.
+>> The store holds capability registers only. The configuration space heade=
+r
+>> continues to be saved in pci_dev.saved_config_space, which is embedded i=
+n
+>> struct pci_dev so that saving it cannot fail.
 >
-> Pardon for being dense, but I don't understand the last sentence
-> in that paragraph at all.
+> I'd prefer moving saved_config_space to the new store as well
+> for consistency and simplicity.  As an optional optimization,
+> the saved-caps library could skip the hweight and test_bit
+> operations for the lowest 16 dwords.
 
-Oof, that sentence is terrible :)
-
-I meant to say that the memory that holds the saved capability register
-values in the store is still dynamically allocated, since the amount of
-memory needed isn't known until pci_init_capabilities().
-
->> +++ b/include/linux/pci.h
->> @@ -334,6 +334,35 @@ struct pci_vpd {
->>  	u8		cap;
->>  };
->> =20
+Agreed, I'll do both in v3 (more details in my reply to your other email
+on this patch).
+>
 >> +/*
->> + * Reservations are tracked for the largest configuration space a devic=
-e can
->> + * have, since quirks can still change pci_dev.cfg_size after the devic=
-e has
->> + * been enumerated.
+>> + * Return the slot holding the value saved for the DWORD containing @of=
+f, or
+>> + * NULL if there is nowhere to save it. Reservations that do not fit in=
+ the
+>> + * device's configuration space and a failure to allocate the values we=
+re
+>> + * reported during setup, so return NULL quietly for those. Reaching an=
+y other
+>> + * register that was not reserved is a kernel bug.
 >> + */
->> +#define PCI_CFG_SPACE_EXP_DWORDS	(PCI_CFG_SPACE_EXP_SIZE / sizeof(u32))
-> [...]
->> +	unsigned long	dword_map[BITS_TO_LONGS(PCI_CFG_SPACE_EXP_DWORDS)];
->> +};
->> +
->>  struct irq_affinity;
->>  struct pcie_bwctrl_data;
->>  struct pcie_link_state;
->> @@ -521,6 +550,7 @@ struct pci_dev {
->>  	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in capability accessors=
- */
->>  	u32		saved_config_space[16]; /* Config space saved at suspend time */
->>  	struct hlist_head saved_cap_space;
->> +	struct pci_saved_caps saved_caps; /* Saved capability registers */
+>> +static u32 *pci_saved_cap_slot(struct pci_dev *dev, unsigned int off)
 >
-> A few thoughts:
+> Documentation should be kerneldoc-formatted so that it's recognized
+> by cross referencers such as elixir.
+
+Will do.
+
+> The "slot" terminology is a little unfortunate as it sounds as if
+> there's a connection with struct pci_slot.=20
+
+Yes, good point. I'll swap "slot" with "ptr" in the next version.
+
+>> +/**
+>> + * pci_write_saved_cap_word - change the saved value of a 16-bit regist=
+er
+>> + * @dev: the PCI device
+>> + * @off: offset of the register in configuration space
+>> + * @val: value to save
+>> + */
+>> +void pci_write_saved_cap_word(struct pci_dev *dev, unsigned int off, u1=
+6 val)
 >
-> * The first 64 bytes of config space (the Type 0 or Type 1 Configuration
->   Space Header) are already stored in saved_config_space[].
->   Yet saved_caps allocates bits for those dwords.  It would be nice
->   to replace saved_config_space[] with the new store for consistency
->   and to avoid wasting those bits in saved_caps.
+> Another naming issue:  "write" sounds like something is written to
+> config space.  You're actually updating the saved config store.
+>
+> Same for pci_read_saved_cap_word().  Maybe "store" / "retrieve"?
 
-Agreed, I'll do that in v3. And I'll keep it embedded so that it's
-guaranteed to exist like today.
+How about get/set?
 
-Since the store will no longer hold only capability registers, I'll also
-rename it, e.g.  to struct pci_saved_config and saved-config.c.
+I'd like to avoid "retrieve" since patch 17 already uses it for Live
+Update, where it means something else
+(pci_liveupdate_retrieve_saved_state()).
 
-> * Conventional PCI and PCI-X Mode 1 devices only have 256 bytes of
->   config space.  Can we somehow avoid allocating the extra
->   (4096 - 256) / 4 =3D 960 bits =3D 120 bytes?  Or do you think that's
->   not worth it?  If you think it's not worth it, maybe document that
->   design decision in the commit message?
+> Aside from the issues mentioned, this looks pretty good!
 
-Yes, I think we can. Looking at it again, the comment above is wrong:
-the quirks that change cfg_size are all early or header fixups, which run
-before pci_init_capabilities(). So in v3 I'll allocate the bitmap there,
-sized by cfg_size, instead of embedding it in struct pci_dev. If the
-allocation fails, the device just ends up with no saved capability
-state, the same as when allocating the values fails today, and the
-header is still saved since it stays embedded.
+Thanks for the review!
 
