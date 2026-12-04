@@ -1,116 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C7B6606A32D
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14AEB606A687
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNG2d2iW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYUNLz4I
 Received: by kanga.kvack.org (Postfix)
-	id 900BD6B00EF; Fri,  4 Dec 2026 08:26:14 -0500 (EST)
+	id 3390C6B05B3; Fri,  4 Dec 2026 08:28:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8D8896B05B4; Fri,  4 Dec 2026 08:26:14 -0500 (EST)
+	id 311686B05B5; Fri,  4 Dec 2026 08:28:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 814FB6B05B5; Fri,  4 Dec 2026 08:26:14 -0500 (EST)
+	id 2273E6B05B6; Fri,  4 Dec 2026 08:28:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 182296B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:26:14 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id A6DBCC03E3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:26:13 +0000 (UTC)
-X-FDA: 85506374226.21.430B2CF
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 0E52012000E
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:26:11 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eNG2d2iW;
-	spf=pass (imf29.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E03536B05B3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:28:08 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 381011C3B74
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:28:08 +0000 (UTC)
+X-FDA: 85506379056.22.B14A344
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 7FD43C000B
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:28:06 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XYUNLz4I;
+	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796390772;
-	b=6XkMjOoNe9p26vkPXa/wgWUJpea8jgL7ehC0VLmuz9+Pl8hcRLc3W6ieMCAnWDBMl5NRpT
-	E1FCZwwMjzGF0BtDYHNf49qFONFs6gs3euDvTuJ5WcJ26AE2Rmw9tJDSGsjO2eWcBAOpzh
-	kUErOZ3x9LeUjkWpEvjwRxEQjNbWkCs=
+	t=1796390886;
+	b=8o0REAXdb7E96c6Vi+7M/mLJEWTbYbHE6PnujI2O/VAWPR3JObiu4CrK9ContG7CBFvfJ1
+	TTv4SSGosnyOo6uvOjvvZN3A9MUwILsw0IdHSOCg96Eo25TeueGCPF+r1YezeDX+MGlqPz
+	e5Ao7dDDCw631z4+h7uw74RddR9Ba1E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796390772;
+	s=arc-20220608; t=1796390886;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/Ffr78ZLI17yCOi4ZJf+HFLrua58KyNPeeyJQuWJdHQ=;
-	b=LTzahzjEw0H5VmRj0n4FXLAjnn2Ru5uZ9v3A9r2B9bzuFW2cvB0VJBK1YhzOR7wYu8Emrs
-	xTvxA+wbHfNGqCjqzeIqW+UZL66YOLChwZy0TR8B4qfVWosE4LgtRWPYuUkQ29bsSIy9Bq
-	Dz151q67VF3FPE2vPOpj0I3XceFOms8=
+	bh=9AAo3ciqtrRuwc2jW86Ce/5vDF/vxVjVCVIIdjq/N4c=;
+	b=s2nCp/Bke3GPWHlNvXXzmLifpWob46MxdNd5loO8lGrrGSyE9CnIfbSZhCjKeAeoROWMDK
+	5qdKEUIV5sCj9gfWhSlwjmaQhRFN/1Xt97QsBLRVeNa0fued0599X705np+1gs8rtTdKda
+	qGsY9kJoifSeZD7mDPZ9UBRvBEpmSuQ=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eNG2d2iW;
-	spf=pass (imf29.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XYUNLz4I;
+	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8D49863417;
-	Fri,  4 Dec 2026 13:26:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F5E91F0092C;
-	Fri,  4 Dec 2026 13:25:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9E8DE4490A;
+	Fri,  4 Dec 2026 13:28:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455441F00931;
+	Fri,  4 Dec 2026 13:27:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390770;
-	bh=/Ffr78ZLI17yCOi4ZJf+HFLrua58KyNPeeyJQuWJdHQ=;
+	s=k20260515; t=1796390885;
+	bh=9AAo3ciqtrRuwc2jW86Ce/5vDF/vxVjVCVIIdjq/N4c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eNG2d2iWg0XhCIfiagfASGPyvzxSBbgG6N7FirJr7jVxiD98E4wFBMh0gZMpSCoon
-	 2ZZPYmCWbdUv7Egz3YNed4wJmONuRrfEur3FTbmKV6KXQu9aw/Fq5lT3QsHCKvW2C1
-	 W/YG5scWgz552ztPuCqVUt/lt6tx6mEMguye4kxAWgJ9jy4BDVOnjHWjxf3L3Ehhvb
-	 /X24MSWtB2cZoB3gCw/aGfkjcUWHEiXukMIJ6JPyG6DmwmsnZnfDQy9QFun9Sx5Ztc
-	 6NnbxTt2+U2KpVMUl7/bpLrp9r/BZd17SqYqFeOI1bSCVvVYVtgYbp7Cp3Ci4LTCgk
-	 HNLJ0d+nk2YrQ==
-Date: Fri, 4 Dec 2026 13:25:56 +0000
+	b=XYUNLz4I0kWxzdA9eEquZiXN7/5VnUtCBoKYwJWYaXssWbWxhoWPMHlCb0v5Ry2TG
+	 ZAhYJPmqzkeHaqc3TLuCd8QI162Wrz8SiHmwWep3xegk7w90Q6WJFyBhcWyZyQFhWv
+	 Pe6dVj6TjMA80cByOv7w+kvXalGb0I0tmGdv/+R1SNmDeJcz4uYI/F7WAw1/rU5V2A
+	 lmyclgR2dA2cIxxda8i1C2lubqPw75zR/+kXKMLKBL+StW1SkwA6oCUE4Fe35kz2dl
+	 GRT1P4dVzutYvVDHifocXyj+81es5lKS6ZxgnSyAQSDRtPuelhE8Ee7OgE+Upm0Bpx
+	 SOBSuY6BCMzvg==
+Date: Fri, 4 Dec 2026 13:27:55 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Kairui Song <ryncsn@gmail.com>
-Cc: Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based operations
- for MGLRU
-Message-ID: <axK_Nog6MjDXGHqx@gremlin>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
- <axKudfuJamQd_i0G@gremlin>
- <CAMgjq7AZDLegZRjEXNkBEw9=33Tp_qbHbTPdN9GYDRdRXvDaQg@mail.gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
+	selinux@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] mm/memory: store the PFN of CoW PFNMAP mappings
+ in the anon page offset
+Message-ID: <axK_vSfKpeyLaVvX@gremlin>
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
+ <sashiko-outbox-249809@kernel.org>
+ <c48802aa-fd04-4d5b-8e8c-b963940f9f66@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAMgjq7AZDLegZRjEXNkBEw9=33Tp_qbHbTPdN9GYDRdRXvDaQg@mail.gmail.com>
+In-Reply-To: <c48802aa-fd04-4d5b-8e8c-b963940f9f66@kernel.org>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0E52012000E
+X-Rspamd-Queue-Id: 7FD43C000B
 X-Rspamd-Server: rspam03
-X-Stat-Signature: obq69p6ydkfwqg4nudp4rywi8k8ssqeh
+X-Stat-Signature: wgs3wkoyrn7cqckkro7zcjourpur67ga
 X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796390771-311337
-X-HE-Meta: U2FsdGVkX19I1YrvwxwgYL2vtxPJN0567lXaiPvXqfEFlVkfs2anI2t+n3NpjxpFtGo7j/+QTLo4hBdekBH6RkGU8zaZ7zSWZGr6g2IkiRKjLk4aSGvojGf2o4L98kvvxh5+HvcfIi8XsLkY+9+m9kPr/O+NTNdXYQ0ipjupttbpB5VXL7WY9DiUsk0+PvaUPrvnNuvS8PLaiTo58jrxwGh3o5j8EWweMixoZasGM9311bAxMmUEo3Jc/u3yFmZEYFdBHp46t+jblQkIYQtcymzzHM7TvQ+IvaAcc+ZtpTbfzuXan0jlEQe75DD9Q8MgcOgrOsC9RjNbNJK+wp7EweWhhehm5zMoVwfrExcOpRl9c9oIfV1/zxK2SLkG1wpO3eFyY4LWEbjpQdTaDpa2lzCC2Sxf3PB6iee5IThLbRfjxmQkcADRP0fSPetwIO7rKAfz8BH8I5iYs7Zzwpet3wQyOK+erwG1ReW3AyOm5hWoBt2+O5uhBJM4CxBAI/sU97DOnqlD7qX/9j3j03+NkJU02xrMAQpkBe4y86Bz/eBrOs+TJIMGacbVmv1NovQ58hw+aMbrH3+mtG9XsCwKeJnHas+HpZ8EpY7hbUnmXrm7MldbGF7u1Wnh0o8l4Rara1i6ZMH3hTZGlffc4cXj2cSjkzghOgCAbCn4KvWRGKcRFAy30YROs5g9HyXjESp8aCbzYChZOvHMWpr16rBu8Pu4zTOM5mrYDTk0fuN3Q+kdjamzgWtUVcjWgPhXk49K5BdIUwIF2XqvKe2B55zOY1iZgWiTiQFoJ8/efwZGXl4tW+Rzt1x/Mp/zRuTG/V7vliPTFLCw7di2+1poNbqDFS4SgG/hopWDTLDJ4Nda7kj+yOpDFCkS18s7RqdYPyOr1S2YF12hgk++4VNmYkfG/saFpr4sUc6y9nOig1Bnjp9BKlOF1LMgDR1RU8Z6LCz0o6h37bLA8mFD7FXSSBc
- fYOvIN1n
- aBMnTjxNld/QXkz4yy4NirZKGPzYRnbaKQJvmYpt/SXhEVEApR158b3/9Slq2FK0iI+RhmY23RGVcwPzvtcQOJimp1l7H2NHU8Ll20rHyceK4UNbmDl/udtmKc6KgEmUnnKiysbpgvWoTYERUOO7+sKnF7rRb7FtSNmUxu6uRSx/XFKJV3inpez8yXL9EDbMvma5wJNkRpsRcr++5myiD1JFi6cT4prcmuMsUfrInHIDl+/wGFeeH0X/hRr/it/Lr0sNUyAk7dcAa3tv4tUZsPmtUE2xxYocnz8BkVCOjtxBV4leRL5w7JzrZ5Wb5c8BBZ1VKhvSP9ItLh26LcS9rakVlLqXFvs1WAEkEeldiS1Hb7ST/wfR5ttl7ADMTOG1g9AGSktI9NxGMKZF2yJpmbJ89vFO+VGRfqWVJemQdMahEA0FKN1YGSCpwzfQh4Mv7XqJfx4LSQ5hDu3JKIQcyawzKvI9Jei0zmyD02izDIlds1vHPqE4lJ5i0YQoxjPldUYfmEssrb6tyfONI7kNnnFL4vyEamCznJTOr25ZtWoNVt1pTth1IF/Bj2kfg0bhdr4+ax+UMAc5Uxb8ZS5dKGvYO8dJFgc1dLGJrSaRpTgokKxIZYGUtL0vYmW34qwOoMo4a/GJv40wOj++5Bpcmp8PpdkS3K8emeqtI7pDQYcCwpUWMpKdsnjcTAoPbWuVkQ6SvcmSCgHNuVg4DRnq5W2tkX20dIzCDwoOqw+qKzunc+/hUeNMt4/VwufvAKLTjasSi
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796390886-807028
+X-HE-Meta: U2FsdGVkX18Yn6quPjMrgEcB+yt6wPtEaTx60USB5Me8ImDoeGHH4DgcDWkbW1mdjInSh1uEDYwo8z1iRYhTZY2GT5Kv8NA/zruVCl4uEb2eqbjbO8qmfzN8bW/kPZBuEh/4pNPMexOzCztbOanrpkQW4ukaia3Jiby4EsbTFvGnT+klNYgnOkcFrez8Y3j70EyM3lCN3LWSpoGXX1Z5AMU3+klo1e6ZqTiEFR3RiqMIpJZWXaP6U+CRGJvpDjJ7S/+A+FgCVRmo/qWOeSgrjjI4iPAmnR9xQr7IruFrUOxP8WV6c1yC8rjRWGGqZZx978Li0AFRySXK2B0hFG8L8mfKKWtuQV06M6jFX0uHLH2G8jBm0y9yhLCB1EDSqBX9jcILWhWBAmDM9MZ+oJxi6BvCftJqbgegeqamRSCQIjI0uD9O+PWfCVXcFBG9SMNLVLUWSGr8H+B9ElEJGrOwogkN8/HxNp/a1mVmAcELbXI+ZSHJ4V9lgw0ft7Nxidepna5C2QIDKVrLruf7w0NccAHfJPyg9rLhc09KA8h0dhNvcQpCKzaDdhWKi7jZ3AIy8siLGoUoNoYzjFxoeDrOJ4Pkcvk7gGQCA6Ld3Mnr8IkeZHyYgvpum+g8DJBTgiqveHCskoFA+lPA/Zg0s/NFVI2WhOo+h0chTvnmEgXoxYiX/d0t7rDgFgLhRVclHkXy9x4HdaAtiYHvFoJexvxQlWACiURMpiTU5H+X6Ux0+5EudgPTUdOklP8sfGn236fL/kd5NPzZ2KFw1VGeEsN8DyHZqvpjGAayP693kpDmMOi7vSm4onKLajg+RgBaiDkz82FDUCqWxMvpvl/XbXiBd3JucufJKyoEkFK3vC6r1cWpwoULzGtgujDz+uPaPx8RygGoCk6NZ8K7sq1bYTQ9ope0QWXdKGs+XoP5jrPYBdEdM9GrxqGhFcLitf04Y0A64/Yoho7TJKV0A3+5Mcj
+ QpXU9JWy
+ 7Md2vAiluxKk9Bk5q7kO+qhlW9lXjDWGLC/dZ5RShlNATWRqb4U/v6RCpkVMfOmsWEfPhDxadebSKGT0+lTkQojUM9gwDAgkch9U0Wrn176O/s+v3+ln1pADO+dDiYSIA2vQHPu5tX/7x9FofDVH/XCIkTrGhQ7F7KvkF3TyjHXDG0tM737sg004bZ/G3X/JOHnG3fRSDkDzWjVBtUrJeAOBG/KbVW+XKSQlfHR7e/A1zKj4qZfOLkixrlY3jAdShAuJTM6TSjdLLusLsnHCCFJncpvAMtmy5oWRrHPSZJW4sYmTmQg6qhnTgPgvEG1j7TsWx1nDXWSIqkogqVY7LjCiIlZekJfhEuM2XzmO3Q88GFFjXV20koB61woU8eeK8ZCjchPH4kBpiVHPg0PRQb70bRVkgsVUuu4UJZLctmRQTVSPA3d9kMBbPKLVSSbQ4VmcxO90teqQJZMg9rnTL0WEy6zv2d7wqspTw98ZoAL3C1xbHqdwdQCapS4KIIrR7uajBL0/NMTU/E9Xj8sPWOluI5jBuAIVg1Kd6dnfbf3BMAjb/Sy+HH8I2mthjAvU5FDG2uKDd1y2coR4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,63 +110,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 09:11:19PM +0800, Kairui Song wrote:
-> On Fri, Dec 4, 2026 at 8:19 PM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
+On Fri, Dec 04, 2026 at 02:05:07PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/4/26 13:34, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Low] mm: vma_cow_pfnmap_pfn() calls linear_anon_page_index() when
+> >   vm_ops is NULL
+> > --
 > >
-> > On Fri, Dec 04, 2026 at 01:02:45AM +0800, Kairui Song via B4 Relay wrote:
-> > > From: Kairui Song <kasong@tencent.com>
-> > >
-> > > For the active/inactive LRU, madvise clears PG_referenced so that one more
-> > > access is not enough to reactivate a folio, and keeps PG_workingset on a
-> > > folio demoted out of the active list so its refault is still accounted as
-> > > a workingset refault (PSI).
-> > >
-> > > MGLRU keeps that history in the folio's refs count instead, which now
-> > > lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
-> > > those bits directly corrupts the count. The two hints want different
-> > > things:
-> > >
-> > > - MADV_COLD resets the count in folio_deactivate(), which also requests
-> > >   deactivation.
-> > > - MADV_PAGEOUT clears non-workingset refs and caps the rest at
-> > >   LRU_REFS_WORKINGSET after isolation, before handing the folio to
-> > >   reclaim_pages(). The hint marks the folio as cold, so the
-> > >   eviction shadow records the capped count and does not inflate the
-> > >   eviction/refault counters of the hot tiers that drive aging, while
-> > >   folios at or above the workingset threshold keep their PSI
-> > >   classification.
-> > >
-> > > PG_young is cleared for both LRUs as before, so the referenced walk does
-> > > not count stale history as a recent access.
-> > >
-> > > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> > > Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> > > Signed-off-by: Kairui Song <kasong@tencent.com>
+> > commit d7059d46ab28e030b7a6940fa6aec3969604cdc8
+> > Author: David Hildenbrand (Arm) <david@kernel.org>
 > >
-> > It'd be nice for us to figure out a way eventually to make this modular re:
-> > reclaim backends.
->
-> Don't worry, anything that looks not so nice here won't stay for too long :-D
-
-Awesome :)
-
->
-> > The implementation looks sensible and you're breaking things out sensibly also
-> > so not objecting to it though :)
+> > mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
 > >
-> > Also hopefully Gregory's rework of the cold/pageout bits can make this even
-> > nicer (I realise I owe review on that, swamped etc. :)
+> > This commit stores the base PFN of CoW VM_PFNMAP mappings in the VMA's
+> > anonymous page offset instead of vma->vm_pgoff, avoiding leaking physical
+> > addresses to user space.  It updates __vm_normal_page() and
+> > remap_pfn_range() accordingly, and keeps copy_vma() from resetting the
+> > anonymous page offset on non-mm-managed VMAs.
+> >
+> >> diff --git a/mm/memory.c b/mm/memory.c
+> >> index 90fc7c3951247..d11074b461e14 100644
+> >> --- a/mm/memory.c
+> >> +++ b/mm/memory.c
+> >> @@ -649,6 +649,30 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
+> > [ ... ]
+> >> +static inline unsigned long vma_cow_pfnmap_pfn(const struct vm_area_struct *vma,
+> >> +		unsigned long addr)
+> >> +{
+> >> +	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
+> >> +	VM_WARN_ON_ONCE(!vma_is_cow_mapping(vma));
+> >> +
+> >> +	return linear_anon_page_index(vma, addr);
+> >> +}
+> >
+> > [Severity: Low]
+> > Can linear_anon_page_index() trigger a spurious VM_WARN_ON_ONCE() here when
+> > vma->vm_ops is temporarily NULL during an in-flight f_op->mmap() failure?
+> >
+> > Legacy f_op->mmap() paths like drm_gem_shmem_mmap() clear vma->vm_ops on
+> > imported dma-bufs and call dma_buf_mmap() -> system_heap_mmap() ->
+> > remap_pfn_range().  If remap_pfn_range_notrack() fails partway through a
+> > CoW mapping, zap_vma_range() runs before mmap_file() sets vma_dummy_vm_ops.
+> >
+> > On architectures without CONFIG_ARCH_HAS_PTE_SPECIAL and with
+> > CONFIG_DEBUG_VM enabled, zap_vma_range() reaches vma_cow_pfnmap_pfn() while
+> > vma_is_anonymous(vma) is still true and anon_pgoff (the PFN) differs from
+> > linear_page_index(vma, addr), firing the warning in linear_anon_page_index().
+> >
+> > Since vma_cow_pfnmap_pfn() already asserts vma_is_cow_mapping(vma), calling
+> > __linear_anon_page_index(vma, addr) directly would avoid this warning.
+> >
 >
-> Totally understandable :), BTW, any spoiler available for that rework?
-> I have quite a few ambitious plans for maybe related parts, mostly
-> included in the cover letter and previous discussions, hopefully,
-> there won't be too many conflicts.
+> Apparently this can happen when the stars align. Not sure if we care.
+>
+> @Lorenzo, should I just use __linear_anon_page_index here?
 
-Am thinking of this series, it's on my TODO for review but my TODO is
-infinite... :)
+Yeah that's fine maybe just add a comment to say /* Once in a blue moon < blah
+blah what the AI said > */ or what not to explain why.
 
-https://lore.kernel.org/linux-mm/20261014183024.2075709-1-gourry@gourry.net/
-
+>
+> --
+> Cheers,
+>
+> David
 
 --
 Cheers, Lorenzo
