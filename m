@@ -1,135 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8BC35606A32F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A307E606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 23:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A7ONi3mj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jzcj/A0W
 Received: by kanga.kvack.org (Postfix)
-	id 238416B05B5; Fri,  4 Dec 2026 17:55:33 -0500 (EST)
+	id 8F9516B05B4; Fri,  4 Dec 2026 18:00:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1C1186B05B6; Fri,  4 Dec 2026 17:55:33 -0500 (EST)
+	id 8AA636B05B6; Fri,  4 Dec 2026 18:00:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0B0406B05B8; Fri,  4 Dec 2026 17:55:33 -0500 (EST)
+	id 7991B6B05B7; Fri,  4 Dec 2026 18:00:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id D30C56B05B5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:55:32 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 43DCF120615
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:55:32 +0000 (UTC)
-X-FDA: 85507808904.02.157EFC5
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 5C1E920011
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:55:30 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=A7ONi3mj;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf03.hostedemail.com: domain of dmatlack@google.com designates 209.85.216.51 as permitted sender) smtp.mailfrom=dmatlack@google.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 570886B05B4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:00:25 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id D203880631
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:00:24 +0000 (UTC)
+X-FDA: 85507821168.26.E2DCBF1
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 1EBAC40006
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:00:22 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Jzcj/A0W";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796424930;
-	b=p1nNPWd02TV/H0ZeoLSbFtWL5Ny7cpmtSAFWLewnIA7kUHegJFIGRroA/oIXnZeKXu3SGa
-	/pX9ZgX1Gub88p94QMkt2nqMywMTcIvcShvhyTGA8dn5CFUaJUrqmIAFJqmwhHZeGnB/Nb
-	jsdUWj3BH0A+J71rXGvrYKim4gJaxS4=
+	t=1796425223;
+	b=ByCfzuyn1EAfPsUStsRQY/mH1Hyis4/9O8eMFhG/Tnkp+WmRlQYrKwlDd54XE+EiiLOa0D
+	/lh4os6hEX5EbxuEICluxqh6+uP3gwFDLBMDd51fIPk+5arNDxs2WOdgxShazPaeYyEEtz
+	3EjATN9vV8ZqnDoSq1BkaL7t3WXXtk4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796424930;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796425223;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=krQKpAi/jDShCPPaxL0op5W7RGGznvwsahnf3GqPjME=;
-	b=Q6Cke+zRtUNPVKgWHVz619h4jOW7xqp7eQcIbt7adSz3vCL/Qf5+9OHyX96wdHnhDzQlLc
-	7+2SIr9/hhUzRQREH2uHZHN6vYs3Wq2wGf15M7anQLF9IhOGSQWHeJi5pZHHW+hd6ZuvgH
-	p6AiC0GVFYpRg5itw4P5ZIqRA6suYt4=
+	bh=qAFzYz+206QW+o6t0n9PdgvJR/tKePW+G1TPWUpgbd4=;
+	b=wSV0duSd2amxlblbRdI6ow7QAWxAw0G7cy6MPv/r02Q82WID6UQ50/ivxF607DtQBv6mMS
+	2Xiulg0Ws2LshsXEZH0HVgwm2ggUUhoTVep8OHTxaUTpHAPRmoitXecPClKi4LkOpMSU3+
+	S+j91YX7cJvX/mNB2I8OXrdo9Idltp4=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=A7ONi3mj;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf03.hostedemail.com: domain of dmatlack@google.com designates 209.85.216.51 as permitted sender) smtp.mailfrom=dmatlack@google.com
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so1068825a91.3
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 14:55:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796424929; x=1797029729; darn=kvack.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=krQKpAi/jDShCPPaxL0op5W7RGGznvwsahnf3GqPjME=;
-        b=A7ONi3mjtf67Pw9HnIxejmS+s6P96CFFOUW9D2hQTW/Wym/WWN+ZtH57UlWOpVUh+o
-         W16ggBagGtShhwoBCMqRDB9jp5FEsBwT86kHTzlTFIQpxc+PJgIcm5Fi2P4r5MLv4xUi
-         epsyTKrNynPiHWJzG1XHQLahfAYyBJqIlyUQMVeS/WxlcDjTRYM81lwV16UhMVOYLN/Z
-         TtENWTvXQWBDDa3N+kjHluJM8TUKE5vpA5RqowvnbR2e/xBAYW2VZnrPIgE7miRHepQB
-         lSGb9wRYNmTsvwJC92ekPH5QxpLH09GOLQotonwlMI46o6prERbvGBsTriAW5/RZwc5t
-         LURA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424929; x=1797029729;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=krQKpAi/jDShCPPaxL0op5W7RGGznvwsahnf3GqPjME=;
-        b=fi8mK2vmYkjP96q1vCLzRD/d3onzYgrIVC3Y1M634BRhLwQeZqwAyuAY20iXHBbuJf
-         NMBso57mQbhK6SCl3f3f34qrWorY/gA2PDlpoMfxoc3lDLBnjXczYzl1jzmfnZGr6LVd
-         XY0WRe7PhdtW2gd+Qs7KUVpocMpspSS28XKWLv2EVVNcFXmXmeqR1wVQD7a4gToGppE2
-         aNfm+ojIKbrkf5vMb4HRwqkLJi0NhvTai31D2cZ6NDRlu9cUzARb+r+hUnvA6RaSa1mc
-         sjD/KoXbbVoCzKL1KCjwZmOFF7v9x7d8slWK/IeydVDptRDMWe5nv6746YTioYD2aGYZ
-         pwiQ==
-X-Forwarded-Encrypted: i=1; AL+hErH5Q6sKceBxVDdwwUc+rVBaiGGh+5o/ABG+pRFUr2yopXdivGKIyiMFtK7dXqqpvbAH8fKUnDC0jw==@kvack.org
-X-Gm-Message-State: AB4q+uGaWezIbRdFuryemEicg1ZvfC2uIwUUMTDMDvZhuVKsk+XNzypz
-	eQxcJagftAsq5LotAJFTAawogIFG+34kYrX8Pp3iqhXPZjpgdIzZxU/TYZ94Wlltdg==
-X-Gm-Gg: AZFdTZdHGm33MnNBHkEHTGxVS/F62Qoy0wcS2rPmIjiYIEdWkoXzJURjmge2zPp+5ih
-	VyvYz/8c/MXkkQmf47r0Ka7+IZ1CUOp/p2vvao+7RCs4hvr3yOplBUp3RpgiIcqkEuhQH4MV9U7
-	ZywOsrqWlBACnRGCZBdJ3eS0lF1Brh1IvA9vlPjAV0Aix9cVc5JqnQutdLv/QwwwXrCXpYKPCRA
-	b6AKNSZZacBPkFUl4XnizL/E76GcOiXsRMVrKfLHpk1uclpo2QkTHhSzuDNaLFrd7Fw5FQJYTu9
-	wCK+GfxiAGRGBBARnlWSkl7bHBM7AnCWNrzoF6rj68CsGWAxwouquf1P7fjGGyK3intFK7UfNMc
-	guT2FBWp1a3GQ4zCRVD80T9Z9JrvbOY6UC1dqfHX2oGw4dWYP9H5g/FCcqPtUcU33Xjx8uZFxky
-	RTihfuZKFRDLvMbMp9R8PdeZ914BCnMbwtWgk/s6IbZD2UfjMGLey4VXb423p4reDeblc590b9Q
-	k5SNW+LB3H88AG2nhGpkLMEh87yopNsffSIPy6i4hrh58u5XWa/Rj8azGrQ2DKwGws9plB+mWVK
-	9K0ci3OnxdAHJsTO4TUnaEuGadX4CSYurLMzWsDWe8fccdmOnNE6/tMw+v1QHK4X
-X-Received: by 2002:a17:90b:184d:b0:3ab:4f1:4f76 with SMTP id 98e67ed59e1d1-3b5e06628dcmr3246630a91.24.1796424928808;
-        Fri, 04 Dec 2026 14:55:28 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc56313sm5863919a91.14.2026.12.04.14.55.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 14:55:28 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Jzcj/A0W";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4BB0844F8A;
+	Fri,  4 Dec 2026 23:00:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DD701F0093B;
+	Fri,  4 Dec 2026 23:00:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796425222;
+	bh=qAFzYz+206QW+o6t0n9PdgvJR/tKePW+G1TPWUpgbd4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Jzcj/A0WxJnDrZ/TR0cUM69bltArrIt2lIQDoLzKmK0nCLq0vfc9/AXoJWgznD1VD
+	 V4dKys+B3iCgYTNFzE1dT1wJJi1EtVdnxBY+g3NwC4be9LSu03Cb8q4yT51hfbJwUD
+	 0C/AsnbglHOTD8sqammVRM4mU1PAYTjppGVi+zGZAJEvrMZsn5pzO+oVUQszfk3Q5r
+	 CGscSaNn8OojrovkrCTL11pboS4HlM/3fl0tj0O0DrVIdVmFpe35Vfns04db+Y2xpP
+	 rqP8jqBmGYTqsseVwYbJq3johfMy8Aq5xLnYPE2yWAekA0rbFNZl1uVDngGQrcUmvU
+	 0WEt9b/eDRXhw==
+Message-ID: <sashiko-outbox-250791@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] percpu_ref: defer the release function when the
+ last put is in NMI
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shakeel Butt" <shakeel.butt@linux.dev>, "Dennis Zhou" <dennis@kernel.org>, "Tejun
+ Heo" <tj@kernel.org>, "Christoph Lameter" <cl@gentwo.org>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "David
+ Vernet" <void@manifault.com>, "Vlastimil Babka" <vbabka@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, "Meta
+ kernel team" <kernel-team@meta.com>, mkoutny@suse.com
+In-Reply-To: <20261204224016.325944-3-shakeel.butt@linux.dev>
+References: <20261204224016.325944-1-shakeel.butt@linux.dev>
+ <20261204224016.325944-3-shakeel.butt@linux.dev>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 14:55:27 -0800
-Message-Id: <DNCBHMQP8E1H.3A7UOW2KCJZAB@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
- Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
- "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
- <vipinsh@google.com>
-Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
- device setup
-From: "David Matlack" <dmatlack@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
- <axKpQb6kjwNRIn2w@wunner.de>
-In-Reply-To: <axKpQb6kjwNRIn2w@wunner.de>
-X-Rspamd-Server: rspam02
-X-Rspam-User:
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+Date: Fri, 04 Dec 2026 23:00:20 +0000
+X-Stat-Signature: co6g4c3es6fxzqratrzqfjnixqecg3zs
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: qpeuisgx4z3pnj5sy6d569bq7wq6i15f
-X-Rspamd-Queue-Id: 5C1E920011
-X-HE-Tag: 1796424930-348019
-X-HE-Meta: U2FsdGVkX1+hqdhdxqX7RSQQnKhS0CMv27mIN7CXAQ6pPioeSnleU1hR5eAMUEuHexTwEMgAp1TbusZW+976pNAuOm+9yAsXbeV6W1RI7YprcZlFEgpJ1s4gpqvgTs/29bANCCI/o+FzTMOtcXfXcy49sx7mE8QH8kBtNqPKTEJPeknFH4wvQpOi11BvPVn558kMa724NOfHfYetXbcHeGLaKyiO5eN6XUU83uA6CuS3k2JDuXbNU1aMGgfEgo0/P/C/ZzV/SBdpfj9DJ36uT1G/bDegk+TAqSJIacAeZb/mHZ1BpZAP93Amgmy1ATOmIU9GUpURcqtcQs0DBIQsNpRrvKGI3IGrG6PhBrPlrEEhBvlXbwXGaB/bjqmdFRCRilB+8kW8oKUoydRfvjeLCLcDkuNkJ+xH1O2fzWUh8HcxeR+r85iqMticTd5wZQtXDSlj8cHD1kiN6v9Iewk3kD1BU8/favL3Z6JDAXCN21GTCmJLTLlvDG4WcJWlCvlZ9jTp94o6yUOQTfv7vvD5QxhyAeDe5NSbpojpwgAWNlJhBQlOwc/gT/lATgSc5va/0dTgseaEf7R47XQB28puMwM+OsDdcwUbd63VcsmfRsJ2YdKrreExXbKO4SvdKHVuxXXcsKKaS+4BQK9UGCDutzJml8/eGm9k2GkMdRfGufJbq2Gz80jVhfiRIUG0P4u5NEZPUuUeiP+7Ujp9l3WJp0vvAXUqx3Xtmw/QxHPt/7863sTDunrSfJLWX//RsIkzYt+KNCuLGQYMIpBlCGJCjSXzteuCryj8RVd9iYL3pCpDmEiEJ4EE4ais05A0QI9UiV4EzF7CFzPeupLnUr9RxlGB8z6e5hpXp7tf/yilI0U7O+OdpiW2etKqelW9RslPTyzLrQfFNl+FPwbv6+5A/AyllvKiWKO2oRecbwvyAsCU5DvGZU+QMHpE94aIoVEV/weH56sdQ80/fYhR3iN
- ZXA7Xy1s
- mQ2T51WRSYOuMjIIT0BFa7iu+3f78gAekkQVJ4siB85L+PJEtDhzpZkfG965a9iniMHoGcLMCXIYi3JMC+E5H+FpjbI1SAKc5uVRrBjOcYLuewfqbg5jfAmkGjs63n1tm+WdyEt2Z4acywjeeTpWy4UmR3KKATXF7ANN2tNlrXP1KI6Q5eCSsU/1hgoWndkNLqYKAqJvTagTEoP7VphN8IQ0mXKBZRhTdBqBVDhlCY3/1TRyTU+9oJ66mqfSIxs/5s5tLJLy3KykwcIkI91za1hE/g1GKz4dILTwYnV7TugRrEgjEL+Pml92GvNRSPbHJLFS3S3jtc04YOhKuAwHq7hSCyYIP7vrsxJWtrZ8vRBaqF8OjsKxvARt+k1DrzX/znrCnDgVpy+g0FAIUPxBqvf1fXuDuYw0TM0RkM5bYP0U6AM6Hv4NfUwcE5AOpwHijMw2ntw8+XjvA2CGkCQNn4N2Szj5BjCHa2yMo/sF1MX4SZLNalOp4YrPrldwh19L103rcjMzL2dilMvdG+ZmhGcVCzyJLhA+upWv+mtCRrccpSNqJS/AxSycDP92tWBEHIt237E7rhHG2gttitD7Idb0TYK4cI12aOqz4mTxp7enyvsIxBDIIUh7V6w==
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 1EBAC40006
+X-HE-Tag: 1796425222-727854
+X-HE-Meta: U2FsdGVkX18+0f5M6CTW7amITUat+2F2s3/tbxUHXwkIYHOGYTxtn9B4yoSiCOqbIONuP9ZsxQZcBW4eCU635ua8LbdqHZb1VFaSgRvQVNk4GvOmZqGSor8+5cmkJ0r39z5u2fR3VrG8Gb4Lb2sgKkv56jiD941VnMislnPlYAUJSVvCDtAyI3b606ENbmU7FuK564cLew7eJ7u/KbjCRjULMr2c7FHlgyT7E1tXocEZW846SFrT9lLcYqfvTjShcA9Y5LMRWkoNGEO15GkfDBD31OZUqraVJFJZ98PAz1HE5Jer/DrEh5rprZO+iJG5hzkzpFi5TjPsKZvkT6+9cqqvV1XUWsWMeBltEQGYOSQJchdszFigP0sbueZmdBHpLxuH1/8J75KYvs3U1LSMHP1MeB+yImdAwo5zV/NMsKDli6DYesbnx0PgGTbLq03YDQcSm84Uvql0G/SsPwLGb8+aE3mawNQ22TakRmDZsOJpyCRbnsSeNcie2SKXMX1LsvI2dgP7xXgowhQVfn5fi5PKIW3v5MFSJ2ZrAXf+UoCYCYGocU5IGQkjxDLiL+JcidMLl3OHq3IZdggl4J6fuoAdSbwoRW0sjGNQID7V8qmuPcIsfrrb/24nf2XqsudwPhcEzyjqDxAJKWVQ9Cf1UzDQBE0J6p+E2XClysjGJwwnJBeBKMGDvVx+v5wNJyNe3fmj3PTBYMUvwHXlmHUqmdpGMy3n84D9+j0AfhqOrFqfsLUUFCTbjDEqxI040rPW/6OtJZ9wHznHoJRMhJlHhwzpaWWeve5uZ79hu7qyQ9lmnSp07/CUXDkmr7k+c0henSm0Oy8FRVU5wXa0DgpG80kx/dPSBnVmnQgEC/WGUuad3mQqDkl/04rnJVnMf/uzKxmkXYMs+Uy6XSaKweJPG0ukAKmzTSMYhlqCH9j8RWC/JpURU5BLZF8qKK/x7sx+mMXFqoXfxW6oNb8VxG6
+ 5miIyyar
+ JBijFoxHkC4Q1Xp/QCWfxEwmLBHpwCaWIb/ZMuHYEdG8EJTmQUWmZzHTAuTHPPyeEUxd+gvHNYFomi2IQoWAEC2KOc8E6PhivA3Wmis/v4d9exMKYoP/rE/DGQXYrPoBoHeWWK3vtmDC14xTZnj4OVCJqEUQSuaDQiLWkcCGR43g8lAKqbiPwQmapbnw+Qg28M9OXPhiOdHTM6z6VuA04oA3ak3wox6BKZCcCVXXMCQXxEK9durdYJKpO/LCCqGBW89Fr17fVSvB+B409EVlAzrxmh6OO2jpAOECkZxaXVJvD5pjoQLHAMjriudG1+qSoYa5E+m8eqsI3udnh6jGHHGf8E4t2NmSxR2npBUeBIAR6WLt7dHD36phwtV1YPKy0wvE17P6IrSoKEbnVizEKgUyJjZMWmy7eZzLRfD0GK3hnzLhOY5IrowwbwjKAwMXCYirAz9/kU4o1aT6nh6SHFectQWpFwRXdpZV/STYVCaX16cnaZpdJNhxl7+pCA4YMLVF7SI6wSk6t5YmAICG7KJplfjOh+GUUAUZtvejXGA8Wv1CrdcPLBgPRw3lQf8Zqkxh0PtVPFTbUq2afw/0IwQNnxQRFPQcM4zzx1oEafmEVUZtYMSs2+R3WDTdAYck0RbvE3bxD66T5B7QXaU0OuEcnYKVXiViGOb7VqH3QZ1L0F0ZmtWrEb3Z42uGiQmRCUacbalyGU2sI1u28Q8baOdv4Y2EnNYKPnOg89277FitpcvP2Lylhj/8l1TSdQTwKUJnLx/calBC43DaLWMx+J71PmxVgjQKj/FtIXEeGwV1QG5U07hdaQ4orczS186D1wTVDNvTNBNeP4TNQ4ob3MH4Jvw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,28 +97,59 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri Dec 4, 2026 at 3:51 AM PST, Lukas Wunner wrote:
-> On Fri, Dec 04, 2026 at 12:43:10PM +0100, Lukas Wunner wrote:
->> On Fri, Nov 06, 2026 at 12:42:02AM +0000, David Matlack wrote:
->> > Allocate the DPC capability's save buffer in pci_dpc_init() rather tha=
-n
->> > in dpc_probe(), and report an allocation failure, which dpc_probe()
->> > ignored.
->>=20
->> Good catch, could you amend dpc_probe() to handle the allocation failure=
-?
->
-> Oh I realize now, the failure mode is that save/restore of the
-> DPC Extended Capability isn't performed.  I guess that's all we
-> can do.
->
-> In patch [02/17] of this series, you're writing that this happens
-> silently, but I don't think that's true.  The user does get a splat
-> when kzalloc() fails in _pci_add_cap_save_buffer().  So they know
-> that something went awry and that they'll have to live with reduced
-> functionality.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] percpu_ref: percpu_ref_resurrect() doc misstates deferred NMI
+  release rule
+--
 
-Good point, this is actually not silent. I'll fix that up in the next
-version.
+commit b7ced7ae84eee24dc735178694ab43386fd34329
+Author: Shakeel Butt <shakeel.butt@linux.dev>
+
+percpu_ref: defer the release function when the last put is in NMI
+
+When a percpu_ref count drops to zero in NMI context, this commit queues the
+ref on a per-CPU llist and defers invoking its release callback to irq_work,
+reusing the rcu_head storage in struct percpu_ref_data for the list node.
+
+> diff --git a/lib/percpu-refcount.c b/lib/percpu-refcount.c
+> index 5def04e3a2c34..b12cc1568d293 100644
+> --- a/lib/percpu-refcount.c
+> +++ b/lib/percpu-refcount.c
+
+[ ... ]
+
+> @@ -498,7 +504,8 @@ EXPORT_SYMBOL_GPL(percpu_ref_reinit);
+>   *
+>   * If @ref->release() frees @ref then the caller is responsible for
+>   * guaranteeing that @ref->release() does not get called while this
+> - * function is in progress.
+> + * function is in progress.  That includes a release that
+> + * percpu_ref_put_many() deferred from NMI.
+>   *
+>   * Note that percpu_ref_tryget[_live]() are safe to perform on @ref while
+>   * this function is in progress.
+
+[Severity: Low]
+Should the NMI deferred release requirement here be unconditional rather th=
+an
+tied to "If @ref->release() frees @ref"?
+
+Even when release() does not free @ref, resurrecting it before
+percpu_ref_nmi_release_fn() runs leaves data->nmi_release_node linked on the
+per-CPU percpu_ref_nmi_release.refs list while the ref is live again.  A
+subsequent switch to atomic mode can then pass &ref->data->rcu to
+call_rcu_hurry(), overwriting the aliased union member and corrupting the
+per-CPU list.
+
+Stating unconditionally that callers capable of dropping the last reference
+in NMI must wait for the release function before calling
+percpu_ref_resurrect() would match percpu_ref_put_many() and
+percpu_ref_reinit().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204224016.3259=
+44-1-shakeel.butt@linux.dev?part=3D2
 
