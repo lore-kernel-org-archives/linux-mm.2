@@ -1,159 +1,87 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67CF3606A33E
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 17:56:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4FB4606BB4A
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:03:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=joqAEybT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBVdNxqW
 Received: by kanga.kvack.org (Postfix)
-	id 47C326B05B3; Fri,  4 Dec 2026 12:56:35 -0500 (EST)
+	id EC4C66B05B1; Fri,  4 Dec 2026 13:03:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 454F26B05B5; Fri,  4 Dec 2026 12:56:35 -0500 (EST)
+	id E4E496B05B2; Fri,  4 Dec 2026 13:03:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 344D36B05B7; Fri,  4 Dec 2026 12:56:35 -0500 (EST)
+	id D649D6B05B6; Fri,  4 Dec 2026 13:03:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id F1BB16B05B3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:56:34 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2BEB0140501
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:56:34 +0000 (UTC)
-X-FDA: 85507055508.01.3E023A2
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 594FD1C000F
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:56:32 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="joqAEy b";
-	spf=pass (imf18.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
-	dmarc=pass (policy=quarantine) header.from=surriel.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B6C8D6B05B1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:03:23 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4AE761A0327
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:03:23 +0000 (UTC)
+X-FDA: 85507072686.26.1E094A7
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 86B492000D
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:03:21 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gBVdNxqW;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796406992;
-	b=6nyv+B0DUw+UxAypAbxbJpMu5rKS0wLmPqvVip+c0WX8x7xkgh+YIvZ+yUq6itLsPL3icU
-	UUNeOyMSSVZ2/I/H7JVT4wn4tbJ5Q9xEvpn+y6Dh89UIM9VLyd/bpryTg4JeCwAS+FE3V4
-	W3d187ZWk/6u4UgIj+oUVM6K+7NrSwE=
+	t=1796407401;
+	b=QeiPj/qK6vmYcaF/T3nd2jsK8zOQIfhWwsplR0gkYLH2yDLPb9i2LIn4JeHz5rwivkyFOq
+	/Ktem+X5moP+LqP8CIFyFZxAZRwP/8ndPdxLVO5oa4HzOfyNEMr+YrrqHJrO4fEAhDJ05i
+	0OP2j2fngiBP4Td7gs2bYfJQmDubvBU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796406992;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796407401;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=;
-	b=LANXz1MTiRp4F1eRGf0yfKSg64zT31BK24DVELfsubWdUYk4O6PCmcHbAVAGabs6S4AX33
-	waDn7Vph1oOj3wct4gZ9grr/1W7cjX46YzNdD6yv/apFX+lBzTv9ibQjklAlf052qdJ8Ys
-	P2MDWHEvswyAs57WbRRgdRw0QBytfMw=
+	bh=Xc/S8hpuYbwC+5B2KoW/2rxrk/TEGAmwm6M94m+mbb4=;
+	b=S0h+3t+WahuAnOGa/q9M0TccgYWq9MUYtDoydWWfFmP3BVE11YE+xgqBiNmKnxLuU0HTXy
+	Bgz49kgi9L/7LotUfjNYL3Ekod7GKZAFrMlDBay4XAjFRP6bxEuAwa0L4WOj6GyhsevRIZ
+	nu9n/sSGdTvwfnWc1V+ZiWo4HpZOpIc=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="joqAEy b";
-	spf=pass (imf18.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
-	dmarc=pass (policy=quarantine) header.from=surriel.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=; b=joqAEy
-	bTfIceTkbE+SNtrNJzazA1acHk4yRCbWk5ZBQroJZe7vckr7lYgsddJ+pJ+ZJzFsktjczhiElIz4m
-	oErzhBQ+O7mtZ37IBMgbBg0APIFrxrK0rn46967BPH4cr8ZFBEPS6ifZaUOqFxVMXAhv4SaK4JRjT
-	d9uodX58ZsHexxXgUwDm/bSWLPrQOsNluWJrUUuH1ZVQTVKxsQullEHf7cjIEmTtEUi0WGM+sO1GQ
-	0CyAuEST6glpKw5CEFM14bc0ooFtVA1em1dtTMXN1m11riqM1R14u6Y8lI8Kghzlk4ohZBkAXMlIz
-	blu47nKrdEP5SlYJg6zhDaSi8mHg==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZXTr-00000002Vf8-0qvT;
-	Fri, 04 Dec 2026 17:53:59 +0000
-Message-ID: <b9d38af9de8c0e72c44024bde9934e6af9b81a40.camel@surriel.com>
-Subject: Re: [PATCH v2 22/31] mm: taint device sections before setting
- subsections valid
-From: Rik van Riel <riel@surriel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
- <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
- Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
- Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
- <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
- Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
- <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
- <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
- <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
- <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
- <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
- <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
- <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
- Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
- Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
- David Rientjes <rientjes@google.com>, Shakeel Butt	
- <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
- <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
- <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
- Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
- <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
- <James.Bottomley@HansenPartnership.com>, Felix Kuehling
- <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
- <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
- <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
- Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
- <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
- <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
- <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
- <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
- Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
- <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
- Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
- <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org,  Chris Mason <mason@kernel.org>
-Date: Fri, 04 Dec 2026 12:53:59 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gBVdNxqW;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4B8D062F16;
+	Fri,  4 Dec 2026 18:03:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF65B1F0093B;
+	Fri,  4 Dec 2026 18:03:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796407399;
+	bh=Xc/S8hpuYbwC+5B2KoW/2rxrk/TEGAmwm6M94m+mbb4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=gBVdNxqWZeAWgWmubh0/QAqeJf+chJSXJ+Nyruc7hozMufB8uwHXRmDgO5sCg8Ref
+	 pO/yHSNx+3qEYUWzDpQrCKicvarlG+WlE+l+b2TywxC0q5pjTozqHuTVZxBGktVoAz
+	 E+5z49gxwyj/oKwpqB3zuwq2Ki/CXATzhrP2mSmq4jjK4/WVkmdmV8eOkr7RbppDpY
+	 AQdJqrMiwxoFKCPx+P2GlBdIDJW/2SHd/T3dJquNvWIBtyKVt/4IHN4U4R8L+3tAs+
+	 iLRQ+R7YPAWReQVn1wQ66zQ8tKoOhNa/gtBMvA9bzZ+++KerTj26IPQzwMdKGoTXdn
+	 vyVca34r/CJAA==
+Message-ID: <sashiko-outbox-250362@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/shmem: bypass swap readahead for zswap
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Usama Arif" <usama.arif@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, hughd@google.com, david@kernel.org, baolin.wang@linux.alibaba.com, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, chrisl@kernel.org, kasong@tencent.com, baohua@kernel.org, shikemeng@huaweicloud.com, baoquan.he@linux.dev, youngjun.park@lge.com, alex@ghiti.fr, linux-mm@kvack.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
+In-Reply-To: <20261203180253.2129141-1-usama.arif@linux.dev>
+References: <20261203180253.2129141-1-usama.arif@linux.dev>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Date: Fri, 04 Dec 2026 18:03:18 +0000
+X-Stat-Signature: o38tkmqjcoy7sbf67etemqfs5xctho3f
 X-Rspam-User:
-X-Rspamd-Queue-Id: 594FD1C000F
-X-Rspamd-Server: rspam03
-X-Stat-Signature: i1c4zunhubmjgqppg7kkdpqzfjtphuji
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: 86B492000D
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796406992-207754
-X-HE-Meta: U2FsdGVkX1/ISEQLV7zQLSrlSDxTm+ZmL9v6PFW0hfTp0CErfiNf5gqQa1MHUluk0ynIE7wzzj3e6Z/H09APMVafosHS4DTGSRSkkRqUwOz9C5jIaoK8hi7WCObbhz6ftJ1fHP5u9D7HfKN3kf94URhbPrsZoyIV+ZDrRhnOHaTkHuRby7kbxjY0AM9mpezvGgZRbsgPC+DzzsGLNcN1gMncREahZCdJCH6eQFhrfjHk+mDq+0ft0J0gjx9kXbN48oZkW9gWjADFQzxbGH6Gy1w7JeHb3ryjCXbg1Z4vpXkLsQogIttCY5jk4M9itD5laWMP52q/BEzCJ7vjw0x64Zec0mlX5hINtTs/MgYss1zuShpU1qSwlSDCSJ+dur+4jTi4sBOZ3YdbwnfeGnLYIBg8shLYDh6ftXMv8mee6q4C96J76xSRN40NDNAdlWVc9nsct8u3/mLd1jjPaj/ml6KktwjnLQrw9KEfrSPS9ySwS3jxvW5orqzeJJNQZfFSjVIFW8MNN8W9e06xFiKuQ3SP1JJv3o+KlFhGKI2d+U7N/xHFV04tDbU6ronWR8EwAbPFC5kwjLKVBu3RC8bl4QEmrevcQZwdcHcp7CtnPfnBPrIIIrTBNFWrWcCvu3i/f0tU5kxJt6RKhA7iFMPKFF3BKC//2Iy+tIY7uoD3m6DmjLLOPKZBuS3eSJbv5gdcJrJHvHEedjslEFmU3WXNx3s0qkiUjR/azMqlKFUkWDCC4EVBmvHpVrvxX2JVT79FWgRCZuvVaqA+ChOtS/WXE9Gi6RjqcK7GrgjxnM4Wd748qOOB8SmS87zMrac6gJxlPS6gt1cIIQSzU+iePhEgLHn/bM/VDxftG7EOPqxiWGAMsV/X6Qb4FlMz/HvVxRAGPt9a3D2ZrSoj6UvtGA83NT7deKDk5uzVGwGxz3VEBXgKwU6SPyMAslBISA/kIa0zUrHtEugwVVGvG3PPppa
- JjX61ham
- dnSO4g6+9WWVewe01b8YUI4lVKdioFm7K5fXR0PjoEj6kxdokmRRP22feDuFL06c+PXJiuggaOEUlcD3skMhr+TXukkRDtlC3e+7uui4iKlkcwP5CbjncM7BHZoAd0gzn1tkqK7nfMFirVV/5JQYiOTSb0giEfXsLP0mNBesr5jICEh14viE6xcueqqszsLXMcEbxsAzknYuueljPXb878GjE4hWFp0xI40agxCNoo2qk3Z2iJy8Y3T0cQ72N+klM7oQxWS0SO708dsQ+Hwhg1FiSrdz3udwisW2vkVqJRCDGBEV6IGD1zPPj0mz+zi3trTSLSunv1f9j7/jesNwP8GA31j2xwVpJkQEWpOe3ljuOs0JOHiF5rEsShuXMGs7xLUk0k3cZKOM5/IrtdxaMOSi6CIJ6/dr34RxCqgmwGhF53biTnwqAc9sHQ28K+RxXXn9gA0DiWNNUxusEqp1bhng8MzA4RfpM6cHew3vAYBuc4Xzn4P/d7metsvZ1WpvLXZhdZKJ1s0OVcoVkf0tJsgd/JGGQVZVeXm76DDiR4i8Ccbl5fqF7TB6MJN+o3A1899H8Wbn6tprk9JkXdMpNLTTHO/Oa6HQpUSj4gdBmvKGTvOrHarVnmLnvmV0OKACjS+Lll/9ieh1klU75U+MN7fL14Q==
+X-HE-Tag: 1796407401-454528
+X-HE-Meta: U2FsdGVkX18JoCgLfo9cIvQ08S18qCJwfHimQYengaW5OjPuNCOxZm/C+Kg2/7f6kpzV6Wf2i9fnBAyCZCqKNVISEFFg758sak0My7L8xKUP7iw37vTF5jyQC0zT+BGwAEG2jA0bhkyiA8IZhX3Py4fe7cDv2oswBi0cwpkCTYcgpGNMnQVI3e6y3z881LGU0RG/jVu5sdjjWS6QyJ1NqjV2XwVYgkz4QMacth/cqe+USlE9/QiNEN/hL8jwC61/LQcnO5vl9eSk0jNvZ5ayukqRuGFc54DmjQLAeheQwd4NlOtmYQYJ+lZmKH4Xe9fW2XCvNyhfOYtnN+HTCTHUqY9cJPsftxhCKQG/f/f3E2QXTvJXnVModLQ3gzxWfisZ0C/gxGDm8qJ+GB6c1eG4HuIaO0lSbyOh0/RH0hGoT5HNG3Uj0z6M7dGGf1gGjFA6HadTwSYaRbHd3v1Uiinhts1eqmw37ir3MSsaO8pw89XVQfRBpp2AHzmndB5nl5x4iayCsSL4OVjnCZCBL7mV5T3E2nDYByKk9ExTmzqTKXln1ddz74TjcrshQkilOh6AVbvp2yFTQuuvsKMhBfRXFwpSBAdKtEySIKztWKcir8S4FvvJYkwRNxyH5fusb3Zf43X+FcPfuq2n4zDguooHimgtuZB2GoFSejYTcGK2s/OkOEdw6WPvtDSZS4GjRtcrUh6GXbPQCWqUgNqzqNJ2yKAdt3VnmAUrz7BlZaFL7DLl5qzwkn2flkPkqy4RL836QPPuBNshvY5L7lCvV3Ub9N8Glm4Ylrf+BuRSQO4PH8Rh+5m6IOS8kP/XF6X2LnEipD0wMr0tIUuLa/3ZCK/jbEAuwitkywUUKPrlPQSdE9Ea9N5KaDXfsIhHCqd0yPmwl9XKhU6VDlvNpKD+WALbVd6ApflcIRMpJCiRwNJ0We0qk5vdAT5miSMIHILaS4xOaGvqfkPFOH6NTyL5G98
+ cLZc+JBp
+ dI5pw0hhEEpfJj1BJAkTpcyUnfi/cvF0mTFejId+o0TYn8aOJfwoGxa2CpIkQNRCGbmg6EWK7BIA7ATgg4TJiaDsLT57jb8q9TxJ21N+tLzluYsZUonxyZY3tNpNG0CN7SOG6m7uDIpGtfFQVCgLwBxoFO2a8dvc1VPqEXKJUkt8A4DbvHGTqP5IYrezo/PVMOkF6JLtukzvFo+oL3vG/3b3eB1o9luwl5bc7jfoL5D/7+B8zC4Yamo8Ee3lHszoGCYiDBqt9hgoGNPBf/5nOVIMhdAH93It5t1gSRYc90uKwOzd+7kqUN128Uj7ekNEQafS7t+jbyYR0BhOAudGJOSmHi3Saq2Op6GrqB9GCZn3E3L27Bh29QoO+CDcBeOO2s6ibFFIrsv2TX39excXx6TKSmdM1RcOFNBPhm6IZn/4CmP3pBfZjIMrMGIwyPgnNcOZVbZseCHxE4B8s513hk1YhFUT+mJoGeh3UVm6dYSydtIaNcJ84dx1I5sPLK3PFOlCUsaqjGWnKeliqyy6OjbKIYc3zVZDbgKbcEmIFcLE/SJbgvND5UOjp34xeH+Wzwa7fGM7LO9azbtCoW5nhbVSGWF8tpkz0XNFZksHQhDxl0KIxg8sCXx+5F1LFxxLwxmOm/0mFF4sKV224MRRC6GCf9g85pUNj28Xjl3vtQKmo8Ly/JrHGUZ6c84eWGliLPq7aZYEbf9E32pi3yQbOPtGMSD4q866hm8hpQNwM94CHdI1QrBOP/Vi+4ke2BkDpgQw8O9puApmbz6NaGjOXWYRAC3wXJMBilLUv
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -161,33 +89,30 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
-> Adding ZONE_DEVICE memory to an online section can make the new
-> subsections valid before the section is tainted.
->=20
-> Consequently, a concurrent pfn_to_online_page() can return an
-> uninitialized device page, triggering a BUG with CONFIG_DEBUG_VM.
->=20
-> Let's fix it by tainting the section in fill_subsection_map() before
-> setting the validity bits. Pair the write barrier with
-> test_bit_acquire()
-> in pfn_to_online_page() by introducing a new
-> pfn_section_valid_acquire().
->=20
-> This has low urgency, as it requires racing with hotplug of
-> ZONE_DEVICE
-> memory, which is privileged.
->=20
-> Fixes: 1f90a3477df3 ("mm: teach pfn_to_online_page() about
-> ZONE_DEVICE section collisions")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->=20
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/shmem: commit message cites unresolvable commit SHA
+  7ed825f0f766
+--
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+commit f2cb4c41748a7e427f2863efcefe5838c77ae7e0
+Author: Usama Arif <usama.arif@linux.dev>
+
+mm/shmem: bypass swap readahead for zswap
+
+This commit updates shmem_swapin_folio() to use swap_entry_synchronous() so
+that zswap entries bypass swap readahead just like synchronous swap devices.
+
+> Commit 7ed825f0f766 ("mm: bypass swap readahead for zswap") made
+
+[Severity: Low]
+Should this cite c5e8d8c2f4f2 ("mm: bypass swap readahead for zswap")
+instead?  The quoted commit hash does not exist in this tree, leaving a
+broken reference in git history.
 
 --=20
-All Rights Reversed.
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203180253.2129=
+141-1-usama.arif@linux.dev?part=3D1
 
