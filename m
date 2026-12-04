@@ -1,103 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFD2E606A330
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:29:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B206606A335
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:29:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Letjtm3b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnaIqKI+
 Received: by kanga.kvack.org (Postfix)
-	id 66CFB6B05C3; Fri,  4 Dec 2026 10:29:35 -0500 (EST)
+	id 2C3646B05C4; Fri,  4 Dec 2026 10:29:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 645026B05C4; Fri,  4 Dec 2026 10:29:35 -0500 (EST)
+	id 299FA6B05C5; Fri,  4 Dec 2026 10:29:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 55A426B05C5; Fri,  4 Dec 2026 10:29:35 -0500 (EST)
+	id 1B22C6B05C6; Fri,  4 Dec 2026 10:29:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2F9FC6B05C3
+	by kanga.kvack.org (Postfix) with ESMTP id E25FC6B05C4
 	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:29:35 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id C5FE0140446
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:29:34 +0000 (UTC)
-X-FDA: 85506685068.16.488412F
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2555614041E
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:29:35 +0000 (UTC)
+X-FDA: 85506685110.25.05C7950
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 9D2E0180010
+	by imf26.hostedemail.com (Postfix) with ESMTP id 0A0A0140015
 	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:29:32 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Letjtm3b;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of devnull+ayubjon.amazon.de@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ayubjon.amazon.de@kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TnaIqKI+;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf26.hostedemail.com: domain of devnull+ayubjon.amazon.de@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ayubjon.amazon.de@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796398172;
-	b=n0iqmY7z1mhmAAdVFMfR3T4DhMLVcGyD1pwnQtws+mHqJICOkCuUXeg61cslUgg1gKCKFX
-	KthAqUs9tYPQJ3SII4eJzRor71Xs6HaH9l4bxiCE1m0nE4/yJj5k5JZOICJw9+8frYA5dL
-	+XPVMVS3VYdoma3BtkvRroQSmfmbCTg=
+	t=1796398173;
+	b=qJNQkIbKiZuCAGvKdiZLpsJROwLG8DyVtkKz16crqd3UVSMcgd2pYFNrKLZbuIXfyyU+XK
+	wVXxDbHX3R1iTn32coGRkcOOVlyfLGBEy2Y6RHaVfvP6LWz+HmCytL1gFGpHWJbR3BTmAC
+	emPfYGbPFvBk9eq+kD6NZCpg2EU68MM=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796398172;
+	s=arc-20220608; t=1796398173;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KGNp3NIX0lWvnZk/n/3WDzB17xyESDKNVn1CIWRz3z8=;
-	b=S1Z0R06QDCxnixIeWMDhoAJhXM9dqMyuoDhpWE+awPEYlayikca0Ghvl1sfMe1l44wXRK0
-	cy2eD8JRB96t47iQgSRzqfWrayzlicxVVFCzMDz1TESjkVVUwKGYn9U9z0MKc38pB+4+rf
-	q/YiJ/wpR3JZytzfMu7YLLuXvhWqLHI=
+	bh=dHGGbO0bS+cvShc3Qe+dATCj5lJeFudSkf08zHArh+E=;
+	b=BdMHAACV3ktRZbHmUQ04Aiws5LfLHRtY8sBsriRiIkKTodYZUyO1Cg9CeGLLtw9KcuOVNA
+	hy8gBz3Em4VbijIIS47vUsDnslgMOhsgVqG58QmEK+lQ+qMTFOp3NwmW+Lhbi6s5yVQmtA
+	veqCDji99efzYZd/Cc0wnpHzepetEoU=
 ARC-Authentication-Results: i=2;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Letjtm3b;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of devnull+ayubjon.amazon.de@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ayubjon.amazon.de@kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TnaIqKI+;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf26.hostedemail.com: domain of devnull+ayubjon.amazon.de@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ayubjon.amazon.de@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3B9E16292F;
+	by tor.source.kernel.org (Postfix) with ESMTP id 986F562F36;
 	Fri,  4 Dec 2026 15:29:32 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796398172;
-	b=2uMg9OdOCI+h0FeLcf1yDsbtKK0huTuFJk/QK3xxThJnVCpMFNj4wk+JfpA+Z/4fgThe
-	 YziW0PsJRp/BGZa74jVHghI58VRRqsOgt6FtfRXUDT6v/JnzGp5i5MFjj4sxvYGTJ0MyT
-	 ZST3MnJSo9ndYe3nKevxMBsm4kMm1farTSGRHQPSD+GFwEhb/YAv6D02Gz6yU9uk+dP/q
-	 b4sOqFs35nf9sMpVLtE33E7N71d6T22vG55NCawBbizaStb0uLXpT5FpChfAse2rRZdfe
-	 yfvK/vIFwljmm8FqVzPvwljKL7MLV8+P4caRtgljMizeuWsj0gOfWdvAsyyfgYnkODw==
+	b=OkBnJPSDhwN8FafvJo6P6Ne2cauF8d2HuxRLR1HMvo7kmBxaiSuwT7QireR+mUcF8FQW
+	 Ji2dJCTCqatYjfxAD+YgFskq+tvVuompy7MW0zh9vMqRQWgPxBWhxjZC+jaGUdtXelL2c
+	 3Kz2zY4QSRkGN6NXRCJ4VRII5izHFH5Ck1254Dann+646aY4kLvsrdTGrIhd+d7y+K2PJ
+	 sL7QM8wACnvJCjb1bYrsJ5jOBwMz2vLYEy3TB0x/BpvbPOkMLARJLWjn8XVguPe8aixWt
+	 1QGPDEQkkzBwhvjwAUtyzXfgQWA1S734BREfY4OTQZmv3JsJhpldrkUrlxlb0EFm60w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796398172;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KGNp3NIX0lWvnZk/n/3WDzB17xyESDKNVn1CIWRz3z8=;
-	b=cdBKtPl5/odjMKeffgqZ7vssi+bvPhA2dJZTGsdKDSaqhGVmz+Me8Nu8WX7Y6mP1MFf/
-	 DY6MIThHT0xFvhGspLOZ3q7UezJ2yaBLlsAmqdyK4BK5jHDin4oRI96/D/K97F2BOAC6k
-	 eig/0tPZnKu/g/uusvPaZPJ0iBkag9sEHO17bbdEciMl5BbQ+2eAqwlXu1KrRU3aNBg+6
-	 GwnNcOmw87HJHKbFqsBsJvHm58RVfuO2B3SKdGrXuF2NU+SStHVswumMFmv/FMplaAPdo
-	 Nc4rL3runjTnfAXfAn8FTVgIk6v5ZAaNsY3+amFAPGXNBl3qHVYnQTJF+HYzvA4UwXA==
+	bh=dHGGbO0bS+cvShc3Qe+dATCj5lJeFudSkf08zHArh+E=;
+	b=xYniEvaI0FoBZN+xog6PqGBZ6Dm3arvPOifI15AQ3/2QMiz6RSuOTjfSFBJNc/0uSFRJ
+	 vB469UyqX15491xpuazD6yeLxNRP9HIS5QCgrckbMsrCWUFOMy9BpOtl90knhBrR0wCiy
+	 g0sWi76l5nmy845/pVYd38hV6oaq4Fm1Zv1U/rbVaexr9PZSC/l/LZJucw21R95uONV3z
+	 ZsH58OeCBkUOjOskWOGc+zzBCiFrxW0D36w3MavRZ8gqDNmNyJx2JIZ2emhzDge92gfi+
+	 kxVboxfX8/DGedY8SFu4s6RQMj2k6NN/FydbMdrLZ5+kJ5XTvvNIRfGyPZkisL/D3zA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 565AA1F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2CCBA1F00A02;
 	Fri,  4 Dec 2026 15:29:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796398172;
-	bh=KGNp3NIX0lWvnZk/n/3WDzB17xyESDKNVn1CIWRz3z8=;
+	bh=dHGGbO0bS+cvShc3Qe+dATCj5lJeFudSkf08zHArh+E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Letjtm3boLGjBCE+LBual65W15a/I0aqN4fT6X3Rw9hglsnB/3iNkH/b33qAhrX+W
-	 cjR7nvJ9JAvRuXTmvIDWdf2HBJLu6nCedeP7RL1Q2zgw9HLVf5qMZRMr4Vhj549lra
-	 j8uDMwG6u4h0M+FEmYcvlU+vGvfXC2GMmqjWFjRSth+btVxvmLle4yiFlTuxmEzrQI
-	 4CgLhd39r4kfBLo7vDa4KoVbYryd4ganMknxvrzvt1cENPKkGA51zNhDqfTKD1ivHT
-	 Nixr7IlwjXRIXS0BKgSePp/6fZtlY276QT2ocDG9OITNv9hIybakozP1m1r218yNVr
-	 GVJgGn27Zfe+g==
+	b=TnaIqKI+0v26SxDq+x7KEE9T/8nf8bMNR5NR+VN/Qeajb06WtCymt7EyMeTW2seZ0
+	 GhSHxLNvipw5x/TyZh7DiFBNu/uEVlfGxhgtnyutBcxIt1Q7qXckxdFy2lbQhOkM9y
+	 NPoNfEMqYdWzAb8M9lx2qRRtphO8XMywouu8JAK37svYDd4f9VUn7GO6RG1NlBCW+m
+	 K8SlvTzOFOikw0ITHcELh6ogTi2luAeK7tQKJhL1W7qShQDPclHOlfRAqRkG6nUEyp
+	 o8DoeHu0/YK+8hFFxPDb74OqDALdS3WlB8PtvGccsiZeaUwSUnxUU6+8h2rRIC0Qu4
+	 1p0AiHQOBygqQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D6EE84DBA6;
+	by lkml.kernel.org (Postfix) with ESMTP id AF71E4DBA2;
 	Fri,  4 Dec 2026 15:29:29 +0000 (UTC)
 From: Ayubjon Qosimov via B4 Relay <devnull+ayubjon.amazon.de@kernel.org>
-Date: Fri, 04 Dec 2026 15:29:32 +0000
-Subject: [PATCH 4/5] riscv: use reserve_memblock_reserved_resources()
+Date: Fri, 04 Dec 2026 15:29:31 +0000
+Subject: [PATCH 3/5] arm64: Use reserve_memblock_reserved_resources()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-iomem-ev5-v1-4-ccf26a176cf6@amazon.de>
+Message-Id: <20261204-b4-iomem-ev5-v1-3-ccf26a176cf6@amazon.de>
 References: <20261204-b4-iomem-ev5-v1-0-ccf26a176cf6@amazon.de>
 In-Reply-To: <20261204-b4-iomem-ev5-v1-0-ccf26a176cf6@amazon.de>
 To: Andrew Morton <akpm@linux-foundation.org>
@@ -109,11 +109,11 @@ Cc: Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org,
  nh-open-source@amazon.com, linux-kernel@vger.kernel.org, 
  Ayubjon Qosimov <ayubjon@amazon.de>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796398168; l=1709;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796398168; l=2674;
  i=ayubjon@amazon.de; s=20261204; h=from:subject:message-id;
- bh=55aukWoODBQBeCpZx4vQTHN+qmB/SUlt7ISL7aP+6wU=;
- b=/K6gMTVW5mHm/KFQswJKK28eQnRKgw/e39lNZpHGRpuN/6+Zn7LrPt0sm1BeMy6BCOBjQm6Gx
- QJuDmwuRIDlAfVQ7FKU8ebBeiHAIGOMSA7vQQN8R17jKkbjqAznTkw6
+ bh=wTVZ8mn2+I+dGyG7mNqMXicenXUd8TdyqBwUKlp2qC4=;
+ b=rb8YSdAz/weMwfh6Bglo62e8BqB7u4l1sQDeIKFEdkcm68RihGu2OZAJy7wjY3+Kip5yzLCnJ
+ ff49Dza6mLpDsUx4JDgzVsHf9dXCcBoMcakGYiV2B0xmBWfTtFOQyL8
 X-Developer-Key: i=ayubjon@amazon.de; a=ed25519;
  pk=KnzbUPrer2U+2wk5baVXtcZeIH2YKoyiwWDGMJt0X8Q=
 X-Endpoint-Received: by B4 Relay for ayubjon@amazon.de/20261204 with
@@ -121,18 +121,18 @@ X-Endpoint-Received: by B4 Relay for ayubjon@amazon.de/20261204 with
 X-Original-From: Ayubjon Qosimov <ayubjon@amazon.de>
 Reply-To: ayubjon@amazon.de
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
 X-Rspam-User:
+X-Rspamd-Queue-Id: 0A0A0140015
+X-Rspamd-Server: rspam03
+X-Stat-Signature: pwdmw7fea1bmbck36acu7ie1b3uir6a3
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: eyecy4t39x81kxadeqh4kzzspbmxtr8k
-X-Rspamd-Queue-Id: 9D2E0180010
-X-HE-Tag: 1796398172-335622
-X-HE-Meta: U2FsdGVkX18vE2kT1RtL1OhdL5PqtBkWaK6LlM1mHNatJp2bf0c1VUX+eng/wXCUzVce/Yx7xhNT+cT1PvWhvjlojfVkrDtkyGGu/W8kXeN52ZSDf1J7naYLydxU2shdbR+deEtAHaYRi5XU76SXjpFe8sxj9z5le371nSRMM4bXCWmZ5Rb64Hob42gUIaxJzCQy6MgZj5ti4NWpuOLsVUffDELBYKFEgnwN57nPsYV7qAYFYLHGu/4srVR+mXPWC/fyKaLtX0GebEXwkKga+QeQKmKtP7HhrLpf/f49fBzp45zEuWcbl653KqJQMNvqDi1cdB4PTCT3yP0SUHtVJkZPdJw801ytgfyDPvhSPndMlDEH6ZCs5r3BRPry57FPIUZ7kcdPWlQYNDl2Pjmlb+VtjbPhpcMlOmusI6Mx+B58dHYMrvmRFVerHaEAGxfB7oBiWknE7nPtboIhzX8LP0gcRfmUqbfE11BT7bx56xKHQcXodbEict6N/o7Gf5iuThgeGiUCHIJBCWHe38mXRU9bogL6Py8BEKxY+8lnnmrynQIjekQ6lFiq49bQzH/84UT1k2dzDx+9Wb07ceW/Uwgp4deJ3mt7E/FpdWpmL1Q+h7O25JBbH/nKpXQS2HgjfRMUN/6NegjGBfI0yZSHk5q9QWUqveXJDddu1S6RzckLH+YVnNo0CQS+ZRSRCgO747kWLrm+c1sixfwWVd+om5CC8/9UC6+kvg1xuHWG3MkV3TwRBirlPUr8MXjv7fZ9cFnJlgcAYyLGbtxE5u8qTlZOms0zAoADLmEFx5sj8yYr4ySFUCe2G0ElLs9rLveQDTvuaycUXGsNmjDvsdNOuoM9SmgmhfqpXaWssu51eBTpZUg6rxTCyDy1iHmkISY4NXPf1C5GE0yQ5sdwM4JoKswH4/wA0MwHNEKG9rTVae+ktsQNQtZ2Gzxuk/Ajl3WKCzY9P2z7AP9/AgGmM08
- /Fd0VKbm
- LONCjAAlbI4m1pHWhR4txXKmsOgFE3vSHGzcAk5CyMxTMHiHt2wsUxv0VQjOQWATCtrGvrd4OrOGxunqgzDVCeW7W40VDTlxBqoiy/k6VJtVgmo/yUmpySaLGysj91aK2r3xC2RH3H1QnQHkssjT2fGUUUxoW0ZMVCFS2qQoco0EI80WEuy2Uh1NWDTuXNoDR9GlpKabyPhllhzgmtBu9Npw6cGyxl665pduZix5pV9pQMeNI1BeRmVB5GdP9zKVlBhhP+PMbrgda0J0y4+yvxuurIdQQTVr6VEbnVRmlGMQTJ5Fi2ToI8uCuWBgLPR4CGQaZsca46QLKduHY4Lg0X8n4rUCfCPQOOrHo48+mh+cqq4+u5T3uoOnINghoW82ueahkpR61T/JmIwGdjF7M2+SQA8vpe0ZrSGjo+CMu3JEJDEcO0oAgFtiTeVVBbzMPTII1S4X+Z0lVBrBmkSYc6x6kF11kfMg+bCLS4wgrbKQrAJdLZq6mMKQhhaGkhmHSX6gBmpc1SWiiPg1hEZW1jIJWyVPGD3SKTo8E1UX773X4Fz+L6xP0/GtI/immNYo+l0go4ZO5JyE/Q1ezprPaotPuBhJz4dR9Z/syCN+bGhfSq+SSdLErRgAMivSDETr2gY8ij+OuzHgegCLlLSAnf2jiDgk3aJrBTbMURvMblkkVEqotrzPHf6k5AXbPHUllTCvEthPedRpQ9fOASttP8tiZow==
+X-HE-Tag: 1796398172-630473
+X-HE-Meta: U2FsdGVkX19YMoRrTU10G+TbEliv322JYibqFgSZa2hIPvZGXWNXPfY2vF8ebOHG0stEO8bsZFPYdaaiGtyNPbGOfz6+iQcArLsaqNsiLPiMPpQly50mOqGLLX74IKHZNiqGueEn6PAqvJEbq+XF/ziUD6/XikHw9zYlSK40Be+4A74BUArYMqc8v4oEV9lj5KiBKx9oQdlqNsibDKzUuwaFaudSVUXancc/f3vQ/CjAit5ZSiD3SIWTdj0aqIaQk371nAke1GDBleojL//hiZzN3kF/XJClznC6p5I27XxkE+gAOM4xJ2GXvntr7zpl/q0WrTpJqeifz4WbnunGe0AkUDtub/cA/kohgQI8t4WLmNHegKHe6vM3oKpT07K9BSJksiTGwiJgJAfL17+dGf6V0FwmmGmNsIEEK8a+RSP2szpqHC3tHYHv991ltJ33QckEfwy3SktCbePojv9lUSycVmsrO7ZISfyzgfPB1JJ8pzQq7s7aZq/T2KudohtNa3h3ev9ECQLAPeXJICxrmTHDYQTUutLzMeAWfmvcvR2xeMuFsDe+J24ktPcKoSrurYXlqL9bggZUxThuJiGnYNHpN0vS0O7YC8D8OazNH4yqCewe+U7be+HeSpKOXYp7q4cQQeGj337dP69kSU9ooIWuRo2nTunbsdd2WzsmTw4IunOsGQphQtrVaXPOFEn6sfNM9SVyffPqly1KevYc9qrsb8CL1cxL3G7kOA4xzS+CbUkSGXsthwISvjYMLDpD0+e/s3x0YrGpy6AafTUJvbwHRIikhTdW3bYUJoVd6muxzQALr2gBMpWHkgcqrVWYKdObYI9E7CoSF1KIVfJKxA9yZXZpQCZXA7MDnupH8Cg6ilSimN5WBwyyveUcaO0dKf3svKM8vM85oVRv685Jp824fHFc/aiRC64eg4mMzC7mfQ4WeVTFiULJrx1QmYbVhQCn01+rth0Y8manAXB
+ lgD9S93Z
+ t3ZuhZ6XDUZ1ZAM1zdBwMRBROWqfWMQSj9ZQLiX8Hutk4eBAD8sGHoR3H+kiHXXig8L/I7ie3OxQjp6/Y80YEI8sqhldAI5dML8qVKduMiuWPBP5PHYtpuGO+Y5VdjX1DDMMX4HjRvpVhRm8SAeqgTMH6Xdsfyn5vKqynLPkWhNPdaxPUthdcNESnqPkZCSLUp6v+VKzLSiuwkV315xproZAwtmuEv9GGpEfur+s0Oefx6MYPmSlAv4GzLGLLiDYRW/YPP4ntSEh31VvrnXuCmEEWB7DFfhrMJlPzDQCD0BWVU3u2PhRy/N/5gQfcCqaQejVbWRcVBbdgzkqW+ZBf5XE9LjYH8PRZ5wyFICehniHI7PY5NBt/MvRbsC2JfTKbr260dzQMY5CodQlrDzHPN2DGSorVVteAho+/SKV5fCrtNMq2mWOxfT9YsyszOTxlFntcxKXSj2icSoR9H6XTduGaCN6WPCSoQl9PnASlCvvDclyMHNIy9YLj31+wcxdnOqumFm/XOJl9M63+DUR6iSANe2LzOJvzZGEoFR3ycPlJ4ywuqCWv1xKFUL60x+XsKiyFzZnx8dddTmSqTTCvbNOE0jlrxMvY4e3ncacp+sWPFVLlWkxXKjiW1O+BvflqcEi2oF+tRoAOIxuC5PKXN1qE5A9laOmMpQkqxd85Pi3oP4mxE9EsklGrjKey6n8Ajz8QtiiTnbxA/AudyG8o/mPU6w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,32 +143,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ayubjon Qosimov <ayubjon@amazon.de>
 
-reserve_memblock_reserved_regions() is a copy of what
-reserve_memblock_reserved_resources() now does, with "Reserved" as the
-name of the children. Use the helper instead. riscv does not support
-Kexec HandOver, so this only removes a duplicate loop: /proc/iomem is
-unchanged.
+reserve_memblock_reserved_regions() adds a "reserved" child under each
+standard memory resource for every memblock.reserved range it overlaps,
+and each insertion walks the parent's child list from its head, so n
+ranges cost O(n^2). After a kexec with Kexec HandOver (KHO) that
+preserves many separate pages, for example memfd or vmalloc memory
+preserved through the Live Update Orchestrator, there are thousands of
+such ranges, and on a host that is live updated this way the initcall
+adds directly to the time the guests are paused.
 
-riscv selects ARCH_KEEP_MEMBLOCK only with ACPI or KEXEC. Without it,
-this initcall already ran after memblock_discard(); that does not change
-here.
+Use reserve_memblock_reserved_resources(), which does the same under one
+hold of resource_lock and with a hint per memory resource, so the
+insertions cost O(n). The resulting resource tree is unchanged.
+
+Measured in a 96-vCPU KVM guest on a Graviton4 host, standing in for a
+large host, in the kernel booted by a KHO kexec, with lib/test_kho.c
+changed locally to preserve order-0 pages with a free page between each
+(the stock test preserves large folios that merge into a few ranges).
+The time is the gap between the initcall_debug "calling" and "returned"
+lines for reserve_memblock_reserved_regions(), min-max over the boots:
+
+    ranges   before           after           boots
+    3223     11.9-12.3 ms     0.17-0.18 ms    5
+
+/proc/iomem is unchanged except for ranges that also move between two
+boots of the same kernel.
 
 Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
 ---
- arch/riscv/kernel/setup.c | 24 ++----------------------
+ arch/arm64/kernel/setup.c | 24 ++----------------------
  1 file changed, 2 insertions(+), 22 deletions(-)
 
-diff --git a/arch/riscv/kernel/setup.c b/arch/riscv/kernel/setup.c
-index d79f99b86033..10e585759864 100644
---- a/arch/riscv/kernel/setup.c
-+++ b/arch/riscv/kernel/setup.c
-@@ -226,28 +226,8 @@ static void __init init_resources(void)
+diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
+index a707deba6ae7..af16e68ab0f9 100644
+--- a/arch/arm64/kernel/setup.c
++++ b/arch/arm64/kernel/setup.c
+@@ -245,28 +245,8 @@ static void __init request_standard_resources(void)
  
  static int __init reserve_memblock_reserved_regions(void)
  {
 -	u64 i, j;
 -
--	for (i = 0; i < num_standard_resources; i++) {
+-	for (i = 0; i < num_standard_resources; ++i) {
 -		struct resource *mem = &standard_resources[i];
 -		phys_addr_t r_start, r_end, mem_size = resource_size(mem);
 -
@@ -184,12 +200,12 @@ index d79f99b86033..10e585759864 100644
 -			if (start > mem->end || end < mem->start)
 -				continue;
 -
--			reserve_region_with_split(mem, start, end, "Reserved");
+-			reserve_region_with_split(mem, start, end, "reserved");
 -		}
 -	}
 -
 +	reserve_memblock_reserved_resources(standard_resources,
-+					    num_standard_resources, "Reserved");
++					    num_standard_resources, "reserved");
  	return 0;
  }
  arch_initcall(reserve_memblock_reserved_regions);
