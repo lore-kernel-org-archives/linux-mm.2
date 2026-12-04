@@ -1,104 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF571606A32D
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:21:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BA87606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:23:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fJsDYLFD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUYrhwmH
 Received: by kanga.kvack.org (Postfix)
-	id 0E73F6B00EF; Fri,  4 Dec 2026 02:21:23 -0500 (EST)
+	id B9AA76B05BC; Fri,  4 Dec 2026 02:23:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 098BA6B05BC; Fri,  4 Dec 2026 02:21:23 -0500 (EST)
+	id B71466B05BD; Fri,  4 Dec 2026 02:23:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF0996B05BD; Fri,  4 Dec 2026 02:21:22 -0500 (EST)
+	id A87246B05BE; Fri,  4 Dec 2026 02:23:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C9D1B6B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:21:22 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5C690A029B
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:21:22 +0000 (UTC)
-X-FDA: 85505454804.09.F70F716
-Received: from mta0.migadu.com (out-159.mta0.migadu.com [91.218.175.159])
-	by imf24.hostedemail.com (Postfix) with ESMTP id D8CB9180003
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:21:18 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fJsDYLFD;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf24.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.159 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7D6E36B05BC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:23:24 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 10732A7A54
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:23:24 +0000 (UTC)
+X-FDA: 85505459928.10.A70058D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 6A480140004
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:23:22 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YUYrhwmH;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796368880;
-	b=1xrHT/q1+ObDwrbXPtgNol3XRCpZu4N1qrNcZtiGywoESsaEh3UAhYOmTu7P5fZxCLJAtB
-	oYLv+DNMA7e6VIEIQcfJ/I2Sjw9DtltnF1krmEPEwjWA6rLc85kCPDSnUJLzXkL57zVOAI
-	Z0eWZrjGvM0KXCneVdkus/iP5DrWFig=
+	t=1796369002;
+	b=T9JT1GcHMvrtz6bsKXSn5lcsMVISNkZJbEzz4SZ+ReZ/rCbHvegZRmlHxDO+JYAr882nDH
+	VIg47BzAjoDZu9w3dBXtBxcHw8BiKLgRv7Kq3jSSgLFCPq0BJgDJAUaM+kNhcoZlOrs/lY
+	R7Ihft7hlo18deGY1ADSrypSUd5ydhc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796368880;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796369002;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0zvOSq/0M2yTd57kOj8gcpktp0NXonE8SLwXDejid6A=;
-	b=Kz9sLxjuVfztjvD1er7Sqw2y0b8l9Nl4xSoYb3ojaP45JCHv/0eiHbdQOlWMoeT4Gj48iF
-	FRDNuVzAR3ngJaSk4bBhab3yX39CPaJXskno5V2oTp80gvSkv1Cs3UTQG6TzmrIZ3N7+Uv
-	tJKHozEA+emcDJztpmjr3u3vZMkFGhY=
+	bh=6Pit1K1zvVy3SBe2GkVmFtoo/K/jtqR+cTttTuUuAC8=;
+	b=QLztzTcs7vD8Fphiqiri4oC6RbBA6Ireq9VvYy+zOEBozracjwE3eo3z+3jNgdnMv+d60Z
+	GlsdMwrSWJ64cGc8/tu7hHleoDho6excuO4adZwbdxfk35nkNciJE5nTUxL0QwGSFg8Xk0
+	WdFVJE4lJZCguScBU78S+9vj6vEbaKw=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fJsDYLFD;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf24.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.159 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=0zvOSq/0M2yTd57kOj8gcpktp0NXonE8SLwXDejid6A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796368877; v=1; x=1796973677;
- b=fJsDYLFDSYCvq/eEFNOHUyuUVyo8xZy8ROa90+m+n8Q7sR3kziLubTTL2j+JO0IsQ5FoJOms
- OdN3krdGMKQ3XGZi/gQ9hI0Y2iOnRDeuJyUJfOUVWp1yQ+cmcXDLJux7aqhmzU71dySQvfORObN
- ijV74QLv48OMtQ3/S//N8OKk=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id c485b875999002de;
-	Fri, 04 Dec 2026 07:21:17 +0000
-X-Mizu-Trace-ID: c485b875999002de
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2dfe4f8e-e87d-444f-b3c6-a6acd615013b@linux.dev>
-Date: Fri, 4 Dec 2026 15:21:08 +0800
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Betterbird (macOS/Intel)
-Subject: Re: [PATCH RFC nf-next 2/9] memcg: bound memory.high delay arithmetic
-To: Alireza Asgari <alireza@asgari.net>
-Cc: netfilter-devel <netfilter-devel@vger.kernel.org>,
- linux-mm <linux-mm@kvack.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Pablo Neira Ayuso
- <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Shuah Khan <shuah@kernel.org>,
- Tejun Heo <tj@kernel.org>, Vladimir Davydov <vdavydov.dev@gmail.com>,
- Chris Down <chris@chrisdown.name>,
- Zhang Jiao <zhangjiao2@cmss.chinamobile.com>, Song Hu <husong@kylinos.cn>,
- cgroups <cgroups@vger.kernel.org>, netdev <netdev@vger.kernel.org>,
- linux-kselftest <linux-kselftest@vger.kernel.org>
-References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net>
- <20261115-b4-nfqueue-memory-accounting-v1-2-b9cc30819997@asgari.net>
- <1a239b2ca50.36a66e22694686.5140051424523797730@asgari.net>
-Content-Language: en-US
-From: Hui Zhu <hui.zhu@linux.dev>
-In-Reply-To: <1a239b2ca50.36a66e22694686.5140051424523797730@asgari.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YUYrhwmH;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D48E0621EC;
+	Fri,  4 Dec 2026 07:23:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A3901F000C2;
+	Fri,  4 Dec 2026 07:23:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796369001;
+	bh=6Pit1K1zvVy3SBe2GkVmFtoo/K/jtqR+cTttTuUuAC8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YUYrhwmHz8vx1iafcg1UZFDGEXbo0SaT1VfqHBRmj8tvNBGIFobObeqTrIUX9dMhk
+	 y9W9DHqaQySs78BBhbSnTG4TCfTLYLrWRtSm33LgT5TVU0T+0RD7OWUm6THxVleKoy
+	 mPyES7IkHNiPHJsbYSphYt8t5eelgO2Y5FJTLm3MFFcsmdnyVTJKnYRJV5tJq3Y4gz
+	 VD677+XGKxSjUTpQgycOwSX0vyY5gw1OnyIPfAY0ZqaQPBHieEGLRan8GLmBvmMrqI
+	 dp9HUaYp44bsWCD9Bq6tR+HtS44mML1k+x/3U1OmamlWVMiaxpo1BZLHvLwbc0sXHV
+	 GseD9Rg3SZa0w==
+Message-ID: <sashiko-outbox-249307@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] mm/vmemmap-optimization: track optimization state
+ in shared vmemmap pages
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Muchun Song" <songmuchun@bytedance.com>, "Oscar Salvador" <osalvador@suse.de>, "David
+ Hildenbrand" <david@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "Muchun Song" <muchun.song@linux.dev>, "Liam R . Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Miaohe Lin" <linmiaohe@huawei.com>, "Naoya
+ Horiguchi" <nao.horiguchi@gmail.com>, "Lance Yang" <lance.yang@linux.dev>, "Qi
+ Zheng" <qi.zheng@linux.dev>, linux-mm@kvack.org
+In-Reply-To: <20261204065009.1392156-2-songmuchun@bytedance.com>
+References: <20261204065009.1392156-1-songmuchun@bytedance.com>
+ <20261204065009.1392156-2-songmuchun@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 07:23:20 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: D8CB9180003
-X-Stat-Signature: 7h8neoytjezkkpj3fc6436igof8d57tg
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796368878-77243
-X-HE-Meta: U2FsdGVkX1/Y3jrpMnfJEUv62MZlpdMh+ocpA/Vgkyd0aQbX/IztWpOKnUjqu+uJMh9iHJE0PT3X8/L96Qo1H0ecEx6yzHlDKbBfjqWVzO2cYY12ij5m5Z4+TX9T6i9o9fuYf+kTT4sP6F0jgG+Pxq7/M0Qfm7ivxF5i7xrd8UjPYvoNgcbnkIrajwEeYYltHx6P/tUxmnwfR2H3yXMI+k0xnCZI27mQTeLuqiwkV/XjcpBKBnyEjxciUP/sTJvTzGPE702DZZ88jL87SHleQEYpfopzEP20zKIXmwhdvqyiFO0pEG0Vmz/E8X77U3EN6ikyAw5HGRiprUizJzF17T4pG0XOLvnKJSpNVYStGHbA7DYQKqF5A5Kc5y1L/rzNiLQI9d5Iy5QZyloRdCIqRHVExXNLTrQAdWAN7ydhf4FwjJV85biGI60xkclybxbdEYeTOzAcU80AHKF7hOd44JC0kco93UYKGdAP3ikSm1Vu0UGS2gQhi9bxoa2jlohB4bdut2nxkPxkEYfXTjOX7jcE6TqALWumn09MwvQOheXfjj+3l7ut/QsyqFIDqjF0aHB1HCl+rVvaIfFmyHB1bNlu+doVeMdW6awrFLN2fe8/N6xY/l1D1IjaAZVBiIUuB+pJr7+UmcVkVEXMwsN/XXO9q3ooUpTxY+Os4B+d0kmg6tdj9eip32hWTQO8FaZUTYo3JHvCsGAIu79vd6pqOBZ+j+DiIHnde7PSJIxyCmIMao/I5fk1XMfcZX+jVolax4vSeGdui7jT7cJWIsLrvHIDbooo/5wsBbu7aS2acKLQSMxTGmCEyY5qUynBRgnKr810Kj1dZ1vxN0C8bOBPN4XGHGh+RjDu8BJQBnzunTodMCVRCBRkitqqxDCIV9CAZQyAo7bhzGQV9IbST+KXv/vRPQxw1KiGS/jDid13HiejUPAB7s7fNs/XDCUzRg1StXYoETS1nrCheHyVG0m
- RT1D/7bl
- czNrn2L51YwPAmLJRpPbJgylGXh3nYn53MkBuszH8HxC43hHV2vpFlCNtB/Djy8yytYAdZfy/uqj7SBlHAzBnmfal4LEAc/JMWi2NITBXTtT9LGiJe2cj1wwgZuREFvnXpnay/J1/jlxc18qLBkDAS+5bvgiHheO3cx3T7AhUu0xgU1Yi3y0ThHYTRZNuEknmBnwJa1fSPeQCl7Fr5LzIYHgFoy42hMLa60u6gQEBQCRK+P4aKjGRtsFjSwO+3hUrF+NvTD651Cmfj/32lO+i7VzoLjT0r0Ay5YNPe1w8qdpjjFE7jGrjVgvW5Zv+Q4bL160MVvxlKSu7+zMr3yv4SkdKpL4+EG2iDYj70+FUqMsw/YlLyrktiZ2kZrJtSCrOp+8WcVnB60/Pt2Pv+B4j2fRBonzh33IGbnVHMNoc9VzsWrkKq9L5fU/SbbQ0CdLFepV0AtNJmpx04+rByQDKKA+sMKe10PIF7p8r6H2f+7O7FyCQ5N3MOhnq0gV5WNXc1pEh7IuiLi/1hOR0PD8wrfVWu2RBm53JU1EbbNHAfKvtdojVtaT+esZ2eLrIIMS/MyRAEMBf8RxObcSTKMtgtORjwAa591x/6A3Rygp16WXwYasdBi3EmrxDap2qBPBcxCy1NMREIt43nHWHcKcVbaPKBP9YtsRoskvUvnay7Bn5nD1CSr7//HiKe/5Ds7MVhgXRmeqH8etr21c=
+X-Stat-Signature: hwzdioezbwzate5537s8ejbdnysrtij7
+X-Rspamd-Queue-Id: 6A480140004
+X-HE-Tag: 1796369002-834083
+X-HE-Meta: U2FsdGVkX1/F8jYsZfbWnLPr99aM4ButrePSAMeGeTkWno1PNAaTbYWlx2yeAg8pTdRLxOtpkBXgsNmSad60+x0OmGMZk6IsKWILTlYOz5RXDo4a0gHr8YX0hntkt0jRg5u07QMCbBEaHPR5x2RZ9SdNIdnfUWby3PHtx7W2wKhpBzoCNoWZUabXJL9UWz5U0/hJnyDMT8hovUzwOn2xWaNijHPGr2Q1WukZhUrG5AF4bjblBBITeLoURBRzPWaOAyTDUQ8dDAH/idEkveVXvRiT2juC3SrmGEJ/mwpwWenICHDZnxn23V2Ciyu+Xo3k3w0Jp7BZn2WAHA2L7bTcjzdr/H6P2CN6XrjdfiZ5K0Ss7HYzTz+bFqLyZAbupLROI9qTOlAlCNBZSoTHYG8bED0mpUvPURR93lbMVbwlWC0vUg7XrCKLf6JxDH9cS3wD8wZA16eDN1RDGb2xcXQBK7qLsozf0SjSo3T9CONhJ6M81Cd5aXGLiKm/4+smOkPr82zVgs3v1Qg0DaS+5o9EOlfgseSxaLFsXBemmD5lOVbZR585KT8tuk5kf2fp7sEvXKRsXB3iIZ+B/niSj6ysEPUm+aoklcwJq0UlLiPkhCHNmYtzLXSpwf3fIHBPnrw1yLnXB6q3Q8cu07Y9cVkGIF95q337l5an7W7YrQRhW+3agpkQPQcUvsXwhd9o+SdKPR8Dfrrt9mTB9FsrbD9frUBsb24HSytSqHAvyrViQqvFNiqD207ihEvR380yMMpGitjCe6RL2lzE8f5M5umXqZWi2of5DfwNpA2h7Iz+2i3qC0YMOiRyuvcHhmcITthouCMabfrMFr51Itg4hTx6wMsamH9dCCTVqjh43UEeovG5x0jxfYJjc6K2W4oG4enIXWv8WkMDzMDAjRSqT8ddKTHoeWYJfbpg7f2Hoi+Cd/WZuOC9XaC2qok9kHSqhupsW25MmcWA9t45pemzjKp
+ KL9kDO13
+ IhOWQ7PKJGUG3fe7vKl4SKv32MXCW9SR0LtUCzPu8S8XVRCRDLLtshIbdpmCNAZKUWBOWpKpdUQGgu7PYg/NozU/fnhYqEN5W07o/QJJrgFYaS2alHWdn0eUgZTrJKpimtClCs5vRqiScvypEgp8RQ8a/vd8s92OwIlyWfHtPmDSdnTaLousCM2/7hfCj/H0Tt70+JIUYwXo5qtSDep2OlTLR0UF+npVyIZKaQDf5z0tr/vdskS/1V6aFu6rruojrDbBYYe0uMkdpLG8rBMT4tH6ySHqNJu2rxkgAmAM33bMRx4oOYZ060DzJGDNV0u0xvDzgPkMNrDISPlXBh1idUrrG9EsUkPPxwPQYl0nIlk9TAYb2ypym53271djCrevxHxEDac3/gC16543Mnx0OOMR9wB0xTcUiU93esDRZvphptzSIxq4UsRiSvbXPxbLTencpWmI3vyN75DmIxMo3gk11AwLKakUKmDq8li67l2MUBwhgzlqVHZjRIJCskG4iDQWlOiP2yRcZ08KWqm157NfOfBD7GfAco57GBvObhpEML70kfEAVJlsUWHMEODd9ZZbI/PkZOsAiSOqdr0bEMKkIxmhLiEWm4Cs7sil1UHX1dTrf/WNPxijFgDL/Juj4sgMYPl6dfQRnGe72BbZCppNGUdMfsyjFecM8N+IfwOzoBC9rI34dYivzi74twdOGtu+ZmBh2lX6cAWDqWmKyXFhMonnb1h2NTqs9lQOQFNeQeDxUMRSFruDmSYhvF18ZzVlTFjpQIS4LJB0MpDYgBvy158JhiXTtsgjAbfDMCIKdeEr/CqDPM2pqOWx06Yf5ZvfQzTv7w8fKKdAkSiWya+I4pu/bgftvptNVz4v57nEmpYjSHuo/3ocPokCOH8j453Bk3HZL4u7X1LQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,45 +97,131 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] mm: circular linux/mm.h include in vmemmap-optimization.h
+  breaks LoongArch
+- [Medium] mm: PG_vmemmap_optimized aliases PG_owner_2 causing THP false
+  positives
+- [Low] mm: vmemmap_optimize_folio() Return doc ignores
+  VMEMMAP_DEFER_TLB_FLUSH
+--
 
-2026/12/3 10:19, Alireza Asgari:
-> Hi Hui and Zhang Jiao,
->
-> I saw your discussion about combining the memory.high fixes here:
-> https://lists.openwall.net/linux-kernel/2026/11/18/558
->
-> I worked on the same delay calculation in my NFQUEUE RFC. One case
-> that might be useful for your combined fix is a task with one page of
-> deferred debt when usage is three times memory.high. At HZ=250 the
-> expected delay after the final clamp is 500 jiffies (two seconds).
->
-> The case is in memcg_high_test_delay() in patch 3 of my RFC.
-> https://lore.kernel.org/all/20261115-b4-nfqueue-memory-accounting-v1-3-b9cc30819997@asgari.net/
->
-> Would it be useful if I adapted that test for your series?
->
-> Thanks,
-> Alireza
->
-Hi Alireza,
+commit 57d69b737693aaf19d5ab0727dc8fe02907fcd34
+Author: Muchun Song <muchun.song@linux.dev>
 
-Yes, please -- that would be very useful. Your case (nr_pages=1, usage=3x
-high, 500 jiffies at HZ=250) is a good baseline for the normal path and the
-final clamp, and would catch any unintended behaviour change from the
-rework.
+mm/vmemmap-optimization: track optimization state in shared vmemmap pages
 
-Could you also add a case that triggers the u64 overflow, which is what 2/2
-fixes? Once usage is far enough over high, max_overage * max_overage * HZ
-wraps and the penalty can come out small or even zero. The changelog's
-example is memory.high = 1 page with usage = 2049 pages (max_overage =
-2^31); the unpatched code wraps there, while the fix should saturate at
-MEMCG_MAX_HIGH_DELAY_JIFFIES. Asserting the delay is 2*HZ for that case
-would cover the overflow directly.
+This commit records the vmemmap optimization state in PG_owner_2 on the
+first struct page of each shared vmemmap backing page and adds
+folio_vmemmap_optimized() to query it.
 
-I've just sent v2 of the series and Cc'd you on it. Happy to review the
-adapted test.
+> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+> index 2b8582838a4e2..f284364bc845c 100644
+> --- a/include/linux/page-flags.h
+> +++ b/include/linux/page-flags.h
+> @@ -147,6 +147,9 @@ enum pageflags {
+>  	 */
+>  	PG_mappedtodisk =3D PG_owner_2,
+> =20
+> +	/* Set on the first struct page in a shared vmemmap backing page. */
+> +	PG_vmemmap_optimized =3D PG_owner_2,
+> +
 
-Best,
-Hui
+[Severity: Medium]
+Can aliasing PG_vmemmap_optimized to PG_owner_2 cause
+folio_vmemmap_optimized() to return false positives on anonymous THPs?
+
+PG_anon_exclusive also aliases PG_owner_2 and is set per tail page on
+PTE-mapped exclusive anonymous THPs (after __split_huge_pmd_locked() ->
+__folio_add_anon_rmap()).  Because those folios satisfy
+vmemmap_optimizable_order(), folio_vmemmap_optimized() returns true.
+
+Since MAP_PRIVATE HugeTLB folios are also anonymous, picking a flag never
+set on tail pages beyond the first would avoid the collision.
+
+[ ... ]
+
+> diff --git a/include/linux/vmemmap-optimization.h b/include/linux/vmemmap=
+-optimization.h
+> index 0ae8a96a08740..8277edbb03157 100644
+> --- a/include/linux/vmemmap-optimization.h
+> +++ b/include/linux/vmemmap-optimization.h
+> @@ -11,8 +11,8 @@
+> =20
+>  #include <linux/align.h>
+>  #include <linux/log2.h>
+> +#include <linux/mm.h>
+>  #include <linux/mmdebug.h>
+> -#include <linux/mmzone.h>
+
+[ ... ]
+
+> @@ -115,4 +115,14 @@ static inline bool vmemmap_optimizable_pfn(unsigned =
+long pfn, unsigned int order
+> =20
+>  	return (pfn & (nr_pages - 1)) >=3D VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
+>  }
+> +
+> +static inline bool folio_vmemmap_optimized(const struct folio *folio)
+> +{
+> +	const struct page *page =3D folio_page(folio, VMEMMAP_OPTIMIZATION_NR_S=
+TRUCT_PAGES);
+> +
+> +	if (!vmemmap_optimizable_order(folio_order(folio)))
+> +		return false;
+> +
+> +	return PageVmemmapOptimized(page);
+> +}
+>  #endif /* _LINUX_VMEMMAP_OPTIMIZATION_H */
+
+[Severity: High]
+Does including linux/mm.h here create a circular include that breaks
+LoongArch builds?
+
+On LoongArch, arch/loongarch/include/asm/pgtable.h unconditionally
+includes linux/vmemmap-optimization.h, creating the cycle:
+
+  linux/mm.h -> linux/pgtable.h -> asm/pgtable.h
+    -> linux/vmemmap-optimization.h -> linux/mm.h
+
+When a LoongArch C file includes linux/mm.h first, the nested include is
+skipped before folio_order() is defined, so folio_vmemmap_optimized()
+fails to compile.  Including linux/pgtable.h first similarly parses
+linux/mm.h before the rest of pgtable.h is defined.
+
+> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+> index 336b1405cd6a3..34d44ad1228aa 100644
+> --- a/mm/hugetlb_vmemmap.c
+> +++ b/mm/hugetlb_vmemmap.c
+
+[ ... ]
+
+> @@ -331,7 +332,8 @@ static int vmemmap_pteify_folio(const struct folio *f=
+olio, unsigned long flags)
+>   * Note: The caller must hold vmemmap_remap_rwsem. If TLB flushing is de=
+ferred,
+>   * the lock must remain held until the final TLB flush.
+>   *
+> - * Return: %0 on success, negative error code otherwise.
+> + * Return: %0 on success, with folio_vmemmap_optimized(@folio) returning=
+ true,
+> + * or a negative error code otherwise.
+>   */
+>  static int vmemmap_optimize_folio(const struct folio *folio,
+>  		struct list_head *vmemmap_pages, unsigned long flags)
+
+[Severity: Low]
+Is this return guarantee accurate when VMEMMAP_DEFER_TLB_FLUSH is set?
+
+vmemmap_optimize_pte() accesses the old vmemmap mapping before
+set_pte_at(), warming the local TLB with the unoptimized page.  Since
+vmemmap_remap_range() skips the TLB flush under VMEMMAP_DEFER_TLB_FLUSH,
+folio_vmemmap_optimized() can return false until the caller flushes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204065009.1392=
+156-1-songmuchun@bytedance.com?part=3D1
 
