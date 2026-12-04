@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1557C606A333
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:58:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90437606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:58:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hODDByTA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXJ4z2NR
 Received: by kanga.kvack.org (Postfix)
-	id 2327D6B05DC; Fri,  4 Dec 2026 07:58:25 -0500 (EST)
+	id A99396B05DE; Fri,  4 Dec 2026 07:58:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 20AE56B05DD; Fri,  4 Dec 2026 07:58:25 -0500 (EST)
+	id A6FED6B05DF; Fri,  4 Dec 2026 07:58:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1210E6B05DE; Fri,  4 Dec 2026 07:58:25 -0500 (EST)
+	id 985566B05E0; Fri,  4 Dec 2026 07:58:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id E8CEB6B05DC
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:58:24 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8357D1203BD
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:58:24 +0000 (UTC)
-X-FDA: 85506304128.15.999F402
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 70F406B05DE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:58:42 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0F25EC03D0
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:58:42 +0000 (UTC)
+X-FDA: 85506304884.09.E3D1F42
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id A151DA0002
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:58:22 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hODDByTA;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf17.hostedemail.com (Postfix) with ESMTP id 359E940007
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:58:40 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iXJ4z2NR;
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796389102;
-	b=QyLlIOEDWxpDwLHqt7T87hFjSLdxmPPFIWS/K5v4Rp0k/DKRY6ce85ODZg3+IgcVRzHhtK
-	CMRd0P1wWCBFB3hLr77oduaNhmTvE7loI41j2T9bY5ShHxtugDO/Rj/Gijmxr98/a64mWt
-	e2e9pVENIgyuzBFcSVsJ5Blvcsw3wyw=
+	t=1796389120;
+	b=8gTuaBjIwXpB7hrJKOKL1okOMOW5DmL3GZjVuRVcNHQKA7LCzXWn20MU+5QTBRbNxherOo
+	HqRNuqMD8jHrq5H203lm2+PiBpuctjY5V/6KfaNJ4wDrpshJxJmg95V957l1y4QQSHCtn/
+	kK9esNcxoqT7Bz5DxxVv5haVZfUF3UI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796389102;
+	s=arc-20220608; t=1796389120;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PoAOGi+sD9zs1hZREX3JKS87RWrm5Q2k8d1oOc3SuUM=;
-	b=LVG1A1RR0LVVBsu8KPaIongzJkglLuk4ui8ds6h85j29f/rkSnLA7u3D4cYommHiA6nPZh
-	89t+ygKj4Krq9kSomPg0gFo4oRdfR8TL/0UQDSar/RBX5EjwfSqzYwecJsk96bWQuF55g0
-	PtSCH2Hb70L0OE9oUDAsP0QM8PcaC04=
+	bh=ci678X6+TD4w8s10y99DTaL5/HRx/AFCrcH+FhAJl9M=;
+	b=tdIVQg73oWEOpa+2f9XhUDO++HW3kNE7lCqQ9whUXi73svOFlVMqvCHMjdXfhXBSjnN+SK
+	eszcsE5VvM9VOG5mTd8dFCO/YQPbtvJRzHt5J++MtvrC6K33AjPIFZwv/Qt0ylX+rjyi6e
+	qahnzjZwkMZs5/jsGomVyMfTP+5+H/M=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hODDByTA;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iXJ4z2NR;
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DE1BE43D99;
-	Fri,  4 Dec 2026 12:58:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CD751F00A11;
-	Fri,  4 Dec 2026 12:58:04 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6231244356;
+	Fri,  4 Dec 2026 12:58:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7109C1F00933;
+	Fri,  4 Dec 2026 12:58:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389101;
-	bh=PoAOGi+sD9zs1hZREX3JKS87RWrm5Q2k8d1oOc3SuUM=;
+	s=k20260515; t=1796389119;
+	bh=ci678X6+TD4w8s10y99DTaL5/HRx/AFCrcH+FhAJl9M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hODDByTAUZfcvBgnL3pxP3/dK2gyKeCKBUJ9Y9LTxUbA3Ph0/HPV4cLOTFjRY07hR
-	 sFb1xaagSILy8F+CEif2UjYLVHaF7XLaBiadywtG1/nrAm1eX3Jub9EEwVXDlPIb04
-	 hVSHfVkNBPRojuh+z854HyRcM9T5B17gmfTnoKLr/d3ZO5Sys7YZ0a+qpuAHppJ3uT
-	 lERl0p4iRsz5kACVCeyX9Qp2EQa4+UgTHruSQah3HThH7eUtkGCosAf+sWZ0GUh+3B
-	 TFOss+lN2EiU/yqATgnGbKTFqR/jVAd/eJ2p5I6JW45oYp7d0yu4ylJhRKNR0cOsf1
-	 jbK2pSH0VBpgA==
+	b=iXJ4z2NR04EvYYj5Q49atEaTUyds4MOXfYkI4blcXIUv2VOgxOeCy9kcbWm2lrtLU
+	 vKesacII1QwUVL48fkoBBCDnxYjWdDLYutI63caZo+F/ZVgpWjRyqsf/gmil5J5ye9
+	 a4u+Jp9V6JizNT4x16Mg0yv8B3KAuylYjLRzDGKwhkSIcj4REPql5K9onTcBTeye66
+	 ATU7lMg6xxJ0eqhSGZflrusWNWeuOPHSUeGJxI9Mx4vhpK3gtNmGES9YKc/BewFtVR
+	 I0TdOTrMyeyDS2eNuk9wTU0Mv4h93MyUSVGedp5AWvYNcRSQuP5zb928i7vArxQ5b2
+	 GHylqrGgBye5Q==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:17 +0100
-Subject: [PATCH v2 26/31] mm/ksm: copy KSM folios at swap-in without
- VM_MERGEABLE
+Date: Fri, 04 Dec 2026 13:50:18 +0100
+Subject: [PATCH v2 27/31] mm/ksm: don't convert a shared anon folio into a
+ KSM folio
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-26-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-27-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -117,29 +117,29 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3068; i=david@kernel.org;
- h=from:subject:message-id; bh=ssf4RXLmG1C0Xl99sL7iuJb6mwurCB03ik5rfghLxUM=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjNy8TfUaSj++mWXIrFtt62fFX/WqfSNi8OPPn162
- n7x5GMpHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAExE5z7DP40X81Vez21pf8xw
- 5nZ19gTHh689Vj27cOhuD+eupS+yLK8x/NN9tId/i23fzZmz9q7ZE2t83uh/wsz6trYjq+6Ihep
- vbeADAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8086; i=david@kernel.org;
+ h=from:subject:message-id; bh=8zAYhg0sAtPWIY7BEQKSKZNZeDQD6AjMLVHgDwEt1xY=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjNKT3ntf10gfNLlo2ncwgXmLcH39///4n+qd0rK5
+ tvf1r3q7ShlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiNlwM//OXc6S0xfIZMBy9
+ /4xPX3lHxewgo5TNaz079x0xFXbnOc/wV968uOF06QXHnY0799grr7jxZcam8laPVafczOK9Hjb
+ e5AIA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam02
 X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 359E940007
+X-Stat-Signature: waupkyk3mc43551nhqdqbygqqs4w1ft6
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: ec74zty3wwmyekizu7snmar68sndmwz4
-X-Rspamd-Queue-Id: A151DA0002
-X-HE-Tag: 1796389102-337337
-X-HE-Meta: U2FsdGVkX1+FDxC71IHa/hZPTQ+oQ9irwajB5vU5ZA1NEsbsl4CESn4Dn42lGlQRSJRRz00Rt5Rj1pf3IPUNL0SLksFUNb1nCrVkbqDpYncuPunlm+TFRihKXp5f55fb67pbhS+P9AoYiZo+wDhILdRtSUjiZHVCHiQq4dh8aaGCyw6j0EE4z010h9f/ZC6lujYqH5SrbDiIiHAsLwc+kEwxlhD4befTQIzeCyzcnw1z1VxtRmsbiHazYClpLAWEOImzsLytBivvJftZSIDCO8haHiiatl1GpBhlf6Mrm2iBdXkHkLU3nUFPo/tIjU0WqJYScgWgPIOKAV7OwoNY6I8TgyvF0Ox6RebPNuRbdv7cvECCcxC8PqVTzAW4HWQdBrEIxWfyGVXUGYW1FrLKVFGL04gpMtjc7XZaBPQ7hhwueT3sX+0xMcj/spJh1FQn3KvXJMCjtd4UnQMLXfr7CAkxurrONVHzZT0uLR8Yo7f9p2xtNfsDHi8tkOBYTPkZM12K7QaT1Phf6LehsJDnFXcjNkJ1acUsb5nuB+xdGpRRwFHBFkneufn0xmNzVnKG43wrPC1srx+D4/lGjeP40q6YLwxPWyGdwdEnVG5T35CPdGJ+88rTVbm1oEyCCvgaaljYXOpoAOulvlbPqzmFXeIAtUYtfQ5uYOdQ1FTjgnQN//HvumSYYazEdSiWCS2cOZMlWRu905WpAKn4RcmWtUh/IEUdlANLlmvlpi+6diXzHJ6F+YEbfv6f8lVg9/W2RckArxKHduQoUkKkqU8pzbPUP9WWzJ9EOSN3qw9Ye3z/8VTrdOKQlHAtZLSFn0HyYmB13DgYDHDbngCHcGjhDCI2hGvFSQ3Rsf2V8OU85+12DHJfTc0lGcsn39C9Dl1QUP1a1rxt2PFkNfT24Y+mXUA4zZru2cnJt4dPc81SSruJAZQzgO6dZguujbfwLG+lRtcMozd6R2B+MS2/wxh
- Qa54M6CQ
- GljoHQKNH6jJpFV9XgGGE1NzRt1fW3aZGXKns2v4o90haxZgIf6rq0qOO1hIfCopoPhfNz2PUtN+aKvCphD6jxWWxZkXfdEFSOcyJ91u+AeGKL/AtO9vWUpu42qvygjvDRvHdHjahvrmSxpNotof3NM7RJbD/JpHCTelIT53dZNE+mBwJBiDdQLMe+T98RaypdHOAkzmZN5bE+3fI/ogUqZfH6sogyvt5u5IilUhGPz1lPYDLkNfEPzyTIgKw2dVIQ1utMyPnrH4XVt25H/7CVoSfRRI5A6X9SEPirQh1PPz5zvFcnG1iXtWxnEoczMq3FykVumgPH/B8fe1H8GLc1h5nZiRI9tgFxLZsynBrjTbvkX2q7HqLi9bXfuGIky2vWPk/OMIGhUR3zIgac9+01bIdZEh6OdJpLYNBRj6J6nkvN2aReOaykt1T5gmA6IyW84dqddhxsLg0UpBm0RMGRNZH31RD1MM/C8Y1K6U0QfHc5hz+5tPGdYNnBLWPU5qzN1RrOdPOG68zUpGWHJfRI9dUZDpbEmRCoqXpLQFpPXPiiFSVYI3Id/ppUF6FaVWBYjPoR3w0HPd+hogTbDCOFx6fTHMQ+aefI2I7KX8B1KS/ylW7JCpWe7BBBPH3pngDa4PuzRUVyHeyEnNBRpnqJ7wLbQ==
+X-HE-Tag: 1796389120-8585
+X-HE-Meta: U2FsdGVkX1/5nXrtgE/bbXSqSeTlUa6c44gD6Hvh9G+QTvwC+rB8O1Wuf7PxSicro153/hTtp0L93dRMFg5XK7ARW8kgbSbR4svnM0Yse/hcDw/W3OdLfbQFDIE9jSV2L1qWP3E5v1MDEoCzbt6cfg8WcCzY1a+2sQQq18YUPvWIFE6w+62tSiCXp6fMi6vLl/A59aWi0b4HfMtwOkinQWiHn+sUjFnjXLoA8cMIJgWS2SxVYhIIr8gQRBh0brap1XcWQ00deUIPZn6I+qGsk+F38B297VOoPk2MhGbosYOwpLyHmyBTmbT/+xQSTAJk26kqdFVYDkF5ar0S5c1WoML1iVnNcPhK13rh5VKp34YLEHoADmyzkK/VrTSjT9HKxMFrVejohQgwAgCmjZY6KVlkSbfcQmptX2vRncpnzQbNrSfC/Eh7oXg0NsZrJiG2R99GuAjv6o3CaRelDJEYYQC0yT9vzn5pw/A3AW/X0unccYEYMQVR3caveEiLOZlgL6iXZVSrRlqiTMbwBjwCGlShRGkhQ3YJ2D+iYdeLoKWevgv0toETKD39oxaFpx9LdtCKA6AQX+AFCSj6vBw6AJHkabD8vkXaaC7EJHwOwD6I4MCo8xEKmUsnq4eo7uNR0cNrys9KOQUe/Eq/hU34SgiWq7DvltJVOmBatTaGWkfmjGd87DfMf5BLn92wzKJgrEmS591928ug4HJY0q1Bo1dDWAeAr6wzYWnXpSPsT6D9JwqLa3XjleeZPrtq8l2LtxGas7R3e/9o0QTDkTFczxmVi8vRr3WGi5PqTN42gpvjJVrmkzgFEFywdKaPHFMkxFl6A+LynEpbgegEWxOa5pEPl5d16raa5Ly05TAzK+l0yZjFSLe7oGX6qB4wFDAF6K5/DZYNeT726CJLiAaLThl13r14Ej21DZDICiKyv5VjLaxrVWEOcSmfygl3TUdenu+VEZoDeMWL8wg4zVa
+ YA4wKnLk
+ Et5h6dNu+Z0PAWVDQJHlwRKtaNe4PsY2yuxKq9PQh0a7jJ/TUNrQv1uZbtgmYcNxxGDv9etxZjDwGnKGPI+uZ1NGZ8pV8FCYeYM74SEEHi/7gabH3aD8VoxZKfRwY2poWdsNSgRK/v1SCyeIGFuwa4aWhFcNkZpWjqgSaCgAMTUokVsAOAmuCj/+XlMnXA0mepuDP4ueYivXBG3DD+lINfofuA3cDoIIql2Wqp0NnC6AtlzEpzwvVF2e/qYwaZKao1G7XYJNyEOA9wpN0NXtDot0x6GE81KyWkZlfG/u93XGvQnxBfCXPKVs996ZPfwOqU9TBTFkUABIsOzwH1cg2xwCV/osL7AV/tctyKWuS2sZVoS5CgA+L8xl5bv8wLrVwMxQVCDstnnb8IqODPErDHi63lxPvvJvhabF/0y1IEOA8WGM0dRgQdOnuazRoJ/Mggg58ANs4FynssLbJP1yVYCNMwcvQxmVOhRD9VwupnoJS80vIFB7CU76c1Dk4od53Z+mA6ufWQlNs0cWjXcP4Oaz+iSGmyLYdgf58e6ou3N6vACU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,72 +148,188 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
-
 So far we were under the assumption that only VM_MERGEABLE VMAs may
 contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
 KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
 rmap walks) relies on related properties: for example that a KSM folio
 is always mapped at rmap_item->address, also in child processes.
 
-We ignored one scenario: when unmerging, break_ksm() skips swap entries.
-If the KSM folio is still in the swap cache, swapping it in after
-clearing VM_MERGEABLE will map the KSM folio in a VMA without
-VM_MERGEABLE.
+We ignored one scenario: turning a COW-shared folio into a KSM folio in
+one process will make all processes mapping it suddenly see a KSM
+folio, even if VM_MERGEABLE is not set for them.
 
 Consequently, rmap walks can miss such folio mappings, resulting in
 the KSM folio no longer being reclaimable or migratable.
 
-Worse, until ksmd notices that VM_MERGEABLE was cleared and drops the
-rmap_item of the process, rmap walks still look for the KSM folio at the
-old address. If the rmap_item belongs to the parent process instead,
-that will never happen. If the process calls mremap() while the kernel
-is migrating the KSM folio, mremap() moves the migration entry that
-try_to_migrate() installed, and remove_migration_ptes() will not find it
-at its new address. Once migration frees the source folio, the moved PTE
-still holds a migration entry that refers to the freed, and possibly
-already reused, folio: the next access through that PTE will hang, or
-worse.
+Worse, if such a process calls mremap() while the kernel is migrating a
+KSM folio, mremap() moves the migration entry that try_to_migrate()
+installed, and remove_migration_ptes() will not find it at its new
+address. Once migration frees the source folio, the moved PTE still
+holds a migration entry that refers to the freed, and possibly already
+reused, folio: the next access through that PTE will hang, or worse.
 
-Let's fix it by copying KSM folios during swap-in if the VMA lacks
-VM_MERGEABLE, like we already do while KSM_RUN_UNMERGE is set.
+Further, if ksmd scans the child, rmap walks will not even find the
+parent's VMA: the child's rmap_item references the child's anon_vma,
+which the parent's VMA is not linked into.
 
-Note that mremap() in a VM_MERGEABLE VMA can similarly move a swap entry
-of a KSM folio, as break_ksm() skips swap entries. But in that case,
-rmap walks will find the KSM folio again once ksmd scanned the new
-address, and we cannot end up with a stale migration entry, so we'll
-leave that for another day.
+Let's fix it all by refusing to convert a folio into a KSM folio if it
+might be shared with another mm. When merging two folios that are not
+KSM folios yet, try both directions: as long as one folio is not shared,
+we can merge.
+
+Shared folios can still be merged into an existing KSM folio, the shared
+zeropage or an identical folio that is not shared. Only identical folios
+that are all shared will no longer be merged, which should be fine for
+the known use cases.
+
+Note that other processes might only hold a swap entry for the folio,
+and map it after swapping it in. As the previous commit only copies KSM
+folios at swap-in into VMAs without VM_MERGEABLE, also refuse to convert
+a folio that is in the swap cache, unless we can free the swap entry.
 
 This has medium urgency, as an unprivileged process can trigger a
 use-after-free if KSM is enabled.
 
-Fixes: 5ad6468801d2 ("ksm: let shared pages be swappable")
+Fixes: 80e148226028 ("ksm: share anon page without allocating")
+Fixes: 5beb49305251 ("mm: change anon_vma linking to fix multi-process server scalability issue")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: code cleanups; clarify comment and description ]
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/ksm.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ Documentation/admin-guide/mm/ksm.rst |  3 +++
+ mm/ksm.c                             | 47 ++++++++++++++++++++++++++++++++----
+ 2 files changed, 45 insertions(+), 5 deletions(-)
 
+diff --git a/Documentation/admin-guide/mm/ksm.rst b/Documentation/admin-guide/mm/ksm.rst
+index 8968ae3f55c0a..079db28bfc5b4 100644
+--- a/Documentation/admin-guide/mm/ksm.rst
++++ b/Documentation/admin-guide/mm/ksm.rst
+@@ -27,6 +27,9 @@ KSM's merged pages were originally locked into kernel memory, but can now
+ be swapped out just like other user pages (but sharing is broken when they
+ are swapped back in: ksmd must rediscover their identity and merge again).
+ 
++Note that KSM might not merge identical pages if each of them is already
++shared between processes as a result of fork().
++
+ Controlling KSM with madvise
+ ============================
+ 
 diff --git a/mm/ksm.c b/mm/ksm.c
-index 90cc83275764d..509bd78156583 100644
+index 509bd78156583..fe7b3b60540db 100644
 --- a/mm/ksm.c
 +++ b/mm/ksm.c
-@@ -3211,8 +3211,9 @@ struct folio *ksm_might_need_to_copy(struct folio *folio, struct page *page,
- 	 * So test, and copy, the page of the slot.
- 	 */
- 	if (folio_test_ksm(folio)) {
--		if (folio_stable_node(folio) &&
--		    !(ksm_run & KSM_RUN_UNMERGE))
-+		/* Never place KSM folios into VMAs without VM_MERGEABLE. */
-+		if (folio_stable_node(folio) && !(ksm_run & KSM_RUN_UNMERGE) &&
-+		    (vma->vm_flags & VM_MERGEABLE))
- 			return folio;	/* no need to copy it */
- 	} else if (folio_anon_rmap_compatible(folio, page, vma, addr)) {
- 		return folio;		/* still no need to copy it */
+@@ -1494,7 +1494,9 @@ static int replace_page(struct vm_area_struct *vma, struct page *page,
+  * @kpage: the KSM page that we want to map instead of page,
+  *         or NULL the first time when we want to use page as kpage.
+  *
+- * This function returns 0 if the pages were merged, -EFAULT otherwise.
++ * This function returns 0 if the pages were merged, -EBUSY if page must not be
++ * turned into a KSM folio because another mm maps it or can still swap it in,
++ * -EFAULT otherwise.
+  */
+ static int try_to_merge_one_page(struct vm_area_struct *vma,
+ 		unsigned long addr, struct page *page, struct page *kpage)
+@@ -1509,6 +1511,12 @@ static int try_to_merge_one_page(struct vm_area_struct *vma,
+ 	if (!folio_test_anon(folio) || folio_test_ksm(folio))
+ 		goto out;
+ 
++	/* Avoid lock+split if the folio is obviously shared. */
++	if (!kpage && folio_maybe_mapped_shared(folio)) {
++		err = -EBUSY;
++		goto out;
++	}
++
+ 	/*
+ 	 * We need the folio lock to read a stable swapcache flag in
+ 	 * write_protect_page().  We trylock because we don't want to wait
+@@ -1524,6 +1532,18 @@ static int try_to_merge_one_page(struct vm_area_struct *vma,
+ 		folio = page_folio(page);
+ 	}
+ 
++	/*
++	 * Turning a folio that is shared with other processes, or that other
++	 * processes could still swap in, into a KSM folio can result in KSM
++	 * folios showing up in VMAs that never had KSM enabled, or in VMAs that
++	 * rmap walks cannot find. So just deny on any sign of sharing.
++	 */
++	if (!kpage && (folio_maybe_mapped_shared(folio) ||
++		       (folio_test_swapcache(folio) && !folio_free_swap(folio)))) {
++		err = -EBUSY;
++		goto out_unlock;
++	}
++
+ 	/*
+ 	 * If this anonymous page is mapped only here, its pte may need
+ 	 * to be write-protected.  If it's mapped elsewhere, all of its
+@@ -1598,7 +1618,9 @@ static int try_to_merge_with_zero_page(struct ksm_rmap_item *rmap_item,
+  * try_to_merge_with_ksm_page - like try_to_merge_two_pages,
+  * but no new kernel page is allocated: kpage must already be a ksm page.
+  *
+- * This function returns 0 if the pages were merged, -EFAULT otherwise.
++ * This function returns 0 if the pages were merged, -EBUSY if page must not be
++ * turned into a KSM folio because another mm maps it or can still swap it in,
++ * -EFAULT otherwise.
+  */
+ static int try_to_merge_with_ksm_page(struct ksm_rmap_item *rmap_item,
+ 				      struct page *page, struct page *kpage)
+@@ -1642,7 +1664,8 @@ static int try_to_merge_with_ksm_page(struct ksm_rmap_item *rmap_item,
+  * to be merged into one page.
+  *
+  * This function returns the kpage if we successfully merged two identical
+- * pages into one ksm page, NULL otherwise.
++ * pages into one ksm page, ERR_PTR(-EBUSY) if page must not be turned into a
++ * ksm page, NULL otherwise.
+  *
+  * Note that this function upgrades page to ksm page: if one of the pages
+  * is already a ksm page, try_to_merge_with_ksm_page should be used.
+@@ -1655,6 +1678,8 @@ static struct folio *try_to_merge_two_pages(struct ksm_rmap_item *rmap_item,
+ 	int err;
+ 
+ 	err = try_to_merge_with_ksm_page(rmap_item, page, NULL);
++	if (err == -EBUSY)
++		return ERR_PTR(-EBUSY);
+ 	if (!err) {
+ 		err = try_to_merge_with_ksm_page(tree_rmap_item,
+ 							tree_page, page);
+@@ -2359,8 +2384,19 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+ 		struct folio *tree_folio;
+ 		bool split;
+ 
++		/*
++		 * Try merging in both directions: if one folio is shared but
++		 * the other isn't, one direction will work. Merging will fail
++		 * if both folios are shared.
++		 */
+ 		kfolio = try_to_merge_two_pages(rmap_item, page,
+ 						tree_rmap_item, tree_page);
++		if (kfolio == ERR_PTR(-EBUSY))
++			kfolio = try_to_merge_two_pages(tree_rmap_item, tree_page,
++							rmap_item, page);
++		if (IS_ERR(kfolio))
++			kfolio = NULL;
++
+ 		/* We might have split the folio. */
+ 		folio = page_folio(page);
+ 		tree_folio = page_folio(tree_page);
+@@ -2375,7 +2411,6 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+ 		 * split_huge_page should succeed.
+ 		 */
+ 		split = folio == tree_folio;
+-		folio_put(tree_folio);
+ 		if (kfolio) {
+ 			/*
+ 			 * The pages were successfully merged: insert new
+@@ -2401,7 +2436,9 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+ 				break_cow(tree_rmap_item);
+ 				break_cow(rmap_item);
+ 			}
+-		} else if (split) {
++		}
++		folio_put(tree_folio);
++		if (!kfolio && split) {
+ 			/*
+ 			 * We are here if we tried to merge two pages and
+ 			 * failed because they both belonged to the same
 
 -- 
 2.56.1
