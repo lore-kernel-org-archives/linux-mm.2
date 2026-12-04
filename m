@@ -1,97 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 291FA606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:29:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B70E606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fhPNl+TV
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=luhwiyjQ
 Received: by kanga.kvack.org (Postfix)
-	id 0D73D6B00EF; Thu,  3 Dec 2026 22:29:05 -0500 (EST)
+	id 7200A6B05B1; Thu,  3 Dec 2026 22:31:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 061336B05B1; Thu,  3 Dec 2026 22:29:05 -0500 (EST)
+	id 6D0DB6B05B2; Thu,  3 Dec 2026 22:31:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E6B956B05B4; Thu,  3 Dec 2026 22:29:04 -0500 (EST)
+	id 5BF436B05B3; Thu,  3 Dec 2026 22:31:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AA49B6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:29:04 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 389DBA7881
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:29:03 +0000 (UTC)
-X-FDA: 85504869366.01.CAE68FE
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 775BA80009
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:29:01 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=fhPNl+TV;
-	spf=pass (imf02.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 2F9DA6B05B1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:31:57 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9003F120211
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:31:55 +0000 (UTC)
+X-FDA: 85504876590.13.72F3DD0
+Received: from mta0.migadu.com (out-81.mta0.migadu.com [91.218.175.81])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 7CFE0C0011
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:31:53 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=luhwiyjQ;
+	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.81 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796354941;
-	b=QJMbzlfUYxeia5+uJnxWzSCvrrYgp4ZmGm4ZkMKRFNJUiJc8reh8nt/71TWqqkL47UhEAz
-	wIiapGA+zNdQZFzzmPxLUJLfJgTL3hYhKgQpBmg9tYkE0nOOakGgLXI+/eLKovDbpV2I97
-	l15weWifXnTN085FyD5oDJyGMk5Vs1Q=
+	t=1796355113;
+	b=L9bk4RNWBfTh88m/9nJk4CDyH28ocrlP3PZwW5NFHi0cavVc/cb5O3zpfy0OLVPDYBEJur
+	2t12wQIi3MNx37fvbMO0CVeVNVV7bEHiB0YCCTL//nsv33sO94G33BOlUqBztfjwnq+wzF
+	vPK+6R9PydqGqGqRn8mQAiguWmQl+58=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796354941;
+	s=arc-20220608; t=1796355113;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=INEO5VeBIUmCJ0sLpOdepdJ5N7VkduI5WdKWwJ7e3jk=;
-	b=MmFcyL9EvwgO5TFf8aDiQ1bmDekG98ZRlyySJfQn12syej/IPyqCLUPkeRNCJZ2Fhz6zM8
-	f33yBq0Gg2aOoMd8tQ6a7XopfYyI6nSG2BVeRDuAsTz8B4Sr0oTtDNw8SoGyBAxm3DZtuN
-	iBIwMMcc8A/tBaea165xQ1+RP8I8PdE=
+	bh=M+gTD/CbsGt3xyIlZPiXxrOyuacgpIJson7polo3GPM=;
+	b=e5qo3RaQTeiF8oJXLXgLgIuNKSijS9pk9jRpBdw3Q63A6s83I7iRJpI1A1wl4gyhoj803p
+	8xqQjcoGyd5ZBx8W436ode5PxNVio0dJ98wlP2F7ebeNv//t75vArebVEhBf4pTRE9k2EI
+	wayDoUvdRTW8dYOhU/mBKAbLT2qzT78=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=fhPNl+TV;
-	spf=pass (imf02.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=INEO5VeBIUmCJ0sLpOdepdJ5N7VkduI5WdKWwJ7e3jk=; b=fhPNl+TVT3MgvDB7hGir6TSST5
-	6D0LZfWWZ/8DIT3hogZOsPwZEvIgmuc0DhNPsLQLJWG/RI6l7LygUo1p0aSue75m7c9uMNo6lbx3V
-	0rK5a1LqR8Kub6FXl01GwMwDkecn3oqQe5UCcuNCgBIxptHPnfoaVNoxaHfdl+PZRxQ1FeamZ010P
-	QITRbaD2qJMM0JLpjZcAGRXCgFHnt6yRX4Y30eGAG5sG1KJYem0C8tckXISe2zxMS1Ahvixok9tIh
-	geVvXkutu4vJZWaKYdiXkhirHZzO+b691auE/jG463KOnNzGm0Ti+tafalENCh4Q5wtWCbR41Z5J3
-	BbtogUgw==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJyk-0000000GWz9-3Xwi;
-	Fri, 04 Dec 2026 03:28:59 +0000
-Date: Thu, 3 Dec 2026 22:28:55 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, Jan Kara <jack@suse.cz>, 
-	Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	David Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Harrison Crosse <harrison@crosse.dev>
-Subject: Re: [PATCH 2/3] mm: gup: remove unused argument in
- populate_vma_page_range()
-Message-ID: <3og3p45fvxyq6lzumt6v4oncaeg5ramgo2vkyaoggjiehql3n4@egk2i32d27f4>
-References: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
- <20261203-infinite_mm_populate-v1-2-da5f1bccb3a2@arm.com>
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=luhwiyjQ;
+	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.81 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=M+gTD/CbsGt3xyIlZPiXxrOyuacgpIJson7polo3GPM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796355110; v=1; x=1796959910;
+ b=luhwiyjQh7IYrepVQAxDwTAim1AgUoszoC57di76UYZ3I+NNeqepJn0LAU+nqf9p02Cdy1P1
+ VIX3YMc5pqcRXrW3JmiY+QSD6Twj5nSSLnAqj6xJskEw5khwqsnWvtzHV4plcJ4O71SJTBlQwXM
+ MGix1ZXTpc1lVA6vMzoDbU8w=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id eb2492dd86c59abd;
+	Fri, 04 Dec 2026 03:31:50 +0000
+X-Mizu-Trace-ID: eb2492dd86c59abd
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-infinite_mm_populate-v1-2-da5f1bccb3a2@arm.com>
-X-Stat-Signature: zhixa4757cq8dzaorec8i67ok395mxw8
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct
+ pages since v6.18.51
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <2026-12-03-1-daily-reply-0001@kernel.org>
+Date: Fri, 4 Dec 2026 11:31:32 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ stable@vger.kernel.org,
+ regressions@lists.linux.dev,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org,
+ Jason Baron <jbaron@akamai.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <9F38E45B-A549-43CE-9A17-092603573F87@linux.dev>
+References: <fbf6a8b3-5e02-4661-93c7-eec45b243f16@akamai.com>
+ <2026-12-03-1-daily-reply-0001@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Stat-Signature: parwz7ghm6eok5f38mne5ztx4o1nockh
 X-Rspam-User:
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 775BA80009
+X-Rspamd-Queue-Id: 7CFE0C0011
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1796354941-945457
-X-HE-Meta: U2FsdGVkX18aS6pt+QBDvnUH8YE4RnCW3yxIq6GzAxXjoCiInGAvfODvKYDbOqjhIJfpfh1/CiRtlKo9C90lgJIxG1UMX/JtwmEE348o6gHpusStXUbxlj6bJ7MNbwkmbgmeJqtyO/hZHnyBR83FSXZY04i2YQBUQYi4fUhH3kP3kTSaseZrM7+8W0fTgpOEuknw0WCNoQOmOwSL2h6gNKtlByiiBwZke3Sdf5zkdRJcHBMncIRoPyLxDM4bT8FL09FLqwA3ftDyDus8K24nrovtb2AcdEUrNflVrPfbMInC0ADgm4yTW6jSP5pipNHR7EHFPcuca48OVaXzfC+7VXHpSGXUX+OK378f4wcJwG/DeqGs+z3Tc7TQeT1v+RUtR/tgQnY5lXlMisC7JxnuQ7RIrz6yrMIutRUa0rSINYujOB9+bZBOqSBKt0kn5IDXJSYfSjqkNYM2wHfo3a/uhK3syaS6YcHZyn/oKL+qUGE35XP3nigMha2ozemSIFRD5hIHOCEDFi+lsFPEtW+T1EjvD/Tot1EZijRNATT/jY12AH7me4atIIZPNHvuGbeuC1fIAsH/ePgw/kTbR+kR0+hvmuj9QKWPwyTDk8R8o+kHH2L27cS5703gaEf68tCYM/laG4ntzbuEQHbTpUB3kWpNynqOOs5OPGYpt0TJfz3ix/WRvA0M1oFlZ8EQCr6eRDjEZAeKIUcjzEz4rrNllNl0gNrNMJS/CiZQ9UMY0+3SWiUMX6fIWoTSfZLE+D6xEhmEGsl+OeVuYVUcOyExJz6pgTxg/39xBubS8J6iZYXQSiJoMWRoPN5Yrn+YhNihZbWi1cordMWzngsBWJf7FvEXEWJJuLcenMHjq6c5urMbDIDDIxVCwh0YDAqWbsg7kUi4FF09V04iHknFib7t3lpLtZGcb5WZfV8wdNo1n1AbKWYuCqhf+D6LXVhnB4yWC9KtQ3L+/hu0kyJt7EJ
- BI+tgsMz
- vPdY7IUTcyNh7ZVdzB6muWDKVtoc4unVRUo4KbU+ZHIpR6N4zQ+EwTzHjJus7NdC4mojbm3aXyEAtFiMVEMgNlmR4XVHHnxAfI2vLK9guIM0CtjnGitmOwxvc0kx6xiU842I+TKGCoJMbSnGUovULl1Fh1jBVXBkB34hNsk/6bQoMt8g0wY7xyfRqswhh/g6zQyveFJrA5nKEi68szlSGxZ5roDXlOaG0PqknjLWPM5KOQr1B/ss6cR6ewgX0GChQshon/pe2vctXiyXymGkp28fRhI88AV2qk4IPPtCAQNW/eiqYmTmWsXXqtSQQXCrwBhMWsMhgDt80nCdsefhPfry1ERM7q688XCd0wM6GyPTLboalzVWe/0QO9iUPulzihy+Dw9qkHA72WCX4lrqRwNDSS3QVoQHTP4ncRmdn7cwUTAfyLSwJSLN2vxwOzrtZ5QRBscUFVwBbAnWiIVxLE1vHetc0u9T6i35OezUPD5OVM/t1fnYFHJMUliJYpn2KtRdkq9m/AIVYjQpg0k7lVQsNBftBf4mWhQ/OyDr1fWIho9WqMXnVPSYH7KcGdN8dePh0IilViPuN08tE9chkLz1Ar8Nz4x0vBGlexsPtr8OUc7e0Dg8I6Ug76vYANnrdgEdprOI+cBHaXBmoKmidCyMq4w==
+X-HE-Tag: 1796355113-571912
+X-HE-Meta: U2FsdGVkX19kjE8ZKnECvB1eCW5dbHte/WB9eRisA0TRlbXYwVyj6stPV23nURBAvYSJwO83fhwYH1TT8WQ5Z1GVFG6cxeBjUIOrcwBELMsClRN9qws/4uhfRhh+XT+dtoSo9Z8lrw8OubvQ/w+KCvMZkSHtdJdZaBuBPI8+W3vBxouSBIK/DfltT3wJDlqaYYnvAejDmLRBIysuewHcRvFZrCHUmlDh9Oen9tQ89R9L8PNhHBcFfAqwhgqBVwlNiSjR2djX94//v6JJQ8IJ7NRQsev0YBVxFKjMBhQ9tq1HAfmtXS9a/q/k4itI083La7f6GIlZ5LSMgNSWk/O/I2WTkF0wKjUcMeP4J5zASNc2X7LdUh1K5eCfp1qap7YgHlklh61iLt8y8HUhyLqPq0Y3OLY9ZdhO988nIzVaRzMmKHPHLLGaQ6wN8e8QN7hh43pG1/x01UPBe/Gl1Nm9e84Bv3QU6ViEiG2gVF2thtWULUFfcEWUHd5PD5Nes0AS8/VDUGDB132E/LN1J74wmI0FA0O9cnN37BXKpwh1W1gapJ/Q6qcSPBcQWbbtfQe9P7UAuBLr7jcERwz5eCuZ5Lt4mmsE7t7gjrq5VTdCl4qgYPC86Z+JilQ7PoRqHHcoboh81kOusvEHuJm8aYsI7mmZvpkWCF2Cb7pnugK70RX3vyoYOFLD97IavlawHFzlpAgvvsdhZODa5xX/7qNvXkolegaGa5VkZdjnDgaeo8w01y+ZjQWkWj6VxpuGXs7+Zlsfh3pJT3/tub9x4b8MpkHHoLb7cdps9wXK0+jt2CpF77+klEcXiKzjWMbArmO4sgXj4+qdkBUEx9+Ln7+R1T53ETyyrGDIOPL0ZqhtV4px2fM5aU8t04nBmjKU9pZmxgvIVNwuNOJKVm/PijGiro1pWO1w20+/2Q0blI0oNtCSiin1eWVw06LCYstTGv8sRZblzPekMveiWx5o01Q
+ 8w5KCsso
+ +mzW162DH68pOYVw0cc0nC2dVD3d9Tn1gt1vhsHNrK6Dief6Az8oobW2d8LNaqFjDp7HZIPwy+zde7KChNl4UgeTcaPDJ7AdqNaYkb9n7zR/d6pIcfI+QS9wapjwlr8hUtfe3XEJbMVV4Uca/GP8xNQ0bOSopSRt8IUxCje7OlgkeJnq3iUzMAuJu7f3purLbYXL8FlcU/qemj7JEC6n85qsQqfI2vD5gpU2qstLQv8Q2AIYikh6PCiq83HW9+S5d0HLM/go3CX7KYCs2UjdZYFa9hGtzqBdbtvC82XZIYEVHswBNr3AValNHAENhOSjL3QH5O1/661JqGVYEBiONiWvJrHcGKn5PoZ6ULlpWRhO8Gvx1XQSqvEvB+Dc4NJZZtOlZfwjxH8LjVu59gMZGyhhi7QhGMY0h3B1SSKJ9Q4wT9f2I+c5VupRXn5pTyunmtGCclI88z2Z5aWKUMf7iPnBOM6jnuO9gDFWLTBZpWGq38Ee0bpaye52AEA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,92 +105,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26/12/03 03:17PM, Yeoreum Yun wrote:
-> Current users of populate_vma_page_range() set locked argument as NULL
-> always. Therefore, remove locked argument from it.
-> 
-> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 
-Nit, the argument is used, it's just always passed through as null.
 
-This also sounds like you found an existing issue, but you've removed
-the last caller that used to pass a non-NULL argument here.
+> On Dec 3, 2026, at 21:47, Sasha Levin <sashal@kernel.org> wrote:
+>=20
+>> I've tested v6.18.66 with only d73f79d1a2c2 reverted (git revert
+>> d73f79d1a2c2), x86-64, CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP=3Dy with =
+HVO
+>> enabled, booted with init_on_free=3D1 so the page sanity checks are =
+on.
+>>=20
+>> The reproducer from my first mail now exits 0 and dmesg has no "Bad =
+page
+>> state" reports. Unmodified v6.18.66 reports on the first run.
+>=20
+> Thanks for testing, Jason. The revert is queued for the next 6.18 and =
+6.12
+> releases.
+>=20
+> Muchun, given that the revert alone fixes this, do you still prefer
+> reverting the 6.18 and 6.12 backports of c0b495b91a47 ("mm/hugetlb:
+> refactor code around vmemmap_walk") as well? If so, could you send the
+> fix that b1b7c045e808 ("mm/hugetlb: initialize gigantic bootmem =
+hugepage
+> struct pages earlier") then needs? Otherwise I'll queue your adapted
+> c7bde43f6daf ("mm/hugetlb_vmemmap: fix incorrect vmemmap restore in
+> rollback") on top of the revert.
 
-The code looks good, though.
+I checked both v6.12.y and v6.18.y. Commit b1b7c045e808 ("mm/hugetlb: =
+initialize
+gigantic bootmem hugepage struct pages earlier") does not depend on =
+commit
+c0b495b91a47 ("mm/hugetlb: refactor code around vmemmap_walk").
 
-> ---
->  mm/gup.c      | 4 ++--
->  mm/internal.h | 2 +-
->  mm/mmap.c     | 4 ++--
->  mm/mprotect.c | 2 +-
->  4 files changed, 6 insertions(+), 6 deletions(-)
-> 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index d2ff0b667e37..4c0d00c37c21 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -1966,9 +1966,9 @@ static long __populate_vma_page_range(struct vm_area_struct *vma,
->  
->  
->  long populate_vma_page_range(struct vm_area_struct *vma,
-> -		unsigned long start, unsigned long end, int *locked)
-> +		unsigned long start, unsigned long end)
->  {
-> -	return __populate_vma_page_range(vma, start, end, locked, false);
-> +	return __populate_vma_page_range(vma, start, end, NULL, false);
->  }
->  
->  /*
-> diff --git a/mm/internal.h b/mm/internal.h
-> index 2132dd593b44..6d1dccd03284 100644
-> --- a/mm/internal.h
-> +++ b/mm/internal.h
-> @@ -945,7 +945,7 @@ struct anon_vma *folio_anon_vma(const struct folio *folio);
->  #ifdef CONFIG_MMU
->  void unmap_mapping_folio(struct folio *folio);
->  extern long populate_vma_page_range(struct vm_area_struct *vma,
-> -		unsigned long start, unsigned long end, int *locked);
-> +		unsigned long start, unsigned long end);
->  extern long faultin_page_range(struct mm_struct *mm, unsigned long start,
->  		unsigned long end, bool write, int *locked);
->  bool mlock_future_ok(const struct mm_struct *mm, bool is_vma_locked,
-> diff --git a/mm/mmap.c b/mm/mmap.c
-> index 7618e72766a5..4b104217a153 100644
-> --- a/mm/mmap.c
-> +++ b/mm/mmap.c
-> @@ -986,7 +986,7 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
->  	if (expand_stack_locked(prev, addr))
->  		return NULL;
->  	if (vma_test(prev, VMA_LOCKED_BIT))
-> -		populate_vma_page_range(prev, addr, prev->vm_end, NULL);
-> +		populate_vma_page_range(prev, addr, prev->vm_end);
->  	return prev;
->  }
->  #else
-> @@ -1010,7 +1010,7 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
->  	if (expand_stack_locked(vma, addr))
->  		return NULL;
->  	if (vma_test(vma, VMA_LOCKED_BIT))
-> -		populate_vma_page_range(vma, addr, start, NULL);
-> +		populate_vma_page_range(vma, addr, start);
->  	return vma;
->  }
->  #endif
-> diff --git a/mm/mprotect.c b/mm/mprotect.c
-> index e18d4e12fc34..209efa869174 100644
-> --- a/mm/mprotect.c
-> +++ b/mm/mprotect.c
-> @@ -851,7 +851,7 @@ mprotect_fixup(struct vma_iterator *vmi, struct mmu_gather *tlb,
->  	if (vma_flags_test(&new_vma_flags, VMA_WRITE_BIT) &&
->  	    vma_flags_test(&old_vma_flags, VMA_LOCKED_BIT) &&
->  	    !vma_flags_test_any(&old_vma_flags, VMA_WRITE_BIT, VMA_SHARED_BIT))
-> -		populate_vma_page_range(vma, start, end, NULL);
-> +		populate_vma_page_range(vma, start, end);
->  
->  	vm_stat_account(mm, vma_flags_to_legacy(old_vma_flags), -nrpages);
->  	newflags = vma_flags_to_legacy(new_vma_flags);
-> 
-> -- 
-> 2.43.0
-> 
+Therefore, we do not need c0b495b91a47 or its fix, c7bde43f6daf =
+("mm/hugetlb_vmemmap:
+fix incorrect vmemmap restore in rollback"). Commit b1b7c045e808 does =
+not need any
+additional adaptation after the reverts. Thus, all we need to do is =
+revert the
+latter two commits.
+
+Thanks,
+Muchun
+
+>=20
+> --=20
+> Thanks,
+> Sasha
+
 
