@@ -1,99 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93C76606A338
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE11A606A33D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2yKs31q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=msQFaeB4
 Received: by kanga.kvack.org (Postfix)
-	id A0CFB6B05B7; Fri,  4 Dec 2026 08:23:29 -0500 (EST)
+	id AF9356B05B1; Fri,  4 Dec 2026 08:24:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9E36B6B05BF; Fri,  4 Dec 2026 08:23:29 -0500 (EST)
+	id AD0226B05B9; Fri,  4 Dec 2026 08:24:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8F8EA6B05C0; Fri,  4 Dec 2026 08:23:29 -0500 (EST)
+	id 9E6256B05BF; Fri,  4 Dec 2026 08:24:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6D04D6B05B7
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:23:29 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 70F636B05B1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:24:38 -0500 (EST)
 Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E5C59A7F1A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:23:28 +0000 (UTC)
-X-FDA: 85506367296.30.B422C21
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 01A5340400
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:24:37 +0000 (UTC)
+X-FDA: 85506370236.30.5052327
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 4026E2000D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:23:27 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T2yKs31q;
-	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	by imf02.hostedemail.com (Postfix) with ESMTP id 618E280009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:24:36 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=msQFaeB4;
+	spf=pass (imf02.hostedemail.com: domain of a.hindborg@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796390607;
-	b=rlQvqMjEC8bg9Tu5O/6tYKiSKlwmhyBxYM4MFbQ4j14briOvTsVs3Er59iT/2M4VG8mWpa
-	xKdikrJfMCyNjbDJgcsLUthH870pEOt941YiEUjRchTZ/SI13F2eTS54AqTTHqo8QLyEJe
-	zpS3Y0TEgjJtRc7FN071s89bvWpx5Hk=
+	t=1796390676;
+	b=HDiVYIbF36HiSxE4EYHXJCmMT078z/NrMx5gPNAJT1GVo8JA09Lx61Fca1OZBrhv0No7xi
+	TRWSAFHfN1xq8uef6ANNENag8ildR1S1Gy5NDjI7LjJVzrvqGh8FWMkflOi3fQDE5+GBeI
+	Qvyk69QcXCkALE8c+zBptAXbfoxVDtI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796390607;
+	s=arc-20220608; t=1796390676;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NyYJ0ENXJ4jj+wpiShf1Jmxz1pcr03uNbJiR9CEKy9o=;
-	b=h4FDXiRg9j7o1GVMbM5QHRlItLPZ3lVC5zLtjJmXRouWoWLwyRaODIhAjpoXsSbZR7Vjtk
-	53Y8lhksfOJXGt6ySy/lhaeajVuMyLK7NZaqF7P/sWP+WEco6Y4ZKj3yOTGxPf5QDjd7K3
-	sC2HC/Un/Q67upP19bh2tOJv2I7HBqE=
+	bh=Zv1d+NpfSeGY+sdbMoHTG6tj455G+tu+MiMSzCwtok0=;
+	b=QWvfn1uvpeIw2EUIjPKpx0bHepqHPlmzm6wCzTjbzwh1H/R8aMtAsNHNJ0+3S2grOdtNwy
+	6abubEkVPWetTtL/1YKw4p63P3IGPYqgxKrjByz3FaUmUNLPvwWY7YkGCkYYmsMEC25rzs
+	Tm5nz8uWA7OsH2K9pIs/Rjuy5zqhaC8=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T2yKs31q;
-	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=msQFaeB4;
+	spf=pass (imf02.hostedemail.com: domain of a.hindborg@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DBFAF62D92;
-	Fri,  4 Dec 2026 13:23:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539DE1F00A11;
-	Fri,  4 Dec 2026 13:23:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CF449633CB;
+	Fri,  4 Dec 2026 13:24:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4081F00931;
+	Fri,  4 Dec 2026 13:24:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390606;
-	bh=NyYJ0ENXJ4jj+wpiShf1Jmxz1pcr03uNbJiR9CEKy9o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T2yKs31qdH7MNdRKCTpuOwp+wPGswv23merL+UtAex9KjSY7+cyawVV7ciywOejV8
-	 NGSJSrv2VTXOHeJCsshb7qU4rGlTu+LB2ii1u074VhjogwihIEQIBzdHDf7wQt1tXq
-	 T3256xvCiR0x11Chp+zrJe1lgo4EZxUbX0YZAb4f7qTsTgUZUrQSivomZ8Nxq2q4mO
-	 YUyIHUsBiX17DBUGESy5BaJEoGY6j/wvhZo4hZfEMu6o7lyKcUI4caOBQyezLu+HUq
-	 HFYe011ce959cLOTxwMtBrGtkp21yYECZrRqJdnobbHXdyfNG1m/DeQrpMb6PWqtcX
-	 B3hKXOE3akP3A==
-Date: Fri, 4 Dec 2026 13:23:18 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Zi Yan <ziy@nvidia.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during
- lazyfree reclaim
-Message-ID: <axK4JpigOca73bxS@gremlin>
-References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+	s=k20260515; t=1796390675;
+	bh=Zv1d+NpfSeGY+sdbMoHTG6tj455G+tu+MiMSzCwtok0=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=msQFaeB42fHudOw16Uj/2Wjb6AvJI/jhSeVZ+bRpBmQ00kdRXqhss/fPodsADDbyp
+	 j73gOo28uyRaN/m9cjdj7MCkv0AFue+T2sAB7L2bNRz/Vtz+rOgYf6CV3spCfjC1OT
+	 SLvgSdl/22Y01/kYi4NVxQJfmuH2EF71GBB1KzO4oMn4IErwEIPdThrgq8jc17iIEg
+	 qLoiHlADe9qc9AhlDxKbE/499vPMwgSJkzT3PHf68BkG8bTOxhZuLVwB7oiWdkgwjC
+	 QHbDyMlMR57vH1vgnl2lPGrCeeEO8kQ7sAQtxSrSH4We5r4XcK89oiGMudv+xgv6SW
+	 WPUhtEH//Bj/Q==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Zi Yan <ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>, David
+ Hildenbrand <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Suren
+ Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Brendan
+ Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
+ Mike Rapoport <rppt@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Gregory Price <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
+ <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
+ <bjorn3_gh@protonmail.com>, Benno
+ Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor
+ Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
+ Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=
+ <arve@android.com>, Todd Kjos
+ <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Carlos Llamas
+ <cmllamas@google.com>, Igor B <igor.b@beldev.am>, Vitaly Wool
+ <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
+In-Reply-To: <879166BB-179A-412E-99C9-A3570DFA6890@nvidia.com>
+References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
+ <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
+ <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
+ <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
+ <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
+ <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
+ <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
+ <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
+ <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
+ <879166BB-179A-412E-99C9-A3570DFA6890@nvidia.com>
+Date: Fri, 04 Dec 2026 14:24:21 +0100
+Message-ID: <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
-X-Stat-Signature: yc39ctsiqiwnby8yygayixpepibdgb51
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4026E2000D
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 618E280009
+X-Rspamd-Server: rspam03
+X-Stat-Signature: hbqg6k9srt17cstfdxyca9s4ytthwxf8
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796390607-973318
-X-HE-Meta: U2FsdGVkX18AygmeTriiBOh8ClUboydP1P0EHwOKaMs+KUxLoO8ReU5EaUa9JCeqOBKsUMk4SxYnW3qA5zdj/RFIcPDpJS1WbQfjVmkxYKDwh+I/M13ihs2CLu9zxQIlU7RRSKsMNY5G5iqu9CiA8GjX4z9Knv7kxzl6hVA+F0oNT++ytPlSjUZ7xzYZCenc38BA8fJ3seUrENN6mnfVs65gAnyw3v15UPtCpjkEoS3ytlfNDZvXo4X+bVXj+6SizWEl8w/atsm8gkJGcTRSAacSlDfd+Rv6n4t3FrEh30I3fMET3RVP+s5/Br9N0QNs8MTXNkXmcWRn5qJf+F/dDWxilM8H9HeQCxNmty0SOO+rNkSt8aqlXNpNUSi8aHxkcfx2ZCrVlD19A69xSkgVMCM/LTWLurFPcmQc6yB3r3aG6JrkgyWuKVRqej+c2vPzQnniR0EuZAORqtYtD3FssCKXBGOL2fu9uRICjcVm4q6onWhVBf4z7sme+ZyX38759bKeRd8/v3c11nkRcr7Fez5ejmQawrmDMhT6xc2hY8yQ+VKDE/pabkXwkddtuC65dFXNKrCzkKO/f9ctZSxvox+wynVGNh5rQ/sRQ703yp8KH+BxHkb1TCSfonGQuE4igwd8SmH2hpw/eLKSCRZv5z1XlFGtmAJTHKpN71lc+5evpDlGbPI9BOrRJ0cq0MGPmDMQiDmnPqZRkn0vnmilEcy9OpNjYin1y4A9YaAhWEHgf6px1WsjY8U0SJr9uIPco9oN7RZ9stbsXSdYKOv42jcYN023h0r/1KORVjWszSGs/64MqmAtvm54JDStKYg52de4Q7Ul1wE57laz+xG58+0ZHGLgJmm7R+ZszpbejfdeAUKzil9HnnYyh4uMNOPV3vQX+KNw55bq9X+Qt2GuTFVrN/SA1QPPrtjgth3y/+HqymJE7Ymy59lHPEHO8UvVvGtITQzW0ZrFwugtJyJ
- tQ+8eRG6
- 1J7ouTlWOwlI/i8RxD62WPj9YQQGb1dV9S6Ec3GrGxOcvZc3A2kmiSa5jS5tZ/54T6Czp7IBAqODBavSFJa3NHo/OZkgZVPSywVDi+enUJYtUGnnEese2Y+x5uLwp64cLnfbQTZpWPBOkCmVIxymSbBFCgu15Gkm/BWI+F/y13GedFIZjVWC9+Ez9yzmcggMk5BVIfWUbHaOjPO4h5lbfS2zao3A0yycKvL0HT18gsmOe5tk5QO2TWVYsX3JGeJHc9qsosGvjK5Vi4bA2gEy6ZkdgnMwQe9QCeurojxGKBYbNo7YcebeEHiotmY4hOhVjjng3Ev7WeHKeMJUmhy4CHvEJC5/qcbyjGoqsGCWcLWnEdAGnIjY8Oz1QVAtPmXaZmnpsyrBoy4lWqnFrUQT+XW225cVPWFoOpTsZvUzeQB1S+TbJ3WEQSdZifzouOSpEAXMCZp3YJ2guEv9eBCmw+9pmhvWSO2PyDPCduqc0VicHqBT9dtCQQmXk83SK0389HIp8wnKTmjfK0FjSgunCjYiG53h9oKxKi5bhlUJqez24h+X/4MqjYvrxf8zhAu1r+hOm+BmzKtubyoo2VT9CpIzU0Bxfhywem9BVxQ0M6ff/WhZVJtFl7KU0+hoQpXYYK3MINWRHagoUvZkgFcqujajTGDfyn55QwKhguWdLqKtSSbxMTQfK0ZdW+3KMmU/y9p/ROKy5NhJ70I1vExbg9SiB/ogDnFkC5m2pJig7Rg1ykaierMzWn9Kd8a3a9tN6AKYkxnfUFtFevGHJ/qQFvDU+E0clbg9tUd+2eph1TfKJ6XPec+S1qMOhBJbJbErzg+AXjEcK/tsbFS9iHdlG8LQeDH2d5U51O74sfHX4WJ2fXeNOnU/Mbb1Iqg==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796390676-312566
+X-HE-Meta: U2FsdGVkX1/i7nNxtsywB9CC5a9tOWn3zwlIgNe+3WhZ6Vhi3ySh5iAhDczgTdGxldarJvt9swSsIbDDWISiDOpRLvC5mXEk8Ev18pSz6Xp+T/fkTVcAiHWYO/yngHPMjesX9bpc9AVHutlVU4qUMkkYwhE9ENLh7PXGXyVg/myicw4oEuiyi25SILXrcC8ApdLwYV7HKZTdCCmf6pAZcZgxEweNYro5g9aSLZGuLrtXpnzECNWc301nCAjJZJ4aIRwpMoTwQYiLDOe8tj6e6DEJVG+A1AL8fRVtKSRU53sq9l7s47zE4n62uZ329ebEs1bsmrlovKGy7Ffaeqx3lf8Xiyv50tpDogAAolkNmVWtqUKH2vQQ3H9rUEGctBjK1Qm8bQf/assY8LtSD/2SPnoih9OmA+1yVnQjag6LpsO8rmAj8Z974ajJ4+Ok8SK5m/uuOZ9GOpZAKtq4cjSy9xex2hHwgXyg8Rh9v4H5FNfzsX0FYdUA8YeXm4yu6zgcfuilH204SG4PmXawZILINdDpU6/+Y1w2cDhIUNS23tFj4ITVc5h67jMJw4ze3w0/r04Wlx4x1mkNtgrupOrMn9uN7vxuXXApnkTioPX5wVTmcIufVRBpWGCm4BFqNlCMUc7ThPBWjZ59H0SKGZ1wOerQG45eTZQyjV5DIbpsQ8Q3qHbdDFF8bZcGeTGjXZoo676Y0VnUQVnu+0cIo8LybpDykxlYnzSnUKUeJf+JYh3oHOvdD9AH3rsNhHDE0md0FOk9SIX2zetJRX2rergpK0kGLOIE/PWgo/BySSz3GIW/Exi6B/eN3xDA6h4U8+dHqXisDsv7aPo8FMwwsgYe0JGqX+xxpBGn2agglDjY0tpFpQCBD2mn4LbA/sny5MMqx8PV9V7cMPqW2WVFTEqfduRUdDDt9DC68oGR+bhB6IuUjvVW4Rx011NFFcUjQytnz7B5G/MXJbEk3q4tpa/
+ qMNw+0J1
+ qcWktFJZ4ApiMM0l+/BdLIRI746Y/M44nDeS3337J4YJWUjwjgnO9twAFJu22XlJTnA89kWhbpySK8uKrnORvp/44HzHuRl+bFH4TYCfQaLyGlpKyoWA6XenkPxiiyPYP8P52N9HuGKYdU6bqALsq7JkO1Q3MoAEfNF9sE7jjwXfjrXi5+ii2QrMcxrK4r9ZODToPV59i94VP/3QYTy2R4vsYEufvHZxfiCZt+dRcbwRHmsOfIiTafyRJMazSXSc9/Xz135z6F/Ecgi2B3JABRFMlmsNHX7nOhnZS/a1UQGGrcOCASvyWNtkf3rg1ZAOOEa8p1FeEwDab8if4hRRly27acxQc/Ejw7TCBDmEu6uDsU7OZWjyE6R3Qs97Dy3DVVLd12koTo8GEblSUMMUu5BheCFXvzlPDp3p92Ep3IJZN3MUzxkn4a6IJttt6UMGXHl3WXGYAc14hKpHRnRKP7dpK9vnZRIvZix/cW+SLtDvUReEDBuoidxenyFCXtckLcYl5b94FGTnU6nMS6JQDWSlUOokA1XdXefWR
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,100 +124,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 11:17:55PM -0500, Zi Yan wrote:
-> From: Kyle Zeng <kylebot@openai.com>
->
-> __discard_anon_folio_pmd_locked() clears and flushes a huge PMD before
-> checking whether the folio can be discarded. If the folio was redirtied
-> or has unexpected references, it restores the original PMD. Reclaim holds
-> the PMD lock and the anon_vma read lock, but not the owning mmap_lock.
->
-> Both zap_pmd_range() and mremap's get_old_pmd() can skip a none PMD
-> without taking its lock. A concurrent munmap() or whole-VMA
-> MREMAP_DONTUNMAP can therefore miss the PMD and later unlink the source
-> VMA from its anon_vma, leaving a restored mapping behind. The anon_vma
-> write lock taken by unlink_anon_vmas() waits for reclaim to finish, but
-> does not repeat the skipped page-table walk. Once the remaining VMA
-> links are removed, the folio's positive mapcount no longer guarantees a
-> live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
-> unprivileged user reproduces a KASAN use-after-free in
-> folio_lock_anon_vma_read().
+Zi Yan <ziy@nvidia.com> writes:
 
-As usual, have to say that MREMAP_DONTUNMAP was probably a mistake :))
+<cut>
 
+>>>>>> - Pages used for backing storage like in the null block driver. These
+>>>>>>   are modeled as `Page<Exclusive>`.
+>>>>>
+>>>>> null_alloc_page() uses alloc_pages() and gets refcount =3D=3D 1 pages.
+>>>>> unless you mean struct nullb_page.
+>>>>
+>>>> Yes, the C null block driver uses reference counted pages. The Rust nu=
+ll
+>>>> block driver implementation will use frozen pages. Matthew suggested
+>>>> this approach.
+>>>
+>>> This worries me, because
+>>> 1. willy, David, and I have been talking about a new page type for
+>>> device allocated memory to separate it from rmappable folio (anon
+>>> or pagecache folios) and this using frozen pages is different;
+>>>
+>>> 2. it introduces a new long-live frozen page (exclude zone device memor=
+y), whereas existing frozen pages without a page type are either transient =
+or
+>>> marked by PG_hwpoison. The transient ones are
+>>> a) PCP pages,
+>>> b) compaction=E2=80=99s cc->freepages[],
+>>> c) temporarily isolated free pages.
+>>>
+>>> I am not sure core-mm has code properly handles this new long-live
+>>> frozen page. At least, page_is_unmovable() used by memory offline
+>>> needs to handle this kind of frozen page, since it assumes
+>>> frozen and untyped pages are free or about to be freed and can lead
+>>> offline_pages() looping on them. See commit 213268869301f ("mm:
+>>> page_isolation: do not take slab pages for free") for more context.
+>>>
+>>> David and willy, what is your take on this? Either we assign a
+>>> page type to Page<Exclusive> or still uses refcounted pages.
+>>
+>> If this is the wrong approach, I can just as well use the refcounted
+>> page underneath. I picked the frozen one because of Willy's suggestion
+>> on an earlier version of this series.
+>>
 >
-> Use pmdp_invalidate() to keep a recognizable, non-none huge PMD while
-> the discard can still fail. Concurrent unmap and move operations then
-> have to synchronize on the PMD lock instead of skipping the mapping.
-> Clear the invalidated PMD only after the dirty and reference checks have
-> succeeded, before removing the rmap and withdrawing the deposited page
-> table. The full invalidation retains the TLB flush required for the
-> dirty and GUP-fast checks.
+> I talked to willy and David in today=E2=80=99s THP cabal meeting about th=
+is.
+> The consensus is that in the memdesc world, refcount should be only
+> used by userspace memory like anon folio and pagecache folio and
+> other kernel and driver allocations do not need it, unless there
+> is something special. But we are not there yet.
 >
-> Signed-off-by: Kyle Zeng <kylebot@openai.com>
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To get to the memdesc world, we need to understand why drivers want
+> to use alloc_pages() instead of kmalloc(). kmalloc() can return
+> up to MAX_PAGE_ORDER memory, the same as alloc_pages(). And why
+> Rust chooses Page as a data access abstraction? Maybe we should
+> discuss this in LSFMM.
 
-LGTM so:
+The concrete reason for rnull to use page allocation rather than kmalloc
+and friends, is that this is what C null_blk does. rnull is a reference
+Rust implementation of null_blk, meant to facilitate an apples to apples
+comparison between the same functionality implemented in two different
+languages. If we use backing memory allocated via a different allocator,
+the comparison becomes less useful.
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Best regards,
+Andreas Hindborg
 
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Lance Yang <lance.yang@linux.dev>
-> Cc: Zi Yan <ziy@nvidia.com>
-> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Nico Pache <nico.pache@linux.dev>
-> Cc: Ryan Roberts <ryan.roberts@arm.com>
-> Cc: Dev Jain <dev.jain@arm.com>
-> Cc: Barry Song <baohua@kernel.org>
-> Cc: Usama Arif <usama.arif@linux.dev>
-> Cc: Kiryl Shutsemau <kas@kernel.org>
-> Cc: Jason Gunthorpe <jgg@nvidia.com>
-> Cc: John Hubbard <jhubbard@nvidia.com>
-> Cc: Peter Xu <peterx@redhat.com>
-> Cc: linux-mm@kvack.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
->  mm/huge_memory.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 716bcf6873656..72322bb86ff4f 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->  		return false;
->  	}
->
-> -	orig_pmd = pmdp_huge_clear_flush(vma, addr, pmdp);
-> +	orig_pmd = pmdp_invalidate(vma, addr, pmdp);
->
->  	/*
->  	 * Syncing against concurrent GUP-fast:
-> -	 * - clear PMD; barrier; read refcount
-> +	 * - invalidate PMD; barrier; read refcount
->  	 * - inc refcount; barrier; read PMD
->  	 */
 
-Similar to comment on other patch, could we have a 'paired with' and
-ref. to the GUP-fast function to keep with memory barrier convention? I
-think in try_grab_folio_fast().
-
->  	smp_mb();
-> @@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->  		return false;
->  	}
->
-> +	pmdp_huge_get_and_clear(mm, addr, pmdp);
->  	folio_remove_rmap_pmd(folio, pmd_page(orig_pmd), vma);
->  	zap_deposited_table(mm, pmdp);
->  	add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
->
-> --
-> 2.53.0
->
-
---
-Cheers, Lorenzo
 
