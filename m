@@ -1,108 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACCCE606A32D
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16F56606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oq+oZ4zh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOHe2mq/
 Received: by kanga.kvack.org (Postfix)
-	id 909A26B05B9; Fri,  4 Dec 2026 08:30:12 -0500 (EST)
+	id 403856B05BF; Fri,  4 Dec 2026 08:31:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8B9E96B05BB; Fri,  4 Dec 2026 08:30:12 -0500 (EST)
+	id 3B40D6B05C0; Fri,  4 Dec 2026 08:31:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7F65C6B05BC; Fri,  4 Dec 2026 08:30:12 -0500 (EST)
+	id 2F1846B05C1; Fri,  4 Dec 2026 08:31:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5DA726B05B9
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:30:12 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E92FE80407
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:30:11 +0000 (UTC)
-X-FDA: 85506384222.14.908BCF3
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 13DD46B05BF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:31:47 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3CC251203DA
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:31:46 +0000 (UTC)
+X-FDA: 85506388212.12.81B6647
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 224832000B
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:30:09 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Oq+oZ4zh;
+	by imf10.hostedemail.com (Postfix) with ESMTP id 8CA9EC000D
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:31:44 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="MOHe2mq/";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796391010;
-	b=kH7hbdH7BVsGvomwOmZduD3wwEirmwxmd2F9gpS3OfUp6MT+wZ8LuMf+BUmf+8vt/OdsfA
-	O2c2XpwocO49lxVU6nLJ9lwa/HRUZOl2V6zHormoN/b7aH9EG5F29dvZ8Ff7qxdKtxrcpM
-	DgWKt13mq4kkf5D6RYRCKnRSKsaEXqM=
+	t=1796391104;
+	b=vRCzpdOyE9fXzYzyRnioAhHPPobotooEeAbOdN7XOgG+aQNYuzF4yVr5ftlBnjw5eg/+YC
+	FC5HLeET2stbLai9TRJeuro3fgD0NJXPHLuiDoeYC3SoB8YgwIznVo/eqq87PIxxtAFHsw
+	mPUW9NpWJCgiLX06NtMuNXh+Z2YQgIg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796391010;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=1tWN5o3bGVIdRgHDbEQPJ0u2NPVa0wqM6TNCYpn1FL8=;
-	b=Ti6GXbKEAiFD/PjDsLucs+oUTNwSyw4C19V0L80+d030oawXq9tg0RAB+QJhfRftTx8hnZ
-	RkljU40A62t5MYlQJ6DWtVOJIt2TPxJljGtz6ypD7OgkjWs015heuR4qrZ+cfFqvBBf/X1
-	cEZlJ0t5eczvwb+2e54b8MfBhr0RBRc=
+	s=arc-20220608; t=1796391104;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=k7BE5FOYGT+LL0M5zsoDqi7n1578EnKUxJ0mdnUVIl8=;
+	b=XnE3FGCv8h0A3fo2EC/tjnUscYevPLf2W2uQScnLaRX2P2Uv6Iwlc1sKQJYuKqtndSsfYG
+	voT1uRmWcubJGrmK81HTF1ba5jiCaXL8YydA4rsIrqxiV/iYQhkHm124uMJO80lCFrVHpA
+	RDXVydAK2Bx2iQt6VjyW/N/GTXyc2KI=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Oq+oZ4zh;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="MOHe2mq/";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 145C74023C;
-	Fri,  4 Dec 2026 13:30:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F6631F000C2;
-	Fri,  4 Dec 2026 13:30:04 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B3B6246411;
+	Fri,  4 Dec 2026 13:31:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F871F00A0A;
+	Fri,  4 Dec 2026 13:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391008;
-	bh=1tWN5o3bGVIdRgHDbEQPJ0u2NPVa0wqM6TNCYpn1FL8=;
-	h=From:Date:Subject:To:Cc;
-	b=Oq+oZ4zhDnNxCow64Rthb8GmroGz/zuzLLHpuFWmYrwF0UG0qltNryjU7paegNI+b
-	 rLCxP5n8R6w4SfksEnSqetdH+S6FFebz+eF4c1+VKOQxX6+Ja34FQWjQR9MIzM5xTL
-	 FCfm4LTvOAvKtNiqAjikADpFACMYOput0bXDHRd635FyREIEvfbZjgQRD416LxB3XQ
-	 9smZd/AqbbLKoKxGH+aLDNYtGnPkSvvMI1STQBkOeh68WIQ6v2DaexXOZ07gtsAY1h
-	 7H0PXBPdyw0wDeyUzP1b3qo0DkKh0rXYYRwcQ0zHu/74HOiBaLOBfSNCqAXTOUoWYw
-	 uaT2rgC0XFEJw==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 14:29:52 +0100
-Subject: [PATCH] mm/memory: don't clear the last cpupid in wp_page_reuse()
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-wp_reuse_cpupid-v1-1-c56ab5b5d79f@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQ6CMBAF0KtM/pompRpDexVjSCkjjAtsOlRNC
- Hc36PJt3gblIqwItKHwS1SeCwK1DSHNcZnYyIhAcNZdWmdP5p37wlW5T7lmGU3kcxy8986mDg0
- hF77L5zdeb39rHR6c1qPBvn8BtBWzHXMAAAA=
-X-Change-ID: 20261203-wp_reuse_cpupid-ae4ab99920c8
-To: "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
- Mel Gorman <mgorman@suse.de>, Peter Zijlstra <peterz@infradead.org>, 
- Rik van Riel <riel@surriel.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Zi Yan <ziy@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Gregory Price <gourry@gourry.net>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>
-Cc: linux-mm@kvack.org, Simon Inizan <simon.inizan@arm.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4379; i=david@kernel.org;
- h=from:subject:message-id; bh=0lmyrlXDCK9/8Z0UfoEcpF/lopUcB0aL6KOnC1TFBy0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFDgTduXZgqqLK45pXew7+Np7zUSRw3u6AV/Zl3JOrN
- kgn7f7m2FHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBE8jcxMvRZpb64O3VH7K7c
- RS8SVwlmrc/52niOqzotpkjpybkwVS5Ghna1hInz8wtFfruwKnTOmR59ND5DalI4036G5Q8Lo88
- 2swEA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Queue-Id: 224832000B
-X-Stat-Signature: 5ffq8khgmb64ab531ppf6xhb77pat46p
+	s=k20260515; t=1796391103;
+	bh=k7BE5FOYGT+LL0M5zsoDqi7n1578EnKUxJ0mdnUVIl8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MOHe2mq/U0sf/OSMzdw/TC134gTBSyhLQ8RpThMNY6Bd/k4zgda+60lcA1FbCHysW
+	 G9ndBq0FLPMkn8eNQrLZTaVAW2ejHXB9SVqdXTyhcYLyI6JWM6OO49GJ6lcGA/Qee7
+	 aaRIHRvPUAFLnxfnFXX/fB+nvqBVpOzYgnuQtyc9XcInC2/LxKnsIhiTM+CUF53HNg
+	 w2IdZkXMCTgV4POrzDYVVHzgNeYVbc8UnpGA5r4Gu0twqT/h1Y54tjNTZBVJ3fmKHZ
+	 sQk0GIXn0U1/Kq0t5Pnk/VMOu+izpBpKyCUfVwFjoZK6Qt1RzoVc2UqQ8ZTANdKUE7
+	 Og96FbGZsbwUw==
+Message-ID: <sashiko-outbox-249871@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/3] btrfs: sync the uptodate bitmap when attaching a
+ data folio state
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Brahmajit Das" <listout@listout.xyz>, "David Sterba" <dsterba@suse.com>
+Cc: "Qu Wenruo" <quwenruo.btrfs@gmx.com>, "Chris Mason" <mason@kernel.org>, "David
+ Hildenbrand" <david@kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>, "John
+ Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, linux-mm@kvack.org, syzkaller-bugs@googlegroups.com, syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com, "Brahmajit
+ Das" <bdas@suse.de>, dsterba@suse.cz
+In-Reply-To: <20261203133059.2193197-3-listout@listout.xyz>
+References: <6ab2d179.e8212013.2d060.0001.GAE@google.com>
+ <20261203133059.2193197-1-listout@listout.xyz>
+ <20261203133059.2193197-3-listout@listout.xyz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 13:31:42 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 8CA9EC000D
+X-Stat-Signature: dxaoej19prrp516fk9oa89znusrm4u3o
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796391009-94205
-X-HE-Meta: U2FsdGVkX18Quk6TZsGSgX13GdNhaxLauGzJcW5AMljjGxT7R7l8xFfV4Cak4kQ5jmSRSarRLJoZ1hgVXEbha9h4fW/2dWeaAcHSFkBhxwKNcAygrnzxgrNj7RR0wX3ySTm0Gd4VCwkOMS44f8r9jV1sY3ZlvQzi04DEPrWfW00dmQz1EFf5EMTxJlPoYEMyHIKwUqqUUdRJ/9sJEWdw/TK7zIa2bu2yfO33/MrAQd7ZcwWfTZ/ZIQ50F7UHjyOpxjTamSL1/2JkCiNBocKUp7EqfSIJ8MoN3+TYUCjKXqVCwIda+eQOiQlNl1T3av3sM6cL37HtVbcW1JpDRlStl24gD0/H32V8shnF2Qm1Ke6QKWImXTqtWVQQ0bPZ4jgzpfoBYqihnGkJjt+/XkNAW4zV5V7N4oeRnNOwp1SNcuHjdNlLjRNkBftH83x1CsRTV5VPIMhPsfWg4knOn0NMNpttSdMz99MIFPaQgZA3RSnI77D4Hj/zYZ56bqsWHQGwppPyEJEnAXZTbfry30VTEqooASgU7jM6vtqxua4WZLf3PyhDsGOLoOAP7ABWtMRZyxC5jVPVhYCmIS8fLNJTT2fSIFUBhZ0P3nZmyJotl6Z3L7r4gnGM5ep0TP9lAkCfJ2ip8OM11U5Z0zFagrPlDkylb518YCniOd/2Bkma8e6GZp5VHxcUawHJXnUDHR7Y5w2YErZM1UUwN7AF8ebHfNS9BCiK4JMWkABQzPRPBnLsHhsW+z71T/5Sf3pcP3197Gg1ifMTJKKbafcdukM0m0mpVyl81+Y2+4OUBxg3p5B11gljKV3y3tJN+EGETfuohnAluMzCnOGKyit+gAD/66W5Xj/gocSl9+yvyxWS9evcfMEKrMxoWwnr/Ecbd/ZxhHrkep/8Ip6EOLZoUgrSGjMmmPEyeyoIrzMC1+sXQDisZZ4PLo8mbIW5u1RKfL+u4hTIOOHIAS5qjJvz3uI
- aL5zk0mm
- sA+8EIp8HKwHryQX+RFI62C2gnKAmoqTtMODGtiWa/RKe2wygtQn2wDLRKsGotn+hcXEDDnrwE8gYaTDQ0d5qq34Jh1AdqLRYVwqVH1tC1CwifhzSX5HpJSZc/BwROi0kCRlTzJaPjKAJArPWnqsDowTet6Po59Nb6bbpEj7GzYz7EOUtRBvJz1Tms6kOnCHmUiYHgOifEr63Cek6Fpo1NwtqLDHQyEWT0LR84M/2SAzUukqQUN+nIBki5jDOVJeTs6pA61978Q/H4K6EbvTlH0OEdKqmtCI+cC026mT6HVphu23tIZO0NBtwuanPpJs9PAk+Ou5EUj4eS4kkg/E8NSs4L4rqHWZmh+STM2uTH7TTXfqhN61x+7hFCiejZVYmbwvJuW9UHAjJuYAgKAsafZSoxyKvJou48fAFNwRlo4eEkgNvwFCCIJcF1f+5ODt3FCafLMtqaXMzNi7KSh6wEJtdJC3DuKMvFSCMgsCbm/RVzT14P1aIK3WXR5/PwhVAc85fSwoID585LzEAjYfUGqI0i0f6lWRhkzpQDAQKezZ1gLVlHjZPmjzTwB6KKqD8k1M5SResfgRYptJcrTKPrY96aWs+KcwrVFTsNYTdB3ntBNGt96NF7M7/oUviY1PmSc+aPwbW7UhC1bXrVBbzTYHu8g==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796391104-479456
+X-HE-Meta: U2FsdGVkX1+2C3E54ZAiCvHvbTvDTRb8Q7bQIuI5azzSdD9fFVVM4LVahbcAWI6CRBwebHKS0ZNBLw7tdLNcmlmwOl/G430rJ+66AcbKsqQBLe/tNaC0/r3KM1z/n7OO7Yciks71QLtQ6+fSDBN/UUXDqIikzJU5IJuln8fSIFHvQyID9pHH2DfhyrkVHc3xgvOxQW75cFP0yNtF8CWeZVJl5eEHqEgMgE0BtoYty26EKsZDRZ9cAFxjH6cIIV+V4ZkNaKdfNPYhMomFlnFOcUuQzPqMweF+geY/8b8N0+bP11kzDlqkRJ3VHL4XOWUeKgazWKOfPmDPKBmrXeyFDYDwF+nEZlCXqqd0dFQO2Dcc6d/YoIjOxLkh+bqrXeeGDHm6sScEtrMuoOOYwXr06OKsGlK40iKeCgRcapMtA4hwsIWgaC7vfkSWyjMV6viywPVrvXMhW75eNnbY31GIxi+tN5xZYUgT91bQ506Tbsz023/O+VXh9dCQEiNBDNvtbnTzu2+OOjPOZVo4j4Olitd9mhhEezFcgXWyqVdb4VJr9C0aYaaKMqI4iKJPR/GtojF97I1vFmYvztvUuQf1GtaPw5St3f5jf5JdOBAzaM5feOvTNmabTyWUcHcal/0NLWeI3k9qg2oOr0Erg8bEdsPeetu0M9zA7ZUjSieaY0LLv0kGz+CtJtecLmbNQbWfBtdzjGdb7EmK+IH+5ODsZy9HNYxs8wSmvAUYDKQcHo4Tu6T43A2AwxMLGUsiba+KtaQABXCqzR0k/ajTl8dzIodZXvM/XddNGh6JCEBPVpDdpG7jcnL8Dt8G+ImDrsJ3KlhnU2WzyT/KZ1Uihi3/soLpeUTZQjDJmMnOekpwtAQ7B3mEBDHNtjfFt6hb2MP/fe50hwZm5yR0cxZy41sxGMhMLK32gvKhCmsitW/Fdn+1/y6AMvkZRgDTImdC1Br0VAG4jRSu5SXIdtI1QfX
+ zcFz9b9q
+ xfQRHAwhHZPj28ccM48jQ7+RSC9gACEUqTBxQvqW+skPLylzCBds2MCnEBHwHbYX2dDr2XaXM3eYSscuMSKg18d+yEtocY2iYLSh3LSLQQBYvRDru0KSvn45FYl5Y0Vpfe+toLf5Is23qwtAJPiQLAsZT8exvkEVfn/zvIIy6se0VuwLt7VufXwZd8/scWdaDq+Y1VIwglCGyKsEX8+4uAXF5TqKYLpJkcZqukdgv813B6XcgN2eBuMZuKpSh7oRqdHCZxS6ECayhRJXlvupc7mowhF6zcpxCajLMue9p009/vaf3Me92250PMVH+7NtnYwcvmoWUjsftn/cx5DckglPwC8LiQG2ocmcPM1I2/gHgFiFGWrQZCdLvPptavWXzDTiJVwVKnX8F0b2Dr/9uvWQAGVaQJz7Y6CEl3X2GbQuYA30LHJKtgPoLigwlZkt5OYX3q41yDTr3dYmhLvdzI/Wj3DZ9js0XvuEzmu1wwHrBkcDeZUPDWeFK/xZ1/0OrbD4qnflPFO4RM3Fpwg1djQX1udTZrD1avZJ24yZn3bALQctzWGoT8/lz2RhdEc7t6YvIjx0tqMlh4FiC7utWOLMHR6Ht5yXUyC2Z2O9vdg6LmlGm7GjrYLO1YkSKKoSKjZPbIHvxG+m/4flYiQgJONW/Apn3S6S93Do8g/9TL35IlCPVDtzmMQ5Vp3DynVCktt5HonfxKhnbv9kEvYnrZAA7DSuEBN83IUGZj9x+FohFG/bm08CgspnJbaSkYegaK+ebc4+uVpK/MHEDOnrjqvExtltecu+mPD0SWa1yxt2AkjmmERZ65PEbJAx6KWGzyRAIsZdlVgCyeGDfRxRS5W5vYLotty1SVeazmMCmPFAvq5UcoFg4IvSlPSsOtqqq9XlthVnjB3p/p2kB0Pd7P5NwrDVCsda9HeBu92I1QoyQe97JmpOQja7eSiOUjQ15O9pDZIaho46R73O8lJkfbV310EOk
+ tfIRyqN1
+ xw8Uk8P5HnH5KnRDb9C5xiOM7uNSUftM
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,118 +98,53 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-NUMA balancing remembers the lower PID bits of the task that last triggered
-a NUMA hinting fault on a folio alongside the CPU.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] btrfs: missing Fixes trailer for commit 32443de3382b on bug-fix
+  commit
+--
 
-Since 2013 through commit 8c8a743c5087 ("sched/numa: Use {cpu, pid} to
-create task groups for shared faults"), we reset that folio information
-when reusing a folio during a write fault.
+commit b3bb4956ce3e9cdfe71173ad7ce6b4ae18b1f506
+Author: Brahmajit Das <bdas@suse.de>
 
-That can result in some suboptimal behavior especially for anon folios:
+> btrfs: sync the uptodate bitmap when attaching a data folio state
+>
+> A data folio can lose its private while it stays in the page cache, e.g.
+> btrfs_release_folio() from a partial invalidation, or from a large folio
+> split that then fails.  Such a folio was only released, not invalidated,
+> so it can still be uptodate.
+>
+> When something calls set_folio_extent_mapped() on it again, such as
+> prepare_one_folio(), btrfs_page_mkwrite() or btrfs_truncate_block(), a
+> new btrfs_folio_state is attached with empty bitmaps, while PG_uptodate
+> is still set on the folio.  Those callers see an uptodate folio, skip
+> reading it, and only update the uptodate bits of their own range.  The
+> other blocks are left marked not uptodate in the subpage bitmap.
+>
+> That can trip the ASSERT() in can_skip_one_ordered_range(), which
+> expects the whole range up to the ordered extent end or folio end to be
+> uptodate if its first block is.
+>
+> Fix it by setting the uptodate bitmap in btrfs_attach_folio_state() if
+> the data folio is uptodate.  On the read path, private is attached
+> before the folio is uptodate, so nothing changes there.
+>
+> Note: this was only build tested.
+>
+> This patch was written with the help of an AI coding assistant (Claude),
+> following a review comment from Sashiko AI review.
+>
+> Signed-off-by: Brahmajit Das <bdas@suse.de>
 
-  (a) NUMA balancing records the task+CPU and decides to migrate the folio.
+[Severity: Low]
+This fixes a bug in subpage data folio state re-attachment.  Should this
+include:
 
-  (b) Migration code maps the folio R/O, and on next write access we
-      reset that information.
+  Fixes: 32443de3382b ("btrfs: introduce btrfs_subpage for data inodes")
 
-  (c) The next NUMA hinting fault then looks like a first access,
-      so a single access from another node can be enough to trigger the
-      NUMA balancing migration machinery again.
-
-As Simon Inizan reports, that can result in some unexpected folio
-migration back and forth between NUMA nodes for some workloads.
-
-The original reasoning why we added that NUMA-hinting information reset was
-that the folio might now belong to an unrelated task. For example, after
-fork() a child might reuse an anonymous folio that its parent last
-accessed, and we don't want to group both tasks.
-
-However, since commit dabe1d992414 ("sched/numa: Be more careful about
-joining numa groups"), task_numa_group() only groups tasks that share the
-MM or that share the folio through a MAP_SHARED mapping, so a stale cpupid
-can no longer group tasks that merely shared an anonymous folio after
-fork().
-
-The child's first NUMA hinting fault might still see the stale information,
-such that we treat it as a shared fault and delay migration until a later
-fault. CoW-reuse in the child is less common, so it shouldn't move the
-needle. If we ever care, we could decide based on whether we likely saw
-fork() before, because then we have to set PageAnonExclusive again.
-
-Further:
-
-  (1) do_huge_pmd_wp_page() doesn't reset that metadata, so our handling
-      is inconsistent.
-  (2) there are other valid cases where we run into wp_page_reuse()
-      without ever involving fork(), where that information is still
-      perfectly fine.
-  (3) In the context of pte-mapped THPs where we reuse individual pages,
-      it doesn't quite make sense.
-
-So let's just stop resetting that information in wp_page_reuse().
-
-Note that task_numa_group() will now also see accesses from different
-tasks that we previously treated as private first accesses, which is how
-it is supposed to work.
-
-While at it, convert the VM_BUG_ON() to a VM_WARN_ON_ONCE().
-
-Cc: Simon Inizan <simon.inizan@arm.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
-Hi,
-
-this was reported internally; I don't really consider it a BUG, so
-no Fixes.
-
-This resolves the issue with repeated migration back and forth that
-Simon was seeing.
-
-I don't really know which benchmarks to run where we could see a
-regression through this change. Migration might now be delayed until a
-later NUMA hinting fault when a child reuses a folio after fork(), but I
-don't expect that to matter in practice.
-
-I'd assume most performance-sensitive workloads will use plenty of
-PMD-mapped THPs where the behavior was always like that.
-
-So in the end this just makes the handling consistent.
----
- mm/memory.c | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/mm/memory.c b/mm/memory.c
-index b794444db449f..c53950d01e3e6 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -3988,17 +3988,8 @@ static inline void wp_page_reuse(struct vm_fault *vmf, struct folio *folio)
- 
- 	VM_BUG_ON(!(vmf->flags & FAULT_FLAG_WRITE));
- 	VM_WARN_ON(is_zero_pfn(pte_pfn(vmf->orig_pte)));
--
--	if (folio) {
--		VM_BUG_ON(folio_test_anon(folio) &&
--			  !PageAnonExclusive(vmf->page));
--		/*
--		 * Clear the folio's cpupid information as the existing
--		 * information potentially belongs to a now completely
--		 * unrelated process.
--		 */
--		folio_xchg_last_cpupid(folio, (1 << LAST_CPUPID_SHIFT) - 1);
--	}
-+	VM_WARN_ON_ONCE(folio && folio_test_anon(folio) &&
-+			!PageAnonExclusive(vmf->page));
- 
- 	flush_cache_page(vma, vmf->address, pte_pfn(vmf->orig_pte));
- 	entry = pte_mkyoung(vmf->orig_pte);
-
----
-base-commit: c03465593e556e594b4efb1f6cb26565f11dc8b8
-change-id: 20261203-wp_reuse_cpupid-ae4ab99920c8
-
-Best regards,
---  
-David Hildenbrand (Arm) <david@kernel.org>
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203133059.2193=
+197-1-listout@listout.xyz?part=3D2
 
