@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9E74606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:52:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36EE7606A32C
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:53:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfSazi6l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWRX+vie
 Received: by kanga.kvack.org (Postfix)
-	id 24F8C6B05C4; Fri,  4 Dec 2026 07:52:56 -0500 (EST)
+	id 0C9626B05C5; Fri,  4 Dec 2026 07:53:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1FF736B05C5; Fri,  4 Dec 2026 07:52:56 -0500 (EST)
+	id 0A1596B05C6; Fri,  4 Dec 2026 07:53:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0F07B6B05C6; Fri,  4 Dec 2026 07:52:56 -0500 (EST)
+	id EF8E96B05C7; Fri,  4 Dec 2026 07:53:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E0C676B05C4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:52:55 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 88061A7E5D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:52:55 +0000 (UTC)
-X-FDA: 85506290310.08.6A71E54
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id B844C120005
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:52:53 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lfSazi6l;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id C82B96B05C5
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:53:18 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 57BE3C03BB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:53:14 +0000 (UTC)
+X-FDA: 85506291108.17.2000316
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 97BD6C000E
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:53:12 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KWRX+vie;
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796388773;
-	b=YLvtBRuuFM5gtv44nMUhvOEffvRdB68bEE7CQptUADYtVJRkROOO9PgNwb9WMsZcISgJNC
-	Fji5MNSryVADf80v7MnCHobcMtIuz0HLp9mUyaGDMuFgS764NPFuVCxa5oIMz7Gp2oW2nj
-	1jpRTBkcFPoYUb3awYgaSfTO2lHlAYo=
+	t=1796388792;
+	b=4Nr+ZVtcrpuFFCZ7EovvDEv/6DIgFmFEiUkLpRhPHzYGwGCSdHmUy6pKFpSmIdakapQtRK
+	CxbgFo5508kDVO5hm3ko9GGBHLFnxZC1+FIBFlxeX9n8HjOGIcs3rcAmAuX2pYPpHZWunp
+	hamFtrfCd61NvSber9C2UKSj9sKM00A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796388773;
+	s=arc-20220608; t=1796388792;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Wx2JKkYA1obOuW1cAE6pXfQ2P20myPFLjJGwEo3fzug=;
-	b=Hx927U+bbTK6/g/5LWa2YuUzGsEv4G2dtI8VK2mfXDatxpqRmPrLb6HycoGMRBOUJjJ/n1
-	+R+TdfUvHXhtM22BB5YEyMpPfjEsYA/dVHpia+IcWtpSZgeOnTU05BWZdcjlI5xfgwcygI
-	sDK3RZPxVWizk497mqj6Gsih5BmaDyY=
+	bh=IBI/pbng2VlB+tZYF3B2s7hk4qewIooiUOdtw1DSxqk=;
+	b=tDEHlsGxncTRX7p5RwqhfiJv2vIATJbrpwfD70AR5cslu+C7e1JO93xEPBdyuhoPjsodfA
+	ni9TAW2G/1JDp4QP69r5zJp9bXREwcw8P6OEp5SJz41jh9neMPMHon/yXXJnmga/xyKwZD
+	5I575R4kmlGzGRHarp2oXneIHvrMyDQ=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lfSazi6l;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KWRX+vie;
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5742363291;
+	by sea.source.kernel.org (Postfix) with ESMTP id BF9DB45FB1;
+	Fri,  4 Dec 2026 12:53:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4F01F00936;
 	Fri,  4 Dec 2026 12:52:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 852861F00934;
-	Fri,  4 Dec 2026 12:52:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388772;
-	bh=Wx2JKkYA1obOuW1cAE6pXfQ2P20myPFLjJGwEo3fzug=;
+	s=k20260515; t=1796388791;
+	bh=IBI/pbng2VlB+tZYF3B2s7hk4qewIooiUOdtw1DSxqk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=lfSazi6lqfBpM9I51buZ53ag3bR8Pqc1p7DKPZ6LX8u3MPx3+rRpHwkVrfNF3ifBE
-	 R/3jnxuF7s5Sox0MEXZMwfnahSIMYfY/VFwIqAKqmrkBr76yOrWFaLvToTkKYhMdLE
-	 cZXqdWpY1qry1OHgtvUwMGmDC6IyNqoq+KdKpXQyk9xWc3PTIz+AisJGITYFot54PE
-	 x1tqLn39vCd6rvbgG99/cPa/UghKRqNrMnjBje6qpeLmzpuTg093v3+h/zzVvAgcLq
-	 VhjR8rIs9efAR6lM6pKQYP8bwr+H25YlpQNeHQzB5s4qDcpgRA93KJ1/+zOYHCvqAC
-	 WUxM8He7JPdlQ==
+	b=KWRX+viegQUr3lHPgaAIhzN1luufHl67ADfTqMQ6jx6WLz0Ot+eQ0HQLk05enAgbk
+	 IP6315bIx1a/YxGWJZ+yFYTHU1ZAYXttWCQwa1VhLNgoJG2F8QKMrRJHvez+zgmcg7
+	 ueQGFX8AVsEtB01p8qZn0Mi3HZiXi7bsdbVeYmD4caHYlM3JrIxtt+4+ImQXC1ScuL
+	 7pZugqg3jFsUJEbss1wfvqQPi7w8vlIYMLhNckp5wadrhtVKLWOlfdkeIyV1aDffrN
+	 qw83Sqz4vrUWizu19wCI7LGPPrTrKdIf1laF/KTaj8VD58prKsle5W/ofMiO7L2ZHs
+	 aFoR7PPzixP8g==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:49:59 +0100
-Subject: [PATCH v2 08/31] mm/khugepaged: flush file after unlocking folios
- in collapse_file()
+Date: Fri, 04 Dec 2026 13:50:00 +0100
+Subject: [PATCH v2 09/31] mm/khugepaged: check for uffd outside the i_pages
+ lock
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-8-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-9-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -117,30 +117,30 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>, 
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2746; i=david@kernel.org;
- h=from:subject:message-id; bh=G8/3G/hXrHgz5vukewVAoc5oW33SP202/v3Xb8FKBJU=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3TVmdZFnH5/M1ZLwWlPwYIshgsYan+++3C5G2Vs
- +7vE9hztaOUhUGMg0FWTJElKPi+wcuX62qr3fiYYeawMoEMYeDiFICJcL5g+B9/WPb5rqWvspJn
- VWhvP/39afmll5YlDW4xBtYXfks77dNi+J+7bJbVrFffL7gsLJ9s2WMdJcTS0OwW8mL7Vpm1O79
- JhbIDAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5590; i=david@kernel.org;
+ h=from:subject:message-id; bh=I8XQzIf7PnPpT1b/VW5yDnlbxaTJBnpQRwZrcXeWryo=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1z2VbKErrkymuju2HL0kWTX1ozXLO7yPgk99+Li
+ uqpRx4zdpSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjARJ32G32wtTpoJhzVVDuw7
+ vuz8o4Lj928F+p9dcLVx7SLmOUys/mEM/xMXizwNW6Vo2VC2N+nHHccz97UTHoRbaTLpVee/zDf
+ ewA8A
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam02
 X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 97BD6C000E
+X-Stat-Signature: oj7qn5bcdidfpenjgt74yxybfn1jatrf
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: zjd1bst35ximacbfzgjjqybtetjn4t3e
-X-Rspamd-Queue-Id: B844C120005
-X-HE-Tag: 1796388773-985188
-X-HE-Meta: U2FsdGVkX1/zCYl6cT47VGeoyj6ghpWNIMzpyFtX0dWczDa81Z/knuKtXySIy7ROl6JNZvGREDpWeQVvaegurvZnJxuvW8A9ucMRAIWuIouwNzztqZtbQ5dc5vfrJVD5YAaMWb3i3zM1humtwK+J/gzu4hhq5eRt/kGZfxOxtmaY7teP0jKe6IIuMVnBPq5IvBH3mOhasMpFIh/WiAbeucnAd4knttD9dZUt+ghHfLm5Trr1FEd6x0/eW0oz18bqZ2gjrNH3CXy8xt1Fp0uUuzfIHQO1LVc1QYFZIAfmC1ub24lwF37mh30J7gjfvaY+7z+xepsgL8WH6VceBwdVjjp2iLuqSmnuAM1/OOtlExSqDjUjqvHpd7QFMZn/iWh2dcXUrRGQUPzlEPuAvLC0QiprlAzWYRqbGOtX7lGzkJp99ktLOmt03Du5cVGRrKT60MyjWaVPJb7CAQ/NUupb8ItHZhlrIBQ9ImYIbHZyEwFjfpgczfCiifs6C9WKbWkKnuQsg33Y5QAa0hRdL5h0DwXkXwGFcBTCtyTDD0mdDhIT3eI69u336VREuSnyugqenaPaYolIiU5BQFRrugMI60Ykes/Uf3Tzkpk+oyIEWSQuEZ/pRPly75l+JoySsjk3CqZLysf2InksGcWIbqn/M2BmcVWYUvypAkgoPMn7hKDPEjw8cXZrgCeI3yV6ZaG0DqJC3NUJe7gvIvjRZt5pXhvZtUojob3va/M6YnrtHNNtn6/sSGk1HS8apv/d9spFe82DkjbllThyx8l827hNLYCN1omBkwJWKArI2OHT+MLxBSsLBrEj3AoLAX9xzaX1+lbde2617dFS5pZbdnykSyF/G04FtjiXc0o0Mp7hUqag0H9IpPfdRNNsi8p+o2MRTwhSFqkJ/O/rJEjS715K4Wg93LvPWy5DRHare/fxbIMAyYl+35GzaOqj2C9jAu9ktaFa2lAoHwGepmO4As/
- s59d2PKF
- dNrXQRG0kGEGppjbw1xW14dDUaPW4n9bU71djrRu0YOERAWnnG0sczpUCm2XrqCuCzjNNGySaSDmAwgV2HTCjG6r03mJVbcDmOiU+O6+Mz5L3HdocAXNA90lZ/NSz0sQg4V6ReEyFzLmiabrjveJpL6Jo7iAhvL4GhKBaxg/lvPS7EJqPU1sBwDQM9oF2lUtDm5RnXVgqYzuOK1TOjLvCcs8I/eg2p/KzHyjAZfCUKjaDv/wWd/gh+7FgwxXAYvTozRWB+uemUFDnEY10wwWzgp+y+/Vua419+EVGVukWl7cOn4m6hsqgPFXiI7sE1l1OdNZAX67Waw11P2pT1rmLPYIhiFU159vBWcwRFnNsnN1bv+bJQW2su5aYqeYWJ+9AqEOESODLQSTYkNtDEfR/WwuN9E9YyCZZnvsH8bKAHfw3a6MCSzafw2wkHaQUzXHfnTmETPaksbOscnjUWWnNQ4G1lQ5oMclhyscWC/VXEm02sHoUjJWJuNZY50WfXpqGUAOXGN+SYBNdq+l8GhrXB9f1dTwPRMIv3pg/hUIG76NTbZDg4fYef8CTEgrX3Xo7FMGiHIX4a+SGKavdzbhkSMObYYrRnQjTR4ckJ5gV7kjWIxI6gc273EgiJDcE3sBM4yzALqtgOpyr1cdz+vFqmTE2Q5v/3p9BuPYpFCiTtlie6d7lR1KgvvktxFIE2xejgelSSZZBURCL/BiTIU+S2A6tIg==
+X-HE-Tag: 1796388792-408976
+X-HE-Meta: U2FsdGVkX1+CJg3Ok5zeZd/wnM6VvYeey/rWGNU3NGMQKUA+mG2BFTA0iMqFcDQmYVxqhu81N+wRgDNMkz1lg+zSgtJa/b4MG892o/kVjsKMK0Vmrb5k40VFN9nsPXGpNUq8n2RRL37ZuDRG7c9tpc8/Rt3UqnN9DBFq5EgXpeUxUQS6SE8xrkK7PRqGatVEz21ZeOjweGFGt5fERlNxUnECgKshXZlAroqmaeOgasW5CqcGw5G0pAQRUU/M96MMr+4sRWCa1H+nmqYRQ1zEu6IQNO4ZSmsxyIgdR4x5GNIlL93GHb3f2L8MVvyjQT/A8hNa400bfbHy366Bpy+0DimtuwWKCqVaRcpKHWWLdHMlY3cUCEMiqohjKCGFUGz9i3JhMkEhBlelcSg8T0aYmP71Qn5EiS/Olv2uqNJxhub2yU1M4uXwOnUPhyLIg9o8ENOAFWv464jZMUwHOCU3RHvSnm1oMClM42TE1EV+GzkLj2yPpcB28XG5umlAVNvcsEmQQGuqZ7JAxRuVsTSa/R8BMimL4ltdBe7fEr5nGqiLK0TIbxpYAcANchNrrpunJPIWX8qthIeyY67p9wCeKd5r368L343zs4nJS3cHBtGmsKs308PO2WY/dVDom5dv5mKjDPEPRMcjrX+Hbu1sBn5eIXJ2iw05rze5Z9Cbn5FVsKApxR0+wuvfKkOsrBsKKjCGAGLL4Sk0kx+YFMlY8MINHBAy6mE0tTNSmrQa6I2+GvuqhJYOx1qCimyU2llyQOkyLbQzVG85nwCzI2bEsCXK2WeX2zMsfd7CY0T64EAnV/YLuBM0Y9R0isuR2vRDU/nJYjgLBExzuDsPor0s2Jwg8Gu6+iuoMyZAugGsX1DQWLFoNG//bkSgt6Mi0F8Rpu3SwBZVSQwvwWmCQOkRRXxJMTNjDp33eun9U9P5jm04jpp2jDhRKFtqnZprJnWDGz0HJpNEAXg+Xx+To+c
+ 8GnTy0Av
+ lH1bOJMjG1SGZzErK5y2o6xJmCjivVCx85dCmLRjwmL3VMEW3Ss64cSCTAE3hZQoKHJC5o+zgRJQXT8AV3fmaOej7ODIbHlTxHdr2VbkUXWPnQwSns7Qk/ZFzZ5tZnZsu+WZLbDwiWpLWa5erb2ZBihErH5JWEI/jy0ajCSJfSySycGZzhswfytTus872WlqAlAFD/s61Y0DjbZ9XUP6l+ck9r7r0DCjG3SLNKfUhYU3+j7ksDIKvtq4uJy0aj0dRjfDorlHiDpKB3IGXUqw9iCe4ZQjS54JirAND1E3xnkCVrUiSP2/TaSlnt95BLsSUvnZw9GIujj57MCCdjEVKGAb8aAWjYe+c2bG1sGVnHVQNZfTJXlpiW+rzXu8q95DWDrlJdh76J1VHTbN+kIXJ/oyLCwz1+8Gi3zpf+YWz8ExRutGy/SsJ+YzIKh8c45vFDYcYz4WfPBKrGmtzwzhqjmT73xnBhp8Wp1kKVrF4Mx7Eh6cZCXwOsM38NIgrQEzyJDHrpMu0IdnYZ+yDbE0ht/FS/dGD+05nW0g5+zWdVu8IpPXZ5EYgxeIGYtSQyL0V4oNyfzskprdnJWqWlnRs1FaKwmQjv6//xcjgube2xof4njkI3U86QiJPbpLQMaptscwJBCxzyI9O/xi1OSW2nRvA6l5gbxSOU1i02cfhp/mfdOs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,73 +149,170 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+collapse_file() walks the VMAs mapping a shmem range to check for UFFD
+missing registrations before filling holes. It does this with the
+i_pages lock held and interrupts disabled.
 
-collapse_file() calls filemap_flush() when it encounters a dirty folio in
-a file that is not open for writing. At that point, source folios earlier
-in the range are still locked. The writable-open check is racy: a writer
-can open the file after the check.
+Consequently, a large number of mappings can cause excessive interrupt
+latency.
 
-On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
-takes a journal handle before locking folios, and a journal commit blocks
-new handles while waiting for existing handles to be released.
+Let's fix it by moving the walk before taking the i_pages lock. Hold
+i_mmap_rwsem for read until the retry entries are stored, and take it for
+write when registering UFFD missing mode on a file-backed VMA. This
+prevents new missing-mode registrations between checking the VMAs and
+installing the retry entries.
 
-Consequently, we can deadlock: collapse_file() waits for a handle, the
-commit waits for extent movement to finish, and extent movement waits for
-a source folio lock.
+Move hole counting and retry-entry insertion into
+collapse_file_mark_holes().
 
-Let's fix it by deferring filemap_flush() until rollback has unlocked all
-source folios.
+Also pass end - 1 to mapping_rmap_tree_foreach(), which takes an
+inclusive last index. Otherwise, a UFFD missing-mode registration
+immediately beyond the collapse range can incorrectly prevent collapse.
 
-This has medium urgency, as it can deadlock ext4 in some scenarios.
+This has medium urgency, as unprivileged users can trigger it.
 
-Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
+Fixes: ac492b9c70ca ("mm/khugepaged: skip shmem with userfaultfd")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: rework code; simplify comments and description ]
+Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/khugepaged.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ mm/khugepaged.c  | 61 ++++++++++++++++++++++++++++++++------------------------
+ mm/userfaultfd.c | 12 +++++++++++
+ 2 files changed, 47 insertions(+), 26 deletions(-)
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 6658c1da02903..83471396bd996 100644
+index 83471396bd996..1c439b88879d3 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -2273,6 +2273,7 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
- 	int nr_none = 0;
- 	bool do_readahead = false;
- 	bool readahead_done = false;
-+	bool any_non_shmem_dirty = false;
+@@ -2233,6 +2233,25 @@ static void retract_page_tables(struct address_space *mapping, pgoff_t pgoff)
+ 	i_mmap_unlock_read(mapping);
+ }
  
- 	/*
- 	 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem
-@@ -2377,8 +2378,7 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
- 				 * forcing writeback in loop.
- 				 */
- 				xas_unlock_irq(&xas);
--				if (!inode_is_open_for_write(mapping->host))
--					filemap_flush(mapping);
-+				any_non_shmem_dirty = true;
- 				result = SCAN_PAGE_DIRTY_OR_WRITEBACK;
- 				goto xa_unlocked;
- 			} else if (folio_test_writeback(folio)) {
-@@ -2712,6 +2712,10 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
- 	}
- out_put:
- 	folio_put(new_folio);
++static int collapse_file_mark_holes(struct xa_state *xas,
++		pgoff_t start, pgoff_t end)
++{
++	pgoff_t index;
++	int nr_none = 0;
 +
-+	/* Flush after unlocking all folios. */
-+	if (any_non_shmem_dirty && !inode_is_open_for_write(mapping->host))
-+		filemap_flush(mapping);
- out:
- 	VM_BUG_ON(!list_empty(&pagelist));
- 	trace_mm_khugepaged_collapse_file(mm, new_pfn, index, addr, is_shmem, file, HPAGE_PMD_NR, result);
++	xas_set(xas, start);
++	for (index = start; index < end; index++) {
++		if (xas_next(xas))
++			continue;
++		xas_store(xas, XA_RETRY_ENTRY);
++		if (xas_error(xas))
++			return xas_error(xas);
++		nr_none++;
++	}
++
++	return nr_none;
++}
++
+ /**
+  * collapse_file - collapse filemap/tmpfs/shmem pages into huge one.
+  *
+@@ -2248,8 +2267,8 @@ static void retract_page_tables(struct address_space *mapping, pgoff_t pgoff)
+  *    + swap/gup in pages if necessary;
+  *  - copy data to new page
+  *  - handle shmem holes
+- *    + re-validate that holes weren't filled by someone else
+  *    + check for userfaultfd
++ *    + re-validate that holes weren't filled by someone else
+  *  - finalize updates to the page cache;
+  *  - if replacing succeeds:
+  *    + unlock huge page;
+@@ -2556,27 +2575,9 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 
+ 	if (nr_none) {
+ 		struct vm_area_struct *vma;
+-		int nr_none_check = 0;
++		int nr_none_check;
+ 
+ 		i_mmap_lock_read(mapping);
+-		xas_lock_irq(&xas);
+-
+-		xas_set(&xas, start);
+-		for (index = start; index < end; index++) {
+-			if (!xas_next(&xas)) {
+-				xas_store(&xas, XA_RETRY_ENTRY);
+-				if (xas_error(&xas)) {
+-					result = SCAN_STORE_FAILED;
+-					goto immap_locked;
+-				}
+-				nr_none_check++;
+-			}
+-		}
+-
+-		if (nr_none != nr_none_check) {
+-			result = SCAN_PAGE_FILLED;
+-			goto immap_locked;
+-		}
+ 
+ 		/*
+ 		 * If userspace observed a missing page in a VMA with
+@@ -2587,19 +2588,27 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 		 * guarantees that the kernel doesn't fill a missing
+ 		 * page with a zero page, so they don't matter here.
+ 		 *
+-		 * Any userfaultfds registered after this point will
+-		 * not be able to observe any missing pages due to the
+-		 * previously inserted retry entries.
++		 * i_mmap_rwsem syncs against concurrent userfaultfd MISSING
++		 * registration in userfaultfd_set_ctx(). We replace holes with
++		 * retry entries before dropping i_mmap_rwsem, so later
++		 * registrations cannot observe missing pages.
+ 		 */
+-		mapping_rmap_tree_foreach(vma, mapping, start, end) {
++		mapping_rmap_tree_foreach(vma, mapping, start, end - 1) {
+ 			if (userfaultfd_missing(vma)) {
++				i_mmap_unlock_read(mapping);
+ 				result = SCAN_EXCEED_NONE_PTE;
+-				goto immap_locked;
++				goto rollback;
+ 			}
++			cond_resched();
+ 		}
+ 
+-immap_locked:
++		xas_lock_irq(&xas);
++		nr_none_check = collapse_file_mark_holes(&xas, start, end);
+ 		i_mmap_unlock_read(mapping);
++		if (nr_none_check < 0)
++			result = SCAN_STORE_FAILED;
++		else if (nr_none != nr_none_check)
++			result = SCAN_PAGE_FILLED;
+ 		if (result != SCAN_SUCCEED) {
+ 			xas_set(&xas, start);
+ 			for (index = start; index < end; index++) {
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index d7a9ca70fb954..af94600086213 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -2194,10 +2194,22 @@ static void userfaultfd_set_ctx(struct vm_area_struct *vma,
+ 				struct userfaultfd_ctx *ctx,
+ 				vm_flags_t vm_flags)
+ {
++	struct address_space *mapping = NULL;
++
+ 	vma_start_write(vma);
++
++	/* Sync with collapse_file() scanning for VM_UFFD_MISSING VMAs. */
++	if (vma->vm_file && (vm_flags & VM_UFFD_MISSING)) {
++		mapping = vma->vm_file->f_mapping;
++		i_mmap_lock_write(mapping);
++	}
++
+ 	vma->vm_userfaultfd_ctx = (struct vm_userfaultfd_ctx){ctx};
+ 	userfaultfd_set_vm_flags(vma,
+ 				 (vma->vm_flags & ~__VM_UFFD_FLAGS) | vm_flags);
++
++	if (mapping)
++		i_mmap_unlock_write(mapping);
+ }
+ 
+ static void userfaultfd_reset_ctx(struct vm_area_struct *vma)
 
 -- 
 2.56.1
