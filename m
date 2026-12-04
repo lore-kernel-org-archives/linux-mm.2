@@ -1,124 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39689606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 00:08:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B3D8606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 00:09:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNNnDfgI
+	dkim=pass (2048-bit key, unprotected) header.d=amir.fyi header.i=@amir.fyi header.a=rsa-sha256 header.s=sig1 header.b=M97KS192
 Received: by kanga.kvack.org (Postfix)
-	id 3AAA26B00EF; Thu,  3 Dec 2026 19:08:41 -0500 (EST)
+	id 99FFC6B05B2; Thu,  3 Dec 2026 19:09:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 382716B05B1; Thu,  3 Dec 2026 19:08:41 -0500 (EST)
+	id 977856B05B3; Thu,  3 Dec 2026 19:09:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 298D46B05B2; Thu,  3 Dec 2026 19:08:41 -0500 (EST)
+	id 88C936B05B4; Thu,  3 Dec 2026 19:09:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 08CF36B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:08:41 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7D6AC14020C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:08:40 +0000 (UTC)
-X-FDA: 85504364400.16.BBD76CB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 67F7F20008
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:08:38 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nNNnDfgI;
-	spf=pass (imf13.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 663026B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:09:02 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E888D1201FA
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:09:01 +0000 (UTC)
+X-FDA: 85504365282.14.1C01926
+Received: from outbound.st.icloud.com (st-2002h-snip4-5.eps.apple.com [57.103.78.58])
+	by imf03.hostedemail.com (Postfix) with ESMTP id BDE072000E
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 00:08:59 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=amir.fyi header.s=sig1 header.b=M97KS192;
+	dmarc=pass (policy=quarantine) header.from=amir.fyi;
+	spf=pass (imf03.hostedemail.com: domain of me@amir.fyi designates 57.103.78.58 as permitted sender) smtp.mailfrom=me@amir.fyi
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796342918;
-	b=uiOIIXH7/XF9TP/JXAtZf/bFPpBJIMaUkiZlDuQwF5+MPH8eJ05pQib3ee145Lbq7Gv0pF
-	F03PpjoVTZNmC5NGS8YXjniOXtyj49yKCsqbOi4T2LZCRnJhEZaGKhuTHY/9qNBegfg3sv
-	k8LriPrEunbYJ1RoKjdlqsJALVGRR8s=
+	t=1796342940;
+	b=US+0AphqKCzAcOlFiObXgHA9jQ0LA07TrhM1ymzLUptypuzvWQMx0/l2coBF7ohgcXQilm
+	by665tp3Y1yaMWIvd99H/cljoUWJ12LVWftThUx0W9D9eVCLAxxqYB3jwp4qwuixT5vx0c
+	Gp5hIC8fS8p3MVqnJOIaws/I1xaXJR4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796342918;
+	s=arc-20220608; t=1796342940;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=y3b3D+8e+BoIl41Og4yHqGRG2/pQWuuOxWsII8m4Kyo=;
-	b=rn3tuRI0kc3vV1w8SkH+leqedz/KS6N5VOGepO7mYjtAi1AiT3eDg33Pt6+qyEN37Frjkc
-	sE++DT3UzjpRN8JAksB/D3gcIf3wGm0y6d1IiulrWYwOO88z/+D34AxE8b1MG6Vg4leL+g
-	eFKZsh6+WxrnoGZ6pwCz5tZx78gHK7o=
+	bh=Fn2Jg2EspWp39rxEHgNjFC+hV89aGz+YuJycYbPSg4s=;
+	b=i9qYpS3ePsknB7usOolbRsohisTj7boIiQByXmerNFOOA93Vkt6pDuGSUoBGB1/yAaP6ZS
+	Wbu/XOKF0BkNNzqjuXBu42i52ZRDSJQT9qe1WBlZMFjdY8i6W4gbyzbbfC0nKygHQE/FEx
+	P7xcDPolBBamCMVXnIPjdwCiyocV7kY=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nNNnDfgI;
-	spf=pass (imf13.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C7B8261C70;
-	Fri,  4 Dec 2026 00:08:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4543E1F000CE;
-	Fri,  4 Dec 2026 00:08:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796342917;
-	bh=y3b3D+8e+BoIl41Og4yHqGRG2/pQWuuOxWsII8m4Kyo=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=nNNnDfgIrPsII9FrCHx1DPF7m7sQpFLJLzHtP8PBZ9kiJ4yLEHKkkzKFxTbf7EFvf
-	 Oo8P6ijxuSl4nVL2XJVlBvUf6j7F5s3Yi5QZ1TRxEkQFGRPdKBU8477SELYK+ldg31
-	 LDvcPTHdXdeb1lGcG4s0ajFadoox4+W9rJY4lU/5sjwldgriJGk79fYlPC6c4MxXrs
-	 Tr5HAi6FeJoMsJXfcHvyUlFL1IHwEqkgtAnbpx6oD6hP4OuA7mQ3TAAnN4/HV7cJGy
-	 XHaIKn4a1h8XT9EfUhlY8h9G6+dbI4qIhEVNddeg8ZoH8B+p0ztntymZm0ak4SbmP2
-	 AelucsryItgMg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id AE687780043;
-	Thu,  3 Dec 2026 19:08:36 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 19:08:36 -0500
-X-ME-Sender: <xms:hAQSa0aiZ0myIgEqhy9vIsNnYNvZ_2jcPEFqPocp9jk5QDIremWP0w>
-    <xme:hAQSa6PPAYURdQws9bPZ99LJMp4PfDas9nNKCi1tiPvpmcO9IF-wxGRI9t6dIPRYU
-    evjDByFCT1eovJMCLDNOwbOGi0UpTxWmre53T04_hLNP4e_ctWxio7YHQ>
-X-ME-Proxy-Cause: dmFkZTFMyhe/l28pPjPmZygHbvwux7Igqs9mJhxxNmxZ5srm6bzoRgkirWJ/bnIJu1UrHN
-    sMws7qaMMbI0P6xql3GxCK9o4TAcmYD6wg9KwtP5A4CLqur+Nk7NCbESLErdTuEwi6B0V8
-    Hq064X8D7oNI8TkE67IvMtdJmnypqgcGxVCPldKIFaYMsdHF0uFEqIX4E05fSnnLOM9JAD
-    xm2+DbeSckYWLqnLHcLo0czFtcGcGDq8HoJydb9wvIa9e2tAGPFwn5dJDG2+fIzqTAug2X
-    ZuKu4Kav9VW3jhNKv2XUIGEXhgd2COnmbnZMl316ESncA9TN3AZ/8aGlL4b3aN/jgM9/XA
-    d/JaFRaqrl01lOCzg8UlPzys/MQEFQuLCGcjVPKvAFhYpPlFpTGWLVon+8n3FpU6VI2BPy
-    Sc0lBqeCTbG1KQWlY1nFlkTTECtpgJD2whT9QNnE6i16dJCMP0TLPXEdODxq0SrZz0NqPa
-    fZJsYdRlFc4fA0iwA9mFEhEIMWB4UdMg6fUcJ8xIzaJR6altTXCK22yKpnplHcbf17zRt7
-    JtB0PBHCQVRjcKBhy46ftlSrgodoFj/5niO/863CbCjsElfkzKENWD/JVLklu9XqgZffzC
-    tGi8cPGOXNEEsqCUBGLmzNxgYptbJONzgKuypCDsFTozvpEj+5HAfj8mh3vQ
-X-ME-Proxy: <xmx:hAQSa8EEhJr6Avcix3Pe1BXRLghKNtfYo4-nSX7-DzuGjUBfWM5urg>
-    <xmx:hAQSa-rbVApw-6Tzkw-tllYzcYQxao0qYdxITzOvFtqufzaV98tUWA>
-    <xmx:hAQSa9at47F9_opA4ndL_vD9v7lfpbyAtcvnOP3AS85TwsN2zsbk-Q>
-    <xmx:hAQSa_Vml7CSwyfZkRA8GrKyggTAji4Of43wHFdo5_nOFzqABxJ6oQ>
-    <xmx:hAQSa-9q26Rh0t-_k9MA4LnPsrEEG1DBDtqznpHTEPExtnlrc8_ZNvuY>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 71363F60088; Thu,  3 Dec 2026 19:08:36 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	imf03.hostedemail.com;
+	dkim=pass header.d=amir.fyi header.s=sig1 header.b=M97KS192;
+	dmarc=pass (policy=quarantine) header.from=amir.fyi;
+	spf=pass (imf03.hostedemail.com: domain of me@amir.fyi designates 57.103.78.58 as permitted sender) smtp.mailfrom=me@amir.fyi
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPS id B26F91800554;
+	Fri, 04 Dec 2026 00:08:56 +0000 (UTC)
+X-ICL-RepId: 01a23e61-f447-7adb-9292-3951bd2d8fdc
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amir.fyi; s=sig1; t=1796342938; x=1827878938; bh=Fn2Jg2EspWp39rxEHgNjFC+hV89aGz+YuJycYbPSg4s=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=M97KS192JNx+HfId3BvtSyuYjnv4+6muW5bM8d5+6k/Qg8mKySEFbfzj735Wt9zXtxVmw/5nNhrPDeGZxeUrbMMJBnKd/cALwHp9iWi+Wr1Jdh30uaG0AKdTA0xd8qrCesHB+XpI/LWzBfvj5lmydB1TwIYyFMEf5kEAyVEvA8rKvPUW8R8nO4EWTbUDdMFqe4HJV19uSpt/ToDBptLmA3JCP9UdAm4IU7vxEUG+ohzeUWKkwTJwtF9LAfbqKZQelYU0UymVyaqFVgj7TIpTcOMfJmpS9qKNVfQvvFLUHIRjl/xAPxzLGjLdoxhgXXJ6XT/yRWizhc5EfcMmFuCDsw==
+mail-alias-created-date: 1772325270256
+Received: from archlinux.geep-firefighter.ts.net (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPSA id BFE8018001BC;
+	Fri, 04 Dec 2026 00:08:54 +0000 (UTC)
+From: Amir Hosseini <me@amir.fyi>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Muchun Song <muchun.song@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: Re: [PATCH net v2] tcp: avoid table_perturb overflow on single node hosts
+Date: Fri,  4 Dec 2026 00:08:24 +0000
+Message-ID: <20261204000826.102565-1-me@amir.fyi>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
+References: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: A19rPudyI6mZ
-Date: Thu, 03 Dec 2026 19:08:16 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "David Hildenbrand" <david@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, "Muchun Song" <muchun.song@linux.dev>,
- "Oscar Salvador" <osalvador@kernel.org>,
- "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-Message-Id: <1796334497.1.21.35@kernel.org>
-In-Reply-To: <c4f430d9-fd66-4206-91ea-40cc5ad3640c@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-21-9bbeabb555d2@kernel.org>
- <sashiko-outbox-247744@kernel.org>
- <c4f430d9-fd66-4206-91ea-40cc5ad3640c@kernel.org>
-Subject: Re: [PATCH v2 21/35] hugetlbfs: don't skip private VMAs when unmapping on
- truncation
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 67F7F20008
+Content-Transfer-Encoding: 8bit
+X-Authority-Info-Out: v=2.4 cv=dYcVTnXe c=1 sm=1 tr=0 ts=6b120499
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=VVJ28YZw67JHBSQwrKnE:22 a=9R54UkLUAAAA:8
+ a=em1xEMzb0H0jgeBpBAEA:9 a=YTcpBFlVQWkNscrzJ_Dz:22
+X-Proofpoint-ORIG-GUID: KarUvSQKWMhvmhdD6QnnrEBDnGUA1b5W
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAwMCBTYWx0ZWRfX6Pk4/K/+9iom
+ Z2XvznuWqzH16eo0uFiTBkfGJLnpe71+BBdmyTbrDQlf+hRi+ru16kP800rv2Wmrcf53HZYilLb
+ Exb8dRuiFo39ZnO2sDAQRca5KC3DIRdCKcbCbpL2UArrikAqDUqdmAZmoK6PUziG7TQTPpO/K5W
+ jXpN6pnQskzuHD1wwoXmbpEFBK8ARXHfv7uQ3oqx3dMnmJjpG1MW9+pOaFydChP7v6gUrlSKBbe
+ XupQ5a9xnbgxbe9asfeJA1mAGIkOlsQI6mEk6rMB3+YK9UJKeLCBl3aqcg8A0x6RfhdKCj22GKL
+ 2rn4KREEfKK5jUacA39dvBf3JkeGBudZi+LIqD3GUcBi++ZQMn0FWRMpdtQuak=
+X-Proofpoint-GUID: KarUvSQKWMhvmhdD6QnnrEBDnGUA1b5W
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAwMCBTYWx0ZWRfX1YkXd02PAcO+
+ +FHDvqSXBNfgoKw0ZA/9FYfWu8yKNS35HEcHaKM7pK+P5/MMwuoUoLfofSrE1B4QF1MJB6guWlL
+ ErovHB6hg+yz5ki2gix1LhD6hDjxNDo=
+X-JNJ: AAAAAAAB2eOBKeR5QF/z3EgJuLG5B6NzEzjUqOpT1220KRMYVBq6ZA4RU/MjKJxrZjDwwx
+ psV4KA5n7DhlNK1ccUmWzwDVUoi0LaqK3dataM2VklMD9J4WEirJF+yJtzNOrlSXhWtnmD
+ wWRXctE8m3I2q75e4hksBkIiNZDZP/Vgif891Z9t6EafO7xLytvwCQBxfcWBTij9GXCLoA
+ 9dbYS/uM9QoTT+i+bI8aYKzojIhsM140fhBN+6bZBcWYIvzRBO+ENz96MweJveEpC/RxF+
+ RqjosQ2gTYza6vCtoUdWk7LtPE5ifXG7Qhm6hP1qw3TBH3T8ZT08LojjGqk5+JXBVnBsDq
+ yE9boQn8vZzkWwhy/4Ho4CDQhP2bsnF/t2/7Xze1fULq1lZukCCk5mcb4ag1kV8Kfrz9g8
+ EMYzQxVUfNtF5V9vPFifoCioJO+RJgv7gkxxH8T9/4G6cM6+nnPw+5Y8J8TJT6FZeFYOC6
+ uikc07rVTmKkbLA4uHq0nLIK1gEeiXfqlW3HnYrs+/6WoBVNueXay9jimHZs2edYK5rPDs
+ fEe+9vdcUVQQCTT9aEmY/FAAFbCV1wi++4CSpl7uNbA1KQ8FgYd2acoFrMb6NVEBYcIGmT
+ SEnbnFuNG5IuSkDNX932xY47mLTnxSlx1FrOs8FRWpt6UE/U/zetXjHl1wKA9WTHke1Jf9
+ dkKQIb5r76FCgTZiST7wrrSlcmIO640UkYz2vKEMl8DUEJtSwVgOXfsi1/LSMe7z8PgD0G
+ qDfGU2N8u0EZ4nmfywRXJtKrf406WTMwdorK2vbwU9cf+5Eq+Hp087uyvs5dNtfJ6cc/Ef
+ NvKCLZ18gj7Y9IP+TyuNOh5UKqL3m6LRcdWlkGpKvLSb9x+2aYzToU7KGlJuZyrLszlQsT
+ 2PAuJbOcPRUUKbzBCeTSeDR7QLT7/CELyMcQluPCokw45LmsQWITL4P155BLzhafIcujE/
+ epsZCOs7RVMfkysZr+vT5G4xDL02Wn1mczCK9sn1TQiYXNLMm5Foq/hc4LwvWnWFoB16Te
+ EXZCEb2HI/EUlnJInuIHO5/v3h80sj1lzKZNRkA/d4vpzu18JFldfAYaHClcXtoA7cy16j
+ AmxsQfd//Ro/ZjLnvArLnORsUfPs9Jn87mPpeZm/B9WRDROLgNXY4IKgQp1V99eiXTqthm
+ fEFIW/7V1SNfDvG8zash7dqW7U827ou6fGoQzJg2xDV2BBgDuVtLDvnAVCKhgtIR0KKcib
+ mZQb38YYKJoOqETdgxjUM1jRlOUwY+UcbHZxbz9rJPIPelafqnmH3BKalm4Wg9FRoOzIfO
+ vlVDFkXnh/B/RCwluegZhPK8F2yPt2ml+ZNOVkLwel56ac
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: fmrczss8otzu3gz71xa71tzpanfkyknw
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796342918-222388
-X-HE-Meta: U2FsdGVkX1+dHNzQ/5w6ffKZW5pXHkWnNQigYl4XiH7bEB4gApkn1Bu+HkWf4ZiP6OKKqEYVkDeuHiDTe1Ol40dvz9U34eQ5IPgz+lxvl417TFSV+RkN89Bx+R16zpKtqL9NWeAj0bwV5RCYKLD5RbizF4uQWrE3dkuc3yPYxTXIdElOISdWO0AdhWjC+eBKSrfErM/OsOHmQqJVPajCZ9riXoM0F6xTtZhE4Yj+1qn32utAmyUChF61NLKhBNDiwSnzC3e/qjaHR9CXZth1jja/Q3uQvO8a0JTk2GdbPiCS2+uGl725MAQowZ/R2MLSMt7ITgWK9ptGZhF09mUT9UTU1fVYqH0OePUuCnYIGZHe5IU6CPf1G3PUmJA8MwlSaNyPtCgfOWxzWA/tjVScoxQkjHNyZNrn5sbM6d0A24GPLOk6Qvig05Omn0C5SmgQwGTTfuIlLp/WuHzCY5nPJeIz0S45ejVk2AeYw5P6neY0tuAbXTiegbIxxzl8c0ys1b8PlF6jsd1CX03MCD6kVZg2neJg+0hj2MfSQNUyDw9XTgzp6q2rVpEb/cjBMZOohiX/XyOD24W7vdnENadMRPS+QJcNag88tmCVjhOh35YwK+VzOrRVWjFSgvolHfsVaRSvaa9AH/tFg5EDJiffCy7eTaNLmjODoWCEh/Fe8w5ZBexmA4qDkroZ5B6P9hDp4j7p8ihDETGkzuj3T5ILO+joaXnMCePYqZRAYuokBAtGKDlRbXo2Urv4P3NuxKJfnAxTiYIVgkjlLDq1bXaCVIT+raBHYufml/YNff41niNjnx6T6knF+Vee6I/oZg8q2HVv3enJF/ZcFCeg5HWBXfb6k5FWy9OMxJVJTFUB5zK1mSx7ApyamtPYwF56ayEi/9v1FwO0SpRBkJHLqCQD1mwNBW72L6+G68ReN4ISANAAHT2NkZ1mgziEkK/8lQfeAXZaGgmKqp2umytKWIM
- VoGmzODJ
- HZuyQeGdFHhp+95dKwPOxWPtqZIyGJibwwvW0WHrrETljgX0VQB2CU3u2A0RzcReyZ2gvWlkYEn8OQcrhsyo2geuITeeWR8nEZj88r0+hlnIc4XO4kPNP9Pj/Ai8xRKm5T7Fwm2mYrK3Ldc3zDZUZgkoadbXtE+Yh0PWDJAQ3Thz1kKwstb2PtpxvSh86ifQvxy46qXDnWpV2hZrx2UcpbNMcogA6q9RRhS8pct/PC7/3HgoIUllPz9yhbIJc8mhWC4a2Nu37LErh7Z6CiWCHlIr8AsDmHVgcj77Yy2SHAwnFXrN+HDd/50UddN2463hGvqEtSHOuhxWbfK+voUu7MJADPk5ikCuiG3Ze64WR0PNotOSmpesQ7M+EYXI9NH4sAZqdyIa69Xq5qnHHIvkiD/50GZSIntOGOOa3t9ZNCKBY8A2K+h7NegZbt2x6mtR7GXkUUCrJpsFy8+c=
+X-Stat-Signature: txftqnwhmmsbnyq3rw54t9u9ksf94wzh
+X-Rspamd-Queue-Id: BDE072000E
+X-HE-Tag: 1796342939-99328
+X-HE-Meta: U2FsdGVkX18B/KBPIWfPoIiBoJxEicY7Qh2tc29r6Hd6RmHAdOiqDjxVPlLgV+NtEn6hDxsOa8+0wLqPE5RmFjirRyG370pJx5vL7Yn2LoZQYJMTt7OdDfSCO6b0jWg8xGJUBDhUUX6olddIaU38yKwX1L/P86LziX5Ay/ZNTymoo5+HlWqc2VM58XKAaqztEnh8G42g8wihfm5lSCVmcaIm1iOlNUoSgtGkxvLMpi3OBF4X6T5ygzYOeevaU2cGCyNuTEDXdvZBH9vcF/eXX1QufJKpbOzlju2UGbIT6X0NjadEcrqANvql8A+K0cxboEbtMcLLXGga4mYxmJZCp3zJNVr7zf3zFeh5YLszUJKWhOKN/52QeAxvM8S94rVVoecqE1yUV2qt09JpRUquojuFQ37MG9M83sDpjyAbsE5Oo0gVS/fFlKfMlnMM9zxOxFFqSiwt7WJv5KJDjy0nxoAFhxKT4+uMi9XydVSCNA6gOcOf/Hxw6578EBAZJ0eruTnNehGx/UkgE3hPqNGG0FzR87a8kq7XZHrcK1omh916G2mlqavjm0bLFatZPGDb0t5dvT3C1f2P7c0rMtJpTjN7wO4fDrkhdsNpN2YE5ufQP6H8U3ZudmgokxNm8GQuduG47OA92glVrVcC+5FgaCMzd9NtuTEiyLwWIwRMyfM7XD4LjRSWU++mwlffRSt0OftIlMh8e0rzwzuHoZFv8hbVoRg0qY8l0wPHOHd1TmE/7ys55wZ/lXD0UU2qATIi5Z/m35Pp/h2bE74l2jRFl9r0OHAC1PguSH7532WL7WS6Fufd0M/YGlos3TSzgycPMuRv+BQvW2uPKuYny1rZfXJdPGZFYdJJIoVBZYXJA1ZSFX++KL2NFu1BucYey2g4k7AQOmxulE+HOkJc6j9frWmrPgVleBhX804DQrj4fIxnbSwcI8XK4uVLfk+DjQ41nql1+DCSV6dIMytPhth
+ NCvbiGrO
+ TZv/n/bSWd/BKVf8WslOd1U2cBm1ETMw+Cyde+3Kw5edITrzWJeUewKWB1b+/qCSRyGHsbGyq12cQFbk7jtn+hnnsRgX96stnRzlFy6Waj3KTeRpE95u/WMBaKmGT6d4Wd+40uKsyJu4kol5VRdFRI/ZADOabpaIKcK8u8Gh0KYbEdX/mTrXFzDY+3d4OsvEWd2uv+EutZ7QumiqvaK+St+5YsOb8D0+W6bPgXrYkCAoi3E3jXdXAa4y0mDx/3K0lJ5iM1QkSOUyqKd+t3HmlKBNfK++kthyVcXFLfuM5QU5u9ZQoo3LW25VmHDc/islkx+EtX7ZrbPpkYxdKplmmz8cCPZ8iQT+Qinof9BIILvD9hSs0VYZ3RbNOWMDkg3YS1NoS7UmZphH1h7BypxJcadBgQGzsTlpl6csJ3NxnDzMDTTvCQwTWaXYZLgguZx0s+J6NcPMiLcS6W1U4zVt6wwKB1/QT782k6kqaQ6vy4/J/ffvVuQY97mXQMOBLO51T2uQJe3D/DNp5Pn7tAtZxam2EkfjrqtZcOmF0028f8g9A6KOiVfLiU0rU6gEGYliSrkoXboORZlpLXbOJQ7WlFuIaoQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,41 +132,26 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 13:48:46 +0100, David Hildenbrand (Arm) wrote:
-> When I had claude check exactly that it said it would be fine. Let me dig again.
+About the netdev AI review [1]:
 
-claude here setup one thread that touches a private mapping that reserved
-the only huge page, and another punches holes there. With v2 applied, that gets
-hundreds of SIGBUS a minute.
+"NUMA hosts lose nothing" only holds since a06157804399 (v6.19). On
+stable trees up to 6.18 the table will usually come from kmalloc, on
+one node, instead of being spread across nodes. They still need the
+fix though. I can say this in a v3 if you want.
 
--chris
+The INT_MAX point is right too. If CONFIG_INET_TABLE_PERTURB_ORDER is
+29 or more (EXPERT only, default 16), the table is 2GB or more. Today
+vmalloc can still allocate that. With this patch it panics at boot. I
+doubt anyone uses it, but I can add a range to the Kconfig entry in a
+separate patch.
 
-// Does a private hugetlb mapping keep the page it reserved while another thread punches a hole there?
-#define _GNU_SOURCE
-#include <fcntl.h>
-#include <pthread.h>
-#include <setjmp.h>
-#include <signal.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <sys/mman.h>
-#include <time.h>
-#include <unistd.h>
-#define SZ (2UL << 20)
-static int fd; static volatile int stop; static long punched; static __thread sigjmp_buf jb;
-static void bus(int s) { siglongjmp(jb, 1); }
-static void *punch(void *a) { while (!stop) { if (fallocate(fd, FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE, 0, SZ)) { perror("punch"); exit(2); } punched++; } return NULL; }
-int main(int argc, char **argv)
-{
-	int secs = argc > 1 ? atoi(argv[1]) : 60; static volatile long touched, emptied, faults; pthread_t t;
-	fd = memfd_create("hp", MFD_HUGETLB); if (fd < 0 || ftruncate(fd, SZ)) { perror("memfd"); return 2; }
-	volatile char *p = mmap(NULL, SZ, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0);
-	if (p == MAP_FAILED) { perror("mmap"); return 2; }
-	struct sigaction sa = { .sa_handler = bus, .sa_flags = SA_NODEFER }; sigaction(SIGBUS, &sa, NULL);
-	time_t end = time(NULL) + secs; pthread_create(&t, NULL, punch, NULL);
-	while (time(NULL) < end) { if (sigsetjmp(jb, 1)) { faults++; continue; } if (p[0] == 0) emptied++; p[0] = 1; touched++; }
-	stop = 1; pthread_join(t, NULL);
-	printf("touched %ld, page was gone %ld times, holes %ld, SIGBUS %ld\n%s\n", touched, emptied, punched, faults, faults ? "FAIL: SIGBUS although the mapping reserved its page" : "PASS");
-	return faults != 0;
-}
+Btw, I missed that the netdev docs ask fixes to say how the bug was
+found. I hit this while testing Brendan Jackman's ASI series, where
+this boot allocation often can't get a 256KB block. On mainline I
+could only trigger it with fail_page_alloc.
+
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi
+
+Thanks,
+Amir
 
