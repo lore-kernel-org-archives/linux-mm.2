@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16229606A32F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17FFB606A32C
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o55QYsJS
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=owgk6bwq
 Received: by kanga.kvack.org (Postfix)
-	id 2E4EE6B05BC; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
+	id 8D86F6B05BE; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 295AF6B05BD; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
+	id 8613D6B05C0; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1AC7A6B05BE; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
+	id 74FEF6B05BF; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id E7F6E6B05BC
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:41:17 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 776D4120549
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:17 +0000 (UTC)
-X-FDA: 85507168194.23.C45065A
-Received: from mta0.migadu.com (out-49.mta0.migadu.com [91.218.175.49])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 91648C000E
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:15 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=o55QYsJS;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.49 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 4C77A6B05BD
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id CEB08C057A
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:14 +0000 (UTC)
+X-FDA: 85507168068.12.9D0389D
+Received: from mta0.migadu.com (out-43.mta0.migadu.com [91.218.175.43])
+	by imf02.hostedemail.com (Postfix) with ESMTP id D623C80013
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:12 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=owgk6bwq;
+	spf=pass (imf02.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.43 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796409675;
-	b=uaA3SIFKfDbCVXArOvgexwm49ZF0EpfLBUnlQz+1jOpabqtluI0GHFT1S4r0a2J00wgq/Z
-	qkh7xojLyfD+omW2YBc4W5rPLaN+aINAWz+GSt1KxcVxyujiyHWUju2GyZQOrWIQWaboex
-	MqZd42/1YZ4sfy/3uPbjG022x1NtkaY=
+	t=1796409673;
+	b=3URJRs49Vf/kdarJ99O9ACats/ruvsIYfoS3q6mCiElILlVIJm0Ve4WNOz88YGv6You6k+
+	SK/6P/N6HrYfwa8Rf53k/lZFH69djKchGwzYrmzHLVwzr/8yvX4ykgkCrV2zGNEHLT++oB
+	S33Qq4eCBaCE6pM98HWhThAtBbCFiGk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796409675;
+	s=arc-20220608; t=1796409673;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tVT9n/76+1tFnMULs333qQmBWkuagSc52r6ZsYQ9ChQ=;
-	b=0Y7qzxGRifVDXIoz0MxNBlZ8b9xkZiD20aQz4T0eJPBnYWKC4CXPZgletGEBt+6AcvvMQI
-	QcnEhHfB4LlxOvWx+7nFvQ9zFeVpURvw4WrP7D/5abuRLdVOy54IJ9LAFFkRmFmc2NdCph
-	FyH75mdEs6/R2cA2uSSuHPdXSE25Mcg=
+	bh=AOW2VPmGGdscfP0LMhHIqZbTD8FNIQIR4q0ekjUhuAs=;
+	b=cEW4FO0WQyVcH180SAVGLiDfgKSQqdRCAmLO2MA2NnVQNJKqkckqM5KSWN2vBH20gnrkrS
+	UUsc2oBZ4tgWkcqB7JjMDd/db197HYJvLYsXs5w/nsS1czpIWJ9Z/pixi2MFm08FwOc2ig
+	1YMbSFdrObGRNCm7ulddJTOlg5cJguc=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=o55QYsJS;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.49 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=owgk6bwq;
+	spf=pass (imf02.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.43 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=awcqoPLlfmWIwFOPx6uxjWOj2EzD3MTzf9zyayuAOkU=;
+DKIM-Signature: a=rsa-sha256; bh=9tccXtbcmhXitMZruX0znSW5iqRxMKp9w4rxnQ7nB0A=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796409674; v=1; x=1797014474;
- b=o55QYsJS5pzwXlPymBt0dqWkawl6XwLgxzizmFtJI4g+Rx2LQa0NONkT50DNyICylunuGID0
- Jn+HFEJPNEnqiXBZKCvKcHDYNsb+pn+JmH6wruCNZ8DUFbqmQcz8oLzVGkbrEGAVzg2YuLaCo+Z
- 1tLMs8p7hWayFNK4GUWNeYUk=
+ t=1796409671; v=1; x=1797014471;
+ b=owgk6bwqco92T0fsECX0MuacbmnJR52gt5gb7IJTRiAnx50dXmlha38Segxr/JdtURR4tprR
+ a6CMYylgMI48+NY62Qn8HBblYki94Bc2nvgA04PGdIY7WGdX1iXVRnlZ1aPrA6e0locBqdZCn5O
+ w2xNwd8lw4fWXf/knUaeaoY8=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 0d7069832dfe2c42;
-	Fri, 04 Dec 2026 18:41:14 +0000
-X-Mizu-Trace-ID: 0d7069832dfe2c42
+Received: by smtp.migadu.com with ESMTPS id e49ae95eacd513cb;
+	Fri, 04 Dec 2026 18:41:10 +0000
+X-Mizu-Trace-ID: e49ae95eacd513cb
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -75,27 +75,27 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 09/12] selftests/cgroup: test cgroup.kill in and below a threaded cgroup
-Date: Fri,  4 Dec 2026 10:40:38 -0800
-Message-ID: <20261204184041.1489976-10-shakeel.butt@linux.dev>
+Subject: [PATCH v3 07/12] selftests/cgroup: test cgroup.procs reads across a failed migration
+Date: Fri,  4 Dec 2026 10:40:36 -0800
+Message-ID: <20261204184041.1489976-8-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: cpcqhif75dcxjjr1ob6x7eansuisbskd
+X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: D623C80013
+X-Stat-Signature: i8sz6cdoqwkaznhmwkmnmje7prw8gb4t
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 91648C000E
-X-HE-Tag: 1796409675-403535
-X-HE-Meta: U2FsdGVkX18lQIFLNPjPzIqgnTpb8lwU7j+Z5oLoXDDUfhOHiMZ0rtsbsvLsS0lVfYynjzjlF0WfcmAY5RYHuvgYV3gTLdLP2od4Poj7TsnnYeCFVCIlG8AwTlQuN8F/sbawMG3Aw9ZrPvwyjtD0Rtlxy5AHBboxU7CPau/5toTYrinWIJIXvkhUtfx33XDb3kuRNaU/R6/vR1+uOizARpwCFL3Mzm/f4cbgUoFOmyBYCrb2czP/jnx4uLoC+n/XE/G76iJ611drc++0REjxre0Maw1eoeNVSgV1gFe+mniOMi4k7WSSBEUbWNuOo0eiL97Cd9rMkhCwMjOGnpv1lyh4H3vp4JxCEplpfy29OGW0Lvz/AJTNzGOxj/DlN+VlWoEZNnszeIFhP8DCrvhbb9p22m8hJqEvu4UbKJwxJxfw8kqdBhv45/Awp/PyJvYHsWRmnFq+ukW5LO8bUlYf/+w3k3awevYG5/1b8zrSR5vgEfcciuHL++dXY9pOwXJTpTZxBDn0bIosx1j+EmgZkd+mZiH+1UUWfAYkLsWl7E8jUvAJED6QFJUqbZ9K0TlQp6y5o1y7N4qVVYbDzH0pQaLbdM6s1EXWsYngdOyJyMMi3u0Z+XCVz+Y/iK987dVgDYAArnBosqO+Zf+zmF7csRopAol4LVwkra7IKdnWXnViT0spyyShnIKV3/RyCCPLVxOBQwsgp206DaqBrHIqEApjH7cVehlqy1Ob0jQWzyg8uWwl82LEGpUTgKY6F4naZlgnFxu+fpFjOoAg+xR9/UxhRW4nJWdM1SD6Jmuu/PRxPFn64xcD29eLNZHAc0vO3P8AWSAKgQ5LKW1JJvbBg5FjlwoOQpvrcN0LrzVqx+bS1tyx2NngpPpDjDQxNGig/Yx6iPA8qloYfXYoR6eBOBC4b4G8/P+m8IMRuHV3ksxFAsAhYz3Eu5caH71i1aYlj9BbYrH+G6Twa6S36TU
- 18A9p5II
- 4dsBB0UjGBUj7vscLolmnEkip2VOlh5WtU9J3JP5xK2r+7ha5elzUofx9eAEPDxfnglDR1felNBrfcum+bUCAFDSHW3HSjVNTFYjsa05qw5NaJIq/IPGJUgLh6IhSD4uhkp+mihXxbKFhYvHIbjd2Kf0/gtuly+JNKGiTRE7MHRGS6u7b2CLuuvhuLWedrNl0VMZsUFornOPprQsUDdSPIEsgfLkEkQzxDkOcqyNCjrz+DZnHUyM5Q6D+sgsWltdtGzeXk7D+9OyvCFLP0Qohl3RGGFI+nBnjWdnF2zBk/Iq+k+VjcGBGx7k3Zs7314/apVL0B/BTfzvSvJ46gD8Sy/8761b0hO7RWX7TTjw3ZHbDXR76V4SEnWm4cxAaFP11A2aAdy/16Xuxv0FJIVistbQU1++DJ/VczcxuoQBfXWtjFOQtB/lyqBZspa7R+hB+Y2HX
+X-HE-Tag: 1796409672-556322
+X-HE-Meta: U2FsdGVkX18qr+IlebX09SnNDZJBCrvcZSnsebtkD+T4i/pgku1qGIaj4N65ewcEwy9nMCFXPUPiYIE5TccYe1TTgQezzO3p1vcSlRycb7YGy8rocg04YCLdSDSYN3cuI2fsAhwRXBOUFBCcObT9KK45RqN+42gPlQ+ZyvuqkJC3ztT6cC9yd96RdrfV0M2j4JpWq72WT0BUxG9P2Vy+ZyKHEzOz8JKlhsc9CBiqOieU9l8m+cZojO5sNWS+CK4ytHw3WO0cUgIczFLMexlKNNMEh4jiLxp3LN3b/4BlcMAMNihd2A8r6QMF3TveGt6Lj5fISRD+qirv0U9rZAhH1+WfONVYy2n65rcKCmrrv67iI11mL5N9v+5CEQEV6epX3ZdXRJsfxdii5M5pXbSpkhLVhv4HM1LWmx74R8nlAZxYkt4EQh0g1nHcImZJ1HONEKScbWYO/2BfqtZ3Cp3uNvxEyLFeTd1KrKAW8Go2gNxJ0gtni70YR0oKvbCLH5GFT9P4v7irGjs1ToBTeOapCvx74dB2j5tC19lz4SiC7tan8bV7qX7Vn9L0AQJdtFwpEu55dVnVWzHW7zU6G8W4jTTC4EVvZ61K345k3oqca9J3VO+hanh/jjz3+YnLZb8TZMEU20t9XM8Bl6EjFqT/FkutE5frFUJrFX5hIgyqP6gCkhmwDvqj7Gr/o+Tv2vg4R78fR8k1LjF3y+wAca5ooPiSYq5PU0MovPnvtyGREanTd5hNRGUJBH5e2LfpDdfCL2p9FY6bpzmqI70yy7KvG5FTngOfl5ZNRRt1EfLWnJ2ZgmohpmMSZidm7CSJANpCSDAeP5MUuDIn89we1idbQJZqgy9NxF4bZr172ovXMmB59tUPqWYABycHa/tayCFJ0/I2t/hqSN3SIQ03lf1b+W1HsG4Vp0FvRxuX53ujXElcgdE/cClNkDmE7CBbtpxSzYciHgq7BN8jAa/yrVQ
+ 3Aefm9EW
+ kOOMeMw3823oR4imJ559ohnnaUNdvw5D0x9UPwj5glvrGoc132qXlJwv43xtBHlNHGIKfFFo+rts/DjVMK26eRwm8qYtr7NipYe+yWaVMemAznLzxnLgB72exbwk0NVroSVuBmE79HKWmS0V99NlNSbnYrl+2oETBTrMUwlhSEdiW6O4jC4spsp4oNBXptYLNUU3P0sphHsY8Gxy/qOQ4ar2w0+nQICzu8ZgmO5WsEwBvgZ6hSvY0XoruC6P08SQXfzm18Ef9jWLjuUMXzFNWZvoDk/3lIihTg6ZeLnlUSyyK4xTo7b3+rF0DYM5u2Kfjx6/89eFJCYQANEV4fqb9ijOFv9vkWmcGG1ZZll80gOB7YYV1YvgZApla/2SgWNeLSYvugFm9/ihqKEZRFvXdAiAAGFuk34yD7S5mvNvJ046c0rpDb6K8brDyKTJYJjWBSyoH
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,169 +104,203 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that writing cgroup.kill in a threaded cgroup fails with EOPNOTSUPP
-and kills nothing, and that the thread root can still kill a process whose
-thread was moved into the threaded cgroup.
+cgroup.procs keeps its task iterator between reads. A failed migration
+used to make the iterator skip the last process of a css_set.
 
-This is existing behavior. The next patches change how cgroup.kill checks
-for threaded cgroups, and this test shows that the behavior stays the
-same.
+Read one byte of cgroup.procs, so that the iterator waits on the last of
+three processes. Then fail a migration of that process, and check that
+the rest of the read still lists it. cpuset makes the migration fail: a
+partition with one CPU gives that CPU to a child partition, which leaves
+its other child without CPUs. The test is skipped if this can't be set
+up.
 
-Also check that cgroup.kill fails with EOPNOTSUPP below a threaded
-cgroup: a thread root that became an invalid domain when its parent
-turned threaded, with a thread from outside in its threaded child. This
-test fails without "cgroup: refuse cgroup.kill below a threaded cgroup".
+The test fails without "cgroup: don't lose a task in css_task_iter when
+a migration fails".
 
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- tools/testing/selftests/cgroup/test_kill.c | 127 +++++++++++++++++++++
- 1 file changed, 127 insertions(+)
+ tools/testing/selftests/cgroup/test_core.c | 154 +++++++++++++++++++++
+ 1 file changed, 154 insertions(+)
 
-diff --git a/tools/testing/selftests/cgroup/test_kill.c b/tools/testing/selftests/cgroup/test_kill.c
-index 756bc7193d4b..e8db5b3356a4 100644
---- a/tools/testing/selftests/cgroup/test_kill.c
-+++ b/tools/testing/selftests/cgroup/test_kill.c
-@@ -471,6 +471,131 @@ static int test_cgkill_exited_leader_migrated(const char *root)
+diff --git a/tools/testing/selftests/cgroup/test_core.c b/tools/testing/selftests/cgroup/test_core.c
+index 53592bf309fa..01c268672d6d 100644
+--- a/tools/testing/selftests/cgroup/test_core.c
++++ b/tools/testing/selftests/cgroup/test_core.c
+@@ -9,6 +9,7 @@
+ #include <sys/stat.h>
+ #include <sys/wait.h>
+ #include <unistd.h>
++#include <ctype.h>
+ #include <dirent.h>
+ #include <fcntl.h>
+ #include <sched.h>
+@@ -739,6 +740,158 @@ static int test_cgcore_thread_migration(const char *root)
  	return ret;
  }
  
-+/*
-+ * cgroup.kill is refused in a threaded cgroup, as killing is directed at
-+ * whole processes.  The thread root can still kill a process whose thread
-+ * was moved into the threaded cgroup.
-+ */
-+static int test_cgkill_threaded(const char *root)
++/* Return the highest CPU number in a cpu list like "0-3,8-11", or -1. */
++static int cpulist_last(const char *list)
 +{
-+	char *parent = NULL, *threaded = NULL;
++	const char *p = list + strlen(list);
++
++	while (p > list && !isdigit(p[-1]))
++		p--;
++	while (p > list && isdigit(p[-1]))
++		p--;
++	return isdigit(*p) ? atoi(p) : -1;
++}
++
++/* Is @pid on a line of its own in @buf? */
++static bool pid_listed(const char *buf, pid_t pid)
++{
++	const char *p = buf;
++	char *end;
++
++	while (*p) {
++		if (strtol(p, &end, 10) == pid && end != p && *end == '\n')
++			return true;
++		p = strchr(p, '\n');
++		if (!p)
++			break;
++		p++;
++	}
++	return false;
++}
++
++/*
++ * A migration that fails must not make a cgroup.procs reader miss a process.
++ *
++ * cgroup.procs keeps its task iterator between reads.  Read one byte, so that
++ * the iterator waits on the last process, then fail a migration of that
++ * process: cpuset refuses tasks for a cgroup without CPUs.  The process never
++ * left the cgroup, so the rest of the read must list it.
++ */
++static int test_cgcore_procs_failed_migration(const char *root)
++{
++	char *parent = NULL, *full = NULL, *empty = NULL, *cg = NULL;
++	char cpus[256], cpu[16], buf[4096];
++	bool cpuset_enabled = false;
++	pid_t pids[3] = { 0 };
 +	int ret = KSFT_FAIL;
-+	pid_t pid = -ESRCH;
++	int fd = -1, i, last;
++	ssize_t len, n;
 +
-+	parent = cg_name(root, "cg_test_kill_thread_root");
-+	if (!parent)
-+		goto cleanup;
++	if (cg_test_v1_named)
++		return KSFT_SKIP;
 +
-+	threaded = cg_name(parent, "threaded");
-+	if (!threaded)
-+		goto cleanup;
-+
-+	if (cg_create(parent) || cg_create(threaded))
-+		goto cleanup;
-+
-+	if (cg_write(threaded, "cgroup.type", "threaded"))
-+		goto cleanup;
-+
-+	pid = cg_run_nowait(parent, child_fn, NULL);
-+	if (pid < 0 || cg_wait_for_proc_count(parent, 1))
-+		goto cleanup;
-+
-+	if (cg_write_numeric(threaded, "cgroup.threads", pid))
-+		goto cleanup;
-+
-+	if (cg_write(threaded, "cgroup.kill", "1") != -EOPNOTSUPP)
++	parent = cg_name(root, "cg_test_fail");
++	full = cg_name(root, "cg_test_fail/full");
++	empty = cg_name(root, "cg_test_fail/empty");
++	cg = cg_name(root, "cg_test_src");
++	if (!parent || !full || !empty || !cg)
 +		goto cleanup;
 +
 +	/*
-+	 * The refused write must not kill the child.  A SIGKILL from it would
-+	 * end the child well within this delay.
++	 * Make "empty" a cgroup without CPUs: "parent" is a partition with one
++	 * CPU, and its child partition "full" takes that CPU.
 +	 */
-+	usleep(100000);
-+	if (waitpid(pid, NULL, WNOHANG)) {
-+		pid = -ESRCH;
++	ret = KSFT_SKIP;
++	if (cg_read_strstr(root, "cgroup.subtree_control", "cpuset")) {
++		if (cg_write(root, "cgroup.subtree_control", "+cpuset"))
++			goto cleanup;
++		cpuset_enabled = true;
++	}
++	if (cg_read(root, "cpuset.cpus.effective", cpus, sizeof(cpus)))
++		goto cleanup;
++	last = cpulist_last(cpus);
++	if (last <= 0)
++		goto cleanup;
++	snprintf(cpu, sizeof(cpu), "%d", last);
++
++	if (cg_create(parent) || cg_write(parent, "cpuset.cpus", cpu) ||
++	    cg_write(parent, "cpuset.cpus.partition", "root") ||
++	    cg_read_strcmp(parent, "cpuset.cpus.partition", "root\n") ||
++	    cg_write(parent, "cgroup.subtree_control", "+cpuset") ||
++	    cg_create(full) || cg_write(full, "cpuset.cpus", cpu) ||
++	    cg_write(full, "cpuset.cpus.partition", "root") ||
++	    cg_read_strcmp(full, "cpuset.cpus.partition", "root\n") ||
++	    cg_create(empty) ||
++	    cg_read_strcmp(empty, "cpuset.cpus.effective", "\n"))
++		goto cleanup;
++
++	ret = KSFT_FAIL;
++	if (cg_create(cg))
++		goto cleanup;
++
++	/* Move the processes in one by one, so that they are listed in order. */
++	for (i = 0; i < 3; i++) {
++		pids[i] = fork();
++		if (pids[i] < 0)
++			goto cleanup;
++		if (!pids[i]) {
++			while (1)
++				pause();
++		}
++		if (cg_enter(cg, pids[i]))
++			goto cleanup;
++	}
++
++	/* Without a failing migration there is nothing to test. */
++	if (cg_enter(empty, pids[2]) != -ENOSPC) {
++		ret = KSFT_SKIP;
 +		goto cleanup;
 +	}
 +
-+	if (cg_kill_wait(parent))
++	fd = cg_open(cg, "cgroup.procs", O_RDONLY);
++	if (fd < 0)
++		goto cleanup;
++	if (read(fd, buf, 1) != 1)
++		goto cleanup;
++	len = 1;
++
++	if (cg_enter(empty, pids[2]) != -ENOSPC)
 +		goto cleanup;
 +
-+	if (cg_read_strcmp_wait(parent, "cgroup.events", "populated 0\n"))
++	while ((n = read(fd, buf + len, sizeof(buf) - 1 - len)) > 0)
++		len += n;
++	if (n < 0)
 +		goto cleanup;
++	buf[len] = '\0';
++
++	for (i = 0; i < 3; i++)
++		if (!pid_listed(buf, pids[i]))
++			goto cleanup;
 +
 +	ret = KSFT_PASS;
 +
 +cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		wait_for_pid(pid);
++	if (fd >= 0)
++		close(fd);
++	for (i = 0; i < 3; i++) {
++		if (pids[i] > 0) {
++			kill(pids[i], SIGKILL);
++			waitpid(pids[i], NULL, 0);
++		}
 +	}
-+	if (threaded)
-+		cg_destroy(threaded);
-+	if (parent)
-+		cg_destroy(parent);
-+	free(threaded);
++	cg_destroy(cg);
++	cg_destroy(empty);
++	cg_destroy(full);
++	cg_destroy(parent);
++	if (cpuset_enabled)
++		cg_write(root, "cgroup.subtree_control", "-cpuset");
++	free(cg);
++	free(empty);
++	free(full);
 +	free(parent);
 +	return ret;
 +}
 +
-+/*
-+ * cgroup.kill also fails below a threaded cgroup.  Once a turns threaded, its
-+ * child b, a thread root, becomes an invalid domain, and b's threaded child c
-+ * joins the domain of a's parent.  A thread of a process outside of a can then
-+ * join c, and killing b would kill that whole process.
-+ */
-+static int test_cgkill_below_threaded(const char *root)
-+{
-+	char *a = NULL, *b = NULL, *c = NULL;
-+	int ret = KSFT_FAIL;
-+	pid_t pid = -ESRCH;
-+
-+	a = cg_name(root, "cg_test_kill_below_threaded");
-+	b = cg_name(root, "cg_test_kill_below_threaded/b");
-+	c = cg_name(root, "cg_test_kill_below_threaded/b/c");
-+	if (!a || !b || !c)
-+		goto cleanup;
-+
-+	if (cg_create(a) || cg_create(b) || cg_create(c))
-+		goto cleanup;
-+
-+	if (cg_write(c, "cgroup.type", "threaded") ||
-+	    cg_write(a, "cgroup.type", "threaded"))
-+		goto cleanup;
-+
-+	pid = cg_run_nowait(root, child_fn, NULL);
-+	if (pid < 0)
-+		goto cleanup;
-+
-+	if (cg_write_numeric(c, "cgroup.threads", pid))
-+		goto cleanup;
-+
-+	if (cg_write(b, "cgroup.kill", "1") != -EOPNOTSUPP)
-+		goto cleanup;
-+
-+	/* As in test_cgkill_threaded(), the refused write must not kill. */
-+	usleep(100000);
-+	if (waitpid(pid, NULL, WNOHANG)) {
-+		pid = -ESRCH;
-+		goto cleanup;
-+	}
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		wait_for_pid(pid);
-+	}
-+	cg_destroy(c);
-+	cg_destroy(b);
-+	cg_destroy(a);
-+	free(c);
-+	free(b);
-+	free(a);
-+	return ret;
-+}
-+
- #define T(x) { x, #x }
- struct cgkill_test {
- 	int (*fn)(const char *root);
-@@ -482,6 +607,8 @@ struct cgkill_test {
- 	T(test_cgkill_clone_into_killed),
- 	T(test_cgkill_exited_leader),
- 	T(test_cgkill_exited_leader_migrated),
-+	T(test_cgkill_threaded),
-+	T(test_cgkill_below_threaded),
- };
- #undef T
- 
+ /*
+  * cgroup migration permission check should be performed based on the
+  * credentials at the time of open instead of write.
+@@ -941,6 +1094,7 @@ struct corecg_test {
+ 	T(test_cgcore_populated),
+ 	T(test_cgcore_proc_migration),
+ 	T(test_cgcore_thread_migration),
++	T(test_cgcore_procs_failed_migration),
+ 	T(test_cgcore_destroy),
+ 	T(test_cgcore_lesser_euid_open),
+ 	T(test_cgcore_lesser_ns_open),
 -- 
 2.53.1-Meta
 
