@@ -1,134 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A80DB606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:39:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05AF9606A332
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:41:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/Fo6TRo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU7nF7JB
 Received: by kanga.kvack.org (Postfix)
-	id BEA1C6B05BB; Fri,  4 Dec 2026 04:39:45 -0500 (EST)
+	id 29F7A6B05B3; Fri,  4 Dec 2026 04:41:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B99C66B05BC; Fri,  4 Dec 2026 04:39:45 -0500 (EST)
+	id 24F866B05B8; Fri,  4 Dec 2026 04:41:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A89176B05C0; Fri,  4 Dec 2026 04:39:45 -0500 (EST)
+	id 13E1C6B05BC; Fri,  4 Dec 2026 04:41:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 79A086B05BB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:39:45 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id C79726B05B3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:41:12 -0500 (EST)
 Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id F201B1C36B6
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:39:44 +0000 (UTC)
-X-FDA: 85505803488.14.B66E2FA
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 33D044000E
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:39:43 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="F/Fo6TRo";
-	spf=pass (imf07.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id E75AA1C36CD
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:41:11 +0000 (UTC)
+X-FDA: 85505807142.14.4BA95CE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 2B94E18000C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:41:10 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LU7nF7JB;
+	spf=pass (imf16.hostedemail.com: domain of chleroy@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chleroy@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796377183;
-	b=fUkkvu2LfB/rjw4OUakAyNoPIm7cPGF2SZrXplcIfNURL/P4FIngVktitdfT5Bmooswbt7
-	BJe+cToq3USa+FvQpeLTXz2mS9ytVlnRL5ZakX5x8gLIPPuf/QdQ5aq5YobyP18wkzSEIQ
-	Cf49jzlIjiyG1sUey0hRYFBL+Q7Gm1A=
+	t=1796377270;
+	b=ZUtKEsPImI657pXWT1bx4xGzvQlm3qyU45fEvPsyuLdgttswucqBGse9XXDSzcfel3JcS3
+	cnwEHg6+CU1tj39BUC9DI7QeNOARPPGUPvSL7UNWh3qour52vCuhJDGzWQayYoHpn0ZLI8
+	YG3/s6qSt0abIIABD17fsmSIQdm8EYY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796377183;
+	s=arc-20220608; t=1796377270;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OeAXd/QxvHih74oZagX649pW7HHnDp3TV8ELU34aDh4=;
-	b=shz8yqeZcQ/8jppy79yF1VBRBSRdKv7CG1pLW4nbYusg+DMj2jR65FNaNj4bTILDPjAj9z
-	Dcfr+nDFkZkefijGwX43S/9Pbzx+qBAM+IOoA0OdmXQFUMx4xiNUqpqd5wfo5s+0e5HzUx
-	gTe7RU0B4YJtchjTtC8SSLIwrEccaC4=
+	bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=;
+	b=i8TRnQdNJfLZj8Or/Fm4tFNKJCY3DEpFlU/YmvKDovpZC4EsTzFVirKQnbkLypI2Ln1OKB
+	ZWzRM4rHRBxkjN49Pz9o1uzdjWtMCeDMJSoicMz4+VGPyJqLcyatrWkJuCMfOXiSvhDChB
+	VoyATMo3/FitTXxTy4IzqpYVL9BZw/M=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="F/Fo6TRo";
-	spf=pass (imf07.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LU7nF7JB;
+	spf=pass (imf16.hostedemail.com: domain of chleroy@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chleroy@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A8D0060EEF;
-	Fri,  4 Dec 2026 09:39:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB88D1F000CE;
-	Fri,  4 Dec 2026 09:39:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5B27F40DC7;
+	Fri,  4 Dec 2026 09:41:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60F81F000C2;
+	Fri,  4 Dec 2026 09:41:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796377182;
-	bh=OeAXd/QxvHih74oZagX649pW7HHnDp3TV8ELU34aDh4=;
+	s=k20260515; t=1796377269;
+	bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=F/Fo6TRo0kfgY05qAGEbulNycGd8IVGpPtesvyEk4FOVYtXQdhwqW6C6yWyExFbKJ
-	 JDjyTWOD7uEPqyNhgVxR2+rTLnCWPpeG7x8usQOW/zbvIZnG/6RqR71Tka9mFqG8Zx
-	 tg3tA7fiGvvSB24iYO59QroXe1WA/A6WBv9WvTrtTlF7IuDy8nkxJnWfTM/uxZXQyU
-	 LhaQ6zgZN4d4dFqzdgzS1WTLjv6KOy9JFxRNExip4XcH3oI98lgkf9CfvmljsTeb1d
-	 UranCCSI3/e9cgy5l9JUCte4FS5vVuu47GBXFD6Fw4jYIwD8UEekQF9sInOoPownSx
-	 Ukkut9Vj3NRkg==
-Message-ID: <61f7fd6c-1799-4bac-9a56-40197bacd376@kernel.org>
-Date: Fri, 4 Dec 2026 10:39:38 +0100
+	b=LU7nF7JBpyj01lraF4xUTq0JhPQaYVATObGnT/QL3N5hw1J975FgQhnKLNAKWFXt8
+	 o6vH/IS9s9up5CzFnQ3yYdDKTUlV+1AR3T5sIbxE9iTd6js2pYSFa9/n3tnfEJuu1y
+	 wxGbFcnpzZwZb5R/WbtB3ImvmSbRzJeSs42yI98fQBJotaeWnSYPfhRR/OG/n26qza
+	 LyJhXdyektUEgEEsXokUTxblwQDga1UXgkedVMy2zuMJ++Ssxg+7+rk+yCLHBWraow
+	 YwOOFQukjd0WFxZArLvps78078bzPY0GGnBiiWHQdPvDwpp0R7ZnplCkBPij0Y5uh9
+	 jnz5XtnYGVnTQ==
+Message-ID: <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+Date: Fri, 4 Dec 2026 10:40:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] slub: avoid duplicate trace_kmalloc() in
- __do_kmalloc_node()
-Content-Language: en-US
-To: Hao Li <hao.li@linux.dev>, harry@kernel.org, akpm@linux-foundation.org
-Cc: cl@gentwo.org, rientjes@google.com, roman.gushchin@linux.dev,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261204042323.94164-1-hao.li@linux.dev>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261204042323.94164-1-hao.li@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+To: Mike Rapoport <rppt@kernel.org>, Heiko Carstens <hca@linux.ibm.com>
+Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
+ <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ David Hildenbrand <david@kernel.org>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axF9BESVLl_aMnLm@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 33D044000E
+X-Rspamd-Queue-Id: 2B94E18000C
 X-Rspamd-Server: rspam03
-X-Stat-Signature: afxbq1breid7pmcqgy3cfpgh6z5htknw
+X-Stat-Signature: ip7iceho1sy9skk1khnu5oc4eiit9buo
 X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1796377183-772204
-X-HE-Meta: U2FsdGVkX1/N0P1wPYbTCCpBw6q2Mn7R1FHxko/wSQf4RpMsKGSK29cjqe4dbaUMI44KIhxlk2358hHpcVBn3t+RVfEf2jDFqWHH4cLt5asHLJLnuAQBQ7Bk/MJbiLWFgtev/ZZSdUbvFm+8KNOJpP7wFwSFktRjnnVhSgJFXhmkWegmRk7axr8PBMOPZo1ay4yMnGk2Yhjb4ryxY+oLN6cYJZ7ygQOXLskfEM7JnJ5PduFlXhjqwVMWi4fjPLLFIksMQlpbskIfna2XjELuU/lqVCQqJ1byuTcO//Eztnp37hEmoZx4Mz7MjHcQXLil3J4X3oDNv21mO581r6wYaAWwhRZNKYS/Zd2tYgcCW9FX7nho7jhofzlwB1qtjzBtnn1PIBtEeSAYsc4GGjHteUCnlsLdtXHaHzh325o7BJJLvNP2QjoDDDvdm7iAy46zD2iP4As+PFg/x6rRm2hPE5IjbioSppzjcr03U1vmKX/GYE2mBOc40GiBvomPdaCRK7WmqgC8jN/KOHQ84qwyC13uF4QT73e+xH6mOuxZMHDTdg9amW8NAae6+pxRZKgqN/mt9H6uKTlo7N+mkGaDZle+IAC69V6P0UGwu4Leo4hY0cgFFtAiU6k+QiQrs+bdYuURBP8emB5xvY8zpi2b5uz4l+LD6sTXQgbUinqj1RXS1ohPQOw1qv9zKW8O6AbzHsSO9ltx3xscLLXeeDx6yXYeSWxoN87cBCemFbBma9kWy7DIgLXrXLWUlRVqk+HInFjtVFDQwLoPW3jvV0Ig2O7DJ3Tmq+nzvJIV6JQqgoPypiJXWBCu/HFcnqgjR4XE+MdkspP6bYGW5WkXArUTvKByEMIiw23S5VNArlMBlfDFMZUW4508m7GvB7QrW1Fyeo4cQEr0Vk9hu7Hvll4pjWpc44nnFZrzTL03aAHg0hlfv5fa0AUpsOVjEJMNleLuKpBiuPz9mp//eZZjo9y
- iRgJswZT
- M8sWJ3eq10DUcBm5nZKWKrsSHMX9zxcShGPhozMnak04cQ2cXujFcat8II5q7318z9O4TlMomnSM5qHCT+j1WGG08F60nXcFHKu9MPsxiUDsmRXmdo6DNK9tKPkXQWwLAFsCtqi4D7US2Vk8zBbaxxbMha6LtJujAlMNMMnkt0Mt9TjZj+zEsajJE2kSBDILoDcLss4njpecyzFaT9e+4mpgYwbQodLdpltKBuatEeNDXKN4eY3JbgC15BkUkCORsgqnI9OM84XHf+f0nBVL7b25cthkzKpW+l8xIo6X5foex5p/zIHfo3sAQSPM0Xfbpy/j+eodIYinEJs2vrU3tXFtdkLV3Z3WlQ32j3VVKMiAhOnL9AwnmQgm2pruGCdQZGxujmHd2/qcI53zh89dxB/skvNw9zCTvsCVOnINUONhZXOvcnK3US/n+iSia8DNBul6H3/Q4si4vai1mLzXOpeY2Dcsctz6C13zlNYpi+MxZO3LV47DMb+YxmHvBtVwhklGm8enAZd4eUlUUPy8TEik9nlRWTaQRQ1/2apOL5XEFPilLSsq09LKCKty4DpqR7FxUJCe+8QF7m4LXErpRkK6xxW7EeZtQFgMIiED+zIhd9wM=
+X-HE-Tag: 1796377270-972615
+X-HE-Meta: U2FsdGVkX1+uBJi8mQ65qHy76eUffeXJ4RcZox3GcS+4X70jTddAu76udFy8y6KHXDDAviZAv7VJt6cBTL0TwfnART1FMGKuuS4/5WKt6PjQCViLPixAHHoKvaIgnXl2BmbtnnDmaOGBQq1Orl2bO30/+QspxGSAObWyE7y/17LrtLho2DOvobER3gEP27jbs0ro9uQ1cgNy1x+PWh1yf16wjV/oKBjKtmPcDO0wn2hQ/9lrJunOrr8EQvTDgI9keZyGpyx1KRrryQpZOSKDT85GsYGn4axvGmQq5dSKafe48UBEk58o52x13B0pnfKAu8+tIx5ux8JN1YR/8T7DtKG4aRsGcy9uzivCBfAjfT3QDX9B3j7oz6lzxvEVjjTN57ofC2XOQpywAWdLHjwWfP2CVqeaN3uLCkREazNRsn4gCBB3OaJqTtX+PPi1lShYgisSl3xTIhxc+3waceutEtVH3uasLO0GaBCkz8upHVfVlKsL4FDmsdbvfkCrliTYpkmLgHDNrAyBWITS0TxcsuYBz9ZWy+5CavFDLKcm9EuCO/yfpD0uW5r5BTM/xi7HnTGmwKMCoZ4fZWAiBXYyqQtPfWFqykzfutvHQn4mg+uYgej4xkpzOKOub3eWHw9QATRfLouWn4E7ZCpardTtqGOr3pYwKumF7UCbttIGj7Ol1P8wf7iyWR1mftDLr+bSr/ErCcn4UXMjeqQ6Lg0OOfOCtanQiG5ptrLgmF1M8vrKyJnNk8ukQ3Py40VAR4UhVGioxrzIxg7rmGwKo/fpnBaMyNH57nG3wqr0WmNRK+3Zwy0JgP9xE2D28WMwbSmt/gAO42SqE9qFZDETTfU0whhTxNqNz2Ae/aPk9fsQ9aWBFWYMjUSzHBTM7/J1vcn3O7Z4vnyMYText24CLuQ+9mDXrEmy4dAFo5aKAvEEqhTjH4A02RpmaIT06ereJM29x2ACk+m7mBPCSIPze9u
+ NfGTJTTy
+ Btb73FXAlePlfA27Eb0V+OpnFdJn/VkzoDhHKGuXuHl6wlIysV6v90k24zeuU/R4e8rSvvus8WIZU3kL+hn8KYIPnBbfNcDes+L/srNdsCbAsZBC0EjTLcrfuSjyC0pcq/4phFicaVP6yv2X0RN43RrIvgYbNhzNwUPXdp1dSipBcCbqAm7ax7DFfXMDPT6U41DxZk6ApxYRbckiBq9txiPdZPvtPazUgYZaBz1c31aWxFld+I0BuAHd8u36glZXhBa82BM96NdOGoC5ITMLVqS2J6mfHwt/t53uM1LwkcgBIXjhJtEyb98Y9HZ6eZKg2KhN6uqy76M2M17vkvN6L2J8H0lv0jNOUJLGDo5NjHwzVdtggn+lGP0uBRoPOYc0LQdMz4OEvVcxwMhCuAFrHiUyZDTQHIuJSr19IvybSzuB/64CL9KZOhrsh8aNl+VHCAfLAD2s5ZVDIVNbCgy0hjh/871GDmusa1++w1to6y0RgGft/ukqCRSwSooaJUuJZwLXfel3ouo4gPokzvByvGFa3b8xKIZAfHV2lyCtjM7l9u0WqspI6wsYYvt5TB1YeNGVXXvRqPDOauBI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,44 +118,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/4/26 05:18, Hao Li wrote:
-> The call path __do_kmalloc_node() -> __kmalloc_large_node_noprof()
-> results in duplicate trace_kmalloc() calls.
+
+
+Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
+> On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+>> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+>>> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+>>> inittext section writable").
+>>>
+>>> Remove it.
+>>>
+>>> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>>> ---
+>>>   arch/s390/include/asm/set_memory.h | 1 -
+>>>   1 file changed, 1 deletion(-)
+>>
+>> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+>> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+>> set_memory_rwnx().
+>>
+>> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+>> architectures). Collapsing calls doesn't seem to be the worst idea.
 > 
-> Since __kmalloc_large_node_noprof() is a thin wrapper around
-> ___kmalloc_large_node(), call ___kmalloc_large_node() directly instead.
-> This skips the trace_kmalloc() in __kmalloc_large_node_noprof() and
-> eliminates the duplication.
+> I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+> added on x86 and maybe others as well.
 > 
-> Fixes: a0a44d9175b3 ("mm, slab: don't wrap internal functions with alloc_hooks()")
+> Since the rework is going to be slow, I can take it from here and post
+> a more general patch that updates other architectures too.
 
-Closes: https://sashiko.dev/#/bug/linux-a862b54f-88e8-4e5f-b187-67f23315c7ca
+RISCV names it set_memory_rw_nx() not set_memory_rwnx().
 
-I know you found the problem independently before that bug was assigned to
-us, so just to complete the metadata.
+>   
+>> Something like the below maybe?
 
-> Signed-off-by: Hao Li <hao.li@linux.dev>
+Yes would be nice to just do like for set_memory_rox(), with a fallback 
+in include/linux/set_memory.h
 
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-
-Thanks!
-
-> ---
->  mm/slub.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 5c33d1247060..5399f636be9f 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -5516,7 +5516,7 @@ void *__do_kmalloc_node(kmem_buckets *b, gfp_t flags, int node,
->  	void *ret;
->  
->  	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE)) {
-> -		ret = __kmalloc_large_node_noprof(size, flags, node);
-> +		ret = ___kmalloc_large_node(size, flags, node);
->  		trace_kmalloc(ac->caller_addr, ret, size,
->  			      PAGE_SIZE << get_order(size), flags, node);
->  		return ret;
-
+Christophe
 
