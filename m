@@ -1,95 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC2B8606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:14:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4245F606A334
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niNAT83N
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqumb9zx
 Received: by kanga.kvack.org (Postfix)
-	id E3AC86B05B4; Fri,  4 Dec 2026 10:14:13 -0500 (EST)
+	id 5D7166B05B7; Fri,  4 Dec 2026 10:15:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E127D6B05B5; Fri,  4 Dec 2026 10:14:13 -0500 (EST)
+	id 5AED36B05BA; Fri,  4 Dec 2026 10:15:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D4E926B05B7; Fri,  4 Dec 2026 10:14:13 -0500 (EST)
+	id 4EC506B05BB; Fri,  4 Dec 2026 10:15:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id B6DF96B05B4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:14:13 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 575F9C047D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:14:13 +0000 (UTC)
-X-FDA: 85506646386.15.DF4F031
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id C01E4C000C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:14:11 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=niNAT83N;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 2F4D56B05B7
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:15:00 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id A157E120473
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:14:59 +0000 (UTC)
+X-FDA: 85506648318.09.E5E8163
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 0BC1140014
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:14:57 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kqumb9zx;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796397251;
-	b=jM5/PPlqMCvHCQY+hqrJfMiW8UTP9E4zJvIbZTZ45MjqKTtRVYtE1X25EQcXMff+y/YcuD
-	pNCSNHHMc6i/gLZWsG8JWnoKz6MyfOLsYg9hHig8CoNp4Krynk8hWtDVlKV6aeG79mX8TJ
-	84C9sXJM5t7Bfl5xJX1VdmjoZdl/ASM=
+	t=1796397298;
+	b=GvC+F2NBrfV1l0YgXXajTZ7C3EvmUljFvt8ZG4tXz9mLY7vcnVeO+HAugBWVVaexjIDn68
+	8ToU1FwlpdTzby3WbGAzX7KvKcJpAtzKI8MQvBvhXXOsmJcr3KQrMQWc8K8mGjrp3W6PKr
+	65+1Bd8LwYClG+RNreo/1dUdEXI10Ds=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796397251;
+	s=arc-20220608; t=1796397298;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3KDhmioDEJSPshdwEI4KmLdmrpPIIqN6fFa3wTCGp7g=;
-	b=pgGYAU4WTvKm6jlLqUKjOYEs6uz+TfqrGXpjAPR/tXZlU5Y7WdOkoY5lx54myWs/j321u/
-	NyORRdzklb84EIB/Vluxm3jK4Z58A5msUCMWJgMmhRno/JtVKaOnXwssws4zRf04JZUvPH
-	hAlLtydlwYO3hgIROGQTaO5NifTjD4M=
+	bh=7BwvOUzjta0q2GnOMXq7PbX2DFp2qvrqGiogdKmhvGA=;
+	b=ylqeLbIhCe7h+gDA//XV07Pfma/Vqfsd+MNyBc2PjeMlrfC39YiTpIR+dyp5ke+n587hAb
+	7NlU3jSAwWqpO+PsCtbvCdTRX8FPL2W0CDtbLmMi82u0YAK0hIwg/mWyXhWtMEi3ohlrhZ
+	+K47oLOIN/wR0nShGQ9rmTLORKvI4hQ=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=niNAT83N;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kqumb9zx;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 325AC625EC;
-	Fri,  4 Dec 2026 15:14:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A449B1F0092C;
-	Fri,  4 Dec 2026 15:14:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D958C418AF;
+	Fri,  4 Dec 2026 15:14:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F08E1F00939;
+	Fri,  4 Dec 2026 15:14:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397250;
-	bh=3KDhmioDEJSPshdwEI4KmLdmrpPIIqN6fFa3wTCGp7g=;
+	s=k20260515; t=1796397296;
+	bh=7BwvOUzjta0q2GnOMXq7PbX2DFp2qvrqGiogdKmhvGA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=niNAT83NdjbACaHu/jFGQMBFosXRtz7AY9Lu0Z4ezpekqTjMHsS4GTgDDn4QbOg3I
-	 b8FYgltf27HIYlHE8z9fA1hhq+ihGKk7Ag6GdOv20DSqsCJdInspEa3TxeDBiNhdaZ
-	 vI16LqvwKdZtWV64Bm2Ejt6pYEF8N/r3G/0LaPw/AxhpG+kUtkr9u6ymiU9oHbfEdX
-	 lBhYBpHdzPrfgr2EXW2Lmxh4fHji3Hh1OKlcHxZcNmo0QwvrinrIZkEpuNyeIKLNfJ
-	 UgXqNxNi7aTCjkvAVKYmSZ69e3sbf4taFt0GlrHQCv71HqA9eGyJF38af5V9y1KAP5
-	 dWTDO0g/InqsA==
-Date: Fri, 4 Dec 2026 15:14:02 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, hughd@google.com, 
-	david@kernel.org, baolin.wang@linux.alibaba.com, hannes@cmpxchg.org, 
-	yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, chrisl@kernel.org, 
-	kasong@tencent.com, baohua@kernel.org, shikemeng@huaweicloud.com, 
-	baoquan.he@linux.dev, youngjun.park@lge.com, alex@ghiti.fr, linux-mm@kvack.org, 
-	riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, rkeilty@meta.com, 
-	atish.patra@linux.dev, dgreid@meta.com
-Subject: Re: [PATCH] mm/shmem: bypass swap readahead for zswap
-Message-ID: <axLYJ4jGuzVBHqZK@gremlin>
-References: <20261203180253.2129141-1-usama.arif@linux.dev>
+	b=Kqumb9zxqfzwZxAzfIYPLyxiPZsRXk0XMpEZKeT42V1IvfX5navP/9Ns6V0JtQXmn
+	 A2iBIj1lgE428/yHXh6Xhaq3fR3RA9BTZbUYIoof+tV8g05LEJ8IYh6OzjOkz0oRyq
+	 GMGicWegvh4mfSoBRN0vJvGpsOrO80W319n5MhoHENF5jnNPUvRGHKxM6HkrQBrdpj
+	 IOGJGXOzz3WpETItu8NPYrRu2xgDjHxtYKJpkC0KfmFZimYJ1H2zQ9GmAY6ynleV0i
+	 yHg17IllVD/RpZo4gkOqeu3GbLhtlKxdLRjjEOtK6CgVyb07bZFfd7Q2Q9AcnfeQpT
+	 u4Jq4vE6mo20w==
+Date: Fri, 4 Dec 2026 15:14:54 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Li Peng <pengli01@cestc.cn>
+Cc: vbabka <vbabka@kernel.org>, hannes <hannes@cmpxchg.org>, 
+	surenb <surenb@google.com>, mhocko <mhocko@suse.com>, 
+	"brendan.jackman" <brendan.jackman@linux.dev>, ziy <ziy@nvidia.com>, akpm <akpm@linux-foundation.org>, 
+	linux-mm <linux-mm@kvack.org>
+Subject: Re: [PATCH] mm: page_alloc: use correct names in comments
+Message-ID: <axLX8GsmtEv5yOjq@thinkstation>
+References: <202612041514435383505@cestc.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203180253.2129141-1-usama.arif@linux.dev>
-X-Stat-Signature: ns6sxnzkb6y71hihgp8gyb6hb1qieo8d
+In-Reply-To: <202612041514435383505@cestc.cn>
+X-Stat-Signature: qh14j8cx6z3xhtwri5pwd1wa1tru1dbm
 X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: C01E4C000C
+X-Rspamd-Queue-Id: 0BC1140014
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1796397251-569755
-X-HE-Meta: U2FsdGVkX1/X22ZxNGIN1UQrsPhlgjO1nhkjNRJDHlD+s+NjcSSe4VacvKpK2IpwQrGbxPtmUuvBThwlgIsdBtjMNNw6w5ATZInOv5qtk66+k8P/TxQyOQgO57T2KWdfVpsxeOjB3dlqsiEjHQ+t7iI2DOtS2QxOL1XfeX6fbRJIuWeFXYo1vhsj4Mggsz2XY0LIRN0wv3MKt8PCGiKnkmBOXSqnn4SqDQ++IH710943OsNpHleWwzK7NZGTmdWjeBxBMIU3W4sAw6bwpX5jAcmX7Lpo0G+QUOGEhv1oL0uyJjlpD9d8UmY32kjiGtTsMgDs3Tov31zybLVMn2XBVPuxWyNf0CElHyjNfrIiY83FNvgCmIHTRbDrkiw2nVdOt3yVZnLRZX0JIGufYGBBeLSW+sbYvXQyHSIVhTu5K8julE5p/YQOf7HauMEcgHnc+v7mrkH5xLuVhftXfLqskgeTzFPOhlpDV15IAN7BtOUtUYszz2r0gy6uwQqcbBppcNsZo9NBzUiA9Ct1TUK0sZDUp8+Vfz2m6O1a9c0Qg9l37M4atSjzvklpdgixkldLuzT2yHjiASROyoFTdXdoJXFWAJ/mWIRuWhWXNKZ18CTUvSG0VdCwMRu/mC7EP61myvA/MOOxCZsS6w0h3iTa+ob9VpEEy4S6QOpWvipuk3zY3vXhGLCjSqNJoZviYJbyP0Eppy85EWV0BiDIr4433oMNnnpT23XSUvg3vP7N55zXqHwB0JKEpX5tIg5Kfhkr7xEFFn+6+WvQZO0mN3Zk60VUoFnxAhxyT+bLuDetVzS+YbDWerSHn7Ni2+gVCpRWMVixrsV1/zbMW0dT660KLkf4mXNKedYNKukctOzu8IUjuUZ21HGeBT1+K6EE6A0XPSSVWfaPEvpG5WK1vDn10SC0JFgTVO6JWJPqQNKsR7ymq8oCdLyKH3ZZIYD9YJIsJBgiTaHRqpoT5ejHDMD
- Z10plTcb
- SmfD9t0b5RnrJEe4h/puGsTg5WNTR9KIROhh8SvI4gMqVEtoRXmg8N61os+QC9sByw74ox6fzMBKBmDs+DKhkzTg09E9Os1gm7LuCECKOtzmcwnkpWLEr6NG5im6egTC28ZjLN3T8vh0hdqmLZOFG1snMU/1K7mYScqvA/dTXWvHGxmsUEvtCLFx+73M43fG88MC/wsx/VsetErb2hO+yI15rXi/8fJF8sYE9ywYenTWOTBR4Q8QB+ks7lgM8DrE3gxJqz5dNFKBn72R3pYmqSe1kQdCCRtRynJTfrbEAz+gBmsUC/p6yj6Pzh3Mvn3KGJ+uEQlul39lHJVcQzlOJ61brxmio5KsN8mt+PTc3pXciHR/ePH8DcjC1nCdFQ15uPkFUE1TuzKWYjd188JP4zd/5V50kihsifeda0zm1Fm5vYxtjaYem5BZQoRkceGodjKaSoij6jjFydD1SOZD7vIY/QVeUmBvGoRKl
+X-HE-Tag: 1796397297-723444
+X-HE-Meta: U2FsdGVkX18rv5CQbPHTWdUogpeNrQH/LZkVn9PryGUzzlUfowX14+bCwU9yM1VNc53X5Hxk1PsPEW4MSdv+BtT7vnccwlte2FRJicwGbL/GAVJeS8M/4B4/lCZW3FgWcxbKaI3iHibHwLSifnQpi7IFv0uQ8CzAWy6DIR5uGEacdjbg4Qoh122/ylRe0v04xCRz9Ps5FG7uuv0apuatSKMz3HSJHgUqUIJmYN8Y6HDi4QxWkQVTOfDiXqJ+JwqPNCAC/y4KxiK1GXJnbNaN4VXnnTtltyGFoQ2AHMU9CmQ1kECJ5mOyEu3oHKIwVWQ1slJcP6SCCMUZ1Zs+BDa3X8CkwQTccs3JpIuqyjvq/sWD5EpsKqqyI0Hn4kWH7WHJoHHRBTgzw89jSSgywzF2cSeOqSmzrb4DmbuHUOSnhLvJjl9j+KNOLVCV18nfiH8cNemQZhcYQVe1AFm3uj6zaSHkhz4KIfzzVQdOqZTHKFh+R017SkBnt9KSyt+szgM06P13Ez2aoaOONPhybfMIWQSmROdtWjvhpEdjINPgzQ43ZBes2xpaXXVj16sJRb4bstdqM2IpMRfj0W9vBDGWWzH2RRXY9GjxgxKI6JoiK0WdiYxEm6diaZal0y9Qddbm6Pv4BMUmdgsr2IoCikLsw0dvm+knmQ4BEvlhVAm7wOpURmZR2isnPxazo1Rs5FfP5l1lV+DFUMIURFbwaPUAcbwOnwZggbAr1F/b14HpolI4hoIR9OgfQALPT/vCjWAphyEJAK/5VnTznJr0gIO9KVsKc1iD3vKRVH5C7HKY75yS8EQsPp9QHbyBcKBCsZzWRZ1Q9olWQrHxTIpNEbnC5f14pUJcdFIHzREvY+SbclNSdiXt6dNVZFkFOLDP/IMH/o4k+QF/netrtFFhBgpBasveXik5HS0Jt03N+Jh5g7S1048CfySq46pf/CqXz1toPwZn41wU5ZdUs3npdZH
+ MPKJODjx
+ OIoCnDzUV3IGM44euf6fYv4Rs9+gI5tFOYlxAcSibHdkSZTLh2gp4qhhIlvzcOBd6m561xuHZuoMngMTdxv47pwNU0RR5/+H6RqV9HWV/iHM+vxjDQsyYwxOiD74/Hy2GYQ3S2HtTDdF7eijzlyrMMvYTL2WnS+z6WMWFiCPa2DzbWuN2wNeeqnERv02Hm9pYAEQngrQYHIwCz/b3lg7cJrZJ8S+cjOEijD2YIFkmxtIKDAWL3Dduyft2AVlBrlsamwV13Rxn/wusv1QEyUvLYqWkKZrRySuIIU8//q0YpHaBV4XMafrh/Pksh+5OljxR/cNmMKIx1ZidnuMkCmNx0E60ANiIv5fgvvTjIQK1YnlfsR11BPyBsOoU13qA3m5pmL48I2t1EKN5hEo+EdF2WE1VgLQ9AVFTbeUdAPrReqvrUlwGYtrHxwBjj1CefbvwXk7NObigqRkXLoi85ohHaYxsBpIG8bJiFhX7sYGbE+R2GJ1ZvUDeNSvx3NGnSt7G6rTu9N52cdHYRzVSH/dAm+ce0w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,68 +95,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 10:02:53AM -0800, Usama Arif wrote:
-> Commit 7ed825f0f766 ("mm: bypass swap readahead for zswap") made
-> do_swap_page() skip readahead for zswap entries, but
-> shmem_swapin_folio() still only skips it for SWP_SYNCHRONOUS_IO
-> devices.
+On Fri, Dec 04, 2026 at 03:14:43PM +0800, Li Peng wrote:
+> __alloc_pages() should be __alloc_frozen_pages_noprof().
+> preferred_zone should be preferred_zoneref.
+> 
+> Signed-off-by: Li Peng <pengli01@cestc.cn>
 >
-> zswap decompresses in the faulting task, so readahead has no I/O to
-> overlap and only slows the fault down. And since zswap loads are
-> exclusive, pages read ahead but never used stay uncompressed in memory
-> until reclaim compresses them again.
->
-> Use swap_entry_synchronous() in shmem_swapin_folio(), like
-> do_swap_page(). zswap entries then take the SWP_SYNCHRONOUS_IO path,
-> which already uses order-0 folios once zswap has been enabled. Entries
-> on the backing device keep cluster readahead.
->
-> On productions hosts that run VM workloads backed by shmem guest memory
-> with memfds and swaps only to zswap, about a third of shmem readahead pages
-> were never used. In a QEMU guest with a 2 GB memfd in zswap and
-> page-cluster=3, faulting in 10% of it left 36 MiB in the swap cache before
-> this change and none after. The memcg grew 24 MiB less and the faults took
-> 12% less time.
->
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-
-Something's gone wrong here, maybe the original series that introduced
-swap_entry_synchronous() was removed from the tree but this is making the
-for-next tree not build:
-
-mm/shmem.c:2583:7: error: call to undeclared function 'swap_entry_synchronous'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
- 2583 |                 if (swap_entry_synchronous(si, swap)) {
-      |                     ^
-1 error generated.
-make[3]: *** [scripts/Makefile.build:290: mm/shmem.o] Error 1
-
-
-
 > ---
->  mm/shmem.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index 344f7edf5e15a3..eba2a22af9a052 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-> @@ -2570,8 +2570,8 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
->  	/* Look it up and read it in.. */
->  	folio = swap_cache_get_folio(swap);
->  	if (!folio) {
-> -		if (data_race(si->flags & SWP_SYNCHRONOUS_IO)) {
-> -			/* Direct swapin skipping swap cache & readahead */
-> +		if (swap_entry_synchronous(si, swap)) {
-> +			/* Skip readahead: synchronous device or zswap */
->  			folio = shmem_swap_alloc_folio(inode, vmf, index,
->  						       swap, order, gfp);
->  		} else {
-> --
-> 2.53.1-Meta
->
->
->
+>  mm/page_alloc.h | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+> index 917653ae14a3..eecf8430a9e7 100644
+> --- a/mm/page_alloc.h
+> +++ b/mm/page_alloc.h
+> @@ -69,10 +69,10 @@
+>   * family of functions.
+>   *
+>   * nodemask, migratetype and highest_zoneidx are initialized only once in
+> - * __alloc_pages() and then never change.
+> + * __alloc_frozen_pages_noprof() and then never change.
+>   *
+> - * zonelist, preferred_zone and highest_zoneidx are set first in
+> - * __alloc_pages() for the fast path, and might be later changed
+> + * zonelist, preferred_zoneref and highest_zoneidx are set first in
+> + * __alloc_frozen_pages_noprof() for the fast path, and might be later changed
 
---
-Cheers, Lorenzo
+I'm not sure this improves the documentation.
+
+>   * in __alloc_pages_slowpath(). All other functions pass the whole structure
+>   * by a const pointer.
+>   */
+> -- 
+> 2.53.0
+> 
+
+-- 
+Cheers,
+Harry / Hyeonggon
 
