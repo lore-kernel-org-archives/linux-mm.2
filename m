@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05ED7606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 04:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54017606A32F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 04:37:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NCMc+Nwu
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A6bWYGK3
 Received: by kanga.kvack.org (Postfix)
-	id A21DF6B05C0; Thu,  3 Dec 2026 23:36:08 -0500 (EST)
+	id 123626B05C1; Thu,  3 Dec 2026 23:37:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9F9AA6B05C2; Thu,  3 Dec 2026 23:36:08 -0500 (EST)
+	id 0FBA36B05C2; Thu,  3 Dec 2026 23:37:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8E8606B05C3; Thu,  3 Dec 2026 23:36:08 -0500 (EST)
+	id 0119D6B05C3; Thu,  3 Dec 2026 23:37:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 667566B05C0
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:36:08 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id DFB8A16024A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:36:07 +0000 (UTC)
-X-FDA: 85505038374.12.EB64584
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id B04426B05C1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:37:18 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 12DB1C01B3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:37:18 +0000 (UTC)
+X-FDA: 85505041356.13.E5198E6
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 104518000C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:36:05 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=NCMc+Nwu;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf30.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	by imf24.hostedemail.com (Postfix) with ESMTP id 4036B180003
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:37:16 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=A6bWYGK3;
+	spf=pass (imf24.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796358966;
-	b=glJNTtw/i6Y/wzwAVvRcnSdXRlslJp99VO3gGbTMkRGftS61Y8SxhTQ2nTfX8emHp3LFUn
-	3KeIaZGgPZrY89pcxk0EX5DeDn915G/HuoWflagrrjpfULkKOV+JuWu2Og6zM3JosfUHYU
-	1hJ3sbFwpHqgvyCLRu83HgvffvYXa+M=
+	t=1796359036;
+	b=fHglzGBRr0grw0n/Db8VvUUn3cmPP8ESTozFDA8vIH0weQL7DPLC/qzQOJwAhMivg0HlDC
+	o0xzFmMmHuClCU8tRTNdaCcQUo+f+xIEfNCvE1Ww3Sw3ezfEXa8RxT6NcnzUBZQt/vtcdf
+	QNLUzBUUuxm699j2FPPWNN31QnOeceM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796358966;
+	s=arc-20220608; t=1796359036;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KGhwR82jliLa+QJ6pqvN85tFd0PR/JkqUzma+krfFt0=;
-	b=OFn5QNKS8VPccdZlZSUjcg+c7OgKucD/9xbUq5JKsXQVSZrImR1WowemhnP1S3xL5legY6
-	9VbZK5BxVdNDu3AlMhMRccSGB3jASer35nckZ5H3lw/WCe5n5pIFMbTke4EJ3HnUAfjRH5
-	navm9290B8cBnkuWdte0Dbzu5EU6gfA=
+	bh=lpnAtjRCOT+24LqGS4MQJ92GzvZijkqrjNG6Oc4BLTU=;
+	b=uT6qdyRR9XvQWjPusUumIpdq9QfBZtUWAGu5LNvHC9zDRS7fX7UadyC8yxYPEyokVwppk3
+	ZOfr6z/e0YVQMk9KD+5xsl67kPc460VwpBvOFI3TnvoarbkxZ4X57DVeCGeJzCrt3UrEB/
+	2bNo1TGSEMCNHkbCrpLWDEOOnk8yeMQ=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=NCMc+Nwu;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf30.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=A6bWYGK3;
+	spf=pass (imf24.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
 	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=KGhwR82jliLa+QJ6pqvN85tFd0PR/JkqUzma+krfFt0=; b=NCMc+NwuQrq+jk1ZTJt1JWbRgM
-	JarP3EZ+mAYScX7KDFxO3GKn7l42FSymrQ6Ls+IW0eRv5WnMIwg2GcgZc1TOZwo/H94CoIlyb6yQc
-	6jkwNOYkLDmByQjeRYGJpMDOu3oXZne/sOYaMzOqfFz93hAZ2AA0o8OvQaCFePoYJisU1PYci9BF4
-	ijf8Vo6xScnZ1jfUqBB0X/mEf7fqWZaiXmjKxV3vyn/DtiN/M4WquB6iqnOBc8g5oMeeI5q2nOqW4
-	ZzOEtTSQBMr3b+YdRlBPKPRqeOJuaOwUSymEwH7WXlsGBZ9KjmzTGIgFp+gKlfvsnQNDzhy1Cm877
-	NuWDc0LQ==;
+	bh=lpnAtjRCOT+24LqGS4MQJ92GzvZijkqrjNG6Oc4BLTU=; b=A6bWYGK3QTu7HdecEB4a3IYWTZ
+	fLljvly8529NOKLXmF53XhUL84C7dYFxjxMFDF+a9liIOPRlARYLWUenlwqAR5P+M/TvMb7JIjVqE
+	i/86OTUF3Rvvss2QnWCDT3+gl+r2+pZfQyutUQFTcXktvlK60vpFTjMqE5Tyape2lYfSjtfduShbQ
+	jXWr71Ag6mBuSo0fGCtFqGrSTcJn/+iXESIrneL0RjHNedxx24rKrsejacg03ma8ik4YXaCtYEEnm
+	mu41yiexYyRUuHWOqc6PL91mGfLHV5/4GR6tkkfTZJSPO6/BK5/95djYbb0WR/Hj+Djd+fdQehlFe
+	6H4d0sKQ==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZL1c-0000000Gdp8-42Ao;
-	Fri, 04 Dec 2026 04:36:01 +0000
-Date: Thu, 3 Dec 2026 23:35:58 -0500
+	id 1xZL2i-0000000Ge7o-1TcT;
+	Fri, 04 Dec 2026 04:37:12 +0000
+Date: Thu, 3 Dec 2026 23:37:05 -0500
 From: "Liam R. Howlett" <liam@infradead.org>
 To: Zi Yan <ziy@nvidia.com>
 Cc: David Hildenbrand <david@kernel.org>, 
@@ -70,29 +70,29 @@ Cc: David Hildenbrand <david@kernel.org>,
 	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
 	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
 	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during
- lazyfree reclaim
-Message-ID: <f6ex5zutxge47gzyw5jqmebthsjcaovcxkm46zleniaccwnagc@ilksysfbgnh7>
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2 8/9] mm/rmap: re-enable discarding lazyfree THPs at
+ PMD level
+Message-ID: <6wujuk2xzxfjguvf2bzgro5ueq5an2ygxnzptymwwb5mdnjt54@xq5xdocvqmqd>
 References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+ <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
-X-Rspamd-Queue-Id: 104518000C
-X-Stat-Signature: i94bhmif9kif8b7j8dugj7kzikidchao
+In-Reply-To: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 4036B180003
 X-Rspam-User:
+X-Stat-Signature: g9pqaoct5qw9srw9d3b48m3z87ciu9np
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796358965-427667
-X-HE-Meta: U2FsdGVkX1+AhGU8v3ILd1NZuFhBBvCSlyvkhQSDzCD5MvbW9w+fBtYYZdCVfpUaEMEipKuJMbGpwVo/Ci6+vz2e7j3agcrbYgDdQwnvF0lCvX+uYBivS8IuapyR4Sh038a83dMx3infm2xOEzwi7nYY3qsawLQMuhsGT18e5ZNqTSIvh4u0SAM6PH267vb46zpsbcxtt3Imyd/cek/k0LHsDmOqe5DywCVAp0YI3V9gX1d4IrjY2dYwPGa5tk/a8EhejGLt0LaW7KHRfCH2b+oU70ikrCoGi3dydVuIUqYKCb869urcCtPZATv8yAl6lis3rcwEDDIGgpv88J1PmtaCiTkQPSAeuf9mwNYXXCtGUBqu9T99/98oI1kFwDLs6maB+4vTHdXkZcy8VGO1R21KjCZLi+iQYi9E4oyj04pHuDOwmuZiCRC97oB8EGdx4SAc/3ak2oJhfKN0SP88S+kUjzMU5AgeT/YF09wIBbT0tiiMm7WiD8cs2pbGsJGYVeLWf8pXmQIEmjVRubYSmfVx2WPItvDKtQG1lFqzNJSCfW+0CpdmRzHh90XZ2VPglIe6RNQ1EH5iAO6+uCHqHkRh4QAsL18jvdnxRMBz2BmvJREQQwNQJ7MbAHWcf9PwiRxxIWf+2wMmT3vWh7oxrcXS7fOvGxhdHkx2seAdsyBFSvlezIe8vwSUxy4rJZkHkkivPtQftRC4ZDHCRjinNAFnNh0AEi9Rr9P+Hxv+TTZH4i+98Xv0A8xAlmv7dhKOYAdQ+n/CZpbpFtHZmveSJh6v+hb9eVisuolUmaX+FASusovzQNMnPX/a+H8qkVMJL03dZXv5tOyRgyPOFVzTONpubGjRl6vtC7AfVskZwbV03Q2jkBtPO6LVL30OFhNFggeE7a3/8kc8jZxmmehe1QuhIujH0aQF9mQ3FxVOQ6X00CMdvHeMhMT6WPOUlh/oohkv/0VEGlRSyqUPvm7
- wTngr+JT
- eTVwC9XOgMhr6M70SAMSinNgRWjdMcxbXZQIG1Tq2K589v2SiloDTk9/uZ5ZM62Rlvb37283EGAoeuxFepogxJBm8J0kn1KziSfD/tiAmVxc1THpKiBR5kd0RgStWT+y5XtCMtR8/UkVKBDQvPThkNRDdiYnOXtrK32MaUANb85WNdkn1595DU2vgaJrUichvUKuy9AeiLoIOiOlm6ZGdAGPTmEPyUu7nm6XEpsASV7UOnMWk2VB0S3XPZo2qHzXVxceCK7a7KWrOh0iU68SUchhGCF2xvhLM3MnRBh+6zVie8I5mTsCq0jdhCKt5eJHXbx0JTKsQic8t9dGE4zhDn/CPn1GPV2/hrkFWTVt+xtzTN9UXFwfIjTr1flfniFWkTg4tm59gHpXzDYFmXPF4aZNkETHNEst8TIa0iTE7PaHcF0xq/36GHpcM6ryqEZ2fledYl3krmWwaeTaHG7RqLObl3xDxRF4TrjyDSe4nA4GZAmKSHs/6Ep7j+GTBGhvmXt680pVjZVjw/4zOKvda+7ZIM9R9ZTjMBuwGn76r9Rm2YiCGCvSC+YOO5c/ptC4fPTWgeEPbyZ2kH5WM6NOkndhxumdleyXaNpaQOA/dPiZrdRnag5LLPbjksWn6N5fDWYfTMn6ACVGmuLfz7TtgWimwaYTede9GNH5ZFtqYDS314DXLbKPajENU3S5c3JoAqGQavrYntw2vFOGwslNqvF8ydcPvuMz2KNQLOr8CtgzwdfBKiTdrclqnVYc3TOeO460IQFEqaREfQ8IJLWUZF0OqWlYj7/pr3G00O9sCaIgJFaQQpcqS2T+3x+qqqji5D2enF9wDy/Z10FH3dal78XK8v3dEX+HuIAw4m6Irmwt2z7fCSQxF9zXCWoDxP/CzaFY0zNfhNUW3ibo0q5JwTHrA1g==
+X-HE-Tag: 1796359036-717792
+X-HE-Meta: U2FsdGVkX18P/gK+P//JK2cuAiYkoroqO+x3ltW7STNcfT7cEQCo/st6YMtZcH5gmJ2Nlcs8AHWuqfXX8ZRmRlhGJIxUcEVfeEmSeuLhi4I8cmz1wJ1YRdnT5nb77RrmDqjgA6fb0A0FaOdvvO8Z3W0BHP7ivkfPbZFGKb4SgK6SoujRx/z3YT9/vZno/hJNj9IGlBZ8ouQYaeae/qW5oVbfUfiLgI+SJbKzTq9KY2yXZFI2xabOpY9gdR/8GPUq1VNxdZuDwRKU2zhej1HHcr5cGQ3votguqlpbtt4OQ34XKQHzUt5Ki44BBMsp19pVpIeQUqxDo+BzHYmGZ/nyK5N30ACa3nJqAxXtDjdOducHy2uzS6B9L7oNcnFINlE4h3e3T0M+rsztzPW7PeOnVmB3Dvd7QlXPtLv2vrTYIfwRhGd9fWmu4HuUQWDnygYRFNc1E0FLRpKN20f5z4uhuQJ4q5BB687B7f3X/nWnllE7d9u2g23LQYvOT6t7EJ/rPVX5uqtHRUfDWDUW/j2Z97l+OQiwhiN8zJFY1b7C4QmBQh11rKXOoWs13fMBYrf2pCaW0Wu1+KTCCJURruo+z9F5dVJj2HDGKGorfXsjJxhNS5bRMolkMc0f+hZIeRFTZsNi/oXOu9+/tRO/Z+Pfl05bGIgSitx1vgurgZhVTB2KHsXjkwYYa+zmvajtdpVkZC1tqr9jZ6RRJ9akpTHvXUdPpJOLmBpGGLgvdxrWE3RTg6APG1LDoWvNL+pCKhNPHMsQN+MHgzufnmtheN7b2+UJylz/5rnMWQ82YSWwa5nhzzCnMmJcsCC/dwMHEFgC0u6PBEmpD/TRqVct3XPvj9YsEcWC2U6bEkadT5MeEjCGFuw4aD4oc2MhdRW/bjzX98EvHih5WByAY4+smrsRJbfSYVjEAPyDHPtoJTFBRGr/cfibFtw1Sp6F0WgEpUtMxkZ/mD0Y8Ph4vEBMba0
+ TMM69yN5
+ HAfesAY2pZ4/0+ZkX0d2lIbwG4H8KLLB5AF1b/kA/Izpwu1WVSurJU2ktSyV/HSAFE9FsPRWg/E2mMmixxcx4L6LI+X0l7vPJ9IjORCPe32UleBPbdO3TpeqMzPPayTHyFm1lJ5v9jQz0nQKCiF2J9afY8Tj23iTgiYM7zfJpWO14GsZUgjDozAvpvkN/JUXDblxdCNL4CLG0Q3J7pytL2BHJe3RQz62ix4Xs5YHaY3qvuN9brxjOaIo1CteI1zvn3zWxJjybrvrNH2zTC3gNqFUko9+TrbD8ePMtjTK2/hERxcw6cXn/B+5u1mn6/A2vmcy8UEiNMudlzBJnrEmpC/oFmO/oCeD/pYQl7RWICQ+0fpO0MU+IKOtKX/FpnxvClB7RM5n4c8MmDvuiMuvqR+gO2Om4rU7+XXVWSwQpC9igTzjBsdFMpVV47BMpg7oolHbOnXrqi2eUI2RHP2yX1xYnhZMX9yZM5HtoAF51VDWhuody+E0MVrd/AK2LeJZeWZ1TWf+VQHpr99n0qsgQqW+bCekFS0sVBIAgyrTExxj8sZbymuu0iORlHhc6la45l7hXCCUjoBnJMYL2Vf/Rbsw7ohlezaeJbgpCFFiL875z9IKcaFljSUwx8XYlk3yjfMdWp6I/dJwXs40MizKOW4WbvJUcCNMYRWNz0L7QYKBqhE+bJXOpu7Nv3q9Aw5dwiuiaOnn1kuBIx8HhvCaOEO4dTdAyAoKqf3BZ2NlZ1osV8uVpJCMYQ0u1CYssanfJipLtxZE/nHQETpNm4sw2ZO8G4DOLoJj80EwivDEIPwS6NViU2x8kfYPCPVA92v+Vka+1hUS4Ym/NOjcssfO+HgHMCRmOTSw6p2vuhzdrz5i9Tsx9dBw4w+7LuJ31+UshGyEPiR4ecZTM/68=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,84 +102,75 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 26/12/03 11:17PM, Zi Yan wrote:
-> From: Kyle Zeng <kylebot@openai.com>
+> The patch "mm/rmap: don't discard lazyfree THPs at PMD level" disabled
+
+Nit, the hash for the disabling patch would be useful here.
+
+> the PMD-level discard, because it cleared the PMD before checking whether
+> the folio could be discarded, and munmap() or mremap() could skip that
+> transiently none PMD.
 > 
-> __discard_anon_folio_pmd_locked() clears and flushes a huge PMD before
-> checking whether the folio can be discarded. If the folio was redirtied
-> or has unexpected references, it restores the original PMD. Reclaim holds
-> the PMD lock and the anon_vma read lock, but not the owning mmap_lock.
+> __discard_anon_folio_pmd_locked() now keeps the PMD invalidated, not
+> cleared, until the discard is committed, GUP-fast no longer follows an
+> invalidated PMD on any architecture, powerpc page table check no longer
+> counts an invalidated PMD as mapped, and sparc64 keeps thp_pte_count
+> balanced when an invalidated PMD is set again or cleared. Discard lazyfree
+> THPs at PMD level again.
 > 
-> Both zap_pmd_range() and mremap's get_old_pmd() can skip a none PMD
-> without taking its lock. A concurrent munmap() or whole-VMA
-> MREMAP_DONTUNMAP can therefore miss the PMD and later unlink the source
-> VMA from its anon_vma, leaving a restored mapping behind. The anon_vma
-> write lock taken by unlink_anon_vmas() waits for reclaim to finish, but
-> does not repeat the skipped page-table walk. Once the remaining VMA
-> links are removed, the folio's positive mapcount no longer guarantees a
-> live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
-> unprivileged user reproduces a KASAN use-after-free in
-> folio_lock_anon_vma_read().
+> Also call update_hiwater_rss() before unmap_huge_pmd_locked(), as the
+> PTE path does before lowering RSS. The PMD path has skipped it since the
+> PMD-level discard was added in commit 735ecdfaf4e8 ("mm/vmscan: avoid
+> split lazyfree THP during shrink_folio_list()"), so a discard could lower
+> RSS without recording the high watermark first, and VmHWM could be
+> under-reported.
 > 
-> Use pmdp_invalidate() to keep a recognizable, non-none huge PMD while
-> the discard can still fail. Concurrent unmap and move operations then
-> have to synchronize on the PMD lock instead of skipping the mapping.
-> Clear the invalidated PMD only after the dirty and reference checks have
-> succeeded, before removing the rmap and withdrawing the deposited page
-> table. The full invalidation retains the TLB flush required for the
-> dirty and GUP-fast checks.
-> 
-> Signed-off-by: Kyle Zeng <kylebot@openai.com>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/patchset/20261015-anon_vma_uaf_fix-v1-0-7b977303b42b%40nvidia.com?part=7
 > Signed-off-by: Zi Yan <ziy@nvidia.com>
 > To: Andrew Morton <akpm@linux-foundation.org>
 > To: David Hildenbrand <david@kernel.org>
-> To: Lance Yang <lance.yang@linux.dev>
-> Cc: Zi Yan <ziy@nvidia.com>
-> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> To: Lorenzo Stoakes <ljs@kernel.org>
+> Cc: Rik van Riel <riel@surriel.com>
 > Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Nico Pache <nico.pache@linux.dev>
-> Cc: Ryan Roberts <ryan.roberts@arm.com>
-> Cc: Dev Jain <dev.jain@arm.com>
-> Cc: Barry Song <baohua@kernel.org>
-> Cc: Usama Arif <usama.arif@linux.dev>
-> Cc: Kiryl Shutsemau <kas@kernel.org>
-> Cc: Jason Gunthorpe <jgg@nvidia.com>
-> Cc: John Hubbard <jhubbard@nvidia.com>
-> Cc: Peter Xu <peterx@redhat.com>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Harry Yoo <harry@kernel.org>
+> Cc: Jann Horn <jannh@google.com>
+> Cc: Lance Yang <lance.yang@linux.dev>
+> Cc: Kyle Zeng <kylebot@openai.com>
 > Cc: linux-mm@kvack.org
 > Cc: linux-kernel@vger.kernel.org
+
 
 Acked-by: Liam R. Howlett (Google) <liam@infradead.org>
 
 > ---
->  mm/huge_memory.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+>  mm/rmap.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
 > 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 716bcf6873656..72322bb86ff4f 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->  		return false;
->  	}
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index f0c17d2e04847..32acae9efc313 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -2285,6 +2285,19 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+>  		}
 >  
-> -	orig_pmd = pmdp_huge_clear_flush(vma, addr, pmdp);
-> +	orig_pmd = pmdp_invalidate(vma, addr, pmdp);
->  
->  	/*
->  	 * Syncing against concurrent GUP-fast:
-> -	 * - clear PMD; barrier; read refcount
-> +	 * - invalidate PMD; barrier; read refcount
->  	 * - inc refcount; barrier; read PMD
->  	 */
->  	smp_mb();
-> @@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->  		return false;
->  	}
->  
-> +	pmdp_huge_get_and_clear(mm, addr, pmdp);
->  	folio_remove_rmap_pmd(folio, pmd_page(orig_pmd), vma);
->  	zap_deposited_table(mm, pmdp);
->  	add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
+>  		if (!pvmw.pte) {
+> +			if (folio_test_lazyfree(folio)) {
+> +				/* Update high watermark before we lower rss */
+> +				update_hiwater_rss(mm);
+> +				if (unmap_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, folio))
+> +					goto walk_done;
+> +				/*
+> +				 * unmap_huge_pmd_locked has either already marked
+> +				 * the folio as swap-backed or decided to retain it
+> +				 * due to GUP or speculative references.
+> +				 */
+> +				goto walk_abort;
+> +			}
+> +
+>  			if (flags & TTU_SPLIT_HUGE_PMD) {
+>  				/*
+>  				 * We temporarily have to drop the PTL and
 > 
 > -- 
 > 2.53.0
