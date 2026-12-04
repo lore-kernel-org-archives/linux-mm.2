@@ -1,148 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04067606A680
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C70B606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:22:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=uxdkD+5y;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KXLtelfY;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=uxdkD+5y;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KXLtelfY
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyQvFkJc
 Received: by kanga.kvack.org (Postfix)
-	id 2BE9F6B05B1; Fri,  4 Dec 2026 04:21:31 -0500 (EST)
+	id 0C4866B05B4; Fri,  4 Dec 2026 04:22:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 294EB6B05B2; Fri,  4 Dec 2026 04:21:31 -0500 (EST)
+	id 0755A6B05B5; Fri,  4 Dec 2026 04:22:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1AB816B05B4; Fri,  4 Dec 2026 04:21:31 -0500 (EST)
+	id EF6E86B05B6; Fri,  4 Dec 2026 04:22:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id EBE656B05B1
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:21:30 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 82582A02DA
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:21:30 +0000 (UTC)
-X-FDA: 85505757540.20.C851EF3
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 6E02C4000A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:21:28 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=uxdkD+5y;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=KXLtelfY;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=uxdkD+5y;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=KXLtelfY;
-	dmarc=pass (policy=none) header.from=suse.de;
-	spf=pass (imf11.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.130 as permitted sender) smtp.mailfrom=pfalcato@suse.de
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C4EC66B05B4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:22:28 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 57606802D2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:22:28 +0000 (UTC)
+X-FDA: 85505759976.29.F9D8E43
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 9DF40100004
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:22:26 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nyQvFkJc;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796376088;
-	b=M6/W/uIQW3xMmS4iMYVzxDb/UfyiPEw7YUCH9TYNxKJbdViaQvQiIJGdqGEd9yNjfCcWwH
-	JuWHEdQB0cyHF+ZUn6VTF3V9j1e70lOh2sKOO35LupsLhM/LwRrl5oDAfRjEOxAeNgdb+f
-	XN/R/DY8yi4F/9KlTse9yv4dqSQaLqo=
+	t=1796376146;
+	b=QcREJSDltTQN2TygnEFsLHk9VypLi7G3gsINSBkR487LpAi6tjJ2dlZxZDRRmDqHpsiTWz
+	eMV88IQg7zyIt05/J3MsD5POjifbylYGqMghZVI9mkFJXrvJeD3bEB46Q4FFLsdUFuhbx+
+	7CT5JcfNNOctnrqGD2OJZJMluPnl+FQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796376088;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796376146;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fjU+wIoL7sTSbJRzlJRtH8MJIefU93AfyP5vlPNcCfI=;
-	b=PVB8K0GJJ7yWQ5QBrM29hwF5D7nhbxEam0IZgQmUOWtIFwLSqOIO64LfiNQncUqqz7koCS
-	VeFaFWX1KxrOdbaZf/XLoRPGcb9oKSQjY/9COd/2KyntviXuMb0uOYiTsWE1NjJryjgk2W
-	0fiofMjdski8wUOfE96ivYeWB4daDtU=
+	bh=5daM9B6xPZP3sekMjDE09Gb5KMExQydX4NHrbTk5jxM=;
+	b=jC4zDPm6dqhMrfPJzuCJ4vWMYIEB++Szan8IO86xsfyWr5cVUGujWLFAmFxsJMObiaJuSQ
+	iiMSHnxh01LIifSVtPr9icloaXWs3xOroYBPD+fqrHKY1C7UXKbMyRiZkAb1jLcuZIaC2X
+	+4Vaiv2MErtjuBj3GazMKnJgTvbLXbk=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=uxdkD+5y;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=KXLtelfY;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=uxdkD+5y;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=KXLtelfY;
-	dmarc=pass (policy=none) header.from=suse.de;
-	spf=pass (imf11.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.130 as permitted sender) smtp.mailfrom=pfalcato@suse.de
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id CDF84380F2;
-	Fri,  4 Dec 2026 09:21:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796376086; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fjU+wIoL7sTSbJRzlJRtH8MJIefU93AfyP5vlPNcCfI=;
-	b=uxdkD+5yomfJd4HPXJTC/dAc5oYTHNJh0//4h/1YUFfDP13S8naebYek+4zkVfFkwQOalV
-	xgrB6x31Kdo5aq7dBy0l0DHjE3wGycWOHVM+/aja9JVddBraK50vxSk1ekxsXpa86pYc5C
-	39pTreB/7v6JfNpk+u2CUZQRSFtoZF0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796376086;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fjU+wIoL7sTSbJRzlJRtH8MJIefU93AfyP5vlPNcCfI=;
-	b=KXLtelfYARU6XQOKBEdeOMkcAc1kGVG2UCPmoEjTilDozBEX/DdKjLgrzAnKmRTUTf5qdz
-	Lp6bin+R7Tm7KGBA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796376086; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fjU+wIoL7sTSbJRzlJRtH8MJIefU93AfyP5vlPNcCfI=;
-	b=uxdkD+5yomfJd4HPXJTC/dAc5oYTHNJh0//4h/1YUFfDP13S8naebYek+4zkVfFkwQOalV
-	xgrB6x31Kdo5aq7dBy0l0DHjE3wGycWOHVM+/aja9JVddBraK50vxSk1ekxsXpa86pYc5C
-	39pTreB/7v6JfNpk+u2CUZQRSFtoZF0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796376086;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fjU+wIoL7sTSbJRzlJRtH8MJIefU93AfyP5vlPNcCfI=;
-	b=KXLtelfYARU6XQOKBEdeOMkcAc1kGVG2UCPmoEjTilDozBEX/DdKjLgrzAnKmRTUTf5qdz
-	Lp6bin+R7Tm7KGBA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5050F1352B;
-	Fri,  4 Dec 2026 09:21:25 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id nvDWOhSGEmsLDQAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Fri, 04 Dec 2026 09:21:25 +0000
-Date: Fri, 4 Dec 2026 09:21:23 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Jann Horn <jannh@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP
- MADV_DONTNEED
-Message-ID: <axKFt-fP6ipJc0Mg@pedro-suse.tail5790ac.ts.net>
-References: <20261202102818.1317130-1-alex@ghiti.fr>
- <axBclzdTGie9Szz2@linux.dev>
- <CAEmasaW1OYAiUaeDHXzK+sxsD_bPFD1wo-+dPLJ4BzNffABkmA@mail.gmail.com>
- <axGEZylbb6Xx2sbT@pedro-suse.tail5790ac.ts.net>
- <CAEmasaWFDjgPmnjjPd788BtyJDECGpg+JY3ctR=jqgXv2betMw@mail.gmail.com>
- <axHLt5GiyFV0DvGS@linux.dev>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axHLt5GiyFV0DvGS@linux.dev>
-X-Spam-Level: 
-X-Rspamd-Action: no action
-X-Spam-Score: -13.51
-X-Rspamd-Server: rspam02
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nyQvFkJc;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AFB4440349;
+	Fri,  4 Dec 2026 09:22:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519C71F000C2;
+	Fri,  4 Dec 2026 09:22:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796376145;
+	bh=5daM9B6xPZP3sekMjDE09Gb5KMExQydX4NHrbTk5jxM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=nyQvFkJc/deDh5sHd9mNPlLb2T2oi/9L3k5IqXrCR5rKkrQ/UAEsG/t3dpp5DZlar
+	 IY/FiPsvQ4ytZQXqbDXevRem3agb9m+w5JXpyOl0EzHdbWwOflEoGFwgN4UNQ2mqN6
+	 EB2/vrE5GqNPVznipFJKNbeO0vj8IvSzMEZXRUy0QzfW29Amlmd5PRrg7N0RWbicm4
+	 CK6KirA2mML2dtyew6H9tS2ZDKSheJXFBRegEHGnfYpRx131xBhenarREAmhM3aeHM
+	 +XcuVKTGvxHt2ySwu3ifN20A7f2hyte+fFjgJjqQ2YkQZTfu8obYcDnKpX/B7IBPQr
+	 6ieWQO5AcdCFw==
+Message-ID: <sashiko-outbox-249496@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 02/10] riscv: add infrastructure for preemptible
+ this_cpu operations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gma
+ il.com, 
+ morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261204085859.42277-3-cuiyunhui@bytedance.com>
+References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
+ <20261204085859.42277-3-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 09:22:21 +0000
+X-Stat-Signature: xhz56ao7ziyytoooih5rtsujy9q75q3p
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: mmworwkts5ojomg1x66ffzqa6ybdf7b9
-X-Rspamd-Queue-Id: 6E02C4000A
-X-HE-Tag: 1796376088-540544
-X-HE-Meta: U2FsdGVkX18rY7m2BHa1IQKBKTkwKCSw7h8t9e7B482qVdOC5PDmPWNxVTWKLyqQDprZOuYplGehCjrUESerrwL7Vvghb5FfFTDSFnGC4IjxBe3D8CS10tROkFarcfYzlWNLwZsDcpgYpB6W1WYtwzhxFwhHXkBeEf5cH4KvEdHyJazuIM1Ljx5xvSCvd92oGcBdY0I82ICYDcZvJGFnxbs5jOx016JfWgm5GiJiNSF+vv51up0nwl/pSfpc6rySqdawoUWe/AZIkhXg0+TGpraZVp6+zsflYtx3VsHNoLbbG0Z9+MhkMAbf0WaFgUG3UDwe72uZqX804SfVhY62eo9fmHHvvIIMxFBOCic8u+1CHonLU092zvLQCGYohi3Y2aWAL38OWjkut5Ee6Tfra8rwcaDBjY0neO3RGNpF1WKGB5MTBNT0RpKptbzt/iKoFLL2MR9zmj2Lug8JEWVt62hw/ZUkCvTo9cJA7a3KKg1S0wREyWQFxJt+k8m564yKUmeiz3MO9oh3Fdj7gTem0jkD8K8eWkv2dgi2HDp0TgIpalnds8SKJgA8W/Nyquip8DpF+R8B5ONplQ1QuaVc0yEI2QoKi2bcu6FTFpqO4oFVpsqj2/c7ORyGMbqMZ4Pf9+KunBbL0gXPZKxLRBD2D9Gppud6IkhA373HlMe4PcVDeWm1ML/dC00Yw40WE61kk3bsvVRtZ7XL+beTj7kmxYHcPt31xXXu3N3crrz+gK66SriwogtGkHHoeKJ3UE+YhyrE67QOcTi5eHJ06/srvIemAIKoFyzjtZyath7yXjhZonR0RVInL3N+QaJZJEww16SKIT++A3R7eYMOZTTCy/OcyJ8h3GRIG2RsF06btoiLw37l/yLNTPeVPt6HPhgus1ozRxBrfFbLc3cyFcXHwURC92lcF4rhYFssVFUxRj35+oYt8FiDpRxIibYX/meH6mx3s839CfR7Zp0BybT
- 0LWfVNqg
- 0+RJYiv+zsL3xhzXAVflI3QuDCGHHTdJlsxEh/HaMywf4ly97rvfq5Mx3prZwMbj8ta+6oeMV0TjXk/GmOma35ZzZzL69sAuay8M32on1KS+i/65q9IVfQ01dDr4jPgCWzx6zqWLJLNtgNPKMflo6Jfmb0UIPSiq0xAblQgVixtGbfgKmOAD2th7sjRXph2E0hDitRW/4hCHxtbCOPosdcgiCqYGh/l8aIv+B6g+A5VblnZPVcSbaz//510azPTze7dSaMRzPyrIH0xO4VWVNdhuahnYLj5SrWKu+l6r0mX8+EukzFdmHX2bbAyW5X+gvo2mt1eHIc9VTDyDM5tsP8s+vk8+c3JuHwRDcQks5QFw8YW+BeyYxsWz6KopyK7KHrc+WG9eWUeq+taS3OH24SUnRc2dEyQ4zEmjk9mAL/uzkW1vJnWocHQ6cdVechHhmWQUzeeKt3EIq1B2RUjO5VD7haphJq6rMlHKnEF46fqlIVDcpCElkGUWJCFgKFgQwuzoNhQH20D3TjjK3G6T1ib6iWQh9NjTQa0wv7sUpg9O9GzDbgKKmHehtsA==
+X-Rspamd-Queue-Id: 9DF40100004
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796376146-399247
+X-HE-Meta: U2FsdGVkX19qPnJMORjf/bc6YVgx9OpP6JdAeNG5WjKqYsxJWyB1D71HNxpsOsZLSm50jny5+NmVn0Ah//SbXo+eflwzAyHVVxikM8F/wW4EHyT2yaCZdOvltvoVeRsxTFEczgnpLyKVZ7r958EdPxkLjGP4OVOnu6OJp2w4k+5+n+73DS/mT64IcVHccNVp7YDp5wzKLH8os42FHEPIZtlYsJgOyVQp9LriljscP729ncZoy8M59vZGy8QIkFqjkkw1HamQvY7YsYWmT4AFh5lRQFWTE5Cjt90j33kSpSRhcx6hAtNSxh96nEqxF/PbhiY3RiCXXXich45o4OgUWcDnzQmCRznPHZrn9iKSgawzgSpUBmZ8wJEhY5qveGLXl5wmQH5JHitpZrhUJeHfZenhmmmtv+qbOBaGX1om4b/znrYotxPaM7WHSaAUNgQrGGRRsAZOSxItEFJI52zFrXEVUnvh8tXo21qucxMih4An+SnW1mPgQFaoU2RX1kgRILJ3hDOfS9Lq+e9HML1hfqyxw8Tria0ZU525hRrYIOaWlZwvuw2YARaIR83BgGm+GqBMgxEcqtJqDPkiGfn9vV4CXvG38YoISKsAKLvGKLc0vn2fXOPFlRtE/0SDhPzbIIUVnLA8MBPK/6NhxnBFWyFzoipMmBdp5/Bo/aqhh0nlUs88VyFXqI9uj39MFdRHvu1WpsLLPTTOKidxMpnJPyHt4BBcw85C9ksud19KtGOwL7uih9dukJwdQU88L9ByZw1UvUDbFGQgIjxzrytZegfgTDkVpil10Unrp5RsmEW31Py9yXPpDIxJwSVnpJUEpJAAhQjsoxU60aVQXX6QqgpmJfi2uW2w+y2UxPkUEExFCj8xPDGvRVhVkklZplf/B/gGYaQvx1sBYyX/vGri4cP30rrk9bLIP7vHMXYfVc+cEuI0bJzSgNC1oiFc8H1AeEEwi9j8wPGKFMcntca
+ ekK5UuwC
+ JHVtySDLvzqEVFSZQrL9we7x5kVKVh3kA7cvopy0YfbXlazUBr2V+Eofi4BP0aNT1vwWa6tNR6mxuBY/ti467kQDc8ZYusGOrnaPPwDGJMthcpYTPb8M0JPYlND2LQKsDKmqQA1XbJKYsy0RuFoKrTbiaDH0+N6MGLlbRythrB4J80g926bNnXEdvGZNQqe4jnRkr1LKqiMNZuA9QECqW/e4e/mYDreMP6imtuAZ8+3ekvNdkUbllysZ8InSGQ+Q4ucunTuP7Otpr7sWH02nbRNXgw1VFF3vGd0CuSMbwLfV2MBYMfy5Pu8dotj0l66+rJLC8peSfvVFUXFML+Rsa1miBz3rc0wEqwGQHDUktfMdhb/pwJkSjfqTIuljC5Nlp5PeDhMwKro7uWO66heVegTvbXZpav9qHQ+0AFNUHFY3tmdern+1tHnTCLtKdIb7jj91Vmziyv7O2v6ncBYlwv6fTv61UJrcqrPouQWGWVnnnyuxSdLG9kasXx6xWWr0fH9GMsOdQY0OZrus8KOsErQqS5vefK06aWfVg6CFq46M8jSgG2oS/Yuz3TLcUoeSLyxyOANH8rKAN5fCZXhmtAjRLLbjnJg6T4Rp4wqHdiIhaTjx6fbDKRz9lD/t8R/XSNHLWJH0WSqgnkp8uZ6gy5ebUQFSVEFEZxvAWthFgW33urgZEpV0aZGq/hkQ5SiuNgAe+TPtzDd2Agkou3BvhkRledZE4UOmZa+aG6o0b2Z+bQdBzkatbtRnft515yK4gbSqqYYjL9nAArmGHgvLENwiJZ8TBXCZwpWwypwSxrbUaX70XAeGOAUvxGiSfQ9972UE35451CViqH4miTuZcw6gi05TEz+paJi7CBVYbxByHNscOpDKSm2kPJ7nnG77q6g3xlbRxy02CcJx8QlE/sLWE7lcZi0f5sVagI4+ejVfq57XdTTPZlcY8SaNWcMwQ8kTeq4651q4YmY4wadYUmy7xxvrF
+ rZP16zX5
+ VmZrIl9RjGkm243WkonAmQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,28 +95,65 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 03, 2026 at 12:07:54PM -0800, Shakeel Butt wrote:
-> On Thu, Dec 03, 2026 at 04:36:31PM +0100, Alexandre Ghiti wrote:
-<snip>
-> > >
-> > > MADV_NOHUGEPAGE? But that requires a VMA split, which sucks. I had the
-> > > idea (from Kiryl IIRC) on my post-LPC list that splitting off these
-> > > hints onto a separate tree (freeing us from VMA splitting) could be a
-> > > good idea.
-> > >
-> > 
-> > I thought about using MADV_NOHUGEPAGE indeed (and all the other
-> > madvise flags)...The hint tree sounds like a nice idea indeed.
-> > 
-> 
-> MADV_NOHUGEPAGE takes mmap lock in write mode and malloc implementations are not
-> keep to do operations that take mmap_lock in write mode.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] riscv: thread_info.pcpu_gprs sits in second cacheline causing
+  false sharing
+--
 
-Right, that would be the point of the separate hint tree. Though I don't know
-if the maple tree lock would prove to be a challenge there. But we could
-definitely avoid the mmap lock in write.
+commit 0d0238bba2276b5a96d3ce6a47b34f916b2e4701
+Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
--- 
-Pedro
+riscv: add infrastructure for preemptible this_cpu operations
+
+This commit adds per-task tracking of per-CPU address-generation registers =
+in
+struct thread_info and struct pt_regs, along with exception entry and exit
+handling to fix up those registers after CPU migration so RISC-V this_cpu
+operations can remain preemptible.
+
+Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
+Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
+
+[ ... ]
+
+> diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/as=
+m/thread_info.h
+> index 523e95c1eedb8..4a123d40fbf4d 100644
+> --- a/arch/riscv/include/asm/thread_info.h
+> +++ b/arch/riscv/include/asm/thread_info.h
+> @@ -79,6 +79,9 @@ struct thread_info {
+>  #ifdef CONFIG_RISCV_USER_CFI
+>  	struct cfi_state	user_cfi_state;
+>  #endif
+> +#ifdef CONFIG_SMP
+> +	unsigned short		pcpu_gprs;
+> +#endif
+>  };
+
+[Severity: Medium]
+Does placing pcpu_gprs at the end of struct thread_info put it in the second
+cacheline and cause false sharing with struct task_struct?
+
+On 64-bit SMP kernels, task_struct embeds thread_info at offset 0 (64-byte
+aligned) with pcpu_offset at offset 40.  Appending pcpu_gprs puts it in the
+second cacheline (offset 72 on defconfig), sharing it with remote-accessed
+task_struct fields like __state, usage, on_cpu, on_rq, and wake_entry.
+
+pcpu_gprs_entry unconditionally stores zero to pcpu_gprs on every trap in
+handle_exception() even when already zero, and each this_cpu operation writ=
+es
+pcpu_gprs twice while reading pcpu_offset from the first cacheline.  This
+dirties two cachelines and bounces owner->on_cpu in mutex_spin_on_owner().
+
+Placing pcpu_gprs in the first cacheline alongside pcpu_offset (ahead of
+colder fields like scs_base) and skipping the zero store in pcpu_gprs_entry
+when the loaded value is already zero would keep hot entry and per-CPU state
+in one cacheline and avoid false sharing with task_struct.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204085859.4227=
+7-1-cuiyunhui@bytedance.com?part=3D2
 
