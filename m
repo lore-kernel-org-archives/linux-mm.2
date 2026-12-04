@@ -1,110 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36CD5606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CEE80606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:35:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tRz/1pCN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+eaMTYi
 Received: by kanga.kvack.org (Postfix)
-	id 27C5F6B05CE; Fri,  4 Dec 2026 10:32:25 -0500 (EST)
+	id 3E2596B05B6; Fri,  4 Dec 2026 10:35:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 253E76B05CF; Fri,  4 Dec 2026 10:32:25 -0500 (EST)
+	id 392556B05B9; Fri,  4 Dec 2026 10:35:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 168C06B05D0; Fri,  4 Dec 2026 10:32:25 -0500 (EST)
+	id 2CEEA6B05BD; Fri,  4 Dec 2026 10:35:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id DB2876B05CE
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:32:24 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 30BA3402C8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:32:24 +0000 (UTC)
-X-FDA: 85506692208.25.46361D9
-Received: from mta0.migadu.com (out-158.mta0.migadu.com [91.218.175.158])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 119EF16000E
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:32:21 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="tRz/1pCN";
-	spf=pass (imf08.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.158 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 0AACC6B05B6
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:35:16 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8A12980417
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:35:15 +0000 (UTC)
+X-FDA: 85506699390.06.C2C5E6B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id EFF9F100011
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:35:13 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I+eaMTYi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796398342;
-	b=wourfwPN3R7HSmNJF34uXYLljF9EDNMq5/WhNThGOni6PraxZLuL/p7tq337KO+0h+RRYE
-	8Teqpuc4U9UOVmRGWoJmPNQ7DvrwIfUcWMWwa+iVwBY61xuQ6EMLmQCXlDssvVlwt7nRYs
-	uSO8pxdBt04TXGS413fXB2fDqjd6EgE=
+	t=1796398514;
+	b=Wsoi49eHKW1a43T4Bw2GvHEr8SLr+jb6JaslCoqVe+MymggInVtNuIFs2IzHWlozsuHg0b
+	a15esfpcSwGHmMvbFo71ALCyRfTGSrs8NDgzWOwYIkMqSNEceaBwHYmH0q9+8/tbbbJEnu
+	jQAGpj7NcvwzFMB5fnHQrIvoiHcD6Kc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796398342;
+	s=arc-20220608; t=1796398514;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pR9xw5rgH0r0pXWir059ODAHOKCLuDc+U2Pe2IdavMk=;
-	b=zxVVHoMtJCG/V6kSRyGNYbqC1GkJMnO/kFUsZmVS5lO7cx9q5iuUs2rKVVFCRHsBcc8nkF
-	psrlUeOiIpfRnwjZL5Xg3dTb6zWiclEQ9C0M7oke2xxdQBN5SiNk1cTlBF1hK3aEhTKkHG
-	+yYJyxdyGW1yTg6f7yrb3CyI6/lNMxo=
+	bh=N8YJnP5mSODhEdtKJJLCqGxHrKBP8J0NuPWePBlH+qw=;
+	b=4yBvjcJ3xd+LLIPFPmPD4kDyO9QcLMo04nnqydBnoRezn/pjn8GJSHDc87yRZe5g+TXHq3
+	DqVoe62Og0K1PJBGzodm3mj6RKklKUal0+i3n5UWQEpiVNZIIrXXidVx+GNI4fdmxyJl9E
+	D61RIKqeo1CeprDo6TkqyTfQzlFKcaY=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="tRz/1pCN";
-	spf=pass (imf08.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.158 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=tjkhUoopsIkDNwKtd5SjIt7UNzj3A+kTJisfBbmrqjc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796398340; v=1; x=1797003140;
- b=tRz/1pCN4t4PCDE6bvLR4t1KOL14JBTL5agCRKYECPBXnjV6Bo5sX1ZyVQTpwd0benI0xN9u
- 2rzl0gx8ayCJV1zOboS+OaabiSwzeoYlsyaM3WXu3rQzyafpSztPOs9x0/QaPt+JQ0mJaFLWjYB
- n0UimOyhj2Wn7ZMbWvMRPE3k=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id 49374e169411ea7c;
-	Fri, 04 Dec 2026 15:32:20 +0000
-X-Mizu-Trace-ID: 49374e169411ea7c
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Usama Arif <usama.arif@linux.dev>,
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I+eaMTYi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 69D7E61FAD;
+	Fri,  4 Dec 2026 15:35:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA361F00934;
+	Fri,  4 Dec 2026 15:35:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796398513;
+	bh=N8YJnP5mSODhEdtKJJLCqGxHrKBP8J0NuPWePBlH+qw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=I+eaMTYilSMqP/x8ClPwS+r0+lF5bbBvnLkCvpfIN7Jm4vFXvzw4/t/V2DQYRvnOe
+	 tpyCfLx1xq5CsXLZ2LHylpREzDN2jCdFP/oInfdyvIGr6cXusZhZAiffy9BuurVOzc
+	 5EH+sXxs4uB1Bw5pNj4lxD2hhfLgOfG7LOhS65cSr5/gSot3aFwEWQx/ZmTFcHa68J
+	 IdfXj6s6ezk5D/kLSo8R6oqWStFooFDroQgMsTjanpGHJCuyvhHHwBqI6BcEocs7n1
+	 7bfzVKzIQCqdunZd2NNIwrW1V2FZZyqq9wbv5X7hxGVpG/zaAwHZxXl+ROjVKbr6QT
+	 7SJVz+xahrNIA==
+From: SJ Park <sj@kernel.org>
+To: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+Cc: SJ Park <sj@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	hughd@google.com,
-	david@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	hannes@cmpxchg.org,
-	yosry@kernel.org,
-	nphamcs@gmail.com,
-	chengming.zhou@linux.dev,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	baohua@kernel.org,
-	shikemeng@huaweicloud.com,
-	baoquan.he@linux.dev,
-	youngjun.park@lge.com,
-	alex@ghiti.fr,
-	linux-mm@kvack.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com
-Subject: Re: [PATCH] mm/shmem: bypass swap readahead for zswap
-Date: Fri,  4 Dec 2026 07:32:14 -0800
-Message-ID: <20261204153215.3310837-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <axLYJ4jGuzVBHqZK@gremlin>
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v2] selftests/damon/sysfs.sh: fix typos in test messages
+Date: Fri,  4 Dec 2026 07:35:04 -0800
+Message-ID: <20261204153505.583808-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <86DF2C16EB9B70E8+20261204081128.377190-1-zhaozhengzhuo@uniontech.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 119EF16000E
-X-Stat-Signature: du58spzphnwj54afsjze8acbcrk5wtj6
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796398341-935107
-X-HE-Meta: U2FsdGVkX19guTz9uR1PzoIvUXTREOgzrDuhM8imHHj3ixEkoYPOgLKW+nliZVEq/8kwgltnIfyJ4sAOd+8r063MCBQl1O02NMuBb3t85cNPLuEn1CN/xbBfsV0QT3DrVncqPstBuyeE7Wuj0dAANFc4H1N/guIDp5ErT7g9eMrxY8oIrDbrzvc3u5CK/qwcTXNd3aYA0ld7+EpDhbIOxHUhYiLIWACwdFAINQytC4aBE3D2DOICRqAQ9Zxmejd/PhSy8wq7OItmCvfgvkNIOzmAwtUOVEX7mf6vIKsfaCZj2jvaIMZBxzNhk4d/OkrF6O4JClZfy2p1CXOijzOoqNN3Lfx31cPAuukVGztt/6217Fqbs2WxxsAzEWIrOa44Uc++g3ee1MTT1Iww4USY4I2zaVDCTHeSKt1JTI93S3SbyTbZajVBhR9ruHxyw8nDpjySejTbl5bjPtRcaF3NrlLG5Q9nywgzUAWXLTSlDtKMv4/2hEykeKiivxnKm2MK3DT44aDPKOLYBmM+vrq/IpRAX7nO2KGElhxTV9XBlgaG5+E5FX5h0UxIQpU6u6i5k6g51rA5j9UBbTta4BImcFqu+KD/KBhPw1+5YXb7zlvmvWtT0faGnoK65q/rL4TQoos8+LUXKCT8gsF+cXppSqCACWvGy8XoZd/T0lLrF0QKImEjhxGqJcnE47uOnTnLdy3mrAV3uibTa8E8jDXaxQ1MzT8PqZJQMaPNh0E3dwiB1+FUYGjB6uGGBQhR6w2OUxryx+nxMvyWWs2vNB3dT4w6vfKgr1uGMZysWwVOd2tb93RxbCODgjjXxq0Y00Nz5NTE+VCELZb0Jqw8mWq4cnA9E2GjN8LdcPS9mMR4BRiyX69Vt5T59sULU2Ie0ijF2rEBS/hegZvdCa5AtpcyhugWBsQMuMbzmwCjLmDxIZP8CK8XtDv+DRUYgrfPOMU+twsK4IbwG8BlF4F9Pug
- sT5mj4ry
- /r9v8KO02ZEBqQmkcOBE9BGh7hg5gH8ZPbsgrp9AI3w4cmjlSICEOs6Uc2vH2lDaQ7L+JVPXBppiMDda7mrwUYDoBFZi6jLIvUOkFHcBLIaNKD1gMbjGkjoK/LcFYABliuLrXCLoRXsuF4bZrRuzzDLBrwnlEszaGylYj6D4eXfkrk3IdVL5197hXwKubTU00EVELGSgPC3qBfgLnbQBDIid5UJbkfrJ2AbVJrzovyZ7+bbaoKAvpysj+6Enlq6uXUDKTuM94LNwxNS6AoyBKJ9PaS/wl7+yRlvsfxzu/qJZ5QSsAoqXi16Y1K//K9RCN3PEkLaQwiokp61ZONmQHVMLp/PWo/WLXeFvMxdrDlw3+iE0a7CT1AbgTmyuBR7wQ61xtejCnOxiFYwCD38k0Q09xsbV655XOAH3AymT0P1353J+cFhiI5EwELF2G9dxep9K1La6rQYFhYTofTZo132bsIQ==
+X-Stat-Signature: m39o8o738z8s1e5om65ea5ayorcx3a73
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: EFF9F100011
+X-HE-Tag: 1796398513-377297
+X-HE-Meta: U2FsdGVkX19p0S34Hnf16OziYQGopBueJdLIgQeFKdKv4/oE/aDhislbDGU453s1jEOzCBVGvdmAN4E83q1z2FCzmYcoDp3/mfsAJ3fLxDWsWOPyZi7BapJ+deaRbqfex8QvsBgjNa/SoO/qRCxPPDpeu4yur7jyjPevlWMMCg3hpzhAZ8Vfi6XNvn0MWMvEGzTwXHM3w7wiPCG0RE4tTk3swlX11lMKUvoEbTd2zaiuiTEKJH9dwF8QJ4YvbpkBmOOmfxi6+ytNZmXVBHBbKj6jqxoBqhD089i+kdrXaDi0pFXw67t0sorCGjJCCRJan3AybWoKID+1KkeDFDKoxzAzV4paYz9B9MluPBokyldU/1HFjWD9+ec6ssuVjIQN5Ad5rPW99aeNJZuyUF5Uivkecrn2FUdEvZyP9THYcSlG/+ChCSe8++lUjd9s1gldQHXFA0lToIwf2yJ/gH1ijW3nnt/p6APBfgE5KjsHNclpYE9RFzB+Nme89wrvtMg2I1725uFbh8O/7bLHVwjwcGjlPCzZ9HwA351nTn/hjjERN4rUJxx4jFlt1zA8+NcimppkbX9kvzzmOxQXG38L6chqO+Aa4eDOziST00wTENluYyQPU6L84AfuoSN1S3iy0+zjxI3O8fM985mUi8t2jXhXjnQqrSeo7M3EyayxWFgd8NU2nefQXwMx5HXePDFD/G1D3hWk98zg41oZnRtVjMT8k8G4Bp9rY79KGOnm6Paawe6O5HovyFJA2ehbkuR66yimKsyXE+QXmNi7hjMAxrPpuOvXMizJz1401YS7J2644pHpiaZIg3KhUBsL/rimGoya3rA8S+3X2Nav1cPHv4DX/2/kxnGiNygmw0JvaM3iH01PtuZxfPbQqB22uUXsDhgx1ohw6X4CSui4G15kN00x6tS5VdDBWUuk7GdYt6EL0jKpECpoU3lexSF4PZLtrojABT653nolTLeTfM4
+ PkocWNXL
+ sr286KS3wmbx54cPRs2zQTauwhvMekA1UUlvh06X7bynfGJNk2hRXdhgWN9delyYU+8jG/sDKN0GpSxszvxAB/ga3KLe4sndXOtTGBf0s6A48uKEDy0mOqLM3TXHFI3IVGz/HuY8Q4B0Whxpv8mo5/cWbKXmPKGjnrhMb3NGPPYcCrsQkozmyMJUpC9gk/94YzUBkr8JfJ29xCYVhgpTaG7t3yxFdl3MXbsCEUvYOqIJS+9ozYmwJfb0mEDfWk4YDps1iByjaAKKR7+Kp1CSfSjF79v7XwoGL56YAvlYbpczpxrdDFh0HT0d9m8N/2+U2H49e8cU1SgDJRQGHfB54yew1TbIpc3ehuGpjaOJ4sMdfGaeqQSgaFdYlQ2Nkt2WNwxlg9LQ2BCryugArVcW3qB6HCIhSKayzU1G9OkZT7CMESpTCuSAenreatrEs8gtNI6P0ZX5hXO1tfe27IJ2fgqBq4p6mr7WBIaZliO7yUPXE6bE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,91 +95,35 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 4 Dec 2026 15:14:02 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+Hello zhaozhengzhuo,
 
-> On Thu, Dec 03, 2026 at 10:02:53AM -0800, Usama Arif wrote:
-> > Commit 7ed825f0f766 ("mm: bypass swap readahead for zswap") made
-> > do_swap_page() skip readahead for zswap entries, but
-> > shmem_swapin_folio() still only skips it for SWP_SYNCHRONOUS_IO
-> > devices.
-> >
-> > zswap decompresses in the faulting task, so readahead has no I/O to
-> > overlap and only slows the fault down. And since zswap loads are
-> > exclusive, pages read ahead but never used stay uncompressed in memory
-> > until reclaim compresses them again.
-> >
-> > Use swap_entry_synchronous() in shmem_swapin_folio(), like
-> > do_swap_page(). zswap entries then take the SWP_SYNCHRONOUS_IO path,
-> > which already uses order-0 folios once zswap has been enabled. Entries
-> > on the backing device keep cluster readahead.
-> >
-> > On productions hosts that run VM workloads backed by shmem guest memory
-> > with memfds and swaps only to zswap, about a third of shmem readahead pages
-> > were never used. In a QEMU guest with a 2 GB memfd in zswap and
-> > page-cluster=3, faulting in 10% of it left 36 MiB in the swap cache before
-> > this change and none after. The memcg grew 24 MiB less and the faults took
-> > 12% less time.
-> >
-> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
+On Fri,  4 Dec 2026 16:11:28 +0800 zhaozhengzhuo <zhaozhengzhuo@uniontech.com> wrote:
+
+> Fix typos in the DAMON sysfs selftest failure messages:
 > 
-> Something's gone wrong here, maybe the original series that introduced
-> swap_entry_synchronous() was removed from the tree but this is making the
-> for-next tree not build:
+>   "invlid"   -> "invalid"
+>   "uinvalid" -> "invalid"
 > 
-> mm/shmem.c:2583:7: error: call to undeclared function 'swap_entry_synchronous'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
->  2583 |                 if (swap_entry_synchronous(si, swap)) {
->       |                     ^
-> 1 error generated.
-> make[3]: *** [scripts/Makefile.build:290: mm/shmem.o] Error 1
+> These strings are only printed when a test fails, but they are
+> user-visible, and the same function already uses "invalid input"
+> for the producer_state test.
 > 
-
-Yes the patch depends on [1] that introduced swap_entry_synchronous().
-
-David and Andrew, could the patch go on whichever branch [1] went into?
-
-Also this is a slightly broader topic. I always used to send non fixes
-on top of mm-new. Should I still do this?
-
-I see mm-new, but then I also see feature branches in [2] (or is that
-just sub system fixes?). [2] also doesnt have a zswap tree.
-
-Sorry if the above was discussed somewhere and I missed it.
-
-Thanks!
-Usama
-
-[1] https://lore.kernel.org/all/20261102144835.304017-1-alex@ghiti.fr/
-[2] https://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git/refs/heads
-
+> No functional change.
 > 
-> 
-> > ---
-> >  mm/shmem.c | 4 ++--
-> >  1 file changed, 2 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/mm/shmem.c b/mm/shmem.c
-> > index 344f7edf5e15a3..eba2a22af9a052 100644
-> > --- a/mm/shmem.c
-> > +++ b/mm/shmem.c
-> > @@ -2570,8 +2570,8 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
-> >  	/* Look it up and read it in.. */
-> >  	folio = swap_cache_get_folio(swap);
-> >  	if (!folio) {
-> > -		if (data_race(si->flags & SWP_SYNCHRONOUS_IO)) {
-> > -			/* Direct swapin skipping swap cache & readahead */
-> > +		if (swap_entry_synchronous(si, swap)) {
-> > +			/* Skip readahead: synchronous device or zswap */
-> >  			folio = shmem_swap_alloc_folio(inode, vmf, index,
-> >  						       swap, order, gfp);
-> >  		} else {
-> > --
-> > 2.53.1-Meta
-> >
-> >
-> >
-> 
-> --
-> Cheers, Lorenzo
-> 
-> 
+> Fixes: e6e80ed3a810 ("selftests/damon/sysfs.sh: add basic tests for admin/reports/")
+> Signed-off-by: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+> ---
+> v2:
+> - Quote the full subject of the fixed commit in the Fixes tag, including
+>   the trailing slash of "admin/reports/".
+
+Please don't post a new version before ensuring the discussions on previous
+version is completed, from the next time.  I already applied your v1 to
+damon/next with the Fixes: line fix.  I will hence ignore this version.
+
+
+Thanks,
+SJ
+
+[...]
 
