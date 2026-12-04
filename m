@@ -1,97 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A76CC606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F4D5606A338
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:35:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HzwSc5sj
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SWAGvTxA
 Received: by kanga.kvack.org (Postfix)
-	id ACB2A6B05B3; Thu,  3 Dec 2026 22:32:54 -0500 (EST)
+	id 41B786B05B4; Thu,  3 Dec 2026 22:35:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AA2D26B05B4; Thu,  3 Dec 2026 22:32:54 -0500 (EST)
+	id 3CB576B05B5; Thu,  3 Dec 2026 22:35:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9B8C76B05B8; Thu,  3 Dec 2026 22:32:54 -0500 (EST)
+	id 2E1C56B05B8; Thu,  3 Dec 2026 22:35:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3E4726B05B3
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:32:54 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id BC40A801D4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:32:53 +0000 (UTC)
-X-FDA: 85504879026.03.5CA94D1
-Received: from mta0.migadu.com (out-98.mta0.migadu.com [91.218.175.98])
-	by imf27.hostedemail.com (Postfix) with ESMTP id CB52B40004
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:32:51 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=HzwSc5sj;
-	spf=pass (imf27.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.98 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 00F0F6B05B4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:35:52 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id AA48E40251
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:35:51 +0000 (UTC)
+X-FDA: 85504886502.15.003E7A7
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 041B1160008
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:35:49 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=SWAGvTxA;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf08.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796355172;
-	b=ej+SbBs4jwUWau3aMjrpzLlGAhVB/zX/DhJJLAHL+8rNMKMdIjllpp4/ILX/xb6fDqQxvh
-	MCmPx1fAQZhs6rHv/2UWHMMguW2+ed1lAr/morWl4NCJfk6iEAyOLX0Ed3PSPKTZcK1g0O
-	y9t58bVI35JVkyO1vvUKYaDbDYQ7xdg=
+	t=1796355350;
+	b=7iZGjnoEzqe/iiRdc995Uj9S/r9K2blMuhI4+Wojv6/vSHJaXHd5B93uERGWQeWXOUf4ii
+	29UzJOguh1nPYonqXEkEbOKwTnEtAnbKLkFCvXaSi2hN0h0acnAuU5XFomNzTrtI2Vb43P
+	a6LcsCV6ltEzGz6nyr0SUEzuOxfkVew=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796355172;
+	s=arc-20220608; t=1796355350;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HNbWH29JXyW1fBqdqBDhTKWg50JFFP4fVvEA7qKPNEk=;
-	b=RSH1y/UaHqYtlUikHAIdRpi7Y68cbl4+1wjjkdQ9xkK0lVBcW2OI/xgt8lt3wKNxWe/yrY
-	qkJGmRHhO0P9JsFv2MtkFUBXnaB+ZXdngE97K2ShAjbHikZ0h6UL/GbA/V8ylKuzsrIG4W
-	EuV7ViFuve54c+KZpg83iJraiwB/nPA=
+	bh=jFuOGNkkNKXSWnI44vcZ9+wuW9BiRczEHvGySE7R4Dk=;
+	b=ZP0Rb2wHTcTS9Sf0iJO9MtIxlf0SJ/9Ks27igiVV8sPrECTTy23eOwsfEh18ncGTVHYCPS
+	oBAgNRMeqNmN4q9iPkG5a63A7Hsh5WOXd/iYAKUFt8Cu62W1zdZafY6yiYOGwhAIhyBjNA
+	ekWuXzHLDRJwtzmv4mTxVgATaM4kll0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=HzwSc5sj;
-	spf=pass (imf27.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.98 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=MrrZOe/vZK3HalLnaU4he88AqnsmRfkyeUcoM5h/d5s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796355170; v=1; x=1796959970;
- b=HzwSc5sj1LUteRHCuVDpL3YMYmjoTCl1LA4HmZUGngZkzQBrytCTLBW3lBpnd0HHsYy82VcO
- Fmukdob0noEwjRRJhCNrf1puOfpWsGNws7PtXzrfv8FMb50NeSjeR4XHaON9nLInnsqTGl1y52O
- X83OSk4BLEFzTxtGjQTGkzPI=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta10.migadu.com with ESMTPS id 51e9aa9b31f0f9b4;
-	Fri, 04 Dec 2026 03:32:50 +0000
-X-Mizu-Trace-ID: 51e9aa9b31f0f9b4
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 11:32:43 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Barry Song <baohua@kernel.org>
-Cc: linux-mm@kvack.org, akpm@linux-foundation.org, kasong@tencent.com,
-	qi.zheng@linux.dev, shakeel.butt@linux.dev,
-	baolin.wang@linux.alibaba.com, hannes@cmpxchg.org,
-	mhocko@kernel.org, Baoquan He <hebaoquan@kylinos.cn>
-Subject: Re: [PATCH 4/4] mm/mglru: stop counting isolation races as
- PGSCAN_SKIP in scan_folios()
-Message-ID: <axI0W0eD-ShobAEP@fedora>
-References: <20261202061720.284064-1-baoquan.he@linux.dev>
- <20261202062040.284330-1-baoquan.he@linux.dev>
- <CAGsJ_4yLoRA8LFfiA+rtH7TSMUSNcE6cz9t7ZayPcWUitmU6Fg@mail.gmail.com>
- <axEmxxavftIJfmyw@fedora>
- <CAGsJ_4ycfFgwMPpKA+YrRrbddR4SRqPZByp_sYpubhf_Jb5apQ@mail.gmail.com>
+	imf08.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=SWAGvTxA;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf08.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=jFuOGNkkNKXSWnI44vcZ9+wuW9BiRczEHvGySE7R4Dk=; b=SWAGvTxAVwsvXwS4mbzs5JZsdY
+	K7SCYkndP+lTS4MA92OC0Ti16jfdmCZtroTFc0v7jgDQD4O6dK/xgefU1mpuRGj/IPOYWcMQcMeD8
+	dUQns3EAeMQsKDd5JxSpUI7rWyU+QK+Uk0Wh123TmtOum4Y92fK7xqi8ctqQip/yjgci2TbdHPgkz
+	1cEI95DdKGyEjQW+4sopxZZr2RdGtk4hVhcwCHFwx1JhpzYJ3W+80x8Vx678ks13Qeeclxh/dceBw
+	RSJkgSqUkv56CQOGu7t53EZNbabLkDkO7jjifwYpe3CGoZ3yo+5kEuAnipAXRTIakCp0hFHK/pQ7t
+	R73L54GQ==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZK5L-0000000GXjN-46a1;
+	Fri, 04 Dec 2026 03:35:48 +0000
+Date: Thu, 3 Dec 2026 22:35:44 -0500
+From: "Liam R. Howlett" <liam@infradead.org>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, Jan Kara <jack@suse.cz>, 
+	Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	David Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Harrison Crosse <harrison@crosse.dev>
+Subject: Re: [PATCH 3/3] mm: gup: make mmap_lock acquisition in
+ __mm_populate() killable
+Message-ID: <a5k4fwls5ca6i3ebsfvjmkjftj3r47o7ih3nf2reql653daoaw@earub2fhy7bz>
+References: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
+ <20261203-infinite_mm_populate-v1-3-da5f1bccb3a2@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGsJ_4ycfFgwMPpKA+YrRrbddR4SRqPZByp_sYpubhf_Jb5apQ@mail.gmail.com>
-X-Stat-Signature: kp3op7wk449146qkm7yh6ro4rx149fzu
+In-Reply-To: <20261203-infinite_mm_populate-v1-3-da5f1bccb3a2@arm.com>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Stat-Signature: m9jb9eepkmkyfbb3f9inbg94cc1sk75y
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: CB52B40004
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796355171-714747
-X-HE-Meta: U2FsdGVkX18iWcLEBDHEP9dfSidTHwk7hvXou0EqdRD3ymTFqHuAv8kbKxdiuIvbw7IewBbOLLEoaeCFUB6bjmyZgUj8s2mRrMdNRmwQgnuMTjTtLVQ5gxL/mlIyONS29vT2SQzO1vBTvHjf4wX9eb3Js8waFpD2KNS5vTbSL4fBgRNaqot/2Betmrlec9RHssmjq6p2svI8ouhXZOHX8cGbCxZb4ok7GfW/W6pTiAtsPx/ZjGxbcwiKARzYZ81a9UVSTGibFNLP3+btAWTAdnsI/97Qoelzt2Rh6bpbq1dkp51JhaT21gxzqU1FfwR3Dee1DsDsTrFgDnliNhCqnDjFsVbK7EU6xNSHsy4f20p9XIf/mQsdO88ygVr+n+KYHJkvXv5Npwq5zeE2/hVmgRbjQVWaonYt/LKL2hPodHlRhQYfDbpSnN/ChcccZJCfVGBDxt8xyl3YIP/A2WGhNwgmfExJi08RuIjTHuIV+pMDyzLdTPJ5CwJLONbykgPfL8EzY7HafcjfL+l2gwKFLhI5nEqVKr6FHZgZ8KFjJuvcFXt7kcKFA1yuMv/w7qgChJ0mELfllxg9LbHCcCeU6coxTpphAuTB8ObhbT73n7ryRu0K7GjVa2CwPiYMlqunvlTFTlAhdIvInLE3FXdX9ZhZ6oDVuVhkTk8YwyjNHqJIuGKL1CCyNCFyU5YKLjivTnH7WMr35ehPAUJXVvvKbH5I151O6P+LJR+lWlunQyg/FNfQtZijno+NmNR8g0bdrHvW+Jf2OF+dBangJNwdT55fOdmQud1tJlqrdOo7VNZIabPcOw4JcLroSlCw5RklSDpdRpXJbGDUCOef56HObe165DOgP8VPmonyfa+uQo0DLWL9LeEyN+M4odYZIiVuFEL0RHqce++SC8C6nwnMJd0+lJruxPt7Cwa7ftDqLRWa8trLyAzzkjsVIh8IGb8dWcADT3Z7oxPfVMxkO/R
- rvysVkGO
- Vjjkk1+J1gZkCSqWhnv+IYRXxaCWIEP37Etq9qGSwwbsNiqfk0YWwNLJtFkjWixXQ8+SlXcUqQtj0hO8fUcTQLXu3XMQJ8FvjwitW/QUz5Qx9JmEhwqfCcanzJO0adobmvWG3s/Bj03Tdsvx4Vqb4ggl1Avtdnva6To4AjM7h0w8p8RTc+SsNwNSQ1qqjSg3mmuPYfVhlC3C1PMqpptu65EYxFpcdEhKlYJjOp9rqyXSBgzsOLMQgRpBMUwm8Cgvndbh2/kQOGT1BEThCM1pzkVkP55oO/KLLWb9/I0Z5/j/hisnxMHjdFgKSp5hFxEvICmZxLGIuYtOUTUQ0Gts309ZdI0JjqPtnooQZvSBLkul7Bwmjqtw4fk16Fk/sT+xecWrPLJ/psu8a9fJp7Mx1uL9TuZy/itWl3pQL7PPD5Wtf3R/sGqqtDTH8xPdkRtbglgyq2X+hbekpzpkQ55RJEjEuPUCvDd+7I4o1EH12LsCvVwAA9nOk/NIsB/ZFcbzFGOc2BwALXJ9YzcI8UVKssSg3hhjsfPu33TUHP6bR3UvfdXj8U+d9b0rZvw==
+X-Rspamd-Queue-Id: 041B1160008
+X-HE-Tag: 1796355349-523224
+X-HE-Meta: U2FsdGVkX1/e9wYUgsWqBVfV/tLAyq5Bs1f+NT3dU6p1oRLqDnEMmtwrEY7D8PqbRoY9JQHrEWXPHEdtqYxIORyNAsxoHHN9VBuyBHry/1gR9iNgV8YrhpdJziTelVT6labtSPOF7T/fR0bxU4qMYhJ+AEZd3pfcYd9TzfVPttAKgJ6fbo6KPQJyJjj7oRy5FruuH0i4COwjJCQhyAVjNBRZepUeANmdEswVFuAvo+AAY1DPVZIIyx82ZKbONDlbt5esBZqvk4cO53Vq7eHhPPmiamUusWV/VEwjiKC1xpfEe3N3Flnh45AK6K+ssw01AW/BAeaxHqD8blOPLXa9bqGSl0U3NFnZn1yK4tfzxNEkyp8iwd486DhaD4tZ0nUPiFNj0oOGrC5V/QX3urZmqyWR8AEv+WAZDm9GgWy+mCohzXov4kv27C8IuwhKKhkeD0evDNJsKIpfkQ9NqXxcV+vzr4sj7lElDXIMaR896y3i/UoMcPz/QI1FUW81ObdyBnvg0XO4zx7z7FdRNT0v0M2gwGX/L2cttTvVjeERWEB+d2GIRP/8YkSXZGzaQC6NUay7Z3JdmlqHjqHCNfYKhHhCNqKVdEjAdQeHHSerPLBltc+YxAIFdrcr+GuqaPBsVSfJ/JqDaI9UaM808/BquxzSuuLOXk8le7JO75MR3Ej14v5qqr+c80jzuYPdQ08UtHqOK+NVmjnhy10x3e2LPd24mKqoHyDvlrhvy/5+vJDX/0jtf87xUpgNkEhIZLCumNeEfjn6H6ohFrF4Q5orre64AkN1piJUp4IYFL/N8iN6CqqtpjaKWNw4d8MRc6g4IANLE8Q3O8LYAPVFLLeecZ3K6Pkwt83fh+hoGrRiBANLSP5scoNvhiiWVGyKmF59C1wBEUTDd+Dy+yJu4bRHiaDHkeoaaEr9U7zaa2wLkqqBd8SDJstNfbAf82YiSfJvTvKAua3E3dll/mzMT9G
+ QO4z9coe
+ h8OkAtdd2eUyosv5hXBBRCEi8vkO9JjlChELCnZqEbUKMreb673IDRIwXz1OP/TK2wPF+vy6trUbK1+0L3i/uYGWW3104rUOoSpV3J3l1mujqTxAnTYsjj3Qu5D4I8lPPQJB8xyVDSCptFt3fBJf1tdnASYh/P08cAa55mcu92/OQ1rfBKy/yKB0mtPz+40lNkIOzhqvHDnYze9T32lp1Rx4PzPpbZGgCHKhv++btV7fs+EXSM1LZniFnga0jni/SLBE0b9Q/OvS+xQHsxLJZhMOzbK+qOvqU8Sk7v28H0w7aIiUnK2Rmc/hO2IdwpLyA0U8g/Q74Kkee3lb6aL6yigJ//Ed6yHtM9KG2oWhaWUq3xsGDINjpngONwnafYc7jVePVyiiOt/j851lsZQpsECXjAGttxKNxNTZWKBOlTbsfOOhpj3fBcAe0NXlryXzRcHOh1FygZfI9zLIW80rwKSvtZVxQDP5tmwWYbQWXXuOP4tETHDXMj/P0lkPU02Btf4z2iClT57q3jaC3Sivgsg8huUr3Q0ynHPB33krZvVvEWpco/9eOA1TyIvyAaZUYmdGD3WSIUrk9uoCI3vZW7CW9Yk5fiGkftr3Kmc3wP29BkOE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,24 +100,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/04/26 at 04:37am, Barry Song wrote:
-> On Thu, Dec 3, 2026 at 4:22 PM Baoquan He <baoquan.he@linux.dev> wrote:
-> [...]
-> >
-> > By the way, could you help check if this series is OK when it's
-> > convenient to you? I believe it can bring efficiency improvement on
-> > multi-NUMA nodes server, and even benefit small RAM system of one NUMA
-> > node.
-> >
-> > [PATCH v6 0/4] skip empty PUD subtrees during aging with a PUD-level Bloom filter
+On 26/12/03 03:17PM, Yeoreum Yun wrote:
+> __mm_populate() uses mmap_read_lock() to acquire mmap_lock.
+> If the lock is contended, a task waiting here cannot abort
+> the wait on a fatal signal.
 > 
-> Yes, this series is still on my radar. Sorry for the long delay.
-> I've been traveling for the past two weeks and only got back
-> on Wednesday night.
-> 
-> We're already at -rc5, though, so I'm not sure we can still get
-> this series in for the upcoming merge window.
+> Use mmap_read_lock_killable() and exit the populate loop if lock
+> acquisition is interrupted.
 
-Understood, just take at the normal pace when convenient, no need
-to rush. Thanks.
+You are restating the code here.
+
+> 
+> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+
+
+> ---
+>  mm/gup.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/gup.c b/mm/gup.c
+> index 4c0d00c37c21..65ce0c5a8e02 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -2049,7 +2049,8 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
+>  		 */
+>  		if (!locked) {
+>  			locked = 1;
+
+Please move the locked = 1 below the return on the failure of trying to
+lock.  It's fine today, but may not always be.
+
+> -			mmap_read_lock(mm);
+> +			if (mmap_read_lock_killable(mm))
+> +				return -EINTR;
+>  			vma = find_vma_intersection(mm, nstart, end);
+>  		} else if (nstart >= vma->vm_end)
+>  			vma = find_vma_intersection(mm, vma->vm_end, end);
+> 
+> -- 
+> 2.43.0
+> 
 
