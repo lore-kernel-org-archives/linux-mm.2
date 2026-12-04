@@ -1,132 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07772606A330
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 02:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F216606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6a5JXvG
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=JWEH5lqR
 Received: by kanga.kvack.org (Postfix)
-	id 03F8F6B05B2; Thu,  3 Dec 2026 21:55:32 -0500 (EST)
+	id A465B6B00EF; Thu,  3 Dec 2026 22:07:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F33646B05B3; Thu,  3 Dec 2026 21:55:31 -0500 (EST)
+	id A1DE76B05B1; Thu,  3 Dec 2026 22:07:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E6F7A6B05B5; Thu,  3 Dec 2026 21:55:31 -0500 (EST)
+	id 933646B05B2; Thu,  3 Dec 2026 22:07:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B51256B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 21:55:31 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3CC98A75A9
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:55:31 +0000 (UTC)
-X-FDA: 85504784862.11.A5E8EE6
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 5913D80009
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:55:29 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=h6a5JXvG;
-	spf=pass (imf02.hostedemail.com: domain of xueyuan.chen21@gmail.com designates 74.125.82.172 as permitted sender) smtp.mailfrom=xueyuan.chen21@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 5DED66B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:07:36 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id CC5AF14023A
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:07:35 +0000 (UTC)
+X-FDA: 85504815270.21.7D77120
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	by imf22.hostedemail.com (Postfix) with ESMTP id E3A8BC0003
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:07:33 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=JWEH5lqR;
+	spf=pass (imf22.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.171 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
+	dmarc=pass (policy=none) header.from=chromium.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796352929;
-	b=Wzj2fL4LG0wpwXMXHdm0PNvP38Pvxo6sKxe/tOTobwTm9eXEmBKPHe70hacx+inHcBzDB9
-	hr1n3GSnYd+CJko4tPp71rvnReHYetdtZYCKiLpEpDIJlVyFLidPpoNm9h/RTmgskyksix
-	pp5iII1+/xQ5Srk2MNVOqGiFaHFwcro=
+	t=1796353654;
+	b=qhN/wyJuGLp+sEBxdfMAwWrB2B1putezbKQCjYZa/MI8kpx4EDFJjkNmViZ4e4E8SmuxrX
+	cPF13aIyWBsrhGBNWgWk7G9Gw8UoY9Wb7C/TGJVnJoF+U9ya4LOTGMcXmieFUZpSbyfTzF
+	fArMDm5T+jXD8NGhTlkDAkqfsXWqUtQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796352929;
+	s=arc-20220608; t=1796353654;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qoA3pPf3YTtwZE3KVatgGXhrhwP2vbzOeHkZ7Y655qE=;
-	b=dtiweZjkFE0Mbg4e99p0eqhfJ6x6Tsz9n0NCLHVUbDZZ4hZekpA/icURUNLG5Sc36NIy7c
-	sd1qGwqpG9x2sNAMFTU/Pfb/qlbGYw5Eao7XdSDYyN1YRyVA7/l0IuXOYqcA105hJG20+d
-	OKpZPvn9i7lf2RZpqxYppOlW8SV6b8w=
+	bh=NqwyNX3n6I4CrrUkHGhE4+AJA2CTaoHex1bIbdlZVxo=;
+	b=gFROKAPZTWAu4Qrl5uzQcIBaeBVV86poxGn5C+sWKeXRzEfn+L4mmqicROxTyxbIlLPVbO
+	UtGJ2AMnnaY+wBfWaEKY7mF8/RCxwtR6tdWSCxSCiwxMPJL9kpXjrjM/LSEichpxS1dbbq
+	p9pcT5N4L2eSmlUOB5aDK0oFq/nvAGw=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=h6a5JXvG;
-	spf=pass (imf02.hostedemail.com: domain of xueyuan.chen21@gmail.com designates 74.125.82.172 as permitted sender) smtp.mailfrom=xueyuan.chen21@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3874781f6easo65841eec.3
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 18:55:29 -0800 (PST)
+	imf22.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=JWEH5lqR;
+	spf=pass (imf22.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.171 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
+	dmarc=pass (policy=none) header.from=chromium.org
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38692f62b22so949246eec.0
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 19:07:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796352928; x=1796957728; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qoA3pPf3YTtwZE3KVatgGXhrhwP2vbzOeHkZ7Y655qE=;
-        b=h6a5JXvGZQ18Va1N/FpL85AFvQ8Y9dZMKX00f7sDxnAOZyKh+dZU84lzALFIb5v7rL
-         I3EoTleVppqAfpXVfPJ9GFLx7Gs8M2rzOe2yuAqFcDCC3mgGgI0yZflGjXfdQ9mHfrAN
-         GdNfyA3slyMF80q5rXuGZE10NZhCc3oWzvpFxD+aVmcLGKxl2OOjO/RtcayRx73anfyh
-         z/5Wz/r/13IaOQ9sVG/n/TkwjbjXcf7fY8vTXjkzi2o3Ra+Qtt9T7AmPxpcg+St2SbOu
-         r2v1wmLV5g1iSNnVgqON31KzDysVm48Qmv1ReKaubebC2e80DpsSXyjuuZjzBC89jofv
-         T5AQ==
+        d=chromium.org; s=google; t=1796353652; x=1796958452; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NqwyNX3n6I4CrrUkHGhE4+AJA2CTaoHex1bIbdlZVxo=;
+        b=JWEH5lqRSgROgTXxRIjIkmB5Mad0jlVdOSi/p+k7Lx61rzpgApm+QtlAGgPKmKS4X0
+         U4kY20x/7DKOin7j9p+h9QOLca2DRKiyEwEeEAVWOmdflpaLizrRqIf8F2YbBazz8QHb
+         nhwRQiryDSvhl/xK4H4UaOjQ92+Z7QFJQf+/o=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796352928; x=1796957728;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796353652; x=1796958452;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qoA3pPf3YTtwZE3KVatgGXhrhwP2vbzOeHkZ7Y655qE=;
-        b=jvB60u1hWdRzWM0CE5jyqBusbGMNHF+tj3kVeq4l/qx2b0dyafREYHiE5nqxLtDrZp
-         Cqcq7EBwvfeJTXUojbqFuBwfvsjCLwVHydP84HqG/0QKGr6vIIpXOazBtVouECJnYqe/
-         euyOXZ1nb8ryYuR+UeIl2ru4/3HHd4HH1rTpN5zSxYyDWAcLXmg7ohUgHUbNParR0zxm
-         R5rYcVi3ASTs0LBfMojcSb7BKR3CWfplWcX3Cy26izDWepb2GyVuUIIA4dvQo8movIZ1
-         09GXUarIM2UgyGW9WwOUWEiYHTt+yx1D4Ei3VrAgoXX4sHJVRnG29rTvdiOoQTuMD//5
-         4g5A==
-X-Forwarded-Encrypted: i=1; AL+hErGIBs/J6623aWfcBGZYFSso2UEvJyMZ7E3Fqq31iC8g3H8Pr4GYjkEQ4sFXWiY3WqW7flZVp8SoMg==@kvack.org
-X-Gm-Message-State: APuU4Z9yr1jdiow7iJeCoLhb+k2lZRZH5gsmPcwFZMUKW7Hc3Yd7Md1g
-	IANkhaYjd6Z8aZkEB14KGqG+OSY3S0B5mO77agrrDPI46p0eZSNb5Loh
-X-Gm-Gg: AZFdTZdRDeZ79/rxdVLL7dlEY1cTNFSiVPpPXeraaX5KTJUsplea523X3O/eaVdP0MW
-	9hIVxWBoqsPlg9BpkFHTXXreq3x/oabvnkeVWKoKZztWxULBWrZRWEhJGfNbKIoeWQmQXq8GQIB
-	srXgtwbNGO7scbhBr7Xs3UwwmpjpIo2kSZD5snedxBPbnRzzv2WIYjTZqvC9TLEkmu73Ma1iZZ6
-	ziHWb4CVRmLcJR8vpXj4i8ODgcKoCttQ/gKKemV5PYkILUW+b0xV8XcZqxUKJHUPOuRnEhf/90z
-	GDwlUYSKySr3uxRLsGN5UpCu9oundapUf+d6QABfx2hsP35rM/j9gTV7FnS6Kidg7PAfueHOuXw
-	PIBxMMRgAiHcUQmTAz5DhTDUmUPsm03qJ7w2pyLIJyiljcIqDgORebFm+bZGBnzuPCg8ZqrQT09
-	fa6bfHMs/1QzSeuuY0LiD+nfzfxk6q4mMloO+fFVFoygAx6Yn0noSnb1jpb5f/As3I6KTYZrKGd
-	4q75jBg8M/jFO4y0m3/tpopfQZMLLubVpRJjUdMo7Hdc08jcLgwnoB5CQJD3/uKgr9tYXAdwLzJ
-	xvCkuQb+RM+Q05+fgmAdxKkZovWeCOTHMxdrW8ExXb0FNm4pN2DV8ff0tz8VGjhkCgU=
-X-Received: by 2002:a05:7022:b1c4:20b0:1b5:d170:5f55 with SMTP id a92af1059eb24-1b5d70a48dcmr1123916c88.1.1796352927192;
-        Thu, 03 Dec 2026 18:55:27 -0800 (PST)
-Received: from o6.lan ([2602:fce1:44f:115e::])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm2845218c88.4.2026.12.03.18.55.22
+        bh=NqwyNX3n6I4CrrUkHGhE4+AJA2CTaoHex1bIbdlZVxo=;
+        b=O9amsiXyFmAdHOGFa2KHdlUrFbvPk5wVNi95hBwgitoF0sTsXnaZeAW+ByJnfICsXp
+         /z/Upok0gUyDOFyF43vq0JHzAvfSbE+kJQX3UtJs+36GUXHYiDmvaXuJTAq+CxAF8jB3
+         v8K0NkBpk14373K40JF9xytmcZKc5G9tOT7Lc2YOBhBJxVs37rHU2JUCAGl7HOXn41QD
+         +aue3V68VDJHKWrgLmbVm3kZqNEzu+/k10EopX4tdMhK/TzD7Wx6YhitO7QpFnRCycLD
+         mquCZhXxaGyFXud9U/eNVJiaapG7ES3LRirfK+OhcHJaIWbdyNuVXYyT6h6izcIgjj18
+         D9kQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKSAqmLyltgGZT2YhO7Z4cUsdZDh+MOy7umvEhUS7KjjfT7+Oz8me130OZEIx7V+wtHfTSKeLL1Q==@kvack.org
+X-Gm-Message-State: APuU4Z8wHzNOTkwA79vhjJN6GVG6pGCBjl/ZR7hXAuFWMcllfH1JXdod
+	MxsIXaPNt8MVDqqZWQEVbnEMzTtcWgonCDwDVvwciUI/KENtcHTugVOiAhLZgwgwDA==
+X-Gm-Gg: AZFdTZd56JSZ8NhkOptE6H2MlRJ0HZ2uypEoSzaxBFpKnI0qmldVUJ2PuuWGrhv1Zyv
+	hfJnZ4fDITTfbObiRunyyf6k/5/KnG7YCwYD9rsfcuc3l/hyZNXKhJZFR1qiRfnRv4yOJegwn3a
+	pM8WR0nKSm9583t9A62PYNDHL1O/Ozhior06MYQRtrneYUz3TG23VB8oU9lIG7Wy5D5x1VORH84
+	LUV3yr3uKIcVidQgugMBj6KSo7SHQ5T5TCwzsGQR6pEwTKrpw88UWZdxg4REd71M944M1m84WaS
+	pYMMZKxX4HA+bKebFZSerw03QElEIPW0Z4azqLlccLCPTMHJ/oFL82a/xaTWkE5Tkgv5wsGvZ/w
+	EC749qADn8tk7VoZNGez2cF2y/A8DIevso15v30b+ZOpMu4rWnyAZcRsx4hYAuf7Ud/Y1KujYkj
+	2Ikkvn15XDKD4CWr6PvCwa9rerWkdYJfReM3yCugB0Bciklp2fhyQW2dZXartd/QsQIdg1KdjaQ
+	33VjNKhbhZQ4hEJOEccWaILPecEHU1iesmO8FIMRbr/RJ6jPWQ05Ytr5rEq/oUQCJbbAA3klj48
+	UTY38u8im1xs8rjBRt8MQFNrk5G8D7jVQBvOd3dwO6pTakhI30xjAEP4uVUr9UsEHqWTXOvVclh
+	1bCnKXJ98ibOLOqk=
+X-Received: by 2002:a05:7300:cf90:b0:387:44b0:fa6a with SMTP id 5a478bee46e88-3875224319cmr735464eec.42.1796353652475;
+        Thu, 03 Dec 2026 19:07:32 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:b1d8:8dc2:95bf:66b9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm2444758eec.21.2026.12.03.19.07.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 18:55:26 -0800 (PST)
+        Thu, 03 Dec 2026 19:07:31 -0800 (PST)
+Date: Fri, 4 Dec 2026 12:07:27 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Chris Wiseman <chriswiseman@google.com>, Barry Song <baohua@kernel.org>, Nanzhe Zhao <nzzhao@126.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
+Message-ID: <axIiYQvy__mo40sB@google.com>
+References: <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
+ <aw_SotsMY3wHiNcQ@google.com>
+ <CAGsJ_4yuP2KhSnPzn00h9qDSjqTcs=QXmQvCbNWUPvSF9ezaVw@mail.gmail.com>
+ <axDcRh5HUDWJQXfe@google.com>
+ <CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com>
+ <axDhwDyXvP7jRmoP@google.com>
+ <axDknU_Jp0asc1nS@google.com>
+ <18eda4bfd6c242a5.3137322e32332e3235332e313736.202733.0000sendgmr@google.com>
+ <axD1mD2liCtT5rfN@google.com>
+ <CAO9r8zMnR=RYVFPgkjN26rd0=EmkrXPZr4WMNueCOBBaK4UUVg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH 0/4] zsmalloc: replace shrinker with deferred
- compaction
-From: Xueyuan Chen <xueyuan.chen21@gmail.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
- Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
- Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Chengming Zhou <chengming.zhou@linux.dev>, 
- Xueyuan Chen <xueyuan.chen21@gmail.com>, 
- Xueyuan Chen <xueyuan.chen@vivo.com>, Nanzhe Zhao <nzzhao@126.com>, 
- linux-kernel@vger.kernel.org, linux-block@vger.kernel.org, 
- linux-mm@kvack.org
-In-Reply-To: <20261203101411.3609533-1-senozhatsky@chromium.org>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org>
-Date: Fri, 04 Dec 2026 10:55:19 +0800
-Message-Id: <179635291992.1911544.5833379956441668587.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Stat-Signature: jrxt9eprfouwaasawxgrwak99rh8oux6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAO9r8zMnR=RYVFPgkjN26rd0=EmkrXPZr4WMNueCOBBaK4UUVg@mail.gmail.com>
+X-Stat-Signature: q38tzg571dnb1m5aw5ae7qxd9jn5tjbo
 X-Rspam-User:
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 5913D80009
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: E3A8BC0003
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1796352929-334025
-X-HE-Meta: U2FsdGVkX198cxWwgn2R9y2LE2fBaeH4nfhrRbBnq8IRetk3B9pwqX3Vmj66QNZsGcnn02Esgq591WWiIjGUIrIuDpD9PvvLHIujAawkB6+t8oueEx0agpVXCiOZlGBw2oUG7KOXGtuIkT47gx2OjvnbobaE4CnkgVb4KeGnvk2JcK6MtpF7qieIi+37U1jEksC3yxtHeVrdkARKy+6tpjQW82eJzDQ8M6IhjByNq0+uZolrHX7uRWVXoLn/IXU8kP6QEyhkdB7AEYgSUh0WneE+YNn1C1enaBSDWOFS6efOrbP8CWpHd4Q+v1SjCxXChOeSJvxWcg09FZ0E8cEXy0HxS5h8TAamHFsI06OQ5Gtx6WD6kjtE5UxbyT3ooV7v7cGBAYppM1voHX2p9wLZ4PTCkEHxrZSMMpme16XeR/x4iMBelsPJJ35FC08QkqhXNkd4v4MTHNnzhFqKKdYAlPYHBb158Jw4WnLYf8qGXlqzrtVuhBXJmiFCXCoKqTJ5r+RiEIPg1OAD29rVfOQABP8kGR1PXCZGknKEjD6aTo2/2/pxjm0SBEGb9MAl2AfrGHooUqmXQkzEKI9r9sT8HvjO9C90GqjDlcUARU3jHg3sppBiivC4E/R5eo4+i/4Tfz8ycTE22nwBrvgTiX9uFXfHp9/N93ZvPN+xfJ//DQ6WD7Qc/+2YHH0bdDfE+Nu1Um6bkwuFEzU7MBp/vyfpbylc/1AZfCoxhQoLfmz2CWsPeUE/vjVS6WmDdZICJFwHOqXbL+QfRRLEIOnljPKWrnnCQaSkJygv0E91vW+9BIUmORls0xz3cE94bXqviNB9j9ctDI1Crj74MHIfxC0TKP1yAur989gi0UEj0FWeYjQ3AorpDlsvRLto56mv/bKeqI43540qtcTja90REaCS/V1lNO+HJ2pJY4kiY8+76rpkmWNQXX8vKzgYTv8dJ/W5Ut8TkdpcvFe2DMFc4UQ
- CwL7DWnQ
- 260jEvPG0zFU6kyAVwqXeDn08Lv9I8lQ827l2tKWlK/7EeyWvsio2xt7rGcOGGMDK1SwV5/vKfSt5nzgprgCVt6tFmbcQ2dUocxMt1cWsa7R12mZ6SIiaoEoVXOFpNMrqh+FyDz7pJEKQ3JWgwlCmYwYdfKnEc4ycAqwctHY6fKFEAVaTUYTvLW7I3vSGujWXpEYhfNC1yWrW4WfvRfy6u4F/S6wFmHF4FTwA3RISd9kecOAtqtYSgfFG1ghlgDrBY/MceE5Q6swWPV0uIGm2pAItqkDALklMggZnr8Mjkb66s/oguVg2Ln1b8zzR+Jlj1x9sz6R30KFkqVyMXbO7jbQf+MksgEGUsVJ7IBX2BQZdIiasz5jfZYuZ7Ac5vvo7G52VpByUHlSR56BFXJGlEfD/A8Fq/OaL9LDzB7TmoRbT+RNl05J9SQH82JPJJpPIA9SlktUl2eJnyMDXRjMGZW1YA5YljYsQzN2+QzcoOOrxJLkc0vtAh8gM4Bb2JZxxoDv+tvKIv/uL9dIQPM0EF33NiukOG4rSh5eY458hp94bjLHK71vbeJqhXMpB/fzdBIh3OZwhebYFeX3zWql1gW98hwefJK6HpJGk1pokm21FelHFwdRfzupGALA/5ulLRe+AR8R0syfiKZ9nuTKTe2TVO1U3HhUlexC6kuOHxgQe7j3qnKGN4VF7qA/y7JSqy/JWQEB+xhdBc656T0NkbZWIo0+VXguV+HyCLcS1QC9xfTR22RGUHfN1pGBcC9mfj3YUj3t1HGa9pi0=
+X-HE-Tag: 1796353653-64400
+X-HE-Meta: U2FsdGVkX1/QYlMLw8hAOZyaf396ZJI4swXqCWuA12VP3ylJXDM9aK9snOwK3nCV6+suYY1pvvmeWMF44id+ZTsQtOJmCGV/zVX2bcWt9FD+gdKmOGDhwa/5N1tazodHUalCLqZLS3N0JycVpMub9iRnxfou1h4E0MC1tirideCoPXguzldf0xLS2Z4RCr1M2QHCXdMmI2OpkFV15K3u2a3aPurUk2e+fSJkA1LWO7cjN28o/ApFJW6iiBoklw3qrAnDXvD0TudnpmQurI7msUxsi8gKng3WUl1l4UrSxXnAshfjxqBNQaYsFMu6XwGhOm2ZQB7qMRDviabvoJ/x5eoj68f8bi+9CMJ9GleZ41x2W8JTwzeuUOLjixH+xIUQrVREslXaLCdpRwkq6/Yc3Y17Vl1k94jMhnahZyj9nCVHRMbdPfxgF/CW1cE7tr/jEpM/UEkT2o4eWAgvk+vJGQWNw9GAN7kXdONfj/THafdiRUxjlDIahdWfZCt+rUk6ekiAqNVCNKb/na0SCSsdkvGxcc+ZPb0oBrytVBR2KqFNoqm7EHK7nQnBT9mim29aU0qTH2HhQ57bymWY+CScQG8Huhy88gyhZqZtLxIlosXVzRj1yGulspFerM0AveR+taIChZjgviYij7i/wMilI3w1waVniYL6sS3vLWaZ88yI5FiUHa3QXN939eVpKNM9yAu36//a63RTyW4BGXwuLp6Ga8CFYEJSG7QDZt8d1L4iyWdBVlveVRDMREkBCT7mhV7LpOWY0q4610wVCxhVM2gy2C8I3fNstcjpNVCcX5IlcoUMJcm7xSb0FQ6KnwsUrm4kZRgld6DILCTsD7xVTAshjUncrmNJwOUDDcc83G4EOcOPw2EeZjJRX3G/srWqJe95BCPtLPMjxxAwljWkHU4JfavpJmtuZDZxmMgIct6GBnAz+6CR0/lwz4p0IkyV0bG5VWkGGouoK+IlNqB
+ eE1fNHh2
+ 76e8Bv9Nb3rL2hTeHemRmiPHfbZHl30uaQZiYLAiQp11YVei5PS7hUpq3h3F7TXQX7zkeq42N4ptvOElLNt0kPyC37gkO8v+TOYAAnzKGHn3oH8gL+kqW6gyyZqH1/VpK/YX8U5Mi++rKMuVHQKAOZ/T50Zjh6GyF4tc8nljXKW39XMfTPu73mclockstYRfAF+ho4b0nC14QS+a8y1am/bCBdkyOtuX/+atdnDeSq/PvgQ5DD9y0c9NIJqaivXetXfphy3bVHrY3Qrtg2de6CshL5PSC3EdtaSU+/yv3fB7zZ1zVvL00FUyyL2zYTiaAYBoDRzeMLgEoqFzoN7PcDb0XlUAhFassMjZg093UDOx9jmQiww8ojAWIgwioBS0psLEJNW1EMpf1PeUScg34A+9BcclY1CLtxqfe1HR3uMQ+r7xaQf/6KG0Zz/VPCQqZqSuf6GLliguvw4C1JcDePiUmypItlpNd03yEMvcZMv1kAz25p0/TqY5aRgIq79nzuInaQNcS8QE0IdeIOyrkur7qors6DCPhKtJOAL0lAGP6jpYHj4Di35fN8TY5onzbb04jFtevWtAGlGBvgJdzJabsXoctFIgVOdc76IXMiwDGqocgyRtm+NMcv1Szaz+w5i/WkaIjIIS6TQ/WeGFr2hmItw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,64 +135,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-03 19:13 +0900, Sergey Senozhatsky wrote:
-> This is a follow-up to Chris's shrinker removal patch [1] and Barry's
-> Pixel 6 fragmentation numbers [2].
+On (26/12/03 08:16), Yosry Ahmed wrote:
+> > > 3. The 10-second timer doesn't know about memory pressure, whereas the
+> > > shrinker ran when reclaim wanted pages.  Not a blocker, just the first
+> > > thing I'd watch if the Pixel numbers don't come back down.
+> >
+> > So that 10 seconds cooldown is there because those slot-free calls don't
+> > come alone, usually.  It's more likely to be a burst of slot-free's and
+> > 10 seconds wait kind of tries to space them (burst and compaction) out.
 > 
-> Removing the shrinker avoids mid-swap compaction stalls, but without
-> any automatic compaction we risk regressing memory footprint on systems
-> that do not run a userspace compaction daemon, and on systems that do
-> proactive swap-out without hitting memory pressure (no shrinker
-> triggers).
+> 10 seconds could be too long or too short, and it can hit another
+> slot-free burst. What if we kick the deferred work by a smaller amount
+> every time instead of a fixed "10 seconds after first slot-free"?
+> Basically, if (let's say) 1 second passes with no slot freeing, then
+> the async compaction runs and checks the threshold?
+
+10 seconds static timeout was for simplicity, in current iteration
+I'm mirroring (well, at least I think that's what I'm doing)
+mm/compaction.c exponential backoff logic.
+
+> Also, does compact_threshold belong in zsmalloc not zram, so that it
+> can also be used for zswap? I also wonder if the proactive compaction
+> zram interface should be deprecated in favor of just tuning the
+> threshold to have a single mechanism for zsmalloc compaction.
+
+Sure, zram compaction was an initial solution, it has moved to zsmalloc
+since then.
+
+> > > Andrew, please drop mm-zsmalloc-remove-shrinker.patch from mm-new for
+> > > now.  Once we have the Pixel 6 numbers, we can send a 2-patch series
+> > > with Sergey's patch first and the shrinker removal second so git bisect
+> > > doesn't hit a regressing commit.  Sergey, happy to carry your patch or
+> > > rebase mine on top of yours, whichever you prefer.
+> >
+> > I think your patch will go in as is, no need to rebase, the remaining
+> > work will stack on top of it.  I guess we want shrinker replacement,
+> > just need to figure out what do we replace it with.
 > 
-> Replace shrinker callbacks (now removed) with deferred threshold-based
-> compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
-> configure or disable it).
+> Might be better to put it at the end so that there's no intermittent
+> regressions. Not a big deal tho.
 
-Hi Sergey,
-
-I wonder if we could also consider cross-class reuse to reduce the
-need for compaction.
-
-In my Pixel 6 Pro workload, I observed that the 2048-byte class
-grew by 3.5 MiB within a 2-second window while other size classes
-had about 125 MiB of compactable memory.
-
-When a class runs out of free objects, could we try allocating from
-an existing zspage in a slightly larger class before allocating
-a new zspage?
-
-This would introduce some internal fragmentation, but might reduce
-physical page allocations and object migration during compaction,
-without changing the existing zspage layout or the allocation fast
-path.
-
-What do you think about this trade-off?
-
-> 
-> Link: https://lore.kernel.org/linux-kernel/18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com [1]
-> Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com [2]
-> 
-> Chris Wiseman (1):
->   mm/zsmalloc: remove shrinker
-> 
-> Sergey Senozhatsky (3):
->   zsmalloc: introduce lockless zs_class_can_compact()
->   zsmalloc: add deferred threshold compaction
->   zram: add compact_threshold sysfs attribute
-> 
->  Documentation/ABI/testing/sysfs-block-zram  |   9 ++
->  Documentation/admin-guide/blockdev/zram.rst |   2 +
->  drivers/block/zram/zram_drv.c               |  45 +++++++
->  drivers/block/zram/zram_drv.h               |   1 +
->  include/linux/zsmalloc.h                    |   3 +
->  mm/zsmalloc.c                               | 136 ++++++++++++--------
->  6 files changed, 142 insertions(+), 54 deletions(-)
-> 
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
-> 
-> 
-
-
+Yeah, probably not a big deal.
 
