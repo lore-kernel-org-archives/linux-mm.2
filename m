@@ -1,164 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D1F3606A337
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE117606A332
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:48:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dK0Sl+0Q
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d1bGc/lm;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d1bGc/lm
 Received: by kanga.kvack.org (Postfix)
-	id B17886B05B2; Fri,  4 Dec 2026 07:44:29 -0500 (EST)
+	id F179C6B05B4; Fri,  4 Dec 2026 07:48:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AC7FE6B05B3; Fri,  4 Dec 2026 07:44:29 -0500 (EST)
+	id EC8356B05B5; Fri,  4 Dec 2026 07:48:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 990DC6B05B4; Fri,  4 Dec 2026 07:44:29 -0500 (EST)
+	id D6BF26B05B8; Fri,  4 Dec 2026 07:48:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 6DD186B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:44:29 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C5E6F160319
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:44:28 +0000 (UTC)
-X-FDA: 85506269016.06.1E0458A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id E13C640002
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:44:26 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dK0Sl+0Q;
-	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D27F16B05B4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:48:33 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id F0B23803B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:48:32 +0000 (UTC)
+X-FDA: 85506279264.10.0E7AC46
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	by imf07.hostedemail.com (Postfix) with ESMTP id DC4C840010
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:48:30 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="d1bGc/lm";
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="d1bGc/lm";
+	spf=pass (imf07.hostedemail.com: domain of bdas@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=bdas@suse.de;
+	dmarc=pass (policy=none) header.from=suse.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796388267;
-	b=Yca4ziUvZvxsPPwuabsQzHopgFEy5vm+s+zumzlU3416F8cRvDkLVobOzCquAcwW5zfvHy
-	TsDWmJsUmW9DsnzxBZsRsaUiw7uFERtUltLAVzSiJzJi3DpUiN7fvce35R38agWu839rV9
-	ulIoGkhucNiT6WSJRJfeczVfu1Xw2p8=
+	t=1796388511;
+	b=aoFZEW7aZVRZVTyXDUgHrUZ4tSp6sYnYdJtadJxQlFs9xQns9OjYhTfDHPWl/0K0pgtCvB
+	FjYdl7KorXICjc5jjUTY8ZVAXc/iFHWMYEnQB/ZT1g3JDcNbKULBHCnf0R2XFFjw9zKMTK
+	a48kAv+TsjVOuCi03zcFUgszaGXxwTs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796388267;
+	s=arc-20220608; t=1796388511;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3Mr86YiMbn4CxC+ZFAJAmhBn7Tj4BhEIMas68K0YmN0=;
-	b=UsEeMsbOspDWscD0RXN6VSn7GYLIWK1bWTUIWitN0XENrUQ/m8CCmnFQOxcAYDC90ZrwbM
-	WCAueUdnokGjBK+fpZjr4aRcX7eWtVtzcFGmZdmvYFb0qIXYVCckxwu8iPfToJf/GbwnVg
-	pkwdDSt229wGLGXnVUCPfuKRU4LDcz0=
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=y1vWjxuS/hwdIexX04qJjU5FZbYmiU+76ZD2cZVq4Zehitb4SRJWcgXY2af8WJ3IHF/2YT
+	1L9F0rHCX0EMRGthF+C4SCijO2gb9Si3tbkSFU7iHj35G91zjvS6g3SL06G8CWkQP8rmjI
+	+QB4FWO7+URTWzB586/G/eJI5TBB+WI=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dK0Sl+0Q;
-	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 21560462DE;
-	Fri,  4 Dec 2026 12:44:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D13251F000C2;
-	Fri,  4 Dec 2026 12:44:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388266;
-	bh=3Mr86YiMbn4CxC+ZFAJAmhBn7Tj4BhEIMas68K0YmN0=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=dK0Sl+0Qz4b+j/YP1MNuLbIVD4KVWfx4xEIX9nfWx6YT2o22w58auH9URQyJGvSaA
-	 +eazcOX+7EZ0mNVuzeD6uhG64JBA9wF8jQ6NmWLfc0Ot8XTx4ww1UV89W6w2xa5mSH
-	 Nd4C/QRyGOFZTDrHMQhBg69OTcVR8Td/CECU0M+PNmhk/elXbirM0RDwxqxohnhBHz
-	 nU0IQywR1awalfxacgv4f4etdXAUybOJ5FIKGFURMkWiRrPWsyz6Fto1RnCbltEJsV
-	 MjRkhrvxEQO/hqsyBMeM8KRZO5KCLzWFfx1B5mJHf3lnEqaHZ2FX2BXaZAj0N4uBRB
-	 Pu0B/IpmQh2Jw==
-Message-ID: <d39209f4-7a58-41d4-aa15-9871d58f91fd@kernel.org>
-Date: Fri, 4 Dec 2026 13:44:04 +0100
+	imf07.hostedemail.com;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="d1bGc/lm";
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="d1bGc/lm";
+	spf=pass (imf07.hostedemail.com: domain of bdas@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=bdas@suse.de;
+	dmarc=pass (policy=none) header.from=suse.de
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 6CF395BDC5;
+	Fri,  4 Dec 2026 12:48:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796388509; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=q5uA0qY4YD6Spy737v0zFKVPwOg6bRGOnD3+IS8AT6RahPUeYXMT1QkdlEv1fO6clUNlLr
+	cuAwNtD5IQTVDwODVOd81J2TmjpJ6UMLeqpLTprVKRsio2ajTkl/z6PZv1w52JsaiZedgk
+	uCLE5qzdVdO/E8aVNHFKqqb8sJPnJn0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796388509;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=d1bGc/lm+1bkbdtB6KR6Myc2lcmFoHRZGwF+q88N9vJYZdaPCsvTxsg2TBoiKn7PLiEq4K
+	h3sp1p5nU3xhVwDg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796388509; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=q5uA0qY4YD6Spy737v0zFKVPwOg6bRGOnD3+IS8AT6RahPUeYXMT1QkdlEv1fO6clUNlLr
+	cuAwNtD5IQTVDwODVOd81J2TmjpJ6UMLeqpLTprVKRsio2ajTkl/z6PZv1w52JsaiZedgk
+	uCLE5qzdVdO/E8aVNHFKqqb8sJPnJn0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796388509;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=d1bGc/lm+1bkbdtB6KR6Myc2lcmFoHRZGwF+q88N9vJYZdaPCsvTxsg2TBoiKn7PLiEq4K
+	h3sp1p5nU3xhVwDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E0BAF1342D;
+	Fri,  4 Dec 2026 12:48:28 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id i7gjI5y2Emu3XwAAD6G6ig
+	(envelope-from <bdas@suse.de>); Fri, 04 Dec 2026 12:48:28 +0000
+Date: Fri, 4 Dec 2026 18:18:18 +0530
+From: Brahmajit Das <bdas@suse.de>
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: Qu Wenruo <wqu@suse.com>, dsterba@suse.com, 
+	linux-btrfs@vger.kernel.org, clm@fb.com, mason@kernel.org, david@kernel.org, jgg@ziepe.ca, 
+	jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com, willy@infradead.org, jack@suse.cz, hch@lst.de
+Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
+ gets dirtied
+Message-ID: <axK2WiBIlr-a0_HR@suse.de>
+References: <20261202041853.4184717-1-listout@listout.xyz>
+ <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
+ <aadde5b8-a825-4046-99fc-985bb1d76511@suse.com>
+ <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 28/32] mm/ksm: don't convert a shared anon folio into a
- KSM folio
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: xu.xin@linux.dev
-Cc: Felix.Kuehling@amd.com, James.Bottomley@HansenPartnership.com,
- airlied@redhat.com, akpm@linux-foundation.org, alex.sierra@amd.com,
- alex@shazbot.org, apopple@nvidia.com, ast@kernel.org,
- axelrasmussen@google.com, balbirs@nvidia.com, baohua@kernel.org,
- baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, bigeasy@linutronix.de,
- byungchul@sk.com, chengming.zhou@linux.dev, cl@gentwo.org,
- clrkwllms@kernel.org, dave.jiang@intel.com, dave@stgolabs.net,
- dev.jain@arm.com, djbw@kernel.org, gorcunov@gmail.com, gourry@gourry.net,
- hagen@jauu.net, hao.li@linux.dev, harry@kernel.org, hughd@google.com,
- jack@suse.cz, jannh@google.com, jgg@ziepe.ca, jhubbard@nvidia.com,
- joshua.hahnjy@gmail.com, kas@kernel.org, kasong@tencent.com,
- kraxel@redhat.com, lance.yang@linux.dev, liam@infradead.org,
- linmiaohe@huawei.com, linux-cxl@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, ljs@kernel.org,
- manfred@colorfullife.com, mason@kernel.org, matthew.brost@intel.com,
- mgorman@suse.de, mhocko@suse.com, muchun.song@linux.dev,
- nico.pache@linux.dev, osalvador@suse.de, peterx@redhat.com,
- qi.zheng@linux.dev, rakie.kim@sk.com, riel@surriel.com, rientjes@google.com,
- roman.gushchin@linux.dev, rostedt@goodmis.org, rppt@kernel.org,
- ryan.roberts@arm.com, shakeel.butt@linux.dev, shivankg@amd.com,
- shy828301@gmail.com, sj@kernel.org, song@kernel.org, stable@vger.kernel.org,
- stevensd@chromium.org, surenb@google.com, usama.arif@linux.dev,
- vbabka@kernel.org, vivek.kasireddy@intel.com, wangkefeng.wang@huawei.com,
- weixugc@google.com, willy@infradead.org, ying.huang@linux.alibaba.com,
- yuanchu@google.com, ziy@nvidia.com, zokeefe@google.com
-References: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
- <20261204063227.646753-1-xu.xin@linux.dev>
- <3234ff7c-e264-44c5-bd4f-14f8604e0cd8@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <3234ff7c-e264-44c5-bd4f-14f8604e0cd8@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: hii7c3zssefqqfhakdfsqbccxy64ntnh
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
+X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: DC4C840010
 X-Rspam-User:
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E13C640002
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796388266-329476
-X-HE-Meta: U2FsdGVkX1/+HnMh8mCddNHkpfuqXX5gY/6M2zLrmINIsyVRgWRDd4AfuDEq8F4XQQuKsQ45RJBXRFFniKVpLDIDyRDknVfOMvj46xcp7kRjKkF9W59X7m04SC8z9d4pkewBdPMWiJEfCXI7vtXVWjfy4rT92gTKd1P6Y20AuYkz13tRgNH/pxL/Zydn3L/DTXm/49JkwRybUBHzGu1OKZd5pHsT+eKiQ6cnDlf9aYC+4KAv3tmLgFT1BA+A29+f7uSnATGwOjlf5+lJOI648G4TTmvxZawEZH/+ouKKKj5lCc+XNRsHJT9apfjOhMZRAJ6hxhBbTLpsRb4T7zqXYvkXQ6Ks/LHnzeZMPA53Wiggd03jbBi3bTFP3fpzxefHxH9UqLSEkoyg0uvV7M05OPUTzkVbJJst/gOfzADwvDPWIjZ8A5FT1KePdCHFmShF0vAIPHsZdvakLXTffka+fqP7/zl7SLUfKxt0bGMkQ3t1KzN0nJvUZH1Adwwjvmelf6N8yzK0ADlscS55fEh/j+/Lf68CWK0lq5E1A8t81V2tkF4eMDdl+zUe31T9LVjbFNKn5RGUmQQgFsbpy1JguvOC8xEeJcxeiV7ijWBKA0D4jEszv0pNmpRP0TCVvcZrkl3ZdUavkNqpLbmfhDjCfYhhfSgHDm1xW/MzH1HBC3WjM/iTS8yflvuVGtlaeYNK4jbL7l4LxYjmMIkx8JdBsdP/bLnnik+pHeW/RaigMfL2EwW7So2FNv7t5oJjlMex4Ldm3xAgZRwk2ExMnW+j4rRU1+qUa8lRPKyxwtED2O/yRZFjFd61kBw/4r3mWaLBEnasgDV0tcvvLpYoXrISD1GXX8lpM3lTgtEK0lEHC/3D1xb2qbBjr0srDIIkuxjmdv56AuIGrmmwcHmSpnjQTfXk4oXZytLDyckea6XGaEBM+0T2Zd6eT3z/fpVxymJmxJEJQeNlWbDozLQC9DD
- m+sAZFAa
- naHbHtvb1MxZKLszNbKV7ESFIsjrNnUxcZrdPynzgD4Ns+VfWudvRDZIba8vx5wVi0DPVWbrsV545Dtpsmom+IMXOMTDjiSOB1+a+MByKKAvxaHvwUzaMlAxnedEBFvRR+NrAJ3fT7OCUtAXgY4hyKJ61MNzWaU+EBWw9z7AG2ZVG1ycfYs+k7DjJTqSc58PcmR8iEgwj83291iFq0Nwn151egbBGBKQBPglWeJ4vllel7TG5wzT0g3ZnK6qlqF8JtkqCR8V1LA6T7HzoKbqFgDcu8nnbqQ0CPw4Z+O/8FQQ/+HbkRdnOEVt59WCKyUjI7VMsrJCnBVZLv3ANKB1fmgf+Ejn2brHUHE1SCUBNqDHDJzgYXJ+gs19Hx27z7HnRvDmSX7xWcxBJln6Z0Zfj9GW97AywVGwv7MW0jBoF99n0E7JDR4fEfpjquxaT/SdpW75oGoOW+7p+gat+Ip1PwlEDHQrYLbQUZhR2VUMQ/EM+2l8ApKf0rV510X9noMEy4FcerJIEyiiCoYLkmGMMGi3VNonQgpxSYoLTVt7J1htu1NK6xbR5Kn97Mw==
+X-Stat-Signature: wjt7ziahayp9whyzpapn469zhzk4tn9w
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796388510-820632
+X-HE-Meta: U2FsdGVkX19IiNQPtUYqwttJl44k3Eu4/+FXcnJJvHFEAMsd2XUT8638aLmSsBBF/9gb0zR/b6kBL9lA4NH96TMvAbzRLN+UeQ7I0FTDk7YkxyQw3hhwdrUP0g9Tb7eIbPUBe4zmWFlmUYql6mEWaCeI1+q5UNfXmujYUv9Rp4fuFeMg1qiO3lItnDBEu5iEYNnQq8v4NBNf8VRFsWyNGd5iSNd/1/0i5ui+VCQN7BiPj1USXU2gg9iNruvBfINuZRNgCT8Zpyo86fqe+ITuJo2D+S0iXltD+lFFW1JuG0U8VgiNBaTEGSWsVNZeYgZTBvAHNf1ylHFKTllfkXw2DLw3Okt0x6N+Lu+XBa499fJR5mdmfoj9rCx7XBdWv8GK+1Tj8Tj5FW5GLXpEpTglIgDHcf8uNmi+OOd2Zi3btXjosc3S1dSSPdGSXW/603L9VdJ5u7YP8HL5dCQ8Og1ssIEXxj/Bl6Vl88HlDuDr+lSRxSHh6wEqY2Pf7akp0RPmzIZu6DLe4j/DiNofdkOWHo6rmJwXI7M07I+P14nq/l/xPg3Iy/qzzQGkDMLf0dC1NuKj/gEJV8ZQyeWyDynRCAlq6mcyb83wiTR+vkO7K/uL7YU50NXypEsVBmGqdzbrnsWm7kLxPEloxBoqtvCjdIKrIiSAT9qMc2EEwOMFxy1DIsWiC2jwB3poASLKzikel1BuvR3W88vcEAwosCd/dwfy/9cHWtqi3syLpxgA6+qbc5Vp4nh/TlO5nmj7kTXmsdvnpvtugdo1ADp3qNA1VjpofHvihk3Ft0g4rskvC/5Ji/j7AA/NtBE/br/6AKTTExFBE1EFW2vBohCCM935rnscVRiWbH/2Os0cQs3PaydLcH3TL2smy+jjRLunrFubz1kqpAPu3K5AlTkq08Yn5rbzH7ie1EYPsWMxZFM1Bq4s3MZmCHr/mJWkujWJqtu+MkJT620+zSbIa2j4xcQ
+ 7TEeOYQp
+ D8CnJ/ET5dvuiub3qdrMiJ0RwAn2lPzFVb409XnteQDW1V2x4eRPPMsYJgUvcHMXWRyG4Y2smYDmBaKluVpQyCvF/i1QayOEEGi0VwwN+nIaR7W+CEWw4yF3aFiNEnAx9le07eepKJ/C/89B5i9XwciXbodSVTEkB5JAIkeJzj3R+1lkivmpQGyxs1jrWmQThMj65SqklEMkIrz9uOuCVUFrdolqTAAXDB6X/jpFUS9L+SfQOGgxmMN8AeRzs3hSMp/jIP4z6NBRBRz0EeGDdyb2uf7kcuV4RnBGXWxTSYIZAkjXyWAeEGqyALF/AUUT07+2g2lg4ShanAu1VDVTSkTbxAC8PatlBNuAp8GwwpE51BQBmgb3K3BRa/idRoSK4Nl1YtmWB+QMde4++u3Q+bW7S4hDgmEVZkBNjZ3XZ9AXNcnTER9scTO6I94uV+zQA2xz5+PzYcVnWYE2kehFvdpVBWMKSwJ7K4ffIBIBO3te1C4fpnFL8rtf5KlPjuE2sreGb9Cs1CMIddLUrBvzpsyuqrcW29gn+srpoTFnv4Kagfu1y7VbneTiscBuS5ihjCArhNIqqDdYuJKWe6kpo6LHRgaU9Jg48Ss0gBJ9Dqc1p7x4AFOAZvaT3GtUfDfjbFAxzypr00PLKqnwxeLFOQ35xPn3DK4qeeOywwqvuJHnS5rk2uEBEynkNcMXUGhJ8KiCwp7oYuEzwnPZbaQs+SND94ssTECHumZRdLLeDsK3J+SsES8EgOtoKTdU2b4HoyK4jeOaEtIcnnpGr1TKn8xFrSgeL9Wbjn9fdwmFsycIJQ6Q=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,102 +150,97 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/4/26 12:06, David Hildenbrand (Arm) wrote:
-> On 12/4/26 07:32, xu.xin@linux.dev wrote:
->>> So far we were under the assumption that only VM_MERGEABLE VMAs may
->>> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
->>> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
->>> rmap walks) relies on related properties: for example that a KSM folio
->>> is always mapped at rmap_item->address, also in child processes.
->>>
->>> We ignored one scenario: turning a COW-shared folio into a KSM folio in
->>> one process will make all processes mapping it suddenly see a KSM
->>> folio, even if VM_MERGEABLE is not set for them.
->>>
->>> Consequently, rmap walks can miss such folio mappings, resulting in
->>> the KSM folio no longer being reclaimable or migratable.
->>>
->>> Worse, if such a process calls mremap() while the kernel is migrating a
->>> KSM folio, mremap() moves the migration entry that try_to_migrate()
->>> installed, and remove_migration_ptes() will not find it at its new
->>> address. Once migration frees the source folio, the moved PTE still
->>> holds a migration entry that refers to the freed, and possibly already
->>> reused, folio: the next access through that PTE will hang, or worse.
->>>
->>> Further, if ksmd scans the child, rmap walks will not even find the
->>> parent's VMA: the child's rmap_item references the child's anon_vma,
->>> which the parent's VMA is not linked into.
->>>
->>> Let's fix it all by refusing to convert a folio into a KSM folio if it
->>> might be shared with another mm. When merging two folios that are not
->>> KSM folios yet, try both directions: as long as one folio is not shared,
->>> we can merge.
->>
->> Hi David, two quick thoughts:
+On Fri, Dec 04, 2026 at 10:05:49 +0000, Pedro Falcato wrote:
+> +CC willy, jack, hch
 > 
-> Hi,
+> On Fri, Dec 04, 2026 at 07:13:08AM +1030, Qu Wenruo wrote:
+> > 
+> > 
+> > 在 2026/12/3 23:58, Pedro Falcato 写道:
+> > [...]
+> > > > When the read completes, the folio is re-dirtied without notifying the
+> > > > fs:
+> > > > 
+> > > >    bio_release_pages()
+> > > >      folio_mark_dirty()
+> > > >        btrfs_data_dirty_folio()
+> > > >          filemap_dirty_folio()
+> > > 
+> > > FWIW, this sounds like a variant of
+> > > https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
+> > > (which I will respin soon)
+> > 
+> > One assumption doesn't meet the current code.
+> > 
+> > >  - ->dirty_folio() relies on buffers/IFS/etc being attached to the
+> > >   folios. It _cannot_ attach them itself, as dirty_folio() cannot
+> > >   block.
+> > 
+> > Iomap is already attaching it:
+> > 
+> > iomap_dirty_folio()
+> >   ifs_alloc(inode, folio, 0);
+> >     gfp = GFP_NOFS | __GFP_NOFAIL;
+> >     ifs = kzalloc_flex(..., gfp);
+> > 
+> > Either it's already a bug, or we won't hit such folio without private for
+> > the non-sleeping routes.
 > 
-> thanks for taking a look!
+> This is, strictly speaking, a bug. Per Documentation/filesystems/locking.rst:
 > 
->>
->> 1. Dose refusing to merge two CoW-shared folios might reduce merging
->> efficiency in some workloads (e.g., QEMU)? 
+> locking rules:
+> 	All except dirty_folio and free_folio may block
 > 
-> At least not for QEMU. QEMU doesn't really share its guest memory with any
-> children, and fork() is pretty rare in QEMU nowadays.
+> I think currently, de facto, it's not very likely to be hit[1]. Mostly because,
+> for writenotify filesystems/VMAs, you'll always trip over ->page_mkwrite()
+> (marking the folio dirty), and cleaning will always write-protect it before
+> clearing the dirty flag off the folio.
 > 
-> QEMU sets QEMU_MADV_DONTFORK, unless for qtest (which KSM doesn't really apply to).
+> [1] I _think_ there are ways to hit it, if you go down funky folio_cancel_dirty()
+> paths.
 > 
->> I' wondering if we have another
->> approach instead of blocking it, could we store the original folio's
->> folio_anon_vma() (and linear_page_index) in rmap_item under the folio lock
->> and drop the addr check in rmap_walk_ksm()? That would allow rmap_walk_ksm()
->> to find the parent's VMA even without VM_MERGEABLE or after mremap().
+> > 
+> > > 
+> > > > 
+> > > > If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
+> > > > touch any btrfs state, and the next writeback calls folio_invalidate()
+> > > > on a folio without private, triggering the above ASSERT() in the
+> > > 
+> > > ? why is writeback calling folio_invalidate()?
+> > 
+> > If a folio is beyond EOF, we have no need to write it, thus can go
+> > invalidating it directly.
 > 
-> No, having KSM folios in processes without VM_MERGABLE is the real violation,
-> and we shouldn't hack around that.
+> Why would you not rely on truncation itself to invalidate it?
 > 
-> In this fix I keep it working as long as you don't have two pairs of COW-shared
-> pages. If something is already COW-shared, it's effectively deduplicated already
-> using a different mechanism.
+> > 
+> > Or is there any better solution from the perspective of MM?
 > 
-> So really only what's disallowed is converting a COW-shared page into a KSM page.
+> My understanding is that the truncation logic should correctly handle
+> the semantics you want. 
 > 
->>
->> Or does exposing KSM folios to non-VM_MERGEABLE VMAs still break too many
->> other mm assumptions?
->>
->> 2. If blocking two CoW-shared merges is the only viable option, it's deserved to
->> explicitly document this limitation in Documentation/admin-guide/mm/ksm.rst.
+> As for the GUP problem, yes, this is yet another issue. It is known.
+> ->dirty_folio() implementations cannot assume the memory allocation will
+> succeed. And there's no possible fallback to "failure to dirty a folio".
 > 
-> I think this was just one (of multiple, I'm afraid) major oversights by the
-> authors of KVM.
+> The real solution (in my series) is to simply not discard this at-will.
+> invalidate_folio() seems to be yet another variant of this issue.
 > 
-> Let me see if I can come up with something for the documentation that doesn't
-> sound too specialized.
+> For what it's worth, I observed a similar issue in mm/truncate code. I don't
+> know what the correct approach would be. Keep the private around for GUP pins?
+> Reject the truncate altogether?
 > 
+> (I don't think it's possible to do this last option; keeping the private is
+> also weird, and I don't see how you can possibly ditch it after the folio is
+> orphaned)
+> 
+> -- 
+> Pedro
 
-I ended up with:
-
-diff --git a/Documentation/admin-guide/mm/ksm.rst b/Documentation/admin-guide/mm/ksm.rst
-index 8968ae3f55c0a..079db28bfc5b4 100644
---- a/Documentation/admin-guide/mm/ksm.rst
-+++ b/Documentation/admin-guide/mm/ksm.rst
-@@ -27,6 +27,9 @@ KSM's merged pages were originally locked into kernel memory, but can now
- be swapped out just like other user pages (but sharing is broken when they
- are swapped back in: ksmd must rediscover their identity and merge again).
-
-+Note that KSM might not merge identical pages if each of them is already
-+shared between processes as a result of fork().
-+
- Controlling KSM with madvise
- ============================
-
-
-As announced, I'll resend this series in a bit.
+Just to note by mistake I created v2 a separate thread. v4 is at:
+https://lore.kernel.org/all/20261204063235.1033893-1-listout@listout.xyz/
 
 -- 
-Cheers,
-
-David
+Brahmajit Das
+SUSE L3
 
