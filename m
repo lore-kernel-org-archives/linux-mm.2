@@ -1,90 +1,161 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E756B606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:56:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83611606A339
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQ4faqgr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vBnQqLeQ
 Received: by kanga.kvack.org (Postfix)
-	id 046FE6B05BD; Fri,  4 Dec 2026 06:56:46 -0500 (EST)
+	id 8B15A6B00EF; Fri,  4 Dec 2026 06:58:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F39F86B05BE; Fri,  4 Dec 2026 06:56:45 -0500 (EST)
+	id 860686B05B2; Fri,  4 Dec 2026 06:58:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E50306B05BF; Fri,  4 Dec 2026 06:56:45 -0500 (EST)
+	id 728956B05BE; Fri,  4 Dec 2026 06:58:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BB8F26B05BD
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:56:45 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 51545A7C13
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:56:45 +0000 (UTC)
-X-FDA: 85506148770.10.8406F3D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 9B8CD40004
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:56:43 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VQ4faqgr;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 4484F6B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:58:35 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 441231C3A4C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:58:33 +0000 (UTC)
+X-FDA: 85506153306.29.C87CC81
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 6D959120005
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:58:31 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=vBnQqLeQ;
+	spf=pass (imf29.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796385403;
-	b=U3sJClvMj8x1/KY+4drGBJCejahLxWMnIJEgkrlQH0BRFZVm7Jvlz20aNWTbySqmrtERHS
-	WUo001Qr//8GPsDToKlAbu1OL8ABZskht+Fv9wkCRhvq4lscR8HBxKg93e9LUDZ9fqKP5B
-	tXv/asrCWaQRRcRxyXECc2weR85hwOc=
+	t=1796385511;
+	b=F864V5Sh0NXgQ8xan71t5bl+9jdXrKQp+q2wDuZ1L5I9Zj/2PwBHeLpiDp9r9oWdsQRZSu
+	VCwq/CHsPtSWIOcVVheCcVmVfUkW+I3jV85wL3dbNukv0C2yQfk3RX0aHVbBHPFFIKPgZM
+	5oey5rMuLdfUmQ1uqqrQywj6YQrV8Hs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796385403;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1796385511;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4C6uD1E4aBt2Xq3I9o7lxyrIMNhslnPX9pkFe+EVYks=;
-	b=oYKPpaQqpoRoHHTd0gHlIRvOc/3cy6fNq3e58XHnxJsjAG94G7b8/HjF4UVgOCbUUJLfmK
-	dcMNZ5W2AocnRifiaJgrdpWup485h/tEqb1Cne0JgCKA6LwWux0PRAu1G2zeyFviBIY3M+
-	YouAUC3gH8k5p3DWCmtDldaz/Q5mhKY=
+	bh=62h6+STNa3szCy3HrqwHwAFdp6PerEEVEzS9QoC/f9c=;
+	b=WoRxlgId3HJYvpJeC2bbMn3PEIM/HZJWdO2JCQoIdEyRPgODF6qQtet98HGOUSxcgh1wxP
+	tFKXHYs4momm1E+gdh7RLcpZAL7dJ8wCLXH1ie45ZgUuENNWGgjxyb6/xwuyLlqGy23zWZ
+	oNIUyy3tQLH4O4oQuOHangAL/CtwOBg=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VQ4faqgr;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7EC3F460AB;
-	Fri,  4 Dec 2026 11:56:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9801F00897;
-	Fri,  4 Dec 2026 11:56:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385402;
-	bh=4C6uD1E4aBt2Xq3I9o7lxyrIMNhslnPX9pkFe+EVYks=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VQ4faqgrE77aqJzxtJJoHcJ0xiNKr6iZcOCtehkzAHiQT6pbeMt9aCj6hcjgncQiE
-	 wragk2B42uwllUQhWy8jQ8R8Ke1EmI9aPTxsSm/q6oR6JNvvvW70msmF48xnYDH6hI
-	 3K8wANZHgJjA4Ov63tFiQ5hxcjDaKz3SiwofY8pmarHQ6oSZAV6zYePCETLUOcEiWx
-	 sw4Nk2vq3+QVGv5OOITVwOV2ciK1VrGLSN6ozPqgQt9x5r7FhTgBlqHcmCqXYRgxPX
-	 RpxjI9H3uLk4gubboviXQye2WY6/GDeP/qBtOELw7d4fvoBzXYIZqnRQffAU9I2m8r
-	 P4Y9jj0HPTUGA==
-Message-ID: <sashiko-outbox-249738@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm: kmemleak: Keep full physical address for
- OBJECT_PHYS objects
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Wiehler" <stefan.wiehler@nokia.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261203115429.2383861-1-stefan.wiehler@nokia.com>
-References: <20261203115429.2383861-1-stefan.wiehler@nokia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 11:56:41 +0000
-X-Stat-Signature: u5h6bx8c4fwgojmsyrau8pojsnz7ferq
+	imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=vBnQqLeQ;
+	spf=pass (imf29.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so5732585e9.3
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 03:58:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796385510; x=1796990310; darn=kvack.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=62h6+STNa3szCy3HrqwHwAFdp6PerEEVEzS9QoC/f9c=;
+        b=vBnQqLeQWFL6fdpQLHUoAfhy5JgZyfrHgDUzhmqhKqFYxF+g3n7wzWvRqReY+Jiw6C
+         vU6pibugRbkoFFNVPV8eVIdA/MsVjB8WZNX5rPl3A1vY1bfbSLEaiwcEY//dl5hcZkZ9
+         1H7ixT9xZPqjnGPhVviK5y16vVEZX/Z8i1/Su75INJVPjBwv1qDPGuib/Y47ldyRAMNv
+         +ldaPp55aHNBGKTyp6xb4SbSCMiH4y1DWFBnlm61qCpvMHTV7FSYMTzMCZ6CI1y8pK2W
+         JWT8pd8S1SBcwAseU7+hSFJMKq5wi76gTvHs8M5zeI16lTtc/vhe1c6VD9LLMLkVZMz4
+         94Yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796385510; x=1796990310;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=62h6+STNa3szCy3HrqwHwAFdp6PerEEVEzS9QoC/f9c=;
+        b=dwDHh8LZ2PK+fvDwvp6DiC+5xvlU4v2PKQPHsjmYkXKs9uxS0MoU8GVElJJucWALsg
+         bQiBTSHFZI8P59IA7z+wLAY3q2GMj+P57/m3h7M8fwM7ONS2jaBq2cBj4zqpRRorba8s
+         P0OgXOUzntJ2/U7U1FkGBXlVZd+v2MLdbyjLXwtPMD+jOh5d56khpTTn1OaOj5uHzlui
+         YiNlOwFjkP8AvkgYkMBnbY394xajzpl5t95x0s+nA9nxh4YyhWAVK0z5W+Ea21/9Tthh
+         a3+JSxzXVlGjw7kZLPbq4sNdKMnKxls5FnRMmmj1hkhVICuS/JdF68LnF/OWxSh5WZpl
+         GEcQ==
+X-Gm-Message-State: APuU4Z/fJ+JeFJAwk9dDZHBnHeE1KBrxnSHofyuJLcY9+SZlCw1taj19
+	BiAc4Px9hMTdoGRpjmu48c3LzBdQQTvbAlSFD7OAMkYk/6XKP1hBuZSK
+X-Gm-Gg: AZFdTZdxkFB2oXBnYRWmSnE+9qwb/3k7uyyi8rAeWG99p6JpjolXd5BpyW6CQSi1PIf
+	1anQR/DNXG5TTUYOa2THeloCWuA7CCt0ju3HyhpoMecPvZvJZoL2avOiMLuMu2z27Fy1AA4n559
+	N2RalA3V+EQG3HgRnh16rpFu3nzxOaZRY017hDHbjfjMvRHfSvHA0I4PRPb4mYMv/tTdsRUhtMZ
+	SzLuBfMmfB9QTsfxQgwfAsviuZ9bp4m2ga5G/O0XiMqLiORVNCyIXmIMEdN8Il/ebbfwR4WQWiw
+	kXK5mjF9rmKaoc+ItQQ3b9wlbcJa9ZYT/3x3WxdCUFVhyCt5UIkz2hKNHDOj1kFRs0MKF75ffXm
+	9k40PIajQa7yoVku/bZSfup2KOLKG+R9FoAebHgVdExacWNsDHfgotMNKZfTU4WF3zDKtZ+TcKj
+	y1JhYonR/7cqd3ZhqPbcTr3Gh6y/g/zqaLyOVVhpxzNgBMo9nJR3uqMOvB8iv7SHB6fHdlkgdH9
+	9cyEPLmh+WmMZTZv/MimomGJ9vDRlJBoroYpEIjl668S2Rs5kAtQN1gedmoN+20YQiR40JOVlOe
+	RUXyJy7i1MUqFBUMAOQ7KI2M3Kosm0Z0Otas+ZUJnSoCgprAVQDZT87PNe7zXqNnFs4k6v2Grik
+	7
+X-Received: by 2002:a05:600c:34d0:b0:4a1:e6a9:4086 with SMTP id 5b1f17b1804b1-4bbeb602533mr30376805e9.0.1796385509866;
+        Fri, 04 Dec 2026 03:58:29 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm48432435e9.3.2026.12.04.03.58.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:58:29 -0800 (PST)
+Message-ID: <01912241-753a-4a89-bd8d-49c5a870be3d@gmail.com>
+Date: Fri, 4 Dec 2026 12:58:26 +0100
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 33/35] mm/hugetlb_cgroup: track in-use folios per
+ cgroup
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-33-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-33-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 5n46ec783oap5c3t6g4cm5o7ns5d57wh
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9B8CD40004
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796385403-971918
-X-HE-Meta: U2FsdGVkX18KChwbcELTGnoosP7RoM0J5JbfwlmFvbMvf9lARojkyxnV7rOSCj3vr7dThNXCChMSy4LTX91tgOlFe5yeTaZLawpK2vho5LIPWnu6R15staSC+P2AAaaWAij3lLgwnuZFJrA52rQVyoJDavmCiJEIM0EJ3mirWrbwd7jQnh3qOmHdDyi9cUWmktzY93Z4AyV8DKLPixR+7YQC9h1adImjq0pNO2LzVAJT6NEArti+9dui670d49Pg+Rw+LiaeQgfOwr0Qc4LU+35R2UyTFpqQ6PSM7TwKy6DsOCRtDPEVgyVI2FHQlYcKLfBXSCcvQy4fP/zNaVk5HnFcnnDtRTUR519IOTHut8qDw5zFxsEfLmLUfFtQZREIYhk1N1yY1V+yR7MLfQfMR7fzrQznDYSJX+qTGja/+cKemnAoEqz0kpZtmfDlo7b9fTr65hp9z7Te+ckh4zvMaL87/SJzBxmXRumQThSMuQw8B6t6ovB5wsKgYFBrmm4NizVO4gGyHAp2CyP3Co3Xb1eho86ZYW+Uc3cT30/dIi0kJzPX7WSrl1Zc2gD7HC9Nn1e5JqTUKmu7OP2BOcANo7L4iRzTeI4w2w9aseeE5Vk+94QT2PnG/C8n4+/X5OB/RRoRwFvH33ETU27HfZAqLOyYE7IrOl3prm/u/ox6mbFi6cFcNt9lqmiflB00gs79tAE94Np6f2W393lXuyo7YZ28Uo8xerjmZH2siYAZWYrtepHIdHUYVpYUsTBjscV9/uHIQVvfZ0eCiyIdWUnVvfm1eNiilxYIrrNyYC161Ki+ucGcnVs79Ss1a3XYiPPp2ygIGKOl3biwXRnVN0BC8v207yym2CfJEHCpeFh4N9tKQbh0wDMTKYNNKKRMtZwsRVTQPBmRmoZb6DhHguvpBq2P8ReGwtNbl1eIagrUXpAIP9qCIXVo15+TbAgRA3xy5qCqVaBCR/i6IF06nMx
- lKYJlA/T
- taRvPnQ3uwPdXrpoxCdTJakJ8C3M1tCxgxIB960Q42y7Ud+DFSy4bTJV0TxtTkwUfEsjvmIZBfik1tZkl1XDJ8ANGS3BMCg+qex1HN4tKeW3gs8830kZ1XZpAwuKkx40a/ha8Zup/DsiDI2wGL71O39Tdee6fH3IkTTX0rZXmBSG86AlQlZUsw6PnufKL5HefNqJSZkurphn6YIQtvgnhK1VqkUt8Nwb+zUReszsqDU5jWD5gDNPxFZmHWpVBcqi3gZdN7rBU7dM4F/iu5iu0Tm0zttsYZ99P+YWBy6x3nedf0QvdikvGznGNyKUyJqlzh8tCCGdcAkJArT9UUeBSGVpx+tlxb3lzB1N+I0u5+6tzrtycudp4o2u3tP+HqprqTMSFsdFO9ucGC/JSkCt/CXsJwNqN7mRjpQxzWEzHVoKoe5eDqp3GhbKjz4OJdTziiqSxOoROwAjjEeGEMmDDCzMBXYgNWFBlMjlVd3umi+9kBRA3nLtcAJT7ApaYwZXqjujLQ5cR43CZ8WBkAoxuCEovVr7zzxbY+mpnhk18AXRSIJavVlv3jtDD2SbjZdQ7Pqdk43c6vYI6ZNJ1k2VxYyOcpK7hQPPJVG9Leer2pCFli/6or1CPq3Up+3l9XDwitCPo5ILmTBC+v9g2UKPkawRHYstfm46/428uRBfdFXptrNZRez4iT28w7aDGxpntRdk1Riq+gbSu6j6kqYTG9EZYFVvcDNMFXs5wTenvxtSQzNG3oaVwHO6mQdLTIskG+Eymlfv/Bbj9jDRSdwrdkRX/RWOb24SDfVndbRdftsZ99GgSCYLHZLAwib9hngIrLvkMYLrl6tG5Z88NcT+0QiWxyzPPAQ8lErTlb2aJ00pULms=
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 6D959120005
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796385511-212655
+X-HE-Meta: U2FsdGVkX18Thxd6WpZHRg9eBvHPscGtImd50zPar4CoqSEFuA12G7/YJM5CnZ4uBF9PbYIUpNz6EB/epEpn6Scg/Ifqx5f2n+Vie0kzps3g/MW9b4c+MPKL1/1GFSEe9H1nPO+efR6cuouScupVw5aU9fuN+SolmVX6cC6g6er+eoF2kmQ7JeARNdKEwitEAxAvzWoE2+zZbKP5wk2PEP6bz6xb29zHbL69p1+vH4V/5A8VBycPj0Ff0HepYgTmvMM0In7bK1HSGVwn8y/l4mAQgbgm/Alu9v1PiMfKMK58U/6Jv6xtHnYiYzDvzaUiNiF/2wdZpoAscWaN8+vvs5RLPcM5oiUpjNbYLL6GFreq+5MLV8X1+NUU0EKLoV8rSuX9bqrRNCKv0RdQ1Ugm9+fn1oKu6wO0OLUi0fREOD3WUMhdAI6qidl7Fid12rD2Q7gy/31KA00bCRdTZnezCHwSeJe9Oxah9WOSJzm9Yz0a9+AHSGyyIXs0TOGZSKAmjN3witPl2rqnQQavncgdcsqI3UI6z7C49f0YQPlKmlj1sXeYN+upweGZEMEkmRK59s3W0xdHGryXbgA5HhIH0v+zQshEmYgh0ceLx6RT+ZdQBMGzEFkxOToHUyz3S09TL9fs6mmzB9yp4O8IE3sada/2OpxNZaEE32tDDPWLigJBuE9RX3H8q6PQDqkeKlUiCxNIawSY9C//Y3Ys+GHspuSOO1nxXlzA70SV5LqTHKcc9cS6LowdOJcCI7quskDJVwLM8VnBOSEV05YqZ2QQMjnr7pp6sUYu6h4zqEtq76PBDNRCEpE76u99YrUUtvOYlj8unSVaB2u48tp7+u9R5/08oHGqEx299QWDsp3zIVzlaFOB9Pci3M1/l3E4906lPUfjZYohwrfA2OUWKmaRAbgkZOdJTKxOayimZGAXujV5KJHbRPdKnJ/cyBktbsVNoNyJ97uq6o40ZZw+lyE
+ s8sN6+nE
+ 4u5io/qZn0J10zbjeInw4a/xUSoudYjx4YMdIHZ6dMyXM19oKPDH4BcWlibV7/CbKa8pfwxP78CBwGlcWSh+2XB8e2jiptyuaumf5LybzZMcX8WR7ZeS+1T4qhOsUP2UfN5LDYLtEzrUo+WHqzF/ahkjxjYoqSWtEkfwPG7+uR5oJC6n03H4OWUooMZN5oEPJqeZuOHrPOEOvic3MuUvBlxO2z8aeeiC+WEopMfC++4mEJMCu9gbHI9XIKOUILHGOsEiKkUQ0ELKEEyoLTu7ceM5CwhE798Xq3lMAp0ZPHomS0wEnQpHvEqboZffNHD3jmUCn1ew/uzTYDDZyNSXTYx4aAzQ4tbfYh0jBTfIXTE6vSNYA2uvUGT1/pfSIHQOlYh0Et3aqRHyfWkKF1+Rr3vdRZ4iVl5SuddXk9jP1AWMxn41FjZw/QiYQdR0YI8ywPo1jHST4uQZ28to8RuZ4DasJS18gLW9Funh1CaXNbeCY+i9qftI03Csgu3tcP6A654nn2XeC1h1eJxP9gK6gqeZxCLdftpFuWgv5iTAZv/vKewt07qkMC3C1IuNlThGSeFfD9w9J8QctYbZ11Pd8ivHJwoPKXKwl4H5/hVIwZcBRaUmw2bxYitnfm6XpUzz23ubT2wrGgItsy74jmzjvbCvTE0lUhEVl14ohhTmf90OtqmgM6+dCPa9CfVcpA7so4POlggrk8svld8cX0YfB6eEpnJwUObp3bLd56MqMFMImc/ptrMPAIgqHPyN8UNdwOTTOiDsbRZmX4/w+wzYMuxj9W7pxILS6BLmpO0fq3lAqdhfwe+K15JMdXLNuCLMrWs7l
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,105 +163,39 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm: kmemleak: dump_str_object_info() truncates >4GB physical
-  addresses
-- [Low] mm: kmemleak: missing Fixes trailer for commit 0c24e061196c
-- [Low] mm: kmemleak u64 pointer adds struct padding and 32-bit lookup
-  overhead
---
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> When offlining a hugetlb cgroup, hugetlb_cgroup_css_offline() walks the
+> list of all in-use hugetlb folios of each hstate with hugetlb_lock held
+> and interrupts disabled, to reparent the folios charged to the dying
+> cgroup. With many in-use hugetlb folios, that can keep interrupts
+> disabled for a long time on every hugetlb cgroup removal, even for
+> cgroups that never charged any hugetlb folios.
+> 
+> Let's fix it by keeping in-use folios that are charged to a hugetlb
+> cgroup on per-cgroup lists, so offlining only has to walk the folios of
+> the dying cgroup.
+> 
+> Process in batches to not keep interrupts disabled for too long when a
+> single cgroup has many folios. Use batches of 32, like reclaim does with
+> SWAP_CLUSTER_MAX.
+> 
+> This has low urgency, as it only matters with a lot of hugetlb folios;
+> let's not CC stable.
+> 
+> Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: add lock checks, add HUGETLB_CGROUP_OFFLINE_BATCH, simplify
+>   comments and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 42bc9a7add9577059db2423f9b06da1b825a2889
-Author: Stefan Wiehler <stefan.wiehler@nokia.com>
+LGTM:
 
-> mm: kmemleak: Keep full physical address for OBJECT_PHYS objects
->
-> On 32-bit kernels with CONFIG_ARM_LPAE, kmemleak_alloc_phys() and the
-> other *_phys() helpers pass a phys_addr_t, but kmemleak stored the
-> address in an unsigned long. Memory above 4GB therefore lost its upper
-> bits. At scan time the lowmem check then compared the truncated page
-> frame against min_low_pfn/max_low_pfn, painted the object black, and
-> skipped scanning it.
->
-> On our KeyStone II setup, the unflattened device tree lives in a
-> memblock above 4GB. Every pointer that only exists in that tree, such as
-> kobject names, property names and fwnode links created during
-> of_core_init(), was therefore reported as an unreferenced object.
->
-> Store the object pointer as u64 and carry it through the object tree,
-> lookup, create, delete, paint and scan paths. Virtual addresses are
-> still untagged and cast to unsigned long where they are dereferenced
-> or printed.
->
-> Signed-off-by: Stefan Wiehler <stefan.wiehler@nokia.com>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-[Severity: Low]
-This fixes a bug introduced when physical addresses began being stored
-directly in struct kmemleak_object.pointer.  Should this include:
-
-  Fixes: 0c24e061196c ("mm: kmemleak: add rbtree and store physical address=
- for objects allocated with PA")
-
-> diff --git a/mm/kmemleak.c b/mm/kmemleak.c
-> index d84c1e2c30478..428e2679dbcef 100644
-> --- a/mm/kmemleak.c
-> +++ b/mm/kmemleak.c
-> @@ -144,7 +144,8 @@ struct kmemleak_object {
->  	/* object usage count; object freed when use_count =3D=3D 0 */
->  	atomic_t use_count;
->  	unsigned int del_state;		/* deletion state */
-> -	unsigned long pointer;
-> +	/* virtual or physical address of the block */
-> +	u64 pointer;
->  	size_t size;
->  	/* pass surplus references to this pointer */
->  	unsigned long excess_ref;
-
-[Severity: Low]
-Could this use phys_addr_t instead of u64, and place size before pointer?
-
-On 32-bit SMP architectures with 8-byte u64 alignment (such as ARM EABI),
-putting u64 pointer before size adds 8 bytes of padding, growing struct
-kmemleak_object from 116 to 128 bytes (+192 KB for the default mem_pool)
-and pushing size into a second cacheline away from rb_node and pointer.
-
-Using phys_addr_t avoids both the growth and 64-bit arithmetic in
-__lookup_object() and __link_object() on 32-bit !CONFIG_PHYS_ADDR_T_64BIT
-builds, while moving size before pointer eliminates the padding and
-cacheline split on 32-bit CONFIG_PHYS_ADDR_T_64BIT builds too.
-
-[ ... ]
-
-> @@ -593,7 +608,7 @@ static void put_object(struct kmemleak_object *object)
->  /*
->   * Look up an object in the object search tree and increase its use_coun=
-t.
->   */
-> -static struct kmemleak_object *__find_and_get_object(unsigned long ptr, =
-int alias,
-> +static struct kmemleak_object *__find_and_get_object(u64 ptr, int alias,
->  						     unsigned int objflags)
->  {
->  	unsigned long flags;
-
-[Severity: Medium]
-Should dump_str_object_info() and __dump_str_object_info() also be updated
-for 64-bit physical addresses?
-
-dump_str_object_info() still parses the debugfs dump=3D input into an
-unsigned long with kstrtoul() (and prints unknown addresses with 0x%08lx),
-so on 32-bit LPAE kernels looking up an OBJECT_PHYS object above 4GB
-returns -EINVAL.
-
-When widening dump_str_object_info() to kstrtou64() and
-__dump_str_object_info() to u64, the virtual and OBJECT_PERCPU lookups
-should be skipped when addr > ULONG_MAX; otherwise object_tree_addr()
-truncates the upper bits and can match an unrelated 32-bit object.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203115429.2383=
-861-1-stefan.wiehler@nokia.com?part=3D1
+-- 
+cheers,
+jose a. p-a
 
