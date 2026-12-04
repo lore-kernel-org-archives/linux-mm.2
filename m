@@ -1,93 +1,118 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDF1F606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:14:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03573606A32F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:16:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mrk8baYk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=etoNHD4P
 Received: by kanga.kvack.org (Postfix)
-	id ED0CD6B05B1; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
+	id 251126B05BA; Fri,  4 Dec 2026 05:16:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E816C6B05B6; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
+	id 201A96B05BB; Fri,  4 Dec 2026 05:16:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D96806B05B8; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
+	id 0F0D76B05BC; Fri,  4 Dec 2026 05:16:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B509A6B05B1
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:14:42 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 41BE21A030C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:14:42 +0000 (UTC)
-X-FDA: 85505891604.05.81EAF53
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id A2D22100007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:14:40 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mrk8baYk;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E44126B05BA
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:16:34 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4AC52120304
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:16:34 +0000 (UTC)
+X-FDA: 85505896308.06.CEB176B
+Received: from mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 03D63180009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:16:31 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=etoNHD4P;
+	spf=pass (imf06.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.44 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796379280;
-	b=KO/N4Rdywp+3hQLVNGYNLDUe8eVpEKf/Ed7i+voMBq2bmYztOH12i2iDVDNqCrhXwUrJcW
-	XuciDvZJuFhKYQqmq8VEMLhJZgWiWVUzcZJYMT1JYJHwhlFgDeYa5Rz+w91rPzfg98JDTG
-	FAMlbvtT2qNQhvCCwGiLdbgPeWAwCEE=
+	t=1796379392;
+	b=VTEMK25vsYrHxjB2cnT6BGyGWX5M9dRXjdzPCCmp/ohkxJqZUqaWRAwYxj3VFABskz8Wo6
+	T9ovmIhklIfvKrmo9CHmI6Qc8jDzqIBY6Gif3Ptb0rdg+CO6/2ODNJGi/kPXCLXNgZoSW+
+	qkcgPn6gD3zl//4pGgvhtD2OajiNQzE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796379280;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1796379392;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YmW4ZDpdxXtJ4fFSy6jG5570SDNKkJvwPYHkco1+m+Q=;
-	b=nc+VY6SWN4bs3gvUbqONcj6nomKxzc/JbsKe82QsQpxAESmAKgAy1Zx8y8ePKkMC44aII+
-	NNrnjpmO8i6m15+iprgL1EgZqWmaoP4XP3mISZu4nJGUqh9+Ef7VqiUqyGvS1uX/t6DzZg
-	x5mBuNphxL17/Tpf9Cmg8qejEP+b/Sg=
+	bh=fU0Z8jf4eZNOJyl2oSa5ubOPUmWJf+jfeWkqojeRgto=;
+	b=STKHlH2spTPyMLopuLTArZvOueWzBCtgEuVmZK1YZ5nN32awaa3UVk6A/dp2kbBvE6p456
+	pmq/HQMXUjf6HKfv7wxgF+FfUyfiRnArZJ3pWL6dR1lDQGtcTuLywk6u6dGoNZPnxLMOE1
+	v87KYv3BSTUF4JWcyS/C7NSSIfexDhc=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mrk8baYk;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EA5CA4454F;
-	Fri,  4 Dec 2026 10:14:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D0671F000C2;
-	Fri,  4 Dec 2026 10:14:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796379279;
-	bh=YmW4ZDpdxXtJ4fFSy6jG5570SDNKkJvwPYHkco1+m+Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mrk8baYkfzXAuxMS/k8tWZ+HFC/QDwwtPiI2pvE4v/pd/SGIuBPHGTqZLOxolY+VO
-	 W+7ZTutgyIUg691ijGXFxyoQ3EFdl9U3kpua2kIU8MFfkvXQhMOnEcj94F/RzaX6s7
-	 iCJfwl7NJvIXt7XgY/CQD6SDElIlUB+fthdIVwkpze7xWVvXjcuvPN6KnC01682eKe
-	 g/DmvU2hj2K2C97cOcPCRyUnbQ4wC9sYvM5twbnPNZRPlLWANMd45ek4Mkz2Tm9cxu
-	 bYm/AJenmy3Mk7G/sfNKuWBW6KI2N89znASwcNaKyw8XKW5lKczWp2C0sCdrsoAgdJ
-	 qRIdcRCCWzScA==
-Message-ID: <sashiko-outbox-249582@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 4/4] zram: add compact_threshold sysfs attribute
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Yosry
- Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Barry Song" <baohua@kernel.org>
-Cc: "Brian Geffon" <bgeffon@google.com>, "Minchan Kim" <minchan@kernel.org>, "Richard
- Chang" <richardycc@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Xueyuan Chen" <xueyuan.chen21@gmail.com>, "Xueyuan
- Chen" <xueyuan.chen@vivo.com>, "Nanzhe Zhao" <nzzhao@126.com>, linux-mm@kvack.org
-In-Reply-To: <20261203101411.3609533-5-senozhatsky@chromium.org>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org>
- <20261203101411.3609533-5-senozhatsky@chromium.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:14:38 +0000
-X-Stat-Signature: 4aayha31qdx5kp95d4bxa8y58zbtrz3o
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=etoNHD4P;
+	spf=pass (imf06.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.44 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=73LL5/KS/GU8SnzADJRkyvMRuDJgrZWJ4lsz2EBUVWY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796379390; v=1; x=1796984190;
+ b=etoNHD4PIcuEKnla7Id9CFgKQOiIjBKjU6+XsUC6Qy3IpQMBhDB2cBdyobcvOOK2zWxk2Fw4
+ V9RDAWpmgCm8O+uEZDwNUtO+agwtP1SUZWKrt7gJHxsRMoMnwlQ3xPJhUFUDD8c0XeD3BkUbzKQ
+ ys8O5x9WQYTy8pHLAT++LYyA=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 8182b6a715d1fdb4;
+	Fri, 04 Dec 2026 10:16:30 +0000
+X-Mizu-Trace-ID: 8182b6a715d1fdb4
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f68eab5f-a8a7-4c2a-9b34-4b5649d66750@linux.dev>
+Date: Fri, 4 Dec 2026 18:15:58 +0800
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 05/19] mm/mglru: make generation page counters atomic
+To: Kairui Song <ryncsn@gmail.com>, sashiko-reviews@lists.linux.dev
+Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>,
+ Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>,
+ Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>,
+ SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>,
+ Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>,
+ Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>,
+ Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh
+ <ehab.ababneh@intel.com>, Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>,
+ Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>,
+ Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>,
+ Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>,
+ Aveline Noir <jm5905938@gmail.com>, damon@lists.linux.dev, tj@kernel.org,
+ mkoutny@suse.com
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-5-64f81c876c15@tencent.com>
+ <sashiko-outbox-248471@kernel.org> <axJdeK035BMK2hE_@KASONG-MC4>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <axJdeK035BMK2hE_@KASONG-MC4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 03D63180009
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: A2D22100007
-X-HE-Tag: 1796379280-802255
-X-HE-Meta: U2FsdGVkX18Iw6IPVGHsdFYWb3JYAgD2onEd8Nb0wIwm2RJbZTsxiownqr9nYGYwYpzy3VDiZmoLizQ15w482v0X/hvukX6dSMvt7G6PmaiTCJEH5GJy1RU9KSWuqot1dFTKkxr6zXgV/gEFzDtbznmmb+29QuilCbxJxGe8NYuBts3qarUVgd/l0nEHgG5BFHHXRG/MDsxTKcL3jb1cvWzfpVPcV3611BWj/Q3T0BI5TVEeWc0N8BWDTxwvCirGcTeJedysBiuoO1KOOYNm7uRGX6xlL9xcUw4L+ggp0zHexrs67jq0DjQA8aWMuwWSEqurfve7C21i8c6OEM4VDEFRoTYpSZxhcq92BuRfgJDX7noW7PWVH1XCYD9wz8K1nJ8ErADrb0YxmPtwTW4BaYv23eTFPSegdWqXsZs+uZO4wg5SWozoj1tL1rpreHyit/T1tuzixp/pq8+doj8kH5C8v1TtOofrcpWnwAesIiWdpw44IZNeVCdGnINNMqhGtrVZeOQNyios1MXBngYhpM/TQSzpmcT1L3Qe9Smaq5NN+oHOa+xTC0Od21H+guso1Mrx1TdRNDq3TdPZQy4XPUG/J3BY34NEKg7p2IFTwAHC353qx8U+UC4Lq9WIO6VfwHdIIP4FosfKa0AE6TCTQPiWiCavJiKk6o+xMHfj/lC44chsVFXg0rY1T0jI0O1QqLyWvF96i79o+JCRf5zjor/vA0FXjOr6todBSTUstpRggzsIcjNnj0ELgv7Lx72yop7zS/lFiBEkTacBDJA10KJVf5ASV48QC9dX6ge7J+nyilwQooFiLl9JwZSTeARRnYzFAvnVcPTKRaAs7Or+u+c0D4i/Z5x2xmXMmcFhF72baWN2j8zZKEINWD+410zMPNblUDt0w4c+cFAHJQUZztzD58HOd9HtbcU+03WvC0tc/mL200LFL3miOm2G9y5NuMo4zoHy4ToUckb6mFi
- PPgfAHC4
- MO8ItUQCQmiSbiTelBj8I4eao+VFLl3VevGL+uLdlMHko/onr8qnA9pmwEbI7kXzk9ur1ngiyO16IfxLjrkfj61jV9Gr/FHI11/1YvKesIfjO5fL53GjBSJ2Fu7AkvjLHR9waUOoW09zj4xFZxQl1sYCoTF134ZIcAw6cZs18L+rXkGHo2Gma7Ctyc6S50IQz2coikaluE30BPZIzht7whSma0A2dtkDEgMomu9GLRJQtglQGF3EVPDq3nYKrU3v3fRhHs0yVrhzb4rdRjPdW4AgFZ4pZDdkl8iqFy7y9dLayfPXUCzSmEmT1l3S61m1AfhRpde0TvYOb3aB2/3GaUMNaCq8NKriNdvU8tFCSX9t2Z43dFFyFV7i5gyiQnxfYICzfRRfCA6B+YfCdp34729Dk6AjP33z/XXcXV+uVBsNytQAZ30wlWDlBL0U1TxQse9a1SKqHVOZGqtlwIwdjM5fFE/wgj28fQz+yldJjFV2kZ6AFF+2wcGS5BiESqcTMlAo639dP6F9uFXoUk3nTZyyyud02EGBcy5d1Bte1ndHF774mpM0fpt6y/4fUrrGXze4NfV4nAuHLjZcM2xQj5Jm+HBOy0qpoepswiFWNmWcYctE3qvEE9EKDK728YeyBC2MOafyXQZXnCao9Y+iuvXET+c9M78eU/WZyLSSPjYVsd8xPkDbLJEzh9s7h6r3IZJhf82mhZVQFwfKNfId0CfbWgbOTQPidcRKXYUjoosczsIwVJD+wuQGflzReW4p6KIHgiK+VV5Z4UtGOdbNAmqqHeVny4XAh75Kdl3IzocA6huPAIV7jdSpPJ8+YCdt+LE3H4s8nsrfQnQ9ZWcamvizivm+feNJVgHXzbGyEBkJ2bV4jjzPvjHJbDWa2r+CIds71G6duYTA+hVFsLjDocMuAQICo5U/UMDFrqC08dsw90Rj0LW0XlDrjaA==
+X-Stat-Signature: iuzg3pg7e8xn5z4e3ic3dqdcyyfyrwp8
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796379391-865893
+X-HE-Meta: U2FsdGVkX1+ZjJVASgLYaZpw4pbmdDPILOvMMF8XOX9P94jcFV+85Aj1DutRkPmoSCN3x1nKQzyWKOyg8yJJfTZH2338AUeayCHZq1bG7mXlftirEoee6js1MKZXUypNmWwRH/aCEbZ14ZAy1iznTdzEEfLMWhPiSkT/J5QCZ3r08V6NRCBQltCk/2+WAl6m7O/3tITm4wYSLZzlEGWunSZBd51inmZAj/Y5PbOfD6M/TNLKGQpmERiQKj/XnVGmyLiXgpA+/XJ4/k4kNY9lCOjgcE+LlNp2mKqo9IBn1MgDPALi6M1OVCSX8xp32zrwXKolWEak/bVGlVJv+Yrw3NJQMIA0CvvIf9Gdhah/dNLwbu159AVKZfUTin1TqXNwS1qjjyt6giRp2Aju9Z9qs+ryiAbE8y9KHaMQ+7HWY0ww+qZZipUMXEAlSLazVXeNnqFq7VuZpupayC/0oxBUCJzR6tOYG9yfAxL4v8fNlnv9EEHfz3NiqWRRvImVvY7q3EewQgtzciK/sf0xTXELsPbG0rqbuMQBzlKRl59rT/+EkedJG6tLdIe5f/G2qq/cYKfJ0EbCyLFBqFiLsD78zdnPqrhG6NEv6yc7KyCJzew6Hv8lzSOux1WLZK6UKOlmzkGFKIjqMtgrWtFGQ19w+UZqTzweKYhT/BGB/7fLagBsaEC8oxgctaZFQLUJuQXaQga4QHWkx1kV+T0EAnKYFsw6uIupSgzRbIZum84CNyKrk6eA0R43vnJ2hHiC1YrqJElNwS0TKw2Ss8Q82+GGK42/5suF0vPiJtr+KuCqWA2zB2Kg5HnMM2YvvfqDRmOE7cukABMfn7ssLfQJ3iC1aTafhtu6QIAuVPorhQWN8QhW3iGBfxDU3I9LNqAPOLjxzhSLvAIHOBBMl0H5kM0dzpcubjTM9L6waUc4OCT/q6h7JQT0uKZk7TTGGLildjIieIg4jZZQESPMdFG+TCC
+ pCY6UN3I
+ CtBRmL1DG5treau8DxGqWdDsJ0+qjKr4bylSU3voHmgmDc/qGIQWzWTin9Lb4WRNgAuSOT+mf9z2RLlSmGrjlR3IRjQBNqvIBTdk+tJZQ8yiKxDzKZvcz0cjoQYuWvM4D+gizj9pJB0lhwFdmWyLSqzF6uDNbH3Ye3cRDbVjfbkHLZKP8LaG9T6yZaIiqOo2nEv81NxSbHtmZrelwbuZIrSX/gHpY7/MIOioFpoLyL9p3QGF9MoMufOo0pK7Yo1RXReKLhadbpGIZpU7IzlH2wPtotPpEDq0L9CGgj0okUlu2bSLzBf7I5rvPTyljnWRqvp8NWd2YTPl+LozHb4a/mOESiv6vdqemyk1Yo4bUyJv6maNgW2l8Gyf3jV7K0sBkTZqddDtZlDPMDO/yWrcosNDyW/dhD3L/2PEEuQBY2Dki7r5Gkt1uq/mFspiZVIsnGiKlgOZRG+ucgHP9ets6hqVIXsxMxA1KtbG4VmvQ88TCafQgCYUxIanwSozPixJH/70PH6WEWNHW1BPPdZsb6sGanGerUGcnOzSaQ7Rk+9oLSFveTrXLA0j9iToxyZ4OP/nBtvTJxlcSZo4ng9wgC53KlbPuxwcXkunHlQULuB4E+c8/UwttIPn589iWMVRPwg6IwKO/tgyEIttXAzvvpEs/ktDAPhRK6DaI5qUfO+Y3zA5ySxffR1oBCVxQ7HD02MoNTyWFdjkxmEazEnGBJfYJ/8ZwZ3Exmx6bCixDOYC4GPfzO3nJEWQWYQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,52 +120,52 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] zram: compact_threshold ABI doc uses internal macro and omits
-  valid range
---
 
-commit 45192552c92b313d87a6a0c3bbe74b27e88a52d9
-Author: Sergey Senozhatsky <senozhatsky@chromium.org>
 
-zram: add compact_threshold sysfs attribute
+On 12/4/2026 3:49 PM, Kairui Song wrote:
+> On Thu, Dec 03, 2026 at 07:11:35PM +0800, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Low] mm/mglru: commit message omits prep context and upcoming
+>>    lockless caller
+>> --
+>>
+>> commit a2034c75d6befdcd48b6458cbf4699dbb663c968
+>> Author: Kairui Song <kasong@tencent.com>
+>>
+>>> mm/mglru: make generation page counters atomic
+>>>
+>>> No feature change, convert them to atomic so we can update them without
+>>> holding the LRU lock. A temporary underflow is fine: readers clamp a
+>>> negative value to zero, and the counters only need to be eventually
+>>> consistent.
+>>>
+>>> Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+>>> Reviewed-by: Barry Song <baohua@kernel.org>
+>>> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+>>> Tested-by: Andrew Morton <akpm@linux-foundation.org>
+>>> Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+>>> Reviewed-by: SJ Park <sj@kernel.org>
+>>> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+>>> Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+>>> Tested-by: Tianyi Chen <hi@tychen.cc>
+>>> Signed-off-by: Kairui Song <kasong@tencent.com>
+>>
+>> [Severity: Low]
+>> As reported by Baoquan He on RFC [1], should this commit message state that
+>> this is a preparation patch and name the upcoming lockless caller
+>> (folio_inc_lru_refs())?
+> 
+> OK, I can update the commit message by a bit.
+> 
+> And BTW isn't it a bit too noisy for sashiko to keep reporting on really
+> trivial issues like this?
 
-This commit adds a compact_threshold sysfs attribute for zram devices to
-configure zsmalloc's deferred compaction threshold at runtime.
++1
 
-> diff --git a/Documentation/ABI/testing/sysfs-block-zram b/Documentation/A=
-BI/testing/sysfs-block-zram
-> index 1ea9018a627f2..84a924f4e8d28 100644
-> --- a/Documentation/ABI/testing/sysfs-block-zram
-> +++ b/Documentation/ABI/testing/sysfs-block-zram
-> @@ -57,6 +57,15 @@ Description:
->  		allocator zrm uses. The allocator moves some objects so that
->  		it could free fragment space.
-> =20
-> +What:		/sys/block/zram<id>/compact_threshold
-> +Date:		December 2026
-> +Contact:	Sergey Senozhatsky <senozhatsky@chromium.org>
-> +Description:
-> +		The compact_threshold file is read-write and specifies the
-> +		zsmalloc pool fragmentation percentage threshold for deferred
-> +		background compaction. Default is ZS_DEFAULT_COMPACT_THRESHOLD;
-> +		"0" disables deferred compaction. Can be changed at runtime.
+-- 
+Best regards
+Ridong
 
-[Severity: Low]
-Should this ABI documentation state the numeric default (5) instead of
-the kernel-internal macro ZS_DEFAULT_COMPACT_THRESHOLD, and document the
-valid 0-99 input range?
-
-ZS_DEFAULT_COMPACT_THRESHOLD is defined in include/linux/zsmalloc.h and
-is not exposed to userspace.  In addition, compact_threshold_store()
-rejects values >=3D 100 with -EINVAL, so users reading "percentage
-threshold" without an upper bound will get an unexpected error if they
-write 100.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203101411.3609=
-533-1-senozhatsky@chromium.org?part=3D4
 
