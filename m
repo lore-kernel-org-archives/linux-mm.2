@@ -1,157 +1,133 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 363E4606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 21:05:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0551606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 21:06:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=e7z0oRwZ
+	dkim=pass (2048-bit key) header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=IYo8KLQH
 Received: by kanga.kvack.org (Postfix)
-	id 0F6CE6B00EF; Fri,  4 Dec 2026 16:05:22 -0500 (EST)
+	id 0F9046B05B2; Fri,  4 Dec 2026 16:06:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 058EE6B05B1; Fri,  4 Dec 2026 16:05:21 -0500 (EST)
+	id 0A9A46B05B3; Fri,  4 Dec 2026 16:06:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DEF156B05B2; Fri,  4 Dec 2026 16:05:21 -0500 (EST)
+	id EDAF66B05B4; Fri,  4 Dec 2026 16:06:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A64CA6B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:05:21 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6E0D36B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:06:05 -0500 (EST)
 Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id B784B1C3EBC
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:05:20 +0000 (UTC)
-X-FDA: 85507531200.05.2EAEFF6
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 46790140005
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:05:18 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=e7z0oRwZ;
-	spf=pass (imf09.hostedemail.com: domain of wqu@suse.com designates 209.85.208.43 as permitted sender) smtp.mailfrom=wqu@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id F054D804B5
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:06:04 +0000 (UTC)
+X-FDA: 85507533048.05.C117637
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 10BE618000D
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:06:02 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=trailofbits.com header.s=google header.b=IYo8KLQH;
+	spf=pass (imf24.hostedemail.com: domain of artem@trailofbits.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=artem@trailofbits.com;
+	dmarc=pass (policy=reject) header.from=trailofbits.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796418318;
-	b=61wdh6LFAGp26a+rD7nNpN5GYFYy5jCHEYmcHVhs6iFUp4qOhLCPOfPx67iD2vmkpN6+jc
-	KzSkBQU1n/D1AXHYoal12bP8XqhEsdIKGUOJ7QdnYw3YT2bHTJFtB6UdTE5KDIr6koqzD0
-	LS5P8PRk8U0STmUsCtZEOArRsToOMjw=
+	t=1796418363;
+	b=hrKVk2EwhvjGgU25Mqkk+VpFnl0dLgdKgXA6XQHF2qeKNUa7Kr3+G12RGXZeceIy9R9kfL
+	/oKYME8+DtfjmtmdaZ/++ueZlRz5ztqHc+v/LVXLDZFJoLE4gBQeUwfPGdkMuYIE/Q/A7Q
+	9BX8ru0NAo/00levGkTG3KbTOCY7CzY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796418318;
+	s=arc-20220608; t=1796418363;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kHLwXCvEp7YRlUvQfRFECmwscx+lPpJu819oZBFeI3s=;
-	b=YWXEzxC4MVWFW1H1EwVFzJf3ZxyDexl/Vfc1KBCJY/KhvM6zUkkd1DJ4hk9jDjRACQvEDo
-	l0ScS5g9t3fbZ2c7ay9i5ORETAIvPK9ADYdXNhx49A7JzuuBHKYxz5w7naDI/RtwX3SZB1
-	tTeX7kBKdEtL+gtkKSqIGHpfIRrFb4g=
+	bh=XSMdA2fGrnK3u9kY8RK6F/EYoffB6fAfmBfa0CtToNI=;
+	b=JT0j+3n0z8r+uYmnabBGs+9FvpU+q4rJ+nlx6O/ZMyIULcifEQuGC9wZZeh7lmgD1lpJ9G
+	r5rlP30ssNRMVi5dCISNhz1ixRLXeFpuf+EC29vh6Whgn65Xh18jkcDIzbEQkABIUM88wi
+	xiwkL+1RcfTaoWNFAV4/CNoLFu8hMBI=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=e7z0oRwZ;
-	spf=pass (imf09.hostedemail.com: domain of wqu@suse.com designates 209.85.208.43 as permitted sender) smtp.mailfrom=wqu@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so1474091a12.3
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 13:05:17 -0800 (PST)
+	imf24.hostedemail.com;
+	dkim=pass header.d=trailofbits.com header.s=google header.b=IYo8KLQH;
+	spf=pass (imf24.hostedemail.com: domain of artem@trailofbits.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=artem@trailofbits.com;
+	dmarc=pass (policy=reject) header.from=trailofbits.com
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so2029915eec.1
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 13:06:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796418317; x=1797023117; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kHLwXCvEp7YRlUvQfRFECmwscx+lPpJu819oZBFeI3s=;
-        b=e7z0oRwZEmspeAoPZ7Aub1Qygu2vTlYQtoGpknYresgTyoOWzm4+rDcSQAJdYc+BFB
-         pvzbpRubCZSvJNES/ixkgNKoX7tl3+c6B7tCH+HpUjJ2n6baAhoP2QlnMJwRQpZSfsWm
-         vmpzaZzCjQVaNi1AqX2qci7ruFtmGfhPkLPYGYZJJJng+NNaE9f3TZFaFs91kTxhaqsO
-         cJfVfUkwc4IzY/kVW8ZgDB+d7o9VyzkcI8paaOrrHqw8rN6C1EZvjndGO8l5/tV2kIx3
-         yfvOmYkkvbKnOJUsyb7SkBnCc93RfPbvbwQcY2TYiIVQ6WCvAjt9hZrxWklXNSiCf2pB
-         zkrQ==
+        d=trailofbits.com; s=google; t=1796418362; x=1797023162; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XSMdA2fGrnK3u9kY8RK6F/EYoffB6fAfmBfa0CtToNI=;
+        b=IYo8KLQH54AD8kOQMuSxTZCHPDtb3XpCEhgPMLJYtORdJO24hQ/GLLOe0g7i0jbiFY
+         Z3qUaPfJZxKIZPMfOLrqUSoQd85HFzQlFiEwPWabr/EXhLZ2V6QzLEDB95lfUC4Gu9Wr
+         k7+ggWF8CfSOM/Yi8vV2nOdlGei/zHJAd4Z1MnAZlUszI1Ukw0yOZXK7DE0ZGnuxbpq3
+         gkCCDTXxcQYkHh6eNzGeDLkpT69X45fq72fLxMnPI9uESJPhqeB/2fgNCg/bF6RzGDAe
+         P1t4FNQkvK7PM5cAANrU3O+f/EmRaYJTQqG9iAZMY4xY0l6iHbrasoWgNUWQdpwSgqPq
+         vZiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418317; x=1797023117;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kHLwXCvEp7YRlUvQfRFECmwscx+lPpJu819oZBFeI3s=;
-        b=zEaF1K+8WUaslDOq4960LnCkeof7l/OSMc+deiGqGbt95Xy7B5hbKPT3SzIcFYYpwN
-         DZ7TO4AxMvkL6MNh65SGAkcKdqm468dWhD4za/6MvZPO+IcZZZ1MxrEuMBR5NQ+ZAUQl
-         l01dGPOF9TS5UZ+rgspqC5KojHiSd3X092WtNayywTSJQryhkA+1Lwk9/Z3Msp0ln9FB
-         Zb/T0fgiB2mBFRP//tTZDmLgkEdrebyyv91t2DRADsJXh8cHy4VwYqm1nE3Vn/JhOZ5k
-         T7rnhtU6GVMZrkU9OE133AKA5OKqa+Oh5zqwpP2tnzGppjVzgpIED8U529iWirUThPK3
-         8g+w==
-X-Forwarded-Encrypted: i=1; AL+hErEYe6vfnXTk4YTR08WeikCrP/+8FUGeESq2E4kQvDUOiJ95QTVH0tE7Kdo4JGyH3eizpBOKLHfjsw==@kvack.org
-X-Gm-Message-State: AB4q+uHciPIYnl0dYR4mvLERyHZbmwc4AotPaffM+xoT028wBoGWaHBt
-	kQcYaXpcLkjoKdimCCeacjazrU3NHNPe43RsXEhhsmVhf9d8wyxzeFpHDRab4nXacWI=
-X-Gm-Gg: AZFdTZcMN99ggYNrkiSr5flNf3Ck5RJQODhQ2gneIhbHyTjUk5U3d7I7DMs9GUdTspK
-	ED5MkVGjnas8Z/dGOATG8I7ji7IW6J770SH7Z6utaBBAzVApNyPLzA3Zau+LIVyOMnKkoD2Mh+h
-	Oh4WvX/mBqs8We2H+6tDPO1+2vRpVjt967r9XUe3UkNp8B0yvnKm2DWm0bT3XSJtprMAdWwIqAt
-	OqCe9JtLUek9RedahAUx3TA2H8Qpcx6fmYj9px41uoY2/cLvMwl8UiXrLWN3XhJC9PaLYUfuGV5
-	6loGEGk14jRvu+Bh9Gxzu6am9bMXfzxcfF4XnTRQyTZvWbTVIRVvX4Y+YdGkaFjNitEZ62ih4LO
-	XJuCAA6w1K/cAQYYuRjQb0cGAJbXmNjYjG502BxYgMdM+R6vcrZ8mExmZ/CLoDs6xxUOm88lRIH
-	qCAg1kgsB5xSOrxqR/ejSNYBE8qozCFOKUOKGl0wm2A+dyo2CjIJw3NmMvXte9ayibAm9JRvqWs
-	jik44VJNG2o51pWFXKaGSahZFnOAtEBaXzYpal5iHtW87OKOK4ZKMeSdj72GwMdButCcHygrJ+F
-	5mnWhxdEnG2wdRVITnux+v+jBuMqm9jvC89hloaF6w==
-X-Received: by 2002:a05:6402:510e:b0:6bc:91a2:2d24 with SMTP id 4fb4d7f45d1cf-6bcc1643a4cmr2793730a12.11.1796418316769;
-        Fri, 04 Dec 2026 13:05:16 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b616aebc8csm303108a91.3.2026.12.04.13.05.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 13:05:15 -0800 (PST)
-Message-ID: <c2e37660-b33f-4c31-b5cd-268ca20ea167@suse.com>
-Date: Sat, 5 Dec 2026 07:35:03 +1030
+        d=1e100.net; s=20260707; t=1796418362; x=1797023162;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XSMdA2fGrnK3u9kY8RK6F/EYoffB6fAfmBfa0CtToNI=;
+        b=RBl4azOkk0/QRojWQhgMwNVa8n9ffKIiMUA9fUYHyjXQg0gh+dgm20Lhwj6pyexkFG
+         wCMzEho0dqzLN7B2chEelcRs4tyW35hhafK8X60atWHHrfIYxz70v6Ow9p3OCiS62cTZ
+         pACL8gL4/q7hk9RFqicvJ3dF+1PcIGCtsm2bTJu9nMD8nFLxR51lOwRxkC/qCh88hHw5
+         ao3IO5rFBqpFwbwBWvaoQyxbmNDVYqYMFJCI4TrK08fKSeleIrQPYAHUdqR2TDWv8VUP
+         rDapu+LgH8U9XgphEng5aAOC+59gA3hcY8+o4iYVRKtsnbyzRccn8wiPNSTV/3D0p44p
+         rWtQ==
+X-Forwarded-Encrypted: i=1; AL+hErELQV/SpfwIr+vDed7lVnPvSMVQ1GTZhsd7CCI9SkwkJHv2AHRz+gq2phBc6p88BHApojc4HUBi+A==@kvack.org
+X-Gm-Message-State: AB4q+uFnUbKW/uX8k42Yfvz9acd0MhDRhzI5CqHnTeDKCoUvBFdBEmZm
+	Pa6BJuWqo9M+Ym6nVq+bhQcySKF62/+334WHHs5a+bx+/Czc1dXSU+r/lzofZ4j4WBo=
+X-Gm-Gg: AZFdTZeWFXIsgch4nGg4/FgjiLkKI9AquSN3tjsmNCUsKPp5gWoPWJ9mBG0XZ8wXwDO
+	yM3FpKvGQDjEuAjkDOqRf8XKWkqmhH5yPKk0hlkmt61W++9Nu1OLGQKl0SNzVxargyrW/PS8Z+l
+	8zZvvoE5XuW6Fy/m+Wpw+4tha3mdM2+UsC7xXQSGuNtn647ZA5IHOtuXE9YgnkGVNCDiFMn59WB
+	pVSdSlGVWyBmp+sKEOSCQEwpm60OU8ESPWepwWsLVp1VPkENQgeA/bjON6cy3gsDoRRxYOpdgZh
+	EWzTamvsHJLu4m7LafYqnjVW6tjnxbuCcmLr5bTBnhXDj0y+DZ8jwdGBeA+dMbYnLSoEoWKKQlN
+	96VljMKhF/TpPXttKRjna/GXjChrdGZ613UapPI5NqZn51ssQyuZxZdGKSdTnBeriYIcv1NpqDq
+	SSUrUfNj7sesHvReKOcjLE/NwWLPoQcQClK8f6X/buPO0T/WKTdInvSml7GUzfsodZbsyK7mw5S
+	FRkbf4Dg4L+ilEVETjX8fqTAOZGcTn8CIbT33MSrtvN6HRQZyUhZV0DlzYXdNQ4Nq650N9XI+Wu
+	xjgd3Nlx1xCA4fQ7USTJ/Rkg7u7ezCbjy5ASQy+hOO7rOVRdMAPXSjdtmV0wqtDxmFW6zWOarAA
+	HeQ8CYqaM8Ye75tw5hk8p1a3CzhIluOhVk1IDMLBEnz0JMwSJ
+X-Received: by 2002:a05:7301:42a:b0:387:3203:ace4 with SMTP id 5a478bee46e88-3875218b801mr3060714eec.18.1796418361683;
+        Fri, 04 Dec 2026 13:06:01 -0800 (PST)
+Received: from localhost.localdomain ([2603:8003:6d40:6669:5df4:147d:1396:804f])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm14878027eec.7.2026.12.04.13.06.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 13:06:01 -0800 (PST)
+From: Artem Dinaburg <artem@trailofbits.com>
+To: stable@vger.kernel.org
+Cc: akpm@linux-foundation.org,
+	brendan.jackman@linux.dev,
+	david@kernel.org,
+	hannes@cmpxchg.org,
+	harshit.m.mogalapalli@oracle.com,
+	linux-mm@kvack.org,
+	ljs@kernel.org,
+	mhocko@suse.com,
+	sashal@kernel.org,
+	surenb@google.com,
+	vbabka@kernel.org,
+	ye.liu@linux.dev,
+	ziy@nvidia.com
+Subject: [PATCH 6.18.y] mm/page_owner: use memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()
+Date: Fri,  4 Dec 2026 16:05:56 -0500
+Message-ID: <20261204210556.47905-1-artem@trailofbits.com>
+In-Reply-To: <20260906181100.reply7-sasha@kernel.org>
+References: <20260906181100.reply7-sasha@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
- gets dirtied
-To: Pedro Falcato <pfalcato@suse.de>
-Cc: Brahmajit Das <listout@listout.xyz>, dsterba@suse.com,
- linux-btrfs@vger.kernel.org, clm@fb.com, mason@kernel.org, david@kernel.org,
- jgg@ziepe.ca, jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com,
- Brahmajit Das <bdas@suse.de>,
- syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com, willy@infradead.org,
- jack@suse.cz, hch@lst.de
-References: <20261202041853.4184717-1-listout@listout.xyz>
- <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
- <aadde5b8-a825-4046-99fc-985bb1d76511@suse.com>
- <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: xsximf3h95pnndwkmhqdkozgcm44g5km
 X-Rspam-User:
-X-Rspamd-Queue-Id: 46790140005
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 10BE618000D
+X-Stat-Signature: 98xi6dozwz1ea48xq8tj7ic47bmakxwh
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796418318-579439
-X-HE-Meta: U2FsdGVkX18PoCB7XZddSUquR1gZOzfvDclTqGN6gJGHCQuxCSsJDNcuzXb+S6kV6ST6CGFaYVB9X2mXrsCHN5jhuBstzpek5Cgxub8hteFAQpXkmwQiU5xZ6eHEkK3wVzcgFfZYDDvOFOdIX6qyhBtDi3PHz/uIoXGBOb33rubRQpB0R79oeeszId833GSb2mlw3uuG1qyFudoCK6oP7Rczwb5AZXJ8sXrOoLydVYzWrGh6FFwT6OEchHNQRMo2AsU3X3SiVudiw20glR5aaiVp3wyS6NVc02Iu7OUjoqoCtLlSvaJ1edMUSLWr22XF1C83xnnH4gs7eK8ESZRGNXFsaLdWHRnpu5B/WlLmeDJG0mQHCmDnGEdsaw6rTQ+Vv58ox8CHSVtMdbj4fjFZqmnQ6wZSfOkf6LdBiCyCVgq7Jr94cG1yiMR9mhlJfRi/Ja4qACHub11jD3JN4uAgADG1xqea9ly/ihVhvAMRBbDgtXuILCj+IRQCtyrce5E3s0RcWa3eJSCTZZ3wVDOeBrvQYPsSgxOu0u3TXRjDyLV5Fis38sU6LeSjKchFKmGWIN3T8KCSnsnNYm6jQ90svCpfwAf6tmKLqoAsj8OHVoIK+HCAPKlqQHnZcDn/MqN56stc/Kt5pCGj/GEa0Ksc006fGAqjX2dwizTKICTzLT7Gg+NXjcJ3gR/xQtVVHkjltltDd4Yrp6qHvV3L5ly1x3b6T4KF12WqvBD6rFOsDI0XK92Bcm2RZnF3yc7IFHvVPMVlg3J1KOq7A6948tlqn4iUFWi4j06aPWludwTTMyDdVLg4mtRhV/OT79B5JSOYYcnDOOQ7L6wMvN1/CiCJC7eriCMaiXFYAxvgOTuV8yeKr5mimcFRGUE/iVgNbNScq+nwSnt3+0HD0z9U50RUZp4f/CN3W5fCyiP5PabWOSsGfLatddTOcjHjdNDCcLYNWbOTNS8kRaFjAoeNnZC
- 4DBC7ykN
- 2z8NkSVLZuhVucRuEOD02i+RWysh7ENORUPAw6J0qe+Ggs+2QZWc/JiPyuklOHA/rO676ewfcQZpSRKiGUGFyk2ZmuRQ0WhDakrP02hO0iqCY2C3MFr/jBSme/ti49QN8Npab1nbRocdlK17vY3b0TJCarl9mDQf57Np2xDjKanB9DR1LkmB/s1/IhLWyVXmaJYTsKrQiOkdPRHZs4VJd9/ae48wqYE+gCrsWvGhsa1gNk9Upxw/vu9IBWnzJvDl3b1sybG1yQihZqI2TnFb4/iKdSBTHm7uyyqhPjrvpL0xtMsqZJ00dHOUgY4vIoEJjiYNpVLqVDF55kO0gsqoFTlRd//baU5aPudTgivor93RdnW7oFb2fxInfdXNXDB1W4ClD6TE9oo6Xk+xPgvYurBCPPy6dzAobC8rh5Xh0ZN1pWa5/BvloVzmWO9IGc5pafMo1/p/R1jEa9sV3pyTaJPzEouRWo166NPuT1WO2HLHhPD9Sc32aIObsYxa2O4xJsf28LVjvpcStWvZ+TZlISrhsNPWjEMqKtz3c7dbmAs39Nh7fXgLsyJNrbNifMneGFrNTdbO/mcAPsLPWEibYReletu3svlGAqM15RpL8Nqi9wqd5fyQ+XL/3wXS5X6itzGdPqZy2HI9zJYXZ7e4GTy3m8r24XABHy1ss8eFXLqMetTnBWDEAB26Hb8n9bALarDgPiM1nCGhjaiV0pfw0dAo5Tg==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796418362-513012
+X-HE-Meta: U2FsdGVkX1/Yvv6kmXGciQ7QjlzHs4xNExEoJIak5DPXRmkEzG4/GgtiNc4CWuR89Q4U4uOrhhqhv45J0vF5nwxT/zN92PwQi3HZDmD3ShObUyYVtyQW5ADazrR+nKHQ4KBu4tbdlJ791ZNyZMzJP3I8qZMemcBdvsJj+sMA8E7qRrmzcOtZaacIBT+ujznqDXoZe+2H2StrNn+sYwWWWfIpmQRnIEucm5ecKp+6SlqboLq+Zy5TxIaJz1LxyeSFkp4aWxDkcmNhollZVWlJp5KymjlN7awEReGCxh7uWIF1DaIQYW7nwH3to6HInu+qhx+0vlQIllWc/v6j4QRJnqv+RowQa+9MqM3+PMpCaVjYbUwm0FzykmgqaH/3SsASyMWOINKNjRxs1J8SyIy9JFRzcRoMjHW+YwYoUdbf9ONU/bRrGk1LJMKpKy9HiGwHojlVnComwteSIqZAGG6u9UloReGd3g43Rwkhi9r6rZp5A2Dz30HR0ZNO32cDFpBNzwxJfamWgkUQpnzlBe9NyQgkzpj8/sonOMfv4la4LFvqo4WoMAUQST4zx4Jj5QFD51iDgIBfdVvs+/xqgRmSI9eWCgPAhkZyTPyQGSs3rrJclO+tThsPmIqaHb+17yBo5wHiPdvimbbZp84lkXqLZRcMervMbN3ax8jQzheWLt4hpdKZ2Ehmvw1DpsDku1+hKvSICE2neHoaSEYIA2Yd/fownx8o0tLW67qV75k4oYIuQzchNLl7TADr31wG//lQnxrvVTghhzJ+/WRend2PtyfDznAFdFti0vU/eUCZJ9Nws4Dsofp6zmIL7i8Yf9Z+USui1Upx6incuux61igpSXXsM2tSrdQOy9pQHb88aEuoZDKlk8C9h1xqus3x0NwcpvkCQwRZuB7/Lz3vffrPTH4rXCUBSx17K/Vfqaiua3hPehUKIPFIZv3VIZHWzAmUnyHqg2NaYBTRE5JegK/
+ uzIt/GwW
+ HWjuQ7EUN9iOvzGNLRjgzuCPQ6mTTZGhXjZiXTvvMluQegdeOim1DALL5z9DvfmYtNLCjQoBPb5PoOYtbCw82e6m1DdP85vY2Ztj6wYqvs5ILDJj6Z0lzkDaLzto0DCRaz/dc8DFgrcTxhiiBPUcUhA2yqdMPpiz26PMr0boiJp3/OjUm6VuRQ8rrZbgupsSKuXTFJWcOKsl+ZrXILixJVrJGPQcC6vbQNpAWwtpPsYauDuCqRGvYJUxk4MmEpoYCmio/aPPPTxlDHQBMDb+sOHWyM+b4iT7b8dOjQrlEh4Ud31wcvZGagQWqjbfvaJ4zXWmJZu9BFaW9drYnlj4Xfoitv3ahj7NouSqih5TxmTCxw3qJzvrwsW7q/ouh4ZCYzUQPci1U7qJuGF7roU8lauG4coZCtivbq9M5zVHMz53G3DDqVv8EcFHPh3mhr7ofa8FKLwCdZ8MAVSstoPp1BbLXd3cjcRnHlp3NaO4pyJxIoaWtGPj7Vh2rdVB3Fc7Z08XJFRC2CJX7aYSUbpedmLxfdhSPEq1LHmT7g7yayL6sQw9UrIVyHw10VlNdxjGS+si10JjS3003tKhdQhgsEEN1hCK9I2/oALZA/29RqgBrQVVnt8hzt4XAk1LSv3X0/H0GYhO91mMSbvMY3nIPxC5PEPnVeHHchbzLOcerb2yeWe4DoQWNmFAHIMhvcGvg2q9oCGf+s49xmoYp20FPusvZ/9xSrr97vdw/ALKcKg+TXpwwtKX9Lgf0GAX7SD+Urtlr4OrJ+B7/AfwRs4BE7TmafmBeK0nN+A0BUPzg7mC3Jo4+efPnjwBjSaNIuNdGUJMVGqhgPHWT47JufD99uDEZ75+KgKcGRPEv2Huez8xwGNzmEGt2KX4QtxvJa7F6WZCmFGtleN8ESA4VtuVUvCeCqhEuYhpimuG7
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -160,132 +136,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Ye Liu <ye.liu@linux.dev>
+Date: Tue, 14 Jul 2026 09:51:08 +0800
 
+[ Upstream commit 90f095b816e25c6a9e4446d299bac5007fdcb3df ]
 
-在 2026/12/4 20:35, Pedro Falcato 写道:
-> +CC willy, jack, hch
-> 
-> On Fri, Dec 04, 2026 at 07:13:08AM +1030, Qu Wenruo wrote:
->>
->>
->> 在 2026/12/3 23:58, Pedro Falcato 写道:
->> [...]
->>>> When the read completes, the folio is re-dirtied without notifying the
->>>> fs:
->>>>
->>>>     bio_release_pages()
->>>>       folio_mark_dirty()
->>>>         btrfs_data_dirty_folio()
->>>>           filemap_dirty_folio()
->>>
->>> FWIW, this sounds like a variant of
->>> https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
->>> (which I will respin soon)
->>
->> One assumption doesn't meet the current code.
->>
->>>   - ->dirty_folio() relies on buffers/IFS/etc being attached to the
->>>    folios. It _cannot_ attach them itself, as dirty_folio() cannot
->>>    block.
->>
->> Iomap is already attaching it:
->>
->> iomap_dirty_folio()
->>    ifs_alloc(inode, folio, 0);
->>      gfp = GFP_NOFS | __GFP_NOFAIL;
->>      ifs = kzalloc_flex(..., gfp);
->>
->> Either it's already a bug, or we won't hit such folio without private for
->> the non-sleeping routes.
-> 
-> This is, strictly speaking, a bug. Per Documentation/filesystems/locking.rst:
-> 
-> locking rules:
-> 	All except dirty_folio and free_folio may block
-> 
-> I think currently, de facto, it's not very likely to be hit[1]. Mostly because,
-> for writenotify filesystems/VMAs, you'll always trip over ->page_mkwrite()
-> (marking the folio dirty), and cleaning will always write-protect it before
-> clearing the dirty flag off the folio.
-> 
-> [1] I _think_ there are ways to hit it, if you go down funky folio_cancel_dirty()
-> paths.
-> 
->>
->>>
->>>>
->>>> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
->>>> touch any btrfs state, and the next writeback calls folio_invalidate()
->>>> on a folio without private, triggering the above ASSERT() in the
->>>
->>> ? why is writeback calling folio_invalidate()?
->>
->> If a folio is beyond EOF, we have no need to write it, thus can go
->> invalidating it directly.
-> 
-> Why would you not rely on truncation itself to invalidate it?
+print_page_owner_memcg() reads page->memcg_data via READ_ONCE() at the
+start to guard against tail pages and NULL data.  However, it later
+re-reads page->memcg_data locklessly in two places:
 
-The truncation did try to invalidate the folio, by even removing the 
-folio private.
+1: page_memcg_check(page)
 
-But the folio can not be removed from filemap because it's pinned by the 
-direct IO.
+2: PageMemcgKmem(page) (via folio_memcg_kmem(), which includes
+   VM_BUG_ON assertions for tail pages and MEMCG_DATA_OBJEXTS)
 
+If the page is concurrently freed and reallocated as a THP tail page or
+slab page between these calls, the VM_BUG_ON assertions can trigger on
+CONFIG_DEBUG_VM=y builds, crashing the kernel.
 
-Did you mean we just skip the write, and let future truncation to 
-invalidate it again?
+Fix both TOCTOU issues by using the memcg_data snapshot throughout.
 
-That also feels a little weird, yes the folio will eventually be 
-truncated when evicting the inode, but still doesn't feel so correct.
+Link: https://lore.kernel.org/20260714015117.78351-10-ye.liu@linux.dev
+Fixes: fcf8935832b8 ("mm/page_owner: print memcg information")
+Signed-off-by: Ye Liu <ye.liu@linux.dev>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Cc: Brendan Jackman <jackmanb@google.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: David Hildenbrand (Arm) <david@kernel.org>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+[ Backport to 6.18.y: Commit f1cf8d2f36dc ("mm: memcontrol: eliminate
+the problem of dying memory cgroup for LRU folios") changed ordinary
+folio charges to use obj_cgroup pointers upstream. On 6.18.y, only
+MEMCG_DATA_KMEM denotes an obj_cgroup. Use the same snapshot for the
+charge and its label. For ordinary charges, use the direct mem_cgroup
+pointer. Keep the existing CSS_ONLINE test. ]
+Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
+---
+Hi,
 
-And this also means, we need to manually copy the invalidating handling 
-to release reserved space, just not try to detach the private.
+Please apply this 6.18.y backport for CVE-2026-93216. The September
+review dropped the earlier version because it treated ordinary memcg
+pointers as obj_cgroup pointers. This version keeps the two encodings
+distinct.
 
+The fix is in mainline from 7.3 and in 7.2.y from 7.2.4. The 6.6.160
+backport handles both charge types. Linux 6.12.114 took the
+unconditional obj_cgroup decoder, which still needs correcting in
+6.12.y. The fix is also missing from 6.1.y.
 
-I guess for now, following the not-so-correct iomap behavior is the most 
-simple solution from the perspective of fs, but it still leave a pretty 
-bad taste.
+Compile-tested on 6.18.66 (page_owner.o).
 
-> 
->>
->> Or is there any better solution from the perspective of MM?
-> 
-> My understanding is that the truncation logic should correctly handle
-> the semantics you want.
-> 
-> As for the GUP problem, yes, this is yet another issue. It is known.
-> ->dirty_folio() implementations cannot assume the memory allocation will
-> succeed. And there's no possible fallback to "failure to dirty a folio".
-> 
-> The real solution (in my series) is to simply not discard this at-will.
-> invalidate_folio() seems to be yet another variant of this issue.
-> 
-> For what it's worth, I observed a similar issue in mm/truncate code. I don't
-> know what the correct approach would be. Keep the private around for GUP pins?
-> Reject the truncate altogether?
-> 
-> (I don't think it's possible to do this last option; keeping the private is
-> also weird, and I don't see how you can possibly ditch it after the folio is
-> orphaned)
-
-I had a not-so-good idea, that will require invalidate_folio() callback 
-to be split into two parts:
-
-- invalidate_folio_fs()
-   The usual fs specific part.
-
-- invalidate_folio_detach()
-   The private detaching part.
-
-The second part is only called after the folio is properly removed from 
-the filemap.
-
-So this ensures all folios in the filemap still have their private attached.
-
-But again, I'm not an expert in MM. So this can just be a stupid idea 
-and can conflict with other things like large folio splitting.
+I used an LLM to help prepare this backport and reviewed the result.
 
 Thanks,
-Qu
+Artem Dinaburg
 
+ mm/page_owner.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/mm/page_owner.c b/mm/page_owner.c
+index 4862fc52c5ec8df41d3bcbddf3bb32f05b9434c6..e4bdaaaa9ae21bb9d8a7483c6dc231a21d37f94d 100644
+--- a/mm/page_owner.c
++++ b/mm/page_owner.c
+@@ -504,6 +504,7 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
+ {
+ #ifdef CONFIG_MEMCG
+ 	unsigned long memcg_data;
++	struct obj_cgroup *objcg;
+ 	struct mem_cgroup *memcg;
+ 	bool online;
+ 	char name[80];
+@@ -513,11 +514,18 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
+ 	if (!memcg_data || PageTail(page))
+ 		goto out_unlock;
+ 
+-	if (memcg_data & MEMCG_DATA_OBJEXTS)
++	if (memcg_data & MEMCG_DATA_OBJEXTS) {
+ 		ret += scnprintf(kbuf + ret, count - ret,
+ 				"Slab cache page\n");
++		goto out_unlock;
++	}
+ 
+-	memcg = page_memcg_check(page);
++	if (memcg_data & MEMCG_DATA_KMEM) {
++		objcg = (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
++		memcg = objcg ? obj_cgroup_memcg(objcg) : NULL;
++	} else {
++		memcg = (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
++	}
+ 	if (!memcg)
+ 		goto out_unlock;
+ 
+@@ -525,7 +533,7 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
+ 	cgroup_name(memcg->css.cgroup, name, sizeof(name));
+ 	ret += scnprintf(kbuf + ret, count - ret,
+ 			"Charged %sto %smemcg %s\n",
+-			PageMemcgKmem(page) ? "(via objcg) " : "",
++			(memcg_data & MEMCG_DATA_KMEM) ? "(via objcg) " : "",
+ 			online ? "" : "offline ",
+ 			name);
+ out_unlock:
 
