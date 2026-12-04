@@ -1,114 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ABDFD606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 01:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B29D606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 02:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bB+DKUby
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVQAdpm5
 Received: by kanga.kvack.org (Postfix)
-	id E603C6B05B8; Thu,  3 Dec 2026 20:56:44 -0500 (EST)
+	id D570C6B00EF; Thu,  3 Dec 2026 21:00:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC2126B05B9; Thu,  3 Dec 2026 20:56:44 -0500 (EST)
+	id D081C6B05B1; Thu,  3 Dec 2026 21:00:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD7FC6B05BA; Thu,  3 Dec 2026 20:56:44 -0500 (EST)
+	id BF6696B05BC; Thu,  3 Dec 2026 21:00:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 4BF1C6B05B8
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:56:44 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id AB30DA0245
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:56:43 +0000 (UTC)
-X-FDA: 85504636686.24.86E088D
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by imf26.hostedemail.com (Postfix) with ESMTP id EB09514000F
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:56:41 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=bB+DKUby;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf26.hostedemail.com: domain of 32B0SawYKCLstvsfochpphmf.dpnmjovy-nnlwbdl.psh@flex--surenb.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=32B0SawYKCLstvsfochpphmf.dpnmjovy-nnlwbdl.psh@flex--surenb.bounces.google.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 992B56B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 21:00:38 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 13E02A7874
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:00:38 +0000 (UTC)
+X-FDA: 85504646556.01.D3BD7B6
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 16998C0009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:00:35 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QVQAdpm5;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796349402;
-	b=szCwNiPCZRDJbg2+bm4dP72aw0/YBiccMS19G5HG3IZ+2RkPn+xJBL/o33DMXHspKAwaoA
-	olJLBLGmAzpy0pFYL9amfo909RUtinXhVmGVsLrI8atPYl43kIy8KOR+jtgL0KKlCfLu/i
-	WVdcVWzjqmKHrdQewcD2qqkQHudYzEI=
+	t=1796349636;
+	b=I+PFIuLGBozAPKZx5+NMDxwjfqFPz/pAXZhhCtdhN8Jx0vm+/Wr7qlG6hktojBS+5jm/as
+	pMFgIoZIm9ofZhwkoU+ivk/fh0PS+UIsEKDUOWlzESi+dr1z8Po193zW2KjbC/Toa3kWN0
+	OQYX5PDN9Ye5jmVei957gjhf4LodUg4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796349402;
+	s=arc-20220608; t=1796349636;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WiIBj+TQ29F7QSkIqyChVCWsgfxHaidhXcn6XqZ9jh8=;
-	b=Fny5lFiKWiypnPkWxbxHeTE+0E8PCCzMZAkdDTHL6o27WHDNNFBFgrfCy1EUU3IdXiE8Vq
-	UoTMdq4b8n3xOsXWzTNfBRNp0bCGiHdSBkorMJXqDbrBx7C12WILfOIXbxrnxUf0Hw3C9e
-	3fuz/kAvm60TfIoOqpbc4kBEF/c6Fow=
+	bh=qYwl2mr2pAK6QpBxjudBvpyae9OrdpYV7OkoAl16Mds=;
+	b=LGK6CRZChOC5FO1FmHLdY15LrwfQzu7npO9M4w3+iw/ZUMFuZdIx6ticr42jCBgI6Kh/RG
+	GuAvLIMmyXAk9JIFWsohJYE4axI6yTFO41uQPCFOnV3Z+8rPNJbst5Zk0Bq+AP7qDzob5O
+	f5vBXHjKI1zTZswi/1wpdjp5TJSU8bo=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=bB+DKUby;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf26.hostedemail.com: domain of 32B0SawYKCLstvsfochpphmf.dpnmjovy-nnlwbdl.psh@flex--surenb.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=32B0SawYKCLstvsfochpphmf.dpnmjovy-nnlwbdl.psh@flex--surenb.bounces.google.com
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b588e4bd7fso418026c88.0
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 17:56:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796349401; x=1796954201; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WiIBj+TQ29F7QSkIqyChVCWsgfxHaidhXcn6XqZ9jh8=;
-        b=bB+DKUby/HQY0P1U2Y6Qe6R9zxdglrrG47lgGfM7w0fup62Wz82wKbeqLjrl36f66B
-         5juwF4vKpJHaaMfABbOOpb45grUBgBJTkzxsmiLYJq+QGzS7HchNEjzAGq291deWqz80
-         fa+OKpJN7IQjcygKitwoDOtb9FX3dI7+n/PvyS+XD3YD4QHY7e5rYocFIoanvbC6UCwV
-         DAqnTWHUV1G+Xi9dt5b2Z26OqJkte2PkoIxIMY15iGLTUZQ90cC+y/hbBYvyMEoHw5wi
-         BF/1QkGv0wh/VZYuxWyPIEOwBqtwUbXoSYYGlmFY0n+nBHZsEE2ePZkOUA4huex1/s59
-         SbYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796349401; x=1796954201;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WiIBj+TQ29F7QSkIqyChVCWsgfxHaidhXcn6XqZ9jh8=;
-        b=1zBhCZ9k31h+3sCD5JYKrN/OjPVCysKSRczwBx6jNrCyY38Ck+mkvP5YZ++vHM9bT5
-         SnWE28jcbU5P0HGkfvCTM6139pAnZG2DuKi8hP2hCC9GtmSvHwE2WELJtFR+aUc13ahM
-         JRRgif48gi1trP591f8YBLTzhTG/WqPhMhdzNIxfb41v2LdghS/K4ag4P5BHF9nf0qoo
-         Ybaz29Ck+8exHAmQwuvlonFY+kVRC7WWMIaBZvlWOS2diqsHSeKy6aMD+Own8CMWflHB
-         EYe8iyY/RZZvfLxUnaZ+afuJly+wCKzp55GThPRNhKwnRqBB4NsdhWA5DBJGijo4/M0s
-         U5SQ==
-X-Forwarded-Encrypted: i=1; AL+hErG9/hTB5+tPg8wCrnliOWtM/pXncnWb/6I1DztVg5AVLCsSDICmO0RKPtroIMicfBzOTdzwegYnvQ==@kvack.org
-X-Gm-Message-State: APuU4Z/VB06WUvK5jsF6FaIMY3KQe1u0mvXXmJHgsQftCIAWuRi6zwLU
-	ta14ECtL4oxcqZwrfWpnh6qnbMaramvxdG6HrVesxXytg+VFYYHVST/PmVLUHUF0wXPY1k9uRCU
-	OGIYK6g==
-X-Received: from dldyr5-n2.prod.google.com ([2002:a05:701b:4505:20b0:1b5:345d:ed30])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:450e:20b0:1b5:3878:a9d2
- with SMTP id a92af1059eb24-1b5d7125d6dmr564104c88.20.1796349400011; Thu, 03
- Dec 2026 17:56:40 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:56:30 -0800
-In-Reply-To: <20261204015630.4095988-1-surenb@google.com>
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QVQAdpm5;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 574CC439B0;
+	Fri,  4 Dec 2026 02:00:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F00A1F00897;
+	Fri,  4 Dec 2026 02:00:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796349635;
+	bh=qYwl2mr2pAK6QpBxjudBvpyae9OrdpYV7OkoAl16Mds=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QVQAdpm5P4OCeRWYj30qZGy2rE1paPueXmpeGh+P3cxm8y3u+friwPFBk1jMV2vae
+	 Awoga2s05ciOEh/APTnfg1eFAd3gFqvGB1zE3nUooaylFyq6fxZGPnmFQIsi5nA/Jt
+	 lfoOAlcmlzr7q4vBGnRB+hLdYKvUcAqoT1cLnKhrwXrBVHiZOlFSuZTsiZcdAXtRJw
+	 DNaJY3Cb6sRLHvLo6iKqi8dwzCkXw9bf9I4Knl39IC4cJ/Krz4PEOzRsG9pwFXNKQV
+	 pUK8XqC8J6amaGjFmQo2J8ilIErcqAcmIPFSH1HCFp9L7bHsiH7TZlNlUAINjhRxJl
+	 HmrDFbvk/yWzQ==
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfauth.ams.internal (Postfix) with ESMTP id B1129198003A;
+	Thu,  3 Dec 2026 21:00:30 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Thu, 03 Dec 2026 21:00:32 -0500
+X-ME-Sender: <xms:vh4Sa81y5AFnQw3wZ84MuqAWaNR8zDCrQGaiTk305jZihcQ-nIrmHA>
+    <xme:vh4Sa4bANkbvFzq6uqSFGt1LSE2MGe9gIcKOeM4OyUKhgQCEkw-d-THeEfZyD4OuM
+    igUHdaFYqUk1vhNhprVEGzkVdb4xzhUSz1EMl9b2zoLYcM3crF5DZh_>
+X-ME-Received: <xmr:vh4Sa5hh_2B9cRE8_96xULdSE5LTw1cniPHbEREbYPSPmZg4PELwvhy8H5A>
+X-ME-Proxy-Cause: dmFkZTFsbohJn7jGzyOnNhnEZv1Pootlclk+2dgvVTk2bnosMvprUFMtduTXUxwgHbE/C/
+    TV7JnF9Cl0MZqjyLq7GVgQBaqd19+y0mXOkg/8FW1jUf5SsEP9KTKPhPE+bmr8VOOdUaKZ
+    vA1AB8zApLZaEruvrG6nUzLIl1eB63salpU3GlNclXRSJeWXh44d97gQPXo/kZZxl+7hcy
+    Ldp6OXRPjT8kSosdm9bP4o+MCdyjlg1PHQlbmsmo5INWRwSB1mGKPT5uuRzWk9TuWRRfX7
+    TcbuRLq8u+q8L7Ix1ws8UfkTIFfQRrvAeEa6PLmhKfND2RBBAYjggFIzXrYX8HQJzOIhbG
+    csdoC3nlF/VZDNaRMtARvunIiC/cA+TmVjehlKOQXA0U+hUv5oGGkqEh9OPt0jcLhQ5irF
+    RScHPmuhPIGs8FwJ0QtcHY2t0tZFZdbLHrthpVa5tAsafsso2i1ubCFXyp1Gg0B7KxJm8h
+    ToON/Apusq/MrpiXs0G7kWTW3oLWkQJFmmwVG4RBuBmTYOfLss9HW0xxSXb5t4y0BVozDp
+    8aOLN3whMQHWokoJVEVon2MCXHg0MoAZJshUNRZ1wvg6247pnpKEONkI9wnQ2Z8kHal1QA
+    hDeH+D+41j9YHBMtoO4x09ltMwxLeYZtszvSe7p6P4FSGCUFeBxvPkmrP+Xw
+X-ME-Proxy: <xmx:vh4Sa4jFRjHNugk4XOtdnros7wwufuF_Swuq_zamcDseE2AHUacjDA>
+    <xmx:vh4Sa2DoH-AOvmg3a-yJdkF8W93JMEosEhEjQnF9rCVHUIpZCdBrcA>
+    <xmx:vh4Saw_4SKxWPJrnQCGFfGIrYfcq5y_wTJJ1Dz7U8hewAbfGAFrDCQ>
+    <xmx:vh4Sa_BbgW5Q_TKm2mm9ZWEKgfSjwKcnwIKOs75xdraGT1Y08_hzYA>
+    <xmx:vh4SayscJj0kBs0q_vyT67GPo8IMJ3SmhnW8vFVbGqayV5G4Ut2EezCa>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 21:00:29 -0500 (EST)
+Date: Thu, 3 Dec 2026 18:00:28 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Zi Yan <ziy@nvidia.com>
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
+	Dev Jain <dev.jain@arm.com>, Qi Wu <shijing.wuqi@linux.alibaba.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Mel Gorman <mgorman@techsingularity.net>, linux-mm@kvack.org
+Subject: Re: [PATCH] mm: page_alloc: do not capture HIGHATOMIC pages
+Message-ID: <axIeWvZRPpIrmbJY@shutemov.name>
+References: <20261129142350.123923-1-shijing.wuqi@linux.alibaba.com>
+ <2ec15e68-5993-4186-bf0a-198a5630cfe9@arm.com>
+ <3eec3d9b-bea3-4deb-ad2d-7ece5b85cf4f@kernel.org>
+ <DNB9FFSLL159.2Z1UJ6BMHJ5DB@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261204015630.4095988-1-surenb@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204015630.4095988-4-surenb@google.com>
-Subject: [PATCH 3/3] mm/show_mem: avoid unsafe locking when reporting
- allocation profiling
-From: Suren Baghdasaryan <surenb@google.com>
-To: akpm@linux-foundation.org
-Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, 
-	hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com, 
-	bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
-	pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, 
-	surenb@google.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: qeb7bcoxtgpf94nnonotxpspi1bgrmud
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNB9FFSLL159.2Z1UJ6BMHJ5DB@nvidia.com>
+X-Stat-Signature: 4rkp8awrimiyx5fxnog8juh5fi9tufef
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: EB09514000F
-X-HE-Tag: 1796349401-143920
-X-HE-Meta: U2FsdGVkX18NkBGgU42bRwPaY86OTPd4SFJm4lqfy6nz0RU7atDlJX4KvtyhvN8o69HNgUm1gn9Rh/ZTuqKiS3gh/37WZj5nn7v8XZJY8Vvw2rGyYyV1PKHLYfDE+rdQzDT9nKqeI6Mxun0CCbAPJm01UhCEmuZrBVRx7g/dg9VUmPr/J1sIY2eYCeGjiMLweSbw8sdPZbaDy5ZQVmuoIDDwYLMB60Z58whdhulzxVY2cBK/7ScSi0vaIzsB0ABQWqknBWMXqKjj+sdNwSSedAz9d88mT+V8Q+7xiHfYgELdvGFDswK6L5E21ao2CCRvb+O5RyVCwcaH3Xyw6ZGVSHVmvCpinFVLX47Vww0oNYFD6xYh29hkQR9bv3R1ti8pp4QWhJikYND6LmQyv5Iul1JoMyoIuNWoaQp/7nE9XzpEMO+7TtHXqv/rErFUO9GscShBZazz5r+HVDswN6bLGPCJnbocxdbg65por+G3KjXa36ZhzRFOdoikEq/zlL0i6VJFyzht4/YdUSc9NbpibkBV9cHs6G21DEE40N8EAQgNvg0jWlp6MJrjVOAGL3okxUQoVwUThDL/wqggTnH2GXGhnnM1oSziiSXW2NziqrM1Jh/tsErRxKPx+J8DNdLqSsjKga0S4wOnIdKT5wsbUrOpbT0YKpRQpXT/JJnsAqnTecpMAtDqrmM8lpbIQbVkDi1bZ1CG4dLTyU4xQ6rfkP9JKxhq28dpsgzbiVXg9Qs6QHE3k4/oYVKZvVLPkYEaCDF+6Jnl0vFvIaFm3o1LNaNUKbhs21qyHuEh+GK0iUnVnthqrfrbVU6GEsLx88FgNZVvzdccW5SK5BmBpvEFFjgBKVqtqVm+oa/9vcOILLU+CrdSuyB2ETdGgVR7r4TXsRmHWaK5kcDxUPheZ0yorTXnmLuBMO89/dcCSrqVSOYOUSvq49/KSREGvXGtdZmN2APVMbMhQhV1J+nP8IK
- Z2N4Og9t
- SJ0k92yo5mo5vyHYlhO0EseAF5ZFpx/47LJk/ryKZM9TsJZEKSyi01HAx0OUlktdt7TMB20OolyuL4mOlfxgmIcAxWUrUAgGjTUai4ejas6Bx7hGaDuwUzpPVoCypI1KzBbypGwmiTktmWITMhn7LL3tGDpat1nCDPmjYYBojeIq9LYNWG6ZVXeG+iLJM6kZoNH68LKlawioI1F2rd7XcZn0B95c+YJ/mxGwjTDoyYb8eTas9TfF+dWWj9Cr32WGlfhzZOiTREzhinHmDG0rv/yj9zB93vTftiNZEUKZCRHA+kJ8O+b7EliEc5QMdAG4r8TGNWGRlV27BUzLtysYD5lOcHjE0wq0DKbP3WxLG3h3o6T+nR06XjYKkCIkiuC4Ziagq+pg1/++qC/Xbbqw6d6r2RBuM6ZBiWtTsd1x+DMzlDNXjUqz11Yb53WVUnI3oTLD6a71uyhAWEEP/fG3tAC9QHohmQEVti5xvadfUAbnYJHddI0bQTfqalpFdw/YiIry2uVijlaxPikOxekEZtDbqzga1AQQJt0vB4WaDTCmnZlIt9PIbFnIKE8MbsCUckHvM98U8XbSd+odDqB4OG0lHTUA+Hh9OztxNKJcw60BBuMGzckSAtGaOaE0Yr/mgITRet7hGvv0H4EGdTMu6J4jEem5uB51p33DeZ/35hjMX4tkcJjrRBfjb/yn1b9o/cMX9XMF1GBpY1FTpytVO2cKeBGk7DpK70eYR+FarmOPD7dB274Ce1TBE7PDIB9rBj5cyxktWc6TFBiDRIqV5TR2agjo1n/KMoaHL27Rq3ManTJFAPvlvjHhUn6BF3vqwMagYygdjJ2zMnB1iXZnMskH9kj0qxzoEZHc+CIo28Eg0I3f1hp7ResMY6Q==
+X-Rspamd-Queue-Id: 16998C0009
+X-HE-Tag: 1796349635-32213
+X-HE-Meta: U2FsdGVkX1/o8d/WGdRj23IW4AdVuH3reqLMfIyqTLDOc+751rVqkzkt7oTVWua76C4R1Hq9rm+QqimCmC2n6hndT9xSqtWnRldlMY1WzFgIB2MSjnvRAeYFGSv0tMKAbNcIdAaT/hTli71ERT7jgqdBlBXnr0HZr9z4vXDFDXm8dN7K/JOVJN247k0EtXeOOuJOK5f7DVh7yi0pZ1hVuby3ovNXsk1+Qpl/IFL06hWac9d6FZwSD8b9l+tZZ6/TllTrLNHX7ohdPXgeP2Jxk1b8yFcnPgpMKydsGJ6guQVt9gAn3I1KjEPzU67lCjMG+0kvHN50HAZPDoGsEyXYlJXkj+67g5/eeGtrZ1nm5+Qgw+xO4pNEEFFUHu7JH6k3vnzl2Lf6pQmQ3G7n6SQTGykOvzBDlVsMDyoaNFkdRRPhqpcJ5XIoWZQDyXjP6k9SMrR9qaus+r/yLsQO2DGq/FYr6aCLNBoZNR8A6BQSvpSOxq1Xn7IaouWfS8TDx8oFXBfoj9D4dgoT1+Wk/XV/OFsln9e2evU4PM4t5iOVTxhYTkL+NUDaRnj0q6jpy3E4iN6zQ3eR2t6n0dHRong9ZshaCMUQ3k+5kxMrKMJWAHR2ykelJSw551drU/kdFUlFLrQd6KFkvFgp9oajYiAH5KH9UWr4XJ9jwPirTWvqYhnYOjlMpCWDy9jFg260c+w+oQk1PhLosBQboUQOfDvQzW3VlZFS3ouZGm+EigQi+9MGuZ8D22azK202ZNDFNbJZuWcALBoK2lF5KKcDZ8v/JxthzYe33q3K5ldboRdw2s3JTLHgYJ9ijy1zTXqGFmKddRyUH5tI6r/GnM6OYos++jx5f/g/4pbkVVTRZuAODofoNOIFKJ4sGeh6vM3dInHJtRF7b7FUy9g2C/DiKq4Zbt2pP2euDkMKle7FynzU6Ij0Y5/FQZ/wng5wsmnsKXkix2BEtMtZn6IODi/071S
+ KbZcuaHn
+ mxWstwLiaMBfpwRI+qf/26LR1tWswl745xxzVkwGp4Kga/Q0t9ojs2kZCNR1dPXFgvaRtnK0ZhKkF2ULk2W7OsqUHUZ+V6ndmYvD5hGUqEhLi/gUndp37F/jgziN5FcZKEUkVxnOY59Ju3lJfO7bZLsxa1PPdTGYkzzMr/6PIlIoPVzwJTnzkzTKU2LP9zqXuw4/c/aCUwsYPM8AgcVCNGmxt5hYiGf1PlDRyFfixvjTRLp1vHjXp8W/j3CPb0BSw3jTiGNS+ZSgYioUBEHSwwokeSydYLuG2V6tGaSjN2bq9q2WP7X+AgOuOex2gJj3b/IAQlHmv3wKZFmetoQErM6CTV3LCTQ1TXTg7Pq9VcsrTwYT521Lch/iEucIBjcZooQyCQDqgWsZgVyVjQ1l/bHvyZqV3MMZHFE+8cQeQwE2QN33gGzt0mkiCxNJSlR51wPOdi0LiSCOmrf25rMcs2q+oVnJnDBag4IktGrJp3zvWszql0UlqRej8gmXwOfLXlEf4CBnYjWbfKYuicwkgkLXEJ2bRW5rPTq8bmz2E4RhQ5Nysg1oaKNHv0cnb12M1ALKduGBSYhH1UgIqYOfr/EVqyy/mh+DLltLNoKtrQ25MLDqtS6tLQYZyo1GYhgWeM4B0KQrdTyEV5j4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,133 +126,107 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With CONFIG_MEM_ALLOC_PROFILING=y, __show_mem() reports the top memory
-allocation tags. __show_mem() can be reached from any context, including
-hardirq, NMI and panic, and the locking used for the report is not safe
-in all of them:
+On Thu, Dec 03, 2026 at 12:05:53PM -0500, Zi Yan wrote:
+> On Thu Dec 3, 2026 at 6:03 AM EST, Vlastimil Babka (SUSE) wrote:
+> > On 12/3/26 09:34, Dev Jain wrote:
+> >> 
+> >> 
+> >> On 29/11/26 7:53 pm, Qi Wu wrote:
+> >>> compaction_capture() filters CMA and isolated pages but not
+> >>> MIGRATE_HIGHATOMIC. A captured page bypasses the buddy freelists, so it
+> >>> escapes the ALLOC_HIGHATOMIC check in rmqueue_buddy() and the
+> >>> nr_free_highatomic watermark accounting: a plain blocking allocation
+> >>> can consume a page reserved for atomic allocations. HIGHATOMIC pages
+> >>> reach the hook through PCP drains, which re-read the pageblock type
+> >>> before calling __free_one_page().
+> >>> 
+> >>> The gap has existed since capture was introduced; commit 7e8756d7ad22
+> >>> ("mm: page_alloc: fix non-movable reclaim storm in defrag_mode")
+> >>> widened it by sending non-movable order-0 allocations through direct
+> >>> compaction when defrag_mode is enabled.
+> >>> 
+> >>> Refuse HIGHATOMIC pages like CMA. The page then enters the freelists
+> >>> and the allocation falls back to get_page_from_freelist(), where the
+> >>> reserve checks apply.
+> >>> 
+> >>> Found and drafted with AI assistance (Qoder); build-tested only.
+> >>> 
+> >>> Fixes: 5e1f0f098b46 ("mm, compaction: capture a page under direct compaction")
+> >>> Cc: stable@vger.kernel.org
+> >>> Signed-off-by: Qi Wu <shijing.wuqi@linux.alibaba.com>
+> >>> ---
+> >> 
+> >> I think the main bug is about policy: IIUC a non-highatomic request currently
+> >> is able to take a highatomic page only via the PCP. Once we are in the
+> >> zone a highatomic page can be taken only by highatomic request.
+> >> 
+> >> So with that in mind I think this patch is correct for its scope:
+> >> 
+> >> Reviewed-by: Dev Jain <dev.jain@arm.com>
+> >> 
+> >> But the bigger question is, compaction_capture() captures a page for an allocation,
+> >> with no context as to who will consume that page. So for example with an
+> >> ALLOC_NOFRAGMENT request, we could mix allocations in pageblocks.
+> >> 
+> >> So perhaps there should be a check after looking up capc->page, whether
+> >> this is suitable for our allocation.
+> 
+> If the page is not suitable,  capc->page is freed? Or we hold the page
+> until a suitable allocation comes up.
+> 
+> Probably we should put more info in capture_control, so
+> compaction_capture() can make right decisions.
 
-1. __show_mem() takes mem_alloc_profiling_spinlock with spin_trylock().
-   On PREEMPT_RT spinlock_t is based on rtmutex and must not be acquired,
-   even with a trylock, from hardirq or NMI context.
+Right. With defrag_mode, unmovable and reclaimable requests capture each
+other's pages, which the freelists would not give them under
+ALLOC_NOFRAGMENT. Plain slab churn is enough to hit it.
 
-2. alloc_tag_top_users() takes alloc_tag_cttype->mod_lock with
-   down_read_trylock() and drops it with up_read(). The trylock never
-   blocks, but if a writer (module load/unload) queues up in the
-   meantime, up_read() has to take the rwsem's wait_lock and wake the
-   writer, which takes scheduler locks. From NMI this can deadlock if
-   the NMI interrupted a holder of one of those locks, and during panic
-   such a holder might have been stopped on another CPU. On PREEMPT_RT,
-   __rwbase_read_unlock() additionally uses raw_spin_lock_irq() and
-   raw_spin_unlock_irq(), enabling interrupts for a caller which had
-   them disabled.
+The obvious fix is to pass alloc_flags in capture_control and reject such
+pages in compaction_capture(). A rejected page just goes to the freelist.
 
-Replace mem_alloc_profiling_spinlock with an atomic flag, which is safe
-in every context.
+See the patch below.
 
-Skip the report instead of trylocking the alloc_tag_cttype->mod_lock
-when dropping the lock would not be safe: in NMI, during panic, and on
-PREEMPT_RT in hardirq context or with interrupts disabled.
+If it looks good, I can submit a proper patch.
 
-As a result the "Memory allocations" section is no longer printed by
-__show_mem() calls made from those contexts. Reports printed on OOM are
-not affected, including with panic_on_oom, since dump_header() runs
-before panic().
+diff --git a/mm/internal.h b/mm/internal.h
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -903,6 +903,7 @@ struct capture_control {
+ 	 * original allocation order so prep_new_page() is consistent.
+ 	 */
+ 	int order;
++	unsigned int alloc_flags;
+ 	struct page *page;
+ };
 
-Fixes: 8147bc15b409 ("mm/show_mem: add trylock while printing alloc info")
-Fixes: 1438d349d16b ("lib: add memory allocations report in show_mem()")
-Closes: https://sashiko.dev/#/bug/linux-852c758c-0935-4ef7-b76a-6a9c8cd55b2a
-Signed-off-by: Suren Baghdasaryan <surenb@google.com>
----
- mm/alloc_tag.c | 30 +++++++++++++++++++++++++++++-
- mm/show_mem.c  | 11 ++++++++---
- 2 files changed, 37 insertions(+), 4 deletions(-)
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -735,6 +735,15 @@ compaction_capture(struct capture_control *capc, struct page *page,
+ 	    is_migrate_isolate(migratetype))
+ 		return false;
 
-diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
-index 7c12053445fe..b04c987f15c4 100644
---- a/mm/alloc_tag.c
-+++ b/mm/alloc_tag.c
-@@ -6,6 +6,8 @@
- #include <linux/kallsyms.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/panic.h>
-+#include <linux/preempt.h>
- #include <linux/compat.h>
- #include <linux/page_ext.h>
- #include <linux/pgalloc_tag.h>
-@@ -610,6 +612,31 @@ void alloc_tag_trace_mem_free(const void *ptr, struct alloc_tag *tag,
- }
- EXPORT_SYMBOL(alloc_tag_trace_mem_free);
- 
-+/*
-+ * Trylocking the module list never blocks, but unlocking it can: if a writer
-+ * queued up after a successful trylock, up_read() has to take the rwsem's
-+ * wait_lock to wake the writer.
-+ */
-+static bool alloc_tag_can_trylock_module_list(void)
-+{
 +	/*
-+	 * Not safe from NMI (might have interrupted the lock holder).
-+	 * Not safe during panic (the lock holder might have been stopped
-+	 * on another CPU).
++	 * Under ALLOC_NOFRAGMENT the freelists give a request below
++	 * pageblock_order only its own migratetype, or a whole block to
++	 * claim. Do not hand out what they would refuse.
 +	 */
-+	if (in_nmi() || panic_in_progress())
++	if ((capc->alloc_flags & ALLOC_NOFRAGMENT) &&
++	    order < pageblock_order && migratetype != capc->migratetype)
 +		return false;
 +
-+	/*
-+	 * On PREEMPT_RT the unlock slow path uses raw_spin_lock_irq() and
-+	 * raw_spin_unlock_irq() which would enable interrupts unconditionally.
-+	 */
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_hardirq() || irqs_disabled()))
-+		return false;
-+
-+	return true;
-+}
-+
- size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep)
- {
- 	struct codetag_iterator iter;
-@@ -622,7 +649,8 @@ size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sl
- 
- 	if (can_sleep)
- 		codetag_lock_module_list(alloc_tag_cttype);
--	else if (!codetag_trylock_module_list(alloc_tag_cttype))
-+	else if (!alloc_tag_can_trylock_module_list() ||
-+		 !codetag_trylock_module_list(alloc_tag_cttype))
- 		return 0;
- 
- 	iter = codetag_get_ct_iter(alloc_tag_cttype);
-diff --git a/mm/show_mem.c b/mm/show_mem.c
-index b938cbcd774a..1c369c539665 100644
---- a/mm/show_mem.c
-+++ b/mm/show_mem.c
-@@ -433,9 +433,14 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
- 	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
- #endif
- #ifdef CONFIG_MEM_ALLOC_PROFILING
--	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
-+	/*
-+	 * Prevents concurrent reports from interleaving. Use an atomic instead
-+	 * of a lock to keep it valid in any context, including hardirq, NMI,
-+	 * and on PREEMPT_RT.
-+	 */
-+	static atomic_t mem_alloc_profiling_busy;
- 
--	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
-+	if (!atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1)) {
- 		struct codetag_bytes tags[10];
- 		size_t i, nr;
- 
-@@ -462,7 +467,7 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
- 						  ct->lineno, ct->function);
- 			}
- 		}
--		spin_unlock(&mem_alloc_profiling_spinlock);
-+		atomic_set(&mem_alloc_profiling_busy, 0);
- 	}
- #endif
- }
+ 	/*
+ 	 * Do not let lower order allocations pollute a movable pageblock
+ 	 * unless compaction is also requesting movable pages.
+@@ -4203,6 +4212,7 @@ __alloc_pages_direct_compact(gfp_t gfp_mask, unsigned int order,
+ 		.zone = NULL,
+ 		.migratetype = ac->migratetype,
+ 		.order = order,
++		.alloc_flags = alloc_flags,
+ 		.page = NULL,
+ 	};
+ 	int compact_order = ac->reclaim_compact_order;
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+  Kiryl Shutsemau / Kirill A. Shutemov
 
