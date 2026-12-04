@@ -1,97 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7815F606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 971E7606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vbG2Ag0O
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NO9VvJu9
 Received: by kanga.kvack.org (Postfix)
-	id 7FF506B05B4; Fri,  4 Dec 2026 02:47:35 -0500 (EST)
+	id AC1766B05B9; Fri,  4 Dec 2026 02:48:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7D7346B05C5; Fri,  4 Dec 2026 02:47:35 -0500 (EST)
+	id A990A6B05C5; Fri,  4 Dec 2026 02:48:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 715166B05C6; Fri,  4 Dec 2026 02:47:35 -0500 (EST)
+	id 9D6976B05C7; Fri,  4 Dec 2026 02:48:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E959B6B05B4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:47:34 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7B2BE14026A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:47:34 +0000 (UTC)
-X-FDA: 85505520828.01.3A61DEC
-Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 5DECEC0008
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:47:32 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=vbG2Ag0O;
+	by kanga.kvack.org (Postfix) with ESMTP id 857A86B05B9
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:48:44 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id E1442A7958
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:48:43 +0000 (UTC)
+X-FDA: 85505523726.30.7C51D43
+Received: from mta1.migadu.com (out-32.mta1.migadu.com [95.215.58.32])
+	by imf06.hostedemail.com (Postfix) with ESMTP id E15F0180003
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:48:41 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=NO9VvJu9;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.46 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+	spf=pass (imf06.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.32 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796370452;
-	b=kKio/oNSTCZ6Qd/2I7vThumLTOtGUU6XLzRC81SKETi2r813E84Pqwm0hy5d9H4Q/1RV5Z
-	nl1Jl6fP3CulDGRcq4lDTFw9aw9omTmxEN1Q75d2fp38SRPc/8G9p+JM3Ra9eEQzwLPpqk
-	hPqD12CJA0uX5IIZZ5Oz2bMbVO5E1xc=
+	t=1796370522;
+	b=WP4oGRBS1xwSn5dMWeo4tKTFu6ocE3TlBWGMaZhmI6LpFZ8FWpXjK2Nvwm08pkrDWAToaA
+	U9HEqAp67U9FHdyjQIlQ7dzDFpLMT8tpGja3kMeRdg86Y35GWoMOINqa/vl1aVp340fXiW
+	9xi5dB4otQp0CW2XP6HYFmAdSgyZdyU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796370452;
+	s=arc-20220608; t=1796370522;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XXc7qwYnhyeBIke/86c7CqqA4sauniJkoCFOudtRq6M=;
-	b=afYHmZI6+sK4C6/is1IBAiyKFLTAr3pUBu+Ay1drUAIcbJNexlrynv9gF59t+M6LjVKZlH
-	A0nUkGp5zuaUpDplBWBHihfRidA0YQMtX2M9PY9cdjBqn8bXMIFyHC8ClD0wjHvEQAuMbO
-	6+Gj3A4HR+BmVThfwFkeeyXdb5QFL4w=
+	bh=EWQuh2yx8XO6U2tEIHeEeqXSioB0mx65SjbINMX02n0=;
+	b=datZ7J6krZXrQkatdIfUI23BMQMkz7iRAmJgL6X4UPlIf03TeVRZHx2986Hoh1s0UbvsJQ
+	2BhYWtzn5bMnEKAbubrNQSI/ouy1sO7v5RVCuz5Usjjc1M1XemWdp3Gg1Mm6yfs5/xCVxn
+	UK+2z2MlxRBJVbqURaY0KmB1Knu8ALY=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=vbG2Ag0O;
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=NO9VvJu9;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.46 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+	spf=pass (imf06.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.32 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=fEUYEBTmD6IAPngtEc8FqAzwQP2UDKipYGqN8ObH+OQ=;
+DKIM-Signature: a=rsa-sha256; bh=ywp95w6ofJO27xw09yA7WJaaPY3jYEsOHWW+1one34A=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796370450; v=1; x=1796975250;
- b=vbG2Ag0OTx2CFfioVj64pHGecJYEBfKOgrW6wWxRP497UpT5KtbhZJ96RFymQZXrzyG8mNDZ
- ODUCvPoAw/GZBQ+ISijSc2O6KiNe3obhqMLsNuOZZ+bdk6C2uclbOfEXQxJTUQcOImzuUjqiMps
- +gcMukhraXJOWuPG3eh6IhAo=
+ t=1796370520; v=1; x=1796975320;
+ b=NO9VvJu9GCkQXPV47z7Qnuxfc08xOyi7uUNxOl/E6ZxCqFrCHv9RHxQpSCp5zn0eUtUxQpOK
+ U9YiMWapx/83VrGbNj2IyO2/hOv3C2KvAqeIMBm9HehbdQpnKSscc0oJ2TtDcvE6Y/4lfqbeRRu
+ 4zBUWp3gIz1UXkkTyjMAoZkg=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 37e7b34f30c68384;
-	Fri, 04 Dec 2026 07:47:30 +0000
-X-Mizu-Trace-ID: 37e7b34f30c68384
+Received: by smtp.migadu.com with ESMTPS id e7397fa1234faa40;
+	Fri, 04 Dec 2026 07:48:40 +0000
+X-Mizu-Trace-ID: e7397fa1234faa40
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <b2e448be-b6c0-44b1-8e98-5fc10020a65a@linux.dev>
-Date: Fri, 4 Dec 2026 15:47:20 +0800
+From: Lance Yang <lance.yang@linux.dev>
+To: songmuchun@bytedance.com
+Cc: akpm@linux-foundation.org,
+	rppt@kernel.org,
+	maddy@linux.ibm.com,
+	muchun.song@linux.dev,
+	david@kernel.org,
+	mpe@ellerman.id.au,
+	ritesh.list@gmail.com,
+	aneesh.kumar@linux.ibm.com,
+	pavrampu@linux.ibm.com,
+	lance.yang@linux.dev,
+	qi.zheng@linux.dev,
+	linux-mm@kvack.org,
+	linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH 4/7] mm/sparse-vmemmap: support PMD mappings spanning sections
+Date: Fri,  4 Dec 2026 15:48:33 +0800
+Message-ID: <20261204074833.29701-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261201115651.3400202-5-songmuchun@bytedance.com>
+References: <20261201115651.3400202-5-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] alloc_tag: preserve the error when reserving a module
- tag area fails
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: david@kernel.org, liam@infradead.org, vbabka@kernel.org,
- hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com,
- bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
- pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com,
- linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, akpm@linux-foundation.org
-References: <20261204015630.4095988-1-surenb@google.com>
- <20261204015630.4095988-2-surenb@google.com>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <20261204015630.4095988-2-surenb@google.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: E15F0180003
+X-Stat-Signature: asbjb9ebq45bbpxk1i9rbj3igxqmxeei
 X-Rspam-User:
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: xjz1ywn9esj1x7f8ww6r3q6d4idi55oy
-X-Rspamd-Queue-Id: 5DECEC0008
-X-HE-Tag: 1796370452-591585
-X-HE-Meta: U2FsdGVkX19iTDygjSVYPK5NMo7VtnRV2ONY711XT1AE6UOYypedNaQylSol6g2pEE+XPscfUEv8mrJ/zFuoFCBwTorJ1SfaKKTufPCxaYkmiswcI8T38QluIcRWQU+U9bnFTh7D6FvrBeCGgc398/bE7kG2amtIvoJExmLeTDoC0l341IMckZqGNKNj4oIG29bPY73VOGk0f/NTaNGAx+y1MQQxNUGRUypc2vFr5aNASs070BbvWjMFTYuBddFEKig3rF6Q6kwy23V538ZOhIRf8HE3OUmUAr5ZSXKj0Y/SXWNseFb8rHhxPO/TKA2yiB6HxJ/Jz4N7SUuzyyvnZyldOxc7d9cJhdZMBW7LloLSwwYLkcxrqFzBw652QFOJ0p6gmhZ29xMbdWaLaFmTPxwkvcPNjP3VxnlveesZjNnQVhhqWoJQMGp6d3+GnFS4BeeB3RbAIVXTrCcz2yFTUaIaLNgAWhNcxc9xzxNDCpwNlN4T5lkqjiEiPekEhOSjuo2zIGo7JbLhzAwG/jMF9WyzCB+ZRww0oQTTALmU4NF74OEYZHUEi7LldH5L3PAB3ydUM9R68udOc5OPSCvICEXGCftK8a2X2Lw6s2WdvW6rHBpcLkJSNvC5RWR1mEB4tyh2+iYl2Nz67nTGLHxaZ2qUJRGGd/CZe1WmnhUayRnh1AjjDPmLB01R2KcKiaeAV2C5i5ZVhASN2fzIcUQ4qW5vnQdrNgy13OZkQyELyXD5PJw5vgr6exrq+Q/E/J15TIcpZEH9Kt6Go/0sGG10UFlS5R+QHooDjXbG0+UP9fWEXvKmN4d8rcGaULoAtoYau6Cxf0YQHmA3eAt7wGsteTpZfUg65Vu/9uuI3/Z1nUKpLBHD0Do39qysDWJzHTY710qOSYcRi36bedawvFbOT+q3bCi0x6o7BTP/RKAgcGV89bQYyZTuS8YpBxHj5znV7ch9wYIcB+Sf+RC369p
- Y4jHpaoB
- G2rMiW4SN6bqlpPz3hlrZBRxkCdShuflw1gmYQzTJbO4SdgjDEa1LhVXt+APuprF7aTxX6EerloK9B6BjiTPNc4sPZ72AdjSXqafzGLpjyXUnie6xGlCLgCrUovZaCfjpQYwUl1rB6OWvDjtEDZIOJBXYNi4Sp0+llYlIFCHNtyBsacJpQxzD4egt1mutAy+y5fgQbBdQy4jMxh9A1WffnwRvtfFHDXE28N5XiAI5I1BYtsSoivq861igdWWnjo6xaycVUUF/LveauOFkFiAF4D2ddkSGByZlJcbHqyun/OW+zZhyu3Pr7EqTYLLLrCgQhpOpKAOp2Njacb/hKKDq6G46Dcr4ZMmCtQjhqgMNrMhVXnYOooLsd66YdvzzFScclPzpp+q/9gwnjh4qXeTKqLh4i986gpbgH6XZF2g2KBHyDYxt+rrPWo3rsVDIZgpD7ojZEhl2JzzL7rWHnhadRWIidX9zzxR7TUzBLL6cNOKZoOIJBAw+WQsdyGzR3RFFVd1mWWE1aMVL2mx6VSscrKgfaPnY3sO/MOWrxehV4NxeINfmdWcEqR1OLn8ZP30HbhBZOcY4vDkLhb5n2SiBeiU2uqblLLyqjcPIJZIdZrQFSbggi4nGR8vNWw==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796370521-552506
+X-HE-Meta: U2FsdGVkX19tffj/kW5AbF5NZgmuXqUTb/X9JpnFx/Rf1iH4fWkDjqWQO34lfVOSGLbEb6JYf/1mo4HkPi7JfyPvCM3hhJf0W12Z01q8DpuzvcaGTzTnkaEWBUpIYtLJp63hcLZmJlk2tewvhEGzlJ1xxUpMbLBjxUsGebSgQOJ5wkpQNKpnK1YG0dqvakYUVpYLg63HF6XJ8jdwBF/gDaI3ICS8y+W4/FueeSxq+/8+Byq4V9U0D+qwJTX98pGEgui9VSaBGLNiNyOtvL+6DGKZNvr5sz/T8ysK3716y3+ON2NUZgbY/KoWi3hGqe0UOJw4YWYFnoS92FxR5NcEUTVMfn2SFDgRWV1IVWBIRLsFd//R7dDSwgKnU3ErDXHLSM+0d63Nu8OL+GacJNj6CU1VBvOYhNQcFOrRF3hX5Fwy2qq+L/2ldkzfm2TGqyKqG/n1/x9VM0oqkCuyxIDX7UXFash6hoWA1w07ST7cMr7jdbO6Fray54shf9P34Re0xlQzC5R+NTfbuNp/ny/8ehfODrpyp2P3o+XLOKFkL+qKuv2Rk9ZjKeP+s5A7LsH0bDH7KuDtG2Id35DMngPZFODn5C9NKK7d+wJHwECzj3IX+hOsKGCpLkU5LEWUbnI+3IGQ9RUPfJzr/typZgIxSGfvyyJBcT5R8/UYZUvXoUsMox2dHNMur13l4Oy06F2RBysRgqP36UsvkaSax/Ny/yzfydSU9asG3e19qZiO0rneyWZh5iTc2/wIZy1N+TGkcbnU6xxEiKU3nMnT3uaICHnX2Cg7IMvycTokJV0d3fW8CnC1wlKPLB7Nj2TG0HOf/BrTr79AsetnOhMqnfHNo9mno/xp/K2Y6mwaArNBb766AUo/s1kO1XRavwe4DYlagxIaI4Ad6lzTjS5otHe4mRXpoy6H0SNf7Ol5usEDW3rnNbN1Y+7rD+bGu+qSRdOgOyMlkIfg7y/aKjipSrd
+ gKbzyWfy
+ VsCLki+RO5TnseO27nmNq6DrofESTuvc5gqu8DvLljx+srhyU/MkrJ9LV+WtO8L2cF0rkjXMO5Cc+U9CjeiP3tVA08juESeJF/RKaVawsloIzTdPGGnMvFSwjU2u/LpmAoArwP6o2zmDyg6JUQC4KNY6lIkE9Y5YLf3xlxxjDPuWxcb+V8UungebBDjPX6f+xSNCykq0hld+PUGRFaXP2B6ofKYrM5CYgyl4d8w8Sz2Exaj29OCVpi+L3dL5O38MuN876t6wgl1d+OSsXsM+OrDU+FagXl6ge4lHkGVW2NvX/HwZkBp2BfPtcINP+5n78XxNHIGTPA6IgpaPLT5jVnbJCkLGy6IsmCChEKHLv2LEEWptTWK/bPqSQBD9a2SAQp5AE2cFZNwgC785aT94WHpSOmrOJXiPr/609tkeANgKqgwTGNj/AhOVvQ8L1xYRYmsjCbyavY+Qkb0zP32++48DoLdkjApCwiEHiIYfrh/xbXwvQjt5+hqKxfvxy+ne1t+tLin9QpAYUkSfkC3mqgN8gbS78a5CHBu/97k0SlFjKQVGYlNSQA7+JZCr/72IuMEsjdRPJkujbryU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,42 +105,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+On Tue, Dec 01, 2026 at 07:56:48PM +0800, Muchun Song wrote:
+>Some architectures can use a PMD-sized vmemmap mapping that covers the
+>vmemmap space for more than one sparsemem section.  When such a mapping
+>is created for one section, a later HVO-capable section covered by the
+>same PMD can find the PMD mapping already populated.
+>
+>That PMD entry is ordinary vmemmap backing, not an HVO-specific mapping
+>for this section.  So mark the section as not HVO-enabled.
+>
+>An existing PMD mapping can be reused only if it came from ordinary
+>vmemmap population for a neighboring section in the same PMD-sized
+>vmemmap range.  If the naturally aligned HVO-capable compound page spans
+>that whole range, the mapping must have been left behind by an earlier
+>removal path, so warn and fail instead.
+>
+>Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>---
 
-On 2026/12/4 09:56, Suren Baghdasaryan wrote:
-> When storing the module area fails after the padding in front of it was
-> stored, reserve_module_tags() removes the padding with mas_erase() and
-> only then reads the error from the maple state. mas_erase() walks the
-> tree and overrides the error stored in mas.node, therefore the correct
-> error code gets cleared and later treated as area reservation success.
-> This leaves the same memory area available for allocation to subsequent
-> modules, causing silent memory corruption of allocation tags.
-> 
-> Store the error before removing the padding.
-> 
-> Fixes: 0db6f8d7820a ("alloc_tag: load module tags into separate contiguous memory")
-> Closes: https://sashiko.dev/#/bug/linux-64e7eab3-9791-43b6-a55e-fc05f931983c
-> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+Took me a while to see why an existing PMD leaf is fine in one case and
+an error in another.
 
-Reviewed-by: Hao Ge <hao.ge@linux.dev>
+Ended up drawing both cases:
 
-> ---
->  mm/alloc_tag.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
-> index 18bec85b6220..b4e55bbf57f6 100644
-> --- a/mm/alloc_tag.c
-> +++ b/mm/alloc_tag.c
-> @@ -1010,9 +1010,10 @@ static void *reserve_module_tags(struct module *mod, unsigned long size,
->  		mas.last = offset + size - 1;
->  		mas_store(&mas, mod);
->  		if (mas_is_err(&mas)) {
-> +			/* mas_erase() resets the error in the maple state */
-> +			ret = ERR_PTR(xa_err(mas.node));
->  			mas.index = pad_start;
->  			mas_erase(&mas);
-> -			ret = ERR_PTR(xa_err(mas.node));
->  		}
->  	} else {
->  		mas.last = offset + size - 1;
+         |<========== vmemmap range under one PMD ==========>|
+Case 1   | ordinary section | smaller HVO folio              |
+Case 2   | one naturally aligned HVO folio covers whole PMD  |
+
+Previously, finding an existing PMD leaf while populating a section
+eligible for HVO warned and failed in both cases.
+
+In case 1, an ordinary neighbor can install that PMD leaf first. We
+now reuse that ordinary mapping and disable HVO via
+section_set_compound_order(..., 0).
+
+In case 2, no ordinary neighbor shares that PMD range, since every
+section there should use PTE mappings for HVO. An existing PMD leaf is
+still unexpected ... so we keep warning and returning -EOPNOTSUPP :)
+
+Think I've got both cases now, LGTM. Feel free to add:
+
+[...]
+
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
