@@ -1,118 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27C58606A32F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:05:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6045C606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=D0OLLXSb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeL3P8cM
 Received: by kanga.kvack.org (Postfix)
-	id EC04A6B00EF; Fri,  4 Dec 2026 17:05:36 -0500 (EST)
+	id 3F3576B05B7; Fri,  4 Dec 2026 17:09:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E98AD6B05B5; Fri,  4 Dec 2026 17:05:36 -0500 (EST)
+	id 3C9AA6B05B8; Fri,  4 Dec 2026 17:09:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DAE386B05B6; Fri,  4 Dec 2026 17:05:36 -0500 (EST)
+	id 2E0EC6B05B9; Fri,  4 Dec 2026 17:09:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id BB3DF6B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:05:36 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5A5181205FC
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:05:36 +0000 (UTC)
-X-FDA: 85507683072.24.EB4C85E
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 3C03F2000B
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:05:34 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b=D0OLLXSb;
-	spf=pass (imf03.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de;
-	dmarc=pass (policy=none) header.from=alien8.de
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 0C2766B05B7
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:09:15 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 950C180617
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:09:15 +0000 (UTC)
+X-FDA: 85507692270.18.1EE5FF3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id E8BDA40005
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:09:13 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TeL3P8cM;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796421934;
-	b=haN+z+NoBgt6Wx1H6KeL9EO5Lk6VPSUX/2062YyGU1JhbvCxQ4yV6lwUesP2eeSemNfFSG
-	KjgljXNqOFbd16FI6ImTT6h2ZbvREr4uLoIeUQ5AEodpPIXnG5psVx+imdjdj9GInq7eyR
-	Nr0TU0ds3ADGwtACPGoGpfC+G8IN6Cs=
+	t=1796422154;
+	b=aQazWEG9XL7leTUxisOWHVLc3aJKmP0rt9befySYL4jKwso/ewyBTy1zbZpuiEocLUxjMB
+	8TtgM8lC1HDUDfG64M8oltFqHEbtTOGpqu9Qz67tRrR73tBzOTiqwYEdG3LAyUdem1n7qm
+	navVJKbN36BC3v036UK178+N12QU7rA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796421934;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796422154;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iRopk0C9lZaFzdYDQJSfJD6Pm0sDOcbKGs3fqRRrxak=;
-	b=ScV0AGH4ZPPGlmaJP3HrhHleuxcxJe9x1CD7fIf73JfqBDk15Uybsq1GFZFmolV49Swxni
-	78FOlabjxxzzkZhsSkcxLWP65CdJBvlvuILscPLSRTMZfB8Zll3RMdBWsXLy/8nTg7OiYV
-	Zzr7vOr1gIRei/5XIVvhF6RnS0sMudk=
+	bh=APpfzJqSlJt/KFUW9rHicT0V0EhjkbsCxy814+2nDGo=;
+	b=rLpGiGelRTQPzCvoihEo7+ZdxkUt35pE+Op567dYT6AvbSmZqce+7/oAyX55I51xbAvoMx
+	lt3iI6H650vw6BGJyZvvkphioEGm7GC38x4M/AZyffPK0qqI55BeYJK3CBui8o04fjH+6Y
+	lSPGRO9Nu8e1ggt8USGW1mQNpH1JdDU=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b=D0OLLXSb;
-	spf=pass (imf03.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de;
-	dmarc=pass (policy=none) header.from=alien8.de
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 7A00A40E024D;
-	Fri,  4 Dec 2026 22:05:30 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id TWfULsHggEAd; Fri,  4 Dec 2026 22:05:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796421927; bh=iRopk0C9lZaFzdYDQJSfJD6Pm0sDOcbKGs3fqRRrxak=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=D0OLLXSb54K62f5uc1MW/O1vr5itsCPOnVDgXVkMhZfVZLz+i0NqEEGnPX5m/GU/0
-	 OYeQI9oYU+9KzA+f1qJyxcMGcGX+HtxlAG3U5GEa7qDAJA4F8XxmhSd0VAhESFQDYi
-	 LY60p2sKrAKubg+YggHVuM+55bJJwyDQCVy9xPnB2zGEJQQxzbzfcVwnr/0EEby+g3
-	 dZHzXwDriW5hWSd4CSA+PdQbf/AXGWiyQTfh0QUBhYhbRQuAqIBeHQTGJWnbEsLKUn
-	 DQPVpYF9/tm1iebWOf34RkM05zhqF+VZf4fIqpqlendCFdvZcbc02hRIKLXFDBe2qK
-	 5JAylQY0i+/09Dnt4ikV/kstaevcni5/s5jP1YVLloQA2Zo7YsELJxu0Xnw2CLv637
-	 wwksxvT8b8WwJsXuMTqpbCYj93ao/zsH2kpQSHcFIy10UJa+QJwC3hA2UzBJNa0iO0
-	 hr0CGiS2iAMMSU3zhRUPuoMGLzyILUO5M9Al6jT2x/7OXAhveNwdQglRgGeoVjmm3a
-	 OI694A28IPgAurLRVp9FeT2VK7lO7MEmO9PUHV+PVu+3YpvyQ9I1tYheOpyqflZh9O
-	 h9Ig5wCfF82IOwoL/I6dmjjjg9NQRt7dg7z54Ge2FNW06pGeWmAuMd5GeQNUJj6/Vo
-	 OmVHdmenrogL5zuVpthTA83Q=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 4C4BD40E0219;
-	Fri,  4 Dec 2026 22:04:50 +0000 (UTC)
-Date: Fri, 4 Dec 2026 14:04:46 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Shiju Jose <shijujose2008@gmail.com>
-Cc: rafael@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
-	dferguson@amperecomputing.com, linux-edac@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-mm@kvack.org,
-	linux-doc@vger.kernel.org, tony.luck@intel.com, lenb@kernel.org,
-	Yazen.Ghannam@amd.com, mchehab@kernel.org,
-	ashok.raj@oss.qualcomm.com, jic23@kernel.org, linuxarm@huawei.com,
-	rientjes@google.com, jiaqiyan@google.com, Jon.Grimm@amd.com,
-	dave.hansen@linux.intel.com, naoya.horiguchi@nec.com,
-	james.morse@arm.com, jthoughton@google.com, somasundaram.a@hpe.com,
-	erdemaktas@google.com, pgonda@google.com, duenwen@google.com,
-	gthelen@google.com, wschwartz@amperecomputing.com,
-	wbs@os.amperecomputing.com, nifan.cxl@gmail.com,
-	tanxiaofei@huawei.com, prime.zeng@hisilicon.com,
-	roberto.sassu@huawei.com, kangkang.shen@futurewei.com,
-	wanghuiqiang@huawei.com
-Subject: Re: [PATCH v23 2/2] ras: mem: Add ACPI RAS2 memory driver
-Message-ID: <20261204220446.GBaxM4_pbBnrQGJM5N@fat_crate.local>
-References: <20260726212812.89266-1-shijujose2008@gmail.com>
- <20260726212812.89266-3-shijujose2008@gmail.com>
- <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
- <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TeL3P8cM;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D5E8A43C21;
+	Fri,  4 Dec 2026 22:09:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76A5B1F00936;
+	Fri,  4 Dec 2026 22:09:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796422152;
+	bh=APpfzJqSlJt/KFUW9rHicT0V0EhjkbsCxy814+2nDGo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TeL3P8cMREkAvi66h5mUznfe3FrKK+TgiTbdFQTHX8vaL/euJIHKHA/anx7Kk3qUi
+	 gO6NqSpcLfRk+JBWqQ3/zSBfHKybOVOzjVrD6kRvDPHNdr514izA9eGd8QI91bZHjq
+	 lAK2CXrjPzbZGAyQ0zDJ+sgCGPoSia6q2pzbf+3R8ZA+WjsLdt5owFOZx+7k2gM0hP
+	 an1Ta7vaGupFUQuHwwP+cRGnEP0WvkSGPcfKn1oer+ccX7qMda0m6808MFntl2RRyC
+	 7qRj9TJXEDCGeacmz9PxOrLn9rgU9vF/6NTUxZ25fKWzH6fTjsDSCngJuMn0tF8F87
+	 zzhsav6QeuxMQ==
+Message-ID: <sashiko-outbox-250720@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 02/20] mm, swap: prepare the swap IO path for vswap
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nhat Pham" <nphamcs@gmail.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Chris Li" <chrisl@kernel.org>, "Kairui
+ Song" <kasong@tencent.com>, "Kemeng Shi" <shikemeng@huaweicloud.com>, "Baoquan
+ He" <baoquan.he@linux.dev>, "Barry Song" <baohua@kernel.org>, "Youngjun
+ Park" <youngjun.park@lge.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Yosry
+ Ahmed" <yosry@kernel.org>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Qi
+ Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
+ Xu" <weixugc@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Michal
+ Hocko" <mhocko@kernel.org>, "David Hildenbrand" <david@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Hugh Dickins" <hughd@google.com>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Arnd Bergmann" <arnd@arndb.de>, "Karl
+ Mehltretter" <kmehltretter@gmail.com>, "Dapeng Mi" <dapeng1.mi@linux.intel.com>, "Marco
+ Elver" <elver@google.com>, "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
+ =?utf-8?b?Qm9yaXNsYXYgUGV0a292IChBTUQp?= <bp@alien8.de>, "Jeff Layton" <jlayton@kernel.org>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>
+In-Reply-To: <20261203220010.1302207-3-nphamcs@gmail.com>
+References: <20261203220010.1302207-1-nphamcs@gmail.com>
+ <20261203220010.1302207-3-nphamcs@gmail.com>
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
-X-Stat-Signature: wgdnmny68wibsjjwff6tcce1pc5o1qgt
-X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 22:09:11 +0000
+X-Stat-Signature: o55d3qaqbzmjtgn9cen3faensxkb4ofo
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 3C03F2000B
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796421934-845282
-X-HE-Meta: U2FsdGVkX18PAp8iusNdeXXeTC2ijHGAxPx+OvcpZge+UOAxiFuo+CcTcLWeInnvjPsu0ygLRjI2fOnHCkmlB9EVLJKWsREKs+IWrqJIaFQWM2L46sMFQhPlbgveBmgwA+Or2OYXoBSgUC6Budrjl1aUaOBCI2gD621iiatOygZInWcJm3DuCgFdXDSFn/qDfeXz8tBJM3T4x9tqxUX54L+JS2/FJQHQ17B/iknl1nLE7DOvy0IAy2g28YZydwCtjJRye2ANWZGr6bVWSDnIiI/IjXV5isrL4oQqt56nLRiX9s9MHh5fPZLyvIODWi+H8kPLjln/A5tWrGEfpXyczNVNHNfalSdO4+zA3iFcRj3lCQ08kwHZINPVC/z0Ch1wDsWDvfetnuNyTHkvgHRLGmuEZWfv2Y7uKv966aZIRGwDEPcs3iA783oAwz5TpBuvdbpJozcgyCHCb9faujqwUU+n9EB6f9EL8pRd5jApJHeW0Y5ooV1InxpPGbm0ZIpPHSOBFor+BQ3nbHVOHr9wnBHit6XlUNqEwhnAxz/Mk8YW7T3yIqKZ+Y6H9u1nHgrTIx6z1Bs3vXs6GwvkPbUGFHeX5vzTH7nvwTffm+3Swts4QeGXeusZ2/FkI++ACaXxrjG7DGHZjBP6GqVWHePAYb/QCM9gp3C30tYJ4HnXvny3rUt27MacpCke+/gK1QUSVED3XXM4UNaSNCTKrjks0JQOWW1njISOGc7ipkNKJA4kPPqYbO2eXS8277INbim3fbjSzxpbCwghv1eJXpPMnhXXSdm8rGCQtylJ2aXTUm5MkWj7z9/Zl2IcnNRw40qOcuouvFjtbquZ/ZHPeBIM8LsIDBfVoi6m+7onbZKvaONafTK7wUHFL4LXaenAKVaI2WKV5JOsJmnRIIQysPwOuKmy1ELma/dSSOAGrZz0oSwDwbS980TcxsaiMS5W9/WKkmwKmFZkep0d2Dd4A8e
- giMeBwnm
- Areocf8fD4nyayR/DDh29/nA6jivpcNtsyHCX/f/d5iL2n67CVsaIwSjscbO/aOXgxu4s32qT/SeLAOPl07GrffUW/xdYU+d7n/NuOnApyYBDzKuO+Bl+ZIQDoq3aDNBJbeA844UFfhwsaKiNyMp5HOkTaavRyXVi+hOLvKjLFkVKmGLNsUDXWNmsemnxo2Lr7JzCp5JWrECSXhIgK27MsB6yu7m/dEJq3b+02IB1gq2ftsLVGgLTUeuqZJjBGaHJ0aDMdLZbjb56P4mRrvRT/kUil4wHA+kEHxa7cattRN2UzHkRVpPAvsprPV9gwRdDWoEAfGm1v9/gmRpr6pB30l3RpntutHd76J9B6uiehp7+55HeeaTj7KndcTAPjXeE9t3Br6RvMYg4i0i2yUxT29nspYaKTWaY74OwvemojBtx6LbhuHrKtY9Rjn6Buhl5nbx38PKk2vLWfwT4OK+Xc0G19im1IcFaViMhPVvw/3G/UunsIjaaV5dPbC7AhWnqxD8MPm8JkujpCOk=
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: E8BDA40005
+X-HE-Tag: 1796422153-107939
+X-HE-Meta: U2FsdGVkX19wgrDETlkQK7c9TdrGJhM9u+EK4T6SUkD9lDSPwymwesOQhOgaqzwyAd73h9Cm5bvQANbWMVBiNEpinBxyPFYBxM2l3z02XqP3tFqNDeY26O/kz6PHgssEhkUQq3sGWReUX4Erg/7+064/ZzoSYJZBmnOX164XAMXVPAlDgGUqxe8dYifOUkIJsW3lUIq+m8gJsLiCM0ZL4ZUuN8ztWDy/QqPn1BYNkTesexQELgu9TlHQimJ8Nry6+36ubSwhnZo4h0cAz9l7tWyg4VWrxe7hghzWuJpYqIuboxfXoQhQXyuI/2jSn7XK11oub+0gjHift6LCjOBXMRm0ZNp65aGiuSiiDk1tq3oQpWpkeo67UxsacZOaiAnqVepTBHfFas/J132VPEBHIQeM4cnJOanxW5aXV36Pox26SAM9K/Hp7hiREYmvqyvLF5W6/zkHZ2gbU7+NmQqbdWfWRd4zUKb1hJ0Orvr0VgwHbI8q7jsCrhWkgsffVBRMq2WcT3Hvjl0qj20Uc8eHOV6YlBkG0lRnMLxcQBMmijRSKq7WP8s6DpE8WN9WvzcX6gIAidAp/Spi4SLBnNja3nZrLa10GL0cXnx+OqBCGzdd4M3gskm+pW+k5ywFtCdRPR9fTDqJtVQ/x3pvhZ0Y4CBoWTDiyf2FKludmZLI4g/TxosgBIxgVjmX/vc6XAklMXrpbGvqlFb9NvZ+QRQ70rAmYJXfNeovKlCxEUZ40Yijlr8MQgJsAUDySKZOsParnSum9JQtJkp6eLDKtNs8Lf9kQBmTax8HOQCa0TfG8yImjfR0dhjW5VsQ353hCJQ97G8ZnjGBxMLTY0NGIUNAChQk7EwmjTuj/X0Yq5xsOQtc8/DPcn8k3gLt8tOKe6ruJ1GfWYDOLaACSywk6vLcmb3/tel2Z+y6EssN6hRKqG1Lc8jUe48NChzJrLNzMay8V9Dbn/5CyUNpXXHVEed
+ LitiCzeT
+ 2b41zTy08QJlQpOw9xjr4m4mOVngbJNX1sMcgW6PB0JLErjpSRWlz78qfhFfcZuIdkCed8fc/vYeYbLH3xctMlmT7XSAxRvbxKn13i4uXNmRvbkG64bRJGQj+gKrjuj5WoFc8BRQMNzz5P4iyK0pGKbAnflQi+TiKvjYFwoS5jCgfAxL0Ahbu4kyAvakjHpJMMPnBmsEsjYQ4zdZ+ZjAbT7uEdjV5EauQp2ZUuk/2XhRZHdsGZNWzt9s3CCOG3V/a8sTruxlVywwrFmqcLfObI/+a3rwqj/InSMfDKKYNhXuKlDsE6qiwo7A9N1rNF+L6F46I+InrfKgJW5zoBrfrFD8RtqAzyf+D5e7vjoOP9lqDJuqJ9VXf60MphF7p8Ptme6quLe6HywbWiO3e5sYUec5ZOo/Ofuff1Ac5Y4ODjbUNsuHykXsCQncJVre9L9oDEPzwK07pfBGQ0QfOnkpHg7wsELRHhIHHUF26zDvisgNuvNFSk9l0Zqa4SChQixNws2/cw88ADttLL2rUgD1sR3WKi1hdkidoIirVjGHh5gbUF1R3YD9k2MUP2yAKOq3nIDy/jKfXypieFFpALQmjOsylVE0CkaVhi6kHYXhk1goEzgxTylsq28B9nG6ZXO4vJ9bSZJnr+kUPmAG9Kk/cNUFrLNQujSSsNO8FDOZGOLNk2DOsPaIt7LxsSW1dWe2Pz1xbkL5kVo6iKAwvycGE1wUrCz08LLRu0xME5vr9dsvmpNPp2UW6ArAdmXBFehUy1d4VBW2XqbnXgwwS9CucQjkqWdWpjLtQ/JgwUQdqdTQq8lYc+QCSr7qvEbE7wEvvqSlKSFf15A7lBE5Ds7nRjkGSew==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,28 +108,83 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 03, 2026 at 10:02:07AM +0000, Shiju Jose wrote:
-> > Why is it so important to restart background scrub when demand scrub is over?
-> The restart background scrub was added log time ago based on the
-> feedback/requirement from the
-> Jonathan/community.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: swap_ops and vswap architecture conflict with swap
+  maintainer direction
+--
 
-That doesn't answer my question.
+commit 429f81aecb8acc9ffb2ffad6070376dea9df3f7e
+Author: Nhat Pham <nphamcs@gmail.com>
 
-> > What is that unnecessarily complicated synchronization even needed for here?
+mm, swap: prepare the swap IO path for vswap
 
-> These synchronizations were added in the kthread scrub monitor function to
-> fix the corner cases reported by the AI based code review in the previous
-> versions, especially during/after simultaneous cleanup in the
-> ras2_mem_drv_remove().
+This commit updates the swap I/O submission, batch merging, and
+completion paths to pass a separate physical swap entry alongside each
+folio, and adds a nofs flag to struct swap_io_ctx for reclaim.
 
-Sounds overengineered and not really necessary. Lemme take a stab at
-simplifying it.
+> diff --git a/include/linux/swap_ops.h b/include/linux/swap_ops.h
+> index d57b95931cd94..61c5abf59a7b5 100644
+> --- a/include/linux/swap_ops.h
+> +++ b/include/linux/swap_ops.h
+> @@ -12,11 +12,14 @@ struct swap_iocb {
+>  	struct bio_vec		bvecs[SWAP_CLUSTER_MAX];
+>  	int			nr_bvecs;
+>  	int			len;
+> +	swp_entry_t		entry;	/* first slot in the batch; addresses the IO */
+> +	swp_entry_t		prev_entry;
+>  };
+> =20
+>  struct swap_io_ctx {
+>  	struct swap_iocb	*sio;
+>  	struct swap_info_struct	*sis;
+> +	bool			nofs;
+> =20
+>  	/*
+>  	 * Pressure window: opened by swap_read_folio() on the first folio
+> @@ -40,15 +43,15 @@ struct swap_io_ctx {
+>  struct swap_ops {
+>  	unsigned int		flags;
+> =20
+> -	bool (*can_merge)(struct folio *folio, struct folio *prev_folio,
+> -			size_t prev_folio_size, int rw);
+> +	bool (*can_merge)(struct folio *folio, swp_entry_t phys,
+> +			struct swap_iocb *sio, int rw);
+>  	void (*submit_write)(struct swap_io_ctx *ctx);
+>  	void (*submit_read)(struct swap_io_ctx *ctx);
+>  };
+> =20
+>  void swap_fs_prepare_rw(struct swap_io_ctx *ctx, int rw, struct iov_iter=
+ *iter);
+> -bool swap_fs_can_merge(struct folio *folio, struct folio *prev_folio,
+> -		size_t prev_folio_size, int rw);
+> +bool swap_fs_can_merge(struct folio *folio, swp_entry_t phys,
+> +		struct swap_iocb *sio, int rw);
+>  int swap_fs_activate(struct swap_info_struct *sis, const struct swap_ops=
+ *ops);
+> =20
+>  #endif /* _MM_SWAP_OPS_H */
 
--- 
-Regards/Gruss,
-    Boris.
+[Severity: Medium]
+As reported by Kairui Song on RFC [1], should virtual swap be routed
+through a generic VFS-like swap_ops extension layer rather than plumbing
+a separate physical swp_entry_t around swap_ops?
 
-https://people.kernel.org/tglx/notes-about-netiquette
+Changing struct swap_ops::can_merge and exported swap_fs_can_merge() to
+pass phys alongside swap_iocb threads vswap-specific state through
+mm/page_io.c while vswap_ops stays empty.  Landing that non-generic
+interface first adds extra churn to reach extendable swap_ops later.
+
+The series also keeps the two-personality cluster layout (cluster_info
+and cluster_info_pool), enables zswap without swapon in commit
+"mm/swap: make vswap mandatory", and bundles vswap plumbing, charging,
+and metadata changes into one series rather than incremental phases.
+
+[1] https://lore.kernel.org/r/ahz_iYG4lqWL4g-J@KASONG-MC4
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203220010.1302=
+207-1-nphamcs@gmail.com?part=3D2
 
