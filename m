@@ -1,138 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE02E606A33A
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15A65606A32C
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxhugjnO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtDJWcWE
 Received: by kanga.kvack.org (Postfix)
-	id EF8426B05C8; Fri,  4 Dec 2026 10:29:40 -0500 (EST)
+	id E87296B05BB; Fri,  4 Dec 2026 10:31:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ECF436B05C9; Fri,  4 Dec 2026 10:29:40 -0500 (EST)
+	id E37DC6B05BD; Fri,  4 Dec 2026 10:31:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DE62A6B05CA; Fri,  4 Dec 2026 10:29:40 -0500 (EST)
+	id D744D6B05BE; Fri,  4 Dec 2026 10:31:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5DB0A6B05C8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:29:40 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id EB2451C3C3C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:29:34 +0000 (UTC)
-X-FDA: 85506685068.04.4AC113E
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id AE3596B05BB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:31:30 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2F2B6A6AAB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:31:30 +0000 (UTC)
+X-FDA: 85506689940.01.5DBEF35
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id C811CC0011
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:29:32 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IxhugjnO;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of devnull+ayubjon.amazon.de@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ayubjon.amazon.de@kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796398172;
-	b=AuuEv6qJqxSWpd/Q70lYpqXy1qBbcpJAYcYZV3tc04TTQGcrqqBtjUHFibIYOPY3r32Bwc
-	fzY/J0h6lraFhsWOdbppGhroKZgxwpFYr+iW7WAD6IC7MOmThkDJW0+a2GpdM55UTt2oFU
-	QNBn3gR1rknENcBIwdOmUICjFqyFYyo=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796398172;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	by imf26.hostedemail.com (Postfix) with ESMTP id 82830140018
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:31:28 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CtDJWcWE;
+	spf=pass (imf26.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796398288;
+	b=JO/5RAplrJwx4VvA+Ovvzt7GH05hr4AaDYk3L5+xFSMhiB+ko68nOWUEhZ0XRtpWVGYOf1
+	bC7z83IzjIuDRq5BtT5kjc8HpvcM/xVHD9N/R5N9tYE244JhLUhDWZUklu6BvPBLvG3Dhm
+	pFAeO+wB9LOG2LeHuiAgRmBI8eLcEl0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796398288;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hoFlmrsjRPfUj5Cn2epRTjGZYJ/qjQQKTCaTXHmnac0=;
-	b=ivMjnBcqvd66iOVhkcZR0/ugRbpdXpGqm1NRLxRjI7VekZWBuJB3GULUvHQgP3CxAds8p3
-	93n5KSirLhbBhtsrDOmU12f+skKJ9m0mMM0+gtEAK6nfVBflfU+hSSWugkxbGjY1EQcILI
-	xIK4z2P144f80cESE8B6qG5zCDmCUC8=
-ARC-Authentication-Results: i=2;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IxhugjnO;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of devnull+ayubjon.amazon.de@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ayubjon.amazon.de@kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
+	bh=T63TRVkZWjIwIqzuGyfhpGqBTPjQlYzzbZlQUOZ1P+Y=;
+	b=nzsza8b/+MNF7maJhQJtU3bmxGZRjXPheuKgv+6290rcCCBjnco4YWTfAdfiA+zlHSPVyd
+	Kdtq/Lue/n5nNpdVC5Ykh095KVkSjmA2UZEBVLIFJc3R404Nby/6BH2FAs0yMsECuxgmRn
+	ysq3eZZ7MoQX6uqYn9rUize5JpljaOw=
+ARC-Authentication-Results: i=1;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CtDJWcWE;
+	spf=pass (imf26.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6813762C9A;
-	Fri,  4 Dec 2026 15:29:32 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796398172;
-	b=M8hBs1ljQLMCGg6KFAVw3WHwEDmM+Ue2G3LEFANV7vxN2k7dcLOd0TG5Fg5Xj/G+HFhE
-	 VjYjwjPINMY8Vd5sWv9KBcfjgiAEhCbG9Q9vxtUB4gayNwO82fVRdXGWyJCpqsi7dfmfA
-	 Ai1HAcA34d7prgoBtZsgiiBFKgbPgZ9X3F1zfCVc2j51s/+fkmEH3O15RioODbPsbYNB6
-	 JDkrOJnyBfAvTqLy034o0qfoHqzBHl5gMa8RmmTiu8x0eoGYFj+YbGzW4BAxZS3bN/F7A
-	 hR4Bu+3MKhOufwoxxWV5ACGkOHziCObDLvL5BjbBALNNPuvONvgGbz5mV3GcU5zBL5Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796398172;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hoFlmrsjRPfUj5Cn2epRTjGZYJ/qjQQKTCaTXHmnac0=;
-	b=Co/6Av0wXBysLLspCkPh7yPRgorAd21vh371kWR6xjyvLWX4Dk45+zDGYtlIKHZBWkj9
-	 H7MJlSaj6EYXQm64+uW4sWbC4aeakdydSB4KrAnWmjON4ne2NiX4aDWSf2zqGihRTkpAo
-	 DVbJkItz7QUQw6nea50vxLZX/cb1+FpPKlKhs6MAadyagagxqYHnJ2yoJS4Vtqjn90Mzi
-	 Lks4CZp6mYdhqYqGGwynjMWstPNGzZaNUH0gsLSjPQOQpo+p4XLD93Oy7hQQNReTi7Hgk
-	 vWCJ7Xkd+fv3B+kRoc/YMw+WkVYSDOreBnplytM3hydP1lGhNst+E5i+qLJGUf4/QYQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4D5881F00A05;
-	Fri,  4 Dec 2026 15:29:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 15D4E61F26;
+	Fri,  4 Dec 2026 15:31:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86F4F1F000C2;
+	Fri,  4 Dec 2026 15:31:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398172;
-	bh=hoFlmrsjRPfUj5Cn2epRTjGZYJ/qjQQKTCaTXHmnac0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IxhugjnOiDOU9O7HIuk0k1B7Sk03XYIu5SrrfEXMFdSBqKru/P8nOh80UlmX8/cq0
-	 HxmNnLDduVubcDoGQmiRK+6mF9hDsorALwyrYmjp5LPGVYw2TNPpTzhNx3s8nuKvzx
-	 duZcj/+3kaz4EQLrpbitFAoyGZb+SX9LbSpu2ywEtOptapYhH3xSg3JSttE4B/tyyR
-	 R4J44fb0xPQhYHPIp2Tr24pcH6Xg+gRzpDGqljpPE/eOlld+4Xg1RdWgCQ5BIK42Pc
-	 6BCkIegwZeOdi3Ygll/XgNVStTfaXddW28S4oI+xuQ/UbzIXjhcAIXxk09aSa8HX2L
-	 o+Rv3ZAzh6W2Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0B67F4DBA9;
-	Fri,  4 Dec 2026 15:29:30 +0000 (UTC)
-From: Ayubjon Qosimov via B4 Relay <devnull+ayubjon.amazon.de@kernel.org>
-Date: Fri, 04 Dec 2026 15:29:33 +0000
-Subject: [PATCH 5/5] LoongArch: Use reserve_memblock_reserved_resources()
+	s=k20260515; t=1796398287;
+	bh=T63TRVkZWjIwIqzuGyfhpGqBTPjQlYzzbZlQUOZ1P+Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CtDJWcWEP3IwqyqYTlVTXIcI96hrzJcwGb3i6yWzIRrT0yaMr8L0b9Hmhr3lJE8nU
+	 OJWm+2SEopCrtQWXSgOxuR7ydp5bDjOTu60sHEGn1xekqSJqu7hk1Aw2zYW1m8w1Hu
+	 12igd5Ieds1Uc8CsPjDL7NZpILaWSjO8FiV5WLwB50iShvdNgsHXZmcsK/BGDoaT6j
+	 vmejUYbid/QpZ08oiuvY1M3gGxHMLoC/jVQzx9qajh1zwQfGvj+D3BUcyjIbG/ldmr
+	 kqMUleinXm7cMEiR7WGL1gRBWZmlXhYEIgzeCFzUcnXTFj15F6IEJ24TKV4ZPaXCmv
+	 /AizMN1rFBjKA==
+From: SJ Park <sj@kernel.org>
+To: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH] selftests/damon/sysfs.sh: fix typos in test messages
+Date: Fri,  4 Dec 2026 07:31:20 -0800
+Message-ID: <20261204153120.583277-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CADE88ABCCD135D3+20261204080240.374858-1-zhaozhengzhuo@uniontech.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-iomem-ev5-v1-5-ccf26a176cf6@amazon.de>
-References: <20261204-b4-iomem-ev5-v1-0-ccf26a176cf6@amazon.de>
-In-Reply-To: <20261204-b4-iomem-ev5-v1-0-ccf26a176cf6@amazon.de>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, linux-arm-kernel@lists.infradead.org, 
- Paul Walmsley <pjw@kernel.org>, linux-riscv@lists.infradead.org, 
- Huacai Chen <chenhuacai@kernel.org>, loongarch@lists.linux.dev, 
- nh-open-source@amazon.com, linux-kernel@vger.kernel.org, 
- Ayubjon Qosimov <ayubjon@amazon.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796398168; l=1578;
- i=ayubjon@amazon.de; s=20261204; h=from:subject:message-id;
- bh=YcQFsL/rC/aWy4VcyYmEK3672r/kppKcX2XYFpogiHU=;
- b=PLGgoQZPnxpIZhf53VsVBCDcxXYHfU34QYXG2FrziDTzesYfhJZFm8U/YtJV4mxGhvB6YRC20
- PRxE1nHKxuICVoQYqpWHjweAx5Q1IHiBVvd35+SLtxNY+RFmVf2U8xi
-X-Developer-Key: i=ayubjon@amazon.de; a=ed25519;
- pk=KnzbUPrer2U+2wk5baVXtcZeIH2YKoyiwWDGMJt0X8Q=
-X-Endpoint-Received: by B4 Relay for ayubjon@amazon.de/20261204 with
- auth_id=1744
-X-Original-From: Ayubjon Qosimov <ayubjon@amazon.de>
-Reply-To: ayubjon@amazon.de
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ppme61cphti9hxhg5yt6etw84yy189bh
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: C811CC0011
-X-HE-Tag: 1796398172-946809
-X-HE-Meta: U2FsdGVkX18452n6DjH/Vy6Z7boqHTFfRhP3c8SYZ0evkJL5ni4t3pa2ctQRIyRZLTMcOBTSHj+V66LMG728Kdhw6fGNGwuyt86h5HmwtAXUu8DShpopm5mPIV5VmxFJj6n76Fd3abA3rQeRkcsRyQ+OAbnYqMHzo5y/Xpo73GEtgg17QZfvx38jvb038XLqaSHI4LqVNKG4pbgPX9oMXpmnzrRcaSL/VI3/Cdil81zh2eQMYq2YV+MnzRrw3cIBBlnQotNPRtmeHyE0ghBhZF8EIJAqXdv4RpOnJXaK7neY6B+G8T/251Sj5EZ/W1EQgmZAz0S04bswQFLOIER+KprfvmULjT9X8+WYFvJct1iWsyG3kAaeytweoRzdhUtYvO25omkOWQyZUTb8aucIPn/xeanPGLh0Jmc8xmBJmfdg2slGw/I/5zHnJ/7jvoYghgONXnxod98uOPpi91UCoWMHJaDeMG04v6NzEHdDzwJGp88ZweyDArhbvqb4woSZiZsdnuZf2ytA3qJv1diqcdZbRFJiUIcqvNDTJJwIr4mzSSEjA11hihWkQ4A9At3JI7Yksavp7Q2uy0GSHBHjrfnW8IPcShGKjRboMX7uVZdpGedBRClvjHJZq00WzuVLsUF1V4ZB0sOHpdcFGrraEKPHPYmnhakaq5+eMmAGD2ewBEelcnPIkZtuR3DW/jnWJecb1nmPMByljwaApI75HE7luLipVLsiF1JcFNMA0+7ccdxSxBpzI6Evwiw6KoAQCGTKPL5Igmb0XSvHX1Q30PmmK/YC+Lti2w64TbnPvrq7qZpXJ3CDnh7Cd2PlUB/D0YeFqR9MlLczDm0punUOpkDLjPKogEaVrdlYt9o1VqxJiVsL3ZA31eVLW1c8jL5UWWyfRq4O/eDI0eZPEn+fb27fc64IsKkdN2SOq71bPByB7MP3nz4y2hOpwSFWY1G+1Vcqw9sJbHC7mgwO6Ym
- ebqRBokU
- lUeDvet5qZA3VSrzk38a7NR5FwZMOgozgtmwkhRAtyBMf8Rs/Bwlc4vpw87+scI+4a6HVgzuh/Vz58bBuMfFbtdD/LIc6d5xaezFoSyK5RvSAAJhcUqVxjRdvX3kMHlXL5efs7fMjmSo7GbVhMk+NXySTFODgcwE4EkMY29bkCdIpgUhD7I3stmufz8uxQmAN4RZZZI4geUtieKKk4yFMLhfbAYjIVRX1jfMcdx4p8G8fkWX0vH5CZI21Hc+SURMs54GFS5dUO98CDf9ndOKK0uc6NLwKY4tq6LjftjcJgz3y79yzbwLqXvSIsURP5iXPIibp830zGa4CwGSrXpRKHefEqH7Vnh5sR/4bwFWI2P2asJhMxd9XSM0RKdQgFy8PRY+iKUWnb925/drz8iirossQuKRC3NAaP69BCFzMCssHZ4oQZUd6AWVDgA+AbWSyUaebJYM5tIi3Ha8c/tpCvrq6vhM7k5KRwpoL+SUjSUfMQVWoXToYrfz7ADlnGMGRIYf060lU/H/3zU/Pd0EzNrrnf1nol4jBqEj1h8GYlZMBGa6Ga4MIAMR0Xt7tZtaoO+4k0TODhS1Ztn05V/EHI5fwk3rqaa6w0KdRGoA8wTqrINr92tH80sJ/MBlOe/Wi5QvX5XQyeGGOjuFZLi+Tc2fT1O5zpFq+HkUWGnf+lvb3XLDecl1rlBlcT4mT/bPIxSb6fhBjxP3vHTPK7f0h4XJQ5w==
+X-Rspamd-Queue-Id: 82830140018
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 9kdpbxnzfajdzufof3x1qd6xxe4635ub
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796398288-542443
+X-HE-Meta: U2FsdGVkX1863viGqEjPsrQ18Ne2lSgOjG63umOQdXfNY31vOAfJ3UmLwLHlP4rScVQA1a2aOoBVhbDT2YDSea/XA/VyEEF7YTlIjNYLcMheNxQvSirJ1BJ+bTCrCddmdTFf9vMg61SDHaoMMFeQx1/e07MXigpWktmpsUBbJdZ4OfAIbKgImHD5KXnk1rO+0RSOIFxCEDTzKZoHZN2q6YEIxY0q9Vk1cRrYjuSaTXgIX/NjLhKvG0MAooaDjqvQ5BVO8RFWoTbvLqMXV3r00V+XtRpNBMNyDMD0H/rrBgIApkPBq2f7WmYSGM3/0wbgJg3V1+aAW9sHmx8EjCGpFfBwnxfT/rGoZwgXFx9OIryqboNB6hlBBrE0YhUr1U+GH79ZKqWxybztYwCqO3J4my8VkFfcSXcLZlE3CDgM619W6wn3SHQVT5P+/B9+DRM3raLBncU+javR2WpQgjnwCePNpVzQCk5xnJfZjVh6RSci8eWHdwwwlzX+wIDeGyIHJA0rTydZJQYgWqJUjcSK4cYmMS8AVhlp+o22GEib4P4Ji0Z2l9cLXABCkmsWrNjCasEVsG+VAvgc4bXmUaAaTzSlhQ+wJCQbgF9tNOd1Xgt440J8b/CcJqfge3elJ6pKXx+fkZAMsBYmVIj1JNnN9kwanJ1GJwopCLytvivmz+cc94ppEKN6dl2E0BN9+JKZlOm3zIZB0Ukuz3upTF9M2msITlJaLsAWW7CTuDIzKNov0UJsu2cQKcvV8Z7Dgde5GwD2qIuv+fdzGUvrCnjDqvgtCoKvCJVGGxd0jpzJwy1hTcvMJhhV2kMQb8epA1kJ6dNKkNDvok0fAmOgWlvau/R4yeHgyJSewW47RFg1wG2xuCXfP+aiKot+kn66yK93/JFoBTFo8eOaZOTC8w6zWIFkXNr+3ubSLlBxIlc12V17l8EFInc973+X82GY/Y+/agw4bNzd/3QZNrXmfUS
+ VHmYntZv
+ mZQ9MZDRC5gbXr1yF+b21TgnNHdzIkV1jtROU60AmdCX6FktF9vdQ15V0CP0BnQgztyKKg34FGvLCvkajrrC7N5nGR1vImCx93aiHxL1OpwNWvjmwt8ytkjMD0cMLedH9ibcFOfih+HqcVZzEhqdSpizRRtg2tRV/9TdRLKVXmwy1ss8BDcHxOCByMa8dDBnoZuaB5s4rKZDdn0h+PTq2G4koT5n09ooAIjgSGHB747bpBkbyQlXKlK2DMb/ig4wjZdjCKhSPXK1SQK2HLKuZbZ2EpyVyiorxLg+lq2c45AEj3GzVIRIwPdUq0sPGlfy7QNY+RhW2LmuBQmJ+YdT6t7agfI5ckK37/v44Cd65Tf1mv4l2cQubnSp+KvEfj5MNeZS8K1dcr6YZV1bQv5zFyYM9ZDsp6eFzAX1Cwc+Lf+sf36CLqplBI+Qx8oGzyGDdtlua2LqkBSzngfQyezxi38J6zNboB7NwiUoS8hAPnvs5bKAr3WDQ2188JwQqedRpNzKFgWS5azB2pBrw92ZPruBG1sATpFKjkIWe
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,57 +95,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ayubjon Qosimov <ayubjon@amazon.de>
+On Fri,  4 Dec 2026 16:02:39 +0800 zhaozhengzhuo <zhaozhengzhuo@uniontech.com> wrote:
 
-reserve_memblock_reserved_regions() is a copy of what
-reserve_memblock_reserved_resources() now does, with "Reserved" as the
-name of the children. Use the helper instead. LoongArch does not support
-Kexec HandOver, so this only removes a duplicate loop: /proc/iomem is
-unchanged.
+> Fix typos in the DAMON sysfs selftest failure messages:
+> 
+>   "invlid"   -> "invalid"
+>   "uinvalid" -> "invalid"
+> 
+> These strings are only printed when a test fails, but they are
+> user-visible, and the same function already uses "invalid input"
+> for the producer_state test.
+> 
+> No functional change.
+> 
+> Fixes: e6e80ed3a810 ("selftests/damon/sysfs.sh: add basic tests for admin/reports")
 
-Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
----
- arch/loongarch/kernel/setup.c | 24 ++----------------------
- 1 file changed, 2 insertions(+), 22 deletions(-)
+checkpatch warns here:
 
-diff --git a/arch/loongarch/kernel/setup.c b/arch/loongarch/kernel/setup.c
-index 6fa4a22a58fd..6e80384dfb0b 100644
---- a/arch/loongarch/kernel/setup.c
-+++ b/arch/loongarch/kernel/setup.c
-@@ -542,28 +542,8 @@ arch_initcall(arch_reserve_pio_range);
- 
- static int __init reserve_memblock_reserved_regions(void)
- {
--	u64 i, j;
--
--	for (i = 0; i < num_standard_resources; ++i) {
--		struct resource *mem = &standard_resources[i];
--		phys_addr_t r_start, r_end, mem_size = resource_size(mem);
--
--		if (!memblock_is_region_reserved(mem->start, mem_size))
--			continue;
--
--		for_each_reserved_mem_range(j, &r_start, &r_end) {
--			resource_size_t start, end;
--
--			start = max(PFN_PHYS(PFN_DOWN(r_start)), mem->start);
--			end = min(PFN_PHYS(PFN_UP(r_end)) - 1, mem->end);
--
--			if (start > mem->end || end < mem->start)
--				continue;
--
--			reserve_region_with_split(mem, start, end, "Reserved");
--		}
--	}
--
-+	reserve_memblock_reserved_resources(standard_resources,
-+					    num_standard_resources, "Reserved");
- 	return 0;
- }
- arch_initcall(reserve_memblock_reserved_regions);
+"""
+WARNING: Please use correct Fixes: style 'Fixes: <12+ chars of sha1> ("<title line>")' - ie: 'Fixes: e6e80ed3a810 ("selftests/damon/sysfs.sh: add basic tests for admin/reports/")'
+#18:
+Fixes: e6e80ed3a810 ("selftests/damon/sysfs.sh: add basic tests for admin/reports")
+"""
 
--- 
-2.47.3
+> Signed-off-by: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+
+Other than the above,
+
+Reviewed-by: SJ Park <sj@kernel.org>
+
+I fixed the above Fixes: line and applied this patch to damon/next [1] tree.  I
+will repost it soon (~1 week) as an mm.git merge request.  So, no action from
+your side is needed for now.
+
+[1] https://origin.kernel.org/doc/html/latest/mm/damon/maintainer-profile.html#scm-trees
 
 
+Thanks,
+SJ
+
+[...]
 
