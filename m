@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C81D4606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:52:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC245606A338
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:52:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWhXuIE1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L24cgNYf
 Received: by kanga.kvack.org (Postfix)
-	id E35D96B05BF; Fri,  4 Dec 2026 07:52:19 -0500 (EST)
+	id D995D6B05C1; Fri,  4 Dec 2026 07:52:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DE5B96B05C0; Fri,  4 Dec 2026 07:52:19 -0500 (EST)
+	id D4A3A6B05C2; Fri,  4 Dec 2026 07:52:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD4B16B05C1; Fri,  4 Dec 2026 07:52:19 -0500 (EST)
+	id C39306B05C3; Fri,  4 Dec 2026 07:52:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 58E816B05BF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:52:19 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id F0C4B1A03A0
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:52:18 +0000 (UTC)
-X-FDA: 85506288756.10.E5B29C1
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9C4A16B05C1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:52:37 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3B01B803B3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:52:37 +0000 (UTC)
+X-FDA: 85506289554.04.BAC92D2
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 2E7C04000E
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:52:17 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aWhXuIE1;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf10.hostedemail.com (Postfix) with ESMTP id 73419C0015
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:52:35 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L24cgNYf;
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796388737;
-	b=jcUWen4PDp/mzLfmGnbhxvLIffjlJHZ0NxR7oKL02cNquWaBdkEQkpamYI7udhzF1SRhNi
-	TqF3OmZJLqzn5s8H0L/OhJ3/s1+NPea+nEyv6QNm5YdzhDlHD78IUY44jOF2YJZ5e8+eG+
-	XfzPYY7GXbu543403G50PK4CFRDDCQs=
+	t=1796388755;
+	b=6AUM+AKPmUagI271PfOZVAaouuTUcO03P0OdIDRbNWnPc46CAsWVTdmTF/O3/M6AXktyKR
+	fYf2YIS3y53bhjvlTeip8NU8Klwq5+bY250pBpyku1jm7U2PyBEr52PyST4QEIluU8AqVq
+	QgLB/sWMh5sgOaKgvCERsRZ86iYyJJg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796388737;
+	s=arc-20220608; t=1796388755;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tlNSNCCbgom+VUF3icEaPcMn7xuoANhCGHcVu65sXZ0=;
-	b=Pbsn+pAHyAwZYkL5V2Eh4zVyOBVu8QwiRVvLcglvW0Lk+ckUrZsTQHMWDzdKddBC7eJrDW
-	xKohebNaO6ioFeKr+g4LgODldLdSWfpkfQtjI2opu0KbmbIyhFbjqYqHgVkhh1qoW5zae0
-	WtU0ITzTdhE407mZukkG/s1VDrldJu8=
+	bh=y3xNPQO15Sj0yyr0idzcLi+49a85zp/Rvtslvk6tKNo=;
+	b=LyrQj3IknZ2dAJJ6DqgJUWZv57giJyT7z7R17cP+Ey8BCbniNBuvk+uFlvXTFBMtKlZPrt
+	bVfgXuiKm52muMFN6q1HvD+r1zgsyG9hfvjjwgxJzlGTli4TS+oTZL5RBWp8Z5SD04Gjha
+	HYiIaeochUh3RP31K+HyR8nd4e9IwrI=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aWhXuIE1;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L24cgNYf;
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A265463291;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1055863325;
+	Fri,  4 Dec 2026 12:52:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98651F0092C;
 	Fri,  4 Dec 2026 12:52:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8926B1F000C2;
-	Fri,  4 Dec 2026 12:51:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388736;
-	bh=tlNSNCCbgom+VUF3icEaPcMn7xuoANhCGHcVu65sXZ0=;
+	s=k20260515; t=1796388754;
+	bh=y3xNPQO15Sj0yyr0idzcLi+49a85zp/Rvtslvk6tKNo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=aWhXuIE1rv3BFbGR2T4onIkVFvb4Xa+PkCxmB+hhprTmePvSlYDiQKxPDR9cwj/R3
-	 x66qkZAZ42iszFrQAI24urIsVHBwOVZ7VTyhOsZxQH2xmlkIi3ZZbe0U7QqJGas6sO
-	 WqlM9VlFM2h2S05TEUE9G4w/9zUF6DjCeeGXsEjA2u1Bys16KklCw8B1tduFKXYYn3
-	 vK8Kavawmq2PwWrNJyDkeNJFa2+JKyHkjtBLZ+NaAINUUNSekTkDGbGVb5G+FbWsyh
-	 viMpnXH3QZSs7WvlO/Kv7FAqPsfWnWLp9Oy5i1t+zEJSVvMTEqsdPmMFMJvWCWVsmu
-	 ya3O5WaWy/O8w==
+	b=L24cgNYfDgNnIiB+pgkONrYyXpfssMc8SvVRQ1VqEG3df0OnZYpkBRr3wWkiCGvs5
+	 Ywq+pAft4BJ/2kb8VgDxMJkRFiHpENq42702B+lVIziOu1ptFeCI2zCBtOl8Sk3zGX
+	 ekgahGjVzBZzxCTK+x6i0xc0X2G64y/0X51dei9xcZtVJoSgxOrWwInQggh0xx0hKf
+	 jRexzxeTv6B1I2FUt338R7foanGhs3s6T/WAEjH/FEMyToEo5rDY9ut4QI6CYgHvNf
+	 AomaesyNBXjd5HSYOcCbZRYWdoSsN0mmMz3II9HZG/DDUuPh6NM88jb3qvrHt/0BYd
+	 jXPhCVQvAcP3w==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:49:57 +0100
-Subject: [PATCH v2 06/31] mm/shmem: seal the size of SysV and shared anon
- files
+Date: Fri, 04 Dec 2026 13:49:58 +0100
+Subject: [PATCH v2 07/31] mm/khugepaged: check the VMA before walking page
+ tables when collapsing
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-6-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-7-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -118,28 +118,29 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>, Christian Brauner <brauner@kernel.org>
+ Chris Mason <mason@kernel.org>, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4746; i=david@kernel.org;
- h=from:subject:message-id; bh=sxi9K2SZuuV4s8axUyyiSY/3w44i0dbrNK8RI2QZemI=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3L2vzk1aqzc+se3uD8IBYtIpQgW/ya8Uf/tBsLW
- 6KC7C8c7ShlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiTv8Y/kdMjltYvZX3UvSb
- J5liEzc2nr+wu84g7/3hXN7VbcJtq+YyMhzsbNz45r7Haa3YzX0vBCdsyNnsvz7hy2Z77sy3zzo
- OlnIAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3245; i=david@kernel.org;
+ h=from:subject:message-id; bh=1C0KxuWCfvmTR8XR3823kedHrgxYMzuZ3ZmDHE1TEfU=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3rk9R3iTkvds9eQHXqvn2mPTdf39339Jrmi2vGC
+ v8Xlz6P7ihlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAi6sEM/yMVhSrfrHdcdbvy
+ Zcqla00cLtLG2Tfi68/5z1po4rKw9xjD/4IJC5a4Wv4IzauNUuIRf6r2IXhu8mp2oQ++fW/q9xy
+ /yggA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Stat-Signature: fo3ymo5bemns6xner473fmaididbundi
+X-Stat-Signature: e4junj8qkote1b1ds8kkjtaoykkbhtpm
 X-Rspam-User:
+X-Rspamd-Queue-Id: 73419C0015
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 2E7C04000E
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796388737-474396
-X-HE-Meta: U2FsdGVkX1/sUFol8tRf7sngamO2b1BLbpMGMU4Y0PenjJkwef/ychT2opmDH2bHH2hzyB5xKRttMgnRKN/3U8mTetSyDSth9Qhq4pZUTzdzPF4vQsSM5pXgwL4xS+MMTEDXC+BDyWDswVyqcAFm4FSCSonEi0sk9+OEYqd7BSq9eIvAD3w5Ws6HHYX5Mi2W7cHM6BNlqWQWabNX0s0jskhvLpolExVUCyZhtg50CQfgbH3rDah6espKM5Blm2GdAnXCnilecKRc9ghP4tXZh5ZKFxEiAz7eY+sUl30hYE/UkO/E7yUA/xRdR5I5rJgiKkB//4Xx2lGXoz0q+RUYjQUdgj8eu7sNAJe6AiaOZGHDlOcZYy7HxALRbBHSeo7j/zaiHBCWlAQn+4u2GeKnPJ6P/YC0F/VQsHlzvjSGeNg+9GjR9zfkFTkMSpvrdLwQ2yTnJL1GGZ+sI12cbFi3AiQv6rrmP5hzfYMDAv8b6hAEx2AJR782DgbWx3CCCjet6untbmZps6CBTNMh7i5ONX9AO9hCRG31c0oodKCQ7m3jrMBNX5nVgxxmqMTOC6USBynSUKS3F9xCjC21KZ/ZhT85YgtWfVJ6bo3uVlVMjJL7vebBSt3tT+Ax+3iHC7XeH5UaWbotlxIdITV3Sg4VoLRegmafTAFe5Gu/EAr9C6Md1mQLvZ2nqxwuQk1f70fd8luh4suJSr4+zrkJel9fKOSbdXIrz7L7opIhiKfAu2hdryaiHJDiJut/J3cjwj2cY3/oZ0XmIA8kVH6ptL8691XNeMwQQGbSKO5uqScc5uHzgc1xlX8+zq/z32YPoir83lk77uiVWloI/tZgixH6sn726FNaDmpv/Kni/2QGL14sSuWvVaJBLzWHNmmwVeUkVZvTFRHldB+BBfHfAolSdngg8C6MsQB3BjAbxEssFzd/k1cPHEYItzNbwMQJEMSd2vBvAIZz92TkdvhYf/b
- VgXEU5O4
- aRMIlVqKaN/7Xv7yKVnjAMbAgTnTRx/YchgW4wadDclFf2X46GG2vQk3FmdL3OlLTibI80y72ekWq2oPkN3v56W4O8QHfNXJbvTMp4dh1CNtYI58GgA9ViJDlNULhdV9XIlfBQG0ywkkBscCMmR6hoMTnwsVPhlWSHQ+HP3Cs8Zs0bFms3Rab794+dia9ZlSKCW6OKN9hTVGIVC/dpVqBaLKE2gO+T9tjCVOXHmXaAlhpCF4hT3UQEVRHoxAJRsIqqlvg6svR6gSeGfwa1Nhno6htTlFpaR+NpAEaVWd5JZfvmj72TYxgRhapaJaceLuQ1WOm8AtSsad4pEi2FyY0e9NweFAGdbO7Gg3woJL/7tzpyoPlnYOs4KpqmXSLtJmCmbYRRHs4fkpafJ9cHap5b5NxapuK2MvljeQvbbgARuntzCiCTtAFT/a9jKX+KLzHtzZhSQnJXnfUn6kfTkkn1v2pmCY9b3oNkiWbh+BqvmGISkhhUw+QkIRh66eIc0V1O1+eFw10cU1oKa6xG4g6ESR1Dg9jm8Guu52RDuIRP8aH1SAXRajGdwCPiRp+MrU3JhXTSaG7wqQHPIQTEs7NbGwPQ6NIlM/17vYfitAXr4MTbcAehefwaNg0xg==
+X-HE-Tag: 1796388755-260862
+X-HE-Meta: U2FsdGVkX19R33pMPs3mj4iWZQ7gs2yMn9LTSjZuDMF7zTTUe3TWl1mg54PI9gOJntrLLQNfPU2rCkVC35GA9uyI0CbIWaSd0X4x+Q602liaAlEHcYsS4XefnujKy3CviNSioRrhZKNgc2V/sQTFaytjhL1qrvWA6H3pJff2qLF2hVRHXRW/rb+GAyYgv398JKcgygKPkK4vEaRTzvS+UQr3VSEUSUsTTz8fEMb2t6E8G6a03wMMAxwOD/lOF68cI7+/2HOrf8OTx6+wnAfKqxdNXcY7nrP1tcIwyb62micJh2WzdU36hgxQ8Ei8oaa8/OB/6Y5qwLrTyCchML1PVGsTVL4WzzHW+yNbzzbl8iTImjvxImIMjNfccydHptXGwyXC1fvWp5563EGcOPu/fuIPeTwhjsiW6qe7rto/hlVpmUTmbaUXJhNbFCKgBYqG/XFJBFuIPZoR/PBU0OM4918TfZczyYgbZbjLeNtm03Cv9gB5E6kJ4gGGqNY91DG/MlH/U51PNfBfQ/wpaApP2Erb6dSHgQjrZVbC1QZC3PloWvBOfLG88wuFaAIWCTZzbiEPytLOTKiM73ukdzCgRHQgZPUo2K6ntrYW6IUVHP36Jc8QZoY+gXlGc73er8yx7sCgG8HKBY6YZ2JWop01uj/CkdTz48cWrkcQM4Xx4wkSMNBRbmYvvI1g3ox92tv8tEIJm0u4qkX6AGlS4SlmK8cJFGmeBs5/G1G4vsFnEVinQ5rVzpJpbMISI0ydtsd0XDkJYdGaEpzFQ090mtPn70nbFxfVDwKZGelYjaWdlgx3yxQRrB+kK179oBROOSRNM9b4jBiU1NpLDOKS2kxlkplm66TyFyheS9jVWNQBRgYzmZv95MC263Gi6OMcEpWfV9ZL5CMTu2zAu4gFaBqvLCwE1tYV5GGrzMpwhgc8NLDuuZFiD2GGfEoqXnCjLAOzevmhiihyCubbjwkmQZh
+ 3tVHqzIg
+ eAG4/aHQC4IDrYcWP45wAessDzRu3cZfPiWSI8mYmMOJD7/mKEPV/P+wh+LWIYgMZVPKNcfDhkehzdiAVdX9TSNR6hS/F2Dx6SnREoryVvP7GZl4RTt2Mbl6DVSDncJOgMe38DTkdVYO4reqngW2WM0i6SNMZiruYiC4vQ41W5v0FWMjMFeR+x2Z1alN7rnM4+cmGfrzHGNz+0qMZmit80Tu3TiWQWSLFDNOehoc4XnwPNDQYqpSBz1ZRqZq2mD0x19nTTJJ9e4ofvStfIULFeUMIyBOpBkowwqzSlW7TwUlfNy+h5rQx4KaOlPGTM2WJPF6gDHgoDcnsvlmDlUkKtPnsrR5pQ3+xT8j03qlrOIjBA+PXchdmlDYkBYQ+pHmfGxGUc6b99OaSvorOoF6CPYEzIQgZgzKm00Mdlg3phHYCxkdoXnXrmcL9dV2nWLEAuiGmcImXDrdUrVkBmST3W0w5iZP3xZuAWVj4n0i9dJNZBQB6GvqEbl04JMuXwGMt2NUvAAqCKtoBxontwkLOrv8byzUSCi8JHMFca4qAwAKil0dBHxLM7YYBVq2UkozxbeOqc/H5OuQkmRvB5eIVqAVUY51a84TdaBd8Gd+WKDIA2WDG6IAOuq23zd0sq8iHTqOB0CEylw7V8X6I53AdNZqIYE8sg3jlWPQkBSRyYsmQBAqYJevuS7DKjZHRvS3cMn+MOZfFkpr5Kc4qFfdqKoZOd5f76lhsyugN
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,128 +149,93 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A process can resize the underlying shmem file of a SysV shm segment or of
-a shared anonymous mapping through /proc/<pid>/map_files.
+MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
+through find_pmd_or_thp_or_none() before verifying that the VMA is still
+as expected.
 
-We account these files by their size when creating them and unaccount
-them by their size when destroying them, so resizing them can underflow
-vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
-that are charged to neither.
+Calling find_pmd_or_thp_or_none() on a mapping with PUDs
+(hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
+a pointer to a PMD table.
 
-Consequently, an underflowed vm_committed_as lets the whole system commit
-memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
-underflow triggers a WARN_ON_ONCE().
+Consequently, we can end up interpreting the memory mapped by a PUD leaf
+as a PMD table.
 
-Since commit 77142517990f ("shmem: update memory reservation on truncate")
-we adjust the commit charge on truncation, but not when writing or
-fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
+Let's fix it by performing the thp_vma_allowable_order() check before
+the page table walk.
 
-Let's fix it by sealing these files against growing and shrinking when
-creating them instead, similar to what is being done for SysV segments on
-hugetlbfs [1].
+Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
+by rejecting any pgd/p4d/pud leaves.
 
-Truncating such files and writing or fallocating to them beyond EOF will
-now fail with EPERM, and F_GET_SEALS will now report these two seals.
-As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
-shouldn't matter, as obtaining an fd for them requires
-CAP_CHECKPOINT_RESTORE.
+This has high urgency, as unprivileged users can trigger it, although
+getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
+in most setups.
 
-It's highly unlikely that any user would rely on this: e.g., CRIU only
-maps and reads these files through /proc/<pid>/map_files, and only
-resizes memfds. A search didn't reveal any other relevant cases.
-
-This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
-
-[1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
-
-Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
+Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Dev Jain <dev.jain@arm.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Acked-by: Christian Brauner <brauner@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- include/linux/shmem_fs.h | 11 +++++++++++
- ipc/shm.c                |  2 ++
- mm/shmem.c               |  6 +++++-
- 3 files changed, 18 insertions(+), 1 deletion(-)
+ mm/khugepaged.c | 10 +++++-----
+ mm/rmap.c       |  6 +++---
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
-index f89b4b1511332..9dc9956852dac 100644
---- a/include/linux/shmem_fs.h
-+++ b/include/linux/shmem_fs.h
-@@ -3,6 +3,7 @@
- #define __SHMEM_FS_H
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index d7fd5e4717832..6658c1da02903 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1895,11 +1895,6 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+ 	    !range_in_vma(vma, haddr, haddr + HPAGE_PMD_SIZE))
+ 		return SCAN_VMA_CHECK;
  
- #include <linux/file.h>
-+#include <linux/fcntl.h>
- #include <linux/swap.h>
- #include <linux/mempolicy.h>
- #include <linux/pagemap.h>
-@@ -119,6 +120,11 @@ extern int shmem_lock(struct file *file, int lock, struct ucounts *ucounts);
- #ifdef CONFIG_SHMEM
- bool shmem_file(struct file *file);
- bool shmem_mapping(const struct address_space *mapping);
-+
-+static inline void shmem_seal_file_size(struct file *file)
-+{
-+	SHMEM_I(file_inode(file))->seals |= F_SEAL_GROW | F_SEAL_SHRINK;
-+}
- #else
- static inline bool shmem_file(struct file *file)
- {
-@@ -129,7 +135,12 @@ static inline bool shmem_mapping(const struct address_space *mapping)
- {
- 	return false;
- }
-+
-+static inline void shmem_seal_file_size(struct file *file)
-+{
-+}
- #endif /* CONFIG_SHMEM */
-+
- void shmem_unlock_mapping(struct address_space *mapping);
- struct page *shmem_read_mapping_page_gfp(struct address_space *mapping,
- 					pgoff_t index, gfp_t gfp_mask);
-diff --git a/ipc/shm.c b/ipc/shm.c
-index 83ac223352ba5..d868d1daa45d9 100644
---- a/ipc/shm.c
-+++ b/ipc/shm.c
-@@ -762,6 +762,8 @@ static int newseg(struct ipc_namespace *ns, struct ipc_params *params)
- 		if  (has_no_reserve && sysctl_overcommit_memory != OVERCOMMIT_NEVER)
- 			vma_flags_set(&acctflag, VMA_NORESERVE_BIT);
- 		file = shmem_kernel_file_setup(name, size, acctflag);
-+		if (!IS_ERR(file))
-+			shmem_seal_file_size(file);
- 	}
- 	error = PTR_ERR(file);
- 	if (IS_ERR(file))
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 798581db29853..5536371e344ac 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -6290,6 +6290,7 @@ static struct file *__shmem_zero_setup(unsigned long start, unsigned long end,
- 		vma_flags_t flags)
- {
- 	loff_t size = end - start;
-+	struct file *file;
- 
+-	/* Fast check before locking page if already PMD-mapped */
+-	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
+-	if (result == SCAN_PMD_MAPPED)
+-		return result;
+-
  	/*
- 	 * Cloning a new file under mmap_lock leads to a lock ordering conflict
-@@ -6297,7 +6298,10 @@ static struct file *__shmem_zero_setup(unsigned long start, unsigned long end,
- 	 * accessible to the user through its mapping, use S_PRIVATE flag to
- 	 * bypass file security, in the same way as shmem_kernel_file_setup().
- 	 */
--	return shmem_kernel_file_setup("dev/zero", size, flags);
-+	file = shmem_kernel_file_setup("dev/zero", size, flags);
-+	if (!IS_ERR(file))
-+		shmem_seal_file_size(file);
-+	return file;
- }
+ 	 * If we are here, we've succeeded in replacing all the native pages
+ 	 * in the page cache with a single hugepage. If a mm were to fault-in
+@@ -1910,6 +1905,11 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+ 	if (!thp_vma_allowable_order(vma, vma->vm_flags, TVA_FORCED_COLLAPSE, PMD_ORDER))
+ 		return SCAN_VMA_CHECK;
  
- /**
++	/* Quick check if already PMD-mapped before locking the folio. */
++	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
++	if (result == SCAN_PMD_MAPPED)
++		return result;
++
+ 	/*
+ 	 * Keep pmd pgtable while the uffd bit is in use; see comment in
+ 	 * retract_page_tables().
+diff --git a/mm/rmap.c b/mm/rmap.c
+index 06dcc83e72d10..1a96b072e37b9 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -888,15 +888,15 @@ pmd_t *mm_find_pmd(struct mm_struct *mm, unsigned long address)
+ 	pmd_t *pmd = NULL;
+ 
+ 	pgd = pgd_offset(mm, address);
+-	if (!pgd_present(*pgd))
++	if (!pgd_present(*pgd) || pgd_leaf(*pgd))
+ 		goto out;
+ 
+ 	p4d = p4d_offset(pgd, address);
+-	if (!p4d_present(*p4d))
++	if (!p4d_present(*p4d) || p4d_leaf(*p4d))
+ 		goto out;
+ 
+ 	pud = pud_offset(p4d, address);
+-	if (!pud_present(*pud))
++	if (!pud_present(*pud) || pud_leaf(*pud))
+ 		goto out;
+ 
+ 	pmd = pmd_offset(pud, address);
 
 -- 
 2.56.1
