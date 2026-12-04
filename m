@@ -1,176 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88C2D606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:14:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8701F606A683
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QQmFwr6k
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=HY9QAS1i
 Received: by kanga.kvack.org (Postfix)
-	id ABC9F6B05B5; Fri,  4 Dec 2026 08:14:30 -0500 (EST)
+	id 93EFB6B05B2; Fri,  4 Dec 2026 08:19:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A6CC76B05B6; Fri,  4 Dec 2026 08:14:30 -0500 (EST)
+	id 8EFDF6B05B4; Fri,  4 Dec 2026 08:19:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 934FB6B05B8; Fri,  4 Dec 2026 08:14:30 -0500 (EST)
+	id 806996B05B7; Fri,  4 Dec 2026 08:19:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2B36C6B05B5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:14:30 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id BF5C4A7DE2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:14:29 +0000 (UTC)
-X-FDA: 85506344658.20.DFA817E
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013071.outbound.protection.outlook.com [40.93.196.71])
-	by imf28.hostedemail.com (Postfix) with ESMTP id C4AF6C0002
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:14:26 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=QQmFwr6k;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf28.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 40.93.196.71 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com;
-	dmarc=pass (policy=quarantine) header.from=amd.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796390067;
-	b=UH/sQ9SYyk9RhHh5TxhoEpheugoUUHyDD0Ebp/DbFM8Ogwgdwsu5lmgWSJbLGrZ1ghChyd
-	X/yJXv5mZjZi/5XJmrTBhGjBTvG3qgv04r1A/q9wrFbrHZ93ztpMv+TcfIIfWzuHroXgrx
-	3Z/zwZXTddcQU3IzcC+8fMYcJSqZ5bI=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796390067;
+	by kanga.kvack.org (Postfix) with ESMTP id 5000E6B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:19:25 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id CDF85A7EFE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:19:24 +0000 (UTC)
+X-FDA: 85506357048.22.D5E339A
+Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 0FC3F80011
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:19:22 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=siemens.com header.s=fm1 header.b=HY9QAS1i;
+	dmarc=pass (policy=reject) header.from=siemens.com;
+	spf=pass (imf02.hostedemail.com: domain of fm-456497-2026120413191889fb367c9e00020703-tQ87fy@rts-flowmailer.siemens.com designates 185.136.64.226 as permitted sender) smtp.mailfrom=fm-456497-2026120413191889fb367c9e00020703-tQ87fy@rts-flowmailer.siemens.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796390363;
+	b=LrnbKnkJ/5jSykOf4aYqRNjtsSw6wTBFBDRqsr59B2SQk6rDGaGKXUUwVS8B1n4/wvz/4w
+	MCHR03LCR4f6GwP+y5R7XN1eQSnwi4Vv94PpC8VSxSWr7CxdM0x6SbKRJReTK5BuN+FRw6
+	txxbGBjUVHKWQvJfs9JVoueSkE8Bc7A=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796390363;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kptLLmM7/FMnaOBYzoZWhj+kxSbi89rAsHK74vkHNq8=;
-	b=zaIhSw4id+WSiI5MEHRsVxcllUax4qcSPl3jYaQ3bp5XmEV1jvUE4x1e4xNU7vyvEhV9uC
-	doGZU92p8r9Riae/LCqkhYmODAsCAyEZn/b75SwaVHSDu4BXV1QlKdIvKX4YqAVVikB3Qg
-	H0kfEwHFLNhj07uzYYz82XG82Mxbc8s=
-ARC-Authentication-Results: i=2;
-	imf28.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=QQmFwr6k;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf28.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 40.93.196.71 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com;
-	dmarc=pass (policy=quarantine) header.from=amd.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uLq/gPTVt4RH4Na7e55fCtggMyN0fsS0RFK9EaMmJoMhYqoAlKRiJtZpSEhiZKl0UJl8rzlwjFmybs92BPtEnfdF5S4uwUtdwJALtWdSJVxxvvCEoj1XMGtjxzaHVlxYVUulTvqQ6lgXxORE/EpU9Zws4C3hk/s8YMSUT6tjhjecCPgbBE0mQUS5TIuyOhc5qs+aBly3ye9vDEKnNZTCagV8bzlbhqpgFbPawhup024NqRxf2OjyaPKlG+tiiX/gsOriNtOxmOXEP0xBMl7NSrakQRnmxBeMS/qbm3gRazBPQZLZxzjNmzo7c0DR3lb7I4R9g0bC6xde0AxxQTVx4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kptLLmM7/FMnaOBYzoZWhj+kxSbi89rAsHK74vkHNq8=;
- b=BSCOxZknMkP5tEqanOaOCPpNZRmbYe7snlhD9xPrZUUH3q2LGOge7n4+cr8pYGMmyW6jXV0qaaEt/877KEOcoYCUlp6EIypzZKrFgkw7jOAKz/eiS6j1cpkUc/Jaa4aCpyFpDGdwh+TzTDJZ8y7j4TDHsIVCAO6iEfPCgQMB/eW36tUHEh6/aJXCvJOkQO/eHExcUUjF9vj4ClOT/+FCApYIuX12g6ltq2HJFagkhmYbn+j8Yvg5l9HqFM/bEeycHuAgjV9HyAlr5c6SA+rLiWJ4wNBJ6dbjMOtGVfZgxQ4lPhxiotlbiSYUf4FTkBYCkuYEnQQufmWAPcaiDCT1ew==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kptLLmM7/FMnaOBYzoZWhj+kxSbi89rAsHK74vkHNq8=;
- b=QQmFwr6kT1fDif7Ks73tgjFBDP5Ee6upKGhwRpTUgzUITKW9K3bAMnO9/mPfr9gxAlK5ChQNoJQMCmCm7MCfytkO9wGJbts5Ozl002JV6jGkQG/eMNizK2FJRASK2iOCeR/ljpCOwSw1T15qgfNWcsh+dcd6NCnlYmEM+R2wJvM=
-Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
- (2603:10b6:208:715::11) by CY1PR12MB9582.namprd12.prod.outlook.com
- (2603:10b6:930:fe::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 13:14:20 +0000
-Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
- ([fe80::9da8:db43:9b9c:5aab]) by IA3SPR01MB72172.namprd12.prod.outlook.com
- ([fe80::9da8:db43:9b9c:5aab%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 13:14:20 +0000
-Message-ID: <764ca500-d9d9-45d7-98da-f3d751a523e4@amd.com>
-Date: Fri, 4 Dec 2026 14:14:16 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] mm/page_alloc: fix lazy memory acceptance before
- watermarks are set
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, Farrah Chen <farrah.chen@intel.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- pankaj.gupta.linux@gmail.com
-References: <20261130172641.237214-1-pankaj.gupta@amd.com>
- <axIk68m_nFeAKFij@shutemov.name>
-Content-Language: en-US
-From: "Gupta, Pankaj" <pankaj.gupta@amd.com>
-In-Reply-To: <axIk68m_nFeAKFij@shutemov.name>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0063.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ce::10) To IA3SPR01MB72172.namprd12.prod.outlook.com
- (2603:10b6:208:715::11)
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=WziirEfr0yiy5L1h9KYJSO1TYieoX36/mQO7qmwA+I0=;
+	b=sVp0sp0zFGWN3Qfo1axmvbvX/RhXF+PcWFi+y1pSXB+h1iDWNRQkvIxZOmJ8Xs8DsbY/I9
+	yWPIn+5TnLe5E//30Bfwat5A4akFWzmmQRONZ42sM6POaBYfo9Qa43N7qloGWZyNhJowJW
+	TFMUnC0fU3chv3PtVOAII9DqT2g9Yi8=
+ARC-Authentication-Results: i=1;
+	imf02.hostedemail.com;
+	dkim=pass header.d=siemens.com header.s=fm1 header.b=HY9QAS1i;
+	dmarc=pass (policy=reject) header.from=siemens.com;
+	spf=pass (imf02.hostedemail.com: domain of fm-456497-2026120413191889fb367c9e00020703-tQ87fy@rts-flowmailer.siemens.com designates 185.136.64.226 as permitted sender) smtp.mailfrom=fm-456497-2026120413191889fb367c9e00020703-tQ87fy@rts-flowmailer.siemens.com
+Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 2026120413191889fb367c9e00020703
+        for <linux-mm@kvack.org>;
+        Fri, 04 Dec 2026 14:19:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=alexander.sverdlin@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=WziirEfr0yiy5L1h9KYJSO1TYieoX36/mQO7qmwA+I0=;
+ b=HY9QAS1iYJcaFyG+SzUoZSnXQEVhxaM18aaBh4uKH9Yz77FmGLGKQrLa+fPffz5fzNJvyT
+ 3ooV7H2M3k4vkho6P6e9LC5CBZrCVMN88GU0CVAHieoiTLSDOJg4TXCOqrp74UtrYp+s3Bcp
+ KHRGZl+IMfdgH6lp1XPxPWeK8CoN0E7RZq+HhQXLrNdvy20ZZnodvXWsmhfU+RzSmGbCatpu
+ c2g0scIj6DrUvTpr9Rmkr2JbiqaIQGNG+q7QVd2tTrxf2VzMeb8ruA5aTl7Mg9qRpPGWnaI4
+ xjz9Nrn0jN7lhcXRHFVBJlqdeQovbGBKSYfZCmUE4rVKOlqJF5HNoEGg==;
+From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+To: stable@vger.kernel.org
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Li Zhe <lizhe.67@bytedance.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Subject: [PATCH 6.1.y] mm/mmu_notifier: convert !CONFIG_MMU_NOTIFIER range_init stubs to inline
+Date: Fri,  4 Dec 2026 14:19:06 +0100
+Message-ID: <20261204131908.1140787-1-alexander.sverdlin@siemens.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA3SPR01MB72172:EE_|CY1PR12MB9582:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6eb9949b-7bb4-49c7-a938-08df520881e6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022075727099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	rbJE1brWl9aBp6pQDfB1lx7rbL4mJQnLgJnjOV50DqdUYDOHHuJhbsEsPEJWaEmztIV8AdYKztelz7ZA6jSYEZF/SIrpkmfHgBI5YZz64+MCYsPwnR2mc/rcRo/ES+9/qfRGflQPCnDOrn2xFSi5jAnMO7K3wbaQEeiNMIpVDG0dpIsp7NtTDZb6YVOW292+9W6lfhd9dZHYzoxAadnSEWqZh/pAY9EVLd6um7Wba9QtEKf8GVrGcn800kzhDH0MoJ62QLNoyvzoI+Y1xWMpT7Aj5Dt4Cj4wwg3tOLq2dUEhGGm6pt8nzPOIZMix0PhybNAxoRcRfZw0w/k1feqAEa98xwgvHNZkG4aiaxosJoK0yqrm7fe8Pae2oHwvgZdluHVTif9i6lZgfb6w41ECDnxZg+O/bPMSABNYudLMrpLV3ahU4Y10VOkwg2BInS/+1P5M12BG1wTBCUPz7bYWuO+iPT/ff+rAcMaSC7c+e7nLSdjldwehZKNpnuOT8F6OhTaMDBatkAP66MC0ll/3yDYWyNsKkSMpQCv6RXbDOdmbK1IAZppuEyyIoEdGkRv61VmPRtby9QdEcteGWgipRApKj498J0QWx0o7Sf40ZxxeyMP7qAZQgvXXpHbtheWZv1pQTHS0rN8y7h4nsCD4xb4buZjdJvJ5bLR09H7KQvc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3SPR01MB72172.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bXlFV09XVlYvU0p0TVpTdHF4ZjJoM0RvU2lVMzl2aW14d2RRclVaVDU2YzdJ?=
- =?utf-8?B?SFBjUkdHMlc1TGlkUlJkaFV1SjNkdk9yVSs3dFlmWVdveWMvMk9EVWdGVjBQ?=
- =?utf-8?B?MmJFS1dneWtydzc2bzZUZzdCOEM1cnFIbG1NRUF4dEhJTytoQkRBV2VLTkdw?=
- =?utf-8?B?VHZwR28zR0RGblFFVERBaHRXait4MUJySmczb2FUaEoyZE81aVNSeVZORzFO?=
- =?utf-8?B?c1ZaNW5FWXorSDNrOEdiT25pdklWQ2FHaFNOdnltNTFkNFpGZ3pqYjNUL3h0?=
- =?utf-8?B?UU0waVJtUVVST01xazNyK29OelA0VWVhWDNkZkNzekg3MURRa3pRVklvV2o2?=
- =?utf-8?B?Q3BNQUFFVHdtdGxteURNTUN4ZklPYkt5M0xsOVBCaG8vZFcyUGFaUXhMblpM?=
- =?utf-8?B?dFduZEZ1Sis1RkljWUZqQTEvZGEwdzRpWmJEQ0NVc1ZEMFdIRFJySGNaSy9W?=
- =?utf-8?B?MXgvaTg2WkhuSk9iM0s4YXFzV1lmRkhuK3NLeUhsYTVTVnZaT2JuNlF2STZG?=
- =?utf-8?B?UjJKN2hpR3F6ZExvTmpUNXFFMFEyb1VabjNkemMySUQvcHRKZ21Ja2VrZFJJ?=
- =?utf-8?B?TmdXalhCdEZTYVpodG5PNnZPZW1VYXRmbjdXYVZJN0FhR1ErYjhzUHpPcDRx?=
- =?utf-8?B?dG5QZk1FTmJ6cUREU21oQ1IxNThNQ21sRjMxUGdnem8zZGRydWc0VWFDeHM3?=
- =?utf-8?B?MWtpUmRvdi9GMWJsUER2RW4yQW04T2lpVnlHRWd0aEZHK1lKNllkTkNEWUVt?=
- =?utf-8?B?QlA1c3JELzMwZkJiQk51SnlnT2ZMRTJ5STJycnJnVWNWcytyeWRBUTg2cTJP?=
- =?utf-8?B?Y1o2dGRqTk4vY3RKTThmWklWUkNHYnlSaXFaemVTLytOc09rUG1MZjJMOFlj?=
- =?utf-8?B?RURRbzF3Q0cyK2NPeG55SnVUSmJjYUhQdnVBekFUZXpMazg1enN4d0szKzkx?=
- =?utf-8?B?Zzc3SGNXbGh0V2dLL3V3b2lyQ1p6YUVYR2xDS2U2aDFqR1JMR0U2cVFyb0tJ?=
- =?utf-8?B?c0V4WkRXeEgwSmxTK0NXMzJwOHA3WE5leVcwdTNNSG1FQ0FCbDNEOFdNNmJW?=
- =?utf-8?B?VzNsdE9nMlFzVXdDM1dTMzhRQzJwQ25wU2pmYU5neWZSaC94amUzQmpOdmdt?=
- =?utf-8?B?c00rWlgyN2J1cGRweTc1aVVJbVdHUFVkYnRDQmtPNjdFSVdkcjFIbXFCcjBl?=
- =?utf-8?B?VkhIdDBzWG9JMVlRUC92bVNzcEpwS2xVdlZKV0VCcU1ucHdZV0JPUlZEZXkw?=
- =?utf-8?B?NGlNYXFJNWl1WDBLSTRmZ2RkaUJQMnpLVXhHQVpYUGwvWTgrMmJVdTVlUndV?=
- =?utf-8?B?ZGQvSXhyOWVTUGdtdXN6RUNkTHFEaGFLZEdic3NoMVIzNXFabWtrNVhVZGl3?=
- =?utf-8?B?SjkrVThVdCtFcUw4N3kyS2Y2NkduTEtJeGJVTWpXR0FTYnZNb1ZYcDh4d21U?=
- =?utf-8?B?YzhUMjM4YU05WUl3ZmcwelZPZWY4Y3I2OENXc3pZbGk2bUJJdnhuVG1NZElv?=
- =?utf-8?B?UjJvMjZ4NnViT2RUSUJMaU85QXJSWkJiRnFScVlVNXQ4c2x5aTRLYnkvR3lo?=
- =?utf-8?B?Rzgxdjg2RjVWOHM1alpVSXRvenRNbmlibm0vNWg1L0ZrWVNWUjA4ZlUwdnc3?=
- =?utf-8?B?VG8wSkpHMUZXQzNwb3hIUk9KSlJLbnFISU52eTI0Sy84MnVoejREa2FDcjcy?=
- =?utf-8?B?bzlRcmp4aWhhdFd6M0tnNUJ0Z05mS2psNHZvMmhVOE85eGZFZDZ0NjVEUVFK?=
- =?utf-8?B?a1NaL2pZMlNQeFFCa1BoQTBPVkdOYzU4NlFGWWxIZ05BTjExdUlUZGZPY0hu?=
- =?utf-8?B?eWJRdFU1cGN5cDN0clJ1aE5xK0xybXJmRFVxanJ0U0svTEpzTlFkMXVhY3Fu?=
- =?utf-8?B?elh6dGU2NURYY0JxRS9lT3NiQUZIdGE4S0tPdU1jMGpjdzRHcGlpc3N3QXZB?=
- =?utf-8?B?c3ZTQ0hYdC9jY3ZVeWVSNEJKSFpINU9CTUdudHkyczVrQ1Y2UUw1dk8vakZv?=
- =?utf-8?B?UFgzamZIc093YXJqT0JMeGxVUnVEZXdBV1ZJQ2hrenZLRmZpWjhoK3hnSGVZ?=
- =?utf-8?B?NndRSlJZUEk1MTNJZ1MybytzTVFqM21mL0RqVFlPN1JzVEsrYTk1Um1tVmZF?=
- =?utf-8?B?WVZKWVBQMHVkTGdlNTBFWUhmSVNzdllCMmVBRG0ya2F0c2JmaC9KMkswRE5p?=
- =?utf-8?B?a0tXU2NSYmM2aEduUmkwRE84aHgxYUV0RVRTc0U1bk1yVjA3ZmlvTTZRbkJX?=
- =?utf-8?B?ZWZUVWM1eUt0N2lQUTJjTDZmdDdheXdkS1plUmZZZkVkZDIwalZvbGlIRTln?=
- =?utf-8?Q?RJL+JBgDEna8HYt5IR?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6eb9949b-7bb4-49c7-a938-08df520881e6
-X-MS-Exchange-CrossTenant-AuthSource: IA3SPR01MB72172.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:14:20.3202
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TXK4/zicJu4T/P6xFSndlTe7rlzVWxAqmsq3nCOTLP0aefBXx1l9LTzwpF0fGIst749s9YhVSCqJHwuH4F/+rw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9582
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-456497:519-21489:flowmailer
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: C4AF6C0002
-X-Rspamd-Server: rspam03
-X-Stat-Signature: gg95hug94o15xxdcogbof36ot9i3a4ty
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796390066-771513
-X-HE-Meta: U2FsdGVkX1+mrbYqJa8LQDRRBxh2+vFLHIDloYwFHvqgSWs9tMv+B+w8HR8Aep6oFf/tr+mBnemrEBWK0sXEghCLDe37ZNKTciqmNVBJi4CnnR9VjU7PPOIySUc2Sr3L0PL2jmmwsoah2Z0JlgJBKQU2iN22diIasSc5QASUw3RMa9Q6CO6xGCJtTM6tpaSpbFfhS1PD4mltH2RmLjSuDNW3Ug92EQJWTakrkmWq4nPIDlxr9DNP8I1nxVbCMWiPPnbiLgd5mn/lIP8HJ9nF4tO49kAiZsKio+X8tl/W5tAdxq3+VgsFiR49JkRtKRiPEtYR6YN3DVYe23r6SlolNTD3gz1Ikg1LoDyP+cSh0/OHmQCV7p7y+/MOYs7PAtvJISu5UA3JMU46S4N8bO3k1TaqCMkSr++GaPpH56qCuCbKa9XRt9D2/mh0+RFeuMflFRJEhxI2qiKpg2vMwNwRXf3Ki08Yotw2iXMPD16p0gICsAPXjiwy56H6E3P1CAcHphSMVsUz0AvNm5ZjlGo4rMJAYY9YibwwFy19eqPAXHfBkQ7BhAGbgt04ll+NDikWX43oj47IWkYtQO9WXLUT1eJERmqtDp0SfnQsD8x5i6IcLaYfK+BFy3RukSOY0c318JDkUaCiFju7y87fUqkfHSjzXe2VfDdqi1HOYJzZ6IVxD6j+TTENoANFvqAucF8g2uH/bDlaOGZ6d+4gZDXaWiU1Y7JJKEZg4LdtTr47XwSWT/M2QRwdsyIiEMwEXGKcaFBzG6mnzbYSP1frvE+xzg5pyI4ZV72WvKxelwAKjcEe8zxCf4ah+vkTc4oobRpzzXpKvBIeuHqd0yb78jBJDeUQQxIgRIwgTasHvyGdmr0wONd9gSCWvvQ+OKQaDU7mo/LzK2RuawA7AfzzB7eRkILowfgxYNwyqawImRZMBwaHHRgXMlhYU7sVyqU5bMqBQpSBmGTqj3gpF5H9ZkZ
- ufL7Qz+y
- on9BxBfdDwL1Tb8IB4lj5q+kmHk4iXfq4Mcmj5xLwJskkfSUtFDaV8VNgA2WYqWwnabD4sCjCjI+zDNF17yBCPEK/m4MRE5x9lnDBhtOD6h/46is86IFf7s5fUsywRPB7ksmIQQmGea0TprcminE+w901ldvFnYQTe9RheL4JuoJCkNDwhoQ575PCsPCLdZjxvJ/fhulPj39zc+h97FaeQ7U4USo+UnxkO0g33bf0BD6XXaGSTRclt+5TAu5GBA7p6vaBVk7HFSTInOBYh/Pa20MkbdiNifXe3pQfzWSg3URfF483+eweJ5X3BZuHGlQsIh9KO403jBq85KrFaWHYwNb5Qp3VdEq5No9qWoE/VaiVe8A+lauSGV0hiHnj79UyUpaUZgSRQ8EOk1G9uhUYDwyF1XJEPTTnDDd9d7c+wZRk4nxIQhcRZWgSQPSy4X7cKSr60tS7IXij1wko8SCfGJPuW1GSMoP39k9LamE1rtBzvGav09z/PII9AdkxN7efM/dFpCV3kzXrTwF+LYi8JYbOCD7x3D9gY2I3XsvTjX5SZG7UKbJp8On3PKiCAsTCwFyYNbEnjIKIbcqIElmn5BZuYJ04Khur0iHnLWlqCx5mFFDwGYjcKGjZ9tkMPk6gso7oP5FhdRxoslJ2e9rSJYfwfkYzVT/oqm7b1N909kMN0+knaicC12MU3abqlq2i4k/Z1p1Jm8niQw7zNcyRJi+7FRIt7DEs8X9m4TCEwVJLu2xO4ZsYg6pYJpumb4byvvfX8urJIdbSG3X9g4Ntlutf20M1hMjb/bx4CsBG4JByZIbOYxQOV4iLIeLFaswaGVkxWMZkgtRf5ZMln+QZbOd85Q==
+X-Stat-Signature: bm6dn7yzamjpikbnit7rcgocoiggengq
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 0FC3F80011
+X-HE-Tag: 1796390362-885694
+X-HE-Meta: U2FsdGVkX1+pKw0edFGFH5NuGLU6yP6KbWKhqgk7dTxQ4KStGh2ETcdUMZg/JoqDMWQygKFJB6FpqYXPB8dO/N6ZNcXJvA/DzAuidmxOzYhtQJvBr0m3RyGkvO5cWSD+0gKihSxZqB2xzDrqOO83788PmaJdKKrmTic5K6KFaYLwtFlwwss7uK7z0/J0EvO8S0rWXn6ozUgdFCgSh2zKHkGkkt51yn0A880adkm6pTWGB6r5DGS0Q7Aiv+q2OW267PTq8hY+D3o3QErtpWAJJLbv0DSlh2Rxn24rMTQ2X+E9jXFFyUUEv2jWIE7O13VgsNdwTYwI5t/M7Q3dFFD9fNDp+PU3fW9aTbLlj1xx7qpC+6DKaLUqzvdWAEmJnjnCsZe6wK9i0lgWBurIZk9N1d9KnHM4IO5pVYf26qWcA0cdvCOjukX09JrkgAa8c53WMKmnhWcrJJEG7iN8tW6cSYiE59robkAo1u9lGfagA317oPCm5e1KiHca8bjvcIVHqkH2v2T5AyzchVI15OSW+bCW82V5xPSSy1AJRRVV2fJC2OPLhZWObJ5okw8X2wVZykVK3qJWUmV+BMlfE1Obnq/+wnkJhlReVu50VedMf2m1ofxEzGbeGy0RFMPOIwd40skhk5jCf8M41ThYN1WX91kNUVuc5p4tU1SOffEyqLA6/GRK0AiZOx8kueHQUUqhh3Pc1tEWz5FN43RHSn1opQ6Cc7mL4E52d3FTUvP8UIo9AaEWnOAp/xb8whSJxFR89eXaj+C9cw6mwvmpEOz3ltwP6jSOaV/tckKL31mYDjd+xdfe0lc2rHNCw3gcNRGltbu8IRfOqlxBQYGJ805S7Y117zAuJngovmiJk0vXpmJjug0YV5V6y42gBmWrMzJNv1ZCxxCZ/1NtiSg6YaxkbrLFnKAe6h4gkMQ9Ea+VrCBsROkq/NM44tSBiJdPyw7OdnCL3zQ5WULJHImEGat
+ gaHlVSxN
+ pTs4hKzWQ3D3EQWut1MhfHx73jo+OmUXnkythhnAwOZW4zVU2ExSvrNh6LWPCDvHe1a79PbjGrLURnK8Hg5oE7/4zCns38hSThFbnvvp3UN1WvAl2JwpQo2GXb6zFcrXXF0l78THPMwdDxn/ioZlZ2FjF17rR0Vb+nZZ7IAAf5L599HU27XecZYF/GLkTlJatYX9dgq4lcSzZxC5SOAW3pT2Pe1HiseJcLlrthni9oHE95NTaFxRR3O+TIKVUkQ0A8qday/SNekZVVphDCJfi3vY6E5tuVFSeaX7vDZjQ1XKPSOfuKUH+r3TFFg4YCqIa1JePEz5B1L22+zTnhXANuBN1i/yFvI8PdYC57/aZafw3dUQRcxCwEpoWvS4oe75q2PHO8OEz+46KI/nF53iG5cUYdjM0+6lMzwacTGDGpnKm2Ajeb8Uogd8L1P5kN/GK0zZCaZKcLoaprW7BOW41rCC6tGR78J6hPxT5M4rx2y18L9rMkVH8RNhTsZ0kDzpEBrU2kqjLMsZZ6u917Xgx3f1SUMZoYBC2fgKWHu2j4dZL9KPOgkYYvSDOD49DqH1T0N0RbtlOmgurfEBgbFS8Mg8KGuJEUrCPCZ+MXvhJcds/KuzkNVyfVPdHF4PvVGT8aD/DG/3KR5jqiAYkM35I9tmtUNQ62fJFydxWLWQ43A3xjx3NcjYUUJkMtbamNfm1TSEtcvGPhSIoPqG4CbIevTk71dla7SG37NsaxD5yoapxcaV3M3KTPyzCfeSRA7gljVz1QPl9XNPZP8JAtfTHIGg47g+QwGhrgZs4dfQRPPJpZXtsTKc9ryn8c9vkQwwQmfF3v7CmQJUvwMJMwtYg+10yq3K21BYkfGMA0J4wcGOHM/3gN3Lnx3Cdgk9qLvlluDE15teksCnzPUFSH7SxuXk51noCRYhPgFulNYGSBdDxTeWgTa+qaOLyt87YDwIhNxRjsqBht0lvgLnXS84bTENKCA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -179,44 +94,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kiryl,
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
->> Lazy memory acceptance should accept memory only when it is needed.
->> Since commit 800f1059c99e ("mm/page_alloc: fix memory accept before
->> watermarks gets initialized"), one MAX_PAGE_ORDER page is accepted on
->> every page allocation until the zone watermarks are set. On a 19 GiB
->> SEV-SNP guest this accepts about ~14 GiB during boot and hence reduce the
->> boot time.
->>
->> Patch 1 renames cond_accept_memory() to accept_memory_to_wmark().
->>
->> Patch 2 accepts memory before the watermarks are set only when an
->> allocation cannot be satisfied.
->>
->> SEV-SNP guest with 19 GiB of memory, memory left unaccepted after boot,
->> before and after this change:
->>
->>               before      after
->>    4 vCPUs    3.1 GiB     14.7 GiB
->>   64 vCPUs    2.8 GiB     13.9 GiB
->>
->> This also reduces the boot time of the guest.
-> Numbers looks iffy to me.
->
-> The table puts the difference at 11.6 GiB with 4 vCPUs. At 4 MiB per
-> allocation, that is about 3000 page allocations before
-> init_per_zone_wmark_min(). Where do they come from?
+This is a stable-only fix for a 6.1.y build failure, mainline is not
+affected.
 
-You are right about the numbers. I rechecked my data and found that I 
-used 'maxcpus=255' in QEMU for both runs (-smp 4 and -smp 64), so the 
-number of 'possible CPUs' was the same in each case. So, the noticeable 
-change in unaccepted memory, I see with 'possible maxcpus=255'.
+When backporting upstream commit 92daa8652f88 ("mm/hugetlb: fix mremap
+deadlock when PMD sharing is possible") to 6.1.y as 02e932981359, the
+MMU notifier calls were moved into the __unmap_hugepage_range() wrapper.
+The wrapper's local 'mm' is only passed to mmu_notifier_range_init(),
+which without CONFIG_MMU_NOTIFIER is a macro discarding all arguments
+except range, start and end. This breaks -Werror builds:
 
-I will run additional tests and send more detailed numbers. Also, I am 
-working on a v2.
+  mm/hugetlb.c: In function '__unmap_hugepage_range':
+  mm/hugetlb.c:5509:27: error: unused variable 'mm' [-Werror=unused-variable]
+         struct mm_struct *mm = vma->vm_mm;
+                           ^~
 
-Thanks,
+Turn the !CONFIG_MMU_NOTIFIER mmu_notifier_range_init() and
+mmu_notifier_range_init_owner() into static inline functions with the
+same prototypes as in the CONFIG_MMU_NOTIFIER=y case, so that all
+arguments are consumed and type-checked. No change in generated code.
 
-Pankaj
+Fixes: 02e932981359 ("mm/hugetlb: fix mremap deadlock when PMD sharing is possible")
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+---
+
+Upstream 92daa8652f88 has no such variable, so there is nothing to
+backport; the same conversion has been proposed for mainline as a
+cleanup [1]. As mainline builds are not affected, it will carry neither
+Fixes: nor Cc: stable there [2], and it would not apply to 6.1.y anyway,
+because 6.1.y still has the vma argument removed upstream by commit
+7d4a8be0c4b2 ("mm/mmu_notifier: remove unused
+mmu_notifier_range_update_to_read_only export").
+
+Build-tested on top of v6.1.193 with x86_64 defconfig,
+CONFIG_MMU_NOTIFIER=n and -Werror, compiling all callers of
+mmu_notifier_range_init{,_owner}(); the disassembly of these objects is
+identical to v6.1.193. Build-tested for aarch64 as well.
+
+[1] https://lore.kernel.org/all/20261203154538.1660381-1-alexander.sverdlin@siemens.com/
+[2] https://lore.kernel.org/all/e088d36a-c052-4c8b-8070-8e7d938c3e79@kernel.org/
+
+ include/linux/mmu_notifier.h | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/include/linux/mmu_notifier.h b/include/linux/mmu_notifier.h
+index e4ca5dd63bdd0..5e939b293b359 100644
+--- a/include/linux/mmu_notifier.h
++++ b/include/linux/mmu_notifier.h
+@@ -667,11 +667,21 @@ static inline void _mmu_notifier_range_init(struct mmu_notifier_range *range,
+ 	range->end = end;
+ }
+ 
+-#define mmu_notifier_range_init(range,event,flags,vma,mm,start,end)  \
+-	_mmu_notifier_range_init(range, start, end)
+-#define mmu_notifier_range_init_owner(range, event, flags, vma, mm, start, \
+-					end, owner) \
+-	_mmu_notifier_range_init(range, start, end)
++static inline void mmu_notifier_range_init(struct mmu_notifier_range *range,
++		enum mmu_notifier_event event, unsigned int flags,
++		struct vm_area_struct *vma, struct mm_struct *mm,
++		unsigned long start, unsigned long end)
++{
++	_mmu_notifier_range_init(range, start, end);
++}
++
++static inline void mmu_notifier_range_init_owner(struct mmu_notifier_range *range,
++		enum mmu_notifier_event event, unsigned int flags,
++		struct vm_area_struct *vma, struct mm_struct *mm,
++		unsigned long start, unsigned long end, void *owner)
++{
++	_mmu_notifier_range_init(range, start, end);
++}
+ 
+ static inline bool
+ mmu_notifier_range_blockable(const struct mmu_notifier_range *range)
+-- 
+2.56.1
 
 
