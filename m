@@ -1,132 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDD05606A32D
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 20:42:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80F8C606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 20:51:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ce3Ofcf2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D2ukLxB0
 Received: by kanga.kvack.org (Postfix)
-	id A865E6B00EF; Fri,  4 Dec 2026 15:42:26 -0500 (EST)
+	id 5B7EC6B00EF; Fri,  4 Dec 2026 15:51:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A10BC6B05B1; Fri,  4 Dec 2026 15:42:26 -0500 (EST)
+	id 568D36B05B1; Fri,  4 Dec 2026 15:51:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8D7D76B05B4; Fri,  4 Dec 2026 15:42:26 -0500 (EST)
+	id 457E06B05B2; Fri,  4 Dec 2026 15:51:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5CD1D6B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:42:26 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id D78E81605A7
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:42:25 +0000 (UTC)
-X-FDA: 85507473450.06.E5AE467
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	by imf31.hostedemail.com (Postfix) with ESMTP id E5B3E20002
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:42:23 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Ce3Ofcf2;
-	spf=pass (imf31.hostedemail.com: domain of vdonnefort@google.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=vdonnefort@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 0FF5C6B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:51:16 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 92D0B40517
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:51:14 +0000 (UTC)
+X-FDA: 85507495668.10.F248CEF
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 737D62000C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:51:11 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=D2ukLxB0;
+	spf=pass (imf03.hostedemail.com: domain of lkp@intel.com designates 192.198.163.4 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796416944;
-	b=4d37EbEJRvlu/qeOqkDYgp9oeGD2O5XOALj14qtZC2/SzyAnKu6nebTDZTdET8CO4/CrIU
-	BsYBT9+J2BMgazPRWY+qU5zQbwffb400//PWWhopHLUoS3xDehNxu74pV8Vzse7KABAucR
-	mM/tUmSiFiuy08zweIEmXcaXL1nd2B4=
+	t=1796417472;
+	b=avLzO8iIfEf2UWBOYidEgN8Rfu7n8ak9PDD5/P/15NWGixRf+b54RN0zawuy9MQToCl3Oe
+	XM13Ikoeg2GZEYz0mLcaB75fhsimyXrh76w4z9PvjRr3I8Rk45cJg4LQOqTHUwi/ixk52O
+	v96H1jZOM7eFevw2w0NeWUWSUBtI/2Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796416944;
+	s=arc-20220608; t=1796417472;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
-	b=MQ32HjuWy39svnvJH60INph0KipkRQvNOFKK1CRkHC7gwTxzSkgRoDRScxFBmVrHEOY8Pr
-	f4V7r/RwWEmisw9v/UdcR97qmVD/IRRogL7N5YCthX5tssZj4F/1ZfsvulLURQeVmtOrIT
-	C/ZB6zMttmUNGi70iEOcL5PnBowQwmY=
+	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references:dkim-signature;
+	bh=AdHlJzPSkMTixQWGui6qX0hWnNntX1N90hRoFmLeAg8=;
+	b=7OmhEb3YKI07BrHsa90raMXSOcNQc2KWAlRWvPEXxV04eMlPTaGfUVzgfI72Hfj1PBv5tQ
+	M+Spm7l4yMCcOlw8OUbC1V0JxlDP1MhJcLZEjicXCSHbR13LFrnQ38zPqQp5Q6zHmR4gyF
+	uXFXuTGWurxlFnr5Z/rUjRax8hR3jxU=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Ce3Ofcf2;
-	spf=pass (imf31.hostedemail.com: domain of vdonnefort@google.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=vdonnefort@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so10075255e9.0
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 12:42:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796416942; x=1797021742; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
-        b=Ce3Ofcf2J4JscKzffsIjD4YnKkdQ9qGky3VNltMGvZCvyxKPd5g/dWm1qdtAPhNpcU
-         upCQmxNMI8F/ZFX5i4Ro81ImLzp8k8FZ1JuPPy3zyfwf7c4B9pHEszsKM7b5np+slzGK
-         f/D2T7+E9Vi1zkIV0rMoe18AZrVWsgpbBG6d+ov/mv680JnJJ/Q4gDyuA5O6pZeJNU8S
-         DUt9c98gx1GZWPLWs/YMeTinoMICInDpMe6X5LCsPAmFokbqWo5g6DKTVn3BOnEovgdJ
-         hXnTemILzsFD9A17cZN5tdkbCjOhOwr+bRzy8D+NMCCVQIEG1bujVmO0QjYGxxTDLk4W
-         HEQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796416942; x=1797021742;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
-        b=AoAS7LtXmDuk2MOXKEnZADV5z0fcWXJah8fMZ/edmSK4oRlTFVqXKrINZlYGSlXdWU
-         QJKzG711qDpFoM36O9z2yPQPTLi84rF3o3Gxhf7TAnXEvmH2EJC1XpNJI5ali0wF5FnU
-         Cj4oHclmA5RRa4fYgmkwMnkLnh/oV0qGoNgVoMtn9gYEb6TPA6ikfrl9kDsE30C4pcVv
-         v4MqUU79uMk1HIq1steLCMiB9KOKlTj9FtrktyFpP3PyR+QqG6NAcsnwgMhFsR1+08KD
-         OiPAs4AEtamvcK1B89WHoFaE+thcJF372A8t8vKYXPL8ybvP5Eex3JicfXQtWYpp5yvP
-         F5Ew==
-X-Forwarded-Encrypted: i=1; AL+hErGNR0vCGdKv/WvwRI5whIiyNjcMPaAhcyQSWlNM/54LkVF7Mjuh0yHrjoXM/Pg7xAXooFj5chFcSw==@kvack.org
-X-Gm-Message-State: APuU4Z9P2x97znmgfPALIRmWgxqn88hoy37V6DXPAn9ybxX75KWxG5mM
-	mVpgNCNTX8ymAb0QnxIqd9RT0jGBTLgFJ0bAfNsDSbs/5kh8IJEWiju3Poar6qdp7w==
-X-Gm-Gg: AZFdTZeyCXmkj6h7EfnJ1URyHkz/DpWb7frOVtX6yvMj53jiWxwAITxSjsQM1ITNEPk
-	TN8T6noVGkL0fB5y26sFKCRxuG03vVzjR077BjOayiwkbGWdD84KMuVgrFFIKCq2uyKpq1BvmzE
-	6CPas3llqxsPMNeayYw3nWhnQfh9oD26ktoGEajceaj/ZJ8QNZKXANSUefcuM+C/APkR4wynUXF
-	DgH97p9wbeDE1+hMyXAJtK4FDdF0kQAjA5pg6VS4ED0rw7QeMwpI4unTCzQ7gLTA+5s5/Imcmzd
-	jqCfNFxTFNK1XIWQPUaSMRBZGVjuL8O/GEZO08wzHbTdNge/GeVLXBI1ibR26hwa1tyoUxbkCPT
-	Hf727s5KOJ2XnVC0UFCFu/X9VpeMsp1bXrQLj2tTY0YgKDrR3iDTbuQXk2yL6/fxqME5K1SaO2r
-	488oygwJxDjDSWQssote0OZUOzRPGK2CM8T5GMgcbVvoam0W0oTovKmy2dtJFq57KNq4ZDowz4d
-	TTNkFRdYOFXQmNmL2PsEQpzmX90CQlrmlYsJi6EblQ9VKkJGgQAkO6z2UZ1Gf9HEBjRXSviiOeM
-	6M880QBC7UP9Bu97MdfXUbw0IxJum/ZQnLE8A4rQsGmD15NZL17dczlz7a5EZiaFszxnyYd57qj
-	ys4JUTONV8EoAyyhb7eIo6pxMnjN6PdBmqr0GlxUnZg==
-X-Received: by 2002:a05:600c:e54a:10b0:4bb:7757:fe58 with SMTP id 5b1f17b1804b1-4bbeb8d4973mr40644145e9.19.1796416941734;
-        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm7545224f8f.10.2026.12.04.12.42.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
-Date: Fri, 4 Dec 2026 20:42:17 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
-	akpm@linux-foundation.org, m.szyprowski@samsung.com,
-	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>, mark.rutland@arm.com,
-	hch@lst.de, ryan.roberts@arm.com, sumit.garg@kernel.org,
-	sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org,
-	david@kernel.org, danielmentz@google.com,
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
-	iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
-Message-ID: <axMlqcGkay7HC2vf@google.com>
-References: <20261111110738.872947-1-vdonnefort@google.com>
- <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: E5B3E20002
+	imf03.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=D2ukLxB0;
+	spf=pass (imf03.hostedemail.com: domain of lkp@intel.com designates 192.198.163.4 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796417472; x=1827953472;
+  h=date:from:to:cc:subject:message-id;
+  bh=bBDOGt6MlAujSk0l8pQbcqhBjBJJ7vTErG/CPh/F58g=;
+  b=D2ukLxB0YmuLzgdlxMK1JO5PU5AVnqmP33sOeBKd+EqnMGpXP22nS6Q6
+   YEFTGmLqYsm4EyV+36ftN3T9CRzYnATOF+QvRbaj37lv+YbHHUDeHSHlp
+   6Po8wVKwQSYa0wVYV3g15MCv6sqAXt2cqsmgqN5u/XYm3a1KHL+QGKLO6
+   9DD9euNxRG/Yt5a0M1rVrqy6JtrdaUijMaDtSEjHnlFzcERxOKfzYhMLP
+   kVr3MM76gHJ/PSln4KXtafFzBPZiVevgMbxrSLOMYV+ndjLBwGbZ1XUtC
+   wIAK1hIHbGdEw/03w+Ge8JevJ3UUlIond7GwE+bm8H26YOhtz36cuIKeY
+   A==;
+X-CSE-ConnectionGUID: qARMmqQFRvSODLV8U70m2g==
+X-CSE-MsgGUID: EDi69rblS6agDvEOctM5QA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="161304"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="161304"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:51:11 -0800
+X-CSE-ConnectionGUID: wJ2qhaloQbGunuvMeclQgA==
+X-CSE-MsgGUID: /QwSCM46Qm+P6vykmjBqqg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="15923111"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 04 Dec 2026 12:51:08 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZaFG-00000001l7b-0ZiG;
+	Fri, 04 Dec 2026 20:51:06 +0000
+Date: Sat, 05 Dec 2026 04:50:40 +0800
+From: kernel test robot <lkp@intel.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Linux Memory Management List <linux-mm@kvack.org>,
+ Mark Brown <broonie@kernel.org>
+Subject: [linux-next:master] BUILD REGRESSION
+ 0b5bb03d26a268f2606e3f574b277a1105136328
+Message-ID: <20261205045040.0rABpPfx-lkp@intel.com>
+User-Agent: s-nail v14.9.25
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 737D62000C
 X-Rspam-User:
-X-Stat-Signature: 494wgom7k7hz3k7e6t6d3ahoox4u3wik
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796416943-273541
-X-HE-Meta: U2FsdGVkX1/NRpF0NfhZ0QQK6x+u/ZafIy1naklXmbP1yproP1D/wv05oduhPcs7o/HCiDkbZtiiz97BxO98QEhfD+r9bw4/UctO7WG5mKsXSujLnUtOLNrrfsQeNT34DaDudRpRyi6z1Vr9eLJawxM0Py2WL5hV1AkRr+8kp+zBmcAvCKPqRyvdRwf6NPCz15WRvY6o1QJEhFljcaSpFhlNIKUdc3F3Iu+PoBV6dK6abC9F6BUAtpWDKHJt8xkPOE0gFRGIG53tyFRLZreE9LlP1FBv0K1jgxA/eMs9VbEd2MQVf85OVweXzqwymrbIH5qxxgQufxd3xUICQlW0GJJm1YXf235CSo5ckgSJvfno8GflnI4/LTJon/yPlyk8JcTItmzg6YpsMuQwr232e+sdWe2KS/G6tXBl3eQhAf9mcjtdvKFxYIvP1EfkonpolST8Zl163h4Pep/PZKSd1c4OzIQ8I6ZDcG5gMKNcVKBtSgRZnfIIBs0sVN145lZO+CpgyahbqqPqNt9xX+us8NE7M8IKMgiMnaDMvwtRn2K7AyFBOJt11V2dmIfBFQYreRyjzqpm8UMXZ/K8k7kZ2+i2MFpvAq6bP6EN8wMtpLd0xLhblPyrohEq0pD++WmbkDOPt6w8Fn3VVw+QXmE2dTQQ4GmmRdlkDEtivLGS5w2DnWT4APN4B0RA7aSmHYeS7RAF56e8m6i9/11BzkRmBriFCOI6c2lgkNR6qkAXk4mMNaKIWTuFbgDO+/hIwmJukMruPaPWa9vDzAyA7bqes2nKp2a2tf+Lh5NqahwOMLYc4xiZdk2h3RlJ7GidoqhwutdGqKor0fXsDUQpvoRIWa2zR4l8FrsuyNlJZ/Cx6JBPEagweTMnIduGBuqwM8LIkReD9FNxRNdSQazWSRg2PWLvwzgOiqbWOjj2P4CrI24vqZniL0Ql8Db9N6JyxGSDiCE6tX1ycRDP5/GW8Ni
- uu+zb7Vp
- jS4svNVryYUfZHni8j3GAkfKYVXjvLj5zPL3S1RnSBKn4bKq3XFXaC+boqmmMyV6yfT3V1TPMFW7vWXU6gkZZqPwFLeAfTOkuO4YFGCp07K8+tmVZDU42MaU0al2BW3IbGUTXfX76rUf0+O+CpW3//fsuQc7KpoCg5qzhtLBtioJVfidENHpxSOl8YFHIqUDpG3s/9GN7a1mYysMwwRypR0ZpK6LegnDP6Yiz5jSi33a+HY91sW3v6ucChC7hcRAQb4P/wsZrleyALbIsjC20BzN/m27U1nRjzvJfAYl2haUUsyabPDX19cGIxuKnMLw+V3t1CL8cJQo7OeeNTby8sS/jxLrYLO9CO485cLIif+8ukwSVdnya6xdDeGa2bezaIXKuxxNudQj3wpUplY6UXeJQ+oTb8gQ8Q3q2dUubNntOTUKgrbLJBzLA8ufOomTmOgDw7hAp6jy0isI+AJo62RDmTrTU7ogScBgG01E7csIR6nmoXCUVpDoaZu413PEauw3fduBW8M27sdXnCvEL3z72iXwx6HFkeCPU6Kyv73zVd/Rucn+7L3d1oqru6JsiG8k9edAqkIRf4qtWCpYjdMtey92QWTtvCAPzX6dw1URbjWWPZxOt+9LlbzcrejRpAEFKCXCTGC9a/VTalABXOwqydhitSqtvUCJGHdWL1WNvG0X7GXtcJVxQoa1/KwtnAGpc5zEwjBqmHCJaN3lChADaMKkIFzom+lBbzzU0Lp51AQgj7PBpUYdOqJrraB7u0hLSc62u+rjOM2/k7H+5A0T2QWoBSvyeKVviOJ3Gk2yNMt7Xo6RXCy9UQg==
+X-Stat-Signature: r3qcznz9ix94wabyfe8iew1dxf8y8hy4
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796417471-740109
+X-HE-Meta: U2FsdGVkX194KEk70mzEwfCP79MRbfKich4GLHU7tuFVQOQCvnVwPplOvpZF2NjkuD78jXWGxeauxNa3dnr8HqJpRphbbu+SOiIoBTq6fF1RJhCbiajIfQCbZGz9Awt1RTUjGrvqtiOX4bwqVqtAYPio/XTOfqEPTFZMsQ7trgp7WnsvIEjZRsphVQgPS+4xuKAv9V3g0tyJBJ56Mua8MOed1/f/N5jm+E/K7fAhLYAtHKEZgKQBziQAmAugCM+0SacHvph72jgpgLYoZktuGoREXz74DtnfGCwlISCHIhgczilCH9Y14/yH89mdRbe69gAHaaUAeP0czkHOfRPwErS5htsN57NA247Jy7owAGFsBRgtN9fxrj4AG/6yzoVBlYVvR2SccjTP/Okqu6DzxAL/PMpNUdfTATHqv5QYAt2segkmyIhdql/xqmXpjhp3RJFF5x++ruLlSGwr+MbgCaUO2xPX5Bzq6FItZbqIS/kfbMbrZprg9NiM9X7jWLolvTuuz8qeeKnyQgIQ7/O2MLvHZPTfflHAEPA2FhL628O+UpFyZvRKEV0yasoCSKRbzidfIFvh9hGT/p5Z/aGGLgNXWQ9lqiZJGwKxJLczBtPhCPrkVV4fGbrfTCeudEmvEWEu/7ezgd/uuGe/K59GmqBe7EJPpxLOB0DfcjjwW/eN+5+DDtCQZFzI3QwAZgf3jCYB766B/XZI+rDNXRUbyVZwdzILCsfCgj4iK7iNh8Mf0SPxKKRYl1r66k1czcQy5xHW/FMZNrE6Uf6ZEXVXKKsfxWvcRMeZkDziYPe/jLZI5QZDWfAt1tYLGnhouJbVjwB65TOs2zPlq9oTd0cYW9ZrNGgaAJ0sPWovGBniPfE+uZ08ql2R0eNesXfhRJE1zmyqXOGkKY6XJGWF6Xh7QlGEe0Lg92AKGOJMKOXMglIhduxazVAQ24njmSDO2I09mH4doxdmwfWxmmMy5sP
+ G3aDtLCW
+ oVTScpRl73uh+BCOKw6VDtYcChTRBx/GxihC03MFtK9XrNpwMZdjBuUfgAO0VAdNB1TndS0b6wuZKeKSImgCNvRHzm5V9FZXzuaI0020lxJELDHOnwjuEsgGB+W7cUcWs/xkqq1Sq4msBsr8qj7+CRErPqdM8vRKOMHvQyID5gCyAXTGD5E7u9Mk/jpC9VOagcSyLBHH6AfxlaBoU7ITxoQ+rOCRPvE/Uq15h8c1Jps2Qb6lZGmOKjqW8YScw/GzTrYV7xIdavLTL9oF3Ut4YCbJ7kaBwLKRdhFrxcIGhsnsIdiqgy3OnAVHj5Z9NT912uTeOEIORtQBl1j/E9nC+ds9DrSzA4rJx+cHIyHWidj0AcG41r21YJg6TKulO9UYeKW5E4bkE5ALqKZdPKZZletpGx2B0LI6wAqGqmDE1xlo/eE+1jW3UXUHD9tfvaYQRao2zEA1d7Hbqcey0P0+3C+fETSUEcDDFjs+Usfg3ZrFo0M1gpt6/7wyO2Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,215 +102,662 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Wed, Dec 02, 2026 at 03:47:52PM +0000, Robin Murphy wrote:
-> On 11/11/2026 11:07 am, Vincent Donnefort wrote:
-> > This series is a follow-up to the discussion that has started here [1].
-> > 
-> > When memory is lent to the Secure world via FF-A, CPU speculative
-> > accesses from NS to the lent pages can still occur as long as it retains
-> > a cacheable mapping to it.
-> > 
-> > Ideally, lent memory would be "no-map" but that would mean giving up
-> > MiBs of useful memory, so let's try to do better with the help of a CMA
-> > pool.
-> > 
-> > On arm64, modifying the direct map at runtime is generally restricted
-> > because the linear map defaults to block mapping and splitting blocks at
-> > runtime may trigger fatal page fault, unless the CPU implements BBML3
-> > or the entire direct map was mapped at page granularity from boot.
-> > Forcing last-level mappings system-wide incurs a severe penalty we want
-> > to avoid. Instead, this series introduces targeted last-level mappings
-> > for designated memory regions, along with a generic "lendable-dma-pool"
-> > CMA driver to manage unmapping and remapping on lend/reclaim transitions:
-> 
-> This has a lot of conceptual overlap with the ongoing CoCo work here:
-> 
-> https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
-> 
-> Delegating memory to a Secure TEE should be the exact same thing as
-> delegating memory to a CCA guest in terms of kernel housekeeping - a page
-> goes into a different PAS and we can (and must) no longer touch it, that's
-> that. Shared memory is actually in the same boat too, it's just "delegated"
-> from a guest back to the host, and while the guest does still touch the
-> memory in this case, it's still a change of PAS (from Realm back to NS) with
-> a potentially similar degree of linear map manipulation.
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+branch HEAD: 0b5bb03d26a268f2606e3f574b277a1105136328  Add linux-next specific files for 20261203
 
-The way the isolation is enforced changes what the kernel has to do. On a CCA
-host, delegation is internal to KVM and doesn't unmap the linear map at all. So
-there's no abstraction to reuse.
+Error/Warning (recently discovered and may have been fixed):
 
-That series from Aneesh is strictly guest side, and is about sharing memory
-(contrary to lending the memory). And just like CCA on the host, it does leave
-the memory mapped into the linear map. I do not see any abstraction that
-could be reused either.
+    https://lore.kernel.org/oe-kbuild-all/20261204091259.z9xlzWq2-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild-all/20261204105341.R4vUoLyg-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild-all/20261204121353.mXRPm5wL-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild-all/20261204151033.pkINVtfr-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild-all/20261204161436.vzWHrHAx-lkp@intel.com
 
-However, the MEMBLOCK_PTEMAP introduced in this series could benefit CCA guests
-by having a fixed-size pool known to contain last-level mappings while keeping
-the rest of the linear map with block mappings.
+    camss-vfe.c:(.text+0x1394): undefined reference to `clk_set_rate_range'
+    drivers/bluetooth/btintel_pcie.c:1049:3: warning: releasing mutex 'data->hdev->req_lock' that was not held [-Wthread-safety-analysis]
+    drivers/bluetooth/btintel_pcie.c:981:2: warning: mutex 'data->hdev->req_lock' is not held on every path through here [-Wthread-safety-analysis]
+    drivers/gpu/drm/msm/msm_iommu.c:738:20: error: incomplete definition of type 'const struct iommu_domain_ops'
+    drivers/media/platform/qcom/camss/camss-vfe.c:1040: undefined reference to `clk_set_rate_range'
+    include/linux/clk.h:1239: undefined reference to `clk_set_rate_range'
 
-> 
-> I appreciate that there are still differences, like some TEEs only being
-> prepared to share specific fixed ranges of memory, that justify some new DT
-> bindings and/or other specific discovery mechanisms, but beyond that can we
-> please try to converge on a single common abstraction of memory state,
-> rather than have multiple different implementations of the same thing? Not
-> to mention the potential for conflicts - what happens if a CCA guest wants
-> to interact directly with a TEE and tries to delegate a Realm IPA through
-> this standalone dma-pool mechanism?
+Unverified Error/Warning (likely false positive, kindly check if interested):
 
-the lendable-dma-pool doesn't delegate, it only lets the caller zap and restore
-the stage-1 direct map. The caller transport driver owns the actual delegation
-protocal.
+    https://lore.kernel.org/oe-kbuild/20261203210833.btlt3yGp-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261203215148.0vkBKGrB-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261203215151.usj110Ns-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261203225006.ajmWoLLA-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261203225427.QfSx2CjS-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261203230801.GuFm2lDG-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261203233117.TKX84rRj-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261203234531.Rz9mksPX-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261203235154.tNgK8TZd-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204000210.B3KEhbYU-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204001208.a5VzJCea-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204001936.dF8lXZ3p-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204003204.rkRCZnrq-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204005349.tK3JzHRQ-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204012813.I9WvnMHC-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204014813.ngTgAI9Q-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204021329.syOveLVN-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204021913.EPqrDLRO-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204023131.jpKm8trf-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204030203.GfKY7Yz7-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204031139.4sC8IxD8-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204094159.dLbRDDa4-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild/20261204140710.TMVbguLz-lkp@intel.com
 
-The guest would need to unmap that memory from its linear map.
+    ERROR: modpost: __ex_table+0x1d28 references non-executable section '.debug_line_str'
+    drivers/acpi/pfr_update.c:599:20: sparse: sparse: Initializer entry defined twice
+    drivers/acpi/pfr_update.c:628:20: sparse: sparse: Initializer entry defined twice
+    drivers/bluetooth/btintel_pcie_debug.c:480:14: sparse: sparse: Initializer entry defined twice
+    drivers/clk/mediatek/clk-mt8189-bus.c:183:9: sparse: sparse: Initializer entry defined twice
+    drivers/clk/mediatek/clk-mt8189-scp.c:60:9: sparse: sparse: Initializer entry defined twice
+    drivers/clk/qcom/dprxcc0-nord.c:124:9: sparse: sparse: Initializer entry defined twice
+    drivers/clk/qcom/dprxcc1-nord.c:124:9: sparse: sparse: Initializer entry defined twice
+    drivers/clk/sunxi-ng/ccu-sun60i-a733.c:457:9: sparse: sparse: Initializer entry defined twice
+    drivers/crypto/dwc-spacc/spacc_ahash.c:26:9: sparse: sparse: Initializer entry defined twice
+    drivers/crypto/dwc-spacc/spacc_device.c:321:9: sparse: sparse: Initializer entry defined twice
+    drivers/crypto/dwc-spacc/spacc_device.c:64:16: sparse: sparse: Initializer entry defined twice
+    drivers/firmware/arm/psci/psci.c:804:9: sparse: sparse: Initializer entry defined twice
+    drivers/firmware/arm/scmi/transports/optee.c:532:9: sparse: sparse: Initializer entry defined twice
+    drivers/firmware/arm/scmi/transports/smc.c:310:9: sparse: sparse: Initializer entry defined twice
+    drivers/firmware/arm/sdei.c:1052:9: sparse: sparse: Initializer entry defined twice
+    drivers/gpu/drm/msm/adreno/a6xx_gmu.c:2606:9: sparse: sparse: Initializer entry defined twice
+    drivers/gpu/drm/msm/adreno/a8xx_gpu_state.c:1217:17: sparse: sparse: Initializer entry defined twice
+    drivers/gpu/drm/msm/adreno/adreno_snapshot.h:408:43: sparse: sparse: Initializer entry defined twice
+    drivers/hid/hid-logitech-headset.c:139:17: sparse: sparse: Initializer entry defined twice
+    drivers/iio/adc/mt6397-auxadc.c:378:9: sparse: sparse: Initializer entry defined twice
+    drivers/iio/adc/ti-ads1262.c:2113:9: sparse: sparse: Initializer entry defined twice
+    drivers/iio/adc/ti-ads1262.c:904:9: sparse: sparse: Initializer entry defined twice
+    drivers/interconnect/qcom/halliday.c:1753:9: sparse: sparse: Initializer entry defined twice
+    drivers/net/dsa/microchip/lan9645x/lan9645x_main.c:446:9: sparse: sparse: Initializer entry defined twice
+    drivers/phy/airoha/phy-an7581-pcie.c:1274:9: sparse: sparse: Initializer entry defined twice
+    drivers/phy/aspeed/phy-aspeed-pcie.c:210:9: sparse: sparse: Initializer entry defined twice
+    drivers/pinctrl/qcom/pinctrl-molokai.c:1701:9: sparse: sparse: Initializer entry defined twice
+    drivers/ufs/host/ufs-starfive.c:264:9: sparse: sparse: Initializer entry defined twice
+    drivers/usb/typec/fusb15201.c:570:9: sparse: sparse: Initializer entry defined twice
+    kernel/bpf/failing_path.c:166:23: sparse: sparse: Initializer entry defined twice
+    kernel/bpf/failing_path.c:168:23: sparse: sparse: Initializer entry defined twice
+    kernel/bpf/precision.c:385:15: sparse: sparse: Initializer entry defined twice
+    kernel/bpf/precision.c:948:15: sparse: sparse: Initializer entry defined twice
+    kernel/liveupdate/kho_core.c:184:49: sparse: sparse: Initializer entry defined twice
+    kernel/liveupdate/kho_debugfs.c:33:13: sparse: sparse: Initializer entry defined twice
+    kernel/liveupdate/kho_debugfs.c:34:13: sparse: sparse: Initializer entry defined twice
 
-Do CCA guests support FF-A anyway? If it does, it would simply have to call the
-dma_zap_direct_map() before lending the memory (doesn't even need a pool, since
-can_set_direct_map() is already true for those guests).
+Error/Warning ids grouped by kconfigs:
+
+recent_errors
+|-- alpha-randconfig-r2300-20261203
+|   `-- drivers-gpu-drm-amd-amdgpu-mes_v13_0.c:sparse:sparse:cast-to-restricted-__le32
+|-- arc-randconfig-r2304-20261203
+|   |-- drivers-gpu-drm-amd-amdgpu-..-display-amdgpu_dm-tests-amdgpu_dm_dmub_test.c:sparse:sparse:incorrect-type-in-assignment-(different-base-types)-expected-unsigned-int-usertype-list_num-got-restricted-__l
+|   |-- drivers-gpu-drm-amd-amdgpu-..-display-amdgpu_dm-tests-amdgpu_dm_dmub_test.c:sparse:sparse:incorrect-type-in-assignment-(different-base-types)-expected-unsigned-int-usertype-reserved_region_id-got-rest
+|   |-- drivers-gpu-drm-amd-amdgpu-..-display-amdgpu_dm-tests-amdgpu_dm_dmub_test.c:sparse:sparse:incorrect-type-in-assignment-(different-base-types)-expected-unsigned-long-long-usertype-reserved_region_size-
+|   |-- drivers-gpu-drm-amd-amdgpu-..-display-amdgpu_dm-tests-amdgpu_dm_dmub_test.c:sparse:sparse:incorrect-type-in-assignment-(different-base-types)-expected-unsigned-long-long-usertype-reserved_region_start
+|   |-- drivers-gpu-drm-msm-adreno-a8xx_gpu_state.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-gpu-drm-msm-adreno-adreno_snapshot.h:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-interconnect-qcom-halliday.c:sparse:sparse:Initializer-entry-defined-twice
+|-- arm64-randconfig-r2306-20261203
+|   |-- drivers-firmware-arm-psci-psci.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-firmware-arm-scmi-transports-optee.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-firmware-arm-scmi-transports-smc.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-firmware-arm-sdei.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-usb-typec-fusb15201.c:sparse:sparse:Initializer-entry-defined-twice
+|-- arm-imx_v6_v7_defconfig
+|   `-- drivers-gpu-drm-msm-msm_iommu.c:error:incomplete-definition-of-type-const-struct-iommu_domain_ops
+|-- arm-randconfig-r2307-20261204
+|   |-- drivers-crypto-dwc-spacc-spacc_ahash.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-crypto-dwc-spacc-spacc_device.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-iio-adc-mt6397-auxadc.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-net-dsa-microchip-lan9645x-lan9645x_main.c:sparse:sparse:Initializer-entry-defined-twice
+|-- hexagon-randconfig-r2302-20261203
+|   `-- kernel-bpf-precision.c:sparse:sparse:Initializer-entry-defined-twice
+|-- hexagon-randconfig-r2305-20261204
+|   |-- drivers-crypto-dwc-spacc-spacc_ahash.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-crypto-dwc-spacc-spacc_device.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-phy-aspeed-phy-aspeed-pcie.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- kernel-bpf-failing_path.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- kernel-bpf-precision.c:sparse:sparse:Initializer-entry-defined-twice
+|-- i386-randconfig-2302-20261203
+|   `-- kernel-bpf-precision.c:sparse:sparse:Initializer-entry-defined-twice
+|-- i386-randconfig-r2302-20261204
+|   |-- drivers-crypto-dwc-spacc-spacc_device.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- kernel-bpf-failing_path.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- kernel-bpf-precision.c:sparse:sparse:Initializer-entry-defined-twice
+|-- loongarch-randconfig-r2308-20261203
+|   |-- drivers-bluetooth-btintel_pcie_debug.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-crypto-dwc-spacc-spacc_ahash.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-crypto-dwc-spacc-spacc_device.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- kernel-bpf-precision.c:sparse:sparse:Initializer-entry-defined-twice
+|-- m68k-randconfig-r2107-20261203
+|   |-- drivers-media-platform-qcom-camss-camss-vfe.c:undefined-reference-to-clk_set_rate_range
+|   `-- include-linux-clk.h:undefined-reference-to-clk_set_rate_range
+|-- m68k-randconfig-r2304-20261203
+|   `-- drivers-ufs-host-ufs-starfive.c:sparse:sparse:Initializer-entry-defined-twice
+|-- m68k-randconfig-r2308-20261203
+|   `-- drivers-clk-mediatek-clk-mt8189-scp.c:sparse:sparse:Initializer-entry-defined-twice
+|-- nios2-randconfig-r2303-20261204
+|   |-- drivers-clk-mediatek-clk-mt8189-bus.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-clk-qcom-dprxcc0-nord.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-clk-qcom-dprxcc1-nord.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-iio-adc-mt6397-auxadc.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-usb-typec-fusb15201.c:sparse:sparse:Initializer-entry-defined-twice
+|-- nios2-randconfig-r2309-20261203
+|   |-- drivers-clk-qcom-dprxcc0-nord.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-clk-qcom-dprxcc1-nord.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-interconnect-qcom-halliday.c:sparse:sparse:Initializer-entry-defined-twice
+|-- nios2-randconfig-r2310-20261203
+|   |-- kernel-bpf-failing_path.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- kernel-bpf-precision.c:sparse:sparse:Initializer-entry-defined-twice
+|-- openrisc-randconfig-r2309-20261204
+|   |-- drivers-clk-qcom-dprxcc0-nord.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-clk-qcom-dprxcc1-nord.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-iio-adc-mt6397-auxadc.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-iio-adc-ti-ads1262.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-phy-airoha-phy-an7581-pcie.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-phy-aspeed-phy-aspeed-pcie.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-pinctrl-qcom-pinctrl-molokai.c:sparse:sparse:Initializer-entry-defined-twice
+|-- parisc-randconfig-r2301-20261203
+|   `-- drivers-hid-hid-logitech-headset.c:sparse:sparse:Initializer-entry-defined-twice
+|-- parisc-randconfig-r2306-20261204
+|   |-- drivers-clk-mediatek-clk-mt8189-bus.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-clk-mediatek-clk-mt8189-scp.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-clk-sunxi-ng-ccu-sun60i-a733.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-phy-aspeed-phy-aspeed-pcie.c:sparse:sparse:Initializer-entry-defined-twice
+|-- powerpc64-randconfig-r2302-20261203
+|   `-- drivers-gpu-drm-msm-adreno-a6xx_gmu.c:sparse:sparse:Initializer-entry-defined-twice
+|-- powerpc-randconfig-r2310-20261203
+|   |-- drivers-gpu-drm-msm-adreno-a8xx_gpu_state.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-gpu-drm-msm-adreno-adreno_snapshot.h:sparse:sparse:Initializer-entry-defined-twice
+|-- riscv-allmodconfig
+|   |-- drivers-bluetooth-btintel_pcie.c:warning:mutex-data-hdev-req_lock-is-not-held-on-every-path-through-here
+|   `-- drivers-bluetooth-btintel_pcie.c:warning:releasing-mutex-data-hdev-req_lock-that-was-not-held
+|-- riscv-randconfig-2004-20261203
+|   `-- ERROR:__ex_table-references-non-executable-section-.debug_line_str
+|-- riscv-randconfig-r2303-20261203
+|   |-- drivers-crypto-dwc-spacc-spacc_ahash.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-crypto-dwc-spacc-spacc_device.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-iio-adc-mt6397-auxadc.c:sparse:sparse:Initializer-entry-defined-twice
+|-- riscv-randconfig-r2304-20261203
+|   `-- drivers-pinctrl-qcom-pinctrl-molokai.c:sparse:sparse:Initializer-entry-defined-twice
+|-- s390-randconfig-r2307-20261203
+|   |-- drivers-iio-adc-ti-ads1262.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-phy-aspeed-phy-aspeed-pcie.c:sparse:sparse:Initializer-entry-defined-twice
+|-- s390-randconfig-r2309-20261203
+|   `-- kernel-bpf-precision.c:sparse:sparse:Initializer-entry-defined-twice
+|-- sh-allyesconfig
+|   `-- camss-vfe.c:(.text):undefined-reference-to-clk_set_rate_range
+|-- sparc-randconfig-r2310-20261203
+|   `-- drivers-net-dsa-microchip-lan9645x-lan9645x_main.c:sparse:sparse:Initializer-entry-defined-twice
+|-- um-randconfig-r2306-20261204
+|   `-- drivers-gpu-drm-amd-amdgpu-..-amdkfd-kfd_mqd_manager_v13.c:sparse:sparse:cast-removes-address-space-__user-of-expression
+|-- x86_64-randconfig-2301-20261203
+|   |-- kernel-liveupdate-kho_core.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- kernel-liveupdate-kho_debugfs.c:sparse:sparse:Initializer-entry-defined-twice
+|-- x86_64-randconfig-r2301-20261203
+|   |-- drivers-crypto-dwc-spacc-spacc_ahash.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-crypto-dwc-spacc-spacc_device.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- drivers-hid-hid-logitech-headset.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- kernel-bpf-precision.c:sparse:sparse:Initializer-entry-defined-twice
+|   |-- kernel-liveupdate-kho_core.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- kernel-liveupdate-kho_debugfs.c:sparse:sparse:Initializer-entry-defined-twice
+|-- x86_64-randconfig-r2304-20261204
+|   |-- drivers-acpi-pfr_update.c:sparse:sparse:Initializer-entry-defined-twice
+|   `-- drivers-crypto-dwc-spacc-spacc_device.c:sparse:sparse:Initializer-entry-defined-twice
+|-- x86_64-randconfig-r2308-20261203
+|   `-- drivers-acpi-pfr_update.c:sparse:sparse:Initializer-entry-defined-twice
+`-- x86_64-randconfig-r2311-20261204
+    |-- drivers-iio-adc-ti-ads1262.c:sparse:sparse:Initializer-entry-defined-twice
+    `-- drivers-usb-typec-fusb15201.c:sparse:sparse:Initializer-entry-defined-twice
+
+elapsed time: 1496m
+
+configs tested: 438
+configs skipped: 7
+
+tested configs:
+alpha                     allnoconfig    gcc-16.2.0
+alpha                    allyesconfig    gcc-16.2.0
+alpha                       defconfig    gcc-16.2.0
+alpha        randconfig-2000-20261203    gcc-12.5.0
+alpha        randconfig-2000-20261203    gcc-8.5.0
+alpha        randconfig-2000-20261204    gcc-8.5.0
+alpha        randconfig-2001-20261203    gcc-8.5.0
+alpha        randconfig-2001-20261204    gcc-8.5.0
+alpha        randconfig-2200-20261203    gcc-8.5.0  smatch
+arc                       allnoconfig    gcc-16.2.0
+arc                      allyesconfig    clang-24
+arc                         defconfig    gcc-16.2.0
+arc             haps_hs_smp_defconfig    gcc-16.2.0
+arc          randconfig-2000-20261203    gcc-12.5.0
+arc          randconfig-2000-20261204    gcc-15.3.0
+arc          randconfig-2001-20261203    gcc-12.5.0
+arc          randconfig-2001-20261203    gcc-14.4.0
+arc          randconfig-2001-20261204    gcc-15.3.0
+arc          randconfig-2002-20261203    gcc-12.5.0
+arc          randconfig-2002-20261203    gcc-8.5.0
+arc          randconfig-2002-20261204    gcc-15.3.0
+arc          randconfig-2003-20261203    gcc-12.5.0
+arc          randconfig-2003-20261203    gcc-14.4.0
+arc          randconfig-2003-20261204    gcc-15.3.0
+arc          randconfig-2004-20261203    gcc-12.5.0
+arc          randconfig-2004-20261203    gcc-16.2.0
+arc          randconfig-2004-20261204    gcc-15.3.0
+arc          randconfig-2005-20261203    gcc-12.5.0
+arc          randconfig-2005-20261203    gcc-14.4.0
+arc          randconfig-2005-20261204    gcc-15.3.0
+arc          randconfig-2200-20261203    gcc-8.5.0  smatch
+arc          randconfig-2200-20261204    gcc-8.5.0  smatch
+arc         randconfig-r2104-20261203    gcc-15.3.0 cocci
+arc         randconfig-r2105-20261204    clang-24   cocci
+arc         randconfig-r2304-20261203    clang-22   sparse
+arm                       allnoconfig    gcc-16.2.0
+arm                         defconfig    gcc-16.2.0
+arm                  ixp4xx_defconfig    gcc-16.2.0
+arm               omap2plus_defconfig    gcc-16.2.0
+arm          randconfig-2000-20261203    clang-24
+arm          randconfig-2000-20261203    gcc-10.5.0
+arm          randconfig-2000-20261204    gcc-15.3.0
+arm          randconfig-2001-20261203    clang-24
+arm          randconfig-2001-20261204    gcc-15.3.0
+arm          randconfig-2002-20261203    clang-24
+arm          randconfig-2002-20261203    gcc-14.4.0
+arm          randconfig-2002-20261204    gcc-15.3.0
+arm          randconfig-2200-20261203    clang-24   smatch
+arm          randconfig-2200-20261204    gcc-8.5.0  smatch
+arm         randconfig-r2300-20261203    clang-24   sparse
+arm         randconfig-r2307-20261204    gcc-14     sparse
+arm64                    allmodconfig    clang-24
+arm64                     allnoconfig    gcc-16.2.0
+arm64                       defconfig    gcc-16.2.0
+arm64        randconfig-2000-20261203    clang-24
+arm64        randconfig-2000-20261203    gcc-8.5.0
+arm64        randconfig-2000-20261204    gcc-15.3.0
+arm64        randconfig-2001-20261203    clang-24
+arm64        randconfig-2001-20261203    gcc-13.5.0
+arm64        randconfig-2001-20261204    gcc-15.3.0
+arm64        randconfig-2002-20261203    clang-24
+arm64        randconfig-2002-20261204    gcc-15.3.0
+arm64        randconfig-2200-20261203    clang-21   smatch
+arm64        randconfig-2200-20261204    gcc-14.4.0 smatch
+arm64       randconfig-r2111-20261204    gcc-16.2.0 cocci
+csky                      allnoconfig    gcc-16.2.0
+csky                        defconfig    gcc-16.2.0
+csky         randconfig-2000-20261203    clang-24
+csky         randconfig-2000-20261204    clang-24
+csky         randconfig-2001-20261203    clang-24
+csky         randconfig-2001-20261204    clang-24
+csky         randconfig-2200-20261203    gcc-10.5.0 smatch
+csky         randconfig-2200-20261204    gcc-16.2.0 smatch
+csky        randconfig-r2101-20261203    gcc-16.2.0 cocci
+csky        randconfig-r2103-20261203    gcc-15.3.0 cocci
+csky        randconfig-r2311-20261203    gcc-14     sparse
+hexagon                  allmodconfig    gcc-16.2.0
+hexagon                   allnoconfig    gcc-16.2.0
+hexagon                     defconfig    gcc-16.2.0
+hexagon      randconfig-1000-20261204    gcc-11.5.0
+hexagon      randconfig-1001-20261204    gcc-11.5.0
+hexagon      randconfig-2000-20261203    clang-24
+hexagon      randconfig-2000-20261204    clang-24
+hexagon      randconfig-2001-20261203    clang-24
+hexagon      randconfig-2001-20261204    clang-24
+hexagon      randconfig-2200-20261203    clang-17   smatch
+hexagon      randconfig-2200-20261204    clang-17   smatch
+hexagon     randconfig-r2108-20261204    gcc-16.2.0 cocci
+hexagon     randconfig-r2110-20261204    gcc-16.2.0 cocci
+hexagon     randconfig-r2302-20261203    clang-22   sparse
+hexagon     randconfig-r2305-20261204    gcc-8.5.0  sparse
+i386                     allmodconfig    clang-22
+i386                      allnoconfig    gcc-16.2.0
+i386                     allyesconfig    clang-22
+i386                        defconfig    gcc-16.2.0
+i386         randconfig-2000-20261203    clang-22
+i386         randconfig-2000-20261203    gcc-14
+i386         randconfig-2000-20261204    gcc-14
+i386         randconfig-2001-20261203    gcc-14
+i386         randconfig-2001-20261204    gcc-14
+i386         randconfig-2002-20261203    gcc-12
+i386         randconfig-2002-20261203    gcc-14
+i386         randconfig-2002-20261204    gcc-14
+i386         randconfig-2003-20261203    gcc-14
+i386         randconfig-2003-20261204    gcc-14
+i386         randconfig-2004-20261203    gcc-14
+i386         randconfig-2004-20261204    gcc-14
+i386         randconfig-2005-20261203    clang-22
+i386         randconfig-2005-20261203    gcc-14
+i386         randconfig-2005-20261204    gcc-14
+i386         randconfig-2100-20261203    clang-22   cocci
+i386         randconfig-2100-20261203    gcc-14     cocci
+i386         randconfig-2100-20261204    gcc-14     cocci
+i386         randconfig-2101-20261203    gcc-14     cocci
+i386         randconfig-2101-20261204    gcc-14     cocci
+i386         randconfig-2102-20261203    gcc-14     cocci
+i386         randconfig-2102-20261204    gcc-14     cocci
+i386         randconfig-2103-20261203    clang-22   cocci
+i386         randconfig-2103-20261203    gcc-14     cocci
+i386         randconfig-2103-20261204    gcc-14     cocci
+i386         randconfig-2104-20261203    clang-22   cocci
+i386         randconfig-2104-20261203    gcc-14     cocci
+i386         randconfig-2104-20261204    gcc-14     cocci
+i386         randconfig-2105-20261203    gcc-14     cocci
+i386         randconfig-2105-20261204    gcc-14     cocci
+i386         randconfig-2200-20261203    gcc-14     smatch
+i386         randconfig-2200-20261204    gcc-14     smatch
+i386         randconfig-2300-20261203    gcc-14     sparse
+i386         randconfig-2300-20261204    gcc-14     sparse
+i386         randconfig-2301-20261203    gcc-14     sparse
+i386         randconfig-2301-20261204    gcc-14     sparse
+i386         randconfig-2302-20261203    gcc-14     sparse
+i386         randconfig-2302-20261204    gcc-14     sparse
+i386        randconfig-r2100-20261204    clang-24   cocci
+i386        randconfig-r2104-20261204    clang-24   cocci
+i386        randconfig-r2302-20261204    gcc-8.5.0  sparse
+loongarch                allmodconfig    clang-24
+loongarch                 allnoconfig    gcc-16.2.0
+loongarch    randconfig-1000-20261204    gcc-11.5.0
+loongarch    randconfig-1001-20261204    gcc-11.5.0
+loongarch    randconfig-2000-20261203    gcc-16.2.0
+loongarch    randconfig-2000-20261204    clang-24
+loongarch    randconfig-2001-20261203    gcc-16.2.0
+loongarch    randconfig-2001-20261204    clang-24
+loongarch    randconfig-2200-20261203    clang-24   smatch
+loongarch    randconfig-2200-20261204    clang-18   smatch
+loongarch   randconfig-r2105-20261203    clang-24   cocci
+loongarch   randconfig-r2111-20261203    clang-22   cocci
+loongarch   randconfig-r2308-20261203    gcc-14     sparse
+m68k                      allnoconfig    gcc-16.2.0
+m68k                m5307c3_defconfig    gcc-16.2.0
+m68k         randconfig-2000-20261203    gcc-13.5.0
+m68k         randconfig-2000-20261203    gcc-8.5.0
+m68k         randconfig-2000-20261204    gcc-8.5.0
+m68k         randconfig-2001-20261203    gcc-15.3.0
+m68k         randconfig-2001-20261203    gcc-8.5.0
+m68k         randconfig-2001-20261204    gcc-8.5.0
+m68k         randconfig-2200-20261203    gcc-11.5.0 smatch
+m68k         randconfig-2200-20261204    gcc-16.2.0 smatch
+m68k        randconfig-r2100-20261203    gcc-12.5.0 cocci
+m68k        randconfig-r2107-20261204    gcc-16.2.0 cocci
+microblaze                allnoconfig    gcc-16.2.0
+microblaze   randconfig-2000-20261203    gcc-16.2.0
+microblaze   randconfig-2000-20261203    gcc-8.5.0
+microblaze   randconfig-2000-20261204    gcc-8.5.0
+microblaze   randconfig-2001-20261203    gcc-10.5.0
+microblaze   randconfig-2001-20261203    gcc-8.5.0
+microblaze   randconfig-2001-20261204    gcc-8.5.0
+microblaze   randconfig-2200-20261203    gcc-8.5.0  smatch
+microblaze   randconfig-2200-20261204    gcc-13.5.0 smatch
+microblaze  randconfig-r2109-20261203    clang-22   cocci
+microblaze  randconfig-r2304-20261203    gcc-10.5.0 sparse
+microblaze  randconfig-r2307-20261203    gcc-14     sparse
+mips                      allnoconfig    gcc-16.2.0
+mips         randconfig-2000-20261203    clang-18
+mips         randconfig-2000-20261203    gcc-16.2.0
+mips         randconfig-2000-20261204    gcc-15.3.0
+mips         randconfig-2001-20261203    gcc-16.2.0
+mips         randconfig-2001-20261204    gcc-15.3.0
+mips         randconfig-2002-20261203    gcc-14.4.0
+mips         randconfig-2002-20261203    gcc-16.2.0
+mips         randconfig-2002-20261204    gcc-15.3.0
+mips         randconfig-2200-20261203    clang-17   smatch
+mips         randconfig-2200-20261204    gcc-11.5.0 smatch
+mips        randconfig-r2102-20261203    clang-24   cocci
+mips        randconfig-r2102-20261204    clang-24   cocci
+mips        randconfig-r2300-20261203    clang-22   sparse
+mips               rbtx49xx_defconfig    gcc-16.2.0
+nios2                    allmodconfig    clang-20
+nios2                     allnoconfig    clang-24
+nios2        randconfig-1000-20261204    gcc-11.5.0
+nios2        randconfig-1001-20261204    gcc-11.5.0
+nios2        randconfig-2000-20261203    gcc-11.5.0
+nios2        randconfig-2000-20261203    gcc-16.2.0
+nios2        randconfig-2000-20261204    clang-24
+nios2        randconfig-2001-20261203    gcc-16.2.0
+nios2        randconfig-2001-20261203    gcc-8.5.0
+nios2        randconfig-2001-20261204    clang-24
+nios2        randconfig-2200-20261203    gcc-10.5.0 smatch
+nios2        randconfig-2200-20261204    gcc-8.5.0  smatch
+nios2       randconfig-r2101-20261203    clang-24   cocci
+nios2       randconfig-r2105-20261203    gcc-8.5.0  cocci
+nios2       randconfig-r2303-20261204    gcc-8.5.0  sparse
+openrisc                 allmodconfig    clang-20
+openrisc                  allnoconfig    clang-24
+openrisc     randconfig-2000-20261203    gcc-16.2.0
+openrisc     randconfig-2000-20261204    gcc-15.3.0
+openrisc     randconfig-2001-20261203    gcc-16.2.0
+openrisc     randconfig-2001-20261204    gcc-15.3.0
+openrisc     randconfig-2002-20261203    gcc-12.5.0
+openrisc     randconfig-2002-20261203    gcc-16.2.0
+openrisc     randconfig-2002-20261204    gcc-15.3.0
+openrisc     randconfig-2200-20261203    gcc-16.2.0 smatch
+openrisc     randconfig-2200-20261204    gcc-9.5.0  smatch
+openrisc    randconfig-r2103-20261203    clang-24   cocci
+openrisc    randconfig-r2110-20261203    clang-22   cocci
+openrisc    randconfig-r2305-20261203    gcc-15.3.0 sparse
+openrisc    randconfig-r2309-20261204    gcc-14     sparse
+parisc                    allnoconfig    clang-24
+parisc       randconfig-1000-20261204    gcc-9.5.0
+parisc       randconfig-1000-20261205    gcc-16.2.0
+parisc       randconfig-1001-20261204    gcc-9.5.0
+parisc       randconfig-1001-20261205    gcc-16.2.0
+parisc       randconfig-2000-20261203    gcc-14.4.0
+parisc       randconfig-2000-20261203    gcc-16.2.0
+parisc       randconfig-2000-20261204    clang-24
+parisc       randconfig-2001-20261203    gcc-12.5.0
+parisc       randconfig-2001-20261203    gcc-16.2.0
+parisc       randconfig-2001-20261204    clang-24
+parisc       randconfig-2200-20261203    gcc-16.2.0 smatch
+parisc       randconfig-2200-20261204    gcc-11.5.0 smatch
+parisc      randconfig-r2106-20261204    gcc-16.2.0 cocci
+parisc      randconfig-r2109-20261204    gcc-16.2.0 cocci
+parisc      randconfig-r2306-20261204    gcc-14     sparse
+powerpc                   allnoconfig    clang-24
+powerpc              chrp32_defconfig    gcc-16.2.0
+powerpc      randconfig-1000-20261204    gcc-9.5.0
+powerpc      randconfig-1000-20261205    gcc-16.2.0
+powerpc      randconfig-1001-20261204    gcc-9.5.0
+powerpc      randconfig-1001-20261205    gcc-16.2.0
+powerpc      randconfig-2000-20261203    clang-17
+powerpc      randconfig-2000-20261203    gcc-8.5.0
+powerpc      randconfig-2000-20261204    clang-17
+powerpc      randconfig-2001-20261203    clang-17
+powerpc      randconfig-2001-20261203    gcc-8.5.0
+powerpc      randconfig-2001-20261204    clang-17
+powerpc      randconfig-2002-20261203    clang-24
+powerpc      randconfig-2002-20261203    gcc-8.5.0
+powerpc      randconfig-2002-20261204    clang-17
+powerpc      randconfig-2200-20261203    gcc-15.3.0 smatch
+powerpc      randconfig-2200-20261204    clang-24   smatch
+powerpc     randconfig-r2305-20261203    clang-22   sparse
+powerpc64    randconfig-1000-20261204    gcc-9.5.0
+powerpc64    randconfig-1000-20261205    gcc-16.2.0
+powerpc64    randconfig-1001-20261204    gcc-9.5.0
+powerpc64    randconfig-1001-20261205    gcc-16.2.0
+powerpc64    randconfig-2000-20261203    gcc-8.5.0
+powerpc64    randconfig-2000-20261204    clang-17
+powerpc64    randconfig-2001-20261203    clang-24
+powerpc64    randconfig-2001-20261203    gcc-8.5.0
+powerpc64    randconfig-2001-20261204    clang-17
+powerpc64    randconfig-2002-20261203    clang-24
+powerpc64    randconfig-2002-20261203    gcc-8.5.0
+powerpc64    randconfig-2002-20261204    clang-17
+powerpc64    randconfig-2200-20261203    gcc-8.5.0  smatch
+powerpc64    randconfig-2200-20261204    gcc-10.5.0 smatch
+powerpc64   randconfig-r2104-20261203    clang-24   cocci
+riscv                    allmodconfig    clang-24
+riscv                     allnoconfig    clang-24
+riscv        randconfig-2000-20261203    clang-22
+riscv        randconfig-2000-20261204    clang-17
+riscv        randconfig-2001-20261203    clang-22
+riscv        randconfig-2001-20261204    clang-17
+riscv        randconfig-2002-20261203    clang-22
+riscv        randconfig-2002-20261204    clang-17
+riscv        randconfig-2003-20261203    clang-22
+riscv        randconfig-2003-20261204    clang-17
+riscv        randconfig-2004-20261203    clang-22
+riscv        randconfig-2004-20261204    clang-17
+riscv        randconfig-2005-20261203    clang-22
+riscv        randconfig-2005-20261204    clang-17
+riscv        randconfig-2200-20261203    gcc-8.5.0  smatch
+riscv        randconfig-2200-20261204    gcc-8.5.0  smatch
+riscv       randconfig-r2103-20261204    clang-24   cocci
+riscv       randconfig-r2302-20261203    clang-22   sparse
+s390                      allnoconfig    clang-24
+s390         randconfig-2000-20261203    clang-22
+s390         randconfig-2000-20261203    gcc-11.5.0
+s390         randconfig-2000-20261204    gcc-8.5.0
+s390         randconfig-2001-20261203    clang-24
+s390         randconfig-2001-20261203    gcc-11.5.0
+s390         randconfig-2001-20261204    gcc-8.5.0
+s390         randconfig-2002-20261203    clang-22
+s390         randconfig-2002-20261203    gcc-11.5.0
+s390         randconfig-2002-20261204    gcc-8.5.0
+s390         randconfig-2003-20261203    gcc-11.5.0
+s390         randconfig-2003-20261204    gcc-8.5.0
+s390         randconfig-2004-20261203    gcc-11.5.0
+s390         randconfig-2004-20261203    gcc-9.5.0
+s390         randconfig-2004-20261204    gcc-8.5.0
+s390         randconfig-2005-20261203    clang-17
+s390         randconfig-2005-20261203    gcc-11.5.0
+s390         randconfig-2005-20261204    gcc-8.5.0
+s390         randconfig-2200-20261203    clang-17   smatch
+s390         randconfig-2200-20261204    gcc-8.5.0  smatch
+s390        randconfig-r2100-20261203    clang-24   cocci
+s390        randconfig-r2101-20261204    clang-24   cocci
+s390        randconfig-r2107-20261203    clang-22   cocci
+s390        randconfig-r2309-20261203    gcc-14     sparse
+sh                       allmodconfig    gcc-16.2.0
+sh                        allnoconfig    clang-24
+sh           randconfig-2000-20261203    gcc-12.5.0
+sh           randconfig-2000-20261204    gcc-11.5.0
+sh           randconfig-2001-20261203    gcc-12.5.0
+sh           randconfig-2001-20261204    gcc-11.5.0
+sh           randconfig-2002-20261203    gcc-12.5.0
+sh           randconfig-2002-20261204    gcc-11.5.0
+sh           randconfig-2003-20261203    gcc-12.5.0
+sh           randconfig-2003-20261204    gcc-11.5.0
+sh           randconfig-2004-20261203    gcc-12.5.0
+sh           randconfig-2004-20261204    gcc-11.5.0
+sh           randconfig-2005-20261203    gcc-12.5.0
+sh           randconfig-2005-20261204    gcc-11.5.0
+sh           randconfig-2200-20261203    gcc-10.5.0 smatch
+sh           randconfig-2200-20261204    gcc-9.5.0  smatch
+sparc                     allnoconfig    clang-24
+sparc        randconfig-1000-20261205    clang-24
+sparc        randconfig-1001-20261205    clang-24
+sparc        randconfig-2000-20261203    clang-24
+sparc        randconfig-2000-20261203    gcc-12.5.0
+sparc        randconfig-2000-20261204    gcc-14
+sparc        randconfig-2001-20261203    clang-24
+sparc        randconfig-2001-20261203    gcc-8.5.0
+sparc        randconfig-2001-20261204    gcc-14
+sparc        randconfig-2200-20261203    gcc-14.4.0 smatch
+sparc        randconfig-2200-20261204    gcc-16.2.0 smatch
+sparc64                  allmodconfig    clang-20
+sparc64      randconfig-1000-20261205    clang-24
+sparc64      randconfig-1001-20261205    clang-24
+sparc64      randconfig-2000-20261203    clang-20
+sparc64      randconfig-2000-20261203    clang-24
+sparc64      randconfig-2000-20261204    gcc-14
+sparc64      randconfig-2001-20261203    clang-24
+sparc64      randconfig-2001-20261203    gcc-11.5.0
+sparc64      randconfig-2001-20261204    gcc-14
+sparc64      randconfig-2200-20261203    clang-24   smatch
+sparc64      randconfig-2200-20261204    gcc-8.5.0  smatch
+sparc64     randconfig-r2108-20261203    clang-22   cocci
+um                        allnoconfig    clang-24
+um                       allyesconfig    gcc-16.2.0
+um           randconfig-1000-20261205    clang-24
+um           randconfig-1001-20261205    clang-24
+um           randconfig-2000-20261203    clang-24
+um           randconfig-2000-20261203    gcc-14
+um           randconfig-2000-20261204    gcc-14
+um           randconfig-2001-20261203    clang-24
+um           randconfig-2001-20261204    gcc-14
+um           randconfig-2200-20261203    clang-18   smatch
+um           randconfig-2200-20261204    clang-21   smatch
+um          randconfig-r2102-20261203    gcc-14     cocci
+um          randconfig-r2300-20261204    gcc-8.5.0  sparse
+um          randconfig-r2303-20261203    clang-22   sparse
+x86_64                   allmodconfig    clang-22
+x86_64                    allnoconfig    clang-24
+x86_64                   allyesconfig    clang-22
+x86_64                          kexec    clang-22
+x86_64       randconfig-1000-20261204    clang-22
+x86_64       randconfig-1001-20261204    clang-22
+x86_64       randconfig-1002-20261204    clang-22
+x86_64       randconfig-1003-20261204    clang-22
+x86_64       randconfig-1004-20261204    clang-22
+x86_64       randconfig-1005-20261204    clang-22
+x86_64       randconfig-2000-20261203    gcc-14
+x86_64       randconfig-2000-20261204    gcc-14
+x86_64       randconfig-2001-20261203    gcc-14
+x86_64       randconfig-2001-20261204    gcc-14
+x86_64       randconfig-2002-20261203    gcc-14
+x86_64       randconfig-2002-20261204    gcc-14
+x86_64       randconfig-2003-20261203    gcc-14
+x86_64       randconfig-2003-20261204    gcc-14
+x86_64       randconfig-2004-20261203    gcc-14
+x86_64       randconfig-2004-20261204    gcc-14
+x86_64       randconfig-2005-20261203    gcc-14
+x86_64       randconfig-2005-20261204    gcc-14
+x86_64       randconfig-2100-20261203    clang-22   cocci
+x86_64       randconfig-2100-20261204    gcc-14     cocci
+x86_64       randconfig-2101-20261203    gcc-14     cocci
+x86_64       randconfig-2101-20261204    gcc-14     cocci
+x86_64       randconfig-2102-20261203    clang-22   cocci
+x86_64       randconfig-2102-20261204    gcc-14     cocci
+x86_64       randconfig-2103-20261203    clang-22   cocci
+x86_64       randconfig-2103-20261204    gcc-14     cocci
+x86_64       randconfig-2104-20261203    clang-22   cocci
+x86_64       randconfig-2104-20261204    gcc-14     cocci
+x86_64       randconfig-2105-20261203    gcc-14     cocci
+x86_64       randconfig-2105-20261204    gcc-14     cocci
+x86_64       randconfig-2200-20261203    gcc-14     smatch
+x86_64       randconfig-2200-20261204    clang-22   smatch
+x86_64       randconfig-2300-20261203    gcc-14     sparse
+x86_64       randconfig-2300-20261204    gcc-14     sparse
+x86_64       randconfig-2301-20261203    gcc-14     sparse
+x86_64       randconfig-2301-20261204    gcc-14     sparse
+x86_64       randconfig-2302-20261203    gcc-14     sparse
+x86_64       randconfig-2302-20261204    gcc-14     sparse
+x86_64      randconfig-r2106-20261203    clang-22   cocci
+x86_64      randconfig-r2301-20261203    clang-22   sparse
+x86_64      randconfig-r2304-20261204    gcc-8.5.0  sparse
+x86_64      randconfig-r2306-20261203    gcc-14     sparse
+x86_64      randconfig-r2310-20261203    gcc-14     sparse
+x86_64      randconfig-r2311-20261204    gcc-14     sparse
+x86_64                       rhel-9.4    clang-22
+x86_64                       rhel-9.4    gcc-14
+x86_64                   rhel-9.4-bpf    clang-22
+x86_64                   rhel-9.4-bpf    gcc-14
+x86_64                  rhel-9.4-func    clang-22
+x86_64                  rhel-9.4-func    gcc-14
+x86_64            rhel-9.4-kselftests    clang-22
+x86_64            rhel-9.4-kselftests    gcc-14
+x86_64                 rhel-9.4-kunit    clang-22
+x86_64                 rhel-9.4-kunit    gcc-14
+x86_64                   rhel-9.4-ltp    clang-22
+x86_64                   rhel-9.4-ltp    gcc-14
+x86_64                  rhel-9.4-rust    clang-22
+x86_64                  rhel-9.4-rust    clang-22
+xtensa                    allnoconfig    clang-24
+xtensa                   allyesconfig    clang-20
+xtensa        generic_kc705_defconfig    gcc-16.2.0
+xtensa       randconfig-1000-20261205    clang-24
+xtensa       randconfig-1001-20261205    clang-24
+xtensa       randconfig-2000-20261203    clang-24
+xtensa       randconfig-2000-20261204    clang-24
+xtensa       randconfig-2001-20261203    clang-24
+xtensa       randconfig-2001-20261204    clang-24
+xtensa       randconfig-2200-20261203    gcc-12.5.0 smatch
+xtensa       randconfig-2200-20261204    gcc-11.5.0 smatch
+xtensa      randconfig-r2303-20261203    gcc-15.3.0 sparse
+xtensa      randconfig-r2308-20261204    gcc-14     sparse
+xtensa            smp_lx200_defconfig    gcc-16.2.0
 
 -- 
-Vincent
-
-> 
-> To me this still looks suspiciously like all the previous vendor-specific
-> "secure heap" proposals in a trenchcoat...
-> 
-> Thanks,
-> Robin.
-> 
-> > 
-> > 1. memblock:
-> >     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
-> > 
-> > 2. dma-mapping:
-> >     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
-> >       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
-> >       pages from the direct map and restore them.
-> > 
-> > 3. arm64 direct map support:
-> >     - Implement the "lendable-dma-pool" hooks.
-> > 
-> > 4. OP-TEE support:
-> >     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
-> >       dma_zap_direct_map() and dma_restore_direct_map().
-> > 
-> > Testing:
-> > ========
-> > 
-> > Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
-> > under both SMC and FF-A transports [2]
-> > 
-> > static void dump_direct_map(const char *label)
-> > {
-> > 	printf("\n=== %s ===\n", label);
-> > 	fflush(stdout);
-> > 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
-> > 	fflush(stdout);
-> > }
-> > 
-> > int main(int argc, char *argv[])
-> > {
-> > 	int heap_fd;
-> > 	int dmabuf_fd;
-> > 	struct dma_heap_allocation_data data = { 0 };
-> > 	size_t size = 1024 * 1024; /* 1MB */
-> > 
-> > 	if (argc > 1)
-> > 		size = strtoul(argv[1], NULL, 0);
-> > 
-> > 	dump_direct_map("BEFORE ALLOCATION");
-> > 
-> > 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
-> > 	if (heap_fd < 0) {
-> > 		perror("open /dev/dma_heap/protected,secure-video");
-> > 		return 1;
-> > 	}
-> > 
-> > 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
-> > 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
-> > 
-> > 	data.len = size;
-> > 	data.fd_flags = O_RDWR | O_CLOEXEC;
-> > 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
-> > 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
-> > 		close(heap_fd);
-> > 		return 1;
-> > 	}
-> > 
-> > 	dmabuf_fd = data.fd;
-> > 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
-> > 
-> > 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
-> > 
-> > 	printf("\nReleasing dmabuf_fd...\n");
-> > 	close(dmabuf_fd);
-> > 	close(heap_fd);
-> > 
-> > 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
-> > 
-> > 	return 0;
-> > }
-> > 
-> > [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
-> > [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
-> > 
-> > Changelog:
-> > 
-> > v3:
-> >    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
-> >      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
-> >    - move conflict check to flag-setting time in memblock_setclr_flag()
-> >      (Mike)
-> >    - Rebase onto v7.4-rc1.
-> > 
-> > v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
-> >    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
-> >    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
-> >    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
-> >    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
-> >    - dt-bindings: Document arm,ffa-lend-pool (Rob)
-> >    - Rework the Optee support with a separate ffa_lend_pool.c file.
-> >    - use walk_kernel_page_table_range_lockless() for
-> >      can_set_direct_map_range() to fix folded page table (Sashiko)
-> >    - Add missing TLB flush in ffa_prepare_lend()
-> >    - Disable hibernation
-> >    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
-> > 
-> > v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
-> > 
-> > Vincent Donnefort (8):
-> >    memblock: Introduce MEMBLOCK_PTEMAP
-> >    arm64: Add support for MEMBLOCK_PTEMAP
-> >    dma-contiguous: Expose rmem_cma_ops
-> >    dt-bindings: reserved-memory: Add lendable-dma-pool
-> >    dma-mapping: Introduce lendable-dma-pool
-> >    arm64: Introduce direct_map_is_ptemap()
-> >    arm64: Add support for lendable-dma-pool
-> >    optee: Add support for lendable-dma-pool
-> > 
-> >   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
-> >   arch/arm64/Kconfig                            |   1 +
-> >   arch/arm64/include/asm/set_memory.h           |   6 +
-> >   arch/arm64/mm/dma-mapping.c                   |  71 +++++
-> >   arch/arm64/mm/mmu.c                           |  22 +-
-> >   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
-> >   drivers/tee/optee/protmem.c                   |  48 +++-
-> >   include/linux/dma-map-ops.h                   |   9 +
-> >   include/linux/dma-mapping.h                   |  16 ++
-> >   include/linux/memblock.h                      |   9 +
-> >   kernel/dma/Kconfig                            |   3 +
-> >   kernel/dma/Makefile                           |   1 +
-> >   kernel/dma/contiguous.c                       |   4 +-
-> >   kernel/dma/contiguous.h                       |  10 +
-> >   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
-> >   mm/memblock.c                                 |  39 ++-
-> >   16 files changed, 630 insertions(+), 31 deletions(-)
-> >   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
-> >   create mode 100644 kernel/dma/contiguous.h
-> >   create mode 100644 kernel/dma/lendable.c
-> > 
-> > 
-> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
