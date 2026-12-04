@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10BF2606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 01:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ABDFD606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 01:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aKvP/Gbh
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bB+DKUby
 Received: by kanga.kvack.org (Postfix)
-	id 511386B05B7; Thu,  3 Dec 2026 20:56:42 -0500 (EST)
+	id E603C6B05B8; Thu,  3 Dec 2026 20:56:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4E83D6B05B9; Thu,  3 Dec 2026 20:56:42 -0500 (EST)
+	id DC2126B05B9; Thu,  3 Dec 2026 20:56:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3ADDA6B05B7; Thu,  3 Dec 2026 20:56:42 -0500 (EST)
+	id CD7FC6B05BA; Thu,  3 Dec 2026 20:56:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id EC72C6B05B7
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:56:41 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 47D4DA7843
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 4BF1C6B05B8
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:56:44 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id AB30DA0245
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:56:43 +0000 (UTC)
+X-FDA: 85504636686.24.86E088D
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	by imf26.hostedemail.com (Postfix) with ESMTP id EB09514000F
 	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:56:41 +0000 (UTC)
-X-FDA: 85504636602.28.B9309B0
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 815FE40003
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:56:39 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="aKvP/Gbh";
-	spf=pass (imf01.hostedemail.com: domain of 31R0SawYKCLgqspclZemmejc.amkjglsv-kkitYai.mpe@flex--surenb.bounces.google.com designates 74.125.82.197 as permitted sender) smtp.mailfrom=31R0SawYKCLgqspclZemmejc.amkjglsv-kkitYai.mpe@flex--surenb.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=bB+DKUby;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf26.hostedemail.com: domain of 32B0SawYKCLstvsfochpphmf.dpnmjovy-nnlwbdl.psh@flex--surenb.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=32B0SawYKCLstvsfochpphmf.dpnmjovy-nnlwbdl.psh@flex--surenb.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796349399;
-	b=e4OwSbvqAalAskOjs/SS2cZNEz2ECyFtPtYXLCbOZZuFPmrj6k8EWUSBST2SBiDfCbsa9G
-	8frSDrbxiACC5tqENT3J6Wfnc+06bm5tO1OzH+0vUF48HkH4UU2eevCxo9exymd7d8zJ5k
-	CsIFT+BSysCHMaBYy1pTc6OcOIizwrU=
+	t=1796349402;
+	b=szCwNiPCZRDJbg2+bm4dP72aw0/YBiccMS19G5HG3IZ+2RkPn+xJBL/o33DMXHspKAwaoA
+	olJLBLGmAzpy0pFYL9amfo909RUtinXhVmGVsLrI8atPYl43kIy8KOR+jtgL0KKlCfLu/i
+	WVdcVWzjqmKHrdQewcD2qqkQHudYzEI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796349399;
+	s=arc-20220608; t=1796349402;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UEzxysLHUlnOk1XtNOc0ZHENXG047py1CawwP+iOaEU=;
-	b=lHBlb65Il2s39TG0tVKlw1bC+ZqIGOyhgOi8PQRrvseIzuNPkK6YlpNFnbswHlZfwWleNa
-	2oIr3hi0sbehJlCCZlm5q12oTyMUTUm/S3skEU80HVPylOO2VLY9Zgh/HAwWs9niKpn3Jx
-	3RjgphihjyFw4ONmu1XWJtvxWZUMm+I=
+	bh=WiIBj+TQ29F7QSkIqyChVCWsgfxHaidhXcn6XqZ9jh8=;
+	b=Fny5lFiKWiypnPkWxbxHeTE+0E8PCCzMZAkdDTHL6o27WHDNNFBFgrfCy1EUU3IdXiE8Vq
+	UoTMdq4b8n3xOsXWzTNfBRNp0bCGiHdSBkorMJXqDbrBx7C12WILfOIXbxrnxUf0Hw3C9e
+	3fuz/kAvm60TfIoOqpbc4kBEF/c6Fow=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="aKvP/Gbh";
-	spf=pass (imf01.hostedemail.com: domain of 31R0SawYKCLgqspclZemmejc.amkjglsv-kkitYai.mpe@flex--surenb.bounces.google.com designates 74.125.82.197 as permitted sender) smtp.mailfrom=31R0SawYKCLgqspclZemmejc.amkjglsv-kkitYai.mpe@flex--surenb.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3854627c1c8so768521eec.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 17:56:39 -0800 (PST)
+	imf26.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=bB+DKUby;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf26.hostedemail.com: domain of 32B0SawYKCLstvsfochpphmf.dpnmjovy-nnlwbdl.psh@flex--surenb.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=32B0SawYKCLstvsfochpphmf.dpnmjovy-nnlwbdl.psh@flex--surenb.bounces.google.com
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b588e4bd7fso418026c88.0
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 17:56:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796349398; x=1796954198; darn=kvack.org;
+        d=google.com; s=20260707; t=1796349401; x=1796954201; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UEzxysLHUlnOk1XtNOc0ZHENXG047py1CawwP+iOaEU=;
-        b=aKvP/Gbh9MNkHow2mcWsz7Uc9ADP05UDOauZxqMcrjv2C5lRe7o67uIvzeCsOL0asg
-         Rs0k0S4EEHsaZ8EmxUVQox2dGxaraLpmig6k7j5814kIfGsFafY8CWqv9UGHHbPfgC8y
-         qUFzQPO8o/46usVfeOsxElkud9P7xxk4qEz9Zb7XMUnb9P0R7Ey8Hl2RIfeMM6RkrOSn
-         xvO8Cg/4VHxpTzJle+RyCIouPxlYXS+W5hB5CLftSLL4dTNs2Cap6Yn+xkII/b5V/tdA
-         f+4NGBUbdyarw6PE0ZlQG6Tf9YNDssY/QtKMdh/bGk0zOwbCBJ95XxXt5lalQF26vtxL
-         VrzQ==
+        bh=WiIBj+TQ29F7QSkIqyChVCWsgfxHaidhXcn6XqZ9jh8=;
+        b=bB+DKUby/HQY0P1U2Y6Qe6R9zxdglrrG47lgGfM7w0fup62Wz82wKbeqLjrl36f66B
+         5juwF4vKpJHaaMfABbOOpb45grUBgBJTkzxsmiLYJq+QGzS7HchNEjzAGq291deWqz80
+         fa+OKpJN7IQjcygKitwoDOtb9FX3dI7+n/PvyS+XD3YD4QHY7e5rYocFIoanvbC6UCwV
+         DAqnTWHUV1G+Xi9dt5b2Z26OqJkte2PkoIxIMY15iGLTUZQ90cC+y/hbBYvyMEoHw5wi
+         BF/1QkGv0wh/VZYuxWyPIEOwBqtwUbXoSYYGlmFY0n+nBHZsEE2ePZkOUA4huex1/s59
+         SbYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796349398; x=1796954198;
+        d=1e100.net; s=20260707; t=1796349401; x=1796954201;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UEzxysLHUlnOk1XtNOc0ZHENXG047py1CawwP+iOaEU=;
-        b=eF6/2+tagURPAhTA5d1JbOToS5QApdiCPsP3zzC4oA8V3o8PXW3+LMNSdG/cZj0JUB
-         EkOKiWenIDcN8IlsBzUb337gcRbN2gnGmgbc0td60FRtR78A/neZ6gmeGCTnHXN8vxm5
-         5t78WthCQs9FdnFfVYtiV1hn+rAxLBlQA6UQgFkVBzs2yog/cbBDhZYnDR7BLpPSnMIV
-         RJFyMvWPwFZAqOsL9Es5sh6nL0JrKuUSi+AUo7t0IvHbcfaBAOoB1Hqg0q62mKQhmpJ2
-         zaD3mTz5glEhpCagxV5jSMAk+sNL5oJFAxhcMZd4F5oaTxIrwWuFoSbENmshsgUi1Nxd
-         1WnA==
-X-Forwarded-Encrypted: i=1; AL+hErEJzyR+nExCQTk+qreP6W6OOQVY2GLBKIOB8ZXBeJKmPJlfiyvZOVhT4DLmN0iitZLIMvvd5g21kw==@kvack.org
-X-Gm-Message-State: APuU4Z9D511qILm36z1m+YcenzJXL100Kd8MhjiB6r4/iAVG+GaRqMdw
-	cYzb6HzzIKssBjqL3arFN7XzMkh4gNXcFFH12vJUN75PU/W0qPAIflp5eIZVhHQfgz2G/oIrgVD
-	d7NF7xw==
-X-Received: from dycne3.prod.google.com ([2002:a05:7301:c83:b0:383:9b3f:7909])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:d196:b0:386:b526:251e
- with SMTP id 5a478bee46e88-387520ee565mr593822eec.10.1796349397901; Thu, 03
- Dec 2026 17:56:37 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:56:29 -0800
+        bh=WiIBj+TQ29F7QSkIqyChVCWsgfxHaidhXcn6XqZ9jh8=;
+        b=1zBhCZ9k31h+3sCD5JYKrN/OjPVCysKSRczwBx6jNrCyY38Ck+mkvP5YZ++vHM9bT5
+         SnWE28jcbU5P0HGkfvCTM6139pAnZG2DuKi8hP2hCC9GtmSvHwE2WELJtFR+aUc13ahM
+         JRRgif48gi1trP591f8YBLTzhTG/WqPhMhdzNIxfb41v2LdghS/K4ag4P5BHF9nf0qoo
+         Ybaz29Ck+8exHAmQwuvlonFY+kVRC7WWMIaBZvlWOS2diqsHSeKy6aMD+Own8CMWflHB
+         EYe8iyY/RZZvfLxUnaZ+afuJly+wCKzp55GThPRNhKwnRqBB4NsdhWA5DBJGijo4/M0s
+         U5SQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9/hTB5+tPg8wCrnliOWtM/pXncnWb/6I1DztVg5AVLCsSDICmO0RKPtroIMicfBzOTdzwegYnvQ==@kvack.org
+X-Gm-Message-State: APuU4Z/VB06WUvK5jsF6FaIMY3KQe1u0mvXXmJHgsQftCIAWuRi6zwLU
+	ta14ECtL4oxcqZwrfWpnh6qnbMaramvxdG6HrVesxXytg+VFYYHVST/PmVLUHUF0wXPY1k9uRCU
+	OGIYK6g==
+X-Received: from dldyr5-n2.prod.google.com ([2002:a05:701b:4505:20b0:1b5:345d:ed30])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:450e:20b0:1b5:3878:a9d2
+ with SMTP id a92af1059eb24-1b5d7125d6dmr564104c88.20.1796349400011; Thu, 03
+ Dec 2026 17:56:40 -0800 (PST)
+Date: Thu,  3 Dec 2026 17:56:30 -0800
 In-Reply-To: <20261204015630.4095988-1-surenb@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261204015630.4095988-1-surenb@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204015630.4095988-3-surenb@google.com>
-Subject: [PATCH 2/3] alloc_tag: do not leak module tag areas when removing
- them fails
+Message-ID: <20261204015630.4095988-4-surenb@google.com>
+Subject: [PATCH 3/3] mm/show_mem: avoid unsafe locking when reporting
+ allocation profiling
 From: Suren Baghdasaryan <surenb@google.com>
 To: akpm@linux-foundation.org
 Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, 
@@ -96,19 +96,19 @@ Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org,
 	pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, 
 	surenb@google.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: yxskhpg73men6haxxhe6duxn4meyoxrf
-X-Rspam-User:
-X-Rspamd-Queue-Id: 815FE40003
-X-Rspamd-Server: rspam09
+X-Stat-Signature: qeb7bcoxtgpf94nnonotxpspi1bgrmud
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796349399-394032
-X-HE-Meta: U2FsdGVkX18rDVEcrUUrIhaOIVhMJJHS1ITDNwXMJ2M9gbdgAQMfVd3c7nc1yzvAvOwEZGuSavTHiXpzp8HMHlWVOWBcbb+l2wDe24L62uaV5Bu2I94vj2rV5/sihLhWcXyjwlSsEPKdYhZaR9z6CAO+tde6VquXZEd+48MpDqp65euzITbXP3Kn6GuLYEMMpYOc5RH7dZQ0PHO9B6aEVVTWHlasYeE9GESf3lWPA/n1WWoXULxZJRIbeJ8KG77UrQ/wcp8M8E6HksSjF1FHn+w9m0PsKa2nsGXlW1Qj151vTkW+N0GvoVutPjhfBkyfih3aQb6P6VZuTsOdbUZvUEEbwUV6Ip0TDmbuW/QP8WJGcryuIJPIbjUCwrV9OiJeFbyCNpXN+qvc1yUUqC/ldzYSFdzbsONB3Nss8pdiUtIiRydG/LASF3UoMM3sllafWv2v9UpPvOstQi0gY9Err6tZtyasqUCEjPaARsbrdBFyZfRLIjkETpsSyBBztzcIgAYs++mNfjLf8tFxYAVMs0ASovOPTsLh8k3hrHNXdWvKRybAQdfFeWxDfG08WPlHAyrplwgoDSyxsPv1OJkFS2uUj7oPffKQr4uY8DGHUiFP3PiGfGAUrzg6e6ClbbBu3G1e1f9H0nCqP/lttqRxwHkxP2Gsw9ui0IPP1EJeTxrsU2fBgHYXDOJhultK2bMUp+da68QWiDAhV6Ymq5h1m1QKUBRTghLSbO9P1aP0LXjsaMn+QJ9bGlMlIRu/GeE8Eby2UPmr0zdUV1GVBxzPpvSbxiYZ8tYJDbEDrXrQYRGpqxIzkGy3m0SGT7onttau7Dcs3b1pwhjt1vhnnDI/cymJiAi9aA4O3hXdrdPvFnEQIanMfiIjGMTjMIAg0390o20VMer+q/+MCpDuabH5vzglF4D1z6qji3E6rjSYGua3GA6R2we192kUm/YZgffDWNiBOnKNGAuWpb6qp98
- hpzQD81U
- h2mcljj3MTJmU0riaBWLgML6ewPo7C5uQfLHyQDXz5xxiN10pN/6o2ZdjLQ3bvNplDI0QAJHuqhzr4EdcgH1L0WkOoV0MVCOCLLhVJbGfutwbhZvCW+0HhRSj259YBNynaUgSvR8f3e9KEx1ej6a3OeOUx8whG9d/d97FcDwpHFAmKPBplWUIxdChSnqa8gvRtACdG8l4oQFeR6x19EtoPod9IQ0FLbP9sQZfXTjdjalRbOoW1y529gG1v09+aZuGZjXyq7H1XTdusnMeyTXh4ZEQhAv9AF/e9/jv+amRpQCV4kvpoI4HRpvigpljsweAWV9h+Y+SIhAi/SJHPaXnQp/J+BEt3fJ+NdDjaJTUdm0RSkUAq+BX4/z7oYWf4kXNnpWn6dKsxHSzT+kUKfjF113EsemoOxxDcuhJhzgTrUAVSXV9wjQkfHBktu7PDgwz0MHDVJrfwEdq1rBTElWQTcl53hesvNPYMFvQbEvMg7++GGXlGwqUKvb+EKMssvqu+2+hGa+5LwBXxj/DhacVOhlqBJ55NEzHG/H9K3q8A2B6seeClnWvnvXc0gpXIKHbpwNV+LwAXG3jAhBy/toK2yTT99XR0VJU1MxBs5VfiRueeGi3+Myal7vfreYesnT0Scp0DCORki0HC+ON2yGcomzP0vzKz4qsDHR3w3oiQxL5adn35RGroPiV+pXrxksPRWNiLcQtfBqIEVjlUiJ4vPj+9Nb4T7pFs1vWvAdgwsa/biKs3jVtNc8JTcBVMIQT87pOzRC4d8VKfb2ShBJpm/wtVTfXBOehKiGOPiX2Hil/+m6ySpH0JUY1InkhyAXFPLOLthrXzrSlcSxszsK41H2+MDN+sF2SDmso3hm7e1qiANXBw/owZAhBdg==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: EB09514000F
+X-HE-Tag: 1796349401-143920
+X-HE-Meta: U2FsdGVkX18NkBGgU42bRwPaY86OTPd4SFJm4lqfy6nz0RU7atDlJX4KvtyhvN8o69HNgUm1gn9Rh/ZTuqKiS3gh/37WZj5nn7v8XZJY8Vvw2rGyYyV1PKHLYfDE+rdQzDT9nKqeI6Mxun0CCbAPJm01UhCEmuZrBVRx7g/dg9VUmPr/J1sIY2eYCeGjiMLweSbw8sdPZbaDy5ZQVmuoIDDwYLMB60Z58whdhulzxVY2cBK/7ScSi0vaIzsB0ABQWqknBWMXqKjj+sdNwSSedAz9d88mT+V8Q+7xiHfYgELdvGFDswK6L5E21ao2CCRvb+O5RyVCwcaH3Xyw6ZGVSHVmvCpinFVLX47Vww0oNYFD6xYh29hkQR9bv3R1ti8pp4QWhJikYND6LmQyv5Iul1JoMyoIuNWoaQp/7nE9XzpEMO+7TtHXqv/rErFUO9GscShBZazz5r+HVDswN6bLGPCJnbocxdbg65por+G3KjXa36ZhzRFOdoikEq/zlL0i6VJFyzht4/YdUSc9NbpibkBV9cHs6G21DEE40N8EAQgNvg0jWlp6MJrjVOAGL3okxUQoVwUThDL/wqggTnH2GXGhnnM1oSziiSXW2NziqrM1Jh/tsErRxKPx+J8DNdLqSsjKga0S4wOnIdKT5wsbUrOpbT0YKpRQpXT/JJnsAqnTecpMAtDqrmM8lpbIQbVkDi1bZ1CG4dLTyU4xQ6rfkP9JKxhq28dpsgzbiVXg9Qs6QHE3k4/oYVKZvVLPkYEaCDF+6Jnl0vFvIaFm3o1LNaNUKbhs21qyHuEh+GK0iUnVnthqrfrbVU6GEsLx88FgNZVvzdccW5SK5BmBpvEFFjgBKVqtqVm+oa/9vcOILLU+CrdSuyB2ETdGgVR7r4TXsRmHWaK5kcDxUPheZ0yorTXnmLuBMO89/dcCSrqVSOYOUSvq49/KSREGvXGtdZmN2APVMbMhQhV1J+nP8IK
+ Z2N4Og9t
+ SJ0k92yo5mo5vyHYlhO0EseAF5ZFpx/47LJk/ryKZM9TsJZEKSyi01HAx0OUlktdt7TMB20OolyuL4mOlfxgmIcAxWUrUAgGjTUai4ejas6Bx7hGaDuwUzpPVoCypI1KzBbypGwmiTktmWITMhn7LL3tGDpat1nCDPmjYYBojeIq9LYNWG6ZVXeG+iLJM6kZoNH68LKlawioI1F2rd7XcZn0B95c+YJ/mxGwjTDoyYb8eTas9TfF+dWWj9Cr32WGlfhzZOiTREzhinHmDG0rv/yj9zB93vTftiNZEUKZCRHA+kJ8O+b7EliEc5QMdAG4r8TGNWGRlV27BUzLtysYD5lOcHjE0wq0DKbP3WxLG3h3o6T+nR06XjYKkCIkiuC4Ziagq+pg1/++qC/Xbbqw6d6r2RBuM6ZBiWtTsd1x+DMzlDNXjUqz11Yb53WVUnI3oTLD6a71uyhAWEEP/fG3tAC9QHohmQEVti5xvadfUAbnYJHddI0bQTfqalpFdw/YiIry2uVijlaxPikOxekEZtDbqzga1AQQJt0vB4WaDTCmnZlIt9PIbFnIKE8MbsCUckHvM98U8XbSd+odDqB4OG0lHTUA+Hh9OztxNKJcw60BBuMGzckSAtGaOaE0Yr/mgITRet7hGvv0H4EGdTMu6J4jEem5uB51p33DeZ/35hjMX4tkcJjrRBfjb/yn1b9o/cMX9XMF1GBpY1FTpytVO2cKeBGk7DpK70eYR+FarmOPD7dB274Ce1TBE7PDIB9rBj5cyxktWc6TFBiDRIqV5TR2agjo1n/KMoaHL27Rq3ManTJFAPvlvjHhUn6BF3vqwMagYygdjJ2zMnB1iXZnMskH9kj0qxzoEZHc+CIo28Eg0I3f1hp7ResMY6Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,55 +117,131 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-release_module_tags() removes the area of a module, and the padding in
-front of it, from mod_area_mt with mas_store(&mas, NULL). Storing NULL can
-merge the range with its neighbours and rebalance the tree, which needs
-new maple tree node allocations (with GFP_NOWAIT) and therefore can fail.
-If the allocation fails, the area stays in the tree and still points to
-the module that is going away. The maple state is left in the error state,
-so mas_prev_range() returns NULL and the padding is not removed either.
-If the allocation fails when the padding is removed, the padding is
-leaked.
+With CONFIG_MEM_ALLOC_PROFILING=y, __show_mem() reports the top memory
+allocation tags. __show_mem() can be reached from any context, including
+hardirq, NMI and panic, and the locking used for the report is not safe
+in all of them:
 
-Use mas_erase() to remove the entries. It retries the allocation with the
-tree lock dropped and cannot fail. Dropping the lock is fine because all
-the changes to mod_area_mt are serialized by codetag_lock. Marking the
-area with unloaded_mod replaces the entry in place using mas_store()
-which does not allocate and therefore can't fail.
+1. __show_mem() takes mem_alloc_profiling_spinlock with spin_trylock().
+   On PREEMPT_RT spinlock_t is based on rtmutex and must not be acquired,
+   even with a trylock, from hardirq or NMI context.
 
-Fixes: 0db6f8d7820a ("alloc_tag: load module tags into separate contiguous memory")
-Closes: https://sashiko.dev/#/bug/linux-55c2bd22-02fc-49f6-9ee7-e43117224340
+2. alloc_tag_top_users() takes alloc_tag_cttype->mod_lock with
+   down_read_trylock() and drops it with up_read(). The trylock never
+   blocks, but if a writer (module load/unload) queues up in the
+   meantime, up_read() has to take the rwsem's wait_lock and wake the
+   writer, which takes scheduler locks. From NMI this can deadlock if
+   the NMI interrupted a holder of one of those locks, and during panic
+   such a holder might have been stopped on another CPU. On PREEMPT_RT,
+   __rwbase_read_unlock() additionally uses raw_spin_lock_irq() and
+   raw_spin_unlock_irq(), enabling interrupts for a caller which had
+   them disabled.
+
+Replace mem_alloc_profiling_spinlock with an atomic flag, which is safe
+in every context.
+
+Skip the report instead of trylocking the alloc_tag_cttype->mod_lock
+when dropping the lock would not be safe: in NMI, during panic, and on
+PREEMPT_RT in hardirq context or with interrupts disabled.
+
+As a result the "Memory allocations" section is no longer printed by
+__show_mem() calls made from those contexts. Reports printed on OOM are
+not affected, including with panic_on_oom, since dump_header() runs
+before panic().
+
+Fixes: 8147bc15b409 ("mm/show_mem: add trylock while printing alloc info")
+Fixes: 1438d349d16b ("lib: add memory allocations report in show_mem()")
+Closes: https://sashiko.dev/#/bug/linux-852c758c-0935-4ef7-b76a-6a9c8cd55b2a
 Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 ---
- mm/alloc_tag.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ mm/alloc_tag.c | 30 +++++++++++++++++++++++++++++-
+ mm/show_mem.c  | 11 ++++++++---
+ 2 files changed, 37 insertions(+), 4 deletions(-)
 
 diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
-index b4e55bbf57f6..7c12053445fe 100644
+index 7c12053445fe..b04c987f15c4 100644
 --- a/mm/alloc_tag.c
 +++ b/mm/alloc_tag.c
-@@ -1087,10 +1087,20 @@ static void release_module_tags(struct module *mod, bool used)
- 		used = false;
- 	}
- release_area:
--	mas_store(&mas, used ? &unloaded_mod : NULL);
+@@ -6,6 +6,8 @@
+ #include <linux/kallsyms.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/panic.h>
++#include <linux/preempt.h>
+ #include <linux/compat.h>
+ #include <linux/page_ext.h>
+ #include <linux/pgalloc_tag.h>
+@@ -610,6 +612,31 @@ void alloc_tag_trace_mem_free(const void *ptr, struct alloc_tag *tag,
+ }
+ EXPORT_SYMBOL(alloc_tag_trace_mem_free);
+ 
++/*
++ * Trylocking the module list never blocks, but unlocking it can: if a writer
++ * queued up after a successful trylock, up_read() has to take the rwsem's
++ * wait_lock to wake the writer.
++ */
++static bool alloc_tag_can_trylock_module_list(void)
++{
 +	/*
-+	 * Replacing the entry in place does not need new maple tree nodes and
-+	 * cannot fail. Removing it might, and mas_store() allocates them with
-+	 * GFP_NOWAIT. A failure would leave the area reserved forever, with a
-+	 * stale module pointer in it. Use mas_erase(), which does not fail.
++	 * Not safe from NMI (might have interrupted the lock holder).
++	 * Not safe during panic (the lock holder might have been stopped
++	 * on another CPU).
 +	 */
-+	if (used)
-+		mas_store(&mas, &unloaded_mod);
-+	else
-+		mas_erase(&mas);
++	if (in_nmi() || panic_in_progress())
++		return false;
 +
- 	val = mas_prev_range(&mas, 0);
- 	if (val == &prepend_mod)
--		mas_store(&mas, NULL);
-+		mas_erase(&mas);
- out:
- 	mas_unlock(&mas);
++	/*
++	 * On PREEMPT_RT the unlock slow path uses raw_spin_lock_irq() and
++	 * raw_spin_unlock_irq() which would enable interrupts unconditionally.
++	 */
++	if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_hardirq() || irqs_disabled()))
++		return false;
++
++	return true;
++}
++
+ size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep)
+ {
+ 	struct codetag_iterator iter;
+@@ -622,7 +649,8 @@ size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sl
+ 
+ 	if (can_sleep)
+ 		codetag_lock_module_list(alloc_tag_cttype);
+-	else if (!codetag_trylock_module_list(alloc_tag_cttype))
++	else if (!alloc_tag_can_trylock_module_list() ||
++		 !codetag_trylock_module_list(alloc_tag_cttype))
+ 		return 0;
+ 
+ 	iter = codetag_get_ct_iter(alloc_tag_cttype);
+diff --git a/mm/show_mem.c b/mm/show_mem.c
+index b938cbcd774a..1c369c539665 100644
+--- a/mm/show_mem.c
++++ b/mm/show_mem.c
+@@ -433,9 +433,14 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
+ 	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
+ #endif
+ #ifdef CONFIG_MEM_ALLOC_PROFILING
+-	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
++	/*
++	 * Prevents concurrent reports from interleaving. Use an atomic instead
++	 * of a lock to keep it valid in any context, including hardirq, NMI,
++	 * and on PREEMPT_RT.
++	 */
++	static atomic_t mem_alloc_profiling_busy;
+ 
+-	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
++	if (!atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1)) {
+ 		struct codetag_bytes tags[10];
+ 		size_t i, nr;
+ 
+@@ -462,7 +467,7 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
+ 						  ct->lineno, ct->function);
+ 			}
+ 		}
+-		spin_unlock(&mem_alloc_profiling_spinlock);
++		atomic_set(&mem_alloc_profiling_busy, 0);
+ 	}
+ #endif
  }
 -- 
 2.56.1.987.g2ec0ab4260-goog
