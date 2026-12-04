@@ -1,161 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49DC0606A336
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:50:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5559D606A33D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:51:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBXIyKIS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLBey7DY
 Received: by kanga.kvack.org (Postfix)
-	id 5A8E06B00EF; Fri,  4 Dec 2026 05:50:17 -0500 (EST)
+	id C887C6B05B6; Fri,  4 Dec 2026 05:51:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 57FF06B05B3; Fri,  4 Dec 2026 05:50:17 -0500 (EST)
+	id C5FC46B05B9; Fri,  4 Dec 2026 05:51:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 496246B05B4; Fri,  4 Dec 2026 05:50:17 -0500 (EST)
+	id B75D86B05BB; Fri,  4 Dec 2026 05:51:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1FD546B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:50:17 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7DE5D1C37E7
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:50:16 +0000 (UTC)
-X-FDA: 85505981232.08.320C253
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 8AFD24000C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:50:14 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=XBXIyKIS;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf12.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.54 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 4A8A56B05B6
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:51:18 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 90B421C3893
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:51:17 +0000 (UTC)
+X-FDA: 85505983794.04.E20CFD3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id A642320005
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:51:15 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CLBey7DY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796381414;
-	b=xoPlkXVERS0x0Z8iT8vOQIBy5K0Zj870iyf+EcvLOqTh1g+kTjvU8y3xkD5+Bjo7PuqP4j
-	rVm+bvBixXoAQKped9luc3g129qYXmNpBCKyxt07YSrrqfJV06DSlo0lx/XRZeuxzCTBj+
-	SOKhwbEMc6bcEfccEjFL0Tig9gyetWA=
+	t=1796381475;
+	b=d4adlGXUo2/60BS6tGoWJ2VFeunlUG7y7sBAUZ9pUDoX0v4Gpedifnpc6y90sLOG/0vjki
+	NuCgSZ1+IjJ4/7SO/WI5FXCnwtdF9aTpwd3pDmt6YQPLv4WlBzKfOyJQ0cCgF6PcfDTczg
+	aIa/YW/FRr1jRIk7ig9gmnusjuY6kzo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796381414;
+	s=arc-20220608; t=1796381475;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pknAtBri9I4eJ1n7ZYbJNbNyFHupqD4EAQU9bV952vk=;
-	b=eaSpwNxnbn/Uabp/Vu2dEYB+jsaq1ipjDZe1cpHVZsnK5p9kpzrZs2XK2xa67vaB3E8rau
-	WLWheMNIMoNpI0WFLtJy1PBZfUvfYJOBvXowaVFP56jJnStLjjpCFqyhBhlOiUEECKWvpq
-	IBwK7LmCMJH+oqOQEoEYxfjPrJv9bQk=
+	bh=aqB49w6OgbB9ohNThOJ6TNpmut4EZEpyPYo0CkIgksU=;
+	b=P+9KJ1gFiCixkrvjSuQ/v7QlkbpqF3IWqLAKi1uooEbYcVn+g8ZJbxp8C8QHesitxNqxSA
+	Pbz3e7XZ5mznvRoMVEgrjNPPdeqARph/Liha2o2oshzoO82ssB59V/ziSU1iPacl/GEewG
+	wOydXLGprXkjLzZOReQxBfSsx5dbu9U=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=XBXIyKIS;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf12.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.54 as permitted sender) smtp.mailfrom=azpijr@gmail.com
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a357b1c649so437125f8f.3
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 02:50:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381413; x=1796986213; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pknAtBri9I4eJ1n7ZYbJNbNyFHupqD4EAQU9bV952vk=;
-        b=XBXIyKISA6Gn+awtgTZQZ0kz4ROqUhkTFheTnM2AGGsOGch0qDysxMChqU7oPGuL7L
-         3vtA9Eml1bMDXD0bC9UhAvFw2CjYHDNorVNJxK222T6f0IGO/P9RFGPHK4aXNqSWduG8
-         dqEA+WDt+/TJ3uakLWZmj07d8AF7ON+u2K6aW+XKUK9eX5IHgl8BDgwHE5jZ/H5WbJlE
-         yVIXTMXhBEMO5/nh+pUAoY43LlGFhyc0ysiaMLSO2mU0TaHlLuZh7AUj9M6fCgL+eciu
-         5/TgWqJUJf1vM87IhgjsxDoODCnhZR7d6tA1osNyTo3wn/UdFrCrwFYqpcQWrHs5jcA8
-         IyBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381413; x=1796986213;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pknAtBri9I4eJ1n7ZYbJNbNyFHupqD4EAQU9bV952vk=;
-        b=B17IQH7VQRcl/MX79A96h/CQbp/uDZRLnIA+nbDgDI2pJEg/u/Vnnd0+zBK2pc9tRp
-         tsB+tggSRMQqrbtL+PJYGkaMB01+t9F0cdA+dy9ATip4fJbzSDEEYXbktaPX56YZVHlC
-         WR6nJzaG+1GM5YHAzHBxXrB4fXKsb0bycs05BnXYFVa4C9gd4Xh4C0KTqvfommxwmxZ3
-         NxB1M47HxsD29q2NlGEWqs0Bz0sJxfg34cSPx6QUgqsGaNuEzJt3Fsp0QUML2XWZxnaz
-         5Wgvt0S4d1I45rPM/KGjl709BTKZu6M1+w7SN1d95DpAQkEaO8hzy112DrCdZFGtrw5j
-         GiUw==
-X-Gm-Message-State: APuU4Z/J1r3jZDUReN57WrmLVBjjV6BpesdCfyOyXMM07Cfzm9yBBeAZ
-	E3iDoomLooLFbophC9xR2BQ/SRH9A3cZ4CCjy3CIx5XfN4XIITYtm4CC
-X-Gm-Gg: AZFdTZexYMPEBDcE9eJKGZK8q2J46EkBNpHftQxEiQcHeSpzN1mPsAHEW1ZmLt9p61f
-	G9eVljLVjVg2KXsC7bnotHSWLUjIa+PGAJBYoz/zgcJBfLJjq4Te6wHvTbz/x383NHub2+oAEeK
-	vZNyqsDzinbt10dwgeFGB/BFt3ZQpRaClW2pWfni2p4gBfAKvm4HDbD80ISSKnKlVleJi4brMnN
-	HKlKbK87bVGOVHWkr8zm0WpJSRWZsvSHhw1IV5tL85ljnbs5pe7UQLG88e37djclbZVK+LLWUTC
-	UIm9Zga+SELS9d6SvWIZ53bU40ODltclQDjpYRQAgSz9LZ35whu2yx46N7Q837o2d/B+DNCmfiu
-	NkXuMVVJskL4oszvSMXlXHyTj8+WBqgQVdBTuyp5RWhGR9JBGgE88l5R/TtKA1ut0sMlWBronXI
-	edODJMQ4plK0M5trtCvyLyM7jMw9t2HCwEarTtAUNE66n2wGeXjkX/pOdSyRm2vQxhqys+MylD5
-	0nOk69qSV9YYnUF/pg8SmNjdmCNFbOyZsrOZO3z4nQdXVF1moVfulIK5j0OVqJ2K6BQqowRqVVT
-	atjW3YTau/bFMj5BRymU33kCACBmeoQuSa9IJHlx/NWX2Ppr+mRcRKtYz4uG5Ov3XsMIJBPt9Ta
-	F
-X-Received: by 2002:a05:6000:1ac5:b0:4d1:2eca:5b1a with SMTP id ffacd0b85a97d-4d1ea3be8b9mr3236759f8f.38.1796381412973;
-        Fri, 04 Dec 2026 02:50:12 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm4767028f8f.52.2026.12.04.02.50.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:50:12 -0800 (PST)
-Message-ID: <bc31ad1a-fe96-4a43-ae9b-42e2260da7d3@gmail.com>
-Date: Fri, 4 Dec 2026 11:50:09 +0100
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CLBey7DY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 92D1E45D1F
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:51:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F5521F00A07
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:51:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796381474;
+	bh=aqB49w6OgbB9ohNThOJ6TNpmut4EZEpyPYo0CkIgksU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CLBey7DYq2B8evK1YBB4ZilMdVa58HVKrFZWzSILTMuAHHP9BfF54euYSnNUpEX39
+	 Q6OQdk1dnGCgfkfbPEgAI/0KoxF28enP3HJnxksu7EbxBvllWSs+eI34dVfhl3GzV/
+	 ln3bSAWhXxjpr8YKCE+Fpo6YDY8tt37ydO3aQV22uVSqAh17AtpSs8qep898WrxUU/
+	 qu6fpJiTz6AosywZ6XSj4t+svNOBLjogUSM59715TzYRhH50lEbrqSJqzbZ5GIemGt
+	 SKaX/BQ8k/gnShzNTEd9xjVHBoruJH6qxxIXWMTtTEbHtRmENh/j10nGNIPOsF+rVg
+	 ft6n30QzjG+7A==
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94961d90b79so72209685a.3
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 02:51:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFi8aw68OEtX8TxOvtMDTyOXe7u8qpg3raNznIkiYiTOteSSAP9OD4nBR+GkBgNUyWm1A/2ic/STQ==@kvack.org
+X-Gm-Message-State: APuU4Z/QO64T/2j3oEliTdReEvbLVcISbPrBK5tsFkuvT5k4Gf8kfvAT
+	mvlS/Vd6CFuRsC4zdvSPFkST7Qy9qBFlT38yr13PtI4xGoyOimulkLyPqwysPU/vwRXtnzj+tpG
+	XOY/CVRsvH8TyufUyew5vN4q24RWKn9M=
+X-Received: by 2002:a05:620a:460d:b0:944:192:85ef with SMTP id
+ af79cd13be357-94a827e168fmr237257385a.22.1796381473682; Fri, 04 Dec 2026
+ 02:51:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 10/35] mm/hugetlb: wait for deferred frees before
- failing an allocation
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-10-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-10-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 8AFD24000C
-X-Stat-Signature: bger4j7kxskby1qoz8to84d1yx46dyg8
+References: <20261127060315.1119672-1-ridong.chen@linux.dev>
+ <awnYv_mxag0b6Dny@KASONG-MC4> <42195463-c50b-4f80-ad2c-ecc106e4c2ae@linux.dev>
+ <CAMgjq7BPMcW=F6KtMZe05Nq4kBqQp2Pv991YOt2qv_OLhkbsCw@mail.gmail.com> <ac71b91d-22ed-4209-abcf-1476dd0837d6@linux.dev>
+In-Reply-To: <ac71b91d-22ed-4209-abcf-1476dd0837d6@linux.dev>
+From: Barry Song <baohua@kernel.org>
+Date: Fri, 4 Dec 2026 18:51:02 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zOQQn=Gjxnam+A5w9ufNHEBxoB+KKLvcEP9a_378DCuw@mail.gmail.com>
+X-Gm-Features: Aa3M54q5PDkrulId2q54CqjSV9kCz62sTx5Hshhk67fbL0fvOuUdfOG96nVxvC0
+Message-ID: <CAGsJ_4zOQQn=Gjxnam+A5w9ufNHEBxoB+KKLvcEP9a_378DCuw@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm/mglru: shorten the lru_lock hold time in scan_folios()
+To: Ridong Chen <ridong.chen@linux.dev>
+Cc: Kairui Song <ryncsn@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, 
+	"open list:MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU)" <linux-mm@kvack.org>, Ridong Chen <chenridong@xiaomi.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: A642320005
+X-Stat-Signature: 7x3ryg5au6htos7uax6bkwueauya19ds
 X-Rspam-User:
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1796381414-597873
-X-HE-Meta: U2FsdGVkX18C4dM/d8pN6oQgiSR+TptO6EI2QJjgEWh2QLcbzv0w7+9a+QndbeZ9yomJHlVnwZ0mSYXJYXIqmDEgcGJhP6o6wyG4q2wcFqLmoCYnXRRLECHNBwB1wJ4mUoMQxg5aMg9Q6dCkD4nX3Lguj9cbRR8NPYIbpGMokLosfxaVt15WYw4xu88e/iB1BS1zWgmczuzvjh+34zwD8TPPfN4cDcgg+wG7oKirbqd03TiVyzTORPULU2pnLHhaHethj0ZyGuXxTJ2RuATS9S7NVMYemmAlml2V7JERoWZSLAPaFeaDNV93oIJD9R324JJ8v1dda23Q6f525esqIqEqnVfZCznvcE+WNN+DWrmJ05fe9NLaH070q8boNg6Rw/VofpObPEbojlHKIeROTZkdTaBv4PXwuGGWEYHQIXa5jEchLS5L50iHSTddu/dZhKNV+y4rdUSA2yqUDELkygyDQDv/EL1aE9Im1jKund67FxqfcjDZcrJmkPk3w9hfGqkrOWkht+4Ysb4Ot7weTgUHkmw6OoTkB1tPGBd8rO4yB67daM4O+s4rXpHaJt2sOpQq6gAU7G4GKa6FAsjLA5o4WgAxdfejqgnohGTDSeXYGBUnpNubLU3aS6nndrxBxnuz+Ny7OfxbIrwTJtHTdV868DAdBUVMlhdaISJ6gvwhxgO0Rtk4xV+yLke/2hMxFNRjyIj33vKOnL1RRb63+9mRNzkslNUsj2BlaFH3LV+91iPeZ8cFRQmjB40o0I6bYjydbOpaiTAMrAmoGgEjAkfn7TAhghViouwIXk++C94AJoHjJ/pJDcEzv5syb1MuNrFPkQydoCSd2sWeaYa+h7ohYe+LZLIT1umsTYz1y+GpN360NnbehB2GdXxb9U31xKYoOo86x33aPrXn1jDiPswf5NxiSNtBcdqwX9q7ss6hm41onOVIBhyPmAQPJSqvqXWXsVSwy++ySopdV20
- sPwSvPan
- 0gOOvtYbE0anxbV3/CdHDslpNd/1XELreoC4sd9i7CHqa2XGBkUY5O5sMOB8+d8ey2zKO79AqIrh1QmjYS3eBSOdalcq9pRtfpTPBtrOVlCFiX+lz8Z9fGIZ8+TWMNkVj8YH9f8Rb8MKrSgfDqb6GClVDBEmHqFa7qLTw+D08vtdFRQomdDyo3REHX6a7Z1xbqyWjWnBPZIrR/phzt/fPLrKU5mazueK8QXDV7Mq2r7Zr1PhET4zf9hbfAl6P23AfgGZrVdM5YkrsFiTOM29XY3/Q6IKhsVRkfx4xv3lixZUk+JVR6zSsiHRMRGyhUftE6V1wZ3lMLqDimy1r+a1W3nAmHyI2SevoEVCStgbCL1erk9fZ0SHYxB5RGwoumjssSAbXAbkRjnh415xSb4CUyC0iHZpwul4mbUfWDYRkaqsNLp/c4N0clnwIvHPm8rtieIIvZzkfQgqJpocL2iuxTonvFS75XHHyDeg8VbIzh1l0Cer+AgWnpSGmkcz3ooV3qelNbjRkrNz70KpotUUTwBPmQBSpXM/8Iqltkwkt/GxwP9GwYtIiygiWgxZuP/JxQ78dkImrOF5Mak5DeYqQ49E8AUuMg4r/BbR4PHsjQ3HSwdELsJbMKgyYaegrjDWNZzRZE6BvzJcyxz1nIcMJSA+R3706THTxzfcgsQBANWJl8pkMo40haqDhDcIUWZReiTzRqBUgi+BrpPWRK1haNQM8kO+bm2+4UjFICO8ld8oLRrhYNBJcqZwMP4J6S56E0AP6NF6pdZWlohu9y8Q1Uje+GQ==
+X-HE-Tag: 1796381475-453475
+X-HE-Meta: U2FsdGVkX19LuD5xTT4S0S70hy0IR+W334fzuKz56vMmnT13Wtg06OKzWxFLqBtQ21b8numTaR6PrH/2SJCdDjFHz9PZGHnC2Ybk2xtdVEJrKIG95IFTRAg8ODEiCQ3E6HZRuF8A+qp4m0r+4HQ1Kz6VswlHdvzHrfm17CkU3A4FUNdxQIbmWHRAt7tw+c7gsDUa9JIEMyw+fsU+1+KR3LpXR5PmhDGrS3XkuSwh6C6e5t0wOfpuNupenHVhpGADXeXfH/0+FqTmrX2NJ8FvaHSCW/Zh62mG1UJQhI6bogq/FOSb9yUukAoEXADGP/kO3OtwWxHmlpK4/vqkgkLKF2sVjW5V0CKp5DV31mTSmgolhlFaJXL92HogCBcSU3KmZ8ayCxgP94TTdhBkUSWR/ojg/0UgHSbwDtEa0lvsZnhiyw1JZ5/kD+8J0IXeM05NG+RLz3Y+1Ye29fmeJTJkld00KnZPaYJ3tY0d7Wb9DHBJfCuN+D39Gn6NQEW0bs4jeirgBcTrKiCLXdkMJKSMO1FLYZ9YG3zf24qO1VLQtAvVdGMvQlmANrdtTHPM4c9XDQN/Pv+EMxSAr4A3MPfp+T/oOzh+PmQzoxmGV4l8oc4jR1dlZ/cuQzcKIdUBK/l1jm6p3Q5AvZ1MufNFpf7vWEvdCPrfP7KIcaUdRNbJmIwWLaOjCmTVOmpHDTRNWO6RXQOUh9qLQ8oBE8cm55DlAB/HfiQ5kPdBFBZa2UYb7MH8CiOTrd02m0m5rFaEkInuvgLcYBBDzYVJ9jZzs5ExyvaBai+HqXA/u+B4tmFgm5rx749Yn/Ma61q5f01rLskJo9jpgJX4QAd8jLLJ41vwdnxxr9Hki1lMUWYlNlGFTcpgxtju3wtfuXkDzkoaYxXb2ZrXII17iweUMp89zZeaRAUFX2GkcvzSdQPhOcNhMmIDX5rzbMf9G26tEA/ogDRDPE6ZL41wov+74029OEx
+ 4cGKtrnG
+ 5lwvduexdOW1m18O6c1lPtMEgLXZYGt+mczHm5HfHchpiXJ5Jwf8Wi/s2+JAY2C6oX3DHI8LeMxCLGGlgtb5uvl+1a+/Bl6BGBxU6h57Y37bju6Pgk50kjM+vlvjD0h5L5HiGdXu2FY5iNlgf/8ilPKuVunXoIE6AGcI2YvgPqsE6+A/odTAaKP0N9A729KdYtqHzvWeUrK0/7CI3uBED7EDycJStcHkGMj/IJu+Y2+KdcZgiScsNhHIPRS6XZlUJH4CmuAbh8tGtW2u4WXMgu/J6Jqg2pGK4oFrRF7O2mU7EW5/EmOCwRVQ94duIioVwmsdcXZPuaVnkn0UUapskEUMu6J2SmFFiUpR8/pifcM1QyMfOcTRX+4wGNydhDtdxTcptDXndrO7i0PlLKFB+Jp5ln7I5684bMDByz3RkNqUNHdDLPvxt36k3KW9EzeORE2F2WPOghh5PD0tDepdSjh7z8WplJI9oxr2YKR+1drSWSi/3Yb0Y285p6M/fSLe3yk/UPvR+LfapJPawsNfsF8mqy0+4hWQHb4lbLeIHN4QhbBlmZP1q0d91iW/hiOX43zJgsGOkUSFb6js=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -164,36 +113,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> With optimized vmemmap, we defer freeing surplus folios to a workqueue,
-> which restores the vmemmap and frees the folio, or adds it back to the
-> pool if restoring the vmemmap fails.
-> 
-> However, until the worker has run, the memory is neither in the buddy nor
-> in the pool.
-> 
-> Consequently, a task that unmaps surplus folios and immediately faults
-> in new ones can get SIGBUS.
-> 
-> Reproduced by artificially delaying the worker, filling memory with
-> surplus folios, unmapping one and touching a new one: the task gets
-> SIGBUS.
-> 
-> Let's fix it by waiting for deferred frees and retrying once if an
-> allocation fails while frees are pending.
-> 
-> This has low urgency, as it requires overcommitting surplus folios under
-> memory pressure. No need to CC stable.
-> 
-> Fixes: b65d4adbc0f0 ("mm: hugetlb: defer freeing of HugeTLB pages")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Fri, Dec 4, 2026 at 6:36=E2=80=AFPM Ridong Chen <ridong.chen@linux.dev> =
+wrote:
+[...]
+> >
+>
+> Hi Kairui,
+>
+> Sorry for the late reply.
+>
+> I've been looking at MGLRU direct reclaim tail latency on Android.
+> When many tasks enter direct reclaim at the same time they pile up on
+> the same memcgs and slow each other down [1], so the time spent under
+> lru_lock matters there.
+>
+> To check the prefetch on arm64, I ran the same kind of microbenchmark
+> on an 8-CPU tablet: random 4K pread() on files 3x the memcg limit,
+> one thread per CPU, all threads in one memcg, base and patched
+> interleaved in one boot, 5 rounds each. Reads per second per thread:
+>
+> threads    base     prefetch
+>     1     180688      +1.5%
+>     2     189663      +2.0%
+>     4     181787      +3.2%
+>     6     168018      +3.8%
+>     8     146523      +6.1%
+>
+>  From 4 threads on, every round was faster, and there was no regression
+> with 1 thread.
 
-with sashiko's WQ_MEM_RECLAIM point addressed feel free to add:
+I think this one-line change is fine if the data supports it.
+Usually, though, this kind of optimization warrants an explanation
+at the microarchitectural level, for example, using the top-down
+analysis model to identify where the CPU stalls.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+I assume prefetching reduces memory-bound stalls, but what I don't
+quite understand is why it provides a greater benefit in
+multithreaded workloads. Could this be due to increased cache
+contention and more frequent cache evictions?
 
--- 
-cheers,
-jose a. p-a
+Would it be possible to perform a top-down analysis [1], at least
+on x86 if that's easier, to gain a deeper understanding of the
+performance improvement?
+
+[1] https://github.com/andikleen/pmu-tools
+
+Thanks,
+Barry
 
