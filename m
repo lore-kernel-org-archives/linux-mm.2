@@ -1,161 +1,163 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A53DE606A33F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0672D606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:07:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vb1fWeKh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gzOq0Lda
 Received: by kanga.kvack.org (Postfix)
-	id 7EB1E6B05B6; Fri,  4 Dec 2026 06:05:08 -0500 (EST)
+	id BE7786B00EF; Fri,  4 Dec 2026 06:07:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 79BBC6B05B9; Fri,  4 Dec 2026 06:05:08 -0500 (EST)
+	id BBF376B05B3; Fri,  4 Dec 2026 06:07:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 663746B05BD; Fri,  4 Dec 2026 06:05:08 -0500 (EST)
+	id AAD0A6B05B7; Fri,  4 Dec 2026 06:07:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 3AB416B05B6
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:05:08 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id D03A5A0361
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:05:07 +0000 (UTC)
-X-FDA: 85506018654.06.8C13BA5
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	by imf24.hostedemail.com (Postfix) with ESMTP id E0482180008
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:05:05 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Vb1fWeKh;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf24.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 60F646B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:07:13 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id A7D17120332
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:07:12 +0000 (UTC)
+X-FDA: 85506023904.30.522FF7D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id D1A3120008
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:07:10 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gzOq0Lda;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796382306;
-	b=L45RPnynLQ11Ag/IYDCYX1GleTN7bmxpwfKEk15nUqtnhHC1zdfNytQiO75qBwDkEWx1mQ
-	ezLGz663k0gfEORmV0E1363dcpM1BV5ywvtoqYh2Sq7q41HWiQhNaAYZpqNNSo8eGaKlPP
-	I+AJvUYEAiM0UwC01EBGf2dDKQvyjkg=
+	t=1796382431;
+	b=ay46h6W1b+uKLOzGm/LD9fBvG1IKR8gGg19THqHbL/jROzRUyTfbgJIo90GCu86VNkkwOO
+	rxQ4l1MmReWZUAUyeOgfs8tO8AztE/R4AMJZtkEiAct+9Z8cR2lgiLvNzp451N+LKPz7lD
+	IT1KlAigUgJHA2ixazMg9bxKjrTHfoQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796382306;
+	s=arc-20220608; t=1796382431;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FU6xSL+XUAbO79Yd3kUyNp0XYiPDoEGuvohe/48ZAw4=;
-	b=CjyAvPmX1y8Z6QBuoQDMGQHabFDZ0yEjO+KNqYDqtamlFPzFGwqKXTyt/ltAZvKq6cyY2l
-	BYX6Ro4IrQKU2U9c5TlY3KbTDPDxUcYOIzS/TSC//SuXclDMxZxHUCVnNVmNfmY/cOGBLi
-	JPs9saDobdIcuz3NVpQOMKKVMS8DXCA=
+	bh=zJSr4z2KOrQqtXkSBhSY/AwN51XYYTrsveHZi/YG+3o=;
+	b=a6+ogLfuJMxIr+qFPAH5MkpkL37JsaVsPwdH9+/94qb7RY0mnVnhCJR0otcIcDSGobbKr0
+	QmIyhjIi7cHI7+TAViXf00Srs6Fs2IRcmkG6OZLbLN5KPsqjMicxoCXorqII4BHuevd3yN
+	YJ9byd8+G1He49/2xsjOVeaAPmMV8Ms=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Vb1fWeKh;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf24.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=azpijr@gmail.com
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso4453935e9.0
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 03:05:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796382304; x=1796987104; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FU6xSL+XUAbO79Yd3kUyNp0XYiPDoEGuvohe/48ZAw4=;
-        b=Vb1fWeKhJJmduBzMTrRK3PAW8ghMK5kVsDa7TxFh0W2pSYWWr73Xp+EF5O9b23bIZh
-         XVNf8HX9TVu4JnZLbiAiF0lub0JNfNZTN0adOH1PMZb0pHzMszLo5aBqAlzh66Q2oNbb
-         JBYOPSzBjCSFhytVf8aKfBuVD1Wz7xZBl2ZiuCISAXoVoiODheCMNqjVJdSjMGhiHw4I
-         iLmzsKBcNQKC83rXEl2jluoQRGHJluiY9XlENaXipSFPatHUxnNdvBbVVGjQFJOpjun0
-         0MqNGkjTcG8TZeGoL1CIzPNBmOl9Wr/y7qrAatMcxK9l2LOlEtCEovcBfX3jvIiHF2gS
-         4FvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796382304; x=1796987104;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FU6xSL+XUAbO79Yd3kUyNp0XYiPDoEGuvohe/48ZAw4=;
-        b=JFTNjSi5rnURgaEnusbArSK8KA6kv1+jS7zZfzDy5a+lol4nOsH0hwVRZACkbL67tJ
-         hquKiXSWJjBdfw/R13SEY7WLRXnJv2/q7gabtXFXpzVv/lcDgRrvAUYmki3P//OcSrps
-         HpiJQu3ItisSClNR9fLXKzIecNlzF4DeA+U02MEL4Mk5RPkjxmuzFoEyBzQrgnJNjvNX
-         Kvkew4ERQY439ZZ6OklCdeNm7wwF5Mv1GECsDp2okkK52KIoF0siz2GppxHSUxGIzIoQ
-         JCDl+0Q6V2+MyjTPE6ZTyf/iLW9NYRFrlsbUiDyk3PagxS0NV8TcLerIITMD26jzEGog
-         myAA==
-X-Gm-Message-State: APuU4Z8NLJyF7XYNmBQwrNPUFkEElRiu8wRtOCvBw/SI1zvXRANucwtR
-	NcKUVaTP6TsuUFDf0HGDqjMpWtmFMksV46TUzzfqqPmMjcpqvyOofx9T
-X-Gm-Gg: AZFdTZe6D/ul2TDX05xNjCnYqfo17LxFU0O508sO/vHkkDBno/fXUo9hLToX3eLG+nB
-	PjW4ePATM1MscKBPSgTP0WBQVLo9aoqWht27pB2RSgtsYojejJB1c9p4mVlgCC4gaMvXPJC9ajH
-	VZnGM6jJvJtZuz/+bqw5eHA6AQ6av3lWiLejukElTPz/UJhcxwmAa0cwR2p9bfq0X9pOLytaDA7
-	aTNZv8+EqMx1rGvOvB5QkuDJ+TJ6CrKpQ55xhB/q32IfSl2S5aZtW3YcUmGwaSFcODKDVxQjlzq
-	zdQwZxiOWF+yR47jnWFVhCpFvQ8DIdxdghdDccMAKHrssJEK3FV2IwrvlsOPa9LUvK4qCzWta0P
-	qaSaiLBEu7a3ZULR1Argp7GZ/RtrkDnzBk2ntNNPx03NV/UutsW3PBZgLefx0JGCc6xHAEliiI2
-	DwPxYm5TTW48bq2HOftZqAAYiMnd1+w1GV38OrNeJZCVaX842LJ2v2RcFvv08yGWDZt3kb0cEcD
-	+1hgO1i5vQRxwOxLOdMMdwi0LCXFQavPfom84NOUng1MqZ9vY6hfHJXhFiSv15dTcuYi75+fPRM
-	mlJXIw4y3rXhkLlIXfqq9kN0ID+dW0FlbCHm0IoeP+q4NtSv1PDb5Rw=
-X-Received: by 2002:a05:600c:8b67:b0:4bb:e1f0:1fd6 with SMTP id 5b1f17b1804b1-4bbeb6fbfa9mr31402305e9.4.1796382304289;
-        Fri, 04 Dec 2026 03:05:04 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea297f3fsm42914465e9.1.2026.12.04.03.05.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:05:03 -0800 (PST)
-Message-ID: <adfca234-d8d6-48f1-9604-7b3ed69c258c@gmail.com>
-Date: Fri, 4 Dec 2026 12:05:00 +0100
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gzOq0Lda;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C96A7409A2;
+	Fri,  4 Dec 2026 11:07:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C5171F00933;
+	Fri,  4 Dec 2026 11:06:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796382429;
+	bh=zJSr4z2KOrQqtXkSBhSY/AwN51XYYTrsveHZi/YG+3o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gzOq0LdaMgMjGnVpCNQddmnXUIn7nyxiskg/1da52+jh0L+Rb3scCQzCq9fAg3vIQ
+	 X9QwJ8e1FWCtnxeS3mZmxTWuL4RJXUNYm/X7qMgHzhB6QFqp+ADHNg4WE81uxzEhrp
+	 NY8+ilDhv6pdz+M635FKepCzF2jOgi76SYKSlsmx53eQSsuo549b84EWuQUzvrGpPm
+	 ggI4YpCUWqp9hA1llINVFdVsss1QovaF0DL4jSrX5IGJF+wj6cWJaKHglWWJGJ4KA0
+	 HmN+lig8eK1xqxFyeYc6Cb7R+Umlik5sfuaYMfa4pR+AAUFpsg0gE+/u29FRSuDYXB
+	 M4QRD7xoRjhFA==
+Message-ID: <3234ff7c-e264-44c5-bd4f-14f8604e0cd8@kernel.org>
+Date: Fri, 4 Dec 2026 12:06:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 16/35] hugetlbfs: fix deadlock between hole punching
- and memory failure
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
+Subject: Re: [PATCH 28/32] mm/ksm: don't convert a shared anon folio into a
+ KSM folio
+To: xu.xin@linux.dev
+Cc: Felix.Kuehling@amd.com, James.Bottomley@HansenPartnership.com,
+ airlied@redhat.com, akpm@linux-foundation.org, alex.sierra@amd.com,
+ alex@shazbot.org, apopple@nvidia.com, ast@kernel.org,
+ axelrasmussen@google.com, balbirs@nvidia.com, baohua@kernel.org,
+ baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, bigeasy@linutronix.de,
+ byungchul@sk.com, chengming.zhou@linux.dev, cl@gentwo.org,
+ clrkwllms@kernel.org, dave.jiang@intel.com, dave@stgolabs.net,
+ dev.jain@arm.com, djbw@kernel.org, gorcunov@gmail.com, gourry@gourry.net,
+ hagen@jauu.net, hao.li@linux.dev, harry@kernel.org, hughd@google.com,
+ jack@suse.cz, jannh@google.com, jgg@ziepe.ca, jhubbard@nvidia.com,
+ joshua.hahnjy@gmail.com, kas@kernel.org, kasong@tencent.com,
+ kraxel@redhat.com, lance.yang@linux.dev, liam@infradead.org,
+ linmiaohe@huawei.com, linux-cxl@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, ljs@kernel.org,
+ manfred@colorfullife.com, mason@kernel.org, matthew.brost@intel.com,
+ mgorman@suse.de, mhocko@suse.com, muchun.song@linux.dev,
+ nico.pache@linux.dev, osalvador@suse.de, peterx@redhat.com,
+ qi.zheng@linux.dev, rakie.kim@sk.com, riel@surriel.com, rientjes@google.com,
+ roman.gushchin@linux.dev, rostedt@goodmis.org, rppt@kernel.org,
+ ryan.roberts@arm.com, shakeel.butt@linux.dev, shivankg@amd.com,
+ shy828301@gmail.com, sj@kernel.org, song@kernel.org, stable@vger.kernel.org,
+ stevensd@chromium.org, surenb@google.com, usama.arif@linux.dev,
+ vbabka@kernel.org, vivek.kasireddy@intel.com, wangkefeng.wang@huawei.com,
+ weixugc@google.com, willy@infradead.org, ying.huang@linux.alibaba.com,
+ yuanchu@google.com, ziy@nvidia.com, zokeefe@google.com
+References: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
+ <20261204063227.646753-1-xu.xin@linux.dev>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261204063227.646753-1-xu.xin@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: ge9harw6zmk18pn5fxh4kprt9jjqn564
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E0482180008
-X-HE-Tag: 1796382305-67592
-X-HE-Meta: U2FsdGVkX19vpu3UCPWv0wRPpX/1K5h3HFjkmN0UNrSnASugQH9fkpACtc5ROWD28lTA7Un6XvIvAtcQLcxt0j8KhMdHLmK0mJIoTVzaybNT++CcN8mlG8lj17HLhfiwWmahvoEJ46IqGm5DN8DnrRNQC5mAA+VnY5+Yr+dDsoVgpCsm2mO9KAvdjQpBazCmsEXTG9OYDZvdsWiWWZDbGyywHDwu10hKLv+/JzS0o7GT/Y1EDsaU7d34vdhARus9/Tjuuf9sW87Dw/SbnOXDQ3z8yfaKWElg6vs7w5w+FVv9b3sesuYn7mUdxRVQ58uTz+Xe2YDOPJkigk67yqZHL/O1C63TSIbGT+RD0VgVwoUiPPpsnKcXdC4hsqYfjMv1Uw/xXRGpg6U4m4ZDmzMqNMPgq4OY8AoGaVVXTKStcZ4J2OLPnKiptA1yPAj+Aj5Z0Pw19LMiG0nF1FWSuJFpttinpnrpI6/sglPVynSYfJR3/VsqryrJNAybGVnv1vVasDeN/5tqHzV6hmInrHkN5wk08fXbs1eVa9Pv5G4DgmczeELP1ayNdsb5Bs1jEpZMwJj5Tn2OwPLl8/cSkIgJFbFr4opIgmHJ40IxgYKRFqyC0ygYL0GHke9SZ29jr+4jJw6DyV5ATZpaJ7vBzJPnRZUuY9Eo42z0T8ESAxSfahGdYLZYxTMCikuQ3zO34TlSvM5XTSh2SvW9Bl8pvzHz0pA/WQ/jPQzriIns5Jfro0FgW8+iMtnBMG79x6mYQqJm54Eow5kbALfgDfRvbawhxaFpZgQhuR5z+cv4b6SixwiOZwVyaAUEZ9UZ+SCxkeSrOGNo47OFckBmrgEwWrP33kcAi0VnmGqqET8U/Gxaj1Iciuehsw4PID+gzMYHcvUrFa9GXOVqVpNUvZZPowXDQ2DqfGCJ/fgAIcJI4yTTOOHoMSFq1L9BF+OC+dGMVL2WLsrBkL4MOTo5Y//croy
- leNUudK5
- HoZbe6bdaVDr2V2lWsiYViFzKlgQ4PFXy76EdEIzmFWvsWWWd+8diO8NuMvL+hx5pd/hQwU6W4D2k/bowqJm9r32XkMRa8RX70GX1XGE8JcMlJevt9DeH/cGGBQzs2j8kaKkL0YZE/LV/SlNCkGsRqWSMPGYPK+l8bbh7uF8brjRcUtnc4fV+CqXDchJYvVS3XIrmmM6ycJh0HzxYbr408J+kX/cX+845G4tfIEBqTcLjI4429bCa2aVCDrCY8k1JzmAanoRZXi2tXL8xcuHQ/yLgnzOTFEvUd0+H++qR/dtBLW+CPBxfKk45jfw6xVjL7xaUGXHrDu4nRECnQ1Jddywdwj4A3luHymwmISdM0TpMAQU3EUGHW50jum3azdwNGD6hGRAQWgCqRnsv70BTIPHWqGQ7569WM81ho4PIzHss0AuqAvLpQj+2SKw/1qnPQ/Kly6WP2Zch8SDHmneYoCGQ6JNIR5d71bdjINbbhEGRXhr8TOaN+gosRd3o0RUIh51a/vOARITiQ6VvPJm5LrCl6OYMNJ1SmQ2AwuNh978BAkU5vGRK1u2RYDS0FEaKNqz+xD9QehV98Ipd4yjj8h3f0ydBWQwHp7pnwfwc+dVJrTo3noQiyRn1RfAEGC+mNsfk1HrTs3De3uVepjEa8c3F0jwJBp5pV3P4MHnZ2eazv/LJ5XfjpCwPNJmiV91oUo/J/Lvea+m0EkQknFeVXYOEf5DPbc11v5GnydA3pn9DwlI8TS+qiE7bSChDglXe19qSGQhhxZWeo57aBDlGpZPeRw==
+X-Rspamd-Queue-Id: D1A3120008
+X-Stat-Signature: czsspbu3s41853g1ey1m7ikuxg3r6asn
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796382430-242252
+X-HE-Meta: U2FsdGVkX1+R531h9PbyYk7d/98ucusJ69ijZCFyf6oRhcGkJ/qiGIYtHRr86im+nfDXDnSswOMctmsUGaMOXACaa+SVj8pJWdbvnce8rDIkUoaXhlVQCbj14CNsQdnt38+0nmIpiSdrvi7ZrUUcZ7HRo4OeqdfJrvRcdsMNUVbvfyMz79DtWiJKZEQaLi18HxQkzPwREefHQSCwcUMHCZ1EHp1FxBbYtDKCCVxqqzSqHQ8WY7o73POyx/AnUFMV5w2f10VxwYMFbnJfBSd/TceBDIDtcbsv4SP4cAaUVc8fucKb3mlihhunrQaE9UOH1dMv7b9irlMucbgiQW2+GTNfjEbMX2dg2wKCnY4+1Ltvh5Z2SdEZjUlPSIBHE33zcWhNHcumvv214RCSaOJX4dYSqqU4/TzKyzIjgl+l3TOeSymg71QCFVWS0KMo//aOVdsICbDnCigd2uGjcXVQJ2ghjNg7RsOX7LghyFSttBHNOfJY1j/RwyjKdqvyr04BbWGeSTwkAWrJKS2IpeVJZyuZ/bs7dqXpPHwKCfU+ht/NT04lE5x73Ynq8zEv2bIsfggC0ms4Em1xZN0lMhNKT1mmF8S5vo3c7/zEuBUXcEyjAsDOGvZbDiMNO4Rfgyv74A6eNxiJP3ggPW08qIhFgsmV5TRAcecTdE4OfUlncZRW2S7sxvdpBYVdzAqHMwVXS5IpjFCemcYsGF3fTGXRsyYX252xVYWaoQa56lIzsXW55o681nWVf1Wz3I9rbfBYxjNjxz++tMQS341m2hz9RnxmKptAvSUrI6HG16/KhJ6JJOX8LX1Qcgl2MlOdSvyZJRJok8Bs4MSldmGiEl+BDVQtXdjlDRbFvzt3bBKF/ihSv0ByMFk9S3YvsBdNau6Hhq1TjQgNhHB5sDJRHJml+wHg16+GbiWrpKhkrY0oTHC89HzjF5RfF4B0ONOg4LImBmnhCQ4WI6kapmXRx9M
+ gdf2cjxI
+ 10NKRZq8YKAUvCWF9UhxpwdGldphr1g0ZGSQeFBOrx6dykgRXj44WbKlXhBaT+OBzf4prkPoORdHATTL40iH8LxPzuDubJ7qKtP8gwoSoQhSF070DtlADIYrRAkDVS+nPzm0TauHDPHLd+VViOK18HrwtTmsUHlhG0RYDmxDL1ifODWC/ZdKcauApnGBa9jZheY0jXYool7qfkJa+DX8u4IvmLaG90FS8ck1Xrh+7ebiswNfADaANVXQkdUv6PKfMIiemWoBRmGO/EeX6F2zqyY008JLCfVEm1f5WMf8tg4HKxXCn/xBL151m8bNpdgLjszvQ+R/ZiI3HFeuYlobc4rXb7VBeVBN7dCObANdVBnPrvXet/4YqDZxPwYF9x0vaJr9JKsV4ockct1X5/hZwianBst531HF+llT6BDF+A0zxqaXU1/QrgMkGTkp+E2T5RLIYnznR7TqQL+VVUI0I5qyfrNLfIueZBmZ2YgEkTQwesQM2n9+0Hi5UNpYwPTWBAzfHX4YgysS0K2pReQ3iJLdPobBPzxMHbRdA5iwXp3B7HgTz4eueEjpppg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -164,69 +166,81 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+On 12/4/26 07:32, xu.xin@linux.dev wrote:
+>> So far we were under the assumption that only VM_MERGEABLE VMAs may
+>> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
+>> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
+>> rmap walks) relies on related properties: for example that a KSM folio
+>> is always mapped at rmap_item->address, also in child processes.
+>>
+>> We ignored one scenario: turning a COW-shared folio into a KSM folio in
+>> one process will make all processes mapping it suddenly see a KSM
+>> folio, even if VM_MERGEABLE is not set for them.
+>>
+>> Consequently, rmap walks can miss such folio mappings, resulting in
+>> the KSM folio no longer being reclaimable or migratable.
+>>
+>> Worse, if such a process calls mremap() while the kernel is migrating a
+>> KSM folio, mremap() moves the migration entry that try_to_migrate()
+>> installed, and remove_migration_ptes() will not find it at its new
+>> address. Once migration frees the source folio, the moved PTE still
+>> holds a migration entry that refers to the freed, and possibly already
+>> reused, folio: the next access through that PTE will hang, or worse.
+>>
+>> Further, if ksmd scans the child, rmap walks will not even find the
+>> parent's VMA: the child's rmap_item references the child's anon_vma,
+>> which the parent's VMA is not linked into.
+>>
+>> Let's fix it all by refusing to convert a folio into a KSM folio if it
+>> might be shared with another mm. When merging two folios that are not
+>> KSM folios yet, try both directions: as long as one folio is not shared,
+>> we can merge.
 > 
-> Punching a hole that isn't aligned to the huge page size can deadlock
-> against memory_failure() on a mapped folio at the edge of the hole.
-> 
-> hugetlbfs_punch_hole() locks and zeroes the partial folios with
-> i_mmap_rwsem held for write, following the hugetlbfs locking order
-> documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
-> 
-> However, try_memory_failure_hugetlb() locks the folio first, and then
-> collects the processes to kill under i_mmap_rwsem:
-> 
->     hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
->     ======================              ============================
->     i_mmap_lock_write()
->                                         folio_lock()
->     hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
->       filemap_lock_hugetlb_folio()        collect_procs_file()
->         waits for the folio lock            i_mmap_lock_read()
->                                               waits for the writer
-> 
-> In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
-> *only* one that still takes i_mmap_rwsem before the folio lock. All
-> other scenarios always take the folio lock before the i_mmap_rwsem.
-> 
-> Only memory failure can deadlock with the hole punch:
-> 
-> * truncation and hole punching of full folios are serialized against it
->   through the inode lock
-> * unmap_ref_private() holds the lock of an anon folio, not of a page
->   cache folio that the hole punch zeroes
-> * migration only tries to take the i_mmap_rwsem.
-> 
-> There is no need to zero the partial folios under i_mmap_rwsem. The lock
-> only protects the VMA tree and PMD table sharing, nothing about zeroing;
-> the inode lock and the folio lock are sufficient.
-> 
-> Let's fix it by only holding i_mmap_rwsem while unmapping the full
-> folios of the hole.
-> 
-> Update the documented locking order in mm/rmap.c and the function
-> comment above hugetlb_folio_mapping_lock_write().
-> hugetlb_folio_mapping_lock_write() could now take the lock
-> unconditionally, but we leave that for a separate change.
-> 
-> The order of the folio lock and i_mmap_rwsem now matches the one for
-> other folios, which is nice.
-> 
-> This has low urgency, as the race shouldn't really happen all that often
-> in practice (never seen).
-> 
-> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: adjust comment and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Hi David, two quick thoughts:
 
-LGTM:
+Hi,
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+thanks for taking a look!
+
+> 
+> 1. Dose refusing to merge two CoW-shared folios might reduce merging
+> efficiency in some workloads (e.g., QEMU)? 
+
+At least not for QEMU. QEMU doesn't really share its guest memory with any
+children, and fork() is pretty rare in QEMU nowadays.
+
+QEMU sets QEMU_MADV_DONTFORK, unless for qtest (which KSM doesn't really apply to).
+
+> I' wondering if we have another
+> approach instead of blocking it, could we store the original folio's
+> folio_anon_vma() (and linear_page_index) in rmap_item under the folio lock
+> and drop the addr check in rmap_walk_ksm()? That would allow rmap_walk_ksm()
+> to find the parent's VMA even without VM_MERGEABLE or after mremap().
+
+No, having KSM folios in processes without VM_MERGABLE is the real violation,
+and we shouldn't hack around that.
+
+In this fix I keep it working as long as you don't have two pairs of COW-shared
+pages. If something is already COW-shared, it's effectively deduplicated already
+using a different mechanism.
+
+So really only what's disallowed is converting a COW-shared page into a KSM page.
+
+> 
+> Or does exposing KSM folios to non-VM_MERGEABLE VMAs still break too many
+> other mm assumptions?
+> 
+> 2. If blocking two CoW-shared merges is the only viable option, it's deserved to
+> explicitly document this limitation in Documentation/admin-guide/mm/ksm.rst.
+
+I think this was just one (of multiple, I'm afraid) major oversights by the
+authors of KVM.
+
+Let me see if I can come up with something for the documentation that doesn't
+sound too specialized.
 
 -- 
-cheers,
-jose a. p-a
+Cheers,
+
+David
 
