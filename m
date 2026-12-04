@@ -1,104 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F18E606A33A
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:52:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8BE52606A32C
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:54:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cN8ZxmVn
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=J4Ajx1w4
 Received: by kanga.kvack.org (Postfix)
-	id C02966B05BC; Fri,  4 Dec 2026 02:52:34 -0500 (EST)
+	id 502D16B05BE; Fri,  4 Dec 2026 02:54:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B8C0A6B05BD; Fri,  4 Dec 2026 02:52:34 -0500 (EST)
+	id 48E116B05C1; Fri,  4 Dec 2026 02:54:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A2CE56B05BE; Fri,  4 Dec 2026 02:52:34 -0500 (EST)
+	id 32BB46B05C3; Fri,  4 Dec 2026 02:54:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 780F66B05BC
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:52:34 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 16018A02AF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:52:34 +0000 (UTC)
-X-FDA: 85505533428.04.2361191
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	by imf17.hostedemail.com (Postfix) with ESMTP id ABA9C40008
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:52:31 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=cN8ZxmVn;
-	spf=pass (imf17.hostedemail.com: domain of wqu@suse.com designates 209.85.208.47 as permitted sender) smtp.mailfrom=wqu@suse.com;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 08F006B05BE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:54:24 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 94C7DA74E1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:54:24 +0000 (UTC)
+X-FDA: 85505538048.13.5B2D0D2
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 7B574120005
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:54:22 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=J4Ajx1w4;
+	spf=pass (imf29.hostedemail.com: domain of wqu@suse.com designates 209.85.218.51 as permitted sender) smtp.mailfrom=wqu@suse.com;
 	dmarc=pass (policy=quarantine) header.from=suse.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796370752;
-	b=OeIe/jLJLHtQDw7xjbMTv+ah0k4Aa10k4qo1YlKvHnU81D2F5xRDlAKMLPjQeFBoGDL4HA
-	z57rtvL9Beu5SLG/mW1Jebi+66tHQPWCmP7luNjMDs6vmgxoZffB06sXRcMhuji/luPfUO
-	A4Qz4PFp+b2YYCeF1ywNWVErEJ1ZyUA=
+	t=1796370862;
+	b=EZo0oF7Z+6xbJjq+hZIMbASLi/rQ750ABSjgD4XbLr4sujbbGfdAiOR8SSHlPLBrJkVqMV
+	iPSHYg462Ne5/c0DrQc77HAt2MOxwtMPC0NmOGTwPBQoCStz3ZStqU8Mry5XBr+EpJuhap
+	J2H4BEm1Acz86Fan92X8NFZj2lAS5bs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796370752;
+	s=arc-20220608; t=1796370862;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ehy7mTLbG9WKuJA2ZlSGnhfyEjqBEJlo9TV6GoA6usw=;
-	b=WCpXeUiJT3SLSqtQ8OTSMgeJHvzT1BL9giWa539Pu79MJPdG0jCZOS2L60VF7zCLB3VDlU
-	XWr3K1KxgYD9yqdyK8edLqFn271Td3IKDFBhAJs4QnIg56qN0WeWaezbzpOOew4iZx1Von
-	qR2DDykjCnxmZ5HO5nLJt/R0cOm5kMs=
+	bh=LmCxjfw6rpWBbBdUG69XeiCLE2rIqKATpwAfbne8SxU=;
+	b=cQ+a8q/o8MyBC8N3fILxGc9lXpYZ00dGjJCT2g3LqNycQt2tYVz8catCnLlbXprbJluqtz
+	vWebtNzI7JZF5wEP22QBnEinrBlP2g2S/YrplP9amsxqO0nDFf4N3an6MolrJAvkDXSK6C
+	l1kchmRkOpPMdmHM6xp+CspQon1Izt0=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=cN8ZxmVn;
-	spf=pass (imf17.hostedemail.com: domain of wqu@suse.com designates 209.85.208.47 as permitted sender) smtp.mailfrom=wqu@suse.com;
+	imf29.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=J4Ajx1w4;
+	spf=pass (imf29.hostedemail.com: domain of wqu@suse.com designates 209.85.218.51 as permitted sender) smtp.mailfrom=wqu@suse.com;
 	dmarc=pass (policy=quarantine) header.from=suse.com
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso673543a12.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 23:52:31 -0800 (PST)
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c4d5b2db4bbso122904466b.0
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 23:54:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796370750; x=1796975550; darn=kvack.org;
+        d=suse.com; s=google; t=1796370861; x=1796975661; darn=kvack.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ehy7mTLbG9WKuJA2ZlSGnhfyEjqBEJlo9TV6GoA6usw=;
-        b=cN8ZxmVnlidGXHFqIf1FQ5iPpw1YPTHhylXXjRBrNd1waen20SZZjVk8vUUmwQyjHA
-         jYrebuTJ/iWjglfhSJ7XyKKM8VawTQxLzNL7gLeCa+jH96O6wcok6fpq4FuOu3DsCIqb
-         G60meim7+/3u5i/S7xk1TEdj9tAwOQ+6fGRnny1SM3t58RVi3ALZ6Gp8ua8lNXVjBtce
-         1I29IuECCYdtSjBjhJqX95q+NeFFYlMUID/esg/y7NI8YC9GOMmsed1zb3evyaeYrNl6
-         UGRl47vA9uh8GLhDBzz6870ezhdsTKG4hwSg/iJW57wu1dfYEP860gGBXB6a3cdkrufy
-         LNgA==
+        bh=LmCxjfw6rpWBbBdUG69XeiCLE2rIqKATpwAfbne8SxU=;
+        b=J4Ajx1w4tQ4ucmkaxvv2cv7Zk0U56U522ahGOdUOqGcNBmh3IFRaI09KJZMwJ5lM6h
+         c6oarZ46BExRhWrb6byCYCw3p3IXlf2FWVoq6ZzPZrGOmKkCWX3gd2cQbOe7hd2aJHQT
+         D+eCvFWlxJjWqTGs04QIHckfcX2wBBamtwjRSUE0zk0M+Itc+NQhvytcoIaBcOLrg72u
+         B3x5Xti/7OxqqvoKJEqpsetms8WsmLzg/27w/2uNIz3LgbdXEYEe7u9n/TnMRulGghWA
+         3IzFeNffkQL7B7bkZ/WwlgNZmg6e5kl1rqoVm76xMbwttUsceKB4uG67IhkTpj/gz1EE
+         Oe+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796370750; x=1796975550;
+        d=1e100.net; s=20260707; t=1796370861; x=1796975661;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ehy7mTLbG9WKuJA2ZlSGnhfyEjqBEJlo9TV6GoA6usw=;
-        b=lwFcdr7X7ZCIo2IY3z6/eIoGqBdgSuubDK6MJLioRFqDlwSg1YfHTQUrKMoU+qrfNl
-         /UgUZXHeTiFhsJNnLQNqAyZiiwvP93EoG/hLxzC/tdL64t4v7D3G8Fw/McZKFJa2lqXq
-         YBVmdPHZKBliAfjz58Etv2Kv8s+fx5X5o/J3bN7gxd9UAJ6L9rgVfyTi4kXPKjiBFUTI
-         LbNp9zUKvH3wDQCzTGSMxGvs1uK797JXxD+k2dNlwtuGcQf+6h7XpQV6Gjwy006nFLf6
-         GcsfFYVNo0LZ6q/5QUa1fJLSirciO4kX+l3iurmqFQvB8+0XghVDaloIkc786xd12e2m
-         s7Jg==
-X-Forwarded-Encrypted: i=1; AL+hErHqB9lRRvJizYljUSjXXOQoP8cp6fudDJfIrnewJ+gGnGzTJkicdLeawqnCyUVctYXaoMlpr+wb7Q==@kvack.org
-X-Gm-Message-State: APuU4Z8FPp0DRNYf/ZsgIeW2JNxbKRfwpZin6tmGUto8j27K9bBm+FNM
-	V93+MSwS9BSPWUYmvTXsqAErj4065ePbQG8iAErjUqE2GZP06y8OhmMAZSDxTINthmg=
-X-Gm-Gg: AZFdTZd4PxKHnyYueNQHl3/Udxj0rx6J06p75hTNfdvfCMoFBau4UMRpGnKWAS4dLqb
-	QzG4wQCJifDx7cSSWea+vy/akAl+/hbQtgJa24KQj+mbBNj6KjYCx5VsXNLxZQutrdex1Gxhb7P
-	HrCEzvX219vyfX4aBPO79dy3eElcq0BsUeHFD3t1wJC7UEXQZSHymSVwKtDXp+Pml0FzYPLrQo8
-	0ON7em2n6hirAmX2X/4kx8Zrprha3kEi5SJkrBey+Bt8d/p9jF+yKANipw91VlhsRg947CZVwJx
-	uoj5UEdNN3Ik/LkZLNhM1nyBLfCqTpyYVDQmyuIgU3nzJe0W0/K8sXVNNuAgyTmUhD4VDWOmAVY
-	H0pcF/LO3Ye7bzLS0Z8tIk8zVCw0MeG48taA3ajCToV5LghrDBBFKAuBvlSwvf2TcGO5dUbcey5
-	cHrSVxpEgbFu+61qAIYChUOim29ItqTYR+l7x6gTSLN8Vp6VDo3VOjPdwIjkusjyLhvb/4kU0iZ
-	Y5IVHyjCsIuM1ogQOS03OT5SRVaLv3+nHQSdzGre1PBtyTTXtnxKzuTe3Ngh2FXDySDs5O5Sa4L
-	1AnDwmdPbbVCz4buJU6q
-X-Received: by 2002:a05:6402:1f8f:b0:6b5:7fe8:5275 with SMTP id 4fb4d7f45d1cf-6bcc1d221d4mr763522a12.38.1796370750056;
-        Thu, 03 Dec 2026 23:52:30 -0800 (PST)
+        bh=LmCxjfw6rpWBbBdUG69XeiCLE2rIqKATpwAfbne8SxU=;
+        b=PJxrW06TWew1y7Y2el6HBCrGQcxjUK1xvUo0e8koHKI3oDfjrfpIfOki6M7MVtYZcx
+         V4OP7y3DZxJ2dVXwEQ4ICM810PRE+IKf5/uN5A3/ANVOrxTW/ZGuTt5+9fBZYx3VZLEP
+         vEIxPcWsij+lHg25/k9fs/dbHSV/CVbqNH/qQzNhoYhNA1pvU59Y43c/cXG4ZBVoy726
+         qYZp9990M3gVwXW+Ujl66CwtZWyHlIHfxOi01bkdXNaM2l9JfkZ7IwFaFe4E7QZIYsMs
+         CbK3HbN408q8OpQmY22bKgQDa+7UuX8DYbKJVGDyM9LMCrASnmAS6jL58Jp+/EWVkP32
+         7DEw==
+X-Forwarded-Encrypted: i=1; AL+hErHYq+jKtr8f57aj2xFHE5Vhx8EC+bSAD5+/hmpk1yq1BX1OBDP72VozMD6OyxsNVDRFHW1i4Prlug==@kvack.org
+X-Gm-Message-State: APuU4Z/DeucJJpqOYoRHZS4uvUaV2PcOQyuT+0MiolR34c8tQtOsVttp
+	hRqmqFM57JQe4xogz51m++p+zGjWNsJD7fH/ZPG6za8tedj+9H7Tv0s5rXccIEBisi8=
+X-Gm-Gg: AZFdTZc/DkG21pk8xU+Cwa+0f6BjKhI/SAyDxaEuSZ6GTXJDW5yg0+FEbKUDe3uXebD
+	XDI9BN3M5Tv3mM132H+2hhW+vLtQoPmqUQ+BPnwtC1A0NpA2Mj5HdnXLUXisS5fuGUc1XdXR9LY
+	fkZurtWdY0voG1HRkJWz6RRKH8HzYV8iqs0ZBhbxeboCNhXJxyiGjDCm7Jeijarl/ES3jDb37tS
+	Anj3c2577+W/nIgHyjkTJoh83EqVjkQl/g6GStP1x94CDdwAunCdMT6+CADFQeckdKoduiJ9xCA
+	aIuLT1Pvww6IXYTeWvERKyTwUP1H+N08eJBpEwagnPlLP5KgJ8KnT0309aFd8lYpZ+L9kVj4M6u
+	qPPNFTMPioqApKqWDfml3nImInZUHKcdqCP8yE8cQe1KXnSdpFCnj8J1lERG2HuuCyVaitEpkLU
+	bAfnv1FpQeQfRLKxkqMgLtj7RW4PqRWWgwq2OWTpcSU9K5LQEl29i+2jo3BIgXNFWkSs1oeJI1t
+	v1S6pVn+xUJ30xxzwsN526i0bgbcMUrnlx4BBVfct+Jtz7rnuUjuXyeJAm/f5K8jYLqIF9SEBYu
+	n5SdEWztLe7LRhY77ZQb
+X-Received: by 2002:a17:907:7b94:b0:c51:369a:4263 with SMTP id a640c23a62f3a-c5249062439mr350753366b.10.1796370860878;
+        Thu, 03 Dec 2026 23:54:20 -0800 (PST)
 Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc55a47sm2568154a91.13.2026.12.03.23.52.23
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e81c0sm774202a12.26.2026.12.03.23.54.14
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 23:52:29 -0800 (PST)
-Message-ID: <f86f4c2f-74ce-477b-a68e-376350b4c444@suse.com>
-Date: Fri, 4 Dec 2026 18:22:20 +1030
+        Thu, 03 Dec 2026 23:54:19 -0800 (PST)
+Message-ID: <772f3bd2-24de-443d-b0c0-d79d1fcc2b90@suse.com>
+Date: Fri, 4 Dec 2026 18:24:11 +1030
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] btrfs: re-attach folio private when a released
- folio gets dirtied
+Subject: Re: [PATCH v4 1/2] btrfs: don't dereference a missing folio private
+ on writeback error
 To: listout@listout.xyz, David Sterba <dsterba@suse.com>,
  linux-btrfs@vger.kernel.org
 Cc: Qu Wenruo <quwenruo.btrfs@gmx.com>, Chris Mason <mason@kernel.org>,
@@ -109,7 +109,7 @@ Cc: Qu Wenruo <quwenruo.btrfs@gmx.com>, Chris Mason <mason@kernel.org>,
  Brahmajit Das <bdas@suse.de>
 References: <20261203133059.2193197-1-listout@listout.xyz>
  <20261204063235.1033893-1-listout@listout.xyz>
- <20261204063235.1033893-3-listout@listout.xyz>
+ <20261204063235.1033893-2-listout@listout.xyz>
 Content-Language: en-US
 From: Qu Wenruo <wqu@suse.com>
 Autocrypt: addr=wqu@suse.com; keydata=
@@ -136,24 +136,22 @@ Autocrypt: addr=wqu@suse.com; keydata=
  0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
  os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
  UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261204063235.1033893-3-listout@listout.xyz>
+In-Reply-To: <20261204063235.1033893-2-listout@listout.xyz>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: ABA9C40008
+X-Stat-Signature: 1ppf45ysrp9s5qztoumj4kecj9ir6zt8
 X-Rspam-User:
-X-Stat-Signature: gt9rxkdcmw33zwqr5p1j3jg6jqebss6a
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1796370751-992184
-X-HE-Meta: U2FsdGVkX18JvhOMsPHpkyB8p/oLqqUuBQQ5vcAqj2t3+dO3s9TWhi5JA62JCJPxy+gJ0MgOQ142ZF9oXOwzjJD5SsmedH520bd/DGB/mM61qY72PCb4Mxh7tSLg8QW4ill9UHUjWKo3zfGqMHGkuPACnodroZwBDU9Z3+B4VjLJWfidJpNtJK8FuN4ujgu7eJo72vGq4idADec4Xq7GDD3PcOuIIY/4TANhYxkTAAImBDRcPmjkIzgUfRJ6cerZJG8Nq1GRT6XOU+rwgF0aKEdTmLuis2w9oKSoYoo8P21wLzeDbH0sLCNi6p0bq/+PxPEC2McuvwO7CvQpwS4TEAtyij3FOoTdhWTOg4CYO6dWmNRamvWtfC+hnVpWIESLr+65fN0b0vL3Sr790p+xD4OTcU5JnmJyFe3NktIRFVd7Lsp+D+ucR97fe6YwMHBb6ZXl3SAMCU3SCJRkCApDPKd6ptUnn0t5DGOJobg9mRcPvtIYJKRPjvvhKctZ8Y87GxiKIvWR7os26Nyf/zLZ3uarARwQYu3daQvkWDdsNwQraP91kFymGRFCz+e/i4fzj8X0dcR6H5VBnw9WWcQwi3edllSKTCeVcEXHpFjMMWLfnT0aBTs+/zHCe2xdMXHbh89Ff9LRh5/aMN7jzSRl0EVFauagTOW14sDGW6QyWPiZLhR+qqFlht5svznkYWCDa5+DjMbn8u+mcwK9fRxnPvtNiRHUoqMXk0KhOP7jp5XFwsJ5QvK/dr1zamqspTgeiJ6N3LMIuPpUWRM6it80X9HZt7gwkeDgXu6a56BuaiYA+f84ccr108dhUfUVIwVigfkicy7vwXhR/nQOeyoGzrPF20HOavrhU+gAv41jSfbbLyxZLhcEHvFNUIbPBU9NfeDSyTHB7igz+uzbn5D/SvzBJByUOhW9hrEs9IznrRQJVW8CO31rcd5TiBC9NN7u6oI9j3pFduztT3+oaGo
- Qj4z2dfg
- IRXpK0x5y0R7tVW+2jUFxUm3iAi+zNBXOQu6nQBMwstutGZ6YKT5VRhluegfPXnWUkoNxUD+ZWLel31Yy/c00GZbisjn1GloKg8dmZX+vC6ma0vb2c0dFbCmYCv3zXRgmrw+8JVhySHojeAD2cMvXY+JLEJS1UifKVf2hK+qWrDrXdE1gneKig6kH+PGkeQ7LhG3xc87tnv5I/FxonQ3hG9ToiwGmdMdGpQoJtwIcNaCT91YgSJfHhWAanv0nsbIEw7myc+QdlPUhvsG0MmITRUzEAwbWZGLxfdPST6sZ/UwClF4ufZPDad4qtgdcR4tr7zgS26p8HlsPk/64vT0It8GXDepmZgodZ9k39lgAPXSQvrssdInQN/0U3gjx5KKRLG5L9BDiJ/QCXvcnoT03Gu5d2P/V+cwNi9Vhi2NYY1pLsGjyUNwtlPChMcsFmeUAwPKaYNO0MlnosVkqCDNETEy3P0i6c8NM+ZaDnwb3cqmt4xn2cFRVfrZvkb0z+HPSC7baCc7iFO771HsTyJ64Cnzso+djsesNEFU2CXKxonLojD+XZJx3h5CVPOG6ku2MROro5nmjQemVaXXuY7jV/EQ8EABKhow4AR3gKxBwYutojpfxk9vSYa0Ec5W6XsevgkLUWebiwiXXWqPVdYN333xgbKFcZ8viDHHli8LGhRRUoczrEwac/nsGVRzMjZaBCkSOoBLWxaye5KXgMJXjnzZWdtAlDVS8yAYbQ0s9nkei84dbq0X6NLevyDqOObN2MY0nyMwnfKqD3gtNrRR2cXgZ2MZcKs9xN4bPZN6obdvtUByCZr+jQzBTcxh/pybv8O3Vxr6/p1E5qO9Qzvq/9CfwAU8DzEYLxZZwgfVMLDkCkdRdV0nLQ1Af6FiTbVWhBbOkqy6ICKxXTOk7xmsvuwzPdPOwr6zKmQRFsv9tj4egupYxGOHJI+cu0l7aMCw6Va03VEj+sh7BujKoMUeCEizCnzAM
- yZGPNjZL
- bcWmaRkOb5U=
+X-Rspamd-Queue-Id: 7B574120005
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796370862-458986
+X-HE-Meta: U2FsdGVkX1/KD4h+pFDgPFJanDHC5VKfkt9k27LmXzBBjKX9+EPr0sCesjyP0nbtWfGj48SwEjwdnGkAl1CVIxpe+DL8Ew0PT8SNgQT0T0iKDRMHc6O1PpISE1EF7bQvhBqnR/TsghLK+wSujnnIu1mblbzzh6OrJE29FpQAlOpGpMS2JK4X28Zy0Vudmree9NJWYQh1fsMYj2p1aYr+p1vqHsLUoX2vmK705epmQbVrx/TnG9dz4srZuLY7DkWlrL8ixutx0/nm70ddr9M8P1dpmRqbsq0PeZDQ1dh3LBcsEUjA80ZW4SYb7MnUij/oNxM1RGV2T3UA7DHquSivaaSR73JWX7eTtg18Y5EHPsGJ1tDxny27dvrHZ4VWFBxeEItBZYj/sgmGwjAyD3vFdeAMPXhyHw/vs2RlpuzZ83QA10xmp3L63RS7zTv4e/L7C/wfAgSfXOU/Qldetm4/wGsj+YCmZJEpG6zHujTkqkAAVRMNPUJtrqcvzFRY3Ge/sRqCwNSL1FB2kDXTGu4ZqrrUUeQjh1+W/xRuHg9lobdiO7r/tAq4EXy9GQQHwZdXQIcEK3gSbsIwD8yfK1+7shUzaQJCJtR3ibv0t+0CJKKxaQ494SCeIL/UzGEsu6PcL9RM3fvG7d2YliG2n+trjgczHW5eCp7uBZ3Zoj4bd/y+9W8oQtjGufSSBIYdqVIheQwyPSb0tALryhLJ8+sa/DNBnGCDDH+HqBTPyvxHzDgr0qTH/13Bt+KfMcZsm+KJLZGKe4ajt0V1DnmphkUaRESD5LN8swTp/S27MS3s7e2xtevTYAZMJhk2O3y0NLtnO3MrGM+FkcZeX4DtRZEOFKwNKsCXcwXe6B3pjW7w4OpSPnDPIVifwX6XZMZMLcjZ4A4gEYYAqU6QiEnPYUlPixEYXWC84bz+XvZp6fEGgDff9sbRrpXyJECU/EDf1TYnDOsZFeaFPI+XNZbrCQp
+ LG9dkhOl
+ Cn83HHeHtznwx+IRXZnlWp9bRmPVw8sApFP5NrDAiA3FfwTcoMzXlBwQ1J/qZJE6KDGkatJ9XjeyI3/TofbLpVJrnjj6UaDZ0PhLDBcPchuc9PbKzr2ZIIKjW+Z2ic6Yir4abmF1sOn4yX47VkRclazcKy3MntaXfHvblvWGMbNQKaFpP3lPaAS0otuC46kkRlaluRp2rkNqhPx446nCwZ/RMLWV9YY/zvI3r1BP+ozNT0bIgRmb5m44UjO+EFC5a2MobsZ5EpyLwtjzAjCWieMcE/EVPpWfuoY6OY7BSFZB6i/hO8DCBmsqw1IQg7gyS7z9jLDHCOPgQ5hhiIuiMR1OiiXzR3RMs/dMj+zhHK+EqZWr1XYJrrjdkagrLyXMsjQqqK4ExWcB0Qi7vPjVhH4nMDLYaFZoJ3V4aZbxS1oEvc+hT9zpudZ85APTwj5f5m5MDRyfwXuyfYN3Yo3j/Wv7+mSM5RHsDKmisw5w/K3DEkEsgMS3D7nAZH4+uverAChn6nKe1eH2EUjV8hi+gEoh+5Wwn3+pONvWKspUQMQyy7E9V6aCWLGM989r768BSkVbux/uMZGwhzAVlXaZYJ1D4z1KYOTBI9RgL9aPLI2aIL8Hz4L7GZuy32aJePDV1Rvqqc+kZTvnY2dvlrxlPGLagv9E/sjAuc1BJeKAvUVw8Hx6dv+XYWVOjOwtpbdgQpCvjpKQOLwv1RlmSpcDKD4UeEnQiScGAUXUDIigFrdfD3gOeu1s6Ir+eDmvtxj6Vtg+xxIvC9t6kvoF7blj/hpTVS8Qih1FX+KdlK7+mhpyIQbOtLjH6dJHcfelf74VQ8Kwv2Bgqk0HOK1AZzpucBDLvWg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,248 +165,61 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 在 2026/12/4 17:02, listout@listout.xyz 写道:
 > From: Brahmajit Das <bdas@suse.de>
 > 
-> syzbot reported an assertion failure in wait_subpage_spinlock():
+> extent_writepage() rejects a dirty folio without folio::private with
+> -EUCLEAN, then jumps to the common exit path, which calls
+> btrfs_folio_end_lock_bitmap().  For the bs < folio size case, that
+> function dereferences the folio private:
 > 
->    assertion failed: folio_test_private(folio) && folio_get_private(folio),
->    in fs/btrfs/inode.c:7616
->    kernel BUG at fs/btrfs/inode.c:7616!
->    Call Trace:
->     btrfs_invalidate_folio+0x26e/0xc50
->     extent_writepage fs/btrfs/extent_io.c:2058 [inline]
->     extent_write_cache_pages fs/btrfs/extent_io.c:2843 [inline]
->     btrfs_writepages+0x129f/0x28c0
->     do_writepages+0x338/0x560
->     filemap_fdatawrite_range+0x1ef/0x2f0
->     btrfs_start_ordered_extent_nowriteback+0x305/0x6e0
->     btrfs_page_mkwrite+0x856/0x1a40
->     ...
->     __gup_longterm_locked+0x1032/0x15c0
->     ...
->     blkdev_direct_IO+0x121d/0x17b0
->     aio_read+0x33a/0x4d0
+>    btrfs_folio_end_lock_bitmap()
+>      bfs = folio_get_private(folio);	/* NULL */
+>      ...
+>      if (atomic_read(&bfs->nr_locked) == 0)	/* NULL dereference */
 > 
-> The program does an O_DIRECT read into a MAP_SHARED mapping of a btrfs
-> file, while the same file is being truncated.
+> so the error path meant to catch such a folio crashes instead.
 > 
-> A dirty folio of a btrfs data inode is expected to have folio::private,
-> but a folio can lose it while it stays in the page cache and is pinned
-> by an in-flight O_DIRECT read, e.g.:
+> No subpage lock can be held on a folio without private, so just set the
+> mapping error and unlock the folio directly.
 > 
->    truncate_inode_partial_folio()
->      folio_invalidate(folio, offset, length)
->        btrfs_invalidate_folio()
->          btrfs_release_folio()          /* folio is clean */
->            __btrfs_release_folio()
->              clear_folio_extent_mapped()
->      folio_split_or_unmap()
->        folio_split()                    /* fails, the folio is pinned */
+> Note: this was only build tested.
 > 
-> or from any failed large folio split, as __folio_freeze_split_file()
-> calls filemap_release_folio() before folio_ref_freeze().
-> 
-> When the read completes, the folio is re-dirtied without notifying the
-> fs:
-> 
->    bio_release_pages()
->      folio_mark_dirty_lock()
->        btrfs_data_dirty_folio()
->          filemap_dirty_folio()
-> 
-> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
-> touch any btrfs state, and the next writeback calls folio_invalidate()
-> on a folio without private, triggering the above ASSERT() in the
-> bs < folio size case.  If the folio straddles EOF,
-> btrfs_folio_set_fixup_dirty() dereferences the NULL folio private
-> instead.
-> 
-> Fix it by re-attaching the folio private in btrfs_data_dirty_folio()
-> if it is missing, the same way iomap_dirty_folio() allocates its
-> per-folio state, with GFP_NOFS | __GFP_NOFAIL.  This is safe because a
-> folio only loses its private while it is clean, and a clean folio has
-> no writable PTEs, so the atomic callers of ->dirty_folio() that hold
-> the PTE lock never see such a folio.  The bio path above dirties folios
-> from process context, as bio_check_pages_dirty() defers to a workqueue.
-> 
-> The folio was only released, not invalidated, so it can still be
-> uptodate.  The new folio state starts with an empty uptodate bitmap, so
-> sync it with the folio flag there.
-> 
-> Note: syzbot has no reproducer for this issue.  The fix was only build
-> tested, the race has not been reproduced locally.
-> 
-> This patch was written with the help of an AI coding assistant (Claude),
-> from the syzbot report, console log and review feedback.
+> This patch was written with the help of an AI coding assistant (Claude).
 
-The last two paragraphs look unnecessary to me, and upstream no longer 
-require LLM disclosure.
+Again, the last 2 paragraphs will be drop at merge time.
 
-LLM is almost unavoidable these days, but as long as the LLM and you can 
-explain the bug and fix well, I think it's fine.
-
-I can remove the paragraphs at merge time, and since it looks good to me 
-now:
+> 
+> Fixes: 7ca3e84980ef ("btrfs: reject out-of-band dirty folios during writeback")
+> Signed-off-by: Brahmajit Das <bdas@suse.de>
 
 Reviewed-by: Qu Wenruo <wqu@suse.com>
-
-But I'll wait for more feedback, as I'm not an expert on MM, although I 
-trust iomap as the example to follow, feedback from MM people are always 
-appreciated.
 
 Thanks,
 Qu
 
-> 
-> Reported-by: syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=d6f123d4060990f0f3ff
-> Fixes: 0680cbbf39ca ("btrfs: trigger cow fixup via dirty_folio()")
-> Signed-off-by: Brahmajit Das <bdas@suse.de>
 > ---
-> 
-> Notes:
->      v4:
->      - Allocate with GFP_NOFS | __GFP_NOFAIL like iomap_dirty_folio(), and
->        drop the GFP_NOWAIT failure handling and the extent_writepage()
->        fallback (Qu)
->      - Sync the uptodate bitmap in btrfs_data_dirty_folio() instead of in
->        btrfs_attach_folio_state(), dropping v3 patch 2 (Qu)
->      - v3: https://lore.kernel.org/linux-btrfs/20261203133059.2193197-1-listout@listout.xyz/
->      
->      v3:
->      - Split into a series (Sashiko AI review)
->      - v2: https://lore.kernel.org/linux-btrfs/20261202041853.4184717-1-listout@listout.xyz/
->      
->      v2:
->      - Re-attach the folio private in btrfs_data_dirty_folio() (Qu)
->      - v1: https://lore.kernel.org/linux-btrfs/20261130182637.468143-1-listout@listout.xyz/
-> 
->   fs/btrfs/extent_io.c | 13 ++++++++++---
->   fs/btrfs/extent_io.h |  1 +
->   fs/btrfs/inode.c     | 23 +++++++++++++++++++++++
->   fs/btrfs/subpage.c   |  5 +++--
->   fs/btrfs/subpage.h   |  3 ++-
->   5 files changed, 39 insertions(+), 6 deletions(-)
+>   fs/btrfs/extent_io.c | 11 +++++++++--
+>   1 file changed, 9 insertions(+), 2 deletions(-)
 > 
 > diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-> index 9dded5c670de..9fc36215febf 100644
+> index b2739838c646..9dded5c670de 100644
 > --- a/fs/btrfs/extent_io.c
 > +++ b/fs/btrfs/extent_io.c
-> @@ -923,11 +923,12 @@ static int attach_extent_buffer_folio(struct extent_buffer *eb,
->   		folio_attach_private(folio, prealloc);
->   	else
->   		/* Do new allocation to attach subpage */
-> -		ret = btrfs_attach_folio_state(fs_info, folio, BTRFS_SUBPAGE_METADATA);
-> +		ret = btrfs_attach_folio_state(fs_info, folio, BTRFS_SUBPAGE_METADATA,
-> +					       GFP_NOFS);
->   	return ret;
->   }
+> @@ -2070,8 +2070,15 @@ static int extent_writepage(struct folio *folio, struct btrfs_bio_ctrl *bio_ctrl
+>   	"root %lld ino %llu folio %llu is marked dirty without notifying the fs",
+>   			     btrfs_root_id(inode->root),
+>   			     btrfs_ino(inode), folio_pos(folio));
+> -		ret = -EUCLEAN;
+> -		goto done;
+> +		/*
+> +		 * Don't go through btrfs_folio_end_lock_bitmap(), which
+> +		 * dereferences the missing folio private for the
+> +		 * bs < folio size case.  No subpage lock can be held on a
+> +		 * folio without private, so a plain unlock is enough.
+> +		 */
+> +		mapping_set_error(folio->mapping, -EUCLEAN);
+> +		folio_unlock(folio);
+> +		return -EUCLEAN;
+>   	}
 >   
-> -int set_folio_extent_mapped(struct folio *folio)
-> +int set_folio_extent_mapped_gfp(struct folio *folio, gfp_t gfp)
->   {
->   	struct btrfs_fs_info *fs_info;
->   
-> @@ -939,12 +940,18 @@ int set_folio_extent_mapped(struct folio *folio)
->   	fs_info = folio_to_fs_info(folio);
->   
->   	if (btrfs_is_subpage(fs_info, folio))
-> -		return btrfs_attach_folio_state(fs_info, folio, BTRFS_SUBPAGE_DATA);
-> +		return btrfs_attach_folio_state(fs_info, folio,
-> +						BTRFS_SUBPAGE_DATA, gfp);
->   
->   	folio_attach_private(folio, (void *)EXTENT_FOLIO_PRIVATE);
->   	return 0;
->   }
->   
-> +int set_folio_extent_mapped(struct folio *folio)
-> +{
-> +	return set_folio_extent_mapped_gfp(folio, GFP_NOFS);
-> +}
-> +
->   void clear_folio_extent_mapped(struct folio *folio)
->   {
->   	struct btrfs_fs_info *fs_info;
-> diff --git a/fs/btrfs/extent_io.h b/fs/btrfs/extent_io.h
-> index c55b37cb24b7..1da7606efaad 100644
-> --- a/fs/btrfs/extent_io.h
-> +++ b/fs/btrfs/extent_io.h
-> @@ -285,6 +285,7 @@ int btrfs_writepages(struct address_space *mapping, struct writeback_control *wb
->   int btree_writepages(struct address_space *mapping, struct writeback_control *wbc);
->   void btrfs_btree_wait_writeback_range(struct btrfs_fs_info *fs_info, u64 start, u64 end);
->   void btrfs_readahead(struct readahead_control *rac);
-> +int set_folio_extent_mapped_gfp(struct folio *folio, gfp_t gfp);
->   int set_folio_extent_mapped(struct folio *folio);
->   void clear_folio_extent_mapped(struct folio *folio);
->   
-> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-> index 95c9530554d0..5d598d143880 100644
-> --- a/fs/btrfs/inode.c
-> +++ b/fs/btrfs/inode.c
-> @@ -10739,6 +10739,29 @@ static bool btrfs_data_dirty_folio(struct address_space *mapping,
->   				    round_up(i_size_read(&inode->vfs_inode),
->   					     fs_info->sectorsize));
->   
-> +	/*
-> +	 * The folio may have lost its private while it stayed in the page
-> +	 * cache, e.g. btrfs_release_folio() from a partial invalidation or
-> +	 * from a failed large folio split, while it was pinned by GUP.  When
-> +	 * the pin is released, the folio is dirtied through here, so
-> +	 * re-attach the private, as every dirty folio is expected to have it.
-> +	 *
-> +	 * Like iomap_dirty_folio(), use __GFP_NOFAIL.  A folio can only lose
-> +	 * its private while it is clean, and a clean folio has no writable
-> +	 * PTEs, so we are never called here for such a folio from the atomic
-> +	 * callers that hold the PTE lock.
-> +	 *
-> +	 * The folio was only released, not invalidated, so it can still be
-> +	 * uptodate.  The new folio state starts with an empty uptodate
-> +	 * bitmap, so sync it with the folio flag.
-> +	 */
-> +	if (unlikely(!folio_test_private(folio))) {
-> +		set_folio_extent_mapped_gfp(folio, GFP_NOFS | __GFP_NOFAIL);
-> +		if (folio_test_uptodate(folio))
-> +			btrfs_folio_set_uptodate(fs_info, folio, page_start,
-> +						 folio_size(folio));
-> +	}
-> +
->   	if (range_end > page_start)
->   		btrfs_folio_set_fixup_dirty(fs_info, folio, page_start,
->   					    range_end - page_start);
-> diff --git a/fs/btrfs/subpage.c b/fs/btrfs/subpage.c
-> index ebf18efe1ea3..c779bf4771b9 100644
-> --- a/fs/btrfs/subpage.c
-> +++ b/fs/btrfs/subpage.c
-> @@ -36,7 +36,8 @@
->    */
->   
->   int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
-> -			     struct folio *folio, enum btrfs_folio_type type)
-> +			     struct folio *folio, enum btrfs_folio_type type,
-> +			     gfp_t gfp)
->   {
->   	struct btrfs_folio_state *bfs;
->   
-> @@ -59,7 +60,7 @@ int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
->   	if (type == BTRFS_SUBPAGE_DATA && !btrfs_is_subpage(fs_info, folio))
->   		return 0;
->   
-> -	bfs = btrfs_alloc_folio_state(fs_info, folio_size(folio), type, GFP_NOFS);
-> +	bfs = btrfs_alloc_folio_state(fs_info, folio_size(folio), type, gfp);
->   	if (IS_ERR(bfs))
->   		return PTR_ERR(bfs);
->   
-> diff --git a/fs/btrfs/subpage.h b/fs/btrfs/subpage.h
-> index 9b106a73d682..83e758af4e4e 100644
-> --- a/fs/btrfs/subpage.h
-> +++ b/fs/btrfs/subpage.h
-> @@ -104,7 +104,8 @@ static inline bool btrfs_is_subpage(const struct btrfs_fs_info *fs_info,
->   }
->   
->   int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
-> -			     struct folio *folio, enum btrfs_folio_type type);
-> +			     struct folio *folio, enum btrfs_folio_type type,
-> +			     gfp_t gfp);
->   void btrfs_detach_folio_state(const struct btrfs_fs_info *fs_info, struct folio *folio,
->   			      enum btrfs_folio_type type);
->   
+>   	ret = set_folio_extent_mapped(folio);
 
 
