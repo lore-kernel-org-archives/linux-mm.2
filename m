@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17FFB606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:41:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17534606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=owgk6bwq
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SA5blGn/
 Received: by kanga.kvack.org (Postfix)
-	id 8D86F6B05BE; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
+	id C5ADB6B05C0; Fri,  4 Dec 2026 13:41:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8613D6B05C0; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
+	id C0C2C6B05C1; Fri,  4 Dec 2026 13:41:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 74FEF6B05BF; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
+	id B223E6B05C2; Fri,  4 Dec 2026 13:41:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 4C77A6B05BD
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id CEB08C057A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:14 +0000 (UTC)
-X-FDA: 85507168068.12.9D0389D
-Received: from mta0.migadu.com (out-43.mta0.migadu.com [91.218.175.43])
-	by imf02.hostedemail.com (Postfix) with ESMTP id D623C80013
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:12 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=owgk6bwq;
-	spf=pass (imf02.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.43 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 3D0166B05C0
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:41:23 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id B185E160561
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:22 +0000 (UTC)
+X-FDA: 85507168404.03.EE7AE38
+Received: from mta0.migadu.com (out-53.mta0.migadu.com [91.218.175.53])
+	by imf28.hostedemail.com (Postfix) with ESMTP id C428FC000B
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:20 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="SA5blGn/";
+	spf=pass (imf28.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.53 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796409673;
-	b=3URJRs49Vf/kdarJ99O9ACats/ruvsIYfoS3q6mCiElILlVIJm0Ve4WNOz88YGv6You6k+
-	SK/6P/N6HrYfwa8Rf53k/lZFH69djKchGwzYrmzHLVwzr/8yvX4ykgkCrV2zGNEHLT++oB
-	S33Qq4eCBaCE6pM98HWhThAtBbCFiGk=
+	t=1796409681;
+	b=Rs+uekHKuxzHjwrvNmtpSuoQi2bK5HyzdwKzM/Ld78xNEmdeD9kpHfd+Z8/D2pUKtHGb+H
+	HZ3jEB0Ua759F69pXDxxndW4z3Cv6WUc9LZpcGqqD4UBYn1doqX3jq7Snj2+825zXnRf6H
+	HKH8Uz/vm3+mhsBKplTvxRB5Z8PW74o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796409673;
+	s=arc-20220608; t=1796409681;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AOW2VPmGGdscfP0LMhHIqZbTD8FNIQIR4q0ekjUhuAs=;
-	b=cEW4FO0WQyVcH180SAVGLiDfgKSQqdRCAmLO2MA2NnVQNJKqkckqM5KSWN2vBH20gnrkrS
-	UUsc2oBZ4tgWkcqB7JjMDd/db197HYJvLYsXs5w/nsS1czpIWJ9Z/pixi2MFm08FwOc2ig
-	1YMbSFdrObGRNCm7ulddJTOlg5cJguc=
+	bh=bbLn4G3HVhoXVgNCQEdYEwlnx+SULY4GvLRoLSb97rk=;
+	b=JzH4LywPvnTOGs/hMXAfnJLudVPGaemgA3LPx4F0u682DCTTAQTTSoVOi5aBxwTEMWWIQI
+	DI2ugVBE6CpNlCdjTn1l7CdkB9drnfYzyLuOifCPVYg+c3WeC5cn9ktUe+oZftyRu3b4P4
+	xzNB43mAPoQRHvl1zgytp9G8ql4vFas=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=owgk6bwq;
-	spf=pass (imf02.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.43 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	imf28.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="SA5blGn/";
+	spf=pass (imf28.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.53 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=9tccXtbcmhXitMZruX0znSW5iqRxMKp9w4rxnQ7nB0A=;
+DKIM-Signature: a=rsa-sha256; bh=hiE/lAtTReIOXp3jTQbPYwd+RZK5rPOcK7T09OYFwTk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796409671; v=1; x=1797014471;
- b=owgk6bwqco92T0fsECX0MuacbmnJR52gt5gb7IJTRiAnx50dXmlha38Segxr/JdtURR4tprR
- a6CMYylgMI48+NY62Qn8HBblYki94Bc2nvgA04PGdIY7WGdX1iXVRnlZ1aPrA6e0locBqdZCn5O
- w2xNwd8lw4fWXf/knUaeaoY8=
+ t=1796409679; v=1; x=1797014479;
+ b=SA5blGn/K4JjjlaSPJxhEFKc2mo4po7mEBqNkvv9kne67bPkRZ+yfOi1lf6bgu074F1SYEp0
+ cftYRrBiF8Czb86hQs9KPOFuAatSWNr3QFtVQHLyn98sCAz+XiKY99yCJRBsEJhWfwhXLbSVDRi
+ S28dfxQUqV4qZPffN+ctndNw=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id e49ae95eacd513cb;
-	Fri, 04 Dec 2026 18:41:10 +0000
-X-Mizu-Trace-ID: e49ae95eacd513cb
+Received: by smtp.migadu.com with ESMTPS id 0af9b8ec07afaefd;
+	Fri, 04 Dec 2026 18:41:19 +0000
+X-Mizu-Trace-ID: 0af9b8ec07afaefd
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -75,27 +75,27 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 07/12] selftests/cgroup: test cgroup.procs reads across a failed migration
-Date: Fri,  4 Dec 2026 10:40:36 -0800
-Message-ID: <20261204184041.1489976-8-shakeel.butt@linux.dev>
+Subject: [PATCH v3 10/12] cgroup: factor out cgroup_kn_break_active() and cgroup_kn_unbreak_active()
+Date: Fri,  4 Dec 2026 10:40:39 -0800
+Message-ID: <20261204184041.1489976-11-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: djn9kdx9c8eh5r7gtg3hyonpztusimp8
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: D623C80013
-X-Stat-Signature: i8sz6cdoqwkaznhmwkmnmje7prw8gb4t
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796409672-556322
-X-HE-Meta: U2FsdGVkX18qr+IlebX09SnNDZJBCrvcZSnsebtkD+T4i/pgku1qGIaj4N65ewcEwy9nMCFXPUPiYIE5TccYe1TTgQezzO3p1vcSlRycb7YGy8rocg04YCLdSDSYN3cuI2fsAhwRXBOUFBCcObT9KK45RqN+42gPlQ+ZyvuqkJC3ztT6cC9yd96RdrfV0M2j4JpWq72WT0BUxG9P2Vy+ZyKHEzOz8JKlhsc9CBiqOieU9l8m+cZojO5sNWS+CK4ytHw3WO0cUgIczFLMexlKNNMEh4jiLxp3LN3b/4BlcMAMNihd2A8r6QMF3TveGt6Lj5fISRD+qirv0U9rZAhH1+WfONVYy2n65rcKCmrrv67iI11mL5N9v+5CEQEV6epX3ZdXRJsfxdii5M5pXbSpkhLVhv4HM1LWmx74R8nlAZxYkt4EQh0g1nHcImZJ1HONEKScbWYO/2BfqtZ3Cp3uNvxEyLFeTd1KrKAW8Go2gNxJ0gtni70YR0oKvbCLH5GFT9P4v7irGjs1ToBTeOapCvx74dB2j5tC19lz4SiC7tan8bV7qX7Vn9L0AQJdtFwpEu55dVnVWzHW7zU6G8W4jTTC4EVvZ61K345k3oqca9J3VO+hanh/jjz3+YnLZb8TZMEU20t9XM8Bl6EjFqT/FkutE5frFUJrFX5hIgyqP6gCkhmwDvqj7Gr/o+Tv2vg4R78fR8k1LjF3y+wAca5ooPiSYq5PU0MovPnvtyGREanTd5hNRGUJBH5e2LfpDdfCL2p9FY6bpzmqI70yy7KvG5FTngOfl5ZNRRt1EfLWnJ2ZgmohpmMSZidm7CSJANpCSDAeP5MUuDIn89we1idbQJZqgy9NxF4bZr172ovXMmB59tUPqWYABycHa/tayCFJ0/I2t/hqSN3SIQ03lf1b+W1HsG4Vp0FvRxuX53ujXElcgdE/cClNkDmE7CBbtpxSzYciHgq7BN8jAa/yrVQ
- 3Aefm9EW
- kOOMeMw3823oR4imJ559ohnnaUNdvw5D0x9UPwj5glvrGoc132qXlJwv43xtBHlNHGIKfFFo+rts/DjVMK26eRwm8qYtr7NipYe+yWaVMemAznLzxnLgB72exbwk0NVroSVuBmE79HKWmS0V99NlNSbnYrl+2oETBTrMUwlhSEdiW6O4jC4spsp4oNBXptYLNUU3P0sphHsY8Gxy/qOQ4ar2w0+nQICzu8ZgmO5WsEwBvgZ6hSvY0XoruC6P08SQXfzm18Ef9jWLjuUMXzFNWZvoDk/3lIihTg6ZeLnlUSyyK4xTo7b3+rF0DYM5u2Kfjx6/89eFJCYQANEV4fqb9ijOFv9vkWmcGG1ZZll80gOB7YYV1YvgZApla/2SgWNeLSYvugFm9/ihqKEZRFvXdAiAAGFuk34yD7S5mvNvJ046c0rpDb6K8brDyKTJYJjWBSyoH
+X-Rspamd-Queue-Id: C428FC000B
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796409680-474127
+X-HE-Meta: U2FsdGVkX1+FgMMu7JJJWOCmvbPz2OGGiMAescuOSnlJV2bRSNqqWmpG6ZZVmnRsTCipw5mquIIp3SuwdtolI2Uw5WFwfGWO9p+c/erIHtT2q8RXuqJwdiZGeP1VmgFXIvX2bMV5PqjDhmDitqWq5YJpRFX4LzCyL2DwkB8oH8HOoBOu6bZwrqhbeWJQg6wXNMcjWdCuMofDv6fRJpZMhrSXKgecZwkG9Jo4P/449Lqo4p7gXrAvOzttdlCgQ64dNUwdRKpeIQ1EVvp5M6UmGMLdsw93RZhCrEmGcuRkaofRX+uHqHnyPxitu6NJyP14RBKXnHG3RqbBak0E9BxhG9n5YnXGikj1M/hhextLQtDaBeFE2+/tWd1RYAOp1ZDrvzau54HjC93RInMWtvmW3p3yhQa4UFsCe1wrVTtmSMwUSuC8Z9YjZYqn/nad61rKiKJfbI91fL0Uf3eeOQt9MNJ4qStEPZrk7sjrQQDrS8C+YpuH6KVR6Z5Aw2BpCshB3SeoUo69VuvAaLfXV4yJUjmCDxdViaaARKm2wsePwG0JRX1EPNML5KXvEs1FWSzQWE4cka2X7nWHQ2DnsiEhMmztYBmzaI7C6IXq0ZMa7AjDm+jm9niRKaeN74Zj6l2V9CE2b/2KItAmhNFRdf/XrNXVmVP4Us7pZHX18gcYll2dtgIEFetvGZFHY6LPWcieND5xp2XoF2auqrruXBCAre5fFGwB9sncwg/7hcTmXrNdRCEH2w0noXLaZf3tAx5jEpa0qIEV8pw/q6JbMK9A8e87s6urGGjdzN8OEEDYpFyjMW/2i38rRtDS+SSSsrCXIC6EQjyeGtjPgXuNQ5tvjun/2WRAax8mjQmB4f6I0dJ/3stQaL7E59zE0rXlv2ClKiDRHaoIFFO6ieajPrCTuommbdjKsPG/Dj2n8+3SmNSIwickcForj0NJs+6JJdt4oDajUBZUzx7HQSp1Z5v
+ s19lzArZ
+ oMx3G1qQJJAF1Xbrx5ppnG52Xnbqzjhks57X8R3dyrJsC37gTwVIL+hMjLtufN/wJWTBmu7CTa6wdExsNnSfiEoVCJyU80n9TrPtLHtLwTnzb7rY78JWtxCmttoaYAlOpA49QunMhNoktB88KX9Y56kT+qkJ1dHqNZWsApwarzgSnpKnGVEhKmYZWJfV9tm9iN4K/2IWR78yTewTWSud7dJhApv6n29qJ2rXrZatsb1Y0pN0GT+qHeg2CID255Ya3xNfxvgHYeUw0h+V3AKh9IUNSZda7avnHFxk4BMDJo+keHXwIi5ABK4H1oHG7A4Ft+BqWRLZLwq4x7YcfnLg2+hR3oixJYroDHnD6g+bGtBkYIauuOSvD1hKfLpfYoyqqpaEo4YKykk12aLxJIzZ4N0ZOT7Yi0T7fDaTlCIEhbzSymNTFXWZL+oA6HdrhZANdtF3+tRTrduX8NTsuAGBAB0lL2UchuvIqGn9z1E0i+4IDrnI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,203 +104,101 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cgroup.procs keeps its task iterator between reads. A failed migration
-used to make the iterator skip the last process of a css_set.
-
-Read one byte of cgroup.procs, so that the iterator waits on the last of
-three processes. Then fail a migration of that process, and check that
-the rest of the read still lists it. cpuset makes the migration fail: a
-partition with one CPU gives that CPU to a child partition, which leaves
-its other child without CPUs. The test is skipped if this can't be set
-up.
-
-The test fails without "cgroup: don't lose a task in css_task_iter when
-a migration fails".
+Move the part of cgroup_kn_lock_live() that runs before cgroup_mutex into
+cgroup_kn_break_active(). It pins the cgroup and drops the node's active
+reference. cgroup_kn_unbreak_active() undoes it. Later patches use them in
+writes that don't take cgroup_mutex. No functional change.
 
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- tools/testing/selftests/cgroup/test_core.c | 154 +++++++++++++++++++++
- 1 file changed, 154 insertions(+)
+ kernel/cgroup/cgroup.c | 52 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 37 insertions(+), 15 deletions(-)
 
-diff --git a/tools/testing/selftests/cgroup/test_core.c b/tools/testing/selftests/cgroup/test_core.c
-index 53592bf309fa..01c268672d6d 100644
---- a/tools/testing/selftests/cgroup/test_core.c
-+++ b/tools/testing/selftests/cgroup/test_core.c
-@@ -9,6 +9,7 @@
- #include <sys/stat.h>
- #include <sys/wait.h>
- #include <unistd.h>
-+#include <ctype.h>
- #include <dirent.h>
- #include <fcntl.h>
- #include <sched.h>
-@@ -739,6 +740,158 @@ static int test_cgcore_thread_migration(const char *root)
- 	return ret;
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index 29e4c5160c6a..644bc653b180 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -1669,6 +1669,37 @@ static u32 cgroup_calc_subtree_ss_mask(u32 subtree_control, u32 this_ss_mask)
+ 	return cur_ss_mask;
  }
  
-+/* Return the highest CPU number in a cpu list like "0-3,8-11", or -1. */
-+static int cpulist_last(const char *list)
-+{
-+	const char *p = list + strlen(list);
-+
-+	while (p > list && !isdigit(p[-1]))
-+		p--;
-+	while (p > list && isdigit(p[-1]))
-+		p--;
-+	return isdigit(*p) ? atoi(p) : -1;
-+}
-+
-+/* Is @pid on a line of its own in @buf? */
-+static bool pid_listed(const char *buf, pid_t pid)
-+{
-+	const char *p = buf;
-+	char *end;
-+
-+	while (*p) {
-+		if (strtol(p, &end, 10) == pid && end != p && *end == '\n')
-+			return true;
-+		p = strchr(p, '\n');
-+		if (!p)
-+			break;
-+		p++;
-+	}
-+	return false;
-+}
-+
 +/*
-+ * A migration that fails must not make a cgroup.procs reader miss a process.
-+ *
-+ * cgroup.procs keeps its task iterator between reads.  Read one byte, so that
-+ * the iterator waits on the last process, then fail a migration of that
-+ * process: cpuset refuses tasks for a cgroup without CPUs.  The process never
-+ * left the cgroup, so the rest of the read must list it.
++ * Pin the cgroup of @kn and drop @kn's active reference, so that removing the
++ * cgroup doesn't wait for the caller.  The cgroup stays accessible but can go
++ * offline at any time: the caller checks cgroup_is_dead() under a lock that
++ * removal also takes.  Undo with cgroup_kn_unbreak_active(), or
++ * cgroup_kn_unlock() if cgroup_mutex is held.
 + */
-+static int test_cgcore_procs_failed_migration(const char *root)
++static struct cgroup *cgroup_kn_break_active(struct kernfs_node *kn)
 +{
-+	char *parent = NULL, *full = NULL, *empty = NULL, *cg = NULL;
-+	char cpus[256], cpu[16], buf[4096];
-+	bool cpuset_enabled = false;
-+	pid_t pids[3] = { 0 };
-+	int ret = KSFT_FAIL;
-+	int fd = -1, i, last;
-+	ssize_t len, n;
++	struct cgroup *cgrp;
 +
-+	if (cg_test_v1_named)
-+		return KSFT_SKIP;
++	if (kernfs_type(kn) == KERNFS_DIR)
++		cgrp = kn->priv;
++	else
++		cgrp = kn_priv(kn);
 +
-+	parent = cg_name(root, "cg_test_fail");
-+	full = cg_name(root, "cg_test_fail/full");
-+	empty = cg_name(root, "cg_test_fail/empty");
-+	cg = cg_name(root, "cg_test_src");
-+	if (!parent || !full || !empty || !cg)
-+		goto cleanup;
-+
-+	/*
-+	 * Make "empty" a cgroup without CPUs: "parent" is a partition with one
-+	 * CPU, and its child partition "full" takes that CPU.
-+	 */
-+	ret = KSFT_SKIP;
-+	if (cg_read_strstr(root, "cgroup.subtree_control", "cpuset")) {
-+		if (cg_write(root, "cgroup.subtree_control", "+cpuset"))
-+			goto cleanup;
-+		cpuset_enabled = true;
-+	}
-+	if (cg_read(root, "cpuset.cpus.effective", cpus, sizeof(cpus)))
-+		goto cleanup;
-+	last = cpulist_last(cpus);
-+	if (last <= 0)
-+		goto cleanup;
-+	snprintf(cpu, sizeof(cpu), "%d", last);
-+
-+	if (cg_create(parent) || cg_write(parent, "cpuset.cpus", cpu) ||
-+	    cg_write(parent, "cpuset.cpus.partition", "root") ||
-+	    cg_read_strcmp(parent, "cpuset.cpus.partition", "root\n") ||
-+	    cg_write(parent, "cgroup.subtree_control", "+cpuset") ||
-+	    cg_create(full) || cg_write(full, "cpuset.cpus", cpu) ||
-+	    cg_write(full, "cpuset.cpus.partition", "root") ||
-+	    cg_read_strcmp(full, "cpuset.cpus.partition", "root\n") ||
-+	    cg_create(empty) ||
-+	    cg_read_strcmp(empty, "cpuset.cpus.effective", "\n"))
-+		goto cleanup;
-+
-+	ret = KSFT_FAIL;
-+	if (cg_create(cg))
-+		goto cleanup;
-+
-+	/* Move the processes in one by one, so that they are listed in order. */
-+	for (i = 0; i < 3; i++) {
-+		pids[i] = fork();
-+		if (pids[i] < 0)
-+			goto cleanup;
-+		if (!pids[i]) {
-+			while (1)
-+				pause();
-+		}
-+		if (cg_enter(cg, pids[i]))
-+			goto cleanup;
-+	}
-+
-+	/* Without a failing migration there is nothing to test. */
-+	if (cg_enter(empty, pids[2]) != -ENOSPC) {
-+		ret = KSFT_SKIP;
-+		goto cleanup;
-+	}
-+
-+	fd = cg_open(cg, "cgroup.procs", O_RDONLY);
-+	if (fd < 0)
-+		goto cleanup;
-+	if (read(fd, buf, 1) != 1)
-+		goto cleanup;
-+	len = 1;
-+
-+	if (cg_enter(empty, pids[2]) != -ENOSPC)
-+		goto cleanup;
-+
-+	while ((n = read(fd, buf + len, sizeof(buf) - 1 - len)) > 0)
-+		len += n;
-+	if (n < 0)
-+		goto cleanup;
-+	buf[len] = '\0';
-+
-+	for (i = 0; i < 3; i++)
-+		if (!pid_listed(buf, pids[i]))
-+			goto cleanup;
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	if (fd >= 0)
-+		close(fd);
-+	for (i = 0; i < 3; i++) {
-+		if (pids[i] > 0) {
-+			kill(pids[i], SIGKILL);
-+			waitpid(pids[i], NULL, 0);
-+		}
-+	}
-+	cg_destroy(cg);
-+	cg_destroy(empty);
-+	cg_destroy(full);
-+	cg_destroy(parent);
-+	if (cpuset_enabled)
-+		cg_write(root, "cgroup.subtree_control", "-cpuset");
-+	free(cg);
-+	free(empty);
-+	free(full);
-+	free(parent);
-+	return ret;
++	/* ensure @cgrp stays accessible and break the active_ref protection */
++	if (!cgroup_tryget(cgrp))
++		return ERR_PTR(-ENODEV);
++	kernfs_break_active_protection(kn);
++	return cgrp;
 +}
 +
- /*
-  * cgroup migration permission check should be performed based on the
-  * credentials at the time of open instead of write.
-@@ -941,6 +1094,7 @@ struct corecg_test {
- 	T(test_cgcore_populated),
- 	T(test_cgcore_proc_migration),
- 	T(test_cgcore_thread_migration),
-+	T(test_cgcore_procs_failed_migration),
- 	T(test_cgcore_destroy),
- 	T(test_cgcore_lesser_euid_open),
- 	T(test_cgcore_lesser_ns_open),
++/* undo cgroup_kn_break_active() */
++static void cgroup_kn_unbreak_active(struct kernfs_node *kn,
++				     struct cgroup *cgrp)
++{
++	kernfs_unbreak_active_protection(kn);
++	cgroup_put(cgrp);
++}
++
+ /**
+  * cgroup_kn_unlock - unlocking helper for cgroup kernfs methods
+  * @kn: the kernfs_node being serviced
+@@ -1689,9 +1720,7 @@ void cgroup_kn_unlock(struct kernfs_node *kn)
+ 		cgrp = kn_priv(kn);
+ 
+ 	cgroup_unlock();
+-
+-	kernfs_unbreak_active_protection(kn);
+-	cgroup_put(cgrp);
++	cgroup_kn_unbreak_active(kn, cgrp);
+ }
+ 
+ /**
+@@ -1717,26 +1746,19 @@ struct cgroup *cgroup_kn_lock_live(struct kernfs_node *kn, bool drain_offline)
+ 	struct cgroup *cgrp;
+ 	int ret;
+ 
+-	if (kernfs_type(kn) == KERNFS_DIR)
+-		cgrp = kn->priv;
+-	else
+-		cgrp = kn_priv(kn);
+-
+ 	/*
+ 	 * We're gonna grab cgroup_mutex which nests outside kernfs
+ 	 * active_ref.  cgroup liveliness check alone provides enough
+-	 * protection against removal.  Ensure @cgrp stays accessible and
+-	 * break the active_ref protection.
++	 * protection against removal.
+ 	 */
+-	if (!cgroup_tryget(cgrp))
+-		return ERR_PTR(-ENODEV);
+-	kernfs_break_active_protection(kn);
++	cgrp = cgroup_kn_break_active(kn);
++	if (IS_ERR(cgrp))
++		return cgrp;
+ 
+ 	if (drain_offline) {
+ 		ret = cgroup_lock_and_drain_offline(cgrp);
+ 		if (unlikely(ret)) {
+-			kernfs_unbreak_active_protection(kn);
+-			cgroup_put(cgrp);
++			cgroup_kn_unbreak_active(kn, cgrp);
+ 			return ERR_PTR(ret);
+ 		}
+ 	} else {
 -- 
 2.53.1-Meta
 
