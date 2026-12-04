@@ -1,97 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F715606A334
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A69F4606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Y1Esh+bs
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xVCyuySG
 Received: by kanga.kvack.org (Postfix)
-	id A79236B05B2; Fri,  4 Dec 2026 04:49:34 -0500 (EST)
+	id A53D06B05B4; Fri,  4 Dec 2026 04:49:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A29966B05B4; Fri,  4 Dec 2026 04:49:34 -0500 (EST)
+	id A2AF46B05B5; Fri,  4 Dec 2026 04:49:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 966C96B05B5; Fri,  4 Dec 2026 04:49:34 -0500 (EST)
+	id 919C06B05B6; Fri,  4 Dec 2026 04:49:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 3784F6B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:49:34 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id C01861C36E9
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:49:33 +0000 (UTC)
-X-FDA: 85505828226.20.564C82C
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 6DF60A0009
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:49:29 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=Y1Esh+bs;
-	spf=pass (imf25.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.132 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796377772;
-	b=1CMaJlCihmEhVpdMBWH1+9FyH7FrngLjty2CeS+49/WXHu3COU7Zm4vcmCOPhLWezI6Xbm
-	FbR01ncHw/VSdyhqdWWOkDp89zIbhnUCsZWiX01GWtDR+zE0gc7Z5qtzBugshrKTSEJAjw
-	/9cHDm6Wg5hP8Wbkb8JBVRo3ONZ2s0Y=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796377772;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 6B0AF6B05B4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:49:56 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id BB1C840311
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:49:55 +0000 (UTC)
+X-FDA: 85505829150.21.10B64BB
+Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	by imf08.hostedemail.com (Postfix) with ESMTP id C3CB316000D
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:49:53 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=xVCyuySG;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.72 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796377793;
+	b=09Vxi6W2+vzWlwWpeDMpGfnFJFVVeYqKrkW9jKmXoefcbIEmrDoaNJH4c7vXSazWg72TbX
+	pcOi0cOsB3dqLVhJBPqmQaddAHUcIkW06CoKJ51/t3ymNV0rTKdZ0Ped/nqOXw5ClMz80X
+	mJ7zEfjLXZj+pQZmaqfMJuTc5a7LqEs=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796377793;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=J3vUHhVRJsSdbndIQiCvV93SXI3h57sB9uQggB/V6uQ=;
-	b=2il0qhM06tQVefFhOK0314xl+76Y/3F32lMIXoCrtEs6YR1lXruK6iJIiiaqU4TcIoXMex
-	Yrh1jG5NrnBgi80LubSheh3uzkV2V6jfMulwKIDlGK7B7txtmTnCNvuE3uGYjb3dJFFiT9
-	hLbNQAMOOELuH0TaWYXbqmFOHyDmOx8=
-ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=Y1Esh+bs;
-	spf=pass (imf25.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.132 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796377766; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=J3vUHhVRJsSdbndIQiCvV93SXI3h57sB9uQggB/V6uQ=;
-	b=Y1Esh+bsZpczACDleeEH/k2B3zSOA4SYihEEsP+RvBp7a3/ZbJpoYzERsDtexd4zXIHRi76WWULOyu5jO8PLroO0HA9dCm4dHvbenNDcSNEh8uY/vfPKbyAWFTc+WleG61d6tfPFOU4a7CG3Pn4sPB0UV7gx61bwQl2lixBtwUQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R661e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGGtIWl_1796377764;
-Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGGtIWl_1796377764 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 17:49:26 +0800
-Message-ID: <3e173239-73e2-49e9-b0b7-49e40635cc67@linux.alibaba.com>
-Date: Fri, 4 Dec 2026 17:49:24 +0800
+	bh=QbDQ9XFtxh587AM8YFsCLb4DApeu+jvS+cH0vt0r6aE=;
+	b=8m+TMUETrP4YnvaHeW0ZMAG9XzIfIt8cESL/ExFmMeKeBC38hXqPXRsTobq0OqIl6YPx26
+	3KBJprAkJ0yw0qaq2NYpuE+ZXNbIPKsHzRFNKrKYSL4a2ZwiQmKgCpOARiY6U6emY8gglD
+	dadrvLvQbFnGIrHht1m9LGY9xmP8uoM=
+ARC-Authentication-Results: i=2;
+	imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=xVCyuySG;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.72 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-48f1c6a7779so502040fac.0
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 01:49:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796377792; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GmHSTyeO50/fMaUmHFeqf/FcGV0XUAB0HbLePXMJDHZbI7b6FO/aQO1t/GtHtNyF9J
+         EVIJKpHibr4z/EOBzXHmUazhj269Ner+xKnvmjPoLTyT2ZW1C/Sboxk6Z4cJlcUVdHiH
+         sYwL7rBtiLRVuOn4+OXbEWjGUsmVsjE2J5YS6HXpb9T/QasEA57M6x5pVsNePu3o2nri
+         8PDu15x/xgKb6o2Q8jy/iYYTwkKB7X/0xWDPMOC/RZgjnClKAdm1o7NfYZUPiDYgpCQY
+         ZP6rvWE03sid9bh+gQjRt0pizNQRWOLuqRNeqOf5x1bMCQryJCOTmJ1cB6sQ5+JRdsXZ
+         f24A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=QbDQ9XFtxh587AM8YFsCLb4DApeu+jvS+cH0vt0r6aE=;
+        fh=Lmx65uFwwT/ZGo6vd+NwL3/62e/wc3XkZ6n/Zye5Yao=;
+        b=FUZtl5QiAWweup+5U0jHGGW1vfBZeURJh74aUL8mOE6uyfIL2UEzbpeRqTgHmZisiP
+         rFIcZP0FzOkV+Tj3CRE3aoQ4HMCcbfN3k54kUwdq3SJ56Cq8S33RLn+uSuB3NZtu1IUy
+         CMw3fLGrpn2RaEmL7b9RoZ9PoKXKtR0s5W6u3ppwMR3NlZFIV/P1yI55VGRsMUn1aecu
+         n6xXAafHsp3T8mEaBbTG8mSDG2odeS6xaVe3vtb/Vh+l5lVb59rc6hugi8ZZlz7KoCQ/
+         wtHMrEZx+zfpdJ9x18c8q1QlQFrst3i3bTMIeboxNdJlssm/ulCG56cB+PvyYaCaEexS
+         IoAA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796377792; x=1796982592; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QbDQ9XFtxh587AM8YFsCLb4DApeu+jvS+cH0vt0r6aE=;
+        b=xVCyuySG6+gjq9er4o2VOkuW8Su6y8TxaBXh2LGOvHeFRMpgJC2EGVZj7Rfzdq301a
+         tijVUZceAqLdLDq95OH2RHqs3SSm2wEl4g54MKb31ku5r4+wOi4WgYNhnPyvKSYMk94D
+         KDTgbRhj+0Xowo/cJuqgyu2GjVlpu8+O+G7ILCp3oovrtkME6CuOx784YKx+tKRNE2Wk
+         2igR70NQod+SOdNY63VhoKN9U2qvBgzTebK+oODBJz4rk13FkPXZJqCngCmh/Tr5h2hp
+         uZ5cDMggHAcKWWp74WTOw8hSGxYntohl3WCZX5Isys5t7hVTfecMrfPVIifS/rSKpl7B
+         mCZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796377792; x=1796982592;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QbDQ9XFtxh587AM8YFsCLb4DApeu+jvS+cH0vt0r6aE=;
+        b=pU+wF/+IIDzYGn0e/+Kb6mcGEtDTQDunWaGUoxNazBJPYOfUQT0T5xJBLcbG+u6v8X
+         /lfF4p6EOAHc1z7qh7C5ghOgDYmewCdYmQCFqzzIbEbT66cmTX3ykCO+4aa+qYZZ8WVL
+         M6l+/WIEW0Cso6u1b/mq0e+NsJ6V5cZlvXepUZDxbi6gA9GDv0mAXIXn/hCJtL5bn38U
+         GhXNc6OjBc9dC5iE/BEPUuaTpLNsr+SxYP7XYa+zScozAH2waU5PS1JvPoTqXsM+RQa+
+         P5WY2djjvMsuozlSuALeFno2gdMwnUEOfUqH5tUXBPM9/rA57sYsHZrBnvojkvuDwG3g
+         5MNQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcYnBRfOuFA+UQW2/arxFPKzRs+UQt5RCp1XqKirvGIWSTGGS912GBgQkimJLOiI7/v/IAaEkFPw==@kvack.org
+X-Gm-Message-State: APuU4Z9UYCPE4EA7BjM2UPgZRVKfdRfqKnSbz7ZCYGaASL3x5gGG8eEb
+	1HRjkVgKOs+hn/1KnozvPRYLl0MUlVL5ZOoEsmV2NYe9C1jcEY/z2KhtVyFIKKUzOReL0fXmFV+
+	yUNIg58fRZcZZNYPK0Y3A0v2O6wAwhv0=
+X-Gm-Gg: AZFdTZcfZk6xEJP4Xg2pJRK+49wgrBrdPFbD5pYJ34A+RlzTNMpQ8Q1IGQhqGkvqpcQ
+	iWI2lK1YorSYI6mNEPRmApbQGC4+vlq13a/5F87JBhYm+uZuao2zEIphDYBCvyDXef22rHwJF/t
+	q6YDRSyZeQPW6P3487/M+qXbVzzkuAvr7DV/8VqBDuNG3IvQnfF2J26C722i6jlA2mYv2rWwsdL
+	gr9l2dUasfCfsEl0YiG7qMPDnuiOwgEWxRyw55HnzDzySPWgvQN1oI2lhrULsRj2xGNk8Tkjc5C
+	6dIGGECJ4QVHq40fSDClUpH8t4LNu1qdqyEcltFRb0MNEKHh+bddja5VVuwraiWbtuO9Ll68Kqf
+	Q+7NJsca3TuHlzXkA7ne0z9XG7+jsLeaomXuDSrIaMJTQewpfR8omdR/bPhQdLcULbuqI218Wa2
+	7HL4HtAgA9swfgCPTMl4eVZ6TDiIg=
+X-Received: by 2002:a05:6820:88cf:20b0:6cd:3ffc:acf7 with SMTP id
+ 006d021491bc7-71bf21b6d9bmr784488eaf.71.1796377792500; Fri, 04 Dec 2026
+ 01:49:52 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 4 Dec 2026 04:49:51 -0500
+From: jm5905938@gmail.com
+In-Reply-To: <86DF2C16EB9B70E8+20261204081128.377190-1-zhaozhengzhuo@uniontech.com>
+References: <86DF2C16EB9B70E8+20261204081128.377190-1-zhaozhengzhuo@uniontech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 8/9] mm/rmap: re-enable discarding lazyfree THPs at PMD
- level
-To: Zi Yan <ziy@nvidia.com>, David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>
-References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: bo3y546pmppcswajw93rcuo1ujf8147m
-X-Rspam-User:
-X-Rspamd-Queue-Id: 6DF60A0009
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+Date: Fri, 4 Dec 2026 04:49:51 -0500
+X-Gm-Features: Aa3M54oOx5UYSuutbaK1sx-dJWC-OumORSvRl4QEPluFGAws0uwAJGgVR2HA1j4
+Message-ID: <CANOyQmH7K562Y25BGjM08KFYsw3Dr_Y41Cw1VOQO2rELvsPB-g@mail.gmail.com>
+Subject: [PATCH v2] selftests/damon/sysfs.sh: fix typos in test messages
+To: zhaozhengzhuo@uniontech.com
+Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
+	linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: hky9ypq1ckosbhggd6podom1gaqgwgsz
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796377769-683946
-X-HE-Meta: U2FsdGVkX19BWkI3APOtUoZzRWwvTAm3Rg95K7l1fL29nKEl1aW0Mz1UdtVPHDstUC8oaR5TiIbflpMgB6GCeXWc98LtTUwjsGFIY2SSZe4OhJslDeyhhIS25SHqM3MG2Z660cBx7lNQwbhvvjiqbOyTGaERvsobvpBbG0EJlj9CLaAqPhclnLW80HRB7pYRaBXHERKGqKOt6x3lYDP6VsUnBRRwlMHOky/+qoBliHUjO4jFGaIr1E+5H67knQ/LDg4cTbDXlNS9ensHmjLTA0sHzGJ9OtjMdvRMSDF4XstdMc0WFYcyLUIDz5sKfKq0ei5Bgg6Myf5cqsLWQvvHjQuxqeTeilY/WSzn8Q48J3wzPix++8R3MjrCJj5hvQ9bL0t9nZomnGD4Rup26KH1lZPYWUQngFVCaNoVjCVznCGwz1I7PrA/WCsHFOaEenrYYugw66nFmQdIzSB1Go3P5xNyTSVX6aVVlZ1dFfPBq7LRgPHPOTsv9pbdybeUE98f6jiWAL3dhsvxvNJW8GhaGnSt3KRW97vX0X0kJadjLq7/fiK0vTtLkJwCP2RnFaA7fpzQmuSkTLm1XTaERsJ1REsLzc7iRo2/CtlL3XmryfDAlrimsLQBGVoQmmJyAwbySyeFT5Dcq0wopaIufNUE2LVnFNQXCh3a02b/VbYM3IIoV5r7vevq+vlTwV/nX8pwJjewIVPObHmc5WMhA2EGg9fxc3vuPIWwoX4NGsiDyFxZ9axYiiAhmpJZOTD2I04waYfmZplwkRbXmQGYUMfw9IizwXlVBTCoIFZm4HvTT+zq37PXt0R5Gz9EQSHXQ4JdnLXcO6Od0jq5MHqetnvagVNF5jrNgJifOt9MpH8RE5iiFJOBh4A9QFawAZ54TjBWVHrTbjKyrYKoLCMNs2K5pGHUd3uSAP2c1AMzh/oKryE4pA854KojqXmX7zPJo4u1/notF7EQ3M3kp9Asplt
- 5R0n8lvv
- aJSsY1grMNsTB/hdY8JzQC22m6WywfoldngoRg9J3WAHR9PYnGBVLxVAY6hLeokUuMtky6wWcaDjdqhw2FjfTyxLhxwD5LjUyNSsdh0Basn0Ju+V2spf5PZQEHhdB1NBq9CZltsoBVFXHGvqNKcEp6FWBplhfgsz3HDzwZSIESy+MErahWjgHLKfyeEuDpsFt/bxEnoHZcrLJkPVqqIhk54U0Iy7kkFe7vkftCy9IXQXLtDrm+2eQmWxf7AMEWANBBTMnwuVu1dMU8Pyh9Mhfn+ZJg1gD7a6/XIPRRrZgewGT1My5qF5CeWUZ+f0h7bQlk56d2WzKYZnj5SOLz/+SGgt/5Jsx2zm5yOCVRbamSPY/zGHwgNPXGvPmtOJSBxKKrQ/FIpDROZDnLYXTniOQ5j6h6PojkBc1eX/43dItExmKd7nzN2XbljlyLOiDGUTDE+gKWO3jQwq9DUzaCTbBmzcWBY7Su4zy51hdPv3PObF/6N9kWgWXNmT1fsxN1m4fReLEtJGBjJoovdTVjGFiiR3szaV+kylQEzMNEeoK8NEbuZDp7JrEJ+cFD6Rzx1+nk4uy41uiNR0n1oP8l9/24ILygDtPG/U5WoUMN+94OPblVw/uxu/qbKP790ipMY5sKVVBFMwaQCfAHuc+wNDTtMzmZ64mtnlyL1EwmJMHVQhQzvR3EI1jC20hJX5j/8+b8sC/6w+PFYnL+Z852R9USDe+s+m6vVi4Kbt0GGzZb0OT7kdw7VFPJfp6Y7VHp+JYbU4KyFmPIN8Is15NoIqpPLJUmplEGhDt9em00yDi0oVULwunQIkFjCpbgsTNRwCxIs+eIZ9GfrFn0kiz01h9nh2ZVA==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: C3CB316000D
+X-HE-Tag: 1796377793-646619
+X-HE-Meta: U2FsdGVkX1/TpXPxY1lUcRYFY6iPd0ghEuCH18bfj1uuw3WySyO5DeFSN9LsOkPkvgDUuu6hhopHv9wWISJL3YGPR9poK27ySiVDkzrn4U+nHjE5Nl4/dHMGmP87lOGry5OHxJySSyU3J4bQSQ5nz5ThI6TlPsoc4SPN5FdP3i03Xb8uFFS8jWmf2Q/HQOpuObUlRuTRrC9L6Do2sjS9R29F7Ai+eeN5JPDgpTe3xyaWME3lHcHYum91IIXddxGO0+GGQ0dZGDmnDuwxy5+oXebSb/l1rvX1MiVW5N5aNClcvlWxKgB22QZ9D+uqEd0QoaKdqndHUnDayvUQ+s8z+uVRbBi2FtVo6uBdcjdPyi05ePnK2jYVm9P/ZotHHLgFFnCR6c0/h48PgqHbUnMkyRSyChS0r8yWNHGaiU8WIUWJAaeUa6tMouCR8pmUyVm1QdDDigA8VcfNaX334/w9bAfbm7yqfql/XKvBvHZFgOIP8B6yXr8Ntgt38h8+NMneZrRKfCPF30JzLFRG/nKbYZByZnMX82NT4BeikljFQ1K2d6WiBXMfzsQH50DR0/aL+fDvlkXzY875s3gRlEiFCgO2LrkVs0qPOWS/fdCRIbwXwD0NUmVyFyzvcaM/GdIlTWlXWBS4ONWg3oboLZ0FtnGYATJejE77RDt28XpmKBeNizhl+ORI2Fdsqk864mlrsVxJEILBxTv6ZJSLDKgvL1JgW/b0bZBsxhiECGRohX7Z8oCMJjekMiczua2WFKJ8s5RL+8ysaKx8jgTn7DyK9J3JSkIN9nB9tpXrQv+WhN17HXRDPK1AGenQoT0YcZADSXgIIy2wgY6+Aq8riGAULq47zo5R+iFNA+XFPsOEizlgiw0Ph3DTJeXFyAfmmi+a5Qot1jS/9VZWah/Hr+OeIo8rdORzinxQBxCnhBWgMLR3gnTl8B+FVtsz90ygSMbPUJRjVXftKt9pVdMcWQT
+ y40JPH40
+ zfNvl9XHEihutYipi8l7CVNIp7v/ODAnnXo62gorfd5RZ7k3OkzWH43/9FtiZk+3bgdvZ/XMSFT5ygmeewPkCtoh/xRLNTVoCM9HTYoChCXWynkDPu2vgjZ9Bq+EZZHPGjqgb+8CUDhAPHWkq5byrq7P/T6VZgLAOusn7kvaV70SN7QUfCwkqZ1itsd2n+E9VLR2H7dXffRQ/c/8u8e+BbxhuT7ZwpAT0YbhCGrWvZwfLtp5sGwbEmCzj/tEDsFLfx3mFU60TDd3tahA4rtt/Q8E9H3MI7G2w0W4ThyjgemMKvaNJIiCZJu8kMuLUZBlAaN+5t+mh5S2573OEGuHxVnWfYcDdHDv3lZi9AjEPv/g6jJrRQ3YQANurdcNOTLVOeMJbA6cFzYCI9JiRArpiUX9K4qszeq8xO0ovtjKZYvoj6zAKUR0b9p9U5vJISqnR37UAVp4x4FGy0bJEHgGsC6is6bIHqerm2zMazf5myKDyCVBq8gkdJWUXbyz9Q5LaA5HJdOyc9lEY52KnkZSXJgRDJRRqMHLQOTDl6ZtYT+Rkrmpl0n+Nlbm1Sk8TJvECCfNqG35PVPWj4Pg7SNOMTlrp8MuA9zPORwzJWC97t2NL7UFIx5jC5tuelnxMPZLGMVrfyv+k2ImqEGahF1BJxySDRU1UbWu5CC7Gy9TGBJ0M3RqF8Rqkyzca7/wya7f6c8Z0Ksr+BrYMJALDZ8vEip+uiA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,45 +144,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, Dec 04, 2026 at 04:11:28PM +0800, zhaozhengzhuo wrote:
+> Fix typos in the DAMON sysfs selftest failure messages:
+>
+> "invlid" -> "invalid"
+> "uinvalid" -> "invalid"
 
+Looks good to me. Thanks for the fix!
 
-On 12/4/26 12:17 PM, Zi Yan wrote:
-> The patch "mm/rmap: don't discard lazyfree THPs at PMD level" disabled
-> the PMD-level discard, because it cleared the PMD before checking whether
-> the folio could be discarded, and munmap() or mremap() could skip that
-> transiently none PMD.
-> 
-> __discard_anon_folio_pmd_locked() now keeps the PMD invalidated, not
-> cleared, until the discard is committed, GUP-fast no longer follows an
-> invalidated PMD on any architecture, powerpc page table check no longer
-> counts an invalidated PMD as mapped, and sparc64 keeps thp_pte_count
-> balanced when an invalidated PMD is set again or cleared. Discard lazyfree
-> THPs at PMD level again.
-> 
-> Also call update_hiwater_rss() before unmap_huge_pmd_locked(), as the
-> PTE path does before lowering RSS. The PMD path has skipped it since the
-> PMD-level discard was added in commit 735ecdfaf4e8 ("mm/vmscan: avoid
-> split lazyfree THP during shrink_folio_list()"), so a discard could lower
-> RSS without recording the high watermark first, and VmHWM could be
-> under-reported.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/patchset/20261015-anon_vma_uaf_fix-v1-0-7b977303b42b%40nvidia.com?part=7
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Lorenzo Stoakes <ljs@kernel.org>
-> Cc: Rik van Riel <riel@surriel.com>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Harry Yoo <harry@kernel.org>
-> Cc: Jann Horn <jannh@google.com>
-> Cc: Lance Yang <lance.yang@linux.dev>
-> Cc: Kyle Zeng <kylebot@openai.com>
-> Cc: linux-mm@kvack.org
-> Cc: linux-kernel@vger.kernel.org
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+
+On Fri,  4 Dec 2026 16:11:28 +0800, zhaozhengzhuo
+<zhaozhengzhuo@uniontech.com> wrote:
+> Fix typos in the DAMON sysfs selftest failure messages:
+>
+> "invlid" -> "invalid"
+> "uinvalid" -> "invalid"
+>
+> These strings are only printed when a test fails, but they are
+> user-visible, and the same function already uses "invalid input"
+> for the producer_state test.
+>
+> No functional change.
+>
+> Fixes: e6e80ed3a810 ("selftests/damon/sysfs.sh: add basic tests for admin/reports/")
+> Signed-off-by: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
 > ---
-
-Make sense to me.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> v2:
+> - Quote the full subject of the fixed commit in the Fixes tag, including
+> the trailing slash of "admin/reports/".
+>
+> tools/testing/selftests/damon/sysfs.sh | 10 +++++-----
+> 1 file changed, 5 insertions(+), 5 deletions(-)
+>
+> diff --git a/tools/testing/selftests/damon/sysfs.sh b/tools/testing/selftests/damon/sysfs.sh
+> index 577953ee4e63..c8e88b6bef54 100755
+> --- a/tools/testing/selftests/damon/sysfs.sh
+> +++ b/tools/testing/selftests/damon/sysfs.sh
+> @@ -516,7 +516,7 @@ test_producer()
+> ensure_file "$producer_dir/report_type" "exist" "600"
+> ensure_write_succ "$producer_dir/report_type" "user_report" \
+> "valid input"
+> - ensure_write_fail "$producer_dir/report_type" "foo" "invlid input"
+> + ensure_write_fail "$producer_dir/report_type" "foo" "invalid input"
+>
+> ensure_file "$producer_dir/producer_state" "exist" "600"
+> ensure_write_succ "$producer_dir/producer_state" "on" "valid input"
+> @@ -526,13 +526,13 @@ test_producer()
+>
+> ensure_file "$producer_dir/addr_start" "exist" "600"
+> ensure_write_succ "$producer_dir/addr_start" 123 "valid input"
+> - ensure_write_fail "$producer_dir/addr_start" foo "uinvalid input"
+> - ensure_write_fail "$producer_dir/addr_start" "1.23" "uinvalid input"
+> + ensure_write_fail "$producer_dir/addr_start" foo "invalid input"
+> + ensure_write_fail "$producer_dir/addr_start" "1.23" "invalid input"
+>
+> ensure_file "$producer_dir/addr_end" "exist" "600"
+> ensure_write_succ "$producer_dir/addr_end" 123 "valid input"
+> - ensure_write_fail "$producer_dir/addr_end" foo "uinvalid input"
+> - ensure_write_fail "$producer_dir/addr_end" "1.23" "uinvalid input"
+> + ensure_write_fail "$producer_dir/addr_end" foo "invalid input"
+> + ensure_write_fail "$producer_dir/addr_end" "1.23" "invalid input"
+> }
+>
+> test_producers()
+> --
+> 2.50.1
 
