@@ -1,99 +1,118 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1AF1C606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 21:57:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27C58606A32F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:05:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bgygWWuP
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=D0OLLXSb
 Received: by kanga.kvack.org (Postfix)
-	id 9F0936B05B2; Fri,  4 Dec 2026 16:57:28 -0500 (EST)
+	id EC04A6B00EF; Fri,  4 Dec 2026 17:05:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9A14E6B05B3; Fri,  4 Dec 2026 16:57:28 -0500 (EST)
+	id E98AD6B05B5; Fri,  4 Dec 2026 17:05:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 891FE6B05B4; Fri,  4 Dec 2026 16:57:28 -0500 (EST)
+	id DAE386B05B6; Fri,  4 Dec 2026 17:05:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id F26436B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 16:57:27 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3D351160608
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:57:27 +0000 (UTC)
-X-FDA: 85507662534.26.6E1B83E
-Received: from mta1.migadu.com (out-57.mta1.migadu.com [95.215.58.57])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 58C9F140003
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:57:25 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=bgygWWuP;
-	spf=pass (imf26.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.57 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id BB3DF6B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:05:36 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5A5181205FC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:05:36 +0000 (UTC)
+X-FDA: 85507683072.24.EB4C85E
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 3C03F2000B
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:05:34 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=alien8.de header.s=alien8 header.b=D0OLLXSb;
+	spf=pass (imf03.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de;
+	dmarc=pass (policy=none) header.from=alien8.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796421445;
-	b=2/trB5LtNMKP25XIfO1tv2Nzb7ahEzZPKnx8KQcQ3m8QPvzevqfIiAoAgQRdSKWrjEYn33
-	FBGxuYRjvfCbJeBj2IEM3SiJeUoLQh0CE18IkAItjzGw3pYcCSMud8hlswo7SGIYfx+pry
-	3uNFcN05D3cKVcN+OCRaAWqwxtNHX44=
+	t=1796421934;
+	b=haN+z+NoBgt6Wx1H6KeL9EO5Lk6VPSUX/2062YyGU1JhbvCxQ4yV6lwUesP2eeSemNfFSG
+	KjgljXNqOFbd16FI6ImTT6h2ZbvREr4uLoIeUQ5AEodpPIXnG5psVx+imdjdj9GInq7eyR
+	Nr0TU0ds3ADGwtACPGoGpfC+G8IN6Cs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796421445;
+	s=arc-20220608; t=1796421934;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HHEmSlaN43qz0bxCivdNWjI8Bfv326motVfgEh6z1YI=;
-	b=phgE09E8K5/fTdbJokO5cQK0kwlq1KKKtOnw6R7Zc28VLenhRhzWBU2tw0IMcReiTN3J+k
-	2uRcZ80Ca/uFhp55VdwJ9w/963Mib1c7MZ/O7GN67VgdLHoowKPWdDWz8SlgGoLoQx/Qrr
-	jJ/b/NnRaJ76P05nowk/fG8dh9xYN5k=
+	bh=iRopk0C9lZaFzdYDQJSfJD6Pm0sDOcbKGs3fqRRrxak=;
+	b=ScV0AGH4ZPPGlmaJP3HrhHleuxcxJe9x1CD7fIf73JfqBDk15Uybsq1GFZFmolV49Swxni
+	78FOlabjxxzzkZhsSkcxLWP65CdJBvlvuILscPLSRTMZfB8Zll3RMdBWsXLy/8nTg7OiYV
+	Zzr7vOr1gIRei/5XIVvhF6RnS0sMudk=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=bgygWWuP;
-	spf=pass (imf26.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.57 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=RpabAeC60+IvT000vSmswQYbo6b9UKjFMs0CeeqCFdg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796421444; v=1; x=1797026244;
- b=bgygWWuPKwnn4qJaQhnIGRg3WucOYjdCSgqaduORnIaT5HSeKtev7TUciAQFxFy5C9fDZQlU
- QPF4Z7R+GO6i4OawbyvJJ+jrSktroUWDrOZ55VyCTdT7F1CPNE46YWu1xBao7AYVK7N7ME+cYLi
- CpvfQSF//evyuceLbtbW0znY=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id dd04475811b1da30;
-	Fri, 04 Dec 2026 21:57:23 +0000
-X-Mizu-Trace-ID: dd04475811b1da30
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Meta kernel team <kernel-team@meta.com>,
-	bpf@vger.kernel.org
-Subject: [PATCH 2/2] memcg: make memcg_uncharge_kmem() NMI safe
-Date: Fri,  4 Dec 2026 13:57:09 -0800
-Message-ID: <20261204215709.4129739-3-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261204215709.4129739-1-shakeel.butt@linux.dev>
-References: <20261204215709.4129739-1-shakeel.butt@linux.dev>
+	imf03.hostedemail.com;
+	dkim=pass header.d=alien8.de header.s=alien8 header.b=D0OLLXSb;
+	spf=pass (imf03.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de;
+	dmarc=pass (policy=none) header.from=alien8.de
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 7A00A40E024D;
+	Fri,  4 Dec 2026 22:05:30 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id TWfULsHggEAd; Fri,  4 Dec 2026 22:05:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796421927; bh=iRopk0C9lZaFzdYDQJSfJD6Pm0sDOcbKGs3fqRRrxak=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=D0OLLXSb54K62f5uc1MW/O1vr5itsCPOnVDgXVkMhZfVZLz+i0NqEEGnPX5m/GU/0
+	 OYeQI9oYU+9KzA+f1qJyxcMGcGX+HtxlAG3U5GEa7qDAJA4F8XxmhSd0VAhESFQDYi
+	 LY60p2sKrAKubg+YggHVuM+55bJJwyDQCVy9xPnB2zGEJQQxzbzfcVwnr/0EEby+g3
+	 dZHzXwDriW5hWSd4CSA+PdQbf/AXGWiyQTfh0QUBhYhbRQuAqIBeHQTGJWnbEsLKUn
+	 DQPVpYF9/tm1iebWOf34RkM05zhqF+VZf4fIqpqlendCFdvZcbc02hRIKLXFDBe2qK
+	 5JAylQY0i+/09Dnt4ikV/kstaevcni5/s5jP1YVLloQA2Zo7YsELJxu0Xnw2CLv637
+	 wwksxvT8b8WwJsXuMTqpbCYj93ao/zsH2kpQSHcFIy10UJa+QJwC3hA2UzBJNa0iO0
+	 hr0CGiS2iAMMSU3zhRUPuoMGLzyILUO5M9Al6jT2x/7OXAhveNwdQglRgGeoVjmm3a
+	 OI694A28IPgAurLRVp9FeT2VK7lO7MEmO9PUHV+PVu+3YpvyQ9I1tYheOpyqflZh9O
+	 h9Ig5wCfF82IOwoL/I6dmjjjg9NQRt7dg7z54Ge2FNW06pGeWmAuMd5GeQNUJj6/Vo
+	 OmVHdmenrogL5zuVpthTA83Q=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 4C4BD40E0219;
+	Fri,  4 Dec 2026 22:04:50 +0000 (UTC)
+Date: Fri, 4 Dec 2026 14:04:46 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Shiju Jose <shijujose2008@gmail.com>
+Cc: rafael@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
+	dferguson@amperecomputing.com, linux-edac@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-mm@kvack.org,
+	linux-doc@vger.kernel.org, tony.luck@intel.com, lenb@kernel.org,
+	Yazen.Ghannam@amd.com, mchehab@kernel.org,
+	ashok.raj@oss.qualcomm.com, jic23@kernel.org, linuxarm@huawei.com,
+	rientjes@google.com, jiaqiyan@google.com, Jon.Grimm@amd.com,
+	dave.hansen@linux.intel.com, naoya.horiguchi@nec.com,
+	james.morse@arm.com, jthoughton@google.com, somasundaram.a@hpe.com,
+	erdemaktas@google.com, pgonda@google.com, duenwen@google.com,
+	gthelen@google.com, wschwartz@amperecomputing.com,
+	wbs@os.amperecomputing.com, nifan.cxl@gmail.com,
+	tanxiaofei@huawei.com, prime.zeng@hisilicon.com,
+	roberto.sassu@huawei.com, kangkang.shen@futurewei.com,
+	wanghuiqiang@huawei.com
+Subject: Re: [PATCH v23 2/2] ras: mem: Add ACPI RAS2 memory driver
+Message-ID: <20261204220446.GBaxM4_pbBnrQGJM5N@fat_crate.local>
+References: <20260726212812.89266-1-shijujose2008@gmail.com>
+ <20260726212812.89266-3-shijujose2008@gmail.com>
+ <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
+ <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
+X-Stat-Signature: wgdnmny68wibsjjwff6tcce1pc5o1qgt
 X-Rspam-User:
-X-Rspamd-Queue-Id: 58C9F140003
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 53hw78mncegsji86haqrgbynbcmw8qt5
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796421445-125754
-X-HE-Meta: U2FsdGVkX19Rjb4TcYYVWL2Yc7U1OAQc6pPfbBcpHTYDLFm33kFjCJs2Cqz2VEyUTb5IKSqSVYD2h16+08einvHOu4QOUpXSumqREs9EiDW8801tp/x/1TK0Ry82dkgUD7PZJLBys3ZFveL0XO0yABMxuVhWk8FWQvyboBBRI3HCXAzWSK8Xl2duQZoZdGlwirPSvLX0Havt+0ILRRqG5Pp3vPnH+iXkwbSW8jpRIUkqKUlNhFkmV/RQmtjNvZE+WmluJJUbZ85ItRM/5pwBexOBxA23NKlgZ+VKHTVZDdEc7jlWOmJfLcn5ZazouvoX8w6WVslZsb/QXw0FzoKO3WAalLjBz/nse0p6mtl86gYRBRbpGxm+7Ko4sirzLE3VMJW4re3YScGEP5jLx25u4Pd1P+M1dshp6yHmplTk4v8bQnibJKHJ0TMgD6SXVUAfzxZbUoR11gwmNFu9/pl4uVd97TvLBa7X186NJ45XulaF4UZuX5VOe+USLnRyaomK5jxc8eCmHf8ZvveUS6J8ZCiODu++L5ei52F7kEiYSetCMwzNFs1q9UqeTkdlO/whFmcsifrswA6HXj9uQromuynBFohKym8UaZPABtBFRJWRgHouEvgVDSuutuiHCw36j4jZ8tEkOH2qEyoBtuuWvm6v2mdjfwwuk/L/heamk2lEh2uoqiUDeikcs98516FxxdJfhUtplKvs5vCksd3D1kcplYEF7D2B+qRgfAN4fySjC9jp9J2z2sx1YvyWtnLFmKbiIV57v0ovkIJ7JxayH2lipVrYTaw78Gd4qbyXOmwHbn1yRleMic3nZyXOKc4rzozGCpv7Q3tqflzQO+VPJB83buPpkg6fE+flrDw1tSr9SaU3iNUnIRC7lbmAQ71DcP77fNy86+yrzN1mJ6IZoTpVA165GOY49ZLPdmlOA2lcLKGmEm/qA+RzRkelB4Ldp1MMh08QGF9GEWRXcMz
- E+ySqwj2
- zEfQCuxVJ71aX6ROdddft40AqOQJ9YL36TPw0bE/fnG4EsJvpxsJkHReUHcRtJLiN8HHMOqTYtioumiU+KqAf0XpfizDjBcIcqLlH/nZjkKqBM+8vgoqJ7l6OD7fbvZWo+jybGk7cPOiTM3tepY+eMl82dHe8BT6VECMu6PCEBifJanFAwmuaxX0UGMW4Oj2egENObiOATZKRj6SdwpGokuqnghzpEwPP3/BpqdFJoBJrJi5geOiJ00lM4z2SFDdI4H27Pfp43y3n0fSWm4joH9rehJ6TrqTykRPO/jukoiL1VQqNP9dhS5v18uH4ERFvW8RIyHD/Zuyi2IJcWcR27VqMiaaTVlfSCMqtmefu8TB1eBtNUEW/EnatMyUR4eMvRPXVslZhv/0op8Exbn1lVc8yMfOmU5B+boHy9lagRHVsQ8VrdKGD7QgcpWO9iav3Gi+NOTogtJOtk2tZeNdz1adcOZkSzwNwnd4V7nVp4t9VU10=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 3C03F2000B
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796421934-845282
+X-HE-Meta: U2FsdGVkX18PAp8iusNdeXXeTC2ijHGAxPx+OvcpZge+UOAxiFuo+CcTcLWeInnvjPsu0ygLRjI2fOnHCkmlB9EVLJKWsREKs+IWrqJIaFQWM2L46sMFQhPlbgveBmgwA+Or2OYXoBSgUC6Budrjl1aUaOBCI2gD621iiatOygZInWcJm3DuCgFdXDSFn/qDfeXz8tBJM3T4x9tqxUX54L+JS2/FJQHQ17B/iknl1nLE7DOvy0IAy2g28YZydwCtjJRye2ANWZGr6bVWSDnIiI/IjXV5isrL4oQqt56nLRiX9s9MHh5fPZLyvIODWi+H8kPLjln/A5tWrGEfpXyczNVNHNfalSdO4+zA3iFcRj3lCQ08kwHZINPVC/z0Ch1wDsWDvfetnuNyTHkvgHRLGmuEZWfv2Y7uKv966aZIRGwDEPcs3iA783oAwz5TpBuvdbpJozcgyCHCb9faujqwUU+n9EB6f9EL8pRd5jApJHeW0Y5ooV1InxpPGbm0ZIpPHSOBFor+BQ3nbHVOHr9wnBHit6XlUNqEwhnAxz/Mk8YW7T3yIqKZ+Y6H9u1nHgrTIx6z1Bs3vXs6GwvkPbUGFHeX5vzTH7nvwTffm+3Swts4QeGXeusZ2/FkI++ACaXxrjG7DGHZjBP6GqVWHePAYb/QCM9gp3C30tYJ4HnXvny3rUt27MacpCke+/gK1QUSVED3XXM4UNaSNCTKrjks0JQOWW1njISOGc7ipkNKJA4kPPqYbO2eXS8277INbim3fbjSzxpbCwghv1eJXpPMnhXXSdm8rGCQtylJ2aXTUm5MkWj7z9/Zl2IcnNRw40qOcuouvFjtbquZ/ZHPeBIM8LsIDBfVoi6m+7onbZKvaONafTK7wUHFL4LXaenAKVaI2WKV5JOsJmnRIIQysPwOuKmy1ELma/dSSOAGrZz0oSwDwbS980TcxsaiMS5W9/WKkmwKmFZkep0d2Dd4A8e
+ giMeBwnm
+ Areocf8fD4nyayR/DDh29/nA6jivpcNtsyHCX/f/d5iL2n67CVsaIwSjscbO/aOXgxu4s32qT/SeLAOPl07GrffUW/xdYU+d7n/NuOnApyYBDzKuO+Bl+ZIQDoq3aDNBJbeA844UFfhwsaKiNyMp5HOkTaavRyXVi+hOLvKjLFkVKmGLNsUDXWNmsemnxo2Lr7JzCp5JWrECSXhIgK27MsB6yu7m/dEJq3b+02IB1gq2ftsLVGgLTUeuqZJjBGaHJ0aDMdLZbjb56P4mRrvRT/kUil4wHA+kEHxa7cattRN2UzHkRVpPAvsprPV9gwRdDWoEAfGm1v9/gmRpr6pB30l3RpntutHd76J9B6uiehp7+55HeeaTj7KndcTAPjXeE9t3Br6RvMYg4i0i2yUxT29nspYaKTWaY74OwvemojBtx6LbhuHrKtY9Rjn6Buhl5nbx38PKk2vLWfwT4OK+Xc0G19im1IcFaViMhPVvw/3G/UunsIjaaV5dPbC7AhWnqxD8MPm8JkujpCOk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,63 +121,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On architectures where this_cpu operations are not NMI safe but atomics
-are (CONFIG_MEMCG_NMI_SAFETY_REQUIRES_ATOMIC), MEMCG_KMEM updates that
-can run in NMI must go through account_kmem_nmi_safe(). The objcg charge
-and uncharge paths do, but memcg_uncharge_kmem() still calls
-mod_memcg_state() directly.
+On Thu, Dec 03, 2026 at 10:02:07AM +0000, Shiju Jose wrote:
+> > Why is it so important to restart background scrub when demand scrub is over?
+> The restart background scrub was added log time ago based on the
+> feedback/requirement from the
+> Jonathan/community.
 
-memcg_uncharge_kmem() runs in NMI when kmalloc_nolock() or
-kfree_nolock() has to evict an object stock slot that holds at least a
-page of charged bytes:
+That doesn't answer my question.
 
-  __refill_obj_stock()
-    drain_obj_stock_slot()
-      memcg_uncharge_kmem()
-        mod_memcg_state()
+> > What is that unnecessarily complicated synchronization even needed for here?
 
-If the NMI interrupted mod_memcg_state() on the same CPU, the nested
-read-modify-write of the per-CPU MEMCG_KMEM counter, or of the rstat
-update counter, loses one of the two updates.
+> These synchronizations were added in the kthread scrub monitor function to
+> fix the corner cases reported by the AI based code review in the previous
+> versions, especially during/after simultaneous cleanup in the
+> ras2_mem_drv_remove().
 
-Use account_kmem_nmi_safe() in memcg_uncharge_kmem(). Outside NMI it
-still calls mod_memcg_state(), so nothing changes there.
+Sounds overengineered and not really necessary. Lemme take a stab at
+simplifying it.
 
-Hitting this needs slub_debug, because on these architectures
-kmalloc_nolock() only works on slab debug caches. It also needs a base
-page size below 64K, because an object stock slot holds at most
-U16_MAX bytes, and a kernel without PREEMPT_RT, where local_trylock()
-always fails in NMI.
-
-Kernels without commit afe9ae3fda96 ("mm: memcontrol: factor out memcg
-kmem uncharge sequence") have the same mod_memcg_state() call
-open-coded in drain_obj_stock_slot(), or in drain_obj_stock() in older
-ones. Backports to them need the change there.
-
-Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- mm/memcontrol.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 53e688083350..4289eb5a6d06 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -136,10 +136,11 @@ bool mem_cgroup_kmem_disabled(void)
- }
- 
- static void memcg_uncharge(struct mem_cgroup *memcg, unsigned int nr_pages);
-+static inline void account_kmem_nmi_safe(struct mem_cgroup *memcg, int val);
- 
- static void memcg_uncharge_kmem(struct mem_cgroup *memcg, unsigned int nr_pages)
- {
--	mod_memcg_state(memcg, MEMCG_KMEM, -nr_pages);
-+	account_kmem_nmi_safe(memcg, -nr_pages);
- 	memcg1_account_kmem(memcg, -nr_pages);
- 	if (!mem_cgroup_is_root(memcg))
- 		memcg_uncharge(memcg, nr_pages);
 -- 
-2.53.1-Meta
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
 
