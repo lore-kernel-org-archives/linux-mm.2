@@ -1,101 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8688B606A330
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 09:04:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1B2F606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 09:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LwzNPwPB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLBxfX3R
 Received: by kanga.kvack.org (Postfix)
-	id 59BC96B00EF; Sat,  5 Dec 2026 04:04:30 -0500 (EST)
+	id F3C236B05B4; Sat,  5 Dec 2026 04:05:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 573926B05B3; Sat,  5 Dec 2026 04:04:30 -0500 (EST)
+	id F13096B05B5; Sat,  5 Dec 2026 04:05:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 43CB76B05B6; Sat,  5 Dec 2026 04:04:30 -0500 (EST)
+	id E4FCA6B05B6; Sat,  5 Dec 2026 04:05:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 1A0A96B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:04:30 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 81161120179
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:04:29 +0000 (UTC)
-X-FDA: 85509343458.15.72581B6
-Received: from mta1.migadu.com (out-184.mta1.migadu.com [95.215.58.184])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 5C3E1160014
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:04:27 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=LwzNPwPB;
-	spf=pass (imf08.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.184 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C47AE6B05B4
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:05:40 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D67431A05C2
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:05:38 +0000 (UTC)
+X-FDA: 85509346356.21.F8C33CE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 48F6EC0010
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:05:37 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TLBxfX3R;
+	spf=pass (imf28.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796461467;
-	b=aZVEXkVxNUICaxneu84ftH6kAWfNTuLwzGKICSDdK0MMZooIfGxNSFh6vZC7+f2Fk2QzmN
-	jJ7H8V3pahymbF2HMltav7Wr9W3aQ9LhW8nhoBseR1iaRiyL5welrytAPoZPe9wuaILEAF
-	jXasF0Ekw5SQoQFQsI+q5snbRp4Qk24=
+	t=1796461537;
+	b=APukqXAhDSAzM9pdM6iYMcTGnOTt/P8PfkVPvN323JeQYGUXY9bxzEM5e/u0i7IcfKHmXm
+	amwnJuvTkrxx50Q6jlerL0Px1eRLSUZ+BlM0bxtT6NlZUxYpMWDi5CjWt/pAm3riHC6y9S
+	B9YWXK9uMDAabx7WAFand+pL0h5/xU8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796461467;
+	s=arc-20220608; t=1796461537;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mPu4b6AxSSJ22ryXY0fQq++68mASZpbsA4iy7ZWUGzA=;
-	b=fFi6aJcFfg+xj+OV/C8pYmOqq0/9OidDoueLbvG8JAVDOnj89+mMsbdlVtpX4KaFYeZ8hu
-	p/6JsSjmyXVo1CPHYk0nbEmRwU7FrUs5zn2g+UUORKEc2WYQMPR/n9pLaco2Ke+z9/OurC
-	4MIsSSKPoaRsjE6wi7Cej8RNhmDJZc8=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=NfA9EV0lkXmaZM2bac5+VnnHaeE4wxde6RImjy6pmM8=;
+	b=1D5YZCxPhKToAZtwWvv2MqNqUP2Kkhgs0MjAwbZciQtFP+y1Tm71WVUXsJ5GLqs+TTKBtl
+	ekxEB7XXwWYVGV7WKvh9CeXL835EtK5Zb6zuBlLjljEZaQnQ8hsdK3aw5IcsfIPI6nkpgE
+	6Y+NnsnscUF2mFcw+9oLMfx0szC7f3c=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=LwzNPwPB;
-	spf=pass (imf08.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.184 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=ptrTWwugKV8edcvjkMy7AR9Z/rN9a6emZ36ADLO0MVs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796461465; v=1; x=1797066265;
- b=LwzNPwPBtfpH8zj/j1yOQOV57TQSM1DW4HDUljWeQ67iLGwsqqIp9L0y8kjJe+9pSqaUeNCQ
- Lt/2vLVapl5JQbNBU4t5RWs0lS3j27p8cnbj9Uq9trTL2X0p2tmA/l0BNvBKDYqk3CyGjycS60V
- kfRRDOtDQF2fg69yRD1Tk20k=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id b92a49507e0e2cb9;
-	Sat, 05 Dec 2026 09:04:25 +0000
-X-Mizu-Trace-ID: b92a49507e0e2cb9
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TLBxfX3R;
+	spf=pass (imf28.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7F30A43A51;
+	Sat,  5 Dec 2026 09:05:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CD31F0092B;
+	Sat,  5 Dec 2026 09:05:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796461536;
+	bh=NfA9EV0lkXmaZM2bac5+VnnHaeE4wxde6RImjy6pmM8=;
+	h=From:To:Cc:Subject:Date;
+	b=TLBxfX3R9lmGQMerXl7BWq3QwuY4CTsAIh12XxzECmNr8DZxT1nyZLYpi8Wdy09YJ
+	 QvOnAOMUzjW3o/5S3sKrRNVUt134S9Zsaeco4P6vWZuCoov87FD0SbFIPdrjVfvTPr
+	 ZSkPN/UhXbujVVLixFP2HCumCzReIaWHjAkB6XJdf+CWNu8cjCRwFVNIjjweybvQtT
+	 8SEx0WIyESRuWHYr/CDljoyUhk6hcLs1cnWn1VNsvl99ekJCfkPALFvPf//UToufTu
+	 JPvZ7guRXNMGzl95gpfvuZfzheD4TCWondOYQavC9nmbhne+nuWhzWuyF4ApMTKTWp
+	 Fd6klcu6q4UMA==
+From: Mike Rapoport <rppt@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] liveupdate: fixes for 7.4-rc6
+Date: Sat,  5 Dec 2026 11:05:30 +0200
+Message-ID: <20261205-fixes-2026-12-05-5c13201dc2e0@rppt>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2] mm/hugetlb_vmemmap: fix HWPoison race during vmemmap
- restore
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <sashiko-outbox-250917@kernel.org>
-Date: Sat, 5 Dec 2026 17:04:09 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Oscar Salvador <osalvador@suse.de>,
- Andrew Morton <akpm@linux-foundation.org>,
- Miaohe Lin <linmiaohe@huawei.com>,
- Mike Rapoport <rppt@kernel.org>,
- David Hildenbrand <david@kernel.org>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Joao Martins <joao.m.martins@oracle.com>,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <2A2A1CDF-952F-4129-8F99-83534E172D35@linux.dev>
-References: <20261205013246.18791-1-songmuchun@bytedance.com>
- <sashiko-outbox-250917@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 48F6EC0010
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 5C3E1160014
-X-Stat-Signature: twprywigm5xkcjqbichqmsgs6jnkgwww
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796461467-624173
-X-HE-Meta: U2FsdGVkX1+wi57OJWLqwzmzAkP3xFF+15PJAJL1/xLYwK6wo78A+rElJukWUT3PU5xZCqphlOM1knXg5qQfpZfcylM8Cw1opiT1YytAv3ZlmYyEEA89V6nbZ3xTKs24sqvJppX0w17F2bCbAh0Uo8KBGX17ftmtSTzdgZzDfGseUBdXyrOqfCze3jfkSZyiy2Lxj4T8iby+4dUvMVAPHIRquN7yNryZlFrWaIVY+3OcYLjUDEFpj75UrNNGiudshqq5I5JBGM7UKHHXy+EE8hHctqnLlR47D561lj9JFSO0MAyYhg5N8+7fkMjXgp1xCoA7QqykweKKC+h+1HLalpL4fmvrfo1jkSahn0GoS3JuFkjpakKzgHQMaCshVtRNYgk5IUW5gvBMmx8+AsSaY8L3GRAIowJ2OlXP3rGrHtVBSo12DFKTX90U3JhL8j7DrVnNrmxGawUR+Q3Kh5bmbFyf7RfdlK9KZKbUZKfpFPfICxfw+RUCZD+/AUcf1smz0YNjNYKCPvDfcgPO29DYwdWQpeof41fLDwswXsHmY8VrgfT5CBWy4xBPiTXVkgmxCWvm+oZyvp7guu7ATBQr/EIeu8mM/PjEDSQB+H4waiw/d9rpsHaOXp/u1lIlrhBByJUrBNl57dpTGbfY0Yab7GZeaJwInkOEVjLjO3Sdkl5OEhrGgVGRGezi/HHE3zfC0DHv3s8j3Z3VQPLcZ/VvRtUn3sxWOJB+y03H43mjHxR8y+gzmG7DiByxs5Nw+ZwZKaTzbMygxN1yvtIYwOuTuF+Zq39L+wVvQ6Kj/CkSv115ccJg0jDEP0oCat/bjcLHrz7CDVwi6ygG3xfNkE9tWfC+yc0fuOtrjC4ptTaWH8z4npCPaB0sxZCXcM2+L3sBcBN7wSDiyb4Puf5zFz5BW4OWBVlbKSF+n3jrLtFGyXv2PVgGMNfedVuM+H/gf3lriRxfuIH5KNe8ccznP91
- TOvaogvb
- /MXN/P/iqN8CPq5MjrTP6BSwZwsh9pXLm7+w6MtjOS4zaheCwCnJ62AEaJdujtgD6vEq5ghUOye6HJe5z17ORdVr5cimBXv1q7NG6SBipfxXFFWuZzyYQu2QtBgKLXDkDbMsA439p25/R2DMG/vOlqw8gGi1A3USLYJzjKZGLCHlKe2YykrsXvyruxFNuw1FzN63CHeqTBLL7TF5/5QUTv84X8JN0bWkG5JtRsIXTROKVZFn8lFqQcKUm5kXMO8NFtSzRG8iuWKPLZ6R59J6e1XTq00qAH/sa3TXL2r3ZvxK5DIJeccw7luvCsoeDahS/Hfo2LOo07Cs/EiZyOHGldnXDmWLCkyAXlhXZThu68xCDPsZixs2wderSaQNPOzYR4nNSFmllRiXkcqntyFMdScKwiSbcgYMuaBHNoVGl3dTqJagorb2cz3KBFrm/5/ihtZxaTPe3Cz8uuSVHspKiWb8pWEdol1005Mr4GgOmw7D2oPpVmO9eHiHOKd2JvESgXEO/U2SCdOVotF7u7ieDDbNrP3xzS71Rpnz1LCiok8hCyNhed4bGyQ1uGeyeW2L8x4wSbXwS5Kjnb4kSglUJ6zzbARfM+k8gJWJMgQQRRkBFsIxeB36K0KW0ud+YCvyymXwgpvc95Ck2qEFlZjqKCHxz9FS7JrOz8HOLYmcLJ75WGUxvXaAXmgVRye/qQ/hZTGwe
+X-Stat-Signature: 17itkezinsupfcw4tfuebqicj3z59dtu
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1796461537-863894
+X-HE-Meta: U2FsdGVkX1/IhGZtp1UdPCNHiGuy+7CWfMRQRk7jU+HHfkcSRgwAMy2e5LKob/y+pjFyKaLK68EuSzMUFnopYxXRMjXIUX9ZiyN7Lqeyhcc1AvLsl8BhC+gRba2l/LzQZZSAMtCVO5090N2isCytEqxpDxt4E+jCWKK25ynr23pOgPXHMr3+AhMWkOVRB090q1cd+05zPTWTo7jrQ8n5JLZiZu6W/08r+wvA3oeCN9KemYPf9yoK6EMTI6jyCbiTR4Ebahv+abQvIDumwHODjmD0jJEk+3JudPvbemREJKV5a4qaaTQ4Zy6wIOQW7VvHuw5pICJUmTM87gmDv5RvKFUS8HB9Jmgex7B+A0DJnFBzqrBbBn7H9+K7tMDs4w5+1vByTYxBkPE1xnlwjJytZXPAf4TQdBBVWSijDp7/ztban1hB5k/XKqj3zPDepU3ln2trSAAezr2tWyIqbFoYdQnGbo4y2rpaa2FBPWrh51PkWY+tZ7f3PDzjBqxbl4sBuX3jQV3Orjey2lsB2qXDJ+6xFmG2RssKZPZ9YRae7bUKzim1vyYXIKxqrfK3pFb5QoKShGOGGJ2QzkDwwU91Lk6gM1EMrE1LVTHZdbrQa6OdYZJrVu/l7pB7MBJSsA8GgMw6tqRSfqqTqVXzxz5XcXAR18EC9b4QJZ6B0B6MC+yTjlYgn3pxtBlwmoyXFOZv1K/61YwpLVFlcm+Qy3MJCi5Du9+5JwjLIUAc6VJf2EpNdIaAPG8vdgaM7JER8Q4d+3hkTVRFENBL40MGrwTa/S706cXtHFs3+frG4GGv85UWSCAVSgCreiL7Kozvi89l2y76md9CxsdePEXd2WCKuDYBQSk2w2BUGt77qlwmBJBb3jFyPx5D9pV+DAAJZQP7LV7lOEeJCqewA9gQYJHtaCehj4fl7a4eho6e8SaQ9wFlqEENSHuVt8C+cbAt+7t8jRIfXjM7J6iIRNBm6J7
+ fXqqNJ2d
+ aenR3ZF7Egrlt2U6aNuyZ9QyvjOhydLD4rHzYLw+Gn/hK4EDnHKGfnyJOSp1o6phB00RB4wbY70I0WihL+dx/Es0Sww/ALb0Mps9DgEHu3IvvJ1mfniv1/8aQxtR/uf2yib3HHdFztjPazGCMZZnauniOSUdApQd+cgUDwAzhZe32kLXRtrX60w0TxmztIGUILSWEMWyShbjLb+mgrifIb3IKcVZZqcLnWrpk46MH6FEucRi/NuTZYJzkp2+nMtbsHTzcDvu4eo5kKKJq9eLRXK3pqVFq0Zs5Fqj/ArVuY6LXOydOVr/dQurdoHZC0uSXufc0CTdf0yGNOwuwA4TTUXyi6BATUXCHcQ2i8zhr98xdUoRXABBkjYeoD8yUFqzrThQ5m0JGAIjlqgWOgpdXtj8e0jehoprni2X/lQMcHohaGKCPVTwG0T6vH0ExmPYxQehK7iI/T05979Id4SpxKHlJ5v+rJreSBUZV7Q6VOrMFS/R/zp6quNlq5Xz0C1N8hClY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,156 +96,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Linus,
 
+The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
 
-> On Dec 5, 2026, at 09:56, sashiko-bot@kernel.org wrote:
->=20
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm/hugetlb_vmemmap: vmemmap_remap_rwsem held across restore
->  allocs
-> - [Low] mm/hugetlb_vmemmap: commit message reverses race ordering vs.
->  code and diagram
-> --
->=20
-> commit 8481ae594b618f95f12ceb1cd57476e303d9ea76
-> Author: Muchun Song <muchun.song@linux.dev>
->=20
-> mm/hugetlb_vmemmap: fix HWPoison race during vmemmap restore
->=20
-> This commit moves vmemmap_remap_rwsem read locking from
-> vmemmap_restore_folio() into hugetlb_vmemmap_restore_folio() and
-> hugetlb_vmemmap_restore_folios() so it stays held through the final =
-TLB
-> flush, and takes vmemmap_remap_rwsem for write around
-> folio_clear_hugetlb_hwpoison() in try_memory_failure_hugetlb().
->=20
->> A free folio can be selected for the batch before memory failure =
-marks it
->> HWPoison.  If hwpoison_filter() later rejects the event after restore =
-has
->> cleared HPG_vmemmap_optimized but before the final TLB flush, the =
-cleanup
->> path can write a raw tail page through a stale shared mapping:
->=20
-> [Severity: Low]
-> Does this sentence reverse the race ordering relative to the code and =
-the
-> diagram below it?
->=20
-> Once remove_pool_hugetlb_folio() selects a free folio for a restore =
-batch,
-> remove_hugetlb_folio() clears HPG_freed under hugetlb_lock.  A =
-subsequent
-> get_huge_page_for_hwpoison() then sees both HPG_freed and =
-HPG_migratable
-> clear, returns MF_HUGETLB_RETRY, and never reaches hwpoison_filter().
->=20
-> To hit the race, memory failure must run first while HPG_freed is =
-still set
-> and mark the folio HWPoison, before the folio is selected for the =
-restore
-> batch.
->=20
->> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
->> index 336b1405cd6a3..18b9ad149347b 100644
->> --- a/mm/hugetlb_vmemmap.c
->> +++ b/mm/hugetlb_vmemmap.c
->=20
-> [ ... ]
->=20
->> @@ -391,13 +394,14 @@ static int vmemmap_restore_folio(const struct =
-folio *folio, unsigned long flags)
->> 	int ret, nid =3D folio_nid(folio);
->> 	LIST_HEAD(vmemmap_pages);
->>=20
->> +	rwsem_assert_held(&vmemmap_remap_rwsem);
->> +
->> 	start +=3D VMEMMAP_OPTIMIZATION_SIZE;
->> 	ret =3D alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / =
-PAGE_SIZE,
->> 				      nid, GFP_KERNEL);
->> 	if (ret)
->> 		return ret;
->>=20
->> -	guard(rwsem_read)(&vmemmap_remap_rwsem);
->> 	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
->> }
->>=20
->> @@ -435,6 +439,7 @@ static int __hugetlb_vmemmap_restore_folio(struct =
-folio *folio, unsigned long fl
->>  */
->> int hugetlb_vmemmap_restore_folio(struct folio *folio)
->> {
->> +	guard(rwsem_read)(&vmemmap_remap_rwsem);
->> 	return __hugetlb_vmemmap_restore_folio(folio, 0);
->> }
->>=20
->> @@ -458,6 +463,10 @@ long hugetlb_vmemmap_restore_folios(struct =
-list_head *folio_list,
->> 	long ret =3D 0;
->> 	unsigned long flags =3D VMEMMAP_DEFER_TLB_FLUSH;
->>=20
->> +	if (list_empty(folio_list))
->> +		return 0;
->> +
->> +	guard(rwsem_read)(&vmemmap_remap_rwsem);
->> 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
->> 		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
->> 			ret =3D __hugetlb_vmemmap_restore_folio(folio, =
-flags);
->=20
-> [Severity: Medium]
-> Can holding vmemmap_remap_rwsem across alloc_vmemmap_page_list() stall
-> concurrent writers and block freed HVO hugepages from returning to the =
-buddy
-> allocator under memory pressure?
+  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
 
+are available in the Git repository at:
 
-Although I don't think there are any major problems with the current =
-approach,
-it seems that the approach holding vmemmap_remap_rwsem is also not very =
-ideal.
-Therefore, I will propose a completely new approach to solve this =
-problem. So
-everyone can ignore this version for now and wait for the V3 version.
+  https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/fixes-2026-12-05
 
-Thanks.
+for you to fetch changes up to 5b8a3f8fc1e81bf5ae4c77e8b644a5e6883466a0:
 
->=20
-> Previously vmemmap_restore_folio() allocated vmemmap pages before =
-taking the
-> rwsem.  Hoisting the lock into hugetlb_vmemmap_restore_folios() holds =
-the
-> global rwsem across an entire batch of GFP_KERNEL | =
-__GFP_RETRY_MAYFAIL
-> allocations (up to 4,095 pages per 1GB folio), which can stall in =
-reclaim.
->=20
-> If hugetlb_vmemmap_optimize_folios() (e.g. from set_max_huge_pages()) =
-queues
-> on down_write(&vmemmap_remap_rwsem) during that stall, rwsem fairness =
-blocks
-> subsequent readers including free_hpage_workfn(), preventing freed HVO
-> hugepages from returning to the buddy allocator to relieve that =
-pressure.
->=20
-> Also, single-folio hugetlb_vmemmap_restore_folio() passes flags =3D=3D =
-0 and
-> flushes the TLB synchronously before =
-folio_clear_hugetlb_vmemmap_optimized(),
-> so it does not need the rwsem across alloc_vmemmap_page_list().
->=20
-> Deferring folio_clear_hugetlb_vmemmap_optimized() until after =
-flush_tlb_all()
-> in hugetlb_vmemmap_restore_folios(), or pre-allocating vmemmap pages =
-outside
-> vmemmap_remap_rwsem, would avoid holding the rwsem across reclaiming
-> allocations.
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://sashiko.dev/#/patchset/20261205013246.18791-1-songmuchun@bytedance=
-.com?part=3D1
+  kho: don't fail kho_init() when debugfs is disabled (2026-11-29 21:33:47 +0200)
 
+----------------------------------------------------------------
+liveupdate: fixes for 7.4-rc6
+
+* A failed kho_init() on a KHO boot frees kho-bootmem memory that is still in
+  use and  panics.
+  Free the kho-bootmem areas in error paths of kho_init() only on a cold boot
+
+* kho_init() treats debugfs initaliation errors as fatal and because of this
+  KHO can't be used with debugfs disabled.
+  Don't fail kho_init() when it can't create debugfs entries.
+
+----------------------------------------------------------------
+Chris Down (2):
+      kho: don't release incoming bootmem areas when kho_init() fails
+      kho: don't fail kho_init() when debugfs is disabled
+
+ kernel/liveupdate/kexec_handover.c          | 19 ++++++++-----------
+ kernel/liveupdate/kexec_handover_debugfs.c  | 19 +++++++++++--------
+ kernel/liveupdate/kexec_handover_internal.h |  8 ++++----
+ 3 files changed, 23 insertions(+), 23 deletions(-)
 
