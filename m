@@ -1,120 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5010E606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:10:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A922A606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGb8U9QR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jowi8pWA
 Received: by kanga.kvack.org (Postfix)
-	id 17CA16B05B3; Fri,  4 Dec 2026 23:09:55 -0500 (EST)
+	id B43976B05B1; Fri,  4 Dec 2026 23:11:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 12CF26B05B6; Fri,  4 Dec 2026 23:09:55 -0500 (EST)
+	id AF4986B05B2; Fri,  4 Dec 2026 23:11:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 01CEF6B05BD; Fri,  4 Dec 2026 23:09:54 -0500 (EST)
+	id 9E4536B05BD; Fri,  4 Dec 2026 23:11:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C63F16B05B3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:09:54 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4121B1401B7
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:09:54 +0000 (UTC)
-X-FDA: 85508601108.03.2EE2D93
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 689D26B05B1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:11:23 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E106EA0273
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:11:22 +0000 (UTC)
+X-FDA: 85508604804.07.82ADA89
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 7D1A9140006
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:09:52 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aGb8U9QR;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf19.hostedemail.com (Postfix) with ESMTP id 432781A0010
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:11:21 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Jowi8pWA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796443792;
-	b=nDHpsx+zsxXKp15xLQnwsWXe8b9l9luXIy5BkMAfGtBA3Xk2jx5jJsm1J+WbWQ8OhEZnzN
-	XAlHe0+lap5WVpvo2y0PHh5hZxlzmilXqgFRCYexUObwyUaMPs8yChPUxwDvHVL24Ux5+h
-	Ea/Kzzpps3Q1nZiWI1Hrd0ccqN9yGhw=
+	t=1796443881;
+	b=1yDfbaEzyi1apkoxiJSaHvjhWQ87rdJZNd2MPtQtxCKodaclV0rvXWQQ129QBvmH9wnIoz
+	V3+E6BVHF6BNEd3o1UVKBEekMsncgtgOTDxLpEU9tZhvx3H+vcH25ntvcxzyoc7vNRAq60
+	v4Q5opZadmQbuNz00w74ri/+Q9MvmcU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796443792;
+	s=arc-20220608; t=1796443881;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nS72HqmWuOHcNIChopvh+UB4TGThXyl9DqTr9jaDQKU=;
-	b=HyVKCG+mLlfvP8US5ya0iZZ2XBh5LsgCifcP51nU7yX6PZbQw2XFIrUcyrNSLX40tl2LCn
-	1xyGmFieOxjuXZJx/JrZGsh3FnbGTYwPhDP7F1m3V/iQomuhzW9RTlELIIDWJib4JrrS1s
-	mKIpxM3F19HvvErxrHpBD8MsAt4E6/o=
+	bh=pv+aSrTvEU07lrNNKR1k5ksgQdYugW3tMqh4P+CUvmE=;
+	b=GKAe5PwHEAn3e4Rpo1z3mV2+g+ACVz4oUeVFL47JIarp1qVa7tYRSMef9BlFhfd4/BVUQl
+	9m+FfO3VfjpxcAhfFBcKuE7+rlSZdAKtl8lCEhjZD5IIf91QVqDiwqJCKBCzI0+Ewa8k1n
+	WrQzc/lufBAwoGPVvse7uBzEZT4mWKk=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aGb8U9QR;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Jowi8pWA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B345445420;
-	Sat,  5 Dec 2026 04:09:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78D11F00A07;
-	Sat,  5 Dec 2026 04:09:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7FC9E422AE;
+	Sat,  5 Dec 2026 04:11:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CFC1F0092B;
+	Sat,  5 Dec 2026 04:11:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443791;
-	bh=nS72HqmWuOHcNIChopvh+UB4TGThXyl9DqTr9jaDQKU=;
+	s=k20260515; t=1796443880;
+	bh=pv+aSrTvEU07lrNNKR1k5ksgQdYugW3tMqh4P+CUvmE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aGb8U9QRkElPHHEGLCPYMQ1dy1bBs92Gbq7w3WTL6YCXW0tyzA8u1fQiU3Qge9Pa1
-	 QVORd6nHwV5myVYvKEFKOtVk2HbrQfzPun3JxxRKvCaKkj85XR+55+f8eyYV+yWsxQ
-	 /bZAoerQ33Tg0u87whwzRxhvEWSkjydHPQVOwiqfNObuP7ckICVhGU7ZIpz9la1cr3
-	 d5m9QkcLHbuTXVsRj0uNrWsxE2k0SxnDGrU1u+/YzhxJGH50Ii3oGwCxon94MP9pgn
-	 FSMhjmmeC98DUqlD4lyShTq69KilLBYq8KzUZZZUCisiflg+8h98JiYL1I2EgAJer8
-	 XCmes091KCruw==
-Message-ID: <sashiko-outbox-251055@kernel.org>
+	b=Jowi8pWArTUGNGa+w2vMOQqMItVNQTDSkm8VqyMlkKrtiP5oXkk9FT6BXmabDwecG
+	 gPfiTT6/WhavpVN41+KiZVahcBko7jDQCdwouyXG9NPYx5Lb/LoJcS2FDebg3ivXCn
+	 zUlnBTOwTn+NJkQl1piHDg+6RlCt5whqqTWTt02KI9SRi4xfvgIQ9vcQkXXxxcgAI6
+	 yfco9RsIol92vT0Y/f6zOFgPDVD+i9CWSp3Bk+uV0h0/8IT/dUxrl06Zn4qpd3OOJt
+	 93DVPCvMi+H1majh4F9/G5l1YggjGh5eoyhwctRFFs4cP+sMRvUZAWiIP3WzBJcWt1
+	 vKmLiUqMmK09w==
+Message-ID: <sashiko-outbox-251056@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 22/28] security: Add run LSM hooks
+Subject: Re: [RFC PATCH 2/2] bpf: use try_lock_next_vma() in the task_vma
+ iterator
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-23-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-23-jarkko@kernel.org>
+To: "Chuanhua Han" <hanchuanhua802@gmail.com>, "Suren Baghdasaryan" <surenb@google.com>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Alexei
+ Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>
+Cc: "Chuanhua Han" <hanchuanhua@xiaomi.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Pedro Falcato" <pfalcato@suse.de>, "David
+ Hildenbrand" <david@kernel.org>, "Jann Horn" <jannh@google.com>, "Martin
+ KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry
+ Song" <baohua@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261205033951.1811578-3-hanchuanhua802@gmail.com>
+References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+ <20261205033951.1811578-3-hanchuanhua802@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:09:48 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 7D1A9140006
+Date: Sat, 05 Dec 2026 04:11:19 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: 7o57eu1scc6ajrmo8jbappee8en3bf6u
+X-Stat-Signature: prgua1kju9e9s87xfumix5s1mome647r
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796443792-547566
-X-HE-Meta: U2FsdGVkX19jRCO1QNbmuFusdPokV8wTTCWzTXIdlqJEzUJCqcYgUDIBW4AIMhxWkvzsUqhit5r+HNzYmy6iTNkE2j20aopttKCiITRsTfxGfCleyNs9RNXt8P+vfWfJWiMVMrVyL3PpJ+0ApmiwwHWKzsViOG5dECpr7R9ytZ+VMNSU0aT0p1Q6BgWhcueGFdUGvi8l95wj3dPQAmfJ/rbkNtetR+449sWsUCPMINqEKrUkqfOUlsMbNck+lWT8F35YGzpCqDnwQ++rYXhMqOniMvLF3K8vo04fyIcPVFS6KXNSs7IlHaVrB1BsQaKIdMyozQU/DDdYjmXcVMr6vW2mWkzOO3zvDWbNL7NLU0KkQMYCFyEuW9S5f4Kc5H7+1EMcO+SL5BiFvBL6ibz0xOFpDb2w+V5kdZnrp466N/wm/3/p83VOCHqPs3pM95BnRjBNUQB9RTf9Ve9KnCzPcpFGACo2nENDNYHAgQ6i0Dl+0fo8fXjCiSxizAxQBOu45U57BDaLNAxlHiTWgRSrgquC6TgtDfBE0o2bKj5H74yNs9Pccfa4JANaPpGZG00XO8EBhPG/SzfEhaNf5a7fpTqvGVVuNVNXStrNYph9NtUUk5tuFyJiE1kUYnmqPAzC+Ty1LtQBHCeu1K7zjk93EwqT13ZO1QiXftJvnsM9M9Jk8jIIzAuQhQr/vtroWSw7h6OKkRELzh9NqtQBRWMGjr+37jQwVa2woPhazuOsv8vhkBXFOYgaE62WNqJ9RNpwkhFaB6T36/QyPFZ+U/W3bE+VIoilVWIAqKppZ6+cOaRivIIjB0GBBU5QJ1Op9d2/upBw+wrTi41qP2K8qn52OlkcTYM4DoKntn05fPyTI+4Mb8GS1dH/8Ik+Xfp2gd05WyIyIjbzWCbhQ/P+B3vRlmz911/SZG/XbbSwsgAUNsBUR96FYBV4PzVfq4ZzHAhGF98rkbHEuvcIvyMsDsB
- 0AOBrwbO
- QJWPnu2nzlF+tz6Lmlgym5PuLazWJzM0PkgJGCdwP2HtdzKD26h+ydDM0hYJe5q9JVZOT9+bcL/xRcVJcpx+SrnTZjuXmeL+JzaLVFQ4TzP6DCrPoZu+7Q6E6U5GzxVEwOSUiiNuhknEIPpq0RYjYMpX7TEW1tFM+e12DMKiFBL2tM1Em7kCn1lOdsZgk3PTGc+anM89U6Wy5by0rOR1X+K0M3+gFj8g5nu3EhUwlr9/pNXC0MlyE8cvRkmgd2nQE1a9e4S9eMneXeX5p5mMNsIULFXF4DU+BL5dUdTmF5WJ3SByds3mx4HX2Uv/u2Ai+pug9XwYc0QqKT+5v5yYhYvtiRBVCzkiCFcy+H6zqm9Qtlih7tUbwC5YgTS/U6Qx0C16o3V79yx/cHpSPbzeCiGaFTH/a3tfFjTIp+WGxsjOIyYroz5d7cWHKGucaIQo2/SGBTbqjszaH0MXHQkFvz0iEcOff1+UQKhC9LgnKL3ohUcHds3WPZKbzEmDOk3Yn1IVWRHdCe9YSMZ9uZOQyu0MXObrk6nzzpHciZef/5a5k83t1b/JQRYRtVzhkbjVBxmf5Ow396cciMJ+EBEVSpgfhwsvZMcAf5JFyxQ2hUP2KDSszLy+8yg83KSBaVHr/2yelB9Ogr97y1wdiMxo1tr3RoHAi8BnPb0KFIoy6pFHWpS5QcZQ/0nUpIZQ+QNxGLccafczPztRlQWl0r02c3ZQkOwSmvcSi8DRduRikTAVqXsNM3tLlT63VfOvrTtcXtJDc8/P8FP+lQq0aLjdLRzXa63Cm2jitdrC+5LRrlJtmZRGTnFSjwqSD4IFVa5Nm7o2yfzzIPgkWu4zGCS7Zef9z06MH8Ag/jwul4+Ed9RGYtypGzzoMOfZfVfCHwolBDw+3uXRhVFV1Vc8=
+X-Rspamd-Queue-Id: 432781A0010
+X-HE-Tag: 1796443881-658756
+X-HE-Meta: U2FsdGVkX1/toN5EPhziEjTUdW2ZT0CtUZng/WGTqeoeqjV6sJUzMNpFv2IL2GlSi2sRN5mXa0AVhEGnCOQQoB3efGgmYgU14Btk+Df2KzxVasPU62/hSeVaygxjfluQT1L/oMBlhKe/B8vM0uaRbxzWkQ94R5pX0KKlWYcLuvmR2dUVFFPtlVY4FR3WSRKz+h3tF88R214V6GrKGseZzIaDXpBSpNKqZA0pYLYnENPBFCMJUC6JftjKKufmm1/ui7XlsvMghF3+izb/WyVYify2mf4notLzUGc7XD3RVrjt+RMDKirKep1NuchqIu0xYKcozMJdQykEA+icfPYxIRWa5lAZlH3AVvGGMO2TDQoqD60s5YP+KRlbQmhGHln8/Pt+FYU3NpBUczZUxYSwxJpMfU2Y9sEJKN64N5Mn6nQYj9tmwwf3Uf8sxGHJiVLB+2ZT5fDKAaiupNvrdZvaxZCsIBFUK8LuFYBoZdlRalCkdf8wxCrvWXhPt2QTnm7iflLT6ckYdT0OLzmCX0jpoJGr2sLsmeGs1vsDUtlh7owidHiaXMBHABXs/EmHISJDswBhxiW07DS/Yd58tEtx/yHy5Ywp7ShNS1E9vqEWvUkFuGt9xBCU/b8il14K7gs0vqMqcmu/7le5mdVW4OnKkwJUKYQseylHtqmcV/AAHPRz1rmtwAh9zbf5VVVF9eRo19HHNtkPD5nk3LVGVLSAbjksMPqAUp06ACdLD0G6gxnRSraUXlF+cTPDiTA6dWcvDGX98Mca7Pv0TAESG3I11iZOyjG7uOyO5kvPJ5Y4lNf5NH5a/MAXAMx2jqHlko+Mm1IeU/mAw/c+F1aA0aj2iuUdp4BaYgBhix5BcVS+wgnLgp2JyUhg34MpELIxq9UL5+KeVzy1oP3Ykp7bbh0fghk3MVSV8M5YY5C+aBgmC/Tq+u8Lc1RKB0VUwOPCrmDiXk30Ta5voWCd9wSVaJO
+ ulRrtgR+
+ 0dEdNyeGvgYnrmC3JRaYytqt0NE/2yzi9D1P4QbT0fyZFinCKRpfGd6G1PMyDGUdXkRjjfUo+Wofn3nn6AkLY8SfcBZQzfDZLtX+g7rF0FIB1aHfNWOD5Lis2G7IXi5T+vkHmMpoHGiTZqCx4hoV7FjrYjkODgTQ2NAwwLEC53FqauCbVzgx1O0qXQSOYE4y2OmfiGeDcKSzRu0RdRbWbUgDAyEXwV1Skz35qEe/2EV6uirDy9xL2KigbVWsci+ghMkg3tJ28gCwQta/Bx5YEY1TMWCyXdPxNQNu6xkU8ykUL4lkn+MGIsQzkVrVa43n/zUJsSy3VQf0pO1UUEAE8BuDCaJPQ5atl7sZvcAk/CudQXvWx6jPiBWscsRDTMg+KYUvimv+LnGf0MkrfNsDTiZCHrt9KFTP/+q5CJXdVyDawV0OeXHTX+s2z0AN1hsxquTNIS7WaqBcJPSUadzK3njnXf9RE2QOkDaZOlrdoXqLuYGyaHjsggqvPSpuXkQ8E7ry6x2rTr6V+GZ2UgHwjZTr2gQkDtOoDmEomFOsOFqH9KWA3Py9S+mXPQsXHo2RFCWTqoTrhRAV8Ew+2KI4FVpr57BGgKNzxtrxXYL1fPTAh8urC0wh5dkIU9GV9xYYA4pm6fCfvlzJNicESDmP2ewNsaFBBqruIb8wAMCRO1mL2PaMs+ecdaDKZXq8mKYHzzoTmTDQ8+bRpnJYA7X2cTYuQr1u7Adpig3eiVE9i/1TMgKpaRAyDyOAP7/J4rZnjbySjBNu6Onp5AKptGG/ieAeV5q4WNaX5t4x3OJhGf/SPv53LPpkpelksCw0KBBW3zq8eO1Kc/m3Y/Y6xOLOcTt7PokjxXPr5+X2ZxM02VUdtLzfObtxh72IUId9i81YiUR+s
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,172 +104,120 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] runfd: security_runfd_share() called unlocked before
-  RUNFD_INIT check
-- [Medium] security: missing runfd LSM hooks in fsconfig_set_run() and
-  runfd_get_nsfd()
-- [Medium] runfd: missing release-acquire ordering before
-  security_runfd_kill()
-- [Low] security: lbs_runfd is inconsistently guarded with CONFIG_RUNFD
+- [High] bpf: try_lock_next_vma() runs synchronous __mmdrop() inside RCU
+  read lock
+- [Low] bpf: 32-bit truncation of next_addr in
+  bpf_iter_task_vma_find_next()
 --
 
-commit 2754d34d973b3ec1aa8ac75b9845bfd1828fbbc7
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+commit 775b83d9ac0b9c4a11b6a270f1f445469d3c8aa0
+Author: Chuanhua Han <hanchuanhua@xiaomi.com>
 
-security: Add run LSM hooks
+bpf: use try_lock_next_vma() in the task_vma iterator
 
-This commit adds lbs_runfd blob management and five LSM hooks
-(runfd_alloc, runfd_free, runfd_share, runfd_clone, and runfd_kill) to
-mediate run creation, teardown, namespace sharing, process entry, and
-run-wide signal delivery.
+This commit replaces the open-coded RCU maple tree walk and
+lock_vma_under_rcu() retry loop in bpf_iter_task_vma_find_next() with a
+call to try_lock_next_vma().
 
-> diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-> index 005a350681c33..e2ec296712695 100644
-> --- a/include/linux/lsm_hook_defs.h
-> +++ b/include/linux/lsm_hook_defs.h
-> @@ -480,3 +480,11 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_d=
-evice *bdev)
->  LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bd=
-ev)
->  LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
->  	 enum lsm_integrity_type type, const void *value, size_t size)
-> +
-> +#ifdef CONFIG_RUNFD
-> +LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
-> +LSM_HOOK(void, LSM_RET_VOID, runfd_free, struct run *run)
-> +LSM_HOOK(int, 0, runfd_share, struct run *run, struct ns_common *ns)
-> +LSM_HOOK(int, 0, runfd_clone, struct run *run)
-> +LSM_HOOK(int, 0, runfd_kill, struct run *run, int sig)
-> +#endif /* CONFIG_RUNFD */
-
-[Severity: Medium]
-Should this hook set also cover fsconfig(FSCONFIG_SET_RUN) and
-ioctl(RUNFD_GET_NSFD)?
-
-vfs_fsconfig_locked() dispatches FSCONFIG_SET_RUN directly to
-fsconfig_set_run(), bypassing vfs_parse_fs_param() and
-security_fs_context_parse_param().  A caller holding a run_fd can bind an
-fs_context to the run's user, net, mount, PID, or IPC namespaces and
-instantiate superblocks via FSCONFIG_CMD_CREATE without hitting any
-per-run run->security policy or Landlock namespace-use restriction.
-
-Likewise, runfd_get_nsfd() returns an nsfs descriptor for any member
-namespace via open_namespace() without a runfd hook.  Since
-security_file_ioctl() and security_file_open() do not receive struct run,
-a caller can bypass a runfd_clone denial by extracting the namespace fds
-and entering them with setns(), or by modifying run->user_ns via
-NS_SET_IDMAP or run->ns->mnt_ns via move_mount(MOVE_MOUNT_T_MNTNS).
-
-> diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
-> index 13621e9e233e6..b4134b5a6ac79 100644
-> --- a/include/linux/lsm_hooks.h
-> +++ b/include/linux/lsm_hooks.h
-> @@ -121,6 +121,9 @@ struct lsm_blob_sizes {
->  	unsigned int lbs_bpf_map;
->  	unsigned int lbs_bpf_prog;
->  	unsigned int lbs_bpf_token;
-> +#ifdef CONFIG_RUNFD
-> +	unsigned int lbs_runfd;
-> +#endif
->  };
-
-[Severity: Low]
-Could lbs_runfd be defined unconditionally here and in security/lsm_init.c
-(lsm_prepare() and security_init())?
-
-All other optional subsystem blob sizes in struct lsm_blob_sizes (such as
-lbs_ib, lbs_key, lbs_perf_event, and lbs_bpf_*) are unconditional so LSMs
-can initialize their blob size tables without adding CONFIG_RUNFD guards.
+> diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
+> index 2ee7b3b3c10be..a12c125eef9d1 100644
+> --- a/kernel/bpf/task_iter.c
+> +++ b/kernel/bpf/task_iter.c
+> @@ -941,53 +941,17 @@ __bpf_kfunc int bpf_iter_task_vma_new(struct bpf_it=
+er_task_vma *it,
 
 [ ... ]
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 6296b2eab12fa..843f7f52fa955 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-
-[ ... ]
-
-> @@ -174,6 +182,10 @@ static long runfd_share_nsfd(struct run *c, unsigned=
- long arg)
->  	if (!runfd_may_use_ns(ns))
->  		return -EPERM;
+> +/* Find and lock the next VMA at or after data->next_addr. */
+>  static struct vm_area_struct *
+>  bpf_iter_task_vma_find_next(struct bpf_iter_task_vma_kern_data *data)
+>  {
+> +	VMA_ITERATOR(vmi, data->mm, data->next_addr);
+>  	struct vm_area_struct *vma;
+> -	struct vma_iterator vmi;
+> -	unsigned long start, end;
 > =20
-> +	ret =3D security_runfd_share(c, ns);
-> +	if (ret)
-> +		return ret;
-> +
->  	scoped_guard(spinlock, &c->lock) {
->  		if (c->state !=3D RUNFD_INIT)
->  			return -EBUSY;
+> -retry:
+>  	rcu_read_lock();
+> -	vma_iter_init(&vmi, data->mm, data->next_addr);
+> -	vma =3D vma_next(&vmi);
+> -	if (!vma) {
+> -		rcu_read_unlock();
+> -		return NULL;
+> -	}
+> -	start =3D vma->vm_start;
+> -	end =3D vma->vm_end;
+> +	vma =3D try_lock_next_vma(data->mm, &vmi, data->next_addr, ULONG_MAX);
+>  	rcu_read_unlock();
 
-[Severity: Medium]
-Can calling security_runfd_share() before checking c->state and without
-serialization cause wrong error returns and races against concurrent
-runfd_share_nsfd() and runfd_prepare_fork() calls?
+[Severity: High]
+Can calling try_lock_next_vma() under rcu_read_lock() run synchronous
+__mmdrop() inside an RCU read-side critical section?
 
-If c->state is already RUNFD_FORKING, RUNFD_RUNNING, or RUNFD_DEAD, a
-denying LSM returns -EPERM and logs a spurious denial instead of -EBUSY,
-while a stateful LSM can mutate c->security for a share that is rejected.
+Commit "mm/mmap_lock: add try_lock_next_vma()" takes a nested
+rcu_read_lock() around vma_start_read(), assuming commit 44926897b6c2
+("mm/vma: drop mm asynchronously in vma_start_read()") is present.  In
+this tree, vma_start_read() still calls synchronous mmdrop():
 
-Because c->lock is a spinlock and cannot be held across a sleepable hook,
-concurrent callers can also interleave:
-
-CPU0                              CPU1
-runfd_share_nsfd(c, ns1)          runfd_share_nsfd(c, ns2)
-  security_runfd_share(c, ns1)      security_runfd_share(c, ns2)
-    /* sleeps / reads c->ns */      spin_lock(&c->lock)
-                                      old_ns =3D c->ns->net_ns
-                                      c->ns->net_ns =3D ns2
-                                    spin_unlock(&c->lock)
-                                    __ns_ref_active_put(old_ns)
-                                    old_ns->ops->put(old_ns)
-    ... reads old_ns  <-- use-after-free
-
-The same lack of serialization allows two concurrent shares to apply in
-the opposite order from what LSMs observed, and lets security_runfd_share()
-run concurrently with runfd_prepare_fork() calling security_runfd_clone().
-
-[ ... ]
-
-> @@ -331,6 +344,10 @@ int runfd_send_signal(struct file *file, int sig,
->  	if (READ_ONCE(run->state) !=3D RUNFD_RUNNING)
->  		return -ESRCH;
-> =20
-> +	ret =3D security_runfd_kill(run, sig);
-> +	if (ret)
-> +		return ret;
-> +
->  	scoped_guard(rcu) {
->  		read_lock(&tasklist_lock);
->  		idr_for_each_entry(&pid_ns->idr, pid, nr) {
-
-[Severity: Medium]
-Can security_runfd_kill() observe a NULL run->init_pid or a stale
-released run->ns member on weakly ordered architectures?
-
-runfd_copy() publishes both fields with relaxed stores under c->lock:
-
-kernel/runfd.c:runfd_copy() {
-    ...
-	WRITE_ONCE(c->init_pid, get_pid(pid));
-	WRITE_ONCE(c->state, RUNFD_RUNNING);
+mm/mmap_lock.c:vma_start_read() {
+	...
+	/* __mmdrop() is a heavy operation, do it after dropping RCU lock. */
+	rcu_read_unlock();
+	mmgrab(other_mm);
+	vma_refcount_put(vma);
+	mmdrop(other_mm);
+	...
 }
 
-Because runfd_send_signal() checks run->state locklessly with READ_ONCE(),
-there is no release-acquire ordering with runfd_copy() or prior
-runfd_share_nsfd() namespace swaps.  A runfd_kill hook inspecting
-run->init_pid or run->ns->* without run->lock (such as a BPF LSM program)
-can read NULL or a namespace pointer that runfd_share_nsfd() has already
-dropped via old_ns->ops->put(old_ns).
+When a SLAB_TYPESAFE_BY_RCU VMA is reused by another mm and that mm drops
+its last mm_count reference here, vma_start_read()'s single
+rcu_read_unlock() leaves the outer rcu_read_lock() held across __mmdrop().
+Because bpf_iter_task_vma_new() only rejects irqs_disabled(), a softirq
+BPF program on x86 can deadlock on pgd_lock:
 
-Pairing smp_store_release(&c->state, RUNFD_RUNNING) in runfd_copy() with
-smp_load_acquire(&run->state) here would order those updates before the
-hook runs.
+pgd_alloc()
+  spin_lock(&pgd_lock)
+  <softirq>
+    bpf_iter_task_vma_find_next()
+      rcu_read_lock()
+      try_lock_next_vma() -> vma_start_read()
+        mmdrop() -> __mmdrop() -> pgd_dtor()
+          spin_lock(&pgd_lock)  <-- deadlock
+
+Under CONFIG_MMU_LAZY_TLB_SHOOTDOWN, __mmdrop() -> cleanup_lazy_tlbs() ->
+on_each_cpu_mask(..., wait=3D1) also hits WARN_ON_ONCE(!in_task()) in
+smp_call_function_many_cond().  Applying commit 44926897b6c2 ("mm/vma:
+drop mm asynchronously in vma_start_read()") as a prerequisite would keep
+__mmdrop() out of this path.
+
+[ ... ]
+
+> -	if (unlikely(vma->vm_end <=3D data->next_addr)) {
+> -		data->next_addr +=3D PAGE_SIZE;
+> -		vma_end_read(vma);
+> -		goto retry;
+> -	}
+> -
+>  	return vma;
+>  }
+
+[Severity: Low]
+Does removing this check introduce a 32-bit wrap-around regression when
+data->next_addr exceeds ULONG_MAX?
+
+bpf_iter_task_vma_new() stores the caller-supplied u64 addr directly into
+data->next_addr, which is implicitly truncated to unsigned long in
+VMA_ITERATOR() and try_lock_next_vma().  On 32-bit kernels, passing an
+addr >=3D (1ULL << 32) now wraps to a low address and returns VMAs below
+addr instead of NULL, whereas the removed 64-bit vma->vm_end <=3D
+data->next_addr check previously prevented returning them.
+
+Guarding data->next_addr >=3D ULONG_MAX (or rejecting out-of-range addr in
+bpf_iter_task_vma_new()) would avoid the truncation.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D22
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205033951.1811=
+578-1-hanchuanhua802@gmail.com?part=3D2
 
