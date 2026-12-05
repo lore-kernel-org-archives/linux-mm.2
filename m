@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61C3E606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06CBF606A32D
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GUVwWhit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nZ+niAtT
 Received: by kanga.kvack.org (Postfix)
-	id 3A66D6B05B4; Fri,  4 Dec 2026 23:47:50 -0500 (EST)
+	id 92E216B05B6; Fri,  4 Dec 2026 23:51:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 356FC6B05B5; Fri,  4 Dec 2026 23:47:50 -0500 (EST)
+	id 8DC926B05B7; Fri,  4 Dec 2026 23:51:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 26D876B05B6; Fri,  4 Dec 2026 23:47:50 -0500 (EST)
+	id 7F2BB6B05B8; Fri,  4 Dec 2026 23:51:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B57816B05B4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:47:49 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id AD7631A058D
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:47:47 +0000 (UTC)
-X-FDA: 85508696574.22.B3D8904
-Received: from mta1.migadu.com (out-97.mta1.migadu.com [95.215.58.97])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 9C9F380007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:47:45 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=GUVwWhit;
-	spf=pass (imf30.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.97 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 43D306B05B6
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:51:03 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6344B1401EA
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:51:02 +0000 (UTC)
+X-FDA: 85508704764.14.230A067
+Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 29ADE100010
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:50:59 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=nZ+niAtT;
+	spf=pass (imf14.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.121 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796446066;
-	b=jlVtmmGkTQSS6k2V8WA4af68ogz2iFOO0I3owdVmrYenNqNj9qsTcFKbkpI8RcO3euwOgt
-	9VN6kuI9p+3kG09HBPclyyhgKcfoC4r7k3/SASw8un6S0pQHO7FJqfGX/NUibK6WsdfiAz
-	U79DVcPOpSPq43qftoxOIEmTlRO9IL0=
+	t=1796446260;
+	b=wegi0B73JPYyPRL+jME7CFo0/33iVyPJSArDkYi8wiYL6az4SLuRIdpg6rhxK/5u5qWm2C
+	FspY8EPD6uSXgA0z9DCC6wIIumRj6mxTRwJmN1sGLlK1O+jVARrtq2rzKclcM4POjI8rFI
+	0qozcmgnmwTIUlMRpaJ3KuLJpS5DwWg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796446066;
+	s=arc-20220608; t=1796446260;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4PaQuSZnE+42tj2yjB6bC+bUCHWGLCQ4ADztVYX6XSk=;
-	b=g8X6//YV8g92w/4y6hw7G50ovN1aaZchqvBLEMTTaTf8q+lDS6Zu7GwnIq4eqHDmfSnDgn
-	eQvB8dQMy2AjIVHXnoDtsD5GUpdYKaTSeIT4sjLAh++Sg3txpwiyexuZejlem51QJgOo71
-	f2fxJxgTow+p3bWHHsk63pBaZFQsZ0o=
+	bh=ONVZ92S45nLuGTAU0aNQl1xZIOLCjoOeWujHyXIgnxY=;
+	b=NcHOEw0Mb1Td4ZSlpi8UqLiGjimZOzoudUh5hmZUaXXSooOFjnLuxSla5hiNmJp2zSY+tB
+	zCzHoG0TGBVvGDZIoZuG2tT5IUAIRw0IWev4uMnkDLxzbnDFhJz9Y8jpv6B1bKrfLaKYLA
+	ab5ZnH2dEAlp4+3cEtY/RhgTpG3CviQ=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=GUVwWhit;
-	spf=pass (imf30.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.97 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=nZ+niAtT;
+	spf=pass (imf14.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.121 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=BKICsEHMzChydgQDoP3iDniT4oGisoRFzVJ+i3X5FBY=;
+DKIM-Signature: a=rsa-sha256; bh=rbYPSN4C0dxCtfz7JP8Xi5tJhN29Ap9bYg/0LBNC+pg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796446064; v=1; x=1797050864;
- b=GUVwWhitT4NUsQgwCmjjSseIU8JRyYSbJFDFojpSf5BIQRDh+wrvx23C2zya3KjBCQEvUTv1
- EvawjsSwgOqIvzI2Tua+0m6NewMbALfOSjSTNOVO/BXZDiItPxNot00YFIuIT60pGAoFvsTK/yp
- mRq5QLsRs77s4jlsBpUb5gMo=
+ t=1796446258; v=1; x=1797051058;
+ b=nZ+niAtTsunQOYNLETHG453XUHQWQsMRP7qugo08+bUsc5QR6BK0wI6mrb1RZHTjNsR1bSnD
+ deKVlNthvpa2jtv97UBmQfixxfPyYmXQTL+t8dRaaLYVi5FKF+VDabFB7+47X/bvE+2vFOuJEiN
+ jYoFHZ2G7kgHRFT4pHx3Ea7w=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 56c307d52ceba04b;
-	Sat, 05 Dec 2026 04:47:44 +0000
-X-Mizu-Trace-ID: 56c307d52ceba04b
+Received: by smtp.migadu.com with ESMTPS id 866b2e08b93ce4ae;
+	Sat, 05 Dec 2026 04:50:58 +0000
+X-Mizu-Trace-ID: 866b2e08b93ce4ae
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 4/7] mm/sparse-vmemmap: support PMD mappings spanning
- sections
+Subject: Re: [PATCH v2 5/7] powerpc/mm: remove radix-specific vmemmap PMD
+ overrides
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <sashiko-outbox-251033@kernel.org>
-Date: Sat, 5 Dec 2026 12:47:24 +0800
+In-Reply-To: <sashiko-outbox-251034@kernel.org>
+Date: Sat, 5 Dec 2026 12:50:37 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Muchun Song <songmuchun@bytedance.com>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -83,24 +83,24 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  linux-mm@kvack.org,
  Chris Down <chris@chrisdown.name>
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <0E9804EE-AFDB-4FA0-8107-1348A4A0FEC0@linux.dev>
+Message-Id: <5A9EE026-3EF6-4013-B77A-F5D53E705D5F@linux.dev>
 References: <20261205032627.4745-1-songmuchun@bytedance.com>
- <20261205032627.4745-5-songmuchun@bytedance.com>
- <sashiko-outbox-251033@kernel.org>
+ <20261205032627.4745-6-songmuchun@bytedance.com>
+ <sashiko-outbox-251034@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: jsc7a9smf3mp4tgywp8oao6yssnwhsb7
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 29ADE100010
 X-Rspam-User:
+X-Stat-Signature: z41sbjgc95zekjrstjbsdsnj9akimyq3
 X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9C9F380007
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796446065-855624
-X-HE-Meta: U2FsdGVkX1+d9PRSkyCB0KAZ2kWJsmrn3+FfFEyAPmgh+SLLBX1cSZQrdMTe4wGSRX2LEoVnjj5rQKVKOH375JGcyx6448EwcfkfE0LsXdZtc8FM5EM2XErJbKtQ0VdAA65/nBgLkk04e5o3G1dbn+BUwEuU+KJs6keO4GCXB3061K+wEcTma3/anuY82dzF6qtC7DDDIfr/kq1O6QkOcEuzNFQft5QYp4aWmOX8nbWkswYjT9rxjTNEWh7N04k9r0/KyNMuKElgaGuzlzMBa3iSw78x3UXvSNxY3PRFj1U2m9LHyIJ2CTsekpe1Cq0wl2juzg64Sjbcmn/A8iUUjHXc6lngy4PjaZC2LWDBZ2e7Za+3Hcf8mdZB3fP556KNGKASiVbZoIckB8SHrG7z3qGXoyIYjyrj7oV1yJYqLKpk6lp3VxhtiYIYfHkdOLXDOqBMeSbGqXsEj/Z5xrRCKn0/MH34OdlkpjGvdKW/+qivzwR+rgRlLLMsQrx/LStvpX3Vl8kBJF1nKbeEsqvJRll1TPVZ4LvHOwPNM3h2LGYa4g/OcH8D1DgGjmclgwnkd1dzc5c+ltHexIzlxAa7EZiPLYbYG7rUuxUWxjENB+Pex4oxEacHkjVpsY0qoEEmHHm05vakd7X7ycSIjFPOW/NQTBATqZYlkoEezIk74MJRgw3L3H5aFlDhrws3SFzm2U379RZveNbdxcKY0mYSSmeAah7X8TTeuz45tBnXMwUe9WzmKA5GQNhgjVy+dwQ781mLJgJdE8XJjlmHsRxXJy37j3EBUZwzpL3+O5MlgR0gGGTwvsBYlsvMw2kE6zpT/iIx/A/AMlz/SXF2I83K/aFGW9kRfXUh9ksJpO54b5bpbWjsIp4n13rTatSbQ/mqnRwuD4UDhY4eF1Fpkjz84C0iwmfagpUN+PKbAERtIgXp4jbaQxq019qpVDPPdeINzTIxxlSlRmO2k+MwB2g
- WYMCb0+e
- peZvnXOIbsdDnOiAEZCwveoGdKpXaMO4Fv0iUe+qKQ9zt+a1Lw6OErgTqGtu+aUyGQSeBWX8pIfRGFXbcVAv4C0Tv6Pv9gnjOd/r2NyCfPt6aiWSigT2JXA++CNXtzI3bIl71YdxIzG7O2Jt51mnhMwg33LGZBGQn9E3kuN+VDuqsbqolH3weWO98h+Q9NS7/Z1Jt2cw2EGdMj74qmA5F9hjNRH9DY3T3EF1kLFJRaNTL8maUy7N8k6rElIOJoazhvFtHvzVlXTrqf+PnSv2bugCQrzzgHorGNnQzGcPDDUJ4txzbTymBuJnVo7RmvRm3kk5G1Wg4jNvincdfd97HexbQsBGC5HX83DhsbzQGn+ViZEfhPXFVrP5G5Z217U+JFotvwoZLO6gdYoSAmIk0LXKhxGHb9HeeGyhPUX4IcyW8OoeD9vddnXhSUykDUfAJwSlJ5OSabE4s+7ErT1lk6n58Fzr6TybUjZ7pgsfXaSD6HSqham19Gp02RrAuhETE4x+x4UilwTpqunOkbgSW4dm0PUkPtPEooUK0W8SMbxGugSb+cYOtJYuhz7H/1uIjsnny+QCvmUWx3e6NaN4tszGG0J0EkqBEckR7wRIzro6WKY1nTTUGfxt5kyh4HfBukyIGQo19nAicDA3dc9+Sgt5IxA==
+X-HE-Tag: 1796446259-590141
+X-HE-Meta: U2FsdGVkX19XEH9XTMLi5eNb1HbwlkOgk1fBUhXzZfPOvmudNWRMn1KrFHWGQoqUeAY6lgqoEYraNPPlXycOInP6lPHnjrdF4OAi12QhtwO2Xgt+isogGglHHKvjjmGFzigjWoZpcZxQXg8FgC3gpkAaqySLBPq/m/KEqdL0Q6kvnEISA0No4t0+4XAqykiR3oIdk3JNn1Tq5y/9LIcuuNCDbzmmI3fDa4l4VgiOIojQKhHbDDXicbtU262ikllchE7smfmprGLjANxvxTbd35cS193PfRSyoCW6ITvGFfLUi1iJJCjt/atAf4NYeb6RsAMoDzGM4F/bqetHyDDtbvI0bWg/ysJROGQcJLk1Tep78nZl40HrcDqS9935WxO37OwW/pMjtqSMUVo6GxNb3sq94owzUc2ZFGItzoqNi5cWDdzIpJdqs4O2mvl+v+YZMVXaWhOB8DUDeIzLRsFw/CLwKWg+FeTRuPfyHdQq5jUtfySGGG93JHU4VbHgl/hhvVXR+rbJZEKl1rtKW7QBsJWNZay3K6x2x2FEYLLW3WolU+RpXto8AfYTe1H5oZr39W2ts5ZBSsp+bL890/ofFD59xA62NysSKWNxm+xIOkc6L8r1wOJwZ4Yrw2jmxl9YVOulKpoBxS/vqq9FIm7cZD3AkKOJA1DiyUAe3Y+hgC6/8rlrJDj36C7cTL6OGw1MTybXs/paoYeVBQnTi703rNfOFciZ9hG76oxQOAW7xHdKN7u1B87Y3DBe7Zws3Ct1x5033ZTvSuVTrzDkPS3eTOw6L6H639QwJAm2SpnmC60DgYwTV9yyn00fs2VIohLMbo+wR260SJvfRaIU+zv0I6rKtugnSf6j2XkDtn74L/KYUnnR+7xpr8n5Ztq5aVs+/6koPPNdfVbp03Ac5M15NtBBuYZBwzFziI7XpvPH6PVyjrjzmA2pUYYBVCal+wjsIzGOBxT06dwKJlw2FzH
+ cLArbUOe
+ Zj7h5ks1nwyS/Pjlo0ssrA7Flam3jI4dUQSebPGXYjgztEyfHWjFCVgVP5jkXqlgms9kt18hN5yZL5HfYapNoDG8dbS9509x3Y1VcsxIK+vxUxhHqEgW0aU5v5ZpBX69RH64iAeqMKcrCjj21vP0izre+B9sz/+VPKeExtxDSCcjVkiwjMGS4Y6qHvm9IA7hVN2sBxUDGoclksW9I/vYT2LmwC7h4HcBr4WIoOTxC/ddrmwfj+3sDyCCeG0O8nvhb9hX2mC3y4S0XF+uU731YTQhdYk6K/bRe29uV/17AAdT+vyLvHzvM3QQVqP6zl5b1jgzKWibiGu0e/fNhhU/dODXP2zxtylLbzA3pRCHsztjBS8LhawpAMWfrhqsgqxRPdTZzIDcGT85BZKGns/PxLajwu6Ire3PNA2vY+FqZ6weCSq4tzkjNrZDD010jvjVrWuSB/glMlc5MOdzj8M3ZABvkWCwqEN1Tv394htHkdgVgFUnl8cyoWRRWie7D8Cy3owMOcSm5R3KjEuM4xWaotsmCuj0KlTglXweNlveuzruma7zB63f90vuUi1BR71sGv6+h38xS1X1JudfclY7wy7eVy9g1SkFthPt6492fOHu/m7M0Scem0BunHC4NmUdFzoKIfAW3m76bFoD+Qk+BQxMANg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,108 +115,90 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 >=20
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm: vmemmap_populate_hugepages() omits section size in
->  existing-PMD guard
+> - [Medium] powerpc/mm: generic vmemmap_set_pmd() triggers =
+DEBUG_VIRTUAL
+>  WARN_ON
 > --
 >=20
-> commit 55f747691766c81eafac3af7d218b9f6c570e480
+> commit a9504cd665757ddc46e5e09b6e4346110cc1bfe2
 > Author: Muchun Song <muchun.song@linux.dev>
 >=20
-> mm/sparse-vmemmap: support PMD mappings spanning sections
+> powerpc/mm: remove radix-specific vmemmap PMD overrides
 >=20
-> This commit updates vmemmap_populate_hugepages() to reuse an existing
-> PMD vmemmap mapping for an HVO-capable section and disable HVO on that
-> section, warning and returning -EOPNOTSUPP only when the section's
-> compound page size is at least PMD_SIZE / sizeof(struct page).
+> This commit removes the PowerPC radix-specific vmemmap_check_pmd() and
+> vmemmap_set_pmd() overrides in favor of the generic helpers in
+> mm/sparse-vmemmap.c, and drops the per-PTE ptesync in
+> radix__vmemmap_pte_populate().
 >=20
->> diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
->> index 9bcde4f695232..2dc0b3533c3e6 100644
->> --- a/mm/sparse-vmemmap.c
->> +++ b/mm/sparse-vmemmap.c
->=20
+>> diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c =
+b/arch/powerpc/mm/book3s64/radix_pgtable.c
+>> index 63f369d296b47..f8217de00bff3 100644
+>> --- a/arch/powerpc/mm/book3s64/radix_pgtable.c
+>> +++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
+>> @@ -978,31 +978,6 @@ int __meminit =
+radix__vmemmap_create_mapping(unsigned long start,
 > [ ... ]
->=20
->> @@ -492,8 +492,23 @@ int __meminit =
-vmemmap_populate_hugepages(unsigned long start, unsigned long end,
->> 				return -ENOMEM;
->> 			}
->> 		} else if (vmemmap_check_pmd(pmd, node, addr, next)) {
->> -			if =
-(WARN_ON_ONCE(section_vmemmap_optimizable(ms)))
->> +			unsigned long nr_pages =3D 1UL << =
-section_compound_order(ms);
->> +
->> +			/*
->> +			 * A naturally aligned HVO compound page =
-covering a full
->> +			 * PMD-sized vmemmap range cannot share that =
-range with
->> +			 * a neighboring section. An existing PMD =
-mapping is
->> +			 * therefore unexpected.
->> +			 */
->> +			if (WARN_ON_ONCE(nr_pages >=3D PMD_SIZE / =
-sizeof(struct page)))
->> 				return -EOPNOTSUPP;
->> +
->> +			/*
->> +			 * A PMD mapping from a neighboring section may =
-also cover
->> +			 * this section. Reuse its ordinary vmemmap =
-backing and
->> +			 * disable HVO.
->> +			 */
->> +			section_set_compound_order(ms, 0);
->> 			continue;
->> 		}
+>> -void __meminit vmemmap_set_pmd(pmd_t *pmdp, void *p, int node,
+>> -			       unsigned long addr, unsigned long next)
+>> -{
+>> -	pte_t entry;
+>> -	pte_t *ptep =3D pmdp_ptep(pmdp);
+>> -
+>> -	VM_BUG_ON(!IS_ALIGNED(addr, PMD_SIZE));
+>> -	entry =3D pfn_pte(__pa(p) >> PAGE_SHIFT, PAGE_KERNEL);
+>> -	set_pte_at(&init_mm, addr, ptep, entry);
+>> -	asm volatile("ptesync": : :"memory");
+>> -
+>> -	vmemmap_verify(ptep, node, addr, next);
+>> -}
 >=20
 > [Severity: Medium]
-> Should this check also reject an existing PMD mapping when the section
-> itself is at least PMD-sized?
->=20
-> An HVO-capable section is always section-aligned, so when
-> PAGES_PER_SECTION >=3D PMD_SIZE / sizeof(struct page) it owns one or =
-more
-> complete PMDs and cannot share one with a neighboring section.
->=20
-> On x86-64 (SECTION_SIZE_BITS =3D 27), a 2 MiB device-dax mapping has
-> nr_pages =3D 512, which is smaller than PMD_SIZE / sizeof(struct =
-page).
-> An unexpected leftover PMD therefore bypasses WARN_ON_ONCE() and
-> -EOPNOTSUPP and silently disables HVO instead.
+> Can removing the PowerPC vmemmap_set_pmd() override trigger a
+> CONFIG_DEBUG_VIRTUAL warning on every PMD vmemmap mapping during boot?
 
-This is expected behavior. Because continuing won't introduce any =
-issues.
-Why not keep going?
+You're right. The bellow diff will fix this issue without affecting =
+other
+architectures.
 
->=20
-> On a multi-PMD section (such as 128-byte struct page on x86-64), an
-> earlier PMD can already be populated via
-> vmemmap_optimizable_pte_populate() with PAGE_KERNEL_RO shared tail =
-PTEs.
+diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+index 2dc0b3533c3e..eaaebb9746b5 100644
+--- a/mm/sparse-vmemmap.c
++++ b/mm/sparse-vmemmap.c
+@@ -434,7 +434,7 @@ int __meminit vmemmap_populate_basepages(unsigned =
+long start, unsigned long end,
+ void __weak __meminit vmemmap_set_pmd(pmd_t *pmd, void *p, int node,
+                                      unsigned long addr, unsigned long =
+next)
+ {
+-       WARN_ON_ONCE(!pmd_set_huge(pmd, virt_to_phys(p), PAGE_KERNEL));
++       WARN_ON_ONCE(!pmd_set_huge(pmd, __pa(p), PAGE_KERNEL));
+ }
 
-False positive. Struct page cannot be 128-byte.
+ int __weak __meminit vmemmap_check_pmd(pmd_t *pmd, int node,
 
 >=20
-> If a later PMD in the same section hits section_set_compound_order(ms, =
-0),
-> sparse_add_section() and memmap_init_compound_page() treat the whole
-> section as non-HVO and write to those read-only tail pages, causing a
-> kernel write fault.
+> The removed override converted p with __pa(p), whereas the generic
+> vmemmap_set_pmd() in mm/sparse-vmemmap.c calls virt_to_phys(p).  On
+> PowerPC, virt_to_phys() runs WARN_ON(IS_ENABLED(CONFIG_DEBUG_VIRTUAL) =
+&&
+> !virt_addr_valid(address)), and virt_addr_valid() requires =
+pfn_valid().
 >=20
-> Checking section_vmemmap_optimizable(ms) together with
-> max(nr_pages, PAGES_PER_SECTION) >=3D PMD_SIZE / sizeof(struct page) =
-would
-> reject unexpected PMDs on full-PMD and multi-PMD sections while =
-keeping
-> non-HVO subsection reuse working.
-
-So I don't need to do anything.
-
+> During early boot in sparse_init() -> sparse_metadata_init_nid(),
+> __populate_section_memmap() populates vmemmap before
+> sparse_init_one_section() sets SECTION_HAS_MEM_MAP, so pfn_valid()
+> returns 0 for p.
+>=20
+> With CONFIG_DEBUG_VIRTUAL enabled, this fires an unthrottled WARN_ON =
+on
+> every PMD vmemmap mapping and panics on boot when panic_on_warn is =
+set.
+> Using __pa(p) in the generic vmemmap_set_pmd(), matching
+> vmemmap_pte_populate(), would avoid this regression.
 >=20
 > --=20
 > Sashiko AI review =C2=B7 =
 https://sashiko.dev/#/patchset/20261205032627.4745-1-songmuchun@bytedance.=
-com?part=3D4
+com?part=3D5
 
 
