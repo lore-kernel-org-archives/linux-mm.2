@@ -1,92 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63948606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 15:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFB9F606A336
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 15:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cN9601nK
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TjIdD/fu
 Received: by kanga.kvack.org (Postfix)
-	id 7FA136B05B4; Sat,  5 Dec 2026 10:30:43 -0500 (EST)
+	id DD1506B05B4; Sat,  5 Dec 2026 10:35:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7A97B6B05B5; Sat,  5 Dec 2026 10:30:43 -0500 (EST)
+	id D5AD36B05B5; Sat,  5 Dec 2026 10:35:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6BFDC6B05B6; Sat,  5 Dec 2026 10:30:43 -0500 (EST)
+	id C710B6B05B6; Sat,  5 Dec 2026 10:35:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4FDE56B05B4
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:30:43 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id CCBBD140589
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 15:30:42 +0000 (UTC)
-X-FDA: 85510316724.06.F7C9C33
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 28BEC80018
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 15:30:40 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cN9601nK;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6DEA16B05B4
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:35:55 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 000BA1C3BD5
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 15:35:54 +0000 (UTC)
+X-FDA: 85510329870.29.E7D65BE
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 99031100010
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 15:35:52 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b="TjIdD/fu";
+	spf=pass (imf14.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796484641;
-	b=ctGu09ERZTzHoa1raw2WAZvHdFYtRLRNn8BVTKW2ExrCle+R0ahejqvxPC1vaB1g8ZeZX2
-	aEh0q4whGMn3YHQWt66AtEr/FboIJKmojNtPqe/UPBAq+PpgRIZzOFaDk2XCqxpLGq1A4w
-	LEh3CEnOIUdOiI7PlFc7DBDozelw46Q=
+	t=1796484953;
+	b=FbCAlFUv6PbxBAMyS5tpaSY0VemAwF7F1vsowTCqGxCULJFxWcwzkd5/y4ppHPrqrVJTJr
+	n7chGe+wXb1/vGHIeHCAaWlEsq1BUv6cGsK8LqRs0/3E/znj692KKO9+IMWP33/cCz7GGT
+	RXi2ZsGGWZ4ztIfSrTuDIBkKUWgvAis=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796484641;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796484953;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=l2XnU1annf1ssT+d49AcSerPRcWLITuCNL7qq0hzfQ8=;
-	b=J81TXnxgsLG/PZySFpy0dZkmBD7OjKTaN3iFT5JtSHt/Pp9gpkPORTwfVKHwhC2UbKRSXN
-	bKcEe0RV8tATFp3N31PmBVYyr0eCEBltEOt3ru+Sslfzij6tsqhkdq8p6foWAAaZ3EP9KL
-	0v1uq4KyN6Uoby6ceXebq5DmZighFZY=
+	bh=Mq7a9PfFm4a9SIJNhgtUfEWws9u5jDGj3q9DpS0IcRM=;
+	b=GtIR7qh5+GgY1R0ygbkMlPQkPJe/YzfUVq8CvUg9fvKeecJoQRHaaOYqr8RN1BEDGP5eYM
+	silGiUfKfsnHumInc3/+x1ykMAwTLcROgpLhyGj4bNquuMPMY8PzlL8nnO9M9hDMksJ7yl
+	/R6HlAmHUtqeeZYLDyxwI8ZCf97hHFs=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cN9601nK;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 60D13611D9;
-	Sat,  5 Dec 2026 15:30:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A96831F00936;
-	Sat,  5 Dec 2026 15:30:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796484640;
-	bh=l2XnU1annf1ssT+d49AcSerPRcWLITuCNL7qq0hzfQ8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cN9601nKAXpAFEW/LGBZMqtSAKMjzDErvKukwuFtgJ1rOYKdz3f/8TVbY/N25qP2P
-	 KkoEMebzIdJZpO/6+Kly416uwHg29h4IGNzMiXRlJjcNEPDhZsOBQVMDM3NGM1IY6W
-	 Sbm1VettWk3/+tyYrC+5Yd2hbb4D7drajTLpxckiuc5RmADQLUzkL0wrhwVJCVFeXR
-	 r8FuO21OsF4oMpJbtHw9FeUVHFHkkQA6UwW2dxwjNw5Fke47XlTmeSVwBCq8giARBs
-	 GV+uzEvvMAzp/4FSCy9TDhfh6mDWDJyj01g+B0V8If+pqBb4TjNKSp/x87DTD8+5is
-	 Sc8HwMY777DzQ==
-Message-ID: <sashiko-outbox-251698@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/5] resource, kunit: add test cases for
- reserve_memblock_reserved_resources()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ayubjon Qosimov" <ayubjon@amazon.de>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Mike Rapoport" <rppt@kernel.org>, linux-mm@kvack.org, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
- Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Paul
- Walmsley" <pjw@kernel.org>, "Huacai Chen" <chenhuacai@kernel.org>, nh-open-source@amazon.com
-In-Reply-To: <20261204-b4-iomem-ev5-v1-2-ccf26a176cf6@amazon.de>
-References: <20261204-b4-iomem-ev5-v1-0-ccf26a176cf6@amazon.de>
- <20261204-b4-iomem-ev5-v1-2-ccf26a176cf6@amazon.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 15:30:39 +0000
+	imf14.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b="TjIdD/fu";
+	spf=pass (imf14.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796484951;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Mq7a9PfFm4a9SIJNhgtUfEWws9u5jDGj3q9DpS0IcRM=;
+	b=TjIdD/fueSGvsjP7Y5o+Cs5dOB8CK+Wtt45ButTfpzzhS42omrfSo2bBZrTakady6RAadt
+	se872wTNOfuwEpyJcC3FGkc3eMReSYXaVx//VkvGS2021+MXWjJ5yryKEgagL/YMJu4DAn
+	9d4sLWnKVOQvXvw3PxFMGgvH2PBzJpM=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-551-uHHmGOFmNYK_kfmuumqXZg-1; Sat,
+ 5 Dec 2026 15:35:49 +0000
+X-MC-Unique: uHHmGOFmNYK_kfmuumqXZg-1
+X-Mimecast-MFC-AGG-ID: uHHmGOFmNYK_kfmuumqXZg_1796484946
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id AD03F19560B3;
+	Sat,  5 Dec 2026 15:35:45 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id B1CC9180054C;
+	Sat,  5 Dec 2026 15:35:37 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 16:35:45 +0100 (CET)
+Date: Sat, 5 Dec 2026 16:35:36 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH v2 2/8] exec, cgroup, prlimit: prepare for group_leader
+ resets
+Message-ID: <axQvSHPDwnJ2rH3z@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-3-mason@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <20261204233428.14861-3-mason@kernel.org>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Mimecast-MFC-PROC-ID: UhEA3-J7pAVGrDyZcHtXjO9BUhj9kPKonuOT1OF5qkY_1796484946
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 28BEC80018
-X-Stat-Signature: 1wtaht57x4kkho9akfi9mwh679nauikj
+X-Rspamd-Queue-Id: 99031100010
+X-Stat-Signature: qfwmkn1uy5isjjz7p9kpw89b9u7xwqu1
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796484640-306880
-X-HE-Meta: U2FsdGVkX19tZuia+WiSrMDL57dP5RvAH/PMBGGJwFyRPW8Qg16WUsvpq/xVagHV72ZAU05o27v3HRrERLvO4O2s1B87Puh7FvqCi9Nhj/6IN8mei4jw22t5HP1SmAstCAAt1zcv0AU9o5UXiEufLzaaPnWutMZcuraUIGgBfrHUXVGEGLxCp219HCBqBbbeHSOd5L6fArHcAijfpoi3u3g/sFJbJDrFLduWiMnhLQJw29V98tW9zdng4cMZZ/pAFW9leaRz9OIkSdLWI1sUAsu12PRJyrbyROWsXUVw5+nn58eXgWqdxp4ZbbZZIX5r1zD9Lm9LDo1YRUmzBgyJd99aiLhufSsCSNYNbpcsaLtGAsYYPUrWnHuElCz5vQUN7TrQBg4z4w6s8j71KE4igB58exZvEoRonYglJ3l2U8G2KSvG6/163B+t3SLjCuAKFNgXtv2WzFdZAHH8ZR5mo5J63bnpFV2deapu3YB3NmIq1M49sdY8W3PLRXI4vwYLR8LUshLSrNgJRO30Cv7Ac6f80PMf279baUl8pQQ+jgswQfji+6/5BjZfQcASXyZwOVeUHNxD3JynuShz4cqCwdlvcrEzGXIf7eq+euHFvuttVhx4YmrppXFSg7z9+sj2DuARM1DiaVhIQa22kxDdgsr+5+9BZv96z/gjx780XeSDY+1kP6Q+ka4WzceSoJeT+QaZyozPdjhZ2MGrlmvSoXrKzZh5nvmREVGVFhSqC7AGiVvNEs8h/pfUlKBGIK1X+AWc6AaoLonOkVhtFYNzGue1uFrMJeWl4Ca7Qv/K6ypjFmpssMwa2JEJ2dBJG1eWtQi8Ws9F0sHJ8XjhGIWRIQQ1+9l29jdC3bkpCF4FsnjXGvdpFJHTkj6i0KuExZKX3fG4FyVyKIypuqcQIVSztc+6B0U5zFJNKbZ9NLM4+HTN0CcDNHMmuTItUtO1fRTeuz5cMJDeBO2KrJqNW4c
- YcUdsZi0
- +9b63fY+0YZ5cgovIcauuK6U1e5sWlIoTY/J3UVapHBVJmw6Smiwt0BXfJYykfdDmv+QQchBwja15DFqmovaSA+jQnMLJ5vKVO3yjxblrJHDUEQWnTEUDezqAfQDjDo97DJHzzIhpOuYWWAmZXlQJcGIpIlsBdqYonr73wJitXCeclZi3F42e0u2/7lYls98bfYjg9W30UIojiKEs3CK4xXIG+77ej5e39o6/iUVHeErKCZls6gj5s+Tb9+hCwHs+lkPn/igCyScwC8ifCwW+wEh8bGt1KO7iKkpPsbWihTHLl/RcxO8Eud8pAgyP11QPzEw6Dkcy2NWfI6ttiL9vIJ/yyQA2llVINmFqPbDz6m96SOvRj8wbP9Sgw339TqOBGo9fvZ2Bl+DZLsIZFCBMGYpexo9hUQ8+qpw1gVVk5ClPWQS6E0vy+g6HbBtKSpUxILV+ZLF0upjNwwCuO3eH7+MDoIhBNjgZ1fUmYf6cpZ74zWjHG0Nmd6n373hH25MEGbydmx2XSEYN9yQXDC0Kcw/SYk85omeGJHQWlg+2MsJf5Jodu0WBwoNdbrn+ZVmGR2QBHgG386zDHu6dfc1VK3xItCC1a2qUf0qFTsKUet4ige72TvRWwFv/kqlZhk8FDZNLTqW7GrATAZFnyjZCUQGkg1ng4k4pvANQ/Oq/0cd4tpeONn1w9sHifqNKjpbFaH9i4YR2x3SZYwJep4J458lSF5UgIxFEhwe6I0XmZgjZJvcPNWOcd9WkqoVCx/VF3Ear2XWJt7Qsc99IfEWq1679js78cVUwwT0lRQPShxVtc2Cv2XFoBLPd/t+tZvCga3STSQfClcGku18=
+X-HE-Tag: 1796484952-771019
+X-HE-Meta: U2FsdGVkX189XYrMjeULuJr0yfzppbr8XL+gRUDVuQRImJ/ZmanGHST/JV7LqDNugR9BgDYddeOfON6RXZcuuWYKglfEIcdHMS9xiWwN6A0zmLcGbSCFfTRwg30qJMtiijm0BTlt8U+KIGnmC9fCrAMwFtbFj/2J97vxSyLCRlJvbbHxY44KFNJu79CG5wXqGUZqv35e9jCGD5yE+pks5jmMD75MJsjt1WxHaerO6pAn5Fpk3YJD2SrXmoyuq0GU5XUvxmEDurz7Xen+hetM73vMcH5LI6XMyYD0MLXaojN4jySZaPed8WEZJZ1gjZTZsCI5LEsuk5KgRDNv2QhKT4qZQ8/xsd9hEHScEkw8YNaPIbqJ/bcnlcWQ2n/RZK7zxSuVxzVtCpG244fUTgzv2bc1JvewRni1WE1wvGnS5sr55iF7n9roc4ksUfJzojBTiRWwVoF+1eDI/uC4ADLzC3Ls0dRoUUzt7dEwXQoJvMKDCwsJoIOtgZNvx8qE9Tl4TPWNKaSJPPLxMrnwon2tTMx5I/BdoTmdm1gzsmndYuipp9B7c98ia0hwrs5XafZ8ooTnt5o7hne16eit0SxJhZUMFja65h5k6l3H/OdXLuQqCGEoy4nmOyT+7/zIHh6TiL5t+7xoogGW6Fyc/ZEYCCnhfbpm4CODOhTITuj7TP+6l4Tp3+PSv0zRr+mjyqBd0xQIsWv2WqxiLqPIWOvfKW+crNcve5CKNSrGUP0E+ZgmrLdwQMUPw50KwXoyqWpJHImFKhwjN5uIobazWqVzWW1U7TGz/NgLBAk4eDtB/j1kUCyX5R6K1oYPAUUl1UxLu9QALOdMfo/iQl3aDAl2fGYa6zxm35gaK7m2pTU1tyEPjJ2C7t50BpFp6o2JFaH+oScwCiw2iOBvPaeSfN8d6hTqPlvoExq4cXqWPygD6xEmgANSQioJA8I7TIL0NOloy25wAoESRfGi+bzZhww
+ OCP4OXro
+ dvKCMXCJElY2mzjPy55jkpSlPOMZAP6DeVVdlPrbBxR+dDSZqVKYXboKAftF/4O/z542mNte2n55FYPZSG/ya5GboPchgFa5uSGZb0pTli2e/toYIIejo1jOsNx0hEe/HuCJYyVNQZHrf6mT1xEZXwAVHHsnXlGwnfvb/kC61a10LF8VkUJWUEIlE+u6YpZUVXkWe4MxhNgpicIy/t2FmKD/abPvZczyitCJbOvCxYDp3jjDxQsvXg0w1dEamQj44IEVuQNUe51d0n+xVrG6WJDYuW6N42QZQeuJlcqTjEjjJdd6AK13ThPWLDqYESf0qzScdxxE9hTdxKr8wRQ85EkS8u/E+IvcUsbpfbkXRwdaVsEoGjU2a8R2r8abCHkLJMd9jl6bjlTnb5AeZL0YuKvlDh8XTHBQp/GAlIa869791+ZVGdTnBJsFDJuIQ/qmId7qxsrgCVXjlrvBycA1PbL3HA4RNwW+v+G2BSYI5b+exeM0TASAq5CinmsJV2FJxCz+vdl216y8AHBdREcD3luUfecNFBKH2uqC4NLLPXA9cvpvkWTQSapFWMeSDjISb0TPjnOx9pXSELof2ov/zIoA6sQ38XQgzXaQ44wR7F7ehN5p2vKv4FjBXV2Y/OWrQVXoH
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,64 +119,52 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] resource, kunit: unused reference tree a in
-  resource_test_hint_absorbed()
---
+On 12/05, Chris Mason wrote:
+>
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+> @@ -3075,12 +3075,12 @@ int cgroup_migrate(struct task_struct *leader, bool threadgroup,
+>  	 * spin_lock_irq() implies RCU critical section here.
+>  	 */
+>  	spin_lock_irq(&css_set_lock);
+> -	task = leader;
+> -	do {
+> -		cgroup_migrate_add_task(task, mgctx);
+> -		if (!threadgroup)
+> -			break;
+> -	} while_each_thread(leader, task);
+> +	if (threadgroup) {
+> +		for_each_thread(leader, task)
+> +			cgroup_migrate_add_task(task, mgctx);
+> +	} else {
+> +		cgroup_migrate_add_task(leader, mgctx);
+> +	}
+>  	spin_unlock_irq(&css_set_lock);
+>  
+>  	return cgroup_migrate_execute(mgctx);
+> @@ -3103,12 +3103,12 @@ int cgroup_attach_task(struct cgroup *dst_cgrp, struct task_struct *leader,
+>  
+>  	/* look up all src csets */
+>  	spin_lock_irq(&css_set_lock);
+> -	task = leader;
+> -	do {
+> -		cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
+> -		if (!threadgroup)
+> -			break;
+> -	} while_each_thread(leader, task);
+> +	if (threadgroup) {
+> +		for_each_thread(leader, task)
+> +			cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
+> +	} else {
+> +		cgroup_migrate_add_src(task_css_set(leader), dst_cgrp, &mgctx);
+> +	}
+>  	spin_unlock_irq(&css_set_lock);
 
-commit 1fb74f6da0b7f065e68520a5d0823883c99a3f51
-Author: Ayubjon Qosimov <ayubjon@amazon.de>
+This change in my TODO list, but for another reason: avoid ->group_leader
+in next_thread(). I'll try to send for review. If it can work, then at
+least some changes from this patch could be dropped.
 
-resource, kunit: add test cases for reserve_memblock_reserved_resources()
+Oleg.
 
-This commit exposes __reserve_region_with_split() and
-__reserve_memblock_resources() to KUnit and adds an init-section KUnit
-test suite in kernel/resource_kunit.c to verify hint-based resource
-reservation against reserve_region_with_split().
-
-> diff --git a/kernel/resource_kunit.c b/kernel/resource_kunit.c
-> index 9eeb2b1a85c01..75d7a92a23bb5 100644
-> --- a/kernel/resource_kunit.c
-> +++ b/kernel/resource_kunit.c
-
-[ ... ]
-
-> +static void __init resource_test_hint_absorbed(struct kunit *test)
-> +{
-> +	/* A range that a child covers moves the hint onto that child. */
-> +	static const struct hint_range root =3D { 0, SZ_64K - 1 };
-> +	struct resource *a, *b, *pre, *hint =3D NULL;
-> +
-> +	a =3D hint_alloc_roots(test, &root, 1);
-> +	b =3D hint_alloc_roots(test, &root, 1);
-> +	hint_add_pre(test, a, b, 0x6000, 0x6fff);
-> +	pre =3D b->child;
-> +
-> +	__reserve_region_with_split(b, 0x5000, 0x5fff, "r", &hint);
-> +	KUNIT_ASSERT_NOT_NULL(test, hint);
-> +	KUNIT_EXPECT_PTR_EQ(test, hint->sibling, pre);
-> +	__reserve_region_with_split(b, 0x6100, 0x61ff, "r", &hint);
-> +	KUNIT_EXPECT_PTR_EQ(test, hint, pre);
-> +	__reserve_region_with_split(b, 0x6200, 0x62ff, "r", &hint);
-> +	KUNIT_EXPECT_PTR_EQ(test, hint, pre);
-> +}
-
-[Severity: Low]
-Is root a intentionally unused after hint_add_pre()?
-
-resource_test_hint_absorbed() allocates and populates a alongside b,
-consistent with the suite comment that each case builds both trees and
-checks that they match, but never reserves on a or calls
-hint_expect_same(test, a, b).
-
-Mirroring the three reservations on a with reserve_region_with_split()
-and calling hint_expect_same(test, a, b) would match the other cases
-and the suite comment.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-b4-iomem-e=
-v5-v1-0-ccf26a176cf6@amazon.de?part=3D2
 
