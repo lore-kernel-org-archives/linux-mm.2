@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 673CC606A339
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11716606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGVszPrQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEdNMeIt
 Received: by kanga.kvack.org (Postfix)
-	id 9F7F36B05BA; Sat,  5 Dec 2026 08:49:05 -0500 (EST)
+	id 2CC966B05B9; Sat,  5 Dec 2026 08:49:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D0646B05BB; Sat,  5 Dec 2026 08:49:05 -0500 (EST)
+	id 27D216B05BA; Sat,  5 Dec 2026 08:49:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8E5C06B05BC; Sat,  5 Dec 2026 08:49:05 -0500 (EST)
+	id 1927E6B05BB; Sat,  5 Dec 2026 08:49:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 73A316B05BA
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:49:05 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id CE1F11A05A9
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:49:04 +0000 (UTC)
-X-FDA: 85510060608.10.4B3C5D4
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 019626B05B9
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:49:04 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 8D08CA0139
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:48:59 +0000 (UTC)
+X-FDA: 85510060398.06.0E7B429
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 408F1A0007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:49:03 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QGVszPrQ;
-	spf=pass (imf15.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	by imf09.hostedemail.com (Postfix) with ESMTP id EE54914000B
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:48:57 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hEdNMeIt;
+	spf=pass (imf09.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796478543;
-	b=3Ue0c/razSOuSXjvB1YkbyK/pgB7QH88VfvIZ+ww9CjKXIP9YOqWWHf+bRJQ9iGSeTgsuI
-	SNfc45drjxOWjnrn4a+4V1TRf+u7yiZgjyhPSa+i13fBXlD5Re+fSMVC4ly57G5XVCm7cP
-	GFJebHl/XboHoSjrq27VQ+PwTqt9QDY=
+	t=1796478538;
+	b=tjRc+JMG6sbmzTW9sPQE5p1d2Hr7slUD1l9yOGlSntJ+volJImrCF7GPAYgyqUuTvA6Q0t
+	bEBET+l73jC7CCEGH282N9/255p515NEqJtIaHyv139bqAKivWhgnHcApQbL6qHoN/uB3i
+	+FKWdmwa8rIGd9bu/3s0nWQxfmVRUfs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796478543;
+	s=arc-20220608; t=1796478538;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EGWmLTmKWThv+jVpRNCD3OhHjfPMKknafP4+N8zI6Nk=;
-	b=nsClEPBVR9njOI5OfW8pMtSzrLhouvCRol//U48qWN7HAXl1AhgOREXSK/K4gyJS64zyue
-	8HcOD4c2k3MF5/loBzHM7lyfCjJzbgBDWaDYJ424a8ly1QjTIMixpiQOvGB0AFdj/2bc/0
-	gjHsnxHZnOSKWWpuhvAUZtTVM7OI3CU=
+	bh=6NEuYGm+P8pjizTpWjhV6+f7Ba6n+VRdDu2jFPl87to=;
+	b=JFY230jPzorjDNPodYbTrV92WzXVTKIvVXNcKRRV66D4cJL7GMyQxpP37SGww9HwxiVF/v
+	fhPtH+JwegfI+z8hRyInm9KyYqTjw74FILLg6CU4TyqpHIgRPurB4WJ1Oya4H4Icd0bPPW
+	Q0AJS2QzZ6+pfCMxmM174gD4/I03y7A=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QGVszPrQ;
-	spf=pass (imf15.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hEdNMeIt;
+	spf=pass (imf09.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 0546461166;
-	Sat,  5 Dec 2026 13:49:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 081F51F00A07;
-	Sat,  5 Dec 2026 13:49:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 76F72614B4;
+	Sat,  5 Dec 2026 13:48:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7CBCE1F00A07;
+	Sat,  5 Dec 2026 13:48:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478541;
-	bh=EGWmLTmKWThv+jVpRNCD3OhHjfPMKknafP4+N8zI6Nk=;
+	s=k20260515; t=1796478537;
+	bh=6NEuYGm+P8pjizTpWjhV6+f7Ba6n+VRdDu2jFPl87to=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QGVszPrQQ6ZVVhvYki6IUAt9PTUoPI+OH+SpHBaYxV7/wCF1oSogUPi59yXpTuQ8m
-	 4++xkBTsApNBpsxym5bKDlMCbxz0GANAl6B732BEWgSWM6Php2wt+eL2PqwOxPUtKr
-	 bnkxVPcPf2kEg9qyagMiOomP2G2FZLLzqtei659SXFcjNuVT5di9K3P4vXxD4tHW0z
-	 nBQYQC+1t62tNUiUNQMmk9k8Qqr99qa1A/6lh9opE7KRVSgpY+57T5/iymRSaEepTg
-	 6LI4R4sS3NKcgO8AHHoDqkrRf1E7wnJ05AAidILWvN5p7Ek1kzD/S7GzLAxTsK751i
-	 X0moCecXAaNMA==
+	b=hEdNMeItEsmmiB8f1hLTV/h1PYh+tBf8Kgjzt2NCqGomFyfytzOcze5qmlk/uynEs
+	 7HKyUSEi+mJM+3AOEy1FIOSJAKG+Q20lM0Lp+B00ASgs5UwUMzIXWfRKe3y9Q7+Sqa
+	 BfZoTwq9xEesqQclK29KfalxRqaEvlTtl+CCE/kja90fzL0o/JUDAUOgs9xZfOYeTA
+	 /K9gZ0ccg84P6rP8l7zqZPAs1J9I8nIgaYvUS7fvyu4loHwEHmCazQ0U1aiHik/9Zh
+	 ZIPKyQlDFp9YL7pBdtfDCRjk2QH6uNJatlInd0xs1DGgSgQkvn8SllN6gSAj5sjtxh
+	 oWeef3HLwuH6A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -136,27 +136,27 @@ Cc: bpf@vger.kernel.org,
 	vincent.guittot@linaro.org,
 	yonghong.song@linux.dev,
 	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v10 24/28] bpf: Register run LSM hooks
-Date: Sat,  5 Dec 2026 15:48:57 +0200
-Message-ID: <20261205134857.1870190-1-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context operation
+Date: Sat,  5 Dec 2026 15:48:53 +0200
+Message-ID: <20261205134853.1870162-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-25-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-25-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-21-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-21-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 408F1A0007
+X-Stat-Signature: rjrxtgdcmjheog6wdazidjo7ya146j9d
 X-Rspam-User:
-X-Stat-Signature: zjtx9bgnih9yjeqnfc7u4ipj86n8ftrq
+X-Rspamd-Queue-Id: EE54914000B
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796478543-163712
-X-HE-Meta: U2FsdGVkX1+hr1/CLsGz2WkincnajnrK63KA6QgOh1WmazEbdSxKGJwMN1euxCKmeQ9pGnQ53AIuQyOZI8b6Z+xV0piqWHNDgNcZewrJ+ZFPgpIicHPQ8St1nNe5xC+EIJ987FfxE59I9RKGnv61FxqDDNnCDYWkjNrj3S0ZcYlNhQogD2Pqk/AyX9HhTsQ2n/4pdmK6J2wV0b+/QvT2AedfgADGsCaQP7erXD1O1O2SY55wVQUG+k8zRLuRfjV8hsSR94/aZnVCxVKo2TdrldUnu4EAusIW2J+tWH+0NrwA0BVuBPk4zDu6P02CBRJzZYHYbYSy6lt2Kp5jIGruXF+m6gCLR1SXmIE87FZMsuPE9IhAwZqzSzzewJ/nyaCOOiTCwsqkuXeViia3E70pT6RTEBBk1tU0r91VyElC5IfBUFqyXjtBWUsNKT9KdbtYCJL3IbSN414HFZRuasNQxqbrf6ZoupNRBUmZ4MfCh/T2aKDkkDryEBbgLXLbaQlIFmnOl9XeQARlr6dBAuiOHI6jlmBXFAvGxNU3XOhd4daJtYG0jlHLTR5lF0TuVq5mQbe2RVWyLRSTR/eb9IHEU5kr7FAFlOo0dKMg2LvVTZP2QPG4rMQZBDSxcxu1ZBlBDplR0EE9U4R9ySyMRb/G6DhHd99VIL33vBRwgnHK/ySe6EpLbMMWX9TJMnSJKth7SrpNwDPyRm3blpDLRpS5LjwBUWUxkZBAINSBelTGN7vQ1zKqGQE4RCiMObLnYLRwZhEwLqmfcr3FgxDYPGrTHQgDWBmL++Wr3oHZySAG5cG5CPgQjpXnaqAT+ufSYE2cCsGZZ0TNJoa4OFMMUqebWk/7oGDHFlcVPPXnYRL27ow1nXj2kfPKwkd039dfLDvXX1oNpT9DQCmkPrDmpBsJ1WRswc0Eje7oavTyOV03n38wFCiJF/6P+LeEIzcFQKrWZ1qZmz3VQIXMaQuPHZt
- zRV5h11W
- MQP3Ngyi99NoTDutQ3EYtMVop1xGuxqwhJzOdhE90zHdg34Z37vtofyUMVazXHCP/Y7e077kTrKXSv89GhvDE4mcbi55/quh12gRiE8NrucMwSM9cxRYBmih0dAOEERLNVDgmUuGso6wIeiJTOMBH8vbJ+5KCkEPEO6gPnDn30/QLEAmXAT1Ni6gOW+sj5CCi0U+dRztYmvagUizNLeog8lMXjSSlhQOunH6yOpjH9wPLjZJCAwy8AeNn5XEogmJLAVqlvEvhDamBRgLWuJWb6gTWEQVv5sm2G4WXNiNfZoSypGJtH7rAXblFVCJj5x88uv5MfwStOSt3h1vJjm6sCEe68iHXkwr6n2ABY4gkk7U9wi3h8ijjX2BLiF5vUIrmep300e0DYbGAzWQWe4j38GLixbjRGQoAgEU12DNl4VXX/dP5GmJgxYdFMkS/zoel/453DdK+aLnQ30QWeAie8EMp7w==
+X-HE-Tag: 1796478537-401768
+X-HE-Meta: U2FsdGVkX1+2xdgQkBfoPpv1qKAcAZM6q9E7wray5+hXFqNuolPyRXU8tp2HjxY2JIBWNAPl7qu3eanL1UtnCnPHLAp6TqILSWbw5V+FolQ+XDQWpe/R2w/gYWITr/EqDa4kH8o6B0CrNh8dv+kE0QPojdfQUU3L4vJfbGuKu6ky+fTyrHk0D7XZ6kXEHVB2m3aYv5hXnEuEszu4uBRVXXTFb7RiyIEtiAG5RjD8zp0LzbYSiOPAprnk26vRuUE6lL2kxO6ax5QsxG10J/YQsywQxr/g9lXSJU6vlqmgIkOfFYnIKOLAWVmQcp5NZFb2ldKLWV926z0EssF+sItTNc9VYtFJFbKYzCk4RshsYsVVo2rORTCU2AwbfGQOgeX8tt6WzvkSlaOlkmi7kFmKvj8n88Qsv37Gj4IQop/wm6D6u3s2CVDonvirFtbdkkslXAnYolmqZMEcHepLS3/A/ZQiBsIRf1akoX/Or5mn5NzicPOIryHWZ8hBdTirEWiw0B9f7JD2yCMSXthyKiX5x0ZK28peO9TzEoHjnjuCNRTUzjgmN1TyhRPhFHSiatmHqe44/uoe9utBxl0kthfs5vghHra9NNdWz+G8Ktvv9PZoBH+Ia+EqjxkFSVbb2qZjwLnvykylB36LGuDaF/KIqj2H8WxgKYqTPGw62P8ibFQi0xSxoLnp1NolMUuqRUPbqVCXB3sLfi0uXVwjfV0KwYhXwr7auWDjstxVLyyxBQIswBoqT5q9MgTRJROe6wkIfqFwbpLnsoX95FwFzqYRd7tET5FChjKzlgmSAnl/2DyZVHz3St1PyySL6MmWGlNCZUCBgj88AAk9Led+lQrO3E6ggf7CkyMqsFB+xVOiPnXDnrudaJbwev5CM0eWVpUkdTkn6iL6KwY3lKKJrd1ga6/IQMZ+WVgcA7xkANBHJUQU8piB+/0ul9uSa9HROIVl+6QX+SC17STdv+O++SB
+ eXAY/MAy
+ vq29+R1zhxD2aUYjaeCe2Ql1YiwivGAjtuLrLzgx/LQchK4iwgAeVEbnihbf5Nj5hgnS4+19LpXxwc9Yg0eANrKf207gByqrfLQNHYQxAsqh28RaB61rFbTgsj6nS9asFN5JSZrWywE0cIdh3/EbQgWybbftDu8JyPxrYAoGZAYNnVchapNUSJGXAP0MR0pQcXAz8Wnxk9xdbIikxAF1N+AzM2hLy0QKgv86wBRJwga/xnxcpQYmJYG0c5YpMrugPacIagIo88WE9JpohCVxlMEsO/qti1xBifKjqo9iIScGbuXYzC44uMQEhttEK4BEvCZ8TzmLf0hGW+7SCVpwskp+GzyFJq74XHAzl9OyHdQB/Pt2o9Iq+UY+lmhCBY4KMAp4Px4OGOrQqwqvJEoAnzAOPqfJKpBmKCpGFCsy5SiRnpxlvFqIsQMEl28FzDH00tcRFlDJD5dq4dIXL+YjCjZZHDoANUtnDQdBQN8ZJLjbb03/9Szqwet2gJXUww7gmjoYE0mWmQJsxRqE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -165,17 +165,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index f41cebc1af4a..00358940e21f 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -16,7 +16,6 @@
- #include <linux/btf_ids.h>
- #include <linux/ima.h>
- #include <linux/bpf-cgroup.h>
--#include <linux/runfd.h>
+diff --git a/fs/proc/root.c b/fs/proc/root.c
+index de14a7933ee5..8e64572937db 100644
+--- a/fs/proc/root.c
++++ b/fs/proc/root.c
+@@ -180,8 +180,6 @@ static int proc_parse_param(struct fs_context *fc, stru=
+ct fs_parameter *param)
 =20
- /* For every LSM hook that allows attachment of BPF programs, declare a nop
-  * function where a BPF program can be attached. Notably, we qualify each =
-with
+ 	switch (opt) {
+ 	case Opt_gid:
+-		if (!kgid_has_mapping(fc->user_ns, result.gid))
+-			return invalfc(fc, "Invalid gid");
+ 		ctx->gid =3D result.gid;
+ 		break;
+=20
+@@ -241,11 +239,8 @@ static int proc_apply_options(struct proc_fs_info *fs_=
+info,
+ 	    ctx->pidonly !=3D fs_info->pidonly)
+ 		return invalf(fc, "proc: subset=3Dpid cannot be changed\n");
+=20
+-	if (ctx->mask & (1 << Opt_gid)) {
+-		if (!kgid_has_mapping(fc->user_ns, ctx->gid))
+-			return invalfc(fc, "Invalid gid");
++	if (ctx->mask & (1 << Opt_gid))
+ 		fs_info->pid_gid =3D ctx->gid;
+-	}
+ 	if (ctx->mask & (1 << Opt_hidepid))
+ 		fs_info->hide_pid =3D ctx->hidepid;
+ 	if (ctx->mask & (1 << Opt_subset))
 
