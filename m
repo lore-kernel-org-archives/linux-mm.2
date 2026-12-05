@@ -1,69 +1,68 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0274E606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61F90606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQr0HfgI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZKrVPUH
 Received: by kanga.kvack.org (Postfix)
-	id 32AC76B05B9; Fri,  4 Dec 2026 22:52:11 -0500 (EST)
+	id 32BC56B05BB; Fri,  4 Dec 2026 22:52:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3026A6B05BB; Fri,  4 Dec 2026 22:52:11 -0500 (EST)
+	id 2DCD26B05BE; Fri,  4 Dec 2026 22:52:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 218226B05BE; Fri,  4 Dec 2026 22:52:11 -0500 (EST)
+	id 1A4266B05BF; Fri,  4 Dec 2026 22:52:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id DA8D16B05B9
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:52:10 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3548112028A
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:52:09 +0000 (UTC)
-X-FDA: 85508556378.15.A7B184C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 8D23440004
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:52:07 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BQr0HfgI;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id CF45E6B05BB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:52:37 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 0D9CBA016B
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:52:32 +0000 (UTC)
+X-FDA: 85508557344.03.3AE023E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 648072000A
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:52:30 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oZKrVPUH;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796442727;
-	b=j9pOH7DZeTLr85doOlajnpHPR7pSZ5FnMclGCoh+8gZFZZoEdxngiUC/YwB15QTA2QwgFt
-	BSou2NW4ABjwejN4QOS2HP5zB/M+BXcwkEBxuALlWQctpSPUkLmlfiHJLrnYocIiUsq6tS
-	5X+QQcAXcfZP/Nsb2+bOLgqy1otYTk0=
+	t=1796442750;
+	b=ds4z/bV4HX+zIym9hLPGOJBcc02KqEk9jETzfmmSypoIQQjtjOsdJlofoJu6712sn9vCQ1
+	QNsAGR57rp7epWtkZAaKu9s6BZ4XNmNdCl09kp5Lm/QkTs5F9CwiUcdUToOdtbrP6y4tgL
+	xeOroZNfse0gbEOfGUE6B7pPygYwpd0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796442727;
+	s=arc-20220608; t=1796442750;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yzKiQ7+ygSX6nilcTeRaq4zhXQxxVwKuBRUw2+znJas=;
-	b=GZoK3IOdOjVU11AvO9bhFM2Bk8iec6aDOCgUkHBvXkMH9XUO3TwAWU0cARgnlTpn//R9X0
-	xBZykNRdagTrB3FyUx7t9kmUrh11ZMMbIUPycWpSyWtNYk5rKs43+FPDQKnKmK15uWKs5s
-	gemG3+vff0vRhPC1pCVrIWjBPDULIhU=
+	bh=sKT6DZwYyecyZG3bdGk+6uYMGbDimirvx2fcgi5pTes=;
+	b=qAizglMVHeOdU2N9NsYBft+Z57Q08A9RFxR7khtcNT0722KgC5eldJqtUTxUY8NDnUBGB1
+	IycYiv8oqliL9k9bt8RrjjhV4exHQznD/Db+wMHOynLgM2ehbjL6oYbuhESNftQ2Y0jgTD
+	qt4ymP4aOPrvJIsRLZcUd+mQEFaNI/8=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BQr0HfgI;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oZKrVPUH;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 05CFF601FE;
-	Sat,  5 Dec 2026 03:52:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEBD81F0092B;
-	Sat,  5 Dec 2026 03:52:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C7784455E;
+	Sat,  5 Dec 2026 03:52:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3452C1F0092B;
+	Sat,  5 Dec 2026 03:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442726;
-	bh=yzKiQ7+ygSX6nilcTeRaq4zhXQxxVwKuBRUw2+znJas=;
+	s=k20260515; t=1796442749;
+	bh=sKT6DZwYyecyZG3bdGk+6uYMGbDimirvx2fcgi5pTes=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BQr0HfgI2h0NKTrxreijLx0vK0uvNTYnWeZvIH1EcDx9467HMBSCVwT66nSxwgKRp
-	 Q/8Oa2Yq/x3YnN44GwXF/QKcj0R9njczbppsnJxDtZt6HVypST8k3VvQSe+uERZG25
-	 h6iQW0XI8r7OHbdKki54rs/l0aORXf5n2T6L+3DkCgZj7EGQEbNLa1EYqh+VgZNIVM
-	 PNXbL2UH4syCutlu/N2NGJfXw0eUW+2deVLygW2svTCWPc82X9QDAzr0wdLgmJhrZr
-	 gZMyhoBrY9ruE0YbNMYcXtD6m1Bbs53oziiPor6fLf2/bNjnxmdAZCW+YXdIqE1rYO
-	 ZFarFdQxRu2vA==
-Message-ID: <sashiko-outbox-251012@kernel.org>
+	b=oZKrVPUH6jjqoRb28wIs8iBMAy62PAhpaLhZynvt800QuRVh5c3q8CgwE/ObVrUye
+	 jDCSUIcgnynZdeR5RvzRc65wSJF38qfZl5L3eFJQQ2I0zH9pZTVVhOng6hj06wFyKN
+	 6WO6ve+U8FiMpi2DATN4/Ho1RAaeb9inhj/XdFw/brn5Nx5EhQFVCMBuGFsdleQtQh
+	 J+if8tzOIxf/luhdba0r1wCp2U47YFrIjlWbisNpb1+DfrmZjyoxdffFYP8PjlC6Db
+	 xHSZTFjdf1rcJBAr8uKL1MU2grlIX4CyiSB3Q9u1UdjR7DOMi5nJU4XGp9ZxJM+VPQ
+	 iFnkKzN51L5rg==
+Message-ID: <sashiko-outbox-251013@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 21/28] ipc/mqueue: Implement ->set_run()
- fs_context operation
+Subject: Re: [RFC PATCH v10 02/28] userns: Add NS_SET_IDMAP ioctl
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -98,24 +97,24 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-22-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-3-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-22-jarkko@kernel.org>
+ <20261205032633.1702772-3-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:52:03 +0000
-X-Rspamd-Server: rspam04
+Date: Sat, 05 Dec 2026 03:52:26 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8D23440004
-X-Stat-Signature: 77zkwe7x88w1x5xoj18biobb3zipa5hq
+X-Stat-Signature: 4hcrkrp3bcoo37x6ffzoopykwetnqwst
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796442727-251207
-X-HE-Meta: U2FsdGVkX1/QaSSRLW5+N3btewWofXiZ0yiFg9CY/iewK0jB49Z5h6xyhdnilJDvKBQ9fszI/eJoQZgN5Dthwa6OGLje2xx4aEgGJqbGSvOWW3f7AGE4I+RQmMJryK48cENMwuaVVeUJhSPOiN1NE79ND49qFjKokr7ll/OoBqDjV0JgYyE5qGSNAu8z1myKNdr5A6a4KCxenxDqy+DYIxTc6E/CGI/UdOV5IR9fTv4otu5m0Ib5e5mekd5yuOyMaq31+zJ4byvGUrP7rrh9H4epJfa1MgHC+7nqQF1HiuiFMgpD6kTjIyHdjHC+KSkCrj33KvqcBqOz+BHWUQdo8Kima4ea1zvdYHuMd7R1oSVrt+OP46qAOO+9RYf0Iv2c9DUxdYjgFKk65/bOjJX3XdBXmOgjtKNVSDoX71bA5sqR60EvXZGJocMHIAO18wQP+N5xNNHZExURrlPNzD9b/vT9RkRzFz5K4Zj7SXPSfVOSDe1aRNHgt+U1Kj1bKgrmZ29fIf6zslamHuRzLZ2lviK2dwkdPhLm5BPdJspwn/IHcGcB9FPCw5IP8lRfWE93DpsFxSx/6q+Yc4otKpYtR5Equ7qGr43WaYN5Mz59ngmwmtd1xWMD5gR4evB4G8UyPAzsynMWXY553uAMGWLW7azA1RfBXs0unAMGvV8et78TKOOX7cv+ed922+5DEO1J25D86E9auaQBJqNv/4H56y0SgvDSQvpu86CPBwEGLWMbMSIDRGL7NuP45Gjj20aAxmVidIJvHQ8sBnWoC0YZzMUC2qE2suEUbO9x/XzeuZ9U8k6o+FgZtncUyw1AAfnPaiCLZ839HWV1JwGIZjlGuxRIP9l32UtGuxVL3R4Dsj5klZv5aliHpVWgGP8xjRBhkVWJvhFM3XOShmfklk4VByA56G+rgQhlMy2jyUqDGilvs1CNPpHvN4tN3alUYgFP0vdmcma6kYNkSn1/Jxa
- m/3GzJS/
- 1rGW/Or+IlqHk4UzRiLqHamA27ie54qbEI7kvBydZT3NSUFyJ2wPWGsFU0Jo++l0lEy3r4cJ/Rdkboe2i1dKWiB3Gfer2j+kwT1AI5xRgz5mWCzv3+4jsw8qGVW2tIqFLn5vHimYcWwwkQh4XCHoba2XEsjHaaRt3qYiiBHRoL1x4k4i+xw1F0swr1Ztp+gY6+8XZ58m8MTqBUxiLvXU4mIegHnbp8KqvKfUdV/gJZMEOTF5VV9g051uVC0mLnIk4A3vtpkTTGQRs+WEhrxKMRohY5mTQy/dBIY7qsvn1PVS864t8SoA963HMUCYqDJ7jIqdRFIgSfqluMMFtHY1V/JMv0fvyrEvb5eD2fwE84Wkoaqc4eX8C1ebh+gAz8IpmhczXgtJ4TLP3AnygS83yDHMrnPRAuhZEf5HQO4cdZ4Lq3kqe1wP7x0aE/iffHd8VXmKH7pdebzCyBIxVXsB88T8wxqllT8cL1TwZNSHqIDEeFzN3TzbX+X9g2kZg2QOJvIqIDhunMIS+yDUVu+ctkmwcjtPJvOSof4ZKhVa9av43u0C3mI5Zo0FwgHnni+TrzY1BLJsUglYe4y+p5xRGrlrkH2+w+0W4sR1qpLqd0STkPfI1CuqTLuVqgNMDa2DYkcK78tB8kIqh47OzsfVYTHGOIqbaK+ibbCt2HTBazrbpfWYU35BorOYHYnQhBhBxbgrGAj/684dCAiasoAmvdamsM0ZQKfSYlo/plcpJHUtZK39cBiNM+6dl1eT5VjmOg8FrvQ5LVwIznHqV724yusEfwYvT+U+6F2sANzWxc1l7k7h5C5t6L1T+LejNpwPiZ+smWKHKuw+yyYulBEHipqrKqEsCwnKKJzFOSTTVvRN/NQv3EV9TSDDxj+NuYtpDCufuDFw3nxkfZaMPmVHY+VVC/KWZdVglToFA4ZRH00vfa6/tykN1nbeUDr0JNSV3vs3Upg1fjpYEIt8=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 648072000A
+X-HE-Tag: 1796442750-650305
+X-HE-Meta: U2FsdGVkX1868cHKQ7SpgfXA1t/xEu23cXqX+p0WkV/kU7NBrb7/V/jhKsRMfFIAFX25Z7HRAVdpwYNrxUXGFTWS0qCqpNxJeUz0c6wS5+QYtqLfEu1S/rEjhA4hVun+YFL9RUSi8M1E35hCyc/fU/VAyQjSefikIGlbJfo+/SEhWSZahWxm2WsmHGl1o4DVBIGuBBKambyllNjdVLKVeNLQ73LLtPWrwlc16YXQjOwEBcShhGrdtBZ+AbCQKGvAbWQRrT7oH2IzsFSiUNmsVLcLG9LGJ1zYXkFFF3j3VWCuhO3gM4GtBB6nRdOlRVXAUyyjDXNdDp9/Um4rcNI46QsGg6MqIGQD84hAmoCaCtmlD/+uikumJvHMmDXhsPDq2pgjJ0ErZOG/KZX4TTxTb12TMWrhrDH8IxOnGk3pY/PHlrrc5okYdTmy9AWuFO/1QL6FZL8CUiiSvJdBO9Hn3Ofp69O0YI3gD8axTM1aenUK9SjzsNhh4nla9jeoZ1aDpaepFWaZuBilgLeTorS10jxflhJX5sts+4dgRpxvTisrrK8DmKIuHbYo74d14GOC/tfxd8Vr/LqtYZSuTogw6h/8khorpGXzgpT+onauWUiS6LP/dmNsoJlShzeX7xV6pm3fm1xMBNN2qxVyvOt1E8zbih00HAte5XXmTiCVsJpOxK3Yzvuww8sb02Xzwh9plEUJ/2FIXJKPJdB+3y/X7mr3s/92cOEqMqrDnhlQYhafjQ7kPLTmeuwI8JfUS+yCAMizf006x4SF1u7wCj1m1cURJmE4qV4tDbTx85vXD89MV3cqH4QwI5U0mF23kwi3Ijmu9N/3aOyLltv06M2jyzBUod/bM8FQM6zeGsbIkLwvrJaIywHmPJ/U3+vnF6p+Bk2sHXmUYpjcTrlD+t1KTTuf2by3Lm5SKMsOxnAe52xEsvS+wgtqUIrd40Ea5Dfuq2Jkt1Lm7XKm0fabAHJ
+ tOx3cqww
+ Wctw3SQ27hMeNdg24M5Fp6YMJ9ZaS3stxxtmI/Brh6lBiPJmubZ8xXljXHNbUwbfaex2recsyb5Bs5jAlXL5t/0GIVaasoFQPhARjLYXCHweLbalX/I5efkXKf7c5FDGZDiFQpqZyfdSBw+AJooO7Ba5P3e3Th/9MAT8WZvrOqmehmLGBwP3cLoD4ehRW4U4AJQeag5+WteBYmyOW4/RHdCS57owNKwxgD3Hy3JyWusxUk4mUXrlloQ6QpjmoGAHO+q53gR0clc5JQm0Z3wGsQoy4Ik9MmfG0Ye1XDMazIo5FeFbPFi9NLIjV+o0Z1s1lxdvffi+1WwBZM7dVBCg02wF64cdnzTGCoM5vaeVpYWDJnfcqhS2FaEInKFQXawZjmP2U6JR8+8VJbrAdPpwkP/QGKCJq+yyJ5o/FSC+iEX7uQ+2B+0J/IE2OtEwX/sC2aHAbbqCXt2pt8z3UIq5ZZQH286md0n3IuZC3zpEXqmo2c9P1Q1eWedh0bkHPnEvAf+py2rO732vOzYYdeIAZkX1IwpVog2JjM+jpsnIZGZUedMA85FOx8Myo/r/gcfWUc6zQ4+ILVcZytel4n5HNjTGy2Q17N2cGLmoiLi+2ozyWq/ttP96jdm5IF/DygmRvozv9lWua0leavFMSplCXKWJyvkX+dockWJX2NSHTmFB9b9NUUOfFDoAP8EGoDE4xE71pvF5RGLsfUW1hfyKK5OV+6RNJDLmOneM8fv4zj1g9ahC/apKO+GCJMAtiIy7RpTF9NbF4/O3isyzjQFRNpOgl0mO8judqzYM1cgvV9odHaHUNO+8hGGmOHqu9bCZ7Qfdfe9sxgz9MtDFvnBBobUXzlbGDXon8xzR1TkpnD011Bl8z/Z6DFBSqkCQGftMhvYLqnXSP1oSZsxLQuG6HA/IpS0MfWi5iaFqamG3h6p8Y8syHKFsDzDEHYw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,40 +124,98 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ipc/mqueue: changelog omits reconfigure change in
-  mqueue_init_fs_context()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] userns: O_RDONLY nsfs fd delegates CAP_SYS_ADMIN in
+  userns_set_idmap()
+- [Medium] userns: unconditional audited capability checks in
+  userns_set_idmap()
+- [Low] userns: UAPI enum userns_flags coupled to internal
+  user_namespace flags
 --
 
-commit ff548e6f31a2bea33cf057d8097e063fe3026897
+commit f30565016f3fce79f0b5b5361521af58b064c599
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-> ipc/mqueue: Implement ->set_run() fs_context operation
->
-> mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
-> fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
-> delegated by FSCONFIG_SET_RUN and leaving the context bound to the
-> caller's IPC namespace.
->
-> Wire up mqueue_set_run() to switch ctx->ipc_ns to the target
-> run's IPC namespace, update fc->user_ns to match, and mark mqueue
-> with FS_RUN_MOUNT.
->
-> Co-developed-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+userns: Add NS_SET_IDMAP ioctl
+
+This commit adds the NS_SET_IDMAP ioctl on user namespace nsfs file
+descriptors to atomically install UID, GID, and project ID mappings and
+configure the USERNS_SETGROUPS_ALLOWED policy.
+
+[ ... ]
+
+> diff --git a/include/uapi/linux/nsfs.h b/include/uapi/linux/nsfs.h
+> index e5909266ec3fb..5fc59e2f23bda 100644
+> --- a/include/uapi/linux/nsfs.h
+> +++ b/include/uapi/linux/nsfs.h
+
+[ ... ]
+
+> +/**
+> + * enum userns_flags - User namespace flags
+> + * @USERNS_SETGROUPS_ALLOWED: Allow setgroups(2) inside the user namespa=
+ce
+> + *                            once its GID mapping is established.
+> + */
+> +enum userns_flags {
+> +	USERNS_SETGROUPS_ALLOWED	=3D (1 << 0),
+> +};
 
 [Severity: Low]
-Should the commit message also describe the FS_CONTEXT_FOR_RECONFIGURE
-change in mqueue_init_fs_context()?
+Should NS_SET_IDMAP define its own ioctl-scoped flag instead of exporting
+USERNS_SETGROUPS_ALLOWED directly into UAPI?
 
-This patch skips setting ctx->ipc_ns and fc->user_ns during
-reconfiguration so fc->user_ns keeps the superblock's user namespace
-and ctx->ipc_ns stays NULL, which is explained in an inline comment but
-not mentioned in the changelog.
+Reusing this enumerator for USERNS_INIT_FLAGS and ns->flags couples the
+permanent ABI to kernel-internal state bits, risking bit collisions when
+either side adds flags.  A dedicated UAPI flag such as
+USERNS_IDMAP_SETGROUPS_ALLOWED translated in userns_set_idmap() avoids this.
+
+[ ... ]
+
+> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> index caba2ac33077e..73daac18e6347 100644
+> --- a/kernel/user_namespace.c
+> +++ b/kernel/user_namespace.c
+
+[ ... ]
+
+> +	file_ok =3D (filp->f_cred->user_ns =3D=3D ns ||
+> +		   filp->f_cred->user_ns =3D=3D ns->parent) &&
+> +		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
+> +	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
+> +		return -EPERM;
+
+[Severity: High]
+Does authorizing NS_SET_IDMAP via file_ns_capable() turn O_RDONLY nsfs
+file descriptors into CAP_SYS_ADMIN bearer tokens?
+
+Every nsfs inode is read-only (S_IRUGO in nsfs_init_inode()) and opened
+O_RDONLY, so unlike /proc/<pid>/projid_map (S_IRUGO|S_IWUSR) there is no
+write-open check separating inspection handles from write-authorized ones.
+
+An unprivileged process in ns->parent that obtains an O_RDONLY nsfs fd
+opened by root or ns->owner passes file_ok, and caller_idmap_permitted()
+returns true unconditionally when !cap_valid(cap_setid), allowing it to
+permanently install an arbitrary write-once projid_map on ns.
+
+Likewise, a task inside ns that dropped CAP_SYS_ADMIN while holding an
+inherited O_RDONLY fd can still set uid_map, gid_map (permanently disabling
+setgroups(2)), and projid_map via unpriv_idmap_permitted().
+
+[Severity: Medium]
+Can these unconditional capability checks emit spurious LSM audit denials on
+succeeding NS_SET_IDMAP calls?
+
+Both file_ns_capable() and ns_capable() pass CAP_OPT_NONE to
+security_capable().  Here file_ok is computed eagerly and ns_capable() runs
+even when file_ok is true, so a succeeding call where one side is denied by
+SELinux emits a spurious AVC denial and can mark PF_SUPERPRIV unnecessarily.
+
+Checking with ns_capable_noaudit() and short-circuiting so an audited check
+runs only on final denial would avoid these spurious audit records.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D21
+772-1-jarkko@kernel.org?part=3D2
 
