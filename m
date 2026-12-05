@@ -1,93 +1,120 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F41BD606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 16:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C7C8606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 16:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJUEjr51
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c9Vszoq8
 Received: by kanga.kvack.org (Postfix)
-	id BDDE36B05B2; Sat,  5 Dec 2026 11:50:08 -0500 (EST)
+	id A5E8A6B05B6; Sat,  5 Dec 2026 11:53:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B8E4F6B05B3; Sat,  5 Dec 2026 11:50:08 -0500 (EST)
+	id A0FF16B05B7; Sat,  5 Dec 2026 11:53:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ACBA16B05B6; Sat,  5 Dec 2026 11:50:08 -0500 (EST)
+	id 9257F6B05B8; Sat,  5 Dec 2026 11:53:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 91E356B05B2
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 11:50:08 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 361FF140614
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:50:08 +0000 (UTC)
-X-FDA: 85510516896.05.61B0E5D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 92CFC2000B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:50:06 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kJUEjr51;
-	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 6803C6B05B6
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 11:53:27 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 64EEEA06BC
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:53:25 +0000 (UTC)
+X-FDA: 85510525170.15.1BA5DB9
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	by imf09.hostedemail.com (Postfix) with ESMTP id A708B140002
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:53:23 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=c9Vszoq8;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf09.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.50 as permitted sender) smtp.mailfrom=azpijr@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796489406;
-	b=XV9tHKzZu8q6vmza/2mvq1+WFt0A/oG3b5JbAemBESRfsgQDNcf4NmErAtCEwLT4SnjYK6
-	yUzCiN+BRFTGP2Y3yobDMIHLlR169oBva/1ZgeGMwDkAzvlx7I9Iaq3rZgjKi+jZYi73yK
-	wLJpPjmQIZdySI0WUOyUAcIItsy0M9Y=
+	t=1796489603;
+	b=GNVuIVeHoClc0wxQfIhpE788bQ+Ne3HqSvZTUQeoPrPntP2bOYsC67LM8pXR8z6jbljG4y
+	i9ivkclffAe1iZAc63i0ESJGWkqGggc+/qm6bdoSDZ6IGU8Eub/p3umnWkLfQAgnvvk8RA
+	ipJqi2V/hZB50166pA/1v8le9WWAnnU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796489406;
+	s=arc-20220608; t=1796489603;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0H9LyHUEfpPYKBxIBw8WA/zW8c+ReOtyQFbhxRU3nvs=;
-	b=ZhwA7yfk0zUIdgbWYitkPUHscab8aXTwKQfXYqBAJm6l3KVKWbVqRlgJQI1ZHdSkSn3OvD
-	5C3MMLB6zy63dif4ITxGMDKtB3FTS55DvAE4kArBe63N+r2zgD5DkNBtD4NJtjrVXFyIy9
-	oZhJAZuH9RNBfIy3piXAyyi/cl+fEvw=
+	 in-reply-to:references:dkim-signature;
+	bh=WK/+S57UGSSAHl8oYBoKh5Xi/Xl9LqBA5BL0+LEHP80=;
+	b=Ds1vwg7MHROyPiONHxT0clydw9jnxDys9fk7g8/uh5//Iu5eoqwxGjQZwa3j2T9sASd2vN
+	UNn+R8YmUm6GBxSlDe1Eqx4b8n1r/QfS3ZNlzDfUHIarDruRwdn7poN/n7ZALsMqpWn4M3
+	EjQlt2aOE2mJo+xlq9jVI2rS7JBF52Y=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kJUEjr51;
-	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 111F460F10;
-	Sat,  5 Dec 2026 16:50:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CCC91F00936;
-	Sat,  5 Dec 2026 16:50:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796489405;
-	bh=0H9LyHUEfpPYKBxIBw8WA/zW8c+ReOtyQFbhxRU3nvs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kJUEjr517KDEM/SdmpRjfmGw7lieHyFVHmZqzbubnvG9H9W2F+FuM0LnVeFkmGPbz
-	 G+//rDuz2UI9mC2Xf5RWrGqfWbVhlDHvO+jJ4yXvhikNiC7Ow9wbAZpVQUZbCFoSSu
-	 ZLVVIPV1FRx0ppVB1wd/lMTq8BzRE+PJCKllsHQvEGdgEJzRpYXoTObdca1W21NlJL
-	 VeI9LhqFoRmlYpwsVptNOO+R4uPz0oG7dRgstYc8W4DZsuKCzd8UKvtSpeYb0Ws0ok
-	 ZcomVuiMlJ/2alk5Ek7lOzWw4IvNjfaUZrCgk+qQsaouumrVKYceKo1lvw7JRE1CVP
-	 LGQjjctXKT2pQ==
-From: SJ Park <sj@kernel.org>
-To: Enze Li <lienze@kylinos.cn>
-Cc: SJ Park <sj@kernel.org>,
-	shuah@kernel.org,
-	damon@lists.linux.dev,
+	imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=c9Vszoq8;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf09.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.50 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so18728325e9.3
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 08:53:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796489602; x=1797094402; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WK/+S57UGSSAHl8oYBoKh5Xi/Xl9LqBA5BL0+LEHP80=;
+        b=c9Vszoq8mVaxGBGM/KsqunrAqwXuSOa4ceqct8s8m5WyV+kWmgMlb9OH17RQ6UKiNj
+         g6vzBDRyThXxtWv/TMjf/zegD0rp+xTWsq0cYD0MJBNDR4NBmxU6fzTmu90kpgvTVqwL
+         KcFjB3myszT1VpJfo+z5ihVW0O7vTEvUfv7nufgDthOMsSUwxJATPso4VVYxhjZxOAvU
+         HYxYyl8I0g8w1X+ipLgGo4PgIlaThySQVmFe6/WwoE8L/BYRIkjwSZiJC5jF6jBcQ2o6
+         RMHpibzrvb204qeJ5dShMZQO4TipjIQrhb/68UWS86oWdsGLplOCdPEKfVLu5dERIvPt
+         IU0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796489602; x=1797094402;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WK/+S57UGSSAHl8oYBoKh5Xi/Xl9LqBA5BL0+LEHP80=;
+        b=dPmADQ0i4TNNzTP5Al814U1/SKWNGpGnzMEkuRqhyWJ+bWmiaOsDz8WurGP4DDo3ZC
+         Az3R2NAToEO6n2g/PYQL3pcHCxRewmEsNo9veAYDldoGmgdo11bgSlb6y93WBEc5iXD6
+         BffQoXKYheeqLdWJqA3Kk1PCmXnoeCfqs9EMV0JMXbu000t3tENwJMyShxchLVAIRq12
+         B3ZvP0OkpRkF6hTyrmSdFgU2tsn+cu3lHZ4V127bZdYCUFMkEIF5VN4Lu+Ks6gEvMxBm
+         DtQtzoetya2iK6GvONarQEjtHmt0qwZ4pB9NvU8nqSnaUeKGCMbJtl8kSw1HVSRAI0Xy
+         SE/Q==
+X-Forwarded-Encrypted: i=1; AL+hErG6ihaS5vdpRp6GekB0h2GxtyTbF2GhSWsINor7GHwqobnloj8fmWRJgD6IB8mr6yNOGOY/S4jt6Q==@kvack.org
+X-Gm-Message-State: APuU4Z/bgzrDc6TWYtXYuDZQoyBmphxR4PLk+YSA3EPIEI8VwCYdDn3X
+	LbUcIZAfu2isczWnPxnbR9C2uvd0KfX3cXK/HoCgfVe9y/3ks16yt5PR
+X-Gm-Gg: AZFdTZfnXIQAfueHKGfZXNIPt7yrCPOl/xi5ZcjqItw+2sNHl7eMd/z87qX28tWpxZd
+	y3LBsjcOjUKZjyi/+9nI1PuB7EXs+B2fNh6cx5qmvtcZaQd+bxX2G/1aT5Kgm09N2X1L8TNC0qY
+	8zIVvKHRrQkZJYZl29N4ii1qCr2/3mVGriVFxY+biq5refrfz8aDRy8h0u2Kn7Z3ZgpGuc8zEdu
+	BIaxvi7kNvo15JrMjff5A+biEXCE1c6iBKcLduL6GWcZWUHyNK0mg83ek26wSh2XqhXAhw4LA6e
+	pYMBLU2/OI9dsHkzx7r6itYxBjn3UZfdfNO9JsAYp6tJYqyrz2eDCfHlxz43rBtNHUpm+M88Lqm
+	t4VHu/W2sfuASAkkdzyNZFo5mf0KbkHhnOe3JDRKDyfi9VAGz/NUYIuHJA/irYM5E8uDvrXWAdL
+	B+50cngZwFK0vgiqBp7uxyFi8KOl3l8P38ctqlt7YmoWSNs3qxllrgkEY45TEAWdyvA9pcGEMus
+	K/Yo8lRkp0wBQfaXzJX8GlmTBN7SDimZrKxSP4eAI6cJp/VEf0Ln2uAR3zmFUbOkIUBgY6DYbN0
+	QrG9CI62UTQLaoreB0SgYyd5vfnd3KWWTUyJbHOANLE3Mg==
+X-Received: by 2002:a05:600c:a16:b0:4aa:2339:a375 with SMTP id 5b1f17b1804b1-4bbeb879e24mr109744125e9.13.1796489601977;
+        Sat, 05 Dec 2026 08:53:21 -0800 (PST)
+Received: from nobara ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2886f6sm149807015e9.8.2026.12.05.08.53.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 08:53:21 -0800 (PST)
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+To: Hugh Dickins <hughd@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
 	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests/damon/access_memory: disable THP for deterministic access pattern
-Date: Sat,  5 Dec 2026 08:49:58 -0800
-Message-ID: <20261205164958.92701-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205145917.875356-1-lienze@kylinos.cn>
-References: 
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: [PATCH v3] mm/shmem: don't allocate the replacement folio with the folio locked
+Date: Sat,  5 Dec 2026 17:53:15 +0100
+Message-ID: <20261205165318.114891-1-azpijr@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: yztqjds8an7f949bcpi9zhci5xo8opgq
+X-Stat-Signature: ypffp7b9xx7t4ciha3b5cd4pprb1md9c
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 92CFC2000B
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796489406-674900
-X-HE-Meta: U2FsdGVkX19lv/MbyffJ74iy0qtJIDfc+RwssDHXZbrD8ylpRj45eXj+9Y764N22dCBF5dPf7xkqn7D1VBhxT5QtuwA0Df5dwbZKpHENbnBHFMk0QOUMVaA09flooKPoGp6CJ+jJmP4TQzGnIwGFz716EL2OlLljgyHk2QkZ/I72w7tTNO3v68SkhbyWPebrCUoFy/xHlcIYoeA+zTmO2J++TaPIXjuWsskOTCkxJ1faVK1b+Mfi0hw+R5A2pdBMoMofu0CPnDrH3HaIshlXj5hqg3UR0qoQU9BdGjgs31rYfbDXGY5L8VeTo8GvIOimr+yDn3OkQ/uvKSuHG7afc0bxNlPjGIFUfAfJe08KDJ3PP11Mc/2FyNw2AiInark2Q+8Jeac64vxjSZZTnKUQWzEWR3/wVyoMADsBO9WRpTrOBnTfG8kEMPm4RgWHjmYtiBpOK9OKGav0RnBm1XXUJgUt+68oQUjjIwIFFD77RqgD/gHN1Mc6tDVCLeBCG4RCADKZwAaHCTGs//50j6udxCPCSih1e7olXkNDrt/r3SfBAKiy5BHdRc7dcRux/XTIpzOATrbsyJSPzOp6BaRCEiFls+/8Nrm3gwBi5xck9K7xNGa1DOoCS/WqeJH48pPnGvgw6vcLvPTEqR/pd89Vi6LRBRYJc56iZ+H+hod0OHvPF3DGZaTxwUmJ1evgm6kPdUPH/Wkfmv60TgiqwEAZ8C1U6O66+Qdtk0p/rQu15876cMnBJzLKn8bOG/MF4JPOEl0/mKnwMvjyY2rjv1kHs7hHmvRDJnT+5HfO7Z69T7LwX4sKNWNwcrExHnvr61WK3lDPtYogZKVEbIk4sM5ypn64B1LihgHefRQa/glCsqMqwtS8Q0UmaSQMwLGPUKhYrgR/SymX1kfRRDi4Mc5PzJ8PPC5KM6957DhWNK1Oo6bqyS3DfYaXPLUwF69w6MaBHbZ+Cmt4P6b7TmWA0SU
- uFuCigSE
- SwfRd4b8K2M4M8ULb78Old4dSH9+sPkW8ExISp2UGEG+tv/r9z0UxbCrgxpqQCcLKKhGd5IZHggQC6eO8lDP63Ns5RLgqCdKmu0Mk6bF3/d5bKsljcnsxMKGjV/wds4jlGOOubkIEkfM0p2r6cvToQZ2GoGzAJ5T1JpyF7+keN2BgCF16wx3Hci28/8q89kglBC40p2eT7DGnifiC1kAI0Ly7f+lEPO5mhoJkGvXk7KaWqcIaPwFcjs11r8KIvryAXX76BME9e5RnWaFUeDg2pPFWJWm2e+SG7jW1J2rrRJaxLss/jMnZLz/+lC06M1DrUqAHrjJEajwBa5RGqAXxFg36k1UUlmJ++hhg8yCKI0kHilCR+UM5gyb4oQuZK0ZCEpR2hD1K5YehMjp7Zxef7nnPcwNEY9ptI4lEjJz1VbNA+KuvYoJfrbGb9xMUcmry8AEsng2NKn3LGuawWQ6zfvSpqb4lnN6nlEnQZum01bu2J1HIzZ9MhlD+UCf4RBgo38F9PMDuAwL5XDbJ4t1lLIlnpw==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: A708B140002
+X-HE-Tag: 1796489603-887732
+X-HE-Meta: U2FsdGVkX1+7+st04G9UDoPJLTtUROkCxMrITnl9sfEVFPD0KLpGjk0EXobfvnQ7oaJfTX9Mo+jVaU2TyfIQ3UrVTzkcyEZqaDYt0NBW68/ULMhb4oNbPoZH2wcw7O9KioYU4qFJAF1AF8kGAd7rh51HJoiYxKLN1qyqOItnnWlxd5hyweUteWxM5ESs8GUpt3s3xw+KEoOCGIk+YBvbSiUwAu5DLYw8IuJ1ixcs0ru3WWHX0Mg33GMj8k+bFDng+cXatvEFfwoRXEGwNUSxKCVMGHN9xdWe/mRYlbakURueO832b0OkVcPhyYp9ZQKxcKSGVtWRtbB+gqbM7AOEOKmjGvR6QhtpbZAFwexvsTDnklrY94twShFG/SyuG14I0etKA1Ya5teLTlqqfnRc6VZOnSTqfbORD6+kb/1eqSOkbyan9i10aTRmrIHKfLHOHc0GkKW3U/X59C1bex2eAC4iDcqRm8A+CJhT6xyqcA8GUYj9KMxb9ajuTugXRXBYJ+CHtlEYiNNzwW88kUXBc7elux6xGhuiZ7sTH6J2NWGKxYyOsV5WoleB+ZOwYZZ14wfwHqGzdlvANvr00Rqmpk7X3HcshmaGX1OgjtvMsOWvnRzLxIKf4nTWJYpUS4Bko/xS1FRZfvxBmk6vanNWQR937AjorPSmf3n38jJvR4ucLqDWN1pVNTc9v6KsCCKXjuaJPRAtljIVhiX6wyZozOn1ldgAPj1Z5c0T/Ny/KFtC7xs7pn0C6ovqwemUjNtfTh047axUOs667xZ3sGpgU4deioDBKRxPnOUi3ocMf8lASeY0QmpcPuA/pgOnX5FcNubR6v2tfmLT/flVmrU71TwPCFp0aJ/BttxCgCWYk9lg6OHFR6MJl0ORK8L6xEVfe9uN0Sd/f7Cesard9YGJYlgaBIRNIbkv3cSoRJZq/IYGfCVEj1Jcr7iQyIGHK56jdsTBqM4Ws4JOYiuoZgW
+ K85ZbCLz
+ cL9pbH74XrbivcRFuGv6rAsJ1d9IxCtI/mB85cK+E1ODiTOYgl72S0P5A7UNM3xmXp9s0xms2VFnTUZmQWXrTP+STWGtK9tfIh+pxYFXtKU3Zgs+EdvnvGmq0Ppk2XpPY16rHcrExXEW02Ej2aqZ0d0bBdk9W91YsuPeT+M3dUJPFJ7dez6yr/n1eABU8CYIlldVpOUNyQLxF1ZlStxQ4jtzUulzWYGwGm/d4Ig85NK80P769TG0u+ziZwZaUJ4YGzy0XsuYML5hNvWdr1tRDli2nwP4bmRko2KmVAdo2RBPP45rFS3joRhm/rcCbwpC1E/wKYk54hHN1J9K/wEO/namjBpoA/znk70puCQrlEme+yGNNPxJzWdb85nu4DM1TkdltlKlzPwLZKZzilEJXNk4m2w95AKtmunzxKZLChCTniVYrKruBcrH9TgxW4m/epvtJ0nvMa3y5pjooaNkcEc2DmE9a2KCigICq6N2Qgsk5SAEfxdsaEUQZvC5kZu8/M5g7V2rxQwJewXyhA2ljatJzEjDy9TaZhzTp8UL24nTa8zmbqep6hpaaTpjgTYFgj0PkHGd5dootZJ2ZKWQZwyUxVp2v9zPZFe/8tqG+pf4lsaXXTK3nBlF410/RecWiAHw+TdP21YCvBUA4LXtj9uyqYw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,52 +123,146 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Enze,
+shmem_swapin_folio() allocates the replacement for a swapcache folio in
+the wrong zone while holding the folio lock, usually with __GFP_FS.
 
-On Sat,  5 Dec 2026 22:59:17 +0800 Enze Li <lienze@kylinos.cn> wrote:
+The zone check doesn't need the lock, so allocate the replacement before
+locking the folio. The folio can't be split in the meantime, since we
+hold a reference to it.
 
-> The WSS estimation selftest always reports zero with a 100% error when
-> the system runs with THP='always'.  The reason is that DAMON clears the
-> page table Accessed bits but does not flush the TLB.  If the TLB still
-> covers the whole workload, the CPU never walks the page table again, so
-> DAMON sees no accesses at all.
-> 
-> Commit 891d206e27dc ("selftests/damon/wss_estimation: test for up to 160
-> MiB working set size") tried to fix this by making the workload bigger.
-> That only works with base pages, though.  With THP='always', khugepage
-> turns the workload into 2MB pages, so even a big working set fits in
-> just a few TLB entries.  TLB sizes also differ a lot between CPUs, so
-> there is no single working set size that works everywhere.
-> 
-> On a 4 vCPU / 8 GB x86_64 VM, the test fails with THP='always':
-> 
->     50-th percentile error 1.000000 (expect 10485760, result 0)
-> 
-> Setting THP to 'never' makes it pass at 20MB:
-> 
->     50-th percentile error 0.001758 (expect 20971520, result 20934656)
->     75-th percentile error 0.002734 (expect 20971520, result 21028864)
-> 
-> So make the workload itself predictable: turn off THP for access_memory
-> with prctl(PR_SET_THP_DISABLE).  Then it only uses base pages and DAMON
-> can see the accesses no matter how the system is configured.  It is a
-> process-wide setting, so one call before the allocations is enough.
+If the allocation fails, shmem_swapin_folio() still returns -ENOMEM
+after the swap entry checks.
 
-Awesome, thank you for this patch.
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://lore.kernel.org/c45c8b8c-0ccc-4e0e-898f-039f84fe1e56@kernel.org
+Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+---
+Changes in v3:
+- call shmem_should_replace_folio() only once (David)
+- return -ENOMEM from the caller, shmem_replace_folio() is now void
+  (David, Baolin)
 
-> 
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
+Changes in v2:
+- return -ENOMEM from shmem_replace_folio(), after the swap entry checks
+  (Baolin)
 
-Reviewed-by: SJ Park <sj@kernel.org>
+v2: https://lore.kernel.org/20261202221938.32846-1-azpijr@gmail.com
+v1: https://lore.kernel.org/20261201221305.93395-1-azpijr@gmail.com
 
-This patch is applied to damon/next [1] tree.  I will repost it soon (~1 week)
-as an mm.git merge request.  So, no action from your side is needed for now.
+Tested on x86_64 in QEMU.
 
-[1] https://origin.kernel.org/doc/html/latest/mm/damon/maintainer-profile.html#scm-trees
+ mm/shmem.c | 46 ++++++++++++++++++++++++++++------------------
+ 1 file changed, 28 insertions(+), 18 deletions(-)
 
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 2e0ca70da2bf..6285da732705 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -2370,32 +2370,32 @@ static bool shmem_should_replace_folio(struct folio *folio, gfp_t gfp)
+ 	return folio_zonenum(folio) > gfp_zone(gfp);
+ }
+ 
+-static int shmem_replace_folio(struct folio **foliop, gfp_t gfp,
+-				struct shmem_inode_info *info, pgoff_t index,
+-				struct vm_area_struct *vma)
++static struct folio *shmem_alloc_replacement(struct folio *old, gfp_t gfp,
++		struct shmem_inode_info *info, pgoff_t index,
++		struct vm_area_struct *vma)
+ {
+-	struct swap_cluster_info *ci;
+-	struct folio *new, *old = *foliop;
+-	swp_entry_t entry = old->swap;
+-	int nr_pages = folio_nr_pages(old);
+-	int error = 0;
+-
+ 	/*
+ 	 * We have arrived here because our zones are constrained, so don't
+ 	 * limit chance of success by further cpuset and node constraints.
+ 	 */
+ 	gfp &= ~GFP_CONSTRAINT_MASK;
+ #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+-	if (nr_pages > 1) {
++	if (folio_test_large(old)) {
+ 		gfp_t huge_gfp = vma_thp_gfp_mask(vma);
+ 
+ 		gfp = thp_shmem_limit_gfp_mask(huge_gfp, gfp);
+ 	}
+ #endif
+ 
+-	new = shmem_alloc_folio(gfp, folio_order(old), info, index);
+-	if (!new)
+-		return -ENOMEM;
++	return shmem_alloc_folio(gfp, folio_order(old), info, index);
++}
++
++static void shmem_replace_folio(struct folio **foliop, struct folio *new)
++{
++	struct swap_cluster_info *ci;
++	struct folio *old = *foliop;
++	swp_entry_t entry = old->swap;
++	int nr_pages = folio_nr_pages(old);
+ 
+ 	folio_ref_add(new, nr_pages);
+ 	folio_copy(new, old);
+@@ -2427,7 +2427,6 @@ static int shmem_replace_folio(struct folio **foliop, gfp_t gfp,
+ 	 * cache.
+ 	 */
+ 	folio_put_refs(old, nr_pages + 1);
+-	return error;
+ }
+ 
+ static void shmem_set_folio_swapin_error(struct inode *inode, pgoff_t index,
+@@ -2546,9 +2545,10 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	swp_entry_t swap;
+ 	softleaf_t index_entry;
+ 	struct swap_info_struct *si;
+-	struct folio *folio = NULL;
++	struct folio *folio = NULL, *new = NULL;
+ 	int error, nr_pages, order;
+ 	pgoff_t offset;
++	bool replace;
+ 
+ 	VM_BUG_ON(!*foliop || !xa_is_value(*foliop));
+ 	index_entry = radix_to_swp_entry(*foliop);
+@@ -2637,6 +2637,10 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 		index = round_down(index, nr_pages);
+ 	}
+ 
++	replace = shmem_should_replace_folio(folio, gfp);
++	if (replace)
++		new = shmem_alloc_replacement(folio, gfp, info, index, vma);
++
+ 	/*
+ 	 * We have to do this with the folio locked to prevent races.
+ 	 * The shmem_confirm_swap below only checks if the first swap
+@@ -2665,10 +2669,14 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	 */
+ 	arch_swap_restore(folio_swap(swap, folio), folio);
+ 
+-	if (shmem_should_replace_folio(folio, gfp)) {
+-		error = shmem_replace_folio(&folio, gfp, info, index, vma);
+-		if (error)
++	if (replace) {
++		if (!new) {
++			error = -ENOMEM;
+ 			goto failed;
++		}
++
++		shmem_replace_folio(&folio, new);
++		new = NULL;
+ 	}
+ 
+ 	error = shmem_add_to_page_cache(folio, mapping, index,
+@@ -2708,6 +2716,8 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	if (folio)
+ 		folio_unlock(folio);
+ failed_nolock:
++	if (new)
++		folio_put(new);
+ 	if (folio)
+ 		folio_put(folio);
+ 	put_swap_device(si);
+-- 
+2.56.1
 
-Thanks,
-SJ
-
-[...]
 
