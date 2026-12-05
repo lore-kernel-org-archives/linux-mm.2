@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D1D7606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 18:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7BBCB606A336
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 18:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3s2qhTZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0uBM/YH
 Received: by kanga.kvack.org (Postfix)
-	id 33DFD6B05B3; Sat,  5 Dec 2026 13:42:29 -0500 (EST)
+	id 5D5EA6B05B4; Sat,  5 Dec 2026 13:42:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2ED526B05B4; Sat,  5 Dec 2026 13:42:29 -0500 (EST)
+	id 560216B05B5; Sat,  5 Dec 2026 13:42:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1B6356B05B6; Sat,  5 Dec 2026 13:42:29 -0500 (EST)
+	id 425F16B05B7; Sat,  5 Dec 2026 13:42:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7C1356B05B3
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:42:28 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 673B914059A
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 18:42:26 +0000 (UTC)
-X-FDA: 85510799892.20.1A06674
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 157706B05B5
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:42:29 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A68C4160677
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 18:42:28 +0000 (UTC)
+X-FDA: 85510799976.24.684BE1E
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id D29A64000D
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 18:42:24 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X3s2qhTZ;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf06.hostedemail.com (Postfix) with ESMTP id 095E9180006
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 18:42:26 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="h0uBM/YH";
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796496144;
-	b=LT3Dq8wTrKvwD/Y9BrNW5TEWWRNb/6zOidNq26PQudAw/TzQDEaOmaieDD/ZYeKb/9LPwj
-	6HzbAx/BZALyChlLvRGeZD/dCGemVwJsS0FVTpATF8Oxl0doit+QiY847vV6/MGUEegnU6
-	kA9H//QHvoKA0/3PXbqHtVDy66A01s8=
+	t=1796496147;
+	b=GdMo0pwkD5B+MmM0WsKduvjz0VkaNNAiS7E+8TElLJ1KB5BuUScG8K5Ybz/9jUKuAtEezn
+	SppklR35GamOgGAjgZ+soLEWM8znSRNYFtdJcwaCHCkV5RtlOiR56Z3119BfhE6QuCJo7R
+	ANI3GDo1rRkleO58yG81B1hsclFXbQk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796496144;
+	s=arc-20220608; t=1796496147;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NWS7jc+UXpd6ydP1NZJz777654a79Ev8ba9nyx08784=;
-	b=bIwH/KBn9y06rjAGmATSFxkgQll+kmnNz5nVQh+HcvYs2pW0240DtZeoi5bzX3U44P9R8o
-	CQQ+siQrRm3ObtKt7OvM/urF55EIX5lFWNz3T1oNUa/xx+q0ceCPdyIMMwfJoL/zGz6osF
-	i6XbrLLDQSxrD6eqgDReDE8qGc9fp0M=
+	bh=Q5+NZGew7KKPYTNKfLAKOfvijYMpWGdRZqsXFJDVH74=;
+	b=726RzV55d05HBDDH3iYlhmxTvYJGqPm00pRjQn+/ZwgjUN/ElsMLYZFLyIEBVvGyBWcEeU
+	rX8Fs08JwE5027/U7bp2MMDo0NCpvPEH7alQ1W0LKk1upcrs+AEKp19RxI9gISEOJT9j5g
+	4/xUElt6Tzu8n6b88NtKNTGEZwFV6SQ=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X3s2qhTZ;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="h0uBM/YH";
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 71A3B60F04;
-	Sat,  5 Dec 2026 18:42:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7071F0092B;
-	Sat,  5 Dec 2026 18:42:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A275C60F04;
+	Sat,  5 Dec 2026 18:42:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B70E71F00936;
+	Sat,  5 Dec 2026 18:42:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796496144;
-	bh=NWS7jc+UXpd6ydP1NZJz777654a79Ev8ba9nyx08784=;
+	s=k20260515; t=1796496146;
+	bh=Q5+NZGew7KKPYTNKfLAKOfvijYMpWGdRZqsXFJDVH74=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X3s2qhTZQdKfU+/Yh0PtOySlB1r1u+wN/XTextploCdsc/pAxICMIyDVPrryuPg+s
-	 q38RlJt/iU4IHgpR9Mhj1xNv++wV0gklBrKGgY3biUp3tAwpWYDburFGaHnQ4/SlR9
-	 8wbG5SkBXiyGquVM29OUM9F2MA57s2hAnid8DVPSpRNvQrIOQegFjDrmAxdIQzqqjU
-	 lo4fkehEEQL0URWSuXCv4iOR6R4omzbGczVOfIcQQ8w6DufkYaTqPRfSTqk+CGlLBA
-	 nA2gPJ9NBQdhXtG/mQfFAeGHN/iAzms6d+jq9rALkpjX2BL1bXXNMFlhJv3/NgAtm6
-	 5D8XOTnSkCOtw==
-Message-ID: <sashiko-outbox-251805@kernel.org>
+	b=h0uBM/YH8fFnlqc8lDzgssvXpNaSEiLaleIduWAKIFyC2jSDVOm+Bv2GePgRWGert
+	 VAZhsdSZcWCtbHKEPURJD/qhNgum8YfLDOCd4C7UmBoJV93q7emappFcln0rHXSZW7
+	 1SvvjRpOgwCxUi3iAveAShm2iFVu7JODEHppfMWa1XmI9FP/98sQgKuvHMxTxBCO9U
+	 m3iyOs/Ed7LnWKdOTlGAKoY7An2aZ9TyxFt7pgfCeYoooIyuNfcQUcOXfz8qwBRgPi
+	 uhX+DFCfoiQ8H44vk/0xhtdAld6vbUDHGVg5CPugv7UzN1BBtcciiZSJ0+DJvqv34T
+	 uPZm6l598G6QQ==
+Message-ID: <sashiko-outbox-251808@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 08/12] selftests/cgroup: test the frozen state of a
- cgroup with tasks and children
+Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for
+ cgroup.kill
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shakeel Butt" <shakeel.butt@linux.dev>, "Tejun Heo" <tj@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
@@ -72,24 +72,24 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxc
  Nesterov" <oleg@redhat.com>, "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Suren
  Baghdasaryan" <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, "Usama
  Arif" <usama.arif@linux.dev>, "Meta kernel team" <kernel-team@meta.com>, linux-mm@kvack.org
-In-Reply-To: <20261204184041.1489976-9-shakeel.butt@linux.dev>
+In-Reply-To: <20261204184041.1489976-12-shakeel.butt@linux.dev>
 References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
- <20261204184041.1489976-9-shakeel.butt@linux.dev>
+ <20261204184041.1489976-12-shakeel.butt@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 18:42:23 +0000
+Date: Sat, 05 Dec 2026 18:42:25 +0000
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: D29A64000D
-X-Stat-Signature: cai3hisae6phn8dodkzjqnghxyasxmti
+X-Rspamd-Queue-Id: 095E9180006
+X-Stat-Signature: y3msrjmxtxxae9f533j4srfrn7kstjio
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796496144-131105
-X-HE-Meta: U2FsdGVkX1+JCKsctI79YpFuVNjkqshtyHibd2TRviVI21Id14k44hdc1RJJkDRWqrAiHktSY3wDCvCjrDYGE1LFtqT8ICPL4S8QCxQkQtxUD6oaAI1ropu2hGgnJl1govXU+8c1n/qFYiM9CXzpNRAA0RsVpqcNnDsaRPBygx4R9hudzXgXZ7mF9zUjNyX1nivwOl1Q4y89+Cvv2NaeSxCv7znb7UtQ+C+TbKeQiL0aevSkFLGie8JHgT5wosYkTrUXdPNkXI4xM9nU3kZoDijtvCbN7pfSz0BLAd7wDrf6A3jAxeDL3+pIezpu71byM2h88n2HzQVp2K9Yk6SPyRKQeRvjeQWFw2TbPL0XFNA1azFqj8xdQBH0OeW+q/9Tg6CxzSDwkAhij2+m+20zHzB4Lp+PcsWhQPhXJufoj8E8WAjenYehAMIlZ7RNrZatK3Coapk/O0lPRZPk5/5nxB8hA71uVUZEOcq0r/0MiGreI7tfi8Bq0A++wJmIrpdu98Bwwj1SyNg/ZSEPr/X7mIhxFiwSM0OPJAwy77qNAz3IvL4+u4Cn4Mjjajt5gJtU0dGAk60gwcYGdpzakevfOko9YR02/neTKBbJnM/NW2+MFnjrqgPXuvBUlM8sji87okzzM4Rzu+J2CAJs726bmXhocMf0BK1D9X8cKTR1HMt0UGAI1NLtQH8mfZ4R8/O5Rz6r4dGgQUvVLANwaPQu+Y6tF46Cw8vnEnFsNSRviKUSJa/LCYevLhdXczqZL0T1ipgpb/4imf7KDbwsgnO3iCVv58uQ7cfuC64tIhiwtUVw1e+QgBe4QOKBEfEtR/hLbEvFSOg+tkp1Ph3Sdalq7N0+ttdsuabAa7rimOq+ASV9NUyg9Jt+kzloFRqoMPtEggoVnFcx7fCIDMIxbO6AQj4V0RH1CO66TWgYwvGaIYxnREeuVJbSoDCWjRepFGmMSnTNAaF3uLqhL2fT3bq
- k8/BFBSS
- IOF+hUjTT5qyvrklLFjBJmiTrdp0aPYj6EHl6Q08wCxqHMJIqQSds9z7vCXatHc1xTpALJoinlu5Y7lh/OpozbySVzM9DJBg1aDNx6Eznb+Srcajk1Nc9stwINIFN/kYyr0nvfksvmmt7DILJrt1ISWaCDWIO2ABC8twss3fknmXisg4nkJk3AhFfjTc5+78YTJsUxkfuHZUM1kY5Vjh0PYOM4vpTuNOUof43+0+EHPDrPjG63ioPy1ZeW/Xpa55rKLzTEwMTnPGOYo/Gac66uYfSZDBKWhQo5W0t3yUpAhnWdl+RAQa3Q4RA7FYInMwM2dy5QrtA0aQUOPJXc7fhZnatz/PWbV2rN2WaQw3ogTLj6xyEHZLBIlJyXrfZVoUjAtL0K2DDTCGnsD79EJp+IrmR0EyeHqNBbJ2h6rqovq+XU1vRRArpjAfEKDmEZpFzsZ/AQUW5mEiogfc/r91UaiLRQLQA67K+LRhUmB2cvf2ptQD2DJvb4o9W9nkUXFXBOIpCDE5VEan2XSReieU1psuyIvWpBNHnbLOkV1QriJeCLQH0D1htFiO8wBPmiUwi7KCNhfaYwwDeCR+f8GMTklcsW0RzO7FcHALj9rkalr+8q0JCk5z24lp1to+QJhsGxmiqksAC8AvcLDRwtn3WHBZYT88L1DTWjC/cqcV8FhWobNuau/5jaJqIptDi2AT2DSCJJib7j5WmTqoax/z9vDb4weocV1QZ075QKqkQUjzQBMtnY4urLapt7BE6vsa8ik8BJYdRao4t+tfmCXBvfZflYNwBSvtDO7yjg+Xmwl94VkwCsDye+LnptCz8BHb9zPxA
+X-HE-Tag: 1796496146-272784
+X-HE-Meta: U2FsdGVkX18lWqlzWYbC/NXh+QTrEwjK5XVvU1G68ugdvsr9zmYWOLzeATUdD+gaaBgCwTxcqlc3Bw0gdWWqFYMYHXNFL7FoWv9zJxYY56k5gdJb+ubrNGJzL4X2vgiW1SnCy1BFB/DXep73damyOzOgeVlLlAr9PzOoe3R3rS8B9NRYTQYpXDf4MbfCeD3y3Ur3T7IEDUA+h50XrjBLLNSHMjfpUpzfR7lzAS4sMWS9fSmhmu1IvD9jAvIvutOTPkYE3tadCmE3uNmiwX+vOOX4l+BZg45KXuTRj2IH5AIfobP32i3noR7YaKPiYmHKzah8a+SEsufmXW+5GtW3xgn0ejEUvoz8JnePo+dwo4xwy45ARZdm6A/3yZkHQ7rmmDm8YAijVT7JOJkX3xG3QWMjviWQqdk8nN1ou6Ctmx8QlpUEcjwNFyInc+m3+Q+kQpAbeQbkY5WuDDQOb35wHAkfyAVQwfUxftaEDS7S9ojNnAFGBupC+hP+cPMiZPb7j3/VBCQPux8rtC4HmAaQo1+4BnBd22jrHRT/F0BInzeSc35tCumrM6zKdzEtVkh6cj/3gcodfFaYGRczL3wGM64fumTyVbvrJkT80n1GtTwkgPnzKhK0nPll9omeghkreQxjR261IT54NRXpWc6vGfsVV+5etvN9LRDseN4jpUpzNfbyZ/IHQl5kbyW2QJnmLvbQ+RHSOYDOE8j80sZIHd1l4CIN7ncagbM7vWV23QGOV46i5PdNBZt+c6bRUFv5XhND1Ii5ajy/5w7IgV0R107ELH4n1z8nWq54eHM0AnexLJSXNuAa9RaIh57G1r8T+g9htsunGJwhF0kjD2Ow016hWn3/8i7ImTmlaEXGqJQXe9UpqF3WJzP2b7rJhPy/2XPUzTfpDnZDK64O6KOQwiMd9yriRW6ZsrigPUC4MbMxZ5un5Ppam6QWc6IIKN7NdKxe/z8/8RnbzSwd6x6
+ wQI6lMVO
+ z5kxph0EZPH3EtYvSuLq3Y4yqhQJLwyGCleBHekVhGvM9OxRREBjohIV4Df03XZ3wlXSHWxlazQfAo+sBLlp9dBfTvEWuuiUM6OtF/cq4y6/mgyiEKym7L8aRoBs9wAc7ipa8nTTjE1mkgg7pwh/tx/940XKfi4xNd4tJ1s2lvo2zNVAz9EVhiEE9kdsFZYMFAlIHzANBPjrXcuSPrfgb9ICgpcGWa9qVv+/Q/pgvqCH5SXftZ6qBzWUpqJMgF7V8+U2jrx5zpDzLUZiMMfsZtxB2d1T8miGMaoeGhAFJIxOqXJ4mX8qUG74sIfv4DNiTCeQMPKXOWn2n3UhzK8fbiZD0oGF5NnhnTQiMPMbBqGc8xZovSuwGbPndz7mBTsOTjopws+36cW0s6C3EckQbRAJ+0wPd+Evd94MO4PYOEaOyR0RhFbKNcQThdYXa/SXsJq/07gSKg9Cbqzml/YhpT74gwmkUuPc3+FsHa2GALysteJlg0CwKMlYns89O7x5HoCZl6VzQk4H2j19w+eaC9XX0QbuwEjaJnXUuW5fU+nITRPE0XqpjSVNN1T8TIo0FiPlcWUbItiIjnqz7uGWAYOI35DaIB/pz9aF/kftn0/h0dHE7Y7OJrsq8KEKPjrCNBkP5W6OEYV+QSodv4BHOH+4NDhiEO3gD+kcSr0INZjIu1aalrfshTDoGvfh5VmojTqE2QI/Wo0t0l5Agta53Yqpy8s8vzUC0dc2dTGPp+h4gBy1x2dDFN3s8A/ePTPtfIN8SS8HPKyOE+b/kWLyxUoXCdZmHIlhrKRJCN6Uez7Yn3cRPUEAp36NGQiyET4jpz5h5+i8NjCB3hulvfRQTYvUmhA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,106 +101,105 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests/cgroup: test_cgfreezer_nonleaf() omits frozen-child
-  unfrozen-parent
+- [High] cgroup: unbounded O(T*W) cgroup_kills walk under css_set_lock
 --
 
-commit 50b37a92c7dfe03a60048f4a7da721b1bcd9ef30
+commit 8ed7db2d41d411d9d700013aaa52a647279b016d
 Author: Shakeel Butt <shakeel.butt@linux.dev>
 
-selftests/cgroup: test the frozen state of a cgroup with tasks and children
+cgroup: don't hold cgroup_mutex for cgroup.kill
 
-This commit adds test_cgfreezer_nonleaf() to test_freezer.c to verify
-that a cgroup with both its own tasks and a child cgroup reports frozen
-only once all own tasks and descendants are frozen, and does not stay
-frozen after a thaw.
+This commit removes cgroup_mutex from cgroup.kill, tracking active kills on=
+ a
+global list under css_set_lock and killing tasks that migrate or fork out of
+a subtree being killed.
 
-> diff --git a/tools/testing/selftests/cgroup/test_freezer.c b/tools/testin=
-g/selftests/cgroup/test_freezer.c
-> index 266b1a0f889f5..92dd743ca7bb6 100644
-> --- a/tools/testing/selftests/cgroup/test_freezer.c
-> +++ b/tools/testing/selftests/cgroup/test_freezer.c
-
-[ ... ]
-
-> @@ -804,6 +805,112 @@ static int test_cgfreezer_vfork(const char *root)
->  	return ret;
->  }
-> =20
-> +/*
-> + * A cgroup with tasks of its own and child cgroups is frozen only once =
-its
-> + * tasks and all its descendants are frozen.
-> + *
+> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+> index 644bc653b1805..070d15f4031df 100644
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
 
 [ ... ]
 
-> +static int test_cgfreezer_nonleaf(const char *root)
+> +static bool cgroup_kill_forced(struct task_struct *task, struct cgroup *=
+cgrp,
+> +			       bool *killing)
 > +{
+> +	struct pid_namespace *ns =3D task_active_pid_ns(task);
+> +	struct cgroup_kill_ctx *kill;
+> +	bool force =3D false;
+> +
+> +	lockdep_assert_held(&css_set_lock);
+> +
+> +	list_for_each_entry(kill, &cgroup_kills, node) {
+> +		if (!cgroup_is_descendant(cgrp, kill->cgrp))
+> +			continue;
+> +		if (killing)
+> +			*killing =3D true;
+> +		if (!pid_nr_ns(kill->writer, ns))
+> +			force =3D true;
+> +	}
+> +	return force;
+> +}
 
 [ ... ]
 
-> +	frozen_pid =3D cg_run_nowait(child, child_fn, NULL);
-> +	stopped_pid =3D cg_run_nowait(staging, child_fn, NULL);
-> +	if (frozen_pid < 0 || stopped_pid < 0 ||
-> +	    cg_wait_for_proc_count(child, 1) ||
-> +	    cg_wait_for_proc_count(staging, 1))
-> +		goto cleanup;
+> +static void cgroup_kill_leaving_task(struct task_struct *task,
+> +				     struct cgroup *cgrp)
+> +{
+> +	bool killing =3D false, force;
+> +	unsigned long flags;
 > +
-> +	/* Freeze one task in the v1 hierarchy and stop the other. */
-> +	if (cg_enter(v1cg, frozen_pid) ||
-> +	    cg_write(v1cg, "freezer.state", "FROZEN") ||
-> +	    cg_read_strcmp_wait(v1cg, "freezer.state", "FROZEN\n"))
-> +		goto cleanup;
+> +	lockdep_assert_held(&css_set_lock);
 > +
-> +	if (kill(stopped_pid, SIGSTOP) ||
-> +	    waitpid(stopped_pid, NULL, WUNTRACED) !=3D stopped_pid)
-> +		goto cleanup;
-> +
-> +	/*
-> +	 * Freeze the parent and move the stopped task in.  All of the
-> +	 * parent's own tasks are frozen now, but its child isn't.
-> +	 */
-> +	if (cg_freeze_nowait(parent, true) || cg_enter(parent, stopped_pid))
-> +		goto cleanup;
-> +
-> +	for (i =3D 0; i < 50; i++) {
-> +		if (cg_check_frozen(parent, false) ||
-> +		    cg_check_frozen(child, false))
-> +			goto cleanup;
-> +		usleep(10000);
-> +	}
-> +
-> +	/* The thaw doesn't wake the stopped task, the parent stays thawed. */
-> +	if (cg_freeze_nowait(parent, false) || cg_check_frozen(parent, false))
-> +		goto cleanup;
-> +
-> +	/* Once the task is thawed in v1, the whole subtree can freeze. */
-> +	if (cg_write(v1cg, "freezer.state", "THAWED"))
-> +		goto cleanup;
-> +
-> +	if (cg_freeze_wait(parent, true) || cg_check_frozen(child, true))
-> +		goto cleanup;
+> +	force =3D cgroup_kill_forced(task, cgrp, &killing);
+> +	if (!killing || (task->flags & PF_KTHREAD) ||
+> +	    !lock_task_sighand(task, &flags))
+> +		return;
+> +	if (force || !(task->signal->flags & SIGNAL_UNKILLABLE))
+> +		send_signal_locked(SIGKILL, SEND_SIG_PRIV, task, PIDTYPE_TGID);
+> +	unlock_task_sighand(task, &flags);
+> +}
 
-[Severity: Low]
-Should test_cgfreezer_nonleaf() also cover the symmetric case where child
-reaches frozen=3D1 while parent still has an unfrozen task of its own?
+[ ... ]
 
-Right now, frozen_pid is only placed in child and stopped_pid in parent, so
-only the frozen-parent, unfrozen-child case is tested.
+> @@ -2820,6 +2930,10 @@ static int cgroup_migrate_execute(struct cgroup_mg=
+ctx *mgctx)
+>  			struct css_set *from_cset =3D task_css_set(task);
+>  			struct css_set *to_cset =3D cset->mg_dst_cset;
+> =20
+> +			/* a task can't leave a subtree being killed */
+> +			if (unlikely(!list_empty(&cgroup_kills)))
+> +				cgroup_kill_leaving_task(task, cset->dfl_cgrp);
+> +
+>  			get_css_set(to_cset);
+>  			to_cset->nr_tasks++;
+>  			css_set_move_task(task, from_cset, to_cset, true);
 
-Commit "cgroup/freezer: check own tasks and descendants for the frozen stat=
-e"
-also fixed upward propagation when a child finishes freezing while its pare=
-nt
-still has unfrozen own tasks.  Without testing that direction, a regression
-in that half of cgroup_frozen_state() would pass undetected.
+[Severity: High]
+Can concurrent cgroup.kill writers turn the css_set_lock critical section in
+cgroup_migrate_execute() into an unbounded O(T * W) walk?
 
-Reusing parent, child, and v1cg to place a v1-frozen task in parent while
-letting child freeze to frozen=3D1 and checking that parent stays frozen=3D0
-would cover both halves.
+cgroup_kill() links a stack-allocated cgroup_kill_ctx onto cgroup_kills for
+every concurrent writer without deduplication or a concurrency limit.  An
+unprivileged user in a delegated subtree can keep many writers on the list
+by repeatedly killing a cgroup holding a same-namespace pid-ns init.
+
+In cgroup_migrate_execute(), cgroup_kill_leaving_task() scans cgroup_kills
+for every migrating task under IRQ-disabled css_set_lock, even when
+cset->dfl_cgrp has no ancestor with nr_subtree_kills > 0.  This stalls
+fork(), exit(), and cgroup operations and can trigger RCU stalls.
+
+cgroup_kill_forced() also computes task_active_pid_ns(task) unconditionally
+and keeps scanning after force becomes true.  cgroup_kill_leaving_task()
+checks PF_KTHREAD only after the scan and omits __fatal_signal_pending(),
+causing redundant scans and lock_task_sighand() contention per thread.
+
+Checking nr_subtree_kills once per cset, filtering PF_KTHREAD and
+__fatal_signal_pending() before scanning, breaking once force is true, and
+deduplicating or bounding cgroup_kills entries would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204184041.1489=
-976-1-shakeel.butt@linux.dev?part=3D8
+976-1-shakeel.butt@linux.dev?part=3D11
 
