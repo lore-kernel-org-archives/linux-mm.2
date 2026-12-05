@@ -1,104 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7ED3606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 15:00:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0CCD7606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 15:25:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZCgRmcxA
 Received: by kanga.kvack.org (Postfix)
-	id D7F796B05B2; Sat,  5 Dec 2026 10:00:02 -0500 (EST)
+	id A85056B00EF; Sat,  5 Dec 2026 10:25:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D57126B05B3; Sat,  5 Dec 2026 10:00:02 -0500 (EST)
+	id A35AA6B05B1; Sat,  5 Dec 2026 10:25:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C6CE26B05B4; Sat,  5 Dec 2026 10:00:02 -0500 (EST)
+	id 9009E6B05B2; Sat,  5 Dec 2026 10:25:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A5DBF6B05B2
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:00:02 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 275EEA05FC
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 15:00:02 +0000 (UTC)
-X-FDA: 85510239444.24.CC89466
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 380754000B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 14:59:55 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=none;
-	spf=pass (imf11.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 5F94B6B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:25:18 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C8CC4C04A7
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 15:25:17 +0000 (UTC)
+X-FDA: 85510303074.26.23EE557
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 9842510000C
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 15:25:15 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=ZCgRmcxA;
+	spf=pass (imf05.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796482800;
-	b=05YPMnnq7K2lif5nyKwXUlK4DXJw8RvRfASAQUSQ0JZtf74IL0eLRQIKaJnV+ZJpiwf0bc
-	YdfOu4bIRwr2k+3pPCmHSC9K117g5MOJUFRC5el0bdOwdM+XJNIuwG8weQRcQFRaGye6K5
-	J2+KszWsZH2ISgogmT+dRdDtPEkfTrc=
+	t=1796484315;
+	b=J5wz+6uRFN0AEgWsXsDp5+X8Wsi9ed+n/8HGO/u+TFfXnhF9QyX98pyNUI4MfiY2QUiMlW
+	V7yDYXIBqTOajFSqFrsX6DfYMWWuAvvf1XdJ+PRtg32nQ6sMysC35NtmdD87ZhwmE/d59U
+	fqgUDSLVeYlVB0qZ8UCrhfXXoNIOfU8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796482800;
+	s=arc-20220608; t=1796484315;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references; bh=OTZGTT6Xw0+d5OduF9j7qPKsD0zJY3VOXfda416kF5Q=;
-	b=qED5KQsEtnG2xdOsDWHSW9olWZ+Pt3WJWZIXvON1VoJrl4bBsyBeAvuuzs1wvhB2kLdn0z
-	eGiGsplhrr4j76s3j5/X2IyZLNO67JnLQ20cgNs8EFFtEXIRKfVzkti0HKhE7Hl7mssFsk
-	RvDJj5Ryw+OIOQmCFtqI9sjLNrAhL0c=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=fngNPZIZZPScAr065cJFvjDrKDS7IgBYPc5aDxvpCzI=;
+	b=pGskFLCa1+TyrzcmK3sDEINQTCW5RoCNErJoW0MTVo3IpdyzbEBaNSpb12K878M0qmiy9e
+	u5+v709FZbHR7nWnDV6BSZFaQbeBiF/eZ2jk3r2aXPKvYXeMzx6lGWB/cCoS1ljDl6h+7j
+	/lKwAfA0fsCuYZPM6elC0YL2L++m3hA=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=none;
-	spf=pass (imf11.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
-X-UUID: 809211fef0bc11f19a56ed5b684f684d-20261205
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS
-	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:10e43cd4-0697-4a24-a0ea-1464486bdd0a,IP:20,
-	URL:0,TC:0,Content:0,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-INFO: VERSION:1.3.19,REQID:10e43cd4-0697-4a24-a0ea-1464486bdd0a,IP:20,UR
-	L:0,TC:0,Content:0,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:EDM_GE969F26,ACTIO
-	N:release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:bd364b5170c254314cfe3404c7e9ad3a,BulkI
-	D:261205225945TW9UZHQF,BulkQuantity:0,SF:17|19|66|78|102|127|153|865|898,T
-	C:nil,Content:0|15|50|99,EDM:1|-100,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,Q
-	S:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,
-	ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_AEC,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 809211fef0bc11f19a56ed5b684f684d-20261205
-X-User: lienze@kylinos.cn
-Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1326470681; Sat, 05 Dec 2026 22:59:42 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH] selftests/damon/access_memory: disable THP for deterministic access pattern
-Date: Sat,  5 Dec 2026 22:59:17 +0800
-Message-ID: <20261205145917.875356-1-lienze@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
+	imf05.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=ZCgRmcxA;
+	spf=pass (imf05.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796484315;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fngNPZIZZPScAr065cJFvjDrKDS7IgBYPc5aDxvpCzI=;
+	b=ZCgRmcxAlMYEKXLcIwFPVJ84QmojPrfvtdxRR7V5yeNj4wTp9s83N9Clnz1OOzrDAS6Mqv
+	KyNvuDAylmAD6U+uJu+v+3YRHcqqMBjZXwX1KZTaAub+e+LgYzmZmgKUE8asVboEzXITtH
+	ZLHLAqmJ8Bl+S87NjIBkEzFdnEmtKQw=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-85-2-UBD3v0NNWi2aSOeBGJWA-1; Sat,
+ 5 Dec 2026 15:25:10 +0000
+X-MC-Unique: 2-UBD3v0NNWi2aSOeBGJWA-1
+X-Mimecast-MFC-AGG-ID: 2-UBD3v0NNWi2aSOeBGJWA_1796484306
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2C2701955D86;
+	Sat,  5 Dec 2026 15:25:05 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 8A6B4C03;
+	Sat,  5 Dec 2026 15:24:56 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 16:25:04 +0100 (CET)
+Date: Sat, 5 Dec 2026 16:24:55 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
+Message-ID: <axQsx5oQQZVvd39o@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-9-mason@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 380754000B
+In-Reply-To: <20261204233428.14861-9-mason@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: YU6Lf_4-yG4XLnEfiLcC56bmtfU4pVPsMbLCBsOpPPg_1796484306
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 9842510000C
 X-Rspam-User:
-X-Stat-Signature: z7a54pzrtbdr7ke4xbiq3dtmpozu47sz
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796482795-136020
-X-HE-Meta: U2FsdGVkX18ch5RqZDx/0SZd2lf9Z0pMi96f1vjHhMTZH2lCS5Fnl8tjeFkuLANmbFDHs0ExXpETjtQp7JPrar69fpRgEXwmXA3iIDC3WNIEytxYRZaTgBbF18uCrGcRQsNaReJCHbVjCLvh9Ux72IOLgJ1wtD3tt9M/97EGg2sA3yMYH8ZGwOarxUGsjnzNIEECEXg10t0njBAv8OAtDd4qZxTD3rNi0NJ8oAIBWxzJhBNVgCJq+6B865n5IdZK9waQRs2HbowbGmU2Av9VS6rEfYZPHzDsfIReUA83h6dakuZxY5RVtkeszMvKasCH1cwe1TfTxImRUirRsn6pKUb5ZBKO71/4wkJgNAm6mI0xJlWhyCvIqc5XtRTa8bI4Eo8QkqUuVXAARXx6nDcYw7tMZIGQ8KBxr63iBQ/zuUGQVTjz2UyJE6jSqr7CYJ1GXawqB+v10tg3dMjucKZcdTm0rLdOUCz5oEITPSi6MZOVyN9WNRHsb5v9uyDj33v3QcUSg/3Zu4ckcYvWXMqC8P9SHC6MAZ6O11WFHxz32jEYg0FLe0n32dw1tO0r2qBxMCOFL0oYdYmbNiGJXewd6iY0+4oZHuZJSpwR3Maf1JYdbKIJOL/mZD4vrzla5C4VODIlq6J3HlSeEf10LDGfYsUKouCYFcsreVlOLUwycEYnl+ZPfoT4cBuVfKc+EVxkL0wvHv9cNxYNhBbVoALCnDxUsc/SazFmuoNjLi4W5Ti1KoQkEoUXE6r9KJFVo1wIY83/QFjjiz8Rgr9x9duhIonSKPBGOb479w9GioA07m4T6aDWWmPfMf3xjXGK+uzfeP/ieYIla4goQ4zPYt0r9tHU54Kgl7BTZPNqj0D9/yyae4KNyFkMmaIrmIfzb8TXA8tRi7vnKtMiu5lw/4DELJEUT44GLqPCU33+tf8LKd5m28YiGRGnFzBb5KG3aUXyZkVr7Gr2Adh8U/fh4La
- iihRKRdI
- pFZWmfPjFksymRQJq4kmuRLTOEKfNiWSvqiNiIMDcZbAOybTcJKNG6cBkd963l9Gy1U2yiq1n50LtpNjjZgx8AWgY8afGYMbUYBur+79Si7x9FYM=
+X-Stat-Signature: 6xwuabzm38t56zeakaug1ut86w6mnw1p
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796484315-729994
+X-HE-Meta: U2FsdGVkX1/5z/nsURDImAKlZM2zqHaL9IAcQpDKEXEah0xRyA7Iek7vPfKK/vZ1WjzDVd5MrD+HlkbzfoVoZsV/Zvk6OXrN+gYOMaWe15GP2vBNJQ8Rz6A0Sl0nnVkmU9Ggf56HjGGqDFWZF+EFNCt3ahhI+Jl3K7fwjZOyUM+/fLlgxhYwl3t2OLTGKOnN5B4y2zEyan1YSTIRVEgBQoBiT6+62F50dPa54bqbkdykxKeAssOSWnIfTU/BwmLiwH59rh3vK2aBfPEars0nee5pmoNMf7Y4IHC67c4d0T8ZLZF1fU9Y4zMPyAErkvJHMkGxenUQ5MmJwVtOGqkfVEOkj3xBPmFR58UQ0LZn/miQAkPb+np3mOVlMtdWIzLpF/HuHNWDsWJPnWZDO1vt8ZIV4FU4P6N0epmMJAOVMpvBt556vcrLOIpW+K3PoalbTzzPOtJM1HBXISSdmdpnm7aaQ8q6yMnzZZwduuszHQ5aQJ4jzaDVc9ihSnTihd1MAcuyyiW8I73MgtGPEPjPBQcqafsFBlJQTSFT9lgL8Ffyf87w8CPPiCo63muvY0F3LNtRX7P4ewQEO4+RcAzbuxiLHSXXGUbrKDEWuztAHvuMuaGs2AIUuiTdJsv2K1T4JSxCn/qUTHvRQoCURQc6inwBd9mqZw1CiGxp75aunwNpjYAM69HVZ4Dsgla4yS+koYGJkhi0QCfoXgAGfiR+i3tpPAmqrJMF6M8BcHAdmXYFODNRuQMGuponCChP5iPvWw6SA8qs44LhTATcRUmFF0MzYZl0vki/8LlaQ9V9zmMjQmfwNPGxaI8mBddFPb4fNGFeIK2n2ciktb5CS5tymihTOKWgEC+35Le57YNzGzwv36HlXqJzhevIKPiBOfsCYrT8j6IKh8yTUdRd/ixoZLKXs6Ng6oMq9FgoiWBb5n+bzr3pCzu9eB3xc+L8XOMpfzhKJj/YmtpRHvEfkbC
+ zu/zsDrZ
+ Hoidq7GnlWW1kX5oZOe2IHlSBB/iYnmSxTywNfdBlE0ngJpymRRteyZ4SYmu+luArDWIjmcjLynXGowG1QS12aLiex6gs4UBi5GSxOfwtsMtBGg2/yMJ0N8i+omUSdQBpKsaPAp5u2Ztj42Ny9M/jK72neNgSf125x1U0prOgvHHWZn67ym1ZuNDReOYbO6BNhV12LUjLfIQdmEL2BZOnXxgOwy/Uvbq+WzPa4nA3UEHtzCEjin41tPTVkBo8HfcN3B9cGiGs+UctKZZum5A75hakRowpakNgmizibpIr9rkfwDu9cilMlzweW593HcCkPt2iwrIOyYoF9sSKeliljpHO/804aqRqWDGG4fkhSngl40L9rLNIFzIvOYVOqrltl0ygOw3SBSgJa2aySnGF0/MJTVaS7vzMWBeFQeXlUkg/l5zdv26NfJEyQRCtWJ6U1pSY3JWeLAepDqJW0qrT06YqGvgci2W0fnCZD+jkn7+cZfMyxCEVRKC9h3f8A+nWAJxIeRu5SDKcebMK6sE2vi54jnZfTJeG1EUb2siv/yRBI6p+ymzqWRI0dF6U6OUEs4VA/qV3e0wuNCcZmVGKR082zxWgyfK7Wrie5WZOXRyh13HB0DQ8zKZ8pEKCBi6B04ix
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,65 +119,81 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The WSS estimation selftest always reports zero with a 100% error when
-the system runs with THP='always'.  The reason is that DAMON clears the
-page table Accessed bits but does not flush the TLB.  If the TLB still
-covers the whole workload, the CPU never walks the page table again, so
-DAMON sees no accesses at all.
+Oh, I'll _try_ to read this series tomorrow... Just one question
+for now.
 
-Commit 891d206e27dc ("selftests/damon/wss_estimation: test for up to 160
-MiB working set size") tried to fix this by making the workload bigger.
-That only works with base pages, though.  With THP='always', khugepage
-turns the workload into 2MB pages, so even a big working set fits in
-just a few TLB entries.  TLB sizes also differ a lot between CPUs, so
-there is no single working set size that works everywhere.
+On 12/05, Chris Mason wrote:
+>
+> release_task() makes a thread look like its own group leader to BPF
+> programs.
+>
+> All threads of a process have the same leader, but each task_struct has its
+> own pointer to it. The leader can be freed while somebody still holds the
+> thread, so release_task() has to reset the thread's pointer.
+>
+> The fix used here is to share one pointer in signal_struct, as Oleg
+> Nesterov suggested, and to point it at init_task when the leader's last
+> reference is dropped. A task now keeps its signal_struct until it's freed.
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This looks confusing, a task alredy keeps its signal_struct until it's freed?
 
-On a 4 vCPU / 8 GB x86_64 VM, the test fails with THP='always':
+> +void __put_task_struct(struct task_struct *tsk)
+>  {
+> -	struct task_struct *task = container_of(rhp, struct task_struct, rcu);
+> +	struct signal_struct *sig = tsk->signal;
+> +
+> +	/*
+> +	 * Somebody can still hold another thread of the group, and follow the
+> +	 * pointer under RCU. So reset it a grace period before the leader is
+> +	 * freed. It can't be NULL, as BPF programs don't check for that.
+> +	 */
+> +	if (READ_ONCE(sig->group_leader) == tsk)
+> +		WRITE_ONCE(sig->group_leader, &init_task);
 
-    50-th percentile error 1.000000 (expect 10485760, result 0)
+Yes, but perhaps we can avoid this? I am not sure, but I was thinking
+about _something_ like below.
 
-Setting THP to 'never' makes it pass at 20MB:
+If this can work then bacct_add_tsk() can just do
 
-    50-th percentile error 0.001758 (expect 20971520, result 20934656)
-    75-th percentile error 0.002734 (expect 20971520, result 21028864)
+	scoped_guard (rcu)
+		delta = now_ns - task_group_leader(tsk)->start_time;
 
-So make the workload itself predictable: turn off THP for access_memory
-with prctl(PR_SET_THP_DISABLE).  Then it only uses base pages and DAMON
-can see the accesses no matter how the system is configured.  It is a
-process-wide setting, so one call before the allocations is enough.
+without pid_alive() check.
 
-Signed-off-by: Enze Li <lienze@kylinos.cn>
----
- tools/testing/selftests/damon/access_memory.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Oleg.
 
-diff --git a/tools/testing/selftests/damon/access_memory.c b/tools/testing/selftests/damon/access_memory.c
-index 567793b11107..9bdd6244b3ba 100644
---- a/tools/testing/selftests/damon/access_memory.c
-+++ b/tools/testing/selftests/damon/access_memory.c
-@@ -7,6 +7,7 @@
- #include <stdlib.h>
- #include <string.h>
- #include <time.h>
-+#include <sys/prctl.h>
+--- x/kernel/fork.c
++++ x/kernel/fork.c
+@@ -773,10 +773,15 @@ static inline void free_signal_struct(st
+ 	kmem_cache_free(signal_cachep, sig);
+ }
  
- enum access_mode {
- 	ACCESS_MODE_ONCE,
-@@ -37,6 +38,11 @@ int main(int argc, char *argv[])
- 	if (argc > 4 && !strcmp(argv[4], "repeat"))
- 		mode = ACCESS_MODE_REPEAT;
- 
-+	if (prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0)) {
-+		printf("prctl(PR_SET_THP_DISABLE) failed.\n");
-+		return -1;
+-static inline void put_signal_struct(struct signal_struct *sig)
++static struct task_struct *put_signal_struct(struct signal_struct *sig)
+ {
+-	if (refcount_dec_and_test(&sig->sigcnt))
++	struct task_struct *leader = NULL;
++	if (refcount_dec_and_test(&sig->sigcnt)) {
++		leader = sig->group_leader;
+ 		free_signal_struct(sig);
++		free_task(leader);
 +	}
-+
- 	regions = malloc(sizeof(*regions) * nr_regions);
- 	for (i = 0; i < nr_regions; i++)
- 		regions[i] = malloc(sz_region);
-
-base-commit: d0d65ff2e433e741c23715e8359c4a248d432179
--- 
-2.53.0
++	return leader;
+ }
+ 
+ void __put_task_struct(struct task_struct *tsk)
+@@ -792,9 +797,10 @@ void __put_task_struct(struct task_struc
+ 	security_task_free(tsk);
+ 	exit_creds(tsk);
+ 	delayacct_tsk_free(tsk);
+-	put_signal_struct(tsk->signal);
+ 	sched_core_free(tsk);
+-	free_task(tsk);
++	leader = put_signal_struct(tsk->signal);
++	if (tsk != leader);
++		free_task(tsk);
+ }
+ EXPORT_SYMBOL_GPL(__put_task_struct);
+ 
 
 
