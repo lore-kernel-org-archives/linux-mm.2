@@ -1,110 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0407A606A332
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 05:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5EF47606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 05:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nywG2Bhh
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nh6G8Vl0
 Received: by kanga.kvack.org (Postfix)
-	id 1E03D6B05B4; Sat,  5 Dec 2026 00:45:40 -0500 (EST)
+	id 1FEE46B00EF; Sat,  5 Dec 2026 00:59:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1B86F6B05B5; Sat,  5 Dec 2026 00:45:40 -0500 (EST)
+	id 1AEBC6B05B1; Sat,  5 Dec 2026 00:59:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0F5346B05B6; Sat,  5 Dec 2026 00:45:40 -0500 (EST)
+	id 077296B05B2; Sat,  5 Dec 2026 00:59:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id DFC2D6B05B4
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 00:45:39 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 82208C02BA
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:45:39 +0000 (UTC)
-X-FDA: 85508842398.02.BFCC91F
-Received: from mta1.migadu.com (out-139.mta1.migadu.com [95.215.58.139])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 310F7180010
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:45:36 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=nywG2Bhh;
-	spf=pass (imf16.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.139 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 851886B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 00:59:04 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B9C69405E7
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:59:03 +0000 (UTC)
+X-FDA: 85508876166.19.8372386
+Received: from mta1.migadu.com (out-199.mta1.migadu.com [95.215.58.199])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 8902CC000C
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:59:01 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Nh6G8Vl0;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.199 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796449537;
-	b=gLvbr+V3RsJpJKKnGw1MvFiD9J+yNfAP/xOJH+/uCt1FYIgFY6OxIMcp9W1Gz6GvS1Qg6z
-	6WIgT+IoxOFRs0In+wmD6Py1w9pb7QvKu1NJcHp7dTi0lppwQjmESjrH5UG4/P71F2OxJC
-	71bC+jx9Eb+AiVZAVAQqHQGUXd3yAw8=
+	t=1796450342;
+	b=B1RBlRNhKJXVFwtVxyKSMJxex1dKfw4Q1Zyld3YzsbddsDPNtsr0Za8yuDBrTIVt4utD1s
+	9EMPZsOdhxEzBa3EojaphY0BBAVTaEQpi+j9FcpuOGXMWrloZlZSkoe78ilrcYlrLEI3Uj
+	M/lMrlid7S45E1lN0tWtHrWkaM+YSMs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796449537;
+	s=arc-20220608; t=1796450342;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TuH+pLdbYcDndspOAZnZajtS1MVQ0wtwIVReSE7Ybxk=;
-	b=LKU1Q0t/UguHhGF88Zqa+yBa2LQi/WiYtxNvTEvnQWNQl8TkdUhnzq6Ao72T4xG21TKjNs
-	J1LiQiUHZiSkuRxijqaXaqEbM6IvYVzmpIvmD+3NSFRa6KgBRw//niLQD2eMsJ5Qp9HJZX
-	cdhFEis+AuTdZjmU1clMrZSSxwsiWWA=
+	bh=7OHn8qwOHNUflRsSyDmZGbsRuaRUoWHimURAtAmlQWg=;
+	b=yLvop77n7hhGS6K08iSIq01xAsoBIgH7myi7AT1SCAFZuovBFj0tIIUoRh2vKO3ubbe9yR
+	ywK2O4fMM6ADlvyPWyPFYeLjNnitH/LV8U57/gBEiVoZjyep/0Bh8GCff60E/uyfsZU7Ky
+	Wzr+MBd1I8Xdd3xJnTjnvRfarCw6vZE=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=nywG2Bhh;
-	spf=pass (imf16.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.139 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Nh6G8Vl0;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.199 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=/WRgyt+wgSGy7kT2w85Eoyx53OInT1wmhKe3dRGvKrs=;
+DKIM-Signature: a=rsa-sha256; bh=7OHn8qwOHNUflRsSyDmZGbsRuaRUoWHimURAtAmlQWg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796449535; v=1; x=1797054335;
- b=nywG2Bhh3tBmy4UTm7WA80QAwD83JYanm0/OZJMUyYerD4KOOa0WNnMtMGcdMn1rGBjsFc5/
- d6BDpX8FfmUNNO+pRbglQDRhEjESgtAs0WVlOqdTTyySEKAnnbT43mOCFlR4C4TmQafK2OgcWxi
- GEEx0wFvZzefNd9ciWCuoX/M=
+ t=1796450338; v=1; x=1797055138;
+ b=Nh6G8Vl0RaRbf6vSNZbcVGJT2KF3zrTWT5vQDQD9JaRokeUhAHpWDInyZLLPp4ectre4m1NV
+ 9AEWw1teuWBjX3ZG3mDI2o3q4ggZRtAjrJQ+gDVjBQL4sDPtqxkKR/GFhD24y//oEFF9skTIUz9
+ 76rKefkMKuzlRLhcE6x9xQi4=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id ed4b888e33cace84;
-	Sat, 05 Dec 2026 05:45:27 +0000
-X-Mizu-Trace-ID: ed4b888e33cace84
+Received: by smtp.migadu.com with ESMTPS id 6d6b5e78e569859f;
+	Sat, 05 Dec 2026 05:58:58 +0000
+X-Mizu-Trace-ID: 6d6b5e78e569859f
 X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: ziy@nvidia.com
-Cc: david@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	ljs@kernel.org,
-	riel@surriel.com,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	jannh@google.com,
-	kylebot@openai.com,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	aarcange@redhat.com,
-	surenb@google.com,
-	peterx@redhat.com
-Subject: Re: [PATCH v2 9/9] userfaultfd: avoid transient none PMDs during UFFDIO_MOVE
-Date: Sat,  5 Dec 2026 13:45:21 +0800
-Message-ID: <20261205054521.95611-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-9-3d4c746e8839@nvidia.com>
-References: <20261203-anon_vma_uaf_fix-v2-9-3d4c746e8839@nvidia.com>
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 310F7180010
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 2/2] mm: memcg: fix memory.high throttle lost to u64
+ overflow
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
+Date: Sat, 5 Dec 2026 13:58:43 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Chris Down <chris@chrisdown.name>,
+ zhangjiao2@cmss.chinamobile.com,
+ Alireza Asgari <alireza@asgari.net>,
+ cgroups@vger.kernel.org,
+ linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,
+ Hui Zhu <zhuhui@kylinos.cn>,
+ stable@vger.kernel.org,
+ Song Hu <husong@kylinos.cn>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <631E9F89-3A1A-4DFD-9940-80AD198DB2E8@linux.dev>
+References: <cover.1796367145.git.zhuhui@kylinos.cn>
+ <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
+To: Hui Zhu <hui.zhu@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Rspamd-Queue-Id: 8902CC000C
+X-Stat-Signature: q13acb1xxs5skgecc9u1h3ao6ebr4opy
 X-Rspam-User:
-X-Stat-Signature: qnzq4bkm7pj4pe3strn1pu9ucnjdgb7c
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796449536-616989
-X-HE-Meta: U2FsdGVkX18QKXhA4uFIPSczvLR4RAL98EtB/378s0S/lNkOatG9E8pHQvNwcjMIPLbYrpadgRLWtmwcZWZ4qTsbN3Lehqlz+2OGQDHCB7D/WP3JB1agDif8YaxRkSu3BG81MkmIYzZWRSQcAMRSXJmuYAKyrBEXMjFBhC+Q0cuvv7S4HjB2ANVQag3rz1gJHA5Z0NYpvYvvKnjC0G8ibVUqBD2lQLuKdqNB4DL7BZMwaj9t0ZNjMnhokYVdaLPd1Dh9ZX3LA/MnZBtFdhUiquIgmrF/LYyvg2GOyT0TB3XID3uNxHsnCGPaTvQ1S42SWyh7jYOxjo7YBnVM7XPeL6+76v8bXBn8xkWI8AAWX1i8G3X6d3X+Ls4FROhvjHBnF8U4R/BdbHghjzwWD01u7IuSg6QYs6s7vxxK+UtgFhAAX8YHPstddNEchN+tTgBD6FFcHocp3yHv8fz0IaWAOh+UkVdtaRHXy+ipAjHBSyInBfEe+qvt7LL9mnV4oQrSG63IbSC/+5ONLoBnywcY8zGgBFHQYfJkT7CO3b5eei95RcIehS8OthJ7v1a79wp8DgNTGVAaV4lwdLZtGZQhunVDft7qC08qQ/EqdT5FXjiVCr5LmR1L1fE/MwtZ5ciI5tpAeFAgMyt+H/a/a2OFTK/hC/SDDiWFF+PcdUg2jgnA+/AzzIjgdPT43u+14T+ZmxwwwqutLvLlhqJO51kad8GaRnwxEh/gOhUR9cnZO6g+wtpZatEIFeF/O7gCoiQ4nMOvobRZuER7BKTIyr4+roGOnoGYAfDsOUMvPwI+oELFuyaIRpESOxKqACZ38synUOKYs/6sksey/U4wNFFQ4wMGqGA4UM7iSVfHZzw7yzkukaHyUtqww99/sZn2lG5hzBWjstyh2lXMMCaCwX3H9Kn98Ru9/xgJ7CIAthbU2CN/9JgTNybFsnqSi+lxZhHK+syK0vVysumgsmNPqcj
- zuyMO0u+
- lAz7C7X6lrctAX+qKOTZ8RvoIQ6o2dfBSdS947xDCSwg+++wzvEsZ+kH9pWC1KyTItWctbQpMbRFBzdEAbMktMKYM5i1xlTB4ND0O7E3FIit54U5mwtnFwL46cjQdkRsf75y2+eyJbdoKHEdCYN3tSSAm15ed8ZrSRFULLgI63H6fvAYPe7edKQ8QCFkrcgtMk1XpMj0rTMwDnqxXgFVNt0USu5Py51/q/wRysA3zEgxJhcoChSNJEGvor4hIQexvDHTq96KtNbIWAOVBoz0J2UN3UeGGVQ9trNDPgsJ4TqCS5f/9wghzVOqBSet8g8Url/6QiK+1p2cb5DFltsveXc8ufso9M8+GBKz9ZZDWQnuZm6XJKeLk1M9ppyprntKiFjUMIwug+nJnov614HY9AaLJbFo4J+xU6n8y5C5OV2TSKjUgs6dG4GzLSgvjyGxZNFqDcpK8pvI0/Meaq0sDQ8AHVpHrew1OJqAYF4eLatk/J/PTc9neuvSwhA==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796450341-341565
+X-HE-Meta: U2FsdGVkX18q709weQd81yAJPsxXxYB8IH/OtXxIX40aehIbErunZJvQnW0UNYbtKuqtx2qLRsWonml+ANmYs8QiSJKezuZtiFF37nHZjHR7xO6Fvsg8LDAdLqF1ar756I5wQBjwhouB82zBLlFKN09jcUoea2twhnwr1YL4oZgRxxmBG58x3pw85ci8k0Tr6wAl/3hw8ik5SKlxTed/XTGjQkRs0p2RjOB1fRzzo7i9cnfCkZtLhayWAuDs66apH/ceWOCvrN3vhpYT9cXy4kT0TG/m8j0tw6xqbeQ8Arw8tYUbZ7dXE6XPSCT5CSxJwS219NTgZaFGPfVALRhWvPawYmCOutO1Qf+cBZhZDlqkPlHYWmbSFM2VIyidXMmUjVVHdqJflm9ujDNkZ2ZMgT6XZg0DQxkDlddR9tLaMUagofKb5EIL/OQJdeBHM1GHIVrltAH7DoSqyjn2E//HGuXTnhPlTgBTFMROsdSV/H+afwScaDCYF0R6JoeCzCgKp2Zkhyr0ou7UXZyVhCqJut68J2cawkDmvHFCjx424Hik40wkqActs0+sVVEPXQ/Cy1SJ5I0bVj5LPCVSXbDWapoHIlTwEj+UqC2R0iCmEorqKJEliE7n+zTabSfOzjC1vpJ5umen89dBsPsF2iiXFHgWHe1q8h1o5VPPRhfOVux+759N+fClJ/jH/xTX2Sd+rGhOGYLU0HdQxQ3zj4Zbhb7d+hlED1IBhmD+cxtd4qA2TweBPRoGnFUYkjDJUW2H+XLyZYEGnAvddv9tj1FMnTscG9KSEuaDSfHDRqeduHTnppMJcmV56JSwZaN92sBMYi3CCTEY8aoZWhd2xMkwi7g6qdK75PkYZWuD1+tqs/GT7CapjPzdSoUfx6U87NUC8G6qSnqiljgABAoiDYShLhlu8ep813MjeZ/0hKAop/lj8ViyEvh0OQQjyIJhOKuFata9+G2pvsrPP0CPmWs
+ HFCRdcXP
+ hZYB5m3M0yFo0PNa3wJdWodymb3P5A3EOEZI9xX8POWfw0PMcy62Opo1b6FfR389iCM5CC6uxqj+dVM9A1SHJpaBZ856y8Tj2mVNNQuTF9tEHLg63QZvjiqPs+gvybaFmSeeTS+KM3grsQ67/eXgy/Ggee5t7oBorapvE5fS2oXPJBaOG0UCPr0fpjsGioj+8ZP+xvPcYQ07wZyWhZbU0e/ZB2H+DWG4mUGUdnv0BSVUplxNMsQw+6KwSRcRQ/GYO7+OQajzHPBFI66dS+1DTaQpk5GAmqnLVuvWF8WkSP9Y+gQ4y+O0EpLmy5Anlubtrq6tbneupQ8fkjSqJNZkodEFkL9XkU5N36JElFTfbkCLk2r5up1PCjNfkkGTroai25vr1TbipJ2NOd7rXx3kh0tDSSmWthDhhxdjUFN1RfrbcnSbT+Lwra7dkHHYTfjGDtOOEtCsgTWPpgKN/E6o6A6+IAPKVBiUR+4OOUhkF/2VXUie6zB/ODgHjKz10UlugmS6BO7WO5zcI260QN6qR0vqLyA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,45 +110,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, Dec 03, 2026 at 11:17:57PM -0500, Zi Yan wrote:
-[...]
->--- a/mm/huge_memory.c
->+++ b/mm/huge_memory.c
->@@ -2993,7 +2993,17 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
-> 			goto unlock_ptls;
-> 		}
-> 
->-		src_pmdval = pmdp_huge_clear_flush(src_vma, src_addr, src_pmd);
->+		/*
->+		 * Invalidate the PMD so that a concurrent zap does not skip it
->+		 * in case a restore is needed afterwards.
->+		 */
->+		src_pmdval = pmdp_invalidate(src_vma, src_addr, src_pmd);
->+		/*
->+		 * Syncing against concurrent GUP-fast:
->+		 * - invalidate PMD; barrier; read pincount
->+		 * - inc pincount; barrier; read PMD
->+		 */
->+		smp_mb();
 
-Wait ... we didn't even have the smp_mb() against GUP-fast here before ...
-good catch fixing that too!
+> On Dec 4, 2026, at 15:18, Hui Zhu <hui.zhu@linux.dev> wrote:
+>=20
+> From: Hui Zhu <zhuhui@kylinos.cn>
+>=20
+> calculate_high_delay() squares max_overage and scales it by HZ in u64.
+> max_overage is the ratio ((usage - high) << 20) / high, and =
+memory.high has
+> no lower bound, so the product wraps once a cgroup is about 130x over =
+its
+> limit (at HZ=3D1000). The wrapped value is arbitrary and can be =
+exactly zero:
+> with memory.high set to one page and usage at 2049 pages, max_overage =
+is
+> 2^31, the product wraps to zero and the penalty comes out 0 jiffies =
+instead
+> of the 2 seconds the formula calls for. The caller then takes its
+> "penalty_jiffies <=3D HZ / 100" exit, skipping both the throttle and =
+the
+> reclaim retry loop.
+>=20
+> Use check_mul_overflow() for the two multiplications and return
+> MEMCG_MAX_HIGH_DELAY_JIFFIES when either of them wraps. An overflow =
+means
+> the exact product is at least 2^64, so the delay is past its cap even =
+when
+> nr_pages is a single page, and the caller clamps to the same value =
+anyway.
+>=20
+> Song Hu reported this and proposed check_mul_overflow(). Zhang Jiao =
+posted
+> an earlier fix using an overage cap; per Johannes Weiner's review this
+> version uses check_mul_overflow() instead.
+>=20
+> Fixes: 0e4b01df8659 ("mm, memcg: throttle allocators when failing =
+reclaim over memory.high")
+> Link: =
+https://lore.kernel.org/all/20260818012115.65838-1-husong@kylinos.cn/
+> Link: =
+https://lore.kernel.org/all/20261029073857.974-1-zhangjiao2@cmss.chinamobi=
+le.com/
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Song Hu <husong@kylinos.cn>
+> Signed-off-by: Song Hu <husong@kylinos.cn>
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 
-Just thinking aloud, since we now have the same pmdp_invalidate() +
-smp_mb() dance here and elsewhere (and it's pretty easy to forget the
-barrier), wonder if it's worth wrapping that in a small helper like
-pmdp_invalidate_sync_gup() (not a blocker though) :D
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-> 		/* Folio got pinned from under us. Put it back and fail the move. */
-> 		if (folio_maybe_dma_pinned(src_folio)) {
-> 			set_pmd_at(mm, src_addr, src_pmd, src_pmdval);
->@@ -3004,6 +3014,7 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
-> 		folio_move_anon_rmap(src_folio, dst_vma);
-> 		src_folio->index = linear_anon_page_index(dst_vma, dst_addr);
-> 
->+		pmdp_huge_get_and_clear(mm, src_addr, src_pmd);
+Thanks.
 
-LGTM!
-
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
