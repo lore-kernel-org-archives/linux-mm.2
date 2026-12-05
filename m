@@ -1,104 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F699606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 06:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7918606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 07:05:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E5LkvQks
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7j+/RNS
 Received: by kanga.kvack.org (Postfix)
-	id C67946B00EF; Sat,  5 Dec 2026 01:37:50 -0500 (EST)
+	id C5AD16B00EF; Sat,  5 Dec 2026 02:05:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C18376B05B1; Sat,  5 Dec 2026 01:37:50 -0500 (EST)
+	id C0B716B05B1; Sat,  5 Dec 2026 02:05:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B55346B05B2; Sat,  5 Dec 2026 01:37:50 -0500 (EST)
+	id AF8C96B05B2; Sat,  5 Dec 2026 02:05:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 9557A6B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 01:37:50 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0E5F5405F4
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 06:37:50 +0000 (UTC)
-X-FDA: 85508973900.30.25B6DB0
-Received: from mta1.migadu.com (out-239.mta1.migadu.com [95.215.58.239])
-	by imf05.hostedemail.com (Postfix) with ESMTP id D95BD100004
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 06:37:47 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=E5LkvQks;
-	spf=pass (imf05.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.239 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796452668;
-	b=WkEMgqgQwnqBqCLa3P+8iECdTB/vuh8o20PDtnDouKJW6IgYFvw/kQoq0jMJsaLVTUhAZe
-	5t9QdRz+3PZj33/meRPNB7sn94TX+mhZLk64Y6grw27CYh7wDbLRBVbbCBCgRo5sV3I478
-	tv4/W8UUBK88/xXuVEVLzKkFmS2E15k=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796452668;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 815756B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 02:05:52 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 372B31602EA
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 07:05:50 +0000 (UTC)
+X-FDA: 85509044460.25.B149A45
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 3B5041A0009
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 07:05:48 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="G7j+/RNS";
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.53 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796454348;
+	b=YGAZ8sPSyFyc5XBoenWwgjMkJxte1GMhXqWhqPEvEwNH8Fmd6bcnvje5n7SHSJpCgflGzJ
+	yh04uoUxdjL92dqmxkpWlmC0do7q2k+5QsbxIUchzlFyJ65lA98RgTKONh+b21xEgmIICE
+	LGph3ZhX7kb2cn1GRt9N6/HzpRtVljs=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796454348;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EzYSrO5jkIRlR07d6Wqfxm/dtlkDvnF3y9DExltp7Es=;
-	b=SDIPzaNGYigP6AInX+HzdPpHD6nuF8dNtaLrqhNGJKeMt5a5gYqqOhB5S1WK6MibcIvzPo
-	kn/i465/QZN81fRpN5v/VUYMn0dltzKWYQQo3nQGYhOACjl+cRT1vq6ywLvsLkq5QSb7ue
-	ZkfQtaHCu6JGhdbtARUZcDSg5w3rrTU=
-ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=E5LkvQks;
-	spf=pass (imf05.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.239 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=DxFEXCtl/9v+zqQvUMTQrBawRWLxj8xPclleJc+QkA0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796452666; v=1; x=1797057466;
- b=E5LkvQkseNkwlH+XXWop/9176R4f90E1twfjFZR93wo9hdbnYyq4KIJZxZ3hbCWuquECVcXs
- HQ/qDd5wcqZ00KptBTl1ms175av9ypRHtJBFJwhqukxmqqloHbGwBJVh9y2G/ZxqpogEszIPfdv
- A83D18mJmKri1Fnh2E8K5Y8s=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id fb1215550b27e3e2;
-	Sat, 05 Dec 2026 06:37:45 +0000
-X-Mizu-Trace-ID: fb1215550b27e3e2
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: david@kernel.org
-Cc: liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	akpm@linux-foundation.org,
-	mgorman@suse.de,
-	peterz@infradead.org,
-	riel@surriel.com,
-	ying.huang@linux.alibaba.com,
-	ziy@nvidia.com,
-	baolin.wang@linux.alibaba.com,
-	gourry@gourry.net,
-	joshua.hahnjy@gmail.com,
-	rakie.kim@sk.com,
-	linux-mm@kvack.org,
-	simon.inizan@arm.com
-Subject: Re: [PATCH] mm/memory: don't clear the last cpupid in wp_page_reuse()
-Date: Sat,  5 Dec 2026 14:37:39 +0800
-Message-ID: <20261205063739.19315-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261204-wp_reuse_cpupid-v1-1-c56ab5b5d79f@kernel.org>
-References: <20261204-wp_reuse_cpupid-v1-1-c56ab5b5d79f@kernel.org>
+	bh=sSxg57DQAGsPM8PYy7RlE3kH/+lTsET8g5XskNI62o4=;
+	b=xYr0k3XvksrCgTZS37AYLzVADNgMCGUOuZUYcFwqTC8+hXpUAZMLPP+M6r+sXbopMpyBGA
+	Po70EYB15S8ZLXxUlQYehSsFpwj5uJxmpklFUgQWNBtQH3YSouJtVFL0ZYZp53+yt94sle
+	DPgZ/RrwrVu/9YGALGjBiBgML5thVDo=
+ARC-Authentication-Results: i=2;
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="G7j+/RNS";
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.53 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5126505cb3so276717266b.0
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 23:05:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796454347; cv=none;
+        d=google.com; s=arc-20260327;
+        b=od6nkAvk4x3HbCps2cLRGdDiwWew7q1v5qUFAm1sTaDnyrY16cjjM1K+JN6yS86s49
+         UxgAW1Kmuq4oyja+X0MYQ1vaj/tYGKxv72GvAOL/z1KUup0LKLFBv1zNdcOGgr3spVGY
+         WGii/Jcr0lAWJsyujVztcbPBQ78oln2VRGQ59gRr3/09F6pTO0w1i6E8wPeroCiP7hjL
+         2dkaTUxpAXnsfoXW2psg6JflT+sPYPdAGbM9C41r3IZtZQvWJtQ3S2/XF+HXu4N0Cncs
+         zUUCRMj1Z6kPhY1y+b/vaQkwrIRURYl1MoQuKhADM+9lgrlqVsLjLDQk1ea3kMGD/zM7
+         l1yQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=sSxg57DQAGsPM8PYy7RlE3kH/+lTsET8g5XskNI62o4=;
+        fh=MIqgMUfO6q1+cT66MSHweENQ6pY3arPwZQ5MElhLkUA=;
+        b=jDyAbA3qjdSg2TqFv4Yn1FR4rTDG9cNBW25FgvBxlAFrfOcG3Bpyibl7FOyzv+cSLp
+         N8rb95pZYYmR/XoXRCEClovkWty8nGIwZ6360e4cKviMjSh5yXlfvNU+Ku3nBIErwNk3
+         mfb3o751aEN3mw2aVpivTglDlHwFCpx/LxwZ3VjCf+sPmnLpcoYBtU2pMfY3CMso+wRi
+         ko++oXcuqBL+06hRjXGgPayu/pHoZpSS4cP+4vr5D2I4HqJrvNpUCbbmSigmKfBiqQys
+         jeqcpSCciLrwjdtTNAEtE3z9f4yOGlZSzUJJEr20WGdUwFJTEBSe4hsPqps3e02XqUqE
+         zh6g==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796454347; x=1797059147; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sSxg57DQAGsPM8PYy7RlE3kH/+lTsET8g5XskNI62o4=;
+        b=G7j+/RNSzDbQgY5rZjPPsyQeBpevxyKOxpD9A2n1YqCDh1lmXvPD/Ow4KpJYMMdV39
+         RgBaKAY+OIej39G6eFMg63wjo21Dn9+yP81hRfTr9ZbK3FJsfwL1K12O5pXtKF7z4Wmr
+         x1rD2lze00SRzc4/CeKJsZ1Yz43T2wr2HWqUqHuQHfzhj/ZvWlZWdZaWekuJIaDlzHOa
+         Ln5NYwvBdKj3aW/5Ie+AAFh7Q7KlO1dhSz/DOr1bQx+61XWn7m1KHVrWIToMCLF/5DyY
+         oLcXpf3NbSoF0SO6UglaTMpepfSLVVEJUvsGibzPAPTG/GhrR7/5TgJbJv7uFnusDJmU
+         FWtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796454347; x=1797059147;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sSxg57DQAGsPM8PYy7RlE3kH/+lTsET8g5XskNI62o4=;
+        b=b27L4vBWESxPeLLELfOqdohQcB3hEFY6XhyBhMxNaxyoUbU7TsecR2g3VDL3/PM7Dh
+         WprSihlI7/O55OEZiEzbYRVtTXDHwwJsxp18Vx/uVlxw9CeUNhW1oXTejV28KYSicHiJ
+         QwpyXBQDa6opjuKGglBAAAXXx2LkckDkgMpncZAGvsmzgv1h5kb4IU2tzt6WnDd+9Nn7
+         tubBCiRoVIA5xSpl5/f5WOiWMeSG0RS9atKIge+Okr/Kdy1a6CJytomODDU8gHcsvrzv
+         Dn3n2XoeO6YDMrCtytN003O2Go27pAZ2v7BtsDCVK1IwZlKgpS/r3J5Wbx4IBJCUnGya
+         5TTw==
+X-Forwarded-Encrypted: i=1; AL+hErGZ2JPRfe6OpPprdJwrgqpcHDHaYWXzOvP/2johHE/eJW/4aD48xFRSTcWOz3dHrr7l86raOrKZKA==@kvack.org
+X-Gm-Message-State: APuU4Z/7BvSZvb90eA1Li1xLQaP3hN75rAQb2qIlJQZ/0Bhi9jFcROiL
+	K+JKSTYeOU8i0g6Vgp7Sx8OfcYvdObUwOWvUYfL7kYc7Np83haoXt3zIJ24xMXSJOx/433N882X
+	8qq1drFtDvkOCuTvawtEB3pOM6f/v4Ns=
+X-Gm-Gg: AZFdTZdzy222cqGXlVKE41zJ4qd9CHakrB2FNPzdXBlczdG0KHg7My3uqV6UtdDnOwY
+	9YwCi1CGYNl04rSCizNW8ywmd9mDqLBw6fq77cSYlYxVr2RyHEK8qQ5XoLomTGPYo2/TjQqAJJ0
+	oZKHsrm5gkDWdfqwxVGj9YX7NGC2mkMJRzBj6RJ3XqntLGrqo4sRXj5unh0dNnGaUGUja6ea+9t
+	nXCaOzNpSVXnvD1YUyX1YDLE5Fe16Xpqj9VRwMLXxh33ROvEglrCAcRjtQAePQlBzOpubBzbfUJ
+	Q22nhEIgyginYioXJx1bV6psqfb/hyDfdN+Er3eOkKpC3L8+X7DNFII+fc+Y544kzF/U7MXX8LM
+	Vhi46fPLTnymBeCLf1MBPCaYCpG6icNE58ILZ1ruouXVk+iFIKkp79v7f/Iztfp2kS1B5skLKz7
+	bhKw7GfuMSn78OyvBP
+X-Received: by 2002:a17:906:794f:b0:c2e:6a4f:a88b with SMTP id
+ a640c23a62f3a-c5261830631mr261303266b.0.1796454346443; Fri, 04 Dec 2026
+ 23:05:46 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261205031449.319131-1-albin_yang@163.com>
+In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Sat, 5 Dec 2026 15:05:09 +0800
+X-Gm-Features: Aa3M54qqZ2TmdgWCIVXpNAfLdWh-5LQNSsd8RXhKMI-TO3q0TtbnkCYve73Dt3I
+Message-ID: <CAMgjq7DGHwB2cW6z=W89YHD4DaFjdnh8WVHVPigP=5WSbZCyxw@mail.gmail.com>
+Subject: Re: [PATCH v3] mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
+To: albin_yang@163.com
+Cc: akpm@linux-foundation.org, chrisl@kernel.org, nphamcs@gmail.com, 
+	baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, albinwyang@tencent.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: sy4ric8m7f8c8tke8qi1runx93f7nqjw
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: D95BD100004
-X-Stat-Signature: 6xqprk6qrmf6dte9mjojc5agrxn17pji
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796452667-334033
-X-HE-Meta: U2FsdGVkX19tnfjCjS8pcWyHKIzhuycgVE7EzHidscalCRhA9eeP1BcRuFHzH+rNsSrRWh/M+/ds02SPN2pp5ZGbaMYeQ+zj01XtbQbrPVqjNqVdAYf0N2ifnOrZ8wTIyV1Vxqt8kzyDqenxoiJcH5mwTIpzhnb1yO6wSkIU4fesnNqIqh/d22L8RHH9th2SP9B7oQXpQtGyMBWVNgoSEuyKc+0Mn9G4LSFe05Du0Mnq5TR2FsBy/iGtjALWn1Ug1PAYBZIwURfA9L0q9SA/ui9/qGvxDEgGU4Ovpz9eRwgPw4OwsyBCcMJwkrRCTvbS/0OTHC3l5WjPOce1bQ9WQS5g5YwoPkbgPJVjls77Qy5WUllTfiXURFmYmWXPn3RBm/To7CHjyPw4rsqmoZu+Gelyi1SAOdBl5+S/0wM4YaOdDJSi2Hz/wXz5nClN2t8p/DdIPf7aKt+uL4HYwr+rZZY6x/mNAA85eZB48XySv+7zmnv9kRT8c990f2TUSAJAAC+ypHcRRwjfht3dV83n9B3dsmTkCnsCVFOfRr/B7/cMyPnd/IRXfH5jLXY+00pvyGER68M1Wh65eEFOTPIrSFcj8IGtaGsP4D4+1hjX1eBxtrWGFnQBbzsrWR8fHpuJvqUkt5bEIwrwd5iTF35FwXuZGzyA8a0pai5iN3dVsEmkCdi3E5vTHqB2IwDzY5y3JiwkwSAmqcm9rzFyRBjsfS5ON4SlPOCcI87DSnjMBy8kLz8Q8y/4AbszNgBfnkxYfbAKvNLGQYXeA34+dfp2BofZBOjXTKPzm7RdS9F7mJnqslSCaZSkyB4lZB5FGs+vcZqrug8k74gw+/DR3oAb3dZPXv07jekiiBYHSDrHDwAcS0H+Hidr2LtNSSriEjT2AWuThZk4qQKWgQGcCM7gCFZQ4zCrYDhoCZP7CXEgtcr/jhp3491AYX9MJH8YpFCspT/telxSBBoNzNtzBgX
- 6ZjTSxij
- 6m3iXNaRaUhgL3W+PtI5hC36mdu/GjfL9eeaXPudd04Mpihr3VHqJ0sUDwMLeDduLrWYGYrUY4KgMkheSmLtit/BEiH/yckvTY2ixOv7XQN22+uAodxV9yuAQO4UB3kRExyZTksgiAfdUrL2V158xlF3xUsgZg7AFfeq+GWXC3qp2gSE9/0ys7hQv/FhPSFopVDvnDe6IfY9c/19V3isHAuYyxrbtPBAKof7anUA/yWVbZsREijjUSZ67pdu/wWstWcp/m1SPFSzvG4uGhHjV0r/d+SORfLiFteF3yTPU2wrSsVOlPX/8X/5A6qyGaYro4ZeOuX634w4+7ewq1+QECQHz5CMC3WZLCKvGE+eZ9L3PqXhUNJ8czdKOv5nP8cxk9u0vR+rsAHRVIsPiAlOWeExXBET/M5igbusW0sue14w3oD/X07K1ithYpSNxzUtBKilRwLp8y5I2S4aN+Q84ajUn/8hVOWMaEAiDho6YHbgf3CwyGdtknPMP28Z9DxMaQTnJnvtyEditigGFXwGC7+RpssNkWHd4rKjcA+Sxlx3+x5Q0El4jgBTpGVx94rjMw5LFDTPfNTeAsGt7RIe+c91YX4ubwaQuXWT9M8dWbfTv8R9nsgWRIKcCh7xEp1/bfEFOIh6EkcQ/qmI9x3D54NME0w==
+X-Rspamd-Queue-Id: 3B5041A0009
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796454348-812353
+X-HE-Meta: U2FsdGVkX1/b5DqMvEv45g/Yok6yFP45s6fVig9NHEKTVFBPftJhoiIsvR8VeDXJNIn3QqHz16Mq9/Pwpj3ZXiqzwCB+z4iSnQwjioI3G7DZaXyWKawaYIhe8Lfcqu7TD6mMKBeIikIV5d0X3VXfnHzrRXRMkvMCkR/rdtetxRD5kl/i062VFgKQzEur8FWUhfggmW2eg+P6MfauG+Y7QOY1ZcYshK/XsG05l1wmfdYn6Et2PsUuvHjwStew4RHTQqzou59m/NOj04+mrys0y3b7UvlwizP4M4gpEZJ+fXmCXD80pq0L1CfcJq2K+gbI/82msG6zsaAfFhfUS9zAJAdK8uGkFr+SKCd00+Lelc/oLM2kNyr0dzS+vFtLN3u7p85I6tt9dfVBrWC/pOARR4ekFvPIinSdk2+go6qcu7eAqb39acjy8VTPNN21QP9o6rHbONp9R+vK9Ak11jVHnd/FP5Dm1h9HBwLp7G8PS1fMnl84TQjpvEZ4yL+GRJ3ylvNxJDvOyGjDii2RoLdySpdUuXe9igKCkVn4nU6l3DFORgwO/3Ll5kV3MYjJBLHBA3sWtB+Y2C5JDmfP4EjNeS5Dc6NmxfqRpyLny6QSZOaswC/9bam1aIO7hR4wwNphyYBUyt/n3EeWrxzC4G9Y0F3gNQ8SNphfqQU9xOXGQENO+EBK9YQ16DijuYA7qXUeY676rJeARbOizDFMI/laINywDKKA+fbuQQ+U+Z7LGyjNJpJtnqF/rmOpn2YVyIcVOskF0ipTF2jcv9hZFo5E3fbPbm8G0IjXWNNdEQhNnn1CTQMF/1J42ys29rnaIVyqltHVIb2U2McG2lnuEJkSpwsccrv01AAgHiLANiARLS1ajZSrTUZQFIndks/Zk1gv9I5TGxp6/nQ+/ZI13V5V0nsA7pDtHApCGnrvTptlA8NM7h9s/EWAJqBDNHCVorj4IWa5bg4iUy7aJqfpr68
+ IM8Hw+BK
+ i6EQ5G3jvxGSmy/mznjaTK36HsRfFZWPmB+/bOrz7Eu848FjXjr1NDvqmsAitNL1ei/kwSZ0Dk/uCfsAzaNNiBF/zqfFKJPDMqQEwWAqZX6rRVAEfSkJezABqu3mX1ayynDhmagzdAjHieA0CcklH2doPkQ8CCNtOvtaDip3yAGzLBfxfxkWJT+gBb1e9i8UMjwMq6nxhuOjVYxGgYidEASlDSAYEnQJ3Ef78LqiQ6w7Tq3gDSpc7SxhkdOK73wAbv5rPSiHQkE6MKn9t12+9P8ZtO1l/fNSSIEb30OF/dNDxzWaZb+Ccau4SZQTfmFmmulms+Yq3G0oWGKo8TDis9V/CYqf9OLIFWWqNC892lP87uKTuucknWDaZ9aFiMcADkZFx7Mp0C3Wnc2kVxCYNZcrEU5vp82k5sA+Jc26GKF11xh39QrnTaZ1XaMUFLFcvyhisWc4P/WnAKzCYRG6JJRHfuuw4JvD3E1bgMMETLacAY7ow1e6GuT2E07dnaQXqgK7KcVCvAwYjHWHOZyY8PnzN1k2L5zqO7ok9hX2BnYyMmvdbckU16cFm+io+mQu4cFzdlSf2EhyusDAIfGvMTUhQ2qeOkR4oEd8cdi+z8T0o3RBgWpvjRINANGi8rDfYcJfc/6+UTAWGgqnCGiEKXk2TuXlZzHdHxCIbVxPULAS4cZl7BVhCerHW5dE7ctqh6QVAcj73L6f14boYJcHfv2g3eRxL4ZK71wuSH0pQXNVhrCs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,72 +147,92 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sat, Dec 5, 2026 at 11:15=E2=80=AFAM <albin_yang@163.com> wrote:
+>
+> From: Wei Yang <albinwyang@tencent.com>
+>
+> swap_sync_discard() walks swap_active_head and, for every device, drops
+> and re-takes the global swap_lock and does a get/put_swap_device()
+> round trip.  A device without SWP_PAGE_DISCARD can never make this
+> function return true, because swap_do_scheduled_discard() is only
+> reached under that flag.  For such devices all of that work is pure
+> overhead.
+>
+> Skip them without dropping swap_lock.  A skipped device cannot affect
+> ret or any global state, so folio_alloc_swap() behaves identically.
+> Holding the lock keeps 'next' on the list (plist_del() takes the same
+> lock), so the plist_node_empty() re-check below is unnecessary here;
+> visited devices still unlock/relock and re-validate as before.
+> The inner check after spin_unlock() is redundant, so drop it as well.
+>
+> We backported the upstream swap sync-discard changes into our 6.6-based
+> kernel.  LTP/stress-ng swap stress testing then drove swap 100% full
+> and triggered a hung_task panic: the vmcore showed 17 of 256 CPUs
+> spinning on swap_lock here, with 25 active devices and none carrying
+> SWP_PAGE_DISCARD, while the mmap_read_lock holder starved on block
+> tags.
+>
+> With swap full, each failed folio_alloc_swap() on an order-0,
+> non-swapcache folio walks all N devices, costing 1+N+N+1 global
+> swap_lock operations plus N get/put round trips.  The walk is over
+> swap_active_head, so an empty avail list no longer lets it exit early.
+> The same code is present in current mainline.
+>
+> Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
+> swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
+> 100% full), unpatched vs patched:
+>
+>   folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
+>   allocations in 30s         916,734   ->  6,216,609  (6.8x)
+>   per-page                   30.2 us   ->  4.0 us     (7.6x)
+>   spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
+>
+> The per-allocation cost used to grow linearly with the device count
+> and is now independent of it.
+>
+> Semantics are unchanged: swap stayed 100% full in both runs, so
+> allocation outcomes were identical, and swap_do_scheduled_discard()
+> had 0 hits.  A separate test with 25 no-flag devices plus one enabled
+> with --discard=3Dpages confirmed that flag-bearing devices still take
+> the original path: swap_do_scheduled_discard() was called once per
+> folio_alloc_swap() call, with no hung tasks or regression.
+>
+> Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is r=
+emoved during discard")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wei Yang <albinwyang@tencent.com>
+> ---
+> Changes in v3:
+>   - Drop the now-redundant inner SWP_PAGE_DISCARD check (Youngjun Park)
+>
+> v2: https://lore.kernel.org/r/20261204024446.3612318-1-albin_yang@163.com
+> v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
+>
+>  mm/swapfile.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 226230dda0aa..89abc9e09b27 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
+>         spin_lock(&swap_lock);
+>  start_over:
+>         plist_for_each_entry_safe(si, next, &swap_active_head, list) {
+> +               if (!(si->flags & SWP_PAGE_DISCARD))
+> +                       continue;
+>                 spin_unlock(&swap_lock);
+>                 if (get_swap_device_info(si)) {
+> -                       if (si->flags & SWP_PAGE_DISCARD)
+> -                               ret =3D swap_do_scheduled_discard(si);
+> +                       ret =3D swap_do_scheduled_discard(si);
+>                         put_swap_device(si);
+>                 }
+>                 if (ret)
+> --
+> 2.43.7
 
-On Fri, Dec 04, 2026 at 02:29:52PM +0100, David Hildenbrand (Arm) wrote:
->NUMA balancing remembers the lower PID bits of the task that last triggered
->a NUMA hinting fault on a folio alongside the CPU.
->
->Since 2013 through commit 8c8a743c5087 ("sched/numa: Use {cpu, pid} to
->create task groups for shared faults"), we reset that folio information
->when reusing a folio during a write fault.
->
->That can result in some suboptimal behavior especially for anon folios:
->
->  (a) NUMA balancing records the task+CPU and decides to migrate the folio.
->
->  (b) Migration code maps the folio R/O, and on next write access we
->      reset that information.
->
->  (c) The next NUMA hinting fault then looks like a first access,
->      so a single access from another node can be enough to trigger the
->      NUMA balancing migration machinery again.
->
->As Simon Inizan reports, that can result in some unexpected folio
->migration back and forth between NUMA nodes for some workloads.
->
->The original reasoning why we added that NUMA-hinting information reset was
->that the folio might now belong to an unrelated task. For example, after
->fork() a child might reuse an anonymous folio that its parent last
->accessed, and we don't want to group both tasks.
->
->However, since commit dabe1d992414 ("sched/numa: Be more careful about
->joining numa groups"), task_numa_group() only groups tasks that share the
->MM or that share the folio through a MAP_SHARED mapping, so a stale cpupid
->can no longer group tasks that merely shared an anonymous folio after
->fork().
->
->The child's first NUMA hinting fault might still see the stale information,
->such that we treat it as a shared fault and delay migration until a later
->fault. CoW-reuse in the child is less common, so it shouldn't move the
->needle. If we ever care, we could decide based on whether we likely saw
->fork() before, because then we have to set PageAnonExclusive again.
->
->Further:
->
->  (1) do_huge_pmd_wp_page() doesn't reset that metadata, so our handling
->      is inconsistent.
->  (2) there are other valid cases where we run into wp_page_reuse()
->      without ever involving fork(), where that information is still
->      perfectly fine.
->  (3) In the context of pte-mapped THPs where we reuse individual pages,
->      it doesn't quite make sense.
->
->So let's just stop resetting that information in wp_page_reuse().
+Looks good to me now, thanks for the update!
 
-Cool! Also stops wp_page_reuse() from clobbering the page access time of
-folios on slow memory nodes in memory tiering mode :)
-
->Note that task_numa_group() will now also see accesses from different
->tasks that we previously treated as private first accesses, which is how
->it is supposed to work.
->
->While at it, convert the VM_BUG_ON() to a VM_WARN_ON_ONCE().
->
->Cc: Simon Inizan <simon.inizan@arm.com>
->Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->---
-
-Nice work!
-
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Acked-by: Kairui Song <kasong@tencent.com>
 
