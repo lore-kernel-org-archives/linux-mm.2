@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CACCA606A330
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62570606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:02:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+Aru+Jn
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKNOQp9l
 Received: by kanga.kvack.org (Postfix)
-	id ED8616B05B9; Fri,  4 Dec 2026 23:01:59 -0500 (EST)
+	id 7AD106B05BC; Fri,  4 Dec 2026 23:02:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EB1276B05BA; Fri,  4 Dec 2026 23:01:59 -0500 (EST)
+	id 786286B05BE; Fri,  4 Dec 2026 23:02:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DED956B05BC; Fri,  4 Dec 2026 23:01:59 -0500 (EST)
+	id 69AB66B05BF; Fri,  4 Dec 2026 23:02:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id BDF0D6B05B9
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:01:59 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 52A7B1602AD
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:01:59 +0000 (UTC)
-X-FDA: 85508581158.20.3EE15D4
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 40FEC6B05BC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:02:08 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C9C28A80D3
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:07 +0000 (UTC)
+X-FDA: 85508581494.26.CA176C1
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id B8AD14000B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:01:57 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=V+Aru+Jn;
-	spf=pass (imf01.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	by imf31.hostedemail.com (Postfix) with ESMTP id 388DF2000A
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:06 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=EKNOQp9l;
+	spf=pass (imf31.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796443317;
-	b=exkmVxdwShEOr/ubhrQqErw4YO617P2GerS0YGMsSFNilHA1u+5mekMVx5L1IyXX6NHXl9
-	ZV081zvW4YkUN77jP6rl/COztBW45hCyQcx9EA92XyMtBLeWE5vSJO4HTllYd0fy+zqEnI
-	RieHZBIxtltUrh4Xg2PkRPCMVyw34Y4=
+	t=1796443326;
+	b=OSFzWxPbwWr3+jUTXiCfors0cZSiEWxfe34HlmbE7QL+jLSSDhcB1TcCWBcQdUWpqQPz59
+	wd3yDLAAv1aBHZUY8qMOxTvAIDqwFOoUNYa83NbJnYFrnWtdm1vuEOUQj8OUnFtm4wbiud
+	Z2o94QgyTvccqTnb2Mf53epDRGBFQgw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796443317;
+	s=arc-20220608; t=1796443326;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=O8xqiF0VVg9uPj3R3wzS/odqshjuGRt3yACyn4BvwHk=;
-	b=qHyNL9NXfLv42YRYSFvQmd8M8t+orQj2hLF4xh+bPiEF7SafhD3DE+wo1uhKW86SwbbAhu
-	r/6y/GPl/MBVe98/ZJIkAX2BtI1kYTO2A06x6wxKCsUqXNkZiW9zf0cfLArJMqyRyAdpBy
-	RXiEyml5BOHPaVjWj+9LTOOdycErde0=
+	bh=iVX/rvpone5agAau8E3+l8I3bJ9Z9ZdIz/ukPHKsTEE=;
+	b=zaFe+ygzfJAEcJM1haaQ6WoZbk+a2T5pqIvln7oTk+Y7UA1wEN/zFvX+ZZPR8tAMDf2/Cs
+	RloEVG28KfQfM7e5o4yMY92AIhuAED1vuVppsTbmB2X1zJnLUnuPRakmsZHEp65irIqwkv
+	2Ji2cc4MWD8UEftGYXSU+a5cbUfji1g=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=V+Aru+Jn;
-	spf=pass (imf01.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	imf31.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=EKNOQp9l;
+	spf=pass (imf31.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4A8F1601FE;
-	Sat,  5 Dec 2026 04:01:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4DA1F00936;
-	Sat,  5 Dec 2026 04:01:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B7EBC615E7;
+	Sat,  5 Dec 2026 04:02:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADC371F00A07;
+	Sat,  5 Dec 2026 04:01:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443317;
-	bh=O8xqiF0VVg9uPj3R3wzS/odqshjuGRt3yACyn4BvwHk=;
+	s=k20260515; t=1796443325;
+	bh=iVX/rvpone5agAau8E3+l8I3bJ9Z9ZdIz/ukPHKsTEE=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=V+Aru+Jnk8/AFKtCnGR+t7wcfwXehtHpwDCNBRLbA74HIOaw3sAyL+gJZkD5E56LS
-	 wXo9MuziwRtQq447vBew9FLyc98ZUBFUu7uZfRnRiTiWnpjdroPy+wYq2UzLYxi2gW
-	 TavlHhJFmSrQrLsYpw81MYh3uGkOpX2E+5i0Gb4IGoCMfxgKl7UdkBaV/+nZxxjqx+
-	 /0Ov4cLr6bd2yXLh6egjZp4Kj19Md5IdjGUhfthBo5b5hHRJK+tbMZhHM9GZl64co0
-	 UzbueQfoA9Nzmx7ZzlDZmMSC/Y5VSF0D5BGoQdWmaMB3ZiVCJR9GUbcFVKgIgmpscC
-	 4YGG3zs+u6Kew==
-Content-Type: multipart/mixed; boundary="===============6076196915035973662=="
+	b=EKNOQp9lzZh6vGPRANSChvaJwsYqWoJRI6M56nnP7oCoypG7XCahZKB3MPGIm9Ayt
+	 B/eqcRgh0omORDE0seSsFirly53FSyjkZvyL/Wmrrg58Vx2Itmwd8X/3SP99kwierA
+	 dt3/NOKLlb8dfqVpQTD6jNBhjKEeeKEjG+7eYFEnr8yw5SrVV8BFSOq4nNPr2FIYqs
+	 eiwKcIVJflY8JAc0Zh/6O0GSkUe6SZw6MRvnJk1T701m3cDN3USGlfYeptDZDwVt7n
+	 lf7reTp9aVpIMDm9O5wRPgUgec9kC3804dYX4TZyjWCd1eEphTxwiIQRWoBrBRCKIg
+	 dzA8IC6ItVNDg==
+Content-Type: multipart/mixed; boundary="===============1727597489792195120=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <e41db4e20e7faee15715275f234dbc0e46444f0531af4cf63f0e56ff1633d68e@mail.kernel.org>
-In-Reply-To: <20261205032633.1702772-24-jarkko@kernel.org>
-References: <20261205032633.1702772-24-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v10 23/28] landlock: Enforce namespace use restrictions on run
+Message-Id: <365dd57788b38361b492e0624f72521096a60f3bdd5c55e7d375649d6bac7160@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-2-jarkko@kernel.org>
+References: <20261205032633.1702772-2-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 01/28] userns: Factor out idmap validation and commit helpers
 From: bot+bpf-ci@kernel.org
 To: jarkko@kernel.org,fsdevel@vger.kernel.org
 Cc: jarkko@kernel.org, bpf@vger.kernel.org,
@@ -101,19 +101,19 @@ Cc: jarkko@kernel.org, bpf@vger.kernel.org,
 	ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
 	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev,
 	mason@kernel.org, ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 04:01:50 +0000 (UTC)
-X-Stat-Signature: wupy7beepq7xx51gnri33ph64awc5qny
+Date: Sat,  5 Dec 2026 04:01:58 +0000 (UTC)
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 388DF2000A
 X-Rspam-User:
+X-Stat-Signature: 5p4xbfqn5ojz3r6okmn4qari7qy68wab
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: B8AD14000B
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796443317-30577
-X-HE-Meta: U2FsdGVkX1+yWD08r4GZh/gh4PEmPiT+MJlzmL54nZRPJm1b0eLLPsQsSj0etX3iXRKCXFayvsWX9A+hHRalNQ7eniUsb2HY4H/1pWVoCRtMHlskYA06lEWlJdXYLFYk99+jRtSo36+nTym0E8ojamuEqAgqBCkkx7eQsXZDMJyGPounL3aCKS1Os3//x1b7FAd4E0IbaFN9Ee2QUSONFz6hv7nIea95cyLJONjitEZ0cKcGeq7X24+354FPgBbxLOJIK/Q8gQkrMZM1gMjOjTQyC6XapRY8AJ0HcC+IWY+0hIu7VzplSQBQ8bSYyfG+tcP89n61ML32+xrI5xovPOATbgah5c2mGenXW86Gi+w8UIfQ4WceARuPduKZa10dIxuDJMwYwAAhYGETdz+ih+ysPUATWPX7C2NpdS8l3XgfN88rE5CUEnOOgo7+3GbmZx8E+F5C58hxuuwZaXgjRyuo3mBmUnJwbreAz2c0pZYrVu9ooAX5pH1Mm1P0ZBKaCGz/S1bBI1WJ6hOOtI+XhxPCJDQGXqJ62vgJfWTZjgc93H4oP667MOv8G9spPJEK7Z2hWks5l4Rpg9Ob/uQQ7pv9Zao6xorp9ppk7MO+cl77nNlWemja9WSggh2CmXJUtnTuyW0Up0YolqsVn6nbbZAwi700udfWP/8CU1hylemxoaNTOZ4waEWK/hE7vVVS+hroxBr5Ra7IRspx6zFqVqY1wPy9IQazc9NmYLoi/tL/0eUt54aOwTJpeavR5OWO/yB1aiO0CFjLCZz2YPNb1r7VZ67GJz0yHejDi63645pBfNL0/ddiAzuM8AeGZU7s0Vd8yAltNPu/OxLiFKG6jy9RHpOCIgvFWhZniTi5jrzC9pN01nAHuUK4xgOmD8Z6a444bwRzqMYXMIg3s7lSxebsssHmKf/7wOjPeAeA5oT9wywZmrQORv0gU+Om32QyZjEdGcgVhGkVjTjPtph
- Tq/lDVp1
- t+VAZJWlU3E66x8aWUr3WKyKoVrBAbH8YwydcYYIIQusCHDNXWpnopxFpRNNcw/60dYkUPuxpAGQyJB72jOHCmvvLTcnGpaKLTDFqM/3r4DmpPIIVkVaK1tKDBVO68AISogfLi8/NfS2LCluvWDPGnjoHP21jeZJsiu9XJg39rWzswsTV1rm6YE+CipFMbvP0DZsdnSDYV4wMGjP3F5iKFmDmps/6l6KeOjNe0Tp8xBdcTXSJBb06oIEjxxL4ZdRSpbS/OjPjf3bQWlMO0Nvhl8BYFsKBy2vLIwE0BvsOUoQdiFEzaU3UH9+dFYoZNHD42UbksV9Gg3Xv1CorHjbLG6BX3kYkWEJ/mC8K8saoRP4B1Lbmz/JdOg84sHvACYTmBhtMLt9HOjH1ndNl9gn5xDBcI1mcaLivABAIq7hH5QITVHpwSJS/9FAFLVhROyidtRlwrCYppOyCTVIpHhGATEpbIueqRjOIecIn7Y/R8XsoCr1qLrEBGrJVP/zudllUT6xAC+aWBMV/nCgqFS31t9IzejZ7Y/NIpynszgr1qgdbkUwCX4R3XGHsH2k+Me1U8ZQ4og0cAVEPk3T4PT/zSE4kw8qBZpke3LA2grOH/dNQCJhPayjWa0FIioqCOuPtwe13Gok6aqoEaDF+QZdsgCFCc7UxYXraxVd3RjfH8973mF1t4/vdYsfjqg==
+X-HE-Tag: 1796443326-354467
+X-HE-Meta: U2FsdGVkX18PNA1uXeNJw5T4Pr0Ild8akpPtwiVf5K+6Y1cDi8iKj55plJxoAOU4VX2xQFT45UZdQkgej77wW/u/4VsUrlPbBNfbd4KSUC/6Vy1z+Kjhtuu6M69K9ofJGy8FnbEuI+Tg+JG/aA7EM+N230/xe0TtWtKwQfdkPQnAa2pL5iVLy2M9XNv0TETy8CIyhsLfam76w2VWP2g+DQRlspgN+ELvKSPE94egt4vamP3tI11CJJVaU6cpUaGos9X4ajkSX3oPXF82A6oPuLuWmWorVpT/TcEWUsTY4XGbbITm/w5boXppszawQE3P7nq+WUSM9OaamXMTauOnhgh8y/PQRZcrduC7VdiAogtV4eNDEPWaHInQAksbqqN9+CcCUrs3R1+oOB5eY3pxH4OOwRmIVTnbf2rPXgXAs1U/8Hh5ouoGk6V6BkDUU8I0xFM4B1cB3OKNYs8MmT5jalFVGOt4XZAdXvQfQrsP8BqbynWyqylgkGVvUjbjgwxqMxUPxJzK/ljhtbjSkTW5X69xm4KsN0zSPFkPOt3Atjguqfn+4UCGSC4nmPkPWFQlENZjHrZjdPnwGSPU3w0zk96grsaKj8CZZW1bq4p4Wyl1b6+BqPson5G3pUtusSFJ2r3amOU6aZNMBrFRcZSMpOTNzMmUnbwgdMFwbphwvciwYUWqdHDEEA1TdnOpE4dgYETQ8H11VLuJwmFSI49niGyMC3ciSg0O7Na/3lNKSdwXdBz1yqEyaYOtdAIL/sNmyNXhd8B53nNM7ujp7tscqsV7ZqQDpMhBBR5rmbOo77YtBs//kiPhEznW+scANhuFSfI6/rhcaufgTdYFON0lkM3ZWC3bO3ccCfHX2rd6TvJlABy3ySLh5r/qPFx8Ak0APqXSzCgm0DKNCKyxB4r0492h5dbpPJjuFbHYUWX/muJP/A8dieWzAMmYGyKeOJhndgDrij0Gl6DLL9bx95I
+ Z5Yi7ujP
+ 40Z05CNTEtRYkrGhJEuEhCiKaDMyFzyJ3uXTfA6oY9BRzs+349NLeAH7QKvTU3BhJm0Kc1UaWNfV0h+9dfVeOpNR8Kj+4BjNrtGPl026TvtbSFggtlf5m8NTUz5WXAWNPqaRkfhUsuhfw1IJU/HabY5cYEWxs+fJO5HHVOysdxR6HWeQoi84zciWVU3WXHBuxGJAHUj3VTjOEVUxthI/Xma+bvjrg3p/fuehWfE7nfLK3vzBr8bB6Ix+XR37WMrB8B9xC3IGZe+CBzI17izBTj/VyAt3zzYKjArA6J3zc9nQzGi2xex4bXr2YrPJddMTqhb64majVNJiFOermO3ejr7kBQG24kmmeUtuT2HUYCeuBs9N1iLmCp0zOP+L7jTIheOg7AiL+AP+MUUyZ1ONmgzeswPuRVPU+SVFyKB9+2AOQCAC4zQApg9LsxOf9V2KzoTdkyH7VaC1eCiMaLTZWVCSNYvxIbTRXNzKGx9mKNCnJ9+LS5jPgOW2aOpVa/Wvvt+AbT/CnBuzZUEaQ9UGub7GdDBcwTZ9sTInzOJ+eoGxEL5ca/Z+1eKT8ToXoWA0KKii3hMDAaogrwN1qfc+eywoqLuKY7BbpOfGthtb/AzT0klVZNi6cxvHxEcLW9dhwxjFHgAYLOQLPqbVmxd36qS7fhOx0yMexPycw3CAWSsvvqgGhXzDqs7U7w3ONHtUAPOAX8ysWlAOj88daaRXRwg7HWQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,45 +122,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6076196915035973662==
+--===============1727597489792195120==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> landlock: Enforce namespace use restrictions on run
+> userns: Factor out idmap validation and commit helpers
 
-TL;DR: Nit only: a comment in landlock ns.c refers to a run(2) syscall, but
-the series defines runfd(); it probably should say runfd(2).
+TL;DR: Commit message only: it claims "no functional change", but the
+extent-limit check and the map_write() error-path cleanup were rewritten. It
+asks the author to say so and explain why they are equivalent.
 
-> diff --git a/security/landlock/ns.c b/security/landlock/ns.c
-> --- a/security/landlock/ns.c
-> +++ b/security/landlock/ns.c
+>     userns: Factor out idmap validation and commit helpers
+>
+>     map_write() and its permission helpers validate extent ranges, check
+>     root and unprivileged self-mappings, translate parent ID ranges, sort
+>     extents, and install the resulting map inline for procfs text writes,
+>     preventing non-procfs callers from reusing the same validation and
+>     commit path.
+>
+>     Extract idmap_maps_root(), unpriv_idmap_permitted(),
+>     validate_and_insert_extent(), free_new_idmap(), resolve_new_idmap(), and
+>     commit_new_idmap() with no functional change.
+>
+>     Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ ... ]
+This isn't a bug, but the changelog says "no functional change" while two
+spots are rewritten rather than moved.
 
-> @@ -93,10 +104,10 @@ static const struct access_masks ns_permission = {
->   * @request_type: Namespace operation reported on denial.
->   *
->   * Shared check for namespace_init (creation via clone(2), unshare(2),
-> - * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
-> - * when the namespace type is not in the domain's allowed set.  At allocation
-> - * time @ns->ns_id is already set even though the namespace is not reachable
-> - * from user space yet.
-> + * open_tree(2), fsmount(2), or run(2)), namespace_install (use via
-> + * setns(2)), and runfd_share / runfd_clone: denies when the namespace
-> + * type is not in the domain's allowed set.  At allocation time @ns->ns_id is
-> + * already set even though the namespace is not reachable from user space yet.
->   *
->   * Return: 0 if allowed, -EPERM if denied.
->   */
+The extent-limit check went from:
 
-This isn't a bug, but there is no run(2) system call in this series.  The
-syscall is runfd():
+    (new_map.nr_extents + 1) == UID_GID_MAP_MAX_EXTENTS && (next_line != NULL)
 
-kernel/runfd.c:
-    SYSCALL_DEFINE1(runfd, unsigned int, flags)
+to:
 
-Should the comment say runfd(2) instead of run(2)?
+    new_map->nr_extents >= UID_GID_MAP_MAX_EXTENTS
+
+so it no longer depends on next_line.  The error path in map_write() also
+no longer resets map->forward, map->reverse and map->nr_extents.
+
+Could the changelog say briefly that these two were changed, and why each
+is equivalent to the old code?
 
 
 ---
@@ -168,5 +170,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
---===============6076196915035973662==--
+--===============1727597489792195120==--
 
