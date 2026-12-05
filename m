@@ -1,125 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91A24606A332
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BD16606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:04:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csWPwYHO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCCMaKyA
 Received: by kanga.kvack.org (Postfix)
-	id 6F1206B05B8; Sat,  5 Dec 2026 08:00:09 -0500 (EST)
+	id 7BDE16B00EF; Sat,  5 Dec 2026 08:04:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6A1696B05B9; Sat,  5 Dec 2026 08:00:09 -0500 (EST)
+	id 76EF46B05B1; Sat,  5 Dec 2026 08:04:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5694F6B05BA; Sat,  5 Dec 2026 08:00:09 -0500 (EST)
+	id 6378A6B05B4; Sat,  5 Dec 2026 08:04:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E89506B05B8
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:00:08 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7B86B1C3E9D
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:00:08 +0000 (UTC)
-X-FDA: 85509937296.16.3C42100
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id B6A7D14000B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:00:06 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=csWPwYHO;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796475606;
-	b=whvO0Q0YslnD1HmiL5kVtkmUuvGRLDYWWBHUrYTHD802I2q/q1Dv34c7YMoyBfwk89rXgv
-	dLgsGh9htd3bN/etsnKvmjhcWB5ddlo5/0DVUqaxIRJSZEUsVm3jKWc/QQ+GKtcw6PNc1P
-	SY/xqMSQX2ei33YheeUIfI0exGmNQh0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796475606;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 2CF636B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:04:26 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8C16DA7DF7
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:04:25 +0000 (UTC)
+X-FDA: 85509948090.01.7122E65
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 99DD340013
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:04:23 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=QCCMaKyA;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf11.hostedemail.com: domain of daspreetam4@gmail.com designates 74.125.224.43 as permitted sender) smtp.mailfrom=daspreetam4@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796475863;
+	b=fIkS0VHYZUaec/G6B6FQPNVdfEwGSmSnC34pgJ40XtpnRWLG0SOxxIML2hmPjQfRr+8CTa
+	wZ/AE0fylmBPqmZgZ1eSiJaguJojX3OY0nuUuzzi+z3S3XiqiH57s0S32LXtxhIOY92Mte
+	IE5Gh/BVOFvgTQSH5+UqO8EKq8pBoZM=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796475863;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=51PxdaM8Tmq68MUBLr6yt6+V+NMT3LqyOW49/p4K4Kg=;
-	b=1iWkcNQ4brGBHgpoGEDMEUm/nUmenoiSWae/lccH2lzUIACew6hHCcfKrANU7AMUTQaOCV
-	WdghtoD0+lP1DsjD7EXe1FMurlgV8gl+6DFqqX4Qic4LaYjRx/vii7tnPxkdDVk1u8W9Kg
-	+65oSYPUNCclawRAKX/WiD8/MmbpMZk=
-ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=csWPwYHO;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EEFE2459A0;
-	Sat,  5 Dec 2026 13:00:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F060E1F00A15;
-	Sat,  5 Dec 2026 13:00:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796475605;
-	bh=51PxdaM8Tmq68MUBLr6yt6+V+NMT3LqyOW49/p4K4Kg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=csWPwYHO6Kptegp1z67mtdh7820xb4IAiTAMc7e//ICyKcqSbR8AMu5FvbCfTHVpE
-	 7WsiTDMfiO2w6XNCUrkW+JVzL3Or27ydCTSLXjb9mniTbYVAerXm7RyE4zyqxRSkYR
-	 qhstIjPoRf7yTKYPFie4kTkviokLmsSrpSY6WM+5HH9XaMf0Uy0BVB341xIKbrXNAw
-	 uiucD/GkwyZIV87jLsBX0AK7Fk9y0Sgnehnlt2tl2TlTq5nTifogUNajyB1M65F18X
-	 zS6unK3H0xzK83jZzXnk5tSV0IETDmBn2YyK5hq0HMnvdNKX0LfuvDOjlZFZdcPBvI
-	 BVEn3kltquy7w==
-Message-ID: <sashiko-outbox-251541@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 28/31] mm/ksm: use a migration counter to detect KSM
- folio migration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Hugh
- Dickins" <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Mike Rapoport" <rppt@kernel.org>, "Peter
- Xu" <peterx@redhat.com>, "Michal Hocko" <mhocko@suse.com>, "Kiryl Shutsemau" <kas@kernel.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Davidlohr Bueso" <dave@stgolabs.net>, "Cyrill
- Gorcunov" <gorcunov@gmail.com>, "Zi Yan" <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico
- Pache" <nico.pache@linux.dev>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
- Jain" <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Rik van
- Riel" <riel@surriel.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann
- Horn" <jannh@google.com>, "Yang Shi" <shy828301@gmail.com>,
- =?utf-8?b?WmFjaCBPJ0tlZWZl?= <zokeefe@google.com>, "Song Liu" <song@kernel.org>, "David
- Stevens" <stevensd@chromium.org>, "Kefeng Wang" <wangkefeng.wang@huawei.com>, "Alex
- Williamson" <alex@shazbot.org>, "Suren Baghdasaryan" <surenb@google.com>, "Dave
- Jiang" <dave.jiang@intel.com>, "Matthew Wilcox" <willy@infradead.org>, "Miaohe
- Lin" <linmiaohe@huawei.com>, "David Rientjes" <rientjes@google.com>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Jan Kara" <jack@suse.cz>, "Mel Gorman" <mgorman@suse.de>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "John Hubbard" <jhubbard@nvidia.com>, "Gerd
- Hoffmann" <kraxel@redhat.com>, "Vivek Kasireddy" <vivek.kasireddy@intel.com>, "Dave
- Airlie" <airlied@redhat.com>, "Matthew Brost" <matthew.brost@intel.com>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Byungchul Park" <byungchul@sk.com>, "Gregory
- Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair
- Popple" <apopple@nvidia.com>, "Hagen Paul Pfeifer" <hagen@jauu.net>, "James
- Bottomley" <James.Bottomley@HansenPartnership.com>, "Felix Kuehling" <Felix.Kuehling@amd.com>, "Alex
- Sierra" <alex.sierra@amd.com>, "Balbir Singh" <balbirs@nvidia.com>, "Kairui
- Song" <kasong@tencent.com>, "Qi Zheng" <qi.zheng@linux.dev>, "Axel
- Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
- Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Oscar
- Salvador" <osalvador@suse.de>, "Muchun Song" <muchun.song@linux.dev>, "Dan
- Williams" <djbw@kernel.org>, "Rakie Kim" <rakie.kim@sk.com>, "Hao Li" <hao.li@linux.dev>, "Christoph
- Lameter" <cl@gentwo.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Sebastian
- Andrzej Siewior" <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Alexei Starovoitov" <ast@kernel.org>, "Xu
- Xin" <xu.xin@linux.dev>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Shivank
- Garg" <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev, "SJ
- Park" <sj@kernel.org>, "Chris Mason" <mason@kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261204-fixes_core_3-v2-28-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-28-9aad65727632@kernel.org>
-Content-Type: text/plain; charset=utf-8
+	bh=x1oWSYvVUR+O6V0krowGvzOnt606wqtCqU9IAIghfls=;
+	b=iYGXhwzpNHHJ8Y9sD2DatEGhAZf2zTteU5526YFedY7IqE4ZYVdeooCf1l6W+0xdV2eWAN
+	u03ay9j/A5x6szLOZGN5+7Ho3qVXq0iIeYRD7wkSSAHoNXXuoAdoJMX8DYCwH8LOaYuvt3
+	VNKLL22SxkcsFVA3xeJCezk/Brw88Z0=
+ARC-Authentication-Results: i=2;
+	imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=QCCMaKyA;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf11.hostedemail.com: domain of daspreetam4@gmail.com designates 74.125.224.43 as permitted sender) smtp.mailfrom=daspreetam4@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67c246c0c60so2284077d50.0
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 05:04:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796475863; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Cp3sJSV4m5YjjndaYMPwk4gD9rshG8oVNU63BHJjf3UkS2YhFx74CWhzfYr0GsrBjy
+         g8Bk/kdsqLyzGdT+Fzt3kiU6ob2bN8n5Xd1Aq73pFDj7lUUbevwTJZ8qMPJPvvQ71Cvr
+         5aOM3ZS1dY1+RsWuZ82n+ckWgA1ELzUhqEz+bI23ELzvUndn3GcQqzaJnbTlc9mHaJg2
+         cRbITKlCRkl22isjdXs4Mfu4qgj0HHeE/1f/kp5JpKIkox4QwGqCzgId/hueHnjkMBuU
+         pp84ZV2qI+pK12Ce6FY3kYqrPvyYhR4HmoV3loDGzL8DhjtBuBnUzopHVnlPfj6pvLPZ
+         +2Wg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=x1oWSYvVUR+O6V0krowGvzOnt606wqtCqU9IAIghfls=;
+        fh=lZuIlCzenMBcPJLCLTnJmJ++agNdbJ8USJvU6SP9+nw=;
+        b=eS3hKMYRhhoRcXKa+wo8c0EF2+177ElGzFtVd7hZodVYwOqF70KlGz7Wsx41ugvW/g
+         sG3KRLhcZ4x6WSqIjZgcFdvRbVuN7GlBNgCMT7xkwWGyVD0wl6z/gZSfviHIVKSjpss9
+         EGmezIh+xNNgwCckV2kPm7WscDA2ft9552qURPJ7XBvOP0vpQmj8pVPiMcK4sODVo+OP
+         BrxxXFchle6cuSGL0Di2rWM/Bb4wMwEqfOCjB68x8Mvm9QOI4hHxv7UgSHs3eulI8G4q
+         cXjEDtf5gMP8YV0MQgZwiEoZ80YYxfzGWPPSUMmiHyk4oZiAX30gjM/NLETuFlY1J8SF
+         e8zg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796475863; x=1797080663; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=x1oWSYvVUR+O6V0krowGvzOnt606wqtCqU9IAIghfls=;
+        b=QCCMaKyAfBDfNXFrjcW2fSgPl5Asy43ZtiAWqQUPpCwkfLfQFFU0kmww/Kq/tthNx7
+         TA400B7vFEWUBTk6WlbP70FRp0OYMZQ/F1OMhQJCERgWBs7Q82lPs+AuKdHCsNq4H0vA
+         0q2R5pMJIZlK22v29GFZxALVwFsC12AiUnVJth7JltJusl8Fjtnbp2T6caHN6n9LgK7b
+         1sSbnxCIccu0n6nFJUgjYR/2osPKH20cDPGvLv1Xz8eqBWzFHiDC0scjm5ZC7MDsKK6n
+         CXbWh9Wi2sHhWEvFvsSTpIQs0B+uRzMRteqgVbchLUnVGXxiuUgvf9mvY2hLGcT9dRL1
+         DECw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796475863; x=1797080663;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x1oWSYvVUR+O6V0krowGvzOnt606wqtCqU9IAIghfls=;
+        b=vpdpjxqBnDrMAxp+6Bf+4Y+QnfarPXrUqLP5PasQryn7G2VkfgURkaz7jICzkPit4m
+         8QeLwQj6Gb1m3Iq2hOf1RgwTn5kDaJDpbqg6AKk8FlrLaPP/kkA3EIyj5qD5MNeszj/q
+         DoajXrQuerlo7y0PlR7riSan/j+nZnWmCNQfA0NptH4Yd3t8V/ivcnsjHxcNLsV3cXZ1
+         ZRoz20i3klP6hbBinBmlz4CP2jHSlEpHdzoZSY3eQGC6tH3+GqG3yQUL/6vutMe9y1sJ
+         zFORoEZl8PZmmkgdEP0T/B9Wqgofu38qX02T5A3mJE+CEH9oKb9tBFgVQJVb4u/bK+Jy
+         kbDQ==
+X-Forwarded-Encrypted: i=1; AL+hErGm8356j407PQNFNHzZQvMA4TVRDm09AL4kUMmN/fVlrEHBeMb9D4yZSKYg5PstWM0yEdm0tP0JKw==@kvack.org
+X-Gm-Message-State: AB4q+uHSgz1ZO21dkIrWbj6bXEHxyHPfEyJEhdAbqfHHrkN941r3oSLb
+	BRNCbE9Z+k4G2iVdABrJbuClGax2x2c33YgnaoAWTyPUEQ4GoicVPUGRBkbU8A9F8QpMH3eD+Gy
+	FOwZ1V6vDHA6qZkED4+6lNcQCgcIxNVI=
+X-Gm-Gg: AZFdTZcmI+0g7DRgPRVjfqsvIRfoCayuSKijFtNszgEAQ293mxqrWDSIAdb24MEvJj1
+	C64DRcmev85rDdQyTqmFJGeDViXV3qD9ZYsNU9WTwxskn8ITLgNIo3g61NMJ+V4mLxIlgSt2NZw
+	YZcttAUndE5tTeu/JQpIeatyL1qVbqcuxXiL4U1tZV3M2FwVnTMFtlNLA5MZPjdiIBps8/3zOBh
+	r6qVslQ81fDZjygCZbh8GomQjEWXFSByjYoASl1KBydtMzkPu2fZ3ldJEPgYuPPNjKu1HlyFith
+	1UG7JTXhg/6Er3Z4k1hXCdihpp9zzEquxL3MiHpRSpDeKV42pllZbvyWNzrPMBIaAHD5G3sj95z
+	voghw3sU9iieD4TA6BWwmRGv+aXWuUcEq4+5Wz765VWktj0TbTXyGYjFJ6D9gZU1dme/ste3f6L
+	1B73jivku7QHTZ143juuZIDh2a2dA5DLlFxpPtCslMpgJrDm8g
+X-Received: by 2002:a05:690e:419a:b0:675:61ed:ae79 with SMTP id
+ 956f58d0204a3-67f6ec830admr1885821d50.40.1796475862722; Sat, 05 Dec 2026
+ 05:04:22 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261204222623.50735-1-daspreetam4@gmail.com> <CAKEwX=NnvDFiLr+EDKiuTUTCC5T3G02aoSue-Kiq9tNFkiB1wg@mail.gmail.com>
+In-Reply-To: <CAKEwX=NnvDFiLr+EDKiuTUTCC5T3G02aoSue-Kiq9tNFkiB1wg@mail.gmail.com>
+From: Preetam Sundar Das <daspreetam4@gmail.com>
+Date: Sat, 5 Dec 2026 18:34:10 +0530
+X-Gm-Features: Aa3M54px2CYVUJxcO6Q5svHqrYKvkDo6Ab_XGiXKacUZ0GsmIW9fiujNr791grc
+Message-ID: <CAJK7woN62PzgzFc8e1L11gpAK+BdxF-+Pp=nPN-76ezcYbcOOg@mail.gmail.com>
+Subject: Re: [PATCH] selftests/cachestat: test unaligned and zero-length ranges
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: hannes@cmpxchg.org, shuah@kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 13:00:02 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 99DD340013
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: B6A7D14000B
-X-Stat-Signature: r465mkdznq4tx9wi8tnq3z65tdkhcgkm
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796475606-529158
-X-HE-Meta: U2FsdGVkX1+4XzIax4HSyqQNW32vMB34xzO5A6UMiWjHsOMUPiwOFI7D5gC00LiPd7ziT9TNlC5A/drco3WS692ztdrYgbAQaaaBQKAenJVLKrdcz4T884vsvVqxd6wzONl0ipC9ys7DDkYaq3OBvDCYoSYAIBs9Ft/DvgK1OOAmSZmuR/KSrwgxSyWetWaIJkDGzGkoW5uyOYnLZtaPcBSJXwXlJ9UoJ4g+aMGs7WAHJFAGOVppMHwngXQxYLlb+jQPvBnhQbCP6NwSchtVrNpl3PsTo/1ykipRZPAcpquNLupu3sVXtcJwQOuC9jZM0YwB4ahwxfGC2JnfDaaMvvgMzL2DZCk9H8T8prhMBz0oIf6/ViqrcAtraQBq4FFEP1a5Sg4Ay7qXxPRCtNh+kdouBG5ijJXqaV5CgMhdjF1ywHTh6SfzW56KqFAGxYrLPhqmgOewxhqkxmVbXuNhKphWZXtp8axY7HF4q4GEzhqHkNO+LAHQCLiKLJCO1eiIiKFMLf38jMaLITc/MyEvOdMderA6nN28Hm0lhu6EbNd5nox+XCoPlfH302s5uQRKye0okauEIFCz6jdmNW1NwI+IleOnSJLg9j6p/cg9d/6cZ0ubslFN2l1dIRlFY1f+li+2V5ezQcEGPjto1Zvb6Ds9f3pXmkknQZvXY+1eponwN8ok1CLWz+4NzMeEFI0T2y2twWhBlEdibS3w6e/j4+SLsqoACXGFoib7QHMmdz2dtxCyiRWaZDhAGM4UmXT+oHFt2SIt2N5UNEzvgo2gwtYMsip8Ss/CaU1paggtWO4ntF6+d2EcQEmD25/8eNdW3jGJD860g8gNYyAQZTb83/AP8vOEOKpxjpFaI2ZWGKXAmgfO4FhfTk+O4YoJ5NVXFyUnLRoADnhmO4J8nva/TcnqpUaIDflawKoxjzlONH+DQFprzgyeBGjuCKmHJBd8Ly5m5aV/LyoJqfWjhjn
- tlJD3xdp
- mtREcRWH69UUUU0zxYrOTk1HTJYGSZebU2R5qJbGHSAdGRAsHtU2PUtcyQ6Le9sT6+MaRogpjteF7ETclp4T/Fqc+UMi98iL6HPgk0qSIjDOiXzwgHtLlIwvbyHdCQE3r4QbRgTOd3jNpwsYcn2RqqXFF9RTMeRG+oKdHxQ6jEzkAFDhKfnthcHFrQLbOkfj5J1aOBP4yjZ6n0pRqnNuYGf9bwbJOS/gO5Xo1SId6hzFRo5magjlmp0KtgXygraoKqb/ibJEOOwzYJGpq5OSlHj8vbNuZZ0cOyTJIsH+nZKqaieZGOzlU51BkLF9rW4Ah0u4POhfa5sUpvimer1EhZY7iDNn9jiKs/I1DlRP/ONprW3bTXzTB+kgLkeCbKtajQqolaG/f/CCvVuZtnyYt73Cm+IVjUFqekXad8XEsJ0bxvD7TZD9HJAIaBdLaJn17VPBbvMoqEj8JZ2mWTroNHfc5mh5CJqjUNDUEBCDR2Z3SnsHKILZl5t+4AFqjlIa2Qx0Ox1DJG7LIG0rrzUlIHlMJFfsiWtfxYVwpBCfW2F+O9FBx7h8ybfXpnWaxxGHKFqwkwD5RySmVQk8sdUeQcTh3GyLC4w5rLbC+ZJw5+u8dJiv9SWeYEZtyNdkHwt6fG0hewGIIeYh4POVA7O6BkbRYZQN5gu/+VmSfD5TQ4/7qdr4NIIzcYJrupQUTkJcPgvADPS5OUh7z6JDeKi1sKTsEZUUUMDtxqPkAdiHTKvT4dyf8MrPYhvuxG8gaPp4o6E/10XevDm9WIAS05Snd/Nu1AX+e7hz7ulRF7tDxu6SCvKmCGpudh+z/cxF0CFJFamJT2PWclHNhTVEX4YCBR+IKIEjfInuPrF76g7Mrye3QWpAwU6B59N2YTNx1eoG4pPitKhwYq1s2NS1PcLqNCAdHH187dYyW2bNvb9ko2eSzipM=
+X-Stat-Signature: 54nani4w8i9qxjupmekt7h3593rgyxui
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796475863-499482
+X-HE-Meta: U2FsdGVkX18/0Tkddaz0nNDBs5gKq5urgvhGNJLXUF039IGOsQbwu1OrBre0m1Ed/cRGI/WKuy1qFgOQuE/Li5eWzl3eleFnX0UXhx1HfDEgbFKdbXIvJXJXBo3PL10qOCAL4PoUKFy/nsEz31hLBoyQXTWSNhY+XERx6A/5rcupt2/3ep6ee2EEqKYgsCykGTBaN5PFilbi2JWUqzk6R8R86p/3ckvxPOxI4CyPuPG97vLDrN2LrlWYL/FaWXXQytt8Km2PaMj4gVTyjKhfWmsv1ukvTbE/QGdEd+Q0JvzPfIXlKr9tp/IenYcYxTBbpPm2DD7tODXUG/Zfrj252QaQ7NDYJMuBER50ZeNVZM/b0lKEYGNVRBc5J3d8SFXibdYxMG30p/zvzZuXVSGOaoy/UGAZEnJJbNjM9j6lMFAWrAZG9Y04QLlJNTZNa1bgsbN0sX3vaVD6uZFMjIyXTlqB2vgirB8xRo9DA36bXqHcmNeH2pRGSiZ/079382bQtKpjlwMKgoDGtZlZGkzYXtvVspzPf0DLPSwz/1rqeF7FK9uXbnq4GwsjIB02FEcKC8UEn8IzhpRbAjToVwMx1leRKE43TffbBXRbEOdKpiYphb54MNxHjQkFVVi5cCaFzZ+jDHUalHNXiXZVt7WlaNSzRGKwMr4w2+BF5nK6ANiL/IqmgQpTGCgO+PotkCKPOFX/wnmU+dN7+i0FE2fysD6yQA/TyWJLXMw/sQ2ymF6lG4v/ZEYGcfN2CGV1/A/xb36m6NUWU9nGZdPFwD3HQJaD+/rk/FZUjNBqv/EFeICQVE5v3OdNZd0T+Q4cdSdoI4gkXLgVWBxhVz0dqSEvxNeuFICdkYNUohYhn2R761aGhzyjf2/tLms09ePYbvZ8M/HkqdqRo0jIU+n0095BZ9ttPAGrsz+HbgboUm9xMF5+usbCvh9xCLKc/N9Y1VJOVdQ8W68D6FbrFFB8DfU
+ ulkyB6uY
+ reEBruiFCF3skffJ1YmJmh7G8gpIggIJEBbrkXYIYXRedm+9QA3NhGJd1kkEvjizpf6I5l5A7h3ESaudPP9DtBOaDGpAhryQ1OFn+9Y5qRmHpXjbq/LyCzjitKh5uzOpFmsdbyilzFeestTU+oYFq5IK32A82wnWoBggrd0B4RjtCu1bIZ2aGHZCMUzvw67g+Zcn3uvUTFJwLa703etufm2udY/QhUlOWaEpdg40Uw1icH7+fB9kGrl6NeSEnkOdcch0J3QfaHc2OuOpBdIP3nmtIg9IwmIio/NbbCi71Sqt6Z/e1BM/RaDZ0v8QNqg/gP9xrNbf8v5GpG32F8EWqiACZSo6NscjPUO9n/boT0OzC+lVloLVo2F3cZKDQnYr0HAvouixQgrvbZ4HRmfIQlewhIepe+F8VOEpqkgDYo1fYqM/hIWfsrdRlixpXB0aV0Cqh7zZ6QfvwDewFLlUo7WLe9Q1Jct0kjBbMHYaQcYQ/Z6es50u+e5xSSx7NLjDFxFzTGmXbhRlTVq9+NxyIDcUbhPiypVAybJPfGPUzZWDsFNktzikG7ed51nJZa33eG9BCaVbyd7M2685+037cxrX/mD5/5SsWlrBX5dTjh4a5uYnWdrXNjTmTsu+WeNToCVWO
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,110 +143,34 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/ksm: torn 64-bit kpfn_seq in ksm_get_folio() breaks 32-bit
-  SMP safety
---
+Thanks for the reply. Let me elaborate.
 
-commit 121b2ee344a6ed62766dc4e36462c4e689247791
-Author: David Hildenbrand (Arm) <david@kernel.org>
+The patch adds coverage for the following boundary cases:
 
-mm/ksm: use a migration counter to detect KSM folio migration
+First test: Unaligned range =E2=80=93 Queries a two-byte range spanning a p=
+age
+boundary and verifies that both pages are accounted for.
 
-This commit converts stable_node->kpfn into a u64 kpfn_seq field that
-packs a migration counter into the upper bits so ksm_get_folio() can
-detect a KSM folio that migrated away and back to the same PFN.
+Second test: Zero-length range =E2=80=93 The cachestat API explicitly defin=
+es
+len =3D=3D 0 as querying from off to the end of the file. Here, we verify
+that querying from the beginning of page 1 to EOF in a four-page file
+accounts for the remaining three pages.
 
-> diff --git a/mm/ksm.c b/mm/ksm.c
-> index fe7b3b60540db..33c270aae3285 100644
-> --- a/mm/ksm.c
-> +++ b/mm/ksm.c
+Permission handling =E2=80=93 The existing device-file tests treated all
+cachestat() errors as failures, including EPERM caused by permission
+checks on certain devices. This change allows expected EPERM responses
+for selected device cases (the last two entries) while continuing to
+fail on other unexpected syscall errors. The regular-file tests still
+treat EPERM as a failure.
 
-[ ... ]
-
-> @@ -969,13 +1009,13 @@ static struct folio *ksm_get_folio(struct ksm_stab=
-le_node *stable_node,
->  {
->  	struct folio *folio;
->  	void *expected_mapping;
-> -	unsigned long kpfn;
-> +	u64 kpfn_seq;
-> =20
->  	expected_mapping =3D (void *)((unsigned long)stable_node |
->  					FOLIO_MAPPING_KSM);
->  again:
-> -	kpfn =3D READ_ONCE(stable_node->kpfn); /* Address dependency. */
-> -	folio =3D pfn_folio(kpfn);
-> +	kpfn_seq =3D READ_ONCE(stable_node->kpfn_seq); /* Address dependency. */
-> +	folio =3D pfn_folio(ksm_kpfn_pfn(kpfn_seq));
->  	if (READ_ONCE(folio->mapping) !=3D expected_mapping)
->  		goto stale;
-> =20
-> @@ -1031,10 +1071,12 @@ static struct folio *ksm_get_folio(struct ksm_sta=
-ble_node *stable_node,
->  	 * We come here from above when folio->mapping or the swapcache flag
->  	 * suggests that the node is stale; but it might be under migration.
->  	 * We need smp_rmb(), matching the smp_wmb() in folio_migrate_ksm(),
-> -	 * before checking whether node->kpfn has been changed.
-> +	 * before checking whether node->kpfn_seq has been changed. Due to the
-> +	 * migration counter, a ksm page that migrated back to the same pfn
-> +	 * changes node->kpfn_seq as well.
->  	 */
->  	smp_rmb();
-> -	if (READ_ONCE(stable_node->kpfn) !=3D kpfn)
-> +	if (READ_ONCE(stable_node->kpfn_seq) !=3D kpfn_seq)
->  		goto again;
->  	remove_node_from_stable_tree(stable_node);
->  	return NULL;
-
-[Severity: Medium]
-Can torn 64-bit accesses to stable_node->kpfn_seq on 32-bit SMP still
-cause ksm_get_folio() to free a live stable_node?
-
-CONFIG_KSM only depends on MMU, so it can be enabled on 32-bit SMP
-kernels where 64-bit READ_ONCE() and WRITE_ONCE() split into two 32-bit
-accesses (lo for the PFN, hi for the migration counter).  With a
-low-word-first access order, two migrations back to the same PFN can
-produce the same torn value on both reads:
-
-CPU0 (ksm_get_folio)              CPU1 (folio_migrate_ksm)
-                                  /* kpfn_seq =3D (hi=3D0, lo=3DA) */
-READ_ONCE(kpfn_seq): lo =3D A
-                                  migrate A -> B:
-                                    WRITE_ONCE: lo =3D B, hi =3D 1
-                                    smp_wmb()
-                                    folio_set_stable_node(A, NULL)
-READ_ONCE(kpfn_seq): hi =3D 1
-  /* torn kpfn_seq =3D (1, A) */
-folio->mapping !=3D expected
-goto stale; smp_rmb()
-                                  migrate B -> A:
-                                    folio(A)->mapping =3D expected
-                                    WRITE_ONCE: lo =3D A  /* (1, A) */
-READ_ONCE(kpfn_seq) -> (1, A)
-  /* matches torn kpfn_seq */
-remove_node_from_stable_tree()
-  free_stable_node()
-                                    WRITE_ONCE: hi =3D 2  <-- write-after-f=
-ree
-
-This leaves the live mapped folio at A pointing to the freed stable_node,
-causing a write-after-free when CPU1 finishes the store and a
-use-after-free in callers such as rmap_walk_ksm().
-
-On weakly-ordered 32-bit SMP, ksm_kpfn_pfn() also discards the upper
-32-bit word when computing the folio address, so the address dependency
-orders only lo before READ_ONCE(folio->mapping); a delayed load of hi
-can observe hi =3D 2 from the second migration and match the stale re-read.
-
-Using atomic64_t (atomic64_read() / atomic64_set()) for kpfn_seq, or
-restricting CONFIG_KSM to depend on 64BIT, would avoid torn 64-bit
-accesses on 32-bit with no overhead on 64-bit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-fixes_core=
-_3-v2-0-9aad65727632@kernel.org?part=3D28
+On Sat, Dec 5, 2026 at 4:09=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wrote:
+>
+> On Fri, Dec 4, 2026 at 3:26=E2=80=AFPM Preetam Sundar Das <daspreetam4@gm=
+ail.com> wrote:
+> >
+>
+> Seems a bit terse? Why is this test case interesting? What's the
+> intended effect/output?
 
