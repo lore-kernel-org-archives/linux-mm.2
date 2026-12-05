@@ -1,151 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF4A9606A330
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 18:53:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACF20606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 19:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IP6irW8W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6JNOxei
 Received: by kanga.kvack.org (Postfix)
-	id 8AD2A6B00EF; Sat,  5 Dec 2026 13:53:29 -0500 (EST)
+	id CAE9D6B00EF; Sat,  5 Dec 2026 14:16:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 85E0B6B05B1; Sat,  5 Dec 2026 13:53:29 -0500 (EST)
+	id C86706B05B1; Sat,  5 Dec 2026 14:16:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 74BFC6B05B2; Sat,  5 Dec 2026 13:53:29 -0500 (EST)
+	id BC2A36B05B2; Sat,  5 Dec 2026 14:16:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 4EC0C6B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:53:29 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id D32021C30A4
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 18:53:28 +0000 (UTC)
-X-FDA: 85510827696.23.362078A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 31FBC8000C
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 18:53:27 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IP6irW8W;
-	spf=pass (imf02.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 96DB86B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 14:16:15 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3FE28C0615
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 19:16:14 +0000 (UTC)
+X-FDA: 85510885068.28.F1A5DF9
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 26EE740007
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 19:16:10 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z6JNOxei;
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796496807;
-	b=cHERUozis7j511X612i+ZKHdEua382CWHwJihrh9TWTRoaWSYaCRZ2HJhh5RsyMnhl19+w
-	Fcg626LukMvMvWO6B/pG1uKrsyAlvq3crIHWFJxUkeF74okHvT8GUT/Oue4z0aLaJHbjzT
-	xWz2loFuLOrNMLNRIQupeMVG4ZWInGY=
+	t=1796498171;
+	b=pjBuNJcqRQgFhPvpPGybtOCzBvMADrfTlJs1Z/C/ds0VlEE+m+NlFv/3smxUoSTOrLepMV
+	htozY2WyamSkS2dfF4xie1sKEmcobkCjopks8Oy8lTfS8Q80QS6o8T47LLSHM3jEPGoqPF
+	rjeJUfUiKb16NIAUi9JWzM79j0WTK48=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796496807;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796498171;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=V75T2YvwPend3VFBLpgKHmF0yhx9Z0mD8l8hMVjNjdw=;
-	b=sFpzf2hDDKqP3lf3ZzYs2DnkkAoh+xobdlCCgNhnvVi6ts96gW3RY0tz42CdtaP7znAHpV
-	8ZWSDzHGzL+jAVOdMMs3PS7ORTRLDtglV0qM1JRs/nCa7fmjlzJAU4rNN3/igo8pEl3nqp
-	wkPrSXdrpaxd13UmYlczoBO3CE5cplo=
+	bh=9/FuTRduaOYI3uqvwq0OqWqrHQES7ltWfGjNV3/YTvA=;
+	b=WhPno2HJp4end7bEbYb8RJKjmeeatjaVHurdtQKBMI5rmqMLlFA5v7sffmOg2uORKsli2E
+	XKLnxeuRsoCoV+JOVN3QpbfQ2dEDB7f0P0g+Sqlr2ShISDhqIY+9X/ZMCkB2BmNuu4HkQX
+	vuMfg7vVGC2HPilfF0PqBGjhlXgqTFs=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IP6irW8W;
-	spf=pass (imf02.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z6JNOxei;
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 1324040DB7;
-	Sat,  5 Dec 2026 18:53:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 414A21F00936;
-	Sat,  5 Dec 2026 18:53:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B16F5600B9;
+	Sat,  5 Dec 2026 19:16:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087211F0092B;
+	Sat,  5 Dec 2026 19:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796496805;
-	bh=V75T2YvwPend3VFBLpgKHmF0yhx9Z0mD8l8hMVjNjdw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IP6irW8Wbp233dgAiK1EYFxVo1OCCSYwBjmzzNjloO420ad7RwG4mgJXIkunFT7ly
-	 FAdmgtJchm1Tt94NrO8KHLNPsOEF74jGeJg7E0gi7sHi7MfpjXM6pytGUYEvDb8TLM
-	 pVZcW1P+aJtZHQTQgEWVz6XjdRq4AsuDff/CXVTR66yNAVAJXrJmSZbK1yNKczRmW4
-	 gry8tDOhFI8X4LKMdBlvKe6yfYqKdYIZ86huLmrfWaJRSdmnktp1S/xVVYqMOJbvlu
-	 mPBoCqJ9L2QVOvznHvjMJuxDcVJPZ7XEKN80X8NLkdt1wyjYYAgCQF7H12GHbV66db
-	 VHZMj1b2UVm0A==
-Date: Sat, 5 Dec 2026 20:53:22 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
-Message-ID: <axRdou_LGQ0L9RCA@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <axRCTbaneaPNOEBz@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axRCTbaneaPNOEBz@kernel.org>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 31FBC8000C
+	s=k20260515; t=1796498169;
+	bh=9/FuTRduaOYI3uqvwq0OqWqrHQES7ltWfGjNV3/YTvA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Z6JNOxeibiJEvWORbNa57ZzR7IKo2tLVgJNSgSeJvzDGumCMlhPmZ7vQkgNPrhs1u
+	 2nsrmV5m1IXF7J+AeHj5AeOtMaVrCIL7gdrKL5LRaSI5HMeqJn4ZH9rGJkfYbCIqiM
+	 YlalO4m+MsO+WKpu51Q48wQhtKV/jAxjRhImt9fSH6JcIp3vYIIKFJgJeTZ+c90uvh
+	 UtiorztGRRaFjzVIBzNIq/E5pB7GS+0rKJ1iXt2Fq6pQsSMyccYli+oDyiLChrIB0J
+	 jE+ixG/SottrQXyw5Ppo34zXrjyMTkT/CEg0YhXYAaWkptU+Y6GJeUfB4xT3WIcGfL
+	 2dqHyUd7PFBpA==
+Message-ID: <sashiko-outbox-251857@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/4] NOT_FOR_INCLUSION: selftests/resctrl: Tasks keep
+ using removed RMID after fork() reproducer
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Reinette Chatre" <reinette.chatre@intel.com>, kees@kernel.org, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, david@kernel.org, ljs@kernel.org, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com, tony.luck@intel.com, ben.horgan@arm.com, bp@alien8.de, tglx@linutronix.de, dave.hansen@linux.intel.com, Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com, fustini@kernel.org, jedrzej.wasiukiewicz@intel.com
+Cc: fenghuay@nvidia.com, peternewman@google.com, yu.c.chen@intel.com, x86@kernel.org, linux-mm@kvack.org
+In-Reply-To: <78cea45bb6a09a092bf1ca48b582843fdac627e7.1796411500.git.reinette.chatre@intel.com>
+References: <cover.1796411500.git.reinette.chatre@intel.com>
+ <78cea45bb6a09a092bf1ca48b582843fdac627e7.1796411500.git.reinette.chatre@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 19:16:07 +0000
 X-Rspam-User:
-X-Stat-Signature: phkihu4g7zfxboxm59b9fsptbi3koero
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 26EE740007
+X-Rspamd-Server: rspam03
+X-Stat-Signature: dihb3zn6oh5hhjhh38fqjcf4z75um7dc
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796496807-318020
-X-HE-Meta: U2FsdGVkX19XhejjqkpgJAttsVGspwSzsbJtgRyHg4kWF+BGz6t5P9d9uPeBP9XijGo5s3l/vDpXo/awyDsaQP/Jdk1LRZZVyJ4G7OpCH83ayAjOYgfPxCBgL0w1Pn2X/4qoP3Qt3JzQ1WAZDNsqPTv1ggeJGfPpCeSzGKRSATzhljLoMVar4as7h47ywncx1t79BJ5wTo8Hh1KDPLUfybzoNxou9aChRl1WxRNsHcLQBoy7lSZHCH5FIbPEVASZJw5TNcJycl+mLdCYxkVeF7YSVBGcQnYCkpx0BBUXy9lvvfNhxDqfmEwLLoKWWy9043TYkkDbU+37t4YN15p0aQEFnEiJ+p+Q0ohf4N5zyncF98VnKJwghnz1pVAYFIw7c1sCh3QCKN/Sr8SpU2Ol8F3tKbXlAyI9suiJMPOIu/WoyiO6VMZ8XOCP9hctSam8pUznbGj0j3taQeB7sbEfjwZm6qwzj2n0df/fcMSNGLrFWP4M37FL0bE/H+/WIOhbIYam1MxoV/ulClWMUSK+w+vETHQ0DOgPym9iqhqsLrXE33jyZXYodm0VVkMAPQE3e5zks0yu1vu2rJwFu8QtsAP9o7S8gR3B2dMf3HXu6mWE7Ja/HVCjSb8Pz2j6jVou+4qwHNJVdINSJwlkQMMQiiQ5KcXg7MwNIV6fHrXmtzGxVvcJxGl6yB/83iXDXmfnU/nb0Kcw4RGOi8qAOy3ENGWWlAYFIoE6tOEc5J15x9uooRlF0PH6pH9ED7SnPiY1Pz/69rr4ECS54EMQ1XLaf6hBxfxZjEl/cN6EbEfYXtkcutQlbliXmqZz/+SwAmqeeJWqqteHSl7n7+A4+bttqKXOpimLYC43nZeKIj3RqKroxigIdgT3LNBThIMa0bzJylRO53Zs6onWcgh4DKtWGikRMho3hAjxGoravJoS8HoGkLVHHEPOoj2sBbFMuo19FnHHqsZ4+2k9TjCKU+Y
- b6AdInic
- FkFCbwoIyJMGWxGugXcadvOrszNlm1/8Xk8ul8pGno4fbHoGhDkAQJDESjeFiy5+H4X5KXvM9TZc5FG1srrMCAsSO799KJVs6SLKZZVjX+T79b3A5fyzBkDRfPSA/p3ZzstGolcNU05E690bKZrmgf+0O6ewrblFXgzdO6gaykbjknAkGe2ZrHMppiZJ4zrCX4ZUQByL+NzB0asdej44CZ+56cJia7EvjGxniJ69IEPZFAleV7akf6fQJ2Yiv0HyQsvi/7+1vQzq4fuNewD5J5iga9TCZ/hd/tSHyDRf9oh0w3wT6HsCiXxDXh2sIcXJdu3MbXrfZwuFhhPXy0T6bqoIYooDa7ZPxd5lD+lydw44otjQwhdS8fGXm0ejUpxTNqqx80SK90r5EnfyqMhH3d4lvxCd4P8S6p6NsX3lYi/B4DWyvMZ9wY+7ptjaamvK7B95Diu/jPYEdKkduUQIRQdf5AAzY12geJsfOfg+VLVPz2QW3o9JRxDgb15cMgq+z1x+syq9iSm+s5BY=
+X-HE-Tag: 1796498170-78877
+X-HE-Meta: U2FsdGVkX19q84rBwvvhZ7pYnmv+oojWYiL6dMaWgBZ71QOBG1HxGqGfmzxC1hrMiq1NQXaVzSKkq5/Q7c2Ysvmy/MizajBYuo6yrWYvtwdFz3e++moa4DRwXGezPSW2uV26gDagG1/vO18tPOJyz5m62OJ1BAO+IH0E1LxLSPUa6X8txDehw+bf0KM0wqu+cSnieW87ziWDYd3Gne6BXhsZARk8w0xCRrrbFbdGfh9YrLE19H/1QEpkhHpCU5DDAakvxdXD0/j1xiV3A4odho/5bvZEsJUWE/mfhjCV7q+DQjfqdkWHMAIcDZVjXOSOr/uGRiwfayCJsJaJWCgJdPEYVM8A9MyBA5G5ZtvQBMbsRwYAbz4YTSQg+W8CuuglkaeKBRzlricVzJDvGEEdj4N6LAeH7Gpwm3q54679waD29/nT2mByMuvZpLAp96Wnx4x2XMLnfvbue6JK6pKG08YPRvyY6xMtaPrBzN6DoPvIirrbNSAjObVeSCjUt/lfPCq3d7iMTZZqAtLAj5A7NwuYhzO/T7StMLCTmfzxiY7g9g21E9o44MxjDCvLcj5agYBBNDkARkFo/9dgJeV5C7z41r++JGBttf51O+dBIg7hNb4jIGqcmvv4nbM6hQqfu4owCr7z2Jodxi4nz5U0a/fhIaSSjRv4nb+30w65urOZyGzigGjLBCY01C4HNDkVGeqVrFohLEPqe+gGAMD0CTq8bQDV22QITu3t4K+OUFeINsv4V1pUpP7xyw/GANs73x8EzjNuQaTHqHVIdqta8IaW8XfMp2Vlgu16Dos6Nae2Jj1tC/p1cTsK17Oajtwqy65C3VVeklDlrJM7fHu5OoxEcNimRXGlUT9Q9PfCH6eZTyxLgR1BwEMHiEnX0QoExWvNQbsuThlQ/18Utz5+3er0AscY/kY8VY6MbefrT/Nrnc3WFTsu1RcjmGLH5L+S9ovGzY7fWq6ch/R/XJ+
+ CAk4E0uH
+ DMsDEq3EBfFlRWi3RXLwmIkmOGjtWjleAuMT0edguJoq4WUOZ8+Vcr9wR7D6R2xWorpd0YVuDfuPj6eYjxGoJVdmBVNihkmn8ccqzl++p4OohjC/OW7s52bqY0S5nI0/JJ2aDAinDF3ZmWthB0BJi8Po1Z5Jv7fSDfmcyIFiA/No1Y8bWtCC9+IduSAo1FVb7SNZ5UqLlX2+3xwKobAoVi1N0OQH1pdQ0/VmRf1v60nogc0W1GDTJlQXJdllHfqlV7/aWEx948lBQiATOOAQtfyVT4o1t7QKnY38BD6h1K9dOc8GkDBbw0PXnQP8HLHieVkXWydOmnrkd4s4FJU/V3L4nbbVzl7fBM7ZVGOCfN/e6KFmJ7KH2G8zzqXOtZ7e63YzhBfRvD5ez0sP0LAWTSjBsonrIJ9s6eNQEYryTLCYv/QBAD9fbO5xb2rjp+ozjkicxUGlTZwyXL/z6jhaEMjsPqUfxLmIP904RiryV/f4Fosnbo3SDfgoVoU5MdbKBH6wm/E9rEAjHin7lZG72U0kip9pCHRgW4a6eatM9Pgi0nhdLW3aHOJ1QxZcsP0uR+Z84qMTrjzqNa2A3IxHdDdz9IA/Y9ArddH2/UEiiw6G3HR10XU1vhc2sO6+gijAl5WbaEsTd3DE0nrez0DpQjWWhs1bbJQr/M3/O3nuTGsiyr+H9zQ7mhpO17hoiieyySznhRvFErUAB6uVbAPe17cmsvPs1ARGcefCvxQLclICe3PghZdj056YaoNRvS57/WwuA7jc4brYa8r+CcdspC12EySz9vo8NkkFh0NViHA2guo0NmdvOfwHZAoC2fDdcqdZMEcxSXenUw8ZjBfkjJ4zsrrxwyUeqiNHkfiOYT5T3+/o=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,43 +92,148 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
-> On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
->  > v10:
-> > - Reduced to *SINGLE* new syscall.
-> > - Rename nsexec_open() to runfd() and update the related interface names.
-> > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
-> >   namespace descriptor.
-> > - Drop the in-tree nsexec selftests and package the standalone ucells
-> >   runner in the Buildroot runfd image.
-> > - Include the runfd kernel-doc in the userspace API manual and register
-> >   the ioctl range in a separate patch.
-> 
-> LSM pollution is the next potential target of redundancy now that
-> syscall pollution has been fully addressed.
-> 
-> At least these are low-hanging fruit:
-> 
-> 1. security_runfd_free() is redundant against namespace_free().
-> 2. security_runfd_share() should be replaced a shared hook with
->    Landlock, which already contains an equal hook.
-> 
-> I'll address this and then I don't know i.e., need to see first 
-> how LSM surface appears after these updates.
-> 
-> My goal is to squeeze this patch set around 2000 LOC but not
-> sure if that is possible :-) A realistic bet would be something
-> like 2300 LOC of added complexity but let's see how this goes.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Low] selftests/resctrl: cleanup() signals stale reaped PIDs as root
+- [Low] selftests/resctrl: cleanup() resets INT and TERM traps to
+  default
+- [Low] selftests/resctrl: signal race leaks untracked forker before
+  FORKERS append
+- [Low] selftests/resctrl: arming cleanup() before mkdir causes TOCTOU
+  rmdir
+--
 
-After:
+commit 2ab03f3eb3449ef47dd2b5c82faf9532afafebbe
+Author: Jedrzej Wasiukiewicz <jedrzej.wasiukiewicz@intel.com>
 
-	85 files changed, 2446 insertions(+), 267 deletions(-)
+NOT_FOR_INCLUSION: selftests/resctrl: Tasks keep using removed RMID after f=
+ork() reproducer
 
-That's ~100 insertions of complexity reduction.
+This commit adds a standalone reproducer script under
+tools/testing/selftests/resctrl/ that races removing a resctrl monitor group
+against concurrent forks and checks whether any task retains the removed
+RMID when new monitor groups exhaust the RMID pool.
 
-I'll look the remaining LSM surface and try to see if they can be
-tackled; or do they stick. Less is definitely more here.
+> diff --git a/tools/testing/selftests/resctrl/stray_tasks_repro.sh b/tools=
+/testing/selftests/resctrl/stray_tasks_repro.sh
+> new file mode 100755
+> index 0000000000000..42f65d7d7bb4d
+> --- /dev/null
+> +++ b/tools/testing/selftests/resctrl/stray_tasks_repro.sh
+> @@ -0,0 +1,122 @@
 
-Br, Jarkko
+[ ... ]
+
+> +[ ! -e $C ] || { echo "$C already exists, remove it first"; exit 1; }
+> +
+> +FORKERS=3D()                  # PIDs of the forker processes
+> +KIDS=3D""                     # PIDs of their children
+> +
+> +# Runs on every exit, including Ctrl-C: stop all test processes and remo=
+ve the
+> +# test groups.
+> +cleanup() {
+> +	trap - EXIT INT TERM
+> +	[ -n "$KIDS" ] || [ ${#FORKERS[@]} -eq 0 ] ||
+> +		KIDS=3D$(pgrep -P "$(IFS=3D,; echo "${FORKERS[*]}")")
+> +	[ ${#FORKERS[@]} -eq 0 ] || kill "${FORKERS[@]}" 2>/dev/null
+> +	[ -z "$KIDS" ] || kill $KIDS 2>/dev/null
+> +	sleep 1
+> +	rmdir $C/mon_groups/* 2>/dev/null
+> +	rmdir $C 2>/dev/null
+> +}
+
+[Severity: Low]
+Should cleanup() clear EXIT and ignore INT and TERM (trap - EXIT; trap '' I=
+NT
+TERM) instead of resetting them to default with trap - EXIT INT TERM?
+
+A second Ctrl-C or SIGTERM arriving during the 1-second sleep aborts cleanu=
+p()
+before rmdir removes $C and its monitor groups, leaving the RMID pool
+exhausted until manually cleaned up.  If interrupted before killing FORKERS,
+the 8 background fork loops also stay running.
+
+> +trap cleanup EXIT
+> +trap 'exit 130' INT TERM
+> +
+> +mkdir $C $M || { echo "cannot create $C and $M"; exit 1; }
+
+[Severity: Low]
+Can arming the EXIT trap before mkdir $C succeeds delete an unrelated contr=
+ol
+group?
+
+If /sys/fs/resctrl/c is created concurrently between the [ ! -e $C ] check =
+and
+mkdir $C $M, mkdir fails and runs exit 1, invoking cleanup().  Because
+resctrl's rdtgroup_rmdir_ctrl() removes non-empty control groups and moves
+their tasks to the default group, cleanup() would tear down that group.
+
+Creating $C before installing the EXIT trap, or gating rmdir in cleanup() on
+mkdir $C succeeding, would avoid this.
+
+> +# 8 forkers. Each joins c, then m, and then forks in a loop: a sleeping =
+child
+> +# that lives 20 s, plus a very short one that keeps the fork rate high.
+> +for i in 1 2 3 4 5 6 7 8; do
+> +	( echo $BASHPID > $C/tasks; echo $BASHPID > $M/tasks
+> +	  while :; do sleep 20 & sleep 0.0003; done ) &
+> +	FORKERS+=3D($!)
+> +done
+
+[Severity: Low]
+Can a signal arriving between starting a background subshell and appending =
+$!
+to FORKERS leak an infinite fork loop?
+
+In bash, pending trapped signals run between commands:
+
+  ( ... ) &                         (subshell spawned, $! set)
+  <SIGINT / SIGTERM>
+    exit 130 -> cleanup()
+      kill "${FORKERS[@]}"          <-- new subshell not yet in FORKERS
+
+Because non-interactive bash ignores SIGINT in asynchronous subshells and
+SIGTERM to the script is not forwarded to children, the untracked subshell
+keeps spawning sleeping processes indefinitely.
+
+Terminating children of $$ in cleanup() or deferring signals around the spa=
+wn
+loop would close this window.
+
+[ ... ]
+
+> +# Remember the children for cleanup, then stop the forkers. The children=
+ stay.
+> +KIDS=3D$(pgrep -P "$(IFS=3D,; echo "${FORKERS[*]}")")
+> +kill "${FORKERS[@]}" 2>/dev/null
+> +sleep 2                     # let forks that are still in flight finish
+
+[Severity: Low]
+Can cleanup() send SIGTERM as root to unrelated processes via stale PIDs in
+FORKERS and KIDS?
+
+Here KIDS captures short-lived sleep 0.0003 children that exit and get reap=
+ed
+almost immediately, and FORKERS is killed without waiting or clearing
+FORKERS=3D().  During sleep 2 and the mkdir loop, bash reaps the FORKERS jo=
+bs
+and returns their PIDs to the kernel.
+
+On exit, cleanup() runs as root and calls kill "${FORKERS[@]}" again (and
+pgrep -P on those PIDs if KIDS was empty) along with kill $KIDS.  If the PID
+allocator wraps around during that window, especially when running the scri=
+pt
+in a loop, cleanup() can terminate unrelated processes.
+
+Waiting on FORKERS and clearing FORKERS=3D() after killing them, or running=
+ the
+workload in a dedicated process group, would avoid signaling reaped PIDs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796411500.gi=
+t.reinette.chatre@intel.com?part=3D4
 
