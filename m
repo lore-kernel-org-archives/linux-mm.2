@@ -1,108 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85570606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 05:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 503D4606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 05:43:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bFNkypSD
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=Ess55nQc
 Received: by kanga.kvack.org (Postfix)
-	id 8C3596B05B2; Sat,  5 Dec 2026 00:30:29 -0500 (EST)
+	id 585C36B00EF; Sat,  5 Dec 2026 00:43:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 84C316B05B3; Sat,  5 Dec 2026 00:30:29 -0500 (EST)
+	id 535FE6B05B1; Sat,  5 Dec 2026 00:43:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 713556B05B4; Sat,  5 Dec 2026 00:30:29 -0500 (EST)
+	id 44B636B05B2; Sat,  5 Dec 2026 00:43:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 076466B05B2
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 00:30:29 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id DE2BE140289
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:30:26 +0000 (UTC)
-X-FDA: 85508804052.06.8DB9471
-Received: from mta1.migadu.com (out-62.mta1.migadu.com [95.215.58.62])
-	by imf11.hostedemail.com (Postfix) with ESMTP id BE23F40002
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:30:24 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=bFNkypSD;
-	spf=pass (imf11.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.62 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796448625;
-	b=XGIa42Y8vrLsOE3ZpPxTj3AkXGgblK/oIuPCdEMD1RrMgSrcOtL1ZG2sJBvoeGv4/E+1w/
-	pBrFbHDmZT6R2WywZ0vErcQR5Dd4QzCoebU+2BuY6+fHh3dRTJPK6Sq9AbX3Aq6wInxscc
-	JHRXpq+v4tdPTDf7Fga64F0bdHRoy7k=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796448625;
+	by kanga.kvack.org (Postfix) with ESMTP id 200576B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 00:43:41 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 92FDF802DC
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:43:39 +0000 (UTC)
+X-FDA: 85508837358.04.D9A9318
+Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 1D188180009
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:43:36 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=asgari.net header.s=zmail header.b=Ess55nQc;
+	dmarc=none;
+	spf=pass (imf06.hostedemail.com: domain of alireza@asgari.net designates 136.143.169.50 as permitted sender) smtp.mailfrom=alireza@asgari.net;
+	arc=pass ("zohomail.eu:s=zohoarc:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796449417;
+	b=fLVh0UXreHW3FrVHN2YCRhSMOFv9ytKUDzixmVTPVHECZQJn5mnY+/wUcVJfnDzO3MvAoo
+	XIw5bh+dw/iAI8enF1UZ1M7lAXLs5LAkUUXGF2Sqqu3LMCvdvStYYEvSRUWuozkGmczrmF
+	yW+1bvmDSfvihOt/ML00nCHIbAQAVZc=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796449417;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9gShBiDEfBcxaC2ekOoICZeSR0RzuXbojB8GM7OG8Nw=;
-	b=ayn679zd4fIcJr4OsqT720wtA2lKEFosmcxXT084sbNQRcK9X6ZGWSPn4r8yPRAG1tPhee
-	Z30WoVIGaw7M364gQdhPVnSZR7lsALAoWQXsfqSLEpAB5MLbFFfUF6tW/5K013ItHneBaS
-	B4JuWjA2jy5aMXenRfAfoVqzzOVoDEQ=
-ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=bFNkypSD;
-	spf=pass (imf11.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.62 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=sOD1jKUUyhjeb18zj5EZa7e4c5OasihQja2NmezotWs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796448623; v=1; x=1797053423;
- b=bFNkypSDfdA2Qcx/KD3T5u/4mzp34tCl8Wu95acdGPDrN4fP1pNqe5f4a9Zns1iDQejECHRd
- Q0HGSWXC4qeEjIVBF4uIOCr495zy7g/EWZ358voWszg1ktw0OKESwdYVwIPs+BpwgYWAYG4h9zW
- 21EXd964zUpR51h1z++y7/+A=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id e40b363205321f28;
-	Sat, 05 Dec 2026 05:30:22 +0000
-X-Mizu-Trace-ID: e40b363205321f28
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: ziy@nvidia.com
-Cc: david@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	ljs@kernel.org,
-	riel@surriel.com,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	jannh@google.com,
-	kylebot@openai.com,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 8/9] mm/rmap: re-enable discarding lazyfree THPs at PMD level
-Date: Sat,  5 Dec 2026 13:30:15 +0800
-Message-ID: <20261205053015.90016-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
-References: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
+	bh=W6JK4ja/IaTsXRSzQJsMKBqkrnj12YUWptRaap+ayhM=;
+	b=RbgI11Ut2b8bJXGh00jNZ+Hi5orm+3Mbyl6+GNusuOQOFb0WLYvCPTm6gx6g4NVwtN242M
+	R80ZUULdlX+G34LyrRELmq1KOFbn/GF7h5YAX42Aw8yNjncCtZkKE3O/9eYb1kiWH6FWUd
+	Dczquyjvf0qD/p39gpV/1lcI1Heqv5c=
+ARC-Authentication-Results: i=2;
+	imf06.hostedemail.com;
+	dkim=pass header.d=asgari.net header.s=zmail header.b=Ess55nQc;
+	dmarc=none;
+	spf=pass (imf06.hostedemail.com: domain of alireza@asgari.net designates 136.143.169.50 as permitted sender) smtp.mailfrom=alireza@asgari.net;
+	arc=pass ("zohomail.eu:s=zohoarc:i=1")
+ARC-Seal: i=1; a=rsa-sha256; t=1796449403; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=BDJ1OhAW4Anljv2+PVHtmlWQSbNCaPFxmEIScAHUB+Fsvqxm0YMaPw9224LJd7gNYKtdu5ZREUrJBg+GD8ISOwAi519OBCuJju/6bf57vwfrKd89rEDDhuAqV+PdqZwMusAJSbipJRbE7MlCM4DGbhPUFBvXpmSu+sdxUhlIZV8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1796449403; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=W6JK4ja/IaTsXRSzQJsMKBqkrnj12YUWptRaap+ayhM=; 
+	b=SUiJxaNEyOKL6D8yxlRHPbWmHfYgrRo6IYJibtelusj7Iqiqg2RCUoeMhhxIOilXhogQVajbBe1eZqGlB6DZOjsZ87sBjQOavncewxvyaBAa/ADiRUnO8NHparsUwL6+V2l5X7MJT/9YqRWwO2WSovdtpRsBAGZX+APGUgNSsnc=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=asgari.net;
+	spf=pass  smtp.mailfrom=alireza@asgari.net;
+	dmarc=pass header.from=<alireza@asgari.net>
+DKIM-Signature: a=rsa-sha256; b=Ess55nQcmZ+ew9LhpiH77sAstt0VLvKicekSD1NwaIhxjqflJQeT/iR4FNeV97J8Sk8KuTP+KKluNKRSner9vfwR8IFUYPIVBCe61lnb4ERMuMfyb1hc0i3hoB6kHvO/UpiwFAvI9A/X+zJsDhF/sXudHFHnI9gyeGneuLOvJv0=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=W6JK4ja/IaTsXRSzQJsMKBqkrnj12YUWptRaap+ayhM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 1796449401487315.9165074620839; Sat, 5 Dec 2026 06:43:21 +0100 (CET)
+Date: Sat, 05 Dec 2026 06:43:21 +0100
+From: Alireza Asgari <alireza@asgari.net>
+To: "Hui Zhu" <hui.zhu@linux.dev>
+Cc: "netfilter-devel" <netfilter-devel@vger.kernel.org>,
+	"linux-mm" <linux-mm@kvack.org>,
+	"Johannes Weiner" <hannes@cmpxchg.org>,
+	"Michal Hocko" <mhocko@kernel.org>,
+	"Roman Gushchin" <roman.gushchin@linux.dev>,
+	"Shakeel Butt" <shakeel.butt@linux.dev>,
+	"Muchun Song" <muchun.song@linux.dev>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	"David Hildenbrand" <david@kernel.org>,
+	"Pablo Neira Ayuso" <pablo@netfilter.org>,
+	"Florian Westphal" <fw@strlen.de>, "Phil Sutter" <phil@nwl.cc>,
+	"Shuah Khan" <shuah@kernel.org>, "Tejun Heo" <tj@kernel.org>,
+	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
+	"Chris Down" <chris@chrisdown.name>,
+	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
+	"Song Hu" <husong@kylinos.cn>, "cgroups" <cgroups@vger.kernel.org>,
+	"netdev" <netdev@vger.kernel.org>,
+	"linux-kselftest" <linux-kselftest@vger.kernel.org>
+Message-ID: <1a244ba7a68.543ef1cd1003811.4782663425943345551@asgari.net>
+In-Reply-To: <2dfe4f8e-e87d-444f-b3c6-a6acd615013b@linux.dev>
+References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <20261115-b4-nfqueue-memory-accounting-v1-2-b9cc30819997@asgari.net> <1a239b2ca50.36a66e22694686.5140051424523797730@asgari.net> <2dfe4f8e-e87d-444f-b3c6-a6acd615013b@linux.dev>
+Subject: Re: [PATCH RFC nf-next 2/9] memcg: bound memory.high delay
+ arithmetic
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: BE23F40002
-X-Rspamd-Server: rspam03
-X-Stat-Signature: z1uyd64mp4abd5i4r4j75xm4fj33re5r
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796448624-687828
-X-HE-Meta: U2FsdGVkX1/BFIIjaCWJkE0qAtHUsjBbYVW9SN3hfOx27XQAIm/iE4AhR2Dbf8ZM5lxQhKES1qixD/z/gJ7zjfWoy8aoE8TWufcmOWQegltSQT0qB1KA8DIY2eVyswU4d5pUZ5x0sJFP5ihak3pTbjgrudIXU1/fsyBPmnYdKgcOux58LjZcsZEGLNB8X2f4djuOhy7Ere7qP0gWSIdLh8ewlpC45eCsWk9YUYvlCvGDE7cV1SlYhnIlZkXguLDKLXCJRwwycI3hIz556G0lBE/cap3aTaj6wcaUgXKTTot4QbfRooJdVm+jOWoeQdeIfa+Jrvt5sFE6LlGQwtP8d50RnzigdohstcMQEL0WZ6h32ls57UQIPVMDfMCLTUwVdL4Dug2c36TSW8xNI24DAzFINAcWpFupG4VdRGmpJNbYaIOYapIWYB3Uury6rLZSSsV8EJ5IbYH7pkmpoXAoEtCUJrHf9xzdpcjXnYv4lxKCZ6jNR/VxCoZLHKsJhCQAEkE27kvbBkWJfqx/mim94DY2eR6JPwep1DEl1i3M4mGBI2UKzc1LPMgsWjYA3KtakVnFizZiD2pyZajG11+R6fjPxbYcMQPg5NFO2mEQteC1sro99zKCVrsybyOyr4GI0EntJhi+5QvGzl8UxtLIcgTbn2se/IjHKH1iNJu3JG9yM9+7SQ3TLUXzihvk1g4fMZzkEnG5oiAz4/lY+AMxKMNV2rDuCZwXC5qg69mxhFiYxUSn+D413LLOzzfBMobTJnzqzl2KwNq/B/AjARUVsS9/ZGeaQpJR7gHUpTJF4Xg0sjQSsJLfmGYFQv9hnw0Y0YgXDQKDsnRu/yFfI7L75zzIsTIIkqcM9Kk/tjwFUmKEC2QGd4zDYWHpFT0GwLtAaGbA1h+pdO5Vu96hLt/We17lPBRcveoA8chdjkhGONQdhlHJHuCNTU/n9WQ0xnK2ubx3AZYdrsRYQjPnUh6
- 18thYTNR
- E7DAI4HeBB0BAqz4lxEUCiBTBsf3A1syUiK+YSplwR/VnWuc7xn9ZKAIQyp4TOQbLz67AUmjU8l8nbjFfaQ06bGy74jCvVXGmg45Q7M2kbcfkB4flrOSbEqVF1yvNYj4oy8UNFavCXdvzt9fZRulcR+J8GlZQp2e7wX4E1xrEVgH+Ew+zNrbv2Z8PaOdBVFxJ9CeXdls24f+tfxNE9QdKChkKf8m/9ht7Gy1JfG8Vn1MF8ut2jfzPAbFon7SurYHvdSVjslT/mnPhK33Kc5dKdQ3duImeAxACdr1XFAVaGJz9lDNH4TioAzVA9NPdvbP4H84oRr+RxpSxbtL1gDrnpXDTiGybPYiEiLGrufRUdWGLifGDp7ppMC1r82XvW2r7OXWY5bi4NDhlkul+vSqQudSlSbmwQVHi1pJob+2ntCos6+NSJ5lB32BBUWMoE/ewmzSp
+X-Rspamd-Queue-Id: 1D188180009
+X-Stat-Signature: 8ixfizb5jgzd9bwmy73ekfbnepnnia8j
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796449416-751546
+X-HE-Meta: U2FsdGVkX18NJ7deLZ+JxXjHsZaed/XhCINY7J8lFZFmzmXoFMMct/+LMxbUKHfB5R1XDWlqVF6YTEifokM9VbOBXD+7ZtZDBlKWVcKPm0efkPzRg0nLTJ8IR1jhU0ITrHZiCvHYGWGveVvxOmUb1G6HhOglZK9JQPvNVYJTHrvkASY0t+6d5oGs+XHm9UoaR3URTk1T06Z0eQg6EQR7fkzWY51Bk/k07y8dHircWN1nZktFn3OjbNohErh5N/65d04N25KXrRnqZvdqZ0aIdD5bSGequMPYsxlUBjWXJG8+wVk9ZDxhlLtbOwk5vibh9X9sclbwP7gnjGFvnH7eTdYmgomEiP0u2bou4ABiZ2GK7I5KoAEH+5U/3seWEFgH9EMZIouCFt2JG0+1DpD3mFMJ7dnqBA2FpkFpnMGMwoP6II2UqpW0FobpQ4XvDtD45YZXyEcZRlKgPYZWzLdrJzXQaWdsT5b8RuxsjCHpBSGvAyJFq+bFGxlS6M7vXhUPtnClXM1hkJmyY5WJcNcfQ0qUhLgDRcgP8/4JUhtcC9N68MDyfOSgkpPDRjXPFLLZQllxR4RuxLqxwY+lbaYFabTEV9KdG0ASObHa3zprjFd7GTLkrQsOwjqj44lqUhOM37fVmNRtENoIADmxfGqQU8k9vn3nsDsPz3l9ydsKoRFPpiKPgDgsS/ilc5yG5rhx5INhKrbWSyBwFzvhh3UCcB+QDT56R1gSvY7qVPe9wcK2DFSINQo2A0V31GDfOgEk/scy7d/ZjmR2EpHCQZlCSs6uPlpqCEpmG+8J/S/DmIFZ/RssVYvlhaw9Z7JASMncfrZVKDIHLKKrMu9aSD7N2855mUtYpW4f35EEmwS1oLUpYMNa0YhqssjTZ1BS72ENwKDM9WU8X0ckuS8xA3KgjrPy7mkv6PlQX1eLwqzejcTLEFZ8M5Gb04TZThyIxEF7l5F4cORry1NN2b6ALGI
+ oXFB8LGS
+ /PlZgYL6lWCv4zaTF0eQ6gJ6gsbzg97jYixtGwtnT/+pUW6TNeRYmot0do0lVcvsP0FFvQpLjiXT755/oJoXDsCNAgP13m1qDe3WJfZMmmTQd3jzJoaA55XkVIYx+xopYa3OBJO+wZu56pw0qN44SRZeBy41sIwpZPvQf3wlekwsJhxpksgnHynBvUZYg+lLW41Z6xp71+F5WKyMORICGdTlz8xNHPRchChYS0e4EKTcwRMhfLnAhRuCWkntzx/osqHXoHtHhaKjliTZkcviv9NW5CUyPm7wIcspk8FrBv67rmSZEMHh/ck6W2STMO4ZowShxa+yaekAAH7k0b/S0puiUzHRJM2uapWiVf2d08F4umwRagsvnr1xR4jc50syWQ9DDteW2rS+4Rv3gRTXu7JJDff3z3q235GKJJoihJXsASrvrvI+gsB8A4hHfn5xnDIs+qgTQqmAEZ5/cgBPCCOyiemyZETYYcPhnr7k5R7fz6iK+y6ov3n0e+fmsfAncPA1EUwM6I3oqRrTAoj1S6Rq7a7DsiQ8sphxZ/S/L5d2rsBk+pGTFYBFRYYzsc9EJmZqKfVe9P/wN9wNmqr2s9iEM2Hbq2SXCD8bLcP8xPDdvgThuH/8lPWoqpeaYplupZ2L/EYNUVZZJuGuoMMYnM1fLZ4YkYXPRmgeoBse7o3UDRWeEN6r+o8DsUg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,39 +114,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Hui,
 
-On Thu, Dec 03, 2026 at 11:17:56PM -0500, Zi Yan wrote:
-[...]
->diff --git a/mm/rmap.c b/mm/rmap.c
->index f0c17d2e04847..32acae9efc313 100644
->--- a/mm/rmap.c
->+++ b/mm/rmap.c
->@@ -2285,6 +2285,19 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
-> 		}
-> 
-> 		if (!pvmw.pte) {
->+			if (folio_test_lazyfree(folio)) {
+Thanks. I'll adapt the KUnit test on top of your v2 and cover both the
+one-page debt case and the overflow example from patch 2/2. I'll send
+the test as a follow-up patch once I've run it.
 
-Good to have PMD-level lazyfree discard back :D
+Thanks,
+Alireza
 
->+				/* Update high watermark before we lower rss */
->+				update_hiwater_rss(mm);
 
-And, thanks (x1024) for picking up the update_hiwater_rss() bit I missed
-back then :)
-
->+				if (unmap_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, folio))
->+					goto walk_done;
->+				/*
->+				 * unmap_huge_pmd_locked has either already marked
->+				 * the folio as swap-backed or decided to retain it
->+				 * due to GUP or speculative references.
->+				 */
->+				goto walk_abort;
->+			}
->+
-
-Assuming the flush_cache_range() piece from patch 7 is sorted out, LGTM!
-
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
