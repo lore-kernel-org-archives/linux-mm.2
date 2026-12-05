@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47437606A68A
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:19:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FEA0606A685
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDYj+v/X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmtxzglN
 Received: by kanga.kvack.org (Postfix)
-	id 42CDA6B05BA; Fri,  4 Dec 2026 23:19:34 -0500 (EST)
+	id C3FA36B05C2; Fri,  4 Dec 2026 23:19:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 404BB6B05C2; Fri,  4 Dec 2026 23:19:34 -0500 (EST)
+	id BC9BD6B05C3; Fri,  4 Dec 2026 23:19:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 340C46B05C3; Fri,  4 Dec 2026 23:19:34 -0500 (EST)
+	id B068D6B05C5; Fri,  4 Dec 2026 23:19:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id EA8D86B05BA
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:19:33 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3158A1A04A8
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:33 +0000 (UTC)
-X-FDA: 85508625426.12.9CF19FC
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 9FA81C0002
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:31 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CDYj+v/X";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 741DC6B05C2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:19:35 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id B1BF9C02A0
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:34 +0000 (UTC)
+X-FDA: 85508625468.20.44D7416
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 01387A0009
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:32 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gmtxzglN;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796444371;
-	b=R5A8HRpnal1lhgwzk4ZeSRtBDfsu4BN+JmHnqBmddTKs5sRvrEKxZ2lIqUYLFplxi4l7DZ
-	fd29sn9v81BsUBAMusgszvl0pO50UJK5JSBjEvioEpjgiDVa3xQImvELQ76hhLSmy2jlL+
-	W8cQ1VjxnTBSwpov1ol7NeCKW2Bbxec=
+	t=1796444373;
+	b=haT1M7hSUmrV6znz9jGFTjNcWADM8o5TNOEPPrK8KPUwWZ128iSrJ35xD26ZLuXgj1nHiX
+	GitthkuJ8NcpP+kvww9AtCVRpC5D6zIXnuVcnSsS2TNmk6QaD9SZcS9KHXv6LAMY5Otfiq
+	mPV/i/Ewa8QlIdleiKourGqtoK4CrGk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796444371;
+	s=arc-20220608; t=1796444373;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=W7GV406c7RRG1QSKtfALMCJgQ/zBclQW6jFpa3g+IzI=;
-	b=xSyYgE0mEXvLmGW89LhkmkDlaA3vRlOx7Siaett6k09kVBeYLlVDjAnA++smQraPkXYZdW
-	pVcUeW/+6TVQNsQV1Pr686zxAlkuH6a3wXC2LYFbckTK1xshKLZRepCZwvZzQsbGGZ964g
-	SbGiEp1jiX5Db1rzF5JEvlNnQdYIUV8=
+	bh=mBKb+jyWp2JOSzhF0MgtXASWSeatmoakp/4rhhI/NIM=;
+	b=Q5KoWFG5pCJM/6IQ4lMrY/jnYKIFkldQpxV74Sk/Ks5zV7AR44cr9ItMDripR2rFYeptpq
+	mHfYkF1vWhGk92VzxrWqYoqEDWWxrg4HW0k9emJngaCzK4/Sk0es4wQAYC2b1jomgITt2Z
+	RRFL+g0INu3zOrRdy/Z09W7ei2Avg48=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CDYj+v/X";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gmtxzglN;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 37BE061B27;
+	by sea.source.kernel.org (Postfix) with ESMTP id 38B5C402E3;
+	Sat,  5 Dec 2026 04:19:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E2F1F0092B;
 	Sat,  5 Dec 2026 04:19:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7401F0092B;
-	Sat,  5 Dec 2026 04:19:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444370;
-	bh=W7GV406c7RRG1QSKtfALMCJgQ/zBclQW6jFpa3g+IzI=;
+	s=k20260515; t=1796444372;
+	bh=mBKb+jyWp2JOSzhF0MgtXASWSeatmoakp/4rhhI/NIM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CDYj+v/XPXa/ep1GVZUutmMCgDIEcNLlY6qxN9Kjce4zQ1nG3mSMKT2ffyCz/P0Pz
-	 JSbBdTgF1GPSZdyFgvvoYy1pm4UdEKnn280lpp3fUBZ+KLcdHZKlM8fvbciULVM3x+
-	 utT0Lkow8dN76+vVwEGn7EXODqr1xwy8fVVFHJW/NJwJ4EgaLFFKVKOmD02JYlLGhS
-	 oHlqLfuVjlPou1EvpE5mqTAS8qSP2Rw3i+9Lgf2/N/swbdc/DFZRZo0i2W8ZNjaAfp
-	 tJ7rnt+IINj+rg/jPtp3OotCf8poDemz6jDb1B19qMJzo81sqLHOpD0jdR46mqmtgo
-	 FsUXoMkpAfYwA==
-Message-ID: <sashiko-outbox-251072@kernel.org>
+	b=gmtxzglNjFf/QANLCJzLZwxsyl0bIHXc3EisqH08U77cGRE/Fs3C4CuTBJ+nGU3dt
+	 DCKrLf6iEyOvMpPzHjMq0ALw1HF189Kc3e+j5QEcUVeq+CIxUWTvtgi1T1ycQ7LJU3
+	 2Kb4jGkx9sxVmukJfiXGvyP3G5yYsvK2iHPWERzqGRzz4UgWXiHvKnPmPKqOqBBQZN
+	 Aptyi91HGnuRzSt6+Upo2Z6ksxsXoZ1MnDeW42vbGNm7ExBFanClOdZgf+46VIPIfa
+	 /cx8q2ps7RuXLCTHtlAVxYzkmkKuglXfa8/A6N1XGJgZJUFFzYOXkEhmKI2Mh8isTu
+	 rEN6WexWz23oQ==
+Message-ID: <sashiko-outbox-251075@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/9] LoongArch: mm: don't let GUP-fast follow
- invalidated THP PMDs
+Subject: Re: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during
+ lazyfree reclaim
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zi Yan" <ziy@nvidia.com>, "David Hildenbrand" <david@kernel.org>, "Baolin
  Wang" <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico
@@ -73,27 +73,26 @@ To: "Zi Yan" <ziy@nvidia.com>, "David Hildenbrand" <david@kernel.org>, "Baolin
  Stoakes" <ljs@kernel.org>, "Rik van Riel" <riel@surriel.com>, "Vlastimil
  Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>, "Kyle
  Zeng" <kylebot@openai.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, "Huacai Chen" <chenhuacai@kernel.org>, "WANG Xuerui" <kernel@xen0n.name>, "John
- Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Jason
+Cc: linux-mm@kvack.org, "John Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Jason
  Gunthorpe" <jgg@ziepe.ca>
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-4-3d4c746e8839@nvidia.com>
+In-Reply-To: <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
 References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-4-3d4c746e8839@nvidia.com>
+ <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:19:29 +0000
-X-Stat-Signature: xzqjartcg5eetqzyeobnkaxwscayq9ib
+Date: Sat, 05 Dec 2026 04:19:31 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 01387A0009
+X-Rspam-User:
+X-Stat-Signature: d8ucx8o9r8g18kxqpa9dtn44ku4mq968
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 9FA81C0002
-X-HE-Tag: 1796444371-313572
-X-HE-Meta: U2FsdGVkX1/OGg9dqS7Ax7rj+ypTLTxUVJilHzkq5VDDAN+8zl5MDbWE3p2EVkg5xxazDBODmN+W/KnhiM2Eh7hztweoTGKzfaJynk9W+rodXkJeoGvzK33R+y5MwZRWszFHAn0TWkn0DnT4DR8kFyIjBciX8J8XFZ+riurL2G1j1vF2niAdz/Ym6oP4pNAfcORHxnds3qoueel5LulRD1+zsUpCM/NyCBqivRU+bmf6KZfVYrZlfpkSvTIPW4FstyXpBWcNzD7a+TRruM9xQsy4a8n1yr4T/ZqmS5RGbJ5BolwDAbzc1uOQuZO6zR/2Ie27Aqh0uYOL6O5b7DwP+V3UM/1bzUYriM/eyFhb0tYryEpjdBJO5Tg+yuUkSU+B0solAzE4PLk7Q3lANYUdLkZKCML5msBINSUkLF4/AndTbzX/bcLCWLU9Zle421mQz70PZ8DwWbPbOAZcqdMCUzrw6ygeC9OSoJKyVJPv6nbUh47qWMODaSw5DAAYSEKp2GrjE46txbGlPw12J1EHwDqCN1BhXDYnqUaY4umHsjtblUtwDptjdFZcWv2dEqmSgtrYdApUkEtgGeDwkNimHJKnUwvsubRK/An5Up6viJqTdgOlB81cN7oyrALW4S5cMIGXufH//DQWjC9ooW6WZBobKuveWT0BaumyJmdVGFQ/2ypCJVNhLjE/+RuuwqIlr+cCCVw0GTkmOTn6MUB2yscqZctYtNZi25hdXgrwXe8SGozmQgeHGyCZ6KBXNPxB05QEUW/ac/bJ9WZx/7EGQt0g0vEUPf+jzSJxYCh56u7+odIXBN+EAta/oAJaZuhCZjuaQS2WFVlAZv1O59uqDwLrLT7WGAfcyZBq7p6RcF6QIRGcz15BqG25bMrik1Y6TGKDAWXLkDp5Qql5cyy8iUKWpVvZllWYoy9M0r9TQNyzY0nBiQ+fpx/bAvnJ5riy3HF3UI6WuFOK4fX1Wjt
- sVqP6wXm
- zkt+r4c06qrIsMEiuLv5/3EslTqUCUc0vZseFHgZyoIf2HipisylfO4iDReOfWPNjeIIOslDgdAJiQjI+wKxaUyGFk4QljQIgmLTufsg2oSJh+dryWhCYQAO9kpQ0fP5vPVswV/aXngwRFJakW/6oj1RtbiPnKMVLaCReVL4CDJGaaSCURdOxv5IZw+k4Goyh5befgqJdqcKVlxnCnze0dix9CoN2r+JIDsHOeKxkIjSS+OKqbVsDc3vOL8wi0iC2h1PW2X0kgGVazUuZpzCBX8fYvKotOHLUOWa92hZCEcb2SeU6dBA+ZhEALnu3/eRvKosC6Pxynw1Cr49vRoUFysT4MBICrPJbS2hzIPYs/NGIrp88xt6T4vtmGb3mmLEsOA/wJ67Xob+GVYZ8PgcgjhMspdLYv9fVs6iJHYhwC0PgIY3/NtdzeZzT0gNQYT0ThtsbC6sra/IL/8bJY2sOwWnwjLOIKo0Lpb2dF0vG1cDCRrXe+Tl8uvWXxGnBhN7lCx+aWQnK4+a0JIfkPiLgLKywIVOPDaxX96jhI4JSmHGJQpZZyYgICxBDEZU+dOtLgDvydcGKjLBLwp4MNgtQU5M1BMHuOG9Eu9OD0EC27NcF1Q9IKNDgeiGwD2Sl/iCGeBsjhLbx1CIbxR9SWf1Jf9JTycRo4eXRoJyIbpqCr4HWnI95HA9JvBIs1Kd9HqW+4qo99m02ZOXXNSDqtUPauURi6wFL3tiQIUj8bwwngSQNXoXZNDYMEild/IIrvl/YvszMkllu8h7wex9dHIStDGw5xACU37KVhwlBv6KJ8ni/UcEAU+sdotHy/kyQOGTFf/YCD1jatSa/DX2bEjMZsFSihD+h+M6QJMMnE+FMPwQpCWE=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796444372-638492
+X-HE-Meta: U2FsdGVkX1/KEPcnnhH2ePuqdheP48UZp6a0NBvnjIEWW/mzU9Gfmd5HzNcT1IeOGRyArUzMP0myNCFUJ2bJnqLW99GaNpylS5EcySI1h7f0Ga+XnZbrTpvR1sD4EAS0Q6gmdhv58ivsaWiYlInJaj1xp3aQ1d43BRwwAEFFVwBz8vnB2nVQMb69/5V5842PVi0VZPoSrORj74btKGcZPCSi/icB3MCTyMMGaRGCX/b8DpDr7BkJQ/4WUOKZd9OQwyIkCZhIJfExSx4MLQir4LX1E4pudI7JN/Dn+wlFN7qsga4YrhuLM/rw5qi+VGjZl0SidNO1tPF7KmlmFySdWjHU6BlUH4GC88DnmByAC2du9RSpKNEfgz57gFQ1di2h3T7XH8ucwIg73aFg6jhC7pKnqws13HF14kkRxmx1atiFHb19G+wsYXgkeNyf7J+tk+A/5KqD+CCO8JbP42OA041nvRMGEHM83Bjn9KzcdvQmsFXwYgRG2UmrPn0gI60SnKuEkHfc6mdFQQU41Ah8ktrejogK7xrKSFbuENYAjb8iGQaE57Qyiu8LHXjsDikXhyAE6ak1jZL3jDSliSkpq8QkgkOj3HviQPI7JDotDlpdB+GkI4pQN4k8tLWePnlPo8sGUqsTF4mzElY8edywliz652vjp/yH5R4x2tDWiPnTc0K3Bde6UM1gc3UOajT+tIwwxT8XCfIK98RHn77mEmH7Mt5Rs3Foh61UXjmbbMaQr0+Fp28sgQTrB50QvyBSs1yMteLti3ZKI/OAgOXL0wIUT2BwHib3qV5lLnVojIfUQRqZN0Q/NoPCIT2ikV2H3AiM5qhG3ZuefVkEv4RrsAXrg3S832u9IZyCOe8FKtoWNqnUvMFGKVD6ggOLxGSMBSgjofE0FegGYwuw0M7gZfwmtWSYsaRI8HizEMNcduWOyBhhpEUtT/RpYgvgsfdK0QWN4mc8tL04ojRmDGY
+ X4TKJ/8C
+ sgcOg3Gd7C6QJ9MApwvtTFHdRn5jJ+S5SHazvgFdeAYOpcu+OoLBmPrcOFaydRmDz2Dl/7hU0F8fyFP37VIp/o+Dq+Mr3MReK667qash2ZmZK8aclkRTdP5/oEEphQW97x882+lTLUV/gEZ6qXpPSEj9ueycQk9O70kL0AwaSPhkaR2dRSkuyUCf/qDz+YuF8k7iq5LRVVhTYUuYI6hE8EHQa6U+2Cz5qPlnxGs8Ubj4owkGk3WOsIvUn2yhRe2S5jByDuGOIsMoeaxJjn+NlZGCTVlQXV7TUWIyz6oy4pMeDSafcCCMcNmZ8dNeGfSx9SsD9ELOuVBcGlaGO5J7OqDvoyM4pyQYnVArtjxg1iLPjr8dQF8BJTQo8yPM8iauZXlkvWpviEnVvC5hv/9mt8ZSzFj1QgmPPoetcIBaT9OcNedRHzncKzPdeSGQCIWgVXB2VYhDoxtyWltsv23/99RrV38ju/HoWSEaeURw2cMbldQIz27uEH3wtVW4jqIYCaB/CFRjzVE6U5m7sU7vGmBwU4WXaNBJeW/elnOF81Y4sssdrtgvR2iCESHO9gpcydRXUjQDiVJvnIbLX9CQjcTZlcUMTLiovLjJ7tVkGwlEgVBhK+mdviEGOlwibFUQunAFLDIWt6MXipxz0O749zwEEomlLp70RTilg0xb9324BP9W5V+7ftHuKJdXvcygCN84AUpG6+PPMrfua6NblEQ6FL/dG32lMkXvbl439qnfm5gknrxsCjUCMbXa7n2jH5cF/F9yoUIz1rvoUEJ0cnUa+vbdPgg/if2e9Xu0jMglDc4uFbv5UBlP7mz+30y/8k7ZEL/izXRM4t3xj1LOMBFURmBSjEwPRPjqE9mEyGV+ces4VoilfwG8IH0fd1aSgyqd1
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,45 +102,142 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] LoongArch: mm: missing Fixes trailer for commit ddc1729b07cc
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] mm/huge_memory: pmdp_invalidate() breaks GUP-fast sync on
+  32-bit MIPS
+- [Medium] mm: doubled flush_hash_hugepage() on PowerPC64 Hash MMU in
+  lazyfree discard
+- [Medium] mm: doubled SMP TLB cross-calls on sparc64 in lazyfree THP
+  discard
+- [Low] mm/huge_memory: commit message omits that PMD discard is
+  currently unused
 --
 
-commit 58bf1239853f23352ee5f954933f2c215b85b155
-Author: Zi Yan <ziy@nvidia.com>
+commit eac5b1c8b38dc617c570fb7825525d02213dcb00
+Author: Kyle Zeng <kylebot@openai.com>
 
-> LoongArch: mm: don't let GUP-fast follow invalidated THP PMDs
->
-> pmdp_invalidate() does not change a PMD to make pmd_present() returns
-> false. So the generic pmd_access_permitted() returns true for an
-> invalidated PMD. This allows GUP-fast to grab a reference on the folio.
->
-> Code that invalidates a PMD and then decides whether it may drop the
-> mapping relies on GUP-fast backing off from an invalidated PMD. x86, arm64
-> and powerpc already reject invalidated PMDs in pmd_access_permitted().
->
-> Provide a LoongArch pmd_access_permitted() that requires _PAGE_PRESENT,
-> so invalidated (and PROT_NONE) PMDs are not followed by GUP-fast.
->
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> To: Huacai Chen <chenhuacai@kernel.org>
-> Cc: WANG Xuerui <kernel@xen0n.name>
-> Cc: Jason Gunthorpe <jgg@nvidia.com>
-> Cc: John Hubbard <jhubbard@nvidia.com>
-> Cc: Peter Xu <peterx@redhat.com>
-> Cc: loongarch@lists.linux.dev
-> Cc: linux-kernel@vger.kernel.org
+mm/huge_memory: avoid transient none PMDs during lazyfree reclaim
+
+This commit changes __discard_anon_folio_pmd_locked() to invalidate the
+huge PMD with pmdp_invalidate() instead of clearing it with
+pmdp_huge_clear_flush(), deferring pmdp_huge_get_and_clear() until after
+the dirty and reference count checks succeed.
+
+> Once the remaining VMA
+> links are removed, the folio's positive mapcount no longer guarantees a
+> live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
+> unprivileged user reproduces a KASAN use-after-free in
+> folio_lock_anon_vma_read().
 
 [Severity: Low]
-This fixes a bug introduced when pmd_mkinvalid() and pmd_present() started
-using _PAGE_PRESENT_INVALID without an arch-specific pmd_access_permitted().
-Should this include:
+Is the present-tense description of the use-after-free accurate at this
+commit?
 
-  Fixes: ddc1729b07cc ("LoongArch: Let pmd_present() return true when split=
-ting pmd")
+Commit 984c0700854e ("mm/rmap: don't discard lazyfree THPs at PMD level")
+already removed the sole call to unmap_huge_pmd_locked(), leaving
+__discard_anon_folio_pmd_locked() unused until a follow-up patch
+re-enables PMD-level lazyfree discard.  Mentioning that context would
+help reviewers and explain why Fixes and Cc: stable trailers are omitted.
+
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 716bcf6873656..72322bb86ff4f 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(struc=
+t vm_area_struct *vma,
+>  		return false;
+>  	}
+> =20
+> -	orig_pmd =3D pmdp_huge_clear_flush(vma, addr, pmdp);
+> +	orig_pmd =3D pmdp_invalidate(vma, addr, pmdp);
+> =20
+>  	/*
+>  	 * Syncing against concurrent GUP-fast:
+> -	 * - clear PMD; barrier; read refcount
+> +	 * - invalidate PMD; barrier; read refcount
+>  	 * - inc refcount; barrier; read PMD
+>  	 */
+>  	smp_mb();
+
+[Severity: High]
+Can switching to pmdp_invalidate() break GUP-fast synchronization on
+32-bit MIPS?
+
+On MIPS, pmd_mkinvalid() clears _PAGE_PRESENT, _PAGE_VALID, and
+_PAGE_DIRTY, leaving _PAGE_HUGE, _PAGE_WRITE, and PFN bits set.  Unlike
+64-bit MIPS, 32-bit MIPS pmd_present() in
+arch/mips/include/asm/pgtable-32.h only checks
+pmd_val(pmd) !=3D (unsigned long) invalid_pte_table and ignores
+_PAGE_PRESENT.  Because MIPS uses the generic pmd_access_permitted(),
+gup_fast_pmd_leaf() still treats the invalidated huge PMD as present and
+writable on 32-bit SMP kernels with THP and GUP-fast enabled:
+
+CPU0                                 CPU1
+__discard_anon_folio_pmd_locked()
+  pmdp_invalidate(vma, addr, pmdp)
+  smp_mb()
+  folio_ref_count() =3D=3D map_count + 1
+                                     gup_fast_pmd_leaf()
+                                       pmd_access_permitted() -> true
+                                       try_grab_folio_fast()  <-- pins folio
+                                       pmd_val() recheck passes
+  pmdp_huge_get_and_clear()
+  folio_remove_rmap_pmd()
+
+An O_DIRECT read racing against MADV_FREE reclaim can then pin and write
+to the detached folio while subsequent userspace accesses fault in a
+fresh zero page, causing silent data loss once PMD-level lazyfree
+discard is re-enabled.
+
+A prerequisite MIPS fix is needed before this change, either checking
+_PAGE_PRESENT for _PAGE_HUGE entries in 32-bit pmd_present() or defining
+a MIPS pmd_access_permitted() that requires _PAGE_PRESENT.
+
+> @@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct =
+vm_area_struct *vma,
+>  		return false;
+>  	}
+> =20
+> +	pmdp_huge_get_and_clear(mm, addr, pmdp);
+>  	folio_remove_rmap_pmd(folio, pmd_page(orig_pmd), vma);
+>  	zap_deposited_table(mm, pmdp);
+>  	add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
+
+[Severity: Medium]
+Does calling pmdp_huge_get_and_clear() after pmdp_invalidate() double
+flush_hash_hugepage() calls on PowerPC64 Hash MMU?
+
+On Book3S 64-bit Hash MMU, pmdp_invalidate() clears _PAGE_PRESENT and
+sets _PAGE_INVALID while leaving H_PAGE_HASHPTE set in *pmdp and leaving
+hpte_slot_array intact after running flush_hash_hugepage().  When
+pmdp_huge_get_and_clear() runs next, pmd_present(*pmdp) is still true
+due to _PAGE_INVALID, so hash__pmdp_huge_get_and_clear() calls
+hash__pmd_hugepage_update() before zeroing hpte_slot_array and runs a
+second full flush_hash_hugepage().
+
+This doubles the 16MB HPTE and TLB invalidations on every discarded
+lazyfree THP, adding redundant broadcast tlbie instructions with IRQs
+disabled or repeated H_BULK_REMOVE/H_BLOCK_REMOVE hypercalls on pSeries
+LPARs.
+
+[Severity: Medium]
+Does this also double synchronous SMP TLB cross-calls on sparc64?
+
+In __set_pmd_acct(), sparc64 checks !pmd_none(orig) and
+pmd_trans_huge(orig) without testing _PAGE_VALID.  Because
+try_to_unmap_one() does not activate lazy_mmu_mode, pmdp_invalidate()
+triggers two immediate flush_tsb_user_page() and smp_flush_tlb_page()
+cross-calls (one per REAL_HPAGE_SIZE half).  Clearing the invalidated
+PMD in pmdp_huge_get_and_clear() (or restoring orig_pmd on abort) then
+runs __set_pmd_acct() over the non-none invalidated entry and triggers
+two more flush_tsb_user_page() and smp_flush_tlb_page() cross-calls.
+
+Every lazyfree THP discard or abort on SMP sparc64 therefore pays 4
+synchronous TLB shootdown IPIs and mm->context.lock acquisitions instead
+of 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-anon_vma_u=
-af_fix-v2-0-3d4c746e8839@nvidia.com?part=3D4
+af_fix-v2-0-3d4c746e8839@nvidia.com?part=3D7
 
