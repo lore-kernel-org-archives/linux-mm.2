@@ -1,88 +1,157 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 561D8606A338
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:15:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8408C606A336
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:15:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mh0KkLSx
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=NLhcFNFh
 Received: by kanga.kvack.org (Postfix)
-	id 7CB136B05B7; Fri,  4 Dec 2026 23:15:15 -0500 (EST)
+	id 952BF6B05BC; Fri,  4 Dec 2026 23:15:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7A2486B05B8; Fri,  4 Dec 2026 23:15:15 -0500 (EST)
+	id 904786B05BD; Fri,  4 Dec 2026 23:15:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6B8186B05BC; Fri,  4 Dec 2026 23:15:15 -0500 (EST)
+	id 7CA6D6B05BE; Fri,  4 Dec 2026 23:15:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 474F06B05B7
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:15:15 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id C845F120263
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:15:14 +0000 (UTC)
-X-FDA: 85508614548.15.2AA2AD9
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 34C884000D
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:15:13 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mh0KkLSx;
-	spf=pass (imf12.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 4D2CF6B05BC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:15:58 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E4FD8A0138
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:15:57 +0000 (UTC)
+X-FDA: 85508616354.22.2C34E17
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 2752B140004
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:15:55 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="NLhcFN F";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf26.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796444113;
-	b=IuxG2q+040qMNm6PDjwId9BUcKGPxExTRG433CLHyL/I89PiJGhUavk6cRo6MnI5Q1HDGp
-	9FjVgX0UvJZcWCbUfe8o/DRq5xrlg2gaBS2ix3ZT36J9PLFItISwX/nMLKO2OfM08I/B17
-	OUXc9M9n22kOxsVwDXz0sJ1W+9w28tw=
+	t=1796444155;
+	b=ClfmXG6IDDW6Ltk+2kXnDJRbNGiJt6tbOkLUo1czrNu7sfFjFTLT5koMmcBihAm+sLoB7L
+	OSfcMi6E7160nNC3F1RhAsQqO0QurpHvhuV4tHIwoiITHk2fdxCy4AiXQruJJG+IFfO0ds
+	U3sxvqwNSmsHq7mdRVYKiDQ/wlQ6p2g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796444113;
+	s=arc-20220608; t=1796444155;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kV04ebAqQDf492LEluEptYXGevnJM3qgftikw2Dxp5s=;
-	b=mtVhvLoqTi80dIg94jQIquUdoXI6xEmKKeD814Z/xgDfcWbsvT8ABkgFoze7+S6pASGuJJ
-	9htlWzz2nw4LWiRxJwD2vB8gwRZTfJJ0+OMMubhxfMJPLinUmtDK2RwisbEdoeULLvUMoW
-	bqt6aBeVl7wFcuScDcOajk+LHVku8Ug=
+	bh=/P5ZHYIQnsE6FM/gC0SGjuEzm3umHytkfhXitzHlXD8=;
+	b=yPnvS0/dqvbMU6S9fZpdWnGTE8VvxC+O3MNMYejqavLGPvglysl3tCWtE6pimVv4Zv+45Y
+	WPWpak5CpThLOUhVPnFIYm7+yAi5Iw9f9IEX8RO5DQUMyuZFI/filTn4E5XlYqhttru5AR
+	arz/eXkT+lqtiRqdoU9VUlyrMW1dh2w=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mh0KkLSx;
-	spf=pass (imf12.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6A85B42A11;
-	Sat,  5 Dec 2026 04:15:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1D1A1F00936;
-	Sat,  5 Dec 2026 04:15:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444112;
-	bh=kV04ebAqQDf492LEluEptYXGevnJM3qgftikw2Dxp5s=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=mh0KkLSx50vLUjK888V6Ca8V65eSp4SaCFl2NY+rrXCU3lQL49McW2osTSl4/Ntnf
-	 chsU43Se6NU0w9hsMePNCeUyePFxGb/YkdUC3l2aeV0pws3qeZv0ihaGjdYFVP60sj
-	 3ta75FEuEM+e9o39rRQX+rbac5LUHOPxv0LNJGMdQy+rzzgKmPSmFzXNi1FuJsQjDm
-	 VeepGVCInU0kEuwQ1BHazxkgdc5X1002mFElgokmDJD/a0VkqcuJTuot0DhGUoYk2e
-	 UGZ6oDyb2+TsM3M6Q7IqG5Lqz0jrmJHL5qnnOhgTg4/LwNRAg8Cb9T4mXq2MpcoCUF
-	 pDcdlZ6EH0AJQ==
-Content-Type: multipart/mixed; boundary="===============7297389324384848130=="
+	imf26.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="NLhcFN F";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf26.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=/P5ZHYIQnsE6FM/gC0SGjuEzm3umHytkfhXitzHlXD8=; b=NLhcFN
+	FhsBjiII2HaTlvjAKk16wksSQExipQTkQuUG+A3PXrOpn+aR2tCANNTuDl2yMoWB8z6vUNQLS4Zon
+	jNEJ1r++MVoKA/cCfk39S3zf7+b5sPyEUPwQ26jXfZPfaa23sQyXzoG5OVyF+hBKcr8tArGFE9KLr
+	8D6VEUDFWjF13I6dtV3Q4PMm+HwKjZKuKaBmSuQ3CIgagMeOtf7iHoWPxWDofhX2GGXiZTxmgfED/
+	xBueyNwbvJ1AaLKcEW2a9ecvF2g1+vH2mrf7nsPzR7busZaMHDexiCng0gkLXS3PVuEXn5VHN77/D
+	Js69aabf+qByxe4cXdgENT2UkRmA==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZh9v-00000002fim-3qH6;
+	Sat, 05 Dec 2026 04:14:03 +0000
+Message-ID: <fe0edb109a0a24470896a0e694b64796ac1a5264.camel@surriel.com>
+Subject: Re: [PATCH v2 31/31] mm/migrate: use consistent folio locking logic
+From: Rik van Riel <riel@surriel.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
+ Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
+ Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
+ <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
+ Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
+ <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
+ <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
+ <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
+ <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
+ <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
+ <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
+ <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
+ <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
+ Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
+ Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
+ David Rientjes <rientjes@google.com>, Shakeel Butt	
+ <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
+ <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
+ <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
+ <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
+ Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
+ <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
+ <James.Bottomley@HansenPartnership.com>, Felix Kuehling
+ <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
+ <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
+ <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
+ Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
+ <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
+ <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
+ <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
+ <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
+ Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
+ <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
+ Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
+ <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>
+Date: Fri, 04 Dec 2026 23:14:03 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-31-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-31-9aad65727632@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <15fcad9eccb0b9759966c06ed0fa86761ee12394343897f5a94122355dbfaf90@mail.kernel.org>
-In-Reply-To: <20261205033951.1811578-2-hanchuanhua802@gmail.com>
-References: <20261205033951.1811578-2-hanchuanhua802@gmail.com>
-Subject: Re: [RFC PATCH 1/2] mm/mmap_lock: add try_lock_next_vma()
-From: bot+bpf-ci@kernel.org
-To: hanchuanhua802@gmail.com,surenb@google.com,ljs@kernel.org,liam@infradead.org,akpm@linux-foundation.org,yonghong.song@linux.dev,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
-Cc: hanchuanhua@xiaomi.com,vbabka@kernel.org,shakeel.butt@linux.dev,pfalcato@suse.de,david@kernel.org,jannh@google.com,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,baohua@kernel.org,linux-mm@kvack.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 04:15:09 +0000 (UTC)
+X-Stat-Signature: uipu5cey6wobjjqd1qioo8rb9x1yjjzb
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 34C884000D
-X-Stat-Signature: e1h8owr4qhk6pb17n3eahr7ahmnwjiah
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796444113-755650
-X-HE-Meta: U2FsdGVkX1+YPA57RpGzU3foQujezJJBnKAwdul7a3OyXdalyAvl0xSX4Xf1sKPTUN2lcdaQKX1KSbovro/H9AbL/IubS0qb9qMqeXsDEE3BiKB39djhYTw55AGq4+Xq3mxOZ+CLK0OQmzmuBuBaCLZKqShQXtCYxFePLQeVjiUb+wcSPALfq4q9wkiu0qgoCYBIyeQc702xPo/PPH6PGX0NO8FCIHJn1wo9AeuK8wqQZ+inqygCORN6sOPZs+zKwz0RHTeehgh1b8seOshf0TSs5Ibgo98sGiHVcemCmUQ+vpitr/huVIzHseetadJ7QXFXVFyXnOgHWs41o1ORucOob9MRy3xE1g0KcCeLGaghzPbZ2SjsWkc81eCjkzUJGFA7ZlQ0vteOe7yIROUni7/RmpSJH3/HAEcAw2Mzt2SqbUqa3d0ubAXTwPM+Y/BMVZhBx4G/X2O4jzHaQ3iVxdAcCw1pPFdLXB4ve1Ilh4aT2M/qcjX8Ud9y2KJL+BOfLJxpFKAy2G8Y6r853rWrDIRyeBJmOxtTuLVGlzGYVe3uwrAPquqsLvO1uPMqtJ2v174XSd9sQwX03LwIJ0nAKvTjB6iHfANsMNzkhnLFUWg98l26xjskLjLKiMcQ9N3+xZGRNQbW/7lwM9MjYu6AkK3LEsqzz+Fh2yns1KYIzs8r6LF5e0rCDMbYEZMjUZ5uu6zlS4nwUF9Wdoe99JcGIq9PQoOBaJb+H5prgDw72avhIcnWvitg0EgKKv1Vt6OpRQcqrjVoLZvveKNQOvoHeqWV14tWxI7Kqp3Q6WqMNfzZjtR7c6SaZCNRz5sRXQnNynqQO//L75PFHE7/o0UxVx1wRGKstJBNwo3OtFMiaQvflQEaoM7tCM6aQf/e2bd1Mc6/gq4We0qWtGsrRwgtmCRH4wgSSdq5LesoK5j8JPPXKN6tLT1C01pctn1k17ef86xDfIynQh+mXLXN/yf
- 54nAcRVb
- 2JAdMdJvR8Bp59h0eqi5cfIF5iGw//moCzjeIQQB6smGe3t+VUZYNNJY37QqLXCw1WjvBJwMUkY8HGUueqRb9FTxm+zE97LOPBiYaLwy0xupD3qC+FxhKapoFWFU46q6v8uD92E6trsvidEjiYXT6jU4zcn31YUtocOKEAkBHNmTxOpk5CVw6kEwK8VELw5E/5nU8Tm/7+SQTiq+hkOayfpXYTVCyXyB+dbc9+c7wttJUHEsry9mvBJD/3NK5zB+blMfD9unw25HUI9rIUuMXJriU3lNmyYJO2W2qPzAzeiFgYDguWOXcfTKN1ycUdFxwt0t6BNWicBAlboj0e7rrkFA1YW/iIIKqXTrON+ifoWYnpElLllk1QrllrM+7abnDxhh1d6fdMQrzGo1Vnv9W6fC5o+bTosGWgaCSs6fZE6iYaRiYPcb48m/SWg455US1g/YQ7Xe+GtonQnP1mho2P9f2QLVIkpB5MCMKWQaXE16ENQ/rrSZ0HuRZfWpy81dMZ4utS3i0TXn6bYvcr/ufssYnVK10/GXovE8tDCEbmDHNuyhJBBle+cONd1OWSsiG/+uXa15+nVEotMDI3cKg+CyUBlZr3qO27I1CYacCfVu/EZSRanObE42CP75Rnm01rUxXjv6HXKVGRwO7Y16ZA0I7BX6ShM06qXsg7ZKmUfCF8ybpw3Ob35bhrQNnCkY+pVU0xZhyTVF48TyZZ/w2g7CAP5QZJp3fP6Yu
+X-Rspamd-Queue-Id: 2752B140004
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796444155-191715
+X-HE-Meta: U2FsdGVkX1+h4xdVURglyIZxGJGFHtznlZC6rT2X8QSkB6bvG6XuO+Y2fXL2pQF3D1vg5B4DkBbewBC48Ja2Zk/LXNyK0R7RF7Cj+GmGegngmBSqsf3KheWt8EE5Bnd7Rrwa0R0MSeOmkgqpaxNrbZU1fXh+BeDwcnQpmzZ1My4fcZNp/ulUAoSp4lFmY/WRsaAVuqNeuuWLz/cJcmfBuTyPX46L3jxG9yuDHm+asnNla/xSUUDBfyqY+CG5b670/F3RXwk9XYhlhG1wH4SYnYW+8mnTaSoLMIx9N41PMjcxJ3on4qAJSakgvgbWz/y/8ZSlzRdIS8Gyl7K2ARwnkfIzPiVOz7SPtYkCCLF4BEiVXIapVWB8cANeaRcRPs2nO/wnJYuNcvwiXZoY+UEOdZSgX1dLRJlGzoqbshsxpA4zLK+Gayd19aHAfaz3y4Kx6f0U+HCNLkohxOrn44tvqi2R1efSSVY20emCyyJQuM691MgC51JWdDjfVw0zMT8EZwYJPbDSqPcFtOce9Y12ojPv6qqRtQNASkg4CAFjd5NufSK0KG6eaebYdZ9cZV6+dvJZwMLK+LeAgoEJvId6+EwUFyprXM1l4RAyFGuD+P0/e6KENDGIttcYF3VNR4LgDJlZ+rlqzQUlNzT259jY0szuQZVYmxN8A/GcJrxiRBm1jkH4eni7wVE2ygmROxCmks0osqNB8NRrlc8u8Y6sHgni3fpg5J/tskQLPPFph1W670GgWbp/6xr/5pxvrqALLRPAUCN20CtFsY30hvOgGMy9a1HW9ZHVXe9YRht78gSwcocdF7jVZpXMAPNJkDmWhCsVKd1pCn+RQW9dZEwye15GYBE0+UCu2J9KMbp5SUbSnMA94TIbhn2K2XMLcCVVjL5rL+8+WdceBu1Rid1b2xdunIg5b9tyKsPMl8BuI51T7GQnTBnHEo5VK5ZhjYgZp0+z1l8g/NH3Dvpn8wH
+ kY7O/Ydy
+ T/h/3scrvxoT1TzBmxHrq9lCxuFiMWiiZezRouzZVpbg6ewAefRTlKRiSH4gKZ9fhLwHoLPq3fBRkriB6CsGJgkXK2ODkGNttQrJWac42B82vHdMbmXC6YfMap2+frIC0cubJktns70nr11f21yNHFsnz8//mUN4beeIqTnlszNa17dRDvzU1rRHMbF+SvD8RybOHUEElf2vOKNI00tVGlEvCryOzb8GSImbJL9JBw5V57x96ELRkZA1pr+PuuPVnCQU5gbD4MqNhw7M79uSlG0Bkn7MsRCvkA6xH+0DT5ch+MuIGfpYaOycwsIDA5KvjOzW7GpxxUUzATpmxmygZBGMEScNJto3wVKWXRgUwLAGRSdqkuZfEGSS+KYTrJOd1b6nSLB3GsEvy05auc4fuy6VbhP89awmM51y7ClHFaqTsLAMYMMej5bDk6Jm5IYncHigu+ECkAizdXdZAl/gYX5xgkJfAXNh4N0nztHcud0vfykpDvY3sy3hRKP86MxE0faGhlh/H854B6r1O6hpKcyRtYgX2IR3FfB7fR+sHvfAiV5/WtNMxYUdWFF1OdSSKv9UF70o3qkfDdSr3/niYK7bAFmz7fxRsg7kS+UHnFMdKeZnd9R9z9DZTxiUyQOZWOHQUtjBiuRg54aNIJKGZ8Wg8LQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,78 +160,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7297389324384848130==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
+> migrate_folio_unmap() never blocks on the folio lock during direct
+> compaction to prevent deadlocks, as the allocating task might hold
+> that
+> folio lock itself. Further, in MIGRATE_SYNC_LIGHT mode, it does not
+> wait
+> for the folio lock of folios that are not uptodate, as that would
+> effectively wait for I/O.
+>=20
+> However, try_split_folio() blocks on the folio lock in any mode
+> except
+> MIGRATE_ASYNC. Consequently, a task that holds the folio lock of a
+> large
+> folio while allocating memory could deadlock when direct compaction
+> tries
+> splitting that very folio:
+>=20
+> =C2=A0=C2=A0=C2=A0 folio_lock(A)
+> =C2=A0=C2=A0=C2=A0 high-order allocation
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 direct compaction
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 migrate_pages_batch()
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 try_split_folio(A)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 folio_=
+lock(A)
+>=20
+> For example, shmem_swapin_folio() can call shmem_replace_folio() with
+> the folio lock of a large swapcache folio held, where it will try
+> allocating a folio of the same order. Some conditions make this
+> deadlock
+> currently impossible: direct compaction skips folios that are not
+> smaller than the requested order.
+>=20
+> There are no known cases where we could currently deadlock. But it
+> should be the right thing to do to make this locking logic consistent
+> in
+> migration code.
+>=20
+> Let's make it consistent by factoring the locking logic of
+> migrate_folio_unmap() out into migrate_try_lock_folio() and using it
+> in
+> try_split_folio() as well.
+>=20
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-> mm/mmap_lock: add try_lock_next_vma()
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-TL;DR: The changelog relies on commit 44926897b6c2 (mmdrop_async in
-vma_start_read()), which the tree may lack. If so, __mmdrop() could run inside
-the caller's RCU section, taking pgd_lock on x86; no worse than today.
-
->     mm/mmap_lock: add try_lock_next_vma()
->
->     lock_next_vma() iterates VMAs under RCU and read-locks each, falling
->     back to mmap_lock when a VMA cannot be locked or the tree may have
->     changed under the iterator, so that no VMA is missed. Some callers
->     cannot take mmap_lock, or would rather skip a VMA than wait for it:
->     the BPF task_vma iterator can run in contexts that cannot sleep, and
->     open-codes such a loop on top of lock_vma_under_rcu().
->     Add try_lock_next_vma(), a variant of lock_next_vma() that never takes
->     mmap_lock. It continues a VMA iterator up to an end address, and
->     skips a VMA whose lock cannot be taken. A VMA being modified
->     concurrently may therefore be missed.
->     It read-locks the VMA found by the iterator directly with
->     vma_start_read(), instead of looking it up again from the root of the
->     tree, as lock_vma_under_rcu() does. vma_start_read() leaves the RCU
->     read side critical section on failure, so take a nested one around it,
->     and the caller's stays held. If the VMA has been reused by another mm,
->     vma_start_read() drops that mm with mmdrop_async() since
->     commit 44926897b6c2 ("mm/vma: drop mm asynchronously in
->     vma_start_read()"), so its failure path no longer runs __mmdrop() and
->     takes no lock such as pgd_lock. try_lock_next_vma() can therefore be
->     called in the caller's RCU read side critical section, in which the
->     iterator stays valid across calls.
-
-The changelog says that vma_start_read() drops the other mm with
-mmdrop_async() since commit 44926897b6c2, so that its failure path no
-longer runs __mmdrop() or takes pgd_lock.
-
-Is that commit in the tree this series applies to?  It is not an ancestor of
-this patch or of the end of the series, and the failure path of
-vma_start_read() still reads:
-
-	/* __mmdrop() is a heavy operation, do it after dropping RCU lock. */
-	rcu_read_unlock();
-	mmgrab(other_mm);
-	vma_refcount_put(vma);
-	mmdrop(other_mm);
-
-If the VMA found by vma_find() was freed and reused by another mm, can this
-call chain still run on x86?
-
-try_lock_next_vma() -> vma_start_read() -> mmdrop(other_mm) -> __mmdrop()
--> mm_free_pgd() -> pgd_free() -> pgd_dtor() -> spin_lock(&pgd_lock)
-
-With the nested rcu_read_lock() in try_lock_next_vma(), that __mmdrop()
-would then run inside the caller's RCU read side critical section, which
-the comment above was written to avoid.
-
-This doesn't look worse than what bpf_iter_task_vma_find_next() does today
-through lock_vma_under_rcu(), but the changelog describes behavior the base
-tree does not have, and no later patch in the series adds it.
-
-Should the cover letter or changelog state that the series depends on
-44926897b6c2, or should the series wait until that commit is in the target
-tree?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47475600323
---===============7297389324384848130==--
+--=20
+All Rights Reversed.
 
