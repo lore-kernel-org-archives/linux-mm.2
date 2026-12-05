@@ -1,77 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B415606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:42:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B030606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpOnr/mZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaVS8H0V
 Received: by kanga.kvack.org (Postfix)
-	id C057A6B05B5; Sat,  5 Dec 2026 12:42:17 -0500 (EST)
+	id 690266B05B1; Sat,  5 Dec 2026 12:46:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BDC5B6B05BA; Sat,  5 Dec 2026 12:42:17 -0500 (EST)
+	id 6673D6B05B3; Sat,  5 Dec 2026 12:46:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AF25C6B05BE; Sat,  5 Dec 2026 12:42:17 -0500 (EST)
+	id 5561E6B05B9; Sat,  5 Dec 2026 12:46:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7DCA96B05B5
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:42:17 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6289E1A059D
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:42:14 +0000 (UTC)
-X-FDA: 85510648188.15.DC1901F
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 91C98180005
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:42:12 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="QpOnr/mZ";
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 29D676B05B1
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:46:16 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 76CD8140649
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:46:15 +0000 (UTC)
+X-FDA: 85510658310.17.AFA75B8
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf23.hostedemail.com (Postfix) with ESMTP id BECBF14000C
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:46:13 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XaVS8H0V;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796492532;
-	b=QAAOPnCtEodxd3TOQ7L5OKaI7Mps798oPCPczN4GUHf92n9kiXvyH+l8yQnD6dTXJUG8Kv
-	H+zbfayYJzixCVVULA5kSCPhrim9a/kwCsgotc7HYT933AToitgiKLjPw2sEN8QLJrpkXX
-	F0npsfqvBPGTL3u3boB9GWaUxvbrJ/k=
+	t=1796492773;
+	b=yPM4vh/4lvRoQsfkSjSaxC0Y77oZjUVcNKVxbBMLjErl7RW0p6xiEFgMt85vdzfOr1xlit
+	O1SEbN97cy9DlkxSdzCxAfcp8NGyY97Dd6kJgUzPnoLNF7ICM+JnTyd1e0jrzqArvTE1q1
+	NxYMsitgNzww2YFREivEV5QaxSFhgPg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796492532;
+	s=arc-20220608; t=1796492773;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jZt9j7SzbzRkX1W4F7ZP2hUOppGOtdSbS9SgDY0VoTw=;
-	b=7WzrBiaMnYvQnLKb9p+D6TCj21v5/Kukv/iIBRaYDesxHt6AX1sy7KcfL+k3Vt+NcPMggM
-	jtfUcVIwXY1eLv5MNfhZJ2n+UAQKUQGFT5V46tUNqDFqTk4zYxZVMPWBMf88r1bAbYxk7U
-	0zAG9n1Bec7We+0PTPlXl291M4qXink=
+	bh=ZFvot92EMbO3RA7zQYbR193IRqmnDgI3LD23rsA0Gug=;
+	b=Xmc/QQ39jUT6tkHJAAgt4U+f3+nu7GaiQRkjo7KQqN/tAW/mju9hb4yMcMFbKN8sIr1plq
+	p+ZExIjwxBLg7tR+t9Opvw0BhfZsNtbdWcgBfr0OwDvF/LFclqrOWbmYV5V5nMXXjIJ6Bl
+	8z7T8sBUKy2NJe8Gz2zmNvW8X3TS1zs=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="QpOnr/mZ";
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XaVS8H0V;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BF2F8449EE;
-	Sat,  5 Dec 2026 17:42:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED3B01F0092B;
-	Sat,  5 Dec 2026 17:42:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 36462611C2;
+	Sat,  5 Dec 2026 17:46:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4761F0092B;
+	Sat,  5 Dec 2026 17:46:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796492531;
-	bh=jZt9j7SzbzRkX1W4F7ZP2hUOppGOtdSbS9SgDY0VoTw=;
+	s=k20260515; t=1796492772;
+	bh=ZFvot92EMbO3RA7zQYbR193IRqmnDgI3LD23rsA0Gug=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=QpOnr/mZw/aPfbU0Bte7Phwtqqw7wClcaB9YK5TLcFnxDej0KzlkaX9YZz3AWeiyf
-	 ae/RQi04HlEKixNVzmfnNqAhHPendRh2OK+7HTf8yFEbx72BAD/RAfbELpdiUmEXmD
-	 NyzvmZwioi4+OXG2ljQHLJ5UFlUyCslZUI39GeJDQOpmL6OgXg8judYNamyu1FM5SO
-	 Au5944oPyXwLtfI45W9d66mRiWTadkzMDp2sU3SEBhc9B2eV21wxpexknxfqrkmLZf
-	 YNWmKLzJjp8s2EgzyUvyp4Zmf1OeF7OQZl1aUzHdIl+DD/9Y8kXZgHvu5tE5MEKEIw
-	 Wt8gHicCKATeg==
-Message-ID: <af628b36-422e-4c06-b5af-cc96fb827556@kernel.org>
-Date: Sat, 5 Dec 2026 18:42:06 +0100
+	b=XaVS8H0Vw7hf3zrK2Kxw8RLqvB2Os19jUQecBLrWjMMf1RQJz29s8lCEGYenAK6Gb
+	 VtEf/LtaL3cP+THs38wJrpymi0ulKZPgYaqltAc/bUeOYTfTazObzXpieWbXi2YOvi
+	 msFkYB9H3ov6Q+RJsEx8fap+n9kdQB882EAVFsPD9t7YqSIb+cuSf8ijNDtml/ud/n
+	 m5y7Kk4sjGv3fvipJGzRDgiO3X44hghLQ/GsOZRXWMw/VpChoyYvdJXVYXr17V992K
+	 VlKsdkORhip8wCLXPGb24w9lDXqQKYaPqvbhCGWN0FNdUxu69LoLz6QnCFEa8RBsO6
+	 ssdCG4jdvraLw==
+Message-ID: <d5e378be-f8b2-4b0a-91a9-23e1ab78b8f7@kernel.org>
+Date: Sat, 5 Dec 2026 18:46:00 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/shmem: don't allocate the replacement folio with
- the folio locked
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org
-References: <20261205165318.114891-1-azpijr@gmail.com>
+Subject: Re: [PATCH v4] mm/ksm: prevent zero-page remapping during
+ ksmd-triggered THP splits
+To: "Nico Pache (Red Hat)" <nico.pache@linux.dev>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Cc: Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>, Yu Zhao <yuzhao@google.com>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Usama Arif <usamaarif642@gmail.com>, aarcange@redhat.com
+References: <20261204-b4-ksm_fixv2-v4-1-c5053d804e00@linux.dev>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -118,22 +129,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261205165318.114891-1-azpijr@gmail.com>
+In-Reply-To: <20261204-b4-ksm_fixv2-v4-1-c5053d804e00@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 91C98180005
+X-Rspamd-Queue-Id: BECBF14000C
+X-Stat-Signature: 5zijjyp7mndwtmjxxwtdzbowbhei44z6
 X-Rspam-User:
-X-Stat-Signature: txdoka481guw19dyyi8bwz3ma5bxs4e4
 X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1796492532-418547
-X-HE-Meta: U2FsdGVkX1+fbtVtpMbwvCtHjzxwFW+lnHjymgHDONm/9qbBH6q9vFO7xUUOQdebkK4Jaodb0QWXhxzm2xdNx2YFZS3VLon5X03f0MbX3ORVA3QoUgbnoY6lbkTGcDRGdHMDb8j7T3pMbyyeTGeAGqw3zmXiIqB7Mlmlbc9xHX7NomyG33pbX/CIEW78you0Ap3dxCXGWP4duzCg+4lTW2eibh5xIV8wU+7DLdN5Mcz/SQM8UBksUP07lJtCh6rgHjAz85L9E1BRlYdmC7+GAEcD90htGVbW0YHkgQwqCkq3XvecYXYLOVEyGk6RMECcOtuVuUPRLkaff5o1roiSFLejavLdi226qMGZLX1xCSiNkY/ieiHJR1tzZCz6D7HL64e7/d+Vl5gSIAKUG0BUtrgD239tRoRVF02CfguGz/VHFyAIeGYicz2EQvDI3JTvcfmAmc0dt8RRJ41RhY+LiUHGy5hW1cpESqaDrh51IRNZZcnATHZFd7bGi7ISKwHYWR4MzFZGoKS7wXAlNfI3v9Burd38iAKE8CKhDZaa3uPuvPwntX7v7C5m0ysde2yW89QpxkgwO1Ov2PCUW0hA/7FMigQr1JLYo9ScJ3P/ZANWVwmALRPUu+H0aTH6+ErJJ3u373lmZ1b383wKU4TMaqR+1p+vMWMhjqC6Q7koPuKAoJ+G2kXzgP/5f28WmpqGG9yiDQ55IgG4RgQry8CdHbWatV8vaUjULsK1LYJ/aYc4dpeSzlAPeP4Qux9M28VryiaiGLCZurztdzL1pH3KJMrTa0GsaJ8i6VYi3+xkpppLm5zdxJ9hihRRANyAsLF5ZOE2Y5NdCT2BeqKq0mXQuLHP+YFUdjTe0gNmG2MuPgUOYflJ2nd+EuR4FDfSHXIeQViMFKSQLTUw0TNtXBhcJhkUyRu2cI2XpC0r3HCfPIhwXiHNwNPnCSbwiFTctp224AGOCgx9xJwnJSXmW6/
- QKik0n9w
- 0nn4Nj+uZO3qJF8uOWwEdgIsBH5YU+ZRMGikgEd/DiOb9CBrL/HhjyExXBEvmX7Rq35X7RtTCQJ5xVHU296PMMr27GArIeemwwb56gAr5SFt9RRVGxyt7S5cCyyqLnxUOrPkWJKXOvvio0FOJbX2rVRnORSOimkvYoQzxGlulX5HZfrH2q/5DadLvc7u35mgWzuyzLlMqFVcMhEKcdViHhh4kCeQmlW+5PnJcZHMmSe4tD4vXN/qGPeVEI1cOk4MwT+kNAuj0NpZUkxW/9DdSfT2HacRFqF5AILalPE+qF4sT9pI9Gzsqsbg6gkc16zXlcTw5KGSwZk8Uj1PsvPp5M5tgo5iY/JKwMwNI7d1DY/wuV7a4UJtjhKNDFcgJxP/Ej1fNt0ruoTfp1hAccwOA5mQchWYJlN5BehtRYGfTXCy0sEIbucgIKV2HH4kk5X0R46deCvbLNZjxEM/398x1lIAXtTOQCuZo/zp1kzhp9vm1mLJFPrgHtFVWwDTtZIIzO3NSRBJo6oN2KqBQSyIbEw3JnQ==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796492773-529576
+X-HE-Meta: U2FsdGVkX18b4FeB1aakeqJQgNgsJN0l3StS9zWlErfWaemhVdP0oryhUZCcHE5A57pTS7prFYEm+bCajo9ZvX3qYWpsy0MkkEwD0q65xfr8CdfzVCJBr7Vhl1mdO6PcqNjb2RfE1RAPGvJgfot2MBDMl4oOOw2kSIfWmxebDBZ1yTCqU+L9axb/RnEWgNYWGpAf9aZNQRFKOwSl3SZjQLImuVubjESxIqtCDoQKDohw9Rq6qCJ2BRLJU4SJb3ZZAbUyjoE68CMcFpvyZ+8e8a+p8TAeIwq8BpONp6vYxznxR4O/57s0yjwNZVHiVtPSaf78/tj9Cu7N6IZx0NvPmi0/BHdbaJu3/2+y/nh9OV5g9m9lv5MC460G4Nb6jErz/JAo1F2n3Q8sxFjs45QUWQ//ulpkvL4WdO9BOT75ynjxYvL2O/J8nvLay71H17Enn1U62OLrgCo88iyt5sEqSddjmd7T8WGt4QSykRrrCLhDYczQb8AD2UVUU/xK+MxW+nwIhQwm/GvI8Sh9xmkyqa2JcCoXnNtSl0svwfiqDyka3C+aPPA0wVZada0HcMnGkJMbebKZOwIvfJHd4y/8LVkcpN3+U08Gt4KxU3Y5Xp7599MbWG0x/SgeEPtGsiUZzV9rWOH373feUXMEg1Q9l5pNtBxzHt/qEsJRBH7oAxMEQzQvX9MHLAze2j6QO6ASy806FQH4lzJcEF5XmxXv7EcszPkoVo6tDCNoBkzO1v/wv5X6TY5uwzZOOYsD2fAJ594qiy73C0Er0rahVim/Ny3+BtyJbhPnIN3h4zqDui4zpTUN7SOomstHPs3wyZH8pxG9X2y4XkHGYunT/0SXBd8ss7i/CcpEPnh/DbaiMKxflHA4VWHQ/nv4rMqR42T47L+UwWQmK0ERu07umBoa8Xpz2BmmML4NAhJlA/Dfdk03MS8rmF//9DhjiRFjgGJpMgce5sI50TGzM5NJSuT
+ oiXCSYyM
+ 55+czNmJnSLXbwCr5JG8bdLnzMJpC0qlwQX9F50g1a1nt6TXuZ7tFM8Iyx34ffv7uvO3w8EXk1s8MWeuUnT3PNUANgdVZlA6lJlwZyLd3GX+q5rpbZHgo4kvWIQKkorHka2Tc+8vviKaKt5fRHYA/vZJm3+hKwLEZ4SpUsJXeb4Euk0rtkwTy0Unu+yLyyK4NLKFYuj0UAzpiVtMBsOeNiFBHbrWhD1VSHM9Rx1Xh8BcG8fLb1EdljYkRYqPml+rdCyT/E59ZBZ7R9pldAtwAx5RNgZUnBGST+hyihCgqR2bIy1tNJderAvKRpzAQoOV1XG72vqHFt0DflNLyYKww5ZPNVFhNdAzQUld9hjRxQG/gEYMmt6qD3O537hrJKrNdRJNUtZcmFtFi5WYKYxK8TEn43yiHCKWyQkh3OcN30aH5tMnpX8o0+HIHOiXUCA3BoGTNlKsOf7PUJ8lXxVqJQdVlC77vE5gz8mCSRI5nyg6Qojhq3H4sDJJl8qKpiHubM/XISoV38U/4Kds2JrtOVghEbvVSZch/5hEjSANPN0wx2oHsfquyoytuJHTQBZYBIYqXeMazroKMSSXHh8qqzZPAlrivP5PUI+8H
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,68 +153,121 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/5/26 17:53, Jose A. Perez de Azpillaga wrote:
-> shmem_swapin_folio() allocates the replacement for a swapcache folio in
-> the wrong zone while holding the folio lock, usually with __GFP_FS.
+On 12/5/26 03:57, Nico Pache (Red Hat) wrote:
+> Since commit b1f202060afe ("mm: remap unused subpages to shared zeropage
+> when splitting isolated thp"), splitting an anonymous THP remaps all
+> zero-filled subpages to the shared zeropage via TTU_USE_SHARED_ZEROPAGE.
+> This flag is set unconditionally for every anonymous folio split,
+> including splits triggered by KSM.
 > 
-> The zone check doesn't need the lock, so allocate the replacement before
-> locking the folio. The folio can't be split in the meantime, since we
-> hold a reference to it.
+> When KSM is enabled with THP=always, this causes two regressions:
 > 
-> If the allocation fails, shmem_swapin_folio() still returns -ENOMEM
-> after the swap entry checks.
+> 1. use_zero_pages=1: KSM calls try_to_merge_one_page() which triggers
+>    split_huge_page(). The split remaps all 512 zero-filled subpages to
+>    the shared zeropage at once, freeing the entire 2MB THP when KSM only
+>    intended to process a single 4KB page. This bypasses KSM's
+>    pages_to_scan rate limiting, causing ~1GB to be freed almost
+>    instantly.
 > 
-> Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
-> Link: https://lore.kernel.org/c45c8b8c-0ccc-4e0e-898f-039f84fe1e56@kernel.org
-> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-
-Thanks, this looks pretty good :)
-
-
-> +
-> +static void shmem_replace_folio(struct folio **foliop, struct folio *new)
-> +{
-> +	struct swap_cluster_info *ci;
-> +	struct folio *old = *foliop;
-> +	swp_entry_t entry = old->swap;
-> +	int nr_pages = folio_nr_pages(old);
-
-I assume this could be const.
-
->  
->  	folio_ref_add(new, nr_pages);
->  	folio_copy(new, old);
-> @@ -2427,7 +2427,6 @@ static int shmem_replace_folio(struct folio **foliop, gfp_t gfp,
->  	 * cache.
->  	 */
->  	folio_put_refs(old, nr_pages + 1);
-> -	return error;
+> 2. use_zero_pages=0: The same split side-effect occurs through the
+>    stable/unstable tree merge paths. Each pages_to_scan iteration
+>    triggers an expensive split_huge_page() that silently frees 2MB,
+>    while the scanner wastes cycles on tree searches for zero-filled
+>    pages that were already freed as a side-effect.
+> 
+> Introduce current_is_ksmd(), to check if the current task is the KSM
+> thread. Use it in try_to_map_unused_to_zeropage() to skip zero-page
+> remapping when the split is triggered by ksmd. Allow remapping during
+> reclaim running in ksmd's context.
+> 
+> Fixes: b1f202060afe ("mm: remap unused subpages to shared zeropage when splitting isolated thp")
+> Signed-off-by: Nico Pache (Red Hat) <nico.pache@linux.dev>
+> ---
+> This patch fixes a bug in KSM where the pages_to_scan limit is
+> bypassed and the policy (use_zero_pages) is ignored.
+> 
+> Commit b1f202060afe ("mm: remap unused subpages to shared zeropage when
+> splitting isolated thp") added zero-page remapping when an anonymous
+> folio is split, including splits triggered by KSM.
+> 
+> Skip zero-page remapping when ksmd triggers the split, while allowing
+> remapping during reclaim running in ksmd's context.
+> 
+> Changes in v4:
+> - wrap the check in unlikely() 
+> 
+> V3: https://lore.kernel.org/all/20261122-b4-ksm_fixv2-v3-1-f78ea7779746@linux.dev
+> V2: https://lore.kernel.org/all/20261025-b4-ksm_fixv2-v2-0-8b61ad0491f1@linux.dev
+> V1: https://lore.kernel.org/all/20260609114619.144416-1-npache@redhat.com/
+> RFC: https://lore.kernel.org/all/20260508170509.640851-1-npache@redhat.com/
+> ---
+>  include/linux/ksm.h | 6 ++++++
+>  mm/ksm.c            | 5 +++++
+>  mm/migrate.c        | 8 ++++++++
+>  3 files changed, 19 insertions(+)
+> 
+> diff --git a/include/linux/ksm.h b/include/linux/ksm.h
+> index a0d358a1feb6..23c8e9f60118 100644
+> --- a/include/linux/ksm.h
+> +++ b/include/linux/ksm.h
+> @@ -17,6 +17,7 @@
+>  #ifdef CONFIG_KSM
+>  int ksm_madvise(struct vm_area_struct *vma, unsigned long start,
+>  		unsigned long end, int advice, vm_flags_t *vm_flags);
+> +bool current_is_ksmd(void);
+>  vma_flags_t ksm_vma_flags(struct mm_struct *mm, const struct file *file,
+>  			  vma_flags_t vma_flags);
+>  int ksm_enable_merge_any(struct mm_struct *mm);
+> @@ -144,6 +145,11 @@ static inline int ksm_madvise(struct vm_area_struct *vma, unsigned long start,
+>  	return 0;
 >  }
 >  
->  static void shmem_set_folio_swapin_error(struct inode *inode, pgoff_t index,
-> @@ -2546,9 +2545,10 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
->  	swp_entry_t swap;
->  	softleaf_t index_entry;
->  	struct swap_info_struct *si;
-> -	struct folio *folio = NULL;
-> +	struct folio *folio = NULL, *new = NULL;
->  	int error, nr_pages, order;
->  	pgoff_t offset;
-> +	bool replace;
+> +static inline bool current_is_ksmd(void)
+> +{
+> +	return false;
+> +}
+> +
+>  static inline struct folio *ksm_might_need_to_copy(struct folio *folio,
+>  		struct page *page, struct vm_area_struct *vma, unsigned long addr)
+>  {
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index d24b129932bf..60656b05419a 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -2873,6 +2873,11 @@ static int ksm_scan_thread(void *nothing)
+>  	return 0;
+>  }
 >  
->  	VM_BUG_ON(!*foliop || !xa_is_value(*foliop));
->  	index_entry = radix_to_swp_entry(*foliop);
-> @@ -2637,6 +2637,10 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
->  		index = round_down(index, nr_pages);
->  	}
+> +bool current_is_ksmd(void)
+> +{
+> +	return kthread_func(current) == ksm_scan_thread;
+> +}
+> +
+>  static bool __ksm_should_add_vma(const struct file *file, vma_flags_t vma_flags)
+>  {
+>  	if (vma_flags_test(&vma_flags, VMA_MERGEABLE_BIT))
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 7841968dd1f5..29cbb8aecc01 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -305,6 +305,14 @@ static bool try_to_map_unused_to_zeropage(struct page_vma_mapped_walk *pvmw,
+>  	if (PageCompound(page) || PageHWPoison(page))
+>  		return false;
 >  
-> +	replace = shmem_should_replace_folio(folio, gfp);
+> +	/*
+> +	 * When a split is triggered by KSM, let KSM take care of scanning for
+> +	 * and deduplicating the shared zeropage. Reclaim in the ksmd context
+> +	 * should still be able to reclaim zero-filled pages.
+> +	 */
+> +	if (unlikely(current_is_ksmd() && !current->reclaim_state))
+> +		return false;
 
-Could we calculate this above and make it const?
+I think I'll reverse both checks when applying.
 
-I'll wait for Baolin's review before applying :)
+I don't think we want to CC stable, right?
 
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+
 
 -- 
 Cheers,
