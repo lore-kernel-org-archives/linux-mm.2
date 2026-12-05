@@ -1,104 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F686606A32D
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61C3E606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:47:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nywWmkft
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GUVwWhit
 Received: by kanga.kvack.org (Postfix)
-	id 6A02A6B00EF; Fri,  4 Dec 2026 23:39:20 -0500 (EST)
+	id 3A66D6B05B4; Fri,  4 Dec 2026 23:47:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 62B276B05B3; Fri,  4 Dec 2026 23:39:20 -0500 (EST)
+	id 356FC6B05B5; Fri,  4 Dec 2026 23:47:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4CAF36B05B4; Fri,  4 Dec 2026 23:39:20 -0500 (EST)
+	id 26D876B05B6; Fri,  4 Dec 2026 23:47:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 0F40D6B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:39:20 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 81F3C120116
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:39:19 +0000 (UTC)
-X-FDA: 85508675238.30.D0CBC92
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 927E6180003
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:39:17 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nywWmkft;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B57816B05B4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:47:49 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id AD7631A058D
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:47:47 +0000 (UTC)
+X-FDA: 85508696574.22.B3D8904
+Received: from mta1.migadu.com (out-97.mta1.migadu.com [95.215.58.97])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 9C9F380007
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:47:45 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=GUVwWhit;
+	spf=pass (imf30.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.97 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796445557;
-	b=OEQJmaJfga/cFwYdS01vgb7lZrivcoe7flyAgxtZME1PNRROco7XbhJNz7K/rhhob2/3aX
-	ANGNK1i/e7c4HsX0OMdlVCi5ZbsDwxRkXC/HdlR8/i4/uyLE9APbOSiZxwCun4xChtDVlC
-	3WDRJ8WlkFb2k2CYzBJzltQk08Fkr10=
+	t=1796446066;
+	b=jlVtmmGkTQSS6k2V8WA4af68ogz2iFOO0I3owdVmrYenNqNj9qsTcFKbkpI8RcO3euwOgt
+	9VN6kuI9p+3kG09HBPclyyhgKcfoC4r7k3/SASw8un6S0pQHO7FJqfGX/NUibK6WsdfiAz
+	U79DVcPOpSPq43qftoxOIEmTlRO9IL0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796445557;
+	s=arc-20220608; t=1796446066;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UQJush2NVEgGqIB4IZiDnRLAR1v29kKG4h0Io3bwQM4=;
-	b=KACo4ra+AkJC9EQH6yOTutKKg7gOWJjmcv3OMUUcD0xvzuE7DNSlmEUSmxN/jgMBOWfI7q
-	Pt8ba2PfepclzFwytL9ixbF1kllxeDN4ymZi/flywJouQ8220udmlqL5t+XSbWGIN8isMo
-	Xa45iR4UpDk+jqw4KGxkTbOrXabANec=
+	bh=4PaQuSZnE+42tj2yjB6bC+bUCHWGLCQ4ADztVYX6XSk=;
+	b=g8X6//YV8g92w/4y6hw7G50ovN1aaZchqvBLEMTTaTf8q+lDS6Zu7GwnIq4eqHDmfSnDgn
+	eQvB8dQMy2AjIVHXnoDtsD5GUpdYKaTSeIT4sjLAh++Sg3txpwiyexuZejlem51QJgOo71
+	f2fxJxgTow+p3bWHHsk63pBaZFQsZ0o=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nywWmkft;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 10B3E61B3B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:39:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2E61F00A14
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:39:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796445556;
-	bh=UQJush2NVEgGqIB4IZiDnRLAR1v29kKG4h0Io3bwQM4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nywWmkft9BQGg7qwWu3MiFqtaeePflVPZvxRG04ZK5JmPZYaYhk5cKjcui2lncd8N
-	 QMYnrYWRsXm2yp9h0ukJfNMEFV7e2RrbkT6nmdo7NXjsrtWt4SzfrC61aT0BQ2Pr+H
-	 hi3A261ufQwnU6fmQh1BeEHxGCmY4a0h8C/9DFyV8a7kwsp+MzLRz1HrMqLk069dX3
-	 DFOwktqRf6zsYpnIwLjo0b7ZY4oNFaS2iSWS2z6QomXNlTPSlZhyjrah6iv+CHVdD/
-	 jru2HiLSuWraoBe+tmw7GVfiDo/3iJHOJq4wWYa7Lty4ir6j7nuLQFXT/T7pbFoqeR
-	 +P5UxVgcMCMSQ==
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94960131b30so146801485a.0
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 20:39:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFT79feov8Z/ojQEeliktQBB8BiuFJZcPN9Ym61gkVRH9UeipmhYW0jZWsrWP7LAlwoHP/fwPCn+Q==@kvack.org
-X-Gm-Message-State: APuU4Z+Ee28HtWjIhtMiLl89ODEuz4nWN/ihIxdQJ84RDMZ/1ZGQ7rKj
-	kNP74fMoBctvkG+k8RwaGsKLngZLxI0TrM8+Y8+5ZTMQgl8cSjM8QoRMF44mBoII9UO0zQqXUv0
-	7wq2KORIzzCJzQHNfgn5I3y0+6C9p7jE=
-X-Received: by 2002:a05:620a:880c:b0:947:1d0a:c8b2 with SMTP id
- af79cd13be357-94a82e01369mr653099185a.45.1796445556094; Fri, 04 Dec 2026
- 20:39:16 -0800 (PST)
+	imf30.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=GUVwWhit;
+	spf=pass (imf30.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.97 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=BKICsEHMzChydgQDoP3iDniT4oGisoRFzVJ+i3X5FBY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796446064; v=1; x=1797050864;
+ b=GUVwWhitT4NUsQgwCmjjSseIU8JRyYSbJFDFojpSf5BIQRDh+wrvx23C2zya3KjBCQEvUTv1
+ EvawjsSwgOqIvzI2Tua+0m6NewMbALfOSjSTNOVO/BXZDiItPxNot00YFIuIT60pGAoFvsTK/yp
+ mRq5QLsRs77s4jlsBpUb5gMo=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 56c307d52ceba04b;
+	Sat, 05 Dec 2026 04:47:44 +0000
+X-Mizu-Trace-ID: 56c307d52ceba04b
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261205031449.319131-1-albin_yang@163.com>
-In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
-From: Barry Song <baohua@kernel.org>
-Date: Sat, 5 Dec 2026 12:39:05 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xTKF3v2d2Cq5EXOwtBBZHF1josShYa4OG93ZJRQwCKuQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qVvBOXdvKsoS_svFCpYTZixUQTN4zGqEfx45fRHeTSik5XpGV1LSfSzxc
-Message-ID: <CAGsJ_4xTKF3v2d2Cq5EXOwtBBZHF1josShYa4OG93ZJRQwCKuQ@mail.gmail.com>
-Subject: Re: [PATCH v3] mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
-To: albin_yang@163.com
-Cc: akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com, 
-	nphamcs@gmail.com, baoquan.he@linux.dev, youngjun.park@lge.com, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, albinwyang@tencent.com, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 4/7] mm/sparse-vmemmap: support PMD mappings spanning
+ sections
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <sashiko-outbox-251033@kernel.org>
+Date: Sat, 5 Dec 2026 12:47:24 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ David Hildenbrand <david@kernel.org>,
+ Michael Ellerman <mpe@ellerman.id.au>,
+ Ritesh Harjani <ritesh.list@gmail.com>,
+ "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+ Pavithra Prakash <pavrampu@linux.ibm.com>,
+ Lance Yang <lance.yang@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>,
+ linux-mm@kvack.org,
+ Chris Down <chris@chrisdown.name>
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam04
+Message-Id: <0E9804EE-AFDB-4FA0-8107-1348A4A0FEC0@linux.dev>
+References: <20261205032627.4745-1-songmuchun@bytedance.com>
+ <20261205032627.4745-5-songmuchun@bytedance.com>
+ <sashiko-outbox-251033@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Stat-Signature: jsc7a9smf3mp4tgywp8oao6yssnwhsb7
 X-Rspam-User:
-X-Rspamd-Queue-Id: 927E6180003
-X-Stat-Signature: 73c7eegiuygn5g691n5mxijucrrtuwia
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796445557-875823
-X-HE-Meta: U2FsdGVkX1+jqxdFxz9EZhrduBEk/poUyrMqA/apSFyJoNDdKHgavJLLBL46KE298Gt5e2VWX+GYBK2WMb3pUllUzBaJycY7HzcJgcMAardt29j6VU7iyJzrcB5q2jzG0Vp7g8yhJzUDf3gu+EI84hPKKeuREw5em42O5OYObFwObo7Q+zuVcZvzUaswfh8jufp3Bakqq//eVJDlIljlaC8Bg9qYQokA6Zf01t+Ar3b9TaUhqJaQObB1ZWR2CZ+FHcC0AgujgBY+UhOdHSAn3lYdGsvu76HNv3bgtBN0mrX5iOr52OBroGQbYHvIUvr9BfuPHbrRoFIZuuQSWQYlEI+PS8SZsSbzp8qniI9RzIABsdxHPQWqRjyERjeYcrcn9Ze9C3S0zBPTc8MSTx6W1XsCdTbo1IEoKg20AyDXbETlJCuahlFTXucPJNk1fefnxT64SFOwuZFY3OtOjwGkAwp/SdsfMk6oIVxTvyhGnHH4h19sb+NqcEq25rDaJHVuC0BerBSkmkutJFbBqt+tc+OinEtMjK00KLfWcUbV0kG9J4ljUh1bSpaMiRSngkprYL39NC4jRDYVEZDfPTJYM4nmrcBEKoqnDccwoFalRVGLZQKfFlsP9MlolgBjZysHWs+nmSTbUZjgzUQqlNPHAOtxICcS8vio98MiiCRwVlGWtCfs9pYRA1vjhw+8tUm0Va0vPp18vvvHZme7xnSvVJ0vIaEeMTqsLug4GSbKCl4Xo1B+PbrDyUsT0JY0g0jEwR0+PBXrqkxpA/f3AvIu4Dy+VDbH3f7TMJzb5PSHFhoJb2+udQBn0C7hUwX+B7yZkh288xYsUeikA9hi1Wyq7DkepGUYmbHbzrxL2MawA0AdLBgwqtjAtXn/v66xu1gHj3VHGVVNek3jVitQll8XFPJPe0OrUuO/LP8WxOhEhlQ7I2pNXveetXwlSNUd3ARQVehdulwFeiYtOH7PKsw
- 465lTJrE
- LxfwZPTIwDlyjb/LaoxaSxncL+RwXM4K30ptcEv105FXB/QkONpMCNu8lWKUImpkFT/vZjK8Iyr2YwkAuSS8yannqCQM9SYW5IuogPijEEO98gjSZWdxPPB+VKzh4n7Ikiswj7rU9iEWwlZ7nIR3+Rg79bnl9cgKk43/PVwIOUzr34mtTOyMGTbpW9+BTFWvebYI/QV7KtkpD7i0007FS8e5FEdrypVW44RhLlRm4C9FhTn1Ep9QWuhJAaCTcg5FNZ3elPjtsZllPrSrivq/8bd+11Z6iYqAxJn30Ptdl81mGVC8DgqV3iMk/A6+AX9esfHq4a6eIgH6eiB18KGPITp6j0ur+tcmxORp8n6fmg280Yj5OauGUnDH92Ftr4QSxAFOJvYbgXuRRKHHghSreEa0eMp/Lv9WBSlmHLoxDjyE/mLAWud8pxMhKlbia5gT36/DPCqPFBh2rfICaX2zxECP59B4mUX+2bovMX2ouAv3a/cwX3uHFJbnQnv4x0flrEyPUoFOWehSaWEV7qaAbAm+ZGt/ERbxjoKbTpRgx7aQvVUD9UR5SAAIAkpo4dn2fS4wuWa6+jYtKGujn+7C/Pq2tYWmTfZqPcYLeCQU7xwED/37le+M1ctF5PA==
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 9C9F380007
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796446065-855624
+X-HE-Meta: U2FsdGVkX1+d9PRSkyCB0KAZ2kWJsmrn3+FfFEyAPmgh+SLLBX1cSZQrdMTe4wGSRX2LEoVnjj5rQKVKOH375JGcyx6448EwcfkfE0LsXdZtc8FM5EM2XErJbKtQ0VdAA65/nBgLkk04e5o3G1dbn+BUwEuU+KJs6keO4GCXB3061K+wEcTma3/anuY82dzF6qtC7DDDIfr/kq1O6QkOcEuzNFQft5QYp4aWmOX8nbWkswYjT9rxjTNEWh7N04k9r0/KyNMuKElgaGuzlzMBa3iSw78x3UXvSNxY3PRFj1U2m9LHyIJ2CTsekpe1Cq0wl2juzg64Sjbcmn/A8iUUjHXc6lngy4PjaZC2LWDBZ2e7Za+3Hcf8mdZB3fP556KNGKASiVbZoIckB8SHrG7z3qGXoyIYjyrj7oV1yJYqLKpk6lp3VxhtiYIYfHkdOLXDOqBMeSbGqXsEj/Z5xrRCKn0/MH34OdlkpjGvdKW/+qivzwR+rgRlLLMsQrx/LStvpX3Vl8kBJF1nKbeEsqvJRll1TPVZ4LvHOwPNM3h2LGYa4g/OcH8D1DgGjmclgwnkd1dzc5c+ltHexIzlxAa7EZiPLYbYG7rUuxUWxjENB+Pex4oxEacHkjVpsY0qoEEmHHm05vakd7X7ycSIjFPOW/NQTBATqZYlkoEezIk74MJRgw3L3H5aFlDhrws3SFzm2U379RZveNbdxcKY0mYSSmeAah7X8TTeuz45tBnXMwUe9WzmKA5GQNhgjVy+dwQ781mLJgJdE8XJjlmHsRxXJy37j3EBUZwzpL3+O5MlgR0gGGTwvsBYlsvMw2kE6zpT/iIx/A/AMlz/SXF2I83K/aFGW9kRfXUh9ksJpO54b5bpbWjsIp4n13rTatSbQ/mqnRwuD4UDhY4eF1Fpkjz84C0iwmfagpUN+PKbAERtIgXp4jbaQxq019qpVDPPdeINzTIxxlSlRmO2k+MwB2g
+ WYMCb0+e
+ peZvnXOIbsdDnOiAEZCwveoGdKpXaMO4Fv0iUe+qKQ9zt+a1Lw6OErgTqGtu+aUyGQSeBWX8pIfRGFXbcVAv4C0Tv6Pv9gnjOd/r2NyCfPt6aiWSigT2JXA++CNXtzI3bIl71YdxIzG7O2Jt51mnhMwg33LGZBGQn9E3kuN+VDuqsbqolH3weWO98h+Q9NS7/Z1Jt2cw2EGdMj74qmA5F9hjNRH9DY3T3EF1kLFJRaNTL8maUy7N8k6rElIOJoazhvFtHvzVlXTrqf+PnSv2bugCQrzzgHorGNnQzGcPDDUJ4txzbTymBuJnVo7RmvRm3kk5G1Wg4jNvincdfd97HexbQsBGC5HX83DhsbzQGn+ViZEfhPXFVrP5G5Z217U+JFotvwoZLO6gdYoSAmIk0LXKhxGHb9HeeGyhPUX4IcyW8OoeD9vddnXhSUykDUfAJwSlJ5OSabE4s+7ErT1lk6n58Fzr6TybUjZ7pgsfXaSD6HSqham19Gp02RrAuhETE4x+x4UilwTpqunOkbgSW4dm0PUkPtPEooUK0W8SMbxGugSb+cYOtJYuhz7H/1uIjsnny+QCvmUWx3e6NaN4tszGG0J0EkqBEckR7wRIzro6WKY1nTTUGfxt5kyh4HfBukyIGQo19nAicDA3dc9+Sgt5IxA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,114 +109,114 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 5, 2026 at 11:15=E2=80=AFAM <albin_yang@163.com> wrote:
->
-> From: Wei Yang <albinwyang@tencent.com>
->
-> swap_sync_discard() walks swap_active_head and, for every device, drops
-> and re-takes the global swap_lock and does a get/put_swap_device()
-> round trip.  A device without SWP_PAGE_DISCARD can never make this
-> function return true, because swap_do_scheduled_discard() is only
-> reached under that flag.  For such devices all of that work is pure
-> overhead.
->
-> Skip them without dropping swap_lock.  A skipped device cannot affect
-> ret or any global state, so folio_alloc_swap() behaves identically.
-> Holding the lock keeps 'next' on the list (plist_del() takes the same
-> lock), so the plist_node_empty() re-check below is unnecessary here;
-> visited devices still unlock/relock and re-validate as before.
-> The inner check after spin_unlock() is redundant, so drop it as well.
->
-> We backported the upstream swap sync-discard changes into our 6.6-based
-> kernel.  LTP/stress-ng swap stress testing then drove swap 100% full
-> and triggered a hung_task panic: the vmcore showed 17 of 256 CPUs
-> spinning on swap_lock here, with 25 active devices and none carrying
-> SWP_PAGE_DISCARD, while the mmap_read_lock holder starved on block
-> tags.
->
-> With swap full, each failed folio_alloc_swap() on an order-0,
-> non-swapcache folio walks all N devices, costing 1+N+N+1 global
-> swap_lock operations plus N get/put round trips.  The walk is over
-> swap_active_head, so an empty avail list no longer lets it exit early.
-> The same code is present in current mainline.
->
-> Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
-> swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
-> 100% full), unpatched vs patched:
->
->   folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
->   allocations in 30s         916,734   ->  6,216,609  (6.8x)
->   per-page                   30.2 us   ->  4.0 us     (7.6x)
->   spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
->
-> The per-allocation cost used to grow linearly with the device count
-> and is now independent of it.
->
-> Semantics are unchanged: swap stayed 100% full in both runs, so
-> allocation outcomes were identical, and swap_do_scheduled_discard()
-> had 0 hits.  A separate test with 25 no-flag devices plus one enabled
-> with --discard=3Dpages confirmed that flag-bearing devices still take
-> the original path: swap_do_scheduled_discard() was called once per
-> folio_alloc_swap() call, with no hung tasks or regression.
->
-> Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is r=
-emoved during discard")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wei Yang <albinwyang@tencent.com>
-> ---
-> Changes in v3:
->   - Drop the now-redundant inner SWP_PAGE_DISCARD check (Youngjun Park)
->
-> v2: https://lore.kernel.org/r/20261204024446.3612318-1-albin_yang@163.com
-> v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
->
->  mm/swapfile.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 226230dda0aa..89abc9e09b27 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
->         spin_lock(&swap_lock);
->  start_over:
->         plist_for_each_entry_safe(si, next, &swap_active_head, list) {
-> +               if (!(si->flags & SWP_PAGE_DISCARD))
-> +                       continue;
->                 spin_unlock(&swap_lock);
->                 if (get_swap_device_info(si)) {
-> -                       if (si->flags & SWP_PAGE_DISCARD)
-> -                               ret =3D swap_do_scheduled_discard(si);
 
-We drop swap_lock here, so in theory, a concurrent swapoff could
-clear si->flags:
 
-SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
-{
-        ...
-        spin_lock(&swap_lock);
-        p->flags =3D 0;
-        spin_unlock(&swap_lock);
-        ...
-}
-
-A subsequent swapon could then reuse the same si through
-alloc_swap_info(), with a different SWP_PAGE_DISCARD setting.
-
-However, this should still be safe. Even if we end up making an
-unnecessary call to swap_do_scheduled_discard(), the discard list
-should be empty, and list_empty(&si->discard_clusters) should
-prevent any actual discard operation.
-
-Overall, the patch looks good to me.
-
-Reviewed-by: Barry Song <baohua@kernel.org>
-
-> +                       ret =3D swap_do_scheduled_discard(si);
->                         put_swap_device(si);
->                 }
->                 if (ret)
+> On Dec 5, 2026, at 12:01, sashiko-bot@kernel.org wrote:
+>=20
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: vmemmap_populate_hugepages() omits section size in
+>  existing-PMD guard
 > --
-> 2.43.7
->
+>=20
+> commit 55f747691766c81eafac3af7d218b9f6c570e480
+> Author: Muchun Song <muchun.song@linux.dev>
+>=20
+> mm/sparse-vmemmap: support PMD mappings spanning sections
+>=20
+> This commit updates vmemmap_populate_hugepages() to reuse an existing
+> PMD vmemmap mapping for an HVO-capable section and disable HVO on that
+> section, warning and returning -EOPNOTSUPP only when the section's
+> compound page size is at least PMD_SIZE / sizeof(struct page).
+>=20
+>> diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+>> index 9bcde4f695232..2dc0b3533c3e6 100644
+>> --- a/mm/sparse-vmemmap.c
+>> +++ b/mm/sparse-vmemmap.c
+>=20
+> [ ... ]
+>=20
+>> @@ -492,8 +492,23 @@ int __meminit =
+vmemmap_populate_hugepages(unsigned long start, unsigned long end,
+>> 				return -ENOMEM;
+>> 			}
+>> 		} else if (vmemmap_check_pmd(pmd, node, addr, next)) {
+>> -			if =
+(WARN_ON_ONCE(section_vmemmap_optimizable(ms)))
+>> +			unsigned long nr_pages =3D 1UL << =
+section_compound_order(ms);
+>> +
+>> +			/*
+>> +			 * A naturally aligned HVO compound page =
+covering a full
+>> +			 * PMD-sized vmemmap range cannot share that =
+range with
+>> +			 * a neighboring section. An existing PMD =
+mapping is
+>> +			 * therefore unexpected.
+>> +			 */
+>> +			if (WARN_ON_ONCE(nr_pages >=3D PMD_SIZE / =
+sizeof(struct page)))
+>> 				return -EOPNOTSUPP;
+>> +
+>> +			/*
+>> +			 * A PMD mapping from a neighboring section may =
+also cover
+>> +			 * this section. Reuse its ordinary vmemmap =
+backing and
+>> +			 * disable HVO.
+>> +			 */
+>> +			section_set_compound_order(ms, 0);
+>> 			continue;
+>> 		}
+>=20
+> [Severity: Medium]
+> Should this check also reject an existing PMD mapping when the section
+> itself is at least PMD-sized?
+>=20
+> An HVO-capable section is always section-aligned, so when
+> PAGES_PER_SECTION >=3D PMD_SIZE / sizeof(struct page) it owns one or =
+more
+> complete PMDs and cannot share one with a neighboring section.
+>=20
+> On x86-64 (SECTION_SIZE_BITS =3D 27), a 2 MiB device-dax mapping has
+> nr_pages =3D 512, which is smaller than PMD_SIZE / sizeof(struct =
+page).
+> An unexpected leftover PMD therefore bypasses WARN_ON_ONCE() and
+> -EOPNOTSUPP and silently disables HVO instead.
+
+This is expected behavior. Because continuing won't introduce any =
+issues.
+Why not keep going?
+
+>=20
+> On a multi-PMD section (such as 128-byte struct page on x86-64), an
+> earlier PMD can already be populated via
+> vmemmap_optimizable_pte_populate() with PAGE_KERNEL_RO shared tail =
+PTEs.
+
+False positive. Struct page cannot be 128-byte.
+
+>=20
+> If a later PMD in the same section hits section_set_compound_order(ms, =
+0),
+> sparse_add_section() and memmap_init_compound_page() treat the whole
+> section as non-HVO and write to those read-only tail pages, causing a
+> kernel write fault.
+>=20
+> Checking section_vmemmap_optimizable(ms) together with
+> max(nr_pages, PAGES_PER_SECTION) >=3D PMD_SIZE / sizeof(struct page) =
+would
+> reject unexpected PMDs on full-PMD and multi-PMD sections while =
+keeping
+> non-HVO subsection reuse working.
+
+So I don't need to do anything.
+
+>=20
+> --=20
+> Sashiko AI review =C2=B7 =
+https://sashiko.dev/#/patchset/20261205032627.4745-1-songmuchun@bytedance.=
+com?part=3D4
+
 
