@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7039B606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:02:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13CAC606A330
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:02:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SItcknwH
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9BdDFtH
 Received: by kanga.kvack.org (Postfix)
-	id 42B076B05C2; Fri,  4 Dec 2026 23:02:25 -0500 (EST)
+	id F01116B05C4; Fri,  4 Dec 2026 23:02:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4024E6B05C3; Fri,  4 Dec 2026 23:02:25 -0500 (EST)
+	id ED83C6B05C5; Fri,  4 Dec 2026 23:02:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3408B6B05C4; Fri,  4 Dec 2026 23:02:25 -0500 (EST)
+	id E151B6B05C6; Fri,  4 Dec 2026 23:02:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id E8F5A6B05C2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:02:24 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 45772120270
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:24 +0000 (UTC)
-X-FDA: 85508582208.13.F8776C4
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id B19C480010
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:22 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=SItcknwH;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 9E9286B05C4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:02:33 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 787E9C02A1
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:32 +0000 (UTC)
+X-FDA: 85508582544.10.A5ECA51
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf06.hostedemail.com (Postfix) with ESMTP id E403B18000F
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:30 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=l9BdDFtH;
+	spf=pass (imf06.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796443342;
-	b=6iEhQGnjRfZclQqyW24MTxwb/b5q5Omn4QHby1EOvLVZxSsAywHGQM3Mt6c7YMa6Gv1Zjb
-	Ra00tszOTOO3GMVGse9H+awgF+2RkMm0pCPxwpzKGP0kOtBLOTEjC8Z6KwJ0jus0x9B4B3
-	16h6//2iKO3zShZmk158eC5WupRieJk=
+	t=1796443351;
+	b=dtWhm758cTHsvpWvIT+w5vYPNZifoPtjj3CQxDrED+9cMMnVdCEpovQBtROpIo/VRmU2Ia
+	+rtqluDkYNOXN0Ji0tLEsGvw7cCck3MkEOCV7inV4yQDaGCH2z/fAri/MN9tf7e/62nOCz
+	AGYnpqwF9ichpm89nxHu2OuJux2v0T0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796443342;
+	s=arc-20220608; t=1796443351;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ce2YWfnNrqm/Fb+i31YRQalsDq9zawwc4ATLBW8zv5U=;
-	b=fsa0ZAwGGl/QOg32x974SEDeRjrgNrgEQr7m+elg7o40ujXw35M4BQ/rn/H9wHrd7P9sPp
-	7o/OozYFBeyDn8BkVi4vQTNBwHTt91j4PzLgu1Fbydgj9zXGm1i2Tq99Y984cPkeGW6jfH
-	0TPLghOnFjzrf1t35w0aR1zpAQggE+k=
+	bh=M08IlqyETf7rzIglDC/pDdY3CJI2WfWIQmF5F71I0SM=;
+	b=SkBS/9cEORtTMjF8x5qYckw0axZrujr8VypsKY+edEmRBekF9PoIKytkbVhWfdI5pq29bl
+	J0AeIK4c6clq+Qkp90FZQf86qzO4f6IdUlxZyr9SO0YWZBd88tT4hO/t0Zt3ccd2ddksI+
+	e6u5LpNtRi9dEV2d2rG3U60gKpLPwf0=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=SItcknwH;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	imf06.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=l9BdDFtH;
+	spf=pass (imf06.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ECA36440BB;
-	Sat,  5 Dec 2026 04:02:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528F41F00A14;
-	Sat,  5 Dec 2026 04:02:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6BC036182E;
+	Sat,  5 Dec 2026 04:02:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87CB31F00936;
+	Sat,  5 Dec 2026 04:02:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443341;
-	bh=Ce2YWfnNrqm/Fb+i31YRQalsDq9zawwc4ATLBW8zv5U=;
+	s=k20260515; t=1796443350;
+	bh=M08IlqyETf7rzIglDC/pDdY3CJI2WfWIQmF5F71I0SM=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=SItcknwHikqakHKEu5fUqSTV0fOu4Y59+FreTr2fQLg8+7ytwA/3MT6XoOfeAcYRz
-	 WyIKhSyDX8b7uRYV3P7J4kWf2Cu+V45mPtesHetVIZtqtNRg1573VePiBKRkg0S2PT
-	 vKfuIL+sphTFVRAvoyujzy0Xwo9B8qyVoraqfcD/9AkK73BH64AVgXPeqcRbBt+l+y
-	 c3BQEXvi3y4tiPezDWJ6trKGELW0yhkftd4lLfG3chpEteALS2ZYjKF2xYkmf0OnuQ
-	 iU8rvM/WOwL298E5JoXPXdqJjCQambZErWgqrMIf0X3KoUKRQR3L1P/HAt71NEa05X
-	 r44IdRQqX5iVQ==
-Content-Type: multipart/mixed; boundary="===============2721074207364235698=="
+	b=l9BdDFtHLkha+vX8O2NzYdQUcTJ7MP+0ZsB3A+k3cbI3f6JV9BWIpIgE8CJoQAL9Z
+	 QzWGYd6/H4el9yN9FcXT065SPH0JaJ+k0HNXWFmPUFMmJwjgjIB1TDE/f106uWjHMO
+	 hRp2XWDXTo/xkgCQ6YVBJQiIFZJrP2UyKkHkfjmEtXL4RmTCBGbdvhWN9ZCUyPLgzf
+	 UODXvTg7GMvBd/lsG7VnIbZHEFJChxq1KRavz8dbze5tXRbTzg69QO/zgjLeTVwny7
+	 135PK0ZWuntVIbBP003w84k5ssydzIx7mdcqAcvbfi2zM1mR1IMCeKDCvEy5T16KFs
+	 vPPdIBl6Ka5mw==
+Content-Type: multipart/mixed; boundary="===============2596976776024200306=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <9cfea1e9e9863ed370abcbaef8b4e28c3daf810eebf6dc4c8c54a09a99c27853@mail.kernel.org>
-In-Reply-To: <20261205032633.1702772-18-jarkko@kernel.org>
-References: <20261205032633.1702772-18-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v10 17/28] signal: Support run fds in pidfd_send_signal()
+Message-Id: <deb3eea29fe95c62e2e3a0dc1fb12e54069adaba2ab511c0b28222a3aab9b398@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-22-jarkko@kernel.org>
+References: <20261205032633.1702772-22-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 21/28] ipc/mqueue: Implement ->set_run() fs_context operation
 From: bot+bpf-ci@kernel.org
 To: jarkko@kernel.org,fsdevel@vger.kernel.org
 Cc: jarkko@kernel.org, bpf@vger.kernel.org,
@@ -101,19 +101,19 @@ Cc: jarkko@kernel.org, bpf@vger.kernel.org,
 	ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
 	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev,
 	mason@kernel.org, ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 04:02:15 +0000 (UTC)
-X-Stat-Signature: d57ax7qa7kd6zthnckua1qc76nahi54d
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Date: Sat,  5 Dec 2026 04:02:23 +0000 (UTC)
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: B19C480010
-X-HE-Tag: 1796443342-981853
-X-HE-Meta: U2FsdGVkX1/WF73UYfi9t9aHQqxkqxNqerNDvKL8oq7uAY+OknCL2V3KNlDkLo5uJUV4WwaiTuxG8zESavU5JXRHBOi5zCiTQSoSLoQ0I321oEXMlGkAXodxjjphvUqs15tryDfD5K3lYtG4ND2umaYxiVsQDWX0oYdE734OKnMyabe+3VT4QMc2+WtJslIkxrvi+uGfWx14VgxWgBnhiZuxe5NyHj3p/IzyEZ0aIb+FDrIQS8sU5D27HUOWuEifqfJ/ylt5eQpPPS0h/qjvd9e3LukeRMgW2CYYehu0dK7OMXhIoADN8vJUjbS8Cbdo8NA+FVSoONXLJbWsOqOgi4Xs5PfjNbEi+djSl3Axb5vCq57T5W4I5SDig+GDLPSJPHyt1Uloccew53aO3Rzhhy7HsEv5VSyvLolGjBlYF9Un0tuuoVjfVzH7TwQWF4Lu+y1fChngXfNDexSdDRJoxRpChS4O71/hEcbIPS8MDfhi03cqHMoUhX4qMaQP+EFrzxIrimNqDJL29yD7//bEbHuVih8dpLeyxqUTzFft2+aZQUJsWc3OYsqApjNY0JNqI3CEfOnlB0KhcbICjlemjazGBCm6k0QBBdH4c+cseocIk4ek9rZcgaH6aaBmF9LouU8e5sMdt4Kc2NKf6PhUhQzpiuCdg2JL3MtIx88LkCmnPbIKi5SIvqVp9dxpRfSGHNyh2MAYUzKEvIdpgrBARcVJ8AktpilvA2G6uh6zWaISK1GeBoihiVta/5FxqrqKmcM3aoSVhOgIVDzWLj+NjjXReoYW2IMhkMKrBDGXXh8Duux7bcl90YRTdqher4d7mh+2+G0tuZ6VYX7oJ36lM8Vdxem2IRwQM2mnE+6hawBm4n4gHZRPvXCM1H4PPoExbcDLja1L45BiTVaGSeWBBk3/84BnxLU8grQjKBllmxFnWn6YpZzKauuoOx6+mPmxgdbcliaL+7+uCkxyAvf
- 5thaFhqd
- omymO2LImK6lgdDFBMdh8RFxaj4dljdTJ/h0a74fcXpEx+AhvO8ZToFcIXPIoO0Grd/6ATVqBfUsVSfBlsLSNsiqiY97YHd1+mNAC4DS6ITaEwpJlU6ZxlG12XpKo8DLm9fYRw751W5iCHbSWOXaM3rZcXqCRnLZ17gOWobE8Bzi0thVy6iK1FOceacHRXsthgz+UCk9XLFVZOmpYx/5Rbi8+3N1NwyyInVT/Cgps68CkEi+0aLrsNjtq+zGADUn3SgOQgzVZ6lwTTvLVXj5aG5iEMfeABMFpa2rnMKxSbP7h/Uk4YphavX1EY/1GA24oQD289Pt7g3HxEet/fQn3udrAhcb3+G6SRAGN2Gy+gHBBwwwJracC0WD53Q5LyUh7ZGCQJZZkTQ6y56721ay7kOTsSCb+x2OKg5qLsMqq7FYHe5O7MgviDL4BHFig99WgyiGQmrMdeQhyz4OF5IpUZViHGfsFBNtc5ItlX4Ri+f3inkPRY3ieU+qCCXG2B+freIPDYTW414VTNu5umahIacHXU5Hue2cAKXzeqg1G5k+7vNxGp2klNJo9N1HAVdkAnncK2/hBHfZBEi8lB8MQ3q4EVIP8niW7YUOrC2hxDASEaEN1lZoqHdZXeW5s3LhnzbSe2+Z8EryESypj9G+rBmfzoRUM08N+FT76vZjRvTWX0W/tOiJqlzwDq6IcFOYqVFGG3Qi/t5esD4T/dwflatElWr8h2h/zXmE+GQx6o1v4XuWK+ZFIWcKB8S6imB91UHJa+xBKiu7DLhHp4/+N2tqvVw==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: E403B18000F
+X-Stat-Signature: ecg6jadt9dhat1kcm6yrx9891sq3y1y7
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796443350-374555
+X-HE-Meta: U2FsdGVkX18UgmdygMsW+9319DxGwRX3Qf+RBYRmcav+zKbOQz9NMMNTZk+aqwGhftUNV9QZ6BQMwK2bRWjx4tXzzS9FxDbmRx3A9t4TUiFFi+fnxNUn56Wbj6ejAIRxi52iijwqPFZxvzM6fwyoMjXAJ7XwM45Lna0JL/tnbNS3sz6BT5JFnDgYvIXtvTETOtd1kpyzfnxm9bTj9Pd8VN73JJ+3VQQHfl9ayFmuHhsXvHKiVAoawvliWRR9kU/AMJYt5Ip7k+goo3AqFg1fmMFAuH/uKdfYBZnA7EfOhb/y+VN7Yhrwrjc3JP2xOpb2zXOUb0a1OLXa71ruQ9GX99dvEDxPzUDts+d1ZPwMbjv5oJ734D9DyBCQuAY8FlL6U77pfb8EJBd3DyBNQHNsxURd5ykf4HknzesWNnE8oDKJFWAIx215tg+6zEvY+51gxaFsi6hFfxstab3QrkxzF6iKlWHKFR0m9bmH914kXXsm5hF1oAgGDPZZp6s/6uj/dc6KDYahyPNdfW4F8Hsfkxm+AFNmZ4jYR5OI4HAuCBhOq1GPwOhntkKohxtNMEJKdhjG2HKQF/3//2O79Gwev1Acug4kRO6Y/dZf7UDYKT0UQtYYpf1O1A4yreHyGPlJe7Z41esbSfL8rJwsC3a5An5rNXQeLnlr8uL1WBDDsi0S8azfhPlDxb8LVnGgh0UKjvJPnF3lwQdxpLDRgRi3cwI7aiJxC49jQc/v3RNke4PkWzsRXpaUOC2NGNMKezIqpI2fmF88IWl66HRXy8DGX2EU1PqfCXv8JbLfxLbyQ1B/IruQSxK48UIO6YR1cWFvGvgUTKjiW9DzPdTlefzJjscxnyl9ddb8wwri+13MFhb3nDkISFun2a6aEVhZiWFaQSufWckChftTVZEAh20Z6YlKIAjXap8OwVH2Aa/aiqOGoRFxbVlV2unvkjyeep6fCWfUE+K6/KTcO7Q9+LK
+ mKHLint7
+ aHYMk5mlyf2gsqXshSebigAVGbKAGCiSw3x/ybnNsJKQAqsqQS8YY9nQgL9vjxwFGTI+lcyBADLQnAaSqpB43pATUTpYkoVwhP8a3NIQM+/cWIn4M9EyxozwI+ebQUQ6m/ALe9rMc9b0RY+LvLOJeXT6bxWysTW6564b7BD/HqkVnVvsu6HyxSL3e8wKZqQ3la1m3Y6HBMIQSjlWicH+sFjihOUDiU1+BsCpu0hxwz1D563dgsD6MKm2hQt5zK1AjzifxJ/uyNSX4Y7PsIvux1Gd/TfR79SzthvDKIO76JBMasP6VlvDaPEsNA7M+4lR/DI3F7atHNPVecXb+4UPy76v/BfD8HMyEnsYab4HmKNoa7fsPKhVCDg12KDcPVJc9aWXlbgFNcWHFD/niEXb0qQ9CO+pv6UelR0vwOWPvdyqgVGTGljhfa4SBIg+2pWcaz1USBBCXzr871crqRoA3XElwVtsYf375mSDscALb1jsKqtpzav0YsMQ8LNKmqeMsP/I2DjvBMte3sLUoWSyuWHCLQrGqpmSvn6h1U3L5uRsDoBURjoswT7PgziYaqUklJFuJRpGopdoT68+KtnrjCrU0VE2EtcqZdXXImnxTvrZPFYwYJtc+wsSihFNig4nOpMa/V8EZHWWgkdWIEyo4Spni8HfHgPsynSECWwEQjwVSgskExpixM38TjJjob9amD46F9PqDxJlPqMDrySEEYKoflzEWsLDVfJoEp1ZP4USWU3feOMPGH22lrtkfZvD3jvOm5zhA8VLLaGc03iQf/Yo9hQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,58 +122,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2721074207364235698==
+--===============2596976776024200306==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> signal: Support run fds in pidfd_send_signal()
+> ipc/mqueue: Implement ->set_run() fs_context operation
 
-TL;DR: Nits only in runfd_send_signal(): the sig < 0 check is redundant with
-valid_signal(), and the any_other flag duplicates other_err.
+TL;DR: Commit message only: mqueue_init_fs_context() now skips IPC namespace
+capture on reconfigure (fspick, remount) without saying so, and the new
+comment is confusing. Not a bug.
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
+>     ipc/mqueue: Implement ->set_run() fs_context operation
+>
+>     mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
+>     fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
+>     delegated by FSCONFIG_SET_RUN and leaving the context bound to the
+>     caller's IPC namespace.
+>     Wire up mqueue_set_run() to switch ctx->ipc_ns to the target
+>     run's IPC namespace, update fc->user_ns to match, and mark mqueue
+>     with FS_RUN_MOUNT.
+>     Co-developed-by: David Howells <dhowells@redhat.com>
+>     Signed-off-by: David Howells <dhowells@redhat.com>
+>     Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ ... ]
-
-> +int runfd_send_signal(struct file *file, int sig,
-> +		      struct siginfo __user *info, unsigned int flags)
-> +{
-> +	struct run *run = file->private_data;
-> +	struct pid_namespace *pid_ns = run->ns->pid_ns_for_children;
-> +	bool any_success = false;
-> +	bool any_other = false;
-> +	bool any_perm = false;
-> +	int other_err = 0;
-> +	struct pid *pid;
-> +	int nr;
-> +
-> +	if (info || flags || sig < 0 || !valid_signal(sig))
-> +		return -EINVAL;
-
-This isn't a bug, but is the sig < 0 test needed here?  valid_signal() takes
-an unsigned long, so it already rejects negative values.
+> diff --git a/ipc/mqueue.c b/ipc/mqueue.c
+> --- a/ipc/mqueue.c
+> +++ b/ipc/mqueue.c
 
 [ ... ]
 
-> +			} else if (err != -ESRCH && !any_other) {
-> +				any_other = true;
-> +				other_err = err;
-> +			}
-> +		}
-> +		read_unlock(&tasklist_lock);
+> @@ -453,9 +468,16 @@ static int mqueue_init_fs_context(struct fs_context *fc)
+>  	if (!ctx)
+>  		return -ENOMEM;
+>  
+> -	ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
+> -	put_user_ns(fc->user_ns);
+> -	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
+> +	/*
+> +	 * Reconfiguration keeps the superblock's user namespace and does not
+> +	 * use ctx->ipc_ns, which put_ipc_ns() could be tearing down via
+> +	 * sb->s_fs_info.
+> +	 */
+> +	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE) {
+> +		ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
+> +		put_user_ns(fc->user_ns);
+> +		fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
 > +	}
-> +
-> +	if (any_success)
-> +		return 0;
-> +	if (any_other)
-> +		return other_err;
+>  	fc->fs_private = ctx;
+>  	fc->ops = &mqueue_fs_context_ops;
+>  	return 0;
 
-This isn't a bug, but could other_err stand on its own here (!other_err in
-the loop and if (other_err) return other_err;)?  any_other is only set
-together with a non-zero other_err, so it carries the same information.
+This isn't a bug, but the changelog only describes the new ->set_run()
+operation and the FS_RUN_MOUNT flag.  It doesn't mention that
+mqueue_init_fs_context() now skips capturing the IPC namespace and
+overriding fc->user_ns when fc->purpose == FS_CONTEXT_FOR_RECONFIGURE.
+
+That change applies to every fspick() and remount of mqueue, and to the
+re-initialisation done after fsmount(), not only to run-bound contexts.
+For those paths ctx->ipc_ns is now NULL, and fc->user_ns stays as the
+superblock's user namespace.
+
+The new comment is also hard to follow.  It says ctx->ipc_ns is something
+put_ipc_ns() "could be tearing down via sb->s_fs_info", but neither the old
+nor the new code reads sb->s_fs_info here.
+
+Could the changelog say why the FS_CONTEXT_FOR_RECONFIGURE case is now
+skipped, and could the comment be reworded to say that, unlike proc, mqueue
+does not take the superblock's IPC namespace from sb->s_fs_info?  Or would
+this hunk be better as a separate patch?
 
 
 ---
@@ -181,5 +198,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
---===============2721074207364235698==--
+--===============2596976776024200306==--
 
