@@ -1,129 +1,164 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75D29606A333
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7363606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:27:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=BS9Q1pD/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPuAWTry
 Received: by kanga.kvack.org (Postfix)
-	id EB30B6B00EF; Fri,  4 Dec 2026 22:26:53 -0500 (EST)
+	id 58B526B05B2; Fri,  4 Dec 2026 22:26:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E63396B05B2; Fri,  4 Dec 2026 22:26:53 -0500 (EST)
+	id 53C156B05B3; Fri,  4 Dec 2026 22:26:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D7DB96B05B3; Fri,  4 Dec 2026 22:26:53 -0500 (EST)
+	id 404416B05B4; Fri,  4 Dec 2026 22:26:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2D9416B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:26:53 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id ABDB61401B7
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:26:52 +0000 (UTC)
-X-FDA: 85508492664.02.BBA0134
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	by imf15.hostedemail.com (Postfix) with ESMTP id D6EE0A0007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:26:49 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b="BS9Q1pD/";
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf15.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.46 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+	by kanga.kvack.org (Postfix) with ESMTP id 1CD5F6B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:26:58 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id A0BBF14024B
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:26:57 +0000 (UTC)
+X-FDA: 85508492874.27.1175DE0
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id F31FB40009
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:26:55 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KPuAWTry;
+	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796441210;
-	b=EOF7pBnfBowM0O7fTe2DkTvZLP+UJZVKJ+aoa+xeh5owoQT8IaI254mgj48uZUTtgDSdhX
-	gJawEPofNR+dJjo6wdMGo3zD4RFBJAY8EWjKI1d97xnyxKHg9I4n948F0w27aDc3wSP15n
-	n+kSgkeBN2i6b6Dot/xOBYlDKzy+Fog=
+	t=1796441216;
+	b=ub0CCoejQEPaqFu7y64St7snGgtBfdmZ/BQLU/1FKWika55aBeCPzL3xGHbOT4cRlcWGsU
+	WXHwcKoRTLk1bBQ2wnhWUH0R9tvHN9VERK/5aMqxdIZ/1mB/iKqPDKcmQLDWWD9IVtGVsP
+	fzTAaAf1ghWkI/SVAandDHUQCFD5K3E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796441210;
+	s=arc-20220608; t=1796441216;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=QrtnfWaxQBcbM88dCwiPbWSGzluTIZgonWeFE3dWkcY=;
-	b=iCP5/VOXjFnEp2HQgejdYDmov2mx22McGBvr3ba2lEBdV15H4XlOU8m1pdUtMEMMdBk34/
-	Sumnqx+Z0CgGsQEiKNJ0JeLoki8k5iCioOj8OWaz3hGt8GLY8KhyludWNVLVlkHBfKcAUu
-	TOn1DRRIqWu4VpHhljAbgrZtDd4HXHM=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=PxWsspzEioIIwUqnuiIeYKp1fTe5D8PzGx83Wd5XdHY=;
+	b=Mn+DuJ00G4D6wRK2W3v88j/aXs5oz2kdFAqyoxfUd9rIfgHF8F4z5rsjm/0hgT/sfD6YRM
+	AjBtyQwrzZ7Pd21znLoHJH3UaiBRI7w1No253TgVW1QYXdluhwYcko0EMIWK7h0Q7HF69W
+	OBfVdgPtGxG2wvHiCidgDlfHbxqrBmE=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b="BS9Q1pD/";
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf15.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.46 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so821767a91.0
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 19:26:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796441208; x=1797046008; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QrtnfWaxQBcbM88dCwiPbWSGzluTIZgonWeFE3dWkcY=;
-        b=BS9Q1pD/G34HmU1XPYioQuP3V1D31s2gcMJtf2J4Sp1mkzNQsDM+ssLLALJRR22K5Z
-         jw1qdAPTu9/rT51c1sAEqqcv2OxMGGUSVhB1g1vy9a8IMYAZEwpO0jaG+30SKMzIBet/
-         uNBQiyjA1ekT0x8uKzQObZRlnbxeXJwnLqM52K+QdVDjvcwVWlWNdFCzfby08QezY2T2
-         NWItfYrUsqO+TGCGWDxr/MSky7nEzQwSWemFsaGB2bcDZYjibNnzuVL3tmwxod6Wb03w
-         vbMYT/Imq+pJ7GJNHgljjxcorRr43tJC11Y5EhuG9AXgjcey77WfQv1jZEKvmj/zHrIP
-         mUlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796441208; x=1797046008;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QrtnfWaxQBcbM88dCwiPbWSGzluTIZgonWeFE3dWkcY=;
-        b=k9V3kabM05Utskeaml0S56vkY8yvR6RNMXJQnOLtUfiH0XXlW91ldHBtqTeJe7lgux
-         UvbT/EdE/b9Cidf1pz8+khp/zJ5ONuoYbIOVJYFsFZPqsMofwQrYmBBoo+4zKguhgRNO
-         KKOoXtBr0sd+cm92D3grmnP22/Weimjo93RHG5gI3QolLEUjocNPojhP0uKU8u7QDucQ
-         +qjUd4ugkF0fHwchgm6mdwrCenDub5okSis0DxaX/glGYoXhPpXjWSxTPXMQolEknZ/d
-         ru2aglo/l60u00ezSyHdNeMIa6iGDN6ugviLOkP/pkATu6XfkhxJWEzW1FYJZ2wftHMj
-         ntzQ==
-X-Forwarded-Encrypted: i=1; AL+hErG7n+CM6AAn8ZmGzu98/yo39NHZngi91WZctiaSgYnOHrMX7IzvO+RC5y9H6lQdZr+252wHlsdOAg==@kvack.org
-X-Gm-Message-State: AB4q+uFTu9gkIWEdMbAyeFjYe+1qM7SRFoD/AvuloFfJeO62z50IiP07
-	uKp5wO19RS6yexzgHW91jjet3BdPNkKCrMvfdShK+6t7rwEYKSroV1+C4Gh/SJ2cA6s=
-X-Gm-Gg: AZFdTZd0m8jzRJrAnxfznZAQLkbKiye3fPCOAZ+GUlURoCylpjhGNeTKWgHylczMenS
-	LLDmYRKB9k51+ztCt39xz2VguRrO3xlfoDIb2tvV6B5gK7vI79fIRiHoTZn662NV+tisa2eTCJX
-	OvD54kH1et/IaryZkOAaOkOScaeSt9jy2gcc1/XTL1Hjrvg8PGZARI72+/2ASUIg9JeF8SbM+mx
-	lunCCrH3tvThBSSQXuBhSeRhrkNS328u3RjEHD7zhj9yVrjDYphjIaCJZ2RWQBXupPJooaYVmGf
-	P3FnZUeEOVopvVRLB0A6OnTRO4uI5uQQsey/UwH4WLKkIKS4iA+oXBz8ycY09T7vXGSgmdMqyUW
-	PTWmJquqoiyuICYaK/0U/F1MBsIHrgMDNGAnet2yuzILI4TCy2pEz9dfrFsQBQBaEoHSg6Dam7i
-	GiqrWIYaAx5zmSX5pEiZan3LLJ3jrxNS6ofh/f4YropMW2JVSAzh04yEedqEsGReIFrJnXQMftk
-	crhaYoyGqyMei1O+6jtyKmnqMVYcP5hRihnMJpDkN9PVyUl2m6+Yvdcoq+10CUYjSCGzXMIzHKw
-	plQaqf1MmTBW/r8Siqjg9xVrQLo+PU0lMSkcKs1j2chbiPM16kAZNXTOloFb1LDeVYIBYJVu4db
-	b
-X-Received: by 2002:a17:90b:3807:b0:3b3:cab4:5060 with SMTP id 98e67ed59e1d1-3b5e0657961mr3697382a91.17.1796441208292;
-        Fri, 04 Dec 2026 19:26:48 -0800 (PST)
-Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm12774893a91.3.2026.12.04.19.26.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 19:26:47 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KPuAWTry;
+	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 659E9458CE;
+	Sat,  5 Dec 2026 03:26:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8E61E1F00A13;
+	Sat,  5 Dec 2026 03:26:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796441214;
+	bh=PxWsspzEioIIwUqnuiIeYKp1fTe5D8PzGx83Wd5XdHY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KPuAWTryCNu/ZBCcePenSqdTw7zYkeQv71GBEgBzOIEYjzdUWK8Kl0smn7w/Yzshl
+	 tUnfX9tqgz2+hicODnzNBNOTdBftLrvcZB7JS9SbeNsGQEYWaKvlrwnnsgHESnUZlH
+	 I+YI+0xZyuHkP2Htc5tv27zoJ3chsDvhjP4uqnNRm9fzgLkxZvJrf8Lq2GO4u9JahZ
+	 EaWfOoDAoS6itpIqoLurLFoQ44d4NERWlTxzO9Vq+ZU/wxJK3O5WNNYc5uVbiPpXQN
+	 aaIGxxT/YQmQ98n3LEGK1Ww8ow63UMfuWDIh2s2l4iqvuWIvIdIt0o5UBA1E5jIDff
+	 AUuodSZ0yvaMQ==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Muchun Song <songmuchun@bytedance.com>,
-	Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 0/7] mm: Generalize HVO vmemmap population
-Date: Sat,  5 Dec 2026 11:26:20 +0800
-Message-ID: <20261205032627.4745-1-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v10 01/28] userns: Factor out idmap validation and commit helpers
+Date: Sat,  5 Dec 2026 05:26:06 +0200
+Message-ID: <20261205032633.1702772-2-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ji9i3q85otukzwcxsdsd1cjxh5nhomac
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: D6EE0A0007
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796441209-400124
-X-HE-Meta: U2FsdGVkX19nLZtnt1xm+kACzlcg+C0wJ+YqqQlH1WsbIHF4qClPAG8ogy5yzDGE6C5O024vfKpN4Bi8x9z3IH63bkwl07fZri8VuaaOMU5moND/CQfziyGgmpCN1N3o/OGEULp6f5Vo9xp5srpDZ31elKayChPqczetTCVBCZqWAg/Eq77L+nVk6R3HhrhuXn+xc0RyLs8OTZf5irlIO+pNOM1bDIChFXUSuv+cI6PSZLWTQO7Z9MCvM2tFvisFfNWUHbsntni25TX/DSAE5bCdnRbetKWLgSNC0b6tcmPw1AOYoK/NBq92Ai9qWjCS0DeN1kmq11zgk8imNqImd0tYOK+wNOpOtpTxsxoOjmMTNI/WSmmoPdF4/Cxvjg2NJYf5UHDcNzbTHSoU/IOVyGou24g0EsP+N3V/bNMmMJqIbXnK3DtDimVobgcm3Zw333p4uMSm3rMY+q5QkVQ3+TU8yzLM/MO/409Q3Vue3ft1BnCly4H+V+7qfPprQXrpKeEV4FaV+MIngPvEQcIAJ4UDxAQnZgXG6IYU1eEuKAwNpk0UknjYGINeRlmz2yBA8hf1QppKHFf0xf5dzbaOqWlJa+qgorSWKbI3WzhL8CKYMD/HIwMdyBajVBB1Yu5gNL1ULy1rxo6NHRVCEz2f3VXIyqUuKFxWfrRWaqpTszK3PPrNO1bdlWBTc+k6elm9u7g6DRKverXom0e7eTt2CZ0jQguzqxYc6Ms/Eu9nXbvxG/tnyKsbvDvREhB4T/QWUTdy4ImO3/CpeITBMgK+dWk9ltWd4snr332s5FcnUAsAsgTRS5nVrTmw1rlWBTTWJaPut03uqDguqRKmpzuKCZOdMLs6Nj5kPtgOCyGTL/zgELAJ7WVAB0JgrJHTybdO+ksKHYee3NP1ngOC11yOksbUQOBXYkdQR4GGYJoFKj4z3Ibi5cfe0gi94HZE+lKTOSgDkfYisJBPOeVCTpv
- D+yfKIxy
- R2S+X9GMCD23XFpsRIg0TbzgQ9JvWeg335NFtonXLx/HpM3mhuj85gIaQ/4UXR1QB1kXY86CdvfscGx1Dr1deKuWfWnSwmQ47DARUWgPpDols6L/ba4h5vAuOnjKboo/tMm7y5txkojZROvW8Vjju6bJzItd2siwAloGPHbdLNYF/lwQzZNQxfvHARX6sRFQJ1n+4VXh55nvvJ2nJKUY2N0j/d4v13p4X9fkR4WjHjf2fsP4cI7QGNESjxIhoqxJ4fgYDmepYRWNrtWTrfwOIzFiAMfWejzOzd40nisNsYdn/gyC+CCfLr0oIdP4peM7pgotCZsaDNq23tnv5AKlT11UxTtzkyJWHAqOqjwiJtFkSAiIP22y/ue8bhvQ3QprD4tHLHb/gaoU9Ggk0DHNxXFmjWyYO8n3gMBFmks5oFT6+VWLZsa+twwJ8dmQJIdEZy7WDKfQZEBtEohWTnXbzZaO2p1XAVAQHoG2lvOwu6Tgsb9FCat5XrSBfgFzF3S6Ufosfjah3KyRWT1/glZSN+8jtL+Gknn0akH5Ug61W2nSoMa3JgYEWgg3XwQa6O+L30Kw1lEz4wLWG+BDJI11UOnxs9tObewOOpJFrXbp4xjnXuA9Nu+iKRJmql7jRXSjpU/yzTKSRYwSSEZs=
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: F31FB40009
+X-Stat-Signature: zq5zrbc9ahknonr61iozoqx3cbxyoc8n
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796441215-405108
+X-HE-Meta: U2FsdGVkX1/3lH9pqEOE91jtDjirDU+sIjClzPp7vFOO8e5BOEdt+RmC9p9mGhiJLsw8dZYJ5idSZWQ/g7ft8CGEAUHh3ora4yZWaHK6BtouNxsoddqYOx0aDgMt7HcHseyckFtijo8kLdavUL+Yatt5U3OJ89AGgAQcTwb2jEZ9y4zcdMsBEXeecVGxyTKoFPjMVYc5NslpJuJ91GtaIWnHlwmDI8aXrO8K2Ww5Pq3stb8BM4QCuxGnhKH8uRot/RGFW98hgNHDk+SSstGRV7CsveT1vHPlFMrcJP+mrVmWsyMCd5MXwOSxzaN/F8OhLB7BFlDCk+7hHC4oWPPtamDIGtmXSBITLAYp/zebO0EAmIacL2YlMBmj2/ydmeOB9WfD3eQTsJWmG605lc/oHgqc+yOxBDk4CiPbzSxxWtYa71sbksp3vCxiKm72n0ARbD1l6EepPXrr1wBqvwDBAI8CmS/KNV0pntZOLD2PDnTV/d+3MUiL+pwFwQ/OKdtdxaphAS/wmes0IJjoa/Rgx9sTYdR/N2wtPB/iCPh/kvjWYxDPA79ahjBewQkXnY6hx11osRmtH1LUqmtL17jR/TxwJ3pOX1jsmVi9O8T6lDSVbr4D9/hz3ndcZ1C39/sX1/w+YQzP8lnYULWNz3dwsBENe8I1lZDVMNRA/yfAxCitoaltmg6+n+WfK3pSR3vg58vWZvj2eU4sOJ/GE+RDZWrhQEM65BBeDnIyeLXOZ97PL0+UHMBGC5zIPex6VUxzjmtvT6miZb4PdP3O0mdTrjjuzeiuNb2A1WNFXffgMnDjBn/ti3pdtoEgO3ztiqG7n1FMBEJxPe0QKFp70q1BTl4QNIG1DlFaE4kuHfAWNLNE5tUUw3zVkxPr+8r3gR+0c+R5g6GnriA7yIMOiSii6pOpZxuItg+Ap1JdWr0pccNazfZJKsUDzEoEemp/k+WNSNl578KR8zNAxCwz1al
+ UZNoEF4c
+ gApxPUWR2l+2kArGNm1omCcKCpyG+ZIS1724++syovJYq8fo/zc+NGgZ4a4XSwcnGsfqmfVSbHUNwN2ym/9ZisB+hvhA9LfUINotahAY3Ur/ehtc6r4lyRgRV5FRvArFDwKVdhakUeOZDuFt4/PoujWdsJE/yDXih3t71BZ/9OdPu93dXrF1WiUelFVNbcgliusKah93VhXfT96fyRwc57VqX5laVY5K/G5fcL6VkdEXeydw6tTU0H3zmnSvskltnwYD77+ROFhl/AekTM+lTve86Y2ZwHHooLNQTkcuu7nEY9ablHasTTgNRSH/SIhU40dyxNlLit/4vmEemkqgGGCLICZbloehmi1ESroum4QyuZ3X+HP/o/3k8Z3rqmBPGp+HQoy7haimwE/Aa25AbutxFIl0gmijlkiCojT+slUQ5/T8dBYjp3ZCzHdnROLTA692nznrP6rlqiMFhoylRCioqit+/WvAh+B1gXRO9o2snkZ6wgqhe3JpEvA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,74 +167,323 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PowerPC radix currently uses a private HVO vmemmap population path because
-the generic path lacks several properties it requires. This duplicates the
-generic sparse-vmemmap page-table walk even though the HVO layout itself
-does not require architecture-specific handling.
+map_write() and its permission helpers validate extent ranges, check
+root and unprivileged self-mappings, translate parent ID ranges, sort
+extents, and install the resulting map inline for procfs text writes,
+preventing non-procfs callers from reusing the same validation and
+commit path.
 
-First, PowerPC uses the regular page-table allocators for runtime vmemmap
-tables, while the generic path uses vmemmap_alloc_block() for intermediate
-tables, bypassing the normal page-table constructor and destructor
-lifecycle.
+Extract idmap_maps_root(), unpriv_idmap_permitted(),
+validate_and_insert_extent(), free_new_idmap(), resolve_new_idmap(), and
+commit_new_idmap() with no functional change.
 
-Second, with 64 KiB base pages, multiple sparsemem sections can share one
-vmemmap PTE. The generic HVO path rejects an existing PTE even when it maps
-the expected shared tail page.
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ kernel/user_namespace.c | 229 +++++++++++++++++++++-------------------
+ 1 file changed, 122 insertions(+), 107 deletions(-)
 
-Third, a PMD-sized vmemmap mapping can also span multiple sections. An
-HVO-capable section can therefore encounter an ordinary mapping created
-for a neighboring section. The generic path rejects it instead of reusing
-it and disabling HVO for the current section.
-
-Fourth, the HVO path maps the vmemmap with PTEs, and PowerPC needs a
-ptesync once they are set. Its radix__vmemmap_pte_populate() issued one
-for every PTE, while the generic vmemmap_pte_populate() did not. The
-generic path now calls flush_cache_vmap() after population, which is a
-ptesync on PowerPC, so the per-PTE ptesync can be removed.
-
-This series removes these restrictions. Patches 1 and 2 address the first
-issue, patch 3 the second, patch 4 the third, and patch 5 the fourth.
-
-Patch 6 is a standalone fix posted earlier but not yet merged:
-
-  https://lore.kernel.org/all/20261030115326.1005755-1-songmuchun@bytedance.com/
-
-Since the final conversion removes the affected PowerPC code, carrying the
-fix here preserves it as a distinct commit that can be backported to
-kernels using the old implementation.
-
-Patch 7 then removes the PowerPC HVO page-table walk and switches radix
-to the generic path.
-
-v2:
-- Swap patches 5 and 6
-- Patch 1: use memblock_alloc_try_nid() instead of an explicit memset()
-  (suggested by Lance Yang)
-- Patch 3: warn once when an existing PTE maps a page other than the
-  expected shared tail page (suggested by Chris Down)
-- Patch 5: note the removal of the per-PTE ptesync in the commit message
-  (suggested by Lance Yang)
-- Collect Reviewed-by from Chris Down for the series
-- Collect Reviewed-by from Lance Yang and Tested-by from Chris Down
-
-v1: https://lore.kernel.org/20261201115651.3400202-1-songmuchun@bytedance.com/
-
-Muchun Song (7):
-  mm/sparse-vmemmap: use page-table constructors for runtime tables
-  mm/sparse-vmemmap: align page-table helpers with core MM
-  mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
-  mm/sparse-vmemmap: support PMD mappings spanning sections
-  powerpc/mm: remove radix-specific vmemmap PMD overrides
-  powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
-  powerpc/mm: reuse generic HVO vmemmap population
-
- arch/powerpc/mm/book3s64/radix_pgtable.c | 167 ++---------------
- mm/sparse-vmemmap.c                      | 218 ++++++++++++++---------
- 2 files changed, 147 insertions(+), 238 deletions(-)
-
-
-base-commit: d0d65ff2e433e741c23715e8359c4a248d432179
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index cd748e1cbace..caba2ac33077 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -884,6 +884,22 @@ VISIBLE_IF_KUNIT int uid_gid_map_sort(struct uid_gid_map *map)
+ }
+ EXPORT_SYMBOL_IF_KUNIT(uid_gid_map_sort);
+ 
++static bool idmap_maps_root(const struct uid_gid_map *new_map)
++{
++	unsigned int idx;
++
++	for (idx = 0; idx < new_map->nr_extents; idx++) {
++		const struct uid_gid_extent *e;
++
++		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
++			e = &new_map->extent[idx];
++		else
++			e = &new_map->forward[idx];
++		if (e->lower_first == 0)
++			return true;
++	}
++	return false;
++}
+ /**
+  * verify_root_map() - check the uid 0 mapping
+  * @file: idmapping file
+@@ -900,22 +916,9 @@ static bool verify_root_map(const struct file *file,
+ 			    struct user_namespace *map_ns,
+ 			    struct uid_gid_map *new_map)
+ {
+-	int idx;
+ 	const struct user_namespace *file_ns = file->f_cred->user_ns;
+-	struct uid_gid_extent *extent0 = NULL;
+-
+-	for (idx = 0; idx < new_map->nr_extents; idx++) {
+-		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
+-			extent0 = &new_map->extent[idx];
+-		else
+-			extent0 = &new_map->forward[idx];
+-		if (extent0->lower_first == 0)
+-			break;
+-
+-		extent0 = NULL;
+-	}
+ 
+-	if (!extent0)
++	if (!idmap_maps_root(new_map))
+ 		return true;
+ 
+ 	if (map_ns == file_ns) {
+@@ -938,6 +941,103 @@ static bool verify_root_map(const struct file *file,
+ 	return true;
+ }
+ 
++static int validate_and_insert_extent(struct uid_gid_map *new_map,
++				      struct uid_gid_extent *extent)
++{
++	if ((extent->first == (u32)-1) || (extent->lower_first == (u32)-1))
++		return -EINVAL;
++
++	if ((extent->first + extent->count) <= extent->first)
++		return -EINVAL;
++	if ((extent->lower_first + extent->count) <= extent->lower_first)
++		return -EINVAL;
++
++	if (mappings_overlap(new_map, extent))
++		return -EINVAL;
++
++	if (new_map->nr_extents >= UID_GID_MAP_MAX_EXTENTS)
++		return -EINVAL;
++
++	return uid_gid_map_insert_extent(new_map, extent);
++}
++
++static void free_new_idmap(struct uid_gid_map *new_map)
++{
++	if (new_map->nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
++		kfree(new_map->forward);
++		kfree(new_map->reverse);
++	}
++	memset(new_map, 0, sizeof(*new_map));
++}
++
++static int resolve_new_idmap(struct uid_gid_map *new_map,
++			     struct uid_gid_map *parent_map)
++{
++	unsigned int idx;
++
++	if (new_map->nr_extents == 0)
++		return -EINVAL;
++
++	for (idx = 0; idx < new_map->nr_extents; idx++) {
++		struct uid_gid_extent *e;
++		u32 lower_first;
++
++		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
++			e = &new_map->extent[idx];
++		else
++			e = &new_map->forward[idx];
++
++		lower_first = map_id_range_down(parent_map,
++						e->lower_first,
++						e->count);
++		if (lower_first == (u32)-1)
++			return -EPERM;
++
++		e->lower_first = lower_first;
++	}
++
++	return uid_gid_map_sort(new_map);
++}
++
++static void commit_new_idmap(struct uid_gid_map *map,
++			     struct uid_gid_map *new_map)
++{
++	if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
++		memcpy(map->extent, new_map->extent,
++		       new_map->nr_extents * sizeof(new_map->extent[0]));
++	} else {
++		map->forward = new_map->forward;
++		map->reverse = new_map->reverse;
++	}
++	/*
++	 * Pairs with smp_rmb() in map_id_range_down(), map_id_range_up(),
++	 * and m_start().
++	 */
++	smp_wmb();
++	map->nr_extents = new_map->nr_extents;
++	memset(new_map, 0, sizeof(*new_map));
++}
++
++static bool unpriv_idmap_permitted(const struct user_namespace *ns,
++				   const struct cred *cred, int cap_setid,
++				   unsigned long ns_flags,
++				   const struct uid_gid_map *new_map)
++{
++	u32 id;
++
++	if (new_map->nr_extents != 1 || new_map->extent[0].count != 1 ||
++	    !uid_eq(ns->owner, cred->euid))
++		return false;
++
++	id = new_map->extent[0].lower_first;
++	if (cap_setid == CAP_SETUID)
++		return uid_eq(make_kuid(ns->parent, id), cred->euid);
++	if (cap_setid == CAP_SETGID)
++		return !(ns_flags & USERNS_SETGROUPS_ALLOWED) &&
++		       gid_eq(make_kgid(ns->parent, id), cred->egid);
++	return false;
++}
++
+ /*
+  * Parse the decimal u32 at *pos, up to the next whitespace or NUL, and
+  * leave *pos pointing at that character.
+@@ -966,8 +1066,7 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ {
+ 	struct seq_file *seq = file->private_data;
+ 	struct user_namespace *map_ns = seq->private;
+-	struct uid_gid_map new_map;
+-	unsigned idx;
++	struct uid_gid_map new_map = {};
+ 	struct uid_gid_extent extent;
+ 	char *kbuf, *pos, *next_line;
+ 	ssize_t ret;
+@@ -1002,8 +1101,6 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ 	 */
+ 	mutex_lock(&userns_state_mutex);
+ 
+-	memset(&new_map, 0, sizeof(struct uid_gid_map));
+-
+ 	ret = -EPERM;
+ 	/* Only allow one successful write to the map */
+ 	if (map->nr_extents != 0)
+@@ -1052,98 +1149,28 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ 		if (*pos != '\0')
+ 			goto out;
+ 
+-		/* Verify we have been given valid starting values */
+-		if ((extent.first == (u32) -1) ||
+-		    (extent.lower_first == (u32) -1))
+-			goto out;
+-
+-		/* Verify count is not zero and does not cause the
+-		 * extent to wrap
+-		 */
+-		if ((extent.first + extent.count) <= extent.first)
+-			goto out;
+-		if ((extent.lower_first + extent.count) <=
+-		     extent.lower_first)
+-			goto out;
+-
+-		/* Do the ranges in extent overlap any previous extents? */
+-		if (mappings_overlap(&new_map, &extent))
+-			goto out;
+-
+-		if ((new_map.nr_extents + 1) == UID_GID_MAP_MAX_EXTENTS &&
+-		    (next_line != NULL))
+-			goto out;
+-
+-		ret = uid_gid_map_insert_extent(&new_map, &extent);
++		ret = validate_and_insert_extent(&new_map, &extent);
+ 		if (ret < 0)
+ 			goto out;
+ 		ret = -EINVAL;
+ 	}
+-	/* Be very certain the new map actually exists */
++
+ 	if (new_map.nr_extents == 0)
+ 		goto out;
+ 
+ 	ret = -EPERM;
+-	/* Validate the user is allowed to use user id's mapped to. */
+ 	if (!new_idmap_permitted(file, map_ns, cap_setid, &new_map))
+ 		goto out;
+ 
+-	ret = -EPERM;
+-	/* Map the lower ids from the parent user namespace to the
+-	 * kernel global id space.
+-	 */
+-	for (idx = 0; idx < new_map.nr_extents; idx++) {
+-		struct uid_gid_extent *e;
+-		u32 lower_first;
+-
+-		if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
+-			e = &new_map.extent[idx];
+-		else
+-			e = &new_map.forward[idx];
+-
+-		lower_first = map_id_range_down(parent_map,
+-						e->lower_first,
+-						e->count);
+-
+-		/* Fail if we can not map the specified extent to
+-		 * the kernel global id space.
+-		 */
+-		if (lower_first == (u32) -1)
+-			goto out;
+-
+-		e->lower_first = lower_first;
+-	}
+-
+-	/*
+-	 * If we want to use binary search for lookup, this clones the extent
+-	 * array and sorts both copies.
+-	 */
+-	ret = uid_gid_map_sort(&new_map);
++	ret = resolve_new_idmap(&new_map, parent_map);
+ 	if (ret < 0)
+ 		goto out;
+ 
+-	/* Install the map */
+-	if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
+-		memcpy(map->extent, new_map.extent,
+-		       new_map.nr_extents * sizeof(new_map.extent[0]));
+-	} else {
+-		map->forward = new_map.forward;
+-		map->reverse = new_map.reverse;
+-	}
+-	smp_wmb();
+-	map->nr_extents = new_map.nr_extents;
+-
++	commit_new_idmap(map, &new_map);
+ 	*ppos = count;
+ 	ret = count;
+ out:
+-	if (ret < 0 && new_map.nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
+-		kfree(new_map.forward);
+-		kfree(new_map.reverse);
+-		map->forward = NULL;
+-		map->reverse = NULL;
+-		map->nr_extents = 0;
+-	}
+-
++	free_new_idmap(&new_map);
+ 	mutex_unlock(&userns_state_mutex);
+ 	kfree(kbuf);
+ 	return ret;
+@@ -1213,20 +1240,8 @@ static bool new_idmap_permitted(const struct file *file,
+ 	/* Don't allow mappings that would allow anything that wouldn't
+ 	 * be allowed without the establishment of unprivileged mappings.
+ 	 */
+-	if ((new_map->nr_extents == 1) && (new_map->extent[0].count == 1) &&
+-	    uid_eq(ns->owner, cred->euid)) {
+-		u32 id = new_map->extent[0].lower_first;
+-		if (cap_setid == CAP_SETUID) {
+-			kuid_t uid = make_kuid(ns->parent, id);
+-			if (uid_eq(uid, cred->euid))
+-				return true;
+-		} else if (cap_setid == CAP_SETGID) {
+-			kgid_t gid = make_kgid(ns->parent, id);
+-			if (!(ns->flags & USERNS_SETGROUPS_ALLOWED) &&
+-			    gid_eq(gid, cred->egid))
+-				return true;
+-		}
+-	}
++	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns->flags, new_map))
++		return true;
+ 
+ 	/* Allow anyone to set a mapping that doesn't require privilege */
+ 	if (!cap_valid(cap_setid))
 -- 
-2.54.0
+2.47.3
 
 
