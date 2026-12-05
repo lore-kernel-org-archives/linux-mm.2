@@ -1,164 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89E86606A33B
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C3BF606A6BD
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwBNu71q
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PLJJIko2
 Received: by kanga.kvack.org (Postfix)
-	id 7FD0E6B05B5; Fri,  4 Dec 2026 22:27:01 -0500 (EST)
+	id 034B86B05B7; Fri,  4 Dec 2026 22:27:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7AD626B05B7; Fri,  4 Dec 2026 22:27:01 -0500 (EST)
+	id 00BC26B05B8; Fri,  4 Dec 2026 22:27:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 675566B05B8; Fri,  4 Dec 2026 22:27:01 -0500 (EST)
+	id DEFC56B05B9; Fri,  4 Dec 2026 22:27:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0E4356B05B5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:27:01 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 867CF14027F
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:00 +0000 (UTC)
-X-FDA: 85508493000.18.0C532D9
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id E185A40004
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:26:58 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fwBNu71q;
-	spf=pass (imf04.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 140F76B05B7
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:27:04 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 71450A0282
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:03 +0000 (UTC)
+X-FDA: 85508493126.02.88EB748
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 2456814000B
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:01 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=PLJJIko2;
+	spf=pass (imf23.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.181 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796441219;
-	b=JL4cvYTVLgaqRHTvIfvINdqhk1HfV1WK8nR17arZvb78xjO/2A61xCQIXTUL5+oB6njoMb
-	zD8Du8zotzCXS1MA6KAoFrwAMvA4LRX9WxpsB+BtpMfsqKXf+rmd3ZOHNwpMnEts2Za11A
-	Ca/7GuxpIvaNx6Rrb8seFVlMzdLKeq4=
+	t=1796441221;
+	b=1kRRK+SSrrvNOauDfSinblRZ5q08wYj7TGV6Dk4YBC069mvygxyA82V6Ya85x7Pw1JFsvl
+	HmglEd516Xa+MkAZJRBqfuJPPWbXYaqWA6GgjWjdKEy4Azd0Dbodk9Sqa1ajByKm4QgZWB
+	zM3N0D7mXYJ5A5wFvFNpGZQn8pv3s7g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796441219;
+	s=arc-20220608; t=1796441221;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oe9TiSAijUOOEDOj0TlO+sGJmdjIJS60LW9wlmGraTI=;
-	b=hywEDHMyF6O9zmD4mejT1kb+1CRmywxhewwLXtpdZR0dkARLGRoSuC1D0eLk/j6HHl2Fqr
-	UZDHwMuOnSzHJL8b6vyh6AgJlYO0p8geCEVQ3OUKXFPNFUd+CP3GzSfWK5s5eRW13qXbo3
-	A/kqNBwblYiwt4XAd8TRRK69G32jZXE=
+	bh=CTUpAEYU6YKPDmc1ZrYfNRbcnrDx0x5YQ9V8qeMs5jQ=;
+	b=ds8Cv3xuM5eWSFncxDE4KEguEHJjSvMXhSqv2GmIg3vPAGaCWAbfdMWXe6OQR2KTMWgXm/
+	ffM2q7CfidI26S6tFkxdqHvNltsu9vNS0Mh3iBLgbKUph0bsLw0sWr+IMONiILF6DSgs2S
+	O2cTQbU/uZDdZKiawpwu18cNsEpAge4=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fwBNu71q;
-	spf=pass (imf04.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 356CA4050F;
-	Sat,  5 Dec 2026 03:26:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 599D81F0092B;
-	Sat,  5 Dec 2026 03:26:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441218;
-	bh=oe9TiSAijUOOEDOj0TlO+sGJmdjIJS60LW9wlmGraTI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fwBNu71qcbO8+9QCkJocXk/wrzJzI6dReWaK+mDjGf17S9u5s3gEMMjYuL7lVvLNO
-	 PT3DRWqHsp15U3Z7y7NHMKwK0pS7yDvWpT1cimrwq4VnkzRp9QShdvyc458pdAHYJt
-	 0AjqFz53SZzCGj/Sdo2qsN1bOGsAMWNAQrx/qMvsUn/rHzDSFS8rlH2DDO+WAxX+RD
-	 Ggg8/pR7sgIfO+wkaVsaRw+Djhtfv+EQAy06r6vhO19f63M04zQENjwis5xjCJa9P4
-	 r/U+ksPLBj+1pcECiIy6PtYvttf8PFNGtGTppLPtd1vkTuXwlDs1SzxQwKtQ12fIn/
-	 xOfokSDJhPQOA==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	imf23.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=PLJJIko2;
+	spf=pass (imf23.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.181 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cded3aee68bso897011a12.0
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 19:27:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796441220; x=1797046020; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CTUpAEYU6YKPDmc1ZrYfNRbcnrDx0x5YQ9V8qeMs5jQ=;
+        b=PLJJIko2323gDnU0aT0VjiBzozJHFBEY1KqZ3q+DB8NQaM3K/CcTgpMXQ0xe5SBVcs
+         xAG3/7eZ+k5Q5fgdEFkNyRdAKW0gOlKs3518aXl6T2GEY1KZAcALYvEKRXUlfWy/+XOe
+         +1bziOOW5KE5iaEd+lnSerFxuXosyd3i0LhUOHEmXNW9GIrRnSvH0eGhDbSHT3721kjf
+         51ZqtmKXlxm0/3zpQmdQrtPvZ3a/Dm3Wof/rApn9soVZnZGYXN+ESLM5g7ypUXJa6/EA
+         R3HRuHNXZQsfAOdDQ2ZoIHq0R+ZaR3T7ixavCL5JU11isbnf9aq2DpR1n9/fZ4mxQsSq
+         QW+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796441220; x=1797046020;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CTUpAEYU6YKPDmc1ZrYfNRbcnrDx0x5YQ9V8qeMs5jQ=;
+        b=jaR8MdxSPZ+2Vs26zrwOmzNaAir1Ght1nA/oJ9YhsBa90P46orRLpmPxHhOfj3Cu7L
+         URHg6phbv5l5FP+NjGZgOyKGaQZbIORH3FsMImrPGmozxWtSTkBdarAq/XuGhDlfLJVc
+         WsvPUVpj7+Tl4DPPY+GWHSVMMr9OmGZ7GF/KFyRYD6//LaepKirqxJh6nEj51+RAWXMR
+         rdNeHDoJbZo4ltwNbT7c6gZ9rWt6o5O4ai3zEuFi1nbq/GBtxaQByD0ExQR1S7zLVC2x
+         dhpVK2zuITUz3+VQ5JY3fuugH+WLSt/19Gk5DTTlasgzrNqa8Xn26vw5NjY5I26jMc97
+         U7GQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLUiUsQRSJzNgGkYCIEDnXWXM/lvlDY3ZxO8R4EGDWlJAlXY9hd+Y4liQo8Q6eVFlznU0J2ZjNCw==@kvack.org
+X-Gm-Message-State: AB4q+uHWUgzZ1dldlxrL6P8UK4zmGTDHGjWj+RIYlhpVouytGRS5DAEl
+	i6LdDZenTl1AEkt0Qhc8ukaYOdHb0bL1LUv6D5i4RgNP9c6Z+bEz3h46YCDWmPYvV5E=
+X-Gm-Gg: AZFdTZfmvLaJSQhBtqbRvNq/W+c+722vqTqcF/lQXK0Zdt0jBFlLdNa/Yg0cPFf6Y+r
+	T4e/yIyLRHfrAppGSvjCCLK/j7qJszMsrlJB59Fm9Kjfptc6WwgQcP6FpqPmHsEZaJ2WLv+jN/Y
+	mxDQ/zRDo9vOsq1UjOk38w8XydYRhAnlExmJsYVtSkEkZGZoGNB9FHfe3fFGjk1JzrTieoJ0Ts/
+	0RWLemok3nIvqJTwkQ8csrJ5ILEbbRkckIPt9Ovy+NqFj6OjNgUjJv5x/GJo9KEc7/UfnxrUgw9
+	0JHZwSrkLEzi6JJL5/kn3gdEiG4v7JQlEdLa6vE/20aRgyDIIZCgz+zEAkiwAdYjOeGcvbS4yuv
+	uW+ZBeGlhg8AlUSJAMumqppAqNtxB0+Jud4I3NoUBBdGDrAYuV8PSiGlzSvGTzrBuFTncB3N/N+
+	JXovlwuGhgswejtLSurhH8bkZd/OlUXA8kNNTr81IhrtVtuvWHoc2/opgyEVk//diXn0Jkk3dm8
+	abrz8G3wLysAvlequK9J6zrJ1TskBin16ZOOyHSB3VP2Kym1HVIseA50Rs8MvQkQH93wg96FXpT
+	wfFQorO7ZzdcTkeSwigMQ4JPCvskMzm7z5S2WiGmXAlXwzOTFBwZkRE=
+X-Received: by 2002:a17:90b:4c02:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b5e0619bd3mr2203088a91.13.1796441219795;
+        Fri, 04 Dec 2026 19:26:59 -0800 (PST)
+Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm12774893a91.3.2026.12.04.19.26.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 19:26:59 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
 	Mike Rapoport <rppt@kernel.org>,
-	Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 02/28] userns: Add NS_SET_IDMAP ioctl
-Date: Sat,  5 Dec 2026 05:26:07 +0200
-Message-ID: <20261205032633.1702772-3-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+	Pavithra Prakash <pavrampu@linux.ibm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	linux-mm@kvack.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Muchun Song <songmuchun@bytedance.com>,
+	Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 2/7] mm/sparse-vmemmap: align page-table helpers with core MM
+Date: Sat,  5 Dec 2026 11:26:22 +0800
+Message-ID: <20261205032627.4745-3-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261205032627.4745-1-songmuchun@bytedance.com>
+References: <20261205032627.4745-1-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: h6yk6ghnez4oip7z18oeeap8yewhg557
 X-Rspam-User:
-X-Rspamd-Queue-Id: E185A40004
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 53z4aoj3p6nw5ts3r913dt5dag17xaje
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Rspamd-Queue-Id: 2456814000B
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796441218-959412
-X-HE-Meta: U2FsdGVkX199vfAP5VBlAQYeFofmIdwJQBc1ZDfg1HVwVqVijbMqjM7VVs3IvcmlqRvpSucM/SAYkjNosqyiJfEYGKjKfal9R3ZBXd4L35hrMh9j3bWDkucsBRDZ4Hywr7vu1LVewmVvfjyhnnXAbrkEygXfxArCz/FKxggfLwE6DfNwJSdzmGu5TyZc/pi5IW2fYXIILYP4Oa1poCeIciujhCydhY8bG0+PUNJ2fU+/IEIQV3GohKbSgQU9Gdg0yyX5h/F/5+u2gksoe7pL4tJNf2DITb+Ka8Kw2kwmfJt69xXPC/M4nZVCblq0Bl1URNZOZG9nCLJvykcHm+btjOy2+HpEY8NPG5GlaALfO43Cgn/49alSRKCkB354Q6cnyasg/o50v7SDa9NvDi3eLg3DXlLbyplM3CLM80hHKq1jAsmFptPxceW4rPqO5TCNvbvMqdfiCU466OngZPbZnTlAjpi3xDMmFVwzBufaAvju4L/ys4enuymBsFJZngIRboDH35ZeD6J5xkDErB47jUGkEKwhUMh7vw1+0WEoWxI3AqEuhkZe79RWvbOYGDazozBJEzVwUh8o57WNhg9hhmVUlBY0g7PFDMwwmP4lo5BjhXke/UnleZX5cFm9iDPaBlddMk7m5QwN5wiwSeKExi2keEey184kO9KsJoCaj8q+EFZenqxGN5yGnt/hnSdK9CAUGVj4zqIhBRBrbbb4OiCwvamvHdBGtx8sAwU1Um9V1j1h2shz+Dy8Zuq+GxPw6g8wdD7r5Lzdw3Jfjnnz3Su432amB2KTVrhKhUsUeagOybA6A3rbNjHkK8njfO+uvs7wlYxj7jbQnqcKIZHPEXpJ+JWhXg0oSkrHdXmE/ICUxzOVTQg0GYkaBDiyKAl4YLL/h0QYONcp+mLqMUM+EST/06CVFWMunoARYvIFHhWdwBk9ULmlbKUbeaiBrhFBMa8gHNshdLkgMQZUheD
- fyIkrdbT
- faKYovO2vay7KedtEpQEC5k93Sg0lVBI7uzlm3u+Zbdehb/f6gvbP+85r8uGOqE+L3ZPKfq57B3pjNvjjUo1sUtV6xoE+nE4irpYAEWPl9n3cjEVpAqFeyfkq8S51ehpkPgTV4OcqzD6eY7n1Ujk1ck9ETqf5A2kOyrxwOeAYemo6WCHo/HD3SfRtE9wi8yy4vHeMmuh03AIBfI048JEDESGDFO69lNiAa7Y3PkVHLDjTqX5xrp8CEK4RHwWdU+6LSDdYMS/uxM9FqrgDuM9odb79Zt2G1kg6UNEjQZxAMvJP8ucUsY3CVzIk++ta8lg6pqZarsUT53zpW0B0tQeOsM6kaX9G65ogB6QkiyyrpNQEbrWap2DUeZ2T7wGJrfoFEMRAY+ivOvOJozOSqu2yUI6iF12+JWGN8X1hiikWI/T3MHUmFfO7Rz6AWfLYyeNZ/pOx2KlblPgo2RPlZfY8vdBhROfzRgcmo5JzQpfDr7pzBdP3CfxBykWIKfXITYJoOm1md4Mc9JRUF41DVCfFpgqEo+j89O06/gMQ
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796441221-277290
+X-HE-Meta: U2FsdGVkX18gAYr04dAB41kFmwKuHnxSh7Jlc0ODvp5Lvq39esAcj4gChKpdTunHGPHB2J8He+Uo7Cx+j6GVEoGw46B0J4dKqgP+jWxAlHzBtBXYSdGV1qCzVtANQcygPKc9b8FuiW3lZMIErT7yhbxDWkm4li1zWQ8AioMmFzbnOPbWo/jOdNowvrw60gk3+1/7Lh5wPLHC/XbkXJJ398gpvZpax+hSDYTi2XxKOis0Kw1MLk/IJt7fKKGwJcLAg96iv/D1/ZL5beucT5qADyYPBgjspCK6EeXVCoG03/P6wXoOn6TMNhUJ3jYcfs5/tsaeJLF4MUpa83obH0BZNIwrV9p8GkCbvdILt0Sp25Ad9huetas/wIkwJbAikQtjaGNdYNWM438WL3jFN6PcOdgLna1NR5MlZwUi0PthYP11iisFNSUNm2frhB5roFTp9LS1LZvPrS5diGCMKrOrOm3JeXGqPVXON8wXWFtTDQO0p/M9GjeRw2J+irYNZumTChBZxvcMY4UH663DdI32GWcZTx9KHB1s5d4xH/jOV8Jdh8Z7wEMlLuYMzlbdYjJ9xQ6fB1qj6H6Lf++FdbFncpDXmXdvGhp7upAs03fOLxVDm1bQG58kp3kAWov0OurT7Aupi+Q7iKHExuWqRmKOLs4HcNAPoHchEPDLSseChdQWOlXlOZ3vin1scEOtjd2+5U6FhBauGRqBsSZXRiMzR+fTyO8Qg/C6YyWjRysoNfvJabFbYSnt+07rr3BHFqqcoCJHZOguPqQ0ywMzRG7m1AImX+vtA1bDIS+lYMTaqYyE8kAS89NCw9rubu+GB3cTJtpsEmWq1RhJ21c/O0ajCq9ENw9ZXCsepQlt57zlQYocd9ORrZQG4itX1WTCknkMe3JN7TGCIr4cYNslzxxtkrZmOWOBAWgjkM8LZdnXRuC1qS+sfjsKxxCFQbxuABtxjTBcziEkY1XUpUkiFwd
+ tMKd1viB
+ d24Qju1TF8G7nuHabDK05vTmUK/s7t7ignMIoK37fnnIa20jpz7ksMEo4GfYBLAYl5Y1DKsLkr4GDsXFbQ26tvejGx7lJ59oZrEEw63HEZ5FCwnlf4Pr1yYsbZ9VpBuzRiAr+e5PXcwjIZgNPKTirLbnOcp6YOjfOFaEWri6fBmVQa0N1g2+Vf4x1J/5zEGmUf3Ab/Q6Av2iPcrSHFw4v2AHN0bC/FcaAx87HmKG2gOsKRyQBgCVRGn5nzoZ//gEYNxmBaCU8fQKP6BebcEuZK5gh77C5t+aevcsgIlVE9SDjlF+3U52FFVyQkFaWOLfkyg4RON0r8nybbGU4xoAWu/IoFlQCG77cRsHvM1tgomrVQtgH/9Y7amK8nU6kgWf0lTZD/B3PKT236euhX15dMBmDVwmCNeDuD9OHLLe2fHY7hHt/6r0DpdhTj10OCV7/ZzUlj9lp+DaAwMYMaclf6zSe/YsPEQgxYTms7bRjsCe+DFT6sfScWSg7r8PAZC4lBtWuLx/G6itCqpCV1qWr6wFalqsJXd2rxZNDcAhU0MrjyZjVpyLyn++xmphkWwJ1dKEXCCXb0xZQicIdZ4c/l/D1lSPD7uYDSLo1NdNU91yAbE2IKOqkV3zrug==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,376 +135,202 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ID mappings are set up by writing text to /proc/<pid>/uid_map and its
-siblings. This requires a live task inside the namespace, and the
-capabilities are checked against whoever opened the proc file. As a
-result, an unprivileged process cannot pass its user namespace to a
-privileged mapping helper.
+Core MM page-table allocators take a parent entry and address and return
+the next-level entry. The sparse-vmemmap helpers instead return the entry
+they just populated, leaving the following helper to derive the next
+level.
 
-Add NS_SET_IDMAP, which installs the UID, GID and project ID mappings of
-a user namespace fd in one atomic operation. When a GID mapping is
-installed, setgroups(2) is denied unless USERNS_SETGROUPS_ALLOWED is set.
+Make each intermediate helper take the entry it populates and return the
+next-level entry, matching the core MM convention. No functional change
+is intended.
 
-The caller or the opener of the fd must have CAP_SYS_ADMIN over the
-target namespace. Parent ID ranges are always checked against the
-caller.
-
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
 ---
- fs/nsfs.c                      |   9 ++
- include/linux/user_namespace.h |  13 ++-
- include/uapi/linux/nsfs.h      |  49 ++++++++
- kernel/user_namespace.c        | 201 +++++++++++++++++++++++++++++++++
- 4 files changed, 270 insertions(+), 2 deletions(-)
+v2:
+- Collect Reviewed-by from Lance Yang and Chris Down
+- Collect Tested-by from Chris Down
+---
+ mm/sparse-vmemmap.c | 80 +++++++++++++++++++++------------------------
+ 1 file changed, 37 insertions(+), 43 deletions(-)
 
-diff --git a/fs/nsfs.c b/fs/nsfs.c
-index 8179d69da038..c3c511133d80 100644
---- a/fs/nsfs.c
-+++ b/fs/nsfs.c
-@@ -194,6 +194,8 @@ static bool nsfs_ioctl_valid(unsigned int cmd)
- 		return extensible_ioctl_valid(cmd, NS_MNT_GET_NEXT, MNT_NS_INFO_SIZE_VER0);
- 	case _IOC_NR(NS_MNT_GET_PREV):
- 		return extensible_ioctl_valid(cmd, NS_MNT_GET_PREV, MNT_NS_INFO_SIZE_VER0);
-+	case _IOC_NR(NS_SET_IDMAP):
-+		return extensible_ioctl_valid(cmd, NS_SET_IDMAP, USERNS_IDMAP_SIZE_VER0);
- 	}
+diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+index 0c53c5bfc8b6..a82e88a22757 100644
+--- a/mm/sparse-vmemmap.c
++++ b/mm/sparse-vmemmap.c
+@@ -282,10 +282,9 @@ static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
+ 	return page_address(page);
+ }
  
- 	return false;
-@@ -360,6 +362,13 @@ static long ns_ioctl(struct file *filp, unsigned int ioctl,
- 		ret = fd_publish(fdf);
- 		break;
- 	}
-+	case _IOC_NR(NS_SET_IDMAP):
-+		if (ns->ns_type != CLONE_NEWUSER)
-+			return -EINVAL;
+-static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, int node,
+-		struct vmem_altmap *altmap)
++static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
++		int node, struct vmem_altmap *altmap)
+ {
+-	pte_t *pte = pte_offset_kernel(pmd, addr);
+ 	unsigned long pfn = page_to_pfn((struct page *)addr);
+ 	const unsigned int order = pfn_to_section_compound_order(pfn);
+ 
+@@ -294,7 +293,7 @@ static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, in
+ 		void *p = vmemmap_alloc_pte(pfn, node, altmap);
+ 
+ 		if (!p)
+-			return NULL;
++			return -ENOMEM;
+ 
+ 		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
+ 		/* Map the shared tail page as read-only to catch illegal writes. */
+@@ -302,8 +301,8 @@ static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, in
+ 			entry = pte_wrprotect(entry);
+ 		set_pte_at(&init_mm, addr, pte, entry);
+ 	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn, order)))
+-		return NULL;
+-	return pte;
++		return -ENOMEM;
++	return 0;
+ }
+ 
+ static __ref void *vmemmap_pgtable_alloc(int node)
+@@ -318,26 +317,23 @@ static __ref void *vmemmap_pgtable_alloc(int node)
+ 	return pgtable;
+ }
+ 
+-static pmd_t * __meminit vmemmap_pmd_populate(pud_t *pud, unsigned long addr, int node)
++static __meminit pte_t *vmemmap_pmd_populate(pmd_t *pmd, unsigned long addr, int node)
+ {
+-	pmd_t *pmd = pmd_offset(pud, addr);
++	if (slab_is_available())
++		return pte_alloc_kernel(pmd, addr);
 +
-+		return userns_set_idmap(filp, to_user_ns(ns),
-+					(const struct userns_idmap __user *)arg,
-+					_IOC_SIZE(ioctl));
- 	default:
- 		ret = -ENOTTY;
- 	}
-diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
-index 91232053775d..190e8c1fe202 100644
---- a/include/linux/user_namespace.h
-+++ b/include/linux/user_namespace.h
-@@ -35,11 +35,10 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
- 	};
- };
+ 	if (pmd_none(*pmd)) {
+-		if (slab_is_available()) {
+-			if (!pte_alloc_kernel(pmd, addr))
+-				return NULL;
+-		} else {
+-			pte_t *pte = vmemmap_pgtable_alloc(node);
++		pte_t *pte = vmemmap_pgtable_alloc(node);
  
--#define USERNS_SETGROUPS_ALLOWED 1UL
+-			kernel_pte_init(pte);
+-			pmd_populate_kernel(&init_mm, pmd, pte);
+-		}
++		kernel_pte_init(pte);
++		pmd_populate_kernel(&init_mm, pmd, pte);
+ 	}
+-	return pmd;
++
++	return pte_offset_kernel(pmd, addr);
+ }
+ 
+-static pud_t * __meminit vmemmap_pud_populate(p4d_t *p4d, unsigned long addr, int node)
++static __meminit pmd_t *vmemmap_pud_populate(pud_t *pud, unsigned long addr, int node)
+ {
+-	pud_t *pud = pud_offset(p4d, addr);
+ 	if (pud_none(*pud)) {
+ 		pmd_t *pmd;
+ 
+@@ -353,12 +349,12 @@ static pud_t * __meminit vmemmap_pud_populate(p4d_t *p4d, unsigned long addr, in
+ 		smp_wmb(); /* See comment in pmd_install(). */
+ 		pud_populate(&init_mm, pud, pmd);
+ 	}
+-	return pud;
++
++	return pmd_offset(pud, addr);
+ }
+ 
+-static p4d_t * __meminit vmemmap_p4d_populate(pgd_t *pgd, unsigned long addr, int node)
++static __meminit pud_t *vmemmap_p4d_populate(p4d_t *p4d, unsigned long addr, int node)
+ {
+-	p4d_t *p4d = p4d_offset(pgd, addr);
+ 	if (p4d_none(*p4d)) {
+ 		pud_t *pud;
+ 
+@@ -374,12 +370,12 @@ static p4d_t * __meminit vmemmap_p4d_populate(pgd_t *pgd, unsigned long addr, in
+ 		smp_wmb(); /* See comment in pmd_install(). */
+ 		p4d_populate_kernel(addr, p4d, pud);
+ 	}
+-	return p4d;
++
++	return pud_offset(p4d, addr);
+ }
+ 
+-static pgd_t * __meminit vmemmap_pgd_populate(unsigned long addr, int node)
++static __meminit p4d_t *vmemmap_pgd_populate(pgd_t *pgd, unsigned long addr, int node)
+ {
+-	pgd_t *pgd = pgd_offset_k(addr);
+ 	if (pgd_none(*pgd)) {
+ 		p4d_t *p4d;
+ 
+@@ -394,7 +390,8 @@ static pgd_t * __meminit vmemmap_pgd_populate(unsigned long addr, int node)
+ 		smp_wmb(); /* See comment in pmd_install(). */
+ 		pgd_populate_kernel(addr, pgd, p4d);
+ 	}
+-	return pgd;
++
++	return p4d_offset(pgd, addr);
+ }
+ 
+ int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
+@@ -407,21 +404,21 @@ int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
+ 	pte_t *pte;
+ 
+ 	for (unsigned long addr = start; addr < end; addr += PAGE_SIZE) {
+-		pgd = vmemmap_pgd_populate(addr, node);
+-		if (!pgd)
+-			return -ENOMEM;
+-		p4d = vmemmap_p4d_populate(pgd, addr, node);
++		pgd = pgd_offset_k(addr);
++		p4d = vmemmap_pgd_populate(pgd, addr, node);
+ 		if (!p4d)
+ 			return -ENOMEM;
+-		pud = vmemmap_pud_populate(p4d, addr, node);
++		pud = vmemmap_p4d_populate(p4d, addr, node);
+ 		if (!pud)
+ 			return -ENOMEM;
+-		pmd = vmemmap_pmd_populate(pud, addr, node);
++		pmd = vmemmap_pud_populate(pud, addr, node);
+ 		if (!pmd)
+ 			return -ENOMEM;
+-		pte = vmemmap_pte_populate(pmd, addr, node, altmap);
++		pte = vmemmap_pmd_populate(pmd, addr, node);
+ 		if (!pte)
+ 			return -ENOMEM;
++		if (vmemmap_pte_populate(pte, addr, node, altmap))
++			return -ENOMEM;
+ 		vmemmap_verify(pte, node, addr, addr + PAGE_SIZE);
+ 	}
+ 
+@@ -458,21 +455,18 @@ int __meminit vmemmap_populate_hugepages(unsigned long start, unsigned long end,
+ 		unsigned long pfn = page_to_pfn((struct page *)addr);
+ 		const struct mem_section *ms = __pfn_to_section(pfn);
+ 
+-		next = pmd_addr_end(addr, end);
 -
- #define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
+-		pgd = vmemmap_pgd_populate(addr, node);
+-		if (!pgd)
+-			return -ENOMEM;
+-
+-		p4d = vmemmap_p4d_populate(pgd, addr, node);
++		pgd = pgd_offset_k(addr);
++		p4d = vmemmap_pgd_populate(pgd, addr, node);
+ 		if (!p4d)
+ 			return -ENOMEM;
+-
+-		pud = vmemmap_pud_populate(p4d, addr, node);
++		pud = vmemmap_p4d_populate(p4d, addr, node);
+ 		if (!pud)
+ 			return -ENOMEM;
++		pmd = vmemmap_pud_populate(pud, addr, node);
++		if (!pmd)
++			return -ENOMEM;
  
- struct ucounts;
-+struct userns_idmap;
+-		pmd = pmd_offset(pud, addr);
++		next = pmd_addr_end(addr, end);
+ 		if (pmd_none(pmdp_get(pmd)) && !section_vmemmap_optimizable(ms)) {
+ 			void *p;
  
- enum ucount_type {
- 	UCOUNT_USER_NAMESPACES,
-@@ -207,6 +206,8 @@ extern bool in_userns(const struct user_namespace *ancestor,
- 		       const struct user_namespace *child);
- extern bool current_in_userns(const struct user_namespace *target_ns);
- struct ns_common *ns_get_owner(struct ns_common *ns);
-+long userns_set_idmap(struct file *file, struct user_namespace *ns,
-+		      const struct userns_idmap __user *map, size_t size);
- 
- #if IS_ENABLED(CONFIG_KUNIT)
- extern int uid_gid_map_insert_extent(struct uid_gid_map *map,
-@@ -258,6 +259,14 @@ static inline struct ns_common *ns_get_owner(struct ns_common *ns)
- {
- 	return ERR_PTR(-EPERM);
- }
-+
-+static inline long userns_set_idmap(struct file *file,
-+				    struct user_namespace *ns,
-+				    const struct userns_idmap __user *map,
-+				    size_t size)
-+{
-+	return -EPERM;
-+}
- #endif
- 
- #endif /* _LINUX_USER_H */
-diff --git a/include/uapi/linux/nsfs.h b/include/uapi/linux/nsfs.h
-index e5909266ec3f..5fc59e2f23bd 100644
---- a/include/uapi/linux/nsfs.h
-+++ b/include/uapi/linux/nsfs.h
-@@ -44,6 +44,55 @@ struct mnt_ns_info {
- #define NS_GET_MNTNS_ID		_IOR(NSIO, 5,  __u64)
- #define NS_GET_ID		_IOR(NSIO, 13, __u64)
- 
-+/**
-+ * struct userns_idmap_extent - Single ID mapping range for NS_SET_IDMAP
-+ * @first: First ID inside the target user namespace.
-+ * @lower_first: First ID inside the parent user namespace.
-+ * @count: Number of consecutive IDs in the range.
-+ * @reserved: Reserved for future use; must be zero.
-+ */
-+struct userns_idmap_extent {
-+	__u32 first;
-+	__u32 lower_first;
-+	__u32 count;
-+	__u32 reserved;
-+};
-+
-+/**
-+ * enum userns_flags - User namespace flags
-+ * @USERNS_SETGROUPS_ALLOWED: Allow setgroups(2) inside the user namespace
-+ *                            once its GID mapping is established.
-+ */
-+enum userns_flags {
-+	USERNS_SETGROUPS_ALLOWED	= (1 << 0),
-+};
-+
-+/**
-+ * struct userns_idmap - Arguments for NS_SET_IDMAP
-+ * @nr_uid_extents: Number of entries in @uid_extents.
-+ * @nr_gid_extents: Number of entries in @gid_extents.
-+ * @nr_projid_extents: Number of entries in @projid_extents.
-+ * @flags: Bitmask of &enum userns_flags values.
-+ * @uid_extents: User pointer to array of &struct userns_idmap_extent for UIDs.
-+ * @gid_extents: User pointer to array of &struct userns_idmap_extent for GIDs.
-+ * @projid_extents: User pointer to array of &struct userns_idmap_extent for
-+ *                  project IDs.
-+ */
-+struct userns_idmap {
-+	__u32 nr_uid_extents;
-+	__u32 nr_gid_extents;
-+	__u32 nr_projid_extents;
-+	__u32 flags;
-+	__aligned_u64 uid_extents;
-+	__aligned_u64 gid_extents;
-+	__aligned_u64 projid_extents;
-+};
-+
-+#define USERNS_IDMAP_SIZE_VER0 40 /* sizeof first published struct */
-+
-+/* Set ID mappings of a user namespace. */
-+#define NS_SET_IDMAP		_IOW(NSIO, 14, struct userns_idmap)
-+
- enum init_ns_ino {
- 	IPC_NS_INIT_INO		= 0xEFFFFFFFU,
- 	UTS_NS_INIT_INO		= 0xEFFFFFFEU,
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index caba2ac33077..73daac18e634 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -23,6 +23,7 @@
- #include <linux/bsearch.h>
- #include <linux/sort.h>
- #include <linux/nstree.h>
-+#include <uapi/linux/nsfs.h>
- 
- static struct kmem_cache *user_ns_cachep __ro_after_init;
- static DEFINE_MUTEX(userns_state_mutex);
-@@ -1176,6 +1177,206 @@ static ssize_t map_write(struct file *file, const char __user *buf,
- 	return ret;
- }
- 
-+static bool caller_idmap_permitted(struct user_namespace *ns, int cap_setid,
-+				   unsigned long ns_flags,
-+				   const struct uid_gid_map *new_map)
-+{
-+	const struct cred *cred = current_cred();
-+
-+	if (cap_setid == CAP_SETUID && idmap_maps_root(new_map)) {
-+		if (cred->user_ns == ns) {
-+			if (!ns->parent_could_setfcap)
-+				return false;
-+		} else {
-+			if (!ns_capable(ns->parent, CAP_SETFCAP))
-+				return false;
-+		}
-+	}
-+
-+	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns_flags, new_map))
-+		return true;
-+
-+	/* Project IDs require no privilege, as in new_idmap_permitted(). */
-+	if (!cap_valid(cap_setid))
-+		return true;
-+
-+	return ns_capable(ns->parent, cap_setid);
-+}
-+
-+static int prepare_caller_idmap(struct user_namespace *ns, int cap_setid,
-+				unsigned long ns_flags,
-+				struct uid_gid_map *new_map,
-+				struct uid_gid_map *parent_map)
-+{
-+	if (!caller_idmap_permitted(ns, cap_setid, ns_flags, new_map))
-+		return -EPERM;
-+
-+	return resolve_new_idmap(new_map, parent_map);
-+}
-+
-+static int parse_user_idmap_extents(__u64 uptr, __u32 nr_extents,
-+				    struct uid_gid_map *new_map)
-+{
-+	const struct userns_idmap_extent __user *uext = u64_to_user_ptr(uptr);
-+	unsigned int i;
-+	int ret;
-+
-+	if (!nr_extents || nr_extents > UID_GID_MAP_MAX_EXTENTS || !uptr)
-+		return -EINVAL;
-+
-+	for (i = 0; i < nr_extents; i++) {
-+		struct userns_idmap_extent kext;
-+		struct uid_gid_extent extent;
-+
-+		if (copy_from_user(&kext, &uext[i], sizeof(kext)))
-+			return -EFAULT;
-+		if (kext.reserved)
-+			return -EINVAL;
-+
-+		extent.first = kext.first;
-+		extent.lower_first = kext.lower_first;
-+		extent.count = kext.count;
-+
-+		ret = validate_and_insert_extent(new_map, &extent);
-+		if (ret < 0)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+/**
-+ * userns_set_idmap - Handle %NS_SET_IDMAP on a user namespace nsfs file
-+ * @filp: ``nsfs`` file referencing @ns
-+ * @ns: Target user namespace
-+ * @map: User pointer to &struct userns_idmap configuration
-+ * @size: Size of @map in bytes, encoded in the ioctl number
-+ *
-+ * Atomically configure UID, GID, and project ID mappings (and, when
-+ * @map->nr_gid_extents is non-zero, the %USERNS_SETGROUPS_ALLOWED policy) of
-+ * @ns. Requires ``CAP_SYS_ADMIN`` over @ns in the caller's or @filp opener's
-+ * credentials, with parent ID ranges authorized against the caller's
-+ * credentials.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+long userns_set_idmap(struct file *filp, struct user_namespace *ns,
-+		      const struct userns_idmap __user *map, size_t size)
-+{
-+	struct uid_gid_map new_uid = {}, new_gid = {}, new_projid = {};
-+	struct userns_idmap req = {};
-+	unsigned long new_flags;
-+	unsigned int flags;
-+	bool file_ok;
-+	int ret;
-+
-+	BUILD_BUG_ON(sizeof(struct userns_idmap) != USERNS_IDMAP_SIZE_VER0);
-+
-+	ret = copy_struct_from_user(&req, sizeof(req), map, size);
-+	if (ret)
-+		return ret;
-+	flags = req.flags;
-+	if (flags & ~USERNS_SETGROUPS_ALLOWED)
-+		return -EINVAL;
-+	if (!req.nr_uid_extents != !req.uid_extents ||
-+	    !req.nr_gid_extents != !req.gid_extents ||
-+	    !req.nr_projid_extents != !req.projid_extents)
-+		return -EINVAL;
-+	if (!req.nr_uid_extents && !req.nr_gid_extents &&
-+	    !req.nr_projid_extents)
-+		return -EINVAL;
-+	if ((flags & USERNS_SETGROUPS_ALLOWED) && !req.nr_gid_extents)
-+		return -EINVAL;
-+
-+	if (!ns->parent)
-+		return -EPERM;
-+	if (current_user_ns() != ns && current_user_ns() != ns->parent)
-+		return -EPERM;
-+
-+	file_ok = (filp->f_cred->user_ns == ns ||
-+		   filp->f_cred->user_ns == ns->parent) &&
-+		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
-+	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
-+		return -EPERM;
-+
-+	if (req.nr_uid_extents) {
-+		ret = parse_user_idmap_extents(req.uid_extents,
-+					       req.nr_uid_extents, &new_uid);
-+		if (ret < 0)
-+			goto out_free;
-+	}
-+	if (req.nr_gid_extents) {
-+		ret = parse_user_idmap_extents(req.gid_extents,
-+					       req.nr_gid_extents, &new_gid);
-+		if (ret < 0)
-+			goto out_free;
-+	}
-+	if (req.nr_projid_extents) {
-+		ret = parse_user_idmap_extents(req.projid_extents,
-+					       req.nr_projid_extents,
-+					       &new_projid);
-+		if (ret < 0)
-+			goto out_free;
-+	}
-+
-+	mutex_lock(&userns_state_mutex);
-+	new_flags = ns->flags;
-+	ret = -EPERM;
-+
-+	if (req.nr_uid_extents && ns->uid_map.nr_extents != 0)
-+		goto out_unlock;
-+	if (req.nr_gid_extents && ns->gid_map.nr_extents != 0)
-+		goto out_unlock;
-+	if (req.nr_projid_extents && ns->projid_map.nr_extents != 0)
-+		goto out_unlock;
-+
-+	if (req.nr_gid_extents) {
-+		if ((flags & USERNS_SETGROUPS_ALLOWED) &&
-+		    !(new_flags & USERNS_SETGROUPS_ALLOWED))
-+			goto out_unlock;
-+		if (!(flags & USERNS_SETGROUPS_ALLOWED))
-+			new_flags &= ~USERNS_SETGROUPS_ALLOWED;
-+	}
-+
-+	if (req.nr_uid_extents) {
-+		ret = prepare_caller_idmap(ns, CAP_SETUID, new_flags, &new_uid,
-+					   &ns->parent->uid_map);
-+		if (ret < 0)
-+			goto out_unlock;
-+	}
-+	if (req.nr_gid_extents) {
-+		ret = prepare_caller_idmap(ns, CAP_SETGID, new_flags, &new_gid,
-+					   &ns->parent->gid_map);
-+		if (ret < 0)
-+			goto out_unlock;
-+	}
-+	if (req.nr_projid_extents) {
-+		ret = prepare_caller_idmap(ns, -1, new_flags, &new_projid,
-+					   &ns->parent->projid_map);
-+		if (ret < 0)
-+			goto out_unlock;
-+	}
-+
-+	if (new_flags != ns->flags)
-+		WRITE_ONCE(ns->flags, new_flags);
-+	if (req.nr_uid_extents)
-+		commit_new_idmap(&ns->uid_map, &new_uid);
-+	if (req.nr_gid_extents)
-+		commit_new_idmap(&ns->gid_map, &new_gid);
-+	if (req.nr_projid_extents)
-+		commit_new_idmap(&ns->projid_map, &new_projid);
-+
-+	mutex_unlock(&userns_state_mutex);
-+	return 0;
-+
-+out_unlock:
-+	mutex_unlock(&userns_state_mutex);
-+out_free:
-+	free_new_idmap(&new_uid);
-+	free_new_idmap(&new_gid);
-+	free_new_idmap(&new_projid);
-+	return ret;
-+}
-+
- ssize_t proc_uid_map_write(struct file *file, const char __user *buf,
- 			   size_t size, loff_t *ppos)
- {
 -- 
-2.47.3
+2.54.0
 
 
