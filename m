@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E28DA606A335
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7AFA606A332
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWVHP0f8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdYP13bA
 Received: by kanga.kvack.org (Postfix)
-	id 037536B05D8; Fri,  4 Dec 2026 22:28:15 -0500 (EST)
+	id 7B1F56B05DB; Fri,  4 Dec 2026 22:28:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 00EF76B05D9; Fri,  4 Dec 2026 22:28:14 -0500 (EST)
+	id 7628B6B05DC; Fri,  4 Dec 2026 22:28:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E18E26B05DA; Fri,  4 Dec 2026 22:28:14 -0500 (EST)
+	id 602AA6B05DD; Fri,  4 Dec 2026 22:28:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9714D6B05D8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:28:14 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0F5D11C3B86
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:14 +0000 (UTC)
-X-FDA: 85508496108.19.F1CDEE0
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 233C26B05DB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:28:22 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id AEF69405C3
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:21 +0000 (UTC)
+X-FDA: 85508496402.17.CB98B2D
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 7AB031C0003
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:12 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BWVHP0f8;
-	spf=pass (imf21.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	by imf19.hostedemail.com (Postfix) with ESMTP id 30B0D1A000D
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:20 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdYP13bA;
+	spf=pass (imf19.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796441292;
-	b=OKGWnSb/1IZxii32gk3hoF/7+bDxZSmBjWJXPGgSLH0+YMZ5kJclRnQFoPHfH9z5XoqHCt
-	xzZKJuWQRwRGVLSbgK37t0QvJ3aaYQbe9uA/V2oYgh3MOCsLi/y4cPwPJn9oBRveHe9Ifb
-	faa/9osWYGdTwy3mN8PrUaxwxP/GgQ8=
+	t=1796441300;
+	b=AHzpZZDRytGGNdEyAgD37v/n3CptqTHHbRdk/mgfjQGCDwLu4341LejQtVbrgyz0O9BOqv
+	Lh2ztFgwtxNF/uu3MXY+/e/oEcfFVkwFx5Wmdl4sJQp2/HPU72ETCjR3OAPKxtnAm3ukZu
+	Qw1aG+IhRYVN0sjANAhQLpPSd1Fzn5s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796441292;
+	s=arc-20220608; t=1796441300;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JLHEUOZKskSL43OPPYeORQ0s4oQmjO5EJV2qDJF/wag=;
-	b=v/hpv6hkgafT4OTHhaQ/WK+YSn2SfPVpS9Lpf5u8edPNOGYsaY7RJ+Gkr8Cx2vXpQZvxpU
-	ih5q55B1BLxSykYyUujtZa7xmM4aFNV+JE8YNZ+sX681MeZ8bEFECdlGMeArYO6VFTSdPK
-	OrKOYavYGBYsh0lOZ0aUDbAe1yncZow=
+	bh=kWqp3VTb0MLF3FJyKNP713srnxvpacsV/m/BoRWwxMg=;
+	b=M2zSRh7pXQIuMUG5qPTpaQEtv4Qf9MQH5GanxFBD5pThYBR8Trz7N5hY1cKCwvgeAz+7G5
+	fLHan5S9QRKQuvwKpW15l9/zIrvPrDM+LZHj1mIXviBYnQ7yOymozjEMICo/3yhlsjXN9+
+	djEXMlHwWcDEhuYPr+JbYsreFO+Wbls=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BWVHP0f8;
-	spf=pass (imf21.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdYP13bA;
+	spf=pass (imf19.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id DCC0A618F9;
-	Sat,  5 Dec 2026 03:28:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E371E1F00A17;
-	Sat,  5 Dec 2026 03:28:10 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id BC1A961B1D;
+	Sat,  5 Dec 2026 03:28:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ABCEE1F00936;
+	Sat,  5 Dec 2026 03:28:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441291;
-	bh=JLHEUOZKskSL43OPPYeORQ0s4oQmjO5EJV2qDJF/wag=;
+	s=k20260515; t=1796441299;
+	bh=kWqp3VTb0MLF3FJyKNP713srnxvpacsV/m/BoRWwxMg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BWVHP0f83DMYWTgrZxc5hm1dJIWXsC++J/QJNsJHZ8WOn70ef9Qpv2iCgfjSHRiHF
-	 RRgKrt181Kb2JfFUca+xJd6g8rsiZHoXjH3/EkxaCF2eOefQVEGr7Ow7xe/5G2aMeu
-	 2ACHQSMeT/5CYQi4wiVI21zyXoIZ+HYiYzAooBvbyK3muDGtWnjOnnuheNMHzlxcvx
-	 Cu6muLlShwjJP4IpEo8rTxYYvmN+35xT8TCiqq1pkJxcPmlP7grIoo5AuBEdyeP0R8
-	 KRDQMoBYKqvYGITHfGMNcnVR++gttOzKKmJoxHcWz8bdfapw+XagivMzhFo2d74Yux
-	 NpuDYIOl3QS6g==
+	b=UdYP13bA5cJku2JzN9lZ2cMS1vXljONVYUTs+HPj4PMqIqIh/dS8YkKn7m6eGw9Tn
+	 0gHbDTHTMR7HLxRIaa1eR4U6AQiL2HM4YCimKTwSB15rSlFJMaJmqH37tFQ0AcbSQp
+	 jl6lPM4LYeUdPqvAe4ntKUoDiau051ZuTcPeCpXDzI9qdvA0JhMc1IeeWlvYf2LJqY
+	 e5HPpFEjprnRbypL6jvoX5AklcSHGSGFu4h7OIIPqIIOpnhxcEppAwmihWTdc9KaSA
+	 3ltcRYQ4mlIsXir0QcwIowGIC6O/IbBM2rIF74sNSWYsBzC5AmQWN4OWF+o+0HQfEW
+	 Z4JXapY7s/49w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 21/28] ipc/mqueue: Implement ->set_run() fs_context operation
-Date: Sat,  5 Dec 2026 05:26:26 +0200
-Message-ID: <20261205032633.1702772-22-jarkko@kernel.org>
+Subject: [RFC PATCH v10 23/28] landlock: Enforce namespace use restrictions on run
+Date: Sat,  5 Dec 2026 05:26:28 +0200
+Message-ID: <20261205032633.1702772-24-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 7AB031C0003
 X-Rspam-User:
-X-Stat-Signature: 5zma1h8dhp4uxp9kyg8xi97kj3iq8ned
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 30B0D1A000D
+X-Stat-Signature: ndj7cn4jsb4j6zib96z7k5a6sgkxrmgd
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796441292-350985
-X-HE-Meta: U2FsdGVkX1/tF1cEEVxTu/knl7NNYn2Dnb2ptrN653QoiPmp7l5ijK+pIFoH6u+U1ZwPGt+m3Zpj2AbY0eqC8ntrhOAtrYRefk/LgO7SmxSvfsh39fmYjY7p1HOT9nhvgSZZf745CQq0BRfYd7LHdR44lfp4JYmdOPzACuDsv5hNXO+wReLLCpJAUwtpiFigdZ2lF+R4Ya2D7odtDVmM1EsM0a1TAzecKT/pNgCxEt/SYxem6nR0iJE55zweX+lq9os6bAk9PsIBYdsR54V1ta0SPFi3Axj8ycOjcRmPNcuATOpgw+S1cmqUBI/l0Fqnmtjs5pzdYEUNv/9JY18OhgwyyY4gNdiwqZoPBvjy64k71JzcMl88s+9JZjhU4qoC/H5BaQyY2YCWVks61vwaEHZxAufRIl0oEWBOOv+lPDrG62dQKyQTI9N44g9xIgl09KW2ywBUwgGhPGhV4R5XMRoDX5QMREqsS/I4iKIqZD/TcfMFoiSA7Ltr9QbSDuKZpe78t4fJBefH+zL0qrlABr4W128KzQDtAwjf2pwdoxHGQGMB+0O+zZA4kvDE7wXy9mkb9gfkQXLQU9GWykeBbThlwgPKZjHVUTPZEGhCwjfa0MGoE7x+cBLT5wOvq+QYalJDDDVVtEb+sJoe3SqI2fS1GJqEwhk0AQgX180vW8kUzwui/X54WdERma+uxMNuDifhBzAhKQAQTC+L57eshOQFQaT1S1hfg9ISTXIn18feHk+r+F9ySzCKbRnUch6Vp8H+Z7tVpw463y0HUEELXc+woQFaiT7OI86qu44dLpkJ3YWrrQKJ3hrhOCqLwEYHRtL09Fl8wepkZJ2Iw3fG+h+WS+S2bRgjLIdQLTs0MF/0mQb5fVjCKY0tLCisYFikyFthUoZFCFSiUNS9xBg0yHg+XGMy5+0jDzItrRM4wgqBcC8GFJyZtaUQ1PPlII0duN6fuJ5K0tX1MOnPDYl
- aG6WwJ9p
- H3MyqV0U0FNU++3v0ztUIV2ikuSh0WmilRKhqK19gwtd5H55dfEKxG88Y0kVzfgxYUofW7rchaYnlI3C93tzf+Dxetd33ZWccWGJP+7tTs/DbWG5Y4vf9306CtyUGhByt3X7csSbpzd1w64ktPor7Z6eg39+TLzQ9uedVrA5z8udw3UBS2leE1ft8zmK2aV5LxiFgrwbSYwAzUNjm+hbIE8kswxgnqiesUEwMUkeN5gfDycCm6P6GHwJQQCOCGTpeFyjEjaAVjvk6rZ3RVdIlrWYppHrw3Rl9/G8oBSpct6RYr8PlSFgxWE7BDXwHC+J/i2YAGHlgwrnjSCjE6BUKd2FUW8Hye4gx04KSpeuSykkdie0UUEWGynVMhhM5n+HKGLDmLzxI5Iyx19bqJY/pLyxRdAfEMWbC46Yo7oStE0KC0jSfEFGoVNQPuF/zHmXXONPXc8fBLuifEDz1lCpkJU4YvTc1lshiBCoKE0SuoZj5dvYbYAHazLjfYnQgiSVGyxpGkWUrXC+fEy5CGPDci4eGA1Vu7Kp8UNHDEkl9VKEUEzJ3Cqv68vaLfw==
+X-HE-Tag: 1796441300-93083
+X-HE-Meta: U2FsdGVkX18lv4ceYqJxNCCx1OV4htfGwuANVmDTshMY6EuTb3SnUi4UjvbeiMOTOxch69mS7XdXjNDNxwSp/2USW0Uxkc2ksgb7TMlq2fKlafBH1jZuj0JWO6C2YO7xnYGQ/nrkkFZYRIZmjKprXw5aZ3Wr4CC1/aCzmUoKM/bNoLWYyhmUFCmYe0Zpy3X/cWj5gZQLbc+aU0XYGLTw0lh1KA9L+boQKsf+iRggF0hL3xHfR3/Rb7/F5+Fg4qDXnIajJr1qkyXxFBCAHgCEF5QRWHVGepEs8ETrJMSUmvAE/K9Rg5dC953WUGCw2yKGpRifbgiG38W83SM0zUEw56n1GuaNOrKHQNBZPalBu8fEBFk/PUF6G/b5espagkeko6f99qO5KuGUJWBE4Sgl6o/R9l3ZMCsjlS0CyVMWOjzwP/KzeldSRQL2rVJPnHwMpMEuvzq33YdEHytb4iLxfDKcLDFnt+EnZZDAbM0fXee/h6ZC+1t2+s/l1KzVugrC7R7gmHngXmMpE46nA56w+gUgMzI9MZmBfq8QOB6XMU7QBBMRUxfnBSG/e2SNdlYdLecN2tNlSaHRh+OT80RIyW296mdbcq5sf0UUGQ1Byieqv+hDQ9lXVFz2FEFDQ33cDdk0K4ysYLEOUie5r0eEdn4Kw06mZ7iNP7HzBpRJ6VVip6M499WUYsu4QQIP6jhCIp2LzrvIUPQ2Lo5r1fQHyQm2qIAqg2WEO5m6YHgwBHClkXZn4Sfn7JcXW02iqpH08by+MQZR1dv2d5tq0DOrFy02ljqqn0o/rLXd4psOSyzX2VA1MXY4YfgL27SlVmpMTfrpZAZEMXpxQNMXKXLW9WNBciXT1K0d7cPF2x7k9hzUKJaRk0P2HbqqoYd4dDLOmy1YxF+zPw6o8NuuvxsztXq3pNF5kaPI212BdN+bRB2KxWtAgcjEiLfrQ4ZNyNaUN2/Vao35rslUPUJDghe
+ jNFPJUqO
+ LX4HEiekRYnTe3co8fQdVVsk1Ffjn12pgwOY2WEsEau0FrH0P176s18G4W9AsdjWAJ3i3VyomVG9XjyyBAqncSmufcLrsGLCPgCRwaQKDdYPntR/T/HVhhs6Lg9e21/ZGHxPbi+hS4KliDs9TJTsMlviBsxFhtHp8BMFBN9mr/e8anBaz1EA7kCEDhIsSFkH7O6fDFfrDUYW33BwtHNcwn9NJZ/0m8+USbRKHpUhGOYgQombKRPcDaxR+Cdw09fn8IAmanLGdjn+OZHPJaLUgn+r8weRJxMKHV8sPxMBCoJAxxxA91hSAnquC95K6BKQAEHDmpdXvd3fyjFtfjGPT9DYADnHvEjqr3kUUDKKSHl42W2kA+971PHxxDC/L5Z8gxudJQWnDLCLPLqJwQHO2HkXChDUklSqZatitoUBfW30CDcb1TNzwnX/0193V65r8oEZv9suFcTLIQddETEKezqoEMmj5KpbJN39iHlKIreNrO2m48wZUM3SCrA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,92 +167,112 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
-fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
-delegated by FSCONFIG_SET_RUN and leaving the context bound to the
-caller's IPC namespace.
+When a Landlock-sandboxed task holds a pre-opened run file
+descriptor, sharing namespaces via RUNFD_SHARE_NSFD or spawning a
+child via clone3(CLONE_INTO_RUN) switches into existing namespaces
+without passing through security_namespace_install().
 
-Wire up mqueue_set_run() to switch ctx->ipc_ns to the target
-run's IPC namespace, update fc->user_ns to match, and mark mqueue
-with FS_RUN_MOUNT.
+Wire runfd_share and runfd_clone in Landlock's namespace hooks so
+LANDLOCK_PERMISSION_NAMESPACE_USE mediates sharing a namespace into a
+run and entering any run namespace that differs from the
+caller's current namespaces.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- ipc/mqueue.c | 31 +++++++++++++++++++++++++++----
- 1 file changed, 27 insertions(+), 4 deletions(-)
+ security/landlock/ns.c | 63 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 59 insertions(+), 4 deletions(-)
 
-diff --git a/ipc/mqueue.c b/ipc/mqueue.c
-index 322c3dd98c44..f31df31c5053 100644
---- a/ipc/mqueue.c
-+++ b/ipc/mqueue.c
-@@ -30,6 +30,7 @@
- #include <linux/audit.h>
- #include <linux/signal.h>
- #include <linux/mutex.h>
-+#include <linux/runfd.h>
+diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+index 3d443599b16f..5851195e31f0 100644
+--- a/security/landlock/ns.c
++++ b/security/landlock/ns.c
+@@ -13,6 +13,17 @@
+ #include <linux/ns_common.h>
  #include <linux/nsproxy.h>
- #include <linux/pid.h>
- #include <linux/ipc_namespace.h>
-@@ -400,6 +401,20 @@ static struct inode *mqueue_get_inode(struct super_block *sb,
- 	return ERR_PTR(ret);
+ #include <uapi/linux/landlock.h>
++#ifdef CONFIG_RUNFD
++#include <linux/cgroup_namespace.h>
++#include <linux/ipc_namespace.h>
++#include <linux/mnt_namespace.h>
++#include <linux/runfd.h>
++#include <linux/pid_namespace.h>
++#include <linux/time_namespace.h>
++#include <linux/user_namespace.h>
++#include <linux/uts_namespace.h>
++#include <net/net_namespace.h>
++#endif
+ 
+ #include "cred.h"
+ #include "domain.h"
+@@ -93,10 +104,10 @@ static const struct access_masks ns_permission = {
+  * @request_type: Namespace operation reported on denial.
+  *
+  * Shared check for namespace_init (creation via clone(2), unshare(2),
+- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
+- * when the namespace type is not in the domain's allowed set.  At allocation
+- * time @ns->ns_id is already set even though the namespace is not reachable
+- * from user space yet.
++ * open_tree(2), fsmount(2), or run(2)), namespace_install (use via
++ * setns(2)), and runfd_share / runfd_clone: denies when the namespace
++ * type is not in the domain's allowed set.  At allocation time @ns->ns_id is
++ * already set even though the namespace is not reachable from user space yet.
+  *
+  * Return: 0 if allowed, -EPERM if denied.
+  */
+@@ -141,9 +152,53 @@ static int hook_namespace_install(const struct nsset *const nsset,
+ 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
  }
  
-+static int mqueue_set_run(struct fs_context *fc, struct run *run)
++#ifdef CONFIG_RUNFD
++static int check_runfd_ns(struct ns_common *const ns)
 +{
-+	struct mqueue_fs_context *ctx = fc->fs_private;
-+	struct ipc_namespace *ipc_ns;
-+
-+	scoped_guard(spinlock, &run->lock)
-+		ipc_ns = get_ipc_ns(run->ns->ipc_ns);
-+	put_ipc_ns(ctx->ipc_ns);
-+	ctx->ipc_ns = ipc_ns;
-+	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(ipc_ns->user_ns);
-+	return 0;
++	if (is_current_namespace(ns))
++		return 0;
++	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
 +}
 +
- static int mqueue_fill_super(struct super_block *sb, struct fs_context *fc)
- {
- 	struct inode *inode;
-@@ -453,9 +468,16 @@ static int mqueue_init_fs_context(struct fs_context *fc)
- 	if (!ctx)
- 		return -ENOMEM;
- 
--	ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
--	put_user_ns(fc->user_ns);
--	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
-+	/*
-+	 * Reconfiguration keeps the superblock's user namespace and does not
-+	 * use ctx->ipc_ns, which put_ipc_ns() could be tearing down via
-+	 * sb->s_fs_info.
-+	 */
-+	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE) {
-+		ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
-+		put_user_ns(fc->user_ns);
-+		fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
++static int hook_runfd_share(struct run *const run,
++			    struct ns_common *const ns)
++{
++	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
++}
++
++static int hook_runfd_clone(struct run *const run)
++{
++	struct ns_common *const namespaces[] = {
++		to_ns_common(run->user_ns),
++		from_mnt_ns(run->ns->mnt_ns),
++		to_ns_common(run->ns->pid_ns_for_children),
++		to_ns_common(run->ns->cgroup_ns),
++		to_ns_common(run->ns->ipc_ns),
++		to_ns_common(run->ns->uts_ns),
++		to_ns_common(run->ns->net_ns),
++#ifdef CONFIG_TIME_NS
++		to_ns_common(run->ns->time_ns),
++#endif
++	};
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(namespaces); i++) {
++		int err = check_runfd_ns(namespaces[i]);
++
++		if (err)
++			return err;
 +	}
- 	fc->fs_private = ctx;
- 	fc->ops = &mqueue_fs_context_ops;
- 	return 0;
-@@ -1613,6 +1635,7 @@ static const struct super_operations mqueue_super_ops = {
- 
- static const struct fs_context_operations mqueue_fs_context_ops = {
- 	.free		= mqueue_fs_context_free,
-+	.set_run	= mqueue_set_run,
- 	.get_tree	= mqueue_get_tree,
++	return 0;
++}
++#endif /* CONFIG_RUNFD */
++
+ static struct security_hook_list landlock_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
+ 	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
++#ifdef CONFIG_RUNFD
++	LSM_HOOK_INIT(runfd_share, hook_runfd_share),
++	LSM_HOOK_INIT(runfd_clone, hook_runfd_clone),
++#endif
  };
  
-@@ -1620,7 +1643,7 @@ static struct file_system_type mqueue_fs_type = {
- 	.name			= "mqueue",
- 	.init_fs_context	= mqueue_init_fs_context,
- 	.kill_sb		= kill_anon_super,
--	.fs_flags		= FS_USERNS_MOUNT,
-+	.fs_flags		= FS_USERNS_MOUNT | FS_RUN_MOUNT,
- };
- 
- int mq_init_ns(struct ipc_namespace *ns)
+ __init void landlock_add_ns_hooks(void)
 -- 
 2.47.3
 
