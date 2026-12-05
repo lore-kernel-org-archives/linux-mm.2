@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FEA0606A685
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EAE06606A681
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmtxzglN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fflc5EKj
 Received: by kanga.kvack.org (Postfix)
-	id C3FA36B05C2; Fri,  4 Dec 2026 23:19:35 -0500 (EST)
+	id 9A8AD6B05C5; Fri,  4 Dec 2026 23:19:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BC9BD6B05C3; Fri,  4 Dec 2026 23:19:35 -0500 (EST)
+	id 958776B05C6; Fri,  4 Dec 2026 23:19:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B068D6B05C5; Fri,  4 Dec 2026 23:19:35 -0500 (EST)
+	id 895E66B05C7; Fri,  4 Dec 2026 23:19:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 741DC6B05C2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:19:35 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id B1BF9C02A0
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 492D56B05C5
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:19:37 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A64841C3BC0
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:36 +0000 (UTC)
+X-FDA: 85508625552.13.1C76FB3
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 131CC18000D
 	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:34 +0000 (UTC)
-X-FDA: 85508625468.20.44D7416
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 01387A0009
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:32 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gmtxzglN;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fflc5EKj;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796444373;
-	b=haT1M7hSUmrV6znz9jGFTjNcWADM8o5TNOEPPrK8KPUwWZ128iSrJ35xD26ZLuXgj1nHiX
-	GitthkuJ8NcpP+kvww9AtCVRpC5D6zIXnuVcnSsS2TNmk6QaD9SZcS9KHXv6LAMY5Otfiq
-	mPV/i/Ewa8QlIdleiKourGqtoK4CrGk=
+	t=1796444375;
+	b=Wgc/s2JsRwe7JpLnZ48qzE2kCA+sWHSsXK+PiXhHpvN7d6n01k/RfR9VgVJuSaRsEdwuhJ
+	YaXYalhHXnZ4PraOPk2TdWZilaGPUON5Kzu1+H0oDdtx4TmrTJxyN8zh117hv6r5sfCEWO
+	jF01pKFKGizkxTJ6Wgh3QKwPh3OcvSk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796444373;
+	s=arc-20220608; t=1796444375;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mBKb+jyWp2JOSzhF0MgtXASWSeatmoakp/4rhhI/NIM=;
-	b=Q5KoWFG5pCJM/6IQ4lMrY/jnYKIFkldQpxV74Sk/Ks5zV7AR44cr9ItMDripR2rFYeptpq
-	mHfYkF1vWhGk92VzxrWqYoqEDWWxrg4HW0k9emJngaCzK4/Sk0es4wQAYC2b1jomgITt2Z
-	RRFL+g0INu3zOrRdy/Z09W7ei2Avg48=
+	bh=n9xGt9NGnmAm/dCgHypoPsoG2YrGDPgpGaxEo4otz/o=;
+	b=bUzQt3gmXDQfuDSlXhSF6kxCr37XGTzi5x4t6StFJCY1IKrnCPggmFHyVdeps2Pq4aHKZg
+	tqBSzfeNSBSICFD3MzwSOF/oViI6ZAImEjUMdJKuP3aB5uaYGjdyV0/b3FLavn3ikmjotI
+	Tv8eHOjouHqvxQxHWwf2sZv/lwszDGc=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gmtxzglN;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fflc5EKj;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 38B5C402E3;
-	Sat,  5 Dec 2026 04:19:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E2F1F0092B;
-	Sat,  5 Dec 2026 04:19:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AFACB61CE7;
+	Sat,  5 Dec 2026 04:19:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F901F0092B;
+	Sat,  5 Dec 2026 04:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444372;
-	bh=mBKb+jyWp2JOSzhF0MgtXASWSeatmoakp/4rhhI/NIM=;
+	s=k20260515; t=1796444374;
+	bh=n9xGt9NGnmAm/dCgHypoPsoG2YrGDPgpGaxEo4otz/o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gmtxzglNjFf/QANLCJzLZwxsyl0bIHXc3EisqH08U77cGRE/Fs3C4CuTBJ+nGU3dt
-	 DCKrLf6iEyOvMpPzHjMq0ALw1HF189Kc3e+j5QEcUVeq+CIxUWTvtgi1T1ycQ7LJU3
-	 2Kb4jGkx9sxVmukJfiXGvyP3G5yYsvK2iHPWERzqGRzz4UgWXiHvKnPmPKqOqBBQZN
-	 Aptyi91HGnuRzSt6+Upo2Z6ksxsXoZ1MnDeW42vbGNm7ExBFanClOdZgf+46VIPIfa
-	 /cx8q2ps7RuXLCTHtlAVxYzkmkKuglXfa8/A6N1XGJgZJUFFzYOXkEhmKI2Mh8isTu
-	 rEN6WexWz23oQ==
-Message-ID: <sashiko-outbox-251075@kernel.org>
+	b=Fflc5EKjESQU/aCp+eRhj1j5SW56s1pdVEIuk/N+3NpA9rHtEI+R0jQ25kJlBfEuc
+	 ynz2/rcEmmtKbSE5dNgxrtTXkiEVN56uFthZdoC2/w4Gvl9MCyDTzS6frpDH1sOLJc
+	 ffC71MowjmSswgYyM9tjNUasItVz7nZVGhzL4g00j+spdSizW/IO1/v57Zh0laoMD5
+	 74yMWpbcYQipXagTqj8x9zaytdNmUoC8Bs73VOPwsabdvGMpmkwJvEz31tiJ4AWKj0
+	 5UVHrO6W42QAUGnj8L3i20YYCRulxzTZhSxE0ekdR5bSP98BVBatL/VWf8ReySBJHO
+	 wRAd2bjphYyGA==
+Message-ID: <sashiko-outbox-251077@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during
- lazyfree reclaim
+Subject: Re: [PATCH v2 9/9] userfaultfd: avoid transient none PMDs during
+ UFFDIO_MOVE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zi Yan" <ziy@nvidia.com>, "David Hildenbrand" <david@kernel.org>, "Baolin
  Wang" <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico
@@ -73,26 +73,26 @@ To: "Zi Yan" <ziy@nvidia.com>, "David Hildenbrand" <david@kernel.org>, "Baolin
  Stoakes" <ljs@kernel.org>, "Rik van Riel" <riel@surriel.com>, "Vlastimil
  Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>, "Kyle
  Zeng" <kylebot@openai.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, "John Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+Cc: linux-mm@kvack.org, "Andrea Arcangeli" <aarcange@redhat.com>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Peter Xu" <peterx@redhat.com>
+In-Reply-To: <20261203-anon_vma_uaf_fix-v2-9-3d4c746e8839@nvidia.com>
 References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+ <20261203-anon_vma_uaf_fix-v2-9-3d4c746e8839@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:19:31 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 01387A0009
+Date: Sat, 05 Dec 2026 04:19:33 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 131CC18000D
 X-Rspam-User:
-X-Stat-Signature: d8ucx8o9r8g18kxqpa9dtn44ku4mq968
+X-Stat-Signature: h6g7cdjxq5tjyx8brx4p17wcoaduir55
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796444372-638492
-X-HE-Meta: U2FsdGVkX1/KEPcnnhH2ePuqdheP48UZp6a0NBvnjIEWW/mzU9Gfmd5HzNcT1IeOGRyArUzMP0myNCFUJ2bJnqLW99GaNpylS5EcySI1h7f0Ga+XnZbrTpvR1sD4EAS0Q6gmdhv58ivsaWiYlInJaj1xp3aQ1d43BRwwAEFFVwBz8vnB2nVQMb69/5V5842PVi0VZPoSrORj74btKGcZPCSi/icB3MCTyMMGaRGCX/b8DpDr7BkJQ/4WUOKZd9OQwyIkCZhIJfExSx4MLQir4LX1E4pudI7JN/Dn+wlFN7qsga4YrhuLM/rw5qi+VGjZl0SidNO1tPF7KmlmFySdWjHU6BlUH4GC88DnmByAC2du9RSpKNEfgz57gFQ1di2h3T7XH8ucwIg73aFg6jhC7pKnqws13HF14kkRxmx1atiFHb19G+wsYXgkeNyf7J+tk+A/5KqD+CCO8JbP42OA041nvRMGEHM83Bjn9KzcdvQmsFXwYgRG2UmrPn0gI60SnKuEkHfc6mdFQQU41Ah8ktrejogK7xrKSFbuENYAjb8iGQaE57Qyiu8LHXjsDikXhyAE6ak1jZL3jDSliSkpq8QkgkOj3HviQPI7JDotDlpdB+GkI4pQN4k8tLWePnlPo8sGUqsTF4mzElY8edywliz652vjp/yH5R4x2tDWiPnTc0K3Bde6UM1gc3UOajT+tIwwxT8XCfIK98RHn77mEmH7Mt5Rs3Foh61UXjmbbMaQr0+Fp28sgQTrB50QvyBSs1yMteLti3ZKI/OAgOXL0wIUT2BwHib3qV5lLnVojIfUQRqZN0Q/NoPCIT2ikV2H3AiM5qhG3ZuefVkEv4RrsAXrg3S832u9IZyCOe8FKtoWNqnUvMFGKVD6ggOLxGSMBSgjofE0FegGYwuw0M7gZfwmtWSYsaRI8HizEMNcduWOyBhhpEUtT/RpYgvgsfdK0QWN4mc8tL04ojRmDGY
- X4TKJ/8C
- sgcOg3Gd7C6QJ9MApwvtTFHdRn5jJ+S5SHazvgFdeAYOpcu+OoLBmPrcOFaydRmDz2Dl/7hU0F8fyFP37VIp/o+Dq+Mr3MReK667qash2ZmZK8aclkRTdP5/oEEphQW97x882+lTLUV/gEZ6qXpPSEj9ueycQk9O70kL0AwaSPhkaR2dRSkuyUCf/qDz+YuF8k7iq5LRVVhTYUuYI6hE8EHQa6U+2Cz5qPlnxGs8Ubj4owkGk3WOsIvUn2yhRe2S5jByDuGOIsMoeaxJjn+NlZGCTVlQXV7TUWIyz6oy4pMeDSafcCCMcNmZ8dNeGfSx9SsD9ELOuVBcGlaGO5J7OqDvoyM4pyQYnVArtjxg1iLPjr8dQF8BJTQo8yPM8iauZXlkvWpviEnVvC5hv/9mt8ZSzFj1QgmPPoetcIBaT9OcNedRHzncKzPdeSGQCIWgVXB2VYhDoxtyWltsv23/99RrV38ju/HoWSEaeURw2cMbldQIz27uEH3wtVW4jqIYCaB/CFRjzVE6U5m7sU7vGmBwU4WXaNBJeW/elnOF81Y4sssdrtgvR2iCESHO9gpcydRXUjQDiVJvnIbLX9CQjcTZlcUMTLiovLjJ7tVkGwlEgVBhK+mdviEGOlwibFUQunAFLDIWt6MXipxz0O749zwEEomlLp70RTilg0xb9324BP9W5V+7ftHuKJdXvcygCN84AUpG6+PPMrfua6NblEQ6FL/dG32lMkXvbl439qnfm5gknrxsCjUCMbXa7n2jH5cF/F9yoUIz1rvoUEJ0cnUa+vbdPgg/if2e9Xu0jMglDc4uFbv5UBlP7mz+30y/8k7ZEL/izXRM4t3xj1LOMBFURmBSjEwPRPjqE9mEyGV+ces4VoilfwG8IH0fd1aSgyqd1
+X-HE-Tag: 1796444374-45021
+X-HE-Meta: U2FsdGVkX1/lX62v5tUbyqm3ybqr2bGnrZl/Ly3W6XSEJusl/GTGYTYRVfmxQqfNe2x3x0oefWhn3SmpwWpvBLch0Zyuj8OzLywHIUzS5WnE4UaGE4jWLNP+5g7eGXSmy0UkUWqMmmAZS2kmKS2LuzV7sWs7j7cW07Rn6A+jdvcGquNg6EjHEO4+uirQ7rI+lODH7+Jfld9v8ljn2+vM1REWTdLdqT8boaBjtg4lHWBEK+Q4DlTVfmAOrpm/yJUhFRjx1V9NXEHlA2VsxTPnjFdyd8jAb/IHh82xzHiMY5TVXLUknc7uqzRCAhXIaL1gn+3jscvqoxQd7/cEZiGgnaOgBCzlSf28FftT2l86f8l59Ihb75EtFj8sJR22rrJ0z+pDMzbt63yy0cIxxIzA+1Gay99SSTad03yb2eFLmLqwLHGsEhSG1t+2Ju2rjiKJRjAqckt2N1+CkT1tV+rashhqYVuMrAI56bbYCgjLt486ceeen+ksgj4OpdRWERIhLrx9kDnIWiiTs5GYMKpoZQbW6J7lEmUJ/dIyslLy5ioUzOGL2q9Q0/vZJKr8yRmRUFbgwBVv2lQHeQvJjyxgQF5eYmKjUNNvCW+FYXNnU5GOS7AwU/WXz+o4G84t/yWqXpDZs4N78bmT9zqWD1mphCTCM7vuVVeQFsRhMkOF79ulxohMOLGtNxnkcXKD+GjU2674/7wZqYsmUwnQgpOfpUZT/V/vH0lGsM2iqxiJ/BUuD4/B9n/PQIbeXv76wyChE3anzQ3CzIsghmLecbdxwBoj+iU4OEyQ1B6qbREFQeZNgujGhkiHFpgJSG8JXxsJPBGcmNQq0yylJ+9lQ9v18PUOa7f0ypJqO8lypuLId1+45KcI9Z9FewzTko61GpIpsx8ZAs2jgtiU3+Q/OsvlVZpCBHZoJV9wygEIB/4+gx28Pc0L1dTIAMYWsSKBne/LL0cpqQWIBoYpk9E61qs
+ lcAQJO5l
+ BA4j8a5QApg+QXQA9pVY0NZPuqOs/nASVjkBmXbM9dSfnGJ/m5YeEXJEBZ+kT/CdPKZY/a+o9/GQN+HJJYQZ/W6pfXyJ6YIntRFOYDbqSiSOoJH/gcqd+4PuH4NrQzerD68nTz7TErAVqH+4WCmXImquZNGZWTLU+mQdJsr4mbNGAJSU+EGAe6m9enXRm+K+WxaZ2gxNH2Jc+ijPwyceEfTjKZ9NOk8zUvGVftzXt0ccwRlvX+/H+oVLymTecT+3AXQuZBGreemSewRF9R/WjpQHoZno1Pc8ABThPRpyJ9nMC2Sbu7mfRoURAvZk5xy6jCTSxwg05tMdDpGLy0F9BCj9lGxGquP9w94Og137uJXQpP1xJLFq1s/yfEe0ulepboJr3F9BDzg5V4irN3VbuzM9w5DDox87FetIo1xDtpYTfcL4TtMjf6CiPQ07Gl6AEczoFCWNuejkQYrdfFSm63a+1EbQWo2G8B4DCUH9gij0WvXVkqlZ+jj9av+qbWqCgijJM7Z8WkIOjvBqp6e+LIphnj5FTUXIEIQcELIOO+Oop1AeVe5nkXWHRUbrCN5nfJf/qvd7hj6fM1fRRLOIqemil+wfHuy3XDyAkSagXkqn+0gp83Wpzf+QEn0KuuzyKj3e3Z7ImJzGTycFZWew6KpJK3NjSNfPwpVYHhduAfwfpVQX2HamV+M2PwJpV7Z3C6+AIBqmXQdoRmpw21pia3nW35uXFFVkk049ex6W99NmdMsAx+XYgublr9VQ3zRgaAtNny2A/sk+JuwGfeY9ljOsR/5nDxojXHrbihw8FMLKIC4zpvt6TwSzOaCuYoUocNDgOqqKZBEdtM0W/F6xIkxF6U313LnUy8vWjQ/h7xKhq/qQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,142 +102,129 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] mm/huge_memory: pmdp_invalidate() breaks GUP-fast sync on
-  32-bit MIPS
-- [Medium] mm: doubled flush_hash_hugepage() on PowerPC64 Hash MMU in
-  lazyfree discard
-- [Medium] mm: doubled SMP TLB cross-calls on sparc64 in lazyfree THP
-  discard
-- [Low] mm/huge_memory: commit message omits that PMD discard is
-  currently unused
+- [High] mm: move_pages_huge_pmd() lets 32-bit MIPS GUP-fast pin
+  invalidated PMDs
+- [Medium] mm: double HPTE/TLB flush in move_pages_huge_pmd() on powerpc
+  hash MMU
+- [Medium] mm: redundant sparc64 TLB/TSB IPI shootdowns in
+  move_pages_huge_pmd()
 --
 
-commit eac5b1c8b38dc617c570fb7825525d02213dcb00
-Author: Kyle Zeng <kylebot@openai.com>
+commit 620660dab391564b04de30b5d319a5382bec8aeb
+Author: Zi Yan <ziy@nvidia.com>
 
-mm/huge_memory: avoid transient none PMDs during lazyfree reclaim
+userfaultfd: avoid transient none PMDs during UFFDIO_MOVE
 
-This commit changes __discard_anon_folio_pmd_locked() to invalidate the
-huge PMD with pmdp_invalidate() instead of clearing it with
-pmdp_huge_clear_flush(), deferring pmdp_huge_get_and_clear() until after
-the dirty and reference count checks succeed.
-
-> Once the remaining VMA
-> links are removed, the folio's positive mapcount no longer guarantees a
-> live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
-> unprivileged user reproduces a KASAN use-after-free in
-> folio_lock_anon_vma_read().
-
-[Severity: Low]
-Is the present-tense description of the use-after-free accurate at this
-commit?
-
-Commit 984c0700854e ("mm/rmap: don't discard lazyfree THPs at PMD level")
-already removed the sole call to unmap_huge_pmd_locked(), leaving
-__discard_anon_folio_pmd_locked() unused until a follow-up patch
-re-enables PMD-level lazyfree discard.  Mentioning that context would
-help reviewers and explain why Fixes and Cc: stable trailers are omitted.
+This commit changes move_pages_huge_pmd() to invalidate the source PMD
+with pmdp_invalidate() and an smp_mb() before checking
+folio_maybe_dma_pinned(), deferring pmdp_huge_get_and_clear() until after
+the pin check so concurrent zaps do not skip a transiently cleared PMD.
 
 > diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 716bcf6873656..72322bb86ff4f 100644
+> index 72322bb86ff4f..6a9635c7e0b48 100644
 > --- a/mm/huge_memory.c
 > +++ b/mm/huge_memory.c
-> @@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(struc=
-t vm_area_struct *vma,
->  		return false;
->  	}
+> @@ -2993,7 +2993,17 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_=
+t *dst_pmd, pmd_t *src_pmd, pm
+>  			goto unlock_ptls;
+>  		}
 > =20
-> -	orig_pmd =3D pmdp_huge_clear_flush(vma, addr, pmdp);
-> +	orig_pmd =3D pmdp_invalidate(vma, addr, pmdp);
-> =20
->  	/*
->  	 * Syncing against concurrent GUP-fast:
-> -	 * - clear PMD; barrier; read refcount
-> +	 * - invalidate PMD; barrier; read refcount
->  	 * - inc refcount; barrier; read PMD
->  	 */
->  	smp_mb();
+> -		src_pmdval =3D pmdp_huge_clear_flush(src_vma, src_addr, src_pmd);
+> +		/*
+> +		 * Invalidate the PMD so that a concurrent zap does not skip it
+> +		 * in case a restore is needed afterwards.
+> +		 */
+> +		src_pmdval =3D pmdp_invalidate(src_vma, src_addr, src_pmd);
+> +		/*
+> +		 * Syncing against concurrent GUP-fast:
+> +		 * - invalidate PMD; barrier; read pincount
+> +		 * - inc pincount; barrier; read PMD
+> +		 */
+> +		smp_mb();
+>  		/* Folio got pinned from under us. Put it back and fail the move. */
+>  		if (folio_maybe_dma_pinned(src_folio)) {
+>  			set_pmd_at(mm, src_addr, src_pmd, src_pmdval);
 
 [Severity: High]
-Can switching to pmdp_invalidate() break GUP-fast synchronization on
-32-bit MIPS?
+Can 32-bit MIPS GUP-fast still pin src_folio through the invalidated PMD
+before pmdp_huge_get_and_clear() runs?
 
 On MIPS, pmd_mkinvalid() clears _PAGE_PRESENT, _PAGE_VALID, and
-_PAGE_DIRTY, leaving _PAGE_HUGE, _PAGE_WRITE, and PFN bits set.  Unlike
-64-bit MIPS, 32-bit MIPS pmd_present() in
-arch/mips/include/asm/pgtable-32.h only checks
-pmd_val(pmd) !=3D (unsigned long) invalid_pte_table and ignores
-_PAGE_PRESENT.  Because MIPS uses the generic pmd_access_permitted(),
-gup_fast_pmd_leaf() still treats the invalidated huge PMD as present and
-writable on 32-bit SMP kernels with THP and GUP-fast enabled:
+_PAGE_DIRTY while leaving _PAGE_HUGE, _PAGE_WRITE, and the PFN intact.
+Unlike 64-bit MIPS, 32-bit MIPS pmd_present() in
+arch/mips/include/asm/pgtable-32.h only checks against invalid_pte_table.
 
-CPU0                                 CPU1
-__discard_anon_folio_pmd_locked()
-  pmdp_invalidate(vma, addr, pmdp)
+As a result, pmd_present() and the generic pmd_access_permitted() both
+return true for an invalidated huge PMD, allowing a concurrent
+pin_user_pages_fast() (such as O_DIRECT) to race with
+move_pages_huge_pmd():
+
+CPU0                                   CPU1
+move_pages_huge_pmd()
+  pmdp_invalidate(..., src_pmd)
   smp_mb()
-  folio_ref_count() =3D=3D map_count + 1
-                                     gup_fast_pmd_leaf()
-                                       pmd_access_permitted() -> true
-                                       try_grab_folio_fast()  <-- pins folio
-                                       pmd_val() recheck passes
-  pmdp_huge_get_and_clear()
-  folio_remove_rmap_pmd()
+  folio_maybe_dma_pinned(src_folio)
+    -> false
+                                       gup_fast_pmd_leaf()
+                                         pmd_present(orig) -> true
+                                         pmd_access_permitted() -> true
+                                         try_grab_folio_fast() <-- pins fol=
+io
+                                         pmd_val(orig) =3D=3D *src_pmd -> ok
+  folio_move_anon_rmap()
+  pmdp_huge_get_and_clear(..., src_pmd)
 
-An O_DIRECT read racing against MADV_FREE reclaim can then pin and write
-to the detached folio while subsequent userspace accesses fault in a
-fresh zero page, causing silent data loss once PMD-level lazyfree
-discard is re-enabled.
+UFFDIO_MOVE then unmaps src_folio from src_addr and remaps it at dst_addr
+with a new anon_vma and index while DMA holds a pin on it, risking silent
+memory corruption.  Checking _PAGE_PRESENT for _PAGE_HUGE entries in
+32-bit MIPS pmd_present() (matching arch/mips/include/asm/pgtable-64.h)
+would close this race.
 
-A prerequisite MIPS fix is needed before this change, either checking
-_PAGE_PRESENT for _PAGE_HUGE entries in 32-bit pmd_present() or defining
-a MIPS pmd_access_permitted() that requires _PAGE_PRESENT.
-
-> @@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct =
-vm_area_struct *vma,
->  		return false;
->  	}
+> @@ -3004,6 +3014,7 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t=
+ *dst_pmd, pmd_t *src_pmd, pm
+>  		folio_move_anon_rmap(src_folio, dst_vma);
+>  		src_folio->index =3D linear_anon_page_index(dst_vma, dst_addr);
 > =20
-> +	pmdp_huge_get_and_clear(mm, addr, pmdp);
->  	folio_remove_rmap_pmd(folio, pmd_page(orig_pmd), vma);
->  	zap_deposited_table(mm, pmdp);
->  	add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
+> +		pmdp_huge_get_and_clear(mm, src_addr, src_pmd);
 
 [Severity: Medium]
-Does calling pmdp_huge_get_and_clear() after pmdp_invalidate() double
-flush_hash_hugepage() calls on PowerPC64 Hash MMU?
+Does calling pmdp_huge_get_and_clear() after pmdp_invalidate() perform a
+redundant hash page table flush on PowerPC Book3S64 Hash MMU?
 
-On Book3S 64-bit Hash MMU, pmdp_invalidate() clears _PAGE_PRESENT and
-sets _PAGE_INVALID while leaving H_PAGE_HASHPTE set in *pmdp and leaving
-hpte_slot_array intact after running flush_hash_hugepage().  When
-pmdp_huge_get_and_clear() runs next, pmd_present(*pmdp) is still true
-due to _PAGE_INVALID, so hash__pmdp_huge_get_and_clear() calls
-hash__pmd_hugepage_update() before zeroing hpte_slot_array and runs a
-second full flush_hash_hugepage().
+On PowerPC Book3S64 Hash MMU, pmdp_invalidate() runs
+hash__pmd_hugepage_update() to clear _PAGE_PRESENT and set _PAGE_INVALID,
+which calls hpte_do_hugepage_flush() while leaving H_PAGE_HASHPTE set in
+*src_pmd and the valid bits set in hpte_slot_array.
 
-This doubles the 16MB HPTE and TLB invalidations on every discarded
-lazyfree THP, adding redundant broadcast tlbie instructions with IRQs
-disabled or repeated H_BULK_REMOVE/H_BLOCK_REMOVE hypercalls on pSeries
-LPARs.
+When the success path reaches pmdp_huge_get_and_clear(), pmd_present() is
+still true because it checks _PAGE_INVALID, so hash__pmd_hugepage_update()
+sees H_PAGE_HASHPTE still set and runs hpte_do_hugepage_flush() a second
+time before zeroing hpte_slot_array.
+
+Every successful huge-PMD UFFDIO_MOVE therefore doubles the IRQ-off
+tlbie() broadcasts on bare metal or batched hypercalls on pSeries LPARs.
+Skipping hpte_do_hugepage_flush() in hash__pmd_hugepage_update() when
+_PAGE_INVALID is already set would avoid the extra flush.
 
 [Severity: Medium]
-Does this also double synchronous SMP TLB cross-calls on sparc64?
+Will this also double TSB and SMP TLB shootdowns on sparc64?
 
-In __set_pmd_acct(), sparc64 checks !pmd_none(orig) and
-pmd_trans_huge(orig) without testing _PAGE_VALID.  Because
-try_to_unmap_one() does not activate lazy_mmu_mode, pmdp_invalidate()
-triggers two immediate flush_tsb_user_page() and smp_flush_tlb_page()
-cross-calls (one per REAL_HPAGE_SIZE half).  Clearing the invalidated
-PMD in pmdp_huge_get_and_clear() (or restoring orig_pmd on abort) then
-runs __set_pmd_acct() over the non-none invalidated entry and triggers
-two more flush_tsb_user_page() and smp_flush_tlb_page() cross-calls.
+On sparc64, pmdp_invalidate() clears _PAGE_VALID while leaving
+_PAGE_PMD_HUGE set and calls __set_pmd_acct().  Because lazy_mmu_mode is
+not active in move_pages_huge_pmd(), tlb_batch_add_one() immediately
+issues two synchronous flush_tsb_user_page() and smp_flush_tlb_page() IPIs.
 
-Every lazyfree THP discard or abort on SMP sparc64 therefore pays 4
-synchronous TLB shootdown IPIs and mm->context.lock acquisitions instead
-of 2.
+When pmdp_huge_get_and_clear() (or set_pmd_at() on the DMA-pinned restore
+path) then overwrites the invalidated PMD, __set_pmd_acct() in
+arch/sparc/mm/tlb.c checks !pmd_none(orig) and pmd_trans_huge(orig)
+without testing _PAGE_VALID, issuing two more redundant TSB and TLB IPIs.
+
+Checking pmd_val(orig) & _PAGE_VALID before calling tlb_batch_add_one() in
+__set_pmd_acct() would avoid doubling the shootdowns per moved THP.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-anon_vma_u=
-af_fix-v2-0-3d4c746e8839@nvidia.com?part=3D7
+af_fix-v2-0-3d4c746e8839@nvidia.com?part=3D9
 
