@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D590606A32D
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:04:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C8AE606A33A
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:10:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fQ0qutuu
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=NekGkqjx
 Received: by kanga.kvack.org (Postfix)
-	id E59FB6B05B2; Fri,  4 Dec 2026 22:04:27 -0500 (EST)
+	id 16ECB6B00EF; Fri,  4 Dec 2026 22:10:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E31A46B05B3; Fri,  4 Dec 2026 22:04:27 -0500 (EST)
+	id 147446B05B1; Fri,  4 Dec 2026 22:10:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D47BF6B05B4; Fri,  4 Dec 2026 22:04:27 -0500 (EST)
+	id 05C666B05B2; Fri,  4 Dec 2026 22:10:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A7BD86B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:04:27 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 335F9120324
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:04:27 +0000 (UTC)
-X-FDA: 85508436174.06.C818A72
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D02746B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:10:16 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id C7439806C7
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:10:14 +0000 (UTC)
+X-FDA: 85508450748.30.02D04EC
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 0A5CFC0008
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:04:23 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="fQ0qut u";
-	spf=pass (imf22.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
+	by imf01.hostedemail.com (Postfix) with ESMTP id 1494B40007
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:10:11 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="NekGkq j";
+	spf=pass (imf01.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
 	dmarc=pass (policy=quarantine) header.from=surriel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796439865;
-	b=B1ctfSjUmBnP67FiFkrqUySY0Jada+MIdg8iCHQCxcAXhGcOPxYZUvX/p9yHz8hAW7qJ3L
-	bUgFjNYF535OGYMlXU5H3KyIStho412zlxaFsMhtPnUSFRtfr9XqSA1qbfuTQ826m2KYwp
-	SWMyDWSrxWeS6BuopF+ZkmzQHC+09Zs=
+	t=1796440212;
+	b=WCxNhZAOlFwDi1DXTKTuwetycI2tIvMqqxMODZujcX/VuwsO8tc19asC9i84nTJUJ1NT8k
+	N6d5tHz0lWoWQOCYXLlatQNyM6UUEPZOmNELlNoznDNOUtDv1o+rckwn4+XvUd5tuawGXN
+	xz5VQBgTrDlpcK1T5UDj70G/gHsFkxI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796439865;
+	s=arc-20220608; t=1796440212;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gXQCsvqcCBf+KmjbBohuG8DHrT+3A7MFkgt6O2Bz6rI=;
-	b=Hs15LhUpDRH5wGLQ+R2vCuP+fvlqws3H4KB/D8RwnPb9ratb6RLXf3UnSGhTMcOGSzbkdn
-	efsBP45VCcoCTgJxF1LZEDx8NRjEy20sd6SaoeJYN/qzq8bNi15yeWL3KqN1m54zuuZKQr
-	YsVclU5+Uuix0L9rlbIcyEYUDLiQwDk=
+	bh=MWn2WtCA8HeCBMZb/EwMgjlkaWGV9n+WzJXGxDsxPjk=;
+	b=6LujCEeX5fpL3weWhxJ5ZlPJINAUHJqXNmBw66OjLuWDf2nNoyyjwux66oSEZ2ZzBZLIqD
+	wFKawhAh72/H/sldRLckQ/5uSg+JEsHpDezDBq7EyOBI6j9/0BMfdisaQmjUz1Id7VW/FK
+	DH7+CvLvNIRe/u4WTFqosh7y8MuAHgo=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="fQ0qut u";
-	spf=pass (imf22.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
+	imf01.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="NekGkq j";
+	spf=pass (imf01.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
 	dmarc=pass (policy=quarantine) header.from=surriel.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=gXQCsvqcCBf+KmjbBohuG8DHrT+3A7MFkgt6O2Bz6rI=; b=fQ0qut
-	uuGZ5yXZVm6mJqI/FxkQ5SUt0CLp4O3FqHyN9xgbO0tAecYtKVYzVXVvGbbHMmlmor/Ut0NKSnqOu
-	491+G/gGLGi/R0FN/nsDH/dxFzyxo+fXvJjwlAVarHSY4hZ0G3wH7yRLI6E10x9S3FcrBflwbPT8W
-	dYqw1n0q18ZT2ue7/3c+200pQZhLbfFMYaSNpMB13/otZ5yBc41GfPN+xupARruBfGh/3uuMJ1bCl
-	KiPlF/2eUPOfK77Zk6qNeO/5f2eg2j5SKCHelQqcz5tjwKaFpa1y8222BrybFSmwDhch7hL7cIbSz
-	80TI0FVsrM7tfA7NGxG15bQqO9XA==;
+	:Resent-Message-ID; bh=MWn2WtCA8HeCBMZb/EwMgjlkaWGV9n+WzJXGxDsxPjk=; b=NekGkq
+	jxiT5M7PPptoqljtYw2B0VdClfEOZNI6TYq2v4FBYtPKEyqgFZ4YErw7ZR5P9NVTw6Da+lHJMjBMB
+	+x3N0xqJ4uBvEic/OxscwmJYmepXdqlbt/10FNR8u+BdvXWliCd+dzJTsFnUeaQ2jZyZwVxAoJdZ/
+	hU3t4GGP47gY1p2AQMFQQUXozgw5+c4+aSiLY6+MBRyv0n7VSTxzpFVdmT/ZupBbooS/JKqHzot/j
+	cHXGP0+IyYLyRsT6EXD//m07iGQ7dhRyUiqRVXncw9dYBjsvMbViW/kApMC0JXEyUdJ9mG+a/wQxm
+	0nLEbAI0zi87vfCwZKHT3fiaUnxA==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xZg2I-00000002f1T-1vlR;
-	Sat, 05 Dec 2026 03:02:06 +0000
-Message-ID: <57c599d4b5f718579a74a8f1bad0296064e1f45c.camel@surriel.com>
-Subject: Re: [PATCH v2 23/31] mm/mempolicy: check access under
- exec_update_lock
+	id 1xZg8Q-00000002f5q-3Qdg;
+	Sat, 05 Dec 2026 03:08:26 +0000
+Message-ID: <e924ffe08095e7c6d49ef69569b207deff15c8d1.camel@surriel.com>
+Subject: Re: [PATCH v2 24/31] mm/mempolicy: reject an empty set of allowed
+ nodes
 From: Rik van Riel <riel@surriel.com>
 To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
  <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
@@ -108,11 +108,11 @@ To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
 	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
 	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason
-	 <mason@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-Date: Fri, 04 Dec 2026 22:02:06 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
+	 <mason@kernel.org>, stable@vger.kernel.org
+Date: Fri, 04 Dec 2026 22:08:26 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-24-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-24-9aad65727632@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -142,18 +142,18 @@ Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Stat-Signature: 61ccohoqq5qytk8ithbwyun516j8siiq
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0A5CFC0008
-X-Rspamd-Server: rspam09
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 1494B40007
+X-Stat-Signature: 313p8d46ew39xa4xdgbqc8qd3f8hhaux
 X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796439863-206209
-X-HE-Meta: U2FsdGVkX1/4swvCu5LUw6dhReMcGXSrdaBPa+QVLVSJ4jjHyKETCuzsmZ7i0AEbkxMcvU30gZtxNZCcfePmD0XkDtFeJBbzdDY9C5VHy23QNFHcIpVsJWrq1Xc+8spAKNL3Zz99QobduGI36oRCSMBungXp6+g+VhmOIdB/LhgYsQOeHIylqAyyobBa2VQ+AYotXhP68voSgeD98LvXk3HZb1AVEBiRaxgJSw3Bz6Rxk8xU0YtO4MbLb8xpgAIcuv01OvoreiclHsKip09YzTjt+dMGiVuV6ts+aDP7fQqlzqFX7KQq6Pv9pTQe0ocXDmwDWndsrw+Bu4Cqn6dTJF8WB3wj4ixExzDHQYTYzavHWYsPTGsT9704ZvzRogCkjrw3LAs+WKU6OSKro+1ntuwZkf1YWCQTLNqXEeMxMR2rt5BvTfkR/xoZShF7LlJ24sY1D5SKn3s8wtVJuCL6l64dgxtWjZ9QCvzZ4Nm9yiDehbrB/ddKB4A5dxy6qn2hEt4g6z7NbwGxk2PHoyBzcX/gYgjZabCErh9a9lWI3Zn6L0jTIsJ8xTPlf7b6OaYWy3tFo5eD46dT31PWVHrwfbMuI0Gmiy93jV9+W26P7cefLWKT2BF82CA2IvC5pl5q7S6KLrhObyS4k+/+GwYSQBMDOK3rjlumzaY47SzN/WV2rCqPQxPcn2/Qp/aTHumrcciAfzWuOd8B6Td90DBDZoACe6D0g/9x0WxJrY3yMyipze2Ea8h0znUATK23ogkWoEEtPAIcIUy/toHKerhcpM84NDvQHveRanE6GCGA8st06/2zZDDFZvtTO3bDniJegg15Tnt7N1IRXuY0MjxYnMYVkAn7S2WOlUUT9sye26Y26GGjHklqsWMtNbJOKqHwYr+ut2TIe72qC7X67HW/Dh485TLepO5YIiwoegCsFgx5fReB2Qe9S3GYK8W0lNs54Wy5cVUu6dD2SGSrosC
- z5FEweTp
- C+ydI/rYcsVLntV0RkAXdbVqw/FcTkvNvPO3s+copVjiSurruwp8MSIorsdZT84hP/aVAjfepDPNA4ChC3syGfaMVsMSiIVomVEk1SyKCacYlFwaS1Crg1oEeTGpq4f2cnFasx97CKkN0FydgtpXhBhduV43cMBSSS5S7SVP1Ui0QwP4a3MrTkpRzMt7wf7aABJlhm9wVUujiVttUcri8VGTwtM54ptv9QS1JYcy2cAr2FqwIArjU92sIZ2AUyczGgT/QbVCtbM3ybWBkoLRoYH0wylJfr6+QcJw8Jp4Bq46tfMIrZ5hNFKOKCho3tSFJEbXyTs8FtpHUUqDevbhUnTpyZwSNxsj8ECdcL0egNuxyZ8+HB1LjLZY2lFzTBvcxl1L+L3QTAkzIP/iOsSnv9k8Q/JhfjtYhQJKBJbNkL36tNGQoGHQ4DLo0UJnXHCPYX4YsfvDd/KsnVZf03oXACRfMyVV1mEm1nQvL+MID1wJqeHcDWU01NhU28yOrZQF8Rh6GwseKoBeVl9giUMKYTu/n2cTdfJDg8GEfIP1iICDqlBMk1C2Vu888hNt70xnVq+uRHy5PVCYft6McToj9s2dLtPJJfP1TFNHtsbn+MmjsF0URZYKXzHeSrs3q2YVY42InMFb4SRSaJIICjfjqhLA2Rx9aN8CEH0Dc+FHk1v8+RuCJn5Aw6ZUW0tOWIXg/h53njfVfGxiHn52OT1PSYunk/SlVk4xatalMcib5xYiESFTl85xnokGU/ywmnUNaeEPR33zpkY3uINDgHiD9ndlQeRvwgpyG3w1H
+X-HE-Tag: 1796440211-375458
+X-HE-Meta: U2FsdGVkX18Z5kdJmEP6IHPoL/MPJRY1nrvcNfaK09u4xPzfXEnZAiYqnpLvbhjw1c+ofcr+mxdyTCPa65RwP/ps3bMqyrt/DjFkUjEcWofvThzeRM2CUlBwArtHWOcD8QCk6LNVO7jLu3MhHqxhBty5+/9nZzlioQu6tWaSOXV1XwNk1SzQC8CBMAGt9B2LeRNvomQCeaiRRZ67k+sBY7akx05h9FKWXUTwxNrczRakKlTupaROQ9fIjpmYJG+34G0xgRUxWV5fL2b+XwD4EMz7Hmv/XYn+9Fq1bKNx2cI7wz3XH5Qa1MrXOSMjHuSQeAWdRPRXT7755IyndCgPiOi/jU+qaZdfqYenOi03XlqSYeivUT6rW6uA6bjgxhhS/A/0vH5kmkKbP36lGSbMZcmc6RAgFUVvNECVz+c3Cy0uJOuHAIwVyV6KL5Uq6QWqxCYeECQ7AoEHjvlKzH0tWn29TquQAPPwYyyxZ3M/hf1hVo3y8PTU9MOgiOVYA6fQcvpoJqSzBg1vxd/Bu4zaOLuR4IH6biqGPHDf1ZbNiWudVutRwBSQZ5SWE8Vc0sNsPLREZUXgvwG5YFe2+ISWgyURuoQ0D388B2pKbQMMB2OlbERSB93jgGYSIGwcpFqIZhsWjtv1Pq6KJFs4Yv4NJB6nSuCiNI51hEF6IcuYrq+42F1bSngczHJHApkZ0MF4PYGo4eFdrd3lwMeUPNodcjKG/b18f7xs+3mre+JFggedxJkTnHm0KsSzjLEBwApFVuT4KqgkcqsllMGfXqNmM2jlq5xMF1kg6deVb9cf9WAfu1qH9ZGXkrpV2S2W7/tdQFWAS76tVTBw15wsgZSeJDWHGQVj1Kz7KBrzhinxUfvsio3YcykkF38yYFCSiP6uX/zgS35PbAbr1T1/SqtEgQ6/r4f1yoxAQFBxGYPtktDKDppTfPjeqnuF2K7k/crz99OZ2URtj+E5b6jSsRU
+ Dx/dEYyS
+ rFXtiYvGjrf7enPehW8nHYLUkbA0JBQrUHa87UvDV9NTP0WPvJJJebaZw85y00lyjElSDZXP6jdmiphAWM/WW9mm+YbCZOfcLF0n56F9/bwFXyM6hcpnGVqHOXPP+J6r0Ne6iITZvckq2rvI/7tpbh49FumfVaZUj2YpMOmOJUPFmPSG/3Sc32SBqQaDtBROr4wN+RUsBOb1Z2ZxGOQhjkPxZQaYtJyz/lj9u+FQLGz6dncbRtv5vuRukv7tHYj3p1ty9MQk79JeJIq7h2+nw/oopwmz0LhGKXuDtQG4SoaKbSz/wD/yA+v8Pt9crJRU7G99r0zuJi0/8mP3o4/SpfpRBy3MfoudCrcyF0UEq/CFYA0VRVOIynUcb8WexLh5M9kB9KwtfGkeYw7y4BYPFYm+e3qFVIc+XWBp5CmQrNBsjvmYsdfwTIUQaj5H8gTcS06LMpmQr4gxdJyK/hz4C3wb1+8Nc8l6f2YKaS4zsp30tmTKRQkUQP5LVEx/vevFpem+AYxTRNf5PtIZ6KbGcFzD5M9/SVVtha/Gin4W7HvfT+PeUqSRzgsFBS2XLjHw8MGCbrK5PNWZWGZs2wplAXxoF/lm5d/241szVKcNL076ZT+d+28HiMsot/wI5twngmuFW0e3QdTL0yu9W5RgbCSWi1nnmhQpumqODoK2OcQ/82NJ+dP9ofRDRfLIIZxftn6JecxPYJiJ1Hb8AyaoATohHCM+GSG95W03cLiDU/UwGNsDe5kRBLn2x2P9vPt0uPYrC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -165,56 +165,73 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
 > From: Chris Mason <mason@kernel.org>
 >=20
-> The access check in migrate_pages() can race with concurrent
-> execve(): if
-> the target task execs a setuid binary, migrate_pages() can migrate
-> the
-> pages of the new mm, which the checks would otherwise deny. The
-> impact
-> is limited, but we should just handle it consistently.
+> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a
+> division
+> by zero when racing with memory offlining. I managed to reproduce
+> this
+> in a small VM with excessive set_mempolicy() calls while offlining
+> memory:
 >=20
-> kernel_migrate_pages() calls ptrace_may_access() on the target and
-> takes
-> its mm with get_task_mm() later, so the credentials that the check
-> sees
-> have to belong to that mm. execve() replaces the mm in exec_mmap()
+> =C2=A0 Oops: divide error: 0000 [#1] SMP
+> =C2=A0 RIP: 0010:bitmap_fold+0x43/0x60
+> =C2=A0 Call Trace:
+> =C2=A0=C2=A0 ? mpol_relative_nodemask+0x26/0x40
+> =C2=A0=C2=A0 ? mpol_set_nodemask+0x43/0x90
+> =C2=A0=C2=A0 ? do_set_mempolicy+0x5e/0xe0
+> =C2=A0=C2=A0 ? __x64_sys_set_mempolicy+0x6c/0x80
+>=20
+> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY,
 > and
-> the credentials in commit_creds(), and holds signal->exec_update_lock
-> for writing across both.
+> mpol_relative_nodemask() folds the user's nodemask modulo the weight
+> of
+> the result.
 >=20
-> Let's fix it by holding the target's exec_update_lock for reading
-> until
-> we have grabbed the mm, as move_pages() does ever since
-> commit 13f77972b94c ("mm/migrate: find_mm_struct: fix race between
-> security checks and suid exec").
+> If memory offlining just cleared the task's only allowed node in
+> N_MEMORY,
+> but cpuset did not update mems_allowed yet, the intersection is empty
+> and
+> nodes_fold() divides by zero.
 >=20
-> Regarding dropping the RCU read lock earlier, as explained by Oleg:
+> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
+> well.
 >=20
-> =C2=A0 "kernel_migrate_pages() calls ptrace_may_access() under
-> rcu_read_lock()
-> =C2=A0 for no reason. This is a leftover from before the commit
-> 313674661925
-> =C2=A0 ("Unify migrate_pages and move_pages access checks"), where
-> =C2=A0 rcu_read_lock() was needed to protect __task_cred(task).
+> Let's fix it by failing with -EINVAL early if there is no allowed
+> node
+> with memory, just like ->create() would later fail for an empty
+> nodemask.
 >=20
-> =C2=A0 So we can drop the RCU lock right after get_task_struct()."
+> The same division by zero was originally reported by syzkaller for
+> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
+> identified this path in mpol_set_nodemask() [3], but only the rebind
+> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm
+> mempolicy
+> to effective_mems, not mems_allowed").
 >=20
-> Waiting for concurrent execve() is not really relevant, and
-> move_pages()
-> already does the same.
+> This has low urgency, as it is extremely unlikely to hit in practice.
 >=20
-> This has low urgency, as the impact is limited. No need to CC stable.
->=20
-> Fixes: 313674661925 ("Unify migrate_pages and move_pages access
-> checks")
-> Reported-by: Oleg Nesterov <oleg@redhat.com>
-> Closes: https://lore.kernel.org/r/ahMt6xyUNnacZU8-@redhat.com
-> Suggested-by: Oleg Nesterov <oleg@redhat.com>
+> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd
+> when all memory is offlined")
+> Cc: stable@vger.kernel.org
+> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
+> Closes:
+> https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.o=
+rg/
+> =C2=A0[3]
+> Link:
+> https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQ=
+BbGNmw@mail.gmail.com/
+> =C2=A0[1]
+> Link:
+> https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/
+> =C2=A0[2]
 > Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify description and comment ]
+> [ david: update description and comment; add reproduction details ]
+> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 > Acked-by: Gregory Price (Meta) <gourry@gourry.net>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 >=20
+
 Reviewed-by: Rik van Riel <riel@surriel.com>
 
 --=20
