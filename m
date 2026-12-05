@@ -1,106 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06CBF606A32D
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:51:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30DAB606A32D
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 05:03:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nZ+niAtT
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=i5NHtNda
 Received: by kanga.kvack.org (Postfix)
-	id 92E216B05B6; Fri,  4 Dec 2026 23:51:03 -0500 (EST)
+	id 304F56B00EF; Sat,  5 Dec 2026 00:03:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8DC926B05B7; Fri,  4 Dec 2026 23:51:03 -0500 (EST)
+	id 28ECC6B05B1; Sat,  5 Dec 2026 00:03:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7F2BB6B05B8; Fri,  4 Dec 2026 23:51:03 -0500 (EST)
+	id 1564F6B05B2; Sat,  5 Dec 2026 00:03:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 43D306B05B6
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:51:03 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6344B1401EA
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:51:02 +0000 (UTC)
-X-FDA: 85508704764.14.230A067
-Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 29ADE100010
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:50:59 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=nZ+niAtT;
-	spf=pass (imf14.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.121 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id D4CE66B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 00:03:00 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3E460C0267
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:03:00 +0000 (UTC)
+X-FDA: 85508734920.23.A862BC4
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 95DD5A000B
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:02:57 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=i5NHtNda;
+	spf=pass (imf25.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796446260;
-	b=wegi0B73JPYyPRL+jME7CFo0/33iVyPJSArDkYi8wiYL6az4SLuRIdpg6rhxK/5u5qWm2C
-	FspY8EPD6uSXgA0z9DCC6wIIumRj6mxTRwJmN1sGLlK1O+jVARrtq2rzKclcM4POjI8rFI
-	0qozcmgnmwTIUlMRpaJ3KuLJpS5DwWg=
+	t=1796446978;
+	b=d4tB4N9gsJXXuNCjZNKVrOb0mgWOIEY4nNhPsEcWMUTUkB3BDFmQguRiDrFE6i7Uxf5azf
+	M9uunwb1fa1jtnhJE/7fIscMloK8rDbBQAvxsLxv6Kn5IwkQQnXWOf4Cj7mVLwtxdk6eVz
+	lj2WQoCY4ngxsPmachTM6mqEc6S9w04=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796446260;
+	s=arc-20220608; t=1796446978;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ONVZ92S45nLuGTAU0aNQl1xZIOLCjoOeWujHyXIgnxY=;
-	b=NcHOEw0Mb1Td4ZSlpi8UqLiGjimZOzoudUh5hmZUaXXSooOFjnLuxSla5hiNmJp2zSY+tB
-	zCzHoG0TGBVvGDZIoZuG2tT5IUAIRw0IWev4uMnkDLxzbnDFhJz9Y8jpv6B1bKrfLaKYLA
-	ab5ZnH2dEAlp4+3cEtY/RhgTpG3CviQ=
+	bh=eBLdPjP/WpmuwujU2cjDqgtjIxm0pSsmxZKC7hnSDRk=;
+	b=B2lBdwb77VcWcpBOKvQm1WnaTJl8XBilGPEgH2fS3KJXUWtORUQqXixb3Q9F7inrq8w3uU
+	tIiDadrmowC8FhKeF+npSCJQN5iN95b+ia0JzVpJR2A3vNweuNFAmH/x34y+SFWWrmSIWM
+	PXi1HIJiek88LphsfUP7Kxv7WFn49t0=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=nZ+niAtT;
-	spf=pass (imf14.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.121 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=rbYPSN4C0dxCtfz7JP8Xi5tJhN29Ap9bYg/0LBNC+pg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796446258; v=1; x=1797051058;
- b=nZ+niAtTsunQOYNLETHG453XUHQWQsMRP7qugo08+bUsc5QR6BK0wI6mrb1RZHTjNsR1bSnD
- deKVlNthvpa2jtv97UBmQfixxfPyYmXQTL+t8dRaaLYVi5FKF+VDabFB7+47X/bvE+2vFOuJEiN
- jYoFHZ2G7kgHRFT4pHx3Ea7w=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 866b2e08b93ce4ae;
-	Sat, 05 Dec 2026 04:50:58 +0000
-X-Mizu-Trace-ID: 866b2e08b93ce4ae
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 5/7] powerpc/mm: remove radix-specific vmemmap PMD
- overrides
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <sashiko-outbox-251034@kernel.org>
-Date: Sat, 5 Dec 2026 12:50:37 +0800
+	imf25.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=i5NHtNda;
+	spf=pass (imf25.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1085431a91.1
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 21:02:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796446974; x=1797051774; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eBLdPjP/WpmuwujU2cjDqgtjIxm0pSsmxZKC7hnSDRk=;
+        b=i5NHtNdaOwoNeJAcTwn/p6JFELk1U9OMj+bOOmfwcgDGh8RBQ/O6t1Dk/zCG5Ksxm+
+         vWVFEkgfrqKSx7CaxZ607ANNrZecPfyMdm+YZTbfqDzXu69rVqtsNxiPVcVxJf1r7T3s
+         0IY2zcr3hG8vBjBLfAGKNw3nwqsJxwwyJdHl4IMWhPWqzbIU1h3qdK9qGJvPlaJbicOh
+         ibXrtUA1e60AofyRDiSEmrDFlGuzV6aAwVNkdlXkrQS700fOQsGojaVpcpxIt+Vrvvpz
+         ofXigvNJs7tIkNI6ME+7Btpdgi/A0LwtjeSmFdCUcEBvaFGf/IT6J/Me6C+YNAIwovMC
+         jVMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796446974; x=1797051774;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eBLdPjP/WpmuwujU2cjDqgtjIxm0pSsmxZKC7hnSDRk=;
+        b=kpUExLRtwiCjquyVDNDIWEEz0pXdlHexabeQIPBDU3CZX09ixbthjJ9CsX/DcRvGe+
+         bjU7tAkD+i0NhBop7+XkJt5edMX1PoLv36PEuMV3RFDcl02GiOiofZgNlZoeuZeVqF3I
+         kZzyDQmFNXQimOM/ZqWj54IOOQcHhPYSaK8oc3JIdpgVgqHIVjN04s6/8IAzI74rgskt
+         c6v64BKS/Nt9ECKwXQeDX3YjEJwMbmpXfl0rGI9OEg3FTK2jfJ6mH5WtRk8eFnDTFkrN
+         v7JFKTWMWMEFtDCy9pjL8IUJbkz7gUIW1X7cfW8zPpXeUMz3iSx3zlWVFw7xQo9rxxzC
+         Wdtg==
+X-Forwarded-Encrypted: i=1; AL+hErEPj5UofgFZPDr8d0jVZm3J4SqpD8ct774NuaMlqv1Gfg0t1zWZ+xKm/CgqaxxqwKDqujG5i0js9w==@kvack.org
+X-Gm-Message-State: AB4q+uEF4KVJ6TMF9+Evf4HAruZls4zb7vSwrkBUdbIxTKGLxeiRYOIW
+	8EIQE1NWAwfYcG830lAc8s75VOceVGrmwTougkD14XHmVg1+TE0uvEsphyL45hXF+/Y=
+X-Gm-Gg: AZFdTZdGL0Nqz+bHsi2UvcFRnzrFG1w9Bi80lWq61vwWAAt5me5dk8IATve7MLZnxs6
+	6siJD1FCtbuMbBjE2x2phhLqq8o5umSeBEXL4IB+Y+DboVyxdzN5HnqBmtk9JRzLJ1D/DCN7W6d
+	DaQRbdVZI08JIgbueRtGn2by8CP1EzGt3b8LKdAopkb3/3jE/p3kOZeecY+ZPfXdZptVtws9DzW
+	M+ntpIgT0u1W5dat0Xxf9jyxe91MsLXJLZVhLIbq02Ne0/iC1qc7ffFjmgigKxOiGNjCNuayTA+
+	knK+6EhdgjKZgPP/BvGPtvHqTRIK8Ny+1FtHwFy6TZt5W+IIvJoU5pXGwCPJhQMpx3O3EOHQXDK
+	nWBcQg+mkcgSnTuGXZYI9ABEor+qVaHMOHVn5vrLvP9uRJOQoUMM9PW0nvaDvs64dDHBf2HZV1q
+	c0JEJlkKLTW46nPiWGidbbgO66QjiuAHW2vCAcIIpnvVIAwuZ5e2D4Z9jg5usMuvnMCsfdiP+hx
+	RcQcvX0MtYZY48nXCjuyhmJh4FdYOS06itiTxFD0NyHpDBA9KLH3cch85WvGLdKKrpC9IvEb1q3
+	W5Z11k4bKfcyc9jBtYuSxpSQrxqqzIrIef+irbF93qTZQY+XV2wjvt0=
+X-Received: by 2002:a17:90b:528c:b0:3b3:c04e:4b61 with SMTP id 98e67ed59e1d1-3b5e0695f89mr3960773a91.47.1796446974424;
+        Fri, 04 Dec 2026 21:02:54 -0800 (PST)
+Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168ca65bsm1296880a91.4.2026.12.04.21.02.48
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 21:02:53 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- David Hildenbrand <david@kernel.org>,
- Michael Ellerman <mpe@ellerman.id.au>,
- Ritesh Harjani <ritesh.list@gmail.com>,
- "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
- Pavithra Prakash <pavrampu@linux.ibm.com>,
- Lance Yang <lance.yang@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>,
- linux-mm@kvack.org,
- Chris Down <chris@chrisdown.name>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5A9EE026-3EF6-4013-B77A-F5D53E705D5F@linux.dev>
-References: <20261205032627.4745-1-songmuchun@bytedance.com>
- <20261205032627.4745-6-songmuchun@bytedance.com>
- <sashiko-outbox-251034@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 29ADE100010
+	David Hildenbrand <david@kernel.org>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+	Pavithra Prakash <pavrampu@linux.ibm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	linux-mm@kvack.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Muchun Song <songmuchun@bytedance.com>,
+	Chris Down <chris@chrisdown.name>
+Subject: [PATCH] fixup! powerpc/mm: remove radix-specific vmemmap PMD overrides
+Date: Sat,  5 Dec 2026 13:02:38 +0800
+Message-ID: <20261205050238.35554-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261205032627.4745-6-songmuchun@bytedance.com>
+References: <20261205032627.4745-6-songmuchun@bytedance.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Stat-Signature: z41sbjgc95zekjrstjbsdsnj9akimyq3
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796446259-590141
-X-HE-Meta: U2FsdGVkX19XEH9XTMLi5eNb1HbwlkOgk1fBUhXzZfPOvmudNWRMn1KrFHWGQoqUeAY6lgqoEYraNPPlXycOInP6lPHnjrdF4OAi12QhtwO2Xgt+isogGglHHKvjjmGFzigjWoZpcZxQXg8FgC3gpkAaqySLBPq/m/KEqdL0Q6kvnEISA0No4t0+4XAqykiR3oIdk3JNn1Tq5y/9LIcuuNCDbzmmI3fDa4l4VgiOIojQKhHbDDXicbtU262ikllchE7smfmprGLjANxvxTbd35cS193PfRSyoCW6ITvGFfLUi1iJJCjt/atAf4NYeb6RsAMoDzGM4F/bqetHyDDtbvI0bWg/ysJROGQcJLk1Tep78nZl40HrcDqS9935WxO37OwW/pMjtqSMUVo6GxNb3sq94owzUc2ZFGItzoqNi5cWDdzIpJdqs4O2mvl+v+YZMVXaWhOB8DUDeIzLRsFw/CLwKWg+FeTRuPfyHdQq5jUtfySGGG93JHU4VbHgl/hhvVXR+rbJZEKl1rtKW7QBsJWNZay3K6x2x2FEYLLW3WolU+RpXto8AfYTe1H5oZr39W2ts5ZBSsp+bL890/ofFD59xA62NysSKWNxm+xIOkc6L8r1wOJwZ4Yrw2jmxl9YVOulKpoBxS/vqq9FIm7cZD3AkKOJA1DiyUAe3Y+hgC6/8rlrJDj36C7cTL6OGw1MTybXs/paoYeVBQnTi703rNfOFciZ9hG76oxQOAW7xHdKN7u1B87Y3DBe7Zws3Ct1x5033ZTvSuVTrzDkPS3eTOw6L6H639QwJAm2SpnmC60DgYwTV9yyn00fs2VIohLMbo+wR260SJvfRaIU+zv0I6rKtugnSf6j2XkDtn74L/KYUnnR+7xpr8n5Ztq5aVs+/6koPPNdfVbp03Ac5M15NtBBuYZBwzFziI7XpvPH6PVyjrjzmA2pUYYBVCal+wjsIzGOBxT06dwKJlw2FzH
- cLArbUOe
- Zj7h5ks1nwyS/Pjlo0ssrA7Flam3jI4dUQSebPGXYjgztEyfHWjFCVgVP5jkXqlgms9kt18hN5yZL5HfYapNoDG8dbS9509x3Y1VcsxIK+vxUxhHqEgW0aU5v5ZpBX69RH64iAeqMKcrCjj21vP0izre+B9sz/+VPKeExtxDSCcjVkiwjMGS4Y6qHvm9IA7hVN2sBxUDGoclksW9I/vYT2LmwC7h4HcBr4WIoOTxC/ddrmwfj+3sDyCCeG0O8nvhb9hX2mC3y4S0XF+uU731YTQhdYk6K/bRe29uV/17AAdT+vyLvHzvM3QQVqP6zl5b1jgzKWibiGu0e/fNhhU/dODXP2zxtylLbzA3pRCHsztjBS8LhawpAMWfrhqsgqxRPdTZzIDcGT85BZKGns/PxLajwu6Ire3PNA2vY+FqZ6weCSq4tzkjNrZDD010jvjVrWuSB/glMlc5MOdzj8M3ZABvkWCwqEN1Tv394htHkdgVgFUnl8cyoWRRWie7D8Cy3owMOcSm5R3KjEuM4xWaotsmCuj0KlTglXweNlveuzruma7zB63f90vuUi1BR71sGv6+h38xS1X1JudfclY7wy7eVy9g1SkFthPt6492fOHu/m7M0Scem0BunHC4NmUdFzoKIfAW3m76bFoD+Qk+BQxMANg==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 95DD5A000B
+X-Stat-Signature: 58zo7mh94qph6px7pzgm5mx589nftuk1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796446977-605056
+X-HE-Meta: U2FsdGVkX188bVmzJVgA+Vsi5+XVaEyc3nlZmhJb8Q97gvVNIFEF2lTumBeuQ+PirYKT7U54YSFi8TCRhCV2dF+uOVr9yk8Ce0x+Sz2Q71oKV5O2oaICWksy05TbodieOppAMEDqYeXss1PCQ15MMDFyTjfbV0mHCYy00LwKf+AFTAkrC3MkAymd1p35bBWPDpvjwIUG4DneG5Th8PP7NTpWgeV47kckmRgM8icwKDQcmcvXprMaqHoJDvhkJBQ1TLfRuX/LIxn2tqzDZV/t45iuql5dSiK2RXDNjmeBnp/J4kO9tqOSrgJC51hgeeW3b4tVGIMoJ38+sW/6xsygDg1Dbie13gaRWkpBGYCJrKmRWv7P2nOyQwO0dtvrepXn+cNVm7eihOKnj01Ubc6dirmAC7feFLJ62smWiy3GoYD/JHdntXnqQDD8nLuPBawtS5JbNesCbX80oJNd/vKp3dYytcwu5vlyIcGR5itMbLl93u+kw25d+REjKSfGkVQ+Mi+rDTXuirkZ0CfLKSMFkRu2Rp9L6mPHqJZzWLUNnpajt+uqdy47QHfeia7tBeNIfuo5KajbGminB318aQ6WJhVMBL3k9A0vP9xYK8st+y/es6akWX5vtlTiOH/HWml3oBVtO1QQrwS11RsS1TKwhGZVQJdPaN5rMRGOK1K4rLkOCG8GTgn0zeq/OyKHzKtNp6SSXmXFwbELfLmvDO1BfjbQrJdKCKwyUCD+fRcs2HSE+vBwRN+E0pyfdax+IHmgLCAjDcWh1Obj0orAUUqoi+/30XSW9w2BLUMc261StV6R0Eo3Q93c7njGefcDvl6amin31I1xRMRT80XethCxAc6QtQvEj9wYA+MFXmg9MQlq1kvqcpzOjWgGzz7qNwoVnPKqX+NtGLn2fm/DbAaFuoY7FuYnp2iUEGT86J3n/yxtfUw9/61+WubO1YqndHB9GXuE/tg91N0sCKkuWM4
+ J8fYYYhZ
+ sSajuEwF02Qzc3K6P5OTLoklnCPcawbjjlu4gWbFEIiKkBMIsT5a7R0yOBSg14vCKP/r4A5kddZXHqCEU0AWaxH0SrSiPO3HezPA9LiLy5lsSq019u5LOFhLx8XEQymya+mSJMxXhDq7pJtzoHaczWWCX0P/FimZvB0T2eDNCgKYL3ylfeF6hoao46s9ZupZpWBBDW0o7PejgsIyKTLXBXKqNSPwrWbn7xhlJEljJTWirJmafHIktvoDNCuzHTPCtCWbhu6/NtnWxuqqvYEJZntvBRWwy9qo275mYTWgwBWcmU1MQwnAihrowaEqK0VgIqkUeob2n2Y1N/UXxTFt7FtMYCdRh84nYCRB3Y+61RU7IsuwFekS/fTDzB3fPn8cnYm1PcdZwYd0Xlhy28yAcjXnRSg0hPMsTUew0njQgCKLBITbq5wn7wtLApwMZUZAhn/mNYaTjzd60oRQCGplcb544snxjWrAyvdVjgCVS9fdSRi8RioaGRvbVN2FlxN6peRFvCaypmt/phugjkSJ/+QSDtS12FpB2CAS5dipICgW/tEKRgmoyYzEFWnI/BD1cHKaUNjXtqRCp8EwUuvEOkEVE0TJ/SvY96VriirOGT2ka+oznp0se30+QDrgn+GKFywsQkdW9EWPPU0pmsQQ9ekK0sLqlSa/L7OIX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,96 +134,35 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Removing the PowerPC radix override makes vmemmap_set_pmd() use
+virt_to_phys(). With CONFIG_DEBUG_VIRTUAL, that checks pfn_valid()
+before sparsemem has necessarily published the backing section's
+memmap and can emit repeated warnings during early population.
 
+Use __pa(), matching vmemmap_pte_populate() and the removed override.
 
-> On Dec 5, 2026, at 12:01, sashiko-bot@kernel.org wrote:
->=20
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] powerpc/mm: generic vmemmap_set_pmd() triggers =
-DEBUG_VIRTUAL
->  WARN_ON
-> --
->=20
-> commit a9504cd665757ddc46e5e09b6e4346110cc1bfe2
-> Author: Muchun Song <muchun.song@linux.dev>
->=20
-> powerpc/mm: remove radix-specific vmemmap PMD overrides
->=20
-> This commit removes the PowerPC radix-specific vmemmap_check_pmd() and
-> vmemmap_set_pmd() overrides in favor of the generic helpers in
-> mm/sparse-vmemmap.c, and drops the per-PTE ptesync in
-> radix__vmemmap_pte_populate().
->=20
->> diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c =
-b/arch/powerpc/mm/book3s64/radix_pgtable.c
->> index 63f369d296b47..f8217de00bff3 100644
->> --- a/arch/powerpc/mm/book3s64/radix_pgtable.c
->> +++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
->> @@ -978,31 +978,6 @@ int __meminit =
-radix__vmemmap_create_mapping(unsigned long start,
-> [ ... ]
->> -void __meminit vmemmap_set_pmd(pmd_t *pmdp, void *p, int node,
->> -			       unsigned long addr, unsigned long next)
->> -{
->> -	pte_t entry;
->> -	pte_t *ptep =3D pmdp_ptep(pmdp);
->> -
->> -	VM_BUG_ON(!IS_ALIGNED(addr, PMD_SIZE));
->> -	entry =3D pfn_pte(__pa(p) >> PAGE_SHIFT, PAGE_KERNEL);
->> -	set_pte_at(&init_mm, addr, ptep, entry);
->> -	asm volatile("ptesync": : :"memory");
->> -
->> -	vmemmap_verify(ptep, node, addr, next);
->> -}
->=20
-> [Severity: Medium]
-> Can removing the PowerPC vmemmap_set_pmd() override trigger a
-> CONFIG_DEBUG_VIRTUAL warning on every PMD vmemmap mapping during boot?
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+---
+Please fold this fixup into [PATCH v2 5/7] "powerpc/mm: remove
+radix-specific vmemmap PMD overrides".
 
-You're right. The bellow diff will fix this issue without affecting =
-other
-architectures.
+ mm/sparse-vmemmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
 index 2dc0b3533c3e..eaaebb9746b5 100644
 --- a/mm/sparse-vmemmap.c
 +++ b/mm/sparse-vmemmap.c
-@@ -434,7 +434,7 @@ int __meminit vmemmap_populate_basepages(unsigned =
-long start, unsigned long end,
+@@ -434,7 +434,7 @@ int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
  void __weak __meminit vmemmap_set_pmd(pmd_t *pmd, void *p, int node,
-                                      unsigned long addr, unsigned long =
-next)
+ 				      unsigned long addr, unsigned long next)
  {
--       WARN_ON_ONCE(!pmd_set_huge(pmd, virt_to_phys(p), PAGE_KERNEL));
-+       WARN_ON_ONCE(!pmd_set_huge(pmd, __pa(p), PAGE_KERNEL));
+-	WARN_ON_ONCE(!pmd_set_huge(pmd, virt_to_phys(p), PAGE_KERNEL));
++	WARN_ON_ONCE(!pmd_set_huge(pmd, __pa(p), PAGE_KERNEL));
  }
-
+ 
  int __weak __meminit vmemmap_check_pmd(pmd_t *pmd, int node,
-
->=20
-> The removed override converted p with __pa(p), whereas the generic
-> vmemmap_set_pmd() in mm/sparse-vmemmap.c calls virt_to_phys(p).  On
-> PowerPC, virt_to_phys() runs WARN_ON(IS_ENABLED(CONFIG_DEBUG_VIRTUAL) =
-&&
-> !virt_addr_valid(address)), and virt_addr_valid() requires =
-pfn_valid().
->=20
-> During early boot in sparse_init() -> sparse_metadata_init_nid(),
-> __populate_section_memmap() populates vmemmap before
-> sparse_init_one_section() sets SECTION_HAS_MEM_MAP, so pfn_valid()
-> returns 0 for p.
->=20
-> With CONFIG_DEBUG_VIRTUAL enabled, this fires an unthrottled WARN_ON =
-on
-> every PMD vmemmap mapping and panics on boot when panic_on_warn is =
-set.
-> Using __pa(p) in the generic vmemmap_set_pmd(), matching
-> vmemmap_pte_populate(), would avoid this regression.
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://sashiko.dev/#/patchset/20261205032627.4745-1-songmuchun@bytedance.=
-com?part=3D5
+-- 
+2.54.0
 
 
