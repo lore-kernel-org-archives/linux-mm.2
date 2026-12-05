@@ -1,92 +1,187 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BBD3606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 01:56:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E637606A32C
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 02:10:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbiyAZcD
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=n+7ItN9B
 Received: by kanga.kvack.org (Postfix)
-	id 50E586B05B8; Fri,  4 Dec 2026 20:56:09 -0500 (EST)
+	id AABDD6B00EF; Fri,  4 Dec 2026 21:10:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 498E96B05B9; Fri,  4 Dec 2026 20:56:09 -0500 (EST)
+	id A5C876B05B1; Fri,  4 Dec 2026 21:10:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3D5FE6B05BA; Fri,  4 Dec 2026 20:56:09 -0500 (EST)
+	id 927A96B05B2; Fri,  4 Dec 2026 21:10:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 1493A6B05B8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:56:09 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id A2874C06B1
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 01:56:08 +0000 (UTC)
-X-FDA: 85508264016.07.5D74918
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 10DB7180003
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 01:56:06 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EbiyAZcD;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796435767;
-	b=E2J15AJI14AL2zCq8nBeXyGJJXOIF6y+QWeDW6bi22cX/c6JeEZlNZaxacAbBZ3fbb0Qvi
-	mlOB54opjQcTzx1TwBmGbRzrPBka7Onl+hPYiNi5Cn/EKkL7EhTWnPysEsm/g80X/bF6HH
-	C8DJn98jfpXEdQd0UQ09oBqob4312nM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796435767;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 67D016B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:10:36 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E5BECA03DE
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 02:10:35 +0000 (UTC)
+X-FDA: 85508300430.10.455E655
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazolkn19010019.outbound.protection.outlook.com [52.103.33.19])
+	by imf26.hostedemail.com (Postfix) with ESMTP id E1C34140010
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 02:10:32 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=n+7ItN9B;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf26.hostedemail.com: domain of espen.tveit@outlook.com designates 52.103.33.19 as permitted sender) smtp.mailfrom=espen.tveit@outlook.com;
+	dmarc=pass (policy=none) header.from=outlook.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796436633;
+	b=0rWQN3aILnZUHXaLNdVbZ3XLM2MZ1QGPfI+zPKwFEtOMM/vRRP6wXlCLeHtEwhf4XsToh9
+	wnA7IxXl9v0B4TA1NUXn/aHxVH/MSf5PF9ygxW6m9SIqDmO6ZiFjy1PWpQ+e7RLXBYg+Cm
+	I03NcoxuatK709D8ow2jsLVBnX9jlww=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796436633;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rdooerMe3l2sD96cMQ4L2cn0Iz30VF10PfWJ8Xfysp8=;
-	b=up/cnUIz4YckXa8vvW4zcuyARkhyAYjqR73tX/GEwXU58h5Yg8rP4uNudMqneZKzNsaPPO
-	aKceH4V0sjWtzhipznV9sh4DKy3Su9XKiN5gYef0a0qI58pNfQni+yqh+C5yQjmF1ieL0V
-	lnFYs9u8qr4g7BlPZCmAwdfnROS6Vl4=
-ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EbiyAZcD;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0F4B2608FA;
-	Sat,  5 Dec 2026 01:56:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A07D1F0092B;
-	Sat,  5 Dec 2026 01:56:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796435765;
-	bh=rdooerMe3l2sD96cMQ4L2cn0Iz30VF10PfWJ8Xfysp8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EbiyAZcDm0xY+kbauTTj/ROb/ElS7CZunbPiNXgGqE2BStxSTOfMZ0GnVEPgZ9YKZ
-	 7L7OqqiRQgYDGS4ZNTZEALl1lv3EPwNc++K+QLD3E8QAatgngMdjtjXlBcD0ofvy8H
-	 ILia332hLIpinIHJ4pj0Mz9//YOgIJiSsWqSWnw4WfS2Vj1QqGEa/O7zg8K49AbrAz
-	 iNRs9nOETB5c2eMgKKMGoIIhTwu9NjSquTmtgVgLWGKxILBkWWA/yQvfe541gtlrvm
-	 eIP6Ljl7C0cit5FBc1SArjxIMLBbCHrR7VanG4+44dW5HydvelxKpgN3PgDt7zmfcX
-	 dLx/C7QL3pMhA==
-Message-ID: <sashiko-outbox-250917@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/hugetlb_vmemmap: fix HWPoison race during vmemmap
- restore
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Muchun Song" <songmuchun@bytedance.com>, "Oscar Salvador" <osalvador@suse.de>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "Mike
- Rapoport" <rppt@kernel.org>
-Cc: "Muchun Song" <muchun.song@linux.dev>, "David Hildenbrand" <david@kernel.org>, "Naoya
- Horiguchi" <nao.horiguchi@gmail.com>, "Joao Martins" <joao.m.martins@oracle.com>, linux-mm@kvack.org
-In-Reply-To: <20261205013246.18791-1-songmuchun@bytedance.com>
-References: <20261205013246.18791-1-songmuchun@bytedance.com>
-Content-Type: text/plain; charset=utf-8
+	bh=RWBDJvgepQBYSlDJ8JuDMz70Jqc8UcrOPs8aynALC6c=;
+	b=ogxd4ntya6BWQcDyUhDp0bLKm0JhOJG0xxYwtYA4N7PWSJR9wzcJIy5n42zUq30jx/viZT
+	rWSMskO/xJwgwOYv3RiSsKSqe/vcVebwjZr3oE85JH3teqUjfQ4XiXyEUV1OByjd3Qv+ZJ
+	8fkMvPePYim2XXXTwy6gWpU1SLb7HBg=
+ARC-Authentication-Results: i=2;
+	imf26.hostedemail.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=n+7ItN9B;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf26.hostedemail.com: domain of espen.tveit@outlook.com designates 52.103.33.19 as permitted sender) smtp.mailfrom=espen.tveit@outlook.com;
+	dmarc=pass (policy=none) header.from=outlook.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zFn1hgUHSGjt2RR39srNAZCtwH0N39PX6OLFtZfScAr6kg0jClcSOcc7JJL/SJr71jGS6UKHvgpwkkUww9x/FwA6Hvg/utNrvTVMeNcbEU4Dcj8zNh9O8I45KM84aA36QPurDwwFbdYOrWdvpdGlzLT6crmVHuD1D6TGBNMJxVcSWYJxR1mcqe9DzFg4dqIeNd40bkBg9fnev2ACXWKxhtoZPx7Zpc9R5iqyarNEC9TK4q8mwKr7otBsoAH1wXG9nDqnAyPUtbONA0ie7NZndGDRmptESbpZWuD0j4y5x6FC/P9cZZ4aTEEB5AyDIL4nigp+IswrDLwe2XHPMvBlNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RWBDJvgepQBYSlDJ8JuDMz70Jqc8UcrOPs8aynALC6c=;
+ b=ymohraKrs8FP0W/C4llCaZ5DXkAYB4FzjDA6C/Yjr8Rlhqvp+dbZ/uF4qWTq1kNMDONFlKyGAcug/zJ4vsmiovLlTZXSavtRvsv+jHQkD+wYIY33cbjMGsUdqb66njhdqikVIsU3iXcpTTeVGHHaluECoQUh6rXIRLo8lw2m6kU7F+gaO9TXJzK1+Kx1ZBv5WP7bJkEqY2Ccp/tWBD/g84vHt/jegoqwvnY1V90DxshyHJaTQlKiU/lEOGa3B8ZjioWN8OdzJSJO8eHp2oKCcZNYRXAU9i8SALfCEGzYvaomzNfiZ9wWpC9JfI7jQqjvnaTDUOIsXRB0FM2PDFPt1A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RWBDJvgepQBYSlDJ8JuDMz70Jqc8UcrOPs8aynALC6c=;
+ b=n+7ItN9B9ZrD+oHv8Rl9d2tv29ZCgo9zIona0M2ZdPH47y2eOPl9322U+BHb3MtsgZvwzAfm5u3Vvps+fn5WCoxPrsHGHtbuzBQ0sLLt4j0c7URJghlSW8RW2f9A1ZlFmaI3Q6Wfq8zJw7pqHtoQE/JB0x7mnKOcQTJL+7eSnhnGVHP2+GHYmagsEXbQ410Gex/sPnhBZ1isRCiEWKAPFw3izcJOiYUoO+hDmWhBQwk8hAO6CS+/jnvTG7VSJLkZDuHJchdeBYpemVwAboDDePfW/IATa7/a0QGkNRnoUcoXNn4u9bbB4REYR+H0y5jFLIzPNxJ5wfU6PTeQsWuGCA==
+Received: from AMBPR01MB11979.eurprd01.prod.exchangelabs.com
+ (2603:10a6:20b:6f6::9) by GV1PR01MB8500.eurprd01.prod.exchangelabs.com
+ (2603:10a6:150:23::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 02:10:28 +0000
+Received: from AMBPR01MB11979.eurprd01.prod.exchangelabs.com
+ ([fe80::32ad:fd3e:e613:3101]) by
+ AMBPR01MB11979.eurprd01.prod.exchangelabs.com ([fe80::32ad:fd3e:e613:3101%4])
+ with mapi id 15.21.0688.011; Sat, 5 Dec 2026 02:10:28 +0000
+From: Espen Tveit <espen.tveit@outlook.com>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+CC: Tejun Heo <tj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>,
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan
+	<surenb@google.com>, "T.J. Mercier" <tjmercier@google.com>, Usama Arif
+	<usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>,
+	"cgroups@vger.kernel.org" <cgroups@vger.kernel.org>, "linux-mm@kvack.org"
+	<linux-mm@kvack.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for
+ cgroup.freeze
+Thread-Topic: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for
+ cgroup.freeze
+Thread-Index: AQHdhEMQxDk4ugQ5Y0a/PsgdfcxDV7dNh8mAgAAK6c4=
+Date: Sat, 5 Dec 2026 02:10:28 +0000
+Message-ID:
+ <AMBPR01MB11979D2E8EF73BFFEFF765CA1E5492@AMBPR01MB11979.eurprd01.prod.exchangelabs.com>
+References:
+ <AMBPR01MB119790E74A4DD3605C1479FD8E54A2@AMBPR01MB11979.eurprd01.prod.exchangelabs.com>
+ <axNOCs88_0jzptTL@linux.dev>
+In-Reply-To: <axNOCs88_0jzptTL@linux.dev>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AMBPR01MB11979:EE_|GV1PR01MB8500:EE_
+x-ms-office365-filtering-correlation-id: 413387de-acb8-4f6d-ffe8-08df5274eed9
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|51005399006|25010399006|24021099003|8062599012|8060799015|19110799012|31061999003|15080799012|12121999013|15030799006|41001999006|40105399003|102099032|440099028|3412199025;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?Z3VVygvpDVElgxgycjtMLE5+PV4g/xaNwnqtUR69Gz4nw87v1rtY21Ar5N?=
+ =?iso-8859-1?Q?v/hIsB/Euhv1Jevg47fmLgbD2U9aU8ja5KvKXM823eBuYVQHvvTn/MD0BV?=
+ =?iso-8859-1?Q?t2GoWEb0xvuXdKbBOrCNYaAry2V5nNwcqab/MxH8zabrrOCoeaNMiWxdKP?=
+ =?iso-8859-1?Q?Apd7i5KUqMiD+1UgkOQwRXOcH9d40RdkPg/izQoMjDow4yv6TkI3dQ+JV8?=
+ =?iso-8859-1?Q?2Ylh5wPSuCds8itOFyvw8zQhzG/xK0uGH9AOcer+yXviPAqs0bTk0rmscS?=
+ =?iso-8859-1?Q?xdmI4ePrB9VIO/QrXbSzugOWkehf7882PiZdAd6ZU+9H5amndSPlYb162v?=
+ =?iso-8859-1?Q?oMalt5QyTfZx70ZvSeKVzMTVic/ciTRJGzDcHQtob5iSLWyFzY+Rmtd1e+?=
+ =?iso-8859-1?Q?wqyYUJGTmxcGX1DIjoyVU5OtE7H/Th3i3C+Yn+VezjU9L1RiZ9g1gnPc1J?=
+ =?iso-8859-1?Q?fgb//pe3IaTxe5NntQsZerC2Xbm9/+YVPhtZR7vyVn7mAIolAvGL2uOxBK?=
+ =?iso-8859-1?Q?6XI6vIeQA5+IvhZEtWyUXI6r0EIsoYTAlY2GyVg0g5ISxt2vNDCZHGOOpj?=
+ =?iso-8859-1?Q?/7MnrfjUA1HPtVw1ryfQerxGGCII6TdQa2bXQx29lTTvaIs/cxJhq1S7oB?=
+ =?iso-8859-1?Q?WWIde7ILQlDvB/ChwOa4ULAWTIOHyHQReoqQz7aaG33wFQkjeKxMt4s/C6?=
+ =?iso-8859-1?Q?smU4yDslELlKN2gFszWuzf3Tcd8kmh5+mERASyT67iO5TY7hl7dkXGj9gQ?=
+ =?iso-8859-1?Q?CuHzPjBNrHV9VrBSrd833kt5cGXO6LRKWinCVQ8TjTrmTspgYY/bAxYR+J?=
+ =?iso-8859-1?Q?nGYyhWFHF2uZ5ODK7Kr4JCYfRAawEUqL2wZ7LV+p5TmpbX+9TBOJ7ZRva/?=
+ =?iso-8859-1?Q?2eIDWufPFIDC+0LcJaBd5u7YN41gC+4H+NZhMJ1W+Bl5qcplgy1DKbZlbH?=
+ =?iso-8859-1?Q?A6e2JFfnqRxfp9CTOqmqY7DAcK/ZmBiTAvZHfmKXgiAQNIxjt/jiT1ATTb?=
+ =?iso-8859-1?Q?G/k/OiBG7JuLcJVfhKoR3WEITmdpmtc1Mf4ovXfNuHvUiCTLHbtVxdva40?=
+ =?iso-8859-1?Q?Lg=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?+aX/dn1fa6VZWRAZesbYzI4T/7esufV47AAfe5jZetA5LjL9gBnOAJqLey?=
+ =?iso-8859-1?Q?3zlgxibtUFLPf45bQIVYqcklTzLlpvkjauCXoNebCGXARhcSJBl1gYuuag?=
+ =?iso-8859-1?Q?tve1p4nWf6WhxglaffrvmIqdK2L4D8zf4fNf7LQ4pxDz6RA3U/q8Blxjpg?=
+ =?iso-8859-1?Q?L4exCfGpgacEUSCvcy/3cytq1UqAsPBjiN3kymtCLItRyWxC2fV+X5Mzo2?=
+ =?iso-8859-1?Q?b56u1GUQz6HNQnrCKgkxp1f6kcLvzT/it4L4p/wFtbSCULiJIgRYmidGp/?=
+ =?iso-8859-1?Q?pZk8zyPJQJVgbeoK4d4W3PU7mtB47+lkf53iZjnru+DAoMaHXKil5NTpg2?=
+ =?iso-8859-1?Q?OoyXd7BMCEm5p5a9nnJBCdLn6VOtxFzvPXJWwFJTOp5dcEVPNmqMkSD4WT?=
+ =?iso-8859-1?Q?Br+AA29DxxMg8sK4QhqhUIAEvuxo3kxlUa19NXe79cXnX78TmX4UW1RqA0?=
+ =?iso-8859-1?Q?OL+HW7nWrTiEPEKJf4g9xyyimQVnKeGxYL7cQn1OMeJVl5bzKQueUSMj2a?=
+ =?iso-8859-1?Q?s2Ff6EVKjUiJev1eTDmJY96VzaeD0rXBb9NehSEiNmJWBVmK4jDjkUvgNv?=
+ =?iso-8859-1?Q?9MoB4dGRo8HvwyQf7yl9UpVGB4ZGNoyIUiIPyjHqmv3EgadIUqIUCmQFxI?=
+ =?iso-8859-1?Q?qQk9Vw6ZsdVJ5ijkeghFuCljeaYvfpl7+t1SN7Nar8ra5oUZooYSoo2uDn?=
+ =?iso-8859-1?Q?bkpCKvVfOK6q9ScUIGLUMxlCDODkXM3CaaXwxSvY8REV7qaoIE8ZAYt+Ou?=
+ =?iso-8859-1?Q?Wz0TyTLF2t4/h/UMyM+Uwfenm5ZHVYRqa+eybO42kCyCorjuv1g4bLwMwS?=
+ =?iso-8859-1?Q?RT5OTokyuyv+x+JviDZMPNPvqZS1AtuvSlX7HQwDT34yIXFUGMQtDQkgN9?=
+ =?iso-8859-1?Q?H4odrAM3TkvV65UtL9XoM2eUxV098EevPYMiRwN8x5qlKW5n9YX2ZWASGn?=
+ =?iso-8859-1?Q?M7MkJq3ZduselyxMPdXkIM+OkdsdZYHMtAFOP7ibrtQNN9IenXiRKSRdjO?=
+ =?iso-8859-1?Q?osKmBXFlStiZC/WoVkI4PTgkkPXB3HLI4zUNftwToNRZcZjPYc7WkBqDV/?=
+ =?iso-8859-1?Q?rdlj9l7asU8BDk6Vz2F0WLUxIsBIrdZ4dzz+dD4wSJGqsDoOLVbZNuh1l+?=
+ =?iso-8859-1?Q?Jcu7Zg7+XP9S7B/L9L/OopZ5uAxePe0snNYv9+/DMmEFLfYF7dNY+hG4S4?=
+ =?iso-8859-1?Q?QeRK5wIR/srmTAST9R4qlby14sqmQF4mVPmMr/l3EJax9E1ESI17nFxQv9?=
+ =?iso-8859-1?Q?ICvb7tSifBsBMgjJ/m82jpUyPgA2LoUep2DPhJrPvQgFWEIjBz2oyOTwuq?=
+ =?iso-8859-1?Q?rDUdmUxigyInKPDN4aO2WMO/lU2oKgs5Zux5Z/GeIQVaqW0zJbeMtAkGkc?=
+ =?iso-8859-1?Q?2OW+cBwSsiX7XfwYSxsUfJa3VhaEiOAmaIfMkTJPCl6mBppSUEzfHraVlj?=
+ =?iso-8859-1?Q?brFzfcMQwBuyJMzvWG+WnmPos+0PJkkv4c/qhhPOtdJMEEV0OeGuy/2BFQ?=
+ =?iso-8859-1?Q?/KCAFTywVsNgdITJZlU9kX?=
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 01:56:04 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 10DB7180003
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR01MB11979.eurprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 413387de-acb8-4f6d-ffe8-08df5274eed9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 02:10:28.5830
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR01MB8500
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: E1C34140010
 X-Rspam-User:
-X-Stat-Signature: icwgnxbntpqrarp3kbh3rpankn5gwxny
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796435766-352293
-X-HE-Meta: U2FsdGVkX18ex3XcejqlNYVc8LTjByIUDoccszR68qlMzOx57qihZ1QNrlqIY99htyTtVW6/5futG2T/rkYiHcpJdEweScHEqOAJ9KtLMd7byAky6RmebGpwhng2hjQO+X5bDS8kEYYlsupjaAWTlEYlPqfXXNxk3eA+8StZD1zzaBRdvNK245p2XcJXJTlQkP6SNEeN2mCUwYbNMozZWZNTd9JaZfjnQIJy4Gf4o3ta3Tq1z2WrY05rzXtr2+xFoYfgiAkNWD/N6U+OIkn9s2c6jrwx9+IUVg1iP2awX1lS6n4hrIb1+kgJNlVNR4FpXe0bbMawbVy/CwW4T5frspXX2/Yhg2UHDmdYqhGDxTEKakgAWaHoODJftNdtPnqafEc3P/ALV94OgmA/oZ0LTBmY51S6WUPHzS8ixVylr6oDqIFKmlmv3GwyyHchhyC6q1mVgoH4omeovpcFQh3LvsJ0+KcFMnUigUvBsfoiIrhUVHirSWlZWv6BWke9hJb6sVr36vBh15FpEtOWcn9krTNbJN9YZ/chh4TrqDCowffrVrWbpmODm/EhRAphxNuGbd6N5wIVO9YSBr7QhrIdEK4yULeJB0f4NRspbn0xqMbXL6nbOVdruXB336QpWGzqCyN5PYfZcyEfMqRKsnF0U0aavwjVj6uggEwDZEDbXkJkABYs3E0i88q/2lLwXCQVAORuYX7cVzTZhRuzOGuCIbRGHzq4XSoZZNMuNY/enLW/XVyXTaaXrZ96BIwF2Rw2WkwlzMZJ1uguhOHrcHLekoVHSUMuC8GHo7GDXQZYq6rXV5JY28tZq1szcFsxn8pCKtL4Eob4FxCQrXFpx/QM3n8ipoOLvX5cOvxZjWS2zpp7h3dvHychyzN/TwT7z2tPLWRMSYjBOoMi4awrrZQGkGoVMm7Kv1A+gp3tRvFPq866pntXe1zMEIqfMKR7DNCSekrRlelFYmo1tK2ll93
- XJS18ajn
- cKdTq9T4tvirqWPn49UHRJbJp4vakJQyBhvhekHpby3B/3VIArCE/l7rv78Hab2Q5qGDauS4OXpvRsE8a3oFGrRWeT6+t+thEiRBqykU4NyD/rDPYLhQjgVa8Jpt5dsiPrdwMbVeGJRWIbVzCV1mdX+Bmjh2DvNFDaPEIZy/LzgkMItuaKiv5i6R3ag1qU2Dqr+ZF+U+S7pPtphBFxOpFW+OldP2W7BNKUH4hbd4VNVbZaYercKgCwEKpbd8yI1b7F2njkDAPXIEZKWI90oTi4KwjjktT5dECR8xmY+1RIOw15nLK2Mu90SebaYepZOnU37SEzGxWRfcfyciGfM2KUXU1Mr3w00XTukfx6MfGl5GgMvnbsS4sYBNXNLwJGYOLMgS1nDeqATG6dQrrEwO3FADXy+8sL8xiqyqejHYnz1Wbf7n6+VmNKjUQoaFmzHC2RqCf+HjImbqepZIg88KDptHdNN3qV1/p/CPSvXu5s4+yfwNX9kQaKvvqe2x0R272NWVjIXUM334M60bEwkC7/oWAltImmh8hN74zTyD4Nccyk0q4kBByywQZtuFPVkua5ujoIdJD92K3aiioyHXepVr/pROXyFuL15buF84UIT//I1YpcGLz3i3aKk9d3Ij2vUe68r8NyE3LLhEhF4+62doNfaP5xwsnxPY1djLd2RNihpv/xhOIGCfaGjMjZeZrYhUuw9bJgWNUe6e4VHGNdhSdQpHrU5ES8eBpsZusBfSBHxb7LD/C6hU73/6wsDAXO2VyX9gpVJ3WgeSoEkQVdPjQST+VKySacMm4sYHfqxShqs+x20D3gXztkE2w+HqOaUYYxOpYkxGqPERHdCFsleP8xfAGhDtpB+VyHgkO+6UxYog34kmfZNirBC4q1rGcnuilZCrS9XG/PNz/2nVG10sq9iaS8dvHKKoYumUQVtGdgOBO2p1OkjCk+g==
+X-Stat-Signature: izmjj89aowwdg7bhs6q7bdcmgtqcdbrf
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796436632-369284
+X-HE-Meta: U2FsdGVkX1/1sZqbgvQ/jBp2KgHbEwCKXl0aPCJwf9rOB3SfS5KDNlfMfDi7oE+16Cd94D7K7bCx5SxdzpsmvTnwqht7UkHq4kcR/F6AYbg5KpSQhWhToLXtoUzYmuJe0dHX2G9nuRIDXPxy8g+ySRG7lZaxXdY+5O8RzfJVCy0fKDtz3/75Lzy1IqH10BSZeJcoUKthbHo1xOYhfyFi4zzm/YywZozYlU1E8JresEnxr9H/KUbGj2EFV5LZ/aeHI7QsN+D4RVrTcnlnLVVjOLGsszuyDgeKEYGcVmCtt30zt/dB4PuEpCpJYJ1N+W+QVDhdY8gfqwv2/ZNhG6gvi4sgulnH7UlThiNyoMj9W6/d8Ygb/Tg3GhkMC/2xlV3yo4QMrFc7Jjjxbg2KChdgfPo/cnlD/XH6Ql0HgLgATQ6aeqJ1aKc5eLRrLPdvFUr7SbuRcQX12yq0/CNROQqIwYx9Vpo1QQrT7or2v5uu/I13Zh4lW1zvIuoQJ88iCzEYuDu+GNjp5DXM2KXwlufCIu43q+02981bfBT5JIIiamFKw/FCLGqQcetGkdP2MEspfatmMNjxcsXxkjZGvBNl2SrpyrHqfd5vocrropEQPP/xnPVZRDGAJL3ySniBGKyDXe8bZEnAE3sPHJ4N2/lRrrIH1bV6COUXExkGDboVLlHZBo5cXAbJdPp+15KUdoRROYDYDCX11ItHTiTBbZJdVVZh9azL2yoRrD/dk0GRsXdBV6P9bfSakRZtJfi9w4mjM3Nm0DfcwAV1YTeqiZ6/y4Z6aBUm/N0ci55WL1wMQTiwwFryjvGBBWQ7m3lNAj1wPF7gXTvwOoINKsBXmA/XbhbOtjiRdXA0s0FvBrqzOA+1T4ZWsRdj3W45DoU5H7+0D35HLn50AZRrvzs40t6LV9Msc8hkQPD0YwSmVRGJ8pD3ENiuceEKQ1FpmJZcSsA93Gs5v1UaGCgjgiRRa/7
+ vC0nPHDH
+ XwKxtp7iMpX4CQuQ9HsbmzQJVxCzIIht+10TdiFP6MdzopsuRptLQLWxmpLcTvVaz+bOAg34kYB4ZUicNYsh8pKmOVXAUMBIymxlfl51I/hPTvLXWx1jktBw4Qo5vEBFJCJloBQjkK/8r4nDFk8AejmcBOPCqo/JOYsuN/UZMNgOuYgJhGOP0WwIqJU9CwSn0OXXOoM6BxcMbdnx0sGKUvyhMA8HP0e62Hp8QvNKXyg4wowBailuKm0qoc53WErjlnx61tKiSDQWKzuUjULoK9KwHM0Bhf6Ed3WKRf+ICAnID2x/oQuDCC13zmFTo63KZ2DddSeD7RLxdlLq+5NuX857HNCdmOXxpZBth7j/Jmk8Qghg/vOuvAHRftUZLNLZovtRLUmZrnZ8iVKveJY6Pfjqx5HS5jsHMyIv9ctmS31B0AN5PKS9uvL3h3TQjg5pACbmD88VQpWwcxXo1Up5+Gx/agAZMKEQ+j+7xgeVzjpgo+XXQhlIJYj9Lq3erMdRGn1HN/gvPnBTiIlCezWo7D5j7WkHVwgF+UNy+DSEv/YMslb/UMeGpj225gbBIQVpXBBrSLgT6v50+esVmhEVGQkXVMUoeLtmZWbUTKfYlefoncGmJu02+FWXLsZ0J7fy4JpE+p4B/7lmCgIlkPolilIHDfzQAIlyzaaQDoYSeWE8cobjCrsz2y15Rsy8e8Mef1bvxgdcfmYaLbuUeJdMObaGo6f7WZysuO3SQt+8ZrT7ZOScvbythAGs7Yiov2gUPzoMFhvLXQz4oc+/yB60RCnZBtTiM94D2PLrq62G5FIRIDOZOhHA84zpkZ6hO1vU1P1u30bPKWJlq6Zi+yqhSQJEzSKLQAlSVv298M5Nb3j999wgxaS9FwmAbdEocaV0IXuqWbt6ZRdenVRkPhJuW7GkCwc0WpWran77Iulvh9x1YJbdNGQ6TVY5he2OHWym7JazLCF5OLnTvGYTAlSA6mQMUJXuG
+ WC6aCvGa
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,119 +189,99 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm/hugetlb_vmemmap: vmemmap_remap_rwsem held across restore
-  allocs
-- [Low] mm/hugetlb_vmemmap: commit message reverses race ordering vs.
-  code and diagram
---
-
-commit 8481ae594b618f95f12ceb1cd57476e303d9ea76
-Author: Muchun Song <muchun.song@linux.dev>
-
-mm/hugetlb_vmemmap: fix HWPoison race during vmemmap restore
-
-This commit moves vmemmap_remap_rwsem read locking from
-vmemmap_restore_folio() into hugetlb_vmemmap_restore_folio() and
-hugetlb_vmemmap_restore_folios() so it stays held through the final TLB
-flush, and takes vmemmap_remap_rwsem for write around
-folio_clear_hugetlb_hwpoison() in try_memory_failure_hugetlb().
-
-> A free folio can be selected for the batch before memory failure marks it
-> HWPoison.  If hwpoison_filter() later rejects the event after restore has
-> cleared HPG_vmemmap_optimized but before the final TLB flush, the cleanup
-> path can write a raw tail page through a stale shared mapping:
-
-[Severity: Low]
-Does this sentence reverse the race ordering relative to the code and the
-diagram below it?
-
-Once remove_pool_hugetlb_folio() selects a free folio for a restore batch,
-remove_hugetlb_folio() clears HPG_freed under hugetlb_lock.  A subsequent
-get_huge_page_for_hwpoison() then sees both HPG_freed and HPG_migratable
-clear, returns MF_HUGETLB_RETRY, and never reaches hwpoison_filter().
-
-To hit the race, memory failure must run first while HPG_freed is still set
-and mark the folio HWPoison, before the folio is selected for the restore
-batch.
-
-> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-> index 336b1405cd6a3..18b9ad149347b 100644
-> --- a/mm/hugetlb_vmemmap.c
-> +++ b/mm/hugetlb_vmemmap.c
-
-[ ... ]
-
-> @@ -391,13 +394,14 @@ static int vmemmap_restore_folio(const struct folio=
- *folio, unsigned long flags)
->  	int ret, nid =3D folio_nid(folio);
->  	LIST_HEAD(vmemmap_pages);
-> =20
-> +	rwsem_assert_held(&vmemmap_remap_rwsem);
-> +
->  	start +=3D VMEMMAP_OPTIMIZATION_SIZE;
->  	ret =3D alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SI=
-ZE,
->  				      nid, GFP_KERNEL);
->  	if (ret)
->  		return ret;
-> =20
-> -	guard(rwsem_read)(&vmemmap_remap_rwsem);
->  	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
->  }
-> =20
-> @@ -435,6 +439,7 @@ static int __hugetlb_vmemmap_restore_folio(struct fol=
-io *folio, unsigned long fl
->   */
->  int hugetlb_vmemmap_restore_folio(struct folio *folio)
->  {
-> +	guard(rwsem_read)(&vmemmap_remap_rwsem);
->  	return __hugetlb_vmemmap_restore_folio(folio, 0);
->  }
-> =20
-> @@ -458,6 +463,10 @@ long hugetlb_vmemmap_restore_folios(struct list_head=
- *folio_list,
->  	long ret =3D 0;
->  	unsigned long flags =3D VMEMMAP_DEFER_TLB_FLUSH;
-> =20
-> +	if (list_empty(folio_list))
-> +		return 0;
-> +
-> +	guard(rwsem_read)(&vmemmap_remap_rwsem);
->  	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
->  		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
->  			ret =3D __hugetlb_vmemmap_restore_folio(folio, flags);
-
-[Severity: Medium]
-Can holding vmemmap_remap_rwsem across alloc_vmemmap_page_list() stall
-concurrent writers and block freed HVO hugepages from returning to the buddy
-allocator under memory pressure?
-
-Previously vmemmap_restore_folio() allocated vmemmap pages before taking the
-rwsem.  Hoisting the lock into hugetlb_vmemmap_restore_folios() holds the
-global rwsem across an entire batch of GFP_KERNEL | __GFP_RETRY_MAYFAIL
-allocations (up to 4,095 pages per 1GB folio), which can stall in reclaim.
-
-If hugetlb_vmemmap_optimize_folios() (e.g. from set_max_huge_pages()) queues
-on down_write(&vmemmap_remap_rwsem) during that stall, rwsem fairness blocks
-subsequent readers including free_hpage_workfn(), preventing freed HVO
-hugepages from returning to the buddy allocator to relieve that pressure.
-
-Also, single-folio hugetlb_vmemmap_restore_folio() passes flags =3D=3D 0 and
-flushes the TLB synchronously before folio_clear_hugetlb_vmemmap_optimized(=
-),
-so it does not need the rwsem across alloc_vmemmap_page_list().
-
-Deferring folio_clear_hugetlb_vmemmap_optimized() until after flush_tlb_all=
-()
-in hugetlb_vmemmap_restore_folios(), or pre-allocating vmemmap pages outside
-vmemmap_remap_rwsem, would avoid holding the rwsem across reclaiming
-allocations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205013246.1879=
-1-1-songmuchun@bytedance.com?part=3D1
+Hi Shakeel,=0A=
+=0A=
+I ran TLA+ models of patch 11 ("cgroup: don't hold cgroup_mutex for=0A=
+cgroup.kill") exhaustively with warpspec. No violations were found on=0A=
+the patch as posted, and disabling each added safeguard individually=0A=
+reproduces the bug it is meant to prevent.=0A=
+=0A=
+What was checked (LLM-drafted):=0A=
+=0A=
+Two models:=0A=
+- domain: root/A/B with sibling root/C, modeling processes and rmdir=0A=
+- threaded: root/A/B/C with sibling root/D, modeling individual threads=0A=
+  and switches to threaded=0A=
+=0A=
+Each run explores all interleavings of kills, forks (including=0A=
+CLONE_THREAD and CLONE_INTO_CGROUP), and migrations, bounded to 1-3=0A=
+forks and 1-2 migrations. Below, "host" means a writer in the initial=0A=
+pid ns, and "in-ns" means a writer inside the child pid ns (same ns as=0A=
+the pid ns init).=0A=
+=0A=
+Properties checked in every run:=0A=
+ - every process in the tree at kill start, and every child it forks,=0A=
+   gets SIGKILL=0A=
+ - a pid ns init is killed only by a writer outside its pid ns=0A=
+ - no process with threads outside the tree is killed=0A=
+ - nr_killing / nr_subtree_kills return to 0 after all writers finish=0A=
+=0A=
+Patch as posted:=0A=
+=0A=
+  scenario                                           states  fork/mig=0A=
+  -------------------------------------------------  ------  --------=0A=
+  domain:   1 host kill on A                            24M    2/2=0A=
+  domain:   1 in-ns kill on A                           13M    2/2=0A=
+  domain:   host kills on A & B, pid ns init in B     3.14G    2/2=0A=
+  domain:   in-ns kills on A & B                      1.20G    2/2=0A=
+  domain:   host kill on B + in-ns kill on A          2.67G    2/2=0A=
+  domain:   2 overlapping host kills on A             9.18G    2/2=0A=
+  domain:   host kills on A & C, tasks moving         9.22G    3/2=0A=
+  threaded: switches to threaded vs kill below          33M    1/2=0A=
+  threaded: kill on thread root B vs switch of A        49M    1/2=0A=
+  threaded: host kill on A, init threads in B          927M    2/2=0A=
+  threaded: in-ns kill on A, init threads in B         998M    2/2=0A=
+  threaded: host kill on A + in-ns kill on B           464M    1/1=0A=
+=0A=
+  All pass.=0A=
+=0A=
+Each mechanism was disabled on the same scenario as a passing run=0A=
+above (the migration kill and the CLONE_INTO_CGROUP check on "1 host=0A=
+kill on A", the EBUSY checks on "kill on thread root B vs switch of=0A=
+A", and the post_fork force on "host kill on A, init threads in B");=0A=
+in each case the model finds the bug it prevents.=0A=
+=0A=
+Limitations / not modeled:=0A=
+- Locked sections are atomic steps, and unlocked reads such as=0A=
+  cgroup_is_populated() are treated as consistent snapshots.=0A=
+- The task walk is assumed to return every task that stays in its=0A=
+  cgroup (checked separately for patch 01).=0A=
+- Not modeled: CLONE_NEWPID children, controller-driven css_set=0A=
+  changes, the extra threaded css_sets visited by=0A=
+  CSS_TASK_ITER_THREADED, lock ordering, refcount lifetimes, and=0A=
+  memory ordering (covered by lockdep / KCSAN rather than the model).=0A=
+=0A=
+Overall, patch 11's concurrency logic looks solid; the two races=0A=
+between pass 1 and pass 2 of patch 12 (cgroup_update_frozen() skipped=0A=
+for populated cgroups in pass 1) were the only issues found in the=0A=
+series.=0A=
+=0A=
+Thanks,=0A=
+Espen=0A=
+________________________________________=0A=
+From: Shakeel Butt <shakeel.butt@linux.dev>=0A=
+Sent: Saturday, December 5, 2026 12:35 AM=0A=
+To: Espen Tveit=0A=
+Cc: Tejun Heo; Andrew Morton; Johannes Weiner; Michal Koutny; Michal Hocko;=
+ Roman Gushchin; Christian Brauner; Oleg Nesterov; Sebastian Andrzej Siewio=
+r; Suren Baghdasaryan; T.J. Mercier; Usama Arif; Meta kernel team; cgroups@=
+vger.kernel.org; linux-mm@kvack.org; linux-kernel@vger.kernel.org=0A=
+Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for c=
+group.freeze=0A=
+=0A=
+Hi Espen,=0A=
+=0A=
+On Fri, Dec 04, 2026 at 11:16:50PM +0000, Espen Tveit wrote:=0A=
+> Hi Shakeel,=0A=
+>=0A=
+> While experimenting with a TLA+ solver (warpspec) against patch 12, I=0A=
+> found two races between pass 1 and pass 2. Details follow (LLM-drafted,=
+=0A=
+> cross-checked against the patch code):=0A=
+=0A=
+Thanks for the report, I will take a look. Can you also run your TLA+ solve=
+r=0A=
+against patch 11 ("cgroup/freezer: don't hold cgroup_mutex for cgroup.freez=
+e")?=0A=
 
