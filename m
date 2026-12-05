@@ -1,120 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61F90606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACE45606A333
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:53:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZKrVPUH
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcitjWlg
 Received: by kanga.kvack.org (Postfix)
-	id 32BC56B05BB; Fri,  4 Dec 2026 22:52:38 -0500 (EST)
+	id 0BCBC6B05BE; Fri,  4 Dec 2026 22:53:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2DCD26B05BE; Fri,  4 Dec 2026 22:52:38 -0500 (EST)
+	id 094466B05BF; Fri,  4 Dec 2026 22:53:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1A4266B05BF; Fri,  4 Dec 2026 22:52:38 -0500 (EST)
+	id EA0F26B05C0; Fri,  4 Dec 2026 22:53:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id CF45E6B05BB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:52:37 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 0D9CBA016B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:52:32 +0000 (UTC)
-X-FDA: 85508557344.03.3AE023E
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BEB986B05BE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:53:08 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 3843B405C3
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:53:08 +0000 (UTC)
+X-FDA: 85508558856.08.5AD8361
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 648072000A
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:52:30 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oZKrVPUH;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf23.hostedemail.com (Postfix) with ESMTP id 93D7B140007
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:53:06 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=UcitjWlg;
+	spf=pass (imf23.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796442750;
-	b=ds4z/bV4HX+zIym9hLPGOJBcc02KqEk9jETzfmmSypoIQQjtjOsdJlofoJu6712sn9vCQ1
-	QNsAGR57rp7epWtkZAaKu9s6BZ4XNmNdCl09kp5Lm/QkTs5F9CwiUcdUToOdtbrP6y4tgL
-	xeOroZNfse0gbEOfGUE6B7pPygYwpd0=
+	t=1796442786;
+	b=B4Bg6D5QCwkkmzKp25dsLSMdu2KbwOTAiKxCrYdg2oSneym6TBAHFZwJqr0R3fTHget+aX
+	YK/QeZlDzFy/sGs8DuNP0pLhm8M6rHrYUvWoYUc6Zc3IKL32A811oSuAWsRtXAT4kqI4fG
+	TyHafzxKoLUYLzozu4ZwtFO10vZYyvY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796442750;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796442786;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sKT6DZwYyecyZG3bdGk+6uYMGbDimirvx2fcgi5pTes=;
-	b=qAizglMVHeOdU2N9NsYBft+Z57Q08A9RFxR7khtcNT0722KgC5eldJqtUTxUY8NDnUBGB1
-	IycYiv8oqliL9k9bt8RrjjhV4exHQznD/Db+wMHOynLgM2ehbjL6oYbuhESNftQ2Y0jgTD
-	qt4ymP4aOPrvJIsRLZcUd+mQEFaNI/8=
+	bh=lAH189zvweuQFybAfrqLHL+FxPL3WvHbqYrp9/delAU=;
+	b=LwNqVA8wi3Z/3/Rk0nFGME1d/34/0WnuIfkGvGZSjX485J470MN+gWq68Gsy+AkOvE74Iz
+	2QhECFGMoe3q9POPIO0Hq81f3KDEHeLniFe3ngReoOyyEvf6wZSH+2n3OA+e+mVqoiIn2r
+	a/RmOqfSEg9dGFUPpLP3qwAHaPAJmEo=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oZKrVPUH;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf23.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=UcitjWlg;
+	spf=pass (imf23.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8C7784455E;
-	Sat,  5 Dec 2026 03:52:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3452C1F0092B;
-	Sat,  5 Dec 2026 03:52:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BD11445F31;
+	Sat,  5 Dec 2026 03:53:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E49C1F00936;
+	Sat,  5 Dec 2026 03:52:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442749;
-	bh=sKT6DZwYyecyZG3bdGk+6uYMGbDimirvx2fcgi5pTes=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oZKrVPUH6jjqoRb28wIs8iBMAy62PAhpaLhZynvt800QuRVh5c3q8CgwE/ObVrUye
-	 jDCSUIcgnynZdeR5RvzRc65wSJF38qfZl5L3eFJQQ2I0zH9pZTVVhOng6hj06wFyKN
-	 6WO6ve+U8FiMpi2DATN4/Ho1RAaeb9inhj/XdFw/brn5Nx5EhQFVCMBuGFsdleQtQh
-	 J+if8tzOIxf/luhdba0r1wCp2U47YFrIjlWbisNpb1+DfrmZjyoxdffFYP8PjlC6Db
-	 xHSZTFjdf1rcJBAr8uKL1MU2grlIX4CyiSB3Q9u1UdjR7DOMi5nJU4XGp9ZxJM+VPQ
-	 iFnkKzN51L5rg==
-Message-ID: <sashiko-outbox-251013@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 02/28] userns: Add NS_SET_IDMAP ioctl
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-3-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-3-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:52:26 +0000
-X-Rspamd-Server: rspam11
+	s=k20260515; t=1796442785;
+	bh=lAH189zvweuQFybAfrqLHL+FxPL3WvHbqYrp9/delAU=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=UcitjWlgDTpSBeIOitb095u2vu+KcMtAwYEtpRrDgdMLEKdb8GqgG1gTA1/pbzKKH
+	 VKF/Qp6xQgzjA7ga9sAGLcz2t2wvpUvn8sQsFIGPw3inEZJxC1sqyM4kpIAWRX9ycd
+	 o6vaEDBY2C6cUi2+rZIAnr4jmbnJ7IL0rcNnpU90HLnhg5DeFaVkK09uwDHQRIvS1s
+	 7wEJr0/prYpHVUO+9RB2trEfMXnjYKcYTBHQvos4xF8R/7MslFn7xnGz5fV7fvvIZF
+	 EFm0i7D/S21o6e+68/fZl4468gluy7g2YqgEQwEvpeekmIrlMrWXE+AhNzCP3AJWkK
+	 2lOgZ+ZmfqTMw==
+Content-Type: multipart/mixed; boundary="===============1338737120893096628=="
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Message-Id: <a679d457866ff79e81c4e12b19c7994d98604fef846acef678ffee3c2e6fa0ca@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-27-jarkko@kernel.org>
+References: <20261205032633.1702772-27-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
+From: bot+bpf-ci@kernel.org
+To: jarkko@kernel.org,fsdevel@vger.kernel.org
+Cc: jarkko@kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	aleksa@amutable.com, alex@amutable.com, viro@zeniv.linux.org.uk,
+	ast@kernel.org, akpm@linux-foundation.org, andrii@kernel.org,
+	luto@amacapital.net, arnd@arndb.de, baolin.wang@linux.alibaba.com,
+	bsegall@google.com, brauner@kernel.org, daniel@iogearbox.net,
+	david@kernel.org, dhowells@redhat.com, dwmw2@infradead.org,
+	dave@stgolabs.net, dietmar.eggemann@arm.com, eddyz87@gmail.com,
+	emil@etsalapatis.com, ebiggers@kernel.org,
+	georgia.garcia@canonical.com, giuseppe@scrivano.org,
+	gnoack@google.com, hughd@google.com, ihor.solodrai@linux.dev,
+	mingo@redhat.com, jmorris@namei.org, jack@suse.cz, jgg@nvidia.com,
+	jlayton@kernel.org, jolsa@kernel.org, john.johansen@canonical.com,
+	corbet@lwn.net, josef@toxicpand.kvack.org, a.com@kvack.org,
+	juri.lelli@redhat.com, kees@kernel.org, kprateek.nayak@amd.com,
+	kpsingh@kernel.org, memxor@gmail.com, lennart@poettering.net,
+	liam@infradead.org, manfred@colorfullife.com, martin.lau@linux.dev,
+	matt@bobrowski.net, mgorman@suse.de, mhocko@suse.com,
+	mic@digikod.net, rppt@kernel.org, neal@gompa.dev, oleg@redhat.com,
+	paul@paul-moore.com, ptikhomirov@virtuozzo.com, peterz@infradead.org,
+	rdunlap@infradead.org, serge@hallyn.com, sergeh@kernel.org,
+	skhan@linuxfoundation.org, song@kernel.org,
+	stephen.smalley.work@gmail.com, rostedt@goodmis.org,
+	vschneid@redhat.com, vincent.guittot@linaro.org,
+	yonghong.song@linux.dev, zygmunt.krynicki@canonical.com,
+	ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
+	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev,
+	mason@kernel.org, ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 03:52:59 +0000 (UTC)
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 93D7B140007
 X-Rspam-User:
-X-Stat-Signature: 4hcrkrp3bcoo37x6ffzoopykwetnqwst
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 648072000A
-X-HE-Tag: 1796442750-650305
-X-HE-Meta: U2FsdGVkX1868cHKQ7SpgfXA1t/xEu23cXqX+p0WkV/kU7NBrb7/V/jhKsRMfFIAFX25Z7HRAVdpwYNrxUXGFTWS0qCqpNxJeUz0c6wS5+QYtqLfEu1S/rEjhA4hVun+YFL9RUSi8M1E35hCyc/fU/VAyQjSefikIGlbJfo+/SEhWSZahWxm2WsmHGl1o4DVBIGuBBKambyllNjdVLKVeNLQ73LLtPWrwlc16YXQjOwEBcShhGrdtBZ+AbCQKGvAbWQRrT7oH2IzsFSiUNmsVLcLG9LGJ1zYXkFFF3j3VWCuhO3gM4GtBB6nRdOlRVXAUyyjDXNdDp9/Um4rcNI46QsGg6MqIGQD84hAmoCaCtmlD/+uikumJvHMmDXhsPDq2pgjJ0ErZOG/KZX4TTxTb12TMWrhrDH8IxOnGk3pY/PHlrrc5okYdTmy9AWuFO/1QL6FZL8CUiiSvJdBO9Hn3Ofp69O0YI3gD8axTM1aenUK9SjzsNhh4nla9jeoZ1aDpaepFWaZuBilgLeTorS10jxflhJX5sts+4dgRpxvTisrrK8DmKIuHbYo74d14GOC/tfxd8Vr/LqtYZSuTogw6h/8khorpGXzgpT+onauWUiS6LP/dmNsoJlShzeX7xV6pm3fm1xMBNN2qxVyvOt1E8zbih00HAte5XXmTiCVsJpOxK3Yzvuww8sb02Xzwh9plEUJ/2FIXJKPJdB+3y/X7mr3s/92cOEqMqrDnhlQYhafjQ7kPLTmeuwI8JfUS+yCAMizf006x4SF1u7wCj1m1cURJmE4qV4tDbTx85vXD89MV3cqH4QwI5U0mF23kwi3Ijmu9N/3aOyLltv06M2jyzBUod/bM8FQM6zeGsbIkLwvrJaIywHmPJ/U3+vnF6p+Bk2sHXmUYpjcTrlD+t1KTTuf2by3Lm5SKMsOxnAe52xEsvS+wgtqUIrd40Ea5Dfuq2Jkt1Lm7XKm0fabAHJ
- tOx3cqww
- Wctw3SQ27hMeNdg24M5Fp6YMJ9ZaS3stxxtmI/Brh6lBiPJmubZ8xXljXHNbUwbfaex2recsyb5Bs5jAlXL5t/0GIVaasoFQPhARjLYXCHweLbalX/I5efkXKf7c5FDGZDiFQpqZyfdSBw+AJooO7Ba5P3e3Th/9MAT8WZvrOqmehmLGBwP3cLoD4ehRW4U4AJQeag5+WteBYmyOW4/RHdCS57owNKwxgD3Hy3JyWusxUk4mUXrlloQ6QpjmoGAHO+q53gR0clc5JQm0Z3wGsQoy4Ik9MmfG0Ye1XDMazIo5FeFbPFi9NLIjV+o0Z1s1lxdvffi+1WwBZM7dVBCg02wF64cdnzTGCoM5vaeVpYWDJnfcqhS2FaEInKFQXawZjmP2U6JR8+8VJbrAdPpwkP/QGKCJq+yyJ5o/FSC+iEX7uQ+2B+0J/IE2OtEwX/sC2aHAbbqCXt2pt8z3UIq5ZZQH286md0n3IuZC3zpEXqmo2c9P1Q1eWedh0bkHPnEvAf+py2rO732vOzYYdeIAZkX1IwpVog2JjM+jpsnIZGZUedMA85FOx8Myo/r/gcfWUc6zQ4+ILVcZytel4n5HNjTGy2Q17N2cGLmoiLi+2ozyWq/ttP96jdm5IF/DygmRvozv9lWua0leavFMSplCXKWJyvkX+dockWJX2NSHTmFB9b9NUUOfFDoAP8EGoDE4xE71pvF5RGLsfUW1hfyKK5OV+6RNJDLmOneM8fv4zj1g9ahC/apKO+GCJMAtiIy7RpTF9NbF4/O3isyzjQFRNpOgl0mO8judqzYM1cgvV9odHaHUNO+8hGGmOHqu9bCZ7Qfdfe9sxgz9MtDFvnBBobUXzlbGDXon8xzR1TkpnD011Bl8z/Z6DFBSqkCQGftMhvYLqnXSP1oSZsxLQuG6HA/IpS0MfWi5iaFqamG3h6p8Y8syHKFsDzDEHYw==
+X-Stat-Signature: 4riy6gbwssk1bua5df1gq49n7a3peago
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796442786-938588
+X-HE-Meta: U2FsdGVkX1+6s/NlSJygKJV3YIT8XCUDUR36g8PVC2Yvz4SEwcL9wLZ9/IyivL11MZpBzpuYzeu08ONeM/b9TbZsWRffYnLkL6Kkb4Y+peNcSCTXB922h6zuCDs2yTGTrl5U0U42kKtgYQvbAv9FiuFw3NiUgvf58N9tEIne0wIEfQNxkidZlvgCbATrAWiaqBAkSG+nmJll2Ma/2VRu1LYUhLLoV63srHy+r4SHjmPZrGOuREXtf+76H1F/QRWuwhbYOQtfCjvD/ZKYnDd7yvKHM+VizoLYpawcb6DEsX6vb87iQs6pErcLjRvbjRCUUUGPK9baDAI5OY5YPyN9wOQ0N2VOHUNLIhH1BFGUhHVFM2n8LKjlmUr7555SV26VgJLrVlucJ3PYoRcwSMPWRI4TLF3+VIUjrtQ4Oi7IH8h4D0ALcXbH6Rv4H1XDNke0EZuqtH5niaLtxPIVBs/WsqJy7MmjxuTV2QYc5pphSEkNCRYdYh/WOSWtYC9qBo2Xd1udmyxUqEA4R4rU3Hm5L77W3kzPRwNldidU9ZwmUPOja9jte3LQSCSO24zwc6PfBHH2sPFemfcfc71xZOyegxwqlS5PSNXwlHg+iafFXAwbsxpUbn+S23FgxdeddEt2AAAfG2DzI94fGx1ktxHNyHbI8wDl2M0gPMfCieO/XXM62mAPzkIgIxBjqOp+yn6768nX6i9YJtmYWGVSjJKlDgCJQ25y0eqahzgp2xs8D4gMg20FTDrIK0x9rXAiL7qlwp5ek3i+zBX5Zr6VwOgFtgocbnsgv55fy+4pSIrCfs3qXac4lxweqJsn+q/0GB8paTAcJFymDAW7kiBQ5AV6bu4igwbGHCHA4RP7SNwMpF+iAlU5RXpZ4gqG0d6BXa37jUA9PO7wsHIiK2gI8ISMXaOcY5VnxrLHHtK7anKumrLAziGe/8Fy4Y7QsWI8m1Fj1uiMnYS3kq8rTrIn1df
+ cy57eqTh
+ kGe0YABdP+AHYh7HL6t4Y6Okn5qwwa4KmgN1aykDEbXXAeYhIac6Dy4T+O7i8/VuxRCoAxfj2bK9JNsUI4+6KJPSJt57W+WF3Ov7KtUfR10HkVNzdk5N5rOwwh5aMwLHnZhwnbmxqYyBpHBR1ILPcp0gwDq9N5ZyhK0zUTGtaXJ4BD7BpSNAun327Q6XBYDjMBd1HpdvoyzPomTSWvugwdDHnMBtiTa278W0mkyIfGhBgZcAFKBiZCSXXupASXf2gfFGPnFoNk/TgsAEvc8Sk5wOsBgx9Nigs8bsXhLekWcBmUyfDgio81MFeidYpAadibQGF+mDp78AWHa04nepybGc/eb5RvxGWPhFXr26BHJDab7D5tigPaZGbyCZaHWQnC0o7IgkQoEO9e6qibokaWBfVIkvn92r/fwSYIIsS/dTDlbd94krnyHd+xozxNE4hKMVKKaRJH4CiJo6PdEcTOi14JctKAIjDPdo8momlB12789n4zH9IoQzj+i0JMWA3TlyP5w0arOuBGa+Vjf/pVTphPtlUjOhowvAEfWCV72Q/qMU4UWS82pbB07ENZEQrHsZpQP3aGBRp0BwYxOfyHfpB0zEEfJSu7zgO6juhpWaV63QQ/zVywyvs3ZA+x6h9vNrdRBOchSrxT0LC1G4ZG2/W2kgdCUaVj2Ufkaemawsq+Wx34/6zdiQcRL2/e1rb6zJm9NZ0cGNAyAwUmNFUJcxZQfAbkUT/WrTlu+/PhzRDJS2h1uHtO+m4q6/ft3JjzSV1tD3hJl1cNsY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,100 +121,62 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] userns: O_RDONLY nsfs fd delegates CAP_SYS_ADMIN in
-  userns_set_idmap()
-- [Medium] userns: unconditional audited capability checks in
-  userns_set_idmap()
-- [Low] userns: UAPI enum userns_flags coupled to internal
-  user_namespace flags
---
+--===============1338737120893096628==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit f30565016f3fce79f0b5b5361521af58b064c599
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+> ioctl: Register the runfd ioctl range
 
-userns: Add NS_SET_IDMAP ioctl
+TL;DR:
+- Possible misaligned ioctl-number.rst row may trigger a Sphinx docs build
+  warning or error
+- Commit message ioctl names don't match the header (RUNFS_GET_NFSD vs
+  RUNFD_GET_NSFD)
 
-This commit adds the NS_SET_IDMAP ioctl on user namespace nsfs file
-descriptors to atomically install UID, GID, and project ID mappings and
-configure the USERNS_SETGROUPS_ALLOWED policy.
+>     ioctl: Register the runfd ioctl range
+>
+>     Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
+>     RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.
+>
+>     Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ ... ]
+This isn't a bug, but the ioctl names look wrong here.
+include/uapi/linux/runfd.h defines RUNFD_GET_NSFD and RUNFD_SHARE_NSFD, not
+RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.  Could the commit message use the
+names from the header?
 
-> diff --git a/include/uapi/linux/nsfs.h b/include/uapi/linux/nsfs.h
-> index e5909266ec3fb..5fc59e2f23bda 100644
-> --- a/include/uapi/linux/nsfs.h
-> +++ b/include/uapi/linux/nsfs.h
-
-[ ... ]
-
-> +/**
-> + * enum userns_flags - User namespace flags
-> + * @USERNS_SETGROUPS_ALLOWED: Allow setgroups(2) inside the user namespa=
-ce
-> + *                            once its GID mapping is established.
-> + */
-> +enum userns_flags {
-> +	USERNS_SETGROUPS_ALLOWED	=3D (1 << 0),
-> +};
-
-[Severity: Low]
-Should NS_SET_IDMAP define its own ioctl-scoped flag instead of exporting
-USERNS_SETGROUPS_ALLOWED directly into UAPI?
-
-Reusing this enumerator for USERNS_INIT_FLAGS and ns->flags couples the
-permanent ABI to kernel-internal state bits, risking bit collisions when
-either side adds flags.  A dedicated UAPI flag such as
-USERNS_IDMAP_SETGROUPS_ALLOWED translated in userns_set_idmap() avoids this.
+> diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+> --- a/Documentation/userspace-api/ioctl/ioctl-number.rst
+> +++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
 
 [ ... ]
 
-> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> index caba2ac33077e..73daac18e6347 100644
-> --- a/kernel/user_namespace.c
-> +++ b/kernel/user_namespace.c
+> @@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
+>  0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
+>  0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
+>                                                                         <mailto:linux-hyperv@vger.kernel.org>
+> +0xB9  00-0F  uapi/linux/runfd.h                                       runfd uAPI
 
-[ ... ]
+Is the Comments column aligned here?  "runfd uAPI" starts one column to the
+left of the Comments text in the neighbouring rows, which puts it in the
+blank margin between the columns of this simple table.
 
-> +	file_ok =3D (filp->f_cred->user_ns =3D=3D ns ||
-> +		   filp->f_cred->user_ns =3D=3D ns->parent) &&
-> +		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
-> +	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
-> +		return -EPERM;
+docutils can report "Text in column margin" for such a row, which would
+turn into a warning or error in the Sphinx documentation build.
 
-[Severity: High]
-Does authorizing NS_SET_IDMAP via file_ns_capable() turn O_RDONLY nsfs
-file descriptors into CAP_SYS_ADMIN bearer tokens?
+Could one space be added before "runfd uAPI" so it lines up with the
+other rows?
 
-Every nsfs inode is read-only (S_IRUGO in nsfs_init_inode()) and opened
-O_RDONLY, so unlike /proc/<pid>/projid_map (S_IRUGO|S_IWUSR) there is no
-write-open check separating inspection handles from write-authorized ones.
+>  0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
+>                                                                         <mailto:pasha.tatashin@soleen.com>
 
-An unprivileged process in ns->parent that obtains an O_RDONLY nsfs fd
-opened by root or ns->owner passes file_ok, and caller_idmap_permitted()
-returns true unconditionally when !cap_valid(cap_setid), allowing it to
-permanently install an arbitrary write-once projid_map on ns.
 
-Likewise, a task inside ns that dropped CAP_SYS_ADMIN while holding an
-inherited O_RDONLY fd can still set uid_map, gid_map (permanently disabling
-setgroups(2)), and projid_map via unpriv_idmap_permitted().
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-[Severity: Medium]
-Can these unconditional capability checks emit spurious LSM audit denials on
-succeeding NS_SET_IDMAP calls?
-
-Both file_ns_capable() and ns_capable() pass CAP_OPT_NONE to
-security_capable().  Here file_ok is computed eagerly and ns_capable() runs
-even when file_ok is true, so a succeeding call where one side is denied by
-SELinux emits a spurious AVC denial and can mark PF_SUPERPRIV unnecessarily.
-
-Checking with ns_capable_noaudit() and short-circuiting so an audited check
-runs only on final denial would avoid these spurious audit records.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D2
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
+--===============1338737120893096628==--
 
