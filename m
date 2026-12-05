@@ -1,121 +1,159 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04C54606A6B5
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:03:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F32AF606A68A
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Exs5lCYz
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=JBsIGQYB
 Received: by kanga.kvack.org (Postfix)
-	id 6C4E36B05C8; Fri,  4 Dec 2026 23:02:56 -0500 (EST)
+	id BF4EE6B05CB; Fri,  4 Dec 2026 23:03:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 69D296B05CA; Fri,  4 Dec 2026 23:02:56 -0500 (EST)
+	id B7E056B05CC; Fri,  4 Dec 2026 23:03:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5B2546B05CB; Fri,  4 Dec 2026 23:02:56 -0500 (EST)
+	id A93F76B05CD; Fri,  4 Dec 2026 23:03:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D492D6B05C8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:02:54 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id ADACB8028C
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:52 +0000 (UTC)
-X-FDA: 85508583384.04.B2F1A22
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 1882440007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:50 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Exs5lCYz;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6FF006B05CB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:03:02 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id E927D1C3C87
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:56 +0000 (UTC)
+X-FDA: 85508583552.23.7F47825
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 4CC964000D
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:02:55 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="JBsIGQ Y";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf12.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796443371;
-	b=Xa7WueM3+TS79wCqQkEZEVk78Q1d6127nTB+mUuv8CKvtbDgMwwNXrc9aO+llkBqI7LcKq
-	Ul2bfVMfIK1iRF6LZl7+8R1ElJPnYLi7+9GIiHLC8TV81s6tbTcmvFmp/d4Eb8Sk2ddyMK
-	72pPLKZ38pUUflo+kile8EmRkBuuXBY=
+	t=1796443375;
+	b=wMFs4MXsUo5+MuhHXIzytzZULqUWbxvXUorSUNgvWWO0YOixwD81qgtZLWI88t+llKw+TQ
+	NrHCH0IQZx564s1uVh+Oe7nKRt52+q5DL7K31sM/21+iti9k2XZzRattAJGtCi/7E/WbdC
+	y7j51ON+cPV3hemfkgcLKz8UAqVIkyU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796443371;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1796443375;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xNRkQJw12N+3S0jczW9kqGSMy0OMgUJTLix8jye5tEo=;
-	b=hejxzb/UWxCKuvfaOvLNl/LKGRCGJjg12C3hsHHX52IEILuu8Qxdi0O7XdPwM+qCaweARo
-	KJiGxGbIG0vmrgBJ+3ZN6GVCGtzWFC1oZQaxJPNT18i0O4UbNkatlLtiXF5rSqb08J96Lf
-	sxqFXzO2XbwYVlcFMKgYQCAPlgGjgSI=
+	bh=qFTmB/O4JfwieSj9C/UKv2kA/GpoeZSfq+Zofp5D62I=;
+	b=8GfGoLrC8oACiZZmcWQv+AEJfT+8KxuYbHu89hMoqKWHgstyCKxm7HKjBD/PZFmSL1faSB
+	V64FW9XgWpjnYXWV1TAq+mkIs5kO2CNEHPPjIQxFSg8CqUzaSJ8+lCroJ7B9OPVUDyeWPH
+	PP4wWoz54KS9MKHUeDpPyGy3pgefLiE=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Exs5lCYz;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ADC5F61B0D;
-	Sat,  5 Dec 2026 04:02:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CDB31F0092B;
-	Sat,  5 Dec 2026 04:02:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443370;
-	bh=xNRkQJw12N+3S0jczW9kqGSMy0OMgUJTLix8jye5tEo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Exs5lCYzgClgU40+Ja+hjJ2TEET7Uwe0mHrvGt1Ll093I9pTUXJkc3Vb3cL4bpmOn
-	 WWOfG3yA7Z9dwgaNVEM99gNZJ6+W7uWFKT5j6RzE+zCuWf1Mg4//2VUh5Hf7xEY5uA
-	 XOZhLgkHvXxJ4UT1BCDRm9moZIUBwCyw3PG1fDJ2AdE+qKAxpx0p/WXuu3pUz622YQ
-	 gHxeddBC0QKL/rDTmYeuvpQnj3tbN5ag5vhRe/hiCwplU0TS+cEx1Sl0ULrj1AO4LY
-	 6JDGovP9Uyu1bbmMWbu7iUfbFaLaPAgVUU9YcE6Iu+iTIzqGZRcpv7nrNLs0P6T+Pk
-	 7BXxhCI6tD0RA==
-Message-ID: <sashiko-outbox-251045@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 19/28] fs: Support FSCONFIG_SET_RUN in
- fsconfig()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-20-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-20-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
+	imf12.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="JBsIGQ Y";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf12.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=qFTmB/O4JfwieSj9C/UKv2kA/GpoeZSfq+Zofp5D62I=; b=JBsIGQ
+	YBdQWeKysy5SDL09At2FE+Ei3nlPGjkqYYj4ZHmp1dMYeQh2qATOyzXUzqCr0ubjSPUHjHhL67A9d
+	kIz1rtTtOByk1Sa/niyY84B9S1rRI3X2OZQSzMAwB4GWMtebogYKj1Cw9dJW1xsYjhuWKayiMg4nF
+	ZKzpMHRhq+MJp3zuRsGJnDnGqyvJO8tmsRdoeMWPvB/SQ8fEATbW9UdzoCPGlEU2j+5vzx9Vd8iGC
+	TQd8wOlGUAJ4UN13WJfGgo3gwO25pIQoL7hxQKHJ6HLgsqqkVHllqNRH4WAPOvEvcDVIjOLq8I4CS
+	iKrJWaHf7ccz0055ZDEx53leJJ0w==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZgxC-00000002faD-1mOK;
+	Sat, 05 Dec 2026 04:00:54 +0000
+Message-ID: <07bc3e1d6f96fe119ca943fcf497af8e051190f4.camel@surriel.com>
+Subject: Re: [PATCH v2 27/31] mm/ksm: don't convert a shared anon folio into
+ a KSM folio
+From: Rik van Riel <riel@surriel.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
+ Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
+ Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
+ <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
+ Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
+ <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
+ <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
+ <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
+ <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
+ <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
+ <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
+ <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
+ <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
+ Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
+ Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
+ David Rientjes <rientjes@google.com>, Shakeel Butt	
+ <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
+ <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
+ <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
+ <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
+ Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
+ <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
+ <James.Bottomley@HansenPartnership.com>, Felix Kuehling
+ <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
+ <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
+ <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
+ Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
+ <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
+ <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
+ <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
+ <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
+ Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
+ <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
+ Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
+ <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org,  Chris Mason <mason@kernel.org>
+Date: Fri, 04 Dec 2026 23:00:54 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-27-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-27-9aad65727632@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:02:46 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 1882440007
-X-Rspam-User:
-X-Stat-Signature: qmmwefxjypyryb743kxwruasj9h6edcq
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Stat-Signature: 6fxq7mpgh4e9mo3xxy4s5kjjuhjkutkt
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796443370-838428
-X-HE-Meta: U2FsdGVkX1+utsG0mp/aZ0ZiVFDErcWg9G1wk0HmNydCMNuxqm29pOFavOrU7Okfd7AyGAarU1ethyQxivRUuRrVVP27kY74emagXXkwRZJ3D1ES7h5gaHyQ6EgBkmwXS/tkqKTzYtp/SrFLFL+lRUtV8QxA6lPjXuU3g6MAgodP8wDeJw6d53UqkH2IUVNZubDV7eJ+bMkyH3pAmHC564Si0o1vphtjKSXgJ+yz3dRUwgvjrOSy7ZMjsY6m76CmYGOeKbBbczZvjEEmTB+x4L5typFfXKl2EMeYUG3yol4D/dX4FjfAks2C60GlOOrW960Hr1l8+vmuWgE2z6pIWCFdGL/tmimEn771ybygCtAV1VVuhFtblgr9OkNz8EVc9T874/0BgiobwQDECy7XeP5n/z9PGI2SDIUBfTRsw9M1PGk4b8CwlPKqqrun32nKLnkS03hVtDQvZLORIlZHe9uLTCheQhMkoB2SavFrLoJ0ymBTTPp0Tt8evs/vqm88PU/3RMQcQdFwFm8R97qnyEoitwAar1aqWzUhCd+X/Jzum6702zhOkl2sjU9MvlXkVArUML9nYhfn7bFoJAwFkZh8vQKfeF6XAcM8nimhKyHs+42MootOOe1u5J6Adn4dGfbkQlGfYKaOBPEy41tRS1hexVkqblmzuxu3Cz9D1+GSPdVxPEm5J1Ozp2FYDc3yCYUZqz+1nINorDv5/45jYXQFQ/BtZ2hIHtitVea1kNby+ItKA7BbIeTOK+11uL2rS5UoCvDUk/HXTqUZLn5afYJa3igjROx+/OwddBjM2GSofawzlCsHuuTlxuh+gvauLExbBUe4nlQRxT7hbAO+BpCCnJOzvrl1E89H3lkqq4qneb1+yw1MSEy2Y1LtGjbLLouLV8iWLNE4YfyrR5AtjUlg143nGqnwii4jZobK7lXA6YUP/2osJDpomYc3rb+Ng4sdVXA8r2zNfLigb/T
- meKhbYQR
- d8tXoJcX2SLiirHWcwOwN+dWynSJZVasjj2c6uEpq0RiPdkGUJ0i8tY1P9tXIG8FHzk6pHbI6kcE32FAo82NNtnin1rNfWSjzFllaF8in90aHXyHAHz/75X5QKx4Nym/S4+I09MM9QdH3FYtqtZoXoqOeZLTb4lYkbMvZjpCDp0zm4Va9UUWARsuZFnRXOZVxJwp1Sa8S5FWkWT3nPQhSVbIwiEjzuYsMslRHZKkLQuzoZbfys3l/es/LoX94WFzvb4YPO1Igmv84lL3f0MPA+Chdc8gxYohR2JTGaGQnKABOrPj8xahBBo0zvkYevYepHE7LxiKBaJB0a1oN/wCePtDS4SCemut02pfpcLsJ8Cv86JXW07La4bC7JFulBpvM4tZt6TFczpVnmNc7P/5wIv2+09yWo7tFegInObeYxG3womDHkrzeaU/FquFMk4IY7j4ePE+PRV+r3CvMIx4hawYEIbFAqMNo4IV+z/udSWi1CQ4vmczHzDBH8v3zowIXCy9Ydo0n4SpTxjYUW9oN0qPJacuok/Pbmv8T22UilhRsmF7A7+mpq5sj+Re2fKMxvrGTZnQa2/O7LMm1M7PQ0GoOTnRPukUHmVr/j3ODNLvJC0xhBaXDfUN9lB6q7809jht8+ksxwDFpxGrXJL2XehTtp5NImx/jezPVid3zNbv9slbjjafyohFKlmBOYkEs3zwCJVwV+nbft7FjTWFpAHjKY3V/Bhl+VHPlNRfmdR+UvdJPLoumLOrZ4Zr8oxFhkZ4GCr/HWbOXpfkNMthuI9L2p9W3OVXHVptNTWRRpwPfKoEg7lQEQgSwPBikeKNDEHsj+UYaJk8LTYBfa1fAWu8BGw+FKIs+7IKYCYfc5V/zWfHTDIC4NHajth9+fASqF7Bh2R/URBzJc0EwtLvVLBrnHB+288picqWXOXh+PwNNfXTgwKZ6knaUwg==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 4CC964000D
+X-HE-Tag: 1796443375-630281
+X-HE-Meta: U2FsdGVkX1+q1dSqL3Ma1sbQhTSKwf/ejCLYriPhqSS9qp0UER1gqzaUMaBtJQMOKFQf4WHDmJwVq7kQa1J7Ah9nIDXkDK3TsVufLvOrkXBZ+RPKclmP2OMMDNwNkuYxuAcXDUEXnHb4I4CLeULVGti24CUf1DJMMCGJslShKkutLf44sWrS7p4cGv46RK4VN0/ijfEi8K7UuuPMbWJtLwyKE3HsJ7ybGorFcEUcFSd+9O6FcoHF9SyeV0ouxJddXBwOWvfy5B/WmVTavWCZAbNK3ZHoPlwIMRmD5z5NussDZOgCtJ7vPxrVSDkW1TW8M8xTE1gRUczqTi/hMjmgfLhQl+dEF3QEMAR0GrwukiU9PHmVUDNsI+htYnuc1cvhgGZI2Yi9wURT1iCatQbJPefBN6mL7Dk/ZvRK/xk5G9a3GViFe3tXZe0b8Z1ZArhy/zaHrmLs44/U1xHGYQU9NoQEob1zaaUPGHSF/LhYoC7Q3dt1oz+4S5gGbSPF84lSDoTSQno4xdvBzE7L24YudjsQi+ejNzHM+Fl5GX9pGfUR5YvsH8M39nh1ioESSEWfg2sqvqCUs0DAj+sCPli721i4XSukRCbwRI2D7U3Pzj1b2g1ufyioJVyYCE9YeWpD5EtITMW2HDuKTGkcRMzXRmvsELl3sDsYh2kFXg0ocUz1+TgXU5BHCG+Rhwl7KafhHa3mqjV5PXFH+qZwsu30oJNVM5sW9P0ULwTRgADxJVzHfjoesP5+neQyLZDO2QJXN5KsksBC/cukWZ5X7aSOmE+Ad6o71Kn1grcTSO/1aHNEXvCue18KzgSKx77dzeeaVaCrjtOa6DdZ9fAv08LZy9f0plMd9GyNEcG6GixZAe3L9rC+bYN8yHgEtRr07L3IgPGjTuwgwrzpWAlvc+x3RDl2HjUnISaGuZfch3LaluoaHq3Vs7ATLlghmTorcEDRiJGjgCamRAwD2WJAkOG
+ e+ZD+xwv
+ MqxWYox/oj8fp4gNgtx2jOk6Y8n3O+n5z8DXwa3suSORMPSNZYVeYDCQ4lORZfewxJGHmSP6mGpKDizI43Q4rOLRTTdL6INeNbJFDQEZ5i1rU5jLe0mTYg721zRiYnsxo2YryJgnOjHE06xIlH4lKdC/yQSBoQEYBYR/71kNyOBmDDRCT3oGgMFyHkNKdykUlHIOfVSsTtDBTrudgAHFJG5sbODU6FDpxnqu/T+QQ2LYgJo89Q9IfOeUmDG9yvVdNNLYO4WrUyeQosS47tZA//+YOe/rs61ldzb4H8+ee5VkD/cbUBf2ZWbAkBYNntd1WhCXGU1+uelNGsQ7lYU7lxAwqLa2JZB/pS3Yd9juUSV5FvnHY+S++vpmWw0A3CEi7zJBsYZeoJi8yWyAqIXBL8x0nRucEHoWXbMPtlKdVhLxC0IgkIbvkkkkEB9SMxoXsFJbftZcpcsQ8e2SBkG3IT0pW5tL/JEMF/2kPEL1Cxb8WAh0BW64+tthzc/TVmh9JTUmga/I/aCtr+y0Ok4llb8A9nbw+3dFJbq1X7X9jk5yQAESvaJsd/FuQGdSb0/xAAUUcsiHlqJfLo8/Qim0RIQQMLRZkLGgjphfMAWseEsmTuUQTWNVQanD2SbDt0szGQDyP4L613kTGmtT8nlw+BwqTHg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,136 +161,56 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] fs: missing net_ns authorization check in fsconfig_set_run()
-- [Low] fs: undocumented locking contract for ->set_run() in
-  mount_api.rst
---
+On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
+> So far we were under the assumption that only VM_MERGEABLE VMAs may
+> contain KSM folios, because we unmerge when clearing VM_MERGEABLE,
+> and
+> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure
+> (e.g.,
+> rmap walks) relies on related properties: for example that a KSM
+> folio
+> is always mapped at rmap_item->address, also in child processes.
+>=20
+> We ignored one scenario: turning a COW-shared folio into a KSM folio
+> in
+> one process will make all processes mapping it suddenly see a KSM
+> folio, even if VM_MERGEABLE is not set for them.
+>=20
+> Consequently, rmap walks can miss such folio mappings, resulting in
+> the KSM folio no longer being reclaimable or migratable.
+>=20
+> Worse, if such a process calls mremap() while the kernel is migrating
+> a
+> KSM folio, mremap() moves the migration entry that try_to_migrate()
+> installed, and remove_migration_ptes() will not find it at its new
+> address. Once migration frees the source folio, the moved PTE still
+> holds a migration entry that refers to the freed, and possibly
+> already
+> reused, folio: the next access through that PTE will hang, or worse.
+>=20
+> Further, if ksmd scans the child, rmap walks will not even find the
+> parent's VMA: the child's rmap_item references the child's anon_vma,
+> which the parent's VMA is not linked into.
+>=20
+> Let's fix it all by refusing to convert a folio into a KSM folio if
+> it
+> might be shared with another mm.
 
-commit dc21c813c62c5e4df497ad5f2435f915174cf31b
-Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-fs: Support FSCONFIG_SET_RUN in fsconfig()
+> Fixes: 80e148226028 ("ksm: share anon page without allocating")
+> Fixes: 5beb49305251 ("mm: change anon_vma linking to fix multi-
+> process server scalability issue")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-This commit adds the FSCONFIG_SET_RUN fsconfig() command, the ->set_run()
-fs_context operation, and the FS_RUN_MOUNT filesystem flag so callers
-with CAP_SYS_ADMIN in a run's user namespace can bind a new fs_context
-to that run's namespaces and create detached mounts for it.
+Safe from simultaneous fork because dup_mm() takes
+the mmap_lock for write, while ksmd takes the mmap_lock
+for read.
 
-> diff --git a/Documentation/filesystems/mount_api.rst b/Documentation/file=
-systems/mount_api.rst
-> index e8b94357b4dff..3b597f727d23a 100644
-> --- a/Documentation/filesystems/mount_api.rst
-> +++ b/Documentation/filesystems/mount_api.rst
-
-[ ... ]
-
-> @@ -272,6 +285,26 @@ manage the filesystem context.  They are as follows:
->       finds it's the standard key-val list then it may pass it off to
->       generic_parse_monolithic().
-> =20
-> +   * ::
-> +
-> +	int (*set_run)(struct fs_context *fc,
-> +			   struct run *run);
-> +
-> +     Called by FSCONFIG_SET_RUN after updating fc->user_ns, fc->net_ns,
-> +     and fc->cred, setting fc->run_bound, and re-running
-> +     ->init_fs_context().  Filesystems opting into FS_RUN_MOUNT (or
-> +     FS_USERNS_DELEGATABLE) that capture additional namespaces from curr=
-ent in
-> +     ->init_fs_context() (such as PID or IPC namespaces) can implement t=
-his
-> +     operation to rebind their private context to the target run's
-> +     namespaces.  It may update fc->user_ns (for example to a shared
-> +     namespace's owning user namespace), in which case the caller must h=
-old
-> +     CAP_SYS_ADMIN in fc->user_ns or the bind fails with -EPERM.  When
-> +     ->set_run is NULL, fc->user_ns must equal run->user_ns after
-> +     ->init_fs_context() or the bind fails with -EOPNOTSUPP.
-> +
-> +     On success it should return 0.  In the case of an error, it should =
-return
-> +     a negative error code and the context transitions to FS_CONTEXT_FAI=
-LED.
-
-[Severity: Low]
-Should this document the locking contract for ->set_run()?
-
-fsconfig_set_run() calls ->set_run() in sleepable context under
-fc->uapi_mutex without run->lock held.  Meanwhile, runfd_share_nsfd()
-replaces mutable pointers in run->ns (such as ipc_ns) under run->lock
-and drops the old reference immediately after unlocking.
-
-Documenting that callbacks must hold run->lock while taking a reference
-on replaceable namespaces would prevent future implementations from
-introducing a use-after-free.
-
-[ ... ]
-
-> diff --git a/fs/fsopen.c b/fs/fsopen.c
-> index 70024870fefa2..82351d6eabe0d 100644
-> --- a/fs/fsopen.c
-> +++ b/fs/fsopen.c
-
-[ ... ]
-
-> @@ -41,6 +46,84 @@ static inline const char *fetch_message_locked(struct =
-fc_log *log, size_t len,
-
-[ ... ]
-
-> +static int fsconfig_set_run(struct fs_context *fc, struct fs_parameter *=
-param)
-> +{
-> +	struct user_namespace *user_ns;
-> +	struct net *net;
-> +	struct run *c;
-> +	int ret;
-> +
-> +	if (!runfd_is_file(param->file))
-> +		return -EINVAL;
-> +
-> +	c =3D param->file->private_data;
-> +	user_ns =3D c->user_ns;
-> +	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +	if (!(fc->fs_type->fs_flags &
-> +	      (FS_RUN_MOUNT | FS_USERNS_DELEGATABLE)))
-> +		return -EOPNOTSUPP;
-
-[ ... ]
-
-> +	scoped_guard(spinlock, &c->lock)
-> +		net =3D get_net(c->ns->net_ns);
-> +	put_cred(fc->cred);
-> +	fc->cred =3D get_current_cred();
-> +	put_net(fc->net_ns);
-> +	fc->net_ns =3D net;
-
-[Severity: Medium]
-Can this bind fc->net_ns to a shared network namespace the caller is not
-authorized to access?
-
-runfd_share_nsfd() allows replacing c->ns->net_ns with a foreign network
-namespace such as init_net, and runfd_check_namespaces() enforces
-runfd_may_use_ns() on net_ns when spawning into the run.  Here,
-fsconfig_set_run() checks only ns_capable(c->user_ns, CAP_SYS_ADMIN).
-
-A task in an isolated net_ns with CAP_SYS_ADMIN in c->user_ns can open
-nfs (FS_USERNS_DELEGATABLE), bind fc->net_ns, and set addr to
-"fe80::1%<ifname>".  nfs_fs_context_parse_param() calls dev_get_by_name()
-on fc->net_ns before mount_capable(), probing interfaces in that net_ns.
-
-Checking net_eq(net, current->nsproxy->net_ns) ||
-ns_capable(net->user_ns, CAP_SYS_ADMIN) on the captured net before
-mutating fc, and returning -EPERM with put_net(net) on failure, would
-match the runfd_may_use_ns() policy.
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D19
+All Rights Reversed.
 
