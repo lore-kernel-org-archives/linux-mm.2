@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B274C606A32D
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1819F606A32D
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:30:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cndnsPAQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqd0llBR
 Received: by kanga.kvack.org (Postfix)
-	id 4A43E6B05DF; Fri,  4 Dec 2026 22:28:34 -0500 (EST)
+	id 9FD426B05E1; Fri,  4 Dec 2026 22:28:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 42D506B05E1; Fri,  4 Dec 2026 22:28:34 -0500 (EST)
+	id 9ACB46B05E3; Fri,  4 Dec 2026 22:28:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2A7F26B05E2; Fri,  4 Dec 2026 22:28:34 -0500 (EST)
+	id 84D856B05E4; Fri,  4 Dec 2026 22:28:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DF1CD6B05DF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:28:33 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 69FFC1C3B51
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:33 +0000 (UTC)
-X-FDA: 85508496906.09.513C1CC
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id BBC6C14000C
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:31 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cndnsPAQ;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 11DB76B05E1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:28:38 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 88B90C020F
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:37 +0000 (UTC)
+X-FDA: 85508497074.18.594FE58
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id DA91410000C
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:35 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Aqd0llBR;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796441311;
-	b=mZ6y7dBhx5k+AmlMRiCivAtYQavbvCq5tWEWflIQod1U0jIxAZDUvuxOKAdC+r57cKjx11
-	sejL8EK3OXAD7fW2cprswWsloy80dH9LpKShejL31lgLKG9CGfJPqn8hko1oj8hLd8A0W2
-	o5C2Ed+a1JAuiC4uffulb/lIrUgFcX0=
+	t=1796441316;
+	b=WsFWs0p9bas2zIEZXXTupfAfTkFop1XgF5OZWGn9fyokjYXFEa/O1qmqDdjS7wcF5ca7XI
+	+gekrO6KHjESlinAMFL3i46WrOSX8QQm5McPJeTGNj55RmL04/TsMp2lI+xc0ql8LjcQdF
+	0o8nrR2Msxavss+do4MuR4DATaBqE7g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796441311;
+	s=arc-20220608; t=1796441316;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JcpHI7PZoWHcyw+LnyRq4uP07RBHSMOUQb8D6tVTY4c=;
-	b=0dkY8lvcuq4Q5okjakHRGvmQDo/gi1GB2EDlGkn5IHxc8CtyLxcLMi6fpNAfXWYlSb7RPI
-	RxJkrFj0vmj73qjHECNsbeU61qe2hGyf2tR6Ho8tVGrVWNLHtd1jgtQ23iaujnBGU1qsaZ
-	lC5RCiq9oJu/XqrY4Mg4n4+U5iAUg9Q=
+	bh=Sq+AI/3M8qVawkNWvYSiTZIe+Sown3GaU1lyYnn3Jgo=;
+	b=JcdD25mesFkze3j82L4XyOmT/OBsWuxx8hsjc1T7KVO4sIrc9evWld+U54XsJ1eZZZkyRE
+	7bEez0XsJBRqVGTufXxl6b6rPn61IaGEDAzEfAB2hE1fr7VkZpRx67vuUFsSXVlSIBsKe/
+	LzVgkS2sjvviBwUdpkpOktE/I33wRPA=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cndnsPAQ;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Aqd0llBR;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 5E70E618F9;
-	Sat,  5 Dec 2026 03:28:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 49A361F00A12;
-	Sat,  5 Dec 2026 03:28:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 1535B44173;
+	Sat,  5 Dec 2026 03:28:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 367551F00A25;
+	Sat,  5 Dec 2026 03:28:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441311;
-	bh=JcpHI7PZoWHcyw+LnyRq4uP07RBHSMOUQb8D6tVTY4c=;
+	s=k20260515; t=1796441315;
+	bh=Sq+AI/3M8qVawkNWvYSiTZIe+Sown3GaU1lyYnn3Jgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cndnsPAQYKVGgRqfNAzEgG4gBMXtHAs3um7zuem46tOn0Z8E6JZY7xNNjb3kz+G19
-	 gwBDdB15I6QTUqb9wiNT/gkn0bd5v5ApdYFIY6vUnzWoaQAD+6lYJpVZSGoS5lRWhR
-	 qTKb6YFjMKrdBQ+/Y+lmR8Ad/UiB3lJZxXUSvXo9A1TItYl3z8+A4fhAyTgDtKPSQv
-	 eK9pknKXZhVpoHRpnHN5aepq7h3WoKRDdr5vg5Oc2Tk6ZmErjPx2kj1dtVeZ4gbdc7
-	 quLOyZhEvkSd0H4D80meOAiZUDitVz6TbcP8CLj1vBoApAoeIVk47Hf9guxtnuARIQ
-	 4lal+udEJ+NpA==
+	b=Aqd0llBRYA2yhK7m1rYOebQAsH2FMZocHrgCE11CRCuB0j/f8vImS7PpDZz0Byr5g
+	 AXXkXfzcB9ePZWuZYwjhUTAHhMyBm7MucugPsNPpFkyOJ6ri2CMvbpvizyoi8EX65n
+	 Jd+3AuLHhxUfd3or7oZf5W+kLzba1yqaNafW7fq3DmY50iFysZvUPeChL9S6Qpf/Xs
+	 d2+1P4ojuAioTJMsvPWRNIc6NGqcjIE2hzIwWNL5tbUoiJYM6ShJ5LtWu8QwmsNw0k
+	 wSYfaYVX1/Tx2ML35x/dB7b8MkNNsSRYuRB1hl1NnXrTc6Na6B9azyeQZK2zlepIvI
+	 UiYqHCemHbECw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
-Date: Sat,  5 Dec 2026 05:26:31 +0200
-Message-ID: <20261205032633.1702772-27-jarkko@kernel.org>
+Subject: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the userspace API manual
+Date: Sat,  5 Dec 2026 05:26:32 +0200
+Message-ID: <20261205032633.1702772-28-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ojgr4unjfrc7sbjd4uu3wy6oxd14ahmn
+X-Stat-Signature: 1r8ina7a5mij4tuoqe56coxwpaykhueu
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: BBC6C14000C
-X-HE-Tag: 1796441311-261520
-X-HE-Meta: U2FsdGVkX18hXRJr/eMT6FaLtzPEXTwq/T3HIWdHfkmtlh8vYLEA2a3LY9m45SET+jVDavEmuS0HlMx/T0mESCjort1hK0fmxPdtzP+08ttB6NyjdpKcmVG7vJoDGiZKi0VcQcitzBEHcmzFENADXMY629JI57qEnAYdiathjmqGA5TvqfoqTTgvSjwbdjSOlvR1Hh1SkVfVGWVeiO34Zjm79a46G66e1EiOJ1S6SYkvWAgPPUrtzvaMVjbwy3FKqWfQOUv9GlV6m7/o+F5AxpXuUcEdJrDCLDHUR38TnBlLGqa2xdALhENcX+Vj0vvTVEYOSLyGb2PmdNKTO8ZMfXdH95DdLu8+uV91jBbdHtGCg07wYnmxOTeK62DhRkyc/Hjyc0CYWmYh7dhPQrw7uN0xBUxDazICkRNHJiJQkaoYpQjUyj3v3HA+uQnhEBnqLEToGAK2noXQKIWZ1/zOWUTPCk5pR9LbZEd1aYkuY++t8Lo3qnXQ5jHa5XweFLlHuiBmQz9OJLGGieXfXzoL6Hl2M8yj9xpM4ikWOK5slB8RYs196mlz4rFjCLAQjIsahVsPglm1yFleEsmY9jxGeWlD9MW0dsMl7bZtOW8z13Nqj4tattnH0hQkStmT5ZgDlaTmDWpdgBPrs1k3u/yAeDidgKDSG9IRC0N+L7+M+jf7Sx6fgx2P91wKxn0jxI/uv9rB/eVarC5Q2MWPd/jKdmkt7LdtUDDnDCvD+AsZptTX0gZ/iIydlhRnmrFK3snD8SMO8dCAr+xsR64Psxjf7K9npK5oxxzDUdMvwNwJ43+OdOsjq9aCeopJ2ROVFAJ9v50L0tbvs4K7NRzr+4gLE4ClbnNEK5JMbJIbvFcWDJaetDXrD4cDmPdMjnBrwGFGfQVtQPlryukpp97GuKZ/4slQT9cofpm+TVhsFmJJQv9uNqIfcLaO8UGJaaSK5FEYi+AphdOce9Ehh/m+MOu
- P4IegYXb
- RxqN4GKBmjESfPL6eRhD8+ku8GiRbKqKUUK+N7amKILdHkzWfgPj/zXOpfiMC9291GPjiUEyzt2GOSsGRpbt/4d+81yJfFh2rE8y6qHnRRru6wzDsNFB9K9IyuaFMbfCLIlTQ9/dKHDCU7RrVaZTvYxdhEUM1MLYTVBvMZSV6Z3oI3Iyap+aOOO0LTwyiagK/CBbo765/qBkD32C/4ZwtM5K3r7FqN/S+dqnI7XX0BCsyPky25L4NZZqESHzVYzZUHFfxXwEQGkbT6PJz+4zFca6jzvGwuPGTDSABB1xPeykPGx/Kmlx4eIoTezKoyvbylggDRpgnbe4bYYMp3l5pKIpcUKWDhRQKsk8C/MKzCrKvqm1ecNmlxZffWQY4U3tt539gq58fBLjGdYIka0axJPlVrxa8TtS+0Y/MCRjXFneESbqWzH3ajQtWZNOOn2YsrSC+ET3ycgPczbjiWIOfl2rXTcG9EGi0E7n+aBavAxe6e3aLQr/4YraPw8r09VsPEADXG5QM04wDNtYmDHSDSg7A+TazDPk6ClyggYlRI1embQk=
+X-Rspamd-Queue-Id: DA91410000C
+X-HE-Tag: 1796441315-877808
+X-HE-Meta: U2FsdGVkX1+f8dkesTLsy6EuwKC41/ZMNX2O0MsH833fzB2o1roOfmdZFuw51j6UHPs2TMSIFwsLEeayfoTQvlmhy+UjTM4Ck/+qeDt4fIC2+vxW09o24iGtVGJmuHfnuCvj4XR/TwX6ZvjRXEBdk3EpaKaOkLiS2mP3DlBgj9DiaA2t82HpAPgPsNePhf0OqzsLF5hRnHv5slB3SACXM6yIFBh7ZxCpoVg6Xqp76yV0IMjyqCH4vHebqkCVMOxmIB3ciNVJoeLHn7QCaqA8cStc0FZwPwgNpOSpAzrF8LFD/m/Qeu6NbC98VyaGPGVsk+HcD2w3cR8ew5pZ6IwlWwn3fSvZ6Jlut0V+RaNk7ZRgKZk7PgGfatiIPST6/2CfFx9lZJKr0FlSJs8ny7fUvILzMQOqYevLVqDVWRRO9tnZE/FFvZnrPXnj0k8ZYC+EiQMVRakmgDx3ILGK9Gu4RKkkjte42S0p21v+jtK1tXu+78ETqjFxmLDFfonwWPrc17ywVg9yMTbW3gLeDKmqYhRtT4BB1FdiiAG/5Vt/krQutM1JfliV7Y9kyD9fknrhTSYbXWCtWQXWTTD2qyMUdWg/Y9nvtj/ehZFKqMkiuxi1/Y3Osr0WzoNfq081HKVwKk4WJCu9/6W7KFK+TJHTMsZhnn1lXGA+DJ61QBbm/lFWtryMGAXPF38RFa6oinchzlagIqJO5VvDJCmQlegTJf9dkJ4lcSlt+eWsL2QcMR0LdgRLo7M8U1w0gD90+EBPHXQ5XjDD2/0RIEsV8XIVmd1qP8jwE0lJjJ9WQwqlF17eFqFSpP8F+qczsTcqeqDKJ1phVLtFxET9mO2oOCFHA46MXjpKl1pF+ydecniAI9Dza3ncUHAIV6Mw6UMOB+zimoXLROu7Irju2GNWKwOHuVDUfh+lwbE3Qr7RGJWgnrxP3cuboCfnyq6yQo1uoKU94eCT+vBnE3setYGPykZ
+ PARjkg8y
+ sppORS3yKaAyMgea6Wszha2/qpOjlcgrlN+uePkrXnabQQ6bVY3gUiJDxDRj9Wmd6Pr2cinR5Wb0WAkKaVuEAVXk9IDY7tA4KcTmqrkvRm/i8Jt6D2QzmyDVYmK7xMX5f/scRG47H6uFA79s+f/NN8LM3OTZOfDLVsxG5rL3AAlP3QDSZCTVFCuzGEnWi/CuQGF5mX5acHwdoptlZ51dKsBragcIxSwygFZhFN1aO+zASSaEEibBBmFlz8HiS+mloXFVteHmNAkhgE7Gp3lZAzFqU0yi+0i/9i13yhzkdhAxiTkA5gMczLwaYcrMsNBAUpFNh84h+Vk4fFqI0ZPHM1xF4GZb8VEjxhUFV8M1fQb+bPkrElk0NzdHbfgd5d02+wabPcx6xWqWUuuZLoc9lQ4/1tRdXQDvp1mo6BaZf4cdAog7mowl9SJ89B9e861Xp1+KiB/GQ3fpj3yU00vnTPgxGkgohP+q5Y7zdnOSnRJ1vlYgcNwPoH/BCuQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,26 +167,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
-RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.
+Add a page that pulls in existing kernel-doc and link it from the
+userspace API index.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/userspace-api/ioctl/ioctl-number.rst | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/userspace-api/index.rst |  1 +
+ Documentation/userspace-api/runfd.rst | 77 +++++++++++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 Documentation/userspace-api/runfd.rst
 
-diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
-index dbe462040999..ee1f8cd048c2 100644
---- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
- 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
- 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
-                                                                        <mailto:linux-hyperv@vger.kernel.org>
-+0xB9  00-0F  uapi/linux/runfd.h                                       runfd uAPI
- 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
-                                                                        <mailto:pasha.tatashin@soleen.com>
- 0xC0  00-0F  linux/usb/iowarrior.h
+diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
+index a68b1bea57a8..01972f764ffc 100644
+--- a/Documentation/userspace-api/index.rst
++++ b/Documentation/userspace-api/index.rst
+@@ -17,6 +17,7 @@ System calls
+    :maxdepth: 1
+ 
+    unshare
++   runfd
+    futex2
+    ebpf/index
+    ioctl/index
+diff --git a/Documentation/userspace-api/runfd.rst b/Documentation/userspace-api/runfd.rst
+new file mode 100644
+index 000000000000..db6f2631d97a
+--- /dev/null
++++ b/Documentation/userspace-api/runfd.rst
+@@ -0,0 +1,77 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++===========
++runfd uAPI
++===========
++
++Overview
++========
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: Overview
++
++Lifecycle
++=========
++
++.. kernel-doc:: include/linux/runfd.h
++   :identifiers: runfd_state
++
++Flags
++=====
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :identifiers: runfd_flags
++
++Ioctls
++======
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :doc: RUNFD_GET_NSFD
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :doc: RUNFD_SHARE_NSFD
++
++System calls
++============
++
++.. kernel-doc:: kernel/runfd.c
++   :identifiers: sys_runfd
++
++Process creation
++================
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: CLONE_INTO_RUN
++
++Process waiting
++===============
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: P_RUNFD
++
++Signal delivery
++===============
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: pidfd_send_signal
++
++Filesystem configuration
++========================
++
++.. kernel-doc:: fs/fsopen.c
++   :doc: FSCONFIG_SET_RUN
++
++Mount tree installation
++=======================
++
++.. kernel-doc:: fs/namespace.c
++   :doc: MOVE_MOUNT_T_MNTNS
++
++User namespace ID mapping
++=========================
++
++.. kernel-doc:: include/uapi/linux/nsfs.h
++   :identifiers: userns_idmap_extent userns_flags userns_idmap
++
++.. kernel-doc:: kernel/user_namespace.c
++   :identifiers: userns_set_idmap
 -- 
 2.47.3
 
