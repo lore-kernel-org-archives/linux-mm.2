@@ -1,59 +1,59 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 519E0606A68D
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 01:25:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30395606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 01:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AaD5FJ0e
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WT9OOBD2
 Received: by kanga.kvack.org (Postfix)
-	id BF4256B05B8; Fri,  4 Dec 2026 20:25:15 -0500 (EST)
+	id 4C80F6B05BB; Fri,  4 Dec 2026 20:25:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BCB926B05B9; Fri,  4 Dec 2026 20:25:15 -0500 (EST)
+	id 49FD76B05BD; Fri,  4 Dec 2026 20:25:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AE1596B05BA; Fri,  4 Dec 2026 20:25:15 -0500 (EST)
+	id 3B5EB6B05BE; Fri,  4 Dec 2026 20:25:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7B8256B05B8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:25:15 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 06C151A056B
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C1F9B6B05BB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:25:23 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 545B4806B0
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 01:25:18 +0000 (UTC)
+X-FDA: 85508186316.12.B816CF8
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 944E740005
 	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 01:25:15 +0000 (UTC)
-X-FDA: 85508186190.26.4293436
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
-	by imf22.hostedemail.com (Postfix) with ESMTP id BFE5EC0003
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 01:25:12 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=AaD5FJ0e;
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=WT9OOBD2;
 	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf22.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com
+	spf=pass (imf04.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.131 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796433913;
-	b=MNxpW9saAod5QmzFmUPtA3sx4Y+2kDmXZCufZbaVNUEz58PyOCZtqmKMPv2UdWUSQSOQjg
-	uoSg0D6LvrCtreLJb5JkwRgPIdOfcXc27n7wauFBXXdfOOw/+fokxdBgHQnrpr/SN6l+Rw
-	1u3CGLe09KNsFUfGefQh3SezaPJnpig=
+	t=1796433916;
+	b=JxX0UcYI4IVRivetq7ghU/pWC6YYD5ioE7rH1jxljUIl4U8rAZ5pru3FyHHMFGpxRPzoxT
+	FofUi/C1LsN2sRVeHIIgJY2XFRt6Tavg01TkmI1dnFnFVtho2GD0mms4D8YRC08GX1+9wm
+	rW6OHghUpLP5T9FZaqbmjcmv7Qv1TgM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796433913;
+	s=arc-20220608; t=1796433916;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=owb/YXp+qGWoNtErsVG6hNU0USMiVwxsPxx6DdUcSYU=;
-	b=BRkZbc8XrO3acH1aM/RYsmDWQDGqZdg5n/iKsMTg14n/GGRjecLL6GxiHUVEAaVyHCGdnh
-	ALZ84YKNBgFmSDIn/XSz583jiDOI9zIJMCX93N1UA8Bw9fLch4RfWPAZIw0Rv3Q50MNh6C
-	TvsPfQLCyGFwpNJX52WfRHJodHG59uk=
+	bh=/7U0hgxARFnE+H27qw8JNzb4/AFjqkuuXPs0ldlv+XU=;
+	b=6KRFoPxoxL1aikguWMdgoskWtyAQOzOmIXFhd8G04w5fdQphN6EZTZUZUVrJoQn/IMRBus
+	Qg0h4BXxejAeaY3UAn+V0JwWELdB5wFnsdG18jEfBpuHJLtfnQ/v6VQZXymK4CdkrHMo4y
+	mRQmo/N6SEKwU7XWM/DSpzKMmP4JZpQ=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=AaD5FJ0e;
+	imf04.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=WT9OOBD2;
 	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf22.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com
+	spf=pass (imf04.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.131 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796433910; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=owb/YXp+qGWoNtErsVG6hNU0USMiVwxsPxx6DdUcSYU=;
-	b=AaD5FJ0eRGbJ5muUI+xrtmPGuGBt6y3Hvg+NHc90xfD2b3WGqjondbEz7rQ+8j2qyh27At6n/TeklarU6aqbYwWrtXMhTiEWvCMZCWsTxz/EvHu1UCZtjNC6pCBqsXAuS05elDohd71Tfwp0uz1qsGzmLJDM/aLuFl92J6A6Z34=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISF5F_1796433905;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF5F_1796433905 cluster:ay36)
+	t=1796433913; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=/7U0hgxARFnE+H27qw8JNzb4/AFjqkuuXPs0ldlv+XU=;
+	b=WT9OOBD2uVbJOHUUygXB2VGBPCPXc5w1J463bZ8fBvdxdOT7EDbbWju9WkZVFnVJno6xO+zOnZChnnJVVfOzCum97sRZKrS5PkBgrjIestFseFoPO4OSDJy5CBs+PViAJcwj5zf7oFljz1ld6S4lv7/ZCDq9rc6K8uWS8tJHMXc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISF7Q_1796433908;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF7Q_1796433908 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:25:07 +0800
+          Sat, 05 Dec 2026 09:25:10 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: catalin.marinas@arm.com,
 	will@kernel.org,
@@ -128,28 +128,28 @@ Cc: mark.rutland@arm.com,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v16 3/9] arm64: extable: merge UACCESS_ERR_ZERO and KACCESS_ERR_ZERO into ACCESS_ERR_ZERO
-Date: Sat,  5 Dec 2026 09:24:28 +0800
-Message-ID: <20261205012435.1406255-4-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v16 4/9] arm64: enable recover from synchronous external abort in kernel context
+Date: Sat,  5 Dec 2026 09:24:29 +0800
+Message-ID: <20261205012435.1406255-5-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
 References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: so4o6a1x1e1fjdnfexymxpt3eax78cke
+X-Rspamd-Server: rspam02
+X-Rspam-User:
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: BFE5EC0003
-X-HE-Tag: 1796433912-167534
-X-HE-Meta: U2FsdGVkX19QlikUdycBKrJe8s3oH6qhVTaIB5e/UQwCyX+0XG+qqtXYTq17o2xS51zcs9FGxrlQ8Ncelh6kXU0dIXdYYocdnZ1MCaZzJoKQAumMFUFI+sAksCOB6K3V0uKVhk5fppXTTry07EdgYX++aZDnn6zJ8ceBWHkGTQ7TWFJWytv/a8TnEZDN2d4+4TxnDSIVl47DbglcgtLzfVC4hWGum9+ymQB72UdRbZRrfRogtSD0RyLI5l8hEWwLFum/mQllGlhJahyrhfOFE70Y7HKbVQcPLsprH5xV3TXaMPxenigFzvBeX2ROZqM3R+8m2tSn38JGsLBsLHNAlBBDvs2WSCyvbXmYGQWQEbb24NQxQkB68n+vzcY62QrvoBM1E3A0oraQh27xDcsgY+GSucXVr37AprKYiHBro74gXvMplmDxNIk5VOn1tqlt4tTgdK07nTKv1odT/vVPtI2PZ3OsB2yrKca+Ixu+3Jped/A0eF0h32GYwC4usst30y7fW26DOXJ6dTlI6VxwR6xIrlCje5yybpLJdTSKnz5FCjh/nMxPJg14t/aa6V8RaT7JGnePNg9Al+KSkAAXcDRlX29KBuYAbgPY6lZR+UHu2/SQuovkWr1Bz4D9lj7Xf+bAbXjuV1edf/mjlq/V5PDJ5u0j05A3c86IC4149blWLv8eqX7/YU5bF5uEZi7r4RUzdIoZzA1F5OhmnbQ2OM84xsDnZRAnESLKjdi9fWnCE2+RHliSIPEFhwhiriLlP4fZUrrYH7/BM74CK5koHK8wnNwdpu6qlxsSA1PioEj4l5W0+R8dgf1uSZ1RysXEg7Q9RKr7M/jrY4wiAUCKYL7+XeHOmiA+YVaDomjXb214LqyXq0AghaYiK57Sy+G0MOWAp/QFaRS4Y+0o8hEeQGgYayaSv74g2/uk8hgVuKz93wGEyu5D52ORqN62j7wub4mAe+Inkv9S+WuzUDt
- czh5/jE9
- jpEuANQ2HQGffZuSAEn3Ld7VXBw7KCjqlKY/a1Fcl6rIlZaQ1TQF6nA8qlDEQLKFREjVmh7GIWieOO/xtoCCtQmUJ6ufa8iBDSwrpft4WZLM6ukTPZ/uA8DFcENKl0zVq7Ye6LrgFV4Y6PTWmqPqIOLfhZFOAHNJ3LKR/SE1CIyhr06fycOwDEjkofihPPz+jGL67EvoCoanYno6+rJesThmy9KsRqposxxLXeBhedEprF9yqv21pYxCnARoT9fJkdxRD8kB7Da4rxs9TQgAjnZ7XjOi5dUW9EDqmYOGvNt8Up4dUDoMGMxnfNpOtk8/9Vx7ni36Cz6fydgpU6Z/v5xtyt95JvMWa9dk0mDGsLyiNQf9+/Mz9KBrstW4Kpo4ws3uAIFET6Vqc1jOVvbSmLgq+Vm4oLg2MDOB59Hw9+mH+l1hYKMPvL/sReuxIDTXtg9eLAQgqYixaqLgIq20C3akOemSsxu9NfqXydPliRAcfOTPsd9hKV6CC0hMaNItWM1i/6XAmG7VCUcgzwL9fh5g/2ThveHoj3lPTiRWFBiKaWWBQykOpJ706GQ==
+X-Stat-Signature: egbe7dd8dochbua5stxfrq5kombf1abt
+X-Rspamd-Queue-Id: 944E740005
+X-HE-Tag: 1796433915-884749
+X-HE-Meta: U2FsdGVkX1+hVxVLbOWQQTvSDeoz5BPraMFPQzR32z2Ua85WNTTXm1L+An9vSbkQFc0Z6aLc/pNJV7YCPyhdxMzURx3N5r+T2Xk0RmEbDag2IuVRKDStM1UVq9PU7L/8TpR1uw2kBKgUJDenUlb5DOZm/n3nxfFCPQwvgTVfvCYlrAMTD/s4OOD5ulmjk3Kp84EuHHz9rZpcLlDnGt+/ju9tCmfhITDOVJiOfWb20NKcBMnhCKpvxdXVO0XvPYwK6OAeOZbKWqjmQVn55UMxmNf09/eZ0dNDoPVFF1i4rXd9N4+GI0NFOYQ06F8zM+4naH1TDRsR6FQ4LhXLcWmlI6QAK2w8kFrtg8GurbUnjObDiXuNR2lC/NAJjaQ39f0xKFFUxqbPsTwVB1WukPocyxE86Nns3kmJEblK52hefEyDSO1LRV0qu03GgAF+ofaWLG63dyph9++8iK58dJpTLmUIVAdHY6nkI7ap5PY6DW+xb5mMgBZSYfsxhOSafjvHF6jqi+PKTsfko8v/6IEc7AdC1Qz4f0IUoLxGA956NIT/bSHtBeI6lt4HMUwiqiYdG+JBUfcLW9ItJXzr5baP+8VAYAR7+Kl8DSQLwDEKb60pozVxPuHxT3k6eE63A2NeLnSmM7o/eyG+A0Wq8ElWab/A+8CRVKlxQs+xU+oML2W6NRvdzuJ/o29ag4w5CeDK47zEXghmSfRaueiZtLN+B+Xzfu3T2+BWyyriPj7REB+/6ojEqyeYZVWF6GpNZKhXHgF7RZuSnmKlbQIGt9HAT0nsa+WVvbdmwDxiZc9csMK/z0IgoNjgzQDX/ZDQvQTGF5UZ46T+AcIxR8A38V05vCaSRlofNFNFqXnGoNZH0BuyNFvN46SxSGlAJGRNLNjPO7LEEowtwo+wB7Q0PVWyJOlp1s2Mgwveo9CvZxlA4Ap3M8LnPOFJOIv5UujxNKu0FPVXOWLZV7ocFX43SGA
+ OOOYEkmY
+ g4U6KC2CW9gmzJMgO2QhEP6paWcM9STx2tDma/8F0Lik1+eaIgyWpq1KdEo9ZPpVrmQL7Gz/eGJH64Cxuz9ZvVND5oRFY5+lcQIiFhYjRdza7NHCwrUraPfUkvfzY1kKAnNa3J1kcNkwWn6bGEaFH6ly2pw4DHacfwkN/zeKfJXLLTaipZTyiGBe9qgWbQLQ7twgm+rXFOGugEEkjI9t1jWQM+gBne0b9trePMXnvOQ0Dna9EnV1txLp9H0ihtcfa2qvWv8VlcNV4JiNPI7HYffRH2QfS054bWMdpF3ubYPZo03ocAHzl12E5Klg4I2UUtwA8T6N6mJHJCoRvOf56Le/8H0u2rACOxkaNcmjUGqRLjqHfuMe77aWhkI7ISiFJ//1S9t3HYQ9r/GBhC7+ekuuGTWPwV0FDTnwjyFDRuNS6vBZ1GKl4OOMzqdcIp1E3hSlH+K714PIh/Gzrps8p2CKlGmIe9pc22GfdcMr2bui8l24CUf/ntLPtI0O+h113XJcKkvPeDUdHMN3o6/KpACD3aspW4h+71F7lKv82IdVx4x83RZRfIYDeSmA2qekPrxuQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -160,98 +160,342 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ruidong Tian <tianruidong@linux.alibaba.com>
 
-EX_TYPE_UACCESS_ERR_ZERO and EX_TYPE_KACCESS_ERR_ZERO have identical
-handling in fixup_exception(): both unconditionally invoke
-ex_handler_uaccess_err_zero() to set the error register to -EFAULT,
-zero the destination register, and branch to the fixup address.
+For the arm64 kernel, when it processes hardware memory errors for
+synchronize notifications(do_sea()), if the errors is consumed within the
+kernel, the current processing is panic. However, it is not optimal.
 
-Merge them into a single EX_TYPE_ACCESS_ERR_ZERO to reduce redundancy
-and renumber the subsequent types accordingly.
+Take copy_from/to_user for example, If ld* triggers a memory error, even in
+kernel mode, only the associated process is affected. Killing the user
+process and isolating the corrupt page is a better choice.
 
-The _ASM_EXTABLE_UACCESS_ERR_ZERO and _ASM_EXTABLE_KACCESS_ERR_ZERO
-helper macros are preserved as-is for caller readability, but both now
-emit the unified EX_TYPE_ACCESS_ERR_ZERO type.
+Add new fixup type EX_TYPE_KACCESS_SEA to identify insn that can recover
+from memory errors triggered by access to kernel memory, and this fixup
+type is used in __arch_copy_to_user(), This make the regular copy_to_user()
+will handle kernel memory errors.
 
+[Ruidong: modify subject and rename EX_TYPE_KACCESS_ERR_ZERO_MEM_ERR to
+EX_TYPE_KACCESS_SEA]
+
+Also reject EX_TYPE_KACCESS_SEA in insn_may_access_user(). These entries
+mark kernel source accesses, not user accesses. Treating them as uaccess
+could route a TTBR0/PAN fault through user fault handling instead of
+preserving the kernel-access checks.
+
+A successful GHES claim is not sufficient to skip a kernel instruction.
+Only an exact EL1 data abort with FSC_EXTABT, no S1PTW and SET=0 is
+eligible for an explicit SEA fixup. SET=0 means UER on RAS systems and is
+RES0 on non-RAS systems; UC, UEO and other encodings are rejected. UEO
+support is left for a separate RAS-version-aware change with
+fault-injection coverage. Instruction aborts, table-walk/parity errors and
+faults without a suitable handler continue through the existing failure
+path. Do not use the SError-only AET encoding for this decision.
+
+Pass the real ESR to fixup_exception_me() and handle EX_TYPE_UACCESS_CPY
+with the existing direction-aware handler. The SEA-only path additionally
+accepts copy_to_user's kernel source read, matching its scalar path;
+copy_from_user's kernel destination and all ordinary translation faults
+remain unchanged. MOPS usercopy faults bypass the single-byte try-harder
+path so a zero-progress fault cannot repeat the same access.
+
+This bypass applies to ordinary MOPS faults as well: a zero-progress fault
+may return the full residual instead of first retrying one byte. This is an
+intentional conservative change to avoid repeating an SEA. Scalar faults
+retain the existing try-harder behavior.
+
+EX_TYPE_KACCESS_SEA accepts source reads only. In particular, a MOPS
+destination write is not implicitly recovered by annotating the whole copy
+instruction.
+
+Qoder, an AI coding assistant, helped review the extable type usage and
+TTBR0/PAN negative path, restrict the recoverable SEA/SET conditions, and
+review the MOPS uaccess direction and repeated-fault paths.
+
+Signed-off-by: Tong Tiangen <tongtiangen@huawei.com>
 Signed-off-by: Ruidong Tian <tianruidong@linux.alibaba.com>
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- arch/arm64/include/asm/asm-extable.h | 15 +++++++--------
- arch/arm64/mm/extable.c              |  7 +++----
- 2 files changed, 10 insertions(+), 12 deletions(-)
+ arch/arm64/include/asm/asm-extable.h |  5 +++
+ arch/arm64/include/asm/asm-uaccess.h |  4 +++
+ arch/arm64/include/asm/extable.h     |  1 +
+ arch/arm64/lib/copy_from_user.S      |  6 ++--
+ arch/arm64/lib/copy_to_user.S        | 16 +++++-----
+ arch/arm64/mm/extable.c              | 47 +++++++++++++++++++++++++---
+ arch/arm64/mm/fault.c                | 38 +++++++++++++++++-----
+ 7 files changed, 96 insertions(+), 21 deletions(-)
 
 diff --git a/arch/arm64/include/asm/asm-extable.h b/arch/arm64/include/asm/asm-extable.h
-index d67e2fdd1aee..06b19023939b 100644
+index 06b19023939b..8450ec5a3af6 100644
 --- a/arch/arm64/include/asm/asm-extable.h
 +++ b/arch/arm64/include/asm/asm-extable.h
-@@ -7,12 +7,11 @@
+@@ -10,6 +10,7 @@
+ #define EX_TYPE_ACCESS_ERR_ZERO		2
+ #define EX_TYPE_UACCESS_CPY		3
+ #define EX_TYPE_LOAD_UNALIGNED_ZEROPAD	4
++#define EX_TYPE_KACCESS_SEA		5
  
- #define EX_TYPE_NONE			0
- #define EX_TYPE_BPF			1
--#define EX_TYPE_UACCESS_ERR_ZERO	2
--#define EX_TYPE_KACCESS_ERR_ZERO	3
--#define EX_TYPE_UACCESS_CPY		4
--#define EX_TYPE_LOAD_UNALIGNED_ZEROPAD	5
-+#define EX_TYPE_ACCESS_ERR_ZERO		2
-+#define EX_TYPE_UACCESS_CPY		3
-+#define EX_TYPE_LOAD_UNALIGNED_ZEROPAD	4
- 
--/* Data fields for EX_TYPE_UACCESS_ERR_ZERO */
-+/* Data fields for EX_TYPE_ACCESS_ERR_ZERO */
+ /* Data fields for EX_TYPE_ACCESS_ERR_ZERO */
  #define EX_DATA_REG_ERR_SHIFT	0
- #define EX_DATA_REG_ERR		GENMASK(4, 0)
- #define EX_DATA_REG_ZERO_SHIFT	5
-@@ -43,7 +42,7 @@
+@@ -76,6 +77,10 @@
+ 	__ASM_EXTABLE_RAW(\insn, \fixup, EX_TYPE_UACCESS_CPY, \uaccess_is_write)
+ 	.endm
  
- #define _ASM_EXTABLE_UACCESS_ERR_ZERO(insn, fixup, err, zero)		\
- 	__ASM_EXTABLE_RAW(insn, fixup, 					\
--			  EX_TYPE_UACCESS_ERR_ZERO,			\
-+			  EX_TYPE_ACCESS_ERR_ZERO,			\
- 			  (						\
- 			    EX_DATA_REG(ERR, err) |			\
- 			    EX_DATA_REG(ZERO, zero)			\
-@@ -96,7 +95,7 @@
- #define _ASM_EXTABLE_UACCESS_ERR_ZERO(insn, fixup, err, zero)		\
- 	__DEFINE_ASM_GPR_NUMS						\
- 	__ASM_EXTABLE_RAW(#insn, #fixup, 				\
--			  __stringify(EX_TYPE_UACCESS_ERR_ZERO),	\
-+			  __stringify(EX_TYPE_ACCESS_ERR_ZERO),	\
- 			  "("						\
- 			    EX_DATA_REG(ERR, err) " | "			\
- 			    EX_DATA_REG(ZERO, zero)			\
-@@ -105,7 +104,7 @@
- #define _ASM_EXTABLE_KACCESS_ERR_ZERO(insn, fixup, err, zero)		\
- 	__DEFINE_ASM_GPR_NUMS						\
- 	__ASM_EXTABLE_RAW(#insn, #fixup, 				\
--			  __stringify(EX_TYPE_KACCESS_ERR_ZERO),	\
-+			  __stringify(EX_TYPE_ACCESS_ERR_ZERO),	\
- 			  "("						\
- 			    EX_DATA_REG(ERR, err) " | "			\
- 			    EX_DATA_REG(ZERO, zero)			\
++	.macro          _asm_extable_kaccess_sea, insn, fixup
++	__ASM_EXTABLE_RAW(\insn, \fixup, EX_TYPE_KACCESS_SEA, 0)
++	.endm
++
+ #else /* __ASSEMBLER__ */
+ 
+ #include <linux/stringify.h>
+diff --git a/arch/arm64/include/asm/asm-uaccess.h b/arch/arm64/include/asm/asm-uaccess.h
+index 12aa6a283249..27bf8edbf597 100644
+--- a/arch/arm64/include/asm/asm-uaccess.h
++++ b/arch/arm64/include/asm/asm-uaccess.h
+@@ -57,6 +57,10 @@ alternative_else_nop_endif
+ 	.endm
+ #endif
+ 
++#define KERNEL_SEA(l, x...)			\
++9999:	x;					\
++	_asm_extable_kaccess_sea	9999b, l
++
+ #define USER(l, x...)				\
+ 9999:	x;					\
+ 	_asm_extable_uaccess	9999b, l
+diff --git a/arch/arm64/include/asm/extable.h b/arch/arm64/include/asm/extable.h
+index 9dc39612bdf5..87fba582b5a7 100644
+--- a/arch/arm64/include/asm/extable.h
++++ b/arch/arm64/include/asm/extable.h
+@@ -48,4 +48,5 @@ bool ex_handler_bpf(const struct exception_table_entry *ex,
+ #endif /* !CONFIG_BPF_JIT */
+ 
+ bool fixup_exception(struct pt_regs *regs, unsigned long esr);
++bool fixup_exception_me(struct pt_regs *regs, unsigned long esr);
+ #endif
+diff --git a/arch/arm64/lib/copy_from_user.S b/arch/arm64/lib/copy_from_user.S
+index 400057d607ec..04f152ff5b03 100644
+--- a/arch/arm64/lib/copy_from_user.S
++++ b/arch/arm64/lib/copy_from_user.S
+@@ -54,7 +54,7 @@
+ 
+ 	.macro cpy1 dst, src, count
+ 	.arch_extension mops
+-	USER_CPY(9997f, 0, cpyfprt [\dst]!, [\src]!, \count!)
++	USER_CPY(9998f, 0, cpyfprt [\dst]!, [\src]!, \count!)
+ 	USER_CPY(9996f, 0, cpyfmrt [\dst]!, [\src]!, \count!)
+ 	USER_CPY(9996f, 0, cpyfert [\dst]!, [\src]!, \count!)
+ 	.endm
+@@ -69,9 +69,11 @@ SYM_FUNC_START(__arch_copy_from_user)
+ 	ret
+ 
+ 	// Exception fixups
+-9996:	b.cs	9997f
++	// MOPS faults skip the zero-progress retry to avoid repeating an SEA.
++9996:	b.cs	9998f
+ 	// Registers are in Option A format
+ 	add	dst, dst, count
++	b	9998f
+ 9997:	cmp	dst, dstin
+ 	b.ne	9998f
+ 	// Before being absolutely sure we couldn't copy anything, try harder
+diff --git a/arch/arm64/lib/copy_to_user.S b/arch/arm64/lib/copy_to_user.S
+index 819f2e3fc7a9..451bfeb0143b 100644
+--- a/arch/arm64/lib/copy_to_user.S
++++ b/arch/arm64/lib/copy_to_user.S
+@@ -20,7 +20,7 @@
+  *	x0 - bytes not copied
+  */
+ 	.macro ldrb1 reg, ptr, val
+-	ldrb  \reg, [\ptr], \val
++	KERNEL_SEA(9998f, ldrb  \reg, [\ptr], \val)
+ 	.endm
+ 
+ 	.macro strb1 reg, ptr, val
+@@ -28,7 +28,7 @@
+ 	.endm
+ 
+ 	.macro ldrh1 reg, ptr, val
+-	ldrh  \reg, [\ptr], \val
++	KERNEL_SEA(9998f, ldrh  \reg, [\ptr], \val)
+ 	.endm
+ 
+ 	.macro strh1 reg, ptr, val
+@@ -36,7 +36,7 @@
+ 	.endm
+ 
+ 	.macro ldr1 reg, ptr, val
+-	ldr \reg, [\ptr], \val
++	KERNEL_SEA(9998f, ldr \reg, [\ptr], \val)
+ 	.endm
+ 
+ 	.macro str1 reg, ptr, val
+@@ -44,7 +44,7 @@
+ 	.endm
+ 
+ 	.macro ldp1 reg1, reg2, ptr, val
+-	ldp \reg1, \reg2, [\ptr], \val
++	KERNEL_SEA(9998f, ldp \reg1, \reg2, [\ptr], \val)
+ 	.endm
+ 
+ 	.macro stp1 reg1, reg2, ptr, val
+@@ -53,7 +53,7 @@
+ 
+ 	.macro cpy1 dst, src, count
+ 	.arch_extension mops
+-	USER_CPY(9997f, 1, cpyfpwt [\dst]!, [\src]!, \count!)
++	USER_CPY(9998f, 1, cpyfpwt [\dst]!, [\src]!, \count!)
+ 	USER_CPY(9996f, 1, cpyfmwt [\dst]!, [\src]!, \count!)
+ 	USER_CPY(9996f, 1, cpyfewt [\dst]!, [\src]!, \count!)
+ 	.endm
+@@ -68,13 +68,15 @@ SYM_FUNC_START(__arch_copy_to_user)
+ 	ret
+ 
+ 	// Exception fixups
+-9996:	b.cs	9997f
++	// MOPS faults skip the zero-progress retry to avoid repeating an SEA.
++9996:	b.cs	9998f
+ 	// Registers are in Option A format
+ 	add	dst, dst, count
++	b	9998f
+ 9997:	cmp	dst, dstin
+ 	b.ne	9998f
+ 	// Before being absolutely sure we couldn't copy anything, try harder
+-	ldrb	tmp1w, [srcin]
++KERNEL_SEA(9998f, ldrb	tmp1w, [srcin])
+ USER(9998f, sttrb tmp1w, [dst])
+ 	add	dst, dst, #1
+ 9998:	sub	x0, end, dst			// bytes not copied
 diff --git a/arch/arm64/mm/extable.c b/arch/arm64/mm/extable.c
-index 299a244f68e6..402c5db692ff 100644
+index 402c5db692ff..5ea013a3247c 100644
 --- a/arch/arm64/mm/extable.c
 +++ b/arch/arm64/mm/extable.c
-@@ -41,7 +41,7 @@ get_ex_fixup(const struct exception_table_entry *ex)
- 	return ((unsigned long)&ex->fixup + ex->fixup);
+@@ -30,6 +30,9 @@ bool insn_may_access_user(unsigned long addr, unsigned long esr)
+ 	switch (ex->type) {
+ 	case EX_TYPE_UACCESS_CPY:
+ 		return cpy_faulted_on_uaccess(ex, esr);
++	case EX_TYPE_KACCESS_SEA:
++		/* These entries mark kernel source accesses, not uaccess. */
++		return false;
+ 	default:
+ 		return true;
+ 	}
+@@ -55,10 +58,14 @@ static bool ex_handler_access_err_zero(const struct exception_table_entry *ex,
  }
  
--static bool ex_handler_uaccess_err_zero(const struct exception_table_entry *ex,
-+static bool ex_handler_access_err_zero(const struct exception_table_entry *ex,
- 					struct pt_regs *regs)
+ static bool ex_handler_uaccess_cpy(const struct exception_table_entry *ex,
+-				   struct pt_regs *regs, unsigned long esr)
++				   struct pt_regs *regs, unsigned long esr,
++				   bool allow_kernel_source)
  {
- 	int reg_err = FIELD_GET(EX_DATA_REG_ERR, ex->data);
-@@ -98,9 +98,8 @@ bool fixup_exception(struct pt_regs *regs, unsigned long esr)
- 	switch (ex->type) {
- 	case EX_TYPE_BPF:
- 		return ex_handler_bpf(ex, regs);
--	case EX_TYPE_UACCESS_ERR_ZERO:
--	case EX_TYPE_KACCESS_ERR_ZERO:
--		return ex_handler_uaccess_err_zero(ex, regs);
+-	/* Do not fix up faults on kernel memory accesses */
+-	if (!cpy_faulted_on_uaccess(ex, esr))
++	/* Only SEA may also accept copy_to_user's kernel source read. */
++	if (!cpy_faulted_on_uaccess(ex, esr) &&
++	    !(allow_kernel_source &&
++	      FIELD_GET(EX_DATA_UACCESS_WRITE, ex->data) &&
++	      !(esr & ESR_ELx_WNR)))
+ 		return false;
+ 
+ 	regs->pc = get_ex_fixup(ex);
+@@ -101,10 +108,42 @@ bool fixup_exception(struct pt_regs *regs, unsigned long esr)
+ 	case EX_TYPE_ACCESS_ERR_ZERO:
+ 		return ex_handler_access_err_zero(ex, regs);
+ 	case EX_TYPE_UACCESS_CPY:
+-		return ex_handler_uaccess_cpy(ex, regs, esr);
++		return ex_handler_uaccess_cpy(ex, regs, esr, false);
+ 	case EX_TYPE_LOAD_UNALIGNED_ZEROPAD:
+ 		return ex_handler_load_unaligned_zeropad(ex, regs);
++	/*
++	 * Kernel address faults (e.g. copy_to_user reading from kernel src).
++	 * Do not fixup here: a translation fault on a kernel address is a
++	 * kernel bug (e.g. NULL pointer dereference) and must oops.
++	 * Only SEA (hardware memory error) should be fixed up, which is
++	 * handled by fixup_exception_me() through the do_sea path.
++	 */
++	case EX_TYPE_KACCESS_SEA:
++		return false;
+ 	}
+ 
+ 	BUG();
+ }
++
++bool fixup_exception_me(struct pt_regs *regs, unsigned long esr)
++{
++	const struct exception_table_entry *ex;
++
++	ex = search_exception_tables(instruction_pointer(regs));
++	if (!ex)
++		return false;
++
++	switch (ex->type) {
 +	case EX_TYPE_ACCESS_ERR_ZERO:
 +		return ex_handler_access_err_zero(ex, regs);
- 	case EX_TYPE_UACCESS_CPY:
- 		return ex_handler_uaccess_cpy(ex, regs, esr);
- 	case EX_TYPE_LOAD_UNALIGNED_ZEROPAD:
++	case EX_TYPE_UACCESS_CPY:
++		return ex_handler_uaccess_cpy(ex, regs, esr, true);
++	case EX_TYPE_KACCESS_SEA:
++		if (esr & ESR_ELx_WNR)
++			return false;
++		regs->pc = get_ex_fixup(ex);
++		return true;
++	}
++
++	return false;
++}
+diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
+index b22736853fcd..d8ff65c86728 100644
+--- a/arch/arm64/mm/fault.c
++++ b/arch/arm64/mm/fault.c
+@@ -874,21 +874,43 @@ static int do_bad(unsigned long far, unsigned long esr, struct pt_regs *regs)
+ 	return 1; /* "fault" */
+ }
+ 
++/*
++ * APEI claimed this as a firmware-first notification.
++ * Some processing deferred to task_work before ret_to_user().
++ */
++static int do_apei_claim_sea(struct pt_regs *regs, unsigned long esr)
++{
++	int ret;
++
++	ret = apei_claim_sea(regs);
++	if (ret)
++		return ret;
++
++	if (user_mode(regs))
++		return 0;
++
++	/* A GHES claim alone does not make a kernel exception safe to skip. */
++	if (!is_el1_data_abort(esr) ||
++	    (esr & ESR_ELx_FSC) != ESR_ELx_FSC_EXTABT ||
++	    (esr & ESR_ELx_S1PTW) ||
++	    (esr & ESR_ELx_SET_MASK))
++		return -ENOENT;
++
++	if (!fixup_exception_me(regs, esr))
++		return -ENOENT;
++
++	return 0;
++}
++
+ static int do_sea(unsigned long far, unsigned long esr, struct pt_regs *regs)
+ {
+ 	const struct fault_info *inf;
+ 	unsigned long siaddr;
+ 
+-	inf = esr_to_fault_info(esr);
+-
+-	if (user_mode(regs) && apei_claim_sea(regs) == 0) {
+-		/*
+-		 * APEI claimed this as a firmware-first notification.
+-		 * Some processing deferred to task_work before ret_to_user().
+-		 */
++	if (do_apei_claim_sea(regs, esr) == 0)
+ 		return 0;
+-	}
+ 
++	inf = esr_to_fault_info(esr);
+ 	if (esr & ESR_ELx_FnV) {
+ 		siaddr = 0;
+ 	} else {
 -- 
 2.47.3
 
