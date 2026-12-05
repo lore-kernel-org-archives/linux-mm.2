@@ -1,109 +1,154 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6E74606A33E
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 20:17:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10A57606A682
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 20:28:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d9Z8xbEl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJOkTXsc
 Received: by kanga.kvack.org (Postfix)
-	id 0DA0F6B05B1; Sat,  5 Dec 2026 15:17:37 -0500 (EST)
+	id 006E16B00EF; Sat,  5 Dec 2026 15:28:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 08B396B05B2; Sat,  5 Dec 2026 15:17:37 -0500 (EST)
+	id ED3F06B05B1; Sat,  5 Dec 2026 15:28:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F09476B05B3; Sat,  5 Dec 2026 15:17:36 -0500 (EST)
+	id D73966B05B2; Sat,  5 Dec 2026 15:28:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C614C6B05B1
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 15:17:36 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3A804160517
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:17:36 +0000 (UTC)
-X-FDA: 85511039712.02.16124BB
-Received: from mta1.migadu.com (out-250.mta1.migadu.com [95.215.58.250])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 240F4140003
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:17:33 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=d9Z8xbEl;
-	spf=pass (imf26.hostedemail.com: domain of yanjun.zhu@linux.dev designates 95.215.58.250 as permitted sender) smtp.mailfrom=yanjun.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 99AE86B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 15:28:26 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1910A80704
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:28:26 +0000 (UTC)
+X-FDA: 85511067012.05.7EE7BDF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 69D3D140003
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:28:24 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fJOkTXsc;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf09.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796501854;
-	b=EhaYgvMGUEgvJSzPc6KEctyqtiG3SiXIe0qtxOOUrGfGucyiOPad118kHbCH0svhYHYV/M
-	7OIc7v/oyaHy16CyVSGkJJAMQ3FLHkITVY/a4EtfdZDdJI8MKG5ukxZzZnvwotS+agVrDV
-	YEgOATBFif8Iu6bJB4z/Fg/CbqNgrSA=
+	t=1796502504;
+	b=C76ZKhIuS2LnRVezshdcJvEplHYpRerXLx/+66wQqLHV4cVzeDIrTzapqs1r1fsboM0Wm9
+	UdLzbT+xDLfrjKs+JE4+A8/7cdK1rbXEU+vCBhG5fk5V6GNWekS7ED6KXmiURQsAcS4Ufo
+	hiOG2A1dRJfIj9voNEcUSqpeLHcwhJY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796501854;
+	s=arc-20220608; t=1796502504;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zszHGLlgPsq8SNNOjBnsxYVQZA4JEVL/R3q5mLIjzJ8=;
-	b=tLCOVIHrGEIjiy/A8TEc5vAk4pciGxHdV/kL3/0GMAB59s16cVNo2O9roZ6do4EuAI8+EW
-	R9GIEli5YaVJiUmAPioQWoBtyf4DRLCMcPftNQgc7AHuavLPd0mNHVhy0ocvOzgAXYwwE8
-	kEqJAB5bA9zHjlub/HF9nZpkRFtM6oc=
+	bh=T/+VNwhKm8oWtOqIdKhMgn9W+TB9VN3yMAr4utICN6g=;
+	b=T9tuc3VCpW/Zxhx/TqxDgIJRphHPE/Bihx/ssUJjjvczsQb464TCP/oyc4gEIKlhEMszX/
+	MZK1vxDoBz82IeOHT3ctWHUlsPHQl1Ncdy1nCH0f4xovYB5IoBbK6wArx6OMh7TrwBu4Of
+	5/JPz1MRc2O/+Y2pfio+T54gKBD6LJ4=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=d9Z8xbEl;
-	spf=pass (imf26.hostedemail.com: domain of yanjun.zhu@linux.dev designates 95.215.58.250 as permitted sender) smtp.mailfrom=yanjun.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=LZB7JElgh+KDLgaZK04Q6kV3ExahsDkjkRHtX7/dZco=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796501852; v=1; x=1797106652;
- b=d9Z8xbElVceYWvv6+OPhkCj5nmpK9xp3P97EtSzb3mKTpjg/MSUDfnvZzzDry6FpTlIMvV/8
- m63TuqLvs7imjuuZSdVDIG1+dVF3Itqydj45yBaXQstQDbxemtURXgyGDsSvPmp8pqqoEj3LxkO
- U5AM0o8SrSrvYbnMn2tP42CE=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id d7000a0507a83f7e;
-	Sat, 05 Dec 2026 20:17:32 +0000
-X-Mizu-Trace-ID: d7000a0507a83f7e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8015da3a-3f7e-4945-a26b-240df4a960e4@linux.dev>
-Date: Sat, 5 Dec 2026 12:17:22 -0800
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fJOkTXsc;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf09.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 8B06E60CAD;
+	Sat,  5 Dec 2026 20:28:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 85B0D1F0092B;
+	Sat,  5 Dec 2026 20:28:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796502503;
+	bh=T/+VNwhKm8oWtOqIdKhMgn9W+TB9VN3yMAr4utICN6g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fJOkTXsc7AYMluwbDRLy/ceyCvIWvbSUFOosVaxG2tcBqg0Q+6vJEJj0CYUITTza6
+	 ozrAtfYVTb2b/CQhfXzFDw816JsbofXjesKwg0+jKYDwxAZYYcGaFUHSpB3Z+8bc2H
+	 EYSb93/0RgYq1Gh6jkw/u30qvRTRFTHVhu7wHSGqfAhHoo84uhHkIFAzjHVQ5t4KnI
+	 5OX01F0VXdiZuzMbM4OrgV7eurwYdb0sKRF16KDIvnFXJXkQJCgpombwZiFyVEX2HM
+	 ipx39+r0DF6yu2/AUtuxUHNLi1VLSoA/r+lD+NePgxsluq2fM7O0typ8WpcCkf1Ww6
+	 Pa6qG0Pw8Ya4Q==
+Date: Sat, 5 Dec 2026 22:28:19 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
+Message-ID: <axRz48HlUe--NnpX@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <axRCTbaneaPNOEBz@kernel.org>
+ <axRdou_LGQ0L9RCA@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: KHO bootmem without pre-reservation
-To: Chris Down <chris@chrisdown.name>, Samiullah Khawaja
- <skhawaja@google.com>, Pratyush Yadav <pratyush@kernel.org>,
- Tarun Sahu <tarunsahu@google.com>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
- Mike Rapoport <rppt@kernel.org>, Alexander Graf <graf@amazon.com>,
- "Andersen, Tycho" <Tycho.Andersen@amd.com>,
- Anthony Yznaga <anthony.yznaga@oracle.com>,
- Baolu Lu <baolu.lu@linux.intel.com>, David Hildenbrand <david@kernel.org>,
- David Matlack <dmatlack@google.com>, "Heyne, Maximillian"
- <mheyne@amazon.de>, James Gowans <jgowans@amazon.com>,
- Jason Gunthorpe <jgg@nvidia.com>, Pankaj Gupta
- <pankaj.gupta.linux@gmail.com>, Praveen Kumar <kpraveen.lkml@gmail.com>,
- Sagi Shahar <sagis@google.com>, Vipin Sharma <vipinsh@google.com>,
- Vishal Annapurve <vannapurve@google.com>,
- "Woodhouse, David" <dwmw@amazon.co.uk>,
- Luca Boccassi <luca.boccassi@gmail.com>,
- Jork Loeser <jloeser@linux.microsoft.com>,
- Chenghao Duan <duanchenghao@kylinos.cn>,
- Sourabh Jain <sourabhjain@linux.ibm.com>, linux-mm@kvack.org,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-References: <20261124205808.4097419-1-pasha.tatashin@soleen.com>
- <axB_E-nx98Y57s8q@chrisdown.name>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <axB_E-nx98Y57s8q@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <axRdou_LGQ0L9RCA@kernel.org>
+X-Stat-Signature: 57zecazb65rrdq1mrb89uhw7b4so3amh
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 240F4140003
-X-Stat-Signature: pywidoh9gkfqmhx5ku475ibu6zox4313
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796501853-350137
-X-HE-Meta: U2FsdGVkX1/klPdXyO2L7ZmYIce1ympIoo3sa21RZ8BDB3BR69ovvKHlH//GVE7PVrYJj0lbq7ds5HWOGmNUzzgXXkKehXeEmjyvPjZQZ57mVxj+U2vy0VsHAsu9PDa3pUNdA2vWwwYO25TJmHjSg2p6OsCRs21e32+YEsulPQttFepuo/YIa6pS8Suur3e1NsLnnvayI+IT+OufGezjIPjH3Pf+kETA+WJOgOtSzzIftQz8esDLdI0BTCaQKpylYKx1U3P3Lx8dW6JJkmKuiUQF/3GobQVy4kzc7jjVuUPRXaRMJG57svZc//aUikFAR5kMQfVyD8606rsb80CvEWaTbFUC+IClEFuWEqHWa/OZWEZRz1M5B2u2uN4OWZR/YkVnlyYxF+YnIWvVZuFf/Xw9PglYnycMCqbVMBB8Es5LSMErzKpWq/uKoyl1NCjS5MBaPKa8Kq7AOHGJbGBPaaUQHyogWV7TGlUWu7rSMw6ueq3SvNYiIlkdBb4pyl3SyZ9JnHzmXnHqu1BNQt61c2xSlRU194zmGsRgUlcxiTSdORIGs3roVHqPqO+PZbkdzTQjZIoCtusbjC/H+ovwUinZ1pyD0l8KnWEUwFDSHlr0FehWpvTeVGYpEnrqcVyULZqtxZKDg4dYVSofXru39CUFqHJ7W28a0WvK341b8PEnIN283kqUPgssxLUNi+FVbKAqoQ9wfi8rYLRo45WhCLa9m48ou+qPzL2RhvWQfX+Dg8Z+4KOTYlvhkUfR4EhPNXxjKiYMkFmxTZhSeceQDFTK85eLWx79PH8gBfaVAQWIl4sCJCQPsSlPqPqkMZMlweMylcRShAnWgPkgYjrHlyrVyF8bpLdgNupwllXgea+5VXv2sh0mp7GmH5x3PQoAh6QQSuVE67L6c09POHXeBY/85YScrj4ICdAQSUf1CGrD6kSfiuvuTkqDgAWNUp1346GT+GSDYNH2mcY0Y9o
- K6sc5AXt
- 3BpP9bQLJbfWFQBbKh2NCutTbYpawHFwJ/tjyg/s3sNGkDS7jGlnn7K6dKKDMYwhtnMIgB20KEyrVyiSp+RL+b38BWRClnAQaFLwTmzn+Olz6cPkhf2SpKXUU85UfSTHnjoC237Bu0t5PJ4bCkT+1czuDjVeo5D5PvYu3tAu6zYoRkVLN3CZ+2yLNnaZvkhyIqzihkZZZlo79zk/tG63acZVivJgwRHJ0yEHbcq2eFZy6HYTrv0S0ptN4cRmeUylCgpAtMV8oA1qkIa0rwLA6WzyL8oELIqtcc+etHJfiOFzkhgLpVFGq0Gd9++CvDPINp2xDSBJGUsctHWvqzB/4OkmST4/5+bOOPeE4ryjfWUJJZQ8yCrL9r/bB7929x9D0dGCexD3V/b6uegycUdl6hZt+BKgY+Cao5tkGtgnCTdtfe2JMJsBUcoTIncFmwfq8SSU0PlmEkgeddg9n4xGtsQQZTMw2ptIsrz10CoeLbSs6kLu9jOvVWZmu5mMtk0Xe1MSrJHck3KiBWYlTy472yjG7Xp38N/BZzPwgDA08Mo4ZTRaSd7hzpVBnekY/sKLclF2Pkir7TnrgtVSA/N6kk07vY1RRyREjd+8t7P9tfazrIwKZ7mCO+dV/7CQOWXX6y2xO+eBfPD6VY6pq2YbsusEPQ5GpQraHNWXhbmLpC/TnSPG/dZPeL0CpQpP5BHbec63GBsCIOeKtH20=
+X-Rspamd-Queue-Id: 69D3D140003
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796502504-579514
+X-HE-Meta: U2FsdGVkX1/Md7Ae0vITU/ULZOxzdnhGuUetcxcHZ+Kb1GslpZi6dFRuYoT0U+HYCXN+/DIcN0VdAYMx/dcSGtrKkART0GjXTiUACQUprSqbjR943TT2OzXYlARTLxMrW3UKwix2jCvvdV9UTTwPYJsjvlmV98pVmIeDS+ManNw2pkUdgwzAr+mqYFmaTDvNP2oK57qRxFzx4N7auzcpNa7rHdAGjQoTZLcD4h6RTTdDOucTheMp/cVEqMhIjy6CCuSLO6O5o3DHmrc/J1aK7aU7ZDRUfQX8HQjxF7LGLhm3bf+8++3lNiVvqW11pqLwYO2rjWiobSF/JKRHb1huk82mVyxE/akY/kUU4mdGD4MeuQScr9PXaoHtEkC6EKz01y6Fpc6j7siPTSiHv4oQGD9HVtJrRcQocFIlLPLSrkottA06kHv/56p6cE5LTEuDuL+fx52NJRawi52hALwy6fALN+wtJo4tQytXFMaZPunQ9mcVWusoB1fI83usfbGmLV8LLJpHvP8B66laCB9an7YcnIZXBs347EMyt0V2qbWm5frq9u1Eoytmb3kB+xHl4CV1AZNaLDJjbSlJKgWGDdbFqyw3v2pjPoUXdtoxqWGJ8SldUvLUlUaiV3N4BJY2tk7751r0t9AtcdMMxXTOlicoUHMyh6qEzc+YdQK0bs5IAmiLjzAAEQ67Qfqg5F9IuT3Pu+rN5Y1hRL5DPoJsSCwT8tx2S9itI6Gt46lYXnRc4lU6YndgILnLVRL7cmxxeY552HoFWs5avYLrIzPm58Cfrjx7JUMRMursvh8jcjKJ5QfFE22xWEHsqLg0QdXFZPmupEr/TCOwTFN/NFyv9jVsOyAhK77pcx4GzLyBX8nRcpIOC7aFtUsV4HZvTeOh+fgrY2pcmNHsLdmOQygp1ELSQsZ7Q5fZOSzkXbHHF8YcvED4psQNxSsYAPS5HiYC7pjR9HvNU9aD4hARJQk
+ bdZv7xIO
+ pouLp6jJ/YumeeW/qjpPkBUrBObI9PwGniuVnfLQtO3W73hkQmAaUpR4XOObulf21C55howxAV3UAXtJ5wnzreGj74ZP3rtm/nnCqksJQFkj7oHgUYD2eJ3V8s370xkg02IZirKkMpS/Z69hlygbNyAWni/RmsAUDLKbFL5nBIeRoB3NHYn8O62vFsiqyn9BddlcRNP+jPVZToMmDXIbtm6ByoK3+yudR+PYl6hJXgWGFfz/42wzT/I2eq8k9j1BO/cEqFZcAvLxW9pZhZrauRuidfTNjrPu8iCI8E0e8OP907T9rrnchj2Ziu3m4h0ciipDkuzRW06MZgXcp1KTfPRibCCCZTmiLWrTwCgOMJPaY34lBkjIrS7cZei2TYAarDy3bqq2znqOqLoSGbKIpZrVN0fsC9obcKhW2s6ao7AdYEnlQBBB743yOffFfpUQPnJ79/b3dv52Sbjn7Xs+pem09QHfXPIFizag63fDvQnKQIc+nXwFRVJCo6vnb42pWkUd7hlkMCNoYvUOM90If63ZtVcqY+McuQfCZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,93 +157,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+> >  > v10:
+> > > - Reduced to *SINGLE* new syscall.
+> > > - Rename nsexec_open() to runfd() and update the related interface names.
+> > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+> > >   namespace descriptor.
+> > > - Drop the in-tree nsexec selftests and package the standalone ucells
+> > >   runner in the Buildroot runfd image.
+> > > - Include the runfd kernel-doc in the userspace API manual and register
+> > >   the ioctl range in a separate patch.
+> > 
+> > LSM pollution is the next potential target of redundancy now that
+> > syscall pollution has been fully addressed.
+> > 
+> > At least these are low-hanging fruit:
+> > 
+> > 1. security_runfd_free() is redundant against namespace_free().
+> > 2. security_runfd_share() should be replaced a shared hook with
+> >    Landlock, which already contains an equal hook.
+> > 
+> > I'll address this and then I don't know i.e., need to see first 
+> > how LSM surface appears after these updates.
+> > 
+> > My goal is to squeeze this patch set around 2000 LOC but not
+> > sure if that is possible :-) A realistic bet would be something
+> > like 2300 LOC of added complexity but let's see how this goes.
+> 
+> After:
+> 
+> 	85 files changed, 2446 insertions(+), 267 deletions(-)
+> 
+> That's ~100 insertions of complexity reduction.
+> 
+> I'll look the remaining LSM surface and try to see if they can be
+> tackled; or do they stick. Less is definitely more here.
 
-在 2026/12/2 12:26, Chris Down 写道:
-> Hi Samiullah, Pratyush, Tarun,
->
-> At Meta, the size of the bootmem reservation is currently the main thing
-> stopping us from enabling KHO more widely, so I'd like to spend some time
-> on reducing it. Before I start, I want to make sure that I don't duplicate
-> or get in the way of what's already planned or in motion.
-Hi, Chris
+This is the refined set of hooks and I think all have a place in the
+life-cycle:
 
-I have a question about the motivation for reducing the KHO bootmem 
-reservation.
+- runfd_alloc(): authorize creating a run.
+- runfd_clone(): authorize spawning into a specific run.
+- namespace_use():
+  - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
+    the run.
+  - clone3(CLONE_INTO_RUN): check whether the caller may enter each
+    destination namespace it isn’t already in.
 
- From my understanding, KHO bootmem regions are declared as CMA when the 
-page allocator is initialized. This means that, during normal host 
-operation, these regions can still be used for movable allocations, 
-while unmovable allocations are excluded to ensure that the memory 
-remains available for future kexec operations.
+Only by a pure guess, I'd expect security vulnerabilities appearing if
+namesace_use() is not invoked both at the time of namespace addition and
+entrance.
 
-This seems somewhat similar to the CMA approach. For example, 
-CMA-reserved memory can still participate in normal page allocation 
-through MIGRATE_CMA pageblocks, and pages can be migrated out when 
-contiguous memory is needed.
+It's a clean LSM surface as far as I'm concerned.
 
-Given this, I'm curious about the actual limitation you are encountering 
-at Meta.
-
-Is the main concern that a large KHO bootmem reservation reduces the 
-amount of memory available for unmovable allocations, potentially 
-causing allocation failures or memory pressure during normal host operation?
-
-Or are there other concerns, such as memory fragmentation, NUMA 
-constraints, or the overall memory footprint?
-
-I'm trying to understand whether the issue is primarily the amount of 
-physically reserved memory, or rather the restrictions on how that 
-memory can be used by the running kernel.
-
-Thanks!
-
-Yanjun Zhu
-
->
-> Here is my understanding of the situation as it is right now. Please let me
-> know if I have anything muddled!
->
-> - On 21 Sep [0] there was discussion about dropping the pre-reserved
->    areas and relying on dynamically extended bootmem instead, perhaps with
->    a small bootstrap region. Samiullah wrote up the initial ideas.
-> - On 19 Oct [1] there was discussion about the report about CMA pinning,
->    and Tarun's work with David on migrating movable pages into CMA.
-> - Mike's sizing fixes are now in the liveupdate tree, and the notes in
->    this thread say that the bootmem layout is still expected to change.
->
-> I have a few questions:
->
-> 1. Samiullah, is the design doc public, or could you share it? I couldn't
->     find a link to it on the list. I also saw there's a mention of a Google
->     Doc attached to the calendar invite, but I didn't find a link to that,
->     only to the Meet link itself.
->
-> 2. Is anyone working on an implementation at the moment? If not, I'm
->     happy to take this on.
->
-> 3. Is the main open problem still how to guarantee that the next kernel
->     can boot when the preserved memory is badly fragmented, or has the
->     thinking moved on since LPC?
->
-> 4. Would smaller reductions to the current scheme be welcome in the
->     meantime? I haven't measured anything yet, so please tell me if I'm
->     missing something. :-)
->
-> Either way, I can measure on top of Mike's fixes and test with our
-> workloads, and I'm glad to pick up whichever pieces are useful.
->
-> I'd also like to propose that as a topic for the next call if that sounds
-> good? Is that scheduled yet, by the way?
->
-> Thanks,
->
-> Chris
->
-> [0]: https://lore.kernel.org/r/20260925143000.2729890-1-pasha.tatashin@soleen.com
-> [1]: https://lore.kernel.org/r/20261025143601.2564170-1-pasha.tatashin@soleen.com
-
--- 
-Best Regards,
-Yanjun.Zhu
-
+Br, Jarkko
 
