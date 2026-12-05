@@ -1,104 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2B32606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 09:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA64A606A687
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 09:56:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xhXNqveU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d1x0zwSY
 Received: by kanga.kvack.org (Postfix)
-	id C32536B00EF; Sat,  5 Dec 2026 04:25:05 -0500 (EST)
+	id 6FDBF6B00EF; Sat,  5 Dec 2026 04:56:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BE3666B05B3; Sat,  5 Dec 2026 04:25:05 -0500 (EST)
+	id 687CB6B05B1; Sat,  5 Dec 2026 04:56:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AF8D76B05B4; Sat,  5 Dec 2026 04:25:05 -0500 (EST)
+	id 550276B05B2; Sat,  5 Dec 2026 04:56:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8D7086B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:25:05 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 29D9614031A
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:25:05 +0000 (UTC)
-X-FDA: 85509395370.27.16181A8
-Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
-	by imf01.hostedemail.com (Postfix) with ESMTP id DACE240004
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:25:01 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=xhXNqveU;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf01.hostedemail.com: domain of 847807867@qq.com designates 203.205.221.245 as permitted sender) smtp.mailfrom=847807867@qq.com
+	by kanga.kvack.org (Postfix) with ESMTP id 2C4236B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:56:08 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id A072A14030C
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:56:07 +0000 (UTC)
+X-FDA: 85509473574.22.578F2B6
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 463448000F
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:56:04 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=d1x0zwSY;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf02.hostedemail.com: domain of lkp@intel.com designates 198.175.65.15 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796462703;
-	b=tlfSO7SPgc/W84DEL+6hWe2T4NwS6fp8d2DV9eel6rNhGwgtcviOM5mtqp87FakuC3tfaK
-	eh4v/S304GOalZSAivhPxRqwFw3FBwWQpofCNvnfPwgRYCbxQyld2RTrYKmukcVs3Va0BH
-	GcSjfjkHPXAFjaotl0ZPrjW8rEfwckA=
+	t=1796464565;
+	b=cqZgvwiSCDljrYIqd8LP5f372a4gcOYn5e4ah7dus4e1VwY1HpnjvHiCRF3K3ii3i0CRSO
+	XlGFwLiFTKWrSduCp2wgiCF3gEoWG6B8C31ftHeildRMuxi6vmn5JvTJIo40YX2s6Z6ah1
+	X5pOarcocYYB+YXMKByQ8HWtDhwmSnM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796462703;
+	s=arc-20220608; t=1796464565;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=JTmNGVFiRV2UzHkwJX6fZWHUhHozr+pg4A9xQ1Mbxig=;
-	b=DKV+SiF7XhVvKa10fAI8M6KZl5pGqzEivvsM/TWQDpHu4Z20qDjs36QYzNJbSTPYHejE/Q
-	mg4Ez/qK5OCMXwnLez5fRk8lK7Siduk0JfLReaXONhmjUO+/6aFv4NzH60yRxcpHpPeHa7
-	ecCnJD4ik/GuXs85wuouNbsZgszXGzE=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=PH8bpDggyEknBgGRz2adLj5LoCj1i+ouQ24yPIzA5QQ=;
+	b=NR6zCv+FpSLxzNq6+o3NKEo/mr3lra6nmtM88m8x/38P0pUit780BdEh/u8qqEXTR+jkGQ
+	rlzMcbu5xO/qIVD5rRhhGx/a+Uwtm0VD/CD7vMQQqlngXqH/wrBzA8uPR0PtpD6WJ7vJr2
+	E0lMeGYN2Akol8i7VM0OL6ahccHrXI8=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=xhXNqveU;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf01.hostedemail.com: domain of 847807867@qq.com designates 203.205.221.245 as permitted sender) smtp.mailfrom=847807867@qq.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796462696; bh=JTmNGVFiRV2UzHkwJX6fZWHUhHozr+pg4A9xQ1Mbxig=;
-	h=From:To:Cc:Subject:Date;
-	b=xhXNqveUzqYgWNlXIxQpvHgup6x9SkIreOifX0dH8eBl0JgimcvGO241oFUyv3PhP
-	 j64+e8fTkMnCB81DaYEQykqlVTldRdns6AKGRsVhfirHoVlXl0cM6ztkbI+lpToiGQ
-	 vVOVDRLRLdWC6/vO0UpGVy7HNmYYDbI+fW2E5NCM=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 63622ADA; Sat, 05 Dec 2026 17:24:54 +0800
-X-QQ-mid: xmsmtpt1796462694t222fnj72
-Message-ID: <tencent_13BC58D584B17B82F43C8BBF7C61D3096E06@qq.com>
-X-QQ-XMAILINFO: NT7uTz3cNku2GMTizeVAxdemSU9CvgyMXm5BS367/0HDFsZWnj+cTyZMWsMWA6
-	 D1Wvf8sGJwTkMLFm182rNSaBjSVx6uJ/LuIcBqSdp1eEYRwm+RsGDCMBAokvGTnof3p+uXlLwuvm
-	 2LofKK5Ue8hRAbXLFU20ZkTCZsRzJxpakacTgj6sX2SrOKZD+jraqzP7Kz6PgTckPFJOQ63pebWO
-	 lXqJG8d7od9VWze2B1XerVt0wVB7kA3ixs/I4UtSC6pFuVYYw3dWanCLPYey3Q/fd4dXhkLFfRTp
-	 6TchNdi/YqZZUMGvJW/z5LnYORqoXmp7N+vfxtAkBpY0q9icFO0Ir1okYZ/Pm5P+xPRrs+LDTXeA
-	 xipCr+k1llc4K5l+xmKJd9vGXJO3lE42C//fLENQovgcmnWySquHUAyncXr/QEMJMeqP3tGQ/ZGJ
-	 ZVWTjrqVKQKSItEFgSJ0K/xcuVuuJQh4cRxDWWeWXNXTk3aJz2AFT5X99d/RW5MCeLIXaeewP3Ez
-	 mKgzo/Pd26E8jRxsn38i8dWSnijPRTAR5qJKZVH+pdClDaeHjkyzD9HGAghuqbHvz3fGcGT4Czni
-	 pw5HLdoEpqtbnJzUys9vNZgpzptuk0XEij6uDgMGLqtck6rzE7QmaxRddirwg/6bViq+8t4jk4nL
-	 cxFze1weWU5Zt3ZUwsUcEhuUq+HVn9TW0xX1EOMt0NvjwMbtLpv/mlKmrRfF5vanZVKNkMP6ukwT
-	 0V/suIhiHO2YRDUJgjU6d9Hi9BjDE3FS4Y9/aM2SmVnR5PVxVjZo3Lc5kICua4dQDzb+G+ERccsr
-	 7NRwWJeyqnkKlKRbimGW9KStlAvomZT/E4jsZVYhkj17C4pRiTT4cKPwHy9GZWTCCG2E2VITHG0C
-	 eyCdu20jCkt8a+07CdE3CmLTgHv3kAiRfFSg1a2h3XGA1uOm87nYLBL9LQ0R7sUHslhwfwjqamHu
-	 iXI1Wm1QZ5EF+PxEnleD2dYAKK+NN4gVncHvDKtUyMkGNqoVZbaMsEGCY+VSPCYqfuEg8NvgCmcx
-	 ZMoWyoAY/TCxFB0D2bhhkiq4AU46h/tyxxApZU/pUY8UhdumDO+g5Idez2buNM/msTI1LBqqgOjg
-	 WPNCCF
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Shuai Liu <847807867@qq.com>
-To: Matthew Wilcox <willy@infradead.org>
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com,
-	kernel test robot <yi1.lai@intel.com>
-Subject: [PATCH v2] xarray: add READ_ONCE() in xas_find_chunk()
-Date: Sat,  5 Dec 2026 17:24:54 +0800
-X-OQ-MSGID: <20261205092454.1444284-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	imf02.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=d1x0zwSY;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf02.hostedemail.com: domain of lkp@intel.com designates 198.175.65.15 as permitted sender) smtp.mailfrom=lkp@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796464565; x=1828000565;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=PH8bpDggyEknBgGRz2adLj5LoCj1i+ouQ24yPIzA5QQ=;
+  b=d1x0zwSY5YcyJCTu9b6f+NjvANEX8CRBgtu662GrHy5jA2rX8tnRQ6aw
+   PnSv09qwRMNYpm25FEFHptrtXyGfIdudMF/vZ9V1rSFgEe4wS9ce9uX28
+   6cyOLU2SNURlT0ymwfWrb4muALhX0gQfCkJbhHH+iJqivf1Q7hwv2SD0w
+   g6tL7T7sQfbAMEPLsjqnBx4E+W6K3aD6SIQVm5TBvVEdxSM/E83INNbVw
+   Nr/ZicYMOtQysdN8kBm/SxPJ1Gxgqmh8jvzETR+U5VDJLPsgdI/cKbkdc
+   +de65CWY5h6jWaLNfMLOEhevwsFDNF8TXzwUmZSH5P8PNvlJMvqROcWiI
+   Q==;
+X-CSE-ConnectionGUID: Of/QYmXISYqHT8KmZ1j82w==
+X-CSE-MsgGUID: 94hYKn8vRQ2Vm8KM0+r+Gw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442103"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5442103"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:03 -0800
+X-CSE-ConnectionGUID: wYLqiLofQaeqK4Q7GaGQtA==
+X-CSE-MsgGUID: Rc1QwysWQ6SmTNs86+u1hg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14292169"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZmUm-00000001m1d-3dlp;
+	Sat, 05 Dec 2026 09:55:56 +0000
+Date: Sat, 5 Dec 2026 17:55:05 +0800
+From: kernel test robot <lkp@intel.com>
+To: Muchun Song <songmuchun@bytedance.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>
+Subject: Re: [PATCH 1/2] mm/vmemmap-optimization: track optimization state in
+ shared vmemmap pages
+Message-ID: <20261204225656.P5q9BSDl-lkp@intel.com>
+References: <20261204065009.1392156-2-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: DACE240004
-X-Stat-Signature: qffrot57nus5ganfp4ghxkjx5zs6awsh
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204065009.1392156-2-songmuchun@bytedance.com>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796462701-697759
-X-HE-Meta: U2FsdGVkX1+Nx2Wq1eL2eLhhbmAo4UD5FF4XC8Op1OaSa/YPKwl5PdDkf5qncNCSy/b/Ttkj/zd+XHPCktXhC48BuGDCkbFc7zPP45/KnYU//u7ZGVNxinlqGpki6N9pSSjfPdVuZVqX3g5KRpNVbZEYVk/JhU6amWa4uPl1ts/DkeATNAufZHGxoUAo9z5iwAndI6Gz2ZhySfVwLRtzkmQ423a15XAUgTCFa8S6+ZdDBUGd3TuDZ7cFgCF2Lwn3j0xOO7eK0U0UQONn2jztU2lVMbw7dhoAVKoTlJR2I0h+tcjqjEif2+DbYLV3jjp4RwVVIqd7LsUOx7lMLiGSPNxCLb1N1QQQcCsKQZJAy8Hg6a9nvfT50n/YTQjGrl+sjaI2p9NOrd4c3Do0EVodxXrH6sN1Ab0Uzwn1cctN/1byPhl3AKBotFBBHjcL07s+6Ztrzmhn7pA0sSLKlVo6DYi+uXy6Io7Xov9Tyv37TfbhTB9NNT6dOjAFLkF7OF7KdEXXja2U/jp5QOzVUkbaqxClj3LQa62d8QVGE8G5MzwP5pVqifz52UUf+6oJbNIaChl3bim2aR25qoXXNpWWFL6+0lanC2onbUr+H3ixO4SflnVT3mrHMpvOKJ0muwkAM3y1EQxwpnr4wTyMFJrvxF/cY6sYP/d0OsmrQyUI0+PWxkP24yxEFp9tR3ZNMmo1A5jqxENQEoYJRJJqjW99JrnyTmEen6TlChw7kgqoJTmjW/asd/p06BH9vnX76v7qAVuUDl4R9kpd5yLWnwVKwrVnn6lMVDhxh1Fgqrez6/SUbcTqgZHeA5+xt5TPv3bhtR4rfErpweVgOZQNnTgzwwNaG+dIVwilkUZKlIEbgl3zt6z++MEhtNkrhwcSU+NywdUEWKVZ1iojRBXF1JTLoCQ0y17bbpQHTPq8xRAXSkLBFxl4V2O1z4Zdo8eRnCYAx15ZnML5chAknPgBtxi
- 9r5mUFk0
- CnikyCcg00hHmR3Pks8Q+2eNY8VGexNyDTHpmI7IuOBpiO4WAN3W4irBXN7SF2qNuwUUMMq12DkUmmp3G29Eb0p87BqVo0F8eHEb0IUQI5oZJnN8V+NIP7786csKgvPZxaOO3d+aKVTrfT8jQ1Qbot3soXH+Z59iwBlyfNdUMt7/CDVt9KMFqx0ynTwqimflap1Kge7mBR4dWlMWDsOr7Mp5+bDcSUjyf0dxzkbT2jBxkQfzZCVLYjlnHCJMg6qmSP6sdWQwA3RDv4yqQ1DjKCAXm4/8EhKVAk7jxv1V0tccxy4f9/f75VWLOdt5v97KCmvpSOG1VN75qxfZTsK3WP+w6C9ZzDSWpWvvh2FDn3me5OfrWwN4OXY5TbYkeTWPv7wprGY/zrusa7/1w1oa+Y6q/yZS5lgzBuSdkCbipmXYRnKGGSffhG8usoK6T+GolN30cZiv2VPp4N5kiypKQ1URExQ03r6W08/bpMUHN7S0DDTOT7FQQ6RimH8NlvO8wbjc9aedF4XVq3Ym9WvZvdIC7PUxc7GOhtNEdS/H4eWtIzmjktprEdWfUeWFAvVOdBEfQBFpdwnoEtd5j+AallbFVfzt1o9Xn7saB6Xlo/wGkTuMUZyq9jHYNH1Er1E4jnrgShb+X0OpHOROh5qKFpCIprE3lInoBfPc2X5wtwq/GMrktiiTEgF3BsSx174UuMH8i3nLqoLyvntT232LiIaX+RDM5oY5Zfk0kGG+/IMxS7o+yWKKFdJbNrpb+SulwJh47
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 7h3cg7zdzuknybud1a3ofr87fjimtwh6
+X-Rspamd-Queue-Id: 463448000F
+X-HE-Tag: 1796464564-880556
+X-HE-Meta: U2FsdGVkX1/Eac43GYah0+QbOpRSOxmBgbYufciVsw+HylrzG09ZMpeBIagC42GfCY2Knan3izqR4hX3qyHMA5wy1eiZ7M8x1XnsMePpCF4rQvd/J1kWC9nVE3tZpV2b20bXp1xgjwT+/kdcRndnb7utsuxvyh4ouSYQbErf9zqEbg/sP7KjoTwmBz1N1SpucjaLjojTtCWPttBtxM1a4n1BHlPrQnlDDm/gnfi68b3COkCmw5IGjHn3lwg69OJ1367eCDw+K0/DIRINU3AL3HMqEloOZHv/Oe80NxVUFG5cepgaLiO0n2IBO04ITmvk6zyZHFt1pnlFDFozcs8NmR/3VlRxcbQrOjQEM87gLHEMli5bXNtLSQb+FhN1Kb+lU+geaI7BFJvN9mk5QRo3criVSOylQ3Pb74tS0h/Fyqan86IAZuPIAMbGQBtCZLR4HrUf8CpVDQhirSLkiI5r1J6Ef3sDYpPnx2VXG0+tyT1GyON0GDSuht1hEJcbGkO7yH98bxJYf4lF38JrMDcdbqSRc0yKt3/bkVrUCOAdWuQZPbNR6HITircRzo9wRblkVxjEfnj80hAEE8FPi0q/9DAHa4rRfcKmwWZ/0GhSSjxE5IhCkRCU0HYNVVO+3atV0PGUKK7jRWo0Om4g/+tENmr7+1K0c6IBQAQyqbAopZ/JnOVwg9Av8EbcJikowjayPCf1ELOh+1eNm8kdyJfyvvw2XmCWpom0l7QR5cBB8CWhQbTDud7saySv7ESUUFbOYMNiRYkEyGpTkTOyUmdz8hVrOYVwJz0IEvhibIQZAhwlmrESYygpeVCTFAtcAgaVktZPjjL19r/O7BPO2ukql5WiN33oLipbuZTg5qdtAIB/wNJ8ybtoKaa4z4dScFvATUDoY7u0LCY0rKQvEJjy6Sro4Vo9i1VDWb8HKVN0AFuTndwxD0QDqfvPkQ9cC42FvGKdGtZ1EquiAQped1r
+ 7Sgsly5E
+ kIfdBXQdDnt04FYS0EgAK3hfMQe9V+klCCqqiqFMKsFV2HVJcQOOM0jtFLYpqmDNa6at015ChYMhk7g4MI+OkVVURuY84oPus1UBhQ9jR4eeR3qD2CzWcri6zh5+O4b8rAONvutm9B662EE+nPrAwLMKW5Qnj6q3WLtw5SfZ2r8lzVcRVBu8nXjJOcNd/V4lM7EBkmmS6x1kwlfacK3gVql0JtvrZmC/7v01vhjoaw6dM5R2W0llF/ZlnasJxHpXPXkDtBqOhvIdf2t1xGB7RhTshaM2kQ4CRDN8TNPHV4TaZ4wdugjkEhQ6lTzQC8bQaTlnn29LJveHwBp1VK1VJDyqUo8xOPOkIRx9yJ2NGuyaHNmT9QBwGOa+WYSboE/MIVwVT/OCkyK2op4+g1xPhpf3Td9k5hkzG9qG/3DmPpRM5fHiS/APPf47fAy+sICFyNZxn0jZLykEQoNwLYSxeYUQ/NtUxqM/hU6xcb6YTJpphalUV2asjbQJGH/8VomIRDfL9GhFyvCsRl6XKCs0OcdGmBebEP0380/uw55kybiXuF1uldFxeY22dh/SopFgaz4AlQ440RU+D33UXS5I5wYDWS4shVz7wlk3Bvt4JVR8h6IX4DGfF6kJePjevYlh3l3gpuJbLE6x/lcg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,77 +120,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xas_find_chunk() reads xa_node->marks with a plain dereference while
-concurrent xa_set_mark()/xa_clear_mark() writers use non-atomic
-__test_and_set_bit()/__test_and_clear_bit() under xa_lock. RCU readers
-in xa_find() -> xas_find_marked() -> xas_find_chunk() call this without
-xa_lock, so the plain read races with the locked non-atomic write.
+Hi Muchun,
 
-KCSAN flags this as a data race, and Marco Elver notes the failure
-scenario is worse than benign: the compiler can hoist *addr into a
-register on the reader. When a concurrent writer later clears a mark
-bit, the cached stale value causes xas_find_chunk() to keep returning
-the cleared offset. xas_find_marked() then loops forever looking for
-an entry at that offset under rcu_read_lock().
+kernel test robot noticed the following build errors:
 
-Snapshot each marks word with READ_ONCE() into a local variable, then
-do all bit operations on that snapshot. This silences KCSAN, forces a
-fresh load on each call, prevents the compiler from caching a stale
-value across iterations, and covers all XA_MARK_LONGS words so the
-32-bit path (XA_CHUNK_SIZE=64, BITS_PER_LONG=32) no longer reads past
-a single word.
+[auto build test ERROR on 1a7610248a3802e38124ce66b07eef12277be9a0]
 
-Fixes: b803b42823d0 ("xarray: Add XArray iterators")
-Reported-by: syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=cc64b6bdf649b54047e0
-Reported-by: kernel test robot <yi1.lai@intel.com>
-Closes: https://lore.kernel.org/oe-lkp/202612020910.b06ad2ef-lkp@intel.com
-Signed-off-by: Shuai Liu <847807867@qq.com>
----
+url:    https://github.com/intel-lab-lkp/linux/commits/Muchun-Song/mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages/20261204-145008
+base:   1a7610248a3802e38124ce66b07eef12277be9a0
+patch link:    https://lore.kernel.org/r/20261204065009.1392156-2-songmuchun%40bytedance.com
+patch subject: [PATCH 1/2] mm/vmemmap-optimization: track optimization state in shared vmemmap pages
+config: loongarch-randconfig-1001-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204225656.P5q9BSDl-lkp@intel.com/config)
+compiler: loongarch64-linux-gcc (GCC) 13.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204225656.P5q9BSDl-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204225656.P5q9BSDl-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from arch/loongarch/include/asm/pgtable.h:75,
+                    from include/linux/pgtable.h:6,
+                    from include/linux/mm.h:31,
+                    from arch/loongarch/kernel/asm-offsets.c:11:
+   include/linux/vmemmap-optimization.h: In function 'folio_vmemmap_optimized':
+>> include/linux/vmemmap-optimization.h:123:40: error: implicit declaration of function 'folio_order'; did you mean 'folio_try_get'? [-Werror=implicit-function-declaration]
+     123 |         if (!vmemmap_optimizable_order(folio_order(folio)))
+         |                                        ^~~~~~~~~~~
+         |                                        folio_try_get
+   include/linux/mm.h: At top level:
+>> include/linux/mm.h:1950:28: error: conflicting types for 'folio_order'; have 'unsigned int(const struct folio *)'
+    1950 | static inline unsigned int folio_order(const struct folio *folio)
+         |                            ^~~~~~~~~~~
+   include/linux/vmemmap-optimization.h:123:40: note: previous implicit declaration of 'folio_order' with type 'int()'
+     123 |         if (!vmemmap_optimizable_order(folio_order(folio)))
+         |                                        ^~~~~~~~~~~
+   cc1: some warnings being treated as errors
+   make[3]: *** [scripts/Makefile.build:185: arch/loongarch/kernel/asm-offsets.s] Error 1 shuffle=15396140
+   make[3]: Target 'prepare' not remade because of errors.
+   make[2]: *** [Makefile:1417: prepare0] Error 2 shuffle=15396140
+   make[2]: Target 'prepare' not remade because of errors.
+   make[1]: *** [Makefile:248: __sub-make] Error 2 shuffle=15396140
+   make[1]: Target 'prepare' not remade because of errors.
+   make: *** [Makefile:248: __sub-make] Error 2 shuffle=15396140
+   make: Target 'prepare' not remade because of errors.
 
 
-Changes in v2:
-  - Snapshot all XA_MARK_LONGS words with READ_ONCE(); v1 only read the
-    first word, which missed marks in slots 32..63 and read out of bounds
-    past a single stack variable on 32-bit architectures (Sashiko,
-    kernel test robot)
-  - Add Fixes: tag (Sashiko)
-  - Add Closes: links for the syzbot and kernel test robot reports
- include/linux/xarray.h | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+vim +123 include/linux/vmemmap-optimization.h
 
-diff --git a/include/linux/xarray.h b/include/linux/xarray.h
-index be850174e802e..09e2ca9e35e1a 100644
---- a/include/linux/xarray.h
-+++ b/include/linux/xarray.h
-@@ -1743,20 +1743,24 @@ static inline unsigned int xas_find_chunk(struct xa_state *xas, bool advance,
- 		xa_mark_t mark)
- {
- 	unsigned long *addr = xas->xa_node->marks[(__force unsigned)mark];
-+	unsigned long marks[XA_MARK_LONGS];
- 	unsigned int offset = xas->xa_offset;
-+	int i;
- 
- 	if (advance)
- 		offset++;
-+	for (i = 0; i < XA_MARK_LONGS; i++)
-+		marks[i] = READ_ONCE(addr[i]);
- 	if (XA_CHUNK_SIZE == BITS_PER_LONG) {
- 		if (offset < XA_CHUNK_SIZE) {
--			unsigned long data = *addr & (~0UL << offset);
-+			unsigned long data = marks[0] & (~0UL << offset);
- 			if (data)
- 				return __ffs(data);
- 		}
- 		return XA_CHUNK_SIZE;
- 	}
- 
--	return find_next_bit(addr, XA_CHUNK_SIZE, offset);
-+	return find_next_bit(marks, XA_CHUNK_SIZE, offset);
- }
- 
- /**
+   118	
+   119	static inline bool folio_vmemmap_optimized(const struct folio *folio)
+   120	{
+   121		const struct page *page = folio_page(folio, VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES);
+   122	
+ > 123		if (!vmemmap_optimizable_order(folio_order(folio)))
+
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
