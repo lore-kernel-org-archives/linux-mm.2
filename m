@@ -1,90 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64288606A337
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:19:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47437606A68A
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:19:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXTnEdiF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDYj+v/X
 Received: by kanga.kvack.org (Postfix)
-	id 6C1E46B05B1; Fri,  4 Dec 2026 23:19:10 -0500 (EST)
+	id 42CDA6B05BA; Fri,  4 Dec 2026 23:19:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 671F76B05B2; Fri,  4 Dec 2026 23:19:10 -0500 (EST)
+	id 404BB6B05C2; Fri,  4 Dec 2026 23:19:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 58B096B05B5; Fri,  4 Dec 2026 23:19:10 -0500 (EST)
+	id 340C46B05C3; Fri,  4 Dec 2026 23:19:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id D4B6D6B05B1
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:19:09 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 582DDA020C
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:09 +0000 (UTC)
-X-FDA: 85508624418.28.9B3099D
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id EA8D86B05BA
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:19:33 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3158A1A04A8
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:33 +0000 (UTC)
+X-FDA: 85508625426.12.9CF19FC
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id BDDD21C0006
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:07 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NXTnEdiF;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf28.hostedemail.com (Postfix) with ESMTP id 9FA81C0002
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:19:31 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CDYj+v/X";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796444347;
-	b=8TL5TLZc4x79V9HV6Kub4gewlm8OlqLhMOI9CXldvEY05VKFAzIKuPDVud4GZyuXHfH7Ih
-	UGPoOfj1n+FXsjLjikLUNFBQnW/PAMb46OGOEXpOwuubvAa47d9RNAuQ5gI40UxArIPbRV
-	b8SxgiLx3riReYcN40JzYTg275+iCvU=
+	t=1796444371;
+	b=R5A8HRpnal1lhgwzk4ZeSRtBDfsu4BN+JmHnqBmddTKs5sRvrEKxZ2lIqUYLFplxi4l7DZ
+	fd29sn9v81BsUBAMusgszvl0pO50UJK5JSBjEvioEpjgiDVa3xQImvELQ76hhLSmy2jlL+
+	W8cQ1VjxnTBSwpov1ol7NeCKW2Bbxec=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796444347;
+	s=arc-20220608; t=1796444371;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IpLpgJ6d7akMB40Bp8Ehv1ak6+N7RayHID1hvDkkhlw=;
-	b=ydLtoxHdLrFjn3TivlCoGGwISW20TKKWzBtIiXzkLM2TIArHibU1d+ncRlzlvZ8LhS691f
-	MLxEPZD7upQ9MYJpy0I9pudkOZ/RBim3a4NgubCK4/Mtc1z7rgfo3b4qiHK5phyvnjzAMs
-	gVl4bF8mdgCBucGnWhQI5Hwc8+p/XzI=
+	bh=W7GV406c7RRG1QSKtfALMCJgQ/zBclQW6jFpa3g+IzI=;
+	b=xSyYgE0mEXvLmGW89LhkmkDlaA3vRlOx7Siaett6k09kVBeYLlVDjAnA++smQraPkXYZdW
+	pVcUeW/+6TVQNsQV1Pr686zxAlkuH6a3wXC2LYFbckTK1xshKLZRepCZwvZzQsbGGZ964g
+	SbGiEp1jiX5Db1rzF5JEvlNnQdYIUV8=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NXTnEdiF;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CDYj+v/X";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5981261498;
-	Sat,  5 Dec 2026 04:19:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 694931F0092B;
-	Sat,  5 Dec 2026 04:19:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 37BE061B27;
+	Sat,  5 Dec 2026 04:19:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7401F0092B;
+	Sat,  5 Dec 2026 04:19:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444347;
-	bh=IpLpgJ6d7akMB40Bp8Ehv1ak6+N7RayHID1hvDkkhlw=;
+	s=k20260515; t=1796444370;
+	bh=W7GV406c7RRG1QSKtfALMCJgQ/zBclQW6jFpa3g+IzI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NXTnEdiFuqSHhN1jn1qjYphpOVLRMfWXA2v3vzb1xzrrrmuk5nLf63aawJs747Beb
-	 wbS4WWalujPfChDz3Q8EtjBctBaBsBzaM/wwQO9YzpHqhf8DLuzUYXAVuj886tVfMr
-	 C7BeSflV5L76F5i4jliwYnshq1DLNsZXnA2zs3HQADbHPeq1ll63/BaKRZ+FdV1f8j
-	 m3OOjHsuvV04towgQlEcswdOdAOxhc7u1efp3sLv0gt0ENvU+cgkx/aHU7xmtXqTCq
-	 uIkOcFK/oujGYK75p/bF1RaPVuTWeoVUpUaqIBNAiCjSiL2TL46qfTnrX75R57x9qa
-	 NO653PfnayCRQ==
-Message-ID: <sashiko-outbox-251064@kernel.org>
+	b=CDYj+v/XPXa/ep1GVZUutmMCgDIEcNLlY6qxN9Kjce4zQ1nG3mSMKT2ffyCz/P0Pz
+	 JSbBdTgF1GPSZdyFgvvoYy1pm4UdEKnn280lpp3fUBZ+KLcdHZKlM8fvbciULVM3x+
+	 utT0Lkow8dN76+vVwEGn7EXODqr1xwy8fVVFHJW/NJwJ4EgaLFFKVKOmD02JYlLGhS
+	 oHlqLfuVjlPou1EvpE5mqTAS8qSP2Rw3i+9Lgf2/N/swbdc/DFZRZo0i2W8ZNjaAfp
+	 tJ7rnt+IINj+rg/jPtp3OotCf8poDemz6jDb1B19qMJzo81sqLHOpD0jdR46mqmtgo
+	 FsUXoMkpAfYwA==
+Message-ID: <sashiko-outbox-251072@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/4] rust: vfio: add common VFIO device handling
+Subject: Re: [PATCH v2 4/9] LoongArch: mm: don't let GUP-fast follow
+ invalidated THP PMDs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Simon Song" <xinmengs@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: "Zhi Wang" <zhiw@nvidia.com>, alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, "Liam
- R. Howlett" <liam@infradead.org>, linux-mm@kvack.org, "Lorenzo Stoakes" <ljs@kernel.org>
-In-Reply-To: <20261204041727.4021092-3-xinmengs@nvidia.com>
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-3-xinmengs@nvidia.com>
+To: "Zi Yan" <ziy@nvidia.com>, "David Hildenbrand" <david@kernel.org>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico
+ Pache" <nico.pache@linux.dev>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
+ Jain" <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Rik van Riel" <riel@surriel.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>, "Kyle
+ Zeng" <kylebot@openai.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, "Huacai Chen" <chenhuacai@kernel.org>, "WANG Xuerui" <kernel@xen0n.name>, "John
+ Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>
+In-Reply-To: <20261203-anon_vma_uaf_fix-v2-4-3d4c746e8839@nvidia.com>
+References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
+ <20261203-anon_vma_uaf_fix-v2-4-3d4c746e8839@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:19:05 +0000
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: BDDD21C0006
-X-Stat-Signature: z661z6obdwi71ur9rxr3u1njqxtpwe7k
+Date: Sat, 05 Dec 2026 04:19:29 +0000
+X-Stat-Signature: xzqjartcg5eetqzyeobnkaxwscayq9ib
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796444347-327182
-X-HE-Meta: U2FsdGVkX1+H8+BJwp7d+Q8GLZwkZrlrvsOxIUwzCbDrdRvXyjqNZoq4aA6F/AScMjFF+Q73Qor4KShFBmqK+MBQa/KZGpyAKTmUR43vWigN/KsDplE8I6u3SaDsYgvTmWMchDVbFyotFEXawTt5KTwELHEKZeIFadiQoERtybWFyBZ6L9EI62b3I0ZRAr99URyS0X1MXzOVuhF9Nw6s3pMBef4Fm9J5Q2SqVmFMOOV5f/WCK0DP2hS8Jb55kt2nHP5s/r54fHPRBtqnfhKUc9lkqn8tyia5zvC6ESq1ZDDkd+qB9zqYJbSU46PVQZvTgP2JKwgarZOXgu+2Ba5C+OApjEDEUiMhLSHSTs6/UdeBB8XQxNKUJR7VtQ8aOtPkxOZ60Nzb04+kn2j2H0b4piT860Nu2cCXRvYXd1tZoPfpw9zmcF4xbr+GiAt7az/XOsJqj8HHushT65v15Rep31atmviu3lLB9BGdrN+xbMJPgX4PYZvh/ZA80bddbMaJ4YwijMKiKaVCdwAEDW+XBhVCwBxg9nm0IFzoDrs4pq7Tp+Lh2GznIWbuUrcHnMDTvjyPbKuQwEdjlpD+YreB/vdRGNWdYRdLvQBH2rq2epW0ZF0yGzUMDMZufV4tAGY5ymEfrU+rK8pl/E7ynUk1TdwYVo8MKgIoFz3LhL2eO6wkXeoOBIuNDOsWsHKanx+pxyal4SyXL4XsOIT8Kpml8SCq0Hl2SHd+LtB2UvjCEn3Mo3W8rqVVuSQIVW3P5JPaCTXTKydrltHTnj5uElhsGQUV+lfY4w2/3ieBHN3g9pNGvOrL3NgDGFEk8YHyFiPq4e7xQs2tpSsueOaeQeK++1LVkp5LHMczTAuKCTF2yuA/INCkxmvl1Bh4yXcwJWcaNtyxEdVQ/69UkHaV3hEJOWlHhVXbNIYAviZ8Yut7BlPOZb60aYWLRWR7sOYbVVvJVm9zw2pm3ylIKybvKgY
- oE1gCx5C
- OQ1DgtFwVgqVhUerStc+zfSOQLFHZIGCVaYFDIu9A0i7mxbgaEzE4QM1dhCrgc8/QqgZgXC7XLKImo9hCX/mcHODguDO79mYBOqlypnuCewB9sGP6DE8Wmf9yhNJvppr20eABdVTaqIwmyc/uQoeRdZeOW2szav0UBBR/3AW2f9aBZ9NApKH27Cic7lmjc8zaIeYH+YT3qGexbFPcGzNsgoip3PRPLEC/ieCmBLG3K6WZ6m6sIgOtKcEFKYluqMefX7yP/dg5BOPt9CNJP+y6As0t5hRzcwdYpx5naja+9MW7wBbOdFN3BBRkl2dFKgQX1GEJgSCTHsqgPPlMWTe/bSxLLfnD2S4hl0Ary3hycRhzsvkqD+sJh12pJcftsbsD8uVNxNxag7imkt7YRIDYoG1jANxn/7QwCKit67LpZlTl1OgIYcqM7OcaNQRvWg/PKXI5utYznXI6wVFMZTcgon+zeEPmSps6lFkfl91riDYZNZfVFqUUYoGUYwq6nCBj8Iz3qT1uowIXUP+UcUZ0r/R4XEi/2h5wZBeLlq7RT1Jszwta+OEp1spZOPSHikiR5MccSORiY5VQp43xDE2PnVt+7Oo09FirlNtJORKJs4F29MahLTOG3Yuk9D6K7FPzBBpwn8jR2mGZp1GUkqFM1/ojBC0HvOYvo5u1TWOZIM2BILso8TfLeHoJf1OfwUMHC4u6GkLQytP6PY1Y/m+LqeTvXU137lgE+z/W1N1HR0SVVLfADGA38YxFLciESZ1IW0YG70wKNm7T6RxeWmYz4/ZS+D+G0zaY+DEDX16zIHFQicUlUIma6WZL2Vt9uTQ/Ecr74ijYc9ZuFVJ/kGuLxGKjN96pNDolsjqhgIKW4XNjoOKk1nQcPOphrs34Qg2+NDpRP/3UN4UgU88=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 9FA81C0002
+X-HE-Tag: 1796444371-313572
+X-HE-Meta: U2FsdGVkX1/OGg9dqS7Ax7rj+ypTLTxUVJilHzkq5VDDAN+8zl5MDbWE3p2EVkg5xxazDBODmN+W/KnhiM2Eh7hztweoTGKzfaJynk9W+rodXkJeoGvzK33R+y5MwZRWszFHAn0TWkn0DnT4DR8kFyIjBciX8J8XFZ+riurL2G1j1vF2niAdz/Ym6oP4pNAfcORHxnds3qoueel5LulRD1+zsUpCM/NyCBqivRU+bmf6KZfVYrZlfpkSvTIPW4FstyXpBWcNzD7a+TRruM9xQsy4a8n1yr4T/ZqmS5RGbJ5BolwDAbzc1uOQuZO6zR/2Ie27Aqh0uYOL6O5b7DwP+V3UM/1bzUYriM/eyFhb0tYryEpjdBJO5Tg+yuUkSU+B0solAzE4PLk7Q3lANYUdLkZKCML5msBINSUkLF4/AndTbzX/bcLCWLU9Zle421mQz70PZ8DwWbPbOAZcqdMCUzrw6ygeC9OSoJKyVJPv6nbUh47qWMODaSw5DAAYSEKp2GrjE46txbGlPw12J1EHwDqCN1BhXDYnqUaY4umHsjtblUtwDptjdFZcWv2dEqmSgtrYdApUkEtgGeDwkNimHJKnUwvsubRK/An5Up6viJqTdgOlB81cN7oyrALW4S5cMIGXufH//DQWjC9ooW6WZBobKuveWT0BaumyJmdVGFQ/2ypCJVNhLjE/+RuuwqIlr+cCCVw0GTkmOTn6MUB2yscqZctYtNZi25hdXgrwXe8SGozmQgeHGyCZ6KBXNPxB05QEUW/ac/bJ9WZx/7EGQt0g0vEUPf+jzSJxYCh56u7+odIXBN+EAta/oAJaZuhCZjuaQS2WFVlAZv1O59uqDwLrLT7WGAfcyZBq7p6RcF6QIRGcz15BqG25bMrik1Y6TGKDAWXLkDp5Qql5cyy8iUKWpVvZllWYoy9M0r9TQNyzY0nBiQ+fpx/bAvnJ5riy3HF3UI6WuFOK4fX1Wjt
+ sVqP6wXm
+ zkt+r4c06qrIsMEiuLv5/3EslTqUCUc0vZseFHgZyoIf2HipisylfO4iDReOfWPNjeIIOslDgdAJiQjI+wKxaUyGFk4QljQIgmLTufsg2oSJh+dryWhCYQAO9kpQ0fP5vPVswV/aXngwRFJakW/6oj1RtbiPnKMVLaCReVL4CDJGaaSCURdOxv5IZw+k4Goyh5befgqJdqcKVlxnCnze0dix9CoN2r+JIDsHOeKxkIjSS+OKqbVsDc3vOL8wi0iC2h1PW2X0kgGVazUuZpzCBX8fYvKotOHLUOWa92hZCEcb2SeU6dBA+ZhEALnu3/eRvKosC6Pxynw1Cr49vRoUFysT4MBICrPJbS2hzIPYs/NGIrp88xt6T4vtmGb3mmLEsOA/wJ67Xob+GVYZ8PgcgjhMspdLYv9fVs6iJHYhwC0PgIY3/NtdzeZzT0gNQYT0ThtsbC6sra/IL/8bJY2sOwWnwjLOIKo0Lpb2dF0vG1cDCRrXe+Tl8uvWXxGnBhN7lCx+aWQnK4+a0JIfkPiLgLKywIVOPDaxX96jhI4JSmHGJQpZZyYgICxBDEZU+dOtLgDvydcGKjLBLwp4MNgtQU5M1BMHuOG9Eu9OD0EC27NcF1Q9IKNDgeiGwD2Sl/iCGeBsjhLbx1CIbxR9SWf1Jf9JTycRo4eXRoJyIbpqCr4HWnI95HA9JvBIs1Kd9HqW+4qo99m02ZOXXNSDqtUPauURi6wFL3tiQIUj8bwwngSQNXoXZNDYMEild/IIrvl/YvszMkllu8h7wex9dHIStDGw5xACU37KVhwlBv6KJ8ni/UcEAU+sdotHy/kyQOGTFf/YCD1jatSa/DX2bEjMZsFSihD+h+M6QJMMnE+FMPwQpCWE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,120 +103,45 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] rust: vfio: missing #[inline] on small DeviceBase helpers
-- [Low] rust: vfio: DeviceBase::callback_data() bypasses
-  ForeignOwnable::borrow()
-- [Low] rust: vfio: AlwaysRefCounted reaches into private
-  vfio_device::device field
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] LoongArch: mm: missing Fixes trailer for commit ddc1729b07cc
 --
 
-commit 00c5e0b75ff0082149fe02d0ba3c927a81f1b2c9
-Author: Zhi Wang <zhiw@nvidia.com>
+commit 58bf1239853f23352ee5f954933f2c215b85b155
+Author: Zi Yan <ziy@nvidia.com>
 
-rust: vfio: add common VFIO device handling
-
-This commit adds the core Rust VFIO device abstraction (DeviceBase and
-Device), along with callback context types, registration and open data
-storage, reference counting, and InfoCap.
-
-> diff --git a/rust/kernel/vfio.rs b/rust/kernel/vfio.rs
-> new file mode 100644
-> index 0000000000000..30a593634a72b
-> --- /dev/null
-> +++ b/rust/kernel/vfio.rs
-> @@ -0,0 +1,357 @@
-
-[ ... ]
-
-> +    unsafe fn init(this: *mut Self) {
-> +        // SAFETY: The caller provides exclusive access to a suitable al=
-location.
-> +        // INVARIANT: No data is published, and no open data exists.
-> +        unsafe {
-> +            (&raw mut (*this).data).write(CallbackData {
-> +                reg_data: UnsafeCell::new(None),
-> +                open_data: UnsafeCell::new(None),
-> +            })
-> +        };
-> +        // SAFETY: By the same reasoning above, `_context` can be writte=
-n.
-> +        unsafe { (&raw mut (*this)._context).write(PhantomData) };
-> +    }
+> LoongArch: mm: don't let GUP-fast follow invalidated THP PMDs
+>
+> pmdp_invalidate() does not change a PMD to make pmd_present() returns
+> false. So the generic pmd_access_permitted() returns true for an
+> invalidated PMD. This allows GUP-fast to grab a reference on the folio.
+>
+> Code that invalidates a PMD and then decides whether it may drop the
+> mapping relies on GUP-fast backing off from an invalidated PMD. x86, arm64
+> and powerpc already reject invalidated PMDs in pmd_access_permitted().
+>
+> Provide a LoongArch pmd_access_permitted() that requires _PAGE_PRESENT,
+> so invalidated (and PROT_NONE) PMDs are not followed by GUP-fast.
+>
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: Huacai Chen <chenhuacai@kernel.org>
+> Cc: WANG Xuerui <kernel@xen0n.name>
+> Cc: Jason Gunthorpe <jgg@nvidia.com>
+> Cc: John Hubbard <jhubbard@nvidia.com>
+> Cc: Peter Xu <peterx@redhat.com>
+> Cc: loongarch@lists.linux.dev
+> Cc: linux-kernel@vger.kernel.org
 
 [Severity: Low]
-Should DeviceBase::init(), DeviceBase::publish_registration_data(), and
-DeviceBase::callback_data() be marked #[inline]?  Kernel crate convention is
-to mark small abstraction helpers #[inline], matching the other small
-helpers in this module.
+This fixes a bug introduced when pmd_mkinvalid() and pmd_present() started
+using _PAGE_PRESENT_INVALID without an arch-specific pmd_access_permitted().
+Should this include:
 
-[ ... ]
-
-> +        let open_data =3D unsafe { *self.data.open_data.get() }
-> +            .expect("VFIO OpenData is expected to be populated.");
-> +        // SAFETY: By the same reasoning above, the registration data is=
- valid for this callback.
-> +        let reg_data =3D unsafe { reg_data.as_ref() };
-> +        // SAFETY: By the same reasoning above, the open data is valid f=
-or this callback.
-> +        let open_data =3D unsafe { open_data.as_ref() };
-> +        // SAFETY: By the same reasoning above, the open data is pinned =
-until the last close.
-> +        (reg_data, unsafe { Pin::new_unchecked(open_data) })
-
-[Severity: Low]
-Should callback_data() borrow open_data via
-Pin::<KBox<T::OpenData<'static, 'static>>>::borrow() instead of
-dereferencing the raw pointer directly?
-
-DeviceBase::open() produces this pointer with
-ForeignOwnable::into_foreign(), which documents that using the pointer
-outside from_foreign(), try_from_foreign(), borrow(), or borrow_mut() can
-cause undefined behavior.
-
-Calling borrow(open_data.as_ptr().cast()) matches close()'s use of
-from_foreign() and avoids relying on Pin<KBox<T>>'s internal pointer
-representation.
-
-[ ... ]
-
-> +// SAFETY: VFIO uses the embedded class device's refcount to own the ful=
-l allocation.
-> +unsafe impl<Raw, T: Operations> AlwaysRefCounted for DeviceBase<Raw, T> {
-> +    #[inline]
-> +    fn inc_ref(&self) {
-> +        // SAFETY: A shared reference keeps the initialized VFIO device =
-alive.
-> +        unsafe { bindings::get_device(&raw mut (*self.as_raw_vfio()).dev=
-ice) };
-> +    }
-> +
-> +    #[inline]
-> +    unsafe fn dec_ref(obj: NonNull<Self>) {
-> +        // By the type invariants, `Raw` begins with its `vfio_device`, =
-and `raw` is the first
-> +        // field of `Self`.
-> +        let vdev =3D obj.as_ptr().cast::<bindings::vfio_device>();
-> +        // SAFETY: The caller owns the VFIO reference being released.
-> +        unsafe { bindings::put_device(&raw mut (*vdev).device) };
-> +    }
-> +}
-
-[Severity: Low]
-Should AlwaysRefCounted avoid reaching into struct vfio_device::device
-directly?
-
-In include/linux/vfio.h, vfio_device::device is marked private and not for
-driver use, and vfio_put_device() is already the public release helper.
-Bypassing it risks silently diverging if VFIO changes its internal
-refcounting or adds logic to vfio_put_device().
-
-Adding a paired vfio_get_device() helper in include/linux/vfio.h and
-wrapping both via rust/helpers/vfio.c would keep this within the public VFIO
-API.
+  Fixes: ddc1729b07cc ("LoongArch: Let pmd_present() return true when split=
+ting pmd")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204041727.4021=
-092-1-xinmengs@nvidia.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-anon_vma_u=
+af_fix-v2-0-3d4c746e8839@nvidia.com?part=3D4
 
