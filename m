@@ -1,138 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5B49606A32F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:31:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E6C9606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:33:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asc6i5ed
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYhT8qtg
 Received: by kanga.kvack.org (Postfix)
-	id BA04A6B05B7; Sat,  5 Dec 2026 12:31:32 -0500 (EST)
+	id 9F6306B05BB; Sat,  5 Dec 2026 12:33:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B509A6B05B8; Sat,  5 Dec 2026 12:31:32 -0500 (EST)
+	id 9CDE06B05BC; Sat,  5 Dec 2026 12:33:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A19456B05BB; Sat,  5 Dec 2026 12:31:32 -0500 (EST)
+	id 86E6E6B05BD; Sat,  5 Dec 2026 12:33:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6FE016B05B7
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:31:32 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E1E54140633
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:31:31 +0000 (UTC)
-X-FDA: 85510621182.20.16AD788
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 40D5D140007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:31:30 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Asc6i5ed;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 549C46B05BB
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:33:12 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id CAFD5C06BB
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:33:11 +0000 (UTC)
+X-FDA: 85510625382.09.D39F2A3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 26FEE40015
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:33:10 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FYhT8qtg;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796491890;
-	b=ABZ4vvI+Il6x7qWUT0mGD1b9RejZB0h7VZCIzAC+j8oWFbXaFtuRQImxIk75MenSvK+rfi
-	F3/LKsOyMrMt4OMz4Smz0zj3sberYTcgwOQxeeeoX1gut6z/Pk/qIeGEtEZLSPKq2q3Avm
-	cLFkzqeN7jBPqaexmKodPT2ilVI8lOw=
+	t=1796491990;
+	b=GeckLJfOOrPsCrbNPdrvtXskYpMVJB3E6uClYgFq1WoSLs4SvPAVfDdUmE5zOFWYSqTTD2
+	h2sL0fuB+xzvAVCIY1OeiiJiNRsHDj7KSi0TfZXL8qlLPGR8S1l0AwYrGYMeN7Y5rVBEtj
+	ic/v08F2AE7DJsn10f5/nH7XRBsM0cc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796491890;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796491990;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kKmLY2vu8qGrZ9qR59dlHivFdqfTmV0WFLCVrV1m+yo=;
-	b=2Sxgf64dPt80/sKDsAgrZAfcZCnoRoZVQ78pdCk3D4YXbgrOkucb1vLtXea2qDxues4l43
-	zno1OgDpfuUPiJfutiGnOZPyPxy6yNd8A17WtVZqWd+Y+xs58Qdb2Lbsoebx4xPWo59Tf9
-	AWd5Oi6H2XQ4uhQ5s89upGbUAA0BYwE=
+	bh=hph1Z+HoRE1ixZNjJ6Q5iBTH1KVNKs2QA4TwoqNsjmY=;
+	b=CrGqh2B3lcEnzhTYEhACRO8aVcm14ZfykLPHO1RYnubqfWjI/K3g/O6b0P78JEwyzyRBjV
+	NfTaThlcIvwwA6rRdeAoGHFA9ZjI4OhYqf102jOG1kbMyQJS66Z1mXnJRYIAJ+gebVetuL
+	k7VWqrwj7WXEZL2HESUaeaoGxUqNCus=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Asc6i5ed;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FYhT8qtg;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B5740601D5;
-	Sat,  5 Dec 2026 17:31:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964961F00936;
-	Sat,  5 Dec 2026 17:31:04 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2A8AC407EB;
+	Sat,  5 Dec 2026 17:33:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714E71F0092B;
+	Sat,  5 Dec 2026 17:33:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796491889;
-	bh=kKmLY2vu8qGrZ9qR59dlHivFdqfTmV0WFLCVrV1m+yo=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Asc6i5edAC06qZ47JXjaeWTzJZSLRWqxsf7Rc9V8YmIj6w+s7Hb4HlFQIZgaKFE8g
-	 poJor0P3kmP/PqlR97PGrHpI4h5Lvtl5eL2/PWi57voYxJo2cv3X9MDstO9oWdM3Y/
-	 f371GW2ocQcAqExvxg3uxafKSI7m+y0hS2ievgPqVdCqHlkbTRT2+K3i9Vnw610tna
-	 0CU/vNEAy3XYOUE1zwz8mWQwzmNY1BJTpidQQtuGJGxR2aVn/4jNnukQ9Yl+UEq8Ud
-	 cD6Ey+NiQYeU5hAY6iGx9yxiuGXNb+/ycA3Uyn1zU/VKMT2Juvn6Ha6EMA/bC5aLLV
-	 BkKVa+/7Y4stg==
-From: David Hildenbrand <david@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649186425.10545.9689256336680301288.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:31:04 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Rspamd-Server: rspam11
+	s=k20260515; t=1796491989;
+	bh=hph1Z+HoRE1ixZNjJ6Q5iBTH1KVNKs2QA4TwoqNsjmY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FYhT8qtgAF9KkW7JMFhTefrQvnPFbBtFvsd6x49ELgaouu2+vbd9mk9VVtfFnBRjl
+	 NgI6oYx2bbdOptYMANDWaJ2UBcDwew9dv6IJ/ivl/NPDb6cCSMe78sl65ibMUJz7+j
+	 PgjG7qJbk1OhyQuCnmG2Zea3ZhVmaRQlIeXA3KMrITpTJhnCKEQb2imzxD7SBtLc/3
+	 qL8RP2ceCR3MXjdRVfiC4b8xn7GJJzzv1J2xM/z4Sk4GUVuJXTYJqDjYc/u2NsY4tM
+	 c/YzJNbdayVBsO+lzTqO1V90Dfc7odvVTt50JIGBjelcwqrEZVXsnMnOHEz1BQ1iRG
+	 l4iyHJqACPUJQ==
+Message-ID: <sashiko-outbox-251770@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] selftests/mm: don't use killall --wait in
+ charge_reserved_hugetlb.sh
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kurt Lin" <lylin1023@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Shuah Khan" <shuah@kernel.org>, "Mina Almasry" <almasrymina@google.com>, "Sayali
+ Patil" <sayalip@linux.ibm.com>, "Zi Yan" <ziy@nvidia.com>, "Song Hu" <husong@kylinos.cn>, linux-mm@kvack.org, "Li
+ Wang" <li.wang@linux.dev>
+In-Reply-To: <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
+References: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
+ <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 17:33:07 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 26FEE40015
 X-Rspam-User:
-X-Stat-Signature: dcujtdypc36d4wbyhqthznuyo4mxt8cq
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: spy1gxxfhtbp8azjhh4grbz3mz41erf7
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 40D5D140007
-X-HE-Tag: 1796491890-912088
-X-HE-Meta: U2FsdGVkX1/r1zFAwgW7p+DGpkeVovBdPtq7mWX12K7SzonfvrbKsjo2KH+0rIFDUjqaqDhp8TpohrMjrbfjXE/dzXQS9Irpkrbp3xBM0+CEBurrW5QNCM5KqX9pI+qfBwxo0o02EajSP0EvENqMw5l+KM2uTMa+WDww+7/ygm3/cjmP5R2LASun6IuKdeVZkQNaDZs20S2gWuHBFoehV0nOjkO0z8KRc9tA9QHiTMBjgO9+VAah43bj5taZV10de1k1O9Xu9x3KCBxg70u+Gp5palkz8oELUwe4kAlPGZfVppYA6AX9YzxwIlqBkEozMw/bD2QnCZKAiH+R6KeWaFnuYfegT245cv1FGdv1SRHvW74CXd3WRBAMu7Mgu+Sw/rPPzqFWyXy+taY63cZU+uxX4O7ibbm4PFuVp53KJeUsd67r6ZGjz5vk/ZZA8myLHBO4euTusrDd4K8AxCCf6SnUlYXq3NOtLkEBIMhHhe2pYd5TLzGoZ2xn3T9e3xNzbNpOnLnA0b96WTyQCemAe1u3AIFiqbHlm1aUp7P5nFHkvsOlaz2H5xxivcXzWACAPjhIDszUJ4xF7kygRJMao9OlQ1ufWnhSmel2nqDi6eqF1NGIUyMwFGj0ZbikexKZe1SDf0j5UzeqFHRDYn/TMIdvy0I7QDJgxTLusvJ5qLuLWTOrWv+HUEBBumzOrbacMLaBQ221m+mHLqj3EOcqL1RpogxR/hgh5TLM1PF5ZpuXBht5Jz8SjhgN/ezBmggSxkqNtsVvJM282OVh9QEj/fXMuexXaiP07VpA2lG8e97e9BAVBeFlUN0a3niXk3TTocw+VhzS6okqyQXUXK6JPYaSdpnQPJw/i6a7e/+dC58gqju1ajYpAFemdvXiPOG6102MX+YNXAvc5bQCsvuOcItHDPhFpMA+qJ1rsS3fahiNtwBbL/AqOjWxlgV755CFBs/+PyWd0ms7N7fmndo
- eHb2y6xj
- JQz74cxREi7ly+531niispuNV1J9G1oFJoeHOf//izSD8C460jf2wjdjNDaeHzJF3ENyV6qj2IH4dK4N9r6LdEfDV0r2CZ1Gr6VJKDL1g71H3jlTGmHJFSmfjjzVHvjbgYmIa/FPbOEXwUyxGvJdIXDBPRltlB6ydpuZVgQlVQmf49bSBcvhqwiXlSTUC63Oh1cit0xGhf/eJwdK1QfrS3XmL2nWXcnprIwie7fvbvGNSKWD8MtIeoxy/qzK7mMGkA7+9KCsFQlVGAJtYm3lBX2jKn525FokY9Xy4lfhaqFIeQnF83wQDqgbypWIIACUgM1WlFWqhz3HSHKuMsAR+ITb7dN7pdCe9Ospin3H6bcbV2Qeo/aRMJGs1mOAEnyyJs6kJLcgFkI7plXUiMO8hkqWhESXJShnxfXhXj0/qZo0mEa1GlG5G7eGvPtVV6jL+em8UmGPROz26/ci/qI5O820UWsPQzN5Ybu4k4+R2YTSNDYHm20h0mYdjqLlDfLq9TAIaE+jlfhygwZRpYgg9aK5HOgKmTxXHuD+wjt2gDIo9Wnly3DwBfMqcZICgXlTFWnNJMH4OnXkr8aE=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796491990-890043
+X-HE-Meta: U2FsdGVkX18WGQg9N1+528KG7jVPWZrobcRhqxFhDESbxz0LEjrRVh3btw16AtqCrT84uh9lLgG30VP6Zz2bDxgvYpR/A2m/XJOW4JuT0BuyuIPP4aQ3RMMSkMOXpgoJpCwNb9xz+EZM2A7QRFvWSvLzwBzI1me2TgPrrYBKbLH+sUNFk72x9QsoPh9A11UyK/tkpdYCYSeMWDxUaEyPUHAkM71wFforU9e0Qlr+Wp/s5Vk1Lx53rvRBxYeIU1gb/Jg4T/cZ71GHO/2xND4Dpu2xHI/cOYvVoWtPdXPKRbfqnz65d85MLZ5tWMIHcfXOsknVV43dMqwKPABMQ4hW3dXfbSSsVDXRR+sxGAodGTg8A5B3o2O+UYAGeUc4w/bm4SCPfktY9EI5YAzK6SS2aKgfzqbInhQBEGZ0M72P5gbZ1wfluONfXOlCkmfNZh/MkDYm3sgWyRj6uJ2oKYnur9NSqufMPU0TmsOdf/MORXmYAYFZkRlWuLbQZzqAlurjfmpgEe0pJfD2ys78bQKrtAIA5ZeSkEv1ZwPQ0h9PZA3O7eKk4YgQ5A8J87jYuO1VKQiekWiRHy8vvFHukTbS5sifteE+wlAPDM5zA1H60SjjvYAh5wJBUwVsXfxeDlN25R/llRiTgBNKaPn4GFcWwE6HCCdhPMuVYP2m9jwW/kLGh1r24e/fOOZQn9nq01Lvb7G4c+YtL2UxJTTAAZcgx4g3eGP85xYQER7L9jH5a1U6lj32mR5c9xshpxWDniulzQ+kffkfSI457pFTdoeV08+LttuJOxNLEWxlbbZXC5lxG8BOyhNHPhKi6Fjk8cNTfEwCadDl89f8K/yWDGV7BysPBUZMS1lcUbPFsjjVOd5eRFsNUqLn2vqmDN8U4/xfJnzuklmuqc7esb1hGbYa7Wb1FPgawPoWuyTXzl1dsLun6aF7eDWJX4xMD4OC4s0X1LdA/L9iPAOkqezT9kb
+ JhIecudX
+ GyzzT35KKq+B6db+ApLEHyvd//+hgMIsoTivgA9zFLNu0ZENSCmR4DKzLcWMfa7mcZYHD9FtoV1ah1wHHnl80mii02/cgr34Je+/nuq8wSHeaBHQBpS8omfyo7ukiuDHy3LHZBRH5auxUwx2QSBeYZkJ5BFp6BPajWaHKt6cxynXkWHm+Mfwjur7vO3yzqlfudklptXATfvz+AY3dkUrLDV0XPv9TVFU05CpD/N2whvsytva97aldfwC+Az+2XhAb1rXfPbtWgy9QZ+zJtsMt7+UxhODJIbQg/KP1jktGaHjvzvBNhFoEAdUkLXN0UCHH+qUYye7yJsv9SgoAmb+r9dW8/M4bVQ/8mpe7U0qVf8KbdKJLrVu4jkNkDVt95cE1JI1w5ln89e4xo4wHYhRcZeQ+4uVzT3NM0kNSl4lpp+9rvcwLruUhPVdPZrLEyNrtq/+0oK1BIvIXqs097Y1uzlnj+MXZNczHd8xj9pGMsMT1+zqqV4aQRCWEA8zWaNdDmr8uzznDds1NkFf5vxMnTNis8KajSu5yHCNvZm+BNIBerSCOIEUiJ+aehUuIp8Vd7/MCe2UPCPf2I3mWzZQAcyQcAqL6f8tKnaqCUr+Xs+UAIfQb4IstIEb7Oujzjw/v527lp3AhX2Erkz/NMSZtPZ1QTpSKZoF/oLL+6NJG2/DY5plnCOapRSr+FT3x8zUF2BwoBrIkTBZcoIVJ1gJRXo8hvSoxcmBAySPSZcxo2VMD1IDkiUYXaAbvUhUv4ShkbnxYbDRpwYxlLAnsMKfWWSisUQ9T1HoMK5vvqk/bsZlymvJ7RpCrqXc+7KhVr4HhOsCiMZUilBfzmNxW+422V4XYaROxdgxwwDBwYM06YD5vNJI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,41 +96,87 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
-> this is actually part 3. I didn't indicate part 2 properly, and it
-> caused confusion for people monitoring these fixes :)
-> 
-> So, here is another set of fixes for core MM that I will pick up once
-> reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
-> KSM things.
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] selftests/mm: pgrep -f in cleanup_hugetlb_memory() races with
+  exit teardown
+- [Medium] selftests/mm: unbounded pgrep -f loop in
+  cleanup_hugetlb_memory() can hang
+--
 
-Applied, thanks!
+commit 99f77c8eb3b70025b3a8360b125d3f858177191f
+Author: Kurt Lin <lylin1023@gmail.com>
 
-tree: mm/core.git
-branch: gup-7.5.misc
+selftests/mm: don't use killall --wait in charge_reserved_hugetlb.sh
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+This commit replaces killall -2 --wait with killall -2 followed by a
+0.1-second pgrep -f polling loop in cleanup_hugetlb_memory() to reduce the
+runtime of charge_reserved_hugetlb.sh.
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
+> diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tool=
+s/testing/selftests/mm/charge_reserved_hugetlb.sh
+> index 043cc1b1eb5ff..92d6a66e6a846 100755
+> --- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+> +++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+> @@ -286,7 +286,10 @@ function cleanup_hugetlb_memory() {
+>    local cgroup=3D"$1"
+>    if [[ "$(pgrep -f write_to_hugetlbfs)" !=3D "" ]]; then
+>      echo killing write_to_hugetlbfs
+> -    killall -2 --wait write_to_hugetlbfs
+> +    killall -2 write_to_hugetlbfs
+> +    while pgrep -f write_to_hugetlbfs > /dev/null; do
+> +      sleep 0.1
+> +    done
+>      wait_for_hugetlb_memory_to_get_depleted $cgroup
+>    fi
+>    set -e
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
+[Severity: Medium]
+Can polling with pgrep -f return before write_to_hugetlbfs finishes
+tearing down, reintroducing the umount EBUSY race fixed by c41a701d18ef
+("selftests/mm: fix charge_reserved_hugetlb.sh test")?
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
+pgrep -f reads /proc/<pid>/cmdline, which returns 0 bytes in
+get_task_cmdline() as soon as exit_mm() clears current->mm.  Because
+write_to_hugetlbfs is longer than the 15-character TASK_COMM_LEN limit,
+even falling back to /proc/<pid>/comm (write_to_hugetl) will not match:
 
-[19/31] mm/gup: check for fatal signals in memfd_pin_folios()
-        https://git.kernel.org/mm/core/c/b22999fa
+CPU0 (write_to_hugetlbfs)           CPU1 (charge_reserved_hugetlb.sh)
+do_exit()
+  exit_mm()
+    current->mm =3D NULL;
+                                    pgrep -f write_to_hugetlbfs
+                                      get_task_cmdline() -> 0 bytes
+                                    wait_for_hugetlb_memory_to_get_depleted
+                                    umount /mnt/huge  <-- EBUSY
+  exit_files()
+  exit_task_work()
+  cgroup_task_exit()
 
--- 
-Cheers,
+exit_files(), deferred fput()/mntput() in exit_task_work(), and
+cgroup_task_exit() all run after exit_mm().  When rsvd.current is
+already 0 (e.g. MAP_NORESERVE without populate), umount /mnt/huge or
+rmdir of the test cgroup can fail with EBUSY under set -e.
 
-David
+Capturing the target pids before signaling and polling with kill -0
+would preserve killall --wait semantics without the 1-second delay.
 
+[Severity: Medium]
+Could this unbounded pgrep -f loop hang cleanup_hugetlb_memory() if an
+unrelated process matches the command-line pattern?
+
+killall -2 matches only by process name, whereas pgrep -f matches any
+command line containing write_to_hugetlbfs (such as an editor open on
+write_to_hugetlbfs.c).  Previously, killall --wait only waited on pids
+it signaled, so unrelated matches returned immediately.
+
+Without a retry limit like wait_for_file_value() uses, either an
+unrelated match or a write_to_hugetlbfs process that does not exit on
+SIGINT will spin forever.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-hugetlb-ch=
+arge-multi-cgroup-v1-0-e88105afc12a@gmail.com?part=3D2
 
