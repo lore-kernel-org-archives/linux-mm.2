@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75AE2606A339
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5B49606A32F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:31:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPc+HoFI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asc6i5ed
 Received: by kanga.kvack.org (Postfix)
-	id 0C9BC6B05B5; Sat,  5 Dec 2026 12:30:27 -0500 (EST)
+	id BA04A6B05B7; Sat,  5 Dec 2026 12:31:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0794A6B05BA; Sat,  5 Dec 2026 12:30:27 -0500 (EST)
+	id B509A6B05B8; Sat,  5 Dec 2026 12:31:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EAA0F6B05BB; Sat,  5 Dec 2026 12:30:26 -0500 (EST)
+	id A19456B05BB; Sat,  5 Dec 2026 12:31:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8583B6B05B5
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:30:26 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1E5CF1A06C0
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:30:26 +0000 (UTC)
-X-FDA: 85510618452.03.FC19246
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6FE016B05B7
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:31:32 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id E1E54140633
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:31:31 +0000 (UTC)
+X-FDA: 85510621182.20.16AD788
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 6DAA82000C
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:30:24 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IPc+HoFI;
+	by imf26.hostedemail.com (Postfix) with ESMTP id 40D5D140007
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:31:30 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Asc6i5ed;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796491824;
-	b=1vN1zLki6Dq68iTxNXibb3YblJRcYFPpp1fhKu7OmO5wyBPzcXk5FpepcEHZH8zQOFKcqF
-	JcMQOJ8tkeifKB172D02G8Om547S75ExvdnnNTB2JYW1tlgC4pFz9bnTwuFHeR3/Kma4ER
-	e7UM/0Rryj6z3ZLiqLOQfYYXlQSRxv0=
+	t=1796491890;
+	b=ABZ4vvI+Il6x7qWUT0mGD1b9RejZB0h7VZCIzAC+j8oWFbXaFtuRQImxIk75MenSvK+rfi
+	F3/LKsOyMrMt4OMz4Smz0zj3sberYTcgwOQxeeeoX1gut6z/Pk/qIeGEtEZLSPKq2q3Avm
+	cLFkzqeN7jBPqaexmKodPT2ilVI8lOw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796491824;
+	s=arc-20220608; t=1796491890;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XKI7YVIm0fKzileXe8CYxdk/Y1a/LwMDpB2s7YQPA5w=;
-	b=hXTAn4HuPU4hz496wZ9KWq9QPMHOwIJ9PQBxOwUSLJvq0h2euIgxvuol2FhZ8n3/aTo2oU
-	7FYBxP2mqBTaE1zWXNiw3k0pQpPdKKLKJYG4MsVt4xkT2rbX1ovCBWzhkypw8hVvHauZVc
-	75t+sWdVHgirYQ8Z+uGAWi+iNq8dsio=
+	bh=kKmLY2vu8qGrZ9qR59dlHivFdqfTmV0WFLCVrV1m+yo=;
+	b=2Sxgf64dPt80/sKDsAgrZAfcZCnoRoZVQ78pdCk3D4YXbgrOkucb1vLtXea2qDxues4l43
+	zno1OgDpfuUPiJfutiGnOZPyPxy6yNd8A17WtVZqWd+Y+xs58Qdb2Lbsoebx4xPWo59Tf9
+	AWd5Oi6H2XQ4uhQ5s89upGbUAA0BYwE=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IPc+HoFI;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Asc6i5ed;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 00901612D1;
-	Sat,  5 Dec 2026 17:30:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE17A1F0092B;
-	Sat,  5 Dec 2026 17:29:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B5740601D5;
+	Sat,  5 Dec 2026 17:31:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964961F00936;
+	Sat,  5 Dec 2026 17:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796491823;
-	bh=XKI7YVIm0fKzileXe8CYxdk/Y1a/LwMDpB2s7YQPA5w=;
+	s=k20260515; t=1796491889;
+	bh=kKmLY2vu8qGrZ9qR59dlHivFdqfTmV0WFLCVrV1m+yo=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=IPc+HoFI/bckpz8D+K8H5Vpv8vou3y3+nHPRFMVEdjivScWESOtjVlXu3HC4lAhUO
-	 XlFUHRaZT8gbJpRPtr53YbUoR5T/mShd7sBFcD0PnQOtpvWA78zRuMFVJS8FEdektC
-	 bME4yoYJzWYb2Bt0fpNL9NArfGi2kKm3k5lORTr/KwQzYfrs8zWqSen1oKpEC2HP99
-	 IyFIpvsF/sylsqUJYH5N+OL4I/oAFwF7Gx+xUibiwgFm6HQJYnqdhG+FKMrO8boZlb
-	 It6zZT8OIYce+2ttJdsPQOBYRWGhgaqA0QT+LkbFRxKLXpFLgQnj3HXFVYCiHy1Jzd
-	 bQedXpvr0qv0g==
+	b=Asc6i5edAC06qZ47JXjaeWTzJZSLRWqxsf7Rc9V8YmIj6w+s7Hb4HlFQIZgaKFE8g
+	 poJor0P3kmP/PqlR97PGrHpI4h5Lvtl5eL2/PWi57voYxJo2cv3X9MDstO9oWdM3Y/
+	 f371GW2ocQcAqExvxg3uxafKSI7m+y0hS2ievgPqVdCqHlkbTRT2+K3i9Vnw610tna
+	 0CU/vNEAy3XYOUE1zwz8mWQwzmNY1BJTpidQQtuGJGxR2aVn/4jNnukQ9Yl+UEq8Ud
+	 cD6Ey+NiQYeU5hAY6iGx9yxiuGXNb+/ycA3Uyn1zU/VKMT2Juvn6Ha6EMA/bC5aLLV
+	 BkKVa+/7Y4stg==
 From: David Hildenbrand <david@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
@@ -114,25 +114,25 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649179747.9863.1331480738838264926.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:29:57 +0100
+Message-Id: <179649186425.10545.9689256336680301288.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:31:04 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6DAA82000C
-X-Stat-Signature: tq5fcpst6iumddicgifq3kn9uqkazcg4
+X-Stat-Signature: dcujtdypc36d4wbyhqthznuyo4mxt8cq
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796491824-866271
-X-HE-Meta: U2FsdGVkX1+HOIBHBMdNLGi/TvP5Q0GYohLoj/mOnBP+aHJES3nNgDMmvTa4gLvLNX3JHoCv8mZJYQGWWPdRU996PO37nqlcbdyL3VkOI1hJxkRAbjaG+B6+1LWT5keR0GY6C9nB7ZwleEGbvnwve8I7Z+IdWuT7qXLMFC4mHzsr5aiRb+YGUEqGBbcDQh30bS9P1AWLI3Qb5ivNETR3+c23YZwaVqc/zokf5QgoSJE1hG1NxmfE+sovtF5G7b4oQSVXxPyvEnsRD+V2u0A6kCdmly+HJIraWPcsjO2mv35ZoJ4y+fm7tbF1lQMkYK+SYOfWIGo3Sp1ELDd9JBoSyunao5p+Ng2E+atoRDa0Q8x/BAV6kHk4YUONLPeqLJyX7UkeTD7LYEDoEKby8u0yHze5Cb+ikBBPOwNH7zE3fp8K8ngWl/dIDkRAbU2TTc2zsc8Pt47Ye4IMI7p88yrVG5Q2eRBgKRxhRPw537KSBT0saqHXJKDTpZoUeSimyqcYATLRXWvjbK8xsek2E1QvD+dUspc5j2qhO+d0YXWdXRnB9rl88MPyp2OIyK1d5ybFwXoUHtfCSCae79bdlope/VYdh5AtFzYd+MHSlbpqqlMoiv2KvWud5gq5AJy3ToopmVxH6/Cy48MPfKcSi3y+pbDdueO1nPP/AkKeo5x5LH+UbbPDEhhCBdLU7pgOc2c5cCheIbQmHbNr/RYEmZXRODaNEgyExS5i254daObBJu3vLPtqOlWePmawKp3ZWC3gcw5+g+pzNetFfaWpz474Rm7oo24zn1j3aQtU1Kumsr/nfYRb3kDH+3HuOZmtLrU3NO4wSWBLmLdIr0WRa9Gw8sdF8Lm/gHodvH1zmjunUzOtPkohJAO1zkLriCVM71hXTJwL/sU+I1IoeTiTF3MNYNBqLBCFSDXGkNCZFQM/FBpu6sXRuzotr4I2f0bE8XUahVRkG5kXXAg47KqevHk
- uHxYdMLx
- aThJjVZ7orsSqagUCHQYOkuTHciG+gZjyAf8wTmiSSSq19K9NM8nslJG/oULCjNXe7ECsJLmsipiamC+Y8C555KBHPitgtScztqR82WxCpKNnSci8YXj8eoC3iMvy0jDcR7SbaLZPJbdcm4ZcSa3FIGdTBJJoiXrTNpXNYDqyxVZ8EcSITrq6S+UGCo6dBOODeAbqXYU/MzKq5IQ6BT/J02eIbwM+G3j/zQrPNoWA9eYOVBSJ2R+IDrUW912FoGLPxQB5e9DbLfEGbMOhfDZU6KnozhdwJdiVo5Mf31rsjH+0p0M22YwNPp1OIm8vhJmCrwrhkynRpItu+ynFwuXCS/Ro5cBW2uB6Bx0ujJiThkrLk5MnfL51aUOeFuZoDlVwJrnbid+uuQL1UgXvtLIhI2CaakSbw6LHuMlBDo5w89OtvZg0vgRCuhwON34iB063k9oOgbRzMEoPQ71rzskHGUtbqASQg8AOPR+2XRESBh5s1GT84oLRuAIN45w78uv9oLxd/C3EN1PNNXXyiILPpWM8oF918L0eAqJzbSeFbuOGS238DqOmAn8FUG7J5P8OS9oQR6NZT4J0ouw=
+X-Rspamd-Queue-Id: 40D5D140007
+X-HE-Tag: 1796491890-912088
+X-HE-Meta: U2FsdGVkX1/r1zFAwgW7p+DGpkeVovBdPtq7mWX12K7SzonfvrbKsjo2KH+0rIFDUjqaqDhp8TpohrMjrbfjXE/dzXQS9Irpkrbp3xBM0+CEBurrW5QNCM5KqX9pI+qfBwxo0o02EajSP0EvENqMw5l+KM2uTMa+WDww+7/ygm3/cjmP5R2LASun6IuKdeVZkQNaDZs20S2gWuHBFoehV0nOjkO0z8KRc9tA9QHiTMBjgO9+VAah43bj5taZV10de1k1O9Xu9x3KCBxg70u+Gp5palkz8oELUwe4kAlPGZfVppYA6AX9YzxwIlqBkEozMw/bD2QnCZKAiH+R6KeWaFnuYfegT245cv1FGdv1SRHvW74CXd3WRBAMu7Mgu+Sw/rPPzqFWyXy+taY63cZU+uxX4O7ibbm4PFuVp53KJeUsd67r6ZGjz5vk/ZZA8myLHBO4euTusrDd4K8AxCCf6SnUlYXq3NOtLkEBIMhHhe2pYd5TLzGoZ2xn3T9e3xNzbNpOnLnA0b96WTyQCemAe1u3AIFiqbHlm1aUp7P5nFHkvsOlaz2H5xxivcXzWACAPjhIDszUJ4xF7kygRJMao9OlQ1ufWnhSmel2nqDi6eqF1NGIUyMwFGj0ZbikexKZe1SDf0j5UzeqFHRDYn/TMIdvy0I7QDJgxTLusvJ5qLuLWTOrWv+HUEBBumzOrbacMLaBQ221m+mHLqj3EOcqL1RpogxR/hgh5TLM1PF5ZpuXBht5Jz8SjhgN/ezBmggSxkqNtsVvJM282OVh9QEj/fXMuexXaiP07VpA2lG8e97e9BAVBeFlUN0a3niXk3TTocw+VhzS6okqyQXUXK6JPYaSdpnQPJw/i6a7e/+dC58gqju1ajYpAFemdvXiPOG6102MX+YNXAvc5bQCsvuOcItHDPhFpMA+qJ1rsS3fahiNtwBbL/AqOjWxlgV755CFBs/+PyWd0ms7N7fmndo
+ eHb2y6xj
+ JQz74cxREi7ly+531niispuNV1J9G1oFJoeHOf//izSD8C460jf2wjdjNDaeHzJF3ENyV6qj2IH4dK4N9r6LdEfDV0r2CZ1Gr6VJKDL1g71H3jlTGmHJFSmfjjzVHvjbgYmIa/FPbOEXwUyxGvJdIXDBPRltlB6ydpuZVgQlVQmf49bSBcvhqwiXlSTUC63Oh1cit0xGhf/eJwdK1QfrS3XmL2nWXcnprIwie7fvbvGNSKWD8MtIeoxy/qzK7mMGkA7+9KCsFQlVGAJtYm3lBX2jKn525FokY9Xy4lfhaqFIeQnF83wQDqgbypWIIACUgM1WlFWqhz3HSHKuMsAR+ITb7dN7pdCe9Ospin3H6bcbV2Qeo/aRMJGs1mOAEnyyJs6kJLcgFkI7plXUiMO8hkqWhESXJShnxfXhXj0/qZo0mEa1GlG5G7eGvPtVV6jL+em8UmGPROz26/ci/qI5O820UWsPQzN5Ybu4k4+R2YTSNDYHm20h0mYdjqLlDfLq9TAIaE+jlfhygwZRpYgg9aK5HOgKmTxXHuD+wjt2gDIo9Wnly3DwBfMqcZICgXlTFWnNJMH4OnXkr8aE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,7 +154,7 @@ On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
 Applied, thanks!
 
 tree: mm/core.git
-branch: core-7.5.misc
+branch: gup-7.5.misc
 
 Applied patches will appear soon in mm-next, followed by linux-next.
 
@@ -169,12 +169,8 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. Further, this is not a guarantee that the
 patches will go upstream. If in doubt, please check the listed branch.
 
-[16/31] mm/memory: don't clear a PUD leaf as bad in a zap
-        https://git.kernel.org/mm/core/c/e3a34863
-[17/31] mm/memory: drop the swap device ref before do_wp_page()
-        https://git.kernel.org/mm/core/c/4123607a
-[18/31] mm: consistently check MMF_UNSTABLE when populating in CoW mappings
-        https://git.kernel.org/mm/core/c/7770a483
+[19/31] mm/gup: check for fatal signals in memfd_pin_folios()
+        https://git.kernel.org/mm/core/c/b22999fa
 
 -- 
 Cheers,
