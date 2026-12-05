@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F2C8606A33B
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:17:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6D59606A337
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:18:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HE5EfmTL
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfoq59mh
 Received: by kanga.kvack.org (Postfix)
-	id 4759F6B05BE; Fri,  4 Dec 2026 23:17:55 -0500 (EST)
+	id C16676B05C0; Fri,  4 Dec 2026 23:18:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 424C06B05BF; Fri,  4 Dec 2026 23:17:55 -0500 (EST)
+	id BC6946B05C1; Fri,  4 Dec 2026 23:18:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 314526B05C0; Fri,  4 Dec 2026 23:17:55 -0500 (EST)
+	id AB6956B05C2; Fri,  4 Dec 2026 23:18:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 00F7B6B05BE
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:17:54 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7A7D8A80D3
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:17:54 +0000 (UTC)
-X-FDA: 85508621268.19.E80DBEF
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6F7A56B05C0
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:18:03 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id E40E816020C
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:18:02 +0000 (UTC)
+X-FDA: 85508621604.16.15E12DE
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id DDBC540007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:17:52 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=HE5EfmTL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	by imf31.hostedemail.com (Postfix) with ESMTP id 4D9B220005
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:18:01 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=Tfoq59mh;
+	spf=pass (imf31.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796444273;
-	b=XT08x4xzc6SK+9xMYRl//xKf2Tg+MM3/B3So6hfTWhsYiClcRzWApPVKqjsYcbgggX7KjJ
-	8URg3MOk6mzmq1G8Vxha7WNuOhinFjniu89IPGeVj/zNf3GFvqN9kLlfZHoeVLGEyaSNiU
-	xjDSfq8qnXnqXrn5ospNlhsrttHDL+w=
+	t=1796444281;
+	b=W1LNuF93D5guQs6Eklnn3W6fLsFqGixC9tthKeAdZ2IM5ebYMB11YAA4qJ+o72LviKlBae
+	DEV2IjkHrnJyET2Ome5qasQF2eLxB9uO46QzPJXemINM0idZ2GCRruk10QNNq316rLiIKW
+	6ywKQvaFphQPGUnvnFGNetdDi92v74Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796444273;
+	s=arc-20220608; t=1796444281;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
-	b=3U6gUtyLZ/vFnQwMZcyH2hiZQWJuKATNRfPyyhTPacI29RC37etqBjU1QJzxrH3CDIy80B
-	kGUGPyrIdZJJiR3QKDomVoD1s2/pVV0lxjLDs43njvL9HTEws5C6aCJRKJuOKLlzYoBT1s
-	/wBhMMOstA0f5jFsBGM1thAey8Fixuo=
+	bh=CBR7cmpSZe+4C8WanB3ylFhIK70LcJSS9Bp9S6CrBgs=;
+	b=IF3ifknBwWz4R8zx6c+DD5QCue3yxmVKxMiCWdo/oFeznhmPWitclWqXI3o7nwHHSKxKD1
+	Tt5mqyb3ENpcEQPeYl5S7dCOcGC5ZoWOCyi8yCm4VPx8xZs7gjuEn/TEAgBt9we9OGrcQ4
+	Bm5kuUTG1SIK3iXiocu71cIXNzb3PHc=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=HE5EfmTL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	imf31.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=Tfoq59mh;
+	spf=pass (imf31.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0F1BC460B6;
-	Sat,  5 Dec 2026 04:17:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC4F1F0092B;
-	Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7EBDC46192;
+	Sat,  5 Dec 2026 04:18:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41261F0092B;
+	Sat,  5 Dec 2026 04:17:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444271;
-	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
+	s=k20260515; t=1796444280;
+	bh=CBR7cmpSZe+4C8WanB3ylFhIK70LcJSS9Bp9S6CrBgs=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=HE5EfmTLKOWCz7LIWGBLG+PbR9KUmuhn0I7++vlzEtKkQgkiozBiMuFWWXBRVOvsA
-	 Nbc5inmSAZl97QP8YakP15D7BTcdYgJ7LnhAj4zhKSeDmAiAruzcqf/wNl8+4Zz4Ay
-	 JBM4/oaafFeYzBziojKAhjY7szEQTQrXLbS1bkoquTi4GzPkcMa90LI5PY24PRO7zX
-	 VgK8BuR4JxtzxSouI0gN7DSYJxwulPtN5LVOR0vt+cI6EvRRWhI/e0lhLauGV7aQ0z
-	 N2b3wGyqkJ2kkxqwFq2OXRHvPh34+f3A3rrKoIvrz4r5OQli1Bb9AeKime8hqlGstH
-	 OgSGfU67/sf1Q==
-Content-Type: multipart/mixed; boundary="===============4011792300157996071=="
+	b=Tfoq59mhgX1FqPdXb3qAcLJLzHFlfioGSYl/Mn9qwXiMW8JUcnO8LNe1UJK4Ygb5H
+	 XU4J1IBm7mEOdgXmp1uwnKKM7kJLVPPY481/tk9t4d2MmlAGgrbgld5ngOBRivbYCP
+	 Bzd5ag4vhWoNs1BXiU3zHdX9Rm2Nl9Tgl6lKcq1aJ+F2D8Myr64MmSim2eWSp6Z+wG
+	 arlstnEQ+fpxg9tALqFtz+4rrpMeSUXmm4e87Bu89vcXF43K69NRS4akRUwPlOlaKA
+	 /rJFlmb2oq/2CX0CfOeDZ+iJa/HQ98EZEBT5MmcZb60fleY4gryhrNna70i66gaujq
+	 /z4BaX6kv0rVA==
+Content-Type: multipart/mixed; boundary="===============4470185223046592373=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <6a55c0f79ed188a3985b11f045ec7ca42736572ebea2162ff840a903d4d20fbc@mail.kernel.org>
-In-Reply-To: <20261205032633.1702772-19-jarkko@kernel.org>
-References: <20261205032633.1702772-19-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v10 18/28] fork: Support CLONE_INTO_RUN in clone3()
+Message-Id: <409d00cec4a381e756a288c072ade69099b5dc5163569ff98ba5c597e13a2578@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-20-jarkko@kernel.org>
+References: <20261205032633.1702772-20-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 19/28] fs: Support FSCONFIG_SET_RUN in fsconfig()
 From: bot+bpf-ci@kernel.org
 To: jarkko@kernel.org,fsdevel@vger.kernel.org
 Cc: jarkko@kernel.org, bpf@vger.kernel.org,
@@ -101,19 +101,19 @@ Cc: jarkko@kernel.org, bpf@vger.kernel.org,
 	ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
 	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev,
 	mason@kernel.org, ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
-X-Stat-Signature: 1u9t38sp45pi5tq9r4pinekboriua6ue
+Date: Sat,  5 Dec 2026 04:17:53 +0000 (UTC)
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 4D9B220005
+X-Rspam-User:
+X-Stat-Signature: pjcyziadggfqfw8o1nxbwa8hnt186b6y
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: DDBC540007
-X-HE-Tag: 1796444272-536289
-X-HE-Meta: U2FsdGVkX18BWyDNHIHQFg8X4ZbN6JWvznBnMBJ3I2rImI9ItdHscL2wJt1M1cTQVwOhsnovX4WekoHjzS9LBPMhT33Yu0q313r/05Nw9lbiU4/YXQYRKWsCYGb1lqxuY+/4ANw9aUUJLGnok1DxIov6AY05onwjFybNBNGOZMY2yRXjgu+UEKSjlSyT/Wort48WxGo89LFU6D7ljG1/U4Znc1mVLUwola0v1s/H0mEq7bdlPVZra5ozEbopXlyGra3DK2sEeObPivsoIwpe8b+XLBwSmKYHQuyzN6PZnSy3PhCwaDAq7qqmkn8hoWP8fP8XHN5khu2DncKDvLpzKFDpSeGarpGK9wiqI/+XJfeJseKDEgkItlHLH/H6fSQSQAkUMy7aIjl59cY44BG4rGqPGYY5ssyyYFF+rTMQ5ylhT2kAhfzVF8ZWxqPvyC+UoY5E5ro4Ke+JJykoi4REP0TW/UGV4q4hbM670ijaTHqsY5jxSf3dFTPgNJ9E8QaBUxaIteNaA8znj924O4OkX52d3Zo0FEkA/n7+8TfFPtAR6jWOP7SaYw63t0cfsFjJQq/07LdHU6npM/ykK2IfoXZ1BJiHvWXIJiNveMxNgI3OC9FJS2Y+N65C2dn1W+zpempp5I1UWzNCy7/mfdQsxp9UOLhNxIk74UqjQyrq6m2DQP8c+qwNchYqgZBcGuMfe/HoZS/UTXTZQRTarZx2r/HmUIq72Ld5ZlGJLQBwT9jVYyZOo+tZsQaL1e/AOLmyY5mSbu2XmHgODTQDJTEl9c7O4OqWNGwXi/OkxTIEj4T5VX8Njmjdgcu4+y2mv1OuNOQG/vrk0LDn6sgiwAOdANelQSXUPgYpyxhrnKtvmyMPLMvZ4dNQwWsXXe3jQAeWIl/UDkjha5xvLQyE58IjosYr17NrHRvHh8znCy0q1i2w19pI4co+xNW3uEZA53HC1sgPvipw+RxQgPKN1Ok
- B89uR825
- qFGGQ5fSuty9DiAPVFGTwt+B7u79bA8UpGLra9qluD+mpQIJtGvcymJ+LH9C1xYQf9qzYKO87Y2IceGy2uEJxQGNvrI3KvUIAtTb5kJYP071hDfQ50mZDQj6/POBwMDexF+knsu/OvyO3qujfpCcu75m0JUtrRCoCz0UwU+ySXP/1o+QaJ0ZP0ElBdQzNw78ngrgSZ/U8zJbkDI02+LXRSXBfNbnoNIRKC5rTvpTFfy6vFPuGm55EnVFZ2B1BvSpnzy0QLjkwvz2Re3e13E87adH7EPxyPGvELlk5J9Yuarxzugrg6XCQB8At85hMGsqvCiscYXywT4xRp+QkQqtCbGcdjsMM+vUMiUEYieO8ZKx80rYKy7fnVOkKMNoUrsyIst3aAIi867Vz4qLp5kE7RNq34vM6zftmW11hhFansr8xRQ4Ss25GwmfjxvYoJ2Lls59VvxXckoz6dP0ALS0P7IRwvOcH53salQXyGfQJx4uPtQXnB9BMC3jgfG75ekheynY/wCRnWmpzNQjHtbN+sbHT2WU8F7iAyGZ6wcYkp9Kb6ECcMsDzs0oBqIR/ZpFobaied2xiBwpeWQfARO0ai/6BlECFhODXHmFfApDM1GXcrGA4aQdgSxSU5LxT+kuEwNeSBhiTbEvLQS8boIt1+NOCcvi+sqL6b6d/+cVFVN4xX8BAGImieR3zxK1vLvGmD/aCLnmSNm/uskNq2DRgQCAkOthu8UjEXECb0Bc5Ww18OIU=
+X-HE-Tag: 1796444281-110164
+X-HE-Meta: U2FsdGVkX1+HUgYyJYG/Xz7q0paAsWGTm7kC7odQ9iTN6JIHdDrqm2WXtwVMXntGKRIi+s+LSKYWVT9puvOEBvoWPUlYju9zKREAA7qRS0sv6jNtD6ufCBfQ5+/YsSyQuyh9vNx3oTTqP7KLdtfnMIHqklxDdEA1ZOcDyKATvmnYO3BtlKu/lqTyeHbQE2QvCeTjns4sPz9NTxWM0is9gj/uUbEhFbL7ogy5NlbQUObXpuhXmMMYKcgB8XSpvUaTZhrs9A6eivKkfWTcCIcw2q21bwDp5U3//Sd2XxbQGutliK6MG82ME4NOaxbDi2sZGrt1mcbbB0M3HVFBHZj5Z//QCQP2ZrqFFBqe3f2ulNEfHZijuPBmSLmiSI5XV9Ld0lUWSvJCJLRIo/UDw7xAntbM4G9mGPsoIoaolq0SU2rHJLJPgGkpZ34feFDyImr+gewXDh9ifPpHfeHl0khhz9aezNcgWN1I0RiyPMNJqUrAV7Z3hpS6QI4ku8Ga3LHZ0pVMN/5jEveHTsw5bQyvkmG9YiiSU9VwkoSld27EuRNelrR4ebDNlt84FgBypcjlkMdxlH4aMR2daY96A4ygIJKxGXYCrviikimTV6CmXGdMDewkerFRybu7y6Tj5erpttulLw9ZSKqIFKoeauSN4NOYEQacCtzMxuhL4qqnhJVFV+SB9RjWkzmNCLvrED7kMjcSKEvYtZaoIvy6ro1oeg6V5tpshW8Mz9VAS4/3VTxYu/hsWhZq+dlouAIQiGrbu0/BKay9HpLQ6Hqgu41PoJHql2CGqIRiWHJW8e7KASvPRZm9B95hAXOT+0LlB9hZO+g8pVhKxyfJIpwD5GE4cY13n987QFlSpgK/loaWo/7hDFwDKqIewG7vDWeyVqx5bBUB1zMvvQn5Lr/ShQ6NTRnvA5/j5yKgfRS/2oaOT5KaihIIWZ04CEQgF1wdFK+EjPeSli4yrfNVExTyDyZ
+ G7w3InxF
+ P8DiTy/MgyaBaI8yV05u4Uq+NzA+XxNY9VIkvQcgik4xUd23AlZJ9kLz3Mi8Ky76BUly3bXWLQ5G3KA63NmwAHcDCiulX5nsaxvog2bVPpuGkZ5k+KRoVGBDb/Uxbs0CQt9pho5bYdD5IYlwJbYCBvd1EiroL5acvd8F5zpmN03kXrjSDwO/FNA4DGJ8Iv/oJjYom7o3DLzjr0191iNO0/Qf5sRVDdsTaEi6iFD0adHth+2nvYFWM8CYvbcJsgf3HrOXuJpi1PiSbg5WgGDgotuETbL+OQ6i80MGTD48gEiiedF66q5V27yE2qwH8KukEaggNOGvq7qxDimkEXIwCOhE4e5x1FJhblQc7KgK+2wuswJw2B1igT3qYLyi6txugwGoX6VYATzrcweFaAiHBrgyLJemaS+DHjqMQg9VW76FiIheH0wPNSPTbKhiB3qMCPwPWvnIpSzkmFUOnO90t/2GOCCA/osLKv0cglaivYS9JfneWb9CBa5MeF4glRo3XGlu4TTVJ/lXZG4alpHWENpc+UHq3BW0AhDBk7+i1/81woF4ZMP+w+wHjLNaDURa66vtkAy5wTRZBl4pdPOBGrm/CMBIG5yCQ5W+DG5Xl9loqvX9IUfoaWKJApEPT2BLr7oBcLekWrNT5xFnPt5VJcYeBRTNE/ZbyqTUGAJzzPg6a5dZ/pOFVlRsd2EQ+dtn+hOep99K0rb/2vyMUOXhS1yPzPkbZXuV7uAFehYSFc4a114Y=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,50 +122,118 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4011792300157996071==
+--===============4470185223046592373==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> fork: Support CLONE_INTO_RUN in clone3()
+> fs: Support FSCONFIG_SET_RUN in fsconfig()
 
-TL;DR: Design/cleanup question, not a bug: new pid_ns_is_adding() in fork.c
-duplicates runfd_pidns_alive() and the loop in alloc_pid(), differing in
-READ_ONCE() and init_pid_ns handling. Could they share one helper?
+TL;DR:
+- devpts ptmx may be owned by an unmapped host uid for run-bound mounts,
+  possibly making /dev/pts/ptmx unusable in the run
+- FS_RUN_MOUNT comment omits that it allows fsopen() by callers failing
+  may_mount()
 
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
+> diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
+> index bd1e8eb26edb..814eed794da7 100644
+> --- a/fs/devpts/inode.c
+> +++ b/fs/devpts/inode.c
 
 [ ... ]
 
-> @@ -2019,6 +2035,17 @@ static bool need_futex_hash_allocate_default(u64 clone_flags)
->  	return clone_flags & CLONE_VM;
->  }
->  
-> +static bool pid_ns_is_adding(const struct pid *pid)
-> +{
-> +	int i;
-> +
-> +	for (i = pid->level; i >= 0; i--) {
-> +		if (unlikely(!(pid->numbers[i].ns->pid_allocated & PIDNS_ADDING)))
-> +			return false;
-> +	}
-> +	return true;
-> +}
-> +
+> @@ -457,7 +463,7 @@ static struct file_system_type devpts_fs_type = {
+>  	.init_fs_context = devpts_init_fs_context,
+>  	.parameters	= devpts_param_specs,
+>  	.kill_sb	= devpts_kill_sb,
+> -	.fs_flags	= FS_USERNS_MOUNT,
+> +	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT,
+>  };
 
-This isn't a bug, but this helper answers the same question as
-runfd_pidns_alive() in kernel/runfd.c, which walks pid_ns->parent using
-READ_ONCE() and stops before init_pid_ns.  alloc_pid() in kernel/pid.c also
-has an open-coded copy of the same loop:
+With FS_RUN_MOUNT set here, a manager outside the run's user namespace can
+now reach devpts_fill_super() and mknod_ptmx() for a run-bound context:
 
-    for (upid = pid->numbers + ns->level; upid >= pid->numbers; --upid)
-        if (unlikely(!(upid->ns->pid_allocated & PIDNS_ADDING)))
+fsconfig(FSCONFIG_SET_RUN)
+fsconfig(FSCONFIG_CMD_CREATE)
+  vfs_get_tree()
+    devpts_get_tree()
+      get_tree_nodev()
+        devpts_fill_super()
+          mknod_ptmx()
 
-Could these share one helper in kernel/pid.c or pid_namespace.h?  Or is
-there a reason they differ in READ_ONCE() use and in whether init_pid_ns is
-checked?
+In mknod_ptmx() the owner of the ptmx inode comes from the current task:
+
+	kuid_t ptmx_uid = current_fsuid();
+	kgid_t ptmx_gid = current_fsgid();
+	...
+	inode->i_uid = ptmx_uid;
+	inode->i_gid = ptmx_gid;
+
+Here current is the manager, not a task inside fc->user_ns.  If the manager
+is host root (kuid 0) and the run maps 0..65535 to 100000..165535, the ptmx
+node of a superblock with s_user_ns set to the run's user namespace ends up
+owned by kuid 0 / kgid 0, which is not mapped in s_user_ns.
+
+With the default DEVPTS_DEFAULT_PTMX_MODE (0000), can any task in the run
+still open /dev/pts/ptmx?  generic_permission() denies by mode, and
+capable_wrt_inode_uidgid(CAP_DAC_OVERRIDE) should fail because
+privileged_wrt_inode_uidgid() requires the inode uid/gid to be mapped in the
+caller's namespace.  chmod looks like it fails the same way, since
+inode_owner_or_capable() needs the mapping for CAP_FOWNER.  Only a remount
+with ptmxmode= appears to recover it.
+
+This also seems inconsistent with the kuid_has_mapping(fc->user_ns, ...) and
+kgid_has_mapping(fc->user_ns, ...) checks this patch adds to
+devpts_parse_param(), which keep explicit uid=/gid= options from giving the
+instance an owner that is unmapped in fc->user_ns.  The implicit owner taken
+from current is neither checked nor remapped.
+
+The commit message says fc->cred is refreshed for the run binding, but
+mknod_ptmx() does not use fc->cred.
+
+Should the owner be derived from fc->user_ns when fc->run_bound is set, for
+example make_kuid(fc->user_ns, 0) and make_kgid(fc->user_ns, 0), or should
+an unmapped owner be rejected?
+
+[ ... ]
+
+> diff --git a/include/linux/fs.h b/include/linux/fs.h
+> index 5b3a100aba77..91479495b49e 100644
+> --- a/include/linux/fs.h
+> +++ b/include/linux/fs.h
+> @@ -2306,6 +2306,7 @@ struct file_system_type {
+>  #define FS_USERNS_MOUNT_RESTRICTED 512	/* Restrict mount in userns if not already visible */
+>  #define FS_USERNS_DELEGATABLE	1024	/* Can be mounted inside userns from outside */
+>  #define FS_DISALLOW_NOTIFY	2048	/* No fsnotify marks on its objects */
+> +#define FS_RUN_MOUNT	4096	/* Supports FSCONFIG_SET_RUN */
+>  #define FS_RENAME_DOES_D_MOVE	32768	/* FS will handle d_move() during rename() internally. */
+
+Does this comment describe the whole effect of the flag?  In sys_fsopen() it
+is what lets a caller that fails may_mount() open the filesystem at all:
+
+	priv = may_mount();
+	if (!priv && !IS_ENABLED(CONFIG_RUNFD))
+		return -EPERM;
+	...
+	if (!priv && !(fs_type->fs_flags & FS_RUN_MOUNT)) {
+		put_filesystem(fs_type);
+		return -EPERM;
+	}
+
+The flag is also not required for FSCONFIG_SET_RUN itself, since
+fsconfig_set_run() accepts either flag:
+
+	if (!(fc->fs_type->fs_flags &
+	      (FS_RUN_MOUNT | FS_USERNS_DELEGATABLE)))
+		return -EOPNOTSUPP;
+
+A filesystem with only FS_USERNS_DELEGATABLE (bpf, nfs, nfs4) therefore
+supports FSCONFIG_SET_RUN without FS_RUN_MOUNT, while a filesystem that sets
+FS_RUN_MOUNT because it "supports FSCONFIG_SET_RUN" also lets any user
+fsopen() it when CONFIG_RUNFD=y.
+
+Could the comment (and the new mount_api.rst text) say that FS_RUN_MOUNT
+permits fsopen() by callers that fail may_mount()?
 
 
 ---
@@ -173,5 +241,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
---===============4011792300157996071==--
+--===============4470185223046592373==--
 
