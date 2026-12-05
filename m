@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F0E9606A332
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 10:56:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20767606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 10:56:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYwttZKl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i+DBJX6y
 Received: by kanga.kvack.org (Postfix)
-	id 42A8D6B05B3; Sat,  5 Dec 2026 05:56:08 -0500 (EST)
+	id 032716B05B5; Sat,  5 Dec 2026 05:56:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 38C8E6B05B4; Sat,  5 Dec 2026 05:56:08 -0500 (EST)
+	id 00A046B05B6; Sat,  5 Dec 2026 05:56:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2A2256B05B5; Sat,  5 Dec 2026 05:56:08 -0500 (EST)
+	id E62AA6B05B7; Sat,  5 Dec 2026 05:56:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 00AC86B05B3
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:56:07 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E2293140320
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:56:05 +0000 (UTC)
-X-FDA: 85509624690.06.876666D
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 0DAB2A000B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:56:03 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=tYwttZKl;
-	spf=pass (imf25.hostedemail.com: domain of hang.zhengyang1010@gmail.com designates 74.125.82.172 as permitted sender) smtp.mailfrom=hang.zhengyang1010@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 6BA996B05B5
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:56:13 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id B726CC03A9
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:56:12 +0000 (UTC)
+X-FDA: 85509624984.11.604BAB9
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	by imf09.hostedemail.com (Postfix) with ESMTP id D8B5A140005
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:56:10 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=i+DBJX6y;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf09.hostedemail.com: domain of hang.zhengyang1010@gmail.com designates 74.125.82.173 as permitted sender) smtp.mailfrom=hang.zhengyang1010@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796468164;
-	b=uQ2a+FT1FqHTtdfgNt7e5c0VSeqpHsKEEy46L7svnYQhFbkc9vsiUUW/VMUqhJf9TnVFw9
-	ap8WMs+z4LknMBHuzgF+gOuEJLSQkltuwohYE1ytc5fm+2zHcfhcS4ZSBmF5A2aVr6w24q
-	ntYrwCfTPPpns17aK/JO8cO3tk5qizA=
+	t=1796468171;
+	b=EnRudvE9V5JBfLuMdqBeTB5eTx6RTwLDPm/dOZmceeAOHm0u8jZilwoM0T0Z90MmTaYjYB
+	yg0EgrijBujM35ziZEpc0lyep+kkAMOpHJuBSXtcLwJ9V/vaoUh66O4EYv0363v4NI4PXJ
+	SoMbq3IKIDWZxM49LRH0DmjPcNQf+Ng=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796468164;
+	s=arc-20220608; t=1796468171;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3Hs7U08ZcaupYbwa9fWI3NR6GgMTI2YZnEuZNy7TPuY=;
-	b=xXmoCnMfJz8SNjnDtUMaCjxAECfFdxMHPzN+thG8qja/lskvMD+p36S5sIVc9KgNXrlk0s
-	tQU7vPvyVVfaUdpIQO3mo0VL088FQT0zpEynsMyVncNq2klxvyyoNEaugkhIP+6D72AnP9
-	+GcPkb66HB0cFkWeysidXxVrBjmjxBY=
+	bh=c+qPcdwsYXYfNrEu361cSXqSQZmeWb7tJ/ZYCvhYYa0=;
+	b=8O1NR5vc87jgvpDcB3/MYc0JocZ86LjTgfJhhxtwQKG0VOvUp4N82BtWqoUTIf/8hDszFR
+	5AXPRCd4A+oAbjSuIM5zE0z7MXEfmJL7Fp/iTrdtzzoQJhawpCwhhaEq+CrWWpdBfBlIRA
+	thzcpRC9Yad4yRprt9f1WNGHoERn/NI=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=tYwttZKl;
-	spf=pass (imf25.hostedemail.com: domain of hang.zhengyang1010@gmail.com designates 74.125.82.172 as permitted sender) smtp.mailfrom=hang.zhengyang1010@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3874cf7625cso2239093eec.0
-        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 02:56:03 -0800 (PST)
+	imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=i+DBJX6y;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf09.hostedemail.com: domain of hang.zhengyang1010@gmail.com designates 74.125.82.173 as permitted sender) smtp.mailfrom=hang.zhengyang1010@gmail.com
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38699cf08dfso2448587eec.1
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 02:56:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796468163; x=1797072963; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796468170; x=1797072970; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Hs7U08ZcaupYbwa9fWI3NR6GgMTI2YZnEuZNy7TPuY=;
-        b=tYwttZKl4qGuQKFMzMjsGiUaQuBNydFCgbxFmbyjYmYoUK0iR8kd6aNU+d9z66N3GR
-         H89jm7GcB1dz4gZkpylkWCGr68SaemcW7RK+oAY6n5M/Wnczs/y0Z0QCSj9A97ht0Chu
-         xSJE1ZSYl3lEYSarQ6eu5aH76zQ+NKZAYrHdude8eA/KexrKxzFnNkhyFtE2vQ/iWMrR
-         1Cq+w+c2sK3d3fyOX/SPjE20eO/tk2gfxpBQq0k37ZK8fHm5N+w8A0XTp7kpKsn/e8kE
-         ZpOhCuQ7EH8IH2/dvf0ocRDBwzi7LaAx5hfGyv+meqIbxT1BF0mgVsQDrTIOyYVKbeuB
-         SItQ==
+        bh=c+qPcdwsYXYfNrEu361cSXqSQZmeWb7tJ/ZYCvhYYa0=;
+        b=i+DBJX6ylXMK2Hm3uxODtZjCZtGLodXLbmwjbGfYRaiWR0dCqZ33OX/kjDVVmDy7Rd
+         fxondqSzB2HXoqh/zJb+7YqUWeJHxN4wdhHwCmvV6Vf7+t62Y0e98pTXWDqaFE8z5lUy
+         j+EMo6iRlE2V7ou8IHBMzS43sdEAqZHK2UlHweCBCvAum0IFO84RR/x67Th6mPQhNHs4
+         iw+AK0feT8ERpwV0/glv2OzdCL98X0KRd27iP2K5FRvVMwxTCA0bFyJxgX6MQ2iGGW2W
+         eoi29WvNEQeKbdxeydGM3kddOY41G9nxHop+v6440uwrp4n2xUVwCrsFhfP3Ohwz2E3s
+         xiqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796468163; x=1797072963;
+        d=1e100.net; s=20260707; t=1796468170; x=1797072970;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Hs7U08ZcaupYbwa9fWI3NR6GgMTI2YZnEuZNy7TPuY=;
-        b=XozFa7ZFkGBmyU7RTrWIEnxdIkxG+OG2h0a0+CDZu0glylTYGyMMoYLs7xQyNHyAdW
-         ZHhJaWb56fIAuvAA7TXXu19zi54pY2sqKGoiF3ChZDTYuSLkKkokbokxe0W80fRyjCKc
-         MKh01dwjKz6UjGFQ1MvtLVzh/YdqeazAqXEi05c7u7FbdKvBtZiVezYCfUgA2YKXx6fK
-         yGhEfDJFJarkzN0SDZRjSVSpkk3NCdXKufYvoMmuZNO2PGwGk+d1i6jZWRGG3wTrvc9w
-         KHLy2mX/4GV94+qbOPLcgGYqg5QNACCVMBnqChnHWjyzJc46U6Rr0k5jXrZYOpAgWwLt
-         Qm1A==
-X-Forwarded-Encrypted: i=1; AL+hErGcu4mJW/BewMflMW5cEWivT2g3LdDrehiszFBrs1hp8lVQvFSENsQ2dqOtpXC5AsyTltkZ9Y9jFQ==@kvack.org
-X-Gm-Message-State: AB4q+uF/+ccYTbe9hXQ6JvAsZH59XZZS1pne4/NP3b/0cUqtP5LudUsg
-	Yz9Rak3rUmB9m9luWX0ww9O89qLMEFM17sq3sZWaIhtTHDCjMvbWlVn8VoVkajs8lgfSqA==
-X-Gm-Gg: AZFdTZcTJxovRZAZiS8wSPayBxoDJY7ns+3GO+JvkFzxs+JuHq+yKnsjj92SONfNzjT
-	GOPp2kjKAHHscQz0jSgLtFfa8L/5nRoDUxyryKFdNqLMdyBt7dIipfluwNACZmKNmHF5Ikh70P2
-	Cgcai+TcBMXzeQC+dXdDWPoUHuWns3oc9MXvYU/cvPlykSyJlLyqpd1LvgScAOwsHa8NKSkDKf2
-	Tb0I6z/vgIMWB5GghGFnB1pLKykX22xBSnuq0P06fYWp+QnDyuydWWXJiJIxfzMGR1BOgvm4N4x
-	NojIli1GbftdAI38ug59jvZDQ8pOuyOf4lg4R17k4nyCCI8XQ/8G1syzb2keeXkrzoMw5XrRbus
-	7G47SE+okbFtTkd8wX7hzHOopF7eyuzBl4FGo4UepWddDbKWt8dUo1lrdU/ApbUKBPUBrIuOObk
-	b13awNZhF9vEVSTSYtBFJShjPKXQouqErxKP8C1XKwgTlDozWTmbyKgHi9v9RHkdO04/mduWpfX
-	bPLwkaNBHp+CtLAm2ZMEWrCdp3CXZpe/B2PddszF2AB52VlxqZEpdloGwhRxvt5uLrO5e9mgtDz
-	CKCQkRFKDvBQLCCps4UCk8TzrKpfM+4OtvjBQgprdY7HsKVrGGX0rLmYOOS0HKOzOcgJ
-X-Received: by 2002:a05:7301:f23:b0:386:d310:4c1c with SMTP id 5a478bee46e88-3875216e25dmr4900564eec.21.1796468162668;
-        Sat, 05 Dec 2026 02:56:02 -0800 (PST)
+        bh=c+qPcdwsYXYfNrEu361cSXqSQZmeWb7tJ/ZYCvhYYa0=;
+        b=laiyqnFY/iKjhWE5HI92NOvaxdyCOl4nwqulue4x8Ebzbo4E2j6hlFPcdz4YABckSM
+         u4bPL8C7UDF+GGQVvx46qF36GtoaxDyXYDapTbpqqx0o2UHZvc4X8WfMGiQL0MfaPgjI
+         +S7fdYTczI8zMyd6tcgmec+O6QG9oEuqMpsCDeiOLFuYZXP9pve/mFtZFxdTFtU8DTj+
+         Oz4JiYE4MO6b/xcG0u2MckxQw2PSkl21B5zm3ibOAlFHv+gquEMYk8eboAUM8TizkcWx
+         y7RBr1R7sZKba/CkRgnfDn6y0fEkHLiAzNVOmUIQnj2I3poTaHzPHr4WDAjSJaT/Iunr
+         STYg==
+X-Forwarded-Encrypted: i=1; AL+hErHzfc5TjceoLA9EpxQruMSaQ6bUEpqwiDXvtClgv90WGoBTtpkV9CpsDL++7DxQp9sPODputOeXGQ==@kvack.org
+X-Gm-Message-State: AB4q+uGGZzEr0XU0PxQuAPpQ9P6BTQRi+Wm8rIssQVHM+4YEHBiPHl7L
+	B0NoUsRtGu46Jr4kF6eneOSVJmBJVPCbInclZDHScEtyi7Str7C++mSk
+X-Gm-Gg: AZFdTZdDS2cnURP0zCzQ4dH9aPT62IAQBqoacDghY9jFiCg0ts+zj9rocBZ05zCVXSU
+	S9FHy9sGjlC+R+720L7tTDBdguSx2HVFweRw9zbKLFzr8k0S8nnIiPt2H7d+eKSxoKVnlO2lTOJ
+	+xjbT6AxBepOGl4HJxWz2BRvvBkkAWAWOnqYdyIqgfJPFTK2ncSV6w5rNIlM3Lwt870z+IXITlV
+	uEr0gsRYsVeq8cqY+KrcuJlWusEFZh2WOZLvRYxjwoDG6VK4fP1hgvfl2f1dUURFWN34m5GF5xL
+	TYLA2eZXzocAZfP0I7XE69bGi5ZXRP/YAoCtX3tFki8Oo7qJsz7f0AbwvPN7DVDED8FfLN7GUYG
+	lN6mqkHvw/wImr9RIkOy8PDGRerrdc/mh0mfAFd6e4hOvwmwEFH9CQeo2nbx56K6CpgRPVipznO
+	F9pZjNeM/cJApCOrqFSkolzpNy+yDZYT1Jro2aO4e+mo0jmU5jHow6DFhBu7gAextCcjWnFpRaF
+	tYF9oOd6LeEEhuPXlBYAVYm04T8JIG7RzrNC3vo+zLhIKFx95/d45rujliS77tVhlEexk9BzrZ7
+	RBicJjYuJgIHADluLTiTuDZZoS6FhWHpATQ2h96zOtmUrxZh/+bdVQFLcN5WSvRxNw==
+X-Received: by 2002:a05:7300:7b27:b0:386:b494:8642 with SMTP id 5a478bee46e88-38762d2be7dmr1863298eec.13.1796468169404;
+        Sat, 05 Dec 2026 02:56:09 -0800 (PST)
 Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm18084565eec.26.2026.12.05.02.55.56
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm18084565eec.26.2026.12.05.02.56.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 02:56:01 -0800 (PST)
+        Sat, 05 Dec 2026 02:56:08 -0800 (PST)
 From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Kees Cook <kees@kernel.org>
@@ -116,28 +116,28 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>,
 	linux-hardening@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] exec: don't honor PT_GNU_STACK PF_X under MDWE
-Date: Sat,  5 Dec 2026 10:55:46 +0000
-Message-ID: <20261205105547.1251214-2-hang.zhengyang1010@gmail.com>
+Subject: [PATCH 2/2] selftests/mm: test exec of a PT_GNU_STACK PF_X program under MDWE
+Date: Sat,  5 Dec 2026 10:55:47 +0000
+Message-ID: <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
 References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0DAB2A000B
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 9zfji4txz3y1iwh5w4t5cu7xtmf9zy31
+X-Stat-Signature: z833uobau5g3am49fd15ej5r6hnh9rt8
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796468163-320575
-X-HE-Meta: U2FsdGVkX190HfvC6ijedsSvoZUDO+tD4vTN9j6PoHBurNq4kNI3jfl7i0TmJUUo+qU64pwVseNJ9uZBPXDMae5dJa6YwDvpbjuvsE9qZFhnNIYXSBXUzaqD+uoh+v5kiNMMsjNHbgDfqh2FmtYmlK1VpHjpaU/bTQG5zdCQDzJt9tgRZ0OlQgjlJtawiwRQgbPk9l5jb7nR+DsrcjwEYIoC0uZj5SPLHKPPeABUoMk7M7kLaX7sCAVPOzCNLCuijqjYdHOFxMcm1o2mqwFpgPMkathKvNgdoBXjwRf6OUYWSQySU0fRGGW41Z5iAoYtJPF603HGCIn9DnD0pHZpoWXH9IXm7fdmNbSTvzARxsaDI2zg7EzsAk76H8yVYA2FN4BAdBM/fSvoWXMGmVtfpgFyuuYekwpzDw6ogPjOJ2aMZ3qrJpeBqaHVvKbms+9HPvr0ISWFGrIdZg1xLMRt62lfwkIqV7c1IJKS4z5BWU2FAnsMQpt0N49KVcPwSAfBVFcohISngnZc7wvsYHtPZ6joRqBSpecCCOCbJObM+bvQ6HE0tHz4Q3bpbPsCSDLY9+ROxGDsKQKtdQTgLFjJAg3tDgmgmdk//h1euvj3jvem/G7rwC2tB6oJPPm18Hp4rZmq7OcdB3F3rAQJd8QudklXcOk1G4VgfJ7kolzw/vXJ2/H4sfRTwOtuWR05FiJSuMwSwDKo7Q3rHlKpEV/lD+OyTNaU+EdyDjdcgkmF5cFBlfmG7FvqkxNDq60X/4ybZRI4DlosVmzSd7n3p6RsHXtweBSZj0DOSc7G2Nrz1BOWBGGb5pDBJb+JWMdi9fE9hS5dnE1HqqwYEdizPrD/x/kJDXTZrxwngKS3bownZmBNMiWfL1lE0VQVBpyPcYXUfIthzVvcse3qw5xlJfVdRAVz6vGjwodnv1C7THIe5Y1tVCK5JRED3khIJPzuUPIpptlqKUGxfBDxjMvVXCA
- 7wQ9o6L8
- Eh4Ndol1Bw+18HB9tg/XY0Fk5BmgZlgcXGrzla3/qx2nFFDEeckaSmAaNIs/VjLCs43Fnn2wVrvTLqXLlGDAWd5DBfMfIWCVikvGmyy4xYSNCx8y/WRoSfifhkFJx+oXT4tqpMfql+rArYkqmo/CenNxTK/bP/gYbG3HBTYZrNNqc2L3vYWGuySvijjCEAxOOti+H06k5AU0HQpJL+Dn+erVINOkSnJ+/PEeUgvtou5Cnx7mCNuI8LRXaSP1lqtJB/0GIbKk8QKfoNbel1dZwcaqRSDdd7O0x6IMeqyCDvweozwJ2xCnC1VottkLjRk2y0CzLEqW3D1adHZFFNwBhVC/AZ6E+aKRBYhXUYIefK9ynuVNwR+Ip1Cd9H7WLU6oyH51JDTjYkQKjuwAY3NlfY9Mh7V4XYuyslKTOkqJrYpcP9okIxlDB3xabQF50c6PkVNu9P7ewEDgP7Fun1j2CuX8xd58zpZloF6pCUoMyuvRnDmUDMpgJqBkJjWsONNn7i5MtTSrSdiS4ypHVyLCKIdzXOXKvgIdvDBsf7DKrh6dTCagxxUzHwYxL7zvc+IaXbE2JnQ8PzyYnahimuluJfRkKxKPbi/YZ9N3sSqvtsGyGqI5LuH9s4SbXgitR1LbRtY/wsEX+/xfDffDHkmTSvCYpvbQhtxQD30av60xjcMeHuftv1ieFsKpDloMoi38c6iXiaGhZzLg3TuYphbYZE6qsm6NJKy/61rTWsaO49RI8oeHVSj7dZxZMy+bA+N64RdPn
+X-Rspamd-Queue-Id: D8B5A140005
+X-HE-Tag: 1796468170-702626
+X-HE-Meta: U2FsdGVkX1+MrLjY7gocEIFrUCQ9QdsT5DyGdDSvFVJ9NC1iDD4mS5EnG3MG+lhdLo4dqeFQ9SfU7Uplgy0Ny5qM5M+PRJCewp+jyHgRkPgbPk6Z3mFpYY9dZ1SKUssEnihiRENd9qTQEdalpSLPIGu0DlIf4yZX+kWmriDTqfJNAIwYsAtFOhuahrVhWeeCOsa/TkmnVM8H48tgaNvwf10rtgFF8XU1+SbgUQrJEQLsPc1o8/jZ8kEeyKiVTfbZ1vuKB05a1nY5hIzmS3hRtiWYzxNZHc0D199VvLB+/MXiFrUeEhTfIGe21nM2QzeT9RgBGE3Ue/ugHdXjT9VuO7pZe+QjrcC+1G0lnV3cEF0wI6DeJkXn/95dktIQcANNQZgDFM4ML2sxekciKLkQO5RfbVEqhuLrK4CO1xVGluahv7g+JYUh8me75TIpwsbBAvLaaq5h6n+vmpBGRHI4FGZAoaGxTFYhIrYfhqcFYfdutSqoUNl9XbQipggFef6/eRtzuFKHHbcfUWylea6Eqh9ea/AVlTgDkde5TjR4NE695PdxlX4zRRtwx2WU0V/8polxK8fN7zM2mHa5N3cHc3CqicAHBB/ahdmMnDWp2de4v13EIpsE+6u4PVfXQ/fL8c5b49tq9qs4f8ToccBrNRkpaSFbLsiSigkZXn07+/8NDP84JSG2WcLfg0/xgvc1HPyTqi5JABpAtp2EfEva1Iyiv09OO4837d/cpJCRgml4Nm3lfIdNK3f4hNFMX2xYFszzBDuWMiom+z6FvCjHzW/cCBCqxXpb0BbFo4ZkmLtGNpdVawWh6y3YpH5XJB0Z6qk6UABfCw6YOl687DG5+FrTZJuOHeiJ6ojBKCIfYsQJuWQz3zq15ESK+BLG9/YN+BCurE3if7L3zrl836GBE0qHJ47dw2WQEoQrexQZ16M/UzNbdJG5aaYfADwlow5+D81jJOQZwZs0iH7lPdu
+ 6uXBR48Y
+ vAFLS9ek86Ge+z0SeF+tESZnM2GBxdhjfxBjNBQwaZ/qpkDJmXT5SOhHKzj21xOUk9blUNUVH+93mWce6l0S9okQcuKkLmI4WfYq31hWCeFWGgGux/0XzeOhZXjRq1NAtPKFPLDQj43O/MQFNWA1EAIjIjy0UyG+BQ1oL1R7/KaK2yvDdneVy2I9WXkOdnKX4RN1wVS8H4B9MmKK28+CKFstEV42yzQJ7MmR6vqhRdsJCz8R8+9Q0GpRc5xPGdSRPt6CvskTZ74nqduSdFtfOcFrjLZWW5s48L6AxYEV5HDpUd0GXTFH5kqTyXdM81rU7GOmVWvBJlJtVKCpuWqxzmO1WXj7qVqRvLdYiSyNFWe3UFrxJ1iieekTrraCZdawo2ozZ5FF73wy5C/xo3fEiMSTujzmIOSKD9BHPnOBLrcOBDO8tbtS0EL+cKZrA2rfNjRkrRTPV17YWXegMmoOp/OZIPyOhgxdbcEDaPmkerskVfJxCJtHmjdjpJJnmV6SWBSAypDKWj+QJiPej2nZ89KObOeHk+otwWoEGPZA9wK58df7cBO3GQEqM+yY8AxfZ/RlRAJ0S2Vdn5OUwezmCTVzTCTT9Nw7g/loH0x5VdAoOIorPmaKvtQqCTW5D0GuyICVsAZu1Gjtr769WY/NYxhEjQZmMbxeFBCu8H+J19giIbP7u1V79wXeVWsWdOIPVEt3GY/WP7nD0y2v9rkWuM2GsvTFQdnvcbmkweKa3lcGPbvA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,55 +146,157 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With MDWE (PR_MDWE_REFUSE_EXEC_GAIN), mmap() and mprotect() refuse to
-make memory writable and executable, and MDWE is inherited across
-execve() by default. But a program whose PT_GNU_STACK has PF_X still
-gets a writable and executable stack: setup_arg_pages() adds VM_EXEC
-with mprotect_fixup(), which doesn't check map_deny_write_exec().
+Add mdwe_execstack, a helper linked with -z execstack. It exits 1 if
+its stack is writable and executable, and 0 if not. Add an exec_stack
+test that runs it in each mdwe variant. Where MDWE is inherited across
+exec ("enabled" and "inherited"), the stack must not be writable and
+executable. In the other variants it must be, as the marking asks.
 
-Under MDWE, clear VM_EXEC for EXSTACK_ENABLE_X as for EXSTACK_DISABLE_X,
-and warn once. Don't fail the exec: the marking can be an accident, as
-in the first example of commit 47a2ebb7f505 ("execve: warn if process
-starts with executable stack"). A marked program that runs code from
-its stack gets SIGSEGV instead.
+The helper checks that its own PT_GNU_STACK has PF_X, and the test is
+skipped if not. So a build that loses -z execstack can't pass the test.
 
-Fixes: b507808ebce2 ("mm: implement memory-deny-write-execute as a prctl")
-Cc: <stable+noautosel@kernel.org> # code run from the stack gets SIGSEGV under MDWE
 Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 ---
- fs/exec.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ tools/testing/selftests/mm/Makefile         |  3 ++
+ tools/testing/selftests/mm/mdwe_execstack.c | 44 +++++++++++++++++++++
+ tools/testing/selftests/mm/mdwe_test.c      | 43 ++++++++++++++++++++
+ 3 files changed, 90 insertions(+)
+ create mode 100644 tools/testing/selftests/mm/mdwe_execstack.c
 
-diff --git a/fs/exec.c b/fs/exec.c
-index 8d2b14e1d455..d23f87301abf 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -660,12 +660,21 @@ int setup_arg_pages(struct linux_binprm *bprm,
- 	/*
- 	 * Adjust stack execute permissions; explicitly enable for
- 	 * EXSTACK_ENABLE_X, disable for EXSTACK_DISABLE_X and leave alone
--	 * (arch default) otherwise.
-+	 * (arch default) otherwise. MDWE refuses writable and executable
-+	 * memory, so under MDWE treat EXSTACK_ENABLE_X as EXSTACK_DISABLE_X.
-+	 * The marking can be an accident, so don't fail the exec.
- 	 */
--	if (unlikely(executable_stack == EXSTACK_ENABLE_X))
--		vm_flags |= VM_EXEC;
--	else if (executable_stack == EXSTACK_DISABLE_X)
-+	if (unlikely(executable_stack == EXSTACK_ENABLE_X)) {
-+		if (mm_flags_test(MMF_HAS_MDWE, mm)) {
-+			pr_warn_once("process '%pD4' asked for an executable stack, not granted under MDWE\n",
-+				     bprm->file);
-+			vm_flags &= ~VM_EXEC;
-+		} else {
-+			vm_flags |= VM_EXEC;
-+		}
-+	} else if (executable_stack == EXSTACK_DISABLE_X) {
- 		vm_flags &= ~VM_EXEC;
-+	}
- 	vm_flags |= mm->def_flags;
- 	vm_flags |= VM_STACK_INCOMPLETE_SETUP;
+diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
+index 675ec57d47de..5e0de1666e2f 100644
+--- a/tools/testing/selftests/mm/Makefile
++++ b/tools/testing/selftests/mm/Makefile
+@@ -98,6 +98,7 @@ TEST_GEN_FILES += split_huge_page_test
+ TEST_GEN_FILES += ksm_tests
+ TEST_GEN_FILES += ksm_functional_tests
+ TEST_GEN_FILES += mdwe_test
++TEST_GEN_FILES += mdwe_execstack
+ TEST_GEN_FILES += hugetlb_fault_after_madv
+ TEST_GEN_FILES += hugetlb_madv_vs_map
+ TEST_GEN_FILES += hugetlb_dio
+@@ -267,6 +268,8 @@ $(OUTPUT)/migration: LDLIBS += -lnuma
  
+ $(OUTPUT)/rmap: LDLIBS += -lnuma
+ 
++$(OUTPUT)/mdwe_execstack: LDFLAGS += -z execstack
++
+ local_config.mk local_config.h_gen: check_config.sh
+ 	@{ $(patsubst @%,%,$(call msg,CHK,config,$@)) :; } >&2
+ 	$(Q)CC="$(CC)" CFLAGS="$(CFLAGS)" ./check_config.sh
+diff --git a/tools/testing/selftests/mm/mdwe_execstack.c b/tools/testing/selftests/mm/mdwe_execstack.c
+new file mode 100644
+index 000000000000..820d8821d650
+--- /dev/null
++++ b/tools/testing/selftests/mm/mdwe_execstack.c
+@@ -0,0 +1,44 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Helper for mdwe_test, linked with -z execstack so that its PT_GNU_STACK
++ * asks for an executable stack. Exits 1 if its stack is writable and
++ * executable, 0 if not, 2 if it can't tell, and 4 (KSFT_SKIP) if it wasn't
++ * linked with -z execstack after all.
++ */
++#include <link.h>
++#include <stdio.h>
++#include <string.h>
++#include <sys/auxv.h>
++
++static int asks_for_exec_stack(void)
++{
++	const ElfW(Phdr) *phdr = (const void *)getauxval(AT_PHDR);
++	unsigned long i, n = getauxval(AT_PHNUM);
++
++	for (i = 0; phdr && i < n; i++)
++		if (phdr[i].p_type == PT_GNU_STACK)
++			return !!(phdr[i].p_flags & PF_X);
++	return 0;
++}
++
++int main(void)
++{
++	char line[256], perms[5];
++	FILE *f;
++
++	if (!asks_for_exec_stack())
++		return 4;
++	f = fopen("/proc/self/maps", "r");
++	if (!f)
++		return 2;
++	while (fgets(line, sizeof(line), f)) {
++		if (!strstr(line, "[stack]"))
++			continue;
++		fclose(f);
++		if (sscanf(line, "%*s %4s", perms) != 1)
++			return 2;
++		return perms[1] == 'w' && perms[2] == 'x';
++	}
++	fclose(f);
++	return 2;
++}
+diff --git a/tools/testing/selftests/mm/mdwe_test.c b/tools/testing/selftests/mm/mdwe_test.c
+index 647779653da0..3d79d370d702 100644
+--- a/tools/testing/selftests/mm/mdwe_test.c
++++ b/tools/testing/selftests/mm/mdwe_test.c
+@@ -7,8 +7,10 @@
+ #include <linux/mman.h>
+ #include <linux/prctl.h>
+ 
++#include <limits.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include <sys/auxv.h>
+ #include <sys/prctl.h>
+ #include <sys/wait.h>
+@@ -284,6 +286,47 @@ TEST_F(mdwe, mmap_FIXED)
+ 	EXPECT_EQ(p, self->p);
+ }
+ 
++TEST_F(mdwe, exec_stack)
++{
++	/* Without MDWE after exec, the marking gives a writable executable stack */
++	int expect_wx = !(variant->enabled && variant->inherit);
++	char helper[PATH_MAX], *slash;
++	ssize_t len;
++	pid_t pid;
++	int status;
++
++	len = readlink("/proc/self/exe", helper, sizeof(helper) - sizeof("mdwe_execstack"));
++	if (len <= 0)
++		SKIP(return, "can't read /proc/self/exe");
++	helper[len] = '\0';
++	slash = strrchr(helper, '/');
++	ASSERT_NE(slash, NULL);
++	strcpy(slash + 1, "mdwe_execstack");
++	if (access(helper, X_OK))
++		SKIP(return, "mdwe_execstack not found");
++
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (pid == 0) {
++		execl(helper, helper, (char *)NULL);
++		perror("execl mdwe_execstack");
++		_exit(126);
++	}
++	ASSERT_EQ(waitpid(pid, &status, 0), pid);
++	ASSERT_TRUE(WIFEXITED(status)) {
++		TH_LOG("mdwe_execstack killed by signal %d", WTERMSIG(status));
++	}
++	if (WEXITSTATUS(status) == KSFT_SKIP)
++		SKIP(return, "mdwe_execstack wasn't linked with -z execstack");
++	ASSERT_LT(WEXITSTATUS(status), 2) {
++		TH_LOG("mdwe_execstack failed with %d", WEXITSTATUS(status));
++	}
++	EXPECT_EQ(WEXITSTATUS(status), expect_wx) {
++		TH_LOG("the stack is %swritable and executable after exec",
++		       WEXITSTATUS(status) ? "" : "not ");
++	}
++}
++
+ TEST_F(mdwe, arm64_BTI)
+ {
+ 	int ret;
 -- 
 2.53.0
 
