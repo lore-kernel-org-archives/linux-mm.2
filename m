@@ -1,150 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FD93606A32F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 16:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8C79606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:09:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NE4Dqy76
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NInK5WxZ
 Received: by kanga.kvack.org (Postfix)
-	id 585496B05B4; Sat,  5 Dec 2026 11:56:52 -0500 (EST)
+	id 10ECE6B05B1; Sat,  5 Dec 2026 12:09:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 535946B05B5; Sat,  5 Dec 2026 11:56:52 -0500 (EST)
+	id 0BFA46B05B2; Sat,  5 Dec 2026 12:09:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3FDEC6B05B7; Sat,  5 Dec 2026 11:56:52 -0500 (EST)
+	id F17986B05B3; Sat,  5 Dec 2026 12:09:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 187AB6B05B4
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 11:56:52 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id A63FF1605B2
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:56:51 +0000 (UTC)
-X-FDA: 85510533822.01.EFA9EF9
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CB41C6B05B1
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:09:53 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A59C3805FC
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:09:52 +0000 (UTC)
+X-FDA: 85510566624.10.12EA0E3
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 18B70180009
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:56:49 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NE4Dqy76;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	by imf01.hostedemail.com (Postfix) with ESMTP id CB08E40004
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:09:50 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=NInK5WxZ;
+	spf=pass (imf01.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796489810;
-	b=KgrT7X8RfCMw1/HA5IKAXjiLnak/EccGf6EgmJkrkVNZl5ltYEfkFfj4pequ2xcLogj3fZ
-	Lk2wFboDh69pIIoMkjTJAfqT4HckOcRRTSEHHoT9BxR2KvnC8xqOZy57b/cBoEML6HH+YU
-	PwGdJc6zpDLZ//ry04/iCUq6leBLkxE=
+	t=1796490591;
+	b=ObajrRx9S8UvSttOMh9qMH93ewN8ZJmtjdR9/Aa504/OLMA8oLFSnQz/85jUcQYDK/InlF
+	ektNgE35xj2mvJNaFMVm6xKMgUT4RiQryp2gYrSz5FVwyorWqUMIbgnT6q5/RZtnhJIcl5
+	VsEazeIkLAgPppixTY/2l+QTUEJ6JWs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796489810;
+	s=arc-20220608; t=1796490591;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pM7fAyd08hLjRtvfX1cxPpWOpKXkRoi3X998fxR+7Ho=;
-	b=Iily339p+4QXY1vahdAiAbTxd7a18mF5IkauPQ8J0yyPX4FieKCImMba1ck1h3zTNe9qI1
-	hIt3ckcvZtFXqjpfH8Un48c+1XHBNzWfAPnNDU2E5xc3guozoaLlZ3xljPysUbnalLiVKw
-	DD//ghBQUgz+GU4GFsaRPQ6rApd92jA=
+	bh=c/91TLgKE4x0sGksy1k+f+3iWvvX8cFeWqvxhQb8OX4=;
+	b=Nuaqqm0L856yX6jvX8PjuumIgtEUKzcFkZuOZQyJHaWcFsOWN8NHMppTDqK4GB8qb6wi8f
+	fY4VyXLKi2xumiJwTO0oNecDZlVfyXbqwMkVt02+YE5uYegzqES6UO9aG80Ah2rawSNiYG
+	Gn6zt0O7xJe43B9Q2L+MOKzdTnVxAAM=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NE4Dqy76;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=NInK5WxZ;
+	spf=pass (imf01.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 8585960CCA;
-	Sat,  5 Dec 2026 16:56:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7D4281F0092B;
-	Sat,  5 Dec 2026 16:56:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796489809;
-	bh=pM7fAyd08hLjRtvfX1cxPpWOpKXkRoi3X998fxR+7Ho=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NE4Dqy76rZKIkHSileniyQfZEf5BlB+wWvH2M5vcGZRHWDXD/LXa5rw99bNAKdKyd
-	 VixPYbZeqv66uxWyNT48kWukS2RSQdhGxWlxp6cMQMtYT5j+llX53lbqjL/T6whc1k
-	 9LrXQw10zSiY54SNRXbApTAxuBdyZX6nkQ54Jj4SZwjUaHQlMEbWOk28oDtW03daWJ
-	 TSLCSjKZMol4Iy85gEZuvPsVPkX1vyeXhkqEiRjqYikJv07KPEY/1bXg4CzJHT1Vh6
-	 Qj5wohjfGK3b8m9r+/lFtUo/WG3VZWu/u52JYDZpjQWJjTtiVeSdhgfs019/pFf2bq
-	 szU4JxGhhVjNw==
-Date: Sat, 5 Dec 2026 18:56:45 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
-Message-ID: <axRCTbaneaPNOEBz@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
+	by tor.source.kernel.org (Postfix) with ESMTP id 39C1060108;
+	Sat,  5 Dec 2026 17:09:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3721F0092B;
+	Sat,  5 Dec 2026 17:09:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796490589;
+	bh=c/91TLgKE4x0sGksy1k+f+3iWvvX8cFeWqvxhQb8OX4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=NInK5WxZL1oG3nsXOAX7YFNeQshALfnrfT/dZei74eJWpA53pLwLvnY2gvSLf0NUV
+	 p/qlrBh1ygnWchagIUm5opmwN4hYSeFXvDO7zkW1cv6gy4YHfi3J6EEWDqcFyoVpGg
+	 R4XZgeG9TTVpbXJGVhYSfEbjPanZlvYy1yUfF5ss=
+Date: Sat, 5 Dec 2026 09:09:49 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-mm@kvack.org, Sashiko
+ <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2 4/4] selftests/mm: free the test context when
+ uffd_test_ctx_init() fails
+Message-Id: <20261205090949.5bae6070d8a30e7da4617535@linux-foundation.org>
+In-Reply-To: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
+	<20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
-X-Rspamd-Server: rspam02
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: g1zos6ffntyk9c7amb7cz85afihwiyu1
 X-Rspam-User:
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: 13s5z76fg89k8po9nfkz9i61medwawt6
-X-Rspamd-Queue-Id: 18B70180009
-X-HE-Tag: 1796489809-844165
-X-HE-Meta: U2FsdGVkX183b8KMJNBum9mpzkzYmWzS3n3OIaHA38uwWO8Je/0/J2I1vhREL6TTyQyReRen8MCBtGBr2BqpFUWRnIl2MoxdSoPGWCfkJOKAqo1cTYG6DzOnT1QPG5GIRoGM+YYrlEthuzsZyd5YvhAmBZ7RW7e/N0UjG5cbCkioeA/myYHTB7klkgZjBvcnhlzdlZ7f7JET53w2ldajgsKKIGBtA6EbFQ1QtS0px5Yhz0MbANdRPlos7eEBPKjsUKHjOemCDIaM9L7UntvQIkoJ1qI5lBD5C1m2dmZ7ImWN2uOvyx/NUPafekynGKA8ult9tXvm7vvcHCu0/CSTef9bSO7TtRDFpzgTqfV5Csd/+GeBOfpHdBG+HTJ33ix7bIhLqRsC5RF3vProsgO0oPYe9KAb9KGVbFNXw+qBvmp/B50fgMxrsU0tgFKtATqJKpsKgnddJstcd0oWgpBa4RPb/DA7Mj4Ylmd9bWgXPhZd2KsGn1qMRR91pP9SzGOMgI1fBGWUDl6j584Qha2fPno+BKAo+YbKdPvv5SVxYTolGd/HXySVdGljPFgFKOew2RbItWtthH/CKc4g9lqo1wZaIDHs9McM8iM/N9k5/Gl+W1nSq5I7m0uZiaVUWREJAEME6g3vQlzWJX60qzMkHSVX6lEAyFe/F09PtDbYJUpF2T2ZvdmB+DPbS5EfIm8fC79WB+wSyQHJ1w26P1m97a8SgtObtQHLQfv7c47iiGl79JCnsgMPx1H7qUtRqPa1OEl2xBtA/Ca82IjPfsgGkirZvD2qS7Sd+H2RyO/6sBUPdhK1OV9R3JJn8kXl3d1040XqJXBg8xg1w2zritHeqtlFeA5netei1jhkMlUnej2U1xJBl7ssDwIzEbyWUmBukzYTsp2VIorN7rHl14Si/Pg9GAkIz/8TsxiX1CyxcgKRCJI9tlX67290/fYJm9r0+HRqOYmuqZhoe8dYwGq
- 97RJlSQE
- gtQQzduUBgbE/EryOZGuGoLjWRr1KDMGY1cKcCua0PZDOqC/OgpxPDolvbPFqs1E5c4A1b4VE21foL+VqoZgePCfQ0LBNOI0r3fU6p60GmQj96qpOebZdI4CXwfBtKPVAn0exDtx0k50rZrwOpIM2lPNraemWL3PPeu/poahfHaZwSIT6L/tPCn+2R+J5uKu/OXNbawQUkvoNfiGhH6GG5opOGtstuvaEEbDJdfBgPtO4ZwUbSW1W49Nh1EmHRyjfOety1RSSA3QDfsxlShFIZ0SGtIpeewmdNQQzFuwFtyUkh8Q8+MRBhLgdgZQv9HFNjNaswS+ZyKkRjJu1aY2hcQMzaggm6EP7FrCX7XB/hhPktdUocfV1JTzmVEwH4DPXYLNzS3qI6Km0r59h9YVELtVMqVA7JthPRkR+iGGIB7WmjOV41TQURoz1zKXqk/4jiLG6NY+Sscs0vt//FR325JCU12bO/88Lzeafbty8jagp5PjznrIGLPvDRyGSj+97xeyjfbbPNvmOMII=
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: CB08E40004
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796490590-156473
+X-HE-Meta: U2FsdGVkX1+6513kd0EDqlNlfoRdw/RyAbvgUxB3O/Njc3vnDKx2IPvy+ErexlzcvcxS4X+0F/61A3wNc5XuAPleqDczPU/ycxx4O181jfZPVz5/p3290+uLIe/GwK2tXBCXEBBHMCi9fOgb4oXDJL16/T+X7+X4IyOaO2XgXkqWw1JnvU4v6VYNjmB8XYIkY9AOQVjEcQd1qC73/t9gmZsWX7qFt7ucH6xC3/iV9b/DqAewDRHqsrqP/zXUnwnxHS4ivq0UFOyTytBqcSfeMD/N43ZZlbbQCaZFs4hBeVp04cYnWTCjImJzlgBBrzD6PwvA1NgJQ4BTgb55RZH6tlMAPr8Q0fvPjeAYSRymJmTA9N0H63V75oUJSJFHyOkpBd8+pUxdvySDOdV3w3qeX1DcU8NuOU2VD0/4USH2j/XkMvla9Hcb6Z2noKwAjO5gDwIBIjzuvg1ZhrPsgNUjxZxL7c1stIv2cCC1EXZevXforoeBcsfhterB+4bjDVJsRAnJOSmX4KSImxIaIEz1ng7ZqVI/ObrhHHIDttBllxrlq5NlALAMinJ8Sl925S3GBjzCL93XSjnAqVpYaSWaZZEMNRPcStMz63kC8G/PY98B+fHE2mTPu3vT3RIAKzIPR2fSCMhyQQuPRWX+rj7YWUPwhw/DmC1syHtJ5YgBTu+/XqUW6MC6/djtuDt+4/HQbbnqk93e3VcBOG4pZjAW+I5KLIYDXG89gXyeFwpkF5e2hIyshH0iIVMYDOdOnRBux9OJfhL2eZOp7DP6dj6SykUsPxV0S2vG/6LylE3+CHdDWc1RvDBVRGSxNIJuY0/TlotctySIbBt6P6RN9j1vzAcI4Vsg2j0xuuZsrv4zyrIgLYIAS4F+GWuHyvHOKRHOE/0Dtpiijjh6HDr5j8zwTJvVFq1GN2v7TGNbGZHdT8z4Ok/GBRG8haztPsWwA21CNEtaf4FryXDZphk55ci
+ gyVVyrlr
+ 8DUawc3gdoSegAXFzcgQjh6XJNt15jby9kPdyAWGLt5459zUigcp6odOgTNjhjTmGhPN2OmbnpISm3F4EmkvLOUsqlb9Ok08Y6fXfWjG0S+pb++GYDmz0OoUtFWC+t3SHdeXaFnQwZ0saOuYXsPs7XkpUR1TiDKKuQhiWCXAfmlNSTQFQv39Xp8r0bm55M68ToYtMVlSJUglCWPNmY0LXrHmO/H+kyJwK9Yyp6UATg4OZZe7NI8KfrtbVK3jwxEkuvCbttq4Ga0WWggPqs50sX1qZ8EOjjJyWf51Rtn5U8kArsdv1dARGaldOnJN5a2lrrnWSBw/lnTLg7C68I3WB6ScgB42yTuP+LugE7q/Cr7MZPoxZL14OzBt0KiIqNVWqIyodzgtNcxi9wbdwbrP7qocKJTDyQ4vaEjdLLuv7MfvFhFm5zWYqkhF9KAfDR+0rakQs8AIQ2oP5Tfq0oLfAVrv9a+2k41fhxmAByF384FD41dl5VkfjtIcfFxi0VHucvn81ezJYTX1e0i6s1/PWx30t+M/oY7XzTzmA8RwvZA1f5Bi8FilNflfokQMNmvOWR+wbuWpOltKdv13hRmuTjEDloU5bgEwwa5Zv
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,32 +96,100 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
- > v10:
-> - Reduced to *SINGLE* new syscall.
-> - Rename nsexec_open() to runfd() and update the related interface names.
-> - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
->   namespace descriptor.
-> - Drop the in-tree nsexec selftests and package the standalone ucells
->   runner in the Buildroot runfd image.
-> - Include the runfd kernel-doc in the userspace API manual and register
->   the ioctl range in a separate patch.
+On Thu, 03 Dec 2026 19:15:24 +0200 "Mike Rapoport (Microsoft)" <rppt@kernel.org> wrote:
 
-LSM pollution is the next potential target of redundancy now that
-syscall pollution has been fully addressed.
+> uffd_test_ctx_init() returns on errors without unmapping the test areas
+> it has already allocated, and userfaultfd_open() leaves the userfaultfd
+> open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
+> on to the next one in the same process, so everything allocated for the
+> failed test stays around until the end of the run.
+> 
+> For hugetlb, the leaked areas keep their huge pages reserved, and the
+> following hugetlb tests can fail to allocate their areas and get skipped
+> with a misleading "memory allocation failed".
+> 
+> Unmap the areas allocated so far when uffd_test_ctx_init() fails and
+> close the userfaultfd when userfaultfd_open() fails.
 
-At least these are low-hanging fruit:
+testbot hit a leak after fault-injecting an mmap failure.  How does
+this -fix look?
 
-1. security_runfd_free() is redundant against namespace_free().
-2. security_runfd_share() should be replaced a shared hook with
-   Landlock, which already contains an equal hook.
 
-I'll address this and then I don't know i.e., need to see first 
-how LSM surface appears after these updates.
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests/mm: release partial hugetlb area on allocation failure
+Date: Sat, 05 Dec 2026 08:53:51 -0800
 
-My goal is to squeeze this patch set around 2000 LOC but not
-sure if that is possible :-) A realistic bet would be something
-like 2300 LOC of added complexity but let's see how this goes.
+hugetlb_allocate_area() creates a memfd before mapping the test area.  If
+the first mmap() fails, the memfd stays open.  If mapping a shared alias
+fails, the first area also remains mapped.  An error allocating the source
+area returns directly from uffd_test_ctx_init(), bypassing the cleanup
+added by the preceding patch.  A skipped test can therefore leave huge
+pages reserved for later tests.
 
-Br, Jarkko
+Close the memfd on both failures, unmap the first area when its alias
+fails, and enter err_unmap_src for source allocation errors.  Preserve the
+original errno across cleanup.
+
+Fault injection of the alias mmap() left one live mapping before this
+change and none afterward.  The first mmap() failure and subsequent normal
+cases were also checked.  The userfaultfd selftests passed 122/122 with
+CONFIG_USERFAULTFD=y, CONFIG_HUGETLB_PAGE=y and CONFIG_HUGETLBFS=y. 
+CONFIG_CPA_DEBUG was disabled in the test kernel.
+
+Link: https://lore.kernel.org/r/20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+
+ tools/testing/selftests/mm/uffd-common.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+--- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix
++++ a/tools/testing/selftests/mm/uffd-common.c
+@@ -90,21 +90,29 @@ static int hugetlb_allocate_area(uffd_gl
+ 	void *area_alias = NULL;
+ 	char **alloc_area_alias;
+ 	int mem_fd = uffd_mem_fd_create(size * 2, true);
++	int ret;
+ 
+ 	*alloc_area = mmap(NULL, size, PROT_READ | PROT_WRITE,
+ 			   (gopts->map_shared ? MAP_SHARED : MAP_PRIVATE) |
+ 			   (is_src ? 0 : MAP_NORESERVE),
+ 			   mem_fd, offset);
+ 	if (*alloc_area == MAP_FAILED) {
++		ret = -errno;
+ 		*alloc_area = NULL;
+-		return -errno;
++		close(mem_fd);
++		return ret;
+ 	}
+ 
+ 	if (gopts->map_shared) {
+ 		area_alias = mmap(NULL, size, PROT_READ | PROT_WRITE,
+ 				  MAP_SHARED, mem_fd, offset);
+-		if (area_alias == MAP_FAILED)
+-			return -errno;
++		if (area_alias == MAP_FAILED) {
++			ret = -errno;
++			munmap(*alloc_area, size);
++			*alloc_area = NULL;
++			close(mem_fd);
++			return ret;
++		}
+ 	}
+ 
+ 	if (is_src) {
+@@ -341,7 +349,7 @@ int uffd_test_ctx_init(uffd_global_test_
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "memory allocation failed";
+-		return ret;
++		goto err_unmap_src;
+ 	}
+ 
+ 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
+_
+
 
