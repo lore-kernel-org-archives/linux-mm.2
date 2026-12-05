@@ -1,89 +1,155 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5952D606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 22:27:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7BE00606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 22:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9IdD8MW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5
 Received: by kanga.kvack.org (Postfix)
-	id BBDE36B00EF; Sat,  5 Dec 2026 17:27:02 -0500 (EST)
+	id 253116B00EF; Sat,  5 Dec 2026 17:32:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B6DE56B05B1; Sat,  5 Dec 2026 17:27:02 -0500 (EST)
+	id 2036C6B05B1; Sat,  5 Dec 2026 17:32:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A839A6B05B2; Sat,  5 Dec 2026 17:27:02 -0500 (EST)
+	id 0F2EB6B05B2; Sat,  5 Dec 2026 17:32:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7342B6B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:27:02 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id CA3F540691
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 22:27:01 +0000 (UTC)
-X-FDA: 85511365842.12.0F94CC3
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id CF52A6B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:32:14 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9D275160717
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 22:32:12 +0000 (UTC)
+X-FDA: 85511378904.14.F230E67
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 3D96080005
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 22:27:00 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X9IdD8MW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf04.hostedemail.com (Postfix) with ESMTP id E967840009
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 22:32:10 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kCUWSCr5;
+	spf=pass (imf04.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796509620;
-	b=WrxyILKq5iM0DjY4ZUBWDlijauRqCgUsvfzI4GI4N6xZSQPj0tO+ens4M6Nq3Ahh/1Nx+d
-	4IoZjvLIro31iIrYa67N0bb49rR2TU1nDp0n7TR/KdEq11rPQeIjieQ9QD7aBZerCyv791
-	/gXcIZjy6rCJwTaBe+eq6dMDaP1sW4U=
+	t=1796509931;
+	b=zyI0MtKCTUuCvMvsYCgLgGAuuGruAiWfmvRYewnJy381v4fjq0uCm/FfKIm0WS/IY1P2uP
+	EtfYlZNrNpvvnfviokC63uzU5XKW1tEz442YLVAB+BolXOf2ChV+zBuxmPisiFQWyZbZiI
+	GKkzE+PXhrMekU9REbCj97XzD+xFFuc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796509620;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1796509931;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PwRcun55eObHifbOHqkTYtsCT6+bhZlwp2/nK0iZWE4=;
-	b=b1JLcEAwv6dRzGA1eR1GGuR0uOC8YgN03Q7PA/jBogy7vgHguZaL54PDnj+DXPCtmyjaPD
-	ZodbJg4xarRn7ZGR/XY8VVhBcNS3cDh0PQDy8BUQrf7JOcHK2XrdcO02MKrwQlNQjeZSHV
-	sExk+6rBfU3d4SDLf1XzJX4kmtsq1Y8=
+	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
+	b=jzIughka8bltO+EKoxkURzWK11SihIv9wO00SEin1tgMfPquwOyYkDvUXtGXgZhhTT+QM1
+	hmgyd6mSip4pcLBQaJTb582ij3DPXqNUfrhzj/mJ0iOkBHHwCPRAFRLhMtbFLoGWf5tOM3
+	q7m9AtpekflsrmrSmJKtjlFKGOeY8Mo=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X9IdD8MW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kCUWSCr5;
+	spf=pass (imf04.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 88FDF61186;
-	Sat,  5 Dec 2026 22:26:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110CD1F00A11;
-	Sat,  5 Dec 2026 22:26:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 761DE600BD;
+	Sat,  5 Dec 2026 22:32:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 71CF81F0092B;
+	Sat,  5 Dec 2026 22:32:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796509619;
-	bh=PwRcun55eObHifbOHqkTYtsCT6+bhZlwp2/nK0iZWE4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X9IdD8MWtCj+/CawIlCjs1wRNtZEPsvsvVvQosl7Q9rVVUzLqeeW/8MWzvMg4dUiR
-	 C1Tea5qJwFTdKvc7qMrLvSlHxvKcwV4F7Ubg2gfh8h9gB0Ko59+f7DsJCqMcyjtxoz
-	 fVI6eCLaFd90nmLFqvr+DzKNLrC9NcxRED2giBWrdqEtNyR/oh4PWNH9CwCRBM59x+
-	 LuTmd3cPlMp74f2jqNBbFKKm0ub1zLTqTrtZiRFMtiyV+q49xBL59gR/fmfclvWV0s
-	 6bZUXGn1SwiXoJGa2WCATrmD7xDT2FSMH98lQHa7uvReafwxxOUMLQZ4qRuxb5mTJ2
-	 oL8/mOTlx8q2A==
-Message-ID: <sashiko-outbox-251961@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] selftests/cachestat: test unaligned and zero-length
- ranges
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Preetam Sundar Das" <daspreetam4@gmail.com>, nphamcs@gmail.com
-Cc: hannes@cmpxchg.org, shuah@kernel.org, linux-mm@kvack.org
-In-Reply-To: <20261204222623.50735-1-daspreetam4@gmail.com>
-References: <20261204222623.50735-1-daspreetam4@gmail.com>
+	s=k20260515; t=1796509930;
+	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kCUWSCr5HLLBUYXXP5RCNfBt0jko7J3jvoSgT9/6oQNnJe2wUxjRqKBN+LQm0akgI
+	 ce/0mvCbmNmpkJRdmhM69XuonbliitPO6j4qo7Ys0CqbN7TQaKFutHc3TMXDUWI7+H
+	 /pWfzyywZuvxmiAL8wBjFW9ZTXnpA9sw3T3/ASWChGCnO9t9Eldd8o5yDRvYmrgxp7
+	 RKa//JWi/T3TbTSI1L9RUauESxmMn9HaAD0eft9+FW+KkOn2zNVv3m6APqRiKnZd/c
+	 jgAPiwPjHQxx2yrNNOU3lY7+nFheQodh4ziio7Ts4aAQ+kIvhcFv1bmOB2F5UtmD89
+	 nlvg8dyhYKLIg==
+Date: Sun, 6 Dec 2026 00:32:06 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
+Message-ID: <axSQ5p303usodeX3@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <axRCTbaneaPNOEBz@kernel.org>
+ <axRdou_LGQ0L9RCA@kernel.org>
+ <axRz48HlUe--NnpX@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 22:26:58 +0000
-X-Rspamd-Queue-Id: 3D96080005
-X-Stat-Signature: xsrrm8c7s3woncp91nk6wrc3bqi96f84
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axRz48HlUe--NnpX@kernel.org>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: E967840009
 X-Rspam-User:
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 1uyzfwqjrmkh145nnugjb8wro7ufzd3m
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796509620-224087
-X-HE-Meta: U2FsdGVkX18lq2ZZ8FtD0OWXZT9sq/H+jDRf23oAtI6Unmq+6jwKdHtwCKLnZczLYhBwNxt5vxPz9/nZUjbpaGYsFUs32Z8Z2VHF+GStiqk4Zb0JOuqbapa1wT6P8ah+eitNJG2pNWjvTYavhqBF/2Ua5Lr/mIVTsaEUBUmiRKB2EQ2a+hThSXmbOtdvHVlVYCZ6lyYC2Hn6Bit3gO4IbsNTAlkeFt+j0warQvReKaT9ZFOJPZM9lD9yfV5ZVFAIXSNSaLJFhZ8bblenZCs+KpCDCw+ds7QORLRkDz2Joq+igKLXBUqUraOrvd/cMk5bZ9eFZefpMfhFK2iRQDoHGIWzC3ZQ1R/cHlmMlw8v0EuWwaQ8ebuZU85tA7jUOs+0GefcQ/Jw6NnbpyxMX04JrxnYP6TC3vy2FcDVfVd5jAHbJUp1eeQy5XgQA+/RaB8Bhlvlb6n9o/Kel4SbkR0UhcukKKKosmkDmtDg/f5MXUoRyb8viBnE8hB51kNgxz5UmR0FKbzcPSuWiVeihIU5GvEn73aDWORRQRTzjDdZV0FncsxAEZhOK5N+BKocymfwp3Ga3P0GYWKpHS9Q5XwKy0t/dogUa3ruw2fvNuzHS+DcejDMYz3+hamPWYNDhRgZbSB5Dny4FLK92kUJca6sBnovgUqir/cybBEi9X+GS9dfczY+I3T3vHZq6QKDTvZg9decoCJ98xOg0epEtwxe0zNJeuF7kxvzT793BolTxgRA9XUJhgtZCbz3TMZgV2KUluJcTto05j0jdAeGWrOQ0QO4aCzsdRLMe9V+Ohi8aC1a2C91Zpqz52KM4Q0k/lvKPNSVjZRNPTX6AmtZAIFcXqrazij3205/ZTKVKvljt4FAQSxwqkWKvptQKttI3nU2eiuZWmkSebFxrBj+Afdbpbw9HNYwj3VdLjFN76WvAaCI3AqR2UKX3fN5ZZtZgRvHf0Owt4bEgL+qVjORB3h
- mGAVmQ0X
- 2PaDUxXXuV6spvnpTJZQFLAWzQF0LyTuDmIb1FxIq6B5tyu2N1nN0EGeQH+z3+nzjJoNygFVQy+EDi+mYJrf9q3Uz9VBPQOEkWmuXj2HKmIIXUK0lwwHc4ZtS/J9Wf6dCCdECk1bgdxt6KIZwXLCXhje3qSXjPrpTnGRowH5u59sulZ6W7iHQqanBArQriukufVYDIFMbcBWDmv5RY4FxlTLkmghqghrenC7S4M/6Aw9XK69NhzXTax2vNAn1j6nO4oGkbVB74VmmaEwLWM1QsYPwcEAdNdH5vZJ8QK6FzPhc/kvXnNf1u3mVntYAYe1VZgu/+68X6X6/KysoBbB02sFthEh97vbXnnLT9WEyxUzutTIBebCysgr7CAxEY/TTitbeZg6OTZXUZCdfJRnQPgTfyrAPmMqlUaMU4Ra01MyYVNTD47W6xHidDSFvYI0HYHpVcBXNPMPU9O2sfq9P5E1sKarDWrV7Xt1u/gZKlr03LCrtRO0PJct1gT/t3qRMLiavrzL4xkeNtvVShQkqV59Kh4tdRhekbEdKpwtj3tfrLgNpO4hBU6DXIj4626MmLjUYWjlr0vMaSQkW0JzR5X2MPiokN3FL9AKrTeDEZePeeOIRZpriwHvIqO7DoZGVBL3WKLhC6bfg2W8cmtUI5BP6QYrpyZqqIOWPi1wwJrkGKa+1s8FQi36ZCiXMRDTg3kMpXlMesU/X5QZjoAvcKJyy8REGwXNGif8Rd+JdBJiWM/uaZsdldohBhVyWT1xxkOAPEg6gzYmgeqsNYXy+dIwN6LF0Js2/ryXmT2yDbSM+Yb568OHvsGbWgw==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796509930-965766
+X-HE-Meta: U2FsdGVkX1/6hu29A5oeodHKJ8Tvh8H/P75t81qR/5L1oWMMK2BrTPS1FrRUxVxYxMQheWAFQxjo92v72zzSnMBSc65csHK2b4mBvptwoop5xS4/LGLHHxaWUnyzpQz2ceDQqe8966+jd2P3Fg0yJr5/4evrLwOdZgFbyUxxvR1Cb7PqQvZxmMqgy5NEQViDUEkOw4pcqavYnjpIBmhg5O05umSSxFoasOwtSrKenEMHGCW4m2RQntwrqP/D9L6rbryTHbW7Jj39Nk/R+0a28YCECYhx+QYFB43i1I6GKHf0/ySr+ec8+cqJEQHZY4CEq+3c6UYJoTB4r+jcErD6W3fmp7aTpHO984PZ19qgtjpnqdgJVzefT0HBAGFU3VqZYPkjewTQI+d2Ea+2SJj6xrv6HaxyoQxXqwq37yBDgOCD/yFyZHlDqaJEZhHXwOIIWyTshiNS5cxRMONbyEnqourdEjD9yqZaSHSFYWQlCNFhuSX2ZOebqfoDdE2Yt9bBXU/4WibfCVcilTokzHrbYqvvqcBF6jQgmjJ7ek34bBwUbnsdjIsO9kqJYcGkFBljlt1dmofGacRpAQF5xKku6ZrTD4rQsb5ZyppGEu+lm2n7KWe1JBaJ8eFT/XuE6lU8KYNcJ+g2zEYVreGWzJka3XDxr76Ito3/6PUBlZB7qFq9HVJs7Fk8VJPu3AYpF9AZDMz8p2q6UVYOZA5qyPxlycpyQ6Q+8JrM7MfzD9e9nLyqu/L/RNat2kJbr6P15d5x87eYPzNOCbXCXJSY1omoavzbvjBmWdLvukzID8uipxQL1h4ZpgT8atW4lT2upkK/a7lWNwG1BPhuPBazz6GxpaLdQlwcX8YXb+DQb/IInOa1F/Bo/w6OL0FJvvVekZWoorDlLmwf9DSbCDF0GmuvVDojcWomI8nsmo9Z/5OUwQblbJPu+Mbb1ui1T5dZmDnUN5BzOFcgvNZ/vv7Jkzm
+ fB38sKwA
+ gWQw2ZN/56WAE546FLzsnzQ9xRoeIAwYXig4iAo11q7t8a1pOWEwVgwHrIoxasVM99Z1r/6FSPeLeSBf7oX3PxmdBYmDGKivE8YNwv8ztlsW0Std94xQxLAO8vwR/RR1xum16qCPZF0AAlzs20vWqtl5QMlWyC3BHyfBSXRNRVd4wbS2GDTa38hsOGUgwzY65gGxQSDOP33DimxRytFHmM6D8RTlgWkFO/hoS9kWCYtpH1qLsNwsRS9HF+VLdNCgQXYJJzAvRJ6wGx0XzgdTnbXkfezR47RYhSCDf6q5SgMegXE0GOS8Jcuu8Edb0IzF9EkTp4HRdJU56nJhmAZx/Cm3DMQJEJANub4HiYhdjqfDZacIzRLMdEMs86SnSAbnDj3F0yHJDOK+JkeWvqAQDReKkOPOF8t+rg7B3aU4Mb4v3IWzXnHCAdSfzhDmd6zu3TBwjuZZOik4zkOtTOeUDjny0+56bkV1E4z2DSFJ8SmtWCZXehibg+cZbjmEw4TYb3aI0H3c67D4YypQidImvdJXzRYxJwL9gaPPl
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,145 +157,80 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] selftests/cachestat: allow_eperm masks regressions and
-  hardcodes index
-- [Low] selftests/cachestat: read of clobbered errno after
-  ksft_print_msg()
-- [Low] selftests/cachestat: setup errors reported as test failures in
-  ranges
-- [Low] selftests/cachestat: empty commit message bundles unrelated
-  fixes
---
+On Sat, Dec 05, 2026 at 10:28:23PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
+> > > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+> > >  > v10:
+> > > > - Reduced to *SINGLE* new syscall.
+> > > > - Rename nsexec_open() to runfd() and update the related interface names.
+> > > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+> > > >   namespace descriptor.
+> > > > - Drop the in-tree nsexec selftests and package the standalone ucells
+> > > >   runner in the Buildroot runfd image.
+> > > > - Include the runfd kernel-doc in the userspace API manual and register
+> > > >   the ioctl range in a separate patch.
+> > > 
+> > > LSM pollution is the next potential target of redundancy now that
+> > > syscall pollution has been fully addressed.
+> > > 
+> > > At least these are low-hanging fruit:
+> > > 
+> > > 1. security_runfd_free() is redundant against namespace_free().
+> > > 2. security_runfd_share() should be replaced a shared hook with
+> > >    Landlock, which already contains an equal hook.
+> > > 
+> > > I'll address this and then I don't know i.e., need to see first 
+> > > how LSM surface appears after these updates.
+> > > 
+> > > My goal is to squeeze this patch set around 2000 LOC but not
+> > > sure if that is possible :-) A realistic bet would be something
+> > > like 2300 LOC of added complexity but let's see how this goes.
+> > 
+> > After:
+> > 
+> > 	85 files changed, 2446 insertions(+), 267 deletions(-)
+> > 
+> > That's ~100 insertions of complexity reduction.
+> > 
+> > I'll look the remaining LSM surface and try to see if they can be
+> > tackled; or do they stick. Less is definitely more here.
+> 
+> This is the refined set of hooks and I think all have a place in the
+> life-cycle:
+> 
+> - runfd_alloc(): authorize creating a run.
+> - runfd_clone(): authorize spawning into a specific run.
+> - namespace_use():
+>   - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
+>     the run.
+>   - clone3(CLONE_INTO_RUN): check whether the caller may enter each
+>     destination namespace it isn’t already in.
+> 
+> Only by a pure guess, I'd expect security vulnerabilities appearing if
+> namesace_use() is not invoked both at the time of namespace addition and
+> entrance.
 
-commit 53d9d32356be8f076423856bd41d85c09de99078
-Author: Preetam Sundar Das <daspreetam4@gmail.com>
+A new OCI monitor is not required as runfd() can be supplemented into
+any pre-existing container build flow when the syscall is available.
 
-> selftests/cachestat: test unaligned and zero-length ranges
->
-> Signed-off-by: Preetam Sundar Das <daspreetam4@gmail.com>
+In order to address the thread scenario that agents impose in the actual
+sense of the word we need to count in SystemD and all the possible crazy
+ways namespaces and other shenanigans are used at wild so that anything
+can be patchable.
 
-[Severity: Low]
-This commit message has no body explaining the new range tests, and the
-patch bundles two unrelated changes not mentioned in the subject:
+This is a consequence of steep decrease in the price of the cybercrime
+activities for relatively obscure targets that might have only a few
+users but the assets might still be mission critical (for a company or
+for society). SystemD focused, or policy-focused designs, will
+inevitably leave this territory vulnerable.
 
-- adding allow_eperm for /proc/version and /proc after commit
-  5f537664e705 ("cachestat: fix page cache statistics permission
-  checking"), and
-- bumping NR_TESTS by 3 instead of 2 to fix the count mismatch from
-  commit d6a511dea45c ("selftests: cachestat: add tests for mmap,
-  refactor and enhance mmap test for cachestat validation").
+E.g., Landstrip is sort of niche but it is still widely used in Pi and
+OpenCode communities, and I've heard that it is even standardized tool
+in some university departments. The user base is not comparable
+to SystemD but it might still be part of protecting value assets
+for companies and educational insititutes.
 
-Should those two fixes be split into separate patches, with a brief
-changelog added here?
-
-> diff --git a/tools/testing/selftests/cachestat/test_cachestat.c b/tools/t=
-esting/selftests/cachestat/test_cachestat.c
-> index 542cd09cb4434..c7aa58bdcf7af 100644
-> --- a/tools/testing/selftests/cachestat/test_cachestat.c
-> +++ b/tools/testing/selftests/cachestat/test_cachestat.c
-
-[ ... ]
-
-> @@ -154,10 +154,14 @@ static int test_cachestat(const char *filename, boo=
-l write_random, bool create,
->  	ksft_print_msg("Cachestat call returned %ld\n", syscall_ret);
-> =20
->  	if (syscall_ret) {
-> -		ksft_print_msg("Cachestat returned non-zero.\n");
-> -		ret =3D KSFT_FAIL;
-> -		goto out1;
-> -
-> +		if (allow_eperm && errno =3D=3D EPERM) {
-> +			ksft_print_msg("Cachestat denied by permission check.\n");
-> +		} else {
-> +			ksft_print_msg("Cachestat returned non-zero: %s.\n",
-> +				       strerror(errno));
-> +			ret =3D KSFT_FAIL;
-> +			goto out1;
-> +		}
->  	} else {
-
-[Severity: Low]
-Can ksft_print_msg() clobber errno before it is checked here?
-
-ksft_print_msg() in tools/testing/selftests/kselftest.h restores errno
-before calling vprintf(), but not after vprintf() returns.  If vprintf()
-modifies errno, test_cachestat() can misclassify a valid EPERM as a
-failure or print the wrong strerror() message.
-
-Saving errno immediately after syscall(__NR_cachestat, ...) avoids this.
-
-[ ... ]
-
-> +static int test_cachestat_ranges(void)
-> +{
-> +	size_t ps =3D sysconf(_SC_PAGESIZE);
-> +	int fd, ret =3D 0;
-> +
-> +	fd =3D open("tmpfilecachestat-range",
-> +		  O_CREAT | O_RDWR | O_TRUNC, 0600);
-> +	if (fd < 0) {
-> +		ksft_print_msg("Unable to create range test file.\n");
-> +		return 0;
-> +	}
-> +
-> +	if (!write_exactly(fd, 4 * ps)) {
-> +		ksft_print_msg("Unable to populate range test file.\n");
-> +		goto out;
-> +	}
-
-[Severity: Low]
-Should setup failures in open() or write_exactly() be reported with
-ksft_test_result_error() instead of ksft_test_result_fail()?
-
-Returning 0 on those paths produces the same bitmask as both
-check_cachestat_range() calls failing, so main() reports both range
-tests as kernel failures even though cachestat() was never called.
-
-Reporting results directly in test_cachestat_ranges() or returning a
-distinct error status would keep setup errors separate.
-
-[ ... ]
-
-> @@ -317,9 +375,9 @@ int main(void)
->  	for (int i =3D 0; i < 5; i++) {
->  		const char *dev_filename =3D dev_files[i];
-> =20
-> -		if (test_cachestat(dev_filename, false, false, false,
-> -			4, O_RDONLY, 0400) =3D=3D KSFT_PASS)
-> -			ksft_test_result_pass("cachestat works with %s\n", dev_filename);
-> +		if (test_cachestat(dev_filename, false, false, false, i >=3D 3,
-> +				   4, O_RDONLY, 0400) =3D=3D KSFT_PASS)
-> +			ksft_test_result_pass("cachestat handles %s\n", dev_filename);
->  		else {
->  			ksft_test_result_fail("cachestat fails with %s\n", dev_filename);
->  			ret =3D 1;
-
-[Severity: Medium]
-Does accepting both 0 and EPERM as KSFT_PASS mask permission regressions
-in can_do_cachestat()?
-
-With allow_eperm set unconditionally for /proc/version and /proc, a
-privileged run that wrongly returns EPERM passes silently, and an
-unprivileged run that wrongly succeeds on those root-owned read-only
-files also passes.
-
-Validating the expected result based on caller permissions, or reporting
-KSFT_SKIP with a reason when unprivileged, would preserve coverage.
-
-In addition, passing i >=3D 3 with a hardcoded loop bound of 5 couples
-allow_eperm to dev_files[] ordering; pairing each path with its expected
-behavior in a table using ARRAY_SIZE() avoids silent breakage on edits.
-
-Also, the allow_eperm branch in test_cachestat() does not jump to out1,
-so it would fall through into the test_fsync block if those flags were
-ever combined.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204222623.5073=
-5-1-daspreetam4@gmail.com?part=3D1
+Br, Jarkko
 
