@@ -1,99 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36643606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:56:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87850606A6B9
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/OACGAL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=alVvEtJF
 Received: by kanga.kvack.org (Postfix)
-	id 0279B6B05BD; Fri,  4 Dec 2026 22:56:51 -0500 (EST)
+	id ADF2A6B05B3; Fri,  4 Dec 2026 23:01:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 004C96B05C0; Fri,  4 Dec 2026 22:56:50 -0500 (EST)
+	id AB7756B05B4; Fri,  4 Dec 2026 23:01:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E7EBF6B05C1; Fri,  4 Dec 2026 22:56:50 -0500 (EST)
+	id 9CD5E6B05B6; Fri,  4 Dec 2026 23:01:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BA0BB6B05BD
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:56:50 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 41382405C5
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:56:50 +0000 (UTC)
-X-FDA: 85508568180.27.000A2F1
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 7CC316B05B3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:01:14 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 11619120139
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:01:14 +0000 (UTC)
+X-FDA: 85508579268.12.22AD107
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 8D9D4140007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:56:48 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="a/OACGAL";
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf08.hostedemail.com (Postfix) with ESMTP id 63C5D160010
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:01:12 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=alVvEtJF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796443008;
-	b=5oTvAQ7G5b7800pOp99l0EBUqPUO0EdTPSdwN4nU/RLWMux9TaHVuCFXp5YzRjnrBqoPgq
-	uQ7V26HVsbggrKNHw2nZ+YHHkvn1loAhfkwzvg0B/dCVsNHAZEByuyrkQUSgeNI4tu/W39
-	ziV/0zBIGKPcGMTc1AgmEoiRSAGVbqo=
+	t=1796443272;
+	b=8ZLfQv1Wlh1tM3krtsLw18STETdFcav7BXJUfywVCAa7Hp0Rcn7a+Blhh9HJmyEhcEMKfy
+	T8R/lY2/fM3IqFVCyfIgb4C2Ohujq06oixybIyIx8dbtpllF0eYS8g8hmRB4XVUPXWuuGo
+	8ME7NhmuNvjwSB6YAX/XGOdEeCjsLiU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796443008;
+	s=arc-20220608; t=1796443272;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LXLdHHTH83EECopkJl0CUwWSkNEHzl63oXlH4WjAezo=;
-	b=gVAFzAy9cNQAoXFfof136nmD7UBeqmdqYcISb30kxx10BMZf71HCBz7gzI4kQUcZjGCA5X
-	yKzTq3GrKaMji4Ugbs0wJ9APHQtw8Pki/92hvgU6ZWlgxOdfvZZVGHTCJq0XB298uwEbsn
-	BFwY8GKPbCnvV7W3E+q7YPVx9bowTn4=
+	bh=ZTFQEscq++FtH3LrBg8YNGqy4STUeCM6ze1UKaUPwHI=;
+	b=Ts5Skrp+2Mw1hdprwU4Hhaluh5GaUFi0o7TX4/qmKKMqYMZpxJ5lMQtLbjHO8+1lNXIH18
+	3bQEdZuJAgQkxdfZ4UhJ/vbRfXYNPaXKAXGdY4jKpg0Xty4vX2dNo/ksVSOGp7z/VSIlNy
+	RLMaoytu0dosL1mcZCigjW1MZ5YcsVI=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="a/OACGAL";
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=alVvEtJF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B9E0D44DAD;
-	Sat,  5 Dec 2026 03:56:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8FE91F00936;
-	Sat,  5 Dec 2026 03:56:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8FEA2449F1;
+	Sat,  5 Dec 2026 04:01:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEE771F0092B;
+	Sat,  5 Dec 2026 04:01:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443007;
-	bh=LXLdHHTH83EECopkJl0CUwWSkNEHzl63oXlH4WjAezo=;
+	s=k20260515; t=1796443271;
+	bh=ZTFQEscq++FtH3LrBg8YNGqy4STUeCM6ze1UKaUPwHI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a/OACGALkDTFzAA+ongVWKqz8LVUTm7SimtNb8p+EY7q7U4wt62fTrS19h/4iQeNx
-	 AnYOIuO/kIhpVJi0IO0PB5ec/e28zdbw6V6U4DxD8ELyUxn/qiUz2UzBcpXoArSEpb
-	 NAG4SCgO8r2Wt7SjAkiB++aWdLSWC7ovRftcSnuPkMEICScVQHXIdTJHJR/Q2j+M5g
-	 4J6+w5YL1H+kYdRjqOq6AGSmKnvrsIRaWCfT5MgZLns1uddBGqjH5O33wlBTofD+2w
-	 h0/fMnwAa6hCr6uMAIHIIjC1M3ZuDQ5sanhHgYFqNo3i1C/urx8yFU83E3wZdHuGnQ
-	 08Cm0YkhoOlDg==
-Message-ID: <sashiko-outbox-251025@kernel.org>
+	b=alVvEtJFg+DkDwpGD5ACpM6izMpFeQJhmSTqwz1ULOpL3RqvfTxNz2OYfMtPyHKTx
+	 f6WapftvkDGCWOADImXrNyQZ8XM/5MLumdF45LVlaZ65iKu5Tn5qDSk1PQWys4KkqG
+	 GTdRdgZsVbj3sQ+DoI9vihfhTpPlkNgS5jtppFmSGoqkMXWO1iLudlxOErkMVdAt+C
+	 61HK40BXnhOZ/9pL5yfP8F1MvIakjgMVwUYcrBa+i3YkebiIrFfBO/bn3J/ZUOKc6+
+	 8J0TgyHFzf2moaKWG1eyY5R+VJ+PTYD6nK3Ti+bfCehu/sEIk5ZEwGikzy+chHuS8i
+	 gCFzedTrUVu1g==
+Message-ID: <sashiko-outbox-251033@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/2] mm/mmap_lock: add try_lock_next_vma()
+Subject: Re: [PATCH v2 4/7] mm/sparse-vmemmap: support PMD mappings spanning
+ sections
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chuanhua Han" <hanchuanhua802@gmail.com>, "Suren Baghdasaryan" <surenb@google.com>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Alexei
- Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>
-Cc: "Chuanhua Han" <hanchuanhua@xiaomi.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Pedro Falcato" <pfalcato@suse.de>, "David
- Hildenbrand" <david@kernel.org>, "Jann Horn" <jannh@google.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry
- Song" <baohua@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org
-In-Reply-To: <20261205033951.1811578-2-hanchuanhua802@gmail.com>
-References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
- <20261205033951.1811578-2-hanchuanhua802@gmail.com>
+To: "Muchun Song" <songmuchun@bytedance.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Madhavan Srinivasan" <maddy@linux.ibm.com>
+Cc: "Muchun Song" <muchun.song@linux.dev>, "David Hildenbrand" <david@kernel.org>, "Michael
+ Ellerman" <mpe@ellerman.id.au>, "Ritesh Harjani" <ritesh.list@gmail.com>, "Aneesh
+ Kumar K . V" <aneesh.kumar@linux.ibm.com>, "Pavithra Prakash" <pavrampu@linux.ibm.com>, "Lance
+ Yang" <lance.yang@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, linux-mm@kvack.org, "Chris
+ Down" <chris@chrisdown.name>
+In-Reply-To: <20261205032627.4745-5-songmuchun@bytedance.com>
+References: <20261205032627.4745-1-songmuchun@bytedance.com>
+ <20261205032627.4745-5-songmuchun@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:56:45 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 8D9D4140007
+Date: Sat, 05 Dec 2026 04:01:10 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: 8qefunpreicrbwiws3p5gwpf847imwhw
+X-Stat-Signature: zijhiwjtyff84ijop74eotomdxf39abu
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796443008-183157
-X-HE-Meta: U2FsdGVkX1+FNKSO61qaaiO+RWdIxbWn5m50xKvO4Sua8n7p+t5izdMEtM6MSjY/OSJXkCHoXbEN7L4o4qmyuljTPwpzrjRtCYkn4QVLlWfZkqfSd8tM8BuUS3O381UlDPnA5UgfXt0NHiYV5t9lcEiuy5TB4QfXnSKzqVRlSn8fkSjZOe6Vk9CTp92G7hJEKfqmyJfZLxrlEMS0nixhoQT/mTatVO0yMIUhB7NSFTI5s8j8onwjy1o3LasWXVeGHtrca34RuicrhVDfoxaf8NkKVsI6NbicOTkiRO0Kf6G8AX9z2vKAhZKUeK92u6hpIBU0mdv5l9XfbVLBpbhmJVeWU31WhREDKrPB7PfG/QzZTIe5rpRipBseAydlwo5z+LAVfbFv6qyht42/i4ZGCZqR1+gK9AGbSB09FhNfzNH0UMZgzPk/NJJOdYAXrMtUtRYuXb9KEKYTtO8sBuELjb6c66toXGoHpPDFHAkix9f7ypt9vshp1m0s/TBDNk6/DAXrZv0syRi4zJq9jQBqMfzgwu6j7zO7Oen4fM4JYHDclpEotVioddlB7lBx9y99bw9D/QyEy9q2kyX/z11jufnCJkjs8Q04fgnCsTCUsiGiugYSm81R+1ftAQ7zBDGvyF1iu7G+Mopmc1/riJZ88vlrtHFXct0+jt6ZzBl3IsSMAaSBCBAvXmqiQLgobKAeC/bOMR/3TJiKCDhjVDdejsDQalvrDrC1WXNkh06VFLMkMlT1j5Vulr0BPbRJ7/krWUUnmuTyoVcXOwN/787lx9IFImnBMip6FKnWsKQMNtMRqDhJHHvhMtykktjJ/4eWeBQjF3wHVtDzWM0Inv1aX9v+8dquFEMa0s3nmAAQcRTiRE/p2jzta7j5mRnRQNlk2vrGcLsKM6DiIGxczkmTllRFVGCnzKlAWVqWzm1Fx7lUQzbn2k0X+h11Vi9s/kydNNmhj3zmh5eaDIN6hHc
- vOCqZold
- sdzd96g1SEH+YEZOJlSt3ECU9mV14fUc8eOwnIQnXKuoGCZfPTtfsNqCk0pKOBEkTKci+3g0N+QmBorU1eAfkJDRw+wNNd1crkMISF1vjfzQsdQu0f1UvFw0/QOP5alspQHApr28owI1kgmL7MuHxuQhuELi3DapicEfAd67N4ObXq6GJ+C7OTMUFkAXNGClYYs8jAYRJlwD6gjEDgYQ36vzN9kMtL5TgMuyIB9NKgU8vveiDwbyyW79IcczLrvabo8Vf6K9+Wy76Q0YwICz/XvLo1HFus1MFoSzC81mOfiHcO/rFqcbHAp/LckO3Gj+/dvhqep/o7no1N6KWYLBjyBMeDRJZ6BnOl6I2MFN9ISE2kFEcgF/9enlqOex5HXmtts7eN8lx/c1wTn1BVJXDyrHvvLXOp6RVjyTMNXzw/7ZNi0ZFdScM7nyIzIdkpk4ERhY+ACwGES70k0Pw3m3yswzncWN2ILRzxeZhb5fDURTwCBo/VqB9+tUambbSPciMIsbztQg27MVPVfGHeDLY1E2DdTDBKRzy3RHS0j8VzBM7VmfY025mABv3E/lfhNiDLKPmtUmn7dlH3B8UTaeuvtjYdO7Pm1p2roRPBCIsOYUk+lbUUtN2ZbZWbjxMQ0I7ihi24WybOZTy1GBrB9RFHHtPTKbiPFu/UoCQnksY3lP7TfMe8wfjw5R2H5MdW+zxNHAoEIcZmXiuN1hea8YKuplo1YoNOpNRPtoYCUSzZEBqR8+1eIhpa4VA8RyuG2W/Ln5AXx4uokIzUzIeRzFd7XxOgoAaBKluB9TOv4H7/xT9ZfOQ14TgZpFg2g/+aBgj3RCPO5jhWggVxCf2Rb3nMKLWpY//faqIwZSjzyrtKFNWUZQtwUdIY0R38ivhDzM8ES8bM1I9200gJOY=
+X-Rspamd-Queue-Id: 63C5D160010
+X-HE-Tag: 1796443272-240104
+X-HE-Meta: U2FsdGVkX1/pokBDNm6xaTE189gcoY8zAiI9KGkaITSc3Br6uOLphrq1GLbZpudv69hVp/dtwA4cjJ/34wPaI5Z03qkftQq/JsbXUrqPm0uU9WsWz7whBAQFdumnY/HiG6jZe9eobsR0SSj1JHNJPwMMpRdSEtfEMqaD6kTON50gOWk/a13mpS2dWY4Ibqr70iFiGDM2V2CmJJSP5zrYYlJXGg3fqfWW3E6+ItUWkJJOKIUmuNkw5o05w4M1aQqCGuT8yRa+hO8ekY/zUF8Y8+PknWPgLHSripzbr3Of5KOapxHlL7YPlgo39FTq8mXbHtnOCtZjBSg+T6cQFQsTdJ1D5WZoJqYpkS0F4R7JCmsPh83xU2vj66UFlse9S8YTSXnNZuEzPPXdZnYvqax7aq8SV+3B8jIgfznZF+gZmOAo7du8Dz/l17BcIhu68duKJ9JuEbi11V1jnN3v8xm/+D8RIxiE63WNMegiZsZDZ6xO8+Tu85JCs9F3X52GOfIPHBfkAKH0sOWVls5cGhrkvuoCE0hj57Ef/7dksAJhbQ6Ru0s2lgEM8K0ocJEf/xiQ/96wBfjA3vfth9y/Xzfa/9olXZ6HGDtfVU+CF5E77coxXogUzJqsdh4byLHM3lsQWrnNaPzJxN8RJ9AammtU5+XM8EmoyxSXS/HZ784KlpgiH5sOsPIvjn3TsexDmhivD7ZEnJchQq6wOn7ocviQ5f/zOos+Neot/94tWFAnYjIfGFlP/23vns4r/UZfwaEaPe8dbDcAMx+dt+wXFGgTqO8wWudEUmk1fzLPtb2vstfcOYuVwaEJBjT2XDfmEv1zFuKhz1om7OWZuD6tzIg9gnzvL8HiR/ZJWP9VtE1Y6CnQeedC/luXG9psIFw/g/3wAxdrPUstzJcKCdDXnWp6ZYOlBQwcW+pyyZAqyjiVl3UOL6TZJCnlY1dDi8y515fTxni0AIxx9eOpz0jzhlA
+ MqwCBYld
+ abfI8tPL/6/SR3NPojHJ4aajrI4/HOSwzYapOM0iLJ60w4iHwJTb+QTGvw7v+RuBh3henjySCxPSjJaRQ0fJyuo7IhNkb/+gfJxiyQ+oTSEnt4Eq7wry5eNFlZNQ9AP6vKFVAxXYd2jTCC704bywnpUtTwt6cHU5xCaGjLR/FODKtXy7F7Gqc/qz7Fb0yzbYyhEV6VK+NybAhBp003GWQi+85kJZ2+fuXswnlslnDmHP5qyKZV28E7S/2Mtkp3rsadtntCpujKutitepjxN7eFNzyU5p9JNgCKc4I55MtUxm/tkkTNOa+atzG9Ezo6yzueghZvHotZaobEkEON2ova/gwiCG7k6i3R53h/TTi/54ynk+MjCe7q4THk9W7LNVneEftHaHfW0vUpq7WSmuRcWUiur+7pUT3mDQjJlaU8ElRuN/6bw+Dd4KJiSQmCcd8HDu52ARr0Bvs7Mx1odtz+oJNwFbKyXI64ng2LnLklNusVCzC9BL00y3Apa/mrFXpk4RpGvg3yUJ8tKJTmBwIuvUnIf5jLYJwinNdPbV5s1MP0z2xEZzCTPsDNUhvbj3GwosbuA/0rsUXW/PwCjTEN3nY6qElkjgyreTZxGWo/cAfVc+hnbjZg+Jca8XD8rI3dpRbBQqWTJMCmHtmNkWyohi/ITIZwNEmKfC0cnUhr6T4niMnV4uMw01tNNOERzTLCSw5JMxsxyb+l7N6wX3T/2i1c9cNtVTAqWYkMNP2EBGq7TBbrtGXRHlfXj+wzlPjGQDxZuT4Z+0nLFJjdXuJO5cY2/hLkkAM4fcgu5M4QLEyrMh73FXPYUZ8wDIVR6aoyQfC3Y2OZ3VHk/ovLFce2JauoEZb46r+ABFiOn5/ZNekqVBKojrLkYvSovlydVcDt7Ooq4EBwWSKX04=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,80 +101,81 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] mm: try_lock_next_vma() runs synchronous mmdrop() under RCU
-  read lock
+- [Medium] mm: vmemmap_populate_hugepages() omits section size in
+  existing-PMD guard
 --
 
-commit fd43adadc737249dfd917dd44af112219f9309df
-Author: Chuanhua Han <hanchuanhua@xiaomi.com>
+commit 55f747691766c81eafac3af7d218b9f6c570e480
+Author: Muchun Song <muchun.song@linux.dev>
 
-mm/mmap_lock: add try_lock_next_vma()
+mm/sparse-vmemmap: support PMD mappings spanning sections
 
-This commit adds try_lock_next_vma() to iterate and read-lock VMAs under
-RCU without falling back to mmap_lock, skipping any VMA whose lock cannot
-be taken.
+This commit updates vmemmap_populate_hugepages() to reuse an existing
+PMD vmemmap mapping for an HVO-capable section and disable HVO on that
+section, warning and returning -EOPNOTSUPP only when the section's
+compound page size is at least PMD_SIZE / sizeof(struct page).
 
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 073c5125b4247..8933735d7bad9 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-> @@ -523,6 +523,68 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_=
-iter *rvmi,
->  	return vma;
->  }
+> diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+> index 9bcde4f695232..2dc0b3533c3e6 100644
+> --- a/mm/sparse-vmemmap.c
+> +++ b/mm/sparse-vmemmap.c
 
 [ ... ]
 
-> +struct vm_area_struct *try_lock_next_vma(struct mm_struct *mm,
-> +					 struct vma_iterator *vmi,
-> +					 unsigned long from_addr,
-> +					 unsigned long end)
-> +{
-> +	struct vm_area_struct *vma, *locked;
-> +	unsigned long found_from;
+> @@ -492,8 +492,23 @@ int __meminit vmemmap_populate_hugepages(unsigned lo=
+ng start, unsigned long end,
+>  				return -ENOMEM;
+>  			}
+>  		} else if (vmemmap_check_pmd(pmd, node, addr, next)) {
+> -			if (WARN_ON_ONCE(section_vmemmap_optimizable(ms)))
+> +			unsigned long nr_pages =3D 1UL << section_compound_order(ms);
 > +
-> +	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu read lock held");
+> +			/*
+> +			 * A naturally aligned HVO compound page covering a full
+> +			 * PMD-sized vmemmap range cannot share that range with
+> +			 * a neighboring section. An existing PMD mapping is
+> +			 * therefore unexpected.
+> +			 */
+> +			if (WARN_ON_ONCE(nr_pages >=3D PMD_SIZE / sizeof(struct page)))
+>  				return -EOPNOTSUPP;
 > +
-> +	while ((vma =3D vma_find(vmi, end))) {
-> +		/* the lowest address of interest where it was found */
-> +		found_from =3D max(from_addr, vma_iter_addr(vmi));
-> +
-> +		/* vma_start_read() leaves RCU on failure: keep the caller's */
-> +		rcu_read_lock();
-> +		locked =3D vma_start_read(mm, vma);
+> +			/*
+> +			 * A PMD mapping from a neighboring section may also cover
+> +			 * this section. Reuse its ordinary vmemmap backing and
+> +			 * disable HVO.
+> +			 */
+> +			section_set_compound_order(ms, 0);
+>  			continue;
+>  		}
 
-[Severity: High]
-Can vma_start_read() still run synchronous mmdrop() while the caller's
-RCU read lock is held?
+[Severity: Medium]
+Should this check also reject an existing PMD mapping when the section
+itself is at least PMD-sized?
 
-The commit message relies on commit 44926897b6c2 ("mm/vma: drop mm
-asynchronously in vma_start_read()"), which is not in this tree.
-vma_start_read() still drops other_mm synchronously:
+An HVO-capable section is always section-aligned, so when
+PAGES_PER_SECTION >=3D PMD_SIZE / sizeof(struct page) it owns one or more
+complete PMDs and cannot share one with a neighboring section.
 
-mm/mmap_lock.c:vma_start_read() {
-    ...
-err_unstable:
-    ...
-	rcu_read_unlock();
-	mmgrab(other_mm);
-	vma_refcount_put(vma);
-	mmdrop(other_mm);
-    ...
-}
+On x86-64 (SECTION_SIZE_BITS =3D 27), a 2 MiB device-dax mapping has
+nr_pages =3D 512, which is smaller than PMD_SIZE / sizeof(struct page).
+An unexpected leftover PMD therefore bypasses WARN_ON_ONCE() and
+-EOPNOTSUPP and silently disables HVO instead.
 
-Because try_lock_next_vma() takes a nested rcu_read_lock(), that single
-rcu_read_unlock() leaves the caller's RCU read lock held across
-mmdrop(other_mm).  If the VMA was reused by another mm whose last
-reference drops here, __mmdrop() runs synchronously under RCU.
+On a multi-PMD section (such as 128-byte struct page on x86-64), an
+earlier PMD can already be populated via
+vmemmap_optimizable_pte_populate() with PAGE_KERNEL_RO shared tail PTEs.
 
-In non-sleepable contexts such as the BPF task_vma iterator, __mmdrop()
--> mm_free_pgd() -> pgd_free() -> pgd_dtor() on x86 takes plain
-spin_lock(&pgd_lock), deadlocking on the same CPU if entered from softirq
-or a tracepoint while pgd_lock is held (and sleeping on CONFIG_PREEMPT_RT).
+If a later PMD in the same section hits section_set_compound_order(ms, 0),
+sparse_add_section() and memmap_init_compound_page() treat the whole
+section as non-HVO and write to those read-only tail pages, causing a
+kernel write fault.
 
-cleanup_lazy_tlbs() also issues synchronous cross-CPU IPIs under RCU.
+Checking section_vmemmap_optimizable(ms) together with
+max(nr_pages, PAGES_PER_SECTION) >=3D PMD_SIZE / sizeof(struct page) would
+reject unexpected PMDs on full-PMD and multi-PMD sections while keeping
+non-HVO subsection reuse working.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205033951.1811=
-578-1-hanchuanhua802@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032627.4745=
+-1-songmuchun@bytedance.com?part=3D4
 
