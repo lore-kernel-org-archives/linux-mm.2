@@ -1,157 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8408C606A336
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F2C8606A33B
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=NLhcFNFh
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HE5EfmTL
 Received: by kanga.kvack.org (Postfix)
-	id 952BF6B05BC; Fri,  4 Dec 2026 23:15:58 -0500 (EST)
+	id 4759F6B05BE; Fri,  4 Dec 2026 23:17:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 904786B05BD; Fri,  4 Dec 2026 23:15:58 -0500 (EST)
+	id 424C06B05BF; Fri,  4 Dec 2026 23:17:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7CA6D6B05BE; Fri,  4 Dec 2026 23:15:58 -0500 (EST)
+	id 314526B05C0; Fri,  4 Dec 2026 23:17:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 4D2CF6B05BC
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:15:58 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E4FD8A0138
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:15:57 +0000 (UTC)
-X-FDA: 85508616354.22.2C34E17
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 2752B140004
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:15:55 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="NLhcFN F";
-	dmarc=pass (policy=quarantine) header.from=surriel.com;
-	spf=pass (imf26.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 00F7B6B05BE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:17:54 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7A7D8A80D3
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:17:54 +0000 (UTC)
+X-FDA: 85508621268.19.E80DBEF
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id DDBC540007
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:17:52 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=HE5EfmTL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796444155;
-	b=ClfmXG6IDDW6Ltk+2kXnDJRbNGiJt6tbOkLUo1czrNu7sfFjFTLT5koMmcBihAm+sLoB7L
-	OSfcMi6E7160nNC3F1RhAsQqO0QurpHvhuV4tHIwoiITHk2fdxCy4AiXQruJJG+IFfO0ds
-	U3sxvqwNSmsHq7mdRVYKiDQ/wlQ6p2g=
+	t=1796444273;
+	b=XT08x4xzc6SK+9xMYRl//xKf2Tg+MM3/B3So6hfTWhsYiClcRzWApPVKqjsYcbgggX7KjJ
+	8URg3MOk6mzmq1G8Vxha7WNuOhinFjniu89IPGeVj/zNf3GFvqN9kLlfZHoeVLGEyaSNiU
+	xjDSfq8qnXnqXrn5ospNlhsrttHDL+w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796444155;
+	s=arc-20220608; t=1796444273;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/P5ZHYIQnsE6FM/gC0SGjuEzm3umHytkfhXitzHlXD8=;
-	b=yPnvS0/dqvbMU6S9fZpdWnGTE8VvxC+O3MNMYejqavLGPvglysl3tCWtE6pimVv4Zv+45Y
-	WPWpak5CpThLOUhVPnFIYm7+yAi5Iw9f9IEX8RO5DQUMyuZFI/filTn4E5XlYqhttru5AR
-	arz/eXkT+lqtiRqdoU9VUlyrMW1dh2w=
+	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
+	b=3U6gUtyLZ/vFnQwMZcyH2hiZQWJuKATNRfPyyhTPacI29RC37etqBjU1QJzxrH3CDIy80B
+	kGUGPyrIdZJJiR3QKDomVoD1s2/pVV0lxjLDs43njvL9HTEws5C6aCJRKJuOKLlzYoBT1s
+	/wBhMMOstA0f5jFsBGM1thAey8Fixuo=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="NLhcFN F";
-	dmarc=pass (policy=quarantine) header.from=surriel.com;
-	spf=pass (imf26.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=/P5ZHYIQnsE6FM/gC0SGjuEzm3umHytkfhXitzHlXD8=; b=NLhcFN
-	FhsBjiII2HaTlvjAKk16wksSQExipQTkQuUG+A3PXrOpn+aR2tCANNTuDl2yMoWB8z6vUNQLS4Zon
-	jNEJ1r++MVoKA/cCfk39S3zf7+b5sPyEUPwQ26jXfZPfaa23sQyXzoG5OVyF+hBKcr8tArGFE9KLr
-	8D6VEUDFWjF13I6dtV3Q4PMm+HwKjZKuKaBmSuQ3CIgagMeOtf7iHoWPxWDofhX2GGXiZTxmgfED/
-	xBueyNwbvJ1AaLKcEW2a9ecvF2g1+vH2mrf7nsPzR7busZaMHDexiCng0gkLXS3PVuEXn5VHN77/D
-	Js69aabf+qByxe4cXdgENT2UkRmA==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZh9v-00000002fim-3qH6;
-	Sat, 05 Dec 2026 04:14:03 +0000
-Message-ID: <fe0edb109a0a24470896a0e694b64796ac1a5264.camel@surriel.com>
-Subject: Re: [PATCH v2 31/31] mm/migrate: use consistent folio locking logic
-From: Rik van Riel <riel@surriel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
- <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
- Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
- Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
- <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
- Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
- <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
- <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
- <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
- <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
- <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
- <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
- <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
- Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
- Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
- David Rientjes <rientjes@google.com>, Shakeel Butt	
- <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
- <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
- <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
- Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
- <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
- <James.Bottomley@HansenPartnership.com>, Felix Kuehling
- <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
- <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
- <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
- Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
- <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
- <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
- <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
- <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
- Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
- <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
- Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
- <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>
-Date: Fri, 04 Dec 2026 23:14:03 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-31-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-31-9aad65727632@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	imf07.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=HE5EfmTL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0F1BC460B6;
+	Sat,  5 Dec 2026 04:17:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC4F1F0092B;
+	Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796444271;
+	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=HE5EfmTLKOWCz7LIWGBLG+PbR9KUmuhn0I7++vlzEtKkQgkiozBiMuFWWXBRVOvsA
+	 Nbc5inmSAZl97QP8YakP15D7BTcdYgJ7LnhAj4zhKSeDmAiAruzcqf/wNl8+4Zz4Ay
+	 JBM4/oaafFeYzBziojKAhjY7szEQTQrXLbS1bkoquTi4GzPkcMa90LI5PY24PRO7zX
+	 VgK8BuR4JxtzxSouI0gN7DSYJxwulPtN5LVOR0vt+cI6EvRRWhI/e0lhLauGV7aQ0z
+	 N2b3wGyqkJ2kkxqwFq2OXRHvPh34+f3A3rrKoIvrz4r5OQli1Bb9AeKime8hqlGstH
+	 OgSGfU67/sf1Q==
+Content-Type: multipart/mixed; boundary="===============4011792300157996071=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Stat-Signature: uipu5cey6wobjjqd1qioo8rb9x1yjjzb
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Message-Id: <6a55c0f79ed188a3985b11f045ec7ca42736572ebea2162ff840a903d4d20fbc@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-19-jarkko@kernel.org>
+References: <20261205032633.1702772-19-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 18/28] fork: Support CLONE_INTO_RUN in clone3()
+From: bot+bpf-ci@kernel.org
+To: jarkko@kernel.org,fsdevel@vger.kernel.org
+Cc: jarkko@kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	aleksa@amutable.com, alex@amutable.com, viro@zeniv.linux.org.uk,
+	ast@kernel.org, akpm@linux-foundation.org, andrii@kernel.org,
+	luto@amacapital.net, arnd@arndb.de, baolin.wang@linux.alibaba.com,
+	bsegall@google.com, brauner@kernel.org, daniel@iogearbox.net,
+	david@kernel.org, dhowells@redhat.com, dwmw2@infradead.org,
+	dave@stgolabs.net, dietmar.eggemann@arm.com, eddyz87@gmail.com,
+	emil@etsalapatis.com, ebiggers@kernel.org,
+	georgia.garcia@canonical.com, giuseppe@scrivano.org,
+	gnoack@google.com, hughd@google.com, ihor.solodrai@linux.dev,
+	mingo@redhat.com, jmorris@namei.org, jack@suse.cz, jgg@nvidia.com,
+	jlayton@kernel.org, jolsa@kernel.org, john.johansen@canonical.com,
+	corbet@lwn.net, josef@toxicpand.kvack.org, a.com@kvack.org,
+	juri.lelli@redhat.com, kees@kernel.org, kprateek.nayak@amd.com,
+	kpsingh@kernel.org, memxor@gmail.com, lennart@poettering.net,
+	liam@infradead.org, manfred@colorfullife.com, martin.lau@linux.dev,
+	matt@bobrowski.net, mgorman@suse.de, mhocko@suse.com,
+	mic@digikod.net, rppt@kernel.org, neal@gompa.dev, oleg@redhat.com,
+	paul@paul-moore.com, ptikhomirov@virtuozzo.com, peterz@infradead.org,
+	rdunlap@infradead.org, serge@hallyn.com, sergeh@kernel.org,
+	skhan@linuxfoundation.org, song@kernel.org,
+	stephen.smalley.work@gmail.com, rostedt@goodmis.org,
+	vschneid@redhat.com, vincent.guittot@linaro.org,
+	yonghong.song@linux.dev, zygmunt.krynicki@canonical.com,
+	ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
+	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev,
+	mason@kernel.org, ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
+X-Stat-Signature: 1u9t38sp45pi5tq9r4pinekboriua6ue
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2752B140004
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796444155-191715
-X-HE-Meta: U2FsdGVkX1+h4xdVURglyIZxGJGFHtznlZC6rT2X8QSkB6bvG6XuO+Y2fXL2pQF3D1vg5B4DkBbewBC48Ja2Zk/LXNyK0R7RF7Cj+GmGegngmBSqsf3KheWt8EE5Bnd7Rrwa0R0MSeOmkgqpaxNrbZU1fXh+BeDwcnQpmzZ1My4fcZNp/ulUAoSp4lFmY/WRsaAVuqNeuuWLz/cJcmfBuTyPX46L3jxG9yuDHm+asnNla/xSUUDBfyqY+CG5b670/F3RXwk9XYhlhG1wH4SYnYW+8mnTaSoLMIx9N41PMjcxJ3on4qAJSakgvgbWz/y/8ZSlzRdIS8Gyl7K2ARwnkfIzPiVOz7SPtYkCCLF4BEiVXIapVWB8cANeaRcRPs2nO/wnJYuNcvwiXZoY+UEOdZSgX1dLRJlGzoqbshsxpA4zLK+Gayd19aHAfaz3y4Kx6f0U+HCNLkohxOrn44tvqi2R1efSSVY20emCyyJQuM691MgC51JWdDjfVw0zMT8EZwYJPbDSqPcFtOce9Y12ojPv6qqRtQNASkg4CAFjd5NufSK0KG6eaebYdZ9cZV6+dvJZwMLK+LeAgoEJvId6+EwUFyprXM1l4RAyFGuD+P0/e6KENDGIttcYF3VNR4LgDJlZ+rlqzQUlNzT259jY0szuQZVYmxN8A/GcJrxiRBm1jkH4eni7wVE2ygmROxCmks0osqNB8NRrlc8u8Y6sHgni3fpg5J/tskQLPPFph1W670GgWbp/6xr/5pxvrqALLRPAUCN20CtFsY30hvOgGMy9a1HW9ZHVXe9YRht78gSwcocdF7jVZpXMAPNJkDmWhCsVKd1pCn+RQW9dZEwye15GYBE0+UCu2J9KMbp5SUbSnMA94TIbhn2K2XMLcCVVjL5rL+8+WdceBu1Rid1b2xdunIg5b9tyKsPMl8BuI51T7GQnTBnHEo5VK5ZhjYgZp0+z1l8g/NH3Dvpn8wH
- kY7O/Ydy
- T/h/3scrvxoT1TzBmxHrq9lCxuFiMWiiZezRouzZVpbg6ewAefRTlKRiSH4gKZ9fhLwHoLPq3fBRkriB6CsGJgkXK2ODkGNttQrJWac42B82vHdMbmXC6YfMap2+frIC0cubJktns70nr11f21yNHFsnz8//mUN4beeIqTnlszNa17dRDvzU1rRHMbF+SvD8RybOHUEElf2vOKNI00tVGlEvCryOzb8GSImbJL9JBw5V57x96ELRkZA1pr+PuuPVnCQU5gbD4MqNhw7M79uSlG0Bkn7MsRCvkA6xH+0DT5ch+MuIGfpYaOycwsIDA5KvjOzW7GpxxUUzATpmxmygZBGMEScNJto3wVKWXRgUwLAGRSdqkuZfEGSS+KYTrJOd1b6nSLB3GsEvy05auc4fuy6VbhP89awmM51y7ClHFaqTsLAMYMMej5bDk6Jm5IYncHigu+ECkAizdXdZAl/gYX5xgkJfAXNh4N0nztHcud0vfykpDvY3sy3hRKP86MxE0faGhlh/H854B6r1O6hpKcyRtYgX2IR3FfB7fR+sHvfAiV5/WtNMxYUdWFF1OdSSKv9UF70o3qkfDdSr3/niYK7bAFmz7fxRsg7kS+UHnFMdKeZnd9R9z9DZTxiUyQOZWOHQUtjBiuRg54aNIJKGZ8Wg8LQ==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: DDBC540007
+X-HE-Tag: 1796444272-536289
+X-HE-Meta: U2FsdGVkX18BWyDNHIHQFg8X4ZbN6JWvznBnMBJ3I2rImI9ItdHscL2wJt1M1cTQVwOhsnovX4WekoHjzS9LBPMhT33Yu0q313r/05Nw9lbiU4/YXQYRKWsCYGb1lqxuY+/4ANw9aUUJLGnok1DxIov6AY05onwjFybNBNGOZMY2yRXjgu+UEKSjlSyT/Wort48WxGo89LFU6D7ljG1/U4Znc1mVLUwola0v1s/H0mEq7bdlPVZra5ozEbopXlyGra3DK2sEeObPivsoIwpe8b+XLBwSmKYHQuyzN6PZnSy3PhCwaDAq7qqmkn8hoWP8fP8XHN5khu2DncKDvLpzKFDpSeGarpGK9wiqI/+XJfeJseKDEgkItlHLH/H6fSQSQAkUMy7aIjl59cY44BG4rGqPGYY5ssyyYFF+rTMQ5ylhT2kAhfzVF8ZWxqPvyC+UoY5E5ro4Ke+JJykoi4REP0TW/UGV4q4hbM670ijaTHqsY5jxSf3dFTPgNJ9E8QaBUxaIteNaA8znj924O4OkX52d3Zo0FEkA/n7+8TfFPtAR6jWOP7SaYw63t0cfsFjJQq/07LdHU6npM/ykK2IfoXZ1BJiHvWXIJiNveMxNgI3OC9FJS2Y+N65C2dn1W+zpempp5I1UWzNCy7/mfdQsxp9UOLhNxIk74UqjQyrq6m2DQP8c+qwNchYqgZBcGuMfe/HoZS/UTXTZQRTarZx2r/HmUIq72Ld5ZlGJLQBwT9jVYyZOo+tZsQaL1e/AOLmyY5mSbu2XmHgODTQDJTEl9c7O4OqWNGwXi/OkxTIEj4T5VX8Njmjdgcu4+y2mv1OuNOQG/vrk0LDn6sgiwAOdANelQSXUPgYpyxhrnKtvmyMPLMvZ4dNQwWsXXe3jQAeWIl/UDkjha5xvLQyE58IjosYr17NrHRvHh8znCy0q1i2w19pI4co+xNW3uEZA53HC1sgPvipw+RxQgPKN1Ok
+ B89uR825
+ qFGGQ5fSuty9DiAPVFGTwt+B7u79bA8UpGLra9qluD+mpQIJtGvcymJ+LH9C1xYQf9qzYKO87Y2IceGy2uEJxQGNvrI3KvUIAtTb5kJYP071hDfQ50mZDQj6/POBwMDexF+knsu/OvyO3qujfpCcu75m0JUtrRCoCz0UwU+ySXP/1o+QaJ0ZP0ElBdQzNw78ngrgSZ/U8zJbkDI02+LXRSXBfNbnoNIRKC5rTvpTFfy6vFPuGm55EnVFZ2B1BvSpnzy0QLjkwvz2Re3e13E87adH7EPxyPGvELlk5J9Yuarxzugrg6XCQB8At85hMGsqvCiscYXywT4xRp+QkQqtCbGcdjsMM+vUMiUEYieO8ZKx80rYKy7fnVOkKMNoUrsyIst3aAIi867Vz4qLp5kE7RNq34vM6zftmW11hhFansr8xRQ4Ss25GwmfjxvYoJ2Lls59VvxXckoz6dP0ALS0P7IRwvOcH53salQXyGfQJx4uPtQXnB9BMC3jgfG75ekheynY/wCRnWmpzNQjHtbN+sbHT2WU8F7iAyGZ6wcYkp9Kb6ECcMsDzs0oBqIR/ZpFobaied2xiBwpeWQfARO0ai/6BlECFhODXHmFfApDM1GXcrGA4aQdgSxSU5LxT+kuEwNeSBhiTbEvLQS8boIt1+NOCcvi+sqL6b6d/+cVFVN4xX8BAGImieR3zxK1vLvGmD/aCLnmSNm/uskNq2DRgQCAkOthu8UjEXECb0Bc5Ww18OIU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -160,52 +122,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
-> migrate_folio_unmap() never blocks on the folio lock during direct
-> compaction to prevent deadlocks, as the allocating task might hold
-> that
-> folio lock itself. Further, in MIGRATE_SYNC_LIGHT mode, it does not
-> wait
-> for the folio lock of folios that are not uptodate, as that would
-> effectively wait for I/O.
->=20
-> However, try_split_folio() blocks on the folio lock in any mode
-> except
-> MIGRATE_ASYNC. Consequently, a task that holds the folio lock of a
-> large
-> folio while allocating memory could deadlock when direct compaction
-> tries
-> splitting that very folio:
->=20
-> =C2=A0=C2=A0=C2=A0 folio_lock(A)
-> =C2=A0=C2=A0=C2=A0 high-order allocation
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 direct compaction
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 migrate_pages_batch()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 try_split_folio(A)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 folio_=
-lock(A)
->=20
-> For example, shmem_swapin_folio() can call shmem_replace_folio() with
-> the folio lock of a large swapcache folio held, where it will try
-> allocating a folio of the same order. Some conditions make this
-> deadlock
-> currently impossible: direct compaction skips folios that are not
-> smaller than the requested order.
->=20
-> There are no known cases where we could currently deadlock. But it
-> should be the right thing to do to make this locking logic consistent
-> in
-> migration code.
->=20
-> Let's make it consistent by factoring the locking logic of
-> migrate_folio_unmap() out into migrate_try_lock_folio() and using it
-> in
-> try_split_folio() as well.
->=20
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+--===============4011792300157996071==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+> fork: Support CLONE_INTO_RUN in clone3()
 
---=20
-All Rights Reversed.
+TL;DR: Design/cleanup question, not a bug: new pid_ns_is_adding() in fork.c
+duplicates runfd_pidns_alive() and the loop in alloc_pid(), differing in
+READ_ONCE() and init_pid_ns handling. Could they share one helper?
+
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+
+[ ... ]
+
+> @@ -2019,6 +2035,17 @@ static bool need_futex_hash_allocate_default(u64 clone_flags)
+>  	return clone_flags & CLONE_VM;
+>  }
+>  
+> +static bool pid_ns_is_adding(const struct pid *pid)
+> +{
+> +	int i;
+> +
+> +	for (i = pid->level; i >= 0; i--) {
+> +		if (unlikely(!(pid->numbers[i].ns->pid_allocated & PIDNS_ADDING)))
+> +			return false;
+> +	}
+> +	return true;
+> +}
+> +
+
+This isn't a bug, but this helper answers the same question as
+runfd_pidns_alive() in kernel/runfd.c, which walks pid_ns->parent using
+READ_ONCE() and stops before init_pid_ns.  alloc_pid() in kernel/pid.c also
+has an open-coded copy of the same loop:
+
+    for (upid = pid->numbers + ns->level; upid >= pid->numbers; --upid)
+        if (unlikely(!(upid->ns->pid_allocated & PIDNS_ADDING)))
+
+Could these share one helper in kernel/pid.c or pid_namespace.h?  Or is
+there a reason they differ in READ_ONCE() use and in whether init_pid_ns is
+checked?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
+--===============4011792300157996071==--
 
