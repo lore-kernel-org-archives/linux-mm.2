@@ -1,132 +1,164 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C3BF606A6BD
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:27:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 091EE606A691
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:27:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PLJJIko2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yo71UpKI
 Received: by kanga.kvack.org (Postfix)
-	id 034B86B05B7; Fri,  4 Dec 2026 22:27:05 -0500 (EST)
+	id B58676B05B8; Fri,  4 Dec 2026 22:27:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 00BC26B05B8; Fri,  4 Dec 2026 22:27:04 -0500 (EST)
+	id AE11D6B05B9; Fri,  4 Dec 2026 22:27:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DEFC56B05B9; Fri,  4 Dec 2026 22:27:04 -0500 (EST)
+	id 95B0C6B05BA; Fri,  4 Dec 2026 22:27:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 140F76B05B7
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:27:04 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 71450A0282
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:03 +0000 (UTC)
-X-FDA: 85508493126.02.88EB748
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 2456814000B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:01 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=PLJJIko2;
-	spf=pass (imf23.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.181 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 2D7D86B05B8
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:27:05 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 90D5FC02F9
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:04 +0000 (UTC)
+X-FDA: 85508493168.13.D9F6518
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id E7214180003
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:02 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yo71UpKI;
+	spf=pass (imf24.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796441221;
-	b=1kRRK+SSrrvNOauDfSinblRZ5q08wYj7TGV6Dk4YBC069mvygxyA82V6Ya85x7Pw1JFsvl
-	HmglEd516Xa+MkAZJRBqfuJPPWbXYaqWA6GgjWjdKEy4Azd0Dbodk9Sqa1ajByKm4QgZWB
-	zM3N0D7mXYJ5A5wFvFNpGZQn8pv3s7g=
+	t=1796441223;
+	b=t6cedJKMLa8hnQLsERvfZCKs76vxs2oWnOU0ES+NNIiZjB4VzH5lo0fmxknelnxEMNXAxq
+	pHMFQmT30eUXXhayqfPh2kKhb0g9JV1HoTi0wFQr7D+K+xCrdyh1efDStQ+r6JV4DsLIff
+	hiAzfNTVKLvcvQ1l+wAg+96cdZjXWTI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796441221;
+	s=arc-20220608; t=1796441223;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CTUpAEYU6YKPDmc1ZrYfNRbcnrDx0x5YQ9V8qeMs5jQ=;
-	b=ds8Cv3xuM5eWSFncxDE4KEguEHJjSvMXhSqv2GmIg3vPAGaCWAbfdMWXe6OQR2KTMWgXm/
-	ffM2q7CfidI26S6tFkxdqHvNltsu9vNS0Mh3iBLgbKUph0bsLw0sWr+IMONiILF6DSgs2S
-	O2cTQbU/uZDdZKiawpwu18cNsEpAge4=
+	bh=vM1mKrQLSyzANBNyG1aKfJTP501fkwwz9TXQLi7bGuQ=;
+	b=rtAf954N76pZakBFDkFXG1kT1JQ2D6t2BcTWk2Mi+b45U+UYqJgLSi2NUR2DqVFXbWbg6F
+	FkTMcwMC98EuOaVsbbz0eSfF03aPhoayL/gbqsjOhAaSTGrzdQlzje0A8NvBAElEQqM/GT
+	myPGzrEu/Hazxr64+g+FOpnYXpwLfcw=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=PLJJIko2;
-	spf=pass (imf23.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.181 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cded3aee68bso897011a12.0
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 19:27:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796441220; x=1797046020; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CTUpAEYU6YKPDmc1ZrYfNRbcnrDx0x5YQ9V8qeMs5jQ=;
-        b=PLJJIko2323gDnU0aT0VjiBzozJHFBEY1KqZ3q+DB8NQaM3K/CcTgpMXQ0xe5SBVcs
-         xAG3/7eZ+k5Q5fgdEFkNyRdAKW0gOlKs3518aXl6T2GEY1KZAcALYvEKRXUlfWy/+XOe
-         +1bziOOW5KE5iaEd+lnSerFxuXosyd3i0LhUOHEmXNW9GIrRnSvH0eGhDbSHT3721kjf
-         51ZqtmKXlxm0/3zpQmdQrtPvZ3a/Dm3Wof/rApn9soVZnZGYXN+ESLM5g7ypUXJa6/EA
-         R3HRuHNXZQsfAOdDQ2ZoIHq0R+ZaR3T7ixavCL5JU11isbnf9aq2DpR1n9/fZ4mxQsSq
-         QW+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796441220; x=1797046020;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CTUpAEYU6YKPDmc1ZrYfNRbcnrDx0x5YQ9V8qeMs5jQ=;
-        b=jaR8MdxSPZ+2Vs26zrwOmzNaAir1Ght1nA/oJ9YhsBa90P46orRLpmPxHhOfj3Cu7L
-         URHg6phbv5l5FP+NjGZgOyKGaQZbIORH3FsMImrPGmozxWtSTkBdarAq/XuGhDlfLJVc
-         WsvPUVpj7+Tl4DPPY+GWHSVMMr9OmGZ7GF/KFyRYD6//LaepKirqxJh6nEj51+RAWXMR
-         rdNeHDoJbZo4ltwNbT7c6gZ9rWt6o5O4ai3zEuFi1nbq/GBtxaQByD0ExQR1S7zLVC2x
-         dhpVK2zuITUz3+VQ5JY3fuugH+WLSt/19Gk5DTTlasgzrNqa8Xn26vw5NjY5I26jMc97
-         U7GQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLUiUsQRSJzNgGkYCIEDnXWXM/lvlDY3ZxO8R4EGDWlJAlXY9hd+Y4liQo8Q6eVFlznU0J2ZjNCw==@kvack.org
-X-Gm-Message-State: AB4q+uHWUgzZ1dldlxrL6P8UK4zmGTDHGjWj+RIYlhpVouytGRS5DAEl
-	i6LdDZenTl1AEkt0Qhc8ukaYOdHb0bL1LUv6D5i4RgNP9c6Z+bEz3h46YCDWmPYvV5E=
-X-Gm-Gg: AZFdTZfmvLaJSQhBtqbRvNq/W+c+722vqTqcF/lQXK0Zdt0jBFlLdNa/Yg0cPFf6Y+r
-	T4e/yIyLRHfrAppGSvjCCLK/j7qJszMsrlJB59Fm9Kjfptc6WwgQcP6FpqPmHsEZaJ2WLv+jN/Y
-	mxDQ/zRDo9vOsq1UjOk38w8XydYRhAnlExmJsYVtSkEkZGZoGNB9FHfe3fFGjk1JzrTieoJ0Ts/
-	0RWLemok3nIvqJTwkQ8csrJ5ILEbbRkckIPt9Ovy+NqFj6OjNgUjJv5x/GJo9KEc7/UfnxrUgw9
-	0JHZwSrkLEzi6JJL5/kn3gdEiG4v7JQlEdLa6vE/20aRgyDIIZCgz+zEAkiwAdYjOeGcvbS4yuv
-	uW+ZBeGlhg8AlUSJAMumqppAqNtxB0+Jud4I3NoUBBdGDrAYuV8PSiGlzSvGTzrBuFTncB3N/N+
-	JXovlwuGhgswejtLSurhH8bkZd/OlUXA8kNNTr81IhrtVtuvWHoc2/opgyEVk//diXn0Jkk3dm8
-	abrz8G3wLysAvlequK9J6zrJ1TskBin16ZOOyHSB3VP2Kym1HVIseA50Rs8MvQkQH93wg96FXpT
-	wfFQorO7ZzdcTkeSwigMQ4JPCvskMzm7z5S2WiGmXAlXwzOTFBwZkRE=
-X-Received: by 2002:a17:90b:4c02:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b5e0619bd3mr2203088a91.13.1796441219795;
-        Fri, 04 Dec 2026 19:26:59 -0800 (PST)
-Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm12774893a91.3.2026.12.04.19.26.54
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 19:26:59 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yo71UpKI;
+	spf=pass (imf24.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 440C9618AC;
+	Sat,  5 Dec 2026 03:27:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 369E91F00AC9;
+	Sat,  5 Dec 2026 03:27:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796441222;
+	bh=vM1mKrQLSyzANBNyG1aKfJTP501fkwwz9TXQLi7bGuQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Yo71UpKIPdKNJYNJpR+eWuvPM0eyt2yReQVFiTCaMc2eLgDYqQu6L0d3jFJ/plERZ
+	 ESuopCv8RWii7TSmqTN8wvnuXsLLZAFprD5Se3+n9rdV2Wwi/9EMP4gibWyhPZQZoe
+	 RLeI87zl1X2ED0DuBC8R+/lg4F0Wh5YugCD+VjbnbPEFHBuuAu7XGK2fJyk5FJNnOa
+	 kOugj4qhkSI+yUhONL58INz4Ya7z9Ixs+pLHdKHhMdQPzlPPK6LImKIznzzc1Hp9oq
+	 ww+fsufwi01AYFR6BZoYISFLa8N0j6DK411sfwHuqPhYCd6kmjTkbk5ExIOcIGCIUq
+	 XPl7qM4R4hDoQ==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Muchun Song <songmuchun@bytedance.com>,
-	Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 2/7] mm/sparse-vmemmap: align page-table helpers with core MM
-Date: Sat,  5 Dec 2026 11:26:22 +0800
-Message-ID: <20261205032627.4745-3-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261205032627.4745-1-songmuchun@bytedance.com>
-References: <20261205032627.4745-1-songmuchun@bytedance.com>
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v10 03/28] mount: Add mnt_ns_get_root()
+Date: Sat,  5 Dec 2026 05:26:08 +0200
+Message-ID: <20261205032633.1702772-4-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: h6yk6ghnez4oip7z18oeeap8yewhg557
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2456814000B
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Rspamd-Queue-Id: E7214180003
+X-Rspamd-Server: rspam03
+X-Stat-Signature: ugum8os37sq4an1kqmkykr4tdqju8uhh
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796441221-277290
-X-HE-Meta: U2FsdGVkX18gAYr04dAB41kFmwKuHnxSh7Jlc0ODvp5Lvq39esAcj4gChKpdTunHGPHB2J8He+Uo7Cx+j6GVEoGw46B0J4dKqgP+jWxAlHzBtBXYSdGV1qCzVtANQcygPKc9b8FuiW3lZMIErT7yhbxDWkm4li1zWQ8AioMmFzbnOPbWo/jOdNowvrw60gk3+1/7Lh5wPLHC/XbkXJJ398gpvZpax+hSDYTi2XxKOis0Kw1MLk/IJt7fKKGwJcLAg96iv/D1/ZL5beucT5qADyYPBgjspCK6EeXVCoG03/P6wXoOn6TMNhUJ3jYcfs5/tsaeJLF4MUpa83obH0BZNIwrV9p8GkCbvdILt0Sp25Ad9huetas/wIkwJbAikQtjaGNdYNWM438WL3jFN6PcOdgLna1NR5MlZwUi0PthYP11iisFNSUNm2frhB5roFTp9LS1LZvPrS5diGCMKrOrOm3JeXGqPVXON8wXWFtTDQO0p/M9GjeRw2J+irYNZumTChBZxvcMY4UH663DdI32GWcZTx9KHB1s5d4xH/jOV8Jdh8Z7wEMlLuYMzlbdYjJ9xQ6fB1qj6H6Lf++FdbFncpDXmXdvGhp7upAs03fOLxVDm1bQG58kp3kAWov0OurT7Aupi+Q7iKHExuWqRmKOLs4HcNAPoHchEPDLSseChdQWOlXlOZ3vin1scEOtjd2+5U6FhBauGRqBsSZXRiMzR+fTyO8Qg/C6YyWjRysoNfvJabFbYSnt+07rr3BHFqqcoCJHZOguPqQ0ywMzRG7m1AImX+vtA1bDIS+lYMTaqYyE8kAS89NCw9rubu+GB3cTJtpsEmWq1RhJ21c/O0ajCq9ENw9ZXCsepQlt57zlQYocd9ORrZQG4itX1WTCknkMe3JN7TGCIr4cYNslzxxtkrZmOWOBAWgjkM8LZdnXRuC1qS+sfjsKxxCFQbxuABtxjTBcziEkY1XUpUkiFwd
- tMKd1viB
- d24Qju1TF8G7nuHabDK05vTmUK/s7t7ignMIoK37fnnIa20jpz7ksMEo4GfYBLAYl5Y1DKsLkr4GDsXFbQ26tvejGx7lJ59oZrEEw63HEZ5FCwnlf4Pr1yYsbZ9VpBuzRiAr+e5PXcwjIZgNPKTirLbnOcp6YOjfOFaEWri6fBmVQa0N1g2+Vf4x1J/5zEGmUf3Ab/Q6Av2iPcrSHFw4v2AHN0bC/FcaAx87HmKG2gOsKRyQBgCVRGn5nzoZ//gEYNxmBaCU8fQKP6BebcEuZK5gh77C5t+aevcsgIlVE9SDjlF+3U52FFVyQkFaWOLfkyg4RON0r8nybbGU4xoAWu/IoFlQCG77cRsHvM1tgomrVQtgH/9Y7amK8nU6kgWf0lTZD/B3PKT236euhX15dMBmDVwmCNeDuD9OHLLe2fHY7hHt/6r0DpdhTj10OCV7/ZzUlj9lp+DaAwMYMaclf6zSe/YsPEQgxYTms7bRjsCe+DFT6sfScWSg7r8PAZC4lBtWuLx/G6itCqpCV1qWr6wFalqsJXd2rxZNDcAhU0MrjyZjVpyLyn++xmphkWwJ1dKEXCCXb0xZQicIdZ4c/l/D1lSPD7uYDSLo1NdNU91yAbE2IKOqkV3zrug==
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796441222-293251
+X-HE-Meta: U2FsdGVkX19ckXntuqLArh5QevKT2ysP4/3uBk4q9CbtaqlLyq9nVxYj13Tv4k8uJgpb2h7cg7zbCM0KDDXY50ZS0SJmzSjWpu0YgLUPUxdkqKpKXxnL0XTLRhQ5tLTIiWWZlctiEL8zvbZibkn8j8xrQkJyYjRPBiTSaabVLteGB3YXM0yp0oZJ/p+VklQvUTcIOjbSEPm+bE1cibeg5dQZ55slZFKHapzGrpCWcUYQnVLPtbwlDyJLJUtzRQdcveIDO/AKFi7McqjPvwgmilN3ciOcDaHbS055oDNzGoHeHiDhzXGYSZEpE70yH08m0z7N+2F/Y3W9/icuNHxIReJp84tpaKeALKsz8FXYnCkTwowY7XT2Nq0HEk1xWEqrQLsJuCnHC6Hcp5WzoUtNqsPv4z4JXEs/CmJ8aSuXAAMGF+3ZrEKsTa/w0sYZXbwF1v6Fm9RQJB6YS7AUEVkxYVVrmFjxOKXbH4YYAxZhfoTsIv+0vXTe1VTKYmNesbfn28W4El5cJ+GI4MfYWSvypDlLnOenpyCMgyFCZtttUSkyylIBrowTD/sR4UtFOFUXQzRzGnXsSECpekQ73a7lg/rEOrdJZD+cDj4+BFWRrryxxqjYV8SmKgF78a0i3Ge3f2EbJH7bSZZkZdsFFO90+0poUzzeDwzQcAZN5NVlntHpq6bzIIAwIn7JfN3zkz3kWlym8/4wgN2+cJQ3J2LCf2p2ywg6qb7QK2V9goI+CpmzJuIP5oqSGo3cjwjBAicn+DMTU5nF5EKURwNR/jyivVnAehuHVxkhCB5LOleMdfEvNXRktSqxxatgKJj98sf5jF8o8EXMbrJhsHPID7IPKEwIAEyMELsmY9Fau4g0WwnOZUXUIWgUDGVjbIJXT1yjUqzifVhYydV1Vf/9gAaa3FBhvb4lrW5p5ve/rdNKyxdznlkJA0V7bfhFdtJJ7OCIENUbuysQ4afqMkiOSVz
+ FjO1856O
+ qLrn7Vpgnvpq2VyCTmCPYLGP2QhSs1m/sbsGuHJVxvSOs+KWUAfJGEPTtiKWoy/WGkD1DfIXhAeRmFdvF3BmVg1V93QnUq2Zo0l0m9mHQAxyYmnaR5zGf3a9pD0cCthDt64L0opKXhdyxjK21/cdwRFwzAQtfwRsRcNno0vNodMV1kSq5dqTm6RKsITTu46ES7EsLcX8wJ8Oss+g18y+EeKp7e1CCojFO+Jm097pbkrINCc651Uw4QzdMd3/7miRyECusQrh3cOSbwZI/TbIfE0TVWb2rf8T/SCMQ+ufq3nU2JHwK3Se3JSViJuk7sRU3uuZ/KEyDYH6b5HX4UPldUBU22azUIdysajZLoyApqEri0fV0xk3ivaECzhf2NMlGGLySD/IWs/z8eVMnE/0sSTKN3qqQw95fTgOXoAY19rcRLM189iyET8/+WsIrMMFprpR7FLeNSN6AJ72VweJ9T11u05YI6d634vNR2ooypx8IsMNYI69xMR16rQHPZOA5PvnfbNhYWdlUUa6m8VYsDXegUfDIAQ/ryyThxYAg6LM17fF7f9WBUhQRcw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,202 +167,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Core MM page-table allocators take a parent entry and address and return
-the next-level entry. The sparse-vmemmap helpers instead return the entry
-they just populated, leaving the following helper to derive the next
-level.
+Empty mount namespaces created with CLONE_EMPTY_MNTNS start with only an
+internal nullfs root mount until a real root filesystem is mounted over
+it, and external callers have no helper to resolve the live root path of
+an unentered mount namespace.
 
-Make each intermediate helper take the entry it populates and return the
-next-level entry, matching the core MM convention. No functional change
-is intended.
+Add mnt_ns_get_root() to look up "/" with LOOKUP_DOWN from the mount
+namespace's base root mount and return -ENOENT if no filesystem has been
+mounted over the initial nullfs root yet.
 
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
-v2:
-- Collect Reviewed-by from Lance Yang and Chris Down
-- Collect Tested-by from Chris Down
----
- mm/sparse-vmemmap.c | 80 +++++++++++++++++++++------------------------
- 1 file changed, 37 insertions(+), 43 deletions(-)
+ fs/namespace.c                | 16 ++++++++++++++++
+ include/linux/mnt_namespace.h |  2 ++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
-index 0c53c5bfc8b6..a82e88a22757 100644
---- a/mm/sparse-vmemmap.c
-+++ b/mm/sparse-vmemmap.c
-@@ -282,10 +282,9 @@ static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
- 	return page_address(page);
+diff --git a/fs/namespace.c b/fs/namespace.c
+index aecd05ac0170..781380945d78 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -6708,6 +6708,22 @@ static void mntns_put(struct ns_common *ns)
+ 	put_mnt_ns(to_mnt_ns(ns));
  }
  
--static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, int node,
--		struct vmem_altmap *altmap)
-+static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
-+		int node, struct vmem_altmap *altmap)
- {
--	pte_t *pte = pte_offset_kernel(pmd, addr);
- 	unsigned long pfn = page_to_pfn((struct page *)addr);
- 	const unsigned int order = pfn_to_section_compound_order(pfn);
- 
-@@ -294,7 +293,7 @@ static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, in
- 		void *p = vmemmap_alloc_pte(pfn, node, altmap);
- 
- 		if (!p)
--			return NULL;
-+			return -ENOMEM;
- 
- 		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
- 		/* Map the shared tail page as read-only to catch illegal writes. */
-@@ -302,8 +301,8 @@ static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, in
- 			entry = pte_wrprotect(entry);
- 		set_pte_at(&init_mm, addr, pte, entry);
- 	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn, order)))
--		return NULL;
--	return pte;
-+		return -ENOMEM;
++int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root)
++{
++	int err;
++
++	err = vfs_path_lookup(mnt_ns->root->mnt.mnt_root, &mnt_ns->root->mnt,
++			      "/", LOOKUP_DOWN, root);
++	if (err)
++		return err;
++	if (root->mnt == &mnt_ns->root->mnt) {
++		path_put(root);
++		*root = (struct path){};
++		return -ENOENT;
++	}
 +	return 0;
- }
- 
- static __ref void *vmemmap_pgtable_alloc(int node)
-@@ -318,26 +317,23 @@ static __ref void *vmemmap_pgtable_alloc(int node)
- 	return pgtable;
- }
- 
--static pmd_t * __meminit vmemmap_pmd_populate(pud_t *pud, unsigned long addr, int node)
-+static __meminit pte_t *vmemmap_pmd_populate(pmd_t *pmd, unsigned long addr, int node)
++}
++
+ static int mntns_install(struct nsset *nsset, struct ns_common *ns)
  {
--	pmd_t *pmd = pmd_offset(pud, addr);
-+	if (slab_is_available())
-+		return pte_alloc_kernel(pmd, addr);
-+
- 	if (pmd_none(*pmd)) {
--		if (slab_is_available()) {
--			if (!pte_alloc_kernel(pmd, addr))
--				return NULL;
--		} else {
--			pte_t *pte = vmemmap_pgtable_alloc(node);
-+		pte_t *pte = vmemmap_pgtable_alloc(node);
+ 	struct nsproxy *nsproxy = nsset->nsproxy;
+diff --git a/include/linux/mnt_namespace.h b/include/linux/mnt_namespace.h
+index 0acd1089d149..98188d1f7428 100644
+--- a/include/linux/mnt_namespace.h
++++ b/include/linux/mnt_namespace.h
+@@ -8,6 +8,7 @@
  
--			kernel_pte_init(pte);
--			pmd_populate_kernel(&init_mm, pmd, pte);
--		}
-+		kernel_pte_init(pte);
-+		pmd_populate_kernel(&init_mm, pmd, pte);
- 	}
--	return pmd;
-+
-+	return pte_offset_kernel(pmd, addr);
- }
+ struct mnt_namespace;
+ struct fs_struct;
++struct path;
+ struct user_namespace;
+ struct ns_common;
  
--static pud_t * __meminit vmemmap_pud_populate(p4d_t *p4d, unsigned long addr, int node)
-+static __meminit pmd_t *vmemmap_pud_populate(pud_t *pud, unsigned long addr, int node)
- {
--	pud_t *pud = pud_offset(p4d, addr);
- 	if (pud_none(*pud)) {
- 		pmd_t *pmd;
+@@ -15,6 +16,7 @@ extern struct mnt_namespace init_mnt_ns;
  
-@@ -353,12 +349,12 @@ static pud_t * __meminit vmemmap_pud_populate(p4d_t *p4d, unsigned long addr, in
- 		smp_wmb(); /* See comment in pmd_install(). */
- 		pud_populate(&init_mm, pud, pmd);
- 	}
--	return pud;
-+
-+	return pmd_offset(pud, addr);
- }
- 
--static p4d_t * __meminit vmemmap_p4d_populate(pgd_t *pgd, unsigned long addr, int node)
-+static __meminit pud_t *vmemmap_p4d_populate(p4d_t *p4d, unsigned long addr, int node)
- {
--	p4d_t *p4d = p4d_offset(pgd, addr);
- 	if (p4d_none(*p4d)) {
- 		pud_t *pud;
- 
-@@ -374,12 +370,12 @@ static p4d_t * __meminit vmemmap_p4d_populate(pgd_t *pgd, unsigned long addr, in
- 		smp_wmb(); /* See comment in pmd_install(). */
- 		p4d_populate_kernel(addr, p4d, pud);
- 	}
--	return p4d;
-+
-+	return pud_offset(p4d, addr);
- }
- 
--static pgd_t * __meminit vmemmap_pgd_populate(unsigned long addr, int node)
-+static __meminit p4d_t *vmemmap_pgd_populate(pgd_t *pgd, unsigned long addr, int node)
- {
--	pgd_t *pgd = pgd_offset_k(addr);
- 	if (pgd_none(*pgd)) {
- 		p4d_t *p4d;
- 
-@@ -394,7 +390,8 @@ static pgd_t * __meminit vmemmap_pgd_populate(unsigned long addr, int node)
- 		smp_wmb(); /* See comment in pmd_install(). */
- 		pgd_populate_kernel(addr, pgd, p4d);
- 	}
--	return pgd;
-+
-+	return p4d_offset(pgd, addr);
- }
- 
- int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
-@@ -407,21 +404,21 @@ int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
- 	pte_t *pte;
- 
- 	for (unsigned long addr = start; addr < end; addr += PAGE_SIZE) {
--		pgd = vmemmap_pgd_populate(addr, node);
--		if (!pgd)
--			return -ENOMEM;
--		p4d = vmemmap_p4d_populate(pgd, addr, node);
-+		pgd = pgd_offset_k(addr);
-+		p4d = vmemmap_pgd_populate(pgd, addr, node);
- 		if (!p4d)
- 			return -ENOMEM;
--		pud = vmemmap_pud_populate(p4d, addr, node);
-+		pud = vmemmap_p4d_populate(p4d, addr, node);
- 		if (!pud)
- 			return -ENOMEM;
--		pmd = vmemmap_pmd_populate(pud, addr, node);
-+		pmd = vmemmap_pud_populate(pud, addr, node);
- 		if (!pmd)
- 			return -ENOMEM;
--		pte = vmemmap_pte_populate(pmd, addr, node, altmap);
-+		pte = vmemmap_pmd_populate(pmd, addr, node);
- 		if (!pte)
- 			return -ENOMEM;
-+		if (vmemmap_pte_populate(pte, addr, node, altmap))
-+			return -ENOMEM;
- 		vmemmap_verify(pte, node, addr, addr + PAGE_SIZE);
- 	}
- 
-@@ -458,21 +455,18 @@ int __meminit vmemmap_populate_hugepages(unsigned long start, unsigned long end,
- 		unsigned long pfn = page_to_pfn((struct page *)addr);
- 		const struct mem_section *ms = __pfn_to_section(pfn);
- 
--		next = pmd_addr_end(addr, end);
--
--		pgd = vmemmap_pgd_populate(addr, node);
--		if (!pgd)
--			return -ENOMEM;
--
--		p4d = vmemmap_p4d_populate(pgd, addr, node);
-+		pgd = pgd_offset_k(addr);
-+		p4d = vmemmap_pgd_populate(pgd, addr, node);
- 		if (!p4d)
- 			return -ENOMEM;
--
--		pud = vmemmap_pud_populate(p4d, addr, node);
-+		pud = vmemmap_p4d_populate(p4d, addr, node);
- 		if (!pud)
- 			return -ENOMEM;
-+		pmd = vmemmap_pud_populate(pud, addr, node);
-+		if (!pmd)
-+			return -ENOMEM;
- 
--		pmd = pmd_offset(pud, addr);
-+		next = pmd_addr_end(addr, end);
- 		if (pmd_none(pmdp_get(pmd)) && !section_vmemmap_optimizable(ms)) {
- 			void *p;
- 
+ extern struct mnt_namespace *copy_mnt_ns(u64, struct mnt_namespace *,
+ 		struct user_namespace *, struct fs_struct *);
++int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root);
+ extern void put_mnt_ns(struct mnt_namespace *ns);
+ DEFINE_FREE(put_mnt_ns, struct mnt_namespace *, if (!IS_ERR_OR_NULL(_T)) put_mnt_ns(_T))
+ extern struct ns_common *from_mnt_ns(struct mnt_namespace *);
 -- 
-2.54.0
+2.47.3
 
 
