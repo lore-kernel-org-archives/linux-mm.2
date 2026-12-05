@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC392606A32F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4281C606A32F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:48:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cKhvieZC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAB6NaN9
 Received: by kanga.kvack.org (Postfix)
-	id E3DB96B05B6; Sat,  5 Dec 2026 08:48:50 -0500 (EST)
+	id 479626B05B8; Sat,  5 Dec 2026 08:48:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DEE1C6B05B7; Sat,  5 Dec 2026 08:48:50 -0500 (EST)
+	id 451AA6B05B9; Sat,  5 Dec 2026 08:48:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D04356B05B8; Sat,  5 Dec 2026 08:48:50 -0500 (EST)
+	id 33FA76B05BA; Sat,  5 Dec 2026 08:48:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B02C26B05B6
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:48:50 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 44E0A1604EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:48:50 +0000 (UTC)
-X-FDA: 85510060020.07.D62A3E2
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id AD168140007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:48:48 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cKhvieZC;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 10FB86B05B8
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:48:56 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 5F2EF8059A
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:48:55 +0000 (UTC)
+X-FDA: 85510060230.21.D48D785
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id AE88F40004
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:48:53 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lAB6NaN9;
+	spf=pass (imf01.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796478528;
-	b=Yvuxfc+LxLWUY+Ry4J9tV50j3vuLnKBG609btIu1VC2/wOlF/tAgMFLphFE27yWnDSohyU
-	D/THxXN5NacK31StCzI5kiwLvEAzRHeC8HmXJfqJrxxmoLOXu5y7AwxRVJ6/rjdPz38Ve4
-	LQ34Qj0Wjs4JZeeCNnsRQ6bYhBLermw=
+	t=1796478533;
+	b=dMKQsaOoSgOTqMSwXuba9VrxR7krlMzlj1fKV0J3GGLgAJ46swUFAHbrxmL85PnK5ZsiUU
+	lVxP2ViyUZhgcVSGMMGeHsdNX0Gl0458TjRLKxmyThK1dJw97dgdavTT+QQOFIrLIrY9BP
+	yu1Kk3AiQDkVNID8jBsT9pKePnNfhk4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796478528;
+	s=arc-20220608; t=1796478533;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yVYVZZ8pY/J1Vanmj1viQLvMWajMiVEVtWNGszg/dAA=;
-	b=sZahqa7hFFj4qFH12MwWEMZStrhjKzwmcPwqGTPbYLTdK47QmY40r9L62Kt+OwU1tF7+zV
-	IsecOJ/xOrRt2n7FPbG7I9gTJvN0U+NuR0W0UkSbEUqIXgHXo+ta+q8uqzd5MR3HOhquzG
-	cx/epU2aznA0K2ZMFf5ig56t89KZ1FY=
+	bh=ZgNV0m7MdqX5sa5vhlgRbSgBLUOk7Noowp//Hh2f/EU=;
+	b=LCs2Wy2SGyca7MqviOf7i4+V6z9bgmXsg8nMxaNm9p2uNAOv7fN+OHi9ors7Kxu25mDefD
+	pHv+fob0uf8uQhwg3noz9G/JpLbrv6I1vFr5hPmT4o+zdjFNOawvShuVI8Ql30/kNOHL4O
+	2aXLGpYI1/4vmUo4KW8RGAxpCCGyPyM=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cKhvieZC;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lAB6NaN9;
+	spf=pass (imf01.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 0E6F0611AE;
-	Sat,  5 Dec 2026 13:48:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 158041F00A07;
-	Sat,  5 Dec 2026 13:48:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id C25994424E;
+	Sat,  5 Dec 2026 13:48:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F26011F00A10;
+	Sat,  5 Dec 2026 13:48:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478527;
-	bh=yVYVZZ8pY/J1Vanmj1viQLvMWajMiVEVtWNGszg/dAA=;
+	s=k20260515; t=1796478532;
+	bh=ZgNV0m7MdqX5sa5vhlgRbSgBLUOk7Noowp//Hh2f/EU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cKhvieZCXTkukzsq3WGokSIrB83BUFmHE2Y6kOYIikJsoq88PboISvAWwjut5taVV
-	 YREfAH9W06b0mMlcA0SBxqshYZCj6mU5X4gohDAtVTPib0a4GqwuIk67UpQHBHaD+i
-	 APsQMLGyaR1nIFoqAP/Lshklg8i4yZFxTIXClWNuwSr3V0C36vCvHrccvOKvc8VsHd
-	 7jYAe75jOlmlVaankak0vdw2TMbNiCPYKu5hraztm5I2x7dAKxfzRVBunrzrl3U/uc
-	 8xyiOJsdgZi0EHyiKnFlOu8tFpVJhW0nvFBhgHEnPoTepbDZ36WO/1tcgKJCWyZ20Q
-	 /5v1GjIgotGmg==
+	b=lAB6NaN9vxAXOQYk/xVrwoJG1ilYp9wCQLTDL8lV1zoGKZCOS/41TeO8moN/7PnYV
+	 T1bhpQJEgFvX3JjsLZD41SGd6FfVrbXH+tSffEZ6tStD9mv1NUpy4f7nKumQsljsrN
+	 NJmlFnfUKxIMn1RRfx71Q0ftOru+eLsGPV3QuJDH1rWXT8dnWfUJd7/3z06EOksObh
+	 xUTtxaREOU0+mLpYue+T0Xg3nRIVhXjLhKqii52J3BhUGlZlTscFXimQ8IsRT++grx
+	 e9hpz5fWQIwg+kCLDFLLtufKEaMX2Bf6zIvVnc8A4VUD4JUGsB6pfuOwPiLyX2Rl3Y
+	 F/MmSyiqNsvRw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -136,27 +136,27 @@ Cc: bpf@vger.kernel.org,
 	vincent.guittot@linaro.org,
 	yonghong.song@linux.dev,
 	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v10 08/28] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
-Date: Sat,  5 Dec 2026 15:48:38 +0200
-Message-ID: <20261205134838.1870105-1-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 16/28] exit: Support P_RUNFD in waitid()
+Date: Sat,  5 Dec 2026 15:48:48 +0200
+Message-ID: <20261205134848.1870134-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-9-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-9-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-17-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-17-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: r7wbuw7j53sehptihpsokknba6ix9eyi
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: AE88F40004
+X-Rspam-User:
+X-Stat-Signature: e8zftw8h1sphaegjcxkcxfu5z3we6uym
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: AD168140007
-X-HE-Tag: 1796478528-997413
-X-HE-Meta: U2FsdGVkX19sNf0dSrYh5CyNTY+KprWk72ARsiLgJFd3LIkv2+xlmgtObv7giHLANgDfNwOGOB3eH1Lx2VRtGg8eiNaM19SNNV0ExBOVjpUgFijUVYEoK9XN1Md+jeXKarWeU0Cv1gPbBvswAP/sDbQLFyWgwY5HaiVBIk3x+FIvyGNbGDsMEEDfE/i3yzNsZaYUD98jTNunPU+onYzNc7xWrPtDCbz7pK2jJ1QIaiyCq8yY3M87XvMsCoHTcfQCqVG76GX27TZiCxDsSdnoTS3KyX2KVP94i9/m9Dk+y0QU3i2fJ50LcujIp4XGuAiRANpQufnN57terDgkXMp3u7cWSl8gPbho0u8n0Fg5HkiMI93AKd0Z/835Vr2uGhQlgUqbYrVMutryapOpMn5FQdUL4CZkqEXoZkqCAuWhsleSjjSEIKpiMz17r+XEzHATx8cq3BEfN0FcYkGFOtMuqwlYLay9ZuC1JnIKb095nuAG6JkxIIVwpwYGzJ/LmChVYDPgiKG0ta+Q+5ggYnu6lTer3ggnXBcZxt3D9YlNngZ8IyjEGL4IUkc+jui2TOi3Bibvixu3BEar4bG/TebzgZPZqI2ClmPmRQmKAx77h8+2pg3rKotU8D5iOIVoCYHZhzy5UqGI4aTf/k2ljkX4kBnFmYWdRVJ+KO4CaRFh66ELC4T96iBboccAgI5Kvmf4fEBOVX+P9oxq28HgYyT93HcZp6ESb35/0IZh2xvsj00QmnEw933Rweovl5fmRmZJIY4+MpS5ULleF3/qUgS+w0scsk8HVXKqNRDNJy9T9J8oFj6Jf9+seLmirsv3uwJMSL9WwmeJ6duejDk2TAFCONg5Am5b01Tl/QwcUIYWUDtv6GbsVJzveGH69S7Q+QQrqLNHKp9azWN1wndrrj9wtLxKB5B1uBd6s39g6pUJdOhwtfIsMK7jfpeAp6+NaFxpmJ+wNVzlPnUlKZu+PEf
- 4ais94Lf
- 76I36poEcVsXeyYHdd70I+OFGYy5jDWxnEKMGSEu8ZDgqNWEef4+Bmyfaw/282kEusXT71qE8Kx+ndkFKVbtSWdMSJbLp6OYmIW/93cA2DZurxqOwgp9Vg1XQ8vgZr+0SmrlvgyF4Z59FIewbKJWhtVQLT8ZfaS0Aa6MncM+rOK8F8e/njGkoZSC8kh5F+Jlx8B80hqYbXpi0iE7+A7BmtijcU9gnuMIWg7SeLMzm3jNxgvjpnxZvVTJt1LS+7NybRK4bRBAgRp0Yp95r+1HXyGLD92MeGoq/ope/w4eE+7oXmg1WmrE1nnZjXy7i/sy/R2hLC18NiVr+a2ogbrAy1LuzFI3Sp80WxcqjWB9z9JgUyBmsxM0kzKu4cqTP2dQRSiktEf/noNrTBF7Kk/tkruFexdgJoFoC3HrNm6InPigw4J/bvCMZSHXGzyzyu+thonocBzSJeVOQeKxoN9n6sqxxfOzbplCPywX5hy5uXCuUX3V9t/KEl6dr8kuCw/q9ipRqY2JV8NBtdko=
+X-HE-Tag: 1796478533-136492
+X-HE-Meta: U2FsdGVkX18M/WGg7J8CYmgghNb0//0fc7gltrGLRVsVr3O1CVrqGzL8xZRwC1P2JZejE6rVgAQJsZE54LG7aMvP2HcSo8JNbW4qtzgiLXnTrEjwq4NKeV2qhcWMOBlb9naz3m2VNurYPef0cmK/5m/rCvcI5/P5YiMFcLxLZa/PgbD0cpBoxPZImW6drLrKH94A1P3Z6oLEWYOsG6v01Y/cad6yS1zoHf2gB7maGGD21/M6X/qPfANQe5KxvYYPrP9q9I+01Y29tk3kqe9xEdvBNxYTyntuRIoM8YiL/Owd9/nikZKXx6TCUm+bbiuHaOZePMkhWkjT5YOH1ICxcVN+6/ftERO6JR+NZbO6LD1/qv5R3JaEPBaKQoGWovPkJodRPSaCyAC4zq7faq85k5YYVDG3FH0yGtIGTtdZHGl7jda9v9JChEh+fhOZYQDhdkrwfJ14kWDRITT6L5AkpwZ3IRuQs3wThyKIHD6G0Ad6gzf8BO6tL7X8+O994i6l4LBdB85iq0S7XdihHgkAc61usqx+6ibVUOFjWkrNp5BETQ4NoqwBjXxjOvctR0QTSwpmBsYo8WrYYM23joXfeRBX6uKD/FVo4QNubROss//iPOvu+SArD7g3RxvhbfuB+YJaQcDSQzH2NOscGxWLWOjcE3e34bg0unkvxPkkE+oGI3S1KxMZBLQtZPY0vCTPDYTaS9IISlgq/2QEhTO+Px5RcoXDjDaMYw1ndSCCfRgtjYMAY3BpXEhAqzh0yJiLi3vNdiT5Wo2gCuQhGz3SIqMQBwzIBETThLVatw2SQ8c1eUtoD8vtJzfBowQlZEWosF/W0IWcZs2c9IYLM6BII31JVYeYYAEz2X1e7mRzNtaIfFTdY46lAgNjVG2NaWCO+gW1rC5vrF8+2Orn4MmWaRr9HvkyDnSYStlsOR4OaQAMZNqmmz+4xQgxoeyVgWt7VOEaE+WQHOtxQrox5AC
+ 3c1hNY7y
+ 7zC8bezqdvxVrL9CMl2VB/lCDtjT2eKHmFuEb2CwkX35NXuLO9fIGR2yIcM1ykuqz3hcAibSFOav20m0/hTnzmxSfhRtUs5GNrMo8tWpACvf6vqs6/fjiu+DWGAO+4yhA9PtESOuC1hepqanyBFp0NNGXM1gGCSxBGAyFzVAJLFir35qqx8G/C2qD2efu54s7pEuanNRJ76XugV/MJ+Z/7QR8nm1+CekgTQZSw2OGLL8iuTePXBMeI+uc+w4bz9vDVQRzl0VYqVQYY7ORknzkAMFgRZRjDe8Qbfa5QnP/FfjKYT8N8VgLiW4s30UYVMTbHzjUwCG3oTYKyZc9FpVPM6iQw464sH18wak1urHkNkl7x6mBh6LbcMR9FwXU/3+Nyj3NO8hoaliBym3QW/30a9y1e0yb1Dc1MarBenx7vOllOuTyDnsEf9n9K+T7o3Tjwmc++VltyIK67WhbpL6jVMD1QkXJAfWG8T28ocTzDvAATvdvnrSytpJn7rGEWZAQY0zgg+G0ZW/PJtA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -165,204 +165,73 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-diff --git a/security/apparmor/include/path.h b/security/apparmor/include/p=
-ath.h
-index 22f420d54950..250812a77e11 100644
---- a/security/apparmor/include/path.h
-+++ b/security/apparmor/include/path.h
-@@ -23,7 +23,6 @@ enum path_flags {
-=20
- 	PATH_DELEGATE_DELETED =3D 0x10000, /* delegate deleted files */
- 	PATH_MEDIATE_DELETED =3D 0x20000,	 /* mediate deleted paths */
--	PATH_TARGET_MNTNS =3D 0x40000,	 /* resolve path in target mntns */
- };
-=20
- int aa_path_name(const struct path *path, int flags, char *buffer,
-diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-index 2dfe26e99fc1..d246491bf293 100644
---- a/security/apparmor/mount.c
-+++ b/security/apparmor/mount.c
-@@ -231,7 +231,6 @@ static int path_flags(const struct aa_profile *profile,=
- const struct path *path)
-  * @data: fs mount data (MAYBE NULL)
-  * @binary: whether @data is binary
-  * @devinfo: error str if (IS_ERR(@devname))
-- * @pflags: extra path lookup flags for @mntpath
-  * @ad: apparmor audit data structure
-  *
-  * Returns: 0 on success else error
-@@ -240,7 +239,7 @@ static int match_mnt_path_str(struct aa_profile *profil=
-e,
- 			      const struct path *mntpath, char *buffer,
- 			      const char *devname, const char *type,
- 			      unsigned long flags, void *data, bool binary,
--			      const char *devinfo, int pflags,
-+			      const char *devinfo,
- 			      struct apparmor_audit_data *ad)
- {
- 	struct aa_perms perms =3D { };
-@@ -257,8 +256,8 @@ static int match_mnt_path_str(struct aa_profile *profil=
-e,
-=20
- 	ad->mnt.type =3D type;
-=20
--	error =3D aa_path_name(mntpath, path_flags(profile, mntpath) | pflags,
--			     buffer, &mntpnt, &ad->info, profile->disconnected);
-+	error =3D aa_path_name(mntpath, path_flags(profile, mntpath), buffer,
-+			     &mntpnt, &ad->info, profile->disconnected);
- 	if (error)
- 		return aa_audit_perm_error(&profile->label, AA_MAY_MOUNT,
- 					   error, ad, audit_cb);
-@@ -295,7 +294,6 @@ static int match_mnt_path_str(struct aa_profile *profil=
-e,
-  * @flags: mount flags to match
-  * @data: fs mount data (MAYBE NULL)
-  * @binary: whether @data is binary
-- * @pflags: extra path lookup flags for @path
-  * @ad: apparmor audit data structure
-  *
-  * Returns: 0 on success else error
-@@ -303,8 +301,7 @@ static int match_mnt_path_str(struct aa_profile *profil=
-e,
- static int match_mnt(struct aa_profile *profile, const struct path *path,
- 		     char *buffer, const struct path *devpath, char *devbuffer,
- 		     const char *type, unsigned long flags, void *data,
--		     bool binary, int pflags,
--		     struct apparmor_audit_data *ad)
-+		     bool binary, struct apparmor_audit_data *ad)
- {
- 	const char *devname =3D NULL, *info =3D NULL;
- 	struct aa_ruleset *rules =3D profile->label.rules[0];
-@@ -325,8 +322,7 @@ static int match_mnt(struct aa_profile *profile, const =
-struct path *path,
- 	}
-=20
- 	return match_mnt_path_str(profile, path, buffer, devname,
--				  type, flags, data, binary, info,
--				  pflags, ad);
-+				  type, flags, data, binary, info, ad);
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+index 843f7f52fa95..56149dd3b4be 100644
+--- a/kernel/runfd.c
++++ b/kernel/runfd.c
+@@ -69,6 +69,8 @@ void runfd_put(struct run *c)
+ 	runfd_free(c);
  }
 =20
- int aa_remount(const struct cred *subj_cred,
-@@ -350,7 +346,7 @@ int aa_remount(const struct cred *subj_cred,
- 		return -ENOMEM;
- 	error =3D fn_for_each(label, profile,
- 			match_mnt(profile, path, buffer, NULL, NULL, NULL,
--				  flags, data, binary, 0, &ad));
-+				  flags, data, binary, &ad));
- 	aa_put_buffer(buffer);
++DEFINE_FREE(runfd_put, struct run *, runfd_put(_T))
++
+ static __poll_t runfd_poll(struct file *file, poll_table *wait)
+ {
+ 	struct run *run =3D file->private_data;
+@@ -241,17 +243,21 @@ static long runfd_share_nsfd(struct run *c, unsigned =
+long arg)
+  *
+  * ``waitid(P_RUNFD, run_fd, infop, options, NULL)`` waits freezably until
+  * ``run_fd`` reaches ``RUNFD_DEAD`` (unless ``WNOHANG`` or ``O_NONBLOCK``=
+ is
+- * set) and writes init's exit information into ``infop`` without consumin=
+g it.
++ * set) and writes init's exit information into ``infop``. The information
++ * remains available to other waiters. Init's parent reaps the process
++ * separately once it becomes waitable.
++ *
+  * ``options`` must include ``WEXITED`` and may include ``WNOHANG`` and
+- * ``WNOWAIT``; ``rusage`` must be ``NULL``, and the caller must run in an
+- * ancestor active PID namespace.
++ * ``WNOWAIT``. ``WNOWAIT`` leaves the behavior unchanged. ``rusage`` must=
+ be
++ * ``NULL``, and the caller must run in an ancestor active PID namespace.
++ * ``IORING_OP_WAITID`` does not support ``P_RUNFD``.
+  */
+ long runfd_waitid(int upid, struct waitid_info *infop, int options,
+ 		  struct rusage *ru)
+ {
+ 	struct pid_namespace *pid_ns;
+ 	unsigned int f_flags;
+-	struct run *run;
++	struct run *run __free(runfd_put) =3D NULL;
+ 	bool nonblock;
+ 	int status;
+ 	kuid_t uid;
+@@ -264,13 +270,19 @@ long runfd_waitid(int upid, struct waitid_info *infop=
+, int options,
+ 	if (!(options & WEXITED))
+ 		return -EINVAL;
 =20
- 	return error;
-@@ -388,8 +384,7 @@ int aa_bind_mount(const struct cred *subj_cred,
+-	CLASS(fd, f)(upid);
+-	if (fd_empty(f) || !runfd_is_file(fd_file(f)))
+-		return -EBADF;
++	{
++		CLASS(fd, f)(upid);
++
++		if (fd_empty(f) || !runfd_is_file(fd_file(f)))
++			return -EBADF;
++
++		f_flags =3D READ_ONCE(fd_file(f)->f_flags);
++		run =3D fd_file(f)->private_data;
++		refcount_inc(&run->usage);
++		/* Don't pin the file across the wait: release may kill init. */
++	}
 =20
- 	error =3D fn_for_each(label, profile,
- 			match_mnt(profile, path, buffer, &old_path,
--				  old_buffer, NULL, flags, NULL, false, 0,
--				  &ad));
-+				  old_buffer, NULL, flags, NULL, false, &ad));
- out:
- 	aa_put_buffer(buffer);
- 	aa_put_buffer(old_buffer);
-@@ -420,7 +415,7 @@ int aa_mount_change_type(const struct cred *subj_cred,
- 		return -ENOMEM;
- 	error =3D fn_for_each(label, profile,
- 			match_mnt(profile, path, buffer, NULL, NULL, NULL,
--				  flags, NULL, false, 0, &ad));
-+				  flags, NULL, false, &ad));
- 	aa_put_buffer(buffer);
+-	f_flags =3D READ_ONCE(fd_file(f)->f_flags);
+ 	nonblock =3D (options & WNOHANG) || (f_flags & O_NONBLOCK);
+-	run =3D fd_file(f)->private_data;
+ 	pid_ns =3D task_active_pid_ns(current);
 =20
- 	return error;
-@@ -434,7 +429,6 @@ int aa_move_mount(const struct cred *subj_cred,
- 	char *to_buffer =3D NULL, *from_buffer =3D NULL;
- 	unsigned long mnt_flags =3D (flags & MOVE_MOUNT_CLONE) ?
- 				  (MS_BIND | MS_REC) : MS_MOVE;
--	int pflags =3D 0;
- 	int error;
- 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
- 	ad.mnt.flags =3D mnt_flags;
-@@ -456,12 +450,10 @@ int aa_move_mount(const struct cred *subj_cred,
- 	if (!to_buffer || !from_buffer)
- 		goto out;
-=20
--	if ((flags & MOVE_MOUNT_T_MNTNS) && !our_mnt(to_path->mnt))
--		pflags =3D PATH_TARGET_MNTNS;
- 	error =3D fn_for_each(label, profile,
- 			match_mnt(profile, to_path, to_buffer, from_path,
- 				  from_buffer, NULL, mnt_flags, NULL, false,
--				  pflags, &ad));
-+				  &ad));
- out:
- 	aa_put_buffer(to_buffer);
- 	aa_put_buffer(from_buffer);
-@@ -538,12 +530,12 @@ int aa_new_mount(const struct cred *subj_cred, struct=
- aa_label *label,
- 		error =3D fn_for_each(label, profile,
- 				match_mnt(profile, path, buffer, dev_path,
- 					  dev_buffer, type, flags, data,
--					  binary, 0, &ad));
-+					  binary, &ad));
- 	} else {
- 		error =3D fn_for_each(label, profile,
- 				match_mnt_path_str(profile, path, buffer,
- 						   dev_name, type, flags, data,
--						   binary, NULL, 0, &ad));
-+						   binary, NULL, &ad));
- 	}
-=20
- out:
-diff --git a/security/apparmor/path.c b/security/apparmor/path.c
-index 3443f5a86871..2494e8101538 100644
---- a/security/apparmor/path.c
-+++ b/security/apparmor/path.c
-@@ -116,14 +116,14 @@ static int d_namespace_path(const struct path *path, =
-char *buf, char **name,
- 	}
-=20
- 	/* resolve paths relative to chroot?*/
--	if ((flags & PATH_CHROOT_REL) && !(flags & PATH_TARGET_MNTNS)) {
-+	if (flags & PATH_CHROOT_REL) {
- 		struct path root;
- 		get_fs_root(current->fs, &root);
- 		res =3D __d_path(path, &root, buf, buflen);
- 		path_put(&root);
- 	} else {
- 		res =3D d_absolute_path(path, buf, buflen);
--		if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
-+		if (!our_mnt(path->mnt))
- 			connected =3D 0;
- 	}
-=20
-@@ -143,7 +143,7 @@ static int d_namespace_path(const struct path *path, ch=
-ar *buf, char **name,
- 			*name =3D buf;
- 			goto out;
- 		}
--	} else if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
-+	} else if (!our_mnt(path->mnt))
- 		connected =3D 0;
-=20
- 	*name =3D res;
-diff --git a/security/apparmor/policy_unpack.c b/security/apparmor/policy_u=
-npack.c
-index 0965e2f65509..24fbce2e4322 100644
---- a/security/apparmor/policy_unpack.c
-+++ b/security/apparmor/policy_unpack.c
-@@ -1244,14 +1244,12 @@ static struct aa_profile *unpack_profile(struct aa_=
-ext *e, char **ns_name)
- 		goto fail;
-=20
- 	/* path_flags is optional */
--	if (aa_unpack_u32(e, &profile->path_flags, "path_flags")) {
--		profile->path_flags &=3D ~PATH_TARGET_MNTNS;
-+	if (aa_unpack_u32(e, &profile->path_flags, "path_flags"))
- 		profile->path_flags |=3D profile->label.flags &
- 			PATH_MEDIATE_DELETED;
--	} else {
-+	else
- 		/* set a default value if path_flags field is not present */
- 		profile->path_flags =3D PATH_MEDIATE_DELETED;
--	}
-=20
- 	info =3D "failed to unpack profile capabilities";
- 	if (!aa_unpack_cap_low(e, &rules->caps.allow, NULL))
+ 	if (!pidns_is_ancestor(run->ns->pid_ns_for_children, pid_ns))
 
