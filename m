@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7AFA606A332
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:29:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 72170606A336
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdYP13bA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdNxOfWr
 Received: by kanga.kvack.org (Postfix)
-	id 7B1F56B05DB; Fri,  4 Dec 2026 22:28:22 -0500 (EST)
+	id CE1C26B05DC; Fri,  4 Dec 2026 22:28:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7628B6B05DC; Fri,  4 Dec 2026 22:28:22 -0500 (EST)
+	id CB9C56B05DD; Fri,  4 Dec 2026 22:28:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 602AA6B05DD; Fri,  4 Dec 2026 22:28:22 -0500 (EST)
+	id B5B396B05DE; Fri,  4 Dec 2026 22:28:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 233C26B05DB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:28:22 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id AEF69405C3
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:21 +0000 (UTC)
-X-FDA: 85508496402.17.CB98B2D
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7EAB86B05DC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:28:23 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 0454714024B
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:18 +0000 (UTC)
+X-FDA: 85508496276.13.6C1465C
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 30B0D1A000D
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:20 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdYP13bA;
-	spf=pass (imf19.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf24.hostedemail.com (Postfix) with ESMTP id 72288180011
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:16 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WdNxOfWr;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796441300;
-	b=AHzpZZDRytGGNdEyAgD37v/n3CptqTHHbRdk/mgfjQGCDwLu4341LejQtVbrgyz0O9BOqv
-	Lh2ztFgwtxNF/uu3MXY+/e/oEcfFVkwFx5Wmdl4sJQp2/HPU72ETCjR3OAPKxtnAm3ukZu
-	Qw1aG+IhRYVN0sjANAhQLpPSd1Fzn5s=
+	t=1796441296;
+	b=QDIStWLtVY4cCHXiuDT50+WMjZgTZxCJ0TrPewDBVgj+UZA3mrtmQUdVlYaKY2RpgEWhdB
+	xe6ktO5E5WHL219batp05unTwTV/sCBly62VpqjX+hv0hruh4nIHZblb8Ugk3qYDwdII+8
+	aldaJwqwWBx/zkxLJHUwrGhuBmw+d24=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796441300;
+	s=arc-20220608; t=1796441296;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kWqp3VTb0MLF3FJyKNP713srnxvpacsV/m/BoRWwxMg=;
-	b=M2zSRh7pXQIuMUG5qPTpaQEtv4Qf9MQH5GanxFBD5pThYBR8Trz7N5hY1cKCwvgeAz+7G5
-	fLHan5S9QRKQuvwKpW15l9/zIrvPrDM+LZHj1mIXviBYnQ7yOymozjEMICo/3yhlsjXN9+
-	djEXMlHwWcDEhuYPr+JbYsreFO+Wbls=
+	bh=OvG6aeuAPeCHNkeM6ObdGBtVWUBOJ1LBv1yh0GFxyPo=;
+	b=aDEu78CvPV7lIFiFu5A8BS/7Qi5ZydY4SfeENAJAefKBB1I5dim18vCpTLI/NwhRwbdAao
+	ciG3cM4YE3cQL5GnbqZLqAN8EwiYiZLGRwyvrx0AJRsduy0TkIPOpLwYAC+gv6B+7NwYAZ
+	REfV9wulAHwfU69LgaZf0JlcXn6GJY8=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdYP13bA;
-	spf=pass (imf19.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WdNxOfWr;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id BC1A961B1D;
-	Sat,  5 Dec 2026 03:28:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ABCEE1F00936;
-	Sat,  5 Dec 2026 03:28:18 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id BE5A56191E;
+	Sat,  5 Dec 2026 03:28:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B98E51F00A13;
+	Sat,  5 Dec 2026 03:28:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441299;
-	bh=kWqp3VTb0MLF3FJyKNP713srnxvpacsV/m/BoRWwxMg=;
+	s=k20260515; t=1796441295;
+	bh=OvG6aeuAPeCHNkeM6ObdGBtVWUBOJ1LBv1yh0GFxyPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UdYP13bA5cJku2JzN9lZ2cMS1vXljONVYUTs+HPj4PMqIqIh/dS8YkKn7m6eGw9Tn
-	 0gHbDTHTMR7HLxRIaa1eR4U6AQiL2HM4YCimKTwSB15rSlFJMaJmqH37tFQ0AcbSQp
-	 jl6lPM4LYeUdPqvAe4ntKUoDiau051ZuTcPeCpXDzI9qdvA0JhMc1IeeWlvYf2LJqY
-	 e5HPpFEjprnRbypL6jvoX5AklcSHGSGFu4h7OIIPqIIOpnhxcEppAwmihWTdc9KaSA
-	 3ltcRYQ4mlIsXir0QcwIowGIC6O/IbBM2rIF74sNSWYsBzC5AmQWN4OWF+o+0HQfEW
-	 Z4JXapY7s/49w==
+	b=WdNxOfWr9eOFlbp5RLf7Qc564gUvvRoy0ZC6YNz3xU/Qxmakpfe6KbSTN0jfzq+H2
+	 MJAWt2aLYzW6EvFToqO7L1uc89moA37IGN9lj2yIu0LqpeLKKL3D8Zj/vi+nDJqX1q
+	 gUTv/O1tIClIQRDHoI8YytE8xfTZg6xRd5WHDtfeF9zDLWgmsL8EZ2gDGpYtbnw4Zv
+	 jbN3S4Y6ZwyJIH3PKqJojIEWgMj87amFpGOe8h/+qNQ7NzCcSwZCdI/D39dbGlIF2C
+	 7ei6IppQs9cpCa0kkjxo/uBjgm6B0vWxwVv3tu+skGpWKYRq8xaS/F9wyoaTPvFbk3
+	 diRkxqsrsE9VQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 23/28] landlock: Enforce namespace use restrictions on run
-Date: Sat,  5 Dec 2026 05:26:28 +0200
-Message-ID: <20261205032633.1702772-24-jarkko@kernel.org>
+Subject: [RFC PATCH v10 22/28] security: Add run LSM hooks
+Date: Sat,  5 Dec 2026 05:26:27 +0200
+Message-ID: <20261205032633.1702772-23-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 30B0D1A000D
-X-Stat-Signature: ndj7cn4jsb4j6zib96z7k5a6sgkxrmgd
+X-Stat-Signature: jpdt3kfprpuab3atzoo7phmn33rt837u
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796441300-93083
-X-HE-Meta: U2FsdGVkX18lv4ceYqJxNCCx1OV4htfGwuANVmDTshMY6EuTb3SnUi4UjvbeiMOTOxch69mS7XdXjNDNxwSp/2USW0Uxkc2ksgb7TMlq2fKlafBH1jZuj0JWO6C2YO7xnYGQ/nrkkFZYRIZmjKprXw5aZ3Wr4CC1/aCzmUoKM/bNoLWYyhmUFCmYe0Zpy3X/cWj5gZQLbc+aU0XYGLTw0lh1KA9L+boQKsf+iRggF0hL3xHfR3/Rb7/F5+Fg4qDXnIajJr1qkyXxFBCAHgCEF5QRWHVGepEs8ETrJMSUmvAE/K9Rg5dC953WUGCw2yKGpRifbgiG38W83SM0zUEw56n1GuaNOrKHQNBZPalBu8fEBFk/PUF6G/b5espagkeko6f99qO5KuGUJWBE4Sgl6o/R9l3ZMCsjlS0CyVMWOjzwP/KzeldSRQL2rVJPnHwMpMEuvzq33YdEHytb4iLxfDKcLDFnt+EnZZDAbM0fXee/h6ZC+1t2+s/l1KzVugrC7R7gmHngXmMpE46nA56w+gUgMzI9MZmBfq8QOB6XMU7QBBMRUxfnBSG/e2SNdlYdLecN2tNlSaHRh+OT80RIyW296mdbcq5sf0UUGQ1Byieqv+hDQ9lXVFz2FEFDQ33cDdk0K4ysYLEOUie5r0eEdn4Kw06mZ7iNP7HzBpRJ6VVip6M499WUYsu4QQIP6jhCIp2LzrvIUPQ2Lo5r1fQHyQm2qIAqg2WEO5m6YHgwBHClkXZn4Sfn7JcXW02iqpH08by+MQZR1dv2d5tq0DOrFy02ljqqn0o/rLXd4psOSyzX2VA1MXY4YfgL27SlVmpMTfrpZAZEMXpxQNMXKXLW9WNBciXT1K0d7cPF2x7k9hzUKJaRk0P2HbqqoYd4dDLOmy1YxF+zPw6o8NuuvxsztXq3pNF5kaPI212BdN+bRB2KxWtAgcjEiLfrQ4ZNyNaUN2/Vao35rslUPUJDghe
- jNFPJUqO
- LX4HEiekRYnTe3co8fQdVVsk1Ffjn12pgwOY2WEsEau0FrH0P176s18G4W9AsdjWAJ3i3VyomVG9XjyyBAqncSmufcLrsGLCPgCRwaQKDdYPntR/T/HVhhs6Lg9e21/ZGHxPbi+hS4KliDs9TJTsMlviBsxFhtHp8BMFBN9mr/e8anBaz1EA7kCEDhIsSFkH7O6fDFfrDUYW33BwtHNcwn9NJZ/0m8+USbRKHpUhGOYgQombKRPcDaxR+Cdw09fn8IAmanLGdjn+OZHPJaLUgn+r8weRJxMKHV8sPxMBCoJAxxxA91hSAnquC95K6BKQAEHDmpdXvd3fyjFtfjGPT9DYADnHvEjqr3kUUDKKSHl42W2kA+971PHxxDC/L5Z8gxudJQWnDLCLPLqJwQHO2HkXChDUklSqZatitoUBfW30CDcb1TNzwnX/0193V65r8oEZv9suFcTLIQddETEKezqoEMmj5KpbJN39iHlKIreNrO2m48wZUM3SCrA==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 72288180011
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796441296-477007
+X-HE-Meta: U2FsdGVkX1/JxugHTCXsG7ZcDcPRZZvp+9A+hR81XQzhzfk+qQDhpg8C+7Om1XHcWtOdgkpOAw901YVSVYjRv2uS4J0AnqsL25r1SRn2BRMon1MwtyU0e96T/oixkuV+22urhTUJJgA+DauEddv8R+8vCCkhrJhUJPbdWsF+M9uOE5MoDGX0rdgUJnVQRzrst8z4huOXbeDlV2vZYMh92Ic+NIZvRAW+kqvsV/qWaj+XK0gINYlOT4Rm6xKsNRiDTdiIqamM+NZ9FJMkTRCRD2Dblg2EC/wYcGqPzfjnLiBgXJvAp7eIKNR+0EWrrzXKSlgw6s3/frmpPKI3BnmN7R/enxHFIyJQqgK0IZl3UVp4gtFG1ujRHoX62eX+QUOqQghVinVZstKHvumvcaSDcKfjaak1zVi/Cy+84S/McASB3Fa1JAJtpKlxszg7cN7iXz3vV0ASr+W9BlKioeh8TSJdqemiv/QfFpTwKcmSorWuSrMqmsN77WglWN90lMRPIxf1akihDfVVqhaUxXx/KChgQTU1dlPSRe8t0SQvfk2a7yLPFhWY6072OTTpVFGovhSskMMGR2Lk/xVG7zeQjxqvaz3cYCjWd8A99O+oF8yWq4MR9mBnNz0mnMdktNJVW5uX0gSSzWg3a1QjBTmm5ZSXYENo/+OadTSLB9ttVH9m8Lw8zSFqgGMqYNK697/M9Dy2p/OETK4SqZMP68zQ+pH+AAw0BX8y+IUXKpXgAX09WCIpb1s6ranGq6KTotESTuokSnXlnnrOK75xQUqh9nzZHH3oX/wBq4m7rcA1GWNJNZt51/9Ksj+qVV/vMI0AAnWCDtiB6kpo5ET0zywRfjt3giZGjdKAarBntJnIq1uVoQnfFk4ST/Oby2GRF+qmDpSUwz0nsaU5N41/x9cCWNR1k1DOs90AiT7tD+IkJjWajQmt+0uyFfxVG1v+lSdOzaYLlofS8Uc6go4EWnz
+ xrnGVpfn
+ j+6d0IRyW8zYlKePP6+kOjCBK3OvF4wwkKxrJmqLYIRaZWTg/I2vC9JO0ezQ/4R9rz9vx3gLvN4/k6im/au1xQiDxNOtJcIqsgL34aIspGXDvj1lk2GTWcZEGRIO4JUY0UE6M2CWibx0VYPlJIpSvly8Z4aGfVMycrJCC2E943Ovc4hJBrZAquAffvpuDTwtgWBSbQ8SFQmDqRvSURQMCfPge+tgofx3u4IOG3nINgBEJO8JpJF57NEAaJx8Yv6Cf6DI8j7qbH5dEgeoBvTKJnBSFMp1UpD1fNzrTvn9EAUgqxAJhN9LAGGw+LIkiL95nrbY2lVlHTdJGG9aW1hFMqKE1tgKz0sYln091jNTdJd49gJiJdqiLgah2B6wPjoZtp6ZHqrl88V5yIOv02Az4etojxjDIkfyl1dU2+NjUM0/XF+KLJ6GDwuEOe6Th/Wwo7deiOQIfIDolseuRXvbj8HsVu8ePA0bgYEHdFVl5NBuyINOINughlSX6Eg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,112 +167,363 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a Landlock-sandboxed task holds a pre-opened run file
-descriptor, sharing namespaces via RUNFD_SHARE_NSFD or spawning a
-child via clone3(CLONE_INTO_RUN) switches into existing namespaces
-without passing through security_namespace_install().
+Security modules need visibility into run creation, teardown,
+namespace sharing, process entry, and run-wide signal delivery so
+policies can attach per-run security state and mediate operations
+on run file descriptors.
 
-Wire runfd_share and runfd_clone in Landlock's namespace hooks so
-LANDLOCK_PERMISSION_NAMESPACE_USE mediates sharing a namespace into a
-run and entering any run namespace that differs from the
-caller's current namespaces.
+Add lbs_runfd and run->security blob management alongside
+security_runfd_alloc(), security_runfd_free(),
+security_runfd_share(), security_runfd_clone(), and
+security_runfd_kill().
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/landlock/ns.c | 63 +++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 59 insertions(+), 4 deletions(-)
+ include/linux/lsm_hook_defs.h |  8 ++++
+ include/linux/lsm_hooks.h     |  3 ++
+ include/linux/runfd.h         |  3 ++
+ include/linux/security.h      | 37 ++++++++++++++++++
+ kernel/runfd.c                | 43 ++++++++++++++++-----
+ security/lsm_init.c           |  6 +++
+ security/security.c           | 72 +++++++++++++++++++++++++++++++++++
+ 7 files changed, 163 insertions(+), 9 deletions(-)
 
-diff --git a/security/landlock/ns.c b/security/landlock/ns.c
-index 3d443599b16f..5851195e31f0 100644
---- a/security/landlock/ns.c
-+++ b/security/landlock/ns.c
-@@ -13,6 +13,17 @@
- #include <linux/ns_common.h>
- #include <linux/nsproxy.h>
- #include <uapi/linux/landlock.h>
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 005a350681c3..e2ec29671269 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -480,3 +480,11 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
+ LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
+ LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
+ 	 enum lsm_integrity_type type, const void *value, size_t size)
++
 +#ifdef CONFIG_RUNFD
-+#include <linux/cgroup_namespace.h>
-+#include <linux/ipc_namespace.h>
-+#include <linux/mnt_namespace.h>
-+#include <linux/runfd.h>
-+#include <linux/pid_namespace.h>
-+#include <linux/time_namespace.h>
-+#include <linux/user_namespace.h>
-+#include <linux/uts_namespace.h>
-+#include <net/net_namespace.h>
-+#endif
- 
- #include "cred.h"
- #include "domain.h"
-@@ -93,10 +104,10 @@ static const struct access_masks ns_permission = {
-  * @request_type: Namespace operation reported on denial.
-  *
-  * Shared check for namespace_init (creation via clone(2), unshare(2),
-- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
-- * when the namespace type is not in the domain's allowed set.  At allocation
-- * time @ns->ns_id is already set even though the namespace is not reachable
-- * from user space yet.
-+ * open_tree(2), fsmount(2), or run(2)), namespace_install (use via
-+ * setns(2)), and runfd_share / runfd_clone: denies when the namespace
-+ * type is not in the domain's allowed set.  At allocation time @ns->ns_id is
-+ * already set even though the namespace is not reachable from user space yet.
-  *
-  * Return: 0 if allowed, -EPERM if denied.
-  */
-@@ -141,9 +152,53 @@ static int hook_namespace_install(const struct nsset *const nsset,
- 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
- }
- 
-+#ifdef CONFIG_RUNFD
-+static int check_runfd_ns(struct ns_common *const ns)
-+{
-+	if (is_current_namespace(ns))
-+		return 0;
-+	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
-+}
-+
-+static int hook_runfd_share(struct run *const run,
-+			    struct ns_common *const ns)
-+{
-+	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
-+}
-+
-+static int hook_runfd_clone(struct run *const run)
-+{
-+	struct ns_common *const namespaces[] = {
-+		to_ns_common(run->user_ns),
-+		from_mnt_ns(run->ns->mnt_ns),
-+		to_ns_common(run->ns->pid_ns_for_children),
-+		to_ns_common(run->ns->cgroup_ns),
-+		to_ns_common(run->ns->ipc_ns),
-+		to_ns_common(run->ns->uts_ns),
-+		to_ns_common(run->ns->net_ns),
-+#ifdef CONFIG_TIME_NS
-+		to_ns_common(run->ns->time_ns),
-+#endif
-+	};
-+	size_t i;
-+
-+	for (i = 0; i < ARRAY_SIZE(namespaces); i++) {
-+		int err = check_runfd_ns(namespaces[i]);
-+
-+		if (err)
-+			return err;
-+	}
-+	return 0;
-+}
++LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
++LSM_HOOK(void, LSM_RET_VOID, runfd_free, struct run *run)
++LSM_HOOK(int, 0, runfd_share, struct run *run, struct ns_common *ns)
++LSM_HOOK(int, 0, runfd_clone, struct run *run)
++LSM_HOOK(int, 0, runfd_kill, struct run *run, int sig)
 +#endif /* CONFIG_RUNFD */
-+
- static struct security_hook_list landlock_hooks[] __ro_after_init = {
- 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
- 	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
+diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
+index 13621e9e233e..b4134b5a6ac7 100644
+--- a/include/linux/lsm_hooks.h
++++ b/include/linux/lsm_hooks.h
+@@ -121,6 +121,9 @@ struct lsm_blob_sizes {
+ 	unsigned int lbs_bpf_map;
+ 	unsigned int lbs_bpf_prog;
+ 	unsigned int lbs_bpf_token;
 +#ifdef CONFIG_RUNFD
-+	LSM_HOOK_INIT(runfd_share, hook_runfd_share),
-+	LSM_HOOK_INIT(runfd_clone, hook_runfd_clone),
++	unsigned int lbs_runfd;
 +#endif
  };
  
- __init void landlock_add_ns_hooks(void)
+ /*
+diff --git a/include/linux/runfd.h b/include/linux/runfd.h
+index 7ee0edf383b0..82c498ee65f1 100644
+--- a/include/linux/runfd.h
++++ b/include/linux/runfd.h
+@@ -64,6 +64,9 @@ enum runfd_state {
+ struct run {
+ 	refcount_t		usage;
+ 	int			exit_code;
++#ifdef CONFIG_SECURITY
++	void			*security;
++#endif
+ 	struct user_namespace	*user_ns;
+ 	struct nsproxy		*ns;
+ 	struct pid		*init_pid;
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 9c8f8da83251..69d180c39c6a 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -84,6 +84,7 @@ struct audit_krule;
+ struct ns_common;
+ struct user_namespace;
+ struct timezone;
++struct run;
+ 
+ enum lsm_event {
+ 	LSM_POLICY_CHANGE,
+@@ -2471,4 +2472,40 @@ static inline void security_initramfs_populated(void)
+ }
+ #endif /* CONFIG_SECURITY */
+ 
++#ifdef CONFIG_RUNFD
++#ifdef CONFIG_SECURITY
++int security_runfd_alloc(struct run *run, unsigned int flags);
++void security_runfd_free(struct run *run);
++int security_runfd_share(struct run *run, struct ns_common *ns);
++int security_runfd_clone(struct run *run);
++int security_runfd_kill(struct run *run, int sig);
++#else
++static inline int security_runfd_alloc(struct run *run,
++				       unsigned int flags)
++{
++	return 0;
++}
++
++static inline void security_runfd_free(struct run *run)
++{
++}
++
++static inline int security_runfd_share(struct run *run,
++				       struct ns_common *ns)
++{
++	return 0;
++}
++
++static inline int security_runfd_clone(struct run *run)
++{
++	return 0;
++}
++
++static inline int security_runfd_kill(struct run *run, int sig)
++{
++	return 0;
++}
++#endif /* CONFIG_SECURITY */
++#endif /* CONFIG_RUNFD */
++
+ #endif /* ! __LINUX_SECURITY_H */
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+index 6296b2eab12f..843f7f52fa95 100644
+--- a/kernel/runfd.c
++++ b/kernel/runfd.c
+@@ -42,15 +42,13 @@
+ #include <linux/uts_namespace.h>
+ #include <net/net_namespace.h>
+ #include <linux/idr.h>
++#include <linux/security.h>
+ #include <uapi/linux/runfd.h>
+ 
+ #include "exit.h"
+ 
+-void runfd_put(struct run *c)
++static void runfd_free(struct run *c)
+ {
+-	if (!c || !refcount_dec_and_test(&c->usage))
+-		return;
+-
+ 	if (c->ns)
+ 		put_nsproxy(c->ns);
+ 	if (c->init_pid)
+@@ -62,6 +60,15 @@ void runfd_put(struct run *c)
+ 	kfree(c);
+ }
+ 
++void runfd_put(struct run *c)
++{
++	if (!c || !refcount_dec_and_test(&c->usage))
++		return;
++
++	security_runfd_free(c);
++	runfd_free(c);
++}
++
+ static __poll_t runfd_poll(struct file *file, poll_table *wait)
+ {
+ 	struct run *run = file->private_data;
+@@ -144,6 +151,7 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
+ 	struct ns_common *old_time_children = NULL;
+ 	struct ns_common *old_ns = NULL;
+ 	struct ns_common *ns;
++	int ret;
+ 
+ 	if (arg > INT_MAX)
+ 		return -EBADF;
+@@ -174,6 +182,10 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
+ 	if (!runfd_may_use_ns(ns))
+ 		return -EPERM;
+ 
++	ret = security_runfd_share(c, ns);
++	if (ret)
++		return ret;
++
+ 	scoped_guard(spinlock, &c->lock) {
+ 		if (c->state != RUNFD_INIT)
+ 			return -EBUSY;
+@@ -322,6 +334,7 @@ int runfd_send_signal(struct file *file, int sig,
+ 	bool any_perm = false;
+ 	int other_err = 0;
+ 	struct pid *pid;
++	int ret;
+ 	int nr;
+ 
+ 	if (info || flags || sig < 0 || !valid_signal(sig))
+@@ -331,6 +344,10 @@ int runfd_send_signal(struct file *file, int sig,
+ 	if (READ_ONCE(run->state) != RUNFD_RUNNING)
+ 		return -ESRCH;
+ 
++	ret = security_runfd_kill(run, sig);
++	if (ret)
++		return ret;
++
+ 	scoped_guard(rcu) {
+ 		read_lock(&tasklist_lock);
+ 		idr_for_each_entry(&pid_ns->idr, pid, nr) {
+@@ -494,20 +511,20 @@ static struct run *runfd_create(unsigned int flags)
+ 	user_ns = runfd_create_user_ns();
+ 	if (IS_ERR(user_ns)) {
+ 		ret = PTR_ERR(user_ns);
+-		goto err_put;
++		goto err_free;
+ 	}
+ 	c->user_ns = user_ns;
+ 	ns_ref_active_get(user_ns);
+ 
+ 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
+ 		ret = -EPERM;
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
+ 	if (IS_ERR(ns)) {
+ 		ret = PTR_ERR(ns);
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	if (ns->time_ns != ns->time_ns_for_children) {
+@@ -518,10 +535,14 @@ static struct run *runfd_create(unsigned int flags)
+ 	c->ns = ns;
+ 	nsproxy_ns_active_get(ns);
+ 
++	ret = security_runfd_alloc(c, flags);
++	if (ret < 0)
++		goto err_free;
++
+ 	return c;
+ 
+-err_put:
+-	runfd_put(c);
++err_free:
++	runfd_free(c);
+ 	return ERR_PTR(ret);
+ }
+ 
+@@ -682,6 +703,10 @@ int runfd_prepare_fork(struct kernel_clone_args *args)
+ 	if (ret)
+ 		goto err_forking;
+ 
++	ret = security_runfd_clone(run);
++	if (ret)
++		goto err_forking;
++
+ 	args->run_file = no_free_ptr(file);
+ 	args->run = run;
+ 	args->run_bootstrapping = bootstrapping;
+diff --git a/security/lsm_init.c b/security/lsm_init.c
+index 8d5ecea99c46..ec74af5c8652 100644
+--- a/security/lsm_init.c
++++ b/security/lsm_init.c
+@@ -316,6 +316,9 @@ static void __init lsm_prepare(struct lsm_info *lsm)
+ 	lsm_blob_size_update(&blobs->lbs_bpf_map, &blob_sizes.lbs_bpf_map);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_prog, &blob_sizes.lbs_bpf_prog);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_token, &blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_RUNFD
++	lsm_blob_size_update(&blobs->lbs_runfd, &blob_sizes.lbs_runfd);
++#endif
+ }
+ 
+ /**
+@@ -460,6 +463,9 @@ int __init security_init(void)
+ 		lsm_pr("blob(bpf_map) size %d\n", blob_sizes.lbs_bpf_map);
+ 		lsm_pr("blob(bpf_prog) size %d\n", blob_sizes.lbs_bpf_prog);
+ 		lsm_pr("blob(bpf_token) size %d\n", blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_RUNFD
++		lsm_pr("blob(run) size %d\n", blob_sizes.lbs_runfd);
++#endif
+ 	}
+ 
+ 	if (blob_sizes.lbs_file)
+diff --git a/security/security.c b/security/security.c
+index c93c94103d2e..c8e47ac9ed39 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -30,6 +30,7 @@
+ #include <linux/overflow.h>
+ #include <linux/perf_event.h>
+ #include <linux/fs.h>
++#include <linux/runfd.h>
+ #include <net/flow.h>
+ #include <net/sock.h>
+ 
+@@ -5804,3 +5805,74 @@ void security_initramfs_populated(void)
+ {
+ 	call_void_hook(initramfs_populated);
+ }
++
++#ifdef CONFIG_RUNFD
++/**
++ * security_runfd_alloc() - Allocate LSM blob and check run creation
++ * @run: the new run
++ * @flags: creation flags passed to runfd()
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int security_runfd_alloc(struct run *run, unsigned int flags)
++{
++	int rc;
++
++	rc = lsm_blob_alloc(&run->security, blob_sizes.lbs_runfd,
++			    GFP_KERNEL);
++	if (unlikely(rc))
++		return rc;
++
++	rc = call_int_hook(runfd_alloc, run, flags);
++	if (unlikely(rc))
++		security_runfd_free(run);
++
++	return rc;
++}
++
++/**
++ * security_runfd_free() - Release LSM blob from @run
++ * @run: the run being freed
++ */
++void security_runfd_free(struct run *run)
++{
++	call_void_hook(runfd_free, run);
++	kfree(run->security);
++	run->security = NULL;
++}
++
++/**
++ * security_runfd_share() - Check permission to share @ns into @run
++ * @run: the target run
++ * @ns: the namespace being shared
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_runfd_share(struct run *run, struct ns_common *ns)
++{
++	return call_int_hook(runfd_share, run, ns);
++}
++
++/**
++ * security_runfd_clone() - Check permission to spawn into @run
++ * @run: the target run
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_runfd_clone(struct run *run)
++{
++	return call_int_hook(runfd_clone, run);
++}
++
++/**
++ * security_runfd_kill() - Check permission to signal @run
++ * @run: the target run
++ * @sig: signal number (or 0 for permission probe)
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_runfd_kill(struct run *run, int sig)
++{
++	return call_int_hook(runfd_kill, run, sig);
++}
++#endif /* CONFIG_RUNFD */
 -- 
 2.47.3
 
