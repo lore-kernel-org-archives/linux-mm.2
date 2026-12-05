@@ -1,90 +1,162 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BCBC606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84223606A32F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWzOVGkS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3hq1Ob2
 Received: by kanga.kvack.org (Postfix)
-	id 85F616B05B4; Sat,  5 Dec 2026 08:40:38 -0500 (EST)
+	id 477786B00EF; Sat,  5 Dec 2026 08:47:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8372E6B05B5; Sat,  5 Dec 2026 08:40:38 -0500 (EST)
+	id 44F5D6B05B1; Sat,  5 Dec 2026 08:47:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 74CFF6B05B6; Sat,  5 Dec 2026 08:40:38 -0500 (EST)
+	id 33DD76B05B2; Sat,  5 Dec 2026 08:47:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 537C16B05B4
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:40:38 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 117456B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:47:56 -0500 (EST)
 Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id DFD0C1A0631
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:40:37 +0000 (UTC)
-X-FDA: 85510039314.21.AB1B400
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 3A03CA0011
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:40:36 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dWzOVGkS;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E416AC02ED
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:47:54 +0000 (UTC)
+X-FDA: 85510057668.21.06AED92
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 4FBCF20004
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:47:53 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X3hq1Ob2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796478036;
-	b=gpcTwjA9XFtrwaR0Q8LT64VrURtRYZjeiqQ8YhTlyKpef67RB/tnAEMQEz9qmuWPwIRixr
-	uiNNihIevvLZHgxpHaUtKne3sr4h3wGD0jGjEpxv9URAnrlA4C4Tg8KJSDzTckPenNwkLb
-	WVqEBB3OydcmGfDIFKwtKQgrGuho5YI=
+	t=1796478473;
+	b=Y1P9Vjrm79fCEHnEDTJFi2IaL1eU/subt18UIYDTNtwiT4QeqTJFEzfF0c3JvmCcSdVf7Z
+	fR1vHOFqBp6b1FK9IGABynigF2jb7da05aRbUh1En5OnMzWDbJyTr9WcLQv+WE1u1quXeL
+	rfirnWAbF9Q3JDZdZsFMoeoMLPFpnEM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796478036;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796478473;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=F2EQbb6F/s/juBKaKb7p+1hpTgxsEc7MIK4yu253yQg=;
-	b=gRJoLqJ10BBl1PB/hSqx+g3bvSNYkfNUZYcej9E8n9UmxSY7FtzqPLkAZ5dIgFlYKo6Fdm
-	kvDq++CUcyxEX1Az5GBh7aCpnRdBR+cPLFX6vPxcYI1I7VZjywQ38XiUYGO61YaRtKj7m3
-	DJyYe/DRqY1UZidDQvwPZVbw9ln0Vlo=
+	bh=4A7sKf0/Dz1VYTrJ84aF3VifVp6nUPV7DEGrZqdIjYM=;
+	b=yHGeNyZYBhB19HN3f7v4S8O8QoxZJ7zXHT7mdB/KA9DEqpbLABlvJCW0mmY8VCSMwEoUsJ
+	o1W8B7U9pvRu6rArJaCA3L14Ae0IK46b3COWgUIF65jOXmqC0BLU62IoxnGB7XnjQVGfUY
+	s5i05v+1tiNOUjfMiOCzRa+yI1K6v6k=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dWzOVGkS;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X3hq1Ob2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2C0A44372F;
-	Sat,  5 Dec 2026 13:40:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D9D1F0092B;
-	Sat,  5 Dec 2026 13:40:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id C1435601AC;
+	Sat,  5 Dec 2026 13:47:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BEA9E1F0092B;
+	Sat,  5 Dec 2026 13:47:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478035;
-	bh=F2EQbb6F/s/juBKaKb7p+1hpTgxsEc7MIK4yu253yQg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dWzOVGkSi+cgP/+MmHMOjZKIilEXc1pIgIg1/uBA/TCwbuxIr4QhU/UBHtFgD6Lfp
-	 nhJLGiwy9IeoLo0LAw6a3vWclknsFp9RIr2JWJRtDSBFTAFeIwuCvsRQJ8Pi7JIxrW
-	 JKZPvawVa1NvLwVIsmDZwmNvj7oDd1stUT2p7/5PgWI4FsqtKaImp+n9/ILmbe1c35
-	 SE8YnwLz1dHIbHH0wBTJVPRGwuJ0YRMWEfvQ5gpzcEW0h7m+h+IAzhTEjGIeMiXNGz
-	 VrGHkoFvdNQgnpSa/UjC4V8UQ2Fl5FeohY1h0CQcQ0emUuDUoVRblxfcaYJKYxiJRo
-	 GYMjKkKRDqrjQ==
-Message-ID: <sashiko-outbox-251594@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/8] drm/amdkfd: fix crashes if a debugged process
- exits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261204233428.14861-7-mason@kernel.org>
-References: <20261204233428.14861-1-mason@kernel.org>
- <20261204233428.14861-7-mason@kernel.org>
-Content-Type: text/plain; charset=utf-8
+	s=k20260515; t=1796478472;
+	bh=4A7sKf0/Dz1VYTrJ84aF3VifVp6nUPV7DEGrZqdIjYM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X3hq1Ob29GlBFmCq9LKSIgOZhWpLsnvpgJA8IU1nooMe9ml4/C/hXPeLRwokbhy8C
+	 1gtfIGAvothBEFnnKiZYfjKoM3k+tq8e1xdB37U3K7gwRQnZsSRVYWJ+bTjqFNxIph
+	 Q59P7ckHqcwZXODJWGcOxTUnMURMbWbBKSO6LV2AlD1fDnneKklBwurffDqgA94R14
+	 qNpFQT4blBmf9Oed9V7h27Bxoo9MxPp6/IKy1ySsqKqWbJr5+MLH/w7OcjTF7WHtCo
+	 8b2XV6E3YCyCkphXwRTp2EhGy1PFVMJE69ugCT2nb0BBomH4GWXd5Y/nYQQuk4okLq
+	 VrGg7VOHjyQTA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	aleksa@amutable.com,
+	alex@amutable.com,
+	viro@zeniv.linux.org.uk,
+	ast@kernel.org,
+	akpm@linux-foundation.org,
+	andrii@kernel.org,
+	luto@amacapital.net,
+	arnd@arndb.de,
+	baolin.wang@linux.alibaba.com,
+	bsegall@google.com,
+	brauner@kernel.org,
+	daniel@iogearbox.net,
+	david@kernel.org,
+	dhowells@redhat.com,
+	dwmw2@infradead.org,
+	dave@stgolabs.net,
+	dietmar.eggemann@arm.com,
+	eddyz87@gmail.com,
+	emil@etsalapatis.com,
+	ebiggers@kernel.org,
+	georgia.garcia@canonical.com,
+	giuseppe@scrivano.org,
+	gnoack@google.com,
+	hughd@google.com,
+	ihor.solodrai@linux.dev,
+	mingo@redhat.com,
+	jmorris@namei.org,
+	jack@suse.cz,
+	jgg@nvidia.com,
+	jlayton@kernel.org,
+	jolsa@kernel.org,
+	john.johansen@canonical.com,
+	corbet@lwn.net,
+	josef@toxicpanda.com,
+	juri.lelli@redhat.com,
+	kees@kernel.org,
+	kprateek.nayak@amd.com,
+	kpsingh@kernel.org,
+	memxor@gmail.com,
+	lennart@poettering.net,
+	liam@infradead.org,
+	manfred@colorfullife.com,
+	martin.lau@linux.dev,
+	matt@bobrowski.net,
+	mgorman@suse.de,
+	mhocko@suse.com,
+	mic@digikod.net,
+	rppt@kernel.org,
+	neal@gompa.dev,
+	oleg@redhat.com,
+	paul@paul-moore.com,
+	ptikhomirov@virtuozzo.com,
+	peterz@infradead.org,
+	rdunlap@infradead.org,
+	serge@hallyn.com,
+	sergeh@kernel.org,
+	skhan@linuxfoundation.org,
+	song@kernel.org,
+	stephen.smalley.work@gmail.com,
+	rostedt@goodmis.org,
+	vschneid@redhat.com,
+	vincent.guittot@linaro.org,
+	yonghong.song@linux.dev,
+	zygmunt.krynicki@canonical.com
+Subject: Re: [RFC PATCH v10 02/28] userns: Add NS_SET_IDMAP ioctl
+Date: Sat,  5 Dec 2026 15:47:43 +0200
+Message-ID: <20261205134743.1870007-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205032633.1702772-3-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-3-jarkko@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 13:40:33 +0000
-X-Stat-Signature: m1ocqb4na9g9na13pyugb8zw4rrbpkak
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3A03CA0011
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 4FBCF20004
+X-Stat-Signature: f7jceeob3noc6ep1imiaafbfziurrint
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796478036-780496
-X-HE-Meta: U2FsdGVkX193sNjAtm/u0AKb7AEgZr7yCwH5Y43y28yUOGa6CnXjwfdswiAew8f1ZzJxXn8DQBD9htHWBTkvRJzPuNC+ub3UQB4w7WpV1f5XFBVltKbSSTekE8A4ng+Pz7/0CkyJG0FcjycfOSn+BqGFWWha2CwxkdOQkTIgeElTQXWGvkeTie+nZ7jUwAboiMRVYAH4kfUs58yMrVgD7ceLL5FGJ86Z7ONGhZr+aPQnHs0BviqEO6nOHBXs3L+712pCo/R2s1YQ7U1fKlAbeckuZ5sxFURORurUIx3sjJGwkjoo2xHmM3BLZz6Ez7BgdTP2vfq8lVed1YApyoAN8kgdhOk7YFjBXKqctuX2D0JS4DNWQX2Ea+YBUmQw8UvhQvRG/dhFv1OhIiHYZh43NoG95P5JsJqc8CqB2FuJT5ABOoC3eSD03KVcN9EgGyaQ99bHF8Q4WEgZwCQLRS2yMvl1LKLRJfiz7p4e9dUZUpEW8g/8jzJ8JZyHjusozsBUpTpYGyu/mMuzdXrNIegEXjFB34ZFYIzN7lO480pG3miiHeKMsGlfk6Kdxcke+NpgAzNTTgG6klvLHbQx4eEQvCws1YMQIwrO6h6U8RKJTfsmdXGxZsEer5NUnyucjjhdmvMYEY1++OqIJf4WPgwLC+e09jSV9tfWnJxUmKxY97kQRxNHOY5Z2Xkohwnfk2td9R7dIyxUPBNnat3tgGcC4WQHKi06kBPxw4Wld0Df3XGF+ASVcm8Bb7HOZ9ERyon13y0VKjYnW8esC/bhvIUXrwhfQvgrXdHF3+cOtvUn69xU3yG130CO/fTa/Vk5Hl7DwLxEVBnxP65Kq3xVMWtSMuY7cwRzLWW8yb7oGm/ubNzRQU9ds2mkzC42QnVf7oNKmFhe48fPXX7IBIkXeBQumX8N4/xSKhCxRkf5zNtotn4GGNgkQeQepCs9gchBDkUUhhRIUhF8DU2/wZCiVhX
- T3r5hjbp
- 5miogshypKJ5rdgS3XYmls9F9WO6UUXsLkOG1xcEYx9GH2IaOxUOerkFnJwBkCUcC5GMVhxwF2IZnoQxDOAicUInbeMBwva4vS+G5hPTOPJTeNaIdozEuLhv23uTuKbj/+TJ7fqZGg2AhTTr9fFhMhg2WUQRYFiB1XbhkR3ksf8QmPKHKShXaijOPTHOUansf8Vcbe951GsYWXQMCzCvvG86ZyqE8OPOZKAIKaPYgAoX6vI92KCF9ShjQ6K1QM7FAhVSOxMm8WJPnux4mJV3Y8h0PS4Q4RUn3/0hFFTke3iXXJq5rLNTXEtFVgXLW4+8SFPY62NoZ6R7sMgloozFg8V14Z6oQPQ3LTCKL/e5zeVfbzv2i3cwCmfOc+sGdmrsy2cQH/7WsnS407Ntk/hIGFLeGJabThEL+SlPdba9Angfaet7CKKHZyrdY/C8BD7pbnUd3JCOyL/hPiimesEGaDPkLPZUUAcio6JY5xRvKyXXpCJtQRTVi9Z9P2DJ/PIFB7YgbDwXAh3J7725zFFs/x7ZCfAt00KBWYE8gQ7/BVqRxuj2bBHyZE7nP/5LqlINfElYEWNMH0uBewL+ZD8AgJhwjIAKj05ZrAX1fUC98gHwxtz8C1GL3FrqHuLJLvOx+kYmPhZenXpl2RPN2djw3DFvjPH5AYkjAoVn/eNlDY3Xi/Hv/Rsv6t/waMz611ZIWkZhNd/b5DZ/IzPJP4wG05ouvkfO2ztnJlK5xFYfa4l6p8v5gJ9X7Tzf6IVjA2iLArZnZM37g5Mm8Q6dOonvTlw5YkTDIeq0vC6CEJE86wF9xMxoop23vdDJ1qs0VA4Vgc60X
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796478473-959162
+X-HE-Meta: U2FsdGVkX1+GeSxUYl+nUrGD0fKfUqmyN+dG3a6Eh8TXnqGAZourD7vS2of/UgA9QfwfVRMVX7skDlcU7oy09bNIWTUm492Q+vTbyawbcx5xyGiq+oGEuvB6ngLeZ6F/PhaCXUo+guIPHEcXoYYmj5t8v12e3qWipoz+joyWOTwPiI7KuHsn5m6SYs+YQIRFpUTAcMEQiMRv3OpIDkbg0RvE0j7s7JNEvVNTc2pgx5hAfKrIvEmSrWPgNZFkDeYBkZUF3d7lblHZF2DDMzmzcWK4tq1849qXpEhDFlB8OHkrGJzMuM2JMmVV93R0u50U7+7UvTPcLjOr8rEsJ4k9+Ja95ogrJ4XqC8UOVpZUl1GQKtNFbTJuKpP5YF2EW7k46v5VrnfDZ52DMwCQK0Vc9jBouw7uJfVJRN546kMFMrB1s9zsUWTRLt9M16Hi6ja3HbUyqskGR+K2AJhh/BxlVkedHRLr6tSfAfWTkZ7fp8/J2o2qf7QIZqVfOSd8izv33Frt+ZKTkFO0epucfLp/FIjNzq6+DCg/PWaOSL99v6OKsaEWgu/fLSMnnwX+3JCW6AI5N7ve76YtVWb4eJxCbHqCzZClMFTnPfRHWCjHI2v5M1kqAlbp+sf0EAzwV398MNuDf8d2LsctZqP0gxUhybCp4qmuvoD5I4dg0exbNnfJrvj7cAGrbBYIx8qHH9Ac76Zf/uQUOe3qz8TzPe7tMTPmsxXlMe1s7FDQ+L0I+Nsyucl1uiK7Pkuch8b5BWmN9kr8/JGdX/BkO9tjBBcDP70tbOFNZaBKGm4i4lKw8DDYATCNUC03KKaOvd/wIPhBLz4BpCxqJLUzGv709P4ngogFTBr9sZRxHAykq45uAgK3xG5mz90qwn0bS+tcRrHC3QcPFEE2WWjzDL/Z1rLI8n3cJNQhdVQVzCAst/oTsORztTBuQ0amsovbtPlJ5VgRjxTEktT+SB2ZkKW4jaK
+ g4izqJVA
+ NvIcs3y8m/loUzbtm9m11h9QiYTqZvZNqX4W1hbJvZtIbiKM2RWxIbCpxezuoMHDzlwRhF2s7/+BUn895NN5485RrVA+VChlmi8K147LrRi0LFgCIZPn7ZibLF5Dsll112+77M4pa+ghx9FD0TMaMq3NlAtSFd5E2F0n0pQOYrzIDKIjZgeleyfoxmSu7nHoZNe+oa7yGwZ+SaNqYs8FakMnnjDu7nK/JEH9PUkyyiS6Ht17ZdHC/xAHMFtpaXuZd0d4kWBuc5TRZAORg2Qg0s+Zrv9GI4ZYbg3OnIvPd9XIuZ3N6wJqhJK96xwjTvE6Z1UZyVZRYycNskrmL9Q2JLcO7LSlwoss4ZGGxgBtvtJ2jI604d3VzIhUZYEkAsfJsFlGm/15BJmOlXE1955wdAfWkxGCCy02p42rc3drZU1R3uWD4L+48jlnyjdVr/QZAccviA5uNBAEPniTOr8++sgf5FB0qLR7mk88WyhTmza6WtZnctdb9cEdGVdIkMbiTlDAb84Huu8zUeEs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,86 +164,178 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/amdkfd: missing READ_ONCE() on thread->group_leader in
-  create_process()
---
-
-commit f69fe80acbca9fdd8995442c66a399acab3c12dc
-Author: Chris Mason <mason@kernel.org>
-
-drm/amdkfd: fix crashes if a debugged process exits
-
-This commit caches the target task's mm via get_task_mm() in
-kfd_create_process() and takes the group_leader reference under RCU after
-checking pid_alive() in create_process().
-
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/a=
-md/amdkfd/kfd_process.c
-> index 336c66d9c5a73..458637a81f66c 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-
-[ ... ]
-
-> @@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct t=
-ask_struct *thread, bool primar
-> =20
->  	kref_init(&process->ref);
->  	mutex_init(&process->mutex);
-> -	process->mm =3D thread->mm;
-> -	process->lead_thread =3D thread->group_leader;
-> +	process->mm =3D mm;
->  	/*
->  	 * Take the reference on the lead thread before the process can be
->  	 * released through kfd_process_wq_release(), which drops it again.
-> +	 * A process that's being debugged can exit meanwhile.
->  	 */
-> -	get_task_struct(process->lead_thread);
-> +	rcu_read_lock();
-> +	if (pid_alive(thread))
-> +		process->lead_thread =3D get_task_struct(thread->group_leader);
-> +	rcu_read_unlock();
-
-[Severity: Medium]
-Can passing thread->group_leader without READ_ONCE() into get_task_struct()
-cause a refcount mismatch and use-after-free?
-
-get_task_struct() is an inline helper that calls refcount_inc(&t->usage)
-(atomic_fetch_add_relaxed()) and returns t.  On architectures where
-atomic_fetch_add_relaxed() has no compiler memory clobber (such as arm64
-LSE), the compiler can reload the unmarked thread->group_leader across
-refcount_inc():
-
-CPU0                               CPU1
-kfd_ioctl_set_debug_trap()
-  ...
-    create_process(thread, ...)
-      pid_alive(thread) =3D=3D true
-      t =3D thread->group_leader
-      refcount_inc(&t->usage)
-                                   release_task(thread)
-                                     reset_parent_and_leader(thread)
-                                       WRITE_ONCE(thread->group_leader,
-                                                  thread)
-      process->lead_thread =3D
-        thread->group_leader       <-- reloaded without refcount
-
-With commit "exit: reset a released task's parent and leader" updating
-group_leader concurrently, a reload leaks the old leader's reference and
-stores the new one without a reference.  kfd_process_wq_release() then
-underflows the refcount, leading to a use-after-free (and a KCSAN data race=
-).
-
-Using READ_ONCE(thread->group_leader) here prevents both the reload and the
-data race.  Although the follow-up RFC commit "signal: add
-task_group_leader()" later wraps this access in READ_ONCE(), this non-RFC
-fix should use it directly in case it is merged or backported on its own.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204233428.1486=
-1-1-mason@kernel.org?part=3D6
+diff --git a/fs/nsfs.c b/fs/nsfs.c
+index c3c511133d80..f246930c9fa3 100644
+--- a/fs/nsfs.c
++++ b/fs/nsfs.c
+@@ -366,7 +366,7 @@ static long ns_ioctl(struct file *filp, unsigned int io=
+ctl,
+ 		if (ns->ns_type !=3D CLONE_NEWUSER)
+ 			return -EINVAL;
+=20
+-		return userns_set_idmap(filp, to_user_ns(ns),
++		return userns_set_idmap(to_user_ns(ns),
+ 					(const struct userns_idmap __user *)arg,
+ 					_IOC_SIZE(ioctl));
+ 	default:
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 7181c6011b44..079c66cbfa1c 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -35,7 +35,8 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
+ 	};
+ };
+=20
+-#define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
++#define USERNS_STATE_SETGROUPS_ALLOWED 1UL
++#define USERNS_INIT_FLAGS USERNS_STATE_SETGROUPS_ALLOWED
+=20
+ struct ucounts;
+ struct userns_idmap;
+@@ -207,7 +208,7 @@ extern bool in_userns(const struct user_namespace *ance=
+stor,
+ 		       const struct user_namespace *child);
+ extern bool current_in_userns(const struct user_namespace *target_ns);
+ struct ns_common *ns_get_owner(struct ns_common *ns);
+-long userns_set_idmap(struct file *file, struct user_namespace *ns,
++long userns_set_idmap(struct user_namespace *ns,
+ 		      const struct userns_idmap __user *map, size_t size);
+=20
+ #if IS_ENABLED(CONFIG_KUNIT)
+@@ -267,8 +268,7 @@ static inline struct ns_common *ns_get_owner(struct ns_=
+common *ns)
+ 	return ERR_PTR(-EPERM);
+ }
+=20
+-static inline long userns_set_idmap(struct file *file,
+-				    struct user_namespace *ns,
++static inline long userns_set_idmap(struct user_namespace *ns,
+ 				    const struct userns_idmap __user *map,
+ 				    size_t size)
+ {
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index 0a6d77b57798..1ab18f621980 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -150,7 +150,7 @@ int create_user_ns(struct cred *new)
+ 	set_userns_rlimit_max(ns, UCOUNT_RLIMIT_MEMLOCK, rlimit(RLIMIT_MEMLOCK));
+ 	ns->ucounts =3D ucounts;
+=20
+-	/* Inherit USERNS_SETGROUPS_ALLOWED from our parent */
++	/* Inherit the setgroups policy from our parent. */
+ 	mutex_lock(&userns_state_mutex);
+ 	ns->flags =3D parent_ns->flags;
+ 	mutex_unlock(&userns_state_mutex);
+@@ -1034,7 +1034,7 @@ static bool unpriv_idmap_permitted(const struct user_=
+namespace *ns,
+ 	if (cap_setid =3D=3D CAP_SETUID)
+ 		return uid_eq(make_kuid(ns->parent, id), cred->euid);
+ 	if (cap_setid =3D=3D CAP_SETGID)
+-		return !(ns_flags & USERNS_SETGROUPS_ALLOWED) &&
++		return !(ns_flags & USERNS_STATE_SETGROUPS_ALLOWED) &&
+ 		       gid_eq(make_kgid(ns->parent, id), cred->egid);
+ 	return false;
+ }
+@@ -1246,27 +1246,24 @@ static int parse_user_idmap_extents(__u64 uptr, __u=
+32 nr_extents,
+=20
+ /**
+  * userns_set_idmap - Handle %NS_SET_IDMAP on a user namespace nsfs file
+- * @filp: ``nsfs`` file referencing @ns
+  * @ns: Target user namespace
+  * @map: User pointer to &struct userns_idmap configuration
+  * @size: Size of @map in bytes, encoded in the ioctl number
+  *
+  * Atomically configure UID, GID, and project ID mappings (and, when
+- * @map->nr_gid_extents is non-zero, the %USERNS_SETGROUPS_ALLOWED policy)=
+ of
+- * @ns. Requires ``CAP_SYS_ADMIN`` over @ns in the caller's or @filp opene=
+r's
+- * credentials, with parent ID ranges authorized against the caller's
+- * credentials.
++ * @map->nr_gid_extents is non-zero, the setgroups policy) of @ns. The
++ * caller must have ``CAP_SYS_ADMIN`` over @ns; the descriptor does not
++ * confer authority. Parent ID ranges are authorized against the caller.
+  *
+  * Return: 0 on success, negative error code on failure.
+  */
+-long userns_set_idmap(struct file *filp, struct user_namespace *ns,
++long userns_set_idmap(struct user_namespace *ns,
+ 		      const struct userns_idmap __user *map, size_t size)
+ {
+ 	struct uid_gid_map new_uid =3D {}, new_gid =3D {}, new_projid =3D {};
+ 	struct userns_idmap req =3D {};
+ 	unsigned long new_flags;
+ 	unsigned int flags;
+-	bool file_ok;
+ 	int ret;
+=20
+ 	BUILD_BUG_ON(sizeof(struct userns_idmap) !=3D USERNS_IDMAP_SIZE_VER0);
+@@ -1292,10 +1289,7 @@ long userns_set_idmap(struct file *filp, struct user=
+_namespace *ns,
+ 	if (current_user_ns() !=3D ns && current_user_ns() !=3D ns->parent)
+ 		return -EPERM;
+=20
+-	file_ok =3D (filp->f_cred->user_ns =3D=3D ns ||
+-		   filp->f_cred->user_ns =3D=3D ns->parent) &&
+-		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
+-	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
++	if (!ns_capable(ns, CAP_SYS_ADMIN))
+ 		return -EPERM;
+=20
+ 	if (req.nr_uid_extents) {
+@@ -1331,10 +1325,10 @@ long userns_set_idmap(struct file *filp, struct use=
+r_namespace *ns,
+=20
+ 	if (req.nr_gid_extents) {
+ 		if ((flags & USERNS_SETGROUPS_ALLOWED) &&
+-		    !(new_flags & USERNS_SETGROUPS_ALLOWED))
++		    !(new_flags & USERNS_STATE_SETGROUPS_ALLOWED))
+ 			goto out_unlock;
+ 		if (!(flags & USERNS_SETGROUPS_ALLOWED))
+-			new_flags &=3D ~USERNS_SETGROUPS_ALLOWED;
++			new_flags &=3D ~USERNS_STATE_SETGROUPS_ALLOWED;
+ 	}
+=20
+ 	if (req.nr_uid_extents) {
+@@ -1465,7 +1459,7 @@ int proc_setgroups_show(struct seq_file *seq, void *v)
+ 	unsigned long userns_flags =3D READ_ONCE(ns->flags);
+=20
+ 	seq_printf(seq, "%s\n",
+-		   (userns_flags & USERNS_SETGROUPS_ALLOWED) ?
++		   (userns_flags & USERNS_STATE_SETGROUPS_ALLOWED) ?
+ 		   "allow" : "deny");
+ 	return 0;
+ }
+@@ -1515,7 +1509,7 @@ ssize_t proc_setgroups_write(struct file *file, const=
+ char __user *buf,
+ 		/* Enabling setgroups after setgroups has been disabled
+ 		 * is not allowed.
+ 		 */
+-		if (!(ns->flags & USERNS_SETGROUPS_ALLOWED))
++		if (!(ns->flags & USERNS_STATE_SETGROUPS_ALLOWED))
+ 			goto out_unlock;
+ 	} else {
+ 		/* Permanently disabling setgroups after setgroups has
+@@ -1523,7 +1517,7 @@ ssize_t proc_setgroups_write(struct file *file, const=
+ char __user *buf,
+ 		 */
+ 		if (ns->gid_map.nr_extents !=3D 0)
+ 			goto out_unlock;
+-		ns->flags &=3D ~USERNS_SETGROUPS_ALLOWED;
++		ns->flags &=3D ~USERNS_STATE_SETGROUPS_ALLOWED;
+ 	}
+ 	mutex_unlock(&userns_state_mutex);
+=20
+@@ -1547,7 +1541,7 @@ bool userns_may_setgroups(const struct user_namespace=
+ *ns)
+ 	 */
+ 	allowed =3D ns->gid_map.nr_extents !=3D 0;
+ 	/* Is setgroups allowed? */
+-	allowed =3D allowed && (ns->flags & USERNS_SETGROUPS_ALLOWED);
++	allowed =3D allowed && (ns->flags & USERNS_STATE_SETGROUPS_ALLOWED);
+ 	mutex_unlock(&userns_state_mutex);
+=20
+ 	return allowed;
 
