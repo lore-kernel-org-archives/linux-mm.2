@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B8A0606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48E8A606A32D
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lanB6sKY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oakFy+rT
 Received: by kanga.kvack.org (Postfix)
-	id 15C776B05B5; Fri,  4 Dec 2026 22:54:47 -0500 (EST)
+	id 509656B05B1; Fri,  4 Dec 2026 22:56:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1344E6B05B7; Fri,  4 Dec 2026 22:54:47 -0500 (EST)
+	id 4E1CE6B05B2; Fri,  4 Dec 2026 22:56:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 04A006B05BD; Fri,  4 Dec 2026 22:54:46 -0500 (EST)
+	id 3CF3E6B05BD; Fri,  4 Dec 2026 22:56:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C609C6B05B5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:54:46 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 57E0016029B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:54:46 +0000 (UTC)
-X-FDA: 85508562972.05.8871239
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id A3117140006
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:54:44 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lanB6sKY;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 06A466B05B1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:56:37 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 84A0912028A
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:56:37 +0000 (UTC)
+X-FDA: 85508567634.06.C7B0189
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf29.hostedemail.com (Postfix) with ESMTP id F3AE3120005
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:56:35 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oakFy+rT;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796442884;
-	b=FWkbPoepebCO8+uPrPYGRetf5TrdYYGxfeG6z/v2QCfOAiOp/sHt2PaIsD0/TzBy+BhVql
-	rvvxE5Y+IHXvyaweJKoEsTNkrRw0+jrglrKC5IpBO20uX7bRG26Vq6ivft7YwO+qK9l+Wi
-	cyR9Dcyy7qcqFGLDlNhKThEhNvqH+WY=
+	t=1796442996;
+	b=JZAqvPih8nabGY5jlCf+IAfsG9cJ0UA2mrKjiqbe2yLJsFb3kG6Ov2RCBGEh1O8kVzk5IJ
+	cUFP5R8yLGQFORFDW1svtpIJgqv6BWt3IUWKS/WFGJrfH/3JrtSsr+MpjC5RQ529fhu91o
+	IHiDFIIpsUMd1L7LDsF0GmNHJIvewRs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796442884;
+	s=arc-20220608; t=1796442996;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fELN1LLhFJDvOJEhUdYCXi7lE3+RmqV3nfrh50puf+M=;
-	b=mxPBEdnOM+bw1Uk+gtsE4LEI9jEfwIayuUUD1cDK+KlqBTU3KYGEsDLz5OfN3X12pHV6m0
-	W1nEB16Klvtdz/azofkKlbfqnHf+ahpgykoE2k8oY1jOOxEGrOtXLv+xx0rdieTOAUFL4E
-	L144G1bb/BlObypMaw95zyqtpSA2zuY=
+	bh=ys/qmEU7Z/EFzRv4k3+LWvpT5R9sEwyw1eRX2227xGI=;
+	b=B1FqRaJ4uMJazCLg7jUnLituWvi8sjq595mC8oatA3JuYj04DV/vvgjX8qnMio7yzBQNVI
+	Vp9ref3CeMB+x17UO6wnz+t1DjtkPv1yJ87veMAPsA+izjQx2l1Cvrm/tagWKzEnVX3i9m
+	pAsuYGh+4W0gPOL0mHSAKNhcP+bs2SU=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lanB6sKY;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oakFy+rT;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C6FF444014;
-	Sat,  5 Dec 2026 03:54:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D922E1F0092B;
-	Sat,  5 Dec 2026 03:54:40 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 86983601F9;
+	Sat,  5 Dec 2026 03:56:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7054B1F00936;
+	Sat,  5 Dec 2026 03:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442883;
-	bh=fELN1LLhFJDvOJEhUdYCXi7lE3+RmqV3nfrh50puf+M=;
+	s=k20260515; t=1796442995;
+	bh=ys/qmEU7Z/EFzRv4k3+LWvpT5R9sEwyw1eRX2227xGI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lanB6sKYUi4HZnX6Q4/r3kXQkdm37sDpv3ale3UDARePy98+bwINvyvYlQ7aNNCDw
-	 /W1h11WO5U5bH6wjD/dIJ095QZcZyywOT2p+E3/K78vRuBK9I3OaitnL1/+euLMOxj
-	 ltnzXZXH5GbC/+B01iuXctMz+tratTgdv0MuU9CRIwkzw1aD5u059cNGofbHkjkejP
-	 qisuDpQ0R4HOJYk3D+4ky1kXaFu2iqRRWvPm7suLh39r5F11MvwFR8f9kMcQMryEDd
-	 EP1H1CV3fn7HT6LTt9wU1U41XbAsw1KmbdAgRPEy8bcLG+ZNjfHVZnR5aifvX9Qs5q
-	 /471jQWJGvrzw==
-Message-ID: <sashiko-outbox-251022@kernel.org>
+	b=oakFy+rT9bHfUpP9DbfAqluQiBlHBXzBPxUOERJPgC+TPcYJt430W2QTpeNe57sDT
+	 L/bGk/SQw/h55GzqnuRhSr+hC3uP6kIDKs+O5c3BQv1BIW88s67+EPFJRBMDJ8HSh1
+	 uZnE3hc8ny9N8MqzKgGGaiLHSyPevRaAi9RgWhcE/w9WHhePJ5akKw6jgehLlDlI+0
+	 Ai/LSbdUaxcFQ9aE0OPbXPt1vu0RoVpmfG961DfrPHw6qoIY4BFYBHjqahi1oUTSLw
+	 19i43f72LokpwGKDxEaWBi369uqJa70kofIQIvFaN45Dv6HuOa/pmS4ZjbrmT/nvq7
+	 TU15uRYlbAYjw==
+Message-ID: <sashiko-outbox-251024@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 04/28] mount: Enforce mount_too_revealing() for
- foreign mntns
+Subject: Re: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context
+ operation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -98,24 +98,24 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-5-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-21-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-5-jarkko@kernel.org>
+ <20261205032633.1702772-21-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:54:40 +0000
+Date: Sat, 05 Dec 2026 03:56:32 +0000
 X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: A3117140006
+X-Rspamd-Queue-Id: F3AE3120005
 X-Rspam-User:
-X-Stat-Signature: dcgtdqt43p3s6h738bcopy1tgkdeqqt8
+X-Stat-Signature: 4f4csayeags194z1fs7ssgcykoii39m8
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796442884-989365
-X-HE-Meta: U2FsdGVkX1/KdQN2wbX0Uaj/k5fz0pQBRqhf8ZeYyX5vUZeHKBN4mQlDURubFzOZdT2BZ+sK9L9edNSTvmCaxMdi8A8X22sbblET8oD8Kt91w2DMfYxuETTOtGQrrDe6YMrTnxsE9X68SC/bW78m+jEY83epNotlxD6MsbKOvKDo3lw3CQwaai5IqCTVhZKtx2DU2yKyg+R6HLOay8WwqRNruGByEZV2cjXSsqH1h0L1/7u4Lzry9GaN7lisamNbpmocn1Nu4gS4MJm8Rs2hBiursv6RlwNFLQA7vzx8xmJJ8HgyY5Z9LbtXxp91iL0CHxB8323mLDh4fxgMQKdz1HWPfRxlqsKR/NMwvQo5IOTyHYo6eZ60UX0JqR0FrvW9rVOz0iyR0lJQwMo6g99V/oSAkKed1sORib6SawrFYvH7SrlwSQc6FVz0lpmc+nTKt+E0FOgJZVi96u1pBfMdYhwSGvgzbU25oHJbXidOQP99LDUsiJx2ZT7Aow4QJTatM5VrwjEyVXJfZbOaYvphuSd5pXBrNq+C7hWGnHIySXSMoeETlFH38/mrwaNfocLhYKGntsD+33QFcmHKOmO2jo2GiSLAeT7vsMkK6MHcqHxRDGe9kUlDOcxeeusf83/MQnX7HMqogx2sB3PeFXoZOjMuMsb790jT0xB3mhepmnn8W8SMwYofzJI6cfqDfsJQ3keUqk+a4bHLms74Khd1jXiyq7sr9JH7gpcsk6KHS0nEXhsIctMV2+T90OZyILJZZSyIOF6xuAqnIa1+D1AG28rsvS3OgFBq3BNHAULnOO7t91hNlZFR2eKRaG6XB/Z9b5JGN8dJLJ4s288e6/+P3DtiE9q4/cW7YvAK/5qqlNPcbgEMt1eP1C07CXBN1WWo78YpAexVjT2TlnY5kfezXaypOB8IopsMoRYM7rlE4g5aZkSjZ+zmSOdW04O5s5HS4kySOJrWwVFerp3TCzH
- mx+1OtkV
- ZMbjGi1C9LEbqDlDZUx+kNuQK7vdOZOAEvsBe2oDYjqi33eJUvH6ppWYEHhiaGPpTefdRsOtnR9Uk+ANWERs+ewhrML51WaG01C0772GP4bNpddisRcYX1nVRnZ6m0Dj2R/41N7p6RmQNp1ay2IyfJ4GXIoda6299QzmvQeyvoHJh14H7obufL1iDm0Lu5XR8dN4cheNIlbaMHDQwJRqaRgZ/wLeLhczC55DNLB0EyCMwFRRQ0j8WlJkYzk2ILazc0ChlS1LPRI7vRK1sRmdGug1NmzylYvj3yGZwvrqUM2A4747PydgJOflXTaGVViYvzSPF4EIMuzU4TlRYmBPmoMwjN0uFcEEeNBqLl7pC2U/5gUWzXzMUSlLJ6aBewOuafay83Y4SRG7HB+GxW4LsvZ0MioKC+TpNKc/Gs/hIEWYbsXyqYaQP4RGex7mcinsCrBHSyLRYxv0np6tgvO+ioRlcL8oLHfopXze60N4ESqwCVryCNDBaxSHKf8O1aYD4ZbffLmt8GV/ETIxThF7SyHmoWpxelu8UzfS6v+DyiKcut5CZKlPaoN4pnHKR1V/vmUYlw5AFatX36Bsk3civO95oaqZA3uT9ZNHP+nqLS4kE/gvc/Dl8MavC63Zzoc/iRu7V93UEZ5o59Jrd0Sf4zmJPhT5AHKO/3CaramTeZmz/jicur5Zw72ZV/uZyWMe53n9qeCGhHGFFmbpvkEcc5p0m5sbe8x/35ZIBOWhkKcGZANmO9OlsjgNhyy+W4ysid3CmhpAxisfmUok+DL0lpS0tBdr957hwuTgBO7ysehLzkfioblrkYwc31wnYK/ljXkRZzCLRyVHYHrXqisqi2rtW0spHr4ylMPREhy4YyecSr64uMscCqDPhKexFq3QGDr6Bad30TQ5j6NPlc7fku6CkRK1u1dss7M/eWZZnBhBEY/WwSvg91UNDLfiEz7L/9dB1ymxxN0TQSg2D1UKp6VF/mA==
+X-HE-Tag: 1796442995-696671
+X-HE-Meta: U2FsdGVkX183Blk1Ycxlcp6EB/SDpiV/xd74ku7oEVs2eJpqrAAXuajDbVzpGJJBcNcDoTYv07Nbdg73EV+5XXigQSgtTd4gff/8gbqsSi5pAFh4SPACl5LGwyPdp+bEqVrakHmaN81aHyUTZoXkXy6628ujyocpWdvdwpf54H3pG60ZG8b+DFvtOLZZ+cLZ88GPkynVMtdbUdaD53i47Vz0nZa2BjxAGbiIIcQuB7Z7YVKeqYQJbtJFObDDpk+/8Owj23TXm6bdRnreEWQfodv+vbzqGqXbNnJHqf9P4Fwmi8d2jnXhSkfetMJSs7SG4zsFT5ryqQkDV6q0a8Ze6xO2Ps2tFohKhc001XQQkf51jS9yuXDeMagvUM5W8Sf9SQUxToQazMps5KmmKiUtInpcLrDOIAgZkGDDT5IS27kGum4AjgJ4ZXC+hbmUFKEo4uHeP/UJLaEU7IOwKlGQ7LUk4qChxLCeJO0DvPD3HIz5hgbIQoonVlT15WIuIaGZFDFCzUy0UIsF8x/T/4oTudxQlXEMic+GbEoZuWoVus4veeffls359k9UtlfTNVQJJfDJy7ramFgyVytX15R5gtSliw6rkTu8OfAM5gCWpuZh8HUYRw6lQ7obEKiWGZUtQkEDGBuN3CMZ5QR7laM0+KW3GI732DPV5IVc9i2n0Ho9oGC5D23u5V+Kl+qJk9UMw5UCfj8STggxmEnsSZReCAwXVpTVSOfQTDiAjebDUvvLyWdNoQnEDAGEi8nVXcavfD9aHwoCm535YC3QBxxG2a0zjLUNYBIRVjtYjaqpmUD7QSqAkrJTxS9ui/7FzMJLpoDUWcnwv64Ex8dHiiN09HSErzJ9KIitjjL8K3v+FjtNpnruEJ9y0Crf3GMJ1/txbdeWJ46eE45X6R1CZLzGlQRuNBfPgQc9ApB4cNX4jCYD1mcMP0ccqbwjG75vQoToVlI+AjV0hfHL+WdlTRV
+ hzQ6wukL
+ jhkaNVmpFQIIA52KI7VvMOfyBUDxy1EEp2TC7FWW5wZLSfiu0AFvgFmwAZVUH5823qQDGZN2TpkuINKsKKq5wyl+VhsJPfZfbPUbsuJVkkabIvyiKMhn4RtZwq4vUPXm0QtaZSIRRrreFkbEBvzAneXWEgFDgmcgnVb+zSPSTWpqFQCzt52+VzcS1yz0hX4ApzDSCDmYKLoYOEWnOiG4Tr3qIj0kjP2utZw/Gbq6ZTN0IzpvvebEYL9VhGrRMf5dbhNEkg1NAj2iuPBLtsogR/hztaFnRDEBrv+BGgSJidMOixzCGnI144flDlMK/wPFQL0bUbi13NbsP9Zjt05QqJU98hUrFSfTuyRJ8AWwIgAU/hz/Yf9KqAnBZDdIgqDAC5+X8blmRAGx5vWwVGVyNUojI8OdiP/44HKzS19LjJBzXpUzKozzJFatvgUT0LWIuvRvL8MziBeHaIvZ3wLuZ62m7FyyhQ0BEy1NXaG9NYcuXK23DmH2rELYpWoVsNCCJpuZfTcH7v6COV+lzo0qegOk6SUR+ffxW7LJqCf0Yvu2aM+JKgo5qNWUROShQ1sGO0/CYSp95abZga+vd9VecMoeViw8MkKCl9oxZkIWY8uluSs9DIDvWUUS4q55jc3EhvSR0epttSfs5dl11+Aor4q2wRlqDsilrsC8MDpvdnfSH3wg5NEM0ONkRcxsVhqA7g8CY02F8EVlASyvjDmqIHAppRukP/i2EbzFgNiX4iXhed7FvvBjR4RH9XR0K5gDNwa3ks+ZX09TuDQkiJvByEZ2AqZPyXvxHtulputJY9T3/6bDYtvwN/yyh9IlNjwxHN+18gpnuGx6V62u3863FTueQzzvII0j58cQr/LmwDsrUdHXIDJeRiCLi/DBap95aEXk87HENzxLTtuoCgJ8L50qEscaU9QK1ZANWv/bEt5gyT6RMrgvUJVxRYKeVZXxnrVzXz1Iq48y0ewg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,112 +127,82 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mount: mnt_already_visible() reads mnt_flags without
-  mount_lock
-- [Low] mount: missing Fixes trailer for FSMOUNT_NAMESPACE visibility
-  bypass fix
+- [High] proc: requiring gid=3D to map in fc->user_ns breaks cross-userns
+  mounts/remounts
+- [Medium] proc: commit message omits gid=3D, pidns=3D, and reconfigure
+  changes in root.c
 --
 
-commit 15f517d9a30829b2bc8ccbdefdaf58dadfccfadf
+commit 8e67503c4c1018d3d3eb6b19d1ba1139004a37c3
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-> mount: Enforce mount_too_revealing() for foreign mntns
+> proc: Implement ->set_run() fs_context operation
 >
-> mount_too_revealing() skips visibility checks whenever
-> current->nsproxy->mnt_ns belongs to init_user_ns, assuming the caller
-> holds CAP_SYS_ADMIN in its current mount namespace. That assumption does
-> not hold when an unprivileged caller creates mounts for a child user
-> namespace while running in init_mnt_ns or another foreign mount
-> namespace.
+> proc_init_fs_context() binds ctx->pid_ns to task_active_pid_ns(current)
+> and resets fc->user_ns to ctx->pid_ns->user_ns, overriding the user
+> namespace delegated by FSCONFIG_SET_RUN and leaving the context
+> attached to the caller's PID namespace.
 >
-> Require CAP_SYS_ADMIN in init_user_ns before bypassing
-> mount_too_revealing() for init_mnt_ns, reject chrooted callers lacking
-> CAP_SYS_ADMIN in their current mount namespace, and treat existing
-> mounts and child overmounts in a foreign mount namespace as locked
-> during mnt_already_visible() checks.
+> Wire up proc_set_run() to verify that the target run's PID
+> namespace is a descendant of the caller's active PID namespace and
+> rebind ctx->pid_ns and fc->user_ns accordingly, and mark proc with
+> FS_RUN_MOUNT.
 >
 > Co-developed-by: David Howells <dhowells@redhat.com>
 > Signed-off-by: David Howells <dhowells@redhat.com>
 > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-[Severity: Low]
-This fixes a visibility-check bypass introduced when fsmount() exempted
-FSMOUNT_NAMESPACE from may_mount().  Should this include:
+[Severity: Medium]
+Should the commit message describe the other functional changes in
+fs/proc/root.c, or should they be split out?
 
-  Fixes: 5e8969bd1927 ("mount: add FSMOUNT_NAMESPACE")
+The changelog only mentions wiring up proc_set_run() and setting
+FS_RUN_MOUNT.  The diff also switches Opt_gid to fsparam_gid with
+kgid_has_mapping() checks and rejects pidns=3D with -EBUSY when
+fc->run_bound is set.
 
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index 781380945d784..1bb9f90a65239 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
+In addition, it changes proc_init_fs_context() to preserve sb->s_user_ns
+and pid_ns on FS_CONTEXT_FOR_RECONFIGURE, and moves s->s_fs_info =3D
+fs_info before proc_apply_options() in proc_fill_super().
+
+> diff --git a/fs/proc/root.c b/fs/proc/root.c
+> index 7fbbe92bf73a7..de14a7933ee59 100644
+> --- a/fs/proc/root.c
+> +++ b/fs/proc/root.c
 
 [ ... ]
 
-> @@ -6606,11 +6606,16 @@ static bool mnt_already_visible(struct mnt_namesp=
-ace *ns,
->  			continue;
+> @@ -178,7 +180,9 @@ static int proc_parse_param(struct fs_context *fc, st=
+ruct fs_parameter *param)
 > =20
->  		/* A local view of the mount flags */
-> -		mnt_flags =3D mnt->mnt.mnt_flags;
-> +		mnt_flags =3D READ_ONCE(mnt->mnt.mnt_flags);
-> =20
->  		/* Don't miss readonly hidden in the superblock flags */
->  		if (sb_rdonly(mnt->mnt.mnt_sb))
->  			mnt_flags |=3D MNT_LOCK_READONLY;
-> +		if (foreign_ns) {
-> +			if (mnt_flags & MNT_READONLY)
-> +				mnt_flags |=3D MNT_LOCK_READONLY;
-> +			mnt_flags |=3D MNT_LOCK_ATIME;
-> +		}
-> =20
->  		/* Verify the mount flags are equal to or more permissive
->  		 * than the proposed new mount.
-> @@ -6629,7 +6634,7 @@ static bool mnt_already_visible(struct mnt_namespac=
-e *ns,
->  		list_for_each_entry(child, &mnt->mnt_mounts, mnt_child) {
->  			struct inode *inode =3D child->mnt_mountpoint->d_inode;
->  			/* Only worry about locked mounts */
-> -			if (!(child->mnt.mnt_flags & MNT_LOCKED))
-> +			if (!foreign_ns && !(READ_ONCE(child->mnt.mnt_flags) & MNT_LOCKED))
->  				continue;
->  			/* Is the directory permanently empty? */
->  			if (!is_empty_dir_inode(inode))
+>  	switch (opt) {
+>  	case Opt_gid:
+> -		ctx->gid =3D result.uint_32;
+> +		if (!kgid_has_mapping(fc->user_ns, result.gid))
+> +			return invalfc(fc, "Invalid gid");
+> +		ctx->gid =3D result.gid;
+>  		break;
 
-[Severity: Medium]
-Can mnt_already_visible() race with concurrent remounts when reading
-mnt->mnt.mnt_flags and child->mnt.mnt_flags without mount_lock?
+[Severity: High]
+Does requiring gid=3D to map in fc->user_ns here and in
+proc_apply_options() cause a regression for cross-user-namespace mounts
+and remounts?
 
-mnt_already_visible() holds only namespace_shared, whereas
-do_reconfigure_mnt() and do_remount() update mnt->mnt.mnt_flags under
-lock_mount_hash() using plain stores in change_mount_ro_state(),
-set_mount_attributes(), and mnt_make_readonly().
+Mounting a child user-namespace procfs from init_user_ns with
+pidns=3D<child>,hidepid=3D2,gid=3D<host_gid>, or remounting a container pro=
+cfs
+from init_user_ns, now fails with -EINVAL whenever that gid is unmapped
+in the child user namespace (including gid=3D0).
 
-In particular, do_reconfigure_mnt() clears MNT_READONLY before updating
-MNT_ATIME_MASK:
+fsparam_gid already validates gid=3D in current_user_ns(), and procfs never
+uses fs_info->pid_gid for inode ownership: has_pid_permissions() only
+calls in_group_p(fs_info->pid_gid) and proc_show_options() formats it in
+init_user_ns.
 
-CPU0 (fsmount FSMOUNT_NAMESPACE)    CPU1 (MS_REMOUNT | MS_BIND)
-mnt_already_visible(..., true)      do_reconfigure_mnt()
-  guard(namespace_shared)()           lock_mount_hash()
-                                      change_mount_ro_state()
-                                        mnt_flags &=3D ~MNT_READONLY
-  READ_ONCE(mnt->mnt.mnt_flags)
-    <-- sees read-write + old atime
-                                      set_mount_attributes()
-                                        mnt_flags =3D mnt_flags
-                                      unlock_mount_hash()
-
-Because foreign_ns now derives MNT_LOCK_READONLY and MNT_LOCK_ATIME from
-unlocked flags, a concurrent unprivileged fsmount() caller can observe
-that transient read-write plus old-atime state and mount proc or sysfs
-with an atime policy disallowed both before and after the remount.
-
-Both READ_ONCE() loads also trigger a KCSAN data race against those
-plain stores.  Holding mount_lock (for example with
-guard(mount_locked_reader)()) in mnt_already_visible() would serialize
-against lock_mount_hash() and prevent both the torn update and the data
-race.
+Dropping the kgid_has_mapping(fc->user_ns, ...) checks would preserve the
+existing behavior.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D4
+772-1-jarkko@kernel.org?part=3D20
 
