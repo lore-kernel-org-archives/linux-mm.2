@@ -1,138 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF869606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 09:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2B32606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 09:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceg7iYMP
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xhXNqveU
 Received: by kanga.kvack.org (Postfix)
-	id DFDD76B05B1; Sat,  5 Dec 2026 04:21:08 -0500 (EST)
+	id C32536B00EF; Sat,  5 Dec 2026 04:25:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DAE9C6B05B2; Sat,  5 Dec 2026 04:21:08 -0500 (EST)
+	id BE3666B05B3; Sat,  5 Dec 2026 04:25:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C9D3A6B05B3; Sat,  5 Dec 2026 04:21:08 -0500 (EST)
+	id AF8D76B05B4; Sat,  5 Dec 2026 04:25:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A7E976B05B1
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:21:08 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 39D93402FC
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:21:08 +0000 (UTC)
-X-FDA: 85509385416.16.150959C
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 4781816000D
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:21:06 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ceg7iYMP;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf08.hostedemail.com: domain of daspreetam4@gmail.com designates 209.85.128.177 as permitted sender) smtp.mailfrom=daspreetam4@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796462466;
-	b=MkZYv8VUVdxeZpXCVxl7kaJ6akZmc+Gslge6HESWpb8amYmD28NLj55X9lnWTV0v9H0GYG
-	vammZ8vZI4sNUFQBuJw4Z2JfmLRxbvvosR292c7oN2bjtF3BXMa7qL3IVEQGbKBTAY4KZb
-	19fay5zV81xy5e58BOM9mYT36XmrNLk=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796462466;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 8D7086B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:25:05 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 29D9614031A
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:25:05 +0000 (UTC)
+X-FDA: 85509395370.27.16181A8
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	by imf01.hostedemail.com (Postfix) with ESMTP id DACE240004
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:25:01 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=qq.com header.s=s201512 header.b=xhXNqveU;
+	dmarc=pass (policy=quarantine) header.from=qq.com;
+	spf=pass (imf01.hostedemail.com: domain of 847807867@qq.com designates 203.205.221.245 as permitted sender) smtp.mailfrom=847807867@qq.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796462703;
+	b=tlfSO7SPgc/W84DEL+6hWe2T4NwS6fp8d2DV9eel6rNhGwgtcviOM5mtqp87FakuC3tfaK
+	eh4v/S304GOalZSAivhPxRqwFw3FBwWQpofCNvnfPwgRYCbxQyld2RTrYKmukcVs3Va0BH
+	GcSjfjkHPXAFjaotl0ZPrjW8rEfwckA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796462703;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ekqhzAeumk29NE9ZisWRYXreoH6OUWLUfSoYZN0BJ5o=;
-	b=LSw9ELv8wMU3DegCSJXD35uHjhrnD685/K9Du70r5rBpT+xpPKwZpTb0RT73GZ1C8GrJ2r
-	w/IiEu8h/7qNYpsw0ulTOl2kC+hBazpMsa3lvt8Yuxdv9XzVjycIMK3s8qU/lpFK0qtG2G
-	/SXP8d/C4/XcNvECvz+s3+PiEYBpeLA=
-ARC-Authentication-Results: i=2;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ceg7iYMP;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf08.hostedemail.com: domain of daspreetam4@gmail.com designates 209.85.128.177 as permitted sender) smtp.mailfrom=daspreetam4@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b595601695so17534397b3.3
-        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 01:21:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796462465; cv=none;
-        d=google.com; s=arc-20260327;
-        b=On68I8x2rD3Rz4sDdBDHGWDWK6kwzAM9oLMD3PNwV4jgMLcRyIiYpeiHdxmiKBFYSK
-         kR7WtpENrh6chtYz2N2zTxd12vwL7fmCgGN6Em/JHta1MdoMzrF7BFpZYUKAneNhHZ+4
-         Fg1Tf7cTzyA/0P/kXA9kJbtcyRL+l1PX6AIywjAhCZfhPn6PNAeObV0cfXcKVg9H5deI
-         TIr7p/q4YP2MR1B/8TE5Yacms2k0grQBXK1KhpqCCiCXmPSiMXLtdDKlKLpNo5E7cXsM
-         U73PiUajNF4yZzyf6jKXCg5196oqWCR1RKZHuchdKiN/8yokzceXCC8TEMiVbZnSoRLQ
-         MCug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ekqhzAeumk29NE9ZisWRYXreoH6OUWLUfSoYZN0BJ5o=;
-        fh=xihPWYLKDAbFxNFUPUcrPihjZ7u68jb54Ct2wWTZYc4=;
-        b=hdA4rTBVl1H9++5uWnvcGza+74z67w71DOg0nzbSmw9PeDcj8zt/QQYqSqeI9Q1nia
-         XtP9BMav0V6mDbK1vkgZpdatrhpY8vWJ2unS0Sxj6zZkotV6sgSgy9AqvPme9iMi6G8Q
-         299oML6TTZhCS/27sDeWDuiQtrPBR1KjwLZh1onu0HW3jRtLM9WdMMyGMS7tr86u0Mnx
-         8FZhXVFo80mHUV0vDnSowYf9v7ug8zlzgOO2csQa1yzWRupUAtMi3c9LfXpZaoRpp5zB
-         kgaVph6YRYYePKBpgT3duYDcMOlEXg/zFwUEH5jI853gqfxQrkHWBlMc0GNZ0EsRHtp0
-         84UQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796462465; x=1797067265; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ekqhzAeumk29NE9ZisWRYXreoH6OUWLUfSoYZN0BJ5o=;
-        b=ceg7iYMPcFLGxgNjFxH1gXfe67soA3nZ2mAymoLxw39bLB0ECp2FyTdD6Ue8aoxvC1
-         oTmtdGt4ccE576GpwY3bmM73ftRUotRKbr5/f7WAYJJJhOmYZktdmS1/3o6LqyKamEug
-         t+fapDYm/FTNWLp7/+Os2MJUmoKsoynnxQ6ZaX7pPvaMG6cGMI8ZRKou+uOydQagH1aV
-         8UmYhHz5i6aCT+/Zf2x5yGBrGvGicA8VLxMoLAOcDt3knn3WrjVmCBvbtm7xw22ej288
-         NU4Ktoq7kA5mQco12Yq3NQfZ0LA2PI/9zvnZpdSL30c4q0N0/HTWnJk5UCisokBK2bYV
-         RJmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796462465; x=1797067265;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ekqhzAeumk29NE9ZisWRYXreoH6OUWLUfSoYZN0BJ5o=;
-        b=MY6ifF3qYX3e2xJtUSUIbBqHs5PF3oD56pUGOCpahASD82LYQPe11rWFual/a0HgZ2
-         gC58bYMrBeQs2XvE8kZaQDVqpzmMwDsfsoFUZslYdVZal2m1857X/4NCHIvy6YchC5H0
-         bbR/+M7NnmOx+FAJX9N3p+POLBfgNLHM9hw83gjXKb+qUKRPQAZyHRbq54EZ5E2QeF1b
-         TyJj/kDjm//yJnH5WVJsb77Ryq4uuz4QU3HpsnShehj6tLErdlPldaiXU7aZsWWrqqRD
-         Ja92irtF46AQOIDm/xNHFycb6nwr7twwObSZd6Y6jh2ckaT+Ql5q8PpY/Rd0Fz0S58IZ
-         x0Pw==
-X-Forwarded-Encrypted: i=1; AL+hErE12Q6DaQbCguA2kEzSrBrWZddWAabVpah70LJm2nhvxz/dV6ESe2D3wtSoy1XNQ3+9gNzpR1pgGw==@kvack.org
-X-Gm-Message-State: AB4q+uHZhxF04Lmb1dpzY1Hld3bUvUT3lzJ9AYMpcK+kkawDulX9BJH/
-	wlJIqOkw+CokcLM7cX/cmVAgBzeWfIw5S33pBY0yCmUUNZzU2/sEBsxXs+fHG3wZgSwv4K4bMXp
-	2QUXrc9OjB1TEqWlZdV9wMDGKnN14Vy+5xGBfZaY=
-X-Gm-Gg: AZFdTZcXsGGtsHYMVAHlJTrBZWRSO5OZvqZnAYagVh3JjVDkVt9NKAnBkSYlUQit5lT
-	LYyDSDB8lA7P/P9XqhWHy0WA4tzipdIMGa0sO6ay/5wKyVcqrYc6ZHks9TTtM2QUUtbNEOu2ImV
-	qpteCxZBs564+L7Ql6N0jE02NmTuFszuao2YN1uP/Fb7UWGGKn9UdXLw7k+v9Ra1vX4MCTBaNYe
-	nJpl8lFGycescNZNMCSjED4hsMAkZj2JTdsKYOUGFKvc9+jZWmkfiGKgYhgMOaIejv1ksWHdBrg
-	ddci/sIYZ7tgUspICqxWPbLkRYak77VyXZgd90qgNMIBkY+dKQaAqrl+mSsm1j9wHrT/BZmeYxN
-	GzRHJyeZxpHK+I+jo8ffQYN+NvyeqgTnPf0MmjXJDZ3xlhW7wLPFoGvMmzIS94tAAZPa5cGMdhm
-	J6ICUoHISH2reBnetnlXxU/C4Ytaw=
-X-Received: by 2002:a05:690c:a96:b0:8b3:5f18:7f81 with SMTP id
- 00721157ae682-8b660ddbfb0mr16515077b3.65.1796462465269; Sat, 05 Dec 2026
- 01:21:05 -0800 (PST)
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=JTmNGVFiRV2UzHkwJX6fZWHUhHozr+pg4A9xQ1Mbxig=;
+	b=DKV+SiF7XhVvKa10fAI8M6KZl5pGqzEivvsM/TWQDpHu4Z20qDjs36QYzNJbSTPYHejE/Q
+	mg4Ez/qK5OCMXwnLez5fRk8lK7Siduk0JfLReaXONhmjUO+/6aFv4NzH60yRxcpHpPeHa7
+	ecCnJD4ik/GuXs85wuouNbsZgszXGzE=
+ARC-Authentication-Results: i=1;
+	imf01.hostedemail.com;
+	dkim=pass header.d=qq.com header.s=s201512 header.b=xhXNqveU;
+	dmarc=pass (policy=quarantine) header.from=qq.com;
+	spf=pass (imf01.hostedemail.com: domain of 847807867@qq.com designates 203.205.221.245 as permitted sender) smtp.mailfrom=847807867@qq.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796462696; bh=JTmNGVFiRV2UzHkwJX6fZWHUhHozr+pg4A9xQ1Mbxig=;
+	h=From:To:Cc:Subject:Date;
+	b=xhXNqveUzqYgWNlXIxQpvHgup6x9SkIreOifX0dH8eBl0JgimcvGO241oFUyv3PhP
+	 j64+e8fTkMnCB81DaYEQykqlVTldRdns6AKGRsVhfirHoVlXl0cM6ztkbI+lpToiGQ
+	 vVOVDRLRLdWC6/vO0UpGVy7HNmYYDbI+fW2E5NCM=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 63622ADA; Sat, 05 Dec 2026 17:24:54 +0800
+X-QQ-mid: xmsmtpt1796462694t222fnj72
+Message-ID: <tencent_13BC58D584B17B82F43C8BBF7C61D3096E06@qq.com>
+X-QQ-XMAILINFO: NT7uTz3cNku2GMTizeVAxdemSU9CvgyMXm5BS367/0HDFsZWnj+cTyZMWsMWA6
+	 D1Wvf8sGJwTkMLFm182rNSaBjSVx6uJ/LuIcBqSdp1eEYRwm+RsGDCMBAokvGTnof3p+uXlLwuvm
+	 2LofKK5Ue8hRAbXLFU20ZkTCZsRzJxpakacTgj6sX2SrOKZD+jraqzP7Kz6PgTckPFJOQ63pebWO
+	 lXqJG8d7od9VWze2B1XerVt0wVB7kA3ixs/I4UtSC6pFuVYYw3dWanCLPYey3Q/fd4dXhkLFfRTp
+	 6TchNdi/YqZZUMGvJW/z5LnYORqoXmp7N+vfxtAkBpY0q9icFO0Ir1okYZ/Pm5P+xPRrs+LDTXeA
+	 xipCr+k1llc4K5l+xmKJd9vGXJO3lE42C//fLENQovgcmnWySquHUAyncXr/QEMJMeqP3tGQ/ZGJ
+	 ZVWTjrqVKQKSItEFgSJ0K/xcuVuuJQh4cRxDWWeWXNXTk3aJz2AFT5X99d/RW5MCeLIXaeewP3Ez
+	 mKgzo/Pd26E8jRxsn38i8dWSnijPRTAR5qJKZVH+pdClDaeHjkyzD9HGAghuqbHvz3fGcGT4Czni
+	 pw5HLdoEpqtbnJzUys9vNZgpzptuk0XEij6uDgMGLqtck6rzE7QmaxRddirwg/6bViq+8t4jk4nL
+	 cxFze1weWU5Zt3ZUwsUcEhuUq+HVn9TW0xX1EOMt0NvjwMbtLpv/mlKmrRfF5vanZVKNkMP6ukwT
+	 0V/suIhiHO2YRDUJgjU6d9Hi9BjDE3FS4Y9/aM2SmVnR5PVxVjZo3Lc5kICua4dQDzb+G+ERccsr
+	 7NRwWJeyqnkKlKRbimGW9KStlAvomZT/E4jsZVYhkj17C4pRiTT4cKPwHy9GZWTCCG2E2VITHG0C
+	 eyCdu20jCkt8a+07CdE3CmLTgHv3kAiRfFSg1a2h3XGA1uOm87nYLBL9LQ0R7sUHslhwfwjqamHu
+	 iXI1Wm1QZ5EF+PxEnleD2dYAKK+NN4gVncHvDKtUyMkGNqoVZbaMsEGCY+VSPCYqfuEg8NvgCmcx
+	 ZMoWyoAY/TCxFB0D2bhhkiq4AU46h/tyxxApZU/pUY8UhdumDO+g5Idez2buNM/msTI1LBqqgOjg
+	 WPNCCF
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Shuai Liu <847807867@qq.com>
+To: Matthew Wilcox <willy@infradead.org>
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com,
+	kernel test robot <yi1.lai@intel.com>
+Subject: [PATCH v2] xarray: add READ_ONCE() in xas_find_chunk()
+Date: Sat,  5 Dec 2026 17:24:54 +0800
+X-OQ-MSGID: <20261205092454.1444284-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204222623.50735-1-daspreetam4@gmail.com> <CAKEwX=NnvDFiLr+EDKiuTUTCC5T3G02aoSue-Kiq9tNFkiB1wg@mail.gmail.com>
-In-Reply-To: <CAKEwX=NnvDFiLr+EDKiuTUTCC5T3G02aoSue-Kiq9tNFkiB1wg@mail.gmail.com>
-From: Preetam Sundar Das <daspreetam4@gmail.com>
-Date: Sat, 5 Dec 2026 14:50:54 +0530
-X-Gm-Features: Aa3M54ri4OyxWozi7dWHhFhzPle5r0tbq1ek9cB-8ynbyh8OXNnTNdfE8p56KD8
-Message-ID: <CAJK7woNkDo4pXJ-iau0-AZacB40hiw_4TrBBai8hYV7=v2hmOg@mail.gmail.com>
-Subject: Re: [PATCH] selftests/cachestat: test unaligned and zero-length ranges
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: hannes@cmpxchg.org, shuah@kernel.org, linux-mm@kvack.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: multipart/alternative; boundary="0000000000001841520661df8311"
-X-Stat-Signature: zmcq56m8zd7zm35p355iei18gyfdhu74
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: DACE240004
+X-Stat-Signature: qffrot57nus5ganfp4ghxkjx5zs6awsh
 X-Rspam-User:
-X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4781816000D
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796462466-946029
-X-HE-Meta: U2FsdGVkX18c+/3VmNU7z+eufgXRqSI9o2+U/POKDSn2SPU5iKGunb4vd4Rebmrk2EAhrIKF/WIdSiHdTTyTrDO1rADHcQ5W1FQDw268BhlTpTInSBY1Q9UC21ii3+l5utwqhgDoQHoBdHEbHr8cKm1ZU6URAoeC4i53LaZtOCcQPX16uBNTRkxlp3oFmaf8dfyAYwR9+InJEJyBt9ut2BpYcFhkPbF5XncbhtVHUgmKybb92tnh38VG5g0E6vJEZH+vLy+4UBfK8r4uzJhfMA/kt5yMSZcuJiqNiREFbOvONSyEAu4CLbTlKN9pZUc30HhJHw4BrNTIeizeGasSi1G9JnNCztu9+Qwuqo3sp7zs/9DFCTV5QLiEjpBQSWQ2ElG6jagUaY5wW9N4DO2E+eXvbwhMALZluSQIDUm7tdu0Pe0Nc/mEJ3OhnGaTigJ+Ootv8XSCQiHbjHS5MaBhNnfCZug0MVsxA2C0RBv8vpB8zDGeVZYRoAvJmXWFBLdDnc+tvsj+KjVo1gbLBySkW5hOHQjF5aN7ffLrX2gvtB2klWWLdEobM7TKhTxZO4Kq7TiukVerDZU85428ci63054FLA7O0yUTvKxjSkSpbG05UENVPCTiEpqczlRbHRKeAFi68u5PKeVXUKPjPIBdNCKH4IzKy8NJxSuHBr/BKZdRDLOqSDzM9HPvW9elQQEBnISFHQWKpnkkgpbQysYCuH+JLZKcDEKmpP2ZbJlvayr352FjeoTDFyiHwxZfR5BlZIwroVWRMcmMRri2jREmJY3v9o5KLfNVVj2PD7cbPYtN4DN+u1y/VIqM7XekjUqxxDW3D6fMbPINeWHqitT9h2JkIIuLo3LKxc/nUTUcrSFcEw6D3j7J2oQiIzJ9UtUtjDZ/fIQCK5Nt0uXHw0yjwzdS9LMFE26B+D51ZUTiYg+KDsp8Lp/7PGVUjiqiD4LU/AxIsmQUAPlaA+BGs6n
- ii7EjABu
- f71TxooEGQqvvv1jwk50t1Dw8r/a7jIZOMjnVmj5qUZkAJlsBvFi2LuhnsYrKIIfXEmxu8QMC1MLg7HF1j6LQkMmtMC2VrGVsFzY/OsehH9Oko1G34jvsP2VGpJtdNapFgg+L8sn0MlhdDMLFY1s+W/XdQa9uQPSVPFd8oQR8S56eLOP/AbQsx88unXFUjDsXmEYeve+PCBtIw1TVkQtErZL/C0RAeN558nnS1GE+R+SSlrRrOmRjVA2rvw9rq3Yd3py7LJSvhIP0kwEw5AxHOagKN7Y1zZ7g425eLrkc6dqrrHw6Gtc+Y18exL4ASHuLfS8JwqFKwPSxXfn15whREkQWJclb8sLQ2zYyGq/5dTretDZ1B/dPZcr1fZbgCILiPPWjf9G8uOlAclFUuIbXYvWUZtUA+NmyagLw2Be/xaBBvGcPX1c2mYYe0gvm5gB9xwhBm9LQ1HfKdFnY11YPmsZghglT3zJKGRnLtWntOeMFKvcEr0D2KhoHvtlmv1Tx/+GOUBpW3q6au3kcaVoOCPFiM6EYIcPzc6p7meUGO6h8sfgBswZ6btDWu1pYd9lRx1SnLdz4NZDn6JzcM8RT21ZTUyt20zOCi3Fjl4h+zBh/RUVqwo9Z0+d0yAaH/N8TPCni67zuYns8JAJojXr1VeJUXuM7Ic+j5JC4nugK9KsQr7cgfIDoImcnorkM5iMbzMnmYEazHp+hPJT2gsJs00XRj7eO0G+ai7lP
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796462701-697759
+X-HE-Meta: U2FsdGVkX1+Nx2Wq1eL2eLhhbmAo4UD5FF4XC8Op1OaSa/YPKwl5PdDkf5qncNCSy/b/Ttkj/zd+XHPCktXhC48BuGDCkbFc7zPP45/KnYU//u7ZGVNxinlqGpki6N9pSSjfPdVuZVqX3g5KRpNVbZEYVk/JhU6amWa4uPl1ts/DkeATNAufZHGxoUAo9z5iwAndI6Gz2ZhySfVwLRtzkmQ423a15XAUgTCFa8S6+ZdDBUGd3TuDZ7cFgCF2Lwn3j0xOO7eK0U0UQONn2jztU2lVMbw7dhoAVKoTlJR2I0h+tcjqjEif2+DbYLV3jjp4RwVVIqd7LsUOx7lMLiGSPNxCLb1N1QQQcCsKQZJAy8Hg6a9nvfT50n/YTQjGrl+sjaI2p9NOrd4c3Do0EVodxXrH6sN1Ab0Uzwn1cctN/1byPhl3AKBotFBBHjcL07s+6Ztrzmhn7pA0sSLKlVo6DYi+uXy6Io7Xov9Tyv37TfbhTB9NNT6dOjAFLkF7OF7KdEXXja2U/jp5QOzVUkbaqxClj3LQa62d8QVGE8G5MzwP5pVqifz52UUf+6oJbNIaChl3bim2aR25qoXXNpWWFL6+0lanC2onbUr+H3ixO4SflnVT3mrHMpvOKJ0muwkAM3y1EQxwpnr4wTyMFJrvxF/cY6sYP/d0OsmrQyUI0+PWxkP24yxEFp9tR3ZNMmo1A5jqxENQEoYJRJJqjW99JrnyTmEen6TlChw7kgqoJTmjW/asd/p06BH9vnX76v7qAVuUDl4R9kpd5yLWnwVKwrVnn6lMVDhxh1Fgqrez6/SUbcTqgZHeA5+xt5TPv3bhtR4rfErpweVgOZQNnTgzwwNaG+dIVwilkUZKlIEbgl3zt6z++MEhtNkrhwcSU+NywdUEWKVZ1iojRBXF1JTLoCQ0y17bbpQHTPq8xRAXSkLBFxl4V2O1z4Zdo8eRnCYAx15ZnML5chAknPgBtxi
+ 9r5mUFk0
+ CnikyCcg00hHmR3Pks8Q+2eNY8VGexNyDTHpmI7IuOBpiO4WAN3W4irBXN7SF2qNuwUUMMq12DkUmmp3G29Eb0p87BqVo0F8eHEb0IUQI5oZJnN8V+NIP7786csKgvPZxaOO3d+aKVTrfT8jQ1Qbot3soXH+Z59iwBlyfNdUMt7/CDVt9KMFqx0ynTwqimflap1Kge7mBR4dWlMWDsOr7Mp5+bDcSUjyf0dxzkbT2jBxkQfzZCVLYjlnHCJMg6qmSP6sdWQwA3RDv4yqQ1DjKCAXm4/8EhKVAk7jxv1V0tccxy4f9/f75VWLOdt5v97KCmvpSOG1VN75qxfZTsK3WP+w6C9ZzDSWpWvvh2FDn3me5OfrWwN4OXY5TbYkeTWPv7wprGY/zrusa7/1w1oa+Y6q/yZS5lgzBuSdkCbipmXYRnKGGSffhG8usoK6T+GolN30cZiv2VPp4N5kiypKQ1URExQ03r6W08/bpMUHN7S0DDTOT7FQQ6RimH8NlvO8wbjc9aedF4XVq3Ym9WvZvdIC7PUxc7GOhtNEdS/H4eWtIzmjktprEdWfUeWFAvVOdBEfQBFpdwnoEtd5j+AallbFVfzt1o9Xn7saB6Xlo/wGkTuMUZyq9jHYNH1Er1E4jnrgShb+X0OpHOROh5qKFpCIprE3lInoBfPc2X5wtwq/GMrktiiTEgF3BsSx174UuMH8i3nLqoLyvntT232LiIaX+RDM5oY5Zfk0kGG+/IMxS7o+yWKKFdJbNrpb+SulwJh47
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,53 +107,77 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000001841520661df8311
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+xas_find_chunk() reads xa_node->marks with a plain dereference while
+concurrent xa_set_mark()/xa_clear_mark() writers use non-atomic
+__test_and_set_bit()/__test_and_clear_bit() under xa_lock. RCU readers
+in xa_find() -> xas_find_marked() -> xas_find_chunk() call this without
+xa_lock, so the plain read races with the locked non-atomic write.
 
-Thanks for the reply. Let me elaborate.
+KCSAN flags this as a data race, and Marco Elver notes the failure
+scenario is worse than benign: the compiler can hoist *addr into a
+register on the reader. When a concurrent writer later clears a mark
+bit, the cached stale value causes xas_find_chunk() to keep returning
+the cleared offset. xas_find_marked() then loops forever looking for
+an entry at that offset under rcu_read_lock().
 
-The patch adds coverage for the following boundary cases:
+Snapshot each marks word with READ_ONCE() into a local variable, then
+do all bit operations on that snapshot. This silences KCSAN, forces a
+fresh load on each call, prevents the compiler from caching a stale
+value across iterations, and covers all XA_MARK_LONGS words so the
+32-bit path (XA_CHUNK_SIZE=64, BITS_PER_LONG=32) no longer reads past
+a single word.
 
-*First test: Unaligned range* =E2=80=93 Queries a two-byte range spanning a=
- page
-boundary and verifies that both pages are accounted for.
+Fixes: b803b42823d0 ("xarray: Add XArray iterators")
+Reported-by: syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=cc64b6bdf649b54047e0
+Reported-by: kernel test robot <yi1.lai@intel.com>
+Closes: https://lore.kernel.org/oe-lkp/202612020910.b06ad2ef-lkp@intel.com
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
 
-*Second test: Zero-length range* =E2=80=93 The cachestat API explicitly def=
-ines len
-=3D=3D 0 as querying from off to the end of the file. Here, we verify that
-querying from the beginning of page 1 to EOF in a four-page file accounts
-for the remaining three pages.
 
-*Permission handling* =E2=80=93 The existing device-file tests treated all
-cachestat() errors as failures, including EPERM caused by permission checks
-on certain devices. This change allows expected EPERM responses for
-selected device cases (the last two entries) while continuing to fail on
-other unexpected syscall errors. The regular-file tests still treat EPERM
-as a failure.
+Changes in v2:
+  - Snapshot all XA_MARK_LONGS words with READ_ONCE(); v1 only read the
+    first word, which missed marks in slots 32..63 and read out of bounds
+    past a single stack variable on 32-bit architectures (Sashiko,
+    kernel test robot)
+  - Add Fixes: tag (Sashiko)
+  - Add Closes: links for the syzbot and kernel test robot reports
+ include/linux/xarray.h | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---0000000000001841520661df8311
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+diff --git a/include/linux/xarray.h b/include/linux/xarray.h
+index be850174e802e..09e2ca9e35e1a 100644
+--- a/include/linux/xarray.h
++++ b/include/linux/xarray.h
+@@ -1743,20 +1743,24 @@ static inline unsigned int xas_find_chunk(struct xa_state *xas, bool advance,
+ 		xa_mark_t mark)
+ {
+ 	unsigned long *addr = xas->xa_node->marks[(__force unsigned)mark];
++	unsigned long marks[XA_MARK_LONGS];
+ 	unsigned int offset = xas->xa_offset;
++	int i;
+ 
+ 	if (advance)
+ 		offset++;
++	for (i = 0; i < XA_MARK_LONGS; i++)
++		marks[i] = READ_ONCE(addr[i]);
+ 	if (XA_CHUNK_SIZE == BITS_PER_LONG) {
+ 		if (offset < XA_CHUNK_SIZE) {
+-			unsigned long data = *addr & (~0UL << offset);
++			unsigned long data = marks[0] & (~0UL << offset);
+ 			if (data)
+ 				return __ffs(data);
+ 		}
+ 		return XA_CHUNK_SIZE;
+ 	}
+ 
+-	return find_next_bit(addr, XA_CHUNK_SIZE, offset);
++	return find_next_bit(marks, XA_CHUNK_SIZE, offset);
+ }
+ 
+ /**
+-- 
+2.43.0
 
-<div dir=3D"ltr"><p><span>Thanks for the reply. Let me elaborate.</span></p=
-><p><span>The patch adds coverage for the following boundary cases:</span><=
-/p><p><strong><span>First test: Unaligned range</span></strong><span> =E2=
-=80=93 Queries a two-byte range spanning a page boundary and verifies that =
-both pages are accounted for.</span></p><p><strong><span>Second test: Zero-=
-length range</span></strong><span> =E2=80=93 The cachestat API explicitly d=
-efines </span><code><span>len =3D=3D 0</span></code><span> as querying from=
- </span><code><span>off</span></code><span> to the end of the file. Here, w=
-e verify that querying from the beginning of page 1 to EOF in a four-page f=
-ile accounts for the remaining three pages.</span></p><p><strong><span>Perm=
-ission handling</span></strong><span> =E2=80=93 The existing device-file te=
-sts treated all </span><code><span>cachestat()</span></code><span> errors a=
-s failures, including </span><code><span>EPERM</span></code><span> caused b=
-y permission checks on certain devices. This change allows expected </span>=
-<code><span>EPERM</span></code><span> responses for selected device cases (=
-the last two entries) while continuing to fail on other unexpected syscall =
-errors. The regular-file tests still treat </span><code><span>EPERM</span><=
-/code><span> as a failure.</span></p><br></div>
-
---0000000000001841520661df8311--
 
