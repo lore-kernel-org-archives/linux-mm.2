@@ -1,90 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F364D606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 07:40:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08394606A33C
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 07:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwgkYa9J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuYGrtNf
 Received: by kanga.kvack.org (Postfix)
-	id 887CF6B05B4; Sat,  5 Dec 2026 02:40:02 -0500 (EST)
+	id 61EED6B05BA; Sat,  5 Dec 2026 02:43:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 838496B05B5; Sat,  5 Dec 2026 02:40:02 -0500 (EST)
+	id 5A93D6B05BB; Sat,  5 Dec 2026 02:43:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 74E386B05B6; Sat,  5 Dec 2026 02:40:02 -0500 (EST)
+	id 423946B05BC; Sat,  5 Dec 2026 02:43:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5218B6B05B4
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 02:40:02 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 454E01C3D14
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 07:39:55 +0000 (UTC)
-X-FDA: 85509130350.11.CB68288
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id A3D1BA000A
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 07:39:53 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TwgkYa9J;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id DAF5C6B05BA
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 02:43:13 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D79F5C02DA
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 07:43:12 +0000 (UTC)
+X-FDA: 85509138624.25.0A0A213
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id C70D640008
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 07:43:10 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fuYGrtNf;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796456393;
-	b=e3byYuhc11lOvg6tU2vzKChe46pqW52DExQQGJO2k1uuD4hg5o00aBLViapAbHKFR6bfF6
-	gxNzIzSQsOnfH0UAD2YkM6vz8yvC8d/HATk+Tt6hhT+K3DkR/WlSvOD/VrEfBBWkZ8DAXc
-	zy/Ge2qQd36bxwG+7ZIJXvzKb8MAfYI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796456393;
+	spf=pass (imf04.hostedemail.com: domain of devnull+alireza.asgari.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+alireza.asgari.net@kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796456590;
+	b=Wa89L/nDIco6minLDzvNVyeMrhnCj7GJ1t3/5R3Yvo2QxZuYEeYK9N2iGN7RL0U2JCtYbn
+	ZoTQmHBHuLcsK6nJLQKhqSiVnYSEtubE+mF8ZN9za+mC2QdSdvHXrIvt6HzTY1IVMdjMMg
+	6yrs73cTqbo9Xkh72UIj2mpjmrwfGXc=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796456590;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1nnJR6Rbu/MjglOHIZSpcrCouYx0Uhz9OrC+57ZBKTU=;
-	b=jPSiPfexU2h12cRE8nO1k8RPXkvtFDE61PVkHPUIimQdS3NEckEw1PgU+jyoJgyQ+shSAK
-	QAqMLjw9JdYCj4VRyKcYQwStJjJYTJeAOFrexHE7MThVbAU5/FU8EVP9zm5EjRu0XPSwIi
-	qVmwaI3rNZBQ6dD/1agAG7m6LOoZ3zU=
-ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TwgkYa9J;
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Lfn+t4RUm3NyjiIeg3P1Z0st1ECcUWJnixtDiutiEDs=;
+	b=JlCRPJwu43MnC/JFYV07zHCmuZtwsozd0VLk+dxpVKpi7vfKadkNoYmvPkgiO5clI6gJdM
+	/gpkavekQbEHbvVp4G8WSB7hlRB+n+XdKw4nexmcstUCY7rTDI021YYv9Zk/cib+7DVG61
+	53wo+D7UdLNP6IVBDNKM169jh2Buo20=
+ARC-Authentication-Results: i=2;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fuYGrtNf;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of devnull+alireza.asgari.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+alireza.asgari.net@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 973C540315;
-	Sat,  5 Dec 2026 07:39:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B76A1F0092B;
-	Sat,  5 Dec 2026 07:39:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 48E30611B5;
+	Sat,  5 Dec 2026 07:43:10 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796456590;
+	b=tgfn20sfNCggUNAyrQVxlzHRU2ZV4iCR1r6QkJgGerc/MSeijeMuAAWjeg+nMe+qabwI
+	 PWeFWZnuQUNUBO7tDcOQJkTqNQ8FbXXv0jkJferH0cq2IBys1ylvashBcW0RWtD4r75EC
+	 kfSiLrvJewYlS1GxvK0wDhQXg0zELWT74wuD9qYl3xJ0mgPGLBhpDLJ+exj6TSXkXSCJX
+	 tvJfuDCEyffwLAmqwhGweIGEMMGBKqkW1xZ2R5yaGDgHTPcaKLdw+Qt1LM5T+xBdpxYn/
+	 SOCOfyBIOP92o/QBArLZiPz5ppulCtrdGZjF0A8dG/0i9C7VtGlXxku+JQfn6Pr9LiQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796456590;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Lfn+t4RUm3NyjiIeg3P1Z0st1ECcUWJnixtDiutiEDs=;
+	b=Vvh9Zt27xDeDesyZjJUvEULgztS8soFNrtL+lmFiw38AjvZGHg4osDgKOu+nE/J25ECV
+	 ZU9GMRwFIB/LhxRm4q3BErOEKMKH18OjeO3HjA8FhuBWd9zFbvYMo08v9gm2iuOaETdzt
+	 XZrBQ3Jb72hOSl2eKMxkfUYgtkwa8OHD55T8W7nC4+sfsGV5yO6qcBem7HcUIVyNMvGfA
+	 y15+ihjf7qntSuawjpvWKTRCh43YJprAG+3GtiWEisdGqLQ3aHKNyrGg/v+iXPhwjjzqX
+	 ClS/oYWm+GT8o/rNbKPke1vXj9TuIyzc1tK5LZA9AZ+Obsx9SQjIdBKHuLwE9EhFSwA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 579971F0092B;
+	Sat,  5 Dec 2026 07:43:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796456392;
-	bh=1nnJR6Rbu/MjglOHIZSpcrCouYx0Uhz9OrC+57ZBKTU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=TwgkYa9J35fwqOjxVjrpNRkRA25I3KLc41WCrPjj2bId/SUITcBK0yyRrMP8y96Gh
-	 vApJ+vRxXbv7X9AfRz1U1Fi3CS5mNteko/sLiTwvBilYYpPonSZwQoa8JqHMSZiGoO
-	 CWEvfKXRFB2QjA1uRU/RsPyXZAFUoUTirurpd7wfUw1CRxGuz4j6xIgYdKXu6O3H0P
-	 7304sIHb1Wi1nxaMK7bK36+OMPAFXXXWKB675GlJ8Sq21LbZcmixTV7VpZrCvZiI2P
-	 1Zofn0w1+MJpwR2o2Eqi184RHev3SB9lXM+nErsEms2M36pXrOsHpTZ5/5sBJRcfn/
-	 ZQcCGeienSiRg==
-Message-ID: <sashiko-outbox-251237@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 3/7] mm: expose WB_DONTCACHE_DIRTY in bdi debugfs
- stats
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mike Snitzer" <snitzer@kernel.org>, "Matthew Wilcox" <willy@infradead.org>, "Jan
- Kara" <jack@suse.cz>, linux-mm@kvack.org, "Christian Brauner" <brauner@kernel.org>
-In-Reply-To: <e44228a04ceeeea0458e086b857c121aa24b8a41.1796367526.git.snitzer@kernel.org>
-References: <cover.1796367526.git.snitzer@kernel.org>
- <e44228a04ceeeea0458e086b857c121aa24b8a41.1796367526.git.snitzer@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 07:39:51 +0000
-X-Rspamd-Server: rspam02
-X-Rspam-User:
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	s=k20260515; t=1796456590;
+	bh=Lfn+t4RUm3NyjiIeg3P1Z0st1ECcUWJnixtDiutiEDs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fuYGrtNfUJwNp3VowazFGnXO60PQsF/WjByL9VDKV62EyQKgB+Iye2wOfWOR+Ce1f
+	 Nj7zqPdjVQz/5uhkZMKif5zm5eD8pcJiymbhBEnocOzGMKw/Hycggae+ci/UVl8Y41
+	 QdoTsuMz7leavf8W/0f0rfZxKLLOQbBN4QOJD9qNP7MvpRCp2MgxocCQPI9yB3TJcH
+	 xgWXkGa5bqCHxmJw5zmWORRAXeRWXJYh21z1M3B3wc2k2dPLXXgmqdoUXmlN0IZVxr
+	 1g7irHgBNEV6tDUqzF3sflKODemAc/dGScpP7fvAvStkCCZkEpJu4ZjWz11oRMDHBu
+	 KdqAZWl9v815Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CB27F501ED;
+	Sat,  5 Dec 2026 07:43:08 +0000 (UTC)
+From: Alireza Asgari via B4 Relay <devnull+alireza.asgari.net@kernel.org>
+Date: Sat, 05 Dec 2026 07:43:00 +0000
+Subject: [PATCH] mm: memcg: add KUnit coverage for memory.high delay
+ calculation
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-memcg-high-delay-kunit-v1-1-b0601c52e713@asgari.net>
+X-B4-Tracking: v=1; b=H4sIAIPAE2sC/1WPSW7DMAxFr2JoXQEiPUjOVYosKJKK1dZO6yFoE
+ eTuletsuvwk3wP/3Sw6Z13MqbqbWW95ydepBHipDA80XdRmKdmgww7QtXbUkS92yJfBin7Qj33
+ fprxaUPEdASq2rSnw56wpf/+JX89HXrb4przutv0i0qI2zjTxsI+GLT/dN7T77mmZ9WsrX62H6
+ qD4Oo55PVXSBI+1B4ikfQws3HYeem6aEKnBpAkDRz1UtPJQypwq7kOIGAjrPkp0EcRBnRJ6V9h
+ SMWDHNTT9f0rqBsgzhdQmV3vxTljVs4/QehSgjgQgiDk/Hr8Wta9SVgEAAA==
+X-Change-ID: 20261205-memcg-high-delay-kunit-1ed76a12e255
+To: Hui Zhu <hui.zhu@linux.dev>, linux-mm@kvack.org, 
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>
+Cc: Zhang Jiao <zhangjiao2@cmss.chinamobile.com>, 
+ Song Hu <husong@kylinos.cn>, Chris Down <chris@chrisdown.name>, 
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+ Alireza Asgari <alireza@asgari.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796456585; l=6631;
+ i=alireza@asgari.net; s=alireza-kernel; h=from:subject:message-id;
+ bh=vB5FIIUh3c5UpiRkikqTLv5dKZIehmlq8gw6u4YnUvo=;
+ b=KZn60R3hOHKnyDH6MSJIc0dowqXqnPV8Y4ArFyBsJj3/fhsuoHDiaDNf+aSqvYLk/Pv0NQf+L
+ DuhKJZ3NPupCL1H1Kay1lMt/Heu3Ij9wVoUcT3m9/mMd7HNc+VhDzdC
+X-Developer-Key: i=alireza@asgari.net; a=ed25519;
+ pk=wuQ0/M69FqoVnrCMUJ13EQCwrCwVjCrtz75k15vW8tw=
+X-Endpoint-Received: by B4 Relay for alireza@asgari.net/alireza-kernel with
+ auth_id=1055
+X-Original-From: Alireza Asgari <alireza@asgari.net>
+Reply-To: alireza@asgari.net
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: ddm97fkd19uwpj7gjpewcmhdug64iqko
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: knxmfgwwe37h6aw6ryeidu9zfwu6cbs3
-X-Rspamd-Queue-Id: A3D1BA000A
-X-HE-Tag: 1796456393-886962
-X-HE-Meta: U2FsdGVkX1+C11w6mbE7I5v4qOGQTQvKekwkUGz3Y/rvuArYRB6w+ku6XYsUD/tJaKkLJVLmHC4NwZpAg4aRhgY8/tVtQ5YFcujM6Fs1K8GAgxNK0lzQBy0N+66KHyMs9NbxwZcZRKirKb8X6jkrnvDieJuswGZARZzHoCRzi31Xpf+GbTGyywNu63F/KmS9KPXUaGQWhOGHBOZbRaA4qwSuygXCVSs46h5Dn9ARd2WLKHV2ymNbCwSgcjYy57YkD4Dy2tHTIjxqHjbZlKubcMvJwGmJ1erBChCPxuo1wSpc6II12s6bMY+0gBF5RgtYGg2mMiuDLu+Vkryf5rq+gAnsB3oKaj5S23AKacY2/D2bIM5jc67Qjbh8bagW+KJq/9j3WxzgA4ILiwOGlPii0YMDM99mwq81q6nqU1NSCzFlsxo9jucHVkErpvGFSUFKj6ASx2JFMuqxduyV1NmFGnDmjjyQ2UpptxgW/IF8/R1ykZWWOJAugnWhfsWRmVGq0+8NUKdsp1+15kimC4Xg5XheRLFVGdl0WC3UTmb59ejyu7lUDlxvdHyFn1ec3gm7Zut28Qw9TL6riMacj+i9MgycWG1WaDJz9wjHCzrY9jAjAhkwinNlhF0iDxGZKi90kWJo8sDjaaY4G/kTSDFQgv9V5uKwqpf6/TMjIXvK7pOMuSlfUakIEPuiehralJeDso4zC4y7jGjf0gEP08m2YVeDnRFo6uRVSBRMcEt3TjYyDruSKHfTqReCK4dXuNusLfyWyZiNKWw1wEhoXlEQR7bI2V9saaqo8O8tylTCmI9tpWrxxgQmSIvg6197pykyQ2rM03ovDgBlzWOfeE7d6Uy0Tsyo9LkkClO74vORa1UucrxZ0r+LGyIVpJ5Te7escsPfbSsRHJ9Bz0ohRw/yng7L30aA51xt78qIJJ0+M4p3mjgnLHMQxH+9KJVANDfqRl8jrBtZGVdyrmWynHg
- dvbewU5A
- YRcTcqi2udecHc+jgnR3OkiyitfqNx+TuUJu5D6272Hvjtfb+DZqtrKL6vKESmd4LkfogCiJFK5irJCaCucd8bw6Nc2mOhbf6Z3ZLvkqOuy5NCys537OQ/hPeoXlgh4D3suybfAdLSIfRz0H+mY38ZF1CAgEiNuMeaIZ6U4nh4OTpofxThfVb+OnD9NldmcD0ElFuo3LNy03695+h2j833XdUMRR0KgyRP6hr/uiVXgKa5pl3Zwi9F0icwadFbENx7lyV9m7PnfEPUkSAsk2Ok+7OxCC1kIYO/T0qp8IUoG5TuUXSVnm3D1dUcod1nDfk6F1cVxdz5JroT0foAGqT/ncB7mDvhIQiJA8uoijal+et03GGvo4k0LeiBc0mfa+CDYaldVVnkO2XrBLXEFg66/KXIykWCxXMGc5nwN6dic/+X6KM2NsaaKwm0SUVpqov6UNIxhkbydig86iR6XlHAFZUzT81i943kmq+s/nQ4lI/Q2AN+yVVY7IpLvj89j7SXvn2fzxGG/1ieVmfmV53IL4As42faa7/WgtMAl/71LnDAUiq2qhMXoSwO4Q8+riHSO0A1p/XA/5c0yhA4mUbJ3jjZLDPRwOfEHdEA/2vBQhiMXzqsu0rvITjxq2uDDXxu4EoEpIx0Z0+3btPcaR8KbcHSPvfPYLX0O+UmGWiOfu8IRjodE5M8lF+Vqpyhl4VRsdmZsY8BLjYJbnc6ehaokdX9DkIWAwpwty2Oq9kd+Hoc1e8qKl8gzo3rA3xob4mO9jzJKtlZJXG3xFUpzPwYJENZiiJ34PcWnZKX/V4gEVJcx5smYClBPixTPswFaWpiH6zVIqbg3x9k/1fBXs5yu8jpUPO8JKfcRNNx3Ukosa17GI=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: C70D640008
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796456590-462242
+X-HE-Meta: U2FsdGVkX1+clOQDLSQNxuERvP9gzwzc/FIL9uXDH58CyDrzvR65Ov1CkB4PQyQ0R71XKecam3Mpyac20qdaEa7qwNf/MJn6n8+A8RO1sQYgBuh+IINWAbaF7+A0DHaiSRSfKijZQB6suHOSaBV0x7NlXAncV/+6wn6jjfc77OGBD/uTRwn3jDgDEiFK450gXxPjrYO3a+GHLiRK7mGqUIqUUt/P6VbO5aW8snzGwz2mwjxJHWLUD67Y7qXkThrAQELN7u+jK8yw+PwLz34wYNJpynwAxL9Lj43PTafSuqAHrQY82klJPU49y+gfi9ZLrhpoVSOpwxUoHU5gVOrZ3BGpPRnL/tmxuvlZ6Igkr9qpVqWQq78Lpyqb/hcTFPC9wPn7SwXo/RT3H8hmwALZxAsQIXbe7rtsKD7mIt7LNM+Yumblxss0XIO+dSXX6q7rqTens2NBhsHvDJ7JLgYWLgA+qNOCtMH9bs+RaYOL3JYtKAc5GCTDvbdUsGSyYYV9B0wuvJk1WmpTig3DeAl9W9S2Ko3lKD5A3tLDUz5cs9B5bS9EpHdRFrzvgqrwXCaadBejOMobV8SHJhy810veZMIR5wD7Oq6pcBCynIhkyfaXkBxRU5MG5nBimhFzNmZSafhAeHC5JXHn7sEGkQrTimF9udJ3fLyT5/sm4YV2XlE96/S2GfKV0Fkr4GVpvg6UN0m9eKMCJvpdDkU4V5QLI77cHkWZhi+Mq170ZpB9LnHIDRKFTYiX52XRTFtmJ6ln0i2DWjxoYGB8gwW27WBpxEcCxXkw+/rnwx/EJYbGFFUIDbSxbePoMonBEwwcqsTdMKEWl03x0/5xBhdgJI2nfCRnhaBOSeik/knxwJSLoTsmYK9Ure4+85S+izMfZB2VfGoYLIzRt+zddphr3tNC5R8JkVoiFqjmhnTMQCbWfsnGidpJfTUPHqzeVIW5jSTBEU9zt6wnX2LdLYs4oV/
+ oH6eFWQM
+ sIYGECt4DSSD2rUEVamh4yI9YYkDFQazNlQzIPO5WUQ68qQrgX0cfP21P3GhjUYs36fZr9crsfiUK0Siy5tR1+tYUCVqem0r6f5VpmWnzdWsTBz30psavc/1nK6hxZ8nPZ5Sbo2NJXz/ibC+whn8jLKNvVsyqFBAXMjl5XJhzSq5aXMhT9GWdbcA1zO3Rkj8j5pSQva/plWpseCYw5BneY95R0ytnKZAUD2+SwVIupkUAmStaBFNlwUiAPcpb0qZjjFuPfzvJhtTQyvwaWfe93sImT++6wV9fnVZamxKkQbxQuDZNVh7EJtpaCkwKYlfhMAKqXkpwvqUO53DSs38d6Ty8Hxr1V83a8iwn0yIup/nljl+G8l2VwBGC6arzc523Nx5+MUlMHplgLsqw0rS8q+9CXVU1ci6axw+BK2B3x3/gRFqRsqeZuMTNOJ3uBMcMI3Oi9ig/bRy1RVBaolht8oTzhivEQdfvQPhIupGj+bEMV67gOugwBaZpHn1DBMdZ32T6y7zVsczP2J/vcGslD0JvNof89Nqs9y95Za4nRXdI8FvIohC9MjJrg8C03+lbPWI5McdfqeHs1B3jn5w32pRvKig976k7THzXw8l4vS14I7tfNgI4gdAdYVyqm4NblbJ1XXc9zs2UGHVeFlvOq8yXbm9txdlhM1NRQKUGJUDYuyGt6ULBoJXOV4mRFXToflypRXtGrm7vcF/Yl9haT5Mp0CAh9jjfCT87YSqsyDJGvX74CeLoG/jxm0xNXDklUptS
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,41 +148,197 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: inappropriate Fixes tag on debugfs observability addition
---
+From: Alireza Asgari <alireza@asgari.net>
 
-commit 5841700cd8241eea3d1a00583bfee49db3219ddb
-Author: Mike Snitzer <snitzer@kernel.org>
+Add KUnit tests for memory.high delay arithmetic on top of the 32-bit
+and u64 overflow fixes without allocating large amounts of memory or
+sleeping.
 
-> mm: expose WB_DONTCACHE_DIRTY in bdi debugfs stats
->
-> The per-bdi_writeback WB_DONTCACHE_DIRTY counter drives how much the
-> flusher writes back in response to an IOCB_DONTCACHE kick, but it is
-> not reported anywhere, so the DONTCACHE dirty backlog can only be
-> inferred from MemFree/Cached movement.
->
-> Report it as BdiDontcacheDirty in /sys/kernel/debug/bdi/<dev>/stats
-> and as WbDontcacheDirty in the per-wb stats, next to the
-> Reclaimable line.  Use wb_stat_sum() rather than wb_stat() to fold in
-> the per-cpu batches: the flusher targets the summed value and small
-> backlogs would otherwise read as zero.
->
-> Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
-> Reviewed-by: Jeff Layton <jlayton@kernel.org>
-> Reviewed-by: Jan Kara <jack@suse.cz>
-> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+Factor the caller's memory plus swap sum and final clamp out of
+__mem_cgroup_handle_over_high() into calculate_total_high_delay() so
+the test exercises the production clamp rather than duplicating min()
+locally.
 
-[Severity: Low]
-Should the Fixes: tag be dropped here?  This patch adds debugfs
-observability rather than fixing a bug in 88d6f128d06d ("mm: track
-DONTCACHE dirty pages per bdi_writeback"), and a Fixes: tag can nominate
-the change for stable backporting.
+Cover two arithmetic cases:
+- memcg_high_test_delay_clamp: 3x high (usage=300, high=100, nr_pages=1)
+  yields 4 * HZ from calculate_high_delay() and clamps to
+  MEMCG_MAX_HIGH_DELAY_JIFFIES via calculate_total_high_delay() with no
+  swap overage.
+- memcg_high_test_delay_overflow: usage=2049, high=1, nr_pages=1 yields
+  max_overage = 2^31 via calculate_overage() and saturates at
+  MEMCG_MAX_HIGH_DELAY_JIFFIES inside calculate_high_delay().
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796367526.gi=
-t.snitzer@kernel.org?part=3D3
+Signed-off-by: Alireza Asgari <alireza@asgari.net>
+---
+This follow-up applies on top of Hui Zhu's v2:
+https://lore.kernel.org/r/cover.1796367145.git.zhuhui@kylinos.cn
+
+Both KUnit cases passed on 32-bit x86 with HZ=250 and on 64-bit x86
+with HZ=1000.
+---
+ MAINTAINERS                 |  1 +
+ mm/Kconfig                  | 13 +++++++++++++
+ mm/memcontrol.c             | 40 +++++++++++++++++++++++++++-------------
+ mm/tests/memcg_high_kunit.c | 35 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 76 insertions(+), 13 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b2eaee98852f..12ff6b02aba9 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6876,6 +6876,7 @@ F:	mm/memcontrol-v1.c
+ F:	mm/memcontrol-v1.h
+ F:	mm/memcontrol.c
+ F:	mm/page_counter.c
++F:	mm/tests/memcg_high_kunit.c
+ F:	samples/cgroup/*
+ F:	tools/testing/selftests/cgroup/memcg_protection.m
+ F:	tools/testing/selftests/cgroup/test_hugetlb_memcg.c
+diff --git a/mm/Kconfig b/mm/Kconfig
+index afff1b25b543..d674604f664f 100644
+--- a/mm/Kconfig
++++ b/mm/Kconfig
+@@ -1530,6 +1530,19 @@ config ARCH_HAS_PTDUMP
+ config PTDUMP
+ 	bool
+ 
++config MEMCG_HIGH_KUNIT_TEST
++	bool "KUnit tests for memory.high delay calculation" if !KUNIT_ALL_TESTS
++	depends on MEMCG && KUNIT=y
++	default KUNIT_ALL_TESTS
++	help
++	  This builds KUnit tests for memory.high delay calculation in
++	  memcontrol.c, covering clamping of ordinary overage delays and
++	  u64 overflow saturation.
++
++	  For more information on KUnit and unit tests in general, please
++	  refer to the KUnit documentation in Documentation/dev-tools/kunit/.
++
++	  If unsure, say N.
+ 
+ source "mm/damon/Kconfig"
+ 
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 85b6654e254f..9dea5566bc43 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2608,6 +2608,23 @@ static u64 calculate_high_delay(unsigned int nr_pages,
+ 	return penalty_jiffies * nr_pages / MEMCG_CHARGE_BATCH;
+ }
+ 
++static unsigned long calculate_total_high_delay(unsigned int nr_pages,
++						u64 mem_overage,
++						u64 swap_overage)
++{
++	u64 penalty_jiffies;
++
++	penalty_jiffies = calculate_high_delay(nr_pages, mem_overage);
++	penalty_jiffies += calculate_high_delay(nr_pages, swap_overage);
++
++	/*
++	 * Clamp the max delay per usermode return so as to still keep the
++	 * application moving forwards and also permit diagnostics, albeit
++	 * extremely slowly.
++	 */
++	return min(penalty_jiffies, MEMCG_MAX_HIGH_DELAY_JIFFIES);
++}
++
+ /*
+  * Reclaims memory over the high limit. Called directly from
+  * try_charge() (context permitting), as well as from the userland
+@@ -2615,7 +2632,8 @@ static u64 calculate_high_delay(unsigned int nr_pages,
+  */
+ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+ {
+-	u64 penalty_jiffies;
++	u64 mem_overage, swap_overage;
++	unsigned long penalty_jiffies;
+ 	unsigned long pflags;
+ 	unsigned long nr_reclaimed;
+ 	unsigned int nr_pages = current->memcg_nr_pages_over_high;
+@@ -2655,18 +2673,10 @@ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+ 	 * memory.high is breached and reclaim is unable to keep up. Throttle
+ 	 * allocators proactively to slow down excessive growth.
+ 	 */
+-	penalty_jiffies = calculate_high_delay(nr_pages,
+-					       mem_find_max_overage(memcg));
+-
+-	penalty_jiffies += calculate_high_delay(nr_pages,
+-						swap_find_max_overage(memcg));
+-
+-	/*
+-	 * Clamp the max delay per usermode return so as to still keep the
+-	 * application moving forwards and also permit diagnostics, albeit
+-	 * extremely slowly.
+-	 */
+-	penalty_jiffies = min(penalty_jiffies, MEMCG_MAX_HIGH_DELAY_JIFFIES);
++	mem_overage = mem_find_max_overage(memcg);
++	swap_overage = swap_find_max_overage(memcg);
++	penalty_jiffies = calculate_total_high_delay(nr_pages, mem_overage,
++						     swap_overage);
+ 
+ 	/*
+ 	 * Don't sleep if the amount of jiffies this memcg owes us is so low
+@@ -6515,3 +6525,7 @@ void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg)
+ 		K(atomic_long_read(&memcg->memory.children_min_usage)),
+ 		K(atomic_long_read(&memcg->memory.children_low_usage)));
+ }
++
++#if IS_ENABLED(CONFIG_MEMCG_HIGH_KUNIT_TEST)
++#include "tests/memcg_high_kunit.c"
++#endif
+diff --git a/mm/tests/memcg_high_kunit.c b/mm/tests/memcg_high_kunit.c
+new file mode 100644
+index 000000000000..404504471bb2
+--- /dev/null
++++ b/mm/tests/memcg_high_kunit.c
+@@ -0,0 +1,35 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++#include <kunit/test.h>
++
++static void memcg_high_test_delay_clamp(struct kunit *test)
++{
++	u64 overage = calculate_overage(300, 100);
++
++	/* 3x high with 1 page of debt gives 4 * HZ before the final clamp. */
++	KUNIT_EXPECT_EQ(test, calculate_high_delay(1, overage), 4ULL * HZ);
++	KUNIT_EXPECT_EQ(test, calculate_total_high_delay(1, overage, 0),
++			MEMCG_MAX_HIGH_DELAY_JIFFIES);
++}
++
++static void memcg_high_test_delay_overflow(struct kunit *test)
++{
++	/* max_overage = 2^31 overflows u64 when squared and scaled by HZ. */
++	u64 overage = calculate_overage(2049, 1);
++
++	KUNIT_EXPECT_EQ(test, calculate_high_delay(1, overage),
++			MEMCG_MAX_HIGH_DELAY_JIFFIES);
++}
++
++static struct kunit_case memcg_high_test_cases[] = {
++	KUNIT_CASE(memcg_high_test_delay_clamp),
++	KUNIT_CASE(memcg_high_test_delay_overflow),
++	{}
++};
++
++static struct kunit_suite memcg_high_test_suite = {
++	.name = "memcg_high",
++	.test_cases = memcg_high_test_cases,
++};
++
++kunit_test_suite(memcg_high_test_suite);
+
+---
+base-commit: d48723711bae9b8cdc56719c448ba42fef28cbee
+change-id: 20261205-memcg-high-delay-kunit-1ed76a12e255
+prerequisite-patch-id: c988b28a239bdb0b1d013ff270719205826c3149
+prerequisite-patch-id: d341a7ca8f5f037d70dcee7c7b1572d1a6ad118d
+
+Best regards,
+--  
+Alireza Asgari <alireza@asgari.net>
+
+
 
