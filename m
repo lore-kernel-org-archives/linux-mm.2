@@ -1,134 +1,164 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 078C1606A33D
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:28:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 456A7606A6B0
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:28:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=YI08scMN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YST35ZAM
 Received: by kanga.kvack.org (Postfix)
-	id 95D4B6B05C3; Fri,  4 Dec 2026 22:27:27 -0500 (EST)
+	id E18956B05C5; Fri,  4 Dec 2026 22:27:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 934E26B05C4; Fri,  4 Dec 2026 22:27:27 -0500 (EST)
+	id DC8FA6B05C7; Fri,  4 Dec 2026 22:27:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 823A36B05C5; Fri,  4 Dec 2026 22:27:27 -0500 (EST)
+	id BF9726B05C5; Fri,  4 Dec 2026 22:27:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id EB7C36B05C3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:27:26 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 1FB161C3BE8
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:26 +0000 (UTC)
-X-FDA: 85508494092.17.ED66CD5
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 4DAF0120002
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:24 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=YI08scMN;
-	spf=pass (imf29.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.46 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 69AE96B05C5
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:27:28 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CCD41405B2
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:23 +0000 (UTC)
+X-FDA: 85508493966.11.CF13735
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 287F816000D
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:22 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YST35ZAM;
+	spf=pass (imf08.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796441244;
-	b=y+BBwybvdByVrJb3QzlbfUqdECKK+BZajqH5XbGEt5sZR+crgZqINjfaEc9RBQI9p8ihx2
-	DX7TdWgG9QZ5oAEIkkFpeyYGpFjNH5tQWv3m/vm8RFFwZZ1+8q3qvt17Rkm1AN6RQ3Y/hb
-	X+Vl4uYtOE7Y7DCzbMS7M/HpmIY5huU=
+	t=1796441242;
+	b=uU0tFt3PF1fDBxQbKM5fg7WPfg4A4h3VZSKw4eWLBAx1fm39gpV2XYwA8vfoRCypYUJEfe
+	BGgzM9cnGa33yPOiA/Wpj4IQvt5QqkeOGnD1zKJILWpFRuuFvUaUcEXP9Bf2WjB6VSJc0S
+	ikQa+5Wn1ZBZPSXiNb3QnKM9aD/BtqE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796441244;
+	s=arc-20220608; t=1796441242;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+GYtAOK0Ss8P9Tji3SCuf8r7baFbOccdABwMHvgTe4Q=;
-	b=egCf/LrxnI1m8mGM24+IdEzAi96getiXyJdLDYdooEAWWrrTby2pO93TRuix0ae3Fh4zDL
-	rJ50Sfi0Qrg0hztewop3fM8Ver7Zf+jboMQvz0Mk1AdUKs3kC1E4IngET4DENm0ptrjF9l
-	haJz4cf7HXQfdUX0mUSBUeX2ow1oB8I=
+	bh=F2Ol1lF265V1g1JPwAM/ff7YhL03z/LDanU910+cv5U=;
+	b=iwEAwOaHYzByetXv+dunLpjIiVt2HqX7HaQ/cviyuIa4F/7141JTBZFHC01E1rK6LdNeVG
+	2TRE5uC6bFF2f892FUmJ6dg0/Jw0/Xp9YUAM2ZEGzZ+uKEtXvp0oZ4Z+ixkeZ30XYYTjDb
+	Wye7m5hb97bmZZXp4l+vD8LMEcQggkA=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=YI08scMN;
-	spf=pass (imf29.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.46 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso793258a91.0
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 19:27:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796441243; x=1797046043; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+GYtAOK0Ss8P9Tji3SCuf8r7baFbOccdABwMHvgTe4Q=;
-        b=YI08scMNa9AmoMWjabS4BK2vU+DjjV2fKCE5qEi717+WCYpumEU1cX0UczM12hXNfd
-         7M9sL4o8i4q4q+G9jR5OoTZUTP1Vu9EI3LUNXNiA/AMh7Hm4EX+SMBMwflynyTS7rhY6
-         ET4z3geRUG9m64wEY7Zh2Bst+eklS+dajFKA0DLLrpSZ91OAyAf3sGSIpamR8Hi+Cdn+
-         ebUIVMHjAnq79FdUlAFteNXZNyB0jwYaaAKoqpRywWyVYKnURiR8arsZSb/UXymh9Ouy
-         v4PJQsNPQJjfLP1PtVGRoGEH4y/ZDLPUVQInQ8AfVhLuNgl90sOP1YW197JD9VqX3WCN
-         l7MQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796441243; x=1797046043;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+GYtAOK0Ss8P9Tji3SCuf8r7baFbOccdABwMHvgTe4Q=;
-        b=YraQmG6HocOwcOMB9Oe0fY2m2A5ZHXGXzwSirHvSFs0SwO1PF+3n5ITnUbJGUR/5Fc
-         rM2goEiRmD9TiJtqAWbeudF/gZJ/hVv/3NbJsLRGHQnjNvV6+FgLMRE8URnr903NCWL8
-         L0e7kHG3Ard6YtDb9lnHuyWMT82uOq4hgCoiFJtZ6r4DY1XXcIYWPR3VIDzEIBjKhoEf
-         GSmHJwWIAJ5Qr82dp5CLE+vDTN1asV+qT9eUfxk2BGxs2P1M6NqnUxtyaalpXvYP5u+f
-         VX+fJpCklHGPANhQ0IMcT3NVhJL7RcaGwhT7/kKUaNZDd9XEyvXqFTGWjYmQck/IWQKW
-         qsgg==
-X-Forwarded-Encrypted: i=1; AL+hErFhRdNf2ASA7VTQKAD1DEbXrio7kPwYIOOJ37Kgv/LPnU6KFLfLR1MD94Qtpyd+nlXCFKFVGLMcUA==@kvack.org
-X-Gm-Message-State: AB4q+uGD9Vikc/V33X3jPeaPLyj8vKjr5arkGliWxuhsu6js3tnvel77
-	IfOxPfWkPJeJH2uPPcM8ayYm2zGz0BWg+fVoiDYgqBrIpDcgjd5qkNj+HKkPydHcuFWvUT/9WB/
-	2CU8e5r4=
-X-Gm-Gg: AZFdTZfTwJVMptdqIU6gGi1+TxXEqI8i8jTXakbRbEWIv6PpQ9CFgY4Q8hc5MyXbes6
-	ooK2mFUKLCPNSxGvDdZBD+UCWPIFApjnwqXEePXDDdHkWYJgYazDSlnmxs7cDh/i60HsBrFZUj1
-	7kdtDrNp9M/esyszmDzLa9TdvvOTXa4Gn0FAxLf/irEreSTeHlipW1MdXxZAej5rmk7adu1gb4G
-	tj8PJu7oPQCFC3jGlOBHeY4X49KAvOpapAsrsRETElPAsJYXBokuCo31sIt+k1X4plRvMBAA9tp
-	lPBF1+NWT+P/1G4HeMAtBfHD2V6HG9XQFCdWqXcLkWrhg6sV9XBcMcKxYU0Y8ORUd9knDPReoR6
-	x+7bn/fED3XP4buhcUJe4XM3J/6PumTbHkUSYdPqHDRGtusparJiL5YoqVFf90ikCbEnmx3/iZy
-	Y/h4NqHAxvs/czra6Hx3NIxcDucNiLtpfBsB6XM12pkcm31M+JwlJJ7/dSnoaTqwQp0UcR+TrFc
-	HBzWnxiQ4VhmO3cmn+BpSI4CjFW2RqlDOVMRj4HGuBAGAYV58MfNIeJkryJW9DEVzzKEpNEpQbK
-	BsTukYHe1RW7dwlAYJZo1BjDNf6cYcTYrTCn2HrLUomPZC/pFUK0nCQ=
-X-Received: by 2002:a17:90b:35c1:b0:3b5:a3:4425 with SMTP id 98e67ed59e1d1-3b5e067eb26mr3148323a91.42.1796441243097;
-        Fri, 04 Dec 2026 19:27:23 -0800 (PST)
-Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm12774893a91.3.2026.12.04.19.27.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 19:27:22 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YST35ZAM;
+	spf=pass (imf08.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 6EE32411FB;
+	Sat,  5 Dec 2026 03:27:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 907EB1F00A12;
+	Sat,  5 Dec 2026 03:27:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796441241;
+	bh=F2Ol1lF265V1g1JPwAM/ff7YhL03z/LDanU910+cv5U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YST35ZAMQHsfl60Cb+Q0moggTFxbLgxk0OUKdHFpmfcuAS/fdqnrRZ8BQ3MKwH8kI
+	 iFbV7prJJRzPiI7VlTAIacAO1Aon8IV49U1gL5CJm/DH72yyyqMNyPCJTzKbJ4Q57Y
+	 6ctvtRqYOrLIZ0FBNqPpBQn7sJTDwpBXjGf4mddBpE0t0AZkRUoAgP3+WB/SYi1Fyy
+	 opyiIuCSfqtpUlNMVh5ikMSdMOT4SddrP6dahiFnzS/zPJxqjM2Ze89ZfTkz/xHmon
+	 oNDvUp+q3UUo0KfDyi2bS92dCGiJonqdsqGaSXQ7r4TinkEfliIVjU+1ginz3h75uI
+	 faRJMPSRKdiBw==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Muchun Song <songmuchun@bytedance.com>,
-	Chris Down <chris@chrisdown.name>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 6/7] powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
-Date: Sat,  5 Dec 2026 11:26:26 +0800
-Message-ID: <20261205032627.4745-7-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261205032627.4745-1-songmuchun@bytedance.com>
-References: <20261205032627.4745-1-songmuchun@bytedance.com>
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v10 08/28] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+Date: Sat,  5 Dec 2026 05:26:13 +0200
+Message-ID: <20261205032633.1702772-9-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4DAF0120002
-X-Rspamd-Server: rspam03
-X-Stat-Signature: r735ddzeqwrrmxha8qo17czkj1xsa8zg
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 287F816000D
+X-Stat-Signature: yo53jxqcgxpiqkj4kz99zrax7icj6wz5
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796441244-250
-X-HE-Meta: U2FsdGVkX18NRJn009bh+jCCoogEjaHz9y/jCsaa6QE5bMEPe0z6KaYlwauJEslzVUZNaM/KB6dCE5TNxmDm847uXAsHoxq5C/hc631knC7guNjpwWy0ylBNRVpaTCtUWc11Ddzt5/zErUyoeCvNdUTTAwRaHItIyKolM7lYLTMS73Y3uwQ6mtj8pStk5L9gAl5ojbzj3kq4YDPyxhV288moGaqVws+O6ZuJJrPdX4uGZqJ2GlR4vnJEMeylW233XLJB30lQQsP3UjrRtzwWqrlTZs62PHvTAl8aGVMNAdreBmesH6Z/MUmL/GztIOy30r1PTrod6cKvijItknY161AM5yNm31n6FLCV+0BcGQCutDC7z5B5DS3j5WC10Pp8/iDt2dqCDyh3LDV9VQ2V9Fa2OKWe3agIhgI38HhUHyiVPeaHhbbioc4sz0snHOiM0ULXHvwWSkelnxRwD3mDsx3gFJrauOt86JLJ2WRvaBsABb5UTDWFVkbwY9jUcpVurXJhT4zsl6zWDjayXOrsDY+kQmyp6DXC8479Q9wiAsU557Gm+DcVEVDUaxTT3K2AWfLL4ltjTm2ywpne3p/L+oTwSXLS80C53W8Pk/j/ZmBmHIULsU+TAMlQEqHfHHsD42xzgdTIU/f2/J0u5erPMXhaPbJ+v4KxRQzErBHs2XBY33Sb26B2GL3U8cmEg8nRKnnO12WUPmv8RdPkR5rKXutXzDl+X7JyvX47PDpCcW2HHx4U2ucrtlFM3mlKfSCmerZMkOSxXVaESb9JXyrBZR5CNzuf/vxnFeY859F95Cx7U8gSPZAycuIfx4mvI7UkFczBsP/X+B7yitWKoAD8jADBSMPtsjfz6A6t/VPLuhhLt5kF/x5kwrsxsVwPQX1iLM4neO/E1j0VBgzyDNuRR2nNKUW/vGzY8/SUJiEaK/FVEqQapECoFhE0pfz4I+JEMbDrkGh+UX+rF72xUJ6
- 30Le8RSD
- f+BiBhegZiFZYRkdlK7MqY4foJ+PKk/7XdnW1CZ1pGJcAaKfir1WV5SWZfGR1dZ4AKclsQ1+oKQ1+PY/DwhI7JwiYoV1dcqSLV/MCBJFZjjp8qAQtdjwAWEL+IxSgnFcbjx+bxCg/8ckUD/Kr4ZYGfZB25WleE74w5dEeZfNS6crSvmtKBNpZvPOtXcZgyWO2ApbHlJdAvPu9Z8v0uqy9juwUB1FyYiALkd0efV/yyycEWXGPktd4ZQ7h2U/Yg1rq2NaLXLKBp2yoM/MeqXmxrA1qOKURQLzbrGTAUII86azmeNsDYNS0+HOnwUOw2I8prliCYx1Ln/yzAQKH2QSzMk1GBEeN9kFRDsVuI9hoJclDl6kqB2a191yeXH7we7b1X9bukuc7tB1tppvIxgkwjwBLU6K2UxMqcnTbI9Ic8oVzYiP/lfbwqy15P/MrKaut0gMslz+NpullWfuk96H1ZvYTaqx4G8oLR95GiyRxokFKjnthQsXI4bkdlwYzsuiKpko6n9RhAhmg/alBxhb2US/M1ebPAmeyI1O2W40wZug1koonpeKyNbcRlozfJKsh/LmQtoRhPTisoT/4RAMbbY4QBRxvAKAXw6QzTF/PjRfaN1lto2kIFQMzmusYiPaeQdDJEnj2Mt6nCq87sTnAe6Da1xUStQELzWuOaHQyni8vUJM3k24cTjajKt+B2eHBfObXr1PW1Y5qbGz+8rDb2Kw2vRfwZOANs1vg
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796441242-505682
+X-HE-Meta: U2FsdGVkX1/xHaMk65FcrvQWzGWD2OtEkiqp0ci0W5vSR9BKsBS5gBP1vxcVqYu18F/GrdM3dz9vUoaadY1RMhylhITCXk26yw3H9ZiLnyELCY+dhfR+I0N7ilOkki8bsf50dHoIpMN+UXUZ1CAyr0WS+8Vxt8aFI79U6MglH0YcprU+Fb6zrOWRba3zA6VR1+Q75WG0gNsaH75V2qTjxnCMGho7gwHVX7p8z3Nea++uwpyCANjMGbp3hY6NNsOpqjv5imMVMYCFo2iKfW5NMvkkZIPa/rRxpPTapDvaJJwpXB98I4pLKeDbalJRDkoG49OY2Q55BBuy3JvNE+Yf8Ve5gHUxVDg2wNqXU5QeUiLWElf7q7ucz26JB9HReZ5pB4/muRqiYQMc2jTu0zh54ZgwyL7613qvMwmYqckXFSlxLDH21bCJuFQ90UO9bMGKgwpgBEx06nu02hW4KymfTKN6CLzrCn6IwrkCF3ZilqRBlU8mfM1478HLXMW/mqYqH/5/Gy1kS9T1YJORdFgb8ilScZOeunFt/KkgEw1ylSlbP9T4pj6SCyHB7C9M0QTsMtN0X7JyAo1z/OpJMfkPx48p+gPCd+W0Ohd8ou1fzR0S8Eo5FQ1JLqbEn3bxpCJ15XIBmesvqemtSFUO3tZ5KtAVsJSjaEk/HYoJ9EfQY7DCTzaizjCpyX0pdCl+xljxvAkNDMX7FgjtVZ/ZIbuHFvP+6U9U76RIR8fmGRhcu+Q9A8Br72eYSu/cN0Qc2m6ovJTKoaBHqIOBZdNJ7iKEF19Van+/GLiIY7Oq1f703cgLlojBMrGyD1uoZCe7I0fRipsriGQ9H623ivp7eK9PSrR9MpLmjOt3VF5oaZGLj5MrVMkvPoMPPi/sXI+fvrUAwB1NJ4Zd60a/YLUt7N1+50uOqCnqFfOIGmL37pvk1hY/CrQIAUyM8TZ9SV1bzdw4UgReuu1gxRWBa9xnyb0
+ hEf9HV7R
+ VMEGp6l9Y2VaH3VMSBM0EhofR19/bUrBAvF+Pg2pkNQYymMHmabSjOywFLKmI/olW2HLIUbvnroUdQJau0fD+sIJba2dPtVNevpxN6xLqxV7eGcveTVdd0vLPfqyONG/ZswrgZTFgcUInilJe0Evz4/ehC+dXxnon8iRJfCxx2KueQT0l8KXmp0xEJS3dC8c0Jeu5EQx4JxQyf0QnjsOtA31Frj5rNDolXEitWuY6LNS+evrF3E24MWhVB8ps6XtH+W+JGJ1ZHoXmjclGEoMKjVPMuf8dqNVn8wEbSr7J1xysaoB23Mnm6lxJ6IWHsz9cwmEOcJQ9psIGWtbNkeF61v6+ZgEKiQVhCYI2fwW7zd/DMfKq2ZEYKG9CupRbsNiz4cB8qP/jsPEocaV2+DT+fcN2ORwFYrw3IlXi0TWk/qaFGL0qJR84PCtH/DZNFFdTxaW8MBPku6mVW/47PQJWUEYbYmEfVK9b1XYujWPBQqtcYV6rWsca7WHcNQQ1DdSwNlzsjBuI7JGrdrJ3u+QGQMyEMqrr/ZgHj/bY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,81 +167,277 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PowerPC radix vmemmap population can reuse an existing PMD mapping for
-a device DAX range marked HVO-enabled. The reused mapping is ordinary:
-its tail struct pages are not remapped to the shared tail page.
+When move_mount() is invoked with MOVE_MOUNT_CLONE, the source mount is
+recursively loopback-cloned from the caller's mount namespace into a
+target mount namespace file descriptor rather than moved or attached
+from a detached anonymous mount.
 
-Leaving the section marked HVO-enabled makes memmap_init_zone_device()
-treat the range as optimized and skip initializing real tail struct pages
-that remain in use. This first triggers a zone mismatch warning, then
-faults while initializing the pageblock flags:
+Pass flags through aa_move_mount(), mediate MOVE_MOUNT_CLONE as
+MS_BIND | MS_REC while keeping from_path, reject detached or foreign
+MOVE_MOUNT_CLONE sources with -EINVAL, and resolve cross-namespace
+MOVE_MOUNT_T_MNTNS destination paths against the target mount namespace
+root instead of treating them as disconnected paths.
 
-  WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
-  Call Trace:
-    memmap_init_zone_device+0x164/0x430
-    memremap_pages+0x43c/0x93c
-    devm_memremap_pages+0x3c/0xa4
-    dev_dax_probe+0x264/0x3d0
-    dax_bus_probe+0x140/0x1c8
-
-  BUG: Kernel NULL pointer dereference on read at 0x00001400
-    __set_pfnblock_flags_mask.constprop.0+0x34/0x160
-    memmap_init_zone_device+0x358/0x430
-
-Without these diagnostics, the uninitialized metadata remains latent until
-userspace accesses the device DAX range and triggers a later panic.
-
-Mark the section non-HVO when reusing a PMD mapping so its state matches
-the actual vmemmap layout and core ZONE_DEVICE code initializes all real
-struct pages.
-
-The Fixes target predates the section-based vmemmap optimization
-infrastructure, so this patch cannot be applied directly to some older
-kernels. Older kernels instead need to pass the vmemmap bounds to a
-range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
-a PMD leaf overlaps the range. This reuses the existing mapping normally
-and makes core ZONE_DEVICE code initialize all real tail entries.
-
-Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
-Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Reported-by: Pavithra <pavrampu@linux.ibm.com>
-Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
-v2:
-- Collect Reviewed-by from Chris Down and Lance Yang
----
- arch/powerpc/mm/book3s64/radix_pgtable.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ security/apparmor/include/mount.h |  2 +-
+ security/apparmor/include/path.h  |  1 +
+ security/apparmor/lsm.c           |  2 +-
+ security/apparmor/mount.c         | 50 ++++++++++++++++++++-----------
+ security/apparmor/path.c          |  6 ++--
+ security/apparmor/policy_unpack.c |  6 ++--
+ 6 files changed, 42 insertions(+), 25 deletions(-)
 
-diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c b/arch/powerpc/mm/book3s64/radix_pgtable.c
-index f8217de00bff..6558fc74483f 100644
---- a/arch/powerpc/mm/book3s64/radix_pgtable.c
-+++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
-@@ -1229,7 +1229,16 @@ static int __meminit vmemmap_populate_compound_pages(unsigned long start_pfn,
- 			return -ENOMEM;
+diff --git a/security/apparmor/include/mount.h b/security/apparmor/include/mount.h
+index 46834f828179..d771ee240d42 100644
+--- a/security/apparmor/include/mount.h
++++ b/security/apparmor/include/mount.h
+@@ -43,7 +43,7 @@ int aa_move_mount_old(const struct cred *subj_cred,
+ 		      const char *old_name);
+ int aa_move_mount(const struct cred *subj_cred,
+ 		  struct aa_label *label, const struct path *from_path,
+-		  const struct path *to_path);
++		  const struct path *to_path, unsigned int flags);
  
- 		if (pmd_leaf(READ_ONCE(*pmd))) {
--			/* existing huge mapping. Skip the range */
-+			unsigned long addr_pfn = page_to_pfn((struct page *)addr);
-+			struct mem_section *ms = __pfn_to_section(addr_pfn);
+ int aa_new_mount(const struct cred *subj_cred,
+ 		 struct aa_label *label, const char *dev_name,
+diff --git a/security/apparmor/include/path.h b/security/apparmor/include/path.h
+index 250812a77e11..22f420d54950 100644
+--- a/security/apparmor/include/path.h
++++ b/security/apparmor/include/path.h
+@@ -23,6 +23,7 @@ enum path_flags {
+ 
+ 	PATH_DELEGATE_DELETED = 0x10000, /* delegate deleted files */
+ 	PATH_MEDIATE_DELETED = 0x20000,	 /* mediate deleted paths */
++	PATH_TARGET_MNTNS = 0x40000,	 /* resolve path in target mntns */
+ };
+ 
+ int aa_path_name(const struct path *path, int flags, char *buffer,
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index aefa71bc1cd2..797944de8273 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -751,7 +751,7 @@ static int apparmor_move_mount(const struct path *from_path,
+ 	label = __begin_current_label_crit_section(&needput);
+ 	if (!unconfined(label))
+ 		error = aa_move_mount(current_cred(), label, from_path,
+-				      to_path);
++				      to_path, flags);
+ 	__end_current_label_crit_section(label, needput);
+ 
+ 	return error;
+diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
+index 4ed7b9136beb..2dfe26e99fc1 100644
+--- a/security/apparmor/mount.c
++++ b/security/apparmor/mount.c
+@@ -231,6 +231,7 @@ static int path_flags(const struct aa_profile *profile, const struct path *path)
+  * @data: fs mount data (MAYBE NULL)
+  * @binary: whether @data is binary
+  * @devinfo: error str if (IS_ERR(@devname))
++ * @pflags: extra path lookup flags for @mntpath
+  * @ad: apparmor audit data structure
+  *
+  * Returns: 0 on success else error
+@@ -239,7 +240,7 @@ static int match_mnt_path_str(struct aa_profile *profile,
+ 			      const struct path *mntpath, char *buffer,
+ 			      const char *devname, const char *type,
+ 			      unsigned long flags, void *data, bool binary,
+-			      const char *devinfo,
++			      const char *devinfo, int pflags,
+ 			      struct apparmor_audit_data *ad)
+ {
+ 	struct aa_perms perms = { };
+@@ -256,8 +257,8 @@ static int match_mnt_path_str(struct aa_profile *profile,
+ 
+ 	ad->mnt.type = type;
+ 
+-	error = aa_path_name(mntpath, path_flags(profile, mntpath), buffer,
+-			     &mntpnt, &ad->info, profile->disconnected);
++	error = aa_path_name(mntpath, path_flags(profile, mntpath) | pflags,
++			     buffer, &mntpnt, &ad->info, profile->disconnected);
+ 	if (error)
+ 		return aa_audit_perm_error(&profile->label, AA_MAY_MOUNT,
+ 					   error, ad, audit_cb);
+@@ -294,6 +295,7 @@ static int match_mnt_path_str(struct aa_profile *profile,
+  * @flags: mount flags to match
+  * @data: fs mount data (MAYBE NULL)
+  * @binary: whether @data is binary
++ * @pflags: extra path lookup flags for @path
+  * @ad: apparmor audit data structure
+  *
+  * Returns: 0 on success else error
+@@ -301,7 +303,8 @@ static int match_mnt_path_str(struct aa_profile *profile,
+ static int match_mnt(struct aa_profile *profile, const struct path *path,
+ 		     char *buffer, const struct path *devpath, char *devbuffer,
+ 		     const char *type, unsigned long flags, void *data,
+-		     bool binary, struct apparmor_audit_data *ad)
++		     bool binary, int pflags,
++		     struct apparmor_audit_data *ad)
+ {
+ 	const char *devname = NULL, *info = NULL;
+ 	struct aa_ruleset *rules = profile->label.rules[0];
+@@ -322,7 +325,8 @@ static int match_mnt(struct aa_profile *profile, const struct path *path,
+ 	}
+ 
+ 	return match_mnt_path_str(profile, path, buffer, devname,
+-				  type, flags, data, binary, info, ad);
++				  type, flags, data, binary, info,
++				  pflags, ad);
+ }
+ 
+ int aa_remount(const struct cred *subj_cred,
+@@ -346,7 +350,7 @@ int aa_remount(const struct cred *subj_cred,
+ 		return -ENOMEM;
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, path, buffer, NULL, NULL, NULL,
+-				  flags, data, binary, &ad));
++				  flags, data, binary, 0, &ad));
+ 	aa_put_buffer(buffer);
+ 
+ 	return error;
+@@ -384,7 +388,8 @@ int aa_bind_mount(const struct cred *subj_cred,
+ 
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, path, buffer, &old_path,
+-				  old_buffer, NULL, flags, NULL, false, &ad));
++				  old_buffer, NULL, flags, NULL, false, 0,
++				  &ad));
+ out:
+ 	aa_put_buffer(buffer);
+ 	aa_put_buffer(old_buffer);
+@@ -415,7 +420,7 @@ int aa_mount_change_type(const struct cred *subj_cred,
+ 		return -ENOMEM;
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, path, buffer, NULL, NULL, NULL,
+-				  flags, NULL, false, &ad));
++				  flags, NULL, false, 0, &ad));
+ 	aa_put_buffer(buffer);
+ 
+ 	return error;
+@@ -423,31 +428,40 @@ int aa_mount_change_type(const struct cred *subj_cred,
+ 
+ int aa_move_mount(const struct cred *subj_cred,
+ 		  struct aa_label *label, const struct path *from_path,
+-		  const struct path *to_path)
++		  const struct path *to_path, unsigned int flags)
+ {
+ 	struct aa_profile *profile;
+ 	char *to_buffer = NULL, *from_buffer = NULL;
++	unsigned long mnt_flags = (flags & MOVE_MOUNT_CLONE) ?
++				  (MS_BIND | MS_REC) : MS_MOVE;
++	int pflags = 0;
+ 	int error;
+ 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
+-	ad.mnt.flags = MS_MOVE;
++	ad.mnt.flags = mnt_flags;
+ 
+ 	AA_BUG(!label);
+ 	AA_BUG(!from_path);
+ 	AA_BUG(!to_path);
+ 
++	if (!our_mnt(from_path->mnt)) {
++		if (flags & MOVE_MOUNT_CLONE)
++			return -EINVAL;
++		/* moving a mount detached from the namespace */
++		from_path = NULL;
++	}
 +
-+			/*
-+			 * Existing PMD mappings can cover the edges of a valid
-+			 * HVO populate range. They are ordinary vmemmap mappings,
-+			 * so the current section must not be treated as HVO-backed
-+			 * when its struct pages are initialized later.
-+			 */
-+			section_set_compound_order(ms, 0);
- 			next = pmd_addr_end(addr, end);
- 			continue;
+ 	to_buffer = aa_get_buffer(false);
+ 	from_buffer = aa_get_buffer(false);
+ 	error = -ENOMEM;
+ 	if (!to_buffer || !from_buffer)
+ 		goto out;
+ 
+-	if (!our_mnt(from_path->mnt))
+-		/* moving a mount detached from the namespace */
+-		from_path = NULL;
++	if ((flags & MOVE_MOUNT_T_MNTNS) && !our_mnt(to_path->mnt))
++		pflags = PATH_TARGET_MNTNS;
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, to_path, to_buffer, from_path,
+-				  from_buffer, NULL, MS_MOVE, NULL, false,
+-				  &ad));
++				  from_buffer, NULL, mnt_flags, NULL, false,
++				  pflags, &ad));
+ out:
+ 	aa_put_buffer(to_buffer);
+ 	aa_put_buffer(from_buffer);
+@@ -467,7 +481,7 @@ int aa_move_mount_old(const struct cred *subj_cred, struct aa_label *label,
+ 	if (error)
+ 		return error;
+ 
+-	error = aa_move_mount(subj_cred, label, &old_path, path);
++	error = aa_move_mount(subj_cred, label, &old_path, path, 0);
+ 	path_put(&old_path);
+ 
+ 	return error;
+@@ -524,12 +538,12 @@ int aa_new_mount(const struct cred *subj_cred, struct aa_label *label,
+ 		error = fn_for_each(label, profile,
+ 				match_mnt(profile, path, buffer, dev_path,
+ 					  dev_buffer, type, flags, data,
+-					  binary, &ad));
++					  binary, 0, &ad));
+ 	} else {
+ 		error = fn_for_each(label, profile,
+ 				match_mnt_path_str(profile, path, buffer,
+ 						   dev_name, type, flags, data,
+-						   binary, NULL, &ad));
++						   binary, NULL, 0, &ad));
+ 	}
+ 
+ out:
+diff --git a/security/apparmor/path.c b/security/apparmor/path.c
+index 2494e8101538..3443f5a86871 100644
+--- a/security/apparmor/path.c
++++ b/security/apparmor/path.c
+@@ -116,14 +116,14 @@ static int d_namespace_path(const struct path *path, char *buf, char **name,
+ 	}
+ 
+ 	/* resolve paths relative to chroot?*/
+-	if (flags & PATH_CHROOT_REL) {
++	if ((flags & PATH_CHROOT_REL) && !(flags & PATH_TARGET_MNTNS)) {
+ 		struct path root;
+ 		get_fs_root(current->fs, &root);
+ 		res = __d_path(path, &root, buf, buflen);
+ 		path_put(&root);
+ 	} else {
+ 		res = d_absolute_path(path, buf, buflen);
+-		if (!our_mnt(path->mnt))
++		if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
+ 			connected = 0;
+ 	}
+ 
+@@ -143,7 +143,7 @@ static int d_namespace_path(const struct path *path, char *buf, char **name,
+ 			*name = buf;
+ 			goto out;
  		}
+-	} else if (!our_mnt(path->mnt))
++	} else if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
+ 		connected = 0;
+ 
+ 	*name = res;
+diff --git a/security/apparmor/policy_unpack.c b/security/apparmor/policy_unpack.c
+index 24fbce2e4322..0965e2f65509 100644
+--- a/security/apparmor/policy_unpack.c
++++ b/security/apparmor/policy_unpack.c
+@@ -1244,12 +1244,14 @@ static struct aa_profile *unpack_profile(struct aa_ext *e, char **ns_name)
+ 		goto fail;
+ 
+ 	/* path_flags is optional */
+-	if (aa_unpack_u32(e, &profile->path_flags, "path_flags"))
++	if (aa_unpack_u32(e, &profile->path_flags, "path_flags")) {
++		profile->path_flags &= ~PATH_TARGET_MNTNS;
+ 		profile->path_flags |= profile->label.flags &
+ 			PATH_MEDIATE_DELETED;
+-	else
++	} else {
+ 		/* set a default value if path_flags field is not present */
+ 		profile->path_flags = PATH_MEDIATE_DELETED;
++	}
+ 
+ 	info = "failed to unpack profile capabilities";
+ 	if (!aa_unpack_cap_low(e, &rules->caps.allow, NULL))
 -- 
-2.54.0
+2.47.3
 
 
