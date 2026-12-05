@@ -1,90 +1,223 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACF20606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 19:16:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C09BD606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 19:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6JNOxei
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=CEhAu9QX
 Received: by kanga.kvack.org (Postfix)
-	id CAE9D6B00EF; Sat,  5 Dec 2026 14:16:15 -0500 (EST)
+	id A5C936B00EF; Sat,  5 Dec 2026 14:47:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C86706B05B1; Sat,  5 Dec 2026 14:16:15 -0500 (EST)
+	id A35426B05B1; Sat,  5 Dec 2026 14:47:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BC2A36B05B2; Sat,  5 Dec 2026 14:16:15 -0500 (EST)
+	id 9251C6B05B2; Sat,  5 Dec 2026 14:47:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 96DB86B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 14:16:15 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3FE28C0615
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 19:16:14 +0000 (UTC)
-X-FDA: 85510885068.28.F1A5DF9
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 26EE740007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 19:16:10 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z6JNOxei;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 603B96B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 14:47:51 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id D11431605E6
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 19:47:50 +0000 (UTC)
+X-FDA: 85510964700.14.A25FD39
+Received: from mout.web.de (mout.web.de [212.227.15.4])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 9DAB01C0003
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 19:47:48 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=web.de header.s=s29768273 header.b=CEhAu9QX;
+	spf=pass (imf21.hostedemail.com: domain of Markus.Elfring@web.de designates 212.227.15.4 as permitted sender) smtp.mailfrom=Markus.Elfring@web.de;
+	dmarc=pass (policy=quarantine) header.from=web.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796498171;
-	b=pjBuNJcqRQgFhPvpPGybtOCzBvMADrfTlJs1Z/C/ds0VlEE+m+NlFv/3smxUoSTOrLepMV
-	htozY2WyamSkS2dfF4xie1sKEmcobkCjopks8Oy8lTfS8Q80QS6o8T47LLSHM3jEPGoqPF
-	rjeJUfUiKb16NIAUi9JWzM79j0WTK48=
+	t=1796500069;
+	b=tbLhDdOxjjA5mqjmepaSNKjeBi9JYi8Psaj1e/FyrPWgqjqMHntbHlvJlRly4+BNVS6uaz
+	BqJniLsCcWhkc5RfGVRIdgBtGgLTuu2I46eMYxKm9iCX7cS+Cyg2aU2mTH+E2/j+Y/r6Qq
+	4kV/xEELXyNt4Tgq9gZeJDWmGCvjauw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796498171;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1796500069;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9/FuTRduaOYI3uqvwq0OqWqrHQES7ltWfGjNV3/YTvA=;
-	b=WhPno2HJp4end7bEbYb8RJKjmeeatjaVHurdtQKBMI5rmqMLlFA5v7sffmOg2uORKsli2E
-	XKLnxeuRsoCoV+JOVN3QpbfQ2dEDB7f0P0g+Sqlr2ShISDhqIY+9X/ZMCkB2BmNuu4HkQX
-	vuMfg7vVGC2HPilfF0PqBGjhlXgqTFs=
+	bh=b14CnX4w/AMXmBkgWsiEXu1E0w7cEyBqd1RPOAVxIn8=;
+	b=usmdfUa5524zjoi04gfxMQgXD2jiswFW0U6FSD23jvug7TAShVuzi/akJLMG4EA5T8+6S6
+	tCCTDB4nerrR9Rag5EdwdOnRTVou/0JCEv0egsx30rv8KlBsFG5SceEF6EwIwtvhWaBKpM
+	a8X4soV6riG/Cf6LSMnMMxZnpYrvWEs=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z6JNOxei;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B16F5600B9;
-	Sat,  5 Dec 2026 19:16:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087211F0092B;
-	Sat,  5 Dec 2026 19:16:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796498169;
-	bh=9/FuTRduaOYI3uqvwq0OqWqrHQES7ltWfGjNV3/YTvA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z6JNOxeibiJEvWORbNa57ZzR7IKo2tLVgJNSgSeJvzDGumCMlhPmZ7vQkgNPrhs1u
-	 2nsrmV5m1IXF7J+AeHj5AeOtMaVrCIL7gdrKL5LRaSI5HMeqJn4ZH9rGJkfYbCIqiM
-	 YlalO4m+MsO+WKpu51Q48wQhtKV/jAxjRhImt9fSH6JcIp3vYIIKFJgJeTZ+c90uvh
-	 UtiorztGRRaFjzVIBzNIq/E5pB7GS+0rKJ1iXt2Fq6pQsSMyccYli+oDyiLChrIB0J
-	 jE+ixG/SottrQXyw5Ppo34zXrjyMTkT/CEg0YhXYAaWkptU+Y6GJeUfB4xT3WIcGfL
-	 2dqHyUd7PFBpA==
-Message-ID: <sashiko-outbox-251857@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] NOT_FOR_INCLUSION: selftests/resctrl: Tasks keep
- using removed RMID after fork() reproducer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Reinette Chatre" <reinette.chatre@intel.com>, kees@kernel.org, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, david@kernel.org, ljs@kernel.org, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com, tony.luck@intel.com, ben.horgan@arm.com, bp@alien8.de, tglx@linutronix.de, dave.hansen@linux.intel.com, Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com, fustini@kernel.org, jedrzej.wasiukiewicz@intel.com
-Cc: fenghuay@nvidia.com, peternewman@google.com, yu.c.chen@intel.com, x86@kernel.org, linux-mm@kvack.org
-In-Reply-To: <78cea45bb6a09a092bf1ca48b582843fdac627e7.1796411500.git.reinette.chatre@intel.com>
-References: <cover.1796411500.git.reinette.chatre@intel.com>
- <78cea45bb6a09a092bf1ca48b582843fdac627e7.1796411500.git.reinette.chatre@intel.com>
-Content-Type: text/plain; charset=utf-8
+	imf21.hostedemail.com;
+	dkim=pass header.d=web.de header.s=s29768273 header.b=CEhAu9QX;
+	spf=pass (imf21.hostedemail.com: domain of Markus.Elfring@web.de designates 212.227.15.4 as permitted sender) smtp.mailfrom=Markus.Elfring@web.de;
+	dmarc=pass (policy=quarantine) header.from=web.de
+DKIM2-Signature:  i=1; m=1; t=1796500065;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LW1tQGt2YWNrLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:rx/wwQDZ3cGEC8/F+Yl4J/dRrcYI
+   JIHix4770u5pxq6rgoD2Zkn7v9bxgofjZrtcuV88qKDfVEvE+nTvlbpVSTp64cD8PUpczwo/ykS
+   bkfF7FGaVfCRul7ZvIc4eMqLrbIjN19WvhazjkiU1csw0Xjlmetex85KlEddJw7kaM+egfZzn0q
+   VbbkGAgHjUrGl42pKmXwogFK/6ScXm2LUmbhahPi3CoyVqBJ1NS0YLp5OryWzURh/TS1Scusjoe
+   X1eYcKkZRn2tY5MzSGXDsxUXRl3SECNsQVQ+n6J0QvASBx5r9WdbY5HznUOYfH8ZHpDgZSSxFPQ
+   UXV0oIOw+DYnkQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   f6qo+vgiMGKbvgjSgYYEV/ZCkifixM2SQUSFiAK3s2U=:
+   jxQY2r+Cwk5EjjuZaM7u1h1zR6p2VxSoy2XNQa/Pm3U=,
+  sha512:
+   KCpkFElNBTgJKdMP9+2iAVE0REb8BuB8WVQjh76ZZ4vblHFYo0kh4Lf2imcq63r2YWDQTm/lfA2s7/vgbpZxlg==:
+   UA6hWwBKKQsMYc2smdRmENx3Ztkr0zatFTfzeQdIGJe7wH1vXtOItAYlOwkGmtcRt7e2N37hv3zBkgB2hWz5gQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796500049; x=1797104849; i=markus.elfring@web.de;
+	bh=b14CnX4w/AMXmBkgWsiEXu1E0w7cEyBqd1RPOAVxIn8=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=CEhAu9QXr2Tf+yj/bp+okeVJS0JnGWSj/RGAIJNdSG9Z7gVh1krJrBpKLvPPSzxX
+	 /A6Xy5zJp6fmWPSdYSzjc0YuMeZh6hd+XD01ey32BSn+omMMJTWwIdNsJzv3d9b8F
+	 8808OVLVyoxw1OLo+V6iGDuRBtCmBRXpTwbJMc/31Xm44zoIypA7xfs+sEsq1cb+x
+	 Miz/Ok7IqBz0c1miRpqYvIEr2O+BUFMHolVueM7FH45ZI0vNH8jQXKD5KkPxpp7Fa
+	 od7oWMRiVTkbZwHvtTmM3YIthfQR2Jsk50/J6cxApmjwxfd9QCI5OLe3o1vq43nlu
+	 8V2h3klAP1yfJ6EVvg==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1N2jWK-1yaelx0SlQ-00z14j; Sat, 05
+ Dec 2026 20:47:29 +0100
+Message-ID: <5885e12b-1e8f-4c3b-a373-f016aafef0d4@web.de>
+Date: Sat, 5 Dec 2026 20:47:24 +0100
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: =?UTF-8?Q?Jo=C3=A3o_Guilherme_da_Silva_Freitas_Lima?=
+ <joaoanandalima@gmail.com>, linux-mm@kvack.org
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>,
+ Kees Cook <keescook@chromium.org>
+References: <20261024104552.394-1-joaoanandalima@gmail.com>
+Subject: Re: [PATCH] mm: ppm: add Page-Plugger Under Memory to Page Fault and
+ Overcommit elimination
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261024104552.394-1-joaoanandalima@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 19:16:07 +0000
+X-Provags-ID: V03:K1:xMb9jAH8cqjtHxzTq55TZ3OdleBVGxUefJPy8AcGxUm4iSsKRIs
+ REfoyNCrAgJnWLvOyyB65CuWkk47LeWqM/G4SmrM/vv9T4E1WqXJwfXUyeNzl0dEwqHcn5o
+ GHZt5MN4vMErDjbGO4uSoJKjDF0PJGLg9FxZuQEYrt4Ua8Ij+UKp7vQGZDSNhCzFzEJ11pD
+ ra3GB1vQnGSbtrV7TLo3Q==
+UI-OutboundReport: notjunk:1;M01:P0:OaJE0jd0qio=;YxgIhyolq3NKRqs9U2US/5Tr+kD
+ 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
+ IW8=
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 9DAB01C0003
 X-Rspam-User:
-X-Rspamd-Queue-Id: 26EE740007
-X-Rspamd-Server: rspam03
-X-Stat-Signature: dihb3zn6oh5hhjhh38fqjcf4z75um7dc
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796498170-78877
-X-HE-Meta: U2FsdGVkX19q84rBwvvhZ7pYnmv+oojWYiL6dMaWgBZ71QOBG1HxGqGfmzxC1hrMiq1NQXaVzSKkq5/Q7c2Ysvmy/MizajBYuo6yrWYvtwdFz3e++moa4DRwXGezPSW2uV26gDagG1/vO18tPOJyz5m62OJ1BAO+IH0E1LxLSPUa6X8txDehw+bf0KM0wqu+cSnieW87ziWDYd3Gne6BXhsZARk8w0xCRrrbFbdGfh9YrLE19H/1QEpkhHpCU5DDAakvxdXD0/j1xiV3A4odho/5bvZEsJUWE/mfhjCV7q+DQjfqdkWHMAIcDZVjXOSOr/uGRiwfayCJsJaJWCgJdPEYVM8A9MyBA5G5ZtvQBMbsRwYAbz4YTSQg+W8CuuglkaeKBRzlricVzJDvGEEdj4N6LAeH7Gpwm3q54679waD29/nT2mByMuvZpLAp96Wnx4x2XMLnfvbue6JK6pKG08YPRvyY6xMtaPrBzN6DoPvIirrbNSAjObVeSCjUt/lfPCq3d7iMTZZqAtLAj5A7NwuYhzO/T7StMLCTmfzxiY7g9g21E9o44MxjDCvLcj5agYBBNDkARkFo/9dgJeV5C7z41r++JGBttf51O+dBIg7hNb4jIGqcmvv4nbM6hQqfu4owCr7z2Jodxi4nz5U0a/fhIaSSjRv4nb+30w65urOZyGzigGjLBCY01C4HNDkVGeqVrFohLEPqe+gGAMD0CTq8bQDV22QITu3t4K+OUFeINsv4V1pUpP7xyw/GANs73x8EzjNuQaTHqHVIdqta8IaW8XfMp2Vlgu16Dos6Nae2Jj1tC/p1cTsK17Oajtwqy65C3VVeklDlrJM7fHu5OoxEcNimRXGlUT9Q9PfCH6eZTyxLgR1BwEMHiEnX0QoExWvNQbsuThlQ/18Utz5+3er0AscY/kY8VY6MbefrT/Nrnc3WFTsu1RcjmGLH5L+S9ovGzY7fWq6ch/R/XJ+
- CAk4E0uH
- DMsDEq3EBfFlRWi3RXLwmIkmOGjtWjleAuMT0edguJoq4WUOZ8+Vcr9wR7D6R2xWorpd0YVuDfuPj6eYjxGoJVdmBVNihkmn8ccqzl++p4OohjC/OW7s52bqY0S5nI0/JJ2aDAinDF3ZmWthB0BJi8Po1Z5Jv7fSDfmcyIFiA/No1Y8bWtCC9+IduSAo1FVb7SNZ5UqLlX2+3xwKobAoVi1N0OQH1pdQ0/VmRf1v60nogc0W1GDTJlQXJdllHfqlV7/aWEx948lBQiATOOAQtfyVT4o1t7QKnY38BD6h1K9dOc8GkDBbw0PXnQP8HLHieVkXWydOmnrkd4s4FJU/V3L4nbbVzl7fBM7ZVGOCfN/e6KFmJ7KH2G8zzqXOtZ7e63YzhBfRvD5ez0sP0LAWTSjBsonrIJ9s6eNQEYryTLCYv/QBAD9fbO5xb2rjp+ozjkicxUGlTZwyXL/z6jhaEMjsPqUfxLmIP904RiryV/f4Fosnbo3SDfgoVoU5MdbKBH6wm/E9rEAjHin7lZG72U0kip9pCHRgW4a6eatM9Pgi0nhdLW3aHOJ1QxZcsP0uR+Z84qMTrjzqNa2A3IxHdDdz9IA/Y9ArddH2/UEiiw6G3HR10XU1vhc2sO6+gijAl5WbaEsTd3DE0nrez0DpQjWWhs1bbJQr/M3/O3nuTGsiyr+H9zQ7mhpO17hoiieyySznhRvFErUAB6uVbAPe17cmsvPs1ARGcefCvxQLclICe3PghZdj056YaoNRvS57/WwuA7jc4brYa8r+CcdspC12EySz9vo8NkkFh0NViHA2guo0NmdvOfwHZAoC2fDdcqdZMEcxSXenUw8ZjBfkjJ4zsrrxwyUeqiNHkfiOYT5T3+/o=
+X-Stat-Signature: emfbinbgi1hiqb937ohgoi6dxjftg51w
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796500068-626576
+X-HE-Meta: U2FsdGVkX19Bzk1J3CRlTiJID0U6qk66zow92rvRrpT6ZGqjHzhG4uTkbTYkaaFQxL1DnZ54l7SBxf4+1JFbkTpOfENxvaR5RHDPdMj+3GHH5ISj0oMs2Tbc000Cpq0AwW26DbddGZWECeL3bbZpBopc0B3ou13MCM9U0KXZTJd4ly+4n9vPDqMnKxnYls/kmgrLIJkISFgfEqDANM1gMd3ApmiwmrYm8XBzyL9o187HZTLB7FhDZgvAy+A3QKusRC/mq1MvpBwndJsDVaUHC1n6N5ZsPUXWFbd24H3hUSo6/evsaCyAXsRqBRphkOBuBwrxvz4kBv4WB/W/ZoRhYqCS2s4sa4CXGZWBYAPThF6LkBlWRGi0BgOnwhXhNm2XdMXZdXznptUoOOyoTVjxeNN2eNdIN/K3dUHlFrQLcJFctkCuixvhqEY1sNC6AXpliPh8s8ZomDUkrSQ1J5tHU5gA19NnnxIQPLmX1p7OGiVzrRGYpwK1M6sPbXHCh8xVRo9dJhoWXp1llZlIm8D2c4a/b4ucubj/tLGRUR2YVKELrb8pF48NGMoZ/hu+9+cbrIFTRFXUXOQitDG30aiIj8E3NSzj/OU7z9+o0Tc+/oLqKotbKO4xG8HghBDpqFHRIDr1qt9PDFGRhcJxA6lu9qkNYvRmEOvXh56/1iMsX+GSPlMWDaWW4vZ8Y2IAVbrsy0noRu4Vm5GNET7LhVIebRNAzqKYnq8N0xO7RYh0AO9/q3l7aaL1pY3BGtOy5JBM1fgKDWOJUcOfRc93hKgmLvU6BIAMdogin6jI3/lb9JpyKG2v2/brfD9Xlz18JneaRHXo/BA6/yjpZGPHvBxlZ+dklcAyrktwRLadlXrISU80XyIsHEUnpnfyn8vyKrJYHarRkpldiCphfEReuvpsuWXYoudemeCemyt2we2UdBlNhu4CeQRUYFb8chgYehr75Yel5k0Fzwj3ijW4wIv
+ 0LIHag8V
+ 7Ltp7dC1CzBGv+tgI9UT8Rkjag91tJokN+Z3Upv56WAvWQ/3jTEhkY39rY2tKEpbnbA8iIe3duy3wd+E5OIYsVsWxGecr27TL+eq8gwJRnO/r2EIUg27Dqy7FPFwImAwKaITQsnsB/JG9N6xfEqN16UkuvUe9Tb15ITHz55jq9ckcI1/R4+6Cdtw1h3pXnyzqd2Km9ZJKVtDk0BoUF7x5NdYCqjuFhRejM7vXz5rlOuXhHu0nUxetdZp5pGNhAZVp9aCgnLJJjay3aR23s53lS4mNV6gSTqlt4jQP8EH4fEJ40WjBLmMzw2nYVN8GArYfHbVrCl8LeglqfJ4GRhDO48KPZ5ahtD/zr1IAUDG2PsMcMQMPbB2ZAFFqTuLwVwB19eqHJOPp6iJ6PId4ee9ltLhTz7wq0UUSot3kES6Ii39/CusbMe7FVtmssXNUNTHzXIoeRVsVsAF4d8uqLFzSsLkOBT/Xz6ExUaPS/rCUqUsZVtEzNj2bBuy2Rf+CnDD/80JLdDto4OL1pvu72kET1NcF7nclqdbkTI+bl6O5fs1axU6YLZM9zI8hAQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,148 +225,29 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] selftests/resctrl: cleanup() signals stale reaped PIDs as root
-- [Low] selftests/resctrl: cleanup() resets INT and TERM traps to
-  default
-- [Low] selftests/resctrl: signal race leaks untracked forker before
-  FORKERS append
-- [Low] selftests/resctrl: arming cleanup() before mkdir causes TOCTOU
-  rmdir
---
+=E2=80=A6
+> I additionate a Buffer/Cache with store important objects.
 
-commit 2ab03f3eb3449ef47dd2b5c82faf9532afafebbe
-Author: Jedrzej Wasiukiewicz <jedrzej.wasiukiewicz@intel.com>
+Please refine such a change description.
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n94
 
-NOT_FOR_INCLUSION: selftests/resctrl: Tasks keep using removed RMID after f=
-ork() reproducer
 
-This commit adds a standalone reproducer script under
-tools/testing/selftests/resctrl/ that races removing a resctrl monitor group
-against concurrent forks and checks whether any task retains the removed
-RMID when new monitor groups exhaust the RMID pool.
+=E2=80=A6
+> ---
+>  include/linux/ppm/gfp_types.h |  74 ++++++++++++++++
+>  include/linux/slab.h          |  11 +++
+>  mm/memory.c                   | 158 ++++++++++++++++++++++++++++++++++
+=E2=80=A6
 
-> diff --git a/tools/testing/selftests/resctrl/stray_tasks_repro.sh b/tools=
-/testing/selftests/resctrl/stray_tasks_repro.sh
-> new file mode 100755
-> index 0000000000000..42f65d7d7bb4d
-> --- /dev/null
-> +++ b/tools/testing/selftests/resctrl/stray_tasks_repro.sh
-> @@ -0,0 +1,122 @@
+Please reconsider the placement of tags once more.
 
-[ ... ]
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n399
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n786
 
-> +[ ! -e $C ] || { echo "$C already exists, remove it first"; exit 1; }
-> +
-> +FORKERS=3D()                  # PIDs of the forker processes
-> +KIDS=3D""                     # PIDs of their children
-> +
-> +# Runs on every exit, including Ctrl-C: stop all test processes and remo=
-ve the
-> +# test groups.
-> +cleanup() {
-> +	trap - EXIT INT TERM
-> +	[ -n "$KIDS" ] || [ ${#FORKERS[@]} -eq 0 ] ||
-> +		KIDS=3D$(pgrep -P "$(IFS=3D,; echo "${FORKERS[*]}")")
-> +	[ ${#FORKERS[@]} -eq 0 ] || kill "${FORKERS[@]}" 2>/dev/null
-> +	[ -z "$KIDS" ] || kill $KIDS 2>/dev/null
-> +	sleep 1
-> +	rmdir $C/mon_groups/* 2>/dev/null
-> +	rmdir $C 2>/dev/null
-> +}
-
-[Severity: Low]
-Should cleanup() clear EXIT and ignore INT and TERM (trap - EXIT; trap '' I=
-NT
-TERM) instead of resetting them to default with trap - EXIT INT TERM?
-
-A second Ctrl-C or SIGTERM arriving during the 1-second sleep aborts cleanu=
-p()
-before rmdir removes $C and its monitor groups, leaving the RMID pool
-exhausted until manually cleaned up.  If interrupted before killing FORKERS,
-the 8 background fork loops also stay running.
-
-> +trap cleanup EXIT
-> +trap 'exit 130' INT TERM
-> +
-> +mkdir $C $M || { echo "cannot create $C and $M"; exit 1; }
-
-[Severity: Low]
-Can arming the EXIT trap before mkdir $C succeeds delete an unrelated contr=
-ol
-group?
-
-If /sys/fs/resctrl/c is created concurrently between the [ ! -e $C ] check =
-and
-mkdir $C $M, mkdir fails and runs exit 1, invoking cleanup().  Because
-resctrl's rdtgroup_rmdir_ctrl() removes non-empty control groups and moves
-their tasks to the default group, cleanup() would tear down that group.
-
-Creating $C before installing the EXIT trap, or gating rmdir in cleanup() on
-mkdir $C succeeding, would avoid this.
-
-> +# 8 forkers. Each joins c, then m, and then forks in a loop: a sleeping =
-child
-> +# that lives 20 s, plus a very short one that keeps the fork rate high.
-> +for i in 1 2 3 4 5 6 7 8; do
-> +	( echo $BASHPID > $C/tasks; echo $BASHPID > $M/tasks
-> +	  while :; do sleep 20 & sleep 0.0003; done ) &
-> +	FORKERS+=3D($!)
-> +done
-
-[Severity: Low]
-Can a signal arriving between starting a background subshell and appending =
-$!
-to FORKERS leak an infinite fork loop?
-
-In bash, pending trapped signals run between commands:
-
-  ( ... ) &                         (subshell spawned, $! set)
-  <SIGINT / SIGTERM>
-    exit 130 -> cleanup()
-      kill "${FORKERS[@]}"          <-- new subshell not yet in FORKERS
-
-Because non-interactive bash ignores SIGINT in asynchronous subshells and
-SIGTERM to the script is not forwarded to children, the untracked subshell
-keeps spawning sleeping processes indefinitely.
-
-Terminating children of $$ in cleanup() or deferring signals around the spa=
-wn
-loop would close this window.
-
-[ ... ]
-
-> +# Remember the children for cleanup, then stop the forkers. The children=
- stay.
-> +KIDS=3D$(pgrep -P "$(IFS=3D,; echo "${FORKERS[*]}")")
-> +kill "${FORKERS[@]}" 2>/dev/null
-> +sleep 2                     # let forks that are still in flight finish
-
-[Severity: Low]
-Can cleanup() send SIGTERM as root to unrelated processes via stale PIDs in
-FORKERS and KIDS?
-
-Here KIDS captures short-lived sleep 0.0003 children that exit and get reap=
-ed
-almost immediately, and FORKERS is killed without waiting or clearing
-FORKERS=3D().  During sleep 2 and the mkdir loop, bash reaps the FORKERS jo=
-bs
-and returns their PIDs to the kernel.
-
-On exit, cleanup() runs as root and calls kill "${FORKERS[@]}" again (and
-pgrep -P on those PIDs if KIDS was empty) along with kill $KIDS.  If the PID
-allocator wraps around during that window, especially when running the scri=
-pt
-in a loop, cleanup() can terminate unrelated processes.
-
-Waiting on FORKERS and clearing FORKERS=3D() after killing them, or running=
- the
-workload in a dedicated process group, would avoid signaling reaped PIDs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796411500.gi=
-t.reinette.chatre@intel.com?part=3D4
+Regards,
+Markus
 
