@@ -1,97 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D88C606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89A76606A32F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 18:17:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba6MSGE7
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VpkrmycU
 Received: by kanga.kvack.org (Postfix)
-	id 7FD036B05B7; Sat,  5 Dec 2026 12:52:23 -0500 (EST)
+	id 093A56B00EF; Sat,  5 Dec 2026 13:17:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7AD9F6B05B8; Sat,  5 Dec 2026 12:52:23 -0500 (EST)
+	id 01D5B6B05B1; Sat,  5 Dec 2026 13:17:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 69CBC6B05B9; Sat,  5 Dec 2026 12:52:23 -0500 (EST)
+	id E000C6B05B2; Sat,  5 Dec 2026 13:17:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 3AF7C6B05B7
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:52:23 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 962A21206AC
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:52:21 +0000 (UTC)
-X-FDA: 85510673682.29.EA7F839
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id DDFC04000A
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:52:19 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ba6MSGE7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A9F146B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:17:26 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id F2C8A1A0375
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 18:17:25 +0000 (UTC)
+X-FDA: 85510736850.26.EA221FB
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 980A5180003
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 18:17:23 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=VpkrmycU;
+	spf=pass (imf16.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796493140;
-	b=iEewAVwWvpphAATmBpsOatl4sQ+tVXeezb39pjLtmPrJ68O8zQyjaLjI+hrAwovlxErYNg
-	gqXpUuBcZshKcyZxxSV+eZejJJJjPAsV++TvFe0RXHf20Q2SmsmQolqQy3ZzDkOE1d/Qvl
-	IWwEQb73vj1KeJ9tz+mFXzZKhlSK330=
+	t=1796494644;
+	b=PXD+nQhuiPHYt+D3zMw2gSXy2GcTnhlkEUKzeXxp8jwY0oOJt694vY5dYdEyraCnaMhwKV
+	K2m8vT3jYGUHome2tbpeGhJF/Yz/imNgxFwp+Cit/dR5cjv8a/gUyPqVJuLLlEaqdo1BFV
+	TRG8d28uSrT+7eMqYT9wkWAMaqkWyXo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796493140;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796494644;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+dNiFi0k0s9wdsn/HdbrL95tWH4Lyqp0eEevzIpD2z8=;
-	b=HMRPl7gOxc2aOVlbkdItGW0vzdlWaOEBuR9zUh1n5rXefMbxJ/NKjP4/TgscFpmX7Vpcv2
-	aM77lRUkpHZtCyTfnGEYtopFkiCJbGUQsi/9LsACDadgy1qxXF110jYG+jL5eFqNOopT7R
-	KhW4PFLMdnoT/zG0LG/TjzVp+xoKV0w=
+	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
+	b=1+J6ZetZLeYhsTgG6umOyMP42w9jpeFhWi6MnAwq424Sz2gZYG22UUFn3BtYxy78uvyuWM
+	cYu6Ho1G4eZdNqhZZO2ZEAsaN5xdoKIzbgl+P+AK8SBYO1SmB5vAea1JBLKMTiUuRHyQnL
+	rsM3iFPPt9L4JG9e39fKhQv3oiBPFIY=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ba6MSGE7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1BEDF44F06;
-	Sat,  5 Dec 2026 17:52:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B271F0092B;
-	Sat,  5 Dec 2026 17:52:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796493139;
-	bh=+dNiFi0k0s9wdsn/HdbrL95tWH4Lyqp0eEevzIpD2z8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ba6MSGE7A9ITnf5Cjoe7rwLjiDX8sHrtDfPo2eog6DHQ3QuAcMspjySGy4J+nLJYD
-	 dlF1xqQkOtrKUwdxQ65tdKaSf3QsoEqe/InFcpe9VjtGChrgEu3lSV9cmbR6XcNctQ
-	 owCM+43Yq9Msap0xy8thI2yW3J+fP/J96s4dOho8S6xyrHcdLAjoEX6isDNs3PLbuq
-	 mJmplo+XPa5aqVvuwuHdjW7IH9VkK3SgNskJLuM8yPAim5llFi51XEwgXvaMLgtMgj
-	 +p/WwN7CrbwOi3Fg2cIzmXyXWwHcUG/SjmLFsE+JZObD62JrVhvAubn9Iu7QSit4z3
-	 Dd4Ep8vJkzL0Q==
-Message-ID: <sashiko-outbox-251782@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] mm/ksm: prevent zero-page remapping during
- ksmd-triggered THP splits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TmljbyBQYWNoZSAoUmVkIEhhdCk=?= <nico.pache@linux.dev>, linux-mm@kvack.org
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Zi
- Yan" <ziy@nvidia.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Liam
- R. Howlett" <liam@infradead.org>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
- Jain" <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Yu Zhao" <yuzhao@google.com>, "Xu
- Xin" <xu.xin@linux.dev>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Matthew
- Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Byungchul
- Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair
- Popple" <apopple@nvidia.com>, "Usama Arif" <usamaarif642@gmail.com>, aarcange@redhat.com
-In-Reply-To: <20261204-b4-ksm_fixv2-v4-1-c5053d804e00@linux.dev>
-References: <20261204-b4-ksm_fixv2-v4-1-c5053d804e00@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 17:52:17 +0000
-X-Stat-Signature: kopzok1bdszhacmxndxf1m5ejzwn475g
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	imf16.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=VpkrmycU;
+	spf=pass (imf16.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796494643;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
+	b=VpkrmycUEoN4pPQib+0G1+EZGtfy36cmJzrHgG29mz+nRUT9w2+puVYh/JsosS8U5tq/w6
+	Do1jAfWIOF7sFk+hi8zLx1mVWVEP5yLVux/3YbZYE31HsE/O2ScEZPh1JcfeDs5z6MGggr
+	pLfp2hU412sJ/otDVWpRYNMqFrERIdE=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-593-eJr1IYbSM8W53RaiaHyHsA-1; Sat,
+ 5 Dec 2026 18:17:17 +0000
+X-MC-Unique: eJr1IYbSM8W53RaiaHyHsA-1
+X-Mimecast-MFC-AGG-ID: eJr1IYbSM8W53RaiaHyHsA_1796494633
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1D8D6180055B;
+	Sat,  5 Dec 2026 18:17:11 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 271DDC1A;
+	Sat,  5 Dec 2026 18:17:01 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 19:17:10 +0100 (CET)
+Date: Sat, 5 Dec 2026 19:17:00 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>, brauner@kernel.org,
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
+Message-ID: <axRVHMxacbVWuY86@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <axQ02FJTsnV-P6jA@redhat.com>
+ <1796489438.1.353697.0@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <1796489438.1.353697.0@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: JBRYqrvz_xX2OMasbld6WGJoFsvaGf6DsYo2xoOTn70_1796494633
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Stat-Signature: khpdqhaw9qdhqyic5drd1nfgcwh1kfwm
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: DDFC04000A
-X-HE-Tag: 1796493139-672090
-X-HE-Meta: U2FsdGVkX188vPC3AHCyMFY6LMOjuJC3gimRPJsKPPJ7Z/vfWgl/PjLIEEzKFCjP2m8oqivfohcUVfpl5uZ6pyI9KFiFO/nzmCnVuFd1XqraxyDX2EFmEL2abPQUiikxvetVBIJBua15rQf6djRqWvu+AD3LnZhx2AmK0uy1dKuJTQs5QZRCU5omG+U23YcGFV5MC2wcqaWbp0u75H0VX/FZy5SMiGAedUebvjTz08yHamkBG9MIqP4m3pBc7/wwVZYpgEWEmVxKzjt3O3SawzL6j42m+z76R2LZlgK3A+Yt1V9rWZMVGEVKITBQJkKnlDXK66Xa3PdRDeEH5KqYhx88j7W8168NA9S1F2fnlcVGcMP3YTfO0QvWB588ToVmVIT+d9hB8LcqxYuRqkSSbH6LF8nzORWsaneXdyuK2y5hI6xy+kvEpuxSyvs52qfA23mwACRnf0J/Xx0O8WzaPLvQf2eI0/b6+yGizChqH8qEicho5EiiTFB6xjaEAfG+yPUe8Rw0Qsatjx3v0rJ3oCbOVk2iNUbqo5ltjGsl4xRtEv439EVJsA8ZQ4MiMCUWtWn68pZTmcyYGVg/Lo0dc6bfSXiw9v+BZMozJtO51+OUETFWvEcggSPJBi67NxqhG3p60Vq3o7XJhs2MACICYsQj+Swx/rsQydr04G+n5y+XTrki0nCQ3BrqDDyJ+YiBfAgtb/lnw4dQSUvBK0/ptw1AJ9lZTHv6VKtZth32fOYPNpmR2SGZEnBXDpDvjY7ARfm6TDWOZFzdhzEEmBlwrkkQpeSWBU2bQxRKeleNGMICCvL46wMTP968J70sI8itX11DdKp9DM+zSjvkVyMxqj1Ze5YQXlDmZO5azetRz8OfefVn1jMX2BGDhlvYY4Y7gtLgoHf/9+EZ+T85mdpNQN/r1oNR24LFtDdbZ7eOMHMOdSetkBqu4Ds7e0t8gEkRPiLTaOuZjDlaYiQfg1j
- Nia6BRJt
- Kig+M3SuH3xxre0OZTuCOP21SdcgNCs5DB97EQMXWMMaRUs1s36+qJMbXayEvuyln45mFfFJTdD36UrQyypw31bA2X7p1SE+zRoQNSXf1TXOaZqpFbef6Uu0BraKXUqkqEHISZhLyHHG+JCF3XueJCw6AQ4thT2s0rF0g9muHfDc/z/vFyQrrCcp0EEY9eRmkNMKNjD1frDUD4ekvTnJ1ro4JEtSYbN+E12Z3spJ8nPXtum/T40OZ5WOqURukhLU6bd0X7yArrb0EiYuWsl78cV9QQsUGsBfGzDmhXQemmLKQ7/WIruldi1PYg6RupmC3mQrX/ZMtnHG0neFFT+neyMUpQXpNjs/hyC0IjalGlZhrUMKaJczYMjGL4Cy9lmqY5h2YKk9HzTXdcD6vD/5OEsUH8sRXpe09mMwoBlYfbJYFSvL/xcaYaCrs+8MNjyjokE5uVDY5ZAnpMz+w/VBtyJeS+JUwtdxv53fc+SzaaLuYStWB8NaSapHOVFDeoJmpD075lDXLppYGsaYImvmTXLSTZEMiCY8v31s/JpKIOjP2cGTfhJBPBNxW016ATliIPDS/YI0T45KSHSFGoCdk32KzBEhBDIqtTT0kfU/npXlbru4SvKmbGAAKg50knkieVGvaoixkfnYj+jRY9EahW3vcYePcn8cqypl3XNHIjfLrup+QZHP8GOmUEyC66zkGW1ilWdVIA2hWIdPVi5QafrXeVynJXqFEPz7N7zStlVRd6vzXQjpB8qUPiVdHUIHNq+HEt4ItGGYNwu0KLWnxcRuIz/5HXhH6p55KOQipQT30ef9MWLoMjzXxdg0OEBFD5GiJissKN8nnyBdMVPG+y7PnbBN7zsI3uM8iPz1eysGLsp1es8CyyLojCKMCumfG3i/LyeUtuzyYGQFzSpEOTJoByoM7qRIP+Fe296PFNUCAypA=
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 980A5180003
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796494643-161533
+X-HE-Meta: U2FsdGVkX1/lV3dgqGpsVvXB8O57k6t3dGhrJDvnmlQj/QNadAfZRRnnJhIycD2UyRf8f0H3jUctjvdZwKIio60iMKhy36oBqr/sAlkFvRKeJpLkiF8rsNhMC+5qn5GuW4N+GU+WuNaFfkXQsurKqHT9HvTJ6oDe/UBPbblkw4irUHy/vNhXXobYy1aTY7EdEnDLo4c0ZjupkGOdPKgdGUWfAtiB/n8r7fU+Pshe4jhth7k/ddg/eyUcWKu2KUo9hGFRkWBd7q6XkoKaEZwQfBJkZNBuT5mNByKOxcu3BYhrq/NX4kGPXlvDlJu/HWLVaWvfE4IANd+O2W5LoOJmXbhllOtUxhAUakTwJRZIDH5V/c+tpjRY/M2frlKm9iLJI/JXCgXZx4kWexDRXI779ektIGdNfSiqui9nYxTJYgDZ6U0JkwCW2E4RROSImaETzx19FKCMVttlUjZFEf/ZnmXyWnwqSaLFClh0ZToc8dx/PB6/TZLHuiO0ekggYq+FfHDGwkz3GI5uwRnm3HDB56e8cvl+44oyPGFuCMq6mxuqNtUE36OaSJRRffUAondEmYXsiNRQweMVKIhRezC9Ix3raaC4944Z9nA28cJoHWJIZRLK5hXv9B+G3DsgU0ejAbPVt1A0mCdY9leJZZedbuqOfXWk1moyg9kYpu3mpaQbqvGZej47/jJ5sPOm8pl0O38D16SpTxge0/xb2do72efuqimUY/voFWY+VihqmF6SRO4OhrMSCkMgE/DGpQpfImQVHiPQfqG6B5bz+aZbMgVb3VgX42TIDu7sKvy6PpIZyE2/FK/Ib6DLfuSDbhqLfwRo5sTtsKkF37KU96znM3V735wPbLmEnQdelpyoefoNFTB/SRYTRqC2zBUGAQ+neX2oYnDGcu7Uzn9XN2rID+kwDTXRLM6uQVorIYUkYU5WqzL9k8bO0+E7lO6uiDGJe35hn3ujq3oNOgtl1Xx
+ Ic9Chtx0
+ bh41vh2pzNYZYPhDVpSfpt+d8GQ8CzDOUiU9g75vFif7H0AnMiGPzN4PyJ/ubpx4AGs8Qoaxmh+IXM5B0V1vYTTMkB4yiCA9tDB+WDKoPONwpZ6A8CL2VHDl6aKU7dePQSMxBmUU/Mu1vdbClYmOw6xeqNlkpYrAClQogUHjAXpzPdGHHuCoex4kvLEnjhfmFHR64V/ktUxkUOh2y1SojL31VGHWdAdyvSf58xHnKNXFcujd/aOU8lvic2ZJE3Vqu8yyUKbenxvfgTpJU+vNFJNvjqNc3TyN7oIFFrP+VQKlq2SyRJ7EKj4x91MrK0YZgpaVNX+lO9NFeE5XS1lZnI7UYkKaxlhjn3c4Rebd9ffx9MfyxumQau1hlDf2LjgYOlGIasGBonDDNQgpDZIjoiS4e90jC7c8PqM1QGjJ5C8ijPofJqjv+s50oxVB462ZrRQQU2YrBr1SOfqxqW3G2da8ZtZKzXNFgaNgUBX4JzozmYjwiH1+7BtZ+QUZNUvPcdM0Jwv9KruKGPlG1YbU6qCoHtK9oBUfS7f3ksFcD7laAs0XRoBn5IGeDcqlJXo0WgeakR2MzYZZ9LMs11+OlNz9RaLjSbTJWZ0eMzUbJaJnp7k7GVkD7XwxiOXKdsOqiy9OenbwDULuQiwD7uL+M42DS9Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,59 +121,26 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: reverse check order in try_to_map_unused_to_zeropage() per
-  v3 review
---
+On 12/05, Chris Mason wrote:
+>
+> On Sat, Dec 5, 2026, at 10:59 AM, Oleg Nesterov wrote:
+> > TODO: we actually need an list_next_entry_circular_rcu() which we
+> > don't have yet.
+>
+> It looks like we don't need it if check_unsafe_exec() uses for_each_thread(),
+> like in patch 2 of my series.  With your change, everything else that calls
+> next_thread() holds siglock or tasklist_lock.
 
-commit a53defdb23ee83f9b6a62a1f77e077bb1dd6d7de
-Author: Nico Pache (Red Hat) <nico.pache@linux.dev>
+Yes (although I need to recheck just in case).
 
-mm/ksm: prevent zero-page remapping during ksmd-triggered THP splits
+But OTOH, if we add a simpler _rcu variant we don't need to change
+check_unsafe_exec() ;)
 
-This commit adds current_is_ksmd() and uses it in
-try_to_map_unused_to_zeropage() to skip remapping zero-filled subpages to
-the shared zeropage during ksmd-triggered THP splits, while still allowing
-it during reclaim in ksmd's context.
+And in general this makes more sense to me, this way
+for_other_threads/next_thread/while_each_thread can have other
+rcu-protected users.
 
-> diff --git a/mm/migrate.c b/mm/migrate.c
-> index 7841968dd1f52..29cbb8aecc013 100644
-> --- a/mm/migrate.c
-> +++ b/mm/migrate.c
-> @@ -305,6 +305,14 @@ static bool try_to_map_unused_to_zeropage(struct pag=
-e_vma_mapped_walk *pvmw,
->  	if (PageCompound(page) || PageHWPoison(page))
->  		return false;
-> =20
-> +	/*
-> +	 * When a split is triggered by KSM, let KSM take care of scanning for
-> +	 * and deduplicating the shared zeropage. Reclaim in the ksmd context
-> +	 * should still be able to reclaim zero-filled pages.
-> +	 */
-> +	if (unlikely(current_is_ksmd() && !current->reclaim_state))
-> +		return false;
+Oleg.
 
-[Severity: Low]
-As reported by David Hildenbrand (Arm) on v3 [1], should the checks be
-reversed to test !current->reclaim_state before current_is_ksmd()?
-
-On reclaim-triggered THP splits such as deferred_split_scan() via
-shrink_slab(), current->reclaim_state is non-NULL.  Checking
-!current->reclaim_state first short-circuits on a single load from current
-and avoids calling out-of-line current_is_ksmd() and kthread_func() on
-every subpage.
-
-Inlining current_is_ksmd() in a core-mm header such as mm/internal.h was
-also suggested on v3 to drop the extra call layer when
-!current->reclaim_state is true.
-
-[1] https://lore.kernel.org/r/27c7a176-cd38-4e2c-b2e6-ad63b79ffc07@kernel.o=
-rg
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-b4-ksm_fix=
-v2-v4-1-c5053d804e00@linux.dev?part=3D1
 
