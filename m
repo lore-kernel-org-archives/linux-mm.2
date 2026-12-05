@@ -1,95 +1,139 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22AE3606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B415606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 17:42:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMoveEdF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpOnr/mZ
 Received: by kanga.kvack.org (Postfix)
-	id 06A266B05B8; Sat,  5 Dec 2026 12:41:07 -0500 (EST)
+	id C057A6B05B5; Sat,  5 Dec 2026 12:42:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 042226B05BC; Sat,  5 Dec 2026 12:41:06 -0500 (EST)
+	id BDC5B6B05BA; Sat,  5 Dec 2026 12:42:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E9A6C6B05C4; Sat,  5 Dec 2026 12:41:06 -0500 (EST)
+	id AF25C6B05BE; Sat,  5 Dec 2026 12:42:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C19476B05B8
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:41:06 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4AAA6140632
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:41:06 +0000 (UTC)
-X-FDA: 85510645332.02.43EC47C
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7DCA96B05B5
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:42:17 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6289E1A059D
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:42:14 +0000 (UTC)
+X-FDA: 85510648188.15.DC1901F
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 7CF7240003
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:41:04 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JMoveEdF;
-	spf=pass (imf01.hostedemail.com: domain of pr-tracker-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pr-tracker-bot@kernel.org;
+	by imf24.hostedemail.com (Postfix) with ESMTP id 91C98180005
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 17:42:12 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="QpOnr/mZ";
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796492464;
-	b=dFEALIi/3T+gV7wsDmjzVvDhtyCPF75eyxkXHadB/8jGOHTYaq9RHWcinwCtb792NEME7n
-	dABrMI3gQ/mtpi/Ct68uvtKpJLg1Awz9PrreiDVQRyTzzjwGqkicqBjLr+PjFtoMbaCZFJ
-	q+5FSVZVCcZXAQE8LDMLLr1m7YwDWw4=
+	t=1796492532;
+	b=QAAOPnCtEodxd3TOQ7L5OKaI7Mps798oPCPczN4GUHf92n9kiXvyH+l8yQnD6dTXJUG8Kv
+	H+zbfayYJzixCVVULA5kSCPhrim9a/kwCsgotc7HYT933AToitgiKLjPw2sEN8QLJrpkXX
+	F0npsfqvBPGTL3u3boB9GWaUxvbrJ/k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796492464;
+	s=arc-20220608; t=1796492532;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:in-reply-to:
-	 references:references:dkim-signature;
-	bh=CWKrW519CC1E8WGyMLmYHxiDcW9DZcud5q63hn4pRF0=;
-	b=ec6ULUV710Cs7Qd4NCa3yZjvcNaRllpAWmvk16kesnjDh3FJBWqeWfvwZSBk7RlWSCW6mv
-	1eyW8887PrXga2tNPbFe1HiaFoYORiFI1FygeFWIdlQVLpUWda9GmN5O8mEwfb01Dvb4X6
-	eUi8lJW4s1vQ6kCZGi09xWUMyj4Vl+U=
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=jZt9j7SzbzRkX1W4F7ZP2hUOppGOtdSbS9SgDY0VoTw=;
+	b=7WzrBiaMnYvQnLKb9p+D6TCj21v5/Kukv/iIBRaYDesxHt6AX1sy7KcfL+k3Vt+NcPMggM
+	jtfUcVIwXY1eLv5MNfhZJ2n+UAQKUQGFT5V46tUNqDFqTk4zYxZVMPWBMf88r1bAbYxk7U
+	0zAG9n1Bec7We+0PTPlXl291M4qXink=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JMoveEdF;
-	spf=pass (imf01.hostedemail.com: domain of pr-tracker-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pr-tracker-bot@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="QpOnr/mZ";
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 82DDA44FD4;
-	Sat,  5 Dec 2026 17:41:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6615F1F00936;
-	Sat,  5 Dec 2026 17:41:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BF2F8449EE;
+	Sat,  5 Dec 2026 17:42:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED3B01F0092B;
+	Sat,  5 Dec 2026 17:42:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796492463;
-	bh=CWKrW519CC1E8WGyMLmYHxiDcW9DZcud5q63hn4pRF0=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=JMoveEdF8zcRGa5qB/egYr4a2wp7VCJHAOrcdtDZTDINTQyktFb/UWBh2ngWEMfgs
-	 VuWnW/bjFlaviOMleA5AGCj4uR4MUYb7gE20HAXQJmuv56oOL/P0T3NiYAQR5jEEwF
-	 bahNiYphCjjr+5tvbYQI4dMp1Ej7b6Tl8062DPSU09jp4VO1ddXOtPP/s1n5NBqJ5R
-	 DvfYKiuuxN4XDQgJyWbZ43vbuK/M07qKswp1l9io+Fu6VBaaFTDhnQ/et0hbiVwGGS
-	 FGPiXi4GMtPwtxa+tbj8L/4NBFW2GWFndQdJWrblFaesT0NyChqgeg1sOf/RzMs2Mm
-	 +gaE9Pfr8/JeQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59C683808236;
-	Sat,  5 Dec 2026 17:41:03 +0000 (UTC)
-Subject: Re: [GIT PULL] liveupdate: fixes for 7.4-rc6
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261205-fixes-2026-12-05-5c13201dc2e0@rppt>
-References: <20261205-fixes-2026-12-05-5c13201dc2e0@rppt>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261205-fixes-2026-12-05-5c13201dc2e0@rppt>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/fixes-2026-12-05
-X-PR-Tracked-Commit-Id: 5b8a3f8fc1e81bf5ae4c77e8b644a5e6883466a0
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 8e5ca834ee396006ec90fb3b9e404bdb5e3357d7
-Message-Id: <179649246187.2292506.15477838065584955466.pr-tracker-bot@kernel.org>
-Date: Sat, 05 Dec 2026 17:41:01 +0000
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+	s=k20260515; t=1796492531;
+	bh=jZt9j7SzbzRkX1W4F7ZP2hUOppGOtdSbS9SgDY0VoTw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QpOnr/mZw/aPfbU0Bte7Phwtqqw7wClcaB9YK5TLcFnxDej0KzlkaX9YZz3AWeiyf
+	 ae/RQi04HlEKixNVzmfnNqAhHPendRh2OK+7HTf8yFEbx72BAD/RAfbELpdiUmEXmD
+	 NyzvmZwioi4+OXG2ljQHLJ5UFlUyCslZUI39GeJDQOpmL6OgXg8judYNamyu1FM5SO
+	 Au5944oPyXwLtfI45W9d66mRiWTadkzMDp2sU3SEBhc9B2eV21wxpexknxfqrkmLZf
+	 YNWmKLzJjp8s2EgzyUvyp4Zmf1OeF7OQZl1aUzHdIl+DD/9Y8kXZgHvu5tE5MEKEIw
+	 Wt8gHicCKATeg==
+Message-ID: <af628b36-422e-4c06-b5af-cc96fb827556@kernel.org>
+Date: Sat, 5 Dec 2026 18:42:06 +0100
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mm/shmem: don't allocate the replacement folio with
+ the folio locked
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org
+References: <20261205165318.114891-1-azpijr@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261205165318.114891-1-azpijr@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 91C98180005
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 7CF7240003
-X-Stat-Signature: 71rose315bfhaxoc1k45mrpa1shmuer6
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: txdoka481guw19dyyi8bwz3ma5bxs4e4
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1796492464-948854
-X-HE-Meta: U2FsdGVkX18tDM8r9Tq5uK6Tuw6kaWzqPVY8VGXzvTELMuUdQMp2MuEsmLXQB/wZZqxadOBh7pnOLV+PKnbscbk/mkwQ8HTaHa4aWahijYisc8z8uwA9aL0GZkoIcSGITt8Ufal9udVsUXUw3kit+UC8giNHhtxLpD6y41j57SAQk2daqet1C+iH/QRBM/cUFKvzaqerYxkBy1ekv7T6UGIsEWwfuXlzYQMFWv2ee+rwWgYSsH/rG1ATET5+kUmFxkjDgW0nzPjDukFYhABtnie41AVcG5FpIs3kV31Fpd8g03f7MbXBUl+Kwpm1GQFbcBxplxltuoveBGs7uUXpt4G8Rnn0VtTfDJRMZlz7KnR1ZUzFlnkiqTrDqgs8k/nfPqcBrLPdfZxX+cjwuXVC5IjKhx1auXijhbRuabof1ohOmpIiy41TM+5Y8Gv8zRb/1g4B08QrZBWAV9zZTQyTkQh+L4z0BQ7LWaklvjP60D9yMKcYEiFWitimatVYjxmCDB8n1NSQ175JmTFxp696bnH6YzrK/ZYyltttiGxELq0QysMtmrNP74jhIQ8fMXdNFHoFtBEWP7YGfYvkdlow40kVxDo6ZKgMuh/1V4ngNiTkZFB387cJBjv0q6qVQV2kj8WtaebbDCamnh1FXW6nuRwXd2TpzY8D5Z2sVOOscT6hxsPXsNuW3GM3VicshFZOntdWsOyPj/iZDZp6Jq8VVcvt/eI/kIUhqQ/Eziw2SDwz26fpoi+HerZ00J+elT7Zr6y7iycwoWuBc0lq62fIgXWLB9XFjjXmljlon2yDoWUo2ejPDVSJ90HH95BbAuP4SQODOAwN+qm7lZzHH2lu39s96HUlUcBs08FW6XfBogjWLvM/h1mNiMbPUXg+RqBcwf09CxZ1wqYDCFAs+2lLMSFhQTgALbl5FThpYCRdUv6lYhSmK3iKtETgn9nCCMiyXjISDS9/a33ZaJHuExs
- ftBXXXbs
- iKxVyGkTQG9hb7cQ4usgi3yWNkraHHdCxyzZHh+ve9wSw79bn1+LFFkd0ne1wcLX4Pafgg8scEczMLCBEdSRZQF6B7bM8bWrR4dFccr4/pcEsskzWozAE/lUeavodZjGHVOcsaw5TcX4C1YzYlYGpQlqts+cw0rRuEeE8Vr0G5DgWASFeRZWVUzxFWVa0mDwt5OwJ3uNzLlrCCc3aHLloA+25bnbkkN9gSePMXAnmbp79biKX2So+/Ly/RfYjSjjWIpBGbPM2k49FoKBHRJssEKgK3VVQFgeC2g4O7rRewZG6rIiFS3dETDtxfMop434mIUfrENsu9zfCGuk+sqXB595c0Ulc0YVMmFVUlP7kjRdat4s4CsqvomVYxqr822rJKJjehsFOZm0IrM8QTdnaq6sDok5I1QNowdCtWGZuZUDaAPagKAG2JqAlUn7fnZSjTdP4ZP9WACQlVtcYi3Qr8Ox58O+RJ4fgyDu2frT+4UJ3VuWZxH5bzFjsoFk/JwNxMIX/Fejl6NqXxUBoBquOrTfqMwBG8D/e9aim+sXx/wYp23wlyasNokeWBZxainGzOuYcGATD8kUxRVdRzGbyDnYBFKfFJzw3IS4VxGyaQFt1M+x15g7gbATDVsJf7/qHfltjbMN+IIdAwwZG61TagistEcumcXe+Mbr6bIMfFl9S+dN6/dSWW2WUJivWDY1Nlw5UtfYSj/28UgU=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796492532-418547
+X-HE-Meta: U2FsdGVkX1+fbtVtpMbwvCtHjzxwFW+lnHjymgHDONm/9qbBH6q9vFO7xUUOQdebkK4Jaodb0QWXhxzm2xdNx2YFZS3VLon5X03f0MbX3ORVA3QoUgbnoY6lbkTGcDRGdHMDb8j7T3pMbyyeTGeAGqw3zmXiIqB7Mlmlbc9xHX7NomyG33pbX/CIEW78you0Ap3dxCXGWP4duzCg+4lTW2eibh5xIV8wU+7DLdN5Mcz/SQM8UBksUP07lJtCh6rgHjAz85L9E1BRlYdmC7+GAEcD90htGVbW0YHkgQwqCkq3XvecYXYLOVEyGk6RMECcOtuVuUPRLkaff5o1roiSFLejavLdi226qMGZLX1xCSiNkY/ieiHJR1tzZCz6D7HL64e7/d+Vl5gSIAKUG0BUtrgD239tRoRVF02CfguGz/VHFyAIeGYicz2EQvDI3JTvcfmAmc0dt8RRJ41RhY+LiUHGy5hW1cpESqaDrh51IRNZZcnATHZFd7bGi7ISKwHYWR4MzFZGoKS7wXAlNfI3v9Burd38iAKE8CKhDZaa3uPuvPwntX7v7C5m0ysde2yW89QpxkgwO1Ov2PCUW0hA/7FMigQr1JLYo9ScJ3P/ZANWVwmALRPUu+H0aTH6+ErJJ3u373lmZ1b383wKU4TMaqR+1p+vMWMhjqC6Q7koPuKAoJ+G2kXzgP/5f28WmpqGG9yiDQ55IgG4RgQry8CdHbWatV8vaUjULsK1LYJ/aYc4dpeSzlAPeP4Qux9M28VryiaiGLCZurztdzL1pH3KJMrTa0GsaJ8i6VYi3+xkpppLm5zdxJ9hihRRANyAsLF5ZOE2Y5NdCT2BeqKq0mXQuLHP+YFUdjTe0gNmG2MuPgUOYflJ2nd+EuR4FDfSHXIeQViMFKSQLTUw0TNtXBhcJhkUyRu2cI2XpC0r3HCfPIhwXiHNwNPnCSbwiFTctp224AGOCgx9xJwnJSXmW6/
+ QKik0n9w
+ 0nn4Nj+uZO3qJF8uOWwEdgIsBH5YU+ZRMGikgEd/DiOb9CBrL/HhjyExXBEvmX7Rq35X7RtTCQJ5xVHU296PMMr27GArIeemwwb56gAr5SFt9RRVGxyt7S5cCyyqLnxUOrPkWJKXOvvio0FOJbX2rVRnORSOimkvYoQzxGlulX5HZfrH2q/5DadLvc7u35mgWzuyzLlMqFVcMhEKcdViHhh4kCeQmlW+5PnJcZHMmSe4tD4vXN/qGPeVEI1cOk4MwT+kNAuj0NpZUkxW/9DdSfT2HacRFqF5AILalPE+qF4sT9pI9Gzsqsbg6gkc16zXlcTw5KGSwZk8Uj1PsvPp5M5tgo5iY/JKwMwNI7d1DY/wuV7a4UJtjhKNDFcgJxP/Ej1fNt0ruoTfp1hAccwOA5mQchWYJlN5BehtRYGfTXCy0sEIbucgIKV2HH4kk5X0R46deCvbLNZjxEM/398x1lIAXtTOQCuZo/zp1kzhp9vm1mLJFPrgHtFVWwDTtZIIzO3NSRBJo6oN2KqBQSyIbEw3JnQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,18 +141,72 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The pull request you sent on Sat,  5 Dec 2026 11:05:30 +0200:
+On 12/5/26 17:53, Jose A. Perez de Azpillaga wrote:
+> shmem_swapin_folio() allocates the replacement for a swapcache folio in
+> the wrong zone while holding the folio lock, usually with __GFP_FS.
+> 
+> The zone check doesn't need the lock, so allocate the replacement before
+> locking the folio. The folio can't be split in the meantime, since we
+> hold a reference to it.
+> 
+> If the allocation fails, shmem_swapin_folio() still returns -ENOMEM
+> after the swap entry checks.
+> 
+> Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+> Link: https://lore.kernel.org/c45c8b8c-0ccc-4e0e-898f-039f84fe1e56@kernel.org
+> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/fixes-2026-12-05
+Thanks, this looks pretty good :)
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/8e5ca834ee396006ec90fb3b9e404bdb5e3357d7
 
-Thank you!
+> +
+> +static void shmem_replace_folio(struct folio **foliop, struct folio *new)
+> +{
+> +	struct swap_cluster_info *ci;
+> +	struct folio *old = *foliop;
+> +	swp_entry_t entry = old->swap;
+> +	int nr_pages = folio_nr_pages(old);
+
+I assume this could be const.
+
+>  
+>  	folio_ref_add(new, nr_pages);
+>  	folio_copy(new, old);
+> @@ -2427,7 +2427,6 @@ static int shmem_replace_folio(struct folio **foliop, gfp_t gfp,
+>  	 * cache.
+>  	 */
+>  	folio_put_refs(old, nr_pages + 1);
+> -	return error;
+>  }
+>  
+>  static void shmem_set_folio_swapin_error(struct inode *inode, pgoff_t index,
+> @@ -2546,9 +2545,10 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+>  	swp_entry_t swap;
+>  	softleaf_t index_entry;
+>  	struct swap_info_struct *si;
+> -	struct folio *folio = NULL;
+> +	struct folio *folio = NULL, *new = NULL;
+>  	int error, nr_pages, order;
+>  	pgoff_t offset;
+> +	bool replace;
+>  
+>  	VM_BUG_ON(!*foliop || !xa_is_value(*foliop));
+>  	index_entry = radix_to_swp_entry(*foliop);
+> @@ -2637,6 +2637,10 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+>  		index = round_down(index, nr_pages);
+>  	}
+>  
+> +	replace = shmem_should_replace_folio(folio, gfp);
+
+Could we calculate this above and make it const?
+
+I'll wait for Baolin's review before applying :)
+
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Cheers,
+
+David
 
