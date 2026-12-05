@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E11B606A699
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:29:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E6CF606A336
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcZ8pfNV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy7oxP/7
 Received: by kanga.kvack.org (Postfix)
-	id D2EDF6B05D4; Fri,  4 Dec 2026 22:28:03 -0500 (EST)
+	id C933F6B05D6; Fri,  4 Dec 2026 22:28:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D06906B05D5; Fri,  4 Dec 2026 22:28:03 -0500 (EST)
+	id C6A9A6B05D7; Fri,  4 Dec 2026 22:28:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BF6BB6B05D6; Fri,  4 Dec 2026 22:28:03 -0500 (EST)
+	id B0B7C6B05D8; Fri,  4 Dec 2026 22:28:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 796196B05D4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:28:03 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 954D8C020F
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:02 +0000 (UTC)
-X-FDA: 85508495604.23.7C90281
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 0339E6B05D6
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:28:06 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 4CB0BA0282
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:06 +0000 (UTC)
+X-FDA: 85508495772.11.CE32375
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id D3C16C0009
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:00 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RcZ8pfNV;
+	by imf16.hostedemail.com (Postfix) with ESMTP id A8D3518000E
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:28:04 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hy7oxP/7";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796441281;
-	b=GEz29EfUr7dcC7OCBIuB3Cjr/lgOaj6FmjWn0L3zdm2OwSsULO1D+eh0rj4p8lxWm1wbNf
-	0cdO7XeCDq6ZdmbEkhKzGHeN08lbczUli23UbgVwyHYNpmY07/ZKlwCC5CIPmhs9QJtVaB
-	Q7NO9o+xoPbfvfe8IRovtnTok9CxzoE=
+	t=1796441284;
+	b=UBck9btalx4w4CIuYNGECtC0uUcVjV1MKW9Xrol+wUj/FTWQgoQQakA6FnbqhW0wm3XMdh
+	7z/NLELpY4Hc+BxVKyHHKn4H6P2dHYkhSGp2/Dn05KOD/s2gHS9tY5W3SLNHZRgI9mp+RV
+	bgMvCYZTLdL6ZiV7/uWGDswSzBWRExE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796441281;
+	s=arc-20220608; t=1796441284;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cSm+suZbPBf2Hw2+ytyTLP+kZoHIL+xccASSUQ2dFTs=;
-	b=7MS3SAPCaUBeSD2rF9RV1YPgvhVVoosJ6vS9b6bfTO4VqeZBZpfN+5/ft1Wqt0kwu0iSke
-	8BAnrlsD6OxO1ugoLkUmJHhaTHxYLYPMf2iyEqfSXmpHh+VrvFSKeofhnn8DJjXfF5c4kN
-	KWYA4KmfumFLCB/xNndGKnd//EZC0rE=
+	bh=ErhFcMe0IZT1GmTdDiVPKRqdj5C3oZvqqiCo/wSZRrE=;
+	b=LwKYuiIFmNP4V0UX1g4ZVbYkb4AuygwfH61tIEPTPDQwyNIKT7DA1DVp7A91IWVYz7dhpK
+	mzxkGEcUmv9W3rjvtBH1CofIaQvv/ZEJq8gCScbNhSqOk86zUwgxAQjeP1ydwFvKJv0f7r
+	1k7koB0f5mfjTaYSL+7vfYYZIPMCj68=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RcZ8pfNV;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hy7oxP/7";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 2191E45D2D;
-	Sat,  5 Dec 2026 03:28:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0D5291F00A14;
-	Sat,  5 Dec 2026 03:27:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 08FF340316;
+	Sat,  5 Dec 2026 03:28:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1E0021F00A15;
+	Sat,  5 Dec 2026 03:28:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441280;
-	bh=cSm+suZbPBf2Hw2+ytyTLP+kZoHIL+xccASSUQ2dFTs=;
+	s=k20260515; t=1796441283;
+	bh=ErhFcMe0IZT1GmTdDiVPKRqdj5C3oZvqqiCo/wSZRrE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RcZ8pfNVJm+yLfX+xUU6h5PHq/03oH6QuGdHTyQjfO+2SCAILlW5Ng/TtYSfq69LK
-	 36ARBckUT+YqTS4y+Zjzm4bY6wDHE2V98zmwRkoOZRlTYC1zES+XPj+jRDCqGJHzDZ
-	 VRGFqcSLpzsDXfvS9QoMaMjgx83mFdd8eXr4GKMlNwMk6ioJL7Lalx+dZR68jhfFn6
-	 JW9DUZMRAGjgTt9Deh+dvK8Xd33NsPp42LfzGQA/jNeyGQXl9ruBRroS2js+GThuYr
-	 MtBkh8RhObJ2SzHgPe2G7RopWLRpWpw74JM1YEmBSbeqW2z2yefrhehs79k9KXo0dW
-	 /IygEg/Z6vHBg==
+	b=hy7oxP/7n/8v1htuRiE0g+rO1lolQLqeGUYsRTySnUpHdWZ4PmGNXjzWiJJL86IEw
+	 FEdvx5DBJVhlGh4FXYfVD1lueLlFoa3zgubDOt3JvCAvNXy31UeRUzi6q8ZURF8SM0
+	 smfC5SfXmf69J7LIH0YUEaIBGFPsyH48cZtXQj668PupCXDK2YtQtjFdBAJf1QSDqg
+	 4LbRIR2qAKqz0CDjU0qFWrsalT34Yk4K1nmXCOnGQE1yTkL9KQkNoM8YLwNbUn7XpC
+	 0QCGPl8M6v3utYg1xFe1QP/0y5cPiJ4Razhx0gqUW1jMaT+l8DRyNqPGy3U52Ze8ST
+	 YZ7IjbV1kZKhw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 18/28] fork: Support CLONE_INTO_RUN in clone3()
-Date: Sat,  5 Dec 2026 05:26:23 +0200
-Message-ID: <20261205032633.1702772-19-jarkko@kernel.org>
+Subject: [RFC PATCH v10 19/28] fs: Support FSCONFIG_SET_RUN in fsconfig()
+Date: Sat,  5 Dec 2026 05:26:24 +0200
+Message-ID: <20261205032633.1702772-20-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Queue-Id: A8D3518000E
+X-Stat-Signature: zjqe4nmhqe34c7qoe89pspdbjyyhnx1b
 X-Rspam-User:
-X-Rspamd-Queue-Id: D3C16C0009
-X-Stat-Signature: mtn6o5pbymyxx3guy64shgekwesfd1r5
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796441280-572083
-X-HE-Meta: U2FsdGVkX1+dhodEn/vBbmCN36MyUBizY5dHqrFkot4YKmIOsTcAK4XHbVC42LyDzuvzDtlivNw9QhU9c8ZUf+yPJGF2On996RTQ4YMt9jobISMC+I4Bsky3l7A1LF/pN4wgNdECWf4KUkeOe1UMM/Qvz3j0IrS7SXuy9O5wHddSbFRsplw6zLm9vKap6iL+CjVmwp4sDeVAg4/82evMcEGMLrL4vAvNf04nAjXSYgRj89mYay3mcSz2gabBV3bQYijCCnf+hYUAHcE8Y0YK3UNQnr16ThaTF5J7Fmjaanh5PAFRYJSElLYGLwS6rfwoLwwQD36xBnUZaWn8RYVt+PMIe0FgQ0LxY3c6TGL/yTXLgDYkX50zQ5g+yY+6HxmWKhdXBIX/jlHg2OwcpYCuUWe/yvPXs7CJGK1PBKDsY14ru/Q90hQEdytDz2pmjisP2Lu4RHDDypaKyNWueeBFvfJxXQKhFnesn6BvP5BbJWbO0VFm8JfxXU86vB8He48sOsx1JZCsSqUyLRO2duMbTb+esacB+VwlRy+B09IFGl2f2Lck2WchIr3mgU8EEbaSAstP7eO5QwfRZ29PWsfLaryAu7NTgpYZPFPGZLM1e51H9ws3SrXTMFhSPLcQyPwgcNPKuEjasnetuLRJSuTppfy6VN5kXo7SbBYxriJ1zQ/a78YJnwg5TnLxTn8KUcLaYKRj4blD51k5md4GdBYj1LsOKDy22jUbNlR0TdSzn0IVQ5h3Rej09qEcce6/K8YLFy509RUiUwoXu8j0hnYMt8tgX8Qa3J/h6j5cQ15ZdQ2TFG6mXkOfLOoI87iH8jJSxWcYOun1ME1JgvDR9hCZ82utbGS3jVps0j6rgIO0IV8fE7VOwum4b1QSZ8eQ7VK/VueYt7ly/MEUa+bkuEMJ9lITgEM7hZcRXD6yN1uDFsT4zJ+lNH8j846f2pPB1vPqTwOZRDmJYPLgc3bFJpA
- vLmd4ETn
- ckmQo1ZYfTYlix2yQoeQBe1BiF1KG45j1Pm59exvWcoKbCfPq0uuHtikD1S2OM4W2f96opni88Xg9EB7d3VuLFuFzJGHbvdCW6cI1lNxUDnX3628DJLbzGSQPMSs6BeaFUsWjbceERtAKhPojWYLzYX8gxG0Xoygu97v3tMBxmmRW/5W39Iku2ubO6kXicfNG85jKYN1IXRx6e7dKf8NLtnFFX/kNwBc8+AiqKVqUm3Utvls2lblpbKnSlrKZX8yPoRp8HSfqxxjytWT4Com/RxmcoudfdWdRFACqhLkpYcOgsPQ+UtPXNJ8AFA+9l9K9PcwWDc0SslnWP0XLcIWyS9huIwGaY/YahPt8Vw4rLvHfcYVuuLHdtQHflhkzUEPXEfVUIOGhC0vzTWzbpv3aqtesmqU+sD5l9g5aam0uZWIUHnR4TfYnWXEZlc6tqPVI7qISCE9vrRfRDVDdW0CeLmk4OGQubisPTLLQTvyICCSZWk3VUwma44Y4sHHURx81Xm0qnucimTYzAXJztepJTc0v6KkO01ym7nDT4awucWBioIwu9msm0jpQL/cRTyxdkLQohwS+dBaLFoUFchnNF86cUL2ObRPds9k7Xb+ggQjI2WZCmuCtT0nx5Q==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796441284-863493
+X-HE-Meta: U2FsdGVkX19y9OvSwZNPyt9iMTK0gZu/i1op6mWG7rA82VHfG+Z1dEQMmoGkh+EO0bhMkA4JTn2Lo6HC7d8WoHiWi7Od0i7mfJxJgM+f4+UqNVawh87GVXgqEpP0FfYLQezvmFy3FPpfHCHLF4RIKkn34Skfp9uN1HDn/kvUDiaAVOriAn0jO6ZAnWLU3CqagdhWXmcaTSdBSQYAe1GjIWq4/2e//JY5GzOouDjVbHbAS8yOKPYenhL5ccG8Octcq8/7us0PS+FzM1NIGeuFkTkZGpLSN43T1F/2UMWVj4PdpiS3cugpx8SAfzN1sV0lWE7Ds3BJ1AynrDwX8fAGHJ7XSIDttm7U8aL5dS2bYXB66vn7+zXJ+Z1DpzATebJFY066wHWCSR2NxQOe3OPYUpSP7BJQNOo3EGde1GtIOF4z5MQUzQ0sSasI6J/Ojggte445Fv4J16hVJGAc7Cq+OwJBxvsO6eTp0V/xDP87TniCzhqqB0Rlsi2ZPTHYyfj9dTyysPySq8UhsNB4SkCbSSSufEOjqMgTsojciSC4kaHi4MQQs02lyTEBhTlZkzV4lPYetOC9gmnjIAlC4s1bXyN8yFuD6VKAmvlIvjD7DdEmdnOMvdoJiBe84jyJOgP/ePmhzn2sHMiwB+JgEU6Te63IS3LYo7k+XV06DGnh8f3PNCkEtTW7sMPWV5zNK9z+PD9I9Yu9BPrre6yz0zVRTJv07b98otPMT4E7crYgXBtri8YBtS97uaDmnTW89ivU55Th3T0UdFUTE03meoCaDgjoCaXVn/ynvJM/SFR84kwBPCGKF0bGY9stUMzFYxQNT96qsoi089kxev6z7g53ovZzoMOYAFvYLFMsFRD+ELPqh6hCe9ZX3nuct0JXkT7dZZMDhWgV3+NPE6KYamd54ufd6ZyGAyJmFvEtHXVe9nzBIq75sKEahDV+z7r4QeUl0mc6k/XUllS6TeysT8A
+ 3QI2PFIV
+ x7Twb3+nUbJ7+xRx5I7o4wB9aHy6RBd7uby8mBRe73C5JSGkjii5EKkCMbtMHgWjxnAyiAbYBYksPTQwrqVoEzksP4iW2hKeB3tXlBetGcrUrOdml7z5pWxtoRfsQx3S4f61tbhK/fOowMOGy5nVbvPPuLOhA1/uEHotwZl2APJY4GNQxFCqOkxmnRyDF25/LzFL9ndttSl6ieD6SO6QuY+QoPxnUYjTb7ujGDI2sXZoVJ0QCP9o9NqxAMQ+VbOYcBe3uKD+lbmVXOZ4N4SYVOHDTqaAaFZya4otsSuPgXb6l/pl+ED5aXQshXp4lS8tvfs7o1l8vx4oUGq5/LcvtqeDcNdeGZA5vQQ5VByMtM2h3lWs51kDMe1p+QanffynxX0X+R3w6ebBSbdb7nyS9QKXEmsZxMUfTb6H+ghu8GpFYM1cmej+znO12EgONi+if84Ffom5GqN2FDpopYC3XUtlTzJGSp7jNQ2LlV/HtEYQIC7nIN5mI2V0wEGzGkcOurF406hxNAqakDE9wcp2ix/nvZoRx9JqueGPF/xCeVjMnyJDtBD6fRwEfrR08keqQragMZWbP/9yo7SKIKafxj0P+2Am6oVuBtjT8pKOG38XSMZnDhNK8D6p2Og==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,715 +167,643 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-safely mutate process-wide filesystem state in place before spawning a
-child into a target namespace set.
+fsopen() and fsmount() gate on CAP_SYS_ADMIN in the caller's current
+mount namespace and initialize filesystem contexts from current's user
+and network namespaces, preventing an unprivileged external manager from
+creating superblocks and detached mounts for an unentered run.
 
-Add CLONE_INTO_RUN and struct clone_args.runfd
-(CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-whose root mount has been installed. Transition the run from
-RUNFD_INIT through RUNFD_FORKING to RUNFD_RUNNING for the first
-process so it becomes PID 1, serialize concurrent entrants on waitq
-until bootstrap resolves, and admit subsequent callers into the running
-PID namespace until teardown begins.
-
-Derive child credentials from current, require CAP_SYS_ADMIN and
-CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-namespace, preserve caller umask, reset dumpability when exec_state
-originates outside the target user namespace, commit time namespace vvar
-mappings after copy_process() succeeds, and look up the live mount
-namespace root. Restrict companion flags to CLONE_VFORK, CLONE_PIDFD,
-CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP, CLONE_CLEAR_SIGHAND,
-CLONE_INTO_CGROUP, and CLONE_NNP.
+Add FSCONFIG_SET_RUN and the ->set_run() fs_context operation
+so callers holding CAP_SYS_ADMIN in the target run's user namespace
+can bind a newly opened fs_context to that run once before offering
+parameters. Gate run context binding on explicit FS_RUN_MOUNT
+opt-in (or FS_USERNS_DELEGATABLE), mark tmpfs, ramfs, and devpts with
+FS_RUN_MOUNT, refresh fc->cred when FSCONFIG_SET_RUN
+authorizes and initializes the context, and keep devpts pty_reserve
+restricted to host mounts.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/cred.h       |   4 +-
- include/linux/nsproxy.h    |   4 +-
- include/linux/runfd.h      |  15 +++
- include/linux/sched/task.h |   6 ++
- include/uapi/linux/sched.h |   5 +
- kernel/cred.c              |  20 +++-
- kernel/fork.c              |  83 ++++++++++++++--
- kernel/nsproxy.c           |   9 +-
- kernel/runfd.c             | 188 ++++++++++++++++++++++++++++++++++++-
- 9 files changed, 318 insertions(+), 16 deletions(-)
+ Documentation/filesystems/mount_api.rst |  35 ++++++-
+ fs/devpts/inode.c                       |   8 +-
+ fs/filesystems.c                        |  15 +++
+ fs/fs_context.c                         |  21 +++-
+ fs/fsopen.c                             | 131 ++++++++++++++++++++++--
+ fs/internal.h                           |   6 ++
+ fs/namespace.c                          |  18 +++-
+ fs/ramfs/inode.c                        |   2 +-
+ include/linux/fs.h                      |   1 +
+ include/linux/fs_context.h              |   6 ++
+ include/uapi/linux/mount.h              |   1 +
+ mm/shmem.c                              |   5 +-
+ 12 files changed, 230 insertions(+), 19 deletions(-)
 
-diff --git a/include/linux/cred.h b/include/linux/cred.h
-index 49c26af37349..f22041306884 100644
---- a/include/linux/cred.h
-+++ b/include/linux/cred.h
-@@ -19,6 +19,7 @@
- 
- struct cred;
- struct inode;
-+struct run;
- 
- extern struct task_struct init_task;
- 
-@@ -152,7 +153,8 @@ struct cred {
- 
- extern void __put_cred(struct cred *);
- extern void exit_creds(struct task_struct *);
--extern int copy_creds(struct task_struct *, u64);
-+int copy_creds(struct task_struct *tsk, u64 clone_flags,
-+	       struct run *run);
- extern const struct cred *get_task_cred(struct task_struct *);
- extern struct cred *cred_alloc_blank(void);
- extern struct cred *prepare_creds(void);
-diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
-index d611c40cb4ce..7cee992e22ad 100644
---- a/include/linux/nsproxy.h
-+++ b/include/linux/nsproxy.h
-@@ -12,6 +12,7 @@ struct ipc_namespace;
- struct pid_namespace;
- struct cgroup_namespace;
- struct fs_struct;
-+struct run;
- struct user_namespace;
- 
- /*
-@@ -96,7 +97,8 @@ static inline struct cred *nsset_cred(struct nsset *set)
- struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
- 				      struct user_namespace *user_ns,
- 				      struct fs_struct *new_fs);
--int copy_namespaces(u64 flags, struct task_struct *tsk);
-+int copy_namespaces(u64 flags, struct task_struct *tsk,
-+		    struct run *run);
- void switch_cred_namespaces(const struct cred *old, const struct cred *new);
- void exit_nsproxy_namespaces(struct task_struct *tsk);
- void get_cred_namespaces(struct task_struct *tsk);
-diff --git a/include/linux/runfd.h b/include/linux/runfd.h
-index b22790fdefd9..7ee0edf383b0 100644
---- a/include/linux/runfd.h
-+++ b/include/linux/runfd.h
-@@ -16,6 +16,7 @@
- #define RUNFD_ALL_FLAGS	RUNFD_AUTOKILL
- 
- struct file;
-+struct kernel_clone_args;
- struct nsproxy;
- struct pid;
- struct pid_namespace;
-@@ -82,6 +83,9 @@ long runfd_waitid(int upid, struct waitid_info *infop, int options,
- 		  struct rusage *ru);
- int runfd_send_signal(struct file *file, int sig,
- 		      struct siginfo __user *info, unsigned int flags);
-+int runfd_prepare_fork(struct kernel_clone_args *args);
-+int runfd_finish_fork(struct kernel_clone_args *args,
-+		      struct task_struct *p);
- #else
- static inline void runfd_put(struct run *c)
- {
-@@ -113,6 +117,17 @@ static inline int runfd_send_signal(struct file *file, int sig,
- {
- 	return -EBADF;
- }
-+
-+static inline int runfd_prepare_fork(struct kernel_clone_args *args)
-+{
-+	return -EINVAL;
-+}
-+
-+static inline int runfd_finish_fork(struct kernel_clone_args *args,
-+				    struct task_struct *p)
-+{
-+	return 0;
-+}
- #endif /* CONFIG_RUNFD */
- 
- #endif /* _LINUX_RUNFD_H */
-diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
-index 90ed5bc3c7af..0c7bec5606cd 100644
---- a/include/linux/sched/task.h
-+++ b/include/linux/sched/task.h
-@@ -16,6 +16,8 @@ struct task_struct;
- struct rusage;
- union thread_union;
- struct css_set;
-+struct file;
-+struct run;
- 
- /* All the bits taken by the old clone syscall. */
- #define CLONE_LEGACY_FLAGS 0xffffffffULL
-@@ -39,11 +41,15 @@ struct kernel_clone_args {
- 	/* Number of elements in *set_tid */
- 	size_t set_tid_size;
- 	int cgroup;
-+	int run_fd;
- 	int idle;
- 	int (*fn)(void *);
- 	void *fn_arg;
- 	struct cgroup *cgrp;
- 	struct css_set *cset;
-+	struct file *run_file;
-+	struct run *run;
-+	bool run_bootstrapping;
- 	unsigned int kill_seq;
- };
- 
-diff --git a/include/uapi/linux/sched.h b/include/uapi/linux/sched.h
-index 19ffeba89428..18046543baf1 100644
---- a/include/uapi/linux/sched.h
-+++ b/include/uapi/linux/sched.h
-@@ -40,6 +40,7 @@
- #define CLONE_NNP		(1ULL << 35) /* Set no_new_privs on child. */
- #define CLONE_PIDFD_AUTOKILL	(1ULL << 36) /* Kill child when clone pidfd closes. */
- #define CLONE_EMPTY_MNTNS	(1ULL << 37) /* Create an empty mount namespace. */
-+#define CLONE_INTO_RUN		(1ULL << 38) /* Clone into a run. */
- 
- /*
-  * cloning flags intersect with CSIGNAL so can be used with unshare and clone3
-@@ -94,6 +95,8 @@
-  *                kernel's limit of nested PID namespaces.
-  * @cgroup:       If CLONE_INTO_CGROUP is specified set this to
-  *                a file descriptor for the cgroup.
-+ * @runfd:        If CLONE_INTO_RUN is specified set this to
-+ *                a file descriptor for the run.
-  *
-  * The structure is versioned by size and thus extensible.
-  * New struct members must go at the end of the struct and
-@@ -111,12 +114,14 @@ struct clone_args {
- 	__aligned_u64 set_tid;
- 	__aligned_u64 set_tid_size;
- 	__aligned_u64 cgroup;
-+	__aligned_u64 runfd;
- };
- #endif
- 
- #define CLONE_ARGS_SIZE_VER0 64 /* sizeof first published struct */
- #define CLONE_ARGS_SIZE_VER1 80 /* sizeof second published struct */
- #define CLONE_ARGS_SIZE_VER2 88 /* sizeof third published struct */
-+#define CLONE_ARGS_SIZE_VER3 96 /* sizeof fourth published struct */
- 
- /*
-  * Scheduling policies
-diff --git a/kernel/cred.c b/kernel/cred.c
-index d01df40a9a38..a5a17cab9a96 100644
---- a/kernel/cred.c
-+++ b/kernel/cred.c
-@@ -12,13 +12,16 @@
- #include <linux/slab.h>
- #include <linux/sched.h>
- #include <linux/sched/coredump.h>
-+#include <linux/sched/exec_state.h>
- #include <linux/key.h>
- #include <linux/keyctl.h>
- #include <linux/init_task.h>
-+#include <linux/runfd.h>
- #include <linux/security.h>
- #include <linux/binfmts.h>
- #include <linux/cn_proc.h>
- #include <linux/uidgid.h>
-+#include <linux/user_namespace.h>
- 
- #if 0
- #define kdebug(FMT, ...)						\
-@@ -260,7 +263,8 @@ struct cred *prepare_exec_creds(void)
-  * The new process gets the current process's subjective credentials as its
-  * objective and subjective credentials
-  */
--int copy_creds(struct task_struct *p, u64 clone_flags)
-+int copy_creds(struct task_struct *p, u64 clone_flags,
-+	       struct run *run)
- {
- 	struct cred *new;
- 	int ret;
-@@ -287,6 +291,20 @@ int copy_creds(struct task_struct *p, u64 clone_flags)
- 	if (!new)
- 		return -ENOMEM;
- 
-+	if (run) {
-+		struct task_exec_state *exec_state;
-+
-+		if (new->user_ns != run->user_ns) {
-+			ret = install_user_ns_cred(new, run->user_ns);
-+			if (ret < 0)
-+				goto error_put;
-+		}
-+		exec_state = rcu_dereference_protected(p->exec_state, true);
-+		if (exec_state->user_ns != run->user_ns)
-+			WRITE_ONCE(exec_state->dumpable,
-+				   READ_ONCE(suid_dumpable));
-+	}
-+
- 	if (clone_flags & CLONE_NEWUSER) {
- 		ret = create_user_ns(new);
- 		if (ret < 0)
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 46032e74e629..8298a3bdff73 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -65,6 +65,7 @@
- #include <linux/rcupdate.h>
- #include <linux/ptrace.h>
- #include <linux/mount.h>
-+#include <linux/mnt_namespace.h>
- #include <linux/audit.h>
- #include <linux/memcontrol.h>
- #include <linux/ftrace.h>
-@@ -1600,7 +1601,7 @@ static int copy_exec_state(u64 clone_flags, struct task_struct *tsk)
- 	struct task_exec_state *exec_state;
- 
- 	/* CLONE_VM siblings refcount-share the parent's exec_state. */
--	if (clone_flags & CLONE_VM) {
-+	if ((clone_flags & (CLONE_VM | CLONE_INTO_RUN)) == CLONE_VM) {
- 		exec_state = rcu_dereference_protected(current->exec_state, true);
- 		refcount_inc(&exec_state->count);
- 		rcu_assign_pointer(tsk->exec_state, exec_state);
-@@ -1617,7 +1618,7 @@ enum copy_fs_flags_t {
- };
- 
- static int copy_fs(u64 clone_flags, struct task_struct *tsk,
--		   enum copy_fs_flags_t flags)
-+		   enum copy_fs_flags_t flags, struct run *run)
- {
- 	struct fs_struct *fs;
- 
-@@ -1633,7 +1634,7 @@ static int copy_fs(u64 clone_flags, struct task_struct *tsk,
- 		if (current->nsproxy->mnt_ns != &init_mnt_ns)
- 			return -EINVAL;
- 		fs = userspace_init_fs;
--	} else if (flags & COPY_FS_IDLE) {
-+	} else if (flags & COPY_FS_IDLE || run) {
- 		fs = &init_fs;
- 	} else {
- 		fs = current->fs;
-@@ -1655,6 +1656,21 @@ static int copy_fs(u64 clone_flags, struct task_struct *tsk,
- 	tsk->real_fs = tsk->fs = copy_fs_struct(fs);
- 	if (!tsk->fs)
- 		return -ENOMEM;
-+	if (run) {
-+		struct path root __free(path_put) = {};
-+		int err;
-+
-+		err = mnt_ns_get_root(run->ns->mnt_ns, &root);
-+		if (err) {
-+			free_fs_struct(tsk->fs);
-+			tsk->real_fs = NULL;
-+			tsk->fs = NULL;
-+			return err;
-+		}
-+		tsk->fs->umask = READ_ONCE(current->fs->umask);
-+		set_fs_root(tsk->fs, &root);
-+		set_fs_pwd(tsk->fs, &root);
-+	}
- 	return 0;
- }
- 
-@@ -2003,6 +2019,17 @@ static bool need_futex_hash_allocate_default(u64 clone_flags)
- 	return clone_flags & CLONE_VM;
- }
- 
-+static bool pid_ns_is_adding(const struct pid *pid)
-+{
-+	int i;
-+
-+	for (i = pid->level; i >= 0; i--) {
-+		if (unlikely(!(pid->numbers[i].ns->pid_allocated & PIDNS_ADDING)))
-+			return false;
-+	}
-+	return true;
-+}
-+
- /*
-  * This creates a new process as a copy of the old one,
-  * but does not actually start it yet.
-@@ -2170,7 +2197,7 @@ __latent_entropy struct task_struct *copy_process(
- #ifdef CONFIG_PROVE_LOCKING
- 	DEBUG_LOCKS_WARN_ON(!p->softirqs_enabled);
- #endif
--	retval = copy_creds(p, clone_flags);
-+	retval = copy_creds(p, clone_flags, args->run);
- 	if (retval < 0)
- 		goto bad_fork_free;
- 
-@@ -2301,7 +2328,7 @@ __latent_entropy struct task_struct *copy_process(
- 		goto bad_fork_cleanup_semundo;
- 	retval = copy_fs(clone_flags, p,
- 			 (args->umh ? COPY_FS_UMH : 0) |
--			 (args->idle ? COPY_FS_IDLE : 0));
-+			 (args->idle ? COPY_FS_IDLE : 0), args->run);
- 	if (retval)
- 		goto bad_fork_cleanup_semundo;
- 	retval = copy_sighand(clone_flags, p);
-@@ -2316,7 +2343,7 @@ __latent_entropy struct task_struct *copy_process(
- 	retval = user_events_fork(p, clone_flags);
- 	if (retval)
- 		goto bad_fork_cleanup_mm;
--	retval = copy_namespaces(clone_flags, p);
-+	retval = copy_namespaces(clone_flags, p, args->run);
- 	if (retval)
- 		goto bad_fork_cleanup_user_events;
- 	retval = copy_io(clone_flags, p);
-@@ -2492,11 +2519,16 @@ __latent_entropy struct task_struct *copy_process(
- 	 * child missed SIGKILL.  If current is not in the same namespace,
- 	 * we can't rely on fatal_signal_pending() below.
- 	 */
--	if (unlikely(!(ns_of_pid(pid)->pid_allocated & PIDNS_ADDING))) {
-+	if (unlikely(!pid_ns_is_adding(pid))) {
- 		retval = -ENOMEM;
- 		goto bad_fork_core_free;
- 	}
- 
-+	if (unlikely(args->run_bootstrapping && !is_child_reaper(pid))) {
-+		retval = -EBUSY;
-+		goto bad_fork_core_free;
-+	}
-+
- 	/* Let kill terminate clone/fork in the middle */
- 	if (fatal_signal_pending(current)) {
- 		retval = -EINTR;
-@@ -2573,7 +2605,7 @@ __latent_entropy struct task_struct *copy_process(
- 	write_unlock_irq(&tasklist_lock);
- 
- 	if (likely(p->pid) && thread_group_leader(p))
--		runfd_copy(pid, NULL);
-+		runfd_copy(pid, args->run);
- 
- 	if (pidfile)
- 		fd_install(pidfd, pidfile);
-@@ -2780,6 +2812,13 @@ pid_t kernel_clone(struct kernel_clone_args *args)
- 	if (!valid_signal(args->exit_signal))
- 		return -EINVAL;
- 
-+	if (unlikely(clone_flags & CLONE_INTO_RUN)) {
-+		int err = runfd_prepare_fork(args);
-+
-+		if (err)
-+			return err;
-+	}
-+
- 	/*
- 	 * Determine whether and which event to report to ptracer.  When
- 	 * called from kernel_thread or CLONE_UNTRACED is explicitly
-@@ -2801,6 +2840,13 @@ pid_t kernel_clone(struct kernel_clone_args *args)
- 	p = copy_process(NULL, trace, NUMA_NO_NODE, args);
- 	add_latent_entropy();
- 
-+	if (unlikely(clone_flags & CLONE_INTO_RUN)) {
-+		int err = runfd_finish_fork(args, p);
-+
-+		if (err)
-+			return err;
-+	}
-+
- 	if (IS_ERR(p))
- 		return PTR_ERR(p);
- 
-@@ -2958,7 +3004,9 @@ static noinline int copy_clone_args_from_user(struct kernel_clone_args *kargs,
- 		     CLONE_ARGS_SIZE_VER1);
- 	BUILD_BUG_ON(offsetofend(struct clone_args, cgroup) !=
- 		     CLONE_ARGS_SIZE_VER2);
--	BUILD_BUG_ON(sizeof(struct clone_args) != CLONE_ARGS_SIZE_VER2);
-+	BUILD_BUG_ON(offsetofend(struct clone_args, runfd) !=
-+		     CLONE_ARGS_SIZE_VER3);
-+	BUILD_BUG_ON(sizeof(struct clone_args) != CLONE_ARGS_SIZE_VER3);
- 
- 	if (unlikely(usize > PAGE_SIZE))
- 		return -E2BIG;
-@@ -2988,6 +3036,10 @@ static noinline int copy_clone_args_from_user(struct kernel_clone_args *kargs,
- 	    (args.cgroup > INT_MAX || usize < CLONE_ARGS_SIZE_VER2))
- 		return -EINVAL;
- 
-+	if ((args.flags & CLONE_INTO_RUN) &&
-+	    (args.runfd > INT_MAX || usize < CLONE_ARGS_SIZE_VER3))
-+		return -EINVAL;
-+
- 	*kargs = (struct kernel_clone_args){
- 		.flags		= args.flags,
- 		.pidfd		= u64_to_user_ptr(args.pidfd),
-@@ -2999,6 +3051,7 @@ static noinline int copy_clone_args_from_user(struct kernel_clone_args *kargs,
- 		.tls		= args.tls,
- 		.set_tid_size	= args.set_tid_size,
- 		.cgroup		= args.cgroup,
-+		.run_fd		= args.runfd,
+diff --git a/Documentation/filesystems/mount_api.rst b/Documentation/filesystems/mount_api.rst
+index e8b94357b4df..3b597f727d23 100644
+--- a/Documentation/filesystems/mount_api.rst
++++ b/Documentation/filesystems/mount_api.rst
+@@ -80,6 +80,7 @@ context.  This is represented by the fs_context structure::
+ 		unsigned int		sb_flags_mask;
+ 		unsigned int		s_iflags;
+ 		enum fs_context_purpose	purpose:8;
++		bool			run_bound:1;
+ 		...
  	};
  
- 	if (args.set_tid &&
-@@ -3039,13 +3092,19 @@ static inline bool clone3_stack_valid(struct kernel_clone_args *kargs)
- 	return true;
+@@ -123,7 +124,8 @@ The fs_context fields are as follows:
+      There are a subset of the namespaces in use by the invoking process.  They
+      retain references on each namespace.  The subscribed namespaces may be
+      replaced by the filesystem to reflect other sources, such as the parent
+-     mount superblock on an automount.
++     mount superblock on an automount, or to the target run's
++     namespaces when bound via FSCONFIG_SET_RUN.
+ 
+    * ::
+ 
+@@ -186,6 +188,15 @@ The fs_context fields are as follows:
+ 	FS_CONTEXT_FOR_RECONFIGURE	Change an existing mount
+ 	==========================	======================================
+ 
++   * ::
++
++       bool run_bound:1
++
++     Set when the filesystem context has been bound to a target run via
++     FSCONFIG_SET_RUN.  Filesystems may inspect this flag (for example in
++     ->init_fs_context() or ->parse_param()) to distinguish run-delegated
++     mounts from host mounts.
++
+ The mount context is created by calling vfs_new_fs_context() or
+ vfs_dup_fs_context() and is destroyed with put_fs_context().  Note that the
+ structure is not refcounted.
+@@ -214,6 +225,8 @@ The filesystem context points to a table of operations::
+ 		int (*parse_param)(struct fs_context *fc,
+ 				   struct fs_parameter *param);
+ 		int (*parse_monolithic)(struct fs_context *fc, void *data);
++		int (*set_run)(struct fs_context *fc,
++				   struct run *run);
+ 		int (*get_tree)(struct fs_context *fc);
+ 		int (*reconfigure)(struct fs_context *fc);
+ 	};
+@@ -272,6 +285,26 @@ manage the filesystem context.  They are as follows:
+      finds it's the standard key-val list then it may pass it off to
+      generic_parse_monolithic().
+ 
++   * ::
++
++	int (*set_run)(struct fs_context *fc,
++			   struct run *run);
++
++     Called by FSCONFIG_SET_RUN after updating fc->user_ns, fc->net_ns,
++     and fc->cred, setting fc->run_bound, and re-running
++     ->init_fs_context().  Filesystems opting into FS_RUN_MOUNT (or
++     FS_USERNS_DELEGATABLE) that capture additional namespaces from current in
++     ->init_fs_context() (such as PID or IPC namespaces) can implement this
++     operation to rebind their private context to the target run's
++     namespaces.  It may update fc->user_ns (for example to a shared
++     namespace's owning user namespace), in which case the caller must hold
++     CAP_SYS_ADMIN in fc->user_ns or the bind fails with -EPERM.  When
++     ->set_run is NULL, fc->user_ns must equal run->user_ns after
++     ->init_fs_context() or the bind fails with -EOPNOTSUPP.
++
++     On success it should return 0.  In the case of an error, it should return
++     a negative error code and the context transitions to FS_CONTEXT_FAILED.
++
+    * ::
+ 
+ 	int (*get_tree)(struct fs_context *fc);
+diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
+index bd1e8eb26edb..814eed794da7 100644
+--- a/fs/devpts/inode.c
++++ b/fs/devpts/inode.c
+@@ -231,10 +231,14 @@ static int devpts_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 
+ 	switch (opt) {
+ 	case Opt_uid:
++		if (!kuid_has_mapping(fc->user_ns, result.uid))
++			return invalf(fc, "Invalid uid");
+ 		opts->uid = result.uid;
+ 		opts->setuid = 1;
+ 		break;
+ 	case Opt_gid:
++		if (!kgid_has_mapping(fc->user_ns, result.gid))
++			return invalf(fc, "Invalid gid");
+ 		opts->gid = result.gid;
+ 		opts->setgid = 1;
+ 		break;
+@@ -434,6 +438,8 @@ static int devpts_init_fs_context(struct fs_context *fc)
+ 	fsi->mount_opts.max     = NR_UNIX98_PTY_MAX;
+ 
+ 	if (fc->purpose == FS_CONTEXT_FOR_MOUNT &&
++	    !fc->run_bound &&
++	    fc->user_ns == &init_user_ns &&
+ 	    current->nsproxy->mnt_ns == init_task.nsproxy->mnt_ns)
+ 		fsi->mount_opts.reserve = true;
+ 
+@@ -457,7 +463,7 @@ static struct file_system_type devpts_fs_type = {
+ 	.init_fs_context = devpts_init_fs_context,
+ 	.parameters	= devpts_param_specs,
+ 	.kill_sb	= devpts_kill_sb,
+-	.fs_flags	= FS_USERNS_MOUNT,
++	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT,
+ };
+ 
+ /*
+diff --git a/fs/filesystems.c b/fs/filesystems.c
+index 3083d904df9b..9429844bf6bf 100644
+--- a/fs/filesystems.c
++++ b/fs/filesystems.c
+@@ -18,6 +18,7 @@
+ #include <linux/uaccess.h>
+ #include <linux/fs_parser.h>
+ #include <linux/rculist.h>
++#include "internal.h"
+ 
+ /*
+  * Read-mostly filesystem drivers list.
+@@ -390,6 +391,20 @@ static struct file_system_type *__get_fs_type(const char *name, int len)
+ 	return fs;
  }
  
-+#define CLONE_INTO_RUN_FLAGS \
-+	(CLONE_INTO_RUN | CLONE_VFORK | CLONE_PIDFD | \
-+	 CLONE_CLEAR_SIGHAND | CLONE_INTO_CGROUP | CLONE_AUTOREAP | \
-+	 CLONE_NNP | CLONE_PIDFD_AUTOKILL)
++struct file_system_type *get_fs_type_noload(const char *name)
++{
++	struct file_system_type *fs;
++	const char *dot = strchr(name, '.');
++	int len = dot ? dot - name : strlen(name);
 +
- static bool clone3_args_valid(struct kernel_clone_args *kargs)
- {
- 	/* Verify that no unknown flags are passed along. */
- 	if (kargs->flags &
- 	    ~(CLONE_LEGACY_FLAGS | CLONE_CLEAR_SIGHAND |
- 	      CLONE_INTO_CGROUP | CLONE_AUTOREAP | CLONE_NNP |
--	      CLONE_PIDFD_AUTOKILL | CLONE_EMPTY_MNTNS))
-+	      CLONE_PIDFD_AUTOKILL | CLONE_EMPTY_MNTNS |
-+	      CLONE_INTO_RUN))
- 		return false;
- 
- 	/*
-@@ -3063,6 +3122,10 @@ static bool clone3_args_valid(struct kernel_clone_args *kargs)
- 	    kargs->exit_signal)
- 		return false;
- 
-+	if ((kargs->flags & CLONE_INTO_RUN) &&
-+	    (kargs->flags & ~CLONE_INTO_RUN_FLAGS))
-+		return false;
-+
- 	if (!clone3_stack_valid(kargs))
- 		return false;
- 
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 3c4161515c3c..38679ba27cad 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -11,6 +11,7 @@
- 
- #include <linux/slab.h>
- #include <linux/export.h>
-+#include <linux/runfd.h>
- #include <linux/nsproxy.h>
- #include <linux/ns/ns_common_types.h>
- #include <linux/init_task.h>
-@@ -166,12 +167,18 @@ struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
-  * called from clone.  This now handles copy for nsproxy and all
-  * namespaces therein.
-  */
--int copy_namespaces(u64 flags, struct task_struct *tsk)
-+int copy_namespaces(u64 flags, struct task_struct *tsk,
-+		    struct run *run)
- {
- 	struct nsproxy *old_ns = tsk->nsproxy;
- 	struct user_namespace *user_ns = task_cred_xxx(tsk, user_ns);
- 	struct nsproxy *new_ns;
- 
-+	if (run) {
-+		get_nsproxy(run->ns);
-+		tsk->nsproxy = run->ns;
-+		return 0;
++	fs = __get_fs_type(name, len);
++	if (dot && fs && !(fs->fs_flags & FS_HAS_SUBTYPE)) {
++		put_filesystem(fs);
++		fs = NULL;
 +	}
- 	if (likely(!(flags & (CLONE_NS_ALL & ~CLONE_NEWUSER)))) {
- 		if ((flags & CLONE_VM) ||
- 		    likely(old_ns->time_ns_for_children == old_ns->time_ns)) {
-diff --git a/kernel/runfd.c b/kernel/runfd.c
-index 81ce523c79c6..6296b2eab12f 100644
---- a/kernel/runfd.c
-+++ b/kernel/runfd.c
-@@ -19,6 +19,7 @@
- #include <linux/file.h>
- #include <linux/freezer.h>
- #include <linux/fs.h>
-+#include <linux/fs_struct.h>
++	return fs;
++}
++
+ struct file_system_type *get_fs_type(const char *name)
+ {
+ 	struct file_system_type *fs;
+diff --git a/fs/fs_context.c b/fs/fs_context.c
+index a50584df97be..cd004750b99c 100644
+--- a/fs/fs_context.c
++++ b/fs/fs_context.c
+@@ -249,6 +249,7 @@ EXPORT_SYMBOL(generic_parse_monolithic);
+  * @sb_flags: Filesystem/superblock flags (SB_*)
+  * @sb_flags_mask: Applicable members of @sb_flags
+  * @purpose: The purpose that this configuration shall be used for.
++ * @init: Whether to initialise the filesystem context immediately.
+  *
+  * Open a filesystem and create a mount context.  The mount context is
+  * initialised with the supplied flags and, if a submount/automount from
+@@ -259,7 +260,8 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
+ 				      struct dentry *reference,
+ 				      unsigned int sb_flags,
+ 				      unsigned int sb_flags_mask,
+-				      enum fs_context_purpose purpose)
++				      enum fs_context_purpose purpose,
++				      bool init)
+ {
+ 	struct fs_context *fc;
+ 	int ret = -ENOMEM;
+@@ -292,6 +294,9 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
+ 		break;
+ 	}
+ 
++	if (!init)
++		return fc;
++
+ 	ret = fc->fs_type->init_fs_context(fc);
+ 	if (ret < 0)
+ 		goto err_fc;
+@@ -307,10 +312,16 @@ struct fs_context *fs_context_for_mount(struct file_system_type *fs_type,
+ 					unsigned int sb_flags)
+ {
+ 	return alloc_fs_context(fs_type, NULL, sb_flags, 0,
+-					FS_CONTEXT_FOR_MOUNT);
++				FS_CONTEXT_FOR_MOUNT, true);
+ }
+ EXPORT_SYMBOL(fs_context_for_mount);
+ 
++struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type)
++{
++	return alloc_fs_context(fs_type, NULL, 0, 0,
++				FS_CONTEXT_FOR_MOUNT, false);
++}
++
+ struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
+ 					unsigned int sb_flags,
+ 					unsigned int sb_flags_mask)
+@@ -320,7 +331,8 @@ struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	return alloc_fs_context(dentry->d_sb->s_type, dentry, sb_flags,
+-				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE);
++				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE,
++				true);
+ }
+ 
+ /**
+@@ -337,7 +349,8 @@ struct fs_context *fs_context_for_submount(struct file_system_type *type,
+ 	struct fs_context *fc;
+ 	int ret;
+ 
+-	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT);
++	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT,
++			      true);
+ 	if (IS_ERR(fc))
+ 		return fc;
+ 
+diff --git a/fs/fsopen.c b/fs/fsopen.c
+index 70024870fefa..82351d6eabe0 100644
+--- a/fs/fsopen.c
++++ b/fs/fsopen.c
+@@ -13,9 +13,14 @@
+ #include <linux/security.h>
  #include <linux/anon_inodes.h>
- #include <linux/runfd.h>
- #include <linux/sched/signal.h>
-@@ -132,6 +133,12 @@ static long runfd_get_nsfd(struct run *run, unsigned long nstype)
- 	return open_namespace(ns);
+ #include <linux/namei.h>
++#include <linux/capability.h>
++#include <linux/runfd.h>
++#include <linux/nsproxy.h>
++#include <linux/user_namespace.h>
+ #include <linux/file.h>
+ #include <uapi/linux/mount.h>
+ #include <linux/audit.h>
++#include <net/net_namespace.h>
+ #include "internal.h"
+ #include "mount.h"
+ 
+@@ -41,6 +46,84 @@ static inline const char *fetch_message_locked(struct fc_log *log, size_t len,
+ 	return p;
  }
  
-+static bool runfd_may_use_ns(struct ns_common *ns)
-+{
-+	return is_current_namespace(ns) ||
-+	       ns_capable(ns->ops->owner(ns), CAP_SYS_ADMIN);
-+}
-+
- static long runfd_share_nsfd(struct run *c, unsigned long arg)
- {
- 	struct ns_common *old_time_children = NULL;
-@@ -164,8 +171,7 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
- 
- 	if (!ns_capable(c->user_ns, CAP_SYS_ADMIN))
- 		return -EPERM;
--	if (!is_current_namespace(ns) &&
--	    !ns_capable(ns->ops->owner(ns), CAP_SYS_ADMIN))
-+	if (!runfd_may_use_ns(ns))
- 		return -EPERM;
- 
- 	scoped_guard(spinlock, &c->lock) {
-@@ -550,3 +556,181 @@ SYSCALL_DEFINE1(runfd, unsigned int, flags)
- 
- 	return fd;
- }
-+
 +/**
-+ * DOC: CLONE_INTO_RUN
++ * DOC: FSCONFIG_SET_RUN
 + *
-+ * Passing ``CLONE_INTO_RUN`` in ``struct clone_args.flags`` (with
-+ * ``size >= CLONE_ARGS_SIZE_VER3``) spawns the child into the run identified
-+ * by ``struct clone_args.runfd`` once ``"/"`` is mounted in its mount
-+ * namespace. The first caller bootstraps PID 1 while concurrent bootstrap
-+ * callers wait killably; subsequent callers join the running PID namespace
-+ * until teardown begins.
-+ *
-+ * Requires ``CAP_SYS_ADMIN`` and ``CAP_SYS_CHROOT`` in the target user
-+ * namespace (plus ``CAP_SYS_CHROOT`` in the caller's user namespace when
-+ * chrooted), membership or ``CAP_SYS_ADMIN`` in the owning user namespace of
-+ * any shared namespaces, and an ancestor active PID namespace. May be combined
-+ * with ``CLONE_VFORK``, ``CLONE_PIDFD``, ``CLONE_PIDFD_AUTOKILL``,
-+ * ``CLONE_AUTOREAP``, ``CLONE_CLEAR_SIGHAND``, ``CLONE_INTO_CGROUP``, and
-+ * ``CLONE_NNP``.
-+ *
-+ * When ``current`` is outside the run's user namespace, the child's
-+ * credentials are copied from ``current`` and installed into the run's
-+ * user namespace with capabilities recomputed as in ``setns(CLONE_NEWUSER)``,
-+ * retaining ``current``'s kernel UID, GID, and supplementary groups as mapped
-+ * there.
-+ *
-+ * ``CLONE_VM``, ``CLONE_FILES``, ``CLONE_FS``, and ``CLONE_SIGHAND`` are
-+ * rejected so the child never shares mutable task state with the caller.
-+ * Whenever the caller's ``exec_state`` originates outside the run's user
-+ * namespace, the child keeps ``exec_state->user_ns`` in that outer user
-+ * namespace and resets dumpability to ``suid_dumpable``; until ``execve()``,
-+ * ``ptrace_may_access()`` checks ``CAP_SYS_PTRACE`` against the outer user
-+ * namespace, preventing processes already running inside the run from
-+ * tracing the child or accessing ``/proc/<pid>/{exe,mem,fd}``.
++ * ``fsconfig(fsfd, FSCONFIG_SET_RUN, NULL, NULL, run_fd)`` binds a newly
++ * opened ``FS_RUN_MOUNT`` or ``FS_USERNS_DELEGATABLE`` filesystem context
++ * to ``run_fd`` once before parameters are supplied. Requires
++ * ``CAP_SYS_ADMIN`` in the run's user namespace and binds the context to the
++ * run's user, network, PID (``proc``), and IPC (``mqueue``) namespaces.
 + */
-+static bool runfd_pidns_alive(struct pid_namespace *pid_ns)
++static int fsconfig_set_run(struct fs_context *fc, struct fs_parameter *param)
 +{
-+	for (; pid_ns != &init_pid_ns; pid_ns = pid_ns->parent) {
-+		if (!(READ_ONCE(pid_ns->pid_allocated) & PIDNS_ADDING))
-+			return false;
-+	}
-+	return true;
-+}
-+
-+static int runfd_check_namespaces(struct run *run)
-+{
-+	struct nsproxy *ns = run->ns;
-+
-+	if (!runfd_may_use_ns(to_ns_common(ns->cgroup_ns)) ||
-+	    !runfd_may_use_ns(to_ns_common(ns->ipc_ns)) ||
-+	    !runfd_may_use_ns(to_ns_common(ns->uts_ns)) ||
-+	    !runfd_may_use_ns(to_ns_common(ns->net_ns)))
-+		return -EPERM;
-+#ifdef CONFIG_TIME_NS
-+	if (!runfd_may_use_ns(to_ns_common(ns->time_ns)))
-+		return -EPERM;
-+#endif
-+	return 0;
-+}
-+
-+int runfd_prepare_fork(struct kernel_clone_args *args)
-+{
-+	struct file *file __free(fput) = fget(args->run_fd);
-+	struct path root __free(path_put) = {};
-+	struct pid_namespace *pid_ns;
-+	bool bootstrapping = false;
-+	struct run *run;
++	struct user_namespace *user_ns;
++	struct net *net;
++	struct run *c;
 +	int ret;
 +
-+	if (!file)
-+		return -EBADF;
-+	if (!runfd_is_file(file))
++	if (!runfd_is_file(param->file))
 +		return -EINVAL;
 +
-+	run = file->private_data;
-+	if (!ns_capable(run->user_ns, CAP_SYS_ADMIN) ||
-+	    !ns_capable(run->user_ns, CAP_SYS_CHROOT))
++	c = param->file->private_data;
++	user_ns = c->user_ns;
++	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
 +		return -EPERM;
-+	if (current_chrooted() && !ns_capable(current_user_ns(), CAP_SYS_CHROOT))
-+		return -EPERM;
++	if (!(fc->fs_type->fs_flags &
++	      (FS_RUN_MOUNT | FS_USERNS_DELEGATABLE)))
++		return -EOPNOTSUPP;
 +
-+	pid_ns = run->ns->pid_ns_for_children;
-+	if (!pidns_is_ancestor(pid_ns, task_active_pid_ns(current)))
-+		return -EXDEV;
++	if (fc->need_free && fc->ops && fc->ops->free)
++		fc->ops->free(fc);
++	fc->need_free = false;
++	fc->fs_private = NULL;
++	fc->s_fs_info = NULL;
++	fc->ops = NULL;
++	fc->sb_flags = 0;
++	fc->global = false;
++	security_free_mnt_opts(&fc->security);
 +
-+	ret = mnt_ns_get_root(run->ns->mnt_ns, &root);
-+	if (ret)
++	scoped_guard(spinlock, &c->lock)
++		net = get_net(c->ns->net_ns);
++	put_cred(fc->cred);
++	fc->cred = get_current_cred();
++	put_net(fc->net_ns);
++	fc->net_ns = net;
++	put_user_ns(fc->user_ns);
++	fc->user_ns = get_user_ns(user_ns);
++
++	fc->run_bound = true;
++	fc->run_mnt_id = c->ns->mnt_ns->ns.ns_id;
++
++	ret = fc->fs_type->init_fs_context(fc);
++	if (ret < 0) {
++		fc->run_bound = false;
++		fc->phase = FS_CONTEXT_FAILED;
 +		return ret;
++	}
++	fc->need_free = true;
 +
-+	for (;;) {
-+		bool wait = false;
-+
-+		scoped_guard(spinlock, &run->lock) {
-+			switch (run->state) {
-+			case RUNFD_INIT:
-+				if (!runfd_pidns_alive(pid_ns))
-+					return -ESRCH;
-+				if (READ_ONCE(pid_ns->child_reaper))
-+					return -EBUSY;
-+				WRITE_ONCE(run->state, RUNFD_FORKING);
-+				bootstrapping = true;
-+				break;
-+			case RUNFD_FORKING:
-+				wait = true;
-+				break;
-+			case RUNFD_RUNNING:
-+				if (!runfd_pidns_alive(pid_ns))
-+					return -ESRCH;
-+				break;
-+			case RUNFD_DEAD:
-+				return -ESRCH;
-+			}
-+		}
-+		if (!wait)
-+			break;
-+
-+		ret = wait_event_killable(run->waitq,
-+					  READ_ONCE(run->state) !=
-+					  RUNFD_FORKING);
-+		if (ret)
++	if (fc->ops->set_run) {
++		ret = fc->ops->set_run(fc, c);
++		if (ret < 0) {
++			fc->run_bound = false;
++			fc->phase = FS_CONTEXT_FAILED;
 +			return ret;
++		}
++		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN)) {
++			fc->run_bound = false;
++			fc->phase = FS_CONTEXT_FAILED;
++			return -EPERM;
++		}
++	} else if (fc->user_ns != user_ns) {
++		fc->run_bound = false;
++		fc->phase = FS_CONTEXT_FAILED;
++		return -EOPNOTSUPP;
 +	}
-+
-+	ret = runfd_check_namespaces(run);
-+	if (ret)
-+		goto err_forking;
-+
-+	args->run_file = no_free_ptr(file);
-+	args->run = run;
-+	args->run_bootstrapping = bootstrapping;
++	fc->phase = FS_CONTEXT_CREATE_PARAMS;
 +	return 0;
-+
-+err_forking:
-+	if (bootstrapping) {
-+		scoped_guard(spinlock, &run->lock) {
-+			if (run->state == RUNFD_FORKING)
-+				WRITE_ONCE(run->state, RUNFD_INIT);
-+		}
-+		wake_up_all(&run->waitq);
-+	}
-+	return ret;
 +}
 +
-+int runfd_finish_fork(struct kernel_clone_args *args,
-+		      struct task_struct *p)
-+{
-+	struct file *file __free(fput) = args->run_file;
-+	struct run *run = args->run;
-+	struct pid_namespace *pid_ns = run->ns->pid_ns_for_children;
-+	int ret;
-+
-+	args->run_file = NULL;
-+	args->run = NULL;
-+	if (!IS_ERR(p)) {
-+		if (args->run_bootstrapping)
-+			wake_up_all(&run->waitq);
-+		if (current->nsproxy->time_ns != run->ns->time_ns)
-+			timens_commit(p, run->ns->time_ns);
-+		return 0;
+ /*
+  * Allow the user to read back any error, warning or informational messages.
+  * Only one message is returned for each read(2) call.
+@@ -123,9 +206,11 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
+ 	struct file_system_type *fs_type;
+ 	struct fs_context *fc;
+ 	const char *fs_name;
++	bool priv;
+ 	int ret;
+ 
+-	if (!may_mount())
++	priv = may_mount();
++	if (!priv && !IS_ENABLED(CONFIG_RUNFD))
+ 		return -EPERM;
+ 
+ 	if (flags & ~FSOPEN_CLOEXEC)
+@@ -137,17 +222,23 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
+ 
+ 	audit_log_fsopen(fs_name);
+ 
+-	fs_type = get_fs_type(fs_name);
++	fs_type = priv ? get_fs_type(fs_name) : get_fs_type_noload(fs_name);
+ 	kfree(fs_name);
+ 	if (!fs_type)
+-		return -ENODEV;
++		return priv ? -ENODEV : -EPERM;
+ 
+-	fc = fs_context_for_mount(fs_type, 0);
++	if (!priv && !(fs_type->fs_flags & FS_RUN_MOUNT)) {
++		put_filesystem(fs_type);
++		return -EPERM;
 +	}
 +
-+	ret = PTR_ERR(p);
-+	if (args->run_bootstrapping) {
-+		scoped_guard(spinlock, &run->lock) {
-+			if (run->state == RUNFD_FORKING)
-+				WRITE_ONCE(run->state, RUNFD_INIT);
-+		}
-+		wake_up_all(&run->waitq);
-+		if (ret == -EINVAL && !args->set_tid_size &&
-+		    (READ_ONCE(pid_ns->child_reaper) ||
-+		     (READ_ONCE(pid_ns->pid_allocated) & ~PIDNS_ADDING)))
-+			ret = -EBUSY;
-+	}
-+	if ((ret == -ENOMEM || ret == -EBUSY) &&
-+	    !runfd_pidns_alive(pid_ns))
-+		return -ESRCH;
++	fc = priv ? fs_context_for_mount(fs_type, 0) :
++		    fs_context_for_unpriv_mount(fs_type);
+ 	put_filesystem(fs_type);
+ 	if (IS_ERR(fc))
+ 		return PTR_ERR(fc);
+ 
+-	fc->phase = FS_CONTEXT_CREATE_PARAMS;
++	fc->phase = priv ? FS_CONTEXT_CREATE_NS : FS_CONTEXT_AWAITING_NS;
+ 
+ 	ret = fscontext_alloc_log(fc);
+ 	if (ret < 0)
+@@ -222,7 +313,8 @@ static int vfs_cmd_create(struct fs_context *fc, bool exclusive)
+ 	struct super_block *sb;
+ 	int ret;
+ 
+-	if (fc->phase != FS_CONTEXT_CREATE_PARAMS)
++	if (fc->phase != FS_CONTEXT_CREATE_NS &&
++	    fc->phase != FS_CONTEXT_CREATE_PARAMS)
+ 		return -EBUSY;
+ 
+ 	if (!mount_capable(fc))
+@@ -291,6 +383,8 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
+ 	ret = finish_clean_context(fc);
+ 	if (ret)
+ 		return ret;
++	if (fc->phase == FS_CONTEXT_AWAITING_NS && cmd != FSCONFIG_SET_RUN)
++		return -EPERM;
+ 	switch (cmd) {
+ 	case FSCONFIG_CMD_CREATE:
+ 		return vfs_cmd_create(fc, false);
+@@ -298,9 +392,17 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
+ 		return vfs_cmd_create(fc, true);
+ 	case FSCONFIG_CMD_RECONFIGURE:
+ 		return vfs_cmd_reconfigure(fc);
++	case FSCONFIG_SET_RUN:
++		if (fc->phase != FS_CONTEXT_AWAITING_NS &&
++		    fc->phase != FS_CONTEXT_CREATE_NS)
++			return -EBUSY;
++		return fsconfig_set_run(fc, param);
 +
-+	return ret;
-+}
+ 	default:
+-		if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
+-		    fc->phase != FS_CONTEXT_RECONF_PARAMS)
++		if (fc->phase == FS_CONTEXT_CREATE_NS)
++			fc->phase = FS_CONTEXT_CREATE_PARAMS;
++		else if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
++			 fc->phase != FS_CONTEXT_RECONF_PARAMS)
+ 			return -EBUSY;
+ 
+ 		return vfs_parse_fs_param(fc, param);
+@@ -390,6 +492,12 @@ SYSCALL_DEFINE5(fsconfig,
+ 		if (!_key || _value || aux < 0)
+ 			return -EINVAL;
+ 		break;
++	case FSCONFIG_SET_RUN:
++		if (!IS_ENABLED(CONFIG_RUNFD))
++			return -EOPNOTSUPP;
++		if (_key || _value || aux < 0)
++			return -EINVAL;
++		break;
+ 	case FSCONFIG_CMD_CREATE:
+ 	case FSCONFIG_CMD_CREATE_EXCL:
+ 	case FSCONFIG_CMD_RECONFIGURE:
+@@ -457,6 +565,12 @@ SYSCALL_DEFINE5(fsconfig,
+ 			goto out_key;
+ 		param.dirfd = aux;
+ 		break;
++	case FSCONFIG_SET_RUN:
++		ret = -EBADF;
++		param.file = fget(aux);
++		if (!param.file)
++			goto out_key;
++		break;
+ 	default:
+ 		break;
+ 	}
+@@ -482,6 +596,7 @@ SYSCALL_DEFINE5(fsconfig,
+ 			putname(param.name);
+ 		break;
+ 	case FSCONFIG_SET_FD:
++	case FSCONFIG_SET_RUN:
+ 		if (param.file)
+ 			fput(param.file);
+ 		break;
+diff --git a/fs/internal.h b/fs/internal.h
+index ee3f796241ac..c7b57263ac83 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -40,12 +40,18 @@ int __block_write_begin_int(struct folio *folio, loff_t pos, unsigned len,
+  */
+ extern void __init chrdev_init(void);
+ 
++/*
++ * filesystems.c
++ */
++struct file_system_type *get_fs_type_noload(const char *name);
++
+ /*
+  * fs_context.c
+  */
+ extern int parse_monolithic_mount_data(struct fs_context *, void *);
+ extern void vfs_clean_context(struct fs_context *fc);
+ extern int finish_clean_context(struct fs_context *fc);
++struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type);
+ 
+ /*
+  * namei.c
+diff --git a/fs/namespace.c b/fs/namespace.c
+index ced125eff59b..f91b15d56a2f 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -4722,7 +4722,8 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 	    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
+ 		return -EPERM;
+ 
+-	if (!(flags & FSMOUNT_NAMESPACE) && !may_mount())
++	if (!(flags & FSMOUNT_NAMESPACE) && !IS_ENABLED(CONFIG_RUNFD) &&
++	    !may_mount())
+ 		return -EPERM;
+ 
+ 	if (attr_flags & ~FSMOUNT_VALID_FLAGS)
+@@ -4757,6 +4758,16 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 	if (ret)
+ 		return ret;
+ 
++	if (fc->run_bound) {
++		if (flags & FSMOUNT_NAMESPACE)
++			return -EINVAL;
++		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN))
++			return -EPERM;
++	} else if (!(flags & FSMOUNT_NAMESPACE) &&
++		   IS_ENABLED(CONFIG_RUNFD) && !may_mount()) {
++		return -EPERM;
++	}
++
+ 	/* There must be a valid superblock or we can't mount it */
+ 	ret = -EINVAL;
+ 	if (!fc->root)
+@@ -4798,9 +4809,12 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 		return FD_ADD((flags & FSMOUNT_CLOEXEC) ? O_CLOEXEC : 0,
+ 			      open_new_namespace(&new_path, MOUNT_COPY_NEW));
+ 
+-	ns = alloc_mnt_ns(current->nsproxy->mnt_ns->user_ns, true);
++	ns = alloc_mnt_ns(fc->run_bound ? fc->user_ns :
++			  current->nsproxy->mnt_ns->user_ns, true);
+ 	if (IS_ERR(ns))
+ 		return PTR_ERR(ns);
++	if (fc->run_bound)
++		ns->seq_origin = fc->run_mnt_id;
+ 	mnt = real_mount(new_path.mnt);
+ 	ns->root = mnt;
+ 	ns->nr_mounts = 1;
+diff --git a/fs/ramfs/inode.c b/fs/ramfs/inode.c
+index ef91b933d4e6..4a3801b501e5 100644
+--- a/fs/ramfs/inode.c
++++ b/fs/ramfs/inode.c
+@@ -319,7 +319,7 @@ static struct file_system_type ramfs_fs_type = {
+ 	.init_fs_context = ramfs_init_fs_context,
+ 	.parameters	= ramfs_fs_parameters,
+ 	.kill_sb	= ramfs_kill_sb,
+-	.fs_flags	= FS_USERNS_MOUNT,
++	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT,
+ };
+ 
+ static int __init init_ramfs_fs(void)
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5b3a100aba77..91479495b49e 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -2306,6 +2306,7 @@ struct file_system_type {
+ #define FS_USERNS_MOUNT_RESTRICTED 512	/* Restrict mount in userns if not already visible */
+ #define FS_USERNS_DELEGATABLE	1024	/* Can be mounted inside userns from outside */
+ #define FS_DISALLOW_NOTIFY	2048	/* No fsnotify marks on its objects */
++#define FS_RUN_MOUNT	4096	/* Supports FSCONFIG_SET_RUN */
+ #define FS_RENAME_DOES_D_MOVE	32768	/* FS will handle d_move() during rename() internally. */
+ 	int (*init_fs_context)(struct fs_context *);
+ 	const struct fs_parameter_spec *parameters;
+diff --git a/include/linux/fs_context.h b/include/linux/fs_context.h
+index d1727dffecc5..a015b0b24803 100644
+--- a/include/linux/fs_context.h
++++ b/include/linux/fs_context.h
+@@ -23,6 +23,7 @@ struct net;
+ struct pid_namespace;
+ struct super_block;
+ struct user_namespace;
++struct run;
+ struct vfsmount;
+ struct path;
+ 
+@@ -36,6 +37,8 @@ enum fs_context_purpose {
+  * Userspace usage phase for fsopen/fspick.
+  */
+ enum fs_context_phase {
++	FS_CONTEXT_AWAITING_NS,		/* Unprivileged context awaiting target ns */
++	FS_CONTEXT_CREATE_NS,		/* Set namespaces for sb creation */
+ 	FS_CONTEXT_CREATE_PARAMS,	/* Loading params for sb creation */
+ 	FS_CONTEXT_CREATING,		/* A superblock is being created */
+ 	FS_CONTEXT_AWAITING_MOUNT,	/* Superblock created, awaiting fsmount() */
+@@ -101,6 +104,7 @@ struct fs_context {
+ 	const char		*source;	/* The source name (eg. dev path) */
+ 	void			*security;	/* LSM options */
+ 	void			*s_fs_info;	/* Proposed s_fs_info */
++	u64			run_mnt_id;	/* Target run mnt_ns ID */
+ 	unsigned int		sb_flags;	/* Proposed superblock flags (SB_*) */
+ 	unsigned int		sb_flags_mask;	/* Superblock flags that were changed */
+ 	unsigned int		s_iflags;	/* OR'd with sb->s_iflags */
+@@ -110,6 +114,7 @@ struct fs_context {
+ 	bool			global:1;	/* Goes into &init_user_ns */
+ 	bool			oldapi:1;	/* Coming from mount(2) */
+ 	bool			exclusive:1;    /* create new superblock, reject existing one */
++	bool			run_bound:1;	/* Bound via FSCONFIG_SET_RUN */
+ };
+ 
+ struct fs_context_operations {
+@@ -117,6 +122,7 @@ struct fs_context_operations {
+ 	int (*dup)(struct fs_context *fc, struct fs_context *src_fc);
+ 	int (*parse_param)(struct fs_context *fc, struct fs_parameter *param);
+ 	int (*parse_monolithic)(struct fs_context *fc, void *data);
++	int (*set_run)(struct fs_context *fc, struct run *run);
+ 	int (*get_tree)(struct fs_context *fc);
+ 	int (*reconfigure)(struct fs_context *fc);
+ };
+diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
+index cb4f7175db02..8818559939af 100644
+--- a/include/uapi/linux/mount.h
++++ b/include/uapi/linux/mount.h
+@@ -107,6 +107,7 @@ enum fsconfig_command {
+ 	FSCONFIG_CMD_CREATE	= 6,	/* Create new or reuse existing superblock */
+ 	FSCONFIG_CMD_RECONFIGURE = 7,	/* Invoke superblock reconfiguration */
+ 	FSCONFIG_CMD_CREATE_EXCL = 8,	/* Create new superblock, fail if reusing existing superblock */
++	FSCONFIG_SET_RUN	= 9,	/* Set target run, supplied by fd */
+ };
+ 
+ /*
+diff --git a/mm/shmem.c b/mm/shmem.c
+index a5713109c843..d511d0f35cc6 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -5632,7 +5632,8 @@ static struct file_system_type shmem_fs_type = {
+ 	.parameters	= shmem_fs_parameters,
+ #endif
+ 	.kill_sb	= kill_anon_super,
+-	.fs_flags	= FS_USERNS_MOUNT | FS_ALLOW_IDMAP | FS_MGTIME,
++	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT |
++			  FS_ALLOW_IDMAP | FS_MGTIME,
+ };
+ 
+ #if defined(CONFIG_SYSFS) && defined(CONFIG_TMPFS)
+@@ -6061,7 +6062,7 @@ static struct file_system_type shmem_fs_type = {
+ 	.init_fs_context = ramfs_init_fs_context,
+ 	.parameters	= ramfs_fs_parameters,
+ 	.kill_sb	= ramfs_kill_sb,
+-	.fs_flags	= FS_USERNS_MOUNT,
++	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT,
+ };
+ 
+ void __init shmem_init(void)
 -- 
 2.47.3
 
