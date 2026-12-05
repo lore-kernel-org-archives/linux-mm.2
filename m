@@ -1,91 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DBD0606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 16:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 982BE606A680
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 16:19:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6KcGEYc
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DK42OTer
 Received: by kanga.kvack.org (Postfix)
-	id CC15D6B00EF; Sat,  5 Dec 2026 11:11:26 -0500 (EST)
+	id 29B026B05B2; Sat,  5 Dec 2026 11:19:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C725D6B05B1; Sat,  5 Dec 2026 11:11:26 -0500 (EST)
+	id 273A16B05B3; Sat,  5 Dec 2026 11:19:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B87B26B05B2; Sat,  5 Dec 2026 11:11:26 -0500 (EST)
+	id 162736B05B4; Sat,  5 Dec 2026 11:19:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8DA2C6B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 11:11:26 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 11AC81605F1
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:11:26 +0000 (UTC)
-X-FDA: 85510419372.09.37483B1
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 5F0B41A000D
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:11:24 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A6KcGEYc;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id E4B8D6B05B2
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 11:19:44 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 4F9621605F1
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:19:44 +0000 (UTC)
+X-FDA: 85510440288.27.63186DE
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 1EF1E20008
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 16:19:41 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=DK42OTer;
+	spf=pass (imf13.hostedemail.com: domain of oleg@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796487084;
-	b=0t/RPlUFVgTfnS10BGb0K0qr6GloWBVRAZi4CikpUDvLdsaHezrAuJK7iYCQSQbyMWbWGG
-	H8ioOOL1dCoWblzqJnuYfbOSa5ryP/aWHAZKsecZaRtkOTiCoCSl7JL8voyJvlaoQDiL7w
-	hRvbfqfun8/RaFuN/Q8uc+pArgjKSSc=
+	t=1796487582;
+	b=QjzUEKzIKCQNtKntqjqbqbUSKnhD5AI3xghXIC2zhGSWvZ+ySQRYneaSCuXPsP3iM/w7Mj
+	Ud8GVvoZ3eyd5Bmorj7ueJl+XCMpPmR1liK5CjNFu1WadZlkxp0icDVqlQwNTyfOF17xXO
+	GhzAJXvE5wz0+11xReKZRmAk0nAMos8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796487084;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796487582;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=n99iZJi542Q81XAmQSW83VQhFSv1VgLwEJeqiG+kTrs=;
-	b=ZZcl9ezLL4FyhJPPLcDPXvwl9yUIsIgTNGQOHRpbWo0/4zP54+MMHy+FoHAStWVoMXZRDY
-	Mjie3hR4aIsN2uKxMMp5v6gO88L+I2evhuorIAAeivfdUTBeZDaAb+73KxKQPsHXbbfn65
-	z++sR8BkPmoIK5hhHTD7SGb2gne6cac=
+	bh=Fz19yIORWB+ydtjXeet+VPsWpUVhvm1Vtcf+rqP81bY=;
+	b=Pwn0U3osQRfrcTK47b5lEPHlbqC3QnyX3sH3gPlyN/BIEnKqHlxoRS3ITL7L9UdGd8FUkP
+	LHSS36IsRd67fGvLfbvPh+P3GjUmuLLIPOxiqmcyPPnZ18OJSE6/TWzafLBfegAClRDW1N
+	kR4eS6k/HGXDtKhpSBm2ayHdM0cSrCc=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A6KcGEYc;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B39E7605F4;
-	Sat,  5 Dec 2026 16:11:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3033C1F0092B;
-	Sat,  5 Dec 2026 16:11:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796487083;
-	bh=n99iZJi542Q81XAmQSW83VQhFSv1VgLwEJeqiG+kTrs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A6KcGEYckP24tr8aoujS3lzn96TetdNZrjKJMuqCXvf9K0CGXkHkdfoBAPNWg6LSK
-	 MusbSKliVcsD4KkohVNfgwrrJd7YxN0gUgAgejm+6cowTupW5DBT+U2Fc8Ypr5bZaB
-	 +5T80a09jt3f5UW2jbyVyLRcXIMXA4yxWEQbrOUI+87uWdSaCIqJfspXJFQsVan2HM
-	 Y8OH8lDS/Y0hoA8qcXA81FKMXSu4ERjQXQWCH0JErWr2IJzS7GLvI14Py90ERRQuLA
-	 5ihcXIKBH6wSRuqlLdxbcVUj/8vpW3MrCAphkrv6T7SxjsShWbJyv8nOxDvl0AHhgZ
-	 Oaf8jAdLl+O9Q==
-Message-ID: <sashiko-outbox-251739@kernel.org>
-From: sashiko-bot@kernel.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=DK42OTer;
+	spf=pass (imf13.hostedemail.com: domain of oleg@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796487581;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Fz19yIORWB+ydtjXeet+VPsWpUVhvm1Vtcf+rqP81bY=;
+	b=DK42OTer++Cn6eDGPAxUuTUe++7Djey9d3wvs1FU2uqS7oWKhqJr2uSOoKMQ13FYuVLTQu
+	qHexBQhqIYF65PznTLCswNILp83QSsqobF+BIE7zemLowGnAHRi+aJw+pRttRDBPCE8T/3
+	P5Dbr70fgD/YKwh2Gp1B+C/kjGYCfMI=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-134-HlNK6Q02MP-GSndVS2_46Q-1; Sat,
+ 5 Dec 2026 16:19:36 +0000
+X-MC-Unique: HlNK6Q02MP-GSndVS2_46Q-1
+X-Mimecast-MFC-AGG-ID: HlNK6Q02MP-GSndVS2_46Q_1796487573
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 42CB018002CC;
+	Sat,  5 Dec 2026 16:19:32 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id D8F25C03;
+	Sat,  5 Dec 2026 16:19:22 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 17:19:31 +0100 (CET)
+Date: Sat, 5 Dec 2026 17:19:21 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Felix Kuehling <Felix.Kuehling@amd.com>,
+	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Oleg Nesterov" <oleg@redhat.com>, "Chris Mason" <mason@kernel.org>, "Nickolai
- Zeldovich" <nickolai@csail.mit.edu>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org, "Felix
- Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <axQ02FJTsnV-P6jA@redhat.com>
+Message-ID: <axQ5ia1fxerhj3Ra@redhat.com>
 References: <20261204233428.14861-1-mason@kernel.org>
  <axQ02FJTsnV-P6jA@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 16:11:21 +0000
-X-Stat-Signature: s6jpszbmkeg8zqnuahekppfjryd7anjc
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <axQ02FJTsnV-P6jA@redhat.com>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: 71lcwQ1qetRF0NlWbsJWwh2FWD1VfWcSsHNgiU4K0JY_1796487573
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Stat-Signature: jfnd6twdejcmtc8iodmmwe7ywos9rgah
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5F0B41A000D
+X-Rspamd-Queue-Id: 1EF1E20008
 X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796487084-111232
-X-HE-Meta: U2FsdGVkX19wOdbkfBekxAV2XrLfNyEn2AK6g+iTFAX9yNNY619l7aSkO7f1de4plkrBLO2lGA/Kt0q7l8333ZeqD/WsFWjgeZzK60EJAxmtpMGxJhyR3qjXiWEmj87K+5VvH86s+b+shUIdcek3h2QACx5L3I3F8n/FEmC9Mm6ySE9WTk+W8U+p7SFOsb7OABlPTMDlIlkGuZgWBKbSOtFdcrfng3SUz/DRuBX5iRfmg6v3wIoAeq//4ZDT1NZfTfWpuIgkz5cja5hwxsEQLysJKXwgQXcNGymEUD865f2BlOea7Cz/zBbktAqkANp/75I2CPHPlHCoxZHsGKolxEe5pZ77Ysg7usCqLmT+XfkTT8Y7AqAKzsZxG1PZNIpmwuDKrd++rTmLtTWnooXxY+K3HUoswMtYM6sdYkVDMhlexSeUZDvsWgVyijhxv8/rRWhwlAZ1LyyHRyo7mQQxK+oGtfjrJlE3w19tQVGkfbXh3mqWqi5XQ/eCWgqxkRdW3eLtwYogRcpCVJRyxj0pUhyClKPVzrFwSvWgOA2jN+ciUjELow9Jbfs2C1c7imhxkvscdocxKt+HCVn4cEiHLnj3xaXD9x33bN12XybtUaAM7RFV5k41G1puq1wvfAhAr/f1TCOWtjrmvTuyOne7uNNbN7Ei16zgNRZRUE/Q9yEMK20sy00Ko9sDI9hrG8dITE9iYwUPYmtYPBPrmKGPlv6Bk1uro50L1DVpQJ78u5Agn4fhhPco0hRyK6LzlysJ94Xo7zJWJmAK2BA35f4+ud5IOQzs5uT8ZxyjTMkp91daypsqK4tUnKuDgL5XvcS//8/ezgpVa02d+yzKLyH/6rj4NLvdAGRTi5ydwtOU1eKR0ihdk1jUB8lQC+GLWofvx8LuiDNp7QQ27lWhrfP47d3FvXIatZ7cgEzOPYX2oqkMxMka4Pg7nvNl7V5S3/sB+htyYewChh68gV/G1vX
- PBKW9agG
- YI9DHZCfp8B2tyYWSDeODPOMTY9Rds+lauXg7k4ZAkrvB+8ozOMp6Aji2aZTPEHundc2/sWVywWPZCGshh/XO4IZv3VGphScLkoON5X81YATYBtXjlq1qX9nflZ7anzaFpZ32T8Dka2lIHSuMAs2nFNNdJ536PZllHN6jVmnXjh952p/OojG6HVfbwWCLY0ByGsG7urkp4OvC7h7sBla7cL3rAw2IwfQdGcs+i3HnuW2Q3R2TC96BSHhr7wbkBxM27J92dB6XHsahcvM/KpYH+WCY65DtMvZtgZpJ9IwU2/y8KLD36Qm9YM8HGKt2dmSs5z+kQ9hW1aX2JBu3zV8tm9VDn44iyxhd4CJOfcrr/qISZebmQwAmh6G+tM5QbKBZSBnS0sZ4eNkVEXInSDbQBYRnek3nYYR4Yeu0WhuYKwVk2ZKJLpev+g15IN0SI8Dstuq8E/Q+c7RO+9CsNkL9CMN9etQZnRwLOj/s5uZTuAIjJu6GIxvg3DGqi2u371rQRjIRjFg4jk2Q44iDMIeb0rzreDnKmw5dajoXbkYZG3hTlxdtQZFlHDESIiPCRr0mbGF7Fcl4P9seVsvArhl8kW5SMchryg9jrBgKfEtmzG8qOnWSLrQxaikLzEb+i+J/T5A37QG3N9ZpdFzSiEwDhrWIGBp6uqZmb3B8zK9BVU+DOlP/KcT/vhXxrx2rlffGGLzWm6rEPJCXx2m+V8HFpf1EMdXiD4aaCK0ph2F4SCTA8tq1PmqgXrRIUCVWr6EM+KCnhlzJ5GAf0t2ctn72vaTnps/iyCGC7R/ppQj+MnCtv9PK0BZt22rZjfrJBIok64kB7sF4pXUVUjBuyHLWqk6q8bFuvMmEeiSTVel28vqduqDke6JnUMzC24/1reQR11c/
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796487581-257725
+X-HE-Meta: U2FsdGVkX1+WUH2DhXIKWYAacJ+DIDS9cWcPHqe0KUOMJjMN0aRmgJWoKhchCySSA/9nrU1HTSbVpBoaM2UT3LoU/dOhHnzVSj/l0mQh8AEpXzCOcVpkzVXhTzy4bEyorBX2g23e7363f7gX1QZde/C+xVXnzyBcrD2kPxkdg9M4RblwkY24FdG5SlzBEdjD0INNkmfjcedIXOz5H6Zfnj4/+DmU2BhW0VRxH1ddEOJgcwuvX37JL+2/NJ8gm8fTZaHdMfGEd1xhQSjgYsSwQqFCGKosuVuen7ykgRT6vqHIdsGJESjRLtHyKQkVBqj8LWPJekGN7Ynjsxfa48h85UsuyXddhdMTsLY4Yw1oqklEc7DPcr0OBglW2FM+93DgKl4N+MRHCZnF9eBSUJ8D8HA5OxUP5oKMQkS1uNRSJRwHt3JUqBgI7uYrQHbls5lKFHHbGhCeYDoQR/o+LJamDq1SjXQrq8EMF2p6gBpFbDgC6NuT/CS1u20ayVDU2sRbV0AucpPLOokF1BWqN1wFVsg1ghv5QgzKl03pe0Aa3f5Fgx1BvKZHuOhxKalubyc4GpL9ZMVvuNfJDW3/vyYb6yYDrp7wI6x4dE6xVnwG48LRkQCx2a94OHTm2Kwp42i1hSb5WvhPyHVJAtRbddr/Uexv4/ZKu6avk1BTk4CRYFMB/OctAoPj0GAxdStoBk1usEA91y63+aelKDQBR8S0BlqgWphkR96/KSWz3gxr05YiocfZHMnHEFh9zijIoL6w35gxR7cbVaGpwQV0lFK+HNtdlOCe213vhPkjRmVWykptYzBuALxHsHMgEPW7n4AhFHbOpIYVbmGDeKObZdZJBHUT4bXCtzzV5EPQCv4pyjNknXFRJzpv72O//+sw4JcmZmO9D1txgmo0a8znU16cQ0FCxqYGmTwnGP5KdwKIQmt4ztIP2/57S5gFapDOIiT8AdIe+v1GPxk4plv+ZTM
+ RGQaU2a8
+ hjouVp7o77M/iGwG14BudGmCxvJmgxh/aEwzQhLcHZlTF8psXfd/jELAgUupCwPXFmpAN8dWdOTMP3UIL/c3ZHPmnSalpxkZOpkbdSo6B/fyR9UjneOq6+0MoeaCetHSUrD4CH94cYvmI/cAb15T1s1ZJJOCNXeqK0L+IPcsAC8VApKhF5UPEUf9uRGWm59LlUjoTbhyTIN09aBVMeImKdowXkIAhgm+J5aCSSAt/+COHqHp2dYrxHK19SznGZXbklV0vyQpGPBWWNkYzcWW8W1nLACK+TuMk01LrdKQCL6vUt59PqoBkAQRKLFI6U/HwMXJcfGvb3hcsbb+q+xUgP2sJeY6+WnHv5wR0FPe+Kmxi12HjtOgPsN0cieD8ZmYOL7xPLzakyHPMv0C9zXHeiAPh3vH0U6o6yYWYOMbFWdNo6+y7ogskvn4lNGOEdd8RMX7q5RtpEH5HiWODVRH7k9ly60ZCQlojQxuEsNksLLluldXpHW4C69XjB09t17DD7f7ml4CqlXI2McdhLehl1znQ3+USOWuMEpRZLTWR1PFuideFcxi43JzyATg2fRlz54FkIftREjoITYLCjQMZYaCd1ByDVipfnIkBPH4II8ulq7t+q5rKbO153iDS9LYkbY54EPiJaBLRL2TippMHt+IlWwIU4xSjTpec5xoQhaBFpJ56kdAkbQU/ndHt4bATBt3aKcrI1g124zHZpIPGagUVcQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,21 +121,8 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] sched: next_thread() breaks RCU safety for check_unsafe_exec()
-- [Low] sched: stale RCU comment on while_each_thread() and
-  next_thread() contract
-- [Low] sched: draft commit message omits motivation and leaves
-  unresolved TODO
---
-
-commit 5d7200288affdf6e7f5d672b39ae192f8fe342d0
-Author: Oleg Nesterov <oleg@redhat.com>
-
-> change next_thread() to use list_next_entry_circular()
+On 12/05, Oleg Nesterov wrote:
 >
 > Not for inclusion yet. I need to recheck and write a better changelog.
 > Plus see TODO below. Just to get a review from sashiko at least ;)
@@ -119,84 +134,14 @@ Author: Oleg Nesterov <oleg@redhat.com>
 >
 > TODO: we actually need an list_next_entry_circular_rcu() which we
 > don't have yet.
->
-> Signed-off-by: Oleg Nesterov <oleg@redhat.com>
 
-[Severity: Low]
-Aside from the draft note and unresolved TODO, the changelog does not
-explain why next_thread() is being changed from
-__next_thread(p) ?: p->group_leader to circular traversal of
-signal->thread_head.  Before inclusion, the commit message should
-describe the motivation for the change and the updated locking and
-non-empty thread_head requirements.
+OK, sashiko rightly complains that "replacing __next_thread() with
+list_next_entry_circular() break RCU-only traversal", see
+https://sashiko.dev/#/patchset/axQ02FJTsnV-P6jA%40redhat.com
 
-> diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
-> index 0adb51ab15428..85c71db615e3e 100644
-> --- a/include/linux/sched/signal.h
-> +++ b/include/linux/sched/signal.h
-> @@ -764,7 +764,7 @@ static inline struct task_struct *__next_thread(struc=
-t task_struct *p)
-> =20
->  static inline struct task_struct *next_thread(struct task_struct *p)
->  {
-> -	return __next_thread(p) ?: p->group_leader;
-> +	return list_next_entry_circular(p, &p->signal->thread_head, thread_node=
-);
->  }
-> =20
->  static inline int thread_group_empty(struct task_struct *p)
+But this is exactly what I tried to say in "TODO". I'll send V2
+when I have time.
 
-[Severity: High]
-Does replacing __next_thread() with list_next_entry_circular() break
-RCU-only traversal in check_unsafe_exec()?
+Oleg.
 
-check_unsafe_exec() in fs/exec.c calls for_other_threads(p, t) under
-rcu_read_lock() alone, without tasklist_lock or sighand->siglock.
-Unlike list_next_or_null_rcu(), list_next_entry_circular() reads
-pos->thread_node.next twice with plain loads in list_is_last() and
-list_next_entry(), and reads head->next plainly in list_first_entry().
-
-If the compiler reloads p->thread_node.next between list_is_last() and
-list_next_entry() while a tail sibling t2 is concurrently reaped,
-next_thread() applies container_of() to &sig->thread_head:
-
-CPU0                              CPU1
-check_unsafe_exec()
-  rcu_read_lock()
-  for_other_threads(p, t)
-    next_thread(p)
-      list_is_last(...)
-        reads &t2->thread_node
-                                  release_task(t2)
-                                    ...
-                                      __unhash_process()
-                                        list_del_rcu(&t2->thread_node)
-      list_next_entry(...)
-        reloads &sig->thread_head <-- bogus task_struct pointer
-    if (t->fs =3D=3D p->fs)           <-- out-of-bounds read
-
-An unprivileged user running execve() in a multi-threaded process while
-a sibling exits can hit an out-of-bounds read on t->fs and an Oops or
-infinite loop on the next next_thread(t).  Even without a reload, the
-plain loads race under KCSAN against list_add_tail_rcu() in
-copy_process() and list_del_rcu() in __unhash_process(), and drop RCU
-address-dependency ordering.
-
-Adding a single-load list_next_entry_circular_rcu() helper avoids this,
-or check_unsafe_exec() (the only RCU-only caller) can initialize
-n_fs =3D 0 and use for_each_thread(p, t) instead.
-
-[Severity: Low]
-Should the comment above while_each_thread() in
-include/linux/sched/signal.h be updated to match the new contract?
-
-It currently states that without tasklist_lock or siglock,
-while_each_thread(g, t) is RCU-safe as long as g cannot exit or exec,
-which no longer holds with list_next_entry_circular().  The new
-requirement that p->signal->thread_head must be non-empty is also
-undocumented on next_thread() and while_each_thread().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/axQ02FJTsnV-P6jA@re=
-dhat.com?part=3D1
 
