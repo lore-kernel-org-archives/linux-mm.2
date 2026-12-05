@@ -1,144 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F058606A32F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 10:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76783606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 11:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1sePL46
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4OiYrbu
 Received: by kanga.kvack.org (Postfix)
-	id 8E8186B05B7; Sat,  5 Dec 2026 05:57:10 -0500 (EST)
+	id 385D66B00EF; Sat,  5 Dec 2026 06:27:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8BF716B05B8; Sat,  5 Dec 2026 05:57:10 -0500 (EST)
+	id 336896B05B1; Sat,  5 Dec 2026 06:27:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7ADFD6B05B9; Sat,  5 Dec 2026 05:57:10 -0500 (EST)
+	id 24CAF6B05B2; Sat,  5 Dec 2026 06:27:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0E28D6B05B7
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 05:57:10 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8919D40632
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:57:09 +0000 (UTC)
-X-FDA: 85509627378.25.ADB6F93
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id B8D99120002
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 10:57:07 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k1sePL46;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id F02606B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 06:27:31 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7C8C31203C7
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 11:27:31 +0000 (UTC)
+X-FDA: 85509703902.09.E404B33
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf06.hostedemail.com (Postfix) with ESMTP id E43BC180009
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 11:27:29 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b4OiYrbu;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	spf=pass (imf06.hostedemail.com: domain of alx+linux-hardening@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=alx+linux-hardening@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796468227;
-	b=kB/I7zfm4Nao08rwvJykD4bXMGfHzc/IuhRna5oenZgP4Clx5bZ23NQvgh7VG1yxTZbHyx
-	KKYjDK1ds2uXH2SFt6+d3vdxs0pkoqspGCRnaoS7J0R6cbancbE9/YovAzY2+Ty1yIM1yo
-	vSy7+djeUW4xpioLkcY2jHuYqZYcgsY=
+	t=1796470050;
+	b=fr/TBlQFhlAh87zoAEostms0S7EVvAWjcx8BgPmCrn1n5a3qFeVzLM60qxbay6rZ7vXecD
+	5OriR954AQwVSXt4ieCp/sMpJJqDrCWQW04pAIL5zcRGdrtt1G2uwOFQumDlC4g5KLixn5
+	jOc6XomsBDKcA4VQIIXguJTKvXWDMyU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796468227;
+	s=arc-20220608; t=1796470050;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fg4W4fg3z6Tzq8HEuRvmIuU765bipfOLer4rJlzohIA=;
-	b=IZbjNf12pE9eBhu4bz7oP8BkkXQs+TJ1Gj8S9s1bnfEgyY+mA3ExtjTJjBuJQmRn5cbmxf
-	kh2UP27Kbt4oDWZoa09Q8tbaj6AK3HZRik0AWiaHihcp94daRWNgSP+L37Wd/PUYKyADnD
-	4dcsWl8C/31Vd7ah5DTf9+oGEnbf4mA=
+	bh=kS9Xj9H0yi9oGWTb83d/+yoroSkcD2L+iw0eXYmDZNo=;
+	b=XUb8bvrhTkHlhAGtfr3FDEqmI8FWVwUc760SN9vTFLMD7gAH/pUGA8oLW364Fn9R3D9P4i
+	r3WFbtWF/ctJScjTJurkNWggNyWvelmWEZeLTywKx/VHgl+Yu6Q4VGCPLa4pQ7iGcgRhfd
+	lOu1lJMdYKZ6CJXkV5hZVSLK4vrYh0A=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k1sePL46;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b4OiYrbu;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	spf=pass (imf06.hostedemail.com: domain of alx+linux-hardening@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=alx+linux-hardening@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E0EAE45B21;
-	Sat,  5 Dec 2026 10:57:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06EEA1F0092B;
-	Sat,  5 Dec 2026 10:56:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2F1CF605E7;
+	Sat,  5 Dec 2026 11:27:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029AA1F0092B;
+	Sat,  5 Dec 2026 11:27:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796468226;
-	bh=fg4W4fg3z6Tzq8HEuRvmIuU765bipfOLer4rJlzohIA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k1sePL46K5bayxz1FmEmsuwWuz2uK1+PUVC2YlTxkOB9ACXjr1+AyQ20hQanfcuny
-	 GjMUbHTCIpzzomZcav7zj9FU1qHA3biJre0FOmyuFgetIeN7+y6ZPaMqsYEr2tZPpV
-	 coc+RjAV3Qc3iagM3R1fX8XxmUoufNYW+9QrOLUxh6l9GTwDMs0mANOADW//91LCn8
-	 Op8yPh6lgwAULoGWKT3ZdXm3glaM98Lzw92enwj7/iHsuVUbpI6D1jl7wrSdHLxOgl
-	 HMeH05Vg1D6zbl0BowivRhRmMCODr6PDF+VspyduazxWEhoTsZ0GqUAMC8Cma7jjfm
-	 Vq8quHvj2Pmbg==
-From: Barry Song <baohua@kernel.org>
-To: ryncsn@gmail.com
-Cc: akpm@linux-foundation.org,
-	axelrasmussen@google.com,
-	baohua@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	baoquan.he@linux.dev,
-	chrisl@kernel.org,
-	damon@lists.linux.dev,
-	david@kernel.org,
-	dev.jain@arm.com,
-	ehab.ababneh@intel.com,
-	gourry@gourry.net,
-	hannes@cmpxchg.org,
-	hi@tychen.cc,
-	hughd@google.com,
-	hui.zhu@linux.dev,
-	jm5905938@gmail.com,
-	joannelkoong@gmail.com,
-	kasong@tencent.com,
-	kunwu.chan@gmail.com,
-	lance.yang@linux.dev,
-	liam@infradead.org,
-	lianux.mm@gmail.com,
-	linux-mm@kvack.org,
-	liuxiang.277@bytedance.com,
-	ljs@kernel.org,
-	maxmuzaf@gmail.com,
-	mhocko@kernel.org,
-	mkoutny@suse.com,
-	muchun.song@linux.dev,
-	nico.pache@linux.dev,
-	nphamcs@gmail.com,
-	qi.zheng@linux.dev,
-	ridong.chen@linux.dev,
-	rientjes@google.com,
-	roman.gushchin@linux.dev,
-	ryan.roberts@arm.com,
-	sashiko-reviews@lists.linux.dev,
-	shakeel.butt@linux.dev,
-	sj@kernel.org,
-	surenb@google.com,
-	tj@kernel.org,
-	tz2294@columbia.edu,
-	usama.arif@linux.dev,
-	vbabka@kernel.org,
-	vernon2gm@gmail.com,
-	wangzicheng@honor.com,
-	weixugc@google.com,
-	willy@infradead.org,
-	ying.huang@linux.alibaba.com,
-	youngjun.park@lge.com,
-	yuanchu@google.com,
-	yuzhao@google.com,
-	zhaozhengzhuo@uniontech.com,
-	ziy@nvidia.com
-Subject: Re: [PATCH v8 07/19] mm/mglru: frequency guided workingset promotion (MGLRU-FG)
-Date: Sat,  5 Dec 2026 18:56:54 +0800
-Message-Id: <20261205105654.19256-1-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <axLSTpgRQRsf2W91@KASONG-MC4>
-References: <axLSTpgRQRsf2W91@KASONG-MC4>
+	s=k20260515; t=1796470048;
+	bh=kS9Xj9H0yi9oGWTb83d/+yoroSkcD2L+iw0eXYmDZNo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=b4OiYrbudFYTt+2SPVebtrVN7HliTO6JoC27EvGGap5CNw3P0Zs+GFXokF52jxuRj
+	 7GFfBmD416JKXYMp/jtgRgXp3XQARU4IdXTCbIN45sTM6begwhX26dhu+8FyyKLRzL
+	 CoOAEEUpwLmZ3V6YnJroTb+Pb/gLDjMwHeNhubcd9E4KpiPDil/MEuucUjdNIQK3qt
+	 hNp+hqrU0iQBdnqujltDOUpYzsCATKwtBcRcL1xZV/31ulrOsI4KneywQ1UCK0qL/u
+	 34Zb3iXVW/I6goPh61FTZMFE38vhQCAJyS2lbEQ1G7eXQwbFEUzgJ5bRB3IhZ8IBec
+	 S5Qi5mroTmMNA==
+Date: Sat, 5 Dec 2026 12:27:21 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Kees Cook <kees@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Joey Gouly <joey.gouly@arm.com>, 
+	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jan Kara <jack@suse.cz>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Shuah Khan <shuah@kernel.org>, Gregory Price <gourry@gourry.net>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Florent Revest <revest@chromium.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] selftests/mm: test exec of a PT_GNU_STACK PF_X
+ program under MDWE
+Message-ID: <axPydJlTl_J6f7qS@devuan>
+References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
+ <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: rpzwucx3sntpapyfmuqrjdek9epnfnma
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jpuq5u37aeqguatp"
+Content-Disposition: inline
+In-Reply-To: <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
+X-Stat-Signature: jg8hnptgm468tog4rpxpudbpbojxzsjs
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: B8D99120002
-X-HE-Tag: 1796468227-165524
-X-HE-Meta: U2FsdGVkX18PboGNF0H9EEWgvTv+PV51d4wqMc1ae4ySVe53mAxZVAwEILtBmu+mXjSM2Rzb0yMu4dS9eXGmNneJ7Gs9BmrtsMNndKHS17SxsskvZtyhLajX1eA+bDODxQ5EEv4JOy4YNG1g97y+EGBDxET0p1ur2JdQ782HNsl8/G7bNpsPpeKE7kFISUser3zFXfMX2iaYcw/qnvAv1BtF/ODiaDrXqFtApIy0+qnA6feIphP7C2J7wAc6juEQgSs2xE7XwYSpUyxPZ3pspUOE2vNyUvGME9+Yb9abjyK86PX+0sTVrgHutKlEjcqq7uQRZ/yt+gHrZtJtxfN5xKWxDB1VwIF3cK7LQUElzrXwJFtKAIPnam8WNmDO0jXPqkt/8WbBFY11qjrf2chlJWhdXB1reWVmA2hZ38lD67t7ZRXpI/pf4kn6xZsNmKNAIO4JlXoYT3M8n+vV9obcTQlTn9D1E8lYVZXVvR9SwAEtvBbPs6BFXP1CBLM4oWReUr5N/LSPUwHimnbL6mOidMW03L4iMttoX4SgypFAW39j1HdgjZeDN7Uj6PbLKsStKFxarpDGfOj8cbwpsWvWEFpKr0HP/oHG45U3EFbc+KTcfhUx2OwWNmqIIM7deHbLqRJONLvQ0chWG0eRF1OpsiYVu5MJsBMxKX55vHyNL1YothsPtQ1f1gvT3up1DrySKqT64r7G5cs5snxVLCyQMgvXhreqfVnQRb+kWfATGfSs6Sqn2rwsZ5ezXum47hNB87gTvGrkxSXCFsNd/nNrYuTpvQViw0P4vSNG1crW2QaCyRCIzGndD/SOJBcBr8MzkJJdbZ7yCmBk1rU/+0R3EDiaxBF6RbUNc0paOJL/4gKTDFidqDbgrxQXp8knJAObIorPGqXYDSjAdyWh3mbEkfrse42MUCzeTi2iua7utSFy91hVV7I7aLKxiCBHTdMoPRwUA9EdRyNn47vIA7D
- oHSPYAyg
- WaeAB6LKLs2XGQZgr/+i4/5w1SLaUK+4NERNXYME3GxzQL/nePWEgZCgXHNHRLyBNmzsM0+sYO3wepaGwfutPBLx7IEzgvtMaaSKAGt8fCVokl75qmgeGqSO7mKKoRmwwxkg5ebt5p3aIA/5CLNpLcvwXWSjbeKAPGdB24aimfjrWxqC7bQrguq4FaZU18GyTNYYIkj0JCqn0ObnyCauSWMNAkXdmLhRDc1sG/WhalJA7VDPcWG2+a6gZ5HAvsqjtTvIfzppyVqq2yZ5liU7QSmodjPC/j4BLewI6AdPPXl9ewpHvAgRXspXTejk8n+Hv1Bh0XESRazvQivPMInI1KPw5C/OaXU/AmFCGFNkyUWD9UsR52+wNkHU/b8cCIFn6JO+3LKYPnM5zGQ8TMyl52Qy70NZCgR0aS545YxiKs9GpJ/q33gZq5tYcpbrhAIH9eWL5YpbH8LEQ/D+sVGfDaHvaoqFwmiNWzwCjOxDTvwAn+hpyaFLESK/x4kTDKbF0EMlQOpslbu9SKGU9SZdt/QwLpqBniGPttf9ComeB54feAabSs14GA3fRfBFgsbro899eE7lZWR9nptLHSzfTXl8KspQqTl8Ojgu0vcwN7rt5mVq8w4S22DXmAAgMzg114zKKzRBxtWFHzru/1XuQtyi2hDleC6HCuL6cpH2TjjEuNLI=
+X-Rspamd-Queue-Id: E43BC180009
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796470049-228083
+X-HE-Meta: U2FsdGVkX19FqVxW5+moEjC1pBlN2FM/TR/AGn0q0hW3TNLdp5QQfMqxXF4jnL4O4V56rjo4VqP3MEdIA+fpSJMq/csSwfMefdQtHacye9U28I5OT1lPWiCvP4N2jSP6Ipq4t0JNquYj6UdM4s3bwc+FstHnQ1gPG9z1CF4WmIWdKq/D/hXhYTJz4wz/NbLTDXIrX//n2FasLcFMZ8WVqLAWmDtDm2MftAycdkWFf3oDqga87Vr2axwosPqxbOXXLrF0QU7kpMiIh7pe0LpektT3eaoiXb+QvQfsYQ5o3vj73Sz0rG2MT4SpO02AMTwGQ08HQMDG7Z/jpsrYcbttNW4GK0WoyGeLGej/CgGL75Lx0E0XCbA1rjd3noBWzsgu4+wxMg/lk/ysfpBTRiZRokGqapVMxpZ8oxiH2SdhPfWoomTgyz1IgAERqEVdiRvwwu9QjQAmaMFjY7gGDmyXxMxaeVWsjBu6loRKY4AcVxZHi3787o5radus0vAmOo3a7ma8ub3qnYxty1Nt9xDPcJJMD6TFf7Lt8WWTS7MiAn0qSh0hb1ENCFZpK1EPqImqUFtcJzPZfPS4bfMm6xpTRRjfM51MGCVRbYx0T3Uhm00xX9tZpJG8PTuMi65qQHRzoFNMy+RDZo8Hx/6rs+mb18kzaG6C3cgFteOjGW5b1hSBBSMYj4DAtfQMlZntoY/FXsgsTihAWh2eaq+akRxQB5r6mpwft1KT87yIzKvLOIgtHY/kSF+aL/f+MvSJs+HfjYYnDCre6UDGjQhhf+wpnis6iv39kJiTLM4GS2XNJMgks5w12HetMafuRExrENoVujprG11o/XiI+l4s2o0UADcguzXHebwiSWRxk33kZYcJHzEE1pAEg64u5mJyFJTft69+/nEj0MzNJ6f5WgymMXy7sZlqpNdM6OtM3x6gxFKFyC+p9a0YBbRiv21KU6gCDrvx3gN8EJ728t5Kig/
+ qVUUGl+K
+ A/5bKyGp8l5ad4JACPgTTpVd1vDh0EFCWjblxpCW8Ae5LgB/B2piTIDOlqMCGIS3lylzhYS3VkKkTqgK386s5Sn16HypeUUQkSQ43I7owHQOy1MBrxLXLs347LcfbMllCL5mGwXibgtmjXzFikFDZ/gXpno+Lb5zk0GvYTeMOEONn7bSkCk1nCDRTHWhVSAKZtP9MYV8+sTqb8hCH9mTFBUEP1Q1ySGEhMoJfjZRt30oTdLCf0pVfZSCfoR2LjNUukiHSbIh8edYm09AzHCEOn/K2f5FqQ8VvVzYKTZfxle6vGmBXUSKxcbyFHgC8x9o38I5Tsjm1l7YjqJXRMbOQR5dyjsWxC37cg3gdFSLSNNLtzS7Gr+EA1bGihRKWug0ndjt9aF+4NLlr4q1FLBVbfohcytK1GLuPThN80ZOErnd7Z2L/OpVDw3/uDUPqIsoWRikaF4PfsxKDc6Yq0MgwIdDIphc8CtMfZuHVVZL8MC7+WWKs73IAbdIG7ZbL5vRca68PXFGqHEuG4q3ZC9ewHmCRaWr8rq7DuWjlkjoo9ENxTkyWsU6XX9ad3EoFYbJx6SJh2D8nW0GyLrUr8bmJT0aPCtfvodhhArHLxqlyw5ycnl4yh9DBqbrgfzG/CAiVEP/QhzPAEeWNJwQp9LIDbNn0oaVS9rHt7EJ5r7zCn+zhGgDewh0CZqn5pwKveJE3oRZymQq44CsvpLZEMQzA4Hf72D33lfsRJJGbWi9+BM09PdAYdVUm5gB4n+8HYZtRavMGkUAW7S/jc2bOFtlbDaYopua9g+9duegQE/hV2VZ9pIgtiCzB/4BgYWiDnTUfTz4jXBGh7LS2cJuSrbxA/U1cRo2pfey87Nvq
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,535 +106,254 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 4, 2026 at 11:46 PM Kairui Song <ryncsn@gmail.com> wrote:
+
+--jpuq5u37aeqguatp
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Kees Cook <kees@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Joey Gouly <joey.gouly@arm.com>, 
+	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jan Kara <jack@suse.cz>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Shuah Khan <shuah@kernel.org>, Gregory Price <gourry@gourry.net>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Florent Revest <revest@chromium.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] selftests/mm: test exec of a PT_GNU_STACK PF_X
+ program under MDWE
+Message-ID: <axPydJlTl_J6f7qS@devuan>
+References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
+ <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
+
+Hi Hang,
+
+> Date: 2026-12-05 10:55:47+0000
+> From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 >
-> On Thu, Dec 03, 2026 at 07:59:33PM +0800, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 6 potential
-> > issues to consider:
-> > - [Medium] mm: folio_inc_lru_refs() splits nr_pages on dying memcg
-> >   during MGLRU disable
-> > - [Medium] mm: missing barrier and max_seq recheck in
-> >   folio_inc_lru_refs_walk()
-> > - [Low] mm/mglru: non-atomic refs cap in evict_folios() can clobber
-> >   concurrent access
-> > - [Low] mm/mglru: folio_inc_lru_refs_isolated() cap overwritten in
-> >   evict_folios()
-> > - [Low] mm: folio_inc_lru_refs() loses promotion hysteresis when
-> >   LRU_REFS_WIDTH is 0
-> > - [Low] mm/mglru: mislabeled generation columns in lru_gen_folio_seq()
-> >   comment
-> > --
->
-> That's a lot, I took some time to look through, and they are either
-> non-issue or pre-existing, and in fact we even somehow partially
-> fixed part of them.
+> Add mdwe_execstack, a helper linked with -z execstack. It exits 1 if
+> its stack is writable and executable, and 0 if not. Add an exec_stack
+> test that runs it in each mdwe variant. Where MDWE is inherited across
+> exec ("enabled" and "inherited"), the stack must not be writable and
+> executable. In the other variants it must be, as the marking asks.
+>=20
+> The helper checks that its own PT_GNU_STACK has PF_X, and the test is
+> skipped if not. So a build that loses -z execstack can't pass the test.
+>=20
+> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> ---
+>  tools/testing/selftests/mm/Makefile         |  3 ++
+>  tools/testing/selftests/mm/mdwe_execstack.c | 44 +++++++++++++++++++++
+>  tools/testing/selftests/mm/mdwe_test.c      | 43 ++++++++++++++++++++
+>  3 files changed, 90 insertions(+)
+>  create mode 100644 tools/testing/selftests/mm/mdwe_execstack.c
+>=20
+> diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftest=
+s/mm/Makefile
+> index 675ec57d47de..5e0de1666e2f 100644
+> --- a/tools/testing/selftests/mm/Makefile
+> +++ b/tools/testing/selftests/mm/Makefile
+> @@ -98,6 +98,7 @@ TEST_GEN_FILES +=3D split_huge_page_test
+>  TEST_GEN_FILES +=3D ksm_tests
+>  TEST_GEN_FILES +=3D ksm_functional_tests
+>  TEST_GEN_FILES +=3D mdwe_test
+> +TEST_GEN_FILES +=3D mdwe_execstack
+>  TEST_GEN_FILES +=3D hugetlb_fault_after_madv
+>  TEST_GEN_FILES +=3D hugetlb_madv_vs_map
+>  TEST_GEN_FILES +=3D hugetlb_dio
+> @@ -267,6 +268,8 @@ $(OUTPUT)/migration: LDLIBS +=3D -lnuma
+> =20
+>  $(OUTPUT)/rmap: LDLIBS +=3D -lnuma
+> =20
+> +$(OUTPUT)/mdwe_execstack: LDFLAGS +=3D -z execstack
+> +
+>  local_config.mk local_config.h_gen: check_config.sh
+>  	@{ $(patsubst @%,%,$(call msg,CHK,config,$@)) :; } >&2
+>  	$(Q)CC=3D"$(CC)" CFLAGS=3D"$(CFLAGS)" ./check_config.sh
+> diff --git a/tools/testing/selftests/mm/mdwe_execstack.c b/tools/testing/=
+selftests/mm/mdwe_execstack.c
+> new file mode 100644
+> index 000000000000..820d8821d650
+> --- /dev/null
+> +++ b/tools/testing/selftests/mm/mdwe_execstack.c
+> @@ -0,0 +1,44 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Helper for mdwe_test, linked with -z execstack so that its PT_GNU_STA=
+CK
+> + * asks for an executable stack. Exits 1 if its stack is writable and
+> + * executable, 0 if not, 2 if it can't tell, and 4 (KSFT_SKIP) if it was=
+n't
+> + * linked with -z execstack after all.
+> + */
+> +#include <link.h>
+> +#include <stdio.h>
+> +#include <string.h>
+> +#include <sys/auxv.h>
+> +
+> +static int asks_for_exec_stack(void)
+> +{
+> +	const ElfW(Phdr) *phdr =3D (const void *)getauxval(AT_PHDR);
+> +	unsigned long i, n =3D getauxval(AT_PHNUM);
+> +
+> +	for (i =3D 0; phdr && i < n; i++)
+> +		if (phdr[i].p_type =3D=3D PT_GNU_STACK)
+> +			return !!(phdr[i].p_flags & PF_X);
+> +	return 0;
+> +}
+> +
+> +int main(void)
+> +{
+> +	char line[256], perms[5];
+> +	FILE *f;
+> +
+> +	if (!asks_for_exec_stack())
+> +		return 4;
+> +	f =3D fopen("/proc/self/maps", "r");
+> +	if (!f)
+> +		return 2;
+> +	while (fgets(line, sizeof(line), f)) {
 
-Thanks! I also spent quite a bit of time on this, and there goes
-my entire Saturday, right up to midnight here in NZ :'-(
+Lines returned by fgets(3) should almost always be verified.  If you end
+up with a truncated line, you might end up in a weird situation.  This
+should do it:
 
-Overall, I still think the patch looks good.
+		if (!strchr(line, '\n'))
+			return 2;
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+> +		if (!strstr(line, "[stack]"))
+> +			continue;
+> +		fclose(f);
+> +		if (sscanf(line, "%*s %4s", perms) !=3D 1)
+> +			return 2;
 
->
-> >
-> > commit f60ab4b20362a3e3a11b61fa80e017171cf6f339
-> > Author: Kairui Song <kasong@tencent.com>
-> >
-> > mm/mglru: frequency guided workingset promotion (MGLRU-FG)
-> >
-> > This commit introduces frequency-guided workingset promotion for MGLRU,
-> > encoding PG_referenced and PG_workingset as the low two bits of the
-> > folio refs count and adding unified folio_inc_lru_refs*() helpers to
-> > lazily promote hot folios across generations.
-> >
-> > > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> > > index a86f680f12571..3cdad5765b58d 100644
-> > > --- a/include/linux/mm_inline.h
-> > > +++ b/include/linux/mm_inline.h
-> >
-> > [ ... ]
-> >
-> > > @@ -325,27 +351,28 @@ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
-> > >     int age;
-> > >     int type = folio_is_file_lru(folio);
-> > >     const struct lru_gen_folio *lrugen = &lruvec->lrugen;
-> > > +   bool workingset = lru_refs_is_workingset(folio_lru_refs(folio));
-> > >
-> > >     /*
-> > > -    * +-----------------------------------+-----------------------------------+
-> > > -    * | Accessed through page tables and  | Accessed through file descriptors |
-> > > -    * | promoted by folio_update_gen()    | and protected by folio_inc_gen()  |
-> > > -    * +-----------------------------------+-----------------------------------+
-> > > -    * | PG_active (set while isolated)    |                                   |
-> > > -    * +-----------------+-----------------+-----------------+-----------------+
-> > > -    * |  PG_workingset  |  PG_referenced  |  PG_workingset  |  LRU_REFS_FLAGS |
-> > > -    * +-----------------------------------+-----------------------------------+
-> > > -    * |<---------- MIN_NR_GENS ---------->|                                   |
-> > > -    * |<---------------------------- MAX_NR_GENS ---------------------------->|
-> > > +    * +------------------------------------------+------------------------------------------+
-> > > +    * |     Accessed through page tables and     |     Accessed through file descriptors    |
-> > > +    * | promoted by folio_inc_lru_refs_walk()    | protected by folio_inc_lru_refs/inc_gen  |
-> > > +    * +------------------------------------------+------------------------------------------+
-> > > +    * | PG_active (set at isolation or refault)  |                                          |
-> > > +    * +--------------------+---------------------+--------------------+---------------------+
-> > > +    * |     LRU_REFS_MAX   | LRU_REFS_WORKINGSET |    LRU_REFS_MAX    | LRU_REFS_WORKINGSET |
-> > > +    * +------------------------------------------+------------------------------------------+
-> > > +    * |<-------------- MIN_NR_GENS ------------->|                                          |
-> > > +    * |<----------------------------------- MAX_NR_GENS ----------------------------------->|
-> > >      */
-> > >     if (folio_test_active(folio))
-> > > -           age = MIN_NR_GENS - folio_test_workingset(folio);
-> > > +           age = MIN_NR_GENS - workingset;
-> > >     else if ((!folio_is_file_lru(folio) && !folio_test_swapcache(folio)) ||
-> > >              (folio_test_reclaim(folio) &&
-> > >               (folio_test_dirty(folio) || folio_test_writeback(folio))))
-> > >             age = MIN_NR_GENS;
-> > >     else
-> > > -           age = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
-> > > +           age = MAX_NR_GENS - workingset;
-> >
-> > [Severity: Low]
-> > Are the four generation columns in this diagram mislabeled?
-> >
-> > The code branches on workingset (refs >= LRU_REFS_WORKINGSET), placing
-> > folios with refs >= LRU_REFS_WORKINGSET into the 1st and 3rd columns
-> > (age 1 and 3) and folios with refs < LRU_REFS_WORKINGSET into the 2nd
-> > and 4th columns (age 2 and 4).  Labeling those columns LRU_REFS_MAX and
-> > LRU_REFS_WORKINGSET suggests that LRU_REFS_WORKINGSET goes into columns
-> > 2 and 4 instead of 1 and 3.
->
-> I think this is fine, it's mostly left as a demonstration of how we would
-> extend the usage when we have more than 4 gens, and yes we are deciding
-> whether the folio goes into the oldest or second-oldest generation by
-> LRU_REFS_WORKINGSET.
+sscanf(3) is rather complex, and easy to misuse.  How about using simple
+string functions?:
 
-Maybe we could use something like "< LRU_REFS_WORKINGSET" or
-"below LRU_REFS_WORKINGSET", but that would make the comment
-a bit too long.
+		const char  *p;
 
-Alternatively, we could just do the following.
+		p =3D strpbrk(line, " \t");
+		if (p =3D=3D NULL)
+			return 2;
+		p +=3D strspn(line, " \t");
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index fcedcb41ff8c..4faddbe59d2f 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -390,7 +390,7 @@ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
-         * +------------------------------------------+------------------------------------------+
-         * | PG_active (set at isolation or refault)  |                                          |
-         * +--------------------+---------------------+--------------------+---------------------+
--        * |     LRU_REFS_MAX   | LRU_REFS_WORKINGSET |    LRU_REFS_MAX    | LRU_REFS_WORKINGSET |
-+        * |     workingset     |                     |      workingset    |                     |
-         * +------------------------------------------+------------------------------------------+
-         * |<-------------- MIN_NR_GENS ------------->|                                          |
-         * |<----------------------------------- MAX_NR_GENS ----------------------------------->|
+This should also result in faster tests, since sscanf(3) is slower than
+<string.h> functions.
+
+> +		return perms[1] =3D=3D 'w' && perms[2] =3D=3D 'x';
+
+And how about this to avoid manual byte operations?:
+
+		return strstr(p, "wx") =3D=3D p+1;
 
 
-Anyone who reads the code below should understand what you mean:
+Have a lovely day!
+Alex
 
-bool workingset = lru_refs_is_workingset(folio_lru_refs(folio));
+> +	}
+> +	fclose(f);
+> +	return 2;
+> +}
+> diff --git a/tools/testing/selftests/mm/mdwe_test.c b/tools/testing/selft=
+ests/mm/mdwe_test.c
+> index 647779653da0..3d79d370d702 100644
+> --- a/tools/testing/selftests/mm/mdwe_test.c
+> +++ b/tools/testing/selftests/mm/mdwe_test.c
+> @@ -7,8 +7,10 @@
+>  #include <linux/mman.h>
+>  #include <linux/prctl.h>
+> =20
+> +#include <limits.h>
+>  #include <stdio.h>
+>  #include <stdlib.h>
+> +#include <string.h>
+>  #include <sys/auxv.h>
+>  #include <sys/prctl.h>
+>  #include <sys/wait.h>
+> @@ -284,6 +286,47 @@ TEST_F(mdwe, mmap_FIXED)
+>  	EXPECT_EQ(p, self->p);
+>  }
+> =20
+> +TEST_F(mdwe, exec_stack)
+> +{
+> +	/* Without MDWE after exec, the marking gives a writable executable sta=
+ck */
+> +	int expect_wx =3D !(variant->enabled && variant->inherit);
+> +	char helper[PATH_MAX], *slash;
+> +	ssize_t len;
+> +	pid_t pid;
+> +	int status;
+> +
+> +	len =3D readlink("/proc/self/exe", helper, sizeof(helper) - sizeof("mdw=
+e_execstack"));
+> +	if (len <=3D 0)
+> +		SKIP(return, "can't read /proc/self/exe");
+> +	helper[len] =3D '\0';
+> +	slash =3D strrchr(helper, '/');
+> +	ASSERT_NE(slash, NULL);
+> +	strcpy(slash + 1, "mdwe_execstack");
+> +	if (access(helper, X_OK))
+> +		SKIP(return, "mdwe_execstack not found");
+> +
+> +	pid =3D fork();
+> +	ASSERT_GE(pid, 0);
+> +	if (pid =3D=3D 0) {
+> +		execl(helper, helper, (char *)NULL);
+> +		perror("execl mdwe_execstack");
+> +		_exit(126);
+> +	}
+> +	ASSERT_EQ(waitpid(pid, &status, 0), pid);
+> +	ASSERT_TRUE(WIFEXITED(status)) {
+> +		TH_LOG("mdwe_execstack killed by signal %d", WTERMSIG(status));
+> +	}
+> +	if (WEXITSTATUS(status) =3D=3D KSFT_SKIP)
+> +		SKIP(return, "mdwe_execstack wasn't linked with -z execstack");
+> +	ASSERT_LT(WEXITSTATUS(status), 2) {
+> +		TH_LOG("mdwe_execstack failed with %d", WEXITSTATUS(status));
+> +	}
+> +	EXPECT_EQ(WEXITSTATUS(status), expect_wx) {
+> +		TH_LOG("the stack is %swritable and executable after exec",
+> +		       WEXITSTATUS(status) ? "" : "not ");
+> +	}
+> +}
+> +
+>  TEST_F(mdwe, arm64_BTI)
+>  {
+>  	int ret;
+> --=20
+> 2.53.0
+>=20
+>=20
 
-In any case, it's not a big deal.
+--=20
+<https://www.alejandro-colomar.es>
 
->
-> >
-> > [ ... ]
-> >
-> > > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> > > index c1b24e4029e2b..d0cc88bb9e085 100644
-> > > --- a/mm/vmscan.c
-> > > +++ b/mm/vmscan.c
-> > > @@ -818,38 +818,207 @@ enum folio_references {
-> >
-> > [ ... ]
-> >
-> > > +           if (!lruvec) {
-> > > +                   lruvec = folio_lruvec_live_get(folio);
-> > > +                   spin_lock_irq(&lruvec->lru_lock);
-> > > +                   lrugen = &lruvec->lrugen;
-> > >             }
-> > > +           max_seq = READ_ONCE(lrugen->max_seq);
-> > > +           max_gen = lru_gen_from_seq(max_seq);
-> > > +           if (old_gen == max_gen)
-> > > +                   goto out;
-> > >
-> > > -           folio_set_lru_refs(folio, 1);
-> > > -           return false;
-> > > -   }
-> > > +           if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
-> > > +                   /* Promote second page table access or executable */
-> > > +                   if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
-> > > +                           gen = max_gen;
-> > > +                   /* First access only defers eviction of an old generation */
-> > > +                   else if (lru_gen_is_old(lruvec, type, old_gen))
-> > > +                           gen = (old_gen + 1) % MAX_NR_GENS;
-> > > +                   refs = min(refs, LRU_REFS_PROTECTED);
-> > > +           } else if (refs > LRU_REFS_MAX) {
-> > > +                   /* LRU refs counting overflow, bump the gen */
-> > > +                   gen = (old_gen + 1) % MAX_NR_GENS;
-> > > +                   refs = LRU_REFS_PROTECTED;
-> >
-> > [Severity: Low]
-> > Can this lose promotion hysteresis when LRU_REFS_WIDTH clamps to 0?
->
-> Honestly, MGLRU never works well when LRU_REFS_WIDTH clamps due to
-> page-flag bit limitations, and we are working on avoiding that. It would
-> have to either lose promotion or over-promote, neither is a good thing,
-> and I should aim to avoid LRU_REFS_WIDTH clamping in the first place.
->
-> > In include/linux/page-flags-layout.h, LAST_CPUPID_WIDTH is allocated
-> > before LRU_REFS_WIDTH.  On 64-bit arm64 configs combining CONFIG_LRU_GEN,
-> > CONFIG_NUMA_BALANCING, and KASAN tags (for example CONFIG_KASAN_HW_TAGS
-> > with CONFIG_NODES_SHIFT=8 and CONFIG_NR_CPUS=4096), LAST_CPUPID_WIDTH
-> > can consume all remaining page-flag bits, clamping LRU_REFS_WIDTH to 0.
-> >
-> > When LRU_REFS_WIDTH is 0, LRU_REFS_MAX evaluates to 3, which equals
-> > LRU_REFS_PROTECTED.  Once a non-newest-generation folio reaches refs 3,
-> > every single FD access overflows refs > LRU_REFS_MAX, advances gen by
-> > one, and writes back refs = 3, promoting the folio straight to max_gen
-> > at one access per generation.  Reserving __LRU_REFS_WIDTH ahead of
-> > LAST_CPUPID_WIDTH in include/linux/page-flags-layout.h would prevent
-> > LRU_REFS_WIDTH from collapsing to 0.
->
-> And it still works even with clamping, taking bits from other fields may
-> not be a very good idea, so we should evaluate that separately later.
+--jpuq5u37aeqguatp
+Content-Type: application/pgp-signature; name="signature.asc"
 
-We could revisit this when it becomes a real problem. Currently,
-we have __LRU_REFS_WIDTH = 1 on arm64 with MAX_NR_TIERS == 4:
+-----BEGIN PGP SIGNATURE-----
 
-kernel/bounds.c:
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsT9RMACgkQ64mZXMKQ
+wqnbLBAAhv5LDEApWNiU0l2swrr7F/cteU6+MB5SST3OtqzXCX+H1hjH+LYXCPfp
+EiCaqTWyjsIYgAo6nqIPPhgvDBEibvFRg2xTSmObbYf5RSH+LpwtBrETk/c9Woid
+mb7gBseW7yLUKAkI8K6K9Lnj4CElwgsi63BG6S0ZAPZatAJrAzx/XPXTCvjwPtxP
+Jpdp/+sjdq2gFNlwBho65u8hdJeppDmr/87NhrGjrWz+pTuR2c2i8c5cfYvTf77M
+WNMYJ3b7DObHp9pnqldPf0sHo1qKDIAtHDgZjaSZrwrdrtvlGxLswDdPnkg6sFlK
+D9T35R6BpUkS5cVpwgJze3yzQt65pmCm/V+Onamic0vGcbPjoLTJGYaaG1oGF5U8
+0/B3IEnKO7oouYygDK2QV9CHoFeYyVAUrtDz0ZFheDtrFcjDILyZNxw35u3OZrfU
+AMunGCl9S7E9Br2fq/yVYT8tUfU2wUXT7QdegaZi1AKyKOS5qP54cyUn/5mwHEic
+q6RfaHSoJEk2h5LNJneqmiA6OHZWaUMVvCiYERmoTm0t8WVbGdvAull3pOofZw6V
+L+QsxWCXjmwPPqBh6Skyw7fdFIi2K1RaafYUI98uZYc7x0Uouws+USU9jBRLdniN
+PpmW+7M6pMQWex1XNxFPmxx+gLYRp6HCDnCBv5c29vXfAYGHyQk=
+=OyJw
+-----END PGP SIGNATURE-----
 
-int main(void)
-{
-#ifdef CONFIG_LRU_GEN
-        DEFINE(LRU_GEN_WIDTH, order_base_2(MAX_NR_GENS + 1));
-        DEFINE(__LRU_REFS_WIDTH, MAX_NR_TIERS - 3);
-#endif
-        /* End of constants */
-
-        return 0;
-}
-
-So in most cases, the page flags layout isn't really the limiting
-factor, as __LRU_REFS_WIDTH is already smaller than the number of
-available bits:
-
-include/linux/page-flags-layout.h
-
-#define LRU_REFS_WIDTH  min(__LRU_REFS_WIDTH, BITS_PER_LONG - NR_PAGEFLAGS - \
-                            ZONES_WIDTH - LRU_GEN_WIDTH - SECTIONS_WIDTH - \
-                            NODES_WIDTH - KASAN_TAG_WIDTH - LAST_CPUPID_WIDTH)
-
-To evaluate the actual impact of LRU_REFS_WIDTH being 0, I
-hardcoded it as follows:
-
-diff --git a/kernel/bounds.c b/kernel/bounds.c
-index 06a034713b5d..fb2bc48fd7d3 100644
---- a/kernel/bounds.c
-+++ b/kernel/bounds.c
-@@ -25,7 +25,7 @@ int main(void)
-        DEFINE(SPINLOCK_SIZE, sizeof(spinlock_t));
- #ifdef CONFIG_LRU_GEN
-        DEFINE(LRU_GEN_WIDTH, order_base_2(MAX_NR_GENS + 1));
--       DEFINE(__LRU_REFS_WIDTH, MAX_NR_TIERS - 3);
-+       DEFINE(__LRU_REFS_WIDTH, 0);
- #else
-        DEFINE(LRU_GEN_WIDTH, 0);
-        DEFINE(__LRU_REFS_WIDTH, 0);
-
-I then reran the kernel build test in a 1GB memcg. Nothing seems
-to be broken, and I didn't observe any stalls across swappiness
-values from 1 to 200.
-
-That said, I agree that we could evaluate the performance impact
-when we encounter a real-world case where LRU_REFS_WIDTH is clamped
-to 0 under the extreme kernel configurations mentioned by Sashiko.
-I don't think there's any urgency at the moment.
-
-
->
-> > > +           } else if (lru_gen_is_old(lruvec, type, old_gen) &&
-> > > +                      lru_refs_is_workingset(refs)) {
-> > > +                   /* Defer eviction of just accessed workingset */
-> > > +                   gen = (old_gen + 1) % MAX_NR_GENS;
-> > > +                   refs = min(refs, LRU_REFS_PROTECTED);
-> > > +           }
-> > > +out:
-> > > +           refs = min(refs, LRU_REFS_MAX);
-> > > +           lru_set_refs_flags(&new_flags, refs);
-> > > +           if (gen != old_gen)
-> > > +                   lru_set_gen_flags(&new_flags, gen);
-> > > +           if (new_flags == old_flags)
-> > > +                   break;
-> > > +   } while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-> > >
-> > > -   /* Promote on second access */
-> > > -   if (folio_lru_refs(folio) > 1) {
-> > > -           folio_set_workingset(folio);
-> > > -           folio_set_lru_refs(folio, 0);
-> > > -   } else {
-> > > -           folio_mark_accessed(folio);
-> > > +   if (gen != old_gen)
-> > > +           lru_gen_update_size(lruvec, folio, old_gen, gen);
-> >
-> > [Severity: Medium]
-> > Can folio_inc_lru_refs() permanently corrupt lrugen.nr_pages[] on a
-> > dying child memcg and its parent when MGLRU is disabled?
-> >
-> > While a child memcg C has CSS_DYING set after kill_css_sync() but before
-> > mem_cgroup_css_offline() runs, its folios still sit on C's lruvec.
-> > folio_lruvec_live_get() redirects to the live ancestor P, and
-> > folio_inc_lru_refs() never checks lrugen->enabled, so it applies the
-> > -delta/+delta generation shift to P while the folio stays on C:
-> >
-> > CPU0                              CPU1
-> > rmdir(C) -> kill_css_sync(C)
-> >   (sets CSS_DYING, queues offline)
-> > folio_mark_accessed(folio)
-> >   folio_inc_lru_refs()
-> >     folio_lruvec_live_get() -> P
-> >     updates folio gen: old -> new
-> >     lru_gen_update_size(P, old, new)
-> >                                   lru_gen_change_state(false)
-> >                                     cgroup_lock()
-> >                                     disable LRU_GEN_CORE
-> >                                     drain_evictable(C)
-> >                                       lru_gen_del_folio(C) (subtracts new)
-> >                                     cgroup_unlock()
-> > css_killed_work_fn()
-> >   mem_cgroup_css_offline(C)
-> >     memcg_reparent_objcgs(C)
-> >       !lru_gen_enabled() -> skips lru_gen_reparent_memcg()
-> > mem_cgroup_free(C)
-> >   lru_gen_exit_memcg(C)  <-- VM_WARN_ON_ONCE on non-zero nr_pages[]
-> >
-> > Because drain_evictable(C) debits the post-promotion gen from C and
-> > memcg_reparent_objcgs() skips lru_gen_reparent_memcg() once MGLRU is
-> > disabled, C is left with +delta/-delta balances that fire the
-> > VM_WARN_ON_ONCE in lru_gen_exit_memcg(), and P keeps the opposing skewed
-> > nr_pages[] counts permanently.
->
-> I believe this is a pre-existing issue too: reset_batch_size() already
-> redirects batched updates on a dying memcg to a live ancestor via
-> lruvec_live_lock_irq(), so skipping lru_gen_reparent_memcg() when MGLRU
-> is disabled has the exact same problem. We simply should not skip MGLRU
-> counter reparenting there. This needs an orthogonal fix patch, not really
-> related to this series, I can post a separate fix.
-
-Switching MGLRU on and off is really a headache. I recall we had
-a patch addressing a similar problem [1], where we had to reclaim
-from both CLRU and MGLRU during the transition.
-
-lru_gen_switching() was introduced for that purpose:
-
-static inline bool lru_gen_switching(void)
-{
-        DECLARE_STATIC_KEY_FALSE(lru_switch);
-
-        return static_branch_unlikely(&lru_switch);
-}
-
-This reparenting issue seems even trickier.
-
-I hope we can eventually drop runtime switching altogether. As a
-first step, we could allow MGLRU to be enabled or disabled only
-at build time or via a kernel command-line parameter, such as
-mglru=on/off.
-
-[1] https://lore.kernel.org/all/20260319-b4-switch-mglru-v2-v5-1-8898491e5f17@gmail.com/
-
-
->
-> >
-> > [ ... ]
-> >
-> > > +static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
-> > > +                              const vma_flags_t *vma_flags,
-> > > +                              int *new_gen, int *type)
-> > > +{
-> > > +   unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
-> > > +   int refs, gen, max_gen, ret;
-> > > +   unsigned long max_seq;
-> > > +
-> > > +   do {
-> > > +           max_seq = READ_ONCE(lruvec->lrugen.max_seq);
-> > > +           max_gen = lru_gen_from_seq(max_seq);
-> > > +           gen = lru_get_gen_flags(old_flags);
-> > > +           refs = lru_get_refs_flags(old_flags) + 1;
-> > > +           *type = folio_flags_is_file_lru(&old_flags);
-> > > +           new_flags = old_flags;
-> > > +
-> > > +           if (gen >= 0 && gen != max_gen) {
-> > > +                   ret = gen;
-> > > +                   /* Promote second page table access or executable */
-> > > +                   if (lru_refs_is_workingset(refs) || is_exec_file_folio(folio, vma_flags))
-> > > +                           *new_gen = max_gen;
-> > > +                   /* First access only defers eviction of an old generation */
-> > > +                   else if (lru_gen_is_old(lruvec, *type, gen))
-> > > +                           *new_gen = (gen + 1) % MAX_NR_GENS;
-> > > +                   else
-> > > +                           *new_gen = gen;
-> > > +                   lru_set_gen_flags(&new_flags, *new_gen);
-> > > +                   lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECTED));
-> > > +           } else {
-> > > +                   ret = -1;
-> > > +                   lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_MAX));
-> > > +           }
-> > > +           if (new_flags == old_flags)
-> > > +                   break;
-> > > +   } while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-> > > +
-> > > +   return ret;
-> > > +}
-> >
-> > [Severity: Medium]
-> > Can folio_inc_lru_refs_walk() promote a folio into an unborn generation
-> > or demote it to a stale one when racing with inc_max_seq()?
-> >
-> > This helper runs without lruvec->lru_lock and has neither an smp_rmb()
-> > between reading folio->flags and lruvec->lrugen.max_seq nor a post-CAS
-> > recheck of max_seq:
-> >
-> > CPU0                              CPU1
-> > folio_inc_lru_refs_walk()
-> >   old_flags = READ_ONCE(...)
-> >     (gen=1, refs=0)
-> >   max_seq = READ_ONCE(max_seq)
-> >     (max_seq=2, *new_gen=2)
-> >                                   inc_max_seq() ... -> max_seq=5
-> >                                   inc_min_seq() ... -> min_seq=4
-> >                                     (swappiness skips flag update,
-> >                                      valid gens: 0, 1; unborn: 2, 3)
-> >   try_cmpxchg(flags, new_flags)
-> >     <-- writes unborn gen 2
-> >
-> > On weakly ordered architectures, missing smp_rmb() also allows loading
-> > a stale max_seq before observing a folio freshly placed in the new
-> > max_gen, letting the (gen + 1) % MAX_NR_GENS branch write the unborn
-> > generation or letting the workingset/exec branch demote it back to the
-> > stale max_gen.
-> >
-> > Once a folio holds the unborn generation, sort_folio() moves it onto
-> > the unborn list instead of isolating it even when min_gen == max_gen.
-> > Adding an smp_rmb() before reading max_seq and rechecking max_seq after
-> > the CAS (as done for folio_inc_lru_refs() in commit "mm/mglru: make
-> > folio_inc_lru_refs lruvec lockless") would close both windows.
->
-> Well, this is another pre-existing issue, and it's not that simple.
-> First upstream folio_update_gen() already worked the same way. Both
-> callers (page table walk and batched look-around) run only under
-> the page table lock. But the page table walker is the aging path itself,
-> so concurrent inc_max_seq() is very unlikely, and we actually fixed
-> the unbatched look-around goes through folio_inc_lru_refs() which now
-> does have the barrier and recheck.
->
-> Swappiness skipping flag updates is a wider problem too as it ruins
-> hotness from time to time, we didn't made it worse. Still an orthogonal
-> problem, the fix would add many complexity for a self-healing edge
-> case, so we can revisit it separately later.
-
-Right, I don't think we need to add complexity to address this.
-As far as I know, nobody has ever reported a problem with
-folio_update_gen() in this regard.
-
-Skipping flag updates due to swappiness only happens at swappiness
-0 or 201, so I suspect we don't need to worry too much about these
-extreme cases.
-
-What I really dislike, though, is the current get_swappiness()
-behavior, which forces swappiness to 0 when swap is full or the
-swap quota is exceeded. I think this is wrong and needs to be fixed.
-
-Being temporarily unable to swap out anonymous folios doesn't mean
-we should stop tracking their hotness.
-
->
-> >
-> > [ ... ]
-> >
-> > > +static bool folio_inc_lru_refs_isolated(struct folio *folio, const vma_flags_t *vma_flags)
-> > > +{
-> > > +   unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
-> > > +   unsigned int refs;
-> > > +
-> > > +   do {
-> > > +           new_flags = old_flags;
-> > > +           refs = lru_get_refs_flags(old_flags) + 1;
-> > > +           lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECTED));
-> > > +   } while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-> > > +   /* Promote second page table access or executable */
-> > > +   return lru_refs_is_workingset(refs) || is_exec_file_folio(folio, vma_flags);
-> > >  }
-> >
-> > [Severity: Low]
-> > As reported by Barry Song on v4 [1], does folio_inc_lru_refs_isolated()
-> > need to cap refs at LRU_REFS_PROTECTED when evict_folios() immediately
-> > caps all surviving folios back to LRU_REFS_WORKINGSET?
-> >
-> > Under MGLRU, evict_folios() is the only reachable caller of
-> > shrink_folio_list() -> folio_check_references() ->
-> > folio_inc_lru_refs_isolated(), and nothing in between distinguishes
-> > LRU_REFS_PROTECTED from LRU_REFS_WORKINGSET.  A referenced workingset
-> > folio with refs == 2 therefore performs a try_cmpxchg() from 2 to 3
-> > here only to be lowered back from 3 to 2 right after shrink_folio_list()
-> > returns.
->
-> Not every folio will be returned by evict_folios by that cap and I prefer
-> to follow the convention that all folio_inc_lru_refs* helper following
-> the same rule. We may even tweak evict_folios instead later.
->
-
-I'm not sure which folios would escape the LRU_REFS_WORKINGSET cap,
-as all rejected folios seem to go through that path.
-
-That said, if this is to keep the code consistent with
-folio_inc_lru_refs(), I guess that's fine.
-
-> >
-> > [ ... ]
-> >
-> > > @@ -5122,12 +5245,11 @@ static int evict_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
-> > >             }
-> > >
-> > >             /*
-> > > -            * See the comments on LRU_REFS_FLAGS.
-> > > -            *
-> > > -            * The rejected folios are never added to the oldest generation,
-> > > -            * so this effectively promotes them by at least one generation.
-> > > +            * Putback keeps rejected folios beyond scanned_seq when possible.
-> > > +            * PG_active and refs are placement hints; cap refs to retain
-> > > +            * workingset history without carrying a high tier into the new gen.
-> > >              */
-> > > -           folio_set_lru_refs(folio, 0);
-> > > +           folio_set_lru_refs(folio, min(folio_lru_refs(folio), LRU_REFS_WORKINGSET));
-> > >     }
-> >
-> > [Severity: Low]
-> > Can this non-atomic read-then-set clobber a concurrent
-> > folio_mark_accessed() increment?
-> >
-> > Rejected folios on list are isolated and unlocked, so another CPU can
-> > call folio_mark_accessed() -> folio_inc_lru_refs() and bump refs (for
-> > example from 1 to LRU_REFS_WORKINGSET) between folio_lru_refs() and
-> > folio_set_lru_refs().  folio_set_lru_refs() then writes back the stale
-> > lower count, losing the concurrent access and causing
-> > lru_gen_folio_seq() in move_folios_to_lru() to place the folio in an
-> > older generation than intended.  Computing the min() inside the
-> > try_cmpxchg() loop avoids overwriting concurrent increments at or below
-> > LRU_REFS_WORKINGSET.
->
-> I mean, it really doesn't matter? With a very short race window and an
-> almost unobservable consequence. There are many race windows where we
-> could lose some hotness info, and this one is really trivial.
-
-Sashiko seems to have changed its behavior quite a bit lately.
-This is really getting into nitpicking territory.
-
-Well, if this is a problem, it should be a pre-existing one,
-since we used to set it to 0 as well. In any case, we are
-promoting rejected folios.
-
-Thanks,
-Barry
-
+--jpuq5u37aeqguatp--
 
