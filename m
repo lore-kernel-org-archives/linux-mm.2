@@ -1,94 +1,138 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56CA1606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 09:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF869606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 09:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeOXK8N6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceg7iYMP
 Received: by kanga.kvack.org (Postfix)
-	id 46CBB6B05B6; Sat,  5 Dec 2026 04:08:55 -0500 (EST)
+	id DFDD76B05B1; Sat,  5 Dec 2026 04:21:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 41D9C6B05B7; Sat,  5 Dec 2026 04:08:55 -0500 (EST)
+	id DAE9C6B05B2; Sat,  5 Dec 2026 04:21:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 333666B05B8; Sat,  5 Dec 2026 04:08:55 -0500 (EST)
+	id C9D3A6B05B3; Sat,  5 Dec 2026 04:21:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0E4B06B05B6
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:08:55 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8B936140329
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:08:53 +0000 (UTC)
-X-FDA: 85509354546.01.78DD23C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 00B7418000E
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:08:51 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BeOXK8N6;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796461732;
-	b=3rqSDniAYvXY01F+mUgqeBNd6a/yM5wayLZO9A75ovscXroEkAaI5NtaqyrmhTu5UySazL
-	2LI2pDGkb6ky6WNbs/OcN7TCUA8MXaWqzIp19c327Hg1eiDAVJ4SpK9AjB6aL9DRhC2cks
-	dfEcW81VUFq3Lza0A11a2Ja4mYOtAqY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796461732;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A7E976B05B1
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:21:08 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 39D93402FC
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:21:08 +0000 (UTC)
+X-FDA: 85509385416.16.150959C
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 4781816000D
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 09:21:06 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ceg7iYMP;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf08.hostedemail.com: domain of daspreetam4@gmail.com designates 209.85.128.177 as permitted sender) smtp.mailfrom=daspreetam4@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796462466;
+	b=MkZYv8VUVdxeZpXCVxl7kaJ6akZmc+Gslge6HESWpb8amYmD28NLj55X9lnWTV0v9H0GYG
+	vammZ8vZI4sNUFQBuJw4Z2JfmLRxbvvosR292c7oN2bjtF3BXMa7qL3IVEQGbKBTAY4KZb
+	19fay5zV81xy5e58BOM9mYT36XmrNLk=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796462466;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XYtmrrxhHMKRWhj8fO4C76b+8CDQ9EXax0v4TYKH6XQ=;
-	b=nlz4gkuYedmZ8qVnAbS5Co56HDASvcXj9e9j85H0NMASi6VzwCAL6Fksir27Q+GxMx4I/0
-	2T3gQYkH6SzLfr2ZMUyF13vRRj2BE4j1vUeBHe98fp/gY/+Ls5VjjGeqV89y4vr1Z71Y/R
-	dpceW4E25fCVRh+U5fhP/FDsDaslpBU=
-ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BeOXK8N6;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9FF0A601EE;
-	Sat,  5 Dec 2026 09:08:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E72061F00936;
-	Sat,  5 Dec 2026 09:08:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796461730;
-	bh=XYtmrrxhHMKRWhj8fO4C76b+8CDQ9EXax0v4TYKH6XQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BeOXK8N6KDSIAr3eF8EtZRZ5WtYdLfZrrmcxehTUH9zecqjoo5hEOCR34VuE8ATzd
-	 7EvQv5U2JRnoCqa9+dMDI2y5VFWPqJfLTs7UNubvM8SYuLN2RqLuWRZvdlm9/3Mksw
-	 xTP6nC3k67pxsQecAUgpBnwTjZzubXtYSZqRur5RCuM1xe6XGzB5LmVZeIKNlOJbKt
-	 0xtIYXD4ARtawgcPW3Ff+qsnuMhDm7RPCfpUsx1Q4QtHlxXOmcGQJwNMSt6+0SSpkl
-	 oXpffkqDBCPRacSIqGAl9aGkXoEjb+sw65TpyuD8UOeWItEsbyVLqRFMvV1J1PsofY
-	 HK0e69QD4TvNw==
-Message-ID: <sashiko-outbox-251335@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table
- releasing in exit_mmap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michal Hocko" <mhocko@kernel.org>, "David Hildenbrand" <david@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, =?utf-8?b?TG9yZW56byBTdG9ha2VzIChB?=
- =?utf-8?b?Uk0p?= <ljs@kernel.org>
-Cc: "David Rientjes" <rientjes@google.com>, "Ben Gardon" <bgardon@google.com>, "Johannes
- Weiner" <hannes@cmpxchg.org>, linux-mm@kvack.org, "Michal Hocko" <mhocko@suse.com>, "Chris
- Mason" <mason@kernel.org>
-In-Reply-To: <20261204090827.568530-1-mhocko@kernel.org>
-References: <20261202212147.379270-1-mhocko@kernel.org>
- <20261204090827.568530-1-mhocko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 09:08:49 +0000
-X-Stat-Signature: i5xhgyn651eagwd9heoto8hg6777ob8u
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	bh=ekqhzAeumk29NE9ZisWRYXreoH6OUWLUfSoYZN0BJ5o=;
+	b=LSw9ELv8wMU3DegCSJXD35uHjhrnD685/K9Du70r5rBpT+xpPKwZpTb0RT73GZ1C8GrJ2r
+	w/IiEu8h/7qNYpsw0ulTOl2kC+hBazpMsa3lvt8Yuxdv9XzVjycIMK3s8qU/lpFK0qtG2G
+	/SXP8d/C4/XcNvECvz+s3+PiEYBpeLA=
+ARC-Authentication-Results: i=2;
+	imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ceg7iYMP;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf08.hostedemail.com: domain of daspreetam4@gmail.com designates 209.85.128.177 as permitted sender) smtp.mailfrom=daspreetam4@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b595601695so17534397b3.3
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 01:21:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796462465; cv=none;
+        d=google.com; s=arc-20260327;
+        b=On68I8x2rD3Rz4sDdBDHGWDWK6kwzAM9oLMD3PNwV4jgMLcRyIiYpeiHdxmiKBFYSK
+         kR7WtpENrh6chtYz2N2zTxd12vwL7fmCgGN6Em/JHta1MdoMzrF7BFpZYUKAneNhHZ+4
+         Fg1Tf7cTzyA/0P/kXA9kJbtcyRL+l1PX6AIywjAhCZfhPn6PNAeObV0cfXcKVg9H5deI
+         TIr7p/q4YP2MR1B/8TE5Yacms2k0grQBXK1KhpqCCiCXmPSiMXLtdDKlKLpNo5E7cXsM
+         U73PiUajNF4yZzyf6jKXCg5196oqWCR1RKZHuchdKiN/8yokzceXCC8TEMiVbZnSoRLQ
+         MCug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ekqhzAeumk29NE9ZisWRYXreoH6OUWLUfSoYZN0BJ5o=;
+        fh=xihPWYLKDAbFxNFUPUcrPihjZ7u68jb54Ct2wWTZYc4=;
+        b=hdA4rTBVl1H9++5uWnvcGza+74z67w71DOg0nzbSmw9PeDcj8zt/QQYqSqeI9Q1nia
+         XtP9BMav0V6mDbK1vkgZpdatrhpY8vWJ2unS0Sxj6zZkotV6sgSgy9AqvPme9iMi6G8Q
+         299oML6TTZhCS/27sDeWDuiQtrPBR1KjwLZh1onu0HW3jRtLM9WdMMyGMS7tr86u0Mnx
+         8FZhXVFo80mHUV0vDnSowYf9v7ug8zlzgOO2csQa1yzWRupUAtMi3c9LfXpZaoRpp5zB
+         kgaVph6YRYYePKBpgT3duYDcMOlEXg/zFwUEH5jI853gqfxQrkHWBlMc0GNZ0EsRHtp0
+         84UQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796462465; x=1797067265; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ekqhzAeumk29NE9ZisWRYXreoH6OUWLUfSoYZN0BJ5o=;
+        b=ceg7iYMPcFLGxgNjFxH1gXfe67soA3nZ2mAymoLxw39bLB0ECp2FyTdD6Ue8aoxvC1
+         oTmtdGt4ccE576GpwY3bmM73ftRUotRKbr5/f7WAYJJJhOmYZktdmS1/3o6LqyKamEug
+         t+fapDYm/FTNWLp7/+Os2MJUmoKsoynnxQ6ZaX7pPvaMG6cGMI8ZRKou+uOydQagH1aV
+         8UmYhHz5i6aCT+/Zf2x5yGBrGvGicA8VLxMoLAOcDt3knn3WrjVmCBvbtm7xw22ej288
+         NU4Ktoq7kA5mQco12Yq3NQfZ0LA2PI/9zvnZpdSL30c4q0N0/HTWnJk5UCisokBK2bYV
+         RJmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796462465; x=1797067265;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ekqhzAeumk29NE9ZisWRYXreoH6OUWLUfSoYZN0BJ5o=;
+        b=MY6ifF3qYX3e2xJtUSUIbBqHs5PF3oD56pUGOCpahASD82LYQPe11rWFual/a0HgZ2
+         gC58bYMrBeQs2XvE8kZaQDVqpzmMwDsfsoFUZslYdVZal2m1857X/4NCHIvy6YchC5H0
+         bbR/+M7NnmOx+FAJX9N3p+POLBfgNLHM9hw83gjXKb+qUKRPQAZyHRbq54EZ5E2QeF1b
+         TyJj/kDjm//yJnH5WVJsb77Ryq4uuz4QU3HpsnShehj6tLErdlPldaiXU7aZsWWrqqRD
+         Ja92irtF46AQOIDm/xNHFycb6nwr7twwObSZd6Y6jh2ckaT+Ql5q8PpY/Rd0Fz0S58IZ
+         x0Pw==
+X-Forwarded-Encrypted: i=1; AL+hErE12Q6DaQbCguA2kEzSrBrWZddWAabVpah70LJm2nhvxz/dV6ESe2D3wtSoy1XNQ3+9gNzpR1pgGw==@kvack.org
+X-Gm-Message-State: AB4q+uHZhxF04Lmb1dpzY1Hld3bUvUT3lzJ9AYMpcK+kkawDulX9BJH/
+	wlJIqOkw+CokcLM7cX/cmVAgBzeWfIw5S33pBY0yCmUUNZzU2/sEBsxXs+fHG3wZgSwv4K4bMXp
+	2QUXrc9OjB1TEqWlZdV9wMDGKnN14Vy+5xGBfZaY=
+X-Gm-Gg: AZFdTZcXsGGtsHYMVAHlJTrBZWRSO5OZvqZnAYagVh3JjVDkVt9NKAnBkSYlUQit5lT
+	LYyDSDB8lA7P/P9XqhWHy0WA4tzipdIMGa0sO6ay/5wKyVcqrYc6ZHks9TTtM2QUUtbNEOu2ImV
+	qpteCxZBs564+L7Ql6N0jE02NmTuFszuao2YN1uP/Fb7UWGGKn9UdXLw7k+v9Ra1vX4MCTBaNYe
+	nJpl8lFGycescNZNMCSjED4hsMAkZj2JTdsKYOUGFKvc9+jZWmkfiGKgYhgMOaIejv1ksWHdBrg
+	ddci/sIYZ7tgUspICqxWPbLkRYak77VyXZgd90qgNMIBkY+dKQaAqrl+mSsm1j9wHrT/BZmeYxN
+	GzRHJyeZxpHK+I+jo8ffQYN+NvyeqgTnPf0MmjXJDZ3xlhW7wLPFoGvMmzIS94tAAZPa5cGMdhm
+	J6ICUoHISH2reBnetnlXxU/C4Ytaw=
+X-Received: by 2002:a05:690c:a96:b0:8b3:5f18:7f81 with SMTP id
+ 00721157ae682-8b660ddbfb0mr16515077b3.65.1796462465269; Sat, 05 Dec 2026
+ 01:21:05 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261204222623.50735-1-daspreetam4@gmail.com> <CAKEwX=NnvDFiLr+EDKiuTUTCC5T3G02aoSue-Kiq9tNFkiB1wg@mail.gmail.com>
+In-Reply-To: <CAKEwX=NnvDFiLr+EDKiuTUTCC5T3G02aoSue-Kiq9tNFkiB1wg@mail.gmail.com>
+From: Preetam Sundar Das <daspreetam4@gmail.com>
+Date: Sat, 5 Dec 2026 14:50:54 +0530
+X-Gm-Features: Aa3M54ri4OyxWozi7dWHhFhzPle5r0tbq1ek9cB-8ynbyh8OXNnTNdfE8p56KD8
+Message-ID: <CAJK7woNkDo4pXJ-iau0-AZacB40hiw_4TrBBai8hYV7=v2hmOg@mail.gmail.com>
+Subject: Re: [PATCH] selftests/cachestat: test unaligned and zero-length ranges
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: hannes@cmpxchg.org, shuah@kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: multipart/alternative; boundary="0000000000001841520661df8311"
+X-Stat-Signature: zmcq56m8zd7zm35p355iei18gyfdhu74
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 00B7418000E
-X-HE-Tag: 1796461731-905307
-X-HE-Meta: U2FsdGVkX19xpIbi9D+tHU/w5/MweL8H8ZNX1o2LJAHw+SCzXJUdqFk9yfemt4IIf+paXWXDGNu5dUQXb/HqPVlJK5aWBu+kWXrNdmjMGfRaME8Kl22HB/iwV9QNPIqgjN2p2wptpeKbqJrf8tmgaQRQmgNRzCJdnwDvNchY7Fzz5dnLmNSZpX5Dfw23eT+XsJGXajrPl9B/CI6Ra3LegqKt4gCI+uphBhl8LNla7fJLpRq6AgSrUJumrlM2LOuvWI16nLBWZQipZBDhgZu8OXnYa+v4NafysESwMW5tLheyHSyHEveAffM0j+zFfnrtb0TVvbrdUwIOT/JpVB7bjeOndrPyCKA5EbcNQwIrmlscKXMnpnzxVddF1cTenQCawOuMiJFYPqSd+UI2FsLHlT9kGILXbPZWaPodTA3JIKazLaf+0Lv3J9ilx5LWI0g7Cp9UATIeBj4NaudNHBqjIBtetAAdN4Yg1NfBLKxHTS7RxWwgDxTU9/lGvEUhj439MWWkjMx+uNNPGfNnsXjglmQrjffp4kc7rHBI7myxiw0BLHwU8bzM8vlFNrjTv33mCJd1i3G7OviJu3cp+xVX45R1rKHkdp+o6guk5Wt+GyjJIQBhRSDQxJNnwAydgHuXSSYqr7D/QVijE1S9P06cBP5NZh//wUpqez/7S/gnggw+qtrWEsHyrSqQqywda56EeBF82ecKCA/NZyhnRFtnOVADtL6tFRAeaps1J1AwOWySR7SnDrqoa7xX6+ymyV55sRGdnIhDuOPKkIGqewI8+C2/a2aUyIXnyrIC+IMtuGuihV86faRyWtkNAoO+iExxPMwNCTTOtpFVKgMZcjuuJhRgURisn74pZgThAD0EeG++vhgqTRZapt3laz2OaFxH67N0PKqIcD+4N8y7RnMvrRDYtwYNiDmEvgqMSa+gxcQ0AWdNMUf7l+UUa4cGnw8HzvKf+7Aek2xQzDx1MTw
- YsUgfFIr
- yHOhzfgZu+c8VdMW0uEpvsZDjlE5V0Ojy+VjNdZD6uERmAnTaTGPxlos2ZXh797Qoe/S/73vHJ7FB87fKjViRZ+iQInca+dwXKtfi3jWnurnmq06CqDbvmxfWPSvplcxi5XbtE/2J/oIdwFUt1Qg1l3O3RBmJ2mr56RvtDEZ9S3y46es0jjr8XxT3WifY4w0KdA/CCyOF9nwN/guQhOmrifxtdKFA+ZLvUUVmUXI2IlqCu8boAE7dSI9Nad6mpx8T5LjTQZL8kkEv7qdBsc3pDBHBWWzwptjCxzx92iMefGzG1abpIIdDkersiFZOQenGqhaAoA0f7tpcIixzlJ78fNFewvUQT/4EbuJmdbIe5+h7lSScXs2y2baVdjWVVydePl8gAq3MS39FGe1XyIWbVQH4GCYawE72MqJ2OlDDSpHMooH8BgftHfSukuz9zyYJr1Rv1DHcdA1zPUUa+TEod3SXgQtMWfKgBjMPPGtRmwrc9yBjK9jjg9Km+/5XYLLetHkNnY7xdbDqemPXGsfnLnmzF/t23IL6jzaAJptAkIovdZQLm31xzIXJqFtnsGMIfetWG7TlDpWlH7qzhVuZ0Q7HHgv6yVQlR7Iyv7DyFB9tN0OqY/RRCH70oq9GYhvGNw8CVWWuHdf9QBKqWW9EdyvfF+aN5j6FoUCcCT4XQ31OEgpBDjc+2ho9bPwh2BFY4GjXKtGL6FFZnyr41eh61ixkShnLwd8bTkYTF3Sx4SyL1mAabll8un7u7cMJlkQiOEdCKbYmMCaZg9SEMnD6mu1cvkSepPOeNsKf1JxWdXP/lLsFs3GR22CePpL6vaYQQIj8gkZ3RRO0faY+r/wbTduyb2Fx4NrPUZYj7ao0pzsVozWwMyFjROYNmIBOhLAanLHE0xikqvTsO2sGhejBP/2sz9s9NA+/aOxLCYCURTU1iQFznII/cDRGiplz1bODWBe6wClSL+dHTjA=
+X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 4781816000D
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796462466-946029
+X-HE-Meta: U2FsdGVkX18c+/3VmNU7z+eufgXRqSI9o2+U/POKDSn2SPU5iKGunb4vd4Rebmrk2EAhrIKF/WIdSiHdTTyTrDO1rADHcQ5W1FQDw268BhlTpTInSBY1Q9UC21ii3+l5utwqhgDoQHoBdHEbHr8cKm1ZU6URAoeC4i53LaZtOCcQPX16uBNTRkxlp3oFmaf8dfyAYwR9+InJEJyBt9ut2BpYcFhkPbF5XncbhtVHUgmKybb92tnh38VG5g0E6vJEZH+vLy+4UBfK8r4uzJhfMA/kt5yMSZcuJiqNiREFbOvONSyEAu4CLbTlKN9pZUc30HhJHw4BrNTIeizeGasSi1G9JnNCztu9+Qwuqo3sp7zs/9DFCTV5QLiEjpBQSWQ2ElG6jagUaY5wW9N4DO2E+eXvbwhMALZluSQIDUm7tdu0Pe0Nc/mEJ3OhnGaTigJ+Ootv8XSCQiHbjHS5MaBhNnfCZug0MVsxA2C0RBv8vpB8zDGeVZYRoAvJmXWFBLdDnc+tvsj+KjVo1gbLBySkW5hOHQjF5aN7ffLrX2gvtB2klWWLdEobM7TKhTxZO4Kq7TiukVerDZU85428ci63054FLA7O0yUTvKxjSkSpbG05UENVPCTiEpqczlRbHRKeAFi68u5PKeVXUKPjPIBdNCKH4IzKy8NJxSuHBr/BKZdRDLOqSDzM9HPvW9elQQEBnISFHQWKpnkkgpbQysYCuH+JLZKcDEKmpP2ZbJlvayr352FjeoTDFyiHwxZfR5BlZIwroVWRMcmMRri2jREmJY3v9o5KLfNVVj2PD7cbPYtN4DN+u1y/VIqM7XekjUqxxDW3D6fMbPINeWHqitT9h2JkIIuLo3LKxc/nUTUcrSFcEw6D3j7J2oQiIzJ9UtUtjDZ/fIQCK5Nt0uXHw0yjwzdS9LMFE26B+D51ZUTiYg+KDsp8Lp/7PGVUjiqiD4LU/AxIsmQUAPlaA+BGs6n
+ ii7EjABu
+ f71TxooEGQqvvv1jwk50t1Dw8r/a7jIZOMjnVmj5qUZkAJlsBvFi2LuhnsYrKIIfXEmxu8QMC1MLg7HF1j6LQkMmtMC2VrGVsFzY/OsehH9Oko1G34jvsP2VGpJtdNapFgg+L8sn0MlhdDMLFY1s+W/XdQa9uQPSVPFd8oQR8S56eLOP/AbQsx88unXFUjDsXmEYeve+PCBtIw1TVkQtErZL/C0RAeN558nnS1GE+R+SSlrRrOmRjVA2rvw9rq3Yd3py7LJSvhIP0kwEw5AxHOagKN7Y1zZ7g425eLrkc6dqrrHw6Gtc+Y18exL4ASHuLfS8JwqFKwPSxXfn15whREkQWJclb8sLQ2zYyGq/5dTretDZ1B/dPZcr1fZbgCILiPPWjf9G8uOlAclFUuIbXYvWUZtUA+NmyagLw2Be/xaBBvGcPX1c2mYYe0gvm5gB9xwhBm9LQ1HfKdFnY11YPmsZghglT3zJKGRnLtWntOeMFKvcEr0D2KhoHvtlmv1Tx/+GOUBpW3q6au3kcaVoOCPFiM6EYIcPzc6p7meUGO6h8sfgBswZ6btDWu1pYd9lRx1SnLdz4NZDn6JzcM8RT21ZTUyt20zOCi3Fjl4h+zBh/RUVqwo9Z0+d0yAaH/N8TPCni67zuYns8JAJojXr1VeJUXuM7Ic+j5JC4nugK9KsQr7cgfIDoImcnorkM5iMbzMnmYEazHp+hPJT2gsJs00XRj7eO0G+ai7lP
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,62 +140,54 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: unconditional rcu_barrier() in exit_mmap() causes
-  host-wide IPI fan-out
---
+--0000000000001841520661df8311
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-commit 9787fa5ac768ab0418163ad0ad5fc79777504b21
-Author: Michal Hocko <mhocko@suse.com>
+Thanks for the reply. Let me elaborate.
 
-mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
+The patch adds coverage for the following boundary cases:
 
-This commit moves mm_flags_set(MMF_OOM_SKIP, mm) in exit_mmap() to run
-after free_pgtables() and tlb_finish_mmu(), adding an rcu_barrier() for
-OOM victims before setting MMF_OOM_SKIP.
+*First test: Unaligned range* =E2=80=93 Queries a two-byte range spanning a=
+ page
+boundary and verifies that both pages are accounted for.
 
-> diff --git a/mm/mmap.c b/mm/mmap.c
-> index 43e2a1ede9b84..754e3efa73666 100644
-> --- a/mm/mmap.c
-> +++ b/mm/mmap.c
+*Second test: Zero-length range* =E2=80=93 The cachestat API explicitly def=
+ines len
+=3D=3D 0 as querying from off to the end of the file. Here, we verify that
+querying from the beginning of page 1 to EOF in a four-page file accounts
+for the remaining three pages.
 
-[ ... ]
+*Permission handling* =E2=80=93 The existing device-file tests treated all
+cachestat() errors as failures, including EPERM caused by permission checks
+on certain devices. This change allows expected EPERM responses for
+selected device cases (the last two entries) while continuing to fail on
+other unexpected syscall errors. The regular-file tests still treat EPERM
+as a failure.
 
-> @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
->  	free_pgtables(&tlb, &unmap);
->  	tlb_finish_mmu(&tlb);
-> =20
-> +	/*
-> +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> +	 * killer will only skip this mm if it's already freed all it can.
-> +	 */
-> +	if (mm_is_oom_victim(mm))
-> +		rcu_barrier();
-> +	mm_flags_set(MMF_OOM_SKIP, mm);
+--0000000000001841520661df8311
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-[Severity: Medium]
-Can calling rcu_barrier() unconditionally here cause host-wide IPI storms
-under memcg OOMs?
+<div dir=3D"ltr"><p><span>Thanks for the reply. Let me elaborate.</span></p=
+><p><span>The patch adds coverage for the following boundary cases:</span><=
+/p><p><strong><span>First test: Unaligned range</span></strong><span> =E2=
+=80=93 Queries a two-byte range spanning a page boundary and verifies that =
+both pages are accounted for.</span></p><p><strong><span>Second test: Zero-=
+length range</span></strong><span> =E2=80=93 The cachestat API explicitly d=
+efines </span><code><span>len =3D=3D 0</span></code><span> as querying from=
+ </span><code><span>off</span></code><span> to the end of the file. Here, w=
+e verify that querying from the beginning of page 1 to EOF in a four-page f=
+ile accounts for the remaining three pages.</span></p><p><strong><span>Perm=
+ission handling</span></strong><span> =E2=80=93 The existing device-file te=
+sts treated all </span><code><span>cachestat()</span></code><span> errors a=
+s failures, including </span><code><span>EPERM</span></code><span> caused b=
+y permission checks on certain devices. This change allows expected </span>=
+<code><span>EPERM</span></code><span> responses for selected device cases (=
+the last two entries) while continuing to fail on other unexpected syscall =
+errors. The regular-file tests still treat </span><code><span>EPERM</span><=
+/code><span> as a failure.</span></p><br></div>
 
-rcu_barrier() serializes on the global rcu_state.barrier_mutex, sends a
-synchronous cross-CPU IPI to every online CPU with pending callbacks
-(including nohz_full and rcu_nocbs CPUs), and flushes bypass queues,
-hurrying CONFIG_RCU_LAZY callbacks host-wide.
-
-Because memcg OOM kills are not rate-limited and mark_oom_victim() sets
-MMF_OOM_VICTIM on every victim, an unprivileged workload in a
-memory-limited cgroup (especially with memory.oom.group=3D1) can trigger
-repeated host-wide rcu_barrier() waves as tasks exit.
-
-This also runs when MMF_OOM_SKIP is already set (such as by
-oom_reap_task()) or when free_pgtables() queued no RCU-deferred page-table
-frees.  Skipping rcu_barrier() in those cases, or using
-rcu_barrier_throttled(), would avoid unnecessary global barriers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204090827.5685=
-30-1-mhocko@kernel.org?part=3D1
+--0000000000001841520661df8311--
 
