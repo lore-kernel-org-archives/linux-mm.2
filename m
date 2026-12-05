@@ -1,89 +1,155 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF85B606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 00:57:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20D3B606A32C
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 01:24:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ox887vcW
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=D2wOS6Qj
 Received: by kanga.kvack.org (Postfix)
-	id 54B466B05B2; Fri,  4 Dec 2026 19:57:22 -0500 (EST)
+	id 0A8176B00EF; Fri,  4 Dec 2026 20:24:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4FC0A6B05B3; Fri,  4 Dec 2026 19:57:22 -0500 (EST)
+	id 07F926B05B1; Fri,  4 Dec 2026 20:24:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3EB456B05B4; Fri,  4 Dec 2026 19:57:22 -0500 (EST)
+	id ED8276B05B2; Fri,  4 Dec 2026 20:24:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1E1506B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 19:57:22 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id AF3441A053C
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 00:57:21 +0000 (UTC)
-X-FDA: 85508115882.10.F195F06
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 300CA14000B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 00:57:20 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ox887vcW;
-	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 78ADC6B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:24:18 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id E237A140622
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 01:24:17 +0000 (UTC)
+X-FDA: 85508183754.25.418FE18
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 8AC9516000A
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 01:24:14 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=D2wOS6Qj;
+	spf=pass (imf08.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796432240;
-	b=Kw9Ae7uQfKtuHrRYfEz84mo8j8fxAJwWo+rMrYiMhOBb/SsKom4pIY/kFHAKpipAFMhEKZ
-	tqxzHWA+K0U4LqBtYUqR2nGiHATdQeRBF9/ydvq3qnlFfzpazpyR/WUNYwTMc6Uz4MJRjB
-	oP6of0QZrTTsq3HR+KE7b/VDDaFTPKU=
+	t=1796433856;
+	b=7EizPdv3cUcFDphvYgNQfJnbtVTpMIdQMVMQLyEOxnjb42ULZ98WtQKRpe+NLziOOFZqDd
+	cej5fh1xufd1cteP8DORZRAhuBXXrYB/2EyqOpA/614Y+u2XtJzqLCOq+M3wjRx7UFr/Rr
+	dfS7Dvx7KZ3d0RDcZxNb8GmeBKoSOWk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796432240;
+	s=arc-20220608; t=1796433856;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=IhtrnTiGQnODxmez5wzk5pu1ltqnCOjyIywK665zc/8=;
-	b=L56T1fh3Ilx58byiM3FDzxr+NDAD244RqYrBMcPcgQ2Rx3kNR9QuMRfssiHoMIOsyxPQc1
-	TjALTFByDR1l95QpFFo2x07ec5nGTRpVED4hJpJ+rLRn3IaZqYg+zk1jvB82Fgdolea9Yy
-	oX0ZO4C//T6f+U3DgTECvhkQuRblkqQ=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=WLC6+GNwWQFh0cEeAAMCSOHz9bvXhiCDfphYp42yVmw=;
+	b=x6MaHSa8UfVCavEeVV1knpAe14c0GV+BTQKccH1sr4uaJGHbuQqxAvFre4CFVcNCiggPzV
+	eEOdIfiOgDXIPPJsh2UThGRWJyxXkpfh1kjmpqRFiSXfePK8UH8FH8tba5tk+oP9YCACCV
+	nNvv1B6tZqi2dQaS1dxtenV7WnQbWPM=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ox887vcW;
-	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A114F609A2
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 00:57:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B46E1F0092B;
-	Sat,  5 Dec 2026 00:57:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796432239;
-	bh=IhtrnTiGQnODxmez5wzk5pu1ltqnCOjyIywK665zc/8=;
-	h=From:To:Cc:Subject:Date;
-	b=ox887vcWCrwuc98lQjPii7stlfunPkCtu3hcFnNd3LGc8uFh0HefVSxlJ4UnDcyx9
-	 bhCw7mD3dk8oe2QKVJ3vwDF57ClW3WjolUgHvEg8v+kLFUzWMu/lZKkcMQPjdgVjxP
-	 rv0+T1mDyAGAGFr4HyHZfx61Ug6K4sZWSTHQH74p2SdyWvu7XG/lSbPUuuIhCJjgqZ
-	 56c+LuFHGfTbhsrqAYz5oqt2KsFKMIfsVxGnRcD8EdxeYtvhpxJayxYWbFTiSMPNiR
-	 50jv8BKi0R7LhdbW2SkfISTOv7Uq6/82n2Y+pU5a/Y26/JwDyee/jmbGc2Tl3j4bx2
-	 TUNPjaO7ZBC3g==
-From: SJ Park <sj@kernel.org>
-To: damon@lists.linux.dev
-Cc: SJ Park <sj@kernel.org>,
+	imf08.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=D2wOS6Qj;
+	spf=pass (imf08.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796433851; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=WLC6+GNwWQFh0cEeAAMCSOHz9bvXhiCDfphYp42yVmw=;
+	b=D2wOS6QjVfp0/rEO34q4kSAb4l2ao7ztvSVYqgKCXpg5Ja9btsLyg3OoHsi8sAznFQGsQ1YTjE8Rq5co3y1bIv7rVRISohW+oYAfmMDs/MYKKzhwhQ65+Ozosp+8uTSOtxfoJKXXSs/JW6IEGhnpldk/AsyTF9ePd4Gx+J26lsM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGIK4hI_1796433838;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGIK4hI_1796433838 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 05 Dec 2026 09:24:09 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: tongweilin@linux.alibaba.com
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	akpm@linux-foundation.org,
+	rafael@kernel.org,
+	mark.rutland@arm.com,
+	james.morse@arm.com,
+	robin.murphy@arm.com,
+	nikumbh.adi@gmail.com,
+	tony.luck@intel.com,
+	guohanjun@huawei.com,
+	mchehab@kernel.org,
+	lenb@kernel.org,
+	xueshuai@linux.alibaba.com,
+	tongtiangen@huawei.com,
+	tianruidong@linux.alibaba.com,
+	baolin.wang@linux.alibaba.com,
+	ashok.raj@oss.qualcomm.com,
+	jonathan.cameron@oss.qualcomm.com,
+	david@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	ljs@kernel.org,
+	surenb@google.com,
+	shivankg@amd.com,
+	wangkefeng.wang@huawei.com,
+	xiangzao@linux.alibaba.com,
+	ying.huang@linux.alibaba.com,
+	linmiaohe@huawei.com,
+	nao.horiguchi@gmail.com,
+	ziy@nvidia.com,
+	tujinjiang@huawei.com,
+	mgorman@techsingularity.net,
+	kaitao.cheng@linux.dev,
+	chengkaitao@kylinos.cn,
+	muchun.song@linux.dev,
+	nico.pache@linux.dev,
+	ryan.roberts@arm.com,
+	dev.jain@arm.com,
+	baohua@kernel.org,
+	lance.yang@linux.dev,
+	usama.arif@linux.dev,
+	kas@kernel.org,
+	kees@kernel.org,
+	andreyknvl@gmail.com,
+	dvyukov@google.com,
+	glider@google.com,
+	ryabinin.a.a@gmail.com,
+	vincenzo.frascino@arm.com,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	aneesh.kumar@kernel.org,
+	naveen.n.rao@linux.ibm.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-acpi@vger.kernel.org,
 	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: DAMON Beer/Coffee/Tea chat reminder for the week of 2026-12-07
-Date: Fri,  4 Dec 2026 16:57:06 -0800
-Message-ID: <20261205005707.95416-1-sj@kernel.org>
+	linux-hardening@vger.kernel.org,
+	kasan-dev@googlegroups.com,
+	linuxppc-dev@lists.ozlabs.org,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: Re: [PATCH v3] mm/highmem: refuse to copy hwpoisoned folios in the !copy_mc fallbacks
+Date: Sat,  5 Dec 2026 09:23:55 +0800
+Message-ID: <20261205012355.1405976-1-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261111111033.627610-1-tongweilin@linux.alibaba.com>
+References: <20261111111033.627610-1-tongweilin@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 300CA14000B
 X-Rspam-User:
-X-Stat-Signature: 9if4gmb474bo6wwn8wzebmk1upszw3hy
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796432240-6299
-X-HE-Meta: U2FsdGVkX199R4tA090YRH7mwhTY4v9bQdctOur2E7WXS5NvY2bOAYEVYiennPU3WnGIXi21ayCp9AnJV0ddtIEeoIqeXJPsyKPRSBzpTSgcL4XagSPAX6UdHgVkHl+J3l8eyBO7JJ389A5qEbrBWFVQqVEmzBO4pkhJP93GoOpikNSb2cR//a5dZCWwwIsQd7WTU8qmoNAO/Ad/oMhbgEeoVHSRMPeosaZm8kM/UM67FMMaT67zTaDcXn9Q48BCoxAW9AAUeeUeO4E1csm2zrQ6XacIUk5CwEBrQryQVasTbk9wZ5ewt53fSLTiUiYaLBNwM3RxhI1vcV9I2jz5gqEsf8tM4Oen5LAW8jHPwBrd7WT7tEpg8C8EATtlu+7OMgszXM7phjok2mcGVu3hQkZPJu/TiMT9fYCT17F1/NxjMPlSAeWR10k2zVGRS4mi5HRfwyHVSMv1A9tI6w/08UC6DM4IEPRqv3V3dhOmPD8aHgDN13dfnU32JNojVW2AT/KJ9AV+Uhz19ZTlDGEEuDWpc34nn12dyvrkgODShvdA2o1mOZydjmzp6yM7ImYCMq9LMa3yRGvfWHtD1/XmbH9C89Hb85Nb0yVjYcQcJ5vQj5fnFFmRoBU4wbx22cugxluuBM66oQWDeF9QrGOK8fAf++6PSr1rvoyXJF++X+tNCSh6FhRJbwWv87O1Abv8vultpDppkVY/OP0fhQAzBtCEvUbSK/tU7Y9iSY1+fqs6MBp3dPrRuS95UhWJRBm5/HMyQ218I3CK7KCBdBRMt6CdCf8rzaI1BE9bdnJe+K62HY3LC2eJC1XDwBv7bpEzS/aAPLQXzt9JxYhUa4sf7LTEIOxBn8YRjwjz6Oxe3v4CXCVP6dmu+2DM9+/UiLAAIqEXdYs4EjO2ABR36w0Ia5fD9aDL3z3+UkW95YXMDLhz/KQaVoeVL7MXP28E3M4SAGyiQbjnqpG3nU1nHaN
- booBOo30
- qRUW8X9vOr7oMdac6BEgJoQ4GW6sR2+ehGzGjuajrLz0Q/jOaMKRbCOJKd5eqfTwHq3ikzMJXTJjANpaWuaIboVyW84NZUl3wGkObjRIocoj/LIDTRH/uEQq4It476GLn2JNwvx0hV0bkrnpabRKEltkwsost/7aipwp/WKxB15p61uxTfgAHZStIjRgpSePDqF6gsvPYet90Iglm/FjWoHJHAO/PR6ds57z2twKRNSsAeU1Ye0VopFwNrSS3kvmiCTQiN8ymMLfMXsz9zBD1PGKppqDmPfuP7N9KFu/+PtksM5wSI2pjPT8VmIl78V1ZgG1RhOGMglAgzo4p/wwo1YJcOuA6fpF63Gz3qzi77tDzNTWgagXwMGw19HN9nlzRGTKlylw3HZx8G0bSkca+VHmXaCxnq6vlcw3LLqEVLPptDxtYtyzEQ+63SpD8nZ0e37M4ynk3UnisZwOuPQaDUIewu4MJwy0te/XEARSmRW7Nk4Vz1sM/CqdcLz3OCGtfhIl9yy/vYGBjCGWTJurkx+PmYWJ42f5HXqaIGpNrfaBAj1ZakURXlNqJoiF78YGfQVvM
+X-Rspamd-Queue-Id: 8AC9516000A
+X-Rspamd-Server: rspam03
+X-Stat-Signature: f5x6cjfkxyfhfncn5ujjkkxryd7znh76
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796433854-195283
+X-HE-Meta: U2FsdGVkX18jmnV7brTjr88aR7cpRIAaWHVAn5bEWLfhNLBgmjo0o1Fs6j3bFPSGZT2gCU9arwYIcOMseBSAv+rbEYpeddIiPBt2A27vs4YPr4D8Z7XmZbmFWHUwx4uDtf9KWIufax3SY945FamtW6zl6YHAkneFyhfaZP+ruKxBjhv8nvDzzM8ajy07zISntNxV0UEdQEZn5NRSEWmr8ulKAFCCdfZ8ULwyI2Ku0RfLnoUalNy2IB+FJM1AyKaokVrv88RlqeNbIpDHM0uY5e9szFNMEaeNScb6KX4kL7PWiAHdYat4u1I0fw8hnGy9R9N0j8HExkG3WZXasknLB/xlgSH/IgQiElhwIOcf2hUn78WmdVXj7DtplH5Sjb7zslIcqly/AfhR4ygcRFnx6VuBHeFfxAU6oYoihnjYPqEmwgTLHYbVuAhAlMe0pkdKqURrG9VHN6nIr1NnvNq6KxtpeIEwVu1+hMlAPSLfOQ7Qs/32FHJTMRtMSfSNKlqxkGAj6FEG0qmo14gpNM4e6T4E7k+Gw8CjTRv+LvOJtHUsPfeizOZ7dHoiRA2HnPe7jk5wQ4Bo7PyrSBrSQdzgqRzUBJ8hfZsVZf9lqUklJROSfhDnLim+5MbotImriSNQOdcdCxnfdgbI7/3tGvo0wu3levI83a4J7e2Cediq6Imm2WICcFEX9PzQYN4E448DDOXlFZDiUMu9e7EdRG2HTO33Pkm8ikypIZV8tVv+V7h/7v/fulIM09EUmnvE6fPmEHHGuFQY1seFEWGGPWgamoFwYnv4UHpDv2sr89LZmBMo8zATJObW+s4HDCKdmparwa2k8m3ubkwMvPmZSrnE5C6CfCGTVzbjQXrc8L5/P3ik5gzsb/PfVIelPcZxxzIbgrAaXsAM7FtFf3C+7VedBKph1ha5P1yA65TC4OARUl44CI50vHWZYRI0WelsELQXoWzFX7jAPlu2T/EwwHT
+ atoG+3BQ
+ qG34BZO1LPr2pOsv0iT96kpO15Cy1gtLyKnHKpDCEc+IS7ra08AfJN9ut5dYlm2MOx+9HzttVq2M41haIK1w39NCNQ/WYqD4Zg3h5w8H6YqqTyrZuTm+00b+mEH+Dzson5fSGqkXNCxnqO3i9RIewUr16DUZd41rnsk+erLaNtSgbK7Zb+zN426CRCvmZ4oG0sH1Eb7BP6VCVvyAF0BiJJ95B8R+gBwratdrK5DsJXUc35gL0xuLbn0jHkC9obXrAOmjmn6nUBnOwagsq8Qvxlm/E3grg1BcYymDfG7+7uSpEdbHAwuzOlVhDSbWNGkvgdUYPVhq8eufQxB3gF0K77yjBAYU1LMBiSQyU2DrMhx1Dmo11jOCDKNlQG9ntT6yXhMigtYBF/PgyDAvOG0Kw/5CzoMwl5MtMdjSWE9WoOOzRtpj4S6f3dVudB6YTMKNdlzwKFPXbFhzqGBzR0Fw529xDbgpyiYufuXsztyPOUtWsQXcEOT+Z1G+aT4JLzhIMo8tEtG8nteH8ylKtXI1o+toPLSkR5lDsPVmBTvJTZ2deJ8Bjj0hmHtRA8tgA6uLFttIRIjRpCGgSRvx2utF405Z44V/GgfaFJsZomId+T7CrIZ8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,37 +158,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+Hi Weilin, all,
 
+On Wed, 11 Nov 2026, Weilin Tong wrote:
+> I will be taking over the development and upstreaming of the arm64
+> ARCH_HAS_COPY_MC series, building on Tiangen's and Ruidong's work.
+>
+> This work is already underway. I will follow up on the feedback
+> from previous revisions and plan to submit an updated series
+> in the near future.
 
-This is yet another reminder of upcoming DAMON Beer/Coffee/Tea chats
-(https://docs.google.com/document/d/1v43Kcj3ly4CYqmAkMaZzLiM2GEnWfgdGbZAH3mi2vpM/edit?usp=sharing)
-for the week of 2026-12-07.
+Thank you, Weilin, for agreeing to this handoff. I also thank Tiangen and
+Ruidong for the earlier work. I have prepared the next version locally.
 
-As usual, we have two time slots for meetings in the week.  Next six time slots
-are as below.
+It starts from Ruidong's v15:
 
-2026-12-07 (Mon) 18:00 PT (not yet reserved)
-2026-12-08 (Tue) 09:30 PT (not yet reserved)
-2026-12-21 (Mon) 18:00 PT (not yet reserved)
-2026-12-22 (Tue) 09:30 PT (not yet reserved)
-2027-01-04 (Mon) 18:00 PT (not yet reserved)
-2027-01-05 (Tue) 09:30 PT (not yet reserved)
+  https://lore.kernel.org/all/20260618092124.3901230-1-tianruidong@linux.alibaba.com/
 
-Please reach out to me (sj@kernel.org or whatever) to reserve the
-not-yet-reserved time slots for your topics.  The reservation is made in a
-First-Come First-Served way, and I will send a Google Meet link to
-reservation-confirmed attendees.
+The target is upstream v7.4-rc5. The new version addresses the outstanding
+caller audit, GHES context/queue handling, MOPS/MTE and poison queue/offline
+feedback. The cover letter links the prior versions and review history,
+documents the changes, and distinguishes completed validation from work
+that remains untested. Original authorship and existing review tags whose
+conditions still hold are preserved; substantial rewrites require fresh
+review.
 
-Please note that other time slots are also available on demands.
+Adi's non-APEI proposal remains explicitly outside this version's scope:
 
-Shared Calendar
----------------
+  https://lore.kernel.org/all/20261028045028.72644-1-nikumbh.adi@gmail.com/
 
-You can get the schedule via this shared Google Calendar:
-https://calendar.google.com/calendar/u/0?cid=ZDIwOTA4YTMxNjc2MDQ3NTIyMmUzYTM5ZmQyM2U4NDA0ZGIwZjBiYmJlZGQxNDM0MmY4ZTRjOTE0NjdhZDRiY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t
+I have also raised an interaction with Shivank's batch-copy series. The
+proposal is to separate raw-range batching from ARCH_HAS_COPY_MC through
+an explicit architecture opt-in, without importing the batch series into
+this arm64 version:
 
+  https://lore.kernel.org/all/20261204034522.302814-1-jiangtianfeng@linux.alibaba.com/
 
-Thanks,
-SJ
+Best regards,
+Jiangtian
 
