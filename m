@@ -1,164 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7845E606A33A
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCB7A606A695
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 03:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZMb+Xoc
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=V1mtDhWU
 Received: by kanga.kvack.org (Postfix)
-	id A47DD6B05BF; Fri,  4 Dec 2026 22:27:19 -0500 (EST)
+	id 342C76B05C0; Fri,  4 Dec 2026 22:27:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A1EFA6B05C0; Fri,  4 Dec 2026 22:27:19 -0500 (EST)
+	id 31A016B05C1; Fri,  4 Dec 2026 22:27:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8E6A06B05C1; Fri,  4 Dec 2026 22:27:19 -0500 (EST)
+	id 22FBA6B05C2; Fri,  4 Dec 2026 22:27:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 53B3A6B05BF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:27:19 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8BC5B806CA
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:12 +0000 (UTC)
-X-FDA: 85508493504.05.7F94386
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id D8FCC40003
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:10 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FZMb+Xoc;
-	spf=pass (imf01.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id E1D986B05C0
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:27:20 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 590BB1A0559
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:20 +0000 (UTC)
+X-FDA: 85508493840.27.B4D6457
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 2AAED120005
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:27:18 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=V1mtDhWU;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf29.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796441231;
-	b=kp4ESNB4mGXpfIWcL82522h4hpB9Id5zNvN+RT3kmlEmX2pCWNhtoYvqcLPC5ssKF/+aWi
-	aR/p5D4uXob0F/em2EWvQd5FqALImtmD+awH7Ls3ewz7qn88qBDkd+4Z0TLXEttUQE6e9N
-	A+Mxz1kJMiXgAGxVhOCyrm/wTaa9KsE=
+	t=1796441238;
+	b=H28vu35KZsHviQ53TtkX3F3cgWEcbOO1Vm2Uj6dUzJwHvh7QNfH6yP+phmsqsmXkcQrZmm
+	PQtmRQy0Bk1si3VizmujpJc7djqMHTwlcBJtS7ywYwf1M36RnUxM1HNytNVPXIvhCcSlry
+	hH7r3oYVZRUYQ6cYg56LgCu6Y8HIIUs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796441231;
+	s=arc-20220608; t=1796441238;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OLrUQddXPMLcV/pXR8xxWTAF0u/tk3iulGFV8YaeF0E=;
-	b=htD16oGKbgs2D1zdSgqkOEgcbJpiB9Cktc9NSEN06WWp8bcuendqfHOzPLascBdT1SBiYC
-	UbzFgCijPfMo/RZ409zKhDscOk5mG14UZBqLe5mVFMrD34/Tx62TVyIjqr7ANTepKdx+nX
-	sHQpAA/DQTjVDFM5C8lJXUwmrI5YEAI=
+	bh=thm3vt4EXsIpPfusXUDvbgakvzdB6ziu/oVg2E+X84Q=;
+	b=alRbmCqqB+jbIbH1nCAG4PYKNKq/ORoWQmzHxWk3tfsf6wyx5skY3S5/6cDRUDjCoANwaN
+	zaXbp2Tl5poDSlIp8AuU3Ero2e81257CLBqHDRv0MVf8f4LKSuX4uJPPT+q0Ec3OJ1TcsK
+	FfHdbWvzZhofzBZBRG8c8CBBuiT91Ss=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FZMb+Xoc;
-	spf=pass (imf01.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id B3A2D44199;
-	Sat,  5 Dec 2026 03:27:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DF83F1F00A11;
-	Sat,  5 Dec 2026 03:27:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441229;
-	bh=OLrUQddXPMLcV/pXR8xxWTAF0u/tk3iulGFV8YaeF0E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FZMb+XocsHhNiBVqGz+IZZZtHUO7khlEEnyodIijhHZtGzQiOSBpO/nd8Z5Q7y77Y
-	 M9W+KXAHJVXWRm8iHzupqJfvfYYaAaTA0y1f5KkTv6rpomgCoH5gRqLvrXgdmbOySR
-	 0s3H56NQU39y0YYGygQmyc6DLxGX0e9yG6m3CruqFhKZ3/GCKL2NXerj9PMMNN1CCZ
-	 ARKOlSLfdACkeWy9d/9s7/Uwe1j8vC6j6aD4Ssd9GavzxETTJ1iC9Oga3bJPj/nV4Z
-	 789EyxWurd4tUsph2Ux6b0qbzKIDRmcSG2jY3yxlILZOcnd+sxOtPbweK2XejFsMRv
-	 vuPYBRlkTQUBQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	imf29.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=V1mtDhWU;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf29.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso974751a91.3
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 19:27:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796441237; x=1797046037; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=thm3vt4EXsIpPfusXUDvbgakvzdB6ziu/oVg2E+X84Q=;
+        b=V1mtDhWUaB8hbbJN4CCRBc2Ml7xGZ4PANdq5c+98OV8LPLGlcHN0rffAayPSOiKtsc
+         U9D8cXKLyBPmYB1CALPCwn3U5lWmwD2V6HD3qHsiAweal+R9bPbIpwh5AbJXxBC99VFy
+         wFCxjLJNGgArFkSlKdcmmvZ8RDpqvzxOfB7SXxsdIkV/n/1MJBkrY6gwphKmZiG3hERm
+         QqZjiG5EiCn5crKaBjZCARLapWANYQt/mJRPdeHBvQsVHBAPA/ejFAe9qUDqDmNuxrqa
+         u9KnXcSBgmbPF5aVkJZZCuP0S651cn+wKuh+eN0sviC7dN1NyAiTZr3iO9AbtcXNqrKE
+         bxHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796441237; x=1797046037;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=thm3vt4EXsIpPfusXUDvbgakvzdB6ziu/oVg2E+X84Q=;
+        b=uQ12ryssDgDbM7rSsQx5doxSeGR7LAWz0zt+Bb1aG6Lv06HdyUhXZnHkkELYF4mY5N
+         rajkcoM86IYHUFceKKo7vWu/d1T2Ks5JyFm8+xci7MJ+8UahaaNtXS3HXkoBrhvzLPzo
+         RaCBG0s0oSaiU98h9JgFjJB6bXrP7xxKlzqvWAbn06bjjkjgK7U1DVWCxWkHguHezCEi
+         XMpzI7Fm7wmjHUZA3ADToofEuREXYdvPRXM56ucNzkez/oOJbCSUbEbubtr9i4dKnsz4
+         4wGl8mwlZvZV0H/6pyn2ptkYJzwp5muKWCEvz9PH4dQ9kDACj2wAKkul9VubCmn3+H3p
+         UIzg==
+X-Forwarded-Encrypted: i=1; AL+hErGEOGRv0Z2kSs8q6Q+rOTqSsDz27nQqvV05MLIDkERnvK0zXuaCopiAG+BIp29Nax2Jp7O/r0wJ5g==@kvack.org
+X-Gm-Message-State: AB4q+uEtdtg32Xrinr+neSvSVzyXUBFad+pZh3OMlSkeFNvIM6ELkwcA
+	ElKjEDjTHSjurW0zCxsaNo7Epq+ISfxFfYKCJpMnqU6y8IiHJ6UIzqpYODK9akocuE0=
+X-Gm-Gg: AZFdTZdVNHbVNuVvhvnTdtUAVMpSen7bGY1WxqDTVDpwv5gvSw7k20WIGL9BsLysp+w
+	BemfND+t4UVutsDuCjpzoTpPCUfZzU7b1ATgzRPqSsdG0HFzcZJ6F1526h4oM50d6tdXq3KWV30
+	y8wWePOfxR2V4KVOe+ueWV+C3Ez/EzbK5YN7gl2utNA+gnipPVedS0/rnCfoLOzm4xzqAuvNrfI
+	EjyU3gHjqoWBPM4XFu4/OwBB34BOfhqyH3kPN6aE0c5ydhrFHGsiJBMmFb/TH9CAni6e9HKo2WW
+	v8nxK+ag6zm3YPZVPM9hPgY5QpVm5dw/znzo+WJJrTDVxgBBDDyTZ7nYZldgPZtnAKDKuCtcttV
+	v5UQ+B6NgQLOBOc/c9WeGZUWjBoVBErE9WoOHzi8sPj+bz+dM34sd44YzJ8euhHzyNmn+1BD0LO
+	HGsqo3igaKcoNeQasnFpR+9pEh3nYH2gdJK5RpTwllan6TpahQEIY898UVJfYOEQKaaX2xX64LX
+	s540hrYjfh+XLeGS4omXyyZdCwRemQJXz+V3Oz/jr4CLbqHJu7t/TyiiG9ScOnX7fer6mH2HRvO
+	eDYMw2Pu91cB4KM8dCssxxDoRiWsmATE6u12YC7NgQlLcXBOUSzfTOM=
+X-Received: by 2002:a17:90b:2e0b:b0:3b3:c3b9:7de6 with SMTP id 98e67ed59e1d1-3b621419229mr712718a91.13.1796441237018;
+        Fri, 04 Dec 2026 19:27:17 -0800 (PST)
+Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm12774893a91.3.2026.12.04.19.27.11
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 19:27:16 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
 	Mike Rapoport <rppt@kernel.org>,
-	Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 05/28] mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-Date: Sat,  5 Dec 2026 05:26:10 +0200
-Message-ID: <20261205032633.1702772-6-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+	Pavithra Prakash <pavrampu@linux.ibm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	linux-mm@kvack.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Muchun Song <songmuchun@bytedance.com>,
+	Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 5/7] powerpc/mm: remove radix-specific vmemmap PMD overrides
+Date: Sat,  5 Dec 2026 11:26:25 +0800
+Message-ID: <20261205032627.4745-6-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261205032627.4745-1-songmuchun@bytedance.com>
+References: <20261205032627.4745-1-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Queue-Id: D8FCC40003
-X-Rspamd-Server: rspam03
-X-Stat-Signature: sifh4agrtgdrb6ddufko56hx7bgympjp
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: rgi7zosysee4pbdoucxa3kizo7qykh7z
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796441230-183499
-X-HE-Meta: U2FsdGVkX19nQE2NiXO8Vj8k3NXThWQz4/x5CFMw0FRNtROg62rl+YeqCYr+TWVfhhpTv/WQjTfKHPt5Usrpnzf8rF7e+ZbI+60XLo3P7KHwo1nEPQyCi5OmUo1bEp2lD0lhn1NIbBYRtkiQRMt+NrEShD+pHHbrYfbLjIVEY+Wj6xhFJMHFkA7l3BhScc/JlH2EHLmnz/SgR20yZ9pvej8R52vOUZTWPLwbxYK44gC+wu2V+JG7Q24UpYC/f6+qR0ludmYuuGhUk+nHrY09f03PY5nHSZ3DxID3adEtKVtCLTNzOJAtxX6XpxZuEUdACDQDd92/KfypWdPwt8Q4FPzkc0Rj4cRnJkdupw+p+T0MUw9gQ8doBN3zsAPrcI16iOK0Bud6MmXCMo4yfbdfLlRQNrwlFX90r9+ZhT9V8LcbStBF34UtrURrOrGx+sSZzmiVVuRTyIAZI9DxeCZIA2zkah1jWCtWh9J3fFiaojTKJvuHp0W/eN+x4+WpsuqK6pn7g5nA34QX0rzhXn77kKtMQcPoMx743x03bh/B4xNQp0ajFfGPhVphB4VtoUaiI+FqEFwFBs646fXiyQkap/dhIZQbCaB0SR+n5zh7sUOQQ/mt1hM/fLgqFgEa7Bvgg1cLPbydIT0cbeo0J8bI7OPt935AxpmRkcJPUm0uIanG3stfgAP1j5AGQfGyRx4HJGEkCjOO6mNzmZDdjgBZ79+FDKbSJAwdWpuphw+1G7VNjtPNw6wGmwfeGXMJSc8Tj2OzJGhyBIJly+UZfbZf2r5K00ahoxhWbawQ4icqMadmHALu9BbB+94EpbghWfN4LwY8Wt9xzaR+q0aNkV6Xitz0QLHCBC+376kgN3IbjQU28JjtihWt15i+aSK3mbzFzDgjt+dq62fnS/EpFVa3MnlM3uNdC9ujun1+iHhlrc4LWMMK62Oypfi1jbPeO9Vs7P/VTX7b1iCTiBP1244
- pC0566A8
- K2BMiZBeEurFFSAFDovBswjwkWNlQo8O0/2v1mJ228XBsZlDzKclGCdzxnughuYVwGDX0YG5a9KdEZxxKtrWXkf8AHzAOEtPF08jcEOZ0wWyWbLW9XASA5bzvWi5q9AYPiJh5cdyjwLHA6XlzhJjA849vYC8P64KSAYc7k7Xv+nQEpu3y7qnAxNp0cbPRXR+XC4vKSKnHn3hvnaMRkuQ/nxaA8B9eCm/U8dYhvyVCeBtCjA+tYgNh4vvnsktGtkb7UlOgInBCSMJZNNoyNno4J8DlRiTPyr9zzMnxBEWY2qdx7NbH49tRSii8wH9Pe6JIqSAtGjmAaLHr5pRepClE+BTvod5IF9/GE5LUY5odwDsBomxEwbvmupSna19LAshka44fNlOmhWGYeKjAzN/S90Shm+BGpiUbEusfKEpzVZ7n1RO87zWARuFdzOJ9snbc0h9EFAMTYrCttpOdR6IV7J9FVO/WfSKQqmzggYi8FQ98uqCDf3sxNASgPeb4ckxf4rDtQtP5jUQ/JUgG/2Zg+eUyNLXyP8UkSfO8m3Fvzdc9IMolYHuJXJcGRWI7zsGi9+JonZa1Gq8qAQMGMEBGMLbrdVMslRBraKqaIKsKClsJjFCtklCEKAuIWw==
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 2AAED120005
+X-HE-Tag: 1796441238-765513
+X-HE-Meta: U2FsdGVkX1+UdqOzd6v6Aysv3qURZI7u2/7rJ/EODuIVumPRtmjeVs+5lDRum+J5c3gpfy1XMVTUZsOSa1S1UnMY+I+PuqXiHoujisCJ60+HfX50xp6+LZZ+amv0ZRlkRDMViNOGmQYZ23dYwuvAibSLzws5in1zGh3PqPAeLO3uiXCyvxQIpiEK7zonlGHkOFRL+oSBhAyb976f0tGW9xagP/ZwMkkvMe8NeyWrC94sMUfJ9MxPHbYvDGYztMyEZrkZTVs44Fb2t3CI6MhyGKi0m7Kd17qW+kgXIPiD0mJpMuuzUpnpPxPYh30ewpzvR7Zd+7ZbRgA4s9C83xDrCK6Mid/N9MAm9EcHbTtsoJRoF7QXh7zaXJ9MgBNT7EESIdrra1hQkb06zCEliy0Jq59JGCo1u0pLiKmXdUUka/atpnf9F7/Q7rclxP/+IQafij3H6n5Di8075c8f63KZ+X+9s9F1KaKkqdezadJ2Iz6lmjPVhJF80XWC4oQ2RHzsH+dZQ0i7DgEAKandjh4qwyq62ytR1Y6AivF7452So/vjJV/QnQusnLFdN9nInpCegY8zHEuGmSNbGvbgPg6O2sE58a+XqmoQ1F/b1Y98b2zTo6Y8A6JVf9H2rP+xkM5ik8j/enjsajwJ/eNLqyzXuhZpU5uRUHWqccZ8i+fuCtKTbGYdOE1r1KVqTaeFUTk9exgm1LYolJKeSIwEu5doJc3k6qffo57kC/sKsxt4tNWm4nrJkEuxEWnp1xksHnWdZLl9SLjtYs8QrHToc+qY6fOhZfF0lVSVZs5Q2hTax0eBYpxAQ+HKTDXaI4eMNd4yI5f9Uq/BM7DKLUHP9r8Tgw/J2e1cnH8DvvdWPo66XQjdPOZCr0U1OX/+MetNLEQNrRV2Gbw/7wIKcDcFEuN9yJPgYti7N/UMRErukp4Sd3h/v/Nus8QYEIBQsMj7SxnrWdtdnC358ONIOkvcgoF
+ iF3YR8Qs
+ vMBiY/uTUwOewoH81cK8rzgvaSBjm7XS/5cwSQW5loInQRyt0aI3xhnRUU1Wd+aM3D9aZRqyF1xrCt4zFav7PgiljMFIVcsZDR+218PI0qkrWZCVkw3JdwG6gOGtUcHCKCred8OWknB5e4MQ50Rs7UqSWyy55kayj94jdBdCMyErIE07LC8b/FPG03ZQ64q8emXCC1bfAKEmbDL3qVYHf5iHsR9Y1Ku3FskhCZGEqjhYNNcp2KqwZymK4c4JWCIcPt/D7Ojl3273PTFokTfpavutQcaGZPJq/kw0UBUVX5GrDBObvj5VGZOEa5FMKTudoE6LWBlYuz7oC182MAwszgZ8qisVLxzeJwhCEtalfYIafhVtLt3prrP39h3fqrTKse9blj2iz6avl3GgfypITCStxdsUTmtvQz6oPa+X/OVrikw6ekXJjTPo+tPDdFVbct9o2JHBCXBd5lL4Pr8H8i/YwHoVIqq8okotmcThSdEwClQrZZvHJX1RyNXcBSN/F0nV6LOucyunzpEbDH0p1HZxWv6EUJzFMsvUTQjn0jIOac3+HvY2VClgEToBkRctG4FqmgAFTn755ZlfMDPHEHA4rgAZUewDxVEmZT9yfVIrSYjqMc9klYMYKsQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,569 +135,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-move_mount() currently resolves target paths only against the caller's
-filesystem view or anonymous mount fds, preventing an external manager
-from populating an empty mount namespace or hot-mounting into an
-existing container's mount namespace without entering it first.
+PowerPC radix vmemmap population has private implementations of
+vmemmap_set_pmd() and vmemmap_check_pmd() that duplicate the generic
+helpers in mm/sparse-vmemmap.c.
 
-Add MOVE_MOUNT_T_MNTNS to attach detached anonymous mount trees into a
-target mount namespace nsfs file descriptor. Installing "/" attaches the
-initial root mount onto the nullfs root of an empty mount namespace at
-most once, while relative target paths resolve with LOOKUP_IN_ROOT
-beneath the live mount namespace root and reject root-mount aliases
-under namespace_lock().
+Remove the radix-specific overrides so the common helpers are used
+instead, along with the per-PTE ptesync in
+radix__vmemmap_pte_populate(). Since commit 4edd70ee6a7d
+("mm/sparse-vmemmap: flush_cache_vmap() after hotplugging vmemmap"),
+the generic sparse vmemmap code calls flush_cache_vmap() after vmemmap
+population. On PowerPC, that provides the necessary ptesync.
 
-Check CAP_SYS_ADMIN in the target mount namespace's owning user
-namespace instead of caller may_mount(), check nsfs mount loops against
-the destination mount namespace, and lock moved mount trees inside
-attach_recursive_mnt() when crossing user namespace boundaries.
-
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 ---
- fs/namespace.c             | 245 ++++++++++++++++++++++++++++++-------
- fs/pnode.c                 |  39 +++++-
- fs/pnode.h                 |   3 +-
- include/uapi/linux/mount.h |   3 +-
- 4 files changed, 244 insertions(+), 46 deletions(-)
+v2:
+- Note the removal of the per-PTE ptesync in the commit message
+  (suggested by Lance Yang)
+- Collect Reviewed-by from Chris Down and Lance Yang
+---
+ arch/powerpc/mm/book3s64/radix_pgtable.c | 26 ------------------------
+ 1 file changed, 26 deletions(-)
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 1bb9f90a6523..45a7f9547c8e 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -2202,7 +2202,8 @@ struct mnt_namespace *mnt_ns_from_dentry(struct dentry *dentry)
- 	return to_mnt_ns(get_proc_ns(dentry->d_inode));
+diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c b/arch/powerpc/mm/book3s64/radix_pgtable.c
+index 63f369d296b4..f8217de00bff 100644
+--- a/arch/powerpc/mm/book3s64/radix_pgtable.c
++++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
+@@ -978,31 +978,6 @@ int __meminit radix__vmemmap_create_mapping(unsigned long start,
+ 	return 0;
  }
  
--static bool mnt_ns_loop(struct dentry *dentry)
-+static bool mnt_ns_loop_target(struct dentry *dentry,
-+			       struct mnt_namespace *target_mnt_ns)
- {
- 	/* Could bind mounting the mount namespace inode cause a
- 	 * mount namespace loop?
-@@ -2212,7 +2213,12 @@ static bool mnt_ns_loop(struct dentry *dentry)
- 	if (!mnt_ns)
- 		return false;
- 
--	return current->nsproxy->mnt_ns->ns.ns_id >= mnt_ns->ns.ns_id;
-+	return target_mnt_ns->ns.ns_id >= mnt_ns->ns.ns_id;
-+}
-+
-+static bool mnt_ns_loop(struct dentry *dentry)
-+{
-+	return mnt_ns_loop_target(dentry, current->nsproxy->mnt_ns);
- }
- 
- struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
-@@ -2239,9 +2245,13 @@ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
- 
- 		for (src_mnt = src_root_child; src_mnt;
- 		    src_mnt = next_mnt(src_mnt, src_root_child)) {
-+			bool src_locked = (src_mnt->mnt.mnt_flags & MNT_LOCKED) ||
-+					  ((flag & CL_LOCK_SOURCE) &&
-+					   list_empty(&src_mnt->mnt_expire));
-+
- 			if (!(flag & CL_COPY_UNBINDABLE) &&
- 			    IS_MNT_UNBINDABLE(src_mnt)) {
--				if (src_mnt->mnt.mnt_flags & MNT_LOCKED) {
-+				if (src_locked) {
- 					/* Both unbindable and locked. */
- 					dst_mnt = ERR_PTR(-EPERM);
- 					goto out;
-@@ -2252,7 +2262,7 @@ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
- 			}
- 			if (!(flag & CL_COPY_MNT_NS_FILE) &&
- 			    is_mnt_ns_file(src_mnt->mnt.mnt_root)) {
--				if (src_mnt->mnt.mnt_flags & MNT_LOCKED) {
-+				if (src_locked) {
- 					/* Both a mount namespace file and locked. */
- 					dst_mnt = ERR_PTR(-EPERM);
- 					goto out;
-@@ -2423,10 +2433,11 @@ static bool __has_children(struct mount *mnt, struct dentry *dentry)
-  *
-  * locks: mount_locked_reader || namespace_shared && pinned(subtree)
-  */
--static bool check_for_nsfs_mounts(struct mount *subtree)
-+static bool check_for_nsfs_mounts(struct mount *subtree,
-+				  struct mnt_namespace *target_mnt_ns)
- {
- 	for (struct mount *p = subtree; p; p = next_mnt(p, subtree))
--		if (mnt_ns_loop(p->mnt.mnt_root))
-+		if (mnt_ns_loop_target(p->mnt.mnt_root, target_mnt_ns))
- 			return false;
- 	return true;
- }
-@@ -2464,7 +2475,7 @@ struct vfsmount *clone_private_mount(const struct path *path)
- 		if (!anon_ns_root(old_mnt))
- 			return ERR_PTR(-EINVAL);
- 
--		if (!check_for_nsfs_mounts(old_mnt))
-+		if (!check_for_nsfs_mounts(old_mnt, current->nsproxy->mnt_ns))
- 			return ERR_PTR(-EINVAL);
- 	}
- 
-@@ -2564,12 +2575,16 @@ int count_mounts(struct mnt_namespace *ns, struct mount *mnt)
- enum mnt_tree_flags_t {
- 	MNT_TREE_BENEATH = BIT(0),
- 	MNT_TREE_PROPAGATION = BIT(1),
-+	MNT_TREE_MNTNS = BIT(2),
-+	MNT_TREE_MNTNS_INIT = BIT(3),
- };
- 
- /**
-  * attach_recursive_mnt - attach a source mount tree
-  * @source_mnt: mount tree to be attached
-  * @dest:	the context for mounting at the place where the tree should go
-+ * @src_user_ns: owning user namespace of @source_mnt for MOVE_MOUNT_T_MNTNS,
-+ *               or NULL
-  *
-  *  NOTE: in the table below explains the semantics when a source mount
-  *  of a given type is attached to a destination mount of a given type.
-@@ -2632,7 +2647,8 @@ enum mnt_tree_flags_t {
-  *         Otherwise a negative error code is returned.
-  */
- static int attach_recursive_mnt(struct mount *source_mnt,
--				const struct pinned_mountpoint *dest)
-+				const struct pinned_mountpoint *dest,
-+				struct user_namespace *src_user_ns)
- {
- 	struct mount *dest_mnt = dest->parent;
- 	struct mountpoint *dest_mp = dest->mp;
-@@ -2688,7 +2704,8 @@ static int attach_recursive_mnt(struct mount *source_mnt,
- 		err = invent_group_ids(source_mnt, true);
- 		if (err)
- 			goto out;
--		err = propagate_mnt(dest_mnt, dest_mp, source_mnt, &tree_list);
-+		err = propagate_mnt(dest_mnt, dest_mp, source_mnt, &tree_list,
-+				    src_user_ns);
- 	}
- 	lock_mount_hash();
- 	if (err)
-@@ -2725,11 +2742,22 @@ static int attach_recursive_mnt(struct mount *source_mnt,
- 	hlist_add_head(&source_mnt->mnt_hash, &tree_list);
- 
- 	hlist_for_each_entry_safe(child, n, &tree_list, mnt_hash) {
-+		struct user_namespace *child_user_ns =
-+			child->mnt_parent->mnt_ns->user_ns;
-+		bool cross_child_src = src_user_ns &&
-+				       !in_userns(child_user_ns, src_user_ns);
- 		struct mount *q;
-+
- 		hlist_del_init(&child->mnt_hash);
--		/* Notice when we are propagating across user namespaces */
--		if (child->mnt_parent->mnt_ns->user_ns != user_ns)
-+		/*
-+		 * Notice when we are propagating or attaching a foreign
-+		 * source tree across user namespaces.
-+		 */
-+		if (child_user_ns != user_ns || cross_child_src) {
- 			lock_mnt_tree(child);
-+			if (cross_child_src && list_empty(&child->mnt_expire))
-+				child->mnt.mnt_flags |= MNT_LOCKED;
-+		}
- 		q = __lookup_mnt(&child->mnt_parent->mnt,
- 				 child->mnt_mountpoint);
- 		commit_tree(child);
-@@ -2937,7 +2965,7 @@ static int graft_tree(struct mount *mnt, const struct pinned_mountpoint *mp)
- 	      d_is_dir(mnt->mnt.mnt_root))
- 		return -ENOTDIR;
- 
--	return attach_recursive_mnt(mnt, mp);
-+	return attach_recursive_mnt(mnt, mp, NULL);
- }
- 
- static int may_change_propagation(const struct mount *m)
-@@ -3131,7 +3159,7 @@ static int do_loopback(const struct path *path, const char *old_name,
- 		return PTR_ERR(mnt);
- 
- 	/* the copy may carry mount namespace files from below the source */
--	if (recurse && !check_for_nsfs_mounts(mnt))
-+	if (recurse && !check_for_nsfs_mounts(mnt, current->nsproxy->mnt_ns))
- 		err = -EINVAL;
- 	else
- 		err = graft_tree(mnt, &mp);
-@@ -3776,9 +3804,12 @@ static inline bool may_use_mount(struct mount *mnt)
- 
- static int do_move_mount(const struct path *old_path,
- 			 const struct path *new_path,
--			 enum mnt_tree_flags_t flags)
-+			 enum mnt_tree_flags_t flags,
-+			 struct mnt_namespace *target_mnt_ns)
- {
- 	struct mount *old = real_mount(old_path->mnt);
-+	struct user_namespace *src_user_ns = NULL;
-+	struct mnt_namespace *dest_mnt_ns;
- 	int err;
- 	bool beneath = flags & MNT_TREE_BENEATH;
- 
-@@ -3792,7 +3823,30 @@ static int do_move_mount(const struct path *old_path,
- 	if (IS_ERR(mp.parent))
- 		return PTR_ERR(mp.parent);
- 
--	if (check_mnt(old)) {
-+	if (flags & MNT_TREE_MNTNS) {
-+		u64 seq;
-+
-+		if (!anon_ns_root(old) || old->mnt_ns == mp.parent->mnt_ns ||
-+		    mp.parent->mnt_ns != target_mnt_ns)
-+			return -EINVAL;
-+		seq = old->mnt_ns->seq_origin;
-+		if (seq && seq != target_mnt_ns->ns.ns_id &&
-+		    seq != current->nsproxy->mnt_ns->ns.ns_id)
-+			return -EINVAL;
-+		src_user_ns = old->mnt_ns->user_ns;
-+		if (flags & MNT_TREE_MNTNS_INIT) {
-+			if (mp.parent != target_mnt_ns->root)
-+				return -EBUSY;
-+		} else if (mp.mp->m_dentry == mp.parent->mnt.mnt_root) {
-+			const struct mount *m = mp.parent;
-+
-+			while (m != target_mnt_ns->root && mnt_has_parent(m) &&
-+			       m->mnt_mountpoint == m->mnt_parent->mnt.mnt_root)
-+				m = m->mnt_parent;
-+			if (m == target_mnt_ns->root)
-+				return beneath ? -EINVAL : -EBUSY;
-+		}
-+	} else if (check_mnt(old)) {
- 		/* if the source is in our namespace... */
- 		/* ... it should be detachable from parent */
- 		if (!mnt_has_parent(old) || IS_MNT_LOCKED(old))
-@@ -3840,12 +3894,14 @@ static int do_move_mount(const struct path *old_path,
- 	 */
- 	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
- 		return -EINVAL;
--	if (!check_for_nsfs_mounts(old))
-+	dest_mnt_ns = is_anon_ns(mp.parent->mnt_ns) ?
-+		      current->nsproxy->mnt_ns : mp.parent->mnt_ns;
-+	if (!check_for_nsfs_mounts(old, dest_mnt_ns))
- 		return -ELOOP;
- 	if (mount_is_ancestor(old, mp.parent))
- 		return -ELOOP;
- 
--	return attach_recursive_mnt(old, &mp);
-+	return attach_recursive_mnt(old, &mp, src_user_ns);
- }
- 
- static int do_move_mount_old(const struct path *path, const char *old_name)
-@@ -3860,7 +3916,7 @@ static int do_move_mount_old(const struct path *path, const char *old_name)
- 	if (err)
- 		return err;
- 
--	return do_move_mount(&old_path, path, 0);
-+	return do_move_mount(&old_path, path, 0, NULL);
- }
- 
- /*
-@@ -4725,7 +4781,8 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 
- static inline int vfs_move_mount(const struct path *from_path,
- 				 const struct path *to_path,
--				 enum mnt_tree_flags_t mflags)
-+				 enum mnt_tree_flags_t mflags,
-+				 struct mnt_namespace *target_mnt_ns)
- {
- 	int ret;
- 
-@@ -4736,7 +4793,123 @@ static inline int vfs_move_mount(const struct path *from_path,
- 	if (mflags & MNT_TREE_PROPAGATION)
- 		return do_set_group(from_path, to_path);
- 
--	return do_move_mount(from_path, to_path, mflags);
-+	return do_move_mount(from_path, to_path, mflags, target_mnt_ns);
-+}
-+
-+static int lookup_move_mount_from(int from_dfd,
-+				  const char __user *from_pathname,
-+				  unsigned int flags, struct path *from_path)
-+{
-+	unsigned int uflags = 0;
-+	unsigned int lflags = 0;
-+
-+	if (flags & MOVE_MOUNT_F_EMPTY_PATH)
-+		uflags = AT_EMPTY_PATH;
-+
-+	CLASS(filename_maybe_null, from_name)(from_pathname, uflags);
-+	if (!from_name && from_dfd >= 0) {
-+		CLASS(fd_raw, f_from)(from_dfd);
-+		if (fd_empty(f_from))
-+			return -EBADF;
-+
-+		*from_path = fd_file(f_from)->f_path;
-+		path_get(from_path);
-+		return 0;
-+	}
-+
-+	if (flags & MOVE_MOUNT_F_SYMLINKS)
-+		lflags |= LOOKUP_FOLLOW;
-+	if (flags & MOVE_MOUNT_F_AUTOMOUNTS)
-+		lflags |= LOOKUP_AUTOMOUNT;
-+	return filename_lookup(from_dfd, from_name, lflags, from_path, NULL);
-+}
-+
-+/**
-+ * DOC: MOVE_MOUNT_T_MNTNS
-+ *
-+ * ``MOVE_MOUNT_T_MNTNS`` installs detached anonymous mount trees into a target
-+ * mount namespace ``nsfs`` file descriptor supplied as ``to_dfd``:
-+ *
-+ * 1. ``to_pathname`` of ``"/"`` attaches the initial root mount onto the
-+ *    ``nullfs`` root of an empty mount namespace at most once.
-+ *
-+ * 2. Relative ``to_pathname`` values resolve beneath the live root of the
-+ *    target mount namespace.
-+ *
-+ * Capability is checked against ``CAP_SYS_ADMIN`` in the target mount
-+ * namespace's owning user namespace, and source trees crossing user namespace
-+ * boundaries are locked with ``MNT_LOCKED`` and locked mount flags.
-+ */
-+static int move_mount_mntns(int from_dfd, const char __user *from_pathname,
-+			    int to_dfd, const char __user *to_pathname,
-+			    unsigned int flags, enum mnt_tree_flags_t mflags)
-+{
-+	struct path from_path __free(path_put) = {};
-+	struct path to_path __free(path_put) = {};
-+	struct mnt_namespace *target_mnt_ns;
-+	unsigned int lflags;
-+	struct ns_common *ns;
-+	bool is_root;
-+	int ret;
-+
-+	CLASS(filename_maybe_null, to_name)(to_pathname, AT_EMPTY_PATH);
-+	if (IS_ERR(to_name))
-+		return PTR_ERR(to_name);
-+	if (!to_name)
-+		return -EINVAL;
-+
-+	CLASS(fd, f_mntns)(to_dfd);
-+	if (fd_empty(f_mntns))
-+		return -EBADF;
-+	if (!proc_ns_file(fd_file(f_mntns)))
-+		return -EINVAL;
-+
-+	ns = get_proc_ns(file_inode(fd_file(f_mntns)));
-+	if (ns->ns_type != CLONE_NEWNS)
-+		return -EINVAL;
-+
-+	target_mnt_ns = to_mnt_ns(ns);
-+	if (is_anon_ns(target_mnt_ns))
-+		return -EINVAL;
-+	if (!ns_capable(target_mnt_ns->user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	is_root = to_name->name[0] == '/' && to_name->name[1] == '\0';
-+	if (is_root) {
-+		if (flags & MOVE_MOUNT_BENEATH)
-+			return -EINVAL;
-+
-+		to_path.mnt = mntget(&target_mnt_ns->root->mnt);
-+		to_path.dentry = dget(target_mnt_ns->root->mnt.mnt_root);
-+		mflags |= MNT_TREE_MNTNS_INIT;
-+	} else {
-+		struct path mntns_root __free(path_put) = {};
-+
-+		if (to_name->name[0] == '/')
-+			return -EINVAL;
-+
-+		ret = mnt_ns_get_root(target_mnt_ns, &mntns_root);
-+		if (ret)
-+			return ret;
-+
-+		lflags = LOOKUP_IN_ROOT;
-+		if (flags & MOVE_MOUNT_T_SYMLINKS)
-+			lflags |= LOOKUP_FOLLOW;
-+		if (flags & MOVE_MOUNT_T_AUTOMOUNTS)
-+			lflags |= LOOKUP_AUTOMOUNT;
-+		ret = filename_lookup(AT_FDCWD, to_name, lflags, &to_path,
-+				      &mntns_root);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = lookup_move_mount_from(from_dfd, from_pathname, flags,
-+				     &from_path);
-+	if (ret)
-+		return ret;
-+
-+	return vfs_move_mount(&from_path, &to_path, mflags | MNT_TREE_MNTNS,
-+			      target_mnt_ns);
- }
- 
- /*
-@@ -4758,7 +4931,7 @@ SYSCALL_DEFINE5(move_mount,
- 	enum mnt_tree_flags_t mflags = 0;
- 	int ret = 0;
- 
--	if (!may_mount())
-+	if (!(flags & MOVE_MOUNT_T_MNTNS) && !may_mount())
- 		return -EPERM;
- 
- 	if (flags & ~MOVE_MOUNT__MASK)
-@@ -4771,6 +4944,13 @@ SYSCALL_DEFINE5(move_mount,
- 	if (flags & MOVE_MOUNT_SET_GROUP)	mflags |= MNT_TREE_PROPAGATION;
- 	if (flags & MOVE_MOUNT_BENEATH)		mflags |= MNT_TREE_BENEATH;
- 
-+	if (unlikely(flags & MOVE_MOUNT_T_MNTNS)) {
-+		if (flags & (MOVE_MOUNT_T_EMPTY_PATH | MOVE_MOUNT_SET_GROUP))
-+			return -EINVAL;
-+		return move_mount_mntns(from_dfd, from_pathname,
-+					to_dfd, to_pathname, flags, mflags);
-+	}
-+
- 	uflags = 0;
- 	if (flags & MOVE_MOUNT_T_EMPTY_PATH)
- 		uflags = AT_EMPTY_PATH;
-@@ -4794,29 +4974,12 @@ SYSCALL_DEFINE5(move_mount,
- 			return ret;
- 	}
- 
--	uflags = 0;
--	if (flags & MOVE_MOUNT_F_EMPTY_PATH)
--		uflags = AT_EMPTY_PATH;
+-int __meminit vmemmap_check_pmd(pmd_t *pmdp, int node,
+-				unsigned long addr, unsigned long next)
+-{
+-	int large = pmd_leaf(*pmdp);
 -
--	CLASS(filename_maybe_null,from_name)(from_pathname, uflags);
--	if (!from_name && from_dfd >= 0) {
--		CLASS(fd_raw, f_from)(from_dfd);
--		if (fd_empty(f_from))
--			return -EBADF;
+-	if (large)
+-		vmemmap_verify(pmdp_ptep(pmdp), node, addr, next);
 -
--		return vfs_move_mount(&fd_file(f_from)->f_path, &to_path, mflags);
--	}
+-	return large;
+-}
 -
--	lflags = 0;
--	if (flags & MOVE_MOUNT_F_SYMLINKS)
--		lflags |= LOOKUP_FOLLOW;
--	if (flags & MOVE_MOUNT_F_AUTOMOUNTS)
--		lflags |= LOOKUP_AUTOMOUNT;
--	ret = filename_lookup(from_dfd, from_name, lflags, &from_path, NULL);
-+	ret = lookup_move_mount_from(from_dfd, from_pathname, flags,
-+				     &from_path);
- 	if (ret)
- 		return ret;
- 
--	return vfs_move_mount(&from_path, &to_path, mflags);
-+	return vfs_move_mount(&from_path, &to_path, mflags, NULL);
+-void __meminit vmemmap_set_pmd(pmd_t *pmdp, void *p, int node,
+-			       unsigned long addr, unsigned long next)
+-{
+-	pte_t entry;
+-	pte_t *ptep = pmdp_ptep(pmdp);
+-
+-	VM_BUG_ON(!IS_ALIGNED(addr, PMD_SIZE));
+-	entry = pfn_pte(__pa(p) >> PAGE_SHIFT, PAGE_KERNEL);
+-	set_pte_at(&init_mm, addr, ptep, entry);
+-	asm volatile("ptesync": : :"memory");
+-
+-	vmemmap_verify(ptep, node, addr, next);
+-}
+-
+ static pte_t * __meminit radix__vmemmap_pte_populate(pmd_t *pmdp, unsigned long addr,
+ 						     int node,
+ 						     struct vmem_altmap *altmap,
+@@ -1053,7 +1028,6 @@ static pte_t * __meminit radix__vmemmap_pte_populate(pmd_t *pmdp, unsigned long
+ 		if (reuse)
+ 			entry = pte_wrprotect(entry);
+ 		set_pte_at(&init_mm, addr, pte, entry);
+-		asm volatile("ptesync": : :"memory");
+ 	}
+ 	return pte;
  }
- 
- /*
-diff --git a/fs/pnode.c b/fs/pnode.c
-index 5f07fa14099b..967188f37df7 100644
---- a/fs/pnode.c
-+++ b/fs/pnode.c
-@@ -9,6 +9,7 @@
- #include <linux/mount.h>
- #include <linux/fs.h>
- #include <linux/nsproxy.h>
-+#include <linux/user_namespace.h>
- #include <uapi/linux/mount.h>
- #include "internal.h"
- #include "pnode.h"
-@@ -271,6 +272,32 @@ static bool need_secondary(struct mount *m, struct mountpoint *dest_mp)
- 	return true;
- }
- 
-+/*
-+ * A secondary in a user namespace without privilege over @src_user_ns must not
-+ * reveal what non-expiring submounts of the source tree cover. Copies chain
-+ * from earlier copies, so decide once for the whole propagation: a copy that
-+ * silently dropped a submount for a privileged peer must not become the
-+ * source for an unprivileged one.
-+ */
-+static bool need_lock_source(struct mount *dest_mnt, struct mountpoint *dest_mp,
-+			     struct user_namespace *src_user_ns)
-+{
-+	struct mount *m, *n;
-+
-+	if (!src_user_ns)
-+		return false;
-+
-+	for (m = dest_mnt; m; m = next_group(m, dest_mnt)) {
-+		n = m;
-+		do {
-+			if (n != dest_mnt && need_secondary(n, dest_mp) &&
-+			    !in_userns(n->mnt_ns->user_ns, src_user_ns))
-+				return true;
-+		} while ((n = next_peer(n)) != m);
-+	}
-+	return false;
-+}
-+
- static struct mount *find_master(struct mount *m,
- 				struct mount *last_copy,
- 				struct mount *original)
-@@ -302,6 +329,7 @@ static struct mount *find_master(struct mount *m,
-  * @dest_mp:     destination mountpoint.
-  * @source_mnt:  source mount.
-  * @tree_list:   list of secondaries to be attached.
-+ * @src_user_ns: owning user namespace of a foreign @source_mnt, or NULL.
-  *
-  * Create secondary copies for attaching a tree with root @source_mnt
-  * at mount @dest_mnt with mountpoint @dest_mp.  Link all new mounts
-@@ -309,10 +337,14 @@ static struct mount *find_master(struct mount *m,
-  * link their roots into @tree_list via ->mnt_hash.
-  */
- int propagate_mnt(struct mount *dest_mnt, struct mountpoint *dest_mp,
--		  struct mount *source_mnt, struct hlist_head *tree_list)
-+		  struct mount *source_mnt, struct hlist_head *tree_list,
-+		  struct user_namespace *src_user_ns)
- {
- 	struct mount *m, *n, *copy, *this;
--	int err = 0, type;
-+	int err = 0, type, lock_flag;
-+
-+	lock_flag = need_lock_source(dest_mnt, dest_mp, src_user_ns) ?
-+		    CL_LOCK_SOURCE : 0;
- 
- 	if (dest_mnt->mnt_master)
- 		SET_MNT_MARK(dest_mnt->mnt_master);
-@@ -337,7 +369,8 @@ int propagate_mnt(struct mount *dest_mnt, struct mountpoint *dest_mp,
- 				continue;
- 			if (type & CL_SLAVE) // first in this peer group
- 				copy = find_master(n, copy, source_mnt);
--			this = copy_tree(copy, copy->mnt.mnt_root, type);
-+			this = copy_tree(copy, copy->mnt.mnt_root,
-+					 type | lock_flag);
- 			if (IS_ERR(this)) {
- 				err = PTR_ERR(this);
- 				break;
-diff --git a/fs/pnode.h b/fs/pnode.h
-index b029db225f33..72be9cbfb998 100644
---- a/fs/pnode.h
-+++ b/fs/pnode.h
-@@ -26,6 +26,7 @@
- #define CL_MAKE_SHARED 		0x08
- #define CL_PRIVATE 		0x10
- #define CL_COPY_MNT_NS_FILE	0x40
-+#define CL_LOCK_SOURCE		0x80
- 
- /*
-  * EXCL[namespace_sem]
-@@ -44,7 +45,7 @@ static inline bool peers(const struct mount *m1, const struct mount *m2)
- void change_mnt_propagation(struct mount *, int);
- void bulk_make_private(struct list_head *);
- int propagate_mnt(struct mount *, struct mountpoint *, struct mount *,
--		struct hlist_head *);
-+		struct hlist_head *, struct user_namespace *);
- void propagate_umount(struct list_head *);
- int propagate_mount_busy(struct mount *, int);
- void propagate_mount_unlock(struct mount *);
-diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
-index ac865edac517..7d413418426a 100644
---- a/include/uapi/linux/mount.h
-+++ b/include/uapi/linux/mount.h
-@@ -75,9 +75,10 @@
- #define MOVE_MOUNT_T_SYMLINKS		0x00000010 /* Follow symlinks on to path */
- #define MOVE_MOUNT_T_AUTOMOUNTS		0x00000020 /* Follow automounts on to path */
- #define MOVE_MOUNT_T_EMPTY_PATH		0x00000040 /* Empty to path permitted */
-+#define MOVE_MOUNT_T_MNTNS		0x00000080 /* Resolve to_dfd as mntns fd */
- #define MOVE_MOUNT_SET_GROUP		0x00000100 /* Set sharing group instead */
- #define MOVE_MOUNT_BENEATH		0x00000200 /* Mount beneath top mount */
--#define MOVE_MOUNT__MASK		0x00000377
-+#define MOVE_MOUNT__MASK		0x000003f7
- 
- /*
-  * fsopen() flags.
 -- 
-2.47.3
+2.54.0
 
 
