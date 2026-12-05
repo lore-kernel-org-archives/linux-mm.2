@@ -1,109 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76161606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 08:58:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Fa/bBoEq
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E2F0606A333
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 08:59:23 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 2A8386B05B1; Sat,  5 Dec 2026 03:58:31 -0500 (EST)
+	id 7B3386B05B4; Sat,  5 Dec 2026 03:59:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 258E06B05B2; Sat,  5 Dec 2026 03:58:31 -0500 (EST)
+	id 78AC56B05B5; Sat,  5 Dec 2026 03:59:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 147FF6B05B4; Sat,  5 Dec 2026 03:58:31 -0500 (EST)
+	id 6A2296B05B6; Sat,  5 Dec 2026 03:59:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 854F96B05B1
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:58:30 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id EA9E41A05BD
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:58:29 +0000 (UTC)
-X-FDA: 85509328338.24.A951FBD
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.8])
-	by imf09.hostedemail.com (Postfix) with ESMTP id B0378140005
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:58:23 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=126.com header.s=s110527 header.b="Fa/bBoEq";
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=xiaomi.com (policy=quarantine);
-	spf=pass (imf09.hostedemail.com: domain of nzzhao@126.com designates 117.135.210.8 as permitted sender) smtp.mailfrom=nzzhao@126.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 453C56B05B4
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 03:59:21 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id B92A9120179
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:59:20 +0000 (UTC)
+X-FDA: 85509330480.17.6962A32
+Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	by imf13.hostedemail.com (Postfix) with ESMTP id E521720008
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:59:18 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=none;
+	spf=pass (imf13.hostedemail.com: domain of lukas@wunner.de designates 83.223.78.233 as permitted sender) smtp.mailfrom=lukas@wunner.de;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796461107;
-	b=kR6wJHBRbEnYaQOzN+YJHme+rv5QOJA1xM6oxPQLyvQM4UiwCpU2j2sE4XBKRD/3c92CY2
-	tZjDpuJbidgrKMSyof9JQEAhYPuHfxWMIYqCJslHOoxRlMwr6PZ0zV1F8oXwcTEoz+DR83
-	KGM15S0m23E5K7T+zxwHViB8AGATkHM=
+	t=1796461159;
+	b=h7t0ZV0zkBdTDroG4FPafpt4UB2X3PqlTX2PNvv6rHmvaYuHgon/3/TIH5ric70RoJaBeb
+	pcwUNUQ55R/HWjM0MYO99dO+94V8xQW1ARTgF4g8SehnqDJxlJ0f6CMnaNqZhWXuPCR5sK
+	G8ReWibsHfQUqmvm4jbFqESyW0rcsco=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796461107;
-	h=from:from:sender:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796461159;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6rngEAvw+6snxrBxk62ZMY45mXV3i7SMOLc3ke9vnvQ=;
-	b=4r6MfkwTTbqbg9ANsPb7sqlYoXJ/GWPXdnlwvnZjb8oQOUdXUUIf72IoGFle8Krqx4A5Ta
-	/lqPpQ9kew/+0SdCdGALcL+q8F3cZ2BLn+x+jDRyPnyV0APTt6gLmJ1aPNpwC6k57l8DzY
-	fGDtDZOGXzqyuurjNvPYM165GY1mk4I=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=agcXenA3WQkAklD3Y3bzBipOip2lPc+pJDXXsMiPiik=;
+	b=1a8gkQqG3hSA/YJRzAGnxEzXLNeYjlWWLcrSchzmA3EINIV8p78qFz4v295dWmviTTQrHG
+	/zYgWlRaLb8k76lIXUGSWAaZRef0TxgTE4WewyyQZ2bjV1ZDcDNoysTNgZr1GlX8EcG6Ij
+	5R3ffP6M1q8R30vO7SaFyoNRBSIKvhU=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=126.com header.s=s110527 header.b="Fa/bBoEq";
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=xiaomi.com (policy=quarantine);
-	spf=pass (imf09.hostedemail.com: domain of nzzhao@126.com designates 117.135.210.8 as permitted sender) smtp.mailfrom=nzzhao@126.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=6rngEAvw+6snxrBxk62ZMY45mXV3i7SMOLc3ke9vnvQ=;
-	b=Fa/bBoEq39IN/f1jg5otHbBpGCdoCTVBxVBMbigavUR+77TRrad8LNBrS4nXNi
-	J3EglRb8bWpYn/7Zrgw/rFHi55mKEQdsS3I3Gpw+vM0qEDS0ILHzO/UYAOf70JxU
-	zkb7oc/lKmFecXb8rXW7xSB9Z6oyeRwtzhhtf0GdtAYGY=
-Received: from nzzhao-ThinkCentre-M760t.mioffice.cn (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCkvCgD3X_wK0hNrFmXgEg--.34645S2;
-	Sat, 05 Dec 2026 16:57:47 +0800 (CST)
-From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Barry Song <baohua@kernel.org>,
-	Brian Geffon <bgeffon@google.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Xueyuan Chen <xueyuan.chen21@gmail.com>,
-	Xueyuan Chen <xueyuan.chen@vivo.com>,
-	Nanzhe Zhao <nzzhao@126.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [RFC PATCH 0/4] zsmalloc: replace shrinker with deferred compaction
-Date: Sat,  5 Dec 2026 16:57:45 +0800
-Message-ID: <20261205085745.12736-1-zhaonanzhe@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axI4Om3xVmMSG9R7@google.com>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org> <axI4Om3xVmMSG9R7@google.com>
+	imf13.hostedemail.com;
+	dkim=none;
+	spf=pass (imf13.hostedemail.com: domain of lukas@wunner.de designates 83.223.78.233 as permitted sender) smtp.mailfrom=lukas@wunner.de;
+	dmarc=none
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id 0FEEC10610;
+	Sat, 05 Dec 2026 09:59:17 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id ECD68602D623; Sat,  5 Dec 2026 09:59:16 +0100 (CET)
+Date: Sat, 5 Dec 2026 09:59:16 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	Alexander Graf <graf@amazon.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
+ capability registers
+Message-ID: <axPSZBcskpnb6LxA@wunner.de>
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-3-dmatlack@google.com>
+ <axL-e_DkBm68Osg4@wunner.de>
+ <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCkvCgD3X_wK0hNrFmXgEg--.34645S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFWktFW3Xr4xtr15CFyxGrg_yoW5Jr18pr
-	Waqryqya98XF4xGr1UtF1xXF1fuFs7KF4Y9rn2yF4FyrW3CF1rtr17KFWUJFyUXws3X34F
-	qFZ8XwnxAFn0qaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRm2N_UUUUU=
-X-CM-SenderInfo: xq22xtbr6rjloofrz/xtbBsQtWJmsT0gu98gAA3k
-X-Stat-Signature: utx91553e4ryz9psy3s6rjeq9kj7ewii
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: E521720008
 X-Rspam-User:
-X-Rspamd-Queue-Id: B0378140005
-X-Rspamd-Pre-Result: action=add header;
-	module=dmarc;
-	Action set by DMARC
-X-Rspam: Yes
-X-HE-Tag: 1796461103-208269
-X-HE-Meta: U2FsdGVkX1/rJbtbihDdsxP0gTk4VHuda3PTtiwD4sfNkA6SbISqjGzWrySqw/QySTCHDNqdIcC+S/QU9jtT+awo5eQuqrnhqe+1EM07cYa0Mgi4sBCHDbtIng8Z/u1hPd8vgVypN0WwL+XLzdFk0zlgIjTE6N0HAqKjQyQkJhohxCdahewNR7kvq2GlFu71bk7VAjxWbMoP3xtoHqtTTJQ0rjADdYMO4pQ/ChuJTvTuN6a6AAS+nwCxn2p4IOX4R0OAhzwcZm6uUpxNDErI9BitXPURnQWTrCDp0Uu3XH4hWDBUir+kVeEaexlsyjny72L06u0d2GJ5NtfdDmyiwSjIAa2TsNXV+2gLDG7/kUh02YiItBGdSPgRJlGNBQPLEO/g3jwzp+qI9F9W5pQidHH8/D2nlAE9bkqe/M9Jn1a/fALKXsVmb3hcYSxuX34DH60NBNV1wdXofRiFgCSk9raULA6+ZTpQz21zm+j1QUqCioEuZB4Uq5dWDzQhh6yem/+C/1M8OyWJBXysMbOBlyJzFgVfDp3VpTOYm1Vewg/9T/b/PozcGRxSBA4kFJUVWm2fYr5ZTyo6OudsvXSTaH3rFjdzBHThan+YkSc0VtnL7J8GCUh9VdTLVPNQFH+6QPis/4okq8sKH8JaxZp95SH+XbBjyzxJVKgfexofo3vyTBrqR/5MHwZDQQK7K5vJOAue+wIrvOqbA3LZRT1aZMkToSUBKdNvkPquo/y3OsrIPZYZHcYh/AP461Ds7CDuWeDz6SKkOqKGzZwd2DCBoeM5XPTneao5B7lHW1WPHku3Y8WbNe4ZuIusKWyhne+tLpHsi6hFxD47iI4fFalKA/uLHjdQaIgBlgqu8ZdXLOe2GuSq5pdNVUvk2W0b7ILY5/fDQDHNow5LQltVLPA/cIJnPs7rSWheqLusSYp3Tex+4luQjMxyT+SW6ojOKej0C8afIXlT76HwBtvM+pR
- 5ornsUpv
- hXeNfnlUOR0wp/y1M4xAGds0Li0xvo6m6RGORv60pCsq+coFjYIe/GUI+xaWX4kOq4FjK/VwgIabMn35kTxL0RKsRrHT3QcXSt17musXSH8g9HbMTI3fxb4EgCzA96mhti6aI3KbfingbYwOcBo/SEKuFSLJy5dkkW9AfgEjLhIzadRp2Rk83RbeKs7yW5od5NSLow6YclVB1QkZdF+zskG5WJHQiG4113pl1xeVCyJbMG1eKQLS2afFNgD6Kgtt80NfBPbDgEPPjnnaFUThHWyVE4QdbZthHDoWHfu2wc5TWIz2y/JdaLCzw4ANde1Qymyx6O/vhqYi1IBI5lV/2U1oL0sg06Tqi0fQyPiVmI3s4wONwQK8qfE/9TieAaFhrWzOcHEvtQoHYPxsl2+IRbKSgw6F98ICH6qAybn0wbDZZMD5p9gdy2WZpIP9Aq79KmqXUjjh17Kgi/XlOSWfJSJHt77R3s78jmLlGZwSYGVqlRW2y9RjNkFDa4wX+Fet4mWlZWwAkmY/WuPqbYwWz/AGUt1ELLefA05x1IbNY7mwogmrHKUbrCJACiM1Q8FfNLq2+
+X-Stat-Signature: xnu6fc3pebydzotdd6x3opjqj9nxb4wt
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796461158-764700
+X-HE-Meta: U2FsdGVkX19eZcrebSy5ZyCFNcefhju6Q9lodsOfOKGLXwxCu65PSeogVT3+rCa4aBXhQyW+e+kvphCyc6HMbwNkzZ60TaSEuDuRNvG8/RdvtyDwihOMatYD6wOnnzXRG15zN60zaGbvB0wjzWGX5nwrc6cBbNXzoD1gz/gYSbucy0bwFlYcNjRZUIqkOVuTbCxiY7SdSC3qQSnEA5nSDrD738QWIbu1ymDvgQ+jqux7qY1crGB/IXZLlu5GPVUFVWpLRgVTGq6+Rl0LCnR9h+xD9SEDtNjvzrI0sLE0PMWBK9KTvzlLh0NMJUIK9J48waRgpJNnj3u6MWNTHYIVjqQU+42H8nsAnX3oP+ygoA+kb0iwoii5/mD1d4SNP1vJBc/oRUZ5aNDKjR/2igzdd/naI/hSAtFmLKFr11XQNV8J3tbJjpve+aZ4C1o1QrFnpnB/1+CHIFGioyw6M8z6ENhzI6918hrfFEo1khCWmED4eDBRY6X6zqScce0odbdPsALDDQmhbIHG8SOrIUkUh7Oq0OxIFYF77uz/OBZc/qTjuzPtvkrFbjWzvjkku7y81kSefe0xliUlbKSVB7V1gUQTibyS8T22g3FpZusQCTFnTeTEPePznlR+lIHJi6vdN1/WhuO2UWsJ9JLzqDfvdXmoluNJvUzap6yy9KnhYEpJbOxd3dRlxPhKrAAkCVE/OWuOaWCdgjNWL9b+Ga5BBCrK9NnMxNl9CL9sDjCXI5XMaVBOZvHl4CLJUH3ldo7dQndbzJ386iPr1Gf+HV41fmVEiUeIRuB5sZhOoN+PKnAS2LCL6j82guPhKXuuxVPL/GwHQxc5F3mL7taBa8zEyY1+dhfSy8JidRpY6sYSat1hL/fkKZIOaNCydwFdDd+7bRGyQytk4BCxawm4jNlZN0eTQEoNWZiN2vvio58D8fDkZilIAzo5ik+9AF0CsCHay/T+vNc34iI3HoDTYzO
+ 4KMhbvI1
+ TuIiT+Yr2epOAv4knlDsaWMMWhxajOGFQLfkyV4dc+XJlahvwqE6BnD76rJBlTYcsJtz7KJChRN24Fwu6PO2XYMgKwyA6TVzTplt9XAEJ1jiCMobdkeV7QJ8Jba4bVtNq9dBYNsABTrAxV2qij9zIThfEeoia99AdIfhX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,64 +103,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
->	pages_to_free = zs_pool_can_compact(pool);
->	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
->		goto backoff;
-...
->backoff:
->	if (shift < ZS_COMPACT_MAX_DEFER_SHIFT)
->		WRITE_ONCE(pool->compact_defer_shift, shift + 1);
+On Fri, Dec 04, 2026 at 03:22:45PM -0800, David Matlack wrote:
+> On Fri Dec 4, 2026 at 9:55 AM PST, Lukas Wunner wrote:
+> > On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
+> >> +/**
+> >> + * pci_write_saved_cap_word - change the saved value of a 16-bit register
+> >> + * @dev: the PCI device
+> >> + * @off: offset of the register in configuration space
+> >> + * @val: value to save
+> >> + */
+> >> +void pci_write_saved_cap_word(struct pci_dev *dev, unsigned int off, u16 val)
+> >
+> > Another naming issue:  "write" sounds like something is written to
+> > config space.  You're actually updating the saved config store.
+> >
+> > Same for pci_read_saved_cap_word().  Maybe "store" / "retrieve"?
+> 
+> How about get/set?
+> 
+> I'd like to avoid "retrieve" since patch 17 already uses it for Live
+> Update, where it means something else
+> (pci_liveupdate_retrieve_saved_state()).
 
-Is increasing the delay every time the threshold is not met a bit too
-aggressive?
-
-I tested this on Pixel 6 with a shorter workload. Sampling the wasted memory
-(mem_used_total - compr_data_size) time series, the dynamic delay (5s-80s)
-gave a median waste of ~33 MB and P90 of ~127 MB (P99 ~217 MB). With a fixed
-5s delay, the median stayed at ~18 MB with a P90 of ~47 MB (P99 ~109 MB), and
-with 1s it was ~15 MB with a P90 of ~31 MB.
-
-What happened was that in about 62% of the executions, the work ran when pool
-fragmentation was still below the 5% threshold, taking the backoff branch.
-Because so many checks found the pool below threshold, the delay quickly
-climbed to the 80s ceiling (about a quarter of all queues were at 40s-80s).
-As a result of staying at 80s, waste above 100 MB lingered for 15.4% of the
-run time on average (ranging 9% to 27%, lasting 14-71s). By contrast, under
-fixed 5s waste above 100 MB only lasted 1.1% of the time (2-3s episodes), and
-under 1s it was 0.3%.
-
-Looking at the queueing side:
-
->static void maybe_schedule_compact(struct zs_pool *pool,
->				   struct size_class *class)
->{
->	if (!READ_ONCE(pool->compact_threshold))
->		return;
->	if (delayed_work_pending(&pool->compact_work))
->		return;
->	if (!zs_class_can_compact(class))
->		return;
->
->	delay = ZS_COMPACT_DELAY << READ_ONCE(pool->compact_defer_shift);
->	queue_delayed_work(system_dfl_long_wq, &pool->compact_work, delay);
->}
-
-Could we also check the pool fragmentation threshold at queue time before
-queueing the work, and only queue when the threshold is reached?
-
-In our data, about 75% of the works were queued when pool-wide fragmentation
-was actually below 5%. Under active churn, zs_class_can_compact(class) almost
-always passes for some class. These premature queues are the direct source
-of why the queued works repeatedly run, find the threshold not met, and
-rapidly push the delay to 80s.
-
-Perhaps we could consider a dual-watermark design? For example, check against
-a lower watermark at queue time to avoid scheduling premature work, and check
-against a higher watermark when the work runs before actually compacting.
-
-What do you think?
+get/set seems fine.  My thesaurus otherwise only lists "fetch" (for
+"retrieve") and "stash", "cache" (for "store") as viable alternatives.
 
 Thanks,
-Nanzhe
 
+Lukas
 
