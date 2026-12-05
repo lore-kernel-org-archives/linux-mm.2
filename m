@@ -1,126 +1,173 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35557606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:13:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 189E0606A32F
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 13:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFyHIG/j
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KE+eNrUp
 Received: by kanga.kvack.org (Postfix)
-	id 53A5E6B05C2; Sat,  5 Dec 2026 08:13:32 -0500 (EST)
+	id 30E966B05B2; Sat,  5 Dec 2026 08:26:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4C4996B05C3; Sat,  5 Dec 2026 08:13:32 -0500 (EST)
+	id 297F46B05B3; Sat,  5 Dec 2026 08:26:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3DB036B05C4; Sat,  5 Dec 2026 08:13:32 -0500 (EST)
+	id 137FC6B05B5; Sat,  5 Dec 2026 08:26:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 10E386B05C2
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:13:32 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 94BA3A0377
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:13:31 +0000 (UTC)
-X-FDA: 85509971022.11.10C451B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 877A1A000B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:13:29 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="TFyHIG/j";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id DC5B46B05B2
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 08:26:14 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 61B431C3E91
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:26:14 +0000 (UTC)
+X-FDA: 85510003068.07.7BE8E41
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 0A8EC40005
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 13:26:11 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=KE+eNrUp;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf17.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796476409;
-	b=K1rzDwYOBUx2ptJtcXvbrwpTN/z/0p4DkvZxw1eLD7VUCbSImaifSthKY3tMXfQOtfUwRM
-	8P6dflE3s6XUJdCtRrwum9+VvIzrwJE+rSF6+L69TGmUFgmFGWB00pDK2JHVCv4qUvZ778
-	7cGKaZ4gGo936GgxFJOB1CCphZxrbL8=
+	t=1796477172;
+	b=lmOej+lJxA62HYvU8ZkZk8eXyN1w45smjInJ4dFb7oxS03ID7gCaxytA8EEoTDi/M8XmGh
+	J55HgO7XVBoSVNZMM+46ShZm3f7+zZzyZQxLEsEkMUAYnHUUE1VVG4FPBSE8aIbjXdw3nJ
+	0m3efhledrQmoUIqvEKMEcAxVlmdU6Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796476409;
+	s=arc-20220608; t=1796477172;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=c2PnDTqfSsgswr4MM01ftaIddS4pYEvFHy97ny4ZdmI=;
-	b=NJeZSLL33YGzZEUyu2S88NfueYuu8mOAQ+vZR4lFM2bTfPnqhy4+sCGO6/Q4KOvc4dbW7t
-	2J6UBGQXxqaG544GPRVHj+XK9Hxu4fpkNx+Ys2W3hxtLV0a4Bv8DF8PqPsy8acZRYGBM4z
-	0TC47EMsG/VV5hxvDG2xycPBGBCwIf4=
+	bh=/lvHgXiV8tcNc3mlqVXkc2ih0MGoIS0L1VE7Z3U6gAw=;
+	b=Do6h9wZ466hgr4qjT6UjCSAhvh9NLS0AS334bMIE4UgHwROLj2BqGbaSZaDsQ4BLI/R/9D
+	6OwProVfd74AHWJhL2tHS1/JzDAtMlXBhTo+YGXRTeDdSlUJY/ObvPS0hkCerpiT4liDxw
+	xChacQZSukFDJ9eunfhLN2yyMyY+n+o=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="TFyHIG/j";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DADE045322;
-	Sat,  5 Dec 2026 13:13:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3401F00A13;
-	Sat,  5 Dec 2026 13:13:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796476408;
-	bh=c2PnDTqfSsgswr4MM01ftaIddS4pYEvFHy97ny4ZdmI=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=TFyHIG/jkDIROilbLmkxtiBYOf01B0UjC6qQWnT/QMimBlUGNrbm1BLPD0DNKkqrg
-	 Tsa5vTC6sCZN6FrIIl1tUHpdc5gCF2MiS25zjyIZIEi9vK9CIPm8VfTPCQtVOqdu4f
-	 BJbIwpJib3zJYR59LfPbNIzqNdM1Byio2ovtYkyKnAMYDiH/vnN4OZZVf0uagmCBc9
-	 hPRKHYcTJSfUzoRonN8NaF7E/lBQ49uGKv+jJd6ONEL5N9CFAgYbYHFQG6pVNijEeK
-	 ZyxFGgcI9mxtblhsqWBlnyHtbAmrcMddkpdZS7eWTY0Tevp9xApQk9wnnFBzuBRtcH
-	 f6Rqb5DjhPAgg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id C918D780043;
-	Sat,  5 Dec 2026 08:13:27 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:13:27 -0500
-X-ME-Sender: <xms:9w0Ua9mpS_abaGvX2ylT5CETAtFROSj9gIkt8vsuKChP_KBgL1IFgA>
-    <xme:9w0Uazoba3Zq_kMfFUUQuZK-PS1T-3MplZnGj7d3Ed4lu4qD67cS02XUHk4gqk2mI
-    yHLykw_TrPIvlUCESPAUwwfgmXh3fS-OWJzTBRjBIG48jMbl8fwhznM>
-X-ME-Proxy-Cause: dmFkZTErcuvUQGA0ysnhC+JDVbq4DYBXcsKtaCaXXW3m2HqfQAg4+DgNYDgIN2m5ou6I+T
-    UwravBWgeifN/83ND+qumHqMPMeBeu93d1CYehru7V9MfJ9IEAvsexPzdkxoHJwYx+j+o5
-    abzASuWtN/R8OJ5WeTSptSjXxyfX2jK52Fjv64oqgcPFuWo4Ycg8HT1Ux/dSAwLprp1R1V
-    fKpFM0U4RpT1GvhiXviY9aEmbMtCdM2vVtzLkRS1fqsHDWiNpXofNhtHhpsTFeRFi3fMTi
-    aq+G6N/tSLvmIuetPvWwnIJOC9l01Y2knoQ4/JFNNHP6t/auyt+ThSJVQmwdPqF8mHqyX9
-    qxZdEGhHJnq/86/ZboTyMPAYfoQKuWI4Lx/lpmw6EpWLVZufSE17qFler3Jz2ID8l28XDq
-    k4bw9fOClEeYgEH4I+iYbtjbLDB9P1TJjvCl0wvpXqHDvA+gAyPe5D0g9OMfR+jSN6lWUM
-    2TXKHmrAq2O/Bt4SRy9lClJNBzeTD014G0kcZsBEGTzBzCHXNxju6IWXQjB8l8YCSzF09E
-    +v3hNme2yipS9MOF77+W80HbaTpxCKdLKeKMqc/cIeZ3q/PL6JWLJnGao8wBscnFilpg8+
-    mGoanLH8NuoPP33lXhGmIb+RH5iZWT1JVFsUdg0zO2xP4oqfxB0NJRAbEOVA
-X-ME-Proxy: <xmx:9w0Ua0L2LrJv668Lm6lL9ziVWD8z9FO-X6PxZdM2bMzLA8byufzlSg>
-    <xmx:9w0Ua8-VKaeHcoUy8qyWdND_YBh2_3f3mmRDTMrAXtB8ECBukOlsbg>
-    <xmx:9w0Ua7p99SfV0L40qn_qFU4X_BM3rx2AYB1UkIe7eJHDBXXSHQrExQ>
-    <xmx:9w0Ua6_ZZpCyNXi25UeE1k_03ndmovlfgN22wSF6RpEqA6O8duz7jQ>
-    <xmx:9w0Ua0Thf68iHaZeBUemKqem83uWGTIM2z6ItmVko1Egv0flTdOBNT-M>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 92542F60088; Sat,  5 Dec 2026 08:13:27 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	imf17.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=KE+eNrUp;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf17.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796477172;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/lvHgXiV8tcNc3mlqVXkc2ih0MGoIS0L1VE7Z3U6gAw=;
+	b=KE+eNrUpzXmjY8emrZQBQVYhmiBHfrique8MEq6LZUjGeCq83eGpJCpZfYzt0rsGiC+pEy
+	DvC4qc0KzynPYkUs+COKnYeJmxyU94azLx7KOPjfAPXHLjjwLoz3rWL9YW6SWbgnRWvSr5
+	35sMqEqyJUJHi1fZP3ktvjS8szKVu2o=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-463-9srfJO4jO-OfNUbieSAXaQ-1; Sat,
+ 5 Dec 2026 13:26:07 +0000
+X-MC-Unique: 9srfJO4jO-OfNUbieSAXaQ-1
+X-Mimecast-MFC-AGG-ID: 9srfJO4jO-OfNUbieSAXaQ_1796477162
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6D7461955F7C;
+	Sat,  5 Dec 2026 13:26:00 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id D10B618023DD;
+	Sat,  5 Dec 2026 13:25:38 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 14:26:00 +0100 (CET)
+Date: Sat, 5 Dec 2026 14:25:37 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: sashiko-bot@kernel.org,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+	Rik van Riel <riel@surriel.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+	Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+	David Stevens <stevensd@chromium.org>,
+	Kefeng Wang <wangkefeng.wang@huawei.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	David Rientjes <rientjes@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+	Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Hagen Paul Pfeifer <hagen@jauu.net>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Felix Kuehling <Felix.Kuehling@amd.com>,
+	Alex Sierra <alex.sierra@amd.com>,
+	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+	Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 23/31] mm/mempolicy: check access under
+ exec_update_lock
+Message-ID: <axQQ0c2_O6IfIMKI@redhat.com>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
+ <sashiko-outbox-251536@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AuvvtD4j5FdZ
-Date: Sat, 05 Dec 2026 08:13:06 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
- eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
- martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
- cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- mason@kernel.org
-Message-Id: <20261204233428.14861-9-mason@kernel.org>
-In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
-References: <20261204233428.14861-1-mason@kernel.org>
-Subject: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: n7r7odbxbgjx5xadms48ijcawgdj65x9
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+In-Reply-To: <sashiko-outbox-251536@kernel.org>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 8Ba61-7GtxqfNd4GCM-3-7Eo83y5fiJzdf9J0BfUnxM_1796477162
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: gz9hn3cimca8pwdfhojn31u35if1y74x
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 877A1A000B
-X-HE-Tag: 1796476409-193254
-X-HE-Meta: U2FsdGVkX1/XMG3MKpSmpXr6k9pRRvI4jLzr17UK77VccsMjQXmGWZCh3VZiAJ2tH5/6MsO9TON/zpEQb4PeQEjGqzxySLxn5r8YV76LHA++oQtNNIqRa5otxyLfLDDVAzxvUO5U9hrhaJhKpnk5NMDM3QQcFDMYf5+8fxQ42dBULfJ6LS+ojE+PIXe2+i8aQTD+uo7c54TUG9cB1NH/femT8woP1IJuI0rYOmG03KPfan5+KCRd9KfiA5awiRnGGXl092KuJfCgqSGUtik0ns43de2xDOnAIUhE1aoLNh5rnGNbGx7T1ZqNL5wfc9MNdtg0xNBD6sIfmCXhet8YH7/+tGrift78oHK4TCFgt7KFCW8HRpQx5WS2t6wWYhMJSYQpAVYlWmdOmlI3YVxLwulYbzXje8qPQQo4HrfN476zKoxebuv4U+WIer8ZIl4j34sSgTkG9TqjVkNff7s0yNygBXyO+msGhhR7YPCz1wAvudF7XbAYPuXQT5bldDH7Bt4Dkl6VDjDsKnVNiGcH0kkMwaaUPEjRSqhBWPZzLtw/6BvqGrHlTLvzaanGZCVbhyrbXfEC0PIQLnobj7obbZ/cSqPD4znHtMe4SrNr6vufZl96SdCoGZntQ+dxinpPfxvjwNZ5aAZTYQaZt75ywcWXx/U4jnWLxSSXbae/70f38Qr4lAY4Umb1UJ/9JZEHZcefuRRYEUweGpeFLPsFrev4RAGu6zcYPUNHkyl+8push5HjRG8QmCyOzqJH5ZXwo4QOYK2H3Tvl/U0AXyuSs1IhCiuxa9AS0IQrSF2JI9iLhGw37rT0LPS9aatUN2maLRbupNtnlNCFQYXAtY5Y5opJRb3HIkK2b7DPbHGipDA5a0tA8dK2tZT0x+Y314Rp+GgfHweQAQZ7TP7gmqVpBHOFbnsvkkvLghy2JdaEH1zvPygMtvvLQGbP1fteluN4t54kVekwEj5I/jiNbYg
- NcVeoaDk
- ys8sXjES4ABzyV+HhJCPK8BECCbJw8tYU5HReN10pyyDtA3FYmVi2qopJly+HTidBmFbtbfUXpcAwTFCFMKAyoGNFQ1W19QAq+w01M63d+ywB5Yc9qPlO1j6op5yAZRKg6/ITYUOKxd+d4uEe3AglUYRZ6kt/HleX8Psphroa4c+6ThwhHYfuU2VS0xnVHk8zdPD6Z2GrVQD32RmYl2Qxm18m+wXR0EACz4yPGDz3a9RFGwiRpQ/8bbFW/mA3wI88Ng8RJTxEu9QRLNpUWnifU65g6I/OQet1wtATs4MPujZOwt5FNPSBymkA95OUcIF8xkjV6jbU4Cpka9uQ6aS7UypDX3hjOx+bblGkLbEBJo8plXXUTQSeUUTtZJyakRzDJhng+ObfTxS1hR0yPu6HuisZ3lkKt17Lr8wAp/Ab9MwTT/QkNVd3gFEDEjfu0WtiKsRE/0QE9BS7NISXTomYlc1Ir8NubCGaY4PwnDORHAZAHg/aS0bz2Y/yyzsKqCpWl+4lnAsr716QtIoPlfzvYHepknJVgqfdYQ6IjXdNEdO8k+rYKiJKl6E6H+9jiLYVPw0QpE4WnXAoYIvY32aV5HW8yQ==
+X-Rspamd-Queue-Id: 0A8EC40005
+X-HE-Tag: 1796477171-444632
+X-HE-Meta: U2FsdGVkX18n5b90cJOnDNXLNBF+d9C1Ucdyt6XTAcErrUKAbvQkOjdeKaV2N1Z/8ePDmJwEwIvK3zEDvpTX87PvjGQ/NdR6EyeL2f4CkZNU2QYwq6JAK2JdrlTO1LIbUx0qBVJY/3xqmIpMZAYjFoYNx9+JfFa4TThW8WjYPv/cz7vQ9gHekOrFd+N8UJDRcS6L4l1e/Srvv0QsEE9KAOrrcqPvqzMp1d4+nBckA+njMW8s8Xs1/TIoeB6LqV1WoyfA47Jkqj2Fl9gf0B7B8G7FzX43G97/i8Tb05tRcYU757fpoHZFfSSYM/vaeow9EmmBquwuGkFFKDF9BktGNATBLM+BEYJtNO51kcQsoZwICZ/UlFDArIMZE39ggJ2Ex/G/HqwsweBOGOJFaYcCugY9+yYXD49S3ELd2otiRDQsVIrL4kFbWaV2YL7pH/xkNi4fYbaTP8GlMQ1DmAUlNQr5wtXLl2mj2jaxhiUXGeEAcjQx3ZiOSes4CFtQ5w0atKOolYIvv3SMvQK7POAxYz32llNW2G3LnnN8SraUrRR95QLBTT9irx7yizKBnWa96hZZt1yr2kMiW3WVaGkQpWQLZ3oWvJ8L2cMx+X51YvjY98o0pMeqI64DEuupZzTQlcqtiY7z9WtYiez3r9Z8uX5H2Wkbm2p+0OSvE0Br5k+M5fpxMYqvi3TOPAeJNo5g8Aoj22sS89iCDwG3SdeWCW9xUhLSRel73IZDZgkIcFoFNyyshLvxvxbGmUELYpgRzOuKflwK0R+83HinwrRf+do9yZeXcHInFi34NxthPX2rzkzopBMH8Bk3uHafFtrrylQdE36k5xfNk7GkePox8CFs/wmKzRG5+Qi/APdvqaP5foG8XrdQfKmOS0RntIoa7Ous3y39yZ4fzvp1Vtu7E5ePsrFlnmH5/Kgt+jz0sia4Fn2yA7qALoKeypBO6g9y4oYQqtZXDFdrGAv2TXx
+ AuGE/d/n
+ FZPK1Jm34kuH7v981acK8//r3bKqxxE/HOZi/RIRe8+NUUOPqHCDHoFDdfg9bgC/KiA9WTUuHy4YvIVsANXvwqg5D7lZXCgcLwOVYDwPVGHRg8wj0Rj+jN+AZLEvA67GfC32NodSdDyHBcIoz5c4ET0JGGT7aHiTaWUaiqTQPe5JINa0/bWmeAvmnoXsJXTKc6YMh7zaot+MkIQEA78/xvadHzjg5YyTWwQqpD6WW3zcIhsocXs8ubn7VXOgR7rlejMrvwEWPp11kULPB08e9hK8oxL8Bu6SKXhPGlbit/nQQrwum80pPFgoS1+xSHw/lqSoUjJzRpLmCMRzNPTaOYbG91/75xIZbnzXBaM4LJGyQPPXxY/u7RWuGf+aiktfIidSMwPmNtiOcISORtv0UsdLR1CWzfDmhfOWh+aXMokKRYQkw7OvgDlwo7l9It6qxA+i6v4s9DKziuQZ3Msmc0B5xmeF8qNLo+4ZkHysxQngo6N+Y7xEP2fypSCkOjhmax/OZFVDqrzmAA04Ee7jRKrK9jFnGUmHcv2iNmRvnn/alKRfDA3IpooLPezogmPauExt18danQQrRm9Kz7rRBSZ+AMpD3AToKVs7yzER3+sc7ZKeOC/jQ7pkEiZTIdAjkJ7EBU+kpn+See2LcjhCcxi04vKabqeGotxDVf/365qZtig70ixAIuufX6M8JZCdw8a1rTnvQFFhaISUWPNsbFrOF6N030xZI2r27tsMeQf3rNou/1dobWG0h2LkRmLC5d3J10ujSwpQ5PHq4AeWQP7uBtUdSV8suCpdsySIpySQNkirVJhL6w9VbwjUpSXOJcLrDyx/ToFam4e3oyTDcLEsJDZVrgK/ZBlFNEcNK8U3aOL0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,649 +176,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-release_task() makes a thread look like its own group leader to BPF
-programs.
+On 12/05, sashiko-bot@kernel.org wrote:
+>
+> > --- a/mm/mempolicy.c
+> > +++ b/mm/mempolicy.c
+> > @@ -1981,6 +1981,12 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
+> >  		goto out;
+> >  	}
+> >  	get_task_struct(task);
+> > +	rcu_read_unlock();
+> > +
+> > +	/* Exclude execve() until we have grabbed the MM from this task. */
+> > +	err = down_read_killable(&task->signal->exec_update_lock);
+> > +	if (err)
+> > +		goto out_put;
+>
+> [Severity: High]
+> Can taking task->signal->exec_update_lock unconditionally here deadlock with
+> Landlock thread synchronization when migrating the calling process or a
+> sibling thread?
 
-All threads of a process have the same leader, but each task_struct has its
-own pointer to it. The leader can be freed while somebody still holds the
-thread, so release_task() has to reset the thread's pointer.
+Another reason to avoid exec_update_lock in landlock_restrict_sibling_threads().
 
-The fix used here is to share one pointer in signal_struct, as Oleg
-Nesterov suggested, and to point it at init_task when the leader's last
-reference is dropped. A task now keeps its signal_struct until it's freed.
+Mickaël is working on the patch:
 
-BPF programs that read task->group_leader no longer load. They have to read
-task->signal->group_leader instead.
+	[PATCH v3] landlock: Do not hold exec_update_lock across the TSYNC wait
+	https://lore.kernel.org/all/20261204111754.1452982-1-mic@digikod.net/
 
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- Documentation/bpf/kfuncs.rst                  |  2 +-
- fs/exec.c                                     |  3 +-
- include/linux/sched.h                         |  1 -
- include/linux/sched/signal.h                  |  7 +-
- include/linux/sched/task.h                    | 36 +---------
- init/init_task.c                              |  3 +-
- kernel/bpf/task_iter.c                        |  9 ++-
- kernel/bpf/verifier.c                         |  5 ++
- kernel/exit.c                                 |  2 +-
- kernel/fork.c                                 | 70 +++++++++++++------
- kernel/sys.c                                  |  6 +-
- tools/bpf/bpftool/skeleton/pid_iter.bpf.c     | 25 ++++++-
- .../selftests/bpf/progs/rcu_read_lock.c       |  4 +-
- .../selftests/bpf/progs/task_kfunc_success.c  |  4 +-
- .../bpf/progs/test_core_reloc_kernel.c        | 47 +++++++------
- .../test.d/dynevent/btf_typecast_accepted.tc  |  4 +-
- 16 files changed, 132 insertions(+), 96 deletions(-)
+Oleg.
 
-diff --git a/Documentation/bpf/kfuncs.rst b/Documentation/bpf/kfuncs.rst
-index 31389dd5c9f6d..2f038d680f0b2 100644
---- a/Documentation/bpf/kfuncs.rst
-+++ b/Documentation/bpf/kfuncs.rst
-@@ -95,7 +95,7 @@ or
- 		const cpumask_t *cpus_ptr;
- 		struct css_set __rcu *cgroups;
- 		struct task_struct __rcu *real_parent;
--		struct task_struct *group_leader;
-+		struct signal_struct *signal;
- 	};
- 
- In other words, you must:
-diff --git a/fs/exec.c b/fs/exec.c
-index 3bae1a6dc62c3..883b98da1b21f 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -1015,8 +1015,7 @@ static int de_thread(struct task_struct *tsk)
- 		list_replace_rcu(&leader->tasks, &tsk->tasks);
- 		list_replace_init(&leader->sibling, &tsk->sibling);
- 
--		tsk->group_leader = tsk;
--		leader->group_leader = tsk;
-+		WRITE_ONCE(sig->group_leader, tsk);
- 
- 		tsk->exit_signal = SIGCHLD;
- 		leader->exit_signal = -1;
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index e4f6323d78555..0254da6ae6199 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1104,7 +1104,6 @@ struct task_struct {
- 	 */
- 	struct list_head		children;
- 	struct list_head		sibling;
--	struct task_struct		*group_leader;
- 
- 	/*
- 	 * 'ptraced' is the list of tasks this task is using ptrace() on.
-diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
-index 802e264c323d3..c99459531c0c4 100644
---- a/include/linux/sched/signal.h
-+++ b/include/linux/sched/signal.h
-@@ -99,6 +99,9 @@ struct signal_struct {
- 	int			quick_threads;
- 	struct list_head	thread_head;
- 
-+	/* See task_group_leader(). It's init_task once the leader is gone. */
-+	struct task_struct	*group_leader;
-+
- 	wait_queue_head_t	wait_chldexit;	/* for wait4() */
- 
- 	/* current thread group signal load-balancing target: */
-@@ -664,7 +667,7 @@ extern bool current_is_single_threaded(void);
- 
- /*
-  * Needs tasklist/siglock, otherwise next_thread(t) may never reach g
-- * after t or g has been released. Use for_each_thread() under RCU.
-+ * after g has been released. Use for_each_thread() under RCU.
-  */
- #define while_each_thread(g, t) \
- 	while ((t = next_thread(t)) != g)
-@@ -757,7 +760,7 @@ static inline struct task_struct *task_group_leader(const struct task_struct *p)
- 			 !lockdep_tasklist_lock_is_held(),
- 			 "another process's leader needs RCU or tasklist_lock");
- 
--	return READ_ONCE(p->group_leader);
-+	return READ_ONCE(p->signal->group_leader);
- }
- 
- static inline
-diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
-index b30a66748af2c..c581ed2e4b311 100644
---- a/include/linux/sched/task.h
-+++ b/include/linux/sched/task.h
-@@ -84,11 +84,10 @@ extern void release_task(struct task_struct * p);
-  * Nobody updates these pointers if @p isn't in the process tree, but BPF
-  * programs can still follow them. So don't leave any that can go stale.
-  */
--static inline void reset_parent_and_leader(struct task_struct *p)
-+static inline void reset_parents(struct task_struct *p)
- {
- 	RCU_INIT_POINTER(p->real_parent, &init_task);
- 	RCU_INIT_POINTER(p->parent, &init_task);
--	WRITE_ONCE(p->group_leader, p);
- }
- 
- extern int copy_thread(struct task_struct *, const struct kernel_clone_args *);
-@@ -134,40 +133,11 @@ static inline struct task_struct *tryget_task_struct(struct task_struct *t)
- }
- 
- extern void __put_task_struct(struct task_struct *t);
--extern void __put_task_struct_rcu_cb(struct rcu_head *rhp);
- 
- static inline void put_task_struct(struct task_struct *t)
- {
--	if (!refcount_dec_and_test(&t->usage))
--		return;
--
--	/*
--	 * Under PREEMPT_RT, we can't call __put_task_struct
--	 * in atomic context because it will indirectly
--	 * acquire sleeping locks. The same is true if the
--	 * current process has a mutex enqueued (blocked on
--	 * a PI chain).
--	 *
--	 * In !RT, it is always safe to call __put_task_struct().
--	 * Though, in order to simplify the code, resort to the
--	 * deferred call too.
--	 *
--	 * call_rcu() will schedule __put_task_struct_rcu_cb()
--	 * to be called in process context.
--	 *
--	 * __put_task_struct() is called when
--	 * refcount_dec_and_test(&t->usage) succeeds.
--	 *
--	 * This means that it can't "conflict" with
--	 * put_task_struct_rcu_user() which abuses ->rcu the same
--	 * way; rcu_users has a reference so task->usage can't be
--	 * zero after rcu_users 1 -> 0 transition.
--	 *
--	 * delayed_free_task() also uses ->rcu, but it is only called
--	 * when it fails to fork a process. Therefore, there is no
--	 * way it can conflict with __put_task_struct().
--	 */
--	call_rcu(&t->rcu, __put_task_struct_rcu_cb);
-+	if (refcount_dec_and_test(&t->usage))
-+		__put_task_struct(t);
- }
- 
- DEFINE_FREE(put_task, struct task_struct *, if (_T) put_task_struct(_T))
-diff --git a/init/init_task.c b/init/init_task.c
-index ce7c2b07d855d..03b86a4fb5efc 100644
---- a/init/init_task.c
-+++ b/init/init_task.c
-@@ -20,8 +20,10 @@
- #include <linux/uaccess.h>
- 
- static struct signal_struct init_signals = {
-+	.sigcnt		= REFCOUNT_INIT(1),
- 	.nr_threads	= 1,
- 	.thread_head	= LIST_HEAD_INIT(init_task.thread_node),
-+	.group_leader	= &init_task,
- 	.wait_chldexit	= __WAIT_QUEUE_HEAD_INITIALIZER(init_signals.wait_chldexit),
- 	.shared_pending	= {
- 		.list = LIST_HEAD_INIT(init_signals.shared_pending.list),
-@@ -158,7 +160,6 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
- 	.parent		= &init_task,
- 	.children	= LIST_HEAD_INIT(init_task.children),
- 	.sibling	= LIST_HEAD_INIT(init_task.sibling),
--	.group_leader	= &init_task,
- 	RCU_POINTER_INITIALIZER(real_cred, &init_cred),
- 	.cred		= &init_cred,
- 	.comm		= INIT_TASK_COMM,
-diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
-index b17c5f9a50d4e..f4e15517ad35d 100644
---- a/kernel/bpf/task_iter.c
-+++ b/kernel/bpf/task_iter.c
-@@ -904,7 +904,13 @@ __bpf_kfunc int bpf_iter_task_vma_new(struct bpf_iter_task_vma *it,
- 	if (!kit->data)
- 		return -ENOMEM;
- 
--	kit->data->task = get_task_struct(task);
-+	/* Programs can still reach a group leader whose refcount is zero. */
-+	kit->data->task = tryget_task_struct(task);
-+	if (!kit->data->task) {
-+		err = -ENOENT;
-+		goto err_free_iter;
-+	}
-+
- 	/*
- 	 * Safely read task->mm and acquire an mm reference.
- 	 *
-@@ -935,6 +941,7 @@ __bpf_kfunc int bpf_iter_task_vma_new(struct bpf_iter_task_vma *it,
- 
- err_cleanup_iter:
- 	put_task_struct(kit->data->task);
-+err_free_iter:
- 	bpf_mem_free(&bpf_global_ma, kit->data);
- 	/* NULL kit->data signals failed bpf_iter_task_vma initialization */
- 	kit->data = NULL;
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 85fec1f389277..5f7f7f35b3c68 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -6521,6 +6521,10 @@ BTF_TYPE_SAFE_RCU(struct task_struct) {
- 	const cpumask_t *cpus_ptr;
- 	struct css_set __rcu *cgroups;
- 	struct task_struct __rcu *real_parent;
-+	struct signal_struct *signal;
-+};
-+
-+BTF_TYPE_SAFE_RCU(struct signal_struct) {
- 	struct task_struct *group_leader;
- };
- 
-@@ -6618,6 +6622,7 @@ static bool type_is_rcu(struct bpf_verifier_env *env,
- 			const char *field_name, u32 btf_id)
- {
- 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_RCU(struct task_struct));
-+	BTF_TYPE_EMIT(BTF_TYPE_SAFE_RCU(struct signal_struct));
- 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_RCU(struct cgroup));
- 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_RCU(struct css_set));
- 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_RCU(struct cgroup_subsys_state));
-diff --git a/kernel/exit.c b/kernel/exit.c
-index 5046360b8a6a4..b8328d87d406c 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -288,7 +288,7 @@ void release_task(struct task_struct *p)
- 			leader->exit_state = EXIT_DEAD;
- 	}
- 
--	reset_parent_and_leader(p);
-+	reset_parents(p);
- 	write_unlock_irq(&tasklist_lock);
- 	proc_flush_pid(thread_pid);
- 	put_pid(thread_pid);
-diff --git a/kernel/fork.c b/kernel/fork.c
-index ff0e367b2a81d..f5e01ab4ff3a1 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -530,6 +530,8 @@ void put_task_stack(struct task_struct *tsk)
- }
- #endif
- 
-+static void put_signal_struct(struct signal_struct *sig);
-+
- void free_task(struct task_struct *tsk)
- {
- #ifdef CONFIG_SECCOMP
-@@ -559,6 +561,8 @@ void free_task(struct task_struct *tsk)
- 		free_kthread_struct(tsk);
- 	bpf_task_storage_free(tsk);
- 	put_task_exec_state(rcu_access_pointer(tsk->exec_state));
-+	/* Not earlier, as BPF programs can follow ->signal until here. */
-+	put_signal_struct(tsk->signal);
- 	free_task_struct(tsk);
- }
- EXPORT_SYMBOL(free_task);
-@@ -773,14 +777,16 @@ static inline void free_signal_struct(struct signal_struct *sig)
- 	kmem_cache_free(signal_cachep, sig);
- }
- 
--static inline void put_signal_struct(struct signal_struct *sig)
-+static void put_signal_struct(struct signal_struct *sig)
- {
- 	if (refcount_dec_and_test(&sig->sigcnt))
- 		free_signal_struct(sig);
- }
- 
--void __put_task_struct(struct task_struct *tsk)
-+static void __put_task_struct_rcu_cb(struct rcu_head *rhp)
- {
-+	struct task_struct *tsk = container_of(rhp, struct task_struct, rcu);
-+
- 	WARN_ON(!tsk->exit_state);
- 	WARN_ON(refcount_read(&tsk->usage));
- 	WARN_ON(tsk == current);
-@@ -792,19 +798,44 @@ void __put_task_struct(struct task_struct *tsk)
- 	security_task_free(tsk);
- 	exit_creds(tsk);
- 	delayacct_tsk_free(tsk);
--	put_signal_struct(tsk->signal);
- 	sched_core_free(tsk);
- 	free_task(tsk);
- }
--EXPORT_SYMBOL_GPL(__put_task_struct);
- 
--void __put_task_struct_rcu_cb(struct rcu_head *rhp)
-+/* The last reference to @tsk is gone. */
-+void __put_task_struct(struct task_struct *tsk)
- {
--	struct task_struct *task = container_of(rhp, struct task_struct, rcu);
-+	struct signal_struct *sig = tsk->signal;
-+
-+	/*
-+	 * Somebody can still hold another thread of the group, and follow the
-+	 * pointer under RCU. So reset it a grace period before the leader is
-+	 * freed. It can't be NULL, as BPF programs don't check for that.
-+	 */
-+	if (READ_ONCE(sig->group_leader) == tsk)
-+		WRITE_ONCE(sig->group_leader, &init_task);
- 
--	__put_task_struct(task);
-+	/*
-+	 * Under PREEMPT_RT, the task can't be freed in atomic
-+	 * context because that will indirectly acquire sleeping
-+	 * locks. The same is true if the current process has a
-+	 * mutex enqueued (blocked on a PI chain).
-+	 *
-+	 * call_rcu() will schedule __put_task_struct_rcu_cb()
-+	 * to be called in process context.
-+	 *
-+	 * This can't "conflict" with put_task_struct_rcu_user()
-+	 * which abuses ->rcu the same way; rcu_users has a
-+	 * reference so task->usage can't be zero after rcu_users
-+	 * 1 -> 0 transition.
-+	 *
-+	 * delayed_free_task() also uses ->rcu, but it is only called
-+	 * when it fails to fork a process. Therefore, there is no
-+	 * way it can conflict with this.
-+	 */
-+	call_rcu(&tsk->rcu, __put_task_struct_rcu_cb);
- }
--EXPORT_SYMBOL_GPL(__put_task_struct_rcu_cb);
-+EXPORT_SYMBOL_GPL(__put_task_struct);
- 
- void __init __weak arch_task_cache_init(void) { }
- 
-@@ -964,6 +995,8 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
- #endif
- 
- 	RCU_INIT_POINTER(tsk->exec_state, NULL);
-+	/* free_task() drops it, even if the fork fails. */
-+	refcount_inc(&tsk->signal->sigcnt);
- 
- 	setup_thread_stack(tsk, orig);
- 	clear_user_return_notifier(tsk);
-@@ -1769,10 +1802,12 @@ static int copy_signal(u64 clone_flags, struct task_struct *tsk)
- 		return 0;
- 
- 	sig = kmem_cache_zalloc(signal_cachep, GFP_KERNEL);
--	tsk->signal = sig;
- 	if (!sig)
- 		return -ENOMEM;
- 
-+	sig->group_leader = tsk;
-+	put_signal_struct(tsk->signal);
-+	tsk->signal = sig;
- 	sig->nr_threads = 1;
- 	sig->quick_threads = 1;
- 	atomic_set(&sig->live, 1);
-@@ -2335,7 +2370,7 @@ __latent_entropy struct task_struct *copy_process(
- 		goto bad_fork_cleanup_sighand;
- 	retval = copy_mm(clone_flags, p);
- 	if (retval)
--		goto bad_fork_cleanup_signal;
-+		goto bad_fork_cleanup_sighand;
- 	retval = user_events_fork(p, clone_flags);
- 	if (retval)
- 		goto bad_fork_cleanup_mm;
-@@ -2412,13 +2447,10 @@ __latent_entropy struct task_struct *copy_process(
- 
- 	/* ok, now we should be set up.. */
- 	p->pid = pid_nr(pid);
--	if (clone_flags & CLONE_THREAD) {
--		p->group_leader = current->group_leader;
-+	if (clone_flags & CLONE_THREAD)
- 		p->tgid = current->tgid;
--	} else {
--		p->group_leader = p;
-+	else
- 		p->tgid = p->pid;
--	}
- 
- 	p->nr_dirtied = 0;
- 	p->nr_dirtied_pause = 128 >> (PAGE_SHIFT - 10);
-@@ -2583,7 +2615,6 @@ __latent_entropy struct task_struct *copy_process(
- 			current->signal->nr_threads++;
- 			current->signal->quick_threads++;
- 			atomic_inc(&current->signal->live);
--			refcount_inc(&current->signal->sigcnt);
- 			task_join_group_stop(p);
- 			list_add_tail_rcu(&p->thread_node,
- 					  &p->signal->thread_head);
-@@ -2651,9 +2682,6 @@ __latent_entropy struct task_struct *copy_process(
- 		mm_clear_owner(mm, p);
- 		mmput(mm);
- 	}
--bad_fork_cleanup_signal:
--	if (!(clone_flags & CLONE_THREAD))
--		free_signal_struct(p->signal);
- bad_fork_cleanup_sighand:
- 	__cleanup_sighand(p->sighand);
- bad_fork_cleanup_fs:
-@@ -2689,7 +2717,7 @@ __latent_entropy struct task_struct *copy_process(
- 	 */
- 	p->mm = NULL;
- 	/* current can exit before p is freed. */
--	reset_parent_and_leader(p);
-+	reset_parents(p);
- 	WRITE_ONCE(p->__state, TASK_DEAD);
- 	exit_task_stack_account(p);
- 	put_task_stack(p);
-@@ -2730,7 +2758,7 @@ struct task_struct * __init fork_idle(int cpu)
- 
- 	task = copy_process(&init_struct_pid, 0, cpu_to_node(cpu), &args);
- 	if (!IS_ERR(task)) {
--		reset_parent_and_leader(task);
-+		reset_parents(task);
- 		init_idle_pids(task);
- 		init_idle(task, cpu);
- 	}
-diff --git a/kernel/sys.c b/kernel/sys.c
-index bfa0a7b5420e7..15919d7a20498 100644
---- a/kernel/sys.c
-+++ b/kernel/sys.c
-@@ -1764,11 +1764,11 @@ SYSCALL_DEFINE4(prlimit64, pid_t, pid, unsigned int, resource,
- 	get_task_struct(tsk);
- 	rcu_read_unlock();
- 
--	need_tasklist = tsk != current;
-+	need_tasklist = !same_thread_group(tsk, current);
- 	if (need_tasklist) {
- 		/*
--		 * Ensure we can't race with release_task() or de_thread(),
--		 * so tsk->group_leader can't be freed or changed until
-+		 * Ensure we can't race with group exit or de_thread(),
-+		 * so tsk's group leader can't be freed or changed until
- 		 * read_unlock(tasklist_lock) below.
- 		 */
- 		read_lock(&tasklist_lock);
-diff --git a/tools/bpf/bpftool/skeleton/pid_iter.bpf.c b/tools/bpf/bpftool/skeleton/pid_iter.bpf.c
-index 948dde25034ef..97aabb93cc6fe 100644
---- a/tools/bpf/bpftool/skeleton/pid_iter.bpf.c
-+++ b/tools/bpf/bpftool/skeleton/pid_iter.bpf.c
-@@ -28,6 +28,19 @@ enum bpf_link_type___local {
- 	BPF_LINK_TYPE_PERF_EVENT___local = 7,
- };
- 
-+/* group_leader is in signal_struct, and was in task_struct before. */
-+struct signal_struct___local {
-+	struct task_struct *group_leader;
-+} __attribute__((preserve_access_index));
-+
-+struct task_struct___local {
-+	struct signal_struct___local *signal;
-+} __attribute__((preserve_access_index));
-+
-+struct task_struct___old {
-+	struct task_struct *group_leader;
-+} __attribute__((preserve_access_index));
-+
- extern const void bpf_link_fops __ksym;
- extern const void bpf_link_fops_poll __ksym __weak;
- extern const void bpf_map_fops __ksym;
-@@ -63,6 +76,16 @@ static __u64 get_bpf_cookie(struct bpf_link *link)
- 	return BPF_CORE_READ(event, bpf_cookie);
- }
- 
-+static __always_inline struct task_struct *get_group_leader(void *task)
-+{
-+	struct task_struct___local *new = task;
-+	struct task_struct___old *old = task;
-+
-+	if (bpf_core_field_exists(old->group_leader))
-+		return BPF_CORE_READ(old, group_leader);
-+	return BPF_CORE_READ(new, signal, group_leader);
-+}
-+
- SEC("iter/task_file")
- int iter(struct bpf_iter__task_file *ctx)
- {
-@@ -115,7 +138,7 @@ int iter(struct bpf_iter__task_file *ctx)
- 	}
- 
- 	bpf_probe_read_kernel_str(&e.comm, sizeof(e.comm),
--				  task->group_leader->comm);
-+				  get_group_leader(task)->comm);
- 	bpf_seq_write(ctx->meta->seq, &e, sizeof(e));
- 
- 	return 0;
-diff --git a/tools/testing/selftests/bpf/progs/rcu_read_lock.c b/tools/testing/selftests/bpf/progs/rcu_read_lock.c
-index cdb255addbc30..e17b287b6c60c 100644
---- a/tools/testing/selftests/bpf/progs/rcu_read_lock.c
-+++ b/tools/testing/selftests/bpf/progs/rcu_read_lock.c
-@@ -335,8 +335,8 @@ int task_trusted_non_rcuptr(void *ctx)
- 
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	/* the pointer group_leader is explicitly marked as trusted */
--	group_leader = task->real_parent->group_leader;
-+	/* the pointers signal and group_leader are explicitly marked as trusted */
-+	group_leader = task->real_parent->signal->group_leader;
- 	(void)bpf_task_storage_get(&map_a, group_leader, 0, 0);
- 	bpf_rcu_read_unlock();
- 	return 0;
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_success.c b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-index 6545b124dee14..7d14f0aac13a1 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-@@ -356,8 +356,8 @@ int BPF_PROG(task_kfunc_acquire_trusted_walked, struct task_struct *task, u64 cl
- {
- 	struct task_struct *acquired;
- 
--	/* task->group_leader is listed as a trusted, non-NULL field of task struct. */
--	acquired = bpf_task_acquire(task->group_leader);
-+	/* signal and group_leader are listed as trusted, non-NULL fields. */
-+	acquired = bpf_task_acquire(task->signal->group_leader);
- 	if (acquired)
- 		bpf_task_release(acquired);
- 	else
-diff --git a/tools/testing/selftests/bpf/progs/test_core_reloc_kernel.c b/tools/testing/selftests/bpf/progs/test_core_reloc_kernel.c
-index ee4a601dcb066..118cc4f7208b1 100644
---- a/tools/testing/selftests/bpf/progs/test_core_reloc_kernel.c
-+++ b/tools/testing/selftests/bpf/progs/test_core_reloc_kernel.c
-@@ -24,11 +24,15 @@ struct core_reloc_kernel_output {
- 	bool local_task_struct_matches;
- };
- 
-+struct signal_struct {
-+	struct task_struct *group_leader;
-+};
-+
- struct task_struct {
- 	int pid;
- 	int tgid;
- 	char comm[16];
--	struct task_struct *group_leader;
-+	struct signal_struct *signal;
- };
- 
- struct mm_struct___wrong {
-@@ -54,13 +58,17 @@ int test_core_kernel(void *ctx)
- 	struct core_reloc_kernel_output *out = (void *)&data.out;
- 	uint64_t pid_tgid = bpf_get_current_pid_tgid();
- 	int32_t real_tgid = (int32_t)pid_tgid;
-+	struct task_struct *leader;
-+	struct signal_struct *sig;
- 	int pid, tgid;
- 
- 	if (data.my_pid_tgid != pid_tgid)
- 		return 0;
- 
- 	if (CORE_READ(&pid, &task->pid) ||
--	    CORE_READ(&tgid, &task->tgid))
-+	    CORE_READ(&tgid, &task->tgid) ||
-+	    CORE_READ(&sig, &task->signal) ||
-+	    CORE_READ(&leader, &sig->group_leader))
- 		return 1;
- 
- 	/* validate pid + tgid matches */
-@@ -70,42 +78,35 @@ int test_core_kernel(void *ctx)
- 	out->valid[1] = BPF_CORE_READ(task,
- 				      tgid) == real_tgid;
- 	out->valid[2] = BPF_CORE_READ(task,
--				      group_leader,
--				      tgid) == real_tgid;
-+				      signal, group_leader) == leader;
- 	out->valid[3] = BPF_CORE_READ(task,
--				      group_leader, group_leader,
-+				      signal, group_leader,
- 				      tgid) == real_tgid;
- 	out->valid[4] = BPF_CORE_READ(task,
--				      group_leader, group_leader, group_leader,
--				      tgid) == real_tgid;
-+				      signal, group_leader, signal, group_leader) == leader;
- 	out->valid[5] = BPF_CORE_READ(task,
--				      group_leader, group_leader, group_leader,
--				      group_leader,
-+				      signal, group_leader, signal, group_leader,
- 				      tgid) == real_tgid;
- 	out->valid[6] = BPF_CORE_READ(task,
--				      group_leader, group_leader, group_leader,
--				      group_leader, group_leader,
--				      tgid) == real_tgid;
-+				      signal, group_leader, signal, group_leader,
-+				      signal, group_leader) == leader;
- 	out->valid[7] = BPF_CORE_READ(task,
--				      group_leader, group_leader, group_leader,
--				      group_leader, group_leader, group_leader,
-+				      signal, group_leader, signal, group_leader,
-+				      signal, group_leader,
- 				      tgid) == real_tgid;
- 	out->valid[8] = BPF_CORE_READ(task,
--				      group_leader, group_leader, group_leader,
--				      group_leader, group_leader, group_leader,
--				      group_leader,
--				      tgid) == real_tgid;
-+				      signal, group_leader, signal, group_leader,
-+				      signal, group_leader, signal, group_leader) == leader;
- 	out->valid[9] = BPF_CORE_READ(task,
--				      group_leader, group_leader, group_leader,
--				      group_leader, group_leader, group_leader,
--				      group_leader, group_leader,
-+				      signal, group_leader, signal, group_leader,
-+				      signal, group_leader, signal, group_leader,
- 				      tgid) == real_tgid;
- 
- 	/* test BPF_CORE_READ_STR_INTO() returns correct code and contents */
- 	out->comm_len = BPF_CORE_READ_STR_INTO(
- 		&out->comm, task,
--		group_leader, group_leader, group_leader, group_leader,
--		group_leader, group_leader, group_leader, group_leader,
-+		signal, group_leader, signal, group_leader,
-+		signal, group_leader, signal, group_leader,
- 		comm);
- 
- 	out->local_task_struct_matches = bpf_core_type_matches(struct task_struct___local);
-diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/btf_typecast_accepted.tc b/tools/testing/selftests/ftrace/test.d/dynevent/btf_typecast_accepted.tc
-index dd5552727054c..7c8483ab7df23 100644
---- a/tools/testing/selftests/ftrace/test.d/dynevent/btf_typecast_accepted.tc
-+++ b/tools/testing/selftests/ftrace/test.d/dynevent/btf_typecast_accepted.tc
-@@ -39,7 +39,7 @@ if [ "$FPROBES" ] ; then
-   # 6. Test $current variable support on fprobe
-   echo 'f:fpevent6 vfs_read pid=$current->pid' >> dynamic_events
-   echo 'f:fpevent7 vfs_read pid=(task_struct)$current->pid' >> dynamic_events
--  echo 'f:fpevent8 vfs_read pid=(task_struct,group_leader)$current->pid' >> dynamic_events
-+  echo 'f:fpevent8 vfs_read pid=(task_struct,real_parent)$current->pid' >> dynamic_events
- 
-   # Test this_cpu_read and this_cpu_ptr on fprobe
-   echo 'f:fpevent9 sample_timer_cb name=(foo_timer_data,timer)t->name:string count=this_cpu_read((foo_timer_data,timer)t->counter)' >> dynamic_events
-@@ -60,7 +60,7 @@ if [ "$KPROBES" ] ; then
-   # 12. Test $current variable support on kprobe
-   echo 'p:kpevent6 vfs_read pid=$current->pid' >> dynamic_events
-   echo 'p:kpevent7 vfs_read pid=(task_struct)$current->pid' >> dynamic_events
--  echo 'p:kpevent8 vfs_read pid=(task_struct,group_leader)$current->pid' >> dynamic_events
-+  echo 'p:kpevent8 vfs_read pid=(task_struct,real_parent)$current->pid' >> dynamic_events
- 
-   # Test this_cpu_read and this_cpu_ptr on kprobe
-   echo 'p:kpevent9 sample_timer_cb name=(foo_timer_data,timer)t->name:string count=this_cpu_read((foo_timer_data,timer)t->counter)' >> dynamic_events
 
