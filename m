@@ -1,187 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E637606A32C
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 02:10:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80851606A696
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 02:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=n+7ItN9B
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=R3ebBWAT
 Received: by kanga.kvack.org (Postfix)
-	id AABDD6B00EF; Fri,  4 Dec 2026 21:10:36 -0500 (EST)
+	id 7637E6B00EF; Fri,  4 Dec 2026 21:19:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A5C876B05B1; Fri,  4 Dec 2026 21:10:36 -0500 (EST)
+	id 714736B05B1; Fri,  4 Dec 2026 21:19:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 927A96B05B2; Fri,  4 Dec 2026 21:10:36 -0500 (EST)
+	id 62B1E6B05B2; Fri,  4 Dec 2026 21:19:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 67D016B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:10:36 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E5BECA03DE
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 02:10:35 +0000 (UTC)
-X-FDA: 85508300430.10.455E655
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazolkn19010019.outbound.protection.outlook.com [52.103.33.19])
-	by imf26.hostedemail.com (Postfix) with ESMTP id E1C34140010
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 02:10:32 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=outlook.com header.s=selector1 header.b=n+7ItN9B;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf26.hostedemail.com: domain of espen.tveit@outlook.com designates 52.103.33.19 as permitted sender) smtp.mailfrom=espen.tveit@outlook.com;
-	dmarc=pass (policy=none) header.from=outlook.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796436633;
-	b=0rWQN3aILnZUHXaLNdVbZ3XLM2MZ1QGPfI+zPKwFEtOMM/vRRP6wXlCLeHtEwhf4XsToh9
-	wnA7IxXl9v0B4TA1NUXn/aHxVH/MSf5PF9ygxW6m9SIqDmO6ZiFjy1PWpQ+e7RLXBYg+Cm
-	I03NcoxuatK709D8ow2jsLVBnX9jlww=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796436633;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id DD6006B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 21:19:24 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 54F5B1C3F1B
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 02:19:24 +0000 (UTC)
+X-FDA: 85508322648.19.997DF40
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
+	by imf04.hostedemail.com (Postfix) with ESMTP id D278440004
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 02:19:20 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=126.com header.s=s110527 header.b=R3ebBWAT;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=xiaomi.com (policy=quarantine);
+	spf=pass (imf04.hostedemail.com: domain of nzzhao@126.com designates 220.197.31.7 as permitted sender) smtp.mailfrom=nzzhao@126.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796437162;
+	b=lfvST0AgHFNNbOvVdxe1mDJon0LSG/HSWdNkE2bm+6N22BetU7ZKj4eISc4EdOS8mdyU6z
+	3AywScGjwYH/41dOtkNbqhOOQeedNmRwIUTuG3vJ8POI/vN0YzqgW69N50Ie+wWw7nsZNq
+	AYgT3h/WJOse06m7Bbr6aAxPRx6KAQc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796437162;
+	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RWBDJvgepQBYSlDJ8JuDMz70Jqc8UcrOPs8aynALC6c=;
-	b=ogxd4ntya6BWQcDyUhDp0bLKm0JhOJG0xxYwtYA4N7PWSJR9wzcJIy5n42zUq30jx/viZT
-	rWSMskO/xJwgwOYv3RiSsKSqe/vcVebwjZr3oE85JH3teqUjfQ4XiXyEUV1OByjd3Qv+ZJ
-	8fkMvPePYim2XXXTwy6gWpU1SLb7HBg=
-ARC-Authentication-Results: i=2;
-	imf26.hostedemail.com;
-	dkim=pass header.d=outlook.com header.s=selector1 header.b=n+7ItN9B;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf26.hostedemail.com: domain of espen.tveit@outlook.com designates 52.103.33.19 as permitted sender) smtp.mailfrom=espen.tveit@outlook.com;
-	dmarc=pass (policy=none) header.from=outlook.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=zFn1hgUHSGjt2RR39srNAZCtwH0N39PX6OLFtZfScAr6kg0jClcSOcc7JJL/SJr71jGS6UKHvgpwkkUww9x/FwA6Hvg/utNrvTVMeNcbEU4Dcj8zNh9O8I45KM84aA36QPurDwwFbdYOrWdvpdGlzLT6crmVHuD1D6TGBNMJxVcSWYJxR1mcqe9DzFg4dqIeNd40bkBg9fnev2ACXWKxhtoZPx7Zpc9R5iqyarNEC9TK4q8mwKr7otBsoAH1wXG9nDqnAyPUtbONA0ie7NZndGDRmptESbpZWuD0j4y5x6FC/P9cZZ4aTEEB5AyDIL4nigp+IswrDLwe2XHPMvBlNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RWBDJvgepQBYSlDJ8JuDMz70Jqc8UcrOPs8aynALC6c=;
- b=ymohraKrs8FP0W/C4llCaZ5DXkAYB4FzjDA6C/Yjr8Rlhqvp+dbZ/uF4qWTq1kNMDONFlKyGAcug/zJ4vsmiovLlTZXSavtRvsv+jHQkD+wYIY33cbjMGsUdqb66njhdqikVIsU3iXcpTTeVGHHaluECoQUh6rXIRLo8lw2m6kU7F+gaO9TXJzK1+Kx1ZBv5WP7bJkEqY2Ccp/tWBD/g84vHt/jegoqwvnY1V90DxshyHJaTQlKiU/lEOGa3B8ZjioWN8OdzJSJO8eHp2oKCcZNYRXAU9i8SALfCEGzYvaomzNfiZ9wWpC9JfI7jQqjvnaTDUOIsXRB0FM2PDFPt1A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RWBDJvgepQBYSlDJ8JuDMz70Jqc8UcrOPs8aynALC6c=;
- b=n+7ItN9B9ZrD+oHv8Rl9d2tv29ZCgo9zIona0M2ZdPH47y2eOPl9322U+BHb3MtsgZvwzAfm5u3Vvps+fn5WCoxPrsHGHtbuzBQ0sLLt4j0c7URJghlSW8RW2f9A1ZlFmaI3Q6Wfq8zJw7pqHtoQE/JB0x7mnKOcQTJL+7eSnhnGVHP2+GHYmagsEXbQ410Gex/sPnhBZ1isRCiEWKAPFw3izcJOiYUoO+hDmWhBQwk8hAO6CS+/jnvTG7VSJLkZDuHJchdeBYpemVwAboDDePfW/IATa7/a0QGkNRnoUcoXNn4u9bbB4REYR+H0y5jFLIzPNxJ5wfU6PTeQsWuGCA==
-Received: from AMBPR01MB11979.eurprd01.prod.exchangelabs.com
- (2603:10a6:20b:6f6::9) by GV1PR01MB8500.eurprd01.prod.exchangelabs.com
- (2603:10a6:150:23::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
- 2026 02:10:28 +0000
-Received: from AMBPR01MB11979.eurprd01.prod.exchangelabs.com
- ([fe80::32ad:fd3e:e613:3101]) by
- AMBPR01MB11979.eurprd01.prod.exchangelabs.com ([fe80::32ad:fd3e:e613:3101%4])
- with mapi id 15.21.0688.011; Sat, 5 Dec 2026 02:10:28 +0000
-From: Espen Tveit <espen.tveit@outlook.com>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-CC: Tejun Heo <tj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>,
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan
-	<surenb@google.com>, "T.J. Mercier" <tjmercier@google.com>, Usama Arif
-	<usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>,
-	"cgroups@vger.kernel.org" <cgroups@vger.kernel.org>, "linux-mm@kvack.org"
-	<linux-mm@kvack.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for
- cgroup.freeze
-Thread-Topic: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for
- cgroup.freeze
-Thread-Index: AQHdhEMQxDk4ugQ5Y0a/PsgdfcxDV7dNh8mAgAAK6c4=
-Date: Sat, 5 Dec 2026 02:10:28 +0000
-Message-ID:
- <AMBPR01MB11979D2E8EF73BFFEFF765CA1E5492@AMBPR01MB11979.eurprd01.prod.exchangelabs.com>
-References:
- <AMBPR01MB119790E74A4DD3605C1479FD8E54A2@AMBPR01MB11979.eurprd01.prod.exchangelabs.com>
- <axNOCs88_0jzptTL@linux.dev>
-In-Reply-To: <axNOCs88_0jzptTL@linux.dev>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AMBPR01MB11979:EE_|GV1PR01MB8500:EE_
-x-ms-office365-filtering-correlation-id: 413387de-acb8-4f6d-ffe8-08df5274eed9
-x-microsoft-antispam:
- BCL:0;ARA:14566002|51005399006|25010399006|24021099003|8062599012|8060799015|19110799012|31061999003|15080799012|12121999013|15030799006|41001999006|40105399003|102099032|440099028|3412199025;
-x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?Z3VVygvpDVElgxgycjtMLE5+PV4g/xaNwnqtUR69Gz4nw87v1rtY21Ar5N?=
- =?iso-8859-1?Q?v/hIsB/Euhv1Jevg47fmLgbD2U9aU8ja5KvKXM823eBuYVQHvvTn/MD0BV?=
- =?iso-8859-1?Q?t2GoWEb0xvuXdKbBOrCNYaAry2V5nNwcqab/MxH8zabrrOCoeaNMiWxdKP?=
- =?iso-8859-1?Q?Apd7i5KUqMiD+1UgkOQwRXOcH9d40RdkPg/izQoMjDow4yv6TkI3dQ+JV8?=
- =?iso-8859-1?Q?2Ylh5wPSuCds8itOFyvw8zQhzG/xK0uGH9AOcer+yXviPAqs0bTk0rmscS?=
- =?iso-8859-1?Q?xdmI4ePrB9VIO/QrXbSzugOWkehf7882PiZdAd6ZU+9H5amndSPlYb162v?=
- =?iso-8859-1?Q?oMalt5QyTfZx70ZvSeKVzMTVic/ciTRJGzDcHQtob5iSLWyFzY+Rmtd1e+?=
- =?iso-8859-1?Q?wqyYUJGTmxcGX1DIjoyVU5OtE7H/Th3i3C+Yn+VezjU9L1RiZ9g1gnPc1J?=
- =?iso-8859-1?Q?fgb//pe3IaTxe5NntQsZerC2Xbm9/+YVPhtZR7vyVn7mAIolAvGL2uOxBK?=
- =?iso-8859-1?Q?6XI6vIeQA5+IvhZEtWyUXI6r0EIsoYTAlY2GyVg0g5ISxt2vNDCZHGOOpj?=
- =?iso-8859-1?Q?/7MnrfjUA1HPtVw1ryfQerxGGCII6TdQa2bXQx29lTTvaIs/cxJhq1S7oB?=
- =?iso-8859-1?Q?WWIde7ILQlDvB/ChwOa4ULAWTIOHyHQReoqQz7aaG33wFQkjeKxMt4s/C6?=
- =?iso-8859-1?Q?smU4yDslELlKN2gFszWuzf3Tcd8kmh5+mERASyT67iO5TY7hl7dkXGj9gQ?=
- =?iso-8859-1?Q?CuHzPjBNrHV9VrBSrd833kt5cGXO6LRKWinCVQ8TjTrmTspgYY/bAxYR+J?=
- =?iso-8859-1?Q?nGYyhWFHF2uZ5ODK7Kr4JCYfRAawEUqL2wZ7LV+p5TmpbX+9TBOJ7ZRva/?=
- =?iso-8859-1?Q?2eIDWufPFIDC+0LcJaBd5u7YN41gC+4H+NZhMJ1W+Bl5qcplgy1DKbZlbH?=
- =?iso-8859-1?Q?A6e2JFfnqRxfp9CTOqmqY7DAcK/ZmBiTAvZHfmKXgiAQNIxjt/jiT1ATTb?=
- =?iso-8859-1?Q?G/k/OiBG7JuLcJVfhKoR3WEITmdpmtc1Mf4ovXfNuHvUiCTLHbtVxdva40?=
- =?iso-8859-1?Q?Lg=3D=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?+aX/dn1fa6VZWRAZesbYzI4T/7esufV47AAfe5jZetA5LjL9gBnOAJqLey?=
- =?iso-8859-1?Q?3zlgxibtUFLPf45bQIVYqcklTzLlpvkjauCXoNebCGXARhcSJBl1gYuuag?=
- =?iso-8859-1?Q?tve1p4nWf6WhxglaffrvmIqdK2L4D8zf4fNf7LQ4pxDz6RA3U/q8Blxjpg?=
- =?iso-8859-1?Q?L4exCfGpgacEUSCvcy/3cytq1UqAsPBjiN3kymtCLItRyWxC2fV+X5Mzo2?=
- =?iso-8859-1?Q?b56u1GUQz6HNQnrCKgkxp1f6kcLvzT/it4L4p/wFtbSCULiJIgRYmidGp/?=
- =?iso-8859-1?Q?pZk8zyPJQJVgbeoK4d4W3PU7mtB47+lkf53iZjnru+DAoMaHXKil5NTpg2?=
- =?iso-8859-1?Q?OoyXd7BMCEm5p5a9nnJBCdLn6VOtxFzvPXJWwFJTOp5dcEVPNmqMkSD4WT?=
- =?iso-8859-1?Q?Br+AA29DxxMg8sK4QhqhUIAEvuxo3kxlUa19NXe79cXnX78TmX4UW1RqA0?=
- =?iso-8859-1?Q?OL+HW7nWrTiEPEKJf4g9xyyimQVnKeGxYL7cQn1OMeJVl5bzKQueUSMj2a?=
- =?iso-8859-1?Q?s2Ff6EVKjUiJev1eTDmJY96VzaeD0rXBb9NehSEiNmJWBVmK4jDjkUvgNv?=
- =?iso-8859-1?Q?9MoB4dGRo8HvwyQf7yl9UpVGB4ZGNoyIUiIPyjHqmv3EgadIUqIUCmQFxI?=
- =?iso-8859-1?Q?qQk9Vw6ZsdVJ5ijkeghFuCljeaYvfpl7+t1SN7Nar8ra5oUZooYSoo2uDn?=
- =?iso-8859-1?Q?bkpCKvVfOK6q9ScUIGLUMxlCDODkXM3CaaXwxSvY8REV7qaoIE8ZAYt+Ou?=
- =?iso-8859-1?Q?Wz0TyTLF2t4/h/UMyM+Uwfenm5ZHVYRqa+eybO42kCyCorjuv1g4bLwMwS?=
- =?iso-8859-1?Q?RT5OTokyuyv+x+JviDZMPNPvqZS1AtuvSlX7HQwDT34yIXFUGMQtDQkgN9?=
- =?iso-8859-1?Q?H4odrAM3TkvV65UtL9XoM2eUxV098EevPYMiRwN8x5qlKW5n9YX2ZWASGn?=
- =?iso-8859-1?Q?M7MkJq3ZduselyxMPdXkIM+OkdsdZYHMtAFOP7ibrtQNN9IenXiRKSRdjO?=
- =?iso-8859-1?Q?osKmBXFlStiZC/WoVkI4PTgkkPXB3HLI4zUNftwToNRZcZjPYc7WkBqDV/?=
- =?iso-8859-1?Q?rdlj9l7asU8BDk6Vz2F0WLUxIsBIrdZ4dzz+dD4wSJGqsDoOLVbZNuh1l+?=
- =?iso-8859-1?Q?Jcu7Zg7+XP9S7B/L9L/OopZ5uAxePe0snNYv9+/DMmEFLfYF7dNY+hG4S4?=
- =?iso-8859-1?Q?QeRK5wIR/srmTAST9R4qlby14sqmQF4mVPmMr/l3EJax9E1ESI17nFxQv9?=
- =?iso-8859-1?Q?ICvb7tSifBsBMgjJ/m82jpUyPgA2LoUep2DPhJrPvQgFWEIjBz2oyOTwuq?=
- =?iso-8859-1?Q?rDUdmUxigyInKPDN4aO2WMO/lU2oKgs5Zux5Z/GeIQVaqW0zJbeMtAkGkc?=
- =?iso-8859-1?Q?2OW+cBwSsiX7XfwYSxsUfJa3VhaEiOAmaIfMkTJPCl6mBppSUEzfHraVlj?=
- =?iso-8859-1?Q?brFzfcMQwBuyJMzvWG+WnmPos+0PJkkv4c/qhhPOtdJMEEV0OeGuy/2BFQ?=
- =?iso-8859-1?Q?/KCAFTywVsNgdITJZlU9kX?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=S/gaAMkLDSZdsEs8hJ8kWHsPqbfGv3CL3If3XWbazYw=;
+	b=ayD0MzpQ/KwvR8qlhwAetlsA1iMz+hGEqYWyotpI184qeZdZRYLLt67yWB/dcHt949+FJQ
+	HBnyai20DUyIscOs+5qTw1Q8BGmujJXoWzcHWbjG6dp7Qw4YbwLkox6qy0qHKXFRXBQxNZ
+	bvMmXF4ZmDniti5BkjZT4XjycH4MPig=
+ARC-Authentication-Results: i=1;
+	imf04.hostedemail.com;
+	dkim=pass header.d=126.com header.s=s110527 header.b=R3ebBWAT;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=xiaomi.com (policy=quarantine);
+	spf=pass (imf04.hostedemail.com: domain of nzzhao@126.com designates 220.197.31.7 as permitted sender) smtp.mailfrom=nzzhao@126.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=S/
+	gaAMkLDSZdsEs8hJ8kWHsPqbfGv3CL3If3XWbazYw=; b=R3ebBWATur78yGSkdQ
+	mDzs45zms1CQiUTEvgCX3RdBzimLK6sjTjuLXHbu/P843Xvk3GsL/aLyoKp9yt8T
+	N9KCyi3U1gNBDKfe4MLWMw9Upts5Q80HqgGA0rekX0hrl0rDN40mta6oIIE9qHbC
+	Yg/T7ha+T1W7jdKTrIO0sXpcA=
+Received: from nzzhao-ThinkCentre-M760t.mioffice.cn (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSkvCgBXVuhbdBNrmzPXDw--.49035S2;
+	Sat, 05 Dec 2026 10:18:05 +0800 (CST)
+From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Nanzhe Zhao <zhaonanzhe@xiaomi.com>,
+	linux-mm@kvack.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jens Axboe <axboe@kernel.dk>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Minchan Kim <minchan@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Chris Li <chrisl@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Ying Huang <ying.huang@intel.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Kanchana P Sridhar <kanchana.p.sridhar@intel.com>,
+	Wajdi K Feghali <wajdi.k.feghali@intel.com>,
+	Bala Seshasayee <bala.seshasayee@linux.intel.com>,
+	Nick Terrell <terrelln@fb.com>,
+	Barry Song <baohua@kernel.org>,
+	Tangquan Zheng <zhengtangquan@oppo.com>,
+	Bo Zhang <zhangbo56@xiaomi.com>
+Subject: [RFC PATCH v5 0/4] zram/zsmalloc: multi-page compression for large folios
+Date: Sat,  5 Dec 2026 10:17:59 +0800
+Message-ID: <20261205021803.3704464-1-zhaonanzhe@xiaomi.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR01MB11979.eurprd01.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 413387de-acb8-4f6d-ffe8-08df5274eed9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 02:10:28.5830
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR01MB8500
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: E1C34140010
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSkvCgBXVuhbdBNrmzPXDw--.49035S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3WF1xGrW8Zr13GF15ur17ZFb_yoW7KrWfpF
+	W5K34fCr1kWFyxJr4kZws2kF1rKayrWFW5Ga45G348Ca4rGF97ZFyDKF15Ja4UCrnxWFWD
+	ZFs0qr1Dur1jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIMKZUUUUU=
+X-CM-SenderInfo: xq22xtbr6rjloofrz/xtbBsB3To2sTdF2t9gAA3X
+X-Rspamd-Server: rspam02
+X-Stat-Signature: 7kobb3izk1pdnftqe7repumjodbc8az9
 X-Rspam-User:
-X-Stat-Signature: izmjj89aowwdg7bhs6q7bdcmgtqcdbrf
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796436632-369284
-X-HE-Meta: U2FsdGVkX1/1sZqbgvQ/jBp2KgHbEwCKXl0aPCJwf9rOB3SfS5KDNlfMfDi7oE+16Cd94D7K7bCx5SxdzpsmvTnwqht7UkHq4kcR/F6AYbg5KpSQhWhToLXtoUzYmuJe0dHX2G9nuRIDXPxy8g+ySRG7lZaxXdY+5O8RzfJVCy0fKDtz3/75Lzy1IqH10BSZeJcoUKthbHo1xOYhfyFi4zzm/YywZozYlU1E8JresEnxr9H/KUbGj2EFV5LZ/aeHI7QsN+D4RVrTcnlnLVVjOLGsszuyDgeKEYGcVmCtt30zt/dB4PuEpCpJYJ1N+W+QVDhdY8gfqwv2/ZNhG6gvi4sgulnH7UlThiNyoMj9W6/d8Ygb/Tg3GhkMC/2xlV3yo4QMrFc7Jjjxbg2KChdgfPo/cnlD/XH6Ql0HgLgATQ6aeqJ1aKc5eLRrLPdvFUr7SbuRcQX12yq0/CNROQqIwYx9Vpo1QQrT7or2v5uu/I13Zh4lW1zvIuoQJ88iCzEYuDu+GNjp5DXM2KXwlufCIu43q+02981bfBT5JIIiamFKw/FCLGqQcetGkdP2MEspfatmMNjxcsXxkjZGvBNl2SrpyrHqfd5vocrropEQPP/xnPVZRDGAJL3ySniBGKyDXe8bZEnAE3sPHJ4N2/lRrrIH1bV6COUXExkGDboVLlHZBo5cXAbJdPp+15KUdoRROYDYDCX11ItHTiTBbZJdVVZh9azL2yoRrD/dk0GRsXdBV6P9bfSakRZtJfi9w4mjM3Nm0DfcwAV1YTeqiZ6/y4Z6aBUm/N0ci55WL1wMQTiwwFryjvGBBWQ7m3lNAj1wPF7gXTvwOoINKsBXmA/XbhbOtjiRdXA0s0FvBrqzOA+1T4ZWsRdj3W45DoU5H7+0D35HLn50AZRrvzs40t6LV9Msc8hkQPD0YwSmVRGJ8pD3ENiuceEKQ1FpmJZcSsA93Gs5v1UaGCgjgiRRa/7
- vC0nPHDH
- XwKxtp7iMpX4CQuQ9HsbmzQJVxCzIIht+10TdiFP6MdzopsuRptLQLWxmpLcTvVaz+bOAg34kYB4ZUicNYsh8pKmOVXAUMBIymxlfl51I/hPTvLXWx1jktBw4Qo5vEBFJCJloBQjkK/8r4nDFk8AejmcBOPCqo/JOYsuN/UZMNgOuYgJhGOP0WwIqJU9CwSn0OXXOoM6BxcMbdnx0sGKUvyhMA8HP0e62Hp8QvNKXyg4wowBailuKm0qoc53WErjlnx61tKiSDQWKzuUjULoK9KwHM0Bhf6Ed3WKRf+ICAnID2x/oQuDCC13zmFTo63KZ2DddSeD7RLxdlLq+5NuX857HNCdmOXxpZBth7j/Jmk8Qghg/vOuvAHRftUZLNLZovtRLUmZrnZ8iVKveJY6Pfjqx5HS5jsHMyIv9ctmS31B0AN5PKS9uvL3h3TQjg5pACbmD88VQpWwcxXo1Up5+Gx/agAZMKEQ+j+7xgeVzjpgo+XXQhlIJYj9Lq3erMdRGn1HN/gvPnBTiIlCezWo7D5j7WkHVwgF+UNy+DSEv/YMslb/UMeGpj225gbBIQVpXBBrSLgT6v50+esVmhEVGQkXVMUoeLtmZWbUTKfYlefoncGmJu02+FWXLsZ0J7fy4JpE+p4B/7lmCgIlkPolilIHDfzQAIlyzaaQDoYSeWE8cobjCrsz2y15Rsy8e8Mef1bvxgdcfmYaLbuUeJdMObaGo6f7WZysuO3SQt+8ZrT7ZOScvbythAGs7Yiov2gUPzoMFhvLXQz4oc+/yB60RCnZBtTiM94D2PLrq62G5FIRIDOZOhHA84zpkZ6hO1vU1P1u30bPKWJlq6Zi+yqhSQJEzSKLQAlSVv298M5Nb3j999wgxaS9FwmAbdEocaV0IXuqWbt6ZRdenVRkPhJuW7GkCwc0WpWran77Iulvh9x1YJbdNGQ6TVY5he2OHWym7JazLCF5OLnTvGYTAlSA6mQMUJXuG
- WC6aCvGa
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Pre-Result: action=add header;
+	module=dmarc;
+	Action set by DMARC
+X-Rspamd-Queue-Id: D278440004
+X-Rspam: Yes
+X-HE-Tag: 1796437160-675557
+X-HE-Meta: U2FsdGVkX199DvAqqbcnkRWhSKikCwmVvSgBAIEycoAn1ZQcw5lrVVEyTtEr90kitgNP9hgVIDo2x0QFd+y16OhnGLAc5U3ST3JnmNTes2ZPOlaYq1xfrc9tdVqjdHXV1NUKShSyBCNa6JqFwJ2cRxjMD7KfZT53senYTWTvrRBHc1u5/oQtwPNerNYamDdHNE1z5YgnAUbHj5CLETy9pfU7+sVQ1P/vGdGytv1ohDV8PNNHeX3drKcIlmwXfR477y1ev7bW6/iWmkzMpeFVl9z3i2SfsW5KAIJY7rbVN11M2SP8GS3c+/eZe39/LBl1eRDse41zQQpAFnfdYXtHx1vuvbMntWToJC1Hx1Nsli7TUFnTCaiIL8A/FTi+gYANXcgoZgl7vRQQmcI1LsPq2AWy2+M9GnxYiknmxPrZSJMu3vr50E+hwe+BUKcPWXOilSLsstWvzzKyqp6z9eZMUxmdtr4LYFK5K1ZAeS9fhseDH9Cn5pjwCxCIGcsmlHzVDnTAdgWtZnL72ZaeJAU46wRKz1Was4r/qED+xDH3zpQOrimmxHBeIv8BBwpvfVHVZGlu7KiQwbIk2Yc7pCBXOTx8aEyMJzUdfKns5/BWezW9PXhowDUVM1v9BzwWCzV8VH2sHwudK7ubAGKJPA6G2fUrqQjSKRJWn0uT8WHX+kfvUV8t7quDwopqCTyrz3e6DvgFh20mkbNLukx4iRRR9sK9cLQZ1EyMEWy0+nym7RlzqkrbeS2p+7IGwrgB9FAq7uMV5gcG0q7wz+/MdXZ4NmsmuTEJlpz6XZNFRPmoiS3DGHTosi+lfYg8RHXYebjQD3PLx1sOSyR85bs+rC0Cn5Ep1khBtle6j3e9wuVAHqvPGh2BbXweQIIVU2rbJeF5WBC5/6XfxnG/lB3qgDd+kIQ/YYSx8YFkZtVn471cGv3Tc3/jZVwNub8eVBcMKl9jy7scvpUWheF1fFD/ovE
+ bfDJLDut
+ ZKEH5rpz/enGGZuVkI6apHsL+OjCQjUXjbRqscddyQrEsFBLe6V/Oxc2AkMD3NzBInpqtWFV1d+lRpLdjdgzAJZVuIl8V8QcdcjPt0UfrG/g/JqaC7Giv2geDkkr4uyV7rzDi582wCqvN90auQNBVyQJDSO/2/OpA2EmKfOiIpqMjagZTSdKTpTDCBMCoFn5NPPXdMJsXlW70+OOcRD8PodFZkMG0vyeRDx8HVdq08mlL/s0kekbK1PimI1it7wOsOX1rAZKp7NWeEwcQJEQ/k/S587IBgW5hDfy8wYX/icKryI9vism47XCP1dCHLHsoELxv7+S8lEY1Q2Ydj1crmgBFwSmHo7WbV9BMrGgzvX6JebvTM8GC48HOq5HtCukNkz3gjqiBtLOH+ipSKUUbCkSnZMUM4EUcPXoyEFlNyl7dK2xz9/579hAArIttWeJNXN64/CaD3681fuczWxnIC5TSfn1wwKGGPTZlP8ODRA8VRB9zCz1DhOcTVxaIzXZtMSEkEs9QmKQPFKKTH7j69Ofd3mdk/NCG73cm4bxpdwp5kPc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -190,98 +118,129 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shakeel,=0A=
-=0A=
-I ran TLA+ models of patch 11 ("cgroup: don't hold cgroup_mutex for=0A=
-cgroup.kill") exhaustively with warpspec. No violations were found on=0A=
-the patch as posted, and disabling each added safeguard individually=0A=
-reproduces the bug it is meant to prevent.=0A=
-=0A=
-What was checked (LLM-drafted):=0A=
-=0A=
-Two models:=0A=
-- domain: root/A/B with sibling root/C, modeling processes and rmdir=0A=
-- threaded: root/A/B/C with sibling root/D, modeling individual threads=0A=
-  and switches to threaded=0A=
-=0A=
-Each run explores all interleavings of kills, forks (including=0A=
-CLONE_THREAD and CLONE_INTO_CGROUP), and migrations, bounded to 1-3=0A=
-forks and 1-2 migrations. Below, "host" means a writer in the initial=0A=
-pid ns, and "in-ns" means a writer inside the child pid ns (same ns as=0A=
-the pid ns init).=0A=
-=0A=
-Properties checked in every run:=0A=
- - every process in the tree at kill start, and every child it forks,=0A=
-   gets SIGKILL=0A=
- - a pid ns init is killed only by a writer outside its pid ns=0A=
- - no process with threads outside the tree is killed=0A=
- - nr_killing / nr_subtree_kills return to 0 after all writers finish=0A=
-=0A=
-Patch as posted:=0A=
-=0A=
-  scenario                                           states  fork/mig=0A=
-  -------------------------------------------------  ------  --------=0A=
-  domain:   1 host kill on A                            24M    2/2=0A=
-  domain:   1 in-ns kill on A                           13M    2/2=0A=
-  domain:   host kills on A & B, pid ns init in B     3.14G    2/2=0A=
-  domain:   in-ns kills on A & B                      1.20G    2/2=0A=
-  domain:   host kill on B + in-ns kill on A          2.67G    2/2=0A=
-  domain:   2 overlapping host kills on A             9.18G    2/2=0A=
-  domain:   host kills on A & C, tasks moving         9.22G    3/2=0A=
-  threaded: switches to threaded vs kill below          33M    1/2=0A=
-  threaded: kill on thread root B vs switch of A        49M    1/2=0A=
-  threaded: host kill on A, init threads in B          927M    2/2=0A=
-  threaded: in-ns kill on A, init threads in B         998M    2/2=0A=
-  threaded: host kill on A + in-ns kill on B           464M    1/1=0A=
-=0A=
-  All pass.=0A=
-=0A=
-Each mechanism was disabled on the same scenario as a passing run=0A=
-above (the migration kill and the CLONE_INTO_CGROUP check on "1 host=0A=
-kill on A", the EBUSY checks on "kill on thread root B vs switch of=0A=
-A", and the post_fork force on "host kill on A, init threads in B");=0A=
-in each case the model finds the bug it prevents.=0A=
-=0A=
-Limitations / not modeled:=0A=
-- Locked sections are atomic steps, and unlocked reads such as=0A=
-  cgroup_is_populated() are treated as consistent snapshots.=0A=
-- The task walk is assumed to return every task that stays in its=0A=
-  cgroup (checked separately for patch 01).=0A=
-- Not modeled: CLONE_NEWPID children, controller-driven css_set=0A=
-  changes, the extra threaded css_sets visited by=0A=
-  CSS_TASK_ITER_THREADED, lock ordering, refcount lifetimes, and=0A=
-  memory ordering (covered by lockdep / KCSAN rather than the model).=0A=
-=0A=
-Overall, patch 11's concurrency logic looks solid; the two races=0A=
-between pass 1 and pass 2 of patch 12 (cgroup_update_frozen() skipped=0A=
-for populated cgroups in pass 1) were the only issues found in the=0A=
-series.=0A=
-=0A=
-Thanks,=0A=
-Espen=0A=
-________________________________________=0A=
-From: Shakeel Butt <shakeel.butt@linux.dev>=0A=
-Sent: Saturday, December 5, 2026 12:35 AM=0A=
-To: Espen Tveit=0A=
-Cc: Tejun Heo; Andrew Morton; Johannes Weiner; Michal Koutny; Michal Hocko;=
- Roman Gushchin; Christian Brauner; Oleg Nesterov; Sebastian Andrzej Siewio=
-r; Suren Baghdasaryan; T.J. Mercier; Usama Arif; Meta kernel team; cgroups@=
-vger.kernel.org; linux-mm@kvack.org; linux-kernel@vger.kernel.org=0A=
-Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for c=
-group.freeze=0A=
-=0A=
-Hi Espen,=0A=
-=0A=
-On Fri, Dec 04, 2026 at 11:16:50PM +0000, Espen Tveit wrote:=0A=
-> Hi Shakeel,=0A=
->=0A=
-> While experimenting with a TLA+ solver (warpspec) against patch 12, I=0A=
-> found two races between pass 1 and pass 2. Details follow (LLM-drafted,=
-=0A=
-> cross-checked against the patch code):=0A=
-=0A=
-Thanks for the report, I will take a look. Can you also run your TLA+ solve=
-r=0A=
-against patch 11 ("cgroup/freezer: don't hold cgroup_mutex for cgroup.freez=
-e")?=0A=
+When large folios are compressed at a larger granularity, we observe
+a notable reduction in CPU usage and a significant improvement in
+compression ratios.
+
+mTHP's ability to be swapped out without splitting and swapped back in
+as a whole allows compression and decompression at larger granularities.
+
+This patchset enhances zsmalloc and zram by adding support for dividing
+large folios into multi-page blocks, typically configured with a
+2-order granularity. Without this patchset, a large folio is always
+divided into nr_pages 4KiB blocks.
+
+The granularity can be set using the ZSMALLOC_MULTI_PAGES_ORDER
+setting, where the default of 2 allows all anonymous THP to benefit.
+
+Examples include:
+* A 16KiB large folio will be compressed and stored as a single 16KiB
+  block.
+* A 64KiB large folio will be compressed and stored as four 16KiB
+  blocks.
+
+We captured anonymous pages from four Android applications on a Pixel 6.
+To evaluate throughput, we allocate a buffer via mmap(MAP_PRIVATE |
+MAP_ANONYMOUS), populate it with the captured pages, and invoke
+madvise(MADV_PAGEOUT) to swap the buffer out to zram, measuring the
+pageout duration. We then sequentially touch every 4 KiB page to fault
+them back in from zram, measuring the swapin duration.
+
+For example, testing the 143 MiB WeChat corpus (times in seconds;
+w/o: without the patch, w/: with the patch):
+
+Algorithm  pageout w/o (s)  pageout w/            swapin w/o (s)  swapin w/
+lz4        0.247            0.210 (-14.8%)        0.137           0.113 (-17.6%)
+lzo-rle    0.240            0.207 (-13.7%)        0.149           0.123 (-17.5%)
+zstd       0.567            0.452 (-20.4%)        0.258           0.192 (-25.6%)
+
+In v4 [2], we discussed and tested the two design issues left from v3:
+
+The first issue is internal fragmentation in zsmalloc. Multi-page
+compression increases the class gap between adjacent size classes,
+and unused memory in partially filled zspages grows by ~1.8 to 2.4 MiB
+across our tested apps. However, because the object count drops by
+~74%, combined with better compression ratios, total memory
+consumption actually decreases. For a synthetic extreme case
+constructed to maximize class padding, memory overhead can increase
+by up to 5.0% under the default chain size.
+
+The second issue is partial read. When order-2 swapin allocation fails
+under memory pressure, falling back to order-0 requires decompressing
+the entire 16 KiB block for a single 4 KiB fault. Allowing direct
+reclaim (__GFP_RECLAIM) for order-2 swapin eliminated over 99.9% of
+partial decompressions (from 235k down to 218 in our stress test),
+speeding up swapin by 8.3% without observable stall regression.
+
+In v5, we would like to further discuss the compatibility of multi-page
+compression with zram recompression and backing-device writeback.
+Currently, zram recompression and backing-device writeback assume that
+every slot corresponds to an independent PAGE_SIZE object. In v5, we
+temporarily enforce mutual exclusion via Kconfig. We would like to
+discuss the preferred architectural direction for full compatibility.
+
+Regarding architecture support, on MIPS with D-cache aliasing,
+flush_dcache_page() only flushes a single page. However, MIPS does not
+support THP_SWAP, so multi-page swap-in cannot occur there. Non-swap
+multi-page block I/O is left out of scope for now.
+
+Changes since v4:
+* Rebased onto akpm/mm-new (7.4-rc4).
+* Patch 1 (zsmalloc):
+  - Clamped the last base size class to PAGE_SIZE and offset multi-page
+    classes by 1 to prevent class index collisions on 16K/64K kernels.
+  - Converted obj_write() cross-page copying to kmap_local_zpdesc().
+  - Updated set_first_obj_offset() assertion to check ZS_MAX_ALLOC_SIZE.
+  - Added 'depends on 64BIT' to avoid handle index overflow on 32-bit LPAE.
+* Patch 2 (zram):
+  - Adopted the aligned head slot lock model: all slot operations (read,
+    write, discard, notify) serialize on the head slot lock of the
+    multi-page slots group.
+  - slot_free() frees the multi-page object through the head slot, and also
+    frees any single-page objects left behind on tail slots by failed
+    zram_slot_free_notify trylocks to prevent leaks.
+  - Fixed partial write RMW concurrency: recheck the multi-page flags under
+    the head slot lock; if the multi-page slot was concurrently freed,
+    return -EAGAIN to let the caller retry through the single-page path.
+  - Corrected zram_bio_discard() to compute slot-relative offsets and
+    re-lock the single-page slot if the multi-page slot was concurrently freed.
+    Note that this series only supports swap-generated discard, which is
+    issued in full swap-cluster units under CLUSTER_FLAG_DISCARD. Direct
+    block-layer discard is currently not supported.
+  - Enforced Kconfig mutual exclusion with ZRAM_WRITEBACK and ZRAM_MULTI_COMP.
+* Patch 4 (swap):
+  - Added __GFP_NORETRY to order-2 swapin direct reclaim to prevent premature
+    OOM invocations on allocation failure.
+
+[1] v3: https://lore.kernel.org/all/20241121222521.83458-1-21cnbao@gmail.com/
+[2] v4: https://lore.kernel.org/all/20261115024455.1465726-1-zhaonanzhe@xiaomi.com/
+
+Barry Song (1):
+  zram: backend_zstd: use multi-page size for zstd parameter setup
+
+Nanzhe Zhao (1):
+  mm: swap: allow direct reclaim for synchronous multi-page swapin
+
+Tangquan Zheng (2):
+  mm: zsmalloc: support objects compressed based on multiple pages
+  zram: support compression at the granularity of multi-pages
+
+ Documentation/ABI/testing/sysfs-block-zram  |  13 +
+ Documentation/admin-guide/blockdev/zram.rst |   3 +
+ Documentation/mm/zsmalloc.rst               |  51 +-
+ drivers/block/zram/Kconfig                  |  10 +
+ drivers/block/zram/backend_zstd.c           |   4 +-
+ drivers/block/zram/zcomp.c                  |  36 +-
+ drivers/block/zram/zcomp.h                  |  18 +-
+ drivers/block/zram/zram_drv.c               | 705 +++++++++++++++++---
+ drivers/block/zram/zram_drv.h               |  43 ++
+ include/linux/zsmalloc.h                    |  10 +-
+ mm/Kconfig                                  |  41 +-
+ mm/swap_state.c                             |   7 +
+ mm/zsmalloc.c                               | 259 ++++---
+ 13 files changed, 1009 insertions(+), 191 deletions(-)
+
+-- 
+2.43.0
+
 
