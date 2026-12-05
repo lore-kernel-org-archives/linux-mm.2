@@ -1,125 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF08F606A322
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5DB8606A69B
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 04:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRrhdtUB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GckPcJto
 Received: by kanga.kvack.org (Postfix)
-	id DF18A6B05CE; Fri,  4 Dec 2026 23:03:23 -0500 (EST)
+	id D305C6B05D0; Fri,  4 Dec 2026 23:04:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC8F16B05CF; Fri,  4 Dec 2026 23:03:23 -0500 (EST)
+	id D07E66B05D1; Fri,  4 Dec 2026 23:04:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CDEFA6B05D0; Fri,  4 Dec 2026 23:03:23 -0500 (EST)
+	id C45316B05D2; Fri,  4 Dec 2026 23:04:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A86FE6B05CE
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:03:23 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 33F6514026A
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:03:23 +0000 (UTC)
-X-FDA: 85508584686.23.98A36CA
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 46BDBA0002
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:03:21 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YRrhdtUB;
-	spf=pass (imf25.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5D4CD6B05D0
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:04:25 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 65AA0402AE
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:04:24 +0000 (UTC)
+X-FDA: 85508587248.09.D862298
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id C7CA1C000C
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:04:22 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GckPcJto;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796443401;
-	b=yhyApI81bamvy9HjqgWk6zlfL9Xq+GG6e/tSiO+emO4/YKP6X2TT2Qundbujr2RrFu8QtK
-	cNETQwU0r4BjXG4WMkHHBEwnnhoxJqEnD/OkQcNn7s496e7pZBjndDzeHvfdvHx1BvdSYA
-	M5Jr9snBQZXUi91FgGR+pIkwDju+TO0=
+	t=1796443462;
+	b=GGyD8WRU0IX55ehkn6cG9ZI7ooXX+76DEiganlkBduoGI1jDbTDi2KsSvLjz/dUBLVlOdG
+	X7R0f7CH8SrsC7RLahQQ4qx60TWZBVoHfIJgsvVX2F1uIN0yT6rpPa1pvOA3+9CJrKFY3z
+	VFG+tlwNuzu4thA/C0HnSTGcZIFrDYM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796443401;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796443462;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9UNjs06GJIJJd5otxGiGwLMU/uc/mExchc8r9XDOWto=;
-	b=X5pZAbdfXk6I3mEmfB+EmdlnS+DBZ4QSfA5LTar2aNctHZTKnwWfivB+oXfROTKtZoDj/g
-	JMvoBEfGCavFDcn9DLVIKASInMW7YDFfyK+yUI5Ji0zeMFuzUqycQyencUu6oS4MOGJMXk
-	+caYUB+Jnr5cOcd9wVBkKOryEQ5bx5Q=
+	bh=DrQb9akC8Dgt2VtJYV6YPinvL8HJjxtHOxEFGnP7DEw=;
+	b=GRMLZAS4eDZbE4NZvJTKi5wr1R/pXcQL6E0t0rWGUkSk0zeZ2dqbrmSucccTfCn9cSkI88
+	ZpOWBtBA3oTZmP4n45+iDh5uOu+ndOLRGU0+nzHybiHlESP9ZwzEFHGUxDCXgxNBHKmTX/
+	tezT4dIrOaE7IXZ+qJOB6aqt1p3KGYk=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YRrhdtUB;
-	spf=pass (imf25.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GckPcJto;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9A50146181
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:03:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8231A1F00A1B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 04:03:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3B56861883;
+	Sat,  5 Dec 2026 04:04:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D7641F0092B;
+	Sat,  5 Dec 2026 04:04:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443400;
-	bh=9UNjs06GJIJJd5otxGiGwLMU/uc/mExchc8r9XDOWto=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YRrhdtUBIiStF/OdXWgDzVLSmpk5WOgJj7HAWqZRmiZzBZ5EE3p2X65Z0f2T3QXUM
-	 hC1LteoKEy5Ush7ryQulTTgLh0LcBRAFjVTNWw2IRLy0AOSsuULZ1mi8DLo3clw/eh
-	 xsmrNKnBcLFqBkzrQiZMutYM5Dc0H2GHKd+2ZTGWzdOngXWfxH2Y1MJx2dNaE2SqQp
-	 ki5qYs7DBVBRsxCeN+ajC3RKMRSPZsPg1Br20L2RaGSURFOBrUcMyKxiu+z4fXRAA8
-	 AwvQPtDXk8N44H6kWq7t311je9YDZDJmhAbuHhxWOKkf8LDTkxfyek4pUZLuZkL//e
-	 KHsNPw+JPagRw==
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921d18b2fdfso13417486d6.3
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 20:03:20 -0800 (PST)
-X-Gm-Message-State: AB4q+uF0IAZA/H+W1BJMPt6A03tcZ0cjFh92aggwF2+kVwTe3xMwvguJ
-	md0dSVXVuqELx1hZ1N0YF33Ye6gObvV1VfvILT2LcEDsDehJbN5eCkHWJPS1pTkUhnlGILELL8e
-	mJFUxwsTg/OyeldjilKNkyUC9M/pBZck=
-X-Received: by 2002:a05:6214:400c:b0:921:8686:1607 with SMTP id
- 6a1803df08f44-921e2686bc2mr69406836d6.46.1796443399388; Fri, 04 Dec 2026
- 20:03:19 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com> <20261204-mglru-fg-v8-2-64f81c876c15@tencent.com>
-In-Reply-To: <20261204-mglru-fg-v8-2-64f81c876c15@tencent.com>
-From: Barry Song <baohua@kernel.org>
-Date: Sat, 5 Dec 2026 12:03:08 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4w2tmJAHh-aF2HrRxdd2nqUixw-TJbTzdGsPCT8rtrpDA@mail.gmail.com>
-X-Gm-Features: Aa3M54pc6jh4EpUrMLX3enuyVH5CwR-HnR9hXmMn6jFPHUT-b8Vfxfh0xNO-85I
-Message-ID: <CAGsJ_4w2tmJAHh-aF2HrRxdd2nqUixw-TJbTzdGsPCT8rtrpDA@mail.gmail.com>
-Subject: Re: [PATCH v8 02/19] mm/memcontrol: avoid potential counter leak when
- reparenting local stats
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
-	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
-	Vernon Yang <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, 
-	Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
-	Aveline Noir <jm5905938@gmail.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
-	damon@lists.linux.dev, linux-doc@vger.kernel.org, 
-	Ridong Chen <ridong.chen@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+	s=k20260515; t=1796443461;
+	bh=DrQb9akC8Dgt2VtJYV6YPinvL8HJjxtHOxEFGnP7DEw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GckPcJtoGeesPpCPnNetTrMu8KZ0dhnks+HiW7959DCRTOvMjKNP+FSWc9sZw1rV4
+	 koUiapk0BXo00wX9CmqemoKmBzSt0D4GImXEfnRZF7C6J78uENPiXvX1b1qp9vHglL
+	 ol0o+L5h3Nvsv8Wq3+q+xKig2zDYU1UHO7giJHddCP2IwXP8+zPLHYDrvMq5tSFZCz
+	 ciSzJ2Y2sgdyLZvSQ7I427SJEVEHyP97Ajr9Tztck5IZwGyE0vFom3XFRa/Igo6qVe
+	 J1vdB2jHi+hYVMEtAHI8PQ7MCGghuOHfukbA0Kso5LOuUyKC4P2ksw9a+NwwQ+26wS
+	 LrtlqJORLXwrQ==
+Message-ID: <sashiko-outbox-251046@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
+ userspace API manual
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
+ Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
+ Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
+ Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
+ Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
+ Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
+ Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
+ =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
+ Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
+ Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
+ Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
+ Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
+ Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
+ Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
+ Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
+ Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
+ Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
+ Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
+ Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
+In-Reply-To: <20261205032633.1702772-28-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-28-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: ykii7nu8kp81ngogzmctyezrhszmdh3h
+Date: Sat, 05 Dec 2026 04:04:17 +0000
+X-Stat-Signature: ga9e9yuj3fgwgjzzosiaxmryphsstss9
 X-Rspam-User:
+X-Rspamd-Queue-Id: C7CA1C000C
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 46BDBA0002
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796443401-17778
-X-HE-Meta: U2FsdGVkX18Zz4H2I797ZWDnTfc18nxwzKbnvyBmaLq9JOPCn7m7bQKInGL1zWfIi0fuyfkt77fq2ha/3BePYdCoB2TV3o6uwWfSY30LZP5DihG0IDuLToZC0IyZ/xxVY8CpKTB/ecsSAC1CBeZKmXIHvOGGoaCHYIaP+wB6lpCrhjVDBsNhB8n5Xedmx0rRp1RqX1/JhCzQWFCYSUoTGSEQfP7qBAMS5uZj5uf4JKU/EK65VweF4BAIfJjWF9myFHX8/Nnyosh69PMWsJc0Ow4ezZK+CZupaq/giye69ScdpE8atJCx/Qo3h0Jw7LADNnYEstgmlwJrxehNc0R7mO8cLkeDw75mPnwkzH019D8X87syVGrM5VaLbajRQuhSov91jsbCz49gQHQPF3V4NbuL0LI7EKVBoppGYu/6KF0MHF26lQrxJTBKj8agh5UA6stBT+NNE/xdEZab4BxcclnOuzu/KigRFcFGk/Qi2/m/K5VCur97+etWIvxZDDR0G6hh/K5Df2VYTcxc+HgzvWY63jQrmoAP0FLBraaKvCXv9U7iUrpV/S3piAcVtXVevOPWa1sHa7d/G88B4byAiwDmvccZqPQyGSI4DFWnoS1VAbvjLskDifg6Wds2e/Kgx16fqgBU+2AwIJrxb1RgVSucgxc1y4NrCUqzc4pC5RZW1uXnSOfnA6rHFaI2yWl/KbiGubaS/2hkqOvqsmJDrzwe4AjK05Id+ktCPz1gC+IrIFWY0hKaREUMUbooNqSWKMcOzVRPxVLQ6ka3C5AUL0QalBPxSz/lEjPat44bzN2GfxW0hlwgwyb9f67V+6Voknqn63bFfZ2nNW1imDwlFHi7cGclquLy9JveFAQffEy1NMQqXEG1hdxdtYX7N/+QaOKsWHrkQJ/pgm/HK4spglbv4SOgrVustNj0SzXpFuA15HBsgzTyFcJvAgBVrFaPSN/WRYLkSVqmb+shupN
- HcUU09OV
- KrHKEpb2qeT0wqvCMl8ABKN2MxxU/3CU+qKahqMLfUrFLmZtcEoDHui0hiXJBrXXrMSlAO10W6Yo35L4VNXG7I6bG8UhtrnlxLh2WGLrTOBsfgwBTSI4BWBatNJjYryqz4TQXfUwbdsnzZHR2b8TVycoinxgoifv9kupjmGYfY3AqOsenD5s/0IZlB4FGIa6djn9jc0BmKU7jAZPrXuqDtME59/1BVt4K7gvrYCdI33d8eS9NxAe2BaPXmMEtYi3nPfg86Z8+X56i2LsAVqNMN6PG558rzhs0tW9PA0IdS0odwiUb2cvnqbTcXpYyHEr3mtrxSgd3QbT7baD4GeVj7FZGhV2e/Phjm9Bu9wklIpr0tzvySQqMtp7mnzjwXxWff6Dphk7JnpvArOOyJFOtmBtzxI8ukLa7xn6H7lPnhi/j1qcfLrt26JRgVjh+z9GT7SUa4/vR0nJezym7aEucE4UJGb5SyCb1aIVdSqF55/IzJ/ngxAj2osvVe4MYgiDHsXQjeU+Jos7p9KTqAKJdajn3g0wwCubOt5/Yg7OjX/4KAiWQWmHT5WEl8pReCowb8zSNdttRWxon0Mjfeb34gF1kGFGZ92lY8FHg4iHexm4lMeTNw5tKzUfH8Szh7q2MJFzvu9tw1SO6fd6ooa0Eo6TG1w==
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796443462-791269
+X-HE-Meta: U2FsdGVkX19B2wwMDgpwu+i7Bczz89M800omeOrSj6EooGqkEdoOnC9cs3pLvU6egHgSMOOoxA2wZ/rwpFcGWIf6/Ke7TKoo10vSFpJtIirw9F+ixRv1InyWyAsM5JT39w+AfLETVs4+oZn7kpQNa3XPFARjiDVPW4qngaAcYzgivFmYyxfx/QVb6N/vSVeolZHYm7e8+M9LxK2DTIN1cSGoCpt2lp/EFeQsAtEMFN1btC5kyHMxi7+g68MT+1bD9IT9CTedMsGuE/UYuE0sY1SQa29AblS1OmqSBqizvL0OHrPacBz9f0qxZ4QNxEueizEGHlfr8sMJRui8GCJfAzkuVp6Bjhu8Wau2DQlsFMfKWhtn7IpyTelncrPNLrZEvqrlS4DQWicuFJWgxlnc0wN7JXz5UzdsrL38Fmj68nosZuC/FGDttmgvb0sFIo8M53KCHIXd4Hu2JtuDLk0+HEKZ9feVkCOJepl4/Q4Ra8Y9sEh4VwiHKX2UZs3F/dAiJ4i/mleOt5m2s3wbqMYQmeK1hFb0V0CPlmyr9Kh5R6mvAaLKn2u3JpoCRSYKhM/lUNNeVwjd5p5uik1dVK6tvFuFTlnzrwmXbvvuwVNGvzqqJzDB8D/d+pvdZYs9mv+poIK1FnegQ5Y9SfbbtFYTIwVjMf5mCN6CoOI/c7b9w8kjFsQzBuzikV13riQzYo0bqCufQy7Gd3onuvMlOHRZWnAQ/Vk25dZz2TqT3RBAKtKI1xO2SrIih0ekhtN7Iob2mmS0MwgDCiY60n80mNg+8VCQfXG5y00ftsRJwh/f8WP5r7eU3WETbqJxlTsk+P1r/4+rR1lPhMPh5OjCSlcfdbqoeSjOTYfVeRxY+74RIEsy08HyCuM1OuHymbwKaEtZYPJzAV/59wDJi5yeaVKaBF0rl2nezMGyuEWWqzydo8rIJtkmRqieejt26a2afkurow5J9Jpk+eUok27P7ig
+ SWgk7HHI
+ 4paToSJxaY1xaDIaRbasmGaaBK88x7iRRZ9YMfau6f4ODa2z0WBMld9ShHs/F4urnR3++A0x0s7N3R/vG4EjZnFHh9n2L6Zw0qV4FHrMn6opVfjp7qvRYgR3BcQ6ukXR65X7WeB/jtkjFwHv9m0VxzKnCM6BeHHfnzg6sbjV5Gu5ViMzEouFfi8drc1rE0duvzND5pGq0hjQwOojySTVULkZt6Zpe7FKHMmDLCkoIqnvkEzbiFB9CcqGUCQdQ2NOywITSrmR5wKIfVvqzyiRE3r++qc3AR3qMI8KR1cHlFLCVcQNjYiGruqNn4lHDJd8XVTF+DrysXTpis8MEL2kTvhgd1q73qVYknfQIhd3z5SFPfiD8WqWy8bAFn1uc9F/r8BVDgp+SbwrAvJPNroxpYmueWarC8lX0m/zd8bI8upIK3GJlzCAAf7MENOHwUrsDyjQWNdSXBA1fruiFK5Q2+vKEK2N4ayt/yESmIzhbgoBNxGKEsGczdV1kBZyln4qd0kKxJlDL+16HqLXnrkDlAoClw1iJF7v82Oz3k+LP7ADD/wszwBKlT4UqJysgUuWHFJAIec+uQxzlGU2GXFAJwVTBAz0nGP7BE0u4JDlQQ9H5jGiFDzdMsQdSfo1gDLh70Z4UK04Jx4tYcli0upVf5+SGCtdJnj9giRs5aJ2iaA6leK75rLD9UiqTEyejmQABFnq5mAiXJeesBIYqwQKTeWRMotdK9r+t2VhgPFU9xA8ouAztTvd59euUO5nXfeDoxybBP+j97fT8byGinoG5dimbi3U/iyIizeOu2oOQEGPx/jO2NO5HtQ5Ps7s+cekMmip/0PTsCgIY6cIBARvlOklhL2STg0No58Bc43Fzx0pFsnXHQhC/bdTJSOWa1rg3+P72
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,52 +123,74 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri, Dec 4, 2026 at 1:03=E2=80=AFAM Kairui Song via B4 Relay
-<devnull+kasong.tencent.com@kernel.org> wrote:
->
-> From: Kairui Song <kasong@tencent.com>
->
-> lruvec_page_state_local() clamps negative values to zero on SMP.  That
-> is right for readers reporting page counts, but can be wrong for
-> reparenting once MGLRU updates the counters without the lruvec lock.
->
-> Reparenting runs after the forced stats flush, so a negative is a real
-> balance that has to move to the parent, not be discarded. We will
-> introduce lockless MGLRU promotion which may cause following problem:
->
->  1. A refs CAS on a folio on the child's lruvec moves it from
->     inactive to active, and its active/inactive counter update follows
->     as a separate step.
->
->  2. A concurrent isolation of the folio reads the folio as active,
->     debits the child's NR_ACTIVE_* by delta before CSS_DYING is visible
->     to it.
->
->  3. The child is killed, and the two __update_lru_size() calls from
->     step 1 land on the parent: NR_INACTIVE_* -delta, then NR_ACTIVE_*
->     +delta.
->
-> The child is left with NR_ACTIVE_* -delta while the parent holds the
-> matching +delta, and reparenting the child's raw value is what cancels
-> the parent's credit.  However, if the child happens to hold few enough
-> folios for that counter to be negative, lruvec_page_state_local() clamps
-> the child's negative to zero, which drops the debit instead, so the
-> parent keeps NR_ACTIVE_* overcounted by delta, and its active + inactive
-> total overcounted as well, permanently: the child's local counters are
-> gone once reparenting is done.
->
-> So use a raw signed helper and reparent with that.  Ordinary readers
-> still keep the clamp.
->
-> Reported-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Closes: https://lore.kernel.org/linux-mm/CAN_Opa-+nb0vxQ+HsENCG2fEEMZoxG9=
-Sy_DBC4CLkWjNLzDWKw@mail.gmail.com/
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Reviewed-by: SJ Park <sj@kernel.org>
-> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] docs: runfd uAPI manual exposes kernel-internal enum and
+  userns_set_idmap()
+--
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+commit 2da8b7eab3705fe03d967fc86b270313e166df1d
+Author: Jarkko Sakkinen <jarkko@kernel.org>
+
+docs: Include runfd kernel-doc in the userspace API manual
+
+This commit adds Documentation/userspace-api/runfd.rst to pull in
+runfd kernel-doc comments and links it from the userspace API index.
+
+> diff --git a/Documentation/userspace-api/runfd.rst b/Documentation/usersp=
+ace-api/runfd.rst
+> new file mode 100644
+> index 0000000000000..db6f2631d97af
+> --- /dev/null
+> +++ b/Documentation/userspace-api/runfd.rst
+> @@ -0,0 +1,77 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +runfd uAPI
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+[ ... ]
+
+> +Lifecycle
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +
+> +.. kernel-doc:: include/linux/runfd.h
+> +   :identifiers: runfd_state
+
+[ ... ]
+
+> +User namespace ID mapping
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
+> +
+> +.. kernel-doc:: include/uapi/linux/nsfs.h
+> +   :identifiers: userns_idmap_extent userns_flags userns_idmap
+> +
+> +.. kernel-doc:: kernel/user_namespace.c
+> +   :identifiers: userns_set_idmap
+
+[Severity: Low]
+Should this uAPI manual pull in kernel-internal enum runfd_state and
+userns_set_idmap()?
+
+enum runfd_state is defined in include/linux/runfd.h rather than
+include/uapi/, so rendering it as a C declaration in the uAPI reference
+can mislead userspace developers into treating internal symbols as
+exported uAPI.
+
+userns_set_idmap() is a kernel-internal helper taking struct file and
+struct user_namespace pointers.  Embedding it exposes an internal
+prototype while leaving the ioctl(userns_fd, NS_SET_IDMAP, &map)
+interface without a userspace-facing description.
+
+Documenting the lifecycle and NS_SET_IDMAP ioctl via userspace-facing
+kernel-doc sections instead would keep the page focused on the exported
+uAPI.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
+772-1-jarkko@kernel.org?part=3D27
 
