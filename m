@@ -1,96 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6368606A32F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 12:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5205F606A322
+	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 12:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHf2rL42
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZkmG7FK
 Received: by kanga.kvack.org (Postfix)
-	id 1328F6B00EF; Sat,  5 Dec 2026 07:49:01 -0500 (EST)
+	id 6D8CB6B05B2; Sat,  5 Dec 2026 07:49:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0E4186B05B1; Sat,  5 Dec 2026 07:49:01 -0500 (EST)
+	id 6AF4B6B05B4; Sat,  5 Dec 2026 07:49:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F13E96B05B2; Sat,  5 Dec 2026 07:49:00 -0500 (EST)
+	id 578306B05B3; Sat,  5 Dec 2026 07:49:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D326C6B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 07:49:00 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 79EF0C02FA
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:49:00 +0000 (UTC)
-X-FDA: 85509909240.10.49943C8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id D450F180006
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:48:58 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IHf2rL42;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 376D86B05B1
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 07:49:04 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id BBA0F160358
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:49:03 +0000 (UTC)
+X-FDA: 85509909366.23.94078EF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 2DD8C40004
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 12:49:02 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iZkmG7FK;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796474939;
-	b=xtgFYnxVG6A+mpodtkGlnxXRRxeYX+rMqOuzwRgV1m9rr1klCJqlJaBHFK7E1AN6q7qtL3
-	dORTfcvhzGimMqxlHnUYS092qUpgGOenrZadDEIxpRydgP9w73NPeMiFzf3LLgF352qUUf
-	fI+CN9ICrUAMYdWLHf58YJKo29OmQ7s=
+	t=1796474942;
+	b=mDfUAhnTkYhRK8onoDEcuwQ2Mub6F3ir/V3vM9PWpw2gqF0aNAuOoTp91x4xjHC1yQeoPA
+	OR7JEy39eMvct8spRTgEhFfq5rqDMDqH/pKjhdLcr3WYpw9DRLV5Yh3MARZ5NjMLLkdQyc
+	PA55h196CiGiIH7F6lHMav5Io/x15og=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796474939;
+	s=arc-20220608; t=1796474942;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VBkRKyeO0BkGzgSzFsJ8z3gR3xz3j8FgO3KDajSCDQ4=;
-	b=aLT672HYUXMMhxYUm9pU0UgTU6ZuY2kl+eOwDieMRgDXRRqR/qTr+BWs3XbfaSHDDSeORs
-	tGPHa9ofArM0FlOC6/CwBN0bqf3meNM6vIDgZFSPGhFR/6DYluY6RjxTZczVIdn5zXTwyz
-	D26UGGsfcWkFO9q0+/AADO4AkFREaRg=
+	bh=/KVWyFF9Pybuo2q6P5Xjnvk1iS0vA3XyWq14TW2nf34=;
+	b=cvr7588d0ko7WokUTUqC6dAa7g3lrB6Ef0p2d91Jfl/fOkIz7SnFoKWaPBodlt3IkAcLSl
+	Ux1SudZSODLw0k3gidnQHhl0KXKoLctU/KE147pbXG0LluucN94m6hRLee+vz+Cu2pnRqy
+	OxpYj7U43aHK8fzVtpx8MgRToRjUpeI=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IHf2rL42;
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iZkmG7FK;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BC4F140264;
-	Sat,  5 Dec 2026 12:48:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB221F00A11;
-	Sat,  5 Dec 2026 12:48:56 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 661B660CF2;
+	Sat,  5 Dec 2026 12:49:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D1ED1F00A10;
+	Sat,  5 Dec 2026 12:48:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796474937;
-	bh=VBkRKyeO0BkGzgSzFsJ8z3gR3xz3j8FgO3KDajSCDQ4=;
+	s=k20260515; t=1796474941;
+	bh=/KVWyFF9Pybuo2q6P5Xjnvk1iS0vA3XyWq14TW2nf34=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IHf2rL425OALDuTUMKoLbF2RICLmsKaKkSCUWjx+ICNVLWuTKEg8i5VtYnaYWeRTh
-	 4bo9ypNqY62wgiyp41SRLbhQozPj2oyCsXhAemvv/klUh4sLzx0kkrGBBJvyhZ67wo
-	 SiGttfsGY5367ep6/a/40pFtri/tVErd2nK8jMyVQ29CwMLHpXR6mLb4mtjPEbEMCW
-	 m9/cR1Gtu+SnPMlsIGD9uMoAQHQMgo/y3mQWZUK30xBS4KIn4wcphsIsCPHVekBqQP
-	 QyjkdShxvJ8nDtai7Q3UDfJ0ImrGQKc/KdTVJmSYY4rMduZ6hwPmpEQ0rErlPfMpQ7
-	 J1ChZNvGXPz6g==
+	b=iZkmG7FKSRxbUxntppuwB7Sh7XHs6NjiVUPVb3b5bYiU+kn88ndEarmWQZwzLD33o
+	 S9IY3lOOJATf5uduEF2sSwCGRVU4jhLk/KHR4zpBM4211Wu1gkN0hgP2E6zxQIot/Q
+	 2NgUZnY6NQKOWzCRlhTeOghr+xY/ZJ/8tqRKk7HZt1wsCbUunwMLQgjg4uGXiShYYK
+	 5MqFTrgK5NLuFxpXHY9nVlbzh2swB/pPtLI/a8DoajgGZUkUmld4K0K01Gxy+L4zW6
+	 davTSdIsqFEYFAIhmd9R3MqYMKoexMF+vis1gioBINeTug5SmF/K5hVIvEzFCzHR2T
+	 hVlD6NtmNZQGg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	lance.yang@linux.dev,
-	ziy@nvidia.com,
-	david@kernel.org,
-	usama.arif@linux.dev,
 	akpm@linux-foundation.org,
+	brendan.jackman@linux.dev,
+	david@kernel.org,
+	hannes@cmpxchg.org,
+	harshit.m.mogalapalli@oracle.com,
 	linux-mm@kvack.org,
+	ljs@kernel.org,
+	mhocko@suse.com,
+	surenb@google.com,
+	vbabka@kernel.org,
+	ye.liu@linux.dev,
+	ziy@nvidia.com,
 	Artem Dinaburg <artem@trailofbits.com>
-Subject: Re: [6.18.y] Please pick the THP migration deferred-split fix
-Date: Sat,  5 Dec 2026 07:48:48 -0500
-Message-ID: <2026-12-04-2-daily-reply-0003@kernel.org>
+Subject: Re: [PATCH 6.18.y] mm/page_owner: use memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()
+Date: Sat,  5 Dec 2026 07:48:50 -0500
+Message-ID: <2026-12-04-2-daily-reply-0005@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204211807.9645-1-artem@trailofbits.com>
-References: <20261204211807.9645-1-artem@trailofbits.com>
+In-Reply-To: <20261204210556.47905-1-artem@trailofbits.com>
+References: <20261204210556.47905-1-artem@trailofbits.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: D450F180006
-X-Stat-Signature: e9s616tqmzjydene3pttgc9rmtw3drix
-X-Rspam-User:
+X-Stat-Signature: odwy33akfkm95b953aotyh5j7wr1x6gc
 X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796474938-330576
-X-HE-Meta: U2FsdGVkX18KBms4qcaL8fsZSkyKaZdPJe8H8pqhB4xgOnsSWqaZi1PMgKZdZJ1Hi/0e7Dup3nJ8/+zzGI/IXtL8mxsbnxEvw48mKfzfJv9Symtxkxd9s6pI8BqBR4wa0/a53/AtaRVca5ZF2/Oa8+dLoafb76DQXPv2/UcczdQU8sXSkc0EWL7QqvlOVQ6H15QsBs9Pz8ZfXrFEzQRK8CSMpCRKDOwlltjJxYMNYY6CTguOqh+iaeFlGXqMJnE5Fz0gtmty6IbL/luPF8Nj8CuQbxVMhvmpodWre5sh7vfJYbXVUilfs1WeQ4Cgk7p8QUy8wdRm+QcRmqREmw95yHO6S0L7v7pt/H37aO8iQCxKKgJw9F9jpzheCBG1/3WNagousfEsbmkN3xfAfieQNNy6c37lpioGbUSdekorIQ0NlkOV/4614qD54HXRQxmfHTxH28i0Vy3A68kxhbbdByVTbZ/fik5jDdxC0Kzafkf5keAwUG83utIyPEk6lA4Epyl3Jzgp26ltGj7qgMFouFEBukbA/yNqvv/I+tcDId11ykkaPJz3nAAfmbA2mlwkQ9XoyoWtW/9vaSEsy2DZPiD81bdMg7V3Ypn2axfZEtLrWnl0C2ArsNOp7AR3ZefPB24R0gHdEfAxqEm1tD6PI5HzYKexdwiQ/x+325CsibkSkjaYc8BMT31+SHDU/N9A8lm8kIkmiBZXlicS6Lo0FIsFWq9ZS1mmSihKVqQ7AVxGssK/6Aq5ff7EuT3NE8QYTzovZwQ8eRcTe2/mgGkqOCehAQXY51uwR3FQz0oQo7nu61N9Xfn57xrU1UMmE7mt/eQ/K/WemULTiJ/XkISSyDhcp4b4JKogkGw7EYc+XUBqsiQaC8bkMZp7xXI3YWM7mckUEVas2ar0YGpUpVTNbVAUPuzAExfUUkhXj2KKvfi/anmwpzIHJUHlo2FeS77us6Ql21PMR2uSau3RsCB
- 55Y3bTA5
- y6zUJCQtj04bvpu13D/H7Gs3sFuC5enZuRmxBZOkt50QpmHMmJz/o9he1HMfHQgAhTDv6Y0qZ/H7FMVQx86/gEd6zbyr6LRz3TSVRYia0PVxb+kGeLiYMAvy8cOpQV7dfYFBzfkcQV2FcLX4W0DaWisJFNs9Dq/XshdDrEb/K1RZ0639pYw2YgCwGFrflIFfQ3NDOZRwSIkVUTQ2xqqAfOPci2WzO1Zp7X06rbXLZONzvf1DdTCBoma1cJgdBed6KepNpm288GmMM0DVgVgw/us/2X6mA+2RuEHhi5hj/tJp2HjyhzzNTZQqaKLwV7JN/9vRKzZb1qo+Bwt4JsDy+dVYm7XUe1lWqaYTzsBnZpmuUPNlRDX2LVMKfYiDb+EetqZgdp9jpZvlxf3e02XH7g8xvP9G1tnTHMmRitHZWCfzTGXMaf79l4SBCzw==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 2DD8C40004
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796474942-244460
+X-HE-Meta: U2FsdGVkX18cVPiam9XvadllN9ikUeTYIp0m2IfezW0qB9CF0gsig9wKbK3Z7J5WnxeKuQ//XJmS8odcnutj7EvX7o0YD/LAt+806ZcYuIR/6OB77Ndy3l8gRxbB2hR15nC/MQ5EMr5Rg3hHGvhh9pC1y01gLfDfIlk5dqk9TIvUkb+Z1unF+GYzmvOm/8g72yF/bDfk11SLDhbJe2S8Hx5UyURHm1PsS527TBPEHgd2e/ZRnJZ4sAQIgMVmdE7uzo36Zmp4SLRFzzJefA4Z73AYCEC+2FP37cFJ8EoN9kDWKtLDI/aMUQ1oJpi4uoGkXb7uSJgN64hUwcIzs1hEkqLZdfjDdf6ps2eP4oVK7NwntYdqBKCRS1uaHVwhw2Dw0ivSbUflhgIk9aGtBkftA2hmySushEVKrXuyWNgUH2CLciYbXz6rqWhRD0ZaOjNzL+f9PDWbRnqw3M51pQouqmpueIo4kWXgwgueS2ZLedZ99P56Bzfl/hHVFpoEeRUk2UbKFwQlJfeKjLqRMBUbBwnmZmxoLhunu+R400RNTrmDFOyAfz/VPd0B5buGmzFscfvDiuBd3uB+KNHbK9joFvdmtPs1bsTf6m5MPlz3Dd1xdY7sF1KDIhDjEAqiMBwa8M40QDhefVzs3zkKiBmdWraCGYPLopa3cBHKYmFxBGnIuAUM1MfqTPscoofTJrzmTanlcjG9q9lLwVp2yiPsR1rnD+NbyqOWoqK/Z+W4FrFnXm6ck0DqaGP1S5ZjibFIiSMp8sOgcmDvjkZqX3dlw0uqmST9pVNmAE3tiV+60za4gUnzRaeQqOacs5rZK1Zsa8TE4KGVYvVxXsZpkR+yd9FFI/ygFbYJi7yTniLuQv+QNZhqKavHeb1qOgQd3Dou9OAKI5t8kpdxkmw5jqq0yJzdwonecYkkuQSNUVQW2qp8LaK9zMD3EUnvs7E1j8oUo1s3pLKTt/Rm5mQ0+c3
+ rgNEZuJm
+ 88TWs7oTSHYIYQQFvXceNjEihhWdjSJ9DY3C+ymQfIeR+ZaoZBpGveKFF0CHn9cWmoj1001NwlZb9C/Mnn+YafGrzJTgOUhNEkbuRI848O8jrEGzxct8vEJu72Qivb3HUCB2NkKsPNU0mYKNsnpkons8k1ZuCA0X4A4HGCloFrUkWq8SyoM25Vyp+OSIpYOWkMFFlevtSyTW7zNY5xnrjtwfVp4ulCGZEdR8qDvVRxXtPZ80ITBG7oX9826S6T2ivkMMjisP0g0LlQowo4mAWX5VHtNkuZTERjIqwdr8TDbFCpDFMPnRvkaz2/FsqOTd8iMsBJqo/nwcNvgJEAbpZ3wPodTN1pWkhRmYo0EORv2L8siKWSVLI7zSeiwriSMwD4oZTwINiqWAAGImj7RnwtoECXZgXy/BnSJux/bIGTIJR83K/LZTibXeVNgK/ttgo+i5qJhrMyYM0PhCkZvoaAtkA8vMiL96MG7XOI0VR17pmj2Q=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,10 +105,10 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Please pick the following commit for 6.18.y to fix CVE-2026-46017.
->
-> commit 3bac01168982ec3e3bf87efdc1807c7933590a85 ("mm: fix deferred split
-> queue races during migration")
+> Please apply this 6.18.y backport for CVE-2026-93216. The September
+> review dropped the earlier version because it treated ordinary memcg
+> pointers as obj_cgroup pointers. This version keeps the two encodings
+> distinct.
 
 Queued for 6.18, thanks.
 
