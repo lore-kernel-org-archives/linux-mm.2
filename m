@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2A60606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2C9E606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogAkEt2W
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEPnzcGZ
 Received: by kanga.kvack.org (Postfix)
-	id 4A09D6B05B7; Sat,  5 Dec 2026 20:26:34 -0500 (EST)
+	id 75F886B05B8; Sat,  5 Dec 2026 20:26:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 450656B05B8; Sat,  5 Dec 2026 20:26:34 -0500 (EST)
+	id 69A976B05B9; Sat,  5 Dec 2026 20:26:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 33F5E6B05B9; Sat,  5 Dec 2026 20:26:34 -0500 (EST)
+	id 563176B05BA; Sat,  5 Dec 2026 20:26:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0D5FC6B05B7
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:26:34 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 59DF480323
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:26:33 +0000 (UTC)
-X-FDA: 85511818266.02.E50FC75
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 1316A6B05B8
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:26:37 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3B938C04A7
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:26:36 +0000 (UTC)
+X-FDA: 85511818392.24.97A6EFB
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 9EDB1100008
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:26:31 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=ogAkEt2W;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf08.hostedemail.com (Postfix) with ESMTP id 94E0816000D
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:26:34 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=WEPnzcGZ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796520391;
-	b=kDV+PFAVYFj4P2/mD2/UmWa8SPcGymZERmDTBWUcXpJUQh/P8+fDHns2ggnRzUTEvB5qos
-	1T9s7kxs3Y6eWupplcfu1WLxcv+ZGMgPfM+MFBvyxyC52YALckFmNywUKZHS5zlwxVJSOf
-	AlnUDQRQlya1B3ejxjPwuQOLPOdTXs8=
+	t=1796520394;
+	b=CqhthHEb49gWFpIVJcqNzcJ2qcYnz9Fdszoz38ulirTGBXlrp0N9C7nYhmNTTDj1ddW3Qa
+	uTUeUxjnHiK8cPws37PdNMyhJox+LuLLCde39zw2UU2E04qf46zP7EL7ZcurmtwEstvdkH
+	zI38VRxP6GxA8hdGXcXQolvIv2o1YlM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796520391;
+	s=arc-20220608; t=1796520394;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+vUxI0+PEJQKQU77ei4AksbcpGEBAMUAiIZD5FTsDIc=;
-	b=8NUFWvYnC0aB69//8mLQKoP6Rt4t50RM/yhrSDnDelsnoz5Ki5m+qZ6dlK1oKiFPVZF7xd
-	BgNlij+K+BAQkeTK3gOG3GUx8Db9hTE4nCutwbqoOsMJzgj6esXaIznBHcvOYG4wh8jQzJ
-	kot2xJeZhCVVqgBUs2HpaZ1Ovz7PZVA=
+	bh=z6lTEvcrrR3pC2xwCktUJFimuG5RX/w2ZdzqEWjDvFE=;
+	b=1RYvzrRzRpxjPJqjHpDS7skKhbfYtF+xWtKYJG1Cf6V4mNHT4cg8Moq2XqIUDWy5nHbmVY
+	J/dVxCwZvIXW2Nd2GHlQaoy/n3oD8wa9VctKwugx/ujbZZ0+C4fXIuANSrNxZvESOJN0II
+	lr3/Jq9RMjfTeMn/INidx8CATYkGBjI=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=ogAkEt2W;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf08.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=WEPnzcGZ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0664C43CDA;
+	by sea.source.kernel.org (Postfix) with ESMTP id DBEAD408B2;
+	Sun,  6 Dec 2026 01:26:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CD9E1F0092B;
 	Sun,  6 Dec 2026 01:26:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A49ED1F0092B;
-	Sun,  6 Dec 2026 01:26:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796520390;
-	bh=+vUxI0+PEJQKQU77ei4AksbcpGEBAMUAiIZD5FTsDIc=;
+	s=k20260515; t=1796520393;
+	bh=z6lTEvcrrR3pC2xwCktUJFimuG5RX/w2ZdzqEWjDvFE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ogAkEt2WF+2RTXw02xAsY92fp5VsWo9PR3nrCiMpEmX5chHs4isI/TDFQreA1wkLb
-	 jq4QqZBe3LiNWWxvE3t5LZApNvEjcwhBcHF3yCmBpu4+TipP7KD+qx3JyeskYmqxq+
-	 rsjHnhQe6VlwFlPzUr1+QE4XMX7ZRXUbA8om8xxZ3O89qMWp3jsLRA/BsV3G5ul2J5
-	 JYcntzlf2OY8I4Yr370BximEwrQEVIvT/sBxNoM5Fxp7Sp6NzpKLEzu7JqLDCixXT9
-	 QzI/nnVKdcMNcLxTkgop0BDCbClkVGvjXUiy/S83w/3q4aTGjlMQq1GefAA58OBCvH
-	 QJqe60o4zPg8w==
-Message-ID: <sashiko-outbox-252034@kernel.org>
+	b=WEPnzcGZ0KuI+XeNayYaDj71/tIbPVGJQCJmTdwsvIgNIqDqFDyeo/E4NdUYFiPsd
+	 ZwG7sQOl1jEiuiJU/Zod1zBw8ui0vwslA46x6ZhnxKXhIbzxdPARUsLLBIlYPxiP4j
+	 iLIku/ide5/++iRNIlIkHKHgJ9xiQ2KF9cONliDOZDZByOzq5shM9UiBq/w14wB5i/
+	 ChfMOfLS4k/OLmqeqLae6VyFPoH1bJcDwCrjKC5o0KK6xdvIgzo8MNZY+BsC8i2Dm0
+	 rASTP+fDSoAtVGSlwHh5v7PRh8PdbxCl16cVYVgJ/5nV+Tn54JPPCZQF2Gsyou6RWM
+	 7mIJATHQxtZAA==
+Message-ID: <sashiko-outbox-252035@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 7/9] arm64: introduce copy_mc_to_kernel()
- implementation
+Subject: Re: [PATCH v16 8/9] lib/test: memcpy_kunit: add copy_page() and
+ copy_mc_page() tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, catalin.marinas@arm.com, will@kernel.org, akpm@linux-foundation.org, rafael@kernel.org
 Cc: mark.rutland@arm.com, james.morse@arm.com, robin.murphy@arm.com,
@@ -90,24 +90,24 @@ Cc: mark.rutland@arm.com, james.morse@arm.com, robin.murphy@arm.com,
 	ritesh.list@gmail.com, sshegde@linux.ibm.com,
 	aneesh.kumar@kernel.org, naveen.n.rao@linux.ibm.com,
 	linux-mm@kvack.org, kasan-dev@googlegroups.com, x86@kernel.org
-In-Reply-To: <20261205012435.1406255-8-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261205012435.1406255-9-jiangtianfeng@linux.alibaba.com>
 References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
- <20261205012435.1406255-8-jiangtianfeng@linux.alibaba.com>
+ <20261205012435.1406255-9-jiangtianfeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 01:26:28 +0000
-X-Stat-Signature: fnprxsquwen3b6coysebffd6rzsz1rec
+Date: Sun, 06 Dec 2026 01:26:31 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9EDB1100008
-X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 94E0816000D
+X-Stat-Signature: kc873xfpzbuch3e9t3b1g1e8mh3grh8r
 X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796520391-627047
-X-HE-Meta: U2FsdGVkX19jmlkCx+M8Y8Ta7gEM/+iaalLXWPtZIIWFa66UBsHORp+A9TEVoAz1kskb38caRxFxufRW74j0C6BzuTJSDqIDYusFlJQFR1vx5IM11xn6e3NbaWi54ojyVDksJet0freynM02Qf024WZJZ3dmgzNr6VgTnhUdF8tcT2hvX3hmBCo56RsU+pOH6Aq+uLd1CVkpAu39YlevH2PmZooZTESfESMyXH0UpYFJsHEKaevqmmMK1Gs/Bvplj9wSnYZdTLUjc/kTvGCmVUM0Ch5CIzqDSJezLY4yS1opeX+hifLHUoyiqqfJf9O9xUUIFF2tvywlgxmiQpjDwFPIeciDqNfxUseU0Mikl02V9aBamZV1LyVtzstwZNrVqK0qY4vkHSSAmgg//2Sbd6kixEaiW8Nt5qG/UkNpvt4fkMCnvtimsirnxOwlTddzaRybl+6adE2TqvTeVcyqemHD2ISqh1gm0dNfJcvqRWT7TBA+/IXSiaK81FiOYXo6TUoDnpvzliUIeNw1sb9q0eQrn8LgNKuiRKdVD5rW0WPo4IZH+p43X93hYkOAjTgPuCsGkcTNayClgHD/pG4Z07FPYZ2HlaUYqCpcLQ5TfxxH9DThmbZMYlixiPAXfhxohq2INnRW/d12Oh+oMIz0uZ3rNIw8I+Kniy/BBzw/2FDkMiSGM7rDopRhsxbJG9XGx+CxFFdxfokEdaDH2gHBQ3KsNmgwoF0DTWKxyKXUvbBsYko3oq/mYJ5Qf53Wfx3dmlNUlo7sU9JGyG7XyayG/os58IV/ruV775NyJ5/uq5q5cbXtkFNTgCTgdwZUL5M8+N6b3If7puPB2788TNMO38NSdiRNj54Nuy3wDe9T6f+kgSDEEgki6bg/QjvzBWfSft9EvVZEMjBeIY6lO9dyBAKWkv7jD4XbfLK9IuvfSXR23/RzEpqz4lK23g+xnP2n+N1h+K6hXBBMaKioMnA
- OxMeN8yF
- iMpDhRMtghh3DaaWELj039refRIzfNn1jJw0DtNO/uE8LdqGvTpdmNUZARkLK+bNQycamppOmG90XTWsx8dmwRjBCoU+2Wc9tXqvYdBbRcQLhHBYf+bvqOk3uTHh2lhO3kgTP5n+qs0Z5YJnxMf84Czvik8N14zFcO8DN6Oo/QEJjcFvUYxVEvwy+KEHR8gETwIB+Cfxi3Vay1wnE5PO1gpduB4RfCCV1T4smKoDczLSdgpicBuEHEVwq5xieVSTyCSPbTb3HRlQU1E9a55PPRk3eCGIJn1yAPUDvnRb5+/573LLZnHJoRl18TyyvT280QoyeyGYSDiSJuyhVVeZXUCg7ydFWwc7icuMypO5OYtcOjknLVjjS+UUeYf1MYUbIFyuveFjEtiyuxPeUynsBZALaUS3ZngL58ua6N5PR6uKXTYgJcOZ8JESBRnVnoI+2j0SRQ19ZAzJQZwFA+xoSJd3qz1WqO9DqwTLlH+K0f3KuAJIuTlsqKS/FxNu4g982qFmOXf/gG4hV3/LAcXZTyeQPuNzh2Y9isE/XmQoyfM09HI9oWX/MmJFLgES2KNttjfjPc8rMHzYtEYBDa7iwLy0EUqjklDTXJqWSGcgIA6es1Vi8spneWbcufpdPFJKwkBR4MQNMJC6Z3KbpjpXjw7gQOL255LziENXJAp4A+M6lK3O4208AZ6xOk2SkUxFUBK4iLELw2a9V5kxN+BQUDk6VgphfMHitpRZhD/mc94CsGgx77mizBZ3Lz9GFra4dcrfspK4n8PuHhHARg8/qitJReRn8YmDxd7Hs5g5BLwQFZ8zWTc4aZKsoidrlGyuNI7lepXSz8RpBjncJ1vhaJUWWEl/a3OonGwzuRk5ohd2l6sS0r35rlTYp0zhD62cD3Dy/YYNFraFJygLbdvo0Ec9+uwias6jbgePtsJYAM8DsJ3jRKYWVVruB3g==
+X-HE-Tag: 1796520394-740249
+X-HE-Meta: U2FsdGVkX182iAq4C97GJ63MNvmZzOfFl4FRFCQn4RVsJGwow6hExJko2OhNYUlEMmdpSIh7d1tNs1nDPjO0UVDPqTMOD1L1UUiD5TytNYSqgm+/fB5Tsij/6pxWKa7i24DCVgPgB1vC06NYASzHagSPo0yxl+9GEC8eRVO9OsuXsR51AvkiLr8mxaVFP0u3F6T30QoCKdrtEoISzOTyMO+pl2Is54KArkltqoIxuVmHKtFBXi/9d5SFcSJBg8GLgukQlJySBWU1/4AvQwTQz+H7KQYdlAm+I2mn7Ro0z4Ex6pyFOI/qjv3NSNblle2aL1q4TG7jtc2PV/b9L323mu/uYazVJHaEQ54xI+oAdpkZbkOIuKy/Ss7+BAlbyE5DeRmPzn8TwZE+VvwphRYu1xPlBwraNT/EPjidZdu7RvLsQP31r/sUQy1qW5F48Uu1nRDjTjGc8hrSEG1qnxOgddPeXtyWVag/OLbwwJybDZvbsA2GUEIuIugBe4dq3ow3cZCRtyqxY5ucOYqNzsNqQ6dPnxVEb5ew8bhRIYFVaP+vR4TBcgJpjKFCgGviHKNUZdU7v66ERPOZwa5+hg7pMBN6e13jHVj10hPJx3l3dMr7ciT+DM4B99jZ5H2zYViGlXAO+SY9NwUNumGmJrfqlEb7R2Nz+ZWwahYRfR3clUdWXWRVa6bkQe2ENZjO2gBk+4a7kcGGnM2q0CulWS+2wOmhKQkmqncqoDhGxI2gL4QSS0YWjaEldxd1Geq5OABpDyNNT6Uoc2k0VA9NjRoZYHwXfn7PNvcmCmzoTfe5S4hAaMZzQ0rxRQuIVOwsJUZVPvl+osB133bdEb5csRGMU3HSMHEetxgR7UdwlKAx9b+GK4Xr2lJOh82rEvJ0ySR8Sn18oJsiemX3+MliLTJoPE7obvuBnovFYiRUaE2sQQ7fNW12Fw92TlHj0fk3Hp6W44v8O68De56YDZtwJ3D
+ wgMHDfSE
+ 7gED/NgW86BOF54Io4EiXQ2joZDW8EyByAsPiOb+Q5fbwHpD0WM7bbU8diglzeiljM1U1UkGsL+mNVpmUK9QurAwy2pbkWDTUWxN3h/GCzJFEiT+bzoTb0piymtk9y8haUDa6BmZHW9BHGPInINr89twy5532CESeP2b4VbtIKrrS5Llq6nIWbi7KUhFvk6h5yqdHr67BQorXjcDxti6l51tvM3lTWavPXGzFHe9a9J3/ssXTfqL/lgWc9VPBcLJmtktjTuvVK/BPslDau/QImnmQDDcoaT2bOJpvcR1XeH8P6WcqyuH82mOYiVXfwtiCIeCSvfm3Zm5aKtIWCEtJI93ttSqk9qSjLHQz5LOLeRtT1R2+41wK5jnNa2JNpfRyb9gy777nN9X91TddCu84cMU7dPZsyAoLF5B/tQGhMpMQSKdLEMCpnLuF80ZCliim6a9hnqiyceFql7Kbr9qAwc6H7534Pip7cbYi2/f5LLDs8UE8A5Lxs0TjvogJOzNZG8FmTyrivut3eTfchsY7wKeUna4a8EKpV+00n9Q6X5+z9lzJq7yINCk3PQyV+zE4YtBdFnUg7cyGsj1FWJs9qKIyEvuwFXQBWR6ywGk/sHFEdxI/12X7fpFKATpWPtYuS+3lOIZG56TLOGU5JM7Q5jhjCqFYbc+CGQ7VY1pHILKZ31kaSPWfyJDTTzDUoZ/hi4+qucce5QervTXoOUzuTrwf0NrLTvgfDodZ6ON3S9OA/9K/U+x15ERKCXloSk1f4gWBxvFbFnbJ4bNLIjECcflIjiKOMrZhxkGAt6NBm3Q73o5LMZAGg+gJjl7TNCgNY8YFFF+wKJ5nApyXmIdrL64eNYYqzWX64ZtF64nU2av8uYnJ9zCXweZUVlCeAK5xmoFXeafx3ST71ElLAmm5a2vRwQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,166 +117,78 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] arm64: copy_mc_to_kernel() omits KCSAN instrumentation
-- [Low] arm64: unconfirmed privileged MOPS SEA progress in __memcpy_mc()
-- [Low] arm64: unconfirmed ESR_EL1.WnR for MOPS SEAs in
-  fixup_exception_me()
-- [Low] arm64: copy_mc_to_kernel() skips instrument_memcpy_before() for
-  KCSAN/KASAN
+- [Low] lib/tests: static 4-page BSS and redundant page_pattern in
+  memcpy_kunit
+- [Low] lib/tests: init_page() rejects 0x00 edges instead of 0xA5
+  destination fill
 --
 
-commit 6b62a64a134e02b524513d98d82bc0317b32a3bb
-Author: Tong Tiangen <tongtiangen@huawei.com>
+commit 690bd24ed06124a93662ef175f347a2c4a928eae
+Author: Ruidong Tian <tianruidong@linux.alibaba.com>
 
-arm64: introduce copy_mc_to_kernel() implementation
+lib/test: memcpy_kunit: add copy_page() and copy_mc_page() tests
 
-This commit implements copy_mc_to_kernel() and memcpy_mc() for arm64
-using the forward copy template with Synchronous External Abort (SEA)
-fixups, along with a KASAN wrapper in mm/kasan/shadow.c.
+This commit adds KUnit test cases for copy_page() and copy_mc_page() in
+lib/tests/memcpy_kunit.c, using static page-aligned buffers to verify
+page copy accuracy and guard against overflow into an adjacent page.
 
-> diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/ua=
-ccess.h
-> index 9f5bd9c69c249..734dde180a5a9 100644
-> --- a/arch/arm64/include/asm/uaccess.h
-> +++ b/arch/arm64/include/asm/uaccess.h
-> @@ -498,5 +498,22 @@ static inline size_t probe_subpage_writeable(const c=
-har __user *uaddr,
+> diff --git a/lib/tests/memcpy_kunit.c b/lib/tests/memcpy_kunit.c
+> index d36933554e464..8bcaaf9ab1ea7 100644
+> --- a/lib/tests/memcpy_kunit.c
+> +++ b/lib/tests/memcpy_kunit.c
+> @@ -493,6 +493,67 @@ static void memmove_overlap_test(struct kunit *test)
+>  	}
 >  }
 > =20
->  #endif /* CONFIG_ARCH_HAS_SUBPAGE_FAULTS */
-> +#ifdef CONFIG_ARCH_HAS_COPY_MC
-> +/**
-> + * copy_mc_to_kernel - memory copy that handles source exceptions
-> + *
-> + * @to:		destination address
-> + * @from:	source address
-> + * @size:	number of bytes to copy
-> + *
-> + * Return 0 for success, or bytes not copied.
-> + */
-> +static inline unsigned long __must_check
-> +copy_mc_to_kernel(void *to, const void *from, unsigned long size)
+> +/* --- Page-sized copy tests --- */
+> +
+> +static u8 page_src[PAGE_SIZE] __aligned(PAGE_SIZE);
+> +static u8 page_dst[PAGE_SIZE * 2] __aligned(PAGE_SIZE);
+> +static u8 page_pattern[PAGE_SIZE] __aligned(PAGE_SIZE);
+
+[Severity: Low]
+Should page_src and page_dst be allocated dynamically for the test instead
+of reserving 4 * PAGE_SIZE in static .bss?  When CONFIG_MEMCPY_KUNIT_TEST
+is built in (such as with CONFIG_KUNIT_ALL_TESTS=3Dy), this pins up to
+256 KiB on 64K-page kernels permanently after the test finishes.
+
+Allocating pages dynamically (for example with alloc_pages() or
+__get_free_pages()) also exercises direct-mapped memory rather than module
+vmalloc BSS, where implementations such as MIPS copy_page() bypass their
+primary DMA path and fall back to copy_page_cpu().
+
+Also, page_pattern is redundant: checking the adjacent page with
+memchr_inv(page_dst + PAGE_SIZE, 0xA5, PAGE_SIZE) removes both the buffer
+and its memset().
+
+> +
+> +static void init_page(struct kunit *test)
 > +{
-> +	return memcpy_mc(to, from, size);
+> +	/* Get many bit patterns. */
+> +	get_random_bytes(page_src, PAGE_SIZE);
+> +
+> +	/* Make sure we have non-zero edges. */
+> +	set_random_nonzero(test, &page_src[0]);
+> +	set_random_nonzero(test, &page_src[PAGE_SIZE - 1]);
+> +
+> +	memset(page_dst, 0xA5, ARRAY_SIZE(page_dst));
+> +	memset(page_pattern, 0xA5, PAGE_SIZE);
 > +}
-> +#define copy_mc_to_kernel copy_mc_to_kernel
-> +#endif
 
 [Severity: Low]
-Does copy_mc_to_kernel() lose KCSAN instrumentation when
-CONFIG_ARCH_HAS_COPY_MC and CONFIG_KCSAN are both enabled?
+Can page_src[0] or page_src[PAGE_SIZE - 1] still match the 0xA5 fill in
+page_dst?
 
-Previously arm64 used the generic fallback in include/linux/uaccess.h,
-which calls memcpy() and is intercepted by KCSAN via __tsan_memcpy().
-Because memcpy_mc() is an assembly routine rather than a builtin,
--fsanitize=3Dthread does not instrument calls to it.
+set_random_nonzero() only rejects 0x00, which works for init_large()
+because large_dst is zero-filled.  Since page_dst is filled with 0xA5, an
+edge byte of 0xA5 would let an off-by-one copy omission pass memcmp().
 
-As a result, data races in copy_mc_to_kernel() callers such as pmem or
-dax reads go undetected under KCSAN.  Calling
-instrument_memcpy_before() here, as arch/x86/lib/copy_mc.c does, would
-preserve KCSAN coverage.
-
-> diff --git a/arch/arm64/lib/memcpy_mc.S b/arch/arm64/lib/memcpy_mc.S
-> new file mode 100644
-> index 0000000000000..c7a217808feeb
-> --- /dev/null
-> +++ b/arch/arm64/lib/memcpy_mc.S
-
-[ ... ]
-
-> +	.macro cpy1 dst, src, count
-> +	.arch_extension mops
-> +	KERNEL_SEA(9997f, cpyfp [\dst]!, [\src]!, \count!)
-> +	KERNEL_SEA(9996f, cpyfm [\dst]!, [\src]!, \count!)
-> +	KERNEL_SEA(9996f, cpyfe [\dst]!, [\src]!, \count!)
-> +	.endm
-
-[Severity: Low]
-For a Synchronous External Abort taken during privileged cpyfp, cpyfm,
-or cpyfe, can ESR_EL1.WnR be 0 or unknown on a destination-write abort,
-or 1 on a source-read abort?
-
-This rests on an arm64 architecture detail that could not be confirmed
-from the kernel source.  fixup_exception_me() in
-arch/arm64/mm/extable.c handles EX_TYPE_KACCESS_SEA solely by testing
-ESR_ELx_WNR.
-
-If a destination-write SEA can report WnR as 0, fixup_exception_me()
-will treat an unrecoverable destination-write error as a short copy
-instead of failing; if a source-read SEA can report WnR as 1, it will
-reject recovery and trigger an unnecessary panic.
-
-> +
-> +end	.req	x5
-> +SYM_FUNC_START(__memcpy_mc)
-> +	add	end, x0, x2
-> +#include "copy_template.S"
-> +	mov	x0, #0
-> +	ret
-> +
-> +	// Exception fixups
-> +9996:	b.cs	9997f
-> +	// Registers are in Option A format
-> +	add	dst, dst, count
-> +9997:	sub	x0, end, dst			// bytes not copied
-> +	ret
-> +SYM_FUNC_END(__memcpy_mc)
-
-[Severity: Low]
-On a Synchronous External Abort during privileged cpyfm or cpyfe on a
-source read, can destination bytes before the reported dst remain
-unwritten, or can cpyfp take an SEA after transitioning dst into
-Option A format?
-
-This rests on an arm64 architecture detail that could not be confirmed
-from the kernel source.  Commit fe59e0358d9b ("arm64: lib: Use MOPS for
-usercopy routines") documents the fault-progress guarantee only for
-unprivileged CPY variants, not for privileged cpyfp/cpyfm/cpyfe on SEA.
-
-If bytes before dst can remain unwritten, sub x0, end, dst under-reports
-the residual and callers such as _copy_mc_to_iter() will treat unwritten
-destination bytes as copied.  If cpyfp can fault in Option A format,
-branching straight to 9997 skips the Option A adjustment and returns 0.
-
-> diff --git a/mm/kasan/shadow.c b/mm/kasan/shadow.c
-> index d286e0a045437..da21a13151b9e 100644
-> --- a/mm/kasan/shadow.c
-> +++ b/mm/kasan/shadow.c
-> @@ -79,6 +79,18 @@ void *memcpy(void *dest, const void *src, size_t len)
->  }
->  #endif
-> =20
-> +#ifdef __HAVE_ARCH_MEMCPY_MC
-> +#undef memcpy_mc
-> +unsigned long memcpy_mc(void *dest, const void *src, size_t len)
-> +{
-> +	if (!kasan_check_range(src, len, false, _RET_IP_) ||
-> +	    !kasan_check_range(dest, len, true, _RET_IP_))
-> +		return len;
-> +
-> +	return __memcpy_mc(dest, src, len);
-> +}
-> +#endif
-
-[Severity: Low]
-Should memcpy_mc() instrumentation use instrument_memcpy_before() and
-instrument_memcpy_after() from include/linux/instrumented.h instead of
-adding an arm64-only __HAVE_ARCH_MEMCPY_MC override to
-mm/kasan/shadow.c?
-
-This override sits in generic KASAN code outside the legacy
-!CONFIG_CC_HAS_KASAN_MEMINTRINSIC_PREFIX && !CONFIG_GENERIC_ENTRY guard,
-and because CONFIG_KCSAN depends on !KASAN, mm/kasan/shadow.c is not
-built under KCSAN, leaving memcpy_mc() uninstrumented there.
-
-Wrapping __memcpy_mc() with instrument_memcpy_before() and
-instrument_memcpy_after() in arm64 code, as commit 61b258b0d2f6 ("x86:
-call instrumentation hooks from copy_mc.c") does, would cover KASAN,
-KCSAN, and KMSAN together without touching mm/kasan/shadow.c.
+Ensuring the edge bytes differ from 0xA5 (or zero-filling page_dst) would
+avoid that gap.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205012435.1406=
-255-1-jiangtianfeng@linux.alibaba.com?part=3D7
+255-1-jiangtianfeng@linux.alibaba.com?part=3D8
 
