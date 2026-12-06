@@ -1,123 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C768606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 14:11:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7F4B606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 14:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BpWVZ5ZS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NpYhtBLf
 Received: by kanga.kvack.org (Postfix)
-	id EE2DF6B05B1; Sun,  6 Dec 2026 09:11:38 -0500 (EST)
+	id B7ECA6B00EF; Sun,  6 Dec 2026 09:24:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E93CF6B05B8; Sun,  6 Dec 2026 09:11:38 -0500 (EST)
+	id B2FAF6B05B1; Sun,  6 Dec 2026 09:24:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D82CA6B05B9; Sun,  6 Dec 2026 09:11:38 -0500 (EST)
+	id A4B0C6B05B2; Sun,  6 Dec 2026 09:24:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id B31A26B05B1
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 09:11:38 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 784A66B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 09:24:58 -0500 (EST)
 Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 482FFA07AD
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 14:11:38 +0000 (UTC)
-X-FDA: 85513746276.05.DD86875
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 6D721140010
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 14:11:36 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BpWVZ5ZS;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf26.hostedemail.com: domain of urezki@gmail.com designates 209.85.218.53 as permitted sender) smtp.mailfrom=urezki@gmail.com
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E739C120795
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 14:24:57 +0000 (UTC)
+X-FDA: 85513779834.05.2A492F5
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 0D2A8180011
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 14:24:55 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=NpYhtBLf;
+	spf=pass (imf16.hostedemail.com: domain of urezki@gmail.com designates 209.85.218.41 as permitted sender) smtp.mailfrom=urezki@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796566296;
-	b=589NOUHFY+U/T429WH20qeZpCboIerGxPiTU7HDOdk9xCdmarpzP1NB/4bEvSZHKIvEM1q
-	J+Va972B7upgJZvXA8HHOV4ev+gZmG5zRsLD2b0hCdbSt1W007rAFPXZXLX8uoUe1lr2Of
-	Fia6PRpKBlGVqTRGXPummcbS5hEav/c=
+	t=1796567096;
+	b=jMVjeDBShp8nrk4d6r0ABZacD1DnJ1kMVN9kEg/p1Z+s+eOIzQmOh3c6U46Y7TnXP5UEHD
+	Vi4QfN7yATUtJg7Xb+M/ukjlvjdo7wg+DBGlIhL92OxwMnsaaAl3mXis8STvwEi2ns7ix2
+	OAj4ag2DMOnE+lDaqfRz9QBRLaYWNf0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796566296;
+	s=arc-20220608; t=1796567096;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=72dHDSrO7/maxvh3SZQ1b4+a1GkjQ8JvvTDCk2UVY+k=;
-	b=crt1NWA56bfLSS5kcWKXGctufxwrX1IKJCpYzEXFkXd7oL9OI8AYLiATUT70Z84q1kFmKJ
-	OMcs+u6F0+dIUiO8ZgIM1ZL+GiENqmKTwMz5HPO7wmTnWietQ/5N04sHsb18zsZe1oQJPk
-	K95HvZLGNsqSmmbBa2c0cNeYFvUzdBM=
+	bh=fIulKB0kCT3zbwxhw3UCj4FSZBpwBNIwOlWa/2oGJAo=;
+	b=A6iybe6k47iL5b/ej/jWG57CuhKWWY4mwugF7VqHs/UfsOTb/YDWEXCHlvY8hU+FklsdNX
+	6VyZi1NAGlbcDy/7iCPJ1oIVnfXeqQXUPwwapJZgaWg4VjZI4k686BRAVgxnK70mVx+RPB
+	Nzyep2qUFp9OmcIWVRBbzJ4lvUkZZUM=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BpWVZ5ZS;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf26.hostedemail.com: domain of urezki@gmail.com designates 209.85.218.53 as permitted sender) smtp.mailfrom=urezki@gmail.com
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c52748f6330so235443466b.1
-        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 06:11:36 -0800 (PST)
+	imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=NpYhtBLf;
+	spf=pass (imf16.hostedemail.com: domain of urezki@gmail.com designates 209.85.218.41 as permitted sender) smtp.mailfrom=urezki@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5551b16381so37639066b.1
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 06:24:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796566295; x=1797171095; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796567094; x=1797171894; darn=kvack.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=72dHDSrO7/maxvh3SZQ1b4+a1GkjQ8JvvTDCk2UVY+k=;
-        b=BpWVZ5ZSEi3EJLmv9VjKyoxWfXPpvkR81vErqMBeQCaQnKekJZyAXgEk3XpXvsCRcY
-         pfSjb1blyQpJ1S+Dd2gk5Xbqnf2s97cX5XgP8vvSXc6n2r05vc+F6ZPluzjRyaktgHiU
-         OqJFn2WEmMbnrf6wT6zLKT3bq9Ln7mz9yz0rUJFzZ+wN6elb3zpVUEve8utfMf1dM2xV
-         8VSC7JFwZsLofN3dAO1yuxaaqvtjayxyrAN6tBnkt9H/50AcczsNLpGg9GBdRTTvFKQf
-         dSs0KjtBYsQg6F/YK+z4RNFJVWl6EnNI3ZTuOmEznUeEc4F2GIbygS9wrSM74vomx72q
-         DRzg==
+        bh=fIulKB0kCT3zbwxhw3UCj4FSZBpwBNIwOlWa/2oGJAo=;
+        b=NpYhtBLfpmnj8xN3Rqc/SLWTZ3USE+O+zt17eXghRdo9pKz+evKmnK+WT678oValsO
+         FdCTCPeL77YW8BOZpWFu0SXFm/8CJcc80jbhlLz8HAueiizRBpzto9RJ021pxWh/nteN
+         HUqUm5YRIiSlDlqb7tNyuj7UFpVtyHm8sxuwfXAyoi3rusUL5joSaZmOP50bqO4I/2nV
+         EYGY/E/7MGZUenelfHOwQ47f2h8ubk4Y3LKGOMT1hVPm9sKZt5mbNVOmfYe+JOPqk4uq
+         OHTkLV1k7ibUKFmeosscmo8mYH3ORElN87zW4Tc3uMsJ1SWXGVTEYdFa4Wl9XDwO0JEU
+         dMnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796566295; x=1797171095;
+        d=1e100.net; s=20260707; t=1796567094; x=1797171894;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=72dHDSrO7/maxvh3SZQ1b4+a1GkjQ8JvvTDCk2UVY+k=;
-        b=dPsV5r5Rps+CxnL/W+nJo/EFYHUc+9LoN/cBFhGUiY1EIgG6oxWRmHuqkvA8OuI40F
-         XU7wR4AUELKKl6BY9jlJ2x24p7YalPfMlAVIjRs4iEbeyeNl6JiKPzk5wf4yQdakr4Nd
-         XF9u4ItupHXFXsQ5+PpvfW87qf2L+rudCqTPQacJAG4U8b4qPTkRBIz2itw925Jomrwm
-         TLCNS7ZzOXuu0ji0OyF71mNTz1yoE1sVqCooYZNZocbUSB4KNXYNgXwcXlVnRwrB8BhM
-         acdcWG6L2NrjfXdA2S8tqHLUfDuLK2fW3Kb9uDpMcJe/51Z8IdB4fND4OA0wTv/5weA0
-         QZzw==
-X-Forwarded-Encrypted: i=1; AL+hErE1USx91vzvUpGV47FUf76sEtda8E/ig5VqR6Hx/bUOFIb65GdF0JXWbY1W+qbk5jC4IqytCMRvbQ==@kvack.org
-X-Gm-Message-State: APuU4Z9Izn58p8K0pyZD96vwmHKSBrkJ1QyxgPievZEDIMLjG//adxSF
-	Qo9hVPT5+5XC9a4wnSHc2R35XibVkL3Ss5ydQ45bAxo/7DJ7HI5H4A6I
-X-Gm-Gg: AZFdTZeh2DnRbI5M0/+mDFov/20lJL4cBUnHhjV6L/er7/SDCdgzV1xPztN3HXxZNjl
-	8bA9+Zkn1aYbgzeyXFuFcG4brIhKBSSptd6T+PRZ6WWrraPDDpq+wEIlslptGaUeJNTHoBmCuIf
-	PIpeYhYzUwP3a+bAz/YHhEDcZCNMtOsC2Y76y0bmrHw8LwoQ9/u1FcDJ9KExIY5MGKbE9EEbM3I
-	SPZS5HjzqLcs28UddsOlwJ/jWokQ2mM4y/PDW3UZILqbuTFg2lRtaccni9rHCy+Pr9zAtdiNyyM
-	WM4R82ZoQbRz1949omqHnzS/HMRZKy2sijgPBvBQ/uPhvxxEf6xLhVclTfJGkbIIpsGv5+M9kPj
-	Ps6MoEUij1S2/ggaLvdyE4SPvcuPtoJaqamEjrkII47EUwv3SydH6crSVn12jRZzf4y9oK7U+Df
-	Q9KE46djQvyFK73bOBCXxLAtr56TG/qhLOIFOKICkeylzFtMHRDJlJIZj/w5fKAdVq2dqGg1L6/
-	K3JEnIgvXyQgZeH8cTk37tXfYgPFDVbwSyVh9AsfxWx31ViUdS4RvtTwbtTfokVS4+S
-X-Received: by 2002:a17:907:daa:b0:c40:91fb:b76 with SMTP id a640c23a62f3a-c5262477982mr462734466b.33.1796566294772;
-        Sun, 06 Dec 2026 06:11:34 -0800 (PST)
+        bh=fIulKB0kCT3zbwxhw3UCj4FSZBpwBNIwOlWa/2oGJAo=;
+        b=DlrmvD5zLiwUGY3XIjRRCYteV42jYYYnmCBMMyBLSw3v5T9X2aUVIqGIFabX+8BnU8
+         AfB56HTCrUZ9pRYqhysYsfzOenfDcFadCW/7YmgqTYxRYDDbcc76UM0ZQC1MLxYPxTPl
+         ouic+JDoTC6e7MryMx+IYkXSBA/o2USCJsRfIAp5ZVwVQl1UfVB+Hs4n07TW2BP21F2M
+         nMBBoV/AWidKGQdiY7DYQoxdRJNOJaQIt4U1cBozBHoZhd0wihrxLZNrEG+xQ+GzJhtL
+         tfDKqERjyLP0FAVfSze+/BViCeGRO0uLB8xl0b5LziTysBvaRuABxgQsgeW3wBoBs6vm
+         3XAg==
+X-Forwarded-Encrypted: i=1; AL+hErHKitgp9DWMzOzRO/oXcRerDCAWqoi0is2wSOc0uNrw66UxhS2EGs2CNwbz4oBguJhm9yW8nuptpw==@kvack.org
+X-Gm-Message-State: APuU4Z/8G1UqVatgIG5topBgurETajG7AsBwfPzZQaotQSgXlMWvLQoT
+	a4lkHKsCxg+CnTxPXbtX/cJIEOm0cmG4cVBqgkvCE2EPbUKZ2CPFdw/n
+X-Gm-Gg: AZFdTZfefxQVsMrMV5SofDIsTM/s/H/99idwm7iSi2ECqs+hHTXpLtrCwzUHVSC8nGB
+	i+V3P+H3EI9oO05FwcRpWPDHlA0PAFeIQmUID5s6PJ+WahP7q1eSJWNVSl4+MGrqmQ4e7ymbxc5
+	Z0dZdTgHaJfNAvArOO77gIY6rTekDBmKUnf8y6sxYm0bgiDLON7le4Cay1yQWYmjtN99NXU5dq1
+	is9d8gDRcNB9fqPKyegXWDh1rro7zFHtLESbS6l9JHdsdweU8SCQ3j9zf0UCl9bbEMqTliL+Mll
+	QBzFsKY47wK7Jjl++1lAt3E1JGYbf1v8icOzkBXw108TUCg8PU4kfmLBNFfXBKKRObfdOs/4Gjy
+	ioRn4lysC/pZixjhEZKsA6TpCRPMKRnrKW10H8lLR1PTjc+UOM8qQu3z9BlfbnDYFgx1qUY3DDB
+	36Fsp5tUpFj3/f36vcNpo4MNwVcTjrmEAU5sUgH//Aa06P8OUspXcSMtv0n7v8MmV6MPunlc6NS
+	w/g9fRAN1kz94tv0yysWwdrquE1fX9yCsQcs8K4i4hNSYVyO8SkFxHO/1b2Ofgl+FAT
+X-Received: by 2002:a17:907:96aa:b0:c55:5185:3a40 with SMTP id a640c23a62f3a-c55518543aamr69138666b.11.1796567094585;
+        Sun, 06 Dec 2026 06:24:54 -0800 (PST)
 Received: from milan ([2001:9b1:d5a0:a500::24b])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3ff9b2sm339289166b.48.2026.12.06.06.11.33
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b724esm341212466b.42.2026.12.06.06.24.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 06:11:34 -0800 (PST)
+        Sun, 06 Dec 2026 06:24:54 -0800 (PST)
 From: Uladzislau Rezki <urezki@gmail.com>
 X-Google-Original-From: Uladzislau Rezki <urezki@milan>
-Date: Sun, 6 Dec 2026 15:11:32 +0100
-To: sashiko-reviews@lists.linux.dev
+Date: Sun, 6 Dec 2026 15:24:52 +0100
+To: Baoquan He <baoquan.he@linux.dev>
 Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>, linux-mm@kvack.org,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
+	LKML <linux-kernel@vger.kernel.org>,
 	"David Hildenbrand (Arm)" <david@kernel.org>
 Subject: Re: [PATCH v2] mm/vmalloc: Bail out if in softirq context
-Message-ID: <axVtFF-iyNmPqRYA@milan>
+Message-ID: <axVwNK7amCufumCq@milan>
 References: <20261201173727.90526-1-urezki@gmail.com>
- <sashiko-outbox-246347@kernel.org>
+ <aw-CGePR8R5CkNA9@fedora>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-246347@kernel.org>
-X-Stat-Signature: 9m7m4j6pfrpzon5foamotefhycgb1w7u
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+In-Reply-To: <aw-CGePR8R5CkNA9@fedora>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 0D2A8180011
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6D721140010
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796566296-108925
-X-HE-Meta: U2FsdGVkX1/zMvMogwDTMY19jJOnqyR32K7i82uJa1clNp0M/6GykXBSCYMU66CyDr+nqizt38ZmARdY0engrt4D4i/atZhvWISUXG6KbyyExOpqXLHxF0KZZVdEE8VklT1YCxOvC2AfdsfSi0XU5/cs4WGrEs3wfVnGQ2Sf/DgVIripf+0oIdTceteROyJRoku665rSR80JsLNv3i3dJkgjtuS4htP9MMlXLKDjVUOkidkxizw358RcsGrB23qIHzJcOrGHTrwXmF1IUuNhyz0BQrKfpP8oXc2dcZoOI6ETuzoWCE7nuXgV3KQp8f5CGxczc6K+UXWRci/s3KEXdf/3wR6axgb/n4jEZAzmmNRX/DoNBKkeCXXUCctc64ceVgvyEQSNmDydXEEBx1OiSEb+ADV93ch2/mGjwlDpQ1lvnEeFigqLUqqCz/5j7LWT5utsQEsneDZoVq1ZKiuAQY3t2WVtYcxmYy+0RgVHTebp89zVTstjXN3OBiuarncLbRIxvzH8iQ0yWPnmUHoKV8gI/8dOG7WGNhKbzgNPjfBGW9mac2oniMhvc5+N+aFeFDKJbE/Rqa8eJ4lwfwheJaRN30r36fjiWyofL4Z2VIM77m5qPo8+Isf9swwJiHcl3wqnPk4oabSnqBgDsE8AC9Y7It/qUP/hjul0JpvFXpvLbFwjrXacrWLrU3a6lY4RMLekocoz8tbIeBsFJM3O5JgXlvTKuVgAk+MPqJm45oqBzOC/vhVg6LwNpxNxOgvc1q5tV8kGxaaU5NBlKwitAABNysp7LnuMSNsSSsIQ2zNMceq/nAfgaco23VGvzASwcE+kAJswWcZ3Jjt7CyvOqYLRvGLb6P3s/67tEfQkV9v0W+wgwH/s5QvA/W3skgtk3P/bL/IKus4DPubL2gAzilPNIak0cjOMyWmX581cnu9po1Jq5rEuT38CsETrMQbAqz4pqCVe4++soot+di+
- bNpKUOFC
- GsQzBdOQFXsfxYhCH4AAJL+/5xCg/An2I1TqfEwmreBcd7dm/pQDA0qE9hIkEL/SmnvGky79zdewt9DTDMksxamaGHtIMZj2QP7mvpkmBX05/rvzE2u8B4dP1gyJt+pklac/9quIkMDEgPPCbwkJytftQ1S82NJ5Qvc8h0vS8zZLityvXEPnMEIjkq+C1jMmRVClQvaIljSO8NRDF8gjiOc1VcunwvX1wwdwrH9VMyMYR7wSLtGY2G/HhrRUERERGwXLPxjwEC2dD4npPb8Wx3bKbC8tiEaTbYY1TnFu+TvMev2J59T9R1IQHw5CscYc/W7Z2ZegkWwMmanha5d3RoipVQRdPF+YmHKjdWcGL7yOHIFP4D3sZQMYVXxB49EF0+gmarX7R9Sl5CVyddWofv1qjgsbaXbQ0fWL3oH+2hWRKLUKONQKnUgi2c02e2xpaZWom5mT06gWhEWyCf5S5PEnVSBnHFsbREuOiovkmvv8Iy4t1+cz/QT/FbeOumQ3X3Im2f660PvTz5jUccOE7Zs7sm8sXtcb4FhEsZ/pAm6I7z+pg/jQI65m4N1RY4/GWoPSHd8yhg0GSLfMeFrj/BHPMOZiUDLv6KKvVbRDOcY/3PiFMMdE9iQrFzWzQd9AzObbaPEYs+JshvzmUk8ZtkqWIUNSHJYqQcrpw8vrm8mtl1xl+7PvHg3kFGqdlrOT9L8RPYH7NXGcaT8s=
+X-Stat-Signature: 9u8makphjjpydi3t7tamo3su49x1wxxo
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796567095-338857
+X-HE-Meta: U2FsdGVkX19qbpb/Zq9vzupzEhMKBfE6Ee4r7qoRmrvHHuAKWplo77XA7MVIVeDI0nFMQScVrA1zGRrpatTJ0tiTX1u4UArIeHjUDc6IO3M4ocl8Ep1KDFGYixnOEol30Vl1qfkrI+WRgoUI7G5U8nG09d7BpkzR9nAKy0XcKXZuSN2FzEEynmUkVrmyjVbYrNaB62ft4bBCQse9jTb8xmAisOOTL7R6B8Im1vIuW7VbqsppwaxdbpzbDm+aVKAEUuPKV+G6Q1l2ipdb9E+OTZt/ma1XRAWUFsUgPL/+bwK2PYrKXcAsttDhxueuZboiRB4Y5liuGGhN4NR3MUti24oUN6Tbe8m421DaKy53PqSVze7AWmTgPf5FlchC6du29qJbbikXYtE3Ioq/sU4xF+wrk0MO2VDGe48cwF/GiO9ocTwIK8mcvUx/W/WbjB/Bx3Vl4UY+ra0Dd7A5mc1Jwves9K6L2QAUnM+/YBnbsFLwWjV5Lw+BLe1gW+xoYIWBCWH+qUOkGUGm2Mx4nSVMYdlwXnoYtlPrG7NBs015ZpqvM+NO4RYm93C0CXxT9rkkxGhqIdGOGqmAiggzRnax9kgTzO98HmwmRaGtdNvugKCFlAHRV1FxLEy8bRSmqzRwVLQktPJucptDsigsC8mx8NJZmfRSM5ejkJAhBlyftTPMhFuln+ObJoKUzGmJfhEsjLRqJL2gSmUEpMwo/S81zJU3L9BZV09UNKHfW8hDc9vqmUBHeYolg/sdnr2WC+c2juULvYiaUNyQSRtxBSwSFYzukY9hXK/XK/poEZB7PXhjs/u218J/WjdpZwE6j0276NHaucbTbplTfPSp2iUdv2JDSrZdEUdBqf4RQ32i57Kye6mOa2dcLw1/Htv/HfLzYZzHTWiEVlk1JDKsKe2g7IFKDEm3vRp7btsCaiZeS59yAzFDyHKWiyqOivW3XqUzYkNo1QmGLZxLBVGXYyz
+ Wfak4xya
+ rL2rL+3O3l2mHoMxLtVfJhgeyQ7Zcaa6WWWe5dsUSX8DwBh6dBMdMzgQCTf69h/GMGoQhrazAtAW0I2HOGQsJsUUZR2pTS0uNIM+NFlnl8o8EI3hkQ8ImsHKBloHaKNeHxKM5N27t8e0UcfVRPaqymylPSlPOVIo4ixYIDxaR7/uegMG+l8lg1nPZx5bit5zFWUZ5s1OrkwtZTE2pao32FsWYorz/XmaK17M7q47RKVjpKuRxYbDHSlH3PkPyFHKGll9FnG0TgPpEvWb+BCiDQC/SoFKu4NBhdGhrGuq/lzQT1N7/AEVJc+qiGvAbl5oGdu+MqbEjVrstpIGn59VCLOvTIM/+EILYPErbVx97OY2Ri/2IZaWLvclVbjPP5jJCsve2zw6STiFUAnRQNOJezge9938gDf2tfCE2UtWEPnSf5wk7h7SNPYXuFhAf+unsK8DIS5rYmWrVIPpaOUkYmAyW/3DiGqzUIY806nTUGxGipaP3fWS3LGHVKoYVpLCfVYF3rQ9rwmebffkWZIjvzSGg+UT5IhnTMUTzRZHaQrlfhJoSjUDnAZH6E7BU9DV3YilCBoJngmmc1sFtjpBzlBag/mj2qUS8qiyIaV3UuKxkF7fX9axoSt4F/092QR7ZbCwlv+KghGBnijL6GysLHJrxGOug85MgEbDVhD+Vd/0lkHRU8HoqpiEQiNocn0iyxfUa2CxevbB90QY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,24 +127,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 05:37:45PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm/vmalloc: WARN_ON_ONCE in __get_vm_area_node() on atomic
->   kvmalloc()
-> --
-> 
-> commit b5a4024f17bff0a7c18243c940b773dd42c4d2f1
-> Author: Uladzislau Rezki (Sony) <urezki@gmail.com>
-> 
-> mm/vmalloc: Bail out if in softirq context
-> 
-> This commit replaces the BUG_ON(in_nmi() || in_hardirq()) check in
-> __get_vm_area_node() with a WARN_ON_ONCE() check that also rejects softirq
-> and BH-disabled contexts and returns NULL.
-> 
+On Wed, Dec 02, 2026 at 10:31:47AM +0800, Baoquan He wrote:
+> On 12/01/26 at 06:37pm, Uladzislau Rezki (Sony) wrote:
+> > vmalloc() is not allowed to be invoked from the NMI,
+> > hard-irq and softirq contexts because doing so may
+> > deadlock on internal locks.
+> > 
+> > Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG()
+> > on BH disabled context") replaced the deprecated in_interrupt()
+> > macro with explicit in_nmi() and in_hardirq() checks, but
+> > unintentionally dropped the softirq context check.
+> > 
+> > Example:
+> > 
+> > <snip>
+> > vzalloc() in a task
+> >  spin_lock(&vn->busy.lock)
+> >   <------ Hard irq
+> >    irq_exit()
+> >     process softirq on the same CPU
+> >      vmalloc()
+> >       spin_lock(&vn->busy.lock)
+> >        spins forever
+> > <snip>
+> > 
+> > Restore the original context restriction including BH-disabled
+> > task context.
+> > 
+> > Use WARN_ON_ONCE() and return NULL instead of BUG_ON(), so
+> > invalid callers are reported without triggering a BUG.
+> > 
+> > Cc: David Hildenbrand (Arm) <david@kernel.org>
+> > Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
+> > Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+> > ---
+> >  mm/vmalloc.c | 7 ++++++-
+> >  1 file changed, 6 insertions(+), 1 deletion(-)
+> > 
 > > diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> > index a4c22c569b1de..fe5bdb4fde52b 100644
+> > index a4c22c569b1d..fe5bdb4fde52 100644
 > > --- a/mm/vmalloc.c
 > > +++ b/mm/vmalloc.c
 > > @@ -3258,7 +3258,12 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
@@ -157,40 +179,17 @@ On Wed, Dec 02, 2026 at 05:37:45PM +0000, sashiko-bot@kernel.org wrote:
 > > +	if (WARN_ON_ONCE(in_nmi() || in_hardirq() || softirq_count()))
 > > +		return NULL;
 > 
-> [Severity: Medium]
-> Can this trigger a WARN_ON_ONCE() splat on valid atomic kvmalloc() calls in
-> softirq or BH-disabled context?
 > 
-No.
+> Do we need bail out for irqs_disabled() case? I saw kvmalloc() made
+> this:
+> commit 693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard IRQs disabled")
+> 
+We can't just bail out if irq_disabled() because we will break the
+Linux boot. There is a vmalloc() call during the boot where IRQs are
+disabled.
 
-void *__kvmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), unsigned long align,
-			     gfp_t flags, int node)
-{
-	bool allow_block;
-	void *ret;
-	const struct slab_alloc_context ac = {
-		.caller_addr = _RET_IP_,
-		.orig_size = size,
-		.alloc_flags = SLAB_ALLOC_DEFAULT,
-	};
-
-	/*
-	 * It doesn't really make sense to fallback to vmalloc for sub page
-	 * requests
-	 */
-	ret = __do_kmalloc_node(PASS_BUCKET_PARAM(b),
-				kmalloc_gfp_adjust(flags, size),
-				node, PASS_TOKEN_PARAM(token), &ac);
-	if (ret || size <= PAGE_SIZE)
-		return ret;
-
-	/*
-	 * vmalloc uses naked spin locks, so it must not be used if
-	 * the caller already holds a spin lock that can be used in
-	 * a soft or hard IRQ.  Use heuristics to detect this.
-	 */
-	if (irqs_disabled() || in_interrupt())
-		return NULL;
+This patch restores the original behaviour with one exception it does
+not stop the kernel.
 
 --
 Uladzislau Rezki
