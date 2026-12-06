@@ -1,97 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C1E73606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 08:19:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2719606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 08:35:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jL+Mq1B4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccfVEDSR
 Received: by kanga.kvack.org (Postfix)
-	id C94146B05B7; Sun,  6 Dec 2026 03:19:40 -0500 (EST)
+	id 0D1646B00EF; Sun,  6 Dec 2026 03:35:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C44D66B05B8; Sun,  6 Dec 2026 03:19:40 -0500 (EST)
+	id 0A9756B05B1; Sun,  6 Dec 2026 03:35:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B5A526B05B9; Sun,  6 Dec 2026 03:19:40 -0500 (EST)
+	id F28ED6B05B2; Sun,  6 Dec 2026 03:35:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 429276B05B7
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 03:19:40 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id C3C53803FF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 08:19:39 +0000 (UTC)
-X-FDA: 85512859278.22.148315E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 190A320004
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 08:19:37 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jL+Mq1B4;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id D02F86B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 03:35:30 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 68CF11203B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 08:35:30 +0000 (UTC)
+X-FDA: 85512899220.04.4AE2BF2
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id BCB7EC0005
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 08:35:28 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ccfVEDSR;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796545178;
-	b=W/+BP3DYvkJP09Z3vAVoIJMISjNvPSvMU3xNcgcW2skESHniIkRcEZJxh9YVwXhQmBE/vC
-	oFEPYKEoXvfiJ39u2st2npGBEAd2wLnQWGDd6fh6H/Q4g/1LA/JWsJdW8dVV/rasDmPstf
-	lfE+yGD8OTkmdMyJE7zeR8MuxSnRm5Q=
+	t=1796546128;
+	b=RrsitV05Cc3BPRNNCAh+5PrqeOg5QPBsWDGagt2mQfAH+fYqhcfp3125Dzqa4PFaHPPr9n
+	CBx+M6pRTC4q3/oM0R0RWb1XpDjv1iCFyK2uSaWIVP5wE5BGkxXY3m6Ye0iV3LA5nZqJkw
+	at70zdYvY3qCQEsTPR5tC7lXPOG/p1I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796545178;
+	s=arc-20220608; t=1796546128;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fQlgII+RJ2cDVapcRJKu6Zy+pDj/VlsDfTUkZkushuE=;
-	b=jeeGcDYKBUXzvSNLSUvvCn5OM4DqZKR7F022hP4/kx3FfBNWyVWWjLxmNb7oq8rl/PTurX
-	CeOdh3WUODyV4EyP9GT08/WVzuydgnQXVY5fmWVF7aVakLfUj4ozN2baSbM1uKC1/V3AL1
-	psPZefYdg5mEdnACRxc5/oFZ3ctqdFw=
+	bh=pgFjNAsEQMhb1pYpq2pTzP+sw6d8JECIQPmrafswy2Y=;
+	b=IaTYojvlNdnQAB8t55NEOm/UaQYGb2tgaezHkzK+GPVqQYWc2CmnWeB2r7UrV4s8PmIvZd
+	F6W1Zoe7sr3A8s/xViXMEMM+W++jJFF/LC+ruhilqDg+DrGfWkQkRyYq0CoVAuJf6wHRbA
+	F+fppeu+3TOV07V0wGH+FFri+2qHeak=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jL+Mq1B4;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ccfVEDSR;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0376E44311;
-	Sun,  6 Dec 2026 08:19:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21B761F0093B;
-	Sun,  6 Dec 2026 08:19:36 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2AB5561153;
+	Sun,  6 Dec 2026 08:35:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43A4F1F0092B;
+	Sun,  6 Dec 2026 08:35:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796545176;
-	bh=fQlgII+RJ2cDVapcRJKu6Zy+pDj/VlsDfTUkZkushuE=;
+	s=k20260515; t=1796546127;
+	bh=pgFjNAsEQMhb1pYpq2pTzP+sw6d8JECIQPmrafswy2Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jL+Mq1B4JmkWpIpd9iRCuGsubjNpiygfdci8z8NF1iIh567cqSdB3K7uNTsCFeTyY
-	 dpE56AJCxnH867si1HMwNN+3+l4LdEoequ0Ri/qViZYYORoGP4TKaXQaDD/oj1Gh7r
-	 ZQgjxo9wcQcXc8mK/vKZiBn1OBLrnIFqXinzKXqojnENKRljBni+vu+DtNRjCLhUnt
-	 nk1pP+ax9XV7yTJgq1rlMRusj9EsQiPQGHJDiQ62Jd6HYM0d6pi8uJrQNL66QyqDd1
-	 1iql5afIvQUw8qKVKtKpn/CGCyfMmIXwiORJWVRhoCNqg2bXJeDjfVkoiX9Cqcuj6l
-	 Nqe2mZM7YSM4w==
-Message-ID: <sashiko-outbox-252269@kernel.org>
+	b=ccfVEDSR3HO+zKTzMxH4y+xcUvtFj9Tx4T933GpUah5rOfyfZHe5hKCk3+xbTqxe+
+	 Pyv5wt5vdwlte6COPcMARJQ9vXH+EOaEZ9JYN5ooi7EANOiCim1wXLb6paywwCt3UZ
+	 /BtwvPYNLf/l6bdaLWpZ6iMYS47t0PLB9bYXZO6sUKZOi9n2tGWqv49xr7H6gFgzLw
+	 OX5ZqoDLA1wOZtAtU/K8uuwgkW1E8C1L29pEDr10+Z+i7pjIN9Cu+AEzyeWTHViVVz
+	 aRSPjW+PNxLMG4vdgw/26OtsNK/gK1cDKorw07I7TtM2zNiSVH/Ptgb6SulG4fYXdh
+	 02wiaM/QzeuHQ==
+Message-ID: <sashiko-outbox-252286@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2 3/3] net: multicast: account device records
- created by sockets to memcg
+Subject: Re: [PATCH v2 1/3] mm: move MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yingjie Wang" <x-professor@outlook.com>
-Cc: "David Ahern" <dsahern@kernel.org>, "Ido Schimmel" <idosch@nvidia.com>, "David
- S. Miller" <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de
- Bruijn" <willemb@google.com>, "Simon Horman" <horms@kernel.org>, "Binbin
- Deng" <18983559317@163.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>,
- =?utf-8?b?bGludXgtbW1Aa3ZhY2sub3Jn?= <linux-mm@kvack.org>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261205081925.2230129-1-x-professor@outlook.com>
-References: <20261205081856.2229881-1-x-professor@outlook.com>
- <20261205081925.2230129-1-x-professor@outlook.com>
+To: "Muchun Song" <songmuchun@bytedance.com>, "Oscar Salvador" <osalvador@suse.de>, "David
+ Hildenbrand" <david@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "Muchun Song" <muchun.song@linux.dev>, "Liam R . Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Miaohe Lin" <linmiaohe@huawei.com>, "Naoya
+ Horiguchi" <nao.horiguchi@gmail.com>, "Lance Yang" <lance.yang@linux.dev>, "Qi
+ Zheng" <qi.zheng@linux.dev>, linux-mm@kvack.org, "Huacai Chen" <chenhuacai@kernel.org>
+In-Reply-To: <20261206081324.8274-2-songmuchun@bytedance.com>
+References: <20261206081324.8274-1-songmuchun@bytedance.com>
+ <20261206081324.8274-2-songmuchun@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 08:19:35 +0000
+Date: Sun, 06 Dec 2026 08:35:26 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: BCB7EC0005
 X-Rspam-User:
-X-Rspamd-Queue-Id: 190A320004
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 7rem78x3rhfru6rk68hbibcgmqd4cgdc
+X-Stat-Signature: z5yb4b8ki4rkgwnuk5jcgkzizg14ywni
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	TVD_PH_BODY_ACCOUNTS_PRE autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796545177-326814
-X-HE-Meta: U2FsdGVkX1/0Ht2pmoG1g+BE/r9J4rW7Jo4g8VSv4tCT3F6Lp28y/UZuVQ578PPcR62HR+vzw2J254BATfR00uGr8YNG0AIaPMpIsXAevoDHpdY4+D6ePPt4d6F9P7Cn3NrjaXVg+6oEcl1eHTFjxEa7SuqVwVzfCy/R5oOCbj4J/nnL02nwxKGHCmXk9QE8y2lDDSH+w8og/p2LKYdKyljPI3lgGHdCW7rlBNu61bstc8y2svY/155tyfMCorjXSL4JgRiRBpJ6OIG8p7pBBBJmo3r4gsHjSAJLTmfX45ldyKeOKdRcZnQyVzPUstVGkBy/AaaAngTysZXuSVFN+him0gKvPWQzBtiFAucelIO+H0NVkRjIwdQCFEJeN2VahcQOwxnmAmM13HC9GJdz0OBG5HN1yzgLlz0g+5CqTfBicy4t0FkWOH/JHkiy5lkGxRXLQi70WU0xdyxqL0F6W/AynACBJgsqtbfgRlAce+nR4qnyCJ1ado1tdBa4wzp1OO1s9AflsTVIuU2E8/2tNydWcSO7HoL7dxjp4qcL9G+A+Xh+7lhA+8nlJji2/C2lrx0n8bnYo4ktgUzUqMdzP/M38dKA34qc7ymKvEYODhDjedATsvLwtU5K1YnWIFaCBaQAw4oWA2nigGf2vI1k/xGP/vDTzCp5rSdN+V2e0RQEjLyAwuAniZbf2aOOPpFxEIzhezi55BD+V77kH9E+iU2BoEgK9dTmk8xeny0ufleGH3FiXwhOcfB7XiD+6E0q3ccRgT1tjvdJ7TzDbrCnEXWNO8WZF05IfKnYMf3j5a7yIskqc1p1o/Eg4nzCSfIZVUi/YYhYxpfQXndJ7SWohaA/cKgx0/5UYEVKcTZouk63Ja6HZastJLAQBHDcY7Gx3QWP9xsIimu91bp0RZm74YhEUNTyJ8fxpF5I3YB8RbxEO+AAtgdMoapmEj4SaAZux+BQodOMn66O8YFSdff
- Spthdaw/
- BpFFf5/AH6hwVy8NIZxyIvKVWgJdRBzZ9a1uEJTG457czLhVAlVttdo/MYrZ8/1yea1Sn/9bmmAZ00CG/oFzBPTrFGt4P1Q0x2Tr6smMOHhyj+YZD69PBr8mkhlbCJUrmoQ98jSbhO/67ZwcSmkqRajNUvQkLqbou2LHA3Gu87Adm1ayN4q7IrpYU+7mhuKZCZWBMahuamB3Tnh8xEjImvs2PMXVYhkqmY6x8UYGp4xXcBcVByUb9ZFqURZ0AXH3ve6lrVOxqb+iy/QhVV37xSEH0dC48a0m2DDuCf0Qcy/9r6yQ0F2UArqP7icpMrqsjuSeRkbQkqLmhacMLVEjuyue9DN/paU28uj/U6HKC+/wCg6XBv7wflCYdXRJ5rvny97m80JQYctwhyj65e53C5oEtrOhqu4/1Z+8ve7Tzzea+OvfHD3Pp0CprjNUc8GqME3PUr/k1+YW5sFjHZVCxC+YtK12xXLxuq1L/wYa2mbYjkIWW0rZpH7zgRl1w11MqUvT6WNBPYFBwNrcLmZJgTyH0g2yw28X/fT1igsDDH0XphrBG8m7eMIyGTc+LjNhZHTxt9OSdTlf0H1+MO4u1wPJFBZ0MFyas/vRnuDxWtS837YKBVfaPX8JtaToAUawwTVDP0jL4owOT6pPIbZ3TMjaRfNxz17sQnc+BzSBDQiZCOd9La7t2M4evakcKM8909nQShduLiv7E9RbjulFENeuwz3SzrthKmWS0Tw6AJvbQGZ83bZ1i5DT8+3Vk/9pOazI4KHFDurcXGMDrNZUtoKqiYXGtOJdm1J0rGxPmhnt6U65jn51zFL7mLRgxwMLyfIe68Lx1B3QcTXkaEql1WH3nfFzQr5rune61orBaFPUYZRGyARtVtK+hyMx4X39R42oYz8EYVgS72yI=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796546128-127104
+X-HE-Meta: U2FsdGVkX1+YYUmnkKlPAvN3myrC2+02yJjaJgluGaeri1/Bbi+AaAV5MxiYn3afTDLgn6c4bB0aIwNkUyJQfh3XzPHTATqPSzI6H/n0zbsyhh9KE6c17A8bofEmSNc3zYKbzV7EPhKP5aqtzs2l0AGEl+BgJ3fj0DMd2wj9occLHudI2v/kRNdOyTWhy6hNiSbqoOCCa8wgJabFPmOe7lecu1aZnROlfFoQ9KNvFUAwPLUZyO0jPmifXNiEaygpnipXbylqVDS1/L1c9prvK86DthxauGxN9b6PyUu0O/rFQi5YZLP7/2nm3XqGVr2XkwB5d1ECdr1QXKwVj/a5NNNrkn5y2JzEa3SnzyLiAYRYKBYMLizP0Yzg0CEClQEE/jJDMR5p3v7UcCkBUKUmSkGJg37qokznCnsadQ57KHLsFqkOUMdsEcIQUx+Xe3n6rsUcij2+Kw7gCc2yOh8CkJwhAB8RY+9oBKfuGlByXX1YzaD90Ba40zJpNDcuQMASbB+2KQJw8XdytPXZsMvOoIvBGOzLIypRcMbRvS/i74QAlQ915HukJGaQRnNPseHIrEy5GaMNxbyUfy3NldWxPHDvWOGgNYhmCIAAzjOyBO72XMGZoJSrCPQcCm6Uk+H30nJCYua9SCzU345CVnXiPZL8XPz/E82UQal5r/glYIdyGX8KNrudD0tLY23m/T2t83QV34/FM2nUqWvnvNCC70B0Vr4r2pHFIkLec1W1Z9DXdcXGEF9wO5bNy+82A8v2N79ejLA0/DmmaiXhXToMIapclzROMZ2wQHur3ieohXD+5mvsr4SZSgOo3wIhDXPrk7hgeFZbRhjS2Nq+7agWL/dbaxZvEedEQleTGfMz6d1/anZfltDTJDRXRxKTrjD6xVtjz68ZBoH2Irly71mei9vnSY0fDstXQnNxeEd25rQelmmnUHFvS0fUTA4O09MhAia0AhvYZhP+e6fDuts
+ yDQM3RG6
+ DjqWS1bVF3VgRLqSAiQKVVh28RFLd2+LyTW538f3vm6Xx7rgjYILvFNweX4NvJ6A7bMbRPh3PoOKO0isg/+U5RqUSXysxi4aqFIrbKYFBQm3zWeTV6JlmqjrfXafGwc3dmjzIBPgJYnTe1eL92rQ8qoVLsFHGVtffdnfyFc5H4B1lx3eubqcsKCaLfyRJhLXjxINaiYaQX75MEuRP67mL3iiXLe7pt1a4rvQAjdwZIjv9XdcsnsArEGyXOWWqDkJvgBGRbu0iRkZuRRrythFXvhTh7FCW74EO7D1RjeSBNaftlhgaMqUtYOO8FZh4a+qurXz1fMsf6+yKpG4IHbbKjtMtNJ6kgDeoLZGZFuNHgeS0w2oCFI8SV6m4/yG7Rjk6zpIULbqBI4VzDglFwjZPKq+9HZnZygitpWoJn5VOhlm4exJmztzXqCV9tc3skv1LJltZaDCNhLsfoSkKR4JziHRcGG2pL57uuHBsrTzyBd0BclOYIDOBmOqtHiC0C6c87ZcjhxqB22Khg8g65+r9jrx8BFIjExE9U+VDPwfGkow1pDwY8jjDo9xJdFS7N7LKl0QQUVb8gOjrD5dYfdyLPH5teRDJy7MfR9WVRyL/WVHo7ZVeVCbV3GxDHg/npwC+JVm5y4G+hhyzPMU/4CivCN9aU0y6CDEK1lk+w5Yy51iKimW8JZlmW4bQA1K76keYW2Crb23EcwkYyFIxtA/RpZw2Zrf/ol/ZHZYiHvcojikpOGf3o8hPyjClfdf0T5iKn1zALj0uKZ+lkWivlIWTcMVcP4U51omlboBxgVDE2fwZGafoANnr/ySLA6nNTJCB2Jvf8z9DoQmaDN+g/Hd6OZOuox8/lq4fSmlSKHg4kb6IbysjVdi4HiYZ4YeMrVr3iyB5P8AyRqj39T30z7WM1SM3THHf6ZAGfH8yS/eIfoBOCq6EuHvGSDGZJw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,170 +98,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] net: igmp: GFP_ATOMIC | __GFP_ACCOUNT force-charges past
-  memory.max
-- [High] net: multicast: GFP_KERNEL_ACCOUNT tombstones trigger memcg OOM
-  on close/exit
-- [Medium] net: multicast: sf_setstate() charges memcg on non-socket
-  group joins
-- [Medium] net: multicast: blocking memcg charge loops stall rtnl_lock
-  and mc_lock
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: unused vmemmap-optimization.h include remains in
+  arch/riscv/mm/init.c
 --
 
-commit 5c15b2b8f2430c6138cc500d32bf6bfa76cf5b05
-Author: Yingjie Wang <x-professor@outlook.com>
+commit 777766be15729c82e8bc1a4cd01cf53ddb061517
+Author: Muchun Song <muchun.song@linux.dev>
 
-net: multicast: account device records created by sockets to memcg
+mm: move MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h
 
-This commit charges IPv4 and IPv6 multicast device group records, source
-entries, and deleted-record tombstones created by socket operations to the
-caller's memory cgroup, and makes ____ip_mc_inc_group() return an error so
-IPv4 socket joins fail with -ENOBUFS on allocation failure.
+This commit moves MAX_FOLIO_VMEMMAP_ALIGN from vmemmap-optimization.h to
+mmzone.h, gates it on compound_info_has_mask(), and drops the
+vmemmap-optimization.h include from arch/loongarch/include/asm/pgtable.h.
 
-> diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-> index 1ed7192e7cd6f..eb48c940397a3 100644
-> --- a/net/ipv4/igmp.c
-> +++ b/net/ipv4/igmp.c
-[ ... ]
-> @@ -2062,7 +2061,9 @@ static int ip_mc_del1_src(struct ip_mc_list *pmc, i=
-nt sfmode,
->  #ifdef CONFIG_IP_MULTICAST
->  		if (psf->sf_oldin &&
->  		    !IGMP_V1_SEEN(in_dev) && !IGMP_V2_SEEN(in_dev)) {
-> -			struct ip_sf_list *dpsf =3D kmalloc_obj(*dpsf, GFP_ATOMIC);
-> +			struct ip_sf_list *dpsf;
-> +
-> +			dpsf =3D kmalloc_obj(*dpsf, GFP_ATOMIC | __GFP_ACCOUNT);
+> diff --git a/arch/loongarch/include/asm/pgtable.h b/arch/loongarch/includ=
+e/asm/pgtable.h
+> index f876031351319..cf29a4c8ac593 100644
+> --- a/arch/loongarch/include/asm/pgtable.h
+> +++ b/arch/loongarch/include/asm/pgtable.h
+> @@ -72,7 +72,6 @@
 > =20
->  			if (dpsf) {
->  				*dpsf =3D *psf;
+>  #include <linux/mm_types.h>
+>  #include <linux/mmzone.h>
+> -#include <linux/vmemmap-optimization.h>
+>  #include <asm/fixmap.h>
+>  #include <asm/sparsemem.h>
 
-[Severity: High]
-Can GFP_ATOMIC | __GFP_ACCOUNT here (and in ip_mc_add1_src() and
-sf_setstate()) allow an unprivileged task to force-charge unbounded
-struct ip_sf_list records past memory.max?
+[Severity: Low]
+Should #include <linux/vmemmap-optimization.h> also be dropped from
+arch/riscv/mm/init.c?
 
-Because GFP_ATOMIC includes __GFP_HIGH, try_charge_memcg() skips reclaim
-and OOM and unconditionally force-charges past memory.max without failing.
-In ip_mc_source(), once psl is allocated on the first IP_BLOCK_SOURCE,
-alternating IP_UNBLOCK_SOURCE and IP_BLOCK_SOURCE for distinct sources
-reuses psl in place with zero blocking GFP_KERNEL_ACCOUNT allocations.
-
-Each IP_UNBLOCK_SOURCE appends a force-charged dpsf to pmc->tomb and
-postpones in_dev->mr_ifc_timer via igmp_ifc_start_timer(), preventing
-pmc->tomb from draining while the loop runs.  This defeats memory.max
-isolation and contradicts the commit message claim that unchargeable
-deleted records are not created.
-
-Using GFP_NOWAIT | __GFP_ACCOUNT (without __GFP_HIGH) for the optional
-tombstones in ip_mc_del1_src() and sf_setstate(), and either
-GFP_NOWAIT | __GFP_ACCOUNT or preallocation outside pmc->lock for
-ip_mc_add1_src(), would let try_charge_memcg() fail at memory.max.
-
-[ ... ]
-
-> @@ -2923,7 +2929,9 @@ void ip_mc_drop_socket(struct sock *sk)
->  		in_dev =3D inetdev_by_index(net, iml->multi.imr_ifindex);
->  		(void) ip_mc_leave_src(sk, iml, in_dev);
->  		if (in_dev)
-> -			ip_mc_dec_group(in_dev, iml->multi.imr_multiaddr.s_addr);
-> +			__ip_mc_dec_group(in_dev,
-> +					  iml->multi.imr_multiaddr.s_addr,
-> +					  GFP_KERNEL_ACCOUNT);
->  		/* decrease mem now to avoid the memleak warning */
->  		atomic_sub(sizeof(*iml), &sk->sk_omem_alloc);
->  		kfree_rcu(iml, rcu);
-
-[Severity: High]
-Will passing plain GFP_KERNEL_ACCOUNT for optional deleted-group tombstones
-on socket teardown trigger spurious memcg OOM kills of sibling processes
-and O(N) reclaim storms under rtnl_lock()?
-
-The same applies to ip_mc_leave_group() and IPv6 __ipv6_sock_mc_drop(),
-ip6_mc_del1_src(), and sf_setstate().  Old membership and group records
-are freed via kfree_rcu(), so their slab charges stay accounted while
-synchronous tombstone allocations push the cgroup over memory.max.
-
-In do_exit(), exit_mm() clears current->mm before exit_files() closes
-sockets, while current->objcg remains set until cgroup_task_exit().
-Because task_will_free_mem(current) returns false without current->mm,
-try_charge_memcg() calls mem_cgroup_oom() and kills a surviving sibling.
-
-Since these callers ignore NULL and continue iterating, every remaining
-group or source repeats direct reclaim and OOM while holding rtnl_lock()
-or idev->mc_lock.  Using GFP_NOWAIT | __GFP_ACCOUNT (or adding
-__GFP_NORETRY) for best-effort tombstones avoids OOM kills on teardown.
-
-> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-> index a9f2e474fad05..be648c768ecb5 100644
-> --- a/net/ipv6/mcast.c
-> +++ b/net/ipv6/mcast.c
-[ ... ]
-> @@ -275,7 +276,8 @@ static void __ipv6_sock_mc_drop(struct sock *sk, stru=
-ct ipv6_mc_socklist *mc_lst
->  		ip6_mc_leave_src(sk, mc_lst, idev);
-> =20
->  		if (idev) {
-> -			__ipv6_dev_mc_dec(idev, &mc_lst->addr);
-> +			__ipv6_dev_mc_dec(idev, &mc_lst->addr,
-> +					  GFP_KERNEL_ACCOUNT);
->  			in6_dev_put(idev);
->  		}
-
-[Severity: Medium]
-Could blocking GFP_KERNEL_ACCOUNT charges in teardown loops stall
-idev->mc_lock and global rtnl_lock() for seconds when a cgroup exceeds
-memory.high?
-
-Once a single syscall accumulates more than MEMCG_CHARGE_BATCH (64 pages)
-in current->memcg_nr_pages_over_high, try_charge_memcg() synchronously
-calls __mem_cgroup_handle_over_high() on blocking allocations, reclaiming
-and sleeping up to 2 seconds while holding the caller's lock.
-
-Under default sysctls, closing one IPv6 socket with ~2,000 joined groups
-loops through __ipv6_sock_mc_drop() -> mld_add_delrec() and sleeps under
-idev->mc_lock, blocking rtnl_lock() holders in ipv6_mc_down() or
-ipv6_mc_destroy_dev().
-
-The same happens directly under global rtnl_lock() in ip_mc_drop_socket()
-(for example via close_range() across sockets) and ip_mc_leave_group().
-Using GFP_NOWAIT | __GFP_ACCOUNT for these best-effort tombstones defers
-memory.high throttling to return to userspace after locks are released.
-
-[ ... ]
-
-> @@ -2566,7 +2573,7 @@ static int sf_setstate(struct ifmcaddr6 *pmc)
->  				    &psf->sf_addr))
->  					break;
->  			if (!dpsf) {
-> -				dpsf =3D kmalloc_obj(*dpsf);
-> +				dpsf =3D kmalloc_obj(*dpsf, GFP_KERNEL_ACCOUNT);
->  				if (!dpsf)
->  					continue;
->  				*dpsf =3D *psf;
-
-[Severity: Medium]
-Does hardcoding GFP_KERNEL_ACCOUNT in sf_setstate() (and
-GFP_ATOMIC | __GFP_ACCOUNT in IPv4 sf_setstate()) charge non-socket
-multicast joins to the caller's memcg?
-
-When a non-socket caller such as addrconf or ndisc calls
-ipv6_dev_mc_inc() -> __ipv6_dev_mc_inc() for a group that already has
-socket MCAST_EXCLUDE source filters, __ipv6_dev_mc_inc() calls
-ip6_mc_add_src() without forwarding gfp, which reaches sf_setstate().
-
-The same happens in IPv4 via ____ip_mc_inc_group() -> ip_mc_add_src() ->
-sf_setstate().  This can trigger memcg reclaim, OOM, or forced charges in
-an unrelated task's cgroup, contradicting the stated policy that
-non-socket joins remain uncharged.
-
-Forwarding the caller's gfp (or whether __GFP_ACCOUNT is set) from
-__ipv6_dev_mc_inc() and ____ip_mc_inc_group() through ip6_mc_add_src() and
-ip_mc_add_src() into sf_setstate() would keep non-socket joins uncharged.
+Commit d3a699634c2a ("mm/sparse-vmemmap: move vmemmap optimization helpers
+to a public header") added it solely for MAX_FOLIO_VMEMMAP_ALIGN in
+VMEMMAP_ADDR_ALIGN.  No other symbol from vmemmap-optimization.h is used
+there, and linux/mmzone.h is already included via linux/mm.h.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205081856.2229=
-881-1-x-professor@outlook.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206081324.8274=
+-1-songmuchun@bytedance.com?part=3D1
 
