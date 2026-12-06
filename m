@@ -1,128 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D44D606A681
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 12:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7E7C606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 13:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2/dthvA
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QC9iHwyb
 Received: by kanga.kvack.org (Postfix)
-	id 50CA56B00EF; Sun,  6 Dec 2026 07:35:00 -0500 (EST)
+	id 2EED86B00EF; Sun,  6 Dec 2026 08:30:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4BD8C6B05B1; Sun,  6 Dec 2026 07:35:00 -0500 (EST)
+	id 2C5F26B05B1; Sun,  6 Dec 2026 08:30:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3AC1D6B05B2; Sun,  6 Dec 2026 07:35:00 -0500 (EST)
+	id 203676B05B2; Sun,  6 Dec 2026 08:30:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 17B236B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 07:35:00 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 95A2FA8420
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 12:34:59 +0000 (UTC)
-X-FDA: 85513502718.01.0C09622
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 83FD64000F
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 12:34:57 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c2/dthvA";
-	spf=pass (imf27.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B7D7C6B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 08:30:09 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 488751A0733
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 13:30:09 +0000 (UTC)
+X-FDA: 85513641738.17.9FF2232
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 6364F18000F
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 13:30:03 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=QC9iHwyb;
+	spf=pass (imf16.hostedemail.com: domain of wsw9603@163.com designates 220.197.31.5 as permitted sender) smtp.mailfrom=wsw9603@163.com;
+	dmarc=pass (policy=none) header.from=163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796560497;
-	b=xH37EPi3vv3DQjOJkkpGBf75DSsWa+za93rwnIdpOvpUszi3Y6vK9ItcylJyKAnndj6oAN
-	5DmjivumMx66Z7K0XR5VkHqijtr0Yv8T1YAsCXgXjQ9q7h1dk2sWEKnk1EcpCrmpmrKmTh
-	yEt1eyFNtRSU5WgIMZKxcInJYRXavMI=
+	t=1796563807;
+	b=2vybXchNDRCqJhkLUdZ+gdBAEjD5YSn09XLzYAhD9xBUpYGOMmCk91iDdNmdQiQJncpmwn
+	x4hozEHZMhNnCigDxNnp2lENzXqsBdZc1Y1EWkjx0IHKD3/5QPUXPq53TzvlYXOCE8gIk4
+	DOym1fK3OCPLIuZtcPf+4lvCvk3Oas0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796560497;
+	s=arc-20220608; t=1796563807;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9QJo2/tnkUN1m1e2iKHsrRQtoaQLvPuCS7H4isUOE1c=;
-	b=4GT8wKq47ALTc/aXJWl0DdNyT92nEAyq5IhCP8bnycH61hD5uacK1x9Zyklf1hmgmZkN8e
-	GRXByShb/M0D4etymYYd3xkIe3I6vkj3z88YzgCqt9qToIwCi2Yzv06ZOtKNMazB697Via
-	Ky05mK1AQSQwfZak//ZWutsGRQVxvis=
+	bh=sX7Lc8b4FVs/YpRnEeg35cPAVZWLBU/KsnkrOShW8XE=;
+	b=FFCHAcay6TfFNbZE2FBLy0PTNEnIonHA76MF0KW9zemzzcBjhJxZV+BHEXAf/l433Fg4x2
+	iIc7BPxO3HGkf2zKGTQyylg0gEg11Otv9XFk11QPHRJy+2cbUgp9WK12oIxqPuKi0IrS3N
+	pQ6BihYTUlSU1rQB+b+dbaBA7V7SN2U=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c2/dthvA";
-	spf=pass (imf27.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 759DB4139F;
-	Sun,  6 Dec 2026 12:34:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1F9D1F0093B;
-	Sun,  6 Dec 2026 12:34:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796560496;
-	bh=9QJo2/tnkUN1m1e2iKHsrRQtoaQLvPuCS7H4isUOE1c=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=c2/dthvATR+LsoetZyhdk+IjsKfHLkCdaGYc+iK7Cye65+Adhms5TOZVlWLix5w+g
-	 pjtBGbVNFmiz9qAkXdqXAE3Nv+KqKJyVBGy6ubSvbM1NvuIUR1lIX/kev67dR8HIen
-	 VwfPUkpMjQINrXG73u121li15PnCc8dQUoUoLxVZWC9ucFG72ecI8jGhskvsp8hD12
-	 LP1rv0KLWObFzFp7d2vykmb+lFiYHZWWo4CDwv03D/CN4Ees7Vo9v1/wd7iBwSehu4
-	 rbtWXwLyk3I4iuogBeXc1JBZI0H331qtvrm8JNmv00wuXyZgNRnAdQsHA608aVTbeB
-	 aF2FvNfdl+wyg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 30DD9780043;
-	Sun,  6 Dec 2026 07:34:55 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sun, 06 Dec 2026 07:34:55 -0500
-X-ME-Sender: <xms:blYVax81kWz4fPKyPUIiuUmit09aJT05C7xINVwwksuReWUUXiVjMQ>
-    <xme:blYVawhMsGVvDq93z8HUqBzKaP6SnDaokEAcdyKbppMbkxjMdY6EeS7RTNtLySyaj
-    aBWFJ9iMqyfVZ9eDk6j1HiGmheWrS6ETPjYICBQR7FdNgL6cOqUeRvN>
-X-ME-Proxy-Cause: dmFkZTGw10cBVCgDY1aAcdJ7FC4KC1X7/3X9Y/O0magmqJzvFjA6Nn2NUvkno9AAgnzu2j
-    qcZDRZ9mKTbhYbJ4PnzsONtNwdDcdHsL6OI3Xb3SHdSu4/GB7tR3JRFlKf+L0SnCGrVQlS
-    HGOq50WaDsKxIyUq0cAqs8OFuXFJSU26ri0l0PRNjzIqv6luTXnH3ua5zYi2Ih07Q6tst2
-    AewQFg6SfHIRTtdTZ80zh3OHtI19XMokB0mk94JVG1rfu72set/8LsBWSmP0cVxlk+ZCok
-    NkiVR3fMQx3Z5zG22c0RK6i5MAXLpS4WrrEsTh1At83K0QvH6GLjIMwtADMiQzcwVWJiW8
-    DDBcYpo6+qtSg34C9XUgazlckCEo/dqf1/CeuaHNsC/BJLuXHGgJI+Ntr7JDvIOFbLT7DY
-    mUBhBO2r0kX1OOns1pl23T+nFN5Nsj/g3gQn5mqC1kRCx5oUBiR+LRkP/Sf8kP9zr1CAtU
-    YQgng6XDF9ZMgHiiiI0suAUPa5SntTvrkyvQ5NZujFbJk4g9PnDy/n80Oto1Xwq2sPT6Bj
-    QBY+Nob+F/IOhK6EgJL3TLMADqcJpz5sOwBMn4Hk0fRJ7dZqqP610m5blSHGRdgYDoSV9G
-    wQU7QQaQHUknyI63VEh5zkb1dkCgNgbgqSYgnDW+a/485j/cTmpH1c2sC4bg
-X-ME-Proxy: <xmx:b1YVa8GwpQZXOe0075IArmfYwHDWtD5KZIRuMkrz6SjaTEWdF78Tkg>
-    <xmx:b1YVa4JTBo2CpGLs465zppG0enoMehyAm0ZS8Y06GvXEgLIdIv72MQ>
-    <xmx:b1YVa45jA7SSr3IPUxfNIQHJW8LbZwFpjttDD836PmM9CdRV1jqWgQ>
-    <xmx:b1YVaxknkMkUEe7sC9kP73hV9VPn6yTXvaAeiPpbGnWbmaQnv_zhLQ>
-    <xmx:b1YVa9SxK1SJ9YNx6vSycgJcCRg6Zndp8lxOlMaA85AxucZYZ2zxRiZp>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id BAD0DF60088; Sun,  6 Dec 2026 07:34:54 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	imf16.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=QC9iHwyb;
+	spf=pass (imf16.hostedemail.com: domain of wsw9603@163.com designates 220.197.31.5 as permitted sender) smtp.mailfrom=wsw9603@163.com;
+	dmarc=pass (policy=none) header.from=163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=sX7Lc8b4FVs/YpRnEeg35cPAVZWLBU/KsnkrOShW8XE=;
+	b=QC9iHwybEwFa/plRWpb3u6hfrOzzNnYBwAoM1msvjB40HtIbD3cmtn6n1XkeuY
+	WjTPJkKAVqxn8gP0jK/yNh9XBpmLGSOkrl/2n2UE4suhFx1DNxZmkEfm+df5jo/P
+	z+lKiP3r28pTpVmpClZVxkbq8Ppze+yNeVQSjiwZ81HAU=
+Received: from [IPV6:2408:820c:8f88:f630:87a1:4dd4:8f00:1aed] (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXc0zYxVrveMXMg--.48815S2;
+	Sun, 06 Dec 2026 21:29:24 +0800 (CST)
+Message-ID: <4d3ff8bd-227e-4fc6-8835-ecec4e9d6502@163.com>
+Date: Sun, 6 Dec 2026 21:29:23 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AOpDtXLsHCTR
-Date: Sun, 06 Dec 2026 07:34:34 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Oleg Nesterov" <oleg@redhat.com>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
- eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
- martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
- cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Message-Id: <1796557165.1.218.0@kernel.org>
-In-Reply-To: <axVANhbORkGcrITl@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <20261204233428.14861-9-mason@kernel.org> <axQsx5oQQZVvd39o@redhat.com>
- <axVANhbORkGcrITl@redhat.com>
-Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] mm/page_alloc: Move PF_MEMALLOC warning to nopage tag
+ in the slowpath
+To: Michal Hocko <mhocko@suse.com>
+Cc: vbabka@kernel.org, hannes@cmpxchg.org, surenb@google.com,
+ brendan.jackman@linux.dev, ziy@nvidia.com, akpm@linux-foundation.org,
+ chrisl@kernel.org, kasong@tencent.com, nphamcs@gmail.com,
+ baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
+ david@kernel.org, linux-mm@kvack.org
+References: <20261203142306.468748-1-wsw9603@163.com>
+ <20261203142306.468748-3-wsw9603@163.com> <axGlt4RCRwaRDND0@tiehlicka>
+ <6164d115-448b-4649-80f6-28480b123ac0@163.com> <axKIEH3vTwapq9Vg@tiehlicka>
+Content-Language: en-US
+From: wangwensheng <wsw9603@163.com>
+In-Reply-To: <axKIEH3vTwapq9Vg@tiehlicka>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCXXc0zYxVrveMXMg--.48815S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAryxCF1kuw4UZFWfCw4rZrb_yoW5Ww1xpF
+	WxJFyxAanFyF9akws2vw48WF98Kw48Gry5Gr9xWr15ZFnxZr1Ygr42ka1j9FyrCr1kJ3W0
+	vFW8ZwnrZ3WjvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEzuAUUUUUU=
+X-CM-SenderInfo: pzvzmliqt6il2tof0z/xtbC3RQGDmsVYzTklAAA3Y
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 6364F18000F
 X-Rspam-User:
-X-Rspamd-Queue-Id: 83FD64000F
-X-Rspamd-Server: rspam03
-X-Stat-Signature: mrgsmokcowi8xb7g3381xyogiamw46bc
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796560497-53801
-X-HE-Meta: U2FsdGVkX18Je/exUjJnSNa3pOi5Mw7cgtg9qzFEbQ3PR5Lqv0a+8KhbV6rtN34L/mGnGUKhzh9kaX1KRPcjBAozfoH7XQp5WqRL90cx1+k6T2jChFTIdW8lSyBuUWPBNvDCZ4HRsc93HjI02h53BY9X+fzXFjPdSyaU86vuFFuvnC7UtzvX4uVpKhKLxC85dsJY1XA12lcbqGzYiIEFWrh9Wf8kYyt3glW48JJj9jEIxWefQaPZZVGFeGFPClITaGcyZauFcP3SfIlJlav8Z8nhUP1K8iDRdue8yRAvO8+Zsw/mbke8ZBbjiAnb1SWHb5fhO5xes5jZD+lSMZ1Lka7eQIV5e3p++a4MtboDRfqdqzLs+b5JpNZeghOaQKr1UYnMwAj6nr/GMJT0t6t6WMIJIvnEv4ILmMtXoRevJlxNiY1BwCGcMpl/IQCWjm0+Qx0FNjx05fg98zdon+DFzUfwMlaVtwIGBSfwbeq6EUMFVFpPVQbxaB+DUEc0UeQxzq+dCT1K6c4+QGe3NiTSPnmGr8Aia96KyovGlXBRMymoEFwFzAz4kzU25el6pSf9in9CJ7OsJFTldtt2ZzWESiUkguLt1lFccN3Y1rBSwl9Agl2W9/nN9UQkCr+kTrcNXOa2iyvA/AOAmpGhGvIFZyTKBC62Ocz4dNN773AvDnA7Z7VpjvGpZ3Dc9d5Q7Nd3mQjpSuiLNXLdLQ9km5Ld2y5dA/Or7tBnQ2JYnTaywEnEPuH9e0dTvQrjL84cea/Khykr3KeaNLPK6T/RXm+Ng5muwWwTk61ihx3CzMacsbPi0uyDGr5Zz9D05lhbr/XfkvXNuDApnWCxEj9V2s0m+d/PnwdTsOrD94/ROgQcOcFvsZpVP2YzoLSHG0lejiqPMx6wrCC9pIzD1PYDqBF0fjvEv90hKVlUb2B/4fJHVo9L1mYJWaAzq3v1nS0VjjZfbIVke2p1CcZiMYBMiVh
- hCHTPpSG
- H3QCUwnQCXFDKKylwyPkmAYPJQWr52r35EUYw29Xf3cYTlK895RnmaJhTZeLjvN/lMh3PgIBi98tP26dmEDeT3cZhcNw567QWUOG/9QpuNsCI1bWMM9xhKd93ctjvR7GSB+5L2s8y9VOymaog7fgqHKrvjYABOQCnlhO8zfqb/I/kDxeK1ESyzb5ccF9ZQUEk7RLO7WuYEtjOgZJh9fabIgTdaySEL0l0ARamu20UeZGQjRtLCK91r9FX5qzVXPMoKmulVSq1T75cNVyCyTOWa92KscA01rt+kt5YoMfBDqTVVpkgpKLXy7+llZm14nnRcgzW3FdoEqMpv7k1Jad9TgtutKQ5PZanEmAxe+jZrk2bLHYpQG1VQOhyYN+xww4I4wi+vQT2MurlUcl+kLb6JswZlO+3lBoDbP8j2d1TNTaIIDvLwoNMwtGj0KpZtZRnhcqfVGbOcgt06IkvkCpVUfGEclDCQdwHSbTOfisL38ITmSbCMYthY4zTJzHxVewkffdkqogIcOPqvhFNd6EcZ8IZ9sPb/Jtm4t9A
+X-Stat-Signature: pmu8hmfiag6o7o7qgtpe16tkk67zfmom
+X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796563803-298361
+X-HE-Meta: U2FsdGVkX1/dJRjaBcpis8IErneP7CPKP7p50+hPTOF0LIHDbY0BFnRFWl4dw0Lm6jqdssgL5eKp2a62nwt658TdmpIOTXnl1QS1pAWgodVNdpsNUEkR8MfqUEkRJYmTEwoPf1wIQuRi+PKg+IjyLJFHbOx2XC8PC6jPCSy35pa4/ISj+dzv6dh6/i4i+OJjq4pKipMryeGk6mxHjN2FSsgJcoKEShCVWCjLSloQ3YTxnCBK745fogmsJOizbKxghh/u2FBDTFAq9Q4Ebw6xlO5TBK6v1XyGEUyWHtwUSrupchHlfIRxchF1JdAHsaUcGZKbiL/u6A5peSSa0PiiMh6wcPxabD+wN9Im2NZv2Z5vYuUzLKVrKos72Om0o9zqH48kDnv3hRM09Iv/ozrsLAVgezKAAnKaUfxC0Dzs4MB+qOYT8hOIv270+8/kpWf1XTjWD52PUmI4xbDWcGt2u1wOHdQiXqTdXyOoM8xmtAVL5HsY2C2hFiPM9bfmOPVfxwe4eueZneuPyq8O2+CBPC4kkTvWB6mwPRCg8KsA4AzP8rlR9Dl+c7uK5v+lHCrGZOm/3L/3KKe+sj2LG9NnK0tKJNA9qKZZ87ZNe1jtS9F8yksVl18osVwq6XBgO7JHJfgFy7rCn0i8vNW7THtGcNIcrnQkcIqUgK7VwNf2YF5p3oRXTxYdtMItzGaH0jWQGHIz5VaKvqgXUXCuYEcLktGZPKwr+dYw+5n5EkKqLssexDcWVhqpGs+4McbCBxzhE4EiG23WAEZuAeWkfb46b6cvTXis5/c0oTooZe+Lq6rs4uwm9pYNjovdrnPd3l9jPfhjYUlbA5LsHZf/Ektmz/gVZacSI37kMN87MYPHoYnn/HvLFqvFBLeWUA4C3OAputowXys8osCLMzPLPQCIU94XJxIvsYqUrEP/jnDcc3Q/7YiC7sMeYiZB3xEJVhqEEOcAjurfhRRuB/vr+MX
+ cU3+Jcdc
+ GB6Mxx3UyXKZB0awoFYgDA/llNWKgNELeFN2pdfZQzshnaactzkSn34gLWHdj8GmQFHhsUgvBlAsRuzbLOKH47SRQVPNGt9UXyp/MyYtP7HUH9R+ZxAatW/D0LGY08xjNwYNp2P2lENQw/zMydieVTeSFF923z9BcoDpW1AVZAq3KeHK2A5iruVjhYWn0R49Ab+J21Y2KY93qUKxfNWQVkfkM3ri4LmiKWerDUm8vfcqWbI7+ud4uBOWi7Lp7QP5W85FG8Fu3XMvFhR0/usEVtRljxVqg8v9z8STdSozg3xtlb0VMZWTucXxnz/TrruZXmPLb9i3n/F9U1cjcrpqr7t8L9faDHBjjayvvlLauuxGyYTRThS+iVSwVutC2+RXt2HLK9RGzmtmB0hp23uclknv7NyU5lQiTw3ByU0Gy+GJz7pfvIkIYPI5smzTfJIG3oTp6th6JoAcbWNK/vWYyxIXzui8QLb+9odvBSBIFw3TOJ5vQajo7ABKV5RSfvGaj/zmi8uEx1WhsOf24hyccnu6d35/XTpXFJlJyAUOQZhkBLN1JSbBnNTL00zV9sjkEBxpB2zIMNPJclrOkf4/pIdW692/PJWqoVlI7oYzEwXRniCrq3lH7Roh7uiCbp5riR/I1yKkympBNKqW7VvbPVPeTxz6PiNEF1nE0IwT70fw5hb0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,25 +103,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 6, 2026, at 6:00 AM, Oleg Nesterov wrote:
-> OK, this won't work if somebody increments signal->sigcnt, but probably
-> __put_task_struct() can check tsk == tsk->signal->group_leader before
-> put_signal_struct(). Still not sure...
 
-The last put_signal_struct() frees the leader, so others can hold a sigcnt
-too.  The end of free_task() becomes:
 
-	if (tsk != sig->group_leader)
-		free_task_struct(tsk);
-	put_signal_struct(sig);
+On 12/4/26 17:29, Michal Hocko wrote:
+> On Fri 04-12-26 09:42:55, wangwensheng wrote:
+>>
+>>
+>> On 12/4/26 01:24, Michal Hocko wrote:
+>>> On Thu 03-12-26 22:23:06, Wang Wensheng wrote:
+>>>> It is not uncommon to enter __alloc_pages_slowpath() with both
+>>>> PF_MEMALLOC and __GFP_NOFAIL set during memory reclaim. The original
+>>>> warning was placed where an allocation attempt had failed, intended to
+>>>> alert about a potential silent stall: with PF_MEMALLOC, direct reclaim
+>>>> cannot be performed, while __GFP_NOFAIL forces the allocation to keep
+>>>> retrying.
+>>>>
+>>>> Commit 903edea6c53f ("mm: warn about illegal __GFP_NOFAIL usage in
+>>>> a more appropriate location and manner") moved this warning to the
+>>>> very start of __alloc_pages_slowpath(), before any allocation attempt.
+>>>> This causes frequent false positives: PF_MEMALLOC allows allocations
+>>>> to ignore watermarks, and the fastpath only checks the low watermark,
+>>>> so the first allocation attempt inside the slowpath is likely to
+>>>> succeed.
+>>>
+>>> So essentially you are telling that we shouldn't warn if the allocation
+>>> just manages to succeeds because there are memory reserves available.
+>>> While the intention of the code is to catch the unsupported GFP_NOFAIL
+>>> use from the allocation context. See the difference?
+>>>
+>>
+>> Am I right to understand that __GFP_NOFAIL must not be used together with
+>> PF_MEMALLOC? In ext4, however, many memory allocation failures are hard to
+>> handle gracefully. Meanwhile, PF_MEMALLOC is set within the reclaim path and
+>> has no direct connection to ext4. This rule would therefore couple these two
+>> subsystems, which seems difficult to adhere to.
+> 
+> GFP_NOFAIL allocations from the memory reclaim context are simply
+> broken! There is no way to guanratee any forward progress while being
+> stuck in the page allocator which is blocking the reclaim. This is a
+> dead lock scenario. See?
 
-The bots tested this out and didn't find problems.
+OK, I understand now. Thanks for your patient explanation.
+> 
+>> Besides, it does not make sense to emit warnings when user workloads remain
+>> unaffected — I believe this should be a common understanding. Hence this
+>> warning needs to be addressed. Do you have any alternative suggestions for
+>> this scenario?
+> 
+> Yes, do not require NOFAIL allocation from the memory reclaim path.
+> Exactly what the warning tells you.
+> 
+>> For additional context: this issue occurs on an embedded system. We have
+>> very little free memory, the workload is stable with low memory usage
+>> fluctuation. The same workload ran for a long time without trouble on older
+>> kernels. On the new kernel, we only hit this warning rather than an OOM.
+> 
+> THis is not about how much memory there really is. This is about a wrong
+> memory allocation use. If the caller can handle allocation failure
+> gracefully it shouldn't use NOFAIL in the first place.
 
-The catch is that BPF programs can still reach the leader in the meantime, so
-its ->cgroups, ->exec_state and ->bpf_storage can't be left stale any more.
-With those fixed, it's shorter than this patch, bacct_add_tsk() doesn't need
-pid_alive(), and the pidfd, ptrace and cgroup selftests work as before, with
-KASAN.
-
--chris
 
