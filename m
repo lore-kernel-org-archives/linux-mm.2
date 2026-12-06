@@ -1,97 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0AE2606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B489D606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 02:04:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dhkJgx8C
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bO9FQr90
 Received: by kanga.kvack.org (Postfix)
-	id CADA66B00EF; Sat,  5 Dec 2026 20:57:31 -0500 (EST)
+	id 9AF496B00EF; Sat,  5 Dec 2026 21:04:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C85AB6B05B1; Sat,  5 Dec 2026 20:57:31 -0500 (EST)
+	id 95EFD6B05B1; Sat,  5 Dec 2026 21:04:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B9ABE6B05B2; Sat,  5 Dec 2026 20:57:31 -0500 (EST)
+	id 84D336B05B2; Sat,  5 Dec 2026 21:04:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 801856B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:57:31 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id EB26840797
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:57:29 +0000 (UTC)
-X-FDA: 85511896218.14.283C789
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 2ABDD140006
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:57:27 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=dhkJgx8C;
-	spf=pass (imf23.hostedemail.com: domain of rientjes@google.com designates 209.85.214.171 as permitted sender) smtp.mailfrom=rientjes@google.com;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3F3FE6B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 21:04:07 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 654E5140695
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:04:04 +0000 (UTC)
+X-FDA: 85511912808.18.97B3C2F
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 99C8740012
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:04:02 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=bO9FQr90;
+	spf=pass (imf07.hostedemail.com: domain of rientjes@google.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=rientjes@google.com;
 	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796522248;
-	b=fs7PzcOwDAcQt8zzetEP49LuUAXpeuUu1+Mz1g3UXq9ltlUbHBxCrv8+tRJszHaTV1WVxO
-	lDaDfcZhnXLgi/bqOqFJe01/SA9jJpoxM+aJcnC/0QDxPeVAeCzutiiu73sPYekc17VG0q
-	jpluxPOtjhFYG95hOQ7WCFizq1Jg6Nc=
+	t=1796522642;
+	b=uBsXWFZ3qNLq79B9sjhRqHlOXTh1aV/DsjS+wZEmfWvGN8k/X0Tzpk0/VeLycFa4BlUCiz
+	bsTB9XJCZJD6pqfgviLDrURzTDDSc3HyPYbQohGx6FV2eFgkM5JLd2lEEF/bCJMWj2oAXC
+	zvPDeDQZAFFuHARsPOakH0F2DqDoj78=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796522248;
+	s=arc-20220608; t=1796522642;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uJtzQLwMznkFbO8h//uKH5rnQd1WqADB6Fn45fK9e8E=;
-	b=Ns6Rx8BWygard+UUgs+4nw+5SdQAl6KJLgpmPIFhi+fyUGhU8wJcdeacfwZQjC3VTTMweQ
-	k3ezlt/mA73vRhOix0/3oZVed+w2ORHO6jUuQAfLHm2W+lZJHVkNHMMU47tUTQlmlVRWGP
-	hqYDAbD0MSCCpdTdRmu805vQhRRdtyc=
+	bh=s1coSBzLO6UdBd8wVQmSkby0Skhfi2qvMh32zXh5xLE=;
+	b=lek7xqNqJF4FcZhHf1hWlZU1f03UAQnSC1rY42ZFNxzpDBug7lhYBTDKI/0dcb6tuWStjd
+	r9yf2zLN36KrlI4CPbIwfNlp7z4xzkggkUHwb7RARPdNQGnrrZN6GFlnvnUR1zPZfJS3ZX
+	JvZdwS6i2gnxWXX3hILU+NwvCg0VH5E=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=dhkJgx8C;
-	spf=pass (imf23.hostedemail.com: domain of rientjes@google.com designates 209.85.214.171 as permitted sender) smtp.mailfrom=rientjes@google.com;
+	imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=bO9FQr90;
+	spf=pass (imf07.hostedemail.com: domain of rientjes@google.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=rientjes@google.com;
 	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0afdb97abso32565ad.1
-        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 17:57:27 -0800 (PST)
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f146d5607aso43315ad.0
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 18:04:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796522247; x=1797127047; darn=kvack.org;
+        d=google.com; s=20260707; t=1796522641; x=1797127441; darn=kvack.org;
         h=content-type:mime-version:references:message-id:in-reply-to:subject
          :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uJtzQLwMznkFbO8h//uKH5rnQd1WqADB6Fn45fK9e8E=;
-        b=dhkJgx8CDSSR+YJUyNUYvVznzwTwphx/L0473FvuFhfT2rsPnOomRjtuRiinPp3N9K
-         dOPVYb7ndIccS+zsV4/cqanwTyh297jGvGsU3I4ep/jpgPCdHwlo1e4akVlvKtPGxKLG
-         ctNg0vjnSoVY4TeANRyzzNonn6JcjgnY7c1HUjZrbteqmiR2gpAvkB4M4o9UxvlPRxEn
-         yMstnMONAGJwP8OeOZxcMjn7FeLp/hHzOb3b+BOuW9RF5YD2KZgBfe4vUl3YtuTVdNNY
-         2QTjhfmlTmXdbL5NateO03GEcmzdXFvRApnLIgMlI+5rAitsoaccio1SI0UZP6TDmHLM
-         11Xw==
+        bh=s1coSBzLO6UdBd8wVQmSkby0Skhfi2qvMh32zXh5xLE=;
+        b=bO9FQr908AC83KRp4KEjEjH/R/hZJwb7zEup+PYZQlBcZjhuyZl88ONTlfE30wL9zi
+         lqNVEF5w9YOpOYnHtpwgYhzpiRWfHEKmH9nxB2LtoH3cNwYt87iD5cc8MLf7m1XIP+pA
+         3p/bA76JPLmvwacW3uoaQeVMXAtR7kxrkeWBqSY8J7/xQqeS+DFy9UfPIq9YLzdncZbl
+         5OCK/M1rBSKTrPoiVosMHLAzLDCbmpPinhq4jWZzxexSEpHwU6oeo0JN0nE4aFEL/Ong
+         CrDLABrYSKIJX+maIfdql1wVxqeIfeRE/ytjB659/GQ8M/QKmvhvjEYu8yfhNC7CaywX
+         D7nQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796522247; x=1797127047;
+        d=1e100.net; s=20260707; t=1796522641; x=1797127441;
         h=content-type:mime-version:references:message-id:in-reply-to:subject
          :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uJtzQLwMznkFbO8h//uKH5rnQd1WqADB6Fn45fK9e8E=;
-        b=GCvutmRCfG47V4Dwl/s82vmzMU6I+2rY8Bin8PC+MfXdRa+EG/T6Rc5LsuNTXuMZ5T
-         kceBXhqeOw5cvYg/bz/F58y8jLEJZSUutRzi6W27C/NdOhK4OZ0ci4MX8XMEzvtrEqhJ
-         pHIcdQlWUnltkoXaSGmJPHOKG0IbE29hGZCT6RDFr6LNMEHjPWYeH7s7QPOTUa/PSrog
-         WJ8Km/0YxGhFlJnKD+YPVvlRMMwePClex/HB+iZEVnJwKDnhiY4sqtx3lHY7ClW1p0kz
-         O2bHTV3YUqHsithx3yJgjQ0txGzZCCEdxji9vHO5Seoqri0Pe1q7WoX6vP90pBmn0U4V
-         KmgQ==
-X-Forwarded-Encrypted: i=1; AL+hErFzZ1D5Lb9pgZT+vGFiwuiESM0XjeiyCmmQZir2qKhanX74SS7UEmRrcMbZkstwhwsBpWv+/2B09Q==@kvack.org
-X-Gm-Message-State: AB4q+uFnOgNNT3ZRaIkVxIdFLNak/Z775k087rE1RLh9FjqJ4pMsR14T
-	5YduBmXGwO34YHf9QR22li6spLwjX7e+crdDrKEqv+lDoErMvSaBwoFyrl5LvLSu3Q==
-X-Gm-Gg: AZFdTZcr9GvwjBqK4tnodeU/Wcv20sgT6dR5xHwp29Ib6HJqOHG4sY47yuzckS+vYWT
-	irjD3KJMRnMwdk7fFS3mktbSOW8jKkS0wwAv1uul8VAw2/UPBtOfSGFKihChiCTatfpV/fDtUQW
-	25F/d+lbrfIdgOPzB9L/BnypSUfRxu0q0+4s7C9/NhmqYjmLZR2iw+rB2KAOqjuY2iaPppP3ymR
-	68YQq6YfA4xrn0f9WIcmdcTiyoyKopidqRI0fvx2pH+0SeUi0kpVGqmYiTnU02I4xZo5gJfUMke
-	ahYBv0dQ3moI8VZFwKahuw6BqdDI2YXYxKxgLmA7XO6jVc+5cFJWl2PdRXah6v0D1qRwKjsLdVk
-	EmS0+piXEzFr0fEHWONciznT59ZZDTlQcQWu2f68nh4U5AJcYvhdZX860xruT9/X3tcAcj1pdEo
-	KDi98f9TWLun+szPkrbzVI9YTzACoVJXJ1txJkq5XFt9Un2ZnxHYeKt2RB2oRHxR/dp/zJ4+NgR
-	pJeh+OGE6vNmK5wl4acr9kaY+C5KMO659wQJ8Bz6emp8lJh00m8vQM2vTM8FwOtDkv1hC0a1aiO
-	NV3iu38ROJodb5vJK5pyVE3BF2z74GMyVLOjR2iGDE4QcdwRkN2xpd+eVQig05+c8uFoffLXx0K
-	Y7fnqde9vi3WvK7uzQWkBLkPfMLnnip+fprq+bcGn1aEDKOFICs18rXTjoFvHpDDF61fLoCtfnJ
-	O7YHDyF0ekeKet9O8/5TRy4iwIsRHoC05NdE8Z1UWuZg==
-X-Received: by 2002:a17:903:40c9:b0:2f0:a102:c16e with SMTP id d9443c01a7336-2f1f4d5b069mr1389365ad.18.1796522246305;
-        Sat, 05 Dec 2026 17:57:26 -0800 (PST)
+        bh=s1coSBzLO6UdBd8wVQmSkby0Skhfi2qvMh32zXh5xLE=;
+        b=Nyk5U+Jigj8okc6lnZV/i4cZo+eOa6/HeITZfoPc18dmooO1GMUYhe0NXdWPy7XP4n
+         vdXdSyHi42cwt3WES32D+SuIAd9KiFyVPs70UJfCog7HMryxO5PYKsIV63isil6rqtod
+         n05bQOjD6MOzGExEEJ+yec2Cna4/82WOZajvjzo4RJ0N4UyydIbidfz895o2pLazhi3O
+         9fKlapja87rVvX1WNi5KpjXnb103sw6CphE8ougaHLZwHghr4nyybLfrzgUs90uX0NHC
+         aXNhALC64kogWLHH41A2b4Re0opR7qkhhb1yRznSGDdz9mgUnidzkQHqiKoxLKV4Q+6R
+         kfPA==
+X-Forwarded-Encrypted: i=1; AL+hErGxL7CVsmMbACOOl8BYcN8GUplhJIsBBl1fn5qrNzj7918/2BCL+ctA+SgcrOb8WnFfDiVDCfgecQ==@kvack.org
+X-Gm-Message-State: AB4q+uGAibBuHcuL8rkOelPVb6GwLf2/Qpkxcn0D+ZjsZpgh4+L4i8bN
+	Ac1SwepsOG4KQsaMT5R9fSlGSieUITjzAa7/DAC9G7HVy1RInc/Hhp/kmn4IY2WcPQ==
+X-Gm-Gg: AZFdTZcFI1wSXSD61dTR6+bbyZYbYiA7R1lea0/Yi+ENcxkKh7UgZvR1npYmxMsn/Ja
+	sflNnPwZ+zm0Cz9kiFOccuQlNK5wUKEKGwinhb01KXRE4mN445AF5vLje9+Cth3oTPpBMnOTtTx
+	SHdrDz8p6W7lk3bywyNtc1lVYgTGNc5vIOvr5OP5sbbVfunmt6e3GlgDHBD9JEyR/RupQJ9ypbT
+	7FHeBCBcRnZXF1gShS65fAbUbhIMQut9yL5h8DekJ54aq2qEF3i+80lG16OZJzsRpBX5tKC7tH1
+	tYFnzqc5X/JpnYAgjAHnLAa9bj7kTrzTNcMXNAo9vYpIwywOT1Yfp1E2TO+8XiRj4I+e+rzcM2i
+	iZd5ptlSfOSTXBJe/YrnGMtIkvcJzZDmFMSGOf+kGiIYMxsaPhKIUXDOhKg1qM9uELzxD84Ketr
+	sQCLgUe/QbNTz2+HzzYAkeJx6DDyUJXduf8Px/uY52mrHJ4e+I6iuYbD23sh1MKaBw+GZZaWYY9
+	x1SPlsEwB7iofA/5BM7HccHQ7SeQfBNtq1nOxOLPulzLgG+bNn36MxDUq1t2UXK93GmW3A12aQF
+	Jog1powKoBStj8oa2bLXi3o8RAUeL5Jj1Ttiq5ZmfSKM7yvuFvqC+pHFYVLfswmag3A8SWzNOt5
+	xCRTGKTqRM6xCunvWgwZszQp4xDQYawA5rtEEJXHfDTzPn93eQmvI6Ga7vnFI6ImgwzNcrPBTQZ
+	oG1pnHBCnGMrnuxPFM7grDYpL+AlxotJdVZ8TVbyG3Mw==
+X-Received: by 2002:a17:903:2985:b0:2e7:e742:8bb5 with SMTP id d9443c01a7336-2f1f4d290f0mr1538035ad.14.1796522640440;
+        Sat, 05 Dec 2026 18:04:00 -0800 (PST)
 Received: from [2a00:79e0:2eb4:9:4af:b01b:ed89:6bed] ([2a00:79e0:2eb4:9:4af:b01b:ed89:6bed])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9c004sm16082956a91.17.2026.12.05.17.57.25
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123461bcbsm3424916a12.3.2026.12.05.18.03.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 17:57:25 -0800 (PST)
-Date: Sat, 5 Dec 2026 17:57:25 -0800 (PST)
+        Sat, 05 Dec 2026 18:03:59 -0800 (PST)
+Date: Sat, 5 Dec 2026 18:03:58 -0800 (PST)
 From: David Rientjes <rientjes@google.com>
 To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
 cc: Andrew Morton <akpm@linux-foundation.org>, 
@@ -104,26 +104,27 @@ cc: Andrew Morton <akpm@linux-foundation.org>,
     Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
     Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
     linux-kernel@vger.kernel.org
-Subject: Re: [patch v2 0/2] mm: kunit: complete the 2009 mm test suite
- trifecta
-In-Reply-To: <a851bc6d-2ccb-474d-b37e-37f2a88a1e4d@kernel.org>
-Message-ID: <114556d4-d622-b217-f572-32723b0e0f07@google.com>
-References: <20261129212551.1812084-1-rientjes@google.com> <a851bc6d-2ccb-474d-b37e-37f2a88a1e4d@kernel.org>
+Subject: Re: [patch v2 1/2] mm: page_alloc_kunit: add synthetic benchmark
+ for the page allocator
+In-Reply-To: <e385fb26-dc96-47b2-9032-a31074c40663@kernel.org>
+Message-ID: <29ac4aa2-ccef-5442-b3bd-5cfb314050b3@google.com>
+References: <20261129212551.1812084-1-rientjes@google.com> <20261129212551.1812084-2-rientjes@google.com> <e385fb26-dc96-47b2-9032-a31074c40663@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 2ABDD140006
+X-Rspamd-Queue-Id: 99C8740012
 X-Rspam-User:
-X-Stat-Signature: 3q6fwkch7zcpsrxt41tghqjjzo6rtqxk
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Stat-Signature: mjycs47sbfhbui8gnfdopkha6dkkirux
+X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796522247-557143
-X-HE-Meta: U2FsdGVkX1/7MRYjictKMNaAn1aHlDIeJAOeIHNIvkD0SrN325Z65Rqr8Q0VG34a4t7FOtSmEBkhcHDpmaxm1fWQ6TA+hiUn+iccabrEmNzDdxG2BdsvMcaXqNG7qVn6S0sEWXSOY/PV3WshJ5DXXQJvuUTI2GWohO9JfMKsJq5SDsheFzSClywb3JPfx6jAHqXZvN0oE5lkGbJULlvVwkmqDwARcEzD3J/4tHafh+XYEBCrSGY0MEPjZmGR315u8NITGRJuIFaSpuEtw3wpDT5PTv/HwwYBjau7D7r92b86ANsT1xfLUGHfE6f3ZIHAstYBegKFyoB+ulIjkfqKKGnS/J9rmoKjL2rae5cfJhFpLx6STqHUcDUJWgkfMrwv+NW4vtPITJNF0N4CucWHLmolMvfFZI7cqhHfn4oVdRbwcDPGtEWH/8CBm4xuY6XGPLvsZJ1ita1OLpUB/U6450UhvjaUwbwgz6DcsSg7sj4R0tMTr7tYtXH3bC55nnNrvQ3g6OqdNiZ5ZoWe+exUGlfNjgXzI264cZnuXT/eLzf67Y2mFPPYoaswy5w4yiX+DV97uU5hcTjGbuth5vvCUMmRoD2HHSo+N7v92h8ECyOqLjY70WckNfNEvqWwxrLw8DOQVpC3qS6GBOnNNjrTkSaniefRW4vxphF4gw7e56/3CKmBWQ0sS07Aig/DYJAwisxsgVZkzRbcOx0IwBGyqRG8mdDtGg1Sq30B2208ysTzE6a2+No4fSSWcObVve3i0JG0aViDHB7jyTbSTDq1Pb//beyCTv9FcXFEC78SELaXRKoV5pXqR9FeK6PT3kvvCeSr+8jf6WuCfAMr4i9LkhwES1pVtN1oBPF9x92SRcPai4UKfxsOZoX9IkS/QC9tbpZmgdvSb6vjMn4yFJrhdvNacOfPokjj4IKYUXNWLF2nHpc/s07E7rRWK6F0pe3AHKhYtBp7Ltg7spPC3kt
- Fz1ZKHFT
- ubD5pFmIa0EjbbP3j/IMBZZM4pX7agqtJs8ylCCexnAP8Ma2DoQDs2UDudt/NLy3esaySLqpC87hTYslaFTI5P/ZgU4a2zJC36WSNO3qsrpuwe9q7M7fw9BYaf/p6O9uYizEfFsi+qBkaOyl2V0x1CXwqDma4K05yA8q9GB8CzKcUU9Pk1Q+mMacsOTDLlsVzyHmMVWHSlgNbl+zuIBqsEwFvkEibrc6Fo0kJeU361kOktnZ2dsPqjnPZRvpoeOEY0bQr570yPZ92YBCzpEwWmzZzei3nirw2aI9PrAAUwG4AUydwFEPp7+MVW2YiLi+0r40AQP1RJFlQoWZl6h2+hPd49taQO2hDy5yfUZH/3C/4vmfolbyGxclpcRtmDPauBlN+XQ+gYO3rZkXSdY13IFmTJDk07/I63AnhaGYx6HJtEF8DAurZVEtM7r0XeV9SVYBm8oe0Jj8HqL996Autknw6HlwA8qoZ3pfCPByGmzk6OJJ4Fy1I99MJkAgXmL1JqX2p/gZlNeLoja5uRs/TYG+D019ABBR6/A+TSye/UdP3KZKoA0ukA5Ypdux/oDr9F+Agly5KzotsOxEqgKzE5U0NFA==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796522642-313818
+X-HE-Meta: U2FsdGVkX1/j15e4Sn3PTpQUqLMjZKCBBOcdxg9WH9syaBK2qYnvTVTB4Y1hrZxLNKFg1mRt1MGpo3/oqaNAnrh7p/i9tTxbp/xmVbMNfgncLk//EKMyMhXNe+9tevix4KBslgZNahd0mCeuALKyqKeZlhecPqJO8VF0rAXA9cHWaZDhrJnImhCgVvALtPIOhPgrsUX3qGu1H66NGl5dl2BVWixOD91FR/UH628pJXBqwYm82EUf3IIAI2V7s45KYvq3jZeWmm1MYdaIHBkgpOH72/5gHmrh5gjLg9QNIzm0WGflJF0QD5yk1LDiUa1t2orSrqNPpqmDVNTqhdnw0xr7YYybhbjtQZ+MA6sxW501Sr5cl33q5xgBtA21scVpRHiD+CcP6KEI805jfr0ydNfdzuCdAFjrmmBo6E1fCWYCP7HcNEdK8zTUBLQebDcM9C7Ir/ICjT5lFnGLsJB1s2eOxQ5xXOpmwWdr+VO980mgi+zgFMoqyU88tdP8fQB1KP/eJgVKyNfoppMVhVrj0oV3Olke0elMrYxn1+gbUhLJTqybs+I3lw5F1eWpghIth3BpzAT+BEVM6xvTH4fKUYzGyFXPo5jF0Y4zCKWEP0cFT66hsPQChuyG6y7suAgvMoGyD0Rx1Iw57De41oxxJzaYA2Jic6XYNQZ3aDRuKtCbyjzpdvg/Q815mWfFJKnVz5wnJa4pPBhwsJf6gh1AN0vJrWAj5vjdAKojL1w33uU7Mu++/Pwq39rIGUx+7FkisxOrHF4SJUcaso4WnLydkZoIKtJhfaCP4kda1MiHjDfPxHPRvzyLSt2llBytuJkk+WsapDCmEX2zUogy7GsFGBZaFxpkdxyqHtD4uaYtfZNNzA+6IZV5n9m72J2vqawocm2jTqcVoqxcAjEYGhbUN+5uKz1rMmurUpaDjrOVa+LQFr+AHvBFS9o3dcx73rzqqrk7IZKm0EyD28vWmWY
+ yxOJ3dXJ
+ a5I3UgjkZ2DQkJ5IZK0jK66REJTHcb2UIE6jJDqXPGNkbOmhpybnLyCBMFoZB/SjpQVZA2s87aXTzk9/9ISAzvgfH8g5yz+fHlPJbx3qb97Z5nTQXCOW5NrID2M6UcSCfK3xfiP3A5LIm9Vdm2u8NEYzB8EKqsmiKj/j28INIa32eIY8ZG6DM5Q/iUawxVo7FSZ08diXmf52VY2KMoitv+7OlORaoy0kSUPrB6/S/K3nclnjmy/ibdJPyqrRZOuDwSHB3iKvgbA9LLQgd17E5HHMNFUGdkKA5VtnpmidGquz3an4JCZoyAaAT7JkqKAQytSuAOTZqAIXIw/7av6FdYRMSf1U/yYMF2mHqxGavQ8r/kV2kzEH5s7hnf/OOk+qbgA8NPOGbFJG/fGcBq2q6UnBQawPnAe1nbEAIRAKHlWdUkS90TDZIM/QBmXgavL8jXZdCVIiJxe0KceRNRHF858JgsuhS9uvxU2JC0w/NO6Ic1tGrkV5TlcbO+hWZ66WVhlq1qRR81v3CIQraYBFc/QHL0RGsVavGmTyjCMV+JHnxYH6wRbweI6RDRIMnVg7DyxDtSTtAAMMWUNM2kJH9KmJrTnkoU9CzmnU4Ll9F6nsBn150GUhWbb80tae4qL19BeQ6uC8lVWuZkeAoOVQLye2DgLxSaWVZQAEyRjwsiHLy63UEz35U3KX6T+4d3ZIMDAjC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,34 +135,245 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On Wed, 2 Dec 2026, Vlastimil Babka (SUSE) wrote:
 
-> > Follow-up to "mm: vmstat_kunit: add synthetic benchmark for mm stats"
-> > staged in mm-unstable.
+> > From: Christoph Lameter <cl@gentwo.org>
 > > 
-> > These are two additional tests from 2009 that we've been carrying
-> > internally since then.  They were converted to use KUnit just like the
-> > vmstat variant.
+> > Add a synthetic benchmark that can be used to measure performance of the
+> > page allocator.  This is used to analyze any improvements or regressions
+> > in the allocation and free paths, which are among the hottest paths in MM.
 > > 
-> > Christoph Lameter (2):
-> >   mm: page_alloc_kunit: add synthetic benchmark for the page allocator
-> >   mm: slab_kunit: add synthetic benchmark for the slab allocator
-> > 
-> >  MAINTAINERS                 |   2 +
-> >  mm/Kconfig                  |  26 ++
-> >  mm/Makefile                 |   2 +
-> >  mm/tests/page_alloc_kunit.c | 490 ++++++++++++++++++++++++++++
-> >  mm/tests/slab_kunit.c       | 614 ++++++++++++++++++++++++++++++++++++
+> > This is the second of three tests that measure the execution times of
+> > critical MM functions anticipated to be used by developers to measure the
+> > impact of any core changes that would end up causing workload performance
+> > issues.  Google has carried these tests internally and kept them updated
+> > since Christoph posted them back in 2009 for this purpose.
 > 
-> At least for slab we already have lib/tests/slub_kunit.c for functional tests.
-> I agree that mm/tests/ is a better placement thank lib/tests/
-> But in the end you'd modprobe slub_kunit or slab_kunit, which is not a great
-> way to distinguish those.
-
-Ack, agreed.
-
-> Could we call it just slab_bench.c? The "kunit" in filename doesn't seem
-> mandatory.
-> (analogically for page_alloc while we're there)
+> ...
+> 
+> > This can also be used to detect regressions over time, from kernel
+> > version to kernel version, independent of development use cases.
+> > 
+> > The benchmark covers, for each page order:
+> > 
+> >  - allocating a batch of pages and then freeing them, from a single thread
+> >  - allocating and immediately freeing a page, from a single thread
+> >  - both of the above concurrently on all online CPUs
+> >  - allocating pages on all CPUs but one and freeing them all from that
+> >    one CPU (remote free)
+> > 
+> > Allocations use __GFP_NORETRY | __GFP_NOWARN so that the benchmark does not
+> > invoke the oom killer on small systems; if memory runs out, the results
+> > are reported for the pages that could be allocated.
+> > 
+> > The test is run by KUnit or doing modprobe page_alloc_kunit directly.
+> > 
+> > Sample output (abbreviated):
+> >  KTAP version 1
+> >  1..1
+> >      KTAP version 1
+> >      # Subtest: page_alloc
+> >      # module: page_alloc_kunit
+> >      1..5
+> >      # page_alloc_test_alloc_then_free: order 0: 1000 ops: alloc_pages -> 4074 cycles (1008 ns/op), __free_pages -> 1240 cycles (298 ns/op)
+> >      ...
+> >      ok 1 page_alloc_test_alloc_then_free
+> >      # page_alloc_test_alloc_free_pair: order 0: 1000 ops: alloc/free pair -> 3036 cycles (746 ns/op)
+> >      ...
+> >      ok 2 page_alloc_test_alloc_free_pair
+> >      # page_alloc_test_concurrent_alloc_then_free: order 0: 4 cpus, 4000 ops: alloc_pages -> 4880 cycles (1208 ns/op), __free_pages -> 4832 cycles (1171 ns/op)
+> >      ...
+> >      ok 3 page_alloc_test_concurrent_alloc_then_free
+> >      # page_alloc_test_concurrent_alloc_free_pair: order 0: 4 cpus, 4000 ops: alloc/free pair -> 3695 cycles (892 ns/op)
+> >      ...
+> >      ok 4 page_alloc_test_concurrent_alloc_free_pair
+> >      # page_alloc_test_remote_free: order 0: 4 cpus, 3000 ops: alloc_pages -> 5763 cycles (1442 ns/op), remote __free_pages -> 1707 cycles (414 ns/op)
+> >      ...
+> >      ok 5 page_alloc_test_remote_free
+> >  # page_alloc: pass:5 fail:0 skip:0 total:5
+> >  # Totals: pass:5 fail:0 skip:0 total:5
+> >  ok 1 page_alloc
+> > 
+> > Signed-off-by: Christoph Lameter <cl@gentwo.org>
+> 
+> ... you should probably have at least "Co-developed-by: yourself" here, so
+> that coveres all the updates at google.
 > 
 
-Sounds good, will do!
+Sure, will do.
+
+> > Signed-off-by: David Rientjes <rientjes@google.com>
+> > ---
+> >  MAINTAINERS                 |   1 +
+> >  mm/Kconfig                  |  12 +
+> >  mm/Makefile                 |   1 +
+> >  mm/tests/page_alloc_kunit.c | 490 ++++++++++++++++++++++++++++++++++++
+> >  4 files changed, 504 insertions(+)
+> >  create mode 100644 mm/tests/page_alloc_kunit.c
+> > 
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index f2670f0547b2..741354a460fe 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -17916,6 +17916,7 @@ F:	mm/page_reporting.h
+> >  F:	mm/show_mem.c
+> >  F:	mm/shuffle.c
+> >  F:	mm/shuffle.h
+> > +F:	mm/tests/page_alloc_kunit.c
+> >  F:	scripts/gdb/linux/page_owner.py
+> >  F:	tools/mm/page_owner_filter.c
+> >  F:	tools/mm/page_owner_sort.c
+> > diff --git a/mm/Kconfig b/mm/Kconfig
+> > index d6131fb7c1e6..1fa0c824fbe9 100644
+> > --- a/mm/Kconfig
+> > +++ b/mm/Kconfig
+> > @@ -1492,6 +1492,18 @@ config VMSTAT_KUNIT_TEST
+> >  
+> >  	  If unsure, say N.
+> >  
+> > +config PAGE_ALLOC_KUNIT_TEST
+> > +	tristate "KUnit test for the page allocator" if !KUNIT_ALL_TESTS
+> > +	depends on KUNIT
+> > +	default KUNIT_ALL_TESTS
+> > +	help
+> > +	  Enable this option to test and benchmark the performance of the
+> > +	  page allocator: allocating and freeing pages of each order from a
+> > +	  single thread, concurrently on all CPUs, and freeing pages on a
+> > +	  different CPU than the one that allocated them.
+> > +
+> > +	  If unsure, say N.
+> > +
+> >  config ARCH_HAS_CHECK_WX
+> >  	bool
+> >  
+> > diff --git a/mm/Makefile b/mm/Makefile
+> > index f49994e61b03..9e0c4c6c6cbb 100644
+> > --- a/mm/Makefile
+> > +++ b/mm/Makefile
+> > @@ -150,4 +150,5 @@ obj-$(CONFIG_EXECMEM) += execmem.o
+> >  obj-$(CONFIG_TMPFS_QUOTA) += shmem_quota.o
+> >  obj-$(CONFIG_LAZY_MMU_MODE_KUNIT_TEST) += tests/lazy_mmu_mode_kunit.o
+> >  obj-$(CONFIG_VMSTAT_KUNIT_TEST) += tests/vmstat_kunit.o
+> > +obj-$(CONFIG_PAGE_ALLOC_KUNIT_TEST) += tests/page_alloc_kunit.o
+> >  obj-$(CONFIG_MEM_ALLOC_PROFILING) += alloc_tag.o
+> > diff --git a/mm/tests/page_alloc_kunit.c b/mm/tests/page_alloc_kunit.c
+> > new file mode 100644
+> > index 000000000000..a1d4b0a1ef3d
+> > --- /dev/null
+> > +++ b/mm/tests/page_alloc_kunit.c
+> > @@ -0,0 +1,490 @@
+> > +// SPDX-License-Identifier: GPL-2.0-or-later
+> > +/*
+> > + * KUnit synthetic performance benchmark for the page allocator.
+> > + *
+> > + * (C) 2009 Linux Foundation, Christoph Lameter <cl@gentwo.org>
+> > + * (C) 2026 Google LLC, David Rientjes <rientjes@google.com>
+> > + */
+> > +#include <kunit/test.h>
+> > +#include <linux/completion.h>
+> > +#include <linux/cpu.h>
+> > +#include <linux/cpumask.h>
+> > +#include <linux/err.h>
+> > +#include <linux/gfp.h>
+> > +#include <linux/kthread.h>
+> > +#include <linux/ktime.h>
+> > +#include <linux/math64.h>
+> > +#include <linux/minmax.h>
+> > +#include <linux/mm.h>
+> > +#include <linux/sched.h>
+> > +#include <linux/slab.h>
+> > +#include <linux/string.h>
+> > +#include <linux/timex.h>
+> > +#include <linux/topology.h>
+> > +
+> > +#define TEST_COUNT 1000
+> > +
+> > +/* Highest order used by the concurrent tests, which allocate on every CPU. */
+> > +#define CONCURRENT_MAX_ORDER min(5, MAX_PAGE_ORDER)
+> > +
+> > +/*
+> > + * This is a benchmark, not a stress test: fail the allocation rather than
+> > + * retry hard or invoke the oom killer if the system is short on memory.
+> > + */
+> > +#define TEST_GFP (GFP_KERNEL | __GFP_COMP | __GFP_NOWARN | __GFP_NORETRY)
+> > +
+> > +#define BENCH_FMT_LEN 48
+> > +
+> > +struct bench_stat {
+> > +	cycles_t start_cycles;
+> > +	u64 start_ns;
+> > +	u64 cycles;
+> > +	u64 ns;
+> > +	u64 ops;
+> > +};
+> > +
+> > +static void bench_start(struct bench_stat *stat)
+> > +{
+> > +	stat->start_cycles = get_cycles();
+> > +	stat->start_ns = ktime_get_ns();
+> > +}
+> > +
+> > +static void bench_stop(struct bench_stat *stat, u64 ops)
+> > +{
+> > +	u64 stop_ns = ktime_get_ns();
+> > +	cycles_t stop_cycles = get_cycles();
+> > +
+> > +	stat->cycles = (cycles_t)(stop_cycles - stat->start_cycles);
+> > +	stat->ns = stop_ns - stat->start_ns;
+> > +	stat->ops = ops;
+> > +}
+> > +
+> > +static void bench_add(struct bench_stat *sum, const struct bench_stat *stat)
+> > +{
+> > +	sum->cycles += stat->cycles;
+> > +	sum->ns += stat->ns;
+> > +	sum->ops += stat->ops;
+> > +}
+> > +
+> > +/* Format the average cost of an operation; not all arches have get_cycles() */
+> > +static const char *bench_fmt(char *buf, const struct bench_stat *stat)
+> > +{
+> > +	u64 ops = max(stat->ops, 1);
+> > +	u64 cycles = div64_u64(stat->cycles, ops);
+> > +	u64 ns = div64_u64(stat->ns, ops);
+> > +
+> > +	if (cycles)
+> > +		scnprintf(buf, BENCH_FMT_LEN, "%llu cycles (%llu ns/op)", cycles, ns);
+> > +	else
+> > +		scnprintf(buf, BENCH_FMT_LEN, "%llu ns/op", ns);
+> > +	return buf;
+> > +}
+> > +
+> > +/*
+> > + * Test 1: Allocate TEST_COUNT pages of each order, then free them all.
+> > + */
+> > +static void page_alloc_test_alloc_then_free(struct kunit *test)
+> > +{
+> > +	char alloc_buf[BENCH_FMT_LEN], free_buf[BENCH_FMT_LEN];
+> > +	struct bench_stat alloc, free;
+> > +	struct page **pages;
+> > +	unsigned int order;
+> > +	unsigned int nr, i;
+> > +
+> > +	pages = kunit_kcalloc(test, TEST_COUNT, sizeof(*pages), GFP_KERNEL);
+> > +	KUNIT_ASSERT_NOT_NULL(test, pages);
+> > +
+> > +	for (order = 0; order <= MAX_PAGE_ORDER; order++) {
+> > +		bench_start(&alloc);
+> > +		for (nr = 0; nr < TEST_COUNT; nr++) {
+> > +			struct page *page = alloc_pages(TEST_GFP, order);
+> > +
+> > +			if (!page)
+> > +				break;
+> > +
+> > +			/* Touch page */
+> > +			memset(page_address(page), 22, 4);
+> 
+> I wonder if this is useful at all for the benchmark. Also some of the other
+> tests do that, some not. Maybe drop it from all of them?
+> 
+
+Yeah, these can be removed.  I think they were in the original tests back 
+in 2009 but I agree that they are only a liability here.
+
+slab_kunit (soon to be slab_bench) does the same thing but not with 
+memset(), will take care of those as well.
 
