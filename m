@@ -1,98 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08211606A321
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 11:40:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A1ED606A336
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 12:18:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vF+KThmH
 Received: by kanga.kvack.org (Postfix)
-	id 2BD476B05C3; Sun,  6 Dec 2026 06:40:31 -0500 (EST)
+	id C87B46B00EF; Sun,  6 Dec 2026 07:18:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 294966B05C4; Sun,  6 Dec 2026 06:40:31 -0500 (EST)
+	id C380F6B05B1; Sun,  6 Dec 2026 07:18:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1D2766B05C5; Sun,  6 Dec 2026 06:40:31 -0500 (EST)
+	id B4DD06B05B2; Sun,  6 Dec 2026 07:18:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D06086B05C3
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:40:30 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 5CDDAA841B
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:40:30 +0000 (UTC)
-X-FDA: 85513365420.20.00650E9
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 202E1100004
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:40:26 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf05.hostedemail.com: domain of lukas@wunner.de designates 83.223.78.233 as permitted sender) smtp.mailfrom=lukas@wunner.de
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 99E2F6B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 07:18:04 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3249B1A0724
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 12:18:04 +0000 (UTC)
+X-FDA: 85513460088.19.AF73E4E
+Received: from mta0.migadu.com (out-130.mta0.migadu.com [91.218.175.130])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 20EC6C000D
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 12:18:01 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=vF+KThmH;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf10.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.130 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796557227;
-	b=UukMEdJZQ7Z8c7uFYSH6LctDsvhKhjF4A8OMb+HbWXQIKhTVPR/v/lZKzyt7yLH83fIW69
-	2DOoTc6ctJCk+eNoi7XbJCYLMlaiM851y3PlYSTRtTSxvWd5oKz6GXCvIy7rk85ZV990+r
-	tSLkvXY36bx3gwpRoHwbjTTGvByi4pI=
+	t=1796559482;
+	b=XlNukPf03jLW+6Gx8oET0KhnTG2L2LPGg/9QlGFm6UAJyZVvCGIvkK63+5koiRnuvDqb7E
+	N8ZHk4KFNb+LhohPqbiVCLmfkSlpWk7pGjMeGLtqxEfzT+UXkM6kwc9g+e85jwELCfjam9
+	V3iwjk+zGmYYFvKo+S9hEKmqsMFKKeI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796557227;
+	s=arc-20220608; t=1796559482;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XiWuagX0WuZLpnk92PhYRrN38pcaY0leP4evGn53wFg=;
-	b=Dltn2d0RgwaumL1Zqaoe4C0L/r/2fXb9laTV++/ss6wrLqPIxH92YxAp1bdst+u6Se1bcA
-	VtE+QW2z5DxXjcEKCDIGOPSr1eVbtyL33pE7IjkIozvrCj6wm9rAAvF2o2hYF4wOKNVqSK
-	VdNyP0KaIg4T4INeGqskEfQmg03DWpM=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Ww1g5Wbn0ueY4+ehdDDe9DBQFotttS+EsRJoxUUPhhE=;
+	b=lGM4An3n8NAe1pwY+dR3PjHjbel8n7BUUyxVWwmeZDQhHDMY3Og7zEtK4y6fjuCB9lIiwM
+	OxvJWnM1DBwPjB9ZUkJAbC9SVaAa8Bwh9lad0m8eSXFVcTv381feN0J1EOWO9Z53cfkOrX
+	D4wDWvQue+5eFpMTRkXBhhy25dtTYxY=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf05.hostedemail.com: domain of lukas@wunner.de designates 83.223.78.233 as permitted sender) smtp.mailfrom=lukas@wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 6E0E578C9;
-	Sun, 06 Dec 2026 12:40:23 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 5573260208B4; Sun,  6 Dec 2026 12:40:23 +0100 (CET)
-Date: Sun, 6 Dec 2026 12:40:23 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Alexander Graf <graf@amazon.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 08/17] PCI/AER: Save AER state in the saved capability
- store
-Message-ID: <axVJp-ZdbKErCpdd@wunner.de>
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-9-dmatlack@google.com>
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=vF+KThmH;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf10.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.130 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=lyyCLrE6fWbqm+soUaC60nhTpiWCk9FMqAYar386TPc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796559480; v=1; x=1797164280;
+ b=vF+KThmHy7A2tT2HxVi+cpzkB5hYLCDTiThNvQY/eBpiu7EpzFLa0j1gxvy2FfMxiClvfgK5
+ ai7yMW/xZc6poBl8n6jq0zaj+h2wK+GtZKKoFwfLWd0a4NJm6y7i6wwCjlrmi94s8iAwLQ3r22s
+ a+NPN2794AofsMbQPCvePva0=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id daf98e628f432fe5;
+	Sun, 06 Dec 2026 12:18:00 +0000
+X-Mizu-Trace-ID: daf98e628f432fe5
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Sun, 06 Dec 2026 07:17:53 -0500
+Subject: [PATCH] selftests/mm: allocate the charge_reserved_hugetlb pool on
+ node 0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261106004218.604799-9-dmatlack@google.com>
-X-Stat-Signature: 6uuqjtz8f5torqcz8utzjs7ubib89eh1
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-fix-selftests-mm-hugetlb-rsvd-node0-v1-1-f52abae8e812@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAHBSFWsC/x2NwQqDMBAFf0X23IUkqFV/pfRQzVMXNEo2lYL47
+ 4Ye5zAzJymiQKkrToo4RGULGeyjoGH+hAksPjM542rrTM2j/FixjAmalNeV5++EtPQc9fAcNg/
+ Dti37shnMs3KWcmmPyNr/8npf1w10EOJEdQAAAA==
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Kurt Lin <lylin1023@gmail.com>, Mina Almasry <almasrymina@google.com>, 
+ linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 202E1100004
-X-HE-Tag: 1796557226-239859
-X-HE-Meta: U2FsdGVkX19/Y7Im0caBlDyB8MHMvTln09KAdDXyDH7kf8zni+q+XQBvyMkqnv+RzjFZwwPxCtVNudjuPVfQjsv5+fD/dYeA3VH+G35Xh8dI2M5uumUnX3T/9td9lu2K8Jjk9P9R31aRjcoXMgugIAl27OCJQkDmwK1ILO393b7+NJzoCIizZdRsb0x7JZDhKZtnORyLJMjgkG+RXHzuYQ1YqWeThxvmen7gH7Itpf/3JHeUAvt2YeD318NFKps1Cg6+k1DLyswmplqn4aH7tGuebHNiOGNy3EvphuFrsS+uSR72CH213gZhX7f0w2Id69IRHJTmqHCLiTrL7IuZwk1we2X+dy7MFEp3r1F6dGV9yrqc9LkiKjKkxKwyEwhTgAr7pO1VypbfWNwWE7zVBgpl1Yer9qwAqTODsb4TxJ02LV71qizrCaanvWmAV4Z49mrrMVRF8pP2PrKPJJOfKqoktMBc1Vro/7cWRuIdeRqeCAMZQkYrPeEwn3jkv+j8sMuisLo5CUV4vdJKwI1KQEDU9pURkToS9sLlv5UC5TzUdZalHNsa9Wy1slBUNjrgmi1z1jRwtGygXjddqqbSWJdiWxMPtGHmdHyNQjqA3bHQxFIGh3JUDEBHQrp0RY67del/cXa22OdY4Wso54hicGyMIxgXRjAr646DnMjLiveQGZzbUfJawP/NFwkxplZGS5gYq233WGJXHCNMVY4pP4KQTMK6FiuCeq+p1Br5FGO/D3CyVQbHetBBhEVngCesiWZXweCIldsvo36wKK3umu47SUBD5Uy8JOaEpkyr7gzFfRCuTxVerS/6tqt4g8r6kt6FD5EirX2ysrUvIUsYFKnbJ7h3SNQDo8om9tYT2LtuiEaGGnTzRp573KocIH+cDQZ0PVE5yu5LcA/bkMqnXOlI6kFN4mCC9xP+ApI+OY3GB7oN62i2EJTQigomxGgcGsDK/a9OvXWhQ8cXj+n
- jb2M0k4b
- gI+0NSN3YlIPSA+uKWlhgkocSlVQUw36i12XSWJQ2+hoGCN6mBZKYKEMdbnlrI7e2Z5u4FiRGqGOHI9+sYr40JC4YIWbF6QToCPZn1FPqfhXLsYkRi2op8LVChpTy5Akfga2TXbrXDUKNDNc=
+X-Rspamd-Queue-Id: 20EC6C000D
+X-Stat-Signature: 3n8dwpiehkq9ib76bby7ez7hhfh9wkdc
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796559481-240231
+X-HE-Meta: U2FsdGVkX19wURfG73aaWPTeU6RivTEExWM6QDJxbV7htr3rYY1o/l0q6kWLthsufPYxdq5jtTXafoiR8MzfYlXfJtXD4ZecfNjAIn0r/lBWCQ7EZWuoZ933dd6DEDI5QKcvnU+12UzGlxClnHQk2cGYhraAM5pD+FAiecWEkSqUFkFxT7WhXoYNCB5ZFBQsMx4Z7lPhyAqLdmeo4/MiojdcCCxoktzJZrl90qaUhRLoHpdwLGo/kGgC8n1+2v2ktWAdSnbb4QwtZ5tupAfVNyO/xmlyo5ZuBGU0I8tJRhofcjxJY0jowLdPwB5cjvNjFq/M2N3HJ2rQ613L6YC9RQbbTaZJR+vaVvc8D4Z6RaqicSLv3rpTY80o1711C9J8Pw9n1Yx+C/OoMALuLTLxcKg5/PV7krW/BtQy3cPqAIbM57XNQcXeJHPLlpTl6V9rhuG4yMfFAkpYXrfJ84jiIR2n7AdBppfSB6BSuLnCXhL3BZgKbhLIE9xDo0tqVjQLSmC2TtczwpZ8huIAccEjZy+2jr2ecDeLrR2FMTruergsSxzoLF9A5kJ4LESUq6nbvsIe7uilVPNKR8934dIf2P30StnpszKk8PyVaMXixqlbIiqnwzXvwlXbU2yFkaL35bIvwuqx0YsjMhm687nz3UzJeMAn2e4497bZN3Sj5jmLP9UYRbUgMWPUkl3FFkcPpzBr/hWvM3RyM23njP96txEdvtstjl7p+mAwd2RAIoCOzwvhWBxL5SL6IAa6B/z8D5IRnWjrjRCtSrsEw7iw+vB5WM84dfWGILtjDTHPRREOIiCnDV/zeKhDw0SJlO2ZlZA2GxmogLbq6L+Uafl3hzudEkdxsYnVjIFVwJolkyLtje+VIH07JbK9g9TcBY3+eIk3q0EV2Ik3R3Xy7Hz7i+zPgdCkpI1Jgqt9sI5tnfiUWhAuuiAME3934LCMWGByafA64tQ2mzz3yx227zp
+ XtTIXkLQ
+ Ou6F3knhp24Tj+QpEx5T5TVX1ZIljv+JfDxeqWeOHNhAu81bSUaiYorC7j7Rlp6cyDbUzgt0VXHqXQTG9FyvVCDM2CQXcrbeLuKixbWGU14t0JK1/xcqAl8wsr94/ykddgr964CT/c7Quevl2fDxiSA2uYmtmEUqCUNkCOs7cpKdjVoZ92upl+288ns4NjfPR0oWvisS48k+f8r2jpHhvWOudhVfDPgc228tjFUhP7zqdy0RsynPHdhS88vnimk4Nu3vWvU9mbCrjbT9KShz7c3daTAq0V+oE1MCb9RmpTncHJssLBC/Rub2KJQ08XI5jq/Pe2UcPs0o1pIywV1L+moFnYkWbm7W4HWqMRZNJkgK0eIwyWeXo6zNvim5INtr+3C2+rfKsx9/wKZdLIzpJKaBBHkHnaXY+oulukoITFpTfnCsqoCoVAulZO7fds7gEND8+1Od16KoJ7tAY1h/zr5FYPHGxRz3v9pVCS4ewZ4awPxYKYJ/fgZnFDw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,52 +98,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 06, 2026 at 12:42:09AM +0000, David Matlack wrote:
->  void pci_restore_aer_state(struct pci_dev *dev)
->  {
-> -	int aer = dev->aer_cap;
-> -	struct pci_cap_saved_state *save_state;
-> -	u32 *cap;
-> +	unsigned int i;
->  
-> -	if (!aer)
-> +	if (!dev->aer_cap)
->  		return;
->  
-> -	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
-> -	if (!save_state)
-> -		return;
-> +	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-> +		pci_restore_cap_dword(dev, dev->aer_cap + aer_saved_regs[i]);
-> +}
+setup_cgroup() restricts each test cgroup to CPU 0 and memory node 0
+when the cpuset controller is enabled in the parent cgroup, while
+run_test() and run_multiple_cgroup_test() size the pool through
+/proc/sys/vm/nr_hugepages.
 
-I'd keep the local "aer" variable, both here and in pci_save_aer_state(),
-it makes the diff smaller and easier to review and avoids multiple
-dereferences of dev->aer_cap (unless the compiler avoids that
-automatically).
+The global count spreads the pages over all nodes, and a reservation
+made from a task confined to node 0 can only count the free pages there.
+With 8 nodes, the 10 pages of the first case end up 1 or 2 per node, so
+the 5 page reservation fails and the test stops:
 
-> +static void pci_reserve_aer_state(struct pci_dev *dev)
-> +{
-> +	unsigned int i;
-> +	int rc;
-> +
-> +	for (i = 0; i < aer_nr_saved_regs(dev); i++) {
-> +		unsigned int off = dev->aer_cap + aer_saved_regs[i];
-> +
-> +		rc = pci_reserve_saved_cap(dev, off, sizeof(u32));
-> +		if (rc) {
-> +			pci_err(dev, "unable to reserve AER save state (%pe)\n",
-> +				ERR_PTR(rc));
-> +			return;
-> +		}
-> +	}
->  }
+  # write_to_hugetlbfs: Error mapping the file: Cannot allocate memory
+  # ERROR: timeout waiting for /sys/fs/cgroup/hugetlb_cgroup_test/hugetlb.2MB.rsvd.current to become '10485760'
+  # expected (10485760) != actual (0): Reserved memory not charged to reservation usage.
+  not ok 9 charge_reserved_hugetlb.sh -cgroup-v2 # exit=1
 
-Same comment as before, the error message seems gratuitous because
-either a WARN splat is emitted by pci_reserve_saved_cap() or it's
-supposed to fail quietly per the code comment in pci_reserve_saved_cap().
+Size the pool through the node 0 sysfs file instead, and fall back to
+the global count where it does not exist.
 
-Thanks,
+Fixes: 29750f71a9b4 ("hugetlb_cgroup: add hugetlb_cgroup reservation tests")
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+ tools/testing/selftests/mm/charge_reserved_hugetlb.sh | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-Lukas
+diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+index 65065b1377b24..4f50b8dddf5ec 100755
+--- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
++++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+@@ -112,6 +112,19 @@ else
+         MB_DISPLAY=$MB
+ fi
+ 
++# setup_cgroup() restricts the test cgroups to node 0, so take the pool from
++# there: the global count spreads it over all nodes.
++function set_nr_hugepages() {
++  local node0=/sys/devices/system/node/node0/hugepages
++  node0+=/hugepages-$((MB * 1024))kB/nr_hugepages
++
++  if [[ -w $node0 ]]; then
++    echo "$1" >$node0
++  else
++    echo "$1" >/proc/sys/vm/nr_hugepages
++  fi
++}
++
+ function setup_cgroup() {
+   local name="$1"
+   local cgroup_limit="$2"
+@@ -317,7 +330,7 @@ function run_test() {
+   oom_killed=0
+ 
+   echo nr hugepages = "$nr_hugepages"
+-  echo "$nr_hugepages" >/proc/sys/vm/nr_hugepages
++  set_nr_hugepages "$nr_hugepages"
+ 
+   setup_cgroup "hugetlb_cgroup_test" "$cgroup_limit" "$reservation_limit"
+ 
+@@ -372,7 +385,7 @@ function run_multiple_cgroup_test() {
+   oom_killed2=0
+ 
+   echo nr hugepages = "$nr_hugepages"
+-  echo "$nr_hugepages" >/proc/sys/vm/nr_hugepages
++  set_nr_hugepages "$nr_hugepages"
+ 
+   setup_cgroup "hugetlb_cgroup_test1" "$cgroup_limit1" "$reservation_limit1"
+   setup_cgroup "hugetlb_cgroup_test2" "$cgroup_limit2" "$reservation_limit2"
+
+---
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+change-id: 20261206-fix-selftests-mm-hugetlb-rsvd-node0-194b48c07521
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
 
