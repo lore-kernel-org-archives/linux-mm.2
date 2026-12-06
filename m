@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BD08606A680
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 11:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69171606A69D
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 11:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s+tLHDpk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DtkBSzS6
 Received: by kanga.kvack.org (Postfix)
-	id 0E64A6B05B6; Sun,  6 Dec 2026 06:39:16 -0500 (EST)
+	id 664F36B05BA; Sun,  6 Dec 2026 06:39:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0BDD16B05B7; Sun,  6 Dec 2026 06:39:16 -0500 (EST)
+	id 5F3906B05BB; Sun,  6 Dec 2026 06:39:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F3C596B05B8; Sun,  6 Dec 2026 06:39:15 -0500 (EST)
+	id 52B306B05BC; Sun,  6 Dec 2026 06:39:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id CBE876B05B6
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:39:15 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6BAFD14056F
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:39:15 +0000 (UTC)
-X-FDA: 85513362270.04.1DA9A54
-Received: from mta1.migadu.com (out-97.mta1.migadu.com [95.215.58.97])
-	by imf09.hostedemail.com (Postfix) with ESMTP id E033A140002
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:39:12 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=s+tLHDpk;
-	spf=pass (imf09.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.97 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 22AE46B05BA
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:39:32 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 596B01C4121
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:39:31 +0000 (UTC)
+X-FDA: 85513362942.28.E16642B
+Received: from mta0.migadu.com (out-214.mta0.migadu.com [91.218.175.214])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 31C011C0004
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:39:28 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=DtkBSzS6;
+	spf=pass (imf20.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.214 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796557153;
-	b=XbXrCx1EckiLT+YWS3aNN521DuK01wD9R8hg5HBQWbxyF2qkIIszjvOfT+RmYIp9dNqMFp
-	Tvovgmb+4xRLfGI/xzvGT5YGkZGNrFUeeARdjmG4jh8/C3QDwk7v39DTZfCSdhBTVcJlwE
-	ocHwqeOGGZozyzAqktHUHs0YH9WBds0=
+	t=1796557169;
+	b=dR3hqhhna49OLRsWP5ELr7CV3jzM2qznJ5/OyrMB2k2HzO2pmW1p/wMxBJesBHBDqm1cC0
+	pXZC3cpE3jwqkAr6Zl6LWEs5Mn04Q+EkDOW+n99tgCljp6ZE6BwHqrS+u8eflo7s2KBfNa
+	+mEUKcjjSsyXugUrDbx/6W14jBD2wr8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796557153;
+	s=arc-20220608; t=1796557169;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kUgmMz96VsXVNt+5+J1GD/gDMCoW9hj/n7I714eG0cU=;
-	b=h7GJrFru9ITuQQ2ErNmhzUSFh64G92wXZexHexjw0rqnMYxXkks+rJ/Zze9418OgWglqhS
-	2AJdv9nnArxiA5vAct+hMKdtIlIPADu16qNvxoHRxTfz5LZ9SYLJxJYNX8yq+2SEvyaS1g
-	ZceMQJCt3qBz7kzw9+2z0uYKz3/h1Vg=
+	bh=/XgrNherqBcrdmGrrzhT0qcPd9K58FB+Z6L6wSVOYrA=;
+	b=PGUSVRiSJCauoun/isG32F2hIMFDzeziGp0P5VnfR6JT6LAtF/eFx28U0LLoJUsEPoy0Ab
+	eX5IQ801lr8vnFwJGZGfn4fAn4PHGdaQ5C1mCY6H7dYJlLtDPn0rEARdJEbwBeW4/AwotU
+	yQZkywaypcUKrOyFq9Tuf4plI2o1Ky8=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=s+tLHDpk;
-	spf=pass (imf09.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.97 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
+	imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=DtkBSzS6;
+	spf=pass (imf20.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.214 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=kEMYR9dmHrwUlDiOoWFmk9+PIsFFbGqICszv//ArM1g=;
+DKIM-Signature: a=rsa-sha256; bh=7EKFTD7TGP6MOhPo8XLzswKHm7hwxul7GJi593tyZz4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796557146; v=1; x=1797161946;
- b=s+tLHDpk+nR+UxtpuMdBhIM7nUmk4z9wjjAn/F+oKlg+UEFtJggz0HT8smY2DnU4D4NEpErg
- 2KgNv922dksos4dRyuhLATG7mFfOdFEDxq9W5YyHxrQ/DRlleiOuIhcS/k3rogW6edgJZPMIqEs
- iq5DxZezvNPR0e0MjhQSpiL8=
+ t=1796557167; v=1; x=1797161967;
+ b=DtkBSzS6A7l2HEzxahBqRbGXg0OQFXWzJOpISfHXledEMxZvSiKrzd3Au2ptkr3YF2UhZiaV
+ yErVCQhOXgbch+ktTMNEOfuZKrsowQZ2UnuLCDvPymnu9Fdx/JbF4dKq/MyNnXkgExUF82+B+Md
+ lm4tkxOCtTOAFOwPug3cMq8k=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 930f9f0d9be15e11;
-	Sun, 06 Dec 2026 11:39:06 +0000
-X-Mizu-Trace-ID: 930f9f0d9be15e11
+Received: by smtp.migadu.com with ESMTPS id 658ef1bb67717916;
+	Sun, 06 Dec 2026 11:39:27 +0000
+X-Mizu-Trace-ID: 658ef1bb67717916
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Sun, 06 Dec 2026 06:38:39 -0500
-Subject: [PATCH 2/8] sched/numa: Cover hugetlb mappings with accessed-bit
- sampling
+Date: Sun, 06 Dec 2026 06:38:41 -0500
+Subject: [PATCH 4/8] mm/mempolicy: consult secondary MMUs when sampling
+ accessed bits
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-feat-numab-series-v1-2-2af21ad24718@linux.dev>
+Message-Id: <20261206-feat-numab-series-v1-4-2af21ad24718@linux.dev>
 References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
 In-Reply-To: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -84,18 +84,18 @@ Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
  Kefeng Wang <wangkefeng.wang@huawei.com>, linux-mm@kvack.org, 
  linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
 X-Mailer: b4 0.13.0
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: E033A140002
+X-Stat-Signature: ooeugmu4o9nw7oie6opg8f7fic11wdpj
 X-Rspam-User:
-X-Stat-Signature: 1o14du5ytcmgjtpbf9hajjp4s458fcg7
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796557152-66918
-X-HE-Meta: U2FsdGVkX1/PPRhz5bUfIBgzSPyjJXzURTnOVWZjARMVU7+gTiMM2wx8Q326H+lb3a0fBJhrBahI8/m/SOCj5+0B7W5qfVoCZBKG0i5lV1Q4Ed22UJ5eMeBHRboFqHkSHNgJ4bcDAfMzU2XOT1ZA7W7TnEiO/FJM7QBVF+M3wrOIItQSAbULg9aI1BdfTpmeukAXl28sGCmpXWN3Sp46/shPrMp5+waKyPPJNkJjoCxR9MZlL/DoUaCw0bsCUZ6w8JZjr6wRqIkEj/CNRXQblbR9Ek4lXnCUJoPcKM5KAnlXjiT/xgICimBVHlnYQVdpDJn8+7Ysv9RNy3nLLhdD/Lvb92bKZ2sy9gzGl848bx+Ey/0K4VnSejahIbRclleVyW8aRa5A+nGuqTIMlB0ILHw6jXo1MaZw1nB6cLUMZLM+/6F17yO7D1wzgwzhdfRUAbnoSu64UzU95uUyhx2MaGhr2bY5fJP6AZAuIwaOmTnnLr9Bbem9/MaTORIiWFsBcgEMNPad9hlumjoyb6qWqYmFj+zs+vsvebKCs2sMjBdwGIRfdgcJu0UMLOunA/WA8PGnhVAfkWevbJZ3YiFg7Mvciu3BYAu66Zm2D74mhzhro50Gas8TKwUsy0yGYg2mVIQY2MagTkOvmtcmIoYVk7t/KDn2MdttAPG0FhsGu6l5rlhaHhGM2mx4UjkiD3UvgrUMMKHFGWYyFmJozXu7uwz+p64kaYWqCkwhm8Qdww7E0ksIHST6KH0YAAyAvrB4kIWxkwBt2VNBszZvxzRihM80CDHvfqLfJlOj4utEhRyFX5ymh1/Ml/9CcBZhitoSDTYlpdxdeeACM9Ud4nT/MNcE+IMNsW+/zKqJtlzgDdINcBhktDhHBsNz6qQ/YK2aEYoiOkP0NnKJjjtWz9s+rxqKS1Q+ZGuAczFANduual/W9NlocUKfA7Mp7JztE/YOc9tUCFlKtH1eq/a65jT
- 0ss5AxAv
- GFIesjx8m4O3Wwlf7mTp28HGBfC7N7xDzJnt4TF0kCz8y3cvGvWj69TwWDu00/MmoIG89zHKi0lfDp9pqeQJtzZ2nrWn3S7IdjTy1eAUCP2AShC01DrkCQYJVrujcsqWWgW/HC/TO6Q/vRw4O5vj/vcrxroNvoVnAgB2LuQpQvKnvgMldHrsbzOEM04Zm2v187vyAV2XZJjdCi1fKQRP4mvEvXekYPe6xtCB+tcRorbDHGSAK5DM3LJuzizIphym4SwvaI6wb/pp1WrZ+hUWhmqtzYdbYkZcxhhKWh6mVAuNRW7RjtzuLNf5nPDp7EqYS0PtPHztOYN+IQu+HHm3PIQAUrKifUPctidcXc+OlI1R4pl716jIYj5ilLOmjFZNeJk0299w9suf1giaUBuYQmguWd9ZCuFXmQXxCkm+CP3g5Xi5uNVuAvpNZBd9+TGlUdnkH
+X-Rspamd-Queue-Id: 31C011C0004
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796557168-780689
+X-HE-Meta: U2FsdGVkX18gfq6UEy2wKTJ+N+YYYCDlBHTDnZ/AirAtxQELOPyo3xQCV3bBC/5BhwrhwISo7ZnFf8Bspbl/jZ1sV1zx7u8KB91eM6o3/kpLCD14/xPEKrpMMaJhQ5A3XbOHglTSiqSaMnvPVwHQCnx5SD+0S4WOOVHKCZ5R0779Dwf1tcgEX8w6igv23hKPc/RM7cVn9FHe+1K3WZjQ4b3gHSHXNbzbpO2yImOo1eKqGiaBmZ3soxjVmzwhUEY9Ay4BfeL2t+8MC6fJ5TomW0XP3trSMl8YqqIXbqoGIrwPT+12G3jcBkTY9Bl5OIp+EXSB7u+lr7+QvgGjy21Q3m3sZKdl4cSdWZrUWskKssshC+Mqfe2iE+JMxHhprhnYTbzp6+bjeKbgdTRxNajLtIZZ4ntC98BZ6zrvCztqtilfG0vrL9Fw4/LTuvoDHXjpwb5G11xlAEapm7/goKbeUK+jgXIdK0+mebT5WoN1dQRXOEJ/iSBEUSsFQpUC682J2DI5pMwzW0xu8ONVTLQQ9BDjRs7UeIWW7tqpNKjWV7gKaQmc+0AroM4dWDZMPKXPX3vtrqR51Cd0YKqiyBj1pO4GkbjNkL+kj1Jkkqkj9QkdzGAqiNCTcMd75k7bt0Gp7n/oWjYYv8vyhnqjXsq70wz8BkxF6DF3fm+3dnwzmu4HUVDaZTU3wwQgRFM+0VKCQ5ZxCoVbbPrSq0i2k2SJca5v4bfGxc6ueDCNblubtj4AU7NaFoR7cna+HtxtfZrhrPeQXVGtDPkt9RpeHlPDxuzPtag/G99J/edpH/Igw61ZsG/ZPTf3tWNCvrku/Uk8/9SwC1QDs6hlbHRPcon84c8bJ4jkeJ0z49VZJezqGnW41idIiwpw0zF7svObr9hhISKK6tMhAZSrsakEvCmUIlzneZUCpSVFfL5GHc/pZwiLQiXoIhoLNEDKrbExwQVAafg1I/Kv9apGh4p86qU
+ bnDcf3P3
+ 2zvF9dES4SpOEy0nGVUm4MPgWThA/1246dv2Wac9wmPGUirSL6jiKBjNjPtHWPzuo0TlZ3PI2Pb1/1zQDC3YhOAbLzUG5wlGbl7riLyT/2tBdqLMLflDui6ZEpYD7IivhnTf5AlITkaA+SyIW/KNePCZaABiYxNry6/4AcYDqDzyA5Y4G8cHI+T3XKhPhtkX/OCafb8W/fFG1TbsKqGebFKTKb+tBjmKl1ZDddBMB/NO7NT5BOEOiyFOeDaBWn1/fyoxGCcXfCbZfIGU7Mkydd5alrBA8mGByorc0Dt/KQwuz1GGiCokfqdYNZ7R6ndtFt1E+Z4dJs2DF7R8KW85OKHW035HX3lJyVaLk+v986mY3aTpReAOh9dtYmxT1O33lSxAkfqrZaVxbHWcCCn6MHZgGV6/9L0wGjj1pKpOEvycsHmYg32RnbLE5krXyGmpjM11nNCa4wG2np1o=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,147 +104,129 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-task_numa_work() skips hugetlb VMAs entirely: hugetlb pages are not
-migrated by NUMA balancing, so there is no point in making them fault.
-Guest memory of virtual machines is commonly backed by hugetlb pages.
+Accesses made through a secondary MMU do not set the accessed bit of
+the primary page table. A KVM guest reading its hugetlb backed memory
+sets the bit in the stage-2 or nested page table only.
 
-As with pinned memory, skipping them leaves the scheduler blind to where
-that memory lives. A vCPU or any other task working on hugetlb memory
-gets no preferred node from it and can stay on the far side of the
-machine indefinitely.
+Sampling the primary PTEs of the VMM therefore finds that memory idle,
+apart from the bits left behind once when it was populated, and the
+vCPU threads get no lasting placement signal from it.
 
-Sample hugetlb VMAs instead: test and clear the accessed bit of each
-present huge page in the scanned range and account the accessed pages as
-faults on their node, without changing the protection. Such sample-only
-ranges are charged to the virtual scan budget only, like ranges where no
-PTE was updated, so they do not slow down the scanning of migratable
-memory.
+Test the accessed bit of secondary MMUs too, with
+mmu_notifier_test_young(), and count the page as accessed if either is
+set. mmu_notifier_test_young() takes one address, so for a huge mapping
+only its first base page is tested, and a secondary MMU that maps it
+with smaller entries is undersampled. Testing is enough to tell where
+the guest memory lives, and clearing the bit with
+mmu_notifier_clear_young() instead is costly when the L1 memory itself
+is not backed by huge pages: with such an L1, copy rounds of about 285
+ms in an L2 guest with 6 GiB of hugetlb memory took 406 to 841 ms every
+2.5 to 4.8 s, and none did with testing alone. With huge pages behind
+the L1, both give the same placement and copy times: 133 against 134 ms
+with the whole series in the test below.
 
-A task copying within 4 GiB of 2 MiB hugetlb pages on node 0 of an
-8-node VM (2 packages of 4 nodes, 8 vCPUs and 4 LLCs per node, SLIT
-10/15/25/27, guest memory on host huge pages), started on node 1, 4 or
-5, 3 runs of 40 s per start node, alternating with the kernel without
-this patch; time of the last copy. A copy takes 244 to 248 ms anywhere
-in the package of the memory and 394 to 520 ms on the other one. With
-the patch every run settled on node 0, within 3.4 to 5.6 s:
+An L2 guest whose 6 GiB of hugetlb memory are split between node 0 and
+node 4 of the L1 VM used for the previous patches copies within 2 GiB of
+the node 4 part, its vCPU started on node 0; 3 rounds of 2 runs of 60 s
+alternating with the kernel without this patch, median copy time over
+the second half of each run. Without the patch the accessed bits left by
+populating the guest memory are found once, on both nodes alike, and the
+vCPU never stays on node 4. With it the vCPU moves there after 20 to 27
+s in every run and stays:
 
-                                 before          after  change
-  runs settled on node 0             0/9            9/9
-  runs ending off package            5/9            0/9
-  slowest run (ms)                   520            248    -52%
-  median run (ms)          394 (245-520)  246 (244-248)    -38%
+                                before          after  change
+  runs ending on node 4            0/6            6/6
+  copy 2 GiB (ms)        205 (203-207)  134 (132-134)    -35%
 
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- kernel/sched/fair.c | 20 +++++++++++++-------
- mm/mempolicy.c      | 34 ++++++++++++++++++++++++++++++++--
- 2 files changed, 45 insertions(+), 9 deletions(-)
+ mm/mempolicy.c | 42 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 14a4a15ac2747..eaf8b77ecb6ac 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -4292,6 +4292,7 @@ static void task_numa_work(struct callback_head *work)
- 	bool vma_pids_forced = false;
- 	unsigned long *node_pages = NULL;
- 	unsigned long nr_sampled;
-+	bool sample_only;
- 	int nid;
- 
- 	WARN_ON_ONCE(p != container_of(work, struct task_struct, numa_work));
-@@ -4350,9 +4351,8 @@ static void task_numa_work(struct callback_head *work)
- 	if (!pages)
- 		return;
- 
--	if (mm_flags_test(MMF_HAS_PINNED, mm))
--		node_pages = kcalloc(nr_node_ids, sizeof(*node_pages),
--				     GFP_KERNEL | __GFP_NOWARN);
-+	node_pages = kcalloc(nr_node_ids, sizeof(*node_pages),
-+			     GFP_KERNEL | __GFP_NOWARN);
- 
- 	if (!mmap_read_trylock(mm)) {
- 		kfree(node_pages);
-@@ -4378,8 +4378,11 @@ static void task_numa_work(struct callback_head *work)
- 	}
- 
- 	for (; vma; vma = vma_next(&vmi)) {
--		if (!vma_migratable(vma) || !vma_policy_mof(vma) ||
--			vma_is_hugetlb(vma) || !vma_is_mm_managed(vma)) {
-+		/* Hugetlb pages are not migrated but their accesses are sampled. */
-+		sample_only = node_pages && vma_is_hugetlb(vma);
-+		if (!sample_only &&
-+		    (!vma_migratable(vma) || !vma_policy_mof(vma) ||
-+		     vma_is_hugetlb(vma) || !vma_is_mm_managed(vma))) {
- 			trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_UNSUITABLE);
- 			continue;
- 		}
-@@ -4475,9 +4478,12 @@ static void task_numa_work(struct callback_head *work)
- 			start = max(start, vma->vm_start);
- 			end = ALIGN(start + (pages << PAGE_SHIFT), HPAGE_SIZE);
- 			end = min(end, vma->vm_end);
--			nr_pte_updates = change_prot_numa(vma, start, end);
-+			nr_pte_updates = 0;
- 			nr_sampled = 0;
--			if (node_pages)
-+			if (!sample_only)
-+				nr_pte_updates = change_prot_numa(vma, start, end);
-+			if (sample_only || (node_pages &&
-+					    mm_flags_test(MMF_HAS_PINNED, mm)))
- 				nr_sampled = numa_sample_range(vma, start, end,
- 							       node_pages);
- 			if (nr_sampled)
 diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index d11c38828ee87..fcdcf69f8e6c7 100644
+index e69a4b38b136e..f4bb2a980072e 100644
 --- a/mm/mempolicy.c
 +++ b/mm/mempolicy.c
-@@ -996,9 +996,39 @@ static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
- 	return 0;
- }
+@@ -961,6 +961,7 @@ static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 	pte_t *start_pte, *pte, ptent;
+ 	struct folio *folio;
+ 	spinlock_t *ptl;
++	bool young;
  
-+#ifdef CONFIG_HUGETLB_PAGE
-+static int numa_sample_hugetlb_entry(pte_t *pte, unsigned long hmask,
-+				     unsigned long addr, unsigned long end,
-+				     struct mm_walk *walk)
-+{
-+	struct hstate *h = hstate_vma(walk->vma);
-+	struct numa_sample_walk *sw = walk->private;
-+	unsigned long psize = huge_page_size(h);
-+	spinlock_t *ptl;
-+	pte_t entry;
-+	int nid;
-+
-+	ptl = huge_pte_lock(h, walk->mm, pte);
-+	entry = huge_ptep_get(walk->mm, addr, pte);
-+	if (pte_present(entry) && pte_young(entry)) {
-+		nid = folio_nid(pfn_folio(pte_pfn(entry)));
-+		entry = huge_ptep_get_and_clear(walk->mm, addr, pte, psize);
-+		set_huge_pte_at(walk->mm, addr, pte, pte_mkold(entry), psize);
-+		sw->node_pages[nid] += pages_per_huge_page(h);
-+		sw->nr_young += pages_per_huge_page(h);
-+	}
-+	spin_unlock(ptl);
-+
-+	return 0;
-+}
-+#else
-+#define numa_sample_hugetlb_entry	NULL
-+#endif
-+
- static const struct mm_walk_ops numa_sample_ops = {
- 	.pud_entry	= numa_sample_pud_entry,
- 	.pmd_entry	= numa_sample_pmd_entry,
-+	.hugetlb_entry	= numa_sample_hugetlb_entry,
- 	.walk_lock	= PGWALK_RDLOCK,
- };
+ 	ptl = pmd_trans_huge_lock(pmd, vma);
+ 	if (ptl) {
+@@ -968,10 +969,13 @@ static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
  
-@@ -1009,8 +1039,8 @@ static const struct mm_walk_ops numa_sample_ops = {
-  * @end: End of the range.
+ 		folio = pmd_present(pmdval) ?
+ 			vm_normal_folio_pmd(vma, addr, pmdval) : NULL;
+-		if (numa_sample_folio(sw, folio) &&
+-		    pmdp_test_and_clear_young(vma, addr, pmd)) {
+-			sw->node_pages[folio_nid(folio)] += HPAGE_PMD_NR;
+-			sw->nr_young += HPAGE_PMD_NR;
++		if (numa_sample_folio(sw, folio)) {
++			young = pmdp_test_and_clear_young(vma, addr, pmd);
++			young |= mmu_notifier_test_young(walk->mm, addr);
++			if (young) {
++				sw->node_pages[folio_nid(folio)] += HPAGE_PMD_NR;
++				sw->nr_young += HPAGE_PMD_NR;
++			}
+ 		}
+ 		spin_unlock(ptl);
+ 		return 0;
+@@ -991,7 +995,9 @@ static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 		if (!numa_sample_folio(sw, folio))
+ 			continue;
+ 
+-		if (ptep_test_and_clear_young(vma, addr, pte)) {
++		young = ptep_test_and_clear_young(vma, addr, pte);
++		young |= mmu_notifier_test_young(walk->mm, addr);
++		if (young) {
+ 			sw->node_pages[folio_nid(folio)]++;
+ 			sw->nr_young++;
+ 		}
+@@ -1011,17 +1017,26 @@ static int numa_sample_hugetlb_entry(pte_t *pte, unsigned long hmask,
+ 	struct numa_sample_walk *sw = walk->private;
+ 	unsigned long psize = huge_page_size(h);
+ 	spinlock_t *ptl;
++	bool young;
+ 	pte_t entry;
+ 	int nid;
+ 
+ 	ptl = huge_pte_lock(h, walk->mm, pte);
+ 	entry = huge_ptep_get(walk->mm, addr, pte);
+-	if (pte_present(entry) && pte_young(entry)) {
++	if (pte_present(entry)) {
+ 		nid = folio_nid(pfn_folio(pte_pfn(entry)));
+-		entry = huge_ptep_get_and_clear(walk->mm, addr, pte, psize);
+-		set_huge_pte_at(walk->mm, addr, pte, pte_mkold(entry), psize);
+-		sw->node_pages[nid] += pages_per_huge_page(h);
+-		sw->nr_young += pages_per_huge_page(h);
++		young = pte_young(entry);
++		if (young) {
++			entry = huge_ptep_get_and_clear(walk->mm, addr, pte,
++							psize);
++			set_huge_pte_at(walk->mm, addr, pte, pte_mkold(entry),
++					psize);
++		}
++		young |= mmu_notifier_test_young(walk->mm, addr);
++		if (young) {
++			sw->node_pages[nid] += pages_per_huge_page(h);
++			sw->nr_young += pages_per_huge_page(h);
++		}
+ 	}
+ 	spin_unlock(ptl);
+ 
+@@ -1046,8 +1061,11 @@ static const struct mm_walk_ops numa_sample_ops = {
   * @node_pages: Per-node counters, indexed by node id.
+  * @all: Sample every folio instead of pinned folios only.
   *
-- * Test and clear the accessed bit of pinned folios and add the pages found
-- * accessed to @node_pages for the node they reside on.
-+ * Test and clear the accessed bit of hugetlb pages and of pinned folios and
-+ * add the pages found accessed to @node_pages for the node they reside on.
+- * Test and clear the accessed bit of hugetlb pages and of pinned folios and
+- * add the pages found accessed to @node_pages for the node they reside on.
++ * Test and clear the accessed bit of hugetlb pages and of pinned folios, test
++ * the accessed bit kept by secondary MMUs, and add the pages found accessed to
++ * @node_pages for the node they reside on. mmu_notifier_test_young() takes a
++ * single address, so a secondary MMU is asked about the first base page of a
++ * huge mapping only; one that maps it with smaller entries is undersampled.
   *
   * Return: The number of pages found accessed.
   */
