@@ -1,139 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C604606A321
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 21:35:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C865606A321
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 21:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JGtXXZ+W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltVzOf1C
 Received: by kanga.kvack.org (Postfix)
-	id 077AC6B05B4; Sun,  6 Dec 2026 16:35:18 -0500 (EST)
+	id D12596B05B8; Sun,  6 Dec 2026 16:45:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 028B96B05B5; Sun,  6 Dec 2026 16:35:17 -0500 (EST)
+	id CEA736B05B9; Sun,  6 Dec 2026 16:45:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E819B6B05B6; Sun,  6 Dec 2026 16:35:17 -0500 (EST)
+	id C27A06B05BA; Sun,  6 Dec 2026 16:45:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BBEDF6B05B4
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:35:17 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 28131A84BD
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:35:17 +0000 (UTC)
-X-FDA: 85514864274.01.75CEB86
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 3ACCAC000E
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:35:15 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=JGtXXZ+W;
-	spf=pass (imf10.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.173 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 959916B05B8
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:45:40 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1B484160820
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:45:40 +0000 (UTC)
+X-FDA: 85514890440.23.DB90CB4
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 7C01B160012
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:45:38 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ltVzOf1C;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796592915;
-	b=sNs3isdjUe7nGSsgzjpZ8eS/Ctnbt276LecpPVnglsYjsFz3mMW4mQMigXDD5k/F+c9RoG
-	U6jvPAgtp9jPVY+El0s5I4i+Ut8+UrrtZpZ9Ylonqu0m4aNHXp7XpP+Sx0JuOyZvWIFJuw
-	Qm6xkQn4JiO2qr0X7vWvTHkLbTCfcyQ=
+	t=1796593538;
+	b=72LaQRZAWnAvzb6NRt8Gkm/MkezSRsUXMBv7n8mOfK/O1U5ulSAVMTONhyO9TwKAJ2tEVO
+	A8fSrlSRabffPg5ZkataqhQpeSbuooAZgX56P3/KpORYpFK76gGPCQTwOddEZHq8Squ6x9
+	qe7a9VqaQ1VZM37m19sB3WxPS7wzUeU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796592915;
+	s=arc-20220608; t=1796593538;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ei3SY2QiEcR3Wyk8RikZdz0wiagnNWv+ULFt8W0bAOA=;
-	b=DVxE1LUnmd8OILMeTI6QH2tMuQ0INi5aFG7DuYKDgxo4D+j05cRtGveKFWDcJN94ak2i54
-	4LY6k7mKGalcxqiUoVqEXgTiXtoxnvvqMaze/p6dzww3MlXyfEgRL9DeUx4CYCqYfCyWV7
-	zSxUbBXlnS7Kfn4IhBjVpkSEG9mlxSI=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=4uHVFYwEl557RvNrQW/AfYNlMWzeqtd8ffH60dkz9gM=;
+	b=18zW+REw4XTxj97k78ImwBPj4uPr1BIJH9ppTHuflxK/L9S2KwqSITJ7RxJNMKlAM9bBov
+	lnLougZTbGRKTCrt5dAIGDcINHzr4zW00QlqoB6HuZpUfipVlKmh1ZpnCS2EHGJPa567Po
+	p2wbdm+YPyYmBzCXGPDZfyZ3Q/hsMGw=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=JGtXXZ+W;
-	spf=pass (imf10.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.173 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b10d24345dso21231557b3.3
-        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 13:35:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796592914; x=1797197714; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ei3SY2QiEcR3Wyk8RikZdz0wiagnNWv+ULFt8W0bAOA=;
-        b=JGtXXZ+W7VrpJo5//Rd8vJA+6dtygcdrVfakIoDu2jVRcvx4CBpL/rygwgilBvJRNu
-         Vfz0e7Y2qhGC4edH4sVEwCTTjQbBBoU36A5064hTs5dnJl/UQukRyBCuBdbUPLpbW0zi
-         hHYRZfbNHqs5QAR0OO4IX7xkrvyYN7sXjH2Zs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796592914; x=1797197714;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ei3SY2QiEcR3Wyk8RikZdz0wiagnNWv+ULFt8W0bAOA=;
-        b=PEMhEGWp8dXovkspws6eaTkLfdSc0WYnl3ysVHC5cSc6/WW2u1fmXJGt2P2xW9ff3V
-         JZvp+aCF/eJ6u8z0bZEH20QzsbD10+Hfgq3UmDkmOeai5dQHPSka/Lk3L3y+PsheZ01w
-         5LkCjpFddVb+a0REBE/xyc6MMXtRlEpn6oFkJM9OsLyt+Y/2hJ5Vci/VkE9OmGu7iD6s
-         SgP36T3Zic26BpYIagzitVjaue8sf5O1UmwY/E/dHrbqBQFHGxCYW2bsFQyvbsSADols
-         RyATFoTuZUaG+lUKrFgwdF2W8nxxLZ6FQx9/n8dFCPHYf7xjKUCAottp08RX0X47ro7P
-         kO0A==
-X-Forwarded-Encrypted: i=1; AL+hErFoMmPb0zCznoGMddcpDEfr8u0l1/FrDE2mmRhUdmpMqGAY3FVH6GDTQn1KnIFmZe3Y2D0Z8aLueQ==@kvack.org
-X-Gm-Message-State: AB4q+uEJuXsbNZ8gAJboLy0O9ODOvImwRrU9NcdXRuKB4VV9YHVHpMpF
-	WK7vFt7brQ4KWUA7VvWj713uruwAnovqG6Hu1ARs0o2RaScAb59oCvwx8NGAHl8UBqA=
-X-Gm-Gg: AZFdTZdjelmvhv2RzyGVdjPdcZKa6SPgOwx3m/VnggdYXFXWgMd8azXt1z1pM1Mb+yh
-	zvDEWxDArk9qhjAvXCc9ywedpGOO2LqfKOUYC1K76wEjUkOV6TKNuX2USGRaHnwxYpgBeSafpJ5
-	gLny4poJ7qyWZfLJbDC0XYim3dXZhiYqA5kmmAv7evjk0mFYv7JsOSOKkgPzDk5BK1Oz/6li/bs
-	O7Ofr0btaBv15i+N+oFl+iMfKEfm+No4JO4hd2YO4us7+caMH//SR9FO7JLigsHoUf4c15+DL80
-	zCTHIDo4Z/NixdL+jCl9epYVv59GRzfzK7aHJtgS1FBkUuYNULSuq8A9+WkUMh+rxImWQO8lqng
-	drPvwc4C46ymjBVZhmsBxVVt6680Kr64OYPbnRh+s72fUegFgkC8qvjPqjKOtlMaDHwn/llnzhp
-	EuYQknm8g0QHlaF1QzG6ljkYcfoZoOWBfrGh3CgtcNMBZ+Ii0D0TtKeAt2uNAd/kn1ms5O4LKwx
-	kLkTSFRNCh/P6p/qUozqDB1WPLbdDiE7Y4e2TNUv3EfYuItvYc23BgDsOGfEHZYWmMY7B9lhHRZ
-	p84hq2THGh9atg4Y/wz+bZBaV/FJUnN+nIwJTzruv/QATNaRC/7rk0BQm4VNKdXJDIyfa1wkpHS
-	QX8JELhGuEkw0LEpnm3d2SgAq0U/gGVc8YlVv+emOTmfIAReqETHrJvloiTo4TXBlfQxQqN4wHW
-	SB6vg0QZiDw4D/cndfKajbe2ihLqJtceb03bKsQBdFDyD9YrwVPISe/MbObM7LZGjlQShM97Ibd
-	76oVcKBQ/H8MALFKsGyZIg=
-X-Received: by 2002:a05:690c:6383:b0:8b3:5121:3d7d with SMTP id 00721157ae682-8b660d4aaabmr38033377b3.30.1796592914332;
-        Sun, 06 Dec 2026 13:35:14 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660869004sm37285157b3.10.2026.12.06.13.35.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:35:12 -0800 (PST)
-Date: Sun, 06 Dec 2026 13:35:10 -0800
-Message-ID: <1551e5c9a0655c307015b88380590c8bdb86c891.1796592593.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796592593.git.chris@chrisdown.name>
-References: <cover.1796592593.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [RFC PATCH 3/3] mm/cma: keep hugetlb_cma areas out of KHO bootmem
-To: Mike Rapoport <rppt@kernel.org>,
-    Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
-    "Liam R. Howlett" <liam@infradead.org>,
-    Vlastimil Babka <vbabka@kernel.org>,
-    Michal Hocko <mhocko@suse.com>,
-    linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    Pasha Tatashin <pasha.tatashin@soleen.com>,
-    Pratyush Yadav <pratyush@kernel.org>,
-    Alexander Graf <graf@amazon.com>,
-    kexec@lists.infradead.org,
-    Muchun Song <muchun.song@linux.dev>,
-    Oscar Salvador <osalvador@suse.de>,
-    Frank van der Linden <fvdl@google.com>,
-    Tarun Sahu <tarunsahu@google.com>,
-    Samiullah Khawaja <skhawaja@google.com>,
-    Suseendran Bhaskaran <suseendranb@google.com>,
-    Changyuan Lyu <changyuanl@google.com>,
-    kernel-team@meta.com
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ltVzOf1C;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 40A8F44959;
+	Sun,  6 Dec 2026 21:45:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DDC1F0093B;
+	Sun,  6 Dec 2026 21:45:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796593537;
+	bh=4uHVFYwEl557RvNrQW/AfYNlMWzeqtd8ffH60dkz9gM=;
+	h=From:To:Cc:Subject:Date;
+	b=ltVzOf1CEOqJyD6+hjHxspTqUmbsTdiCKbXt2zvEMnwGC9xyD3FRI8JlRyX9k3/fp
+	 nMjzcyOr4yQ6YSGDGtES9+xLh7J1zXtq4Y+KTzwMdBwNDZzGxngDcgtvR8vO6VIXSu
+	 ByDD5a8pjF5W0wXede9QkIf/cKppvq5MXcxl9N9dm9MvUauoHCivIAN1qtb+j/7Umi
+	 02FZZ83oO4t7lZ6MFVfxy9CHqPsMG75AFKOHDCJ9agUQwQkrKq0NnkiBsiaUfiIG/z
+	 dsD+uctBCZuE/7kRjgxL40Voql8HuSpW7pepQWHOci5hrTj3CGwJRX78GLbNPj0GjE
+	 fo3mjPJSiODOA==
+From: SJ Park <sj@kernel.org>
+To: 
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Quanmin Yan <yanquanmin1@huawei.com>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	stable@vger.kernel.org
+Subject: [RFC PATCH mm-hotfixes-unstable] mm/damon/paddr: return only valid address from damon_pa_phys_addr()
+Date: Sun,  6 Dec 2026 13:45:18 -0800
+Message-ID: <20261206214519.85869-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 3ACCAC000E
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: 3oi8jfgpqiog3xz3gf8krfxocgpuu4k1
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: szjyopc8id6k6699istm87ejp9p5tm9m
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796592915-72711
-X-HE-Meta: U2FsdGVkX1/PeQNXj60oJCFeIrq06F/NuQ4YxuAqiIZkxNC+QJM2+D6MBG46dhhL5rS4JJY3GMceON7Uhfh1q/9nYVTqrrWAuZXTG+5lSF0S1r7pEP0zpfAvnGehOwCdgRcGYTS4ALeLihDT6ce4K9PfVFlG4/VWQMp7hgDOjKPvQEyNueM6YHeSYZrFrQjZcT+lXpJtBY9A/q+Ewjx4Q5K7aWCrfqnGY9uYU626tAMVR6saKNd6nYxq+H2pHHA8MEpmlxfFGWmktXQNY+/WpZxJlNSGgggq2TuSCDzNm8YmctP/xmEAqEsue2nxlrJsqsofKL4gwmHLFAG64xxibix0pLHPgYyox0s+al2LC3wymtge/SHREHuXvO+U8uRRK+SVHvJuvIeBs4GNAOrGBtKZsZ5eUTH78PXl9rPK56WB5MSulBarYQyOHYTCCT7NGFIEDtjDheipqko8H43Xfj3NiHizV4flDHvH9PDoYi3ov5VceVIbL4Mvo0ZnsuoF7PZAfW7HRAMxQK9QE0SEvx3QFofcbZLvAV33XHyvrrPZSIkvOYmOCe9mPr7aTcSy+EfnusAIwAC1zr4nWIWary2O0mbeAIpo2v2OTCw1k5CMqY2+e8vZJMNtWrxKpj0Z2XGdbsrrd+gsXEKoyeH4khj3dlPFXnJsTlLTnG6phL+epNiU4XDOQI+JRdYah/C8rbyZRhaZI64VnAmOoS3heh+WBShmIvIjZejQo8pPERJtOZCjc/RJiADOSPfaRhkNZcia5U3dxJ6FGFuimJWmfz2kYp4i7RRlKZZGZ40BA7y/zVANNZpX5JCAl+k8G1XqR98HMsY3HsACPQ8cjoQDWnWEID0hQNdmipjL0jj2udXwtNJoaIvVbgNHyWWvVNLrJu8dRp3mCZygxXahVS6wMhS1l9uhFVfNsp4xICRlVtTp1Uzr+trEc7b3mio5wPx5Kio2+bebOfrI8ddTZpu
- Q4PfHq+6
- W7vIt8GqFcURXITrdHV7YTr0ROAC6P439GpWW0VO5h9y8COQQ76LUD3BG6U0JvMyhAttRrdBZYf4vAiuEAxNLsEEgPliK8EG3Zwc5W5Cf1zwm7MxKhCAC+Jg5XE+rfcaCKKTvOWr3Si8E6YRtGuwG/kBOg1IuCsWny9ZD8V+2tvX6qH72k2NgJG2WSWqgpifm4gEML4Dp0C6TP31VzKKpm8wQWUpGRiv50Kz6CgA0A5wglj196ZJxVhqO6ooxcO8y0vJtPfCrc0LMFzJA99B+KY01x4UktgDteYLCYkvuUamIXidguZxapAhG0XgtiI3qH8oYEWgDhAvnKfAYt1thtaYoG444uMfbhMk7CD1gNmwntXfBzO3iZtxBjPEvoQnZQgMnOVMDR8c+DBRCWNwQNMqvYeyxvXJh0qcKSQx1WpXHDk0ru0sbsw5WjQNXCPEq9BgOT53JSkA/04UQyN84ocJhoAeuYoNf7E+91f2L0g9JAkorDqMfCOvfPO0VhiSfBIYd72GnjfciKI++6cy+04R3FWgVEogUqfRORUwgjmRZ3EuI2okLde5M/ps3tqIj5qBRh8q9IN6z/Sxr1vBbJM3eT/UiR7UlRP0DkGWonnURh9sGXQv0yZR350h3d7mzpCAQotOEdZull/ya09eanjhkvGE5Yf9WL1UoLLLBGApKqgvzh5Wf+c++59SR7bpq8QMo
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 7C01B160012
+X-HE-Tag: 1796593538-16402
+X-HE-Meta: U2FsdGVkX1+bQaOVnkKm/TWfS3U1gE/XkQacJ8Xz+bLftdfxl8gmJWtPnf3jUE5sOj3YKNB2MxVTUeXRvb0f6rd3Hdb7fdZYZWuNwgmNBgh2n3QdXn89FkLhqJaoNJQncGHSQQC+D3cEp6xFlXcl5z2+MnfAG+d86kDQL4Z0B1lymqCtTg+lZoSCq/2i/dx/SXklNAW19QqO+hUF2jsq54us4hHcJTd3TYtO6c+QA5SBDm2iq/JnWQPADuGN6RmX3GS5h+7wBF5d5U7mTZrVR+ccuchRi7PIEXiMf/w0LUTK3ERuqdAjGVt6HAFKe+aS4zqJ6JNUMVcWmPq0RTCAIw6XvWGuMFtF7kU1L9hR07wPz+dvbAPX8wvcrPyTNp0kAWiYHZ0e49IFqd1uG9CHO56iqVeuAs5v42mQpTr8g2PfSYKWWmYV7CyzpCrGowT7nU9Q9erht3w7gyOaOU+j+Z2dhtPR5nalbCqlC23V8MEN0qX/QH/38KzTfRUmxnDHnWc/ZfI0CZIPYLLiM7KYLYrg4FShNZy5fNw6r7FGjshwCmTzgxVHq7uCKQjVxUvpda5Ww28BOXn0h4bsRglnEwqdLnYep3ZgzNzO1R5fzmaNbhH7NNTGiWZKSJZHyevoDgPxA/THTq/OwDS7wV6DPp8X8VGkRXyLX3avYrA053eGAmRSg5ZQB3lU1Wr/ZebLVAIGGvhN8BuAFBuPOR59Z+kAcAtoNotjfmhMP7B9IdhpZlCKWR4e5yex1JBrhSMoORQAZ3RTeJT3MCK23avKnBUOf0mrPLoJaoZq8z7cJ9mm9ElCiTPvIDX89TMLXsGvricYtujRG34ZJuTeVj2iZDGU3yhaCkEooMc9fKtgSHGLHYRMnxjWiGQCoaVibm5AKIPr1FT8Pnv5BMuawUyex/0wLgqk7ZFlp7dMa3QRBTDHwXT9O7def75jgCDNf7NMFkVA/PeZGlYtrptrjZc
+ l7EVLkdG
+ HZC69BcjiX8fVRmq7lVZhQcKQIYSAW95GVCunTFX7nRpWeFVhc3g/vz5ky8wJvl+Km/+p1dY5dtWwtiBi+VazXDBb2eprhynC7l94bhQNLMKQ5/+OBt6I9rP0cgvuk2JhORiFjTU1Qa7rAaymeNR+dUUgw7glJ4eChSL3picpVMaGnxRZBTJxeqFfDok4O8m+XLkepYOG+lHmaVb3/tfmugPStMjIUSbwUSUKONiPPCLHGlXGNwUiT9lpgVf/JQ9IZSuEECKTR5IGOYBZMtXmDW1hEKHVXYbLBjSS2wfmu4EgzH5XdWQodb4XNuZrAhRi7w31RS2jDi7kb5JhuLt1cxIYXcEQ7osbOfu/2BMv/F0V26mHtt1N21Dhu8enG3b0+8ow77gR/5EQ5LiPs2L55wgUdPICOyIhAfeK/ovN7C5RfV8Vm8SbNVz7PPKUHuiESIVQjPrjxHwXFsWmXiN3j96lLtxyjIN3HK++bpD8nWa+Ujj7Sc6Y/5BCncLaykgs3DzdgCPu+NZ42rMfDaX9REN6u8/EgkrhY+vIst9lV6Kc8JVhQaVtSY8ZVg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,158 +95,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In Meta production, we have seen KHO set aside about 30 GiB of bootmem
-on 64 GiB hosts and about 42 GiB on 256 GiB hosts, all of which boot
-with hugetlb_cma=6G. Those totals are from a kernel without "kho: fix
-bootmem sizing", where each GiB of hugetlb_cma costs 4 GiB of bootmem,
-so about 24 GiB of the 30 GiB on the 64 GiB hosts comes from the area.
-With that fix each GiB costs 2 GiB, which is about 12 GiB for
-hugetlb_cma=6G. On a one-node test guest with hugetlb_cma=1G and that
-fix, the total bootmem is 2564 MiB without this patch and 516 MiB with
-it, the same as with no area. Bootmem is released to the page allocator
-as MIGRATE_CMA, so unmovable allocations can't make proper use of it. In
-our case we have seen allocation failures, and in at least one of them
-memory was stranded in CMA.
+DAMOS action handling functions for the physical address space, such as
+damon_pa_pageout(), walks folios of the given region.  The walk uses pfn
+of a given physical address to find the folio.  PHYS_PFN() is used for
+the address to pfn conversion.
 
-To fix this, let's allocate the area with memblock_phys_alloc_hugetlb().
-cma_declare_contiguous_multi() only exists for hugetlb_cma, so the
-single range that it tries first is allocated that way. This has two
-effects. On a KHO boot the area avoids the bootmem that the previous
-kernel handed over, since the allocation retries when a candidate
-overlaps it. The reservation is also marked MEMBLOCK_RSRV_HUGETLB, which
-KHO leaves out when it sizes the bootmem for the next kernel.
+In some systems, pfns and physical addresses could use different types.
+On 32-bit systems having Physical Address Extensions, a pfn is 32 bits
+(unsigned long) while a physical address is 64 bits (phys_addr_t).
 
-The area also stops preferring mirrored memory, with or without KHO, as
-memblock_alloc_hugetlb() already does for HugeTLB pages. On a
-mirror-capable system that doesn't use KHO, hugetlb_cma can therefore be
-placed somewhere else. That is intended, since the memory is for
-userspace.
+If users set a region of addresses that are extremely high, the address
+to pfn conversion could wrap around the ULONG_MAX.  The wrapped pfn
+could again be used for next address calculation.  Because the loop end
+address is calculated in phys_addr_t without such wrap, the folio walk
+loop could infinitely continue.
 
-The multi-range fallback is not changed, so its ranges are still sized
-as bootmem. But the single range can no longer overlap bootmem, so a KHO
-boot reaches the fallback more often. That is only safe with "mm/cma:
-honour memblock flags in multi-range search" applied first, because
-without it the fallback can build the area over preserved memory. Making
-the fallback skip bootmem as well would fail the reservation in a case
-that works without this series, so it is left as it is.
+The issue will not happen in real use cases.  Real sane users ain't have
+such a setup.  But the consequence is bad: infinite loops.
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Fix the issue by limiting the physical address to the highest address
+that is available for the given system.  Calculate the upper limit using
+the max_pfn.  Apply the limit to damon_pa_phys_addr(), which is the
+single function for all core address to physical address conversion.
+
+With the fix, a slight behavioral difference under certain rare setup is
+introduced.  Let's suppose the user sets monitoring target address
+ranges beyond max_pfn.  Then, DAMON will effectively map every
+beyond-max_pfn memory to the last (max_pfn - 1) page.  The last page
+could be monitor-sampled multiple times in a single sampling interval.
+DAMOS actions could also be applied multiple times to the page in a
+single DAMOS apply interval.
+
+The impact is that DAMON could be suboptimum on the specific and rare
+setup.  But it is much better than the infinite loop.  Sane users ain't
+make such a setup after all.  One possible workaround is using an
+invalid but safe address as the limit, e.g., PHYS_PFN(max_pfn).  But it
+makes damon_pa_phys_addr() return an invalid address sometimes.  It
+could require callers to take care of it.  For code simplicity, allowing
+the suboptimum behavior under certain unrealistic setup is a reasonable
+tradeoff.
+
+Signed-off-by: SJ Park <sj@kernel.org>
 ---
- mm/cma.c | 45 +++++++++++++++++++++++++++++++++------------
- 1 file changed, 33 insertions(+), 12 deletions(-)
+damon_pa_phys_addr() was introduced by commit d8096848e73e
+("mm/damon/paddr: support addr_unit for access monitoring").  But the
+infinite loop issue has started from the adoption of it, starting from
+that for DAMOS_PAGEOUT.  Hence setting the DAMOS_PAGEOUT adoption as the
+Fixes:.
 
-diff --git a/mm/cma.c b/mm/cma.c
-index 3e5f69f315db..c035e67e9353 100644
---- a/mm/cma.c
-+++ b/mm/cma.c
-@@ -362,8 +362,24 @@ static int __init cma_fixed_reserve(phys_addr_t base, phys_addr_t size)
- 	return 0;
+Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
+Fixes: 85246435b249 ("mm/damon/paddr: support addr_unit for DAMOS_PAGEOUT")
+Cc: <stable@vger.kernel.org> # 6.18.x
+Signed-off-by: SJ Park <sj@kernel.org>
+
+mm/damon/paddr: infinite folio walk fixup
+
+ mm/damon/paddr.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
+index 2cfdc356b415..41bbd47fb415 100644
+--- a/mm/damon/paddr.c
++++ b/mm/damon/paddr.c
+@@ -5,6 +5,7 @@
+ 
+ #define pr_fmt(fmt) "damon-pa: " fmt
+ 
++#include <linux/memblock.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/page_idle.h>
+ #include <linux/pagemap.h>
+@@ -19,7 +20,7 @@
+ static phys_addr_t damon_pa_phys_addr(
+ 		unsigned long addr, unsigned long addr_unit)
+ {
+-	return (phys_addr_t)addr * addr_unit;
++	return min((phys_addr_t)addr * addr_unit, PFN_PHYS(max_pfn) - 1);
  }
  
-+/*
-+ * Importantly, we mark the reservation as MEMBLOCK_RSRV_HUGETLB which keeps the
-+ * area out of KHO bootmem.
-+ */
-+static phys_addr_t __init cma_memblock_alloc(phys_addr_t size,
-+			phys_addr_t align, phys_addr_t start, phys_addr_t end,
-+			int nid, bool hugetlb)
-+{
-+	if (hugetlb)
-+		return memblock_phys_alloc_hugetlb(size, align, start, end,
-+						   nid, true);
-+
-+	return memblock_alloc_range_nid(size, align, start, end, nid, true);
-+}
-+
- static phys_addr_t __init cma_alloc_mem(phys_addr_t base, phys_addr_t size,
--			phys_addr_t align, phys_addr_t limit, int nid)
-+			phys_addr_t align, phys_addr_t limit, int nid,
-+			bool hugetlb)
- {
- 	phys_addr_t addr = 0;
- 
-@@ -378,8 +394,8 @@ static phys_addr_t __init cma_alloc_mem(phys_addr_t base, phys_addr_t size,
- #ifdef CONFIG_PHYS_ADDR_T_64BIT
- 	if (!memblock_bottom_up() && limit >= SZ_4G + size) {
- 		memblock_set_bottom_up(true);
--		addr = memblock_alloc_range_nid(size, align, SZ_4G, limit,
--						nid, true);
-+		addr = cma_memblock_alloc(size, align, SZ_4G, limit, nid,
-+					  hugetlb);
- 		memblock_set_bottom_up(false);
- 	}
- #endif
-@@ -398,15 +414,15 @@ static phys_addr_t __init cma_alloc_mem(phys_addr_t base, phys_addr_t size,
- 		 * memory in case of failure.
- 		 */
- 		if (base < highmem && limit > highmem) {
--			addr = memblock_alloc_range_nid(size, align, highmem,
--							limit, nid, true);
-+			addr = cma_memblock_alloc(size, align, highmem, limit,
-+						  nid, hugetlb);
- 			limit = highmem;
- 		}
- 	}
- 
- 	if (!addr)
--		addr = memblock_alloc_range_nid(size, align, base, limit, nid,
--						true);
-+		addr = cma_memblock_alloc(size, align, base, limit, nid,
-+					  hugetlb);
- 
- 	return addr;
- }
-@@ -414,8 +430,8 @@ static phys_addr_t __init cma_alloc_mem(phys_addr_t base, phys_addr_t size,
- static int __init __cma_declare_contiguous_nid(phys_addr_t *basep,
- 			phys_addr_t size, phys_addr_t limit,
- 			phys_addr_t alignment, unsigned int order_per_bit,
--			bool fixed, const char *name, struct cma **res_cma,
--			int nid)
-+			bool fixed, bool hugetlb, const char *name,
-+			struct cma **res_cma, int nid)
- {
- 	phys_addr_t memblock_end = memblock_end_of_DRAM();
- 	phys_addr_t base = *basep;
-@@ -477,7 +493,8 @@ static int __init __cma_declare_contiguous_nid(phys_addr_t *basep,
- 		if (ret)
- 			return ret;
- 	} else {
--		base = cma_alloc_mem(base, size, alignment, limit, nid);
-+		base = cma_alloc_mem(base, size, alignment, limit, nid,
-+				     hugetlb);
- 		if (!base)
- 			return -ENOMEM;
- 
-@@ -560,6 +577,10 @@ static int __init cma_range_cmp(const void *a, const void *b)
-  * Create CMA areas with a total size of @total_size. A normal allocation
-  * for one area is tried first. If that fails, the area is assembled from
-  * up to CMA_MAX_RANGES of the biggest free memblock ranges above 4G.
-+ *
-+ * This is for areas that HugeTLB pages are allocated from, so the one range is
-+ * allocated as HugeTLB memory, see cma_memblock_alloc(). The multiple ranges
-+ * are not, so they can come from KHO bootmem.
-  */
- int __init cma_declare_contiguous_multi(phys_addr_t total_size,
- 			phys_addr_t align, unsigned int order_per_bit,
-@@ -577,7 +598,7 @@ int __init cma_declare_contiguous_multi(phys_addr_t total_size,
- 	 * First, try it the normal way, producing just one range.
- 	 */
- 	ret = __cma_declare_contiguous_nid(&start, total_size, 0, align,
--			order_per_bit, false, name, res_cma, nid);
-+			order_per_bit, false, true, name, res_cma, nid);
- 	if (!ret) {
- 		pr_info("Reserved %lu MiB at %pa\n", size_mb, &start);
- 		return 0;
-@@ -683,7 +704,7 @@ int __init cma_declare_contiguous_nid(phys_addr_t base,
- 	int ret;
- 
- 	ret = __cma_declare_contiguous_nid(&base, size, limit, alignment,
--			order_per_bit, fixed, name, res_cma, nid);
-+			order_per_bit, fixed, false, name, res_cma, nid);
- 	if (ret != 0)
- 		pr_err("Failed to reserve %ld MiB\n",
- 				(unsigned long)size / SZ_1M);
+ static unsigned long damon_pa_core_addr(
+
+base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
 -- 
-2.56.1
-
+2.47.3
 
