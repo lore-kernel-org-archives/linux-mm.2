@@ -1,102 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B24EF606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0AE2606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=A3yNp70u
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dhkJgx8C
 Received: by kanga.kvack.org (Postfix)
-	id 8DCFC6B05C1; Sat,  5 Dec 2026 20:40:09 -0500 (EST)
+	id CADA66B00EF; Sat,  5 Dec 2026 20:57:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 840126B05C2; Sat,  5 Dec 2026 20:40:09 -0500 (EST)
+	id C85AB6B05B1; Sat,  5 Dec 2026 20:57:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 77CCE6B05C3; Sat,  5 Dec 2026 20:40:09 -0500 (EST)
+	id B9ABE6B05B2; Sat,  5 Dec 2026 20:57:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 515096B05C1
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:40:09 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C41061A06FB
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:40:08 +0000 (UTC)
-X-FDA: 85511852496.05.191B7ED
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 15CC220007
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:40:06 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=A3yNp70u;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf31.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com
+	by kanga.kvack.org (Postfix) with ESMTP id 801856B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:57:31 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id EB26840797
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:57:29 +0000 (UTC)
+X-FDA: 85511896218.14.283C789
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 2ABDD140006
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:57:27 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=dhkJgx8C;
+	spf=pass (imf23.hostedemail.com: domain of rientjes@google.com designates 209.85.214.171 as permitted sender) smtp.mailfrom=rientjes@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796521207;
-	b=t02p4gUP8XRdCKSqsbu+YEUdU0RbT8d3gAvyG8RaGEZf7D4AK/PNBd6TQieAEQDKHnsKC3
-	eykK50IXWd5UCPn5oLsQVulTTO95rE8AJH+JDNFBk7FnidIzibcbpIdx9FS8/gdv4TgZyl
-	XpRB+6elQkBGGXD8k1nY1gWC3bjLvFg=
+	t=1796522248;
+	b=fs7PzcOwDAcQt8zzetEP49LuUAXpeuUu1+Mz1g3UXq9ltlUbHBxCrv8+tRJszHaTV1WVxO
+	lDaDfcZhnXLgi/bqOqFJe01/SA9jJpoxM+aJcnC/0QDxPeVAeCzutiiu73sPYekc17VG0q
+	jpluxPOtjhFYG95hOQ7WCFizq1Jg6Nc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796521207;
+	s=arc-20220608; t=1796522248;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mNPV/RiPin2Y8llWK6aL3DInBuHgfKh2O4iO5kyJ8ng=;
-	b=NDIzG18CyMWkmLsRaOGIh1Ut/VStuPAFLGA4PGeVYANU3z5+OcaHJEhDKak/2eNF+Qv4+j
-	nkzIpw1WYoq3un+YDy3fZ2xZHSIBZUPbnazsYMJzgnx5Ce6xzVZuKlumHOrnmuYL8NBzhZ
-	3RYEV5QnngOZ0CCvjDeA48CldEN5J7A=
+	bh=uJtzQLwMznkFbO8h//uKH5rnQd1WqADB6Fn45fK9e8E=;
+	b=Ns6Rx8BWygard+UUgs+4nw+5SdQAl6KJLgpmPIFhi+fyUGhU8wJcdeacfwZQjC3VTTMweQ
+	k3ezlt/mA73vRhOix0/3oZVed+w2ORHO6jUuQAfLHm2W+lZJHVkNHMMU47tUTQlmlVRWGP
+	hqYDAbD0MSCCpdTdRmu805vQhRRdtyc=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=A3yNp70u;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf31.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=mNPV/RiPin2Y8llWK6aL3DInBuHgfKh2O4iO5kyJ8ng=; t=1796521206; x=2111881206; 
-	b=A3yNp70u/EA6v4ehuIbbyF2+wHFc9niQS1nSej0qAqMfeAMSsI7awTjKNEx2oYSShVzDIm7hwT9
-	WwSLGVgGVe/MIgZzZou4hg+FmvgbNmD1GXhhK8uwY7mim1ZR9TE30rVf2V2qwutUcNS6Aj8FAhKre
-	5BgFngK2s1DCYDwmlDKw7n3H4xa4RQhDToFPHytMm1CUv6AyuU3HkUY2218I4RjTL6OvU51YzTrUD
-	9RAXFVbqKzddIg5KovoHz/Fmi5IlAqlPa5GPmPyloKVeKabqU/W8bOL/eZG4WXqEIkW/TTj2uznYw
-	ZiXX0qx8E9cph4QE8hcVIyd6+mKZr2oVQpYQ==;
-Received: from [191.19.134.178] (helo=[192.168.15.100])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <andrealmeid@igalia.com>)
-	id 1xa1ER-00000002awx-0QpE;
-	Sun, 06 Dec 2026 02:40:03 +0100
-From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Sat, 05 Dec 2026 22:39:21 -0300
-Subject: [PATCH v9 7/7] selftests: prctl: Add test for long thread names
+	imf23.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=dhkJgx8C;
+	spf=pass (imf23.hostedemail.com: domain of rientjes@google.com designates 209.85.214.171 as permitted sender) smtp.mailfrom=rientjes@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0afdb97abso32565ad.1
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 17:57:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796522247; x=1797127047; darn=kvack.org;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uJtzQLwMznkFbO8h//uKH5rnQd1WqADB6Fn45fK9e8E=;
+        b=dhkJgx8CDSSR+YJUyNUYvVznzwTwphx/L0473FvuFhfT2rsPnOomRjtuRiinPp3N9K
+         dOPVYb7ndIccS+zsV4/cqanwTyh297jGvGsU3I4ep/jpgPCdHwlo1e4akVlvKtPGxKLG
+         ctNg0vjnSoVY4TeANRyzzNonn6JcjgnY7c1HUjZrbteqmiR2gpAvkB4M4o9UxvlPRxEn
+         yMstnMONAGJwP8OeOZxcMjn7FeLp/hHzOb3b+BOuW9RF5YD2KZgBfe4vUl3YtuTVdNNY
+         2QTjhfmlTmXdbL5NateO03GEcmzdXFvRApnLIgMlI+5rAitsoaccio1SI0UZP6TDmHLM
+         11Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796522247; x=1797127047;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uJtzQLwMznkFbO8h//uKH5rnQd1WqADB6Fn45fK9e8E=;
+        b=GCvutmRCfG47V4Dwl/s82vmzMU6I+2rY8Bin8PC+MfXdRa+EG/T6Rc5LsuNTXuMZ5T
+         kceBXhqeOw5cvYg/bz/F58y8jLEJZSUutRzi6W27C/NdOhK4OZ0ci4MX8XMEzvtrEqhJ
+         pHIcdQlWUnltkoXaSGmJPHOKG0IbE29hGZCT6RDFr6LNMEHjPWYeH7s7QPOTUa/PSrog
+         WJ8Km/0YxGhFlJnKD+YPVvlRMMwePClex/HB+iZEVnJwKDnhiY4sqtx3lHY7ClW1p0kz
+         O2bHTV3YUqHsithx3yJgjQ0txGzZCCEdxji9vHO5Seoqri0Pe1q7WoX6vP90pBmn0U4V
+         KmgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFzZ1D5Lb9pgZT+vGFiwuiESM0XjeiyCmmQZir2qKhanX74SS7UEmRrcMbZkstwhwsBpWv+/2B09Q==@kvack.org
+X-Gm-Message-State: AB4q+uFnOgNNT3ZRaIkVxIdFLNak/Z775k087rE1RLh9FjqJ4pMsR14T
+	5YduBmXGwO34YHf9QR22li6spLwjX7e+crdDrKEqv+lDoErMvSaBwoFyrl5LvLSu3Q==
+X-Gm-Gg: AZFdTZcr9GvwjBqK4tnodeU/Wcv20sgT6dR5xHwp29Ib6HJqOHG4sY47yuzckS+vYWT
+	irjD3KJMRnMwdk7fFS3mktbSOW8jKkS0wwAv1uul8VAw2/UPBtOfSGFKihChiCTatfpV/fDtUQW
+	25F/d+lbrfIdgOPzB9L/BnypSUfRxu0q0+4s7C9/NhmqYjmLZR2iw+rB2KAOqjuY2iaPppP3ymR
+	68YQq6YfA4xrn0f9WIcmdcTiyoyKopidqRI0fvx2pH+0SeUi0kpVGqmYiTnU02I4xZo5gJfUMke
+	ahYBv0dQ3moI8VZFwKahuw6BqdDI2YXYxKxgLmA7XO6jVc+5cFJWl2PdRXah6v0D1qRwKjsLdVk
+	EmS0+piXEzFr0fEHWONciznT59ZZDTlQcQWu2f68nh4U5AJcYvhdZX860xruT9/X3tcAcj1pdEo
+	KDi98f9TWLun+szPkrbzVI9YTzACoVJXJ1txJkq5XFt9Un2ZnxHYeKt2RB2oRHxR/dp/zJ4+NgR
+	pJeh+OGE6vNmK5wl4acr9kaY+C5KMO659wQJ8Bz6emp8lJh00m8vQM2vTM8FwOtDkv1hC0a1aiO
+	NV3iu38ROJodb5vJK5pyVE3BF2z74GMyVLOjR2iGDE4QcdwRkN2xpd+eVQig05+c8uFoffLXx0K
+	Y7fnqde9vi3WvK7uzQWkBLkPfMLnnip+fprq+bcGn1aEDKOFICs18rXTjoFvHpDDF61fLoCtfnJ
+	O7YHDyF0ekeKet9O8/5TRy4iwIsRHoC05NdE8Z1UWuZg==
+X-Received: by 2002:a17:903:40c9:b0:2f0:a102:c16e with SMTP id d9443c01a7336-2f1f4d5b069mr1389365ad.18.1796522246305;
+        Sat, 05 Dec 2026 17:57:26 -0800 (PST)
+Received: from [2a00:79e0:2eb4:9:4af:b01b:ed89:6bed] ([2a00:79e0:2eb4:9:4af:b01b:ed89:6bed])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9c004sm16082956a91.17.2026.12.05.17.57.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 17:57:25 -0800 (PST)
+Date: Sat, 5 Dec 2026 17:57:25 -0800 (PST)
+From: David Rientjes <rientjes@google.com>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+cc: Andrew Morton <akpm@linux-foundation.org>, 
+    David Hildenbrand <david@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
+    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+    Sarthak Sharma <sarthak.sharma@arm.com>, 
+    Johannes Weiner <hannes@cmpxchg.org>, 
+    Suren Baghdasaryan <surenb@google.com>, 
+    Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+    Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+    Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [patch v2 0/2] mm: kunit: complete the 2009 mm test suite
+ trifecta
+In-Reply-To: <a851bc6d-2ccb-474d-b37e-37f2a88a1e4d@kernel.org>
+Message-ID: <114556d4-d622-b217-f572-32723b0e0f07@google.com>
+References: <20261129212551.1812084-1-rientjes@google.com> <a851bc6d-2ccb-474d-b37e-37f2a88a1e4d@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-tonyk-long_name-v9-7-98244983d8b3@igalia.com>
-References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
-In-Reply-To: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
-To: Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, 
- Shuah Khan <shuah@kernel.org>, willy@infradead.org, 
- mathieu.desnoyers@efficios.com, David Laight <david.laight.linux@gmail.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, akpm@linux-foundation.org, 
- Yafang Shao <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, 
- arnaldo.melo@gmail.com, Petr Mladek <pmladek@suse.com>
-Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org, 
- linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-X-Mailer: b4 0.15.2
-X-Rspamd-Queue-Id: 15CC220007
-X-Stat-Signature: 1oeb9qm6rds993c51hpugiuesuqqr18k
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 2ABDD140006
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796521206-504986
-X-HE-Meta: U2FsdGVkX1/36lp7/O9pkfcGMTPMxd/8mZqC3tYBsMN3WBAYxq9SgKBGIbIPcjoRqQfbR5IQ8rg1oEdPiCH+MU9qww9WgVVOHH8JryUd/PcPeUybcjKzDEhtEXP2lo4DpWXlJRpMqFSU7JumZtikHKIQFSyBamlgkXiegIo7SQm6necMfYJj4gEL4jEyoFrK5IE+RVpCccXI94bPe10xXoiizfkdqgxcSRV+wZwHJNog7jUIh2WsVsxCyP1ggNq2cfVedeUDgXlBkM31Z9djpmrHCcIAVDUAaFpa51eDQOAPiXne2aGjxhgrFRV0ZK3B48ZCiLOK82FCyjkr0smdVDZzYwurAQuMuPVLnPfXtjFXEQt4ZhFBZ4rVRub+6TjU5SWS9OCt8IYxbJnu30nMcUgpoIjXqAxnwLG1uxgnTgG5F+A+R0VmK/1mi67ngrm+P/yd84LOwlEAtGBeVImCplNCE/P8XVwp3slfQ5xWZTUEBubA4RQiS//BBPthm52KIWhzVArNPNMt4MYT+ZpCtoucoE4jEjwqCJ44JqImpHFMC0xg2/L3Y8KNeNJqmdjJhKdD/OsIXCqgsDWdbg408/7yxY9+t5ALgv6SFu5utGthxuiUw3+zgM0P3E+BxHy+ULdHNlpKBEehIfCgiluv5Vwg3SsXar43P4jVeInZdE8qU+e5iQNo33iRv9sIxGWzKPbz35ONGPGFUKhO71F5LFALTP8cJDWiYCIBUA1yndSeYAs4IiGK0kc1qKW20Ix24HNdpA02ORkqnR5//k3tYDoUqeiEU6TH4rxU2qZ5dq1PLoAUB6xo+VckmrDbTOO9MBDznttPgsUFSaiUlaO7Vp9ed0VE2p+l8Ail8FSDTLy/tYd8qSQi29sN1CM37OCC6srPnpLtLsxjtkBosj8q3fnH9qAhzm4T9P12E2rXpAsHC4OVWeT9eGXJ7kkUZoOssCbVGufzvTWyKafSgU+
- gsj6rJya
- yDT/vrOHgpMb49E1AauiFPlg76dqcL+g+EWmquPZo/1JB16Awry6Kg5Vv3szIoVJS3ULKv5gydrXb1czNbuCUjZWHH0ZV4dyTalmbylg0zSjrvZTmNTi4BgJ6Qzxy+VVMzVNa/d6IsTHu7HXUbBhQhiMGD69ikN1wpEj9VhAgjjxvqkQFimCejZ1oCi2Oe6QL0L+qTzwFWFzFI1u2h3j7UVmwsSCvZU7NqrnclTn6HiviF817YEavWqr3AKliYXqjCXgIQNPEVCRQ/a2Kk/po+3Uk7L4hYVe2qDdV7+5W7MjhD/15GlxO9Gh92TI+lHXubnoQdx+aH7UevfT2gqxf4uogRRAOJk2szAPZrmdG+nAZTRJkFgi9gU/OCaW5JSuCG9RNHYEyu5ngRuw/kFvq1I4gF7++pfJasITgCDf3XZxl0F1CNYAgy4dRXVIiibOjlpGgsmughhSVZq6feE3OyJ1ncaBHmk+bPwEPc77o9Q8D96rWV4fe7Hus0YH1fCZuhHEDI2oL/WHkUO2puNaFdstBtXH/cqTCILXJXMg0yewOOURNhaknm3PSrw==
+X-Stat-Signature: 3q6fwkch7zcpsrxt41tghqjjzo6rtqxk
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796522247-557143
+X-HE-Meta: U2FsdGVkX1/7MRYjictKMNaAn1aHlDIeJAOeIHNIvkD0SrN325Z65Rqr8Q0VG34a4t7FOtSmEBkhcHDpmaxm1fWQ6TA+hiUn+iccabrEmNzDdxG2BdsvMcaXqNG7qVn6S0sEWXSOY/PV3WshJ5DXXQJvuUTI2GWohO9JfMKsJq5SDsheFzSClywb3JPfx6jAHqXZvN0oE5lkGbJULlvVwkmqDwARcEzD3J/4tHafh+XYEBCrSGY0MEPjZmGR315u8NITGRJuIFaSpuEtw3wpDT5PTv/HwwYBjau7D7r92b86ANsT1xfLUGHfE6f3ZIHAstYBegKFyoB+ulIjkfqKKGnS/J9rmoKjL2rae5cfJhFpLx6STqHUcDUJWgkfMrwv+NW4vtPITJNF0N4CucWHLmolMvfFZI7cqhHfn4oVdRbwcDPGtEWH/8CBm4xuY6XGPLvsZJ1ita1OLpUB/U6450UhvjaUwbwgz6DcsSg7sj4R0tMTr7tYtXH3bC55nnNrvQ3g6OqdNiZ5ZoWe+exUGlfNjgXzI264cZnuXT/eLzf67Y2mFPPYoaswy5w4yiX+DV97uU5hcTjGbuth5vvCUMmRoD2HHSo+N7v92h8ECyOqLjY70WckNfNEvqWwxrLw8DOQVpC3qS6GBOnNNjrTkSaniefRW4vxphF4gw7e56/3CKmBWQ0sS07Aig/DYJAwisxsgVZkzRbcOx0IwBGyqRG8mdDtGg1Sq30B2208ysTzE6a2+No4fSSWcObVve3i0JG0aViDHB7jyTbSTDq1Pb//beyCTv9FcXFEC78SELaXRKoV5pXqR9FeK6PT3kvvCeSr+8jf6WuCfAMr4i9LkhwES1pVtN1oBPF9x92SRcPai4UKfxsOZoX9IkS/QC9tbpZmgdvSb6vjMn4yFJrhdvNacOfPokjj4IKYUXNWLF2nHpc/s07E7rRWK6F0pe3AHKhYtBp7Ltg7spPC3kt
+ Fz1ZKHFT
+ ubD5pFmIa0EjbbP3j/IMBZZM4pX7agqtJs8ylCCexnAP8Ma2DoQDs2UDudt/NLy3esaySLqpC87hTYslaFTI5P/ZgU4a2zJC36WSNO3qsrpuwe9q7M7fw9BYaf/p6O9uYizEfFsi+qBkaOyl2V0x1CXwqDma4K05yA8q9GB8CzKcUU9Pk1Q+mMacsOTDLlsVzyHmMVWHSlgNbl+zuIBqsEwFvkEibrc6Fo0kJeU361kOktnZ2dsPqjnPZRvpoeOEY0bQr570yPZ92YBCzpEwWmzZzei3nirw2aI9PrAAUwG4AUydwFEPp7+MVW2YiLi+0r40AQP1RJFlQoWZl6h2+hPd49taQO2hDy5yfUZH/3C/4vmfolbyGxclpcRtmDPauBlN+XQ+gYO3rZkXSdY13IFmTJDk07/I63AnhaGYx6HJtEF8DAurZVEtM7r0XeV9SVYBm8oe0Jj8HqL996Autknw6HlwA8qoZ3pfCPByGmzk6OJJ4Fy1I99MJkAgXmL1JqX2p/gZlNeLoja5uRs/TYG+D019ABBR6/A+TSye/UdP3KZKoA0ukA5Ypdux/oDr9F+Agly5KzotsOxEqgKzE5U0NFA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,137 +132,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add tests for the new interface to set and get long thread names. The
-kernel should accept the LONG_NAME and returning it accordingly. For the
-old PR_GET_NAME interface, the kernel should truncate the name up to 16
-chars. /proc/<task>/comm should return the same string ad PR_GET_NAME.
+On Wed, 2 Dec 2026, Vlastimil Babka (SUSE) wrote:
 
-While here, fix the check_is_name_correct() logic. It currently returns 1
-for success, or a negative number for error. EXPECT_TRUE() evaluates any
-non-zero value as true, so the error will be evaluated as a success. Make
-the logic more robust and straightforward by returning the results of
-strcmp() and expecting zero as success.
+> > Follow-up to "mm: vmstat_kunit: add synthetic benchmark for mm stats"
+> > staged in mm-unstable.
+> > 
+> > These are two additional tests from 2009 that we've been carrying
+> > internally since then.  They were converted to use KUnit just like the
+> > vmstat variant.
+> > 
+> > Christoph Lameter (2):
+> >   mm: page_alloc_kunit: add synthetic benchmark for the page allocator
+> >   mm: slab_kunit: add synthetic benchmark for the slab allocator
+> > 
+> >  MAINTAINERS                 |   2 +
+> >  mm/Kconfig                  |  26 ++
+> >  mm/Makefile                 |   2 +
+> >  mm/tests/page_alloc_kunit.c | 490 ++++++++++++++++++++++++++++
+> >  mm/tests/slab_kunit.c       | 614 ++++++++++++++++++++++++++++++++++++
+> 
+> At least for slab we already have lib/tests/slub_kunit.c for functional tests.
+> I agree that mm/tests/ is a better placement thank lib/tests/
+> But in the end you'd modprobe slub_kunit or slab_kunit, which is not a great
+> way to distinguish those.
 
-Signed-off-by: André Almeida <andrealmeid@igalia.com>
----
-Changes in v5:
- - fix check_is_name_correct() return logic
----
- tools/testing/selftests/prctl/set-process-name.c | 57 +++++++++++++++++++++---
- 1 file changed, 50 insertions(+), 7 deletions(-)
+Ack, agreed.
 
-diff --git a/tools/testing/selftests/prctl/set-process-name.c b/tools/testing/selftests/prctl/set-process-name.c
-index 3f7b146d36df..f05053aaba85 100644
---- a/tools/testing/selftests/prctl/set-process-name.c
-+++ b/tools/testing/selftests/prctl/set-process-name.c
-@@ -9,9 +9,17 @@
- 
- #include "kselftest_harness.h"
- 
-+#ifndef PR_SET_EXT_NAME
-+# define PR_SET_EXT_NAME 17
-+# define PR_GET_EXT_NAME 18
-+#endif
-+
- #define CHANGE_NAME "changename"
-+#define LONG_NAME	"change_to_very_long_extended_name"
-+#define LONG_NAME_CAP	"change_to_very_"
- #define EMPTY_NAME ""
- #define TASK_COMM_LEN 16
-+#define TASK_COMM_EXT_LEN 64
- #define MAX_PATH_LEN 50
- 
- int set_name(char *name)
-@@ -25,6 +33,20 @@ int set_name(char *name)
- 	return res;
- }
- 
-+int set_ext_name(char *name)
-+{
-+	int res;
-+
-+	res = prctl(PR_SET_EXT_NAME, name, NULL, NULL, NULL);
-+
-+	if (res < 0)
-+		return -errno;
-+	return res;
-+}
-+
-+/*
-+ * Return 0 if strings match
-+ */
- int check_is_name_correct(char *check_name)
- {
- 	char name[TASK_COMM_LEN];
-@@ -35,7 +57,23 @@ int check_is_name_correct(char *check_name)
- 	if (res < 0)
- 		return -errno;
- 
--	return !strcmp(name, check_name);
-+	return strcmp(name, check_name);
-+}
-+
-+/*
-+ * Return 0 if strings match
-+ */
-+int check_is_ext_name_correct(char *check_name)
-+{
-+	char name[TASK_COMM_EXT_LEN];
-+	int res;
-+
-+	res = prctl(PR_GET_EXT_NAME, name, NULL, NULL, NULL);
-+
-+	if (res < 0)
-+		return -errno;
-+
-+	return strcmp(name, check_name);
- }
- 
- int check_null_pointer(char *check_name)
-@@ -56,8 +94,8 @@ int check_name(void)
- 	pid = getpid();
- 	FILE *fptr = NULL;
- 	char path[MAX_PATH_LEN] = {};
--	char name[TASK_COMM_LEN] = {};
--	char output[TASK_COMM_LEN] = {};
-+	char name[TASK_COMM_EXT_LEN] = {};
-+	char output[TASK_COMM_EXT_LEN] = {};
- 	int j;
- 
- 	j = snprintf(path, MAX_PATH_LEN, "/proc/self/task/%d/comm", pid);
-@@ -74,21 +112,26 @@ int check_name(void)
- 	if (res < 0)
- 		return -errno;
- 
--	return !strcmp(output, name);
-+	return strcmp(output, name);
- }
- 
- TEST(rename_process) {
- 
- 	EXPECT_GE(set_name(CHANGE_NAME), 0);
--	EXPECT_TRUE(check_is_name_correct(CHANGE_NAME));
-+	EXPECT_FALSE(check_is_name_correct(CHANGE_NAME));
-+
-+	EXPECT_GE(set_ext_name(LONG_NAME), 0);
-+	EXPECT_FALSE(check_is_ext_name_correct(LONG_NAME));
-+	EXPECT_FALSE(check_is_name_correct(LONG_NAME_CAP));
-+	EXPECT_FALSE(check_name());
- 
- 	EXPECT_GE(set_name(EMPTY_NAME), 0);
--	EXPECT_TRUE(check_is_name_correct(EMPTY_NAME));
-+	EXPECT_FALSE(check_is_name_correct(EMPTY_NAME));
- 
- 	EXPECT_GE(set_name(CHANGE_NAME), 0);
- 	EXPECT_LT(check_null_pointer(CHANGE_NAME), 0);
- 
--	EXPECT_TRUE(check_name());
-+	EXPECT_FALSE(check_name());
- }
- 
- TEST_HARNESS_MAIN
+> Could we call it just slab_bench.c? The "kunit" in filename doesn't seem
+> mandatory.
+> (analogically for page_alloc while we're there)
+> 
 
--- 
-2.56.1
-
+Sounds good, will do!
 
