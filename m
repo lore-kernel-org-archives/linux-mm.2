@@ -1,94 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF4F9606A330
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 08:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F6A2606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 08:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=aVR12gpk
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=gWt4T4Mk
 Received: by kanga.kvack.org (Postfix)
-	id F13426B00EF; Sun,  6 Dec 2026 03:06:14 -0500 (EST)
+	id 732306B00EF; Sun,  6 Dec 2026 03:13:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EC39F6B05B1; Sun,  6 Dec 2026 03:06:14 -0500 (EST)
+	id 6E2646B05B1; Sun,  6 Dec 2026 03:13:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DD8E56B05B2; Sun,  6 Dec 2026 03:06:14 -0500 (EST)
+	id 5D1ED6B05B2; Sun,  6 Dec 2026 03:13:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B78836B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 03:06:14 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id AF7BDA830C
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 08:06:12 +0000 (UTC)
-X-FDA: 85512825384.25.6818426
-Received: from mta0.migadu.com (out-243.mta0.migadu.com [91.218.175.243])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 217781C0003
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 08:06:08 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=wyuan.org header.s=key1 header.b=aVR12gpk;
-	spf=pass (imf20.hostedemail.com: domain of wy@wyuan.org designates 91.218.175.243 as permitted sender) smtp.mailfrom=wy@wyuan.org;
-	dmarc=pass (policy=quarantine) header.from=wyuan.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id ECC016B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 03:13:46 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 8C152A02B1
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 08:13:46 +0000 (UTC)
+X-FDA: 85512844452.07.D0D6A50
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 122E340003
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 08:13:43 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=gWt4T4Mk;
+	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796544371;
-	b=ghE8GPvA+2gLK17JuEE0423CfMGBjpYX1FDOwG4AzuayvfDqKGnig7Yk16JvifMTVERNoa
-	rwaLkBIzwa0B13gO3ej5yDlQjeAB+yZwuELv6x2yLYs58Y91QpQ3BgtQ/81k4Ex9RBa9Sv
-	vj93eR0RrvicT2IkE3Xsyr+H8Uxr//Y=
+	t=1796544824;
+	b=wLnNQCSoYkDV01o8uxITS9WLiHTFp0BwwhOnZHHKl/5DhbIjcjfZZ2XGGxVT+dsqZ95qOJ
+	uWHyyVxyNYKELrhFxXVffmhiZPqgQFaG9gDcUD0oYKQSiPM8eNiIvZGVJwSY9ReHirf82m
+	YOfgiFCQ51ue7K1p/qe/PFdfWkJJeFU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796544371;
+	s=arc-20220608; t=1796544824;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2UZabus5rDALPQMDaoZo32pbv2/R9NLDzOLmmNwz3GA=;
-	b=pBB0xK+joCC5r4ii2ZHuzd1ZCvCyJgdXa9RObe3bfYsLZHMPkodHz9NKIj4tMmDVe9uaws
-	4OZB9QbV7LJGRzYiW3JlmrR87nJLWuQf7qcomD1pvoBMRIOVQuzDmd08pHG1q2jzcyOf7D
-	an7FGrr28iHF8P1lfsZniZvgAutLeko=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=u/MA1kEpE+iTs7Wh7lTRY5bUJB1+TXVWeeraUkcqtPY=;
+	b=WlSHc9PyevWUJtwqe9q+vUv6iDjD79D4gi3GQ6EDrGpsm3T7OLy7MsA3du47TEZeSbUeyW
+	uA907VfWpLXPlZEELlbnadxKbqFMssa8GGOP2FEeV704ygUcDTTHWfNxLzWZstOrdLCkR5
+	uMpcq1PRoKbd2+ClZ7gQKVMeDJCQw80=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=wyuan.org header.s=key1 header.b=aVR12gpk;
-	spf=pass (imf20.hostedemail.com: domain of wy@wyuan.org designates 91.218.175.243 as permitted sender) smtp.mailfrom=wy@wyuan.org;
-	dmarc=pass (policy=quarantine) header.from=wyuan.org
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=9B6Pq20KFJmo2IdRwCPxus0fU+rWq35ZVXw0dmjQGrw=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796544367; v=1; x=1797149167;
- b=aVR12gpkobkdyigJwc2hawjROgtLaVn0RiOwMrneAyaLjzznjY8Y6X3yfTYLaoiOI+N/W1iG
- zM/WHs806EbWrydRMmXXnZ7z6wHvj/ed1cYUIJBV5fGIVwYz72MqrRBiyf8/OXXGHvUCQYjmcew
- G4rXEck+QU98KX6wIh4dUnbJTkWDkZ/f39/j39nxvcMSmdfnE36yRdmtYvepGi+j9n3vVbu3zqx
- 7w29GunbjPv87QX4QIq4C/hk1tZgW6X+/z8emotP324Mt3gWkQY1dZePO3+pxOKExIOr4w5aSNc
- V2kXSHYaRUuKKeUh2lPB4cZgqeAp2xlV4jDgGGncNrAgg==
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 6ac6de811f4d1e94;
-	Sun, 06 Dec 2026 08:06:07 +0000
-X-Mizu-Trace-ID: 6ac6de811f4d1e94
-X-Migadu-Flow: FLOW_OUT
-Date: Sun, 6 Dec 2026 16:05:58 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Hongfeng Chen <hongfengchen@xiaomi.com>,
-	Barry Song <baohua@kernel.org>, Minchan Kim <minchan@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-block@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH v2] zram: keep the hot statistics per CPU
-Message-ID: <axUXZhHSrWy9BF2i@wyuan.org>
-References: <20261124001128.7408D1F000C6@smtp.kernel.org>
- <20261206052927.2499698-1-senozhatsky@chromium.org>
+	imf01.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=gWt4T4Mk;
+	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f020d0169eso11708075ad.0
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 00:13:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796544823; x=1797149623; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u/MA1kEpE+iTs7Wh7lTRY5bUJB1+TXVWeeraUkcqtPY=;
+        b=gWt4T4MkDHrw4nKRnFU4n6w/i1lvuy6qtkQbjDwNXhIaFlCMfC57VspUVBATe/h8uO
+         jJNBnfPdTN7lyau505dwrCb7YdbP7B33zF8Jy6+i105u8YVOFtWbU4RvuSX4K/uDQln/
+         xU8H+5z7FZthH/PspjDBkaQQg/lliAbFyN8HiRsFD4vwbq6dcFwkV3kpCZ80dTLYxb6Z
+         FL6doBQIfi1oWm07n3rUUSfsQ4QARLtCf2n9QgSXMZgv202w/XmYrn4vtIw5xjvfL8PS
+         4ICpsq2Yt0t70u3NqVAAIAbUbJGgqQy8VfxuOrSA+AhPLaajOaGAwe9NqIU0N2dLKByM
+         vTCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796544823; x=1797149623;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u/MA1kEpE+iTs7Wh7lTRY5bUJB1+TXVWeeraUkcqtPY=;
+        b=usmEu/K2fYrKVfuf2aQuxd9/BvgEW0mDiHNm6HG3jYgKxB6wFRgi3+yTAAzrhfGcgR
+         eD2L+hd2rVXpD8kMtsq1gMo4Rc6n6EOwooIJ6F/pTEGslIx+BrCofhTFikt5G5WoKKh7
+         hFELJpK9m5eTY1aZbWw5bMCZ4zN4dofrpnzcHN0sgi8wfKIw2yS1WC6NyhzvrsCh/ck2
+         nF1fsIPSf1I2DOUYrvTy51c3W9aA6zmGMLrTxhbBr3gwUUPKCU+xUf/7QRLjjM12mXfS
+         ymfSMR0L06ZPqfmamGM8+BAsclz72+J5B+fgkDOA/eyrMs33mfjFEw2q2ROPYl6QAy1o
+         CyZA==
+X-Forwarded-Encrypted: i=1; AL+hErFV2GGOSNGhUy1qjmW82Y+Mlq9FjWtM73S7cKpIqxKnE2AXWwojB6DHevZbTMefXBrHIklU+RS0kQ==@kvack.org
+X-Gm-Message-State: AB4q+uH7sd0U//IT7cR2RVhrslYr4T8m0u0phfpvFlrr71+Zj2gB+ney
+	29LuHzn26wiA7CWss2NBV0HgCyzox8WIhMzNRm5iCcin0JnZMk/TX0htHl3iAi3/Bww=
+X-Gm-Gg: AZFdTZfkjrie3xkYqt5SCra8Nv6bYuM1xMjhPVUwNT47tDfh5NY1V+IRz9uPwbXoIZs
+	MYkZa2dhM+w7cLRnqGfgtkaDPhzv/HqhEDn/uN+VZhhnHObdn08Tqx6BdEWkR+RC4lsFEck6bJ7
+	xklDAKun1vikDRGl1+vAf9lFh0ECU07u6Es3oPTW2iHkrSryO4vz0xR1FYSykELhD/ztJoEvD7e
+	V801TnegyClY7XtZpav6BT3NFd7A2uMGEBKuvwyQ9IhrBF5Tff/a2TZkELOdKPpU4VVU79UdmLM
+	9lcmMv/KasPi3fjVbckxYHmeSySC88zpSwqP1l7vP3JAhXs9tLIvLuqMHfkYwHrIPI8aeXtUCtQ
+	NLnIZfnENaW9LlyOTFgCG/hsOaNl5A9Tu6btAebWAa/RKZXSuVsS4lnpQccWL1ZS9Fwqx5au5bO
+	d0IAMBKVQ37YHi20AZ2mVF5d58LteycXKS3vN5X42RFId68ZG/otGBbh/pPIplDbB/2is/93jN7
+	wnecGkhRuc7G90Fx3mp5ut1KfD00hsmcdJcfXbQy7PlieGQodHPkBzZyh58UvPeqH4f8ReslUkQ
+	XRLC66+pntc8o9HprRwkw7OTRVY4Nf104InJbXsYCy6CkDlhgzsZG1dN
+X-Received: by 2002:a17:902:f54c:b0:2ed:1ef3:9ec with SMTP id d9443c01a7336-2f1ba1483b8mr72562535ad.14.1796544822557;
+        Sun, 06 Dec 2026 00:13:42 -0800 (PST)
+Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:b956:4650:9531:d810])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791d29dsm33968655ad.37.2026.12.06.00.13.36
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 00:13:41 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	linux-mm@kvack.org,
+	loongarch@lists.linux.dev,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Muchun Song <songmuchun@bytedance.com>
+Subject: [PATCH v2 0/3] mm: Track vmemmap optimization state in shared backing pages
+Date: Sun,  6 Dec 2026 16:13:21 +0800
+Message-ID: <20261206081324.8274-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206052927.2499698-1-senozhatsky@chromium.org>
-X-Stat-Signature: 3kqndmscsg4ei39icyuu8swtyix49ubo
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 122E340003
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 217781C0003
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796544368-636336
-X-HE-Meta: U2FsdGVkX1+EMB/Oxwutk1nQi+m/CpKG3+DywcYWSDh8OIvRJzqVHV77aYi3q4+J25XAgj1A9tdiqyITjxapAJHPorlIALqDqy7A7IkYUp8WLkGp5U0gRlcmh8dVJrDPusif9+JS8Uop9Qaaqycy3GJQgKsGuQtopbxc+aw4pbi4EDA+lPVXtctBjye7jkNmL4YNWJSfFQ7BaUL4mD0vZtFB4nXk2OXTswpUf5b8EIBYfCFYAGsC7TmCaezxDZXVGK9D/93MxFd9W8FirWYuD9Dzrq7ZxEJOTKGvgn4VEYwzmQQsiuSHCeGWXTXSmnAVQN8u0e64CIgEgZ7gjP0wounW0akQ6vawHQgiMd1g5O+7CU4KF0bJlXbbwzu6zI753ybzIXeSZcMOPUwhSr19mdSd4O7oZkEcf0vb7YNp0sfdSAhPF8/L1RueHOOsXzT6WGdVY1EpS1nG8FATpIRf4eMyuywykHr+ThvxKQUI/KeUfuqbTl7rgH6yVurZwIpXmZ02G/4+TTrX69uQOO0DmZeTtK7TM1GvytHdGvYfdcZmnZSv9rZJPyAXXFkAMmGnuOn5bmu0JkXMRgmAIb5JVdo6Y9ZaQdWdirYD3ur54Z+RaGc5GO31rd5Hsat8gGnszzT0hckzjH/kiLV/tTYyvXVD5oGiQF6Fh1uAVyzcYz9Ju7nVySOuYoiQ2KAPJI4kUIWJNIJefe6d0shzaaIcjG+UPrV7rDOM9lx8iuU66lSBX3ayTPAhBFeWW4QlbN4/ryl38yAuStKeWKVEbhG1eHjd2mQ9FSEXM4oq/M7OkmzqW6SLjNTsOIJ7B1kcIH3iDUjGsgfUtFVw+6Jbi9+mxHbG4vLXIGEZxGlkiMhZ67k2lJ0IB+q8/SEKCVjj2oLAUwEZiAkVGI9Q16xni+bqwRe6tsLIjSM9IOLZ/N7uFcSZqqgbNATPyhcWqtfmBAyntu2WwBxBasCMRBn0x8C
- XGWMxfpw
- mmVc7sOYEkxVzA7vxK3i56/oHXYIOR8Ucv5t0YmW0bbpGuopUj6BIbZFnd+aslzs58c8mMS9MVGnCHjpv+H/m8lv6pUREpGDAvPo1Hci9gLgHm+7OPm+dI2l8jElbDnH3/pA4v/hd4YyICfmENo/fqzH45i5E9JSEQ6gafokqINbdLSmkyETGKpqOQbHIHBmlFrRPqBYUrt5m6soO7dJVmLZ844L+xgau8+vLadIg5OB6a3Ec5WCGGC6ZoWLL3qanmYGt1WY03Rj96l/QfKOr6LpysoBS6429rrce1u0TISOliO+tEuVTIEN5t+bifBGuuyHapxpV95/OPYTNyxKaXrG6mi3EJTSWs6AIdqtXezLnf4jJBi9/o+xCw3l/rB30r3BIGS1F7NEOTH7WhhS+TrkkVQkv2eHRqt94//UY/3j/HZfSvgtMW2ojaAac48jXw3ywJHK+q1aABfszm2P4WZursnJtx7Xw+YDAHcS+tGZLboj9f/rOTRI/XVgkJx1P8T8jLC2N5/HiclBzdN7HkG8R5XSOTtTcOD9WptZhjq1B4hKrqZag8gRTgUMqFeoyxuSg997Ia6GMrO7gQ3re3Js0sRUIxRLKVhW7QVYgXcCrexITcBguDdds45JmqX82cBFYyL3THAfsjjEQJJgIwC2zus3dIlO5mRaK
+X-Stat-Signature: d1nponachig8d59fhwb5ahopxff6tutr
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796544823-487174
+X-HE-Meta: U2FsdGVkX1/MqE0rEcqm8oFrAdDcafkyk9JGcH+ooA3VnAjlQ1wEeO1oFDAOzsLV/luai3xW9A+Wf+GjhHH7KkG3n/50QoHIY1MC8w6s1i/FfBM+j+bKKrMbtev4qIJSZcwWREUrSCJmvsFtDsQAXvAi41QtKPvx8STWLnAxlqJKhBeTFkPkvV+gRJ4rGzrqltuJTAq4uI8Ma6GqGHuI4cJtIcgXoYDYPTURYulnYzOeHVmeT6fUD5Ru4qpdBZvaUXNmKuOReNhTQq9lrLOsrUP2alqUfVTVzjT148YLxWDf9eaAc84tRfFrkpmdMcvWUt+z576/VxZ8xL/9YVT4tnWWC4rIMKhsyHGpB6iE6X4i5E9/+KG37XyGW/RTfhHsq91Ug6701T+Qutr923srijZzRS829E45nqV9UjQSHQDaCcR8+hPbmcwMwwjmUqqg7G17jW+BM92JOLTMAOXbCar6sIgfJiwqA4X5nvs0q8BRpsfxxXl5W0z/lV4+/hGOzbNxcARCXczu6eO9sCVSjRqW1mE+IxIv7qjIb97+PlraWwf/xjMXPTO4LP6s3WJG7CAyFmZkLf8jOxmtH3+aQkldapH2Cbe3XhTB1tq+c2WvTeFCIOZyHPAPqkRUB4csPcOljDKDcVtpMgmZ3eDeZXAEYJs1qdCmSRfCOzeMmKWrGAKroehlk/AvZnnYx5GisglPNMHcB0nO1QwrIVjfwEkGIzUl+K6R7f1HBLvEyTtOHplQh9wIwpCGwQ+i57OM6UWTJbCvAlLZy7iTgGd/J+q9ZWJY5K0z8CdFICUaW0+iBFsTVM7Rzr9Y65oxtNSD0BAvKkllXMYCZ+yyFLsNw8SlEaZvjGkCul8npogYrw4RX3MwI6T6dy4Qq+up2gsFQamt8hnIugnBC9N+m7Oz4uj/Cn1o/ReVJ4uX48xd6oT4IqMa+fMMYa+iH9tuLGi4vzWIVs9ecRDLDTN9X+r
+ n6SqDvUv
+ ElWoVR3kN0TueUazw9TTG7Dd1EEkkaqm/tGEwHnUrMoamVS/AD1zRaZowhfQq1IT+Hc5vTn5wh0/uyngfY1w48mztahbCeYNNOmQ51oUNn+7q0J7BgPIJ6g1ToQsRbutJso4b1aFtFuP3DTD1DCWJsvVpoYpehHgZQJ6kf1US8p8xn3voJ5/0QQ9vvwLoAPeikH78EkF2Yj7lT1ZkPmMxXjZCFE4BMbWvUrYn2e4/3ofE2fz+lTfOm6BnAH38TzKw6Gl0ibOThN/FzdnBhVc9qa3rmVuc28V8VGP6r/1z+obx+D6IcYQB9Hxjn+9vJkViGyA7kpMW7lrDcQfSA32djYYbQAT8XL54uzc12bD17jTLaXBFoalAW5dTQHqC3NvQGRLrQB7rdafZbIESOb+nGKvgeqEzAYsJ9rpXE28Q7cI8WpTjb56J/OOkRZZjdWFOz7445rwhwvDKImoQ3jsxadDr5wXMc4Pa3rg+QQCzL5P7Y9tllNTOwJlxNGVrBroBsD0wtXLYRDbC3cTkNNoelHPJuVWXl2B/aNO/aJ9/C39153akHys/p4Eq3JzdcKUEnYit1n8M/SFLc76kerdfMxrqFUJ3K/i7uOEpQMYAxTGSIKLA47aPZ2hvmiqjBRiSf0K1SrowmxHvhGU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,33 +132,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 06, 2026 at 02:29:06PM +0900, Sergey Senozhatsky wrote:
-> When several processes free swapped out memory at the same time, e.g.  on
-> munmap() or exit, all CPUs update pages_stored, compr_data_size,
-> same_pages, huge_pages, huge_pages_since and notify_free stats, so the
-> cachelines bounce a lot [1].  Keep the six counters per CPU instead, as
-> s64 + u64_stats_sync updated with preemption disabled.
-> 
-> munmap() test:
->                   before     after
->   4 x 256 MiB     18.69 ms   14.12 ms   (-24%)
->   8 x 128 MiB     14.82 ms   10.09 ms   (-32%)
-> 
-> Link: https://patch.msgid.link/20261123054746.2579253-3-senozhatsky@chromium.org
-> Link: https://lore.kernel.org/20261017031542.3504947-1-hongfengchen@xiaomi.com [1]
-> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
-> Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
-> Co-developed-by: Hongfeng Chen <hongfengchen@xiaomi.com>
-> ---
+Folio-based vmemmap optimization currently requires HugeTLB to maintain
+HPG_vmemmap_optimized separately from the vmemmap mapping.  The runtime
+update is counterintuitive: when TLB flushing is deferred, the flag must
+be set before remapping so that it is copied to the replacement head
+page, then cleared if optimization fails.  Boot-time HugeTLB setup also
+needs an explicit transfer from section metadata into the flag.
 
-Just a drive-by nit: SubmittingPatches asks to move Hongfeng's
-Co-developed-by line right above his Signed-off-by.
+The same representation is useful to future shared-vmemmap users [1].
+The FS-DAX prototype currently determines whether a metadata page still
+uses shared backing by looking up its vmemmap PTE and comparing the mapped
+backing page with the shared template.  A future revision can instead
+test the common flag directly through the vmemmap address, avoiding
+page-table identity as the state representation for shared metadata.
 
-https://docs.kernel.org/process/submitting-patches.html#when-to-use-acked-by-cc-and-co-developed-by
+Reuse PG_owner_priv_1 in the first struct page slot of each shared
+backing page, and provide folio_vmemmap_optimized() as the common query.
+Patch 1 moves MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h, which lets
+vmemmap-optimization.h include linux/mm.h.  Patch 2 introduces the
+generic state representation and query.  Patch 3 switches HugeTLB to
+it and removes the private flag and its explicit state updates.
 
-Thanks.
+[1] https://lore.kernel.org/20260903122128.12264-4-songmuchun@bytedance.com/
+[2] https://lore.kernel.org/20261205121205.83068-1-songmuchun@bytedance.com/
 
->  drivers/block/zram/zram_drv.c | 116 ++++++++++++++++++++++++++--------
->  drivers/block/zram/zram_drv.h |  27 ++++++--
->  2 files changed, 110 insertions(+), 33 deletions(-)
+v2:
+- Patch 1 is new.  It moves MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h and
+  drops the LoongArch include of vmemmap-optimization.h, fixing the
+  circular include that broke the LoongArch build (reported by
+  sashiko-bot and kernel test robot)
+- Patch 2: Move PG_vmemmap_optimized to PG_owner_priv_1, since
+  PG_owner_2 aliases PG_anon_exclusive on THP tail pages (reported by
+  sashiko-bot)
+- Patch 2: Document that folio_vmemmap_optimized() returns true only
+  after the TLB flush has completed (suggested by sashiko-bot)
+- Patch 3: No change.  The race between folio_vmemmap_optimized() and
+  vmemmap_restore_folio() reported by sashiko-bot is fixed by [2].
+
+v1: https://lore.kernel.org/20261204065009.1392156-1-songmuchun@bytedance.com/
+
+Muchun Song (3):
+  mm: move MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h
+  mm/vmemmap-optimization: track optimization state in shared vmemmap
+    pages
+  mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
+
+ arch/loongarch/include/asm/pgtable.h |  1 -
+ include/linux/hugetlb.h              |  3 --
+ include/linux/mmzone.h               |  2 ++
+ include/linux/page-flags.h           |  6 ++++
+ include/linux/vmemmap-optimization.h | 21 +++++++------
+ mm/hugetlb.c                         | 15 ++++-----
+ mm/hugetlb_vmemmap.c                 | 47 ++++++----------------------
+ mm/memory-failure.c                  |  4 +--
+ mm/sparse-vmemmap.c                  |  1 +
+ 9 files changed, 38 insertions(+), 62 deletions(-)
+
+
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+-- 
+2.54.0
+
 
