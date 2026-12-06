@@ -1,98 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A0ED606A324
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 10:56:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 310CA606A321
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 11:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al4tLcls
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eZJVFQIE
 Received: by kanga.kvack.org (Postfix)
-	id 257B46B00EF; Sun,  6 Dec 2026 05:56:35 -0500 (EST)
+	id 4D1546B05B2; Sun,  6 Dec 2026 06:00:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 208076B05B1; Sun,  6 Dec 2026 05:56:35 -0500 (EST)
+	id 45B536B05B3; Sun,  6 Dec 2026 06:00:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0F7756B05B2; Sun,  6 Dec 2026 05:56:35 -0500 (EST)
+	id 3231C6B05B4; Sun,  6 Dec 2026 06:00:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E4DE36B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:56:34 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 69D55160605
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 10:56:34 +0000 (UTC)
-X-FDA: 85513254708.11.EE8C718
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id BC60212000A
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 10:56:32 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=al4tLcls;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BCAA16B05B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:00:38 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 36E5C407C3
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:00:38 +0000 (UTC)
+X-FDA: 85513264956.05.81CA3DB
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf03.hostedemail.com (Postfix) with ESMTP id ACF962000C
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:00:35 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=eZJVFQIE;
+	spf=pass (imf03.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796554592;
-	b=Cnlmbl1J6QiCWxVYkkKnLMiSgUm/5Ep812T2O0bFCT+zZXJl1wEMNTBee+cNppQWKjsuZu
-	/y2BM/WIvrKtVhR9XUY4J4DlcfD5i7jdm++Korg3L1sf6wzMQD0kFnJ2kOgs0SOssNV/eF
-	dMxFxDULsPxhF007NtzCf4/jLhOQpQQ=
+	t=1796554836;
+	b=f4N365WFjVQswhELSxwJE6ExPs1idKKBLmjCcqZc5DvfFZ6IeBVx82m2yp7rb8MhcVMQyr
+	KI/PD58a60dUOLjU05aZGn46ak/Fhn3YXfJa9asPA2mY5S8MPMCe7SxQx2JbSLLRCcS9qU
+	Ekzxsq3mjRNAFrzSKNL0LjEmbcmewcY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796554592;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796554836;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9WAGZXVauWFl/twWey1tsEL236HBjbQtLlcQyzGYeiI=;
-	b=2ZviVlV2gLoS6I1ca4UIqIYzMNKppIiYcaSQtvFzApbhAHJX/4OTjdBHeHFoyLYe1tIMha
-	1OYnODom7bzS58Q+rOxYmsyEESxuXuBffwQbPGFLbOx0vkIicKgL64Zg0IsUwG5B9fqEkI
-	8i2bYoq4ARyHGfzRNw4i3FSva3afwZI=
+	bh=9d5IForXKe/0lsGVZIykFI93LgY6JyJrwzF4M9KzD9c=;
+	b=JqL35pCW10KdfrK88PTOV07pQuIpXtUcXRMAGBmpVwrwBREuOAIvzBUH7XhPRlOuKS7NOg
+	4jf/UdkxyHKM3SG1NFE/jszGxw8iyXqNAosBl2ylSspKqfZ7OLawG2YsaFiM8IvYsE05LB
+	PxZvLcJkn03Wrirlf6PTtg4QCsp5FH8=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=al4tLcls;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5767B60172;
-	Sun,  6 Dec 2026 10:56:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC451F0092B;
-	Sun,  6 Dec 2026 10:56:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796554591;
-	bh=9WAGZXVauWFl/twWey1tsEL236HBjbQtLlcQyzGYeiI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=al4tLclsI7T7mFfLzgUlVRfbbVJ/ZnlbHN/NmuVSfCqhM2/fNyW+SsePcwS08rNJk
-	 4hnJ+HN9WxaC0x+egZPJCNyNrLPIiPQkq2sNFmrjk2luHjTHR3aODSq/25ah/Pu1Yq
-	 UNlwedFDR52FoSba/fFO6h8PTlP3cGxj82BEBMoa9EW34lxrBygGoYSVtDQrvrJHEB
-	 SBA96YElmIvIip2qIe68p4v2r3qwXSF5SaPWhH1HXyxkwTyLU2MDEJQXm5B0yW+trR
-	 xSwZjKdINDGX9zZWwTmdeYeoGBIQTAJLNiZ0F9AV48gE3XssjIt2Cl5RvaxYQiE7HW
-	 nkUjl8kkz9/kA==
-Message-ID: <sashiko-outbox-252373@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] exec: don't honor PT_GNU_STACK PF_X under MDWE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hang Zhengyang" <hang.zhengyang1010@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Kees
- Cook" <kees@kernel.org>
-Cc: "Lorenzo Stoakes" <ljs@kernel.org>, "Chris Mason" <mason@kernel.org>, "Catalin
- Marinas" <catalin.marinas@arm.com>, "Joey Gouly" <joey.gouly@arm.com>, "Christian
- Brauner" <brauner@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
- Kara" <jack@suse.cz>, "David Hildenbrand" <david@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Shuah Khan" <shuah@kernel.org>, "Gregory
- Price" <gourry@gourry.net>, "Jann Horn" <jannh@google.com>, "Pedro Falcato" <pfalcato@suse.de>, "Florent
- Revest" <revest@chromium.org>, linux-mm@kvack.org
-In-Reply-To: <20261205105547.1251214-2-hang.zhengyang1010@gmail.com>
-References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
- <20261205105547.1251214-2-hang.zhengyang1010@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 10:56:29 +0000
-X-Stat-Signature: dou57pgqc9ak336ffi863jrbzrkonhxp
+	imf03.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=eZJVFQIE;
+	spf=pass (imf03.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796554835;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9d5IForXKe/0lsGVZIykFI93LgY6JyJrwzF4M9KzD9c=;
+	b=eZJVFQIEOIhXAieeKgl24O7IW+p4yv0g88w/zh6VXUZxZpru8DvUTECzlpDkqx7LmNQL08
+	awTvvM87n0sdzhW5lQ2QYL+1igDF0JzzwyJNyKtome/kVm++GKKDRE/h49WbL+Vu+MepZG
+	h4aSzPibBkrJBoSse9homAGiziELyBg=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-211-AoKqqwNpMWa02aXkqclkGw-1; Sun,
+ 6 Dec 2026 11:00:29 +0000
+X-MC-Unique: AoKqqwNpMWa02aXkqclkGw-1
+X-Mimecast-MFC-AGG-ID: AoKqqwNpMWa02aXkqclkGw_1796554825
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D749A180058C;
+	Sun,  6 Dec 2026 11:00:15 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 34F98195608B;
+	Sun,  6 Dec 2026 11:00:07 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sun,  6 Dec 2026 12:00:15 +0100 (CET)
+Date: Sun, 6 Dec 2026 12:00:06 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
+Message-ID: <axVANhbORkGcrITl@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-9-mason@kernel.org>
+ <axQsx5oQQZVvd39o@redhat.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <axQsx5oQQZVvd39o@redhat.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Mimecast-MFC-PROC-ID: QKWt1CtrZfpaKLqduAls7ifVbaSxgo2PdCgO_ETriHY_1796554825
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Stat-Signature: bchitjgi8wq9b4zezb55rfujk4tbme85
+X-Rspam-User:
+X-Rspamd-Queue-Id: ACF962000C
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: BC60212000A
-X-HE-Tag: 1796554592-643831
-X-HE-Meta: U2FsdGVkX1+/NwM4h/4RB2qS+LXCKVXiXTqRYy7SAD5KyqWhul5NCXxmKfB+Xhvt3qVIBojzCsdov6W6NPEdcwiQfMg2gIyqUjGiMESfHyHZTVbxsqOJpz22gFPsZJ5wvy+lZCvInlEfsr3Zu1oZZvw0LmIFFnJChyk7/SMne6xZb23QSpDoAKLLywyfMqh8H+NFmXGlLYnV+dI9y9FSkWRH9U28m9Yv4d+HdrTmqC4p6UaGw4KQ6ANojGhFYfureg8MBd7M+51Jp1t9a46x0y39MardUEWLB64pM0+u/pFe9/ByC8C7LOjiyZG5Jb2maY7xsME+3nTzu+gQgV9iMX3KbFqq7Z6nNUhgEEsgeHUm/jf3fr6KkMFGYfasTlsiygN15cMSirFDamUBRJDl3Useykh4iEQ3PHihoajuNMcVRtV4x4lq/yg3PfTl3r8ddneZnGtzlNLLJr5oKO/CJLCOhn4a2+XStSU7bWRMnZ5Wf7j8JVsRbSsEWXsp7beDBBqeshqUWLetalQNUgFFpgCda5krNA4l2U50ijzRPxWNyrAASBtelQ9qxIo+KkDX22t9dkkJJhUCkV2xUwBqcPexvKdAQfLP97BHj98e54SArqPOyjro/JtuDw/TF+vRJsC1BKKo3spAF0A65au1OuQGtRdcRMthveL5Ak+XztnIT4dhoTm//NBhDrqVxp/w64FhIj3YPBrBrayToCLpSMsa4AsBPdxsgGyZPQS7HdhdK9Kv10qi0LkjwmwZcyK/i0hrKOp9n7Idq0fCo5CCt6ZqpWMTSelWskZJ/6upVXY9DW99vxFdDCQCx3WEhqWha99VfLdKQqyMRkf8Jd44uzHKSwC6l4pPfcK+AtW1sXSIhqZmpLUbegiQWFwgZHw57DPGh74jWJX+6U9+bN0WDgVfW5KdHIcgHfv2dPc5HGtoLPJSw6Ud7Wjd6kBHj6GNJN9wNvfGZR7jCwI48NG
- Qs4d134M
- 0YVUw5Ua/4R/DF8IIAfmTJJjJ3EmPXNfXExt+bWY4Hn7jvKfGvCPaW6VVtUlUVEdV6NjNNFMzJ2qlqg2StKk7koLhiKr7WCqLh/PlZ8y9K+wfcOhlA37Lfw686ta8gqIpVAtRZ1FLs84EV5ktwyFL9zsDHXah/qit/u1mzUVvtOHmNVSZ7mizvuDQa4BDEKX/DgMED/qntuPL/TFq4qwUHBroj9UXQujsvyEo+P+/PEPjqKtNo85/2JS0B/oo9CHGC0aZQSBxmSlubooatgYZaWPj3EM97PTcxPxb74nzdlaHoo5pX9diHf49l0EmAMXHSfiE4qrUZCgSscLuzTAjV4y2ROlMSk9MlfgLqCgfnZDP/yg487U9IK/Yte0x2jDRJtTxd4tvibAHJriY2y/QZgN+fkc+8hePKZsbO7x6li2HKZlugOWqWZBKpfjTI6yttEy7xOBYzmhBKDCGI2EsS0/qvxSlaaAxLjjYuTZqNSq1SNkzH9EyT5UmixpGjDsKW5BNT3Brr6DV/2BxNS4qfPa0ztcWn7C6XXW8RWSyFTy1qfK0+jkNinP/LO2zbgVtgW5jjH4pXJspPyQ3cJQfPSUngOmZbntSaKG3nRFjRl1JHvIG9EPENlVcja2Cpd2gTSfod/LW6uGy45STgoCRroidEMnUVTj33GEL5tVkbHNsrLvceqPLLLdNPNBHoSsXO+CYw+UlvIJyC2uCHnHP37IAA0/WPgk2sTVKmWI0VbeqnCjOB2edoY9ks6SPCTgmDfVwWkGfYxjXTMPwY/BQoW1w6mXVq+r+Ffmb/cClOla2hnmkRAOlTHPHRcD8JGxals4Hjli1X1daq/A8KenrHkFUK++GIHHFwHW0C70iV+WXmTRjHMHunCdeVNBZ5n859wUdprQCBIaUZS7WKGCKcai9XeK6t2v6v5ZOqcjd0tQPwAmhDmhZAXckGA==
+X-HE-Tag: 1796554835-540274
+X-HE-Meta: U2FsdGVkX18hgIX9BjE3NXLV+I+d7FHu3Pn28jBpwOIXpbp5H3/iaNawWD9fuPj7svpTowjPA7lPySvxUErPODccYeN1sECpzWWY53kM883c4aJB8EgcW0cOrzQSR3RNMRJuLSj+uxhicw/4fpA/YJdxgN5qAqLDxXCsrXnNQTPM9m1UQS4S3lM8lO6wAQnQoLtGCjUZD8RozFjQNsk7SrYyUJlN2A75zlxC7ubYk9NtZihsp6AoWOSn5vLBkFA6n2KNPWpEJDCoFIG2afzM88qSzgGCN+KqjmBFpgahGkTudCC5womcNB7g/0VFxZZquRno2wRTw1i2V2tGi7iRmOo2C/TM9mle2WJk7RrBTnBgGKZOtEoaTGSbVzx/i/dYAevpvx697Rg6kywrtfBSkeAv7BMq094GHftcTQ0aEjHZP70VD+K6WAlSzZA4+XlaLeGwrMqJJSad4ooi72X76xs+zFF+u/BwOlqoGQQQdmvryA1eiy7shHsaOCF78GIaTnKYeBTY/MXglsJ1f+zhxNDnJ0HsrVCPGAU07j2JctQLXTmETR5/rQuPNaq5nFX3KQ5CTU3aReC4FmJq+hAta62cnwYOfX84OmmCrvXw9/NDkhJ8nI61syQcpiOFXgry3e+dUoGPTXer+03E86TpfArTrb62QZN2q44OVvdEWdKSHEPheyO/otuuc6kAsiSO7MLm/1CMPy/FqYlbin1Qfd/OFI69e17pEA5cU4YWl/3KrL4f4IEVeFKPfWG4xP1iOGP+bZAE8eFAUhFLrHFCabRYWiXKxFhtv6hy6nxaNcjQA/cQWT2Raave6bW+y0WzmExhN6f4hMmq6GwHQDbVBU/1HhfB2ccOoN9pd7jtegns/XnVegwAkBqVStXrX/mPp2xumiSq96QS79nXnq/MAWWHEdWFrRVgeY8KYulkKdQNi0jKInjsnyYlxb0AIom8mGt9o3yL+DoCUTmjcd7
+ Ks8FYdt3
+ wi7SxF2TRi0IirzJxcwucRaWx2unfPXXfo0f/45b5NBDz+9U84Va22cFIH+u6ZXxyygmYiVoA3XpFCAZAaZdmqBdMzjKWwq613HOzff3nhsu6+o3XPUBCIGwkeF99uJu9bl2fcHZRz1hAYq43IZz2A1gSPRzIBLNgqQeDAmkvIc8ZkrSgIS62bvxn2en9oT4WsaiQxF01sIhlPAZF1GgRxQhJd1AVmN+/and0qRN0nej4LF4+UHrUd/ppZeRhrfKj8NTXoHDzGVM1tTDx174gzrnBz4K422UuWc9T9gAtRbyj3cOO3NqwuKS4rYxYdYhQfpeH8wM1oJ5RwMpdyRPKmuc0+lFBqfq7r48YK2EV5+YADjC0ECiFNXUDZnawTbt+602BYlcZcpl683TTLuTcpVRVUfg9m8Nyqssn0sMNClc/DU4yO3DRYpLTJYCNXqWH6qXnqs/rPqn9I08ae+u0u7JVALJlprqKQli2nfyTSoAh1pHPSaMqFonndyxoc4fG/D3A9HCme38q1zE56j6LAQR3Ln7ShMsRSd4iwL2nNAJOlYLtcuv6LYjUmnOI4D6ZnBtyNgcsl3Nzxr2tOzjAIMQ3HfvdN52142wynUt+33lcjK59tDkLwfYuOr3UwXGe2agA
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,63 +119,44 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] exec: setup_arg_pages() misses EXSTACK_DEFAULT under MDWE
---
-
-commit 719d5e410364817edd0df97f72ec8de427ec4b30
-Author: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-
-exec: don't honor PT_GNU_STACK PF_X under MDWE
-
-This commit clears VM_EXEC on the stack VMA and logs a one-time warning
-in setup_arg_pages() when EXSTACK_ENABLE_X is requested under MDWE.
-
-> diff --git a/fs/exec.c b/fs/exec.c
-> index 8d2b14e1d455c..d23f87301abf9 100644
-> --- a/fs/exec.c
-> +++ b/fs/exec.c
-> @@ -660,12 +660,21 @@ int setup_arg_pages(struct linux_binprm *bprm,
->  	/*
->  	 * Adjust stack execute permissions; explicitly enable for
->  	 * EXSTACK_ENABLE_X, disable for EXSTACK_DISABLE_X and leave alone
-> -	 * (arch default) otherwise.
-> +	 * (arch default) otherwise. MDWE refuses writable and executable
-> +	 * memory, so under MDWE treat EXSTACK_ENABLE_X as EXSTACK_DISABLE_X.
-> +	 * The marking can be an accident, so don't fail the exec.
->  	 */
-> -	if (unlikely(executable_stack =3D=3D EXSTACK_ENABLE_X))
-> -		vm_flags |=3D VM_EXEC;
-> -	else if (executable_stack =3D=3D EXSTACK_DISABLE_X)
-> +	if (unlikely(executable_stack =3D=3D EXSTACK_ENABLE_X)) {
-> +		if (mm_flags_test(MMF_HAS_MDWE, mm)) {
-> +			pr_warn_once("process '%pD4' asked for an executable stack, not grant=
-ed under MDWE\n",
-> +				     bprm->file);
-> +			vm_flags &=3D ~VM_EXEC;
-> +		} else {
-> +			vm_flags |=3D VM_EXEC;
-> +		}
-> +	} else if (executable_stack =3D=3D EXSTACK_DISABLE_X) {
->  		vm_flags &=3D ~VM_EXEC;
+On 12/05, Oleg Nesterov wrote:
+>
+> --- x/kernel/fork.c
+> +++ x/kernel/fork.c
+> @@ -773,10 +773,15 @@ static inline void free_signal_struct(st
+>  	kmem_cache_free(signal_cachep, sig);
+>  }
+>  
+> -static inline void put_signal_struct(struct signal_struct *sig)
+> +static struct task_struct *put_signal_struct(struct signal_struct *sig)
+>  {
+> -	if (refcount_dec_and_test(&sig->sigcnt))
+> +	struct task_struct *leader = NULL;
+> +	if (refcount_dec_and_test(&sig->sigcnt)) {
+> +		leader = sig->group_leader;
+>  		free_signal_struct(sig);
+> +		free_task(leader);
 > +	}
+> +	return leader;
+>  }
+>  
+>  void __put_task_struct(struct task_struct *tsk)
+> @@ -792,9 +797,10 @@ void __put_task_struct(struct task_struc
+>  	security_task_free(tsk);
+>  	exit_creds(tsk);
+>  	delayacct_tsk_free(tsk);
+> -	put_signal_struct(tsk->signal);
+>  	sched_core_free(tsk);
+> -	free_task(tsk);
+> +	leader = put_signal_struct(tsk->signal);
+> +	if (tsk != leader);
+> +		free_task(tsk);
 
-[Severity: Medium]
-Does this miss EXSTACK_DEFAULT when VM_STACK_FLAGS already includes VM_EXEC?
+OK, this won't work if somebody increments signal->sigcnt, but probably
+__put_task_struct() can check tsk == tsk->signal->group_leader before
+put_signal_struct(). Still not sure...
 
-For an ELF binary lacking PT_GNU_STACK on x86_32 or IA32 compat,
-load_elf_binary() sets READ_IMPLIES_EXEC and passes EXSTACK_DEFAULT to
-setup_arg_pages().  Since the MMF_HAS_MDWE check only runs for
-EXSTACK_ENABLE_X, the process still gets a writable and executable stack.
+Oleg.
 
-Checking for (vm_flags & VM_EXEC) under MMF_HAS_MDWE after the
-EXSTACK_ENABLE_X / EXSTACK_DISABLE_X branches would cover both cases,
-similar to do_brk_flags().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205105547.1251=
-214-1-hang.zhengyang1010@gmail.com?part=3D1
 
