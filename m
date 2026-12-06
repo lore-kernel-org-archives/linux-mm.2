@@ -1,75 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5E55606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:39:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09C3A606A330
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=o7aQ00Ho
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Cwg5s2Az
 Received: by kanga.kvack.org (Postfix)
-	id 3384E6B05B4; Sat,  5 Dec 2026 20:39:47 -0500 (EST)
+	id 46FDF6B05B7; Sat,  5 Dec 2026 20:39:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 30F346B05B7; Sat,  5 Dec 2026 20:39:47 -0500 (EST)
+	id 420716B05BA; Sat,  5 Dec 2026 20:39:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2245E6B05B9; Sat,  5 Dec 2026 20:39:47 -0500 (EST)
+	id 35AAF6B05B7; Sat,  5 Dec 2026 20:39:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 850076B05B4
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:39:46 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 29D32A0748
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:42 +0000 (UTC)
-X-FDA: 85511851404.01.9EC95C7
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 026B16B05B7
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:39:49 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 84ADB1603AB
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:49 +0000 (UTC)
+X-FDA: 85511851698.11.FE9191E
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 4AE8540003
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:40 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=o7aQ00Ho;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf01.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com
+	by imf10.hostedemail.com (Postfix) with ESMTP id BC860C000C
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:47 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=Cwg5s2Az;
+	spf=pass (imf10.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
+	dmarc=pass (policy=none) header.from=igalia.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796521180;
-	b=qGArqUbckAnOk9w2qohEqvG4xh7lHBvLTOt2iCYdPbcXYwYh+3PCGulFsibta08JhGgi2G
-	5A42rSK1onVbTaCgs3/gVLjove87oetc7oD7MmPnHakv8yWeZDEJLxf2KoxWuKntbPc54i
-	EyuMkJ/3z8ZQh8CR6nPKGTyQx29SDeo=
+	t=1796521188;
+	b=MsffmTHAyy+J6lqEGsePliD5TdTSjdcVX4vRb6WV3nWZGZFnbs0Gc0j1yGvJHqivLMgvd3
+	4qbFSoUE3E8nn08lVlLA9FhalZihyKvRgVMms0u9NsC0DIp5P3o8Gf8zawOrajRG0krLlC
+	dnaxG88YbkkV88Owegs8RHRK+BPt1JE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796521180;
+	s=arc-20220608; t=1796521188;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FK2Dv0D3euBAUKtEuxQfEGeK66sBTxq8vuRiG94/6cs=;
-	b=OHAsmstDCArEj534OMtmv6WsHRSLaGgoTwLqiNC2jvDlL3wJCstyxgvqVESWgVU0KCZZzq
-	fDMi4Tk22IuwznPCm7QVnrheWADu7fgzed8o8a9HMnM620EazLVx/IU8yFrUAkFl4jzq2I
-	qJQjFLqLBraNQ6b+zaXGjwmC1IG9ty8=
+	bh=OAgkjMJqbL4OmHodxsTquQs4F/1rjxf4wWFgbdNoHuI=;
+	b=tRGMTtmhOhw4NPvB3lpUBq3O9PmBO4MilusrgF4rZAfnUNA1vDQJzcaYiUIi15hlRuuTDt
+	bPBJQowbAf/3/U7zmne28Wp+oiWdDThuhf8lQ0AImvY8NAwI8ju4EKxjTtATmC6sL+tPLv
+	RK0Aeg5E62aL7B3NH5fPzrMIujsZoF4=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=o7aQ00Ho;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf01.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com
+	imf10.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=Cwg5s2Az;
+	spf=pass (imf10.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
+	dmarc=pass (policy=none) header.from=igalia.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=FK2Dv0D3euBAUKtEuxQfEGeK66sBTxq8vuRiG94/6cs=; t=1796521180; x=2111881180; 
-	b=o7aQ00HoVjDIxmIeH/uT66MY7m1gQqNs581uU7vskrE38U+AfGCuUmgytM3emj83AF0W0BXEm1r
-	i4+IV5tl3uPu8Gjras/EL0gPfTixEX7fTWNfQwchuNZzI6OyZ7dDJXgAcC7eEOts7E3CLdfLqanKO
-	7Ta9T+x8IgsnL2z8istaatixHjApqdTQ/8QroVKG29IJG2dJAEDyYP0Ba74MiYR/517gwIkCXxsBh
-	HtmpJNMK3lWY3Dw773djoYqCpojWeO+A1eof+m2fVGOcKyE/BP+aWxhIqvNyPru/Ohn3vC9YcOalF
-	rmSRcVg/4zNfpOdLgYfz4LeGzlFTB8wule0A==;
+	bh=OAgkjMJqbL4OmHodxsTquQs4F/1rjxf4wWFgbdNoHuI=; t=1796521187; x=2111881187; 
+	b=Cwg5s2AzvWEuQ9TJV0gZdY+Qe1R4R2+cEA+DxH1HCNaS7MKHfopTg29TKzwxwo3FSo2kxNgimGJ
+	HUUB/ztsHic6+zWg9EGCbGVlEVisFIIraoiyQskxphJqNZ0W5J9yO+b++cIxJPJ03UgJJO78S0NFM
+	BJ0WsW2aUAb7K7xVXDOfaBnfhWENEtzQb4m6EM/GWgs3IYpG2Lnnb0YPLSaOxRJD51UsllOY9zMbO
+	ZHyobnZAgll8+9l8nTqxLgV/6ho61GYZVsm2c8vnm7kyhMBeDCA8rAiMLBDmAYbm9rj1G6hqVzbJx
+	J2sM+v6Nfaqx9yzSfEVMLB7lWJ+Qs1xQIL2g==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xa1E1-00000002awx-0qLw;
-	Sun, 06 Dec 2026 02:39:37 +0100
+	id 1xa1E6-00000002awx-1agO;
+	Sun, 06 Dec 2026 02:39:42 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Sat, 05 Dec 2026 22:39:16 -0300
-Subject: [PATCH v9 2/7] treewide: Replace memcpy(..., current->comm) with
- copy_task_comm()
+Date: Sat, 05 Dec 2026 22:39:17 -0300
+Subject: [PATCH v9 3/7] treewide: Prepare for expanding comm length
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-tonyk-long_name-v9-2-98244983d8b3@igalia.com>
+Message-Id: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
 References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
 In-Reply-To: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -86,18 +85,18 @@ Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org,
  linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
-X-Rspamd-Server: rspam02
+X-Stat-Signature: mx3nomtb15bogiqs5rdtb8e3yd8cxfqa
 X-Rspam-User:
+X-Rspamd-Queue-Id: BC860C000C
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: h8z3cdw78dxhs8dbye9eeiikuxc6edbf
-X-Rspamd-Queue-Id: 4AE8540003
-X-HE-Tag: 1796521180-89633
-X-HE-Meta: U2FsdGVkX1+vZqvys3lJZi/lPKjb2M54i8UCqecQS66Gutyp8SL3o2UOZMb32KGAfFDrt3H3KE9aJZWlvNsWKRKXrKupXYguWJbpO9uJXyYQ0NQfZtJeLgLSIVvUyDbGPDEvzgVHEyAXGulrpYyyr1KrE7W1qyEh3vKjp+58TPhVdvuRgZoplbHcjkWCM6OWP+BT306hC8CBIrurcDmBu0xP6DkrypqdQO5i7QzhauSSKeLayZvrQUKi1aY1zcpnYJLBmD93/StZdIOluQ3grbqHFiTl+bbfX2QmVnugGAygXC0d8UtFdhy34yipY6EC3lac5Hp4AgON5tljGfYXybkq1mtpG6GTrI8t5RFTdLsV0r1hCe6gPxNIqgwCP+uU/8468qVHokgQ2BUzMrh0TKMM654YH/ThAYJBi31pQue9oPupDCIYFbFt08r1msPBs1yoVuz3uEHc9On67On+M48m5RAVfS2B+4iDxSs/aeFh+JpGnzlWfIVPK7RANqVVsIBcNSo8LJcKQY80ULr0dTKtHp9LrJsUuMQ9Xv0Ohd5J0UIo0qDr0eL4p7iT3GExTJHis8EAok9+RO2/hDx4pPlsNlDGhyyG3DpK+1HCQZOGLHoELyufAXdAdYZZUnjsYdj6aMI7ihlwLFWXU/ytKhYFL/LG4ERW2/gOHVSglhZGJ0iUMaq+qIW/1OtDCPkib/VeC/qIJTv9VXWMbWdyk/W2rdE5ITnPx+hoOktjvyub820tWAnf4hwwoLds1eXjZ7/EeyvKm+zUmb4dLLlp549B2Fjrnf78oO2dT/ZrDvO3eELpEGT/AQhWk74J1IekO/G3FYmP8fo7I5AXtaGb06uCrNfeaI2B52lwcpPxKGj8LKXPZEkj1G+eDL09yHADrzwkYCeqvMRXm3p7IFQEal1TH1PyNeaCVVA4urFsU+D4br4rxniW0iD8xNDBFytjntg2q7jHbkSF7e/eCca
- OIrynwOh
- 68gSJ6+Faogj8gdh7UJAoza9E9yol9fKbbSDxjlOUoN4jGuY4aWAy2G+unuxu+T4Vxg2Ti2XXXsL12XrIGoijphfl1c4MFP6aB29DRK53WeG5EaXV84vMk6wcbf203xlFJ6uqY9bQHOiJtgSOax8QMNsi6lcXiYrGTaI1AMQb6K3yBsjA0UPU5RkEn2YNu8zoq1XQXLvvFN/me9HUxBnNsXUXFcfp31gNIEaQNBRYZlKEza3zG96IYhn8m8Xq+ZVuPqO8//PvTrbYI9ER42Kiko5FDXI+BERIDFVUIV2ozZ9NRwy9qRwbPgQdNWQiNwREFqLuOxVd9bS4TxCIgt0ku6j8yTHU4LWhxoOxk6nygPizM5fywLXfUg6rxW1uUjSKBkgeK0OGBAjY/kteJcqCkewOUVNBCSGll78+rJug0x1MG1gSiSrXXodqBWBnNDvAF30O10bPUc2P/4I7v4f/fBinX1jGUblphnTywYGHlEL/L6skMiaoaqQU9ClP1t2pWvkgo2oA6NJU+qFktHMITImttLAcCbn/GKl6W6A1G+jOAsDnhvfHQ6THnwotAiRF+KFOc6SA6OZM+xk1Jkp/QSV6wOXy2f4nh+U+gHfNx3uJAaQwwXTwUgEhXk+TywcFnnJNUYMSfBLxo6sLWnzR+Preyexj4VixIzaY
+X-HE-Tag: 1796521187-214050
+X-HE-Meta: U2FsdGVkX1+FBOSHGKI3o5lzm6JIb45oqMMDbpcu4992wnfGhKK0dxodwLc3VfnSXeGMrU49zKazir+eAckjt8/KzQ8+nGyJH+OWe/7YegNbVr8Q1kbivX3uSp7FhvGigWFDuK987aE63UWxt4DrB5pVwVeq+xzv/Q/D92Ol1+Yhd63yMwOn1yuGilqsMB4XoyBCo9frrAVxabc7c52Zy6AHMAxgkdytzCFaEanMb9MSpbaSRV6cdU88DDfnCs9uXz6rR6BWGL6l1Uh45dcBwLcTUphUnbmql3HkEFYJO/RfkMs5Fjq0RiD9FQVrYt+qSvmVO2DuqXObF1j6uGvTHK4YdDxDZM4lW2+qEWrrJCfZ41+jAXTz3zuoQbf2GVKhxhFQdFX3Xq31xb5Ch514gq0eKD3xqdjg2xu9EN2xgos8Luw34sbmRAoluiMXArLm9OI+K4QSUSEpXBJgxl+hgN5IE6yLb2cKl86zTfbzsBvEgd4iLZqvtBVVtDd2mb7JQLicDf/R6cx2ibtt8+xNUapReSbVXagTXNRJ8yD/wQ03qfrV6l6m2tDmLjhgKNUlGIJ5Hq6SXO0DlarSiVBdj7sAF3lqA/lFSYGyix6h26DTKazanPooyJrbt/Gik7Ey4jyGHILR9a+kVHK/59rpzdN/3LWjAiiB2owZkXz1/HDogg31Z7SuUOSJ8evOK15TOWtznc9mNZmnOYNzRAc4D9rehisFMRWHAz6ZvUqr8cu+lR5u7nxTMwIqTd+X6vAQzdWcRx1n7vAjYVIu1hlO+CDmTcB1nSnkOy0IpUn7F5ni/f7SQGXwYG2ezjih/6NLBTKj7aJGVNPZQP5z32SRIME6hDAOI2M+0XSpLKMy4/FI3Y3ePxdQSuN5cs566E3G41pwX0/sxhKeYCBhfuuIbWoxkU/ToJbS6F3YDKKiApcPkB2LX6oEDKVp/serQJBWwnBYVhO6pHd0C3nT1kp
+ pJgOWt89
+ 2bDwF+7n/t4ytcvEa5yjsulwy+V1hR57EQh6B7Yebaa71C8RiGQuORUcAFgrqttPaFWtW1+YjAfL0sjZTEK0btrnc6pUuayP/9/YNPLEYSg/Y0jG41nrrJLLWU/fxrtQekvjofPc+O+9CN1pgeH2Vz8dnYtcPxDL84bYHIkqJ8siqHRrEN/H63lpXylxTS02h7TXJFGwJUYhvBS9iBRKNzwjk11P8TzLNCmkRWtgAc1u2wb9djPkvaAYTocAMxP39iWvtDDb3eEfkzTCyULqGBywKJR0M0YpvjE6In36H7sFGSK+cp0woRx7+QVwZ7xJF6wgOc+BZUWKppOKonlZiajoaB+xBkJ7MpfaWxovgMWy99NqpdO1/94Yfb04f0tFxBVTP/U68mqmNYTeG63o8Prh2MVfFrGWOkhatems+jE780Pbi1+JxLYgUe6K/UwAyZQMikS1E5E072x6RxU8BPM5Za3MLn7nOfNvuC0jyRcRpMR1WbDpjAzuczmX40sif2Hrk1u6W12GLyZRHqupOoL/1UAVbv3PHa3TH+94TjXfBCt4U6gWsyB/51g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,301 +105,192 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In order to increase the size of current->comm[] and to avoid breaking any
-existing code, replace memcpy() with copy_task_comm(). This new function
-makes sure that the copy is NUL terminated. This is crucial given that the
-source buffer might be larger than the destination buffer and could
-truncate the NUL character out of it.
+A lot of code make assumes correctly that current->comm has a length of
+TASK_COMM_LEN. Before expanding struct task_struct::comm, prepare the code
+to work with only the TASK_COMM_LEN subset of it.
+
+Use the optional size argument for snprintf to make sure the copy will
+match the destination size. For strncmps, set the compare to one less byte,
+so the compare can work if one string is capped by TASK_COMM_LEN and have
+a \n as the final byte, while the other string has a character on this
+position.
 
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
-Acked-by: Steven Rostedt <rostedt@goodmis.org>
 ---
-Changes from v4:
- - Remove copy_task_comm() calls for structs other than struct task_struct
- - Add checks for len > TASK_COMM_LEN and len < 0
+ drivers/block/drbd/drbd_main.c                      | 2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c             | 4 ++--
+ drivers/gpu/drm/i915/display/intel_display_driver.c | 4 ++--
+ drivers/gpu/drm/i915/gem/i915_gem_context.c         | 4 ++--
+ drivers/gpu/drm/nouveau/nouveau_chan.c              | 2 +-
+ drivers/gpu/drm/nouveau/nouveau_drm.c               | 2 +-
+ drivers/gpu/drm/tests/drm_framebuffer_test.c        | 2 +-
+ drivers/hwtracing/stm/core.c                        | 2 +-
+ kernel/trace/blktrace.c                             | 6 ++++--
+ kernel/trace/trace_events_filter.c                  | 2 +-
+ net/ipv6/ndisc.c                                    | 2 +-
+ 11 files changed, 17 insertions(+), 15 deletions(-)
 
-Changes from v3:
- - Simplify copy_task_comm() to a memcpy + NUL char at the end of buffer
-
-Changes from v2:
- - Bring back custom function.
-
-Changes from v1:
- - New patch, dropped strtostr() from last version
----
- include/linux/coredump.h                                  |  2 +-
- include/linux/sched.h                                     | 15 +++++++++++++++
- include/linux/tracepoint.h                                |  4 ++--
- include/trace/events/block.h                              | 10 +++++-----
- include/trace/events/coredump.h                           |  2 +-
- include/trace/events/f2fs.h                               |  4 ++--
- include/trace/events/oom.h                                |  2 +-
- include/trace/events/osnoise.h                            |  2 +-
- include/trace/events/sched.h                              | 10 +++++-----
- include/trace/events/signal.h                             |  2 +-
- include/trace/events/task.h                               |  4 ++--
- .../testing/selftests/bpf/test_kmods/bpf_testmod-events.h |  2 +-
- 12 files changed, 37 insertions(+), 22 deletions(-)
-
-diff --git a/include/linux/coredump.h b/include/linux/coredump.h
-index 8e857770dd21..c3009edc2595 100644
---- a/include/linux/coredump.h
-+++ b/include/linux/coredump.h
-@@ -79,7 +79,7 @@ void vfs_coredump(const kernel_siginfo_t *siginfo);
- 	do {	\
- 		char comm[TASK_COMM_LEN];	\
- 		/* This will always be NUL terminated. */ \
--		memcpy(comm, current->comm, sizeof(comm)); \
-+		copy_task_comm(comm, current, sizeof(comm)); \
- 		printk_ratelimited(Level "coredump: %d(%*pE): " Format "\n",	\
- 			task_tgid_vnr(current), (int)strlen(comm), comm, ##__VA_ARGS__);	\
- 	} while (0)	\
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index b02d12880765..ecdcf501b28a 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2044,6 +2044,21 @@ extern void __set_task_comm(struct task_struct *tsk, const char *from, bool exec
- 	__set_task_comm(tsk, from, false);		\
- })
+diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_main.c
+index 890d1c898f23..c2f4929a1028 100644
+--- a/drivers/block/drbd/drbd_main.c
++++ b/drivers/block/drbd/drbd_main.c
+@@ -304,7 +304,7 @@ static int drbd_thread_setup(void *arg)
+ 	unsigned long flags;
+ 	int retval;
  
-+/*
-+ * Copy task name to a buffer. Final result is always a NUL-terminated string.
-+ */
-+static __always_inline void copy_task_comm(char *dst, struct task_struct *tsk, size_t len)
-+{
-+	const char *_src = tsk->comm;
-+	size_t _len = min(len, TASK_COMM_LEN);
-+
-+	if (!_len)
-+		return;
-+
-+	memcpy(dst, _src, _len);
-+	dst[_len - 1] = '\0';
-+}
-+
- static __always_inline void scheduler_ipi(void)
+-	snprintf(current->comm, sizeof(current->comm), "drbd_%c_%s",
++	snprintf(current->comm, TASK_COMM_LEN, "drbd_%c_%s",
+ 		 thi->name[0],
+ 		 resource->name);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
+index af5d2e939956..ce6748fe6587 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
+@@ -271,12 +271,12 @@ static int amdgpu_check_address_validity(struct amdgpu_device *adev,
+ 			 */
+ 			if ((flags == BYPASS_ALLOCATED_ADDRESS) &&
+ 			    ((blk_info.task.pid != task_pid_nr(current)) ||
+-				strncmp(blk_info.task.comm, current->comm, TASK_COMM_LEN))) {
++				strncmp(blk_info.task.comm, current->comm, TASK_COMM_LEN - 1))) {
+ 				ret = -EACCES;
+ 				goto out;
+ 			} else if ((flags == BYPASS_INITIALIZATION_ADDRESS) &&
+ 				(blk_info.task.pid == con->init_task_pid) &&
+-				!strncmp(blk_info.task.comm, con->init_task_comm, TASK_COMM_LEN)) {
++				!strncmp(blk_info.task.comm, con->init_task_comm, TASK_COMM_LEN - 1)) {
+ 				ret = -EACCES;
+ 				goto out;
+ 			}
+diff --git a/drivers/gpu/drm/i915/display/intel_display_driver.c b/drivers/gpu/drm/i915/display/intel_display_driver.c
+index 204810a11e46..782d1590e7c6 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_driver.c
++++ b/drivers/gpu/drm/i915/display/intel_display_driver.c
+@@ -443,8 +443,8 @@ bool intel_display_driver_check_access(struct intel_display *display)
+ 	    display->access.allowed_task == current)
+ 		return true;
+ 
+-	snprintf(current_task, sizeof(current_task), "%s[%d]",
+-		 current->comm, task_pid_vnr(current));
++	snprintf(current_task, sizeof(current_task), "%.*s[%d]",
++		 TASK_COMM_LEN - 1, current->comm, task_pid_vnr(current));
+ 
+ 	if (display->access.allowed_task)
+ 		snprintf(allowed_task, sizeof(allowed_task), "%s[%d]",
+diff --git a/drivers/gpu/drm/i915/gem/i915_gem_context.c b/drivers/gpu/drm/i915/gem/i915_gem_context.c
+index c58ffa5a8fa6..b62b82c6de04 100644
+--- a/drivers/gpu/drm/i915/gem/i915_gem_context.c
++++ b/drivers/gpu/drm/i915/gem/i915_gem_context.c
+@@ -1730,8 +1730,8 @@ static void gem_context_register(struct i915_gem_context *ctx,
+ 	ctx->pid = get_task_pid(current, PIDTYPE_PID);
+ 	ctx->client = i915_drm_client_get(fpriv->client);
+ 
+-	snprintf(ctx->name, sizeof(ctx->name), "%s[%d]",
+-		 current->comm, pid_nr(ctx->pid));
++	snprintf(ctx->name, sizeof(ctx->name), "%.*s[%d]",
++		 TASK_COMM_LEN - 1, current->comm, pid_nr(ctx->pid));
+ 
+ 	spin_lock(&ctx->client->ctx_lock);
+ 	list_add_tail_rcu(&ctx->client_link, &ctx->client->ctx_list);
+diff --git a/drivers/gpu/drm/nouveau/nouveau_chan.c b/drivers/gpu/drm/nouveau/nouveau_chan.c
+index f142f6310596..1dee99f91867 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_chan.c
++++ b/drivers/gpu/drm/nouveau/nouveau_chan.c
+@@ -340,7 +340,7 @@ nouveau_channel_ctor(struct nouveau_cli *cli, bool priv, u64 runm,
+ 		chan->userd = &chan->user;
+ 	}
+ 
+-	snprintf(args->name, __member_size(args->name), "%s[%d]",
++	snprintf(args->name, __member_size(args->name), "%.*s[%d]", TASK_COMM_LEN - 1,
+ 		 current->comm, task_pid_nr(current));
+ 
+ 	ret = nvif_object_ctor(&device->object, "abi16ChanUser", 0, hosts[cid].oclass,
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
+index 30311688618c..85edf6a28356 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+@@ -1258,7 +1258,7 @@ nouveau_drm_open(struct drm_device *dev, struct drm_file *fpriv)
+ 	}
+ 
+ 	rcu_read_lock();
+-	snprintf(name, sizeof(name), "%s[%d]",
++	snprintf(name, sizeof(name), "%.*s[%d]", TASK_COMM_LEN - 1,
+ 		 current->comm, pid_nr(rcu_dereference(fpriv->pid)));
+ 	rcu_read_unlock();
+ 
+diff --git a/drivers/gpu/drm/tests/drm_framebuffer_test.c b/drivers/gpu/drm/tests/drm_framebuffer_test.c
+index 9b8e01e8cd91..efabe9667e91 100644
+--- a/drivers/gpu/drm/tests/drm_framebuffer_test.c
++++ b/drivers/gpu/drm/tests/drm_framebuffer_test.c
+@@ -592,7 +592,7 @@ static void drm_test_framebuffer_init(struct kunit *test)
+ 	KUNIT_EXPECT_PTR_EQ(test, fb1.funcs, &funcs);
+ 
+ 	/* The fb->comm must be set to the current running process */
+-	KUNIT_EXPECT_STREQ(test, fb1.comm, current->comm);
++	KUNIT_EXPECT_FALSE(test, strncmp(fb1.comm, current->comm, TASK_COMM_LEN - 1));
+ 
+ 	/* The fb->base must be successfully initialized */
+ 	KUNIT_EXPECT_NE(test, fb1.base.id, 0);
+diff --git a/drivers/hwtracing/stm/core.c b/drivers/hwtracing/stm/core.c
+index c7715439964e..387f7596c0a9 100644
+--- a/drivers/hwtracing/stm/core.c
++++ b/drivers/hwtracing/stm/core.c
+@@ -634,7 +634,7 @@ static ssize_t stm_char_write(struct file *file, const char __user *buf,
+ 		char comm[sizeof(current->comm)];
+ 		char *ids[] = { comm, "default", NULL };
+ 
+-		strscpy_pad(comm, current->comm);
++		strscpy_pad(comm, TASK_COMM_LEN);
+ 
+ 		err = stm_assign_first_policy(stmf->stm, &stmf->output, ids, 1);
+ 		/*
+diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
+index 8cd2520b4c99..edc1377c3e3c 100644
+--- a/kernel/trace/blktrace.c
++++ b/kernel/trace/blktrace.c
+@@ -214,12 +214,14 @@ static void trace_note_tsk(struct task_struct *tsk)
  {
- 	/*
-diff --git a/include/linux/tracepoint.h b/include/linux/tracepoint.h
-index e0d838c9ce93..9b0094fa44c6 100644
---- a/include/linux/tracepoint.h
-+++ b/include/linux/tracepoint.h
-@@ -637,10 +637,10 @@ static inline struct tracepoint *tracepoint_ptr_deref(tracepoint_ptr_t *p)
-  *	*
-  *
-  *	TP_fast_assign(
-- *		memcpy(__entry->next_comm, next->comm, TASK_COMM_LEN);
-+ *		copy_task_comm(__entry->next_comm, next, TASK_COMM_LEN);
-  *		__entry->prev_pid	= prev->pid;
-  *		__entry->prev_prio	= prev->prio;
-- *		memcpy(__entry->prev_comm, prev->comm, TASK_COMM_LEN);
-+ *		copy_task_comm(__entry->prev_comm, prev, TASK_COMM_LEN);
-  *		__entry->next_pid	= next->pid;
-  *		__entry->next_prio	= next->prio;
-  *	),
-diff --git a/include/trace/events/block.h b/include/trace/events/block.h
-index 9c97a16850b9..1e3a9ded03bd 100644
---- a/include/trace/events/block.h
-+++ b/include/trace/events/block.h
-@@ -213,7 +213,7 @@ DECLARE_EVENT_CLASS(block_rq,
+ 	unsigned long flags;
+ 	struct blk_trace *bt;
++	char comm[TASK_COMM_LEN];
  
- 		blk_fill_rwbs(__entry->rwbs, rq->cmd_flags);
- 		__get_str(cmd)[0] = '\0';
--		memcpy(__entry->comm, current->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, current, TASK_COMM_LEN);
- 	),
+ 	tsk->btrace_seq = blktrace_seq;
+ 	raw_spin_lock_irqsave(&running_trace_lock, flags);
+ 	list_for_each_entry(bt, &running_trace_list, running_list) {
+-		trace_note(bt, tsk->pid, BLK_TN_PROCESS, tsk->comm,
+-			   sizeof(tsk->comm), 0);
++		strscpy_pad(comm, tsk->comm);
++		trace_note(bt, tsk->pid, BLK_TN_PROCESS, comm,
++			   sizeof(comm), 0);
+ 	}
+ 	raw_spin_unlock_irqrestore(&running_trace_lock, flags);
+ }
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index b3ac2519a62d..432269931147 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1010,7 +1010,7 @@ static int filter_pred_comm(struct filter_pred *pred, void *event)
+ 	int cmp;
  
- 	TP_printk("%d,%d %s %u (%s) %llu + %u %s,%u,%u [%s]",
-@@ -410,7 +410,7 @@ DECLARE_EVENT_CLASS(block_bio,
- 		__entry->sector		= bio->bi_iter.bi_sector;
- 		__entry->nr_sector	= bio_sectors(bio);
- 		blk_fill_rwbs(__entry->rwbs, bio->bi_opf);
--		memcpy(__entry->comm, current->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, current, TASK_COMM_LEN);
- 	),
+ 	cmp = pred->regex->match(current->comm, pred->regex,
+-				TASK_COMM_LEN);
++				TASK_COMM_LEN - 1);
+ 	return cmp ^ pred->not;
+ }
  
- 	TP_printk("%d,%d %s %llu + %u [%s]",
-@@ -493,7 +493,7 @@ TRACE_EVENT(block_plug,
- 	),
- 
- 	TP_fast_assign(
--		memcpy(__entry->comm, current->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, current, TASK_COMM_LEN);
- 	),
- 
- 	TP_printk("[%s]", __entry->comm)
-@@ -512,7 +512,7 @@ DECLARE_EVENT_CLASS(block_unplug,
- 
- 	TP_fast_assign(
- 		__entry->nr_rq = depth;
--		memcpy(__entry->comm, current->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, current, TASK_COMM_LEN);
- 	),
- 
- 	TP_printk("[%s] %d", __entry->comm, __entry->nr_rq)
-@@ -563,7 +563,7 @@ TRACE_EVENT(block_split,
- 		__entry->sector		= bio->bi_iter.bi_sector;
- 		__entry->new_sector	= new_sector;
- 		blk_fill_rwbs(__entry->rwbs, bio->bi_opf);
--		memcpy(__entry->comm, current->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, current, TASK_COMM_LEN);
- 	),
- 
- 	TP_printk("%d,%d %s %llu / %llu [%s]",
-diff --git a/include/trace/events/coredump.h b/include/trace/events/coredump.h
-index c7b9c53fc498..fdd20bc46bb0 100644
---- a/include/trace/events/coredump.h
-+++ b/include/trace/events/coredump.h
-@@ -32,7 +32,7 @@ TRACE_EVENT(coredump,
- 
- 	TP_fast_assign(
- 		__entry->sig = sig;
--		memcpy(__entry->comm, current->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, current, TASK_COMM_LEN);
- 	),
- 
- 	TP_printk("sig=%d comm=%s",
-diff --git a/include/trace/events/f2fs.h b/include/trace/events/f2fs.h
-index df4cd346ae72..e3f2047f9de8 100644
---- a/include/trace/events/f2fs.h
-+++ b/include/trace/events/f2fs.h
-@@ -2589,7 +2589,7 @@ TRACE_EVENT(f2fs_lock_elapsed_time,
- 
- 	TP_fast_assign(
- 		__entry->dev		= sbi->sb->s_dev;
--		memcpy(__entry->comm, p->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, p, TASK_COMM_LEN);
- 		__entry->pid		= p->pid;
- 		__entry->prio		= p->prio;
- 		__entry->ioprio_class	= IOPRIO_PRIO_CLASS(ioprio);
-@@ -2642,7 +2642,7 @@ DECLARE_EVENT_CLASS(f2fs_priority_update,
- 
- 	TP_fast_assign(
- 		__entry->dev		= sbi->sb->s_dev;
--		memcpy(__entry->comm, p->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, p, TASK_COMM_LEN);
- 		__entry->pid		= p->pid;
- 		__entry->lock_name	= lock_name;
- 		__entry->is_write	= is_write;
-diff --git a/include/trace/events/oom.h b/include/trace/events/oom.h
-index cbcf6fe4cc61..0b27b0497430 100644
---- a/include/trace/events/oom.h
-+++ b/include/trace/events/oom.h
-@@ -23,7 +23,7 @@ TRACE_EVENT(oom_score_adj_update,
- 
- 	TP_fast_assign(
- 		__entry->pid = task->pid;
--		memcpy(__entry->comm, task->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, task, TASK_COMM_LEN);
- 		__entry->oom_score_adj = task->signal->oom_score_adj;
- 	),
- 
-diff --git a/include/trace/events/osnoise.h b/include/trace/events/osnoise.h
-index 3f4273623801..2cf047bb9fb7 100644
---- a/include/trace/events/osnoise.h
-+++ b/include/trace/events/osnoise.h
-@@ -116,7 +116,7 @@ TRACE_EVENT(thread_noise,
- 	),
- 
- 	TP_fast_assign(
--		memcpy(__entry->comm, t->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, t, TASK_COMM_LEN);
- 		__entry->pid = t->pid;
- 		__entry->start = start;
- 		__entry->duration = duration;
-diff --git a/include/trace/events/sched.h b/include/trace/events/sched.h
-index 535860581f15..afb24e9dac91 100644
---- a/include/trace/events/sched.h
-+++ b/include/trace/events/sched.h
-@@ -152,7 +152,7 @@ DECLARE_EVENT_CLASS(sched_wakeup_template,
- 	),
- 
- 	TP_fast_assign(
--		memcpy(__entry->comm, p->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, p, TASK_COMM_LEN);
- 		__entry->pid		= p->pid;
- 		__entry->prio		= p->prio; /* XXX SCHED_DEADLINE */
- 		__entry->target_cpu	= task_cpu(p);
-@@ -237,11 +237,11 @@ TRACE_EVENT(sched_switch,
- 	),
- 
- 	TP_fast_assign(
--		memcpy(__entry->prev_comm, prev->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->prev_comm, prev, TASK_COMM_LEN);
- 		__entry->prev_pid	= prev->pid;
- 		__entry->prev_prio	= prev->prio;
- 		__entry->prev_state	= __trace_sched_switch_state(preempt, prev_state, prev);
--		memcpy(__entry->next_comm, next->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->next_comm, next, TASK_COMM_LEN);
- 		__entry->next_pid	= next->pid;
- 		__entry->next_prio	= next->prio;
- 		/* XXX SCHED_DEADLINE */
-@@ -346,7 +346,7 @@ TRACE_EVENT(sched_process_exit,
- 	),
- 
- 	TP_fast_assign(
--		memcpy(__entry->comm, p->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, p, TASK_COMM_LEN);
- 		__entry->pid		= p->pid;
- 		__entry->prio		= p->prio; /* XXX SCHED_DEADLINE */
- 		__entry->group_dead	= group_dead;
-@@ -787,7 +787,7 @@ TRACE_EVENT(sched_skip_cpuset_numa,
- 	),
- 
- 	TP_fast_assign(
--		memcpy(__entry->comm, tsk->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, tsk, TASK_COMM_LEN);
- 		__entry->pid		 = task_pid_nr(tsk);
- 		__entry->tgid		 = task_tgid_nr(tsk);
- 		__entry->ngid		 = task_numa_group_id(tsk);
-diff --git a/include/trace/events/signal.h b/include/trace/events/signal.h
-index 1db7e4b07c01..8fffe6d9bdcc 100644
---- a/include/trace/events/signal.h
-+++ b/include/trace/events/signal.h
-@@ -67,7 +67,7 @@ TRACE_EVENT(signal_generate,
- 	TP_fast_assign(
- 		__entry->sig	= sig;
- 		TP_STORE_SIGINFO(__entry, info);
--		memcpy(__entry->comm, task->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, task, TASK_COMM_LEN);
- 		__entry->pid	= task->pid;
- 		__entry->group	= group;
- 		__entry->result	= result;
-diff --git a/include/trace/events/task.h b/include/trace/events/task.h
-index b9a129eb54d9..e3faaeb997ef 100644
---- a/include/trace/events/task.h
-+++ b/include/trace/events/task.h
-@@ -21,7 +21,7 @@ TRACE_EVENT(task_newtask,
- 
- 	TP_fast_assign(
- 		__entry->pid = task->pid;
--		memcpy(__entry->comm, task->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, task, TASK_COMM_LEN);
- 		__entry->clone_flags = clone_flags;
- 		__entry->oom_score_adj = task->signal->oom_score_adj;
- 	),
-@@ -46,7 +46,7 @@ TRACE_EVENT(task_rename,
- 
- 	TP_fast_assign(
- 		__entry->pid = task->pid;
--		memcpy(entry->oldcomm, task->comm, TASK_COMM_LEN);
-+		copy_task_comm(entry->oldcomm, task, TASK_COMM_LEN);
- 		strscpy(entry->newcomm, comm, TASK_COMM_LEN);
- 		__entry->oom_score_adj = task->signal->oom_score_adj;
- 	),
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod-events.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod-events.h
-index 45a5e41f3a92..a197622e113c 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod-events.h
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod-events.h
-@@ -20,7 +20,7 @@ TRACE_EVENT(bpf_testmod_test_read,
- 	),
- 	TP_fast_assign(
- 		__entry->pid = task->pid;
--		memcpy(__entry->comm, task->comm, TASK_COMM_LEN);
-+		copy_task_comm(__entry->comm, task, TASK_COMM_LEN);
- 		__entry->off = ctx->off;
- 		__entry->len = ctx->len;
- 	),
+diff --git a/net/ipv6/ndisc.c b/net/ipv6/ndisc.c
+index 0ed1a619372b..39c1b749ab85 100644
+--- a/net/ipv6/ndisc.c
++++ b/net/ipv6/ndisc.c
+@@ -1943,7 +1943,7 @@ static void ndisc_warn_deprecated_sysctl(const struct ctl_table *ctl,
+ {
+ 	static char warncomm[TASK_COMM_LEN];
+ 	static int warned;
+-	if (strcmp(warncomm, current->comm) && warned < 5) {
++	if (strncmp(warncomm, current->comm, TASK_COMM_LEN - 1) && warned < 5) {
+ 		strscpy(warncomm, current->comm);
+ 		pr_warn("process `%s' is using deprecated sysctl (%s) net.ipv6.neigh.%s.%s - use net.ipv6.neigh.%s.%s_ms instead\n",
+ 			warncomm, func,
 
 -- 
 2.56.1
