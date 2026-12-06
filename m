@@ -1,103 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BB85606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 070F4606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:22:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Mg38uA4L
 Received: by kanga.kvack.org (Postfix)
-	id 8C1B96B05B3; Sun,  6 Dec 2026 01:20:13 -0500 (EST)
+	id 1E9486B05B4; Sun,  6 Dec 2026 01:22:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 899206B05B4; Sun,  6 Dec 2026 01:20:13 -0500 (EST)
+	id 1C0D06B05B5; Sun,  6 Dec 2026 01:22:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7AF646B05B5; Sun,  6 Dec 2026 01:20:13 -0500 (EST)
+	id 0D68E6B05B6; Sun,  6 Dec 2026 01:22:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 5DB0A6B05B3
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:20:13 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 63F4DC075F
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:20:11 +0000 (UTC)
-X-FDA: 85512558222.20.81A3FD9
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf03.hostedemail.com (Postfix) with ESMTP id E3B7A20009
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:20:05 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf03.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E00446B05B4
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:22:32 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6512B80769
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:22:32 +0000 (UTC)
+X-FDA: 85512564144.12.40D93A0
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 8AA6F40002
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:22:30 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=Mg38uA4L;
+	dmarc=pass (policy=none) header.from=chromium.org;
+	spf=pass (imf04.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.52 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796538009;
-	b=NZSNPw0N63WFvfB9gt9T3V12CoWbuOHKWmZHIFSTfp8Z3d4kLVYcuGc+b6HWZfah5t5qLa
-	SVndWPI071Oo+PDIYRAGM1DiX7+Y/je5TEbb3BYgvBCkns9K+q39jVbxJUagI63MfuFPCC
-	7v6iTz4KWbfSEhBV8c94biykB19/dEI=
+	t=1796538150;
+	b=WJQBAeKv8KpJ1B7JPlsrgyxjqMRsAZ5mUNdVYzcrhybvgoR1m52CYMfSKC/dcHy0DTZ8CO
+	93GutyVWvbCwSFonrdynFiYXxCdoYHuqNujG+qxO6sIx5hOTdvFIyiGLE6NnJZpIOEW4Wk
+	3Le4NxN7j0UC20heaNZqbWi+HnE0J5w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796538009;
+	s=arc-20220608; t=1796538150;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references; bh=jd6ONANFYUF266xa0SmU8eEj1AwmQiyJpLlmog8bWzw=;
-	b=OFwNpYvL1llP0KsFsZhya9dGb9kAPQBLzz7OHhfax0ylx+6WEetMCnRaDxyoM/pMoKdFhL
-	ddud2kIJ5Q/utiqxPLGANVQmnq3SKhvOFZViBvi2ZMjU9AdxeRANm3WYKLoEaDI+Bha9i/
-	W0V38exsHuFSCiNSU+M3RUBDBhNfzp4=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=TzvzWKOdgXwzciM7bRlgmM/7KhVFCqY5QBtLQ6ctgVI=;
+	b=SbAbwDOgn9zrofvQsyM0DPLtlUSWRk2jaibmQeeDMv35WjEdZVu0TSAp9jSSnPGrecQyVg
+	Hi0l+oN6T1PocxRqGusUfybAUKaXw5Ov71QRkERHflGO1UWx4WJsyzuD6/Jjz+j4mSgdof
+	8zrQxWn+6Y2aaao28uKOiqmad0WmPFo=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf03.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
-X-UUID: 0bc1a89af13d11f19a56ed5b684f684d-20261206
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS
-	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:28e5a830-d806-4bf0-936d-3b98199ad8c1,IP:10,
-	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:35
-X-CID-INFO: VERSION:1.3.19,REQID:28e5a830-d806-4bf0-936d-3b98199ad8c1,IP:10,UR
-	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:35
-X-CID-META: VersionHash:7db8b62,CLOUDID:9fcce8b9aaa9c6728709569ee8f75679,BulkI
-	D:2612061419569KL6JSBK,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|865|89
-	8,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,QS:
-	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
-	C:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0bc1a89af13d11f19a56ed5b684f684d-20261206
-X-User: lienze@kylinos.cn
-Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1967303307; Sun, 06 Dec 2026 14:19:51 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	akpm@linux-foundation.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH] mm/damon/core: fix pid reference leak in damon_set_target_pid()
-Date: Sun,  6 Dec 2026 14:19:15 +0800
-Message-ID: <20261206061915.294783-1-lienze@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
+	imf04.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=Mg38uA4L;
+	dmarc=pass (policy=none) header.from=chromium.org;
+	spf=pass (imf04.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.52 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1836157c88.0
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 22:22:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796538149; x=1797142949; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TzvzWKOdgXwzciM7bRlgmM/7KhVFCqY5QBtLQ6ctgVI=;
+        b=Mg38uA4LWTFfbakNjoEleTjr8OigMDuXo0h97Ntb1qy3cmI1aurBT5aBSZcHPhpc0A
+         Yit/jc7cLAnwsn+3kEh2sb9y3fVpm24/I/2289tyeYCHu0cyy5NSeNLL0CWoZdOYMDgS
+         u6IpW85xWSdTT5SErzy2dKDDK3xNnT0TSYz2k=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796538149; x=1797142949;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TzvzWKOdgXwzciM7bRlgmM/7KhVFCqY5QBtLQ6ctgVI=;
+        b=zwNrUV1otqCQ522aA8te2neQJ7qU9MfTxqYkMFykuaQ58+yX87J6DfsgaNeTs2M8hd
+         583tWGizemFLO2MS7CkOtWkowlmF+u5jd0mQ/jmUebmX5APHgKCyn3YGwrivnnvoZE4I
+         +OTtc/Oywq/EKSj+1NWPecfzIu07opvk5ZjgJzxw59ZNiv1ACB4poCFw9jt2BXUEsNof
+         am5w/ZDCvyimaCMlM3iJqOVYhaew1sBwU6Ok2kjuq0jEAogTZeIFnWPrly4r52er1MPF
+         luDV+g1vsqrs50psLNaFzU9LzmWfdhetZlOmPlgtOzswHp3S0uDlXSX+gbsdxfRthXIy
+         8Vug==
+X-Forwarded-Encrypted: i=1; AL+hErFclmENa/xpWYj5xTZiXAiVcfZ6jn1MbUwQSA18HxE512gnG+qeetjUBVcTS1k0T+pjqBFF64a3jw==@kvack.org
+X-Gm-Message-State: APuU4Z8hXgJmtD+q3+B2XKs8UJiBzYAQHJobb3kLqo/wrikbuQUKbWSr
+	KyTCJPnjjky9RfTr6YjWmNqkW4kGmDJvMaXi3tNyn0SEAMqukYUaqEZW6L1XM+Kd1A==
+X-Gm-Gg: AZFdTZcDnM5WzX3KWuw+8IwN35sARi5rY7X5wH5dgO5w53BGqWaucU0v4BLJI0QxaLN
+	sZ1sQDQf0PiJOU+v+iKpX4LEpW+OkBEQa1gT1fZ+px8QvX0d+dG8D7qYKJQlUHD+C022/WD7Aaa
+	t9CzLA23hQdEZM520y45frUfDdjf1A23u74lc7yssirSj1J3ACHuLWV6IH0NXrOQHTM0yAhiWsw
+	p3IAe1hmSSS8KyQFDztefcLF7QbRnkst8K09pMFp954A05VxC/4kv2fFioiyFf1wwfd9qhWhF1G
+	yX0i+SFHoot15drnwbDpQoijZAiTHX5xKhctBllydI2GqclfymH6bJyDXR0CRiCcB7yKgE719H/
+	wiMcx13tZGG4pEoqhxvjSfJdzjOOJmkU63680TjMfjzE7vS7HQE6iw2H/EmB5GTEHTmhPuV+Rkz
+	qWX+HtZ8KmzJ0xYHkxqOROznNL04CRuzwfIof7m05AUW11sNGXsqctAZPhJZIoC/vfjAKX3xfzI
+	gheLjZx+sDl798bom/gCMDBhjdk5pD7MPUfWw8R+JJKCm9GgqXjU8nbvDvswCHX31fsuHbuTuP0
+	XyprCKJycV5FxCwvwuBrj07FRbRUfECqlk/ydemCRR8FolCLXvP26jXCVsWyAKkZiyz1
+X-Received: by 2002:a05:7300:dd04:b0:386:a5d0:15d9 with SMTP id 5a478bee46e88-38752199c01mr6529310eec.37.1796538149331;
+        Sat, 05 Dec 2026 22:22:29 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:b038:d139:bc86:b03e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm28423206eec.4.2026.12.05.22.22.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 22:22:28 -0800 (PST)
+Date: Sun, 6 Dec 2026 15:22:24 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Barry Song <baohua@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Hongfeng Chen <chenhongfeng0212@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Yosry Ahmed <yosry@kernel.org>, Brian Geffon <bgeffon@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	linux-mm@kvack.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] zram: keep the hot statistics per CPU
+Message-ID: <axT_AeA9CDrvtmW-@google.com>
+References: <20261123054746.2579253-3-senozhatsky@chromium.org>
+ <20261204035642.582133-1-chenhongfeng0212@gmail.com>
+ <axTcYGKlBli05jpe@google.com>
+ <CAGsJ_4xHMgozbKKShorVBjeh2G+iTjOW1eQskkH2QuvsaCS6-g@mail.gmail.com>
+ <20261206052928.1523132-1-chenhongfeng0212@gmail.com>
+ <axTzkF6jZLzhC9aP@google.com>
+ <CAGsJ_4y8c3+yvMGqFYGWvmRTzTxLm5HZQ5areqX+z36osgmwjA@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 69tg9bozdjxfx4rg17t6nnq9ha3jatmt
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGsJ_4y8c3+yvMGqFYGWvmRTzTxLm5HZQ5areqX+z36osgmwjA@mail.gmail.com>
+X-Rspamd-Queue-Id: 8AA6F40002
+X-Stat-Signature: jkd8apeib9pw67msiagqyn57w8w3e9x7
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: E3B7A20009
-X-HE-Tag: 1796538005-943445
-X-HE-Meta: U2FsdGVkX19KdPzK0r1yPaZt60YjovhIAYnx3toM5qXBjBoPfUshXAiMczwYpglaapNwP/Cj7qnJ+XUV9h8aQaY8hFP/cSMz8FPAo69oqAev/FXi2TOMbO8QoonIvUBVP7iAAuBbGxq2QcXs+8FyHBczJBzyONOnxk2okcr4BR2nLqyGUBKlLj01SvtWe5kFAImSuEZE7rC03hOtVCoOFHO5SgeTWRcaWpTHN+DoVTqK7+hmiPbsX/QVHSUPtCMfNzn3KUT6kdHCoGkIw6MY8YYad5ShNcYgxmO+Nkmrg0wHsOMXfoA0erXubMLAftXgYOMFsRzZWcdsO9Y/mh+EYYrKWOo/4bUrd9og61mfyuB7aFy9WptqlqlOuwgyWxELkSDGxzfC3DdGGTDhh7Y/hWioegkFOmRrO4hQRcmjnUo7V07gkjHazyzzTyYwhcunB/KOLbsen8jB9+9g6eGChLjXEZZwrR0qwZ12EpaA3myrmbHk1MMFqB5qTE5KXQHSw6W9oJazroiVKJ+LiSdEO5R543tlkPHWv2igdndU0jHcSLE1Iaqcb0LXXrWbOa95wvncbhPu+TlDqyn0ctzxxH3zrAJ7avj8BpWP4mKD+WtKR1eTTPTLcuVFkA6cyJyio+6XXI1WmKJ0j83WQKHcLPLyJ3ciHZiQStvGAgksydPvJUS/MHmKWgbz1QoteeFwwaSvRIcaJfBoBBBPV6p2iAD50Thu3zGx5iOQTvszt2mVs2ruk/P44wdwKkFLDv1Nq4oNGX/vLlAQ1b8exT5ff4BnXQvyYpVhtm+Ex3IK3dBXX9EH0+M/9rhzXAUNJszB2D8/FFnkEfiQ/dKUCNIUn3H8RfZicsilS2G4MirB9+Mx/huG2puijqTS3xvA5d8BOk5gQ4isoDH9H6Rrz0WOPFeOgwnswH73B9foJmf+k7GM6Ct91xTo1TRezmix/14BeQRVGb7UMAjkR0PdsAO
- gzJbooPk
- IZ0Z4/hG3CMlObtk+5c5TeNxKkS9FAgGgvAbXK5zfrpuz8zGbMdnifsLqTXg4ddTnOXH1ypM1wvN/T6/jjb2+4Lz/nTwxr2JhsV3fnNSi5jJH/mU=
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796538150-462606
+X-HE-Meta: U2FsdGVkX1/TTdST7QzTfwHaZWP8OeWBVWhSW3ud8GFxSEbd6Xe9eobqh/l6zArD4lbItdRTF8g4ljJYLQzS16kByCGEG4QjJDS1/FMagfw2SZ8XC/odA1W4nzsiXKawzrng1evIb8GMig7mD6cyCwXOCjGGn8tMu72GySYcjrUaVfw8P8uAyTqRszov4cF1mrIlG/P8euEyk3SPz2zeNcU6bI6dR3ZwO7fkBzpkVZcD0J+sdA6Yc3w9q2q6jRPBrVPTCRzIl6MaBRuPEubnh/OXrb1pbtAKqfw2Q0bcUGiW8Gj09qDqGvp/bByqkS5XCMH5FviNG8NSX5Wkv7hlO1mWfL4Rqkho9pURatsVdXjh0iJFLVmQKnwY5cRnqjh3cV5LGUqvgz56hUlHU34M13DGqBfrGu55IPeVv0K/ACGt5tnSrvXJ7NdQsHO5OSHOembPYdQqsfeME9fpLy32il7yMrbnwCr5V7adbHxAseUzj8eCCqwgb2qAIc1pwE3GPPji8DTE+keU67Xrc5zKLE67UykLK6Q3yt5Db1RBK0d8YSlVEf9dnmOb0w1h7zFHOBt/sMA6gtvnYAvcqRtwEeNhKxKtIevWqZdL7zNLFTri+o4YPz97J2QeXwW6oi2I9NzMpiEwWI4NmnSdjR2huGyMRJ4ui6HCcrwNGd93ttWb26GqBQZFAD7X51KpD2/AUm+R8jXdTg4Fd7JGeCBwFJ1ZsuWOaCCvHvSYAQYLEDAOX4jHRhQQsgVVPw9kHIGCVjrWNk5PEIXEy3AEQ85Y15FpWI7NW5s9ekay4dVwC38g2sUAbQ6XYPWAOwoIqoL6EDmheJdkzBPww0qAMFM7r7mOmoBOXnNX/GvAWAJ17MTGHUI3euzAAZDhLRoPd3uPtVygM0+tfztn1xsNJZQA9YpUNU2Mr5ENE/wwlTPCj9ywkemNQ9E95nbnIndHo3t2Y157a3WG0wnccGSTBjm
+ JqQc7Kz/
+ bGb8loYr3g4+Yf8cNcwLLchdFXkaUysDkHSI1DJDmUsi2vC2Gj+XFJjRmDqFwiFm/uduKOwBlNkmh+h+Dn171sE0FuARQDMPCttQ+7LdfU/+i7k4HsxBP7B/ekQpHcnhXZf711WMDufjqEvRh41cEYiTVWLnYlY3DQNrq6skEx1y7SGJU5h30nhPKK3KejfGtoCUkQQBEqCvw2QAVKxJQdy+30anAr4nLPXmgNm4UcVM48sfN7UrHfazsRH0gezCX/QWq2SzRg0y3vsWdIgfkUVwzM5QF3DhHe9owAQSa9G3AduShiNRAD7wzIjV5HLfaY0NPBcTPtheN9Mh5jSSBWmyMjo6xOVvc1eEzIXWtfyqAiR8X5K/9jvIo6CxMzs8G1Q2gX8SvFO09/jPgOeD8o+vJyiRX9k0VBLHmWZ+Fs4n6B/ctsUXKrzEyhae9iAEpVk7nu0VnbNsWq8D5HtgdPrOwCuDNnfh7LiMGIebn56H8oieJCSHlYZQA2eolsfbBETl/DQPy9eMjIgvfEpjsnk2u0VdoMxasNdKeO7M7weJbVcZj2HqYJoymy/ASyP6uLgueI59mi88+xu0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,47 +129,24 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-damon_set_target_pid() overwrites t->pid with a fresh find_get_pid()
-reference without putting the old one, so calling it twice on the
-same target leaks a struct pid.  On failure it also clears t->pid
-while the old reference leaks.
+On (26/12/06 14:19), Barry Song wrote:
+> > > diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+> > > index cadce71c2d2a..820e693f0593 100644
+> > > --- a/drivers/block/zram/zram_drv.c
+> > > +++ b/drivers/block/zram/zram_drv.c
+> > > @@ -106,7 +106,9 @@ static void zram_stat_add(struct zram *zram, enum zram_pcpu_stat item,
+> > >  {
+> > >       struct zram_pcpu_stats *stats = get_cpu_ptr(zram->pcpu_stats);
+> > >
+> > > -     local64_add(amount, &stats->stat[item]);
+> > > +     u64_stats_update_begin(&stats->syncp);
+> > > +     __local64_add(amount, &stats->stat[item]);
+> > > +     u64_stats_update_end(&stats->syncp);
+> >
+> > I did a combo of syncp and s64 [1]
+> 
+> Nice, thanks!
+> That's exactly the approach Hongfeng proposed in his original RFC:
 
-No in-tree caller hits this today, since everyone calls it once on a
-freshly created target.  But as a general API it shouldn't rely on
-that.  Fix it by putting the old pid back before installing the new
-one, and leaving t->pid untouched when find_get_pid() fails.
-
-Fixes: ee5a5b0a2813 ("mm/damon/core: introduce damon_set_target_pid()")
-Signed-off-by: Enze Li <lienze@kylinos.cn>
----
- mm/damon/core.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 6dfa31cd2207..c04c9656193e 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -872,9 +872,15 @@ void damon_add_target(struct damon_ctx *ctx, struct damon_target *t)
-  */
- int damon_set_target_pid(struct damon_target *t, int pid)
- {
--	t->pid = find_get_pid(pid);
--	if (!t->pid)
-+	struct pid *npid = find_get_pid(pid);
-+
-+	if (!npid)
- 		return -EINVAL;
-+
-+	if (t->pid)
-+		put_pid(t->pid);
-+	t->pid = npid;
-+
- 	return 0;
- }
- 
-
-base-commit: 43e4338eed2ded03cb7ef3f0652eb703ca32af44
--- 
-2.53.0
-
+Yes, kudos to Hongfeng.
 
