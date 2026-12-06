@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32D24606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 18:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3D14606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 18:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aau4i003
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T19xO75D
 Received: by kanga.kvack.org (Postfix)
-	id C658D6B05B5; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
+	id 9A6CF6B05B6; Sun,  6 Dec 2026 13:12:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C169D6B05B6; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
+	id 97E006B05B7; Sun,  6 Dec 2026 13:12:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B2C486B05B7; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
+	id 846516B05B8; Sun,  6 Dec 2026 13:12:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8642A6B05B5
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id AD6521401A7
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 18:12:26 +0000 (UTC)
-X-FDA: 85514353092.02.F3A223B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 31484140009
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 61F926B05B6
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 13:12:28 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id BDB14C03CB
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 18:12:27 +0000 (UTC)
+X-FDA: 85514353134.17.E186B7E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 187C6140006
 	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 18:12:25 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Aau4i003;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T19xO75D;
+	spf=pass (imf26.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796580745;
-	b=Aou/pdnFnMlrDKwC113thudMLlGEFg2XELkgt2G21q7Qmdn7eFfrnyEWAhRlkHgD9wH3tP
-	WRA6bJf+n+ZEkeUAdePYoTt6vdkTEpZwDibkDrvTIXYa157disdm5EPVKioPz46uAZYwZK
-	bcZSc76lV+ROhz/YNcOFWtXXXhd2lqw=
+	t=1796580746;
+	b=Mu+G5TEfGmVUZRDPxcFmgLpxrv5UxoBTRjBb4Mb97LYonclbho9eMA7ZN1uUkHohnulKRu
+	2Y9HYOxASb+eklrE4Pl4ID2YRvqtsszPD6klI17PpwTtS1g0wSL+rotNkF0UPwpRBmBYbH
+	QHIjt9fI5TafANLZn9Jlji2bQhrSur0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796580745;
+	s=arc-20220608; t=1796580746;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=B3QOHfy999znOhUbWQrezG5j2J9oMze+YkHYQp5dhbk=;
-	b=Wp9mFxsZo48AIZ68NYuol4vFME21kCx5nOzPzZnIzRdLAG42l8tTSNfHV0CPDiBWN74dfP
-	IO/3dbFtwYprwfWP8TGgFPoLEzrvk65j/s9uK/BVFHgbG/qSiB++P9DeI1qtGgeHmGrT06
-	nhHv04QRshCHnXuuNY9fA7TYwiK/Luk=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=jhRy1T0AJkUyUI4JG2QRBo9vuSgAGnUftWAxDCl4Gjw=;
+	b=wWWWhn59fSboN+UmBkA7319KjHb1sYSXdk6+JRv0NAMKCjfxuSB73O54aSQymTlkgEmWu9
+	y71EkLX2KQhc3s+9k1AiO3ZMK6+OeXPf/A1P9K4K373ytDV1k0mDPoHG7gGjkIDKbpGtQU
+	TguiH9zn5hqh8gkkSdtRfQSwVvOFHYw=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Aau4i003;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T19xO75D;
+	spf=pass (imf26.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EE3B660E18;
-	Sun,  6 Dec 2026 18:12:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604201F0092B;
-	Sun,  6 Dec 2026 18:12:23 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0C63244E0A;
+	Sun,  6 Dec 2026 18:12:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9A21F00A10;
+	Sun,  6 Dec 2026 18:12:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796580743;
-	bh=B3QOHfy999znOhUbWQrezG5j2J9oMze+YkHYQp5dhbk=;
-	h=From:To:Cc:Subject:Date;
-	b=Aau4i003ptEEGHuIgq/0OWdNH8ovyWlneUyijMLTpnOVFX3kOzsxFklwttQDDf6qw
-	 HLu3ZFPK5zjgVNKSDze1NyjWUe36bnfsBu8gycZkahk9l3ohVaJZ4rCc8P/JSjfs0r
-	 usiYr20O9Hlm8+eJK2CHvVuV/U3nEZPL+6QOCed914I9yY1CHOj3BHEPJZFNuMpVA7
-	 u2A9FKe721RkmRPSr1BYER/PecR906qptgSFyoyn5cURIxKJQmd+7INE7NXisffh34
-	 T11dKUkXAEOhJUCmBzgu1rkFvj/IvEQEBC7RXQQzaVIcgDanh7SsdsedCqe19feMVO
-	 6iuUbk/i2ZolA==
+	s=k20260515; t=1796580744;
+	bh=jhRy1T0AJkUyUI4JG2QRBo9vuSgAGnUftWAxDCl4Gjw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=T19xO75D+AOhyvonskhbXbXOZAvBma7MMuhE1PKIclbKE6N1K1KXigMM087w/8DHB
+	 uGz6hcLSt8h0seGrwYjzuazrnaVzS7OVMWJP9co9a21fj+QF08YtCZ2qljSE4PwhdC
+	 aNPOsbHf3i8TPyIetU60cPqpXHxAeu37TfhyvAtEayGWGw1FfnVJyHLw5+gck8igqK
+	 emxKIMyFRpT+NBtVmkv+/rqkgp/Bf26FWXbnYLWqDSRtcr+J+P/EKKnyHTZEdkTmw2
+	 qzB3V4I6G76fNtvKWQdV1NG50yddqsEI9YMDRtQvzvuM1ewykIJRaZOzRIl+LmRcS1
+	 r+e+1kkgP0SZQ==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	Aveline Noir <jm5905938@gmail.com>,
-	Enze Li <lienze@kylinos.cn>,
-	Lian Wang <lianux.mm@gmail.com>,
+Cc: Enze Li <lienze@kylinos.cn>,
+	SJ Park <sj@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
 	damon@lists.linux.dev,
 	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org
-Subject: [PATCH 0/3] mm/damon: fixup intervals auto-tune and selftests
-Date: Sun,  6 Dec 2026 10:12:11 -0800
-Message-ID: <20261206181216.85373-1-sj@kernel.org>
+Subject: [PATCH 3/3] selftests/damon/access_memory: disable THP for deterministic access pattern
+Date: Sun,  6 Dec 2026 10:12:14 -0800
+Message-ID: <20261206181216.85373-4-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206181216.85373-1-sj@kernel.org>
+References: <20261206181216.85373-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 31484140009
-X-Stat-Signature: doz3rii7yupic91nezzjyx6ioacjzx77
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 187C6140006
 X-Rspam-User:
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: cbupchfdo5tt3kdifmybkz34m65zhzc4
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796580745-311074
-X-HE-Meta: U2FsdGVkX190g29HYEQYx5W430G+8FStcNGqLQYpvFPln0ySgP4cWMtj5z/G4cdE1t+ftbWooWuVg9TbgCRUHwLEyXBMAhU98Yy/HBYvKNsUTZwdkTPRO4OJS8McoPoTtd2RGvrSJMo8XgBlfxit7/8TjryLAr8CjDjlwcvhk063w3NNLJwul8ohkp1q+GMCtamudsnNBPBlcrVeb0PHvNTaIzUIXMQqinzLUlszDvWgEtdS697GgInsyTM8SGHIhELCdCJal2mvjrfEXiZGSNWi8H2dqyYZ4yyQk3DJvkBs4ZPpG6wlVLasMA+kbC52FcA1tjiWEmHVHlmbO16dL2Jk9LH39YgI157+obCn0YOX2AEWow1+pCF6gWq8mWf9JyNh/EKYTFbTVH153K3MQpPMaxJxDRaVtEBlr0SdfIerkcq7Y30nNn392b2EedhhiGa20cAJQ3EXpTMe+RMSJs1iVF8Fuh6tTdWjUsgwi3GZASFQ7ps5PtPRRfIIkbA74JHmrab0DFDJCEHd0Hr7DWKiiC2iRd/a6ah72n60jg6s8q0DFOgXUMn3OkEGX6xL4qxy77+qPyUs97rLzQcIf+vEhjxFsJiG74vKxUg4MkOHFE178BHUWexkpi2gwWHxjh34RATNqCJ7fgffHEKmlJIO+tpPCrkA+FFALT/lFc+gTzxl2wSCQRGp+ApQWXYdXqFP2QEeMrp77Ll1Nx80ip/d8GGQ2Kr32ubIp3MdLArphAj/+bb9pzLB+h5yOcNcJYRoJyT2To5T7U973vwbawGA2fbcUvwSSmGcz8sjDsAl5hqRrDPPZScXCvefv88q42eDJyPg2WwubvvK1HvX1FOgCbKbz5OOMs8cBpE7+Fe9OS03EQYPLeet2DItQv6wJvi8Ha7Aynbo8Okc86+f0twG1/OvGDO3yg25fb5j0xiBoXt5NjECIS+8PsuuFj1ok9+lo0qNfzOTOftReQa
- 2cT8n2GH
- lZEShtpxHfgkIToJ0gVN0cCQwyExJqFUZNBIiqzyoVAGLXnq6aMpbmjnN7tNp1eKDmQ6mek/yNGLJj+3vSN+m1AOOMnpaplBLWrVLqUr6kdq2my2KW1U5JaJwae8QhoxRAU/6NMBNcndd+V3FjKpg1e+VC0J0kihx8n/3f6tDxFxnWu6YmVYkn8fLtDpvhv3CEWvfoCgTWjptIOkNe6ajdednGG2j8EOzSXsqh8xMkSocSsBI33SNhnshsmNhBMot6rJewzZGC84OCe08bnSyNlCFGOvqBc8UUo1WwBov5im06po/MyFeskU+TIivHAE+QwEAPkcj/ciBR+IWRbG03s103rmw9tPoKqax60yfE7Xsf/WWQ49i1fqs63aqPE8R3xZr7NE6BYe2pYXOBudvvawQQ+bXS8NzzQm4qYfpP1VxmKAkcmrKJNqYDu37YOTvNrYQTVRiZ7GyL4IoL8VAkyrjRjXo+VXNPJrjHP5PY//MpaFIwiJqnx0GjfimoyV+LoHR1TZQ8uuvKwcnQX0rjCpcWw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796580745-288039
+X-HE-Meta: U2FsdGVkX1/SY8Z1kchwA5+elEiu3+7ciPMLVQqWmXb2os9NtbPjYt2SJfurY7eT0zjA/DFlteeZ8j7gSy8h9n1GazDOH0b7/6wkbH+PlzkAM2tFty4QMHwnKlggEA1J4Htg1ViiYnS2jxjvimJbrCOh/YwQvBSq6VP3QFeB22Hrt70BuyYB5bXBCNXX29RbPjcGpdOlOSRSW7JU7di5VDLarVis+TfyCW6PZ//Xn6cjhF9DUlpMqjfcNEjUm/HKgP727KeWm+QzCU+koCM/A6ob+Qj8lNcmWjAV+EdK3MX5U1VVlNZvJEcoCKVYW432TEegXD90TjFOn+0fUG8eogC91Qsx/o/YESk6x2xCv9ChXlkBH0H7O7ya9NVw8pcHjU3wtK+jF8R+WK/Fh7Ibb6NqxZ++6121GCEMmicHKLWLGzI0UPESsHsKqOMTQfUL1+5G7DoM+ilwzL9tUzIsljp5y46X+v9P2IbeEk7Q7TiYQwPoIdwi9j3rfojmwj+VCs9Nbz4c2hcrwfCiCy5WuGg3ErDcAK4A+lEo1QuOay8MFLpTEZOTzHwHwMtflmh/qln4rLaiSBGzlA/3bseELlJm7A2eeDiGFswFexy+jrlFn/f+owVwwbven52Q4g5OfT3MYBlth8yXcPFu0BpTSkHAxQKQvcksDKqjlW1n0AUzj5NL2NZjN7NmKoJcXjNusnwtxK5zxEj/2s5LRohSL1PgdtRGRZXM86n1deZqrR4d/KMDxamCo71OCadUBtuXX73JkE5LbpTBDuFPnYGeNxqKIUcDI7Q9IT0Gj+puHhWE+TV+inScmNcdTGlnVx7yRt2Mdd3I1VIoracIa0IT5oUYkhT+O6hSpLzv4nwy2pr5pZ/C8BOl8wOAju2EQS4UYcXOFjCPk4q2RX1noWp19uoYbHvN8s97CJJEX7he8AveUB0Jtf7UXhawlqzibwOsMKt2IA2wihNwoS56Rv/
+ eKVfHwtg
+ y/Ql4mZLbwqbe5v87s59CYOhW34VzKeyYU1gRVHb/g7T9O51iEGQn+OEhYP4N7+1XYprAdq7sun+MpYTUhbqnG4wLNZ7LsnXz0VMQvWAfDeBm6yxElfpjzh40jZOs/SlyXbiq5D6iOzkrTmM9bVXmke9zvX3cRtxGVl1g+wPowhDBkw/3rddloP0kdG6vr1M8AboiO6PFEYR+wqyREUHxmj8YFs1mURK9wpqgXNU2nk3RWGDntjIQHVDgWiC3GKCgrYtSc/VXfITSwxrDgDk/5GvQwxCWEtWCsdAfcf2kXZIVm7jXf7W0JO3ETDZxgQoKh42G4++W7ag3zHkX4XBWN9b64E5kn8j0rLbQh6u/p22IwS9T67jRJLtwGKQWaDZjvTKdfh5/Mdz8LNMWBnnsw+/ya6/h5FnwAxvbJK+xnMjyvcleJfxNu/aNx+gvhuJrb+jhEO7D+lmEMs0Pg9rOoJB4NOrbxdHxiG9Lwhag2N8yZvOYCIwQtUrC+Qr+qTBWHmeq
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,32 +97,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Avoid unnecessary operation delays from intervals auto-tuning, via
-patch 1 from Aveline Noir.  Fixup selftest typos and make the tests more
-reliable by disabling THP on access pattern generator, via patches 2
-and 3 from Enze Li.
+From: Enze Li <lienze@kylinos.cn>
 
-This is a batched reposting of separately posted and reviewed patches
-for being merged into the mm.git.  Refer to changelog on each patch for
-changes that were made before this reposting.
+The WSS estimation selftest always reports zero with a 100% error when
+the system runs with THP='always'.  The reason is that DAMON clears the
+page table Accessed bits but does not flush the TLB.  If the TLB still
+covers the whole workload, the CPU never walks the page table again, so
+DAMON sees no accesses at all.
 
-Aveline Noir (1):
-  mm/damon/core: preserve deadlines when tuned intervals are unchanged
+Commit 891d206e27dc ("selftests/damon/wss_estimation: test for up to 160
+MiB working set size") tried to fix this by making the workload bigger.
+That only works with base pages, though.  With THP='always', khugepage
+turns the workload into 2MB pages, so even a big working set fits in
+just a few TLB entries.  TLB sizes also differ a lot between CPUs, so
+there is no single working set size that works everywhere.
 
-Enze Li (1):
-  selftests/damon/access_memory: disable THP for deterministic access
-    pattern
+On a 4 vCPU / 8 GB x86_64 VM, the test fails with THP='always':
 
-zhaozhengzhuo (1):
-  selftests/damon/sysfs.sh: fix typos in test messages
+    50-th percentile error 1.000000 (expect 10485760, result 0)
 
- mm/damon/core.c                               |  3 +++
- tools/testing/selftests/damon/access_memory.c |  6 ++++++
- tools/testing/selftests/damon/sysfs.sh        | 10 +++++-----
- 3 files changed, 14 insertions(+), 5 deletions(-)
+Setting THP to 'never' makes it pass at 20MB:
 
+    50-th percentile error 0.001758 (expect 20971520, result 20934656)
+    75-th percentile error 0.002734 (expect 20971520, result 21028864)
 
-base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+So make the workload itself predictable: turn off THP for access_memory
+with prctl(PR_SET_THP_DISABLE).  Then it only uses base pages and DAMON
+can see the accesses no matter how the system is configured.  It is a
+process-wide setting, so one call before the allocations is enough.
+
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+Reviewed-by: SJ Park <sj@kernel.org>
+Signed-off-by: SJ Park <sj@kernel.org>
+---
+Changes from v1
+- v1: https://lore.kernel.org/20261205145917.875356-1-lienze@kylinos.cn
+- Collect R-b: from SJ.
+- Rebase to the latest mm-new.
+
+ tools/testing/selftests/damon/access_memory.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/tools/testing/selftests/damon/access_memory.c b/tools/testing/selftests/damon/access_memory.c
+index 567793b11107..9bdd6244b3ba 100644
+--- a/tools/testing/selftests/damon/access_memory.c
++++ b/tools/testing/selftests/damon/access_memory.c
+@@ -7,6 +7,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <time.h>
++#include <sys/prctl.h>
+ 
+ enum access_mode {
+ 	ACCESS_MODE_ONCE,
+@@ -37,6 +38,11 @@ int main(int argc, char *argv[])
+ 	if (argc > 4 && !strcmp(argv[4], "repeat"))
+ 		mode = ACCESS_MODE_REPEAT;
+ 
++	if (prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0)) {
++		printf("prctl(PR_SET_THP_DISABLE) failed.\n");
++		return -1;
++	}
++
+ 	regions = malloc(sizeof(*regions) * nr_regions);
+ 	for (i = 0; i < nr_regions; i++)
+ 		regions[i] = malloc(sz_region);
 -- 
 2.47.3
 
