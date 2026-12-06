@@ -1,92 +1,138 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C865606A321
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 21:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D632D606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 21:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltVzOf1C
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=LDOXuRMM
 Received: by kanga.kvack.org (Postfix)
-	id D12596B05B8; Sun,  6 Dec 2026 16:45:40 -0500 (EST)
+	id C39A26B00EF; Sun,  6 Dec 2026 16:53:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CEA736B05B9; Sun,  6 Dec 2026 16:45:40 -0500 (EST)
+	id C10CE6B05B2; Sun,  6 Dec 2026 16:53:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C27A06B05BA; Sun,  6 Dec 2026 16:45:40 -0500 (EST)
+	id AFF986B05B6; Sun,  6 Dec 2026 16:53:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 959916B05B8
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:45:40 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1B484160820
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:45:40 +0000 (UTC)
-X-FDA: 85514890440.23.DB90CB4
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 7C01B160012
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:45:38 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ltVzOf1C;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 806BF6B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:53:01 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id ECC14C0829
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:53:00 +0000 (UTC)
+X-FDA: 85514908920.14.AF63696
+Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 17E1180002
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:52:58 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=LDOXuRMM;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.135 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796593538;
-	b=72LaQRZAWnAvzb6NRt8Gkm/MkezSRsUXMBv7n8mOfK/O1U5ulSAVMTONhyO9TwKAJ2tEVO
-	A8fSrlSRabffPg5ZkataqhQpeSbuooAZgX56P3/KpORYpFK76gGPCQTwOddEZHq8Squ6x9
-	qe7a9VqaQ1VZM37m19sB3WxPS7wzUeU=
+	t=1796593979;
+	b=gmLzV29mkIDSeaXWhEB56ZibKJrpC/ezNTL9lj7iifppTiAtDQCKxFAuZ6pZlC/9uw4GLF
+	EmtQ7K9tViuMjyXvjCQivVHcoLwGwzq+R4rC7VVUaxc+qGeoHuZGxUVelkAx5ygPtzonxG
+	O0XmNKzLedfiQSKYAWZ6KmqMWYGjouE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796593538;
+	s=arc-20220608; t=1796593979;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=4uHVFYwEl557RvNrQW/AfYNlMWzeqtd8ffH60dkz9gM=;
-	b=18zW+REw4XTxj97k78ImwBPj4uPr1BIJH9ppTHuflxK/L9S2KwqSITJ7RxJNMKlAM9bBov
-	lnLougZTbGRKTCrt5dAIGDcINHzr4zW00QlqoB6HuZpUfipVlKmh1ZpnCS2EHGJPa567Po
-	p2wbdm+YPyYmBzCXGPDZfyZ3Q/hsMGw=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=mAIZlGrt7r6aEp7gVlAEvEWkgMx7AM87xcd1h4khmUY=;
+	b=3bvGktqB61qyzbAv8kj/2NR6/fhgIUO4DlzhaMvkVw9HJbeO8AUIB0W2cJC1UhbXPxbZyL
+	oh+mfldTD7oFsKmcThT07poqMMNuLo4fvVEi94KGs3MBbc+oIbI1zoDLzFI/spc6/DjYvC
+	7TcIBU936JJMe80nXBuhmwRF9+E36g0=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ltVzOf1C;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 40A8F44959;
-	Sun,  6 Dec 2026 21:45:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DDC1F0093B;
-	Sun,  6 Dec 2026 21:45:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796593537;
-	bh=4uHVFYwEl557RvNrQW/AfYNlMWzeqtd8ffH60dkz9gM=;
-	h=From:To:Cc:Subject:Date;
-	b=ltVzOf1CEOqJyD6+hjHxspTqUmbsTdiCKbXt2zvEMnwGC9xyD3FRI8JlRyX9k3/fp
-	 nMjzcyOr4yQ6YSGDGtES9+xLh7J1zXtq4Y+KTzwMdBwNDZzGxngDcgtvR8vO6VIXSu
-	 ByDD5a8pjF5W0wXede9QkIf/cKppvq5MXcxl9N9dm9MvUauoHCivIAN1qtb+j/7Umi
-	 02FZZ83oO4t7lZ6MFVfxy9CHqPsMG75AFKOHDCJ9agUQwQkrKq0NnkiBsiaUfiIG/z
-	 dsD+uctBCZuE/7kRjgxL40Voql8HuSpW7pepQWHOci5hrTj3CGwJRX78GLbNPj0GjE
-	 fo3mjPJSiODOA==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Quanmin Yan <yanquanmin1@huawei.com>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	stable@vger.kernel.org
-Subject: [RFC PATCH mm-hotfixes-unstable] mm/damon/paddr: return only valid address from damon_pa_phys_addr()
-Date: Sun,  6 Dec 2026 13:45:18 -0800
-Message-ID: <20261206214519.85869-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	imf30.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=LDOXuRMM;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.135 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-yx2-f7.google.com with SMTP id 956f58d0204a3-67a3d39e406so1219358d50.1
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 13:52:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796593978; x=1797198778; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mAIZlGrt7r6aEp7gVlAEvEWkgMx7AM87xcd1h4khmUY=;
+        b=LDOXuRMMeBl3qLC5/Cx7qmWD4WBshl2FwvUxIczaWLgaUokvkccbZ7NZrBGYzdP/kR
+         h6rHmcGNmFXOID/gzoWBazqXkSulIohB4MFbQl9qYVo1g6jmFFiwrIK6Z6UlkfqbooFB
+         FwdrRSfCuFH6/1D798xycMyNtQ0/BI7m1KmMs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796593978; x=1797198778;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mAIZlGrt7r6aEp7gVlAEvEWkgMx7AM87xcd1h4khmUY=;
+        b=MjkItweEPdOKpccvaHjnQM5VX6o1PAqf+b2Qtzdw9Az/RLjd5AVVXYVi/9U4Ra15Bl
+         g8iFRpSAaXr2LFQ0WBqMKzgv84QHm71RMk2gFzstEr9Ben3uKdgsKO1S17vX0+St1e3M
+         S+ghlZOcLyjosFedzWI5FCilL/yEFnXrwUd/8270mQjh0lkrv+XD+ySncCtNhUy4i4Id
+         HtNM70M/8cnXFwD3ecisyB4lMGqErpkW3yWlRm8Lb6BwFQ0d4XUtxdJJwTZMC47+f55M
+         mOQNgOzgIN3/Jd3BvDVp9mENCaPz3aJ4TKsi7Fm+hosA7Dv8jwVYFsnm3Jvkh57FVAAz
+         j+aw==
+X-Forwarded-Encrypted: i=1; AL+hErF6S6nQm3UfpS3qztzeeSEBG4jLLEF9i7URffMq2hJt+uhHzqfin0Sspp85uKBFbgmABMHklYxwBw==@kvack.org
+X-Gm-Message-State: AB4q+uFPYg0rgDBghrZfDZapNEuW/3/1O5V9HTAKn1z93y8vJMZbp3ut
+	3UbfZNsLMblSGaKKT3cilQxHNjnxulLKN1QMTx0/aExntNl9nbnqRq0po3lYOIkHms8=
+X-Gm-Gg: AZFdTZeWU4TlsEEoBX2YKwi2gotjPofLaGvc7qb5v+WFP9QJYhXGyobmabMYk+OJ8bq
+	GkIWVtcMtqNwKPMnImh+PYeLTDbY7wiDLIPa7sFTSmqY67NervWGgkCe95qgzWQ3bRqLYDPySVw
+	KZ10j/fBrc628nHCcIU6Yyzd9DMAyyN+ECvXjaLUrT8SQv0qLfCM0eSf5MvZwJUTphYL2Zj7f9H
+	4CPs9tR4uKYxOhxHkH55tiFNn/KrA2ex87po6/NA025Yg5LtEqkULhpgwn2TrN5t4sDOTJlCjZA
+	4FeYctA6KT1eHt68qr2z5a1npaR4d6FDXQr27GIxeoiv6K4O/Eikq+aQU3vJojyPlG+xTnUx0RM
+	9OI448ahLnfnr0ixSe7GQNalAI7wMrLkKmvbk/36Yi999GXFimDVKqFj8/1thWs+NpsHvTXW5Mu
+	LNK+TZhuRdCxQ9Dl2OrBBiQv/5PwyXEu7/RbPPRoDl5eUhswqioP3VkhX0X7yVs5bCfsr1WhjU4
+	zvGRWGvKOIxlQqrUzDF3ec3GaFJnJUTL+LjQtBdldxuaTzhjTx83d0zNBQl1P8dZLOlvJ61Wlwu
+	M4qdrUAagGYRpVElMKO5yx8zalCQfgnMU1JbfFSzlqIigKoOmn5qJFX50x5GHZiA5IjQ/0j4dbE
+	vDjZ45qEL0Pxhmipsr9iGrq1CHevuAfGPjoJqwQgmVXq1Dji+kEpY+/gMTtRjPUWrnk7pML+T3l
+	A35NLX48+4ze6Fyk8zM9EHxUxF7m1TWmyH6OEvYYc30xQ9PzPxGi8a9CHuv9vr8uUrx5h3GuvBe
+	uBmFlsxFxl6b6gB+2m9+jM=
+X-Received: by 2002:a05:690c:e3ca:b0:8b4:ccfc:e38a with SMTP id 00721157ae682-8b660d50c89mr44423567b3.25.1796593978180;
+        Sun, 06 Dec 2026 13:52:58 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d36a34sm36968077b3.11.2026.12.06.13.52.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 13:52:56 -0800 (PST)
+Date: Sun, 06 Dec 2026 13:52:54 -0800
+From: Chris Down <chris@chrisdown.name>
+To: tarunsahu@google.com
+Cc: Samiullah Khawaja <skhawaja@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
+	Alexander Graf <graf@amazon.com>, "Andersen, Tycho" <Tycho.Andersen@amd.com>,
+	Anthony Yznaga <anthony.yznaga@oracle.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>, David Hildenbrand <david@kernel.org>,
+	David Matlack <dmatlack@google.com>, "Heyne, Maximillian" <mheyne@amazon.de>,
+	James Gowans <jgowans@amazon.com>, Jason Gunthorpe <jgg@nvidia.com>,
+	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
+	Praveen Kumar <kpraveen.lkml@gmail.com>, Sagi Shahar <sagis@google.com>,
+	Vipin Sharma <vipinsh@google.com>, Vishal Annapurve <vannapurve@google.com>,
+	"Woodhouse, David" <dwmw@amazon.co.uk>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	Jork Loeser <jloeser@linux.microsoft.com>,
+	Chenghao Duan <duanchenghao@kylinos.cn>, Zhu Yanjun <yanjun.zhu@linux.dev>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>, linux-mm@kvack.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: KHO bootmem without pre-reservation (was: Re: [Hypervisor Live
+	Update] Notes from November 16, 2026)
+In-Reply-To: <9huzcxrinsu4.fsf@tarunix.c.googlers.com>
+References: <20261124205808.4097419-1-pasha.tatashin@soleen.com>
+	<axB_E-nx98Y57s8q@chrisdown.name> <9huzcxrinsu4.fsf@tarunix.c.googlers.com>
+Message-ID: <axXZNnaCJGSmC4aK@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Stat-Signature: wph3r3mz58cumn4hpgo4hfmnpn13pnq4
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: szjyopc8id6k6699istm87ejp9p5tm9m
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 7C01B160012
-X-HE-Tag: 1796593538-16402
-X-HE-Meta: U2FsdGVkX1+bQaOVnkKm/TWfS3U1gE/XkQacJ8Xz+bLftdfxl8gmJWtPnf3jUE5sOj3YKNB2MxVTUeXRvb0f6rd3Hdb7fdZYZWuNwgmNBgh2n3QdXn89FkLhqJaoNJQncGHSQQC+D3cEp6xFlXcl5z2+MnfAG+d86kDQL4Z0B1lymqCtTg+lZoSCq/2i/dx/SXklNAW19QqO+hUF2jsq54us4hHcJTd3TYtO6c+QA5SBDm2iq/JnWQPADuGN6RmX3GS5h+7wBF5d5U7mTZrVR+ccuchRi7PIEXiMf/w0LUTK3ERuqdAjGVt6HAFKe+aS4zqJ6JNUMVcWmPq0RTCAIw6XvWGuMFtF7kU1L9hR07wPz+dvbAPX8wvcrPyTNp0kAWiYHZ0e49IFqd1uG9CHO56iqVeuAs5v42mQpTr8g2PfSYKWWmYV7CyzpCrGowT7nU9Q9erht3w7gyOaOU+j+Z2dhtPR5nalbCqlC23V8MEN0qX/QH/38KzTfRUmxnDHnWc/ZfI0CZIPYLLiM7KYLYrg4FShNZy5fNw6r7FGjshwCmTzgxVHq7uCKQjVxUvpda5Ww28BOXn0h4bsRglnEwqdLnYep3ZgzNzO1R5fzmaNbhH7NNTGiWZKSJZHyevoDgPxA/THTq/OwDS7wV6DPp8X8VGkRXyLX3avYrA053eGAmRSg5ZQB3lU1Wr/ZebLVAIGGvhN8BuAFBuPOR59Z+kAcAtoNotjfmhMP7B9IdhpZlCKWR4e5yex1JBrhSMoORQAZ3RTeJT3MCK23avKnBUOf0mrPLoJaoZq8z7cJ9mm9ElCiTPvIDX89TMLXsGvricYtujRG34ZJuTeVj2iZDGU3yhaCkEooMc9fKtgSHGLHYRMnxjWiGQCoaVibm5AKIPr1FT8Pnv5BMuawUyex/0wLgqk7ZFlp7dMa3QRBTDHwXT9O7def75jgCDNf7NMFkVA/PeZGlYtrptrjZc
- l7EVLkdG
- HZC69BcjiX8fVRmq7lVZhQcKQIYSAW95GVCunTFX7nRpWeFVhc3g/vz5ky8wJvl+Km/+p1dY5dtWwtiBi+VazXDBb2eprhynC7l94bhQNLMKQ5/+OBt6I9rP0cgvuk2JhORiFjTU1Qa7rAaymeNR+dUUgw7glJ4eChSL3picpVMaGnxRZBTJxeqFfDok4O8m+XLkepYOG+lHmaVb3/tfmugPStMjIUSbwUSUKONiPPCLHGlXGNwUiT9lpgVf/JQ9IZSuEECKTR5IGOYBZMtXmDW1hEKHVXYbLBjSS2wfmu4EgzH5XdWQodb4XNuZrAhRi7w31RS2jDi7kb5JhuLt1cxIYXcEQ7osbOfu/2BMv/F0V26mHtt1N21Dhu8enG3b0+8ow77gR/5EQ5LiPs2L55wgUdPICOyIhAfeK/ovN7C5RfV8Vm8SbNVz7PPKUHuiESIVQjPrjxHwXFsWmXiN3j96lLtxyjIN3HK++bpD8nWa+Ujj7Sc6Y/5BCncLaykgs3DzdgCPu+NZ42rMfDaX9REN6u8/EgkrhY+vIst9lV6Kc8JVhQaVtSY8ZVg==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 17E1180002
+X-HE-Tag: 1796593978-502011
+X-HE-Meta: U2FsdGVkX19PZc5MVMfttGDpp6eQsOMeYVGyNg4LQEEzFc73Cslv5XHjTAEEZAIb2uYrK/zNXi0tk25/hsb23dvS2RxrXj7bV40yHvKxUj+Eh2aYyfShYReHAyM2nIg5ukQSupvOKiLhiFDCQuE0ERoDyxQKxhOmBcE2A2FL1Wp1Uw/sihf5NRkICDTsbI5SZaOp6AgN0wygtSe97FrdGi4gk7L4xjgveM9XaAILm5esYxRRDxG54xvMfQi5Pg0AJPSiC1eQaxztbpnmtMVQlEjmQ2LiKwpWm3ruTsiga21GFnaSw6f6zfnboJXAe8VmVcEecKhZaGDNKSB3+DAfpgg9NuWj9T6TCS0U95Q9iLPtUIuelJ28Em8Gn/Mj+KvPzldDgo6MfQBq1/tzAZrAqG0qXlyum9DJir9092z+1XHwvLEMrzDnrB0EyvL8goINqzFu+aVMHrKq7CyyG7QeoK/3WzcFW/ZjpVK+TvvEsdTonBl83rVh8IFTZyc8IR3SYnhBZ1cJixVWqZRvF4+7F1jS41J6Mbb7uFbVeV8549JK8sbNBs7mOKyfo+M/kxC2bggByk9YofxjQNQeN5O0iJPlHwkpmfXopeIqH06pot6UGod2P04bpwWSw1FzRkMmvqaCFqHHxyFVhm3uT6D3FV//Rn1WknzxDV7gC6yQW6BuKpXU1KJ6+boigI7+RjCjXvi/lJ0PDmm+vZOA8dmcGoXMibgp7f5vtvGS9YxXCRZieKfscj0/Uq7xdnQ5ni7kiMo7npmqf4skTD3CC5v0uyxv2RGKUkOqB0fmlf02tUnPkIizzyU+ohFiBw6VTfgwmgSmqIq5ajluDDroNZdhoIbpmZ/ewGWxMBXupzcttqmHUEwckDsEn8N8jLEAbi0wU6hKoRcJYXuPu0/bjwnvWZVWEwAzgubtJSaNANJlCAFQG9cOdpOBRNczRwEQoo0HHsZUksboAbHXDUB7u+E
+ fQFHR33+
+ aXEyueWC2XWwUYSTq36HJgscTZ6my5Wuf7Nv3XdekVv+1thHZl82dj2czHuJO26ykIFjZS+aU/x8GeAhfd7Cfm+Y2If3gGU16bPUjmOKotJz3qzkBwlaroiTjkDjB2cAKypxmz1Sqf7UmG+cvUIocH/rDWy50hWiLgnjmdfb/YVjCzbHqv0p7tF8U3iR5Of9xvGoRydNT6fOc7zwF8sAdIhnv8eZMu1SNqc73W9I2NyM9OWR/gQI4YInMMl1NcHIVQ0kXBQ5IQHD3eGm9IM7IVtdcMJBxhGD/+9HDMSfNLYYOfQu3WSRyixOsSyYjnIiG3AzddJQIFN0y1G+QxgPqp/WmhxxkVHRA6+QrF84RMYnflvn7KbnBJ/M44BP2+EPO/1Jk5vBE1NmXRdjopQOrJF41vmk1tPljMSf+k2rXLgZkei0xiTLbaqY9mSQS8o83EDtiA9clNE38c3oBMmDBHWhOgEb4kZOlhD/bR4qhqpvs8siDDk1U3vx1rOiKpqVFiG5//4Jo5y+oyV34G0WpVR3USiUR4gL2O3074jROrxD3mYdBteSjwH7gLCmlowpcEVlQAuP5SRSxFUEtKabNccuXYEI3PzMyFc9Ryu/oqhfrvWHjAvisvbRusMo00CZwJ6VUzNWFQnEkX5saJMVQTW1Bta/LwsyF8+t5txTgtpWttEE0vxBX+nhGiyu8Hw3rmGChF2Q+JSXHrt8zIUeV3iWMEukpmRB0oSsLUbwYPtl7Fh9/e0pkD24sECpSQ8wjl/A17ILwbVNM3YI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,87 +141,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DAMOS action handling functions for the physical address space, such as
-damon_pa_pageout(), walks folios of the given region.  The walk uses pfn
-of a given physical address to find the folio.  PHYS_PFN() is used for
-the address to pfn conversion.
+Hi Tarun,
 
-In some systems, pfns and physical addresses could use different types.
-On 32-bit systems having Physical Address Extensions, a pfn is 32 bits
-(unsigned long) while a physical address is 64 bits (phys_addr_t).
+Thanks for getting back!
 
-If users set a region of addresses that are extremely high, the address
-to pfn conversion could wrap around the ULONG_MAX.  The wrapped pfn
-could again be used for next address calculation.  Because the loop end
-address is calculated in phys_addr_t without such wrap, the folio walk
-loop could infinitely continue.
+tarunsahu@google.com writes:
+>I am not sure if CMA migration work will solve the problems with KHO
+>having large CMA size, but certainly it will improve how kernel manage
+>memory. I have posted a discussion thread here [1]. I would be keen to
+>know what problems specificaly you are seeing that stops the KHO from
+>enabling.
 
-The issue will not happen in real use cases.  Real sane users ain't have
-such a setup.  But the consequence is bad: infinite loops.
+Apologies for replying to these a little out of order :-) This week has
+been chaos.
 
-Fix the issue by limiting the physical address to the highest address
-that is available for the given system.  Calculate the upper limit using
-the max_pfn.  Apply the limit to damon_pa_phys_addr(), which is the
-single function for all core address to physical address conversion.
+So, I went a little into what we saw in my reply to Yanjun [0], and I've
+just posted an RFC to leave hugetlb_cma out of the bootmem sizing [1].
 
-With the fix, a slight behavioral difference under certain rare setup is
-introduced.  Let's suppose the user sets monitoring target address
-ranges beyond max_pfn.  Then, DAMON will effectively map every
-beyond-max_pfn memory to the last (max_pfn - 1) page.  The last page
-could be monitor-sampled multiple times in a single sampling interval.
-DAMOS actions could also be applied multiple times to the page in a
-single DAMOS apply interval.
+I more or less agree that the migration work wouldn't solve this on its
+own, but I think based on what I'm seeing in prod, both are needed.
 
-The impact is that DAMON could be suboptimum on the specific and rare
-setup.  But it is much better than the infinite loop.  Sane users ain't
-make such a setup after all.  One possible workaround is using an
-invalid but safe address as the limit, e.g., PHYS_PFN(max_pfn).  But it
-makes damon_pa_phys_addr() return an invalid address sometimes.  It
-could require callers to take care of it.  For code simplicity, allowing
-the suboptimum behavior under certain unrealistic setup is a reasonable
-tradeoff.
+Fundamentally, even with Mike's fixes and the RFC bootmem is still twice
+what the kernel reserves at boot by default, and all of it is MIGRATE_CMA.
+A number of the reports I looked at had memory stranded free in CMA and
+from my testing it looks like this would still significantly help on hosts
+with KHO enabled.
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
-damon_pa_phys_addr() was introduced by commit d8096848e73e
-("mm/damon/paddr: support addr_unit for access monitoring").  But the
-infinite loop issue has started from the adoption of it, starting from
-that for DAMOS_PAGEOUT.  Hence setting the DAMOS_PAGEOUT adoption as the
-Fixes:.
+I'll also reply about the rest in your RFC thread.
 
-Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
-Fixes: 85246435b249 ("mm/damon/paddr: support addr_unit for DAMOS_PAGEOUT")
-Cc: <stable@vger.kernel.org> # 6.18.x
-Signed-off-by: SJ Park <sj@kernel.org>
+Thanks!
 
-mm/damon/paddr: infinite folio walk fixup
+Chris
 
- mm/damon/paddr.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index 2cfdc356b415..41bbd47fb415 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -5,6 +5,7 @@
- 
- #define pr_fmt(fmt) "damon-pa: " fmt
- 
-+#include <linux/memblock.h>
- #include <linux/mmu_notifier.h>
- #include <linux/page_idle.h>
- #include <linux/pagemap.h>
-@@ -19,7 +20,7 @@
- static phys_addr_t damon_pa_phys_addr(
- 		unsigned long addr, unsigned long addr_unit)
- {
--	return (phys_addr_t)addr * addr_unit;
-+	return min((phys_addr_t)addr * addr_unit, PFN_PHYS(max_pfn) - 1);
- }
- 
- static unsigned long damon_pa_core_addr(
-
-base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
--- 
-2.47.3
+[0]: https://lore.kernel.org/r/axTNg2I4HQ0QUmOm@chrisdown.name
+[1]: https://lore.kernel.org/r/cover.1796592593.git.chris@chrisdown.name
 
