@@ -1,145 +1,137 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D2B06606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 22:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5CC8606A322
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 22:31:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkyUHp+2
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=PnpJpNpZ
 Received: by kanga.kvack.org (Postfix)
-	id DE9D06B05B4; Sun,  6 Dec 2026 17:29:09 -0500 (EST)
+	id 5D82B6B00EF; Sun,  6 Dec 2026 17:31:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D73BA6B05B5; Sun,  6 Dec 2026 17:29:09 -0500 (EST)
+	id 5685C6B05B1; Sun,  6 Dec 2026 17:31:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C138E6B05B6; Sun,  6 Dec 2026 17:29:09 -0500 (EST)
+	id 428EF6B05B2; Sun,  6 Dec 2026 17:31:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8CC6C6B05B4
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 17:29:09 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0F943408AD
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:29:08 +0000 (UTC)
-X-FDA: 85515000018.06.8C73D33
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 0C9A4160008
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:29:06 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=xkyUHp+2;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of kmanaouil.dev@gmail.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=kmanaouil.dev@gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 099F06B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 17:31:11 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id ED578C0827
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:31:09 +0000 (UTC)
+X-FDA: 85515005058.10.558AD35
+Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 131BD40009
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:31:07 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=PnpJpNpZ;
+	spf=pass (imf27.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.133 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796596147;
-	b=loMufC3kIu8OoJrUz+H5JsT732DsdmGEsPqxgg4LCjwUk4d2ObFlq9UjN58SAeYwiAR5Zr
-	kVLA7zcUHvTxoH8l9+EIqEyxIpPGIQyIZ6zcaucIMu2qQa68ptbVLODvRwY9KDdX5w/Ijj
-	rglXIi/lWXjcIpcDSk5umsnJCVZP56I=
+	t=1796596268;
+	b=WrLr0IAg3ATXAuB+DNXm7p8OEo8DOygiM72pI+cE9E3DoFC1h32AEhA+IaeLQML9X69fRB
+	vE4w9GOFbD3OgO7COZbF80zbJ9MWGNTvZyHWFvIxqh/mqCn3iKaAFCxGv/l/iVoTOuIQTS
+	2E+29r7k5pJLiga97M+1hbBGbkJY2O8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796596147;
+	s=arc-20220608; t=1796596268;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9tu4hwCXbJXSh0zxCyRLAAuKjCuE8TKgpL9mWhK78pg=;
-	b=TWN0yDfpMAavT56Gcgjf3MZwHbk7hyuIZ+tdjE19iXJCQ0tghRtgYjTwKIW47Jl59M7zvD
-	EKOI4RsoHofVEu0ZMHJ0yUSZg9wdezyhoAoZiuZo75i5+oi66N0C9R7btCsFD0inlOVoWz
-	jCFZhRw25knLujcmQZMOcIsVUoIRsuQ=
+	bh=c4oHwEKRDcA+vgXrdvl3YrmOLyJ9jpLJ9c+CmThukrg=;
+	b=nXzeSM3W5zZTcpRl4vo2pkABwZDq/6mmgNfakYYfHctsswNy1LGwDDNcC8YVvGWZv0fj03
+	ly77wb1UzR/upyfhmCDZdw7VMdVIQu9UY+F4GW0UON1q/jYLGbGnOuZpsAdoKx6T8yqbE4
+	NqyTekhHgk8xYc7Du0sWiRm6Vgpil7Q=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=xkyUHp+2;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of kmanaouil.dev@gmail.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=kmanaouil.dev@gmail.com
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so30555855e9.1
-        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 14:29:06 -0800 (PST)
+	imf27.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=PnpJpNpZ;
+	spf=pass (imf27.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.133 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: by mail-yx2-f5.google.com with SMTP id 00721157ae682-8b50788d48eso6927087b3.0
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 14:31:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796596145; x=1797200945; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=chrisdown.name; s=google; t=1796596267; x=1797201067; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=9tu4hwCXbJXSh0zxCyRLAAuKjCuE8TKgpL9mWhK78pg=;
-        b=xkyUHp+2X8dWJ+9uwNhptS2Wuywwtel2evNSR7XmoqPYzdgMQm9O8j4XVMCte4SQ29
-         H48jM6WoLnJV6mc7xX0BoztH8cLJfRAEbGxm3DoLIENZblo2SBTbw0BJ3UsWt9UlLiNz
-         LKsefcvt27FejJRLBE8C9iS1+qMajHdheXI243lixdW51V2v78tCnzbyKcuuWBUWPbld
-         V9jbsXmxPRcaHwHja3s3DoITD8bDJsDiMBvBPDEca32Yx11RVOaWOaJU8cJu7vjfWFax
-         78Mp6M8C4Rd17HC8aOdkL4Xgakc8Wn/iD0B+W8LJzVVzzNDBi26hiRxpaU/Qcu3BpAK1
-         Nyvg==
+        bh=c4oHwEKRDcA+vgXrdvl3YrmOLyJ9jpLJ9c+CmThukrg=;
+        b=PnpJpNpZwdcPIFc18C0auBfJMinYvmpP3KMywwVXn7pU7RyAXS5mECXxWNNjXYGJ3o
+         a1wmTAlGU359fAi7elg22f15wVq3mEaymO4B7tVu2LsWYEru2dmyYm90Oo0QlGzFUuv2
+         30RKfClloDsFHfztPcg825HaomO6orbAHC0Tk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796596145; x=1797200945;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796596267; x=1797201067;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9tu4hwCXbJXSh0zxCyRLAAuKjCuE8TKgpL9mWhK78pg=;
-        b=KUMFxsMpH0igMdsAmWGlE1ASBel13pFsLcOlDAJ5oQrdpci2bCAdcXo4ZKjIiQbSA5
-         jN1yNcOTL+D6qhCZW2cVG8LiUnCKL24woTiOjtpaZEGrG43LgJFcwM+WXeYr9b4X79Ak
-         hhIN+m5O//zrOmJtomHLge2VN2bIH3gzTqrZ3Iv0Bnw2ulIzSwJzDVSIGI5+cVeeszW5
-         J8aD34BpsyFl9L5iQV/FRKKLEpEOUV+Kl8z3Tydz9fI36KIkk2VJSGC86ufk3BTJcOen
-         448vZkNc3+Vd7GmArYWVzdd5e/Rz14ieESkuqI8h47B5Lal1WfZrsiDhd30Gtm+81fWP
-         eCxQ==
-X-Forwarded-Encrypted: i=1; AL+hErF5r1i4lyOQNxm62He+TE2HdE4naP6ulX7SnfscMXCIf7KfHzXWwKPa0j5T3kxiP4w1yNPze4Q4IQ==@kvack.org
-X-Gm-Message-State: APuU4Z8NQ/cGmieceC/IWyH03kkhZZYo387vDhtOmjLFm1U8sUL1xPZl
-	j5javRT00KLIZH/TgXDqhr/JFl+3RitCS+7DmtfEIr7JDvO9CUJRXIcQ
-X-Gm-Gg: AZFdTZdar1Knaff9plz4NbzozSKCGhr5Qq0uxPkcvxV6VBhyVz0yydmmfjqJylxuE/6
-	bbjSZH04f3f3qPHCp1wY3RFIcnmIjFmgZ+8DizkxqhajJQp6RPF3RyllLAQ1/bdRG+SMmNWatpL
-	34tk1RyqElQjapttbYUKdGZpRIKPfd3vJiDzfvB6ufiMn8Py8h8QmbzQOvImlK/uc3sI3K879/a
-	Oi1u7CKwmXWKvSFQqqVk4hMK8ftYdDUSHMCZsMWsqjJUXbayyxpG3+RQZBzkFCuNZOni9xCfNBg
-	67FXDSKkKcU/oHJxIJZNVyWtGImV8lBFTvQoIdcA8XTwTj+gNq6ndkZw6/NW0l0pwKQ3OPXt5hi
-	/xy+Jve/WkS1Da7h3yY7+wgtD+i3D992qkXMJG0Ut2qtviiy62aPse/Rv6acw8uqCjzECOkRHGb
-	n8Fo35MakzeQ6KMyJWe7NKF1L1hY47g/YSYQvUvDtqq0ug/7QOntgSSyvuB92Un+R7P5uVxWJlh
-	zdL7vlXpnmEdhvk7gJo/8U/83FCrTBaPqgTE5sUxhdngIf1l31z4KuuZ3LTmmJQAgrl+50rcDM9
-	KZvM7vefNS/avhkFAxQsFD22hVUXq1+quKcpsFBmhuaBX3AG1P/TJwSHYS1lqgOIfLiwZZ6tsid
-	8PKw1p3VCb0TKKcdlwvL7E1Lwg7G8J/31+Zu62JrzTRhmdAGe
-X-Received: by 2002:a7b:ce90:0:b0:4bb:68cc:7b94 with SMTP id 5b1f17b1804b1-4bbe1a09b5fmr183644765e9.18.1796596145166;
-        Sun, 06 Dec 2026 14:29:05 -0800 (PST)
-Received: from localhost (cmbg-18-b2-v4wan-177961-cust235.vm17.cable.virginm.net. [77.102.11.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a59a3sm19660482f8f.7.2026.12.06.14.29.02
+        bh=c4oHwEKRDcA+vgXrdvl3YrmOLyJ9jpLJ9c+CmThukrg=;
+        b=naGmm6x7iMz8O1PlVb/hqWalmVoJGqq5dNHHUIIFJSJsUCOAGbxDR+eLuQdMUakqtj
+         R2Nr/KR2qfFQAl8qDqIyJYPKP/IPWyDXv1uhhRFNwP3cjeCef1/M2xoK6t2UJNKUkTG3
+         Y/MCad9iph0ht9Hfyd+g7Uv6pZ//FpDzCT2dF7j6VU2psQdsFb1c43zgA+CFj8PrKf2O
+         jIHZnUVCKaRvAfSa9ji8kyjL3kR+sKq4v4B/HEUOJ81c1UU1FKefTWru3klaS7SMNEki
+         /ionlq5sh+oT1qxfNMgaBSGMmBndZhgMxcnslB7YJ0f4OGL7G8ttCAqc7RDc3JA0Filt
+         vZug==
+X-Forwarded-Encrypted: i=1; AL+hErHQD7KEooPxzHOGBasQjU9s4w6quQU6D9CjxjnFWHeWUF/gCiOd5mV+GkH8Qsrq2wkLtaKzVyJr+A==@kvack.org
+X-Gm-Message-State: AB4q+uGxAYdAK5CPmnwFwwWTwoKmgiGhkzqIZiA+IrOyGDuZL0PNApTF
+	j2KAYvfC25aUN/SYq87k7F5QGEcj7MS86SjjTWkEgrNvxindXXKppII/QOnRvmRIJPE=
+X-Gm-Gg: AZFdTZe61p6Ar4to/DryurHnuSFDJgL0/1kp2CIu5TAscNZlOrs67cqLOZ7ijd5aggz
+	bcrwG3I0xmMEwx9JyJQ2hhOPy+AWMabOkFenmxd2xmYyRMX+g660KXLzqBHiRHwarhVI6d14sWb
+	SKBRcPkjzaOJvYnt+8XU9Qeg0fedplbqLFTSgl6vuRA9YxiXmv3z2FXqby7mCJ7xezpfnw6Gk5i
+	EUrU8KlTFc73ctxoV3hV7ZD6WLQlnwAIS88Wr9xTyrVDngacZdae8y3YcxiZN2Bekx3wEZtslMF
+	dqYjB1Gl7/SydfvWXnahKwnS4rMbxGuhXu3Z73EoXNZ5DT9q4YhLO3iLwuUB66V7ldp3wSbStF5
+	uXrwOIinpfj5VGXD3AWkV828KyOBoU7ZRIZeiSUr95rWtqZ4bBPXO+U9PXF5iCSQ5dk8jL2T2TU
+	wGgUZj/U9zbOUFsueNZkKoCD7ki0mZyFXoGsWVagonDRkBCPpv5hfiOi0q234uczc6nTf1lm77h
+	8NeX5EDk2m+RDNyUW6mz2fYyJk9WV6Rmae6+7tLvxq9wP0NheYXktgNa+jX83IfYXciAae6wpxT
+	zT05vknKOwIoCTXxmBP0vfdhbP/aZMIVxU3XDYEnZvgoKICgakhGPrvt4EiQe0ED7SgK4oynbMM
+	NL4+p5prqVBxNQAMmJL0reYX9y/okkgwlcTwEqYby0XveouESa0muYdwxNJkm1tW2hdozhiTi0J
+	uOow/vCdl2ole6S75AwqUi4T3LcrDyOuyAg0X4IzjVYB5YWOlRCIk97t0rIyphO5adT2raBV0sl
+	kDjkCKO4A/KsMu1XQZRAT4=
+X-Received: by 2002:a05:690c:dc4:b0:8b0:a8cf:f442 with SMTP id 00721157ae682-8b660de1a2fmr30493817b3.64.1796596266935;
+        Sun, 06 Dec 2026 14:31:06 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050e5sm37662567b3.1.2026.12.06.14.31.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 14:29:03 -0800 (PST)
-Date: Sun, 6 Dec 2026 22:29:01 +0000
-From: Karim Manaouil <kmanaouil.dev@gmail.com>
-To: Daniel Byrne <daniel1.byrne@intel.com>
-Cc: Shivank Garg <shivankg@amd.com>, 
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Frank van der Linden <fvdl@google.com>, 
-	Teja Vojjala <tejavojjala@google.com>, Pravin Tamkhane <pravintamkhane@google.com>, 
-	Kinsey Ho <kinseyho@google.com>, Wei Xu <weixugc@google.com>, 
-	Matthew Wilcox <willy@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Vinod Koul <vkoul@kernel.org>, Bharata B Rao <bharata@amd.com>, SeongJae Park <sj@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Xuezheng Chu <xuezhengchu@huawei.com>, 
-	Yiannis Nikolakopoulos <yiannis@zptcorp.com>, Dave Hansen <dave.hansen@intel.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Rik van Riel <riel@surriel.com>, Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>, 
-	Fan Ni <nifan.cxl@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Nathan Lynch <nathan.lynch@amd.com>, Frank Li <Frank.li@nxp.com>, 
-	Dan Williams <djbw@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Mike Day <michael.day@amd.com>, dmaengine@vger.kernel.org, 
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>, Frank Li <Frank.Li@kernel.org>, 
-	Dave Jiang <dave.jiang@intel.com>
-Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy
- driver (dcbm)
-Message-ID: <o3xmy4vlnvij5zd7u3vbhnep5eiot3hwvsg5rgk4qxo376oiyc@ri4emqe6o2if>
-References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
- <20261201141259.2124188-5-daniel1.byrne@intel.com>
+        Sun, 06 Dec 2026 14:31:06 -0800 (PST)
+Date: Sun, 06 Dec 2026 14:31:04 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Samiullah Khawaja <skhawaja@google.com>,
+	Tarun Sahu <tarunsahu@google.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
+	Alexander Graf <graf@amazon.com>, "Andersen, Tycho" <Tycho.Andersen@amd.com>,
+	Anthony Yznaga <anthony.yznaga@oracle.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>, David Hildenbrand <david@kernel.org>,
+	David Matlack <dmatlack@google.com>, "Heyne, Maximillian" <mheyne@amazon.de>,
+	James Gowans <jgowans@amazon.com>, Jason Gunthorpe <jgg@nvidia.com>,
+	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
+	Praveen Kumar <kpraveen.lkml@gmail.com>, Sagi Shahar <sagis@google.com>,
+	Vipin Sharma <vipinsh@google.com>, Vishal Annapurve <vannapurve@google.com>,
+	"Woodhouse, David" <dwmw@amazon.co.uk>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	Jork Loeser <jloeser@linux.microsoft.com>,
+	Chenghao Duan <duanchenghao@kylinos.cn>, Zhu Yanjun <yanjun.zhu@linux.dev>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>, linux-mm@kvack.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: KHO bootmem without pre-reservation
+In-Reply-To: <2vxzmrqmtt86.fsf@kernel.org>
+References: <20261124205808.4097419-1-pasha.tatashin@soleen.com>
+	<axB_E-nx98Y57s8q@chrisdown.name> <2vxzmrqmtt86.fsf@kernel.org>
+Message-ID: <axXiKILnxEX0Hz5P@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201141259.2124188-5-daniel1.byrne@intel.com>
-X-Rspamd-Server: rspam02
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 131BD40009
 X-Rspam-User:
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: ukzbwjecmstaahch7i4jirtwsa5f3xc6
-X-Rspamd-Queue-Id: 0C9A4160008
-X-HE-Tag: 1796596146-188540
-X-HE-Meta: U2FsdGVkX19vmypSV6MA3v0hZw0smqJKHB1oSoTxUtfls5+pyDYof7JNMpBJG7Lx23guEzw0cl4/cyzPGUgAB9Bk6YDSGwNJKhQTCO3I1Py7h+8oEQ5fVmu0knK9fX9TJnJG1L4eEbvtVEKSlaNXgU5dDr/G2Bh8FO38D6CQ5G6cj232dNKYyhQDsHhlXqjcl3pP78agMSfPzIwsAAtiigdvH4pBf1N1srK2ngDgqp47y+KosmlnK3Pxa96gDTXeYFqD6kqMIjk/FRizrsR4Ajtii/CTZmHXZgI7/9U/BH+cqQ8zaBVkqAV1f+KXGn+stRx+2heWe087fB3FkoWJcC3f/qxqn0/bwPcrk20trXgyRD5VqBD5oelfrR3joePj6FEHLMyj6VbFlObpueNK9kDzymeNV4Rw4NeJXQxHISlWoMyfObmWnYeqy7YTrjMFVxTE3ve8O2OKogp2SarDz9J3Xmj+p8q/nWEa4k8cc+3w39gBz0+Wl1r97YvxQPgTsPhszOcjP6xScLoHotz/7X/Dv7dcNJUY3iVHJAZ6SMaNA6c+YcLRG/BjO0de57t/PPfDJQAxmykQCF+2P2BBIj95oIZ0NmJ2wKVgwWsKkasCOF2ybovvfYju8ugne9DxWJrXuWrW7GZhub6n0d/hUHwnKnSsRlaaawFXBH8lJlE0bhp0nb5JTRLLjikx3aH2XKIfZ2uc1Jetp1FJf2Vw2S01O3fsSiDKNfHO0Q/r6vQ5KWGn/IdM0ulzJ1lraLQ7x2h7OT69zJijpYZff4FF/6XSaalLhdzA0WhUERQ3lSiTtP0fZxzDUSp8DDE8Kdfjhf7HWWnhsnH8ewvFOeIJw9Pk84pulGBijigzUWvP6f6rOH4OxOmrS91mT9g5e1nB/obu8IRQdKd/8gJGdO/YIXbpfXiMAzIsRsQussWI2yCUPfjFpX8ZCOFWq5/4v9uiqBFtFexARKtUIHnSKTK
- T6SUF5xy
- 0r+EVu8WSZuuNwsCgBOhdYYaxJIHddYMrt8uVrBAjLoy/mZ++1Sexx6YUN/aocOZ/vfbiWEOkYIE5n/5v5cCu6mIxcPuyL/nRvVm0JiteWnoBjAUBb1Tb737uiQ3vzs3fuKxxlJx+0UwV0HGwgAkAnhzjdqAhGV4oY7tTGk0rRRbwxQPy9DGuvD1/Npk79zzCXlEG4gpjKyxLXDQiFgRK4ZXGwNRdlTypunnp2RBIdr4gRPpVOntgD6zPEGl7gyH4kZetMHkd9jQOX3w7c4B79V0t2elw8KSh9gCkqEe/Ws5y320BE49SamS68W77HXwGbjqhuhevHY67XSahV3/GgBT0SRIFb1XupziIS4kI5L12VW8MUmnJMOdY+n7tTjuqG5jAi00UQniVpuXCOROtwS/1pPSHt5BH5ybwkNal+v8XFQGC5c6+PPJ8FWaRKeDLmB822yXnh13OiCcyIEjr8g6Mwvn/nUCoSR3Uqem+6/gEFzCvoC1DN9otWf3dZiHXL42ltuRPAC9OQvoHoTUbMPTD04Rk48sHrh6axuxV3krbXh99EDpKpZmw/Ya6dJP3htUw39uv1TU4WynG2u1Bztu1FjORkBIcbE4H9ABMY4eBMUrEKp+kH/sA/SLKUyp512VNqfZIeBkeWQCvmFSgwZU3YxuVF8BJsPjxfV7Wz/kjihnNDo/j56AZ0ceSMzXOcEeEx1154Zgb4ipDkyuPCkCndPdE50xYKc6vbUU66jrHDumHvcTWq6cjntLyxQ4qyZMnkOdy51t4B5t/btrfA96EhpXUqNjch2UvJF6rJsA6NYvxDCFQ4XkyAoe2xZqnQZ+oNczdapTNIXtJDlRNGeTZaOoZokvhanDL8zqpOevLHBA60VzZF0PyYvUwkpBR1nQ9PWgOy7KMCV0=
+X-Stat-Signature: utwfmzsy7xdumw3bc6xnwqj3qj18e5m8
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796596267-608406
+X-HE-Meta: U2FsdGVkX1+kkgej2ucoO8jifYsrQdosq20mulggjl6jP9bNMtBgDlWkl7H8oBt/Jxs17gtWeQj5G649kO4HR5sXsWzZJ8wCT1rYxTr3mTMhdq9QTwbMZ0NzU6ZTbbGLfRmdXLywekK2xMsP7NUMhojukUEFKCi0f4k66lL1RgEDDCbOJ0yWobWn69lOhQeIo7umClo7OxgllC1dO7MGbg+71femiNJmh3qWlbukBvGuZ75+L+2nmkpjjVlyq88v5vWdoy2f1vtcgglxlp+RV5SCHtdXj+0is1sAJ+sPd33SRAInyPVHev+8ievyNkwIhz5yekZ3uBTFtTRjH18om6Dx0pQpTVFey8i6H/LBhII6jBtY22Uc0sjfnG8PKfkvM4rKaFWbMXF11StSoYBHhAD9wlB1sgJn+LdNaLYgq61lRXWj7FAQ87RdRB1Y0n6+MUwhI+BojrMnkatojNFTu7iKzgSeUTGq8nmRoomVGT9BKyJ9dXs+MZS29SKIaeaWV2QxQbBhDK7FsUyr3BZrWJ0cskWT+SbbBNS0THhofc8rZ7USV+aK6oBZq9yfN7/rR6KofP3MeGkRlLUtaZb7mNrg/Etp5yASQDB9wmW3AUW5PqpNnAIuIyUHuHLptQ9oNNJf3MsmxB7w2ai82B82iKdQDll7FPoVhtFIqq5eU7oZfXoNDejz1Pi5V0xVlVPBX+2/ZbOruYc3sc5B4EZymmDvvQY51gQD17TV0UWFK2Et8Lp9gHhREovJFP/D5UV05tuxrRRm3rAVYY0f9JY8povBxsgJFaGNiDveoUlW4S3e/4NtjxrZMP94u9Ddq2C5Vu9JzgEtcXjl1keLyZuBi4/LHS5040gClgXjsTdQSaVdKGiBDY9QOUZ64lFWOpIGZHPjai3s3lenzMxsa+rUkINnOQ7GPU4NUdIGOy9ctXnAmqmNzQObmTqV5E2X9IPDu8GK1JGMVe9oIeuEizS
+ YZC0n1kt
+ hZLnZjC6txumjAx/0uX/krfeXSpupu2QWksRAlStCZrzfbd+OCc8mE9u7D5xs9xsGCN7LGJP8EyLzKq6lzHGKPMgQf2ZtRLNEBw2lYuLFzEnedVuAf1MrwlzLQSJt0Fxg9zZUryCNBCfiZPK4W+NFrDuOVKoSrThsLoLfIy/OgL/jF87ylpjioRC7RRCkYInUltTzH/b2EouADBBOW1YfPGKsiiWGEWlji9yj55FVbafuyxJ5M99AJw6+Ob6stXakgPpTyicqteLsyQPS8qIQjlaYm8ANALiZpU7jfJOaIVAlpsUNrN2Apt3N6c7CtbX0rhni5Q8qnvf1itajc1dGf1uNfB9ozydikC6Qhf8mrIv70xCSmCdwVlIyR3bpbDRGPsxUQ2QKZdNLX2ODiELgyRYHWqtoTMY73A6MuzlSinRFcaA2tVG+NlZcHgn3KgGLHQPtlFhs3VEpcjNp0OEit0NVS3R0Y8h3bwiVKJE1xDJMwkQI7FA2T8ZE8xDTinTVa/5VzguH5SALoEAfOWH3DDsZJ4k9O/wTr1YaaR6iqVOntYNaw3rO0WqRy02IRzz73ViERrR7u3K4Op5YxnjrYn0J/PYkHNRkJULu+FlfuuHZiZn9hyzX/JPS+bwArxA9X4Jf5jclvR4J9bLgY8FoZDB4uTNDHJoFHOaDzLzCXiw/pK9KtHmDoUUxpH6cIIo48iJkZnJbEjLj7mxrCgUxQQs2f378zZuG4FKsOF8m+FqQ4ss=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,528 +140,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Daniel,
+Hi Pratyush,
 
-Thank you for the patches.
+Thanks a lot for your thoughts on this, I appreciate it very much.
 
-Do you have some numbers with these patches? Preferably with a
-breakdown.
+Pratyush Yadav writes:
+>Why? What exactly breaks due to bootmem size? Did you try with Mike's
+>sizing fixes?
 
-Patch 4/10 is very similar to my first offload attempt (which I didn't
-share here). In my personal experience, there were several performance
-issues with this DMAEngine API for large volumes of 4KiB pages.
+I just sent an email going over this a little in my reply to Yanjun [0].
 
-1) There are several allocations here which adds up to the latency.
-The sgtables and the descriptors, including dmaengine_prep_dma_memcpy()
-which allocates the struct dma_async_tx_descriptors and the submit which
-allocates the IDXD hardware descriptors.
+>If you only do large preservations primarily, like 1G, this idea isn't
+>too bad. With a large number of 4k allocations though, the performance
+>really starts to drop.
+>
+>For the VM use case we have today, I think that is fine because most of
+>the memory is in 1G pages anyway. But other use cases that need 4k pages
+>might suffer.
 
-2) Completion is really inefficient as there are potentially several
-context switches involved.
+Our key users are VM hosts too, but guest memory there in some cases is a
+shared memfd faulted in on demand, not hugetlb, and shmem THP is generally
+off, so it can definitely consist of 4K folios. So we certainly need to be
+mindful of fragmentation.
 
-I tried to address them with a new implememtation that did two things:
+>Yes, if the changes are simple enough.
 
-1) Directly pass folio lists to the driver and collapse
-dma_async_tx_descriptors and the IDXD HW descriptors, or IOW, bypass
-the bridge. Directly allocate all the HW descriptors you need at once
-and directly fill up the DMA address fields.
+Thanks, I've just posted an RFC [1]. With it and Mike's fixes our 64GiB
+hosts reserve about 2.8GiB (twice the 1.4GiB in [0]), about 2GiB of it for
+the memmap, which makes using KHO quite a bit more realistic on our fleet.
 
-2) Polling instead of IRQ, but that required changing a bit the API.
+As an aside, the next kernel only needs bootmem for the memmap if no block
+is free of preservations. I did a brief test with a 4GiB guest with the
+node's area set to 4MiB and the next kernel booted and took 46MiB of its
+64MiB memmap from a block outside bootmem.
 
-I got much better numbers after that, but I never had the opportunity to
-finish the work and send something because I eventually lost access to a
-DSA-enabled machine.
+So as a first step towards discovery as the primary source, would you take
+leaving the memmap out of the sizing, with the old kernel checking before
+kexec that enough blocks are free of preservations to hold it? Its size is
+known to the old kernel, unlike the rest of early boot, so it looks like
+that might help here and not be too finicky.
 
-I have attached my patch to this email. Please check the code and let me
-know what you think of this direction. Also Shivank could comment on that.
-Please beware this was very experimental code and very hand-written :)
+>Here's one thing to try. Currently there is a single global bootmem
+>allocation. This means on NUMA systems, one unlucky node gets the
+>allocation. This node has more CMA memory than others, and is more
+>likely to run into memory pressure. We could spread the global bootmem
+>evenly across nodes to reduce this a bit.
 
-Thanks
-Karim
+With Mike's fixes there isn't much left to spread :-) A 4GiB guest with two
+nodes reserves 364MiB, and the global area constitutes 4MiB of that.
 
--- >8 --
-From: Karim Manaouil <kmanaouil.dev@gmail.com>
-Date: Tue, 9 Jun 2026 03:52:02 +0100
-Subject: [PATCH] dmaengine: idxd: introduce accelerated folio-copy offload
+I _think_ I should be around for the 14 Dec call, but if not, I'd love to
+discuss it on a call in the coming weeks, holidays notwithstanding.
 
-Signed-off-by: Karim Manaouil <kmanaouil.dev@gmail.com>
----
- drivers/dma/Kconfig          |   1 +
- drivers/dma/idxd/Makefile    |   2 +-
- drivers/dma/idxd/folio_dma.c | 370 +++++++++++++++++++++++++++++++++++
- drivers/dma/idxd/idxd.h      |   6 +
- drivers/dma/idxd/init.c      |   9 +
- 5 files changed, 387 insertions(+), 1 deletion(-)
- create mode 100644 drivers/dma/idxd/folio_dma.c
+Thanks again for all of your thoughts!
 
-diff --git a/drivers/dma/Kconfig b/drivers/dma/Kconfig
-index ae6a682c9f76..da9ddebe145a 100644
---- a/drivers/dma/Kconfig
-+++ b/drivers/dma/Kconfig
-@@ -306,6 +306,7 @@ config INTEL_IDXD
- 	depends on PCI_PASID
- 	depends on SBITMAP
- 	select DMA_ENGINE
-+	select MIGRATION_COPY_OFFLOAD
- 	help
- 	  Enable support for the Intel(R) data accelerators present
- 	  in Intel Xeon CPU.
-diff --git a/drivers/dma/idxd/Makefile b/drivers/dma/idxd/Makefile
-index 9ff9d7b87b64..18ce06af101a 100644
---- a/drivers/dma/idxd/Makefile
-+++ b/drivers/dma/idxd/Makefile
-@@ -4,7 +4,7 @@ obj-$(CONFIG_INTEL_IDXD_BUS) += idxd_bus.o
- idxd_bus-y := bus.o
- 
- obj-$(CONFIG_INTEL_IDXD) += idxd.o
--idxd-y := init.o irq.o device.o sysfs.o submit.o dma.o cdev.o debugfs.o defaults.o
-+idxd-y := init.o irq.o device.o sysfs.o submit.o dma.o folio_dma.o cdev.o debugfs.o defaults.o
- 
- idxd-$(CONFIG_INTEL_IDXD_PERFMON) += perfmon.o
- 
-diff --git a/drivers/dma/idxd/folio_dma.c b/drivers/dma/idxd/folio_dma.c
-new file mode 100644
-index 000000000000..7baeb160f3fd
---- /dev/null
-+++ b/drivers/dma/idxd/folio_dma.c
-@@ -0,0 +1,370 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Author: Karim Manaouil - k.manaouil@gmail.com
-+ *
-+ * Edinburgh, 2026
-+ *
-+ */
-+#include <asm/rdtsc.h>
-+#include <asm/tsc.h>
-+#include <linux/init.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/pci.h>
-+#include <linux/device.h>
-+#include <linux/io-64-nonatomic-lo-hi.h>
-+#include <linux/dma-direct.h>
-+#include <linux/dmaengine.h>
-+#include <linux/latency.h>
-+#include <uapi/linux/idxd.h>
-+#include <linux/migrate_copy_offload.h>
-+#include "registers.h"
-+#include "idxd.h"
-+
-+
-+/*
-+ * if IOMMU is in passthrough mode with cmdline having iommu.passthrough=1,
-+ * then we don't have to call dma_map_*().
-+ */
-+#define IOMMU_PT
-+
-+static bool idxd_migrator_enabled = false;
-+
-+static struct idxd_wq *wqs[MAX_NUMNODES];
-+static size_t nr_wqs;
-+
-+static DEFINE_MUTEX(idxd_lock);
-+
-+static inline void advance_list_head(struct list_head **head,
-+		unsigned int nr_pos)
-+{
-+	int i;
-+
-+	for (i = 0; i < nr_pos; i++)
-+		*head = (*head)->next;
-+}
-+
-+static struct idxd_desc *__get_desc(struct idxd_wq *wq, unsigned int idx,
-+		bool batch, int cpu)
-+{
-+	struct idxd_desc *descs = batch? wq->batch_descs: wq->descs;
-+	struct idxd_device *idxd = wq->idxd;
-+	struct idxd_desc *desc;
-+
-+	desc = &descs[idx];
-+	desc->cpu = cpu;
-+	desc->dma_completed = false;
-+
-+	if (device_pasid_enabled(idxd))
-+		desc->hw->pasid = idxd->pasid;
-+
-+	return desc;
-+}
-+
-+static inline dma_addr_t get_compl_addr(struct idxd_wq *wq,
-+		unsigned int idx, bool batch)
-+{
-+	dma_addr_t base = batch? wq->batch_compls_addr : wq->compls_addr;
-+	struct idxd_device *idxd = wq->idxd;
-+
-+	BUG_ON(!batch && idx >= wq->size);
-+	BUG_ON(batch && idx >= wq->num_batch_descs);
-+
-+	return base + idxd->data->compl_size * idx;
-+}
-+
-+/*
-+ * Only accepts multiples of 2 for now
-+ */
-+static noinline int submit_folios(struct idxd_wq *wq, struct list_head *dst_folios,
-+		struct list_head *src_folios, unsigned int len, bool batch)
-+{
-+	u32 flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR;
-+	struct folio *folio_src, *folio_dst;
-+	unsigned int batch_size, nr_descs;
-+	struct idxd_desc *descs;
-+	void __iomem *portal;
-+	struct device *dev;
-+	int i;
-+
-+	dev = &wq->idxd->pdev->dev;
-+	batch_size = min_t(unsigned int, wq->size, wq->max_batch_size);
-+
-+	folio_src = list_first_entry(src_folios, struct folio, lru);
-+	folio_dst = list_first_entry(dst_folios, struct folio, lru);
-+
-+	memset(wq->hw_descs, 0, sizeof(*wq->hw_descs) * len);
-+	memset(wq->compls, 0, sizeof(*wq->compls) * len);
-+
-+	/*
-+	 * Phase 1: prepare descriptors
-+	 */
-+	for (i = 0; i < len; i++) {
-+		struct idxd_desc *desc = __get_desc(wq, i, false, -1);
-+		struct dsa_hw_desc *hw_desc = desc->hw;
-+		dma_addr_t hwaddr_src, hwaddr_dst;
-+		dma_addr_t compl_addr;
-+
-+		BUG_ON(folio_size(folio_src) != folio_size(folio_dst));
-+#ifdef IOMMU_PT
-+		hwaddr_src = PFN_PHYS(folio_pfn(folio_src));
-+		hwaddr_dst = PFN_PHYS(folio_pfn(folio_dst));
-+#else
-+		hwaddr_src = dma_map_page(dev, &folio_src->page, 0,
-+					  folio_size(folio_src), DMA_TO_DEVICE);
-+		if (dma_mapping_error(dev, hwaddr_src))
-+			BUG();
-+		hwaddr_dst = dma_map_page(dev, &folio_dst->page, 0,
-+					  folio_size(folio_dst), DMA_FROM_DEVICE);
-+		if (dma_mapping_error(dev, hwaddr_dst))
-+			BUG();
-+#endif
-+		compl_addr = batch ? 0 : get_compl_addr(wq, i, false);
-+
-+		idxd_prep_desc_common(wq, hw_desc, DSA_OPCODE_MEMMOVE,
-+			      hwaddr_src, hwaddr_dst, folio_size(folio_src),
-+			      compl_addr, batch ? 0 : flags);
-+
-+		folio_src = list_next_entry(folio_src, lru);
-+		folio_dst = list_next_entry(folio_dst, lru);
-+	}
-+
-+	nr_descs = batch ? DIV_ROUND_UP(len, batch_size) : len;
-+
-+	if (batch) {
-+		dma_addr_t hw_descs_addr = wq->hw_descs_addr;
-+		unsigned int blen, nr_remaining = len;
-+
-+		memset(wq->hw_batch_descs, 0, sizeof(*wq->hw_batch_descs) * nr_descs);
-+		memset(wq->batch_compls, 0, sizeof(*wq->batch_compls) * nr_descs);
-+
-+		for (i = 0; i < nr_descs; i++) {
-+			struct idxd_desc *bdesc = __get_desc(wq, i, true, -1);
-+			struct dsa_hw_desc *hw_bdesc = bdesc->hw;
-+			dma_addr_t bcompl_addr = get_compl_addr(wq, i, true);
-+
-+			blen = min_t(unsigned int, batch_size, nr_remaining);
-+
-+			idxd_prep_batch_desc(wq, hw_bdesc, hw_descs_addr, blen,
-+					     bcompl_addr, flags);
-+
-+			hw_descs_addr += sizeof(struct dsa_hw_desc) * blen;
-+			nr_remaining -= blen;
-+		}
-+	}
-+
-+	/*
-+	 * Phase 2: submit descriptors
-+	 */
-+	descs = batch ? wq->batch_descs : wq->descs;
-+
-+	portal = idxd_wq_portal_addr(wq);
-+	/* Flush the writes before DMA for coherence */
-+	wmb();
-+	for (i = 0; i < nr_descs; i++) {
-+		struct idxd_desc *desc = &descs[i];
-+
-+		iosubmit_cmds512(portal, desc->hw, 1);
-+	}
-+
-+	wq->nr_descs_in_flight = len;
-+	wq->in_flight = true;
-+
-+	return 0;
-+}
-+
-+static noinline int poll_completions(struct idxd_wq *wq, bool batch)
-+{
-+	struct idxd_desc *descs = batch ? wq->batch_descs : wq->descs;
-+	unsigned int len = wq->nr_descs_in_flight;
-+	unsigned int batch_size, to_complete;
-+	unsigned int completed = 0;
-+	int i, rc = 0;
-+
-+	batch_size = min_t(size_t, wq->size, wq->max_batch_size);
-+	to_complete = batch ? DIV_ROUND_UP(len, batch_size) : len;
-+
-+	while (completed < to_complete) {
-+		for (i = 0; i < to_complete; i++) {
-+			struct idxd_desc *desc = &descs[i];
-+
-+			if (desc->dma_completed)
-+				continue;
-+			if (!READ_ONCE(desc->completion->status))
-+				continue;
-+			if (desc->completion->status != DSA_COMP_SUCCESS) {
-+				pr_err("descriptor %i failed %u\n", i, desc->completion->status);
-+				rc = -EIO;
-+			}
-+			desc->dma_completed = true;
-+			completed++;
-+		}
-+		cpu_relax();
-+	}
-+
-+#ifndef IOMMU_PT
-+	struct device *dev = &wq->idxd->pdev->dev;
-+	for (i = 0; i < len; i++) {
-+		struct idxd_desc *desc = &wq->descs[i];
-+		struct dsa_hw_desc *hw = desc->hw;
-+
-+		dma_unmap_page(dev, hw->src_addr, hw->xfer_size, DMA_TO_DEVICE);
-+		dma_unmap_page(dev, hw->dst_addr, hw->xfer_size, DMA_FROM_DEVICE);
-+	}
-+#endif
-+	return rc;
-+}
-+
-+static int idxd_copy_folios(struct list_head *dst_folios,
-+		struct list_head *src_folios, unsigned int len,
-+		bool batch, int nid, struct completion *completion)
-+{
-+	struct list_head *src_list = src_folios;
-+	struct list_head *dst_list = dst_folios;
-+	unsigned int submitted = 0, to_submit;
-+	struct idxd_wq *wq;
-+	int rc, wq_idx = 0;
-+
-+	/*
-+	 * Batching requires careful handling of the number of descriptors.
-+	 * Disable it for now.
-+	 */
-+	BUG_ON(batch);
-+
-+	while (submitted < len) {
-+		wq = wqs[wq_idx % nr_wqs];
-+		BUG_ON(!wq);
-+
-+		if (wq->in_flight) {
-+			poll_completions(wq, batch);
-+			wq->in_flight = false;
-+		}
-+
-+		to_submit = min_t(size_t, wq->size, len - submitted);
-+
-+		rc = submit_folios(wq, dst_list, src_list, to_submit, batch);
-+		if (rc)
-+			return rc;
-+
-+		submitted += to_submit;
-+		advance_list_head(&src_list, to_submit);
-+		advance_list_head(&dst_list, to_submit);
-+		wq_idx++;
-+	}
-+
-+	for (wq_idx = 0; wq_idx < nr_wqs; wq_idx++) {
-+		wq = wqs[wq_idx];
-+
-+		if (wq->in_flight) {
-+			poll_completions(wq, batch);
-+			wq->in_flight = false;
-+		}
-+	}
-+
-+	if (completion)
-+		complete(completion);
-+
-+	return 0;
-+
-+}
-+
-+static int folios_copy_dma(struct list_head *dst_list,
-+		struct list_head *src_list, unsigned int nr_folios)
-+{
-+	int ret;
-+
-+	if (!mutex_trylock(&idxd_lock))
-+		return -EBUSY;
-+	ret = idxd_copy_folios(dst_list, src_list, nr_folios,
-+			false, NUMA_NO_NODE, NULL);
-+	mutex_unlock(&idxd_lock);
-+
-+	return ret;
-+}
-+
-+static struct migrator idxd_dma_migrator = {
-+	.name = "idxd",
-+	.offload_copy = folios_copy_dma,
-+	.owner = THIS_MODULE,
-+};
-+
-+static int idxd_fast_drv_probe(struct idxd_dev *idxd_dev)
-+{
-+	struct device *dev = &idxd_dev->conf_dev;
-+	struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
-+	struct idxd_device *idxd = wq->idxd;
-+	int rc, node;
-+
-+	if (idxd->state != IDXD_DEV_ENABLED)
-+		return -ENXIO;
-+
-+	mutex_lock(&wq->wq_lock);
-+	if (!idxd_wq_driver_name_match(wq, dev)) {
-+		idxd->cmd_status = IDXD_SCMD_WQ_NO_DRV_NAME;
-+		rc = -ENODEV;
-+		goto err;
-+	}
-+
-+	wq->type = IDXD_WQT_KERNEL;
-+
-+	rc = idxd_drv_enable_wq(wq);
-+	if (rc < 0) {
-+		dev_dbg(dev, "Enable wq %d failed: %d\n", wq->id, rc);
-+		rc = -ENXIO;
-+		goto err;
-+	}
-+
-+	wq->in_flight = false;
-+
-+	node = dev_to_node(&idxd->pdev->dev);
-+	wqs[node] = wq;
-+	nr_wqs++;
-+
-+	idxd->cmd_status = 0;
-+	mutex_unlock(&wq->wq_lock);
-+
-+	mutex_lock(&idxd_lock);
-+	if (!idxd_migrator_enabled) {
-+		rc = migrate_offload_register(&idxd_dma_migrator);
-+		if (rc) {
-+			mutex_unlock(&idxd_lock);
-+			return rc;
-+		}
-+		idxd_migrator_enabled = true;
-+		pr_info("idxd: folio dma migrator is enabled\n");
-+	}
-+	mutex_unlock(&idxd_lock);
-+
-+	return 0;
-+err:
-+	wq->type = IDXD_WQT_NONE;
-+	mutex_unlock(&wq->wq_lock);
-+	return rc;
-+}
-+
-+static void idxd_fast_drv_remove(struct idxd_dev *idxd_dev)
-+{
-+	struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
-+
-+	mutex_lock(&wq->wq_lock);
-+	__idxd_wq_quiesce(wq);
-+	idxd_drv_disable_wq(wq);
-+	mutex_unlock(&wq->wq_lock);
-+
-+	mutex_lock(&idxd_lock);
-+	migrate_offload_unregister(&idxd_dma_migrator);
-+	mutex_unlock(&idxd_lock);
-+}
-+
-+static enum idxd_dev_type dev_types[] = {
-+	IDXD_DEV_WQ,
-+	IDXD_DEV_NONE,
-+};
-+
-+struct idxd_device_driver idxd_fast_drv = {
-+	.probe = idxd_fast_drv_probe,
-+	.remove = idxd_fast_drv_remove,
-+	.name = "fast",
-+	.type = dev_types,
-+};
-+EXPORT_SYMBOL_GPL(idxd_fast_drv);
-diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
-index c654fc6ee434..9da1af55a63c 100644
---- a/drivers/dma/idxd/idxd.h
-+++ b/drivers/dma/idxd/idxd.h
-@@ -81,6 +81,7 @@ extern struct idxd_device_driver dsa_drv;
- extern struct idxd_device_driver idxd_drv;
- extern struct idxd_device_driver idxd_dmaengine_drv;
- extern struct idxd_device_driver idxd_user_drv;
-+extern struct idxd_device_driver idxd_fast_drv;
- 
- #define INVALID_INT_HANDLE	-1
- struct idxd_irq_entry {
-@@ -235,6 +236,10 @@ struct idxd_wq {
- 	u32 max_batch_size;
- 	u32 max_sgl_size;
- 
-+	bool in_flight;
-+	struct idxd_desc *descs_in_flight;
-+	int nr_descs_in_flight;
-+
- 	/* Lock to protect upasid_xa access. */
- 	struct mutex uc_lock;
- 	struct xarray upasid_xa;
-@@ -436,6 +441,7 @@ struct idxd_desc {
- 	int id;
- 	int cpu;
- 	struct idxd_wq *wq;
-+	bool dma_completed;
- };
- 
- /*
-diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-index f1cfc7790d95..1fe6f03748d9 100644
---- a/drivers/dma/idxd/init.c
-+++ b/drivers/dma/idxd/init.c
-@@ -1353,6 +1353,12 @@ static int __init idxd_init_module(void)
- 	if (err < 0)
- 		goto err_idxd_user_driver_register;
- 
-+	err = idxd_driver_register(&idxd_fast_drv);
-+	if (err < 0) {
-+		pr_err("error registering fast drv\n");
-+		goto err_idxd_fast_driver_register;
-+	}
-+
- 	err = idxd_cdev_register();
- 	if (err)
- 		goto err_cdev_register;
-@@ -1372,6 +1378,8 @@ static int __init idxd_init_module(void)
- err_debugfs:
- 	idxd_cdev_remove();
- err_cdev_register:
-+	idxd_driver_unregister(&idxd_fast_drv);
-+err_idxd_fast_driver_register:
- 	idxd_driver_unregister(&idxd_user_drv);
- err_idxd_user_driver_register:
- 	idxd_driver_unregister(&idxd_dmaengine_drv);
-@@ -1384,6 +1392,7 @@ module_init(idxd_init_module);
- 
- static void __exit idxd_exit_module(void)
- {
-+	idxd_driver_unregister(&idxd_fast_drv);
- 	idxd_driver_unregister(&idxd_user_drv);
- 	idxd_driver_unregister(&idxd_dmaengine_drv);
- 	idxd_driver_unregister(&idxd_drv);
--- 
-2.39.5
+Chris
 
-
+[0]: https://lore.kernel.org/r/axTNg2I4HQ0QUmOm@chrisdown.name
+[1]: https://lore.kernel.org/r/cover.1796592593.git.chris@chrisdown.name
 
