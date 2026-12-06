@@ -1,124 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2515B606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7C99606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=G4m5Dw1n
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DH2PcGJu
 Received: by kanga.kvack.org (Postfix)
-	id 1EA6F6B00EF; Sun,  6 Dec 2026 01:06:33 -0500 (EST)
+	id 0667F6B05B2; Sun,  6 Dec 2026 01:07:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 19B706B05B1; Sun,  6 Dec 2026 01:06:33 -0500 (EST)
+	id 016BA6B05B3; Sun,  6 Dec 2026 01:07:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 063006B05B2; Sun,  6 Dec 2026 01:06:33 -0500 (EST)
+	id E95886B05B4; Sun,  6 Dec 2026 01:07:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C389A6B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:06:32 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E734880380
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:06:31 +0000 (UTC)
-X-FDA: 85512523782.26.2342F29
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 22AC320005
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:06:30 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=G4m5Dw1n;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf31.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.176 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id C1A1E6B05B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:07:22 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 46446C0772
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:07:22 +0000 (UTC)
+X-FDA: 85512525924.02.8FFF429
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 772BC4000B
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:07:19 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=DH2PcGJu;
+	spf=pass (imf17.hostedemail.com: domain of lkp@intel.com designates 192.198.163.8 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796537190;
-	b=RSlMvGwF9MBAF6o9nWhA/MAI8uW7LeUQgozVYdRrenI/vXXkRvYoctJEGzBlkLmjDyTMJL
-	mnrb1mVNVELDxK4Xj9pzCiJCHI2ClkOXkQXrD4YNcYLrm0vHhOmcY2LvxmHkOTtyQJCzIn
-	DcSvq4Wpc2qq1LyhjXmNcp4g3FMnrnw=
+	t=1796537240;
+	b=nUqcpGy5vjr2MmnoYSAxN/P+qV7spJNOW3eKzTiZX4PIG8NQRZBoYlF/LIScCz506EwLpf
+	BuacPdH1WwxuZtMOVldSZsa7CkSXcDtSrX42zOQA2xncu2PoKLe3TRR35ClMbVuuqPMKgv
+	pkS8upIjJ0w7pn0LHbNuQos9WPFs3SM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796537190;
+	s=arc-20220608; t=1796537240;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=V6mOcTrMyo+qFJrHYt17LhPMtt8MBkd7TxL8D6khYas=;
-	b=2GhIiMR8ZeSOX9IWPJaZeFjxjcovraBaL37vJJFyn+hLsJgzpnrvbVMh3r2Aq6oMLL8Xn3
-	WJ/rPz0EyXtCYVRXty0fjy7B7MrLtjwZE/3bju6+iCzmzTAE7QgcpPQjgW9e5SrO3AS7Tk
-	zXWE0ooRWy3WPOQt0wk1nX/oq+LeSDo=
+	bh=o0nneX+GqSPiachJ6bk3FLpyDkWwA1BgtBwbvPSy2XQ=;
+	b=W1kVkOFL/kQoQ5Dl/6BrIEhjZmiVEAxL9gYdHsuC8SiehBYklI+y5477bSbaONzzQtnwCc
+	wWkba7C9Uscv08vqrF4nWRf6BC1dXupPzaxikD4up06BjgJHfNdkpBBGC39tMIvuo/q8vf
+	2yVZW9miI8QZCUrrjiITohA1DJalOQk=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=G4m5Dw1n;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf31.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.176 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38699cf08dfso3342563eec.1
-        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 22:06:29 -0800 (PST)
+	imf17.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=DH2PcGJu;
+	spf=pass (imf17.hostedemail.com: domain of lkp@intel.com designates 192.198.163.8 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796537189; x=1797141989; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=V6mOcTrMyo+qFJrHYt17LhPMtt8MBkd7TxL8D6khYas=;
-        b=G4m5Dw1n7NhE0mjO1VyrseMMiD1KzM4ClgvMaqqAd2We/YuIfkvKLGV0PyRmckJcfP
-         zMYesj0p3CNtRGeUWpGbQbPLQ+ShY+Ii+M1AAxjEjUIXtxhL/Gr/pPvavY8TKVxb9xow
-         BeLjSRdHdGqNMDnd/YYQxp1pjuWF5PbaRCOgE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796537189; x=1797141989;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V6mOcTrMyo+qFJrHYt17LhPMtt8MBkd7TxL8D6khYas=;
-        b=Rnb3EmF6v3B8NjLhhdNCMXfoZgdqbXOx0o8l9ofIlIzuUV2ejcs6nDtB38Yd9grUag
-         6F5vukQB0abjT5olz+q6CMLCeBRoeest1v/8k+a8nAl5JasbvmzmwiXprGZQ28XcNfM1
-         M+DAOgNz9ou5JpAxjsdiZOdk1k9i7vQYnFkja+ky4u0bZYJyB8gdkFk084/wDDSVu4QZ
-         UCK8WXAhdLBNWAzLtZHsb5cLzwSRJaBP8xJSQiGYl3qHE2hauEkuzU7CxCb3qL2umpq/
-         oo1sMSzSTqMr7jeDAlJlXnewbJ1TJtXAxMinzWEG1LMA8eBFT1Wg1savy22ob2O1BPuH
-         1U3A==
-X-Forwarded-Encrypted: i=1; AL+hErECDnowRgZta5iAOhAO6imnzQlnB5ukKusltRgbMvbbOLopgluZHvvsLtAufS0AyN7THcKJkCRr5g==@kvack.org
-X-Gm-Message-State: APuU4Z+Wg4o6KJUVxzCSIOJs+FaNI5pNM/3J0UD15vV/dUSNVXe8m0J9
-	5FWbd2yipvpkX6Wpk+iOEEpE2nxgta+X0EP4RzSUKaNsi+4fv37wL0eFe35YuH6ROg==
-X-Gm-Gg: AZFdTZedXmJbOBw8uc6jTuOhTVyaEHWsunK6aAC+xiNbrsmzq6Quk1INNd0WW2EomdP
-	bEzDCpGn556thPOE+MS8KWfWxUEcWl+pCBDrd9f0sZPeEe4g9P4EH/gdLTmAB+Su9j9WVWlP0vZ
-	IosXWCmRIJlEv7uEkJYyxsxzMF8S9+wECpeux5EapO4QveIROykmLKtFLI1Tcr9woqTqQKA5Pm4
-	hvcIhJtnIGekcZE88EpJdNB0ba16e9tHgnfWh9oHOW4bMp2X5KSzIqQrh8m0su/tzBE84zGBstr
-	a95SQexj3vD7FBYFm510PL5wYuQwk3OoE6b3j8ROctH73jrbUh6MNJhHr3vecol8Xgr80E46xkA
-	VPKRyLwA4d36QajRiTCQCrnLX/NH+JBGr+x2oy4uIUsY3ZhVBG7pJX7qoXm/2OW20sIzVEKj58X
-	tXjl/qT33Rm3sB7trvw9ah37w9/wfYPOUxqttLruM1uO9RgeGvwoJh0BezsXQCWHhUJ6FWA8vf1
-	mvC8j+2jirCk3b7nWBAc6QyuUlJ+OxBwa1c5t8bCeb6gVOEWk0Wasx97duEiky6esB3TURTRkjP
-	6J1YVFSZ0cKTmfRFsvjsJ6AS9QvNm6uGgdzTYz9zNVgNA0tYmJpARLHDRUneKfB8iOfy
-X-Received: by 2002:a05:7022:e80d:b0:1b2:41af:c21c with SMTP id a92af1059eb24-1b5d711b4d7mr8961892c88.39.1796537188744;
-        Sat, 05 Dec 2026 22:06:28 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:b038:d139:bc86:b03e])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm20528017c88.11.2026.12.05.22.06.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:06:28 -0800 (PST)
-Date: Sun, 6 Dec 2026 15:06:23 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
-	Nanzhe Zhao <nzzhao@126.com>, linux-mm@kvack.org
-Subject: Re: [RFC PATCH 3/4] zsmalloc: add deferred threshold compaction
-Message-ID: <axT6b0lHm44DuS7D@google.com>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org>
- <20261203101411.3609533-4-senozhatsky@chromium.org>
- <sashiko-outbox-249581@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796537240; x=1828073240;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=o0nneX+GqSPiachJ6bk3FLpyDkWwA1BgtBwbvPSy2XQ=;
+  b=DH2PcGJuTVtnzhEBgOgS+n6kBwVwu3trRAwndY97dh1XHfnal6OV3SWq
+   bB7ICzQqwy0iUdY4N/XboBjm4nKX8vEZP4XONGzsTeZKCenOqxEnKfq6U
+   kvezGO3nakkHJdW4y67x+o2k5QytGahbMFhQRlzuq8nOySsJDFIV3t7P5
+   NBx9StNRSU4yMDkAho5vP4RoDbFavYtW2OMfICbmTf/uyfYwOL8P+0+Ro
+   fNYjY6Rb2f5Nm0JbpadCHWeIotRsnjd9oXoIySHFL5LKvYliy3BJCmLE9
+   iByiMNiyxY9Ct/qeuO91pvfQMaTsOyq/kAT+sskpnGD4VPCzRg2Y1i5YM
+   A==;
+X-CSE-ConnectionGUID: o4sgeA/eQACmi3TzysRtiA==
+X-CSE-MsgGUID: tebE5TBbR16fmxRnRDAXCA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5355639"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5355639"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 22:07:17 -0800
+X-CSE-ConnectionGUID: RnJFcp1YRMmmQH7qE2R8+Q==
+X-CSE-MsgGUID: WipZ19e4TPmrs9mAJyx0kw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="14202357"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 05 Dec 2026 22:07:13 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xa5Ov-00000001nTr-2Iwm;
+	Sun, 06 Dec 2026 06:07:09 +0000
+Date: Sun, 6 Dec 2026 14:06:54 +0800
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, willy@infradead.org,
+	mathieu.desnoyers@efficios.com,
+	David Laight <david.laight.linux@gmail.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	akpm@linux-foundation.org, Yafang Shao <laoar.shao@gmail.com>,
+	andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com,
+	Petr Mladek <pmladek@suse.com>
+Cc: oe-kbuild-all@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+	kernel-dev@igalia.com, linux-mm@kvack.org,
+	linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>
+Subject: Re: [PATCH v9 3/7] treewide: Prepare for expanding comm length
+Message-ID: <20261206140116.zrAx71sd-lkp@intel.com>
+References: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-249581@kernel.org>
-X-Rspamd-Server: rspam04
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
+X-Stat-Signature: tx1hqeaqphkfqhe6dw7n8b55i891xzee
 X-Rspam-User:
-X-Rspamd-Queue-Id: 22AC320005
-X-Stat-Signature: recb637eonz1cn9fasoud9cz67qp7bto
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796537189-395661
-X-HE-Meta: U2FsdGVkX1+0LV5UtXgdp+ElGdfj8pIsV16dE/VzDjMSgQsak5Zr7iAI1refQL8LRx+onHp8rYmEFfOBVl9zMeRnnaxQ+PHJYNt1amdzhTJ36WL7jWkxlRefGhLse3VfJU1pU5mv3qqRyQwuGyVSbu/ELt5uG2uU3dpK6aHcyZiGJQiheiinNWY7uKmVkEOfGXw7CLu/4Nv+UWk5+UT6HfD7X4aIzfTKlsijFgbwrFFyqqMpdBUtzwDk8i/QZT+ELVzTIum99i7kAFGWJ9uoxhFxRZ4dGrsK+Daju5Hi/TtB7hXml7QySKkMJ0QD0xsjJfQREm2wwP9NGDSbmQ7dWCWyHjs3NMdsv5lVGlFpMeZGrxQvc1gcoLqoodOGEVSw1cxvmsD1Mm5F+FUq99aS+aJSp2+wTVgE66buAc/yD7rEEB0rZ0VdgGURfPWCyzqJPosueBJAkIf3eBbsSc4lUF137J/LBhhJYnH7z0MEihqnv+VnC4lk8dJpCm99GsIkigpMnu7M5h8l00KvuvLTV+jf4g1m4f76uenIPIJ1tRlRsbCgiPlPMKsDX8eYkAM97AmU53voUIvSAK2yG4jqMiw6LuuULAvCQ7qgnyylBSxx3Ujp0FRNG0SqHa2tzgqvkh+dOMYsV95RuBz9tI59E557WrPurDhhIVuZO5M7q6d1hOWTuNSBDz5Nj0bxvMQ5CSs4YSjjjK21x+Fy9uf3d+ZIHlGHcPW5LzcfYc5sLbospWvSBkTwf4bT1ykgsNV6wylwVbJrNakrtfK8Vc7lrDadfLXFdxnYe4lF5jdq3oiye+u5MARe8ET2e2VtMCNlNiYA8M5yPrskSddbMuW9FEtO6Y7kvQBwEK7jUXqA3UmPvIqes//FrwMCuQgYu/6E+XEauRjeSCDBeiT7p1mO842bEnsgif5zToX6rn6X2eZ1n3jtUcsSqP2hgHuydDRx8VeIHEUJTvaoWnaJPYS
- mI6EEWXH
- O/k+wtzZ+nMnmbsR3pKW9ZQ+B2wHm5Cd1SeJmN2FYDGelYHZNtarKyEwDJjOa5SDiP5oXoD8hisyQthSGFx3556ZTuFFU9kuWhk3cnXT+/oiGfdA9lwkiguxA07gAwb+hFE/+aFWn09p3VdneZJU56PhqVk7FRL4VNB1q9FTISvjROYe5SA5Gx1JxekqpvLgE52BhDQxC/gOILne4ATcCC2dfm0Q6JBRyJbP1lRIulZ/VUDmvEqlJgV4uVAEb2bfTK4e7+Wh8y207oH3YMAzv4xUzdsMPiIGAksxkW/1JXco+Cq9YQapfh/SdZacFUaNrZtbuIBCfcXpyob5Zlx8Xxuhfcl+yu0eyeI/SuHCvCeIHawYvxPc1QvnVNF+7VgV9uOKxzTgVdMn+0ehcw3bXNc9yDfrzg8eoXWQHdv4jqQWII2616P49pjg2MufT52oSzrLZz0isX8/TY8g5yhuKFWxPpGduP1CtNDEt3ccXsNdI0koW3Tv75YyfPY7QpEHxy2vLHCBx7EuaSB9XdCBvXYI1eDCAuSPSA2ReDP1h2wDBpplpD/zD9eRhUswe+rc9q62f1Hqxw3DoqPXzH77vd1y0hrjCMZpycA6wCqK33gje3vwuDDgjx6qclo9xfvyZCUV0WT93687xeQN87QswNfUIzsnghnEh8j8Sqcm2hCx+p9o=
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 772BC4000B
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796537239-730744
+X-HE-Meta: U2FsdGVkX186RJ/o0wTf3NKQ14Cz+dlaLikHUrRXyr/qvdIcvwzS+wb3qIIGSu91gA54em2iuG/Mg/K6l8ivT812yvOCSniUFrOsA9kCpRwL1b1P3jLA3T4JohW77l8uO22BPX1qlBkamH+lUZvWa8qVBXl5CZ5w6hYx1PmXXkX6AsjBwUFfOVsp4eHLrqtjgxPR0hew84LEhlm6G7KD4KCm+romgUPCAwi3ddJVmvz/N0aXkU/EZ28FnTDmPeHoHk6EhLTzoIcEMoVvNAq/4TQ82gHNzyzOdFt9H96KpUyYtycSOzzPy+/nawDLytExZ4l2JMimTvDLDOsOgMOEP8hOpfljxGn4Kg1v4K9XKKhkrOkjextO+CdKnY+YgkGJlI80F98T+3eZjzT0OA9Pp+p+3iBxMuqFxVVDegcj+uoa3tKvDFuhR3S2XdZz9w7fhfj/bHC4GwpOTgK6p8EJmNdDar/I15jmT7x2QJJ+VJUmvS3rIsC1U51u/tNV1v7rHLJjtid2ACHrOOUuDP+WEDlnzDxchHCy2ipgGtGxbf3jgSAKy/jxBpT0et33ZonpZyVRY2lhzEUddDMvWYh/Cnr5HQ8Nu/5AnGtIB3Qgrm2C6RZp6S9RobKKXTnRoWgkfgCpt6tQj0mP0awGJI+4KUDvSniEDXAvju1xLOZDwpY2bfR6aPd4jsjqx/Qg+1wC0wJn5TAcxHxG172S/3Eh2dVHoZoD3X3gOE4LmfHiwzo6+JWqu0b/bNLVtOtS6CLxkvWs9skgnBMEFwIAXpLdY4bv7WInBctOlgG4N0ncrxm5MhB1Ub/4zff7E+DDApK67DQe9+bwdnUCNabDQ9HPkyHrMHd5tePkz9QKT4uG8xau4Tr/TziyMEumxjOJi0N0QwkdFqCuNQsRQvOTa+KdM/D1frDaV4d2Yvsr51qaLiEtgu7Li3nFHyHPbw1dsfQq+WfmmEc/DQOxFoFtd1k
+ prn9QGAO
+ fs3btlPY5ocYii+NgY6SxPDs97la0Iji8m6ppKMxcd3YGr5Fnprr1mHf3hccY8d2naVRVYHC6ndzu70bdyMfmLYElJG1gXa4m4BA0CtNEsKqjViPTczjLLfC+oyOimyu15/AKf0MccEebYNbvwEYC/S6mXL01aJpCiZBfO+1VnffZOaNtn6vNa52+DvtWOl36K4jNkDC4LOjqg7jHkTCEBqJmBheWY+Pj4WDJByy969xvujv/1lCLUTTfG/EPARoFMCrMm9uI0ZkwvJbP+13MqtdDIXiwZtHlXuc/dNOv3YwyOmFzyI8T/ggvEqbgT9LRJZDOSUZCcHlHHmQVYVVPjl1/2YQoMz/vzmv8Tj5HfdSHKn9w6ojhSbGfP5+HCWiz62Wfa1ajoR6noxqBvjfqA+v4sjBv4ge+L9riRgsbylNgGEJBx4rv9rCRw6Na1d/WMIldA48EnfAM4tRyqk7l1/LlnchlFNUfejKa4AGV4vHp1YAuwbYqgOAltC1sUkLW6HzFWA1lzWdv9jFsKwMQJJ5skkmWjwicLqfx9Z/aINpqJyHQovOYxEjchKv1MHR3fc6aFGEBRhok6D8QBBifBofnNEFKiYXjqSVNHKZFSK+3pAlvFosUIOr0NqdZM25/QQn9zWGlqEauEdQUR8RfzMDt2Ev57xR9oLlCeKiZVBXZNLiqtVIG0q2gy6Qxr5PXBBMvxtdi+Q4jvYU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,107 +125,148 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On (26/12/04 10:14), sashiko-bot@kernel.org wrote:
-> > diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-> > index c0bad8214853f..6c9211d1fae09 100644
-> > --- a/mm/zsmalloc.c
-> > +++ b/mm/zsmalloc.c
-> 
-> [ ... ]
-> 
-> > @@ -276,6 +278,8 @@ struct zs_pool {
-> >  	struct zs_pool_stats stats;
-> >  
-> >  	struct dentry *stat_dentry;
-> > +	unsigned int compact_threshold;
-> > +	struct delayed_work compact_work;
-> >  #ifdef CONFIG_COMPACTION
-> >  	struct work_struct free_work;
-> >  #endif
-> 
-> [Severity: Medium]
-> Can placing compact_threshold and compact_work here cause cacheline false
-> sharing with pages_allocated on 64-bit 8K, 16K, and 64K page kernels?
-> 
-> On those configurations ZS_SIZE_CLASSES is 256 (8K) or 257 (16K/64K),
-> putting pages_allocated, compact_threshold, and compact_work.work.data in
-> the same 64-byte cacheline (offsets 2048..2111).
-> 
-> Every partial zs_free() now reads compact_threshold and
-> compact_work.work.data via maybe_schedule_compact(), bouncing that
-> cacheline against concurrent atomic updates to pages_allocated in
-> zs_store() and full-zspage zs_free() even when compact_threshold is 0.
-> 
-> Aligning compact_threshold and compact_work (or pages_allocated) to a
-> separate cacheline would avoid the contention.
+Hi André,
 
-Ditto.  These claims better be supported by evidence.
-I can run some benchmarks
+kernel test robot noticed the following build errors:
 
-> 
-> [ ... ]
-> 
-> > @@ -1498,6 +1505,10 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
-> >  		__free_zspage_lockless(zspage_to_free);
-> >  		atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
-> >  	}
-> > +
-> > +	/* Created a hole in a partial zspage, check if compaction is needed */
-> > +	if (fullness != ZS_INUSE_RATIO_0)
-> > +		maybe_schedule_compact(pool, class);
-> >  }
-> 
-> [Severity: Medium]
-> Can skipping maybe_schedule_compact() when fullness == ZS_INUSE_RATIO_0
-> leave pool fragmentation above compact_threshold indefinitely?
-> 
-> async_compact_pool() checks the pool-wide ratio pages_to_free * 100 >=
-> total_pages * threshold, so freeing whole zspages shrinks total_pages and
-> can push existing waste in other classes above the threshold.
-> 
-> If fragmented non-huge classes sit below 5% alongside many huge-class
-> objects (objs_per_zspage == 1), freeing the huge objects always hits
-> ZS_INUSE_RATIO_0 and never queues compact_work; maybe_schedule_compact()
-> only checks the freed class anyway, stranding pages until a partial free.
+[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
 
-No.  Release of a whole zspage is not considered a fragmentation event.
+url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
+base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
+patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-3-98244983d8b3%40igalia.com
+patch subject: [PATCH v9 3/7] treewide: Prepare for expanding comm length
+config: csky-randconfig-1001-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206140116.zrAx71sd-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206140116.zrAx71sd-lkp@intel.com/reproduce)
 
-> [ ... ]
-> 
-> > +int zs_set_compact_threshold(struct zs_pool *pool, unsigned int threshold)
-> > +{
-> > +	if (WARN_ON_ONCE(threshold >= 100))
-> > +		return -EINVAL;
-> > +
-> > +	WRITE_ONCE(pool->compact_threshold, threshold);
-> > +	if (!threshold)
-> > +		cancel_delayed_work_sync(&pool->compact_work);
-> > +	return 0;
-> > +}
-> 
-> [Severity: Medium]
-> Should zs_set_compact_threshold() schedule compact_work when enabling or
-> lowering threshold on an already-fragmented pool?
-> 
-> Because maybe_schedule_compact() is only called from partial zs_free(),
-> enabling deferred compaction (0 to non-zero) or tightening the threshold
-> on an idle pool leaves existing fragmentation above the new threshold
-> indefinitely until a future partial free happens.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261206140116.zrAx71sd-lkp@intel.com/
 
-I'd say no.  There is an exported API to trigger a compaction right
-after threshold adjustment.
+All errors (new ones prefixed by >>):
 
-> > +EXPORT_SYMBOL_GPL(zs_set_compact_threshold);
-> 
-> [Severity: Low]
-> Should zs_set_compact_threshold() have a kernel-doc comment documenting
-> its parameter semantics (0 disables, 1..99 is the pool-wide percentage,
-> >= 100 returns -EINVAL) and its sleeping contract?
-> 
-> When threshold is 0, cancel_delayed_work_sync() sleeps and cannot be
-> called from atomic context or while holding locks taken by
-> async_compact_pool().  The commit message also omits the new
-> zs_set_compact_threshold() API and ZS_DEFAULT_COMPACT_THRESHOLD constant.
+   In file included from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from include/linux/smp.h:13,
+                    from include/linux/interrupt_rc.h:18,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/sched.h:38,
+                    from include/linux/ratelimit.h:6,
+                    from include/linux/dev_printk.h:16,
+                    from include/linux/device.h:15,
+                    from include/linux/pm_runtime.h:11,
+                    from drivers/hwtracing/stm/core.c:10:
+   drivers/hwtracing/stm/core.c: In function 'stm_char_write':
+>> include/linux/string.h:115:29: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+     115 |         const char *__src = (src);                                      \
+         |                             ^
+   include/linux/string.h:83:9: note: in expansion of macro 'sized_strscpy_pad'
+      83 |         sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +        \
+         |         ^~~~~~~~~~~~~~~~~
+   include/linux/args.h:25:24: note: in expansion of macro '__strscpy_pad0'
+      25 | #define __CONCAT(a, b) a ## b
+         |                        ^
+   include/linux/args.h:26:27: note: in expansion of macro '__CONCAT'
+      26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+         |                           ^~~~~~~~
+   include/linux/string.h:146:9: note: in expansion of macro 'CONCATENATE'
+     146 |         CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
+         |         ^~~~~~~~~~~
+   drivers/hwtracing/stm/core.c:637:17: note: in expansion of macro 'strscpy_pad'
+     637 |                 strscpy_pad(comm, TASK_COMM_LEN);
+         |                 ^~~~~~~~~~~
+--
+   In file included from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from include/linux/smp.h:13,
+                    from include/linux/interrupt_rc.h:18,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/sched.h:38,
+                    from include/linux/ratelimit.h:6,
+                    from include/linux/dev_printk.h:16,
+                    from include/linux/device.h:15,
+                    from include/linux/pm_runtime.h:11,
+                    from core.c:10:
+   core.c: In function 'stm_char_write':
+>> include/linux/string.h:115:29: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+     115 |         const char *__src = (src);                                      \
+         |                             ^
+   include/linux/string.h:83:9: note: in expansion of macro 'sized_strscpy_pad'
+      83 |         sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +        \
+         |         ^~~~~~~~~~~~~~~~~
+   include/linux/args.h:25:24: note: in expansion of macro '__strscpy_pad0'
+      25 | #define __CONCAT(a, b) a ## b
+         |                        ^
+   include/linux/args.h:26:27: note: in expansion of macro '__CONCAT'
+      26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+         |                           ^~~~~~~~
+   include/linux/string.h:146:9: note: in expansion of macro 'CONCATENATE'
+     146 |         CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
+         |         ^~~~~~~~~~~
+   core.c:637:17: note: in expansion of macro 'strscpy_pad'
+     637 |                 strscpy_pad(comm, TASK_COMM_LEN);
+         |                 ^~~~~~~~~~~
 
-Maybe.
+
+vim +115 include/linux/string.h
+
+e6584c3964f2ff Kees Cook        2023-09-20   71  
+e6584c3964f2ff Kees Cook        2023-09-20   72  /*
+e6584c3964f2ff Kees Cook        2023-09-20   73   * The 2 argument style can only be used when dst is an array with a
+e6584c3964f2ff Kees Cook        2023-09-20   74   * known size.
+e6584c3964f2ff Kees Cook        2023-09-20   75   */
+e6584c3964f2ff Kees Cook        2023-09-20   76  #define __strscpy0(dst, src, ...)	\
+559048d156ff33 Kees Cook        2024-08-05   77  	sized_strscpy(dst, src, sizeof(dst) + __must_be_array(dst) +	\
+559048d156ff33 Kees Cook        2024-08-05   78  				__must_be_cstr(dst) + __must_be_cstr(src))
+559048d156ff33 Kees Cook        2024-08-05   79  #define __strscpy1(dst, src, size)	\
+559048d156ff33 Kees Cook        2024-08-05   80  	sized_strscpy(dst, src, size + __must_be_cstr(dst) + __must_be_cstr(src))
+e6584c3964f2ff Kees Cook        2023-09-20   81  
+8366d124ec937c Kees Cook        2024-02-02   82  #define __strscpy_pad0(dst, src, ...)	\
+559048d156ff33 Kees Cook        2024-08-05   83  	sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +	\
+559048d156ff33 Kees Cook        2024-08-05   84  				    __must_be_cstr(dst) + __must_be_cstr(src))
+559048d156ff33 Kees Cook        2024-08-05   85  #define __strscpy_pad1(dst, src, size)	\
+559048d156ff33 Kees Cook        2024-08-05   86  	sized_strscpy_pad(dst, src, size + __must_be_cstr(dst) + __must_be_cstr(src))
+458a3bf82df4fe Tobin C. Harding 2019-04-05   87  
+e6584c3964f2ff Kees Cook        2023-09-20   88  /**
+e6584c3964f2ff Kees Cook        2023-09-20   89   * strscpy - Copy a C-string into a sized buffer
+e6584c3964f2ff Kees Cook        2023-09-20   90   * @dst: Where to copy the string to
+e6584c3964f2ff Kees Cook        2023-09-20   91   * @src: Where to copy the string from
+e6584c3964f2ff Kees Cook        2023-09-20   92   * @...: Size of destination buffer (optional)
+e6584c3964f2ff Kees Cook        2023-09-20   93   *
+e6584c3964f2ff Kees Cook        2023-09-20   94   * Copy the source string @src, or as much of it as fits, into the
+e6584c3964f2ff Kees Cook        2023-09-20   95   * destination @dst buffer. The behavior is undefined if the string
+e6584c3964f2ff Kees Cook        2023-09-20   96   * buffers overlap. The destination @dst buffer is always NUL terminated,
+e6584c3964f2ff Kees Cook        2023-09-20   97   * unless it's zero-sized.
+e6584c3964f2ff Kees Cook        2023-09-20   98   *
+e6584c3964f2ff Kees Cook        2023-09-20   99   * The size argument @... is only required when @dst is not an array, or
+e6584c3964f2ff Kees Cook        2023-09-20  100   * when the copy needs to be smaller than sizeof(@dst).
+e6584c3964f2ff Kees Cook        2023-09-20  101   *
+e6584c3964f2ff Kees Cook        2023-09-20  102   * Preferred to strncpy() since it always returns a valid string, and
+e6584c3964f2ff Kees Cook        2023-09-20  103   * doesn't unnecessarily force the tail of the destination buffer to be
+e6584c3964f2ff Kees Cook        2023-09-20  104   * zero padded. If padding is desired please use strscpy_pad().
+e6584c3964f2ff Kees Cook        2023-09-20  105   *
+e6584c3964f2ff Kees Cook        2023-09-20  106   * Returns the number of characters copied in @dst (not including the
+e6584c3964f2ff Kees Cook        2023-09-20  107   * trailing %NUL) or -E2BIG if @size is 0 or the copy from @src was
+e6584c3964f2ff Kees Cook        2023-09-20  108   * truncated.
+e6584c3964f2ff Kees Cook        2023-09-20  109   */
+e6584c3964f2ff Kees Cook        2023-09-20  110  #define strscpy(dst, src, ...)	\
+e6584c3964f2ff Kees Cook        2023-09-20  111  	CONCATENATE(__strscpy, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
+458a3bf82df4fe Tobin C. Harding 2019-04-05  112  
+8366d124ec937c Kees Cook        2024-02-02  113  #define sized_strscpy_pad(dest, src, count)	({			\
+8366d124ec937c Kees Cook        2024-02-02  114  	char *__dst = (dest);						\
+8366d124ec937c Kees Cook        2024-02-02 @115  	const char *__src = (src);					\
+8366d124ec937c Kees Cook        2024-02-02  116  	const size_t __count = (count);					\
+8366d124ec937c Kees Cook        2024-02-02  117  	ssize_t __wrote;						\
+8366d124ec937c Kees Cook        2024-02-02  118  									\
+8366d124ec937c Kees Cook        2024-02-02  119  	__wrote = sized_strscpy(__dst, __src, __count);			\
+8366d124ec937c Kees Cook        2024-02-02  120  	if (__wrote >= 0 && __wrote < __count)				\
+8366d124ec937c Kees Cook        2024-02-02  121  		memset(__dst + __wrote + 1, 0, __count - __wrote - 1);	\
+8366d124ec937c Kees Cook        2024-02-02  122  	__wrote;							\
+8366d124ec937c Kees Cook        2024-02-02  123  })
+8366d124ec937c Kees Cook        2024-02-02  124  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
