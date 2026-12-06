@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDDCA606A33F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 11:39:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FBAC606A68E
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 11:40:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KHQnF307
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AsLa0zYX
 Received: by kanga.kvack.org (Postfix)
-	id A36CF6B05BE; Sun,  6 Dec 2026 06:39:56 -0500 (EST)
+	id 26E8A6B05C0; Sun,  6 Dec 2026 06:40:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A0D8F6B05BF; Sun,  6 Dec 2026 06:39:56 -0500 (EST)
+	id 246586B05C1; Sun,  6 Dec 2026 06:40:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 923D06B05C0; Sun,  6 Dec 2026 06:39:56 -0500 (EST)
+	id 182B96B05C2; Sun,  6 Dec 2026 06:40:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B95216B05BE
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:39:54 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id BDA3316077F
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:39:53 +0000 (UTC)
-X-FDA: 85513363866.19.6C5AE0D
-Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
-	by imf23.hostedemail.com (Postfix) with ESMTP id C5C4C140002
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:39:51 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=KHQnF307;
-	spf=pass (imf23.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.121 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id E7CE06B05C0
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:40:08 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 6AB65C047D
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:40:08 +0000 (UTC)
+X-FDA: 85513364496.07.2A83D82
+Received: from mta1.migadu.com (out-126.mta1.migadu.com [95.215.58.126])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 75B761A000C
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:40:06 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AsLa0zYX;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf19.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.126 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796557192;
-	b=4Af1sUP39U2blapig4E8eYAblYU3XVDcownQGBfJBvhGy4gXzHqHknMp4nTTBPiTGXLZwZ
-	J0kL4ZyHqNJ2vCw9ShIFVT9gWg9gIt01YkGumR+DyOAd9Z/DG9ltAVNV5r+Oe/gGpifT61
-	4Le5emGOFQybru75viaE+8xRov58dV4=
+	t=1796557206;
+	b=wYjWUf4hUSy3RCv1gtEP7982qizUqdLPp8kyApE6dh6ZkBsgv7gMFLFrmb0h84o26zrs5u
+	RD4UnW3ORibFes/IdMb23kSg/4HBXH+VzSb61Ko+Hgex1qSji3Qngj7gmOzZS1kq1jkm80
+	E15LaaNHL1pUdh0JManMfx8JiZpSyGo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796557192;
+	s=arc-20220608; t=1796557206;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rgtKa2tB6/6SWP71CbPqeTfjm5fLrht3B9dNGQBKzn8=;
-	b=HzMIL5ugB5HeCnNjbhrHnusSLtlCwMwvqyFt7ru+yD/RxoP+fm9XMZ4NDWgtWOlv+ioo5g
-	HV2niDfwbS2bMLX2HeuFCCh/SF6P6TLVGmTHV6fmbkyHTd4ezB52rEOFa4i5nVFlUcpBgy
-	0Zycimqlo6ggWLODP2tcP7Xx4FQBMbU=
+	bh=Yc14jGYhP4dVZI5Gwc5fKStcisXQODbyjhXnYeSyI48=;
+	b=4vV3DyYpua/aHOTTyBLvGXngNbm0y/AVkLMRkrMJEax1xiPARTC8cfrybQyO4rFwmU2Mdb
+	pAIn/a/AUqFbakbVsM4GTbPH3YU4AY7iyJEYHT/5luCyFyYEuCQ6y0l4X+mjugJhkPd8ez
+	692QeRYg49HebnAZmF+LEhSDLsmxfeY=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=KHQnF307;
-	spf=pass (imf23.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.121 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AsLa0zYX;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf19.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.126 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=Zu9LlD3nF9VWnpjpYYM8cQ8PbZPo0sF/UWWbze7BpfI=;
+DKIM-Signature: a=rsa-sha256; bh=2PuPc6y8RLIpTdApaDEyb6fSEk22RxNDPHQQ2WsUVTs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796557190; v=1; x=1797161990;
- b=KHQnF307zKvbKw3noMItOSzBGHN+igzq7/hchJPyD4VUCuCpEA8Lk7NuYrm6DaWqkZbQA7NA
- iZHmDZRw8I4El125zZitlLtUt7eLmX78308/FOkdXmg8MnLsEJl7JTisbHnqr5ndhuemu5W8iiV
- 1DtikJmdZemLVBGQ/A18kjng=
+ t=1796557205; v=1; x=1797162005;
+ b=AsLa0zYXgSCMGl6mnY+HDTjeaWM3RLynWwBZfmcgX54+KxclEvejD5xkKUzrTuKHbn0PwWiL
+ lF4j3oVI56zfT9vJwWY87uie5ZlIfMTRMSf9lV6knTue8E0uXayH380swH0HgrSnzybfERQJ9Cj
+ ycEqmS5onZROkefsiZrPvihA=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id a685f3cd0459019d;
-	Sun, 06 Dec 2026 11:39:50 +0000
-X-Mizu-Trace-ID: a685f3cd0459019d
+Received: by smtp.migadu.com with ESMTPS id 999ea5a0ee3235fc;
+	Sun, 06 Dec 2026 11:40:02 +0000
+X-Mizu-Trace-ID: 999ea5a0ee3235fc
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Sun, 06 Dec 2026 06:38:43 -0500
-Subject: [PATCH 6/8] sched/numa: Keep tasks near memory that cannot follow
- them
+Date: Sun, 06 Dec 2026 06:38:44 -0500
+Subject: [PATCH 7/8] sched/fair: Avoid pulling tasks away from memory that
+ cannot follow them
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-feat-numab-series-v1-6-2af21ad24718@linux.dev>
+Message-Id: <20261206-feat-numab-series-v1-7-2af21ad24718@linux.dev>
 References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
 In-Reply-To: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -84,18 +84,18 @@ Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
  Kefeng Wang <wangkefeng.wang@huawei.com>, linux-mm@kvack.org, 
  linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
 X-Mailer: b4 0.13.0
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: C5C4C140002
-X-Stat-Signature: ccrmzprttcjjcpwas7jcjq9mi9uteopp
+X-Stat-Signature: kmdggu5ctb1e61mft98wtupqncceuriy
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796557191-247087
-X-HE-Meta: U2FsdGVkX1+X4do3oaz5e9z+BAYcu1tYHn1xWtQGZmxyaRjqyNylpgD8ET8vJj3K0AWmtd90XcbzXAL9a2v+Bhel1kyeASnmMI978x18sGugBRbCUV5TSuFiE8nxsL63m6/jX4KWbdIhm1GKSZ29YFo5C0shm/cZzJqE5fHpSIgSNuMK9zLTA+3KCds6wGkwdlMyO0CvrdK1vObmdeVxpxOD96VnSsBSseJGL2HW3dXdalzAlc3nCE25s0LWsWMWAn2xlh8bgLUTrBqXbm/ZZYLuQzitYOYvIydS851Au6M57XiukLc9hyED1G8RMbX5SX5a/Oc1ji6yI8C26X94mqoEAfav7EsJ9yMq7MFyMgop9IX8NBgv/Vl2xWZOlf7piD87tJabL6ohZHHxS5/2BhQ2Xr7M4Xd/iSbwLryo6gILUiSI4NiI10MqgmciqNntM9+VJO0+e4tBhah59YBgEDCBwN0Mi23rb8pksDTVb32Y+j1vVY9hvXcZuxCKSJU7QNabFaTcTtWCx2vwQJtb8O72SwpsOG85y2jACYw5ldAVTUSYGUlkNubwQJVl3WzrSeHxrrt5q4KK9hLQ1OaH5ED5/3DgodqMVW9o2bXRPjthQjl3fzv2ZLfqrZVGZDufb70C1u4hp3An/Y+UQnHW2PPVaE+aocLxmDIb18MkP1NGEPK6bzIPDbNQxvGMoG0ukFSssoIkNN+VPj5hiIj8oLEVuUa2ElyCPD983SD5R4yIRETF6v9sWrn+EuZKJvcIBuABMHkw4M8qCTWbhZYf+KYg5WI52QD7Pb/2qmM6APngX5Q0+bn1YkzkzQIp8hhqnOci9peIFcge1V1sdkqsyXrcS/cyJgRRHrEnnrQOQUl5TvHUvRn6u64NKObN0eQDzUl1fQS7Snv4fC09ft9D5RFgsfYhtX8jVZpbHBzCVBMNxVAThq1HuS2UiEvbRBHPllOWf7fu0PYkD4A1jSq
- 9WoebjH6
- 2786u0IuLX/yOrDDNI/6U1Tr6hnwPSW3Hl9jyS30B6Ik3fej8155SnI2oC/ltsVHtQCADVClp1OauB0zFz1AClpMwE1hFoSExzXbUPzleLb60aSeO64HANZ6hERdexxyXjvnoL9VWBlYgCLiDaunOltDl2yeFtD7cgcm5Dt0y+cEgKkovLfgr7flYOYV9Ymmv2g1Z5eNv9MuWLSiJspBHLtE+oyfFTMxrAMfKAnnwGtLnN9I+/nZ0HHm+PmtypzOiC9kw9Ne3cf+TBG4HAy2JKB84i1D6MSM64pRm6uJ9sn0a7XoiZ+Hmmbm/kfYJSmz9CTBMDFv8+ZXfQORPjNNZNeAVMe65fxoHV5mYVxW5oeocah6QsJjZve4xh6RA+ec96INfh0TkpN4U7O/Q+jp9MIqPRsggP+1P9T0QgDOT19cXQXf90+6K1JNbhJrzsfTy/CLv
+X-Rspam-User:
+X-Rspamd-Queue-Id: 75B761A000C
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796557206-267067
+X-HE-Meta: U2FsdGVkX1//CArJB6/suqp68E7uhjiuzQibRAGusiyZFC00YKI5BQod3BDfRx0IO8hT0ASYVmYTAm8upAAlRfsouOZ+PJuPS6CvaMQtum1YLSRXzmWxacUJAJhi8iI9edMWC3TQokeF/0ZE/aJhV8jHJ0l7arC6xDhqC0mLgEOE7KBP/c3o2hYlCuD8N90gPn63cCjjgE4WcSZFDTbiQyNU0o+1KZTiW3n108wRtetTQHUN7SkcDGhUxh3DBHJsR+3RbJSSoooHTdDt42jiQ8BeyMM63LKcf+r1hkljT7JyYSwvlPFCTNnGhw+zGdoWSMCvw6gxVpa51acNavGvrM6XE7E4CbglHK/D5SLC9GBcwKgHCAzODP7G5GYAsVeZWHCyrznynxc04vZNgmK3Ei1Gs3aWvjGvxXilUl1oXz3a7x5e6VRwPD96aVpMYHch4GMWKHdi7+baJH/CMXd8nuFWsb0YpaG2aQxgTobAS27ZAai+Sr0x5oAFFHIGqNp7B2g0a3VoeBJZSgy3R7SIFybubMfVRt8EUeZvaz7/p0M5jMVnAryKWRl3FlH/GgqGd6MjoF1MQax/sjh6Dfv0siAI9emLM33XO+t8Uudgh36vX/DeY4CqEjcm20da/V8PAahC6dlsS96PqFqzF33LlqGvYAG92K0+zAGSYNCpCwK/StS37SBefGEjYXywYoGUI07W7jwG5DA6u75uc70M3cGM0Rrd8ZbVZ1g2EfR5hkyXyK9+2riDv7zi8/gnkpqoyb4uw1+Snw2S2uikT9PFaxhfGPcNuuoVgF4wl8dn2QsueNYHXe2fzGkAMKO4wOQe3KR4hFenc9N5cRRf/sAQiawDntKREqnS8XofCz/of1QCFfkZxzwUQ8PHQZNsH7SSZuFMjX0voXfosBSFQkzM08aLZIM2/s/oqSgTn+Yz2fS9NtB4Hh6euTUUbdV4k5IyOp/iXAHvvCESRSFjuoy
+ of8tBLkP
+ 7fSrdvyQht848j2yGMuVbeADHL0FG9RKE/aATTd7uzwHhXBoO4CBxbKcMUnKN1249UfaAxP0CKQyqOl66414Ep5oxLBb5V5jmQx7IwhplCMY0jXbI8v+VCvbmx4BBlmzXdijDgxwboz4L8vpq4es/HQa1aBRrMpLkmeTkJBMKRPtMZAg59PUap3/lP57KxLqG1gP2C46tG1dsvqfQOwwRKelUZfS98HddzfaCpX4aXqj9Ra1tGjQxdcIq5nbZDk1Yz5ZccgA6UxtQPUNs1iyymQ02MFKUBIIHleBV+JTTcm4FZqbvWDDGfT0JRdDcxYR+nU2tft+iZj6dNHePfCQWc5F+15Zx7I5d38CwUuOrKQpS4aCVteDMBBjL4JRBSwFx1tD5Fl34SjSUs6La9ngDAbCVMZ5aJMsW1+K/EEMh0f3V/kdH3xsvN27c/iX47gJRthi4
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,82 +104,109 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When task_numa_migrate() finds no room on the preferred node of a task,
-it tries the other nodes in turn and may pick one on another package.
-For a task whose memory follows it that only delays the convergence.
+The load balancer evens out busy CPUs across NUMA nodes and only
+reluctantly moves a task away from its preferred node:
+migrate_degrades_locality() makes such a task cache hot, but once a
+domain has failed to balance more often than cache_nice_tries the move
+happens anyway, and active balancing does not ask at all.
 
-Memory that cannot migrate stays behind, though, and every access from
-the other package then crosses the link between the packages.
+For a task whose memory cannot follow it, a move to another package is
+not undone by migration, so the task keeps paying for remote accesses or
+is pulled back by NUMA placement only to be pushed out again.
 
-Skip candidate nodes outside the lowest NUMA domain around the preferred
-node for tasks whose memory was found to be stuck, and do not swap such
-a task out of that domain to make room for another one.
-task_numa_migrate() already takes its imbalance settings from that
-domain, sd_numa; with the distances firmware reports for multi-die
-packages it spans the package of the memory. Nodes inside it are still
-used to spread such tasks, so they do not all crowd onto the node of
-their memory.
+Refuse to pull a task whose memory was found stuck out of the lowest
+NUMA domain around its preferred node. A task that shares its CPU may
+still leave, but only when no CPU of that domain is idle to take it
+instead. Moves within the domain are left to the usual rules. The check
+comes before the active balance shortcut in can_migrate_task(), so both
+regular and active balancing honour it, consistent with the placement
+side, and sched_balance_rq() does not wake the stopper for an active
+balance that would be refused.
 
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- kernel/sched/fair.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ kernel/sched/fair.c | 53 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index ea483c8dabcf9..7fc5845324f4f 100644
+index 7fc5845324f4f..515775a8db6ee 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -3197,6 +3197,26 @@ static bool load_too_imbalanced(long src_load, long dst_load,
-  * into account that it might be best if task running on the dst_cpu should
-  * be exchanged with the source task
-  */
-+/*
-+ * Return true if @nid lies inside the lowest NUMA domain around @pref_nid, the
-+ * one task_numa_migrate() balances in. It covers the nodes at the first remote
-+ * distance of sched_domains_numa_distance[], which is the package when the
-+ * SLIT puts the nodes of a package at that distance.
-+ */
-+static bool numa_node_nearby(int pref_nid, int nid)
+@@ -10823,7 +10823,53 @@ static long migrate_degrades_locality(struct task_struct *p, struct lb_env *env)
+ 	return src_weight - dst_weight;
+ }
+ 
++/* Return true if @p could run on an idle CPU in the lowest NUMA domain of @cpu */
++static bool numa_nearby_cpu_idle(struct task_struct *p, int cpu)
 +{
-+	int cpu = cpumask_first(cpumask_of_node(pref_nid));
 +	struct sched_domain *sd;
++	int i;
 +
-+	if (cpu >= nr_cpu_ids)
-+		return true;
-+
-+	guard(rcu)();
 +	sd = rcu_dereference_all(per_cpu(sd_numa, cpu));
-+	return !sd || cpumask_intersects(sched_domain_span(sd),
-+					 cpumask_of_node(nid));
++	if (!sd)
++		return false;
++
++	for_each_cpu_and(i, sched_domain_span(sd), p->cpus_ptr) {
++		if (idle_cpu(i))
++			return true;
++	}
++	return false;
 +}
 +
- static bool task_numa_compare(struct task_numa_env *env,
- 			      long taskimp, long groupimp, bool maymove)
++/*
++ * Pulling a task whose memory cannot follow it out of the NUMA neighbourhood of
++ * that memory puts every access on a remote link. Keep it there unless its CPU
++ * is contended and no CPU in the neighbourhood is idle to take it instead;
++ * moves within the neighbourhood are left to the usual rules.
++ */
++static bool migrate_strands_memory(struct task_struct *p, struct lb_env *env)
++{
++	int pref = p->numa_preferred_nid;
++
++	if (!static_branch_likely(&sched_numa_balancing) ||
++	    !(env->sd->flags & SD_NUMA) || !p->numa_mem_stuck ||
++	    pref == NUMA_NO_NODE)
++		return false;
++
++	if (!numa_node_nearby(pref, cpu_to_node(env->src_cpu)) ||
++	    numa_node_nearby(pref, cpu_to_node(env->dst_cpu)))
++		return false;
++
++	return env->src_rq->cfs.h_nr_runnable <= 1 ||
++	       numa_nearby_cpu_idle(p, env->src_cpu);
++}
++
+ #else /* !CONFIG_NUMA_BALANCING: */
++static inline bool migrate_strands_memory(struct task_struct *p,
++					  struct lb_env *env)
++{
++	return false;
++}
++
+ static inline long migrate_degrades_locality(struct task_struct *p,
+ 					     struct lb_env *env)
  {
-@@ -3239,6 +3259,11 @@ static bool task_numa_compare(struct task_numa_env *env,
- 	if (!cpumask_test_cpu(env->src_cpu, cur->cpus_ptr))
- 		goto unlock;
- 
-+	/* Nor if the swap would take it away from memory that cannot follow */
-+	if (cur->numa_mem_stuck && cur->numa_preferred_nid != NUMA_NO_NODE &&
-+	    !numa_node_nearby(cur->numa_preferred_nid, env->src_nid))
-+		goto unlock;
+@@ -11298,6 +11344,9 @@ int can_migrate_task(struct task_struct *p, struct lb_env *env)
+ 	 * 3) task is cache cold, or
+ 	 * 4) too many balance attempts have failed.
+ 	 */
++	if (migrate_strands_memory(p, env))
++		return 0;
 +
- 	/*
- 	 * Skip this swap candidate if it is not moving to its preferred
- 	 * node and the best task is.
-@@ -3514,6 +3539,11 @@ static int task_numa_migrate(struct task_struct *p)
- 			if (nid == env.src_nid || nid == p->numa_preferred_nid)
- 				continue;
+ 	if (env->flags & LBF_ACTIVE_LB)
+ 		return !migrate_llc_task_wrong_dst(p, env);
  
-+			/* Keep a task whose memory cannot move near that memory */
-+			if (p->numa_mem_stuck &&
-+			    !numa_node_nearby(p->numa_preferred_nid, nid))
-+				continue;
+@@ -14033,6 +14082,10 @@ static int sched_balance_rq(int this_cpu, struct rq *this_rq,
+ 		if (!cpumask_test_cpu(this_cpu, busiest->curr->cpus_ptr))
+ 			goto out_one_pinned;
+ 
++		/* Nor if can_migrate_task() would refuse to strand its memory */
++		if (migrate_strands_memory(busiest->curr, &env))
++			goto out_one_pinned;
 +
- 			dist = node_distance(env.src_nid, env.dst_nid);
- 			if (sched_numa_topology_type == NUMA_BACKPLANE &&
- 						dist != env.dist) {
+ 		/* Record that we found at least one task that could run on this_cpu */
+ 		env.flags &= ~LBF_ALL_PINNED;
+ 
 
 -- 
 2.43.0
