@@ -1,76 +1,80 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA3A2606A321
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:39:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F14D606A68D
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=WAl0D+FV
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=MzKLljQ8
 Received: by kanga.kvack.org (Postfix)
-	id A147F6B05B2; Sat,  5 Dec 2026 20:39:38 -0500 (EST)
+	id EF8616B05B3; Sat,  5 Dec 2026 20:39:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9C5256B05B3; Sat,  5 Dec 2026 20:39:38 -0500 (EST)
+	id ECE156B05B4; Sat,  5 Dec 2026 20:39:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8B3D46B05B4; Sat,  5 Dec 2026 20:39:38 -0500 (EST)
+	id DE3C26B05B7; Sat,  5 Dec 2026 20:39:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 461526B05B2
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9DC646B05B4
 	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:39:38 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id B25FE1A06EE
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2CBE21C4014
 	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:37 +0000 (UTC)
-X-FDA: 85511851194.25.DD4A7E4
+X-FDA: 85511851194.05.DBB6DA5
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	by imf05.hostedemail.com (Postfix) with ESMTP id B74D3100008
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:35 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=WAl0D+FV;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf05.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com
+	by imf11.hostedemail.com (Postfix) with ESMTP id 150EB40008
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:34 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=MzKLljQ8;
+	spf=pass (imf11.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
+	dmarc=pass (policy=none) header.from=igalia.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796521176;
-	b=66XhxkHusjxIeIh2SYLAn/ikVaJy4a+0X0rsvaSf6nbsRUtn5+MACdNp8Y2sOnxskPgXfe
-	y71ZPpM0+CicDhLZ95BVRapalZcptGTMwBN4axb4p/NiJwMfSMjBfLFAoFiO3AE3jgdJjB
-	YQzNBJgQQ4oSsu99wgfvpSgCC5EnsAA=
+	t=1796521175;
+	b=dHFvRaJZAd3jNs4AXNKvxlUDVpBvocgeX2Fl7n7xyGx3fyGLQZwUcOiOq9p7QzbOwcBcyp
+	7jMfvgiklpUCt1v5ZZJzZh9M0OArKZeayzDmqmShUWpfoifV74aYfi3yH1hYkBie7LBVSo
+	KYXvOYajsDM7vYO/izhv33BAk+sZK9I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796521176;
+	s=arc-20220608; t=1796521175;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3yCWs6X49/+a0KbmNkVtR3nu+9h3uWOtIefR9mIXums=;
-	b=oTpZcJ27iX731LRJrwqokyW81Awin++iTFFIDSOfT0vKWbMWESGtK3snZxCosOZLDZPFe5
-	Gvn8FX3b1CEYTO6RJy+jdYMib5IZ5vyTIU0ElmTwKo3ob5fmtfYrb0uiVQeA6nveJXaO+Q
-	zUJo5B6nVBSj/SWewgjuy0SsT2cdVAw=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=pK6fSUh/bfNCrhVyfI3FmSb0CGQ953mE3YrbZLJq7g0=;
+	b=j1edPW0XmFDnPl6J7hzC4YBR2N8SAsP3DJ3UV6XVVzfpkj07sV/ZcT5QwDXInHumLYPPZw
+	PaPLRLP6qq9h2WcKNMP4Mgf4JJDDNYlv1ZE/t6ZYHn4YQxUBNme3ltnK2EEFjujbuBgZJm
+	6T0TnSJuvS7x+71a+aAYkYlSPuHGoqE=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=WAl0D+FV;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf05.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com
+	imf11.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=MzKLljQ8;
+	spf=pass (imf11.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
+	dmarc=pass (policy=none) header.from=igalia.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=3yCWs6X49/+a0KbmNkVtR3nu+9h3uWOtIefR9mIXums=; t=1796521175; x=2111881175; 
-	b=WAl0D+FVqkH8PNgZMWUQ5+7lvRLEYNIqMOFt7Ykdk2n1+GXJWiFIh0F1ncqEN0lEs86XLYz2SP8
-	oeq2TXbha+bZXeDb1FGR8JgnbjrHDEpQar5cY2IyW1ruxkEkTGz0KiQ/dW5t9SIUehbf6+Cs513+G
-	DUGY+iGAz00YC0oZPHGLf/p9Lzv0B9cCB9dZ62kdj9BNFpjvN5//9XYKvzOChVhwxOweazLXS8mzJ
-	NsxrcG1Teb/aCZ03EIhpU7z4yIpakESiPPYF6p7jYucvPVhQHE+N2aXzu0tL8hrmUygPe3GPaD/M5
-	ExOxkD2BSFKbLaz6MQrlN4xcS0i8AUDPHeVg==;
+	s=20170329; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:From:Reply-To;
+	bh=pK6fSUh/bfNCrhVyfI3FmSb0CGQ953mE3YrbZLJq7g0=; t=1796521174; x=2111881174; 
+	b=MzKLljQ88dN98qCslXLBvXAxxv/yx5O+xytouE3Wj3gHfE/PWiJNgMn/Ym6Dr0xLd839ED0Eadl
+	6lvXFSSC+bfOlaaODsGG2bcgOvi38AqNMvzXtvmLGfqWbiCj/qlsWQk6KIonr1JagzgfPPCI3KFvo
+	nDzp/6Mg4RUgWMZeEaWptW8q9ZFfeSzFN0avkD8V+cacPEeghPGK8KI8r1avn170q9XL79+UdtAsJ
+	e1EesxeAxtcv9j26OnWUdLcEUaONwJ964hTG1TbQC1EA/eT6oR8T4vD1HqL1S4qm2FvifmRLyf7LN
+	0bWY4e8rW3I+CCor3fSJv4xQg7ITihecoYLQ==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xa1Dv-00000002awx-3RUo;
-	Sun, 06 Dec 2026 02:39:32 +0100
+	id 1xa1Dq-00000002awx-2iV7;
+	Sun, 06 Dec 2026 02:39:26 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Sat, 05 Dec 2026 22:39:15 -0300
-Subject: [PATCH v9 1/7] treewide: Get rid of get_task_comm()
+Subject: [PATCH v9 0/7] sched: Add support for long task name
+Date: Sat, 05 Dec 2026 22:39:14 -0300
+Message-Id: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-tonyk-long_name-v9-1-98244983d8b3@igalia.com>
-References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
-In-Reply-To: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23R207DMAwG4FeZck1R7Jx3xXsghJLU2QJbi9pSM
+ U17d9Ih6FB2+SvOFzs+s5GGTCPbbs5soDmPue9KcA8bFve+21GT25IZctRcgW6mvju9N4e+271
+ 2/khNcElI5SlwCazc+hgo5a+r+Pzyk8fP8EZxWpilYp/HqR9O1ydnWOp+dVPpMzS8EREtkvcOC
+ J/yzh+yf4z9kS38jDcAyhrABRCYdGhLh1FWgFgBDVgDogDGWRe0JuudqwC5AubeCLIAkKhN0Rr
+ eIlSAWgGLdwBVAJW8lcJY9JxXgF4BB7wGdAFaw30KCZyMqgLMLQA1YJZPlAREoLT0VAH2DwAu7
+ nRgCxBdKGdlF6j+b+FyuXwDJKnCSYgCAAA=
+X-Change-ID: 20260516-tonyk-long_name-b9f345aeb041
 To: Peter Zijlstra <peterz@infradead.org>, 
  Juri Lelli <juri.lelli@redhat.com>, 
  Vincent Guittot <vincent.guittot@linaro.org>, 
@@ -85,18 +89,18 @@ Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org,
  linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 150EB40008
 X-Rspam-User:
-X-Rspamd-Queue-Id: B74D3100008
-X-Stat-Signature: 49rsty95zzzn8sre1kk9ma3khm93a99r
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796521175-470432
-X-HE-Meta: U2FsdGVkX19NPZdCHCNtsF4cTLM7TxgpJRcylObiJqkWfWvW7xMgI96JUqaboH9ZwBJl48Ia+nq6Wx37sI0eACFT4oIvFsHtSbw4Q29O8XgcBmmAvFoxP4q81kZDJRChw9UFNJkLNnIBt6+VjuLY1ZMb0znQ+zhlBV8ttsux9MhZlDDuzZcuM5aLVcinqDdU3O668bXzgRaS4N1IrAkiASFscdEX7Eg/72kZhLo0R+1KPzqoLeFwNl64KksVCBP8XxbclHPIiihEwX2trQyAKW3quGKd030Tk6B2OX22iR53xnP8qFrLpplX3cK6KfLL9UDh26gYbGYpRDfd8MDdcZj0A9JTkRnm4wyz9uCzTa44aYFvURPZcas2/B3fb7Gfw2WnoOyz2fYjGTTvylH+OPSMLlVdwuZlVWzBsR0/Zx/jYvw4r9q1bLIF2UhG2SJ2PC0akwZflhAkxfHXn6w+gm5TCdYC8iUO3W6Iirfmc+gvdZ/YWsCWmTf3mFgnj7qY7/OtsKh+dCEjR30bn4OegcsmL8WwNIr4270d5hYeYb+BcuS8jqXToW6spRFbIgW0mjqsCPAdY7pWDiXGJCVYpdViqxBmhPfPgKar9jqWZ4AaCLBwGwP0CPHIVKn8Lsoy6W7a/6I8xpAHScVgxMfT1kMP8jr/vZufpmnsyCHIOrT/W1G8KPt0QC0JqQ4TPBTJz95V0pn9YDso+o2a8fSSm6jJoHQEO4mYtCvr82MZIbM25b7y/nr3nfbZxDTTu4ssRFWHF1UUBoKEWQceFIgbc00KQJnA/016h3sSC6x5eLZrocJSBLsYx2pc7HBY4peZGVNvKY1yGlP9xV4jlOsPnl+xMGJzD/3S+Fu5gvYbkhw8ezB4rKB+GLa6kGL4ta2EXLCAuuugvbPw5dW3dbDE8zOGPhX32JY4hyaHk9DTk4k/kNJhjdtXxtwvI6ohfr+zztjVvd7ZQ9I3pg3CviT
- DaitdT8l
- xK4uu2CtLWMC/mzOJZ6noS6IF5P0XejvNlDZ5Z8zEpWwxo4/4Yd/eSsyjqWsbCDUAKkVSLZ0DLEZAKtkVp+E+4tbNl69mq29xDQelh4NRis0monMwNaB5O6Nh8GxwRSaqilOAOg+ZqWJkdxY4/J0+YFxa6v4CntwoNuaBRHeggyKvuJPFvQFpsOiERAHr3IwfBdQ4kFynZoDmQd9okPNST5uQL1NKypgkVFqWeXcsMxcwMccvwl+MMpyQw/9manbMW6Z5m/zNcE7R0OY+X1TqchOXlvdad0imMcdESxLJX86pVkXV4Y/jccsvdXg6BKSnCTuVjO6iPcizKECp+W0Xfh5z2vwWKz/LJ3BGpaUEGx6imEXxr663FRPb4cc90TcFoy1bDhPTI5siCv6HLErhbYdAld4PJZ63Tp42UnUDNGNKQw9N8Ci/K/c7J1pxS+yv3UKqq4N8S/+O/83DUinqO4WQKLms90xulgNdBjFvxESBtFnYS9s3WQEClkxvodO5eKX1qVVPhaajb1mL/hXu4UmsnRpOh+lTfjiOQDGG70JjT4Ic/eYyVCGwlkNiEuV0LvBW1oLHoyj19H91rSXZo1ECiLx68cXOokv8h79Gusvw9vkGD+i4sHPKzkBp8Wmqum+lA7ntahQWQmFKKdylwGgVPsQm5jz/KI4zDl6Tkkjtyo+xLCxXseYUI3WdUQKfUR0LyjNw7OiWXZA=
+X-Stat-Signature: u1jfd3bai5ynbcrp5mbhdax5j6caxurn
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796521174-84899
+X-HE-Meta: U2FsdGVkX19Jh4de+xm2v3f+N3WWw500pc/LUhAYA/Gwe8nyuSMCP1GKvIohLHxNF6c7fH9sIdPTAXjB2tMNOnSmeKcs8MalYKnBDX2fK6VYYjrRpvPJFHJ2bHqIxklpU1Y5A3o5We94Y/0/VeRHPVy4+wfFLmtOP6CXY4bVzjUMTnE+BFto4GtMvDcWTRl49J05wNUk50k42x2iMZ/z4hGzjff7fMvyLIOBYz0d0sm8z0jIWiXHV8vZrwXxQsSPI3o9H9B3tFyy/afHbQwJiJDHmsJNzLZidreY92hdjljIQkYghnA/CDZ2nPmQT51S9rFyXJ6KAA2ENX6kZsa0PPs1C7TFVfIOruMd1MlY6J4jmYUkVQq16qW/dElLFdxAadl/1dTl/qLMiEJYnlrQEyelSJcRf2pFEghY1w5s1zyBdabWovfpZ44GcdYmmuj+B8K2rBX9r0VZ8gG0o9qMlTDQpw5nD787lOJ4L+WzHpLaCxYXdaSXn2PI8cCs2Ez2aMVfkYlloRUZh3yhg2uBekB5P0qB47EizyD2VCXpQkATEnrfEXe15Q9Pny2En/Uam/KfoeDDaODHulHCNmec50RPgYuM1k3Wt1XH6DVJ73QJVjSs3IgrLnCafR4PbyUat6oqU2liUkHEsv6ertMcTlHNT8DAbgt8ukgr7tIiBF8v924gU5lOaH8x9B38mDWLNBAkFMKBQlU87MpkAVVe8UpMhGbOTDV+Drnh/mbM6TLnpjJB1JxosXHNMT1znljdS6cG48Hal3jamc14CeI73d/0W63MqOn7PMFLMM/BlKAlCRfgHJrMjpaI/t4v/dvE1mJLAlYls8T9nQZts5IsfKXmsQo74UE1oeB5couXzj7sPKCJkAar0jd/uQpwnAEqjPVBK+FnMA0qOEP4l1w/rKXxglsquTfPQvEAFrL320nO490qxhlf+RbYTR2lnI/ktDLaN0+pRQANaEmRB4k
+ otpwAEu2
+ FxG3ek9dOlhJXhXa5cDrI2LSpygVNwsqXNcvPO3uYGpTlNYn6zaT6ffVTP4SXuGQdQAVQK+6vRoJpBHSTBn7wv1q2kLFLyeV9yNsBtn10jVZbmiomAp4/hbjzCT/f5/6Lk8RHmi3IgsM86d8Qz3XiWn2MlimAyErpf9w8w7ot6cYghrxNeOjg9sfhKxfsPUBqGCih4UZ/v6amotb/YyTyDQJRIx13ZE4ZdLEdFgoloYKDa2c0qxCItWhG9OULFpAkrob9lnOrwR4VXnlqAttVPvYc2ITeCvX3VzHhESHEZd44tlDLec+EApK7GlREHbnx9sA5d9/5soqDTRpNAJaE6kYeAajhjCafvpUUrTSz4GlVNZVU63RinAC2Xqp1JyhhZ6jj+dqCKt0wV63FFSn8mNtbdH+Tb5VV1wNjOdaP8ovfMQ8HOruoyHapVveBDH/moih3oz/lvx2/07RwbNc6467lAy6WAionbSBOc9UWP81YoYteWeydMLZCHVNJOHxfXrTj1UiiFeD+j/3dDdiG8YF6PnCZcwRDA7AB1l+3W2SyhC6K3HhfMcka6bhfD0yL6wE3LA+05jIrpGMM6ieuprPTXFA/h0uipyIC79tkNMzn4IdyZwLubqD4Vfl4wcopPDPZNYQ3Nni9SfFG6LWLlOx6PZ854QVhX0d3
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,530 +109,163 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit 4cc0473d7754 ("get rid of __get_task_comm()"),
-get_task_comm() does just a redundant check for the buffer size and call
-strscpy_pad(). Replace get_task_comm() calls with strscpy_pad(), that will
-do the right thing if the buffers sizes doesn't match: zero-pad if it's
-bigger, and truncate if it's smaller.
+* Use case
 
-Link: https://lore.kernel.org/lkml/CAHk-=wi5c=_-FBGo_88CowJd_F-Gi6Ud9d=TALm65ReN7YjrMw@mail.gmail.com/
-Signed-off-by: André Almeida <andrealmeid@igalia.com>
+When debugging and tracing complex programs with hundreds of threads, 16 bytes
+long thread names are not enough anymore. cmd_line can show a lot of
+characters, but it's not affected by pthread_setname_np() or
+prctl(PR_SET_NAME), so let's give the same love kthreads got with commit
+6b59808bfe48 ("workqueue: Show the latest workqueue name in 
+/proc/PID/{comm,stat,status}"). This patchset creates a new
+PR_{SET,GET}_EXT_NAME that supports 64 bytes long names.
+
+It also introduces a new function copy_task_comm() that ensures that the string
+is always NUL-terminated despite of mismatching sizes of buffers. We can't just
+use strscpy() because it proved to give some overhead [0] in tracing.
+
+* Patchset
+
+Patch 1, 2 and 3 do some prep work in order to avoid buffer overflows around
+the kernel, now that current->comm is bigger. It also make sure that if
+the destination buffer is smaller than TASK_COMM_EXT_LEN, it will
+be NUL-terminated.
+
+Patch 4 adds a KUnit for the new function copy_task_comm()
+
+Patch 5 sets current->comm length to TASK_COMM_EXT_LEN and take care of
+making sure that current userspace APIs gets only TASK_COMM_LEN.
+
+Patch 6 creates new prctl() to set and get all the TASK_COMM_EXT_LEN bytes.
+
+Patch 7 adapts the existing selftest for this new interface.
+
+* Testing
+
+selftests/prctl/set-process-name.c survives this patchset, and it was extended
+to the new interface. KUnit test was modified to support copy_task_comm().
+
+I ran the same benchmark as at [0], and no significant change was found.
+
+* Changes
+
+Changes in v9:
+- Added preparatory commit to deal with parts with the code that depends on the
+assumption that comm is sized as TASK_COMM_LEN.
+- One corner case of this are strncmp() can could fail if one side of the
+compare was copy[TASK_COMM_LEN] while current->comm[TASK_COMM_EXT_LEN]. To help
+with that, I capped strncmp() to TASK_COMM_LEN - 1
+- Fixed prctl() check for unused arg3, arg4 and arg5.
+- Link to v8: https://patch.msgid.link/20261030-tonyk-long_name-v8-0-c9b030332254@igalia.com
+
+Changes in v8:
+- Rebased on top of 7.4 and collected tags
+- Added a explanation about out of bounds read at patch 4/6.
+- Link to v7: https://patch.msgid.link/20260911-tonyk-long_name-v7-0-34e1ee1564ae@igalia.com
+
+Changes in v7:
+- Fixed build errors (for good): bpf test and security/smack
+- Link to v6: https://patch.msgid.link/20260910-tonyk-long_name-v6-0-d70afbf194c5@igalia.com
+
+Since v6:
+- Fix build error in security/
+- Fix size of comm buffer for i915 and blktrace
+- Fix KUnit test logic
+- Link to v5: https://patch.msgid.link/20260827-tonyk-long_name-v5-0-5fa843782a00@igalia.com
+
+Since v4:
+- Remove copy_task_comm() calls for structs other than struct task_struct
+- copy_task_comm(): Add checks for len > TASK_COMM_LEN and len < 0
+- Link to v4: https://patch.msgid.link/20260717-tonyk-long_name-v4-0-1fedfc870d21@igalia.com
+
+Since v3:
+ - Simplify Get rid of get_task_comm() commit
+ - Simplify copy_task_comm(): just do a memcpy + NUL char at the end
+ - Link to v3: https://patch.msgid.link/20260612-tonyk-long_name-v3-0-7989b66e8a99@igalia.com
+
+Since v2:
+ - Add a custom function copy_task_comm() that uses memcpy when possible and
+ fallback to strscpy(). It always ensures that the string in NUL-terminated
+ - Add KUnit test for the new function
+ - Link to v2: https://patch.msgid.link/20260524-tonyk-long_name-v2-0-332f6bd041c4@igalia.com
+
+Since v1:
+ - Replace new strtostr() with strscpy()
+ - Don't replace memcpy in tools/
+ - Link to v1: https://patch.msgid.link/20260517-tonyk-long_name-v1-0-3c282eaa91e2@igalia.com
+
+[0] https://lore.kernel.org/lkml/20260526190625.3f4aca0a@gandalf.local.home/
+
 ---
-Changes from v1:
- - Fix for security/ipe/audit.c and net/netfilter/nf_tables_api.c
----
+André Almeida (7):
+      treewide: Get rid of get_task_comm()
+      treewide: Replace memcpy(..., current->comm) with copy_task_comm()
+      treewide: Prepare for expanding comm length
+      lib/string_kunit: Add test for copy_task_comm()
+      sched: Extend task command name with TASK_COMM_EXT_LEN
+      prctl: Add support for long user thread names
+      selftests: prctl: Add test for long thread names
+
+ drivers/block/drbd/drbd_main.c                     |  2 +-
  drivers/connector/cn_proc.c                        |  2 +-
  drivers/dma-buf/sw_sync.c                          |  2 +-
  drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_fence.c   |  2 +-
  drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c |  2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c            |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c            |  6 +--
  drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c    |  2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c             |  4 ++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c             |  4 +-
  drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c       |  2 +-
+ .../gpu/drm/i915/display/intel_display_driver.c    |  4 +-
+ drivers/gpu/drm/i915/gem/i915_gem_context.c        |  4 +-
  drivers/gpu/drm/lima/lima_ctx.c                    |  2 +-
+ drivers/gpu/drm/nouveau/nouveau_chan.c             |  2 +-
+ drivers/gpu/drm/nouveau/nouveau_drm.c              |  2 +-
  drivers/gpu/drm/panfrost/panfrost_gem.c            |  2 +-
  drivers/gpu/drm/panthor/panthor_gem.c              |  2 +-
  drivers/gpu/drm/panthor/panthor_sched.c            |  2 +-
+ drivers/gpu/drm/tests/drm_framebuffer_test.c       |  2 +-
  drivers/gpu/drm/virtio/virtgpu_ioctl.c             |  2 +-
  drivers/hwtracing/stm/core.c                       |  2 +-
  drivers/tty/tty_audit.c                            |  2 +-
  fs/binfmt_elf.c                                    |  2 +-
  fs/binfmt_elf_fdpic.c                              |  2 +-
  fs/proc/array.c                                    |  2 +-
- include/linux/sched.h                              | 19 -------------------
- kernel/audit.c                                     |  6 ++++--
- kernel/auditsc.c                                   |  6 ++++--
+ include/linux/coredump.h                           |  2 +-
+ include/linux/sched.h                              | 33 ++++++-------
+ include/linux/tracepoint.h                         |  4 +-
+ include/trace/events/block.h                       | 10 ++--
+ include/trace/events/coredump.h                    |  2 +-
+ include/trace/events/f2fs.h                        |  4 +-
+ include/trace/events/oom.h                         |  2 +-
+ include/trace/events/osnoise.h                     |  2 +-
+ include/trace/events/sched.h                       | 10 ++--
+ include/trace/events/signal.h                      |  2 +-
+ include/trace/events/task.h                        |  4 +-
+ include/uapi/linux/prctl.h                         |  5 ++
+ kernel/audit.c                                     |  6 ++-
+ kernel/auditsc.c                                   |  6 ++-
  kernel/printk/printk.c                             |  2 +-
- kernel/sys.c                                       |  2 +-
+ kernel/sys.c                                       | 27 ++++++++--
+ kernel/trace/blktrace.c                            |  6 ++-
+ kernel/trace/trace_events_filter.c                 |  2 +-
+ lib/tests/string_kunit.c                           | 38 +++++++++++++++
  net/bluetooth/hci_sock.c                           |  2 +-
- net/netfilter/nf_tables_api.c                      |  4 +++-
- security/integrity/integrity_audit.c               |  3 ++-
- security/ipe/audit.c                               |  3 ++-
+ net/ipv6/ndisc.c                                   |  2 +-
+ net/netfilter/nf_tables_api.c                      |  4 +-
+ security/integrity/integrity_audit.c               |  3 +-
+ security/ipe/audit.c                               |  3 +-
  security/landlock/domain.c                         |  2 +-
- security/lsm_audit.c                               |  7 ++++---
- security/smack/smack_access.c                      |  4 ++--
- security/smack/smack_lsm.c                         |  4 +++-
- 31 files changed, 47 insertions(+), 55 deletions(-)
+ security/lsm_audit.c                               |  7 +--
+ security/smack/smack_access.c                      |  4 +-
+ security/smack/smack_lsm.c                         |  4 +-
+ .../selftests/bpf/test_kmods/bpf_testmod-events.h  |  2 +-
+ tools/testing/selftests/prctl/set-process-name.c   | 57 +++++++++++++++++++---
+ 54 files changed, 214 insertions(+), 101 deletions(-)
+---
+base-commit: 1f9c740f15dae336d5dea23faf51e451e7e9f55b
+change-id: 20260516-tonyk-long_name-b9f345aeb041
 
-diff --git a/drivers/connector/cn_proc.c b/drivers/connector/cn_proc.c
-index 0056ab81fbc3..c78243ed3c2a 100644
---- a/drivers/connector/cn_proc.c
-+++ b/drivers/connector/cn_proc.c
-@@ -278,7 +278,7 @@ void proc_comm_connector(struct task_struct *task)
- 	ev->what = PROC_EVENT_COMM;
- 	ev->event_data.comm.process_pid  = task->pid;
- 	ev->event_data.comm.process_tgid = task->tgid;
--	get_task_comm(ev->event_data.comm.comm, task);
-+	strscpy_pad(ev->event_data.comm.comm, task->comm);
- 
- 	memcpy(&msg->id, &cn_proc_event_id, sizeof(msg->id));
- 	msg->ack = 0; /* not used */
-diff --git a/drivers/dma-buf/sw_sync.c b/drivers/dma-buf/sw_sync.c
-index 8df20b0218a9..d501657ad801 100644
---- a/drivers/dma-buf/sw_sync.c
-+++ b/drivers/dma-buf/sw_sync.c
-@@ -312,7 +312,7 @@ static int sw_sync_debugfs_open(struct inode *inode, struct file *file)
- 	struct sync_timeline *obj;
- 	char task_comm[TASK_COMM_LEN];
- 
--	get_task_comm(task_comm, current);
-+	strscpy_pad(task_comm, current->comm);
- 
- 	obj = sync_timeline_create(task_comm);
- 	if (!obj)
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_fence.c
-index 9b10d015671c..2c92bb12c269 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_fence.c
-@@ -73,7 +73,7 @@ struct amdgpu_amdkfd_fence *amdgpu_amdkfd_fence_create(u64 context,
- 	/* This reference gets released in amdkfd_fence_release */
- 	mmgrab(mm);
- 	fence->mm = mm;
--	get_task_comm(fence->timeline_name, current);
-+	strscpy_pad(fence->timeline_name, current->comm);
- 	spin_lock_init(&fence->lock);
- 	fence->context_id = context_id;
- 	dma_fence_init(&fence->base, &amdkfd_fence_ops, &fence->lock,
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-index f8652fd0525d..1700898add72 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-@@ -131,7 +131,7 @@ int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 		return -ENOMEM;
- 
- 	ev_fence->evf_mgr = evf_mgr;
--	get_task_comm(ev_fence->timeline_name, current);
-+	strscpy_pad(ev_fence->timeline_name, current->comm);
- 	spin_lock_init(&ev_fence->lock);
- 	dma_fence_init64(&ev_fence->base, &amdgpu_eviction_fence_ops,
- 			 &ev_fence->lock, evf_mgr->ev_fence_ctx,
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
-index f47fc2135af0..af5d2e939956 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
-@@ -3722,7 +3722,7 @@ int amdgpu_ras_init(struct amdgpu_device *adev)
- 	}
- 
- 	con->init_task_pid = task_pid_nr(current);
--	get_task_comm(con->init_task_comm, current);
-+	strscpy_pad(con->init_task_comm, current->comm);
- 
- 	mutex_init(&con->critical_region_lock);
- 	INIT_LIST_HEAD(&con->critical_region_head);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-index b7cebe392108..70ffe19e34ee 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-@@ -85,7 +85,7 @@ int amdgpu_userq_fence_driver_alloc(struct amdgpu_device *adev,
- 
- 	fence_drv->adev = adev;
- 	fence_drv->context = dma_fence_context_alloc(1);
--	get_task_comm(fence_drv->timeline_name, current);
-+	strscpy_pad(fence_drv->timeline_name, current->comm);
- 
- 	*fence_drv_req = fence_drv;
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index 45f0f6aca754..2315a75e4513 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -2592,10 +2592,10 @@ void amdgpu_vm_set_task_info(struct amdgpu_vm *vm)
- 	}
- 
- 	vm->task_info->task.pid = current->pid;
--	get_task_comm(vm->task_info->task.comm, current);
-+	strscpy_pad(vm->task_info->task.comm, current->comm);
- 
- 	vm->task_info->tgid = current->tgid;
--	get_task_comm(vm->task_info->process_name, current->group_leader);
-+	strscpy_pad(vm->task_info->process_name, current->group_leader->comm);
- }
- 
- /**
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
-index 249f07f30951..d6f32bc44aef 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
-@@ -565,7 +565,7 @@ static int amdgpu_vram_mgr_new(struct ttm_resource_manager *man,
- 	}
- 
- 	vres->task.pid = task_pid_nr(current);
--	get_task_comm(vres->task.comm, current);
-+	strscpy_pad(vres->task.comm, current->comm);
- 	list_add_tail(&vres->vres_node, &mgr->allocated_vres_list);
- 
- 	if (bo->flags & AMDGPU_GEM_CREATE_VRAM_CONTIGUOUS && adjust_dcc_size) {
-diff --git a/drivers/gpu/drm/lima/lima_ctx.c b/drivers/gpu/drm/lima/lima_ctx.c
-index 68ede7a725e2..e8c5c3601bf1 100644
---- a/drivers/gpu/drm/lima/lima_ctx.c
-+++ b/drivers/gpu/drm/lima/lima_ctx.c
-@@ -29,7 +29,7 @@ int lima_ctx_create(struct lima_device *dev, struct lima_ctx_mgr *mgr, u32 *id)
- 		goto err_out0;
- 
- 	ctx->pid = task_pid_nr(current);
--	get_task_comm(ctx->pname, current);
-+	strscpy_pad(ctx->pname, current->comm);
- 
- 	return 0;
- 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_gem.c b/drivers/gpu/drm/panfrost/panfrost_gem.c
-index 518f24549b9d..4ddf95407aed 100644
---- a/drivers/gpu/drm/panfrost/panfrost_gem.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_gem.c
-@@ -48,7 +48,7 @@ static void panfrost_gem_debugfs_bo_add(struct panfrost_device *pfdev,
- 					struct panfrost_gem_object *bo)
- {
- 	bo->debugfs.creator.tgid = current->tgid;
--	get_task_comm(bo->debugfs.creator.process_name, current->group_leader);
-+	strscpy_pad(bo->debugfs.creator.process_name, current->group_leader->comm);
- 
- 	mutex_lock(&pfdev->debugfs.gems_lock);
- 	list_add_tail(&bo->debugfs.node, &pfdev->debugfs.gems_list);
-diff --git a/drivers/gpu/drm/panthor/panthor_gem.c b/drivers/gpu/drm/panthor/panthor_gem.c
-index 22b57ab6f929..a598e077f76a 100644
---- a/drivers/gpu/drm/panthor/panthor_gem.c
-+++ b/drivers/gpu/drm/panthor/panthor_gem.c
-@@ -54,7 +54,7 @@ static void panthor_gem_debugfs_bo_add(struct panthor_gem_object *bo)
- 						    struct panthor_device, base);
- 
- 	bo->debugfs.creator.tgid = current->tgid;
--	get_task_comm(bo->debugfs.creator.process_name, current->group_leader);
-+	strscpy_pad(bo->debugfs.creator.process_name, current->group_leader->comm);
- 
- 	mutex_lock(&ptdev->gems.lock);
- 	list_add_tail(&bo->debugfs.node, &ptdev->gems.node);
-diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
-index a343c5180e01..4954044decd4 100644
---- a/drivers/gpu/drm/panthor/panthor_sched.c
-+++ b/drivers/gpu/drm/panthor/panthor_sched.c
-@@ -3595,7 +3595,7 @@ static void group_init_task_info(struct panthor_group *group)
- 	struct task_struct *task = current->group_leader;
- 
- 	group->task_info.pid = task->pid;
--	get_task_comm(group->task_info.comm, task);
-+	strscpy_pad(group->task_info.comm, task->comm);
- }
- 
- static void add_group_kbo_sizes(struct panthor_device *ptdev,
-diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-index 81e70a12b356..eb486b147461 100644
---- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-@@ -50,7 +50,7 @@ static void virtio_gpu_create_context_locked(struct virtio_gpu_device *vgdev,
- 	} else {
- 		char dbgname[TASK_COMM_LEN];
- 
--		get_task_comm(dbgname, current);
-+		strscpy_pad(dbgname, current->comm);
- 		virtio_gpu_cmd_context_create(vgdev, vfpriv->ctx_id,
- 					      vfpriv->context_init, strlen(dbgname),
- 					      dbgname);
-diff --git a/drivers/hwtracing/stm/core.c b/drivers/hwtracing/stm/core.c
-index f48c6a8a0654..c7715439964e 100644
---- a/drivers/hwtracing/stm/core.c
-+++ b/drivers/hwtracing/stm/core.c
-@@ -634,7 +634,7 @@ static ssize_t stm_char_write(struct file *file, const char __user *buf,
- 		char comm[sizeof(current->comm)];
- 		char *ids[] = { comm, "default", NULL };
- 
--		get_task_comm(comm, current);
-+		strscpy_pad(comm, current->comm);
- 
- 		err = stm_assign_first_policy(stmf->stm, &stmf->output, ids, 1);
- 		/*
-diff --git a/drivers/tty/tty_audit.c b/drivers/tty/tty_audit.c
-index d014af6ab060..d514a81d0a5c 100644
---- a/drivers/tty/tty_audit.c
-+++ b/drivers/tty/tty_audit.c
-@@ -77,7 +77,7 @@ static void tty_audit_log(const char *description, dev_t dev,
- 	audit_log_format(ab, "%s pid=%u uid=%u auid=%u ses=%u major=%d minor=%d comm=",
- 			 description, pid, uid, loginuid, sessionid,
- 			 MAJOR(dev), MINOR(dev));
--	get_task_comm(name, current);
-+	strscpy_pad(name, current->comm);
- 	audit_log_untrustedstring(ab, name);
- 	audit_log_format(ab, " data=");
- 	audit_log_n_hex(ab, data, size);
-diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
-index bf7f8f47548d..cd59409a7975 100644
---- a/fs/binfmt_elf.c
-+++ b/fs/binfmt_elf.c
-@@ -1554,7 +1554,7 @@ static int fill_psinfo(struct elf_prpsinfo *psinfo, struct task_struct *p,
- 	SET_UID(psinfo->pr_uid, from_kuid_munged(cred->user_ns, cred->uid));
- 	SET_GID(psinfo->pr_gid, from_kgid_munged(cred->user_ns, cred->gid));
- 	rcu_read_unlock();
--	get_task_comm(psinfo->pr_fname, p);
-+	strscpy_pad(psinfo->pr_fname, p->comm);
- 
- 	return 0;
- }
-diff --git a/fs/binfmt_elf_fdpic.c b/fs/binfmt_elf_fdpic.c
-index d3872169f55e..9e3ba25e4c8f 100644
---- a/fs/binfmt_elf_fdpic.c
-+++ b/fs/binfmt_elf_fdpic.c
-@@ -1376,7 +1376,7 @@ static int fill_psinfo(struct elf_prpsinfo *psinfo, struct task_struct *p,
- 	SET_UID(psinfo->pr_uid, from_kuid_munged(cred->user_ns, cred->uid));
- 	SET_GID(psinfo->pr_gid, from_kgid_munged(cred->user_ns, cred->gid));
- 	rcu_read_unlock();
--	get_task_comm(psinfo->pr_fname, p);
-+	strscpy_pad(psinfo->pr_fname, p->comm);
- 
- 	return 0;
- }
-diff --git a/fs/proc/array.c b/fs/proc/array.c
-index f6f75d206762..8ebb7cf1a7b0 100644
---- a/fs/proc/array.c
-+++ b/fs/proc/array.c
-@@ -110,7 +110,7 @@ void proc_task_name(struct seq_file *m, struct task_struct *p, bool escape)
- 	else if (p->flags & PF_KTHREAD)
- 		get_kthread_comm(tcomm, sizeof(tcomm), p);
- 	else
--		get_task_comm(tcomm, p);
-+		strscpy_pad(tcomm, p->comm);
- 
- 	if (escape)
- 		seq_escape_str(m, tcomm, ESCAPE_SPACE | ESCAPE_SPECIAL, "\n\\");
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index e4f6323d7855..b02d12880765 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2044,25 +2044,6 @@ extern void __set_task_comm(struct task_struct *tsk, const char *from, bool exec
- 	__set_task_comm(tsk, from, false);		\
- })
- 
--/*
-- * - Why not use task_lock()?
-- *   User space can randomly change their names anyway, so locking for readers
-- *   doesn't make sense. For writers, locking is probably necessary, as a race
-- *   condition could lead to long-term mixed results.
-- *   The strscpy_pad() in __set_task_comm() can ensure that the task comm is
-- *   always NUL-terminated and zero-padded. Therefore the race condition between
-- *   reader and writer is not an issue.
-- *
-- * - BUILD_BUG_ON() can help prevent the buf from being truncated.
-- *   Since the callers don't perform any return value checks, this safeguard is
-- *   necessary.
-- */
--#define get_task_comm(buf, tsk) ({			\
--	BUILD_BUG_ON(sizeof(buf) < TASK_COMM_LEN);	\
--	strscpy_pad(buf, (tsk)->comm);			\
--	buf;						\
--})
--
- static __always_inline void scheduler_ipi(void)
- {
- 	/*
-diff --git a/kernel/audit.c b/kernel/audit.c
-index 631d6d4a23cf..08e9d97f2a82 100644
---- a/kernel/audit.c
-+++ b/kernel/audit.c
-@@ -1667,7 +1667,8 @@ static void audit_log_multicast(int group, const char *op, int err)
- 	audit_put_tty(tty);
- 	audit_log_task_context(ab); /* subj= */
- 	audit_log_format(ab, " comm=");
--	audit_log_untrustedstring(ab, get_task_comm(comm, current));
-+	strscpy_pad(comm, current->comm);
-+	audit_log_untrustedstring(ab, comm);
- 	audit_log_d_path_exe(ab, current->mm); /* exe= */
- 	audit_log_format(ab, " nl-mcgrp=%d op=%s res=%d", group, op, !err);
- 	audit_log_end(ab);
-@@ -2483,7 +2484,8 @@ void audit_log_task_info(struct audit_buffer *ab)
- 			 audit_get_sessionid(current));
- 	audit_put_tty(tty);
- 	audit_log_format(ab, " comm=");
--	audit_log_untrustedstring(ab, get_task_comm(comm, current));
-+	strscpy_pad(comm, current->comm);
-+	audit_log_untrustedstring(ab, comm);
- 	audit_log_d_path_exe(ab, current->mm);
- 	audit_log_task_context(ab);
- }
-diff --git a/kernel/auditsc.c b/kernel/auditsc.c
-index 552ba9f4fb0a..545388e5ac29 100644
---- a/kernel/auditsc.c
-+++ b/kernel/auditsc.c
-@@ -2881,7 +2881,8 @@ void __audit_log_nfcfg(const char *name, u8 af, unsigned int nentries,
- 	audit_log_format(ab, " pid=%u", task_tgid_nr(current));
- 	audit_log_task_context(ab); /* subj= */
- 	audit_log_format(ab, " comm=");
--	audit_log_untrustedstring(ab, get_task_comm(comm, current));
-+	strscpy_pad(comm, current->comm);
-+	audit_log_untrustedstring(ab, comm);
- 	audit_log_end(ab);
- }
- EXPORT_SYMBOL_GPL(__audit_log_nfcfg);
-@@ -2917,7 +2918,8 @@ static void audit_log_task(struct audit_buffer *ab)
- 			 sessionid);
- 	audit_log_task_context(ab);
- 	audit_log_format(ab, " pid=%d comm=", task_tgid_nr(current));
--	audit_log_untrustedstring(ab, get_task_comm(comm, current));
-+	strscpy_pad(comm, current->comm);
-+	audit_log_untrustedstring(ab, comm);
- 	audit_log_d_path_exe(ab, current->mm);
- }
- 
-diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-index 5dbcf8a9909b..64e4dd75d946 100644
---- a/kernel/printk/printk.c
-+++ b/kernel/printk/printk.c
-@@ -2247,7 +2247,7 @@ static u16 printk_sprint(char *text, u16 size, int facility,
- static void printk_store_execution_ctx(struct printk_info *info)
- {
- 	info->caller_id2 = printk_caller_id2();
--	get_task_comm(info->comm, current);
-+	strscpy_pad(info->comm, current->comm);
- }
- 
- static void pmsg_load_execution_ctx(struct printk_message *pmsg,
-diff --git a/kernel/sys.c b/kernel/sys.c
-index 755bfa5ccd92..31eef656dbd6 100644
---- a/kernel/sys.c
-+++ b/kernel/sys.c
-@@ -2612,7 +2612,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
- 		proc_comm_connector(me);
- 		break;
- 	case PR_GET_NAME:
--		get_task_comm(comm, me);
-+		strscpy_pad(comm, me->comm);
- 		if (copy_to_user((char __user *)arg2, comm, sizeof(comm)))
- 			return -EFAULT;
- 		break;
-diff --git a/net/bluetooth/hci_sock.c b/net/bluetooth/hci_sock.c
-index 3da994d1fe65..82b6511c7d01 100644
---- a/net/bluetooth/hci_sock.c
-+++ b/net/bluetooth/hci_sock.c
-@@ -104,7 +104,7 @@ static bool hci_sock_gen_cookie(struct sock *sk)
- 			id = 0xffffffff;
- 
- 		hci_pi(sk)->cookie = id;
--		get_task_comm(hci_pi(sk)->comm, current);
-+		strscpy_pad(hci_pi(sk)->comm, current->comm);
- 		return true;
- 	}
- 
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index b184c739cb67..264fdfe6c666 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -9776,9 +9776,11 @@ static int nf_tables_fill_gen_info(struct sk_buff *skb, struct net *net,
- 	if (!nlh)
- 		goto nla_put_failure;
- 
-+	strscpy_pad(buf, current->comm);
-+
- 	if (nla_put_be32(skb, NFTA_GEN_ID, htonl(nft_base_seq(net))) ||
- 	    nla_put_be32(skb, NFTA_GEN_PROC_PID, htonl(task_pid_nr(current))) ||
--	    nla_put_string(skb, NFTA_GEN_PROC_NAME, get_task_comm(buf, current)))
-+	    nla_put_string(skb, NFTA_GEN_PROC_NAME, buf))
- 		goto nla_put_failure;
- 
- 	nlmsg_end(skb, nlh);
-diff --git a/security/integrity/integrity_audit.c b/security/integrity/integrity_audit.c
-index 22106aaeb0df..27b125e09974 100644
---- a/security/integrity/integrity_audit.c
-+++ b/security/integrity/integrity_audit.c
-@@ -46,7 +46,8 @@ void integrity_audit_msg(int audit_msgno, struct inode *inode,
- 			 audit_get_sessionid(current));
- 	audit_log_task_context(ab);
- 	audit_log_format(ab, " op=%s cause=%s comm=", op, cause);
--	audit_log_untrustedstring(ab, get_task_comm(name, current));
-+	strscpy_pad(name, current->comm);
-+	audit_log_untrustedstring(ab, name);
- 	if (fname) {
- 		audit_log_format(ab, " name=");
- 		audit_log_untrustedstring(ab, fname);
-diff --git a/security/ipe/audit.c b/security/ipe/audit.c
-index b6f8fb54085a..0d5c683b3d61 100644
---- a/security/ipe/audit.c
-+++ b/security/ipe/audit.c
-@@ -145,7 +145,8 @@ void ipe_audit_match(const struct ipe_eval_ctx *const ctx,
- 	audit_log_format(ab, "ipe_op=%s ipe_hook=%s enforcing=%d pid=%d comm=",
- 			 op, audit_hook_names[ctx->hook], READ_ONCE(enforce),
- 			 task_tgid_nr(current));
--	audit_log_untrustedstring(ab, get_task_comm(comm, current));
-+	strscpy_pad(comm, current->comm);
-+	audit_log_untrustedstring(ab, comm);
- 
- 	if (ctx->file) {
- 		audit_log_d_path(ab, " path=", &ctx->file->f_path);
-diff --git a/security/landlock/domain.c b/security/landlock/domain.c
-index 71756c68d08e..019a8be3eaba 100644
---- a/security/landlock/domain.c
-+++ b/security/landlock/domain.c
-@@ -564,7 +564,7 @@ static struct landlock_details *get_current_details(void)
- 	memcpy(details->exe_path, path_str, path_size);
- 	details->pid = get_pid(task_tgid(current));
- 	details->uid = from_kuid(&init_user_ns, current_uid());
--	get_task_comm(details->comm, current);
-+	strscpy_pad(details->comm, current->comm);
- 	return details;
- }
- 
-diff --git a/security/lsm_audit.c b/security/lsm_audit.c
-index 955b2e7b2c8e..8f8c29e8c03d 100644
---- a/security/lsm_audit.c
-+++ b/security/lsm_audit.c
-@@ -276,8 +276,8 @@ void audit_log_lsm_data(struct audit_buffer *ab,
- 			if (pid) {
- 				char tskcomm[sizeof(tsk->comm)];
- 				audit_log_format(ab, " opid=%d ocomm=", pid);
--				audit_log_untrustedstring(ab,
--				    get_task_comm(tskcomm, tsk));
-+				strscpy_pad(tskcomm, tsk->comm);
-+				audit_log_untrustedstring(ab, tskcomm);
- 			}
- 		}
- 		break;
-@@ -421,7 +421,8 @@ static void dump_common_audit_data(struct audit_buffer *ab,
- 	char comm[sizeof(current->comm)];
- 
- 	audit_log_format(ab, " pid=%d comm=", task_tgid_nr(current));
--	audit_log_untrustedstring(ab, get_task_comm(comm, current));
-+	strscpy_pad(comm, current->comm);
-+	audit_log_untrustedstring(ab, comm);
- 	audit_log_lsm_data(ab, a);
- }
- 
-diff --git a/security/smack/smack_access.c b/security/smack/smack_access.c
-index fb85356266e5..0e7b2edcc3d6 100644
---- a/security/smack/smack_access.c
-+++ b/security/smack/smack_access.c
-@@ -335,10 +335,10 @@ static void smack_log_callback(struct audit_buffer *ab, void *a)
- 	if (sad->subj_tsk) {
- 		char comm[TASK_COMM_LEN];
- 
-+		strscpy_pad(comm, sad->subj_tsk->comm);
- 		audit_log_format(ab, " subj_pid=%d subj_comm=",
- 			task_tgid_nr(sad->subj_tsk));
--		audit_log_untrustedstring(ab,
--			get_task_comm(comm, sad->subj_tsk));
-+		audit_log_untrustedstring(ab, comm);
- 	}
- }
- 
-diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
-index 3a4a33568297..9c6d51318f94 100644
---- a/security/smack/smack_lsm.c
-+++ b/security/smack/smack_lsm.c
-@@ -138,6 +138,8 @@ smk_bu_tsk_to_obj(struct task_struct *tsk, const struct task_smack *tsp,
- 	char acc[SMK_NUM_ACCESS_TYPE + 1];
- 	char comm[TASK_COMM_LEN];
- 
-+	strscpy_pad(comm, tsk->comm);
-+
- 	if (rc <= 0)
- 		return rc;
- 	if (rc > SMACK_UNCONFINED_OBJECT)
-@@ -147,7 +149,7 @@ smk_bu_tsk_to_obj(struct task_struct *tsk, const struct task_smack *tsp,
- 
- 	pr_info("Smack %s: (%s %s %s) %s %s\n", smk_bu_mess[rc],
- 		smk_of_task(tsp)->smk_known, oskp->smk_known,
--		acc, get_task_comm(comm, tsk), note);
-+		acc, comm, note);
- 	return 0;
- #else
- 	return rc;
-
--- 
-2.56.1
+Best regards,
+--  
+André Almeida <andrealmeid@igalia.com>
 
 
