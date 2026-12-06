@@ -1,146 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88362606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 21:08:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56EE9606A32F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 21:25:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4HiLM/+
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y/hqysQl
 Received: by kanga.kvack.org (Postfix)
-	id EBB1A6B05C5; Sun,  6 Dec 2026 16:08:56 -0500 (EST)
+	id 36FF76B05B2; Sun,  6 Dec 2026 16:25:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E92AD6B05C7; Sun,  6 Dec 2026 16:08:56 -0500 (EST)
+	id 320516B05B3; Sun,  6 Dec 2026 16:25:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D81C66B05C9; Sun,  6 Dec 2026 16:08:56 -0500 (EST)
+	id 237326B05B4; Sun,  6 Dec 2026 16:25:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A5CEF6B05C5
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:08:56 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 1A463A0830
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:08:56 +0000 (UTC)
-X-FDA: 85514797872.04.3706B14
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 372F9A000B
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:08:54 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="F4HiLM/+";
-	spf=pass (imf25.hostedemail.com: domain of thomas.andersson@gmail.com designates 209.85.221.42 as permitted sender) smtp.mailfrom=thomas.andersson@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796591334;
-	b=0tLf6eIzqtUd8np6ZWgP1kCcT/FGtaLvVYpZbwdYylAy3EdknD3dAp+vwNpeDvXMMokj1w
-	BKD8OaHKGa6z07kM42obBC+Zl4rqM0ILG2yYS6BRxfGBCks6dDk22z4SgDiPQ8TNd2REHg
-	AQz+s6zEafp/YQtB+bKIt70ODYznCuY=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796591334;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id EA5346B05B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:25:42 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5E74F1A06F4
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:25:42 +0000 (UTC)
+X-FDA: 85514840124.22.4957A04
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 68A5AC0019
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:25:40 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b="Y/hqysQl";
+	dmarc=none;
+	spf=pass (imf10.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796592340;
+	b=r5USKO0K5r31VvpEFOoWLiVMdqOvczLs2yWRTPi94KkJ1OjCPQxVsHJepS/8biBeZVzp7G
+	9rYpyM0B7/aetxnavtg+yRD8A4KVlJ86atiU+ehhEJncW0tyJPVZaUkL9KFrD4+QZOsgA+
+	c/oaTXU29aky9aSUoyAJrxAF21bhlXc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796592340;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SW1pp9KGJqppumQ9qeVLNfyFNbcSrycV0nrvqLRhDDI=;
-	b=uAI8tVkGKa1/pdyx0zAnOSxobnYdVcXe34K8wZhRDyAzszyMKVOZazllzdiCSPSmXFi2OL
-	ydcnTluqOH0nUANaPSUtdYDFyTqagWZCY5m/9Tq/NB9n5Ii47UURedXkWBYEEeUyPnk3PX
-	ST6lAslAqRJDnbdGnG/SQ1GapwN1OEM=
-ARC-Authentication-Results: i=2;
-	imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="F4HiLM/+";
-	spf=pass (imf25.hostedemail.com: domain of thomas.andersson@gmail.com designates 209.85.221.42 as permitted sender) smtp.mailfrom=thomas.andersson@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a358881793so1490355f8f.0
-        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 13:08:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796591333; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hfmK4+JHJMDcaTfDSJw0+RWpD0xXih/3embN0OrMeq5DfSXWTn6ezBbdd0YD6jiMHy
-         tH88a1d5Y3u8hnxg0vJtNRnKHj46fJ/6u8HbBq01foQyvVh9xdTdl/1tfweR+sjTEZd2
-         rryytbasp3Kl9laURQLP2W2XZ6kxkxCAuPhr36FON+C+xVzAwh/Qaj0HjCq1mkaOweYk
-         xZLWZJRoN8Fb5oqBJrz+YA1//oe8TX70nxzF4bwWrrgW2OmfJZxUwoPvq5SqMDWrTf/C
-         67DlJdR3bO17wzoZlKhfjdBxRaBMvcereqeS647UqathM8d43T/HwupqRVFOmCmKvrXc
-         EptA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=SW1pp9KGJqppumQ9qeVLNfyFNbcSrycV0nrvqLRhDDI=;
-        fh=3OYjAq0QjslLtYeeezzHmfIJn/q4V4B7j/NOMgGTS6I=;
-        b=h64zhRDcXUa9U5Du0pDJKQN0Uednlfs9vY4IdTYVMpsX50VhJ5rDrPThYPqADxYQHw
-         Wwm3KhqcbGolINusoNPQgA9UQ+GSUlTMNNT4e39TuRZ3ppaKcDMdCJDC7116S6xKmdz7
-         rjNgpTzqWOeoicE/jV4rhP7LpAaZg9jJ0ByS6LmqIbqDIhB+xK0js0rNyMh0rh/Gvloo
-         7XgCOAeprdCN7J6S+210Ua09erqW6cf+YCafVby54Dv8/YbCMbG4tvVuRvbzD2CEJ6na
-         UQ6hdwklp0JbQ5FEZANhsubIq0LDvYei/qAH0uG1jWWHcC2kJZAEtTEvbm5or0DyABbO
-         WF8w==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
+	b=v+vX5gIJGen6tB1cB83S87AwK7EgrjQWiowvfAhZidHYZylW7bkjVHWAn9ZfkBCt6yDmS9
+	BBFWnZ+oTI3C9nqonw13qaMFVkbohr72rmy29B7NnzF0G0R4vxCDK4CwkgmWS4GS8C6N2R
+	D2Nwcf1f6KvtvSrPyr82Q3jldBdSHz0=
+ARC-Authentication-Results: i=1;
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b="Y/hqysQl";
+	dmarc=none;
+	spf=pass (imf10.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 46D2443DC7;
+	Sun,  6 Dec 2026 21:25:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6E81F0092B;
+	Sun,  6 Dec 2026 21:25:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796591333; x=1797196133; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SW1pp9KGJqppumQ9qeVLNfyFNbcSrycV0nrvqLRhDDI=;
-        b=F4HiLM/+AAOihi8QhNNlsV4iYstwnyVKlCgTe9dwVFvN0rJmo3Q4ftnkCIHZwYLGGN
-         GQ3YT4tn/XbNG+CIAIYaxbYyY2yn2DZp/QuS2nYmVEb9ZxCAfS1dwJMi/KjCtksKbB9j
-         aPPDu4i6IDGwEjX1f/pHkORR6KDoocAm40Y+5xO0n5fmTvxL1pk1FZeprGqsEhz+NyWm
-         7iz5iTG8j/WbP2/BGO/onz4eiwkPzcVYAfe0fyZyZyNs+eQvAl1GZmSpeRY+vBYPXzdK
-         7nzOYQhx7Q58Sff2/guInoZnWOs1240SVwL7e4R03RsF8uTHNADLngaNz9NA/cT1TP2C
-         vJ4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796591333; x=1797196133;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SW1pp9KGJqppumQ9qeVLNfyFNbcSrycV0nrvqLRhDDI=;
-        b=077/oAK23Aq1GBC4gTY7Bdags1G9+49pcisrkIA9OrjKauvLWwRMmkNE3SAlOWXo/+
-         MTg+CaxZw0qwoKHzPC2LmYxbkM34q4VjfjI5VuxwkBtY4aA5RIe4zksQGQjeaFPCDoVd
-         3jKEPtxlTh6xl/sF8XOWOM90H/TOX2AbEh+FKp5Ad1FEL76OlAV1HbkeP5AM1q4xdLqn
-         G+6zvJ0+pLXIaL6wnAPMwgQ5ARCwF1ICAdjalzPJBiguwVfBU7UGDN3Ed3Ze4joZYnuT
-         tNrAGHFP+mvXSHIuIrIUM2Zv6IHGeRNqsfNTYf2mWDgxCIJKcj2Dbe5IjZ4RyM4mxE9C
-         FKUQ==
-X-Gm-Message-State: AB4q+uHCh3jSFTWH8+uaWapdCSvaDEhM3XDoPLfeK7aEBtFsQktrNssH
-	L/ZJVP5tS6O2+2qKepADAYuk/81tY7bcZah53cx/DT4GqEn8ysprTnX5heuZ4kenSNYsln5lMo3
-	wlCYM88BgBmQCDg7SmIJl81BGGhd9swo=
-X-Gm-Gg: AZFdTZdAzC+gC+kye+l9y2MxRIO1HBNiiy5c+VrJzSXaplABAEd7DoMF1U5oCw97WeY
-	E8YjFz5+19h13zyF+Sw8ABoEM6pdNWEp6b5T/gZs5THJV9rT9z7/+JHBen03ZpJt2J/Q8gwZq8I
-	kDrlH+rA6f/bFD+LBSr65aAPZeSEfX84uWZAUZUNHTsH7AcUa7Dq//SRKv2BMTw3J2E9BTod/wB
-	PEcVxifJOnTRmShzOnkGGwBJ1rz/GUP4CgdG7w00HcBodbPtjp+aZkWaX4wuJMKgWisjoW4LciL
-	wmohG4A6d1G/WzwfUXcIM+fXs2/ufGhidpioBHnn/9QCTvl8xk9lM21+HzY1EY62RfMhl+oQKtO
-	xw4XqGRDNs5LjceOox4oD8ZP0jQ3yEach9pFfjgebB9P0pil2C5yamyJzA/u/pp022LI3ptv3VI
-	LuTgjn8D4P8NsFRXv65jfY1jANwezofDML+cpbctQ6kZvhWkzTTFqZm2OV/TBAT1u63igdo9FhU
-	sCH8vVXUF5C3kEoGBL5e5ON4K0o004u/unS40LkFH9pOVUgWF8w0L5SoqBptYH99iXdPEb2WOhW
-	qPDp5lmxGCC7DTBjxqXfjMyeqiIIFInvWk4qO0oqen+oaO4YxpawHQ==
-X-Received: by 2002:a05:6000:2907:b0:4aa:8da8:4bbc with SMTP id
- ffacd0b85a97d-4d1eae45516mr17440610f8f.36.1796591332326; Sun, 06 Dec 2026
- 13:08:52 -0800 (PST)
+	d=linux-foundation.org; s=korg; t=1796592339;
+	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Y/hqysQlalwh6ED8EeceQvd6aybBSR1okQ0T5uoSF0bkeNAr4QsXbBkNPbrkQpv9l
+	 EM6yvsEU3uy86ci4XrFqzzDXnk9fC/3OPppUXMVV/+qZaHu5r6pylyD1r7Pb/69561
+	 4OHzqCTsZWbuJ0buPQM1tcf2oJyoap5Z/ALh2Zyk=
+Date: Sun, 6 Dec 2026 13:25:38 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Cc: "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes
+ <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
+ <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
+ <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
+ <mhocko@suse.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, ts930@dgu.ac.kr, alx@kernel.org,
+ linux-api@vger.kernel.org, linux-man@vger.kernel.org
+Subject: Re: [PATCH RESEND 0/3] mm/mlock: make zero length requests a no-op
+ and reject wrapping ranges
+Message-Id: <20261206132538.f1ff239bcab8e3350ac358e0@linux-foundation.org>
+In-Reply-To: <20261102074412.189554-1-azpijr@gmail.com>
+References: <20261102074412.189554-1-azpijr@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <CAD56fSa87xY6E7edYkSMjLh8Z_5Y-PYpjapjNTGyp8cfTecPNg@mail.gmail.com>
- <CAGsJ_4zQ81jsZwAjZWNrv1rCwusK5f+qrUZ1PM8Po_9HDHO9EQ@mail.gmail.com>
-In-Reply-To: <CAGsJ_4zQ81jsZwAjZWNrv1rCwusK5f+qrUZ1PM8Po_9HDHO9EQ@mail.gmail.com>
-From: Thomas Andersson <thomas.andersson@gmail.com>
-Date: Sun, 6 Dec 2026 22:08:36 +0100
-X-Gm-Features: Aa3M54pL56J24oycweTAREWSb3Yp6vs2NPsYe_NndgCgBRzKZwvaRDkrPqYuo5A
-Message-ID: <CAD56fSYSj6L-hWuDFBP4S7qzUu0W7TBJbZaLYiCpvWRnX+km4g@mail.gmail.com>
-Subject: Re: [REPORT] 7.3: kswapd marks the node hopeless within ~1 s under
- MGLRU with ~45 GB of inactive file cache; classic LRU does not
-To: Barry Song <baohua@kernel.org>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 9srdy3uwf99otmxqpe134p4wqmtnxfof
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 372F9A000B
-X-Stat-Signature: tpxrs67c3tdikf7zjgoayo9b4fscjktb
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796591334-381286
-X-HE-Meta: U2FsdGVkX1/jJx44f3cuJYh0VIEzZVjB3lo6spY3CYkHytpwN0UFx69vY0qHVvUdneAeRt5CY4n7Adordjg2OF7v0o4O3z4xn9aWK7lys61cdMX7ZBKUxEpDLhiYtKK2v7Nmyqlxpni8OqLCJauH9qGPlpTZKqBm+s845yW0e91QTbVB2xzrf+zim5t2kyyqsnMXQAw5fuv338MB90rDVxtkFG33QJJ5Q9Eatayd3t+Y+AYXUKs7xnqKXAMjhMrYAsqMs+csv3yqbe/7WVoZTFAjNPh31hiu9z4KKXErt1LqfCzInNU7LjAwwdJ3vxKVt397OFLlTMsnTzVRqnfSBnDAOD0VoGGmyPLmtHktHtdht09TeqHyrz6IIAWv8gEbXlw6NqbWTm4W+/FI+3pEC1exynyejB9MsajzQSxIXaUevgERurcRoBlgBMkqQ9DR0K8funxGFHMWyBdDU7tzgxd62SNH2FsRkvb2/5SFXi5PYMkAezoxITxtUR5QwcJ6BEzvT4VrsS64ncH0uB0Ft9ZpZr/hsrzQNq700YrYi0QzGWMyk+m9tlXkm0j2GCCiAed0SntLkjHeT7SIu4kVY6mBgdAwoDfUoR5FNayLE8rKJ5dCmsRYWz9lJ4CJlFTimdeAwMh6VmT8ixrpZ+n27gGLD3xvwasDTMadbmFtJWKllXLe1qWXeDk62sNwj+dQdqY3IqA68KDyJfZo3FKkUdmwFfAipUZd2v5lsJyOqsKzHNDF1TMfnNIHa84XJw6eaDTBqlMP6Wld0lvAJpaiglv2RQkQglLLal+XRG1JGcOCV7dnsyryXzPYHmHv7LakQ6a9OkcGNfkeoBUhtJhX9gtOJ9jbWE+Stdd4mLNJZb9sjTJUcIGLcbVtPwJ0bnBdeDLfsDYTxRhWBKSqUWyNzwXKr99sBU5Dl1ArWQe6miYJFWcIxCjucPKjxE7PxdaJ5qwKwQueRE/gmTbOGdz
- rVSzfP2B
- mbCdR22qJJBg19RL+FU85aepDNmjuZgPfuCGdeYQNptIlFf8WxVvNLvj5DM4HRb1ZvsjT+K7Z5i0M9TKjl61X25g040rxteDLzqXrzj8cUeyeCdQ21UTzv5I8OLo2CARbQ2chR182dGKc9vknhDIk/0gFMUsPDzMR1nECOmnKJAZ+3iZ7U3h+bg5uP/u9RMCLloUD8WrRve0KfNeIqoKEtKKz0bqOoyCXSIaB3M9aEnQeMQSWt7g1OrEKJTpUIT7VPcYalkICrG+H7+yFoC6wVEWXUf5CwEnby2qNV5i1Us66Te1G6HtWO4g2ywul4MMLRmGdpq64cKyjtSwHs1y+DvvQ2ZjBI0wAO+MbNm9IgZXydkPJFbYZp3N08zDZKvg7CKqPFshrCE6Eb34LCGu4jLVNkCyIsODTvrEqiLBF6WYIQuIJ1CChS801O1sbEzdb3Zejw9V6CPbWl4ZyoeG9A0p1RsnpnXOXd2mWzejUn+gDPl7Roip9p7u2YwUo514XWq+rC9EHDptQIbJOQ4k1ppqJhvo1VO/2/GEHvdDHuyTQU30n7KmLidHQukWBLyCbn+3ORZ7DnC/5cE7ZCrkOL70MDbuNiDcLhn6jOK4u6NJOrE62hiCOhal9pZNiPsB/P49CbK8LGKDwNosI+jye7OFTDw==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 68A5AC0019
+X-HE-Tag: 1796592340-189739
+X-HE-Meta: U2FsdGVkX18mCgU+6reCUpjAk+j3mlAMF6WWYsjr4HRg4jMoKVwBX2LD4IA7Aooy+BMlUapGYk6xnf5/14lNInOIfH5BdoCRMIuT9lNuuCg/s85uTllotf5wyPCO8t27iULls+WgCLE/YdnU41kJxoqzJGFOlFtyy/lvK8dMzJfOtbdPJE6la8FzHp32dvekJcgq8BWHSj0w6eSnpbopfoBHpOk8/KjTEMPzeGf72XRZIpEGD3SI7iaAay/7bVp8bk1O9T7peZAix1rev7+Ig96JPKquT9BvlwoTGIINY4iUnlBZQvCzpy5ViDm2YHsR22toFayEqAqrlVrQzzxBRXvWF44+bOnvjsfch5HdwaVZCwGXgThqAOQ50pqUfBtMWmkNQ/yhscvW0ntNHh7r0ptxewF0SkDAPX9+SYBVnYLBcLCkFthHBJ7M2t6xHhe7oHKsCWFnPzRUktmt6UyElxiqD1Mx+EYHnAkDFYpy2bD2I8vYM0eEhawmDN6RYpg0eqK5GX8jXY1/NNCttjdrIWXNJyi4rkBTG8+65/7+cWNj0UcibSmkvuLCKgaFmY1qZZeEuQRu0exElRbZgqzqarfpRfy3Hs6DB+cdkhqaQnk4OJ7FeVDG5w6WT03q3HOTMpWslVmyjI80mdJpQ0VRWsf7dz0axh4p2V0drKM0/WYCSTlLb9mc3Kmt6RfMz+ikDVDsc8KBsV+PX5rGrTdBGQ0vsOwD87OVIe1UdEuEe/PJ9sCj6U1cGsQjwzC9b3jM6rYv8qY7732mGtank9cGFLcGbBSdm+DcKfx1SS9DrsPrx4VUSt3CtRjoSvAT29eFR5Fi2MtiTfI6GKeHbMu3CL2Q2yFKvzyQcdCvpPqgSUkgWCq8XXXonA4RV98GyG0sZ5Tr/ioLXI+0B5Y0sd8timbl/KOU3WpK84sFqEYJvI2ViL4Lw7qRc6a7IjYiPuYYduyHzaGKqmledWDxq14
+ NhLTetTh
+ S9qhYm60PjjU10hWFp48wFixacYaRpAG5YXYOtq8YO7AOFyDjI4Tm+Q1+qluSZi1k52T+6MMXazgEtG9hr5fFYGV1UKb6p2SgvkTrOLPRLuBnj0VTIqr94cfGIiJixHGmW6EblqOCEq/9apPKujdmL9dUAOJuEH6iKkccnhLWOMz/Ck/AWcx+Fv4UFTUuSRhNFYD+S1tXS8YuiN9YnR2vnBAijLenINIoGCYBm4aDm2VaV+XranW1KbNRNjtCpKhpO53vq5gbvQ9ZWT5qES/o6OGAX3rcK8e3XLZz5R6qA+j+HIM/ROVOLdp7Sp4dRKfi3XfPvFrIiN3JAs5WKsqYRwz1PwBwQHyh6idhzrCmGwHdgUiqgm8GFBlF16wC0TraOuiqZRDdwR8VIl2FMVnrdNu+QJSXPH0asK4CXd4E2um7YVGIqbVY3MU6qIGwrZ/GTgV4PLcJ5FgZVjXU75gVNgIsA4ntFn2Hh6m+d1qGzPN+bB8+Sm4zG4d9A2EGmhK29iV1tlMPwx9SWu0l5yVL6jNf1DaDz+1xe9U89Y/5gUWmCMKGkaGKh5BA8awG9EWWU81HdWUpiN9xkaI+R19UBzUIL5XaG6In22aUZl04VGWYXrzMxSq3be2JJWC0gxfU6fLptrMSg9uWqB0zEKpy2P6zbTg5szcbttIyOZd5qINW404lRnMreqEQoQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,89 +99,256 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Barry,
+On Mon,  2 Nov 2026 08:43:58 +0100 "Jose A. Perez de Azpillaga" <azpijr@gmail.com> wrote:
 
-Thanks for looking at this so quickly.
+> Follow-up to Park Tae-sun's patch [1], which was dropped. David asked
+> which of the cases it raised can actually be triggered, and for selftests
+> that show them. Two can.
+> 
+> Patch 1 makes a zero length mlock()/munlock() a no-op before the address
+> is rounded. Today mlock(addr + 5, 0) locks a page and munlock(addr + 5, 0)
+> unlocks one.
+> 
+> Patch 2 rejects ranges where start + len overflows, or where the end
+> overflows when rounded to a page. Today these get a silent success, act
+> on a single page, or get -ENOMEM/-EINVAL depending on CAP_IPC_LOCK.
+> 
+> Patch 3 adds both cases to mlock2-tests.
+> 
+> I could not find the commit that introduced either behaviour in the git
+> history. Both are already present in the earliest history I could find,
+> so they may predate the imported git history. There is therefore no
+> commit to use for a Fixes tag. I have not added Cc: stable since these
+> changes intentionally alter UAPI-visible behaviour.
+> 
+> The mlock-random-test failure CI reported on [1] came from that patch,
+> not the test: it assigned 0 to do_mlock()'s error, which has to stay
+> -ENOMEM for the over-limit case, so mlock() over RLIMIT_MEMLOCK without
+> CAP_IPC_LOCK returned 0 without locking anything. With [1] applied the
+> test fails 40 runs out of 40; with error set back to -ENOMEM after the
+> check_mlock_range() call it passes all 40, as it does with this series.
 
-Two corrections to my report first:
+Thanks.  A/B tested and all looks good.
 
-- 15da1e4978dd is in 7.3.y as 269a9370df2c (since 7.3.4), so our
-  7.3.6 already had it when kswapd failed. That rules it out, as you
-  said.
-- I implied the problem started with 7.3. MGLRU folio reparenting
-  (f304652609ea) has been there since 7.1. We ran 7.2.15 for a month
-  on the same workload and did not notice stalls, but we never traced
-  kswapd on it. The same distribution update that brought 7.3.6 also
-  moved vfs_cache_pressure from 50 to 100. So 7.2 against 7.3 is not
-  a clean comparison.
+: Before the series, unaligned zero-length mlock() and mlock2() locked a
+: page, zero-length munlock() unlocked one, and wrapping ranges could
+: succeed or affect a page.  With the series applied, zero-length calls
+: left VmLck unchanged and wrapping ranges returned EINVAL without
+: changing VmLck.  The native mlock2-tests passed 31/31.  Additional
+: checks of page boundaries, RLIMIT_MEMLOCK, privileges, overlapping
+: mappings, concurrent unmap and replacement, and the new overflow error
+: paths found no kernel warning or incorrect locked-page accounting.
 
-We do not carry zhaoyang's patch. 9436a736a148 is not in any 7.3.y
-release yet.
+I'll append the fixup which we dicussed.
 
-On reparenting: memcgs go offline here all the time. In the current
-boot (about 10 hours) systemd removed about 1,100 Docker container
-scopes, about 1,600 short system services and about 1,100 user units.
-That is roughly 380 memcgs an hour. Many are nested two deep. Each CLI
-agent's processes run in a scope inside a per-session slice, and that
-slice is removed when the session ends: a child goes offline, and soon
-after its parent does too. Batch jobs run as transient units under one
-long-lived slice. As far as I can tell, that is the
-second-offline case 9436a736a148 describes. We have
-CONFIG_LIST_HARDENED and CONFIG_BUG_ON_DATA_CORRUPTION enabled and have
-seen no list corruption reports. That would not catch the generation
-mismatch alone, though.
+Below that is a fix for another 32-on-64 compat thing I hit.  Please
+check.
 
-For the rerun I plan to use kprobes on the stock kernel, so no rebuild
-is needed. This bpftrace script loads on our 7.3.6 (dry run):
+Seems that 5 or 6 selftests are needing to find out "am I a compat
+process".  And a few more should do this but forgot.  So a general
+selftest-wide is_compat_task() is needed.  This one which uses
+/sys/kernel/address_bits seems a pretty good way of doing that.
 
-  kprobe:try_to_shrink_lruvec /comm == "kswapd0"/ {
-    $lv = (struct lruvec *)arg0;
-    $pn = (struct mem_cgroup_per_node *)((uint64)$lv -
-          offsetof(struct mem_cgroup_per_node, lruvec));
-    $sc = (struct scan_control *)arg1;
-    @lv[tid] = $lv; @sc[tid] = $sc; @id[tid] = $pn->memcg->css.id;
-    @r0[tid] = $sc->nr_reclaimed; @s0[tid] = $sc->nr_scanned;
-  }
-  kretprobe:try_to_shrink_lruvec /@lv[tid]/ {
-    $lv = (struct lruvec *)@lv[tid];
-    $sc = (struct scan_control *)@sc[tid];
-    printf("%llu SHRINK memcg=%d max_seq=%lu min_anon=%lu "
-           "min_file=%lu scanned=%lu reclaimed=%lu ret=%d\n",
-      nsecs, @id[tid], $lv->lrugen.max_seq, $lv->lrugen.min_seq[0],
-      $lv->lrugen.min_seq[1], $sc->nr_scanned - @s0[tid],
-      $sc->nr_reclaimed - @r0[tid], retval);
-    delete(@lv[tid]); delete(@sc[tid]); delete(@id[tid]);
-    delete(@r0[tid]); delete(@s0[tid]);
-  }
-  kprobe:lru_gen_reparent_memcg {
-    printf("%llu REPARENT child=%d parent=%d\n", nsecs,
-      ((struct mem_cgroup *)arg0)->css.id,
-      ((struct mem_cgroup *)arg1)->css.id);
-  }
-  tracepoint:vmscan:mm_vmscan_kswapd_reclaim_fail {
-    printf("%llu FAIL failures=%d\n", nsecs, args.failures);
-  }
-  tracepoint:vmscan:mm_vmscan_kswapd_clear_hopeless {
-    printf("%llu CLEAR reason=%d\n", nsecs, args.reason);
-  }
 
-When kswapd_failures reaches MAX_RECLAIM_RETRIES, I would also save
-/sys/kernel/debug/lru_gen and the memcg id-to-path map. That should
-show which memcgs kswapd visits in each round and the scanned and
-reclaimed pages per memcg. It should also show whether min_seq stops
-moving in one memcg, and whether that memcg recently received
-reparented folios. If the data point at reparenting, the next step
-would be 7.3.y with 9436a736a148 applied, and Ridong's tracing series
-if it applies cleanly.
 
-Two questions before we turn MGLRU back on. It brings the desktop
-stalls back, so we would like to do it once:
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests-mm-test-mlock-and-munlock-range-normalisation-fix
+Date: Wed, 25 Nov 2026 13:05:16 -0800
 
-1. Is there anything else you want captured in the same run? For
-   example, isolate_folios() and evict_folios() return values, or a
-   specific debugfs file.
-2. Or would you rather we start with 9436a736a148 applied?
+ULONG_MAX has the test binary's width. A 32-bit
+binary on a 64-bit kernel passes 0xffffffff, which does not overflow
+the kernel's arithmetic. Requiring EINVAL can therefore fail on a
+correct kernel.
 
-Thanks,
-Thomas
+Require the calls to fail on a 32-bit binary, while retaining the EINVAL
+check on a 64-bit binary.  The mlock tests continue to check that the
+failed calls did not change VmLck.
+
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+
+ tools/testing/selftests/mm/mlock2-tests.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+--- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-test-mlock-and-munlock-range-normalisation-fix
++++ a/tools/testing/selftests/mm/mlock2-tests.c
+@@ -286,6 +286,13 @@ static void test_munlock_zero_length(voi
+ 	munmap(map, 2 * page_size);
+ }
+ 
++/* A 32-bit request may not wrap in a 64-bit kernel. */
++static bool overflow_rejected(int ret)
++{
++	return ret == -1 &&
++		(sizeof(unsigned long) == 4 || errno == EINVAL);
++}
++
+ static void test_mlock_length_wrap(void)
+ {
+ 	unsigned long page_size = getpagesize();
+@@ -301,7 +308,7 @@ static void test_mlock_length_wrap(void)
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map, ULONG_MAX);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: mlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+@@ -313,7 +320,7 @@ static void test_mlock_length_wrap(void)
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map + 5, ULONG_MAX);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: unaligned mlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+@@ -345,7 +352,7 @@ static void test_mlock_addr_overflow(voi
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map, len);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: mlock() with an overflowing addr + len is rejected\n",
+ 			 __func__);
+ 
+@@ -369,18 +376,18 @@ static void test_munlock_range_overflow(
+ 		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
+ 
+ 	errno = 0;
+-	ksft_test_result(munlock(map, ULONG_MAX) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map, ULONG_MAX)),
+ 			 "%s: munlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+ 	errno = 0;
+-	ksft_test_result(munlock(map + 5, ULONG_MAX) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map + 5, ULONG_MAX)),
+ 			 "%s: unaligned munlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+ 	len = (size_t)(0UL - (unsigned long)map);
+ 	errno = 0;
+-	ksft_test_result(munlock(map, len) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map, len)),
+ 			 "%s: munlock() with an overflowing addr + len is rejected\n",
+ 			 __func__);
+ 
+_
+
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests/mm/mlock2-tests: skip overflow tests in 32-on-64 compat mode
+Date: Wed, 25 Nov 2026 13:05:16 -0800
+
+The range overflow tests fail on a correct 64-bit kernel when mlock2-tests
+is built as a 32-bit program.  The largest length which such a program can
+pass is 0xffffffff, and that does not wrap in a 64-bit kernel.  The kernel
+sees an ordinary 4GB request and returns -ENOMEM.  With CAP_IPC_LOCK,
+mlock() first locks every mapping from the address up to the first hole,
+so VmLck changes as well.
+
+A 32-bit program cannot pass a 64-bit kernel a range which wraps, so there
+is nothing to test.  Report the nine range overflow results as skipped.
+
+/sys/kernel/address_bits has the kernel's address size in bits so use
+that.
+
+A 64-bit program, and a 32-bit program on a 32-bit kernel, must still get
+-EINVAL and an unchanged VmLck.
+
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Alejandro Colomar <alx@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Park Tae-sun <ts930@dgu.ac.kr>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+
+ tools/testing/selftests/mm/mlock2-tests.c |   43 ++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+--- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode
++++ a/tools/testing/selftests/mm/mlock2-tests.c
+@@ -293,6 +293,40 @@ static bool overflow_rejected(int ret)
+ 		(sizeof(unsigned long) == 4 || errno == EINVAL);
+ }
+ 
++/*
++ * Return true for a 32-bit program on a 64-bit kernel.
++ * /sys/kernel/address_bits is the size of a kernel pointer in bits.
++ */
++static bool is_compat_task(void)
++{
++	unsigned int bits = 0;
++	FILE *file;
++
++	file = fopen("/sys/kernel/address_bits", "r");
++	if (file) {
++		if (fscanf(file, "%u", &bits) != 1)
++			bits = 0;
++		fclose(file);
++	}
++
++	return bits > 8 * sizeof(long);
++}
++
++/*
++ * A 32-bit program cannot pass a 64-bit kernel a range which wraps.
++ * In that case report the test's results as skipped and return true.
++ */
++static bool skip_overflow_test(const char *test, int nr_results)
++{
++	if (!is_compat_task())
++		return false;
++
++	while (nr_results--)
++		ksft_test_result_skip("%s: 32-bit program on a 64-bit kernel\n", test);
++
++	return true;
++}
++
+ static void test_mlock_length_wrap(void)
+ {
+ 	unsigned long page_size = getpagesize();
+@@ -300,6 +334,9 @@ static void test_mlock_length_wrap(void)
+ 	char *map;
+ 	int ret;
+ 
++	if (skip_overflow_test(__func__, 4))
++		return;
++
+ 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
+ 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+ 	if (map == MAP_FAILED)
+@@ -340,6 +377,9 @@ static void test_mlock_addr_overflow(voi
+ 	char *map;
+ 	int ret;
+ 
++	if (skip_overflow_test(__func__, 2))
++		return;
++
+ 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
+ 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+ 	if (map == MAP_FAILED)
+@@ -370,6 +410,9 @@ static void test_munlock_range_overflow(
+ 	size_t len;
+ 	char *map;
+ 
++	if (skip_overflow_test(__func__, 3))
++		return;
++
+ 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
+ 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+ 	if (map == MAP_FAILED)
+_
+
 
