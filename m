@@ -1,136 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B219606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 15:49:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71DFE606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 15:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a/nC77rU
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D6ZizTjt
 Received: by kanga.kvack.org (Postfix)
-	id DE4256B05B3; Sun,  6 Dec 2026 10:49:36 -0500 (EST)
+	id 56E4E6B05B2; Sun,  6 Dec 2026 10:59:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D95416B05B4; Sun,  6 Dec 2026 10:49:36 -0500 (EST)
+	id 5452B6B05B3; Sun,  6 Dec 2026 10:59:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD2A16B05B5; Sun,  6 Dec 2026 10:49:36 -0500 (EST)
+	id 45C506B05B4; Sun,  6 Dec 2026 10:59:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 984466B05B3
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 10:49:36 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2E0BFA822E
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 15:49:36 +0000 (UTC)
-X-FDA: 85513993152.30.C9662E9
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 65DC780005
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 15:49:34 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="a/nC77rU";
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf30.hostedemail.com: domain of thomas.andersson@gmail.com designates 209.85.128.42 as permitted sender) smtp.mailfrom=thomas.andersson@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796572174;
-	b=1dF9CC0hSjGkNMuH6fH++q2SklfVBTaLookryHRLenEO1ks0ckUsooc540E4iNcvgUt4hj
-	C9OaREG+/QxbjK5LJOkBF+Cul2Q1nK2U2CJQzyk7tCLLimdzAKWD9fmrPR055A9u48ghkK
-	Qax3+95t1UF/MGtH4A07Cwm1gyqOeh8=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796572174;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 1B1266B05B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 10:59:17 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 9EB61C07C6
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 15:59:11 +0000 (UTC)
+X-FDA: 85514017302.07.AE32C92
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 652AD1C000B
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 15:59:09 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=D6ZizTjt;
+	spf=pass (imf21.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796572749;
+	b=zsa4vCNV73pgq/i+ESs4xe8pzqagy+Hu5lhfQSg1PKH4bqolT1c15PZ4dH/6A7iMbjT4AW
+	b8M9K9lkS2FDStX2X5qvXHIO/i9ZgsbRGS+9J2jBhVeZX4SH8G5oyBiu5xxg2+uWq8ht8f
+	Odhq69duvFuo7i2GthMGo58TO7dMMuo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796572749;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=XCzC+KvOCdrrthqpK1cXISYDS1a7d5vP68Ffta4bcCc=;
-	b=kidINPdvqMAeJqParSh9Oq8P9BkCnk7bKSyxXmhSP0HtUoqKYX5t9IK+yeXQDlWj48rYg9
-	FDFU46p1lreG7K1t+KMLdNgxHNI2AZYDtOAVEeQAIC8v2pYug5sBx+ZNmvzagVPXnZohsd
-	m55zR++4i0n2GCoS5PTCym/f3EDUGx0=
-ARC-Authentication-Results: i=2;
-	imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="a/nC77rU";
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf30.hostedemail.com: domain of thomas.andersson@gmail.com designates 209.85.128.42 as permitted sender) smtp.mailfrom=thomas.andersson@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso20900095e9.1
-        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 07:49:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796572173; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d5IgMq/eEY93bzAEzKP9VZJ6mJYqufWDw4OgCw9ml0NXT0P81k+F67NmTSp1AB0Am+
-         75I58w+C5Dp8MQo8sq/IKcaAFacu2KQfOJX00302Z0ACqJYe/N5+MTvx0JswyPr+244F
-         5p+wkZ+EzWgg5QIYk+PtjQhvuuxW6N+7afZlliQRDeU3DL1dS091yo7aGq+XmGYxGxhl
-         7m/CAq8+ssACPPnGvgETW08C9CByOj+0OPMOjiGXvZS/U1Sh790vyfvtGZrvk277wyEj
-         FBX4y5Fm7lZRmANVUOPCPI01so286r+lWqdTZelf/rZM7hPOrlLsbOev5wypZc9HYGE0
-         2UMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=XCzC+KvOCdrrthqpK1cXISYDS1a7d5vP68Ffta4bcCc=;
-        fh=rK4UM7FGMaOk/GMsGrogdsJ9qnZXrm4Pa27C6fgqQow=;
-        b=A/vt5icU8CH4YTRZCrt3ORmFd4pPtlN3wBCnCkBVWk7xgOJDrto94ikyuXlyzllOSH
-         hh6NC0hUgUAIsnW+BBIivKKr+0aSk6EXkNDSg8OWoe0QpndDP6MnBkqz2BWZk6m/XAfx
-         d8ZVy++B2yELscfE/XIFksGyZpSBXjh8tWsQlBIDGqZUsNGxMlknVq9HOdzLFEdfZ/VA
-         fiQSMSQhCJMy4b7ZOYSfZvVVQ5f4cbbsDQ/CSE0e2z8giqLnOr3naDNPlWFPAiM3vKCB
-         KNCRATMD21MKff54nVSJ45A5am5NmruygOLMPitN+hJlQ/JvD/n2IGg1XP5wHMJrhkeE
-         JYOg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796572173; x=1797176973; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XCzC+KvOCdrrthqpK1cXISYDS1a7d5vP68Ffta4bcCc=;
-        b=a/nC77rU4ss1n6EZye+6RQ+Dg6X9w96WgDwhD9aO6c+94qX0JvjBVUsyT7iDedBP2z
-         z7pn1HSfpXKI8+dHzc/5uiE7VHaOsqilZ8NLcJpWGWNpSKLoPL1lfe5N6aZw3yfSA7xm
-         nQV7mG2M+GIV8aIyPOkO3N1DyaJdyVlhWJMY03p1dN3ufvLoa6WaNGBt+vYf7o7X2+nH
-         NOyB/bHQa+Ps4qb9G70PCp45E2xi+mDM7gOidmqJ8Re8PtXfaYaXm6rq144pxPb0LZw7
-         LkUww0yCDYD6bo5MnciqcdGyqQyYNGOliVpc5Tx9TLiQ7+9QWR0N/EHa5CkxT9ox5e1L
-         d4wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796572173; x=1797176973;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XCzC+KvOCdrrthqpK1cXISYDS1a7d5vP68Ffta4bcCc=;
-        b=yYTmKg4kjX1gGgP96tiscc+E9P41mP4JkmrJhpGGqPgz9Jp45OgUg0qra5xh2pHT1q
-         BXejpRvGoBmZ3ZkJhQ9RdXSNx4P9kp86I+62Kq2qNlkA0A9YS1yVU/x3lDKHr05tE1Ek
-         6a/7MH55zgM9dmxhV7AYAIoUZ3nHn0AWd8dQMeDyc25ihjDGCNyFUz0/rj1oN4foOJbJ
-         lWfgawIG7FYoU3LaFKxNckAHwqnPImHo0LG2nGkXWEBXGdwMyJNqVMcSlDKmU1DyxtBe
-         xTarpjFO9s5kseqn6EXtQshQ8k8r9lvnDK/s14fwenFCiFPmzSN/JMgW6rBemAXI57gF
-         0d9Q==
-X-Forwarded-Encrypted: i=1; AL+hErESNpV3qkFKJ+VjUcgt6/2e38wQcpyAlHowk1axEgPgVKdllLCSfTyGNmB3UiK/7gibVtHagJEJgQ==@kvack.org
-X-Gm-Message-State: APuU4Z9wc30KCgD9THIB9xQWNUCHm9CcT1r6xQEKHx/9+amjEVtDFeUB
-	/WgxmGk0PRr0WDdglEvtnrdMjQvExDFXbeISIZHBogVJx3xcNQIVlQMS8syiJK8CXLCPL8LI/cL
-	Aw43y+l6AA8v9O1d8RTJIxQ4LzadTNLsOV6zP
-X-Gm-Gg: AZFdTZfYP30TyIPvu9c9w29v9NajYFMkYE1Miv0gg2lWDQZMrgJjW+7rvBnWBZLDw5P
-	UIYjeMlgHO5ooGd55kVhOZvW3oMsXrwKhssCtcb9h8ZkK7gXaPZY1yVI9KxDBECJrD9IBDEOcwO
-	ASGP8z6fd5i0Zl5mtG6zdThP9IAheeEYFNFAgEVHBDRgof2kX44E3j0PVFC98nYB5QvQaU3wHD3
-	RJdsxv+1jAn4yLsccfBXpb9dnkMTT2VCrNz690HKruwyT1gjvBeBxx5zeyuHHdUe5HX72TJCLVS
-	ngLtDxCGzyYsL0zpvjJNb6xZuvcrF2LjoJ5WFgYw2UKLtaxFDsYYrYx/68Vbb8XgXze9diLP3iw
-	iE5VrOGGAo/nxqso5G2Ga8zGSQpXXkZwB5c8weSvydvT6Do6XLHgx7Vlx8Q1vn5HB18rbIizNqV
-	o1qHF4w5i5rBgbMM0X5n0cVtfe6GsAzL2R4UoFcgqoN3ViDctWKukAffj0odRL8jq2IAf+LDs9y
-	elcf6Ae5vvRlx9C1KwNUGiDJ2fy+W+obXTuXtfpIpw89FgpggHFKnY5rtxbSCJvxoiN7/duyMGy
-	Iwx91hkATPk8AUxmOznx5cT4/XBsRMUA93F9BXd1bhzunpYtGAd1vw==
-X-Received: by 2002:a05:600c:4692:b0:4a1:825a:56fd with SMTP id
- 5b1f17b1804b1-4bbeb8f783dmr155126495e9.32.1796572172651; Sun, 06 Dec 2026
- 07:49:32 -0800 (PST)
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=IFJs9FiQ9qI6sPfMJ4UQvHCeahC5LL+nQ3dJzYM8aFM=;
+	b=W99FnljZMFQEXqZzgN6p7FPUHBaPJjtTLyMEi0h2nzS08wVr6uFY6EGdOzc0f2H8/2UGE5
+	/5rXr4OzKT98qc32IIAgM0ZefTPhNOa8qXkYuBXfyrvhjUi5K4eNwQap4ZVEJb8MoZZhRD
+	Gloa0q7bkNb/7SK8H6kS3puPhq1ySL4=
+ARC-Authentication-Results: i=1;
+	imf21.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=D6ZizTjt;
+	spf=pass (imf21.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796572748;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IFJs9FiQ9qI6sPfMJ4UQvHCeahC5LL+nQ3dJzYM8aFM=;
+	b=D6ZizTjtZt2cG/MwtJWIgE/FAHofJNDy03OnLJEAAklyPEV7j1/DY7CJ/3x/ylomVMBu6p
+	UsBj1pDSt9oXqLcVlJgthcv+0+djDLloWC3ciWuIUk3+bS03LKLqnj5vIJOsxbSfGmzJ28
+	N5qY+sHkTP3cjJBAyR9Ev4sf0bCip/k=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-445-KxC3eqGVP266BCS1wgPDJw-1; Sun,
+ 6 Dec 2026 15:59:05 +0000
+X-MC-Unique: KxC3eqGVP266BCS1wgPDJw-1
+X-Mimecast-MFC-AGG-ID: KxC3eqGVP266BCS1wgPDJw_1796572741
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 51EC61954B19;
+	Sun,  6 Dec 2026 15:59:00 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 4123A345;
+	Sun,  6 Dec 2026 15:58:51 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sun,  6 Dec 2026 16:59:00 +0100 (CET)
+Date: Sun, 6 Dec 2026 16:58:50 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Felix Kuehling <Felix.Kuehling@amd.com>,
+	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: [PATCH] introduce signal_struct->group_leader
+Message-ID: <axWGOnzsTXMjcyRj@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Thomas Andersson <thomas.andersson@gmail.com>
-Date: Sun, 6 Dec 2026 16:49:16 +0100
-X-Gm-Features: Aa3M54qX4-fZAcZR3mf5aov2YnNHFX6Oeroj5xkKJwYjErFyuUmsYN1jqq-O0z0
-Message-ID: <CAD56fSakQSULFfrKpq6Cqor=AO3fMzVS99vKOVoKam0ORccY3Q@mail.gmail.com>
-Subject: Re: WARN_ON_ONCE: (PF_MEMALLOC && nofail) in __alloc_pages_slowpath
- via ext4, iput, kswapd
-To: barrdetwix@gmail.com
-Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
+In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: OY67UbeEawGfN0PQopKREnsOXOINtIpdRQi6v4A2Ks4_1796572741
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 652AD1C000B
 X-Rspam-User:
-X-Rspamd-Queue-Id: 65DC780005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: gyca6i1pgnkzi1iprqszzf45tdy3rn6j
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796572174-129883
-X-HE-Meta: U2FsdGVkX18dI8rFox1yanu2WDI4sTScGTq+wYluh19xvBtoCyOs1rsjwIKk9Ho2nROtFiJF2u5Hu/A7FvUw+WAozBUcGGWLgsk/P6ha6HmBNi097aRWWxrh5dfxVGztg88Kcw14Qq2jdjYPPEfl8gvrGakZfoNwjhZLy6mrVT41XLkAHi6q/DhikI8XQw1AZkLClQAf9tf0lk9qWplmnBfL6uOWTrCJUlGNNzb0thsrAbrQePUgJTjFy1BiNoqfcFQOodvFYK1HXdk0jGibglUlp4OOHRaziRqYlqoZLsBosR9w9x/MgKhojB4uEPQMmT9wGGU8i8EFhJ5Nknv8UIFC53yCBoEjKyvgUi6CJidMv9tL2Agr6JTD8axGpB6iTorwZFTKyR8e9S2LzfjkNcFPrJeJFhnOnnRJZBnuZjt0rLwwjC66nRGLUHtx4jcIjrPfQXySEIcpAhbn20rxN6iEcy9rv//mkr/qW3D8b1wd5R8nYs4ZleFeObjOIlPa16FDNfQW0tEG3e2VWLq5V0IdFY9cUI1OBr2u3mdpp26oONp+LjRLWu9H7yuC8OhiV1AhcIuN6zjpoicB6e5lTQkRqEeF9pAR2QEuEzqLmcPCt2P6/fkbtKvsa0FDb56FqHebBS0X9JyJSKX6s2Lk4yKFmLdLVDjcznNo/tdgKez2pxKnAnzczSwLCg9i9s2C2THwLKDJO/Nc0g4OnSHA/g7BrBqopug39zYH6eq+vZyEQus3c/NyzTRb7f/90hzRvmo1yVgSuk7HcXozyhDVMPHXe8QsYNKQdV1AMNovutL+A6aV7DiyZa7xQT4FLYn5yJDkr7aQolmI0kP/hBM6PmorTpMqYQ8J8I/wZcZnrlYZLxnRZ2yu5LP7YdLEJd85BLewS4qKjJhDmKPxlZa2nWjKAKtwh2qA7hf/ziTFPxpYxq/E2mweRHdu6OfcJPK3NbpIe/LVsvamy5SgcVA
- gYd4nnFD
- +0H3Q8aeS5XqluJ3Qgyn+wrcKclc9QAUiKZC3BUtZIMd+AWe3gcBazuaZqBSkP5xYYBsWC2QrC0A1XrOsgxP/Y05jPHlNl0G/lvBnXGF8joD85Wi7K19JtK9fYCSK39aE3tI2eI9ioOrmFagAJAppEjFx5b1VdE8V0XyvLymtaaWW6+P41Fly5xPQPAbIggabFKwWJI+rEpgPn4ZegN0lX5BL70IxbpyxeH2dVxbqMleEaR9beUotvAT+/BuUpjYlnUpIa3yauY9qqSAc455EVLI51ymiqZXlI3zDqqMZXnXWMX3bR6YHMBp4Eb6l/EPunrmAGoL8baVMCYgw03lXo8Bi8qRBC9m20QW/2ILvt1ZN65Q+lFIMjTUoxXyA3Y5t3OKlcmJY3KrF9szOyLGx3TSC1kk5+pGp1DnNYkpNEfOTG809ZQ9v+PpfzYO/R+Gl/basSU2MWqmqSzy/PsvT0F1tGz2uqDyP0IRBpIZOdzBmjxJg32Odrhb70RjSUChyc0duBjXyw3ms+ga3ksHsPC00fWtlZjckNQ4J4wGEaIXZyYxcH3OuQDZM3BqLOG4XqAr/RKnmmOlgLfGpqpWIoY5313m5L7eFHZ6lwxmEjutf/w2tB4n/kXcJsX8dBAP7D2Kf4kqJni8bndbMhk3eL+gmaJnvouoM/PPPSLaKtqaZ1hv65mDoyV34eLa886y7WTZXiHF1gpvv0djezrFC0lEwNALIwGSaozqD5ICXRFdGSlXXKKLZCkL5RrFhKmUTK1v1Kgm8wT8oISQll6i1edD9BwteVbO4CE9g
+X-Stat-Signature: 9fkuy3i9fdac3ihdaij4hc6ya4tiznwd
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796572749-231019
+X-HE-Meta: U2FsdGVkX1/bL1Vx73FCoaqPAn3WeEvTx9EgzkmYvdR6wq0cTe2KCn/n4/ZT9/drZO3+HhqvJPaHwwx6J7IxG9sXGJFr1gSCgsYSyRM9YiGyngc6xnj0c9AVtKWlmfZ88DvizqZrer3YhgaVKs/ie/RLy1UJ2DkM++PKMQTs0ybYMTTAfFNND42sWBrVD1/N+os+l4R/TPscbEG/k8SjeGtRasSmNSj5HWD9+mDR/+CZ3M7Xp1u27cmVMd/N25pCMPj37IwHEal5IytwnpDjP68AqrNfmOjWpBqutkU1TcWkbHiZQWW94qSoPhEimbq62pLQExtJHNGTMCZA+KT/hQnh9yvTGbgLKJPI4NuYgCtU1M01xiANYhoxt0C5tR2iDUc3+ETYNYxI4pBbDF4MfZdvfYLFUwjvg/CAAjVTSQsTK+LPeB23cqaKr0UUE0gqKfEBKt6vZGEcAsKcxSUf5if9bUm2jom0ZD0cxb2KX1qX6vKQKcTUOFHspvmYijN5kigspjoloymwXZg2bQ3qp0EfDYa/KXI+NAiZYMeImELzF21vZiHE9dh3+QJQJcmpHyqaa3XCneWSPCfIOeHo66VgyYvj1N3qbXjhTUCj5c8tOJ5pKFP3/tEcPop1cuJXjyBvQ1ixafUsCzH2pKdy54NlY36K3XVMDTs6tLux44tzkJEoXpxkyNDiNnzy6VNm9CQ5QsyMdppIwg1mETOhADHTM31Vj2f0YG/QpmL9Juzd9FDXnyIcs0zclFOMtnnfIKpgadf/YVg/9gL521i+pH0744rzQRmDDertq9spxuxJ34jV9Ym2b3YOzPleFYE7bC5xpms/jMSVBAA5tpCNhLv6A5szPF6QKiCgFap1dyTJIiyoP0btj6qBmcZIwMuUl3CGtQm+RajHAuk9ZzJkBrWgFGwX+oO44UwGoZWiM1dmTlYILJDa2Jox4ES06u27ld5MAYCQHIzMo92kyIW
+ Ut6DUjsL
+ /8kRCzH6/b9RY2D83GACW0hjYG6KONIWaQM3WBdWhRScKA5fJoWrP3iEWonNlnsyDPOs0pJgEAcv9dvN5c2yYUPgHOwG9LPwT15Zr2QJZgMGezgzEBu1rldoI90fTreaDaYdt/GwFpuTGnLGilkKpUn9huVioaf2K7EQM7ADkoKKYCecyjSLL5ieg0T/o7ifxF3THpN7mC/cVTG990dfYy8L+adCAjgAKWQmfDRz5DPUSApbeXVSJ7X7B4OEEuvgMDFlRsRwvjn4mh4KBRofpKJv4IdjF1cveyTJJdhCPQMfa2mrJFyl2VullnfDG7xYvRibBkpJHl/KhKIU5N1pjNGlthYlNhxz/8nz9cOxZ69m32wywSdXmiG3iRQgFBl8DdZ7OMI967OEeAOjtgh+UcOSbrSkrBxJYwNKavB5tufU6lTlRXbRa7H8/yXH8SmSQlwsfNryMHZQqza5pl303lXj+6Lo3JRXzmUwqtEQYb5s2FmPNPf7kuY61exWjsJTRm1tcbkD0IiMnPx2UTstkrsr4ONQjls/Agj2dlr4rBAaNY6wuX84QGHyNKoF58i9ffoC8H7RhaJGZeuxw0k5XxA9ee/+rzrsnoNKQQtO/CBnfY+g2DebicgOWxrw7rdGbHaUyI+QechEpiIjtsnwJW4Dp1Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,48 +120,162 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In reply to the thread at
-https://lore.kernel.org/all/820e29bb-38ee-447e-b77b-9ca2bf46b2f6@gmail.com/
+which currently "mirrors" task_struct->group_leader pointers. Once we
+change the current users of ->group_leader to use task_group_leader()
+we can kill the task_struct->group_leader member.
 
-Another data point on 7.3.6 (distribution build of 7.3.y). It is hit
-once per boot, from kswapd0, on an ext4 file system mounted
-noatime,lazytime,commit=60 (a Docker data disk). Inode reclaim from the
-dcache shrinker writes back a lazytime timestamp, which starts a journal
-handle and allocates the inode table buffer with __GFP_NOFAIL:
+Not for inclusion, just a draft to get an early review from AI.
+I am sure I missed something, I didn't even try to check this patch,
+not to mention test it.
 
-  WARNING: mm/page_alloc.c:4857 at __alloc_pages_slowpath.constprop.1,
-  CPU#19: kswapd0/243
-  __alloc_frozen_pages_noprof
-  folio_alloc_noprof
-  __filemap_get_folio_mpol
-  bdev_getblk
-  __ext4_get_inode_loc
-  ext4_reserve_inode_write
-  __ext4_mark_inode_dirty
-  ext4_dirty_inode
-  __mark_inode_dirty
-  sync_lazytime
-  iput.part.0
-  dentry_kill
-  shrink_dentry_list
-  prune_dcache_sb
-  super_cache_scan
-  do_shrink_slab
-  shrink_slab
-  shrink_node
-  balance_pgdat
-  kswapd
+Why. task->group_leader points to nowhere if task exits, and people
+often use it incorrectly. For example bacct_add_tsk() does
 
-It appeared both times this machine ran with the classic LRU (MGLRU off)
-and kswapd was actively shrinking slab: 2026-12-06 10:30:18 and 13:04:58
-UTC on two boots. We measured no stall around it: compositor round trips
-stayed under 2 ms, and kswapd kept running. So for us it is noise rather
-than harm. But it is the same path as in this thread, and it is reached
-through sync_lazytime, as in the XFS syzbot report
-(https://lkml.iu.edu/2603.1/05955.html). Is there a merged fix or a
-preferred workaround (for example, skipping the lazytime write-back from
-reclaim context and leaving it to the flusher)? We can test patches on
-7.3.y.
+	delta = now_ns - tsk->group_leader->start_time;
 
-Thanks.
+and tsk->group_leader can already be freed. With this patch it can do
+
+	scoped_guard (rcu)
+		delta = now_ns - task_group_leader(tsk)->start_time;
+
+task_group_leader(tsk) always returns an rcu-safe pointer.
+
+If same_thread_group(tsk, current) == T than this pointer is stable
+and can be dereferenced lockless.
+
+Otherwise, it must be dereferenced under rcu/tasklist and its
+->usage may be zero if the leader has already exited.
+
+NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
+free_task() to ensure that signal->group_leader still has ->cgroups
+even if it has alredy exited/reaped but there is another reference
+to its sub-thread which keeps ->signal.
+
+Is it fine? In particular in the err paths in copy_process() ?
+Is it enough?
+
+Signed-off-by: Oleg Nesterov <oleg@redhat.com>
+---
+ fs/exec.c                    |  1 +
+ include/linux/sched/signal.h |  9 +++++++++
+ init/init_task.c             |  1 +
+ kernel/fork.c                | 20 ++++++++++++++++----
+ 4 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..9030fc6919d4 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1015,6 +1015,7 @@ static int de_thread(struct task_struct *tsk)
+ 		list_replace_rcu(&leader->tasks, &tsk->tasks);
+ 		list_replace_init(&leader->sibling, &tsk->sibling);
+ 
++		rcu_assign_pointer(sig->group_leader, tsk);
+ 		tsk->group_leader = tsk;
+ 		leader->group_leader = tsk;
+ 
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 85c71db615e3..357e1b5b22b1 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -99,6 +99,9 @@ struct signal_struct {
+ 	int			quick_threads;
+ 	struct list_head	thread_head;
+ 
++	// rcu-safe but ->usage can be 0
++	struct task_struct      *group_leader;
++
+ 	wait_queue_head_t	wait_chldexit;	/* for wait4() */
+ 
+ 	/* current thread group signal load-balancing target: */
+@@ -256,6 +259,12 @@ struct signal_struct {
+ 						 */
+ } __randomize_layout;
+ 
++static inline struct task_struct *task_group_leader(const struct task_struct *p)
++{
++	// assert same_thread_group() || rcu || tasklist
++	return rcu_dereference_raw(p->signal->group_leader);
++}
++
+ /*
+  * Bits in flags field of signal_struct.
+  */
+diff --git a/init/init_task.c b/init/init_task.c
+index ce7c2b07d855..7bef6abd6ab2 100644
+--- a/init/init_task.c
++++ b/init/init_task.c
+@@ -21,6 +21,7 @@
+ 
+ static struct signal_struct init_signals = {
+ 	.nr_threads	= 1,
++	.group_leader	= &init_task,
+ 	.thread_head	= LIST_HEAD_INIT(init_task.thread_node),
+ 	.wait_chldexit	= __WAIT_QUEUE_HEAD_INITIALIZER(init_signals.wait_chldexit),
+ 	.shared_pending	= {
+diff --git a/kernel/fork.c b/kernel/fork.c
+index d55a7d21a8fb..127ab96408f8 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -532,6 +532,10 @@ void put_task_stack(struct task_struct *tsk)
+ 
+ void free_task(struct task_struct *tsk)
+ {
++	// false if called by bad_fork_free:
++	if (tsk->exit_state)
++		cgroup_task_free(tsk);
++
+ #ifdef CONFIG_SECCOMP
+ 	WARN_ON_ONCE(tsk->seccomp.filter);
+ #endif
+@@ -775,26 +779,33 @@ static inline void free_signal_struct(struct signal_struct *sig)
+ 
+ static inline void put_signal_struct(struct signal_struct *sig)
+ {
+-	if (refcount_dec_and_test(&sig->sigcnt))
++	if (refcount_dec_and_test(&sig->sigcnt)) {
++		// can't do this in free_signal_struct()
++		free_task(READ_ONCE(sig->group_leader));
+ 		free_signal_struct(sig);
++	}
+ }
+ 
+ void __put_task_struct(struct task_struct *tsk)
+ {
++	bool free;
++
+ 	WARN_ON(!tsk->exit_state);
+ 	WARN_ON(refcount_read(&tsk->usage));
+ 	WARN_ON(tsk == current);
+ 
+ 	unwind_task_free(tsk);
+ 	io_uring_free(tsk);
+-	cgroup_task_free(tsk);
+ 	task_numa_free(tsk, true);
+ 	security_task_free(tsk);
+ 	exit_creds(tsk);
+ 	delayacct_tsk_free(tsk);
+-	put_signal_struct(tsk->signal);
+ 	sched_core_free(tsk);
+-	free_task(tsk);
++	// Explain why this check can't be false positive/negative
++	free = rcu_access_pointer(tsk->signal->group_leader) != tsk;
++	put_signal_struct(tsk->signal);
++	if (free)
++		free_task(tsk);
+ }
+ EXPORT_SYMBOL_GPL(__put_task_struct);
+ 
+@@ -1770,6 +1781,7 @@ static int copy_signal(u64 clone_flags, struct task_struct *tsk)
+ 	atomic_set(&sig->live, 1);
+ 	refcount_set(&sig->sigcnt, 1);
+ 
++	RCU_INIT_POINTER(sig->group_leader, tsk);
+ 	/* list_add(thread_node, thread_head) without INIT_LIST_HEAD() */
+ 	sig->thread_head = (struct list_head)LIST_HEAD_INIT(tsk->thread_node);
+ 	tsk->thread_node = (struct list_head)LIST_HEAD_INIT(sig->thread_head);
+-- 
+2.55.0
+
+
 
