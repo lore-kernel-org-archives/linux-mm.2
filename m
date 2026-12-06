@@ -1,107 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15B31606A681
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 09:53:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67F6D606A32F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 10:03:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ii1w9Z7W
 Received: by kanga.kvack.org (Postfix)
-	id 7CA786B05B2; Sun,  6 Dec 2026 04:53:06 -0500 (EST)
+	id 6D3946B00EF; Sun,  6 Dec 2026 05:03:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 77B726B05B3; Sun,  6 Dec 2026 04:53:06 -0500 (EST)
+	id 683B26B05B1; Sun,  6 Dec 2026 05:03:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6B72F6B05B4; Sun,  6 Dec 2026 04:53:06 -0500 (EST)
+	id 598DF6B05B2; Sun,  6 Dec 2026 05:03:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 46B816B05B2
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 04:53:06 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 487B714069F
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 09:53:04 +0000 (UTC)
-X-FDA: 85513094688.22.22429E4
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 2947440005
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 09:52:59 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=none;
-	spf=pass (imf27.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
+	by kanga.kvack.org (Postfix) with ESMTP id 3CC166B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:03:41 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id CF1E6A8164
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 10:03:40 +0000 (UTC)
+X-FDA: 85513121400.05.FA8D4C6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 3EDEB100007
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 10:03:39 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ii1w9Z7W;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796550782;
-	b=5lDrcOQ8S9c6lp373HChYX7yJq+nzc5CCVeDkc2DcKfJX4BGloK0+lVv9pt8Q221acC3zR
-	JBA3Asww9Gd0d5KQWRnBgzyrNdxI/cNft5adDJ5ziGT6/YQptmOtRQkNEzwuKjW7FqYIX5
-	Do6X8jeP4D60nYTHnUi1so0WBT4rx8Q=
+	t=1796551419;
+	b=xsn0KfCp6MqS3GS+rAGrWb48q29tjJrooFTNjg17GvSRcptrnAYAQ0bQpeRBBATX9qhul3
+	gYHTX8qLxwkB+Ndk7wdJooQP3niVnAvuRU8jym93oMmjh4x7lEagQxMyjqMkjPLOjH1HTr
+	68qHWKUri/bjqPCf2WMLUZB6Wd50phQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796550782;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O2O65rRQHFsyTpervtZ8r1ueEOp9grnWCY+br+bWx9s=;
-	b=miOCZMC6PDjVNpjCfNB+eERO2+TfKs0Yhs5skpw8sQQDdHzMntrJeHZftRy/D0Ms4IOGZ9
-	r3g4uGg4APowtE2yH0h0LcaluED/O2cwigmeHsEYaF3ATpdt8ldQ7tUIt6GS4cLxa9aFtr
-	b9vhu/U/1i2AxDUlkU2aPYu+1Rj0Jeo=
+	s=arc-20220608; t=1796551419;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=cIISyS5nsNgBNs4eHsjJva8UH5pnh3AJuvECLRUeJHA=;
+	b=qQO50mxvkiNCW/yPkce0ZvOSW8CQxaisBQZXZjkHBCQWuq4Cffpexx9xydhja1eJ/dNiK0
+	F7nKQsFR2mhwlKaxo+++gWTpWhVpVERxRCnFe6JeZYQ4YCieV+ZTDiyjcrU9TCBnq7hQ02
+	T95dRoJDImX10pgkRyfz+hxZh+K/xZc=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=none;
-	spf=pass (imf27.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
-X-UUID: cca1f552f15a11f19a56ed5b684f684d-20261206
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NO_NAME, SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED
-	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:1e3ea441-0c41-49dc-871e-7fc997dc01b1,IP:20,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:20
-X-CID-INFO: VERSION:1.3.19,REQID:1e3ea441-0c41-49dc-871e-7fc997dc01b1,IP:20,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:20
-X-CID-META: VersionHash:7db8b62,CLOUDID:be69af882d00a17b317aca615d1e06c9,BulkI
-	D:2612061752531DLBFIAL,BulkQuantity:0,SF:17|19|66|78|81|82|102|127|153|865
-	|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil
-	,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:
-	0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: cca1f552f15a11f19a56ed5b684f684d-20261206
-X-User: lienze@kylinos.cn
-Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 542300145; Sun, 06 Dec 2026 17:52:50 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH 2/2] selftests/damon/damos_apply_interval: handle early access_memory exit
-Date: Sun,  6 Dec 2026 17:52:26 +0800
-Message-ID: <20261206095226.310682-3-lienze@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206095226.310682-1-lienze@kylinos.cn>
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ii1w9Z7W;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EC56D60D44;
+	Sun,  6 Dec 2026 10:03:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BD341F0092B;
+	Sun,  6 Dec 2026 10:03:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796551417;
+	bh=cIISyS5nsNgBNs4eHsjJva8UH5pnh3AJuvECLRUeJHA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ii1w9Z7WYcRG6SYSmXSPbz1zhExTuORZPzjTGrWn43RapZ+jH65Ew/Wj6wp+53J1H
+	 zQBufE39XoYr6UsnTJD2CoChP7CVlLxzk45ACk/KeR6rfeOBxLpTNFQoHv5ytULoht
+	 0T+CsIMDuOylcaQAxfweLt1uMnASmOM7Fw4riMD9UPD+2w2k1d4yw7ker1z3c+AqHd
+	 RtYe+53PpnPQOhXRxEq7sY+6lysE55GRQGoVpxt3tHnIWj8qCIhypPt3Z5+UUB9vMQ
+	 XLWmLH6i/9ywVyAujaaQttOLGOxb+w1dR4UeNU95XCK0wpZi8RuOLkGjzMzquh75Xd
+	 xLtgfbvSQ27IA==
+Message-ID: <sashiko-outbox-252328@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] selftests/damon/damos_apply_interval: handle early
+ access_memory exit
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Enze Li" <lienze@kylinos.cn>, sj@kernel.org, shuah@kernel.org
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261206095226.310682-3-lienze@kylinos.cn>
 References: <20261206095226.310682-1-lienze@kylinos.cn>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: hqrmf1zd7w8btm3o4t5s7d4ckk4ob96i
+ <20261206095226.310682-3-lienze@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 10:03:37 +0000
 X-Rspam-User:
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 2947440005
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796550779-847179
-X-HE-Meta: U2FsdGVkX1+cK+O5UBYrl2mIbiJGqmvnMeANDyMSYKLEwzKsqKpiXmoijK6kwAcE6nvUmnwZu368Ll377SLyjj+w0w7cAYUQGHhJxrexfsVnJYs86jWjT8C2mjNyKvgqapOI8TpGdGYroav6G7TsX79jgI5aDdfrVSo1URGIPaOLnTLXnnCOgtif8tTl++eCylEXnknhTvq93peGwg29vP30wKCGtZ0VLhTrAC+z8ljt5TCTImWV2abCByAnFOhqY+5RzCfnBGskuXVNE3WU7dg+cCaBdXgjKXAB+fGmbTkIuRgo4eqT5oAuW1kufk5XRxoqxLcdIQe43O1mQhJff+5krLPcFkBJgSr5I/9dWnkDe6uXVlvgAAFfdtSqVg2ky1CZZAbm80iAKOtOhAuDT1/Go/m/dtBkOXAETqylysvGTYzEP6bFQ+902gczxKIyYBy+MS8/JqV28AQwjVHpsOQ951yp+vmFlAyI6v9PKw7mTneXDhQFxsZkZlrMke9xpX1rnOIKhFFpqtdlShlDlg/w+4mZWNR6OpaL4K9sOjcsnVDyXZUMM/hmtckoLrSWtZV5PgrCxNrwzEkQqpR3kKq2SMalI18/R6+MWHmmOhH+NQ+03PkpnNlttF4SgVo0np71jRUgwQUlUQiuZudcCG6lRShp2/xla08IiF+TR6phipSc9nvHikvZrSjOT6HiWWsEWZ4LgewIkjB6ot6LyFpuZampvRFtZPMp5pwec/Do0dSTtJtTvzcpK8tG/ClYNKQCneyWczj0acdcl9zPlG6goBwp8GVqi55ztHuq9X6Hjl8VyBJ0ipjlFbeoAXfoll2KgpfR6qoke0yQAXeqRPAP10mbuwgQk/AQePujNPXTHz6Fdzzefuq1+MSZ31RJKJSzfJoh2uCxSoB4I8DFOB8hO/vfIYcJRg2BmwczcE8W9s+mn1vuqthYfZymwAOyn8Ycgi8zx1uShlODgSx
- 3xoXWDxT
- Q+BPbc7wsY34TFIihp/6Vnov/I9oxat5otKjdT0eok+B/BMAvnJiCJvkQGJMRxv3vKRnKBOp57q3E0QtuQEyr8w3R6xxepSN4cHsd9Ai2j5PNlQk=
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 3EDEB100007
+X-Stat-Signature: 4bp41ohnfjd7pfk5x6oruioe98kwokup
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796551419-889944
+X-HE-Meta: U2FsdGVkX182jcmkkTaZGbW8jjRO6Fj7PZac4KM5De+C58rhZzvvXhKuZvfkAZOqmWutgj0/ki78fVPyGvaY5mldNkUpfh0QKxSBwFsUyIxmNx0L4XtQlud6C7eS4+ZRvqwBJMfwgAeoQFdRjFFwnKtoTtBzvpvEl+ZeRfF5qqT98BxHNfjIEW+DKk9G7O+RqN/MmruZgTxru/5srIR1ZpD4ygcuzDfUpKWWoxqKSKSC4scFGT9hkhYoQe+KY0B/gOuHGT1Jwtl7jeR2p610MeNyMRJczvGP7V7PryjaO7Y79+AmixOZLQ15jXpwmWjwVm7X1e78dDWtgfXFTzXDTyIakQn9uXSZRWVhgV8sV+ax+cOoobiwCLaxUAFXnFsIC50L7INlqxkLpl5A2oJOkLPoEvPIMTE+i7/inATyv30T7oSZjCtTd6Hl3K4InLm+I63cuiX6qfYT7Ph1Z9dQ140XDByo0nzyGrQjbmvbThFZhzi50mnrNSyn/dcZhjxVakseDvzet3MyyHlTeSnygdOclfxbNn8or9LCr4SaojqKinBWmiEKTHYxnPanC8Ie5Jpmd8+Cy8xa4cCSqDLbTET/JfvVqgnm9hkmm9CIKyG9Oy36T3qeWyeYhKi6dYhHRtN8TQxh6ltVcE1WpTsa+UQ7115hWJp8gUn3jf0uEoO5fWm4JtpkeVulZRLLiH1fLLjgGFyj0DMwC0LhGfYqo6zmUTPUxHOA0VR/e1m16e4lm6KyoNzljEyd1kbkEuhZFKrhTMRyWgka16w3SmNSHhzleyCAghatV2veX92TAxuh6FS2RyD0O7xq4Lm55k0edu+jLqzfo3uiSLGw4bBlfBQyFGUe2husxMNGBZh1iyNjjgNVOvgKwEXLm2d8Y/vN3JWOQViuuFqXF+UuoNSJRA9cCcOd7g0dzue47Bt/sBoySCcNgdgIDVnNfIbtLB+RJSXUMvYZjFOhwRba3AM
+ NJrWFcge
+ mrV+O3j78Gdr0SalLnd0/yRMckMeetmHMHEMgo9jz/zja06/h3GCMhFj6zbFeF2vfHEZ0FK0SWh84l/+0WIx6PxEHKhxRkQSPTa0DlWGhLVOaFAOw328Xkb9tp5U7bTBcxJ0huON80nI2P8sIZip9XpGk9lhv9CEQgOVoYt7kBNvEyecKHED+aV17aSa579J8Y3+ImZBSjpwmXeokOREhpJwtpVZpFFLVw/oz/cL7nwV3j4ZZeQaZJnZ5gOSqVT4sS84NnR3/sr4OJNxnAxft13oijr3sh2FIcC8/TLsitXpt02TFEide52qGqn5dFiympFPnXPylrc5qgdpEZF/lr6yF82oCCR/rx2wneKupJVNGsAPak7kZLpJFU/3TkiHN8/TLjsIc7W3ohxCVtLh8qJc5WVe9atQHWLtx/nwYIIkcl24vs5r2OdLdWNKciMWO+UO7n4shD7MGrJKm0m0ufZiXn5OwT0SJcm1rG31Nw6J+25tvkXi+Xgu48PM0foglmWRaSvR+nPARtUlL2ooHbPH+woRJgAcs6+gcrefocSDNV5SD18MMhQI+JT36XIcdaKs/CFJJghZnqjCBxRLrtQIpd6r2VXuh09z3oG6pbVwms05j0KQ7niEW7/bOOPa2AHad8i8KERwEMg20q+35EoA7EK3NOGYklq9wyg7VL/zbakvdpFMIHcAGa/sMQeAuXnBPMBljZm6Zc/MqY/kkib/GK/VWfDKhgv1p3qsczpQtYc4G7tfezAbmoPBVbP+t0dt/PrzNPOyTWu50WjM2dlSHVrKkSG57yLUuhjrIpuQW/2glG5awd1/m3nreZ5YsCn4XXZdQ64Kdlk8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,37 +92,36 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-If access_memory exits before the first update_schemes_stats(), the
-schemes' stats stay None and reading nr_tried at the end crashes with:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/damon: missing Fixes trailer for
+  damos_apply_interval.py bug fix
+--
 
-    AttributeError: 'NoneType' object has no attribute 'nr_tried'
+commit ba843c5ead980821fa4662a5fea5fce0c04f903e
+Author: Enze Li <lienze@kylinos.cn>
 
-Check for that and fail with the child's return code instead.
+> selftests/damon/damos_apply_interval: handle early access_memory exit
+>
+> If access_memory exits before the first update_schemes_stats(), the
+> schemes' stats stay None and reading nr_tried at the end crashes with:
+>
+>     AttributeError: 'NoneType' object has no attribute 'nr_tried'
+>
+> Check for that and fail with the child's return code instead.
+>
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
 
-Signed-off-by: Enze Li <lienze@kylinos.cn>
----
- tools/testing/selftests/damon/damos_apply_interval.py | 6 ++++++
- 1 file changed, 6 insertions(+)
+[Severity: Low]
+This fixes a crash in damos_apply_interval.py when access_memory exits
+before the first stats update.  Should this include:
 
-diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
-index 0ad110be0fb9..127253f29c9f 100755
---- a/tools/testing/selftests/damon/damos_apply_interval.py
-+++ b/tools/testing/selftests/damon/damos_apply_interval.py
-@@ -49,6 +49,12 @@ def main():
-             print('stats update failed: %s' % err)
-             exit(1)
-     schemes = kdamonds.kdamonds[0].contexts[0].schemes
-+    if schemes[0].stats is None:
-+        print('access_memory terminated early: %d' % proc.returncode)
-+        err = kdamonds.kdamonds[0].stop()
-+        if err is not None:
-+            print('kdamond stop failed: %s' % err)
-+        exit(1)
-     nr_tried_stats = [s.stats.nr_tried for s in schemes]
-     if nr_tried_stats[0] == 0 or nr_tried_stats[1] == 0:
-         print('scheme(s) are not tried')
--- 
-2.53.0
+  Fixes: ce7a2834659f ("selftests/damon: add a test for DAMOS apply interva=
+ls")
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206095226.3106=
+82-1-lienze@kylinos.cn?part=3D2
 
