@@ -1,154 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8785606A332
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 05:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4EFF0606A321
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 05:27:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BlY+zjKB
 Received: by kanga.kvack.org (Postfix)
-	id DE1516B05B2; Sun,  6 Dec 2026 00:21:39 -0500 (EST)
+	id 38CFA6B05B2; Sun,  6 Dec 2026 00:27:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D90A06B05B3; Sun,  6 Dec 2026 00:21:39 -0500 (EST)
+	id 33DB96B05B3; Sun,  6 Dec 2026 00:27:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C33486B05B4; Sun,  6 Dec 2026 00:21:39 -0500 (EST)
+	id 22C336B05B4; Sun,  6 Dec 2026 00:27:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 86C246B05B2
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 00:21:39 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 02956A837F
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:21:38 +0000 (UTC)
-X-FDA: 85512410718.22.9546CBC
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 399F6C0010
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:21:37 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LoccqCN5;
-	spf=pass (imf10.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E676E6B05B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 00:27:17 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 73EB31C4178
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:27:17 +0000 (UTC)
+X-FDA: 85512424914.14.C38502C
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	by imf26.hostedemail.com (Postfix) with ESMTP id A09E7140003
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:27:14 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=BlY+zjKB;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf26.hostedemail.com: domain of lkp@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796534497;
-	b=Y4zAfSbP10mGx2IcD8Zv80v+PkXU3xm8LkT3v4TdI5zD7BfZ20vXvFfNPy9NZ/Rc3QSqPv
-	m+bqbFVB36x0BJ8fuByyotFYGiRP2sVMqEDjOKkt1R7UarHQCuOiSCMXi2wLCfFvmVl3ti
-	SEcSzIOpC91fv/JjF5ZU+fb/gysLzlk=
+	t=1796534835;
+	b=z7sCvIPcpiGiM2Fd8uA1EvQxhi6Kea4jDX6IXDU/Xzk0NhDHNCtUSIYEjvNR5jtQ0ejo/Z
+	cWptan58qacIJVAAqspyxao5ApRJ4iE9PAp2DTJ78Yt047JdtRYW365HDDjU5fqJjC9RP3
+	FEGpBmpb7MGRMCDHwCbxZkTCb708tlQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796534497;
+	s=arc-20220608; t=1796534835;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
-	b=V8WM55sYFElf61qknGoJK6CaHQXQjYKaT2I7uwhBKAIiPIw0kLo9ynCfWnUPy7iB4GDTri
-	gv5aOrYnZi4OAxwyMvwTvqVBQ+a0suxSKtx/bGPO6LTdgip1GbsbFHWVfQyXqs8UBXc0uQ
-	xsyzEAP+C2Z5lenqw2D+xBebmGztkj0=
+	bh=HQjeQczrv3AjHCN6OO96W6UgZghvkK5Q29hNSv2VpHw=;
+	b=jttIe9LDWJVTOxin0Dp30TuojwoTbKJTs8GI+BvYZZIAzkQmbu4yn/01B2p1mWUbZ4eDqN
+	giVT2OF8gIKLWNwkETZYBcET8r0UZJP77h/0DEjziLSFKyWGDbDX6RLVrwgZcyzxBMeVkt
+	lmpZ+N4/O+6XGl0JjuHaFauoPncZBM0=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LoccqCN5;
-	spf=pass (imf10.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 0FF3040E43;
-	Sun,  6 Dec 2026 05:21:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31D3B1F0092B;
-	Sun,  6 Dec 2026 05:21:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796534495;
-	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LoccqCN5pzK4tir7n72B5EXBUjW4P/UZ5+LrV5pG+GN9cBMdOHJBtwzuuJxqiMG7d
-	 oCxIk+Yizv6iuKJ93Pd1YaUaiVk0PoJA+rZ6r2664v/XuKFVyiclSGm0zpUSG3GgiF
-	 rUTCbFmDmzoTwky9rQMN3rgHQfNXIqq9Byn3TXcTggGgjBF8tGVBDwBheeJQGehltN
-	 RnHlJsQfdknZhKhUpqVEY5zLq2VyhtEmSgYyIV+uPUPjIpwX9hDaYFX8sqVHacKiZp
-	 Oz6zzQIh40DIBu+9BMUyVbCvnbF/OwR6IZXXn2T0On5ySHYW4AbMsc2nZQ/06puinO
-	 a9destGk0bz9Q==
-Date: Sun, 6 Dec 2026 07:21:32 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	imf26.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=BlY+zjKB;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf26.hostedemail.com: domain of lkp@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=lkp@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796534835; x=1828070835;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=HQjeQczrv3AjHCN6OO96W6UgZghvkK5Q29hNSv2VpHw=;
+  b=BlY+zjKBM2sNBPbFnRm8hX+vyBo4XJzbnigq26pJWttWSUOOYQXkuTK5
+   iUfWMKXAQdCRGq5brfMJhSIgOoFeYM04EVO7WjxbIhvE+kgknDS8Datrn
+   pQxFPf4Eq3ReWcaXfyjp/DKMKuxHEPT8RGwIWwTVEMOktpESNkK7/nESi
+   no17RllrOhM9sCS7q5CFu3Vjiz8vg4w5sHEu6xU9B96HQejbxCNjTwcN6
+   rV9FXzEwb6tGi3q03qahFwuWlIXWZlJnih7yQd7LUBCfL7kdg+n8oAAo7
+   sT6X9H0Lt3AoZfRYA7cowN/m17nBXKyjJytkXbGdpZETD3yWVzqznFiQp
+   w==;
+X-CSE-ConnectionGUID: VnNONpZFRE6sCsoei+pB4w==
+X-CSE-MsgGUID: CX1lKvM8Qair60S5lyWNdQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5570927"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5570927"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 21:27:14 -0800
+X-CSE-ConnectionGUID: srbkOQ1bQbO5tyvB0OU56w==
+X-CSE-MsgGUID: QEu1WW5mRmCraTGDHxxQKg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="14430689"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 21:27:08 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xa4m9-00000001nSH-1FVH;
+	Sun, 06 Dec 2026 05:27:05 +0000
+Date: Sun, 6 Dec 2026 13:26:27 +0800
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>,
 	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axTw3CVt2evqesZ4@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-28-jarkko@kernel.org>
- <axTqOcDc2MuGtrGa@kernel.org>
- <axTtYKYBL50Ppboc@kernel.org>
+	Steven Rostedt <rostedt@goodmis.org>,
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, willy@infradead.org,
+	mathieu.desnoyers@efficios.com,
+	David Laight <david.laight.linux@gmail.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	akpm@linux-foundation.org, Yafang Shao <laoar.shao@gmail.com>,
+	andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com,
+	Petr Mladek <pmladek@suse.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	LKML <linux-kernel@vger.kernel.org>, kernel-dev@igalia.com,
+	linux-mm@kvack.org, linux-api@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>
+Subject: Re: [PATCH v9 6/7] prctl: Add support for long user thread names
+Message-ID: <20261206132123.M3PJzQtF-lkp@intel.com>
+References: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <axTtYKYBL50Ppboc@kernel.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 399F6C0010
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
+X-Rspamd-Queue-Id: A09E7140003
+X-Stat-Signature: fe758eq8exmmscfqtx6aum3scudta96o
 X-Rspam-User:
-X-Stat-Signature: ft9ufjits5qgzjcu76oefegd34wbj361
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796534497-775487
-X-HE-Meta: U2FsdGVkX19AQfZtpqsY960jnC8GYh/xITgGqRW8yReaH9ssXGJ6/9FIdIPB0xeudi0v+ziRDvDZG9CLq0UlWFf/iYDNnaRuT3V37ZkSZibhHvCL8qellf+3T0L1icCQsgjp1PdMeqcq2IlsfAiFSHUADG9MqJPum9UQS/Sft1asnvwv0Zpv3ycGrTGUJPLtu83+7x4uqCHt4D1w+Rpw3yHcqtQi29TbDnUVMOD/y9SOqHIKAnxknrvIEP2VDlVZ18AXyPNC8Cx3z0YbS9CoxSEbrE1WA/UuljrcVbDsfKuoD/9/wS1kyFU5HYQQaveJJ3KcghXnavAK92+4u800wiJBej0yp1Hc7VHVRMCj3+8kxAMZg8pubuVimUCTcrF4qLSM2erivPoFz6W0mpsnwIP4ntgC3UN4WtGv7/5dcFwQ3HAx4jgao2nOlMxfK+t407ym0QW7eDkiJ+pGlLCErrnxIhk1zz2kwnkQOvPvd3tMhotkz/3skQiYpGX8SJ8UAmNmL0m+HrzlGyIlaTtNPAWmngzXpLCKFP5eHlwGZO38d437cEKdpwKJ+L/rEgOVB0zxeeRC6b2n+hZyD5UNbSnKBYjEhZ8CmaEf8zvyKGpDd4NQBvkvdheqGLKdrpwz2ANha8+xxxTZEnGRonFpTMEulY0B56cCcIAKg6Nlznb4QjmIlelspP+Zo6xwA8XHR78eT2nn14CxBgegYh9XuLWPOIg0e/Q2ZiK4ihfGQzduU8JrI4yCcLiWw9P7qmIzJcEA3i62xLdBxz29JWo6lA8Thn7VlZJhobHRQwohd3ATNmE4v2uBY3Uyt2DhZc6YLKEsaiM9xgTp0567YQ2EUwqanrdPLFmjLET6QYrke6MZ8qF+Lq592TPyxNvdHjfIGKMShUxbQU0KmWulBfcOZB8kCWU+zp2wKiUK+X1Y2kKkXyTG8CefEKslK7ihcCEY/pxIrxaiU9uHj1hiFX+
- ADk7aHbf
- lqUO9/WwLJ8u56eOgpa4BpOZ+OQw7C9/FcgaxGKCGj9u+j/k4sQTtijJUywqV/q8Gtzm4oPqTFlf/J08cjAovvgj3h4VH0yxYISfqNj1i85KyWH+lG5f6aRqjaplxxXXI+hXs/Zwhp4OvwIfyrlkdVl5wIeofPHqgoIN+CYTKjG7NgyM2AqbZjTr8PXjzExX/E6OT2fbMLH/ILKpgiJ8CAdDditFhZAMxLS+9a9RgCEd67cRdPTFncGzEIq3dFVxmtX3e4PLVmI9ajgE4kcPPKvkNkJGOl7xaAVzHnlvy6TLW93CV6Dbop2sCLx35wgB1YKnFA1HE0FFSbREpw1GO0/yOAMIO22v7RX59YChSt0+9SOx6imKtYtAFhaiTc7Xi1515ECkPQDiqvuyPK2H03ALJQTvhIFz0E891KHujsrglP8DAGYDqZ2yXVFNzRv68aT8/QZyQPOOGV5dynCHKtYIYcxMcCm9HlVkN6kSrxEuczdaok5/LrAmM9Ygr/7en3VbjaT+rKhi63C0btuIDQ8hGUyEgLOu4uc6W
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796534834-152940
+X-HE-Meta: U2FsdGVkX191o09643Hl0gbfsJt7g6sVOQXsORmwkctNj6ghfTURQKApc0R2Q3ATnjNVK3FPVwXYQp3R99qV4k6xaU3kkklTlMRLxHSTR3X04gm8Rsjhplh36P6n2TuJN/dV9fzUWuS9/qfl22sdxnshgu2nPF0hil8QUSdEeAcGcqk+4EwaVfYCDMFjB3FeCaTqecGpmFrt9a9veU1bOsh/gehKpusYJ3Xqh1Vj+YsyXQLLqygzxMDFla5UHV6TuHioEzon6t//ureFoCY5Np3IKoc2y+EC5osdfjhUORdmr0fI4pt4LuXT51ljoSY/DGvk07Nn+VQBPZWvKf9ID9t+0sNKvs+dO7vpakAIWl8ZJA+KCIhNjrs78uEC6eYBJw5bOvxmgPRFyCwFn4wD/HYkUe1VTWt2zltFViVKhsIwOw9Ef08JvOsdU7g4VpWsyZHmj7UXUB9WoW5JeSF92kJgk5aZSj09MKK3mSuljGznKS+kVChCvtTkW76urRN23RSXOj9Sagoa3g1+ge8NzNNi0jWWBQc0D7RvlmiFVgD7TP7gilbpa3Tg8MZsoprXYc8InFqgi1CX+3NDZyD0GAkv8rRMK433kNmiROPWnIqLSLr2pK3vqNjjqlYMbfdCOgqK9pwYOHLxSjigPt0ZajinOWTux2St746tyRIpED2hSl0Xlma8vIQWSOefhRFnrP043R1P//D1WDZSFSjAUHuKJNEeR1SGA/LL73dNQRFDsGkmxEJqGdEocRXMhoO0c4CL2WgSLICemla51pbvo4FwST+LumjzLoA2h9LQxUzyyTEqyI0/TeVgZV3SeoPzxHfqAOaInoZuZdjuSMcXKGcIczUBippBcrpspD7060skuVhlXhXbx9dbE2wMAgBP0wDvFifBx/b2C160dVRI4E59jwZBAxzNGtuls0pQYjC3fIWV1W0lxeFCGaNTTo2Re9l+Kd1nSNEY67lwi82
+ /Kxt6YC+
+ xzhCwLploIknBoZQvgbspPex1X4yeWKkDTXUEmsZtkfh5y4H9Ia61cFGgBYa6UO+jEFUVci2G+srzC9Wr54qU+iJ83TWgqBryazbJsnDtmJf+8CbkxbrBxbEJSEf992H4nrlr7SbChIVJgrxcN/gjbKVhNXpL1vfVwWnlx58wC0nLMrl54BiybrJyvlrNPM0qKB3so6/4gy0smIK+wfnK0nhm/tFt8sCLElXMWagJCsmvXulg78S5QvvWy8ciyay244Gm9wo5mYMXt3Z3drc7TtGj/lTRIKwDN16Lk1Sg6KHcHjTA5YawIC7lZcWaOg0Tf4xgzY0NpDGHbmgr0odTA+WpjmEBE9XD038HHvAsKREOi+Te8lPHKquQUBqeJ9M+F+XjHs8DE1I+uQcxnYztyblHy43bkCQu6c1BlYECzBt+vadZTpwrqu4k+L5JWFvgN5DmqPaOtj2o2JtBOuU2ky0Gbl/qZyLEPqME8ZUECoP1pDcdBwBVq11vjYRx3N2URDiIrC6GW0YJVhOcl/fw6LFItEQBawHVEU6ZUkeRi1Gmom8omHjGKJwRLfCwPzL3EoZarHRn4qFCy1pXllhJPzudV3ZO/8BqxfOx+1J1r9MvcQ/BZEVvJSkDyvXFbXvr2nmhh1uk/wFBs8d9D3vLAPFou5d6PeAtQMIaTCDB0iUJqag3dqwqo6rU3gKIO3VCCMlpgwn1dATvb5s=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -157,49 +126,156 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 06, 2026 at 07:06:44AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 06, 2026 at 06:53:17AM +0200, Jarkko Sakkinen wrote:
-> > On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
-> > > Add a page that pulls in existing kernel-doc and link it from the
-> > > userspace API index.
-> > > 
-> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > 
-> > Documentation has been extensively refined:
-> > 
-> > https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
-> > 
-> > It contains a lot of datasheet type of tabular information and lists for
-> > checking up things, and is actually a useful guide now to navigate all
-> > of this.
-> > 
-> > The kdoc inclusions from other subsystems than runfd have been removed
-> > as a result. Also associated kdocs have been rewritten in the style
-> > and conventions of the respective subsystems.
-> > 
-> > The supplemental documentation I added fully supplements it (and more),
-> > and kdoc-inclusions are only used for runfd API.
-> > 
-> > I made these changes because documentation was not in par with the
-> > implementation anymore, and any interleaving between subsystem
-> > changes should be wiped away as spotted.
-> > 
-> > The documentation contains detailed information of all phases of the
-> > container life-cycle and various constraints affecting them.
-> > There's also code examples.
-> 
-> I chose datasheet/spec style format because it is a checkup list for the
-> patch set. Something is probably wrong if there is a mismatch between
-> the written assumptions and implementation, and this parity must be
-> reached and retained.
-> 
-> Anything written to rst applies only to the version at the Git branch,
-> at most (as I need to actually check that), and future versions of the
-> patch set (as a precondition).
+Hi André,
 
-Verification is totally doable manually as there is not whole a lot code
-to begin with. I think this can be considered as an objective security
-advantage, if the implementation is transparent like this.
+kernel test robot noticed the following build errors:
 
-Br, Jarkko
+[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
+base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
+patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-6-98244983d8b3%40igalia.com
+patch subject: [PATCH v9 6/7] prctl: Add support for long user thread names
+config: arm64-randconfig-1000-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206132123.M3PJzQtF-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6848dd71890aaccc282832edd53a6091230d6bb3)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206132123.M3PJzQtF-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261206132123.M3PJzQtF-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from arch/arm64/kernel/asm-offsets.c:11:
+   In file included from include/linux/arm_sdei.h:8:
+   In file included from include/acpi/ghes.h:5:
+   In file included from include/acpi/apei.h:9:
+   In file included from include/linux/acpi.h:14:
+   In file included from include/linux/resource_ext.h:11:
+   In file included from include/linux/slab.h:17:
+   In file included from include/linux/gfp.h:7:
+   In file included from include/linux/mmzone.h:22:
+   In file included from include/linux/mm_types.h:11:
+   In file included from include/linux/rbtree.h:24:
+   In file included from include/linux/rcupdate.h:27:
+>> include/linux/sched.h:326:2: error: expected identifier
+     326 |         TASK_COMM_EXT_LEN = 64,
+         |         ^
+   include/uapi/linux/prctl.h:62:27: note: expanded from macro 'TASK_COMM_EXT_LEN'
+      62 | #define TASK_COMM_EXT_LEN 64
+         |                           ^
+   In file included from arch/arm64/kernel/asm-offsets.c:11:
+   In file included from include/linux/arm_sdei.h:8:
+   In file included from include/acpi/ghes.h:5:
+   In file included from include/acpi/apei.h:9:
+   In file included from include/linux/acpi.h:15:
+   In file included from include/linux/device.h:32:
+   In file included from include/linux/device/driver.h:21:
+   In file included from include/linux/module.h:20:
+   In file included from include/linux/elf.h:6:
+   In file included from arch/arm64/include/asm/elf.h:133:
+   In file included from include/linux/fs.h:5:
+   In file included from include/linux/fs/super.h:5:
+   In file included from include/linux/fs/super_types.h:13:
+   In file included from include/linux/percpu-rwsem.h:7:
+   In file included from include/linux/rcuwait.h:6:
+   In file included from include/linux/sched/signal.h:7:
+   include/linux/signal.h:98:11: warning: array index 3 is past the end of the array (that has type 'unsigned long[1]') [-Warray-bounds]
+      98 |                 return (set->sig[3] | set->sig[2] |
+         |                         ^        ~
+   include/uapi/asm-generic/signal.h:62:2: note: array 'sig' declared here
+      62 |         unsigned long sig[_NSIG_WORDS];
+         |         ^
+   In file included from arch/arm64/kernel/asm-offsets.c:11:
+   In file included from include/linux/arm_sdei.h:8:
+   In file included from include/acpi/ghes.h:5:
+   In file included from include/acpi/apei.h:9:
+   In file included from include/linux/acpi.h:15:
+   In file included from include/linux/device.h:32:
+   In file included from include/linux/device/driver.h:21:
+   In file included from include/linux/module.h:20:
+   In file included from include/linux/elf.h:6:
+   In file included from arch/arm64/include/asm/elf.h:133:
+   In file included from include/linux/fs.h:5:
+   In file included from include/linux/fs/super.h:5:
+   In file included from include/linux/fs/super_types.h:13:
+   In file included from include/linux/percpu-rwsem.h:7:
+   In file included from include/linux/rcuwait.h:6:
+   In file included from include/linux/sched/signal.h:7:
+   include/linux/signal.h:98:25: warning: array index 2 is past the end of the array (that has type 'unsigned long[1]') [-Warray-bounds]
+      98 |                 return (set->sig[3] | set->sig[2] |
+         |                                       ^        ~
+   include/uapi/asm-generic/signal.h:62:2: note: array 'sig' declared here
+      62 |         unsigned long sig[_NSIG_WORDS];
+         |         ^
+   In file included from arch/arm64/kernel/asm-offsets.c:11:
+   In file included from include/linux/arm_sdei.h:8:
+   In file included from include/acpi/ghes.h:5:
+   In file included from include/acpi/apei.h:9:
+   In file included from include/linux/acpi.h:15:
+   In file included from include/linux/device.h:32:
+   In file included from include/linux/device/driver.h:21:
+   In file included from include/linux/module.h:20:
+   In file included from include/linux/elf.h:6:
+   In file included from arch/arm64/include/asm/elf.h:133:
+   In file included from include/linux/fs.h:5:
+   In file included from include/linux/fs/super.h:5:
+   In file included from include/linux/fs/super_types.h:13:
+   In file included from include/linux/percpu-rwsem.h:7:
+   In file included from include/linux/rcuwait.h:6:
+   In file included from include/linux/sched/signal.h:7:
+   include/linux/signal.h:99:4: warning: array index 1 is past the end of the array (that has type 'unsigned long[1]') [-Warray-bounds]
+      99 |                         set->sig[1] | set->sig[0]) == 0;
+         |                         ^        ~
+   include/uapi/asm-generic/signal.h:62:2: note: array 'sig' declared here
+      62 |         unsigned long sig[_NSIG_WORDS];
+         |         ^
+   In file included from arch/arm64/kernel/asm-offsets.c:11:
+   In file included from include/linux/arm_sdei.h:8:
+   In file included from include/acpi/ghes.h:5:
+   In file included from include/acpi/apei.h:9:
+   In file included from include/linux/acpi.h:15:
+   In file included from include/linux/device.h:32:
+   In file included from include/linux/device/driver.h:21:
+   In file included from include/linux/module.h:20:
+   In file included from include/linux/elf.h:6:
+   In file included from arch/arm64/include/asm/elf.h:133:
+   In file included from include/linux/fs.h:5:
+   In file included from include/linux/fs/super.h:5:
+   In file included from include/linux/fs/super_types.h:13:
+   In file included from include/linux/percpu-rwsem.h:7:
+   In file included from include/linux/rcuwait.h:6:
+   In file included from include/linux/sched/signal.h:7:
+   include/linux/signal.h:101:11: warning: array index 1 is past the end of the array (that has type 'unsigned long[1]') [-Warray-bounds]
+     101 |                 return (set->sig[1] | set->sig[0]) == 0;
+         |                         ^        ~
+   include/uapi/asm-generic/signal.h:62:2: note: array 'sig' declared here
+      62 |         unsigned long sig[_NSIG_WORDS];
+         |         ^
+   In file included from arch/arm64/kernel/asm-offsets.c:11:
+   In file included from include/linux/arm_sdei.h:8:
+   In file included from include/acpi/ghes.h:5:
+   In file included from include/acpi/apei.h:9:
+   In file included from include/linux/acpi.h:15:
+   In file included from include/linux/device.h:32:
+   In file included from include/linux/device/driver.h:21:
+
+
+vim +326 include/linux/sched.h
+
+d6c23bb3a2ad2f Peter Zijlstra 2021-06-11  319  
+3087c61ed2c485 Yafang Shao    2022-01-19  320  /*
+3087c61ed2c485 Yafang Shao    2022-01-19  321   * Define the task command name length as enum, then it can be visible to
+3087c61ed2c485 Yafang Shao    2022-01-19  322   * BPF programs.
+3087c61ed2c485 Yafang Shao    2022-01-19  323   */
+3087c61ed2c485 Yafang Shao    2022-01-19  324  enum {
+3087c61ed2c485 Yafang Shao    2022-01-19  325  	TASK_COMM_LEN = 16,
+bd37df8d916310 André Almeida  2026-12-05 @326  	TASK_COMM_EXT_LEN = 64,
+3087c61ed2c485 Yafang Shao    2022-01-19  327  };
+^1da177e4c3f41 Linus Torvalds 2005-04-16  328  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
