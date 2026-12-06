@@ -1,102 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10BE4606A322
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 02:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9C54606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 03:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=auSjzWi1
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rsl5O1IR
 Received: by kanga.kvack.org (Postfix)
-	id 129F26B00EF; Sat,  5 Dec 2026 21:58:09 -0500 (EST)
+	id 1BF616B00EF; Sat,  5 Dec 2026 22:12:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 101E96B05B1; Sat,  5 Dec 2026 21:58:09 -0500 (EST)
+	id 170306B05B1; Sat,  5 Dec 2026 22:12:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 03F1E6B05B2; Sat,  5 Dec 2026 21:58:08 -0500 (EST)
+	id 087206B05B2; Sat,  5 Dec 2026 22:12:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D318A6B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 21:58:08 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 45AA0140396
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:58:08 +0000 (UTC)
-X-FDA: 85512049056.28.84B41A4
-Received: from mta1.migadu.com (out-218.mta1.migadu.com [95.215.58.218])
-	by imf26.hostedemail.com (Postfix) with ESMTP id BD2E4140006
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:58:05 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=auSjzWi1;
-	spf=pass (imf26.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.218 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C04EB6B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 22:12:56 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 265394079B
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 03:12:56 +0000 (UTC)
+X-FDA: 85512086352.24.D0BC9C1
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 610E1A000C
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 03:12:54 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=rsl5O1IR;
+	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796525886;
-	b=e7ATzI1qoRLLFtJXRwfiisGoPhPIiX6p7Wl9sUSC17yoRA0G4yyLeR4tmH6tXm8Tumsf2U
-	x1Au6GE0eBA5gnItEY8tltbcFoMp6wcxe/KnwR5cvtlKIUHcNpKoVZCFmtHFA82M3YqW3F
-	jGklv/BG+4GmocgF7jM6wY1mfWNfFPA=
+	t=1796526774;
+	b=lnC5vAY18prh5dIIYwD3LysSKWT2//ddKEt/c+yAHhAtkcN5Q5G2mFRAEutsucSh6yptSB
+	mErfI8+G64kiBlJJwKELenu1Uacs6w7BCh5T3R8EalGJTk/QC2klVWnuyYkfiDsQLavKrb
+	eS8YXYW6DjzVMKsHFqBJU1R6J/lrSes=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796525886;
+	s=arc-20220608; t=1796526774;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Q4Das3xGa2HYvKG99kB03E2qf/ZN9/M0qsQdz9a4xDU=;
-	b=nFvm9BnZAfnUH/jmkInpJk+yJIhWhSvTq1Pf+zi/2n3i4D343rEj0hdwaopd8PWAnwoKAE
-	Dl+fPkEMiiDyZZ0saxheZ+VQSeRd0V/fYo+Np5EcHzk6SH5oQXXQlLtPoB3jOFra/s7xW7
-	cXw/WPpOAii3xMdnn2IAxfP9RpKcAqM=
+	bh=K+ijP5UvnJ2URJxdknv+uMbAqHTSeLTexWYkAeBR3hM=;
+	b=FaNZWK5NRQy/dxmWLxE97BItsr8xbZVAunD1T8taHrCeAGZqgSbiKU9u6UW//+51XZG66s
+	aOGk76egsaVgDe1Ba7iF64LP/SAXbgPvUnAnUu2AbP+eJVqkXV0cbkE/dX5BDF2e4jYfB7
+	cq2qIUNabyae8RaETnSWlGDoVGn2Rh4=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=auSjzWi1;
-	spf=pass (imf26.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.218 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=n5TaEyaWnMEk0GMMFGEee/e4w7CWviszp7l7QFISukc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796525884; v=1; x=1797130684;
- b=auSjzWi1lEVwkf5/H1H7twBt52xB57lGA5HLd/Og/qwazaG+tqTbWPAWTiABjttmqMwd37Qo
- ReaxLIvYTKuHSkE1n5SOD3tdONfFLYH+cO9euL77jHwtUfWOFmasOW3j27raj0gCQgPmLrjXWBw
- FMab5OnffWVOqoi90ENK8i1w=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id b0f03a0d41e70b45;
-	Sun, 06 Dec 2026 02:58:04 +0000
-X-Mizu-Trace-ID: b0f03a0d41e70b45
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=rsl5O1IR;
+	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 81C63611A0;
+	Sun,  6 Dec 2026 03:12:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88A01F0093B;
+	Sun,  6 Dec 2026 03:12:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796526773;
+	bh=K+ijP5UvnJ2URJxdknv+uMbAqHTSeLTexWYkAeBR3hM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=rsl5O1IRTx4nRl5lHSO8Ch+GGB5BG1DBfvwmvAjwE9oXZYUltwNHeknmcr/hEFS2q
+	 CSD85ISoLTDpshMr+GE0c0QW8eSqCpKIgrBCF2zxMTcft5IVoxnE8ZYgRVGAmHdAfG
+	 8mUuDp0pLUz5FxfIdc0ybaXeLC8XO1vGUdC/qDlo=
+Date: Sat, 5 Dec 2026 19:12:52 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Muchun Song <songmuchun@bytedance.com>, Oscar Salvador
+ <osalvador@suse.de>, Miaohe Lin <linmiaohe@huawei.com>, Mike Rapoport
+ <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, Naoya Horiguchi
+ <nao.horiguchi@gmail.com>, Joao Martins <joao.m.martins@oracle.com>,
+ linux-mm@kvack.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
+ HugeTLB folios
+Message-Id: <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
+In-Reply-To: <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
+References: <20261205121205.83068-1-songmuchun@bytedance.com>
+	<20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
+	<E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 1/2] mm: list_lru: fix XArray node leak at destroy
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261204173929.2355221-1-hannes@cmpxchg.org>
-Date: Sun, 6 Dec 2026 10:57:48 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Chris Mason <mason@kernel.org>,
- David Hildenbrand <david@kernel.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- linux-mm@kvack.org,
- cgroups@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dave Chinner <david@fromorbit.com>,
- Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <C935ACCB-02D5-40EA-90EE-DAF71D667E99@linux.dev>
-References: <20261204173929.2355221-1-hannes@cmpxchg.org>
-To: Johannes Weiner <hannes@cmpxchg.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Stat-Signature: u9kp1hctx6b9d4daybwx6xhdgwsdbjof
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: BD2E4140006
-X-Stat-Signature: u55d74rofumw6jb3wbuoyopmic3jwp3s
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796525885-299729
-X-HE-Meta: U2FsdGVkX1/BnVmKnFO2S+x+H+Utaf5WzMToio7pgmF/bYEuYVAuChCrEnrwrzCZGJ7680UL0/BC0e15f7P/t4cWB5TC8DQ8t/F0HrC2aUDvQHudarHKDUWlw8HpJ4u6P6q34w4+BN8fFcunEogP9o8PRpwQ+jg8TuA5XXz9jr9elzFiSP0uMaXx2013X9bS2dVPWiNmfsbRmteM+xwKX1ETtSafnFCZfV4ol3oY2zP6oBEgHWzR328yvSbUrhga7+EJ0zanQFKo4eqg0jPEWerDgQ9PU6X06olUxkMf95Ql56E+3oOEjDjZiKpcQCuegt5LRFRP6ooj02SFxUg+4FxF70ETIHK61va3JBepsXzTK9NE2ddy9nNNWVu3APjNDYfdvObwAWy+a91oeluk5VwADxw4YTCmNG4uOBtVQjO3ulBRA7cppLDrNVb6pgFAVQzzo1HLUXaoll3LMB2cstbMBsjJWlVKaKmLwMs4pr63GX6Wbmv4Ps0WqaWAAcK32dyHwo1vSl8kMinZORG5DBipicu7WZt2NJVlEge0Bolbc8Bot2oQ853XOXh1TfhjKfEK+1Jgi56KsKZG2b+Em1yFNoNVZrFBoVMSaPvwYZucme9esWDeYHN6ZyzTGDBahegS1EcCaf3qzLxsWheq2CbJbBYdwUNKTA+RgkIKUR7kRGgvyZaZHobjv2ibJC+IndjW0LT8yNLFMQe++pLvt2hnKFwU8xw/VwcUtYTWaLYETHvAQZspOxiG/K+6nfUyMnN599/BLUhixJBoJVl8tqXo9bMyq9atpfgJchVsdhLm7JaOtMzNi/+tD+8Lguj4rLO32BEomSs4Ht7y37VRtn2gHrLxCHz150hwrjOdQS9eY+Ynstl8LMDZCI4U9QHA/Mt0EhbWTJ1ZB+qJrRFOZFHUO6Gto76hLdCnfhSuqG7/joY5R2/wUOkfzq7F+pF6Jxj+DOnyLRqsgj+px9V
- cff5s4z/
- fDblj7psedazHkXPJq1DNbVnjkXOy2Qg82oxi6jbkNeVDgYsq7jStfyQw2VXfwNy64edjlGcO8DGDPFw5h3vucdw/IQxbW9YwcRJ7jFEeV6oHLGdgW1gFh42Wbzej3NbFXtKqijF5i66qelEjVJnJVF429UK4b6losqnsyoWJBFbhTqfCg87h1K1ndB6UyRGx0q1DXmW6jLDXtAORuOvkDD03fd6IEqJDlM5NQzw5dHuuE5ZiUfzz/fQLUaLNmRmUm5pg6VbHw9bfGe+1ecwe0yyuYPtFtvMJY3j6rjJ8J07tAEu8Tfr2Xo+r05subTQAI+fMvTkn5q0ARbyfUA1gFSEDFafgmO7QOZtNFyH5e5g4dUmu94leb1Jkxz1WuukK1Acy6O6eCV3yNmvxXtwHGiIUSlEsGYIVwI/fCmB6d/p79WyBbcpz+M5gA9NZH8q4fAEloelNJrovuu8sr4kEx6i5wAnYdujrBeVXpqvOt3O+bs1wlLvvlkPMefXjRXjhXuClKtjbDqQTvUM8DoSrE9SsMghtB2eox3+Fqv6nHZ2M5OrnpeEr+r0f251hDkUo06lX3ADS+XH8J/dZZRZO+6Xmrav/lDrKcSkf6ZHXsOGp7/XjPB2NPkzoncKb9EP6UW0yoVGZgR5ZP5VvSBekaBfDq2YWO9C17W5gVobp7Yo8Pr96lo0WtCgqvw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 610E1A000C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796526774-850288
+X-HE-Meta: U2FsdGVkX1+x28SjEZSVkgSDVylOd+C2RQfjLNrmT3gqkSQgX2YVRKXDYdU/NrKpbu52hFiwaSYyEM8HmkXbLYMt/Nc1TPn/SD/HJfWsdu9nN2kHYqsr4iRQjnE7lwejwS4OPP1d2Nxzde0sv2hmGLFhqUn8S8tMc0C4joifM8FM9eK6Hh/4nMY2AXJAVPSyFAnAJmsZ03U/cLcz9adBFYmFP2KgEfsQj0fYGghx0CFYe2ExD1clkxltSqV7LydNlFHyfNXPRHl8oUv4unlMaXUtqKkPwi4Mx+JmVrnXHGqyOXVpySjl4mV3XQXWa4J3ltlmcpjl9ccGEi6JS9+wTpRLFu0cBpBS8VoLd8/nD66wVEbWTunRk7f42LEtww4G2aUopCl6khkHIZn/mMU7rFAkG0jy6Us0X26YfVmtc0FBWw40nK91bpHIzfKpDQ0M2nxNyre+Iqu6NgDOCYGAXr4h4Vt6wLFNwN1Hb3V52lggavhRrg2FcepVt5BtHPs2e8yahWdDqxJO+Geh/z262RWQmRT+TolZEdrADcqko0gwfWXJIQlnbLNovteRb59uYLycN2dK244WemQzvFwqQr76xtFK+9pUJfEZRVFmhrEejtpnsMJc6HmuVoJUBb9keqsqn91dlnuoBxzNTeaDklafoLJhwTaNvrHQl/1nA1XhzBnWo5OG31Il50qc3iG4mH7sEIYYnLJMXEPgL5E3NuUa5f4l4GkG3NWaIlJnxoUKMLBlIbq0orl3cpAxj8lGIEyUVz8XxYK98ffSW1+HzIsH7fxAkn33DHHka/XbYHk7Bvp1OeFClw951B/ARoFwcvxNjBv0ogyAhvAGSTZPaG3giuRBb7KWT1mgUfc8PfYyhfjt46u3kHhiIiASxZBL+ScGZ6mOGu7iY6WA/AtDt/WzFfbbPGaKVBJWlKFzo7kwQd8tRmiUrHcKiJ/0G9ikg5t9V+1Ijqe5eeLn7KB
+ eezN5ldh
+ 69g9KAHTTkB1KUZu4VVaLL3oxzlhFcAada3s3p2/FZjyddbH0WY2NPkAl0ZnvRWBovON5OQaVT/yTBaQ7eA2j+w5DcObAWnj6EanQp7cEgoZy7/MiIOyfAwXdwMtD7ZC/3lNt0j8mD4GqUX50v5bm3ljvvC4rK7k2zI1bCjkEJE834CiazbNqKnClVBR1gJOKEBg2sPp6lsn8SUyuTuepkee9myOurQaJl+oEzGiPRkaPTvWKhQc+rc2vDdabrW000g9DvoAYjndcUdlQmcxvSSgG0YZai3IFWRq6U6nuhvWzTkWy+t+t6ZvrHtJPwaAOgLCdfGIMoZ7o9hbeVsjeScuDtUCOIevn79pMa9qjGD5zlm4skESXv+JgPiUyn0jPhs2ezJIsDINsrhUyFUS5zS6d7wElK9LF6VDvNx+yNXGl2P6ybEAO+/LVuoV1TdF4NBJR/sFR6sfgvIhDtizqE7Faa2WP/NRf+CM13l1DI5cUvak9VvQCZK9b6XBmVeTzPxsnyt+sPlZv4GflUTkuC/R1Is3vrDizqaOTig08dTgh/mnSWJ7grZcewr5KtRBH0LY+TkYIlcSxrCCVbY/7+yui5EKBeGcMLvI7fj9f4+cnvBF3TJohCkAeE8pb2vAUnR6T
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,48 +98,125 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sun, 6 Dec 2026 10:26:05 +0800 Muchun Song <muchun.song@linux.dev> wrote:
 
-
-> On Dec 5, 2026, at 01:39, Johannes Weiner <hannes@cmpxchg.org> wrote:
 > 
-> From: Chris Mason <mason@kernel.org>
 > 
-> memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
-> and relies on the XArray to free each node once its last entry is
-> gone. That is not how an XArray is torn down. A node can exist
-> without entries, and nothing frees that one; it also keeps the count
-> of its parent up, so the parent and everything above it stay
-> allocated as well. The API has xa_destroy() for this: free the
-> entries, then call it to free the nodes.
+> LGTM. But some nits bellow.
 > 
-> Empty nodes come from a store that gave up partway. xas_create()
-> builds the path to a new index one level at a time, and links each
-> node into the tree before it allocates the next. If that allocation
-> fails, the linked node stays. This is by design: once xas_nomem()
-> has refilled the cache, the retry descends into the node and
-> completes the path, and later stores reuse it too. But if the retry
-> cannot allocate either, the store returns -ENOMEM and the node stays
-> empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
-> page cache allocates a node under memory pressure.
-> 
-> The leak is small, a few nodes per list_lru, and shows at umount.
-> 
-> Fix it by calling xa_destroy() once the entries are freed.
-> 
-> Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
-> Cc: Dave Chinner <david@fromorbit.com>
-> Cc: Kairui Song <kasong@tencent.com>
-> Cc: Michal Hocko <mhocko@kernel.org>
-> Cc: Muchun Song <muchun.song@linux.dev>
-> Cc: Qi Zheng <qi.zheng@linux.dev>
-> Cc: Roman Gushchin <roman.gushchin@linux.dev>
-> Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
-
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
 Thanks.
+
+> 
+> I think these comments were generated by AI, so they're not very concise. I feel
+> we should rewrite them.
+> 
+> This information is suitable for commit message, but it seems a bit too clunky
+> to put directly in the code.
+
+ok.
+
+> > + * Context: The caller holds mf_mutex, and either a reference on @folio or
+> > + * hugetlb_lock.
+> 
+> We usually use lock-assert. We only use comments when the code can't express it.
+
+yup.
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
+Date: Sat, 05 Dec 2026 14:50:00 -0800
+
+When hwpoison_filter() rejects an error in a HugeTLB page,
+memory_failure() returns -EOPNOTSUPP but leaves the page marked as
+poisoned.
+
+The filter rejects a page when a tester has used the hwpoison-inject
+module's corrupt-filter-* debugfs files to limit a memory failure test to
+one filesystem, one memcg or pages with certain flags, and the page is not
+one of those.  Nothing else registers a filter, so only such tests are
+affected.  Found by reading the code.
+
+Depending on where the error was, the folio stays poisoned, or a tail page
+still has PG_hwpoison set when the folio is later freed to the page
+allocator.  free_pages_prepare() only refuses a PG_hwpoison page at order
+0, so that page goes onto the free lists.  When it is later allocated, a
+kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
+init_on_free) quietly discards the allocated block and retries, so the
+memory is lost.  Other kernels hand the page out with PG_hwpoison set.
+
+The filter paths undo hugetlb_update_hwpoison() with
+folio_clear_hugetlb_hwpoison().  That function is for a folio which is
+being freed to the page allocator: it moves PG_hwpoison to the raw error
+pages, and it does nothing if the folio's vmemmap is optimized or
+HPG_raw_hwp_unreliable is set.  Add hugetlb_undo_hwpoison(), which removes
+what hugetlb_update_hwpoison() added, and use it at both places.
+
+A/B testing result: the same hwpoison filter rejected injections into four
+distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
+into the head of both a free and a mapped folio left KPF_HWPOISON set.  On
+B, the head flag was clear after those injections.  Tail injections did
+not leave the head flag set on A, so the observed A failure concerns the
+head cases.
+
+Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
+
+ mm/memory-failure.c |   23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
+--- a/mm/memory-failure.c~mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned
++++ a/mm/memory-failure.c
+@@ -2003,6 +2003,25 @@ static int hugetlb_update_hwpoison(struc
+ 	return ret;
+ }
+ 
++/*
++ * hwpoison_filter() rejected the error which hugetlb_update_hwpoison() just
++ * recorded.  The folio was not poisoned before that, so clear all of its
++ * HWPoison state.  The error was not counted in num_poisoned_pages.
++ */
++static void hugetlb_undo_hwpoison(struct folio *folio)
++{
++	struct raw_hwp_page *p, *next;
++	struct llist_node *head;
++
++	lockdep_assert_held(&mf_mutex);
++
++	head = llist_del_all(raw_hwp_list_head(folio));
++	llist_for_each_entry_safe(p, next, head, node)
++		kfree(p);
++	folio_clear_hugetlb_raw_hwp_unreliable(folio);
++	folio_clear_hwpoison(folio);
++}
++
+ static unsigned long folio_free_raw_hwp(struct folio *folio, bool move_flag)
+ {
+ 	/*
+@@ -2076,7 +2095,7 @@ static int get_huge_page_for_hwpoison(un
+ 	 * and reuse.
+ 	 */
+ 	if (ret == MF_HUGETLB_FREED && hwpoison_filter(page)) {
+-		folio_clear_hugetlb_hwpoison(folio);
++		hugetlb_undo_hwpoison(folio);
+ 		ret = MF_HUGETLB_FILTERED;
+ 		goto out_unlock;
+ 	}
+@@ -2164,7 +2183,7 @@ retry:
+ 	folio_lock(folio);
+ 
+ 	if (hwpoison_filter(p)) {
+-		folio_clear_hugetlb_hwpoison(folio);
++		hugetlb_undo_hwpoison(folio);
+ 		if (migratable_cleared)
+ 			folio_set_hugetlb_migratable(folio);
+ 		folio_unlock(folio);
+_
 
 
