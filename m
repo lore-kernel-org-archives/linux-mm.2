@@ -1,91 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DC07606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  5 Dec 2026 23:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD17F606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 00:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NetoKGO8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pcteUVT0
 Received: by kanga.kvack.org (Postfix)
-	id B18706B00EF; Sat,  5 Dec 2026 18:50:32 -0500 (EST)
+	id 96F386B00EF; Sat,  5 Dec 2026 19:43:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AC9576B05B1; Sat,  5 Dec 2026 18:50:32 -0500 (EST)
+	id 91FCE6B05B1; Sat,  5 Dec 2026 19:43:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9B7F06B05B2; Sat,  5 Dec 2026 18:50:32 -0500 (EST)
+	id 835686B05B2; Sat,  5 Dec 2026 19:43:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 645376B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 18:50:32 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id A78954077B
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 23:50:26 +0000 (UTC)
-X-FDA: 85511576052.05.307151E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id D86F540007
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 23:50:24 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=NetoKGO8;
-	spf=pass (imf01.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 5CA836B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 19:43:54 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id D58E3160741
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 00:43:53 +0000 (UTC)
+X-FDA: 85511710746.06.3B9EB08
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 1ACB7A000E
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 00:43:51 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=pcteUVT0;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf25.hostedemail.com: domain of zcliangcn@gmail.com designates 74.125.82.47 as permitted sender) smtp.mailfrom=zcliangcn@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796514625;
-	b=nVuXFbVee5idww8+ywAs8mPhCHbjWinjKREyG9Qjbp+0t6fA4ezYx+w1Nx0INRemaYYioi
-	BP1wVkTSLnp+BubEw29AQZOPJZlPPDKeHLo63KQ3mdWphXigvwRzvxz47fmznuaX3ibOns
-	CuEEhkThol0ZIS6nsPPsi/AARhKC8tA=
+	t=1796517832;
+	b=XSMCL1bi5DXxu8lQEUaWUsQp5hZXN7PhMHiAC75o/yNW2qLU1ZmmSX2XvY6VcRcptKSoWJ
+	0pH9JilwopAu/d7pHG8yOhUeYTv/WNqH9dQc7OocJSfAo+MkyK2VFOb9fWJcTh28dsekMz
+	fxMveujAwmaIP6XdvP7N/V5msPIvVNM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796514625;
+	s=arc-20220608; t=1796517832;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dSnMON8dqwkXR9JgqYE9fOSObLO8JoWW0btD///fWzE=;
-	b=gSnUpWh/blmsagI6LG7NDlpcybHUxqJ9rLd+zFxD6t3n+imQA1xrYNY2KWqh/EbTTN6llP
-	Ym4Coezr4z3vq5NAfJUBSUqVVhrrLxStR+zs4T7F+KKB2osec1oLWlvJjvayyPpYqS4bIw
-	rJLgdfcLZcAULp8FMEsjDfmibVPTovk=
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=zbFv+/zRT/tYtUxRnXcczz39tsR/Pm62fLdvNUFk1EU=;
+	b=LFxtnlj0Lqy1EJ1HlR0/RTeHFjaNNkM2E3Hmc4R/JEqdFFVMQYqZfW74IWuv/ZHdsMCWDG
+	JlmY1TOe0j7jUu/SBz9/sw1FB6zhN5lnIUz7MspbYN0cVUvjshFeh3n3OTOumkXs7fuAi4
+	ZMhbvF83nbaYZ8Abkz8MKnCT+/r3tsM=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=NetoKGO8;
-	spf=pass (imf01.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CFB63423BC;
-	Sat,  5 Dec 2026 23:50:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870EA1F00A07;
-	Sat,  5 Dec 2026 23:50:23 +0000 (UTC)
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=pcteUVT0;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf25.hostedemail.com: domain of zcliangcn@gmail.com designates 74.125.82.47 as permitted sender) smtp.mailfrom=zcliangcn@gmail.com
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3686014c88.1
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 16:43:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796514623;
-	bh=dSnMON8dqwkXR9JgqYE9fOSObLO8JoWW0btD///fWzE=;
-	h=Date:From:To:Subject:In-Reply-To:References;
-	b=NetoKGO8WFglrkF59zv79b6+dPzukj9p1NRZas/3se9X9RQ6Ot5/kJExdPpch/QTb
-	 cHtLHeCvf2qUEVm2Gkja2UVf1FYLFNxIEk3TVGHxrdRCEVIwNMNjw9ADQBVE8qK0nI
-	 UIUk9LIWVIjqwMmcSTUbTI6v5UtOxWpxqCURW92o=
-Date: Sat, 5 Dec 2026 15:50:23 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Ziheng Wei <zihengw03@163.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon
- Romanovsky <leon@kernel.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] lib/test_hmm: hold devmem_lock in
- dmirror_fops_release()
-Message-Id: <20261205155023.075eafd003c2d06fee0d88c3@linux-foundation.org>
-In-Reply-To: <20261205143401.46fc7200cfde7914ca7e34a6@linux-foundation.org>
-References: <20261205074354.83986-1-zihengw03@163.com>
-	<20261205143401.46fc7200cfde7914ca7e34a6@linux-foundation.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796517831; x=1797122631; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zbFv+/zRT/tYtUxRnXcczz39tsR/Pm62fLdvNUFk1EU=;
+        b=pcteUVT08ORa5c8rY9AuZ8tw3MXIVfQ67JBZgLsLAXgD9jiNIalNACZndAA8ekVJ5q
+         E/UyPdJT0w58FTpkmXQMEljD3bsl0ghdviLu+NNrVAF39jemm/CBctwE90g+niFUZlz8
+         8NL0wlQp5lUTekCyb9EFdGbIZ25BQnmoH21IIfOQABePqfS6hEeCNrBq2ybXHJQovckc
+         LbTZL/F1/YnSPaltjO1PEGh7+uIhsYjSeZTo/RaiXnJj0rk/RRo5IS/FJWxBmpfTbZdD
+         M0qYKTin59Rj3cz2tJ/DMZSNhSuaf1lmScadlD+1XgrURx0C5/pGZjXr2N1nURCELbRS
+         dbjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796517831; x=1797122631;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zbFv+/zRT/tYtUxRnXcczz39tsR/Pm62fLdvNUFk1EU=;
+        b=OG9m99tqevWfAOwO0n+F1UKgAE690y/YUdsYcE4TxTgK75zlE8ABKCUG/p/0Hq0oaI
+         fzFjKCQAw0aGJUipGXYjEdoqy4MiybHN+4DWd5f7kVJDecMY6T7qKXNdHjS3DG35JzQS
+         vkuMtokUASroTX1yPC7DT/no3SgkpUyWvvRlK2CEddeAYOwjuPdnYa1Tvha/+yXUnV/9
+         LOE3cKPfJLsg1r3XmQwBXHNMqKzTPdMXAcmdlwiOyeN5zn0Y3rhD8DTrP/FZKq4D3P1c
+         hTCSMbZHFbs6UMolzrZNU95f621V2MC/e9NhMp2CkPc0Iy6Yo4o9dVyYim96bICth9sM
+         czqA==
+X-Forwarded-Encrypted: i=1; AL+hErHt+olI1Tnqd703Ee1yoaJX/MoAYL5LPyHoBJU5fAct5uVIn70lCcN1keW/G3rJDFrocz5332TT7Q==@kvack.org
+X-Gm-Message-State: APuU4Z8ai9OpDaJA/WYshw6E05jVgwF7Lp3tXXvH6LGPV+cA+Vb0dHlc
+	U3VOKgyJRV8b1qHcPoHBd2ffDDwFAbXuwZyjrMUTV27saBM6WMfIA7aH
+X-Gm-Gg: AZFdTZdSQGc7vg8BYK2jKwlfNTqq8n1Y8RZfnhcPA9stKXNLYBrl2bl7Usvs8UPgSTw
+	D3NM79CCUPb9nCuXt8k9L5hxLTV8b4WneDWyjg0j9bUaoVba3aOi8/ibul+HcX6vL9vC/JEo6ew
+	HmNbJrCSH6mSbJG0XrPq/iBUgkccOT8jhzjo8TsGI+q4PdzUniT7OiwT/ppdG8lyAMHmHVip+8R
+	ANHnbtf4xEfF2CnIEg34vYqSMaUd4qWEEpOBniXpBD0uFHWoaftg3MD6cMyezq/XcmcuoSCRjt1
+	aQc0IULptTN8tPaXK+cuo+R0R59gGm1391K92n5xS7bIGr+HlJxznzwtQz1FKYRBWoRIvnzb97f
+	nyq0ZbSLR4qGeiunjTCHC9SeLcQcqEeImdNisySYly74+vJFhvueacXLVSVDZjxU4dp0ATZI1JD
+	lo5VGslrfDch0DA4f7mbaJqjZCtqzoOVzIYzFL76HfedwOAagef+ngtZtbaHjUl5ss8he0sYcaI
+	UvtDCBnmLA+27rVgFoZrs2rcSl166l0+UkFiUgyXndy4sQ/dnCnaUky1/pJoFIL8GiWaWkdYFJY
+	zlYAgcQ7s7vmY8sBXXtEDqL+NZb2FBdg1uPx5Cg=
+X-Received: by 2002:a05:7023:e60:10b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1b5d70c474bmr5887188c88.10.1796517830622;
+        Sat, 05 Dec 2026 16:43:50 -0800 (PST)
+Received: from kq.cs.ucr.edu (kq.cs.ucr.edu. [169.235.27.223])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm23120487eec.6.2026.12.05.16.43.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 16:43:50 -0800 (PST)
+From: Zhengchuan Liang <zcliangcn@gmail.com>
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Davidlohr Bueso <davidlohr@hp.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Zhengchuan Liang <zcliangcn@gmail.com>
+Subject: [PATCH v2] mm/hugetlb: stop hashing address_space pointers for fault mutexes
+Date: Sat,  5 Dec 2026 16:42:39 -0800
+Message-Id: <20261206004239.3250411-1-zcliangcn@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: D86F540007
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: bkh6pfx59kw6zsa9s1usfwx66nm9ra9j
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: oyh7j1kjkcecke646hir4w4gtnuhoymm
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796514624-897100
-X-HE-Meta: U2FsdGVkX185eke+WnL0k5/DdSi4fsPnLV/5oxldFyC/DAC709denrDpcrRRIriLWpZFXGhvLnRlfttdsZUuvVLx+BlAiZQLTPZuQAUADXtzTyXJ2gK6MZYQbnDJdgCjFBRFVu1epeXLV3XQhIah+f2oWCgKgo9ljPUgrN0HTz842bb58OkmZUwfR5juK9CXWnvTkubFXlA8hJEtogUkyBQUsJ6CiQUOOxVVA8xVA0u5MnyIYAyO0pOjaEICEeeufYcuR9SwsUqY1G/LXM9wCOBZTR+Sz+Awf0/ZKFyu2sle6SjP4PQHIWufLUz7Abu5HFc0m5RbiIi3OiVM76QFFfer2DaFIyQd1lsyz9UVmKPpOymDDeBDTgRd71xaJP5QrG2NMJyGzxQyA3KuGNevJ6+7Ur/Vhgb3en/vI1z5PMbKyCQMBbkR27gHpbBFFkaVBH5ev8+sTAw+O1PU8d2CrXTk4VyYJ9SfeImUFz4x/ajip2zXvBXNt0m2fUmjjIL1JFfmnGrntyqYKOfUeQENjLuyP0XNU1YfYEkA1ohxqCpLvCKsIS1Sb5+eWR32QNYYupDOoH49ALcaEcXXofqedUbS87mc9UKI6mhmbQb5rllreLmAsxDhzB7dSDld9KFTtisT3TjByWRCSBlHScHejgzLVXPgOWluzblzhD3dHdG6zhr0aJpyVf2vRWLP8cbK3wy4X5kDG+xdJgDQCfnbo4UTLTG6Bslnjeg6vuGgLhgieXf3JkZRH21WH13SnWKcRauuh4WMTQ7qUNFwEPFBKoydAIFujKxiB7yWlQc1k+7FkFT5UuSVRlHRKDNbWzxi+Wb++1uZCUU3+CxRJlg4guEoEU6Ktj6LOrVMN0kFQEBXARgBFPIyevLLfGgOMotZLGT1x/Wg7Yr6QL1Yhn1F4O/BSQjOO7f5Y4JRtcRwRpfgz/4QqOdzzWaOd+P1ZfnNNuh3pKI6HnvFWTSMXC7
- 6V1rYLFy
- /WP5C9G1h/B08MeinbvMRssflNLfvea9MZqNzBgDzh3/r1sUMxcuvay2MNswF60AWoGM9MQ//hilApNBHvI4ZEJx8SQkF5aEgD2YEpfPs7wu3JIotMyVNpDCCf7S+cDjq16jbTPEQuskawdaHP/aOY2yaLLNmg8hMirziuejXYWYlDvvpCeGJhQ+2QvwRM8pEJdq/hZx8jSUXtb5+kGuledhMF6uff6uGhcOSHuCqjorlUBZquB42X91WFQoVq7qDWse0lrr8Ds+4i4QyofMvIPJ5VH0r9PAQAb57GmaYpq7QIt4FJilQEkvtaTGV33lEeL4uqt02p3wDVgLBpHhjzzkC0XYI5oPelQmOvDznLAUtGN9fms8G3RufYDf+eE9myto8uG/TSIGVcYcX/MyDiWzBEzdpe4b5KqhEMJvyq2gtKiknavvomotCzCqDQWwlP1XASfFe1zMZ555ZWOSuv8TAU0lECIzW0/UNNl8wIukETyxJzgggYrfRNBj5pYXZxhpBeBDDem0jXEeHvYirpuQ1+CYj4bK4fCqBgM6hpLkJldssa27GQqdYhFDKhO5nSpqP3jyFexUxXt+0sQQjZdbuZouZbhITEX6kKiQ3x3VTMPtbzu5XPtcUsJuC/9Gn83r05TtGgPWyeDhiPZI6ifvEBDYHRu6fQ3Cl
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 1ACB7A000E
+X-HE-Tag: 1796517831-855676
+X-HE-Meta: U2FsdGVkX1/x0wd/20fDchZRntOafqBOR2WeqeCLvKOWToQEU+hH53UAzu7QsycNUI5XZa3jG9xMk4xAvdNOTpU3H4Un4ba9oVhJlSTDnR2WeJ9j+svL72oDNFw8D3AnD8+gmwP6kCYrc9JdJ5LyRlCargsAv9nRckO6aFbIcqZ65G9RWkuxzNgXv+lsgYv+9nvZzVvBbvP/34s4OMPPu9k2vb2Q+ui4l7ZYUVhNHEDOHxxMUfyAT/Gzm2++nVDEEhbIOMEc7IHBEdEybzpaUYqQcJoZOGJDkTuo0vgsNFSjrmJN+w6vZoVoJllzxWTqAwK+RY1Q/M4Qc42S3hSV9e5NVPOlemw9/89jJG6k5giNzQhPhG2NKaWII5WJ6pD/cubMHy6IkuFE7ULVQxeOMNjh++TnQlplXFJ0sDTOMQasAG1S9y0er4KfNdAcuOYT03W+y3k7wEzeOBXIwmcoBWKw9LI/cxnB89CACj4BG3OEH0yetXd9LgXdD0KrwPTl2a/QUGRRvlRIJokqvcn6+Nnr4yQKJlhfrUhZoAkYhy+ljuRPpTyxSE7k/OrG+BuShvqqpwh/JXtAT5d+Nwt7o+SEiXBOpbxD65uQFLyR+lS6KtO0YoGcHzC81Ya3IelSL1u3pbj1OrT5kC1i63DOzVYoTrOF4HHWT4aSS1cMjqnTTjIMGtt0P3kwwTlUdh3VyDJNj2Md18ENdROoIBez3l3CUqczjHR6s3uVe23G0ddQdg/mpjYaNRwu62o3ej/Az0TDdM1ZgCGhLq2D7gKmiFLfrV4MRTeQ9aGZ4p6FIOTu3xUdERvj4sLxlEmRWP2h9+unzJs9TN7HxV5fxMBjbPFOZSQyD9r+L2w65exsmZc9JlJViWx7LpCxTkItShjUUtzVrT5F9rxRE6IbLZxr3lTGr5ogTqCxq6ueoTAz53lEj/wof83I3t1u1qqVLvnYOTxqe/NP/yJnyJE7N8n
+ LdEoi3dd
+ 9MPvTkLGeRIBVMk36Sxgsa606KBrQIefVAVb4itRa+kiBsgXwEWpKtgw6hr7rpCS1j+8vJHKy4S1pk+RowdD+WrGWvcFJ2xzHuEiQAt6kXfqOz9bljCPWAJuJXrT1Y/UZfWE6ThIySWF3xXeeVbOLAtOX7t0O+nljRDRtk/GV4yeKBbVNGVtv+sMnT7UuNVLqM/6krvbnNU+aDPsv03ebop16A04RWFDEz9d8wR3bdQQ3A8Eo8fdNOZgUY/Bu25dFibwj9SWzGnh+JNwfRguQ/jhJ0cGr+9OMZFGvAAxpCuQc+0pyEEXxQzgAdrh6rp93GzYZCF8Y1ztKM1RSWq2GXNRiqhABhyXtClOSqL/K9QBfFzgmhVRNM9l1U86H1FR1KOzTozBEbNswPMIXPIFSm+y1zSn8Pw2Fp/9KS6uu6p91TTd63JEU2VuKoRg4uV3ETQOs7YRp1pNXa/X+vsm1YqD6VzCgyGJ+1rSn6uJFde0jfH1JeNQMbaCJFnK8J2JJpIyCSlUFAMU9d6A+AxfJBm9Pnp2w5mHeyo+/oMeWYK3LS+skvwDzCSW8opP25+OTyfbUeWSAHTDf9WXKJBPK3v1e4II7fawDDPg7WjJ52nnnAQ+8O11irXXEP5VnEP3UqVEWUvoOF0MJ2U0yWlimhbjvWwKQIj4IaTj7hLnJIGbMNlgSxgkIkEhlqckoPxKLQ++2
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,122 +125,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 5 Dec 2026 14:34:01 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+hugetlb_fault_mutex_hash() hashes an address_space pointer and huge page
+index to select a mutex from a global table. An unprivileged process can
+exercise it by faulting a HugeTLB memfd mapped with MAP_NORESERVE. The
+mutex is selected before allocation, so the hash remains reachable when
+no huge pages are available and the fault returns SIGBUS.
 
-> On Sat,  5 Dec 2026 15:43:54 +0800 Ziheng Wei <zihengw03@163.com> wrote:
-> 
-> > dmirror_fops_release() iterates mdevice->devmem_chunks[0..devmem_count-1]
-> > and calls dmirror_device_evict_chunk() without holding
-> > mdevice->devmem_lock. A concurrent HMM_DMIRROR_RELEASE ioctl calling
-> > dmirror_device_remove_chunks() under devmem_lock can free each chunk and
-> > the devmem_chunks array while dmirror_fops_release() is walking them,
-> > causing a use-after-free.
-> > 
-> > Protect the devmem_chunks walk in dmirror_fops_release() with
-> > mdevice->devmem_lock, matching dmirror_device_remove_chunks().
-> > 
-> > Found by LLM-assisted static analysis.
-> 
-> lgtm, thanks.
-> 
-> > Compile-tested on x86_64.
-> 
-> That's a bit concerning.  Please find a way to runtime test things. 
-> Your LLM might already be able to do this in its own sandbox.
-> 
+Fault timing under contention reveals whether chosen indices share a
+bucket. These collisions allow exact recovery of the mapping pointer over
+the allocator-valid address range. Since address_space is embedded at a
+fixed offset in struct hugetlbfs_inode_info, the leak also identifies the
+containing hugetlbfs_inode_cache object and replacement objects if its
+slab page is later reused.
 
-I A/B tested it.
+Hash only the page index and use mapping->host->i_ino as the seed.
+hugetlbfs assigns each inode a nonzero 32-bit value from get_next_ino()
+before exposing the inode, and the value remains stable for the inode's
+lifetime. jhash2() mixes the inode number before reducing the result to
+the mutex table size; the seed does not need to be unique, random, or
+secret. This keeps the same mapping and index on the same mutex while
+varying bucket selection by inode, without encoding a kernel address.
 
-: On A, close entered the chunk walk, then a concurrent RELEASE freed the
-: chunk before close resumed.  The test detected the unsafe access and
-: stopped before dereferencing freed memory.  On B, the new lock kept
-: RELEASE out until close finished.  Both operations returned
-: successfully.
+Fixes: 8382d914ebf7 ("mm, hugetlb: improve page-fault scalability")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+---
+Changes in v2:
+- Use the public, lifetime-stable hugetlbfs inode number as the hash seed
+  instead of adding a random field to struct hugetlbfs_inode_info.
+- Make the resulting hash const.
+- Explain the timing-collision recovery and cross-cache impact.
+- Drop David's Reviewed-by and Oscar's Acked-by because the implementation
+  changed.
 
-LLM found and fixed a similar race in there:
+v1: https://lore.kernel.org/r/9a97a64f7e7aabc668499c426a2417a77d13a2f4.1795587203.git.zcliangcn@gmail.com
 
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: lib/test_hmm: serialize chunk removal with migration
-Date: Sat, 05 Dec 2026 14:37:30 -0800
+---
+ mm/hugetlb.c | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Concurrent HMM_DMIRROR_MIGRATE_TO_DEV and HMM_DMIRROR_RELEASE ioctls on
-the same HMM test device can crash the kernel.  Chunk allocation publishes
-the new chunk under devmem_lock, then drops that lock before adding its
-pages to the free list and using one for migration.  The release ioctl can
-unmap and free the chunk in that interval.  The migration ioctl then uses
-pages which no longer belong to the device.
-
-Serialize device migration with chunk removal through a separate mutex. 
-Take it before migration acquires mmap_read_lock(), and hold it through
-the migration and its result handling.  Chunk allocation still takes
-devmem_lock internally; removal takes the new mutex before devmem_lock. 
-This keeps removal from overtaking a migration without holding devmem_lock
-across the migration path.
-
-This affects only kernels which load CONFIG_TEST_HMM and processes with
-access to the HMM test device.  The race was found by source inspection;
-no runtime reproducer has been run.
-
-A/B testig: on A, RELEASE freed a newly published chunk before migration
-prepared its page.  The test detected this and stopped before the unsafe
-access; the migration ioctl returned an error.  On B, migration completed
-successfully before RELEASE removed the chunk.
-
-Link: https://lore.kernel.org/r/20261205074354.83986-1-zihengw03@163.com
-Fixes: ad4c365221b0 ("hmm-tests: add test for migrate_device_range()")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Ziheng Wei <zihengw03@163.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Leon Romanovsky <leon@kernel.org>
-
- lib/test_hmm.c |    6 ++++++
- 1 file changed, 6 insertions(+)
-
---- a/lib/test_hmm.c~lib-test_hmm-serialize-chunk-removal-with-migration
-+++ a/lib/test_hmm.c
-@@ -116,6 +116,7 @@ struct dmirror_device {
- 	unsigned int		devmem_count;
- 	struct dmirror_chunk	**devmem_chunks;
- 	struct mutex		devmem_lock;	/* protects the above */
-+	struct mutex		migration_lock;	/* excludes chunk removal */
- 
- 	unsigned long		calloc;
- 	unsigned long		cfree;
-@@ -1586,6 +1587,7 @@ static void dmirror_device_remove_chunks
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index f0119f440..a0f25fbb1 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -6295,13 +6295,8 @@ backout_unlocked:
+ #ifdef CONFIG_SMP
+ u32 hugetlb_fault_mutex_hash(struct address_space *mapping, pgoff_t idx)
  {
- 	unsigned int i;
+-	unsigned long key[2];
+-	u32 hash;
+-
+-	key[0] = (unsigned long) mapping;
+-	key[1] = idx;
+-
+-	hash = jhash2((u32 *)&key, sizeof(key)/(sizeof(u32)), 0);
++	const u32 hash = jhash2((u32 *)&idx, sizeof(idx) / sizeof(u32),
++				mapping->host->i_ino);
  
-+	mutex_lock(&mdevice->migration_lock);
- 	mutex_lock(&mdevice->devmem_lock);
- 	if (mdevice->devmem_chunks) {
- 		for (i = 0; i < mdevice->devmem_count; i++) {
-@@ -1612,6 +1614,7 @@ static void dmirror_device_remove_chunks
- 		mdevice->devmem_chunks = NULL;
- 	}
- 	mutex_unlock(&mdevice->devmem_lock);
-+	mutex_unlock(&mdevice->migration_lock);
+ 	return hash & (num_fault_mutexes - 1);
  }
- 
- static long dmirror_fops_unlocked_ioctl(struct file *filp,
-@@ -1650,7 +1653,9 @@ static long dmirror_fops_unlocked_ioctl(
- 		break;
- 
- 	case HMM_DMIRROR_MIGRATE_TO_DEV:
-+		mutex_lock(&dmirror->mdevice->migration_lock);
- 		ret = dmirror_migrate_to_device(dmirror, &cmd);
-+		mutex_unlock(&dmirror->mdevice->migration_lock);
- 		break;
- 
- 	case HMM_DMIRROR_MIGRATE_TO_SYS:
-@@ -1879,6 +1884,7 @@ static int dmirror_device_init(struct dm
- 
- 	dev = MKDEV(MAJOR(dmirror_dev), id);
- 	mutex_init(&mdevice->devmem_lock);
-+	mutex_init(&mdevice->migration_lock);
- 	spin_lock_init(&mdevice->lock);
- 
- 	cdev_init(&mdevice->cdevice, &dmirror_fops);
-_
+
+base-commit: 2d2d9f22c9c7ae457ba93480ba82ebf57cbf0df8
+-- 
+2.34.1
 
 
