@@ -1,125 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C61B5606A321
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:38:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87331606A322
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:54:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eIAZQuh9
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnciyjpw
 Received: by kanga.kvack.org (Postfix)
-	id 67B876B05B3; Sun,  6 Dec 2026 01:38:05 -0500 (EST)
+	id 9FC596B00EF; Sun,  6 Dec 2026 01:54:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 62BCF6B05B7; Sun,  6 Dec 2026 01:38:05 -0500 (EST)
+	id 9AC6C6B05B1; Sun,  6 Dec 2026 01:54:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 51A586B05B8; Sun,  6 Dec 2026 01:38:05 -0500 (EST)
+	id 8C1B16B05B2; Sun,  6 Dec 2026 01:54:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 163486B05B3
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:38:05 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8FE59120755
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:38:04 +0000 (UTC)
-X-FDA: 85512603288.09.1DA4B1E
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	by imf04.hostedemail.com (Postfix) with ESMTP id A904840005
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:38:02 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=eIAZQuh9;
-	spf=pass (imf04.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.52 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 6B5966B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:54:07 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id F1884C031E
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:54:06 +0000 (UTC)
+X-FDA: 85512643692.24.D4AC7D1
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 181F5100004
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:54:04 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gnciyjpw;
+	spf=pass (imf05.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796539082;
-	b=GS1VHdgAF4vhDORg01lG15dM5IytMx367QSe60HHrBRpKw8/MMB2OZudgUZzi6U5YJqtnX
-	+/J9mipvnIiWnaHryahK2o8SD2KiAmj31vcI/6UwdpXAAUOlgrc84ZaoVVS4t0fgGOpMm6
-	s+m28DgbfKCLx3cSPrRAuMWTAd8ZVjU=
+	t=1796540045;
+	b=y0mwgy7cfJPCBTQV0uMoMNVu9QNGiwPZSdyjsJpatuQBEni7I1rJ1gg4idIObFfTHErlav
+	lNTL21vSTtiiRGFRR0VcjdvseTSjQEhU5i0jw0WWjovoyqbYkmICoc+4AosbQWa4DqGbf0
+	JWp7iuCb4Y7201CR+v+vwy47wEITIcc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796539082;
+	s=arc-20220608; t=1796540045;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DJuH8gs0YdnBgZp5EGUcKq3rW9GZx4YThvG3IKhZjRY=;
-	b=ologPNgd4ItO3VH7HAx5YBbWZ8J6v9ObXL0+LwivHxPLO/WW7I47m6wpiUro2O9J5YUgF/
-	4FdloZhpZd4sTtpUDGrCsvVbxsSw4BEagmfuonHu0uXnSywbRdM1S6ZLswJfKwpt7OPyjz
-	pyb6DACX/ejZE5kbqzE/suu35UcstD8=
+	bh=7uW1nsO+xX4olBWqFEWbpJ6M9U+h/YEE7ToE8rp8vGk=;
+	b=PUMXwC2QxnRovApPUts4QXgZIIMRkCE2SYlsYMJ9XKNRDkUuKaf8epN9EfNhnWkuvwVwaT
+	ZBIdR1EVM0OUXcld40Jy1b7BN4Qs13c3cFkg6EwLe5O6B3/qxTDLMUhr6GlwEW5Bwdj5cs
+	KejxFCOeN4Syoj7iKpjn/oZd9vpotLQ=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=eIAZQuh9;
-	spf=pass (imf04.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.52 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so2370599c88.0
-        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 22:38:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796539081; x=1797143881; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DJuH8gs0YdnBgZp5EGUcKq3rW9GZx4YThvG3IKhZjRY=;
-        b=eIAZQuh9Z7A4muOG//Ugafcg/UNfs9w+kMdTBlNWekDMh/O6PbxGCsL+4RHKg3u0yw
-         MjW2ZNYL2cvkkn7zqS0lpivzIkk6xEqs081oIYQWyrfGHrfHRtleOHjYFLwRuK0Ydwpn
-         UlnCAByk9MmBOKAIS8+5NsYvRYDgmqcKzNOgw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796539081; x=1797143881;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DJuH8gs0YdnBgZp5EGUcKq3rW9GZx4YThvG3IKhZjRY=;
-        b=aXYtspYLAPQfF39pQLubBp7uVGQ40jehmVZjIBlJeokFBb8dDr58K9mUuKDX8jvgh9
-         MEVnXoj2riF0Qnu0stqiDLSR5IrNi31AbccLgNKXzdn04vzPdruszqlOROhwQxTR6Qu9
-         irt6mZEiCtVlyjacI07DLu9S301m/cIKU4sHEW2i44ebqL9tQ5XvzeFtVAkEqlJTd7/J
-         1OSZgSFyD1jbdfuQsAwar6kl+bsxr1oH+wNi42gHrBYOQAtx26fFyNs9Lnp74sF2+DJW
-         H63SjxRTtHb7laI4PlSrkOICp6PmyBsCw/mdZSegmhNeGTabXsfuoT7iGDNaPXnk4jUm
-         v9iA==
-X-Forwarded-Encrypted: i=1; AL+hErHoymfLG9XoQMQ2DZDB+/1QJbYP+kFTy+S8CS2bmV/aRgbFL8WQiHByriu5ue+bMtQ8F0LhcO8Xpg==@kvack.org
-X-Gm-Message-State: AB4q+uF5ERo4JCiSLRL9OV3Tm4jnpaxJMPsbwLnOLSeAoLf7j0pgRnSJ
-	RSOFQKY7q7F1EOF4D/T4z38taa7x0deYkNjA1re68pBX8EGHbEofwmaMWHFmbRg6yg==
-X-Gm-Gg: AZFdTZeulX6UiSHKHsNmBPRTq9o/nkudALar5/aFU8Uvr+5rg44Ea0qntcHzGIcRtUp
-	em8JeH73gMr5EYdVj6UlmwhiZHG9UDQLGhUNKFSCkfQsssulEybonOUCTcR9EQbFpxujJsh3Sqn
-	2MrWmy8b2UTks7q/Kg4yzN6sEZbvvHlPjic7azRRnWGUENmTMzbNHbRR1KRZT2511xk4CTnLNs2
-	J0yD4HXAi4zZq1xl2RHk0Y1fPo2GNCQIhy8ffnb2tnBu9gUdVhQ62xR3M5Q7U5odBHXqEAwYRhb
-	Fu3C3vp16Y6kr0euGQDm+LMw0J5V6d1AZp5ly8G7MeDWbNV+toAl/pBxBkQ8EGtFNULetiI3nN5
-	tHq0gM4VgOdHy4hEDJkk/iRiLyjWFK5p50VMRTijSdKKqYwr6YJ0pqeswTvCewo3EEY0R/0hZ5C
-	52Y5P9ZIzr9ZI5y8an/15F+sK8u9qrYYRQ2UIrFQ9BpMLO5soCwGfvvrgO+KkbetXh7cV1mL8B3
-	MqMGHvROCiPDrSNDAPiqGoDH3Rym3wjVB7j9W1aYLl0D0iHHRM3hy832nKEt6r7XcSC0rzFs3iN
-	LijdlLwAMe65QuJzHPngDTxY9nfxd90HuoP4wrqyz7MHf3cPVGIiqPtzkoBgwhI91shi
-X-Received: by 2002:a05:7301:da85:b0:387:3248:15d4 with SMTP id 5a478bee46e88-38751fc3beamr7663512eec.4.1796539081090;
-        Sat, 05 Dec 2026 22:38:01 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:b038:d139:bc86:b03e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm28297778eec.22.2026.12.05.22.37.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:38:00 -0800 (PST)
-Date: Sun, 6 Dec 2026 15:37:53 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Xueyuan Chen <xueyuan.chen21@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, Barry Song <baohua@kernel.org>, 
-	Brian Geffon <bgeffon@google.com>, Minchan Kim <minchan@kernel.org>, 
-	Richard Chang <richardycc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
-	Nanzhe Zhao <nzzhao@126.com>, linux-kernel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-mm@kvack.org, Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: Re: [RFC PATCH 0/4] zsmalloc: replace shrinker with deferred
- compaction
-Message-ID: <axUBwGRik5EDBvGL@google.com>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org>
- <179635291992.1911544.5833379956441668587.b4-reply@b4>
- <axI3n-HQ6vKxRmII@google.com>
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gnciyjpw;
+	spf=pass (imf05.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id AB239601D8
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:54:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 648241F00A10
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:54:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796540044;
+	bh=7uW1nsO+xX4olBWqFEWbpJ6M9U+h/YEE7ToE8rp8vGk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gnciyjpwdsGigMml4e7CVc6d/JJNDo7yuZgtY161+Sarjwk3i6l7Q8+iDwduMp8eQ
+	 T2CjBhCbMOiJR1nlcjKGiQD4KODA39G7pPYtlC1NilhEijTfeIfGuacSWqqRixaAey
+	 Ge+G9UPZRkl2oZ/qjHJdv+yhGSHLe+Tctr0pNjoNb/RSKRZ06QAzEjXKOUZATu3g1H
+	 pCJc/KlOHg4ylz2yNgCozZ5QRKgMoDciHUUvBMDqX8WwxfIrz49eqgxrxf0vasdUNR
+	 trbpsYYF0hiT8zNbJuxccdzXlVfDuSlNbc4DbcR/S9EhwBwbKsyjSCon8CQ1AQPvz8
+	 CM6jdX/8BEL9g==
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-9495d543c42so212498785a.3
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 22:54:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGpkn9ICzlDnE18X4qdO7LmsR4vxZh944gS18ZuFgs3v4a2RHjsVT8B9Nda/GzGYvGW0e+YXnWrYg==@kvack.org
+X-Gm-Message-State: APuU4Z+nFFxtUxNVUaoMsNrqpcQ54kUo0Ek2ipGNBVxgIWcaYt5jaqqQ
+	ACG7qKE7B3Ci49WpoL1dWTgWnATHSQTEMSwdnGGMVI1TJ/m9daGLBM13wIa7/FBor6a3GDhjkso
+	RgKTh3TtojKRrUv91dB6fjTQ+BKZy48Y=
+X-Received: by 2002:a05:620a:130f:b0:949:7b40:5678 with SMTP id
+ af79cd13be357-94a82ae8372mr1050704185a.53.1796540043767; Sat, 05 Dec 2026
+ 22:54:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axI3n-HQ6vKxRmII@google.com>
-X-Stat-Signature: t8qopnrxf4wnuub79xe3bypah3tkn6fq
+References: <20261124001128.7408D1F000C6@smtp.kernel.org> <20261206052927.2499698-1-senozhatsky@chromium.org>
+In-Reply-To: <20261206052927.2499698-1-senozhatsky@chromium.org>
+From: Barry Song <baohua@kernel.org>
+Date: Sun, 6 Dec 2026 14:53:52 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yBPX1f5rvrcN+OMdW_S+tcWB8A+6533pnn8PYq0HqaJg@mail.gmail.com>
+X-Gm-Features: Aa3M54rHisk4EqNItMHctQh0rJfUUh6DnNj5q3DQlyO72hfTSyjdlX_FGKETB2A
+Message-ID: <CAGsJ_4yBPX1f5rvrcN+OMdW_S+tcWB8A+6533pnn8PYq0HqaJg@mail.gmail.com>
+Subject: Re: [PATCH v2] zram: keep the hot statistics per CPU
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Minchan Kim <minchan@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: A904840005
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796539082-80080
-X-HE-Meta: U2FsdGVkX1/ra+sBskaBsq0dZiLpngJlhiZbbrgDNaaNMBiDbSz8pNvAfHFeRQ1rDOgBHwW3wI12e8kTZSCDlKNKo0q61FRGLRJmEDhueNDyRqQTT8n6wr5Crr9aRdHd4CnKCmlCVrsluLrR5kYC0c1qKva5wMQ136EW3BclNz7Z1AF/IM+FT5EWIEsYb8pwYz1rZaSmeT01en1V6XcwWWuZE1PzgzNQw4o9hCFiehPGljEJ+iuaW/5nl4JDYIk9nf4n+CB6/lbavlYLDPzQD+2CXOp2iU8pOoMwfDU4fits+KM0KWYS73MwNEi6XH3a8VgwkDnIxdO4d2L7HaiAdjf2kQMRF8Su0/+1278A3K2pWvPaveQzK6fQVA2E5Sh8WtgFAKO4hTbpIeNYpy2PMf1liL5cHAgNBu1/VqUIR73/F82YIjgTiiufQdWaRJTIFlDtODaAtlbJGpoI8oZOVoq7SdFRrOHWGIObMO3VwCZz9RMM8iXBH3JGcldqGnDbseAPkvIsLXaDd1E8LZM1RDtnyXKvXeblXrxchSJ0UTWYCeMKafGDp7joHsKpzdYqOVPAeYGyHvZ2g2ZpnV5jkRBVpYh8Vd+iR3fX4Jkso+B3bnoseVU2r+iJqX+lUN78KLR2/SeRhy7bAcC3TcJw4HRe+MAAmtQ3+nsWOsI/QEIK3T5O1SXpoFoLWjo4XbscPeQzeoAGpEgn7Oje4mMOdqnraNL395x6dyzlnZ922SZXEo0t1HUYjod7Fjl+Pw2qjmpnaO+oCd3GCvSXXPcl7Okfjt77YBviyjlv4eUVO7w96J9xuDWBkmQ/2UbgY6GoMhCXZrFvTgE6b4D58p458Eivc5L9Ee0Xpw7bhQk68bOtJCvk22xZIQRyV0cmcAV9oH4vffLQQ3CBz44pqhjR0R4gdDRiBS/FZEodJ7YtrweAEwwiss+YgvOH/anxXXAirn3flBK3psmi/aO5EDo
- lQtxRSh/
- QXF7Tttb5aeK+Vcjh+WaQ2Ae8hyN4++kceegyHAO0KSDpLGWNc2CLiCdSbkq6gsinjurx0YuUJdp6pgaeoVlHW21QQyByN5SO+WgloWxCgVBtuoGBcladeHDt0M9biCCXr4sSjy+Bp7CINuvqihWsTTuopB2slYwi6tsvH1WBW1hgS0r1doJukcgQGTAkpsKbXEl7nHYzS6zzQKIcbpAxCjVeS3iRxP8el1QNaxaIXogzy3x+7Q1CgzpArOcOxejKyuuv84oSXcgl9cE1iTIHr9X9UgTmtDxEaGp31mtiUfFKEBBwZF9sNDayEIVMLjnxb+a9tArokkBqmzqEHUUxjHnZXAsXHR4VyTUTj10w70WxxE3o33Q+loC6MaG9ed5BT88fvH4bbIOGCGqnD53wIvL+WB+WndlkHshQ8WkhD0yhAcvS4RY1WGcBipM1Oaap2kSQJWMEI5TcCkuXZTb/xxf01NGEsPyONC35xtFnjqqW/juKOfoJCTbt71mxbPcDaNtJTD93r44bNorZ4Q/LaOGutY8i74UY4DhpUKc8kN+jY9NFCqx62pcDBOKUOGHcNhS8sg2vVCtSxk4xOW2O3D2OT4JFJZE50RhuyZX3TgyO1uaRQpIsBk+YirBQgt0Si1NbQmKDbs+TOHWUQe7lqypY5A==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 181F5100004
+X-Stat-Signature: fpisuk45p6ec3a883qtd5nkb9sk78d9y
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796540044-23320
+X-HE-Meta: U2FsdGVkX1+2Riy4HHz08jOSMvX5cPglQnGj/K87xhtaGNT1RD7v1vrBHn/Vx6qsKZjE9IRr9wdDaVZTwup/il10aDcqQUqCZ12aMbGdsYcJGar3xuZJEVD7DoeqKlxkeqT3ly0u9fKiyPFMmmOAxhlailb6pTUjPiEFy5tNcbx34/CqzVCTkwn+7qrxB3sSpczo2xvUxRnRcZBsn7XxrPJQR/hDVUtzsXPNmbzfcWJUAFq5J//FFjZ252UsOjV/6t8EkN7N5MxK57N2Wu0vs1z0qq1RltsQQMJyp7hVD33EO/ofqm8Y+ag5GZdp1UsmIUBEP1mHDW3U344bAuwQDtfkeK3TEaq9ISabSOJ+oIanD5lss302E+xZzLS/8GSLTESZU9/7jRpEviQ0/rOgCFXhoY+prMvCdxVAAzERjYcgOUjR6Gzigmu0RRBMiqNtLhvKv56sUSzKcJRPkUl3qCZGHmCGNV08h9xxc2CI06LHpI6+nnXt954e8YdhDI7r+5yqoSb0HKssztarHI1sYpXqGuE8RadHBx2DeUDIo+HKlNngtZvClZ69RSuyUQ8Xt4RTZnezp2kbhBI/3lGw2UlMJ1KTUyhEZrBbOnA9zVX3ZrYfzj8hg1U86Buldds4QUFK4zDarn/s1kBM6LLLGWbrDIC3onvuIkqLelahLDKTaobLRJjFgyq2YQ/UkY0xutC19Eu/83c08lGlUvf/wjN+558O40g00Kxbi7EnIBGkoqoeU09eyt5mmfXY0wn0UVLwdvvF5Su2taLTFPqtctmOpk2kKugZQoqU9iGDB/+KNYRORv2mWnq/+Vj1iTPSYv0kE9ElOlRqnYWqvEfQvU9XGVR9o2DQm96Uhv0ArpzNUUPC+5y9PXf00gIBGr+Ix+qd8EG/lKZ5GWpjivNyq+hSpwr+Mp9Z6yyVY6nKu/dpgOwbLLPex0/LenhhrH9//X8O/iRRBODiaDiFEC3
+ wrPKsmAd
+ 4sv12pQoVty2lcLDFyYnYKvbKZGHqqwftLaCt1ByftoOn0OwLTlqp2KF9oM/7c5+SToBb7x2FcGnPe8IA3gekSYELztqEKdEbIIqriSkaksKmNW3/wLyvFVu321JelOtI5SecB5+PYejwvGUXnMXZo8R96oVX0zDgz3hiD/BdQi/vwKgqJtO3BQ5/XhkvOiWPYXyBJU2JBPVIRFO0eMhjfzig12Jj+gIAtXcNyP5jYW+AI8IQY2NvDsBK82W9Ind6vU0RiK3dj45osY0vJDwMfwyu1g31iMJz7bjsLVJTrLs1QskNz0LM4IbZPfhF1H/M04CmrvlQYqZKqe2rzv8Bfff0Dg4bwP1TIPKxGTNaGulKdqy80zm51q1FmN5OCMDSOCV964rLsy6byAiOt+y6VRTiMA7JaDUj/T6subkYdnHCaIRdLT0EP1PCBehpC6GS2/beoxXSeadOodC1ko7DnqAiXDg7xBsIw798xBIDd9MrYWsRlE8ncgjWnJn1nQDRVJp26sSAqjUQLVEBVcbMRKyMJF0SYPOJQbjqaqKRg633fLqGg/TUXTKTIjJ7f64IYqyMl8hNXxBptS74RwlC91OqZSGZRrdAOql9rd9cWf6K0O4iPJirk8v3pvuVxdcsSyFR/hKf/yj6QS3hK5QhHjeFLQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,54 +106,114 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On (26/12/04 12:49), Sergey Senozhatsky wrote:
-> On (26/12/04 10:55), Xueyuan Chen wrote:
-> > On 2026-12-03 19:13 +0900, Sergey Senozhatsky wrote:
-> > > This is a follow-up to Chris's shrinker removal patch [1] and Barry's
-> > > Pixel 6 fragmentation numbers [2].
-> > > 
-> > > Removing the shrinker avoids mid-swap compaction stalls, but without
-> > > any automatic compaction we risk regressing memory footprint on systems
-> > > that do not run a userspace compaction daemon, and on systems that do
-> > > proactive swap-out without hitting memory pressure (no shrinker
-> > > triggers).
-> > > 
-> > > Replace shrinker callbacks (now removed) with deferred threshold-based
-> > > compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
-> > > configure or disable it).
-> > 
-> > Hi Sergey,
-> > 
-> > I wonder if we could also consider cross-class reuse to reduce the
-> > need for compaction.
-> > 
-> > In my Pixel 6 Pro workload, I observed that the 2048-byte class
-> > grew by 3.5 MiB within a 2-second window while other size classes
-> > had about 125 MiB of compactable memory.
-> > 
-> > When a class runs out of free objects, could we try allocating from
-> > an existing zspage in a slightly larger class before allocating
-> > a new zspage?
-> > 
-> > This would introduce some internal fragmentation, but might reduce
-> > physical page allocations and object migration during compaction,
-> > without changing the existing zspage layout or the allocation fast
-> > path.
-> > 
-> > What do you think about this trade-off?
-> 
-> That idea did pop-up sometime in 2015-2017, but we were never sure
-> about it.  Borrowing free space from a higher size class comes with
-> higher object padding overhead, potentially, so we never explored
-> it in depth.  This kind of changes zsmalloc design, from being slab-like
-> to managing free spaces.
+On Sun, Dec 6, 2026 at 1:29=E2=80=AFPM Sergey Senozhatsky
+<senozhatsky@chromium.org> wrote:
+>
+> When several processes free swapped out memory at the same time, e.g.  on
+> munmap() or exit, all CPUs update pages_stored, compr_data_size,
+> same_pages, huge_pages, huge_pages_since and notify_free stats, so the
+> cachelines bounce a lot [1].  Keep the six counters per CPU instead, as
+> s64 + u64_stats_sync updated with preemption disabled.
+>
+> munmap() test:
+>                   before     after
+>   4 x 256 MiB     18.69 ms   14.12 ms   (-24%)
+>   8 x 128 MiB     14.82 ms   10.09 ms   (-32%)
+>
+> Link: https://patch.msgid.link/20261123054746.2579253-3-senozhatsky@chrom=
+ium.org
+> Link: https://lore.kernel.org/20261017031542.3504947-1-hongfengchen@xiaom=
+i.com [1]
+> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+> Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+> Co-developed-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+> ---
 
-The last sentence in my previous email can be ignored, I don't
-understand what I was trying to say there :)
+The patch looks good to me:
 
-Now, back to your numbers.  I guess with threshold-based compaction
-we won't be having a problem of wasted 125 MiB in some size classes.
-So maybe rather than counting on possibility of lower size clasess
-borrowing free space from upper classes, which they may not do and
-then we just have wasted memory, we can just free unused memory.
+Reviewed-by: Barry Song <baohua@kernel.org>
+
+One thing, though: the original patch was part of a series, but
+only one patch has been updated this time. I suspect this might
+have confused Sashiko, as it reports "Failed To Apply".
+
+Also, I'm not sure how Andrew will update the changelog, as he
+usually says things about the entire series.
+
+>  drivers/block/zram/zram_drv.c | 116 ++++++++++++++++++++++++++--------
+>  drivers/block/zram/zram_drv.h |  27 ++++++--
+>  2 files changed, 110 insertions(+), 33 deletions(-)
+>
+
+[...]
+
+> @@ -1962,20 +2004,20 @@ static ssize_t mm_stat_show(struct device *dev, s=
+truct device_attribute *attr,
+>                 zs_pool_stats(zram->mem_pool, &pool_stats);
+>         }
+>
+> -       orig_size =3D atomic64_read(&zram->stats.pages_stored);
+> +       orig_size =3D zram_stat_read(zram, ZRAM_STAT_PAGES_STORED);
+>         max_used =3D atomic_long_read(&zram->stats.max_used_pages);
+>
+>         ret =3D sysfs_emit(buf,
+>                         "%8llu %8llu %8llu %8lu %8ld %8llu %8lu %8llu %8l=
+lu\n",
+>                         orig_size << PAGE_SHIFT,
+> -                       (u64)atomic64_read(&zram->stats.compr_data_size),
+> +                       zram_stat_read(zram, ZRAM_STAT_COMPR_DATA_SIZE),
+>                         mem_used << PAGE_SHIFT,
+>                         zram->limit_pages << PAGE_SHIFT,
+>                         max_used << PAGE_SHIFT,
+> -                       (u64)atomic64_read(&zram->stats.same_pages),
+> +                       zram_stat_read(zram, ZRAM_STAT_SAME_PAGES),
+>                         atomic_long_read(&pool_stats.pages_compacted),
+> -                       (u64)atomic64_read(&zram->stats.huge_pages),
+> -                       (u64)atomic64_read(&zram->stats.huge_pages_since)=
+);
+> +                       zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES),
+> +                       zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES_SINCE))=
+;
+>
+
+I'm wondering if batching multiple counter updates and reads would
+help further, along the lines of what Hongfeng originally proposed
+(with the code adapted to Sergey's new implementation, of course):
+
++     stats =3D get_cpu_ptr(zram->pcpu_stats);
++     u64_stats_update_begin(&stats->syncp);
++     WRITE_ONCE(stats->pages_stored, stats->pages_stored + pages);
++     WRITE_ONCE(stats->compr_data_size, stats->compr_data_size + bytes);
++     WRITE_ONCE(stats->same_pages, stats->same_pages + same);
++     WRITE_ONCE(stats->huge_pages, stats->huge_pages + huge);
++     u64_stats_update_end(&stats->syncp);
++     put_cpu_ptr(zram->pcpu_stats);
+
+and
+
++static void zram_pcpu_sum(struct zram *zram, struct zram_stats_sum *sum)
++{
++ ...
++
++ stats =3D per_cpu_ptr(zram->pcpu_stats, cpu);
++ do {
++     start =3D u64_stats_fetch_begin(&stats->syncp);
++     pages =3D READ_ONCE(stats->pages_stored);
++     bytes =3D READ_ONCE(stats->compr_data_size);
++     same =3D READ_ONCE(stats->same_pages);
++     huge =3D READ_ONCE(stats->huge_pages);
++     notify =3D READ_ONCE(stats->notify_free);
++ } while (u64_stats_fetch_retry(&stats->syncp, start));
++
++ ...
++ }
++}
+
+Hongfeng, do you have any performance data on this? If batching does
+help, I guess we could address it in a follow-up patch. If the numbers
+show no meaningful improvement, there's probably no need to add
+extra complexity.
+
+Thanks,
+Barry
 
