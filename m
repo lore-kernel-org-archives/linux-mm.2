@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE65B606A332
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:40:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 72995606A337
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 01:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Yge88dPW
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=JQEolg5R
 Received: by kanga.kvack.org (Postfix)
-	id A63E76B05BA; Sat,  5 Dec 2026 20:39:53 -0500 (EST)
+	id 66C0B6B05BE; Sat,  5 Dec 2026 20:39:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A3A806B05BE; Sat,  5 Dec 2026 20:39:53 -0500 (EST)
+	id 5F51F6B05BF; Sat,  5 Dec 2026 20:39:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 94FF66B05BF; Sat,  5 Dec 2026 20:39:53 -0500 (EST)
+	id 532AE6B05C0; Sat,  5 Dec 2026 20:39:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 708766B05BA
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:39:53 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id EAE0C1A06FB
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:52 +0000 (UTC)
-X-FDA: 85511851824.27.BB1D6B0
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 2A49C6B05BE
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 20:39:59 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 723041203C9
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:58 +0000 (UTC)
+X-FDA: 85511852076.04.B940760
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 54473180003
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:51 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=Yge88dPW;
-	spf=pass (imf16.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
+	by imf30.hostedemail.com (Postfix) with ESMTP id A9EC38000F
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:39:56 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=JQEolg5R;
+	spf=pass (imf30.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
 	dmarc=pass (policy=none) header.from=igalia.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796521191;
-	b=RgYZQANrn553VWUvfuXldMhnSn8gxuUn8HDLEVF+c3tXgO4jhVSzuHnXpuzEPOh1jFNnhq
-	03mFQwHBju4GTeGrsErorXiFvOKrTlWuLfOLTxIR36DST8iKB6+f/wkayiX+JfALzzks4s
-	PQcvIVCJEn/ZMBR6tTOcSuzr4rt0ROA=
+	t=1796521197;
+	b=uYbuCOom4MO3Xkam0JxSn95argTQEGF7x5yXGUNft7cayIIYzQWQelin2m9p94pRoUoVBa
+	cSs9dGswES9ojBV++sta+frMevU89kG84S/HcX1V0mLFXrS89ASsWjeV9DBV+9nnSs3pFk
+	GR8ssyM9w+Mrn6Qluv28Wcb5yPbgZ7s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796521191;
+	s=arc-20220608; t=1796521197;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tBadogLogVOZX6RYC8E1UYzzPiG5fiYn61iQfYgUymI=;
-	b=UWXA2zNcdDCn5vrJmmFx3tU98FQDFKubo8FlLq8MM6RPPpCAZn+uBa0bbP4Rs1b4OXVOKz
-	2RLX7oYhmCSA71cufsySg0MkA/UsbziaaI+pMHJHMwSo7zLDDUKoLCv8PdYOOHF7vUvRc7
-	/zLyP3ac9T1svqNPWzDolYGFMCIBRBY=
+	bh=B3icCTZTpPdmOIao0O1IhjznyUA8xZ55GeX+Ot6QgfE=;
+	b=qlWjM0P33RFI9ZTuWclzwJb2I2DlZRzYF/nei1oBZeNWyONngutSI6PWhC6fQsQk/2dX0V
+	JxlI6A8j4P+OjI9LrD7jMpwbivvdeLGujxlXaGlzlEYHQgSOaw/NUCBHGNhvOFuinJPcmN
+	ggNB4rSAeuQrTYzcnxssoFmboPEdVsE=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=Yge88dPW;
-	spf=pass (imf16.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
+	imf30.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=JQEolg5R;
+	spf=pass (imf30.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
 	dmarc=pass (policy=none) header.from=igalia.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=tBadogLogVOZX6RYC8E1UYzzPiG5fiYn61iQfYgUymI=; t=1796521191; x=2111881191; 
-	b=Yge88dPWKSOGIom+RFeh/d18yBjWVvrtRA9sjxT1fISa6JwASs6ZJ9Ak0wuOUey5yyRpDxFloH1
-	gcygXsjBQ2pyC9kwQNKkxy6nttyGxaBGSU/SvlRm5k8ac75vys2AJCaADpY542O+6XH+tjDDy+iDz
-	8qfGHGKOx+ZMjYXzQMK4Lc/p/cTTUHH7Ky4oXBkSwOyyTOY4wp/+5B2GIPzHbJJKygndm0eIlD6sP
-	Iq620iIG2KiGxRWl1udgI6w8+y171hrubgU2x08cwDrjlLnLpSqkZ3wBMDscDcBwXLFkGEY0NpEFK
-	UHiXgfKJiJTNP8R9gtQyB6Ip3P87W5pOuH8A==;
+	bh=B3icCTZTpPdmOIao0O1IhjznyUA8xZ55GeX+Ot6QgfE=; t=1796521196; x=2111881196; 
+	b=JQEolg5RAdlyEX27wTXYEh6Dlz0KsaZ46Nt9bZ12+kLbgHRuovd2ar+b389XGMCz0Sx9PpYUbFl
+	h8sUd5h2VD2DP1tqiGNzxoI6PCe1FfGrXe7D7ViAssaFhTSfFAiUwJscSKuyskQRF//UhHDngtNOn
+	XnVTAjVq7aRH3b2Ybvw7Xv6kwwctKna2pLqN5K88HzlR9+zXthSyuP3Ypz/oL2wmiYum+KI7VcWuk
+	dTF1GKCOKfLvFkwEwELpOyzEkEczddsf1/n85Ewd7OiRWvm4Ibt+/Bsex8ujDnA4W2wK69wmiEbTx
+	qE5u92D6G3Zf3gLAxZRnvA6bqRbSkvIm151g==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xa1EB-00000002awx-2L0f;
-	Sun, 06 Dec 2026 02:39:47 +0100
+	id 1xa1EG-00000002awx-35EX;
+	Sun, 06 Dec 2026 02:39:52 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Sat, 05 Dec 2026 22:39:18 -0300
-Subject: [PATCH v9 4/7] lib/string_kunit: Add test for copy_task_comm()
+Date: Sat, 05 Dec 2026 22:39:19 -0300
+Subject: [PATCH v9 5/7] sched: Extend task command name with
+ TASK_COMM_EXT_LEN
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-tonyk-long_name-v9-4-98244983d8b3@igalia.com>
+Message-Id: <20261205-tonyk-long_name-v9-5-98244983d8b3@igalia.com>
 References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
 In-Reply-To: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -85,18 +86,18 @@ Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org,
  linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
+X-Stat-Signature: 86ua78j697k9xam5rondhzq8jt1q44rm
 X-Rspam-User:
-X-Rspamd-Queue-Id: 54473180003
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 4848uf9zhrpfqjg3j769aw8psongqdjp
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796521191-949092
-X-HE-Meta: U2FsdGVkX19Tuo7SeaTz6BR/+Tn4pc+7/Bj+UJyqeOe+2y7l/2r3ygxJAbSvPm/bAQ1XCPyCzHW74LN70nbppfRTmnAWgOYFB2qCI6Oza7t1PVoCRycyTakRR4Fnz89ZMPGuHxKF+8Oj4QHa17+KRV76HErZabLD+WszfSYrKEYRONo/fdnlhfCjUczuIkhjLjw++s4JwKhcFyZiACX5fqx+4P3zoYdH/1v2a5QhYKotasgnDKQpQVKgBBM/bMC24xwxSAKA6RVKXIloQRQ9edkAGzRB89R85OLxstQI8SyBzxXPUt980r77FMv0oJ9aGULXWUW94ji2mHJhr/G7IPFJiPCIzwtdMlT/iVC+GSlSoekiO3WOeZJfaAtGAE6KDl5OjqDYR0AtkfBzJ8SlCnrruA//zT4zBuHITWhHuEmKUTKq7/hwZak2LS6Rc2+4Z9zknt/U48cCLDf49BsMZn0CDDoghB2WLmHdQsj7lrOT2uYAOmjZu41qGT6cQlXkG+6a0lDX3tHl++060tk4yOOvZWI4VyIbE1isTD8fRQxtkmiyxf4fU5pyZmUnvT6ktKISc9EO09BvS20EIFVJOUk87vzbP9sK4/KdteFBFb5Orvm8909OVGjGbZsT0TKjXynxCILQxOCXEpJv9o2vGsk6wYtQRej6nnGEaFhI7urTPXMqh0Vs0b0WvvLr/0LiOvzxWimciHgHgqlTr44cxSQWO8TLm540S413JloCvI30OqnT8ZycuBC3lpE0emDDG0yXrakIggMFttM7UNkg8a4AoU6mkZ123DFvDzI+6bhatRbG8BblUBBevQlJNqiN4b+Cw9Hz08IjJi+n2OWGi//h70PH8hTlUFnwOzyBMm89MCg5JjGKNHeNs/LxeUloqIuGZZ/K55mYjqRdZpp6vQj2co4XdGR6z33ihN8HTCQH1PdP43Kfoqm1Y6Nd1cY8Sx+pr9sIJercu5MrZ2m
- WgGCwF0W
- Tspseh4+xoVxHUEoL4sdVUGxagcb/WrF/gskCsp4UcYlij1e89wqvtLSBBOM/oCInJzEjp+CVaS0Qc4bQ+KAnmO9oiUHCubYG8rL0sIGvkE6XRBbS7A+5Q46LMqZO/gH+T3N5sOxmVjwysrgemthu/ywXH58Sgciw6bG5fUCm8ZelvuyF3AZsZ5JnLscANwjWp0Vwdgib/1JbMsbWoa7rgBF5Kng6HxKdtfdzQlBNev7T8H2NjE0Wbm0z9jwXq3W8x8IEGJXCkSClYzQ/HZvcJdA+M1BKOXLAWMSS0W15WPhCOqFFwIqdxSpFPh0iRuPqQDZPBj8OfKA/eS9dfTxtXSn44+z8BUzKs7dzh/z6FVQp8lgypr5xTSnzS/lO5WaEaKRx2w/M4ZjKl82zjb/ng6zgvCamQgtPfFz9rj4iDFvUkmgOGXYtLDTFVP43Ru2NxKFT49wfrDizQrYmHX0hgjW8mFTBAI7k2/Qk3k7R6F5cXlokA8yesB384v74eQxamFDKbIu4fwUMbg5J9CbpdJJ/9snitjaztpHDlnJFwmu6kdFC/gyKKP4/LGUru9eGBvrebfCXyabsi32jZ6NFlkxfD8d1edxKJc8/
+X-Rspamd-Queue-Id: A9EC38000F
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796521196-444458
+X-HE-Meta: U2FsdGVkX1/3FzzVm7qRuNqyOghMag+opD5oIvKoasi95IYpbtAh0533watw6nBFbirI6dVsTeL2AfwTtKwRu6TnlTRwyw9b938ncfzVNM0l8ha6h4iVATkUFy2BZ/fG3fa7xgkCp1a/AsKmnZ+9ovxqMbMZNVpXlOCVGNQ9H4RZggDqgDok/Etk5I20WbnZm7assm4ge5pIucSwHk6lNbjHE5UMxc8qUjgqESot7+kMR+qDC5cAW6wYhUZM76IGmzaC2hQwcEAypRDkaSSC/H6Mv89lGG4YF+6GBuviVTr83GJdwwXnvVIRi3S0DV32wspkWjO4+BqYvH3MLL29nasTuHid0l4HPPeq0zEq3R/wwalso2K7pqULz5SlPMzb8Hku7NByTmzpo6pa5HEdOTDnRNHXLo6U+cNsOVaW+fMtBxy4fTFeoIHwsA8RxEbSxERE2iRMR7Zv974f3aKrERn/j+1suDHx30eT5fuqF1jiG9r5E++xCUlVl2+RB/XDBA1ON6wFTijBuSRLCsmTwktVquzjaDIgkyhRK6py2OrRCbUlfnxOcfgBmcpcghR6KkNcoOEvsKZiHiduA/sqIs0FefvMjdCSUSdcKqBBDOkcuPdDJ7pRadlZItjqeNzXtiQBuRfB7XNqpGRDIVV0plAzWE31ya+0xZreCbyS5T1W68SF6yiqJLK4GpVN9OMTZaodro6cFTFxlzjDdbsUpGBPuerCpTtabzycN3HpNeY+Q6cBK363bZC4adfTb20wbekiQC+gyDs/38L+SKf445pfTlzkLUcr+iwPTTcBFaLrdhQxYj5LD0jIglNrvJhZsKZDI1X/KsNkkkBiaoVJ8IqXdiP47Hs3P21bEk21iZgOskJGc9fa3w1gDUeV54YYzOpjShbSsaapL1N+hYrmo0hZvnZRl3Y+OsOEm7PsmfJG0JrpNR7qt6cGsCwEOYvC1HadQo/eeHV82xTVbv1
+ tykg1q5E
+ /wT/1sqaUSDEm3Fb12XMZukG+4DWB/ef5bOUxH2eQK5J+pdesm8cTjkUyrLIpAKOmu00v0CRBW+eWKNdSQ9MzG9l0EDpixaeTc208buVVlPx7kfz8kKI/H4TZ/WYhL1jdV5SJU2X8YYEla5TVOWMpbplm/cvsNT0NmEtGBVivzniCJmHcfHzmuM7dL5Xq6nxU3AlbU3scVW0jEkxYMxqvoFMddmc82sfYHkFX8V1geKNJVyGGLfVcWGk0OR65RTtgy/5/soCZzhdeD3cgZpGuu0XBunxjbBe8e7vYLMzi73MxiYlfCRC4o/y37TKdOKnH7/GDZ/3nn6vYCOMjmMqf68FWxNLxYmTMBnBrfQFrd7HXBiCgc/pUirHjSYtZji6PxFoSh/ZTTD8E5EYcjlZGQFhY5OiSDlWqFb1LQ+PLvTwkqxAJZ0loJTOwD37u9l14hEG2OtSHu7WBjlhILjOc+MbpVeo3bhuCnrnNvSUHuj1fXiyXv/LhewWPNyIO593LrOs/ixfK0SQ9KOg69z2wHkhKl0rAmI8INdet9NXI5CjX5YwDQOdLYX5al3yrlN3Nnse9y6sTz6+ac+Q+tJKO3icua8AED9+1AFs8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,71 +106,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a new test for copy_task_comm(). Check if a copy from a task_struct
-works, and special cases when the size of source and destination buffer
-mismatches.
+Command name has been restrict to only 16 bytes, which is too limiting,
+specially when debugging and tracing complex software with thousands of
+threads and the need to differentiate them.
+
+Just as it was done with kthreads in commit 6b59808bfe48 ("workqueue:
+Show the latest workqueue name in /proc/PID/{comm,stat,status}"), support
+long names for userspace threads as well.
+
+To avoid buffer overflows, cap all existing userspace APIs to
+TASK_COMM_LEN, and leave the full extended name for a new interface.
+
+Callers of set_task_comm() are responsible of having a valid string in
+their argument buffers. A caller of set_task_comm() that passes a string
+shorter than TASK_COMM_EXT_LEN without a null terminator will cause a
+out-of-bounds read in set_task_comm().
 
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
- lib/tests/string_kunit.c | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+Changes from v5:
+ - Fix blktrace buffer size
+ - Fix i915 buffer size
+---
+ fs/proc/array.c       |  2 +-
+ include/linux/sched.h |  5 +++--
+ kernel/sys.c          | 10 +++++-----
+ 3 files changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
-index 0819ace5b027..30867eef1dc2 100644
---- a/lib/tests/string_kunit.c
-+++ b/lib/tests/string_kunit.c
-@@ -881,6 +881,43 @@ static void string_bench_strrchr(struct kunit *test)
- 	STRING_BENCH_BUF(test, buf, len, strrchr, buf, '\0');
- }
+diff --git a/fs/proc/array.c b/fs/proc/array.c
+index 8ebb7cf1a7b0..0d70b21c803c 100644
+--- a/fs/proc/array.c
++++ b/fs/proc/array.c
+@@ -110,7 +110,7 @@ void proc_task_name(struct seq_file *m, struct task_struct *p, bool escape)
+ 	else if (p->flags & PF_KTHREAD)
+ 		get_kthread_comm(tcomm, sizeof(tcomm), p);
+ 	else
+-		strscpy_pad(tcomm, p->comm);
++		strscpy_pad(tcomm, p->comm, TASK_COMM_LEN);
  
-+#define TASK_NAME "task_name"
-+#define TASK_NAME_LEN 9
-+#define TASK_MAX_LEN TASK_COMM_LEN
-+#define SMALLER_LEN (TASK_NAME_LEN - 3)
-+#define BIGGER_LEN (TASK_MAX_LEN + 3)
-+
-+static void string_copy_task_comm(struct kunit *test)
-+{
-+	char str[TASK_MAX_LEN] = TASK_NAME, copy[TASK_MAX_LEN],
-+	     smaller_buf[SMALLER_LEN], bigger_buf[BIGGER_LEN] = {0};
-+	static struct task_struct task, *tsk = &task;
-+	int len1, len2, i;
-+
-+	/* set and get task name */
-+	strscpy_pad(tsk->comm, str);
-+	copy_task_comm(copy, tsk, TASK_COMM_LEN);
-+
-+	len1 = strlen(str);
-+	len2 = strlen(copy);
-+
-+	KUNIT_ASSERT_EQ(test, len1, len2);
-+	KUNIT_ASSERT_EQ(test, len2, TASK_NAME_LEN);
-+	KUNIT_ASSERT_EQ(test, copy[len2], '\0');
-+	KUNIT_ASSERT_TRUE(test, !strcmp(str, copy));
-+
-+	/* copy to a smaller dst buffer */
-+	copy_task_comm(smaller_buf, tsk, sizeof(smaller_buf));
-+	KUNIT_ASSERT_TRUE(test, !strncmp(str, smaller_buf, SMALLER_LEN - 1));
-+	KUNIT_ASSERT_EQ(test, smaller_buf[SMALLER_LEN - 1], '\0');
-+
-+	/* copy to a bigger dst buffer */
-+	copy_task_comm(bigger_buf, tsk, sizeof(bigger_buf));
-+	KUNIT_ASSERT_TRUE(test, !strncmp(str, bigger_buf, TASK_NAME_LEN));
-+	for (i = TASK_NAME_LEN; i < BIGGER_LEN; i++)
-+		KUNIT_ASSERT_EQ(test, bigger_buf[i], '\0');
-+}
-+
- static struct kunit_case string_test_cases[] = {
- 	KUNIT_CASE(string_test_memset16),
- 	KUNIT_CASE(string_test_memset32),
-@@ -910,6 +947,7 @@ static struct kunit_case string_test_cases[] = {
- 	KUNIT_CASE(string_bench_strnlen),
- 	KUNIT_CASE(string_bench_strchr),
- 	KUNIT_CASE(string_bench_strrchr),
-+	KUNIT_CASE(string_copy_task_comm),
- 	{}
+ 	if (escape)
+ 		seq_escape_str(m, tcomm, ESCAPE_SPACE | ESCAPE_SPECIAL, "\n\\");
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index ecdcf501b28a..02cc6f0691e0 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -323,6 +323,7 @@ struct user_event_mm;
+  */
+ enum {
+ 	TASK_COMM_LEN = 16,
++	TASK_COMM_EXT_LEN = 64,
  };
  
+ extern void sched_tick(void);
+@@ -1194,7 +1195,7 @@ struct task_struct {
+ 	 * - set it with set_task_comm() to ensure it is always
+ 	 *   NUL-terminated and zero-padded
+ 	 */
+-	char				comm[TASK_COMM_LEN];
++	char				comm[TASK_COMM_EXT_LEN];
+ 
+ 	struct nameidata		*nameidata;
+ 
+@@ -2050,7 +2051,7 @@ extern void __set_task_comm(struct task_struct *tsk, const char *from, bool exec
+ static __always_inline void copy_task_comm(char *dst, struct task_struct *tsk, size_t len)
+ {
+ 	const char *_src = tsk->comm;
+-	size_t _len = min(len, TASK_COMM_LEN);
++	size_t _len = min(len, TASK_COMM_EXT_LEN);
+ 
+ 	if (!_len)
+ 		return;
+diff --git a/kernel/sys.c b/kernel/sys.c
+index 31eef656dbd6..6a72c7e644e7 100644
+--- a/kernel/sys.c
++++ b/kernel/sys.c
+@@ -2538,7 +2538,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
+ 		unsigned long, arg4, unsigned long, arg5)
+ {
+ 	struct task_struct *me = current;
+-	unsigned char comm[sizeof(me->comm)];
++	unsigned char comm[TASK_COMM_LEN];
+ 	long error;
+ 
+ 	error = security_task_prctl(option, arg2, arg3, arg4, arg5);
+@@ -2604,16 +2604,16 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
+ 			error = -EINVAL;
+ 		break;
+ 	case PR_SET_NAME:
+-		comm[sizeof(me->comm) - 1] = 0;
++		comm[TASK_COMM_LEN - 1] = 0;
+ 		if (strncpy_from_user(comm, (char __user *)arg2,
+-				      sizeof(me->comm) - 1) < 0)
++				      TASK_COMM_LEN - 1) < 0)
+ 			return -EFAULT;
+ 		set_task_comm(me, comm);
+ 		proc_comm_connector(me);
+ 		break;
+ 	case PR_GET_NAME:
+-		strscpy_pad(comm, me->comm);
+-		if (copy_to_user((char __user *)arg2, comm, sizeof(comm)))
++		strscpy_pad(comm, me->comm, TASK_COMM_LEN);
++		if (copy_to_user((char __user *)arg2, comm, TASK_COMM_LEN))
+ 			return -EFAULT;
+ 		break;
+ 	case PR_GET_ENDIAN:
 
 -- 
 2.56.1
