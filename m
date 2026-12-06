@@ -1,98 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F184606A322
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 17:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 611F3606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 17:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=teVteHrE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hTcHeDIt
 Received: by kanga.kvack.org (Postfix)
-	id 575436B00EF; Sun,  6 Dec 2026 12:30:18 -0500 (EST)
+	id 552EE6B05B2; Sun,  6 Dec 2026 12:49:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5251A6B05B1; Sun,  6 Dec 2026 12:30:18 -0500 (EST)
+	id 503A76B05B3; Sun,  6 Dec 2026 12:49:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 461E06B05B2; Sun,  6 Dec 2026 12:30:18 -0500 (EST)
+	id 3F2DE6B05B4; Sun,  6 Dec 2026 12:49:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 258986B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 12:30:18 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 115851207DD
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 17:30:16 +0000 (UTC)
-X-FDA: 85514246832.11.59188A6
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 37E07100012
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 17:30:14 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=teVteHrE;
-	spf=pass (imf14.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	by kanga.kvack.org (Postfix) with ESMTP id DBE2E6B05B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 12:49:10 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 6549B1202F4
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 17:49:10 +0000 (UTC)
+X-FDA: 85514294460.26.C94FFAB
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 8BDC240005
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 17:49:08 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=hTcHeDIt;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf27.hostedemail.com: domain of urezki@gmail.com designates 209.85.167.48 as permitted sender) smtp.mailfrom=urezki@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796578214;
-	b=kNiCkIBymc1nNKPgCC9FbEk9BTJDwb0OPPZZWx3NDjlyF5TGWYrKE+vc5JiUzz39+lL11K
-	0qynfXHUjrJzcSzOV24Il8N1awTIdyxyW7H9zP3KqtLdwCPqLogH2WbEZ9QDsaKDnphIaV
-	mgLeoNOizLuD9lyKE4oxjDb0iCGLukQ=
+	t=1796579348;
+	b=y5gSoPbz+oXKnRXCuwl2kXxWJXkmOqeIjyyToKi9nWb5h4Lbi5q5DsGHXuTiUN0Y9k2RR9
+	4F5B3yTq5ZIAxqtHwCH4Cy2MsnwI+NOjmH6/CVEubhY5147x8RD23BKx6A6MTzEIoZ0RA5
+	4DgWBRo/hPJxK5ckydB1TPMo/HbjaWU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796578214;
+	s=arc-20220608; t=1796579348;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OVCBEUgJfyvk6nmoTpO9psOYl6wlUVyp3hNk1dNZKqM=;
-	b=8dLbKbURyj4NWyxvVxP834dWf1NS1UIk2aTL/0e+pv7GcYFxoAcss1BuIBikJ7gYURRgow
-	jN86O0qfT50sPmzefcJSIrhL6NqR/+YNek+huzwstFtHB+/GHYLTX1gK2P8tow+CTGD8R1
-	Tcp1+4qpZ9sTXdraqCCt8D3KwieVhgM=
+	bh=/V8UA7UNV7mMvbTRjfb4p3WjDSvOCUWwehurnzwjjyg=;
+	b=lx9iXbpljQmDbpixcWHlo2CVtA4vuR5B3njczb+7KOn7Fqee4K+YDgKxhiJtQnZvCybKKB
+	ssmpvNfvhq5/FGCaWZWdxK7U9+vl+VSvQP+siqWtfCgfl4Ghs0PuPnTAwxi5QOvlkRGv2f
+	fevUqdlVCpHVngURoNLeDe8m3DJQLIA=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=teVteHrE;
-	spf=pass (imf14.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 002AD41E4B;
-	Sun,  6 Dec 2026 17:30:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3A71F0092B;
-	Sun,  6 Dec 2026 17:30:12 +0000 (UTC)
+	imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=hTcHeDIt;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf27.hostedemail.com: domain of urezki@gmail.com designates 209.85.167.48 as permitted sender) smtp.mailfrom=urezki@gmail.com
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so249374e87.2
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 09:49:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796578212;
-	bh=OVCBEUgJfyvk6nmoTpO9psOYl6wlUVyp3hNk1dNZKqM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=teVteHrEaJ2tBrFeNlFQQRfQi51mfexa2ltx9TjuOqp+j7gBtsdgibUtxkeAMji00
-	 4yBqETZwuLmAYSO/usE6/ZVkrUTyRl2S4x+nH98FFJ0sz9ywsEykgdVMZgvdr1zbiK
-	 eEFSkL88+PuJrIFAYDh4VsflTjwGG7wRfNbiIZpo=
-Date: Sun, 6 Dec 2026 09:30:11 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Muchun Song <muchun.song@linux.dev>
-Cc: sashiko-reviews@lists.linux.dev, Muchun Song <songmuchun@bytedance.com>,
- Oscar Salvador <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, Miaohe
- Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>,
- linux-mm@kvack.org, Huacai Chen <chenhuacai@kernel.org>
-Subject: Re: [PATCH v2 2/3] mm/vmemmap-optimization: track optimization
- state in shared vmemmap pages
-Message-Id: <20261206093011.44538dcacf32b99293eb6630@linux-foundation.org>
-In-Reply-To: <15E72DA7-F9BB-4A23-BB73-C8E4D799AB43@linux.dev>
-References: <20261206081324.8274-1-songmuchun@bytedance.com>
-	<20261206081324.8274-3-songmuchun@bytedance.com>
-	<sashiko-outbox-252287@kernel.org>
-	<15E72DA7-F9BB-4A23-BB73-C8E4D799AB43@linux.dev>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796579347; x=1797184147; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/V8UA7UNV7mMvbTRjfb4p3WjDSvOCUWwehurnzwjjyg=;
+        b=hTcHeDItOpRw0HwaknkP2woC66/H1DKs6+cczR0dntyA6XCk+G3f332mY46i378mYw
+         9VtIr0h/ufn7PclyRP/i4Eh1PHGd6TEjafJvUPUBAs9O6lf/NNEB7gInwjGApiPkl68W
+         DuW4OBBbwzjZXUean50GDphLv4i2OCSjEFGkVB4yUn/px8gsY/+Og+HJRK5hn9h9V5Kv
+         zLvAkHhz+s3G0vysorXCBqK3NNIZTg4S/y1trkqamtIdNj6d46lz30yvCFzcLU+0oTPm
+         9oteHGvELYCusFF16E00uxDWAhaVT+g0zJxS0IGp1i/F2wYxs4vVf7DpYfhQyBS6iqVE
+         RxzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796579347; x=1797184147;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/V8UA7UNV7mMvbTRjfb4p3WjDSvOCUWwehurnzwjjyg=;
+        b=sb519FmeJi7Dci+Zv/BrK61fLPnhKdynD+yhJKPeyOKCt2K36yxAqBeViY//3eL06J
+         oz/9a6t2x7f40K8C5o+nnUpGSFHb82OdWonCSy/OyPR0J9JVlnhefYqjZxpvBg3BjOjy
+         yJhVzBXn1xF1LMVI17lGpiWcIOPqMQ/ksyzL9YL3IqOb7dwCmivwIxmDxfXaFn9hbyjo
+         zQGW8tWO+gTGwA5nbM7lt3TAQiRCWJrTKUdIyMjKtccpBp34R9AzprarpcwefmTtxTWe
+         ac8OgVm7jIJaIbNbnYzs8Kq6IEr8+lbv6qffJ80e+q0XeJAg4P5YXsA/ejW9ompELdJI
+         1HJA==
+X-Forwarded-Encrypted: i=1; AL+hErF3rVS5Aa5Gazy8ykiTS+iLEJFI5PRHNjtH/UHR5erYkskgqwIuSr2iDWZvEjJim/AxPsqMsTJUYQ==@kvack.org
+X-Gm-Message-State: AB4q+uF1wzkHE6CD2aPf3YHRy8AQsg9k6yY5FOa5ITpM566Xrjz8lZj8
+	5HAK3i6W+LYZEWucUMSGPiYVgQcLgz6hMleDKe60qPNgwXmCbgVzHIGS
+X-Gm-Gg: AZFdTZefBvs46Cy4z9SD1ow3Du85xXtJNCg//zwuCQhvoDAt+hD066nSdX5AMDQi2zU
+	2DZFmIH6v29Ao5tLqATEjxvbgz38HtBgNFyT95Ad5B8rIb9bIuJijVGuhuY40Z4llP2ujG1OI5m
+	iGwMkgL6A2ot9MFbYxvflkjaHqnS62wHv9YTtcfBMvLoaMgwrXdarcf99eE9bUyRgQf9WNbYyV8
+	sV5el0ll58GUt/I1989Uj5DZu03EWMQQ2OM1XsfOQY5msLaCyRkLTD0VsO3rYMCQuorD3xgHlMU
+	XT6CyCX4VoMttr3YaAXPIVzyfIM35vryf33aoaP9WXc4aEBGDncLSzpSMv95tOZd2bk5cSDV371
+	tc03D9p4MPpvZW66Z46+i36eJ3aU3mv1IJ0GuLdt0Kbs7DFZy6qbBEtWiZ0GgfkOSMZk/eh+ic2
+	AkawXhR8sswN7X+LUZXZhwF0/uslxKqld+3B+aR6LRBO0u1c9j8vqJyxi1uPE8f11mmNagL90rS
+	XS4RLHmUL5IuUN0PQDrgnb/btwpSkwhaizxIGAwRgR/vEDSQQNZJ4wFBLuTNx1BC5aB
+X-Received: by 2002:a05:6512:2581:b0:5c3:916e:b850 with SMTP id 2adb3069b0e04-5c3916eb965mr797356e87.2.1796579346579;
+        Sun, 06 Dec 2026 09:49:06 -0800 (PST)
+Received: from milan ([2001:9b1:d5a0:a500::24b])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa355asm2390911e87.65.2026.12.06.09.49.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 09:49:06 -0800 (PST)
+From: Uladzislau Rezki <urezki@gmail.com>
+X-Google-Original-From: Uladzislau Rezki <urezki@milan>
+Date: Sun, 6 Dec 2026 18:49:04 +0100
+To: Ye Liu <ye.liu@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Uladzislau Rezki <urezki@gmail.com>, linux-mm@kvack.org,
+	Ye Liu <liuye@kylinos.cn>
+Subject: Re: [PATCH 3/8] mm/vmalloc: fix misleading pr_warn in alloc_vmap_area
+Message-ID: <axWgEH0aaHB7qxZQ@milan>
+References: <20261203-vmalloc_cleanup_1-v1-0-6ebde19040f4@linux.dev>
+ <20261203-vmalloc_cleanup_1-v1-3-6ebde19040f4@linux.dev>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: mt6ufumojirub8jmq5czh9e999tqrxj9
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-vmalloc_cleanup_1-v1-3-6ebde19040f4@linux.dev>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Rspamd-Queue-Id: 8BDC240005
+X-Stat-Signature: 5k9cak6a9mkrsc8qy4jiajw5a9a4ghc9
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 37E07100012
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796578214-954861
-X-HE-Meta: U2FsdGVkX1+VaFXGTfCIWCBU9yHDu7hZL7ORtZiIuw7z/UGzEGSsshh3U1rzWMzumAHpty6XGuiMYkijL2ajbSKH+QcTO81P9isQhcE5lnhoD7eH5kRJ3QcJzL//RJ6nl0eAXRpKXiKMcyq4c+kZvdZt0cu/cuDDIaSA/x0s9Mx2atwCN9U7tVxDSO0TOgLxJFDJjj5eQ/91GkKb9PzgG8oZUFZnbMWXg7ndOR57Tc9WDWVxnEL9dAy9HIVkBqzds/3r7MNFR5W50IM+fVpNpOm+gald2XtCv+GmqAOG/xnf/v2w7ye4RzlSscVQrPdOvqwiTL55CzIt17WuKfhhu38psATyZ/AdH0B0t93xNGxjOwnsYglJu7QocEp9LISJxGUnYNgnpI57hpEyAZgcqS/nC74aYcB1q5G7dpiV3THeEafEbbijoxFFT0CleBX4+ii5rEezeYasauYna8gjsfG+tDxngkuqHZg5+uXyW5az1pr8161Pms+Rj7JF2mPDnO+4/MzyqTFIERmPuoEodtxt9oLl7A010R99CfpM4pLQidCESVA2U9dr5HVOzp7viRXFL+2kWaymQTvKkazbF/kki1/PlNISYrJmRZZqfD7FGFaCRC4o6rcEt2oQKEjvu3irODlpraZpb3DvqgFHT//OUx/LpROuzHAoJpgbg9BPUBJTaJ+BjEpToG71hm5sXFFIPo5oV1IJaUJAsqm5Vg16DxB9RvTMzLyv66R7xkFJdRO3AvITOWziQklr2y31KtczRLrUImmgy4GoCfKBpVemUGmJ8hsmMuVaftRJq4Vr5ALQEWZkdBPOnL5CVpI1B23QjDtInremLgV7CqIPdWm9llsmIAdTXtGOGix4N7IahWiIMtRwXQkC4/bUfmE8y8wLzVwVMLTtzQiTUmKHSmJocIQbVH5SXYxSUVExpkRPYtHap0BfLB4P/qWN0GGtNp0vy7i+3yEdkt8cLFp
- pVXZQguB
- hd9rVaDFzwhQGwv8z/LjU44Znm4f3ySh+CJQJvw7Sobj8/ADeb4gPb/06P7WxlbMyRZBUakM3CCaJyOA//r5ndMVZY6XwJWwxoZ/jo/XCOvGIJ23RKfKUbOwJW4gc6X9UxNxRTJoNIqvjStBb9uUk2bp43XAeyX2+1kIuTiK830KlhI/ikmcHL+ArqAe1WMjYox2foGW/MR6cEwNnBw5VaTXQaJ+l3dC+2BxJhApmj4BNKwweP5MPr57UR3h3/Y2pHX8rzU2M1uH0lLUXemPLTRfUrp4TnfGcBX8GVNmCcpZ2V5XjHhLQfbPqahnzg4nD8eK8UCOqhmFMPzFNd+8d8AulHO4qDaI/DuW5rgMfqa1e2bbnh4vmMhcgfDvvps1vSuZFGyC75HkJ+n9O6EHMsUcCEBvKvAcg7c5DJqkQeaW8iRev5y0MO58A45nOiLNUTujz9dP4OeQvEiV9+WwCQ7lFJKUFxihcLK0dH1d3czbv+0eCTvtU+w64chhltoLY/c6w
+X-HE-Tag: 1796579348-694710
+X-HE-Meta: U2FsdGVkX18aTvkAaB0datjlfS7G5SeKJT1hC63xNqvskl11NwNFaST9I/34W1iWDMstNu4oKBkvwxfmxCQ+CrGaAuItXZ5topdniktyb/6SjiNzIAwfXRv2l+dUNvEWITaKrNa1EYO6VahW3yB2NpEchQC0z4VKNMHe5fnsK4TW4Wnd6LGA/4jNVJmRPGhojufP09gqRsoXxIOkewb/22F94ZC1XRZdrUNxlnIOinQUzxuc0uMWJVnaKsi5OW4z+rYVEuK37trAg7DNwMf1GylbRLuvKuTjBy3Wo2J7FP/U5d05urZ/KoWa3xpG3dHpFhsYWuVzABPpAHO/He4edwZJBwkVJ89KI+vHe7aeUozTxbn8TW+LTp9cOpwWfSTr1+D/seah/4jC53hGvqRu5DI+JgMUdg5kVhA1/3L0YKNjULV9lG0R8XBJHAP7up42KG9oWGXt+Xk39grRtMeF0miZLZi9TYv+wZo0bCxDS3OSdtGxBGHYIJ09lIxHO5je1nb/n1l0qgt0txkOlOGkkYBo3ez++PFzugIpxzEqEWvD0NMEBqZ8iCf85n8RwGb79CRVr4NytOKKiAwZ4yBW/G4ffTmUIrli38+V/dJj55A5ean6cZdFda+fyYaS8rOCLHaaltcTH4mKQRdk3ehrZ3UJBqeEFO+IHaZM5nceeRkNxY3HR5f5HM4zssuuvbwaiv+yuwKpb9T/cA2aodY7klFLhwCcTZ88WyUCTepIxF8iOBTFluTOY20swh7+RjxQdUjxHS5TfICdqdUdGiwaLRu9UQX3DYkYXsRnneIit9INV/u8jbYssyDh62Ev/nYpQ1q6gN/S/dKn4mFbQaKsrq0WVRJfUXcpYh8xrOVP3SLzjIbOIWuhpmEoD2psk1OjAvt/FaXg181tsz3O5uGrYh0i2VPDT35BCbGGkQkVOHg7Gtem1qf2GJAvQBg2YUaJuFR2IYJnwr0HgZ+URiR
+ WYjE+6Zx
+ wk46mXeTh4i/1WR7YtI52964GRVCFOsTh1laLJXqgS43XRVDlT+A6KQ25eE8Qpm/NGLFEgKdTmBvg8RjAon32pkZS/0pCRs0k5XymWGKrWAM1gMXG3hteN1a5pWI1e8+YR/uM7dt3OOYf9FcAfk0nJEoXI9JS9YEj2Rt6qKlm8vGWqHTETdnmY70/Qz3F5gzfR0WyyI2MV68kipqgidzOofB5lzFjllcwMpIQhtztOPg0zRCiMk0mYxAMMX6I7pPFrFxDXeU6P6MNOvfHpmQQQLRppNLEQDO+Tqk42/p+KMJbC1jVWl2g2D4f5UbhoIs2JfCoKrBYeUWlfGLR25VkH44KA3lRS/QDJ+pDsAGLqnXxvHr52mCnNEUcHk+KyZka5TwGWj9Lxubph1eRrCOuwGRXto+gfPToRConvAA6uwZwLI52fdOmbkEhhk8Ys8GpL+pM08ER6A4yap1hsED6brzccRUOJsXKd+tiSus/qWC/pxGpMWE50Gt2FQyahKpb2bSuxLHgq7iuICHp6w4wirjSf0Jo7t91DLs41uIbwlSooqidnhDNS9RJTLdpUkZf9ElwpwcySC2ri4fp8a/7y4EpVJp4ZNFmIZKA84uv6eUxRGqDYeY9ialXOHKxcjrkhyNYKmr7CcYemUo/fsTyOMHL5d87GWiF6DOedvj0AhqxVqdbGjBvJ60EL9X0NihGInVJZzOe2TMUgSWNWhBz/QPEGEtOWGWxMQ4fmmdnAi4MzyI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,26 +126,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 6 Dec 2026 17:17:09 +0800 Muchun Song <muchun.song@linux.dev> wrote:
-
-> > [Severity: Low]
-> > Should PAGEFLAG() be avoided here so folio_test_vmemmap_optimized(),
-> > folio_set_vmemmap_optimized(), and folio_clear_vmemmap_optimized() are not
-> > exposed?
+On Thu, Dec 03, 2026 at 09:22:14AM +0800, Ye Liu wrote:
+> From: Ye Liu <liuye@kylinos.cn>
 > 
-> I had considered this as well. Initially, I looked for a macro that could define
-> only the page helpers, but all the available macros also generate folio helpers,
-> so I ended up using PAGEFLAG(). Nevertheless, I agree that PAGEFLAG() should be
-> avoided here to prevent the automatically generated folio_* helpers from being
-> misused in the future. I will replace it with page-only accessors in the next
-> revision.
+> The warning message referenced vmalloc_node_range but alloc_vmap_area
+> is a generic allocator called from multiple paths, not just
+> __vmalloc_node_range. Use __func__ and drop the inaccurate "Address
+> range restricted" phrasing.
+> 
+> Signed-off-by: Ye Liu <liuye@kylinos.cn>
+> ---
+>  mm/vmalloc.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> index 1f6ef2530e9e..ed4c4f7054c3 100644
+> --- a/mm/vmalloc.c
+> +++ b/mm/vmalloc.c
+> @@ -2211,8 +2211,8 @@ static struct vmap_area *alloc_vmap_area(unsigned long size,
+>  	}
+>  
+>  	if (!(gfp_mask & __GFP_NOWARN) && printk_ratelimit())
+> -		pr_warn("vmalloc_node_range for size %lu failed: Address range restricted to %#lx - %#lx\n",
+> -				size, vstart, vend);
+> +		pr_warn("%s: size %lu failed, range %#lx - %#lx\n",
+> +				__func__, size, vstart, vend);
+>  
+>  out_free_va:
+>  	kmem_cache_free(vmap_area_cachep, va);
+> 
+> -- 
+> 2.25.1
+> 
+This looks good to me. If you change the "Address range restricted to"
+statement in order to make it more accurate, shall we update it with:
 
-yup, my testing ended up in the same place: for an optimized folio,
-folio_vmemmap_optimized() returned 1 and the generated
-folio_test_vmemmap_optimized() returned 0.
+pr_warn("%s: size %lu failed, range: [%#lx, %#lx)\n",
+    __func__, size, vstart, vend);
 
-Otherwise v2 tested OK here.  HugeTLB boot, mapping, pool growth and
-shrink, demotion, vmemmap restoration (also with injected allocation
-failures), memory-failure and the deferred free path all passed with
-and without the series.
+then?
+
+--
+Uladzislau Rezki
 
