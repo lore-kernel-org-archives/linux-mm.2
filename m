@@ -1,97 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9A80606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 02:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10BE4606A322
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 02:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aGEn9BTH
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=auSjzWi1
 Received: by kanga.kvack.org (Postfix)
-	id CDE7D6B05B3; Sat,  5 Dec 2026 21:53:42 -0500 (EST)
+	id 129F26B00EF; Sat,  5 Dec 2026 21:58:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C8F396B05B4; Sat,  5 Dec 2026 21:53:42 -0500 (EST)
+	id 101E96B05B1; Sat,  5 Dec 2026 21:58:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BA51D6B05B5; Sat,  5 Dec 2026 21:53:42 -0500 (EST)
+	id 03F1E6B05B2; Sat,  5 Dec 2026 21:58:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 97C006B05B3
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 21:53:42 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1219240792
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:53:40 +0000 (UTC)
-X-FDA: 85512037800.29.AD197A4
-Received: from mta1.migadu.com (out-192.mta1.migadu.com [95.215.58.192])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 02D1040008
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:53:37 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=aGEn9BTH;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf11.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.192 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D318A6B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 21:58:08 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 45AA0140396
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:58:08 +0000 (UTC)
+X-FDA: 85512049056.28.84B41A4
+Received: from mta1.migadu.com (out-218.mta1.migadu.com [95.215.58.218])
+	by imf26.hostedemail.com (Postfix) with ESMTP id BD2E4140006
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:58:05 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=auSjzWi1;
+	spf=pass (imf26.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.218 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796525618;
-	b=Q7YLEL898a+ZDlZHbbcFoFWXEzMgfuse78gDF2HmY6iKIecP2AOkUTcUSulu4vS0+6jY7j
-	DHxXeLZNZSNUZfYaYk8ytdWQuTSHuhbVRC/WlmToGRG0I1x0OnoWsBufCXDZTtJZnvVHYS
-	VsCmsaWz78S4dSNLFtRxVzBnNaygH8k=
+	t=1796525886;
+	b=e7ATzI1qoRLLFtJXRwfiisGoPhPIiX6p7Wl9sUSC17yoRA0G4yyLeR4tmH6tXm8Tumsf2U
+	x1Au6GE0eBA5gnItEY8tltbcFoMp6wcxe/KnwR5cvtlKIUHcNpKoVZCFmtHFA82M3YqW3F
+	jGklv/BG+4GmocgF7jM6wY1mfWNfFPA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796525618;
+	s=arc-20220608; t=1796525886;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TFOlvLBf8TBQGV+Z92zvaxxIBfrppqs7fTCg8vRhEgQ=;
-	b=BHbebdZjGpejJEpNL4sxqvYoRAAvFfO6d0l/nkAIj22GxkGYQs7uNRMpSvFPusynoRRuZi
-	sr/UwNjoO98AbvmeU/8IU0y7eoqlLjx+ztQ8iJmIJkk/arTrIDfe82y5O3dRq7iScxjNoR
-	hmtArbNdv2XtxDHwy2Xedu8PZXMLcfk=
+	bh=Q4Das3xGa2HYvKG99kB03E2qf/ZN9/M0qsQdz9a4xDU=;
+	b=nFvm9BnZAfnUH/jmkInpJk+yJIhWhSvTq1Pf+zi/2n3i4D343rEj0hdwaopd8PWAnwoKAE
+	Dl+fPkEMiiDyZZ0saxheZ+VQSeRd0V/fYo+Np5EcHzk6SH5oQXXQlLtPoB3jOFra/s7xW7
+	cXw/WPpOAii3xMdnn2IAxfP9RpKcAqM=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=aGEn9BTH;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf11.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.192 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+	imf26.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=auSjzWi1;
+	spf=pass (imf26.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.218 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=5NNhGhGeGnDP21k81GdQtSlu/7a8m/gapHb6gyqgMw8=;
+DKIM-Signature: a=rsa-sha256; bh=n5TaEyaWnMEk0GMMFGEee/e4w7CWviszp7l7QFISukc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796525616; v=1; x=1797130416;
- b=aGEn9BTHbKRepcqZu5isHaAdwf0vaOWWCbmMAOCHFkGU2pkKj1Krpc/89ns0P787o+D6zPB2
- bIB3rgHeZMNbGODKx5VtTqTNbwbzQJuYOEPtrL1aRhXRxSIBxwSlBVQSfNE+CC9X4JyO0cYl3W7
- 1bpG+XF7REbjdyjT15303qEc=
+ t=1796525884; v=1; x=1797130684;
+ b=auSjzWi1lEVwkf5/H1H7twBt52xB57lGA5HLd/Og/qwazaG+tqTbWPAWTiABjttmqMwd37Qo
+ ReaxLIvYTKuHSkE1n5SOD3tdONfFLYH+cO9euL77jHwtUfWOFmasOW3j27raj0gCQgPmLrjXWBw
+ FMab5OnffWVOqoi90ENK8i1w=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 6ab2d6848286c078;
-	Sun, 06 Dec 2026 02:53:36 +0000
-X-Mizu-Trace-ID: 6ab2d6848286c078
+Received: by smtp.migadu.com with ESMTPS id b0f03a0d41e70b45;
+	Sun, 06 Dec 2026 02:58:04 +0000
+X-Mizu-Trace-ID: b0f03a0d41e70b45
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2] mm/hugetlb: stop hashing address_space pointers for
- fault mutexes
+Subject: Re: [PATCH 1/2] mm: list_lru: fix XArray node leak at destroy
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261206004239.3250411-1-zcliangcn@gmail.com>
-Date: Sun, 6 Dec 2026 10:53:21 +0800
+In-Reply-To: <20261204173929.2355221-1-hannes@cmpxchg.org>
+Date: Sun, 6 Dec 2026 10:57:48 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
- Davidlohr Bueso <davidlohr@hp.com>,
+ Chris Mason <mason@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
  linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
+ cgroups@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Dave Chinner <david@fromorbit.com>,
+ Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>
 Content-Transfer-Encoding: 7bit
-Message-Id: <1CFD7635-D3A6-42F6-9901-9E03FD43D2EB@linux.dev>
-References: <20261206004239.3250411-1-zcliangcn@gmail.com>
-To: Zhengchuan Liang <zcliangcn@gmail.com>
+Message-Id: <C935ACCB-02D5-40EA-90EE-DAF71D667E99@linux.dev>
+References: <20261204173929.2355221-1-hannes@cmpxchg.org>
+To: Johannes Weiner <hannes@cmpxchg.org>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: rpfx1sqerk593s9ko9no38w3tkcnqznd
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: BD2E4140006
+X-Stat-Signature: u55d74rofumw6jb3wbuoyopmic3jwp3s
 X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 02D1040008
-X-HE-Tag: 1796525617-253852
-X-HE-Meta: U2FsdGVkX18vXfQdVPcqYLNeGKmoJVy8i+9jIkVrqqYuDuP5+UVNiSV1172Adk5XHTutW49MjUYkJcEItXFJlidYS8scJJjSWfsJZs3uun24sC/mm+dkPRDVs1KOhJB+FxLbYcLojcACw41h0O/m5Nu8anK4gvOSxjpE7HmKsThBoyP4QAMqBbNCRgnAykMAi0BJdxu4yX4JYLPbcYKpO3bbaZbPx3CVPaIawuksv36Bj1NaNVsyYvhm7gHljOKrF9Z8csXT5jIvuEWyzamNShnSi+wcII74zCkv2eiCkN1LmOt5zDGwC1YJYLM0q96NtUqYPRs+IXrAnwW8dy/JhgIDYxDYO0dZzcTxYfeMDmuAw0HMhneLjotGww1K/qbIdnMQEw8EsK4v0laRsV5jScXvI0NLU3ZwQAELHUKhMvlf5E53D0PZ5h75NR46RReIgtNdXALgkVWaMLknV86kX8m5FSg5lpwm+vzRXJiIufO6gYtbzGgCYTXH1swVLN8q+l5/W739Wx97xihNdj84ILBPSfgzbLWd1jr87if6INVmoomD+t99C6wXwKSlpVr+5EzThbgEIcQ+Ps2sMzO/KAuCUv3lcriJRU8E3Sr0wyIV3tNlX6M+wE0aNxEdBBMttZYYsu3SPAT+skfQJgY/6h+ZDfEpGK9KdY4/U/kRwIjnqwugM8HPlQosIdUVWvWWgvAdNYBnxEtkJlPg7J/fYx6knCTf48t4EMa/RU5OWM/hUt2Pjzr5vNY6mKuHkQmjvOQnj9QM8utV6Qu9DIpoV94fdltyv/yDoOV5BlLfCuYzbnKgkURYri+hQIkM5J8kyPYSYyCwL5lh6OZZ9jqx3XntesRhBQT/PvqCet5wmvYoPr7yuRZjJzJtxXJsePEyPcCcsBtZgVwCRlcR18rCwwzirdHsPSX/SfNE1wtXmufuarodwmWDCIMR54FtZ6jM8oBwZcNOAMDVHFLj/sw
- Rjcyl+kb
- odHuaGLJ9M5Qv03QlGSAlgt4B1uK4yATiLJVGp/QDCHdVMHUHgFqVxFQPrVR2aeTiLHIZuzJOTFzXcBzpZgpcA5mKSx/oSS87NSuEeIqaD2Ymmr0EdvDF8cSakdVSf1K2Yq5d2N1LG2MA55qgeCqWSxJpjHYAW/+Yl8hGjfpiITcatE7eVHF7n0JS6KC7zbMN4ucyuOflRhsqk0WczqheLEgqEWF1qW9zUwpXtHX31BLMszOaZahOSmGUr0zHz5DlRP1vCHkbUacBRnsn/5qOhHgKqDNfFxNNEyuaTM22iU8eJ8fWcUxPJAzmfUwnzdV6+z5tUNBH1GhWqRSGpfZsZIyG87ZILLBAOiQTOLEp0a/5rm8l5XFciqZFeNnwTFgrZmw5cnIDoFojuc7hW+zJ08ZYavCDw9xDEwWCef+GU2DOU8rgtb1wTlY5EUq37W9pZY0oTxels2fdlR7nUKJCF1cjIlySi9WhZMoRMlYcObtvyau6D8jj0cVh9QzYLn6Oo/QKUbZwCDwmt8JCNKfIotlc7x2P9Wvp4trsr+7YfPXjRc5hfTZMI4G11pre1jERqfFr
+X-HE-Tag: 1796525885-299729
+X-HE-Meta: U2FsdGVkX1/BnVmKnFO2S+x+H+Utaf5WzMToio7pgmF/bYEuYVAuChCrEnrwrzCZGJ7680UL0/BC0e15f7P/t4cWB5TC8DQ8t/F0HrC2aUDvQHudarHKDUWlw8HpJ4u6P6q34w4+BN8fFcunEogP9o8PRpwQ+jg8TuA5XXz9jr9elzFiSP0uMaXx2013X9bS2dVPWiNmfsbRmteM+xwKX1ETtSafnFCZfV4ol3oY2zP6oBEgHWzR328yvSbUrhga7+EJ0zanQFKo4eqg0jPEWerDgQ9PU6X06olUxkMf95Ql56E+3oOEjDjZiKpcQCuegt5LRFRP6ooj02SFxUg+4FxF70ETIHK61va3JBepsXzTK9NE2ddy9nNNWVu3APjNDYfdvObwAWy+a91oeluk5VwADxw4YTCmNG4uOBtVQjO3ulBRA7cppLDrNVb6pgFAVQzzo1HLUXaoll3LMB2cstbMBsjJWlVKaKmLwMs4pr63GX6Wbmv4Ps0WqaWAAcK32dyHwo1vSl8kMinZORG5DBipicu7WZt2NJVlEge0Bolbc8Bot2oQ853XOXh1TfhjKfEK+1Jgi56KsKZG2b+Em1yFNoNVZrFBoVMSaPvwYZucme9esWDeYHN6ZyzTGDBahegS1EcCaf3qzLxsWheq2CbJbBYdwUNKTA+RgkIKUR7kRGgvyZaZHobjv2ibJC+IndjW0LT8yNLFMQe++pLvt2hnKFwU8xw/VwcUtYTWaLYETHvAQZspOxiG/K+6nfUyMnN599/BLUhixJBoJVl8tqXo9bMyq9atpfgJchVsdhLm7JaOtMzNi/+tD+8Lguj4rLO32BEomSs4Ht7y37VRtn2gHrLxCHz150hwrjOdQS9eY+Ynstl8LMDZCI4U9QHA/Mt0EhbWTJ1ZB+qJrRFOZFHUO6Gto76hLdCnfhSuqG7/joY5R2/wUOkfzq7F+pF6Jxj+DOnyLRqsgj+px9V
+ cff5s4z/
+ fDblj7psedazHkXPJq1DNbVnjkXOy2Qg82oxi6jbkNeVDgYsq7jStfyQw2VXfwNy64edjlGcO8DGDPFw5h3vucdw/IQxbW9YwcRJ7jFEeV6oHLGdgW1gFh42Wbzej3NbFXtKqijF5i66qelEjVJnJVF429UK4b6losqnsyoWJBFbhTqfCg87h1K1ndB6UyRGx0q1DXmW6jLDXtAORuOvkDD03fd6IEqJDlM5NQzw5dHuuE5ZiUfzz/fQLUaLNmRmUm5pg6VbHw9bfGe+1ecwe0yyuYPtFtvMJY3j6rjJ8J07tAEu8Tfr2Xo+r05subTQAI+fMvTkn5q0ARbyfUA1gFSEDFafgmO7QOZtNFyH5e5g4dUmu94leb1Jkxz1WuukK1Acy6O6eCV3yNmvxXtwHGiIUSlEsGYIVwI/fCmB6d/p79WyBbcpz+M5gA9NZH8q4fAEloelNJrovuu8sr4kEx6i5wAnYdujrBeVXpqvOt3O+bs1wlLvvlkPMefXjRXjhXuClKtjbDqQTvUM8DoSrE9SsMghtB2eox3+Fqv6nHZ2M5OrnpeEr+r0f251hDkUo06lX3ADS+XH8J/dZZRZO+6Xmrav/lDrKcSkf6ZHXsOGp7/XjPB2NPkzoncKb9EP6UW0yoVGZgR5ZP5VvSBekaBfDq2YWO9C17W5gVobp7Yo8Pr96lo0WtCgqvw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,32 +107,43 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-> On Dec 6, 2026, at 08:42, Zhengchuan Liang <zcliangcn@gmail.com> wrote:
+> On Dec 5, 2026, at 01:39, Johannes Weiner <hannes@cmpxchg.org> wrote:
 > 
-> hugetlb_fault_mutex_hash() hashes an address_space pointer and huge page
-> index to select a mutex from a global table. An unprivileged process can
-> exercise it by faulting a HugeTLB memfd mapped with MAP_NORESERVE. The
-> mutex is selected before allocation, so the hash remains reachable when
-> no huge pages are available and the fault returns SIGBUS.
+> From: Chris Mason <mason@kernel.org>
 > 
-> Fault timing under contention reveals whether chosen indices share a
-> bucket. These collisions allow exact recovery of the mapping pointer over
-> the allocator-valid address range. Since address_space is embedded at a
-> fixed offset in struct hugetlbfs_inode_info, the leak also identifies the
-> containing hugetlbfs_inode_cache object and replacement objects if its
-> slab page is later reused.
+> memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
+> and relies on the XArray to free each node once its last entry is
+> gone. That is not how an XArray is torn down. A node can exist
+> without entries, and nothing frees that one; it also keeps the count
+> of its parent up, so the parent and everything above it stay
+> allocated as well. The API has xa_destroy() for this: free the
+> entries, then call it to free the nodes.
 > 
-> Hash only the page index and use mapping->host->i_ino as the seed.
-> hugetlbfs assigns each inode a nonzero 32-bit value from get_next_ino()
-> before exposing the inode, and the value remains stable for the inode's
-> lifetime. jhash2() mixes the inode number before reducing the result to
-> the mutex table size; the seed does not need to be unique, random, or
-> secret. This keeps the same mapping and index on the same mutex while
-> varying bucket selection by inode, without encoding a kernel address.
+> Empty nodes come from a store that gave up partway. xas_create()
+> builds the path to a new index one level at a time, and links each
+> node into the tree before it allocates the next. If that allocation
+> fails, the linked node stays. This is by design: once xas_nomem()
+> has refilled the cache, the retry descends into the node and
+> completes the path, and later stores reuse it too. But if the retry
+> cannot allocate either, the store returns -ENOMEM and the node stays
+> empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
+> page cache allocates a node under memory pressure.
 > 
-> Fixes: 8382d914ebf7 ("mm, hugetlb: improve page-fault scalability")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+> The leak is small, a few nodes per list_lru, and shows at umount.
+> 
+> Fix it by calling xa_destroy() once the entries are freed.
+> 
+> Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
+> Cc: Dave Chinner <david@fromorbit.com>
+> Cc: Kairui Song <kasong@tencent.com>
+> Cc: Michal Hocko <mhocko@kernel.org>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Qi Zheng <qi.zheng@linux.dev>
+> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
 
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
