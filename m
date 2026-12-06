@@ -1,152 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5939B606A332
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 04:53:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A0B0606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 04:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBKQ09u2
 Received: by kanga.kvack.org (Postfix)
-	id 476FA6B00EF; Sat,  5 Dec 2026 23:53:21 -0500 (EST)
+	id 82E6E6B00EF; Sat,  5 Dec 2026 23:59:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 400C76B05B1; Sat,  5 Dec 2026 23:53:21 -0500 (EST)
+	id 7DF2C6B05B1; Sat,  5 Dec 2026 23:59:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2A19D6B05B2; Sat,  5 Dec 2026 23:53:21 -0500 (EST)
+	id 6F4AF6B05B2; Sat,  5 Dec 2026 23:59:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 06C9C6B00EF
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 23:53:20 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 713B816070F
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 04:53:20 +0000 (UTC)
-X-FDA: 85512339360.13.7303A1C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id CFA08C0002
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 04:53:18 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U9op2LXj;
-	spf=pass (imf28.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 4CE0F6B00EF
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 23:59:10 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4D904C074C
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 04:59:08 +0000 (UTC)
+X-FDA: 85512353976.06.F9F155D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 57E96140005
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 04:59:06 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kBKQ09u2;
+	spf=pass (imf09.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796532799;
-	b=kb4rH21v8YUdGmu8NK+icsl2qMeIGCxZLzhWy2gTSLkZ1nh7eOZq/2H/tPbDnLxpXEbZOP
-	2VCu6KzgyajWzeMOO/9lH15EjODdiEb2U8dK08/9mHJPNKjYr6Mxg9uj003LvZbeRJbmJT
-	4JfLjqNXAv5K8nfhuKl19pnIA6SbGTc=
+	t=1796533146;
+	b=QDi1zD0gRd7xo/MnUqwCuZFcnqPyKxR7/loY9j6ThpGxeoCAoaevPMnz6bQRvf3Hb3u8hx
+	jDFYIix7Pf6GQCQ3u40Xqh/TpRzdL+rrWCoa+hYqamYrvrWwgMZ3lP9T+XIjojZa4yPopT
+	mddOp/iKEdKSpdxyx+4yqUW43/zEuJs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796532799;
+	s=arc-20220608; t=1796533146;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
-	b=qzTteZEMj+Vb99oEGoq9jHa7a9Fvxyfhmh0YKm1WUoyXCRr8GJVY9DGi6oFAIsHNguNrW5
-	4Kym7oqjVd8U0MSUC5jhHPoc2RQ/I70cuplASjTPKtVhf6WDng4/iAbXg1DjbI0bhV+2fl
-	D5FNpHYvY0LacIb557IF4yMJYVrANso=
+	bh=weH916IXHdYDhupPKNsQADfS4NMmM7CJV2JyZYJM9fg=;
+	b=iGKLmPOoq2IVTkQZo5/FsvOppVNLbNKdsONdG5hyVNJXiij4rcdwnMA/rGVcwRSTzG1tWs
+	XOoQSZ/mlQgYu3ei5ZXBpRvXiwuBy+0BuK1SpfbBIbLAPtmouHRKc5zgbRT/+bG7aGgjQ6
+	hwFjVhNCdILZheukEbZnH7L9GEGum6g=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U9op2LXj;
-	spf=pass (imf28.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kBKQ09u2;
+	spf=pass (imf09.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 8ACEF601D9;
-	Sun,  6 Dec 2026 04:53:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 857D71F0092B;
-	Sun,  6 Dec 2026 04:53:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A556243C1C
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 04:59:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6F21F00A11
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 04:59:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796532797;
-	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U9op2LXjIQ86QkSu2Y0Do1G82CjBBE4b/PIJTh0WycIeRaEltf5bI09Kub5vAQEoP
-	 ioz8mZqqq8zm6GVvrGrrAdAQRiigJzwcJdgjCnQRU4Ayw5YyFfDZgl68qS4leNlei+
-	 zG3G7WVFRhB1o0hlbKMwYrfZ7F00Mt+4zO+fWXcs2fJ5W58190hldxzNXqTtavBkX8
-	 FUFgGcGYskT3L8Uy5SCdUcbDMnr26uImJ1idozTbaSwv/2UgqIHDcpk72MoSt9wlZZ
-	 86vMSO2kdReZ/MnWjLwsTauFzrQjEigFMxkh3OJn7OuBR9VQFlY/GmG/OFarz9LyoH
-	 bomLVdHhDRTRA==
-Date: Sun, 6 Dec 2026 06:53:13 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axTqOcDc2MuGtrGa@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-28-jarkko@kernel.org>
+	s=k20260515; t=1796533144;
+	bh=weH916IXHdYDhupPKNsQADfS4NMmM7CJV2JyZYJM9fg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=kBKQ09u2vP940y1cA7FOQv9/r0mTDWiuTHOYe85Sr3/lkmhA8+Lqi1sHRjbCGACBN
+	 SMPrIXLlnSIqIER/nO/hAaYqovF/13d4GdGeT6mkcjIZPAzghyWUxcwmqiloMFGSg5
+	 W2BIo2hWu1TY3zyKsA1+UvPY7I9yjYR9v/rlehGSFFaPrI9JJhd22X1+V06qjj1DhV
+	 vC+K93mH5PoBgNrgSijdUVyXnNgTKkupa/vQ9yEPsKK0+TqTOAbCt2cxp1bHa8P3ip
+	 kOqTVnnLS/HzE+VKk8wr8QlDxdalwwd4RWmiPUSf+WR1gFCGXPh2MFfwfJwEGH8AAr
+	 xGf44IPIvHuaQ==
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-536c8f958d7so17620001cf.1
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 20:59:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFTPbOMzoqo0dYwRzZABTNS1qdAb1eNqNAKsZPXx5/HJMyvWEpgyfrFGtJzFmLIrX5ye5Xvr9PXqA==@kvack.org
+X-Gm-Message-State: APuU4Z+D45vEhiIsDj0BHrYS/tg3XGGC9A7y8bL5sAtv28MkBS80nj3L
+	2VDYk8qCJG+RF0ejH/dtTcAjAbPOkgabZIQLoJYlBZQL04Mus2lV+M2u4kg28HqC6fx+/4lxirg
+	CeaKjUdAnuNHEJIZkTr7ZGMD4uvEN0es=
+X-Received: by 2002:a05:620a:454c:b0:93e:c12c:fbcd with SMTP id
+ af79cd13be357-94a82dfe0e6mr1056545085a.73.1796533143888; Sat, 05 Dec 2026
+ 20:59:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205032633.1702772-28-jarkko@kernel.org>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: CFA08C0002
+References: <20261123054746.2579253-3-senozhatsky@chromium.org>
+ <20261204035642.582133-1-chenhongfeng0212@gmail.com> <axTcYGKlBli05jpe@google.com>
+In-Reply-To: <axTcYGKlBli05jpe@google.com>
+From: Barry Song <baohua@kernel.org>
+Date: Sun, 6 Dec 2026 12:58:53 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4xHMgozbKKShorVBjeh2G+iTjOW1eQskkH2QuvsaCS6-g@mail.gmail.com>
+X-Gm-Features: Aa3M54pUfpbO6qUiU_eXv1IuJ8h-gqyPS3dXurklMvBa-5xX9jtKL2wul-sSL9E
+Message-ID: <CAGsJ_4xHMgozbKKShorVBjeh2G+iTjOW1eQskkH2QuvsaCS6-g@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] zram: keep the hot statistics per CPU
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, Brian Geffon <bgeffon@google.com>, 
+	Jens Axboe <axboe@kernel.dk>, linux-mm@kvack.org, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: zq8gbotjuzhizc87hnagmpjczzn1qqmq
 X-Rspam-User:
-X-Stat-Signature: ybz9n9n3qzpmyatyktskeqpjkz5wbjiz
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 57E96140005
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796532798-891312
-X-HE-Meta: U2FsdGVkX1+bxc8AvdXcp8E6DlpIYn1wq1h7JD9wmylixFqjXQ1g+YlYYMKis99B9E6tIPU3lg55yn/tDnByPnTl6C/czAhKB7ezKbqIlau6LIZEL/X7OpnWGIO5hN81/+We+mBKdWKPXgWjvF2UKGQi+6rjgeIZQm7udg/nDBi0cWhUvRIaCKPKgSNIYxNnOIupT40ZJGACxts35e4Q2uCdKxWPi2NuGSEnxtTjCxgmhY+ag7jCiiyG4ZlJyPrpBB+XKH4ULgdTjxEM6sjNKE+Fw7c6CzMJpXx5wBpapSi+kUbD3iMRMnLC98sI/dIX9SR1DgweA60OAidnmoRJ7ePvdTG/4UQldJJzqOq7LZQJo8REOxSuaszZGWmaQaIxPYG3APOQw2BkWOzvC7+H8yl2whvGpidnNyMXuKiyHrzUJkt4K8D/YwcjBcQu1vrIzobUc2g3cuTjtcZ8VuHNm1/pPd7FFp3zVUipbwB3/JqMf8eW+xO6+yGJDNRRDsJRmE4Fh9OH6/6r2/qLLc6+261gAEyGXCwW51aYjKQ+X0fRu/mQjeeb0/NSLxtAPbDZV1Cgd29/PNcgGuirWNPxsQxe1eFeI9oMOFea9a8jJkS+RTsytHZFOawU0to6L5yFEW7SWPmRNrB1JGAQxxMAm4hBIGcyt0ltOFYZ3do4rACr2JJ5PnKIn2AT7kpQOQqPNaX9zT7tlvOTmrAf64/gO9YYH+ZwEmahV99uUL1IFK5qJUQpCJyJDqzUknh22WHOM6wxa6KAHUMMXPs267LnYe5WSk8GF/7T5WTI2+gr7B3nQnb/hpc+2FfvKGdxAmLq5LvP4YQg18c/KA3KPaHQIMdkeeGqtJKnHs8DXSlhIr7601vUuF5EdKtNoQJyXujcfDTGTBdN5quWt0LXUXuWl8ht42EjGh3J8RVen84Mgk4I1IPi3Alw2LLRKvzNXQemOsOlrv80CAbc1SfdKUd
- 6uDlGgnY
- iRpOKxyYQTpxwQYjd6c8Q8L7O5qd8uIW0a/0Nhcy0zcTr/Qa6XQZ5y2dIWjZxlv57PwQ/ROvKnb2qGn53QhVU2gzYZM0Tcn5xn88kvHThcUJNog3TXCMd44694Qzk3ThT4SAeWVdFlpsGe+vi9pzBnr3nbIU78uIVFx4GVsDd40yIfW+2k3DXZlO6xEfxVHWtmfz13bZk8dYTCTQcDaNQ9NcCheL7tmasGxzJpOpr4lAwfccPttZfOeT18orVQw325fTUE+Ne0udvrR6lXkhutNa+QArce8jsUSu+B7z91aLYKBcVCmBmBq2BzpAtU1T7DCeHYsvuP8CLftwiHsz30nC65CE6QVFgzhk3g3EFw9rQpMd5iyHFvQ6YBinvyr/Za0lmQbdKN7LTosXHqH5rUbal+fo2tWPhJLM3klsBtVEgZNvI+54iRwoVb+K0THzmVG5hHbtMBCNjv8izngVksGN7Qw899izNE6v48vH8TKDrQUeXgyiKnluKLeApkk0oEUl9SESbaqt1S+4w3CFFm4zwa+W2CfN2EL/6
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796533146-244960
+X-HE-Meta: U2FsdGVkX19WQLMYek7Yw99Y2FHVEJXN3qO3ceMyMa7OKJ7T2ZY3+o5mkDcrFGRUsdzXmyqUb90Ce5egNT2cO6r0rcdbqbcz8ilpMizkxNZkYEAa66yi5YrkvF7H+7ZJpMQ3X+oyc2Ul7WmPxOjpDZaTC5RKwwlJbwvZhWWa6/mfHICxAlfsqfmX06bAtCnKVhrsPhuVMYoNinrUaTnX/uIi/LX0TLjMthi0tdX5v3mPS+RbbfClk5Z2igEUnFMRrph94BgNJz9ljmOOkMsjL+0YcIHXWbKtdpN30WobcTUCSUYgNZJqhD3HbKnNDc5AFvWJ/Jp6RaqVVpCjlcqF7qyyyVmKXRpcrsP3HcyajcpAFAkTstuttS90jbNFpTu7RsCS5LzTSrW9Qj4cq3Jhgx7u/0aFW3P5kHlWH4GSqM+Y0Jlute3iSizQC6LDXaSrf7sk1FvEyBUqQuIxW4r7z+sqyrdXxuBoqpcWRXt/r+SaTVP5UhxPJJwYo27E0smC1Hi8x9A0fa9T860ssRHUTKrWw4/xYWTvnkh/OQGWns4x10fEQSV5uhL7roNTGLG3icwJlChc/1qRo8pt5W/90OGrAHOwD6sr50+TBtFsHWBZ8WQFGfNgBDRvTn8RSKJk1ediaw5jgXCTyzsp5e4tUptNrUOn/XFP2DXy5twXMlKuZUjtxtu6X7kJ5BrVI8xnGIYXchA/UgWsyQjwToMMjv8dcJvfovD7GtogmEXE6aiQcnXkRS92j9RwTZLZ0+g6c99P9QKQn1HFd8EbHbUVOPyTJuipLH6PCw6YSMXhQiusSXAjXF0jcdLRZgd10mV1aOzYPOcl2OSvY3hazLZ2upscEkMDXZq2EIld6/3+gHRe5YlEeZYmBFS3SrxTwk/CmQ2iMTxaTGY538nG8EqHBBkTzZlEwmBi12B5wywqwuz/ZdHY/PmPfAwhOY3QJj3ih4jnvF9Ua6Mx6dRr2ZY
+ zXUMm6Kn
+ eNPC14zxm/U/BBNJwe5rPEuRadSUaWi3Kj/x6HKkSW8Dt4+Y9G6YqHOqKg0Zunfq6p0HhuKiNkcbGKO5pWDVU0cJzg++zfitksSivRSB5lgUPXuSqsKHNBAskdm+iE7+rKDQn6zhiXXwd0j3UeonNs/w7oblicfqJQo4Lub+rufNoaXVrmq215VBXCSt7VOxIecrB+2j8fDgy504wJKeo2dRX/4LTyKCKsNC5kFgvkHbq5wiaJnnDtn5h+M8C8xQ7WVay5XdU1WttdpEsQ4l7d5VAkGB2f2/LVUYcqp70N5dfNf91UO8d+xWyqeS8UuqsYdQwkFOUYtgPFFpOjhylSZOifdXPqwpOSMGkMS1F/AUERB0T2eFN5GTxYnbZBt2Rv0hUo5EhBhg//oC0NZ8T0tzaeR0F3AtbR60ZeZX9Zo8GpiLTDpq5HbGpGJc8nooxbefov+snddnP5epGntJPfDaHH6ZgFujhcFvlHk8sriFekXK1YuTJvOjqUylJq47S4OLO3Oc2b1cMZFltsKA1+dUSE4zuyQcL7Zwg
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,34 +109,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
-> Add a page that pulls in existing kernel-doc and link it from the
-> userspace API index.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+On Sun, Dec 6, 2026 at 11:55=E2=80=AFAM Sergey Senozhatsky
+<senozhatsky@chromium.org> wrote:
+>
+> On (26/12/04 11:56), Hongfeng Chen wrote:
+> [..]
+> > @@ -106,7 +106,7 @@ static void zram_stat_add(struct zram *zram, enum z=
+ram_pcpu_stat item,
+> >  {
+> >       struct zram_pcpu_stats *stats =3D get_cpu_ptr(zram->pcpu_stats);
+> >
+> > -     local64_add(amount, &stats->stat[item]);
+> > +     WRITE_ONCE(stats->stat[item], stats->stat[item] + amount);
+> >       put_cpu_ptr(zram->pcpu_stats);
+> >  }
+> >
+> > @@ -115,7 +115,7 @@ static void zram_stat_sub(struct zram *zram, enum z=
+ram_pcpu_stat item,
+> >  {
+> >       struct zram_pcpu_stats *stats =3D get_cpu_ptr(zram->pcpu_stats);
+> >
+> > -     local64_sub(amount, &stats->stat[item]);
+> > +     WRITE_ONCE(stats->stat[item], stats->stat[item] - amount);
+> >       put_cpu_ptr(zram->pcpu_stats);
+>
+> How about __local64_add() / __local64_sub()?
 
-Documentation has been extensively refined:
+Makes sense to me, thanks!
 
-https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
+> Is {WRITE, READ}_ONCE of s64 is going to work on 32-bit arch?
 
-It contains a lot of datasheet type of tabular information and lists for
-checking up things, and is actually a useful guide now to navigate all
-of this.
+I don't think so if there are cross-CPU reads. get_cpu_ptr()
+only disables preemption on the local CPU and doesn't prevent
+other CPUs from concurrently reading the counter. A remote
+CPU could still observe a torn 64-bit value on a 32-bit
+architecture.
 
-The kdoc inclusions from other subsystems than runfd have been removed
-as a result. Also associated kdocs have been rewritten in the style
-and conventions of the respective subsystems.
+Indeed, we do have cross-CPU reads:
 
-The supplemental documentation I added fully supplements it (and more),
-and kdoc-inclusions are only used for runfd API.
+static u64 zram_stat_read(struct zram *zram, enum zram_pcpu_stat item)
+{
+        struct zram_pcpu_stats *stats;
+        s64 sum =3D 0;
+        int cpu;
 
-I made these changes because documentation was not in par with the
-implementation anymore, and any interleaving between subsystem
-changes should be wiped away as spotted.
+        for_each_possible_cpu(cpu) {
+                stats =3D per_cpu_ptr(zram->pcpu_stats, cpu);
+                sum +=3D local64_read(&stats->stat[item]);
+        }
 
-The documentation contains detailed information of all phases of the
-container life-cycle and various constraints affecting them.
-There's also code examples.
+        return sum < 0 ? 0 : sum;
+}
 
-Br, Jarkko
+Thanks,
+Barry
 
