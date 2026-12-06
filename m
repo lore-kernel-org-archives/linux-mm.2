@@ -1,97 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 739A9606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 23:07:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2189606A321
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 23:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FWmyEsiS
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lr6AuIDc
 Received: by kanga.kvack.org (Postfix)
-	id CBC116B00EF; Sun,  6 Dec 2026 18:07:25 -0500 (EST)
+	id 1519C6B05B3; Sun,  6 Dec 2026 18:10:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C93916B05B1; Sun,  6 Dec 2026 18:07:25 -0500 (EST)
+	id 102F96B05B4; Sun,  6 Dec 2026 18:10:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BA8D26B05B4; Sun,  6 Dec 2026 18:07:25 -0500 (EST)
+	id 019116B05B5; Sun,  6 Dec 2026 18:10:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8A9696B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 18:07:25 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 045271407A7
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:07:24 +0000 (UTC)
-X-FDA: 85515096450.15.731A50F
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 3E69640011
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:07:23 +0000 (UTC)
+	by kanga.kvack.org (Postfix) with ESMTP id D461A6B05B3
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 18:10:45 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5664814014A
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:10:45 +0000 (UTC)
+X-FDA: 85515104850.01.4EA0E34
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	by imf07.hostedemail.com (Postfix) with ESMTP id A1CD64000E
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:10:43 +0000 (UTC)
 Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=FWmyEsiS;
-	spf=pass (imf07.hostedemail.com: domain of 3qeoVawkKCDYlSjmfkSZmYggYdW.Ugedafmp-eecnSUc.gjY@flex--tarunsahu.bounces.google.com designates 209.85.218.69 as permitted sender) smtp.mailfrom=3qeoVawkKCDYlSjmfkSZmYggYdW.Ugedafmp-eecnSUc.gjY@flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Lr6AuIDc;
+	spf=pass (imf07.hostedemail.com: domain of 3cusVawkKCAEubsvotbivhpphmf.dpnmjovy-nnlwbdl.psh@flex--tarunsahu.bounces.google.com designates 209.85.128.69 as permitted sender) smtp.mailfrom=3cusVawkKCAEubsvotbivhpphmf.dpnmjovy-nnlwbdl.psh@flex--tarunsahu.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796598443;
-	b=dTM7fDpndHRAoBV57LPV5qQ5NoDdFebt+VZPr7yJ4ud62fWk5bPui5wRQa70HmTqDMJPdj
-	dNJ5FdSMyO20RZxzbWMdacDTv+fUeWCTOO+alRExR/ZG/a664atbJb5Ql+8EziDcLJ2O4f
-	TldT5HV+XjweHaM1pimIPJgqyp0NkuA=
+	t=1796598643;
+	b=xCeiLL/9uK/37f0+EAaqohtPNK0gP7iojJOk0hdaswRz6mwl8ECQwlZp7QBhE9EcfPOTr0
+	ZVSGKEkvHhjuHRsBhVYyw5bzbr0H9A+Bw8R2nw9hLcxPRSBrnSnw1YEE1bZVNKO0qVlNfz
+	lihzLnLHMYe20e8HvKInSbuYU3JBPgc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796598443;
+	s=arc-20220608; t=1796598643;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JbIW6bMQ6/O2D7nMnvEAZTrBx604GGnUvurrklm0Ef0=;
-	b=hsb08DYBITCuAB5NojFt6LTDdoWGT6MbX9sMoOPywTjUmpM1U1tD+ZtTB9DTAtecY3DDw2
-	lFGTVDUz0tKVIxIej3iEeU/x9TxyMRh+eykdysj/mdyZ5a4ZQKur3cOgQgRWDWrldLWkEH
-	fHwti1jHQ+TfeqY8dTqbHgXTLXX/OIA=
+	bh=exSOu/OGoIxG6TwgpQE7t8/gMyH73t135tc+DSQwSbI=;
+	b=eF4OW1mcjEYwrX6diMZGeOGCyCFok2eXos1qw3hlzXDA1WO7jXEnCBMCkOMPIylJwsBCX0
+	2CIUB27c3/nkiGRobyL8oon/9l+gWsUy4Fr8N+2Qt0AmJjomEZ7iwBws+GArVaZBwzL1M5
+	qrMJ1Ws4Urqrhjue7OOxE904vMv1V6U=
 ARC-Authentication-Results: i=1;
 	imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=FWmyEsiS;
-	spf=pass (imf07.hostedemail.com: domain of 3qeoVawkKCDYlSjmfkSZmYggYdW.Ugedafmp-eecnSUc.gjY@flex--tarunsahu.bounces.google.com designates 209.85.218.69 as permitted sender) smtp.mailfrom=3qeoVawkKCDYlSjmfkSZmYggYdW.Ugedafmp-eecnSUc.gjY@flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Lr6AuIDc;
+	spf=pass (imf07.hostedemail.com: domain of 3cusVawkKCAEubsvotbivhpphmf.dpnmjovy-nnlwbdl.psh@flex--tarunsahu.bounces.google.com designates 209.85.128.69 as permitted sender) smtp.mailfrom=3cusVawkKCAEubsvotbivhpphmf.dpnmjovy-nnlwbdl.psh@flex--tarunsahu.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c554240d84dso71197566b.1
-        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 15:07:22 -0800 (PST)
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a20e41008cso19130835e9.1
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 15:10:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796598442; x=1797203242; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JbIW6bMQ6/O2D7nMnvEAZTrBx604GGnUvurrklm0Ef0=;
-        b=FWmyEsiSEH8Yz6CLboCg+4WTaWa3gZ1yuRUlC+G3wtDs1Ojw+5D3216ABv6sOdcDZ7
-         I9Nf/Z7xujrcFOAyHAvL8Qmn8POGtUpc2v81a+wZndKEcr1VvqaEyIHCcYIWhjkAZdWi
-         9CYQ57xZnEJU4N8zhkYT0YgotTyCFnvI4+/g/8SlaabhBn+Y6HZmEp2xb/DhNZNyB7ot
-         qW1ntyPwVJYMM0TVsZQ38mn1WpA87A0ZKgu+aCSIX8XuIaQmSE/adiKWcmvM9b0a79VA
-         709NzZfm4+Zvw/o4Npsn7eUIkz9y+QXCTCw5WTxZt4y7yWh/yeL6P7Yv1NtNILrnIoet
-         X7DA==
+        d=google.com; s=20260707; t=1796598642; x=1797203442; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=exSOu/OGoIxG6TwgpQE7t8/gMyH73t135tc+DSQwSbI=;
+        b=Lr6AuIDcNFWHI6kynzkAEI4ZGfbML/OT7vws5tLAkBeELahnFxwIeHZOl4hwoqU0EV
+         CEH+n9kIf8XRtOGTvdSaHUy4k/ZbpaqaJlLQUrp0GD5A9PjI3Z4vdJ/F/pi37DnS1p4X
+         FpTRR9utoqHuMp5L0paQJq+dRRY0HIC8ClAA+LzC/2J52YVdN6brQmdbcOPqEL1Ji1Cb
+         LKn71pWoh/VxNBG36nz3sD94R2qO3M92NpX09CMkumuLoDcQNRC3eRPkJba8zDRwaTgL
+         XwB3Qv9dhDjtSUPyODBcO2wzpg8lLuVwvy2z7P5N+89yllEKIKkhBFMeShnwb9sBEzFY
+         bu9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598442; x=1797203242;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JbIW6bMQ6/O2D7nMnvEAZTrBx604GGnUvurrklm0Ef0=;
-        b=gKshiXN6VN8D4RySJep6cM4ubcINi3gCIOsyi2IoOWTZgqPQSHOoYU1S+/tO5GEKtl
-         4lNwKeUEc16zUY8mvCPArYGWgdCKxAVuTwdsjOjP3CaYg2wgvEHsRP00esmWB1slZ33y
-         MfKu46fEvOtbTHuywbtMTYjUoi+HvhRdIb6mMeGMJ0zSnCZexPvlRdbXzEuYO3QoSq48
-         iZrv9ER3uCN2TrcSw/g8rXTuqAUg0jUhwuH5cpxHmpTUEe/LYVZ1O8hIeR6zKzEsQbKG
-         O18qcmpup4Xq/6WtOQQ3Nnxq72AFlamRImr4Zz4+nI2aE4G8GqY1ZjxWo0RUbwcrJnGr
-         eLcQ==
-X-Gm-Message-State: APuU4Z/y1kas+2mf2Lt4WggPp/6ebjfYuk0YKCOwO4bRWYM7vNEcTJVB
-	0ZvIXilu1Zpl2rAzaVB+Av0dOlXwon4XrvPKrPORxclybO+XTa9F3fvfbFnMgcMrD3dP2udJ3R1
-	eUiv8bXysPhc1k3EE7A==
-X-Received: from ejek21.prod.google.com ([2002:a17:906:2a55:b0:c3f:70da:329a])
+        d=1e100.net; s=20260707; t=1796598642; x=1797203442;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=exSOu/OGoIxG6TwgpQE7t8/gMyH73t135tc+DSQwSbI=;
+        b=nhdr+OdyTfeZGkP8SKOeKpVC0z7ow1EYs7uzgKISOHRuS/Taw4T4L6coJxk9Cn9rPW
+         XAs7zDkj0mvqZhW6mQYnOe30P333to77DEovkLVgoAFhflDeFv1d7uKxm5OD2mmFedYf
+         3EeuImBb0ZM29Q47JihcIqhBLriEclsv2+Pro+CFSEOxzj5nUOIheVKVGofpkJia1Tz0
+         BQA3+4Ed8rSzV/0/YwVN1n26oAYJdapkXNnAKoMStZDesuqs2BhWY6DoARFeVWIHye59
+         O38QcPmyKOC8bVP6OdnPAlO8mjlrZaCupJVBd+XaRQlyHPEum6ke6D1WCliQdjyy/jF2
+         dVfA==
+X-Gm-Message-State: APuU4Z9HATaXxbwLXCcEv6HlK/a74SavT7oUVtbwAColyCH1qrO2oiJZ
+	27nOFTi/KQuyiQsM/JQYaH95ULfUH/mKTuofGkLW5IGVDRr7pEKNLg4W+e1Cr2fjAFUOnHQ23NY
+	A5Kx+Kjw6XmgBLEuclQ==
+X-Received: from wmmi24.prod.google.com ([2002:a05:600c:4018:b0:4a1:f37f:7f0b])
  (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:c8c8:b0:c29:4fcb:2886 with SMTP id a640c23a62f3a-c52624ad4cbmr511123366b.39.1796598441317;
- Sun, 06 Dec 2026 15:07:21 -0800 (PST)
-Date: Sun, 06 Dec 2026 23:07:20 +0000
-In-Reply-To: <axG0Aq0mUmK82OuC@tiehlicka>
+ 2002:a05:600c:1f92:b0:4a2:c2b:a91b with SMTP id 5b1f17b1804b1-4bbeb850f9cmr182105955e9.10.1796598642131;
+ Sun, 06 Dec 2026 15:10:42 -0800 (PST)
+Date: Sun, 06 Dec 2026 23:10:41 +0000
+In-Reply-To: <CAPTztWao+-mqpXtYBav=OO+6xf3-E7SgNpGar9bxeAsw2_Yo8Q@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com> <axG0Aq0mUmK82OuC@tiehlicka>
-Message-ID: <9huz1p7uatzr.fsf@tarunix.c.googlers.com>
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com> <CAPTztWao+-mqpXtYBav=OO+6xf3-E7SgNpGar9bxeAsw2_Yo8Q@mail.gmail.com>
+Message-ID: <9huzy0a29f9q.fsf@tarunix.c.googlers.com>
 Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
  non-CMA -> CMA migration)
 From: tarunsahu@google.com
-To: Michal Hocko <mhocko@suse.com>
+To: Frank van der Linden <fvdl@google.com>
 Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
 	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
 	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org, 
 	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
 	Suren Baghdasaryan <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
@@ -100,19 +103,20 @@ Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
 	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>, 
 	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
 	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: kjeg6jc95mop33k5f7htofonq6jmsutm
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: ixwkc9yo7kgu9a155u54jnbjmt4zwsdx
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3E69640011
+X-Rspamd-Queue-Id: A1CD64000E
 X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
 	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796598443-610292
-X-HE-Meta: U2FsdGVkX19O0z0Uz0YWWNNqxDtEoTtCzO1LCKCIodwjQIPGcDM91xQykCEWJfEgOxQC3t5gLajDT7pwG0SFdL0j9e1z86nOdPgcKqUw8bU3Gl0WtWOzF+3hm6Ld5QSppTw4r+1DUiFsqToRnTHEMnTrW77fNQKpexxFcNUtepP/gGRH+kDcXN39dGnR9VRjI1QxM3NKzE/W9lxrziJtEYOjv02eeC374pHukqWGIP7mt97ExDkxeDTIWvZP7Tp1POTiIn4FYsLRbwYgPAGOP+fEfevWkL9ih3ak2w9fTnt9Q8uKaUokDZAkdx59umgtHEb06ypburr5xKtp1JIDRdeGgfC512iP8TasUw0IG5C7+L7adiWd2Du2+BIFQ26OuF2H2IdhTIu92LK36CoYxIObZm4G7CJGV6ORm7GpTvxnlHqOEwsblOgDi4dY2UaKLm8/Pn5LZkmA9w2H9J67cxtkFg3bjmDe735Z8PX08iJB2+ZDQBzV+qMRv3B7mOiSxmFs1P/lQ/pVfL6plqDDukleXTZ8HLa0omahjGq6IHj2V/jFH9q1Ob95QHChB0El6u+Zaav1dp3IbrmerGFmkQl8Lm8Ai4fZhQMN0X+JzrDgc/XpP/sMDv5n0sWBrQnlxePYRbIPkEbQsC2JYGzzr+1pV4AC/XTIQCA8Dax+YVUCpYpbmv+xw+Ya0Y4d+CpspsXh/RE1EojRzpLOy3KcHX6WSZnioTlrioA3cXqvmMHFpslPy53bUpHGwAke6iHlZwpX0Kpi13mKU5enIu5Hio6+pLllw072bdhrt9dOQfPDWOPcABPTMrF1UqkMp0yghK78oyhjo03JU1nLexBvKv44y74U77Kofs7RRO8Zuc/+OaxlSOT/4i9GEOsq7fARhTv5HDbfclHqzbz7xwYYxJQ1LHnWFDzwVzsMcty4mZADn4ROdOeMNars9cyFAcvWrgjrT62N8FPSxHZcITz
- ilOpN4QC
- eFg8aEZ4TM+TORN93D9LIb5pX9mnV6WHFGMdgP9GGmvzyvMv+E0BJZlwdwu/AtG1aBb4LV25h15bnhIcwbC7J85BLaVHNmijQ0mofe0GxFo6SbiKm5Gb9eWQRWhCZdTCwONN9WuqH2Xb18An4EdWFcaZL2n/j6LwebvvsU9uNjmdFdqxoUUZM/wKB1w/GyI9R30Jt6LrrYwq6jeZ7g3lnuq98KQTIYO4XmSgchIo0Ugvffd7BomuaQTnlxRcX5IjVuPGBeUl8bM1j9Kyax1/qqKlUjkWtepZwe9caHcmFCD9ZoJHDxNd1OZnUqN0lzFwiin8FVxbFvStcpmqpeKl/FVtLGoJpuhmvbnNW79p8GmB8UKX4bcXVTpUPRZVRjG+ZDvyOfPPmk+mRlrU+yDnawgEB4sf5If0gsw7sJ0E6GZdSj+NDSKN384DOs20ZWWqViVFJErSEI/SUhPMVMuCN8dTDlR/KpkJoFv3TCdRbr/PqeaeY/hUJAGzkny9hhabbSZBUQNT2tEL/hm7wUJS+yO5kt8cMmXJXeB9pmeiYtKyNWqETik1nrABPfitvGqhMkcbzNIkAGnIpn6EHsMnNQPoK54iy5ya9fRu1uUR62aZOxfMU0sONgaGX1saFu9v/bKzgruyDrTjBZEy6sRwQv7Mk+qxpprVJ2eU/MFnrVaGKDCBgE0gi/3smIv+XCX1rq2H2s5YpE+aYT72guvkcsgUJviR6/2aCOfw1Lw00q7h31eMCSORvahxz/An2G3C8Ym3BJsqjUVl5FlSZd3v/Hs0wSOnsQXfTQi/wjEzBFtjeLyUifGjJbQNRagwSKzzLZSnw3vzZ9r9InbQ=
+X-HE-Tag: 1796598643-652243
+X-HE-Meta: U2FsdGVkX185aqZDyrD6y1j4eVcsc/s5tJG52I+gx2lCof+FRwIhCRzzcuVaVL9dzTthKFgNpJ4PyIBlTSwJftTeTogwwn9IRvQaptqb464mZHNuFWYaIEgm9FXWAw7p4i+kt9YwG+NkfIgSlvTahCEM2/S61zy3Mf8LP3QrGVpGN+ywJ9chC4ZsPmR9fAPtms1Aq99j952ytJYV4NR5Pu01KsVB251KRVnOKKN2xbRwetDiyjM8XCnG9EB8TIeIVwOoOjXRBO3syVQrAgVkPXft10Aa5L/ypeOdYAsngfdaSBfc+qfpvd9ct4mkMxguvxiZvq1EXjdU53TT9CexBNvIwTqViS2Qfq36xVBMzOQfzeod3NqS3fYkO618zzSMzBKcBcbdM7NCROVkw4z44ZISA7f3kK8e+WUkx6a1Sxr2mOX3IxL7fp2WYuo/fgUGaoa8DUJ8zlt8Kh281NnoKAhPk+XnNc4pYfh5YzsL7AkYwtx7REAnfD7FGtO0cbVYi5LuuxbRPVx5INDG7xT1dvOcKmMrpltIjQ3NwjDjdxAKyfi4wi03dXH2kKr3fNXSK2WYGAEGCD8nh4F4mtJ1zlrmfVy6nYJNI8uItDKhrcdI7SCSwBm/i8uE4ktQvuRqxcWPdqvGL7mh5DfNSQmf3N5T/8oWI5eYNNMxdgWYvoo5LnQbwkGI+eMM1tEedUlLWMQb0mHFufMKqv+nlXy1zqHVnwb04DEi3GNytkuCg/xmyd71CwMISgTjFAxuj7GBTGefhcHltSNExQzDwoJ/I3RjMjyV7uU4kFHeIHkyMdAD1yXe4OvqDGWXA32OtYmgGi1SbHUm5FcX4aLxD9jc5KmWlfKvUzDvJRA+sMcthm4aY49U8Oz+lXu1cQ3YWDWmMOBlrVRbOua0Yt03rdOTB2c3NXAwnG8nQchRHikUlCdTIArYlbsMFJNSjdavKn7EgHbAuQeLjHXaQjShfOP
+ uE5b8KnD
+ KgIshTrOsE8V9vy7eYjp76IS0B7xS9m//9F2FuFng4B+dm4d3a8AmxNC0wMs/J8R1v9LquN/umjrZrg9FF1maw4Qfp5/w2ZXikPsPJiFddvIRdf1ViYwPKi43rz+foa6Yu5uKu67PBuELGQqz8P/N19urMxk8MoxA7WArclokPBFff20C3UIFK2LgXydTd6NJY9XFUEs9CVHnf9xe4diyzkuAGKBRdtKuu2ZfBJC4o8c/LrIhhNfGL1qt3YZVZpzcvYGETNye/oShwlPrCAYyRI6gD1UaEsN8PrnsECWfoFyf1frttGFXCWZe42tsodnAkqDUIuMzGVsIw9zMnnhf7m2b1xLWo6g8WC/hu+qnZRiTQCvCh75x2C/I9VNNNoYA8YP7kwCNShAv8cwVCRHU6SWRLuElMgZcezW0C4MZopYDm4ZGZart4v7fvEbzc9iEQL4wF57q9kfWhmv3NxUQA8pG/KpjOaWNT40P9I1OubEhEh2jooT8/uN8NV7PhQJ0yilwYD4VhRMSTG7NwLrccWoU4OV+ubfqWLKzCifyRqUFhul/ZdvE6gGOyacKCk2S1aFhym7VR/G0Pplus7J32uOQptfQazZQDaByQ6byPrnHS5gUowxwFtHzbH4IjtZEgISYFuG5nO3sqyCGMwBcv57RnLYmhKvoX3DJbTpga2ZVG0n+RK5YxRxzCEEXFLwseo33NQjBd+mQ+ojL0XwVfQOD0Xb/K6+fv7M2V+azplsBgOJUztQK/jIjourwNTMKa97Z1qilMxM/QoEdtrN/Q6B3Y78KaS+XFbuC5vyyjjxowCaLSCNkQnCNmX99k+djvz/vKGR60bYuG4c=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,84 +125,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Michal Hocko <mhocko@suse.com> writes:
+Frank van der Linden <fvdl@google.com> writes:
 
-Hi Michal,
+> On Thu, Dec 3, 2026 at 9:58=E2=80=AFAM <tarunsahu@google.com> wrote:
+>>
+>>
+>> Hi all,
+>>
+>> I would like to start a discussion on whether migration of movable
+>> memory to CMA area support is useful for others or not.
+>> Under high memory pressure, unmovable kernel allocations can trigger
+>> OOMs even though the CMA area has plenty of free memory. A C
+>> reproducer and a QEMU runner script are included at the bottom (Credit
+>> goes to AI).
 
-I have tried responding to your both comments in one big comment below.
-Please take a look.
+...Skipped
 
-> Sorry for cutting your message somehow aggressively but I suspect that
-> with the current CMA semantics there is not really much you can do about
-> your problem. You have reservations and expect you size them to your
-> known users. From that POV you are effectively creating a restricted
-> resource (similar to 32b low/high mem situation). You can (ab)use CMA
-> ranges for movable allocations as an optimization but at the end of the
-> day those need to be migrateable away to preserve the original intention
-> for the CMA.
+>>
 >
-> On Thu 03-12-26 17:58:37, tarunsahu@google.com wrote:
->> 3. Reclaim (shrink_folio_list() / kswapd / direct reclaim) has no path
->>    to migrate ordinary movable pages from non-CMA ZONE_NORMAL into free
->>    CMA pageblocks when non-CMA is exhausted. Without swap (or before
->>    swap-out makes progress), the zone is declared all_unreclaimable and
->>    the OOM killer fires despite large free_cma.
+> This is a known issue - I sent an RFC patch last year that aims to fix
+> this: https://lkml.org/lkml/2025/9/15/1735
 >
-> So what happens when you have your real CMA user to request the reserved
-> CMA and it is occupied by movable allocation that simply cannot be moved
-> because there is no target to move it.
+Thanks for sharing, I will go through this and respond in sometime.
+
+> My version was aimed to a specific scenario. Rik played around with it
+> a bit, making it more generic, but I think things died down a bit
+> after that. Or Rik decided to go a different route, my memory isn't
+> quite clear. Maybe Rik can chime in here.
 >
-> In other words isn't this just moving the problem around?
-
-Not necessarily.
-
-Ther is a CMA user that does not need CMA till the end of kernel
-life. They use it only just before kernel performs kexec. This is KHO.
-and KHO reserve CMA at the beginning of the boot and this CMA memory
-remains till the end of the kernel life.
-
-CMA area currently anyway are used for movable pages. It is just
-allocated based on some conditional rules. What I am proposing is to
-conditionally enable (which will also be configurable) [0] the migration of
-movable pages to CMA area. This will utilize the memory properly and
-avoid unnecessary OOM caused by non-movable pages when certain CMA area
-never going to be used till the end of the kernel lifetime.
-
-Incase KHO will need CMA just before kexec and can not find the memory
-in normal zone to move movable pages out of CMA, there are two cases
-that will lead to this and should be acceptable which IMHO are better
-than OOM:
-1. Before kexec user perform preservation calls to preserve files, and
-these calls first pin the memory of these files, So pinning anyway
-trigger migration of any file's movable pages in CMA out of CMA, which
-might cause reclaim but not OOM [1], and preservation will fail if
-migration is not sucessful, then user can make decision on killing
-certain process to free memory that user find ok instead of kernel
-deciding to kill random process. And again retry preservation.
-
-2. Just before kexec, KHO will try to free CMA area which it has
-reserved so it will again trigger the migration and this migration will
-trigger the reclaim but not OOM [1], So liveupdate will fail and user
-can again make the decision to free memory promptly instead of depedning
-on kernel by triggering the OOM on random processes.
-
-
-
-[0] I am not yet sure what confugration we can add to control the
-migration, but I meant to not trigger migration everytime to occupy all
-available CMA instead limit the migration to certain size of CMA and
-this size can be configured based by each CMA user what they want, Like
-KHO can hint the migration to use its full size, but hugetlb_cma can not
-accept this so only 10-20% of its size.
-PS: I am yet to go through Frank's RFC to find his design.
-
-[1] Currently, it triggers OOM and I have patch that avoid it by passing
-a GFP flags, MAYFAIL. I respectfully invite KHO folks to discuss
-this if this change sounds good.
-
+> If there's still interest in doing this, happy to help out.
+>
+Sure, I will come back. Thanks again for sharing.
 ~Tarun
 
-> -- 
-> Michal Hocko
-> SUSE Labs
+> - Frank
 
