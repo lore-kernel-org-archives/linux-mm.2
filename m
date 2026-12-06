@@ -1,122 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7C99606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:07:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA62D606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DH2PcGJu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWnDq5YL
 Received: by kanga.kvack.org (Postfix)
-	id 0667F6B05B2; Sun,  6 Dec 2026 01:07:23 -0500 (EST)
+	id CB9176B05B2; Sun,  6 Dec 2026 01:20:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 016BA6B05B3; Sun,  6 Dec 2026 01:07:22 -0500 (EST)
+	id C90776B05B3; Sun,  6 Dec 2026 01:20:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E95886B05B4; Sun,  6 Dec 2026 01:07:22 -0500 (EST)
+	id BA6396B05B4; Sun,  6 Dec 2026 01:20:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id C1A1E6B05B2
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:07:22 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 46446C0772
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:07:22 +0000 (UTC)
-X-FDA: 85512525924.02.8FFF429
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 772BC4000B
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:07:19 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=DH2PcGJu;
-	spf=pass (imf17.hostedemail.com: domain of lkp@intel.com designates 192.198.163.8 as permitted sender) smtp.mailfrom=lkp@intel.com;
-	dmarc=pass (policy=none) header.from=intel.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 904F06B05B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:20:00 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8D7181406CA
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:19:58 +0000 (UTC)
+X-FDA: 85512557676.14.A17D443
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id ADB70C0002
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:19:56 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XWnDq5YL;
+	spf=pass (imf28.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796537240;
-	b=nUqcpGy5vjr2MmnoYSAxN/P+qV7spJNOW3eKzTiZX4PIG8NQRZBoYlF/LIScCz506EwLpf
-	BuacPdH1WwxuZtMOVldSZsa7CkSXcDtSrX42zOQA2xncu2PoKLe3TRR35ClMbVuuqPMKgv
-	pkS8upIjJ0w7pn0LHbNuQos9WPFs3SM=
+	t=1796537996;
+	b=xh1KVvvftj8df/aID0GIVtk5Go6Htqgpeh79FJSL+3LSOBQeOv6IrcmMR2BLDSaGO2h/IV
+	2Ldkj8/rHM6DUvDpXmnE/8ROkOiDJHtgVXcs+2ZjGjiPODwhjvwElAVouZcKWf1O/mHnRi
+	Lazj1dGhI4zkPjipw2Xwhf8ik+UfKGk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796537240;
+	s=arc-20220608; t=1796537996;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=o0nneX+GqSPiachJ6bk3FLpyDkWwA1BgtBwbvPSy2XQ=;
-	b=W1kVkOFL/kQoQ5Dl/6BrIEhjZmiVEAxL9gYdHsuC8SiehBYklI+y5477bSbaONzzQtnwCc
-	wWkba7C9Uscv08vqrF4nWRf6BC1dXupPzaxikD4up06BjgJHfNdkpBBGC39tMIvuo/q8vf
-	2yVZW9miI8QZCUrrjiITohA1DJalOQk=
+	bh=wlhLfGBuVYghxX5+1GoXZIT08/6k3fGvBwiEW3JWbQM=;
+	b=7iRSpNvqtFVHb35anRQxLnMbYPbGOsVppMYDM6IHToTv3zXmTk0exMes9UNcXhA9yDasZ7
+	IchbgT4jnEjvI4xlCrEPKUSoLzr2i1CbGwD8KL5xWHkoOFxep9DCLcTVXJpAW2LQqgdAPI
+	cgkzIOsGrArQxWLXJkIHhRD6JtFIV+M=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=DH2PcGJu;
-	spf=pass (imf17.hostedemail.com: domain of lkp@intel.com designates 192.198.163.8 as permitted sender) smtp.mailfrom=lkp@intel.com;
-	dmarc=pass (policy=none) header.from=intel.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796537240; x=1828073240;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=o0nneX+GqSPiachJ6bk3FLpyDkWwA1BgtBwbvPSy2XQ=;
-  b=DH2PcGJuTVtnzhEBgOgS+n6kBwVwu3trRAwndY97dh1XHfnal6OV3SWq
-   bB7ICzQqwy0iUdY4N/XboBjm4nKX8vEZP4XONGzsTeZKCenOqxEnKfq6U
-   kvezGO3nakkHJdW4y67x+o2k5QytGahbMFhQRlzuq8nOySsJDFIV3t7P5
-   NBx9StNRSU4yMDkAho5vP4RoDbFavYtW2OMfICbmTf/uyfYwOL8P+0+Ro
-   fNYjY6Rb2f5Nm0JbpadCHWeIotRsnjd9oXoIySHFL5LKvYliy3BJCmLE9
-   iByiMNiyxY9Ct/qeuO91pvfQMaTsOyq/kAT+sskpnGD4VPCzRg2Y1i5YM
-   A==;
-X-CSE-ConnectionGUID: o4sgeA/eQACmi3TzysRtiA==
-X-CSE-MsgGUID: tebE5TBbR16fmxRnRDAXCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5355639"
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5355639"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 22:07:17 -0800
-X-CSE-ConnectionGUID: RnJFcp1YRMmmQH7qE2R8+Q==
-X-CSE-MsgGUID: WipZ19e4TPmrs9mAJyx0kw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14202357"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 05 Dec 2026 22:07:13 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xa5Ov-00000001nTr-2Iwm;
-	Sun, 06 Dec 2026 06:07:09 +0000
-Date: Sun, 6 Dec 2026 14:06:54 +0800
-From: kernel test robot <lkp@intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, willy@infradead.org,
-	mathieu.desnoyers@efficios.com,
-	David Laight <david.laight.linux@gmail.com>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	akpm@linux-foundation.org, Yafang Shao <laoar.shao@gmail.com>,
-	andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com,
-	Petr Mladek <pmladek@suse.com>
-Cc: oe-kbuild-all@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
-	kernel-dev@igalia.com, linux-mm@kvack.org,
-	linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>
-Subject: Re: [PATCH v9 3/7] treewide: Prepare for expanding comm length
-Message-ID: <20261206140116.zrAx71sd-lkp@intel.com>
-References: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XWnDq5YL;
+	spf=pass (imf28.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 82E5F60A60
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:19:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC181F00A12
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:19:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796537995;
+	bh=wlhLfGBuVYghxX5+1GoXZIT08/6k3fGvBwiEW3JWbQM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=XWnDq5YLkX/i5VX70n0L8XyyeV5a75c3gOAhMhlDd6JP0FhrzPpcQvzhmkueuBpyV
+	 +gqlX57kWgE2YyfDgHV8kJL+6Qo+dcnU+klC6jlM2znsU9UicHsaNB2egAhIujs7+c
+	 4cijCHqmdsHvpsnH83IJfjDDHxZHp8FaQi6SXLZzRVl1+3+i7x6PjFt9gH5/pvoVFE
+	 +oKmoM0NMFGYMeFHSDGCLy1dqFF4lgEkYlW7ceZ2VDifSRgV+rmPfAsljamwWFZGb1
+	 N3su5rb3YGNKgKvEEhnWhKJw/giq6+xlSckOy3qJaYG1TSIaLBglu5mupOnbXGhp2y
+	 GyGHrtQI+DmrA==
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94a440c3a02so209764385a.2
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 22:19:55 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGOHbdhJw7hpx4jYPFIlgyUiQ64PHK4NTRzM+3EyMCwxg2pBtST2AcQ5c9jph8jjwPPmYzqEPTC5g==@kvack.org
+X-Gm-Message-State: APuU4Z8tv66uxKcjRgLA1YgEO/5gT+THYN3DC5GE7O1TvQGKBL/PZGu4
+	HySihrf8H/MSNvxbEWZzmswb9utLHm3Nd0pyJlTfLNaLYbBH/WqPg2DX07SgO/wnpy8FVeBmI2b
+	lIcXzq66ehl+E1I/7PI7g5mHOF0kkPcc=
+X-Received: by 2002:a05:620a:4809:b0:93e:95ce:539c with SMTP id
+ af79cd13be357-94a8268dc3emr1023846985a.2.1796537994587; Sat, 05 Dec 2026
+ 22:19:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
-X-Stat-Signature: tx1hqeaqphkfqhe6dw7n8b55i891xzee
+References: <20261123054746.2579253-3-senozhatsky@chromium.org>
+ <20261204035642.582133-1-chenhongfeng0212@gmail.com> <axTcYGKlBli05jpe@google.com>
+ <CAGsJ_4xHMgozbKKShorVBjeh2G+iTjOW1eQskkH2QuvsaCS6-g@mail.gmail.com>
+ <20261206052928.1523132-1-chenhongfeng0212@gmail.com> <axTzkF6jZLzhC9aP@google.com>
+In-Reply-To: <axTzkF6jZLzhC9aP@google.com>
+From: Barry Song <baohua@kernel.org>
+Date: Sun, 6 Dec 2026 14:19:43 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4y8c3+yvMGqFYGWvmRTzTxLm5HZQ5areqX+z36osgmwjA@mail.gmail.com>
+X-Gm-Features: Aa3M54oLuBpD9_Y784cGaPzV3ODBy3VIOOEbfkXZZqIzxx0KR_Z4OmhEIXdP6oE
+Message-ID: <CAGsJ_4y8c3+yvMGqFYGWvmRTzTxLm5HZQ5areqX+z36osgmwjA@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] zram: keep the hot statistics per CPU
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, Brian Geffon <bgeffon@google.com>, 
+	Jens Axboe <axboe@kernel.dk>, linux-mm@kvack.org, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: ADB70C0002
 X-Rspam-User:
+X-Stat-Signature: bg1j3tbqj48zbxcnnkpy94t148edp31k
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 772BC4000B
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796537239-730744
-X-HE-Meta: U2FsdGVkX186RJ/o0wTf3NKQ14Cz+dlaLikHUrRXyr/qvdIcvwzS+wb3qIIGSu91gA54em2iuG/Mg/K6l8ivT812yvOCSniUFrOsA9kCpRwL1b1P3jLA3T4JohW77l8uO22BPX1qlBkamH+lUZvWa8qVBXl5CZ5w6hYx1PmXXkX6AsjBwUFfOVsp4eHLrqtjgxPR0hew84LEhlm6G7KD4KCm+romgUPCAwi3ddJVmvz/N0aXkU/EZ28FnTDmPeHoHk6EhLTzoIcEMoVvNAq/4TQ82gHNzyzOdFt9H96KpUyYtycSOzzPy+/nawDLytExZ4l2JMimTvDLDOsOgMOEP8hOpfljxGn4Kg1v4K9XKKhkrOkjextO+CdKnY+YgkGJlI80F98T+3eZjzT0OA9Pp+p+3iBxMuqFxVVDegcj+uoa3tKvDFuhR3S2XdZz9w7fhfj/bHC4GwpOTgK6p8EJmNdDar/I15jmT7x2QJJ+VJUmvS3rIsC1U51u/tNV1v7rHLJjtid2ACHrOOUuDP+WEDlnzDxchHCy2ipgGtGxbf3jgSAKy/jxBpT0et33ZonpZyVRY2lhzEUddDMvWYh/Cnr5HQ8Nu/5AnGtIB3Qgrm2C6RZp6S9RobKKXTnRoWgkfgCpt6tQj0mP0awGJI+4KUDvSniEDXAvju1xLOZDwpY2bfR6aPd4jsjqx/Qg+1wC0wJn5TAcxHxG172S/3Eh2dVHoZoD3X3gOE4LmfHiwzo6+JWqu0b/bNLVtOtS6CLxkvWs9skgnBMEFwIAXpLdY4bv7WInBctOlgG4N0ncrxm5MhB1Ub/4zff7E+DDApK67DQe9+bwdnUCNabDQ9HPkyHrMHd5tePkz9QKT4uG8xau4Tr/TziyMEumxjOJi0N0QwkdFqCuNQsRQvOTa+KdM/D1frDaV4d2Yvsr51qaLiEtgu7Li3nFHyHPbw1dsfQq+WfmmEc/DQOxFoFtd1k
- prn9QGAO
- fs3btlPY5ocYii+NgY6SxPDs97la0Iji8m6ppKMxcd3YGr5Fnprr1mHf3hccY8d2naVRVYHC6ndzu70bdyMfmLYElJG1gXa4m4BA0CtNEsKqjViPTczjLLfC+oyOimyu15/AKf0MccEebYNbvwEYC/S6mXL01aJpCiZBfO+1VnffZOaNtn6vNa52+DvtWOl36K4jNkDC4LOjqg7jHkTCEBqJmBheWY+Pj4WDJByy969xvujv/1lCLUTTfG/EPARoFMCrMm9uI0ZkwvJbP+13MqtdDIXiwZtHlXuc/dNOv3YwyOmFzyI8T/ggvEqbgT9LRJZDOSUZCcHlHHmQVYVVPjl1/2YQoMz/vzmv8Tj5HfdSHKn9w6ojhSbGfP5+HCWiz62Wfa1ajoR6noxqBvjfqA+v4sjBv4ge+L9riRgsbylNgGEJBx4rv9rCRw6Na1d/WMIldA48EnfAM4tRyqk7l1/LlnchlFNUfejKa4AGV4vHp1YAuwbYqgOAltC1sUkLW6HzFWA1lzWdv9jFsKwMQJJ5skkmWjwicLqfx9Z/aINpqJyHQovOYxEjchKv1MHR3fc6aFGEBRhok6D8QBBifBofnNEFKiYXjqSVNHKZFSK+3pAlvFosUIOr0NqdZM25/QQn9zWGlqEauEdQUR8RfzMDt2Ev57xR9oLlCeKiZVBXZNLiqtVIG0q2gy6Qxr5PXBBMvxtdi+Q4jvYU=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796537996-310365
+X-HE-Meta: U2FsdGVkX1/LAWiUTESQRQ7UHQkrur4292iB7eiq8lnX5toVq9WVB68f8EvKBFdn2E2jK15fIrkdwgZhXtOWaUgNrFGAXyyp53ldWcJESSERbw651SBmd2qY5o1DhkOGoBNqjOFk2UnEdQ5t2UzG7Jy+HeDHQ3BAJ3EImARrkcP8pMSo1t1JpfnKgiYcaByeMiVsNfgoLe6Z7NWmT+2Qn1ALeHX7yad2sLtFrvtpfC7c/PVZ5vhgfvvwccXUm3XNv7kgXJFMO9eCxqK2cMacJgYy076UkeQrTcLyNpblPqfvADtjWQTti/NsN3OeLWsEKSinBXSO2GZfyWFOkRtJAGoxgnOhgGQi5KnecHvGPr3varacjLnrCqlUY9Vw7IaAFUJQe2W+FFSWfIDsuPAWM7330UsmvJf3nVoRbNMZhdkiQBjlCuBI3DPJW/Bnuo4xbKPElg3Qx0eBoNvYvb7HhQshwMHnTnQx088iAkRW1TcVNnrvr+qQtBXltQBuikH9X6x8YnDdWQRf8nVYFLTxRfEq4EK22bS1HO4GkFYzOtY7zZNhw9m6TMUWMG3BOVqRvsANFr9XAWrg+PfOCan+qFGKRerRUe5jlB3FSZUTN6PTcCqUp05mHNozNRxsGw2yuOvTT+RzOWadkgnVXtQ7lFMQqNsMmNmEDEWr8EuznhkoGaWgacfDyXfm55+7BII5oOAqp+ejOmtnrswTAbc2TlAAAlmv90bPltWeuyakyrz1SrIT7WvfQz7DUnkYmru03DHq8lMz8WbvaLSzUU+ZWtmxVIWXMacpo4fvvQdCBfdts7BU54jyAok95y5taKPnBgOQDpkni7zoikOsOgcC1H8RnPuLUkWIvQ52v0zpihaJhRr3NVy18etVn4TUr+4R2JPbzfkMm1qT9CSNQjrJHRMZOfw4lR0FkyHPFR23Yq1Z7RULOcfF+YL5ZZWN42Q6RkUnd5/IHEphoJ3NPiK
+ qax+A/Yn
+ uOcGXcv7TFH71bmnJHyEHqBUen7oGHxli44aK4cl+LevdpUyNRnejWkOEZ9oq4dDNVC5cOZt/rf42ige+nq6b2QSoJFA3uAY/HAKrdOVpYV7F4ksjTIY4MRtsbiR1w+LwzmLJryxs1o1SEcFrxncRiMR7Bk4keW7GNTFuy2XEYoCahbG1zKkduVzXzZLbF6eGitAlDwnTmLZ2zdlgpGgmZ/kvANcLQl1M4n0idIjDxNPkknQs7bW7zP2ZNNYAv0ACjDLQA/cVi7oV/IKHnVlkkEdrTH1EagHT1pdx4wdtUml7G/4aPBm2mqlkYNMXrdfgO/6yEGbzkg1ABcQKiLV4M2krWoTudN0torxgICJtXwG7FQkKzeQ/157KF+3YJC/U2wdGFbwnsKYNrFxQjYyEPtkDTS5//3T3HEO0jgUY17LOIeTGTuRBaRas0F59hmOmHcKO+OPoDY3j6ZJeKA6I+yFOCdczVtW8NZp/xPkbkVzPGIdgrMT+mKzrsYIdL89FIKd+HHQPzx3EBpyKI4pKjrViysBpnUMWWuZgD61SFgUneJ4+4rvjiI63wkJoufKjOtsKl6D5C2hYAHw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,148 +111,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi André,
+On Sun, Dec 6, 2026 at 1:34=E2=80=AFPM Sergey Senozhatsky
+<senozhatsky@chromium.org> wrote:
+>
+> Hi,
+>
+> On (26/12/06 13:29), Hongfeng Chen wrote:
+> > On Sun, Dec 06, 2026 at 12:58:53PM +0800, Barry Song wrote:
+> > > On Sun, Dec 6, 2026 at 11:55 AM Sergey Senozhatsky
+> > > <senozhatsky@chromium.org> wrote:
+> > > >
+> > > > How about __local64_add() / __local64_sub()?
+> > >
+> > > Makes sense to me, thanks!
+> > >
+> > > > Is {WRITE, READ}_ONCE of s64 is going to work on 32-bit arch?
+> > >
+> > > I don't think so if there are cross-CPU reads. get_cpu_ptr()
+> > > only disables preemption on the local CPU and doesn't prevent
+> > > other CPUs from concurrently reading the counter. A remote
+> > > CPU could still observe a torn 64-bit value on a 32-bit
+> > > architecture.
+> >
+> > Agreed.  How about the below?  It reads the counters under
+> > u64_stats_sync.  On 32-bit this keeps the 64-bit reads consistent.  On
+> > 64-bit u64_stats_sync is empty.
+> >
+> > ---
+> > diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_dr=
+v.c
+> > index cadce71c2d2a..820e693f0593 100644
+> > --- a/drivers/block/zram/zram_drv.c
+> > +++ b/drivers/block/zram/zram_drv.c
+> > @@ -106,7 +106,9 @@ static void zram_stat_add(struct zram *zram, enum z=
+ram_pcpu_stat item,
+> >  {
+> >       struct zram_pcpu_stats *stats =3D get_cpu_ptr(zram->pcpu_stats);
+> >
+> > -     local64_add(amount, &stats->stat[item]);
+> > +     u64_stats_update_begin(&stats->syncp);
+> > +     __local64_add(amount, &stats->stat[item]);
+> > +     u64_stats_update_end(&stats->syncp);
+>
+> I did a combo of syncp and s64 [1]
 
-kernel test robot noticed the following build errors:
+Nice, thanks!
+That's exactly the approach Hongfeng proposed in his original RFC:
 
-[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
+https://lore.kernel.org/all/20261017031542.3504947-1-hongfengchen@xiaomi.co=
+m/
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
-base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
-patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-3-98244983d8b3%40igalia.com
-patch subject: [PATCH v9 3/7] treewide: Prepare for expanding comm length
-config: csky-randconfig-1001-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206140116.zrAx71sd-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206140116.zrAx71sd-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261206140116.zrAx71sd-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   In file included from include/linux/bitmap.h:13,
-                    from include/linux/cpumask.h:11,
-                    from include/linux/smp.h:13,
-                    from include/linux/interrupt_rc.h:18,
-                    from include/linux/spinlock.h:60,
-                    from include/linux/sched.h:38,
-                    from include/linux/ratelimit.h:6,
-                    from include/linux/dev_printk.h:16,
-                    from include/linux/device.h:15,
-                    from include/linux/pm_runtime.h:11,
-                    from drivers/hwtracing/stm/core.c:10:
-   drivers/hwtracing/stm/core.c: In function 'stm_char_write':
->> include/linux/string.h:115:29: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
-     115 |         const char *__src = (src);                                      \
-         |                             ^
-   include/linux/string.h:83:9: note: in expansion of macro 'sized_strscpy_pad'
-      83 |         sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +        \
-         |         ^~~~~~~~~~~~~~~~~
-   include/linux/args.h:25:24: note: in expansion of macro '__strscpy_pad0'
-      25 | #define __CONCAT(a, b) a ## b
-         |                        ^
-   include/linux/args.h:26:27: note: in expansion of macro '__CONCAT'
-      26 | #define CONCATENATE(a, b) __CONCAT(a, b)
-         |                           ^~~~~~~~
-   include/linux/string.h:146:9: note: in expansion of macro 'CONCATENATE'
-     146 |         CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
-         |         ^~~~~~~~~~~
-   drivers/hwtracing/stm/core.c:637:17: note: in expansion of macro 'strscpy_pad'
-     637 |                 strscpy_pad(comm, TASK_COMM_LEN);
-         |                 ^~~~~~~~~~~
---
-   In file included from include/linux/bitmap.h:13,
-                    from include/linux/cpumask.h:11,
-                    from include/linux/smp.h:13,
-                    from include/linux/interrupt_rc.h:18,
-                    from include/linux/spinlock.h:60,
-                    from include/linux/sched.h:38,
-                    from include/linux/ratelimit.h:6,
-                    from include/linux/dev_printk.h:16,
-                    from include/linux/device.h:15,
-                    from include/linux/pm_runtime.h:11,
-                    from core.c:10:
-   core.c: In function 'stm_char_write':
->> include/linux/string.h:115:29: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
-     115 |         const char *__src = (src);                                      \
-         |                             ^
-   include/linux/string.h:83:9: note: in expansion of macro 'sized_strscpy_pad'
-      83 |         sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +        \
-         |         ^~~~~~~~~~~~~~~~~
-   include/linux/args.h:25:24: note: in expansion of macro '__strscpy_pad0'
-      25 | #define __CONCAT(a, b) a ## b
-         |                        ^
-   include/linux/args.h:26:27: note: in expansion of macro '__CONCAT'
-      26 | #define CONCATENATE(a, b) __CONCAT(a, b)
-         |                           ^~~~~~~~
-   include/linux/string.h:146:9: note: in expansion of macro 'CONCATENATE'
-     146 |         CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
-         |         ^~~~~~~~~~~
-   core.c:637:17: note: in expansion of macro 'strscpy_pad'
-     637 |                 strscpy_pad(comm, TASK_COMM_LEN);
-         |                 ^~~~~~~~~~~
-
-
-vim +115 include/linux/string.h
-
-e6584c3964f2ff Kees Cook        2023-09-20   71  
-e6584c3964f2ff Kees Cook        2023-09-20   72  /*
-e6584c3964f2ff Kees Cook        2023-09-20   73   * The 2 argument style can only be used when dst is an array with a
-e6584c3964f2ff Kees Cook        2023-09-20   74   * known size.
-e6584c3964f2ff Kees Cook        2023-09-20   75   */
-e6584c3964f2ff Kees Cook        2023-09-20   76  #define __strscpy0(dst, src, ...)	\
-559048d156ff33 Kees Cook        2024-08-05   77  	sized_strscpy(dst, src, sizeof(dst) + __must_be_array(dst) +	\
-559048d156ff33 Kees Cook        2024-08-05   78  				__must_be_cstr(dst) + __must_be_cstr(src))
-559048d156ff33 Kees Cook        2024-08-05   79  #define __strscpy1(dst, src, size)	\
-559048d156ff33 Kees Cook        2024-08-05   80  	sized_strscpy(dst, src, size + __must_be_cstr(dst) + __must_be_cstr(src))
-e6584c3964f2ff Kees Cook        2023-09-20   81  
-8366d124ec937c Kees Cook        2024-02-02   82  #define __strscpy_pad0(dst, src, ...)	\
-559048d156ff33 Kees Cook        2024-08-05   83  	sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +	\
-559048d156ff33 Kees Cook        2024-08-05   84  				    __must_be_cstr(dst) + __must_be_cstr(src))
-559048d156ff33 Kees Cook        2024-08-05   85  #define __strscpy_pad1(dst, src, size)	\
-559048d156ff33 Kees Cook        2024-08-05   86  	sized_strscpy_pad(dst, src, size + __must_be_cstr(dst) + __must_be_cstr(src))
-458a3bf82df4fe Tobin C. Harding 2019-04-05   87  
-e6584c3964f2ff Kees Cook        2023-09-20   88  /**
-e6584c3964f2ff Kees Cook        2023-09-20   89   * strscpy - Copy a C-string into a sized buffer
-e6584c3964f2ff Kees Cook        2023-09-20   90   * @dst: Where to copy the string to
-e6584c3964f2ff Kees Cook        2023-09-20   91   * @src: Where to copy the string from
-e6584c3964f2ff Kees Cook        2023-09-20   92   * @...: Size of destination buffer (optional)
-e6584c3964f2ff Kees Cook        2023-09-20   93   *
-e6584c3964f2ff Kees Cook        2023-09-20   94   * Copy the source string @src, or as much of it as fits, into the
-e6584c3964f2ff Kees Cook        2023-09-20   95   * destination @dst buffer. The behavior is undefined if the string
-e6584c3964f2ff Kees Cook        2023-09-20   96   * buffers overlap. The destination @dst buffer is always NUL terminated,
-e6584c3964f2ff Kees Cook        2023-09-20   97   * unless it's zero-sized.
-e6584c3964f2ff Kees Cook        2023-09-20   98   *
-e6584c3964f2ff Kees Cook        2023-09-20   99   * The size argument @... is only required when @dst is not an array, or
-e6584c3964f2ff Kees Cook        2023-09-20  100   * when the copy needs to be smaller than sizeof(@dst).
-e6584c3964f2ff Kees Cook        2023-09-20  101   *
-e6584c3964f2ff Kees Cook        2023-09-20  102   * Preferred to strncpy() since it always returns a valid string, and
-e6584c3964f2ff Kees Cook        2023-09-20  103   * doesn't unnecessarily force the tail of the destination buffer to be
-e6584c3964f2ff Kees Cook        2023-09-20  104   * zero padded. If padding is desired please use strscpy_pad().
-e6584c3964f2ff Kees Cook        2023-09-20  105   *
-e6584c3964f2ff Kees Cook        2023-09-20  106   * Returns the number of characters copied in @dst (not including the
-e6584c3964f2ff Kees Cook        2023-09-20  107   * trailing %NUL) or -E2BIG if @size is 0 or the copy from @src was
-e6584c3964f2ff Kees Cook        2023-09-20  108   * truncated.
-e6584c3964f2ff Kees Cook        2023-09-20  109   */
-e6584c3964f2ff Kees Cook        2023-09-20  110  #define strscpy(dst, src, ...)	\
-e6584c3964f2ff Kees Cook        2023-09-20  111  	CONCATENATE(__strscpy, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
-458a3bf82df4fe Tobin C. Harding 2019-04-05  112  
-8366d124ec937c Kees Cook        2024-02-02  113  #define sized_strscpy_pad(dest, src, count)	({			\
-8366d124ec937c Kees Cook        2024-02-02  114  	char *__dst = (dest);						\
-8366d124ec937c Kees Cook        2024-02-02 @115  	const char *__src = (src);					\
-8366d124ec937c Kees Cook        2024-02-02  116  	const size_t __count = (count);					\
-8366d124ec937c Kees Cook        2024-02-02  117  	ssize_t __wrote;						\
-8366d124ec937c Kees Cook        2024-02-02  118  									\
-8366d124ec937c Kees Cook        2024-02-02  119  	__wrote = sized_strscpy(__dst, __src, __count);			\
-8366d124ec937c Kees Cook        2024-02-02  120  	if (__wrote >= 0 && __wrote < __count)				\
-8366d124ec937c Kees Cook        2024-02-02  121  		memset(__dst + __wrote + 1, 0, __count - __wrote - 1);	\
-8366d124ec937c Kees Cook        2024-02-02  122  	__wrote;							\
-8366d124ec937c Kees Cook        2024-02-02  123  })
-8366d124ec937c Kees Cook        2024-02-02  124  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>
+> [1] https://lore.kernel.org/linux-kernel/20261206052927.2499698-1-senozha=
+tsky@chromium.org
 
