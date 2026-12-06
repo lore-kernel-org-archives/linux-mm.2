@@ -1,118 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A4E9606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 16:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D4D5606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 16:28:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NmJMpkF4
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vnRwDalx
 Received: by kanga.kvack.org (Postfix)
-	id 5D3996B05B1; Sun,  6 Dec 2026 11:28:22 -0500 (EST)
+	id 5856E6B05B3; Sun,  6 Dec 2026 11:28:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 583896B05B2; Sun,  6 Dec 2026 11:28:22 -0500 (EST)
+	id 536586B05B4; Sun,  6 Dec 2026 11:28:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 473C66B05B3; Sun,  6 Dec 2026 11:28:22 -0500 (EST)
+	id 44C686B05B5; Sun,  6 Dec 2026 11:28:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C9ED26B05B1
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:28:21 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id B9F771A076F
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:28:19 +0000 (UTC)
-X-FDA: 85514090718.28.F13DA8E
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 6B65D100011
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:28:17 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=NmJMpkF4;
-	spf=pass (imf14.hostedemail.com: domain of oleg@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
-	dmarc=pass (policy=quarantine) header.from=redhat.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 206CE6B05B3
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 11:28:47 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id EE6811207CD
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:28:45 +0000 (UTC)
+X-FDA: 85514091810.02.8E963AA
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf18.hostedemail.com (Postfix) with ESMTP id C6A371C0012
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:28:43 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=vnRwDalx;
+	spf=pass (imf18.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796574497;
-	b=eu+3pFat1HjpcWMH5AHwQoCl9myeCWRzhABbDundTlNU0nsgCpMOxiOI/AEOnUxgFD0Lp4
-	63rUmNMEq+FUR9gkh6hU++r5d0R/rNOWU9fktx+WczTxbjqv+KxlF+AGkWv+WwaA11nrdK
-	gW0x3IxYR5PsmpKUtmPdEWxWmPszZg8=
+	t=1796574524;
+	b=cPB/i9xN/EGNk6VsC7JNSKFw2GxSAchsvJ8x0LHwoJCYzI2mMlDbyrAPZ18cqpDipDe36T
+	pViDPZ3eO1nHfK0dRPi/5xCbYljRCv9CbGCBPaNJHG3TXUMLLiiDy+ovEnVRal3+qW9a0z
+	2G9PirHMRXbWfthJGMlts20v2pzxJ7c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796574497;
+	s=arc-20220608; t=1796574524;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=E14CSgIHnZTfN7sY+29e89tBrkJralEXz+XwKpdW5JQ=;
-	b=kXscDQFZOTQHKdw3p/1KKIpl8+KJ4W/DXnpfLlpircT5S9dj8F/aLwd5C0ZVW0FHzaFk98
-	WsKPnujLvyUoMES9Nhh//aa6oNqBW/LjV4cN7+co+ZUtnrKEeUrJmYZl4r+R+AuCmashUG
-	oW6F8Wg7IRIDjETCryygIHWzKeB5XAU=
+	bh=Fa/mGRCBfZvYbMD8UT8XXvqhJ1ZpJTcb9w44uzBBjtc=;
+	b=KYmjMx4taOfHSqotfK1POWqj3gaSLRiBHU2AAsPObyHUiSAJcKKtJl3sFLwJ963n3uRQ+i
+	WxsjKbSl5+vITObmPoPSb6vB5XT0mddLEapkCuXgbM+6kMZKv/mlcE6E/pGjR9gjwEZN0F
+	pIHRneGQR22cHu+tL9huhqQ4doK6qcA=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=NmJMpkF4;
-	spf=pass (imf14.hostedemail.com: domain of oleg@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=oleg@redhat.com;
-	dmarc=pass (policy=quarantine) header.from=redhat.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796574496;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=E14CSgIHnZTfN7sY+29e89tBrkJralEXz+XwKpdW5JQ=;
-	b=NmJMpkF4HzPjxVDSADfXXEgfwCS6gJ/4PJIMVWGu1EvvhM5E6U/XpJJAdTsud7sPNuYVXj
-	1Ak68YA/1kiATIg2/O+c+3OaqQOLxEl0KTEBftefpTYf4mZMs6EDAYk+XImKXZdL+2R8X2
-	315qzwFI+GLw2ZV+BE7tgAEOrxeoj1o=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-492-MGmN5zUrOSappdr-w9eCuA-1; Sun,
- 6 Dec 2026 16:28:11 +0000
-X-MC-Unique: MGmN5zUrOSappdr-w9eCuA-1
-X-Mimecast-MFC-AGG-ID: MGmN5zUrOSappdr-w9eCuA_1796574487
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B54CF180057F;
-	Sun,  6 Dec 2026 16:28:05 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 2FC281955F6D;
-	Sun,  6 Dec 2026 16:27:57 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sun,  6 Dec 2026 17:28:05 +0100 (CET)
-Date: Sun, 6 Dec 2026 17:27:56 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Chris Mason <mason@kernel.org>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
-	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
-	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
-	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
-	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
-	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
-	emil@etsalapatis.com, ihor.solodrai@linux.dev,
-	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH] introduce signal_struct->group_leader
-Message-ID: <axWNDGSeGWIQCV9y@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <axWGOnzsTXMjcyRj@redhat.com>
+	imf18.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=vnRwDalx;
+	spf=pass (imf18.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C480B1477;
+	Sun,  6 Dec 2026 08:28:39 -0800 (PST)
+Received: from [10.163.177.211] (unknown [10.163.177.211])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 232F83F7B4;
+	Sun,  6 Dec 2026 08:28:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796574522; bh=Y4/IIPXbEBnAOZh20phbTRMg4IZYCFEZD4kU34kGHIM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=vnRwDalxEZeNDMe+qf/JkhXZnzhONySjrq9EAPpXoyOaddWfch9b/7C/+iyFjDj8m
+	 hJfNs5HhE//JPkmTyHYIbbW548aSumMQtQnCqHerdDorFCUXpuS5qw3SFky01f8eEz
+	 bk9zsgCQmQhxe+i915RX61lyORsLwnvEBhxGNyeo=
+Message-ID: <b6db2834-dcc1-4e02-a9ba-68a2c411e5ff@arm.com>
+Date: Sun, 6 Dec 2026 21:58:35 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: NHlmAskPfvX2Z4zc6TeVXf24qPBSjxdx1MxfRQf9cxk_1796574487
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Stat-Signature: zku8wnhmh3su73y8d7g5tqr6i86ibpr4
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] MAINTAINERS: add myself as reviewer for the page
+ allocator
+To: "Harry Yoo (Meta)" <harry@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Suren Baghdasaryan <surenb@google.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Muchun Song <muchun.song@linux.dev>, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+References: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
+ <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-1-afaab853ab3a@kernel.org>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-1-afaab853ab3a@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 6B65D100011
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796574497-227594
-X-HE-Meta: U2FsdGVkX1+xznPUzLsyiDzJO3kSJFbnlNTxwTwFDyJuJNOIhFn9IOycAF9Wj3e+HRexd/Cv8YyDXlH31NJL98haKqHR2RZZOH95MY/YZkdYykBAYUiHm1yhxWkmTO+Oiru98s1Eb7Z7ivwUro4WR1dEjpScmenXaZKhyYqmw6U/8IbhSkieGcKdY4N23MDH6M2PN17EhgCDt8mtTXC5hkLo2wd7lgWFGGh9VEh3HVtCgURC7/ZsmYglL5b8dSPiRbtK6ZIZ6ZeEtXfrRx87ghCW2zsmcwtRapaBfj1134Iyjuj7+w86LAATTtIync87wWLCfL9tvBKfIFAzJPGZx/hwa6AG8X8/s5oGjeppAabLCwPg2G+pe14p4tq9C88gMyc+QRPMdXpNLE/nxyOX0UKtxztNQpcFiNWtHgX8g3GQOzmYgR76VM92zqfWCXQ2WYpf7KlKVWcScSCWayVmu4TtsIpXLWpMb7GnjUwC+eNLlyXl0oQDQQe9lPCFKXlsTORUY0d7KaYtCJaLwDw3YZz6R2khzdkpd3CZwkDTnpWjelDDxsJV2RmoJwry8CLG1FkfIxEcbB5sOhgWQcxcKfsHldV775u04gjyvyI8aKQXaZRV5XelDXeIuzcJocYrunYCPf/yZSxM84qiQGR79/l3GqD4huCoW94ppp5ePYXCpyuign9WgXKPr+ysfve/sr4e3agjqJiebxWKNIEvYVSo8ES4al67JeYdKH4iwr3l2Dsc7hXRfHGf37sM1PcAjCMMztyAoxl/H01YuCprz64ifuDAqTctswEH9lCSw+G4UfqI5kBM9I+UY3g2y2/e5SWIbOw1511AyZ1JxgO8Y2zDQrlfjSAFkszui7ygfumvhG8l+hPtH7W0kUP/vewTvEG+JHWurSj2TLU9Hr5H/LJ0mWR7XKUQpJ+TL4Pb1/HpNtxhA0xBZWxo7RMMb8w+6teFXe0QOwqt5V4dlQB
- Q//nIrmr
- ZjCsZOBkVrOFi0Aqhl9aldLuiQXx5Oz2vrM9rVojHGcEw35bLAFqSVL4Zd6Q1OqmrdiYakCGYayT259R8zaiacEeuiSfT3EqWFEIXzzzwG03u6+t83fcjhbQjbtkb/E0zTWRi8oPUA5NXrfStiNz2t3c6XggpvNPmiYAxQzuUvIdhoyXppLlhjM7QAUDfgX0G64gf5Y8ermwqajcIZCmuTM3IgD+v8o5L564vpJF3Z2YgGgdn2p9LA1voS57xsmyKxvuGCDwZj/W5BcatzZVjKv4xq+YoZZytoNpIqYFA7tt/vkxF7FgUTPu5+tZsx3q0K2FBGsHSXdJ5lW4M10abg0GW79Fu8la3ARZRQLjAvNiGab8HVZlVG+23G9ocdlMLroeuMJ1LRypBfXFPrXTPHIdrYu/ahGFkcvwZHjEXa509rbeoaHt9MICA3YHzY5CW39ElxTnpq3M0cPDxW+d2hNF1sXerX5hYpG8mHW3siQzsRVbtwsuJ6eGlRCOQL53spCLMheJfpLPLju/4FceOi57Mj9h7g+saKjT6U7Ue3PBFiUd0+lsI6XpPDNBQ6lbBROr1FUbKzHDOcalrkrs1Wh+UctkjeVi/GXNYbR+P1H4M2jIMOyDHWRcjc4V/d7Bwlkxs
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: C6A371C0012
+X-Stat-Signature: 7dzaswtqpciepkujy6ki6oibdeq9iiqh
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796574523-711161
+X-HE-Meta: U2FsdGVkX1/xMM79n4SVR6nrm471bDYvkVGyxTjEyg97+DPNjtf7k6N0MYU62bo4h7ULGrnxje5HdtG07PS+5SZRua0e4oQpjABbULyzSQd9+D9ht+TOIlh4E3epgiael4FQ8WgPYk1WnANn2CQX02X6U9qsAkPIN+j1pCPois4ju40asyefe1QvuE2UHunViqBpDMXP/0+6MwMZTmUjwwY/ifdXJs5x5hEgwpBJdhBQv9hX5zSarAZTYnINVxml8DbDmr/43DHwzt90bKxZPt040BlRXjg8pIuA9yezdp/jVRFXdD0j4mkMUBIniQccampAsLuHPEhwv+dnnMuc4PI6ji9k6fyYIotHejQ8jXAB4+bHO+dzKXs27uD5NOinc+7bX2K1TL6Tcp3Gfh/RpHp20rEvdWn5gnMtIeDAQtTqB5RBdObAoh6xIYd5Mulvkokir6DLDUMQwynCyqoC9/92mA33WMWxMfXlzJFoXO7S1qWevxoJ0dVD6vF2hE5zLBoOsQpf/MituARPqqFVvdDgrPZjogh7mo1ykzVgngL5izLzDloUuSJi0Cb3iaDlRydgr7x5SMFHZCBgS3BlKXKdhpWB1fojRM6Lz123lY6zb2jLizS9cF1C2+ypkciI6tZPNnsbEHgeMzapO/Be6BrMSHTxH27fEtQWnYo7hNG+r4a0E8vlHJ5YjPJD608+1ygM1M1pxD63uQ7Nw8f/fl/3Qybuv0iQmk7gYkJ1zsrEZWVBZGOLEGIs2GUNgTwGTk5oEBhNnQkVMpBFjiqvB4SB+a1oBddrGTSgGOnarHjWxmLTGRlS0K3xBYgdSM7//jUTXvZAmmNZKVe8OJVU56UkosJ97SZJScUeoy6P8iIl+G7tqydB0L8KVE/HElWIavSxqBbEqrVmBBwRCN92pAdXaIJkCTY/QESGocrdbz0QQlciK7bJz/egCuQQCRj4xgiyPRtG+Y4X0YvqReB
+ 32IPG3tS
+ bSczWVUzR5meP/qfU168AQkVSDhsvPKsmVmbybjTj9dtoAQKvPvME5xUfMna3cUHhwkZaaP0fLKr89FADmFsH8Ssoqv1uqG3KZ1mxmRd+t0ZFLuVH1Rj6m2QK39czyp91OxhKOuBqzEbFdU6mxgcIGydhfxL7jWAlVMokD6vlTasPsELD8SO4K5vKR53Ab//2ZxVA2IujWQ6SHNLuFmPYCeKyGXODXiTersdv4dwBbgA9a88L74XjZJW6LYipp/hrkbtwrOzOZDyExzHEm5ONQvAiQjRcAAhKaWGmTyaFgkn9JVZX2zhm3qmm4tCA5YZUMjrh+JpLPUU/c7V9YNIJoeJ8FiFeI8AY0XC62928KfkXgBUMbxhHSJiTd2J3gyoon3KB2GaFnZkVt1TNiZaXos4idjOt4h/yHw4kFouZBWodZTnMoQzoI2bsrNmEFwc9ZjODu2kyhHYfkDzqepz6yjllmsU3eQ7DYUaxs6T0z+fS+d4Qf2GDiYCvMC/EoOiGIvu31Zd8Wz4MtDyGrfoEVAUvB+xmYc4/ZqvNKOvJUBRiHzhyJ27fZ0xCN+DJWVi5e1hA62gTvvj6yk4ZRA7qY2u5Vpss1cDZZB+o6ef+H6I16b4n8NZ8dsVnitS2towdxbwvTMEZE/A2A8rZrJ9l0Lweymcv1ZGyMbn2X1X/VZIfzNJrJnHH+Kvk5Jm3TC56X+2oSDm93ytn56Q=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,21 +102,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/06, Oleg Nesterov wrote:
->
-> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
-> free_task() to ensure that signal->group_leader still has ->cgroups
-> even if it has alredy exited/reaped but there is another reference
-> to its sub-thread which keeps ->signal.
 
-Forgot to mention... Of course this (and possibly more similar changes)
-needs a separate patch. Again, we should update the current users one by
-one; so if/when we change (say) bpf to rely on task_group_leader(), we
-should check what else should be deferred to free_task().
 
-And just in case... Granted, I am not sure this can actually work ;)
-I sent this "patch" just to explain the approach I have in mind.
+On 01/12/26 9:34 pm, Harry Yoo (Meta) wrote:
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
 
-Oleg.
+Acked-by: Dev Jain <dev.jain@arm.com>
+
+
+>  MAINTAINERS | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 895c33a99acb..4eb8aebad2ce 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17767,6 +17767,7 @@ R:	Suren Baghdasaryan <surenb@google.com>
+>  R:	Michal Hocko <mhocko@suse.com>
+>  R:	Brendan Jackman <brendan.jackman@linux.dev>
+>  R:	Zi Yan <ziy@nvidia.com>
+> +R:	Harry Yoo <harry@kernel.org>
+>  L:	linux-mm@kvack.org
+>  S:	Maintained
+>  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/page_alloc.git page_alloc/for-next
+> 
 
 
