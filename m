@@ -1,103 +1,154 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8947B606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 05:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8785606A332
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 05:21:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nJMlnknw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5
 Received: by kanga.kvack.org (Postfix)
-	id 551536B00EF; Sun,  6 Dec 2026 00:19:59 -0500 (EST)
+	id DE1516B05B2; Sun,  6 Dec 2026 00:21:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4DA556B05B1; Sun,  6 Dec 2026 00:19:59 -0500 (EST)
+	id D90A06B05B3; Sun,  6 Dec 2026 00:21:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3A23E6B05B2; Sun,  6 Dec 2026 00:19:59 -0500 (EST)
+	id C33486B05B4; Sun,  6 Dec 2026 00:21:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0617C6B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 00:19:58 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7BC02A83D0
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:19:58 +0000 (UTC)
-X-FDA: 85512406476.27.2A00766
-Received: from mta0.migadu.com (out-39.mta0.migadu.com [91.218.175.39])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 411C61A0009
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:19:56 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=nJMlnknw;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf19.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.39 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 86C246B05B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 00:21:39 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 02956A837F
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:21:38 +0000 (UTC)
+X-FDA: 85512410718.22.9546CBC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 399F6C0010
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 05:21:37 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LoccqCN5;
+	spf=pass (imf10.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796534396;
-	b=V0bojyGJz8pPmtzeQDpyvLgSUjCRuTXDBnHuZobQyevPyCUbQtGZJsLM8faZu43hHAkjwn
-	wxQPw2aOjarK5a3pIldIW15QtyiVQB+h/s1AvneSlQF2gtheFwB3h1Ny4XMsLGJJ1rt8+4
-	zVu3gBYlw5p+ZysV0imDOQ0ikb3GZJA=
+	t=1796534497;
+	b=Y4zAfSbP10mGx2IcD8Zv80v+PkXU3xm8LkT3v4TdI5zD7BfZ20vXvFfNPy9NZ/Rc3QSqPv
+	m+bqbFVB36x0BJ8fuByyotFYGiRP2sVMqEDjOKkt1R7UarHQCuOiSCMXi2wLCfFvmVl3ti
+	SEcSzIOpC91fv/JjF5ZU+fb/gysLzlk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796534396;
+	s=arc-20220608; t=1796534497;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=z2n8bisgUHpbE07sJiM4cSEvDstxhCkwM0pC0+2/IzY=;
-	b=gSHmEcWweKFLWWJDR89qOp0Rz1rXWD07xbk9hshOcw/BzRGxGzT2EZ0noSP4ff7g16psjp
-	0stn6hT1FE2Ii8Jk02ZOpXmMeQx/Tziw5dpUwT1BENrprAwSEkFIayQSRYEmU8lTK1JRE+
-	cxxZ2aYZpVIFlpm+akomp1S9bV67cao=
+	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
+	b=V8WM55sYFElf61qknGoJK6CaHQXQjYKaT2I7uwhBKAIiPIw0kLo9ynCfWnUPy7iB4GDTri
+	gv5aOrYnZi4OAxwyMvwTvqVBQ+a0suxSKtx/bGPO6LTdgip1GbsbFHWVfQyXqs8UBXc0uQ
+	xsyzEAP+C2Z5lenqw2D+xBebmGztkj0=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=nJMlnknw;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf19.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.39 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=1NAwP1qrqlPkx8jMlAvAm3yuu86n2mYtE69rDssvJ0o=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796534391; v=1; x=1797139191;
- b=nJMlnknwg6acYa4R1hOBwby2ydS4z3d2wtALyY0nm3exarBkxRiM5x5fmAqwhgBt4rcO4fQn
- 0yVo2zOR5tOt69lN+kPYb9RPnPZUnD5s6F1MhiPmkK2Gaoe/N1Rs7iCAh2DMRkfDdw+5Ym1loaF
- bFfdzdBnnA5Kml2NUnlKS/XY=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 79b1d70ccccfb465;
-	Sun, 06 Dec 2026 05:19:51 +0000
-X-Mizu-Trace-ID: 79b1d70ccccfb465
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LoccqCN5;
+	spf=pass (imf10.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 0FF3040E43;
+	Sun,  6 Dec 2026 05:21:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31D3B1F0092B;
+	Sun,  6 Dec 2026 05:21:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796534495;
+	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LoccqCN5pzK4tir7n72B5EXBUjW4P/UZ5+LrV5pG+GN9cBMdOHJBtwzuuJxqiMG7d
+	 oCxIk+Yizv6iuKJ93Pd1YaUaiVk0PoJA+rZ6r2664v/XuKFVyiclSGm0zpUSG3GgiF
+	 rUTCbFmDmzoTwky9rQMN3rgHQfNXIqq9Byn3TXcTggGgjBF8tGVBDwBheeJQGehltN
+	 RnHlJsQfdknZhKhUpqVEY5zLq2VyhtEmSgYyIV+uPUPjIpwX9hDaYFX8sqVHacKiZp
+	 Oz6zzQIh40DIBu+9BMUyVbCvnbF/OwR6IZXXn2T0On5ySHYW4AbMsc2nZQ/06puinO
+	 a9destGk0bz9Q==
+Date: Sun, 6 Dec 2026 07:21:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axTw3CVt2evqesZ4@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-28-jarkko@kernel.org>
+ <axTqOcDc2MuGtrGa@kernel.org>
+ <axTtYKYBL50Ppboc@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
- HugeTLB folios
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
-Date: Sun, 6 Dec 2026 13:19:35 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Oscar Salvador <osalvador@suse.de>,
- Miaohe Lin <linmiaohe@huawei.com>,
- Mike Rapoport <rppt@kernel.org>,
- David Hildenbrand <david@kernel.org>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Joao Martins <joao.m.martins@oracle.com>,
- linux-mm@kvack.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <689A1C20-5A59-43B2-97AD-3A66226A30F6@linux.dev>
-References: <20261205121205.83068-1-songmuchun@bytedance.com>
- <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
- <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
- <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: idsh3i4a7esm5nxmqb6bsijdbh7e9n6x
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axTtYKYBL50Ppboc@kernel.org>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 399F6C0010
 X-Rspam-User:
-X-Rspamd-Queue-Id: 411C61A0009
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796534396-184145
-X-HE-Meta: U2FsdGVkX195LjBLiEOoZK1RNs1VMCSmp0/7B+kVoEz7jRwm+DoX045YWU9+Exd6Jli4vqmeye6AKljr2Kmpq+dspXA8m5nkR7/ELsaDmhBKtCxOLPNECOLETSilcm6g3Nj8J5m3+cu0+KplAQtOS+3CAPRNsHVclsz7maoYaOoU6+U6AguIkAHxrIId1ND9qXH/k8u160zzcv6NU2eMjJ1VxNco9MpOc2ZI2l9n0V7aZPQF5fn16bLAGmX/U0q6Hje6/BiSlPjISfrRO6DCrlH6ZseoQPG/HEebYAcIsqZYnSFc5j2RaqRAqwOVS+F7Tj3xosgu3Fe1SftZ4e8aFpS0k66ysFxlY8hA+URT3HXcuqsFmFGTqjmMiP77s4KLE55/VRyD+inLz4UW9dlTnuHzzl4TnJatG5bdWQyKg0fMH4ZnNoMXu20ZfpHhUCyDHhceWMYkVnLfKzlR7SwQ/yh02DzytHW+MvUru9He4A3yusik2qMYI+8W4H+3UO+9cMN1XhwVYexVyFTHAeFS3s1/du9uuh4HCKqeOIXtBShaIZHT74f8hsR6UjciGak3Rcg19Df/Qt9aiMGL3P5dbMVqTR8IMsWhqjdFDnsppqIbqps858jdqDTMrgvcKw0IZbLKMOM6EFnkFAvbPOGsbB5axsyIDlqhGy5HjDpCnWBgZtN2A3IavdfM+mdNVRM5wphSSw9EPOmMq6m6L8PchMtFl8TmHb8hrwKXhY5wfk8HuMb7GPkgPVAr+DorM4d1RVqbb7l7H8MhBTpd8+PeTmTf3b7X0y52H14BvmonuGaw25ThYejbubAZ3pdQ+xs60TlQNcOpIekA49lMw7gHWpBwdFgxps4sDVbMOf6ijZWuEihmhWnUqkTyyON8IitiMdieViv98HVMqXjhuvBaZ1cLaFauEqfraXvedw6h/grrzN12EKDN7G5z43PV5gIteLtg/g0FYwWOhb/J7v6
- 5P2gjg2T
- RFk5UHQByTcNucDCsrZfene9qtrVKd/oxv2Kfpspz5C9tYlXoNpUso3ZIwd7eiAWU2syZWIRqqpmsmHsb3BTpbOtAYvYDTWFhITgbJDdbSJhJN+bGfuPaT1ZsefDaKw6pvEky0i4syGQl3IRLeiBgZhK0XYXImQGOS7oq7ouC4K2nvdhG7FS+0U69+MALWUIDkZ8AeMP/9X3jU1LacDtQTnAYdCRjQ6/54Skaef+1zGUHoOVQSxqAv1hT0W9v2VZhTPmb+mLquy1oT8u+/76HJw+QnpNVsWMfusEksvOzzSwnjtHsqEUf38wHae4ucdxHmbXXCNByZzg2pLONVqHevoSUoLg6oG5esNerc0uHdWdoP4Ntm/Xhfxq9mWTf4o+cmb+NWsm59tvuSHQBnEkP7OlubrX/3cwk4taNS8Z3mXvO7P3wp5t4kwCBh5C5m+JkrJuo26dFMlPORNVXO/p6GWpU3gIYYQTFdODDcpcOtTe3e8iML9uUrk7TcD9AjBjtJWHQa7JtQwtyAuuCpTlBagV4ORvi+19pv6x4VNSpC/unlEB4uf9XTabLyyvcF0DSBjC6Wpz+YICCCumCsVkjCUXIdEfFceRgfxLB2MFKMSmdkVjLQgOBAtLiGOkqEIoqc7wsHHekhgfcznVXUVG66GRf4GjV61Buc83CsDVgj9CFc+4=
+X-Stat-Signature: ft9ufjits5qgzjcu76oefegd34wbj361
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796534497-775487
+X-HE-Meta: U2FsdGVkX19AQfZtpqsY960jnC8GYh/xITgGqRW8yReaH9ssXGJ6/9FIdIPB0xeudi0v+ziRDvDZG9CLq0UlWFf/iYDNnaRuT3V37ZkSZibhHvCL8qellf+3T0L1icCQsgjp1PdMeqcq2IlsfAiFSHUADG9MqJPum9UQS/Sft1asnvwv0Zpv3ycGrTGUJPLtu83+7x4uqCHt4D1w+Rpw3yHcqtQi29TbDnUVMOD/y9SOqHIKAnxknrvIEP2VDlVZ18AXyPNC8Cx3z0YbS9CoxSEbrE1WA/UuljrcVbDsfKuoD/9/wS1kyFU5HYQQaveJJ3KcghXnavAK92+4u800wiJBej0yp1Hc7VHVRMCj3+8kxAMZg8pubuVimUCTcrF4qLSM2erivPoFz6W0mpsnwIP4ntgC3UN4WtGv7/5dcFwQ3HAx4jgao2nOlMxfK+t407ym0QW7eDkiJ+pGlLCErrnxIhk1zz2kwnkQOvPvd3tMhotkz/3skQiYpGX8SJ8UAmNmL0m+HrzlGyIlaTtNPAWmngzXpLCKFP5eHlwGZO38d437cEKdpwKJ+L/rEgOVB0zxeeRC6b2n+hZyD5UNbSnKBYjEhZ8CmaEf8zvyKGpDd4NQBvkvdheqGLKdrpwz2ANha8+xxxTZEnGRonFpTMEulY0B56cCcIAKg6Nlznb4QjmIlelspP+Zo6xwA8XHR78eT2nn14CxBgegYh9XuLWPOIg0e/Q2ZiK4ihfGQzduU8JrI4yCcLiWw9P7qmIzJcEA3i62xLdBxz29JWo6lA8Thn7VlZJhobHRQwohd3ATNmE4v2uBY3Uyt2DhZc6YLKEsaiM9xgTp0567YQ2EUwqanrdPLFmjLET6QYrke6MZ8qF+Lq592TPyxNvdHjfIGKMShUxbQU0KmWulBfcOZB8kCWU+zp2wKiUK+X1Y2kKkXyTG8CefEKslK7ihcCEY/pxIrxaiU9uHj1hiFX+
+ ADk7aHbf
+ lqUO9/WwLJ8u56eOgpa4BpOZ+OQw7C9/FcgaxGKCGj9u+j/k4sQTtijJUywqV/q8Gtzm4oPqTFlf/J08cjAovvgj3h4VH0yxYISfqNj1i85KyWH+lG5f6aRqjaplxxXXI+hXs/Zwhp4OvwIfyrlkdVl5wIeofPHqgoIN+CYTKjG7NgyM2AqbZjTr8PXjzExX/E6OT2fbMLH/ILKpgiJ8CAdDditFhZAMxLS+9a9RgCEd67cRdPTFncGzEIq3dFVxmtX3e4PLVmI9ajgE4kcPPKvkNkJGOl7xaAVzHnlvy6TLW93CV6Dbop2sCLx35wgB1YKnFA1HE0FFSbREpw1GO0/yOAMIO22v7RX59YChSt0+9SOx6imKtYtAFhaiTc7Xi1515ECkPQDiqvuyPK2H03ALJQTvhIFz0E891KHujsrglP8DAGYDqZ2yXVFNzRv68aT8/QZyQPOOGV5dynCHKtYIYcxMcCm9HlVkN6kSrxEuczdaok5/LrAmM9Ygr/7en3VbjaT+rKhi63C0btuIDQ8hGUyEgLOu4uc6W
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,99 +157,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sun, Dec 06, 2026 at 07:06:44AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 06, 2026 at 06:53:17AM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
+> > > Add a page that pulls in existing kernel-doc and link it from the
+> > > userspace API index.
+> > > 
+> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > 
+> > Documentation has been extensively refined:
+> > 
+> > https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
+> > 
+> > It contains a lot of datasheet type of tabular information and lists for
+> > checking up things, and is actually a useful guide now to navigate all
+> > of this.
+> > 
+> > The kdoc inclusions from other subsystems than runfd have been removed
+> > as a result. Also associated kdocs have been rewritten in the style
+> > and conventions of the respective subsystems.
+> > 
+> > The supplemental documentation I added fully supplements it (and more),
+> > and kdoc-inclusions are only used for runfd API.
+> > 
+> > I made these changes because documentation was not in par with the
+> > implementation anymore, and any interleaving between subsystem
+> > changes should be wiped away as spotted.
+> > 
+> > The documentation contains detailed information of all phases of the
+> > container life-cycle and various constraints affecting them.
+> > There's also code examples.
+> 
+> I chose datasheet/spec style format because it is a checkup list for the
+> patch set. Something is probably wrong if there is a mismatch between
+> the written assumptions and implementation, and this parity must be
+> reached and retained.
+> 
+> Anything written to rst applies only to the version at the Git branch,
+> at most (as I need to actually check that), and future versions of the
+> patch set (as a precondition).
 
+Verification is totally doable manually as there is not whole a lot code
+to begin with. I think this can be considered as an objective security
+advantage, if the implementation is transparent like this.
 
-> On Dec 6, 2026, at 11:12, Andrew Morton <akpm@linux-foundation.org> =
-wrote:
->=20
-> On Sun, 6 Dec 2026 10:26:05 +0800 Muchun Song <muchun.song@linux.dev> =
-wrote:
->=20
->>=20
->>=20
->> LGTM. But some nits bellow.
->>=20
->> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
->=20
-> Thanks.
->=20
->>=20
->> I think these comments were generated by AI, so they're not very =
-concise. I feel
->> we should rewrite them.
->>=20
->> This information is suitable for commit message, but it seems a bit =
-too clunky
->> to put directly in the code.
->=20
-> ok.
->=20
->>> + * Context: The caller holds mf_mutex, and either a reference on =
-@folio or
->>> + * hugetlb_lock.
->>=20
->> We usually use lock-assert. We only use comments when the code can't =
-express it.
->=20
-> yup.
->=20
-> From: Andrew Morton <akpm@linux-foundation.org>
-> Subject: mm/memory-failure: don't leave a filtered HugeTLB page =
-poisoned
-> Date: Sat, 05 Dec 2026 14:50:00 -0800
->=20
-> When hwpoison_filter() rejects an error in a HugeTLB page,
-> memory_failure() returns -EOPNOTSUPP but leaves the page marked as
-> poisoned.
->=20
-> The filter rejects a page when a tester has used the hwpoison-inject
-> module's corrupt-filter-* debugfs files to limit a memory failure test =
-to
-> one filesystem, one memcg or pages with certain flags, and the page is =
-not
-> one of those.  Nothing else registers a filter, so only such tests are
-> affected.  Found by reading the code.
->=20
-> Depending on where the error was, the folio stays poisoned, or a tail =
-page
-> still has PG_hwpoison set when the folio is later freed to the page
-> allocator.  free_pages_prepare() only refuses a PG_hwpoison page at =
-order
-> 0, so that page goes onto the free lists.  When it is later allocated, =
-a
-> kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
-> init_on_free) quietly discards the allocated block and retries, so the
-> memory is lost.  Other kernels hand the page out with PG_hwpoison set.
->=20
-> The filter paths undo hugetlb_update_hwpoison() with
-> folio_clear_hugetlb_hwpoison().  That function is for a folio which is
-> being freed to the page allocator: it moves PG_hwpoison to the raw =
-error
-> pages, and it does nothing if the folio's vmemmap is optimized or
-> HPG_raw_hwp_unreliable is set.  Add hugetlb_undo_hwpoison(), which =
-removes
-> what hugetlb_update_hwpoison() added, and use it at both places.
->=20
-> A/B testing result: the same hwpoison filter rejected injections into =
-four
-> distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
-> into the head of both a free and a mapped folio left KPF_HWPOISON set. =
- On
-> B, the head flag was clear after those injections.  Tail injections =
-did
-> not leave the head flag set on A, so the observed A failure concerns =
-the
-> head cases.
->=20
-> Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism =
-of raw error pages")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Cc: Miaohe Lin <linmiaohe@huawei.com>
-> Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-> Cc: Oscar Salvador <osalvador@suse.de>
-> Cc: David Hildenbrand <david@kernel.org>
-
-LGTM. Thanks.
-
+Br, Jarkko
 
