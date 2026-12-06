@@ -1,99 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D90F5606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 02:20:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B9B7606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 02:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTyVY0U+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fbO/g7tx
 Received: by kanga.kvack.org (Postfix)
-	id 8E70A6B05B2; Sat,  5 Dec 2026 21:20:14 -0500 (EST)
+	id 1C9A96B05B5; Sat,  5 Dec 2026 21:26:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8978F6B05B3; Sat,  5 Dec 2026 21:20:14 -0500 (EST)
+	id 17AC96B05B6; Sat,  5 Dec 2026 21:26:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7D53B6B05B4; Sat,  5 Dec 2026 21:20:14 -0500 (EST)
+	id 090346B05B7; Sat,  5 Dec 2026 21:26:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1BAF66B05B2
-	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 21:20:14 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8A5171C3B69
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:20:13 +0000 (UTC)
-X-FDA: 85511953506.06.461459E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id DD07B4000C
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:20:11 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WTyVY0U+;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 976A86B05B5
+	for <linux-mm@kvack.org>; Sat,  5 Dec 2026 21:26:28 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9E52C160758
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:26:26 +0000 (UTC)
+X-FDA: 85511969172.26.C44659F
+Received: from mta0.migadu.com (out-20.mta0.migadu.com [91.218.175.20])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 6BFF640002
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 02:26:24 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="fbO/g7tx";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf04.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.20 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796523612;
-	b=Q8bVwwhYPVS3U3pGZWjcLQtunYl5FzFtJXBv3QOKrNQsxvK3K4BRfYGMhDbwk6e8Rz96Mv
-	loQ8F/EXJ2a+CVnfLtyK/gTcbGWrrOs0IYxrP25zdVbhIu0COUxCP4lJUsZ7HH57VIQpnH
-	4anUgVc2eGTM/MyB+eTJV6gdkBEtdYg=
+	t=1796523984;
+	b=AfW4BfcqP1Ca6bCickoJBMXGBeYl4f+oZrPvn7b/oobhSKM4BtKGMWcbne+bJsqLF7OpsI
+	WgRMDZghJYAN00oaC+i0F7qTw6+F9qzBxk6RHuCiPteEaZpIhOur/vCvtnqHBn1XUlZtNF
+	8af74dWftciylTk31hq1Ru+InrH3WxE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796523612;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1796523984;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BBSTWIQsL5a6m8rmycgdPX7HGqFnMJuYhwHxpkZk+JI=;
-	b=38JieAusFiebdgJ9cfYcr9U8JKaSZSZVj9l+FYGvXqQK9rqAgpwm1qnf8Ue4qML7Tr4N52
-	B4Fol06lTZrqzrqGrYIdZAvEMldxgd3v3X6Wo72y26EucR5afW84dlzQ8fMgvBRHpZZlU2
-	e28aAxNb0/DZLuxXsX6OfqiyqfQz/UM=
+	bh=iMz1Oa4ntTfX61+F479jiTR7vC4nkyCGGn60qRfta3M=;
+	b=5qXPqhItdAKx6R5yUbSMEydhl3KhKc4SodaUePDYMnRbf74bvwthpiCftelIczB5uDTa5J
+	ZkUBby7u01HXEvIBSyy7BYR9zoU7bBFDKBH5JEFfpcVaCYjkn3GBjR2chWqpuhqlnqvqPe
+	6/M1hJW3jrZ1hZzAVibML1IOexD4EnI=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WTyVY0U+;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1F517402EA;
-	Sun,  6 Dec 2026 02:20:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3877A1F0092B;
-	Sun,  6 Dec 2026 02:20:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796523611;
-	bh=BBSTWIQsL5a6m8rmycgdPX7HGqFnMJuYhwHxpkZk+JI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WTyVY0U+v43OcL6cgrK+ceB0JWtH2ncivlB3haE4qlW7vStcpCdDw4jgdXB3AJmmC
-	 Zlhn5hAoCKfjD9fAkVUT+41y8kAk0C60hlgWEBtf4xcF/po4iNfUE8o7qahFH1HO8c
-	 gMm5o8EoSmHwc6TeB7yTkDpvnuC54StL266isWyQnIrKUQ/lZ7KPfvXuGb0R4XCDaQ
-	 BPUcoiXEQPtFj8HTgSqrTVzUxj1Xln51/nHgnQX0J8ZxtRwEcgvsdl98R7X+0uZt5M
-	 XcrvmR+FeBuveQqn1ICRFDFHYKmUcY8V4ZMQGk685W4zTaJTiIJHBADe4NYZQIW3/L
-	 XZpcIC7dO5m4Q==
-Message-ID: <sashiko-outbox-252056@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] mm: swap: allow direct reclaim for synchronous
- multi-page swapin
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nanzhe Zhao" <zhaonanzhe@xiaomi.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, "Jens Axboe" <axboe@kernel.dk>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Minchan
- Kim" <minchan@kernel.org>, "Kairui Song" <kasong@tencent.com>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Nhat Pham" <nphamcs@gmail.com>, "Usama Arif" <usama.arif@linux.dev>, "Yosry
- Ahmed" <yosry@kernel.org>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Chris
- Li" <chrisl@kernel.org>, "David Hildenbrand" <david@kernel.org>, "Ying
- Huang" <ying.huang@intel.com>, "Suren Baghdasaryan" <surenb@google.com>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Kanchana P Sridhar" <kanchana.p.sridhar@intel.com>, "Wajdi
- K Feghali" <wajdi.k.feghali@intel.com>, "Bala Seshasayee" <bala.seshasayee@linux.intel.com>, "Nick
- Terrell" <terrelln@fb.com>, "Barry Song" <baohua@kernel.org>, "Tangquan
- Zheng" <zhengtangquan@oppo.com>, "Bo Zhang" <zhangbo56@xiaomi.com>
-In-Reply-To: <20261205021803.3704464-5-zhaonanzhe@xiaomi.com>
-References: <20261205021803.3704464-1-zhaonanzhe@xiaomi.com>
- <20261205021803.3704464-5-zhaonanzhe@xiaomi.com>
-Content-Type: text/plain; charset=utf-8
+	imf04.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="fbO/g7tx";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf04.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.20 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=AmLhGLm4DaWVnnu4lImx/4akIwLkrwpNNReGlINdlxs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796523982; v=1; x=1797128782;
+ b=fbO/g7txxXBk+w+6/o/NQdj19k4+lA1WFXpW6KScR5NOz8Yvt/3SRzCMcAeI3IgJEqE+zFSo
+ Oa+KMxrgBPLcuRWDL0RGoeKVi/cC57qc0NL2Jeg2aO/rUp/fZJYl/a7HqcTblzdUynPBWDBdZPY
+ orBOG00+quwJ5T4bzxy30UaY=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id faa71b1fc85788c5;
+	Sun, 06 Dec 2026 02:26:22 +0000
+X-Mizu-Trace-ID: faa71b1fc85788c5
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
+ HugeTLB folios
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
+Date: Sun, 6 Dec 2026 10:26:05 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Miaohe Lin <linmiaohe@huawei.com>,
+ Mike Rapoport <rppt@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Joao Martins <joao.m.martins@oracle.com>,
+ linux-mm@kvack.org,
+ stable@vger.kernel.org
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 02:20:09 +0000
+Message-Id: <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
+References: <20261205121205.83068-1-songmuchun@bytedance.com>
+ <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: ofyctc77s4rc7gnep8wx8kror7r65kgh
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: DD07B4000C
-X-HE-Tag: 1796523611-241394
-X-HE-Meta: U2FsdGVkX18kS6utSD859dzKA2Ir8CG/UAGXxdYbUdsGlJuouIVk8nhtYvSszloutJiMc4WFEl/GEaGwejPlXJJgDLxlxPaXbqjEtgHIwnqChcdV4xzwjv/j26joInLG1nZNo7tbgKAjfiutVc6exrzlhlaU2aa64lPAt34E2xdQCy5ahCbPBIf9BDsZ2G4NGAUfDQuTgUIFxue94dRr5bjRf5wet4V5Ane8R3P5XImGjBMsoxdGPjIxwwT2iAF8cmUqwQjRkWnrLPup0LxX1jY+s4avgUmaQ5/ZnqJ4htdbOziRK67/1NvELiaF72/Vez/ql4ByI4yc92W8YG5dvtZ1UAP+g3KrzrkAaCahU+H0pgizd4i9VggNY7nmtuX/Sq6W6E8b0Zii+LwxNteCE9OAPKl0wtpluqz928BG3Imff1UqaENy/p2XJ32RQpDVKdsT3ZWjriLkd46f+/BamjoWsjpcjNv3LXHcKPfU0cb3vTb0cSPn6aQGITYqGGigcSUPfeTaMI7bxz71puOJIvVn6RJCtbee41GEzqZP3Pt8i9rPOT2L+V2j7nmVm59FOCJwGjowHoCQjWz0jPAxOcL6w26NGREP9D7r+TTNWsT/cXbDM3yawtRgoqHIUUi+PgXx5HzdHRUSozbT5IHUQ8dNsGVUKkUjR20m5R8W355Hn5sLO589b424BBvuyiKQKcN5BYCKRmVKuSk0XaoSrMO3xZrB+9Otpo9uMe2927RyBSznLS4CnthZ0D6oVPablYJ/41g4aUaiNU5a7eA8N6LbcqCA6K0BXp+nSwIkTzjEcUmpeDGWHGKxMQ9XuYjhKgl109W52O/9rxJiWVoRJdGThVbBd6jyO0iXS1a6IuiQ16GQT1kYxU7pNuS3Gdla7EMxMghi+qtLFhltwdqyUNIimj2bX6EHrfrUdhzYvTXQmBmFbW5KxgNxEigspBjT09xptaUI2l/04uc/w4q
- 7YshIxnC
- 6NxZf6/MpaZfag3eHv6KvGJlqCgBsGLOIIV+ky/AskzaUrHFb5BLIILKhqIAa1zRbQstkQ6Zo6zlTQk0IcAEH7eojzTJ/KyR788EuWnfsEbf7Hf3N8PnuLyLB09hMOxGcOPYDjAG11VY9JxvC1EwbDucqItNA6UzugyqZauQBFpmNSHfN/VlbehUARtHSWPs3AvGEiti+ntl4F+JDrX9yBBmEFTJSqqlGEHwnuPNsHhVwrQodwwaOfaC4G/Hm+IiAiSO/LxmRWYUkA8KSLGPJ2Bnd9gtu8gkvAmBsjh3oeXF0n3LswzQfVuKdTn7zrJ3csaYHCqTr6em2VRn4rZBqPL5cHiDA/u+Fdzw+lXg7hYxkn4J38y8ZC3wXrWFQ+xmbi2ydMcJSHN7fvkWAAspg3RhW0bEKKtxBJmrZh//au7CxJdgGlQzfNjychnvauCTNN3DbgBHKcWKT7BjKGzO8vYZ7XX6Z+SA7btuGcRMiV7EU4P3czO7kmIed+fyWmZczG50uxfWLy+c/uA/WarLfG7Agsko93RH0VDfYxeORYWznMZJ0mvQ5pUINBwXCStsu0rKQdc8MuZINt53PsagC3W+YZq+NqE6sndcrjNhAKYN8OeAPnodCj18ih9642bcBLBfAXDMfMMGAMlW4kFkP+mML/icXk8G/uBXki6EwSjJj5qyN1G2e+PYthCms2Vzxu025Ftu0IRmeFO8T1eoHfI+i9hfU4WmXAZX4D2rcz6LBMMpswDC9L675uYcImQnB2PJtDyPfzDEkMcyUweJbfkITFTf6/HgPJZ316PYs0SpJI/GW9caC2Oz3Kg+ovmEZzuJk
+X-Stat-Signature: 17btn8phzw5b6ywiifagsrwqiw8rk7ym
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 6BFF640002
+X-HE-Tag: 1796523984-42564
+X-HE-Meta: U2FsdGVkX19jjRCs1nSZu6Nk8WMS7khDFl5t0yrJfQN6o5IXqoKVjqG6qLM2SMXw87a8Yxe6yAyG9W8hzgaKt1gRAlfMBtm5iAi3YlYZyZL/sRh0YNGrYPCN+K2KpVx1HNsjRyXItmQ3R46B77e6hRnFYa2R45+6/u+MHhigfW6HMi9ZcR9QJNCsqUvpPmLjnxpyd4Mqd4SMuEuX95iASTGncKPgMxjSbpCTiEr7ZCfhRQE78D5FZSEEnK9Cs/vR7JhEV3269XUQBFeKgUDyaovq8H+8z0iWQ/gAedW5f4pyql00B8aP7a9Qa2FeBpIznaIa+Zwb5XlrbAJ8TVWbmlS+wmCeW44d8NcCUHuZMd+yF70KGgmR7LocBKusCoPzjujthMnB654k0vx1qvngmNFpcwRe4kAZ94vbtlhiYACaGjPtkP/x2TZpr92r4CuoeQ+E3oP9dLCSJK8jaEYM7BpqTowr6P4mK0yewc7G3pRjQLVnOlKCRPxv3+i6p6/+AZZQJxBthoMXLHl8NtEqIw+zGJyAvrEwc+ZuCyptB1bs/dG67U/muinzEHUxTa/PaS051HSytb+jNgzyk2e6nooBR0mAEWGQQyZAVTc8wFqOZJtxsYXbXHL7Ak9RlfU1FyeFudvCfOgHXWxMa/b62nCFJ9FFV0WHJb3ch/jDJOs1lBqVSQJdl7Oe911LLveaGJZp700B49o4/1KPMIwo/sOKY9koblFDuyebGYJKw0unFEbqu8mgChPTgQW/LAY7Y/0fNtK9NhW0prOHjwDtdOG1b1I8+lXS1L5rpPcgjkkJB8P7GT5Hie6qoXrYAdNQJo1AuGBtLh/fAdOZsLAni/WPODuGzXFs4DE89Q1yLvarop1HTKVk9RWIl2vFs+hChghLDwpNG2wDU060jzRfLXfKThk9FC7E8oo782jeJ2EEQR7umImrmkg3k53S6yODPLn2djMPxCoZVVe0PZi
+ aWeDei2L
+ QxWvCn4ENm6Fws1smz5quKvLhd0Ltsrw/bRlRVryMVV9d+aKzemUiJ2Hdm4rzWLVoDDjnQGX2JqQWM4O0Tx0YyDfQJXgzvtUu7jAowOq/oLP7e37pJpw9G8S1DORqlZwGcnroM251dzD9Ut/qoqi9E4tyJ8+QMrBsmZlMelCslA4ni+ion9X7BBtHjXKjdSGy48SkJ0K0q5PgNgAMQm1Hi3JVEUvbKojoFW6+KjZIOttiqAkfEkFuUsO31kr9f1y1yDrSUpPMX0CMog1oCLm6J5VlD/BZSb3ffhamE2UDsIExdfcRlcDezCZOr/ZRpYF+cVvZQAv2+9fwmVCV0TAu5QywyB+kvN3xymicBi6El+L9kV3Dn+zjFqKkR4yfuwO/wRjmMUzPx6E6o6wmkMVh7niiq6s0oCZAG5HRoOvx0sYzIsmJgxEVuxdnnRHe5KIOl2GUWGMrxgdMa4uQfQzLVOS/Vl0mQtpPyl++z2q/YJx3Ea27Loq4htqc36R4RSvZysBU+KO8puXjVc1K6cElNfyfuQCUKbUkBijr63KME9jb4Heabs1ijhZ1QpcXLNcQc7srrYkIby0MBXgdYwn0MTV3KDPHoyQA3j+eSCmJ5cO3DezF20bI4QqurLWHnsKTnhX9qjxC1RRd18RqSPj9eXDF6ZcHCh5TPeSB+Ju8r3NswtYXIDzG+jCAfwrIuUNrQ7bQX77CTi9hAx0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,96 +103,207 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] mm: __swap_cache_alloc() overrides THP defrag policy for
-  order-2 swapin
-- [Medium] mm: __swap_cache_alloc() forces __GFP_NORETRY on
-  MADV_HUGEPAGE order-2 swapin
-- [Medium] mm: __swap_cache_alloc() hardcodes order 2 ignoring
-  ZSMALLOC_MULTI_PAGES_ORDER
-- [Medium] mm: __swap_cache_alloc() order-2 override diverges for shmem
-  by CONFIG_NUMA
---
 
-commit b74f743bdab4a09e250301d1a8c1e37d3a3a1a0c
-Author: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
 
-mm: swap: allow direct reclaim for synchronous multi-page swapin
+> On Dec 6, 2026, at 09:33, Andrew Morton <akpm@linux-foundation.org> =
+wrote:
+>=20
+> On Sat,  5 Dec 2026 20:12:05 +0800 Muchun Song =
+<songmuchun@bytedance.com> wrote:
+>=20
+>> try_memory_failure_hugetlb() does not hold a folio reference when
+>> get_huge_page_for_hwpoison() returns MF_HUGETLB_FREED, but it still
+>> locks the folio and may clear its HugeTLB HWPoison state after =
+dropping
+>> hugetlb_lock.
+>>=20
+>> A concurrent pool shrink can dissolve and free the folio during this
+>> window. Locking it can race with the page allocator's free checks and
+>> cause a bad-page report and a leak, or modify a page that has already
+>> been freed or reused.
+>>=20
+>> ...
+>>=20
+>> Perform free-folio filtering and HWPoison cleanup in the same
+>> hugetlb_lock critical section that identifies and marks the folio.
+>> This prevents concurrent dissolution and vmemmap restoration during
+>> cleanup.
+>>=20
+>> Only lock in-use folios, whose lifetime is pinned by a reference.
+>=20
+> I did A/B testing of this.
+>=20
+> : A test paused memory-failure handling after it found a free HugeTLB
+> : folio.  Pool shrink then freed that folio to the buddy allocator.  =
+On
+> : A, memory-failure handling resumed and locked the freed folio, =
+despite
+> : its zero reference count.  On B, the same ordering occurred, but the
+> : patched code returned without locking the freed folio.  B's =
+injection
+> : returned EBUSY, so the result confirms the lock safety fix, not
+> : successful page recovery.  Neither run showed reuse of the freed =
+page.
+>=20
+> Tested-by: Andrew Morton <akpm@linux-foundation.org>
+>=20
 
-This commit adds __GFP_RECLAIM | __GFP_NORETRY to the gfp mask for order-2
-allocations in __swap_cache_alloc() when allocating via vma_alloc_folio().
+Thanks for your testing.
 
-> diff --git a/mm/swap_state.c b/mm/swap_state.c
-> index da65d75ceead1..0e703dcc42105 100644
-> --- a/mm/swap_state.c
-> +++ b/mm/swap_state.c
-> @@ -462,6 +462,13 @@ static struct folio *__swap_cache_alloc(struct swap_=
-cluster_info *ci,
->  	if (mpol || !vmf) {
->  		folio =3D folio_alloc_mpol(gfp, order, mpol, ilx, numa_node_id());
->  	} else {
-> +		/*
-> +		 * zsmalloc uses order-2 pages to store compressed data.
-> +		 * Allow direct reclaim to improve allocation success and
-> +		 * avoid partial reads.
-> +		 */
-> +		if (order =3D=3D 2)
-> +			gfp |=3D __GFP_RECLAIM | __GFP_NORETRY;
->  		address =3D round_down(vmf->address, PAGE_SIZE << order);
->  		folio =3D vma_alloc_folio(gfp, order, vmf->vma, address);
->  	}
+>=20
+>=20
+> I hit another issue while testing.  Please check the proposed fix:
+>=20
+>=20
+> From: Andrew Morton <akpm@linux-foundation.org>
+> Subject: mm/memory-failure: don't leave a filtered HugeTLB page =
+poisoned
+> Date: Sat, 05 Dec 2026 14:50:00 -0800
+>=20
+> When hwpoison_filter() rejects an error in a HugeTLB page,
+> memory_failure() returns -EOPNOTSUPP but leaves the page marked as
+> poisoned.
+>=20
+> The filter rejects a page when a tester has used the hwpoison-inject
+> module's corrupt-filter-* debugfs files to limit a memory failure test =
+to
+> one filesystem, one memcg or pages with certain flags, and the page is =
+not
+> one of those.  Nothing else registers a filter, so only such tests are
+> affected.  Found by reading the code.
+>=20
+> Depending on where the error was, the folio stays poisoned, or a tail =
+page
+> still has PG_hwpoison set when the folio is later freed to the page
+> allocator.  free_pages_prepare() only refuses a PG_hwpoison page at =
+order
+> 0, so that page goes onto the free lists.  When it is later allocated, =
+a
+> kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
+> init_on_free) quietly discards the allocated block and retries, so the
+> memory is lost.  Other kernels hand the page out with PG_hwpoison set.
+>=20
+> A/B testing result: the same hwpoison filter rejected injections into
+> four distinct HugeTLB folios on A and B kernels.  On A, injections =
+into
+> the head of both a free and a mapped folio left KPF_HWPOISON set.  On
+> B, the head flag was clear after those injections.  Tail injections =
+did
+> not leave the head flag set on A, so the observed A failure concerns
+> the head cases.
+>=20
+> Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism =
+of raw error pages")
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 
-[Severity: High]
-Does unconditionally adding __GFP_RECLAIM here override the
-transparent_hugepage/defrag policy from vma_thp_gfp_mask()?
+LGTM. But some nits bellow.
 
-Because order 2 is within PAGE_ALLOC_COSTLY_ORDER, __alloc_pages_slowpath()
-keeps __GFP_DIRECT_RECLAIM despite __GFP_NORETRY.  Under defrag=3Dnever or =
-on
-non-MADV_HUGEPAGE VMAs, faults on any SWP_SYNCHRONOUS_IO device (such as
-brd, pmem, or single-page zram) will stall in direct reclaim and compaction.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-Using __GFP_RECLAIM also enables __GFP_KSWAPD_RECLAIM, which GFP_TRANSHUGE
-omits.  Mutating gfp in place also passes __GFP_DIRECT_RECLAIM to the later
-mem_cgroup_swapin_charge_folio() call, causing blocking memcg reclaim.
+Thanks.
 
-[Severity: Medium]
-Can unconditionally ORing __GFP_NORETRY regress MADV_HUGEPAGE VMAs?
+> Cc: Miaohe Lin <linmiaohe@huawei.com>
+> Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Oscar Salvador <osalvador@suse.de>
+> Cc: David Hildenbrand <david@kernel.org>
+>=20
+> mm/memory-failure.c |   36 ++++++++++++++++++++++++++++++++++--
+> 1 file changed, 34 insertions(+), 2 deletions(-)
+>=20
+> --- =
+a/mm/memory-failure.c~mm-memory-failure-dont-leave-a-filtered-hugetlb-page=
+-poisoned
+> +++ a/mm/memory-failure.c
+> @@ -2003,6 +2003,38 @@ static int hugetlb_update_hwpoison(struc
+> 	return ret;
+> }
+>=20
+> +/**
+> + * hugetlb_undo_hwpoison - undo hugetlb_update_hwpoison() for a =
+filtered error
+> + * @folio: the hugetlb folio which hugetlb_update_hwpoison() marked
+> + *
+> + * hwpoison_filter() rejected the error for which =
+hugetlb_update_hwpoison()
+> + * returned 0.  @folio was not poisoned before that call, so all of =
+the
+> + * HWPoison state which it has now came from that call.  Remove it.
+> + *
+> + * folio_clear_hugetlb_hwpoison() must not be used for this.  It is =
+for a
+> + * folio which is being freed to the page allocator: it moves =
+PG_hwpoison to
+> + * the raw error pages, and it does nothing if the folio's vmemmap is
 
-Under defrag=3Dmadvise, vma_thp_gfp_mask() returns GFP_TRANSHUGE without
-__GFP_NORETRY for MADV_HUGEPAGE VMAs.  Forcing __GFP_NORETRY here makes
-both __alloc_pages_slowpath() and try_charge_memcg() abort after a single
-reclaim pass, increasing order-0 fallbacks and partial reads.
+I think these comments were generated by AI, so they're not very =
+concise. I feel
+we should rewrite them.
 
-[Severity: Medium]
-Should this avoid hardcoding order =3D=3D 2 for zsmalloc in generic swap co=
-de?
+This information is suitable for commit message, but it seems a bit too =
+clunky
+to put directly in the code.
 
-CONFIG_ZSMALLOC_MULTI_PAGES_ORDER can be configured from 1 to 3, and zram's
-is_multi_pages_partial_io() checks against ZCOMP_MULTI_PAGES_SIZE.  When
-configured to order 1 or 3, the actual compression order gets no direct
-reclaim while order 2 stalls unnecessarily and still incurs partial reads.
+> + * optimized.  Here @folio stays a hugetlb folio.  Only its first =
+four struct
 
-This also runs when CONFIG_ZRAM_MULTI_PAGES is disabled or on non-zram
-synchronous devices, and assumes a 4 KiB PAGE_SIZE.  Querying a swap-device
-or block-layer property would avoid coupling mm/swap_state.c to zsmalloc.
+The number "four" here is hardcoded, which isn't ideal. We probably =
+don't need to
+mention HVO details, since this function doesn't actually manipulate any =
+related
+data structures.
 
-[Severity: Medium]
-Why is this override placed in the else branch of if (mpol || !vmf), after
-thp_shmem_limit_gfp_mask()?
+> + * pages are written and those are never in the shared vmemmap tail =
+page.
+> + *
+> + * The rejected error was not added to num_poisoned_pages, so it is =
+not
+> + * subtracted here.
+> + *
+> + * Context: The caller holds mf_mutex, and either a reference on =
+@folio or
+> + * hugetlb_lock.
 
-In shmem_swap_alloc_folio(), shmem_get_pgoff_policy() is always non-NULL on
-CONFIG_NUMA kernels (via get_task_policy()), so shmem always skips this
-branch.  On !CONFIG_NUMA kernels it returns NULL, making shmem_fault()
-diverge from both CONFIG_NUMA and non-fault shmem reads (vmf =3D=3D NULL).
+We usually use lock-assert. We only use comments when the code can't =
+express it.
 
-ORing __GFP_RECLAIM after thp_shmem_limit_gfp_mask() also breaks its
-contract that the result never exceeds the caller's limit_gfp reclaim flags.
+> + */
+> +static void hugetlb_undo_hwpoison(struct folio *folio)
+> +{
+> + 	struct raw_hwp_page *p, *next;
+> + 	struct llist_node *head;
+> +
+> + 	head =3D llist_del_all(raw_hwp_list_head(folio));
+> + 	llist_for_each_entry_safe(p, next, head, node)
+> + 		kfree(p);
+> + 	folio_clear_hugetlb_raw_hwp_unreliable(folio);
+> + 	folio_clear_hwpoison(folio);
+> +}
+> +
+> static unsigned long folio_free_raw_hwp(struct folio *folio, bool =
+move_flag)
+> {
+> 	/*
+> @@ -2076,7 +2108,7 @@ static int get_huge_page_for_hwpoison(un
+> 	 * and reuse.
+> 	 */
+> 	if (ret =3D=3D MF_HUGETLB_FREED && hwpoison_filter(page)) {
+> - 		folio_clear_hugetlb_hwpoison(folio);
+> + 		hugetlb_undo_hwpoison(folio);
+> 		ret =3D MF_HUGETLB_FILTERED;
+> 		goto out_unlock;
+> 	}
+> @@ -2164,7 +2196,7 @@ retry:
+> 	folio_lock(folio);
+>=20
+> 	if (hwpoison_filter(p)) {
+> - 		folio_clear_hugetlb_hwpoison(folio);
+> +		hugetlb_undo_hwpoison(folio);
+> 		if (migratable_cleared)
+> 			folio_set_hugetlb_migratable(folio);
+> 		folio_unlock(folio);
+> _
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205021803.3704=
-464-1-zhaonanzhe@xiaomi.com?part=3D4
+
 
