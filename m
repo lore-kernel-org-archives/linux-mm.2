@@ -1,135 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B024606A32F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:30:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 507DB606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 06:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLF4CZ7u
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0CSIVoV
 Received: by kanga.kvack.org (Postfix)
-	id 249146B00EF; Sun,  6 Dec 2026 01:30:21 -0500 (EST)
+	id 672406B05B5; Sun,  6 Dec 2026 01:34:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1FA6C6B05B1; Sun,  6 Dec 2026 01:30:21 -0500 (EST)
+	id 6228C6B05B6; Sun,  6 Dec 2026 01:34:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0C1F16B05B2; Sun,  6 Dec 2026 01:30:21 -0500 (EST)
+	id 5113A6B05B7; Sun,  6 Dec 2026 01:34:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id CD90F6B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:30:20 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 55D781A072B
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:30:20 +0000 (UTC)
-X-FDA: 85512583800.02.0CD6728
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 6AFEA120002
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:30:18 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LLF4CZ7u;
-	spf=pass (imf29.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.132 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 2F1C06B05B5
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 01:34:18 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id BB50BA078E
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:34:17 +0000 (UTC)
+X-FDA: 85512593754.21.0EE938A
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
+	by imf12.hostedemail.com (Postfix) with ESMTP id D30214000C
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 06:34:15 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=d0CSIVoV;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf12.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.130 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796538618;
-	b=aRP2ZLsds/MXhicRPFMwFMlHa+ZFj31ZejSJupOUECurfmEXJSn5x0lrMZz0HOEPorr6A/
-	bH6O5nTiTtK1TpXvJ0MHiRbNT5qufCw7fNsjiqHKwKPI/Ox5lkNamZ1nfsKeWbzmSaxOwx
-	ZVtm3NnaE4VvyJjvqRxtBuN1U8VKrdM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796538618;
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796538855;
+	b=5SJIqQbI4KNRZqXx2iR7w5/K+EaaGs9jBAo8sKXaiMTBSj95+xE+m7rZvAXphaVg5bNccS
+	ZUiU25esmc4O0PJ5u8o+wHTqUSoCTEQjCQ1NhWbaySMIg88ax+aj/x6KUH5g7OmBBaq6JG
+	+aBYQgGZEsw9mxvecqf1AKd1Z8B43KU=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796538855;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sER9I2jKvvmAQznhw7rYBlLeXRgbTQVm3dSH5VQI5cM=;
-	b=Zwm/gVqBs8b9aN5YoxSzuvdeBTQy0nmi0lGCI2PY6jVCMzA7wbihtvD16+TEqAeLIsAdV0
-	hY8fYVTotQREX9nnjPuZgqLOoxKtPGYXJ8KFc26EYBffay9FcEiteE7CPJCoNdBcg2dyLZ
-	fZTozIpSdXj3CtBNJtLWoh0QpnnPgkU=
-ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LLF4CZ7u;
-	spf=pass (imf29.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.132 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
+	bh=HyMb7n8L1MjJuzJPSThVhuV7SiY3muMLN1oNWUIQMNg=;
+	b=aQUE5yKn0owIXRZBW4GmBB+/Vy5ZDyOlKPWITDAGznUbqpXdfH3HVCryHpo0qaVChKKSx1
+	1BCrPoFHWJ//ZtrwHhXh5IM39oKriS8VIKEvMNT5PrKcH596+TOAX8nRd7p9QyrqWWOM+S
+	7FrsV06qQ/M4HGtUskJIYbtGIqlxRqA=
+ARC-Authentication-Results: i=2;
+	imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=d0CSIVoV;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf12.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.130 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b426133d98so649626a91.1
-        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 22:30:18 -0800 (PST)
+Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a50e0f92so540695a34.1
+        for <linux-mm@kvack.org>; Sat, 05 Dec 2026 22:34:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796538855; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aj5CtK57al5BLrUhIIqFCVXRL+pVQixpZmXFwf4pwi2ib5ZgZK4TvVogO4Lo0LyWvV
+         4eaXtHcFKhpWXuAac7jCEJRO+LE9osv5rlXbccmQr7WwezoHe2Ll4yeyEiRN+MUPQ/dV
+         W8GMpiqIh4WtVWKGa4lRldGyrTh6bmmHkseYG4gUYlN9zyZc6rAwm00TD6/gHlf8MUeX
+         KsoefUv4Tyzj+0ldYQb60/ZPLIch+YCLqM5WttGmQQEhR4urg+/LIW5c0ii42ZsgCufX
+         szsTuCuP/jLXwzSW4rs61lvlpV2ypEw8h30TUa4rCsqRE9JW2AR/iuAV9kziMVXunPwg
+         fl6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=HyMb7n8L1MjJuzJPSThVhuV7SiY3muMLN1oNWUIQMNg=;
+        fh=Lt9cuRfQi1PBsVVHarxEQyx5zAiHDQ0GL1yiujscnbE=;
+        b=Vx/R62YtyXOAE1nULeWUjpM/z1ytTnDPuzPhL2gE9b/b8HU4K+ESkSS3x1jkTgaSs6
+         3bBPxIt81o417gIGAUHvHll09i1zqQpdWBTC0G7TdU2kP5gWvLqA8JDEqIQaDIiwSnPg
+         FR9dxYnIAK+vEnSJC4wP29HV/Yj0IIKUYh9ZhuIwPGG/aj/thsUqhmbnznqpIJWRl0KD
+         by5nEIYhNAk4XjU1zH1duoC9BlIkLkzSEjIskfI7d6wYZ+AdSSQIUKu8AmFQhosOsKQZ
+         zb/mvlkqsb3Yog6rVBoDcJy8IwiAgODWS1GsDSx8Q3ijuuFMK1xJl1F2qZqJdmUeZkCz
+         LwxQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796538617; x=1797143417; darn=kvack.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sER9I2jKvvmAQznhw7rYBlLeXRgbTQVm3dSH5VQI5cM=;
-        b=LLF4CZ7uNkgJJbCsnmPRWv8x9KWFIuLZdLWNn8SLnYldF6yf4FTnIEAO8wgI+lGRGY
-         I3FD5096QsEoeb0LDmRDoTzKBNQKeGb5T43w1m5xi9wS7M47e0TiFHG1xa8QANKM0HSI
-         BuqmArcJtig0/k8EzixkD3FNsXlaOE7P1m7CJ2kthuxuaIra8WoTNtApqpqGF5l7MUXq
-         0qrCbnpGBW0rYZTOP5LoLGgjyBxzqlVnkRmcGnOjEln6IgjrD7fvRFQZHbLSDpm3kjFA
-         PmSb9734iiaTXd/s9hpp1m1ICvFzZ9UjkwKyYo3vBUXrp9hlW5/Jt1ItuEsM2Z96EjGH
-         PWtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796538617; x=1797143417;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796538855; x=1797143655; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sER9I2jKvvmAQznhw7rYBlLeXRgbTQVm3dSH5VQI5cM=;
-        b=ls2pvgUkvnHNAAtASKmaObi2x3E/kiFjXwqZDBY/bcVlGVa65/QVYROVu6JyuGMCp2
-         KU4RxLTgLtQCMnp8DQHnOgDwJegRhAV9V/Gr95Y9wBw6tdXM2JqoIrBEeB3oKPxrSNrq
-         LnC3bZ5TVvmWoYEe7McsCT/Cy+q7ZKKmTu8aLvVK16GII922C799wbGHTrg6T/IOAIF2
-         TKxTvcJuH0lJuTJbZYM6ef8FBypyB94oulsQmuZGyAqW8GMQGsKs5DHMZZTYhCRFEuiw
-         2vb4KlVB/SeHALpuVaAkq8miGUVPHNc9Nzh4M/lGNIoAxp7DFY2T0t7Tcp+lQGbZ5Xwb
-         +ITg==
-X-Forwarded-Encrypted: i=1; AL+hErHV87+BE/wDA9sLD9JwYCOX+Juct0d9BukGuoojMz1CY9W1LBeV0Yim0prJok3ysELgoJS9s64l+A==@kvack.org
-X-Gm-Message-State: AB4q+uFhO2/LPv5bMSKjEoMjeZrxYzjd1pwxCkTPkwY6f8+75cs2/WSV
-	+djrhgE+Mm6qi58Yvcwgwv+ujmEl3ZtPs7EHJ4lI5FoGFUh2VQGIrpDt
-X-Gm-Gg: AZFdTZfsbw0FZd6hzV5GKwCaPYWLdvdIba7RQ28PmmhjNMDdvLoxLldFVQdY/viQy5k
-	pJmFrZvpG0AGYYKsmQsOzAmXaB3NHkGSiufjM2ziw3Y5g6FEFoJryOx0/MHZ2X0RtmPq8y0e3MU
-	eaaH614ssN+sNhw+SX830BO60bmYHFvXEaLYZGkhcnTEm3rBXBBsrSp7PEfaebbRLNsQ05j6NFy
-	uhtOJ/LrbqVr15I6XXeEbHVJyyu0xsiROaJYuYQVF2QqYDDsUmO9cp6Zq4xebEnxsNw6N7GbTTI
-	O5HSR3mVoTsP0ZI/DCB523NJRR3P070PDXq3wfSdcepr23xA1wq076nTXMAC8t2cOtXmPtaJUym
-	SlJV/RkThhq4LGFnUN8++sMYtCiFrMOrLB91kuNlVvZn6gbnkkqxKU3IhJAYfIonoPmzQ1ySyf/
-	2n9n+5lgCuuwJFFYsM4vSKR1Jk+CbuiXBgGAUWDdWczmEAxyDELZHlbURhX+qIardnPCi82lDED
-	T7MDCk+H6hk5dXeBrUT17QsIPGJMNol7U4Cx04VBUeSkmeUfdqTfsZhARFp6MS4owKMSFIhKk16
-	Bq8KHjUwvV/3JCbuKwV5O8BxAVUzV03ejF/Ws4mYruCO9mcqRW+hDg7zGiSB493oK7qKbRf4VoL
-	YZLkmJt73K8U04a5OM2BOYNMFZWfpHgAqrtBwgi+i7n0vAwGpZZDZsKLo4Joh8Q==
-X-Received: by 2002:a17:90b:17cd:b0:3b3:c998:6d6d with SMTP id 98e67ed59e1d1-3b5e0628800mr6653961a91.47.1796538616942;
-        Sat, 05 Dec 2026 22:30:16 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d2cec5sm16875360a91.4.2026.12.05.22.29.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:30:16 -0800 (PST)
+        bh=HyMb7n8L1MjJuzJPSThVhuV7SiY3muMLN1oNWUIQMNg=;
+        b=d0CSIVoVqEaoIVyiiL4AJ9Wf6W4h0TA+ISSy+aX6a5f7Y62JtvzEm3r7kEllXcUhJ7
+         I9RtuzKwhAjnfn1wjjCE1NbXk1xmYzgJlstkqFtczKISVf4Vjfs8oF6+/S1MgbIMHT6p
+         68ohbEBmhSeBMkSRVnCuJtiQyHPXPcIww8ebBK/V6gKOcf3LMTpnMTvxYrbcF1X2xODK
+         aqSXjcUqONCDtDApS/3AcTLp2o68BAmcv4/nnK3P2QPoiZUjOCFPlzCfXWiP6bCWiO+I
+         0SGzlF9n8i+PnDutqz8kO+2ufwq2IO5xt/oPL+RSCzGry1YTL9MWx7620QYU6w4MWwX+
+         KsXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796538855; x=1797143655;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HyMb7n8L1MjJuzJPSThVhuV7SiY3muMLN1oNWUIQMNg=;
+        b=h/+xMASbdWHAv1sO+Ye/M3qqgal+QWZWXIxPa83aLWcO89eSCaktd5N8wZ6N4tlLjG
+         oUEffjfsvNsFEvd0xW5lbyFmUe2UnAsizEywzNUM3eLzc0i9mi5yGSEdbj/kkKeIgWHh
+         pAn7K/SjcTC3XYnvoCeEuPND2fAtDQRaAnXeINEKKjdqFYHiQ8GASJS1grA1OsZr9Ijw
+         X2YMF5GUleevchMQw5Fwe+poifQXRqugcBwgoUQdt2EUq6XK5BUAe+JA7hMTYk8WlAtk
+         WtgVsc3FaJwIfH5J0OxJQbJHkdSzxU4xje1DzPAuG0utyYBph0evY2FAUqs6wgS1kgiC
+         eNVg==
+X-Forwarded-Encrypted: i=1; AL+hErEcyvjxvq+X51FfSndaAc4L1T0q18UZjjTn9AJftFcMHNbSxdE6NOQxgpc+bf85J3a9yQ/2lzlNaA==@kvack.org
+X-Gm-Message-State: APuU4Z/AQJJkV/1lUdMkurMzbwoqpnjEGXchKdHcffrc1o01GTpEw2gF
+	AhTpSiYWwQGlrP0TBYa9AMhHhMzUtQ/WCILa9JmnhPtzT0T9TlrbW3iKI9fofWFCtd/pCsU8l9q
+	UyGvSfCaUzK3y1wm5IPqWLTk+aKYscZQ=
+X-Gm-Gg: AZFdTZdl6GeIFWc60NHBUAdizckhC4jvQJIeXECaqahzBvOg+y7DlNd7pY5t3cMVGxR
+	P9AfOqov51cWaJWeXXsDPsFOrcChyDYb53DBMg+x1EFhuZdZZOfPFpdmkPQ6N+RXqoF/uBK3+UZ
+	GuV1kJAOLMjrwPwb8gQj0r+VK+4pjN/22gHtPjko2TXxmUmAp16ZXBZivBQa9LBpWqMe1zvENkv
+	692Jta+s76f2U3KRl0VQ+HXcL8/rY7BVmrlJu99p+LBqaTz6NM4270GweMc7gJniZeERkj5rEgB
+	p595qG/bLvHq1XSMIuF6UdGDLZYgn2HHAtc6fNz3PSBJnDVpVgqkDQWfPRW7KWacJNoYDWTkRot
+	r/yiqCeBqst4h/C8RJk7JPcM20ZNgv7+EBFwyPgivofVr9P4n7rsbsVsnSruqTuz9lmakEYlfUy
+	B+iqhDu0YNyAHjGgezLMPejt+SckY=
+X-Received: by 2002:a05:6808:151f:b0:571:ceaa:3e29 with SMTP id
+ 5614622812f47-57f201a6b0cmr5288506b6e.0.1796538854764; Sat, 05 Dec 2026
+ 22:34:14 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 5 Dec 2026 22:34:13 -0800
+From: jm5905938@gmail.com
+In-Reply-To: <20261206061915.294783-1-lienze@kylinos.cn>
+References: <20261206061915.294783-1-lienze@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] tools/mm: add a drgn script to show HugeTLB
- reservations
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Sun, 06 Dec 2026 17:26:07 +1100
-Message-Id: <179653836707.1483123.8470666280016473618.b4-reply@b4>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ackerley Tng <ackerleytng@google.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, Zhao Li <enderaoelyther@gmail.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Karl Mehltretter <kmehltretter@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, linux-debuggers@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- Michal Hocko <mhocko@suse.com>, Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@suse.de>, Omar Sandoval <osandov@osandov.com>, 
- Mike Rapoport <rppt@kernel.org>, sashiko-bot@kernel.org, 
- Usama Arif <usama.arif@linux.dev>, Vlastimil Babka <vbabka@kernel.org>, 
- ye.liu@linux.dev, Jinmeng Zhou <zhoujinmeng@bytedance.com>
-In-Reply-To: <sashiko-outbox-252190@kernel.org>
-References: <20261205-hugetlb-resv-drgn-v2-1-a003280b7e1a@gmail.com>
- <sashiko-outbox-252190@kernel.org>
-X-Mailer: b4 0.16.0
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 6AFEA120002
+Date: Sat, 5 Dec 2026 22:34:13 -0800
+X-Gm-Features: Aa3M54oiBs0xgV0sSZQSxxLL3v8MBTZQ5g14KLyZUuxbv3HVxvtHSwm3DKwiyAs
+Message-ID: <CANOyQmHmPoNOqavHTMvf9PRYLvs0ByGwuCiyY5he+MmDAZ9xAg@mail.gmail.com>
+Subject: [PATCH] mm/damon/core: fix pid reference leak in damon_set_target_pid()
+To: lienze@kylinos.cn
+Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
+	linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: D30214000C
 X-Rspam-User:
-X-Stat-Signature: r41jzyyk3ac8esmt9doy9jx7s8j1ayt7
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: be9fh8r8msknwg75coqeir3rseor53j4
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796538618-961308
-X-HE-Meta: U2FsdGVkX1/lkIDkXrLbc9yJSc4Dkq1l54K/Pm1FfQA6Z17bUdd8/n1Eck/U2BzV+AQ9XAQbwIy1cDe4j4iDy+Cd8nvB2p0wxEO2rp1txXLF06MXujNMNT4d6FAt8JgvE43QJ0MNECnedpUMCQ09Sto7Ay32MWeW/Lyw6ZxP3wf6lVBjxICeYSo01M5bHZDw7c08WDzj6jZDr1HS9cpHnoN4RicB+b6s5NGhpsuQnaGp2ip/yJoyyrgO4DoZcIEsUMdlV3QMVy1VtxyLZvL42AE7//J/2y2Jk3r0iA6UhU3AvbRESnPCT0FVsPaupfcfKG8BJYJf1Q5eMNk2dja4uuQIrfl6pD0xZrgB+6277/El3AshyGtuWMCiiCqEpuUSZM57JZvxl7sXn0PK8cbdIaHzStQuzSDtejNVusDlrfWZWp+nqn3mJkKbTj+VuoReLMYXVW1JbqK80/MXvfU1XWDv0XdJMVQo6aSpFJWM6nXFNcxhTFHhXOqz9YakwWVxRH44W0ZESsv9hzdQfz3L9+Oo+zv/cg9Zkh/74pDMdooJ7cWoDglh09x3kXpnFhqnuIU2BRon+m8+VTMo620mHVt1YoHb1G0X1rMoW83IYuiuzWY1djr/+jZqOi+ONYOJivLHcmw0rxcLI+Uw0B8h9wbWNUq4zI3heG63vT4sF4u40xYH37r1OjHvd1LodEHrQ/J7MjN1PFbs8WjxBec0sDsPCOBzhSC6L/WXdSGQFLbG3VL+y99hUKxQ7BSjK8xZSxrtxsRjZSmyK4/vkwyrg4nm+MCNv16KrgkCM0xwtdOdBroxeNtNcNzk6cVoZkME9SV6qrSTUhEqyeuyUWRo0DZ7rOlYwV1DU5taLByji+ujUnZn4GwlrPC3Cje1a6VhS1ySIHcFkmL5Ma/ErM/DY28j+VUwXTgJr5FrsJFuLvqlAYAqNov6S0zpijvoSqkWqfyZRHQ9LUBJNfDcwLg
- XVFji0lw
- kuHWtEnkX7hu3ikS9PYsj0oH1FII0o/0RGYO3eHNyeayqm+PsGy0mkctCQnAyMFUFsbtsM5H5ar0NsKCr8dGJOIcwsmZpZDrW1UZEO5asCvUTc+75k0k9T/9lYR7jLKKPotvszOiRPc2WRJ01zULx9WZuaBEFoHH4zpdURT4z1hhAwntzeFxdRn5kuH4ozf9VjtorfJqvVtg8wxA7PX5V0btpMhLndpGyxT7XdXasoY7UC7gFTVSSvVFDNxXW1VO2W6/x8lE+qPaeJy7NXDoeHYLnD+zKkWIyV8/PuSF8dP9PRuS0SIf4cR1UNgMZpforgZnvwDX4MqAe4QFO93nWSGyhxpsOhmMC6jX4tjv7RdJickfv1jgT1m0xGTo/pzajexwRY1X+xlZHmRb7TgbITSSSHWfld9wLs0luzPHV0BOEI0d6C56ID13vvfkE64jy7N6NumDyFH1WxzCSbzm8JuoafbJ6bsI56HJuEeuDQunyVcJE30ELt1uMsqrUtpjFU9IhjR/rSb2QSt5nxOywNUGhyLPIUKsdUfBQGcytilHvuIlH4n7dgUxkWW+XORCorbVI74oxNsbqsXAirramreVyQsUvH/XGp7XHPGNBIbctkRKQgCSq/c1T/qFEPbt5a8px5cv28Yucg6A64vLQnggxjoumN6tBBlOd5Je3sisIBp4mH3kCTnNMqMUrS2MduoGKRkhqY5VaW+OXnhunf8lY0L8jtYe9Ild3fGQ2KvxkQDZfwsu+3vNDFx4bj19u7f4J
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796538855-665775
+X-HE-Meta: U2FsdGVkX18gf+B1ciZ7vYix9R+GM4uQLkQ8ZnI+IiuAUIIrsRVCB2N2xuz5MGuLpWSpFR0JgK+Ve8vSK1pCatRE4pNRE8inLOaeKMNxis9GISElFewuB9So2pyD/kI9qv3C1h6czUuPVRlndmw4pmcAz8MMVDE0tyci4+ZbdHdfkV3oj5ZdKRVb82wonEPFwTxQ9IUmK5hXaA4LBCg8JUlVYqAOJJ8qemLSDm1uVQ13zsgkZnM2ws9cytKwvs3Pw2l6GW7beT5sNtoqKBjTCwwehtjArCIBMGTupGrIgHOiZyFM3fOV2JQWvdh+74pbQmNdgieFU3bBCdB99qW8qBL7v003Q/c1SgojbyTEwF8FhfAD0uoGEm5he9SSZD8ZysI/aUEVcBSqs0LslpeNg+fZrNPGCNkNUjaOQwpJ1OaCJwfxMB3tiWG3T3darCNB+QD6hWZHo1QAZEq8b6YUtMoKp4Uev38wCJybGxC2iyt9+Ab0hIaHVQiP+j83BAvprZiq6xpKgrdsYrfZPSfvj5Jxr2kPcWBCkzKqO4vfFlgxgJ3MZ8AGMkEtHC22sDDvki/hr5CwQIb1fRdwSAJNp6E8GxI8PLeUFQqFW5hzkcDIfnrcbxmI528Fz0yPXxdm/IzMoDeyuP44cNoV1+uTLTsNniAPVhAkdSKc8AMJf5eYIPOYJ22mJ54zoRx3H8yhd6bJxE9lIQwmu8hyiRlfDngTRk5SaSLjzpIZk4nj1+Bb0bBtfComf8nbVp4/XNbu6gkEGghIa3trBVQ/DkR3CZ8b3Bxt3Zb0kOYGexQVZ9oTPNBUjRh8zOQI/yyjKn66Cay3A4GC97KETJZC+ti+p4ehCPb/FiVd6serDdMvA1ZFRjRSuiOmfejagxRFV48Jw1419cMyjSZ8ZYjdvvPegD4WHVjySkTgo/090Md1W2Bv/0u0hj7nXlF1bScTYmFTdcwk76nm1CX0EYXy8y5
+ io93weW+
+ L3CSTo9SC8fh1VDLlarDD3oAOFMDQEYBdKkDS5V9mXZa+oC2jt0QElGwG6AiUyDs9lNE4hrW7MLF0BWKwmCBfUqEI5oAPgo6OUlx7mpqw2VBsJBLasI/xOJqD8R+SX4WXX46cF3QD7fipNekck+9pePXQ6vc0iXGwptAfQdMKxKkS6H0VHHzrfaSAgYAq9MUEbG4PrbRsadlLLWuTItfJCZTW/Ae6LVd8gGDIJlKZBaAM3JvKljD4Dmc9jauL9nfzxbRhppXMkd1RoIckhVzXxlfWLVruQeA0O8h2Tqj1ZsFaFYZdGxdmUEIekvmQlQi2wGSGQDgG0/GD1PFDNRin7sEAC+RzttnHGpOCrjCkmdrdx6BfLwU7Kgs3u21JISFI1i/5VoSGpEBQz8tXilsVZkhI3viWFR3T9ESK8vY6KYSoKs9TugbnrS0xJ2gT9t5E800zm0UIPmt4FnzWvgMStZflKP1/glInXd9H5Ga9/MnSPc6VY2uaRhuliCUskpN8J1vEzE9eDzUhkWj9Nth8siZeK9D1cHXiEWdYqtK0WZ+fS8T1pmP1O9TtrDHplEkWHZ6bjfHuf0BvX8XJi2oVqSuatgHU8qCUyZ3pKPXCa+zpsi6xhc6N7pNhHYMajXooSyY6Fm6ieMBXqj8kjEfkNBHjNH9fJLreR6GuBsjcJsZZSLSs19jflXHHmQM9lgaq+mUJcRfm4x2YYbQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,21 +144,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sashiko,
+Hi Enze,
 
-On Sun, 06 Dec 2026 05:44:34 +0000 sashiko-bot@kernel.org wrote:
+IMHO, the code itself looks good, but I'm also wondering whether
+this issue is worth fixing. SJ, what do you think?
 
-> Does this container_of() drop all inode names on kernels older than commit
-> 2420067cecac ("struct dentry: make ->d_u anonymous")?
+For the code itself:
 
-Yes, I'll use d_u.d_alias on older kernels in v3.
-
-> Can private_mappings() walk inode->i_data.i_mmap on the already-collected
-> hugetlbfs inodes instead of scanning every VMA of every task?
-
-Makes sense. It's a bigger change, but I think it's worth doing, so
-I'll take some time to rework it.
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
 Thanks,
-Aveline Noir
+Aveline
+
+On Sun,  6 Dec 2026 14:19:15 +0800, Enze Li <lienze@kylinos.cn> wrote:
+> damon_set_target_pid() overwrites t->pid with a fresh find_get_pid()
+> reference without putting the old one, so calling it twice on the
+> same target leaks a struct pid. On failure it also clears t->pid
+> while the old reference leaks.
+>
+> No in-tree caller hits this today, since everyone calls it once on a
+> freshly created target. But as a general API it shouldn't rely on
+> that. Fix it by putting the old pid back before installing the new
+> one, and leaving t->pid untouched when find_get_pid() fails.
+>
+> Fixes: ee5a5b0a2813 ("mm/damon/core: introduce damon_set_target_pid()")
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
+> ---
+> mm/damon/core.c | 10 ++++++++--
+> 1 file changed, 8 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/damon/core.c b/mm/damon/core.c
+> index 6dfa31cd2207..c04c9656193e 100644
+> --- a/mm/damon/core.c
+> +++ b/mm/damon/core.c
+> @@ -872,9 +872,15 @@ void damon_add_target(struct damon_ctx *ctx, struct damon_target *t)
+> */
+> int damon_set_target_pid(struct damon_target *t, int pid)
+> {
+> - t->pid = find_get_pid(pid);
+> - if (!t->pid)
+> + struct pid *npid = find_get_pid(pid);
+> +
+> + if (!npid)
+> return -EINVAL;
+> +
+> + if (t->pid)
+> + put_pid(t->pid);
+> + t->pid = npid;
+> +
+> return 0;
+> }
+>
+> base-commit: 43e4338eed2ded03cb7ef3f0652eb703ca32af44
+> --
+> 2.53.0
 
