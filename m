@@ -1,96 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56EE9606A32F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 21:25:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06153606A335
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 21:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y/hqysQl
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=q9KUG9zB
 Received: by kanga.kvack.org (Postfix)
-	id 36FF76B05B2; Sun,  6 Dec 2026 16:25:43 -0500 (EST)
+	id 050D46B00EF; Sun,  6 Dec 2026 16:35:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 320516B05B3; Sun,  6 Dec 2026 16:25:43 -0500 (EST)
+	id 0014C6B05B1; Sun,  6 Dec 2026 16:35:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 237326B05B4; Sun,  6 Dec 2026 16:25:43 -0500 (EST)
+	id E81086B05B2; Sun,  6 Dec 2026 16:35:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id EA5346B05B2
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:25:42 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5E74F1A06F4
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:25:42 +0000 (UTC)
-X-FDA: 85514840124.22.4957A04
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 68A5AC0019
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:25:40 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b="Y/hqysQl";
-	dmarc=none;
-	spf=pass (imf10.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	by kanga.kvack.org (Postfix) with ESMTP id BE7A86B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 16:35:11 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D1A141A012A
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:35:10 +0000 (UTC)
+X-FDA: 85514863980.01.2EE7EBC
+Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
+	by imf09.hostedemail.com (Postfix) with ESMTP id DEC3B140003
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:35:08 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=q9KUG9zB;
+	spf=pass (imf09.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.133 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796592340;
-	b=r5USKO0K5r31VvpEFOoWLiVMdqOvczLs2yWRTPi94KkJ1OjCPQxVsHJepS/8biBeZVzp7G
-	9rYpyM0B7/aetxnavtg+yRD8A4KVlJ86atiU+ehhEJncW0tyJPVZaUkL9KFrD4+QZOsgA+
-	c/oaTXU29aky9aSUoyAJrxAF21bhlXc=
+	t=1796592909;
+	b=w+MwOddMhlhUpXQJU5ho/YgbWcfoJ38UWb7Jm8mUK69wOIH8LbuccAQLGq4gKee9rx+DGz
+	TWheAqY447bhRtlq/Ptn4oi9jmM8D8a2ZTrxUAFV7wsnDK5bLeSE0mxTABI17MUoTA08Va
+	WZa9Zy7JxUqV6WsImJP4/092VYbOiJY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796592340;
+	s=arc-20220608; t=1796592909;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
-	b=v+vX5gIJGen6tB1cB83S87AwK7EgrjQWiowvfAhZidHYZylW7bkjVHWAn9ZfkBCt6yDmS9
-	BBFWnZ+oTI3C9nqonw13qaMFVkbohr72rmy29B7NnzF0G0R4vxCDK4CwkgmWS4GS8C6N2R
-	D2Nwcf1f6KvtvSrPyr82Q3jldBdSHz0=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Tz/pxdF6f02ovOa73BaYYCRLeD9BZ0tloHvPQYWNUK0=;
+	b=N47d94U615jicYMGiQKbejfrD8wumVRoOSnx1eFy0fHgXtgA0pwNX4Cgcib7bJ9N/JhDDS
+	7jvvCYJs7ihdmP6VxKBDIk0Jl+hbOm0dTfwnBR8FCQXqZAGlKGFAjgddmQ54P9yYm0w/2e
+	HG8nurnXRnei5ZJNS3Pd2xgtqGZludM=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b="Y/hqysQl";
-	dmarc=none;
-	spf=pass (imf10.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 46D2443DC7;
-	Sun,  6 Dec 2026 21:25:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6E81F0092B;
-	Sun,  6 Dec 2026 21:25:38 +0000 (UTC)
+	imf09.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=q9KUG9zB;
+	spf=pass (imf09.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.133 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: by mail-yx2-f5.google.com with SMTP id 00721157ae682-8b4c97d6130so6699147b3.1
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 13:35:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796592339;
-	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y/hqysQlalwh6ED8EeceQvd6aybBSR1okQ0T5uoSF0bkeNAr4QsXbBkNPbrkQpv9l
-	 EM6yvsEU3uy86ci4XrFqzzDXnk9fC/3OPppUXMVV/+qZaHu5r6pylyD1r7Pb/69561
-	 4OHzqCTsZWbuJ0buPQM1tcf2oJyoap5Z/ALh2Zyk=
-Date: Sun, 6 Dec 2026 13:25:38 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Cc: "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes
- <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
- <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
- <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
- <mhocko@suse.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, ts930@dgu.ac.kr, alx@kernel.org,
- linux-api@vger.kernel.org, linux-man@vger.kernel.org
-Subject: Re: [PATCH RESEND 0/3] mm/mlock: make zero length requests a no-op
- and reject wrapping ranges
-Message-Id: <20261206132538.f1ff239bcab8e3350ac358e0@linux-foundation.org>
-In-Reply-To: <20261102074412.189554-1-azpijr@gmail.com>
-References: <20261102074412.189554-1-azpijr@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=chrisdown.name; s=google; t=1796592908; x=1797197708; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Tz/pxdF6f02ovOa73BaYYCRLeD9BZ0tloHvPQYWNUK0=;
+        b=q9KUG9zBwK6oNiHvEYWD0highwmALL27yK12DX3SQ+jODuyn0MNGigUpjkeLDyStOH
+         x2H7cDSvH/zA8ICrs28CVs9CPrNEYUqX2d9icv2gtwhJdzAJs3RbbF9ULBxpxjDgFKk9
+         FVtgoKdd0oyGq+5Ug6K2rlQgdGMampw35B9L4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796592908; x=1797197708;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Tz/pxdF6f02ovOa73BaYYCRLeD9BZ0tloHvPQYWNUK0=;
+        b=IpxlyagYZr7AIxk3Ro14p9j7wpNcwJqGG+/GCj0Fvg8+Oy7t9j+pDXatOi9h0L/F02
+         jIdWETNsoCVThrpXRY8YQu4URRXbNOmqYqXBU9LH5RTbbQ9+83eSSdUdiie/MQ3WZu2X
+         YNpLBNzT7sN1kzw/yhUeMhHKyEkhgrd5ykP1H1A1aBSOSQnUyZXYCYl8XLCtIz/TrlFb
+         oNpJSEyIATqQTma0AHDIBC7i33Qw10Dfuaq1MnsepALXfhjOFW/X3dnCwNsHmKUn33/B
+         2IT2BAWIMiqkxyQZ6ccRqN7H9XxDwvE8in5XqIKZDPmbGz7oNh14WQA8FMBEgknHNieK
+         GPFQ==
+X-Forwarded-Encrypted: i=1; AL+hErG7aDrGZmX21WCoo0OLVjafGhCKbgjCidX9dnskSdso3Pzr8flRLuZo0VNQeNaWmVlU6cS5DXyuhA==@kvack.org
+X-Gm-Message-State: AB4q+uEXANc+C42cL44J+xfh4GUs1n6WplpBNPsfbz3uUlYQSKan9HJ2
+	ZwtgiR7v16cfP1EFgueM8kJM7w7+RO5Hoed173kHdccnjjuEWojmFlQ+TGeCr65wFT8=
+X-Gm-Gg: AZFdTZcClgNkV7/wNQJ3LIE0+yrG++jJtPtuF8sCgrWEygk7rGvPLxCqPtKv40GJHFU
+	daT8zRGnb7HOiaD+BhM9YuaEq3NF0djgItLBU3REePopMrMWrPR/jBVz8CS7tCRjIzaVa9RwcUa
+	UB4Cfh99+Xk0pPmiVKZqoIafqB8KaJgPdirwJVM1qii4mPXLZTSZKU1mlGD/hb0OuEHFAPpGf3k
+	salQzQQPs3QWlkM3P2dCsTcZyQg/ODLK7y6XfxAlvPOcf6nd77Ynl5B1spF61wCmBIrK/b8/1tW
+	HuBpyVlv8nHIWpgkMTO8tT8NcCaaIQBYUiRl4cPHT7hJ0fRPriRw/DEgzhpSvHXiYknrkvWdcBb
+	LZoPrMAHthcjy7DBvppG8WJFhfdU4bFk6JJkhkW7eW8WWvoVIIQgJHb/dMTjAm/YsgeVI+4F2Up
+	HaE83mMwZTg+u1O2nR1rWYk8V9FAssByM/NiWWNTmDM3gcFXJ3saytasEITfzjAdW7Yk1m5QtSV
+	GmYO/nRvgLFroqDiHDnCYN2peumGG8o6sXcKSzW8NnoxfdVJbuJN/MtH6dlt31araYsyhQvMj8C
+	qUGwymeoAmVOyS7aDYkQoG+yHYpRAus7P6kAsUA2yWlt06jyPXXpSvVYiWJk+ZmL5SAUY1yCf2U
+	k8zHgIio+kG3Go2bo1g9YN6iNO19MxypWdp2kb95T8ocE/4YjIYR4/oxwY/fSQmNiBMUSCISRkE
+	5XIRJa5Yyctg/FQ4jyOy35DgGGsB/VCAsRLWjrWemyzbNZLohuwypxZi2yqV9hxsjX4LI5ku0Qd
+	gkAs3TePv2bhUw8e1hQgB8=
+X-Received: by 2002:a05:690c:c:b0:8b5:6b8d:13fa with SMTP id 00721157ae682-8b660dc6a7fmr27520487b3.63.1796592907679;
+        Sun, 06 Dec 2026 13:35:07 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6f6990b16sm21009807b3.35.2026.12.06.13.35.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 13:35:06 -0800 (PST)
+Date: Sun, 06 Dec 2026 13:35:03 -0800
+Message-ID: <cover.1796592593.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [RFC PATCH 0/3] kho: exclude hugetlb_cma areas from bootmem size
+	calculation
+To: Mike Rapoport <rppt@kernel.org>,
+    Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>,
+    "Liam R. Howlett" <liam@infradead.org>,
+    Vlastimil Babka <vbabka@kernel.org>,
+    Michal Hocko <mhocko@suse.com>,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    Pasha Tatashin <pasha.tatashin@soleen.com>,
+    Pratyush Yadav <pratyush@kernel.org>,
+    Alexander Graf <graf@amazon.com>,
+    kexec@lists.infradead.org,
+    Muchun Song <muchun.song@linux.dev>,
+    Oscar Salvador <osalvador@suse.de>,
+    Frank van der Linden <fvdl@google.com>,
+    Tarun Sahu <tarunsahu@google.com>,
+    Samiullah Khawaja <skhawaja@google.com>,
+    Suseendran Bhaskaran <suseendranb@google.com>,
+    Changyuan Lyu <changyuanl@google.com>,
+    kernel-team@meta.com
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 9srdy3uwf99otmxqpe134p4wqmtnxfof
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Stat-Signature: 5d3cd7bj17y5p4ppj3qady8esk8tdmxe
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 68A5AC0019
-X-HE-Tag: 1796592340-189739
-X-HE-Meta: U2FsdGVkX18mCgU+6reCUpjAk+j3mlAMF6WWYsjr4HRg4jMoKVwBX2LD4IA7Aooy+BMlUapGYk6xnf5/14lNInOIfH5BdoCRMIuT9lNuuCg/s85uTllotf5wyPCO8t27iULls+WgCLE/YdnU41kJxoqzJGFOlFtyy/lvK8dMzJfOtbdPJE6la8FzHp32dvekJcgq8BWHSj0w6eSnpbopfoBHpOk8/KjTEMPzeGf72XRZIpEGD3SI7iaAay/7bVp8bk1O9T7peZAix1rev7+Ig96JPKquT9BvlwoTGIINY4iUnlBZQvCzpy5ViDm2YHsR22toFayEqAqrlVrQzzxBRXvWF44+bOnvjsfch5HdwaVZCwGXgThqAOQ50pqUfBtMWmkNQ/yhscvW0ntNHh7r0ptxewF0SkDAPX9+SYBVnYLBcLCkFthHBJ7M2t6xHhe7oHKsCWFnPzRUktmt6UyElxiqD1Mx+EYHnAkDFYpy2bD2I8vYM0eEhawmDN6RYpg0eqK5GX8jXY1/NNCttjdrIWXNJyi4rkBTG8+65/7+cWNj0UcibSmkvuLCKgaFmY1qZZeEuQRu0exElRbZgqzqarfpRfy3Hs6DB+cdkhqaQnk4OJ7FeVDG5w6WT03q3HOTMpWslVmyjI80mdJpQ0VRWsf7dz0axh4p2V0drKM0/WYCSTlLb9mc3Kmt6RfMz+ikDVDsc8KBsV+PX5rGrTdBGQ0vsOwD87OVIe1UdEuEe/PJ9sCj6U1cGsQjwzC9b3jM6rYv8qY7732mGtank9cGFLcGbBSdm+DcKfx1SS9DrsPrx4VUSt3CtRjoSvAT29eFR5Fi2MtiTfI6GKeHbMu3CL2Q2yFKvzyQcdCvpPqgSUkgWCq8XXXonA4RV98GyG0sZ5Tr/ioLXI+0B5Y0sd8timbl/KOU3WpK84sFqEYJvI2ViL4Lw7qRc6a7IjYiPuYYduyHzaGKqmledWDxq14
- NhLTetTh
- S9qhYm60PjjU10hWFp48wFixacYaRpAG5YXYOtq8YO7AOFyDjI4Tm+Q1+qluSZi1k52T+6MMXazgEtG9hr5fFYGV1UKb6p2SgvkTrOLPRLuBnj0VTIqr94cfGIiJixHGmW6EblqOCEq/9apPKujdmL9dUAOJuEH6iKkccnhLWOMz/Ck/AWcx+Fv4UFTUuSRhNFYD+S1tXS8YuiN9YnR2vnBAijLenINIoGCYBm4aDm2VaV+XranW1KbNRNjtCpKhpO53vq5gbvQ9ZWT5qES/o6OGAX3rcK8e3XLZz5R6qA+j+HIM/ROVOLdp7Sp4dRKfi3XfPvFrIiN3JAs5WKsqYRwz1PwBwQHyh6idhzrCmGwHdgUiqgm8GFBlF16wC0TraOuiqZRDdwR8VIl2FMVnrdNu+QJSXPH0asK4CXd4E2um7YVGIqbVY3MU6qIGwrZ/GTgV4PLcJ5FgZVjXU75gVNgIsA4ntFn2Hh6m+d1qGzPN+bB8+Sm4zG4d9A2EGmhK29iV1tlMPwx9SWu0l5yVL6jNf1DaDz+1xe9U89Y/5gUWmCMKGkaGKh5BA8awG9EWWU81HdWUpiN9xkaI+R19UBzUIL5XaG6In22aUZl04VGWYXrzMxSq3be2JJWC0gxfU6fLptrMSg9uWqB0zEKpy2P6zbTg5szcbttIyOZd5qINW404lRnMreqEQoQ==
+X-Rspamd-Queue-Id: DEC3B140003
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796592908-593655
+X-HE-Meta: U2FsdGVkX19rKkzyonntqmygCgP/Anf1wPcUFTvKDJYIYx4bmyljvuCXLjuSFIO5z8tyZUkGJ4DArSHAyfEc32fNWvrdLxhB3aSpsXYsh4shkXP/AX3YshaQlki6lu8qD857zrAfbtskAQrja96Q/wgHnaIevg6MTWQjmmvDx+Xpf67KI5VVDX9/pwNJUnKwG3nkOGrJTvs6ftNwIwhjLfgSgnvNtRfMwjnDCaMsSVaf+2lgO+mmww8eVgz8fY9PxOMKXslhu8KhR67w6u6QY1Otz26gchn7+YEnhFaZhQieoSKhsQt3rrzoW7pf7PEt9YDecw81Fzo1AmS3K/r53mVJnWi0LT9L00BW36zZrM4g+1/IEs1jolTcVOXYblhDWBCAz03ORV5u2AHq5N6iWaqtd9VIBIYJJvPtmDvCzuAvptSUseOGx+Vmwh3k+O3vCSGZ56NGUyuo4UgWpoRLk1LpsZyEqtHBZfE3poL5nTDSYXi/bdG9Tf0DSj6SOZmZsiiDusF4JOvNa6DgLR5CZDkEdzHLorzd/yoIGJcnaLUCKxlQOeozbMTe59ngPW+n8t8znT2r+//yF8USWPuUeuD2vEjzsR4bCbiSMH0cvnyn2EokI+gzn5vZRH4aIskpU5Ftrgzlj9Q/EXnsthAqMFEa+BOIYmNnM/m2rOxdLpcHtDVDecV8HaA+Na5HSqDop7zjIP2NgbNeL3v0LWnFvDXcDqZnssCxT/naVqBW4vok9ZzXaTRoArhlA62CMFnEgSy4K0DYr0RnbNZ9KQXHTDxqXCyYF1IuCR0CqE8tHZKtuQ0v9D9T2+f5UoSx6puwfUBXNUPpVtn6M0rL9+evw93mjN7QDIgFUXzJ23niaIFRR4EjgpF6v/jA1LTho8OadZYR8ub+A4roPD8ziSrtPvolDFprhZ4IPZCBKbKDl0V3H20rRu574vtL1s4mYB4z75INALylIiSoQNf+pCk
+ phkBWdF3
+ 9PLlKtt7/5iaXgFaVqTwI7FHYVSTzLMfRSWUxRJafRyTq6pGGavDcKtObb3f4W9YO7y3redKG+UTm53839cNShvTvso5JalBqnGBsUWtNGQyJCDuNq7x/+NS6EdNbPGJLUMfVY6mDj/trq24vp8sn7CZKI6rAqzPCB/wa+P8nDzd3Wzgh1X0TDTzXUV85yNXF34eJ4PM/7+wsHT+x3lTYu3pQBnLP6byOKprtI6nlEIzBgo+n9AMVuawmjj97WLFNpQ8TbGuWrtmUbhFzjBvWgNvPfidLJ2tnG70karXfaU2r9Hqw3+AMFf45gv5phwL87kTW4+dl8aF3MAKmPu1wP7HaOhkx9ECJRCBmO0j3TGMGyaYubj6iN3p+n44nB5D8LtVPH9qqN64r6fDwkHeAcf8aXmcoERow6VAhKOEN7a4kCoEFUWolPsyAUxmWa6G1jibxslv8Y/kOCELJWS6qxKdj/9eneql4Nvv2DqS2cW0T5jTYJeFgmi5KO1MU6+qxMjAszQsEYzIBDqMvFAuH62EOPhIvtqzL8IIMcOkkEJepMqBQnX4NHBy21p+8g2oKe5KVlma0fLlAvhZZLC3oz+Olwp15gyZDpT4pZ0YcikewQx380i6HubwLGRPDCoHDuAfzbPtfLx1USv4KgGi810qQmpA/6Kd1Dcv8QbYu6hJxMWaTVKTAhqn+OMmstUQXWHpNcrSs2EyBYZdIjbnCuq5jvNWrP0r8j+brk5CIzud1QYM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,256 +138,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon,  2 Nov 2026 08:43:58 +0100 "Jose A. Perez de Azpillaga" <azpijr@gmail.com> wrote:
+(Suseendran, if you'd prefer not to be credited for patch 1 or would like
+to resend it yourself, please let me know.)
 
-> Follow-up to Park Tae-sun's patch [1], which was dropped. David asked
-> which of the cases it raised can actually be triggered, and for selftests
-> that show them. Two can.
-> 
-> Patch 1 makes a zero length mlock()/munlock() a no-op before the address
-> is rounded. Today mlock(addr + 5, 0) locks a page and munlock(addr + 5, 0)
-> unlocks one.
-> 
-> Patch 2 rejects ranges where start + len overflows, or where the end
-> overflows when rounded to a page. Today these get a silent success, act
-> on a single page, or get -ENOMEM/-EINVAL depending on CAP_IPC_LOCK.
-> 
-> Patch 3 adds both cases to mlock2-tests.
-> 
-> I could not find the commit that introduced either behaviour in the git
-> history. Both are already present in the earliest history I could find,
-> so they may predate the imported git history. There is therefore no
-> commit to use for a Fixes tag. I have not added Cc: stable since these
-> changes intentionally alter UAPI-visible behaviour.
-> 
-> The mlock-random-test failure CI reported on [1] came from that patch,
-> not the test: it assigned 0 to do_mlock()'s error, which has to stay
-> -ENOMEM for the over-limit case, so mlock() over RLIMIT_MEMLOCK without
-> CAP_IPC_LOCK returned 0 without locking anything. With [1] applied the
-> test fails 40 runs out of 40; with error set back to -ENOMEM after the
-> check_mlock_range() call it passes all 40, as it does with this series.
+KHO sizes bootmem from what the kernel has allocated from memblock.
+Importantly right now hugetlb_cma areas count towards that. With "kho: fix
+bootmem sizing" from linux-next, every GiB of hugetlb_cma adds 2 GiB of
+bootmem, which can only be used for movable allocations. In Meta production
+the hosts we want KHO on all boot with hugetlb_cma=6G or more, and on such
+hosts that is about 12 GiB of bootmem.
 
-Thanks.  A/B tested and all looks good.
+Boot time HugeTLB pages has had similar issues until fdd843f2be1a ("kho:
+exclude hugetlb memory from scratch size calculation"), and this does
+materially the same for hugetlb_cma. Patch 2 adds
+memblock_phys_alloc_hugetlb(), which takes an alignment and a range and
+returns a physical address, with memblock_alloc_hugetlb() as a wrapper
+around it. Patch 3 makes CMA allocate the hugetlb_cma area with it. KHO
+already subtracts such memory, so the end result is that the next kernel's
+area stays out of bootmem.
 
-: Before the series, unaligned zero-length mlock() and mlock2() locked a
-: page, zero-length munlock() unlocked one, and wrapping ranges could
-: succeed or affect a page.  With the series applied, zero-length calls
-: left VmLck unchanged and wrapping ranges returned EINVAL without
-: changing VmLck.  The native mlock2-tests passed 31/31.  Additional
-: checks of page boundaries, RLIMIT_MEMLOCK, privileges, overlapping
-: mappings, concurrent unmap and replacement, and the new overflow error
-: paths found no kernel warning or incorrect locked-page accounting.
+Patch 1 is a partial extraction of Suseendran's patch [0] which is needed
+by the rest of the series. It is needed because, after a KHO kexec, the
+multi-range fallback can build the area over preserved memory, and with
+patch 3 more next kernels get to that fallback. The 4G part of his patch
+was fixed separately in mm-new [1].
 
-I'll append the fixup which we dicussed.
+This is based on mm-new for "mm/cma: simplify
+cma_declare_contiguous_multi()". The numbers in patch 3 are with the
+liveupdate tree's next branch merged in, since they need "kho: fix bootmem
+sizing".
 
-Below that is a fix for another 32-on-64 compat thing I hit.  Please
-check.
+[0]: https://lore.kernel.org/r/20261202001946.1226273-2-suseendranb@google.com
+[1]: https://lore.kernel.org/r/20261202113910.1412130-1-rppt@kernel.org
 
-Seems that 5 or 6 selftests are needing to find out "am I a compat
-process".  And a few more should do this but forgot.  So a general
-selftest-wide is_compat_task() is needed.  This one which uses
-/sys/kernel/address_bits seems a pretty good way of doing that.
+Chris Down (2):
+  memblock: add memblock_phys_alloc_hugetlb()
+  mm/cma: keep hugetlb_cma areas out of KHO bootmem
+
+Suseendran Bhaskaran (1):
+  mm/cma: honour memblock flags in multi-range search
+
+ include/linux/memblock.h |  4 +++
+ mm/cma.c                 | 57 +++++++++++++++++++++++-------
+ mm/memblock.c            | 75 +++++++++++++++++++++++++++++-----------
+ mm/mm_init.h             |  2 ++
+ 4 files changed, 105 insertions(+), 33 deletions(-)
 
 
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests-mm-test-mlock-and-munlock-range-normalisation-fix
-Date: Wed, 25 Nov 2026 13:05:16 -0800
-
-ULONG_MAX has the test binary's width. A 32-bit
-binary on a 64-bit kernel passes 0xffffffff, which does not overflow
-the kernel's arithmetic. Requiring EINVAL can therefore fail on a
-correct kernel.
-
-Require the calls to fail on a 32-bit binary, while retaining the EINVAL
-check on a 64-bit binary.  The mlock tests continue to check that the
-failed calls did not change VmLck.
-
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-
- tools/testing/selftests/mm/mlock2-tests.c |   19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
---- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-test-mlock-and-munlock-range-normalisation-fix
-+++ a/tools/testing/selftests/mm/mlock2-tests.c
-@@ -286,6 +286,13 @@ static void test_munlock_zero_length(voi
- 	munmap(map, 2 * page_size);
- }
- 
-+/* A 32-bit request may not wrap in a 64-bit kernel. */
-+static bool overflow_rejected(int ret)
-+{
-+	return ret == -1 &&
-+		(sizeof(unsigned long) == 4 || errno == EINVAL);
-+}
-+
- static void test_mlock_length_wrap(void)
- {
- 	unsigned long page_size = getpagesize();
-@@ -301,7 +308,7 @@ static void test_mlock_length_wrap(void)
- 	vmlck_before = get_vmlck();
- 	errno = 0;
- 	ret = mlock(map, ULONG_MAX);
--	ksft_test_result(ret == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(ret),
- 			 "%s: mlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
-@@ -313,7 +320,7 @@ static void test_mlock_length_wrap(void)
- 	vmlck_before = get_vmlck();
- 	errno = 0;
- 	ret = mlock(map + 5, ULONG_MAX);
--	ksft_test_result(ret == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(ret),
- 			 "%s: unaligned mlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
-@@ -345,7 +352,7 @@ static void test_mlock_addr_overflow(voi
- 	vmlck_before = get_vmlck();
- 	errno = 0;
- 	ret = mlock(map, len);
--	ksft_test_result(ret == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(ret),
- 			 "%s: mlock() with an overflowing addr + len is rejected\n",
- 			 __func__);
- 
-@@ -369,18 +376,18 @@ static void test_munlock_range_overflow(
- 		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
- 
- 	errno = 0;
--	ksft_test_result(munlock(map, ULONG_MAX) == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(munlock(map, ULONG_MAX)),
- 			 "%s: munlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
- 	errno = 0;
--	ksft_test_result(munlock(map + 5, ULONG_MAX) == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(munlock(map + 5, ULONG_MAX)),
- 			 "%s: unaligned munlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
- 	len = (size_t)(0UL - (unsigned long)map);
- 	errno = 0;
--	ksft_test_result(munlock(map, len) == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(munlock(map, len)),
- 			 "%s: munlock() with an overflowing addr + len is rejected\n",
- 			 __func__);
- 
-_
-
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/mm/mlock2-tests: skip overflow tests in 32-on-64 compat mode
-Date: Wed, 25 Nov 2026 13:05:16 -0800
-
-The range overflow tests fail on a correct 64-bit kernel when mlock2-tests
-is built as a 32-bit program.  The largest length which such a program can
-pass is 0xffffffff, and that does not wrap in a 64-bit kernel.  The kernel
-sees an ordinary 4GB request and returns -ENOMEM.  With CAP_IPC_LOCK,
-mlock() first locks every mapping from the address up to the first hole,
-so VmLck changes as well.
-
-A 32-bit program cannot pass a 64-bit kernel a range which wraps, so there
-is nothing to test.  Report the nine range overflow results as skipped.
-
-/sys/kernel/address_bits has the kernel's address size in bits so use
-that.
-
-A 64-bit program, and a 32-bit program on a 32-bit kernel, must still get
--EINVAL and an unchanged VmLck.
-
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Alejandro Colomar <alx@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Park Tae-sun <ts930@dgu.ac.kr>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-
- tools/testing/selftests/mm/mlock2-tests.c |   43 ++++++++++++++++++++
- 1 file changed, 43 insertions(+)
-
---- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode
-+++ a/tools/testing/selftests/mm/mlock2-tests.c
-@@ -293,6 +293,40 @@ static bool overflow_rejected(int ret)
- 		(sizeof(unsigned long) == 4 || errno == EINVAL);
- }
- 
-+/*
-+ * Return true for a 32-bit program on a 64-bit kernel.
-+ * /sys/kernel/address_bits is the size of a kernel pointer in bits.
-+ */
-+static bool is_compat_task(void)
-+{
-+	unsigned int bits = 0;
-+	FILE *file;
-+
-+	file = fopen("/sys/kernel/address_bits", "r");
-+	if (file) {
-+		if (fscanf(file, "%u", &bits) != 1)
-+			bits = 0;
-+		fclose(file);
-+	}
-+
-+	return bits > 8 * sizeof(long);
-+}
-+
-+/*
-+ * A 32-bit program cannot pass a 64-bit kernel a range which wraps.
-+ * In that case report the test's results as skipped and return true.
-+ */
-+static bool skip_overflow_test(const char *test, int nr_results)
-+{
-+	if (!is_compat_task())
-+		return false;
-+
-+	while (nr_results--)
-+		ksft_test_result_skip("%s: 32-bit program on a 64-bit kernel\n", test);
-+
-+	return true;
-+}
-+
- static void test_mlock_length_wrap(void)
- {
- 	unsigned long page_size = getpagesize();
-@@ -300,6 +334,9 @@ static void test_mlock_length_wrap(void)
- 	char *map;
- 	int ret;
- 
-+	if (skip_overflow_test(__func__, 4))
-+		return;
-+
- 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
- 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
- 	if (map == MAP_FAILED)
-@@ -340,6 +377,9 @@ static void test_mlock_addr_overflow(voi
- 	char *map;
- 	int ret;
- 
-+	if (skip_overflow_test(__func__, 2))
-+		return;
-+
- 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
- 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
- 	if (map == MAP_FAILED)
-@@ -370,6 +410,9 @@ static void test_munlock_range_overflow(
- 	size_t len;
- 	char *map;
- 
-+	if (skip_overflow_test(__func__, 3))
-+		return;
-+
- 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
- 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
- 	if (map == MAP_FAILED)
-_
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+-- 
+2.56.1
 
 
