@@ -1,93 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69303606A31F
-	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 18:12:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32D24606A31F
+	for <linux-mm@archiver.kernel.org>; Sun,  6 Dec 2026 18:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKn+Oxco
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aau4i003
 Received: by kanga.kvack.org (Postfix)
-	id 783B96B05B4; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
+	id C658D6B05B5; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 734BD6B05B5; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
+	id C169D6B05B6; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 64AAD6B05B6; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
+	id B2C486B05B7; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 473866B05B4
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 8642A6B05B5
 	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 13:12:27 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C28561A03E1
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id AD6521401A7
 	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 18:12:26 +0000 (UTC)
-X-FDA: 85514353092.14.F783F07
+X-FDA: 85514353092.02.F3A223B
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 353C7C000D
+	by imf23.hostedemail.com (Postfix) with ESMTP id 31484140009
 	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 18:12:25 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fKn+Oxco;
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Aau4i003;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1796580745;
-	b=J2HKEc8VWhHiivWJ05d4pqOqdH2im1JdiiXUiI0hRLHvplBL/WNQpOVVHOoeB9fvX8k8rm
-	J2RHhousqT/W6fWUE1hqatyQ7A6f7uqwGELyb/j6Niif1mTbBX1pnIdaXZ7qVMNQmypVgY
-	1tC9/8WKXRVorV6GuWXSCjWZNvsjCzE=
+	b=Aou/pdnFnMlrDKwC113thudMLlGEFg2XELkgt2G21q7Qmdn7eFfrnyEWAhRlkHgD9wH3tP
+	WRA6bJf+n+ZEkeUAdePYoTt6vdkTEpZwDibkDrvTIXYa157disdm5EPVKioPz46uAZYwZK
+	bcZSc76lV+ROhz/YNcOFWtXXXhd2lqw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796580745;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MC4LFPGQy6He8MzC/pioiuorWb9K/nEX/P66tPEW0Qg=;
-	b=Z8xdlt4gOSbX2WKn+DIGcJChpzhR/17zSEOesk6roA/W7qiAFtQEwq98PcGqQCO7duHWo2
-	aljRcSnDwhaa2S5wpcRRosUdKxrfQN1WvtZs5CWGT0kwgAvk/lRTJFPMD4Hjv5OdGev3GD
-	4hC9Wlhll3mK9X09UPmQ9O7eNsjly3A=
+	 in-reply-to:references:dkim-signature;
+	bh=B3QOHfy999znOhUbWQrezG5j2J9oMze+YkHYQp5dhbk=;
+	b=Wp9mFxsZo48AIZ68NYuol4vFME21kCx5nOzPzZnIzRdLAG42l8tTSNfHV0CPDiBWN74dfP
+	IO/3dbFtwYprwfWP8TGgFPoLEzrvk65j/s9uK/BVFHgbG/qSiB++P9DeI1qtGgeHmGrT06
+	nhHv04QRshCHnXuuNY9fA7TYwiK/Luk=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fKn+Oxco;
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Aau4i003;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 50E3060EE9;
-	Sun,  6 Dec 2026 18:12:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEDE61F00A10;
+	by tor.source.kernel.org (Postfix) with ESMTP id EE3B660E18;
+	Sun,  6 Dec 2026 18:12:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604201F0092B;
 	Sun,  6 Dec 2026 18:12:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796580744;
-	bh=MC4LFPGQy6He8MzC/pioiuorWb9K/nEX/P66tPEW0Qg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fKn+OxcoRZWTXYVOVEPzt+PkTmi87WaplscLr/fdCAOiASLmGPq/vDBy9Ezowdl5f
-	 ZlEFTUTGRtq/vWagcKUnrAzT0dcHN1lpbpFg2LLYVE9FVTuP/wmti9iD2sW+42Db3k
-	 p7DK0xM1yuMixjRbJPIlxz76nuNYHGig76BeQb4NqXw5SBvKTRHJjSnnhCA6WqlXUD
-	 XIFoBKaompposxSLuwdXev7Dt81e3DMZUZ9mmu6gak6XvwqROB0gWNlco3Gldy/h4P
-	 KaUm41c1+C4eJWRZ9jCj9Q/x231as17JLao+pkxe7WXFGnR86jPGjoQRp3Ni3IuYte
-	 hbvmynU/ugcQw==
+	s=k20260515; t=1796580743;
+	bh=B3QOHfy999znOhUbWQrezG5j2J9oMze+YkHYQp5dhbk=;
+	h=From:To:Cc:Subject:Date;
+	b=Aau4i003ptEEGHuIgq/0OWdNH8ovyWlneUyijMLTpnOVFX3kOzsxFklwttQDDf6qw
+	 HLu3ZFPK5zjgVNKSDze1NyjWUe36bnfsBu8gycZkahk9l3ohVaJZ4rCc8P/JSjfs0r
+	 usiYr20O9Hlm8+eJK2CHvVuV/U3nEZPL+6QOCed914I9yY1CHOj3BHEPJZFNuMpVA7
+	 u2A9FKe721RkmRPSr1BYER/PecR906qptgSFyoyn5cURIxKJQmd+7INE7NXisffh34
+	 T11dKUkXAEOhJUCmBzgu1rkFvj/IvEQEBC7RXQQzaVIcgDanh7SsdsedCqe19feMVO
+	 6iuUbk/i2ZolA==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Aveline Noir <jm5905938@gmail.com>,
-	SJ Park <sj@kernel.org>,
+Cc: SJ Park <sj@kernel.org>,
+	Aveline Noir <jm5905938@gmail.com>,
+	Enze Li <lienze@kylinos.cn>,
+	Lian Wang <lianux.mm@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH 1/3] mm/damon/core: preserve deadlines when tuned intervals are unchanged
-Date: Sun,  6 Dec 2026 10:12:12 -0800
-Message-ID: <20261206181216.85373-2-sj@kernel.org>
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH 0/3] mm/damon: fixup intervals auto-tune and selftests
+Date: Sun,  6 Dec 2026 10:12:11 -0800
+Message-ID: <20261206181216.85373-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206181216.85373-1-sj@kernel.org>
-References: <20261206181216.85373-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 31484140009
+X-Stat-Signature: doz3rii7yupic91nezzjyx6ioacjzx77
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 353C7C000D
-X-Stat-Signature: ithow76n8ugarbgo7j965rg68y9coti8
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796580745-55299
-X-HE-Meta: U2FsdGVkX18qERVC4c7Iw6yzyaUsBV51MaYVnlMXKH/faXmV4zgMkayi9cwXkUpBYcjlWomClGRHpYSVz/nt66FWdOkOJbHutQUSZVa09JXa1x4342ApkIRtL2l7vyYe8EX9x4AJhDChFNMeGE0QsB5vgTTsjT2VO80D3k27Hvzw3d0zCvFAjIHbo322PZaIh3+TRfb86RNnORhJDAebcA3Pa5qg4JLGiBGRsdV/Utw3z/z5Py0wSTK7d+DvWT4Bc30ftl722bZPiZDm4ldRKxx89quGsMVga0ABglPkt0zmjRTUh2ZNQmszQwNm/0uxS8f9cRpbHnesUQ8+IavvWfUydiEPk5MKKYRU87J2lunAv411uoXrBWs7cGiS+D2Y0M/m/oct9IDiflBZhXeYkHyfbX1Wdp4lb/AUfjh8Us7lIjDeVmYe1uDWEiNNlP6eUcRNuRjssNWyV7+22LObhiQnjOnOuD6s28CVHcN+RwVU9xZ5wsBUTw5cA/K4X0DucqN1bfTs8XzrVMtdqH6QM3Y/ObgNpas4yPwdV9D1KCvr7gD/fasJ5CD7MbZzcPqPvbrlTuaQCJvjElJYgYU4tTOp+FNsiyU2KPwYO2tOSp1XIcmunfUbJcmGqCGXjxhgKD7YpS3USpFFD6UtKRJdqtpmBK/GUGh+ViUgVrWryQAf2NoiND4f0UmqAhm7RGz6ImhhF9quPDwsJiNnvZ+iZRCncvmK/cWZJEVrb+9SSSWRJ1D8/YBqDvgxwKfUcZMIFF2MflCPPWybwhcF1h5saXunxIB1kktR0b+38b1fCrGFspYp/NJKENolXf+ywRBgevZfX37seyf5nTBDmSHfjNb7g/Y1McIKsLGYqqkcER+d0CKdLVbiOZtSI7/231lxs5uykOiUXp1+dIkezMuH+a+0i/ukriQizCpNj4jPqX9NT4EiM4e0F+dGzlAlsZsbm5Bw8ciizVPN/iVf5hg
- RN/i4mVo
- xynu5dP3Fi2rM288xu/QRwkSBeOftjIg6cqp/1xWkF3VaWsXunNrEQ+Hm0aM/CDebQrzqmfEbN2vcuTNW1lpon+GdrOrsBqUAAK2Oa4jFhCpo3z9EQA7+/7kLeW7bQihH+hksk6wCovBMenuS96Scz+uxgFMbWaTGAkT5x5BXHkZos9ipslQ1n3yVbVm2vZob/+MX0f7ajpmSs+7B247xWG0cgsDfW/V87d8rH5OAO3neiVGj4rOuwPMW1kTwUal31vmjRpL103li/OQsPzQxqofl8lF3gG3uP2sFDMyBY8JHn6b0OV1JiJZftXQXD1sn5UglQcNk19/BZUV9ZwafM+An/D3o3tErKjWBpAXzc2Iv48VilcK6n5bApbVNjEsW0ZAGJrGzfq103nEyyw9vTSj1pyQw4k2QS6+yWoRRGNUKoGOuzZ67cvgwolkFDgOWPAhuO0qT0l2jv1KL+PLUaP8n+2wqi3Q8GVzL
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796580745-311074
+X-HE-Meta: U2FsdGVkX190g29HYEQYx5W430G+8FStcNGqLQYpvFPln0ySgP4cWMtj5z/G4cdE1t+ftbWooWuVg9TbgCRUHwLEyXBMAhU98Yy/HBYvKNsUTZwdkTPRO4OJS8McoPoTtd2RGvrSJMo8XgBlfxit7/8TjryLAr8CjDjlwcvhk063w3NNLJwul8ohkp1q+GMCtamudsnNBPBlcrVeb0PHvNTaIzUIXMQqinzLUlszDvWgEtdS697GgInsyTM8SGHIhELCdCJal2mvjrfEXiZGSNWi8H2dqyYZ4yyQk3DJvkBs4ZPpG6wlVLasMA+kbC52FcA1tjiWEmHVHlmbO16dL2Jk9LH39YgI157+obCn0YOX2AEWow1+pCF6gWq8mWf9JyNh/EKYTFbTVH153K3MQpPMaxJxDRaVtEBlr0SdfIerkcq7Y30nNn392b2EedhhiGa20cAJQ3EXpTMe+RMSJs1iVF8Fuh6tTdWjUsgwi3GZASFQ7ps5PtPRRfIIkbA74JHmrab0DFDJCEHd0Hr7DWKiiC2iRd/a6ah72n60jg6s8q0DFOgXUMn3OkEGX6xL4qxy77+qPyUs97rLzQcIf+vEhjxFsJiG74vKxUg4MkOHFE178BHUWexkpi2gwWHxjh34RATNqCJ7fgffHEKmlJIO+tpPCrkA+FFALT/lFc+gTzxl2wSCQRGp+ApQWXYdXqFP2QEeMrp77Ll1Nx80ip/d8GGQ2Kr32ubIp3MdLArphAj/+bb9pzLB+h5yOcNcJYRoJyT2To5T7U973vwbawGA2fbcUvwSSmGcz8sjDsAl5hqRrDPPZScXCvefv88q42eDJyPg2WwubvvK1HvX1FOgCbKbz5OOMs8cBpE7+Fe9OS03EQYPLeet2DItQv6wJvi8Ha7Aynbo8Okc86+f0twG1/OvGDO3yg25fb5j0xiBoXt5NjECIS+8PsuuFj1ok9+lo0qNfzOTOftReQa
+ 2cT8n2GH
+ lZEShtpxHfgkIToJ0gVN0cCQwyExJqFUZNBIiqzyoVAGLXnq6aMpbmjnN7tNp1eKDmQ6mek/yNGLJj+3vSN+m1AOOMnpaplBLWrVLqUr6kdq2my2KW1U5JaJwae8QhoxRAU/6NMBNcndd+V3FjKpg1e+VC0J0kihx8n/3f6tDxFxnWu6YmVYkn8fLtDpvhv3CEWvfoCgTWjptIOkNe6ajdednGG2j8EOzSXsqh8xMkSocSsBI33SNhnshsmNhBMot6rJewzZGC84OCe08bnSyNlCFGOvqBc8UUo1WwBov5im06po/MyFeskU+TIivHAE+QwEAPkcj/ciBR+IWRbG03s103rmw9tPoKqax60yfE7Xsf/WWQ49i1fqs63aqPE8R3xZr7NE6BYe2pYXOBudvvawQQ+bXS8NzzQm4qYfpP1VxmKAkcmrKJNqYDu37YOTvNrYQTVRiZ7GyL4IoL8VAkyrjRjXo+VXNPJrjHP5PY//MpaFIwiJqnx0GjfimoyV+LoHR1TZQ8uuvKwcnQX0rjCpcWw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,43 +97,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Aveline Noir <jm5905938@gmail.com>
+Avoid unnecessary operation delays from intervals auto-tuning, via
+patch 1 from Aveline Noir.  Fixup selftest typos and make the tests more
+reliable by disabling THP on access pattern generator, via patches 2
+and 3 from Enze Li.
 
-kdamond_tune_intervals() calls damon_set_attrs() even when clamping or
-rounding leaves the sampling and aggregation intervals unchanged. This
-restarts the ops update and DAMOS apply deadlines. Repeated same-value
-tuning can keep deferring longer update and apply intervals.
+This is a batched reposting of separately posted and reviewed patches
+for being merged into the mm.git.  Refer to changelog on each patch for
+changes that were made before this reposting.
 
-Return early when both intervals are unchanged.
+Aveline Noir (1):
+  mm/damon/core: preserve deadlines when tuned intervals are unchanged
 
-Fixes: f04b0fedbe71 ("mm/damon/core: implement intervals auto-tuning")
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
-Reviewed-by: Enze Li <lienze@kylinos.cn>
-Reviewed-by: SJ Park <sj@kernel.org>
-Signed-off-by: SJ Park <sj@kernel.org>
----
-Changes from v1
-- v1: https://lore.kernel.org/20261204-damon-preserve-tuning-deadlines-v1-1-fc3aca86a76f@gmail.com
-- Collect R-b: from Enze and SJ.
-- Rebase to the latest mm-new.
+Enze Li (1):
+  selftests/damon/access_memory: disable THP for deterministic access
+    pattern
 
- mm/damon/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+zhaozhengzhuo (1):
+  selftests/damon/sysfs.sh: fix typos in test messages
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 6dfa31cd2207..cdf3e4eb3b65 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2532,6 +2532,9 @@ static noinline_for_stack void kdamond_tune_intervals(struct damon_ctx *c)
- 	new_attrs.aggr_interval = new_attrs.sample_interval *
- 		c->attrs.aggr_samples;
- 	trace_damon_monitor_intervals_tune(new_attrs.sample_interval);
-+	if (new_attrs.sample_interval == c->attrs.sample_interval &&
-+			new_attrs.aggr_interval == c->attrs.aggr_interval)
-+		return;
- 	damon_set_attrs(c, &new_attrs);
- }
- 
+ mm/damon/core.c                               |  3 +++
+ tools/testing/selftests/damon/access_memory.c |  6 ++++++
+ tools/testing/selftests/damon/sysfs.sh        | 10 +++++-----
+ 3 files changed, 14 insertions(+), 5 deletions(-)
+
+
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
 -- 
 2.47.3
 
