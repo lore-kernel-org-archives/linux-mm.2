@@ -1,93 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB597606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 22:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7D9D606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 22:12:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2vIiFZ0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1YQIu6g
 Received: by kanga.kvack.org (Postfix)
-	id CA8826B05B8; Mon,  7 Dec 2026 17:11:00 -0500 (EST)
+	id D483C6B05BA; Mon,  7 Dec 2026 17:12:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C7FC56B05B9; Mon,  7 Dec 2026 17:11:00 -0500 (EST)
+	id D1F1C6B05BB; Mon,  7 Dec 2026 17:12:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B950E6B05BA; Mon,  7 Dec 2026 17:11:00 -0500 (EST)
+	id C34AE6B05BC; Mon,  7 Dec 2026 17:12:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8A1266B05B8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:11:00 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7BB60A87AD
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:10:58 +0000 (UTC)
-X-FDA: 85518582996.14.311DFBB
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 916A96B05BA
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:12:38 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1BAD81A0A13
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:12:38 +0000 (UTC)
+X-FDA: 85518587196.18.DF8647D
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id B99D7C0016
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:10:56 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G2vIiFZ0;
+	by imf16.hostedemail.com (Postfix) with ESMTP id 5A709180014
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:12:36 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B1YQIu6g;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796681456;
-	b=dMdRotwbmSoAK6Jqj0hEhO7njHHbRL8SD9Y781MRwoGjHRTbvQgPyRPM9s2ZJzw3VkhF31
-	31uvNd4XYKXCUb6linBWbDn+eCNTteaq5VLpxBcWcAaHF9+bMvmk/r+1RnM5fDKZDFXDO4
-	YRCZDZ4u5RLgk1E9kpK/OIF4Fit1ChI=
+	t=1796681556;
+	b=mvKR4fM/SGl7Ub6Hst9rxziAguEE8Tkpkqz8XwYc3ENRe099O5AVAfIrNuvhASUe0hgrm+
+	A8+B63fu9JuASaB6eJPpW31ZIoPm/lALzsTxoi/ggM3+uOIq5EG7T+y2XyzHeDbTeIXhwz
+	XywQqKpffv12Wnezj2gpScp+pyEk2Vs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796681456;
+	s=arc-20220608; t=1796681556;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ViYrKdvk7vrjl/SvyJK1odpSpI+eQ/FYCQ2/S/bp/pQ=;
-	b=A+EKgpgQ1M2cPCmRNZIz8UyRt21XRFwRl6wNKY2cna+Ji6iQ4OBencO2DMw8NFDRgV6Ave
-	eABcWcBFnMyvtxvLYcgJixIfp03HmwyueC+b8rAwlIYh1b1ob4CN5PFECHSnXqEGevccLH
-	C6Nr8Gq9srYk91QnC3E9stEuHwnmtvk=
+	bh=3N8/AxAmSRyhS6KaZMWx5jKoOX/4VYRPb2Jk2GLv2As=;
+	b=nI+Ip6/bLx6mk1SK54ird77uWIlGBz1FNeC3G117uTAaP2ggOjwUE1RdNjDezDgC/jqAZw
+	7wdD1rwyZKEeeEFxeom8erj6Dm5aqGadB2OfLdxE8+bWfp/KFAfa+97cnpyFb3rKSw7C6V
+	KwgKpQpdoE4X41kTcnSD6yECmHV3TDs=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G2vIiFZ0;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B1YQIu6g;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C3F5A41AAE;
-	Mon,  7 Dec 2026 22:10:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23E6B1F00A11;
-	Mon,  7 Dec 2026 22:10:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7F71142AC5;
+	Mon,  7 Dec 2026 22:12:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF8C1F00936;
+	Mon,  7 Dec 2026 22:12:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681455;
-	bh=ViYrKdvk7vrjl/SvyJK1odpSpI+eQ/FYCQ2/S/bp/pQ=;
+	s=k20260515; t=1796681555;
+	bh=3N8/AxAmSRyhS6KaZMWx5jKoOX/4VYRPb2Jk2GLv2As=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G2vIiFZ0/CN8Q8cEgUu/GbOC8NuanRQ1qrFTKnyhqrZWhgFs5hDFJkiFCCZTp+OEW
-	 0HnzLdOSj4zp2eZltpTWxUAYCM5FKeaCY4SotCMqHorbKtm8GiU3Ffml/p2PP0M3KD
-	 SHSkKSCq6C/XhQNVvcc30ZdlnMyiWaXL6JO5V5Jhc1fbgVSGTOUN3pifFJqfRPZk8U
-	 9eNwWEHDG8e+EYd2lxgZp+TKAxp/We4xpSU2GO59heFl1c0GTcXLy89+s8w5YAzGwx
-	 sBEbFa419iLw52tVu7rD1RSjFsEGB/8mDWl9wkgsfN5GsM6sDAwXSU1XniBJXQOe6X
-	 HKQM33Zkq9Z+g==
-Date: Mon, 7 Dec 2026 22:10:53 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, 
-	kasong@tencent.com, shikemeng@huaweicloud.com, nphamcs@gmail.com, 
-	baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, 
-	hannes@cmpxchg.org, chengming.zhou@linux.dev, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
-Message-ID: <axcuvMMSzb7Y8y_-@google.com>
-References: <20261207210723.703678-1-usama.arif@linux.dev>
+	b=B1YQIu6gwE9MLbsyP2SvTSF1sTqppwgVsIMx3K0kG35WUQpYnjtaqGVoeHi6h3DDD
+	 iLYuRpAxoOo/MtmQa745byIYO5jlcG2pFPi0HWUv7nd1yllcDwjL5x5A47IGExW4Y5
+	 HSj4jxGBiJiGVFTEKNWoG+vTSq0e1e/2L1ym3FeMJswSU4ks5r06z+7B21oWzLrmKU
+	 ff50e4KTI2kVIkBHqDz/uCp4ydzXsYNJUIpqCDXRRQN5YLFIUNL8wWEFe0XdweSbFS
+	 otZx0l5AQbKapIhPIqvNu0Z3XOgM/01DTGlW6oBHazyEq0A3s6stMgVfJzfrF10S/r
+	 A3/ZydkE1mm1w==
+Date: Mon, 7 Dec 2026 22:12:33 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-ID: <axctWWujs0DKWQF4@thinkstation>
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207210723.703678-1-usama.arif@linux.dev>
-X-Stat-Signature: kwfxbjx9hkob8ekzt489p1ipf1swznud
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+In-Reply-To: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+X-Stat-Signature: qryjcmbg4xgizb4t1c7oxuyguyn1arky
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: B99D7C0016
-X-HE-Tag: 1796681456-423415
-X-HE-Meta: U2FsdGVkX19YqcBi7gEjPYGHB+yCBIQ/T8PvC1HUcbj22T5wRe5xCyUBqkcG/Nyq1Yp82k78XqawnsuZP6vQ31hiKPo4C8vP143QQW+m7z7YN6CSN+H3kYpC+EqPLB+1Y4j6GsCl6U0brDVliAf4GuPySIT40RdWBOy2lO5N+R3AwVY+qoBsk5UK0l/VN195vbX9JSiv5WkqkjZPyFaKTayidl3aU4yifQShwOuQ8cKIagIh2anD7wg6k62nrHC9qrl0FsPe9nJS4uETj//BRUDl//yPUGqiVX9eXbSq6OqRWY7HSyXxXPQg9204Btq42NdogkdjaU9NMC9dKqvm0ZlkfVD3xRn/U7i8VdqnbErTEUmHoSy2BSha+dMHo3y8WgxzeRwZwgXU0ZpQ/vl2KqrpPKKESSeCvUhSO0B628dlmWxc+gTLPOEBxs1Let2qmuMtpWgxynFCA3DZjZY0BI+yGR8XyiQ5nqFyoS3hwFFyQ2yprGDF7NKW+b5bltsYYYOqK1VcOKZbcyBcF6zUFN7ZZ5h36XerIr0e61BUvZaBvteWDweH7FxwKeqb4tVDGFtnS2x8b1tnhVDZoQvtRad65CUpyyM1QjFF95yhPKzsby/RHiQGkuSpl8K5/Mb9dzhAPxfY8LqI0n2RP12sl2Fp5JhYR0ZAmv3E6IyNhywE0SGBOL/n7hiMems2uiYqobPToAsfjbrBfxFGr+uXQqzoToJbq1oQ9Em5joLfrp9HWikE5zvE4o4qu7Ye4Iw7k3YEteUV7JId0r0h06l6pY2ejnbaqXZpWxNNN+8kkzFukfEDaYrZm2cpycbq92x7pH5Ps3QR9OEcnP4p8wr4ev6gaQNxdi3B1/EVepQyXMjoQ+vhNUNYqLSg5EZK2tfmsiux5wwYovDnEwUChu2oy1E74133yIfsA/f8uxpELlsPvUgyYufb7fNYx50P9yxmECnV4j/VIzd0vaQQX6H
- oIubDppe
- ME8zeaS8Hd20vgOOczxSXL69m6dCk5kdZgSanVm0raD6r7mcjngIn1jEy0hyLmQTFDMEIrP4T6d+us3Mj7V/xSBPB+nI0IQbq/xQQLOZaVis2v4v/Ulx6UD0j+M0KOKCdT7gQvkHg7cJ9f2Gi8HA7tZgnhhSKPvTjgBSZRL6oOQjN2silkTMuoMazxqCnhy8raO/YIlTYzv/zY7KUE/YYYa1S9W3ItjS5lHpW3aJxpObOKeB8Bx/lR9Cvx2bWFId3O9Rqc1b8SmedxDLIWMIC9rUh7O7ub+7ygqV/w7UFR7u7JuObik3wlKEjzBgnpCA/7OW9ZXFcNOXofa5KOrUAPi+E8gAxYuog7/fCkl/ssDLi3TT3XJiCHzJ/zdp96nTTIutFhv0hCtbu/iJ1UIipip1rWwuyuiWTKvlDktO7vPgJCei1scXHHfKAsed9iGJfJQqt+4xNqjXTVm/3yuTYbSstjJxs6xWvnOxGThFQjlkcLI2VHP9BGB+orTPm98C/T0D6gxx3se2xsDg=
+X-Rspamd-Queue-Id: 5A709180014
+X-HE-Tag: 1796681556-195567
+X-HE-Meta: U2FsdGVkX1+C+p48bHw3EQmhBeUIo83yxp9OKNabJj126cIh9OCo8UFa8kJvGepaiT2YT5AhCjpfRqUMKaWbOF9NOIPlAtx+OW2UJKdQY45xBYhqLyYUhF4dmOT6c2KPXIRFgtAL/nqEb2nXuRpAe+2KMgvXpLo80AfekmBFCFlW+Q/Htgm0DJGimDu0WioK95flYBmHQc7r5uRUGh8QMw9lj43qT7ITRjOSfN1hVZz4tWeuulKSIrw7Bie+IbA+UxKWeCmja+NTAte4SX2KB7RU24uAjZ6HWhsrmgEH+vlh44UnRDy488COGl2Zl2KANQgg6mChITybJNK1dYzOojSM5xz1S760FL7Hr38lqNNNmQaFXzZiZkWcUSpOO0v8Rg9yEQvr6xwaaiJhMUZ0eb6ssR30yt/tRxnKwVTeuWAsGiR3Rr5LgdJyP3hyLteplUyms5G/zZNRZ4nnOJ6xZU/KFetLb5rpCxvdFvvgalbTq1jeMhSvoQZaRddIgFj+fG8spXb1NBrRf8wYJPcbim4MsS/5Ein1XcfF+n+WyXJgrM3kq+2hsIW+nCd96Xn0p+I/1MialZy5FpIKqbNli3sk6evYAnLNXA9duLx3jhEiaWdqEKH7X73PPmsfUGb2bTJJJkHDRWOSjZ1NLrflJJQMpTqxLl47Wy4XEIo4Mglbc/1JQH66mk1L3niIo87ElKcdUBTUCN4mzvPBkAyLzae7wrsvnPOCqkgXQdiFG5j70go5wgPh/23lQ2TLP0WxMTO8AY8xdEhNI0URkZlvjZwJIa1mZb8TFWeg5l61Zpi2fNPgPFSE2kDZaBvM1Uuw/+xthuZ23g+p2qGtvymzfcMGhM4U8ztE5PBbyLhvkXb2fV5H8Gx6n3CMp1K2gFVI3581eNjnKF6trnQTWK5xehYDg4gHAhiVss8gP+pwnPhby2ApzRePxTtmZ32u6/jwmDKzEJZXuIW9WNs61/d
+ Tgy+hHCX
+ GI2530OdzAIWl7fy154zaQPqv0kk3ZLTTZgE5xelepSI3j/aGAFlJfRWrEP//Lev7AWqLOXe+URwLfnktXRpdtmVbJzg/SkuQgS5FaJqQxhWmIMCV+LWyAHie3v/uJ7BVgTaekRv0WG6jM1H/AJEn/OROM4TQDIaa2nz8S25CWNhCoK19Tk3w3UgnjgqTf6GRZH577VMUPz4kD3pdx9v3vSNXmfSUh+bIJEZqUM6Urs0ITjaZEnP8gQwSU//zd6qhkgDhf7nzVa6ECyVjPzjc9p9FwJWRC8FCfJX3VkAA3FIIX7EKWNXwAFSOTG7C2bmbCt5jBQKmR8eXMNi7w9g+ZL6aTGR1pQnP4Oaric3RfVhtm2Aj9N/n0LmIvJRLYBEbiNbdpH73yzvgWQqfDNsnU31Zbkm9p1WO47gwVYZ4tKs/L2KGBGE9OSF4QjHDUAxcngrkrJrn1YJZFO/qCtJgSeY/zCXuq5MSE00AdwGTmA5NymXUrmygugutjgG8Ryf2BldHDxXi9JIfH/GfgFWr1jsPQhqhDIqXbZ/Mq4uerkaefgep7rXHWJcTopgHqW6CJOc6504W0j9JgVJwAZGtYQ9vDJAFVt9yoey1GueJh/UfxvulA3TMBP92q2ijDDy7H/G1QtRnIBW4pN9Vmpnr/F6OAw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,106 +102,127 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 01:07:23PM -0800, Usama Arif wrote:
-> Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
-> synchronous devices") made the allocator take free clusters before
-> nonfull ones on non-synchronous devices, so that the slots of a reclaim
-> batch are contiguous and their writes can be merged.
+On Mon, Dec 07, 2026 at 09:07:25PM +0000, Harry Yoo (Meta) wrote:
+> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+> updates after memcg reparenting") made the MGLRU page table walker apply
+> its deltas to the first non-dying memcg to make sure they are not lost
+> on a child memcg whose memory might have been reparented already.
 > 
-> With zswap, swapout normally doesn't write to the device, so there is
-> nothing to merge. But slots still pin metadata: a cluster keeps its
-> swap and memcg tables until all 512 of its slots are free, and the
-> zswap xarray needs a node for every 64-slot range with an entry.
-> Preferring free clusters spreads long-lived entries across the device,
-> so the metadata grows with the device size rather than with the amount
-> of swapped memory.
+> This implies that the parent of a dying memcg may have inconsistent
+> lrugen->nr_pages[] until the child is reparented. The deltas are applied
+> to the parent first, and then the child's folios and nr_pages[] are
+> moved to the parent at memcg offlining, so the stats become consistent
+> again.
 > 
-> On a Meta production host with a 256G swapfile behind zswap, replaying
-> two hours of swap slot allocations and frees with free-first populates
-> more than twice as many clusters as nonfull-first, ~180M of extra
-> metadata, and it is still taking fresh clusters at the end. Left
-> running, it would populate the whole swapfile, for 640M of swap tables
-> alone.
+> However, if either 1) MGLRU is turned off or 2) all memory of a zone is
+> offlined while the child memcg waits for offlining with its deltas
+> already applied to the parent, nr_pages[] stay inconsistent and will
+> never recover. This also leads to inconsistent Active/Inactive LRU stats.
 > 
-> Let's treat zswap like a synchronous device and fill nonfull clusters
-> first when it is enabled. Discard devices keep spreading their writes.
-> The cost is that pages zswap still sends to the device, on a rejected
-> store or on writeback, may merge less well.
+> This shows up as a warning in lru_gen_exit_memcg() when freeing the
+> child (it triggers even when MGLRU is off) due to a non-zero value
+> in lrugen->nr_pages[]:
 > 
-> In a VM with a 768M swapfile and a mix of short- and long-lived swap
-> entries, free-first ends up with all 384 clusters populated; with this
-> patch, 129 are, against the 122 needed.
+>   WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+>   Workqueue: cgroup_free css_free_rwork_fn
+>   RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+>   Call Trace:
+>    <TASK>
+>    mem_cgroup_css_free+0xc0/0x190
+>    css_free_rwork_fn+0x121/0xfa0
+>    process_one_work+0x98b/0x18b0
+>    worker_thread+0x4e6/0xdb0
+>    kthread+0x314/0x3f0
+>    ret_from_fork+0x5dc/0x770
 > 
-> zswap_is_enabled() can change at runtime, so evaluate the policy once
-> per allocation attempt. Otherwise, a toggle between the two checks in
-> cluster_alloc_swap_entry() could skip the free list entirely.
-
-No SoB? :)
-
-I assume that with vswap we can get rid of such hacks/workarounds
-because the virtual and physical swap spaces are different?
-
+> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
+> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
+> the sizes. Move nr_pages[] during reparenting even when MGLRU is turned
+> off at runtime.
+> 
+> As pointed out by Sashiko [1], walk all zones (not just managed ones)
+> during reparenting. This means __lru_gen_reparent_folios() will now go
+> through all zones, but the reparenting path should not be frequent
+> enough for that to matter in practice.
+> 
+> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
+> Acked-by: Kairui Song <kasong@tencent.com>
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
->  mm/swapfile.c | 21 +++++++++++++++------
->  1 file changed, 15 insertions(+), 6 deletions(-)
-> 
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index d59fa82208620a..76cae521135cee 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1024,13 +1024,20 @@ static bool __swap_cluster_alloc_entries(struct swap_info_struct *si,
->  
->  /*
->   * Prefer a new cluster over a nonfull one if the device needs discard, to
-> - * spread out the writes, or if it is not synchronous, to keep the slots
-> - * of a swapout batch contiguous so that its writes can be merged.
-> + * spread out the writes, or if swapout writes directly to an asynchronous
-> + * backing device, to keep the slots of a swapout batch contiguous so that its
-> + * writes can be merged.  When zswap is enabled, swapout stores pages in memory
-> + * rather than submitting contiguous device writes, so reuse nonfull clusters
-> + * first to avoid fragmenting swap tables and zswap XArray nodes across the
-> + * entire swapfile.
->   */
->  static bool swap_prefer_free_cluster(struct swap_info_struct *si)
->  {
-> -	return (si->flags & SWP_PAGE_DISCARD) ||
-> -	       !(si->flags & SWP_SYNCHRONOUS_IO);
-> +	if (si->flags & SWP_PAGE_DISCARD)
-> +		return true;
-> +	if ((si->flags & SWP_SYNCHRONOUS_IO) || zswap_is_enabled())
-> +		return false;
-> +	return true;
->  }
->  
->  /* Try use a new cluster for current CPU and allocate from it. */
-> @@ -1174,6 +1181,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
->  	struct swap_cluster_info *ci;
->  	unsigned int order = likely(folio) ? folio_order(folio) : 0;
->  	unsigned int offset = SWAP_ENTRY_INVALID, found = SWAP_ENTRY_INVALID;
-> +	bool prefer_free;
->  
->  	/*
->  	 * Swapfile is not block device so unable
-> @@ -1203,7 +1211,8 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
->  	}
->  
->  new_cluster:
-> -	if (swap_prefer_free_cluster(si)) {
-> +	prefer_free = swap_prefer_free_cluster(si);
-> +	if (prefer_free) {
->  		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
->  		if (found)
->  			goto done;
-> @@ -1215,7 +1224,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
->  			goto done;
->  	}
->  
-> -	if (!swap_prefer_free_cluster(si)) {
-> +	if (!prefer_free) {
->  		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
->  		if (found)
->  			goto done;
-> -- 
-> 2.53.1-Meta
-> 
+> This was found while testing Kairui's MGLRU-FG v8 series. The series did
+> not introduce the problem but patch 7 made it much easier to reproduce
+> the problem as it exposes a new path (folio_mark_accessed()) to the race.
+> ---
+>
+> Changes in v2:
+> - Skip gens with zero nr_pages in __lru_gen_reparent_size() (Qi Zheng)
+> - Walk all zones instead of managed ones only when moving nr_pages[] (Sashiko)
+>   - I was able to reproduce the issue (quite artificially by inserting
+>     delays) without disabling MGLRU and confirmed it's fixed by this patch.
+> - Collect tags (Chris Down, Kairui Song)
+> - Link to v1: https://patch.msgid.link/20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org
+
+Now Sashiko looks happy, good.
+
+I'm bit less happy because I feel like I'm overcomplicating the fix to
+optimize things prematurely.
+
+This should do the job.
+Or did I finally lose my mind?
+
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index ec5acc3f8303..5f067a8e7e42 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+ 			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		} else {
+ 			lru_reparent_memcg(memcg, parent, nid);
++			/* MGLRU may have left nr_pages[] behind */
++			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		}
+ 
+ 		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index a44cdbb30569..26f05db685c9 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4772,13 +4772,18 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
+ 
+ 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+ 		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+-		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+-		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
++		int child_lru_active, parent_lru_active;
+ 
+ 		/* Assuming that child pages are colder than parent pages */
+ 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
+ 				      &parent_lrugen->folios[gen][type][zone]);
+ 
++		if (!nr_pages)
++			continue;
++
++		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
++		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
++
+ 		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
+ 		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
+ 			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
+@@ -4800,7 +4805,7 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+ 	child_lruvec = get_lruvec(memcg, nid);
+ 	parent_lruvec = get_lruvec(parent, nid);
+ 
+-	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
++	for (zid = 0; zid < MAX_NR_ZONES; zid++)
+ 		for (type = 0; type < ANON_AND_FILE; type++)
+ 			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
+
+
+-- 
+Cheers,
+Harry / Hyeonggon
 
