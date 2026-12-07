@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DDED606A322
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 05:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15B8F606A31F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 05:18:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cmjZhRTl
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQoHcibD
 Received: by kanga.kvack.org (Postfix)
-	id 28C1E6B05B8; Mon,  7 Dec 2026 00:17:58 -0500 (EST)
+	id 376DF6B05BA; Mon,  7 Dec 2026 00:18:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 264556B05B9; Mon,  7 Dec 2026 00:17:58 -0500 (EST)
+	id 34EC96B05BB; Mon,  7 Dec 2026 00:18:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 153146B05BA; Mon,  7 Dec 2026 00:17:58 -0500 (EST)
+	id 2657E6B05BC; Mon,  7 Dec 2026 00:18:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 902206B05B8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 00:17:57 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2599D1A0812
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:17:57 +0000 (UTC)
-X-FDA: 85516030194.12.D571E72
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 9A6061C0007
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:17:55 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=cmjZhRTl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id AF55A6B05BA
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 00:18:05 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 52AB21C4339
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:18:05 +0000 (UTC)
+X-FDA: 85516030530.06.767E924
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id A8458C000D
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:18:03 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=gQoHcibD;
+	spf=pass (imf10.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796620675;
-	b=RyrUAbFCgT+dQ2/GaQ6RUrP8R/bRvVU02pbpDNJi0L1loN4s3WsusxTJ98xXO5tDiG/lIo
-	XF4bQt83AQ0USA4lVrajErYPkE0IoCglvvXn5Aoq1LHyqQsePg1NEwzpYn0GKRzUKjgyio
-	xGRpZTQt9PHUORCwDTaqtFJYDyJ9nwo=
+	t=1796620683;
+	b=2fdVi6bxtmN+m9Da4ooaPwl89vGe+GZwrk+cTTy6bdm3YTqFFhl+QoGqG6vbgFtOZzlx2l
+	64WwJzSI0cMArTdZ3vRc+5ysBPRTK/RlSmjCwU8v/yrU4nk7RafsGOm3Ce2PxSspTMGCi5
+	vcIy5tFvhMqYBY5PXN8JiJjmIqzyQGo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796620675;
+	s=arc-20220608; t=1796620683;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=prU4QalC8do4bY8RJm97ARMzRCb+M2fOYVywC7jnAx4=;
-	b=mldNzDAiHFgS1AhoEFlwN7Y99HX1gTgtG3WYg6nA3YVpAcjtAZ6TMe2cARcU156eJ40luR
-	aNZF8jw/DBdJN1jsWxNWbDTWJCiVGOKBvzCi/80rz62bHwAKLGbGL3tdjr9Dmq1VkE9oK0
-	RxJpOniezAO1qwxLe9O/Ay7pPsAtlfI=
+	bh=3KdkUN2zJbxTaW6rbtBJLlQL0sAfPFQyghJ0o5ISTQA=;
+	b=zzQL1N2Ih2CyehkR8eVLnDkqE5P66MeEYe9Jsjiw0UNZU4/6lHy6TnMw/pa+WtwQn2XFgw
+	9RsihjMZaX7ti+QQm1sNZ8q1DE/Sb2r1gXulPMhxlUn3XX2zbvZsM3DO4xjrlV9geXwxMl
+	MfQIwoJL4nFSJrbkDkoFN8yTXX0oA3g=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=cmjZhRTl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	imf10.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=gQoHcibD;
+	spf=pass (imf10.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C9F4561C5C;
-	Mon,  7 Dec 2026 05:17:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F9B1F00A14;
-	Mon,  7 Dec 2026 05:17:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C23F440971;
+	Mon,  7 Dec 2026 05:18:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5B61F00936;
+	Mon,  7 Dec 2026 05:17:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620674;
-	bh=prU4QalC8do4bY8RJm97ARMzRCb+M2fOYVywC7jnAx4=;
+	s=k20260515; t=1796620682;
+	bh=3KdkUN2zJbxTaW6rbtBJLlQL0sAfPFQyghJ0o5ISTQA=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=cmjZhRTl8AwlY4z1kglWmn8AfvvwCiRewxocsPhoG/MmK/RoRxrCMos46Bbg2oR/D
-	 paDrBuSN4Kna+IvGxWH/BiXOnskuz1U2cXAf8ywmlCU0/3gxYTTDpltio/TmM9UD38
-	 OiwJGjv0luZxPkj1XoWPhPlWQLUhTpn99AZHwb7sEFdbsNkpWgi7HRYOa4BRNlaAc6
-	 nkvt+WFc5XRKmxelXs6Dzt46HW6lzsjo0NYbFF6/oD1o7cmzuN1oBuAWDsE1g6Fxmk
-	 tL47/dXpcU4imvCaQYCA4Yg28IIts8oPYLclEzZUFcl66ZupyWL5ZotaWgQ1CMkNAu
-	 t7NWdMtEp5nnA==
-Content-Type: multipart/mixed; boundary="===============3765839995230791532=="
+	b=gQoHcibDmw9/Uu/MjLZzAebtMXjY+tZg0eOS3TYjGgzBSmEiLDvAWKPffVl+xVMGj
+	 tRdDfqv7ZLXYRmB210sbxAebo6MrhLG+2DX5otJjNyFuGG8uozJBQtQZ/2ybQaFzr4
+	 8EkoTYkaOgNkcx7onod35fTaQp69v/RWIO4FJjzxX1rycD3LNp5nwv2Lvbk+YZ8uke
+	 w6nR0fk5XfF326ot3m2e0le5CkQTYut0GY0J48bZZ2hD69nmAViLCEOTYfxl+rrnnQ
+	 0T9mWqDrTY5PPyDBOzkodMDrLZyPLr3wm2gaBR9T2tGF4U9x6CGyvGEIr+2kFFxDuY
+	 TCxhEOGRoGClQ==
+Content-Type: multipart/mixed; boundary="===============5393215356600293246=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <3cf2886caf7fb3e956d6c4e1f9561de52a43279f386f61111e0c7c20df1037bb@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-13-jarkko@kernel.org>
-References: <20261207044042.3902629-13-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 12/29] landlock: Use the common namespace use hook
+Message-Id: <415f6719f82fe8ce8daa1cc08ba28350d375c540b51270424a7b5cb18e3f4563@mail.kernel.org>
+In-Reply-To: <20261207044042.3902629-2-jarkko@kernel.org>
+References: <20261207044042.3902629-2-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v11 01/29] userns: Factor out idmap validation and commit helpers
 From: bot+bpf-ci@kernel.org
 To: jarkko@kernel.org,fsdevel@vger.kernel.org
 Cc: jarkko@kernel.org, bpf@vger.kernel.org,
@@ -101,19 +101,19 @@ Cc: jarkko@kernel.org, bpf@vger.kernel.org,
 	ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
 	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev,
 	mason@kernel.org, ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:17:48 +0000 (UTC)
-X-Rspamd-Server: rspam02
+Date: Mon,  7 Dec 2026 05:17:56 +0000 (UTC)
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A8458C000D
 X-Rspam-User:
+X-Stat-Signature: nuqc6bhk4uzsqa7mprp65q58qseom7dq
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 4b7payxrbpbw1r5d6u7uxmyecpdti8ay
-X-Rspamd-Queue-Id: 9A6061C0007
-X-HE-Tag: 1796620675-446028
-X-HE-Meta: U2FsdGVkX19vR9Pw81g2kWcaWcJaf1QQL6rE2ny8h64pilJIFlTP2x+o7mMaQP6eYZ4rbNsrQauFbvn0yYw1msdQyDKYWcE9OxhAzuOBnXwMjqToB6LeTfPJAp1X3JrFsSvJTPuBG+2IR/bRHYRUV3i+g/JO9Tbj+N3J7s5ruOVUYX1WpC7LH3mDYNewdcx9sMeNSl4MiWeHqgKSh0PS2h5lsGITKLTa9Tut+ITo7Yo8jUudxkewMLxGssRRH4EnmwIhNaTOhzkAs7+a7C6btlZsC1+nojKHqXYTvdNBaGlzdGVklfXX0XAglv3lvUIp3jP/3pq9vI5tSoGsA0KTdJ3SQmdt06HhzdCXlMFQSPUSGIURFZqLUlfIEQrpiQYHRCHsFBKXD1RXzHI1W1htROEEIS7p7Aeer7ESZ1Z6IXxvhkZKryMqXGgBkPNNJj04rXyL2RBN0WA18CNTP2H4+oKKEftDMSHNH92bP865xTIPQKe+5K5ok1WBVpj1ziFnucKrKmSJJHFU2Hcu3NSl19DGUSomtp052wTVIkVAUxyjXpIWqFecy/VwEk+PhiWLqWW/QbK5LqwdMVt332IAXZD6Q10bC+A9TlQIeqR4Q9SkJi0a3MC4/lfnzIIBQld3q9rCxWd7l/E6M2WUvwqhvCJ1+SgnkWVYrps8IGM50RP7YkvRul3KPXFyoltHVenY1w28+w+rQ2yR1NozBEflRcwH/FlLfV7FqM7HHBlksA/4o5vHVz2xL+TCvXOP0HHEWAu0UzEnelkEKXNeXuDjY6nDoxUVQHuc82Tr9qMjAk//SKqVn7mneOztFQLylbP3J5fokZx/vmyshnTABA1sY3dGq7xMjXPL+qX62jzcPAG4yw/0i5/kYJgIBEd1LPsK+WUnRsVZtGX83/BpRzKVxlxip0Ej3jpoOT6bwoInb+LBya6n0G190qhZdmaH1sHAeZ2NqxfK8kB60gzqPXU
- wtC2PVBB
- /7gHF3v24KmjVLpZSKGlYkPxa7TmgEHdEx5S0/sO2G9rggLPRz3VCYg/yh9rba0uPfgoI+BhixGxd33zJwyiq4YP12IRex3nWuvP/61ioERTYhGZ1+2lxsAZfDej8B9UsMX3nXdP2jhdULvA/eGapR7uHCdShLnypyNTO3D30mH5gRBnDCpmTJd169wl9AouDQ6t980Mwb5xKMzPvanzs54sxHVt+HnXZ+uUFUP6fSmUxDPUfwnAlVbWL3npCqOsnTgTLT0kiV7b7WQu2O/q/mX9X4WpdU0Fru+ou+alpGEYfHc+Ji5SIKU2aTBABoWqw4fd9nobJg89Fex4BykC7dYWlGbIuzgy8xJahfZfoDBuHqDzcnVN/9/dwfPd2CjJZUPqImdVg0w6U7/PBNP0DyMwbx2YAvBAjANr3KJcouNk6fw1wu2LD7DV8uIAes78/0NJ5yBfoG3hUmffweZiuuWARm4VpzdkSe1/uqSY9dbN1sYV02YvfpywEi8blkvhoTHnvzVdvFlDjpEM+jKMyDcNW2lmE9TgJqZrY3p9vC65Wc1St5QoTJEq2aRZirkqtky2dRAJh4bJ902mcKTcF42XxYp19RwyGP7f7F2i0S41egQRJTSsow/KMBo1QKbg6G9DeH9k8W16LRAcT1wZY80n309PPeM3H21ntBemYtvb3TsnKAFuSEIcDZQ==
+X-HE-Tag: 1796620683-971464
+X-HE-Meta: U2FsdGVkX182GkzOFUe3IY4o6U8svQKfB9C74MyRAxT8L58osJFJGKrJOWTnNC5se2whdm3p583Ho3uoQC6gw4BF/7H0wJKZnFW0P+yxHCfSAafsUXZOPCBIU7pQ6sPkz9Ab4DcFkDb4qO5NaMuloX7Uv0sYQeVPEh2O1lOdSv22JBQO1LAm8sp0xW+ux+94U99sUBkMTZPrVg2JwejjwJu771EFtypnVFi0PF1pz6g/oM/SVhlI7N+5U7DGhU/qLwtKe9Xa2fuurvT/NI6RP/7TowZ67sK635xcBlYhAPEkNrP8b8TFrVUnStakxDVqOMFG4Hp7Ar34/jOuIrMnk/yCdlC2y9ACIafxmhe1xlCOuaiglw8yPyY3YaTpIwzJPUCvFC3mku5OrRxeKx+osTnt/6yPRFSqi9s4XZvhdDtajfuyfUAy3evC1Dw9rSvbpH3SdC0A+ML7k6saKakF/65IDgtqpC0UO1b/6s/kVc5yxwlKvolpRGw5alzAb39XaFLrGIPfXdUTbbTYr1fDtgUyp8S+UsXbiXHkEMrkCISFfNmkxJ4bZb3ytQqKDhNkAC8SCMh/45b0J7K22nw8EDZ/C2Bcmfw2nKkbrOfdQcf9zbNivM7FnfpljU/2yukSFRK0BnQ/Ep+QfR7sUmvz/OV0psytM0VSktTBPvDBR+pciL/Y9/w5IAmcZIQhYSQwgITShRcZu6HVr1nx//NiLD9WPeCLCZl3QZ1jLyF1HhSyM+0rHHoz1B16HSLhjqZA8ZT02VUpAWI5OiQszT0NUhKWHjb+JXeTrSNv1LrREgAidHYgi6wcYirYN0oUNn+9n7cK7BvXbAxREkE2wj1g2upAt5k+wVitnimfeVhJoXFF8mVA+izoRmsQFxs+BrZeSVk/qtIBdoRYs5X/V0mBvbXpKCIGDEcMFfzyPuMqdHn1PnJmiAkdhWHvzhQ9+pLmhtBJ/FAdSM+fbb6yvh6
+ 7YI2TCtA
+ fN7tfoTr6UgKxKt231Po+mPsoXN4c/J+XYxxrvzck2ghGi+DBAyGbkq5ODRtUxrgZanu2dtbt1s8pYlvO0lBcg4voiG8QHDv1en0nq6rA+jlD+8wJK8SDch4t+rfONYKJyGs+t4rs4j+BYezgjVBx/cRoHxFnyMctjCADPN/Col9vyl6wy84x42XpCfyelApS2XfdhJRjYqmMzD8jFfzRj4uTSrcsF28UZ+jjF2Ngk+8/KVPSG1QF6HTO1j2VRv076mKl4g+WNKuZJwnQfp8dKsRgbTOJIdsy6vfds1+vcdPMJ2n3OlkhELrk+GDY+1xcLOPw57+CWyP1/K0oJC4brW4W7zGyYFOXHTpIXOu7BHsNWnCIJeP7eC08C0+5Yb+pI+d71zHDSkdI+9kfBO0NVCowNIwRGCrGbgmMOLBIkz4Jll35h/MOOa2XjXsZ5TRONNzvr2UunaadrBTxNixZ9N/tubjq1DerEU4UeaOh94m05HtlseI/S9q3HmNh7wz6RwcXOLgQ3U6MFb7unuHwcX3JZ2lGjOo9bfLlKMJUNubhrVFIm/xHXZ1rCXl+RXon/AghpbM+ignlWKIj39+/4o+obZYuqPkKQbHM9vBJTx4w8yksfRpGPgyHkYgqDmECfbkGmXJXTKD+xNq45HSIVMVI5ptr4jTuTA/Ja1kzhp+GmBQ0DsnNqbUgCExw5db2BsR/
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,40 +122,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3765839995230791532==
+--===============5393215356600293246==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> landlock: Use the common namespace use hook
+> userns: Factor out idmap validation and commit helpers
 
-TL;DR: Nit only: a selftest comment in ns_test.c still refers to the removed
-hook_namespace_install(); it may need updating to hook_namespace_use().
+TL;DR: Nit only: the smp_wmb() comment in commit_new_idmap() omits
+copy_mnt_idmap() as a lockless reader that pairs with it. Not a bug; list it
+or describe the protocol.
 
-> diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
-> --- a/tools/testing/selftests/landlock/ns_test.c
-> +++ b/tools/testing/selftests/landlock/ns_test.c
-> @@ -768,10 +768,9 @@ TEST_F(ns_create, clone3)
->  }
->  
->  /*
-> - * setns exercises the namespace install path: validate_ns() ->
-> - * security_namespace_install() -> hook_namespace_install().  This is a
-> - * different LSM hook than creation, so it must be tested separately for each
-> - * type.
-> + * setns exercises the common namespace use hook via
-> + * security_namespace_install().  This is a different LSM hook than creation,
-> + * so it must be tested separately for each type.
+> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> --- a/kernel/user_namespace.c
+> +++ b/kernel/user_namespace.c
 
 [ ... ]
 
-This isn't a bug, but the comment above TEST_F(setns_cross_process, setns)
-in the same file still refers to the removed function:
+> +static void commit_new_idmap(struct uid_gid_map *map,
+> +			     struct uid_gid_map *new_map)
+> +{
+> +	if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
+> +		memcpy(map->extent, new_map->extent,
+> +		       new_map->nr_extents * sizeof(new_map->extent[0]));
+> +	} else {
+> +		map->forward = new_map->forward;
+> +		map->reverse = new_map->reverse;
+> +	}
+> +	/*
+> +	 * Pairs with smp_rmb() in map_id_range_down(), map_id_range_up(),
+> +	 * and m_start().
+> +	 */
+> +	smp_wmb();
+> +	map->nr_extents = new_map->nr_extents;
 
- * hook_namespace_install() in security/landlock/ns.c), so per-type variants
- * would not exercise different code paths.
+This isn't a bug, but the list of readers in this comment looks incomplete.
 
-Should this now say hook_namespace_use() (or check_ns_type())?
+copy_mnt_idmap() in fs/mnt_idmapping.c also reads the published map locklessly
+and pairs with this smp_wmb():
+
+    u32 nr_extents = READ_ONCE(map_from->nr_extents);
+    /* Pairs with smp_wmb() when writing the idmapping. */
+    smp_rmb();
+
+Could copy_mnt_idmap() be added to the list, or could the comment describe
+the protocol instead (extents and pointers are published before nr_extents)?
 
 
 ---
@@ -163,5 +174,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============3765839995230791532==--
+--===============5393215356600293246==--
 
