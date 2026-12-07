@@ -1,85 +1,84 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA317606A333
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 17:55:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D232606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 17:57:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6CkMhXB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMIkZzd9
 Received: by kanga.kvack.org (Postfix)
-	id 193AB6B00EF; Mon,  7 Dec 2026 12:55:14 -0500 (EST)
+	id 123536B05B0; Mon,  7 Dec 2026 12:57:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1455F6B05B0; Mon,  7 Dec 2026 12:55:14 -0500 (EST)
+	id 0FB726B05B4; Mon,  7 Dec 2026 12:57:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 00BD06B05B4; Mon,  7 Dec 2026 12:55:13 -0500 (EST)
+	id 010386B05B5; Mon,  7 Dec 2026 12:57:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 7938E6B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:55:13 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 135F1120A69
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:55:13 +0000 (UTC)
-X-FDA: 85517938506.17.92D0568
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 4B8601C0012
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:55:11 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Q6CkMhXB;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C281F6B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:57:41 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3AC75160452
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:57:41 +0000 (UTC)
+X-FDA: 85517944722.04.22A932E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 6847740011
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:57:39 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QMIkZzd9;
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796666111;
-	b=BUKKGso64zFxlCTMwVwcKu8uEdY2itYUDM/bN7G0mUrZ4l2Ntm6mms9/yAG91r34zwlzpG
-	HYDTM62MleCM1ElfKmiHDdpokxoUBrtD28QDHN1YEyfz7UvjWCjw/dGrCAHigUzeInl/Zh
-	tWAEpn8oX1tLk9Im2q4LxQkrIzex2d4=
+	t=1796666259;
+	b=tumOjzacCgR3xwAekRcjbZd89qbLKrUXtndDfOianpwlqIbyQB4O5gfk7eTuSUBjKh/Gg3
+	1tonp60D0MAVDdlq/qQSFuPIp8Z0a86A/Sn5W0/83MT5bDHnUai43r/COzuqSvpt/xEkwb
+	tB1Fvmj1MQgoVY+T01EuG9tTHZxmveo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796666111;
+	s=arc-20220608; t=1796666259;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2/8fF6a7oWhEnzzLeg0EIM5+APDJsMMAHD4Dw4HYeC8=;
-	b=z0cWGa7qnjCUjdIJDGrYrdHSpFBvqAXpcGHq23/wKfcEqPhHEThaoMBmQgqx3WiyuS9Mcf
-	tUebFFdbsIHaB4ewZGJFPzU7X/SroQLPJEGch3aqtW1Fr6yTXSiH4A+Of48+n3sVN2sB8l
-	YqzTxnAzb7HZh03AxYOch/x+Gn0v13A=
+	bh=9HZqpO3xvpXfLQn0/0asx66r/YkXp/ibdZnG6Q/WahE=;
+	b=tKoHyUReFmHPNxPVGu6ncLFCgWSYVrE7E1CYcakYaWvF6BHEvwEhpn9PFzMnno6Iko19oL
+	gc4j1PvqzChzbAZ4y+4gGYZOLEQEDSU4R9CeUS7i1BitWNcj/YYIVPkkFw1xk2Kag3Tbiw
+	sXmOAvuZgf3Tfj/5rlvi/cuaHucfxYY=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Q6CkMhXB;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QMIkZzd9;
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C603A62369;
-	Mon,  7 Dec 2026 17:55:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53761F00A04;
-	Mon,  7 Dec 2026 17:55:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 99FF144699;
+	Mon,  7 Dec 2026 17:57:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DD51F00936;
+	Mon,  7 Dec 2026 17:57:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666110;
-	bh=2/8fF6a7oWhEnzzLeg0EIM5+APDJsMMAHD4Dw4HYeC8=;
+	s=k20260515; t=1796666258;
+	bh=9HZqpO3xvpXfLQn0/0asx66r/YkXp/ibdZnG6Q/WahE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Q6CkMhXBSAhM59d6QlXukG6Gjnn8t1lr7Q7CKo0aomZcOLYpMbS49KcXX/hXM9q07
-	 +mSObnpzQRePUkYnihuT/E6WqMwi1xMIQNAlDXH2JCBjBmyPAukxHw4emq4kfjFUew
-	 vdyx1JwMk9bTHk7sfWiQutd2KOLljg8dzANZu7Xu1ZVErWrtNzugQi95RjOfxjfmRM
-	 8XpyXlsVnWXti5dAK2qEyjPzwCpf4XyEnGi/s9OfpuVxFI3jQPRfDRxo3t9s4OtcDI
-	 HkC8vUQvN4cVv4kFSRFJwlX5rydVpA8lp/oXN9Lj/BAR1YdAaYVKDrYHOKqHS9j4ej
-	 gkXreurUNSW1g==
-Message-ID: <67d6514f-13c0-4dab-82b2-58fb2c04d71e@kernel.org>
-Date: Mon, 7 Dec 2026 18:55:02 +0100
+	b=QMIkZzd9Q+/1e6JGs3OlqQvTbMRQ3pamaKOz9YRtVvHuBG220ysku1T6kzi7/ZnKT
+	 b0qW0y9BBn52QE8uTxFf8TDD/dg1qiBvrTEnzF8MQAQZ7i+ws7C5fk2RYxwVpHKlfy
+	 LvFZl1lvTGi9sEcY86KFbpaWO7/yu2P39/C1dD9glJakrWejXzpZjJbYhF8iKGUXiA
+	 cndblx4kLbca3ITyQrBuNrRrNgo/sgJAKfZexRqYuJGg5ATIWBJa7+cetJ0/HzHQNy
+	 kWMvfZYlvJLgqKq5dE8ThiemBW1kFRdeFKq0j6H/3pwWcEcyzSOrjp64nQlP9N2sRq
+	 7VyCyipbXFokw==
+Message-ID: <5f23bcc7-673f-4bef-a493-0403c98e7bf4@kernel.org>
+Date: Mon, 7 Dec 2026 18:57:30 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7] mm/migrate: don't batch the TLB flush when there is
- nothing to batch
-To: Zhiteng Qiu <qiuzhiteng@hygon.cn>,
+Subject: Re: [PATCH v2 1/3] mm/util: don't let get_cmdline() stall on
+ file-backed arguments
+To: Chris Down <chris@chrisdown.name>,
  Andrew Morton <akpm@linux-foundation.org>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>,
- Xin Hao <xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>,
- Yuan Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>,
- Jianyong Wu <wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>,
- Yibin Liu <liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261205103115.2552729-1-qiuzhiteng@hygon.cn>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>,
+ audit@vger.kernel.org, sashiko-bot@kernel.org, kernel-team@meta.com
+References: <cover.1796349991.git.chris@chrisdown.name>
+ <13002a6c2eb14ec996c921acb97dcb8ef28d7cdc.1796349991.git.chris@chrisdown.name>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -126,22 +125,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261205103115.2552729-1-qiuzhiteng@hygon.cn>
+In-Reply-To: <13002a6c2eb14ec996c921acb97dcb8ef28d7cdc.1796349991.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 4B8601C0012
-X-Stat-Signature: mzunpm6cjsydhkdyrsu7fiqor7qruusk
-X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 6847740011
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 78kafnyxhqnchr97oye4fjfkmyphhjub
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796666111-570682
-X-HE-Meta: U2FsdGVkX1/KkBt3l29+Aba7nemVplSKJw/rH6PuHKL83o+MKwUsj1A75h1JOXWaNT+8bwuwq/vrN30QsHeM5OtPR6HC659ctKC+IbQyhxRUPKRZNyxQWFnr7hdU7a3+YM5/fO9wXmgn7NnfLk5CXPLcZRA5elmOuoB3HR6Zfz4vNk0Q5EUK1OFBScbeEc7Xpo8VLSwXLCPJuZe9XoaLtE/aYsF6m/QjdDXV878be/gEU+fVRXi5mronehDiGfqKH3Zt06GOTufvj8VCPpKVomFxetiAX4qCb2gv2lh8GPXlxG8LSE7PdTNvPe1c5el+zV93PyjDzEnAjahl64uqXv5MvB86Z9/R1qHdrChSw4ppBrW9nOKavINtv5a65+/GH80WEHTfV/ApPkcxFplvGBKk7kZI65BFrPJ1yib+GkzWuahBjatp4JcGj5L26zLybXYHYox410Wff35z727PVTzdtvhz69mST752AIp/YKwpJGy3osEi/13THxAMqsa9lFS2d0UzHzn6Cf6tVISqWAMwrEgrPEZKbwIr0QF3uoNvZ1lNdLswC0fWxpRJm+SfW23WhLAvWXPbo/wdcZP7lcfcMQH8O9PSpE9DkbEIMDqD+zDAOJvHIoROlKD6NCom8UT4MuD/me1673NaFRMkDMxNaV4O1g8IssajIHqekMB71gGfaMGqlgJE4ayQ9L3TKLyswIZDBRVZu8BiyMJ2ODekjKZsdyirScj575Q81GV8ezIy64uj1ZBKGkpGPP4PtYGWE/57zkyWRxkxsEtUrmzXIJkvVuc0sl1UJ6l3O3/h4IVfQFldyL0fnMv+M3dM7oGBpHAFZ4TWnnOMSGESeHGrJld7DFBwFMroIGBMxsGoFsqu8XQP0ex24t/jh1JgnG5lOhvaCJC+HSW2tkbPVNgIYYuMsUbZKK2qFmcAyYezzJEPC90Yzx5r3pJfSPaPwvvAuWlrkqKPYh5W+0I
- hQt36zip
- ho8xm/3RDEZdt5FYn9ljuFb0fFZ/yGzDO525i/Yac1Hk+zANEzeqru/4mcYEL4gt7ppeCWpcPkeSaT9YCkQTKVXS2tDUT4wAJS/7U1o88LfayZpZoFEVDVYkZRl4W2OLJKYxgptGF3HuLwJxDpjFNOSEcXWSCtWn+r8fr8FwOXo07LllzRslhvHg4p4iFWspRYA0h8OmafOVbMjwuUoGFZIgFTjJJKl+pAKU3wsT2SP8pcx/htcQ2hfC1UYqk7Rb+gDeo8buMRNaA5J8fFLDvdE0zJYzVYgNAO3Zq2UcCFupnN1Fnst9mAeuAHJqJXHdHQeVQS6ZmgjusQ6WcLBURDXhAiXENGmkA5G6XCCIgXGDlxcKsl1y5P/QUnH978oLXa9HYemgZ9aEFN9sNSIlHxZ6dxDmSdeg6pxE+HG28uEtPRNWZtz7RRpnI1GllXLGiE2KbV6bu30jHjway/N/sdXohBwIwncOZpn1blHqCPbGV/03bpyKPpu+hlG3k2ff8zPhFFeE0CicXRTUv706FzJWfbmoT59+zhFHtT6y1Kd1p5FJihtQ0e3TXq/SNHzvf0qLtPm9mui3zSzoNnsbLSg0j3JzPSojoeOeXl6Dk037ke9iqTg7tXoMjGOh4SgZO6yrxk0bGYivlOT9oes7i5Ny8LGUsk/PXRKYuu9H280kZUIXdEQbj6YznXw==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796666259-898322
+X-HE-Meta: U2FsdGVkX1+sWxn14k6m5bN0OgN/V4E7dOVnlmV9iDnBOxcgHCjCY8ca2UBZUkg/P0KNwyplItDN0As0hHJnRDyFgjG17gGujGzzbj2u3iHWtwHVQxA6cS5R8Qf44qIXG8SlPyW244fFCA0Ig8jcY0uhTTjOdJq5stGY7oanqXVXmv0Dqol3eqQ+Sur1bsmVgY0BX4Jk0i/hSvAoJSGmoYF+/La8uiVdbLYKWMA5htsUydCZU9m/RDgcHR9LtaHp+7fle3WPuFHng4/qa4H4zEGroODiCL7fQZ4t/P0iZPytHlNaAGXGxfMWkSwzObMRgF+QzPKQfg7BS3cimo+zJrGYJAT3iDMOT8d+3VpAKdOvJodrbmaJga+PUTfx0B/xskb4MqYfMYylV3yQXAQvxD6xUqY5anScU2BRJFdHB1yPIhNBBo4NewLguQa0khzW4aHgRx1jBCaMdpruN9qTFwYYIkJC2VkL1vtHXcz7/OStBHPexfXmx2H5EgBk4hSMxL769SnJFxqZ8IconY/d5faFuJbcgByxBiBLZ7djYA+NOAR7Wi+fbwTb5tjMb8M1lAVmrJNVEkFwqImsfgHZnzeHZ44ETTxjGqFKjS1EFc90Z66vDGLiHv03esQjCC8S/798N5GfmMQ8j95ul1zkQvpWbeGPu2pL/gjPl9Z7eQtvJ7cVvHoSszSL/TeDdXjQLoII9HHtqHiEH0VEmP3UUmhHWa1uWfYFO7+vit45HOjdCQXBoCaFwz4ToZwSUtvibABaelH16c54HhXBrMTzJF4v0GRW7CaLhb3nyPTJJi5KMiBCFdiBL3yc333oN27/EfJ7ELtdnjRoNZckMRImvg7ApfcRO9jwr56ArFf9ifWfmfxuYtTKGhhYbTAgHzDbHMjSpncYN3kbKnSAMuW0Wwb5fDsyC0bp0s+Yd8O9zga3gsfnLF4Ega2jDWOl/53oZ3nfCsP2guoTRhXL4Vv
+ uN9BT+lV
+ rfH4H1HgRqeBBrfHgUbzdUJfbb6F17pbt61WCXfzDtbgAiK4nNGC6ktSbNKxoYcNW6RkWoIUYWQ/MmpkDZvgmDI1coDrddjmU587fNt0X5DEPGlbuIyft7506KjB2IXldXZkupUylhwroVqt0ze/1j3PPygqrz6Rw3LSemu2awnQTNhbW3LyuNrK/yTiKgXmYk/8VdCWntUJHjJJ50BGnM1SWqbtrxYKpqiQRzsUSbgnduRQd6OjWGvahW9mdI+JbNRIypy2XtY4+CnBO/nstzZxUNFkr8k2nm5oY3q6SgkRblLNl7FOmFtfuSt96+07L7vei8ryhlBMCY7uzdeHFTN+e+HwSRnhESLaDTDMInfE0pNa4nWEzM7pGBHdaLKL5UDKapSby2xh8ijn7kutMu0NkLVQ+P9+yYLlvMZ3dyTbqLNKcrQcpQSuzb4C1ryw0MMtK8Za30l7VVBQP/jzl9pm7mtgiw/HPgT+QYaW4BOtD3sgwDkee2j3Rbbp7NWuNLGM0+4EvqVNwBM5lMMs16Ddw6lO9hN/5Alw02aJv0/5o8e6R+T8aU2U04w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,144 +148,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/5/26 11:31, Zhiteng Qiu wrote:
-> NUMA balancing migrates one folio at a time, but since commit
-> 7e12beb8ca2a ("migrate_pages: batch flushing TLB") it still unmaps with
-> TTU_BATCH_FLUSH like any other MIGRATE_ASYNC migration.  When the batch
-> holds one small folio mapped only once, there is nothing to batch, and
-> the batched unmap can leave mm->tlb_flush_batched pending, so the NUMA
-> scanner's next change_pte_range() can call flush_tlb_mm() before
-> changing the PTE table.  With migrations running concurrently, that
-> state keeps being refilled, and on this workload the scanner often
-> flushes the whole mm as it walks the PTE tables.
+On 12/4/26 03:18, Chris Down wrote:
+> get_cmdline() reads a task's arguments with access_process_vm(), and
+> in the setproctitle() case reads on into its environment. Since
+> commit 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from
+> file-backed areas"), /proc/pid/cmdline and /proc/pid/environ pass
+> FOLL_ANON so that they only read anonymous memory, but get_cmdline()
+> was left alone and still faults in whatever is mapped there.
 > 
-> This slows scanning and keeps mm->tlb_flush_pending raised longer.  On
-> x86, a migration that unmaps a PROT_NONE PTE while mm->tlb_flush_pending
-> is set gets true from pte_accessible() and needs a flush too.  Without
-> INVLPGB, the resulting arch_tlbbatch_flush() is a full flush.  The two
-> feed each other.  In one run, 33% of the migrations overlapped a scan
-> pass, although passes covered only 9% of the time.
+> The task decides what is mapped at arg_start. It can mmap() a file
+> over its arguments, or move arg_start with prctl(PR_SET_MM_MAP), which
+> needs no capability. If that file is on a FUSE filesystem whose server
+> the user runs, the read blocks for as long as the server holds back
+> the reply.
 > 
-> The bare-metal benchmark compared the baseline with v5 on a two-socket
-> Hygon 7447V (384 logical CPUs, 12 NUMA nodes).  Both kernels used the
-> same v7.4-rc4-based mm-unstable tree and the same two Hygon die and LLC
-> topology fixes.  The benchmark combined pointer chasing and allocations
-> across 384 threads on a 120 GiB anonymous working set backed by 4 KiB
-> pages.  For each seed, both kernels ran for 180 seconds with NUMA
-> balancing on and 180 seconds with it off.  The throughput and interrupt
-> counts below compare the baseline with v5.  The bare-metal benchmark
-> has not been rerun with v7.
+> That matters when the reader is somebody else. Yama reads the target's
+> command line when it reports a denied ptrace attach, and the msm and
+> etnaviv drivers read the command line of the task whose job hung the
+> GPU from their hang recovery path, msm with gpu->lock held. So the
+> task that hung the GPU can also hold up the recovery.
 > 
->              Throughput (million operations/s)       TLB IRQs/migrated page
->              balancing on       balancing off           balancing on
->   seed       base        v5      base        v5          base        v5
->   1013      17.41     27.88     26.85     26.98         207.5      29.8
->   1019      18.46     29.12     26.60     27.08         199.7      26.1
->   1021      25.57     28.33     27.08     26.85         181.0      29.1
+> For example, take a FUSE server that waits three seconds before it
+> answers a read, and an unprivileged task that maps a file from it and
+> points arg_start there. When another of the user's tasks tries to
+> attach to it and Yama denies the attach, ptrace() takes the full three
+> seconds to fail:
 > 
-> With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
-> across the three seeds.  With balancing off, the changes were +0.5%,
-> +1.8% and -0.8%.  The last two columns divide the system-wide increase
-> in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
-> in numa_pages_migrated in /proc/vmstat over the same run.
+>     PTRACE_ATTACH returned -1 (Operation not permitted) after 3.002s
+>     ptrace attach of "FUSEARGS x"[109] was attempted by "/tmp/cmdtest file /tmp/fm/f"[110]
 > 
-> Let migrate_pages_batch() choose the unmap flags for asynchronous
-> migration.  If the current task already has a pending batched unmap
-> flush, keep TTU_BATCH_FLUSH for the tail so it can merge with that flush.
-> The pending state belongs to the task and may cover another mm.  Rmap
-> sets current->tlb_ubc.flush_required after arch_tlbbatch_add_pending(),
-> and try_to_unmap_flush() clears it after completing the batch.  When
-> nothing is pending and only one small folio remains, omit TTU_BATCH_FLUSH
-> if folio_maybe_mapped_shared() is false.  In that case,
-> try_to_migrate_one() uses ptep_clear_flush() for a present PTE.
-> Large folios keep their existing behavior.  For PMD-mapped THPs,
-> set_pmd_migration_entry() flushes regardless of TTU_BATCH_FLUSH.
+> Let's pass FOLL_ANON here too, so that get_cmdline() reads the same
+> memory as /proc/pid/cmdline. A task whose arguments are not in
+> anonymous memory gets an empty command line (audit logs
+> proctitle=(null)), as /proc already shows it. The task decides what
+> its arguments say anyway, so this doesn't let it hide anything from
+> audit. With this applied, the attach above fails straight away.
 > 
-> Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
-> Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+> Since commit 775abaa42585 ("mm: do not call vm_ops->access with
+> FOLL_ANON"), this also keeps get_cmdline() away from device mappings
+> with a vm_ops->access handler.
+> 
+> Fixes: a90902531a06 ("mm: Create utility function for accessing a tasks commandline value")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
-> Changes in v7:
->  - Fix the build failure reported by linux-mm CI for v6.  With batched
->    unmap flushing enabled, the CI parent (dd7acb657528) declares
->    try_to_unmap_flush_pending() in mm/internal.h.  With it disabled,
->    the header provides a static inline stub that returns false.
->    The static inline definition v6 added outside that conditional
->    conflicted with the existing declaration in the CI build.
->    mm-unstable at 2d2d9f22c9c7 has neither declaration nor stub.
->    https://github.com/linux-mm/linux-mm/actions/runs/47491537730/job/145585174003
->  - Read current->tlb_ubc.flush_required in folio_migrate_ttu_flags()
->    under CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH.  This keeps the
->    pending check in mm/migrate.c and leaves mm/internal.h unchanged
->    on both bases.
->  - Built x86-64 bzImage and modules locally on both bases with batching
->    enabled.  The build on the CI parent included both MM selftest config
->    fragments used by the job.  On each base, also compiled eight objects,
->    including mm/migrate.o and mm/rmap.o, under UML with migration enabled
->    and batched unmap flushing disabled.
->  - The uninstrumented kernel on each base passed the p13a_single
->    single-page migration smoke test.  Traced both cases below in a
->    two-node, 8-vCPU KVM guest on each v7 kernel and reran the same v5
->    image as a control.  In both cases, the workload's first async batch
->    had global trace seq=2 on the CI parent and seq=1 on mm-unstable
->    and v5.
->    * Writeback: each kernel ran 200 attempts.  In the first async
->      two-page batch, the first folio returned -EBUSY with no flush
->      pending.  Both v7 kernels flushed the second page's PTE directly
->      and left no flush pending.  v5 deferred that flush.  The second
->      page reached node 1 with its contents intact.  move_pages()
->      retried the first page synchronously, so the final per-page status
->      showed node 1 for both pages and the test printed W_DONE valid=0.
->      The verdict uses the trace of the initial async batch.
->    * Eight-page batch: at least one of the first seven pages queued a
->      flush.  Both v7 kernels and v5 deferred the eighth page's PTE
->      flush and cleared the pending state at batch end.  All eight
->      pages reached node 1 with their contents intact.
->  - checkpatch.pl reported 0 errors and 0 warnings on the code diff.
->    With --strict it also reported one alignment CHECK for the two-tab
->    continuation indent requested by David.
-> 
-> v6 and earlier test results:
-> https://lore.kernel.org/r/20261205062847.2517357-1-qiuzhiteng@hygon.cn
-> 
-> In v6, following Sashiko's review, the batching decision started using
-> the current task's actual pending state.  v5 had predicted it before
-> attempting the unmap.
-> https://lore.kernel.org/r/sashiko-outbox-250401@kernel.org
-> 
-> For comparison, in the earlier 192-vCPU KVM benchmark with a 60 GiB
-> working set, v5 throughput with balancing enabled changed by -6.6%,
-> -0.1% and +5.5% across the same three seeds.
-> 
->  mm/migrate.c | 42 +++++++++++++++++++++++++++++++++++++++---
->  1 file changed, 39 insertions(+), 3 deletions(-)
-> 
-> diff --git a/mm/migrate.c b/mm/migrate.c
-> index f59dd50b3f229eb68098ab9b16b032f8fee36eb0..0737a373c850eadbaaa2710a4e77227e6069e1fe 100644
-> --- a/mm/migrate.c
-> +++ b/mm/migrate.c
-> @@ -1227,9 +1227,41 @@ static void migrate_folio_done(struct folio *src,
->  		folio_put(src);
->  }
->  
-> +static enum ttu_flags folio_migrate_ttu_flags(struct folio *folio,
-> +		enum migrate_mode mode,
-> +		struct list_head *new_folios)
-> +{
-> +	if (mode != MIGRATE_ASYNC)
-> +		return 0;
-> +
-> +#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
-> +	/*
-> +	 * Keep batching the tail if the current task already has a batched
-> +	 * unmap flush to complete, possibly for another mm.
-> +	 */
-> +	if (current->tlb_ubc.flush_required)
-> +		return TTU_BATCH_FLUSH;
-> +#endif
 
-We'll soon have try_to_unmap_flush_pending():
-
-https://patch.msgid.link/20261201-file_folio_flush-v2-2-994d587aec8e@kernel.org
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
