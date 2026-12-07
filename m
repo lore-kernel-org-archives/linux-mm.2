@@ -1,94 +1,128 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 076ED606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:38:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0ADFD606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljdtEKga
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jcur7bRd
 Received: by kanga.kvack.org (Postfix)
-	id B19B36B05EF; Mon,  7 Dec 2026 10:38:47 -0500 (EST)
+	id 0ADC86B05EA; Mon,  7 Dec 2026 10:40:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A45B26B05F2; Mon,  7 Dec 2026 10:38:47 -0500 (EST)
+	id 0607C6B05EB; Mon,  7 Dec 2026 10:40:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 934AF6B05F3; Mon,  7 Dec 2026 10:38:47 -0500 (EST)
+	id E91F16B05F2; Mon,  7 Dec 2026 10:39:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id D91526B05EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:38:46 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7B7B0A09EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:38:46 +0000 (UTC)
-X-FDA: 85517594652.15.7D751DA
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id DAC5840011
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:38:44 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ljdtEKga;
-	spf=pass (imf01.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id AC3ED6B05EA
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:39:59 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id B551E1403D3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:39:54 +0000 (UTC)
+X-FDA: 85517597508.22.9CF0F8B
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 6A63020017
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:39:51 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=jcur7bRd;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf03.hostedemail.com: domain of lkp@intel.com designates 192.198.163.18 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796657925;
-	b=qAYPtn8kdh+cAIT1GneLW1O3AauqOAYVEGkDckSQIuMEaTZhk1stCnXH+gTlZWtDZHVTWi
-	PIBuQ+Xnc0phHATSbKRIrUI0YeyzRqMwEpjONWSLRmqUu83MMGKW6IV5742eJBTTlGNjr2
-	VNYCDKK/9k1m5OcDEoZzxdweAvwruQ4=
+	t=1796657992;
+	b=DRG0dk7qO+Uyu2bw59lLeSpdO1CfEmxxHCBeueGBoQnMcv+pSwiO416EDiG+p63lXMh2cE
+	UMRUVlGs9qE2sqmACTSaWINTyT5IPXAg/U+YgizoWqfNhm1fQOFzBpVMiqXniYkGhdmDwB
+	QbjYzz2m0Z3CY4qA/pzyDDjGnSVqW54=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796657925;
+	s=arc-20220608; t=1796657992;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=y8bdGcj2g9AXDprmZD8ist/bbjiHQCwJHGUZ2DZLJHQ=;
-	b=3LeUT4k+6LV/I5p50Z9bi0VZyKMJHZQRstZcd8pnDWy8PWQiT4dIHDH/Ca5BjBAF6k3a7M
-	G3/2Q7QOxKIwxFHIxLWNHO3ENsq7gyL8U5cfrRz8dPsWwt2uQ7LM8gwAnPuRf0S3dHaDQU
-	dZpXc6DTwCJSDXI0CI20bFaD/zgt294=
+	bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
+	b=lQPBw/G4agQ/d1gp6HWkULC6ISOjcC0i4wEAFVuz1Ft/ehxzfiPcdgpIUzzOfflVd9Q7/L
+	6DWOmn8l28iLQioU5fZtfPmdMF0DBG75JkotWBSwcmxSMdLuHESXdt8FhFD4T/qZJa3BlG
+	Qev4ViE0gI9aIWiptOvPJ5eO+WMqE9A=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ljdtEKga;
-	spf=pass (imf01.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7186B6228E;
-	Mon,  7 Dec 2026 15:38:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F280A1F00A07;
-	Mon,  7 Dec 2026 15:38:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657924;
-	bh=y8bdGcj2g9AXDprmZD8ist/bbjiHQCwJHGUZ2DZLJHQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ljdtEKgatU4Pp8ApKYPzm2TrWHQUwcUdubDRYH+Piow2uElU9OePk33eVEuiG7EI+
-	 ktSkxa3UzW6az/CgKEaPKdRZrdj6cUQQ0KGiqjAPJzT06sQgaKLpkC+93J7ublTHMu
-	 GVqNf3HyZbrsemRlgHAo7OTPiSzXybbJ4E/POfFmFP0TIfFbA2d10pY3bMn/JrFIF9
-	 w5GjWNomCoWInWagAw//ZRA4n+4wawPtqguqwntnCU7ueihPbJWJYEKaqXBQMba7DH
-	 TlUGzzYyLhTSkcHjxKqUK3KzUYa8C27YhBmyVMAm3Rh9cPete8aR8dpDtttoyAfoZT
-	 Woa+Pa7hyRoyg==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [RFC PATCH mm-new v2 1/2] mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
-Date: Mon,  7 Dec 2026 07:38:27 -0800
-Message-ID: <20261207153830.92070-2-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207153830.92070-1-sj@kernel.org>
-References: <20261207153830.92070-1-sj@kernel.org>
+	imf03.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=jcur7bRd;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf03.hostedemail.com: domain of lkp@intel.com designates 192.198.163.18 as permitted sender) smtp.mailfrom=lkp@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796657992; x=1828193992;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
+  b=jcur7bRdhWo/hJmMQs1N5SWxNEXV1G+Spu9XaUjhW7mFGtaEcTOCfLNw
+   6qY8SJwdfeutfCfoVuWzonmE4Pt3Rj/N76J6TVCD9MPGmSrGQLTmDOPbZ
+   veqlAF2KPYYaBlJDBC+3yAuHwqfC2zo1zeoyze/m6NAZNO1AdwoyDzaFc
+   ojTX+S5cbnhefrme100nBck2XZk4RkdClD57lVNA16G6cWiscF0Y2G+s5
+   5eRO+hH8z8S2nAhORrCreFiZ8V5Xkp4dO+k2EKiE857+xp1m5h84Vnntp
+   9aZE5LTtJ6vOMTKsc0eI2ATkQ7ZNaKiYy5owfCV4Vch+75aAogG2K3PxL
+   w==;
+X-CSE-ConnectionGUID: xLIxya74QoKclNm4Va9xkw==
+X-CSE-MsgGUID: sMPiT2x9TMSOAXOIHDmaKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5576623"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5576623"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:39:50 -0800
+X-CSE-ConnectionGUID: JD+vCHAHRsetfsWGDv06NQ==
+X-CSE-MsgGUID: 4ZaOJOvZQx2y4kO6FeM0vA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14587138"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 07 Dec 2026 07:39:43 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xaaoV-00000001puc-1Ft9;
+	Mon, 07 Dec 2026 15:39:39 +0000
+Date: Mon, 7 Dec 2026 23:39:37 +0800
+From: kernel test robot <lkp@intel.com>
+To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
+	Justinien Bouron <jbouron@amazon.com>,
+	Nam Cao <namcao@linutronix.de>, Peter Xu <peterx@redhat.com>
+Subject: Re: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+Message-ID: <20261207232920.VE8AQ6qm-lkp@intel.com>
+References: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: a9ikwhzrqxpmorh9ww99k69pguzkae9m
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: DAC5840011
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: sjqs53fp4q8f4mp6zbcyyipkoo55zeaf
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796657924-564953
-X-HE-Meta: U2FsdGVkX1/wgDHoSPhzxmT29A2iIkrObYPlxJrolPLJxB1Y+kVEk1dpNVDmmA3Sucwy00Ta0UVoh2P3twr/pnNJ7MkNyy/3fEgFPDo0JpbAnH10APDZ9QlpfC4oejFEGHMglknCQM3MMJXnQARhs96E4WxHX11einTW7Bhrg1QX1H127KmMVyMU42ttXNVIRdxYazUp+pRmdUhLq9UCEO4Q3tY1Ysb9anjjin+GeWQ/ZaGiqD/nOVWwNxReYieMVdjtEzxSXdxzZ3hHvuE0IjuD9ppo+rZvZJJaJwTDWsYLbvPW34uqPA4beNlf4RxkYsBE+gplUXPkKbMSdUSFDuacyHQUcyfsfzHkHLG4LQDz1FNI8K5g7edPyApv80g1+pgMhxVQDNcSSlc0SoHURbVkoY4aGte0Dq3872D3aTrAHsUrk8oOhZdGMf4vzl5RAxvwjTVzuCi0YjTTj9ltxohvIIzqAA+OJKcBeVev4nGQc57cXStfJcmN0I768Lszq28TTX7QdPFsmly+c2ywBQmBmmioCTecOvU8NQgImpRWyAhHk5RQfELVSskv9G9c2kzwhbftgrNSjlWjrGqal2TGmG98NKK4JP7TZB1ScMNTSORDRPPCw3/UlyYs3kUSKjgtZ3rUeWqei1Tai206eRdXZE8GCUMEWBs+YyhXeusacEUSsSUzSrerNxlJD/13eCho4WVrl0V0n77Pni8QfX+5s50DhUrndx3vtjhyJle+0s6CeiCrT9wdMAvJ7HMDZsufjKi3n40ywFx1aUV9CZGJEMtfGNDCyywMF0GWDxvYC/7p2AytlrTdB3pcE0gtyMKXZ/MArDZYJ2u09pDnqLOf9zl08Rpp2R7/QcDCo5iZ9hyH0AOWPuJR2mjdd1TuBwm/ETmSmqxcLboxC3dnmQGaH6Rzrbc9drkcP7zfTdS3HQsnh36K7LrRVy8Hyj8rdTYO2aioPrQy2vxSFSA
- ITRtVkcJ
- dbCmK0ULIkqq++O+/MbWEjSCPdWChqgWVPJisYZz/QChWH2SGP8ir25fokdWB7OiFdA482NCNKXK7h92wHEwUgTJrVZg9stQVcg44ADADKYIDmbE7Ohkug+U5uXnpFzcP7FWxtMumhXZXSBbosZbEisBDHx0UEAgib9txyFox7AnulGbRa4T48cVfdblpe2fF3xTvmXCQn2D28Our2W+gcNqnV4GokJBKq7Ftucp2i6tynTWiYPEqpcvgPP2kOiYBtEFCNZwFWj/TWx49EERVl9Iphq8Z5dkgH/TaJvm/GherFXdiehqwO3BDTuc7xeHelCGSo98+6CrPKbV8AJAOpx/482yyLF/XXDFlP5LD9bBvSuio8MhfbUhnttanQQBooS73IW1+l8KZS3nzsUB+UQ6fzL+yYxX9hsEuaCj8D1hon93jso0jsOuo2CcvOy8KDfePdNlw5m35ktPqXfaU1E2ri+rY8ykEHwxJAGZJg5F7w+3bfuOcyuM0KPdwlvW7aO0TgB7JQiRwWNwCMdmf7dvyt2v/WNjOl6RtQUBAUof8Dn4EKW+3nYlA+ozTyTvYye0nnu8jUjJZFdKMH9GlNYx+Gqn4igOGK75mcLJ/FZqemD73XChdJGmtnt+hbBrcAYge
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 6A63020017
+X-HE-Tag: 1796657991-474343
+X-HE-Meta: U2FsdGVkX1/dtbEv6VvIdNAGR5rr6flRdUf0W8WJn90IDA6y0xiial7J1etjqooy53ST7wbftPrroYm1Qw8vkmDJR5ApecxNUoptHCkipN6S30kWVTTTRMCM6mkQLELeYLVIapbnsIBIdVii+SbaLjALhDI50INX7+se9+tCvqcfKhtn1LZKkg2vBEfkQnGybwzCQEHAJvet3ZQYBXF98tm/CWq3AAH4VmYs14sao2Mgg4yUEXgPhDtqimQ5E0/PYaGZ15iKR39lhwJa2yicBVnTR9zIVH1/nb0x+sy8e8pEhNkLXvxriugrQKimsUvboRMuoR1521hUkfbpnae+UXnlwtmdFCWbzShNxVAI2R5j1kmEaFUFVpnJwMEQWFgGP3v9b22Y5eKrOIuVwV7n5aTy0T23lbSU0eM54FMqt/LB24OBme0BHDHALzZN4WfJy8cPjSHlIglF/n+Xm6jLVKqjTX1rbreigeWfYaykn6QbRdoVeg9x+FDOdev8Ku7OH3qsL1+z9KLHNJE/RQOofa+En8kObLO68xv7c2q/2LL9MzNDQevooexxLMm65LREBnse5gREsJPH7nvJ2vHsnfKgaU1btfxmv6taaj1B542efhzZxSc3fu8GVheQYE6SoEcwMEBuHSiYXKvmc92HMi1VwhKK00Qtejd8GBLXtfR12egNRfDbtsXztTsGW1hWqNtUdGJBmVG/34tYybQ10Kpve+wupJmL+BKwspXS5DCKXPdLx7E46R5dfi7nHwihDb3PGgI1lnH1X//oggiDPUlBlHbDqtY/S6QCV6zcodXevl3LCTreb6kALSXC92iyx0+RQPrhB29D6v0jgPPdM4kyjkjMfSRsaNVsTe61wRvFU6J8XZYmD1Q6+DYwsVCpV3JXkaSs2PXtf2Rda3bMoUZmcu8jgMKeoZ/0KnKMNiDzxvYSOIxFw81uD5uH4dcpTnWZK2W/+AxDA9gIiHA
+ kEQlg/gs
+ UvX3nZzrusbMCSf0DQM+5n9yQ/vCPFBdnaeRzUk3sinxT4tBrB3v5Uj+xlowHngLN6qpVOxPnQJluy4Hd51BLm1xBMxtgMUn0EdxC8oISOSWeApBpEYoGzUlp6RpWxxW7bjFPY5PLNciqfb5tMKnBmLulI4XQ2YI1QSUD1jAeBo1JLlXJQmzUjHjcGsMa4nV7S3h90jydS8xjsuCnHvgmECMhGZgfk9Fw4z2sLa2lFr0GqkEsnR6PnQEUbCIZ73PKMXCcvGDzXC0bXJjVw/sf5fE46OE8W8Qyc6U0NNuK8JdWm1+4VW3Ozz6YJkpXmkkA++hsSXzkQI2h9mIDzJm6zISBc67WdJfk7buPPRfTy13SZhejBPjnRlBuxcj4ga9qs5u7ASiwKMs90LGQdKlMAnr1qTz9R2L+1tFxjYHd3GeOfE7r9aAFYajq0StIerIgZTqOMmPhkAJafpSGW7VBzykq75yTE1JKLZmuZQ4Cp+vz+ZZjR6DFw2VlzlnPF9N/QnQBAv/GejuXJNE4PBsZK1wtgVYLs7PqJ/GSqVt7lzqgdNfxt0qu0RoJEOsronf1uVhuz/nZDHFwFF/qPiFox8nYSaECs5pGrwyaFpA/Vy3llre4cRqi6SOjiw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,73 +131,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For DAMOS_ELIGIBLE_MEM_BP DAMOS quota goal type,
-damos_calc_eligible_bytes() walks folios of each region.  The walk start
-and end addresses are calculated entirely in the phys_addr_t.  To
-retrieve the folio in the loop, it converts the current walking address
-to pfn.  To advance to the next folio, the pfn is again converted to the
-physical address.
+Hi Nam,
 
-In some systems, phys_addr_t and pfn may have different types.  For
-example, in 32bit systems having Physical Address Extension, phys_addr_t
-is 64 bits while pfns use 32bits (unsigned long).  In such systems,
-converting a high physical address to pfn may lose some information. The
-physical address that is converted back from the information-loss pfn
-could be lower than the original address.
+kernel test robot noticed the following build errors:
 
-As a result, the walk loop can continue infinitely.  The user impact is
-bad.  From the user's perspective, DAMON stops doing the expected work.
-The kdamond fully consumes the assigned CPU.  The kdamond does not
-respond to any user request.  Users cannot stop the infinite loop, until
-the system is rebooted.  The issue is not likely to happen on real
-usages. The real users would not set such extremely high address
-regions, and test their setup before deploying to the production.
+[auto build test ERROR on tip/x86/mm]
+[also build test ERROR on mm-core/for-next vgupta-arc/for-curr arm64/for-next/core deller-parisc/for-next powerpc/next powerpc/fixes s390/features jcmvbkbc-xtensa/xtensa-for-next linus/master geert-m68k/for-next geert-m68k/for-linus v7.4-rc6 next-20261204]
+[cannot apply to vgupta-arc/for-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Fix the issue by setting an upper limit of the physical addresses.  The
-limit is set to the highest address that pfn-based conversion can be
-done without the information loss.
+url:    https://github.com/intel-lab-lkp/linux/commits/Nam-Cao/mm-Generalize-PERF_COUNT_SW_PAGE_FAULTS/20261207-110059
+base:   tip/x86/mm
+patch link:    https://lore.kernel.org/r/0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao%40linutronix.de
+patch subject: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/reproduce)
 
-Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
-Fixes: 9138e27a3bc3 ("mm/damon: add node_eligible_mem_bp goal metric")
-Cc: <stable@vger.kernel.org> # 7.2.x
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/core.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261207232920.VE8AQ6qm-lkp@intel.com/
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 6dfa31cd2207..9995df4d9a61 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -3200,6 +3200,17 @@ static unsigned long damos_get_node_memcg_used_bp(
- }
- 
- #ifdef CONFIG_DAMON_PADDR
-+
-+static phys_addr_t damon_phys_addr(unsigned long addr, unsigned long addr_unit)
-+{
-+	phys_addr_t pa;
-+
-+	pa = (phys_addr_t)addr * addr_unit;
-+	if (sizeof(phys_addr_t) != sizeof(unsigned long))
-+		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
-+	return pa;
-+}
-+
- /*
-  * damos_calc_eligible_bytes() - Calculate raw eligible bytes per node.
-  * @c:		The DAMON context.
-@@ -3231,8 +3242,8 @@ static phys_addr_t damos_calc_eligible_bytes(struct damon_ctx *c,
- 				continue;
- 
- 			/* Convert from core address units to physical bytes */
--			addr = (phys_addr_t)r->ar.start * c->addr_unit;
--			end_addr = (phys_addr_t)r->ar.end * c->addr_unit;
-+			addr = damon_phys_addr(r->ar.start, c->addr_unit);
-+			end_addr = damon_phys_addr(r->ar.end, c->addr_unit);
- 			while (addr < end_addr) {
- 				struct folio *folio;
- 				phys_addr_t folio_start, folio_end;
+All error/warnings (new ones prefixed by >>):
+
+>> arch/arm/mm/fault.c:124:46: error: call to undeclared function 'str_write_read'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
+         |                                                            ^
+>> arch/arm/mm/fault.c:124:32: warning: pointer/integer type mismatch in conditional expression ('char *' and 'int') [-Wconditional-type-mismatch]
+     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
+         |                                              ^ ~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/printk.h:534:35: note: expanded from macro 'pr_alert'
+     534 |         printk(KERN_ALERT pr_fmt(fmt), ##__VA_ARGS__)
+         |                                          ^~~~~~~~~~~
+   include/linux/printk.h:511:60: note: expanded from macro 'printk'
+     511 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+         |                                                            ^~~~~~~~~~~
+   include/linux/printk.h:483:19: note: expanded from macro 'printk_index_wrap'
+     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+         |                                 ^~~~~~~~~~~
+   1 warning and 1 error generated.
+
+
+vim +/str_write_read +124 arch/arm/mm/fault.c
+
+3c341b217414d1 Wang Kefeng       2021-12-03  116  
+2e707106fac7f8 Wang Kefeng       2021-09-22  117  static void die_kernel_fault(const char *msg, struct mm_struct *mm,
+2e707106fac7f8 Wang Kefeng       2021-09-22  118  			     unsigned long addr, unsigned int fsr,
+2e707106fac7f8 Wang Kefeng       2021-09-22  119  			     struct pt_regs *regs)
+2e707106fac7f8 Wang Kefeng       2021-09-22  120  {
+2e707106fac7f8 Wang Kefeng       2021-09-22  121  	bust_spinlocks(1);
+2e707106fac7f8 Wang Kefeng       2021-09-22  122  	pr_alert("8<--- cut here ---\n");
+b40b84b120f5cb Wang Kefeng       2022-10-11  123  	pr_alert("Unable to handle kernel %s at virtual address %08lx when %s\n",
+fb0e5f266ebc86 Kuninori Morimoto 2025-08-07 @124  		 msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
+2e707106fac7f8 Wang Kefeng       2021-09-22  125  
+2e707106fac7f8 Wang Kefeng       2021-09-22  126  	show_pte(KERN_ALERT, mm, addr);
+2e707106fac7f8 Wang Kefeng       2021-09-22  127  	die("Oops", regs, fsr);
+2e707106fac7f8 Wang Kefeng       2021-09-22  128  	bust_spinlocks(0);
+0e25498f8cd43c Eric W. Biederman 2021-06-28  129  	make_task_dead(SIGKILL);
+2e707106fac7f8 Wang Kefeng       2021-09-22  130  }
+2e707106fac7f8 Wang Kefeng       2021-09-22  131  
+
 -- 
-2.47.3
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
