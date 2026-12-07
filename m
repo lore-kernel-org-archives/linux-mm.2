@@ -1,122 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED7CF606A324
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 17:15:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B5AC606A32D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 17:22:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=HnpktOtx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWnxD2bY
 Received: by kanga.kvack.org (Postfix)
-	id 027476B00EF; Mon,  7 Dec 2026 12:15:34 -0500 (EST)
+	id 910CC6B05B2; Mon,  7 Dec 2026 12:22:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F19D06B05B1; Mon,  7 Dec 2026 12:15:33 -0500 (EST)
+	id 8C1C16B05B3; Mon,  7 Dec 2026 12:22:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E09046B05B4; Mon,  7 Dec 2026 12:15:33 -0500 (EST)
+	id 789866B05B4; Mon,  7 Dec 2026 12:22:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id A6A346B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:15:33 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 31F97C09DE
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:15:33 +0000 (UTC)
-X-FDA: 85517838546.11.7C3321A
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 61D80C0009
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:15:31 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=cs.unc.edu header.s=google header.b=HnpktOtx;
-	spf=pass (imf22.hostedemail.com: domain of hengyul@cs.unc.edu designates 209.85.222.177 as permitted sender) smtp.mailfrom=hengyul@cs.unc.edu;
-	dmarc=pass (policy=quarantine) header.from=cs.unc.edu
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796663731;
-	b=gP4JTnIFpGlhBmAUfQQRSLl7TDCVVcICZef+Na9OlWE+Zi1c6e/bPoR7Y8y8K5DZAtiymh
-	z1FFwLpykavf4VmtKDovFN857vvG/I0qtAWtNxOMjRaxK3wq19zK8CycGY/W37vWL/wAB1
-	5uAr7VakFisRretG/z5YPXSzC1t7ZD4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796663731;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id EF8DF6B05B2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:22:28 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 750EEA0A21
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:22:28 +0000 (UTC)
+X-FDA: 85517855976.26.EF22BD7
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 7930B14000B
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:22:26 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ZWnxD2bY;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf23.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.208.41 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796664146;
+	b=60C/0OlJQoGIaJo1d9D3/xm20BFjY0WjuL8c/p2vJqxZiCivjNSLi79h7t28wVZPXBHFD7
+	3QufMoj4Tlyad1m/dACNqgIz2hhhBfUg3BNhm/tspiMx6bD5MbFNGm6oF20UIh8Y5XYKVA
+	O7M+pTb6It8P9mrRaaJE3YJjK5lXR3s=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796664146;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=pa0La+wyijMEEHxoVA8jr87KVYoL7wtl5qYxamjmTKo=;
-	b=L57G9bY5a/1rjusudEDaTMBQ/H//jMEfjHys5FZau8lT6AxM8LWu/Ztu9ZzwPN80rB26Sd
-	xhM/7nBWkVFo7qEctJ7WxzXbOB+nv1baQhVjiBXfYa2ihNeu+QaIFXERWk2uohbu6N3pbp
-	GWRh1wQxEjR1jf+MQFz3nWUmYpc/Luo=
-ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=cs.unc.edu header.s=google header.b=HnpktOtx;
-	spf=pass (imf22.hostedemail.com: domain of hengyul@cs.unc.edu designates 209.85.222.177 as permitted sender) smtp.mailfrom=hengyul@cs.unc.edu;
-	dmarc=pass (policy=quarantine) header.from=cs.unc.edu
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94961b68685so319925285a.3
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 09:15:31 -0800 (PST)
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=ub+EtpVIoM6kBIfTpBs0lBdjNKmeu7jB/LYZ5L+dBqk=;
+	b=2ZUAmjF21CMzrLVRt/AtNjfRrCZPJidbaRrnWF2TIEUC+S2DDQHXd4eIo5CmVlvqF6mqKL
+	+TQf5RSTEqal+vgcqERnCZAO9KtD89A+VVAvIVVYndLWUYuec/NAeDQeijvXcaF5rIkLW4
+	5pvCZfp5iqHA0yY0ZsHvsqNP1q4YoTk=
+ARC-Authentication-Results: i=2;
+	imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ZWnxD2bY;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf23.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.208.41 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so3690726a12.3
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 09:22:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796664145; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RHn0PsUNuUKAhv6VNMFJpt9asGLbje1bjiHDyphIk3rt5+N1oHmN+Cai1wgDNayB+y
+         nnsPkGsPBk/44EfMQWW8gGZC0fYffVCV88dWw9Qf2pGK7z4w0HltCLcS2oGN2afL2Mbb
+         0rAxNrqxz/OoNVD0y+JDfmpeXN9D3zBQAk72voKyHMs171JslmHVCVa3g6nssjIOqiEK
+         vYagtRgN7kkOAtH+bqkv7yflJXgGKUwZyE1lpuNUxu0Ws3BhRqyvyA+0/GbGKnI1LDqR
+         YcbhLMeM9qT12eONIcvxDaej4DffPm+64UhhwHXc2PgrHlh0HkJDBhozfVAss7T9bmGZ
+         gzgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ub+EtpVIoM6kBIfTpBs0lBdjNKmeu7jB/LYZ5L+dBqk=;
+        fh=4F+/3iisNK9SCtdYqNyuZbIaVqdcaF3jVc3kwS6jpDk=;
+        b=PphuuOHqr6pToe3nJWy+0wYRI8ABs3N1PLbrJ9LBv5H4lqM1yKTFG/WtA5C7KY3czs
+         0BxVI5AUrMI7fck64hxzCrk3AUvVtA25a2AFUU4YfPj0OJIsvJNuLnAjGiQ6DxtcdFKk
+         TdvvfJrthh9xHXhzz91WNy/+gtJUZwKKv/k6N0UPp9bMA7mAQJ8VthUYZ8JrenYDYOK9
+         FksKS5FdHl0wx4KiJucKQWBxkEmxi8vyvfn6YKDJHReDNIlJ1Y1/PLiMiexkjg65Aphf
+         wxiIWeN/elEzkAuTAV1IFEa+exJ0Bz6EcYM3Akvtoi5Lx48vHTeiVNB4v3IzCbBxWNwg
+         6fkw==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cs.unc.edu; s=google; t=1796663730; x=1797268530; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pa0La+wyijMEEHxoVA8jr87KVYoL7wtl5qYxamjmTKo=;
-        b=HnpktOtxvpmEzltOcD1GqBKmxb1cPFYd4oQJz3wP2LgsUcoQYT8TxKez3duS6hJQxD
-         J0UnMWh/o09I/vIwzIphX7aGtPzzHqQoR9wF3aPjfCdn++9KZ/J92JUxQ2oI3e9Swaf7
-         jETXnyFBTwmnkL9AeJC1J1qT0jfbeIu7vM82Ah58KEBY6g82k27ID+UL0ZRMcnTkjExF
-         QociZAPl/CZQOfGXIVSYSSzy3wXaxW5iiq1QW6NDra+pDQsWDyU0LpPsBZX0FNYbyTlH
-         GUr65tDcl66gBO1Raml8bJZ78eyA+Lqb6dnEA/kiT04ZgrfRjic8uYdMRkWMy7f0hEBs
-         HLTQ==
+        d=gmail.com; s=20260707; t=1796664145; x=1797268945; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ub+EtpVIoM6kBIfTpBs0lBdjNKmeu7jB/LYZ5L+dBqk=;
+        b=ZWnxD2bYuLYvV28DypfMxxRK+bxoyC+EHudH11c+hm1z4Z6ODOhnQgi/REQtpzkSn1
+         KKUiqKocA+yjxS2Zlq2+FWlhk1sMt+zG25yGQkbUqIthnM2X6kPWZ2Lxy2oypqJHhS7u
+         KCmJ9JVaUtWwQg8kVvDstl0+kMdpFc3j3i7m2Q+8qhlFMg6cHchewscPo9PWCW6wV2n9
+         LB5ijGKQWSTpX0A+77/1HclYWo3lugKC96ymbV3wSAc+gwVzspDA2q13QR3ZifZV7v9k
+         OTgg5xoHWhND7MaavyXkgITWZUnmqx7DANBj4x1TvU4+QgViyBhqnIpZzLmY91yYd3aP
+         orTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663730; x=1797268530;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pa0La+wyijMEEHxoVA8jr87KVYoL7wtl5qYxamjmTKo=;
-        b=ewBrfGsBVLebbJrSAck/mdwe1BLS08tHWLhmzh/1QNqqXbqUmWpA6sQDoLaVdBWGu+
-         /Ed5IzgQkIPmlaOaUPtRCibkxo/iubBoxZKW9q4F3rAneWLv3EPkQG9af9EhPB3MnvPh
-         66DKubjn+IBebkvGF+9iHV2leEi+bY/ssqHdQ1z2344uY2gk0zqRIgQkV5R9bFf0L4f3
-         TthOumfzl+N/rfaKD0CrvYKCx4WC/VV4EeL4znc1vvXyz5C2uELO1/bbeEImcmg3in/O
-         77y5c6zawyE5WuoWhx8sPgwnaaQzEAwwghn1dMFtFnFLl0k/iM/KNJsSchOSh2HvLeKa
-         LF+A==
-X-Forwarded-Encrypted: i=1; AL+hErH2fX8RK7Y3sL0dNy7/0IzkXdKrR8TomokDL1vSeQ7LdfUqzNf6gaTyqFcXlBC+TuUZRSLI+TpEQw==@kvack.org
-X-Gm-Message-State: APuU4Z+l41qUH4lrI17RWSb6brEV/rgQXKJeqEL8ZNQpwimfJtMDT0Gw
-	v+1KAMVz49zLmpbIUJqktpdNcikXB2FQlcAg0a4V3uWf27I7AxXaLu2qs43t2e+jMg==
-X-Gm-Gg: AZFdTZcCK9ny/lPciaOjVMohCkrCAtAnzJQz/UXDQz/BCzWIVQWAuiQJeMMfaPZSjAi
-	CqstzEi1x2iz+7ImAVNkKMrkKW4ZHgIOokBA0gpIZ6eXq2Tjbi0qEninsf3lbMOb4jjawKR1Qi9
-	5P3Yed+YMcqHMAemqmGy2uOBzyknom/fQ4FGQ1YfuK5AHtDJVeLffWZ21oq5JmP35ASSMm13q8o
-	H6t8KFm38DnnNKiqgajIGxyLxAZDjY81VTmMtHnQ8oFpP3xWBURZliloc8Al8jV9oAUEC4q192r
-	aQCu1w2kcWLbuuOe3CfEttVMBsAq0fARQd1f48Y0Dg+BPuvRroRG0WLbx6tQxQgjqjcbVRbkl68
-	dDojn54qSF9DjuxIp18QPhp0ugAKlKy19lXhJngFIrJBGm8aSKb5ZF7fZ3EIwPPU5INRyz4IQUY
-	wxTngaWt+A48nDgAyAD4finSPyDOKRDNfhRnHKF/ODyoN7fJJhNoCxezeAhl11K9QzeOeuU09xU
-	5GD8oeoerJX2ViM67zG5K7bd4/l56KAycJJL8ZGBXCRi0NkqSsigs2uxiIu4PNmQtt8O2qoD2X/
-	6RrfbxIvLz7TWXDaoCTOsPJp97wwD+O9W/WXdLxAVSPAo477HCz1nHfGEzsywK2EI8z0r9V+FQ=
-	=
-X-Received: by 2002:a05:620a:880e:b0:949:7497:7c1c with SMTP id af79cd13be357-94a82f1fd13mr1532042785a.60.1796663730446;
-        Mon, 07 Dec 2026 09:15:30 -0800 (PST)
-Received: from cobra01.cs.unc.edu (cobra01.cs.unc.edu. [152.2.130.143])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f38b794sm970028985a.6.2026.12.07.09.15.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:15:30 -0800 (PST)
-From: Hengyu Liang <hengyul@cs.unc.edu>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: Baoquan He <baoquan.he@linux.dev>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Peter Xu <peterx@redhat.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mm/gup: fault in ranges that start at address 0
-Date: Mon,  7 Dec 2026 12:15:26 -0500
-Message-ID: <20261207171526.1621748-1-hengyul@cs.unc.edu>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796664145; x=1797268945;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ub+EtpVIoM6kBIfTpBs0lBdjNKmeu7jB/LYZ5L+dBqk=;
+        b=KT7aVmctrTtubHeJIkayfOyiFRMEwT1WftLkyEj4eh6NnWkXOtUsele99FnJjeYuLE
+         Xbu3hE85X22btie8FVJrNgp1pc7hBkt1GvwFUi7SwqdSqWP0YcAy4Bf6LXfGQo9l6rq/
+         +M8xvBg5N+BB6kd+RAv37nCTWXIFlijqi/hEgdHlpzAmchwdNQcltC/opHR9K+X23RFh
+         bRBIZ6DRkIZnxEPWbDPjHmG2rE/4m6OG6I1F7/U0v2gJDtDLtMzDvep26vilLg8+3Y6Y
+         SNAVGtMrWxBVM99cnHTLHGKu1/fBPCk5jGz3wZLdvk0TQUWRYSQbnqsExU2hNoS1YDZ0
+         RT1Q==
+X-Forwarded-Encrypted: i=1; AL+hErFSEx0FJMemFBjOzmZi/mCP+M77oSYmoRTP1BI6imogBogxLuA680HJy98EnWA27Xq5BFUMrtx/SQ==@kvack.org
+X-Gm-Message-State: AB4q+uEDnyuRGB7rqiO5yZC5Aq7C+zXO0Z4TKnHCMGZohfOdC4cACE3p
+	RFKM1x3TITAfhYye/OyYlRCWWL0RGmdj2ld8d9BSGw5mvkOORGWrK0l9T809Px5uNvvJ3b8VBbv
+	kvFzneJXGWGe9Nb/9XghRHe7XbIPE0BI=
+X-Gm-Gg: AZFdTZewrRRgY40BGA/8B1jaOzVBifLrIZ7vqfpbi/OAFkqbfmmAok45+HKbLT4WoVR
+	HkeLGJmIAqFX3+1Wo2LliEzqB3JuX7CEerF201B8ybsNWo9ff4d/QXoC9PAXMbht3IMvL05i0fb
+	DhXRZPoOmhsGvp0kwAYnnhBkANxbvebfCKVyIQq5+OQ79kSll3WifB2nprwLXWsNlEFYUHVk4/I
+	IaB9mmewAcnMMhTJXwHjhZxZdnB0t3qnwdwEPd48jULp08/0r/rC3nNSYN18S6Kbu4NCTT+G871
+	aYcVt/rayqGSc+umZHIuIedGoepLTyFTB+HQ7OtnvUzf4RM30tjHsl/q0UXwimMUrwOTX82gSAv
+	K1OQIslV6AR+ejO9qSGtGeOfGZUWfwrEeMnMzPzlkpl6Ro651+KpY1ZnS+wYf6hLWaXV7KNc=
+X-Received: by 2002:a05:6402:159b:b0:6ba:bdfe:e46e with SMTP id
+ 4fb4d7f45d1cf-6bcc1f30bf2mr6116999a12.44.1796664143334; Mon, 07 Dec 2026
+ 09:22:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAMgjq7AicLjfOe5RVtkPCmzqNQSf+An+OzfwevkVUwxqyAT=Zw@mail.gmail.com>
+ <CAEmasaWiGW5rQdFjs8Oq7N8XNjmwz_ts9o6=K1RFo24hSJdvMQ@mail.gmail.com>
+In-Reply-To: <CAEmasaWiGW5rQdFjs8Oq7N8XNjmwz_ts9o6=K1RFo24hSJdvMQ@mail.gmail.com>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Tue, 8 Dec 2026 01:21:45 +0800
+X-Gm-Features: Aa3M54rp5FVPIhn9vJir0M50TWdMq6NWSAnpi1aZRsVdeHqaU7RE1T2nZfpLk5U
+Message-ID: <CAMgjq7B+izNFqHHYdEg47HU1QBx6z0tTLCzHidQPB4eR+MCppQ@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Alexandre Ghiti <alexghiti@meta.com>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: r669tofwy8tiftpk1gw3g5cr3xakkm5w
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 61D80C0009
-X-Stat-Signature: 75kz1xjy3gm337g3cyw5nqpe6ydpmk4y
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796663731-266262
-X-HE-Meta: U2FsdGVkX1/eiUyC9RGN+FJR3/VVHDIxo5QxXaZivxebc7/ZNqQkW03LVDiol1GxuOxFNyraNBhdvDylsDEpGtUrd3dU4NUxQtSVxG/69UEvxgoj0f1Zc1J+jL526iIFean5QGC9LCg2QrCgFUllTEofBlEGJ1/T1EFnS4H0MTDmbAsgW7zcWkZQF8tLS1chRGHjpuwm3QIu3kY68eapD5Fb3G4IEtOan6+x1ZZcAB6T62/Aj1bBbs8G9nvTAPALj9VPn/SSMJLcRKK295XED2FMrRiPaE60avBSmmuXw6yQM+3z61CNXtJ+koiviC9RgjLmnixRpiyCDMwK+qioFzLT/Cf0mlL+tfVULlyWg6wRAgKsU6lcw31qORGsqbMO5+duC5aegpBXFKc6s6wkhWt5rbR2w90c7ctRwugJISO5D0abuyycJKYqhai/z4aOZlzeBzKOTnzUs7DuCMuEKiZnBaMZPfcY1ML02Od6Mm4Kp3Vw/uKKUYdUibamiQzn8m8vRRsRn5DWIGoRLSJVMGHBBh7dY9lyB3QPv93KAMJVKpshF8p8z26ZVAEuy18tEPLPSavwzQ9jQeoVJpuDP5q4Suqggg1q8rPmOWvolqEExMBwXrHu2uW/a7vnVnxSrDk5dDJsAeIbIwpe2I/M5eJGD6zn5qP2Djv0iMZU1uM6n9jVZDRt/1vrM48iT5c/2TDhvh93n33bB6ROP1Mk0cmvf2ZStjxmUpumEL87IYfSVo0GVHBUAwg+hJKvCGPzegc+nH4JNPxTgmn6LPI6efjNQ11TjIN/3oGSA43tjipUlSoz/xSijHBTsF2t/ooYETZZFhdNsqS97G8rq5benvqWYmbTHcLe1+YMgpm8A3h61qWXVnwaMzxV9uMgTZ3gfTpT3GaSJoi18hl4UYohcm9e2THGXaeVrkRgqc7OeA33/jPfm2XhHVvtHIFyGWDlrSi33H2bnMifd5q9sDY
- b/hB6O15
- AjKpy0TRZqubUGRK1PMFdCIPRYWJ9CPu7OrYAwzWvZ38sVnX75TwD6Hv+14ENqZ7dtOJCrIPRvNMprgd5OBNIv5HJbT7tl4/Hcl/LvDtVjZ7KsrOeYV7Zzmc4GoHR4vnL0+BBnEedAVrc9GMGoeF2xpXb9CyEmXvrd/GD5CSPauGtRmfP7RcrsfrQgWtErlYtX9I2TAORS+pbBNgXDn08dnlnr+zokXL9fFq7AMayIsVWcVq6/vf7uP7Q1PIZb1Q5AStjGYoPK4+r8GXomEupvT7xX1C4/rhJ7ki39ghARudwSM/ovD5irxV3RoDuHEKTQQfSOE0MsPFnkRUeTIoldvP8ahGrjteIkqY9yiekoPcPtg7PaXrogxHWzBcejxAtvZNkImO9fQx8UXCvh14hXT89QQnQdTTZmmrwlEKMdVfwmW2xneSoQYj2GxRRB10GIikYnQRYFlwvnjXJFKEjSBNLXSzxx+9UTnu2NODZIHH9GkhjQPF4tFWLf3pPxynLHNJqDakPiWu+6U4=
+X-Rspamd-Queue-Id: 7930B14000B
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796664146-681001
+X-HE-Meta: U2FsdGVkX1+/klEnmucr4xzpsUg6NgHn6bvP/Dyy3pRCDiuINhRkhzR7cWcu0Z62fwxrro9Z7cy5X/CE2azQ7+zePXc/Fz9kVNWKLcSTrRKyEPgF1nJxtK6P31d2S3Eko036AjzLH5Iq5OgcdxZsGVbKrBAtwhQLNDxgXeegNZUrU3aupx0/2jAo029UhFZlobTvYOLXBxLi314rToq0ZtSFm5EaWrKaNR5GWLqNiIhdYoCu9B6NR6nAfk7uL0cAx9V63u8EDwWF3ELTAEdzorI8KkBvz4GIlBO/Hpn89JmRySmE4xS2625/Cb0YDpqPSkqt4BYY2I8Jjo8CFhZ0Jaj25R026oe8aqOVJJB1TuA3jFo1WUkUmTupPNChqYsAQH8r/PfPd+PcdwPFBvAQ8Qb634cI+ghJjV7suaGSabtIDPZvlCICxn8SfsjLQQ1apm0jnDIrw1VkkKklnS9DExYnMrc75v+sGwrUi7ESlv/TqNNetZN47Aq+n5zOpwsSCvP/g68rX5u0B09EZTMdfvK5l6XrG+i/VQ+TLbwZpj2rd2vkaV6XY5fIqDSsJ057XDF71EGjpEzGRXG6eDR5IqxDoac8CzmgQRhdEkMByOn1/y0LiGxGmof3SRHxFuzEus6ialhgfHlthW1mW4xj2FNqVFQfqMRG0j8AcmuPQxp0l3yqILwdRHBxFRVg9fZL1VbgRbjZFyevNrAtUJp7Xe77OF1W4ODjaGYHCkUNrT7Ds/oXnGivKT7KNhc/CQwSyD9oDSvEW5bVCONE6Kq60ghkEV4A5PjSDO8/razMRaYF7jnWj3g8FSB5MAVWasbja1pYZn8XXfQBcEfDnjBhZjf9Cnsq20cUawIh+pAg894w08sVFC7YnXlMJTohkhdsFNEERK1gU4um+X17zMpsgbKlIe/OSoFyI6wkVEnlL4wc6VcncUweUHjY9NYkaS7aP8FQxi3yIsi8mXKOY8A
+ t1UDGc4N
+ wD/EPY6p99Ak/GpQ/SAm5rM2j6BFJ6rZS9eBhUtugOVeKRgFMCEc6HrNhSm6vs4EGllKlmtsLdVMau97AfHRq5zUrWj5WaCuEJ/EQB/Jt8xTHsY+i60Az5K6z4Cm1koeAlGorcK4g40JUORUrVTlS0dKwSPN8tvFoYiu97lF9MhP4p9P3yS7v+keeNwU166E6UxIdtTrdnN8ZAVMiuBrTetLFWmBVzFipsPo9Lam+7t47HZUjgWBQwajmltBU2pD8nWR+IpMMmRtD8yPP6cqXGnzcU2xh5K2UZn6EZT6bu90TfJwTgD1O0fidipThPn5IMq7pvwLVlqVbMp5tNeyhfuKIlQa3VguUR1MOZ6vjKCsCCsV/RX9UboC6TOdEoPY3MhGQZxaop/5ndUma3GM9zYrmiGX0AiVPxxeVjW7qzfRyU+TSKX2WSnLqxb+aWNiFhw9nDXXNWDd9m9Cl88FT5lKYmJcEVBMNfbtq3TR1W/0aWneRcpakc1A7nWWCyuZc5D+tkRynTUiwMZGDghdGs7SAh21hSF5OmhYNEyYPtZBYJUEOr2PDphuPniK+ZMRGH0hbrZYAsbLna/l0JNsnhRmIHg8R7hrhZ5sAogmfLHhWqEdomgh+OeBuQVQpFwNi4ynx6vUdCue3UDpT7xI/Mw3kzB8K8mgly0fekcvf53NWOWaxHb3Cob4zXkL2uxQyxgKyHqlhqADdIQI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,148 +154,134 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx()
-functions") made the loops of fault_in_readable(), fault_in_writeable()
-and fault_in_safe_writeable() stop when the current address is 0, to
-detect an overflow.
+On Mon, Dec 7, 2026 at 7:03=E2=80=AFPM Alexandre Ghiti <alexghiti@meta.com>=
+ wrote:
+>
+> Hi Kairui,
+>
+> On Thu, Dec 3, 2026 at 5:32=E2=80=AFPM Kairui Song <ryncsn@gmail.com> wro=
+te:
+> >
+> > >
+> > On Wed, Dec 2, 2026 at 1:58=E2=80=AFAM Alexandre Ghiti <alex@ghiti.fr> =
+wrote:
+> > >
+> > > When an anonymous folio is reclaimed, workingset_eviction() stores a
+> > > "shadow" (the eviction cookie) in the swap slot so that a later swap-=
+in
+> > > can be recognised as a refault and, if the refault distance is short
+> > > enough, the page can be re-activated. This is how anon workingset/ref=
+ault
+> > > detection has worked since commit aae466b0052e ("mm/swap: implement
+> > > workingset detection for anonymous LRU").
+> > >
+> > > zswap writeback breaks this in two independent ways:
+> > >
+> > >   - Over-count at writeback: the shrinker allocates a buffer folio in=
+ the
+> > >     swap cache, and the allocation path counts that folio as a refaul=
+t.
+> > >
+> > >   - Lost eviction cookie at reclaim: adding the buffer to the swap ca=
+che
+> > >     overwrites the slot's shadow, so the original cookie is lost; whe=
+n the
+> > >     buffer folio is finally reclaimed a fresh, inaccurate cookie is m=
+inted
+> > >     in its place.
+> > >
+> > > This series preserves the shadow within zswap itself, without any new
+> > > swap-table or swap-slot state. At writeback, instead of erasing the f=
+reed
+> > > zswap entry, the captured shadow is parked in the zswap tree in its p=
+lace,
+> > > so it outlives the writeback buffer folio.
+> > >
+> > > Finally, the refault evaluation is moved out of the swap-cache alloca=
+tor
+> > > into the swap-in callers, so allocating the writeback buffer is no lo=
+nger
+> > > miscounted as a refault.
+> > >
+> > > Results
+> > > -------
+> > >
+> > > Measured with a sysbench OLTP (MariaDB) workload in a memory cgroup s=
+ized
+> > > so the dataset and InnoDB buffer pool both overcommit it, with the zs=
+wap
+> > > shrinker on so entries are continuously written back to an NVMe swap
+> > > device (classic LRU; MGLRU off). Anon workingset counters over each r=
+un,
+> > > baseline vs this series, mean +/- stddev over 6 and 8 runs (runs wher=
+e
+> > > mysqld aborted, which happened on both kernels, are left out):
+> > >
+> > >   workingset_refault_anon   17.93M +/- 2.17M  ->  12.70M +/- 1.08M   =
+-29%
+> > >   workingset_activate_anon   3.52M +/- 0.45M  ->   1.03M +/- 0.09M   =
+-71%
+> > >   workingset_restore_anon     721k +/-  126k  ->    153k +/-   18k   =
+-79%
+> > >
+> > > Normalised per transaction, the reduction is -34%/-73%/-80%, while th=
+e
+> > > swap work per transaction is unchanged (zswpwb -1%, pswpin -1%), so t=
+he
+> > > reduction is not from doing less work. The run-to-run variance of the=
+se
+> > > counters drops as well.
+> > >
+> > > Throughput is unaffected: transactions/s is 806 +/- 122 -> 861 +/- 94=
+,
+> > > within the run-to-run variance.
+> > >
+> >
+> > Hello Alexandre,
+> >
+> > Sorry I joined the discussion late again :P. was busy with a few other
+> > things. But as I took a look, this one is really not just a zswap probl=
+em.
+> >
+> > Swap readhead also suffers similiar problem
+>
+> Oh that's interesting, indeed swap readhead folios get "refaulted"
+> during readahead even before they are actually accessed. And if not
+> accessed at all, they get a new eviction cookie when reclaimed.
+>
+> But then it's all about what the cookie means: is it the time of last
+> eviction from memory? Or last access?
 
-However, the loops then do not run at all for a range that starts at
-address 0, and the functions report that nothing was faulted in. As of
-now, a write() from a buffer at address 0 fails with EFAULT when the
-page is mapped but not present yet. Mapping address 0 is uncommon today,
-and usually only root can do it, because of vm.mmap_min_addr.
+It's called refault distane so, refault -> reaccess, I think... And
+readahead doesn't mean the folio is really used or useful.
 
-The issue can be reproduced with this program, run as root:
+Same for MGLRU, the refs count means accessed. And I did see
+performance gain from the design I described below at that time.
 
-    #include <fcntl.h>
-    #include <stdio.h>
-    #include <sys/mman.h>
-    #include <unistd.h>
+> > and about 3 years ago I
+> > tried to implemeted something like hold the shadow in page->index
+> > until the folio is added back to the VMA (actual fault) and it worked
+> > internally. Because when the folio is still in swap cache and being
+> > mappingless, it's folio->index is compeletly idle. And given the fact
+> > that folio->index is suppose to mean the offset in the mapping, when
+> > the folio is in swap cache mapping, it's offset is swap entry which is
+> > in folio->private already, folio->index then can be used for something
+> > else. IIRC that's not hard to implement, but it might be a bit ugly
+> > unless we find good definitions for helpers and structs and need some
+> > smart tricks to handle a few corner cases. We moved away from that
+> > during the rebase because the gain was trivial for ZRAM, and since we
+> > mostly use ZRAM, we tried pushing that upstream, but it's very
+> > outdated. But will something like that work better? And maybe we can
+> > work on a similar approach? So we can reuse it for both ZSWAP / common
+> > SWAP readahead.
+>
+> So I implemented this solution and I have to admit that it's much
+> cleaner, requiring fewer zswap additions and less zswap-specific code
+> inside core mm.
+>
+> I can send an RFC and take the temperature if you want.
 
-    int main(void)
-    {
-            int fd = open("file", O_WRONLY | O_CREAT, 0644);
-
-            mmap(NULL, 4096, PROT_READ | PROT_WRITE,
-                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
-            printf("%zd\n", write(fd, NULL, 7));
-            return 0;
-    }
-
-Before commit a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx()
-functions"), the result is:
-
-    7
-
-After that commit, the result is:
-
-    -1
-
-With this patch, the result is the same as before that commit.
-
-This patch computes the page-aligned end of the range first, 0 if the
-range reaches the top of the address space, and runs the loops until the
-current address reaches it, like before that commit.
-
-Fixes: a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx() functions")
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
----
-v2:
-- Compute the end of the range before the loops instead of stopping at
-  address 0, and drop the old comments (David Hildenbrand).
-- Say that mapping address 0 is uncommon and usually needs root
-  (David Hildenbrand).
-- Drop Cc stable.
-
-v1: https://lore.kernel.org/all/20261125173202.3636133-1-hengyul@cs.unc.edu/
-
- mm/gup.c | 36 ++++++++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 12 deletions(-)
-
-diff --git a/mm/gup.c b/mm/gup.c
-index 7605da0e06d8..f9af6034248f 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -2075,16 +2075,20 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
- size_t fault_in_writeable(char __user *uaddr, size_t size)
- {
- 	const unsigned long start = (unsigned long)uaddr;
--	const unsigned long end = start + size;
--	unsigned long cur;
-+	unsigned long end, cur;
- 
- 	if (unlikely(size == 0))
- 		return 0;
- 	if (!user_write_access_begin(uaddr, size))
- 		return size;
- 
--	/* Stop once we overflow to 0. */
--	for (cur = start; cur && cur < end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
-+	/* Page-aligned end of the range, 0 if it reaches the top. */
-+	if (check_add_overflow(start, size, &end))
-+		end = 0;
-+	else
-+		end = PAGE_ALIGN(end);
-+
-+	for (cur = start; cur != end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
- 		unsafe_put_user(0, (char __user *)cur, out);
- out:
- 	user_write_access_end();
-@@ -2144,17 +2148,21 @@ EXPORT_SYMBOL(fault_in_subpage_writeable);
- size_t fault_in_safe_writeable(const char __user *uaddr, size_t size)
- {
- 	const unsigned long start = (unsigned long)uaddr;
--	const unsigned long end = start + size;
--	unsigned long cur;
-+	unsigned long end, cur;
- 	struct mm_struct *mm = current->mm;
- 	bool unlocked = false;
- 
- 	if (unlikely(size == 0))
- 		return 0;
- 
-+	/* Page-aligned end of the range, 0 if it reaches the top. */
-+	if (check_add_overflow(start, size, &end))
-+		end = 0;
-+	else
-+		end = PAGE_ALIGN(end);
-+
- 	mmap_read_lock(mm);
--	/* Stop once we overflow to 0. */
--	for (cur = start; cur && cur < end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
-+	for (cur = start; cur != end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
- 		if (fixup_user_fault(mm, cur, FAULT_FLAG_WRITE, &unlocked))
- 			break;
- 	mmap_read_unlock(mm);
-@@ -2176,8 +2184,7 @@ EXPORT_SYMBOL(fault_in_safe_writeable);
- size_t fault_in_readable(const char __user *uaddr, size_t size)
- {
- 	const unsigned long start = (unsigned long)uaddr;
--	const unsigned long end = start + size;
--	unsigned long cur;
-+	unsigned long end, cur;
- 	volatile char c;
- 
- 	if (unlikely(size == 0))
-@@ -2185,8 +2192,13 @@ size_t fault_in_readable(const char __user *uaddr, size_t size)
- 	if (!user_read_access_begin(uaddr, size))
- 		return size;
- 
--	/* Stop once we overflow to 0. */
--	for (cur = start; cur && cur < end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
-+	/* Page-aligned end of the range, 0 if it reaches the top. */
-+	if (check_add_overflow(start, size, &end))
-+		end = 0;
-+	else
-+		end = PAGE_ALIGN(end);
-+
-+	for (cur = start; cur != end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
- 		unsafe_get_user(c, (const char __user *)cur, out);
- out:
- 	user_read_access_end();
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.53.0
-
+Thanks! My only concern is that if people think it's a "abuse" of
+folio info, we may do some discussion and RFC on that to figure out if
+there is a cleaner way to do it I think :)
 
