@@ -1,153 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BE09606A333
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 23:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4A56606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 23:36:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaCYJnFM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HENf+mpU
 Received: by kanga.kvack.org (Postfix)
-	id 8CF3A6B05B1; Mon,  7 Dec 2026 18:36:16 -0500 (EST)
+	id C2CFE6B05B3; Mon,  7 Dec 2026 18:36:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 880D46B05B2; Mon,  7 Dec 2026 18:36:16 -0500 (EST)
+	id BB5586B05B4; Mon,  7 Dec 2026 18:36:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7204A6B05B3; Mon,  7 Dec 2026 18:36:16 -0500 (EST)
+	id A7E006B05B5; Mon,  7 Dec 2026 18:36:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0DC236B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:36:16 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9B9DE140520
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:36:15 +0000 (UTC)
-X-FDA: 85518797910.04.26405E7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 03B3140005
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:36:13 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QaCYJnFM;
-	spf=pass (imf04.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 359536B05B3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:36:51 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 40D6E12051F
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:36:50 +0000 (UTC)
+X-FDA: 85518799380.17.525DCC5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 9484F1A000C
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:36:48 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HENf+mpU;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796686574;
-	b=MHTdREA9WXGhfzBud4El+4aJvvuTvvWGz4L2qwrKzOfqauA8qKFytenu2ZEqQzLgvZT7Yp
-	zp6ouZsPV2/Icjdto1NAqFD3AL5grTlvJKBWn0E7MX17Whs+4o3AKhSSGMmf/G1zUqXQru
-	SP18Pa3KYkYKUN6jRl85Zpwz/VUcog0=
+	t=1796686608;
+	b=LKc4CadOCNU8j5OvOO5qHshI4jLeFEgTsSe0cgs4iQWOx57P8AamZzj2xSbpen4P85YtcU
+	eIQSloIUFIsm4OHs35G3B5ApFzzS1Kb2ilsEjNRKo3QUc0gvs/9uyI3hMTafkmmUhiYdpx
+	ludTkqEcPZw5ER3HI/JfBxWZwu5IJsQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796686574;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796686608;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
-	b=FJvyt6n8kza86mHwRIN+FDPGZaFYScsTD4/zf1rLp9noM3UM4ZKQWe2QcGEGO7XmKRohR5
-	z2unoeWbDS+VlU2EtTYlVsy3QkdaXktUMZgIFpgiOEww9PyNv5EWBScLI8l9sIQAm3ZuX/
-	2XWKHNiBA29lDoAGIRVwtbRQGredaC4=
+	bh=RItvus+68zhmMKNnMDiiygTJ4VdB0UeSS8p7qGw71lk=;
+	b=ugkK4Wu8LMbhni/BzppTSflS1Z3N//O8S/HQimgx2UKUwL7NOYP/DLB+tzhiy/oCTgPkZQ
+	XZ9l6GTzWDd5axsh58xWOc+UXZsUE9XN4kQNwnWEaLjDi5VXFysJm9sKvJbnEh/czTff/X
+	6OQqa+oVL0Xefvtnq7VmNbwZPph9gy8=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QaCYJnFM;
-	spf=pass (imf04.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HENf+mpU;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id CB52E61F44;
-	Mon,  7 Dec 2026 23:36:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D08F71F00A07;
-	Mon,  7 Dec 2026 23:36:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D6FF740BF8;
+	Mon,  7 Dec 2026 23:36:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FAF31F00936;
+	Mon,  7 Dec 2026 23:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686572;
-	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QaCYJnFMiQyNWWj69fNPmVOJ/qY3LZHe8y8v/J0b8hgaiK2xVQt8Iw5q0b1ScDeQa
-	 Ein8S4Uho5oBBDB4jZ4uBbQP4GnduFo8TZHU3s9RAYUwva3I79tjMEPlBbHnTaTMnD
-	 2X6RmIWWF8BE8xWAlMx/dHxgNzbYY2XbWAhxnN01XxWWStREBlbSwrhG+jSb6BzK1b
-	 iXW9Cc8ZCmU7pV+rAIzlyfXof0qYr2Sac2fBnWjb65gj+w9dRcyoVwfDzvL8rbN7uW
-	 ypVYclxgJ9yc2lVaMBGian7H15IyqwwD2mJkddp3RCYwgyCcNO1O1g4Ci3q2fiDh5S
-	 bRa8BNa5xBX5g==
-Date: Tue, 8 Dec 2026 01:36:08 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axdC6M8UwEnO5HLN@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
- <axcSYFV-Cjia8tPy@kernel.org>
- <axcTRvhNbcwpRFoN@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axcTRvhNbcwpRFoN@kernel.org>
-X-Stat-Signature: hgqkn84ap7tiwo4trywwg5tyc5t4o3nr
+	s=k20260515; t=1796686607;
+	bh=RItvus+68zhmMKNnMDiiygTJ4VdB0UeSS8p7qGw71lk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HENf+mpUsAuDB7INjenQLcGI1bWUWrybDcXaS0TqiTYq7pQsZcWIcWBCd3+mlQRBr
+	 tr2MufWADKStm5jGkbiTG51l2klNpjJCgVVxAKCOlRRSZ7gQpOVgJVL0ICqL4cb9Ea
+	 H2kQm9+5mFZ8eg/p/pT0YPRRQ7AvrK1hQe5u1Y/foC1GTL03BQMMeaf8A/BT7rfF3C
+	 r22ExptI+7OmR/Gh2EY9s60WvHe7FMefC/6WAdyFvgLzl5/vQJ2q5nEDnjSif6GFS8
+	 xrsm5DfUrRLGI2uxXak2vWSmYsZ0pnMkTWR0rmLqWgFCYohEFUiUXQFFCAo7DDOj22
+	 aAGbw8e8iJdsQ==
+Message-ID: <sashiko-outbox-255397@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 12/21] selinux: revalidate inherited files before
+ taking exec_update_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-12-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-12-74de97910ece@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:36:46 +0000
+X-Stat-Signature: 6dpnwn3t51fezdtcz5zemhmns5ho8hjf
 X-Rspam-User:
-X-Rspamd-Queue-Id: 03B3140005
-X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796686573-704041
-X-HE-Meta: U2FsdGVkX1+EMRUUXZsPKBKtlf+vT0ZFICnYQZ4m2yn1iAVCFD7e1fBkdc9o5wfoev4TjwaJVffDwN2pjMSjIqi7UIWA1weHoHhvfQ0VF974Pcgn44hS42lItZghk4Re6NnCvE5qFG2vVM9BFMX1ZUXus/tkdSxKo5vHhFHu6Y3Z4I6zjMekh30Tvps56m7fhOrEknL11fVOzC9KWuSE6nMM+GTtT+m4kDVOXv3Pec10Pl1lxX6JnPDubNcIlIauSTCNZx0y7Ac1oL1Pc2B+KBT9O+vdwQ0gaVGwASi+22VQmzBkJ/qh4N5xOwd3rKS5xdJ2pcIDj2MVla2C9MtY85OqbguV4bVmoKyJOkgTcAP3oMGA2WAoQqBhkTthF50nQrVoLRJO7zO5Z3CijnHfwZkgGFQyWAmSP2QYNivNgUw0OrtIexOChaRR1FbvXpJjQRZqrWrkAKUpDTZ0Q6DpZewy29zT4Y53bdc0B7m8yjvfCp4LfbVbqNRMYd4CupvPvdpkHFHZJ80sng+0zzynbgGhu7Fh4HysDP14Lb9tesHl/kqeapQI86HPeDnqlVlh0DLNmoElVhNilXV731EXkdZLcbBBjj4kECp4Husy14pCHb50igilZzbloSPhxJEpPDx69boC1ODNjud/KgBt8BCXSyxq1wvTMM00wRA2fa8i7NJdOkv+HBjmjvyMSsHUEDd8AKucWmL4a5wtJ8pFemg5gNmTroeO3LIR5ygu707JOSw1XcJm/RobICpJyoSp/uf0nJnFIQ4Khxmmak53pYxj4kTveKRcIeabpqgbiuzuCod7Na7gRHM1XctsFjqubL6A+zhe6wuIxbKPDgg2zsy7+ykLdW0xbFuCvctkp8MSouzoJ+XuNPyDxWnxuagvv4yj04tVqfpciNDjvhvo9xuJLi8RSaA7rJf/BKn5izXZUPADUgKJ28PPUBibrJUUcU+bXwS30eq3Pg1bWPD
- 8ZHhv9X/
- vH4q7LQ3udXkV//BSljEC9e3xbcZIe7qM57ik4fyR5QNY3DoV8txOVHLcEfNRXKF70yhS/mZ+5Fvv2nWlCZGAejh8MWeid/dS1TP24BHRBUyqGLRFYw+ClO5XkG0jfsT0gAMgC9qxbWoUtabpW7c/f7w6Pl0TIg2sqrDIFMEIFr/uBddUR5krzjoyd8bUaWybw3DvobFkCqAgJKGbTzesDsKon1/Awnpd4dAYzIqueXRl/LZ9dzCJ9GxUKu1IpVHAJ3GJbuE5HYEXRhLPftDoHvdueRFTI88OD1X6E8ehCYL5tIYa4rHua7nToFCUYVHmh+9XhoqwzuSgXoL3ydOaVsTUweDGx1CJJZA0gc8k1lJnDKKalD4mOsVkNXLSYRTrzqvFD2SNVAQmD3BkdocPZN7vVnWbNccUoKWQ12NMGrf/PrincQkgjkwMhIoVApEkdRoPgzOvp4xuh7fFjk/0wpgXRcadFlSsnKEkQLOlpXFxIR83+gB3gqsy6jPVuED8rK1RmWAkJTCI0dS9Na2QstUOQjmjthEaMsOd9jyUy0fqnvRrGFjmZCsye3E9WT7AJI7GvXqbMV3weNNPcXLVYLOPnMQeusQmObzO
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 9484F1A000C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796686608-537219
+X-HE-Meta: U2FsdGVkX1+sV5297SBBIBTH447Aet1U+8HwzkUAZSGn49oueZi1lPfNkUEbcu+t7kPc7Cul6jX11kZ2mHRdzK8IPUFHKv0aVqCeyqjeyUXOY/IYsSL6OsEwZDqzFpt/r6eGr6Uvt4LffEM3U+2s+ZgBiSeK1Pnlj9fDeSGZirqG/qIUzPfJ6z4U9bzcPJ4/FFKcy4ta3irGJnXfU8e6GrNsu3ktPOeUWclZKIMR8eBKRswP9IQM0q8MgCgXbjmP1/akG3jlWvzpfVCbb9MxxAZhw/5RPYEP7BMIghsDvEAlREE+uZcDBKeXP6WjVF4Tr+Pd4c+fpN57+2+QgqpT3s6ndSbC1D5yZramVZDbTUst9WFpup9YMc+YnwKTMkxjbNxhyLwW6MbkXbFwNqUGwZMbf6ybAOyOmTkxsZNL+Bv44PJaeMsOA81iLndriM2DXJP2wbPk0QJGpPAFfMFrf+JadkhQlEirlDjMn2ebdlIdnytDPAS2kMaY1LL6vTq3K4yagfyy3HQ9TnipcXpwnJIgUyTJdeTx6mVsLCSqZGUBVIB4evDXGBi3AKwQkpR9D109xMeJ+UGVnte2VySt/W1+1/TGvLtTIKfIyQIkrAtB0InF+KpNfjlfhmCIdQMx5eQI3lT5JM+NXRpu1x1B4TyUJBF/NxNVTdZTxx65bULmtHGtipqM3HAxoB5rjZ9K3AFdigy1NNco/LabpGDX6pfkFSRYoLaVOT3PqMWN75Icv+dl9tThsH8mzcy7a0QBWUgqqEQfo4IkPALPsDY2PHGELB5e8wC4/dYYDSJTrPwg//8IOuQlni1ES+0p35OMInfnEHDPTKZQ0A2Wu4ZwhoWG95VH+T8p0tQIgb5XiV2/erdPu9qs336+/VN9D2JtLlyKYl5dk9kay0trPOFXxAuWkj4Zp8MuIn+QTyy4mD30CUuFaejFXqTNB0b2fi3AWvz+nDu+VvWq7OcLm5W
+ l5pyFsuO
+ 7+f2LSB075qLOdIbGB7zKm43Kux1SZ9pBDfC0TrMmYAg+QJapXq6CV5hTvZNtH1Shp3NwlVYiQnNqcQAoSa5WN+5VIjcyNpcso66XqieZOgpLuq5vtPo7sgdiLJFxALZKkjmhM/FC2pH5kSzPQlm4o2a3vsnKmP5xExIFFJd+e+m3uEs/TJpp7NomFvPMuDlHnn4hbpwkVclTpvFBjHRa5xPxA2UBHT5B1DuHmOT0/wlH4dEY05OOsPOvsVxSuenkJxEDj1ZGiatAOF1uOfsDtZlBk8Tvqcul68QP252NuokDg5nV1kJuwUZdn3MsMZPqettsrF1RZ/wmB7U3M7/Ji9dnYO3lz+TPAIeAp0jKbCWNg8G8O4hEpwKK5uaoHjuIWhmQc2g6smuht7ezRZarAlhmEPk2+w79u9q124ucb4yZQ0ZjGmzKnYXfItJI073Po3Hk+YSEAsBVSBc+Qvl+0VwKpe5L5ktFHOGcSpH4yQdzSfq6jW1RZQcKJtK/eI/OUe5TbIWVvC7gKIAHQ75pPQ4cNpPzhU/QFyfic+pkD+8Ot1Od+2Kt0UW141+MkEvB9alKUfMZxqwPrGPZ1g2XGw2Bl9YMC419m6LYLjFDXCr8Jus5UJttNk1Z8sMgQKkLLNM5DjmvfCsIpWMMcWrvYNDVhhWylvwaG5x/hje9B1w6X1hjmdHbVhL9VLxIEBW/aon4NeAFoV73iXs8pr0e/VcvJlUS3U/hPiIf52BTvbR8W1pFLJkFdzFLIFNlIMVJut426nMPa2hJs7HXVKljuUpxpzPrMB00gmaEXdZsbW+7apbXwsZat+bgU5oDFFgpMch42f2lrvnzEWcM6qk/8ohtFQJRbBrHaKKcibQx8cdhUHKLiDF834rseJdubBnt0hYa
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,125 +95,96 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Mon, Dec 07, 2026 at 10:12:59PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> > > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> > > safely mutate process-wide filesystem state in place before spawning a
-> > > child into a target namespace set.
-> > > 
-> > > Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> > > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> > > whose root mount has been installed. Transition the run from
-> > > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> > > process so it becomes PID 1, serialize concurrent entrants on waitq
-> > > until bootstrap resolves, and admit subsequent callers into the running
-> > > PID namespace until teardown begins.
-> > > 
-> > > Derive child credentials from current, require CAP_SYS_ADMIN and
-> > > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> > > namespace, preserve caller umask, reset dumpability when exec_state
-> > > originates outside the target user namespace, commit time namespace vvar
-> > > mappings after copy_process() succeeds, and look up the live mount
-> > > namespace root. Call security_namespace_use() for each namespace of
-> > > the run that current is not a member of. Restrict companion flags to
-> > > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> > > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
-> > > 
-> > > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> > > teardown scan between PID allocation and publication can miss the
-> > > child. For forks that cross into a different PID namespace, also
-> > > check the ancestors because the caller may not be visible to the scan.
-> > > For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> > > teardown as before. Reuse the ancestor check in runfd.
-> > > 
-> > > Co-developed-by: David Howells <dhowells@redhat.com>
-> > > Signed-off-by: David Howells <dhowells@redhat.com>
-> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > 
-> > My current standing with clone3() is that it depends:
-> > 
-> > 1. If a container is a task_struct with extra jingles attached, clone3()
-> >    is actually by force majeure way to go. In the case runfd(), there
-> >    is nothing but task_struct's. Some of them are pinned with runs
-> >    but they are still task_structs.
-> > 2. If a container is an object that is not a transmutation of a
-> >    task_struct i.e. but instead a parallel entity, using clone3()
-> >    is by force majeure forbidden. Then it absolutely makes sense
-> >    to have something PIDNS_EMPTY.
-> > 
-> > What is quite interesting neutral observation about Cells and runfd()
-> > and somehow intriguing is that they are completely disjoint. I.e.  you
-> > can have both features in the same kernel image without them fighting
-> > with each other (tested with few minor tweaks). It's just fascinating
-> > how you can end up from so completely different angles to two different
-> > features aiming the similar goals with no much at all intersection.
-> > 
-> > Considering just how complex both are, I just think what are the odds
-> > of this happening but that's how it is. There goes my lottery...
-> > Anyway, for what it is worth you could have them as independent
-> > defence layers too.
-> > 
-> > That proves at least the claim I originally had i.e., that I'm not
-> > doing the same thing as Cells BUT without weighting over another.
-> > This is actually really favoring property for both patch sets.
-> > 
-> > I.e., just formally speaking, I've not formally stepped over anyone's
-> > toes ;-) I've done zero lines of code of that. Weird.
-> 
-> And for this reason I can also say that I'm eagerly waiting for new
-> Cells series and can help on making it better because these are not
-> formally competing features.
-> 
-> It's benefical to pursue these orthogonal ideas further.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selinux: no_tty() runs before flush_signal_handlers() on exec
+--
 
-I think I got one model think of this now.
+commit 0bb3d3afc2ce9f3bf0eaca18ffdbb6f470a99f18
+Author: Christian Brauner <brauner@kernel.org>
 
-runfd() is an isolated layer and after more deeply studying Cells,
-it is a migratable envelope.
+selinux: revalidate inherited files before taking exec_update_lock
 
-The problems where Cells hits the wall are:
+This commit moves flush_unauthorized_files() out of
+selinux_bprm_committing_creds() into the new selinux_bprm_revalidate_files()
+hook so inherited files are revalidated before exec_update_lock is taken.
 
-1. It's a mixed bag. With a better scope everybody would get it,
-   and then it would makes sense.
-2. Because Cells tries to solve all container problems in a
-   single feature it is hard to migrate into, and will not fix
-   the threat scenarios associated with coding agents at scale.
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index ebad9760038b8..9e12bf079a829 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -2531,6 +2531,20 @@ static inline void flush_unauthorized_files(const =
+struct cred *cred,
+>  		fput(devnull);
+>  }
+> =20
+> +/*
+> + * Close files for which the new task SID is not authorized. Called befo=
+re
+> + * exec_update_lock is taken as closing files may block in the filesyste=
+m.
+> + */
+> +static void selinux_bprm_revalidate_files(const struct linux_binprm *bpr=
+m)
+> +{
+> +	const struct cred_security_struct *new_crsec =3D selinux_cred(bprm->cre=
+d);
+> +
+> +	if (new_crsec->sid =3D=3D new_crsec->osid)
+> +		return;
+> +
+> +	flush_unauthorized_files(bprm->cred, current->files);
+> +}
+> +
+>  /*
+>   * Prepare a process for imminent new credential changes due to exec
+>   */
+> @@ -2544,9 +2558,6 @@ static void selinux_bprm_committing_creds(const str=
+uct linux_binprm *bprm)
+>  	if (new_crsec->sid =3D=3D new_crsec->osid)
+>  		return;
+> =20
+> -	/* Close files for which the new task SID is not authorized. */
+> -	flush_unauthorized_files(bprm->cred, current->files);
+> -
+>  	/* Always clear parent death signal on SID transitions. */
+>  	current->pdeath_signal =3D 0;
 
-By taking "isolation" and "migration" into disjoint pieces the
-role of Cells becomes quite obvious.
+[Severity: Medium]
+Does moving flush_unauthorized_files() here cause no_tty() to run before
+flush_signal_handlers() and break SIGHUP delivery on controlling-tty
+revocation?
 
-Here's an imaginary example:
+In begin_new_exec(), security_bprm_revalidate_files() runs before
+exec_mmap() and flush_signal_handlers(me, 0).  Previously, no_tty() ran
+from selinux_bprm_committing_creds() after caught signal handlers had
+been reset to SIG_DFL.
 
-	int cellfd = cell_create(-1, 0);
-	cell_configure(cellfd, CELL_SET_FD, "budget", cg_dfd, 0);
+When a session leader in the foreground process group has a custom
+SIGHUP handler and transitions to a domain denied tty access and
+PROCESS__SIGINH, no_tty() -> disassociate_ctty(0) -> kill_pgrp() sends
+SIGHUP while the custom handler is still active.
 
-	int run_app = runfd(0);
-	ioctl(userns_fd, NS_SET_IDMAP, &idmap);
+complete_signal() then sees sig_fatal() as false and queues SIGHUP
+without setting SIGNAL_GROUP_EXIT or SIGKILL.
 
-	int run_sidecar = runfd(0);
-	ioctl(run_sidecar, RUNFD_SHARE_NSFD, netns_fd);
+Since flush_signal_handlers() does not promote queued signals,
+selinux_bprm_committed_creds() sees !fatal_signal_pending(current) and
+flushes shared_pending, silently dropping SIGHUP so the new program
+survives instead of terminating.
 
-	cell_configure(cellfd, CELL_ADD_RUNFD, "app", run_app, 0);
-	cell_configure(cellfd, CELL_ADD_RUNFD, "sidecar", run_sidecar, 0);
-	cell_configure(cellfd, CELL_CMD_SEAL, NULL, 0, 0);
+Additionally, when SIGHUP is already SIG_DFL, no_tty() now sets
+fatal_signal_pending(current) before exec_mmap(), allowing a contended
+down_write_killable(&tsk->signal->exec_update_lock) to fail with -EINTR
+and abort begin_new_exec() before commit_creds().
 
-	struct clone_args args = {
-	    .flags  = CLONE_INTO_RUN | CLONE_CLEAR_SIGHAND,
-	    .run_fd = run_app,
-	};
-	pid_t init_pid = clone3(&args, sizeof(args));
+Since no_tty() does not close files or call filesystem ->flush()
+methods, keeping controlling-tty revocation in
+selinux_bprm_committing_creds() would avoid both regressions.
 
-Please don't nitpick, I think it demonstrates the high-level idea
-reasonably well.
-
-This way we can (A) patch the Internet, and (B) by pratical means
-get everything that everybody wants in much more stable overall
-construction.
-
-I thought I was insane booting up kernel with with Cells + runfd()
-but this is what that experiment unpurged. I think this is progress.
-
-Br, Jarkko
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D12
 
