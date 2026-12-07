@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8CCE6606A322
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 05:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06781606A699
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 05:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhDqWIvs
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gS+ieDjI
 Received: by kanga.kvack.org (Postfix)
-	id 6369E6B05BB; Mon,  7 Dec 2026 00:18:14 -0500 (EST)
+	id 7BDFC6B05C0; Mon,  7 Dec 2026 00:18:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 60E386B05BD; Mon,  7 Dec 2026 00:18:14 -0500 (EST)
+	id 76E946B05C1; Mon,  7 Dec 2026 00:18:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 524AA6B05BE; Mon,  7 Dec 2026 00:18:14 -0500 (EST)
+	id 65E586B05C2; Mon,  7 Dec 2026 00:18:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id F0C0C6B05BB
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 00:18:13 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6560B1407ED
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:18:13 +0000 (UTC)
-X-FDA: 85516030866.17.8FBD1FF
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id CAB9010000A
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:18:11 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=GhDqWIvs;
-	spf=pass (imf05.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 2D74D6B05C0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 00:18:30 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 97BC61A080D
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:18:29 +0000 (UTC)
+X-FDA: 85516031538.09.51903AB
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 163BB40009
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:18:27 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=gS+ieDjI;
+	spf=pass (imf11.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796620692;
-	b=u0KuSb11wUKniKl6Mt7BSwlj2O2AmhGcycIPiknEwSsOddmKiYmwDlkNK/cb9wCNDyjAzG
-	jRwfc4nx/KWiOm3yjbnv3AJfDkAq0vDJuwADNorJqmBI+pKC6VoukJc6RBp5zl6NWGzPtV
-	YNzYNxoqppN3H7j3pbDZCyM6YDihOSs=
+	t=1796620708;
+	b=HRCMGG7YFKBWKeHGkWyTgKEBK+jQGBLRp/lGXuTYQZH9nrdsEPr3u0QhHksiG8GacmXawv
+	sum3C0qsRHrtBm7sJiQVQb4Zg36sr44lOBOu20RbXEwtSUQS47yZcJAx2Gcx4SHNqsiSL0
+	hu+atRtGEVeToNBFyIjkO3dngK0zhh4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796620692;
+	s=arc-20220608; t=1796620708;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uEVfAcrIiWSDzFxGKaOUd6OaCy+SoW0Y/AD+F3z/pdA=;
-	b=e31cp3JvP+ZyuPkcXydlv9vtqx1MeAMaWXNhypatslOd90H2sG9aDP0bCt5Fh1C+WEf201
-	6kh3aonc8o/CGZiIMZpFaYcv2oFB91iZuF+qMov9IaFMcsM9Cl4VphS6JYqMbDmKt3xLBb
-	4OqzqaLzw7WXdAZjkbZJNq20W70Ccno=
+	bh=+mL0fc9++hsZDTW1NsIlPMUKshpI8Ae3Vdy80SXP8sY=;
+	b=UOWyCZaLe3ZT3B4T1BHlviCWAhWvM+47Rt1XhoJAJty/MyodK7oHr6wc2z3lOgvyWtxp81
+	e3edsvelY1mfoTam//LtP5Im2LwGqi85pBAVzy3olT0LIrplFhQ0EvcxxIMyzRW3eY4vkh
+	2OKCLZVyxP6wtbD30Ftfvy6YVLzA3sM=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=GhDqWIvs;
-	spf=pass (imf05.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	imf11.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=gS+ieDjI;
+	spf=pass (imf11.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EEC4A439D8;
-	Mon,  7 Dec 2026 05:18:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F6B1F0093B;
-	Mon,  7 Dec 2026 05:18:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9662B61CD5;
+	Mon,  7 Dec 2026 05:18:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AE41F0093B;
+	Mon,  7 Dec 2026 05:18:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620690;
-	bh=uEVfAcrIiWSDzFxGKaOUd6OaCy+SoW0Y/AD+F3z/pdA=;
+	s=k20260515; t=1796620707;
+	bh=+mL0fc9++hsZDTW1NsIlPMUKshpI8Ae3Vdy80SXP8sY=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=GhDqWIvsOM6c8ukxqW/eVEFbm/nAfLx2SdVn8NTYmi9MXHVxTYSYHJddQYgu9MAzE
-	 YITA88AirFrOUoKQmGqcuFVTaxC2Oh30BWfLNWuNQKzs4imZPh7vB0phveWhid5S7/
-	 pgFMLfAxiupcUmVFpstiAEWX22HwkP/rpCkAvDJWX/khkMBBDauzglyHX2wlDqRVUh
-	 LdXxo4Ip+hxvDK8V54t/zNX00VDKnzEU7NlU0/SbVDirPSfcuOl2II9rBRCHFPhrU2
-	 SJQMeg7Fm5HTYFvB4hPz+ArcxMYJbfZKEKswjop/1CqLcjCTNanj35yoYiy15vWTEb
-	 q5xggTD4vPKTQ==
-Content-Type: multipart/mixed; boundary="===============5323952123942527360=="
+	b=gS+ieDjIzUJfjMfFKp29YGTF1qY1lZPDqDPvqqtZhtCbX1xtFekves9Lajs3zKLtE
+	 F6/AXrzTmk13wFM8cmaN32u0LQMRmeZbEzU+6IXQ98Sl5F57QHxLn0AabH1dKd0Ml+
+	 jJQCIQOo9cwWU6o1diOwDPee7Nh2vcvw0CrRFU9sU57aKbkmHqRVT0kCJq1/IhUy+d
+	 kMw/eCrdBFdTZ/Yb2jgu95tt8dQIzkirWTh3jx27ao61FMmQ9CeQeuYI4LW+v19c09
+	 QY5Av4iFSWDhmMc3lIsUiVft2xEBkFw5Rzs4W/DkT6LSiwOHz8ZnhP3GUSGqhDrXNe
+	 LW3k2SHjnEIjA==
+Content-Type: multipart/mixed; boundary="===============1525949941336557372=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <d0a936c095bfae61335f8c33b97f1f704e981f31b5a7942cab21da8e1f6857aa@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
-References: <20261207044042.3902629-29-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the userspace API manual
+Message-Id: <f4746fbc8e41bb192989feb3894e8037edba92d6c91697c4b3a0cbebfd42f581@mail.kernel.org>
+In-Reply-To: <20261207044042.3902629-22-jarkko@kernel.org>
+References: <20261207044042.3902629-22-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
 From: bot+bpf-ci@kernel.org
 To: jarkko@kernel.org,fsdevel@vger.kernel.org
 Cc: jarkko@kernel.org, bpf@vger.kernel.org,
@@ -101,19 +101,19 @@ Cc: jarkko@kernel.org, bpf@vger.kernel.org,
 	ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
 	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev,
 	mason@kernel.org, ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:18:04 +0000 (UTC)
-X-Stat-Signature: 3tz7oyni86f6qatozz4ou4rqw5yjc5jd
+Date: Mon,  7 Dec 2026 05:18:20 +0000 (UTC)
 X-Rspam-User:
+X-Rspamd-Queue-Id: 163BB40009
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 6pdw3sc6oe6yaffj5zkzzgnudu87m7e3
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: CAB9010000A
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796620691-377199
-X-HE-Meta: U2FsdGVkX187+o4rthb8wxB2uRYm1ohM+IIRQWNfTJDacEo07OVSAVno0Nx1m3DPi9909ILYaZD1aQuAusnq8xaLsqDwsHeYGii+sSWeUHmGJiypeqv15q5fz+m8rpb3ZMcESViW+0+HU286EZwNcIWM57A+k94HVlF1SgYqfN9VrunW3peTBqGoUkLbEWhcHUQ637Hc4Uj3DJ3FeP4nYQslqcMJkrE3+s7XtF2WEtY/U3xYIQryOBSWgzdlIIBA1cAOJbDJahTZ6Arxi3XhPIiGG23Dz0rHNQNdOj18JwEmGhoKLGjQkC5aygp6mdmG3EipL6nDhfOFuliEaVN+fNlXTHHzg2FQclB2aB9JCaaPv5O49o+WidYxTvdWM7D0z06IJFH3+Iin8gUZPEDMNVo5Guyg9c9wQEgydGj86dZrLNe6LlE+Tk4iXCHN/rK8dwUbQnqRBabiIjTRNlUdg47mB1WlUCsfrq8+r/tkKzI9DICmXoP0mVhWrWZtdwGbMIx2a+BoInD9QlgYgOT+eXwi9Bwg9Q5DfJHW7Uljhj8bIcp7l25z+htzEFT+9xTAP61cb+ItpSgvVwwJwUq3gAaDf5r5tFWO44406HbU6ihlwCwQdVS/aynwkgbR+ZZGXbyKb+0LlKFv0uZAA8fF4KGiPlstjPMzcvTM3uLNZoMewLRbnM6nMmKEbvK17fELa/WvZRpK7LD9TmhpXPwnE0mSPDdCWhcfe1J1sFahbqqvKW1vyXO0HGXQJSJA6MIQyHIXIvbUHyvE+EPXaNULZUJoNlsBwW9S0GPN2U9hoztA2ZQqjeWd5KvaFe6uP5wDIb2DgcGG4lhbp3SO3/4zfhHVxlWGM2FATV7JoLo0qK6+aako3rvsx3naDizitVlKC1nDtcuKl/BGn8rB8TWBsaQLJMkjenH2QkhEdDJcuLqMvapka+70Xyq1aIDQxxVD+yUpH0rMmlLtq2gdu+6
- XJR4sctv
- 85TUtLusC/G7qz56rfskhAZaVK7mI5mYyjTGROVPzsLKyjt3h67fvkN/k5qK6JRYibASlMElhGZSP7t0srBqqycUN5mjgs7vON9nHKeXPc2LnyEQWH3j8cw8n3wfJ9jLPDA0CwNcMb29UZkiqi5fvlvhi44zHqSvEoyxxuvcprM0KJTIwi7XLekV6AHTK7uRVEsQDOPBfenlXI05pZfwAX6aKznJx5f2P7dYr37T3FTUJvm0h8m3fWJaL0iM8hfwDZ16fBjEgmVFrAKwWF91QmFrjzPGZB3PbycpPpmlkFCjGtoMqZ+0BCXWIQ1ULj0PR671cBV2LvePr8b24lSyknE4x9Yk1Z3Kr22pdA873+hmULVLDWruex089VYmiy3Kbw2hRABY2/zMzdocQBJWhLURvnGDR1KtGojv8cEihfurLkiO6tURfzdJc4usjOOkxoPdrz4RXItfGtFLK5UEQEp89nciWtUQJKMj/9JGHI64BfT+pszQ70pus58Jfv4bbXZ1BeDFM4aRrCb+1oRfRDla2B9YDuvcqEBl1lTwrdye/MkB2dUIuV+S/BdfCmJHdUV0zrp+CCf2B79F/Ehxb+Fkwtgsf0NMXMD+ooZ8uoTqR/qpnsC2qo7wlh79TJW0ETTnbL6LeQQ6J0Fb2Hed9MDFrt2NZ7tPWVKBj+fwUZK21kz735qkZVn4/jks0/U+WUvH0
+X-HE-Tag: 1796620707-848757
+X-HE-Meta: U2FsdGVkX18DqV6BmsKTit0Adilay107vog3DVO+wmFpCWhUpyMxtL4A5Mw9BJZ4G9hoQhPryiiLOaMeZlLRUcWFJOxPTbrg/MpTp/dFaHbPwBQmsAMI3Myn3Rs1wKnnuclVJOyHozB30bWZyD7Z2QsWdsx7CMmwccRC0WmLi3/Myg20An2DvbqB7dxdiQUQTXsvjfhl70bxUih1je/EIwNNpFLt3KdgaFT+lqzBZunSHKm8WsDxhCyomYGas80nPp2dDgMALcY2mSr187orhjgE9x+2S9JL0XzkYtHLLRKfxhZtnOEvJjvQpgTj8QeMPmBz0tRB0+XOKbjDlR1M3pDcJb5NGweY9E97ds+dg7/gL61xQDJTwS+yBSv904JswoZKUmaRaYqSuMDk3bxU1cjmO2fuQbfarJMaTzSXuQj0NtNikVvx82dpHvBAFhvi2Hr3ygs4RKwbxKcwysWxiLhNWmTphmpCA9+0s6EkXLIWulEFDN3ozO/e3loGb1SMLl1Cxel72FUAiXOCwQUL4hY3JDYMrleqJARrfkLDeViIXuqk1eClpivvy+NmwoZto65nC6OryxNUPfd7ypiniRJFwdplN+VllnVPStIqVn0pYXXJJ1nU+0pXY9YHiMMS7c5czQqqaO/tqKdGImGjRv+BdonzVqyScOl2bUtfBUzFOJ43JQ96Vi5qTKZt09/NZPxAVDKXM/1FYGpSfQDXCpu/ykcEdz1m24mtW5FSf37MtAVenvP9fPMWKm16ghZPq5BPcFX80rKm2AIWEwx4fFZXWhpmZ8125DKPMUnl9WwiKnN2F2tDPDUHgshnOG5KFC4gqBML5gIoPuXUK0pOPHJQclnwHi3rUDHxm4SlRH21zoYkDu5vXcxYoHpfB0x9hVBZ+Op5ZOhBiMm6sFfgOfn8iXlGkxYrPYtJJCvOsJGWXS/vW+ha3M9MTXyErVnvPFmvACGQdpiaOYdDzIf
+ s8ZEjF9a
+ 73hQMtSYfAUF8wNjHI3lR1oDok6HiH8AXvvtXym8KH4jzvjDavfCr7D0PKAll4DzXNiWCiA8WZqS/Eefo8zVOr8FJmy6laJ2FvHaU0Q9oUsLuue7DGEZl46hTZsIShzpJCxl2l/LVnbwL0RRWOwaEgiiRBOqZgRp7yc4NurGBn5Em7crFNHgfvJQW6GnHqSsZuBPPQeZQVcZ1o94GhLfZPpRJ487i5Bzc9gKxnuBW9EAyv+k3vGRLkDGOMvzxsvhryQ8dfqsSEg1C3PPcnXR3Mgia7IDm2DXnRkbnhUsIqFAuAt7yBbE6jRT3WBaHfOH06HcAIfXL3JgMFtpT/1H17NRRpPGBGufiCvjciIU8Nt5Ra4k3rKEimXvuWRYZ+hMgi7PVNHnLkqm8dM5XL92GzJNEWZ3XcBP+8b+Kz9m7ne+426fsU0uL6pYpzCoZO3rSjFpEkot5de+peHD7sf1Pb/BgfaP9CYc86DYL585KmP89qGGjOklEQUO0VqJ8CTMNZcCp1bce4T6TVYD7zsr2sEa3PyusICSaayOoyKwWwNlVgF7TBN2TH5DHGxuLG2asCEomtrbxHyCfNCrVA4G0id9ZOB7qGoBZYPU3TY1P5Ed5TBGtZavyZdDjx3fdgQHL9Z27AOGLiHs1cFbM/g3xjvqG5UoeSKx1CXRFoPgfHhdBxSc5o45zKMZpHyJiqwKv+FEkeBcf7jd6F4tb2OBDOJOju577qqkUn5hoj9He0PhhLvc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,57 +122,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5323952123942527360==
+--===============1525949941336557372==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> docs: Include runfd kernel-doc in the userspace API manual
+> fork: Support CLONE_INTO_RUNFD in clone3()
 
-TL;DR: Documentation nit: the runfd page's devpts note, "Never reserves ptys
-for the host", reads as the opposite of the actual behaviour, where run-bound
-devpts cannot use the host-reserved ptys.
+TL;DR: In runfd_finish_fork(), the -EINVAL to -EBUSY reclassification runs
+after runfd_abort(), so it may race with a woken waiter and wrongly return
+-EBUSY on a failed clone3(CLONE_INTO_RUNFD).
 
-> diff --git a/Documentation/userspace-api/runfd.rst b/Documentation/userspace-api/runfd.rst
-> new file mode 100644
-> --- /dev/null
-> +++ b/Documentation/userspace-api/runfd.rst
+> diff --git a/kernel/runfd.c b/kernel/runfd.c
+> --- a/kernel/runfd.c
+> +++ b/kernel/runfd.c
 
 [ ... ]
 
-> +==========  ==========================================================
-> +Filesystem  Notes
-> +==========  ==========================================================
-> +tmpfs
-> +ramfs
-> +devpts      Never reserves ptys for the host. ``ptmx`` is owned by root
-> +            of the run, if mapped. ``uid=`` and ``gid=`` must be mapped
-> +            in the run.
+> +int runfd_finish_fork(struct kernel_clone_args *args,
+> +		      struct task_struct *p)
+> +{
 
-Is "Never reserves ptys for the host" the intended meaning?
+[ ... ]
 
-devpts_init_fs_context() never sets mount_opts.reserve for a run-bound
-instance:
+> +	ret = PTR_ERR(p);
+> +	if (args->run_bootstrapping) {
+> +		runfd_abort(run);
+> +		if (ret == -EINVAL && !args->set_tid_size &&
+> +		    (READ_ONCE(pid_ns->child_reaper) ||
+> +		     (READ_ONCE(pid_ns->pid_allocated) & ~PIDNS_ADDING)))
+> +			ret = -EBUSY;
+> +	}
 
-    if (fc->purpose == FS_CONTEXT_FOR_MOUNT &&
-        !fc->run_bound &&
-        fc->user_ns == &init_user_ns &&
-        current->nsproxy->mnt_ns == init_task.nsproxy->mnt_ns)
-            fsi->mount_opts.reserve = true;
+Can the -EBUSY reclassification here race with another caller?
 
-and devpts_new_index() then limits such an instance to
-pty_limit - pty_reserve:
+runfd_abort() puts the run back to RUNFD_NEW and calls wake_up_all() on
+run->waitq before pid_ns->child_reaper and pid_ns->pid_allocated are read.
+Until then the failing caller holds RUNFD_STARTING exclusively, so the
+check can only see a PID namespace that was entered outside runfd.
 
-    if (atomic_inc_return(&pty_count) >= (pty_limit -
-                      (fsi->mount_opts.reserve ? 0 : pty_reserve)))
-            goto out;
+Once runfd_abort() has run, a woken waiter in runfd_prepare_fork() can move
+the run to RUNFD_STARTING again and get through alloc_pid() in
+copy_process().  That raises pid_allocated, and the failing caller then
+turns its -EINVAL into -EBUSY.
 
-So a run-bound devpts always leaves kernel.pty.reserve ptys available to
-instances mounted from the initial mount namespace.  Read literally, the
-note says the run's devpts does not keep any ptys reserved for the host.
+For example, clone3(CLONE_INTO_RUNFD | CLONE_PIDFD | CLONE_PIDFD_AUTOKILL)
+without CLONE_AUTOREAP fails in copy_process() with -EINVAL.  If a second
+thread was blocked in wait_event_killable() at that point, the first
+caller can return -EBUSY, which otherwise means the run already has PID 1.
 
-Would wording such as "Cannot use the ptys reserved for the host
-(kernel.pty.reserve)" describe the behaviour more accurately?
+Would it be better to do the reclassification before runfd_abort(), while
+the run is still in RUNFD_STARTING?
 
 
 ---
@@ -180,5 +180,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============5323952123942527360==--
+--===============1525949941336557372==--
 
