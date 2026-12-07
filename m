@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2849606BF83
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 04:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E4EF606C608
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 04:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBzzPm5D
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtjGt0+J
 Received: by kanga.kvack.org (Postfix)
-	id 60A7F6B05C5; Sun,  6 Dec 2026 23:42:03 -0500 (EST)
+	id 101E56B05C7; Sun,  6 Dec 2026 23:42:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5BBCA6B05C6; Sun,  6 Dec 2026 23:42:03 -0500 (EST)
+	id 0655A6B05C8; Sun,  6 Dec 2026 23:42:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 435A36B05C7; Sun,  6 Dec 2026 23:42:03 -0500 (EST)
+	id E47C46B05C9; Sun,  6 Dec 2026 23:42:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id DCAE56B05C5
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:42:02 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A4D376B05C7
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:42:06 -0500 (EST)
 Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 54F24C08A6
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:42:02 +0000 (UTC)
-X-FDA: 85515939684.10.2CCB4C8
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 224771A0802
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:42:06 +0000 (UTC)
+X-FDA: 85515939852.10.AFA000D
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id BB47A4000B
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:42:00 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kBzzPm5D;
-	spf=pass (imf17.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf08.hostedemail.com (Postfix) with ESMTP id 8C594160012
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:42:04 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AtjGt0+J;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796618520;
-	b=tiBbPX4xr1d7w/Pzwt45RQs3tLhRhSlpqTukCcpVGfzKw7RRhXEOm4SkwocVBIN8ur4ngc
-	2xcZtZS2Cjybwu9OXm6OiZvYRRfMgOAVjAzrCFsvuY026liP6A5hHtvKdY5Fi81rXlybXX
-	bumqYe/6UzyS7vs7SwZAZD9Ga7RDbu0=
+	t=1796618524;
+	b=b/YHxeO4oC91jsNUAF884J4QHrlF1ewLKPmDbuZSKoxGGnRxWIKVpzoJhckR7KqY2qhmfV
+	WKj1YkzwdGfOzVeHrk6QDfJ0GCXytmO7bXfkAXpsHDIaGvGyFfyyvrtbhiUiOZVSWrcYrn
+	sKk7gr+bPtTEgU6Zw7WbXFo22Kv+JBA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796618520;
+	s=arc-20220608; t=1796618524;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nNrpRLfVHo6exKy1VZ/T9m+/7O+ntHyueJHb4mYbhL4=;
-	b=GPrhpL4uD7pSGuI/Hgv+XdWNJZ6iCP0EMrpemgZlNPO+lITl5cxnEA/x4CH1SDHIj9tXBU
-	szVnU8kDLJAgE9Xu6CyorMUdbxsV697XjH3w4GFCCaQQbFoKjpEkfoyK2kSYD0WtXI/8aX
-	CBhKn+af8nrNva3nv06A33tidjpv5+Q=
+	bh=ucPjX6GDyYMBFbq0qpPFG2J2alIcn6wvUoZNKmYxr3Q=;
+	b=ZKvhWAczqxf9Q/oKHPOpZosDwfnC635eSREEL79cpboelqFgUFoOXo0Tl3zel0/yGI2zBY
+	8ahDzePZknzbJ5c3L6C2k5mEIsOWgbjE3VYG+HvTOY4Ccvxc80v0GTNt15ygo5rvkXcLQD
+	J1PwJk5TZ1J+6G+4ixDO7SFBphuwxeQ=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kBzzPm5D;
-	spf=pass (imf17.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AtjGt0+J;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 42C5960DB6;
-	Mon,  7 Dec 2026 04:42:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2E2201F00A12;
-	Mon,  7 Dec 2026 04:41:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 292DD61C5C;
+	Mon,  7 Dec 2026 04:42:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2EC491F00A12;
+	Mon,  7 Dec 2026 04:42:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618519;
-	bh=nNrpRLfVHo6exKy1VZ/T9m+/7O+ntHyueJHb4mYbhL4=;
+	s=k20260515; t=1796618523;
+	bh=ucPjX6GDyYMBFbq0qpPFG2J2alIcn6wvUoZNKmYxr3Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kBzzPm5DTH/zZzn928SDR4l0H6UcaTkFkTTfj2r7v8OaFNcuVwCh55IpK5SvgPtns
-	 H3FB/CxqMTSrmWaSBFeGrGApHC6KlzAaQ4IqpOp/Ix9g+GnnezayCx9HYwlJdG3sS8
-	 y19NXt3CbMAbzMGkXwLLPjamNecC0QL/Rku8Rn0qzsIqt22NFIRfHh+ciXU+N0ha/9
-	 jv97zrdciCCAm58AAhHFDWzaRhnZazmpdgX7xuht4G3+AYyLSpfGzQLTS03Rlmk6xW
-	 pBVqWfIlBy4kj2VxDzH/1eWI/F+3VDvWCBk695rz9jFKQBo+XC931UxTgbVnU8kib2
-	 ue0bNJJScByYw==
+	b=AtjGt0+JOx/Iz71UM2Vll+4CMNi892IS2Ek/F6R2Y0eY3VnT/VvdmLFJvuBNwCmIv
+	 XjnXMDycJkWu362dZ0bI3m/Zs/JseMqaYM4nC4DXu9a2fhqvKWG13OLU+A1ocXHY6p
+	 uoaJ3QaaNTHgy3xfonKpfNmhjXXXD4w3GQhF9hb9zv2nspAhZ+QRKZl+OV9zs8rMHQ
+	 R+2jDHo3nmjZ+pW8KStGxOBP6NepU4K+gJhHvgYfFJtlwuWZAEJyTTHoegxiDHc2gK
+	 ludhFxL3XWdc+kvQnSn73HfZ12E3n67Ul3um+fD29gifW5j4g6ei2ZnGx9md8Tf9Ef
+	 x5GoO2e7irf/A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 16/29] runfd: Add runfd() system call
-Date: Mon,  7 Dec 2026 06:40:29 +0200
-Message-ID: <20261207044042.3902629-17-jarkko@kernel.org>
+Subject: [RFC PATCH v11 17/29] runfd: Add RUNFD_GET_NSFD ioctl
+Date: Mon,  7 Dec 2026 06:40:30 +0200
+Message-ID: <20261207044042.3902629-18-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: i5taw3gxunb3wyn6j3mgxm8ha5xoxzrn
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: BB47A4000B
-X-Rspamd-Server: rspam09
+X-Stat-Signature: uy3hpr55ikb5om97cpn3rxugnqsf8rer
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796618520-103608
-X-HE-Meta: U2FsdGVkX18jEB6MPR9VsTRp6MMnCb0/kD8EQ9jOI3oUPg72BVHyYzofxrZV/YufTQDTfOhM4jeqNz/gvUJ4rqGBy7cCL9Y3VdedskyLRQCd8IAbLbtcNQaseoRwdzJ8rRs9aDYC+aMzGTPamYC8fgjrpT7fIZg++AqFOfxP4ft3NexmW30RHr/n2KNk9pzU5RPes00+xnspXGfiuy2CCq6eVRX3K033zV7ppKvn+bNnsMxmhk8jGwuzCab5fW9EXpLnqEvhfquvFwaTVMvVjxo1Yt/q/2L2taZovQwdEijmNaLNuJ/lTz21UnySXcVvm1bWVoqV/rxgGb6TFtW/VmZ9EFl3BYr9mIYA8+/KPpataoDsen1tiupB59q0gtL1kVfpTjzwG3Llox/nGfYRU+3QzqXLnVYp9nI+FPr2Z83Rx8tQHSFbEM7qEf8qZ00hZZ/4wYWzinGwpUICbXJQd1zR5UJiVAcrgrXwLP9LNK/J9up3RStev7asxqhNYt6elkQ5+x521xfRAFkwhoOYTDl8ZJxtJG2ua5fsPcIKlw3XIucpFopSByCf0Y0kCqis+fDbRb0dr0yaTF9NFU/XPyzUa0u+dPsT6BZ9VT90a4XCe3QoYYJaNGUF/YZJdK15qY/P1tkbJ6aw3REv9yn/5Ou7BrpEiT/WugVnjbzzzFE2K6i5sqgq6Ob1nc9muBeDUxIrAXUONViieeVvhOzBCvpbF5X/1TL52RmyGcP67vveBrZUUnA3KeraJ6MUGOpfqx2/KgyWS2waQ2buDlIDs+nJI7Acccz+d8P3czPZb5QwYux/yYE8yU6bAZUGWvTOo2w6A9pW7BWAoJWczCb6jubBTLKnTRU5ekGc2Q246WpJm3qALgLt8y+DCpXQWc8L+DCiz3ihOOBuNt1lDUkd8jNYk6fe5tV3Lbr45tTVRLHkmwBSjvWUPXyu61PUAGgOJIf/5OlWvL37rPWBOXe
- tJyST1e8
- AwHonW4bQVVLw1sVswUBenldMDAe3SN/XvPAh38ArDu3r+W5Dg3ObMIxvEpCKgnCIPDSttc+8liPAWvWO1Dj4SOSi4arSjCJoqLdDotREK6SL4Ot03OW0TNVRkipo7wMRUHV/PnwBgwySU7i436vZ2eRrJXqK0ARUAifsHFxfppeWvScZ4m9MmgZAFlZ/QBHQm5C26stZ2UrNe1Rs4LeZFETF/jWEtWgiWfHVrpsX+CBzkgB48OKGy8Nc2QHdK2OeTBG5x+S2LyjNn6lr8x/JdSXoCVZd4mZFyDq7uWBfdBfscSKKGzJSKPiqnS36ZX3tTgvNEqeJ71ctZ3fYS5CxiANRaLJhMPIZiN+DoqN+TubMvU0GMGVWhm9f0Mi0Mmyv1oPnK6PD5mrTX5u4FsteKKodPTqjGSDftHGZShOtQj33CNp3cxSPV67zicLowYFJBIigCeqOzPk9vpYUy6qTexulGJR3RJZ3203RNu9GGV+q+/rYgiF7aOPGSOhPJwvqNQzl0mzNKNWPcnw=
+X-Rspamd-Queue-Id: 8C594160012
+X-HE-Tag: 1796618524-509472
+X-HE-Meta: U2FsdGVkX196j93Ezp+jjlvZk4Vh+pJPc8w3VfQWgHIT72xjRjTdbBPJoRxa0+ko3NWhlKZAWN5xk43QUXIAlpx5ahoJnbNLIGbCBGG5/RvkEkaMXxLgbvWuUjJzrSj4oLUAKDmF/bYgpB2wa/+coxCUmeeQmN95/d+mBdjmO/apKYLJmyLhrKuZj2hf/au9bsRoOnGodG+NzZ1X4UVvUkKq8rnIVLx1UAj1h9WquDLKKq7g+ecXNWbOQcI+l6kjWhknYTza3ksk3CSDchxobWKU2i+blfOIACrwB71Z3DeVmbV9QX4WwqZGntK8lkGU5oHLpAzK+IlCUuDRve/BArR+79/E5XcB2gCMNb/AJaXQpeCx5xQsgFajiB5j4aSspu8PgxmjjWRYWBNdgpRcKljbdAh9oVKLVPuC6azmmIw8c3JSTJDY/kBLcdmbH51pAPiGky9nqJtzUugOTsRqtMX8xwTF3fslWaXhQvaTj5kOQakPM7jNVm3AdHLEGHAgSbdsWFlTy/jNrxNr67RMgH5zmUuhLwI3PKC+b2ifoKNiW2acXR5lHqpfkt5L1aGK0by28XWmO9s4qcAro8x0V/+wANiCQZ1NOG4bXzA0z/xyGYMmjDggVCTZhZCmRm2CEt35t2QwuDBlFG3tGlyffru84O0k8wGxILcGFawCFJcTTy5yloPw/0pjOLOIz10UaKY5zNAA01kBMER/5hGDe+Gn7TNsR7fkIZggDYlWKVqP7TGmZTnMFAkLITJhK9apbIWu6Af/CJzn1MYpkitTPynh97tuXDxk1sa6mStiDShUcT8b0ph+YL6cJL/KoOaJCWq9vasVxY5pjHlTW3u78sQiQthWMJe7DTzIOSkuBGwz26qt646YbHrwP6g9UCqkQAfG91Wrsk0UGaX3Kw+I14MTaGtMtzanXwji14rsbARA4bXgg34UEwRkngNx85W9GyddjvDIs/btKKbYYvm
+ ILPMHxWS
+ 7Q0VhejfxQ5HKMB0xW/fFdsGCJDQcZATcF7K3MCN35uxffy8cr42wBtcWW0+EKxNrXKPhhlwxEZVKqFazVL1O1mFgdF00mOo+9YUKy/9rIEHTsdpIcCJauSMYD67jiAiNKF7MqdCqwoNG/Bru4wVFTMXwJiH61sHPqmBgTvR0QJY9tU6nh7pcUlXdQgNsHvxWJTh9BwOyg0usYOXQWhVNh/bV0t89LJ3zsNuZcH10P/fXizWabiGUQw9DWUgA4nNHYR76i7Z3LWCLBm0bWtnjVFDyJ1YlJ4Gx0VifJQ0jzJm2n5LIQCPF9TQI68E2EVxMr6JQD+IJxHsWK6Sefs0bsRajOI8+yPGdzCh2RhbonVKcmCqyuVMur7YTVwkgqEzyiS4S80ZByqsQifNSuFYJTj9zXZE0hZBpk8vX3zBW9awsilbqbN/MHfAwK7aq1pLeOJtH7L6B9rXVcOiQjX8eIR91/ss7mI+tQ20YevXGa8EGYceCpE0hvaONO9hLpFbukKuplhWzMMQbzyB7feOdmgxkElrmewx53sEs
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,167 +167,192 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Setting up an isolated namespace environment from a multithreaded
-manager process currently requires helper processes to call unshare()
-and pass file descriptors back over sockets.
+Standalone namespace operations such as NS_SET_IDMAP and
+move_mount(..., MOVE_MOUNT_T_MNTNS) operate on nsfs file descriptors,
+requiring a way to obtain member namespace fds from a run file
+descriptor before any process has entered it.
 
-Add the runfd() system call to allocate a run owning a
-fresh user namespace alongside dedicated empty mount
-(CLONE_EMPTY_MNTNS), PID, UTS, IPC, network, cgroup, and time
-namespaces, and return its anonymous-inode file descriptor. Because a
-run encapsulates process lifecycle and mount delegation rather than
-an nsfs namespace entity, keep it separate from namespace creation APIs.
-Finalize the nsproxy time namespace and pin active references for the
-lifetime of the run.
+Add the RUNFD_GET_NSFD ioctl to open an O_CLOEXEC nsfs file
+descriptor for a requested member namespace when the caller holds
+CAP_SYS_ADMIN in the run's user namespace, additionally requiring
+an ancestor active PID namespace and a running init process for
+CLONE_NEWPID.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/syscalls.h |   1 +
- kernel/runfd.c           | 108 +++++++++++++++++++++++++++++++++++++++
- kernel/sys_ni.c          |   3 ++
- 3 files changed, 112 insertions(+)
+ fs/internal.h              |  1 -
+ include/linux/nsfs.h       |  1 +
+ include/uapi/linux/runfd.h | 19 ++++++++++
+ kernel/runfd.c             | 76 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 96 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
-index 552d9710a0d5..2c2db703a005 100644
---- a/include/linux/syscalls.h
-+++ b/include/linux/syscalls.h
-@@ -1006,6 +1006,7 @@ asmlinkage long sys_lsm_get_self_attr(unsigned int attr, struct lsm_ctx __user *
- asmlinkage long sys_lsm_set_self_attr(unsigned int attr, struct lsm_ctx __user *ctx,
- 				      u32 size, u32 flags);
- asmlinkage long sys_lsm_list_modules(u64 __user *ids, u32 __user *size, u32 flags);
-+asmlinkage long sys_runfd(unsigned int flags);
+diff --git a/fs/internal.h b/fs/internal.h
+index 3f2fbac40f8e..ee3f796241ac 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -250,7 +250,6 @@ extern void mnt_pin_kill(struct mount *m);
+  * fs/nsfs.c
+  */
+ extern const struct dentry_operations ns_dentry_operations;
+-int open_namespace(struct ns_common *ns);
+ struct file *open_namespace_file(struct ns_common *ns);
  
  /*
-  * Architecture-specific system calls
-diff --git a/kernel/runfd.c b/kernel/runfd.c
-index 395af2a117e1..c74b7e8e270c 100644
---- a/kernel/runfd.c
-+++ b/kernel/runfd.c
-@@ -190,3 +190,111 @@ void runfd_exit(struct pid_namespace *pid_ns, struct task_struct *tsk)
- 	__wake_up(&c->waitq, TASK_NORMAL, 0, poll_to_key(EPOLLHUP));
- 	runfd_put(c);
- }
+diff --git a/include/linux/nsfs.h b/include/linux/nsfs.h
+index 731b67fc2fec..40912c1eb5ff 100644
+--- a/include/linux/nsfs.h
++++ b/include/linux/nsfs.h
+@@ -23,6 +23,7 @@ bool ns_match(const struct ns_common *ns, dev_t dev, ino_t ino);
+ int ns_get_name(char *buf, size_t size, struct task_struct *task,
+ 			const struct proc_ns_operations *ns_ops);
+ void nsfs_init(void);
++int open_namespace(struct ns_common *ns);
+ 
+ #define __current_namespace_from_type(__ns)				\
+ 	_Generic((__ns),						\
+diff --git a/include/uapi/linux/runfd.h b/include/uapi/linux/runfd.h
+index f46a757b1159..7c4ecc5e4f1c 100644
+--- a/include/uapi/linux/runfd.h
++++ b/include/uapi/linux/runfd.h
+@@ -7,6 +7,8 @@
+ #ifndef _UAPI_LINUX_RUNFD_H
+ #define _UAPI_LINUX_RUNFD_H
+ 
++#include <linux/ioctl.h>
 +
-+static struct user_namespace *runfd_create_user_ns(void)
-+{
-+	struct user_namespace *user_ns;
-+	struct cred *new;
-+	int ret;
-+
-+	new = prepare_creds();
-+	if (!new)
-+		return ERR_PTR(-ENOMEM);
-+
-+	ret = create_user_ns(new);
-+	if (ret < 0) {
-+		abort_creds(new);
-+		return ERR_PTR(ret);
-+	}
-+
-+	user_ns = get_user_ns(new->user_ns);
-+	abort_creds(new);
-+	return user_ns;
-+}
-+
-+static struct run *runfd_create(unsigned int flags)
-+{
-+	u64 clone_flags = CLONE_NEWNS | CLONE_EMPTY_MNTNS | CLONE_NEWPID |
-+			  CLONE_NEWCGROUP | CLONE_NEWUTS | CLONE_NEWIPC |
-+			  CLONE_NEWNET |
-+			  (IS_ENABLED(CONFIG_TIME_NS) ? CLONE_NEWTIME : 0);
-+	struct user_namespace *user_ns;
-+	struct nsproxy *ns;
-+	struct run *c;
-+	int ret;
-+
-+	c = kzalloc_obj(*c, GFP_KERNEL);
-+	if (!c)
-+		return ERR_PTR(-ENOMEM);
-+
-+	init_waitqueue_head(&c->waitq);
-+	spin_lock_init(&c->lock);
-+	refcount_set(&c->usage, 1);
-+	c->flags = flags;
-+
-+	user_ns = runfd_create_user_ns();
-+	if (IS_ERR(user_ns)) {
-+		ret = PTR_ERR(user_ns);
-+		goto err_put;
-+	}
-+	c->user_ns = user_ns;
-+	ns_ref_active_get(user_ns);
-+
-+	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
-+		ret = -EPERM;
-+		goto err_put;
-+	}
-+
-+	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
-+	if (IS_ERR(ns)) {
-+		ret = PTR_ERR(ns);
-+		goto err_put;
-+	}
-+
-+	if (ns->time_ns != ns->time_ns_for_children) {
-+		get_time_ns(ns->time_ns_for_children);
-+		put_time_ns(ns->time_ns);
-+		ns->time_ns = ns->time_ns_for_children;
-+	}
-+	c->ns = ns;
-+	nsproxy_ns_active_get(ns);
-+
-+	return c;
-+
-+err_put:
-+	runfd_put(c);
-+	return ERR_PTR(ret);
-+}
+ /**
+  * enum runfd_flags - Flags for runfd()
+  * @RUNFD_AUTOKILL:	Send %SIGKILL to run init on final fd release.
+@@ -19,4 +21,21 @@ enum runfd_flags {
+ 	RUNFD_AUTOKILL	= 0x00000001,
+ };
+ 
++#define RUNFD_IOCTL_MAGIC	0xB9
 +
 +/**
-+ * sys_runfd - Create a run and return its file descriptor
-+ * @flags: Combination of &enum runfd_flags values
++ * DOC: RUNFD_GET_NSFD
 + *
-+ * Allocate a run owning a fresh child user namespace (with the caller's
-+ * effective UID and GID as owner and initially empty ID mappings), an empty
-+ * mount namespace, and new PID, UTS, IPC, network, cgroup, and time
-+ * namespaces. The time namespace requires ``CONFIG_TIME_NS``. Control
-+ * operations authorize against capabilities in the run's owning user
-+ * namespace.
++ * ``ioctl(run_fd, RUNFD_GET_NSFD, nstype)`` opens an ``nsfs`` file
++ * descriptor (with ``O_CLOEXEC``) for the member namespace identified by
++ * ``nstype`` (one of ``CLONE_NEWNS``, ``CLONE_NEWCGROUP``,
++ * ``CLONE_NEWUTS``, ``CLONE_NEWIPC``, ``CLONE_NEWUSER``, ``CLONE_NEWPID``,
++ * ``CLONE_NEWNET``, or ``CLONE_NEWTIME``).
 + *
-+ * Return: Close-on-exec run file descriptor on success, negative error code
-+ *         on failure.
++ * Requires ``CAP_SYS_ADMIN`` in the run's user namespace.
++ * Opening ``CLONE_NEWPID`` additionally requires running in an ancestor
++ * active PID namespace and that run init is running.
 + */
-+SYSCALL_DEFINE1(runfd, unsigned int, flags)
-+{
-+	struct run *c;
-+	int fd;
++#define RUNFD_GET_NSFD	_IO(RUNFD_IOCTL_MAGIC, 0x01)
 +
-+	if (flags & ~RUNFD_ALL_FLAGS)
-+		return -EINVAL;
-+
-+	c = runfd_create(flags);
-+	if (IS_ERR(c))
-+		return PTR_ERR(c);
-+
-+	fd = anon_inode_getfd("runfd", &runfd_fops, c, O_RDWR | O_CLOEXEC);
-+	if (fd < 0)
-+		runfd_put(c);
-+
-+	return fd;
-+}
-diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
-index c8be0abaa407..9c9ee50443fb 100644
---- a/kernel/sys_ni.c
-+++ b/kernel/sys_ni.c
-@@ -398,3 +398,6 @@ COND_SYSCALL(rseq_slice_yield);
+ #endif /* _UAPI_LINUX_RUNFD_H */
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+index c74b7e8e270c..2691cbc5668e 100644
+--- a/kernel/runfd.c
++++ b/kernel/runfd.c
+@@ -27,6 +27,8 @@
+ #include <linux/slab.h>
+ #include <linux/syscalls.h>
+ #include <linux/uaccess.h>
++#include <linux/cgroup_namespace.h>
++#include <linux/ipc_namespace.h>
+ #include <linux/mnt_namespace.h>
+ #include <linux/nsproxy.h>
+ #include <linux/ns_common.h>
+@@ -35,6 +37,8 @@
+ #include <linux/pid_namespace.h>
+ #include <linux/time_namespace.h>
+ #include <linux/user_namespace.h>
++#include <linux/uts_namespace.h>
++#include <net/net_namespace.h>
+ #include <linux/idr.h>
+ #include <uapi/linux/runfd.h>
  
- COND_SYSCALL(uretprobe);
- COND_SYSCALL(uprobe);
+@@ -116,6 +120,76 @@ static __poll_t runfd_poll(struct file *file, poll_table *wait)
+ 	return mask;
+ }
+ 
++static long runfd_get_nsfd(struct run *run, unsigned long nstype)
++{
++	struct ns_common *ns = NULL;
 +
-+/* kernel/runfd.c */
-+COND_SYSCALL(runfd);
++	if (nstype > UINT_MAX)
++		return -EINVAL;
++	if (!ns_capable(run->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	if (nstype == CLONE_NEWPID) {
++		if (!pidns_is_ancestor(run->ns->pid_ns_for_children,
++				       task_active_pid_ns(current)))
++			return -EXDEV;
++		if (READ_ONCE(run->state) != RUNFD_RUNNING)
++			return -ESRCH;
++	}
++
++	scoped_guard(spinlock, &run->lock) {
++		switch (nstype) {
++		case CLONE_NEWNS:
++			ns = from_mnt_ns(run->ns->mnt_ns);
++			break;
++		case CLONE_NEWCGROUP:
++			ns = to_ns_common(run->ns->cgroup_ns);
++			break;
++		case CLONE_NEWUTS:
++			ns = to_ns_common(run->ns->uts_ns);
++			break;
++		case CLONE_NEWIPC:
++			ns = to_ns_common(run->ns->ipc_ns);
++			break;
++		case CLONE_NEWUSER:
++			ns = to_ns_common(run->user_ns);
++			break;
++		case CLONE_NEWPID:
++			ns = to_ns_common(run->ns->pid_ns_for_children);
++			break;
++		case CLONE_NEWNET:
++			ns = to_ns_common(run->ns->net_ns);
++			break;
++		case CLONE_NEWTIME:
++#ifdef CONFIG_TIME_NS
++			ns = to_ns_common(run->ns->time_ns);
++			break;
++#else
++			return -EOPNOTSUPP;
++#endif
++		default:
++			return -EINVAL;
++		}
++
++		if (!__ns_ref_get(ns))
++			return -ESRCH;
++	}
++
++	return open_namespace(ns);
++}
++
++static long runfd_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
++{
++	struct run *run = file->private_data;
++
++	switch (cmd) {
++	case RUNFD_GET_NSFD:
++		return runfd_get_nsfd(run, arg);
++	default:
++		return -ENOIOCTLCMD;
++	}
++}
++
+ static int runfd_release(struct inode *inode, struct file *file)
+ {
+ 	struct run *run = file->private_data;
+@@ -138,6 +212,8 @@ static int runfd_release(struct inode *inode, struct file *file)
+ 
+ static const struct file_operations runfd_fops = {
+ 	.poll		= runfd_poll,
++	.unlocked_ioctl	= runfd_ioctl,
++	.compat_ioctl	= runfd_ioctl,
+ 	.release	= runfd_release,
+ };
+ 
 -- 
 2.47.3
 
