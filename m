@@ -1,107 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98C11606A699
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 09:31:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E9A7606A689
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 09:33:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F874dO1l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLOoVreE
 Received: by kanga.kvack.org (Postfix)
-	id A46416B05BB; Mon,  7 Dec 2026 04:31:49 -0500 (EST)
+	id 62A556B05B3; Mon,  7 Dec 2026 04:33:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D01A6B05BC; Mon,  7 Dec 2026 04:31:49 -0500 (EST)
+	id 6024A6B05B4; Mon,  7 Dec 2026 04:33:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 870AA6B05BD; Mon,  7 Dec 2026 04:31:49 -0500 (EST)
+	id 4F1A36B05B8; Mon,  7 Dec 2026 04:33:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4BD6C6B05BB
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:31:49 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id C1CD4120937
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:31:48 +0000 (UTC)
-X-FDA: 85516669896.05.629E5B4
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 0EACB80012
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:31:46 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F874dO1l;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 273E06B05B3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:33:30 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1F54F160930
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:33:29 +0000 (UTC)
+X-FDA: 85516674138.30.61EE0AA
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 5BFA7C000B
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:33:27 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hLOoVreE;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796635907;
-	b=Qd5AcDx6r82uI26ky3EwwczX6VDGh5oMmro4ey70B+V7faL4rHh7DjEd1zW4lV6GyVzqR7
-	nKCBIcsG2tzvizg8u7Y6AopEYEJSnK/jvzLVOx+Gz8FHGDR/51U7mvfyv4pi140sRW/Tyg
-	Ok6chd7Ln6+tYLL+Pl+v65aLVeBZ890=
+	t=1796636007;
+	b=IUxT81qPQnRpQANv6SZDfqda1VIjbGaHlIS62jcwco5yS/Juzs1SaASJosZY6p/aEAw/dB
+	CSqmsRj9ZDUINPwDFaMpavdTkKN8M+O5VhdbrULwvgy7AEgUXKGxNy1ccyxbzOm31g4fZ6
+	+Z6iPVnwYtdsQOYKEA/xpeJ5Uc+LXJE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796635907;
+	s=arc-20220608; t=1796636007;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NIcMBJSPcKMR6+ae0pq8HX5hQUIV5+ORYxIHa0XnNdc=;
-	b=eBbsXc0kq3qGSWSamI5JOTviVjRMbzE3zaldZAyvjBRMQxBE0fkGXpfL7MmT38HUauMqbF
-	uy0GfAcGfMmVsrQY+QPYbh9EKkwj16ln9nklcbtZpPfA6wUL5vW3kkV7XifWNoNIQrOluH
-	0M3DJe2raRq0AklE663fur96NeeaII4=
+	bh=GhfhSmzavsB+X26c11kmPnICLGXde906YbUw2WNYMZw=;
+	b=1U9eFEgk6dx5VIsDX+HzGM7P0eUxZN7thqLQnyG1/L85JVojRPAsgnvT9Ct7I/Cr9jwd81
+	zT7LLFUL/MupbsBeKVfqVmm4eydPRHEj58Hw7IVSyr09SEur4/GaTY0uFPeTQkALgUcSqi
+	NqLmGM3uXeVEa8DUD/R3Qqv7I5zfxTE=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F874dO1l;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hLOoVreE;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3B8B360112;
-	Mon,  7 Dec 2026 09:31:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222411F00936;
-	Mon,  7 Dec 2026 09:31:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 951EB40A27;
+	Mon,  7 Dec 2026 09:33:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FC591F00936;
+	Mon,  7 Dec 2026 09:33:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635905;
-	bh=NIcMBJSPcKMR6+ae0pq8HX5hQUIV5+ORYxIHa0XnNdc=;
+	s=k20260515; t=1796636006;
+	bh=GhfhSmzavsB+X26c11kmPnICLGXde906YbUw2WNYMZw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=F874dO1lGgEXyodq0B70b/deCNdIsGThF5u5mFBqT/B5W5GLGlPiA8N+8pupTIqO+
-	 /cojetoM7VW/Gc4Ex1dRLl98Shs0wafhHmAj5TbgAL4Ahytd/bHfljx3v9Ki2PRuKJ
-	 MsooCPwtzwsJr77qqCpqwKLeoxTblj4p487q+cmTfwLnAQ0RbimM9P5T7yGXH3CDSL
-	 UzVXMoLkx2sbffiQ4LiWCmGPNr/WzYZ5nbY7Kp2J1iRdxcrMRNHfTfAmMmnNNakNL5
-	 4aC+XB9k5TFB8omD9dTiL65jmbky0b0mVQA9mhoeqXEIzGSAREgzYJbOrOAIdbP+nk
-	 FNY8zNeM/MDyw==
-Message-ID: <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
-Date: Mon, 7 Dec 2026 10:31:30 +0100
+	b=hLOoVreEVPKNDddOFq8pKcyGLrJAAh6STe0dwAV8y1TDELPg+kvdbG5RgvL86Td1C
+	 Z1e3rm5chpKJNs1YFntoy4vYIHvHkgIScRljnPQCYki5w9bgv+fl3MDSl8gBiCyexT
+	 x3BZI2gQ7A2zh6WCIOUgaPdo0xnp7EHzbwGcHwEa9rZjqZQTj3AKFNhfE3J+I9XBC2
+	 rE+N+Pjd2n0cpxFpK2SGs5nDmoPgXJ71JXrd0+0I/T4lbTPmRZoyYJBL4/FPRgRZmC
+	 yNf7vhQnJt2qHqIP09M9g1klbxRJrCDnIIYtQVX+Bbyy07jzb86etgHV4foKt0s8kH
+	 1MNITlQrk/L1Q==
+Message-ID: <b4800b80-98b8-4dea-952a-21f398504750@kernel.org>
+Date: Mon, 7 Dec 2026 10:33:22 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
-To: Andreas Hindborg <a.hindborg@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Wilcox <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>, Mike Rapoport <rppt@kernel.org>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- =?UTF-8?Q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
- Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>,
- Carlos Llamas <cmllamas@google.com>, Igor B <igor.b@beldev.am>,
- Vitaly Wool <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
- <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
- <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
- <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
- <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
- <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
- <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
- <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
- <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
- <879166BB-179A-412E-99C9-A3570DFA6890@nvidia.com>
- <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
+Subject: Re: mm/rmap: reclaim of partially mlocked file folios
+To: Tianyi Chen <hi@tychen.cc>, linux-mm@kvack.org
+Cc: Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>
+References: <20261206071834.20203-1-hi@tychen.cc>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -148,21 +116,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
+In-Reply-To: <20261206071834.20203-1-hi@tychen.cc>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: mxqhiq497ion7ntk3w7fgkjaoswrha6y
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0EACB80012
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 445dheuwxu36f8gnomw8xf7g4jukkm79
+X-Rspamd-Queue-Id: 5BFA7C000B
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796635906-596460
-X-HE-Meta: U2FsdGVkX18nqZND6k7ZGDN8kLGe+7GZBoFs355v1lBV+tu40yQqMT4PyaMKhvUC1MTu0Aia2VqpCX4H9LwbsAxrWHT1JlRNiJ3ycuGuRJ+DRWR7iG4Mz7Vmi2N2+5DQQ+XHZOwUmOQIwbr/8ZnSf4nM8pU8jgElYNlxkZugQ9tAkwTzW/H21ocRoRfIybkwLlAjM7pewl3jmxy/ye/sZv6Pgo9AGvuixHeDOMSsaTxCnSGssQgUjdvYimxbK3ZfjSt040y+bQKGpj8UiAt60ocQyjdMIxvHHHJCNcoAgH3oS7qvO+39sFl33BsxqWJufGCB6+DhFTFb6b3xNXmeByMPN0xukPCiYTRqUmUHGxV+RTyB3M8kJ4ZmSVLHxn0he6Sv4XRxTsm8L3JhcOnPYCJsHNVtOoyW4+Pk1p/FrynDKd2xeYwdEOvmAkVxc0KucUaPCXBNa1J288CGn9Rj9Pe/FBQB+YC6VXctjCJW0EFbmqZ69chuo22eDfIC/5JoTNTacfj7c7vI+SyKVLrWLB1HVzeP7N4oj8/NL/TZsEN8WC4XsuwUsDvvRu1BkvB7m+grW/svRXxT8MuIC6ixk9AtbkKUxWU36t4f89dSb8sOYTqH0wd2ZgAUvxLXeS8GRAnLpwwcxtuOqRTKLlkz95N9tFE/0X6hZDowvkVe+5mafrjwNCJYcwsyn4n0wOdhrN/SugtwiIriBcsMAhpumPgklkJkZ1BBP9YwEqEBOE0T7NkvDPRVRSepdLynDfMLtZKYRtWTXnbBnfZFNpqpsLhInEcIbKtIr16Q22eDkmxJz9AKGGgxFrwqf0NXvDJILOjnNGm+rw3Nxai3wxePlOl2hLu1Wfse/LT5ahI7E/MFoolNr9Rf4sVMwqRJNa5WbavSeO/xRNPioe04QYL9yIVHNDdCetRzgjLNNN/0BkWQzzisQEzxhvfuM8Vc0UcOW8ZnIvcCQD0mx43Ewn1
- HI3QQdqf
- TqWietLTQO3CsAm3UgR4draQgT4lGH/lVZFRt5QPdZwbBNf4h3eJmal2jkiYMonhrNDDh7EcPZ9N+wlQEppONPFCzEVuXLphYSdsQUmszGsqAxX/BZETGWf89zYfp06AiV4xBVxpNg2Ee2dFTdeaAgpP6Lwg7oTgn+6pbWYaUIjgy4GvJ9DSmwh+vWuhvtqwXBFJDi86wy+NtOHupLjbGV2QpXXqxMrAwDoTjUot6HsZmNLjO42Pkcz5aoF4/46qPetyA+Uf6a2RyTop18UeB1qroF98FEtDc08Xapx5ZUcZaAv11G75TvCz4kPdqmSZsIL82vVUNI4J8V4PLLUWC2EZjxPUJ6AKgnJkE7Kzzu3hHRblUUUwh/lvh8R107DYpME3t/maZWzraHwOO7vscEM3//fATWtk0VZpSZEFprZdbyzw3yfHQTeZMY9ng/xGBRJ/lbM621ltk0PEYC8fmqTAFsZtGPBdYdssrLuFCltWlFwJ2cWSdEiF/0U0rEQa/1es0cNT1qI4cqnMAjcF+RckZXN3z8Bf2kBxEHdh21Nx1wjMvPI2WNpQ1LxTIEshZTW9IqCNcZqLBhFXWaXmpkchnTCbWJOq3tUMj
+X-HE-Tag: 1796636007-309957
+X-HE-Meta: U2FsdGVkX18214pIRLYIqkVn48ujjWvIBQXQNIJvWHECsixNaS4ZIgSrNPLWCKv92vMXiHJm0pqwHl+dR+fXRp2MGbZYyCEgEAobhUzZn7iyBoGp3ofdojKL8/m/PJ5THUfGismszLhkF7UVBJgiT4/xT9Gb/oMphPEHPCxDjXH69Jj8xBB/fpIFw1SUGlnBKOyBt92hIetAl4PaSrBZnumaRLbPj76ENc2+RrkCoGLZDt87+GZlaN/+QLQc8mwe1yYo/HulO8H4Qp+//KO/X3hOHfhUO2vT98UnwO0lGhnzHN7WGZUv95rYftPQz9DJpe2OHwIQ68iFzRUr+5NE2BGnclmQoCbgbFWfRkbWG6RfHe+ttctWHs4Lb0b6V6OcE3D8gd5nJooDdRj6nvFfBhqTY877EOqJstiRSCoj4RoC7xmWH+/ZPzlkO6UIPjd4pqILj6i3yUXrOJ9E9vVezkBTU3DVyWwJ0SLrdhHECTvZyMna47gbApNyDd8c36DUsvCm2Lz/690WpN2eyzyUXvcULoPo4Y4wtQXKU6gSH6fvCX5moZc/+qOv2Zikx1qZf8oT0zMq5hXTTpIjaEQO4daV/7PPWynImwqdfJvc1eYqSXtL+MfbnGEgW03v2P/HjlJKRGQ09yNtWxTATXAVOG56B3ufyr8+wH4Qlfn4mkvxoN6XrZxirGCPXunpHtfbyy8NxgJez7x1xTgYD2hotGTm2sGNtaDSuN8N118YSTFr8mdYNHVZb2gVmPiirvTWzO/AWi8MDwx7Fhe1PMEMa7aOVvn5f3XSkhXx4D3KbE1yOhh7+tVmH5YfOhwzRZdcZlFa/fkCNdOd9jYV79q4ej2zkphn/oTbNIxiGpn4mV/O9C4Av97N+Ucxc+JKnc3aMK+cPpofFDW6OT2o3dj6uzHXwHac095g5igCHo8YsclKzbxe1nwaJ5fUwL1bJX/99HxOekBxepVlgNvqbBa
+ O3BlA/oq
+ cNEpsgj4yZgnPNAH6YRfqbqnoRP7o7rYwmzeH5s1Zb5MLvkb79+sWRQ0L2J39qCVYwf2Nr2LxZzb5yNkJkWzzsdirNHKfvcx1iged0nhyBODf4+pPtGTu/D787pI1bXPf7JuBxaU/F0FGdMNabn4M5P4Fk0kPiDZgatfWYL1wN6geTs5goWkcNt0NFzw0K8eV8mHzQcShwwwktdm+PuGLBiDgyGgHsnA/wW3h6d6ova8HFUgeQEB/5XMbwS+PRNO+pjzWe87ylRXPTdiI2XzCdsCB657vtz8qnHK8kcBzos2o+/Rf+veszWQvZujAGjpsgxklxf8JycRt4FfS//F+4zmMqCywokIFWVyeDNbQLnErOLGYpOyIlKKDmbobNARx/cXl7v+OSfs+HaV//snibUDwyCQbgTEsXvPW7XMoGjFYf5aGGS5QaCyiepCEyec6yXksYHZ68T9VHDAzab/dJlYeIMOg5gUoJqyRD0+DlnH2uks=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -171,45 +139,24 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/4/26 14:24, Andreas Hindborg wrote:
-> Zi Yan <ziy@nvidia.com> writes:
-> 
-> <cut>
-> 
->>>
->>> If this is the wrong approach, I can just as well use the refcounted
->>> page underneath. I picked the frozen one because of Willy's suggestion
->>> on an earlier version of this series.
->>>
->>
->> I talked to willy and David in today’s THP cabal meeting about this.
->> The consensus is that in the memdesc world, refcount should be only
->> used by userspace memory like anon folio and pagecache folio and
->> other kernel and driver allocations do not need it, unless there
->> is something special. But we are not there yet.
->>
->> To get to the memdesc world, we need to understand why drivers want
->> to use alloc_pages() instead of kmalloc(). kmalloc() can return
->> up to MAX_PAGE_ORDER memory, the same as alloc_pages(). And why
->> Rust chooses Page as a data access abstraction? Maybe we should
->> discuss this in LSFMM.
-> 
-> The concrete reason for rnull to use page allocation rather than kmalloc
-> and friends, is that this is what C null_blk does. rnull is a reference
-> Rust implementation of null_blk, meant to facilitate an apples to apples
-> comparison between the same functionality implemented in two different
-> languages. If we use backing memory allocated via a different allocator,
-> the comparison becomes less useful.
+On 12/6/26 08:18, Tianyi Chen wrote:
+> Hi,
 
-We don't want people to work on raw pages, especially not in new driver code.
+Hi,
 
-At some point pages will stop having a refcount and other fields. Anybody that
-needs metadata assigned to a page frame then needs to use a proper memdesc
-(folio, ptdesc etc).
+> 
+> On XFS (19cc08c1a6a6), my mlock() range ended 4 KiB short of a
+> 256 KiB folio boundary. That last, unlocked page stayed resident
+> through three MGLRU reclaim passes. Without mlock, the first pass
+> evicted the whole file.
+> 
+> The comment in __folio_add_file_rmap() says reclaim can split the
+> folio and free the unlocked part. Should we clarify that regular
+> file folios can stay intact here?
+IIUC, we didn't reclaim a 4 KiB chunk we could have reclaimed after a split.
+Splitting has other downsides.
 
-We'll have plenty of stuff to do to clean up all the C side of things already,
-we certainly don't want to clean up the rust side as well "just because C also
-did it".
+Why do we even care? :)
 
 -- 
 Cheers,
