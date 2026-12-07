@@ -1,135 +1,157 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96D9760A2612
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 08:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 238F6606A686
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 08:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RJKqjtZC
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=trbXXhgZ
 Received: by kanga.kvack.org (Postfix)
-	id 55D1F6B05B5; Mon,  7 Dec 2026 03:54:40 -0500 (EST)
+	id 1211C6B05B1; Mon,  7 Dec 2026 03:58:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 50E8E6B05B7; Mon,  7 Dec 2026 03:54:40 -0500 (EST)
+	id 0F9186B05B2; Mon,  7 Dec 2026 03:58:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3FCCB6B05B8; Mon,  7 Dec 2026 03:54:40 -0500 (EST)
+	id 00F426B05B8; Mon,  7 Dec 2026 03:58:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 15DD06B05B5
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:54:40 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6ACBA160906
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:54:39 +0000 (UTC)
-X-FDA: 85516576278.24.A50C2E5
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
-	by imf11.hostedemail.com (Postfix) with ESMTP id B1BCF40007
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:54:37 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=RJKqjtZC;
-	spf=pass (imf11.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.167.172 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796633677;
-	b=h/0SiGrUd66QLhkI4n/KiY2uTvOccLxj4OtoHs/kwvE+Gd3lkT/H8JWx2KTJooh0IIx5K/
-	bvleb7zUvkTDvXAmhWMIqmlU6qBxOUQe3gveekCQR7wZhoIrShxV/Sy16EamdtaQxukYbk
-	KuphSQodZj6kYmO2ZKRWaW+SmnG88UA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796633677;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C17AE6B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:58:57 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 41E65140849
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:58:57 +0000 (UTC)
+X-FDA: 85516587114.06.77CB249
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011002.outbound.protection.outlook.com [52.101.57.2])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 1CB88A0012
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:58:53 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b=trbXXhgZ;
+	spf=pass (imf15.hostedemail.com: domain of bharata@amd.com designates 52.101.57.2 as permitted sender) smtp.mailfrom=bharata@amd.com;
+	dmarc=pass (policy=quarantine) header.from=amd.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796633934;
+	b=7DvkmB+i07j9RhtDtxG9tr6zLU2Ft+uw1PrhLdtC7mDtJRMeEz/ATF9gjnLaBG7pv87MgV
+	e5qpSroGfXO2mATn+Ba6N7WOvbqNJtiiK3KGOPb1TVBvWm+7mvYpyFbrhoBKFU/NcsEY21
+	53771LBgPl4BCQUtfvPER+Z0KEDrFqs=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796633934;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=GATTp5DoO9pFbQ0zq0+I64oQtfJcwJ+WDtkaefC1SVw=;
-	b=UERlprVpYfiLtLWIRxALKOIo88wIwXJgrJJBbvQvL5bziks7JymkDZmMgLDaCMwN/NgxdQ
-	aXSgENcs43V6JGhiwRz7/gd0GVqxmIzOtc6DD87cCb8O6WMEUgUwIhEE1pYWthVgqXu/yA
-	C67T9Qg+qYpxLPuVvjkj07qiVE637kY=
-ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=RJKqjtZC;
-	spf=pass (imf11.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.167.172 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-53dbe9b8d6eso3044988b6e.1
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 00:54:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796633677; x=1797238477; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GATTp5DoO9pFbQ0zq0+I64oQtfJcwJ+WDtkaefC1SVw=;
-        b=RJKqjtZCmWes5w+acaiWlpAccM6yDzKXra8E3oKzkWAKvBC2JQrUiwtOJ8qjDsb5jo
-         FbyOiEHyVvybBglmqB9sPSIxkDdwUUW+C2UbhIfB5bMTvTRZeBLbC+5IxuzOyvp0ehbZ
-         7vQELTbd/1TSK7S6rmdCDnFJxbJrLRD13KTzOrjdYWeVONWdaMr1EoMQxTX61Ky0oIr8
-         S3LcM9K20SLZsdPZsnJ18Q/h3xCle7fFvZwfV0gvI4EQSEC1dv3OEsww0xw56Lyn1rSf
-         49CZzR5RCv64g9oDrTFI+6cXFDGfyeodbVCOvpcw8QuQ0uErVz4zFolHrrCv4RAj5DEV
-         eQWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633677; x=1797238477;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GATTp5DoO9pFbQ0zq0+I64oQtfJcwJ+WDtkaefC1SVw=;
-        b=iiynaVT/gAdIoj3PVyw1XNg+Tt1ulJojXRTGDRqLsB+aj9das8XdnqiqPHTvkI3nD4
-         ClXfe8SugC4vf3AN4WZB3LPp/qkNIl7vBPsH3a4cJFvGI+DDxm01q/lgX7bH3CdySYiW
-         Ocm+uwPdOwIuqLr6QCESt3XJ8NTzrS9PY5p9hU3I4+ZDNFHQp7iY6m4b1SJT94bMKTj7
-         T/55pD16yXG3fqrAMy6jYA/jNekR7QYULV+OTP4PVT9xouFQXtbRRWYZxOE7APSIYxXN
-         6pZF9WygqtGDqZpO7x2tgSWTJLihufMHKCpOK3G3nRC4eVWmPVVjO8lp1gaykK/7xq4l
-         PYXw==
-X-Forwarded-Encrypted: i=1; AL+hErFWj6CgXqY2quCeF4GmAccJcs+IVIFhpFXPPcERT4A8Nf08dDr067kWGa+wox36M0b6gqvY1asKSw==@kvack.org
-X-Gm-Message-State: APuU4Z+yLVB3tF99Yo1MXdbS8bVrCaJEDhGyIJ5h7EwTMF6rWhhp74YB
-	n+xkMtPr4HOi/DmKOjrsUE99pYcFGACieoG9kDyqPS/QP+b8bebzbPM4
-X-Gm-Gg: AZFdTZdkIHSTJPGQP/xqdVqw7Rr94rI1EZu2FsW4PBeycPl3KhCc8y9DEo/CPwx/iVd
-	VDY/0VoMFdU0fo2LWjFOMiAKOnEEmW/V1GURMNVubUg4n5IuURSIi27whk5h5sveZIHGuOdEzGZ
-	yGSMsiuD5ei+kv0ZEf3Wj0k/yb0KEuxCRmPaFNYjMIF4h8gq7riUDI9zGDCTKnaFhb2QzJeWGUx
-	x5D24DntQx4xP96dGr1MUnSO+jmlMTk8AFsQ+WlCsCn0gEHnWEAQEo1zWm9z3gPgC9Bu1KzI+vt
-	9hg1MfGB9J1jluEfAUN9bSGX1xzyBP3s3rzbFOSlpbzPfqLHVIVZE97kV558QzZ1RAGWRNn0DG9
-	pqT0KIq3AKcG6oooH6vIA5JXUq1vC0k9h+sWJ+zj2xc6dxtjgIRk/aWb2k+vA2ZMLBsqaIzxLK4
-	IYMOyOJDmnms+JVPUsBwfebHv/+OkRVhvGIC6UvVsJRGltCyBBX0DTCco2mxiqK7WF5U7FcvuMj
-	ri+OZVjfz0CLAFdu9Fqd3qXzuLJRv4hvFSRAFXM5v1hG+b5RJxntihtX3fyzu+7Hi0Gj/IkJEV0
-	TspakxzqxeqBucVbuls8/WOW1+5Y2OG+T325ZV1WhwPiitVQd0F87Ghtmoyn
-X-Received: by 2002:a05:6808:6789:b0:57e:812d:612e with SMTP id 5614622812f47-57f07b7b346mr8875823b6e.10.1796633676669;
-        Mon, 07 Dec 2026 00:54:36 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:42::])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f4336a5sm6697092b6e.1.2026.12.07.00.54.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:54:36 -0800 (PST)
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Gregory Price <gourry@gourry.net>,
-	Zi Yan <ziy@nvidia.com>,
-	Rakie Kim <rakie.kim@sk.com>,
-	Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com
-Subject: [PATCH v2] mm/vmscan: don't demote in memcg limit reclaim while the node has room
-Date: Mon,  7 Dec 2026 00:54:32 -0800
-Message-ID: <20261207085435.4189472-1-joshua.hahnjy@gmail.com>
-X-Mailer: git-send-email 2.53.1
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=4M4go+Kkl7aLJVPPQylQVxGoDXzeQF83uC7cehBCVhg=;
+	b=b/ORYTOCVI1TMmg/7RXxPAtJ4GE6WYWRrBCEfOFCqIrY2+WRAwdZ2gdB0RHgOJiJ7twS/t
+	xK/3V0z67y2nhz3jqmzcibj+nHk1vRy/Sdr4mMe/5+uRUeBb7IJEGY2oDRVP+3QFfvYlQd
+	KnfCMXryWpawy0x38lGFFreE5zFgJy0=
+ARC-Authentication-Results: i=2;
+	imf15.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b=trbXXhgZ;
+	spf=pass (imf15.hostedemail.com: domain of bharata@amd.com designates 52.101.57.2 as permitted sender) smtp.mailfrom=bharata@amd.com;
+	dmarc=pass (policy=quarantine) header.from=amd.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Kpw5zH45TCjlsi4HPBbIqxvi0304W5wo8DrJQNAH3oClbHKv7XRYb2XRBob9/78e1Kl2ZuNbQ/KzxWgHSsnl8V6rhmMqzfdz6OfD6R1z3W0ENFmyETUsdPz2QSoWl+ibXjfsNXu6kyzKVw/aM6lz7vSIG9h307JDFAeTCkLLWWJ/rfJBnV1wiDod+f8ZESYknS/1saRqmDEbfY1awEYjHI9dQWUQ7EFPkqPGQH28pyitXIC0lwlURrtTWwnF7AbamFJWIPDI1kwYCF8b8WVfGHRQewChlV/ZY0jzeMCwQIkuo2qgcqBxqhpWQiZrABFBGf590tmDGjTAmoIuayBIFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4M4go+Kkl7aLJVPPQylQVxGoDXzeQF83uC7cehBCVhg=;
+ b=BWQ3HvUbIbVjt4AfOInR0sZwq7bauEtH8/Dh3QSMw8sspU0JjoveFbf2N/5NzvCZTP7as7EotkBJm5wZnkGzSyflHHkQpTllE4ZkiH2y6w7E30bTsI5Zuz2aIJKMa130LQtfCDZmAtl7IfZPS7GBW+50c0o7jC6e8NPqFElzhehUYGX38hUpvr/Q4U6rwMhy/1vEZ4Fl4qyIIL+x5+ODZd+zhnbUCR0a4jgJT5XUoGS74ZAW5qWJdsz45r8Y9unVE8Kc7ET42Ov+sxfo3Z89nfmE51eJmUqncEv/e9u7sNzKQmXwBDtLiEEc8ncQFsIyaSA52kDXcoaH3wi67dztLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4M4go+Kkl7aLJVPPQylQVxGoDXzeQF83uC7cehBCVhg=;
+ b=trbXXhgZ8yjg3Kcfamgw0GBnkxBjO6b57aV32EULNg8w8ahuLIJEWXuPHr0eMtesoBmePQ8JcOIqeSjuczNInFKYPVtF24FIcCGGWkmgnK+bwV2PGPXyY+qizk5lhA6py+uPBlx41B729BMF4Xv5/7DXEJOkI6it/GfpQhQdlzE=
+Received: from PH8PR07CA0008.namprd07.prod.outlook.com (2603:10b6:510:2cd::16)
+ by CH2PR12MB4262.namprd12.prod.outlook.com (2603:10b6:610:af::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 08:58:50 +0000
+Received: from SJ5PEPF000001F5.namprd05.prod.outlook.com
+ (2603:10b6:510:2cd:cafe::b) by PH8PR07CA0008.outlook.office365.com
+ (2603:10b6:510:2cd::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 08:58:50 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ SJ5PEPF000001F5.mail.protection.outlook.com (10.167.242.73) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 08:58:49 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 02:58:49 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 02:58:49 -0600
+Received: from [192.168.0.152] (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 7 Dec 2026 02:58:45 -0600
+Message-ID: <7ef18f67-c805-44ad-adb8-aa95050160c1@amd.com>
+Date: Mon, 7 Dec 2026 14:28:40 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ispkct9byyeu47cqtyjupq8c6tzsmdex
+User-Agent: Mozilla Thunderbird
+Subject: Re: [Linux Memory Hotness and Promotion] Notes from December 3, 2026
+To: David Rientjes <rientjes@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+	Fan Ni <nifan.cxl@gmail.com>, Frank van der Linden <fvdl@google.com>, Gregory
+ Price <gourry@gourry.net>, Jonathan Cameron <jic23@kernel.org>, Joshua Hahn
+	<joshua.hahnjy@gmail.com>, Raghavendra K T <rkodsara@amd.com>, SeongJae Park
+	<sj@kernel.org>, Wei Xu <weixugc@google.com>, Xuezheng Chu
+	<xuezhengchu@huawei.com>, Yiannis Nikolakopoulos <yiannis@zptcorp.com>, "Zi
+ Yan" <ziy@nvidia.com>
+CC: <linux-mm@kvack.org>
+References: <d229982e-2d9e-6a05-daea-935c39ecb350@google.com>
+Content-Language: en-US
+From: Bharata B Rao <bharata@amd.com>
+In-Reply-To: <d229982e-2d9e-6a05-daea-935c39ecb350@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ5PEPF000001F5:EE_|CH2PR12MB4262:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3a6b1423-8c9f-45cf-0106-08df54404fa3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|82310400026|23010399003|376014|1800799024|36860700016|11063799006|261009223027099003|13003099007|921020|18002099003|22082099003|261028144727099003|10067099003|56012099006|261102123227099003|261021121427099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|261022113327099003;
+X-Microsoft-Antispam-Message-Info:
+	UjfibFrKT0Kv0H8oaLIKYBvmYRDmxJVolshI5D+leebYHdAu30H1nb1NuGbo+wqETCSSKQtZ062MPbOVGEdhiFr6lVas5jdutCpcUY5Iqb4KYhXh0cYnvRQ1aRH2eZECwb+1J1Sto4Dtdu4NakB/NYeW5gpWPb94u9jjVdrWaFLQoDW5k4d4YybK1X/9Qm5Xf8woRmbf0h+1RvVM+RbP77orsjsXngSEv8/Z2k1Eo+Pn/yp4eylw5O4r9UbQo4bdH2DbCyIklZoZ5miE9d98FvHgVrV8SP1DQRXzNlGkLVzUJj1Luo1aGjG0IZiVKpvoQsYcfLR18OyxU3gdJ796JD05bFjKdaV8FTQXEDmuqMoqOeWblmPXUzJ1+jiBbkv4tZVk6Vv7q4gCv5KLERwfMhIlYRaqQ5NFw+Au4c7uit4RKA33butaHXmRrUBMhxF7tmZ2Eg96jdwuzLjQjYy2OijuMm0zkCwDjz8D2Wx+QlFViJQhjTFutfZgv6SBe6bUQ4t4W56SlDaTC4vQddA2U7FJRDsD0quL/3yJyimsfdw2KO4V0qj9P3J30XdcuU5MOKGfsAoBYZ+/oeik18lqM4r6WLNnfR00JQF2g29qGcg75I29CQ4A/8k8X9X98bMszobeFP+lvSH+50FIQNsWc5YXsWdP9zk5W/3Bj2biwUk6sdF7EN14CqHozhcsaoJiQ/Ji0vTB+EeH8fod5Xl4ug==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(23010399003)(376014)(1800799024)(36860700016)(11063799006)(261009223027099003)(13003099007)(921020)(18002099003)(22082099003)(261028144727099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261022113327099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	nzNmSFA5HgKJtGM9BE6uw82B2XSz6Caz5DiFv9c9mnOuPNjHFYGzGsZzTrmx+P+5cBzagzM1vtjzXj7lNhPS4js/9XPTJg4YDJC17CKeFq8l2SwskOn89pB/Z9mkh4T2zKI0+upo8IedGuogxC9jmXm4C7S1hN5WXEa0Es9WKLNQISRmq4A02r+hkHp7VEPEhwlaY//fq4BiqUPzTupm+hPExbaH4clczxF9mfwTW3cXCfgEHt3t+r5M9M/owH2I2IOt8OXPXUiIr1Kz0YZhI/XsIRYypOHDsbIHDgIGyEn/GKZSlRqmHkcLDJMZ0gLUGgzWMZCV3m6yHOqzXSqnmsmxLXQ0nFfBUhwExjTBaRFZTxW/va3zNRzKERvWbKlYLydeLw4RauITBC7dt0lra0Rg4//JkUaxuaJt4+lfQMnWCxiA0VUsqktcNQYyG0Wx
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:58:49.9262
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a6b1423-8c9f-45cf-0106-08df54404fa3
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ5PEPF000001F5.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4262
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 1CB88A0012
 X-Rspam-User:
-X-Rspamd-Queue-Id: B1BCF40007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796633677-576787
-X-HE-Meta: U2FsdGVkX1+tJ09/xiAiCNp83kcbgGvO9HES8JsaV5ApDS25a2QUHQGXGbn9nvfDCdFfQix8x+TR+ASeaw7gxAjrDauaDsbYXBrpqQeRMViW+gsodtsjLEaMI2zTt17X2V+YoIT2PZkI13ddWnGAbRPGHNGOhFkGJZ9IhEuW51u71fCueIieQGwyW8k3BgeSae6N/RRwy5IdKHM0+wl+kSSmOgT2AP8tFmorkyCw5yzQeq2uWYFvQ67gqwvKfGgkpIGm3S2jlGs+UsGCOVrxyPpCZRAAfvUyO2H8kf18wAzCW7IFD/jIy6mOH4hnAinTtaRKK+ZuAFOPoLvXcC1yuecNIpVl2979rAoWTr6uJUIiQtg3X23xFJkqNFyrfQ8/B0kU/dyMvJEjNnK/eAatd4KD56ngU5DksAxqbHsT11woppsQbW0vepsliRuWXHKspM4B7SSE1snyd2SGFtsl8YGB00fLMDUcCdafXw4MMB0qSYgWLgLm3ACzkoRNHM4HjgXBcvR+WMPDAx7XMo7+sjS2XR5XYXJutWMyHMI50BfDfPeVjajHyaXIxVtIWixqqM4CA9TAhkgHPZ6YMmXy6NnVxSndLGyZxXROnfLAVSMgQ9gZHtD5HKJjPUWjz/eRzvVI6q8o1F9zj3mJ9N5+RQw8go+NhO+PR5fqoKcJ121ZcScpyopdKRfaB527cVblhCfeMyEGfPUVwhJINqKUvIlOxCiqoozzDqCMgXmv2YcBGVzppLrlairw+brCoPU2af4z6hc2onDNYlBAVF//W5Ufd9TlTj5401HSeAK3vhpDZQqVntcZ4NnJtHWrkJpC0S5MqAYCX4D/p1/KeXFsoWSqXJRgHZgUewMnmKACLbCNWge33uCy6yuFclwJNusVvMdpT6b07ITH4ENWOo5+PyqZkF7vhTMTJz9ViqBNNEWxs38T+cjFent5W54q+npfkDEQZJq0d6mxXk8acf8
- VPcG98Bn
- 68s9iy5n4uDfxKnLnFzcH7/jB60Dr1Zn6Lk0yzq1GQaVCH3g+Mkpq5qFka9+UtFQLRhSsvz8wACX5PqyVoK/mTJwFAzhu2lJoGZYjUFQuIb/hy1jI8j6Z0SdiyITb210CZpqoPzy9B5skj3WmZP+fpLr38uHw7x9RDw3UuSjCSdaBPVVTQqg5qEJp4izfJQBR0fMh+QbV3BWc9/3az0xi7Ndq60M14JzBwDxrxgw22ZkltEsKjqaWjTwOSZEGty9XL6kuhh3xbo7jrVov7pMV/D54QUT1bFlLCtNwOkCujd0fkoHU4SCNcFg5dwflfHr/GPYnvc4KoyUt3EgZdCBFOKdNkdubcfJeN9R/4F/6mrTswpPOJHuHOvErJ5S8JlNRqIgWot13g8MYrPUgTFwEkLGJF6w8pM9qPrs0pYZxYDHosXhUPkFltvTok3UckVGRKIDp4gNg4u0NFNetoAZD34peGyqDb85RHfqg+qGa0ih0RSVZSViflbvzO7crEh8DQk1c+c2R7rCUfY9p6SaTZTwjnC6TsuTqxqSuP7/TGSWjnpKEqS368D5ZRyclprhdh9uiKitsJ7v3xxfqqVieZqA+D+uxkzBD0F+YvHGke6nvwjMD5Mc/pM7WA5/aoJ07jpLC8XMi4bBwrXnfuiV2kntajFdvLoqW5vNsQM9LtGxxzF0t9w5lDEstRTVduvTbetuCiauiUyIVjhe5bFDujaszPGiTz9HVL5IN
+X-Stat-Signature: 51qssez8w4gestb6t7qpm6snp5mo9k54
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796633933-776158
+X-HE-Meta: U2FsdGVkX1/lho+T0n4DevmEYyFojPXDIB8ORRtfGoOuEwhdWSaIhZHzdpydH/gWfSpxqhw7ISSawVZSYWfRmF/JUPaFasrGrzvJn5PEGQ0NM9F0nzb6b26R++kbsPRgCe6E9jhq1Ttfd+P+R829le3fIobE6qrIYtZDMkRRScn4jez+ndGY6dtcwR0ti0iq23YKa0Mlpzk2N3+hA3mN7mgeVTdew3bfoWAAQKT9ECV/vD/8wqP6RfMNj7/aKZ+j98snBMUhh1VFx5L9OLY3nAZux7xuiAcEmzOww+dgLWyHiYfUXEkkBtUwc7077uty17zkJFSBe5/XGt6r6XDEKcHe8W53Dd+JHxRuFKwIuzUCL0vKV6owVIc1JRCD40efoOrJbfQpGawi0gddeMVtqjurT4keSRkcoPT0cel5RHxXcVroaZemmB6ePKrD1MCstTqDYwiU7eK1qbxnFDSlZ1nqR7EjRPQCzV9ut5DXjzf8kGAZe6cx1Cfx5oVA5YWSf0SBsFt5DDFBXxnGsXoQn0R5pI625Qu5gPOmC7kUaPzu07y/9T6DbvpuaIiXDxs7KK160sOg92kA4fWyImLQe6tqO0RLJFI7AvqXucLhHLhR5lL8l5dwdxLFvdScxqkrcbqGgxBSbKw8xfgih7FUowz9EQGa7ujCOe6T/wArFy4rzINz16l+FadwjfZsUiB1DhhL3n3Li+rg4q//m0GjWCsIiXfjpSF9J7nFuTrlnUUj29Lo9tEIIJ/KSEd4bA3vWLjyK3VgyV4zpGnNmRNPGW2M461yBBD1w191iuW9Kkb8v5M8yNrfxcIx5Ulq4HF4sZigdzLnMz6pC4a95PySY+QFwByt4QhQkSO9bfb5R2MpP5Z9WCAbS5OUfWtRX45cl3ScnNjmPOnNlXmDhwfNEa+l66xyYfNyBt66uwst1TsoRPHVRzjlxZjSiJmWVZHjTc0yi/fwYAcryKSk9kA
+ dFhX2Gir
+ kWv+g52txcv5RHjytbC3IiCVpy2L4trvpMvpDlO78rBDmLzzvFO/3Ql/mTD3A3WJMjQfK+KvpZMR9ZkrSb8adM9XrM+ufFGpWl4Z4v509TFtC9wUawXDtUdeqfLivEgBLlAw09hIU2gUVrvkC9bE19mKeRk947+1y88FIXytpt7lBRKfBWWWs+Yg7ZrXtlgJ6EgvF3iflf4MZ9NOz44PV/NlN6bHP/7D7SvGXUlPmpOe3JIhXgR8Iw6wrwF+L1HJq4usSD26P0rmqHa5EPaC/QSytzvATEiP3ROuL3xLK4gpaT8fZU5v5QYVv6Dl/nEfXv50BN0ZUJywJeG3MbBkVdXyeOBOnTR6EmWrnfEiiJrkQiomYD6+HCUW2F5v1H7vVDZxLO3aNuQd6FS4SPl1prdTHSWsyIAIo6EJRlmTkUGbmkgv+R+uqRBYjalHoHML+QUEffr0Dru1T5mgMZr9mdUFLWH9u2it8K6yn2XvUveK2GV2GOsOIcQ31Q0rgxt61AU4vdgt/W4Ufczh4br//OskRVGGCTbMgBIp8YH6Xzi2F9d6NdBCy3Z8LecKVUEkhkhOvBNSpx3nS89pJXkGzyWQDBGpJg9amg6OhrVyMGhlMIZpD6LdEDyY7RagCsFgbroYNFpZS5HKdKJBf+cAHqwm2Z4fGtynmjUauX5tu3c0iNIgB0qVzHVGHnfFMZNtxhpnzD5bNn7hMzogPP8XtohV6A1LEh16m/YOoATyl5aKE/W8g9Saizx7gv6nkj/lpcrth9pZiEAHjSMOcDy2KjscLr9qzi2BRCVZjG3GnW/3jkFsITCkWwyXqg90A5d9vhM9Z
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,104 +160,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v2 --> v1:
-==========
-- Use a new iterator to check the limit against WMARK_PROMO + step,
-  rather than using pgdat_free_space_enough directly. Thank you 
-  Ying for the suggestion!
-- Factored out the check into "prefer_swap_to_demotion()" to make it
-  easier to read.
+On 05-Dec-26 5:41 AM, David Rientjes wrote:
+> Hi everybody,
+> 
+> Here are the notes from the last Linux Memory Hotness and Promotion call
+> that happened on Thursday, December 3.  Thanks to everybody who was 
+> involved!
+> 
+> These notes are intended to bring people up to speed who could not attend 
+> the call as well as keep the conversation going in between meetings.
+> 
+> ----->o-----
+> Bharata was not able to attend this instance, our last update is that he 
+> continues to be focused on the asynchronous promotion mechanisms 
+> incorporating feedback from LPC.  We'll watch the upstream mailing list 
+> and future meetings for updates.
 
-When a memcg hits a memory limit, reclaim demotes folios from toptier
-nodes and only swaps out the ones it fails to demote. This is so that
-limit reclaim participates in the cross-node LRU aging process.
+Started a new series for async promotion, the first patchset can be seen
+at https://lore.kernel.org/linux-mm/20261207054318.416224-1-bharata@amd.com/
 
-But demoted folios still stay charged, so it does not bring the memcg
-closer to the limit. It still counts towards reclaim progress though:
-- try_to_free_mem_cgroup_pages(): if demotion can satisfy nr_pages,
-  the pages are not swapped out.
-- try_charge_memcg(): Demoted pages count towards progress, so retries
-  are not used up.
-
-When toptier nodes have room, this is the undercommit case that commit
-3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
-describes at the end. A memcg at its limit keeps demoting its own memory
-to the lower tier with no bound, as long as demotion target nodes have
-capacity to take the demotions. This leads to memcg-limit bound
-workloads on otherwise empty machines to run mostly out of the lower
-tier. If NUMA balancing tiering mode is on, the demotions constantly
-churn against promotion that then brings those pages back to DRAM.
-
-This has been observed in Meta production workloads, where we see
-pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
-continuously being hammered while DRAM still has 60% of its memory free.
-
-In can_demote(), for non-proactive cgroup reclaim, don't demote from a
-node whose free pages are above WMARK_PROMO plus a watermark step, as
-long as memcg can swap. WMARK_PROMO is where kswapd stops reclaiming in
-tiering mode. The extra step keeps a node that kswapd has just balanced
-from immediately counting as having room.
-
-This still leaves 3 participants in the cross-node aging process:
-proactive reclaim, kswapd / global direct reclaim, and memcgs that
-cannot swap out.
-
-Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
----
- mm/vmscan.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 3db55735b8628..9644f89d6ea44 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -235,6 +235,35 @@ static void flush_reclaim_state(struct scan_control *sc)
- 	}
- }
- 
-+/*
-+ * Demoted folios stay charged, so demotion for a memcg at its memory limit does
-+ * not reduce the memcg's usage. Prefer swap over demotions when the node has
-+ * more free pages than the promotion watermark, plus one extra step. The extra
-+ * extra step keeps a node that kswapd just balanced from counting as having
-+ * room. Proactive reclaim and memcgs that cannot swap still demote.
-+ */
-+static bool prefer_swap_to_demotion(pg_data_t *pgdat, struct scan_control *sc,
-+				    struct mem_cgroup *memcg)
-+{
-+	struct zone *zone;
-+	int z;
-+
-+	if (!sc || !cgroup_reclaim(sc) || sc->proactive || !memcg)
-+		return false;
-+	if (mem_cgroup_get_nr_swap_pages(memcg) <= 0)
-+		return false;
-+
-+	for_each_managed_zone_pgdat(zone, pgdat, z, ZONE_MOVABLE) {
-+		unsigned long promo = promo_wmark_pages(zone);
-+		unsigned long mark = promo + (promo - high_wmark_pages(zone));
-+
-+		if (zone_watermark_ok(zone, 0, mark, ZONE_MOVABLE, 0))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static bool can_demote(int nid, struct scan_control *sc,
- 		       struct mem_cgroup *memcg)
- {
-@@ -250,6 +279,9 @@ static bool can_demote(int nid, struct scan_control *sc,
- 	if (nodes_empty(allowed_mask))
- 		return false;
- 
-+	if (prefer_swap_to_demotion(pgdat, sc, memcg))
-+		return false;
-+
- 	/* Filter out nodes that are not in cgroup's mems_allowed. */
- 	mem_cgroup_node_filter_allowed(memcg, &allowed_mask);
- 	return !nodes_empty(allowed_mask);
--- 
-2.53.1-Meta
-
+Regards,
+Bharata.
 
