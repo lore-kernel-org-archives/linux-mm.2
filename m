@@ -1,125 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4F606606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09B0A606A335
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:42:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRssqSbe
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Onz3CwGf
 Received: by kanga.kvack.org (Postfix)
-	id 29DE46B05BE; Mon,  7 Dec 2026 09:42:31 -0500 (EST)
+	id DC1ED6B05C0; Mon,  7 Dec 2026 09:42:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 24EFF6B05BF; Mon,  7 Dec 2026 09:42:31 -0500 (EST)
+	id D99606B05C1; Mon,  7 Dec 2026 09:42:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 18C5C6B05C0; Mon,  7 Dec 2026 09:42:31 -0500 (EST)
+	id CAFD26B05C2; Mon,  7 Dec 2026 09:42:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id F09076B05BE
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:42:30 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8E603406B8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:30 +0000 (UTC)
-X-FDA: 85517452860.06.438FEC5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id C59C0180006
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:28 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id AB1A76B05C0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:42:35 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3E122A09BA
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:35 +0000 (UTC)
+X-FDA: 85517453070.01.CA6CD67
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 1344A180009
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:32 +0000 (UTC)
 Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hRssqSbe;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
+	dkim=pass header.d=suse.com header.s=google header.b=Onz3CwGf;
+	spf=pass (imf06.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.48 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796654549;
-	b=l65v2+Is0PNlj8v11e2O1PxeOkXFaL2NtUMiNpEBc1QxV103DjG1g6NEqgsbpcdGRAZXQD
-	RHyAeOQ1rpvRqjS9W7FZFQ546XS5fV4Des6wQPyXc7W3lbJQCNhCP198fmCMxLN/FNkZpE
-	hwYWAZy5oGPFwpBpyO24LE+lTs7bQXA=
+	t=1796654553;
+	b=0vyBjcbbhJfXdX2xsZSuWEzblcBST2nYGqIxXk/A8soD8V+hYo8mry9E6UV6YrfHGdTIkm
+	0HfuRaaVD7tIXuLUKaPhgYDowjRB0CZa+5zw2+sAND0Mc0oVxsOedSzAcYBqwKcv0z/46F
+	cWwOr9QBFU7BJwFKtSUnUqRJNDbayD8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796654549;
+	s=arc-20220608; t=1796654553;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VPFCWnAECc+GrNvwa7K2ymzwoLFgM/Scm+Gp1qWTxYI=;
-	b=mOdNZQzXcEynGSjpSe2BznJmpmhxWntIa9nmog5EOg0CYLm/Qkj1Q53WDX/n7ylt2ik2TD
-	1wMHegh0tdI4i2Ht88eiJALvw6RKiYAo2JqS3ohrGEkEkQt6e7oO9vw/HlvFRAPaA+f7Ql
-	gvXAWdz4CwPsAhYZRolN71DDtWOjCVg=
+	bh=AHWOtK9jytMpI3XOyJc584o0cGfR1yvwvJY3i5snpHM=;
+	b=JGVWWGYxM7+xM6XpariFvuRZ8YdhkpmvJvYNRxlrHB3PlNlqYtfIK7zOMTiQIcGKReQZCi
+	6fd6MdFObOqKX+3lqR6ZafDHIhpg3wIOYlcIG40s1vKSrGh1SPY9NIqUP6g2sGr85MO+qp
+	oeYB8N72lM7RuebKnjK0v5t0jjNFIp0=
 ARC-Authentication-Results: i=1;
 	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hRssqSbe;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1803945498;
-	Mon,  7 Dec 2026 14:42:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 328CA1F00A13;
-	Mon,  7 Dec 2026 14:42:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654548;
-	bh=VPFCWnAECc+GrNvwa7K2ymzwoLFgM/Scm+Gp1qWTxYI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hRssqSbeiK0a6aVi6v4oTvQ0X6GArb9Om8KxxvGUwCak65jzhRbJYN0YAQCPRhDBl
-	 7ep6LJKBLhXkpPO1GtVNrOReydAGTUfTYWVS7ssS3t1g0WQmoXO8KzyCw+jJrLrHli
-	 oVqrFHlOB6dY3lpVoQAtdZbBapQDdmYvUyPLLNgm33avvJ26UXgG+8ylS05ZFeYyVP
-	 Y0nUCEqvLKhRdkdKTxVH9ou2fEOcOEj+JyubK5xCHudJ1MZSMYF0y0HE4hsRmQwji4
-	 feVTJxmDzjFkn/9wJdbuaTE9dW9qLmCnp+4a+MaK0hiDfwPog8szv0ElqJg3Xq/3Fo
-	 dNKZojtTMA6jg==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Mon, 07 Dec 2026 15:40:54 +0100
-Subject: [PATCH v7 01/10] xarray: move xas_result() and xa_zero_to_null()
- to the header
+	dkim=pass header.d=suse.com header.s=google header.b=Onz3CwGf;
+	spf=pass (imf06.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.48 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so26475905e9.0
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 06:42:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796654551; x=1797259351; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AHWOtK9jytMpI3XOyJc584o0cGfR1yvwvJY3i5snpHM=;
+        b=Onz3CwGfBigORZxKKj0SqPVY7AU0JCY6o3F9l6Ql8mQW6+NEy+zxHSgXPJb94SwVfi
+         yjQFk7g19bbaXOJzbn309zAYrDYQtmvkkBNeWTl66bztM8bq7neuFibpe3G2+xWC6u4d
+         xobaKXnodSvn7f3cQarahZKp8FOyBmoh14JffQ+M+jxehCOIrCfAvGX6wcuw1YNHum7r
+         3Ka5qunYjqd3MZ9zmnAcnxz07diaZ+e2WNIMJ+6OarZuz/posGWxdFjxMg4EDXjcU2gw
+         syHyRKCyfpCAzUvzy+vaP9yEVHxnmoUHbRxscF60m+hqv5py/C5gBQ9ht4r4BHTASsid
+         HhjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796654551; x=1797259351;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AHWOtK9jytMpI3XOyJc584o0cGfR1yvwvJY3i5snpHM=;
+        b=unYz9DxXniFnf/LrApUrFx3Tc/fWFkXEflFRlO6DTrocZnVD8DcUXS2zcJHgAzsa6Q
+         T4sp8rdjq7u16pRPaEs/WMnC7d+bre12Z7nNvaz6IJ/CDqMORSmi6Av8jSzRq9oBxfw1
+         YqFXk5qpIroo7ZkMtpOepuTqLVhd7yIWBHehNHMwtnRuLzfIHILe+tfrTlSWRgy4G0qs
+         avnMxpf9jyyEutVfV7cGHDNmMo/2XlrcBB5tcSxntWbUk6Nct9GIMv/bOEdpPv/56uuR
+         skVV0Km9x57nR2aeZchBWexEjo5jT5AjZuBAL4+c5PVM7F9ROFrKeFDh/bkY9lraL36u
+         JUVA==
+X-Forwarded-Encrypted: i=1; AL+hErE/mv+O+fvE4gAUfRBuDEP75rdih1VhtmDm7ze09NGvGgYfI3CXbHbbMfHW5YLSS9+msHFIpqlO7w==@kvack.org
+X-Gm-Message-State: APuU4Z8K9Z11vdRd2E/JwexrveDItLKoZaBP2/+lJhV//ntkymYIFt5b
+	GKZaANjWdR3CrbkXrLilnIKnF0m+vdncHEDXrxhlAq2yfCsQZql7A82P8gH4LnmUcLk=
+X-Gm-Gg: AZFdTZdYaLTPDBrTlp79bPolBP7HVLpwMoMZVysTN2vBlkW5X6zmPl2p0oNhckB8JLU
+	y/Tk24yVFaVMZpj4LAllLgnodh4tGoWqie4itjMV0jVporhMOeJ9ED8ZviNl5u7m9Q8rZxUCDvn
+	Saf4R8LV0gTz9olNTItANSpONh2AFR2JQKhReyj/xBEyu0Q03WPgeRObWw7hIT6QuibZeLs95o7
+	c97izTBxc4j1B6Wjr2lxGZzmW4+3JST6ppl0XROUNXlsF0h/bQpgi4wCVQIhk44LywSTLIzygRM
+	jYK+nMUaJCQhVykgQ3/dA08aJ2HHPDO0aKsuCsg25zkkARfBFRqnwsAyqonZG2FE3Jyy/A6TNGq
+	eSczWZYnXQlIuoqNjvS053i8Hgrm+0N6s5Xl+I6iqs4JULewjuDIp6R8rZ6NFnzMB/Zer+wbE9X
+	TVStJiMkIU5wZMLGkFceqvAjsEWaVNEPfy5LLAMqTGEUk8g86n6lv3FVxAzSU2wPz2hYJOt3EOS
+	2tbTNpU3GIWWiKRD9FpAZGxHX2lO/k4pO4beUhniDl9JVOEf7u5FVdr7vGBOoMrs42wAAEqNIOh
+	0EYb3sOrq+ghyDE3jU/K8HAoIKWMJ0YPCsU=
+X-Received: by 2002:a05:600c:4595:b0:4bb:c483:ec99 with SMTP id 5b1f17b1804b1-4bbeb6ec489mr204488435e9.4.1796654551457;
+        Mon, 07 Dec 2026 06:42:31 -0800 (PST)
+Received: from localhost (nat2.prg.suse.com. [195.250.132.146])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm441241515e9.2.2026.12.07.06.42.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:42:31 -0800 (PST)
+Date: Mon, 7 Dec 2026 15:42:30 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: sashiko-reviews@lists.linux.dev,
+	"Paul E. McKenney" <paulmck@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing
+ in exit_mmap
+Message-ID: <axbF1lkAO8Fo8bq-@tiehlicka>
+References: <20261202212147.379270-1-mhocko@kernel.org>
+ <20261204090827.568530-1-mhocko@kernel.org>
+ <sashiko-outbox-251335@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-xarray-entry-send-v7-1-a49dd24aa827@kernel.org>
-References: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
-In-Reply-To: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
-To: Tamir Duberstein <tamird@kernel.org>, 
- Andreas Hindborg <a.hindborg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Matthew Wilcox <willy@infradead.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Uladzislau Rezki <urezki@gmail.com>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- Philipp Stanner <phasta@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2773; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=EPnTDAmxAQ5OjvwvkhIEk9ZzO8Jb5yacUR6i7I1/9Qg=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrFsWoy9RPB2VL+uagoIkcjcO14A4LHeMHesWOI
- RXcnoP4idqJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxbFqAAKCRD6UCkIqsW9
- 0P36D/9OutCke0z9ufw7n4PTujmokjPLY67K8P2P3how8WJ7B05IkBgzBHK6ocI8V9C6gdiRRGV
- g5cKT8IhAF+Y2RV8a1R4lb94vKE53ojgzJI4Q9G/rvlKUUYkw13hwbROw8XGWQ8KrnjclkM+PAj
- zd4fNy5/FIHERJouaoKy5k3vm0W/8RijoVkP9maYNtvbhBBvELNWBfCR7jitXp724qTkYGmqehz
- 399ntx5cpLqN2PzfyMgNnRokF9yst5XkIuoLP+U+sGWkVQoJff7EUCHWZWfl+PeVyRjg/5dz0bf
- XSXN7hH9vmZyzQ5S1O/wo1P28Jf+ZuWSTKezhxPFYH9nhEOHIkAhtAP3UyrP7vUxMQ3YFANpiWs
- Bj5BLnzK/v9YhD6vqAOEsdB5a1YTrBNSiirn95bntqH6vyEMkrsvaEKKGyFVYhtyCh3CIDHZpaH
- PWrWMgEG8HecfHV1cOW9VxlRtl+wp9IAk2zTIex8sv56ba/wvCSGyilMwVz78MViyAQI/f5pbSH
- aPE/LFJlJLUKYlNAbp8ytqR8Nsmerwm9o9WBvISeElABH7xqtIPz49zwLfOjwRkYYyf4IhkQP1Y
- LQy63WkNsaK4OaN+OzaCLLuJBbCm+I9RpCT/3n5/aZoNQ4Xnx1ykOZmwGPDRf+JqHxNIcIq+6D8
- YzMiGm/WIry+30Q==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-251335@kernel.org>
 X-Rspam-User:
-X-Stat-Signature: sih6oxcmbcujqyjexowdhcisu3bs9gfb
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: C59C0180006
-X-HE-Tag: 1796654548-684648
-X-HE-Meta: U2FsdGVkX1/XyLxmsMlsPXlYxExcKg1gBDCBDwvxpb3puuntUvxYyCd0PXymJMPT/MbxVaeY8qbJ773FYldhQMaQ9Mb0RkRH4qheleyA5OKT338z2RGPFrxUFMZs0mVnh/3ZLZClPhemA1qlPegcctbMoKWtLjjVikVG6MaKLMfhulTjUhpe9aiZPPH5B8P50pR2DRzi+AEHbJvrn27tYBHURUMJHmO1PjmKz4GhsnlxZ+KP76EYjfGPI4lOSMha21/e6U87yvMSI9/lmnetWLrhXBC6PYngtXEPZEjUtcWq0GtMUYSSKOR+ff/neoOaJa4KtAhP4W93Ojf1PmD0t76Og0MussodQ61WVjwZQCqxopLPTjv9MKMpp0Ar1Nf2lDBq/VrEh/SQfpvy8ZgoZZRgUZhmoO3d1hSPdMiLNpbSao5wxTUq+4ADPyCy0ItNW8PP6ILN9Karim7araIa8N6bRxnZS0xG9B+pu3GQt8P1LUwk+jtc2he8SL/X6x+EPvMDR+0nEa3Dj5h7P1ZAE4oSIlWnsE+o1yE0uvc14bNjTI20cFRvv4ycQezkPGA+5U3v+2koXZXMOE3uSXgYuPoLQd5aoFrML+utQWFfReKuEugzhsYU04SxZJfq97BFpTyLf4SxoB4CW0bmkFxbOcQFh3i77jFt98Yzd8g+gbGHI5S+RF8IsSMeQrLKigP1EeeiXjUpvUViNzOQn1WUkkA9eyI/H+d7hkrqTKbO3IwhdgJoTyurghfsyCngtuLa2dYVjYrHYmNFjhY73bg7wEdpkDkBWu++ZJtTYtKS/WO6ZU//zezG7bmVOfolP3ofUgpTTYv9+ZoAqyUfrK2VecmYO5BZi4pqbguZjYG/tdkKB8hwfbQCPfnwaN6Kl+fIEpy76ncFbgmfVnOQpBO3KU+q/3wNFpMETqOB1OsaqnI8mJyyXv5bCGs7yZoip2OEM+15zetOqxU97cb4TWK
- XyLpNo0g
- iM+t48xmLF57U4dZw3uK6ZnozoHq4RjKaWChlSYwIxa0OLgCsmlmBrO/Xge4VgWGm5pJkNhBvai7KAu/TlVMDGAdjqu/gfQ6OIkd9bpynbbhs+FI3AYw/ff7Z8+8fyUik0puG+lu9L+j1TwVYSnzG4r6Fukb/3JjnRH0xOPDbfRH9ly5Ke3e8w4dUBh33bokOJxveJhyreleaSfXiA5C39kkiA2fGWgIzZTWS7Mn7okEejDPHlLsCo7GikjPFV35a/NMym0h0YQEFyiNFOt+LNoSvCzP21bouK29Cg91zscRH12XVIeggFIWamQPj7ruYaZnkkBUFKr/denQpw8d0VdlK9B6fR6xbrf+fbfpj+ryiGN/iKzplelwuPRyv/EwPOjvdTHZB4bqt+j++ScK2ZMRsYcdMyK1e8V/LYzzh3QaSOTAVZaJpTKx5LvbKJl+biq/24R4SiVbvzMDGuqvyNOwxBaueXr3Bv1LQz6ZdLMuOzbjlKSKz6bZs/XnFo2ddNL8V2BMteA8O8Ko=
+X-Rspamd-Queue-Id: 1344A180009
+X-Rspamd-Server: rspam03
+X-Stat-Signature: gtrt58jn4z4pstptu6imcps8c6d5acr7
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796654552-226265
+X-HE-Meta: U2FsdGVkX1/vDtLjTaDMNsPI6b0193scLxGCdhFknMtDve/yQOFRPpm3z/OPrqoxyUhIXcq2XGYsQyfSahQ9cXnvGWk1YVoq+skKVEQPJiAaNorqbacgo/PaT5AJ56IGbA6c+oSzEzKn1CdTRKXGLb+BtCJsbeBo8NuOqzZTPo0sT9ts+T7b/mJLyR+zVxEBPTlBOZ9plrLbmacQiNiFIwlv+Klsixwl2if4SEHT7Tj5aneoBOxn8b8dvZgppCV+BOsmtmVAu5QDFLCbgcTaqz06l9HUQ5FAEGdNPeOQkXd9IdQI9Mi0/HCM5DvX+RyDC0L5LCJZExRmXHpW9laFzmZNnWGz8XyjD4dtfW3YQsSV/mJGpSuZtIEvyHawjI9jAv+sHqUl+QXhjkTA/Q1bZBszgN6N95CCEW/1Mss9Yxv7WmKWyZ4AjryTWiq5BT7K+GxtYVVbpvBdqcahwwlIcZeAnbwsK0aBxDTa5fwD4UpmlLH1UoaHeAeAg2vLNxMty48QWo7d/8CSWutO2KFDtS6htAfD3O3M8ajmsAO8HQ2bfabAAV3dUXknh9glG2/pFWbzGtcp5BzZideihaEk03KrkeNqmb1Rveq/qpcNOxgboQDes8PDDUm58IA9tDCmQAmMrrgSIh1mSACiKS4pl55pQqzHCCIJaJhzfRwRa89h9zzAsLWvjgm+M91RYk8ISOSE3zuYe8ExO2gqG3PaFO1jc3ZBfJ/ScckyqbeuqNKVxl9cDrY80+1PihVEVvviOlGGeYKWT/H10bqqq+h8C0HuaWz5e3jHBdQI5bzbZtCQepQ9lajoAigPqPe2ZckbjxRA5WXDwJ/JpfCqN71SxlmIhQTIcdZlNqJj9g2gT0aFD78WHnqC8gc5DohevhgRU25z/d2KA7LDTNuEQa81cOw14cL1g3tZ4BxthP+HAHaIaQ7/Ljcx3Vy8SunH/xMOUiYjmkugXtcdjV/5byh
+ EUNUuKQZ
+ q7X3E/Ptq1hYfoiBvzTMfKNFtIshiuqYvaS/wIp+GLac1dc2/g1K9F0z3Min7TWi7F8qi2cPRja+JpSvB7Sey4MNUV5NukZpdcwm0dOS8pRek540sbRVePPgAr0eGO1R6WtVoLrViOlrubHwMdGa3bP1UsZhWQxxanChqmNGVOF54JKzs7zHKIPfLGKadTXpj1PZKMFChGtrCg2VMFsgY1a1PKJK2nnDI40spKge48FhWsEb9hEPoSj0XXBdOZhEI9vKn6l5ltohuJBNfd/8Jxg6G7TNnf/mNkFk89NT9O7SG9NLjpIg6rmhFreFmF71zftV9At3Z6NQjROdoPTSz3jPY6fNsUiFcV0i99zSdxiiIITo82EoZJEhLqARSsuQ1wnpw6xtJmyhJ6ML/7YhUwnPNExRG4Ob1E0TH/DMdXo6Pv07938zwuKW7yiOLCFmY8kyFskcjBJT9y1TuCErZbGql7nC4fpKd53OtHpk+rln64kY03RkbU+4z2DVMAv5iSEhd4u4U6FVy/s7vKleM8iyn1huX0THHtZtRSuHD1vVSXg/+Vkb6FHJUa1+YZB9UdBNfN77IrEozBgNxAivIKdbuNA9N5YJR5cqQQ6Y5Sl8w+RolTpRRj7lb5mR5iQ/tsa62pWlFLHKIDWnaKGaLcVzw2+tY70it7EQ5VnlokwN9xtoXeoW/vd5OgvNmU50Tiijh45cCuUVvBH8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,99 +132,92 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The functions xas_result() and xa_zero_to_null() are static in
-lib/xarray.c. Upcoming Rust XArray changes need to call them from
-Rust helper functions. Move them to include/linux/xarray.h as static
-inline functions, following the approach of commit 79ada2ae6615
-("xarray: extract helper from __xa_{insert,cmpxchg}").
+Let me add Paul, see the question at the end please. I am leaving the
+full report for more context.
 
-No functional change.
+On Sat 05-12-26 09:08:49, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: unconditional rcu_barrier() in exit_mmap() causes
+>   host-wide IPI fan-out
+> --
+> 
+> commit 9787fa5ac768ab0418163ad0ad5fc79777504b21
+> Author: Michal Hocko <mhocko@suse.com>
+> 
+> mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
+> 
+> This commit moves mm_flags_set(MMF_OOM_SKIP, mm) in exit_mmap() to run
+> after free_pgtables() and tlb_finish_mmu(), adding an rcu_barrier() for
+> OOM victims before setting MMF_OOM_SKIP.
+> 
+> > diff --git a/mm/mmap.c b/mm/mmap.c
+> > index 43e2a1ede9b84..754e3efa73666 100644
+> > --- a/mm/mmap.c
+> > +++ b/mm/mmap.c
+> 
+> [ ... ]
+> 
+> > @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
+> >  	free_pgtables(&tlb, &unmap);
+> >  	tlb_finish_mmu(&tlb);
+> >  
+> > +	/*
+> > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> > +	 * killer will only skip this mm if it's already freed all it can.
+> > +	 */
+> > +	if (mm_is_oom_victim(mm))
+> > +		rcu_barrier();
+> > +	mm_flags_set(MMF_OOM_SKIP, mm);
+> 
+> [Severity: Medium]
+> Can calling rcu_barrier() unconditionally here cause host-wide IPI storms
+> under memcg OOMs?
+> 
+> rcu_barrier() serializes on the global rcu_state.barrier_mutex, sends a
+> synchronous cross-CPU IPI to every online CPU with pending callbacks
+> (including nohz_full and rcu_nocbs CPUs), and flushes bypass queues,
+> hurrying CONFIG_RCU_LAZY callbacks host-wide.
+> 
+> Because memcg OOM kills are not rate-limited and mark_oom_victim() sets
+> MMF_OOM_VICTIM on every victim, an unprivileged workload in a
+> memory-limited cgroup (especially with memory.oom.group=1) can trigger
+> repeated host-wide rcu_barrier() waves as tasks exit.
 
-Suggested-by: Tamir Duberstein <tamird@kernel.org>
-Reviewed-by: Philipp Stanner <phasta@kernel.org>
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
----
- include/linux/xarray.h | 26 ++++++++++++++++++++++++++
- lib/xarray.c           | 12 ------------
- 2 files changed, 26 insertions(+), 12 deletions(-)
+Yes, this is quite possible.
 
-diff --git a/include/linux/xarray.h b/include/linux/xarray.h
-index be850174e802..db2520864aaa 100644
---- a/include/linux/xarray.h
-+++ b/include/linux/xarray.h
-@@ -191,6 +191,17 @@ static inline bool xa_is_zero(const void *entry)
- 	return unlikely(entry == XA_ZERO_ENTRY);
- }
- 
-+/**
-+ * xa_zero_to_null() - Convert an internal zero entry into a NULL pointer.
-+ * @entry: XArray entry.
-+ *
-+ * Return: %NULL if @entry is a zero entry, @entry otherwise.
-+ */
-+static inline void *xa_zero_to_null(void *entry)
-+{
-+	return xa_is_zero(entry) ? NULL : entry;
-+}
-+
- /**
-  * xa_is_err() - Report whether an XArray operation returned an error
-  * @entry: Result from calling an XArray function
-@@ -1437,6 +1448,21 @@ static inline int xas_error(const struct xa_state *xas)
- 	return xa_err(xas->xa_node);
- }
- 
-+/**
-+ * xas_result() - Extract the result of an XArray operation.
-+ * @xas: XArray operation state.
-+ * @curr: Entry returned by the operation.
-+ *
-+ * Return: @curr if the operation succeeded, the error encoded in @xas
-+ * otherwise.
-+ */
-+static inline void *xas_result(struct xa_state *xas, void *curr)
-+{
-+	if (xas_error(xas))
-+		curr = xas->xa_node;
-+	return curr;
-+}
-+
- /**
-  * xas_set_err() - Note an error in the xa_state.
-  * @xas: XArray operation state.
-diff --git a/lib/xarray.c b/lib/xarray.c
-index bfe7bef80f34..49fbec5f6c38 100644
---- a/lib/xarray.c
-+++ b/lib/xarray.c
-@@ -437,11 +437,6 @@ static unsigned long max_index(void *entry)
- 	return (XA_CHUNK_SIZE << xa_to_node(entry)->shift) - 1;
- }
- 
--static inline void *xa_zero_to_null(void *entry)
--{
--	return xa_is_zero(entry) ? NULL : entry;
--}
--
- static void xas_shrink(struct xa_state *xas)
- {
- 	struct xarray *xa = xas->xa;
-@@ -1627,13 +1622,6 @@ void *xa_load(struct xarray *xa, unsigned long index)
- }
- EXPORT_SYMBOL(xa_load);
- 
--static void *xas_result(struct xa_state *xas, void *curr)
--{
--	if (xas_error(xas))
--		curr = xas->xa_node;
--	return curr;
--}
--
- /**
-  * __xa_erase() - Erase this entry from the XArray while locked.
-  * @xa: XArray.
+> This also runs when MMF_OOM_SKIP is already set (such as by
+> oom_reap_task())
 
+Yes, I will add the test. Adding a barrier when the oom_reaper wins the
+race is pointless.
+
+> or when free_pgtables() queued no RCU-deferred page-table
+> frees.  Skipping rcu_barrier() in those cases, or using
+> rcu_barrier_throttled(), would avoid unnecessary global barriers.
+
+Paul, is using rcu_barrier_throttled generally recommended.
+Documentation is not really explicit about that but talks mostly about
+tests...
+
+I will fold this into v4 unless there are any objections
+--- 
+diff --git a/mm/mmap.c b/mm/mmap.c
+index eeb39eaeb23a..65d336c8b2ca 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1330,8 +1330,8 @@ void exit_mmap(struct mm_struct *mm)
+ 	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+ 	 * killer will only skip this mm if it's already freed all it can.
+ 	 */
+-	if (mm_is_oom_victim(mm))
+-		rcu_barrier();
++	if (mm_is_oom_victim(mm) && !mm_flags_test(MMF_OOM_SKIP, mm))
++		rcu_barrier_throttled();
+ 	mm_flags_set(MMF_OOM_SKIP, mm);
+ 
+ 	/*
 -- 
-2.54.0
-
-
+Michal Hocko
+SUSE Labs
 
