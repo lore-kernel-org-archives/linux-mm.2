@@ -1,75 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B990606A31C
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:59:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66989606A330
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:59:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iln/+cPi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiSkz5RH
 Received: by kanga.kvack.org (Postfix)
-	id E0C996B05BE; Mon,  7 Dec 2026 15:58:56 -0500 (EST)
+	id BC2E76B05C0; Mon,  7 Dec 2026 15:59:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DBC9D6B05BF; Mon,  7 Dec 2026 15:58:56 -0500 (EST)
+	id B24AD6B05C1; Mon,  7 Dec 2026 15:59:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C363F6B05C0; Mon,  7 Dec 2026 15:58:56 -0500 (EST)
+	id 9EDC46B05C2; Mon,  7 Dec 2026 15:59:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 811846B05BE
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:58:56 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id F031F1A04A0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:55 +0000 (UTC)
-X-FDA: 85518401430.20.E97CE0C
+	by kanga.kvack.org (Postfix) with ESMTP id 6455B6B05C0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:59:00 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C5DC51A0851
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:59 +0000 (UTC)
+X-FDA: 85518401598.30.67F63A5
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 1EC14C000D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:53 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Iln/+cPi";
+	by imf14.hostedemail.com (Postfix) with ESMTP id 09E02100011
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:57 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JiSkz5RH;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796677134;
-	b=oY2kSSFxNFhrZneqU4xeWh9rHQ5rsSQlYkrLWzzZCFy2jF6znymRUy1iyE8xf1dYtYQ4FD
-	NJYvbV2KApxx6uadwNE+eF5ZkLTeaprQgNWNUO+3TACmqn/fx3b/hc+YQ3+cIazyhYZfOS
-	t/tZnAVydcyPFafsjbgxpqKTZu/ABjE=
+	t=1796677138;
+	b=QtlNrnWFGjvQghqiO88RtsHOQGixapxQDjGwyfUE6jAE4zBlDguK3F6EliMB+0TmetAsGk
+	kv5fyE2fHF9e5jJVdYaPZH2UomjYtmMpiMdqDFgWNU46VrIWCmAY1xhX6gWSThvieFaDbr
+	7MXOacL/9InIMMODsyHEDC9idRXf6tM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796677134;
+	s=arc-20220608; t=1796677138;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bx5rW7RNVltl3eLjEwLoXK8zTMJ6s63ltLtgvk02a6Y=;
-	b=Mw2ffhFOiNhrUvt/iwZBhtDwTgd+AHALVBHoJspbUr66xk8NSBg36PNA8Ox0nDzLMnRnKt
-	NbFzbB+atW632PXiNKeZBesdxXcCWTqssxcUtn33Y5VyXgXJzPUEhaVaAtYxFgtoQLDnpY
-	zKnruSb8Heo28pL3rrq1EOu8ABZPFPg=
+	bh=Hkx7Qzga7HLPaR9yR0aI7T7ABUnIDYTwrFPeFisnYto=;
+	b=0+PSYKhp0WYEWzkGoPOL47w/2f16tNEBfsPCN+lWW0o0Ms//l8Tvs5m3yFt3m8wLe4cwdj
+	/RDFw1RHUlockCtFh7X0jY2/SKkxpdLwzh5z9LgulEovq5TLWEqoEgxXl3yMBPkNKf4Cjc
+	cF4lYXcefNu7bvTtmaoQ6Q0Y1JeQv2g=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Iln/+cPi";
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JiSkz5RH;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 629DF40355;
+	by sea.source.kernel.org (Postfix) with ESMTP id 60ACD45722;
+	Mon,  7 Dec 2026 20:58:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57E11F00936;
 	Mon,  7 Dec 2026 20:58:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11F4C1F00A07;
-	Mon,  7 Dec 2026 20:58:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677133;
-	bh=bx5rW7RNVltl3eLjEwLoXK8zTMJ6s63ltLtgvk02a6Y=;
+	s=k20260515; t=1796677137;
+	bh=Hkx7Qzga7HLPaR9yR0aI7T7ABUnIDYTwrFPeFisnYto=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Iln/+cPijGMamB2RsZi/BMk2VK3KihbMVgBUq5pAYjt+5GBRAHy4+/J4ol307AI2b
-	 sefZMuZKJOWhhJZDqGOVXoXKujg3/g4/HxXh2xpFm6l+QmISkkKJIZDm5KB/T2lSeb
-	 aZDgPKTaZeMvIUrYOzCCFNEO+a056Etb7NIrBfuNF3g5wjdsgkUEhPN4qltgOHRMcL
-	 VHhOxg00hmkdgh6tLQ7ec+uWE5pRTU6Z1/hti+usHZVsenZnRuHFPhJPNybhG3vOKe
-	 UYHafUqAxUa02lkZmv87GxARYl0DnZTsz9TKDtv4LUL9LIbgpIQBjD/2QFpCbJ7QN8
-	 SgjEkCNQyiwaQ==
+	b=JiSkz5RHg0y/0tl+iHp5W1f80dMfJv4K0SUFJ3VakhQ1V+pzuG9PRYaF5usblbgBj
+	 fvxe5L0lDlqxoCiYCYJC3ntOGGnzE6V82w3DZPR9wDp6JHmFKrbMCRciSjaCzy3Yfz
+	 uVTH/veA90FU1diJI5NV7eE56dGskupFXzBTxEkBfzN3bUjtKG0zpRZsEb8LWSk3kj
+	 Ejwjg43jCdp4aJCURkniU3lkNe1qaGtx2x+fqrMavIn/5o+C47/AHAaYyJ6OfwufQ6
+	 2YaxEjd5Do6dFUyfDgXqFhv8DsHPkDCBesab2+xm01rDnrAI89ivEA6velUtMN/1kw
+	 Y08SkjqDau/YA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 21:57:14 +0100
-Subject: [PATCH RFC v2 09/21] selftests/exec: test exec with a shared
- signal table
+Date: Mon, 07 Dec 2026 21:57:15 +0100
+Subject: [PATCH RFC v2 10/21] lsm: add security_bprm_revalidate_files()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
+Message-Id: <20261207-work-exec-update_lock-v2-10-74de97910ece@kernel.org>
 References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 In-Reply-To: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -80,36 +79,36 @@ Cc: Jann Horn <jannh@google.com>,
  selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
  linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9962; i=brauner@kernel.org;
- h=from:subject:message-id; bh=lL4oz3LYXstADu95u0afFkzy1weliyiPvG1cT+0Jmp4=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3JZhvo0fRH1JeOnfm8f9MbWq4HqrNHHJ96k
- t0I52A+82qJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcdyQAKCRCOsFbVPuyx
- LTEhEACTw0QPB7Yod5nydGoK4gWSa4oq00csk2qbs6o9VLfaV4UuascRfdrDkTyAcS9UbJKgBds
- Sdq4ohMeEHf1qeaccVMY1U1f7uc+NESQqFiY4ZXT9IBBUnhXkDFcDOnjl9TLyqfPdv/PJb+qSAm
- mQt2CuCy2O814Xexef0B4ybmQBlMJ4qfmGmfXrerNuIx+irRONl1IJdb4ElXcGg5FSEnWf3HYaT
- tzfQTNcckutfZooD8XXpn+aXBIp5FkgYe2QBrErkH2Y+Givm+5xHNtzFliE/YbGCYF64IxUO9vg
- bJg+DOncSPCltQQWw7rg3mSumjropkkHcCU/MyNBiDIEgoRrR+eL17j5gtWFfhocvSFB76ql7WU
- wFQsVFGFzhCFbkg7V335zKnguTsqzNW9mqkRyYQy86BIWBRH4Rj1kC0yGxBskD4ku8Hlbe0dZMJ
- 4jpy3txDirTBKQcAyU5zwsmSvn5cB1tcvUM9HImUHp81iEt7iBO5msWY42OcJygPYLysh9s4Jhz
- LpuE4HlNqnOmCHaYM/34q2eUIxMwXOD3g5HFm351WCnjQcJNtsST01h4F665OxFZbg6wzflMXJk
- A206wGZ0JwTKgV8xRKJDjiu9Qa8S4dA9yXBD5DK/WIwxUIaQuLXWsrqWGKbhX1l+Ief6FwS4xMK
- DHoawa5wjQz5ejQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12036; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=+H0eaKW1DTKxUzu50OjXaisQDoK/VQKQKX3zgkuHOhU=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3LAYSMR1CXRNTFUFnAvb1FEm4dButoWKGij
+ KrN9EfLD7aJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcdywAKCRCOsFbVPuyx
+ LUSTD/9+orszEecnmoh/yVnTmlCBfEyOv6kuQUzfITdIyt3sMJxm4uYDTLE6TMI/scPAjzDGp0V
+ C2GlXOev+byfF8KnAkuuEB4eKOEt1rEqsC5x0mXM7GrMTu7V9E9XHd8ymFf7KbDgpVwUZkHzp0k
+ hghoM/SmGiuGx1a5DAQft9qzyNZnq1TXQw4VTH+/OTcr5UEt1IQOGHIMMVOdI9tPoRfbHWFXSY2
+ 0VgRKdlMz5gTq8sXfZq7eFzy5UQv/Y5NeVsD0AItJC5FK6lDLCl3QzD9f1FgBZlXq6hVR7QPVdI
+ ih1PxrqGvJL3HPYmYrNxwmMR0nMDnBEI/j+h7MRXcam4kpNmrtHh6ODbeJ7tHES5ttU1a2wgcTO
+ mSeEicOiRBmxlvgmCacePu39T4sOsdMTLvHRQ1THplWK0AHdZ1rcdadkM3ao6lbzwyZoNAPyKUA
+ Ss02IqYr4gugb92CwjMDFbKvvreeoi5lRmk8cwTht/Tod23oluj74tWCY3D1aQbzY9FtQVJU3+T
+ 46PeVbsYQsLr34XnZ0HJ5E+AbahNAOMN03N31I3FmGLwTtCvx9W59uxaS/bBNsw0uV3C0n0Ex+8
+ Fk6rWHzjiDqiO+AA/br2MLOyMSc0CRfc6HZQfUpRVhlPDlQ8p4pi8vu87RZ1oNQv15jV53aBwGu
+ yradg+KKAUqZibA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Stat-Signature: f53dyx648ydah8zdnhymrje4mjk1f5db
+X-Rspamd-Server: rspam04
+X-Rspam-User:
+X-Rspamd-Queue-Id: 09E02100011
+X-Stat-Signature: mpuhphtdzu9i41hm6rz619kkt8uhea7r
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 1EC14C000D
-X-HE-Tag: 1796677133-585917
-X-HE-Meta: U2FsdGVkX1+K8fAzzgxXKNkha55SRITQZDALrqw6obCQ9bx+dwvT1tfndsT2LYVtwfIG4MjcvThZH4MYE9BOPXt3pgqJht4vn57HkHRovO6aI+pEl1lasx5S4C3LXBbioBDWyT62Ea9nEXLVgs4URjNzQ1hbxbp0HDRMDeCJKa/uc6W8ZmPw7J//Ewb41Sx1NzIp6t1jWWO1DDkjbfq9GMSFVs4Ndv6tERSoPhd0VrNrrbBEpsSceXI8DR+rleV92GyHWneL6CNF0Qq2vbH2J8/8t8YhfjNGQPt5xbjqAH5T2/S6Cz5KoTZ1y3cmov7UE+fqJ3zwef0KODs1YSEKV7geQKBS3Luw6WHuPbvKPhjVWt8NCJKOcJiWPKHObSA4h1t55U6EdPFadM2LI4NEhOLWjAzV+fO1oXHUUVdhiwOpnTQaUK24IIbh5zFhZwRAzFHmGC0SDkEmIYNtFqOmoIPukqwLRklWtUVdmNv7fVkFoWJmIHU1KzNhPKSYx378sEulNTMxpwA9QdTz9RE9PrAOpUnRnM5PRoR0wnDwS77iFdr6zORmblnKyqS4XKOJ+xPridkQ0cNJYhXEmgnt6kWtfqmb8u5j9T4+1Kif9/ZSo5GUDBjr48/yhl2id9208r/ZGZZH2wF0E8u/TOprqCgGUfxzi8VDgk6bVeCkeZ+zq1QbqloE67GXIxLuWseRzMLIXpoiJeXq/NjgiWuq1ddqM1gKFsPjWUyobxejOFhV+4o3vOJ0jC8JN0NPlzQcdzfJAAelzXRZP9fO7S8n/uKpjeWW7+FVBicRqIz67HmkwpW8/4KbMv8hgAT/PjaESLr+ZFvgmnASAM6ZzH1a46TQFVY2QgcmEh3WxDMWavtc+8wzRRKstNz7YowcZJJ4awHZwTJdmbfmaJumwa0JPkiGdsE1DgCuqsFR+8c3jCRYu8oU4QrvH0e/dXEuFs+MG1TQimh0Cq/TtwMsn6Q
- UljhPxkT
- eWd5tL1Ms9c2Y4+fpiKwOWf7CzeimXNOz1HWCG+OjreBzhoiIN7QY6f6ZepVmpyfW3sOtakxzeAEv/i5AZGsaJY4zStoglCgI5PS3SecryS9FuqJ8InTz78CT+4gFrk+mNAgjDKUZar/NQjg2oDBZ4swmRtsdmqRmpaEwzCD/d51B6JiUymX/GEKqxAJ7roCFWbuDI91HKSjva+Ik3eEGctP7GUXWB+ha9M7B6X09nur2lvOhvgnDebsRPr9j2Au/4ZgaG+ZDgEagGOCkzcNT1XG3raEJS5qbZOGT7KIo94K3wGEkp7rR53rMQGbF027x9D0CMu9CermZJTXI/x1vukNYf7hr5babV4EsAaXe98fwqAdGuqLPdOW+OvSSuTG32PP5zjO+aL5nGkXc/ZhACZBW5+kgwzoH+KjI2pnojuAD1rb6Ae/iRhGlNJsE6l/Cb/pRWrDRsBaQVnn7NM3pKsPxfNZOi4lsJxnI
+X-HE-Tag: 1796677137-508996
+X-HE-Meta: U2FsdGVkX1+402LujEdP42ljyv9vtyReQZe4TO+RRdIxMZHYPmH5lXB+sA8rXAHCCc4Cglvw29dFcMJnCLjfQ/Y8LGXEc/RluuBjp0dxvCpHv3MZr11S5BckbnE5/RH2xe+chmPCX1p2hCp40pW+ZFOPtXyb4wIjEWNllsgPjzK+L9yTgUvCcrbloax46PDk5hR9TvHAEaLh6m5dmQmfQKADtKATk4gkgEbOlOQDbhqmkQ0+U3puS7f0fMtjl2Z7+wtkxyT4LtUl1E5lUklik9j9LFtU8yhVIkXESizgYz5VKLPlMUfWJgIXmZW/KGuPX9isySm2+nBT8JMC0sJ9dbvjDpHXD2esiqQOaAAbmmzsZdlYtq0XdG2AvOQFCDA2pFcIGkWZdksCK3IB3HwjHd4hKtPOb6DMvtzUskeONNQacRGicIrt7NS4gOxs4xDHltes80Kvn1UqfZI+xnPWvmnuYEjHWC8am6lm+XRb2b0LLf97nebfPoBsafgF8LDQ6k3h6HYxnRRDXshY/kfqurVDAOLinfFh1JZOQbenr8AmbZ+IRaYcTI20aIlQkHl3YCEOjfV48A0Kbt3PSGRSJmFp/3lXrn5F76l19oREgDSRpbi5eJ2a93yMUKiYUtFMbR4uY2Yl9L9wjrQo5isDIH5Xk1WrrbI1i5RKDlkWUBEX2aQ6Q4CTZ/+A4csvVvtHu9vIpxUpGo9Yy6oL/h11zKnozM+w0O6bOu5wSesarNMcWn9ojl6I0Pcrmch98Bevc8TleB0a4XWRAs6klZ9gR7mtJPgZY0JpaofHp0CUMd6ApjL3dwikX6V17mzRiV3X++N/wO1671qrD6b8csMIQAxzucByVMprUR9BTvXzCGXLFNYZ8bDp+iy917RyNkE5cRFKOhrTQsoWzkMKYs3PdHwqoOk3/2boA9TWxIA6dq+p4X7IhdIaGQoer5WfRKaoG8ku425eqNHCjupO+uY
+ HDhgpq7s
+ KqHYqg35/02pufwAAtySNuu1QllWZJkJa0C8iuMjO3E90AFMuPCz4BclsBPbKLK2w0rEVx5qDalhFt9BaP0PwVFpPX1TFaQNvDBo4qaJEilmygsLxi5R8Zt4CBY/jl3d92L4fMHAiEgbnnQFJCuNnhUW8f+1g3f5en0dvYakRUEWBu2vs9AZRIxkeooeK+gMcG8R+iMw8cycGiNRaIZJ+/k8taL8tNSLDviD67G12sI71Kgdtp5RU3EJ2GQhyuLDFNoK29/pR2U9WDoTrfZGgRJsCTb2OdV6dH/QYW7654eNz2CH6RepwpdGlfg0wEXqz3RdlxmG/lEa5a771+hEaVfPJHyuiMTAECm2rZnmd7yPrcpXnEN9Y7vMhx0SamUbFVwIdscquzR3OSWPaSzjECoQzuJO+k0Evm7IEqp7olrH0idCg/qRV/j1DHlQ3Sde6aneLRLrS3bgj70mukTDkHcxriQEG9EL7MUUE4yuItH6WTrqsN3/XGotd96+GZTtZxHj4YnH3txwpSPEYgY8jMfsOCDsgPaklvtOi
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,304 +117,282 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test that exec gives a task that shares its signal table with another
-process a private one:
+SELinux and AppArmor revalidate the controlling terminal and the
+inherited files during exec when the security context changes. Files
+the new credentials aren't allowed to use are replaced with the null
+device or closed and a controlling terminal they aren't allowed to use
+is dropped. Currently, they do this from the bprm_committing_creds hook
+which begin_new_exec() calls with exec_update_lock held.
 
-- handlers the processes shared are reset in the new image
+Closing a file calls into the filesystem's ->flush() method and that may
+block for a long time. For the same reason commit e780259b54e6 ("exec:
+do_close_on_exec() before taking exec_update_lock") moved the closing of
+close-on-exec files in front of exec_update_lock.
 
-- an ignored signal stays ignored in the new image
+Add a new hook that is called after the close-on-exec files have been
+closed and right before exec_mmap() takes exec_update_lock. At that
+point we're past the point of no return, all other threads are gone and
+the file descriptor table isn't shared anymore. So nobody but the task
+itself can install new files or acquire a new controlling terminal until
+the new credentials are committed. And nothing between the new hook and
+the bprm_committing_creds hook touches the file descriptor table.
 
-- the other process keeps all of its handlers
+LSM audit records take the comm from current. So far the revalidation
+ran after the task had been renamed and its denial records carried the
+comm of the new program. Keep it that way and rename the task right
+before the hook is called. Both happen after would_dump() so a denial
+record from its permission check still carries the old comm with the old
+credentials. The task_rename tracepoint moves with the rename as it
+reads the old name from the task.
 
-- a signal the other process ignores right after vfork() returned isn't
-  ignored in the new image
+The PERF_RECORD_COMM record has to stay where it is though. Events with
+enable_on_exec are only enabled by perf_event_exec() and disabled events
+don't get the record. So perf record would lose the comm of its
+workload. Let __set_task_comm() skip the record for exec and emit it
+after perf_event_exec() as before.
 
-The task is created with CLONE_SIGHAND but without CLONE_THREAD so it
-isn't taken care of by de_thread(). For the last one the parent runs in
-a realtime scheduling class on the cpu of the task so that it gets to
-ignore the signal as soon as it's woken up.
+Allocate the new exec state before the task is renamed so that only a
+fatal signal can fail the exec between the rename and the mm switch.
 
+Note that the new comm is now visible while the task still has its old
+mm and that an exec that is killed while it waits for exec_update_lock
+dies under the new comm.
+
+The hook has no users yet. SELinux and AppArmor are switched over
+separately. Note that bpf lsm programs can attach to it like to any
+other LSM hook.
+
+Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- tools/testing/selftests/exec/.gitignore        |   1 +
- tools/testing/selftests/exec/Makefile          |   2 +
- tools/testing/selftests/exec/unshare-sighand.c | 236 +++++++++++++++++++++++++
- 3 files changed, 239 insertions(+)
+ fs/exec.c                     | 84 +++++++++++++++++++++++++++----------------
+ include/linux/lsm_hook_defs.h |  1 +
+ include/linux/security.h      |  5 +++
+ security/security.c           | 28 +++++++++++++--
+ 4 files changed, 84 insertions(+), 34 deletions(-)
 
-diff --git a/tools/testing/selftests/exec/.gitignore b/tools/testing/selftests/exec/.gitignore
-index 4613c6853739..b27f4db42f87 100644
---- a/tools/testing/selftests/exec/.gitignore
-+++ b/tools/testing/selftests/exec/.gitignore
-@@ -16,6 +16,7 @@ null-argv
- !load_address.c
- /recursion-depth
- /set-exec
-+/unshare-sighand
- /update-lock-fault
- xxxxxxxx*
- pipe
-diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
-index 3756a250f959..70f090a5f764 100644
---- a/tools/testing/selftests/exec/Makefile
-+++ b/tools/testing/selftests/exec/Makefile
-@@ -21,6 +21,7 @@ TEST_GEN_PROGS += recursion-depth
- TEST_GEN_PROGS += null-argv
- TEST_GEN_PROGS += check-exec
- TEST_GEN_PROGS += update-lock-fault
-+TEST_GEN_PROGS += unshare-sighand
+diff --git a/fs/exec.c b/fs/exec.c
+index 87b78fce609d..29c81c39bc3e 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -840,18 +840,15 @@ EXPORT_SYMBOL(read_code);
+  * held for writing. The replaced address space is stashed in
+  * bprm->old_mm for setup_new_exec() to release outside the lock.
+  */
+-static int exec_mmap(struct linux_binprm *bprm)
++static int exec_mmap(struct linux_binprm *bprm,
++		     struct task_exec_state *new_state)
+ {
+-	struct task_exec_state *exec_state __free(put_task_exec_state) = NULL;
++	struct task_exec_state *exec_state __free(put_task_exec_state) = new_state;
+ 	struct mm_struct *mm = bprm->mm;
+ 	struct task_struct *tsk;
+ 	struct mm_struct *old_mm, *active_mm;
+ 	int ret;
  
- # binfmt_misc must not be reachable as an exec source or as a stacking layer,
- # or an 'F' entry can pin the instance that owns it. Unprivileged, no bpf.
-@@ -117,6 +118,7 @@ $(OUTPUT)/binfmt_misc_interplimit: CFLAGS += $(TOOLS_INCLUDES)
- $(OUTPUT)/binfmt_misc_interplimit: ../filesystems/utils.c
+-	exec_state = alloc_task_exec_state(bprm->user_ns);
+-	if (!exec_state)
+-		return -ENOMEM;
+-
+ 	/* Notify parent that we're no longer interested in the old VM */
+ 	tsk = current;
+ 	old_mm = current->mm;
+@@ -1094,6 +1091,9 @@ static int unshare_sighand(struct task_struct *me)
+ /*
+  * This is unlocked -- the string will always be NUL-terminated, but
+  * may show overlapping contents if racing concurrent reads.
++ *
++ * exec renames the task before perf_event_exec() has enabled the events
++ * that want the new name, so it tells perf itself later.
+  */
+ void __set_task_comm(struct task_struct *tsk, const char *buf, bool exec)
+ {
+@@ -1102,7 +1102,8 @@ void __set_task_comm(struct task_struct *tsk, const char *buf, bool exec)
+ 	trace_task_rename(tsk, buf);
+ 	memcpy(tsk->comm, buf, len);
+ 	memset(&tsk->comm[len], 0, sizeof(tsk->comm) - len);
+-	perf_event_comm(tsk, exec);
++	if (!exec)
++		perf_event_comm(tsk, false);
+ }
  
- $(OUTPUT)/update-lock-fault: LDLIBS += -lpthread
-+$(OUTPUT)/unshare-sighand: LDLIBS += -lpthread
+ /*
+@@ -1124,6 +1125,7 @@ static struct file *bprm_identity_file(const struct linux_binprm *bprm)
+  */
+ int begin_new_exec(struct linux_binprm * bprm)
+ {
++	struct task_exec_state *exec_state __free(put_task_exec_state) = NULL;
+ 	struct task_struct *me = current;
+ 	struct files_struct *files = NULL;
+ 	int retval;
+@@ -1217,11 +1219,52 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	if (bprm->have_execfd)
+ 		would_dump(bprm, bprm->executable);
  
- # --- binfmt_misc bpf ('B') handler test ---------------------------------
- # The struct_ops bpf objects are compiled against the running kernel's BTF.
-diff --git a/tools/testing/selftests/exec/unshare-sighand.c b/tools/testing/selftests/exec/unshare-sighand.c
-new file mode 100644
-index 000000000000..425b46d4d5c9
---- /dev/null
-+++ b/tools/testing/selftests/exec/unshare-sighand.c
-@@ -0,0 +1,236 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test exec in a task that shares its signal table with another process
-+ * without being one of its threads, i.e. CLONE_SIGHAND without CLONE_THREAD.
-+ * The exec has to give the task a private table before it resets the
-+ * handlers so the other process keeps the table they shared. If the other
-+ * process waits for the task in vfork() the task has to have its private
-+ * table before that process runs again.
-+ */
-+#define _GNU_SOURCE
-+#include <pthread.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdbool.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+#include "kselftest_harness.h"
-+
-+#define STACK_SIZE	(64 * 1024)
-+
-+/* Makes the exec'd image check its dispositions. */
-+#define EXECED_ARG	"execed"
-+/* Makes the exec'd image check the signal its vfork() parent ignored. */
-+#define EXECED_VFORK_ARG	"execed-vfork"
-+
-+/* Exit status of a sharer that never made it into the exec'd image. */
-+#define EXIT_NO_EXEC	127
-+
-+/* Handled before the clone. */
-+static const int handled_signals[] = { SIGUSR1, SIGUSR2 };
-+/* Handled by the sharer right before its exec. */
-+#define SHARER_SIGNAL	SIGTERM
-+/* Ignored before the clone. */
-+#define IGNORED_SIGNAL	SIGHUP
-+/* Ignored by a vfork() parent as soon as it runs again. */
-+#define VFORK_SIGNAL	SIGINT
-+
-+/* How often a vfork() parent races with the exec of its child. */
-+#define VFORK_ROUNDS	16
-+
-+/* How much the thread that holds the mmap lock has to work on. */
-+#define WRITER_SIZE	(1UL << 30)
-+
-+static void handler(int sig)
-+{
-+}
-+
-+static int set_disposition(int sig, sighandler_t disposition)
-+{
-+	const struct sigaction sa = { .sa_handler = disposition };
-+
-+	return sigaction(sig, &sa, NULL);
-+}
-+
-+static const char *disposition_name(sighandler_t disposition)
-+{
-+	if (disposition == SIG_DFL)
-+		return "default";
-+	if (disposition == SIG_IGN)
-+		return "ignored";
-+	return "handled";
-+}
-+
-+static bool has_disposition(const char *who, int sig, sighandler_t disposition)
-+{
-+	struct sigaction sa;
-+
-+	if (sigaction(sig, NULL, &sa))
-+		return false;
-+	ksft_print_msg("%s: signal %d (%s) is %s\n", who, sig, strsignal(sig),
-+		       disposition_name(sa.sa_handler));
-+	return sa.sa_handler == disposition;
-+}
-+
-+/* The signals with a handler must have @handled, the ignored one SIG_IGN. */
-+static bool check_dispositions(const char *who, sighandler_t handled)
-+{
-+	bool ret = true;
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(handled_signals); i++)
-+		ret &= has_disposition(who, handled_signals[i], handled);
-+	ret &= has_disposition(who, SHARER_SIGNAL, handled);
-+	ret &= has_disposition(who, IGNORED_SIGNAL, SIG_IGN);
-+	return ret;
-+}
-+
-+static int setup_dispositions(void)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(handled_signals); i++) {
-+		if (set_disposition(handled_signals[i], handler))
-+			return -1;
++	/*
++	 * Allocate the exec state before the task is renamed so that only a
++	 * fatal signal can fail the exec between the rename and the mm
++	 * switch.
++	 */
++	exec_state = alloc_task_exec_state(bprm->user_ns);
++	if (!exec_state) {
++		retval = -ENOMEM;
++		goto out;
 +	}
-+	return set_disposition(IGNORED_SIGNAL, SIG_IGN);
-+}
-+
-+static int sharer(void *arg)
-+{
-+	/* The parent only gets to see this if the table really is shared. */
-+	if (!set_disposition(SHARER_SIGNAL, handler))
-+		execl("/proc/self/exe", "unshare-sighand", EXECED_ARG,
-+		      (char *)NULL);
-+	_exit(EXIT_NO_EXEC);
-+}
-+
-+TEST(exec_unshares_sighand)
-+{
-+	char *stack;
-+	int status;
-+	pid_t pid;
-+
-+	ASSERT_EQ(setup_dispositions(), 0);
-+
-+	stack = mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE,
-+		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
-+	ASSERT_NE(stack, MAP_FAILED);
-+
-+	pid = clone(sharer, stack + STACK_SIZE,
-+		    CLONE_VM | CLONE_SIGHAND | SIGCHLD, NULL);
-+	ASSERT_GT(pid, 0);
-+	ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+	ASSERT_TRUE(WIFEXITED(status));
-+	/* The exec'd image has the handlers reset and SIG_IGN inherited. */
-+	EXPECT_EQ(WEXITSTATUS(status), EXIT_SUCCESS);
-+
-+	/* The table was shared up to the exec and the exec left it alone. */
-+	EXPECT_TRUE(check_dispositions("parent", handler));
-+
-+	EXPECT_EQ(munmap(stack, STACK_SIZE), 0);
-+}
-+
-+struct mmap_writer {
-+	pthread_t thread;
-+	char *map;
-+	bool stop;
-+};
-+
-+/*
-+ * Hold the mmap lock for writing most of the time. An exec that waits for
-+ * the mmap lock of the old mm after it has woken up a vfork() parent gives
-+ * that parent all the time it needs.
-+ */
-+static void *mmap_writer(void *arg)
-+{
-+	struct mmap_writer *writer = arg;
-+
-+	while (!__atomic_load_n(&writer->stop, __ATOMIC_RELAXED)) {
-+		mprotect(writer->map, WRITER_SIZE, PROT_NONE);
-+		mprotect(writer->map, WRITER_SIZE, PROT_READ);
-+	}
-+	return NULL;
-+}
-+
-+static int vfork_sharer(void *arg)
-+{
-+	execl("/proc/self/exe", "unshare-sighand", EXECED_VFORK_ARG,
-+	      (char *)NULL);
-+	_exit(EXIT_NO_EXEC);
-+}
-+
-+TEST(exec_unshares_sighand_before_vfork_returns)
-+{
-+	struct sched_param param = { .sched_priority = 1 };
-+	struct mmap_writer writer = {};
-+	cpu_set_t cpu;
-+	char *stack;
-+	int status;
-+	pid_t pid;
-+	int i;
-+
-+	stack = mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE,
-+		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
-+	ASSERT_NE(stack, MAP_FAILED);
-+
-+	/* One page table entry per page, all of them the zero page. */
-+	writer.map = mmap(NULL, WRITER_SIZE, PROT_READ,
-+			  MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-+	ASSERT_NE(writer.map, MAP_FAILED);
-+	madvise(writer.map, WRITER_SIZE, MADV_NOHUGEPAGE);
-+	madvise(writer.map, WRITER_SIZE, MADV_POPULATE_READ);
-+	ASSERT_EQ(pthread_create(&writer.thread, NULL, mmap_writer, &writer), 0);
 +
 +	/*
-+	 * The task that is cloned below runs on our cpu and, as the policy
-+	 * isn't inherited, not in a realtime scheduling class. On a kernel
-+	 * with preemption we run as soon as it wakes us up and it doesn't get
-+	 * any further meanwhile. Without the privilege for that only an exec
-+	 * that sleeps after it has woken us up is caught.
++	 * Rename the task before the LSMs revalidate the inherited files so
++	 * that their audit records carry the new name.
++	 *
++	 * If the original filename was empty, alloc_bprm() made up a path
++	 * that will probably not be useful to admins running ps or similar.
++	 * Let's fix it up to be something reasonable.
 +	 */
-+	CPU_ZERO(&cpu);
-+	CPU_SET(sched_getcpu(), &cpu);
-+	if (!sched_setaffinity(0, sizeof(cpu), &cpu))
-+		sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param);
++	if (bprm->comm_from_dentry) {
++		struct file *comm_file = bprm_identity_file(bprm);
 +
-+	for (i = 0; i < VFORK_ROUNDS; i++) {
-+		ASSERT_EQ(set_disposition(VFORK_SIGNAL, SIG_DFL), 0);
-+
-+		pid = clone(vfork_sharer, stack + STACK_SIZE,
-+			    CLONE_VM | CLONE_VFORK | CLONE_SIGHAND | SIGCHLD,
-+			    NULL);
-+		/* The task has its own table. This is none of its business. */
-+		set_disposition(VFORK_SIGNAL, SIG_IGN);
-+		ASSERT_GT(pid, 0);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		ASSERT_TRUE(WIFEXITED(status));
-+		ASSERT_EQ(WEXITSTATUS(status), EXIT_SUCCESS) {
-+			TH_LOG("round %d: ignored after vfork(), ignored in the exec'd image", i);
-+		}
++		/*
++		 * Hold RCU lock to keep the name from being freed behind our back.
++		 * Use acquire semantics to make sure the terminating NUL from
++		 * __d_alloc() is seen.
++		 *
++		 * Note, we're deliberately sloppy here. We don't need to care about
++		 * detecting a concurrent rename and just want a terminated name.
++		 */
++		rcu_read_lock();
++		__set_task_comm(me, smp_load_acquire(&comm_file->f_path.dentry->d_name.name),
++				true);
++		rcu_read_unlock();
++	} else {
++		__set_task_comm(me, kbasename(bprm->filename), true);
 +	}
 +
-+	__atomic_store_n(&writer.stop, true, __ATOMIC_RELAXED);
-+	ASSERT_EQ(pthread_join(writer.thread, NULL), 0);
-+	EXPECT_EQ(munmap(writer.map, WRITER_SIZE), 0);
-+	EXPECT_EQ(munmap(stack, STACK_SIZE), 0);
-+}
++	/* Let LSMs revoke inherited files the new creds may not use. */
++	security_bprm_revalidate_files(bprm);
 +
-+int main(int argc, char **argv)
+ 	/*
+ 	 * Release all of the old mmap stuff
+ 	 */
+ 	acct_arg_size(bprm, 0);
+-	retval = exec_mmap(bprm);
++	retval = exec_mmap(bprm, no_free_ptr(exec_state));
+ 	if (retval)
+ 		goto out;
+ 
+@@ -1269,29 +1312,8 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 
+ 	perf_event_exec();
+ 
+-	/*
+-	 * If the original filename was empty, alloc_bprm() made up a path
+-	 * that will probably not be useful to admins running ps or similar.
+-	 * Let's fix it up to be something reasonable.
+-	 */
+-	if (bprm->comm_from_dentry) {
+-		struct file *comm_file = bprm_identity_file(bprm);
+-
+-		/*
+-		 * Hold RCU lock to keep the name from being freed behind our back.
+-		 * Use acquire semantics to make sure the terminating NUL from
+-		 * __d_alloc() is seen.
+-		 *
+-		 * Note, we're deliberately sloppy here. We don't need to care about
+-		 * detecting a concurrent rename and just want a terminated name.
+-		 */
+-		rcu_read_lock();
+-		__set_task_comm(me, smp_load_acquire(&comm_file->f_path.dentry->d_name.name),
+-				true);
+-		rcu_read_unlock();
+-	} else {
+-		__set_task_comm(me, kbasename(bprm->filename), true);
+-	}
++	/* The task was renamed before exec_mmap(). Tell perf now. */
++	perf_event_comm(me, true);
+ 
+ 	/* An exec changes our domain. We are no longer part of the thread
+ 	   group */
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 87d9d06710cb..c1bb7501d530 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -52,6 +52,7 @@ LSM_HOOK(int, 0, vm_enough_memory, struct mm_struct *mm, long pages)
+ LSM_HOOK(int, 0, bprm_creds_for_exec, struct linux_binprm *bprm)
+ LSM_HOOK(int, 0, bprm_creds_from_file, struct linux_binprm *bprm, const struct file *file)
+ LSM_HOOK(int, 0, bprm_check_security, struct linux_binprm *bprm)
++LSM_HOOK(void, LSM_RET_VOID, bprm_revalidate_files, const struct linux_binprm *bprm)
+ LSM_HOOK(void, LSM_RET_VOID, bprm_committing_creds, const struct linux_binprm *bprm)
+ LSM_HOOK(void, LSM_RET_VOID, bprm_committed_creds, const struct linux_binprm *bprm)
+ LSM_HOOK(int, 0, fs_context_submount, struct fs_context *fc, struct super_block *reference)
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 40831fab5470..e1a85b2f7005 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -360,6 +360,7 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages);
+ int security_bprm_creds_for_exec(struct linux_binprm *bprm);
+ int security_bprm_creds_from_file(struct linux_binprm *bprm, const struct file *file);
+ int security_bprm_check(struct linux_binprm *bprm);
++void security_bprm_revalidate_files(const struct linux_binprm *bprm);
+ void security_bprm_committing_creds(const struct linux_binprm *bprm);
+ void security_bprm_committed_creds(const struct linux_binprm *bprm);
+ int security_fs_context_submount(struct fs_context *fc, struct super_block *reference);
+@@ -753,6 +754,10 @@ static inline int security_bprm_check(struct linux_binprm *bprm)
+ 	return 0;
+ }
+ 
++static inline void security_bprm_revalidate_files(const struct linux_binprm *bprm)
 +{
-+	struct sigaction sa;
-+
-+	if (argc == 2 && !strcmp(argv[1], EXECED_ARG))
-+		return check_dispositions("exec'd image", SIG_DFL) ?
-+		       EXIT_SUCCESS : EXIT_FAILURE;
-+	if (argc == 2 && !strcmp(argv[1], EXECED_VFORK_ARG)) {
-+		if (sigaction(VFORK_SIGNAL, NULL, &sa))
-+			return EXIT_FAILURE;
-+		return sa.sa_handler == SIG_DFL ? EXIT_SUCCESS : EXIT_FAILURE;
-+	}
-+	return test_harness_run(argc, argv);
 +}
++
+ static inline void security_bprm_committing_creds(const struct linux_binprm *bprm)
+ {
+ }
+diff --git a/security/security.c b/security/security.c
+index c50f833d55a6..79e8c2fe6329 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -834,6 +834,26 @@ int security_bprm_check(struct linux_binprm *bprm)
+ 	return call_int_hook(bprm_check_security, bprm);
+ }
+ 
++/**
++ * security_bprm_revalidate_files() - Revalidate open files during exec()
++ * @bprm: binary program information
++ *
++ * Revalidate access to the controlling tty and the open file descriptors of a
++ * process being transformed by an execve operation, based on the old
++ * credentials pointed to by @current->cred and the information set in
++ * @bprm->cred by the bprm_creds_for_exec hook.  Files to which access will no
++ * longer be granted may be closed or replaced.  @bprm points to the
++ * linux_binprm structure.  This is called after the point of no return, once
++ * the file descriptor table has been unshared and close-on-exec files have been
++ * closed, but before exec_update_lock is taken, as closing a file may block in
++ * the filesystem.  The task has been renamed already, so audit records carry
++ * the comm of the new program.
++ */
++void security_bprm_revalidate_files(const struct linux_binprm *bprm)
++{
++	call_void_hook(bprm_revalidate_files, bprm);
++}
++
+ /**
+  * security_bprm_committing_creds() - Install creds for a process during exec()
+  * @bprm: binary program information
+@@ -842,9 +862,11 @@ int security_bprm_check(struct linux_binprm *bprm)
+  * transformed by an execve operation, based on the old credentials pointed to
+  * by @current->cred and the information set in @bprm->cred by the
+  * bprm_creds_for_exec hook.  @bprm points to the linux_binprm structure.  This
+- * hook is a good place to perform state changes on the process such as closing
+- * open file descriptors to which access will no longer be granted when the
+- * attributes are changed.  This is called immediately before commit_creds().
++ * hook is a good place to perform state changes on the process such as
++ * resetting resource limits.  It is called with exec_update_lock held so it
++ * should not block on a filesystem.  In particular, it must not close files.
++ * Use the bprm_revalidate_files hook for that.  This is called immediately
++ * before commit_creds().
+  */
+ void security_bprm_committing_creds(const struct linux_binprm *bprm)
+ {
 
 -- 
 2.53.0
