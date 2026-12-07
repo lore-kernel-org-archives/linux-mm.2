@@ -1,95 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E0F8606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 02:47:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05BE6606A321
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 02:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XpBetu40
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cUGqnFlE
 Received: by kanga.kvack.org (Postfix)
-	id 780566B05B3; Sun,  6 Dec 2026 21:47:57 -0500 (EST)
+	id 765A16B05B3; Sun,  6 Dec 2026 21:53:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7311A6B05B4; Sun,  6 Dec 2026 21:47:57 -0500 (EST)
+	id 716406B05B4; Sun,  6 Dec 2026 21:53:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 646DF6B05C7; Sun,  6 Dec 2026 21:47:57 -0500 (EST)
+	id 62C0C6B05B7; Sun,  6 Dec 2026 21:53:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 371476B05B3
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:47:57 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9D7F116089F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:47:56 +0000 (UTC)
-X-FDA: 85515652152.08.8065715
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 60C3940009
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:47:54 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=XpBetu40;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf27.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.113 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 38DD06B05B3
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:53:19 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7D3B41407E7
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:53:18 +0000 (UTC)
+X-FDA: 85515665676.12.B2332A1
+Received: from mta1.migadu.com (out-14.mta1.migadu.com [95.215.58.14])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 6968EC0002
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:53:14 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=cUGqnFlE;
+	spf=pass (imf28.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.14 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796611675;
-	b=kiEfwtjSaOB6xtJXbZl9cV3E52qrAWjLEMVngPGdmGDJTSJrLssSS81T30Kvwzp2oJqYBX
-	PR3x5D4UB4i4f3Cqm+LXH3pgqWItMvgBKx00LJvcu0r1h4osW0HCljIril9BlZK6DliIus
-	3Lq2PVu00B6MquHskLpVxVGqax6kIIY=
+	t=1796611996;
+	b=ocpA6yWmu2h5vQzrvMjnwVozkDllk+YfzGUAGV6lLOJYsBq5jKpRSASBhiht6ae/uL2i7Q
+	WB5JHvTfkdNH7LXjywsiyFA3TNyGx9lvDZbQY+Ed1FY83bXOioJPhkzFLXcjdD4+wddlbG
+	EwrMmPxi9k+M/pSWAf/x21ZqN0HlMx0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796611675;
+	s=arc-20220608; t=1796611996;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IwLUElOT7FURUZVVCmcJYAFNTUZonHHybAmfh0AZXR4=;
-	b=fG+4k3BggN52XRCDVBLJWg8V3LigJGb1sc1F3LHbqUF1md2h5hbKChEMGJPKtpACamQNfS
-	5oTgX8xAlojnK7Uhn1N9uYdqe4Bvv2TAm43S+5FK9iNrKYPWufPO2dDlyzHlu1oPSo9gFm
-	ZEKaN5XIYWCmht2lXBTOo3lBBKv5y4k=
+	bh=IMMQpYJQgKL/wyFwkHUE8Y35CJ5wDb9OnWcrhnNxtK4=;
+	b=TE1MqiMfXtF844r4g5xjw83NIgZ7akEOyHsqzTqIIDugsrtPqnPX51SQ61+irOyOAwKU1P
+	0HepZll12fQKq8TQJcTqqBQmpHl9OIT6Bal3QEH4L0zJxlHHACklLBnszXWQX0ZVizUk4W
+	LunjmEPr5Qs/XYciZS0W+/1xx3Q+ecs=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=XpBetu40;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf27.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.113 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796611668; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=IwLUElOT7FURUZVVCmcJYAFNTUZonHHybAmfh0AZXR4=;
- b=XpBetu40ee1rxijqiMSWzXmJ88kT2aFQaSs7ehoUO+AZ5EfmirMAizAdQRZ9/i0bOpdEwZ
- QbPn11H/S/i5NL1Cz/g8so00jZ36ktqt/KInLsUr1zS9jGTsgcIyV6ciKAe2VhrnUBBRuU
- BItjn1UQ2Bk868OuAs4AKkaYkKL5rG8oXylDBHrwMx/NKm/Nbl1b76RyRVlYilcGFJtRZv
- DIfSx98R9fNUFmZkDGTslkc/F+PWReMAuaJO5KjB9vyCQtX5Yafk2/n9jYMKB41i/+ZsNo
- tlPC8KJZ4zgvwSBiIdrV3dC5HaXPeX2mhtKVrUH/JnmfTRDhZhRoETMTbVd4Hw==
-Date: Mon,  7 Dec 2026 10:47:32 +0800
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-Content-Transfer-Encoding: 7bit
-References: <20261114200803.23129-1-baohua@kernel.org> <20261114200803.23129-13-baohua@kernel.org> <20261203160122.1562883-1-liuxiang.277@bytedance.com>
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-In-Reply-To: <20261203160122.1562883-1-liuxiang.277@bytedance.com>
-X-Mailer: git-send-email 2.20.1
-To: "Barry Song" <baohua@kernel.org>, "Bo Zhang" <zhangbo56@xiaomi.com>
-Subject: Re: [PATCH v9 12/16] mm/mglru: restrict eviction accounting to eligible zones
-Message-Id: <20261207024732.2874288-1-liuxiang.277@bytedance.com>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, "Yuanchu Xie" <yuanchu@google.com>, 
-	"Wei Xu" <weixugc@google.com>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, <linux-mm@kvack.org>
+	imf28.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=cUGqnFlE;
+	spf=pass (imf28.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.14 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=V5AvP5IJH2YAQbbd3lwe3UndmlXBYIshAXL/oXv8n20=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796611991; v=1; x=1797216791;
+ b=cUGqnFlEW7+1ipcUif37qj6CA2z8rH97W1XYzOxmIUOoCT0xldX4wyy630dqefyxysxQ5lCZ
+ yM9qQ2yKcufL9ElgyUyj7qIr0gnsnmy/MpYqLjqCo0p+0C9NFalwqb2PlvqMRdqPRJD9BiIPIl5
+ KQiSEje6zcAdY9FqEgX0BQkI=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 272a7f10e42a433e;
+	Mon, 07 Dec 2026 02:53:10 +0000
+X-Mizu-Trace-ID: 272a7f10e42a433e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <5373ceb5-3a9c-49ca-b738-7fcb13530f27@linux.dev>
+Date: Mon, 7 Dec 2026 10:53:05 +0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b161e52+32a29a+kvack.org+liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-X-Rspamd-Queue-Id: 60C3940009
-X-Stat-Signature: hotbhjodmwrdrgji9mpzhxdbr4doy33h
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
+ when MGLRU is turned off
+To: "Harry Yoo (Meta)" <harry@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: mpnntjdwa8opbkdgydy1i86wy61gpqja
 X-Rspam-User:
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796611674-109262
-X-HE-Meta: U2FsdGVkX1/urZhuhc6x3quB8sntJ3S+A3w3MZsyejL1IhVKU1FEe7KsBD6AWpcbtamBcKZfJZmjYWqXgukHdYdpJ5j0k5UP6W4xoTgAtI5sN2steZN5h7PrlR2ISVbd7nTv09jyrMNYZS+pPdL1t9avVTi+pe2c9j3wdx8MwTmnmn8xy+kL8qiS7WL+raBy/ZCxKLJgN3vn0k0asKAv9lNbAaUIC5181ICQg/DCyz1he6IsuS96lOaQz/O9TB1ncOkwXeEfFFiJwbtqSBLnt0ZEc4lx9IItoj0tVmqXj2B+rLNZETfEZUzE3xjDI4wwysjwNW3871h34KReqq54zPPXSBut2e4lJmREk395vBO1bxNiB4/W1etUw0XPMl1tfP/o9yhasOOLoGXmy7g/zzUCXWhUOaAZSyVYtOif+vNiajFlRAKfHTc9t29DWgLakBYWzrOyYJljVoEOpHBujblox+ERF6eIXgdLmCM0OkywRQ9FNQZCZCdDYvxVju8+0+tsz5d8X7cTCJsdiC+k3wWd25NJAvV3WErA71woWB87MhMo/+nTkruQaTNDzBxcQOWvK+A7FBNegxJ3kmBWbstTQNKXEk6LCUOYwOpH3ETfq1fIIgOIvH7cU49rlddRtI9ZR0GMkewef60UYLktrmQ+Y6DV4V+u3hQUMp0bnuzOFvHRtld1Dstb3KgVAM4iqe0Lq/aosHhNzHv3Dmrr4mA1y9OkM1rDVJy8M5Bxe4wYMuhAtdEAB5T3XF/lZYNmSm07o3z2tALR2Kxv375bjw3SjfZ4qr9Q71WI/rbYFrbmh/Zq0h8yLNH86UK5cg9MiMPvc4aa9zMjzgwvu6XVJ62Q3CBIqMUtFvF+jrOlurJrEpeIxuPNLrJwsK+ATR/vZ/OJe84s9g+1k+Wot+tv0hWO37i2p6nnEOPdrKLR+ixe2Oyd10AaQ8rPf9AWDRS7Y0GfrDtGqfyDJeKYv/D
- v/IPbDOR
- GcQ0RjlKWryUgA5J9WxjglZojZEWgwxNvuDC7zfddwNwNTiniJkySBppOsAefJXSz0b5bme6LGywNb3yjJVouExquhu5j0KsVJgcniLQ5SUgNqMRi0eLh8FsN8XCqFZzclGiYgdswa9StilogjZZjZWmtt9UVPKV+cYS2/NDkhZCXtdlPYXvWmaP0heCk0ifoO27F/VTuS8dZQymla2vwwVeXZMSqUFL09shqbL0h2l9DV5+6E4o58Yc6TOFRh+7n8zRN7wMvBffcI5n/ijqjLPTj23R0yaSDkkyIG6Vn6ygF8u0TPtH9FbauXMJlGtWMFUoripnUWTdocxeMvAXNR3ZOOW5hSVjprrKwV2fNpIKAo0X33UH8+0ivGHerDCPkZ7x3gyPGAQZaHXIYdgYUojZXg1Xua8jmrW+6jX5+Pzkf+emWPQl/Txri3A==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 6968EC0002
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796611994-487402
+X-HE-Meta: U2FsdGVkX18FWhl1q3G8hNRWvNAgJ+MMDYWEU7uh25ESYFrtjQnOIvvvrb0ND8L2TgxoAY01ln1lsDclIlkUP0eVA/pFTDa/0H7UTz1mnbBFeZUc3vs7IgstUBQQ/Aoob1UZaTz+MEgcuJuOsOYt2MXbL93Z7Kb1yx8dcTecS9xaDUI/w4B82AQITcV8vc/pSdnWqmFPRMGkJcM6LCNvuRDKUGbiuIWAOds+6FrwZhiwUrHscItXrfpfAxM2rBqkR5X7hQ++ZxsaO0kdeUUmLJ86o1I6p+rjoMCBujGeHU/qfxpFkjByAuvmotT/Fa8HC7xZjpflhCnZNF8BJavbcb7gwL8LsUWmmiMXvPwm55ScQYwJiPhCd/HAF6asuIf9ykRNYnhleW07Z3i4as9Or49Nt0Ab5LWNQY4oHdvyontKCEGAIw5xqZd9/Pim9wCOpQjHYBX8RvIvScwDXHaX5+fOI86auN2fzmQ/M980vo+r+9h7hK3jLPr2CYzQxPSzpEW0OvCe0QIcexU4ZqOe612cRn66rxyUp1Dx2nALwDNfAIitxXExDeSig6dyF2vRaFEvKOstpGa21NbMArfLuw/3HVpjabtop6PDW0EROYj2sX+18tKih5go81fmO/gmBxuHaPTD6Z9z+/K17QOiMRtkQf3i0YVEPO05FH6rJ3HIN7v2ms3um055pDbds9LzuqeDtBErZbF5QDshTQk6L33SVQ5mPFajY6afQ0LZP90cMH8jPzxjly/v97KmcmFzUGJg1sL09QqsKgtN4+15gdWtdpuv+xmTwtWWQhiMbD5QkYrtbX4SuHVQQHsWq2hJoiW5zitOEml4RqK7qgy7w7p+FF38nlAQ1ieEIIpb+OGkZk1QK7VaPnmNTOfF5YeYMFD20qeHXqtAkAeF8YhnRjs2h1bVzoHEBV/UgoSgcKOB3kLjVrokriGU4gUGDqY+rEcJXl6Oa8/Jgyn6NGG
+ Q2k4k8Ik
+ N5ITYUFRaYIR8LiCBJ75zj1REzQgatKHsyxC5TCsH1xjErIjVt8nUxD8wUCwHGl2X394+GY5eO9eJO6uccsAyNTW3o6pX6+PU6BrPVvmGvU+ZGXB2H8HkL/jXE7Bb+0HTVHKk1VcjH8u9W441vulGqqJ/TKx7dVSXQkC6z5zwGHkJ8CE65DhBKbprxG5gO5em3+194EioEjI+ksjT14Mp9Bz1EUkXQ6dqC7WPzl09VlbRej+wvkyVOBj0y+88zWmjjAZMYbGBuIiu5/6V65Nr67TPjbeZGsG8KAkNruD96Yz1z2Mhso4HESCTtynBh4sUh+nqM1n3EyLChjb80waDSflxl6kyQSkTTtZYWdhf6Vqm3gMiQKkWE6vUpv3Jto/aVdBJvBlfQZ4dCMkHSxV1zEY+U6n7Pl0b6Z3K+7qdOX0GLcRU9MN+uTa5TxsubftH2/1NLsrRuSv8l+4ebdNzm5vI8YKkw11+nz9ZJHAM3zCvyE2ZK5V+XHJWWe4eSvG6w5vg2RBKeB+HNGpsZ6cA32ySEpN3BYOpn1WJhjdeMMc1suFxC4iUJlcm1w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,55 +106,128 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Barry, Bo,
+Hi Harry,
 
-Thanks both for the feedback and confirmation -- I'll take it from here.
+Thanks for fixing this!
 
-On Fri, 4 Dec 2026 14:41:36 +0800, Barry Song <baohua@kernel.org> wrote:
-> > - Boosted reclaim with !sc->may_writepage (and !sc->may_swap), where
-> >   the node is already balanced and lru_gen_shrink_node() bails out
-> >   immediately, is not excluded from the min_ttl OOM check either.
->
-> I'm not sure how you plan to exclude this case, or whether it
-> would already be covered by your other changes.
+On 12/7/26 10:15 AM, Harry Yoo (Meta) wrote:
+> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+> updates after memcg reparenting") made the MGLRU page table walker apply
+> its deltas to the first non-dying memcg to make sure they are not lost
+> on a child memcg whose memory might have been reparented already.
+> 
+> This implies that the parent of a dying memcg may have inconsistent
+> lrugen->nr_pages[] until the child is reparented. The deltas are applied
+> to the parent first, and then the child's folios and nr_pages[] are
+> moved to the parent at memcg offlining, so the stats become consistent
+> again.
+> 
+> However, if MGLRU is turned off after the deltas are applied to the
+> parent and before offlining the child memcg, nr_pages[] stay
+> inconsistent and will never recover. This also leads to inconsistent
+> Active/Inactive LRU statistics.
+> 
+> This shows up as a warning in lru_gen_exit_memcg() when freeing the
+> child (it triggers even when MGLRU is off) due to a non-zero value
+> in lrugen->nr_pages[]:
+> 
+>    WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+>    Workqueue: cgroup_free css_free_rwork_fn
+>    RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+>    Call Trace:
+>     <TASK>
+>     mem_cgroup_css_free+0xc0/0x190
+>     css_free_rwork_fn+0x121/0xfa0
+>     process_one_work+0x98b/0x18b0
+>     worker_thread+0x4e6/0xdb0
+>     kthread+0x314/0x3f0
+>     ret_from_fork+0x5dc/0x770
+> 
+> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
+> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
+> the sizes. Call it during reparenting even when MGLRU is turned off at
+> runtime.
+> 
+> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+> This was found while testing Kairui's MGLRU-FG v8 series. The series did
+> not introduce the problem but patch 7 made it much easier to reproduce
+> the problem as it exposes a new path (folio_mark_accessed()) to the race.
+> ---
+>   include/linux/mmzone.h |  6 +++++
+>   mm/memcontrol.c        |  1 +
+>   mm/vmscan.c            | 68 +++++++++++++++++++++++++++++++++++---------------
+>   3 files changed, 55 insertions(+), 20 deletions(-)
+> 
+> diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+> index 72ffb2959c4f..81d751ce2466 100644
+> --- a/include/linux/mmzone.h
+> +++ b/include/linux/mmzone.h
+> @@ -680,6 +680,7 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg);
+>   void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
+>   bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
+>   void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+> +void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+>   
+>   #else /* !CONFIG_LRU_GEN */
+>   
+> @@ -731,6 +732,11 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+>   {
+>   }
+>   
+> +static inline
+> +void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+> +{
+> +}
+> +
+>   #endif /* CONFIG_LRU_GEN */
+>   
+>   struct lru_cost {
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index ec5acc3f8303..37cfb0620849 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -313,6 +313,7 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+>   			lru_gen_reparent_memcg(memcg, parent, nid);
+>   		} else {
+>   			lru_reparent_memcg(memcg, parent, nid);
+> +			lru_gen_reparent_size(memcg, parent, nid);
+>   		}
+>   
+>   		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index a44cdbb30569..63bdf6900aff 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4725,6 +4725,32 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+>   	}
+>   }
+>   
+> +static void __lru_gen_reparent_size(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+> +				    int zone, int type)
+> +{
+> +	struct lru_gen_folio *child_lrugen, *parent_lrugen;
+> +	enum lru_list lru = type * LRU_INACTIVE_FILE;
+> +	int gen;
+> +
+> +	child_lrugen = &child_lruvec->lrugen;
+> +	parent_lrugen = &parent_lruvec->lrugen;
+> +
+> +	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+> +		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
 
-Switching to MIN_LRU_BATCH alone won't cover boosted reclaim. During
-boosted reclaim, the node is already balanced, sc->may_writepage and
-sc->may_swap are both cleared (so anon folios are excluded), and
-lru_gen_shrink_node() bails out immediately when
-!sc->may_writepage || !sc->may_unmap. On an anon-heavy workload with
-fewer than MIN_LRU_BATCH evictable file folios, lru_gen_age_node() can
-still trigger a false OOM even though no shrinking will happen.
+Do we need:
 
-I plan to mirror lru_gen_shrink_node() with an early return in
-lru_gen_age_node():
+                 if (!nr_pages)
+                         continue;
 
-	if (!sc->may_writepage || !sc->may_unmap)
-		return;
-
-which avoids both the false OOM and the unnecessary cgroup walk.
-
-> I'd lean towards a simple, priority-independent threshold(option 2):
->
-> if (total < MIN_LRU_BATCH)
->         out_of_memory();
-
-Agreed. Bo's lruvec_reclaimable_size() draft closely matches what I had
-in mind. Once lru_gen_age_node() stops depending on sc->priority and
-lruvec_is_sizable(), we can also clean up the ineffective
-set_initial_priority() call in lru_gen_age_node() and the redundant
-max_zone parameter in lruvec_is_sizable().
-
-Bo Zhang <zhangbo56@xiaomi.com> wrote:
-> The fix needs testing with various cases, e.g. many small memcgs, protected
-> memcgs and boosted reclaim. It would be great if you could take it from here,
-> and I'm happy to review the patches.
-
-Thanks for offering to review. I'll test those cases -- many small
-memcgs, protected memcgs (memory.min), boosted reclaim, as well as
-empty/tiny expired memcgs -- and send out the patches once testing is
-done.
+With that, the common "this memcg never had MGLRU pages" case is a pure
+read, and the redundant lru_gen_is_active() evaluations in the loop go
+away as well.
 
 Thanks,
-Xiang
+Qi
+
 
