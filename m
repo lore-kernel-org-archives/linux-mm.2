@@ -1,108 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4BC4606A321
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60393606A321
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si0bn3gz
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixnLCnmn
 Received: by kanga.kvack.org (Postfix)
-	id CC4C76B05B8; Sun,  6 Dec 2026 22:13:37 -0500 (EST)
+	id 794A86B05B0; Sun,  6 Dec 2026 22:13:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C9A9B6B05C2; Sun,  6 Dec 2026 22:13:37 -0500 (EST)
+	id 76B8F6B05C2; Sun,  6 Dec 2026 22:13:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BD8A36B05C3; Sun,  6 Dec 2026 22:13:37 -0500 (EST)
+	id 6A8BE6B05C3; Sun,  6 Dec 2026 22:13:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 91E426B05B8
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:13:37 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id B6BB7A088F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:13:36 +0000 (UTC)
-X-FDA: 85515716832.19.9AC7639
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 2527B40005
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:13:35 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=Si0bn3gz;
+	by kanga.kvack.org (Postfix) with ESMTP id 464B06B05B0
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:13:56 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9DA12A088F
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:13:55 +0000 (UTC)
+X-FDA: 85515717630.02.C56E1DA
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 18355A000F
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:13:53 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ixnLCnmn;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796613215;
-	b=3hrHzJ9rCLq5LWXLHdOuZ5KsPMp6a2HHlrknZmwTRXzDG/qAXavLg9R1A6HEH8lFjWgLcS
-	jZuE303Jt+qlcJ5q90owK5M9xoSWXOpboXtV6d1CeT/tjwcc6PWon6cDnz7igWt39Q6rVB
-	CuVZ8wWqGAduSnrScG4NomY41fWCzgY=
+	t=1796613234;
+	b=41vMldavmlZ4kwsq9ErgjiFTnNnt3Q1fe+clAAhm5nXMyqyV2JcKyCWxexW6R3L6Goc8Tk
+	QJjWfY7va2njt65HvkRpCDZnDgf+i/uNi7hzbvimeIlQinWw2yvA7GOn/mNy5dMQ47Rp+1
+	Hw2471LUcKoCb918vR4S0IeSyL/6TW0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796613215;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796613234;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WzM3DZwF24ObhlSLfemuaZp5gjcz6zJR2vYdAow4DSY=;
-	b=iOH1WnCfAcqi/3OJwgwOS9spiqTLiLg28WPGEs4dJE05oig0WgVg3Xu7i+pTg7f6pplz8I
-	PQNqPfBNkBjnZBO56xkSukZESnJ4tqoqM2ngLqP2sscvMuOfXllLnA4YtlYodZOLPWq/cY
-	oxXyYBUeoO39FrFrzQGtYXII48hPqXA=
+	bh=wmrxwgwpUs5u6nrYL92vJqfv+Yn33Rym758qRNmrGMA=;
+	b=Ep5r8vDWrCtbnoieK6zuwLwpKi/EpX1x9wByQxtO3uCjS4S0OFzh45Mr5wS1eugAMhq3GC
+	DlCWjL3eDfZRikazgndpqOl69gjHwoyzjtcGt0HVfg04wjoGEFtmF06i463QhgB2C1kGi4
+	b/LoJbNoQVER0uot8/KqvKvZhJx+iu0=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=Si0bn3gz;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ixnLCnmn;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 46BC944DE7;
-	Mon,  7 Dec 2026 03:13:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4621F0093B;
-	Mon,  7 Dec 2026 03:13:29 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6446F612B4;
+	Mon,  7 Dec 2026 03:13:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 750F51F0093B;
+	Mon,  7 Dec 2026 03:13:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796613214;
-	bh=WzM3DZwF24ObhlSLfemuaZp5gjcz6zJR2vYdAow4DSY=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Si0bn3gz/26Yq0+EH57tpp4C2iMO03uUKxTRfbwkMkuBqON8c83+EBq6lk0wOVEpO
-	 7qdyXmh5Mw9FSoH7v6H6664lPsFNsE0OXn4CgGYm1c1QfnMXo8wuRHMptSIHtghPzE
-	 AofcvpvPiW9v8jUk0+kDyVVeSlxl+g9HJI9cD6BOL15cInWGs1tDggdFz7BdH8MmHG
-	 n0bw96ZY8XRzkB/8cBRxP4KQtFIWQ91c21HP+lCUwKPOXL2cAZn5fFMfEjV2iyOstP
-	 sQSqQ3cBPdBupdWrUJ4syI166HVK7ux6XPerBE+DuaPVhDkGIg35iLDQY7iXxiQ5jp
-	 hktsmRR9pun9w==
-Content-Type: multipart/mixed; boundary="===============5002509378178249333=="
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Message-Id: <a0e4739a2f8419f78aee9bf4ebe5f4c631bc5d47fb7c926f29e0af752153d8b8@mail.kernel.org>
-In-Reply-To: <20261207023553.4591-4-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-4-cuiyunhui@bytedance.com>
-Subject: Re: [PATCH v13 03/10] riscv: add common helpers for preemptible this_cpu operations
-From: bot+bpf-ci@kernel.org
-To: cuiyunhui@bytedance.com, pjw@kernel.org, palmer@dabbelt.com,
-	aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org,
-	tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org,
-	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
-	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
-	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
-	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com,
-	puranjay@kernel.org, broonie@kernel.org, cuiyunhui@bytedance.com,
-	dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org,
-	tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com,
-	ajones@ventanamicro.com, ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com, samuel.holland@sifive.com,
-	zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com,
-	andybnac@gmail.com, menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de,
-	nathan@kernel.org, nick.desaulniers+lkml@gmail.com, morbo@google.com,
-	justinstitt@google.c, om@kvack.org, qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, bpf@vger.kernel.org, linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 03:13:29 +0000 (UTC)
-X-Rspamd-Queue-Id: 2527B40005
-X-Stat-Signature: iqm4f7m11kykqh7mw1stc557syytegt4
+	s=k20260515; t=1796613233;
+	bh=wmrxwgwpUs5u6nrYL92vJqfv+Yn33Rym758qRNmrGMA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=ixnLCnmnUByKgwb7dEFajVCL0LW4knHZl/1m5+Ye79TWvgRgyFjSO81UvvExL0zjb
+	 N6XDy1hZrNv/b8QXa1zQfQ6M21D4Z9SWZn7NDIEm0B8SD0+BwnOQSpzpzU0YAnK5uZ
+	 F7FLSKjHyxsb1cF3RFBDrojERy9c2p/h3zgb3JtBb8nM7705ePQGCWQbwlTtFSPWOK
+	 kBU8p2Prb5sHQ4QoTKhF6sOoniRfjat8bRimVN8ay1w4I4MJJnc1LlObvHbXnP5qRb
+	 27eYuYfyh8sX6CYpWflUEPDi0oETOdzrz9uE+l95moP/W9zGMO3tzc/ac7+7EhNbte
+	 V2/Qs0ZxEg8yg==
+Message-ID: <sashiko-outbox-253184@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v13 08/10] riscv: implement preemptible this_cpu cmpxchg
+ operations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gma
+ il.com, 
+ morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261207023553.4591-9-cuiyunhui@bytedance.com>
+References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
+ <20261207023553.4591-9-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 03:13:50 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796613214-464978
-X-HE-Meta: U2FsdGVkX19rbLqFgoOxvrco/bvRdqY6J3zHmMcLQVER2kzXml9+zppaTeMCAfQJJTjY6Xs9cyRXQG78IZkdt7T0UdMfQxq7DHlHzoKzLV4pOlN5TVy+F2CsJ+DD2BOMYDhviqdKYuPaTdqlRWh9pj8RkMozUW/IIGQ1RLcm6myzRTBnjnn3/2Gu+Jd9uOR1BBP8T+cT444EbMrc5tXzR1++Kez/LMSHWtVsHiwIo4sx+oSJvYLYDxyMVrIJaOGI2rCaCXp8kjI3pP3BmpayzJM8uZ7426qXkpIPYzofpFs6yxVghi5lcX7B1tWoDyNH3yOrVF+c7hc54yt+9Re3CgOrcaq6BOGuF2qeUapuD0Y023xb3g8K+5Ooh1VBID4owpiwiwFPAhjqML9/ZwjSk53n2fHCiz5gwRDznrYMSt+NcJJaToIW1ETYWXUOpZh7BusbXSCwn5h6KjsShI3VOyFtAb0elxpth69BZQazqFUO4SlyljFQ2YQpNtSm8PwB+WRM4O7uR3Xyxjo8wwKyfiqHiAnKu4ggEFOWOKBEQc6IQkzN6/1DL/VIi5q1GvSr4LuV8nPsyUXoPx9iXqvJeyMYFKqZYWmmOH+nFZ1X8BLZVRb+0JXM+p67kf7tTV61KPxH4zdSFVOefU7Mh5kc0viDwSij99zraUxqAmb39iq7BkM4JfxCmjf3kj6mKFB0zNCz8oO5A9eYjNL2V5WiQkwZ37HAF9zHFLntk+12LCcxcJfIBtUkZrihqdDguSby+TWt+SwbgUY86MIvdQdb6i0kqTn3mHu7ISljmNA9p28z5jCSaRSR6ZlXKLtRfbMpd/DUF+D7MkX8WJHRBaol9hlyu1rt1YrmrUCR443NnEHCxpIQoBjptThN5dA3ao32v4gC7Q10wJgUgM21poCwPFm59sDTHrj5UggZKIlRcqA1i4eoUZ/+ca7lUNPYYrCGKZDFk1+TysD6pIy7Zb0
- L/H+OmlS
- bZ35nZGC6fibR34sL5Ja2wGWGljAhhSUaIs1smsVBvG6MN7YaK9oxaOjm0Ghq63fo0eaM5v6TLKyx/9fzOGB17VXSRXTtEoGdgKxaS4CZ0QuXa+7vcBjitPdd1XUOAKwO5rKxEOiUpMTHlD/0mem2p+94TtiLgIUpvrcELI53hVSFEewUk5oBPOZg5W5Q89AvL0ulu1TLlAFTrJ1d1S5aF6rnSOiNPn7BdSlStNmQVrK6P50o18NvHo0228FiNhxdLOTjAANVKxA5RM3CekwAROomMle7d+tXmslhzRBhF9eaCZaAhVsQIyImvKrMDFORNb5/8ZO4usnc4GgOCTNTYUFpHenM2xovI8bMzLatleruC/KWEj2tNHXiqHr/ZdNbIP6493fZ1mdI5pre/zqRn/oR/COw3TqivkxP7yCWFBpnUosn0jcgfHIReioAvct1PcduU2ST5E8dmWvcBo9EwG8wOb+XBeYziewk6lPOAeV9OWGPFYye1YwT9l03+Mp95Dg7t2b3J9VYGj7PIL1VGuWbZn9ilDykwNoOPVePkRCErFLdF7fDZe1MQDPHwIp0ZAtDEESjvuxbFyjEx61kwGWc8qfc9T1xBgIjiAcurtYscN+18OlVK9RO9xAul1T83o3ktONboQNoWqqI0F9qM5IhSpj5jwknCkWCe+gmjNckqXsvcm5hgk+R9JDwkNVL0HthOpxprjHRfO0DwgaVPE6OU169XekBX4jdhiyE2yg9w9wlzqgGg2+WAi1Adt9tD3cdPMAXPCnkLMrVEpZc1fHTjw==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: trsrepodwhqasikaqtsmsz5m7183haoc
+X-Rspamd-Queue-Id: 18355A000F
+X-HE-Tag: 1796613233-329031
+X-HE-Meta: U2FsdGVkX19K6nFzjMByclYFts+5chNZjDtAAIZs++uCFzityoRrL2pRmLXnGOSGtA70KTUoaUCckCAugBeRZOMqeRGJjuK5i1pdvku/wq+wzI5oGUfi6P0kK+AKkFVAOQQp9WYjmT4hAadxNhcs0g4GWmBuKvUM/84423dY4pOgQ9F4uI9MNIBvHuX7+0UeJcJa+5NINt0muJbMl1CITInuKY8AU9wYn8VCZuc5wrOOZeNHJ/FggaJhqKYDo9F4o6QTmLyR8/4AtVbnPh/RECpc7N7W6dlBF94/QLMGgpZ5no/XIGpHqPVTK2SGdebnin+jNDoA7TE6VEoHzu1I6QvcsMa0J35FvEp9gZVlweWw0JFwuqmt1xEMWEUT25wHHASLcEZvGDzL8zSTe3rizLsGgPAaQLKOMJN9r2Su7RNzQ8Jk2pigDhF5K+pdtpjGB6LqzKAyk4BAtIpelKE8ogRUtUahJ4GLjTw/k40XSmm2pv2S+12Q//XbIASOyQUSJWyMxp1qocfXm5qVGvgvgo8KldGFJTjtkWVUsAnLIib459f5IeLhZrVyHM+K2ydGvT3ROU9yIktlqsw1cfW0Dq415CrDfr12nHJGBuEGoyXjZBfBBrOFsDdlg+jI6QFmBXfuyhR842EyiV9h0pI+gDfLMZlGUIefWK57kLIDLjPW2Gw4i6bJE1yEGMqfhJ3U2R9IUCxESesu7xhDpsCWsvZHq0EVPEbxvlTikdDyxXs3nTMYzp3mVMxDwwfC1s/OL0T9uZVR9dl22/mtlro0fU3J24UfCXBqTpL+eG0qb8AArY9hUQrFsrkcRg48XH3YzqXlhnUTnEFqFVvgfsoIyw7+67h3ypr1vMqC9sZYmSkUtHVrw6yCb8F7ZneST/8Q3fyBn87BLzBLkDHfXaAduWUkyfTqJmZGjjD7hCDgkmn+RVorF3swMGc0Wl2ct0teIeg3Pz6snLqeoduXDs+
+ AcWBzwfA
+ SRN/vNHuIWd0AQo4KrtajEsqBVC8h+GQ2+iFArQGXGvXGzTRuYCJdidzWh9tMFAPzp+H5oKPk9jykMleWi1H5sCL0jWFwsXQFBP0otTp7U3cVSvesNs6vmD3cAqkO6cpIhjfGX1rNR7imYqrJcfZeDow2f3AWc7BsYL9mQPip/dfFogvnUmS4rAM884OWxp+rrqukLRUZjjz3LrcF0NO8bpZu4vmZUK+xiCmBJMO4nZm24v3jgtpCaTXNdlTIreyp3/Nk6f6pdiOBK9ZcWKNkuhzdX8mn1SElYnKTfbTRD6eIrmj+jKGcmlpoBX4Hd3Fh0TaKJ5pExHfegcolOmHQ9RvpMmGT0sUDpGk15QWLbxnyWrt4IPjna4Q3tJRxWJb3B46Ze/0fBmXIWqPMSnB5ueAQpQS68NFLmJufUAFB7caZSgyJ+iExCpSnM74cl18zNifepMIhN4Q3lA00W34W6pvcmCcX4eNJdZgXf+W+vrujak4tta3uWCAiLD8GYkbXCaupt0JoZP6lM4N0gYHKb+iWhPnKyjhGW/irP7aV0pTnkLvG7w4zMJuy9XoOSGJgxXuIWkf3JlnasJSJXbgRl8Q+IkIoVpnOfX+M+VZtTEfhi+YIxYjmQAeXSGZhy5paZZfSaKJOOFhp8Ku78BH7k03zgsTqtOBa4CYjeTjK94Xl2Qaz3Otq/gALK6cHMhSpydAl7G2uiErj7zuO+Dx1dzsgaRdFyg/7I5mB9es5/1+3fRmuk6aQR99/g/IHc/lqWHS+4Cs9YpIeFiMnDXRL9wmdlAdPxCRXAeNsgZLevlGAkGOoDfZNZnMx5EE0v3DHbvbe1PfJsDUA1/PiJXoNEKdm0bonA8nx7iQ1dSU5uOr3zK1657J2Mw/2NBlfDcE5hTeMFXIAhdBbS6dX/ZWcJn4yidMSvIU0V8+RJPEIiiE+3d7sfIHAjJ7QGjwZpdBhBas8ZimrU7sThVOkN98WcwhwRMuk
+ Q0wj/Tiv
+ CJkd1vEbWYDwDaaguneuBQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,60 +95,99 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
---===============5002509378178249333==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] riscv: duplicate AMOCAS inline asm in __PERCPU_CMPXCHG_CASE
+  macros
+--
 
-> riscv: add common helpers for preemptible this_cpu operations
+commit 4c273506f60b0e87e8ed2bb084d417d3c01bd061
+Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
-TL;DR: Not a bug, but the '.option arch, +a' wrapper in the new riscv percpu
-AMO helpers may be unnecessary; only the Zabha callers might need an option
-string.
+riscv: implement preemptible this_cpu cmpxchg operations
 
-> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
+This commit implements preemptible this_cpu_cmpxchg operations for RISC-V
+using recoverable per-CPU address handling, with amocas when Zacas is
+available and an lr/sc loop otherwise.
+
+Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
+
+> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
+cpu.h
+> index 18dcf921814cf..fc8b0c69e13f4 100644
 > --- a/arch/riscv/include/asm/percpu.h
 > +++ b/arch/riscv/include/asm/percpu.h
 
 [ ... ]
 
-> +#ifdef CONFIG_AS_HAS_OPTION_ARCH
-> +#define __PCPU_AMO_OPTION(isa)					\
-> +	".option arch, +" isa "\n"
-> +#else
-> +#define __PCPU_AMO_OPTION(isa)
-> +#endif
+> @@ -289,6 +290,113 @@ __percpu_xchg_case_##sz(void __percpu *pcp, unsigne=
+d long val)		\
+>  __PERCPU_8_16_XCHG_CASE(8, .b)
+>  __PERCPU_8_16_XCHG_CASE(16, .h)
+> =20
+> +#define __PERCPU_CMPXCHG_CASE(sz, sfx)					\
+> +static __always_inline unsigned long					\
+> +__percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
+> +			   unsigned long new)				\
+> +{									\
+> +	__PCPU_OP_CONTEXT();						\
+> +	u##sz ret =3D (u##sz)old;						\
+> +									\
+> +	if (IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
+> +	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
+> +	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
+> +		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
+> +			".option push\n"				\
+> +			".option arch, +zacas\n"			\
+> +			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
+> +			".option pop\n"					\
+> +			__PCPU_GPRS_END(gprs)				\
+> +			: [gprs] "=3Dm" (__ti->pcpu_gprs),		\
+> +			  [off] "=3D&r" (__off), [addr] "=3D&r" (__addr),	\
+> +			  [ret] "+&r" (ret)				\
+> +			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
+> +			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
+> +			: "memory");					\
 
 [ ... ]
 
-> +#define __PERCPU_AMO_OP_CASE(name, sz, sfx, op)				\
+> +#define __PERCPU_8_16_CMPXCHG_CASE(sz, sfx)				\
 > +static __always_inline unsigned long					\
-> +__percpu_##name##_case_##sz(void __percpu *pcp, unsigned long val)	\
+> +__percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
+> +			   unsigned long new)				\
 > +{									\
-> +	u##sz tmp;							\
+> +	u##sz ret =3D (u##sz)old;						\
 > +									\
-> +	__PERCPU_AMO("amo" #name #sfx, "a", tmp, pcp, (u##sz)val);	\
+> +	if (IS_ENABLED(CONFIG_RISCV_ISA_ZABHA) &&			\
+> +	    IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
+> +	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
+> +	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA) &&	\
+> +	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
+> +		__PCPU_OP_CONTEXT();					\
+> +									\
+> +		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
+> +			".option push\n"				\
+> +			".option arch, +zacas, +zabha\n"		\
+> +			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
+> +			".option pop\n"					\
+> +			__PCPU_GPRS_END(gprs)				\
+> +			: [gprs] "=3Dm" (__ti->pcpu_gprs),		\
+> +			  [off] "=3D&r" (__off), [addr] "=3D&r" (__addr),	\
+> +			  [ret] "+&r" (ret)				\
+> +			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
+> +			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
+> +			: "memory");					\
 
-This isn't a bug, but is the '.option arch, +a' wrapper needed here, along
-with the CONFIG_AS_HAS_OPTION_ARCH #else branch that exists to support it?
+[Severity: Low]
+This isn't a bug, but this amocas asm block duplicates the one in
+__PERCPU_CMPXCHG_CASE, differing only in the .option arch extension list
+(+zacas vs +zacas, +zabha).  Could this be factored into a shared helper
+macro like __PERCPU_AMO so the recoverable per-CPU register constraints
+only have to be maintained in one place?
 
-arch/riscv/Makefile always builds with -march=rv32ima or rv64ima, so '+a'
-does not change anything for these native width AMOs.
-
-The Zabha users are already under IS_ENABLED(CONFIG_RISCV_ISA_ZABHA),
-which depends on TOOLCHAIN_HAS_ZABHA and so on AS_HAS_OPTION_ARCH.
-Neighbouring code in cmpxchg.h emits a plain amoswap in __arch_xchg() and
-writes '.option arch, +zabha' inline in __arch_xchg_masked().
-
-Could __PERCPU_AMO take an optional option string so that only the Zabha
-callers emit '.option arch, +zabha'?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47737943077
---===============5002509378178249333==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207023553.4591=
+-1-cuiyunhui@bytedance.com?part=3D8
 
