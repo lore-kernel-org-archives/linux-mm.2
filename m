@@ -1,150 +1,153 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE50B606A31C
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 21:42:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D658C606A691
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 21:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fEr07/p4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5vyPOF3
 Received: by kanga.kvack.org (Postfix)
-	id E41AB6B05CD; Mon,  7 Dec 2026 16:42:34 -0500 (EST)
+	id 95F3F6B05CE; Mon,  7 Dec 2026 16:42:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E17616B05CE; Mon,  7 Dec 2026 16:42:34 -0500 (EST)
+	id 935A16B05CF; Mon,  7 Dec 2026 16:42:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D2E0C6B05CF; Mon,  7 Dec 2026 16:42:34 -0500 (EST)
+	id 825486B05D0; Mon,  7 Dec 2026 16:42:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 62CF56B05CD
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:42:34 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id E599540B28
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:42:33 +0000 (UTC)
-X-FDA: 85518511386.04.1CFE5CC
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	by imf23.hostedemail.com (Postfix) with ESMTP id CF80C14000B
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:42:31 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="fEr07/p4";
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf23.hostedemail.com: domain of ndesaulniers@google.com designates 209.85.221.43 as permitted sender) smtp.mailfrom=ndesaulniers@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796679752;
-	b=F5HNCWc67KmNTBdmPohTRyKU1LAOn8SDc4kSQ7ZYvPQ2CyViT19NGm/JJlMl97JSDNQOv5
-	/1qej2fh1b45tgJdK701T+WhiyCEy+CHL0gwhtnYlga/5vJg0Q+LH3M8MC7Db9ivxr3mIg
-	0s8hrwgJDJrtrRX2j34y2bJtKjN2Gu0=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796679752;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 50CDB6B05CE
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:42:42 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id DC78CA8746
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:42:41 +0000 (UTC)
+X-FDA: 85518511722.25.3A2317A
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf27.hostedemail.com (Postfix) with ESMTP id F41F240009
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:42:39 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W5vyPOF3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796679760;
+	b=zf0XMm1i6ONSOv1unyT/ffP3IZXtTrsKdOIwGRQ3hJ90ymm/uo2X9R8oujPNNSXfc66MS6
+	lmb7iKK/8uvgAyv4WGyp+b3dw9yY+JaxmPvGbDKEKi7ZjNEAELE6JuzS6d84+Tw7FwlVQL
+	VX856Hoa7MR/0GY1p7U/RaUnFABoHbs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796679760;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EzJ2I83j2EO6JvCLWnH+VewTc1RORkIQ3YBk5Q7m5Bo=;
-	b=5b5anIES3kodlFTCohpXZdW32kQzmXwr1iH6Virvgp0WzYguvZwoxZ1yZlxK7HvmCmtrPi
-	AvmPpZi96ZNfhOuujYbPsmIX9qBwAGIVG3BmUdpqrFMhY5tenCpRvXra7tWNeUgWaUrTph
-	JNJByvXFhMEBcbgRdd55FLa1cMp+tyc=
-ARC-Authentication-Results: i=2;
-	imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="fEr07/p4";
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf23.hostedemail.com: domain of ndesaulniers@google.com designates 209.85.221.43 as permitted sender) smtp.mailfrom=ndesaulniers@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48dee593f18so3986635f8f.3
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 13:42:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796679750; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ct0Ks2FndlnfTZfpQik1JkvsSvzx37ezwIIAeqfdE3hRRQkXzen/akM3kA9iLyHgNY
-         EVV47vLPNnZJWVoLZMstmhZOksfpF6dvB1yaM8HKERnRk3c3ltQOQLS7GjqpmCgEI5Cz
-         oukDP9ZfaA5G1eymVyrLlEVx/7TB0dOfWoqcUEp/UclmdPI5aUGPYycISHKfQciCK7Nw
-         /YKDMBJx+jGFk6FLwgM5fd5DD8WrgQqf4mkmzbxuEOqPuRxmHS61GUgchup0owtAkiYe
-         pNVY8BcNogxn8eoSOs3zdn21m19xRXBF6huFADSaVYQraLHLSiS2/PO9BYAbPFuGa+PM
-         4kKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EzJ2I83j2EO6JvCLWnH+VewTc1RORkIQ3YBk5Q7m5Bo=;
-        fh=OZB/Tm7Y7i0RR9Su6j8EZ04x0fB6oEwuaSR7t30Neok=;
-        b=aRkJ4fitdfQh/Xe38mEs3V2tmkwY7dDaF6bRgJ0Ec3TcbyRf8vPH32JtwHFbqTc5dd
-         uq3AfTAmizYnEz22JF6v1hyVL0vL/Zj7/IIKbzlkkUa1Ljz97zcRu7pluS+geZittaXm
-         1asgs24ZuK4dJB77cpxJK5jnGIgWwkxdy8aE58KSL5Qt/BiyPjvFHYnejsFilnDniGdO
-         UpkdCQMnbkNBb1hgTFYRtFhH3Qo2qse0x+fXS/ByHzv0eZ7KfJy1vqQh2BKzkNWf8dpi
-         Rhds8T6yuvamEq8kVgbSdD7DNhn6vRx9iSNb4drYboCb58gOObEXTXMjJ/vBjSpzwFb5
-         GmZA==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796679750; x=1797284550; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EzJ2I83j2EO6JvCLWnH+VewTc1RORkIQ3YBk5Q7m5Bo=;
-        b=fEr07/p44b8KLvdFmCPgKWFrDBdIp1kq6RF3fVYifZGqF+fXtkYgL5dWx4kADy4qu9
-         AIUdnaPe93J82moGBpC7mrX9TpK5xu50/6J5r+wWhIDJRS/Yod8t4d1zjVv/0XJBGd+h
-         0yvI4o4qXX3EJRPdvxwX7cBI1J7M/4udLAfXzaTRCiW+B3df55wJw7Ux5LzNSCB8ari4
-         WhvF0m4Y6Ag888sU/as185Gka+gW8VvOKOFSHTbYoYGKaQ0VP2dQkn1tyh3iaOKiV/ai
-         1Ct6/R3P7c18q+2lK2hCRW7ljNvFQYwL6kRE/09kpeSDhLfK/laBa9oXhdy516LsaYbe
-         uM5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679750; x=1797284550;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EzJ2I83j2EO6JvCLWnH+VewTc1RORkIQ3YBk5Q7m5Bo=;
-        b=lCB/sn47D3cPdhqNUukCz/B3ztV7Z9jvoFuICsPb25EAfPxjHiU2O8WXemGz6JKvTM
-         kXa4Bi7rm/vNbAbd87LtDV+v5kBwESdL1H3eWw0uekGoUY+j+RoFEBHNkp31gaEdgk1H
-         psyt6jugzsnmJsidj/V87dT/QAFUHBBMjggusZbmpE6I71xNl+pssnP+sFE4AgGrJAcv
-         r6dmHXyaWUGIbaId2m/5cDDjMZki1RI8JAr/tUToaLa5e0BQu1JToDZlRvWWlt8BGLnV
-         Dn9k/eCwQVp4fXQLieuh0IIBV3rV5tNJiCLpQ/fclwRNDGxknKPxKf51qaQLJRyvpSvK
-         DbwA==
-X-Forwarded-Encrypted: i=1; AL+hErE9irT1sdKv/stk38UOl828ZaGj2v8tgQ/+OTvgB4j56+6Zoy9rGb0JUNM4iLybH9Bhs1nA5KI2rg==@kvack.org
-X-Gm-Message-State: AB4q+uFoYNFqfuSnnHbzAwJKhcW4fIzJvLr+vWHCg+2D6yW42p5mH2/A
-	TXf9R+rn0HqtdIg5bpelcgu1cbw6ytNfzpOKvoUWASTZabEuHKmldSA4Wmhbmix6gfHXpn5O9PK
-	82LP9nOlGT10+CrL9iLC9elcbgrh9S0e1LkB1Z69J
-X-Gm-Gg: AZFdTZfrOk+qtkfyJnD8XBC7KYH62DfyOeZzB1t5IBEkTjB1CjfTIXNGRXD+w2DxoF9
-	+8u1cUrRTqqiD49vvSOo2f0MkSP4RhVZ3ZQI1W9NfUqrNfAdV52cMN2EIAMv+YWigME4fHCdL9n
-	p5wLhBBR5valrWbnWrd+tIqkcdOANAA7eFMT7z5jC9bkGs6LjNSeW2tU4WAyzuBhFlM2QUmAzwT
-	JCvG2sSXmzONQR3+kGBwsemZnG3HjczMyXYqW79VqiT/MonNYKG7FjXGyE2zLxnUoKoDMyMrZwZ
-	cpTw45OnatdyCQ4eL4CXUwZH+PHb+8C+QRCCNZ2mn7BMvFiy9NljGPT1SNz9G9Dpbv4lEVkuELB
-	aklRuiZBtI9bAFE9TMwaMQFcaGQpJ7UrB/VqvkeJIzRsAe5LzWgj4YfecoAYSsQ5CU+jvqSQT/d
-	cPXWmEs5rZ1G1M+YmceF3MIGsADKNFNaD9mQCaWRzeX2jibVLRfhB2Oodm07RgpvmAtf+onsk5o
-	iUjHe7nINNtGTzjwLXffXZHpsTMpt7Mle8Jqesl
-X-Received: by 2002:a05:6000:3c8:b0:48c:67d6:a87a with SMTP id
- ffacd0b85a97d-4d1ea4b3ae8mr23119278f8f.32.1796679749650; Mon, 07 Dec 2026
- 13:42:29 -0800 (PST)
+	bh=VjuNHtiSIb6Zl6vU212kF9UZCHpKj0NY7D55A5jUpCk=;
+	b=b4WP9sCab+286IisS1rubMGmrydfpnihiv46cpnwE89Q82LewtiVaS9mSEj8ETvulkYYWv
+	JaJZTeWpHSbASLwr1y4J0ecqco2//wcWShGHACDmGAtJw0cQUxh0xV93ZORSLBdtcqz8gh
+	Xah3LoXr96uoHNxLdD+YjtBDseU/8PE=
+ARC-Authentication-Results: i=1;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W5vyPOF3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 616A16231A;
+	Mon,  7 Dec 2026 21:42:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9281F0093B;
+	Mon,  7 Dec 2026 21:42:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679759;
+	bh=VjuNHtiSIb6Zl6vU212kF9UZCHpKj0NY7D55A5jUpCk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=W5vyPOF3cYnpJKQoXz8J0wC+RmBd26NfFOgv8ulOWO4+69ESUS232cTI+ZDWAKMPo
+	 OZn5bovNxA/OIdo6lxJsjndqOQPojCWQI4jSlFeK+9R89YQLRJZEjrgsE6VMrm4c19
+	 FG7TJCVVDFJrkI9JFKosjdj0eg2ZcdvXRDvBpJ44uJ85CASX6lw1MnHo6GC+vmeRNM
+	 d03MHQB8qML8JM1ErlIzoU2DDK5lF1kYtXL+lAW62HG5NFVZ16osf1J51TkYvnc/xW
+	 oiHap37rTnKI/nuXRjdGJ1r2zZPZvXp31yH9hrd5UxoXRD9vq7UBZ3RJyTWAdRQ6M0
+	 hAXfpst/92rpg==
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 5E5BD198003A;
+	Mon,  7 Dec 2026 16:42:20 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 16:42:33 -0500
+X-ME-Sender: <xms:OygXax78f8-_3L02xXOIoP4VbSo1II3vqmOlou8eY2imz6bNZVEFOw>
+    <xme:OygXa8UZVnnsLP6JvED8nhlLTUesJkR1D_Z6063R68kerLE78iRiI49ZPqFtxWvVK
+    xPakq0AJyxmFRCXy_hEyt3BGBBu4WXTwD3kekVn76Ei04h6Q-4Kp6h1kg>
+X-ME-Received: <xmr:OygXa3L_LQ3XECJCg2_hsSFMadBD98tulH4sENvHSmKiD99WovDncRIpAQw>
+X-ME-Proxy-Cause: dmFkZTFFJuJ/xzq8ckK14PQCwlh+tEQ5LEJnc7M5xQyoxjZfsy0lQ3RYhCWLoaXSZup3Al
+    +K54130tfAWkkRK9Hw9YCdanRW4k3D7ut6B+ap1glT0yrdvZNyeNrSRiBPqcOu1AHTX2xx
+    8iNTXVPTRfBj3N8+QMj6u3ThjmhXdnt/g5vyXBgInHSxVi2H1eDLfvkBq1dDTaI2zeaQwE
+    IO3DmQUXxMINd9E/x1pfg0j8tpBLS0MNxS7pYFRC2vp8iTIM8A9RZvHOIZHp8ybJNWHsWo
+    KXt8HGRrKsvuFkgtfnJZRi1Rd2waBtMDl+wgc7QS4c7A91kNV9DlNUueGo5FZMIaeONuKx
+    hI5gm/6iTemskVQElWQZoQcKXDuLmD+qVscJz+VlaziXEQ5Lnz0kvHJRzNuU2XB8++B3mj
+    pQNjiAkykaOXWEHh/B9n9rMI6zFsWwhP+5YtMbqku8TMPiEyvPpQTvxlZB1Q372ty56SDM
+    fvbJmPMFnmaasYRB1M2G8KjlDcySuF14HipfvY47oq/kG64Ve/BVB4Z7RyNS+bL0gkqN3G
+    7LgNs4Zw4XGEfrU3oSjO4KVGDjQoYLeNwjrprGNde+4E5I/L7Qqtxgo7A7yKDyS39Lwh2W
+    GOtQRPQ44VGhyrYXXd/skOlNi0orwnFYOz3OvW0VcMtH5N6q1phg/www5fmA
+X-ME-Proxy: <xmx:OygXa1RY59uGvW2yaEpWqGjAAfcSVxVZosZGVlNjw3NjYMYO3RRhHQ>
+    <xmx:OygXaxoeTq0TYRP70vdeAyZg3TLMXoDuUJ43izmIDUnu32D0v-_b9w>
+    <xmx:OygXa5cPtVlRwA2Mo1Oxr6K6Z8XOTGGK8IaWMncClTnYXsaCkHBLrA>
+    <xmx:OygXaxy7C_-ecqsctZMwxH-DF8p0ztrF7peRT9qDtzgMXj-_htDKeg>
+    <xmx:OygXayp5jbDjTpCVx24hkPPQO1i7XLu01BfRV7gYkiH2XI8pTNuOEO_n>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 16:42:14 -0500 (EST)
+Date: Mon, 7 Dec 2026 13:42:14 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, Christian Brauner <brauner@kernel.org>
+Subject: Re: [PATCH v2 06/31] mm/shmem: seal the size of SysV and shared anon
+ files
+Message-ID: <axcoJb8YlQQ6ysYQ@shutemov.name>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-6-9aad65727632@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org> <20261207-fix-gcc-vma-flags-folding-v1-1-fe21254695c2@kernel.org>
-In-Reply-To: <20261207-fix-gcc-vma-flags-folding-v1-1-fe21254695c2@kernel.org>
-From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Mon, 7 Dec 2026 13:42:18 -0800
-X-Gm-Features: Aa3M54og720sjKQL7Ap7Qs2FDOb5bNsZyIWbR4a6yDjb_qQQY1dj_MKjkBOsFRI
-Message-ID: <CAKwvOd=4jkM46z+=xG2g8XRjq+au3eUuyX-__2hvRsqBOK5bXw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm/vma: fix mk_vma_flags() failing to constant-fold
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
-	llvm@lists.linux.dev, Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: CF80C14000B
-X-Rspam-User:
-X-Stat-Signature: d7esqdf8a3xfhj6k8hyedu3tjsnnt9m7
-X-Spam-Status: No, score=-23.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-6-9aad65727632@kernel.org>
+X-Stat-Signature: 37izm863hw6i58y6c5cgzxdzzhpqscc7
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796679751-580575
-X-HE-Meta: U2FsdGVkX1+3S1/LdXKa5uCOitRsyRnNi+AqjhqyCZ/xIFGTQp7S4ZkVP1kqoWKgVA1wKffx5TpKmBTUbveDMStbbtmTf5wtGmHJLCrE9RMhO8mj75KA4nnqlgVmk3uCII018GbFlmI+gi3pS0WVEp7jqc8jVC9M9OlPiTtjl2tQJwKzBx3Fpy5WsKYiQd/BY+rbgGZjGojrAUaiigqZtfeFL6zJ/2ICUlwoovTmi2MM6MHaIhC//5Oym3aeG6RBGDviJKA7f4FGQBrp6UiQOt6ZtjyoSFKn5GewvQA9AqM+9VULY+JZFAR9D/jHT+lrrYQEzkbIweWtUAblpHv40fuBNYHIME2p7uR7P03k156HHVlS+vH/tut2g8A0245+puD3Yre7ySwHerawbJzdUSUYrIiF0dwFu4S2I86jEp1JXNiqHvFn5Y6MbKWehYdULxwY8q8h6lzjEt5qASyNyWymC7cGjd9j9Vfncte/l/RxIWytFuOHEYRSmpxmVpeHuhACQeprRb9ZUGOj4I7lHINoYs3qE1MThUK31zNMbmMb2D4FdmlD/RYf1b2fdS52VThoraVzWuJRYzUZH0Hv++Hy4cXs09O59p2srfGDqAAmUZAri5d2Dc5PNl05ETSmFO70N2ZtL6X+CK/VVZY3md99E9DaOh/oDmODj/6jEAFNgEro2mdHQOIlSGGicEzzFqWo+qa3UyWPte/VrI0M594dS97PW5/dpN3wmRXgqZJAgb6tw63h2KNUPVtN+wL5ahxn5i6SedjrRTtB4phriXMwZXvVHjceMhF8mo4/e7bFRgQPFV7Tzd1Q8QVc6gQW9SdH0ygGj3hb/Fh1jNUqfQmILglpiH/Pcci1SO2sEK6BKQr4vMQJ8ESFmG4SawHNZqm4RduyOfJCRK3fudZgJUeNaJJFnmyAoRKQcndyyUdXV246K0g5I5JEG50Mu+FZ/9HW8IIynjVdDeqDSdC
- INvhcsZK
- yEXWV9bF9qk8MxIUPMFHz//2QaRVDOyl+fTTezk0xy4P7Ef+B5nh7QNeebzlBN2Ve7J8uEjW861eruhDF0u8Xkji8ceoGKFUXertawbSsTZiQyIvuxr0JX6/hB2NmEyYRCAPfuuZG0heHgWnaGDVnwjsEjoEHVMtdST7FBsk4Z9IxnwMZxsnD9r20KLuOvIwZxJapWw249wzZYVswwoVIpz16xqbMXQC3sUaGQxKU5SgOypSmz97/B1QxQT/x2dWDqZLLHF/osPkS/pep4rs4QrS7KdOzgDnFdPSy13k9BX06IvaK3N2zxg8sijoBbSSOphwOz2BligSYgUJdW5W9r67ea8Wc6tz/5J7Sd6Ihm523otMQVrOxfKVHdVJ++Z8cGlaLH/2Piqn3vahigWt7ICEhMycbSwGKFtfX3Q7mmm+nWDYzQURjsuyt1IBHXcA8HZFaMKj4AbWuXWRUyZ0vxhaXRexaf28pIBssRSSHzNlixBywBDnxddbbLHCyPNRW41eF4l1Q8kTSiG+7AETPpUPqcSnuZl36xD0Bb8jVubrJuskgCUQf7k0j0x3nP0cqahanLibXjZEmOrYOpm7Vxggm1xb/16RKTHdbpAGo8Q+dj4zAh0EE+j9jArTzhK6er1zf
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: F41F240009
+X-HE-Tag: 1796679759-784128
+X-HE-Meta: U2FsdGVkX186WG6Pf54OGccI1w4wYIbFSwI6EmmygfXb8z/xzY6KQczaBS92ELRqSq5VVhpIq/wSP4CMfTMOUH4KFaesNrkLl8FgyjN8dFX/R13dQ+Tz5T+0zHP9ekvV7ioMpEUzD4bkST//kUWBPSZr/ESwCWqX2DtZ8PWKpFQpjDK1D1gtzcU0SY8/rJpo4h7tFHlERDO7UBW6ezzzsn2XZC1GXUqvC2u+zksPxU9Y046FZ10ijlDHEEK5iA9SnPqMI7rTeYcL4K/Z/nU0Gd/Qety+C1H8lrkYpNNj5pkkXCaaTqRevhbAt3BgL/NYyHvqh6C+jHBAq2f5OMCAQEfl2NcCOL8o463ONL8zBfWsxX/GkQWlx1O4QoQQU1GYcTIGylC1qcojuBPvktrSmvNcLvkyFx0jwqgqDe0yPnqEYWbk5pieuULco3xrEbUyVQFP7kSnpgw8A0sJPLNmHkl4hhyko4IvKN1s+JFrihjZMcd3R28Te+8sADfPK7VuNswbhNJa8BbEvx50eHY6pSjsm+imKMcGBwax7kNAFruccnRSueOI2UOTNViZYkwHAkkjzeHv5CfUJwA1JNR7bAlNzWhym6Qt1ltRuWMHcKNcYXma4OJsPGw2mvkHUhpcZFslfUpWfs5PPXTg50SJXyfbh53ohg5pvEOve0u9eqksqsuJMqof6EQ70Kk/pmToQLH1wy8jo8djJKsYxOhnhG4nGb0CLWnjwrp+nopTDGp/oH5t+HIPfRP/GV2W9wb4r2/y4CvYee0tegoGSMu5/uQ5iAay2v0JnJaGIW0oL+iqm5phtBXlEE731NPDSTpaee2SfG9rBjEtPyNCDgPU967w2pq13NCdX9IPPbeJKMb1Vkd9jUAFbITTxbMlKTRvMtvPz4S6QgcWZX5AgyuaNLRg52AT0Wm8HKF6myKTdIw/jJs0oKM7nQ+401r2h94KRhu4/cv9Naxiq4cWjm8
+ yBbUaRPE
+ Fu7pX2d8YN3K4VuNTZF7+gu2H2jjkP2T2bKl0Kjoltvd8ash52CKyrHSCiIqrQe3z4moB9rn7JWpv2OPTG8Uo24qL42UawJ4bpM5iitPauyhNSe2nioaEor8aLeAk3m0fH+okwNtEFWC2kGwTCGVssY5zSe0E/9gDfoNsvV0kpUMctR4BMjIBv57fwhALgQQAfMmmYaicQdHPSc+xjCyD9o6vh73lYr4GwQgcWXjSMcdB98UWHd1Gf51anCOM/ACfEnmCNotLK8GxEWiIXa9AWW+PwJElRFUgCKwS548uxEszm3VNUfz0/xkVk9OEBGVvWAYA5V0PrEVEvzCfoe8pqAGLEQ9U92Q4okyUoF8aLlkFx+p9URI5Yn1o4wT/VEpfXwcO6h8GH5LJOyftnwRJdp7R3dB2aMukEh87ZwxKSdaK2d6hw7dazlwNLAE0LdgM/ICWedUtiabNtcBYOYSSJzCloI9zVOwxQhzfK6rdrT4SHEjI5/T2+bCe5tbFGcwLTHiNGS+EbFKgIWpCwoizXXuPzC85WHIM13nvET4o4FOYFN1NHAY0mArbK4Sr120PeFglRtHVx643GrE8TBJNl8gh4FM4MoGZPwEAffdYn/zz7wDn7oXlRF3bAUApumY7xqshrVIo0QtpX66qOlcS5i5OI9vhDHIKtR2C
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,169 +156,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 7, 2026 at 12:14=E2=80=AFPM Lorenzo Stoakes (ARM) <ljs@kernel.o=
-rg> wrote:
->
-> The intent of the new VMA flags helpers is that they are equivalent to th=
-e
-> legacy VMA flags interface, i.e. when establishing a constant flag mask,
-> that the compiler generate a constant value in the assembly.
->
-> This, however, is unfortunately broken in some versions of GCC where
-> arch___set_bit() does a memory clobber which can result in generated
-> instructions.
->
-> Additionally, GCC does not reliably unroll the loop in __mk_vma_flags(),
-> which prevents constant-folding regardless of architecture.
->
-> clang is also affected, though to a lesser degree, primarily when
-> CONFIG_CC_OPTIMIZE_FOR_SIZE is set.
->
-> Force both the loop unrolling in __mk_vma_flags() and the use of the
-> generic bit setting API in vma_flags_set_flag() to ensure GCC does the
-> right thing under these circumstances.
->
-> After this patch:
->
->             | Folds         | Full build  |      | Boot +
->             | -O2  -Os  DBG | def  allmod | Size | tests
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D+=3D=3D=
-=3D=3D=3D=3D=3D=3D
-> x86-64      |  Y    Y    Y  |  Y     Y    |  Y   |    Y
-> arm64       |  Y    Y    Y  |  Y     a    |  Y   |    -
-> riscv64     |  Y    Y    Y  |  -     -    |  -   |    -
-> ppc64le     |  Y    Y    Y  |  -     -    |  -   |    -
-> s390x       |  Y    Y    Y  |  -     -    |  -   |    -
-> loongarch64 |  Y    Y    Y  |  -     -    |  -   |    -
-> i386        |  Y    -    -  |  Y     -    |  -   |    -
->
-> Y =3D mk_vma_flags()/append_vma_flags() of constant bits folds / builds
->     clean / tests pass with every compiler tested (GCC >=3D 11 and clang =
-23)
-> - =3D not tested
-> a =3D build error in myri10ge only (GCC 16.2, the only compiler tried),
->     the same build error occurs without this patch
->
-> bloat-o-meter on defconfig vmlinux:
->
->   x86-64, GCC 11.5  -8254 bytes
->   x86-64, GCC 15.3  -4986 bytes
->   x86-64, GCC 16.2  -5106 bytes
->   x86-64, clang 23   -454 bytes
->   arm64, GCC 16.2    +104 bytes
->   arm64, clang 23     +29 bytes
->
-> Also update the userland VMA tests to reflect the change.
->
-> Suggested-by: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-> Reported-by: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-> Closes: https://lore.kernel.org/all/CAEf4BzaZCcCUi4Gb7euH=3DcB1Oqy06hiw7n=
-F5L72VA0fh_HUjHQ@mail.gmail.com/
-> Fixes: 1c628004e0de ("mm: add mk_vma_flags() bitmap flag macro helper")
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
->  include/linux/mm.h                | 6 +++++-
->  tools/testing/vma/include/dup.h   | 5 ++++-
->  tools/testing/vma/include/stubs.h | 3 +++
->  3 files changed, 12 insertions(+), 2 deletions(-)
->
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index 3826e51b1bc5..d0b304e69bc3 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
-> @@ -39,6 +39,7 @@
->  #include <linux/iommu-debug-pagealloc.h>
->  #include <linux/kcsan-checks.h>
->  #include <linux/vmemmap-optimization.h>
-> +#include <linux/unroll.h>
->
->  struct mempolicy;
->  struct anon_vma;
-> @@ -1034,7 +1035,8 @@ static __always_inline void vma_flags_set_flag(vma_=
-flags_t *flags,
->  {
->         unsigned long *bitmap =3D flags->__vma_flags;
->
-> -       __set_bit((__force int)bit, bitmap);
-> +       /* x86 arch___set_bit() is inline asm, preventing constant-foldin=
-g. */
+On Fri, Dec 04, 2026 at 01:49:57PM +0100, David Hildenbrand (Arm) wrote:
+> A process can resize the underlying shmem file of a SysV shm segment or of
+> a shared anonymous mapping through /proc/<pid>/map_files.
+> 
+> We account these files by their size when creating them and unaccount
+> them by their size when destroying them, so resizing them can underflow
+> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
+> that are charged to neither.
+> 
+> Consequently, an underflowed vm_committed_as lets the whole system commit
+> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
+> underflow triggers a WARN_ON_ONCE().
+> 
+> Since commit 77142517990f ("shmem: update memory reservation on truncate")
+> we adjust the commit charge on truncation, but not when writing or
+> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
+> 
+> Let's fix it by sealing these files against growing and shrinking when
+> creating them instead, similar to what is being done for SysV segments on
+> hugetlbfs [1].
+> 
+> Truncating such files and writing or fallocating to them beyond EOF will
+> now fail with EPERM, and F_GET_SEALS will now report these two seals.
+> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
+> shouldn't matter, as obtaining an fd for them requires
+> CAP_CHECKPOINT_RESTORE.
+> 
+> It's highly unlikely that any user would rely on this: e.g., CRIU only
+> maps and reads these files through /proc/<pid>/map_files, and only
+> resizes memfds. A search didn't reveal any other relevant cases.
+> 
+> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
+> 
+> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
+> 
+> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Acked-by: Christian Brauner <brauner@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-^ it's perhaps worth fixing that. We've had issues in the past where
-kernel devs thought "I need to go fast, inline asm is the right tool!"
-then pessimized constant folding at compile time (LOL).  We've had
-fixes for that in the past (they usually involve __builtin_constant_p.
-Something like
+Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-void foo (int bar):
-  if __builtin_constant_p(bar):
-    // straightforward c code
-  else:
-    // inline asm
-
-> +       generic___set_bit((__force int)bit, bitmap);
->  }
->
->  static __always_inline vma_flags_t __mk_vma_flags(vma_flags_t flags,
-> @@ -1042,6 +1044,8 @@ static __always_inline vma_flags_t __mk_vma_flags(v=
-ma_flags_t flags,
->  {
->         int i;
->
-> +       /* Unroll so the compiler can constant-fold. */
-> +       unrolled_full
->         for (i =3D 0; i < count; i++)
->                 vma_flags_set_flag(&flags, bits[i]);
->         return flags;
-> diff --git a/tools/testing/vma/include/dup.h b/tools/testing/vma/include/=
-dup.h
-> index dc4927d26296..6d850a79f03a 100644
-> --- a/tools/testing/vma/include/dup.h
-> +++ b/tools/testing/vma/include/dup.h
-> @@ -875,7 +875,8 @@ static __always_inline void vma_flags_set_flag(vma_fl=
-ags_t *flags,
->  {
->         unsigned long *bitmap =3D ACCESS_PRIVATE(flags, __vma_flags);
->
-> -       __set_bit((__force int)bit, bitmap);
-> +       /* x86 arch___set_bit() is inline asm, preventing constant-foldin=
-g. */
-> +       generic___set_bit((__force int)bit, bitmap);
->  }
->
->  /* Use when VMA is not part of the VMA tree and needs no locking */
-> @@ -917,6 +918,8 @@ static __always_inline vma_flags_t __mk_vma_flags(vma=
-_flags_t flags,
->  {
->         int i;
->
-> +       /* Unroll so the compiler can constant-fold. */
-> +       unrolled_full
->         for (i =3D 0; i < count; i++)
->                 vma_flags_set_flag(&flags, bits[i]);
->         return flags;
-> diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/includ=
-e/stubs.h
-> index ce5df2ede891..c56501e6e8e1 100644
-> --- a/tools/testing/vma/include/stubs.h
-> +++ b/tools/testing/vma/include/stubs.h
-> @@ -31,6 +31,9 @@ struct unmap_desc;
->
->  #define data_race(expr) expr
->
-> +#define unrolled_full
-> +#define generic___set_bit ___set_bit
-> +
->  #define ASSERT_EXCLUSIVE_WRITER(x)
->
->  struct vm_userfaultfd_ctx {};
->
-> --
-> 2.56.1
->
-
-
---=20
-Thanks,
-~Nick Desaulniers
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
 
