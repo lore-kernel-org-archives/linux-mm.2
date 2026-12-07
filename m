@@ -1,161 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7739B606A321
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 13:30:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8BA43606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 13:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=VgNtHNSv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9mgALCi
 Received: by kanga.kvack.org (Postfix)
-	id 3CE186B05B3; Mon,  7 Dec 2026 08:30:21 -0500 (EST)
+	id AD8876B05B4; Mon,  7 Dec 2026 08:33:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 357406B05B4; Mon,  7 Dec 2026 08:30:21 -0500 (EST)
+	id A89BD6B05B5; Mon,  7 Dec 2026 08:33:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 21FC16B05B5; Mon,  7 Dec 2026 08:30:21 -0500 (EST)
+	id 978436B05B7; Mon,  7 Dec 2026 08:33:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E1E366B05B3
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:30:20 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5946D1408CD
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:30:20 +0000 (UTC)
-X-FDA: 85517271000.09.6343A35
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 5DDFFC0014
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:30:18 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 7531E6B05B4
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:33:01 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 11765C099F
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:33:01 +0000 (UTC)
+X-FDA: 85517277762.07.CB6940D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 64AE7C0010
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:32:58 +0000 (UTC)
 Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=VgNtHNSv;
-	spf=pass (imf22.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.219.48 as permitted sender) smtp.mailfrom=jgg@ziepe.ca;
-	dmarc=none
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D9mgALCi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796650218;
-	b=yownyT+JL3/uWW2bU5YZI0W2vTEaDhHfvvVlC/40nNSflLq8mEoQbM8yBU6qw9hzCvDYhG
-	9DjRvquJ3Nl51zZQ5rdNwWhvNA21QrYOrl7DfCksu5s+2x/+vpBLJtybupe/Cjav/4HPhy
-	mY5VAM0140Kz5TA7d5Md7h4ot6RYbFo=
+	t=1796650378;
+	b=nenYMBdlsfUDuYCRfwvGSf/XPgdZ+EbZq3tiSlWKh2ua3Rb0RLfY3vmVUUVF/WIGUWqgic
+	0ZGVkxzmzOcGRmzk3VCY42ry2wmQJ/ssVqOBrKW3pA5KXwyHmhV/kZwwaBv+9rcwTKJqsV
+	Fd0fJW9Ur6qIikc3VskRFlKFu/ahokQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796650218;
+	s=arc-20220608; t=1796650378;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=M/hlJiJ91XSG1aWQOmtkSTYQ+bFHtcotCAWPnuD6mv8=;
-	b=ARsWFhLQdD7dnVT3qf4OEBMoyRcigQn5LFLQBaEMTN7Kd81Hp4zc3O0wVw6KjzocPXUV02
-	BdhhoY3egY3sR1I0LauRdGxaj9kUzleYI8Av6RVVD01DZh5g1hLZNTGt+TgFWugMr0SYam
-	qsNQV7NjKWzFGg1IgKS3GE5jxqWswcg=
+	bh=c4kPyHbgXgV/QDO3DVDywzilM4D5muZ1RzCXPgPi2bM=;
+	b=GoZRv50GX7Lza4mS8pCAcNKaaHZfc0mG+LN2vOonOyE2Wn2r34bwuX469/Gyx6At3XxKqN
+	rFIRe+fIa3CnSzFOZVWomXX4AGRTn8VLtt+LkdNuMIwPoTwOGCOJ/kZ0vQyaHurzOzh+FC
+	EGzDFpho2kJAxaBaiWd/WlwKInc0Pvg=
 ARC-Authentication-Results: i=1;
 	imf22.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=VgNtHNSv;
-	spf=pass (imf22.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.219.48 as permitted sender) smtp.mailfrom=jgg@ziepe.ca;
-	dmarc=none
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92123971d1bso31603596d6.1
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 05:30:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796650217; x=1797255017; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=M/hlJiJ91XSG1aWQOmtkSTYQ+bFHtcotCAWPnuD6mv8=;
-        b=VgNtHNSvVcFXgcNEljGLSMYIPcZbw1X8lenkc8RP11wSevUQF5F663lOkxNbpV0mqw
-         qV+4PbWvO9RMmQV5BfwjjudcHxCJBD97HYG7REQZn/fOURWTTDJklEOXxxe5F5UWKY4H
-         R0IummYS6kC9IJTC8blwOva8hwjdSeiKmhsDGysoEtB4KiZD2x0Z6hFoq0s4abfYc0ro
-         0qB+7NFrzm/pb6nrBFLiu3RXgDAyhQuJCvt5ibjh8Jfbi1wPCDrsidANas0HIZjS6nTn
-         pWZy5xaS4Omcr79yha606mWRYvJHMZOLho8UBW/0Qt34rfefLiVZ2Br4B3Xb1389eDfH
-         8oiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650217; x=1797255017;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M/hlJiJ91XSG1aWQOmtkSTYQ+bFHtcotCAWPnuD6mv8=;
-        b=HnZDgB83h2vI697McjC6v9ZIpNti8fkTI/8ksDE6023e754nrXILuiktxu+1sFG2UH
-         M2lOiOdyVvlVgyxjC6EsgJpPhh248Yfn6g0g5ZdAskR/Pc24YTGmfIeWF035qp+PxSCU
-         tEMOy47Zu9WsOiZlXAcHdQ2SJzhEYdMOU+mSZ/rcTBWhwpJb0Xs560l+T8RoufRrDcKp
-         3GGV94NdMa9bWqQ3mk94oCoGyQu2MybKRoAdi5Lt3QwHQJkqw+equv5WGdoTDXodcgrf
-         WAdFohJm6D5ZjsKO7VyrRvQNm5ftNCtzmcF94zLbq2CEilTPnKJgbahqWDBm0GyniWYA
-         xEZg==
-X-Forwarded-Encrypted: i=1; AL+hErH6+pj07Be/XyizzaRAJvNDAyt9ii7dkpdsve6cPs1hByBtM9imZhVE/LIsIPw22HP9rMBjBSSvMw==@kvack.org
-X-Gm-Message-State: AB4q+uFzFFCYRd5CWCBtZ7x4LrCRJS9VOSwlj8gO64/4l9CZihl1iM7w
-	Ywhe1iYw15iC1i/FJgllksOex2dwyBNADHpnmPbxtk1sqbReLYceiu+ZhekI1Wrrhvg=
-X-Gm-Gg: AZFdTZdWDjt5sDZ1nLgqKu1wjOJj74wCLevOqGc0ARJYg8w0dJh5JqonT5QahhSIpeL
-	PQLF0LV9NoPzBpPZENk21mFtlT+8mseE1HqbIpdV7JgmQUiWyebcGFJr3k/W46lhw1Cgb2I3KUy
-	cUAr04wSvCOyZUAnhae6RAEbzWgyfqhdeakIqS96i1Yn9fLe8ByfrBjP0t8ktFESKsR1/+G8aEO
-	Yd5EMwmIay+rOAhYIZATjocLHarfuclIqd49z1PtqMJBA2XkzXHqag71HyFDEITJZ/lyFi5qdUM
-	UZFALGwwfP8kMlgRhpoMenyD3WMn1MZ/tUNIQDomd7Hm/i/cK32jZsdIB0Ym6lVjF8a8GgXgWV5
-	O+6GKIhk3SlCBH+wdSBP4xQcaBcoKzcee8/7cSGRl/KBCq4/th8IpvPtMaddOJKAAyL7G/FcPM1
-	saZS/rzv+5sFFLYnNdK4gXLa7vfop/R4ATzUoFdto6IRYTQKj49vg4ZqsH7a6iOjnhOThfvxRX+
-	XRaw8xpgIWYCD9Ysjzv9TnDT/kKCttJg3cAVcNLnnt3wRYEULLjklCiS6znX25AVxwUKkdl76EH
-	eynm5zXmhUwAAes4u0gk67QwVI92s4teLTaMrDGuf+UTvpc6XJpYMJbUCZvmX3ICi76KORiiFK6
-	WCGsNoT3n
-X-Received: by 2002:a05:6214:2507:b0:921:2e36:b781 with SMTP id 6a1803df08f44-921e244fc90mr159079856d6.16.1796650217258;
-        Mon, 07 Dec 2026 05:30:17 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05b8282sm90185036d6.45.2026.12.07.05.30.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:30:16 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xaYnH-0000000HYyF-3VCd;
-	Mon, 07 Dec 2026 09:30:15 -0400
-Date: Mon, 7 Dec 2026 09:30:15 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
- DMA attributes
-Message-ID: <20261207133015.GL1074888@ziepe.ca>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
- <20261202095446.2029567-16-aneesh.kumar@kernel.org>
- <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
- <20261203153644.GA1074888@ziepe.ca>
- <yq5aa4mhterq.fsf@kernel.org>
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D9mgALCi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8F2A040A7A;
+	Mon,  7 Dec 2026 13:32:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7DC31F00A17;
+	Mon,  7 Dec 2026 13:32:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796650377;
+	bh=c4kPyHbgXgV/QDO3DVDywzilM4D5muZ1RzCXPgPi2bM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=D9mgALCimltagwpbGuWpAuGtP9T4c220hMTEDj8k3lFyCF0ZlbyhQ1QrF/zJZpLGE
+	 Yq1hSU7sVTG/OPMBQUy29hwKxrTBh3yaW3y+pVu7PY0Iu734snF7CpCCTHdM+qXloS
+	 vMSyEZAItJ1/bE2FUQdcUC0XoTbCrQXEYwAmMXnM9rsmtSLLs2oSjr19e65Nu5gawH
+	 1SiCgDOA+cZlnjYg375x6R2iYpkYvb2LJUpAFnyk0rne1Ycb2E0SsaCm2aUoMNB4MD
+	 ql70VilzlZ1rm0C0xcqR7dSgDn9+m6driJOfxAdSkrABHXAelGDMjmUiPldMPlR4Zd
+	 R0oqcOVBgz9YQ==
+Date: Mon, 7 Dec 2026 13:32:48 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Usama Arif <usama.arif@linux.dev>, hughd@google.com, 
+	baolin.wang@linux.alibaba.com, hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	chrisl@kernel.org, kasong@tencent.com, baohua@kernel.org, shikemeng@huaweicloud.com, 
+	baoquan.he@linux.dev, youngjun.park@lge.com, alex@ghiti.fr, linux-mm@kvack.org, 
+	riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, rkeilty@meta.com, 
+	atish.patra@linux.dev, dgreid@meta.com
+Subject: Re: [PATCH] mm/shmem: bypass swap readahead for zswap
+Message-ID: <axa1c_3aLJ6HcZy6@gremlin>
+References: <axLYJ4jGuzVBHqZK@gremlin>
+ <20261204153215.3310837-1-usama.arif@linux.dev>
+ <CAO9r8zMNJ8kr1a2H+yF_Wa7GHoZ6vdSCVnc1RPjdD8y2TYgL8A@mail.gmail.com>
+ <c83e5dbd-9649-4133-8d7d-0092928d0572@kernel.org>
+ <CAO9r8zNZUt7-Aaw-xjZiGyZP8CNN2DqoKqMQcVciiinN_rEkFg@mail.gmail.com>
+ <20261204102652.df9598f8dbd35ebffcab0937@linux-foundation.org>
+ <ab64d1bd-02af-4903-95b8-9c1cd00ee96e@kernel.org>
+ <axZ5bA0h9NEY1TxU@gremlin>
+ <58477278-bd76-4251-ae3e-c6b49e786db3@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <yq5aa4mhterq.fsf@kernel.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 5DDFFC0014
+In-Reply-To: <58477278-bd76-4251-ae3e-c6b49e786db3@kernel.org>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 8g8hx6fu5e1qc85qt6qs3x44qghg3rde
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Rspamd-Queue-Id: 64AE7C0010
+X-Stat-Signature: m55gdorw88f64kuxxca4jgfj8nknggd8
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796650218-51379
-X-HE-Meta: U2FsdGVkX19ckjuCeUTm4rkc8harpRG4j3Hc0b4FzKZh6zKx7+Poz2f3RJih981Ok6plXVSW44nPJ/Dxu5wDO8hbK4omrdhpvq0JVRoKcTwfiAPVX8HvIUp6goRkW1Z4o8htckk5yz2rk1nlOdohJztURx9AP1sfSbqnqxV2CTJ8Hy/Yi6r5gKKxVmOPIOV8A9xbv0LPoP94gkTCGmTqHqY/VrQqmwvxqejUrk+S8nEc5OFgAWRcfCW7ePxnyISPZctty4hSbDjah+grsPoanx5/gXOhPKaqhX5Pp0GD3fhQSrhnbOzeawE3dBHgJN4tEhv0bC68plOWpL3Sqir6oDD7rkJsqF+tJtNCwaWOiXa4TX8nB7ZBRp5rSdRaMm2rZgfiJ6tr2yv72fYATxzHWgDFxKogrPZxbDs1eV7/m5JXKKHGcMhQKACz1YStO5eKs+sl/RFHCs+4RKh8iX3y58ZgpZzCBR/e0RMIggXdbXCVMwp6xN3B/vo8y0uvLDeKnNzOl8hdRw8r/4b505Ba3mun9AOOT2K8KS6DZTJw4NFqzdswc0iwSZrpXmDjMqZofLvqfoxFhS0kftzAd4wWSEQu9MoBC9VzhKZ2zNJxcN52M4wVjN0qaVRAW/LF+BrK4VTQShD10WaEC41bYsKJQAE9MmjmwUS2hjjtbq7hbc3LMMogqdo42J8kyut4H4VPPuak2S23NMUKZf0pIIX6tXlzt152M8OpEuYwTTlYHZ70kHQ1CzFFgUjTPTY5nrihTiaSEM5cLADZYKyRHMtC82LKWlUdvxS98lf3bzWgv/Izks8HSWxV2MY/SNlEgVz033d2S+ysxnXeRgncA3IRA4HCKWDQf1HWbd4dZq2X4sb6T1lMxiIndrOKXCKFt7v+nMwXi1ogjt9Glp4tcZELMIZoNc9Ri6aq5vrkMcN+qlaAxC6Ja30dFRVidTRvcPLuyEgJN0tSgc8YXYuFRQh
- Ao9uFDG7
- 206CnHsYClAwlpJp7HPutv+c1c8smsvVPmlm557jG9ktujdNBgA/LYLFXuKOdeJ0uAzU1XWsYJA2EOiK9GSnZj406mxTt7n1i7iNiTm84K7Z3X8UPhUHHJLWLeAQe4v9dXTN0qI8hqwRNtZEwZA9GOL6+abXSgeOO3CFCuy+DHLzFpM5P+Kop/uFZMuBB0UEqJW9CqfK0P7uOlaXM8Pa7ZdyO/+E/Lzo8xhDvtw+v3rb7JSvJncQVjotEH5+zWjjF+hynvBQsiZTCgTYj/rZjYricsVLbodY7FawRnMIJzK19ZujG+kV0DVO40w9faoTb/87J5n0OAABZ2jJoldLfcCOhnCfM26rA7ZDYMFmm/sRe45DQb99W26IcexnyfiCWCF3hWSAXWLwSZvXC7drPNrNWP/zNpJtYEWxf6h+ECqtw9eepZpDZ7QLeit1dQuVOnV9QXMbCJQCSrWGLE38aiDmWFw==
+X-HE-Tag: 1796650378-358034
+X-HE-Meta: U2FsdGVkX18BU4VhjSQUj/QRCR18rbJWsJirEdkf0ObJw6tDs8dM1PL7hxCMt3m9Oux+O8F9P8Kfatp5EXBR9rFoWNd3O1G850UYsUvOQNYah1K2BqfgpWSFKoGf1lD2CO7Ig6Fhxumr5zRPMtOMgjssnPCzl1UEVSmiz1sSjV5dsyaGlq1PpYbDbCCa7pSZO1QD28lb4hXxnQ1aD21+WSIClqQbOKPVn6tGQWHeoXoJtxtPp4oJCfux4ioNTADjY+eZ8Jn1O4BCExhwqUg+mwgMfcUwQBwF4zEvJJcmulKqco0GhCaUQOphrtvuUxFmM5tr72pIaJ5zh0OIvmLJTl3aROu4KxyPjiG+5Zec9fgfc2yX38zZ9nkmFLXpw9S0Nih8qv2BydtXF4W8kHmPSTiJOwvXEYreaJq/wFRbpY+yR3pKc4rVFw68tbEjyLLwezUohiB8nxM6narh3aNc9QyzD9kQwDS/GQg6gexEP5kTC9zsill6KL/Ype4eGqZAsPx8wkZ90HCB0XT+KDc+6B7Dw8YYHvcN+/dd7wfDZGqrqlYuVJOnEtKUHk0oslNT7/swZF9vQ29WI3QU/wNOm+we++eZFbD+nC999ZyXhxHs48oZG5kb2krA5D3sgiYh5EsbLhqeA87ZelYmc8Xj/VqlVcrHzavJAxeBHQAbGlvaTPXDamVmCYvDceLl8UoU46y/tSE5pvJ601kJISLuG5kTC+RRVJPTry/4kTVMlwcwNgpuzUEkgHFMLma+2/jJgPF0lSdqYOEhJKb3BXvAmg6LRn0xIBLRVAjoe9v9oqhl2YFJltchC7RJ50dHleVYf7kDZIo9kb0kLFvIiyRL920AVDEYi19iHNFV9x/f16zcubWmxL8hyFYnALNteuzNtWKnUPHadW4AOoQ+HMNG1F3P39mbxh/1PpB47R7gaMoDVulJfjnHzapa4/XtdjdgN25qMkPIPELlsf00p3w
+ n7EKwseA
+ F8wYluzuj3sVTstooRbEQbOHZACwJwJiIp4HSl0s3pXLNzYMntB6uCamqE5CJ2nZsQLLERBPKG3R7XvIuz1nuXKydSepC9zjPr4G+HtpZfMOusGtpW8+EDJD0xy0P/iQU4bB56pTEw7C2dx2dcgG1pVYZUORjJDdA6wOpFe+VFgBxeJNN9JUrPXFcxOp4Fui5y9Qsu9G3RE1HyVqjy5umuBN1Lm4Df/tVg+waoI3tU1U0TZyNwPAEDxqcYKrffP1ZG/WCdD774UX4yhm2LAy7rIFB2xFUZq/7Uapaq9CU7rNEDQlrWnYFiaod3M7rmUeN2agdUEtgzu07LKMlB4pN1PlsXuLP0Cje2IRNxmlnPvUU1t9SuF+wvcWqhw6Rd7CkAPYDOxcQ3/sWWUJmWDyDvM7z/fNGhFn8Zd1tTTjR5mcB28s0S/an440zI6tLbKg+MCAZHO9dRgA09OYql8gpWvmn/p2iV/QaiZi3WbfkW+7/OqDbvIER3IEXCihKZw/P2Q71Ob6pGjPQZk0nN2QNmIpqjYCWGvz0Zchf
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -164,38 +106,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 06:43:29PM +0530, Aneesh Kumar K.V wrote:
-> > This helper is quite close to what __dma_direct_alloc_pages() does, so
-> > perhaps there is some room for further sharing in this twisty maze of
-> > allocator paths we have :\
-> 
-> I can make that switch for the atomic pools. Backing memory successfully
-> added to a pool is never released, so we only need to remember whether
-> it came from CMA or alloc_cc_shared() locally, for pool expansion failure
-> cleanup.
-> 
-> For dma_direct_alloc(), the allocations are freed later. On release, CMA
-> backing needs its size rounded to the sharing granule, restored to
-> private state, and released to CMA. Buddy backing from alloc_cc_shared()
-> needs free_cc_shared(), which restores and releases the entire
-> allocation.
-> 
-> Even if we open-code free_cc_shared(), the backing sizes can differ. CMA
-> rounds to the sharing granule, while alloc_cc_shared() rounds further to
-> a power-of-two number of pages for the compound allocation.
+On Mon, Dec 07, 2026 at 10:25:11AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/7/26 10:20, Lorenzo Stoakes (ARM) wrote:
+> > On Sat, Dec 05, 2026 at 06:19:03PM +0100, David Hildenbrand (Arm) wrote:
+> >> On 12/4/26 19:26, Andrew Morton wrote:
+> >>>
+> >>>
+> >>> As far as I know, yes, until something changes.  Maybe not very
+> >>> "short".
+> >>
+> >> There is a lot of overlap with swap and memory.c, so I can certainly start also
+> >> picking swap stuff in the next cycle. Until we figure out how to route that
+> >> stuff in a better way long-term (and how to better separate it out).
+> >
+> > Yeah, we spoke about separating out memory.c before, maybe it's actually worth
+> > doing something like that as a late-merge window thing for 7.5.
+> >
+> > That way we can get it done without worrying about conflicts as people have to
+> > rebase for 7.5-rc1 anyway.
+> >
+> > Thoughts?
+> Late-merge windows thing for 7.5 will likely not be a thing :)
+>
+> https://lwn.net/Articles/1111668/
 
-Just like the normal allocator this should all be hidden inside CMA's
-API and not leak out.
+Haha OK scratch that one then! :P Maybe 7.6...
 
-Since the CMA free takes a size it should also be able to compute the
-matching rounding that the alloc did.
-
-> To use the same size when making either allocation private, we would
-> also need to round CMA allocations to that power-of-two size. Otherwise,
-> we still need to distinguish CMA from buddy backing before freeing it.
-
-? We already have dedicated free paths from CMA, you need just to
-trigger a CC free in all these case.
-
-Jason
+--
+Cheers, Lorenzo
 
