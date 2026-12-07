@@ -1,120 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 036A1606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 07:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 886C0606A321
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 07:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwFkbICQ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uUlh0XJ4
 Received: by kanga.kvack.org (Postfix)
-	id 18AD36B00EF; Mon,  7 Dec 2026 02:44:21 -0500 (EST)
+	id A96216B05B1; Mon,  7 Dec 2026 02:48:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 114CE6B05B0; Mon,  7 Dec 2026 02:44:21 -0500 (EST)
+	id A46456B05B2; Mon,  7 Dec 2026 02:48:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF7276B05B1; Mon,  7 Dec 2026 02:44:20 -0500 (EST)
+	id 934E96B05B3; Mon,  7 Dec 2026 02:48:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 852C96B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:44:20 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 174D3808F1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:44:20 +0000 (UTC)
-X-FDA: 85516399080.16.4F736A7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 6AB9F40004
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:44:18 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MwFkbICQ;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 359C26B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:48:57 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 20C97A08F9
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:48:55 +0000 (UTC)
+X-FDA: 85516410630.01.1D25159
+Received: from mta1.migadu.com (out-233.mta1.migadu.com [95.215.58.233])
+	by imf01.hostedemail.com (Postfix) with ESMTP id E94A440008
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:48:52 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=uUlh0XJ4;
+	spf=pass (imf01.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.233 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796629458;
-	b=E0yjjT9o63ZDNrnnBhs+sP6To/6ihEwHEiPOpRrjIRJZ3J9+a54m6r7/gZ3YZNRzIB8408
-	KBpfGjICvuM6/kHMmaOru86v5BjwBK6H8Jg6S/+IUEqrpBkrBi1KWyMNF09q1Zp/pIFcQ8
-	06z/nlNwH3vuBwwKw/hL4RY6HM9v2mA=
+	t=1796629733;
+	b=jmWVGFVk4bH8uFfVb4CuHhYiLEv4NFG+euCNuSMFzBNnj15H5CrZyO1Gs3W4q5AoIQpO8Z
+	ZV5F1Pnz5jORWr7fJoe+lydzju3SG0fp7P0gucpd8YG7AkV6hdm0QkaYwSn1FUnF/dFZG9
+	F+gFUFrTtc5L42od3SRjXlT2xMmIoaw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796629458;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1796629733;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JYbesI1ovp7i3zgi2VE7iwjUViwALtUpbYmRSX4gObY=;
-	b=dXC5q7p2JRBtsQHTssZeehEe9TWS8zZXKlzkWk9ZXKAT+SakN5GBoXuRDEzzW/ggSmsjof
-	1bfsRitLUcLPo22aVRN0ZPA/E89nOwB1QUVudKXT2y/IgvDzfh9LU8uPrmzk6PYDxbBEIN
-	gNsz5c7fz5wdwa9J6P1VRUn5RVYi5Sg=
+	bh=zC6iigz897lOXiy8FaiDdICySElc6ng20pV3ASlocIY=;
+	b=j4PspSqRAWmXB6DklT9w5frQXTSXinnJ0yG3Zdz3i7Zg51OMZpPzd/1I+a8ioktaZaKziS
+	kmvK9TeVqCAecXpvgTxGOCTGgCYLGWNj8zuImpZVIZ/QMuXtDnl8MwABiMcH0k6SHbNi0o
+	hmLoGXkPlu6tJMSQ2ELxDFyvS3mNtsM=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MwFkbICQ;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6CFE540AD5;
-	Mon,  7 Dec 2026 07:44:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C901F00A12;
-	Mon,  7 Dec 2026 07:44:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629457;
-	bh=JYbesI1ovp7i3zgi2VE7iwjUViwALtUpbYmRSX4gObY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MwFkbICQdYnmTW5qzd836G8yKE5j+y5t0vPQvdN8nj0OAZdeF7PD2lEoyObOiQlRN
-	 fFlwjMNYZLu5LUb6fXuqniVAnUHQf0JOPP/U0toSugAq48x+mlKBhejmxahGV1FP9b
-	 KtyV5V5bStnEJh1q7ZCqlzMrHq895/Dw6SivOxcK5wNRSNsOF1byziKxoG3PKEpkXA
-	 WPiJr+th7b53dJiRdjsj4Lv9d51Ovtxn7DF4204Sw30uCthVo6RZpXFMLN/XANjWmv
-	 EWVSGVA1KK8TWqWggSv4GokVDl8B5p22jRk2otXJBxR796y72XVTvPaq6Fy2zVj2Zm
-	 IWACNKLmSFb1w==
-Message-ID: <sashiko-outbox-253502@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 11/29] security: Add namespace_use hook
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-12-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-12-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:44:14 +0000
-X-Stat-Signature: ynm7aqifk4tnqyt7w1abfb5qban1e768
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=uUlh0XJ4;
+	spf=pass (imf01.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.233 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=fdwSmMgdjmsxKIlL48RD9uDzCtahhTkCz0QF0RxjdfA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796629731; v=1; x=1797234531;
+ b=uUlh0XJ4nXXP6ohzhY4MoWwlaEBUV2ozVbPrli+1MezWFwiIRtFXfkN1Ia5adWZkTxJVeaJn
+ EP7cNXgw1I4iINcAlC/NkVDV/PJxUozAYroM7rTq+EAOHRPYVhEby5A1qTPbEEt/5OyI3DIHQzl
+ QrRTtK8AL4tkKO3Hw4lszeVA=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id ac4b16841fe7d446;
+	Mon, 07 Dec 2026 07:48:51 +0000
+X-Mizu-Trace-ID: ac4b16841fe7d446
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <93011aee-a582-475c-90ff-4f2c1154f708@linux.dev>
+Date: Mon, 7 Dec 2026 15:48:43 +0800
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/7] mm/sparse-vmemmap: support PMD mappings spanning
+ sections
+To: Muchun Song <songmuchun@bytedance.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Muchun Song <muchun.song@linux.dev>, David Hildenbrand
+ <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>,
+ Ritesh Harjani <ritesh.list@gmail.com>,
+ "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+ Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang
+ <lance.yang@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org,
+ Chris Down <chris@chrisdown.name>
+References: <20261205032627.4745-1-songmuchun@bytedance.com>
+ <20261205032627.4745-5-songmuchun@bytedance.com>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261205032627.4745-5-songmuchun@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: dohpdtdedd8osd5et5mq71hbbtrddqq1
 X-Rspam-User:
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 6AB9F40004
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: E94A440008
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1796629458-831551
-X-HE-Meta: U2FsdGVkX1/gWEKnc8+NImysQ6iJHt+Ehqwo/pYnert6rmuHzihZZ9/vPECXVWMpf7F/yd37EhYyaJ+sGi+LGZ9ek2T1ebRlwb7/+mRnbQlpcLzrMayRWudFePBw5I+px4ifMRf/0Cogq62x5mmKGESeYTVVRAS9GXOUim837Fn54ZXn9swi5E+b67KqcJSeurXKzRRJ0MbJqniml+Dc4UgXXlI8WSOPJ0Y8zI7ZU8kTA+Ji02dJZz+SO0LpILsn+2tic5dCso8gbwuRtCvNc+Su5HaXH/Nkqm1Xl1rQBfPC2yaz76jR/pKf1QF0C3kPja6MgBGgfW0evO51REgDRUzFo0KPIbGNRtBPKiWn+nyIXUbTaMM7ZA2EOhQiEIME833nBqrpK2UWbjNHPhGTgcGODGYKU1xemBtFNYN234HCz/WGkP0zEoSI2xNeqO1wgOm5ObyL0LM+kEnac2qSHdQRZwvvuVJl8gIzBqy2zmNOcgjDJxNxjKXVCjqchlaXrvyOjIys0i33zwZzKhAQNJjc5QE6VeZ5BlnR4s4uVlF7y+nQOZlrnG2oyafRrH1sI1q5XEm/zWX39k66tydmvOqAjbaC4QUk/UoVR8KinCX5za6/NEORhTFQyJ1AzLgfaOPJ+JN7YZDkYTDreojWaJh3q6pidaZtLRNPR6dI4eDiSgmBJNCDV17XZbFvB+8pPOWTBCUo/hB7+5ABPOh/qbNxYyKHwbfEn29MFCbg8ZBauDz7Ial/MpxDidztzgLWQhdLCc9zNlBUCxSehai5DMOBNtiRJ2pM0HIOvdm2MrxlkrdY+aPehA/Iy5S1K0sQv46gqVJZPZO20TSw0Beoqj+7aZrPgi2oPihJbzRGtKOizYjha86oSKqkd1TL+wKuCctZXth70PTATZkMkSuaRa12d1JcKHzhzJ0NiGenLGr/TQDj7AG7ochNztl28cCQ4+kfwwLmInvWdfy8Xj3
- VwN6kQSF
- YSPDgNnJdt3HBiIem0TUr3EedakzPKXTlMcjpcBF/SAUusWxA3pLD6mTbjR/v7hYCXOCZVyG7DGQW5zGcQnheMv68Nqm/H+tkwCfP+9iLCMvfYXdt0mc9LRVAa6jD8PZ1fC3QY0cEkDJstchSOAw7eT+LAhJoVIcuBszp2Bd7pyon0MQHDqFXHt8rtlwLd3XC2xV80lImwL+iRnO8qWjAKvgu4ljcqrrILsF0HROGMFgAM5MIOEUFUm3AoTRGHciLMolezEl+poGL8RZocvaxFyDoBZepk7R2b/X/w8vrAuPnAlT2kAEeHQldI5vqUD7uIfIWi3R9YGofiVv5VQQO0tm6LXelS9ssnC1DQIhVHb8+0KjX+TwJoWLV7zmAdyajJm2RlUn62yCaR67jVhmO7uWWu5wHe4OMXzOQgkvpbNr2iisTKHdnNN53UD/QWVonARbwRsI1nCpyKwRKCk6beOHDiL9WkNbKQ2x+JIcCufreeHhLk8LlLhqE7rNTCbdB0mYG0lA1j0gYK8QHwz4XsOk95jN3+3S3Z+xH9Z3NGNiSCRpyH25GtUvGce50X9R0XYMot1QvJ1sDnzMbXzbdZfBBigTwiz6HjMsk6fH3p6Q7aisfK+KGnH0dZO9j3UQq3NT6Ibi8rD4D6h4fBstwpmDRmEk9GT4xOnmiad5h9WtUpZQUrVESwOyGW0R47Im3vxMiJg109+XgJjf5a8zeD7SVYeAgIZOhPCF9eAQRwMGgjTaUUrM79rAjoUJ87Twgk5/ysxWMnnpkJnkgsQAlCRVdTdNuWmoXXNpPNi58IfjhizJuf/1VLPf8f5FuwinBPtTespGbWwVuxa3XaINeXL+iNk8PtdP3GWLKN8vlb0nh861O1jeLdmEAp29irrHawaQeqzWniHu2ZV0FPYJG9SUIGU0qBnwOAgHEmC+mpereiIot2TlhExFzBQ==
+X-HE-Tag: 1796629732-495667
+X-HE-Meta: U2FsdGVkX1+uUdPgDiDpT8WhtxunkSrq6mK4rgnmGPCVo/zgnnvgxbW5vx2Nhgz8ZXMVJxwMHVV2wHUXz3ifxjm9VT8O3kHIB5AYHhkzoLKgzGp+s0GSb+FSuAgbnf491nv37+hIKCrzuxkgYPchObcQR9ouzPTlx46amGaxgaM6LZb6peGlIzIM8E4d/x7l+zNDOGRB+hz4MPE+L2A7cw6HNKp0/yUXpe+aJrXeA54eEjPRm1CbCfSi0Do+hwApuXP8jVvyPe3CBNua5+xAbgfwLIJgaK/wHuR2QDOU1ZrG+xjtUWF4jyfdVQSwz1tgIEDBwHlpRMeWF8A3Son4FxS8wK+Ow9IigotTGm2KZePtSidLuEpHVK/chHUFbCzknMFTmmHHfmc3OrJymsa/bd/E1nepnp5vB/sRYPGPyTFrOlI0O3y6tLSdnR12ofHEzA7ZMZSIJT6LsIvUu+zghG9uF/FUCc7dpOaDdPtaIh01Y4/d+/aN3TFQ5UQA1wVRG1I/xsywFrveZEv/D4mUpXxrdcKWHG5MTwagU/DPmdFokIEo4wZPPWU4O7ILRU+Pt3KCSbSI2pDtdu1KA4f8ePho4G3HDuTmIxnnU7L+5lwm+YjHammBY5kyf7u9RAc167pZ9lyZkdnhe1eUNQn16Vy2tTpnAMEeDz8re6L2qEL+r4oCnxnbssAlKeASl+fb6Nb0kpUU7EjU5WaWlXdP1zYnQ2Xg7YGv0eAI6clAC/y9pPWqrQi353YX2lr8qfR7CH3WjJJ7ttQCPF3+AclBWYf2c2jkUDRBVaNpNmvLL1gpA8JSAFRYgm7bCLLurlUnPrqKmguj1cHcnG0Wi9mdMq3B4gy0IHkdMTOZC+cNWHrkYUF2VZK7ibZIoVvzD+uXNFnIQN9ySDqn4dj27POpNubWuMW9OCdoW080f8Zeewb+fGQlUrg5/32OMBkBHeOAzctiUmc0bSdS7CWrJ4O
+ j8IQUVU2
+ bdeLIZ0wTXJvtNshEKVUhhTSHUfLR5dB40XEQbMdYVa21HxTksHWKLZglReiBaqwL6gE/45tmW9IhlcwZHdUDKopet4RtUz/0ai7PZH+R65eoIXJgB+sXtKeysNkKd9DnFGLEp1BbQohhVj13RyP/EN30Q0XPEJsCFYDBrnhJN5cOLmFw5E84gJQkReCHn7h6gPFYmH1VgD3AGn4jyBcUPObCXMiFubxs4NaB1HNNzbSLwC4ZFJnOlZORN0ENXBbYUGECv4dZHmW+itK0O1Csy4foChb8y9VhmmdzvNy1th5pt8tZrmFjnWf+1+0wbwqUV5D3eIW+BaSkQEYyyFd/oaNLoAr8g9cdNVBO7OFVUOFZ5GXVFVeRx5ePHFVQ6MaAVf1NQpnvXqdXrPBiOMzswpETJqQAgypRQjEcSmMhjRHf+98L1+tbh8pvN2muvXYNM87R74ox5SrcXb9pwdi8Lkjxw4x19PXzP8XIm6wfbB7Y4EwuuFKbsIio3f1FvDdYsdAQFkHZL8XMfl4yPvzg0xWEmOKdxB5xnIwCODcCBRU1wludieKF9+rcFTrpdbKzxVal/6tEk55gqw9UPNRfW/LJvp1ET4gqZe2ZFdFPa3+w30ZSGTjrz9EuSw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,67 +102,37 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] security: move_mount_mntns() bypasses new
-  security_namespace_use() hook
---
 
-commit 5d1cea08fcc17ad2afc9b1bfa3308e8e5a8f4bf1
-Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-security: Add namespace_use hook
+On 12/5/26 11:26 AM, Muchun Song wrote:
+> Some architectures can use a PMD-sized vmemmap mapping that covers the
+> vmemmap space for more than one sparsemem section.  When such a mapping
+> is created for one section, a later HVO-capable section covered by the
+> same PMD can find the PMD mapping already populated.
+> 
+> That PMD entry is ordinary vmemmap backing, not an HVO-specific mapping
+> for this section.  So mark the section as not HVO-enabled.
+> 
+> An existing PMD mapping can be reused only if it came from ordinary
+> vmemmap population for a neighboring section in the same PMD-sized
+> vmemmap range.  If the naturally aligned HVO-capable compound page spans
+> that whole range, the mapping must have been left behind by an earlier
+> removal path, so warn and fail instead.
+> 
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> ---
+> v2:
+> - Collect Reviewed-by from Chris Down and Lance Yang
+> ---
+>   mm/sparse-vmemmap.c | 19 +++++++++++++++++--
+>   1 file changed, 17 insertions(+), 2 deletions(-)
 
-This commit introduces the namespace_use LSM hook taking only struct
-ns_common, calls it from security_namespace_install(), and marks it
-sleepable for BPF LSM programs.
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
 
-> diff --git a/security/security.c b/security/security.c
-> index c93c94103d2e5..edef3bb3b9399 100644
-> --- a/security/security.c
-> +++ b/security/security.c
-> @@ -3431,6 +3431,20 @@ void security_namespace_free(struct ns_common *ns)
->  	ns->ns_security =3D NULL;
->  }
-> =20
-> +/**
-> + * security_namespace_use() - Check permission to use an existing namesp=
-ace
-> + * @ns: the namespace being used
-> + *
-> + * Check permission before allowing an existing namespace to be used, su=
-ch as
-> + * by installing it via setns(2).
-> + *
-> + * Return: Returns 0 if permission is granted, otherwise < 0 error code.
-> + */
-> +int security_namespace_use(struct ns_common *ns)
-> +{
-> +	return call_int_hook(namespace_use, ns);
-> +}
+Thanks,
+Qi
 
-[Severity: Medium]
-Should move_mount_mntns() also call security_namespace_use()?
-
-In fs/namespace.c, move_mount_mntns() checks CAP_SYS_ADMIN in
-target_mnt_ns->user_ns, then resolves paths under the foreign mount namespa=
-ce
-and calls vfs_move_mount() without invoking security_namespace_use(ns).
-
-security_move_mount() does not cover this: it runs only after path lookup in
-target_mnt_ns, does not trigger bpf_lsm_namespace_use, and Landlock's
-hook_move_mount() returns 0 when no filesystem access rights are handled.
-
-As a result, a process restricted by a BPF LSM namespace_use policy or a
-Landlock ruleset denying CLONE_NEWNS can still mutate a foreign mount
-namespace via move_mount(MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE).
-
-Calling security_namespace_use(ns) in move_mount_mntns() after the
-CAP_SYS_ADMIN check would close this gap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D11
 
