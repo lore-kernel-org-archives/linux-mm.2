@@ -1,115 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94D18606A68B
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 21:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A06F5606A32F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 21:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ev2pdbhd
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q57m0Dr5
 Received: by kanga.kvack.org (Postfix)
-	id 052666B05D1; Mon,  7 Dec 2026 15:59:50 -0500 (EST)
+	id 8EEAD6B05B1; Mon,  7 Dec 2026 16:07:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 002316B05D2; Mon,  7 Dec 2026 15:59:49 -0500 (EST)
+	id 8C6C96B05B3; Mon,  7 Dec 2026 16:07:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E337D6B05D3; Mon,  7 Dec 2026 15:59:49 -0500 (EST)
+	id 7B4836B05D5; Mon,  7 Dec 2026 16:07:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 912FB6B05D1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:59:49 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id B9124160988
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:59:43 +0000 (UTC)
-X-FDA: 85518403446.05.063D703
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id EB697140003
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:59:41 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ev2pdbhd;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 58FC36B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:07:34 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E0653A0AA5
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:07:33 +0000 (UTC)
+X-FDA: 85518423186.19.0FD4930
+Received: from mta1.migadu.com (out-229.mta1.migadu.com [95.215.58.229])
+	by imf23.hostedemail.com (Postfix) with ESMTP id B706A14000C
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:07:31 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=q57m0Dr5;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf23.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.229 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796677182;
-	b=UdxkFbmd52FMeC2Bzr1I8imzS0hFSiz3Jik7yzOfruJv6ZjJg9t00L1g/9io+4mFhIgMAf
-	CTh5dwoNL9vz7peQ0gPcBG/sZoPobJ12zfxVOkbYMIYGy4352g0lNW/DHKkflnO+FnNcaD
-	jCdD5MiUzHi8tGmfEjycudU8EOfQhYo=
+	t=1796677652;
+	b=Dzp1ChZL1L23a6egmpuEyNZfRtc+4cRK4evGpfd+g9MrF0FbNkXp2fM0SV5yRdRZZT3HrS
+	QnqUhecoSjQn3M4+YdNXJb5I48WcxpAwwY9BQ3ArEakC7hGsWCsAc7xRTbDaqN+gbL58j+
+	PUnf03jxEbfJg4XMIRUxZowf+0p78Vs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796677182;
+	s=arc-20220608; t=1796677652;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KM+MwALKu07SXh36troP57i2FziZond5PxN/gCFTzkk=;
-	b=4vSYxZIG5hGRJ4T/nDXsCsOi9c3Xwjaq6DfGEuIEqh36uye/98UPaDe9NUoWQov6+E2T67
-	SUR+P9gq1PI6Nqfzqt4ngtJXQbL22DZyGz3n0PzsLlIG9cpSUYK32++a/8egdLoU7GrbeP
-	oBV68m4N53P5c1aJPlmnu3gmaIEvY24=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=aqOOGU5PLf0Zc5JnsinqCYlMUJv/dYoGaz8C5b09kds=;
+	b=qxxbLNAofULGSBpSSWBMVc2iquZ34LXaOiCP75Q7dbVyOeOGYG8b/RZMjn9B31vT32hHSM
+	8eJkAeq/9fInBiwV+ome8WTto3z+yntseS7gM1riB+hOJr1zyqdbf6n0spyQRY1QVYYvfa
+	svgG5JTIaRvoHnS8DpwX6ssPqDD1o/g=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ev2pdbhd;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 20B4C4526E;
-	Mon,  7 Dec 2026 20:59:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3B81F00A04;
-	Mon,  7 Dec 2026 20:59:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677181;
-	bh=KM+MwALKu07SXh36troP57i2FziZond5PxN/gCFTzkk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ev2pdbhdM/YYLJZM/TrRBBuzWz/l/gcaWASC6s4OFf3S3mpovMmdMdWfn2Yu7YJqY
-	 eV+HP1kJ7i9VFJpl6dj1nT5WvaYK3p6ar5Apq1DvClxq57pnGN6/ux0CJNVOP8EzPP
-	 CLkyMRm5g/r2Yjfh/yweWainu3gJ4EXtx+qh9eLPrgEvUmPTdoUG2Q/2Q5Xoi/LM7y
-	 HLAxgev9TwXsaJxVIhKH8lLmfy9j+AbkxZUF5cgP420RJjiEYlTxdm//y64VVJxOc1
-	 v55EGmw+su6fNE9vXE2DFQcrnhDwj2F7lQTHjTyTT9ejvSn++h7KYAKrz9oPl38tn5
-	 E6JUdD0OoR3jA==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 21:57:26 +0100
-Subject: [PATCH RFC v2 21/21] selftests/exec: test when a vfork() parent is
- woken up
+	imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=q57m0Dr5;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf23.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.229 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=1hL1aKABrueHW8TDQSJ/i+1vjavt8xHKO4K3f1uV0Yk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796677649; v=1; x=1797282449;
+ b=q57m0Dr5JY56o3N4UVIdxWg5engVqYr+2RYbSsofaLUiPLuY6gCyrk23D6HCZPDcTB3MBeW0
+ XjL4EryCo1DMzH+hxWxae1/z9suQmMuOa+XxnShf4y29P3P4X0wYI5om3EiOOpRsFgkv9eqLSET
+ t2yTOIwCZnOSCuMrWRCo4EhM=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta12.migadu.com with ESMTPS id f1425913bb0d5f74;
+	Mon, 07 Dec 2026 21:07:27 +0000
+X-Mizu-Trace-ID: f1425913bb0d5f74
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	chrisl@kernel.org,
+	kasong@tencent.com,
+	shikemeng@huaweicloud.com,
+	nphamcs@gmail.com,
+	baoquan.he@linux.dev,
+	baohua@kernel.org,
+	youngjun.park@lge.com,
+	alex@ghiti.fr,
+	hannes@cmpxchg.org,
+	yosry@kernel.org,
+	chengming.zhou@linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
+Date: Mon,  7 Dec 2026 13:07:23 -0800
+Message-ID: <20261207210723.703678-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-exec-update_lock-v2-21-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Jann Horn <jannh@google.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
- selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
- linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
- David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12229; i=brauner@kernel.org;
- h=from:subject:message-id; bh=hKHNfpn2geDLf4ROJ3OZAKv4I5DzT+NQbSyIKs+6leA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3dGt8SqrnjHYOXntmvznt5cK6RIjWlVsMA3
- BMB06eT7OmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcd3QAKCRCOsFbVPuyx
- Lf0bEACheAyisGDdm0rQ9RXRPVuq89vBRPgZWiDxMqpq6xX3Ug8MTj2UdM9oCGC2Y9RQ3bZoc60
- FL+KoyRhNBrhiHlcxVP2CA883lI+dv6XM48UpAZng/fRqsPn16h/TszwXeDmkwXG3PLTNQY67Xp
- mG7hWn51pIoqlG4ma1xrEwFjf0CgFcEOtZ+1HLB3L+JitF9m76JsismQZ1YuyAaFr8GiQ2CV1mR
- xX+7jrYNlex76oBtE1KSpDk9so7aqtd6l/pxc4AkdfmxO+BO0n1wNtGiP2ASY8DIdKGTqgUuS68
- kWHl2dVadYChQlDBY2s8ZEFjkT3gebWXtaoEsV6XLAeqTGe3e/l03BeTnEp25dLzpyt5C2XdjAe
- iMRFmLi98cjunh2BIJ6nNEIEFJU6Dgd7cObHewMg8hAq7QNUm6E4gFdUmwnEf6Brep154Gb5fvi
- pf+8K0Gk3U6Lh9QCVicqS+TcAlnB6qQA+qmk7/Gs/82YrNJlkJoqwmHTpQFGZhDGXBmfuPlhwC9
- +lEkNgFy4MbO06GL5yMfN2VpH1fCMDZjSqkd16JVFNSW9Fd+zHGW6ItHqvvgDDtszBKU1FBYI/G
- SJHhVgOXqjXozcrd5EomODCoHzdza0KNqyuBmnDUj3wBm26wloQ0LlQ92c6+N/JTtF8iBXJoJ3N
- +6u8IhLxHTQv5dA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Server: rspam11
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: B706A14000C
+X-Stat-Signature: nr45ocenf8gd697n9q154srbkr3bcxia
 X-Rspam-User:
-X-Stat-Signature: 6z4m8biqudtp5wiwrh9ae386rps65u6d
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: EB697140003
-X-HE-Tag: 1796677181-889437
-X-HE-Meta: U2FsdGVkX19oU0GdxGa3b+2TyNs/zr5XTHT46uSgd7DMliQu2+rIybS2Db5wlv99PX88vz5wNfJt9pfVt+fIEMN8jCu1wnOGQptLtP/MKIvtlM5WN7e3Ce4s60768TifFglm3W/PP+soVIVRoCdsNm7hOb0mNny3hoUbSWJYz412rnKaA+Kyv2WqsDqyNsfWd3KxwWfH59crY5EJkLy82NCkGtXPvgC56ffWcbRV2bc6alJuwqHom/j6i1BZ0+O9A8vpRNcyoN+GEH/KXpHzqlWcuwEsEqvLZUL+gFzugIP5VtdcBuDPFlT7JnebUwjj2RsUfGlN92qGDvEaOPgoVxL7wxsjYl9SYKaBPKl2w+zHO58PmtR0WSrqz9ZXhOcMHe+qjqBLoLsnGM6gfcXWDXVKKZD6YXt6PYeDLD/L+iysdk4KlebL2HjnpPX629ig2ATodTaZOx3NUkMXFKzvrAhWLW5s1q1nZt0sZGbq4GndseU8XGvjypXEfIzSra+yOsAmDRhhCCMysH08rSu8NeB8tYGEP0acHTyjaw0l4IUGpL5sFEBcMwsTjrLlqxEU8pFVcnA7Pmwb9NBDIHXHrUZt5TvpSRDxPDoUgkrVURI3tBB7enwhQd+C87FipkFXMZxWQovUsxZ0UWNbyVnLCsMgPVAYCHdS1zpnKizIa/rkf45nacP0zebrmC7nsmcXsquz5ZP2gihpPLefW62d9rf4yOACXXRT14tWmAezTwU/C1Dj6YmVX7+fEWlfvY3bhJFjRq3uJCp9vMd9ZMQ1OwOlt5Wg9JpT3q491g6MtpVoiaAO4BxFbx9/hlHBNv6kesyL+aLMZ8Ae9xrEIY9vB3tPY0t/aQWQMMlBLablPSFtJp0ljjq3YiMr4gshb6sR3DcO8d//3GxCoVYd5QEyt1husu1o1hCgwXRACjFX+40TJJT5fsKfn1hNk8DECUiB7Z6v0lOZLgE8UPuWjuM
- Tp0wSovJ
- JcHuqT/W5pv8zFpiPjNZASK2GCoJbqXv3fyKhcEQaHuFqtcsLmAgj3WyKZ3K4ejVs40by1v8mkkw8UZ9aojKYtMyyXa5QpjhnYrLvQiJATRa3/u1hO0ha+lzRO0U+V+hXwmotj48uWQIFiZ98Q3L1XhQ6nz/iZLbnO9AzlLFrZaSCPHzXEHlZXpPAr9VRxkbfkPvUzfvtgH4kogZg87NGO2tLz+TB1XsLibRHdq/lJB9VE4RLe1aHZRhdC4rRVJ0k8DZoVWFz9kF4inXPlGW5qqTY1g/sEo0SDsVcilotQ6PF9z6wHzCOuiiPkgxT1DchlPvA+Xl2IiqnQNyjVH19mjWWRQF3oMcWw0Ea1orjRj/eFmBH0PI1oT6vF+Hh0mnoCQd1tI9Qxm9CACcYRur1wry5RSmX+3SuXcYLYwV5AEVrFhjGOUb580xePqAeFMMtz2tSpTYryzF+Z6+veskcaUtoq9oJKj4x4hmXKuhISUGzMvXlRXX94YxVHA==
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796677651-875730
+X-HE-Meta: U2FsdGVkX189OC0oYoiGoZPCbUVSOMK8K2JBBheHONAh2yNM6v7ki+nYJpNGpOhiqncHpf0zOy3xAqVOxUGUXGqMDrfPHqWl/kzxZHusWEHlcgFe863yusrFGTDNtlMAyAKx6R9aCy1MrgxLNbtvB2GWRIxZadnKUElqsjyrgvCVm7peJQ09z6ea8xr22fmKlNXKTYdU/qP1kNOphQWwloxvVmbk3pH+Vn+lAkOZoWuW4fDNLEm8CScQRnZEb5LvPuclY6WFdOQiNPtqywt0L9ckqWpmhN/qyzDXuU0yfV594+PPJSAgwixhCKDSG1Kjb/rVGYG7iNJUz3JRejeW5LxOUMKJ/eJ1gbk4b5eTwtbe1UUawqJLXr9Jx5bBNh6CG0iUJuGYmXkQHVdBSpZXz/kWMKMCF4HOftlGRAkRHQvTlhCifgfHR6AmhDOPNafCMSvsWc5X20CRwzAjITZ58syNeCamEokZOIZnUv4pq/lGFNiS9oINwLR98EA40FiINDxYInw3UuSH2nuqtknkK3kOpxjjL/ZyNIeSiw4DHPsE4rR95x+p5XUypvIedKOO7iGwxVPQ2AUP1HiSAHrQMScl6pIsBjR0pvmkYzvF4LZ83LwEjtsGpQZ9OgWrdHCnJxP26vmhUE9A2Fd0ONWtYAM6ngRK99qBDTceCi45WsUPYx/3jx9M15BBMW4MlTcn6w4G4YFfmQW6l6LlAhArgbQ0PQVxmgRR1QsHJC83IUFIhNI1NDdsle8myDcpl/cbSSWHDKPaCuU3amJSvgRavrFOz4A7COjPp0e1OOyB1FTaaMTf+viN7X4gY2B9/SroTUwN9AD9MSlntN8KWB8SsKe//guY/ep1yWmF7T8t8rvJKA544uZokj6j2JWBW6r4+aHeKqW/uUJ+0g4+P9NLbCRSVi4WfksUISk+y2OwW8pnD7EuL+Y8MRxhPvXYNnNeK8xKZOqxDo9QVy66T0F
+ 0wA20ZBp
+ SzWSXdO/VQjtig/eOIsiRe63DGxsPyXgONjlL/wi8RadluQVbrqFldNkvzYBDhENBHLd9yTM0q2myHcyn6WGFngXLdha/M/90/XZFSr5V7nHMfIgdgenAih/XaHkWr2LA5vWPTGfgaOgCxuKDTA+SdhZpPU4ex53dcfNHwB40GTDGYbaCEr4MHxcw/DDAZJZ0gUyzKVUUilhFVoRiH4J9HN0v/836JpHdE/49OQCcKdFH52r4MK3LdFcqYJA2nb5qmnIYsMg/HBv3t4UWbGyCuSanqwmZTfZOxptfkDDpO3q2Pml/V8noeLZA1lzKyXd7pjP9yUjGfHCx+QmD7Bp96Y/Rhyzvd3RRzeL65G+bDl0XrfiRsXXf2rpdfZDDvOg55IQQFZ4wAOlmNqVNOxwpeIBJWvg75D8NPB9qOdfppWoOGS8cUQorkCsYSIS/iG4VmKpf
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,428 +101,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test that a task which called vfork() only runs again once the child has
-left the mm:
+Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
+synchronous devices") made the allocator take free clusters before
+nonfull ones on non-synchronous devices, so that the slots of a reclaim
+batch are contiguous and their writes can be merged.
 
-- when the child execs
+With zswap, swapout normally doesn't write to the device, so there is
+nothing to merge. But slots still pin metadata: a cluster keeps its
+swap and memcg tables until all 512 of its slots are free, and the
+zswap xarray needs a node for every 64-slot range with an entry.
+Preferring free clusters spreads long-lived entries across the device,
+so the metadata grows with the device size rather than with the amount
+of swapped memory.
 
-- when the child is killed in the middle of the exec
+On a Meta production host with a 256G swapfile behind zswap, replaying
+two hours of swap slot allocations and frees with free-first populates
+more than twice as many clusters as nonfull-first, ~180M of extra
+metadata, and it is still taking fresh clusters at the end. Left
+running, it would populate the whole swapfile, for 640M of swap tables
+alone.
 
-- when the child exits
+Let's treat zswap like a synchronous device and fill nonfull clusters
+first when it is enabled. Discard devices keep spreading their writes.
+The cost is that pages zswap still sends to the device, on a rejected
+store or on writeback, may merge less well.
 
-A parent that is woken up too early only has a few instructions to catch
-the child on the mm. So the parent runs in a realtime scheduling class
-on the cpu of the child and preempts it as soon as it's woken up. That
-takes a kernel with preemption. The tests are skipped without it and
-without the right to use a realtime class.
+In a VM with a 768M swapfile and a mix of short- and long-lived swap
+entries, free-first ends up with all 384 clusters populated; with this
+patch, 129 are, against the 122 needed.
 
-To kill the child between the release of the old mm and the switch to
-the new one it has to wait for exec_update_lock there. So there are more
-readers of its /proc/<pid>/stat than the cpu they share can run and some
-of them are preempted with the lock held.
-
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+zswap_is_enabled() can change at runtime, so evaluate the policy once
+per allocation attempt. Otherwise, a toggle between the two checks in
+cluster_alloc_swap_entry() could skip the free list entirely.
 ---
- tools/testing/selftests/exec/.gitignore |   1 +
- tools/testing/selftests/exec/Makefile   |   1 +
- tools/testing/selftests/exec/vfork-mm.c | 363 ++++++++++++++++++++++++++++++++
- 3 files changed, 365 insertions(+)
+ mm/swapfile.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/exec/.gitignore b/tools/testing/selftests/exec/.gitignore
-index b27f4db42f87..24f8f80543df 100644
---- a/tools/testing/selftests/exec/.gitignore
-+++ b/tools/testing/selftests/exec/.gitignore
-@@ -18,6 +18,7 @@ null-argv
- /set-exec
- /unshare-sighand
- /update-lock-fault
-+/vfork-mm
- xxxxxxxx*
- pipe
- S_I*.test
-diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
-index 70f090a5f764..7d61203d6547 100644
---- a/tools/testing/selftests/exec/Makefile
-+++ b/tools/testing/selftests/exec/Makefile
-@@ -22,6 +22,7 @@ TEST_GEN_PROGS += null-argv
- TEST_GEN_PROGS += check-exec
- TEST_GEN_PROGS += update-lock-fault
- TEST_GEN_PROGS += unshare-sighand
-+TEST_GEN_PROGS += vfork-mm
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index d59fa82208620a..76cae521135cee 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -1024,13 +1024,20 @@ static bool __swap_cluster_alloc_entries(struct swap_info_struct *si,
  
- # binfmt_misc must not be reachable as an exec source or as a stacking layer,
- # or an 'F' entry can pin the instance that owns it. Unprivileged, no bpf.
-diff --git a/tools/testing/selftests/exec/vfork-mm.c b/tools/testing/selftests/exec/vfork-mm.c
-new file mode 100644
-index 000000000000..43cdae8e1e7b
---- /dev/null
-+++ b/tools/testing/selftests/exec/vfork-mm.c
-@@ -0,0 +1,363 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test that a task which called vfork() only runs again once the child has
-+ * left the mm, i.e. once it has switched to its new mm in exec or has dropped
-+ * the mm in exit, also when it is killed in the middle of an exec.
-+ *
-+ * The first field of /proc/<pid>/statm is the size of the mm a task is on.
-+ * The parent has a mapping that is larger than anything the child ends up
-+ * with: an exec'd image of this program is a lot smaller and a task that has
-+ * dropped its mm shows 0.
-+ *
-+ * A parent that is woken up too early only has a few instructions to look
-+ * before the child is gone. So it runs in a realtime scheduling class and the
-+ * child, which is on the same cpu, doesn't. On a kernel with preemption the
-+ * parent runs as soon as it's woken up and the child doesn't get any further
-+ * meanwhile. Without preemption the child gets too far for the parent to see
-+ * anything so the tests are skipped there.
-+ */
-+#define _GNU_SOURCE
-+#include <fcntl.h>
-+#include <linux/futex.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/prctl.h>
-+#include <sys/syscall.h>
-+#include <sys/utsname.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+#include "kselftest_harness.h"
-+
-+/* 32 bit architectures that only have the time64 system calls. */
-+#if !defined(SYS_futex) && defined(SYS_futex_time64)
-+#define SYS_futex SYS_futex_time64
-+#endif
-+
-+/* Makes the exec'd image wait to be killed. */
-+#define EXECED_ARG	"execed"
-+
-+/* Exit status of a child that never made it into the exec'd image. */
-+#define EXIT_NO_EXEC	127
-+
-+/* How often the parent looks at a child. */
-+#define ROUNDS		16
-+
-+/* What only the mm of the parent has. */
-+#define MAPPING_SIZE	(1UL << 30)
-+
-+/* How many readers of /proc/<pid>/stat share one cpu. */
-+#define READERS		8
-+
-+/* Size in pages of the mm @pid is on, 0 if it has none. */
-+static long mm_size(pid_t pid)
-+{
-+	char path[64], buf[128];
-+	ssize_t len;
-+	int fd;
-+
-+	snprintf(path, sizeof(path), "/proc/%d/statm", pid);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		return -1;
-+	len = read(fd, buf, sizeof(buf) - 1);
-+	close(fd);
-+	if (len <= 0)
-+		return -1;
-+	buf[len] = '\0';
-+	return strtol(buf, NULL, 10);
-+}
-+
-+/* A kernel that preempts kernel code says so in its version string. */
-+static bool kernel_preempts(void)
-+{
-+	struct utsname u;
-+
-+	return !uname(&u) && strstr(u.version, "PREEMPT");
-+}
-+
-+/* The child only gets to call exec and _exit(). */
-+static pid_t vfork_exec(void)
-+{
-+	pid_t pid = vfork();
-+
-+	if (pid == 0) {
-+		execl("/proc/self/exe", "vfork-mm", EXECED_ARG, (char *)NULL);
-+		_exit(EXIT_NO_EXEC);
-+	}
-+	return pid;
-+}
-+
-+/*
-+ * Same, but the child tells whoever reads from @tell who it is and waits to
-+ * be told on @go. The kernel clears *@tid when the child releases the mm.
-+ */
-+static pid_t vfork_exec_tid(int tell, int go, int *tid)
-+{
-+	pid_t pid = vfork();
-+
-+	if (pid == 0) {
-+		pid_t self = getpid();
-+		char c;
-+
-+		*tid = self;
-+		syscall(SYS_set_tid_address, tid);
-+		if (write(tell, &self, sizeof(self)) == sizeof(self) &&
-+		    read(go, &c, 1) == 1)
-+			execl("/proc/self/exe", "vfork-mm", EXECED_ARG,
-+			      (char *)NULL);
-+		_exit(EXIT_NO_EXEC);
-+	}
-+	return pid;
-+}
-+
-+static pid_t vfork_exit(void)
-+{
-+	pid_t pid = vfork();
-+
-+	if (pid == 0)
-+		_exit(EXIT_SUCCESS);
-+	return pid;
-+}
-+
-+FIXTURE(vfork_mm)
-+{
-+	char *map;
-+	long pages;
-+	/* The clear_child_tid word of a child, shared with the helper. */
-+	int *tid;
-+	/* The cpu the parent and its children are on. */
-+	int cpu;
-+	/* The cpus the test was started on. */
-+	cpu_set_t allowed;
-+};
-+
-+FIXTURE_SETUP(vfork_mm)
-+{
-+	struct sched_param param = { .sched_priority = 1 };
-+	cpu_set_t cpus;
-+	long size;
-+
-+	if (!kernel_preempts())
-+		SKIP(return, "Needs a kernel with preemption");
-+
-+	self->pages = MAPPING_SIZE / sysconf(_SC_PAGESIZE);
-+	self->map = mmap(NULL, MAPPING_SIZE, PROT_NONE,
-+			 MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-+	if (self->map == MAP_FAILED)
-+		SKIP(return, "Can't map %lu bytes", MAPPING_SIZE);
-+	size = mm_size(getpid());
-+	if (size < 0)
-+		SKIP(return, "Can't read /proc/self/statm");
-+	ASSERT_GE(size, self->pages);
-+
-+	self->tid = mmap(NULL, sizeof(*self->tid), PROT_READ | PROT_WRITE,
-+			 MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(self->tid, MAP_FAILED);
-+
-+	/* Too many cpus for the mask: the helper takes any cpu it can get. */
-+	if (sched_getaffinity(0, sizeof(self->allowed), &self->allowed))
-+		memset(&self->allowed, 0xff, sizeof(self->allowed));
-+
-+	/* The policy isn't inherited, the cpu is. */
-+	self->cpu = sched_getcpu();
-+	CPU_ZERO(&cpus);
-+	CPU_SET(self->cpu, &cpus);
-+	if (sched_setaffinity(0, sizeof(cpus), &cpus) ||
-+	    sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param))
-+		SKIP(return, "Can't make the parent preempt the child");
-+}
-+
-+FIXTURE_TEARDOWN(vfork_mm)
-+{
-+	munmap(self->map, MAPPING_SIZE);
-+	munmap(self->tid, sizeof(*self->tid));
-+}
-+
-+TEST_F(vfork_mm, exec)
-+{
-+	int status;
-+	pid_t pid;
-+	long size;
-+	int i;
-+
-+	for (i = 0; i < ROUNDS; i++) {
-+		pid = vfork_exec();
-+		/* Look before anything else. */
-+		size = mm_size(pid);
-+		ASSERT_GT(pid, 0);
-+		kill(pid, SIGKILL);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		/* It didn't exit on its own so the exec didn't fail. */
-+		ASSERT_TRUE(WIFSIGNALED(status));
-+		ASSERT_GE(size, 0);
-+		ASSERT_LT(size, self->pages) {
-+			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
-+		}
-+	}
-+}
-+
-+/* Take exec_update_lock of @pid for reading until it's gone. */
-+static void stat_reader(pid_t pid, int ready)
-+{
-+	char path[64], buf[1024];
-+	int fd;
-+
-+	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0 || pread(fd, buf, sizeof(buf), 0) <= 0 ||
-+	    write(ready, "", 1) != 1)
-+		_exit(EXIT_FAILURE);
-+	while (pread(fd, buf, sizeof(buf), 0) > 0)
-+		;
-+	_exit(EXIT_SUCCESS);
-+}
-+
-+/*
-+ * Kill whoever shows up on @tell right when it has released its mm in exec.
-+ * It only stops there if it has to wait for exec_update_lock. So there are
-+ * more readers of its /proc/<pid>/stat than the one cpu they share can run:
-+ * most of them are preempted at any time, some of them with the lock held.
-+ */
-+static void killer(FIXTURE_DATA(vfork_mm) *self, pid_t parent, int tell,
-+		   int go)
-+{
-+	struct sched_param param = { .sched_priority = 1 };
-+	pid_t helper = getpid();
-+	cpu_set_t cpus;
-+	int ready[2];
-+	int cpu, tid;
-+	pid_t pid;
-+	char c;
-+	int i;
-+
-+	prctl(PR_SET_PDEATHSIG, SIGKILL);
-+	if (getppid() != parent)
-+		_exit(EXIT_FAILURE);
-+
-+	/* Any cpu the test may use but the one of the child. */
-+	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
-+		if (cpu == self->cpu || !CPU_ISSET(cpu, &self->allowed))
-+			continue;
-+		CPU_ZERO(&cpus);
-+		CPU_SET(cpu, &cpus);
-+		if (!sched_setaffinity(0, sizeof(cpus), &cpus))
-+			break;
-+	}
-+
-+	if (read(tell, &pid, sizeof(pid)) != sizeof(pid) ||
-+	    pipe2(ready, O_CLOEXEC))
-+		_exit(EXIT_FAILURE);
-+
-+	for (i = 0; i < READERS; i++) {
-+		pid_t reader = fork();
-+
-+		if (reader < 0)
-+			_exit(EXIT_FAILURE);
-+		if (reader == 0) {
-+			prctl(PR_SET_PDEATHSIG, SIGKILL);
-+			if (getppid() != helper)
-+				_exit(EXIT_FAILURE);
-+			stat_reader(pid, ready[1]);
-+		}
-+	}
-+	for (i = 0; i < READERS; i++) {
-+		if (read(ready[0], &c, 1) != 1)
-+			_exit(EXIT_FAILURE);
-+	}
-+
-+	/* The kernel wakes us up when it has cleared the word. */
-+	if (sched_setscheduler(0, SCHED_FIFO, &param) || write(go, "", 1) != 1)
-+		_exit(EXIT_FAILURE);
-+	while ((tid = __atomic_load_n(self->tid, __ATOMIC_RELAXED)))
-+		syscall(SYS_futex, self->tid, FUTEX_WAIT, tid, NULL, NULL, 0);
-+	kill(pid, SIGKILL);
-+
-+	/* The readers go when we do. */
-+	for (;;)
-+		pause();
-+}
-+
-+/*
-+ * A child that is killed in exec after it has released the mm doesn't get to
-+ * switch to a new one. It leaves the mm when it exits.
-+ */
-+TEST_F(vfork_mm, exec_killed)
-+{
-+	pid_t parent = getpid();
-+	int tell[2], go[2];
-+	pid_t pid, helper;
-+	int nomm = 0;
-+	int status;
-+	long size;
-+	int i;
-+
-+	for (i = 0; i < ROUNDS; i++) {
-+		ASSERT_EQ(pipe2(tell, O_CLOEXEC), 0);
-+		ASSERT_EQ(pipe2(go, O_CLOEXEC), 0);
-+		*self->tid = 1;
-+
-+		helper = fork();
-+		ASSERT_GE(helper, 0);
-+		if (helper == 0) {
-+			close(tell[1]);
-+			close(go[0]);
-+			killer(self, parent, tell[0], go[1]);
-+		}
-+		close(tell[0]);
-+		close(go[1]);
-+
-+		pid = vfork_exec_tid(tell[1], go[0], self->tid);
-+		/* Look before anything else. */
-+		size = mm_size(pid);
-+		ASSERT_GT(pid, 0);
-+		kill(pid, SIGKILL);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		kill(helper, SIGKILL);
-+		ASSERT_EQ(waitpid(helper, NULL, 0), helper);
-+		close(tell[1]);
-+		close(go[0]);
-+		ASSERT_TRUE(WIFSIGNALED(status));
-+		ASSERT_GE(size, 0);
-+		ASSERT_LT(size, self->pages) {
-+			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
-+		}
-+		if (!size)
-+			nomm++;
-+	}
-+	if (!nomm)
-+		SKIP(return, "The child was never killed before it got to the new mm");
-+}
-+
-+TEST_F(vfork_mm, exit)
-+{
-+	int status;
-+	pid_t pid;
-+	long size;
-+	int i;
-+
-+	for (i = 0; i < ROUNDS; i++) {
-+		pid = vfork_exit();
-+		/* Look before anything else. */
-+		size = mm_size(pid);
-+		ASSERT_GT(pid, 0);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		ASSERT_TRUE(WIFEXITED(status));
-+		ASSERT_EQ(size, 0) {
-+			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
-+		}
-+	}
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	if (argc == 2 && !strcmp(argv[1], EXECED_ARG)) {
-+		for (;;)
-+			pause();
-+	}
-+	return test_harness_run(argc, argv);
-+}
-
+ /*
+  * Prefer a new cluster over a nonfull one if the device needs discard, to
+- * spread out the writes, or if it is not synchronous, to keep the slots
+- * of a swapout batch contiguous so that its writes can be merged.
++ * spread out the writes, or if swapout writes directly to an asynchronous
++ * backing device, to keep the slots of a swapout batch contiguous so that its
++ * writes can be merged.  When zswap is enabled, swapout stores pages in memory
++ * rather than submitting contiguous device writes, so reuse nonfull clusters
++ * first to avoid fragmenting swap tables and zswap XArray nodes across the
++ * entire swapfile.
+  */
+ static bool swap_prefer_free_cluster(struct swap_info_struct *si)
+ {
+-	return (si->flags & SWP_PAGE_DISCARD) ||
+-	       !(si->flags & SWP_SYNCHRONOUS_IO);
++	if (si->flags & SWP_PAGE_DISCARD)
++		return true;
++	if ((si->flags & SWP_SYNCHRONOUS_IO) || zswap_is_enabled())
++		return false;
++	return true;
+ }
+ 
+ /* Try use a new cluster for current CPU and allocate from it. */
+@@ -1174,6 +1181,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 	struct swap_cluster_info *ci;
+ 	unsigned int order = likely(folio) ? folio_order(folio) : 0;
+ 	unsigned int offset = SWAP_ENTRY_INVALID, found = SWAP_ENTRY_INVALID;
++	bool prefer_free;
+ 
+ 	/*
+ 	 * Swapfile is not block device so unable
+@@ -1203,7 +1211,8 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 	}
+ 
+ new_cluster:
+-	if (swap_prefer_free_cluster(si)) {
++	prefer_free = swap_prefer_free_cluster(si);
++	if (prefer_free) {
+ 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+ 		if (found)
+ 			goto done;
+@@ -1215,7 +1224,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 			goto done;
+ 	}
+ 
+-	if (!swap_prefer_free_cluster(si)) {
++	if (!prefer_free) {
+ 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+ 		if (found)
+ 			goto done;
 -- 
-2.53.0
+2.53.1-Meta
 
 
