@@ -1,152 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8976606A339
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:13:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 29689606A31C
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KU2V1fpt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUehFYm8
 Received: by kanga.kvack.org (Postfix)
-	id 087BB6B05BD; Mon,  7 Dec 2026 15:13:02 -0500 (EST)
+	id F08E66B05B2; Mon,  7 Dec 2026 15:13:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0381F6B05BE; Mon,  7 Dec 2026 15:13:01 -0500 (EST)
+	id EB9206B05BF; Mon,  7 Dec 2026 15:13:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E68B16B05BF; Mon,  7 Dec 2026 15:13:01 -0500 (EST)
+	id DCF8D6B05C0; Mon,  7 Dec 2026 15:13:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 747546B05BD
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:13:01 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0CF17C0AC4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:13:01 +0000 (UTC)
-X-FDA: 85518285762.06.9979B83
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B4A9D6B05B2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:13:58 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id F255B40B04
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:13:57 +0000 (UTC)
+X-FDA: 85518288114.15.6073D3B
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 7102F120013
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:12:59 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KU2V1fpt;
-	spf=pass (imf29.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf25.hostedemail.com (Postfix) with ESMTP id 29C48A0011
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:13:56 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XUehFYm8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796674379;
-	b=Hoo7pU0IvaAU2q92CqUrOdbi7XsmPK8cFUHuNEX/5tIq0+cu9YGxEgq2/sZ6YO67B4tO8t
-	wJSJ3rSB0ljdmguuIT+fDFHP6WBdYUQ6IDMviu3vIXMCtY7qQSD5Xmv0X0hGQw1+jc6s4w
-	tcQgvKqx60+ApNu4N5Uha5vhjmRyqt4=
+	t=1796674436;
+	b=NYRhvaJ/Av679eBIV2s48ypfN2jhiZEVGuNrvBuAn3gNgAbjqD1KKi3SJLMA/RNp1cx3h0
+	EkU2zceq60JbRxRjDcMeZSRsDHTWqOy9KlsMSeUhLbhhR6zK4tZ0psqaMdQAFkpn5FdWkn
+	VvcJPcFv/UrtG0Icx20+ewcZeHvBgrY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796674379;
+	s=arc-20220608; t=1796674436;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
-	b=NcpIgJ0LIXlbNjxHqwuIMhRVSmzI5guYq3bTkfVnesLAgSdbvqvRnBugdKJVCDBJdh0lcL
-	yC9vhGnZPWc0kV6f8nBpU0KTCDY3EOxhB+hjBj5U+F702HIRkGtZN0hW8hZxiXryXFjKrl
-	S0RlXZY7UHAoJzcpWrZWk/MpmyuNn1s=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=IEBUcXm8FbtU67zWqXhHuyQGxgEizBqNREdK9l8eIIE=;
+	b=8qnH6b5O7nUqLLs4I9Wcu6gSUZA2VJo0E3CM1Xk63AxzgC7KT0+RR+9SJdmS7T6mOilCKV
+	gpHTSYKOEkTyR13Gx9tgwj2B0sP5h3cLYc1C/W3DMEsZNM6ABVFTiSg9Y75ZxN17jh229g
+	/CK/LXhqGXhYhyJPNA5SKHBab9IVQEU=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KU2V1fpt;
-	spf=pass (imf29.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XUehFYm8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id E6DB862040;
-	Mon,  7 Dec 2026 20:12:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DE1221F00936;
-	Mon,  7 Dec 2026 20:12:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D6AD062040;
+	Mon,  7 Dec 2026 20:13:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21F31F00936;
+	Mon,  7 Dec 2026 20:13:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674378;
-	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KU2V1fpt8ugaKHRKpOJUcNNKfsXGXeFYQcXloPe7Zsv5i7/FydQDUKrDm+1E8BbnR
-	 lNj+aLNITKN/GrUk8YnGOo2kLQZ6gmJO62mpjVHXaFAs6Pohs1Z3ShK277Z8tw/4k/
-	 PWQu6xddWQnRRe2aFeqO+3e7Cn52NKYF+/QeNbDMyu0RD4BBGW+j81DCY7YkqUdviw
-	 4fZWvzNuJLP05GqzsWsA9fSSda/bWIadduTaWpIfjUQ2QalN6HJ7JXUwXLU2/Yhrwt
-	 G91/Yg8u3xXDDKbOtTT9+wQV9b0g5+TVN9wxYHT/qKlykt/4wdr9Fv6OCo2G04V32Y
-	 Psc3KoEtXwxwA==
-Date: Mon, 7 Dec 2026 22:12:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axcTRvhNbcwpRFoN@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
- <axcSYFV-Cjia8tPy@kernel.org>
+	s=k20260515; t=1796674434;
+	bh=IEBUcXm8FbtU67zWqXhHuyQGxgEizBqNREdK9l8eIIE=;
+	h=From:Subject:Date:To:Cc;
+	b=XUehFYm8GX24qYYB0LOD9dChlw0DvkjRYcz0nYHHjPIzb43U5vZQd29KuAfqJHlb2
+	 p9KKQ11NwvcSwddqamm5/isXqvLmwhyvdd+2iF6KPGcV7HZiSwLVKGC3SV/gOlQQvD
+	 al12taCsaaHfYaldbkhG7iX64cHVUeA3RcwuU/DnBUm/wQra3W7YHdUahD0dDEsFlF
+	 92IUIzaV8oIxUrAgbAGy9brzNt3bdq+SwTmTMiDzuAom3x4gomC43B/tNlvF8bTPXe
+	 YAEWSD68Hbu+BaoesgyicMwA3a70KUxut29HAJMSPuE8zZ8L3Jm9kZ0vsw/tBCuaj6
+	 VYnO3OKbyExFg==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Subject: [PATCH 0/2] mm/vma: ensure VMA flag operations are constant-folded
+Date: Mon, 07 Dec 2026 20:13:32 +0000
+Message-Id: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axcSYFV-Cjia8tPy@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqEMAwAwK+EnA3UglvpVxYPNSY14FZpQQTx7
+ 8LOA+bGJtWkYYQbq5zWbC8Yoe8AeU0lC9mCEdA7/+m9C6R2UWam85dIt5Qb6b4tVjINHFjG2YV
+ BFTvAo4ra9b+/0/O85iHGQWsAAAA=
+X-Change-ID: 20261207-fix-gcc-vma-flags-folding-5c7ce8b075ff
+To: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Peter Xu <peterx@redhat.com>
+Cc: linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
+ llvm@lists.linux.dev, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+ Andrii Nakryiko <andrii.nakryiko@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3079; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=s7SoaQPgIErPx1Gw5cd/0s860CVHR7W+b/k8UANbAHQ=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLLFheu2JXfP2Pdhbs/mZ4xzn2++N7M7PkDY9te1y8f2z
+ ViwcOt8lY5SFgYxLgZZMUWW51/E9weJhM3rvODvBjOHlQlkCAMXpwBMpCeVkWGm0eL3cSKhT/ui
+ A0Nb+5fNFNwUzfSheiH/loYa4UsTdjIwMpxS/pBW3TZ1v1+ev0LWYeYrqz0y2Qq5Sv5vuX5v3eU
+ 7GawA
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 7102F120013
-X-Stat-Signature: 4oue84qyjasis7etidscc9e8twshk9d1
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: dbykzjg4mz3f7fgkedfxo4zo6ogh8i1q
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796674379-781937
-X-HE-Meta: U2FsdGVkX1/iXdD2ELluLfsf8Ywvu3WLm2q2BCi5MFqNpc8OTaO5YoX4XWCAeCikXMDayrYez8HTX8e5NFz6q983+bITSNSXsH8Lyi0nbABP4XDMvSr9ll5QQVeHrl8qkCHIHwOAVqYcwyTMhA51/rQCIPtbKq237uQ37rsPzSCMeBn/JMwPyOD9FKariUlDun2wd0M4mNdeuCIJ9fhPwUNbZ56WV+QmL/CTAY1RxjUrb1zoUPNeRSjpAaXTLlxqlcxtGbOpAcFGpgcRLfE3TI+mQBK17ihw2yX/GoGmc1W14nhTDnZLR4WSg+hMOVfTb9QOXfQCBZnx6xivOwGCmWIVrFZ/agyvndtYH90+MOJywWeAOTeG7oEHMRKwgSiA7HpFWELlD1moABmEdqv/hi2OVNKQFcfq406AV4mbcP6JMBTJAU2ZfkXv1dSvlFo2Dej0AyK2VPjZ2Y8XjeATx5E9J+ReDsJNvbXCRrG6cdzRBM1ZHd0b3adhSBtqha/iOs/TZJDK7qiI4iXf/Xqzaqg3JRXaueJJclq0f/kH/FZUkHYqpkPe/J06baHIKInGlaqHmAbHEoON3c/cjgnu4L2SfL/0sneky+ZuDgzXSYR4PXd3WWfpi7jnKZ70LAItuRLL8TgLzb+gcZ1NyBNdhgOJK4uZFNqpte9/tG6gAjYHL43/R+nQfqoW2PoXaM29XJtfGkFROYYnJRe7ptphMBtPtghNiD1i691K1RwXw8f4sZ747QEVYYTRHNMx/yyeIBTG9wJM6D7vPHTcxM8gpfPB1hAh/eJtqxtv3tlWVcG8G+PuzD9X63WrE9zzhYZ0U/zl3Z515JkjL7QATcRT32VohUMlnXs1AL2G/wDKHUuV9j+ltmlV6FwdFrCEhB9qgvyeLS+rgLkoSlzu41rMy1g4kIhj4ZFhUCFxrj2UWqpCbBpTzc6BIu39Fm9ui1FAPeF4pIB5wQFT1jUon9W
- qNm3ZE8a
- ZJZxB73D6+NDC+CyZ/HbmM9wy0GTfLNBJA9CY+rbhUXOfZnkh08X4XsrtfeDgMdq7wHRaAvI6+WSYUbm1Ftbfk2MNjD6pvrsY/y8G91Xe/LA0Lh5PbhZ7AMprF5g6k1iPfx0H5U30qND6DKBXrUWZ/JEdyMT9Ei5IqusQ6ykZCUEfibOpL5gw89x/cPz4XzVxp7rOjNzOq2xXJP2Ve6u+ZHMIzSVKS3oHwxsRrDvSNftBfE8f99bjFDB5VbGc9UpZWiwv0BP37vsax5NpYf18zOPvFgRHHDBJedHG9b9TjxwfFBP+yPIjPs20dCOEHoqyXolHKCooFPf7cv5838wP1cI/SBKzQtZR8ShAkuykwJbZskJIILNSjWZuKgvtGyeLOij4KMFjNLsJz4HWZOvCyYvyVp6G3BFWfzD9IxYSbcK3k5nBqnJUcwS+LRCcM3OHm6jAZXBNHObRwVVevutjXStYayS5r6NMvkpyzh529g5+URUxzkHyBwrHJNvQZ+IVSBu9CgJy8AJtDIppCbnD/vcdPC5YAOxJfJIPctNmfYLPmhg5VtOKGUlsNymddCvgbm0odG+QNUPZk8KBVN5jKDHMU9Jl6WLCB7nA
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 29C48A0011
+X-HE-Tag: 1796674436-972335
+X-HE-Meta: U2FsdGVkX19K3yP6xFl2P82eVn0i3Iw0dQsX7scN2bmDO3V2vSW/PCGQruBOMKs0myeGrqvKzVVjDuMAn9/ptrXMn5xEYaXNU3koG+5rRkU9kowQK+GlIuA8OF2FfVy5e4ichR5h+kczWF3zsw3nMP/JCaQPenlkQTssXbdvOllwhRSIu/LFWV0O1T2t/xxzvgTQYYdUsxXHEmlysELwu3YAahpeaZfCDsPKre4WLqWyLO8LXse5HsJapVsKKCmnkUjvSgpsM8CjC2hZzXpRG8mdptEoppvO/wbfAAzPJhPFX0TLqCSTdSxmwFkyBRfdmE6xgLUDM+mbbxf70vScT3FdHe7Sr9hg7hnvHAfUHOM+w9VU/iUGTGihNWNLqXiWF4yX+DtffEqSctrigC75/BC0iMCQpbk4ERBd9INtaw6BlUSfX3xeHmtIuexigSbD/lesQlUwlsdqkcekZ4b+jlTy3rkwRmd4faN3luf2XZ5VGxDvL1I20TkXaEIu2WcRNV8f3VZvY3VWXt9VYRrW2TDzYpGt62qF7ZunCBe95cNCckgxIwo/67ok0qAOnZjWjZDaijkAIXJ5jgMjut+l6cE+8RNeWkUi7XjIODY+CYoXy/2N1oVHWRjsods/Od4SYoB8VoZtYs5mTb2TJSkCnFJx9FojlSDDRvFoap4E2QEBYHCZHnPs6PohgIi16XmVJv611cZsatKV33jcVVEXNEULuugZTvbCbc8eGAcD26yOGNF1TjoZLeZz3Z9TsTmXKtscPY6R7NOoptGbslliMzrpf3ItC6NvjXozHuvRdfXWflYzs6Ln0H16KyfIFDX6qrj/yp/FqxRYLLLZs/U9uyo6S3YNHTOUGvHJLqjmauaV/AZp6XnTA1FVGCAfPIOYIo0n7xW6Zs+j9JQMqJOc/50f84KCht3SC6Bq+6M8PPsEZUn7lxQcBPyxxzEHMOmO5kdAQg0bdLi/asTI4uk
+ Y9wqWSg5
+ aIDiO4oocK7TLSynfIelc1RhoDODs5OmtfB4S2LBb2OIqfmhabJYxQDRpj3fQmPWQ/W6b+hKUkmC59GmUdSkTi4mf9JupSHOw2AnY9FNbXwq7yKqUijJ5bUckCn4Uh1j2OKGSGOdfqGQ9vttL1UuYGUHDdnb0FOMRQEFJSRJ4vnd8t2jrfSN1JyBSSd5ZqeBLlx8f6Gilin0zMXYKyLqsdHKSMTFlyIAe04TYANrTw1YjP7hWMgGY3cu42/QwFU1LG5HQ0ZYPeVB2V/jQs0mYVw354KMnS2l1BzBsO4+XdlAJ444mGHDA+9NVK5rsdbZMUech64yLmT7feJMu4ED+fMnjprwJOi6Y46WiUqslxtJEmc6meU2w7C13a7s56k2KnFsKpT+lh08amqm2IbtW++AzPM80nKojnek59MTBux2VxlHfjCT242kq8gb/kWhe5qKLwTvZhJ/pBoYLedi7n5/+/t62z4pinDGWyA9pF/Nm9UIripgZy3NDUrqDGxIL50Ajom6qc0Bk02FS/WWWZphWUZwKgWmOhjwGnYqbjZSjRhCxIWKNYLals6gU6xlv0rYh
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,76 +115,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> > safely mutate process-wide filesystem state in place before spawning a
-> > child into a target namespace set.
-> > 
-> > Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> > whose root mount has been installed. Transition the run from
-> > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> > process so it becomes PID 1, serialize concurrent entrants on waitq
-> > until bootstrap resolves, and admit subsequent callers into the running
-> > PID namespace until teardown begins.
-> > 
-> > Derive child credentials from current, require CAP_SYS_ADMIN and
-> > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> > namespace, preserve caller umask, reset dumpability when exec_state
-> > originates outside the target user namespace, commit time namespace vvar
-> > mappings after copy_process() succeeds, and look up the live mount
-> > namespace root. Call security_namespace_use() for each namespace of
-> > the run that current is not a member of. Restrict companion flags to
-> > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
-> > 
-> > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> > teardown scan between PID allocation and publication can miss the
-> > child. For forks that cross into a different PID namespace, also
-> > check the ancestors because the caller may not be visible to the scan.
-> > For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> > teardown as before. Reuse the ancestor check in runfd.
-> > 
-> > Co-developed-by: David Howells <dhowells@redhat.com>
-> > Signed-off-by: David Howells <dhowells@redhat.com>
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> My current standing with clone3() is that it depends:
-> 
-> 1. If a container is a task_struct with extra jingles attached, clone3()
->    is actually by force majeure way to go. In the case runfd(), there
->    is nothing but task_struct's. Some of them are pinned with runs
->    but they are still task_structs.
-> 2. If a container is an object that is not a transmutation of a
->    task_struct i.e. but instead a parallel entity, using clone3()
->    is by force majeure forbidden. Then it absolutely makes sense
->    to have something PIDNS_EMPTY.
-> 
-> What is quite interesting neutral observation about Cells and runfd()
-> and somehow intriguing is that they are completely disjoint. I.e.  you
-> can have both features in the same kernel image without them fighting
-> with each other (tested with few minor tweaks). It's just fascinating
-> how you can end up from so completely different angles to two different
-> features aiming the similar goals with no much at all intersection.
-> 
-> Considering just how complex both are, I just think what are the odds
-> of this happening but that's how it is. There goes my lottery...
-> Anyway, for what it is worth you could have them as independent
-> defence layers too.
-> 
-> That proves at least the claim I originally had i.e., that I'm not
-> doing the same thing as Cells BUT without weighting over another.
-> This is actually really favoring property for both patch sets.
-> 
-> I.e., just formally speaking, I've not formally stepped over anyone's
-> toes ;-) I've done zero lines of code of that. Weird.
+The vma_flags_t helpers are intended to generate the same code as the
+vm_flags_t bitwise operations they replace, that is, operations on
+compile-time constant flags should result in constants in the generated
+code.
 
-And for this reason I can also say that I'm eagerly waiting for new
-Cells series and can help on making it better because these are not
-formally competing features.
+Andrii reported [0] that GCC does not do this for mk_vma_flags(), instead
+constructing the flags on the stack at runtime. clang does the same in some
+cases.
 
-It's benefical to pursue these orthogonal ideas further.
+Patch 1 fixes this, and patch 2 does the same for every other VMA flag
+helper found to have the same problem, also ensuring that they fold should
+vma_flags_t ever grow beyond a single system word.
 
-Br, Jarkko
+Patch 1 has a Fixes tag but intentionally no Cc: stable - the generated
+code is larger and slower than intended but is correct, and there is no
+measured user-visible impact, so this does not meet the bar for stable.
+
+With the series applied:
+
+            | Folds, 1 word | Folds, 2 words | Full build  |      | Boot +
+            | -O2  -Os  DBG | -O2  -Os  DBG  | def  allmod | Size | tests
+============+===============+================+=============+======+========
+x86-64      |  Y    Y    Y  |  Y    Y    Y   |  Y     Y    |  Y   |    Y
+arm64       |  Y    Y    Y  |  Y    Y    Y   |  Y     d    |  Y   |    -
+riscv64     |  Y    Y    Y  |  b    b    b   |  e     -    |  -   |    -
+ppc64le     |  Y    Y    Y  |  Y    Y    Y   |  -     -    |  -   |    -
+s390x       |  Y    Y    Y  |  c    c    c   |  -     -    |  -   |    -
+loongarch64 |  a    Y    a  |  b    b    b   |  -     -    |  -   |    -
+i386        |  Y    -    -  |  Y    -    -   |  Y     -    |  -   |    -
+
+Y = folds / builds clean / tests pass with every compiler tested
+    (GCC >= 11 and clang 23)
+- = not tested
+a = folds, but GCC 15.3 leaves a dead stack store in one case
+b = folds only where inlined into the user
+c = folds, but GCC 13.5 leaves an unused stack frame in some cases
+d = build error in myri10ge only, which also occurs without this series
+e = builds clean, but only nommu_virt_defconfig was built
+
+See patch 2 for details of each.
+
+An x86-64 defconfig vmlinux shrinks by around 5 KB with GCC 16.2 and 8 KB
+with GCC 11.5, with clang and arm64 changing by less than 500 bytes.
+
+[0]: https://lore.kernel.org/all/CAEf4BzaZCcCUi4Gb7euH=cB1Oqy06hiw7nF5L72VA0fh_HUjHQ@mail.gmail.com/
+
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+---
+Lorenzo Stoakes (ARM) (2):
+      mm/vma: fix mk_vma_flags() failing to constant-fold
+      mm/vma: ensure constant-folding of VMA flag operations
+
+ include/linux/mm.h                | 107 ++++++++++++++++++++++++++------------
+ include/linux/mm_types.h          |  13 ++++-
+ include/linux/userfaultfd_k.h     |  24 ++++-----
+ mm/vma.h                          |   2 +-
+ tools/testing/vma/include/dup.h   |  98 ++++++++++++++++++++++++----------
+ tools/testing/vma/include/stubs.h |   3 ++
+ 6 files changed, 173 insertions(+), 74 deletions(-)
+---
+base-commit: f29bc496032191a1ba7a827124014d40ec2eb8bc
+change-id: 20261207-fix-gcc-vma-flags-folding-5c7ce8b075ff
+
+Cheers,
+-- 
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
 
