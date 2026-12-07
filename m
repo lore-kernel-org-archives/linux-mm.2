@@ -1,141 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54EC8606A332
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 02:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 191B7606A335
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 02:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Wh/m23U/
+	dkim=pass (1024-bit key, unprotected) header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=BjoN9q9/
 Received: by kanga.kvack.org (Postfix)
-	id 5C2DC6B00EF; Sun,  6 Dec 2026 21:58:15 -0500 (EST)
+	id 1F3496B05B0; Sun,  6 Dec 2026 21:58:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 54C3C6B05B1; Sun,  6 Dec 2026 21:58:15 -0500 (EST)
+	id 1A4256B05B1; Sun,  6 Dec 2026 21:58:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 413866B05B2; Sun,  6 Dec 2026 21:58:15 -0500 (EST)
+	id 093076B05B2; Sun,  6 Dec 2026 21:58:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0F8036B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:58:15 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7C000408F0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:58:14 +0000 (UTC)
-X-FDA: 85515678108.30.2A2AE7D
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 84EAC1A0009
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:58:12 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b="Wh/m23U/";
-	spf=pass (imf19.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.54 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 76F1F6B05B0
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 21:58:34 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id E59AF1407E5
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:58:33 +0000 (UTC)
+X-FDA: 85515678906.12.CA28D73
+Received: from s1-ba86.socketlabs.email-od.com (s1-ba86.socketlabs.email-od.com [142.0.186.134])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 347C4C0007
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:58:32 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=email-od.com header.s=dkim header.b="BjoN9q9/";
+	spf=pass (imf22.hostedemail.com: domain of 4504.82.3d7e8000140a459.3d748608a2c8fdadb2c1227ca39885e5@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.3d7e8000140a459.3d748608a2c8fdadb2c1227ca39885e5@email-od.com;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796612292;
-	b=1mDql0VM9Wz2KqZAVkzwlQVTHHT45AQcePQ2MLjnLoUDMoEhGWNSHTBeUqIEgpFvoOQhMG
-	1jU9kxfLjl51h718Bi11HeW/aycFX1dcIRfFU+emUpMZW+fl9rP977aJsv2lDnY/fIhQpC
-	3DTOEY4bDOOkcl9OZqqgx7nybOAj6uk=
+	t=1796612312;
+	b=rIghCcELkGJnVpVnN14aWFvTMhBuAhZgmwFzxff7YIBtut0+t/ErYWY7j53XZwhUXd2XXn
+	O15un8NY4eMQftT4RNjqHaJalOzjWMM4J+0LYPr3Endp+1Lqqne0EoHzwiN6XLaqax9SeZ
+	UHGaE/SjVVtkg2+grV+ZkR0+5TXMd5k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796612292;
+	s=arc-20220608; t=1796612312;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9tNyrEgyfvaOEfS1Db7PU6E0LQtz/oa0I8Ok+0LS6C8=;
-	b=cv1JNLwi4uts8/B1jZZlbO7gfYmngOtH4O/x4zL2TN/oQwF2ARHqqM/N6yaxBr+Bf32v5Q
-	dJse9HiADpqziHtdCg2oY7Vgf7rB9ybtP+TkP/GQL2zHppYztYgevh7EJ6Ke31SYd7fSvo
-	UIXyDqzlx47qz+SCW/FrMFWI7bvxwKY=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=Rp3+uSXmwi0EzMk9YV2JarnlJ83AD/2cki43I3TqvxM=;
+	b=rD8yrhmYsq4yFpJZqSd0cM2uKsgKqkNH9hEIcUVnb0TrGWCQipPPSPg58NHBHBtcEUZHuB
+	ecapjqZFta+MskBfuydLntKrvDII4bYLMy4j/mMEQ4Hk8foMmUyUnfqePlo319c7epGZ3T
+	GGmeaixZ8qbtFMdSXAK7Y/Ir01aMSLM=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b="Wh/m23U/";
-	spf=pass (imf19.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.54 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b546061d58so6536565c88.1
-        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 18:58:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796612291; x=1797217091; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9tNyrEgyfvaOEfS1Db7PU6E0LQtz/oa0I8Ok+0LS6C8=;
-        b=Wh/m23U/d+wQLLuwkfhotGvtnKi0Iw0fPU7llMkh6yXDAFqrOJW+2FMVaDZ+v4QZbm
-         p7avgWTyPT3ags9Jyyq95Tfq6X9qDU7xj2vsClGdSo1Fmweak5rCZVEfTrdT24QNfnHj
-         qpy/Y+X6qaf+VNdHfRd1Sj0s0FC8m8goreUpE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612291; x=1797217091;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9tNyrEgyfvaOEfS1Db7PU6E0LQtz/oa0I8Ok+0LS6C8=;
-        b=XZCAMYv/Bav2xb1Y1fz/xFNUXtC31ZEmHwyzdphuIYlLPcFWYUVJT304qq5vr9Oo/t
-         iPc+sS39TpgVMLE6rmy/yQ7qGB0zywI5AWlhvj6Xg8rqdWE/tX3pJaf9lbutSL+2cAaP
-         HmUeArp83AhUBgknslQ/iDnPnfuPHL6A/pIF7Cv9CBQ0IH6iZZiRcU/P6U7k187JNlLn
-         nZryMWXiJfRrGtZWvhHazXqpgwo9BWucI2oYJbAURim9tyMVbrkRo4laWDS/id0j++/P
-         2oePqzVja+KwCQxm04AqxEs1K7aTaxjO1oIjV613Dc3SctXZEBmgo36IPNiKVct0xeCR
-         KVrA==
-X-Forwarded-Encrypted: i=1; AL+hErErh466YeS8s/dhCEyEkOJkF3Cvnn/Zy5yrf1GA0jmY3tZdgsWVq9YRzAf35oZaC17uZ4vXLzr9Hg==@kvack.org
-X-Gm-Message-State: APuU4Z+ZKeM9DQNcirnjbgZlksV/oHo3/byMZmMyTxr3oTWw8u3/0qBj
-	Li1oVCKvG2+eOM1YiHkhXM5y9tHeAgq/1KMlOwyfl+kf+ymExeNcZBPsLm38CYjabQ==
-X-Gm-Gg: AZFdTZeuxGuTNlxoDdwtMfRB7DsbEWJKkJZQm76alMSio3Ezk609e2UoH2K3C0w4PEk
-	sAb4npVt+60A3uUdak28rmPKqSzQqkOhxg3DpFDIQ+WAVcFyNAQyT+v8Vy+RW7Y4I+DjwvSZoKS
-	ddu3HjR/wyFnL+iwxzXpHIYKo/Nyc6PeepHFEAOXzMJ1DqaFzoaFOP9fq0CBDqCbw1phqpW+uOF
-	zrasAQYtxrR34zON6uf4XkIlvF7YMwrcsQ+YfL9kHrC1qS+idouGeLcp1RpldtnEQW0ebXvN6Tq
-	G76u00rk/fSbvQJDkRtkE0QbjswV00iQt4k7XXyyDLwD3s+iKjH/A0VEcvL4nldL+6yYlJ19s4S
-	wHakzbY+sE96CWtUGmwL9njt7uYbvvDLZdD97JMvh/bCbWELB8jscDhNadawvg4CL7w7zn0TYPv
-	z5CgSdqyBHzaLai+9Z65Wk0hNBu3/kBGiXAxs0j/OTr/tE3OoTxFfjCAuMmREkbs0vXGm43JzVN
-	tR05VUyqlpqNtABdNamCKuPlkk9PtFWyx/XQxPlCexOhYy6Mn1jecPQD4z8QgqiIXJCJND6KpeS
-	YJwpCsxbARSg+X5NbcwsXB1i0xs8bAHzkUNh+EDLkLnk0S8YYTtfFkIqvK6yGNkuZMva
-X-Received: by 2002:a05:701b:270d:b0:1b5:32d7:7d73 with SMTP id a92af1059eb24-1b5d710bb33mr9853377c88.30.1796612291287;
-        Sun, 06 Dec 2026 18:58:11 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm34601597c88.0.2026.12.06.18.58.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:58:10 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:58:01 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
-	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, linux-alpha@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
-	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
-	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
-	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
- search speedup
-Message-ID: <axYgcgKnVdGxkv2M@google.com>
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
- <20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
+	imf22.hostedemail.com;
+	dkim=pass header.d=email-od.com header.s=dkim header.b="BjoN9q9/";
+	spf=pass (imf22.hostedemail.com: domain of 4504.82.3d7e8000140a459.3d748608a2c8fdadb2c1227ca39885e5@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.3d7e8000140a459.3d748608a2c8fdadb2c1227ca39885e5@email-od.com;
+	dmarc=none
+DKIM-Signature: v=1; a=rsa-sha256; d=email-od.com;i=@email-od.com;s=dkim;
+	c=relaxed/relaxed; q=dns/txt; t=1796612312; x=1799204312;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:x-thread-info:subject:to:from:cc:reply-to;
+	bh=Rp3+uSXmwi0EzMk9YV2JarnlJ83AD/2cki43I3TqvxM=;
+	b=BjoN9q9/mVtEq0IocXWcI+nVzDNsBU8XxajCsgKt9hpsP2yKPMp+2NSuReusqX+JBjFtsD+k3P9842mPjh8xBuUNQEbqyHxy8umT5vM+NI4GIMOm3gNBvl0dA0vGbfieAB9XDQRmopQKjWzBCrQZ0QzTr4B3WRkxwNNHY8uqjIQ=
+X-Thread-Info: NDUwNC4xMi4zZDdlODAwMDE0MGE0NTkubGludXgtbW09a3ZhY2sub3Jn
+x-xsSpam: eyJTY29yZSI6MCwiRGV0YWlscyI6bnVsbH0=
+Received: from LenovoSlim7ProX-1.. (unknown [67.149.241.172])
+	by nalramli.com (Postfix) with ESMTPSA id 224CE2CE00BE;
+	Sun,  6 Dec 2026 21:58:30 -0500 (EST)
+From: "Nabil S. Alramli" <dev@nalramli.com>
+To: mingo@redhat.com,
+	peterz@infradead.org,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	david@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	kees@kernel.org,
+	akpm@linux-foundation.org,
+	acme@kernel.org,
+	namhyung@kernel.org,
+	mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	irogers@google.com,
+	adrian.hunter@intel.com,
+	james.clark@linaro.org,
+	shuah@kernel.org,
+	oleg@redhat.com,
+	elver@google.com,
+	brauner@kernel.org,
+	tglx@kernel.org,
+	dev@nalramli.com
+Cc: linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN / POSIX_FADV_UNPIN
+Date: Sun,  6 Dec 2026 21:58:24 -0500
+Message-ID: <20261207025825.1253994-1-dev@nalramli.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
-X-Stat-Signature: 3e8cz4qapxt48wn8bz935patfknu9n6a
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 347C4C0007
 X-Rspam-User:
-X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 84EAC1A0009
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796612292-366311
-X-HE-Meta: U2FsdGVkX1/2DB8iUlFRnYztQ9/SUsAjgxCWKc10CoSUQMxoQYl2n3lFq5AMp1E4UUt2FopaBV1b2Y/0zX6nJv245vHjhaj1d0PQrC26gLSyHsE5cX1XEtwBabjkDKl8xpZmjTvfg8eTprffs9epi2J69KMncUdbnvzLjSiu0nWm/psJiFi4/jqva+zOO1t7dzNcP/dcUuS5Chf+Ps4sYyh+3DJVaNoq63MBr7sIhBxRycHcvgfZGVsQuDOlUpvvddSlP4VumlVXYSsVXjT3s0HA7pxVisVim+HCtCEWjGcYrcYA4r5WQlTVpyWhLH6FGkedzcJQbumZaswk1MoTjUpIQ3mlU2z2rdpr0G+LYNZuJMHPZerZNuoRt1jgedIgQpjbXLh7MeAzVstWhvK4OVz/FeU1rF0qpRD6VSD52R+vL+YqVJpCUVdaymQFLsqn6qTw0T20kqDF325SnHIDyXGXLdnnlpHMqcsiuj158XdpIOGXUvGOJdRb8kT+266AryW9OvraVns44SvCjsxATtNrbKCr2dfhvNTL35mL2qMxMzEvfRljxNcWyZjJW/Ebr5aA5shbKwU0BUa4Cddv5l68I50plqedAu9pgm0P93U99sLJU2VK0PruKcQMDNNPbIO8/0LUJNoepknhzoBZm7YAVNiX2sSMDSuvglfNzVLALM6/suTrkb0iB+qCpR2PROe2tas95GH/gsvvstu+UIsIUn0SJvzTQv6sA4F4jB1al59FAldExsQLIAE/k7vfKssptEy6CuFxM9BsMQxgOsknD0PplRi9K5YshW/Eh89sZ0ymkxJl8OQ7EzLfazZndYpeo2uilRYZqpZ7cH5t3GJe3GY3gLdD+GdovmGG/ABXNfWbqjDFs/x2f2zXcs+Az+++RgAWhVqBJTSUCYWGKQzHveG8S9ftMFLmQRcdZT7j4qFyJXZamoVe0BYMjW98RtRGRvkxmxIOTBAcaNk
- em993X/I
- G1faEiJDL7oNDmbjNi4lq4RyrMgzb7VQfV8yQBPO67TehFB2osNgKkV+Nr6kw+Yz+/N2iS51BCFt8qI0jzJxzaw68CrnQgdO2yTnrisJKnHUAgLZE3hdsQCUKRQZoxXjf/VHYWGpw/nL56XHKtpO4gIEovnUV9zfCz0gL4v/fOhxgrIB8hkaJ0CuYOfxwHyC1Axrp5OTuS8k+MLDK/j3LnJnklPDujRxVtC4e9tZC6PUyQiHOYTJATezMW3SQnsNESwWdKxAD0+9JQsES3+HBYjNNN0Z0JymjNzIYB6uSJn3LL68KKQ9rEnVJEN84gioYOyTJe/Db7SOH/N8pyLerODHnF4+iIuS7JaSaWA86Ejx4EVy0g76W651JHwGtp2f3YcIbjAj/TPDqMRocSbGzcZhSbQivTfAk3iADW4L7Fe0iPTwRqZGVGSndYPXM5ZxvOnfCSbTk3TbVmxTjO4vrkhAgAWCE+Qk0gWgUJLoZYPcABnd/d+ZWhoByoTWLYVdiPMrAqck/Nr/P4y/3VNrWdV6LIppduMVjwiiBak0Vu15sFV3tySvx3Gl65J9W8hVYTai32ebEZ14MbhrdIZfVihLWLquunsMB44d4OXvvwvdh6jMa2paKYizKrBXIWyD9BVCYQku+jzDHWCw0CZA1OGPOUZSN1zl0Vjaw9p2J22Hl7js=
+X-Stat-Signature: ydu4c6jkhueyuyj6s8b3o347rwmt7oee
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796612312-380551
+X-HE-Meta: U2FsdGVkX18Dr0fapi3IUvCFyhfGF/+dLX9Gfez0Vyv3cTO/dlWcpY/nPXWh7QSKBETQyZl/NNCb5CbBRiK+FePR06uALD0ICzY190AozRJrjswe5NnLxpQtM/woe5ZreHgGuvldtUO06KNwnxEpD/5CuQoureyJAtoMbHXDPJxDTxMasnsjzAse+CGhDSa2LyqIZ4/YSK4gQIfky3eJd+9jSbYkg7dSEaDcQW41W51Yd3uNJ54vnWeHbetLSuEsMSH1xWN25tJGwStpIcocGTegnp82TEI+5mZ9jRlXD8GJXV7uD/TbwkLSw4lmbK1vy25tdQg939qWY1z+HCaeBfSfMlVSsh0V6QGkvtNApIHy6P1wnYoiPlLnPY22Q0TmKMfB9B2dsqeZj6DDO3bN26q9GyPqhMqc5zjakqTUaM6XYdnsYCuSkmJu2vsEJi8dZH34UqqK+gVFGffGjNYRc/X9eyCcCXu21hPN4DmNiiyiCszNY4OXMLJ8HJO3ZQ+94MfbUOWKb73bZItIMn1IwCQFnerP5a0hFbgYw66sMLFs5DbUgSSM57hPtFLiN9N+SsKLeKNtwoVrlMxBcS45JNALyVreaiVY1v8znCAE/eaUABGW2I67ofECLfvmNSU3x8aJTcUbe8rPYUsnY9T+h5meZPh26gZWJDQlpEJk+yHd/LealDb1q/hSOx0WjnnpvFKMjmgLK+SCuv0Gbyovy9If9nQoUkHFXUFZnRLU1dZOpx5v72ww1LFICJa43FN7mUOttrpp+AMKts1HLCVYtk1YFI3lFM/VMOHgiaEv8jZ5uGrpry8zN0iAxfViBSQoGN8uYsC1Ft2UynL5ozMOv9izsqAeC9nd7CJkLzbDAUgc0vbgcfX1HBFLmNZv0FM95e+FX/YIElKL/D0mUMWap6Bw1QRXjm+nYDtgDXiIucnxlEyOwYv5krxAjciNZrxexJaSq7+MJrwVLlnpxhY
+ BiaK7TZl
+ hMdiURRcU2veVbS3FexJ5JzoKouDlx55WAxCRptHnZNGhLBVtZQORLIZKjIO/HxZCPrLMJ7BgNQnDWiyp/Swn9TkBgBqD07R2ZoE5Xl7HlZEx7c6a94BSVR0nHMwTaky9B87faaei/MJViDLQY8bpTFydgMieTdgSCI3HQ4T65LUYFKNdX7IeMTqP/YyFtrBa1f8YlZxASE0GDj5WD6W7BkQ8zcPRmrRfYCzYKI87moMbnwYHAf53D8vbtc03aiWz6qx3T8LPeFgNk8kyzQd7M8aJ+fuSZTxdKE43sfcueDjki8kyLoo16QqoY9Y/jPf0MNr5xe2Q8C3wRMFnyQVrU0q8Vpl9wGmvX1v3m32l7lhDUSMLH4Bkgq7gDrb9tIOpQbYwmiQi4q24bHt1BOa56yosVxjLZYBX5Jc+E7gH5+UJ1+A/G/wlpjUxwpErwcb2kfJPAw4GdC6dnibKgAETEx1VqxvOCJW7zpfNrC9v2uuPK+ZxRnw7c+Foo50oM81QCs8UeZJRm738zKFoloyRo5tW3M4XL0X3Q0WvaG9Zaywm/Xe4kF/gSQFsrgNskRMZ0APhJ+jFH9O9Lsg/DYX179eB98uLnMYOLh7rveCnysCPsuLWHZU3TmAS0zGHYJZAzgQncqlNKhEoKOqP+HZVyB8uskxWS+rCRl8j
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,26 +118,107 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On (26/12/02 18:33), Michal Wilczynski wrote:
-> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
-> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
-> than x86_64 has general-purpose registers, and tests for an external
-> dictionary on every candidate, even when none is loaded. On the 4K
-> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
-> replaces.
-> 
-> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
-> up the hash chain search without a dictionary": input without a
-> dictionary gets its own copy of the search, without the external
-> dictionary branch, which checks the maximum match length on pointers
-> it already holds. Output is unchanged.
-> 
-> The pull request is not merged yet. If upstream changes it, this patch
-> follows; once a release has it, the next re-sync replaces this patch.
-> Note the change in lz4_deps.h's description of upstream/.
-> 
-> Link: https://github.com/lz4/lz4/pull/2216
+Hello mm / fs / fadvise experts,
 
-Worth noting that this and next PRs are not merged upstream yet,
-as far as I can tell.  Do we want to wait until they are merged?
+This is a request for comment on a patch that adds two new advices for
+fadvise to allow a userspace application to pin certain pages in the cach=
+e.
+
+Under memory pressure, the page cache becomes a bottleneck and pages
+constantly churn, leading to a major reduction in its benefits. Certain
+userspace applications may have some intelligence regarding what pages ar=
+e
+important, and can help influence the decisions that the kernel makes to
+improve performance in such a scenario.
+
+For those situations, I would like to introduce two new advices to be use=
+d
+with fadvise. With POSIX_FADV_PIN a userspace application can tell the
+kernel to permanently keep certain pages in the cache, thus avoiding chur=
+n
+on those specific pages. This is achieved by incrementing the refcount of
+their associated folios. When the application is finished, it will use
+POSIX_FADV_UNPIN to decrement the refcount and release the folios. A reco=
+rd
+of pinned pages is kept in struct task_struct so if a process is killed
+before it unpinned the pages, they will be cleaned up automatically.
+
+I included a sleftest to verify the perfromance advantage. The test creat=
+es
+two sets of files, pins the pages for one set, and leaves the other set
+untouched, then performs IO operations continuously on the two sets for a
+period of time, and compares the number of operations between the two set=
+s.
+
+I executed the test in a qemu virtual machine running this kernel patch
+with 1GB of memory, launched as below for example:
+
+```
+$ qemu-system-x86_64 \
+  -m 1024 \
+  -cpu host \
+  ...
+```
+
+In the VM, we can run the test as follows, and normally, the difference
+between the two sets will be minimal:
+
+```
+$ ./fadvise_pin \
+  --num-threads ${NUM_CPUS} \
+  --io-buffer-size $((4*1024*128)) \
+  --timeout_s 10 \
+  --writer-init-disable \
+  --writer-disable \
+  --consume $(( (1024 - 256 - ${NUM_CPUS}*2*4) * 1024*1024 ))
+
+...
+ INFO 2026-12-07 01:46:43.272    fadvise_pin.c:961  - regular  \
+   writer_ops=3D           0 reader_ops=3D     5630393=20
+ INFO 2026-12-07 01:46:43.272    fadvise_pin.c:963  - fadv     \
+   writer_ops=3D           0 reader_ops=3D     5667498=20
+```
+
+However, once we introduce memory pressure, by using a larger buffer size
+for example, then we will find that the pinned set significantly
+outperforms the non-pinned set:
+
+
+```
+$ ./fadvise_pin \
+  --num-threads ${NUM_CPUS} \
+  --io-buffer-size $((4*1024*128)) \
+  --timeout_s 10 \
+  --writer-init-disable \
+  --writer-disable \
+  --consume $(( (1024 - 256 - ${NUM_CPUS}*2*4) * 1024*1024 ))
+
+...
+ INFO 2026-12-07 01:48:44.759    fadvise_pin.c:961  - regular  \
+   writer_ops=3D           0 reader_ops=3D     1447001=20
+ INFO 2026-12-07 01:48:44.759    fadvise_pin.c:963  - fadv     \
+   writer_ops=3D           0 reader_ops=3D     3283220=20
+```
+
+Is this a valid approach in your opinion? and if it is, what would it tak=
+e
+to have it incorporated into the main branch?
+
+Nabil S. Alramli (1):
+  mm, fs: Implement page cache pinning in fadvise
+
+ include/linux/sched.h                         |   9 +
+ include/linux/sched/task.h                    |   5 +
+ include/uapi/linux/fadvise.h                  |   3 +
+ kernel/fork.c                                 |  69 ++
+ mm/fadvise.c                                  |  54 +
+ .../trace/beauty/include/uapi/linux/fadvise.h |   3 +
+ tools/testing/selftests/mm/Makefile           |   1 +
+ tools/testing/selftests/mm/fadvise_pin.c      | 967 ++++++++++++++++++
+ 8 files changed, 1111 insertions(+)
+ create mode 100644 tools/testing/selftests/mm/fadvise_pin.c
+
+--=20
+2.43.0
+
 
