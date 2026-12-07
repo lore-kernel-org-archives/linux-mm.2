@@ -1,121 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 152AE606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 06:54:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52187606A332
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 07:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWwP483g
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DsYtNeoO
 Received: by kanga.kvack.org (Postfix)
-	id 11DE16B05B1; Mon,  7 Dec 2026 01:54:36 -0500 (EST)
+	id 5DADD6B00EF; Mon,  7 Dec 2026 02:13:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0CE686B05B2; Mon,  7 Dec 2026 01:54:36 -0500 (EST)
+	id 58BF66B05B0; Mon,  7 Dec 2026 02:13:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F008D6B05B3; Mon,  7 Dec 2026 01:54:35 -0500 (EST)
+	id 4A2CC6B05B1; Mon,  7 Dec 2026 02:13:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BD5076B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:54:35 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 533AF808C9
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:54:35 +0000 (UTC)
-X-FDA: 85516273710.05.01742BF
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 8EF2F120005
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:54:33 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eWwP483g;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E29136B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 02:13:47 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 72E601C3AF9
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:13:47 +0000 (UTC)
+X-FDA: 85516322094.21.32AE9A9
+Received: from mta1.migadu.com (out-162.mta1.migadu.com [95.215.58.162])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 568C1C0003
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:13:45 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=DsYtNeoO;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf22.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.162 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796626473;
-	b=AHo3hQIcG5JfObi6fFghXuvLC+1uHgUNG2y+Tu8izWEBNDzdyozSOaA3piWgeje0oK6d0I
-	LdiJhizI7y+lhzyOle/GUr3J1AR1xbqmm3Oa+91ZkHAEzYqLx7Vb2YsX5zljOLrNKlfGx3
-	XyvRo9nx5gsnlva6K8bLWt1KWireY84=
+	t=1796627625;
+	b=DTIzt/xaKyeT4Uadrm8x2e1A3WJ2qPnnFohJKf2h4T2RaeP2qNThIQ0A5QMwzGi+OzM1F0
+	yczx/R0y+wROYZLH7aMg3eCGDdL8FAsCOLfBxiNrH2YoTJoxzbxWCWBO/qdiIgq4IQ7zdQ
+	+Vl3is5M4I12c220QGszbhhdIpFZL+U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796626473;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ogPuCVqa+yP5LNqSC5JOTP4/RhZsJDtM72wNpjkmZMc=;
-	b=QPKqjtlwRdA75B59lOOri3gFblnmUvDdf47hGPmRt6rz07VdPEK01+JDTcwJs2u9tWFrwa
-	a01LzjSNXHnRxEsltDVi4q5exjQMbWQX2Bcs0NhyXEkLLMRisgV8Cawr2GrpsC1VwqmPXS
-	6KClp6E2qXXhrYnVsCrhdUPi8z79KHM=
+	s=arc-20220608; t=1796627625;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=zc4qZFUfKtVmOLM+mCn1M0esvXs7n7OV1zNiohbaKWE=;
+	b=u9JiwSF0OBbeIjfhtS9oxarPNoOYPN9jVw4KpDbl/S761rkw8PDm/BnKk1d3rROTpyaINp
+	+2VIJkDIIrQenJlnz+mPHAv7AMLhuDqVFbe5sL/7Sw5DF4XScmOT5u7A1MuThVjPfRBhqk
+	eZ2DC6Bb7SVDu8ju3LaQb8lS1CBUTYs=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eWwP483g;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E9D5942E8F;
-	Mon,  7 Dec 2026 06:54:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3CD1F0093B;
-	Mon,  7 Dec 2026 06:54:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796626471;
-	bh=ogPuCVqa+yP5LNqSC5JOTP4/RhZsJDtM72wNpjkmZMc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eWwP483ged101G/SCg4MFkIkh1ctV9Ksi1Iy0zyWzTQ51ey7L6+Dm4yozBB/XSASg
-	 1nDAR0qPVp5NQK4IvrrPbzohZGbtQM/ppF5oJ0pQ6Nk+Jri5uVb+0OQ4133dEFGvki
-	 Gygv8tHNr9uM5XsTYkBDBPqJODsQ7E9Qm1+au7BkybFnbjWyfFG2d08Np13pRFUIoc
-	 xAhMI04VrcyFCr35PCxZ5d7ew/nYU9AxIJWbU7CWh29YpKkrFaAbAKmzHIhNdlO63r
-	 aVA7Wjrqy9RGsBF9l8zda15xTBrd8Yqzfa5H60bG2oBKs924a67gaiExX1lG5VBOBt
-	 BudgVdFlnAozA==
-Message-ID: <sashiko-outbox-253427@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 07/29] mount: Support MOVE_MOUNT_CLONE with
- MOVE_MOUNT_T_MNTNS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-8-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-8-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 06:54:29 +0000
-X-Rspamd-Server: rspam11
+	imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=DsYtNeoO;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf22.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.162 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=azbUfNUaP16/Q30y4q5WLfh9bui8spff1/fRnVsLROY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796627623; v=1; x=1797232423;
+ b=DsYtNeoOhKjm3yyaYg+gjwnJjjFBK8z50T+8eXTgMYydW/jDXOxqzcPnKfS7Qbv1WTemI7/6
+ k6EShWL51pYkMhQk3woCv24VqWFEqRgMRptX/ABrVuYw9Ao7Xd5nTI55L3GbK1hElP6DAx5yZ/K
+ yXJblZ2aVE6KAKapKXCGhUt0=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 316164481207ab14;
+	Mon, 07 Dec 2026 07:13:43 +0000
+X-Mizu-Trace-ID: 316164481207ab14
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH] mm/mglru: prefetch the previous folio in scan_folios()
+Date: Mon,  7 Dec 2026 15:13:21 +0800
+Message-Id: <20261207071321.3788560-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: c16cr8dbxsjizj6oisnn1pbwukxac7hx
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8EF2F120005
-X-HE-Tag: 1796626473-386900
-X-HE-Meta: U2FsdGVkX1/DfuX36pCLKrw/Q5Sz+/5hyPXnfWNFx5csViB+rJDKUPRjKDc28+6j+emm3j7nGxuNMiQDUXpyAp9fSYgWnTCyHpDWSyt2R7LSsZeNKRf8YIoFr86SNwtQVa10QWaWXDEC5DD+txPbCIkedK4Fnvl0QeSoS6Dv8DFtoc1UdNvQPw/Ac2+Lgb8F8L5F3p6dLYh1vH4Rvdd9RK08bAPd849k+a/XJAu+RYGcu/iibPTJLEOdpYB4jLq9TZ5IhvQX9c/P+b83QxEMNberBLsgvHzX75hxjn1IaZivFCV9gTTEoLSeSAOGR7NVqeRTigkGcgux7FnFkC5FCymwzssteWy4U/ZN8tCxV4Xd7Ukwm7kbRvl9pprX1Ye5nBdS832/rrE0mzzfNqg97YL7q1ly2If83rQI9hKm/tGF1nf/RuTOtYrqT/AeYPBJQ0AdIjofkoUKyPGzvXYHzuG/EIov2yj5u0ixvZB/b/5t4q07NEP6ycscGwNHHkK/hD80gIS+EKhiXdf6JF5GXRUOOTIa3IR7rayAJX0QVeyaauDJ4N1hvvQovELDOgwJj5CNUeEBKNpes7CuHyfnevrfPvT48xvh5N1ap1Zvg91w3kM7CKEMM+5kGNQ90w9tDmRajLVgBhcMC9JZxxZ4tR1a23mor8ZkC9DR2nYZ6hoe9UJWGqXjBIq2NKwQSDAZAAch+1Z5b5i7Azln4C+cSV+0RtzgFmvt3Y9y25XM5jflr3W99Qvxr9zYT7TCLH1BCytY0YG41n4WfjsvxATd38AVpsRZ6NLf4J4pZBkLfbH4sftlYWhdJbAYP9dZq3Ui5qPkWKowq6CglaiVouTk0fjAIIDX3hxjJRVxZuwEaq22bIEjTe3qyRB2MUHY889XxPlA+8NdGIxA+3fb2IzrnlkKH6bpWyWemKo9E7kPYWYuimc/rCfIQBYiMeukox8MScWHhH3RhgfQxEQ+poa
- pDEHJyt8
- F4CjoWOBcK5NJ10sNEgKzfpqe7gHL2OvT6vN5TcLZCYEEvvTFpUiKxb7PqciZ9v8tBuqeE39qhHbG7pRh5K1gmvVQ5MpCWcBztB70wyOUgp0hWPt6pJPQ5HJFoojxqfa2NTvCg8xx5S5jTeJsu7eNUzgh4dEqLXKzM9n3NM8upIIJL57W4mdEe9Aue03CzkXrhSCZMfBq+powoYNJPyjoTqOGp6TBfAghLSrj3mvkJLdcuKP8z+IuDQu250ubF4UxFyMm67rlSv1XLZY1+9xrGC4g+ibUDl/2PpNjIncDacbL4oexccozvU6r9vGRq/V4rEwkwMJkp80tVvpZlnGppBiIbeDU2meHUPt4dtQDFoATJtawAW18CGoEBnZU/g7JJZgCistIxo28gLItFBhC24H9prYku3rZbyjSRbSzNafI0OW3iC7W2x15MMdZDr7v8pTyYSn+2hsh0fq6D5nZLdkCXIa7C3obiPzM1+edvjPX+Yubp+elgjvPOsVNLAShmyoN1tD5vpHs4ex0kebipxJ3OtFoZhWChACS+67yWOfgTW1AAqcqqKGkBJ48geJIKTRs0Bu5iMWsBX3PmltG9I9aWh6sMiuHibw/IzRIArLDN03ueSF9TupJLEk2UTCfscnQly2rRX5M7yPB8tfiWyk9DFvtjZef2Sq5jLduSC6P7huM5UyOie9p7pvWH5jOj5k8g8/OFKWlZFkqaLgYWgXlrF07OskEMo8MEb8FJGSx54R5iogB7qP4GMib/Vi9WEnCyAUlNQRoudUzoMRTB+NFqNSgUMMv0+eJuvbdr/FexM7K11HNKKvoxWQlXeAHtJUktDZOII37a/D5hMoupVS9ok6bKpjkdh4eGP7SPAkYZ4J0KGNmo63U+hBxzYTclH3E+htXkPnMNcRRddwXVT5QQ1AeA4V/WfG9yUEKXGdX/yzTw4+HugDruw==
+X-Rspamd-Queue-Id: 568C1C0003
+X-Stat-Signature: 5qjfutgmm91fr6yrbkqntqsagtrptd3p
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796627625-441495
+X-HE-Meta: U2FsdGVkX182eN9kmlUZiAyr4iI62M7DPKRbpKiz5ZDAzVC0H5Ah23tjNvVDL0hr4q60LQkHUSiyWzdsKNpUBbOP8cVLYXsUxgTr21EhSkdZNohl53YhMqe4OQMjWb0z7FEyeyQUhaGKcVlWHwAoTZlHIRdR2vPxGxu7e777y1YJGLtoQeiUuHjNLjXTgaFspLCvzLZIAzUaybI6ADPRdqW1XwBeBNhoj55euApgBu5+D42R0PAV6tfG1jtg8+UahGWbs//Isz3gkDR4owARA5Pq/TZNIAA0tFF+RlVaP8H5KKbKp1CUCl3cE845TSYu0jGrTENKgW2aSUOfW1n7hpRqMDvqlwASfVL6p1kHm6JYK4bfqlp+1I3joay7KiRq62xMVTKE2VGGcngupkcL2kQh5ZsOZ0nwJQ86wQVKBmbyNuEaIxgXZNAKhmyXWZj6WuaCTM6C9AKYJFd6F2lgwQh+HAYybIphGVIh4WWiK0j5BHyQP+52a0wyP1V5H2GwASL3VQ5QxqiQ4+NV6VNmxfUyngc8FqhM37tqc4rxTjK8CK+leE2Cg0y5GB15MSzyRTJKusjkUF8RpmXcXqgVjW/VJ4mqhegTOEtJBWC3JoYDXdy/QchiiqNme/usLH6CVrl/NV1vaoDWc4gNrhuZe2MMkqhWFpEKaTa9dsNdY96KLVpAtDozqAW7HV7WshYAECpWB4toeBhybu00k/p+MoA7mjINKuX8R7p3Zc1t0XND9sdfx2EGukVcpBR8urx12eh5rXVy7uqWDbE7Eeg2jNElN3XN34ouwvXzupOHaRcmPkexSQUmdlZAFmvpGEwqizJJ+m28UhhpQ0C/h1DgQAN2tkxnbENX/6ytV86pgTf4fX/Y5xpJiSsRKYrxP+sFnUAIilMP/w9C6PY+qL+nMb7jZmUuR+bvdP3H6CRIz/Sne+mFbBSyLGyWkk6Wgnb30bUjrItr34RetOcm/Md
+ MQLRB7xW
+ dZHfIrD3b6pPVqOW6z8wgcpr7v3ITKJlI7dzn+CpmIRtBAIQsyb8D31OsJN36OOFYLewwDWOxmdM674pJOFK9YWDa7zEkBFm7cRbNc3Hz/jdVPm7liyfGJZCux5WrK3l+ic+oUXUcWQ9rQX/igHELSud+NUuSIhpjRcOsht4Y8B3PPt25wuAt10B5coBE2xzSiA9BPyt/zcCN8dREqNQUdhmps0yTlLIsfk1RkZZrxNY/IshbOHVgQSlmuE0NeaCmf7eNALmZE25ZhPW5L9PexQLPL4ngSJTqVNxKIGjLo0y5EBe+N7Fe8vpYqcgcz11OFa7vvJ+h7XosUc90OeJWaC+2ZX2B/rrqMARdD/NeB5eSbRSUOG7qQoHdLu9bf4fPxkjro1Kz5QtLtqNvJyQ4ougZi+ZcOD/RT9Z9Co6v0cmY0GLHivN68nfILDQuuM2SKZ5n8JmC3vpEwCWkSakV5N7lfVQRLOnXrqxEstiV2E6bR7oZ7Q7qxEU7I6sOp7c7h5i9cwnyhLEW61VvTy/lxdNNmw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,129 +103,98 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] fs/namespace: late d_is_symlink() check after cloning in
-  do_move_mount()
-- [Medium] fs/namespace: speculative O(M) clone before rejections in
-  do_move_mount()
-- [Low] fs/namespace: undocumented self-mntns rejection for
-  MOVE_MOUNT_CLONE
---
+From: Ridong Chen <chenridong@xiaomi.com>
 
-commit 4ea154720072a1cd76b75a75bd697259ac77ed4c
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+isolate_lru_folios() and inc_min_seq() prefetch the next folio on the
+list while walking it, but scan_folios() does not. scan_folios() runs
+under the lruvec lock, so the cache miss on each folio's flags and lru
+fields is paid while the lock is held.
 
-mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
+Prefetch the next folio, like isolate_lru_folios() does. scan_folios()
+takes folios from the tail, so the next one is the previous entry on
+the list.
 
-This commit adds MOVE_MOUNT_CLONE for use with MOVE_MOUNT_T_MNTNS so
-move_mount() can recursively clone a path from the caller's mount
-namespace directly into a target mount namespace file descriptor.
+When many tasks reclaim from the same memcg, they serialize on the
+lruvec lock, so shortening the critical section also shortens the wait
+of the other reclaimers. That is why the gain grows with the number of
+threads.
 
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index ffc0f1cecfe72..352579cc16ff6 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
+Test: random 4K pread() on files 3x the memcg limit, one thread per CPU,
+all threads in one memcg, base and patched interleaved in one boot.
 
-[ ... ]
+On an arm64 tablet with 8 CPUs, reads per second per thread (5 rounds):
 
-> @@ -3846,6 +3844,38 @@ static int do_move_mount(const struct path *old_pa=
-th,
->  			if (m =3D=3D target_mnt_ns->root)
->  				return beneath ? -EINVAL : -EBUSY;
->  		}
-> +		if (flags & MNT_TREE_CLONE) {
-> +			unsigned int copy_flags;
-> +
-> +			if (!check_mnt(old) || old->mnt_ns =3D=3D target_mnt_ns ||
-> +			    (old->mnt.mnt_sb->s_flags & SB_NOUSER))
-> +				return -EINVAL;
+  threads    base     prefetch
+     1     180688      +1.5%
+     2     189663      +2.0%
+     4     181787      +3.2%
+     6     168018      +3.8%
+     8     146523      +6.1%
 
-[Severity: Low]
-Is rejecting old->mnt_ns =3D=3D target_mnt_ns intentional here?
+On x86 (i7-13700HX), 3 rounds:
 
-Because check_mnt(old) requires old->mnt_ns to be the caller's mount
-namespace, this fails with -EINVAL when to_dfd refers to the caller's own
-namespace.  Non-clone MOVE_MOUNT_T_MNTNS allows self-namespace attaches,
-and neither the commit message nor move_mount_mntns() documents this limit.
+1. Single thread, toplev:
 
-> +			src_user_ns =3D old->mnt_ns->user_ns;
-> +			if (!in_userns(target_mnt_ns->user_ns, src_user_ns))
-> +				copy_flags =3D CL_SLAVE | CL_COPY_UNBINDABLE |
-> +					     CL_LOCK_SOURCE;
-> +			else
-> +				copy_flags =3D CL_COPY_MNT_NS_FILE;
-> +			cloned =3D __do_loopback(old_path, true, copy_flags);
-> +			if (IS_ERR(cloned))
-> +				return PTR_ERR(cloned);
-> +			old =3D cloned;
-> +			if (d_is_symlink(old->mnt.mnt_root)) {
-> +				err =3D -EINVAL;
-> +				goto out_cloned;
-> +			}
+                  base    prefetch
+  Memory_Bound    37.0%   35.8%
+    DRAM_Bound    14.1%   13.6%
 
-[Severity: Medium]
-Can d_is_symlink(old_path->dentry) be checked before
-LOCK_MOUNT_MAYBE_BENEATH() instead of after cloning?
+The difference is within noise. perf stat shows the prefetch does cut
+misses, per 1000 reads:
 
-clone_mnt() sets cloned->mnt.mnt_root to old_path->dentry, so the symlink
-check does not depend on cloning.  When a caller passes a symlink source
-with a non-directory target, checking it here holds exclusive namespace_sem
-while cloning the tree, then tears it down with umount_tree().
+                      base      prefetch
+  L2 miss loads        9621       9151    -4.9%
+  L3 miss loads        3512       3201    -8.8%
+  stalls_l2_miss    1005849     949796    -5.6%
+  stalls_l3_miss     721517     671991    -6.9%
+  cycles            5171345    5155932    -0.3%
 
-Because umount_tree() populates the unmounted hlist, namespace_unlock()
-then runs synchronize_rcu_expedited() and sends broadcast IPIs to all
-online CPUs just to return -EINVAL.
+The saved cycles are only about 1% of the total, so single-thread
+throughput doesn't change.
 
-Checking after target locking and cloning can also return -EBUSY or -ENOMEM
-instead of -EINVAL, and rejecting symlinks here is undocumented and
-diverges from open_tree(OPEN_TREE_CLONE | AT_SYMLINK_NOFOLLOW) with
-move_mount().
+2. Multiple threads, perf lock contention on the lruvec lock:
 
-[ ... ]
+  threads   avg wait            max wait
+     8      17.7 -> 15.7us      76 ->  68us
+    16      52.0 -> 39.5us     200 -> 163us
+    24     116.4 -> 87.9us     332 -> 252us
 
-> @@ -3885,23 +3915,36 @@ static int do_move_mount(const struct path *old_p=
-ath,
->  			over =3D mp.parent->overmount;
->  		err =3D can_move_mount_beneath(old, over, &mp);
->  		if (err)
-> -			return err;
-> +			goto out_cloned;
->  	}
-> =20
->  	/*
->  	 * Don't move a mount tree containing unbindable mounts to a destination
->  	 * mount which is shared.
->  	 */
-> -	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
-> -		return -EINVAL;
-> +	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old)) {
-> +		err =3D -EINVAL;
-> +		goto out_cloned;
-> +	}
+The number of contentions stays about the same, but each wait gets
+shorter, so the gain comes from the lock being held for less time.
 
-[Severity: Medium]
-Should the shared-destination unbindable check and destination-side
-can_move_mount_beneath() checks run before __do_loopback()?
+3. Throughput:
 
-When a target mount is MS_SHARED and a cross-userns clone copies a large
-subtree containing an unbindable submount under CL_COPY_UNBINDABLE,
-do_move_mount() holds exclusive namespace_sem while copy_tree() allocates
-every mount and takes write_seqlock(&mount_lock) for each one.
+  threads     1      8      16      24
+            +0.6%  +1.9%  +8.4%  +15.5%
 
-Only after cloning the entire subtree does tree_contains_unbindable(old)
-reject it, forcing out_cloned to run umount_tree() over all cloned mounts
-and namespace_unlock() to invoke synchronize_rcu_expedited() before
-returning -EINVAL.
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+---
+This was patch 2/2 of the RFC series "mm/mglru: shorten the lru_lock
+hold time in scan_folios()" [1]. As Barry suggested, it is now sent on
+its own, with the topdown and lock contention data added.
 
-Since LOCK_MOUNT_MAYBE_BENEATH() already holds namespace_sem, both
-IS_MNT_SHARED(mp.parent) with an unbindable source and destination-only
-beneath rejections like propagation_would_overmount() can be rejected
-before cloning.
+[1] https://lore.kernel.org/linux-mm/ac71b91d-22ed-4209-abcf-1476dd0837d6@linux.dev/
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D7
+ mm/vmscan.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 3db55735b862..9ab20368df2d 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -5146,6 +5146,8 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+ 			struct folio *folio = lru_to_folio(head);
+ 			int delta = folio_nr_pages(folio);
+ 
++			prefetchw_prev_lru_folio(folio, head);
++
+ 			VM_WARN_ON_ONCE_FOLIO(folio_test_unevictable(folio), folio);
+ 			VM_WARN_ON_ONCE_FOLIO(folio_test_active(folio), folio);
+ 			VM_WARN_ON_ONCE_FOLIO(folio_is_file_lru(folio) != type, folio);
+
+base-commit: 7591a647c7f31081a71c7092c2529b0dd36cd016
+-- 
+2.34.1
+
 
