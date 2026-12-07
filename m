@@ -1,103 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA8ED606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 01:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 356EB606A31F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 01:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aH4BHLUN
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=YDsnXz4U
 Received: by kanga.kvack.org (Postfix)
-	id 1FE4F6B00EF; Sun,  6 Dec 2026 20:21:57 -0500 (EST)
+	id 313006B05B2; Sun,  6 Dec 2026 20:23:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1AF5A6B05B0; Sun,  6 Dec 2026 20:21:57 -0500 (EST)
+	id 2EA696B05B3; Sun,  6 Dec 2026 20:23:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 09FD56B05B3; Sun,  6 Dec 2026 20:21:57 -0500 (EST)
+	id 1D9126B05B4; Sun,  6 Dec 2026 20:23:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C965D6B00EF
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 20:21:56 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 2BE59160885
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:21:56 +0000 (UTC)
-X-FDA: 85515435432.27.B7083CE
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 60BB11C0003
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:21:53 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=aH4BHLUN;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf21.hostedemail.com: domain of 847807867@qq.com designates 43.163.128.49 as permitted sender) smtp.mailfrom=847807867@qq.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796606514;
-	b=ARpfNKDyXDXnte2zJcCGiNWZn6tY1gH8ncVc29+CqGtzgeRUl1GjEG9lmC16ee4Ys9/xre
-	jBDXFaCMLu2glH4zXhFwijPXYXPg1qltBYlMh6G9apkHnMBV+L60f3fCJ51MKcTzSTWdUF
-	eAe2KBAn31d4ZO/tYJdtNpdBxn/MEk8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796606514;
+	by kanga.kvack.org (Postfix) with ESMTP id BC9936B05B3
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 20:23:00 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 47A691C42EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:23:00 +0000 (UTC)
+X-FDA: 85515438120.24.B8D67FE
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 46E54A000C
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:22:58 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=yiyuzhou.io header.s=zmail header.b=YDsnXz4U;
+	arc=pass ("zohomail.com:s=zohoarc:i=1");
+	spf=pass (imf15.hostedemail.com: domain of yiyu@yiyuzhou.io designates 165.173.180.15 as permitted sender) smtp.mailfrom=yiyu@yiyuzhou.io;
+	dmarc=none
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796606578;
+	b=anOgTwJ6uEtC69ML25oRJrmTQMykaXl76JUur2EzxXg144Him4LVeFc0c3/ci1OcRbnhIF
+	wbdcUuqo63N6OM+6lZJ8gOw0sb0gJXwHHLNoEd3+oSgQ61pKub1gUOO+dncpw2xf1Ugy71
+	YHal2TBYLez7Bea5Zn6Hcr5ubW4G9n0=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796606578;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:references:dkim-signature;
-	bh=KSYI16gbx8EiaTJyeD0pxjha1NeutjDZYOShj0SGnD8=;
-	b=BwZot+zKCJ7L3YJQUv5Mu0MXb04QnYn51R8+JOtaSK3fd+QBHr5MHDz8JSkheAlOxfbFXX
-	nvyVy+kGe7n2Nfbp/8jzHyYFLulNQsnNmriNezsDr1j/lBrr43k5BDE0zf20Ko3suQEoRJ
-	/tpxP2hp+Wsf16J89qq7wQz88C8Vbvo=
-ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=aH4BHLUN;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf21.hostedemail.com: domain of 847807867@qq.com designates 43.163.128.49 as permitted sender) smtp.mailfrom=847807867@qq.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796606506; bh=KSYI16gbx8EiaTJyeD0pxjha1NeutjDZYOShj0SGnD8=;
-	h=From:To:Cc:Subject:Date;
-	b=aH4BHLUN8skvWaKnFxF8JHhQsG7OkazAYwYcK39/RhCf8OhMBmhxVo9ZHxwJyVrrm
-	 FZ+bydAhOVu7RcZyZf05zf9xyYHN8Zw95IxWrd+kUO1o9USpHa1MxYbJnKQXDWbE+V
-	 ZPfHKjTqal9OZ6c6gqN6EVJm61+i638v18aGGl6s=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 56C294AD; Mon, 07 Dec 2026 09:21:44 +0800
-X-QQ-mid: xmsmtpt1796606504tnyn2zlji
-Message-ID: <tencent_D4C4B42648DD43A47D5802E41B9BDC70E909@qq.com>
-X-QQ-XMAILINFO: M07Ulnfy3VHK3USlY4/MIBiFoSsf+0CnsST54c8OPikBRhP+PJRA+AFPiloD/f
-	 ksnjRQEsr66udHrt1QFpUSp6Q2pNjClWdI678ycZu7jxnip+FZpcc9r1ysdA7nRSx3qvK8hrWdIh
-	 haDXbTYbSOgaU/7Bi0BPKOodF9BMiSg4R6hwqmKkiCmJg0AAy4MPRiy46lvr7BKXwlfLdgLgzDVw
-	 cKnuG46DSvkNqa4+OebpEmnYAOtiRHPEkQYtMdgZKhi+twqpW2H3c9VR3WmUMoHzuFEfuiYPdhkI
-	 zpK7SrMvPPTdLERewVqdIlqNNnJV6GtbKcpz7LE/d08S/Aet9W+ia/90Tbfyq5421Ub6aKKs4JRF
-	 znel7/cqh+wN2pe7QA6i43fsjZSPocEJaIdBePrJX5CKWmPOGgcev45P4AEgdQpFhs7MbX8jIcE3
-	 yqljCTEMaatuk1hkUrQz481u4iP8ojprpOU+loLYdoqd7L7Ky30HyvuHe8hMJ3Su7OPJRIVsr1+Z
-	 qWV125Tw/NX6vK2MiPTMYCJDB0D3vh0o/nZ6m+lUhOcOu2ShCArKgIZfnlXJA6vVQwqG1th7Wteh
-	 cBIKIjd+a0sWvKuVGOGU0ABGqqlr3lqlAP1jHBF5sTdxbQBJXo/nwV8CE3jInVEHAk6FLD3BqKY3
-	 CYPkhJZXTvG8zHaxS3x4F1USf1SVXjIah1DPV+76XRr0GrSDitWKcXu3nQKPUhnhNs1V0icD0ZTz
-	 JrYYLZDI/j3Eqwh2qurPVBGLF/5O9gt48257YIKJXQqJdJNpyNMK4IrB2CtnOsjDWuFcBuXls7vl
-	 AeqLCweNbpNo6OcKS9IVRhC1o8hTaor/lBHbXalFlcPaZSXxw61c2DFfOx2xq+G0H85E8LEs304K
-	 U/vjFFifOOCdC5wSh+Ev57WPBIkMUNR0Coj5QWxiHO5KAg8hX8hLIxPtAHGUQKIF+ugBDG5TqmK2
-	 XSbjDw0/DZL1Qic/GMn6iVqkWuh2xiickRzywUMpo0dh1UHZOE9I8DEdyBDlV+NeU84sbY3Hf29c
-	 DDhaE6pb89t2P2VVsK0nIpjMWOWaxrWTuk0sfpLWdkAk3oYDCy
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Shuai Liu <847807867@qq.com>
-To: Matthew Wilcox <willy@infradead.org>
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com,
-	kernel test robot <yi1.lai@intel.com>
-Subject: [PATCH v3] xarray: add READ_ONCE() in xas_find_chunk()
-Date: Mon,  7 Dec 2026 09:21:43 +0800
-X-OQ-MSGID: <20261207012143.2635005-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=;
+	b=rK1Hhfto8rtg11ltY2pZ/pZMVwPCdScIuyTpgXCoV+7Kg2uiR73LtJnra7f6YXPp+pp8fY
+	/kygqtb41bAZ5dJ9YcX4SZSU/3fGsPIebHZmjk13PB1n6j/5Bf1lwu94+7NmZSYdr3SCd7
+	yeSvLAdP6JDMmiUpj7JNen4Lw1ycPGA=
+ARC-Authentication-Results: i=2;
+	imf15.hostedemail.com;
+	dkim=pass header.d=yiyuzhou.io header.s=zmail header.b=YDsnXz4U;
+	arc=pass ("zohomail.com:s=zohoarc:i=1");
+	spf=pass (imf15.hostedemail.com: domain of yiyu@yiyuzhou.io designates 165.173.180.15 as permitted sender) smtp.mailfrom=yiyu@yiyuzhou.io;
+	dmarc=none
+ARC-Seal: i=1; a=rsa-sha256; t=1796606557; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=WubWxiw5gVTziyn7Hv3wfg6XDRD5GogsiutYROhz/zUudfTscH7a1wkYpH6srkXNouBSSqpCzFvzZiiJGuWeU2dVGjGZj3l91cQTd9Z3rZP7WypiMkaNS5NrOycgZi4zCU69TStH9r2T0g0I+qbMRdrnI+toYkSnMiTFVG1uaFI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796606557; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=; 
+	b=d4slp0rYKt0ITDWJ+6yViIHpV+dM4855UbmR3owB4oFaP1tLjhlZN6NPVQzDyzS6ZriTRU3EKBQh4sN4G02oR8xTHDDOzJMSa0mUZww4PKmtlUJ2mlwFwy2VKwAORPAaqjzq/Uj7HrXqEwrjuVnZ9YjJYmUGibtV+TF8eOLcVgE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=yiyuzhou.io;
+	spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
+	dmarc=pass header.from=<yiyu@yiyuzhou.io>
+DKIM-Signature: a=rsa-sha256; b=YDsnXz4UVevOo3euAzyyF45s057ft8fex7l0MPlzLqedNe9VWrHuEIrQVG4IQqmj5yE40MPXMq66wXXuo+ljhh63XHV78zarHzjY16UDpCTfx0mqcnRWQxNFKbncpUNUAcT7w+Lz8gNxzunny83/I92NhnqNyCPFvAiiSeQC8JQ=; c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1; bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796606555654368.3514030312725;
+	Sun, 6 Dec 2026 17:22:35 -0800 (PST)
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Yiyu Zhou <yiyu@yiyuzhou.io>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Leo Li <sunpeng.li@amd.com>,
+	Rodrigo Siqueira <siqueira@igalia.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Sunil Goutham <sgoutham@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Alex Austin <alex.austin@amd.com>,
+	Andy Moreton <andy.moreton@amd.com>,
+	Brian Norris <briannorris@chromium.org>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Nilesh Javali <njavali@marvell.com>,
+	GR-QLogic-Storage-Upstream@marvell.com,
+	"Theodore Ts'o" <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Kees Cook <kees@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-tegra@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-net-drivers@amd.com,
+	linux-wireless@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH] treewide: fix typo "accomodate"
+Date: Sun,  6 Dec 2026 17:22:24 -0800
+Message-ID: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: gspu3xcmcf8mxxfnt8c67ooh4ke4bwn1
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-ZohoMailClient: External
+X-Stat-Signature: uhqsw1mqeyteqwa576wrkzmssh3681tp
 X-Rspam-User:
-X-Rspamd-Queue-Id: 60BB11C0003
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796606513-337427
-X-HE-Meta: U2FsdGVkX1/xinrWDALu8Sw+woGfCRmq1WEzRdt3Cilhpsf1HL5DeWE+H4HaQe98nhmjAGDEm9Koweked9ZNvktFR0TI4VuGBkXXhudDiEZCqXYbLgTFF2JkyoE2EirI4pb9wZ3eHiphlTekhsLNMGeLNAKs9/Q+j25H4vsqtwQ3jkkZ97wPOb1rxAckLkdhYsu9QExZys86Mtj36pcvKEnZVl2UJBb2nz3omqPHub1OmfDdtJDLXXBAKKQ2ppWQJD19cZ2jmPwW19LCLaG6PdZR2aC4JonHAHvPDpjCAi+MH0XVJvpla2oWk3cb1W9o+r3KdfSP7gWDsHHTK9fjMrdeit8NjgERYsCHCpoMAU2a7Qqj5UqlcVz5aU62wAqNZq9PL/gjTf7nh9pBXDq3M1vWGkCbxZ7agT14ooIDt94X+bo8S5rOYkzVBBcFu6VLdd+cN8Fu4krWYLZ/C7h3pMQX7uXoGNjhvMnlGMvG6e4I6b1W8YZPRZhIagcJ6ftbkZVsTH5u6carM/shp+hICGjKtSA/QI+XprbI3FyB3oyRULBI4clUD6UTcOg4miVuIIIzKARE4vbPyHEDjgti4f6daLJrxw5iufQuw03Et9KPd5E0CNLNGt10GDdoxqrlWleE0IHr3hEVsx2odPMDgo/fH31ABvsEl5IfsTy/5fXo0OEmzoh7CRgAcc/Qec3AbW6dr8lHswzvAGWGfqzvmRrGWIeQOvQKSE2gNxKvQRw81ry0EV5OeePJ59H8cpPEIb3VN079UykLB7oT+tJZ9RfJzpgeYu46+BkjP3pF72cnfJpZXvByWOUfST8NV1KvMrdKUxOpksqsuVOLbdh4D64UGwtWS2sPszU0hV23Zm7dNKNJCti9RCd5ygbfA8zvDIz77kCd9jTpmPtN990FRl8AczlJbWYFJzSqXxpQBKyJN8XuZm6VbeWwQoF0NzltD+yrI/yBi6kKtCBX49C
- EL9SFNN1
- cZ6pyiPndlC2dSRevwOI7N6YQeJ1yFXu/JM5i33jak47NnaDMDaLBVJM0jqqfNoZ/CUd+7hq1AEegd48+2xtlG61fWQrPWxcDOxmBrOAY9IbhPpWVGimuoDVKi7eUiMdeimvEPgAu6idsvtg88p7Pxbwdg0M4EzZrF/2lZu3gYauUZAtKG02GiKtHd0jfqhzwen8P10hSh9wAZZyMpqPpkW5Za0VXQIOq0wyaNhN8C+Zxh8ir0Zhy7ploW9s9Z8lgIDge8UVoGDZYz2UHW8xT4zRVcs4usjJOCyHR7dOWmV46udxfbPGG9IbDu8cXK569Cwd0gonluz/tJifanVWASTwJKklC/02k0xne3uw6XwK+ocVTs4HV/FvSog9W7xPU+jePFlbrfHGgJIgIJKLmYVPRT14snQHHgxFIsqCL5ccMZ4ltqAL7+ijzLOtVDQBvc3O4kuhQPAMBY7pYa9+ZnEKOACFUgKDRsQ/G1Hh3Mw0jyIx0GxbTwX13yzFbsQeOSHC6RkxKdtsS4J7J7AzLrh70TOnRIWQ0xZLK5WN0ey2cIWB3iFOTS6xN7vVQNHhnXdVE5usmcWNWvkgSM4NsVmw7KniUROTPS5x1c19Ku/pyMznj2a4sFBUbOZpaVvcho6cOfx3YCQtZJMJFUAoQhzDK7tXwaCGvmkQZ9PphkF1Qm+4UldjyZVO9aPmWlM1XVWFcLW86PRodfK4yiH/ojoPu9YWs1KfnO2oG9OPSdRXjT6XkgKsxRYCD+wa/QXiYxyd6
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	T_PDS_OTHER_BAD_TLD,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 46E54A000C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796606578-804948
+X-HE-Meta: U2FsdGVkX1/+z1Ab/CwQ8AWAw91mEobs4T86zUkLkD5zUuzQEljFYEURZgFnWo5+9ne7zxvnq5kC6d3kkTTwrGdmmsaEoUK9aUqGRPrsMAYMM2bTun3Rz4TteyI+Bu9o7Yt2DGtWvMLB2tuqs/iiXwQ0F/+GiSgq8zDb9rKRX9LuK6P6Ejtbi6qsG8211AJkD//XOluncr96LtisZ/LlGH+oWFqIYP4LNHFYZV8vmHsZPxnaJql98wEG571PfF4729w3tVoveqMRYTzJVYKhAGu6hWx+L6YxvAW9g2h4W+defZUYeXL4Y36iC0IEWLYeErOOWVUeEML77rddZigrlTusU7XsOYBnvobdnIrx9GhjIvW01sC8y6cpm9WwhFnZD/phBetZSX6pHLXWIWkKUPx5TkLLzeH/dZJPmunFCGdMfXbnVGt08WnsNRa6UE1OXDZpUleKo5gsG7t8SOncu0qesu4nUxAj3LclnITx/6YJC3xXLnJQnizEY1YTKS0Go5JB2B45MP9up3FySn2cOnTsCgrEZttiY/JkJsnxoIBMVSFDPMdRcSPNJEe3vf6Pr0VJqOb1EwR2Xssn8T+AldhoIQ/yNTDCRs8zCaorh8Os7SrRolQcRdHP2tkp99UhhnI130vguuHAXSDolm1mx2d9NLg+iaxAEsJLdeXOeJsTV3dzUE/c+IQxeDu70zP5uqednDJJVw1Pa6PDwYh4yWrss/bd9DJaXU1yxf17oUXxeMHGTpMZkID9SkGJz9qR/ocwLq8IQzNGw3vMiLm5YyRXDLicKh3TAMmygsK2nZgUy9ZfIwkBpaSy9fFzoR1Wai1rlaXQpLpsHkzBozVwbfE/y4uD3sTASIe5K8GlEXni5OBpkI/FLW5OEngnu73eIf39kzCXufWBLk4GZXdXB0SD7c2eoU4hzOuJqxoxf+eNf6ERiADBHIO1mjiLiZj9i79Ja4wN/4fP/yNqTx2
+ wJo1XgJU
+ UJwO3d+WfYaZV69BysDSVZdsOtAePzjXUdFW5mPMjDyCi/4kSX2jbHmFt0RzyVm57V25+EAcC8A6Y3YIJTFESA6rRAejnL75WBHAWmApJtkKK9INFozt1/329ob6AmKTbxpktMkxKcFRmLZs6suilmc/5QZBNam1FVP8bK/xdGI7JjtcfMXboHnoNaYdtvaDfntfuoEMv7FD3sU+KSx2nFHkM5FSPGxKNni2AskJU6JBRKAeWspgANtmTxGM0HUzUf0EMKASxu94vddZYUyPCCJ0CuviLBAVegqwhXSZ33ZSZsD1oPE554eHk23JMcOqYrytyA3Qw8RJ8mVGLlme23RlaU60vN6XQc8hzRVvGfaBiAxthRRA2KE9pCcknDuSM2dBy4jbHydaAKHugW8xZSOGuuDOpb3fJpJJjEGJ9o2y0DPdfq0/PWZ3WSRU21Qcdnxo5ON0zzrd6Ccp5lIFa87IfB3DiYGpvyS4z6o/fKYCAlkxTWHrky1hW1HKQoN4jBqNcZpde0cw3WxcQ5Lxq2ZR2YASuVVCC23lfcFPRENS2fMWrk6VJF+fJZPK52uwlNTnAq9uYNZl7V0071Ui+qBAt/ZYg0xrzWhUt11cpI4Dj88s4HP6wmb3OcVF+HSV3mBcWgJXSb0p0XiI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,86 +150,305 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xas_find_chunk() reads xa_node->marks with a plain dereference while
-concurrent xa_set_mark()/xa_clear_mark() writers use non-atomic
-__test_and_set_bit()/__test_and_clear_bit() under xa_lock. RCU readers
-in xa_find() -> xas_find_marked() -> xas_find_chunk() call this without
-xa_lock, so the plain read races with the locked non-atomic write.
+Correct "accomodate", "accomodated" and "accomodation" to their proper
+spellings. scripts/spelling.txt already lists this typo for checkpatch.
 
-KCSAN flags this as a data race, and Marco Elver notes the failure
-scenario is worse than benign: the compiler can hoist *addr into a
-register on the reader. When a concurrent writer later clears a mark
-bit, the cached stale value causes xas_find_chunk() to keep returning
-the cleared offset. xas_find_marked() then loops forever looking for
-an entry at that offset under rcu_read_lock().
-
-Read each marks word with READ_ONCE() on the reader side and scan the
-words of interest inline instead of passing the marks array to
-find_next_bit(), so the compiler performs a fresh volatile load per
-word on every call and cannot cache a stale value across iterations.
-The multi-word path works word-by-word without a local copy of the
-marks array.
-
-Fixes: b803b42823d0 ("xarray: Add XArray iterators")
-Reported-by: syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=cc64b6bdf649b54047e0
-Reported-by: kernel test robot <yi1.lai@intel.com>
-Closes: https://lore.kernel.org/oe-lkp/202612020910.b06ad2ef-lkp@intel.com
-Signed-off-by: Shuai Liu <847807867@qq.com>
+All changes are in comments. The copy of include/uapi/linux/elf.h under
+tools/ is left alone, as tools/include/uapi/README asks; the perf tools
+maintainers sync it separately.
+Signed-off-by: Yiyu Zhou <yiyu@yiyuzhou.io>
 ---
+ arch/powerpc/mm/book3s64/hash_native.c                | 2 +-
+ drivers/gpu/drm/amd/amdgpu/vce_v1_0.c                 | 2 +-
+ drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c       | 2 +-
+ drivers/gpu/drm/tegra/hdmi.c                          | 2 +-
+ drivers/net/ethernet/cavium/thunder/nicvf_queues.c    | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c   | 4 ++--
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c   | 6 +++---
+ drivers/net/ethernet/sfc/siena/mcdi_pcol.h            | 2 +-
+ drivers/net/wireless/marvell/mwifiex/pcie.c           | 2 +-
+ drivers/scsi/atp870u.c                                | 2 +-
+ drivers/scsi/qla2xxx/qla_iocb.c                       | 4 ++--
+ fs/jbd2/transaction.c                                 | 2 +-
+ fs/nfs/flexfilelayout/flexfilelayout.c                | 2 +-
+ include/linux/i2c-atr.h                               | 2 +-
+ include/linux/time64.h                                | 2 +-
+ include/uapi/linux/elf.h                              | 2 +-
+ lib/rcuref.c                                          | 2 +-
+ 18 files changed, 22 insertions(+), 22 deletions(-)
 
-Changes in v3:
-  - Avoid the dead volatile loads at chunk boundaries and the 32-bit
-    out-of-line find_next_bit() stack spill: return early when
-    offset >= XA_CHUNK_SIZE and scan the marks words inline from the
-    word containing offset, each with READ_ONCE() (Sashiko)
-  - Reword the commit message: the parent commit's
-    find_next_bit(addr, ...) already covered all XA_MARK_LONGS words;
-    the "reads past a single word" defect only existed in v1 (Sashiko)
- include/linux/xarray.h | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/include/linux/xarray.h b/include/linux/xarray.h
-index be850174e802e..2754013fcdeb8 100644
---- a/include/linux/xarray.h
-+++ b/include/linux/xarray.h
-@@ -1743,20 +1743,28 @@ static inline unsigned int xas_find_chunk(struct xa_state *xas, bool advance,
- 		xa_mark_t mark)
- {
- 	unsigned long *addr = xas->xa_node->marks[(__force unsigned)mark];
-+	unsigned long data;
- 	unsigned int offset = xas->xa_offset;
-+	unsigned int word;
+diff --git a/arch/powerpc/mm/book3s64/hash_native.c b/arch/powerpc/mm/book3s64/hash_native.c
+index ab2a80e59011..dac0ce89b4af 100644
+--- a/arch/powerpc/mm/book3s64/hash_native.c
++++ b/arch/powerpc/mm/book3s64/hash_native.c
+@@ -75,7 +75,7 @@ static inline unsigned long  ___tlbie(unsigned long vpn, int psize,
+ 	 * We need 14 to 65 bits of va for a tlibe of 4K page
+ 	 * With vpn we ignore the lower VPN_SHIFT bits already.
+ 	 * And top two bits are already ignored because we can
+-	 * only accomodate 76 bits in a 64 bit vpn with a VPN_SHIFT
++	 * only accommodate 76 bits in a 64 bit vpn with a VPN_SHIFT
+ 	 * of 12.
+ 	 */
+ 	va = vpn << VPN_SHIFT;
+diff --git a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+index f8ad4688c58f..a196f37b549a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+@@ -550,7 +550,7 @@ static int vce_v1_0_early_init(struct amdgpu_ip_block *ip_block)
+  * Ensure that the VCPU BO has a 32-bit GPU address,
+  * or return an error code when that isn't possible.
+  *
+- * To accomodate that, we put GART to the LOW address range
++ * To accommodate that, we put GART to the LOW address range
+  * and reserve some GART pages where we map the VCPU BO,
+  * so that it gets a 32-bit address.
+  *
+diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+index 72fc28feefb2..ff2da754ff40 100644
+--- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
++++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+@@ -895,7 +895,7 @@ enum dmub_status dmub_srv_hw_init(struct dmub_srv *dmub,
+ 	cw4.region.top = cw4.region.base + mail_fb->size;
  
- 	if (advance)
- 		offset++;
--	if (XA_CHUNK_SIZE == BITS_PER_LONG) {
--		if (offset < XA_CHUNK_SIZE) {
--			unsigned long data = *addr & (~0UL << offset);
--			if (data)
--				return __ffs(data);
--		}
-+	if (offset >= XA_CHUNK_SIZE)
- 		return XA_CHUNK_SIZE;
-+
-+	if (XA_CHUNK_SIZE == BITS_PER_LONG) {
-+		data = READ_ONCE(*addr) & (~0UL << offset);
-+		return data ? __ffs(data) : XA_CHUNK_SIZE;
+ 	/**
+-	 * Doubled the mailbox region to accomodate inbox and outbox.
++	 * Doubled the mailbox region to accommodate inbox and outbox.
+ 	 * Note: Currently, currently total mailbox size is 16KB. It is split
+ 	 * equally into 8KB between inbox and outbox. If this config is
+ 	 * changed, then uncached base address configuration of outbox1
+diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
+index 54880e5d5256..6cd95f87ca3f 100644
+--- a/drivers/gpu/drm/tegra/hdmi.c
++++ b/drivers/gpu/drm/tegra/hdmi.c
+@@ -520,7 +520,7 @@ static int tegra_hdmi_setup_audio(struct tegra_hdmi *hdmi)
+ 
+ 	/*
+ 	 * Tegra30 and later use a slightly modified version of the register
+-	 * layout to accomodate for changes related to supporting HDA as the
++	 * layout to accommodate for changes related to supporting HDA as the
+ 	 * audio input source for HDMI. The source select field has moved to
+ 	 * the SOR_AUDIO_CNTRL0 register, but the error tolerance and frames
+ 	 * per block fields remain in the AUDIO_CNTRL0 register.
+diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+index 3ffa672ca29f..8e5a7756f8ab 100644
+--- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
++++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+@@ -178,7 +178,7 @@ static inline int nicvf_alloc_rcv_buffer(struct nicvf *nic, struct rbdr *rbdr,
+ {
+ 	struct pgcache *pgcache = NULL;
+ 
+-	/* Check if request can be accomodated in previous allocated page.
++	/* Check if request can be accommodated in previous allocated page.
+ 	 * But in XDP mode only one buffer per page is permitted.
+ 	 */
+ 	if (!rbdr->is_xdp && nic->rb_page &&
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+index fa4ea1258d29..3ff613f6d3c9 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+@@ -337,7 +337,7 @@ int rvu_set_channels_base(struct rvu *rvu)
+ 	/* If programmable channels are present then configure
+ 	 * channels such that all channel numbers are contiguous
+ 	 * leaving no holes. This way the new CPT channels can be
+-	 * accomodated. The order of channel numbers assigned is
++	 * accommodated. The order of channel numbers assigned is
+ 	 * LBK, SDP, CGX and CPT. Also the base channel number
+ 	 * of a block must be multiple of number of channels
+ 	 * of the block.
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+index 199723d5ec94..5505bb0a8c72 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+@@ -2168,7 +2168,7 @@ static int nix_check_txschq_alloc_req(struct rvu *rvu, int lvl, u16 pcifunc,
+ 		return 0;
  	}
  
--	return find_next_bit(addr, XA_CHUNK_SIZE, offset);
-+	word = offset / BITS_PER_LONG;
-+	data = READ_ONCE(addr[word]) & (~0UL << (offset % BITS_PER_LONG));
-+	while (!data) {
-+		if (++word >= XA_MARK_LONGS)
-+			return XA_CHUNK_SIZE;
-+		data = READ_ONCE(addr[word]);
-+	}
-+	return word * BITS_PER_LONG + __ffs(data);
- }
+-	/* Get free SCHQ count and check if request can be accomodated */
++	/* Get free SCHQ count and check if request can be accommodated */
+ 	if (hw->cap.nix_fixed_txschq_mapping) {
+ 		nix_get_txschq_range(rvu, pcifunc, link, &start, &end);
+ 		schq = start + (pcifunc & RVU_PFVF_FUNC_MASK);
+@@ -2302,7 +2302,7 @@ int rvu_mbox_handler_nix_txsch_alloc(struct rvu *rvu,
+ 	mutex_lock(&rvu->rsrc_lock);
  
- /**
+ 	/* Check if request is valid as per HW capabilities
+-	 * and can be accomodated.
++	 * and can be accommodated.
+ 	 */
+ 	for (lvl = 0; lvl < NIX_TXSCH_LVL_CNT; lvl++) {
+ 		rc = nix_check_txschq_alloc_req(rvu, lvl, pcifunc, nix_hw, req);
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+index 7fadd0e1329c..0124d1ea09f0 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+@@ -3067,7 +3067,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+ 	 * - If reference entry is not in hprio zone then
+ 	 *      search range: ref_entry to end.
+ 	 * - If reference entry is in hprio zone and if
+-	 *   request can be accomodated in non-hprio zone then
++	 *   request can be accommodated in non-hprio zone then
+ 	 *      search range: 'start of middle zone' to 'end'
+ 	 * - else search in reverse, so that less number of hprio
+ 	 *   zone entries are allocated.
+@@ -3094,7 +3094,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+ 	 * - If reference entry is not in lprio zone then
+ 	 *      search range: 0 to ref_entry.
+ 	 * - If reference entry is in lprio zone and if
+-	 *   request can be accomodated in middle zone then
++	 *   request can be accommodated in middle zone then
+ 	 *      search range: 'hprio_end' to 'lprio_start'
+ 	 */
+ 
+@@ -3242,7 +3242,7 @@ static int npc_mcam_alloc_entries(struct npc_mcam *mcam, u16 pcifunc,
+ 	hp_fcnt = npc_mcam_get_free_count(mcam->bmap, 0, mcam->hprio_end);
+ 	fcnt = mcam->bmap_fcnt - lp_fcnt - hp_fcnt;
+ 
+-	/* Check if request can be accomodated in the middle zone */
++	/* Check if request can be accommodated in the middle zone */
+ 	if (fcnt > req->count) {
+ 		start = mcam->hprio_end;
+ 		end = mcam->lprio_start;
+diff --git a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+index b81b0aa460d2..0d91f4f36298 100644
+--- a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
++++ b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+@@ -6861,7 +6861,7 @@
+ /***********************************/
+ /* MC_CMD_CLP
+  * Perform a CLP related operation, see SF-110495-PS for details of CLP
+- * processing. This command has been extended to accomodate the requirements of
++ * processing. This command has been extended to accommodate the requirements of
+  * different manufacturers which are to be found in SF-119187-TC, SF-119186-TC,
+  * SF-120509-TC and SF-117282-PS.
+  */
+diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
+index ecbe864b0797..061ee3e2a8ca 100644
+--- a/drivers/net/wireless/marvell/mwifiex/pcie.c
++++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
+@@ -1403,7 +1403,7 @@ static int mwifiex_pcie_send_data_complete(struct mwifiex_adapter *adapter)
+  * are filled with payload length and payload type. Then this payload
+  * is mapped to PCI device memory. Tx ring pointers are advanced accordingly.
+  * Download ready interrupt to FW is deffered if Tx ring is not full and
+- * additional payload can be accomodated.
++ * additional payload can be accommodated.
+  * Caller must ensure tx_param parameter to this function is not NULL.
+  */
+ static int
+diff --git a/drivers/scsi/atp870u.c b/drivers/scsi/atp870u.c
+index c608d22ad2c6..ed00d3625467 100644
+--- a/drivers/scsi/atp870u.c
++++ b/drivers/scsi/atp870u.c
+@@ -1127,7 +1127,7 @@ static void tscam(struct Scsi_Host *host, bool wide_chip, u8 scam_on)
+ 			}
+ 	while (1) {
+ 	/*
+-	 * The funny division into multiple delays is to accomodate
++	 * The funny division into multiple delays is to accommodate
+ 	 * arches like ARM where udelay() multiplies its argument by
+ 	 * a large number to initialize a loop counter.  To avoid
+ 	 * overflow, the maximum supported udelay is 2000 microseconds.
+diff --git a/drivers/scsi/qla2xxx/qla_iocb.c b/drivers/scsi/qla2xxx/qla_iocb.c
+index 88bae1166a24..62e85531a3ce 100644
+--- a/drivers/scsi/qla2xxx/qla_iocb.c
++++ b/drivers/scsi/qla2xxx/qla_iocb.c
+@@ -4425,7 +4425,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+ 
+ 		/* Allocate additional continuation packets */
+ 		if (avail_dsds == 0) {
+-			/* Continuation type 1 IOCB can accomodate
++			/* Continuation type 1 IOCB can accommodate
+ 			 * 5 DSDS
+ 			 */
+ 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+@@ -4448,7 +4448,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+ 
+ 		/* Allocate additional continuation packets */
+ 		if (avail_dsds == 0) {
+-			/* Continuation type 1 IOCB can accomodate
++			/* Continuation type 1 IOCB can accommodate
+ 			 * 5 DSDS
+ 			 */
+ 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+index 85d84d909f78..505a65ac3970 100644
+--- a/fs/jbd2/transaction.c
++++ b/fs/jbd2/transaction.c
+@@ -203,7 +203,7 @@ static int jbd2_max_user_trans_buffers(journal_t *journal)
+  * Note: because j_state_lock may be dropped depending on the return
+  * value, we need to fake out sparse so ti doesn't complain about a
+  * locking imbalance.  Callers of add_transaction_credits will need to
+- * make a similar accomodation.
++ * make a similar accommodation.
+  */
+ static int add_transaction_credits(journal_t *journal, int blocks,
+ 				   int rsv_blocks)
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index 5c289737366f..f3b76c1f87ef 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -135,7 +135,7 @@ static int decode_nfs_fh(struct xdr_stream *xdr, struct nfs_fh *fh)
+  * I.e., kerberos is not supported to the DSes, so no pricipals.
+  *
+  * That means that one common function will suffice, but when
+- * principals are added, this should be split to accomodate
++ * principals are added, this should be split to accommodate
+  * calls to both nfs_map_name_to_uid() and nfs_map_group_to_gid().
+  */
+ static int
+diff --git a/include/linux/i2c-atr.h b/include/linux/i2c-atr.h
+index b52a7b9ec536..3f4d5dca5394 100644
+--- a/include/linux/i2c-atr.h
++++ b/include/linux/i2c-atr.h
+@@ -24,7 +24,7 @@ struct i2c_atr;
+  * @I2C_ATR_F_STATIC: ATR does not support dynamic mapping, use static mapping.
+  *                    Mappings will only be added or removed as a result of
+  *                    devices being added or removed from a child bus.
+- *                    The ATR pool will have to be big enough to accomodate all
++ *                    The ATR pool will have to be big enough to accommodate all
+  *                    devices expected to be added to the child buses.
+  * @I2C_ATR_F_PASSTHROUGH: Allow unmapped incoming addresses to pass through
+  */
+diff --git a/include/linux/time64.h b/include/linux/time64.h
+index 9934331c7b86..49f8f25e4644 100644
+--- a/include/linux/time64.h
++++ b/include/linux/time64.h
+@@ -36,7 +36,7 @@ struct itimerspec64 {
+  * Limits for settimeofday():
+  *
+  * To prevent setting the time close to the wraparound point time setting
+- * is limited so a reasonable uptime can be accomodated. Uptime of 30 years
++ * is limited so a reasonable uptime can be accommodated. Uptime of 30 years
+  * should be really sufficient, which means the cutoff is 2232. At that
+  * point the cutoff is just a small part of the larger problem.
+  */
+diff --git a/include/uapi/linux/elf.h b/include/uapi/linux/elf.h
+index ee30dcd80901..91995dbd3ad3 100644
+--- a/include/uapi/linux/elf.h
++++ b/include/uapi/linux/elf.h
+@@ -408,7 +408,7 @@ typedef struct elf64_shdr {
+ #define NT_AUXV		6
+ /*
+  * Note to userspace developers: size of NT_SIGINFO note may increase
+- * in the future to accomodate more fields, don't assume it is fixed!
++ * in the future to accommodate more fields, don't assume it is fixed!
+  */
+ #define NN_SIGINFO      "CORE"
+ #define NT_SIGINFO      0x53494749
+diff --git a/lib/rcuref.c b/lib/rcuref.c
+index 5bd726b71e39..6e7aa8dea2c3 100644
+--- a/lib/rcuref.c
++++ b/lib/rcuref.c
+@@ -147,7 +147,7 @@
+  * All reference count increment/decrement operations are unconditional and
+  * only verified after the fact. This optimizes for the good case and takes
+  * the occasional race vs. a dead or already saturated refcount into
+- * account. The saturation and dead zones are large enough to accomodate
++ * account. The saturation and dead zones are large enough to accommodate
+  * for that.
+  *
+  * Memory ordering
 -- 
-2.43.0
+2.56.1
 
 
