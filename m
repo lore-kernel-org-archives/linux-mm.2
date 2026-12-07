@@ -1,93 +1,153 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9AC3606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 22:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D511606A68E
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 22:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKQ5iQRo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRkwtPZ
 Received: by kanga.kvack.org (Postfix)
-	id C51B66B05B3; Mon,  7 Dec 2026 17:42:46 -0500 (EST)
+	id 19B1A6B00EF; Mon,  7 Dec 2026 17:56:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BB4926B05B4; Mon,  7 Dec 2026 17:42:46 -0500 (EST)
+	id 172186B05B0; Mon,  7 Dec 2026 17:56:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AA4036B05B5; Mon,  7 Dec 2026 17:42:46 -0500 (EST)
+	id 089536B05B1; Mon,  7 Dec 2026 17:56:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 79EFE6B05B3
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:42:46 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 047FE809F8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:42:45 +0000 (UTC)
-X-FDA: 85518663132.26.C409B56
+	by kanga.kvack.org (Postfix) with ESMTP id CF1916B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:56:51 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id CCBDA14079B
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:56:49 +0000 (UTC)
+X-FDA: 85518698538.30.AAC11D1
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 3BD6AC0018
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:42:43 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LKQ5iQRo;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf08.hostedemail.com (Postfix) with ESMTP id 27295160012
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:56:47 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aRRkwtPZ;
+	spf=pass (imf08.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796683363;
-	b=U4DjXUay9Byq71FRFl2d/5gSJExvdYZDtgr/dGLqFuvRbPyclOXdr89kjRHc/xkQOkN4TO
-	rVj1W1rLntk1VNtjAPbhTj9u/az/+7P4nZh5jNPqQUEyFE2CinQ6suh84GWSjI0/NMQcHx
-	KaGcyur0V2LP29v7KgWyDehLAUsMAh4=
+	t=1796684208;
+	b=7UsEnbiXFB8Y0rylnVs2TmPBgZHg8XvFOLO51qJ49DPrwqVsv3wM7C8aFp7MCA+l1bevGh
+	W1vQ6NbfYvqBSw2gARhFTCbTIKXfYxeD/RP0EQ7xKhc5KbuWnmTkMIWF3RJJJiVpPRpd6b
+	7vRoDujBMeiQcnOxymIt+DAALabgmDE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796683363;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796684208;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eU2WqKgeY7q16tPPpu08mehYHTesb9iuCk6Yb6zyFx4=;
-	b=mhcAYBb5JHO5CDKhKcaM3lEQvAl0FPWn8DlnkKNzLZ0agHy+FEoLO2Pob/0erH4uzMmqq6
-	04z25v7NkO+2FzuklSq48YeMaANZcmjygGHo2/giy99lVzU51AA+s+r7ReZg0i0g21W7Fh
-	4yMmFBh3ByzwGQ3MoYWjdJR/f829E4I=
+	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
+	b=1U2nB541WJAAGArFXvFsUAbJvBiMmQSc699aVZWR1VX8Sd/TmIfuQRuHkOoddE5KuS+2An
+	kaUm2wEsGSlA2lN1ihzp6AiDBJ1JkoPAOEv8X4Nl3ZZQPKWL36VVM2yCdweliV8SDoNhGK
+	t97UmGBFLg4zjMt/g4+TnC3wp/dA8pc=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LKQ5iQRo;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aRRkwtPZ;
+	spf=pass (imf08.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 697F040434;
-	Mon,  7 Dec 2026 22:42:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFD3C1F00936;
-	Mon,  7 Dec 2026 22:42:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 3CE1942B97;
+	Mon,  7 Dec 2026 22:56:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 67CA91F00936;
+	Mon,  7 Dec 2026 22:56:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683362;
-	bh=eU2WqKgeY7q16tPPpu08mehYHTesb9iuCk6Yb6zyFx4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LKQ5iQRovwzedkzSEvf+44H8ULfl52X9hLejopd8QXxcF0Y1lOvflj2EUkMKePBhm
-	 bd5iptP4EaQkRueBiPgFko3qMzRRivP78Gn8JAaUPSD4Cbg14KRKlyTyfqgbLDa/xb
-	 Ipv0Om7aY6803zGXw1moFbz1eHXT+ceGkc8UQaqx6IzAlzdzfvrh5C0+XP8Y8sO+5d
-	 PAq/YAOm5WKLbhK+XnivZq6DfFvFb1WB1gILQFXBibSZ0OUatEF88bpk8YzmTJDHgj
-	 hPMQfmAdwIIMZJuMWY4wpLzaMDQ8GbSp4SAX6ilEULdhb/qxMNMtY/ft6dgKTMkCZi
-	 TSvj3sr8QwiZw==
-Message-ID: <sashiko-outbox-255322@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 08/21] selftests/exec: test exec with a task
- sleeping in a page fault
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-8-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-8-74de97910ece@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:42:41 +0000
-X-Rspamd-Server: rspam02
+	s=k20260515; t=1796684207;
+	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aRRkwtPZnEf7psmpQkoBkbCH5OSPEDEVn+kmwPQzDa+vwxZBB7fJSx2KeYtIU+fPA
+	 qti5fsJT8+0GNf+Rdj1CM41fA8Xlepp9mI5OC4fGMOAvEkHr/0WKK4z4ImNUHmvTnG
+	 tjOg7km6lUkJJxqSy5Fg/CYsmxR2zpAF2uOKdAXTphAK5jd0eIBJmCm6tn7qW4uGch
+	 5Xn5t50XJEU0TUCSjup2GnBZR51NsBLsGx8uXGsjx7/9G56LU9rVfpJ/jGFufgyD0E
+	 qSkdf1pgb0vEi4hcA4qv8isXDIGgXkw0gkDAEwj6/ZYqsi1VvnNZFLfrW8L8YtFT9e
+	 vU+zib7fSR11A==
+Date: Tue, 8 Dec 2026 00:56:43 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axc5q52-q8FOfBJG@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-29-jarkko@kernel.org>
+ <axcOa43CJu14IM6S@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axcOa43CJu14IM6S@kernel.org>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 27295160012
 X-Rspam-User:
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 7aq3f9ab1n848bufo1zf93qrmxaih3xn
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: si1qy41wg9g4tw5dh531uzq7ju3csnzs
-X-Rspamd-Queue-Id: 3BD6AC0018
-X-HE-Tag: 1796683363-444986
-X-HE-Meta: U2FsdGVkX18jtCYQgzdpEoManbGlJicW3znH0BNd84gdvTSIu6I0LJDq2yiJGlQ2Pp4UYyFikxcQ/VuJirFRvhgwFhJLbQiLt5phj3qn8N//7YW1+WaKpr7/DRgU7cn8zGLYIi71Ie5LmtwWtEE1AmD09f+Vm/rJ7HyMNigLzyzv0vDetzH8/yh3JvNxMTF3+JNF/CfTG7jpTOUyws1hVti7zuVfkF2PAQ/7DpAOS9uihoRQ4uuxmvXfNv475TENMJ8xf7Gk00KKXQJMTg0WOPRxuZzmkPjhN3aF4WjS0yWlRxa+gJdHZB2kfgIt651tT43ijuT9pLE131Cnz/vvpR5ywlD8mF4b9CFlQ7i/lgoq2Va23z2i7pxGPie+T7jNS4DVsegGu99rFPMboMME+ZpDWNhGCU++vZf7Bw2YeIfGAHo4ItJBTLCUiDK9nThPZtpiF+WdIpfWxYE0F3AuJAyrhx1p0581zPKF5QYnJEbywDxiIz4a6+fX4ldEE2SpFBHWaeFOzWK2o624Q42UxDK1A6camfLnlDwgRRVZlLR2pAsfvBSSuM8TIPg92isKWNRq+AtfrZqNFGFf552haDskG8dZHSD2Sw2guWVipy50mExtHkcI3S4W887MqIMPzdjZLyi0Ere5fQrqT+vzXJ09WxdKyeFdby/+deoPkTbiW19CgkqgYhBihZb1NYe9vnzF0oKR4nhdfmno2/lUtiizj5cVkqMRbUu541SjPbbiOTV3wJfxva0tlq9gNWorkzNe/8SlnRHx/DddaoK9wl2xSQIDzl2CY+nIsRdIwPsVGuWU9q1tHaP67XNTu6wvNJ4DwdT2cSUixi7ebc0PGwKz0P6cS1y1J3Q7wJCnyfRUrgEJNhxEiPdOagCgjCic0YJ7WRgXAjTFODfP5UmXAjIy7vJ6mGJbUZeeMUt9Bb103/ioisGkYJwbuTye0U+pakDBOAqZwan8A5OubGV
- bwooGOdd
- WpqY3tBG+QZDae/secYeEH+PTnjl1x2KL9b/LCWEQHOTK7aD66s4YVBSOHVaQwVijhRD8A8rUkR/JQsFQcs+ZMEatClwcIOiGhjNyae2LdNXfoHjUXNK+cCjmvfwXBy6u15WnWvATLwk9364LzF+eVKjfsyCP7wVGiy2YB8y3wiOEnvnvsVqI/8mnDbAiRvHZA2EmjySRO7sfjefKPiX1dTJhHPEOwX8r3TgvavzAjE5hwWBsXJvJFg0GG3E7l5qdyPyI+umX47DqK4bDNw5LW6Gq/0k+f5AV93IDe78QLyzvA6CDFotdq4L+71jOveadgWTtc2dlGX6AsBa3TVruXq62xa35Iq6Y11NQj2wCSop5IFDJYNfeCGsfmLDRiU8CL7NkEnYMAu0Wc/lJ0Ko1I2gmUnWDr2Ey+t5Xm5rHqtlq02ABAYHuki5n5O00zbRgEIQcFN+7lPb3JFVCShML586OF605XhKg2PgpCyWraXqcQl1PMcwqoD44rjBLvxYip7tuhQkNDEfygdzlv5fQrDkXBqk+pke7NQQyIpvUzxX4X4NOo4c2Chqld1OfGXULR20qcsc2fCrM1iC+dmUGiDGfgagKT+BLHaQlrrP+G7yTzTp5Y2g05+faQBnSMVTsPoAaVIlH9QqiHQYFxD20zPPt/RGBlYLwRKiuANxtufs3NTv4536aCztcyyClqo/26hwzDsffoZAA447ufPgPoUzJkLP3fbIDC8Xw1dyIkqQHF6aRPq6Iv9YCHqBlvL1sCTuMxr8znAtD2ArbcYu40DHAfOms/DZpaHJ2NaHgXeyW0CU2SeJ9+8wmrLPLN/lp+YO4H+5tmhvBOb0TNbD5x+MC7xy9Wd8QuxW5HoksDMlMjlARBVduSli0sQ==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796684207-980088
+X-HE-Meta: U2FsdGVkX18yJ7ECg9TBkgGKXlCz/HR1C2aALVhUxLJyuo6kH60SCwEzhYFSNLrTGohlY+u/UZYfoQWGNhVnBSBzxsA2xuNUHTOn+QxqmGiA/2grffVz1vusfXe3TxN6guObyD+jIX4K+BuDJsv/9Cp9I2/rmrtZl33WMBx30jGktg/wnPfR+4SjF5V+5umAZJy9+4sncmzUSY4F+32TOekttL9opWn81QdajE7wRYCN2nc4tOlDd7N8EEUno51+L6lhg32PGrDKHkmWdcAK7fQyvhEKH+GFioywLJ/eDkRY2XRxvsvwCFTqWTt0SRl/F/8rpPPOyO24nIb150FbZQKjyNcivl/Vfdtdve3HlbO1JYEKGbMcw8Wny5TGc/JS/ziOuOjzF7Y7g7hOuEVcEd8ELVqPQoCsePrl2L0U2UScgo8AWPDrkNBqLw3r6/J3Wm0W5QOtMbIlf/gPiuHY0RFc5mvkf/YBiIEJ12+hS5GPzKyRrZYbGbm0rNhZBVssqaEzhgWUn5ro+CQp3sXUiERmvAK+ttigFNpK8UXe5GUCg6OIfkrpHRqrgLLPPkiGsCBp1tRcUp7z6x1PcG2wi9yYOcsjDfqMDfYHrPZ6lALdKeGDGZIdoYZ+QGjvtFxPkuE0xESX2u4oZveOAMpcpGEDJsrCF3xjt4bdtHg8kbaJNQfYGeWn1ZfKuzvtwlY7NK82FHVNiRHvRH5zVo3rUjugIfxs4M9El3waUBqDPnaLbTkgT43cS0q7EKL0GJGL0CXHPdGRx2TzFwEl4QdMFtAZLrhuiqJsI/H8/ZiES+3QIoK7SGWMRldccHVz7FdHqDaSa/tPI33wM2NMynRU4MhbeD4PaGGY5wtfK9A5+8DKsGLgQNDxkhasAvZ0his46cG/FsCdySdRhv2MU2EQDuHm/mH9jNlQXc2D4q/HqvpwzRttZ664SORi59E1b0wSzfn2M266Zd04itoG01M
+ aQb6lrKj
+ yS2MwZp8JvJgo3i+iONoSNDo+ngf6S0VYHqRZcc2rUTxn1Ia+Hfn+SrnFUU8IYOVSXRTmKn8QwjlsHRWQ71gkU0a01NeLBoIX5ZoDnRT6RAYniCszjav7H8n1Z5dsYJGZgT7iMFul8uFCoGE4WlBpolrI+Pi1fr0mMrRQLB8bN2nfwUJjSqk7tP1cDPIZELzxznms1/ejO6DGCnlBbPIKNvPQ599qO21g6WfcFLA+TXXizS2tVJxdUFeLEwYrHdt/s2XrOHahO6Qx7BJLNB7l8i6ZUUgQ2iU2Vu2AHwrzEMovyGClCTi58ibj+ENJ7AO1Ppoil09j+KSY5kNY5pFhrZjvxf0c+7UGzoAZ7QvtGGbAT+PwwORTVd8zOhTaoFG98fdcWfte2rtzoIVm8AohMHr7x+3EobFnXoKbfVb+vPxWXd1b5H37idvh46djH0IWG9S7vpW1GqOWYwyeUHaCEQKC7JqkNSqdp7R+LP23zd/+6MccWu1z0kHEMlLdF/ztJ59fQwwAZukosC2BbmZLB2Z5BS4x5wcNGVuW
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,81 +155,63 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests/exec: TOCTOU race in caller_wait_sleeping() turns
-  kcmp() errors into SKIP
---
+On Mon, Dec 07, 2026 at 09:52:15PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
+> > Add a page that pulls in the existing runfd kernel-doc, describes how
+> > NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
+> > up a run, and link it from the userspace API index.
+> > 
+> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> 
+> As the next step I will reintroduce kselftest because only now it is
+> has an anchor, and I know how it should be in order to make any sense.
+> 
+> It'll be a model-based test with randomized runs and printed seed for
+> replayability. I'll figure out a common sense model that intersects
+> with the majority of the runfd.rst constraints.
+> 
+> Then, idea of runfd() will have implementations:
+> 
+> 1. The kernel source code.
+> 2. The specification.
+> 3. The kselftest model.
+> 
+> The invariant is that they must be always in-sync while still being
+> fully decoupled. Redundancy is good if it has a different viewpoint.
+> They essentially give the rails for a long-term feature life-cycle.
 
-commit bed72ad4bb2d27408fa680ad1d0bf456cb8ce0cb
-Author: Christian Brauner <brauner@kernel.org>
+This is around the ballpark what I'm talking about:
 
-selftests/exec: test exec with a task sleeping in a page fault
+	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/tree/tools/testing/selftests/runfd/runfd_test.c?h=runfd
 
-This commit adds the update-lock-fault selftest to verify that a task
-sleeping in a userfaultfd page fault during /proc/<pid>/ns/mnt readlink(),
-kcmp(KCMP_EPOLL_TFD), or perf event read()/ioctl() does not block an
-exec() of the target task.
+It's not yet cross-checked with the spec but I think it will stretch to
+that.
 
-> diff --git a/tools/testing/selftests/exec/update-lock-fault.c b/tools/tes=
-ting/selftests/exec/update-lock-fault.c
-> new file mode 100644
-> index 0000000000000..d57a6703f56c5
-> --- /dev/null
-> +++ b/tools/testing/selftests/exec/update-lock-fault.c
-> @@ -0,0 +1,547 @@
+I think the kselftest is pretty good:
 
-[ ... ]
+1. It's written in C, which is a better choice than Python, given that
+   this is CPU-only race-sensitive feature. I did not know what I was
+   after with kselftest, which made it a moving target. Now I do.
+2. It has an object-oriented clean design to support better test model
+   building, and clean rollbacks. I.e., it is a test suite that is
+   implemented as it was real program. Each failing case tests also
+   recovers from the failure and provides more depth than a
+   traditional unit test in this sense. If the current snapshot
+   does not, it is due to be fixed. And overall recovery is a
+   constant target for improvement.
 
-> +static int caller_wait_sleeping(struct __test_metadata *_metadata,
-> +				struct caller *caller, long nr)
-> +{
-> +	struct pollfd pfd =3D { .fd =3D caller->pipe[0], .events =3D POLLIN };
-> +	int ret;
-> +
-> +	for (;;) {
-> +		ret =3D poll(&pfd, 1, 0);
-> +		ASSERT_GE(ret, 0);
-> +		if (ret > 0)
-> +			return 0;
-> +		ret =3D thread_sleeps_in(caller->tid, nr);
-> +		if (ret)
-> +			return ret;
-> +		sched_yield();
-> +	}
-> +}
+   I.e., kselftest is not filled with "do_foobar()" type of procedural
+   rot and collapses to asserts as error recovery. I consider unit
+   tests harmful for the workload in question at least (actually
+   would want to say overall).
 
-[Severity: Medium]
-Can caller_wait_sleeping() return -1 instead of 0 if the worker thread
-finishes and exits between poll() and thread_sleeps_in()?
+   To summarize, the kselftest is doing best effort on "how it would
+   really work". It does not substitute real workloads but is still
+   pretty great; and extendable.
+3. Still, only 637 lines of C. As a design decision I avoided comments.
+   I.e., if it turns out like a mess, I rather want to refine the
+   harness architecture than add yellow notes.
 
-main thread                        comparer thread
-caller_wait_sleeping()
-  poll(&pfd, 1, 0) -> 0
-                                   caller_thread()
-                                     do_kcmp_epoll_mutex() -> error
-                                     write(pipe[1], ...)
-                                     exit and auto-reap
-  thread_sleeps_in() -> -1  <-- ENOENT or -ESRCH on exited tid
-  return -1
-
-When a non-leader thread exits, it is auto-reaped without waiting for
-pthread_join(), so /proc/self/task/<tid>/syscall disappears (ENOENT) or
-returns -ESRCH on an already-open fd.  Because thread_sleeps_in() maps
-both to -1, caller_wait_sleeping() returns -1 instead of 0.
-
-In TEST(kcmp_epoll_mutex), the sleeping < 0 branch runs before
-not_supported(&comparer) and ASSERT_EQ(comparer.err, 0), so a real kcmp()
-failure can be silently turned into a SKIP() claiming /proc/<pid>/syscall
-cannot be read.
-
-Re-polling pfd when thread_sleeps_in() returns -1 and returning 0 if the
-pipe is now readable would separate an exited worker from an unreadable
-/proc file.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D8
+Br, Jarkko
 
