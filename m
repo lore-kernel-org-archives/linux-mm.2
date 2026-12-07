@@ -1,107 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3E00606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 710A7606A31F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=c54m6Za4
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CTwAyMyx
 Received: by kanga.kvack.org (Postfix)
-	id 5ADA26B05B3; Sun,  6 Dec 2026 22:41:06 -0500 (EST)
+	id 10C266B00EF; Sun,  6 Dec 2026 22:53:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5849E6B05B4; Sun,  6 Dec 2026 22:41:06 -0500 (EST)
+	id 0E46C6B05B0; Sun,  6 Dec 2026 22:53:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4C2876B05B5; Sun,  6 Dec 2026 22:41:06 -0500 (EST)
+	id F3C6A6B05B1; Sun,  6 Dec 2026 22:53:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B7E3F6B05B3
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:41:05 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A2ECF1A07F2
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:41:03 +0000 (UTC)
-X-FDA: 85515786006.09.3C483E3
-Received: from mta0.migadu.com (out-103.mta0.migadu.com [91.218.175.103])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 6ACFC180013
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:41:01 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=c54m6Za4;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf06.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.103 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id CA4186B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:53:02 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 52AE61C4316
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:53:02 +0000 (UTC)
+X-FDA: 85515816204.01.1F50A6C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 86E8020005
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:53:00 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=CTwAyMyx;
+	dmarc=none;
+	spf=pass (imf03.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796614862;
-	b=HeUZh/qSmnuuhkCUE39c+2RONbjuKOOeCdJ3Gw4A4uLdZ5YiCXfTazZOxxMs+JlcEzrkJw
-	vrkmFjctfMBwhuf+p+DwzFNJs8nfb6xdRcVeBwLA6xu5Qupz9AyZGjP6hhZhK95aQYr4d7
-	FEBEvvBqkdZ6qCO//HH9k4n1CiGDeis=
+	t=1796615580;
+	b=VqzhsWhsIDIOEdBI6bhOHoi7GHrlgeTEfRExQVZrONXYLj41gbwlQCl9cM5rVTsXRxjnIS
+	IGKxkJ6N32/UpWuF9LEdhn5VFcJfabbUjoHX1wqY8h9hfRcydjEsYhqk8STiHN9IwCY9+N
+	g7lEuvoDretGd8u+l/rT4ayKMrcs5L0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796614862;
+	s=arc-20220608; t=1796615580;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4C19DpHy4nFzfAGAdHOv82G5Pc1h6yY5/VtqL6JAaUo=;
-	b=j30JZmybTZfkmzvgmD7iCfYRCB9yU1tAVq0PDB+mGMjqvm+cO8qmr2GRPsQSXqDkDxvrQw
-	fYVOxWs5Dc1QYCPn2XnJG398tVddyvQuEM4TO4vj9W5oIcpYUfKX29siLkK7ZI1Oh4H6A+
-	bF/LaGu/6Sm4y6KL7UYtrlWM9qwbe3c=
+	bh=JdzM433z0QsYXMPqUqf2eqWrn610RM9AUx8ixM6Z29I=;
+	b=gXsYPhsRlFtHRZaRvOO+1my3D6KCnC3OdAORsXNXWiwoLK8DLQTwau97U34EzycEWji2LE
+	9KPhQKWxJfbVU/hUqTWD7XK6x2LHZrUh0XXQN/Zkq5Ca0///tj0umDD42iQIyUnkeWHHdw
+	E5QNVQvW+yo7rx7H03Pi2wNzTQ6Lt9U=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=c54m6Za4;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf06.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.103 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=ffRTNOLZeztgbdzdWhZXOV79BcGIjNLDFv5Fm2Kcfow=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796614859; v=1; x=1797219659;
- b=c54m6Za4MqnT32tNE3dPqUM4H1EgtdXQxn4tBAo4yuNWPnyWFw8zEsbmGEYwM+hc1uJj4znd
- Uja3VX8bHVjR06zIKqs+8Aq3zLW28NieaHWi6x+K7r+knX0RMWTzYXWUxH2soSZFUqCCX4Zbtz9
- fYtqnDKq4fQGXcA7z0bMEACU=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id d6db4aed36ebb30f;
-	Mon, 07 Dec 2026 03:40:59 +0000
-X-Mizu-Trace-ID: d6db4aed36ebb30f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <c33beeb7-172b-415d-8b54-84626a04c721@linux.dev>
-Date: Mon, 7 Dec 2026 11:40:47 +0800
+	imf03.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=CTwAyMyx;
+	dmarc=none;
+	spf=pass (imf03.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id F1D196110C;
+	Mon,  7 Dec 2026 03:52:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB5D1F00936;
+	Mon,  7 Dec 2026 03:52:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796615579;
+	bh=JdzM433z0QsYXMPqUqf2eqWrn610RM9AUx8ixM6Z29I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=CTwAyMyxwMlD4tVDfLbRW4Ylu01Hty9VbAFewgaWKLVrONguP1TcgeRJMS3x34im/
+	 Us4LKMWbgKJGeaOY+nXA2pjv4BGdLJDOGs/0aVi5Zgr+ptnWcziPe8kZtVw+yB4v3O
+	 WqBC2GuLBTHEzkl/iatEwc2/0/vlTHfu5eGkKogw=
+Date: Sun, 6 Dec 2026 19:52:58 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qinyun Tan <qinyuntan@linux.alibaba.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, mhocko@kernel.org,
+ roman.gushchin@linux.dev, shakeel.butt@linux.dev, muchun.song@linux.dev,
+ mkoutny@suse.com, david@kernel.org, ziy@nvidia.com,
+ baolin.wang@linux.alibaba.com, usama.arif@linux.dev, david@fromorbit.com,
+ qi.zheng@linux.dev, yosry@kernel.org, nphamcs@gmail.com,
+ chengming.zhou@linux.dev, xlpang@linux.alibaba.com, ryncsn@gmail.com,
+ gourry@gourry.net, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 4/4] mm: zswap: mark the zswap shrinker
+ SHRINKER_NONSLAB
+Message-Id: <20261206195258.8b0146fd005ea26ab7dc52d7@linux-foundation.org>
+In-Reply-To: <4125a439-a89d-422d-8579-be33333bfa42@linux.alibaba.com>
+References: <20261123105334.2524066-1-qinyuntan@linux.alibaba.com>
+	<20261123105334.2524066-5-qinyuntan@linux.alibaba.com>
+	<axLPxM7DUjURvh1T@cmpxchg.org>
+	<4125a439-a89d-422d-8579-be33333bfa42@linux.alibaba.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/2] mm/mglru: shorten the lru_lock hold time in
- scan_folios()
-To: Barry Song <baohua@kernel.org>
-Cc: Kairui Song <ryncsn@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- "open list:MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU)" <linux-mm@kvack.org>,
- Ridong Chen <chenridong@xiaomi.com>
-References: <20261127060315.1119672-1-ridong.chen@linux.dev>
- <awnYv_mxag0b6Dny@KASONG-MC4>
- <42195463-c50b-4f80-ad2c-ecc106e4c2ae@linux.dev>
- <CAMgjq7BPMcW=F6KtMZe05Nq4kBqQp2Pv991YOt2qv_OLhkbsCw@mail.gmail.com>
- <ac71b91d-22ed-4209-abcf-1476dd0837d6@linux.dev>
- <CAGsJ_4zOQQn=Gjxnam+A5w9ufNHEBxoB+KKLvcEP9a_378DCuw@mail.gmail.com>
- <e4597f98-912f-4feb-b61b-cbad651a3c11@linux.dev>
- <CAGsJ_4wVFdhpeBfuvk13dQWi2N2dsXDEv+RY+gvevS1p=zoY6w@mail.gmail.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <CAGsJ_4wVFdhpeBfuvk13dQWi2N2dsXDEv+RY+gvevS1p=zoY6w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 6ACFC180013
-X-Stat-Signature: 8r1bnzqfu8q77cyqwtnw49fbzwkgmqwr
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796614861-471173
-X-HE-Meta: U2FsdGVkX19u6ZQ/wCwDiB04q0fL+a7GeVsNaV8RzQubN3c6EAwDeWuEOEU+X/dDf1NAKWce6m0fazKRSjjQnp3Tf+vJv6Q/0LDhuQNiCohUJwKahw8/P9lwRMj/DZkQsgZE4Umz3qY8jaisNkadk7+ZgINC+2h7Gwb8/jdXftvcvTfzqfs/DD8aHW/2k/WChJgvh7yJRNAs1ILEBMuvudED4/USIFqcslMc8hSgZTGgxB/vLStNzCJieA5FNv2kRebY2MpbEsQRsUtlehso+A0F2+38+jzLGen/U2DEKXy9fffaWdiMwdufUY9WqwbnroirvzsqNShkI+Cb8OaJPpoUUEQvYTmVHMwOD8MNjOqo8j5bslBYME32gNddKG76Pjq6Afp64dY6hto1c9R5cEIJKgftidZ5xMJ8Lao9sP08UwBXUtzOZZ/b/kcLv7Eys6qUNCIXC+FIllSYep94Dlj21vWOINGCeEi9U77MNoFdTnqRu0JY1UnfOsxbKieXh+yVi6be7XGWN/cMpyecB1gL7IWlSee4DOn6G6x6nk5y/wkaXwL+qnacdzitXPyj+TSNbYDXSBwKPCcy/Crn259z4zNE6TaDqzrDXElZHlBjXNVGGfc1haE5+KfbzWjff9PmVN7aLCLhBOIjAeMiJb0RiuxfvC/ivwjH+5W1JM5BjZBRM2L+DU5bUaKwD8NzxJZJQs6LKfwNzJyCQsqRBg6nKZ2deyTDTfv61ue5EpL2meOan+IH/tSY6/DJQTFGzlDiGq84erHC0vdfdKLrsL9HgWYorp/rt0VzfnUE2NyjDGaxSESeuNWiSgCDfPJM4anTTny6v92ZEOOdm+2mIR3aJQg9TBGDVkJJbzQ3tSTw86oQZhgnYNLhbsD4uwehqKBNWA2WIP4fAXspbmjNQI6BKlyPCuzcZgANnztp5Ide8lup/K8Du0q2evqXutKa3zzsPp6lK3tGGxsYhvz
- yDBeLAZ2
- 8fIqM7lRwBt0IvdOAScLtkU76BL/Y0Ow7pd+ICY0ULA/QOB+5F6KfPoUhWKoLGLwkmkPU90IKWrjPCQmTeplVV3dc57gNXpezxHso6buXgqK6+0gbwWe0JD7LymNFqq6Ms6542LFfinDXa5LfFcUx6ZMyCA/E7chWHz4+id8tQdSxXVmyh+tfgVMrgPEsMkBh3FkWqNjXr2kcX2yM++Ser9FSqbMKMCGeEIVsgO/CcPVPnRk/pS2vA463tFz6zpsmCA9F7e4nISwxPrUqXQ0fN2gVcKgic5L8ZWwyWeOaBZeZYj/7hS5NCqr/SnL7X+G7rWI9YX13SDtUFpORGj3fZN9vBG+qi5i6DkYf1SMlmLY+0612zHNdOHyVgiD3HrGss/9d+A5Wr8wJGcq9uCfkLg7RFdPOO5GHe31kNDyDPiopq8YbHQfR+t39q28nEsV4gKxs7UCqfuZKIhgvzpu+j1zfIhpkqe3FjuxDwUp4speLXM1oxC2fdblly7SHLXuZ4qpiftA9wWNQRw2fkybCAHQhnlTO6TLuReKH8ory9NrrOYKW+F3xNkefHQ==
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: gyoc5zszn4bptctm4bmpyacj1aw1h9yy
+X-Rspamd-Queue-Id: 86E8020005
+X-HE-Tag: 1796615580-80456
+X-HE-Meta: U2FsdGVkX1++C/Z6AZFA42XQcYkuLa6A0josRw2U4jj0UAx7CiHjSt6jDwCq8d6aMdpK/+ny417M8LJUKH8mMJKMitZdnVSX+IW+udJ+H3a8bXppjbMlWusKrDbfqXiOeF4Oh7SSTuyieVFRPx/ScuFF+v3P8WlNzNTY3JxOG74hcT9cYWhaXT16uYzSr4qDDMr/K4scRHhfpcms5o9+LVFlSxmso1oVOyudYUPBr+dFFt8EAGWq5RxcWeWsoImnfrYp75j2NRZqK6zjJXTDQjp5F1tpl7vZeiTBOaCfohbHiwiUbWYkYY7hytT54n1lSR4ZOsxeYesn5FqkRcbwNGJmenrMetMzBM8ztLLO/tzp1U2oBjYn7vTQT8uQMmO/R9MInQdDostnl8k2jUcO21k7LP46F/aQabvUj6RkhW61Y3kVzAtXnAhi961q+fwNAU9vAwenqpdTiz9wB3NO6zSa2W4FPD12BOrv9GZ/7WxRWkCAXWTuPi9/XfTF9P04b4OUWBMFaiXDfGgjM/Ppujb3Y4JFOWS47z8nBxFYg5WMzTFn+K6v0PLf6ljvg7Ffnbm0p8oHwwKBtOUNN4XXhtxWyKGEx9bppcDH/arZm39op9lw85eu+ZYjH3urjAL4TgCviKHju8HucgFLU4xMklLycgw5FJ29fMpey7XNZvqXaOg9QcB9HzUlnOUtAKNOx+INiIprMBuD+BAXkPwWyVTlmTlqudB7lk2IV8Yeler8V+xEZJO+J06g31W/xi1fNn9TjZmIWNBaqIM7B69EdA5hvGJbX0b5uVvrwCEVsffFbC5m0T9QGtpn/nXogItwC1grGrFRufwaamgkrcR4MxCnyPcBaDDbtpMw7+XuBk8lVdQI8pmj38rpYEvBEf+JAz3yXq1cdXJuVfCgpsqD2NkkGaZI4vPOO5E34g4mPM89FaKIx2e3E/aunOTZukDVtTOPset9k6QxfSPg0E8
+ F7gnFnik
+ uH27cPqbISZ9/p86YTV/S90CwCjFL8tskJ3vVVzJrZJGhe7yuaETbQIQlyZrPYtoohuojavqxUl9nXCucSgBhpM6BZa955DLzCIm0f1pL9K5i+ZzIWr0qIDXvTxzNwdd/7Lrbx5LQbXSEc2+tUfj5ynibuHTclH4/i7TdfJ5WKtkfoZIE2BPhTDtBCW3aEaTCtoW3cahs84NNNx5yr0s7b4knMut8iqt4McVok0PEaouIYRvzN8hsQ+2lMAcX1zVThjUGL22u73YOv7PRFsl/iU8SqISAHQLXHL479FI0LzDPLMNICw5+QBYgsP2ghJ4b75cYSFXGoRalcIFC2ht+9ZR1m//mEctMYyC/NxwzafXatn/zXlXdLVm8G3zKeo1OvHEDjQ5t3r9EdD5nTCt+kRPL4idFk8dDnoUhqxxBdUxoIve8HSqbsYXXgXnt8bwZ66++lta2mvA1gRUd7nNBqPTQ0nG9K6cZGWTn7S0fSk8bz8lf4w3MYsAPdgvalmoJRHvMdx350XzwvAWaFCHIAR6xFjGgRird7C+md2SigFnR144t/iJg+7qaSA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,117 +102,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, 7 Dec 2026 11:39:20 +0800 Qinyun Tan <qinyuntan@linux.alibaba.com> wrote:
 
-
-On 12/4/2026 7:12 PM, Barry Song wrote:
-> On Fri, Dec 4, 2026 at 7:00 PM Ridong Chen <ridong.chen@linux.dev> wrote:
->>
->>
->>
->> On 12/4/2026 6:51 PM, Barry Song wrote:
->>> On Fri, Dec 4, 2026 at 6:36 PM Ridong Chen <ridong.chen@linux.dev> wrote:
->>> [...]
->>>>>
->>>>
->>>> Hi Kairui,
->>>>
->>>> Sorry for the late reply.
->>>>
->>>> I've been looking at MGLRU direct reclaim tail latency on Android.
->>>> When many tasks enter direct reclaim at the same time they pile up on
->>>> the same memcgs and slow each other down [1], so the time spent under
->>>> lru_lock matters there.
->>>>
->>>> To check the prefetch on arm64, I ran the same kind of microbenchmark
->>>> on an 8-CPU tablet: random 4K pread() on files 3x the memcg limit,
->>>> one thread per CPU, all threads in one memcg, base and patched
->>>> interleaved in one boot, 5 rounds each. Reads per second per thread:
->>>>
->>>> threads    base     prefetch
->>>>       1     180688      +1.5%
->>>>       2     189663      +2.0%
->>>>       4     181787      +3.2%
->>>>       6     168018      +3.8%
->>>>       8     146523      +6.1%
->>>>
->>>>    From 4 threads on, every round was faster, and there was no regression
->>>> with 1 thread.
->>>
->>> I think this one-line change is fine if the data supports it.
->>> Usually, though, this kind of optimization warrants an explanation
->>> at the microarchitectural level, for example, using the top-down
->>> analysis model to identify where the CPU stalls.
->>>
->>> I assume prefetching reduces memory-bound stalls, but what I don't
->>> quite understand is why it provides a greater benefit in
->>> multithreaded workloads. Could this be due to increased cache
->>> contention and more frequent cache evictions?
->>>
->>
->> The benchmark is concurrent reclaim on one memcg: all threads reclaim
->> from the same lruvec and serialize on lruvec_lock_irq(). The prefetch
->> shortens the critical section in scan_folios(), so the gain is in how
->> long the other reclaimers wait for the lock, not in the reclaimer
->> itself. With one thread nobody waits, so there is no change. With
->> more threads, the more of them wait, the bigger the gain.
+> > This also fixes
+> > 
+> > https://sashiko.dev/#/bug/linux-9e938a12-299b-45b6-bc3f-dfab34a0132a
+> > 
+> > Would you mind adding this to the changelog as well as
+> > 
+> > Fixes: 03375203e1da ("mm: do not allocate shrinker info with cgroup.memory=nokmem")
+> > 
+> > please?
 > 
-> Makes sense to me. So, in the single-threaded case, prefetching
-> reduces memory-bound stalls, while in the multithreaded case,
-> shorter lock hold times also help reduce lock contention.
+> Thanks for pointing out the debugfs issue, Johannes. Happy to add that.
 > 
-> Perhaps you could use toplev.py to measure memory-bound stalls in
-> the single-threaded case and perf lock contention to quantify
-> lock contention in the multithreaded case.
+> Andrew, since this patch is already in mm-new, could you please add the
+> following to its changelog?
 > 
-> I think people would appreciate seeing these results in the
-> changelog. Personally, I'm quite interested in microarchitectural
-> performance analysis using the top-down model.
+> This also fixes a NULL pointer dereference in zswap_shrinker_count()
+> when the mm-zswap debugfs count file is read with cgroup.memory=nokmem.
 > 
-> If collecting these data doesn't take too much time (and I suspect
-> it won't), I'd appreciate it if you could include the results in
-> the changelog when posting this as a standalone patch :-)
-> 
-Thanks for the suggestion. I measured this on an x86 machine, since
-toplev only supports Intel. The load is the same as before.
+> Closes: https://sashiko.dev/#/bug/linux-9e938a12-299b-45b6-bc3f-dfab34a0132a
+> Fixes: 03375203e1da ("mm: do not allocate shrinker info with cgroup.memory=nokmem")
 
-1. Single thread, toplev:
-
-                   base    prefetch
-Memory_Bound      37.0%   35.8%
-   DRAM_Bound      14.1%   13.6%
-
-The difference is within noise. perf stat shows the prefetch does cut
-misses, per 1000 reads:
-
-                     base      prefetch
-L2 miss loads        9621       9151    -4.9%
-L3 miss loads        3512       3201    -8.8%
-stalls_l2_miss    1005849     949796    -5.6%
-stalls_l3_miss     721517     671991    -6.9%
-cycles            5171345    5155932    -0.3%
-
-The saved cycles are only about 1% of the total, so single-thread
-throughput doesn't change.
-
-2. Multiple threads, perf lock contention on the lruvec lock:
-
-threads   avg wait            max wait
-    8      17.7 -> 15.7us      76 ->  68us
-   16      52.0 -> 39.5us     200 -> 163us
-   24     116.4 -> 87.9us     332 -> 252us
-
-The number of contentions stays about the same, but each wait gets
-shorter, so the gain comes from the lock being held for less time.
-
-3. Throughput:
-
-threads   1      8      16     24
-          +0.6%  +1.9%  +8.4%  +15.5%
-
-I'll include these in the changelog of the standalone patch.
-
--- 
-Best regards
-Ridong
-
+No probs.
 
