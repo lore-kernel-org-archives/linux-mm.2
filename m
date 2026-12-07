@@ -1,121 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE9F6606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:33:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD50160A382B
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=an7XK/Lb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn515vUu
 Received: by kanga.kvack.org (Postfix)
-	id 4EAB06B00EF; Mon,  7 Dec 2026 06:33:47 -0500 (EST)
+	id 98DF06B05B1; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 49B9B6B05B0; Mon,  7 Dec 2026 06:33:47 -0500 (EST)
+	id 93F676B05B2; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 389B96B05B1; Mon,  7 Dec 2026 06:33:47 -0500 (EST)
+	id 855BE6B05B3; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 100996B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:33:47 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A016B1C42ED
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:33:46 +0000 (UTC)
-X-FDA: 85516977252.15.85037C5
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 0F3691A0012
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:33:44 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="an7XK/Lb";
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 57F7B6B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E34721205C3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:44 +0000 (UTC)
+X-FDA: 85516994808.28.DC192DE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 371FD140002
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:43 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mn515vUu;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796643225;
-	b=cpfC1lBPVALt3Xgx8By8RHWg7wlcGFdaiAeIS0r8pthn/UtiMAnUSyoe0d5tYWi5cAkCBV
-	Qi5ity4Jvi7ttzNje8vIdA3jCVqcvCU269QjUmPsqR5lMrSV/drMAIWNo/flLx7qExjhTE
-	8k5fWXt3Dl05YiuH09DJT3n5d2ZcfUo=
+	t=1796643643;
+	b=yp9qpSNFJMHTUUoEyzIBLkLzYTjfqcKMs0Og6WVSSDCS/r+OY/QnCjZu4w229X2rLJ2524
+	jCN58C5JNAV4avouirjF6HvWwA70DZUx0EpeUMw2pa7JPFRcxk+eKt2aCnfyD0b8wUtPWA
+	IS9to+MQfaVyGShWK6vWLVgdx4Yaj7A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796643225;
+	s=arc-20220608; t=1796643643;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=W2V9lDD+lLJSZrJNWdadit33H7NxdLmGwIy8rw7BL3w=;
-	b=lQa1MwbtWFx6D6q6QAAFT3uNKKSp6RiQM3GGSVq+1jXt2px7hioxEFjDZXopFeFGTFTcaZ
-	E/mVHYAf2FBcvDn8H9MWMJHhtoa0P8ruaPBSDPShan97WfEdVTncaH7B5bSV0e43LmAYvZ
-	UD5rIWZeouXGmWAKt8PemoC+asX2OSM=
+	bh=ZszRuq2ZvegQ0PnfOBxXob017xGPIZxw7sY7BXtYsJM=;
+	b=ryaryL24VTwx/W5PPUs4vQ+Tia1Rotbv7roGdeH5LHNlrQXVFHsMaxvdbyU0OxCjQ0Vj1s
+	ji3w4Rry0A05UKKLlbfFdphPtB+LkPIc4JKc4Il9TpgSVIWJ/b5rdW3oE2ZHnk4um8sAbC
+	zQwlrzHLXFBBSu0wdGH1CPKLECa/zmI=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="an7XK/Lb";
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mn515vUu;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B77C861E4A;
-	Mon,  7 Dec 2026 11:33:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72B81F00A12;
-	Mon,  7 Dec 2026 11:33:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A302B40EAF;
+	Mon,  7 Dec 2026 11:40:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83171F00A1E;
+	Mon,  7 Dec 2026 11:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643223;
-	bh=W2V9lDD+lLJSZrJNWdadit33H7NxdLmGwIy8rw7BL3w=;
+	s=k20260515; t=1796643641;
+	bh=ZszRuq2ZvegQ0PnfOBxXob017xGPIZxw7sY7BXtYsJM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=an7XK/Lb5gwvqDTfYIowGBSwQdBzMeLJbeSs491a+GDL7ZLBX3ZTDTqyq+dBAfPxC
-	 /KyBpXzxp8hrBeJQdib1rUhH+EKniLla7Pof8DvoLK8ZVxD0dJg80H5r1PFB94JGPE
-	 WPVxQoatnjXwRMcnMMix74OmEHmA6VIZT1gk2+VIvZBHXk66SVx/Edfc+SzYsddVpM
-	 9CFPdCMFnocEh4Z+8lpqYFCoeXcJZtaNF9ZmHNJmkmzxUjHliXu8mrj+rhtnsWB6k2
-	 ZC5LZOhKZwhpaRbd/KfHa/MMdNELbe/2UbXKkycdwn9QHERHuov7wUh4azJh9NVJlA
-	 9Rpntv0cVYj2Q==
-Message-ID: <sashiko-outbox-253911@kernel.org>
+	b=mn515vUuiK2yelYf1OoKFc5XoZ5ozFyRL6cgkyHRRtGjCJ2lQs4KT3mFV10SQUSqu
+	 10wwIVbdkT50yd40yTogFpj6zsvf0JivLm6xeJJZLQ5pKwr0PMwd6tIjbmSEikNhvJ
+	 ZFEr8tP3kEX70NqUnIxR6GlFm1wQHSKmt4Gu6GYwJfINdrfv5hGeOlss0bWqgVxFlk
+	 cRqbuT/DSPk7N6jCaDokQkth2pGopWRcnkZzDtccpa8/0GBywEQ2jYyoGgtDnflnOt
+	 E4ABhvhtC8pKBDnVebEgnzOACIPZXUwTseHM7MmA5Exw6986ixpF2gJrbzdfZYwYSq
+	 zRM2UmDaIZSUw==
+Message-ID: <sashiko-outbox-253921@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 22/29] fs: Support FSCONFIG_SET_RUNFD in
- fsconfig()
+Subject: Re: [PATCH 1/8] sched/numa: Sample the accessed bits of pinned
+ memory
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-23-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-23-jarkko@kernel.org>
+To: "Qiliang Yuan" <qiliang.yuan@linux.dev>, "Peter Zijlstra" <peterz@infradead.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
+ Guittot" <vincent.guittot@linaro.org>, "Mel Gorman" <mgorman@suse.de>, "K
+ Prateek Nayak" <kprateek.nayak@amd.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Valentin Schneider" <vschneid@redhat.com>, "Zi
+ Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Kefeng
+ Wang" <wangkefeng.wang@huawei.com>, linux-mm@kvack.org
+In-Reply-To: <20261206-feat-numab-series-v1-1-2af21ad24718@linux.dev>
+References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
+ <20261206-feat-numab-series-v1-1-2af21ad24718@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:33:40 +0000
+Date: Mon, 07 Dec 2026 11:40:40 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0F3691A0012
-X-Rspamd-Server: rspam03
-X-Stat-Signature: iyu1yxfiix36q4cjdxgzidarjgcgwrgc
+X-Rspamd-Queue-Id: 371FD140002
+X-Stat-Signature: xug56dzkzuxw914tsyzb67r4pnj6if7h
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796643224-921328
-X-HE-Meta: U2FsdGVkX195Xbt+5SdS9HnOQ/pa0UgnXkvn2UMHzSMw283L9tN+Dn/i5a9V/T2UCehYlJnDRKZs+agJ1kEeZDssL4bu+LoKl4/XFZqGz0vgJJpyUaxybxlXY4sh1qW8mx3wVxFyhJMC+kK5jfgWHctAkx5KZjWQW5D9hJ7xIZnoEcDtIwd0h+cH1EZw5rfIrA5a3PjTPgjSKxBEOL7lU4IEpr/Z6g+c/lXXv9/quPVYH0xStdjoCpxsn7LQrUhtdpNtd116VSCbDQycofYEoMwnXQLA1qwO2r7T6dIebK0Ouzjf1qAJz8pJa75VX68XQQbTj19ZcespTzobNy182YbKyoBIjpZSNOMrDvV5JhMcSXdOMdQ3fH1UujAzURMlSzUSS4GY5g2Ci1xm4EV84mOvBa3VesYPP7XqABu12KMjzS9dqi1yCLhhiJRrwZRZ7Zs7hbYuVRGuxsiIEzvEywxwdh3nxb2vtt8/rJBnADa6T+WwoCgvbLWpi7280HjArWgG9pDEpfo2vK1eAcGXmYTiABUKzF/KWpGPWeIA6snpXuOr7HWNp0fFz3Y98ysyIEmdJeuVUk0k5BbdJDvGzaynrBSSjZoTL64Bu0KKKj39l+Amo1qpNkWBuBvmCGB5qfUiRl3EUreOU+beYAbbRiKUtyi0Jx4eVwjg33UKDZcSWB0HJ9KNGK//mZesf+NPgFPLny0fGXFsTKiR1GmVxzhscWiBhi5gKyyWfpqH4i0JCKObM9iBQL/qvwL0i2RSpM/gc50ug0ubwegmFsDJQK4lZH9z/iZeZXvyv0LzfqQyxzP1olb/6fLrUh0XfVx7lvfzpy4/ONB92zM4B3OAthXli4Km9/6BqWK35yPuziCXnQGL/v37OdG2NWz6OAfDlzy8b1dlVauZnZowhQJUGHxISLx4Ox9VMMqA8HAdGiLiqVv2WNJrUrRnUq2fAxWJ1/FZHRbkGKuJdjdgoS5
- Ahw+ISTw
- ZSvfcXC0ViGyeZiv+zFN9ivbCnbcKLlsJTSgkNhTQFTdtZg0XAxpEBAodXQ7sM0gzHWoqfZFGw9x2Xbjy98Q3PYhWgFBMUD5h/OxfGFUjPWmb8fw0GdCPrGOVbdCq52A9jEhnPhg6tjbP93cxZR5zKVfKwqI7oj8pIBntuSN7OVPfFeQf3AHcp9U/4OIogmd7UsfO6CY1aIIJmULG/3Ndhw+ISs3OVsdg5iMnrOijl7vJdTsmwsiEDA7hKEUdTsaK5E/fnGlAqzRIVJeZeL92S8oXdchm+lIiVoOMSD/pWELgHLnQ4wVFB85FUxleFoayaDVCjHwfWphd52/AIOFwszE1T+ZAiKPlsSfzR4PcYdh/Wt19NkXpOB91HbQejSEflXTquFLuxBkQONc28Q9twarVUqHVaaLwIfWaMWjBBAwjfYpyFJqjJm/K+nCrkGmAKIG7idSOjDY0zMlucczTcaej8BzfO6nsPb9s0x+PPRU/iUV9b/RL8/6YDaUxO9Y9AywGkJi2osE3Kn3n+fXmDv854WxEXE38jAIe5RPXfgRgV1LDDHqAoHhUQmXybDLaUyxcLkklGPVI9UNZmVRxBxAknhKs1gXOhEsoqFj7vL6dTg3ogsfO4+NGzjAuoZL2QEvG04aHBS8V5C4fgfRhY311ux4vRjtbw1Cj49aTIyYGG+YEuJOMthWaluFeyOozv13ugMoyaOAMvVR3dgQqog0EnrfxFu7Mn1KJjKDfhwcfKVuCXltkOzF/9fXKdj/zsO7jWBpUCbt7VKmP0ufdplo+whvgYgHihrV7g6MSHa5tL6QSTn6s9GP2mDs28FFrAiBT/gk12+QMUt4MhpeLUHlnK7swsPMsL6k7JVsyIWLnMRmuXCr3yHpUcRj7kCEWOMi8nv4qbymDGb1HX/EWrKHJcj3klfk3qzt+ADJhO5jLN0+mXtGZPc6y5A==
+X-HE-Tag: 1796643643-983899
+X-HE-Meta: U2FsdGVkX1/DmV/ZS2Lk5JRXxWrByAYAZ3jv+n29DHjennjeCzIpoZOsEQUeOF8Flz1KKEhECQr58WXVMdyPPC2ulDcC1kmvT4hsZO5LdRT9FVZLQ3/rflgvSFaHCKl9L/qxbcwdhVKfGCjlQdw4KeaADN1SRnxHRyvHO5nExmw9WZ4ttj9euFoqCi1Xv8gS+iabjC1kdr470GbNQpLzdODDCPTQ2FK2ujiWxhC/gCE6Gi2kfKWoWYJBpzslecttJjlr37zvivO1k90hj5QUQejM04tYdpxEY61NO9nTcbbbQRFap7pmjbMMts6RFwxbLOoN5UZA2ZRVbSyeCVxtlr8ZKVBX6bixn7AcLRhi/yI5U5kTcO37SLa+E7DQlaPU2lBwBRu6+sL4UklWEc+iFkePRNq/Bot99I52qjN8qzz7+/CWxfms0qsRJAFLYkXfzVzOnIsPFw0rfae9tj0OD6Z6jLzng7rgRpHVcJfJnhbsV9Q3rPVl7X5iulLA5cpAanpTCoYbi8ps+Pq1zoXSDSHM4oBr5GNcNwXSR4FPROTmy2Y2+iA/Vy1dPetWUbgD5VuuOdbNDuPgZJso5PIObp3tdCpgsKp0I3gw7cHBNyqrZycIGx/zjzvk/WjLjOGAKWetGXsWqCcDf4Q+Qi1WmAJPxR+Muqx/HDXxngP/ujKA5PoiUzd+f3hFgHbk57VFaJ+zsAkEz7Z9RfFjvE3nu3l+50+tpw4P9sxzaFBQBNLOkY117Z1FSdg2953B/wyo/C85vi8a0+PkwjaMOz81cb58HRFc1eQKt83vkrjSEBp5REnmgvcUcYH18cG3/nEjaTyDCXJZRJyGjYI9iJ1QR0m4xdFVRxksjR4k7lZ1wI2jMPyi8Xa1eizDP/VkOY+DsCrEmLQ8I7IQ31+V6t5I7TOuSUTdPxQbeOnpEfCOQEFocsUNz61mK8wGts5SrSjpOPwiB49LThJXajqjrWx
+ NWKwjUUB
+ tGpmu8IbgCITZXTO6w9cuC3EMkw5X6Ra1JN5icoi/ACjzOAafGmsCRz0Jwl0zsCNMz+SA/LnBpS2WKHr+z+kQu/3D/NfhYxaQ+I0b58FIYXWQY6J7LzfUp0BPS8fAMPCLwOGEV3wDdtVvGTUlEvh3U879x/34J9qXBrSehG9781UecuYcELhB5WlPzlSIMKxihkhS11PcHoDTOKIBXAVJ0fFgzrs1tc1pDTMem0peYZhvoiVr9skw5l7oG6nw1lRo/9lNQUuhOjTp9UA+UNA6P+0uIzUoXLOEuPU04OMq0ETIALu8dLVoTBIo3SnNpRdrPk6SxE03fpKXyvgp4EV0+Y0bM5zcr2SMd1w7Ahe6nhiiB9yu5EQo6opnGoqPaT9EtVc44QQY2vDTs7Ee8g1fs3xJmiAkzJoq9XipymOhFPiXhLOoMrEUnhaeilMEr+Bww0UUwXrN9LV+tqzyX2r8G2fnFraZxyq7yDcPCaBIavsl1YMs/CD/mYBt3vPO5FYynu66nc69i1qU0opJW5pBr3ADl1j0hQYAbcCJAhgd7+TqCAESV7jFOJGVvdbuO2l0SISuKFkMuMfTF17pbAeqXmifTTkCdorsvL1UGdlZ41uvScwSCnagl2Na4bPSiShj/csrUx8zjYsCjoMR3UWng9qpJBKI+l9OOKE0wqkdhTEvkoMoIW1ejeKLh1S8+cQ01himzXvKPDcBQdg19b1hHAunSJy4XL80KF/7AQcPCYFVY7D8iuvhQdi41aXAx1M7LT5irrVv1O3lh38XMQ1PZlWwrX2P4oP4ynxf
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,143 +101,199 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] fs: missing security_namespace_use() in fsconfig_set_run()
-- [Medium] fs: missing ns->net_ns authorization check in
-  fsconfig_set_run()
-- [Medium] fs: run-bound ramfs and tmpfs roots inherit unmapped manager
-  fsuid/fsgid
+- [Medium] sched/numa: pinned memory sampling ignores
+  NUMA_BALANCING_NORMAL mode
+- [Medium] sched/numa: redundant second page-table walk gated on sticky
+  MMF_HAS_PINNED
+- [Medium] mm: numa_sample_pmd_entry() clears young bits without
+  updating folio flags
+- [Medium] mm: numa_sample_pmd_entry() unbatched young clear skews arm64
+  contpte
+- [Medium] mm: numa_sample_range() lacks arch_has_hw_pte_young() check
 --
 
-commit 168145c4d3c2f57073cb472b8f88aa2a662e13e0
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+commit 4157d1ea67f228a213fd834240238087129e0800
+Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-fs: Support FSCONFIG_SET_RUNFD in fsconfig()
+sched/numa: Sample the accessed bits of pinned memory
 
-This commit adds FSCONFIG_SET_RUNFD and the ->set_ns() fs_context
-operation so callers with CAP_SYS_ADMIN in a run's user namespace can bind
-a newly opened fs_context to that run, opting tmpfs, ramfs, and devpts
-into FS_RUNFD_MOUNT.
+This commit adds a page-table walk in task_numa_work() that tests and
+clears the accessed bits of DMA-pinned folios in mms with MMF_HAS_PINNED
+set, feeding the sampled per-node page counts into task_numa_fault() so
+tasks with pinned working sets still receive NUMA placement signals.
 
-> diff --git a/fs/fsopen.c b/fs/fsopen.c
-> index 70024870fefa2..309fe43d3e834 100644
-> --- a/fs/fsopen.c
-> +++ b/fs/fsopen.c
-> @@ -41,6 +46,68 @@ static inline const char *fetch_message_locked(struct =
-fc_log *log, size_t len,
->  	return p;
->  }
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index 8a55571b9719d..14a4a15ac2747 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+
+[ ... ]
+
+> @@ -4347,9 +4350,14 @@ static void task_numa_work(struct callback_head *w=
+ork)
+>  	if (!pages)
+>  		return;
 > =20
-> +static int fsconfig_set_run(struct fs_context *fc, struct fs_parameter *=
-param)
+> +	if (mm_flags_test(MMF_HAS_PINNED, mm))
+> +		node_pages =3D kcalloc(nr_node_ids, sizeof(*node_pages),
+> +				     GFP_KERNEL | __GFP_NOWARN);
+
+[Severity: Medium]
+Should this check sysctl_numa_balancing_mode & NUMA_BALANCING_NORMAL
+before enabling pinned-memory sampling?
+
+When kernel.numa_balancing is set to NUMA_BALANCING_MEMORY_TIERING alone,
+folio_can_map_prot_numa() skips top-tier folios so normal cross-node task
+migration stays disabled.  Without that check here, numa_sample_range()
+walks and clears accessed bits on slow-tier pinned folios whose counts
+task_numa_fault() immediately discards, while top-tier sampled counts pass
+through task_numa_fault() and trigger task_numa_placement() and
+numa_migrate_preferred() migrations across top-tier nodes.
+
+[ ... ]
+
+> @@ -4468,6 +4476,12 @@ static void task_numa_work(struct callback_head *w=
+ork)
+>  			end =3D ALIGN(start + (pages << PAGE_SHIFT), HPAGE_SIZE);
+>  			end =3D min(end, vma->vm_end);
+>  			nr_pte_updates =3D change_prot_numa(vma, start, end);
+> +			nr_sampled =3D 0;
+> +			if (node_pages)
+> +				nr_sampled =3D numa_sample_range(vma, start, end,
+> +							       node_pages);
+> +			if (nr_sampled)
+> +				vma_set_access_pid_bit(vma);
+
+[Severity: Medium]
+Does gating a second full page-table walk on MMF_HAS_PINNED double NUMA
+scanning overhead for processes with no pinned memory left?
+
+MMF_HAS_PINNED is never cleared once set, so any process that ever did a
+single transient O_DIRECT I/O (iov_iter_extract_user_pages() ->
+pin_user_pages_fast()) will run numa_sample_range() on every scan
+afterwards.  Since numa_sample_pmd_entry() only skips !pte_present() and
+walks one base page at a time, it re-locks every page table and calls
+vm_normal_folio() and folio_maybe_dma_pinned() even on the PROT_NONE PTEs
+change_prot_numa() just installed, extending PTL contention and
+mmap_read_lock hold times.
+
+Could sampling be done inside the change_prot_numa() walk, where the PTL
+is already held and folio_maybe_dma_pinned() is already checked?
+
+[ ... ]
+
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index ffe4e45cc97d1..d11c38828ee87 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+
+[ ... ]
+
+> +static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
+> +				 unsigned long next, struct mm_walk *walk)
 > +{
-> +	struct nsproxy *ns __free(put_nsproxy) =3D
-> +		runfd_get_nsproxy(param->file);
-> +	struct user_namespace *user_ns;
-> +	int ret;
+> +	struct numa_sample_walk *sw =3D walk->private;
+> +	struct vm_area_struct *vma =3D walk->vma;
+> +	pte_t *start_pte, *pte, ptent;
+> +	struct folio *folio;
+> +	spinlock_t *ptl;
 > +
-> +	if (!ns)
-> +		return -EINVAL;
+> +	ptl =3D pmd_trans_huge_lock(pmd, vma);
+> +	if (ptl) {
+> +		pmd_t pmdval =3D pmdp_get(pmd);
 > +
-> +	user_ns =3D ns->mnt_ns->user_ns;
-> +	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +	if (!(fc->fs_type->fs_flags &
-> +	      (FS_RUNFD_MOUNT | FS_USERNS_DELEGATABLE)))
-> +		return -EOPNOTSUPP;
+> +		folio =3D pmd_present(pmdval) ?
+> +			vm_normal_folio_pmd(vma, addr, pmdval) : NULL;
+> +		if (folio && folio_maybe_dma_pinned(folio) &&
+> +		    pmdp_test_and_clear_young(vma, addr, pmd)) {
+> +			sw->node_pages[folio_nid(folio)] +=3D HPAGE_PMD_NR;
+> +			sw->nr_young +=3D HPAGE_PMD_NR;
+> +		}
+> +		spin_unlock(ptl);
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Should numa_sample_pmd_entry() call folio_clear_idle() and
+folio_set_young() after clearing the accessed bit here and in the PTE loop
+below?
+
+Non-reclaim accessed-bit scanners such as page_idle_clear_pte_refs_one()
+propagate youngness to the folio flags so folio_referenced_one() can
+recover the reference via folio_test_clear_young().  Without those
+updates, hot pinned folios can appear idle to page_idle and DAMON, and
+shrink_folio_list() can miss references on pinned file-backed folios or
+transiently pinned folios once unpinned.
+
+> +	pte =3D pte_offset_map_lock(walk->mm, pmd, addr, &ptl);
+> +	if (!pte)
+> +		return 0;
+> +	start_pte =3D pte;
+> +
+> +	for (; addr !=3D next; pte++, addr +=3D PAGE_SIZE) {
+> +		ptent =3D ptep_get(pte);
+> +		if (!pte_present(ptent))
+> +			continue;
+> +
+> +		folio =3D vm_normal_folio(vma, addr, ptent);
+> +		if (!folio || !folio_maybe_dma_pinned(folio))
+> +			continue;
+> +
+> +		if (ptep_test_and_clear_young(vma, addr, pte)) {
+> +			sw->node_pages[folio_nid(folio)]++;
+> +			sw->nr_young++;
+> +		}
+> +	}
+
+[Severity: Medium]
+Does calling ptep_test_and_clear_young() one base page at a time
+undercount arm64 contpte-mapped pinned folios and amplify atomic writes?
+
+With CONFIG_ARM64_CONTPTE, contpte_test_and_clear_young_ptes() aligns to
+the full CONT_PTE_SIZE block and clears the accessed bit across all
+CONT_PTES entries on the first iteration.  That iteration counts only 1
+page instead of CONT_PTES, while the remaining CONT_PTES - 1 iterations
+return false after re-executing cmpxchg_relaxed() over the entire block
+(16x to 128x undercounting and O(CONT_PTES^2) atomic updates per block).
+
+Omitting a pte_young() / pmd_young() check also causes unconditional
+cmpxchg_relaxed() writes on cold arm64 entries and ptep_xchg_direct() /
+pmdp_xchg_direct() TLB flushes on cold s390 entries.  Batching large
+folios with folio_pte_batch_flags() and test_and_clear_young_ptes() after
+checking pte_young() would avoid both.
 
 [ ... ]
 
-> +	put_cred(fc->cred);
-> +	fc->cred =3D get_current_cred();
-> +	put_net(fc->net_ns);
-> +	fc->net_ns =3D get_net(ns->net_ns);
+> +unsigned long numa_sample_range(struct vm_area_struct *vma, unsigned lon=
+g start,
+> +				unsigned long end, unsigned long *node_pages)
+> +{
+> +	struct numa_sample_walk sw =3D { .node_pages =3D node_pages };
+> +
+> +	/*
+> +	 * Like the MGLRU page table walk, clear the accessed bits without flus=
+hing
+> +	 * the TLB: a stale TLB entry only hides some accesses until it is evic=
+ted,
+> +	 * and a flush here would interrupt every CPU running the mm.
+> +	 */
+> +	walk_page_range_vma(vma, start, end, &numa_sample_ops, &sw);
 
 [Severity: Medium]
-Should fsconfig_set_run() check that the caller is authorized to use
-ns->net_ns before assigning it to fc->net_ns?
+Should numa_sample_range() check arch_has_hw_pte_young() before clearing
+accessed bits, like MGLRU does in should_walk_mmu()?
 
-runfd_share_nsfd() allows a run to hold a network namespace (such as
-init_net) owned by a different user namespace than ns->mnt_ns->user_ns.
-Unlike runfd_check_namespaces(), fsconfig_set_run() only checks
-CAP_SYS_ADMIN in ns->mnt_ns->user_ns.
-
-An isolated task with CAP_SYS_ADMIN in the run's user namespace can bind
-an nfs context (FS_USERNS_DELEGATABLE, NULL ->set_ns) to that run and
-pass addr=3Dfe80::1%ifname to fsconfig().
-
-nfs_fs_context_parse_param() -> rpc_pton() -> dev_get_by_name() then
-probes whether ifname exists in the foreign network namespace before
-FSCONFIG_CMD_CREATE checks mount_capable(fc).
-
-Checking net_eq(ns->net_ns, current->nsproxy->net_ns) ||
-ns_capable(ns->net_ns->user_ns, CAP_SYS_ADMIN) would close this gap.
-
-> +	put_user_ns(fc->user_ns);
-> +	fc->user_ns =3D get_user_ns(user_ns);
-> +
-> +	fc->run_bound =3D true;
-> +	fc->run_mnt_id =3D ns->mnt_ns->ns.ns_id;
-> +
-> +	ret =3D fc->fs_type->init_fs_context(fc);
-> +	if (ret < 0)
-> +		goto err;
-> +	fc->need_free =3D true;
-> +
-> +	if (fc->ops->set_ns) {
-> +		ret =3D fc->ops->set_ns(fc, ns);
-
-[Severity: Medium]
-Does fsconfig_set_run() bypass security_namespace_use() when binding the
-context to the run's foreign namespaces?
-
-runfd_share_nsfd() and runfd_check_namespace_use() call
-security_namespace_use() for every namespace in the run that current does
-not already belong to.  Here, fc is bound to the run's user_ns, net_ns,
-mnt_ns identity, and any namespaces consumed by ->set_ns() without
-invoking that hook.
-
-A process confined by a Landlock ruleset denying
-LANDLOCK_PERMISSION_NAMESPACE_USE (or a BPF LSM namespace_use policy) can
-therefore attach an fs_context to those foreign namespaces even though
-setns() and CLONE_INTO_RUNFD would block it.
-
-[ ... ]
-
-> diff --git a/fs/ramfs/inode.c b/fs/ramfs/inode.c
-> index ef91b933d4e61..f4b7c9ee2325b 100644
-> --- a/fs/ramfs/inode.c
-> +++ b/fs/ramfs/inode.c
-> @@ -319,7 +319,7 @@ static struct file_system_type ramfs_fs_type =3D {
->  	.init_fs_context =3D ramfs_init_fs_context,
->  	.parameters	=3D ramfs_fs_parameters,
->  	.kill_sb	=3D ramfs_kill_sb,
-> -	.fs_flags	=3D FS_USERNS_MOUNT,
-> +	.fs_flags	=3D FS_USERNS_MOUNT | FS_RUNFD_MOUNT,
->  };
-
-[Severity: Medium]
-Can a run-bound ramfs or tmpfs root end up owned by an unmapped UID/GID
-from the external manager?
-
-mknod_ptmx() in devpts handles fc->run_bound by preferring the run's
-mapped root UID/GID, because the manager's fsuid/fsgid may not be mapped
-in sb->s_user_ns.  ramfs_fill_super() does not do this and still assigns
-current_fsuid()/current_fsgid() with mode 0755 and no uid=3D/gid=3D options.
-
-When the manager's fsuid/fsgid is outside the run's ID map, container root
-fails capable_wrt_inode_uidgid() and chown_ok(), leaving the ramfs root
-(and !CONFIG_SHMEM tmpfs, which shares ramfs_init_fs_context())
-unwritable, un-chownable, and un-chmodable from inside the run.
-
-shmem_init_fs_context() in mm/shmem.c has the same default for
-CONFIG_SHMEM tmpfs: without explicit uid=3D/gid=3D options, the root inheri=
-ts
-an unmapped manager UID/GID and cannot be chowned or chmoded from inside
-the run.
+On NUMA-balancing architectures without hardware accessed-bit updates
+(such as arm64 without AFDBM, riscv without Svadu, LoongArch, and s390),
+clearing the accessed bit causes software access-flag faults on pinned
+memory.  On s390 in particular, pte_mkold() sets _PAGE_INVALID and
+ptep_test_and_clear_young() invokes ptep_xchg_direct() ->
+ptep_ipte_global(), triggering global TLB shootdowns on every pinned entry
+as well as faults on the next access.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D22
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-feat-numab=
+-series-v1-0-2af21ad24718@linux.dev?part=3D1
 
