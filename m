@@ -1,95 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67802606A690
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C4CA606A337
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 16:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/MKB07D
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6lFgPu/I
 Received: by kanga.kvack.org (Postfix)
-	id 237786B05FA; Mon,  7 Dec 2026 10:59:31 -0500 (EST)
+	id 2DDFE6B05D4; Mon,  7 Dec 2026 11:04:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 20F346B05FB; Mon,  7 Dec 2026 10:59:31 -0500 (EST)
+	id 2922A6B05F4; Mon,  7 Dec 2026 11:04:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 126116B05FC; Mon,  7 Dec 2026 10:59:31 -0500 (EST)
+	id 1CBE26B05F5; Mon,  7 Dec 2026 11:04:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A00FE6B05FA
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:59:30 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id D7D2DA0955
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:59:26 +0000 (UTC)
-X-FDA: 85517646732.06.BA35C91
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 3638640008
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:59:25 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="P/MKB07D";
-	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9D0566B05D4
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:04:13 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 27A3D1C41F2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:04:13 +0000 (UTC)
+X-FDA: 85517658786.01.7BB60CF
+Received: from relay.hostedemail.com (unirelay03 [10.200.18.66])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 2CEDF80017
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:04:11 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796659165;
-	b=a7RwKrXPvqheU9CshXWTZ6n6dLF8NSbS/jS2MiunvWeQV7i188027YeD5cw006X/1JX3rN
-	2Fg35VT0YbiE8XF+4Qrra4iSAzgKTSBtrLc+k6dKkLiywSR3fe2IqNH4m4ZCrv3kBtLv3w
-	2a6DbECFfmIp8e4VrDuHjFtmmueQAjU=
+	t=1796659451;
+	b=yBCu607eXDkhUWc/L0jcn34BLUA91Tu+3vLcfjvmGyNnHSTWsM7V7rG4xw95hPt8FBOzKg
+	dEUENoS9lM2NJfTNrih7DD8KXO5BhaTJ5xhD9+kxRF0RJxiSO73AcRpEDqpElBBj+3ChUE
+	/YRnMvsN0YPwLXYAOQD3noBG7PevpdA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796659165;
+	s=arc-20220608; t=1796659451;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OFk+KRsvO8ZIZj6EYUgAtMDLKj5swAW1gHvqqGN5+2c=;
-	b=PliiBKksOzDiguJP6/TRRRqdc4Id9cY8hw9xGH7XdO+vQ2+fbqqMqQODDYnqSdb7T1Gqt+
-	tWHHsiKfdu7Mt6eDHsmm4YK+0JCZ1q51Frla4PM3pfEX6NiZdhRpg3s0XDCMwfkdfn7eEu
-	Rr0wpaCJ6BaKp+97IyRv5lbLJ1ziZrA=
+	bh=XzmsfSU7Fx1LRnqu5xAn/zQm9u55eOvUqAjBeVGSR3Y=;
+	b=Tz999OuW2URgWO1BwZK1XJUL9LjYu+fZibVbAclZtBpPgIUs1k1ddhokUjVv6Qwl1wWpuP
+	elaOtZ44qyY1Zkc3kaF9M4jCwehOxhaB8DbCb7lxQmG6wwM/JyN4yrHHevuIHcEXJ6W54I
+	4NokyJsvaoZqxn7TVAsG6ED5AvtmHpA=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="P/MKB07D";
-	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5F7D445357;
-	Mon,  7 Dec 2026 15:59:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6371F0093B;
-	Mon,  7 Dec 2026 15:59:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659164;
-	bh=OFk+KRsvO8ZIZj6EYUgAtMDLKj5swAW1gHvqqGN5+2c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P/MKB07DdtOBPe/Cw0TRTLUeINT5KfEx1CMathWr3daks8TiixjW2daug3EENoyrU
-	 1319wFlhYlyOyuJIS47CyKJQ4mkOhsUYeWjH+RCLuiZ05B3+K6w3x2OSoldPK/NFxz
-	 P9G0xE7D94pN8YYD2PxknXSjUCVWjwJxcNWFd4jDsIjIkbpirlE9C7jwvgJ+tl6+8L
-	 U5o+Lu//ffhq+uaGJG+9y7K3ljsuCXDNemCwqUYG0R2B2AhWzTuuuj8vwvf07N9IUa
-	 DJ41IDAQ+3FVyrS8NFcJgBJ+WGjy+sagerLcXwBRX557ubuoHTUNFKbQMy+B1Yo8fj
-	 LkFojELTiokbg==
-From: Mike Rapoport <rppt@kernel.org>
-To: linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org,
-	pratyush@kernel.org,
-	Pasha Tatashin <tatashin@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Subject: Re: [PATCH] MAINTAINERS: update Pasha Tatashin's email address
-Date: Mon,  7 Dec 2026 17:59:18 +0200
-Message-ID: <179665914819.3555821.10367942906587836246.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203214140.906970-1-tatashin@kernel.org>
-References: <20261203214140.906970-1-tatashin@kernel.org>
+	imf30.hostedemail.com;
+	none
+Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E03BCA09FF;
+	Mon,  7 Dec 2026 16:04:07 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id 66A3B20010;
+	Mon,  7 Dec 2026 16:04:02 +0000 (UTC)
+Date: Mon, 7 Dec 2026 11:04:00 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Nam Cao <namcao@linutronix.de>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
+ <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
+ <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
+ linux-perf-users@vger.kernel.org, David Hildenbrand <david@kernel.org>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
+ <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
+ <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>, Justinien Bouron
+ <jbouron@amazon.com>
+Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
+Message-ID: <20261207110400.1032794d@gandalf.local.home>
+In-Reply-To: <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
+References: <cover.1796634200.git.namcao@linutronix.de>
+	<456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+WM37eWAl9EzaHaVp9VDxvgLSn6/L1maM=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=XzmsfSU7Fx1LRnqu5xAn/zQm9u55eOvUqAjBeVGSR3Y=; b=6lFgPu/I3K7RKlMN5GmkeWIruov10GS7rBVah6ghHfl8IwZHD9kskE1UC+IDrgsWltvdDmUmwU9gQcd+QTBrH33bNI+1suWoOGeD0SgYBtVQmXsA2qJzuS4naWStLaW0F2HWzEeOzUOFrUM+BynYRMhqyTBGgAgTjyLWDdO5UE0=
+X-HE-Meta: U2FsdGVkX19H9w1NfKYGk48S6J4wko5y+RgfJI/FqnokoMwZ3IYMPnj4PMTeXa70hrHoF6jfeddlMnWrsclcqXDoOgOu7cBKxxnco6EwbP2rY0b2XR+CjNxjFNXt6O11VvPpkiB8V1caUs7MHLkrIfIhObyLmXSvzE/7h7D36IjBuJYGW3TH8MlLU6x4TW61mYgk+O1daO8Bs6KF5QCir4DumQVudW48fgMIASzsEO3dBIqg+jFf4bVfMjqQedS3ATdPasSHCB2QqaQ8Vx/crDIBv473/e3XbGkSsFXOhAvFPhHflXr6EjBeVMncBm8t3RfSADxPgWWdC12Visv74SBdhtmPVcKx3huDh3za/t6iSQgI1lvQ8kqCH4Yh3HGTGKeZlAeSKGs=
+X-Rspamd-Queue-Id: 2CEDF80017
+X-Stat-Signature: iyq1mcy6dba8uk7ocmggkodjrrertg6n
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 3638640008
-X-Stat-Signature: ceikat6bc5etzgs5dz1ntrygc96ze64r
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1796659165-539314
-X-HE-Meta: U2FsdGVkX18jQXm2gs6TpIDPmdd6YxHQM4tbtgUGUVL0R9l8NXFjbJ92zJMbvJjfYaC9ZO1YiCuXrI6F+P9kNaAEUUgF6SFNjAphr9EZN+FN7LcTQP1QMBTwTCvos0pGbRhVF5+qTI0c8UNsLX6/RNiokNOrF2w6pvwxN5e0zLJanyoMpkbMHeG2sJd/gr2lGovc2ZjrWcSwdj6lhgg71ltV7y8HU7NMn/ldicTsQMspj6+tKtGpeywfoO/Phjx5ZPm8nEZ3OxXb46ONpNGDDAPpKj1ufeiJhGjCxwWeCcZQmc2mwmyEyHduzybz4Hc2F7o+E7+W/NKbbIvr0KwHe9/SgjHaHjfSNLtDVmXBdCaFgmcytd27HJ8jemQavc9ZM9OdouBcKSHOgckTyzRZKR+GL163Zs7ebdEGkuxW9ZDDXGKcinp96g8sSnFYMnvNnDfTVf2cKcybxgYfUnUyJoaVDzS8AqGt/kp36dlk2tKMbwo19gBJ9eryqlFL6DSmIzdnc0dwKta8DvAL6LtxMiUEg63GCfdziI7Bz6iU4+g5RZ8nYa7dVWjLin2SWZ1JJO79WEtwB49rUIlSWrlZPaRR6bOJ34pH8l9TcjvCeH6oHh80dNJRjkBTj7Cj1hE7Cygu8bcTvcNJ6yD3YhlbxnrtnJfAxFGQYQk05w+/AwYf4WuM+qUGu508vdy1h/SWjxg5EuR/oHI9G4OIdq84FdBZGxgYmNnNVAtawKSHN1V6NcbJ+R6n3IGhAjb2cK85rki4+o71zm9/UkAVV1YE7/SQzBjdjq7QDtZO9FEpHVJ5uf64wQ7YQ81PWFbU9xFoCQ138Use4CN4mD59FHTL9rGqQrmKzjwDW1rMmNTU2MyYdW3TQY4L9Nh/vxd/WfSq0oKFh5JnnioOYqv9AMM3sOMNFwjCxZI3xGEff4Zc2sDUg3IBzeUNj9d2AMcxTb+QvY6uz96Zf8bcgveXlIH
- 9KA4/d+M
- VfmkB5ubbtOHKTwrNfIrYl5v2LEx/YYR4dfqCMYkplCi1MMCQCyGU++702XIIX3spHcmuezI/Uzxk4Ipk4t+DzUmQfKXmQdpZAx/KuKvENUBzdlsBZEhlrWWfbAt2A9g6QUKTBAGD/IRoS9XV4zHsaADZ8BRbsDw2ro5s4j03KhFsfpbhcuwXS9BJXZGivOAnv50C5uT6/mHoJRsRToJ6AWzyLTeN++n7nlnfpksKyaxrrKXw5+F8yDHSsetcY+TKf5Pc4yc8hwlASe23aPMPx/lsPoKsjnTw737j2ySfM1b/MDTUCYUnbHu6/8e4CBbZj4b1RviyVMv4X2OxTg3Yz4GAKr+03vQbPaLf95ghMq/C4Tu1+dy1SBImfRqkPjyP3KchqKNg0mQYByNiPdUkYBMckDWTMyBTmc3JtGrX1lxr2HS3DvvwNLGj+DnQ8JZqd2eYpwkBfTUiCcnSIjx//XOvroPtzUhdRgKshdG7klQD5Rd+XpLczgYB4PfK6rHJKh7xhlsHCYEAB6rqvdnEvuqzJQ==
+X-HE-Tag-Orig: 1796659442-374561
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796659451-668829
+X-HE-Meta: U2FsdGVkX18gp8yg3tg5rOO5LNX72GsRcWHNX7lYfb08LkQVGDVVHN6TkC5rEA5Aqc1shTPh0qLPWRjy7Vo6z0O61BeNgRjZQhTwr+GJRZeaMKceJCxXxxnd2KnE/B9el5Mkp6BhKvR7B0/9AcavEQ8crYR12SPHgoF0nu/xYt+xsYSsVbFssC7I4da5k3FlkMeTSOYbctqB9CjRJIDqPRy69Qi3U7MoJK7oQzQMKcrzZ2fZkxWPb21Hi/h/xbetbsRKl01wmFow0zqTavNjV8HarFt+PxWfH6siOE+Pmr5kwwaplk9chs+DTFqPWuSQD5INUKTBhsrsxpAnRaSnDu43T19d7+uS3+Q4I3vvv0NMQqKH+u5ihnuxLiZh7U8x0t64kz2x67GKnbZ7Kc1G5YWjpm5otimCgNWi0H8EiPRWcZHjHQjyMb1sRXO0Q/7oWs05ejSli4loI09AHy6a0hqC9dDCV09n0bPRSqRDGf0TBw8T7RVBeMyYh4SBqw09KrxwFs2NnCPFr07dMo92jK7xJHT800pfnnqZ+Ve0E1JS3YCYYX+0to8WRtS8pazVqEWZnO4BiKanHj6wRa1vJs2fEDF2E99NQCGyOwxJvbUKtqSAgZ5rhr+mMLZOFOrm/FdJhok8Z6ZeyPHIQ5XuGREuzKdCgn1yWsAga0Y22TnPyXIsWlCckn6zyfTiKtDlABJXYkYre+0fNYaolZ6yh5SDSLJhE76JlS9mTKraHRVf8Q1pFxHoZbl1aYZgScT26HqWtuKyQ8Iq8NmqQA5i5kyMeoHIKIaNwZ2tzEINoVeIqxrhtkdrhqOkeQ1tXg3ht/L8PZ5St6h90nV7WEWh4vRswM1yrW6rGA3bE3Uo+7zgMVTPnKuhWb8gW/l1rWaAPAQFcnxDRM3R0RLUio/s0sVI95HqZ+mhq9R2S/lY503x7+teDAwx7UIuzzYJSqSgFaJui4Au8spGmdcOoJT
+ zcHu/nEJ
+ kUTs2tMYffmEzOcVPIv6hAfddUDGNb2VhzAbK+KPILraeEQiHOaU4k/sGw/9KIygxFdLmVbtsfDWVXRxppO5H+PaLPI2L+xOBecvgFd+WeErAR3iexfl1ewfhejka0gLB8JeNbTVGAjKEwyGMWrvr7WbDbA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,28 +101,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+On Mon,  7 Dec 2026 11:01:00 +0100
+Nam Cao <namcao@linutronix.de> wrote:
 
-On Thu, 03 Dec 2026 16:41:40 -0500, Pasha Tatashin wrote:
-> Sending larger patch series through Gmail SMTP has been running into
-> rate-limiting and delivery problems.
+> The page fault trace points are only implemented for x86 and riscv.
+> However, there is some interest in adding this for arm64 as well.
 > 
-> Update my email address in MAINTAINERS from pasha.tatashin@soleen.com
-> to tatashin@kernel.org.
+> Instead of repeating the same code for each architectures, move these trace
+> points into mm_account_fault() and make them available for all
+> architectures.
 > 
-> 
-> [...]
+> Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
+> Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.com/
+> Signed-off-by: Nam Cao <namcao@linutronix.de>
+> ---
 
-Applied to all branch of liveupdate/linux.git tree, thanks!
+BTW, there's been sever requests to me about timing the costs of page
+faults. I currently do it with hacks with kprobes and function tracing but
+it would be really useful if we could have a page fault entry and exit
+tracepoint for timing purposes.
 
-[1/1] MAINTAINERS: update Pasha Tatashin's email address
-      commit: 8c7fcdaa1f2b6106280afa6935956e697e2a284e
-
-tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
-branch: all
-
---
-Sincerely yours,
-Mike.
-
+-- Steve
 
