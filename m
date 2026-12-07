@@ -1,97 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3AE98606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B996606A334
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=eV++dIBY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvGflw0u
 Received: by kanga.kvack.org (Postfix)
-	id 614676B05B0; Mon,  7 Dec 2026 14:29:00 -0500 (EST)
+	id B0DA86B05B1; Mon,  7 Dec 2026 14:38:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5ECF46B05B2; Mon,  7 Dec 2026 14:29:00 -0500 (EST)
+	id AE4F06B05B3; Mon,  7 Dec 2026 14:38:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 52BDF6B05BC; Mon,  7 Dec 2026 14:29:00 -0500 (EST)
+	id 9D38B6B05B5; Mon,  7 Dec 2026 14:38:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 32ED66B05B0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:29:00 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id BABBD80AB4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:28:59 +0000 (UTC)
-X-FDA: 85518174798.02.ABEF675
-Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
-	by imf29.hostedemail.com (Postfix) with ESMTP id F10AF120005
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:28:57 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=mailfence.com header.s=20240605-akrp header.b=eV++dIBY;
-	dmarc=pass (policy=reject) header.from=mailfence.com;
-	spf=pass (imf29.hostedemail.com: domain of brianwitte@mailfence.com designates 212.3.242.97 as permitted sender) smtp.mailfrom=brianwitte@mailfence.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7127D6B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:38:17 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 08F7B40A32
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:38:17 +0000 (UTC)
+X-FDA: 85518198234.21.F03B6C8
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 363CE2000F
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:38:15 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RvGflw0u;
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796671738;
-	b=zQ4YOTcUOdKgyVpr3HygoCoKA7XD5O9gCKAx38LWDQjWdndyIwTuNZGbFp0ScWCOFB9kQ1
-	dQLszYFxCU6qzNqIzTfiDdlwQzqm4fwYzlBgNt62rP29iUK6tTjyt6UaQFdvNpdbuNOufH
-	NgsFQDAnqjq3P/5Aste+V2OCm6yCfhA=
+	t=1796672295;
+	b=bIADIAGDMGU3AtL3SYuBeRO71Sv2CpdbQfEv0pxqA4n8Hb1v88DajwQu2LLHtYKDFY7H0i
+	WR2ppK0dEG5cC8/yyX5Y621L4QGmNjtOkocZl4lYPNNepU84DfuuDS3I1KceJxb2NqSEPp
+	sz72MxJVxT+HJqSC9t/qHhPpvpQBCKo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796671738;
+	s=arc-20220608; t=1796672295;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EQ/OB7qJ4AwNdzlmV1tLj8XuVzCnABXIf1FAzLlH17I=;
-	b=oLLU8Kubx+2DhMF4goMVaKv35IIz6OG/ZECoAibUZoPNkqzezB1MfNlr+cWveRYaInI2kH
-	8h6X6NMSiPlwROTYUrgMJCL/4q1/gTthJRp9r7EKrOJ0KszlJemQ/x3sg2HQKevmkuzYdY
-	ByhM/J7ii9sQABMv0L/mOWBZrWpBNtM=
+	bh=5C83kJnQ1ZgwQ/bwZt6nfdTlQlrSWQ4j1+HiAnqXm7A=;
+	b=f5u8qq72nQnOBkV4uIR61pldXOBYccy9XGiTvEs7o+jFvtTKzjff27M3Y0KUZYMkvwTf9U
+	dYWk1Y40Ce2LH4MM3XLe7AQRVQwG+q7JB8OJwnHchCPYb3HmDEZK/g0iq6dpkNJgIZTnP5
+	R04e5RQbzoqeiqRhR6BRYZiRHNJ5izg=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=mailfence.com header.s=20240605-akrp header.b=eV++dIBY;
-	dmarc=pass (policy=reject) header.from=mailfence.com;
-	spf=pass (imf29.hostedemail.com: domain of brianwitte@mailfence.com designates 212.3.242.97 as permitted sender) smtp.mailfrom=brianwitte@mailfence.com
-Received: from ichabod.co-bxl (ichabod.co-bxl [10.2.0.36])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id DAC552680;
-	Mon,  7 Dec 2026 20:28:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796671731;
-	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
-	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:References:In-Reply-To:Message-ID:Cc:To:From:Date;
-	bh=EQ/OB7qJ4AwNdzlmV1tLj8XuVzCnABXIf1FAzLlH17I=;
-	b=eV++dIBYc6pFhfr7fu3Mmf6BS27WwKNGHjT4Wi9WySEJLpIE2adFKJkW4HsApWG0
-	mya+YtSn/LVWn9TgC2IannPe6ZTPDGSvboGFT2Z32VNwh6Bp/k1hfr+Ses+dX+4GhYr
-	YMdnSvhoMmSRG0LxKfXVT1XKN0LbEwm7R6FvZo72kvmtZTVvq+/BBdIyD+UmDvbefjC
-	Le2GvBpgSvm9hQuzhT+E8vPd8LCZJCUltS84aAd4CLCSMAFhQdBWh0q9s3E3xhaubS3
-	qRPiTQpD9xUa4jCiTS4ol7lha7LWttjXxOTKIqI/Q8a78RPIeZKIT6+FeU/y0EmgLSa
-	ylc7Rq8g+w==
-Date: Mon, 7 Dec 2026 20:28:51 +0100 (CET)
-From: Brian Witte <brianwitte@mailfence.com>
-To: Rik van Riel <riel@surriel.com>, Kees Cook <kees@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jann Horn <jannh@google.com>,
-	Helge Deller <deller@gmx.de>, Justin Stitt <justinstitt@google.com>,
-	Daniel Micay <danielmicay@gmail.com>, Shuah Khan <shuah@kernel.org>,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Message-ID: <1622425111.17247.1796671731488@ichabod.co-bxl>
-In-Reply-To: <04f31f21e9fe537a1c0ef9c637186fec803b2b2c.camel@surriel.com>
-References: <20261023015345.1594514-1-brianwitte@mailfence.com> <20261023015345.1594514-3-brianwitte@mailfence.com> <04f31f21e9fe537a1c0ef9c637186fec803b2b2c.camel@surriel.com>
-Subject: Re: [PATCH 2/2] selftests/exec: test the argument block's in-page
- offset
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RvGflw0u;
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 664C641E7C;
+	Mon,  7 Dec 2026 19:38:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708651F0093B;
+	Mon,  7 Dec 2026 19:38:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796672294;
+	bh=5C83kJnQ1ZgwQ/bwZt6nfdTlQlrSWQ4j1+HiAnqXm7A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RvGflw0uHNeoIMgy6PmQKEKPX/l9XL3vE4kVg/8VclJnd2oxLuFLCjAfcs6uhvh/U
+	 w+wE8G1Ro7hyeNz86eQ7hlcIUU2+Rz53644EYLIDUBR+/4MKe5259EyyJbX2W/cRSV
+	 ljhavbxnQPz7GTcs7qDg+CLvj9yOcv6eCqJwqOhaF1u86HCzu/rL7KIJ+JI05UERHu
+	 1vbcTnLviVPFBqa9bj9m1MecYu2/D35NubskQqO3xVoae+G4jpGgqurtcADlsYIQcR
+	 cY/618RJsxr3qYqIsfSDp7gtahlzZmfY7nf95BxQedSo4xOdYsU++ybj/xSXxpS87l
+	 ND8ZnUREyz3sA==
+Message-ID: <269b34ad-bbea-4eaa-9988-5bc07dc6e0a4@kernel.org>
+Date: Mon, 7 Dec 2026 20:38:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] mm: remove unused vmstat and folio refcount
+ helpers
+To: Matthew Wilcox <willy@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261111-unused-sym-core-v2-0-3edc7fb8581f@amd.com>
+ <179456369702.3609.11370807693107108517.b4-ty@b4>
+ <axcF6uT1__eUMPHp@casper.infradead.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axcF6uT1__eUMPHp@casper.infradead.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: ContactOffice Mail
-X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: qjkwa85guhn39g7id3yspftcx4kqg648
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: F10AF120005
-X-HE-Tag: 1796671737-228905
-X-HE-Meta: U2FsdGVkX18U3ezb8Vgqk7OIoJ/4xomofV9IALmqgEjWila1T99C8uMxTILXHdnTShk2C9Zzimm45NGWF06h2pPP9udinIrM0dWo7lQcaeLRP1d+WCgVkDuUHzUZhNLbG+MthX5VwACvApKH6c+r3JDpOAbXImEhWPmZgHh0RHh77CeHZmt+qq2OHK7YbQdvgo6+gozXXNmQVpo/fZVDzGDDvpis656Y9v/EwcyDfIxcUaj4mvWy7qTi/UqBGd0iT0t+aIfCG/+ucxcuevF8+XKcsG/8aRgd790O79bKMcCCCvv3uTYSoMb4TuYRkH5m04yR8HiHQlJXxNCBvjg2VzGA/lWny4j7YKMwbyaVTEjAE8icS8aCUZLcCs8SxKwganvZHcV3MBmJtg1w6obljKQXHsNrYaiin3ZkOz3OGMzFuzDIBlmxpL65i8/v9AsZS5xJJM54klaeU2/K9ymMTKPHDHNuiNp9mQ4avtBuEm9zhm1r5sd8pqaJZNwMNI6bUjcEWQH8X3RMyNgR6fLaPxZ4crNToHjw/D0G5gCbGWQFzEsbgyxTj/yxjwP6thWpdDf3CICa0CYfRIh/ss5mwoe9XaeOEo8VV9+yZUCh4fbo8ktC0+LXRrc+lxifWyCQtEGOZXOctRacnM4N7Bq3ennxjqJoIWCqIR7UIQ/LIbPdb4tv/r/IOCgIz3mwfDfoSNo0bb1ncDMbrZewHyDTkWXHeUY7jD5u6kV0lW3TScZsmALA/BAJbpXvLV0pV/Y9r6Wv5bBY+miH0KuaaOuKw4NRccXuI+WGj2+M6M7RL1lAJQx1UyjJzpMftHhCR927E2a0mphzCj8P2FcZ1VDv2WLzznmdVmm6uXkpGVo2UJZx8G98zu35j/qqXnygkbFepcuhiai9oGdM6IIR0mK8HBkMSQ54FrTfT7RxuG4CBmw9ONRpguo741j+Nxrs2BRR1XKVPzPFuNtAMh+57pq
- 1RWaY6n3
- pTIBfw8vSVCEiTElKR+X89rfdFwjfnRAAlb11QQkAgbkyiKr1f8Be3ZoPX2a1R/wwzn5UiB4Aw4tFDVPnZo8ZRhj3blZUSNbPSs01EEJWg+2AQjZqEGk5Pu24GsUNUcYG29wsSJNS8NetUwO2HelCPBQPnuOpy6QFgCzAABNQv8EiYPSzdy8LE7LUN8YlX5Px7LWfm4j/fzq73fK/Ig7sAH7z9WPUO3ChBCKfQg7NVKh9gW0VNl5iPm2ytgK+sJRybCU2x06qeKLa3RAPywwuXTuCXNQw3hSHeIE/NoFe4QNANzPyZYO+gSile8kb/j4t7Eg8v94+xUq3fBuoGPliwH8scRu07NljN+q3Y148HC36/pKiIL1ZXoDaxsn9dQeSNUvWrswMGkbW4/zk4SrgS6IPTxi9tTzSh0GodF9TkldvR5zDphTnSC6OSaNO1dsmqq7tADZ4ZGFaLGm0lDpB80juMA==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 363CE2000F
+X-Stat-Signature: wxw55b3hmg44748h71ftymnz7dcy1xkm
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796672295-328389
+X-HE-Meta: U2FsdGVkX19rvuzmcWVeOmdtfSsElUkbok0tuY23Yd19Zhg0DR/MLF6wRkxtZ/goOSDsh2uwYD1IThBjmbBhoM0IujeTF8MsZ32YqT9A+5uLeVUshxtQmpRetnzEJriVtArIABOKiHTPGSGKDt4NvOnW31auIbcEou4TR+hE7wXzT5qkRozvIzJjr8Cx8ku+ir29TQzM+cBeMxKcZIrWACeQYrd1Mmf2B1m+Ej004fFPKKgbYvExmRUdeQQv4kY4WaErvSfCK/r/D8zgo4wi4Bch9+OoZJgAmbYWPtOrkNqdpGFelYlylq93ARrfSMN6kUDo7ZUU9KVPH1gcEu5XxrVGqSp5nqOwSMyiKrt/tbyzGnPnsXsjZ4bHnIHE9v69EiCAD8mdaWOnLW0jgBiuyuRrxGCv2htBD2vK40M+fO/Mg0gSWCNqRN0TByKQf+BCKhnmzEZlvCNagW2f3hA31wbc+oED+Zl1SoH+pXO2PxGty0OhvcV463DuCGYau8W3ek4XbN+2Qi+P4WNMVqSPdsBcf+WrlAyjjaOZ218G3nvsiSw0yhRRoUuUuMSHQa9We2gKHT684wKy5YWL6bTdCeGwD58Vr1xPOLwQ9l3kcjvxQYWEZNCKnrPWmHRig/gtMZN9HFvu4xrW7ajpFXASAFfrZYNoA+7J8axK5hyQ0xFIpyx/sBJ3wbnZi3/MXv5fC/6XSQN/lcxdzP9cfHNOqRd3FGnafHUywDjKbLgDhWUzRmpppJ1ovjFxbCZvX42VD0Opzf/tlUecHgZmrVt+0Kt801SVkCEfnMjFH7OxJqMI7JV+4vCmcEVDlRKtwzzc8+lhgfReb1h4q9J/iM4gjuHdMbTFlucJdXa3cN1OM08Eig6TbHS9dVhDjbjuJCj05kEFjW+dlqBTABp3jtgQFZzyPekZSa3szRtH1cYwtsfd/al5GCYogHlz13j42bhw/l8P+y695hkbla5+xSh
+ BVlfjlfr
+ TMtB0JAZhjZuhPeHXDW6smJzw2INpf1CSZN799yCJyT8fKo1S6QdNS52MjGGd8K1CImcGYaKPBN+BhDyjk4uTn8+LjYwsLVFHngniSAkAK1cB6r1Njmy/T+C2iygS/HznANPHM3AdD4bbK+8/GMKNGm5YHJNGhaqV68PFx0BE1XeWqUIXaIrMtnaL/1h3O9NFD/Kmiop9tWvRQCrE3HzCJ5JYwdqaf+JCDBV4rIKyeypbu2Q4txzk1++MUvvnLFstvvE9ZGbvndABvpxXyR/mZvLSxE3/M2pKxMkJCdo1/JbZzPpn/Z9HvlIAbnhJx+WVFiSwHBkIvjtk0DrIEkMPG9iTK9rI+voV+TpyNTpswpuUGKmlZMQGuz+sKqqT+k08+xiZM1FLsRoYnhlg+AZ22ZaokuwmSp0b5UrHcTl1bf1TeF2XEIc/qsTwseUWXJ1bGj/6YiYwh4VGX/jQ59poU0WyoMHibqdu7NmcSeQRGBRoex4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,31 +146,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2026-12-02, Rik van Riel wrote:
-> Can you re-send the series with this test
-> replaced with a generic address randomization
-> test?
+On 12/7/26 20:15, Matthew Wilcox wrote:
+> On Fri, Nov 13, 2026 at 10:54:57AM +0100, David Hildenbrand wrote:
+>> On Wed, 11 Nov 2026 03:34:32 +0000, Shivank Garg wrote:
+>>> This series removes ten static inline helpers from
+>>> include/linux/vmstat.h and include/linux/page_ref.h that have no users
+>>> left anywhere in the tree.
+>>>
+>>> I found them with the kunused scripts [1], which I wrote with LLM's help.
+>>> The v1 cover letter [2] has more details on the scripts and how LLM was
+>>> used.
+>>>
+>>> [...]
+>>
+>> Applied, thanks!
+> 
+> Please drop these patches; they are misguided.
+> 
+> For example, folio_ref_dec_and_test() being unused is an indicator that
+> the callers should be converted from page_ref_dec_and_test() to
+> folio_ref_dec_and_test().
 
-Thanks for the review. Yes, I'll do that in v2. The helper will
-report where its executable, ld.so and heap were mapped, and the full
-address of argv[0]. The test will check each of these separately,
-with the argument block's page and its in-page offset as two checks.
-The helper will be built as PIE, and the heap check will skip unless
-randomize_va_space is 2.
+At least the virtio-mem user should be converted to frozen offline pages, not
+folios. So folios are entirely wrong in that context.
 
-I'd like to keep the set-id, no_new_privs and user namespace cases,
-since they cover the checks patch 1 repeats from bprm_fill_uid().
+put_page_testzero() is more interesting. I think at least the page_alloc +
+page-frag things are also not folios?
 
-> Also, if someone runs all tests on a kernel
-> without address randomization enabled, should
-> the test return an error, or should it just
-> skip?
+folio_put_testzero()->put_page_testzero() is clear.
 
-Skip. When randomize_va_space is 0, the cases that expect
-randomization already skip, and the ones that expect fixed addresses
-still run. v1 would wrongly fail if it inherited ADDR_NO_RANDOMIZE,
-though, e.g. under setarch -R. In v2 the child will clear the flag
-before each exec.
+-- 
+Cheers,
 
-Brian
+David
 
