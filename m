@@ -1,90 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8870606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:13:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDDC9606A68A
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:14:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jwp4/37c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMMcX3bl
 Received: by kanga.kvack.org (Postfix)
-	id A80A36B05B2; Mon,  7 Dec 2026 14:13:17 -0500 (EST)
+	id E54CB6B05B1; Mon,  7 Dec 2026 14:14:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A31136B05B9; Mon,  7 Dec 2026 14:13:17 -0500 (EST)
+	id E04186B05BD; Mon,  7 Dec 2026 14:14:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 947656B05BA; Mon,  7 Dec 2026 14:13:17 -0500 (EST)
+	id D1A4A6B05C0; Mon,  7 Dec 2026 14:14:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 704406B05B2
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:13:17 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 061EF80AA8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:13:17 +0000 (UTC)
-X-FDA: 85518135234.07.84AAB4A
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 6E120C0010
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:13:15 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=linux.microsoft.com header.s=default header.b="jwp4/37c";
-	spf=pass (imf10.hostedemail.com: domain of ssengar@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=ssengar@linux.microsoft.com;
-	dmarc=pass (policy=none) header.from=linux.microsoft.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A6A4A6B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:14:11 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7FAD6160A11
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:14:10 +0000 (UTC)
+X-FDA: 85518137460.03.0CAEEDA
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id D68EE40014
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:14:08 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OMMcX3bl;
+	spf=pass (imf04.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796670795;
-	b=o3czY88eLQhIu9wsxq8LJuTtPg6yVYvf56KcDeI3Mv2f6WWKdYNtBUe3/Nmw/VVTpW/tQx
-	xCYAVnbuA9IRwB4XTBrq8ySs/Q/W1mJCE0hQkYeDCW8mKLlmBM12lxCFdGdSk6ZcdYtHXk
-	6GmZHIeA905D5EBIn+CI9ZDjv0YhwM0=
+	t=1796670849;
+	b=uz+x9Vep+0x3XzDHZp1uXqV72jONmTexBtIESHLktWsQY7CjpeUsD1nvLEYeBzbP39T2gy
+	ENaCzq5Tt+vSwtRmuQSofab3X+19larRrLVT8H0tKXzfw+0Jp+1R+gVIytZykNeUndCCn+
+	Z7Z9kTRHam+RfY+lLEdsTJAwv5wvgUw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796670795;
+	s=arc-20220608; t=1796670849;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=ftbKZjjScAs0vPIwXV2r51ALF33MdOrh1EbfOH53mUU=;
-	b=iQfUmelgqe0CY2daixy2MPqIL5KXxSmgSJIjEfRVm1YW80ZeXhNq/J5tXADbbmBQPBtkZX
-	ATapjceVXLLGA6fpwImsfXyTAwAoylBwa3OQtIpZyRbEzc9qmIaj3vibuwod+ayq2Xd3Hs
-	3+tD7cuqZBd/7P8fRKIW338fkG9y2EI=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=tKpFgQNGDSC9pBSmZScI3Dg27fbtIVljm/g8bAitNX8=;
+	b=paVD+3XR9McI3caJM1exESJlgcfkZF5NEO4M5dlx0kbA/mOZYBYHP+4TaXmCxRXryXy3CM
+	odtLcU5mGgE5sWApSdIyRBFXguACo+NZBp9hVAXkHbANpPOqeTvzHqWcJsqyXtZgucnPCX
+	uUWjmbRdiPet93yJ4yEjBO7tEGuuMYE=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=linux.microsoft.com header.s=default header.b="jwp4/37c";
-	spf=pass (imf10.hostedemail.com: domain of ssengar@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=ssengar@linux.microsoft.com;
-	dmarc=pass (policy=none) header.from=linux.microsoft.com
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id ED4F120B7179; Mon,  7 Dec 2026 11:13:11 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com ED4F120B7179
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796670791;
-	bh=ftbKZjjScAs0vPIwXV2r51ALF33MdOrh1EbfOH53mUU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=jwp4/37cm+Bi9fpuiCS8kYyrCK1ogquTvSY5l31BV8kEM5csbZDXPgwb7lKxbeeTr
-	 QEWu+2R3s9aqXTGy+jhn0YuiVLYwHkO9goRYo0KOpymYtMM8svmFfZXa6utnUft9os
-	 UlUb4rygY/pAusYOuANs9744vqcK1mPI8zdakyNU=
-From: Saurabh Sengar <ssengar@linux.microsoft.com>
-To: dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Cc: ssengar@microsoft.com,
-	srivatsabhat@microsoft.com,
-	jork.loeser@microsoft.com,
-	Saurabh Sengar <ssengar@linux.microsoft.com>
-Subject: [PATCH] percpu_counter: Compute the batch value only once at boot
-Date: Mon,  7 Dec 2026 11:13:09 -0800
-Message-ID: <20261207191309.625624-1-ssengar@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OMMcX3bl;
+	spf=pass (imf04.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 50390623DB;
+	Mon,  7 Dec 2026 19:14:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F2371F00A17;
+	Mon,  7 Dec 2026 19:14:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796670848;
+	bh=tKpFgQNGDSC9pBSmZScI3Dg27fbtIVljm/g8bAitNX8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OMMcX3blqtBhbZAguZBmGpvV386PcKeC4+w2ef69SvSUEfR1lbcMCYRRHl1uEvtOt
+	 iKlxhCDBcEHuaIPsabaWAtpvadCT3p1iwEOkXJh5GNpRMo7fyUJ26mP7/AyYJLPHSy
+	 7qpH0RkndD+oeZ9r029mvp6DSgxG6dfX8shXgUecZKtgnU33KNSTLX1hXOwK0ebZEs
+	 5YX9dMSYDeL52LGctzSp0WG+HVzI66u5Doh/DkTv7Wf08hVHbijZehUpXuLja+N1z7
+	 3J3I0v7RMBPCp4ydRjenU1mCZ9TMiL6VBOM3kFvrzGzHqh/X9pCu2R3OoLjs+mbhmu
+	 Le7t6235xzluA==
+Date: Mon, 7 Dec 2026 19:14:06 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v5 5/9] mm: zswap: Store the folio's node id in the
+ zswap_entry.
+Message-ID: <axcFdAoJv_A1dsdj@google.com>
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-6-kanchanapsridhar2026@gmail.com>
+ <axb6gMP7W6ZCgrXS@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axb6gMP7W6ZCgrXS@google.com>
+X-Stat-Signature: ijuac3qhj5gsxysp6pq5683iaxbm1xs5
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 6E120C0010
-X-Stat-Signature: u41nhdaix3r4f6p3jhenmi1cxydk4afa
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796670795-78793
-X-HE-Meta: U2FsdGVkX1+Cmk1oK08EZtyYiOcopf+dxbmuJuqEzyim9P739MWgfaFgw+uSYmtMKWhokVpsOkRS4RBhagf1ITywaYb9Hg0dVn2ywMNpUgIr2A7ZmHjoadh0dkKcwdL6Dqamw7GSGv1e89JR4K2vey2lt8M3zDpiFRuKtj/ua+TA+yBK9dllvqwGD954n2WSfBpjG+yhA4XZz61zHPOiYegD0FWkY4FH88Sck9o4fU+Z7PYwVlTZDZtj1+A/+eP7X6pQKt9jv5tKjMud6W8iMuDS3SNKhx/OgKHMaVAaf7h8tYDBjGkcq8iGJm4uqZ/RPiZuJs7Re+4FpJHnh5pXvzrkuZBLNhlAcNqB5gHJ/ge4HwpyiqTAHsN4UmH7K29AL5nPq1ZEUSBzPYWQZFHScpPBa0DQTr1+uX86GZQlvuVOUG9O/AH50Lnu6VwPI0L5rc7mXydx1Zpghyqd0fd8wyPd2kPUBAeStCe0QZJU+LHFE4H5rbZq4B+C+zw7WZ9Dx4aaPlNeCrPGZNvmp6i8IfyzKzNeXTjxR+bwJI9a+AdviH9O3RSWQsSMCVP7XMSMWoLBe/ujIDiyhFBqoJQBYqycs4+M1Rhmn4lj4kjJAJkn8WcrV/kIftkbxls0JyhCtsCNTGIDbSRsfYj7yaV2MQ/zUl4cDkDqGfoyJzGDnzU222485Wl78yGIqFDN3p+V1xb0HhMA2wKRJVAMY0Lvi980h3UNqEBGJ+fzlTmQxltP9uQmEsKIVtmVj90dQO1ZYelklu5jayBJjJyZAdYEnr70fRNrHOFtIgnNCp6Gxe4Nxm9FO6vmeB/JsGSs5plLB6vAoElVxtmOy+qSz/NDw4VVOozuq4kNQxklwM/psiEgYbzyL5RuRJw1Ok0JtfKM+VCzx3PYSBN1WufX3bKvD0jvS6mA+d3VDElqW0jO21JrNM95WZCvScXWdmBaYPdWmikDKI3KbyTeeK4UJch
- zCv2w9T1
- he8CJM3fL46ZG88IYnXsUN2ne3I7bSUUaySrWT0pO5nqKrQuKVdXc/STS0BoVhcuLJH37u10BGHA2qZHz7uxb9fu5EACHRWcYtbv1F3VBCQcQ/O5U1Q0xzpopnbjthqyoVIRIo0ORp/dpFXUI+CIX+3yvJylKibmCneESc01uVe2+pjdRLgxs6B1VPW703BXguFlL2y4Cj0n/IuEveAgmyTnCit+qy9Rb5WEXh60QbsPM4IR1C4QRKo4DPIwOug5XlGpdV1ZQHo2/EGXvOrsZW9rxmV+u7rQN7IIgEZpmgLSx9sQQ2hbtpMICD56fm+hyZFdT4FwZuhlVzMr2ibR+ARtaUNZFue+35rPmRVRc6rVsPZfb/rgBTijknMX1/72iBXBZzXNPeDdumMgLT1AtRQ/l6TAIoamrwJMhl15o5O/D57Sta70orlmM2f4ZA2ZVQoau
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: D68EE40014
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796670848-456295
+X-HE-Meta: U2FsdGVkX1+ikCwHSvfmb1/G84Iznzrf+/NxlfpPzAvhEq0vXbMsOkDYldGozVZTNK+1tYFtIMbSpugTaHc6VwWtby7ngjn6aD21lIJ9iFWDVUbp7HmjRMge4hr1rNs1nuCtkiEaXTjum7Kmx0VAJUvVi/6AafAsnIN5yD3XYikge+suofLmD34ia3lROHk4NF1iYbceJnmXKa87cPgmhAfe051hLlFf3xz59s11JNCSGW5My0TQCkHkYkTsV02pGIu3wUDAz3e4VTCtGrRswfY46tdrxjxHt9EeheZOvwuVrm1r884dffiN5gIyjTJjfpOvaRNvkGf7/PHv/hE95LW5LGbZbuf75jrIcofizgngJXpV6JB9/ULk6ce+HNmj3T8w1AiIJQ5m95S+dxVqb40UrbbghB11+prgX2IcJeh0CSUPF6aEz9xgv6HYvkfznloQb41I62ykMR+Pu8PA5+nNFGMOH9/x6C8bHhsR/c6Mbr/pXKiRyoVk+Y9FEHEJatALQFBxZLxxwZcSCoOd+yQ3p1+/qaSu/gPtQv/ZcPqAPrxpuVWQbPfh/c+0DA3hT8Bg8xCdlrm1V25pPyRSTgZ0JA4/YnIQ661Bw0fh7mg/vybwCBkeJEHk/Cu3yWmtzv+VS+kJsvsKGRUB8rmwguixClckNhqJev/6VZUc8otRXC3m0UPX5pXi8TZmrIVl1UWBBZxL4WsmYas6lQG3jLBWePPJj2wY5Cpr8qTeI47pYek+z4i9OUyL4Do2xkomOVyPlOCUukyWjlyyIPyHoRpyjnoczxkGtn3v9Fztnl5gXGWrA7Qty2O36nKi+qzcbzoj9q92TOQKT1YNhrOv44iSe4SjJuJ4F42mCPU3dPxf9J4csTi/m/7XnGWwKU7qVrkqSvNtEPeTdLXT24pOpLLPTLtYy8R8GUpHxSU7NKjNBMFBOl7FuKyTnGyzi3GeKb1EqlIQsgYudolMOTV
+ 5mthJ7Mu
+ oVgHHggVwEKTvqgjwyij2Ii9tJQoy3fXD/wRFN8IDHzc5diXB3cO6bE9cuHTQZPGL/NJ3NI7rK1gvl9mS+8CyMJZRT32r78SkgO5F0OC0X2+pCr8O5lYag36SBfClKzFVVRKd1XGyfCXjjhy1pe4+AYjbRUNXbI/MhbgJEtl1OCXiKEI++LGEnXLb3RzxjsCBauKKpHsdeAEJ0ImobzeFGZYiCj82ghw3RFtSD5M1ZjRfU+CDjrl8fkGrJs8PM1+G68FHN9XSaIybmiWWulLuf67HWfdJdeIhpUl63ekfcK0QvGdUfUsol6E8SORj1VLt47Q+eyq4Dqy/IRkMpWraE3dh8rvHi/hA87U5qdRFUtu0un/z81byb/IlMrao3vHr8/eWoO9nWediqsyTcch7T8xzyxSUr1N1/sQI0ciCKNUK63QyHPaopOC5d0ASZkAlI7DxNzmUfzeyNEZfnw/fcnRCby6Nc9vIMUn7g99yBSyiKkotALBUwqgpKsR6z8l5wvC7YVnLZwA/ERvKzaGni/dTcUvWPYGhZ6Ouw8aRTyn/Eu//FbT3YOdpcg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,50 +98,10 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-percpu_counter_startup() sets up a hotplug state whose startup callback
-recomputes percpu_counter_batch from the number of online CPUs. Setting
-up the state runs the callback in the hotplug thread of each online CPU
-in turn. Every run stores the same value, but going through all the
-CPUs one after the other takes about 40 ms in a VM with 640 vCPUs.
+On Mon, Dec 07, 2026 at 06:29:15PM +0000, Yosry Ahmed wrote:
+> On Mon, Nov 30, 2026 at 09:37:07PM -0800, Kanchana P. Sridhar wrote:
+> 
+> Please drop the '.' at the end of the subject.
 
-The callback doesn't depend on the CPU it's invoked for, so compute the
-batch value once and set up the state without invoking the callback.
-Hold the CPU hotplug lock across both, so that no CPU can come online
-in between without the batch value being updated.
-
-In the same VM, percpu_counter_startup() then takes less than 1 ms.
-
-Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
----
- lib/percpu_counter.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/lib/percpu_counter.c b/lib/percpu_counter.c
-index 87b261b87b0b..1b02ecf336c9 100644
---- a/lib/percpu_counter.c
-+++ b/lib/percpu_counter.c
-@@ -401,8 +401,16 @@ static int __init percpu_counter_startup(void)
- {
- 	int ret;
- 
--	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "lib/percpu_cnt:online",
--				compute_batch_value, NULL);
-+	/*
-+	 * compute_batch_value() doesn't depend on the CPU it's invoked for,
-+	 * so call it once instead of on each online CPU.
-+	 */
-+	cpus_read_lock();
-+	compute_batch_value(0);
-+	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN,
-+						   "lib/percpu_cnt:online",
-+						   compute_batch_value, NULL);
-+	cpus_read_unlock();
- 	WARN_ON(ret < 0);
- 	ret = cpuhp_setup_state_nocalls(CPUHP_PERCPU_CNT_DEAD,
- 					"lib/percpu_cnt:dead", NULL,
-
-base-commit: fd971297c11afb472a377ace9708fb8d84dc11b9
--- 
-2.43.0
-
+This applies to other patches as well.
 
