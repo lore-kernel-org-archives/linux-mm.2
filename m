@@ -1,93 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6DE2606A686
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 22:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3F82606A335
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 22:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Y3Nzma
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYwmpow1
 Received: by kanga.kvack.org (Postfix)
-	id AF25C6B05BB; Mon,  7 Dec 2026 17:25:34 -0500 (EST)
+	id 8DBA56B05BC; Mon,  7 Dec 2026 17:30:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AA3466B05BC; Mon,  7 Dec 2026 17:25:34 -0500 (EST)
+	id 8B2386B05BD; Mon,  7 Dec 2026 17:30:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9DF566B05BD; Mon,  7 Dec 2026 17:25:34 -0500 (EST)
+	id 7C7406B05BE; Mon,  7 Dec 2026 17:30:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 34D156B05BB
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:25:34 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 73105C0A3D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:25:33 +0000 (UTC)
-X-FDA: 85518619746.26.C77C85E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id D69A41C0012
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:25:31 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h+Y3Nzma;
-	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 4A9DA6B05BC
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:30:04 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C00D6C0AC3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:30:03 +0000 (UTC)
+X-FDA: 85518631086.09.9F8337F
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 18D20100013
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:30:01 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YYwmpow1;
+	spf=pass (imf14.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796682331;
-	b=iENqB1jIRux9QfUTENKMYx8/Flq25VWj4L5tUlWzArPvzhz99XzqaRi6HYuNI22yMfvjD3
-	I5N7uInmWnrknZTQdpah4bJWUiRWKpDJnub0yP0z0oh9vcT+nBhbbuJjM+qzee0HRIY5gu
-	baQxr9uGqI+bvnO4rSu8C1XHa7HKLYI=
+	t=1796682602;
+	b=T1e2jB4niVNtyds3z5FoCEczgXVXtndpau57XLo+wdTl1kuUKM+opIJ0D2yuwlTKz8i3mp
+	iIRW5Jrj2NgWVBhye032QpSPqsPpGpNLqmQJ3R9O4bIKwmxVGVcEaojw1dK+iMEaUnJ1Tf
+	jpys62dq3yZbCpdB1Ajv7K8p3fOEPLg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796682331;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796682602;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cgaHhUpfRVJfblc4cXhdT6m1g43MOMaq9qwWxuARFtk=;
-	b=IedJK6hvIvf3jegA5mFZSlfb45umNM9O2ifXnxr1BtLx/wXffkZtCcLTHaGN8MPy6kw+f0
-	kNniq/ApDp/Lui5pJ4bs8RjQ1uYkHvWtExModL7VoRwI5I3NYcX7X3eTILViVuj6cH55y2
-	wMomdBw6FJ/X+0N1r96SuePVs9pX7As=
+	bh=bE4BGtccQ4u5k7z8L8IqhQJFyGSB7a1PhHTf3w/wHUc=;
+	b=uONL4uduuPk7WDz0cWYSsCMdggFc/IVRq81xEBndKf/NG/XA8jRL2U4Z90gmnPdF9xvB/6
+	sjk5dW/hMzey5iELOVbhD5B6cFaka+XRMtSQFd3te4R06Z643kh4fCAksXxvu77sSyJgg6
+	drCOGpk0lD4cv1ADmkR+so2mLXVQ5WM=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h+Y3Nzma;
-	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YYwmpow1;
+	spf=pass (imf14.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 79450600FE;
-	Mon,  7 Dec 2026 22:25:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44081F00936;
-	Mon,  7 Dec 2026 22:25:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 47E6B4373F;
+	Mon,  7 Dec 2026 22:30:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB87B1F00A14;
+	Mon,  7 Dec 2026 22:29:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682331;
-	bh=cgaHhUpfRVJfblc4cXhdT6m1g43MOMaq9qwWxuARFtk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h+Y3NzmaJttPjMhx3+5ly95GRAJt+/zbsWlAX+6aUFGGQcKg5Awr8kiO+GU4BRQvJ
-	 VYwI1OQZx7j0U9/pxIPTIOROY+sMohMMMXYMovkhzp9wsO/SjQbTV8HfYocS7CjLe9
-	 KXi1ibfGmI/ti76Y+VFojRjuYt45cNmKV3y9gnQXveL0AC/7gNylJEr/BgTZLMHGOh
-	 gVN2ULb5YYxznckc2UErJR3R2vMEKKWeiAzZtCCDhjrd73bDAnDDLi7xClQO3X5s3o
-	 vTrNioWAQ6BLQIj7vqabAOdT3RHKewGBHD047hEZeUYasQit7nTt3DWIEohbRQ4Uan
-	 uEhmvd/+pxM4A==
-Message-ID: <sashiko-outbox-255285@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/mincore: use correct swap entry for large swapped
- out shmem folios
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Hugh Dickins" <hughd@google.com>, "David
- Hildenbrand" <david@kernel.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Liam
- R. Howlett" <liam@infradead.org>, "Suren Baghdasaryan" <surenb@google.com>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, "Hang Zhengyang" <hang.zhengyang1010@gmail.com>
-In-Reply-To: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
-References: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:25:30 +0000
+	s=k20260515; t=1796682601;
+	bh=bE4BGtccQ4u5k7z8L8IqhQJFyGSB7a1PhHTf3w/wHUc=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=YYwmpow1ufB5ejlnt9eXBUQY4rQIeNd7p3754QMxdyfwFVO50zEH3SqyKKiefPmQH
+	 6YWVAKGCBcr82jPo+tPcqCbmWW0G4zVtPocfaEmg7/7gKT7xAQ7YGuJFbik9weAMd4
+	 jODvKsRSldo9l1HXq3OFP9b0S2WFuh7rSfs6kda1QhAiujMTRB9bBvuEv+SgEsGLd+
+	 GtDngHOH6KjqA/l93KiMlu1VrX5UUZMJNSlbOYYtAwZmoSMVyTWqKplFHK7zrAsq6t
+	 /0JVV06z0uwnkLGIlV5mjqpvMpVVE51sEHaC9mBTmzWh932Y3PFIoOLWeo7G5xdKBJ
+	 M9PGCHZvDwk1A==
+Content-Type: multipart/mixed; boundary="===============0234066104011617382=="
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Message-Id: <655043a6853fd574bf7e18e565b09a110b5a1e18559023be48305ce7052c9f87@mail.kernel.org>
+In-Reply-To: <20261207195925.14861-3-mason@kernel.org>
+References: <20261207195925.14861-3-mason@kernel.org>
+Subject: Re: [PATCH v3 2/7] fork: make init_task the parent of idle tasks
+From: bot+bpf-ci@kernel.org
+To: mason@kernel.org,brauner@kernel.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
+Cc: Felix.Kuehling@amd.com,amd-gfx@lists.freedesktop.org,akpm@linux-foundation.org,peterz@infradead.org,mingo@redhat.com,kees@kernel.org,tj@kernel.org,bsingharora@gmail.com,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,jason.wessel@windriver.com,danielt@kernel.org,dianders@chromium.org,kgdb-bugreport@lists.sourceforge.net,sched-ext@lists.linux.dev,linux-mm@kvack.org,mason@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 22:29:57 +0000 (UTC)
+X-Stat-Signature: 3c3qurterx963o7rnpnz8wb5ksre6dh3
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: D69A41C0012
-X-Stat-Signature: j4maebje8xbxu11fz5ee7a8poomzeqqi
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 18D20100013
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796682331-923272
-X-HE-Meta: U2FsdGVkX1+SNniMF+qvojGo7PWQxOPQp4EEoDxI2YQCeHtlri6fi/doHW8iub2hz9ZWOo1Xy9xEq92KDOZB7p4kd1iAo8N16XC3SDkPhuoBSlSa4Kem80g9fzDJEZyeCxRqo6M1prl7k55ro8Uy6IGtEBRWJ0gLwNfzCEsgzih3EKV4mdrvd97/BwJgwcq58zKAGoPbldD2kRlUPc2P9AfQR1WqMjla4QyPt+cJyCzQ7foFoOZv2E8ajNyAPBj81LV9vuT++ycVM94ukVtWpl0/+urRAj4uSGgzClxHsbSW/O/n2z9e6YH2CihREWnOgW0orZ7D0oJTEyUTqqnIutNm5lHg3mCnsbAzc5Z8JEeZ2eSHaIaUtCagZlLKqmEd1Jd4D0oyqZLb9Q77lgCE0Y+nCicyPGPoDAQBzkc1zEWk6/lg/dRQGxCLm+onMnwQvWqcPyg+qPWITbyKsTZVn/Vd0A2gGhKEo6kcPTuhM3OqMKjeZOMALd3VkNVIVRityP+aeTgQk28k9o68msUY8eOVqp+YeMxNG6f8jIwj8/amolkeE74szZT5zFzeWD1+v1dV5ixQmwIRI+eFh3/G3cP//VdJD+UoAqOCgiar9p4+d17DB14ulK9dnpofdIR7BmFGPIpUCozC81l0PDfLK8K8Eb17J19TzoVcfm1JdDkN/qv6vKuSocz02E6YtaGB1Gg2GcpS1RIP6EIRCyRrLzzU9YGkOFrRYnsKUPZcj+pheyas3BS+uxTIouRdXC+RkvFAhdm04jQYH7Kk8PhueTynVGAQtx914qekERGuCQMWL5pHZDe3GNLrF3YKpZnUW9sv3AIQ3CNTStqPe+iSbQdxPs/9Rvl5CGLciKEW4sLt2RtCsDH8tjmb3Rn8d0iuwo6YnTporrU3UXOVhmmtuAcKOpgzdSCQZSq5+DCFAhFTTqoJX8wF6dYmlUz922EpLRJTfYY9cbxya9uXvMv
- +/3/Uf2L
- UhcySUN7jrwVrHWDHnsWH0hYeQU7rHonsPugruxHUfHAhp6IvC+IrrZ+aDNCsGpqNFgED/Iy3LBRzDCFkgKVMzV5qg4baMkHfH8PDvqsuX9IPiku1F0TCUSwFzeB9hK61LdKf1ssEqJoAmZmaz9vL3jHhEVDnp3P75I4i1lJhGzvCva4grWjZkavFLircBTWmjlJ0WynRmSKj6mw8baXCM/YWCvDFpKxIsDo6AHAnOtell+xfNNzwT0sHuytm7xwCvkuzwZVTBMpo0a00xA9KnQAHijVpnGj8grwDb/dYevUutbPXoC4x4YimhlE3MpY2W2Q9D/tK/RluEFPVkC/A6I8rztJhoS7XGMTfIVptC7jJpQNN6OltyxoKKoh7KJlGIK516M3O2TY7ptA/fQFZVRdh78DDSiGVXt9YnoOj83VRAPLMudRVvwfxWQkAU0Yojs68Tfu2mdG1VxTyMo9GgVp8xy+ypYehmYMPpW4kKpb/VrOTofPo9mAp2fhn7hPqfc4adHuB+ohy6Ae71qogWgtmPcE5uZvMDxJFpiHnmpRkx6+flWT2NWcQlwGGlbajFGRvTEntuXmlmxjqJXXzndx16XZ9VDB+vuO6dGVQMCsS3YmRdqEfZ+DWl4cxhBWLrmKJWilikdeKeDCgB6LOW6g8zuFq9C8/oD2GC07sZe6ki3WOzLhfH7zn5RF4iUDn6j/9uFl+CRez+elmkzrTLRDdH9xHFfXzyEg86NTl3CScgKJPujZVSg32dDQu7lqorewG0o+M3C+SzF+bO0D2cz1/q4sH7LNQIApEZJ/7wVBHhggINHNcpfLzplnrIQzEHVobuzVvEs/z7skwT9Tl1Ks+oh1zvJxVzBdLm3EEQl92w52Do3bLfoEASt4y/OMme+hi4D5Qg6l9LfHcnSlU8oTI2GAFZSq9/Sg+bOmb004kZN0=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796682601-635920
+X-HE-Meta: U2FsdGVkX19Ruw5kg7Rl2dyehxWUw2D9d7QT1EWGunZ3ZOsXTP8VMY8ohH/jyLDEXOFxUJMQAIhsH5VN6iTORzvaF6S5blWhQDZanGlIohjkPljc0DKTHH4BnYKjxCIn7TQxO1bkNdtuolmXfl4MxbtaTdLrURhfJx2o8KPL3W5BP32FVcxiRcfm2WRp/HWs1ytOWkXHZ3Y4JS74HDP/ONq9N5uFsKA/HQAj4Um3CE2wzBZ6E81uPCKWhZtRPEskpK5am1wrNwvH3/hiBojw53iSLRBuuhfu7H4udXizjjtJ/LFNkUUIRvriACbF2WffBTTYG6uXsswFZjxVe1LaAdEpt7r6ofqeq2o4OYRdMDAj1aBSSamRqh62NHg7Fv/CTJUPxbklEHGfEukI3B+9OwF0oTiBalGE1IH1vqcIaKM51SZNlvhN4+MCwcAuUOuQCalzmeX1pqrUqeNske8ZwruMGysfHxZgNKcc/wsUJeLheqvsBZmVeyaj7uN2Db5i/5rgJPq5lP5XtRgfS+oTF7L8w82Wcz965eWv1EWCl1f+ZIf1tBr0h4GYOFN+ZiKC+DHV4h2cBcFMTRrEmKFOXQnUmaMne4GUPIJUo4p4JcTefnL6CVs3prpb5GxbWlCCV2GerCKpOPA0K2dUIblFwxBb90zbqY7K58VeV6Yqs1ZF2Pqd/CLTi+cmoJXXW+ATqXISlqrXyucKQKS05h5mOPMr9JnIPpXnJr8UC5KgblbKOOdG+SBwHPWd1Wq9KB9OhCWrfuezb8ICQ0+2nv1lSEwDKdcS99kpyqpL++UE2KLWZRZOjwz5+AUKYQbcp5yiWlClOK1oiWPk3gonI24vvm1v2XwKR060YjbJrPL7nB2J2vJQsIlg9xf9GUx41Ro9hWMKOYY4d0LuWcXpehe5k/3foh1iPh4/VDcpl6q4n5N+ZxERCbPJ57IuCOVh4W5wpttYcJTmpQRhBtyF3fq
+ wTJ7RtpH
+ N23/raYrYQKhw1VxosNVdA+OKtqa0cwXWqlb5kp2g3kGEHWFWS8nsLzrZYJFF6JsZA2Rtuxpv3x203QrLoGiniRaxs61KeO2jifktWEB33ji6v7LRbwu556I72kD4OY3VBExpTUWs2/jCl63gMIEkW25Wv86yEopLO4VO9CxKxzwvkl3bS83KjI5wlBehHEUDfgr5RHw2khtDAxKfsbapp12+WRN2/VPefdUo1XHLZkMcWVIB5LAoNJlvAmkYpg2T6wiffzACiWeJjq4cLeseIBld5+zc0XS56ioiCoEC1vmArsgyRKUFOVby4qjRSm6gCdSCattLURDBTV5Bgjlb0yeQWg5Se/1Q4oBQSNWpQIV6+VIm5zji6U3iHvoq0/sHb0Zh6iAq6NKKCkgZQ+lPWkKUlZTM2V0BKXM5jC2IiHL5872XniV7eLdYJyGMXANVriR0N0KduASbJqKs0ldxa2rghjLOS5qj0AoJNSoR7kCbm8c+60At/Rk3OD8cSrhnh957IXBcJ2kpjHmkGKMtN7joP2eimlq6MeDLSSzEwkJ7IHnmlnRa29hwraRv5X27ttzLlilNX/YgyfK3BcOrkz5r5hdMAMFj9y7a4pkaU/ibBGEvLf3EBMRkCV1nX0sKpBYzGAE1I3ABwXZ2jLS1D1qINm3aw/gN5hUwEceOYz8OrGTNZfgWbQlMSpcft11qjMAupgny6xK1jlegDK2yPihEmamiIbZQJYW5jvwMykFrEg6Jl06rmRW+/zSCoaFUD4NK
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,93 +90,50 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: mincore_page() locks i_pages and re-walks xarray per
-  swapped shmem page
---
+--===============0234066104011617382==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit b4750ac201fbd33cbfa621482435a8c6dcfa0e43
-Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> fork: make init_task the parent of idle tasks
 
-mm/mincore: use correct swap entry for large swapped out shmem folios
+TL;DR: Commit message only: the Fixes: tag (b637a328bd4f, RCU stall stack
+dumps) seems to point at the wrong commit, since the idle-task parentage
+problem predates it. Should it be dropped or changed?
 
-This commit introduces shmem_swap_entry() to look up a shmem swap entry
-and its XArray order under the i_pages lock, offset it to the requested
-index, and use it in mincore_page() for swapped-out shmem folios.
+> The parent of an idle task can be a stale pointer.
+>
+> PID 1's first thread forks the idle tasks and becomes their real_parent.
+> If another thread of PID 1 calls exec, the first one exits and is freed.
+> The idle tasks don't get a new parent then, because they aren't on its
+> list of children. So sched_show_task() or a BPF program can read a freed
+> task_struct.
+>
+> The fix used here is to make init_task the real_parent of idle tasks.
+>
+> Fixes: b637a328bd4f ("rcu: Print remote CPU's stacks in stall warnings")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-> diff --git a/mm/mincore.c b/mm/mincore.c
-> index 0fe50f8a7e629..1e4e8ab3bc573 100644
-> --- a/mm/mincore.c
-> +++ b/mm/mincore.c
-> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_spa=
-ce *mapping, pgoff_t index)
->  		return 0;
-> =20
->  	if (xa_is_value(folio)) {
-> +		softleaf_t entry;
-> +
->  		if (!shmem_mapping(mapping))
->  			return 0;
-> -		return mincore_swap(radix_to_swp_entry(folio), true);
-> +		entry =3D shmem_swap_entry(mapping, index);
-> +		return mincore_swap(entry, true);
->  	}
->  	present =3D folio_test_uptodate(folio);
->  	folio_put(folio);
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index a5713109c843c..cf2ac194df49f 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-> @@ -1238,6 +1238,54 @@ static bool shmem_free_swap(struct address_space *=
-mapping,
->  	return nr_pages;
->  }
-> =20
-> +/* Get raw softleaf entry at specified index, and the order of the entry=
-. */
-> +static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
-> +		pgoff_t index, int *order)
-> +{
-> +	softleaf_t softleaf =3D softleaf_mk_none();
-> +	XA_STATE(xas, &mapping->i_pages, index);
-> +	void *entry;
-> +
-> +	*order =3D 0;
-> +
-> +	xas_lock_irq(&xas);
-> +	entry =3D xas_load(&xas);
-> +	if (xa_is_value(entry)) {
-> +		softleaf =3D radix_to_swp_entry(entry);
-> +		*order =3D xas_get_order(&xas);
-> +	}
-> +	xas_unlock_irq(&xas);
-> +
-> +	return softleaf;
-> +}
+Is this Fixes: tag pointing at the right commit?
 
-[Severity: Medium]
-Can this per-page xas_lock_irq() and second XArray walk regress mincore()
-performance and scalability on swapped-out shmem mappings?
+b637a328bd4f only added dump_cpu_task() and rcu_dump_cpu_stacks() for RCU
+stall reports.  It did not touch fork_idle(), idle task parentage or
+real_parent handling.
 
-mincore_page() already walks mapping->i_pages under RCU via
-filemap_get_entry(), discards the value entry, and then calls
-__shmem_softleaf_entry() to take mapping->i_pages.xa_lock with IRQs
-disabled and re-walk the XArray for every swapped-out page, even order-0.
+The problem described is that fork_idle() lets idle tasks inherit the
+forking thread of PID 1 as real_parent, and that thread is not
+reparented when it exits.  That predates the RCU commit, and readers such
+as sched_show_task() or BPF programs are only the victims.
 
-In mincore_pte_range(), this runs up to 512 times per PMD while holding
-the PTE spinlock (and page-by-page across unmapped ranges), bouncing
-xa_lock against concurrent faults, reclaim, or truncation and extending
-PTE lock hold times and IRQ-off windows.
+Should the tag be dropped, or changed to the commit that made idle tasks
+children of the forking thread?
 
-Since mincore() already permits lockless snapshots, could a single RCU
-lookup derive the subpage offset directly from xas.xa_node->shift and
-xas.xa_offset, or at least avoid the second walk and per-page locking
-for order-0 entries?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-fix-mincor=
-e-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org?part=3D1
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47930854332
+--===============0234066104011617382==--
 
