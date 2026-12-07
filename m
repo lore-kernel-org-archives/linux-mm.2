@@ -1,93 +1,136 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B3D3606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:05:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C26F606A339
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:09:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAzeg2j9
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=l/x/FxTv
 Received: by kanga.kvack.org (Postfix)
-	id DC2056B05B0; Sun,  6 Dec 2026 22:05:15 -0500 (EST)
+	id 69F056B05B1; Sun,  6 Dec 2026 22:09:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D99036B05B7; Sun,  6 Dec 2026 22:05:15 -0500 (EST)
+	id 676AE6B05B3; Sun,  6 Dec 2026 22:09:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CAEBF6B05B8; Sun,  6 Dec 2026 22:05:15 -0500 (EST)
+	id 565736B05BA; Sun,  6 Dec 2026 22:09:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8F3736B05B0
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:05:15 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 375C5140741
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:05:14 +0000 (UTC)
-X-FDA: 85515695748.30.AC72D6B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 9953220007
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:05:12 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lAzeg2j9;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 614546B05B1
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:09:24 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B0A691A07F7
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:09:23 +0000 (UTC)
+X-FDA: 85515706206.17.A4FB650
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	by imf20.hostedemail.com (Postfix) with ESMTP id D75761C0004
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:09:21 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b="l/x/FxTv";
+	spf=pass (imf20.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.131 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796612712;
-	b=wFihL7QPMyFk81aJ2qf9XvscuOrwD5iekNPAL/CPyhXgXPmQ9Fm0JncwaCC4b7MgwipSES
-	CXcp6SAnmBOnKVERNcRFVbUsM3BaPuq2zV690lrteVrK2GKv1pBKoPWnQsCPW7CPQRAZ5A
-	69ebjc5szFDThjTozWsbEtCdW6665gQ=
+	t=1796612962;
+	b=jOmhQZjis8r3LXgJBz/Y0Mn40nOpbIWPNi2JuFBgYfyW6fUBF09Zt7TlbBOhtuDbo0mTiL
+	2D4dg3vsYnJxfBBk0LVsINoWzk8prp7VqsN9zSuYlNMVfJoYS7u+20ThRfsYccmY77vKw4
+	62AmnkIOPSpHnER+2eMoY+SfxUuYg6Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796612712;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796612962;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SEKK7UKu7oaa0b32ykhbabGLNo7WUCD6guqelLhToJE=;
-	b=AYCxgdNTYfbY5HbFEdRvj/D3NtihFYsB6nLaWxB0bdoL0ICtwNgU2+COvFjCB5EHcsOnOB
-	7LkLoAgZ9WHNX+yENgz8VmOFybPj/EQObAfPxKVTQsn4nWnRKEikMYo7EQiGrQZ02X45g2
-	MANsUE5uzbUR0CVB0+SANSjpAmgS5Ao=
+	bh=mPgbQP/aR6D/KfIYUhR3azbtIiGDUTgPtla5hWP1Gpo=;
+	b=HkG07HRc+LvddySF6DknV5Ii7yvrHBp+On+CYKaNBG9fx10lZTuFU5JjXaj3pPwR1zgjca
+	uprdGz1Rv0bkQQRpLD+05ppaMyx5vtUIcFX5goZX3ggINhF7q+rEOakQ8Nk28BY8FUEcCL
+	cjDwgAJD0bgqVYv9maVFHozorMBiBeI=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lAzeg2j9;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AC81B61B1C;
-	Mon,  7 Dec 2026 03:05:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 096C51F00936;
-	Mon,  7 Dec 2026 03:05:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796612711;
-	bh=SEKK7UKu7oaa0b32ykhbabGLNo7WUCD6guqelLhToJE=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=lAzeg2j9TjsSeGCuUd35SiZV/eYljycVFh1LvMY0CJ406tLQ9uJcWBHH4ziKsHSNk
-	 e0LIGeS77kHplR7VUPo7VxOkmES2pXOFNA8xvi9Bk5FouW+lUy1sW5MeQmyt37B1up
-	 G1Re1I4GQ/n8EqUFUEpkEHjM6T9LTUyarHDsyUMPIRp7yjusVaB7mFdQiVSQ5zEMX4
-	 A7c1tapUDTrB8wz3tQVzxrn/snaSJCHsmhXFhbHOhQo2idTZMIuYAyuH+FK1VrBSHz
-	 Qwl77MCbNemqoJOtjG2AEpVdwm1ciYbgDAnKXvg82Ay0npb+Y2GcoulzO9t7EN0DrG
-	 RtNciLvCw8ulQ==
-Message-ID: <sashiko-outbox-253162@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 02/10] riscv: add infrastructure for preemptible
- this_cpu operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gma
- il.com, 
- morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
-In-Reply-To: <20261207023553.4591-3-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
- <20261207023553.4591-3-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 03:05:05 +0000
-X-Rspamd-Server: rspam04
+	imf20.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b="l/x/FxTv";
+	spf=pass (imf20.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.131 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b595602a4dso4385457b3.1
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 19:09:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796612961; x=1797217761; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mPgbQP/aR6D/KfIYUhR3azbtIiGDUTgPtla5hWP1Gpo=;
+        b=l/x/FxTvZFf5uixAuwW5pBuNOhIhcqmLOEvo5zi9rdQFmSREvPra/X2T3Idv38EyQU
+         /aaf3mcoaisE5hC8G6GxZkYvUni3wZtR5Fli5EDDwvaJ7s8Ckb/WjQ/it6e6pQtpWTWR
+         h1D7i60rXreHF6DNO+kOrp/7FUW2NVt6Xb9ig=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796612961; x=1797217761;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mPgbQP/aR6D/KfIYUhR3azbtIiGDUTgPtla5hWP1Gpo=;
+        b=TUyOdq+/E2evKt3zsDzMYrpQfz7QdY45bzdTjccHUq+uST9tuBfUqmI762/dx4rxLG
+         oH67FWSuMTExB/iK5gDyNXiqAu57ycCGGMMaIP2weKrgtaBD/+2ru7XHx6bHV8v3uXTv
+         YFsfVgShdbGxXnAk0+N9Gx29l5lnuJ26hca0FWUFx/dY/iNIb8HvDOJAoIwhQEZ/fXHU
+         ui0guy18v/EEE83oVY9O0gLuGgpa54igKakqErVH8sWuDjCW6vTrpyHXtfrzNS8srl59
+         ohoiQ/XssnUUCiUlo2MMWWFOF3zx6xoKr2OZJEK0fLyl0tHcXrKE8BCwZIYHmR+215RQ
+         N3dQ==
+X-Forwarded-Encrypted: i=1; AL+hErFaKaZn97KkjI59wHNKD9lCtt9y1FNneVLo7G6UQEi9tMl5KQOZRUqhXMsSfwHPJGdGoKEsbLLUIA==@kvack.org
+X-Gm-Message-State: AB4q+uGO6sxYkG7UqrwhHc59b1Wuh3eFMrP2O+KnKbUVP2MuaqtyAm12
+	s1VCBJjqXOA+3MdXDc1J34sr7HzOU7cKpn7W5kXz/4lzxgWEQoqYzoisyco9ULDHXGs=
+X-Gm-Gg: AZFdTZeRxfcD0i2ID0QJp0JFSb+tKDlpjbNvXAvWPgYp+45C6XGOzThmUlsWbIcIP3Q
+	A9xngCmRLNcgwQF4FGj7AxniCU2kQnK5cfKyzl1nlt0B9pEIMcZ2a5P+E3M2QU6Xk6Hs/6B+1VB
+	47NnCsniEYHk//jpnInysfZsXisCjs7L678/oQ38o864QcqQPorl5t6bvyeyIf3EDYgtBcLSy7Z
+	DkNHfklr0pGNFWnwJLt1sd9GZULBn5YkG2vFdart2OMVPm4oKdyei6JZuUnshBIJm7qfLBdPAHr
+	03SHQfMtpbD2jgjF5C1jJMZEOQ3E0ZP2H+yjW7wEW1rXlqr6jvkyUs/kt9DgC3UDUYXYmDizxji
+	n+l3EU+lqMH/8n/0KFQzJ0yGIJlbgx6ZRJIh7ECBCiAmOdS8X9QrSSQZvXjLsy1SlYr8jL9rp4W
+	cDVB8bwLEfF79ejrgMAZ+HPgk+ReJop+EB69eReZdZuxuEKIIhiYL/QOdCbyRYJZLG+lYdXan2+
+	OWTHSLor/+BhFXkMGHiQ2xqehAkp/2zm4jlToKbJDxgCfyoQqXSRgDs2FhqpMqAuooonvSzM2RO
+	Oxc4ExH+F4Svdth8BPygTZtWoTYDGc+ssHjAOBMDzvH5TRI+mqa9kKDbBAHhLHDbT6uOlgwj8+3
+	VLXCIMmUFLi9TWowOuW2spsG68U7QlFDy3hA+GpsyC4IdZpB1vWkPvx9Um0dyM1eWig2hkQYeoZ
+	vZJcNeo7KE1FG5LFj8uEbKNFDgw2yoqs8MKwCL3DRWhfFtjQLgvmdRjrQrD9x02qb2J/rH79tnd
+	zLHBC36Ll+sL+8WYLKdURI=
+X-Received: by 2002:a05:690c:442:b0:8b4:f1a7:4190 with SMTP id 00721157ae682-8b660dd2e3amr33272647b3.104.1796612960970;
+        Sun, 06 Dec 2026 19:09:20 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660868dacsm40568167b3.8.2026.12.06.19.09.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 19:09:19 -0800 (PST)
+Date: Sun, 06 Dec 2026 19:09:16 -0800
+Message-ID: <c44f2a374ab682b8f4488b3c0a33c383f783f344.1796415960.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796415960.git.chris@chrisdown.name>
+References: <cover.1796415960.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v4 1/6] mm/slab: Enable SLAB_FREELIST_HARDENED by default
+To: Vlastimil Babka <vbabka@kernel.org>,
+    Harry Yoo <harry@kernel.org>,
+    Andrew Morton <akpm@linux-foundation.org>
+Cc: Hao Li <hao.li@linux.dev>,
+    Christoph Lameter <cl@gentwo.org>,
+    David Rientjes <rientjes@google.com>,
+    Roman Gushchin <roman.gushchin@linux.dev>,
+    Kees Cook <kees@kernel.org>,
+    Marco Elver <elver@google.com>,
+    GONG Ruiqi <gongruiqi@huaweicloud.com>,
+    Jonathan Corbet <corbet@lwn.net>,
+    linux-mm@kvack.org,
+    linux-hardening@vger.kernel.org,
+    linux-doc@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com,
+    sashiko-bot@kernel.org
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Stat-Signature: 9efg9mfsosqafmbnwbzwbdwsr8oaoagz
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9953220007
-X-Stat-Signature: sg8pqhtbdu64t4mbxz8ez7qxdyuq6hgx
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796612712-899045
-X-HE-Meta: U2FsdGVkX19JVtPPTPUb9vWKXpVsQQCeOcwsad1bswJeTXGaEhgBmdgxnntCdMExKkMElLUZGp/onQu5RheGvi7h8wJ3UhwNGBDzDrqjMWOkbDFxJRAYQt6AOj6doRkJm34fDF8S3vH3gcAhlgJ0hpmWes0BdeLSDKT61y2ghyN9+N0h4cpwideKtRV78Iplq8XTZb1+hDjG6+KtoQ6W8zWg7qJsIrD8BAq1cr22bLaHZ5oQyKhGRIgXbciH0JwHKuaznBiDgcDllvwiJ4uXiAN4Mp1spQdwgTklJSFvQGcVriXwM+bv27XHeuimorBznt8zaiyQR4tY+pNDTDmv6WqKHJ3qj37FdGOHaCGqu6b+3RiWsDgRKludxSAgTGCipr8F/p7/76nmnr8xZaYOoHV7SCjjLlZAjI5LjTiiGyoxw/abHu+px6+a9PIHdRG4onGdGf4+yBDN1JmUf5oC7duv1c4AgdpNtYkiJNRZKonV0e+52s73kLq6BRfpaZ5UtZs0PNaeEihfma4yYS9OYsVF0dcvWmlhFt2z4FAcL0gZSTxW2Z3ntJFcunac2zLolzH1ckCGznK9BS1fZGglBFD0m2iU9t+ynnsmG6IF8ck/FAuhrWMNCD1WV0RrPJ30eecn88slvD70OhGjE3Wosi3ej1202L/JzLMMX8gwTuC2gK/yxpftuzg4AC54W07HNzeE8C6ouB8Sxj3Yw6tOX7uVCmsmr0TIQWN5Snn2HJP+8E4LjAa12yax8Ip/7wa5VEZmUQfa/23N3bZmcq2p7qUPeM9q6LmjSPWEL9OLLsn07vfZlN8MwnxEk2gg3IQfqwgQsaOVkaZolWGFlH7Dr6DnZcDuJQem/Qu4P7/4dhQPSeyOqDzka5bP6LybizXPeiLYi0MisPFHO7er/b91SmZxpQyzX/qhaTSiiBnuuPXn2qyWk9bRBGozdCo0j3SH1up8XC+NmOtfVl7PlGK
- 8edmqfZU
- JnytHTh2ro8+S9rj5Mg38DdfUWnWch8sjtFg3YupIamgiV5sDGIljAPi4DQRmjQw+jE9VICVY5r07Z6VC613Oaqhbub+gWSmNaUQWAQtZ/RXJWGI+YyXgEqRqhgKhkc8TQMLK0muBexvbUAIxNhp3pgkps19bWOSm8VTtemKeTTN6ABr9t51HEEqMC6XCObCU/Ajr/N/hzNr1rsvqjOMC7oUxpRgdSkyRqc9gS80u7snzby/vRX5RUxHR7xKthJXbu0L1IzgZoFCQ8UzH0yPsfInnJpNF0wheW9iRQluAWzqrdYDZDUu15yIJMS7/G7pKXzQQGTW4IGjjmOqMfA+BXwBZowaxsJ8AVgAx+kcezOro4XllCDtE8ZEW48eeH6b1J8W5Di04FXY5QLsmmpz9DVylNScVZ+DiHZHd6AHefkpwKDoouvN+DhegMg/5rV+EIAznA6Jli3LTSMFa6swgsN9Wby2q3kdghe/aQU+hCspFcbhdOtq+awpmC3hXDOVanZim9k2wxpFFW2PCcvYafdy7FyCUsBQ11ja/+RFWkjZ2YSyEJmnlLrZf7nSNF8q5JgP0mJAlCEq2KZnhQcJVVXAvxuEwJVAm8/VaJDDtrQAoS84gfoT4qa87EZDwRHug0PHnoQYAqtYh5rihXmtLxK/Q7/ld6+E4Yt3snfhhoBp/mjEKoam8+YO7Q7V47hkyjhx7mktns9nwOZ0xghcdY/C3B9PugonYucv7jMpuTyUVtwVLZL8UA1ZzRLAEJTPMhebOsJI3YvWkFwkWv3Zxh1uU6x8PnxCHMtvww9f+IDzx1RoedOcUGP/1BNubqWn4C8jHNKWV6keZjurrzICJKUSISgWWoDo67sTlXD1QDz1gdCiaxMYJ4KXveoqv0hjrZZFhl45qL/MfrNqrIQbiW7oXL2bDz++NrPmnQV145iBSXGgSWw0tG0pvYR7BqKy+kfN7DqQSDKLau7h6G1+d6Gf4iHgw
- JJXFSd+u
- Qr84KQ4fdczWrydhXkovHw==
+X-Rspamd-Queue-Id: D75761C0004
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796612961-78382
+X-HE-Meta: U2FsdGVkX1/TFNXZysWYqDh41UxxdoXbIpMyfWggzkOnh6etVCBzkFdgn6VppYsQveMWv4ixidi8KgHhL5dP0za70ltWNCIiHe2HeKlq0tydB/xMPucpe6W6TwM5J5SSBXRNoRL7QeXbpG2yzJTWMpyhsQX8OzUVIGJkXNK9bkIzJwXaAwtXZ9r9lAgeUMiCMRo9aSWvkFVobo1hOaSDgBXItGPI3d+yMw9qn7drE7o1qPy5G/tQS7ghMAoy/93mqmwmzQAI9qsyYllqv4V5Mg5efmrUdEEOA/11bgmTZKr8ApNVUh9SBt4zZSr0kHruDB9NWh5DprPqyhh5ZeMe9pfg3ClfinoajIkxQSNbznTE2P+Fxmcudxbumn4+KwmzfSU9QfWtkBzMPs4Lbir94JjcLX7vfTOPWofEyWcwXHhqFXsTfe6VbqilgyZqB0dnwNIOmyoXrSK41EdiOORoqbsuFO2Vx0Nebl0mTGe9NwGe/n6cLO7rhi14XM6RU9fpQPRkYDEvEljiurOsHEnLBacU43VOhTGYBTTul26CKCbfHulQVOJnXCok2ORAskFQW6S70CFCiAkRyh/f1L2ADyqAiWVbBTbcuD9Uwa5skBxGhKVcIrCH7RJl52+h/0Di/MqbkL0hVEISNaVqBPAxv9E111alyIAwyrpp023v19bnGt/aRqZNHSFD/0A3k6IEswPL8NsGljxMbNI5yzDEc5YU63xrMm1lyJnW09XRVeLrXp1O50ewRwVZFCQTe9/3TQj9fX6QR5U/0YwqLTWFRNa5sbtC66pqSM7jj/hd4klTLBwWHHoHMqPLJkQfqdXq5l3VEBoNIhiIJzWO1JdCJaHaLJ0M8Exu5lfHyifj/ZLFPnn6aGVi3vdFyD5xr9czAmdLR8TWOz1jZgvzh1kSn3uagR+Ih6ayjs/TBpuHb4Fh2gjCLzkf2mZYEkHxfhRH+6jlusSPAWS3rUmDFcZ
+ y7z09fYr
+ FGHL9us5pCVp4SI5Kc1xWBRi3F09/0ffPp2IEwg456o1dULCTT+vTHHaTHJRPASFdhWTSmiuG/f8DD+sfLZHASDW6VSrsD4pFbeL6xfealI/iZbbi5tNofDcfNVYCmVX2n7BwdrUmIdqiJOhJflPbsCrHxDSgtea7Idif2uWkdy6bq+aW3OD0hRQPJnFZbrJdqkn6WWO/Zk6T26q6/VVaxOHqGEeoK/UnazmEz7sfBpAwHyEU1+7i8bkJZKn3EhJwLnd1E5QSxjxBGwUYsTI/HUpFj5JvndS8IG9RJA0bBo3g2WyXV8hcXvN8AMjUxErio8zE7R9IOWDuj8oflMgp80/JBqEpQbsE8ATOa1X67gU3CBYDQ0EUG/7p9BjnjvEylwix3tE0Dn9EV8A42Jz+bHZ07qOXYQj4OPbvJ/TlaZB/PWgxAjvZdyUcTHpZQG/zEpqzqIHSMHgP9rfosmsUhg0K8QXJIFT9xn5ROk149KPVMEgz3ZHF1cat8lzSUKYf6geWcM1IIxYtgZXIDXsgVJqLIcZs23/f8Mslv7pm0MFJ/aUmeWbfF6JG4NgiiMW4K1jqiBJDx1gCC4qdZ4IMVM4EhglPz6zsCwUpC9Dw9wfaPNxpqPWNl6LDwFuJrNvJ+TLoHHWBYOITgZ7XCY+4g69Ys87YtRiZfZri7Mi1cCi6nUsF/kmUeXZ1QHPJxeB5XHQc/TptcqtzjdOYOMscXGZa6g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,71 +138,42 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] riscv: thread_info reordering spills syscall_work into second
-  cache line
---
+SLAB_FREELIST_HARDENED obfuscates the free pointers stored in free
+objects, and catches naive double frees and frees to the wrong cache.
+Most distros already enable it, and with sheaves its cost is small,
+since the per-cpu fast paths don't touch freelists. Measurements also
+show this quite clearly [1][2].
 
-commit 3ffa0e07d317a203c62cf46226a4dea95f6f01cc
-Author: Yunhui Cui <cuiyunhui@bytedance.com>
+So let's just enable it by default. SLAB_BUCKETS defaults to
+SLAB_FREELIST_HARDENED, so it's now enabled by default too.
 
-riscv: add infrastructure for preemptible this_cpu operations
+SLUB_TINY doesn't rule SLAB_FREELIST_HARDENED out any more, but configs
+which set SLUB_TINY are still aimed at the smallest systems, so keep it
+off by default for those.
 
-This commit adds per-CPU GPR tracking in thread_info and pt_regs along with
-exception entry/exit fixup helpers so RISC-V this_cpu operations can remain
-preemptible across CPU migrations.
+Link: https://lore.kernel.org/all/auITixAJMfLtfa7i@chrisdown.name/ [1]
+Link: https://lore.kernel.org/all/179312451613.474906.1475329637924619088@kernel.org/ [2]
+Suggested-by: Vlastimil Babka <vbabka@kernel.org>
+Reviewed-by: Kees Cook <kees@kernel.org>
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ mm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
-Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
+diff --git a/mm/Kconfig b/mm/Kconfig
+index ec91a4cc6c83..c4e62ed40b13 100644
+--- a/mm/Kconfig
++++ b/mm/Kconfig
+@@ -208,6 +208,7 @@ config SLAB_FREELIST_RANDOM
+ 
+ config SLAB_FREELIST_HARDENED
+ 	bool "Harden slab freelist metadata"
++	default y if !SLUB_TINY
+ 	help
+ 	  Many kernel heap attacks try to target slab cache metadata and
+ 	  other infrastructure. This options makes minor performance
+-- 
+2.56.1
 
-[ ... ]
-
-> diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/as=
-m/thread_info.h
-> index 523e95c1eedb8..7889ffe8ecc72 100644
-> --- a/arch/riscv/include/asm/thread_info.h
-> +++ b/arch/riscv/include/asm/thread_info.h
-> @@ -61,14 +61,20 @@ struct thread_info {
->  	 */
->  	long			kernel_sp;	/* Kernel stack pointer */
->  	long			user_sp;	/* User stack pointer */
-> -	unsigned long		syscall_work;	/* SYSCALL_WORK_ flags */
->  #ifdef CONFIG_SMP
-> +	/*
-> +	 * Keep the offset and frequently written GPR state on the same
-> +	 * cache line. Match the state width to pt_regs and assembly accesses.
-> +	 */
->  	unsigned long		pcpu_offset;
-> +	unsigned long		pcpu_gprs;
->  #endif
->  #ifdef CONFIG_SHADOW_CALL_STACK
-> +	/* Keep both pointers on one cache line for shadow-stack checks. */
->  	void			*scs_base;
->  	void			*scs_sp;
->  #endif
-> +	unsigned long		syscall_work;	/* SYSCALL_WORK_ flags */
->  #ifdef CONFIG_64BIT
->  	/*
->  	 * Used in handle_exception() to save a0, a1 and a2 before knowing if we
-
-[Severity: Medium]
-Does moving syscall_work below scs_base and scs_sp spill it into the second
-cache line on RV64 SMP with CONFIG_SHADOW_CALL_STACK?
-
-Adding pcpu_gprs fills bytes 0..63 through scs_sp and pushes syscall_work to
-offset 64.  Because syscall_enter_from_user_mode_work() and
-syscall_exit_to_user_mode_work() read it on every syscall, this adds a seco=
-nd
-cache-line touch and shares that line with task_struct.__state and on_cpu.
-
-Since scs_base is cold (only used on task setup/teardown, idle reset, and
-debug checks), keeping syscall_work and scs_sp in bytes 48..63 while moving
-scs_base after them would keep syscall_work in cache line 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207023553.4591=
--1-cuiyunhui@bytedance.com?part=3D2
 
