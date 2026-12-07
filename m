@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE312606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 13:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FF35606A33A
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 13:38:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nVQc8yIZ
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=q2ZdlYwK
 Received: by kanga.kvack.org (Postfix)
-	id ABFBE6B05BF; Mon,  7 Dec 2026 08:38:27 -0500 (EST)
+	id 2CFF96B05C0; Mon,  7 Dec 2026 08:38:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A70096B05C0; Mon,  7 Dec 2026 08:38:27 -0500 (EST)
+	id 2A7A56B05C1; Mon,  7 Dec 2026 08:38:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9397B6B05C1; Mon,  7 Dec 2026 08:38:27 -0500 (EST)
+	id 16FBD6B05C2; Mon,  7 Dec 2026 08:38:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5D9B66B05BF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:38:27 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B668F409D7
+	by kanga.kvack.org (Postfix) with ESMTP id E91D06B05C0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:38:28 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 863561A08E1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:38:28 +0000 (UTC)
+X-FDA: 85517291496.02.DF2202D
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	by imf05.hostedemail.com (Postfix) with ESMTP id AF105100008
 	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:38:26 +0000 (UTC)
-X-FDA: 85517291412.04.AA61B7C
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	by imf15.hostedemail.com (Postfix) with ESMTP id E1963A0007
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:38:24 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=nVQc8yIZ;
-	spf=none (imf15.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.218.47) smtp.mailfrom=matt@readmodwrite.com;
-	dmarc=none
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=q2ZdlYwK;
+	dmarc=none;
+	spf=none (imf05.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.218.54) smtp.mailfrom=matt@readmodwrite.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796650705;
-	b=ks4isj0iwsTX8IbrlieiZB2v1mRRvfwG/FmTgQ20rnTV5WiIxw+A2Qcm3N6Rr2s39DG2XC
-	67lY2nRcbJT1ukIfXMhZmHuX2JYdmSNvys7S+/iRR2coj44AWCILkcQd6j8EoGe6TI9NwE
-	u879TzfkP2RQG6GOOclmmaadheKpaVs=
+	t=1796650706;
+	b=E3Ht3aLV1SSxEvwxudWVhBoRB2slmnPAd9cADnkALdPbPU0in5DoeRt7B60qMcb49dhsKW
+	exyz1Xw3QsZA+AttGTfK4bCM1me15jOdynKw6usRgYjQjByX1GcJIgkBmhx9c2gz4+dtcR
+	3g/u/kkEPLjwOfvY/0qFAWZ7dTFDOKg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796650705;
+	s=arc-20220608; t=1796650706;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fcWwNEHkYlUPLQ8a1nsTOUqqcSFaeduCjApaxkKfvSQ=;
-	b=QhqtY5hYiCdJyZ4cfFRlzS0B+/2j7l6dlRT9Yn3HSjdjQB1P4ZY7JfsYsbQcpS39B307ny
-	LFB/bhL5vHpjZgOlgZa/anH1Db7gD4NYTMV67RTGnG3xdZ63mQpR4q00hz+GjPWSqvWq6x
-	+k47ZvG46qHIdh5YII63QShh9rYP/iE=
+	bh=MLaPVfmkKOUXWY0tT0/OTsQFU+zm40iV//pPBc5YcWI=;
+	b=2mi+SeRuTBvNG67sRKfKByfmZCGs7+gn3VoqKRp+bqX4pFNqWDvPffTBoq3HDEErpqJKV+
+	NIgffhXJ5liwb/3fuKUtu70m3WQ1c++1DBltAQRaM1r4i1kN3DXRT2/ROH4N37n9eIwYF+
+	gDQSFtsaTfy+NdEOfcWaZKFtOoNgDPU=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=nVQc8yIZ;
-	spf=none (imf15.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.218.47) smtp.mailfrom=matt@readmodwrite.com;
-	dmarc=none
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5336a723adso282586766b.2
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 05:38:24 -0800 (PST)
+	imf05.hostedemail.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=q2ZdlYwK;
+	dmarc=none;
+	spf=none (imf05.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.218.54) smtp.mailfrom=matt@readmodwrite.com
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c521de65d01so522913666b.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 05:38:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650703; x=1797255503; darn=kvack.org;
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650705; x=1797255505; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fcWwNEHkYlUPLQ8a1nsTOUqqcSFaeduCjApaxkKfvSQ=;
-        b=nVQc8yIZPHB4Vy4b9ZUaxc2ZqkoK5huN/KL86BXTzD0dvyauwhhG1Tv8UIyYM2y3BC
-         KnNCaXzP3qGQ5KsUqEwe6JoqosJ9Jr1kXGyjfu/JGiJq+tOfMf+6ol/bdpom2NNwNFyl
-         LppKzxYuPnZnBTX8OCW8YDqP0Bh1aRDPYNWnDlS6l9jN/3pD3K7arCJLGzLpuzKSUmPl
-         vAGiWH2Z2LwG9+Xx4SoTGnosaBdKPbepWqUOK/1BVKLnlNyeY4gusOM5FLmcpuxsKzJs
-         WXyJ2Z0kTwHXxQ4vucaICi+5zLzRD9/LNd17Od1xfmDq2d1vHoSAYG8ipb/Jl2H0wtKf
-         RYfw==
+        bh=MLaPVfmkKOUXWY0tT0/OTsQFU+zm40iV//pPBc5YcWI=;
+        b=q2ZdlYwK9Ou8Wq3BJaSjbGl2D1jrNN94DK3zgBaLzkDdlzGM3KK8WnSPSlBaS6TJaH
+         tTpcSLWUqxSS4764wOZPcVxOiGGf9n8wFqCsrdNM39F8VWKqKupTgN6msWOpXG05ytu6
+         t02t3incwyJ0NqjSvvc7A9GVCUbLm8odA/M7RcBhTeFWQgQyeqeiDRDkERrU2tIdoR7o
+         Eh65BM/BkOJ0S/YX28nj26AzLDzGt9bZ1mF5+G3dtoSqWnYnLFvyv9Hbxgrk5wQ6jR6z
+         HHb4GAjParH1i+06VYThqGm3Yonqls35DAxBvpzdX/lE3tIuCmTdnuH9IQvzMA1no8g7
+         vslQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650703; x=1797255503;
+        d=1e100.net; s=20260707; t=1796650705; x=1797255505;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fcWwNEHkYlUPLQ8a1nsTOUqqcSFaeduCjApaxkKfvSQ=;
-        b=wVk3SY9+or4I7t84/SwQ7VLKnKdCXneFCwx/aqDvRmSfFGiwwRtuFJWuKTku9Jg3wE
-         QhWtG0NduY84HuQNDYam8FZFDJu/PE5rPDiegrtfwvSoQ7hHMYnco8FQkTapPU2vl2kr
-         vbuYJhB9R5xKCXCPNkuXGoTVPQcSOE+eD5i0RBcna6U+8ntc0C8O/Dunr0EGuH/zK6Xh
-         1WcP3itxG8RqlPObZAC6+4TlnJ++XYUxu/nHIhTX6fhI0P32kciWrqAfPjjoVNQ7xOFE
-         XkUrWAuihCwT/klVfoKyQ6oMYAojBL+fT62FHwGoDLiRT6Erroq4fDlF9xc01/+IsgeT
-         9Fcw==
-X-Forwarded-Encrypted: i=1; AL+hErEtwyCatoOUjOE3I58oBlBNJ6NEauTjF1bO4HYLwdxDg1A9cVRGec8wTYUGeSsdyMER4p1/ok+Ruw==@kvack.org
-X-Gm-Message-State: APuU4Z/RLZWIXGoZVL+Y86gHQYqrdwKWP/M6VGLsg/NyOI2WUy2kla3e
-	/PFLzgfxMwFz0+S7ZYWGpptBpXCBBSNyaDBSDW5R+YwH0VOmz09GzyVv20FLh72Lc8Q=
-X-Gm-Gg: AZFdTZerPYOTlRpabtatwvCVEpdyl9eosQRAXUUtXkyo72spxhhdhmVyiS+h1lMNYke
-	UdKLTV11z9V6bboOMjwbWmNAJj4YBnqGkR8K9e4ja4vqnE9PV9yUXXM8kkLFrS/8KtnZuu01rSv
-	DPv2iNbmCvu/ZpVUtFHfq3EbEwv9iY+rS9VXEbGSSjjQnrUJuTZr59NbTU9zWmqIP8yHr7cIdRC
-	yL2Apdx0bcyKrDF9Ch5nQNubnoXHPx73q8PjburLEZeeMxvk8UwVADg09xIjTTKhJWWNOzKSHgj
-	MUBKGCMKQFrgKhBbE+EyVSZDpCx4QUAy/VATPpmQYKF0Fh8QrgfpIBf7DAz6l0lS36tdNeB8R0L
-	TV7QHODuSrUkCTU32qwCxAIMzGVd5tMZgvSwTiVzYU7LhP6my3yVlNaCg/Skk2MSNeYmz8rQne7
-	R5kRHDel7UYcjj2yboB7FKPySdDSsK7f4kFl2s/yrw7E5Hz2Lm7IcHU/aMUBm541gpha5DEqBZA
-	uV4UiUwozQJWiNL6kApAjkc35xGDsaqzRyBghrb0viWXXljEwMObF7sBFetLspcL39eoWtjwtuD
-	ktPJ1NgQIFNosoEVDNf7aBEYPWxw9aY=
-X-Received: by 2002:a17:907:94c7:b0:c55:5645:dd03 with SMTP id a640c23a62f3a-c555645df56mr200100366b.37.1796650703483;
-        Mon, 07 Dec 2026 05:38:23 -0800 (PST)
+        bh=MLaPVfmkKOUXWY0tT0/OTsQFU+zm40iV//pPBc5YcWI=;
+        b=Q8UNVi9erof/fibEryhChxYP7vBe1emWC1ugpRSp/ZTPwdN+eLgVDn9UxTfOkd8JUh
+         T1BRGc7sFAp2QqCPYGc/sXoMFjAjdVbh1rMoihBZOcbfxwFcy+vH6W/hbyAgvOf/MDg/
+         gGfxsfS3sW7ihP/f8+pXLZpb6S95y/ITfBp+tp4wJsml+wKw9pEbdedn9Meh/MVKCU76
+         jWRByrSuRFm5MEvbgqBtQ/z9/N5rm3Xs+oSeVQKGbNCYAqCvhd1ssME9Z3N5KnQE1FKU
+         90kIhQvXFsBmXQE3AJjjTdc6UfJEQW1K3ju9sOZ2VM0VsnC8DRUE6e3um9T46IGvDs4Q
+         0VGQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcV3J54RMDfyzVUJJnY49q+zoY9hT56zHzgdnqzPUQMyFpWF+nsGsM+T389OkrBumJbeg18YcNLA==@kvack.org
+X-Gm-Message-State: APuU4Z8uXbbKviYaxPbLF1BogIIMg0Hp8H/AjeIbxGH7ctSGXt4hw9rF
+	w08/E2Nfr6D/vM+q3PC0lNyMRQcD4te6QGcqgBblQIOyBUUG45762Ln7GjRX4RktCEE=
+X-Gm-Gg: AZFdTZfb+xJHcRRd2veAlGFI5oW92t0qgRMUkaeDYukik2sTE8j2QeTiapPHeR0Suj0
+	fNTb5fjZ070JtSyvRBYftspELVXypIekOtTZWVK4sRhRyXwcQiGU545Nr+ZKsTNveW44INJFbSf
+	xz/4hgtdPiSzgeCVu/ylrmh3+xwsY5AuABCXIK9ttr49YxNlexcRVNyYUMelpSbwgZ8dblkpARn
+	gESuNnn2rTJWYsyCjP/mNDA0GtkEi41g0WPLpB8lUXnZL6vh/f2NVy2fBYNlenZxWilLUwqzqH2
+	w35QsSnjEYfNWnmIHoHI3mJslUnjVRdLXTTYvW7isGtneR76GOladGww/m+R/cEzDJxJI2/OecA
+	WBLVf3z+S/xSaEcYJncsQVNGGKPK8xnnz8CuSCc6ecQYvJjdwVHuRTDE/pev+shKojmrhuOrqAe
+	5G2qEj3z0KSpmDPA4M1JqqYmGXSbkHXe96I/mUPft/xTE4ATvJyTHpC5qA/7zNY2E+3RG3wHzP0
+	039ozk0A7v/asvApXHYPOAq4hr7XDnvGKpI03EPq3/zcLWPyNw0grZ6pKk8+dkiRt1qzQiU2VQ+
+	JNcNpLpfJ2EvqMwGzNUJbWYQZtJlNeY=
+X-Received: by 2002:a17:907:d78b:b0:c46:ca2b:84bd with SMTP id a640c23a62f3a-c5262540823mr646497966b.30.1796650705359;
+        Mon, 07 Dec 2026 05:38:25 -0800 (PST)
 Received: from matt-Precision-5490.. ([2a09:bac6:37a8:294b::41d:3e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.21
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:38:22 -0800 (PST)
+        Mon, 07 Dec 2026 05:38:24 -0800 (PST)
 From: Matt Fleming <matt@readmodwrite.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Marco Elver <elver@google.com>
@@ -118,27 +118,27 @@ Cc: Alexander Potapenko <glider@google.com>,
 	kasan-dev@googlegroups.com,
 	dri-devel@lists.freedesktop.org,
 	kernel-team@cloudflare.com
-Subject: [PATCH v5 07/10] mm/page_owner: Read stack traces with stack_depot_fetch_into()
-Date: Mon,  7 Dec 2026 13:38:04 +0000
-Message-ID: <20261207133807.3175503-8-matt@readmodwrite.com>
+Subject: [PATCH v5 08/10] stackdepot: Remove stack_depot_fetch()
+Date: Mon,  7 Dec 2026 13:38:05 +0000
+Message-ID: <20261207133807.3175503-9-matt@readmodwrite.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207133807.3175503-1-matt@readmodwrite.com>
 References: <20261207133807.3175503-1-matt@readmodwrite.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Queue-Id: E1963A0007
-X-Rspamd-Server: rspam03
-X-Stat-Signature: oi77gqhjy18go4zno7bwzi41c14to7s1
+X-Stat-Signature: kqr17jwzgzt96z79mscws4pd56ehqbyx
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796650704-665095
-X-HE-Meta: U2FsdGVkX187Nialha1BIzACEodahPlu1Fm3Mjz4ebqqreplawMUQmXINPgAEhQzUUeEs7wsuZd0LhOxiVGu/P5DVrEOOaOMk3QylHqQeWiVzoxHfB5UtGDSA1ngJKEj86cUn2Eaf32iRcsP9Lgn59w8RlOEFAao+vKTXnOdej1qmJtostM7awjfrgl6V8DkXNcTxUXPSHHVJKCCwjqNZZTvnSGx9tbdlPX3cMjf6o1sJCAIHqqmZN34g60tSzP7jDGwgpb9vdayWhRaEigGFH6SmUO38NEyc+oXZ1zOsoh8O0vpnMGXjagN+QsmC/5+iubJcNCm0RDX4iMcxj7b0xumRoQyXsnbjTd+DmnmpH3el6lt001uLHeWydcnTr1jvlDYF0z12f17jdeoLyz4rhtmvewGnDamxFDt2+V+3m/SYNYm4miaMIToPjxAOMeGfJPqkv75HuL4pE+J3RwQBPTgVENFMBYl+Ezpc01UwFZeK4YHlRafu2ppq+L5EE1UDGLrDfMkiZSOYRaRLdWi4jlA5GAQb7zX95r82TuNsDsQNprm1YHKVaa9rxKQwMZSj+G5BSKB+htuX3kQ3rI9Yl1coHvyG2zQnX3l/giNv3MbYMuXwTDr+V0uKuZzRJq54zwnGOF4+g6+0U+xRvaQg4kxwgkJyxOEXixC23QdtlISVuYs05gn3sz83hj2igkpkztl0Y8x9U5zpH2qumJ1+ql887vtvmdhbVZfYM1TiNQ3SNKsyA+bMwNQ0isUOX2puUAcsspiAnfMSlEtAlqxxqH0LQ8x16G+qqxaMdhQphXhf6XS6C+ql2E2TEXEmEBmCfvWdqqfwfXEQ47Uf4xHZI08UHnpnqwmgkNUeJ8t+Mch0dyq4AvNUrY1CrlTcN96nm9lnBK+QJbyITMj3/Pso3ZORJtrEIlgCXRB/UO8eUPg81nAt6dwnkd6TD7tj2bCcEQDipbYcgEM+W4vIUH
- lxf8rsjk
- POvkZEz4TKqRQnlTn+xGq4ieA3HsVFwnXBXzyVrZpjWeaj2xup/rhJjZH38MMt/AFHFSe87pzft6W+GtNng1WvKBZxg9SVQF0wo83FG/93HorzwZDvRHuRmHR/v6/i9y/eopk5xqjY9392Z7rgAV5wzoIuWMlTZrGK0n9PKIWQMseGe3xLhLD33JjoIXaflupspyCbXUBWojrHOhd68yl9Jnw30pVt67yeXA0XmdIEXIEXbhKQjHVPvSaLGhuWfxSOuxsfct2qFKOWz1v4RHEqF0eT5YBzgQCQPxn1afRS7YSTzSQPMhidF2gjD/bTawFvcZ9gPnAuY3lyn7Z5EjRbBkY/4y0IikCzCUsk29pdJ8s+5pTMyWG/xFiA3/wwNy0Kirb4hrQeCgkHLIbO6rdCGJW1MuANgdxU3hpFV7I/FJYCu8Q+foXvIAcRgnHj1SE9XsLvRd9QHPyhJ2DtB6sOK3mc8wRUgCrj3NkEEvma3QvCsPJmgZqqrIKDTunuma/QHuwwngcCDROEPjUtxFe8Zp4xAFZrSKi/+lisCUnqorT+QB874yjt/AlKn9RxcqBl6rFH3ek2WJ+W0zyw9hmUTSXuEQJM9KeHvJf3fttc27qDEheRDuCFJE12fokeXx5j5ZkGuhi0UCO09A=
+X-Rspam-User:
+X-Rspamd-Queue-Id: AF105100008
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796650706-614223
+X-HE-Meta: U2FsdGVkX192lDqZ5jtR6ZzG1YnehjD8/4fGNO7acBoLdTGXTmLr45c2csL50F512cfUSE+EmzGjLJ2Brxd0Vdrlavvt7RkvvUmE756QKuf6/Wr91+/yRgHos2NdjMvHCKyfQzMDAvL0c73A4wAZnA9w3O2zTCFDFeEUqZIOYRSZhzlaFrqMFOWfz1wNrUozgHdN3CArwv9BRWrD9N0XOwYvs6kJ5z1obK5Nk3Zct527RFOurE18FkFzjJ5PXX8btyih49XK8/KswIAzT6liyX9L7jimV8fpVEI5bdvDwiyYbHs0O0bouVamP0AdTsAT/wnDp46mwFZHAIBAI4V+3IsmTCyHWVKiXg5vw2o3l4qE64Zc6j72aGwhkPHJIw+7wE7wb7weeHBEPw6UoMw2SzaMoog5xAZlED2Tcv45HEyr4qqwurWtpFEig7GIjiIKJzkp0jDW+3mNGgJSglJLnVS3CcC2HnNNvuU96LA14mxtIpQai+nuYyhqa+g/lqKaE5UvauRjrTm36hnWuGOL4b3n8U1i4W96TcxJ8bkImOpNQdIgr8bwPlXRFXuBGHL0zEhBtO0tTZhhwDvIRb1vpIp8LptW5ELzDwPoYBVIIi0cpf92guipSbD9I+bsKsLiKWrQLBWYIyIW1MeWJizQ4pR13TkWOi6dF8YPKAjG4RyMAnhD4sflV4HrT7xM+V6ojg0b+/veQlS1rkWGDL6bZIVXPSh0lN40RBkpeqsoE8yGAiyRVI3Q/2l5oovs4VvqE2jKu2IGlont8JTKNcUi3XZxSfBs73dg6KLQyB95o9MevfjzSoBAiRtDOnZq1PIx1yf+vvHlrRb3MIK8iufUKYDoDnRanom1yBIqmF+8heh73SCKnH9F/w/fFHSh729pX4B3lSgB1bn8Nv4goCqtS5Otlkgk2cJJltuDNf1nGx1Cc57hXW/RnF0AYY3lIWDtBgmDZkIjNodl9CSsVj8
+ JEgnOVB+
+ AsTDLUDit60vk3lG75RJX6jeZNciqT4YgAAsIEpNkEpSlOCUQ17la4Cf85+zBd2Tt+kLBonpeP6gUDYIvmc5TU2VZjDafN1EEOBYdwqB4SFN1zE+RA4JdOdn3gEbUJlaq8W8gz/Dludx8Ex5TmFQyMbS7k1m2HO1m+HzFlRC58kVBxaW4Uq2uYiRFpPDYw/66gY1fyZDYxoqdA0e8Q1Upj3wW5HqN2FVThKBgQGfusKECfKhpP7iZqMCbNbFVNBys95Hbr6ptDF6tEy/YLSX8EXJI7mtVDfie73Uz0b8EgF2xkTiUmX8oye8tbqxwJBFVyBmvi0xDGpzfxLakFKCDfFE/GyhBFkceO7uR4P/J085pUFeElaD08nedZIXWJOTYiSSFNSaCuQGknlf/5z5hs4TRnd54xr5DL6kqX2MT2RwSny8vOhxvf0OEHt4bbdt4X1TXePdu09VtYqXDJ//uNTiRsLU8lzJZJoqBvHTLJdU+0GN3ZOSpNNq+bl6tEsfaAtpDAe2Oh7QPwPVE67d+buyKTnvlR0iUxahHFHRd/B2F+0qaJT0UhESjhw112d7rK/tRdg4LzeWzV3EbkFPo7Ku4wjMNbcVBWNTDCGfjVWx7TD6JlwUViK7137TF3PFTdXanfcde4sLlUeM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,45 +149,209 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Matt Fleming <mfleming@cloudflare.com>
 
-stack_print() reads stack_record->entries directly. A later patch
-stores compressed frames inside struct stack_record, so rather than
-decompressing those frames let's use stack_depot_fetch_into().
+All callers now use stack_depot_fetch_into(), stack_depot_print() or
+stack_depot_snprint(). stack_depot_fetch() hands out a pointer into
+depot storage, which leaks how frames are stored internally by
+stackdepot. This will be undesirable when compressed frame support
+lands in a later patch.
 
-Copy the trace with stack_depot_fetch_into() into a stack-local buffer
-with PAGE_OWNER_STACK_DEPTH elements, which is the maximum number of
-frames page_owner saves.
+Add a KUnit test that stack_depot_snprint() output and return value
+match stack_trace_snprint(), including truncation.
 
 Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
 ---
- mm/page_owner.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ include/linux/stackdepot.h   | 11 ------
+ lib/stackdepot.c             | 68 ++++++++++++++++--------------------
+ lib/tests/stackdepot_kunit.c | 36 +++++++++++++++++++
+ 3 files changed, 66 insertions(+), 49 deletions(-)
 
-diff --git a/mm/page_owner.c b/mm/page_owner.c
-index cfc31c92d765..16429e70e00d 100644
---- a/mm/page_owner.c
-+++ b/mm/page_owner.c
-@@ -1068,8 +1068,8 @@ static int stack_print(struct seq_file *m, void *v)
- {
- 	int i, nr_base_pages;
- 	struct stack *stack = v;
--	unsigned long *entries;
--	unsigned long nr_entries;
-+	unsigned long entries[PAGE_OWNER_STACK_DEPTH];
-+	unsigned int nr_entries;
- 	struct stack_record *stack_record = stack->stack_record;
- 	struct stack_print_ctx *ctx = m->private;
+diff --git a/include/linux/stackdepot.h b/include/linux/stackdepot.h
+index 8c7404427057..0f0c329e42b4 100644
+--- a/include/linux/stackdepot.h
++++ b/include/linux/stackdepot.h
+@@ -188,17 +188,6 @@ depot_stack_handle_t stack_depot_save(unsigned long *entries,
+  */
+ struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle);
  
-@@ -1083,8 +1083,8 @@ static int stack_print(struct seq_file *m, void *v)
+-/**
+- * stack_depot_fetch - Fetch a stack trace from stack depot
+- *
+- * @handle:	Stack depot handle returned from stack_depot_save()
+- * @entries:	Pointer to store the address of the stack trace
+- *
+- * Return: Number of frames for the fetched stack
+- */
+-unsigned int stack_depot_fetch(depot_stack_handle_t handle,
+-			       unsigned long **entries);
+-
+ /**
+  * stack_depot_fetch_into - Fetch a stack trace into caller-owned storage
+  *
+diff --git a/lib/stackdepot.c b/lib/stackdepot.c
+index f03151cd515f..24030664786d 100644
+--- a/lib/stackdepot.c
++++ b/lib/stackdepot.c
+@@ -757,33 +757,14 @@ struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle)
+ 	return depot_fetch_stack(handle);
+ }
+ 
+-unsigned int stack_depot_fetch(depot_stack_handle_t handle,
+-			       unsigned long **entries)
++/* Copy the first @nr_entries frames of @stack into @entries. */
++static void depot_copy_entries(const struct stack_record *stack,
++			       unsigned long *entries, unsigned int nr_entries)
+ {
+-	struct stack_record *stack;
+-
+-	*entries = NULL;
+-	/*
+-	 * Let KMSAN know *entries is initialized. This shall prevent false
+-	 * positive reports if instrumented code accesses it.
+-	 */
+-	kmsan_unpoison_memory(entries, sizeof(*entries));
+-
+-	if (!handle || stack_depot_disabled)
+-		return 0;
+-
+-	stack = depot_fetch_stack(handle);
+-	/*
+-	 * Should never be NULL, otherwise this is a use-after-put (or just a
+-	 * corrupt handle).
+-	 */
+-	if (WARN(!stack, "corrupt handle or use after stack_depot_put()"))
+-		return 0;
+-
+-	*entries = stack->entries;
+-	return stack->size;
++	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
++	/* stackdepot.c is not instrumented; tell KMSAN the copy is initialized. */
++	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
+ }
+-EXPORT_SYMBOL_GPL(stack_depot_fetch);
+ 
+ unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
+ 				    unsigned long *entries,
+@@ -808,12 +789,27 @@ unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
+ 	if (WARN_ON_ONCE(nr_entries > max_entries))
  		return 0;
  
- 	if (ctx->flags & STACK_PRINT_FLAG_STACK) {
--		nr_entries = stack_record->size;
--		entries = stack_record->entries;
-+		nr_entries = stack_depot_fetch_into(stack_record->handle.handle,
-+						    entries, ARRAY_SIZE(entries));
- 		for (i = 0; i < nr_entries; i++)
- 			seq_printf(m, " %pS\n", (void *)entries[i]);
- 	}
+-	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
+-	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
++	depot_copy_entries(stack, entries, nr_entries);
+ 	return nr_entries;
+ }
+ EXPORT_SYMBOL_GPL(stack_depot_fetch_into);
+ 
++static struct stack_record *depot_print_fetch(depot_stack_handle_t handle)
++{
++	struct stack_record *stack;
++
++	if (!handle || stack_depot_disabled)
++		return NULL;
++
++	stack = depot_fetch_stack(handle);
++	/*
++	 * Should never be NULL, otherwise this is a use-after-put (or just a
++	 * corrupt handle).
++	 */
++	WARN(!stack, "corrupt handle or use after stack_depot_put()");
++	return stack;
++}
++
+ void stack_depot_put(depot_stack_handle_t handle)
+ {
+ 	struct stack_record *stack;
+@@ -834,26 +830,22 @@ void stack_depot_put(depot_stack_handle_t handle)
+ }
+ EXPORT_SYMBOL_GPL(stack_depot_put);
+ 
+-void stack_depot_print(depot_stack_handle_t stack)
++void stack_depot_print(depot_stack_handle_t handle)
+ {
+-	unsigned long *entries;
+-	unsigned int nr_entries;
++	struct stack_record *stack = depot_print_fetch(handle);
+ 
+-	nr_entries = stack_depot_fetch(stack, &entries);
+-	if (nr_entries > 0)
+-		stack_trace_print(entries, nr_entries, 0);
++	if (stack)
++		stack_trace_print(stack->entries, stack->size, 0);
+ }
+ EXPORT_SYMBOL_GPL(stack_depot_print);
+ 
+ int stack_depot_snprint(depot_stack_handle_t handle, char *buf, size_t size,
+ 		       int spaces)
+ {
+-	unsigned long *entries;
+-	unsigned int nr_entries;
++	struct stack_record *stack = depot_print_fetch(handle);
+ 
+-	nr_entries = stack_depot_fetch(handle, &entries);
+-	return nr_entries ? stack_trace_snprint(buf, size, entries, nr_entries,
+-						spaces) : 0;
++	return stack ? stack_trace_snprint(buf, size, stack->entries,
++					   stack->size, spaces) : 0;
+ }
+ EXPORT_SYMBOL_GPL(stack_depot_snprint);
+ 
+diff --git a/lib/tests/stackdepot_kunit.c b/lib/tests/stackdepot_kunit.c
+index c82fd5aef9a7..70e787e64b3c 100644
+--- a/lib/tests/stackdepot_kunit.c
++++ b/lib/tests/stackdepot_kunit.c
+@@ -3,6 +3,8 @@
+ #include <kunit/test.h>
+ #include <linux/array_size.h>
+ #include <linux/gfp.h>
++#include <linux/minmax.h>
++#include <linux/stacktrace.h>
+ #include <linux/stackdepot.h>
+ #include <linux/string.h>
+ 
+@@ -57,9 +59,43 @@ static void stackdepot_fetch_into_rejects_missing_stack(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, nr_entries, 0U);
+ }
+ 
++/* stack_depot_snprint() must match stack_trace_snprint(), with truncation. */
++static void stackdepot_snprint_matches_stack_trace(struct kunit *test)
++{
++	const unsigned int nr = min(40, CONFIG_STACKDEPOT_MAX_FRAMES);
++	const size_t size = 4096;
++	unsigned long entries[40];
++	depot_stack_handle_t handle;
++	char *got, *want;
++	unsigned int i;
++
++	for (i = 0; i < nr; i++)
++		entries[i] = 0x301000UL + 0x1000UL * i;
++	got = kunit_kzalloc(test, size, GFP_KERNEL);
++	want = kunit_kzalloc(test, size, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, got);
++	KUNIT_ASSERT_NOT_NULL(test, want);
++
++	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
++	handle = stack_depot_save(entries, nr, GFP_KERNEL);
++	KUNIT_ASSERT_NE(test, handle, (depot_stack_handle_t)0);
++
++	KUNIT_EXPECT_EQ(test, stack_depot_snprint(handle, got, size, 2),
++			stack_trace_snprint(want, size, entries, nr, 2));
++	KUNIT_EXPECT_STREQ(test, got, want);
++
++	/* Truncate part-way through the trace. */
++	memset(got, 0, size);
++	memset(want, 0, size);
++	KUNIT_EXPECT_EQ(test, stack_depot_snprint(handle, got, 700, 0),
++			stack_trace_snprint(want, 700, entries, nr, 0));
++	KUNIT_EXPECT_STREQ(test, got, want);
++}
++
+ static struct kunit_case stackdepot_test_cases[] = {
+ 	KUNIT_CASE(stackdepot_fetch_into_roundtrip),
+ 	KUNIT_CASE(stackdepot_fetch_into_rejects_missing_stack),
++	KUNIT_CASE(stackdepot_snprint_matches_stack_trace),
+ 	{}
+ };
+ 
 -- 
 2.43.0
 
