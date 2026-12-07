@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 459C5606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:28:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3AE98606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:29:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=ox6p8XzI
+	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=eV++dIBY
 Received: by kanga.kvack.org (Postfix)
-	id 576916B05BA; Mon,  7 Dec 2026 14:28:08 -0500 (EST)
+	id 614676B05B0; Mon,  7 Dec 2026 14:29:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 526666B05BB; Mon,  7 Dec 2026 14:28:08 -0500 (EST)
+	id 5ECF46B05B2; Mon,  7 Dec 2026 14:29:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 464466B05BC; Mon,  7 Dec 2026 14:28:08 -0500 (EST)
+	id 52BDF6B05BC; Mon,  7 Dec 2026 14:29:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2C07A6B05BA
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:28:08 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id B3ACC160A7F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:28:07 +0000 (UTC)
-X-FDA: 85518172614.21.B92ADF5
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 32ED66B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:29:00 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id BABBD80AB4
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:28:59 +0000 (UTC)
+X-FDA: 85518174798.02.ABEF675
 Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
-	by imf27.hostedemail.com (Postfix) with ESMTP id D03B24000F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:28:05 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=mailfence.com header.s=20240605-akrp header.b=ox6p8XzI;
-	spf=pass (imf27.hostedemail.com: domain of brianwitte@mailfence.com designates 212.3.242.97 as permitted sender) smtp.mailfrom=brianwitte@mailfence.com;
-	dmarc=pass (policy=reject) header.from=mailfence.com
+	by imf29.hostedemail.com (Postfix) with ESMTP id F10AF120005
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:28:57 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=mailfence.com header.s=20240605-akrp header.b=eV++dIBY;
+	dmarc=pass (policy=reject) header.from=mailfence.com;
+	spf=pass (imf29.hostedemail.com: domain of brianwitte@mailfence.com designates 212.3.242.97 as permitted sender) smtp.mailfrom=brianwitte@mailfence.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796671686;
-	b=kD7vnM093H64ECh8srTdHbiG/fbxDlq6JUNdSpM7HJmhFeBVlB+qcZ6lge1bNhD6O1UM8A
-	6e9wLtcAODhRFBLioMhnTjYe+hQCk0EN6ao2yAo1VNwDkVv2U7xER/cHQfTnvt6Gx4vUW8
-	3ZsrIPgyG3cBc6OO2QtCXp8nl5ZXcSk=
+	t=1796671738;
+	b=zQ4YOTcUOdKgyVpr3HygoCoKA7XD5O9gCKAx38LWDQjWdndyIwTuNZGbFp0ScWCOFB9kQ1
+	dQLszYFxCU6qzNqIzTfiDdlwQzqm4fwYzlBgNt62rP29iUK6tTjyt6UaQFdvNpdbuNOufH
+	NgsFQDAnqjq3P/5Aste+V2OCm6yCfhA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796671686;
+	s=arc-20220608; t=1796671738;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YWc5kMCZr7riceojqSej1O+VnAwyzu8u+/lowlzC1e8=;
-	b=2yNkMiwDCpYTs518tWhaGX6nU/SMn2yNjQH14lEwnhg5ey1xs2jck431G+4lh6IwkAK+34
-	xMbwARPYCgFt5l/08E7cpzjV6uMFYrSHkIUm6qcRPj5/hkc+PiRy3+rQ9ysmUCP1xaAKeC
-	bOnZb5Tv7T25wrY6ywE++TXiqS6VrNc=
+	bh=EQ/OB7qJ4AwNdzlmV1tLj8XuVzCnABXIf1FAzLlH17I=;
+	b=oLLU8Kubx+2DhMF4goMVaKv35IIz6OG/ZECoAibUZoPNkqzezB1MfNlr+cWveRYaInI2kH
+	8h6X6NMSiPlwROTYUrgMJCL/4q1/gTthJRp9r7EKrOJ0KszlJemQ/x3sg2HQKevmkuzYdY
+	ByhM/J7ii9sQABMv0L/mOWBZrWpBNtM=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=mailfence.com header.s=20240605-akrp header.b=ox6p8XzI;
-	spf=pass (imf27.hostedemail.com: domain of brianwitte@mailfence.com designates 212.3.242.97 as permitted sender) smtp.mailfrom=brianwitte@mailfence.com;
-	dmarc=pass (policy=reject) header.from=mailfence.com
+	imf29.hostedemail.com;
+	dkim=pass header.d=mailfence.com header.s=20240605-akrp header.b=eV++dIBY;
+	dmarc=pass (policy=reject) header.from=mailfence.com;
+	spf=pass (imf29.hostedemail.com: domain of brianwitte@mailfence.com designates 212.3.242.97 as permitted sender) smtp.mailfrom=brianwitte@mailfence.com
 Received: from ichabod.co-bxl (ichabod.co-bxl [10.2.0.36])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 547B62791;
-	Mon,  7 Dec 2026 20:28:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796671683;
+	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id DAC552680;
+	Mon,  7 Dec 2026 20:28:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796671731;
 	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
 	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:References:In-Reply-To:Message-ID:Cc:To:From:Date;
-	bh=YWc5kMCZr7riceojqSej1O+VnAwyzu8u+/lowlzC1e8=;
-	b=ox6p8XzIOW9g71xW9Yly7P/+9KhdZiDiuk8gdMS6Y6/jKtYAj7o4fkYjONtFip/z
-	rY6cvT5d0ci8Ql710GOhojupr8ANKV04e4QxZ8ERlkgksGDZzfNKrVSqG5+09+kHdBW
-	DTAKzSQ1uxMD87nVGfIsVM1Ib59zvf62e3JLJqN7WsfUqOotdSq5BjxoE8QPBzXOXmb
-	9sPLKx6T00APpJpbcmTVxyHEpCQYClJNcl9OUl7raQ2nACCiX41Exy/qNC2Rgkqu0LH
-	n9YhrWfBytFeVw93iQMCzNP1WU18aSNoViPOjNckC3o0cjGtncKfUFvm20L7vovXlSP
-	pOYOpnipNw==
-Date: Mon, 7 Dec 2026 20:28:03 +0100 (CET)
+	bh=EQ/OB7qJ4AwNdzlmV1tLj8XuVzCnABXIf1FAzLlH17I=;
+	b=eV++dIBYc6pFhfr7fu3Mmf6BS27WwKNGHjT4Wi9WySEJLpIE2adFKJkW4HsApWG0
+	mya+YtSn/LVWn9TgC2IannPe6ZTPDGSvboGFT2Z32VNwh6Bp/k1hfr+Ses+dX+4GhYr
+	YMdnSvhoMmSRG0LxKfXVT1XKN0LbEwm7R6FvZo72kvmtZTVvq+/BBdIyD+UmDvbefjC
+	Le2GvBpgSvm9hQuzhT+E8vPd8LCZJCUltS84aAd4CLCSMAFhQdBWh0q9s3E3xhaubS3
+	qRPiTQpD9xUa4jCiTS4ol7lha7LWttjXxOTKIqI/Q8a78RPIeZKIT6+FeU/y0EmgLSa
+	ylc7Rq8g+w==
+Date: Mon, 7 Dec 2026 20:28:51 +0100 (CET)
 From: Brian Witte <brianwitte@mailfence.com>
 To: Rik van Riel <riel@surriel.com>, Kees Cook <kees@kernel.org>
 Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
@@ -70,28 +70,28 @@ Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
 	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
 	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Message-ID: <1797780298.17208.1796671683193@ichabod.co-bxl>
-In-Reply-To: <c4d5915a76f96a9f68613510e4647e93f10e1b8f.camel@surriel.com>
-References: <20261023015345.1594514-1-brianwitte@mailfence.com> <20261023015345.1594514-2-brianwitte@mailfence.com> <c4d5915a76f96a9f68613510e4647e93f10e1b8f.camel@surriel.com>
-Subject: Re: [PATCH 1/2] exec: randomize the argument block's offset within
- its page
+Message-ID: <1622425111.17247.1796671731488@ichabod.co-bxl>
+In-Reply-To: <04f31f21e9fe537a1c0ef9c637186fec803b2b2c.camel@surriel.com>
+References: <20261023015345.1594514-1-brianwitte@mailfence.com> <20261023015345.1594514-3-brianwitte@mailfence.com> <04f31f21e9fe537a1c0ef9c637186fec803b2b2c.camel@surriel.com>
+Subject: Re: [PATCH 2/2] selftests/exec: test the argument block's in-page
+ offset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: ContactOffice Mail
-X-Stat-Signature: hd8wupx5f5kxaqpjnummbty54k7jeung
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: D03B24000F
-X-Rspamd-Server: rspam09
+X-Stat-Signature: qjkwa85guhn39g7id3yspftcx4kqg648
 X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796671685-321030
-X-HE-Meta: U2FsdGVkX19+X2Gjs93CmYWX1KvktuvD2hW/eih3S/SZdAROyrhW+X/x+4qanwGfC1xvcYksBmYuHaAUN3znn5TrJQlqrHbDjlHvW1EN8ao8ucEYBWiahmLmv5KVXsVm+Gxz53NPX0n+zWb2daGfFS9TsWeXzORQ71k1eNYx/yMM0EaEkz+vwKeTmsR2zngrYGHXhbvQEFei4DD/2pk9j7Plg2PP9sf8h3keXhTEbIBO1TEWZ594+VauQWhF+JH2EShOacf+UexSgouCnA2CbZLwvLWwE3lCOU3dC1UOumfmzh2oXNWM//YLuxAYm1sYa0ag5IgIwKoj//nOZchN7sQC2vWgybgEpqqhPspWYU38ESueMiHt0PkYB1EzAo40wDmlYFseZ4vg98O/2VKOwvXoII8TiR0zlUduKLRfsP69gACPXAiIUw0dzPr7FX8C62AUXE0PBGCu7TJb26Mh5NE7yWXEghZpcR8IycCgeDiEnb3tjhI6+ortE9ouLHm0wBl8bp7INZUZkFEY5efPnCbILP9FQNWF/nGD6JXdOg3gJPvgN4gpyfi5Jd80OtlUivZfpu1aq3bjozGcg1P1JUX5Flyz1EkcKai3vjVP1GdFlMolmDWNWY/Y0mzWRzEBrREjsz6tH4aIBLXwnb6O5YhLTuHFSDXoe3/yepEpUqQg5w79QNfBzlxQ6nfb14cdwhInpjdl1QKOWt1PyOQfTJgj+BbiqeYovHZY3vfQoCGbayRZuFSi6kcPX8cZd/eNHfD2QAuUZZ1LXBTaT20bIWl25lUsEv0gvv8c9LQ4rWLbujOWqjRbDo9uxNKJFVbcY8NZnBRiOeZoEvWuVZv3aFCnGLtASq8ccRnUgR3srS1EJByMmP3Q3ZAkZ2QWnNxtwsnmtKgSoATjfmnaQpLm8o7eauWWn4+f8rNv86xu4/Gst3EYbjxxoauZ8akvVIII6ajg2dEaLjLfkddRo0N
- UaH394wS
- OTPO+UWRBHXdRF8TRRVig3K8LD+d19KtvvZoy6YbB7UrD13JLcAjK6tHtLVAcYeu3TtfBOWum3ho6ZnPrJyy0ONekqH12OSu6eDziIiJMyIdBPceZ11D7I2qUBubZilM9Rev3x4gpaVO7+ESJ+ww/TW+9N4RoOKRY+FHArWpE23DCV7c1cTat+lGieZrXAyuHmDMhTTEGvwAMY4eRuG8EBaSzrkfhBA1UCBmSig5eehCy00alRxCe1wnxHttwp/r2/asUHBecWSF5bfKrUdQsTQzjSfpk3Aa1kNkndbObyr2Wl3Z3k8MVP+kDcYwV+fkKUVMSeTk2oQvBDBziy1lNDeYCmePP9twvLWegVTBfrX81tGRQt0YPfH907shQkt9Isbt0WTnT/ES3dCrZPHpP4xV56FTqBD35+Pw+Gg68K2ljC9JackSs96TifcIH6mhhi/FRxJdoEqT5amCnqvRzutfYqQ==
+X-Rspamd-Queue-Id: F10AF120005
+X-HE-Tag: 1796671737-228905
+X-HE-Meta: U2FsdGVkX18U3ezb8Vgqk7OIoJ/4xomofV9IALmqgEjWila1T99C8uMxTILXHdnTShk2C9Zzimm45NGWF06h2pPP9udinIrM0dWo7lQcaeLRP1d+WCgVkDuUHzUZhNLbG+MthX5VwACvApKH6c+r3JDpOAbXImEhWPmZgHh0RHh77CeHZmt+qq2OHK7YbQdvgo6+gozXXNmQVpo/fZVDzGDDvpis656Y9v/EwcyDfIxcUaj4mvWy7qTi/UqBGd0iT0t+aIfCG/+ucxcuevF8+XKcsG/8aRgd790O79bKMcCCCvv3uTYSoMb4TuYRkH5m04yR8HiHQlJXxNCBvjg2VzGA/lWny4j7YKMwbyaVTEjAE8icS8aCUZLcCs8SxKwganvZHcV3MBmJtg1w6obljKQXHsNrYaiin3ZkOz3OGMzFuzDIBlmxpL65i8/v9AsZS5xJJM54klaeU2/K9ymMTKPHDHNuiNp9mQ4avtBuEm9zhm1r5sd8pqaJZNwMNI6bUjcEWQH8X3RMyNgR6fLaPxZ4crNToHjw/D0G5gCbGWQFzEsbgyxTj/yxjwP6thWpdDf3CICa0CYfRIh/ss5mwoe9XaeOEo8VV9+yZUCh4fbo8ktC0+LXRrc+lxifWyCQtEGOZXOctRacnM4N7Bq3ennxjqJoIWCqIR7UIQ/LIbPdb4tv/r/IOCgIz3mwfDfoSNo0bb1ncDMbrZewHyDTkWXHeUY7jD5u6kV0lW3TScZsmALA/BAJbpXvLV0pV/Y9r6Wv5bBY+miH0KuaaOuKw4NRccXuI+WGj2+M6M7RL1lAJQx1UyjJzpMftHhCR927E2a0mphzCj8P2FcZ1VDv2WLzznmdVmm6uXkpGVo2UJZx8G98zu35j/qqXnygkbFepcuhiai9oGdM6IIR0mK8HBkMSQ54FrTfT7RxuG4CBmw9ONRpguo741j+Nxrs2BRR1XKVPzPFuNtAMh+57pq
+ 1RWaY6n3
+ pTIBfw8vSVCEiTElKR+X89rfdFwjfnRAAlb11QQkAgbkyiKr1f8Be3ZoPX2a1R/wwzn5UiB4Aw4tFDVPnZo8ZRhj3blZUSNbPSs01EEJWg+2AQjZqEGk5Pu24GsUNUcYG29wsSJNS8NetUwO2HelCPBQPnuOpy6QFgCzAABNQv8EiYPSzdy8LE7LUN8YlX5Px7LWfm4j/fzq73fK/Ig7sAH7z9WPUO3ChBCKfQg7NVKh9gW0VNl5iPm2ytgK+sJRybCU2x06qeKLa3RAPywwuXTuCXNQw3hSHeIE/NoFe4QNANzPyZYO+gSile8kb/j4t7Eg8v94+xUq3fBuoGPliwH8scRu07NljN+q3Y148HC36/pKiIL1ZXoDaxsn9dQeSNUvWrswMGkbW4/zk4SrgS6IPTxi9tTzSh0GodF9TkldvR5zDphTnSC6OSaNO1dsmqq7tADZ4ZGFaLGm0lDpB80juMA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,20 +101,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Wed, 2026-12-02, Rik van Riel wrote:
-> I still had to do a little git archeology to
-> figure out exactly why that test is that way
-> in bprm_fill_uid(), but a little digging made
-> it all clear!
+> Can you re-send the series with this test
+> replaced with a generic address randomization
+> test?
 
-Thanks for the review. I'll add a comment in v2 on why setgid only
-counts when group-exec is set, to save the next reader the
-archeology.
+Thanks for the review. Yes, I'll do that in v2. The helper will
+report where its executable, ld.so and heap were mapped, and the full
+address of argv[0]. The test will check each of these separately,
+with the argument block's page and its in-page offset as two checks.
+The helper will be built as PIE, and the heap check will skip unless
+randomize_va_space is 2.
 
-While rereading this, I also noticed that a set-id script gets the
-random offset under ADDR_NO_RANDOMIZE, although the kernel ignores a
-script's set-id bits and so keeps its stack fixed. That only adds
-randomness, so I'll describe it in the commit message rather than
-add a check.
+I'd like to keep the set-id, no_new_privs and user namespace cases,
+since they cover the checks patch 1 repeats from bprm_fill_uid().
+
+> Also, if someone runs all tests on a kernel
+> without address randomization enabled, should
+> the test return an error, or should it just
+> skip?
+
+Skip. When randomize_va_space is 0, the cases that expect
+randomization already skip, and the ones that expect fixed addresses
+still run. v1 would wrongly fail if it inherited ADDR_NO_RANDOMIZE,
+though, e.g. under setarch -R. In v2 the child will clear the flag
+before each exec.
 
 Brian
 
