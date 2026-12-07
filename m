@@ -1,79 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 583F0606A681
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:58:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6729606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:58:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTJMYNU6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AukUlH9K
 Received: by kanga.kvack.org (Postfix)
-	id 24AD16B00EF; Mon,  7 Dec 2026 15:58:17 -0500 (EST)
+	id C847E6B05B0; Mon,  7 Dec 2026 15:58:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1FB696B05B0; Mon,  7 Dec 2026 15:58:17 -0500 (EST)
+	id C34046B05B1; Mon,  7 Dec 2026 15:58:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0EAEB6B05B1; Mon,  7 Dec 2026 15:58:17 -0500 (EST)
+	id AFC926B05B2; Mon,  7 Dec 2026 15:58:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D45FC6B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:58:16 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6748280450
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:16 +0000 (UTC)
-X-FDA: 85518399792.21.2F02808
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 92A4D4000E
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:14 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bTJMYNU6;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 7E0C26B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:58:20 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id F1C8EA0A90
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:19 +0000 (UTC)
+X-FDA: 85518399918.28.592521D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 2EF3914000E
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:18 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AukUlH9K;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796677094;
-	b=3CjGqZl7TQvOcp8DIxagZq5X0m9px7DfX8MsjYojeN7hOPNJgl8EoK8+Deoc2SI9dgGmrB
-	okIYc6+jihnLQRcENKdVTnf98N/RLNfhKmANg6dfVmuRdYARmh2jXNk4KCwXD/FbqMlk33
-	09Wxl0eenWQxFnOKnvs50b1Nqypx8fg=
+	t=1796677098;
+	b=qSlUUjHrShKvEykcwaLhEqHs0k8eJSMaN7lhwcy9Lk6zoa2R4fpElQpEHp/7L68UA3WU8Q
+	Exu1FGNzF9foN3II8f+3lpt/pOoDyx8l51EULjrqIc4Z8vyBGwS/7P4AZhDUOtP64KM8d0
+	a+D6rB501tLxQ3xXvZTtlXkX8Sz6Ox0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796677094;
+	s=arc-20220608; t=1796677098;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=GHidhCX64pTTGzQBegSSpSSBcs/jAWtXkvHBTOXBqf8=;
-	b=db/0nvAuptZMtc5H/YC0F2z5qK/l+wpsPmq61XM9cb3wvJ5RSyJyumuJoop0xfSHR8MiZw
-	aUIj3i71HwhOkU+ycjhFnlnD5MzcFjtmesVP4L9JAvx+NqeGcsGu8r9C1J0OIOiilU4x3v
-	RCdSHENQKVKlxU6vO1iZMd35lX4hHFE=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=QawX6rt6bhyIbAMdXOb0h/vKdTCwlO6RLZs00fN4G8Q=;
+	b=7mflRIg8pXcPLW+jdkm7nkQYkSpIdEZ5PRHOT7nioLwBKJu2cYLj60JYGKzLEwlhZI+NVu
+	kyGgHWCcoAPmE539dcTYYUT901ivwEJiSaMue2HuVENuGegckIQHt7wUypgZBJmo80Ijso
+	4aBz2nRcZzv3k4glu2WofGlVO5CRdDI=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bTJMYNU6;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AukUlH9K;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0E1A042A87;
+	by tor.source.kernel.org (Postfix) with ESMTP id 59AB961F3B;
+	Mon,  7 Dec 2026 20:58:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE0B1F00A11;
 	Mon,  7 Dec 2026 20:58:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C781F00936;
-	Mon,  7 Dec 2026 20:58:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677092;
-	bh=GHidhCX64pTTGzQBegSSpSSBcs/jAWtXkvHBTOXBqf8=;
-	h=From:Subject:Date:To:Cc;
-	b=bTJMYNU6OGdBZhCi9cKeohFYTZH0eU4D4eLAwva2uhounLa/OMRwqPr1YwtDBP2o4
-	 +LavJxe9B463Sz6vI5/285Hu3SVdk8jxnKN50PLb200oF4mE9LqmXAHpQCo+Eng1bs
-	 GVeIwqkvEHXQ6Hinz+OLpRMpumLJPZObtHFaLARDXxnqANbu1WRSnO8iwpNTvshLvt
-	 ubJxR7hMjItj9rq2HXhLpUj6sDsWnNXQhvq1O2vTCv8RZ7fpyE2OEZQZf7dRbWJMXa
-	 FZh/OW1+eh3OzAAeJsxOjTbYGEZo7urHelLldCXLksWW+K13Y0eU4UgIJOKRPCju5p
-	 IzS0c6pPiN9mA==
+	s=k20260515; t=1796677097;
+	bh=QawX6rt6bhyIbAMdXOb0h/vKdTCwlO6RLZs00fN4G8Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=AukUlH9KS/CJzAunVoh7P1BwM8KpNKHGsvkHAA7btyR77lgkjL643mmjNeb+aRj+4
+	 gpLcBYTpG/nfo1ZePUdZe3VjeDhHzTN8EJfacsIOYIbH/Gx8N6dteUiU9AZwDJGgk3
+	 B2zmVqYgt8dIg7aqYI9BCJCVB5ZAQvuWb78AeAnQfR9UcRy6ozsQw8VE0paRZ33j0z
+	 rFMJDUKuOP35hMp7pA8GgxXxVOGoZ131rDUn94ANhV2kglKfcn7Vp1cKgnTfLRy+9s
+	 91jyu9Dp9704AaRAON+FJW0FaXLVvdlBRyYhLhingzVjGAPGJx+bUw5KV6qC/gL3AO
+	 mNTc91tQgoWjw==
 From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH RFC v2 00/21] exec: move sleeping work out of
+Date: Mon, 07 Dec 2026 21:57:06 +0100
+Subject: [PATCH RFC v2 01/21] proc: copy namespace link after dropping
  exec_update_lock
-Date: Mon, 07 Dec 2026 21:57:05 +0100
-Message-Id: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOyw6CMBREf4XctSUtDwVXJiZ+gFtDTFsuUCGUt
- IAYwr9L0YUblzOZOTkzWDQKLRy9GQyOyirdriHYeSAr3pZIVL5mCGiwZyyg5KlNTXBCSYYu5z3
- eGy1rcigigZJGIk8YrN/OYKGmjXuD6+UM2ae0g3ig7B3RzQS3SIThraxc5di+Y/s/bN+N3LhSt
- tfmtamObCN/raI/ViMjlGCUpDSMwzQWyalG02Lja1NCtizLG4bXtWT/AAAA
-X-Change-ID: 20261120-work-exec-update_lock-7f4bec04bd81
+Message-Id: <20261207-work-exec-update_lock-v2-1-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: Jann Horn <jannh@google.com>, 
  Linus Torvalds <torvalds@linux-foundation.org>, 
@@ -85,34 +83,34 @@ Cc: Jann Horn <jannh@google.com>,
  "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
  "Serge Hallyn (AMD)" <sergeh@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6180; i=brauner@kernel.org;
- h=from:subject:message-id; bh=SekAvww8iCaEJNG5xWKLdt5fqw9wx42iFoZ/oZatkGI=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx26dioj0BUKsJVEN2fMABOj8ur6fSHi2yUFk
- xRtHTP0+jaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcdugAKCRCOsFbVPuyx
- LVo3D/wM4kHbXiQlpdtf52SY2ve6/WDeFh9dFPDsIOfI3Os70aWGKGM1HX8BaUYDWNkr/73eEME
- 5awhBae78qMtdje0PlxliW4GOVdwlsxGwWzXu/up6tLVk7sfRAdPnThx1wYnE1Dw5bel98x7Lh+
- 6/hPDzIG401aqsXa77DZ2w//NPStqEwvnQ573duyFLKoq6TwvmdLGq4qXYY00+WeNpv+i8+aUox
- 2nTIGWfoiLKO4RcDahV6H1l3zCVd0CxgwahGzbCRM8uHc2ePIF9rQSxuTJQLV/MmBegmdR2mx7C
- uylqihMbD3/O8DFsuOUCUPzsB95z3rLvabqJchnK4qZCi7aHgLAV9er3eURovCgEpWcZ66FOUq/
- KWWy/J/gHkVvN6hl5S/8Z++25bmBKWQH3ytSfELDz7soKnJMyNmZarzaVf1NvMenl55fC5PWYGn
- KfvzLqWgV31930bcQO1zK0epAzl73aDyislueKr0lD5Ab20dXsLldMJ/swSdS6peFbRxN7endVj
- Z3xz84g3kwp695NDWEXspGHnGFaRdVBsupnQijBGRbSsy6e7Oo8yfjgQJrZBtxhBJdKBBIicjGo
- CA66qoScDBmlexGR6HFRw+QGM8KHNH1sbP0zAn3CALJkRAsrgQzcvnY+59wAopoxpgBQrc1+Mcf
- rPC2i8suOesn3TA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2853; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=VDNo3f9XJU73zIOfCXI8YAazvaGDX6TlaG2kI4oixLc=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx286MgRfUAhOxCV3zYKynyIG8ccaEkghS2qx
+ zPPmscayxSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcdvAAKCRCOsFbVPuyx
+ LT2yD/42/F1G9CNlAoIcAUO/7+nZeb0Az9/B2uNs7twSZzS0JqeEJ/OHb+1IlpmcDOyV4RHxBV7
+ UzZvnTROAQt5YLteQ5UJrACLzKOVzavktPp+30eFCcaYmvWHYMEF/Pp1RiqvFyT/1ZfoPNadOis
+ D0pSIX5UORDp2WFYqFdheGLdzJtclccWebs602xSYMBImebYGb1UZL5JE5fMeq8qsJ5++swhQaL
+ VBW7J5I0L38ronVGL2i9xLPQYwL1Vh1/uruAX1HVvpKV9I3TjelrAOg+zPnFsC0MjElZ089aiwt
+ OV74PrRr3wM1jtPjugUo4SFmXRHhfK1IZcXaMxr8812dte1HDlqGzOV8h2zTHanFX3OoYXWg9jL
+ bUZcz2m4MsynsWpT3jVOBY7soAi/M0Rjty9eJ8/kvmbORScRYG3Nea+yUrNToXeqJBxiHEEsDu0
+ maMYInj5yovCQFAjT1tK0c4GITH/LkN97hxBeyKKDRaBC6jRQcpGGv9fyCRf8T1E7oiAKZcrg0u
+ hq5h0hDIEy+bjPkF8cVm8yJIpoLOLbezP9zV94TvYx5ZXj+quOxBEmQvnISxLWPuowL8O0BDAuq
+ zovaEH459Tyf0wEhiigS0El9EGmW+b4j5HAjVB3DwP8iZuuLazeurPnC0SJ+L4GvM7qlwD4eYUa
+ oiabHfePVmuLsww==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Stat-Signature: kwjcdsjnkeos9fig4jcs7cz6opnc6rct
+X-Rspamd-Server: rspam02
+X-Rspam-User:
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 92A4D4000E
-X-HE-Tag: 1796677094-571653
-X-HE-Meta: U2FsdGVkX18ta9FZnIwf5KBp/rx0hiXijOVsHACHtPqqc8HD/IXXSRUirbYPIabTi0AExDk1wtXj2Cuz3LaySF9oHFmHq0r88VPk2N5K6uA7X7XK2Rpc9HFDcO/fkdOel8V1YjbZlIpt5vXA0ORXfMnwRUzCrABW1N7m0zUlpEGGnO2WqT2mYpp0G2+uBiyiiJPivHm9PiVwsyXazqmI0205tbX2VoLxFNit11sLx3feO9/QsGVnLVCjaHkSzTaRuKh70vkw2zl0OtGAJ2FizMEVpjTZc69qozZvDtqFRw1MEopTDZHZbv7utpGDw7U1mVi4GNcypaAKE/icqIrmFWo0X5sLfsb/mUjc/QJ+WvqSjNbI8EgZzwyPD7skMWUrL54tvL1xIbL3v0SkvInDwsk9JaV4QP5iUqoZ9EDpr1W0UW+ETftwvcdhP3GRueUtZBNbs4nJDdFFw9t7p4XGnN7KvNYf6oGVKJVdsn9BboDkqKPzSCu+nhUzExICtDG3O9/1qgPfYhHobinbtiYGT57ooZi+mS02qe46JGYX3u7DUdGoWE+vAMkfl1J8xgi2WSpxpTuPYrBpcNZGJXZpMkpaqHVsjNQfGAHZP06hdlgztYzupc/NGKZ9MtcsPqDVeXZ7gqmafCGC0EfpB7hF14hE1E00qZ8uzejUull4Xkd3z088iJwLt7CaUg43mQkCcTnetGUugE4GOdLwZGVmQQ5k6gT4GitM1CvZLiY8keSpzOvJ2jHJgWuAQo2nbPFnz1V/GOw8AK1HseEFUhr+YViC/JrunDTbEvVoxuJszKHa/IYuMS6jMfOChw6cyff2BSylr7lH02jNftxoY9bo3b4MpFiJbFd3yen016mL5MdgrhcPgyoPgZqEbkLjz0sEg0BkFwaFrtAOMMa+5ug6w4NAK5OPlx6QWIe+zmAdAnhJKMPLxF5rpc5fm5ISYJCis4zkB+ZiROrU+p+M5vG
- 1/sUBGyX
- AbU5TZurTSJZTSmrTZy9E5IxJdN78lFEqMMdagK3vPTBoE+i/RPz+tdBGAhmRYnc7QEXFZaUDARqHnjsXPYbmTN0GkpItDj2ZFYs7B+hOMOdBXQFW5811EWWQUDKGhbGgxUcH/WleyG761lILcxfIRXpGx+MGFWIUkxwOcxbZe2Z1o265fWMl1moGrANu1KO3xvkWsrG42TdiPI+E71AVcHkbADiu21pRVR1tTjN0YrNY6yU/pDmahmTfC1gU/FNs+amEvXXetLj8zSJa02bzGHfwnrJ1hO7QXM33hdgpg8fpDgDeXMVkv37k5jMhMpDs1EKKadJSx3mig5tTIYIZbo89EzBluYdpdvD9RbjnnePn7OJFq3oDIFaavkssvsIARPWRenMxC1LkB7Xybe3U1hsLp9oTIqdtMDpXaNBIEsiLqHEgO4zB3l/tNIdZo4Ei0MoUAhQdK9XROc3Pev+/Z+O92XL3KdjlHtCbouSZ4HfvQ3rrO8+7Ycr5FJR4A7ITom4PJ+kNl4GFsUL1Bq+J3g9Q7TGaozObPP5u/CAo+F66yVm0NmIpfiehKnQzexUewB7skacSTtUZXH2RZbHF0q/PEgzLnp1DnpvbPV9RLQu4EyX4ABu1LVuhjg==
+X-Stat-Signature: 53zuh1zsfdsezeqkp3fzg7htkw9fuzd3
+X-Rspamd-Queue-Id: 2EF3914000E
+X-HE-Tag: 1796677098-260240
+X-HE-Meta: U2FsdGVkX19uEzc7cjSkKrTXw1FAorljUe8cTejxIl3p1a/ak5YPbu3V7MW/UHKSOEUVM9R7751my+beY9NAm//aL+6JByZCiQ3BOdrjF0tXeuybQ0+sJW8y0ZJolih4Gw0+nwbMEz21a6xSyTn8OogV2GZH2P3N7gEtRBAuArfrBAN3y24h1P5DhNqXpaMULE4ur8Q80wlQ65QgHzw5/sZqTglX9QguVu1hlk56k0FrcQh4tWBt1FUsnHRVhsXN0LDT+tTVSARArg0AN4gLrWyRNSGGpgm2SSG4n5SwV0lM86oMeEavxWECkoEcyFT2cGW23CVsgQTS6kL2T5r9kJtSM8R0lWWsCGgnUjL418ZkDIa67adhpeo/vXfnlF0Dw3uYO9XLn09BBgyNY18jh/1QThQKEBu7rhGNNltBZF9BCNvBdsgxyCQQXdt4qoeu2PX3JAkMPT2Nu3AG3ynW3mQw2VHW49HzAWZlow1gV4lFHrEmBZyg12BNgbxj5ifHt6fsEAlJpKH8rff0EKuVR9sf7i+zVcZbLc3zQjd2xIl94Hovzu63CMvJmmrDa8Oku3KF8CqIRNbUq3FTevaDZhLc0ZPNOJy75qAEwOIFhLJZ+Eadc9dwm8H8+rRRiYGEfoldalE15vAWGyhN9eYg8umJTq6bR6dFAGl1d9/TkOHV1rRpII3aPIF8Oh5dr4eO2/V0epo1Xpx8UKw32J/1MX4FzXdNEaAybXayeVR5zBJXwyT4whgu+tjbGTS915IyHcF34Knr0ldAXeAaixE3KtSg9MuW0/RqKBCn/2Of5UdmjWPEPL+l6POFLkAUcHXD8PQzQobJze4NyiWYdv3yxquYY8bsYdMd9/TtPe7P2NnEy7hOlwXEWs7wxnyhiTqR/gzewoq5Vn2+ydUh9wWN4GDyvzX5n5sPsixooO08h4NRQ+27xhhOvDkWy0r0V0CkeSwlcCVoGYQ9XONDllI
+ 31H5ZrRb
+ 6zi2sNleoxOAFmHW85MJlYwO0TasxKtfSz8M87sHDwg1g1O/uan2fJ28/gimqNGvUxbKeU6n2801kWSo5B0ZD0uRBlApayIocSX4Qx1GsR0UZcGzVT97ZHelYfLQ6GRCM1FVJlqpWGIhQAL9w29pW064qis+4FIVZH8NlPAKvXU1FZDOYyVqADU3TG5IwqjuqEvkkl/G0t4QBf4kdcdjUjFtFOJXIs5ZTSjSYXlvL5G0euhNogHyU2NGkOT63vZ/TLtddl293is7vaz9aOExs/rOGxZbpzs1kz4cq0NPP0UfHD+LIb8oCs7VZ0yzxZIPlDUQiXT6RgMcjYi7uu1ZveXShv9cUYXXSibz3AP8YNxMAeY34ImNzo4gSutMUeboCvJ7la660Ldy/3SuEbTFaJRm7zqq4lGF7cbCivAa2jxzENEn8rWYL8uDbmESVhflvqXUhqrP906YMOXoMBSBR3eciiYwQw4qb5dfOQd2sZwLaztgftcie2QN4O9bh7WQkhgCDKoUj5cPE9+8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,130 +119,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I've been massaging exec quite a bit to move a bunch of stuff around
-and get rid of a lot of sleeping work out of that path or at least move
-it out from precious locks that are used for access checks.
+proc_ns_readlink() copies the name of the namespace to userspace under
+exec_update_lock. If that faults the lock is held for as long as the
+fault takes. With a buffer in a mapping of a file on a FUSE filesystem
+or in a range registered with userfaultfd it's the caller who decides
+how long that is:
 
-This is another round I plan to upstream. The gist is that we're relying
-on exec_update_lock in a bunch more places now and we've been
-willy-nilly moving stuff beneath that lock for a while. That's not
-sustainable. We need to clean that up and really only do the absolute
-minimum of work under that lock to avoid stalling tasks indefinitely
-just because stalls an exec. It's also just good hygiene because it's
-getting really hard to understand what that lock really protects.
+  locks held by ns-reader/230:
+   #0: (&sig->exec_update_lock){++++}-{4:4}, at: proc_ns_readlink+0x180/0x340
 
-I've spent some time playing with various patches. Some of them went out
-independently. This is another core chunk:
+In the meantime an exec of the task waits for exec_update_lock past the
+point of no return. And everyone else who needs the exec_update_lock of
+the task queues up behind the exec. So a read of /proc/<pid>/stat hangs
+as well:
 
-* proc_ns_readlink() copies the link to userspace with the lock held.
+  task:exec-task       state:D pid:229
+  Call Trace:
+   __schedule+0x1691/0x4b00
+   schedule+0xe0/0x2e0
+   schedule_preempt_disabled+0x11/0x20
+   rwsem_down_write_slowpath+0x472/0x1820
+   down_write_killable+0x1ba/0x240
+   begin_new_exec+0xa4b/0x2df0
+   load_elf_binary+0x340/0x4af0
+   bprm_execve+0x772/0x1400
+   do_execveat_common.isra.0+0x3d9/0x540
+   __x64_sys_execve+0x8c/0xc0
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-* kcmp(KCMP_EPOLL_TFD) copies the epoll slot from userspace with the
-  lock of both tasks held and then waits for the epoll mutex which
-  epoll_wait() holds across a page fault.
+  task:stat-reader     state:D pid:231
+  Call Trace:
+   __schedule+0x1691/0x4b00
+   schedule+0xe0/0x2e0
+   schedule_preempt_disabled+0x11/0x20
+   rwsem_down_read_slowpath+0x5cc/0x10c0
+   down_read_killable+0xf1/0x5f0
+   do_task_stat+0x13b/0x2870
+   proc_single_show+0x110/0x1d0
+   seq_read_iter+0x2e4/0x1280
+   seq_read+0x29b/0x550
+   vfs_read+0x171/0xb20
+   ksys_read+0x111/0x250
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-* perf_read() and perf_ioctl() copy to and from userspace with the mutex
-  of the perf context held. perf_event_exec() takes that mutex with
-  exec_update_lock held.
+All it takes is being allowed to read the namespace links of the task.
 
-* SELinux ignores a failing replace_fd() when it revokes inherited files
-  during exec.
+The name is formatted into a buffer on the stack anyway. So drop the
+lock before it's copied out.
 
-* A vfork() parent is woken up in exec_mmap() but a child that shares
-  its signal table with the parent only gets a private one after that.
-
-* SELinux and AppArmor revalidate the inherited files from the
-  bprm_committing_creds hook, i.e., with the lock held.
-
-* Move the time namespace switch out of the lock. It doesn't need it.
-
-* Drop the lock right after the new credentials are committed instead of
-  in setup_new_exec().
-
-* Don't take the mmap lock of the old mm in exec_mmap().
-
-* Look up the vma for a link in /proc/<pid>/map_files without
-  exec_update_lock held.
-
-While at it, don't take the mmap lock in exit_mm() either. It's the same
-leftover. A vfork() child that exits without having exec'ed waits on the
-mmap lock of the parent it has just woken up.
-
-* A vfork() parent is woken up before the child has left the mm, in exec
-  as well as in exit.
-
-What's left under the lock that can block is the hardware breakpoint
-flush in flush_thread(), perf_event_exec(), perf_event_exit_task(), the
-allocation in set_cred_ucounts() and a sleepable bpf lsm program on the
-bprm_committing_creds hook.
-
-The perf ones still take the mutex of the perf context but perf_read()
-and perf_ioctl() don't sleep in a page fault with it held anymore.
-
+Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+Cc: stable@vger.kernel.org
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Changes in v2:
-- Rename the task before security_bprm_revalidate_files() is called so
-  that the denial records of the file revalidation keep carrying the
-  comm of the new program as requested by Paul.
-- Call security_bprm_revalidate_files() after would_dump().
-- Allocate the new exec state before the task is renamed.
-- Add Peter's rework of PERF_EVENT_IOC_SET_FILTER and rebase the perf
-  ioctl patch on top of it.
-- Add a patch to call task_vsize() without exec_update_lock held.
-- Minor commit message fixes.
-- Rebase onto current mainline.
-- Link to v1: https://patch.msgid.link/20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org
+ fs/proc/namespaces.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
----
-Christian Brauner (20):
-      proc: copy namespace link after dropping exec_update_lock
-      kcmp: look up epoll target without exec_update_lock held
-      perf: copy counter values after dropping ctx->mutex
-      perf: copy ioctl arguments without ctx->mutex held
-      selinux: close inherited files that can't be replaced
-      exec: move unshare_sighand() before exec_mmap()
-      selftests/exec: test exec with a task sleeping in a page fault
-      selftests/exec: test exec with a shared signal table
-      lsm: add security_bprm_revalidate_files()
-      bpf: mark bprm_revalidate_files as sleepable
-      selinux: revalidate inherited files before taking exec_update_lock
-      apparmor: revalidate inherited files before taking exec_update_lock
-      exec: drop exec_update_lock after the credentials are committed
-      exec: switch time namespace after dropping exec_update_lock
-      exec: don't take the mmap lock of the old mm
-      exit: don't take the mmap lock in exit_mm()
-      proc: look up map_files vma without exec_update_lock held
-      proc: call task_vsize() without exec_update_lock held
-      vfork: wake up the parent once the child has left the mm
-      selftests/exec: test when a vfork() parent is woken up
+diff --git a/fs/proc/namespaces.c b/fs/proc/namespaces.c
+index ea6ec61a0430..4c91ccbed21e 100644
+--- a/fs/proc/namespaces.c
++++ b/fs/proc/namespaces.c
+@@ -92,12 +92,11 @@ static int proc_ns_readlink(struct dentry *dentry, char __user *buffer, int bufl
+ 		goto out_put_task;
+ 
+ 	res = -EACCES;
+-	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS)) {
++	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS))
+ 		res = ns_get_name(name, sizeof(name), task, ns_ops);
+-		if (res >= 0)
+-			res = readlink_copy(buffer, buflen, name, strlen(name));
+-	}
+ 	up_read(&task->signal->exec_update_lock);
++	if (res >= 0)
++		res = readlink_copy(buffer, buflen, name, strlen(name));
+ out_put_task:
+ 	put_task_struct(task);
+ 	return res;
 
-Peter Zijlstra (1):
-      perf: look up address filter files without ctx->mutex held
-
- fs/exec.c                                        | 160 ++++---
- fs/proc/array.c                                  |  13 +-
- fs/proc/base.c                                   |  68 ++-
- fs/proc/namespaces.c                             |   7 +-
- include/linux/lsm_hook_defs.h                    |   1 +
- include/linux/sched/mm.h                         |   4 +-
- include/linux/security.h                         |   5 +
- kernel/bpf/bpf_lsm.c                             |   1 +
- kernel/events/core.c                             | 257 ++++++-----
- kernel/exit.c                                    |  10 +-
- kernel/fork.c                                    |  24 +-
- kernel/kcmp.c                                    |  72 ++-
- security/apparmor/lsm.c                          |  23 +-
- security/security.c                              |  28 +-
- security/selinux/hooks.c                         |  22 +-
- tools/testing/selftests/exec/.gitignore          |   3 +
- tools/testing/selftests/exec/Makefile            |   6 +
- tools/testing/selftests/exec/config              |   3 +
- tools/testing/selftests/exec/unshare-sighand.c   | 236 ++++++++++
- tools/testing/selftests/exec/update-lock-fault.c | 547 +++++++++++++++++++++++
- tools/testing/selftests/exec/vfork-mm.c          | 363 +++++++++++++++
- 21 files changed, 1597 insertions(+), 256 deletions(-)
----
-base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
-change-id: 20261120-work-exec-update_lock-7f4bec04bd81
+-- 
+2.53.0
 
 
