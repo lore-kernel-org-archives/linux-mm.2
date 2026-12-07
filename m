@@ -1,120 +1,166 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEB2F606A337
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 12:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DDFF606A339
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 12:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS8t0ssE
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rB7jkB7c
 Received: by kanga.kvack.org (Postfix)
-	id CE0C96B05B1; Mon,  7 Dec 2026 07:29:42 -0500 (EST)
+	id 413E86B05B3; Mon,  7 Dec 2026 07:35:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C91656B05B2; Mon,  7 Dec 2026 07:29:42 -0500 (EST)
+	id 3C3A66B05B4; Mon,  7 Dec 2026 07:35:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B80D76B05B3; Mon,  7 Dec 2026 07:29:42 -0500 (EST)
+	id 2B50C6B05B5; Mon,  7 Dec 2026 07:35:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8F8036B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:29:42 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1E814409BD
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:29:42 +0000 (UTC)
-X-FDA: 85517118204.25.368B607
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 71FA88000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:29:40 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bS8t0ssE;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id BC4406B05B3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:35:02 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 54A418095D
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:35:02 +0000 (UTC)
+X-FDA: 85517131644.10.456293D
+Received: from mta0.migadu.com (out-87.mta0.migadu.com [91.218.175.87])
+	by imf02.hostedemail.com (Postfix) with ESMTP id A4EC480007
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:34:58 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=rB7jkB7c;
+	spf=pass (imf02.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.87 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796646580;
-	b=mTsedisV+aO6frFtnMvXMg2OS2ri/n/joZMt2nKNFbGugGVJdMD8FwGMpX8WOS4Zb+N1Fg
-	216GgxAPR+zhkn/CP4AC5jeoJrpda8GPGLCHidb0hRCe+mt/QRl1P/zcZ0vo0tnEjSdYts
-	QSQAsLrSwjHIS4aXCfwFLMyrW2ciWPk=
+	t=1796646900;
+	b=h8CI6eq/8UgFRJb+IGaKb6L2YUqZeE79XH/UumX1elxg6n7qbqovhuJangXJr/m98LvNHe
+	CSJxUUNaPL+t85InBZ3VkoUbFZQwLjbaBkW7CZBWcG2h5TrfbDCaCUxL7uZS0+HBHJbH3O
+	uXlr461dqjmIJt6xgrjnRHH6NQ3+Lho=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796646580;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796646900;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3XbdkZN6GXDSxszx5uf8rSohtVn8+q5AGcsmjh9tnhY=;
-	b=mrTCNPdYfsI/965fRw3J23BNAAa2W6wzxpMOEceve7xb7ntKTaN7QizZm0ZcmyzZsX1osy
-	GZ1GfdPLj+TN0EjTkj881CB5jV57O6k8uP1IuBaEyXhfCcA/FmG+pg14cSv8ez5CjMe8MD
-	XdvYjKaq1Km5sVoHR+Qzu7Ex8zImbhI=
+	bh=b6VYIE6Ec/NkRiBxnz9tbZhgZWGFmdrjRbU0cvy5Yh8=;
+	b=r5A5uYHBaoLO9vSPh4duloxduXNH7UF39Sg2sGCRanQ0f+DArbwkk6psDSeuBYkIxgpJPJ
+	/q5VrKU4X3bcuXtCe8RpiBmSlrHr0xrMK+pLIS6Ihq1UxwPe+AW0dC5zwIrK+J1lWFORrU
+	JhGfFPkp2Np2wQQh8OAjfmxFxo9AtKg=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bS8t0ssE;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 01A9061418;
-	Mon,  7 Dec 2026 12:29:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71171F0093B;
-	Mon,  7 Dec 2026 12:29:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646579;
-	bh=3XbdkZN6GXDSxszx5uf8rSohtVn8+q5AGcsmjh9tnhY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bS8t0ssE520aQO1bartwtPofv6cR+tJKHcyKNkocz77zUFmLpyMiRFjwGPK1Lu9pm
-	 Vi7HtpcNEBRELPh3RFYyeLf4BebwAp2/+LqhSXwD0UHZzhfCGVRxPtfMwANydCZual
-	 La4qp+uob9FfYP35ClGf6Tw97+1uEUsQFUXtN/M85VGBuP/7ISfIhPBNe+I3AWuQer
-	 N+/j1cKigmz+qNHJ2UDOvmgvc23l4paDOCAh7+Ynf5T9aLdIxGDms6NA+UQtEk4O05
-	 1+hQ7uNFpvs864Rfe/7ONhRCG5ilSK6dksJrTu3QRlu+zYH2cfCnVYS3JQeApT7YeN
-	 gRbvAU4YtjEhw==
-Message-ID: <sashiko-outbox-254017@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 25/29] security: Mediate run creation and entry
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-26-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-26-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:29:36 +0000
-X-Rspamd-Queue-Id: 71FA88000C
-X-Stat-Signature: rqqrywr54taftneeobf7kz1mutsh89ee
+	imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=rB7jkB7c;
+	spf=pass (imf02.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.87 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=flG3tzq2twon4uYdnBd1gZlJfU5IiV9TiSuvexKRxaI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796646897; v=1; x=1797251697;
+ b=rB7jkB7cuNFz7fBj5ewoAsT7oKsCstCVhIQlijBu0nVUFyuW9JJEovGTquJHqkbiCP7ujT5x
+ g9LyHnsNh/rgKX0uNSYveCvXXWWNxpeVSV50QfRgtpPeXFrvIdfHAlbFlu60BNLOTgljsD7Tj2q
+ BDKi4hvXAuGtLLde/JLdCvn8=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta11.migadu.com with ESMTPS id c1f4ba4a76de243a;
+	Mon, 07 Dec 2026 12:34:56 +0000
+X-Mizu-Trace-ID: c1f4ba4a76de243a
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: david@kernel.org
+Cc: Felix.Kuehling@amd.com,
+	James.Bottomley@HansenPartnership.com,
+	airlied@redhat.com,
+	akpm@linux-foundation.org,
+	alex.sierra@amd.com,
+	alex@shazbot.org,
+	apopple@nvidia.com,
+	ast@kernel.org,
+	axelrasmussen@google.com,
+	balbirs@nvidia.com,
+	baohua@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	baoquan.he@linux.dev,
+	bigeasy@linutronix.de,
+	byungchul@sk.com,
+	chengming.zhou@linux.dev,
+	cl@gentwo.org,
+	clrkwllms@kernel.org,
+	dave.jiang@intel.com,
+	dave@stgolabs.net,
+	dev.jain@arm.com,
+	djbw@kernel.org,
+	gorcunov@gmail.com,
+	gourry@gourry.net,
+	hagen@jauu.net,
+	hao.li@linux.dev,
+	harry@kernel.org,
+	hughd@google.com,
+	jack@suse.cz,
+	jannh@google.com,
+	jgg@ziepe.ca,
+	jhubbard@nvidia.com,
+	joshua.hahnjy@gmail.com,
+	kas@kernel.org,
+	kasong@tencent.com,
+	kraxel@redhat.com,
+	lance.yang@linux.dev,
+	liam@infradead.org,
+	linmiaohe@huawei.com,
+	linux-cxl@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	ljs@kernel.org,
+	manfred@colorfullife.com,
+	mason@kernel.org,
+	matthew.brost@intel.com,
+	mgorman@suse.de,
+	mhocko@suse.com,
+	muchun.song@linux.dev,
+	nico.pache@linux.dev,
+	osalvador@suse.de,
+	peterx@redhat.com,
+	qi.zheng@linux.dev,
+	rakie.kim@sk.com,
+	riel@surriel.com,
+	rientjes@google.com,
+	roman.gushchin@linux.dev,
+	rostedt@goodmis.org,
+	rppt@kernel.org,
+	ryan.roberts@arm.com,
+	sashiko-reviews@lists.linux.dev,
+	shakeel.butt@linux.dev,
+	shivankg@amd.com,
+	shy828301@gmail.com,
+	sj@kernel.org,
+	song@kernel.org,
+	stevensd@chromium.org,
+	surenb@google.com,
+	usama.arif@linux.dev,
+	vbabka@kernel.org,
+	vivek.kasireddy@intel.com,
+	wangkefeng.wang@huawei.com,
+	weixugc@google.com,
+	willy@infradead.org,
+	xu.xin@linux.dev,
+	ying.huang@linux.alibaba.com,
+	yuanchu@google.com,
+	ziy@nvidia.com,
+	zokeefe@google.com
+Subject: Re: [PATCH v2 27/31] mm/ksm: don't convert a shared anon folio into a KSM folio
+Date: Mon,  7 Dec 2026 20:34:26 +0800
+Message-Id: <20261207123426.258433-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <91e3ff73-653b-4485-b007-ac1ae92afab6@kernel.org>
+References: <91e3ff73-653b-4485-b007-ac1ae92afab6@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A4EC480007
 X-Rspam-User:
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796646580-498600
-X-HE-Meta: U2FsdGVkX19mIaktDXAuBIzN5ji9uEdZLH/hgjhSeagliYYKIgbJs6LVok3osyJRw14Sx4rVxEqCpygfauVJWUuHb4p2rPwF9wB8zu49//uqns2pMUy23KWuCHJiFW1uB2s/V884kaTnPlX+UnSqp9UWJcCPjxQlkTKr1airJ21GVvUiCiFbVmOCggWJNRtvEyJDuemWS4bPJF9bEmNRc5A47JC3nHFFTmOnC7omxuRe5qgy+gDlnNY0cWueLM4ot7lrVkp/1xTonWaG1CUc2iWtN/KAdfPJQzFatZ99vMzVkKhOpB8gMyZF9u06eolr/wv64rHKtg9henTWK+LncNxCJkQSk4FZ/49KuhUYAndxW9xR9OmIjS/iELsdvV/xjVrGlVOe/6Cgvaj9b9jmor1VyQ1kNdsL8ZXdP30RAQm4nkzxZ7wRxz1antISO81uUELUCRiza+0lKCUeC0+3evcsdYHVmhKpG8vESIHKt9KRu4i7eZ5Dz/gZb2pgPiC7tizbdBGOeHdssYgGW33z056+igngU8OPDGz518Z7N/L800IjjSkFo1Rkr0cuklYDPlDeps7AKt30xMNqEVUU3GJSiyIZuR0EEaCIb2/ICt+tvk5MdM7ncq4LqoIbhvzOvuudRpdXO58Gr48VE3rTTt4frPF4IbuuWPf8eF7yZBHIsvBn1/PXP2Da7r+BTZgoKtDerlIK+unOHzXQS+FSwGHaAy/PXrOxFkmGrXVBS+5mEbbJZe7x4hb6LnMdit6ZQSNqIvpBRKOdazSxc3k1/MXhvaYwP8MB+18f3WMNblgCZ6jG7jifaVNg1/gMdzAKHT3w/WMuca/hXtKRlzlSkUJITKN86NSCtqNI+EhG3IfYP+65tG/2/+DX8QhdhajLaHrsitQdsBC1vFUiAxvqqLaIa4C9v2JdBqL8+uwoy4VUQT3PqrCcq9pnP9RmFqp2R4E1WASOUNrVLyIiL6G
- PvemCOSA
- GgXDKsEPfOWHLOnzTEw+QfbO1/6mPEuowN0+DwLCrRS5jgZ/HYvCeg1V7f4lWkWdHV3dL2ADEUg1X0S6f2SE0gdkPaVVeTq4SSSIwbMFVizK9Pi4weU+Q7j+aeD+KVI9eg1AQxH6UroE/DrIrFWL+reMdf7U+JFQVca1qHHi17i0+DnGYoYHyxmC5E34TPo4b26t6KKIkpbAU0GdZeGRAiZt++WB0TUaWwJDUdw+v887tWzxrgiAQWmBE2Ste0qMpNcLgqRVlFtcpRDrYvXe7mvYq+LyTvcs4102Q0NSPO//Xla6ShzmkV2/Zz/gF4rA69iKECOkyifL5TUVnHrTOREIrGDVD2RTPLxA2KTezHzMExviVgzjtsu9oKBxZ5S5Sx9lXkOU61qaDcqabCfXUo0RDnZfezP71HcxVIuYxGKMrPEkGamV1Xn9pq1B/hlqnHEDvvAR1d+O59rC5EykiFMUQri/EenGAL/BHnUvYXyKqkWhNzYg4yzsFQFQ7pLw4z0J82Qh+jM38BhPUjPGjRB+rVrWJT1803xVew5t7AvnV6JNiFEHNK956GSFwmrQq73OQwaVaJWYfNJ4+gm5ey12oHQKr3kGh/6blJBC2dTkKQuSFI6GotzmJdqYC5vKjika/aGqSMkry45PiE/QYMN1I6eQG/oTTXmvkv3q5ux1Y4xEt+8Radk007ktivSLWPn2vYu4FbDKWIQQEO2Ow/QlFYjSawCXRoL35CtNPJ6hunftHGykHbZBHIe53L8h0sfpHoNfB3G/gJ1fvaimz+ZH64j88g4zg6x22yPHcGo9k97hkFdoTxGtt62MFM3sfZyglwoUg+cc7stpvD8VC1ggEuI7ylR3UNhaVgjAtEAVnBC6XtyLREWBg9ijXQsQei7ne
+X-Stat-Signature: 4hkrrkh9k54bnq9ar7uquixpm3f45kdr
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796646898-689942
+X-HE-Meta: U2FsdGVkX1/uMrvFynY0wdCHL5jDb+lLIQPHzLNTnWAHd1RlmtwfrDM6yHkFRCoCxIPC0QmUxaEqbp0NOem/pwopfQabcUVvNnSrvARUl3RIfNngDjYmHEVoPqwOqMi2aOqyG6Y9un22jMeky7oIyqkniVNElLCjfnaXq9ofLl4l5dHad9UD0XGZ9JA2m9Nk4QQ4Nn+cJikv94F9aqN0x1+SkbDUjKnJS2AYy95/50oq9B0v+Uow85U2jX5QWhuv3LL+p8S0MFrs91AvowlHlvYO/VVB8YuqvkwxhPPNBuiCNBAqUU0xPqnoYxljXgLj9ZmdB8L1paAWUVx6Y+OOvlGr4ofjCLf43klkL5O6jv2Eih/z/qb/mCf6e+oFraTz+JBFCCGz3iYCS8yBHIwXi0dCRwXm6hJ8U2/Z7oWQAtjGLBxzgy8xu5nt5zfauUEyqpXtP9u5JptfkOmY1R3P206z0285bisjJUrzx5VBizh3M9R/sqOcov5Q7JogtaTjZpKd8FPTBMpfWB0hRFjZfB4RC3kqW8uzgoy6l3hXdwlnT7ejIdZmqmS86cSZhaBy0Poukkmr2SAdHn4xunRas3QehVvQs64GiJHxB0TYnzZfdCEMlEi2Acno15HggN8OCv75rOfHQJmMtpdJ5dcJacKP6HMMmmc0xcnZLuMO06wrm5SQv5MwsdK/zXdM4Y7kEr3KFVJL+z+2C+5HnrbwfcwZHk1t4jFbnXR0hTaEJ7WQyG3GAUj4GTt/d+zDzftubpH2SoOumPne/gwjr9eT+FW0tzQ22CSrR1dcTyMbPcT5QxiTaa6Bee5em8hCLd4Uj5myVEgiqhscxxijbbpuiLqPuOaFUfd148SRKw2WQQBN4fylgFoUZY9yalRD6upPasSGU9i4SK087GeWHkEarqhycLV89nfLHbge4M+oZhye4NismgjILfSZyPn+okrRS1MbywTGYRmWIYFObWO
+ rhthjOP/
+ aI2QLfzHGV+vKDn7FDVkkJf2DMoGpSUw8RaFB5DrZPefY5lyOcEZAa+5BkZGrPUceVnapRsoCi7zcCOeWmYKLGRpogYKdTAKiopncNai/AMBUP1d2m/akVOQ51itOmLOTeUuadm/CveSy/KDyp1tB3rrgE0AticPovI17wXTKZyz/VpywEd29Te8M8+40DZZMqLoL78CKaZmfLSD7ou3CUv8yWTMTc1ooQBx1sZ0La4YJcdgF8M3to1UxrJLHmlggLianl27l9RkyVfWpspknwmXMhDHbLu8JBDPjTKrmNUvdeIqmwPEckKZj4MqmnttCKryZxwPs0DIwphUeSLyoWtAtwcG7h5DHP1gHmTp3MQQZtNCNMLgep19/UhYaBPFVnw9LNCgU6DXX/7ubvjZLDU4KCvP/+wPOXbgIbMP7JKeFAnw/z02x8Lnx3nGxrCQGgU8A+6k2CMeMx9VXNEfWHWb5JKs56UFnw1j1PBAi5Iay0W6i2m2793U5LNGvSokveeMt
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,160 +168,100 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] security: struct run is private to kernel/runfd.c and opaque
-  to LSMs
-- [Medium] security: missing runfd_free LSM teardown hook paired with
-  runfd_alloc
-- [Medium] security: missing LSM mediation in runfd_get_nsfd() and
-  fsconfig_set_run()
-- [Low] runfd: redundant runfd_free() split from runfd_put() in
-  runfd_create()
---
+> >> @@ -2359,8 +2384,19 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+> >>  		struct folio *tree_folio;
+> >>  		bool split;
+> >>  
+> >> +		/*
+> >> +		 * Try merging in both directions: if one folio is shared but
+> >> +		 * the other isn't, one direction will work. Merging will fail
+> >> +		 * if both folios are shared.
+> >> +		 */
+> >>  		kfolio = try_to_merge_two_pages(rmap_item, page,
+> >>  						tree_rmap_item, tree_page);
+> >> +		if (kfolio == ERR_PTR(-EBUSY))
+> >> +			kfolio = try_to_merge_two_pages(tree_rmap_item, tree_page,
+> >> +							rmap_item, page);
+> >> +		if (IS_ERR(kfolio))
+> >> +			kfolio = NULL;
+> >> +
+> >>  		/* We might have split the folio. */
+> >>  		folio = page_folio(page);
+> >>  		tree_folio = page_folio(tree_page);
+> >> @@ -2375,7 +2411,6 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+> >>  		 * split_huge_page should succeed.
+> >>  		 */
+> >>  		split = folio == tree_folio;
+> >> -		folio_put(tree_folio);
+> >>  		if (kfolio) {
+> >>  			/*
+> >>  			 * The pages were successfully merged: insert new
+> >> @@ -2401,7 +2436,9 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+> >>  				break_cow(tree_rmap_item);
+> >>  				break_cow(rmap_item);
+> >>  			}
+> >> -		} else if (split) {
+> >> +		}
+> >> +		folio_put(tree_folio);
+> >> +		if (!kfolio && split) {
+> >>  			/*
+> >>  			 * We are here if we tried to merge two pages and
+> >>  			 * failed because they both belonged to the same
+> > 
+> > [Severity: Medium]
+> > Does flattening ERR_PTR(-EBUSY) to NULL cause cmp_and_merge_page() to split a
+> > shared large folio anyway?
+> > 
+> > When page and tree_page are two identical subpages of the same fork-shared
+> > large folio, try_to_merge_one_page() returns -EBUSY early to avoid locking or
+> > splitting it.  Overwriting ERR_PTR(-EBUSY) with NULL leaves split set to true
+> > (folio == tree_folio), so if (!kfolio && split) still calls split_huge_page().
+> > 
+> > That breaks up the shared THP across all processes mapping it for no
+> > deduplication gain, since the resulting order-0 folios remain shared and
+> > still return -EBUSY on later scans.
+> > 
+> > Retrying try_to_merge_two_pages() in the reverse direction is also redundant
+> > when page and tree_page belong to the same folio.
+> > 
+> > Setting split = !IS_ERR(kfolio) && folio == tree_folio before clearing the
+> > error pointer, and skipping the reverse retry when
+> > page_folio(page) == page_folio(tree_page), would avoid both.
+> 
+> We could throw in a
+> 
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index 33c270aae3285..330b06175d509 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -2478,7 +2478,7 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+>                         }
+>                 }
+>                 folio_put(tree_folio);
+> -               if (!kfolio && split) {
+> +               if (!kfolio && split && !folio_maybe_mapped_shared(folio)) {
+>                         /*
+>                          * We are here if we tried to merge two pages and
+>                          * failed because they both belonged to the same
+> 
+> 
+> But it raises the question how to handle folios that are "maybe shared" but have some
+> unshared pages that we could merge after a split.
+> 
+> We could also drop the early folio_maybe_mapped_shared() before the split this patch adds.
+> 
+> But ... I don't think we care about COW-shared folios all that much.
 
-commit 81c81d6eb738c8f0930f04b877c7202650dfc5ac
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+Yeah, I thinks so too.
 
-security: Mediate run creation and entry
+Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
 
-This commit adds the runfd_alloc and runfd_clone LSM hooks to mediate
-run creation in runfd_create() and process spawning into a run in
-runfd_prepare_fork(), and registers them for BPF LSM programs.
-
-> diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-> index 8ab37fead9063..7382031c59960 100644
-> --- a/include/linux/lsm_hook_defs.h
-> +++ b/include/linux/lsm_hook_defs.h
-> @@ -481,3 +481,8 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_de=
-vice *bdev)
->  LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bd=
-ev)
->  LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
->  	 enum lsm_integrity_type type, const void *value, size_t size)
-> +
-> +#ifdef CONFIG_RUNFD
-> +LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
-> +LSM_HOOK(int, 0, runfd_clone, struct run *run)
-> +#endif /* CONFIG_RUNFD */
-
-[Severity: Medium]
-Should struct run or read-only accessors for it be exposed in a public
-header such as include/linux/runfd.h?
-
-struct run is currently private to kernel/runfd.c with no LSM security
-blob, and include/linux/security.h only forward-declares it.  In-kernel
-LSMs therefore receive an opaque pointer and cannot inspect the run's
-namespaces, flags, or state, limiting these hooks to BPF LSM programs.
-
-[ ... ]
-
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 6758bf7ce2804..fa36995687be1 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-> @@ -98,11 +98,8 @@ struct run {
->  	enum runfd_state	state;
->  };
-> =20
-> -static void runfd_put(struct run *c)
-> +static void runfd_free(struct run *c)
->  {
-> -	if (!c || !refcount_dec_and_test(&c->usage))
-> -		return;
-> -
->  	if (c->ns)
->  		put_nsproxy(c->ns);
->  	if (c->init_pid)
-> @@ -114,6 +111,14 @@ static void runfd_put(struct run *c)
->  	kfree(c);
->  }
-> =20
-> +static void runfd_put(struct run *c)
-> +{
-> +	if (!c || !refcount_dec_and_test(&c->usage))
-> +		return;
-> +
-> +	runfd_free(c);
-> +}
-
-[Severity: Medium]
-Is a paired runfd_free LSM hook needed here when a run is torn down?
-
-Because struct run has no security blob or BPF local storage, a BPF LSM
-policy that tracks per-run state in a map from runfd_alloc to enforce
-decisions in runfd_clone gets no notification when runfd_put() frees the
-run (including if anon_inode_getfd() fails in sys_runfd()).
-
-That leaks map entries and causes stale policy aliasing when the slab
-reuses the freed struct run address, similar to the gap addressed for
-namespaces in commit "security: Call namespace_free hook without a
-security blob".
-
-[ ... ]
-
-> @@ -625,10 +630,14 @@ static struct run *runfd_create(unsigned int flags)
->  	c->ns =3D ns;
->  	nsproxy_ns_active_get(ns);
-> =20
-> +	ret =3D security_runfd_alloc(c, flags);
-> +	if (ret < 0)
-> +		goto err_free;
-> +
->  	return c;
-> =20
-> -err_put:
-> -	runfd_put(c);
-> +err_free:
-> +	runfd_free(c);
->  	return ERR_PTR(ret);
->  }
-
-[Severity: Low]
-Why is runfd_free() split out of runfd_put() for runfd_create()'s error
-paths?
-
-runfd_create() sets c->usage to 1 before any error path, and runfd_put()
-only decrements it to zero and calls runfd_free().  Without a
-security_runfd_free() call in runfd_put() to skip on failure, the split
-has no behavioral effect and is not mentioned in the commit message.
-
-[ ... ]
-
-> @@ -820,6 +829,10 @@ int runfd_prepare_fork(struct kernel_clone_args *arg=
-s)
->  	if (ret)
->  		goto err_forking;
-> =20
-> +	ret =3D security_runfd_clone(run);
-> +	if (ret)
-> +		goto err_forking;
-> +
->  	args->run_file =3D no_free_ptr(file);
->  	args->nsproxy =3D run->ns;
->  	args->user_ns =3D run->user_ns;
-
-[Severity: Medium]
-Can a caller denied by security_runfd_clone() bypass it via
-ioctl(RUNFD_GET_NSFD) and setns()?
-
-runfd_get_nsfd() returns nsfs descriptors for the run's namespaces via
-open_namespace() without calling any runfd hook or
-security_namespace_use().  A caller with CAP_SYS_ADMIN in run->user_ns
-can extract them and enter the run via setns() or alter ID maps.
-
-Similarly, fsconfig_set_run() binds an fs_context to the run's
-namespaces (and via fc->ops->set_ns() to proc's pid_ns or mqueue's
-ipc_ns) without calling security_namespace_use() or a runfd hook.
-
-move_mount_mntns() also attaches or clones mounts into a foreign mount
-namespace without calling security_namespace_use(), bypassing Landlock
-LANDLOCK_PERMISSION_NAMESPACE_USE policies that do not handle
-filesystem access rights.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D25
+> 
+> So I'll just fold the above check in when applying.
+> 
+> -- 
+> Cheers,
+> 
+> David
 
