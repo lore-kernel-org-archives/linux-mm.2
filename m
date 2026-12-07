@@ -1,136 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1BCA606A68A
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 18:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8ED54606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 18:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EX3hUdE8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P66nSaeH
 Received: by kanga.kvack.org (Postfix)
-	id 249206B00EF; Mon,  7 Dec 2026 13:41:43 -0500 (EST)
+	id B244D6B05B1; Mon,  7 Dec 2026 13:42:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 220656B05B1; Mon,  7 Dec 2026 13:41:43 -0500 (EST)
+	id AFC0D6B05B2; Mon,  7 Dec 2026 13:42:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 136C86B05B8; Mon,  7 Dec 2026 13:41:43 -0500 (EST)
+	id A12156B05B8; Mon,  7 Dec 2026 13:42:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E2BB36B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:41:42 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 7C46580A5D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:41:42 +0000 (UTC)
-X-FDA: 85518055644.13.498EBBF
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 9F27AC0008
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:41:40 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=EX3hUdE8;
-	spf=pass (imf22.hostedemail.com: domain of dmatlack@google.com designates 209.85.210.180 as permitted sender) smtp.mailfrom=dmatlack@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 815926B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:42:50 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 20795C0A85
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:42:50 +0000 (UTC)
+X-FDA: 85518058500.22.F8AC554
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 73EE220003
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:42:48 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P66nSaeH;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796668900;
-	b=1yH/jtFZgRnUU2OTuV18ZQrW4LFBVAjXVqcogABpWANoRDdLW9YlxjGuKdthlayuQNVpt6
-	1SxNhpXrCwuciPSjJwY9VSYlWxkxGDXpRvzCvTbHogoyanJ+HBqGUgBVTNvmxXlOKlvGc/
-	R6ju8o1BSvbAtf+/ZgjKxH1/dM2JH0A=
+	t=1796668968;
+	b=wilw7Vq9GDFjA5pVDnNQ5bhIIJpmB5w84mxArefq5h3xicMospU8OFD/v6iaAla5dHu2Ap
+	pt0pUwKg6yMAX57mrp6zAsk/kOTLw+LYItaqzCuuFA9xO2NmL4n/H3Q9iawo5Z8NfxrVtz
+	NcX6sgPFn4MN8vD/x7VIOrIx/A5V0YA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796668900;
+	s=arc-20220608; t=1796668968;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-	b=S5O9FdtMOJ4r2IaSVkhyqWt45VZX/HRONbl3h/RanIL4KvX/Q3Myhya94c7XcA9FJRkN83
-	4fPtUH2GhsilsicQpQJZrj1XRnGcvPbIPxywqMiiJdLSVDhpH+1zrAv1fNLVS0bzm5o8IV
-	Wu+c1njwAaALe3yAKFZWbBmlPwgimdQ=
+	bh=FRHjYijXQjRSSPR/k18hg2QS7pJPQBisJMuuI3z7WXc=;
+	b=SSFpz7+Z3bskZAO2Q+9/mUnfx4vDi6Qi/4EvajXN3G0cOjHxAu5HEZ5BYjWOQsp58EoPSa
+	dEFoiFsZOTyn8w8LxGYJMEMsWVmEiRb/jH/M7lMGhZoXDJiSIWjcfxSBUbhbJ5Rn8OwDE6
+	UWhXeN6IcAkA/smxLWi2aW6e/luhZHQ=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=EX3hUdE8;
-	spf=pass (imf22.hostedemail.com: domain of dmatlack@google.com designates 209.85.210.180 as permitted sender) smtp.mailfrom=dmatlack@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so1677481b3a.3
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 10:41:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796668899; x=1797273699; darn=kvack.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-        b=EX3hUdE8Tm6SHd4QbI5ESM/cyqQMSDEHn7I6cHq0BjuIDP40PvyvXv+J+IZbaF/dlN
-         ZI6bEz2H2LtjDeRwXHsHaU7mu0M+n21QoqPAnaWdTL2nCoUqsba/u7So4eOWnW08ivEB
-         zyrhx1IZrT8ipt6NhX5aoqtvZqRNNtI9YWMaLYQLg8eo5Vh1Sooi6VkDa2u7WdXmyaVf
-         XdDptue2+eVTgBJVLf4M39Z61ZqfFO6rD5NSoDjRh0hdlJEfAe9HEICvZDybBX2+zHEP
-         +g8nZycA/WCbNHmXq4EDofCAK2jyRhxlkU6pfKIVAZLeSHcUMZBN3gER64bIQiDRbk+/
-         VBrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668899; x=1797273699;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-        b=2JdDR65P3ifCbc/U550i3l/CKY6xprIWOnc8nmSQiS1zYSUjWIjzE5nuD84fr7IksO
-         v8wLHQfdh3xQhdKW3Cdpx+DTNliJT2/G3wy39x4kx2FizJILOW4CPHce/Zyu9rKT+P/E
-         a1KcdP3rgOsHu03aVgJxj4FkQf6eHWAUonu0lP+2fEkWcqtOyjpvT6dQ7iMEs6591uWO
-         dCRvqej1019fqYiZfAQJ5tTkPp5Pm2sXGhI5x4nNdOsqCTgnQutQCNuNWUsyfdvPViqj
-         9qtyEMuFgiX/3n5p70t+4LB9S29WWcsAKNZEu+RagpIYPgnUvgm6TFAdOBR2vo3K948v
-         DS/g==
-X-Forwarded-Encrypted: i=1; AL+hErHpWTIo6aRQHohethmqdrjKbKoJ+3aMBEbuDDoy/8CBoGjxPOfHwqTj4eBRCUG8avmckryRtkuSMg==@kvack.org
-X-Gm-Message-State: AB4q+uFMexB4i1Z+nOGRyU7W9Z4QfKo9pTKUTSyLtersjPpa4/FQ577O
-	pvcxxqp0kj8XmcqNksnEBJv97Vj0kd4/N4SudrOF4KL3LkN/18d2D+9GTRMXh3I0PA==
-X-Gm-Gg: AZFdTZePU0t1ZQEdDa2ACArXCpfUqJKJlsch7RLggt5eABA2RgWbejPaVKw3OQ+qFYO
-	9aXPl91S8LHTkYHSgLt5CsDScB2bYrN2fozbJf/2p0cKmmFYHdn6hOLt2mY98brn4eDq2ZIyoxR
-	grUIk+q77JCUN9VcPohhgCtLddAlHf0snkmGJYlqK5ko6Kwex9iSWk1PFvZY//RUwZkGz3FNHq0
-	Ra1b8Yb1Fw80BZIikcC9rst2qq+J8GRDma83TTe9dpQleLVJt8NIvkqOD2phQxb6Zwa1TLAxVzC
-	v+wfzZNFV96i2si5iChQzOtNUNK9VKzZ41JH1Y6xzG2/PngFGqu0E7ISJjCMJT0cnKDh1XO5jwX
-	aW3r691crJDzhvzNYPal7kjLV4E1ay01QK3JxC1zt3hVTugOsxlE9oQPXhhaTA2OmKZ208ds7KU
-	Vceom00XI9oEhKHRe8xc16d4vi3oIf5/O42n7n7E9mDtryzMn2FjehDuLkTnhb8R6n89yC1lgy6
-	zJCIjF0Cy+FXtpDSWz+r6W8ek0dA+KoJRFqJonumIVguFOadVqeuKaxCw49rk3TFTa6ssMlwri+
-	fGfjPf7sZWpQnjOEpMTQAdPcTIoREEsb7rh7vug2iGsEf9wTGjr8YfQFby/dXJD+
-X-Received: by 2002:a17:90b:560e:b0:3b0:a757:e372 with SMTP id 98e67ed59e1d1-3b5e068db22mr10289026a91.47.1796668898533;
-        Mon, 07 Dec 2026 10:41:38 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bde0d4dsm406715a91.14.2026.12.07.10.41.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:41:37 -0800 (PST)
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P66nSaeH;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 57F1F4040B;
+	Mon,  7 Dec 2026 18:42:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1FB61F00936;
+	Mon,  7 Dec 2026 18:42:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796668967;
+	bh=FRHjYijXQjRSSPR/k18hg2QS7pJPQBisJMuuI3z7WXc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P66nSaeHjjwBOCQ1QUG+e3Kr39YGlEuhqDK16ukvDDfB0DiGXQbj4Qo6BilM8ceSC
+	 hgxiy7SXrIJFF/aoBIPJKtlEo0GVTLjYwg+Y0G2S/buVnzSPf7aR1WL0cXM/pmcTA8
+	 rFlTQD6uj3BsS/jmsrnuxyAnyFSxeYyAYaWYloBwHqJhkc1TsQtEZDjNo1QLIctVaY
+	 Hah3fqCxbSWS/zAbDHlqR/jdRgyMDLniiLXYsTt6wU+ORuXXgl0fmZ7mgzM9raVLoB
+	 zDIgDAzJ+n2Z6hIJE8qXtkSMTVE8uF2SFgPxI8jiscZJ33VPAzzhaBwuIW38vg8cZT
+	 2MbpiZn2k0Vug==
+Date: Mon, 7 Dec 2026 18:42:45 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v5 6/9] mm: zswap: Obtain folio's wb_enabled status once
+ in zswap_store().
+Message-ID: <axb9yK62wSqItol1@google.com>
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-7-kanchanapsridhar2026@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 10:41:35 -0800
-Message-Id: <DNEPYWARLRC9.UNUN3Z0Y9OQD@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
- Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
- "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
- <vipinsh@google.com>
-Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
- device setup
-From: "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
- <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com> <axPPWzneNOTaBbiA@wunner.de>
-In-Reply-To: <axPPWzneNOTaBbiA@wunner.de>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 9F27AC0008
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201053711.8090-7-kanchanapsridhar2026@gmail.com>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: domuddcrm4j6ehgcz3n6kyi5gndxc6uk
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Rspamd-Queue-Id: 73EE220003
+X-Stat-Signature: qs63s5yzq7g78me574bs4tk5ofe4bq8x
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796668900-25253
-X-HE-Meta: U2FsdGVkX1/FmsWwh0vhSHuiBJqTsgwxMLl8/ioAh4OoBoEkAel302QwXm2KKeKm5TaAmtPmMnAQKMhs1YD0W4MWYWd/Xjmqn83lezM3l+IwOVL4N0z6hfe7s9555xOTdBlyiYJhACog4VKZHz6T0pcbuF/+RnO7BTFVTFZrCF1Ubme6ThZsaY35PMhTs+dQvikoKO1jsAMy1pgBWC4Gi1M/Juii+4PMRR5AycfVvaXG0IJkeqlA54QIEcbO7tWSzTTg6jf64mWzBhuxQm5gf3yE2VZjR8FkAxG01dcllOO3DR90/gdcvCP2wpzZpjsi1cIiZQGohgSBzwUD288zw8Z92lJrgJrZrDQ6Xocfk1E5bMZe+VpSDTk4eD0WUy3T6vtpq5UPEgvg1v+cE3d0wsnB1ser3sBja7kzlE6g37IvMnCPBIALRUBVxOlcv+YtuoKzix6OWzDFDZuc+M6gtYs8WPS+Oa2NUdf3lh9203MSDtALhwq1yGdy2sgXKvCAMnYM9uKstVYfDsI7dcwc8c51viIhYVTIXoxcVKT8l/pic/vCMlnAdUCAJAGG2jG1Z21XYQVDOnK/Yh4NXZttFUzZRWNZ6LrJToUBsVIp9Tql30hI7rUhbvkctFe1ky3SGLfEOeo/sPQNMmiVzvlHgnYPKg+JWqymYWl10QVAkaSbSKZjJ0o78dweQ6GFdaqw318KnZH+zHFZTzayyxDt0+nRO9JpZlZyOEQr2IIZcODqRoEFvcpWnO/+LlqckSC6Sm5t9FyqspVix4p6CEWAXyS5eqfW9U0AiNqv7rvTWCVsCadXMRHFCw8uzbm04rLpWrAOMtjFu7WC2yoUD58wMNTfkokWTcG3IhCT8PeUUDJ85/SGZN5wdJZ+e2Yz5d2Tk7dSyZ7ypYz/Sxmlx8NJTdSQa56L/ttqoxnYHoyy0J/9Q0BLBLLOXsh9mDduey+tcPb2saT59OZHs4ibhG+
- jGCz6h+6
- slsGPWq1KqsmZ1C9lo5RH/OzxzDyexyvubCgPBgPtYKjTw2yxSd8b/sO+1cKMeA8Kr3nvUAc9mrTrSr29GZ4AgygjZi68AGVoT/lVsfoHCcvMs1GVEE/2W06SMhLzTuI0UcRRTkqursbVnRTwlI4U19z4d8MrLuuwzpEyLwWmQD+rs1xkCm5gCBBKn02e/x7Tm8eL9K5DfMA0+O4hlxV+682crmt7ZL62dWbsR+cpPIb34IwPw1aLOppuAsdTnaPVAiaqseb9m6i23kSFYMd41OLUsIAjv9AZgtTtgR/8RVRtbKKggFltKFMFG8VwvJQddZmCq6YQ6s5Cn4jyAqkJUah4vNfSjXfChlhnaM17bdHCJ653cHKM/nINq8VU6qSEUtEesht3C4tXSnBrR8nCPo9BOQQ/1q66iZg9GB7aMrDvAZ6dIJdFLznIXFFj+xda6xttXk22Hlh4369+OK70pP112S9fnNQAChXrQ65emp60Gaj0/bkjMc8YIt/wLBkQJa+HEbNm4v2XD3ArLzW+0pHr1jctKqpt2Pb8JqXbbfyIuD/3lD8y9hNVmbG2rDQV2P7oEcEhCbSneDM6mVwmBUtgGpwf0gmGZtrCC2ubg2e79t7vky28odVPAjk+LuMYVvXmnR1YQ+8HzTAwcjaNYhzXsQ==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796668968-907126
+X-HE-Meta: U2FsdGVkX1+OD57ewEOCnn8TzTEaAAt/W3Soj3GBMwsu3XLcecl9ZVPa7kq5l4awi/ZqvqpDJ/Ecz79KEW7gD+2jHNJOOG+UAUR9WdQqX9lvHbM72UC8R94BcM0ruhDHEyXtS5BbySCjzw5Mrbrke9nQWq6VOiiH5uafOkmTfvDrmdF4/KwA90zLkN25gpLY/HkpLRA7y/8uY8w7qvgaWHpxmc7D8HKW4r/zwF5fzE0m+ZkUJZJBHdheA9sQBaKNz7N+I0sbl5Gv2irw8C/IqmiZ6EwpVbDqk3/FY3x0SCpMAJtJXzdiRP4DeftWlUC0EXD0voIbOqv+9t3Py8JStPucrUvvCbz/nVDSws9OCFL3W/i/7gW2sclnBIhps3SSpHWgbtmwvmGuUYpF7Oi3yedPS4RNXliLVJghvZQ0+YJE6BW8tVtYiIjlAqvPr3myvRLaecd3+iLlmeEWJdT38os4eQZw/+aX9gDkxj4eV1nohVZHA/rxS5/CMQdIAeAirEw5El2qEEbHwePIvpOB8oRGGOCOWTaCvXAEIFN4NXZvdZfDJP9hFZKd2fegr2YhhJqf0kaxcO1JKS+XSK9N2B6UkjuThAVCnXijj5/2dY31sNIvhxiEXApLpuOIXOa4X5HjIks8S9nXMX7Y7mLPmOgfnpFaNO8qxbbWxB3tIUtRiO9276nS24jsKJYHR0Dx2RE/RhiKUVft+nvybQ1fWx441VqhjcpPMPlueXL8U1Cl8U34+e7hVXq1VR1lYH1PGSuw0ObyviGyT8ipeAA0N2lx/g4hhsjDQjF4R8UJrKmncDOFk//Gzobnixm5nYYtI0YHjRyg/OvMLUGOb+LiCxTAucUgIxgyTL1pQWNOtuFK81KudrPOf3/RjqTXvt4hW4C+Gc5CcjbczkCQFi7M9ZS3lN4HrS/I6p7oNfAAj4PWPk8nvgpShs9ooX83rTsfFPhOcn1439DsgFnPj7x
+ IRb+7gxH
+ XVuvXCVMswXWQMqNPYvJZcsmKR/h4W0gOHrTH4bPo9TXiS872mDBq3SSXM4dVTex5R2yfH3n4FrAzv6t6TLXGracv2X6N2YS4hm7iPJ0Tdt8MdhwPBO5bgAQ1BDG0+hTbxB2it6qDea1ZzIB6aKhvbZp2mSgzhCyRuAlWNR+JXpZqRo7wXRSD22mEyD2f/1mB4k3hhklVKmoCMxJnj8YtYxN5wqVuH2m7/uC/CCwfC66Iokqaj4AxkbZnoddTuTrqRRF11yQLZXcHmzR4amV4aCRF81TyMJZ2c4/W8UmOJvv08QiNiSJpqarp1wVq8J9b1Xo93dIDYj63qCZlvzhBSqDJNH9JCI2Jmx6xwSt2+mMIsWHi+32ZmsnqtdgNhB6XnQxAvqehdp//wjZL3eJ5Rad8YJqW2Hakc5TefpeqUfzmsuY+Go5Abj+6tFI3IoVz0ZlY2vUP8bCDr8cGXKkk0dcHxIfNEOAyVQiyOK2ziHjzS+X7uTZgriMxTLcGwD7YK5X2zhIig1VWEPXoZAFo0nB+63d1P4/vLtP6zoILGeYOZfSSt4x16fxZYGzUs64zhNWIHENhrcvqwpw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,62 +97,134 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat Dec 5, 2026 at 12:46 AM PST, Lukas Wunner wrote:
-> On Fri, Dec 04, 2026 at 02:53:07PM -0800, David Matlack wrote:
->> My plan is to keep reserving DPC Control in pci_dpc_init()
->
-> I'd be fine with that.  An alternative approach would be to allow
-> multiple calls to pci_saved_caps_finalize() and have it reallocate
-> the buffer if necessary.
+On Mon, Nov 30, 2026 at 09:37:08PM -0800, Kanchana P. Sridhar wrote:
+> Instead of querying mem_cgroup_zswap_writeback_enabled() in each call to
+> zswap_compress() for large folios, obtain the folio memcg's writeback
+> enabled status once in zswap_store(), and pass it to zswap_store_page(),
+> which passes it to zswap_compress(), thus eliminating redundant
+> computes.
+> 
+> Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+> ---
+>  mm/zswap.c | 21 ++++++++++++---------
+>  1 file changed, 12 insertions(+), 9 deletions(-)
+> 
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index cdca497ef8db..c0c00696599b 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
+> @@ -890,7 +890,8 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, struct hlist_node *node)
+>  }
+>  
+>  static bool zswap_compress(struct folio *folio, long index,
+> -			   struct zswap_entry *entry, struct zswap_pool *pool)
+> +			   struct zswap_entry *entry, struct zswap_pool *pool,
+> +			   bool wb_enabled)
+>  {
+>  	struct zswap_comp_ctx *comp_ctx;
+>  	struct scatterlist input, output;
+> @@ -942,12 +943,8 @@ static bool zswap_compress(struct folio *folio, long index,
+>  	 * to the active LRU list in the case.
+>  	 */
+>  	if (comp_ret) {
+> -		rcu_read_lock();
+> -		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
+> -			rcu_read_unlock();
+> +		if (!wb_enabled)
+>  			goto unlock;
+> -		}
+> -		rcu_read_unlock();
+>  		comp_ret = 0;
+>  		dlen = PAGE_SIZE;
+>  		dst = kmap_local_folio(folio, index * PAGE_SIZE);
+> @@ -1532,7 +1529,8 @@ static void shrink_worker(struct work_struct *w)
+>  
+>  static bool zswap_store_page(struct folio *folio, long index,
+>  			     struct obj_cgroup *objcg,
+> -			     struct zswap_pool *pool)
+> +			     struct zswap_pool *pool,
+> +			     bool wb_enabled)
+>  {
+>  	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
+>  	struct zswap_entry *entry, *old;
+> @@ -1545,7 +1543,7 @@ static bool zswap_store_page(struct folio *folio, long index,
+>  		return false;
+>  	}
+>  
+> -	if (!zswap_compress(folio, index, entry, pool))
+> +	if (!zswap_compress(folio, index, entry, pool, wb_enabled))
+>  		goto compress_failed;
+>  
+>  	/*
+> @@ -1624,6 +1622,7 @@ bool zswap_store(struct folio *folio)
+>  	struct mem_cgroup *memcg = NULL;
+>  	struct zswap_pool *pool;
+>  	bool ret = false;
+> +	bool wb_enabled;
+>  	long index;
+>  
+>  	VM_WARN_ON_ONCE(!folio_test_locked(folio));
+> @@ -1658,8 +1657,12 @@ bool zswap_store(struct folio *folio)
+>  		mem_cgroup_put(memcg);
+>  	}
+>  
+> +	rcu_read_lock();
+> +	wb_enabled = mem_cgroup_zswap_writeback_enabled(folio_memcg(folio));
+> +	rcu_read_unlock();
 
-I'd prefer to keep a single finalize. Eventually I'd like to fail
-creating the pci_dev if allocating the saved state fails, so that no
-code has to handle the saved state sometimes not being there. That's
-much easier if every allocation happens early during device setup, and
-allowing later finalizes would make it harder.
+All these RCU lock-unlocks are annoying. We should add a helper that
+takes in a folio. Can you slot this before this patch (untested):
 
->> and have
->> pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
->> flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
->> behavior of restoring DPC Control only after the DPC service has bound
->> to the port.
->
-> We've changed this cycle how the kernel decides whether to instantiate
-> a DPC port service:  The check at the top of dpc_probe() is gone.
-> There's now only a check in get_port_device_capability() and it's very
-> small:
->
-> 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
-> 	    host->native_dpc)
-> 		services |=3D PCIE_PORT_SERVICE_DPC;
->
-> So you don't need a new flag.  You can just check for "pdev->dpc_cap &&
-> pci_find_host_bridge(pdev->bus)->native_dpc".
->
-> Those changes are queued on the pci/aer branch:
->
-> https://web.git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/log/?h=3D=
-aer
+(Separate note, I don't like mem_cgroup_zswap_writeback_enabled() or
+folio_mem_cgroup_zswap_writeback_enabled(), these names are too long,
+but that's a fight for another day)
 
-Nice, that's much simpler than a flag, thanks.
+diff --git a/mm/page_io.c b/mm/page_io.c
+index c6824fcd483e0..d3bb5489da627 100644
+--- a/mm/page_io.c
++++ b/mm/page_io.c
+@@ -240,13 +240,10 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
+                goto out_unlock;
+        }
 
->> The one difference is that pci_save_state() would read DPC Control on
->> every port with a DPC capability, since saving reads every reserved
->> register. My understanding is that a read doesn't count as modifying the
->> capability, but I could gate the save on the same flag if you'd prefer.
->
-> Either way is fine, but perhaps checking the flag is more consistent
-> since you have to check it in pci_restore_state() as well.
 
-At the end of the series, the saving becomes dead simple: one pass that
-reads every reserved DWORD. I'd prefer to keep it that way without any
-per-capability logic if possible.
+-       rcu_read_lock();
+-       if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
+-               rcu_read_unlock();
++       if (!folio_mem_cgroup_zswap_writeback_enabled(folio)) {
+                folio_mark_dirty(folio);
+                return AOP_WRITEPAGE_ACTIVATE;
+        }
+-       rcu_read_unlock();
 
-But since native_dpc is set when the host bridge is created, before any
-devices below it are enumerated, I think I can get the consistency you
-want by applying the check at reservation time instead. pci_dpc_init()
-would reserve DPC Control only if the host bridge has native_dpc set.
-Then the register is neither saved nor restored on ports where firmware
-kept control of DPC, and save and restore need no DPC-specific checks at
-all.
+        __swap_writeout(ctx, folio);
+        return 0;
+diff --git a/mm/zswap.c b/mm/zswap.c
+index ae19e301fced7..3c3fbb533fa30 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -898,13 +898,10 @@ static bool zswap_compress(struct folio *folio, long index,
+         * to the active LRU list in the case.
+         */
+        if (comp_ret || !dlen || dlen >= PAGE_SIZE) {
+-               rcu_read_lock();
+-               if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
+-                       rcu_read_unlock();
++               if (!folio_mem_cgroup_zswap_writeback_enabled(folio)) {
+                        comp_ret = comp_ret ? comp_ret : -EINVAL;
+                        goto unlock;
+                }
+-               rcu_read_unlock();
+                comp_ret = 0;
+                dlen = PAGE_SIZE;
+                dst = kmap_local_folio(folio, index * PAGE_SIZE);
+@@ -1207,7 +1204,7 @@ static unsigned long zswap_shrinker_scan(struct shrinker *shrinker,
+        bool encountered_page_in_swapcache = false;
+
+        if (!zswap_shrinker_enabled ||
+-                       !mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
++           !mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
+                sc->nr_scanned = 0;
+                return SHRINK_STOP;
+        }
 
