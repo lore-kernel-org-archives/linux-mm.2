@@ -1,145 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57CA9606A33F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 18:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24E6C606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 18:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7ZWUWbw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aI7O0I5R
 Received: by kanga.kvack.org (Postfix)
-	id 7516E6B05B4; Mon,  7 Dec 2026 13:05:53 -0500 (EST)
+	id 4438C6B05B5; Mon,  7 Dec 2026 13:06:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7283C6B05B5; Mon,  7 Dec 2026 13:05:53 -0500 (EST)
+	id 3F4BE6B05B9; Mon,  7 Dec 2026 13:06:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 63DBC6B05B9; Mon,  7 Dec 2026 13:05:53 -0500 (EST)
+	id 331446B05BA; Mon,  7 Dec 2026 13:06:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 3ADB96B05B4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:05:53 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id C128AA0A59
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:05:52 +0000 (UTC)
-X-FDA: 85517965344.02.308DB6B
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 0C1666B05B5
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:06:15 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4D5C0C0A86
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:06:14 +0000 (UTC)
+X-FDA: 85517966268.06.47F05D0
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id DFB78C000F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:05:50 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y7ZWUWbw;
-	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf23.hostedemail.com (Postfix) with ESMTP id 91FC8140009
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:06:12 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aI7O0I5R;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796666751;
-	b=gl0SOSAxPgss5z//K9D3FQJQH1Z+pSx/5bK1lfre6cTj8qRVz8PhWgajB7P4F7QQiafLwq
-	tFoHqJ0mCQsNaVY8ZxmddXB7XHASPnRfkmd0nXN0PxHi6/wib6gYlLzN6nPL6FNTKtpgvf
-	gEc7R/Ot92EjxBw9TNhtK2KOs8OhZpg=
+	t=1796666772;
+	b=xJUTu1VHXsDNkv6dir2AIEhedNJ0wPEe36Kd3G2crqt8Y25YnUWTNPWs229YBpTYs58oaj
+	nK5fitY46j7HZM3mjkZ4MNyWflXKwA7s/lz915UrTilXPEz0+9MRNTbt4cEjY6GK7Ngmwo
+	aRa+jFomSVo81+r4hxGtLeRFK9Xvqz8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796666751;
+	s=arc-20220608; t=1796666772;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tWvMO56nNokxDOUYa7uav/AnFhp7RXCEYqQwE0B5NNc=;
-	b=ThuKdMZUCCLKO7vMB5gfMvbB7ty9f+Zx596yMuDZU2QRNw6bFmK+TU3TMJ+oKcMZdQSH4G
-	kHcJXk0aRIO+pzPpjSRtjgbpTTmWTgnIwmfrGJXReND256lNpn7wnk19Wu5igRJIzM72Zs
-	y4DZjVa+C+g1MVk7no54WiU+OTR0aP0=
+	bh=p09yniPevgh1cfCSR6T6e1eyl8jT9yQuCXwli0irtuU=;
+	b=VuCf8WCD+lUsygPSAuHN0aHxM12KJTBZ37vMQwWfaMATfUwqENIGyymI9dJaXDmVn2+i2R
+	85Zy6DdQOY+gBuO7N9/oXocQxSYtg6YvjAST5skuHtzhRA1/R4Kw7Yp5WsLpnw/yNexHNx
+	ZQ3H6D/PZS52uH1RFDmNucVmy5b1+fg=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y7ZWUWbw;
-	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aI7O0I5R;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2249B43AD3;
-	Mon,  7 Dec 2026 18:05:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CD761F00A1C;
-	Mon,  7 Dec 2026 18:05:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E51D141A6C;
+	Mon,  7 Dec 2026 18:06:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC5D31F00A04;
+	Mon,  7 Dec 2026 18:06:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666750;
-	bh=tWvMO56nNokxDOUYa7uav/AnFhp7RXCEYqQwE0B5NNc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Y7ZWUWbwEEfUFgPQCzCYtlB8/fYXKgsMPHWEs3Q/F64wjaKzq9DMN3fcbcwGGLvg2
-	 xJQ6kru3Tyx/D/Sk2PgkmZi4lJkuCnoNKZdR9Tq0ONrnr2AvKPwc9mDeaGv+xMUa1q
-	 k5nKnfw8YHunnxpJkU272w9nke/og3UpoHPaIhZb+MEAUd4s4qReunOdisSGTiXwNi
-	 5CroFoCrV5f9+jXJlqrn0Jgclh03UQgC5yCtyITopzZ+XQnfD3MgaEhQTKa9vnH7dv
-	 /eO6G+FHDoN8A5jdjuGAE1CmbI5nSdvK0n0xpOsTfykxhxDNtEdzkSElux0AWbBl94
-	 1Xp/mXmisocpA==
-Message-ID: <9dfb81c6-530e-43b2-b42f-08106cb8c293@kernel.org>
-Date: Mon, 7 Dec 2026 19:05:43 +0100
+	s=k20260515; t=1796666771;
+	bh=p09yniPevgh1cfCSR6T6e1eyl8jT9yQuCXwli0irtuU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=aI7O0I5R/Vu3H1gjWFCHr1/8bj3u/DVY1gJau/RMHcG3NXCEiqQfiR5rqFs/5QE+c
+	 AnRJ/DFbK40iCnx1+eUQ4JkpfRewxaFN38YppC9tamD7+VcTlaL/xedKZgkXD/0gaa
+	 BR70D3TuvixYmkQbgKWMnHfovK66FaiFsr4E4fDMOC8exozA4P0dobQr8VdBAS4M4C
+	 uT1y90rBngT0ZVmEmbLVhDHGLMIPQgfORs/ecXxzTvGUkfFcJ1b9k/D3NBkAzX1zx+
+	 fvB2LHwAjGoV4M7SvNt1MfAf/w0lTq+RjxB0w3QYr9bZDt0rpBfsC6HIct+9LpFpyG
+	 y/L0nbS4wFt2A==
+From: David Hildenbrand <david@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, Chris Down <chris@chrisdown.name>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
+ Paul Moore <paul@paul-moore.com>, Kees Cook <kees@kernel.org>, 
+ Willy Tarreau <w@1wt.eu>, audit@vger.kernel.org, sashiko-bot@kernel.org, 
+ kernel-team@meta.com
+In-Reply-To: <cover.1796349991.git.chris@chrisdown.name>
+References: <cover.1796349991.git.chris@chrisdown.name>
+Subject: Re: (subset) [PATCH v2 0/3] mm/util: use FOLL_ANON in
+ get_cmdline() like /proc/pid/cmdline
+Message-Id: <179666676755.4233.6979239765704391793.b4-ty@b4>
+Date: Mon, 07 Dec 2026 19:06:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] mm/util: make get_cmdline() and /proc/pid/cmdline
- share one reader
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
- Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>,
- audit@vger.kernel.org, sashiko-bot@kernel.org, kernel-team@meta.com
-References: <cover.1796349991.git.chris@chrisdown.name>
- <4e25716adf168f4c59dc0ef1d2caa889f1b4e1a2.1796349991.git.chris@chrisdown.name>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <4e25716adf168f4c59dc0ef1d2caa889f1b4e1a2.1796349991.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 91FC8140009
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: DFB78C000F
-X-Stat-Signature: my6surojbqi55abxtwkbpk4szaiuzx54
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: czkg7mm6kykrco9gu9hrm77gmdfx3et3
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796666750-355573
-X-HE-Meta: U2FsdGVkX1+XwIoGaH5Y0uW+MFi0ErpjPYtKpAFbiShSHJloXZzSrh2B8XWztTmJY80c4BySJuRapI9bynBtr/T7PRAsWDpOlML7gm+9BLggAEGu0cvwnhB/XswoWwdbtAMWTGNjA3nRQNa2BrcJqfXhtM5GPPKfOoIOCABJNrRKNi6g1BqmhylF6DjrulFriytLMFsLJtoVtkx+9IWwoVUKoiQc9BogKKmzlhuVoVXkr2MYgUKNNLOcem2ssYP6TF6bDmbQZeYBx2c7OBSOJsw4FRjJ7E9Wis6Y55mB0JbVyfqWj7PfhRPcSCTO99lwy9fTW4WtgdVnW1DiomI8SBxMrBLhj5kfrIK9vsB8eh7kUqgVu4iHRd28GDZtr7qiubQbUTd7wziealYOiiP4ZOKwy6e6fYlsn7dWczCjlrYkSUTJqanJyiDRFibh4StlXhzzeB5QwMK6i65FMJuEeNpkP/kN9agqpTbwN5rFCV3QffasCoHshMss3oETgm7hMfolL68sdaU4JN1YsPJAQnKLwLVN3PXgWEKAcBqUa2P8qiOnUrnFbHA+vlYLlgegmJn2lI0cTb8MQ4K3Jul9nZHfK8uP1FWNeOMtDIeWss/rkxg484J7HmTWj7VOfnPqfH7gGD07ri29VdTavbozmB41rVY/WRi/dCqYAJSMZOIVOwKHFTE8gUp04Noj4A0bVF13X4R69GIGPLvuI3nBQH8qSg3Ktc1kzLSMh6BTJ110e0K6JahYbyFXk4l9uoUF2Tf1mIZ2A8HC04RCmza4xCU009m+ASQLcsydsNkHVyBVG+QDyJ9JyWbBvgvPukZg+ZTtJYMoR8i4mQMmQ6wWt7J2u6My+G4HZW1+8sngWOVE6zVUv6dlcP7OeHLPxU6j+7dq1yi8//fezTVipQGBWlk1gWr4DwcN0Jv60h9+tJGz30cq2bQqbQJP8dikj5Vy829jyOcq36No2pBCr0S
- BH6W3DQe
- uCxbyWwdMvgS4v27qW/gxlrp/I6mVhkGDnkSbpu/SuOUhQ8l3hwZM6P49NK+W7NSjYMZElln3GRmTzmT1nPCReUzeEAaVvkluU70Sv2AeNVR/mEUA//3GWEq8M+bPknRESgVyBdMLknYeAd2QyYpK1qjVN5diD5C8dLIGhIjcmnh+mKY6rhgpqjplNNzLxXPM1d1G+p5qNUIgmai2LqMldejgCnK/VC6f4mjLwbCTopGf/t2CEZOzf3H0RrkmlU2Dr6NpxFgMhOvZLTat+tBx2OZ/wC6WvgxsYzCRvcYKmLZD/Q+h/tyivTZXNJrR86dHQxHrviPGOC9R5r+Fll1qYxd14gUT2+QaSwTfsPIK4nVDEvCYV7RinUGC+4NAawIfGLN/lYT7EDPNSdS6IASalCArs8aZvdsT/UMhNmgC7dMXrq4RsXrqckiBrX4Xv5YkccyCKj4AGzFcjbQ6dIIFnbXtFPI+3RZpswm0e+YSOnfS7w3+hEKhVClf4qHMhnAgFpqHatSALubMjhZqw1Aoukrj3HsSlr5ElNe5
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796666772-212631
+X-HE-Meta: U2FsdGVkX1+Mn7kvd7VcnbaZFVbN53Pgb6fB9SQbyxhBkAjoAd3rIl/U820v+4dx4I2Fou6ZbpxSG5fUmDADtJTgtGxpRQlfUy85TgBiEKrwOGGWT7pUOTRSL09TVeci4LjYYKUBBfb3i80QeEVOBCmnQ44fly/gfJ0V83Ma1hQjAEDvhy4a/MFB47IXlopnmhT9NtIXbCaksPXY3TRLFMRCd6PXXvo7RBXD3roiJkkHU+RUN0mKpm2HimD4l5Qs3ZrYqTL1wOHyP6milkz8kfgEAYR2KlpR0fR53muoiYwioOrCHcaRQ0TGF/qExO3fx7FMA/0tYmXlCvj+EYBaz8DRHFowlw7U9csNvS2q0/6Pzdgsln3CDqJ56FePv9/yfIHZEhwCJUfVxVAS2SwFV2EsjZhK/4lGx13HJ0IhvYHqfEhnREMaOQyVVG5MHqQ01aCMVIACTTcuebZy7pZJ24NwsXsTigfPVVZEI7breE9/qFTw11gUo/jxPk2Y63l0qLgw8OHT6DSPMH5CBMgNpzLJFxAP25GeuQACpeEdyqRtCYPKtQC8ChbcBfBsF72gSMgSnq3kfSc4o0HAe3BnwTUni4rZ2EqExasGOwgu/EdpD4tVXCdMKdGjpCGBcaQV3zxxDoPS+C/jrprC4MekXFIzjnMrAxf7t2cHmmOdw9IHf2GeSowOd7nplQpfSEE84keTVk0J1XWGEv66gJ+zgDMJalRNhvwNb6WNuRFFlqvu1F6DG8J7qh84sjA8irAEJF4aA8wobt/CCGZrz2DD0VbMhgZK7B7am8GBAMbzPIxgkFiD3VaN7rQ89wifWHdYc/dm8vG7I9Q1XivhPZzXWZ14OXVo7hAJ3c3qK7r6qwxHga4Gt0WeMKhIqVeYgERvh27zi93JTG6es05Kt93hglvzz4hcFe+LEFQJirXpXLrjUlJMjU7BWeW2OK5WgG6Ab9t34sDRR/3L5tQxzyx
+ 84rGlZo4
+ egqKDMn4KbifI4MJ0TZpKxcZGJtM1fX+ewH8Bm0788YzcoABHQw+BCksmj7PAPdSf1ILt3lTpMZA4PPoe0m8ohIDKZez5CUxyP/35v12asNUD4wO9hFhienGHUdfpJUvziKo/ME8IOs+0LgEw+nULtiqW4s8kBnUSQC9GSNZzrJY7nMsyej7jnduDvl+/JtXtTeBkOD+yl4rzlGGdU5MEuwgfT78yfK3nG97p+FWQJOvZPeMEyKJrZpk/xjT5aVkm8LCbKETSBZ1Qw7D/f19oXXTWNo9oYLcZXrvSM0y1KYlU81lV4L4NM6lgG3wCwHTPJAeUS7GCSMqieGCufeSv4SZvc2ykjpZ8F/QAEdrzeFfmKzoWJDTUxx71eD/7Z/zezy94rinUwUXGVQf0f0zQDDPXf54XrpeASYVIJHeK4J5g1ao/24Gi6UPLvI76KCB119pwgezLNcTNUzyKqBQ5jJOPg0xNGdGPRUSVhNltWItoPMQD54LY2WwWodKOF/NWZsdzWeNMo2lV+hs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,46 +103,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/4/26 03:18, Chris Down wrote:
-> get_cmdline() and /proc/pid/cmdline each have their own code to read a
-> task's command line. In terms of archaeology, commit 21a6457a79a0
-> ("proc: Update get proc_pid_cmdline() to use mm.h helpers") made /proc
-> call get_cmdline(), but get_cmdline() can only fill one buffer from the
-> start of the arguments, so commit c2c0bb44620d ("proc: fix PAGE_SIZE
-> limit of /proc/$PID/cmdline") gave /proc a reader of its own.
+On Thu, 03 Dec 2026 18:18:01 -0800, Chris Down wrote:
+> get_cmdline() reads a task's arguments for audit's proctitle record,
+> Yama's ptrace reports, loadpin and the msm and etnaviv GPU hang
+> messages. Unlike /proc/pid/cmdline, which has only read anonymous
+> memory since 7f7ccc2ccc2e ("proc: do not access cmdline nor environ
+> from file-backed areas"), it still reads whatever the task has mapped
+> at arg_start. That includes a file on a FUSE filesystem whose server
+> can take as long as it likes to answer, and some of those readers are
+> other tasks, or msm's hang recovery with gpu->lock held.
 > 
-> Unfortunately this has caused some divergences over the years. For
-> example, /proc dropped FOLL_FORCE in 2016 and started passing FOLL_ANON
-> in 2018, but get_cmdline() didn't catch up to that until now. The two
-> have also come to disagree about tasks that overwrite their arguments,
-> as setproctitle() does.
-> 
-> Let's move /proc's get_mm_cmdline() to mm/util.c and have it copy to an
-> iov_iter instead of a user buffer.
-> 
-> Here is a (I hope complete?) list of get_cmdline() changes made to match
-> it up with /proc:
-> 
-> - Before it would treat a task as having used setproctitle() when the
->   last byte it read wasn't NUL, and only if the arguments were shorter
->   than the buffer. Now it looks at the last byte of the arguments, as
->   /proc does, so audit, which asks for 128 bytes, cuts a title in longer
->   arguments at NUL instead of logging the old bytes behind it. A
->   read that stops early at a file mapping is also no longer taken for a
->   title.
-> - Before it would append the environment to a title wherever the
->   environment was. Now it only reads on if the environment starts where
->   the arguments end.
-> - Before it would leave the NUL out of the length it returned for a
->   title. Now it counts the NUL, as it always has for ordinary arguments.
->   Both of its callers trim trailing NULs.
+> [...]
 
-There are a bunch of other changes here, and before applying I'd want more review.
+Applied, thanks!
 
-I'll apply 1+2 for now.
+tree: mm/core.git
+branch: core-7.5.misc
+
+Applied patches will appear soon in mm-next, followed by linux-next.
+
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[1/3] mm/util: don't let get_cmdline() stall on file-backed arguments
+      https://git.kernel.org/mm/core/c/5a9be3fc
+[2/3] mm/util: drop FOLL_FORCE from get_cmdline()
+      https://git.kernel.org/mm/core/c/6b0b00cd
 
 -- 
 Cheers,
 
 David
+
 
