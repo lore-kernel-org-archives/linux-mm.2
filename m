@@ -1,166 +1,120 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DDFF606A339
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 12:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8034D606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 12:50:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rB7jkB7c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxhINCM4
 Received: by kanga.kvack.org (Postfix)
-	id 413E86B05B3; Mon,  7 Dec 2026 07:35:03 -0500 (EST)
+	id 8A10C6B00EF; Mon,  7 Dec 2026 07:50:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3C3A66B05B4; Mon,  7 Dec 2026 07:35:03 -0500 (EST)
+	id 8522F6B05B0; Mon,  7 Dec 2026 07:50:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2B50C6B05B5; Mon,  7 Dec 2026 07:35:03 -0500 (EST)
+	id 7687C6B05B1; Mon,  7 Dec 2026 07:50:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BC4406B05B3
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:35:02 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 54A418095D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:35:02 +0000 (UTC)
-X-FDA: 85517131644.10.456293D
-Received: from mta0.migadu.com (out-87.mta0.migadu.com [91.218.175.87])
-	by imf02.hostedemail.com (Postfix) with ESMTP id A4EC480007
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:34:58 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=rB7jkB7c;
-	spf=pass (imf02.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.87 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 520656B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 07:50:22 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D5FA21A08CC
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:50:21 +0000 (UTC)
+X-FDA: 85517170242.15.D5B582E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 2660B4000E
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:50:19 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TxhINCM4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796646900;
-	b=h8CI6eq/8UgFRJb+IGaKb6L2YUqZeE79XH/UumX1elxg6n7qbqovhuJangXJr/m98LvNHe
-	CSJxUUNaPL+t85InBZ3VkoUbFZQwLjbaBkW7CZBWcG2h5TrfbDCaCUxL7uZS0+HBHJbH3O
-	uXlr461dqjmIJt6xgrjnRHH6NQ3+Lho=
+	t=1796647820;
+	b=Ns38iyt8n3jlFWDUiDWTinxhAAecVyCxTolY48TcAvAg5XnUiKV3j2oCwwxMXtQMiPTzak
+	Fzcv2IqevNfdIETFLwZkDOWrvBEPBzsAoPgCAtv0gefkBydE4wQGongjIor/hiu+Wtflga
+	mERM2mHOjxb3U0DOLgbNwYJa3kmLYkg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796646900;
+	s=arc-20220608; t=1796647820;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=b6VYIE6Ec/NkRiBxnz9tbZhgZWGFmdrjRbU0cvy5Yh8=;
-	b=r5A5uYHBaoLO9vSPh4duloxduXNH7UF39Sg2sGCRanQ0f+DArbwkk6psDSeuBYkIxgpJPJ
-	/q5VrKU4X3bcuXtCe8RpiBmSlrHr0xrMK+pLIS6Ihq1UxwPe+AW0dC5zwIrK+J1lWFORrU
-	JhGfFPkp2Np2wQQh8OAjfmxFxo9AtKg=
+	bh=HyiGca2yc9/wW0/jZsz9VBO2DSd0Q+REmDbWG6oB57s=;
+	b=N0rI5c80Ih95vM6hBzBPsr14IDJFbLBkP6l0soDnFQ4f/uVU3nn3l9RpynXngXcizwK6cT
+	jh0HEL08M4phNS9ohzGeUSxf4j321uXPQGf2S7evSjBnQxttpz8Zb8fzKCMG1LwHWitX9n
+	tRm6MvvNmKJuaunp3KF9rhVCVARoMuQ=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=rB7jkB7c;
-	spf=pass (imf02.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.87 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=flG3tzq2twon4uYdnBd1gZlJfU5IiV9TiSuvexKRxaI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796646897; v=1; x=1797251697;
- b=rB7jkB7cuNFz7fBj5ewoAsT7oKsCstCVhIQlijBu0nVUFyuW9JJEovGTquJHqkbiCP7ujT5x
- g9LyHnsNh/rgKX0uNSYveCvXXWWNxpeVSV50QfRgtpPeXFrvIdfHAlbFlu60BNLOTgljsD7Tj2q
- BDKi4hvXAuGtLLde/JLdCvn8=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id c1f4ba4a76de243a;
-	Mon, 07 Dec 2026 12:34:56 +0000
-X-Mizu-Trace-ID: c1f4ba4a76de243a
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: david@kernel.org
-Cc: Felix.Kuehling@amd.com,
-	James.Bottomley@HansenPartnership.com,
-	airlied@redhat.com,
-	akpm@linux-foundation.org,
-	alex.sierra@amd.com,
-	alex@shazbot.org,
-	apopple@nvidia.com,
-	ast@kernel.org,
-	axelrasmussen@google.com,
-	balbirs@nvidia.com,
-	baohua@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	baoquan.he@linux.dev,
-	bigeasy@linutronix.de,
-	byungchul@sk.com,
-	chengming.zhou@linux.dev,
-	cl@gentwo.org,
-	clrkwllms@kernel.org,
-	dave.jiang@intel.com,
-	dave@stgolabs.net,
-	dev.jain@arm.com,
-	djbw@kernel.org,
-	gorcunov@gmail.com,
-	gourry@gourry.net,
-	hagen@jauu.net,
-	hao.li@linux.dev,
-	harry@kernel.org,
-	hughd@google.com,
-	jack@suse.cz,
-	jannh@google.com,
-	jgg@ziepe.ca,
-	jhubbard@nvidia.com,
-	joshua.hahnjy@gmail.com,
-	kas@kernel.org,
-	kasong@tencent.com,
-	kraxel@redhat.com,
-	lance.yang@linux.dev,
-	liam@infradead.org,
-	linmiaohe@huawei.com,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-rt-devel@lists.linux.dev,
-	ljs@kernel.org,
-	manfred@colorfullife.com,
-	mason@kernel.org,
-	matthew.brost@intel.com,
-	mgorman@suse.de,
-	mhocko@suse.com,
-	muchun.song@linux.dev,
-	nico.pache@linux.dev,
-	osalvador@suse.de,
-	peterx@redhat.com,
-	qi.zheng@linux.dev,
-	rakie.kim@sk.com,
-	riel@surriel.com,
-	rientjes@google.com,
-	roman.gushchin@linux.dev,
-	rostedt@goodmis.org,
-	rppt@kernel.org,
-	ryan.roberts@arm.com,
-	sashiko-reviews@lists.linux.dev,
-	shakeel.butt@linux.dev,
-	shivankg@amd.com,
-	shy828301@gmail.com,
-	sj@kernel.org,
-	song@kernel.org,
-	stevensd@chromium.org,
-	surenb@google.com,
-	usama.arif@linux.dev,
-	vbabka@kernel.org,
-	vivek.kasireddy@intel.com,
-	wangkefeng.wang@huawei.com,
-	weixugc@google.com,
-	willy@infradead.org,
-	xu.xin@linux.dev,
-	ying.huang@linux.alibaba.com,
-	yuanchu@google.com,
-	ziy@nvidia.com,
-	zokeefe@google.com
-Subject: Re: [PATCH v2 27/31] mm/ksm: don't convert a shared anon folio into a KSM folio
-Date: Mon,  7 Dec 2026 20:34:26 +0800
-Message-Id: <20261207123426.258433-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <91e3ff73-653b-4485-b007-ac1ae92afab6@kernel.org>
-References: <91e3ff73-653b-4485-b007-ac1ae92afab6@kernel.org>
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TxhINCM4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 181E9412A9;
+	Mon,  7 Dec 2026 12:50:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68E81F00A21;
+	Mon,  7 Dec 2026 12:50:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647819;
+	bh=HyiGca2yc9/wW0/jZsz9VBO2DSd0Q+REmDbWG6oB57s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TxhINCM4Lp5R9fjhvwBscrH2Ipx6cpsyRqfwTsWhP/VYEISGKKGZ5WwSWOpL+0trQ
+	 AmicyryTZCu/SEx3YlJeRcKmTTsm4TOET7MKcUb0USos5O9oR1ABAfJSn9EkCd+Pf0
+	 wM9P9z6qzQb5FPT/q7VjhWH0llnogNKkmY+M8QcFkk5STfSBL+vc8Hh/O7W42E07NH
+	 dK94AVkW4hPIthXHo5dG4oVVAV/kaChmSpsb5tx4dIcYVBu/amh0kK6/BdF6SwrT5I
+	 NhIWzTA3foIbonWTfrrlpxrE8k2eUdUdKH4X988Vx4BSpfaujpYhM10d8z5kFKFHko
+	 uYPh8TcGNY0kw==
+Date: Mon, 7 Dec 2026 14:50:03 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 34/54] LoongArch: stop pretending LoongArch
+ supports set_direct_map APIs
+Message-ID: <axare3cN4vYu_p-a@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
+ <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: A4EC480007
+In-Reply-To: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
+X-Stat-Signature: 5wzf544qzqzhhury4dw5i59hsyo773hn
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: 4hkrrkh9k54bnq9ar7uquixpm3f45kdr
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796646898-689942
-X-HE-Meta: U2FsdGVkX1/uMrvFynY0wdCHL5jDb+lLIQPHzLNTnWAHd1RlmtwfrDM6yHkFRCoCxIPC0QmUxaEqbp0NOem/pwopfQabcUVvNnSrvARUl3RIfNngDjYmHEVoPqwOqMi2aOqyG6Y9un22jMeky7oIyqkniVNElLCjfnaXq9ofLl4l5dHad9UD0XGZ9JA2m9Nk4QQ4Nn+cJikv94F9aqN0x1+SkbDUjKnJS2AYy95/50oq9B0v+Uow85U2jX5QWhuv3LL+p8S0MFrs91AvowlHlvYO/VVB8YuqvkwxhPPNBuiCNBAqUU0xPqnoYxljXgLj9ZmdB8L1paAWUVx6Y+OOvlGr4ofjCLf43klkL5O6jv2Eih/z/qb/mCf6e+oFraTz+JBFCCGz3iYCS8yBHIwXi0dCRwXm6hJ8U2/Z7oWQAtjGLBxzgy8xu5nt5zfauUEyqpXtP9u5JptfkOmY1R3P206z0285bisjJUrzx5VBizh3M9R/sqOcov5Q7JogtaTjZpKd8FPTBMpfWB0hRFjZfB4RC3kqW8uzgoy6l3hXdwlnT7ejIdZmqmS86cSZhaBy0Poukkmr2SAdHn4xunRas3QehVvQs64GiJHxB0TYnzZfdCEMlEi2Acno15HggN8OCv75rOfHQJmMtpdJ5dcJacKP6HMMmmc0xcnZLuMO06wrm5SQv5MwsdK/zXdM4Y7kEr3KFVJL+z+2C+5HnrbwfcwZHk1t4jFbnXR0hTaEJ7WQyG3GAUj4GTt/d+zDzftubpH2SoOumPne/gwjr9eT+FW0tzQ22CSrR1dcTyMbPcT5QxiTaa6Bee5em8hCLd4Uj5myVEgiqhscxxijbbpuiLqPuOaFUfd148SRKw2WQQBN4fylgFoUZY9yalRD6upPasSGU9i4SK087GeWHkEarqhycLV89nfLHbge4M+oZhye4NismgjILfSZyPn+okrRS1MbywTGYRmWIYFObWO
- rhthjOP/
- aI2QLfzHGV+vKDn7FDVkkJf2DMoGpSUw8RaFB5DrZPefY5lyOcEZAa+5BkZGrPUceVnapRsoCi7zcCOeWmYKLGRpogYKdTAKiopncNai/AMBUP1d2m/akVOQ51itOmLOTeUuadm/CveSy/KDyp1tB3rrgE0AticPovI17wXTKZyz/VpywEd29Te8M8+40DZZMqLoL78CKaZmfLSD7ou3CUv8yWTMTc1ooQBx1sZ0La4YJcdgF8M3to1UxrJLHmlggLianl27l9RkyVfWpspknwmXMhDHbLu8JBDPjTKrmNUvdeIqmwPEckKZj4MqmnttCKryZxwPs0DIwphUeSLyoWtAtwcG7h5DHP1gHmTp3MQQZtNCNMLgep19/UhYaBPFVnw9LNCgU6DXX/7ubvjZLDU4KCvP/+wPOXbgIbMP7JKeFAnw/z02x8Lnx3nGxrCQGgU8A+6k2CMeMx9VXNEfWHWb5JKs56UFnw1j1PBAi5Iay0W6i2m2793U5LNGvSokveeMt
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 2660B4000E
+X-HE-Tag: 1796647819-158326
+X-HE-Meta: U2FsdGVkX1+n44SyZzHyiZCZ8TVEitJS5/X0jU2GNI1oxSmqF9lse5E2ne1qoCl09bX7yze9z2ziO38m6fHp4wKwHA93ssCkFhwHzOYhiIp/WhhP0VXjEyE1z9omCZ2MUisswcnwGsv+qoNx3TCjpizW6jQtLz41aBQynbKe8lUkkKLvX/SZ2WoXBWH8yG958xxchoSuATEVZZx1P3AnFUOILxiJYDS8tMAcrGlJYKwc5+bM9e4FFUv7X5BD9bw73JOjq0sfvNKs41xdQafy2yL2OBlcrfzfNZ6e3i3M+1lPxzKSvdkEMLa33dYFfBz7uj1wpjibr4q1oxoufdBiYjDQ0E02stlcwpJfKxVavNlXWg+ZZjzi5h68T6RzjPFQt8pFpBtQ8kNY+9d3tntcLWymiPcNjtUZN6qzw2/3A7MFvvj2JVNWd+J+Rc8SWGfhmdnG1RiaWSEmYtxyVMnQ4y1EGdY22K0Eg28yaeNP+pou6HVptvNwQvYqFp2vS0SMA8DhkA1N/kChvk51Au/NCYkvhtBdc01UFIFPHUo0L7TshGaEVYxoh9KtRUKjgwHzddoUj9ji7NJwUHRMMqaOoBTStbHOkt2MPksF2QFkt3UwAgjfcscbuXlOik20fwzR/zqnnYyxAWyAAkYEmbsg5o2UvSVa7zGlmByxuQV8K+VOAC4PUTJyb5ctnd038v7ZYlfeZJt/C0TKajBNYdR2cOjfDh1efx9JgwQ2krs2XBj2Fm2EmEb2Lo+QnF7J663dv2/dFs/lXBj27hjyhDY8a+DiXqGTygxctqXG640v63mbzDDGmwsMgFnGZeOdGaEf1Krrr/ys4kCK1CLyoE9XvRB5EavpubJmUCMWQxNq8Bwb5AZvuYQ5W1iakQi+AtFWliWBfgUzJNIKafW8IlxggNmog17O+yz6fTfF0Y8HElL7YP3jdntWHn/oB78Dtf1s0zGQ3lcazEfhx85lyH8
+ 4GpdXNgB
+ ISTJwCOil6ZiMvYWWUOMIYsKETjPULzrtvuch6VW7LScXijVB3ScnI5lWoFB8jdZnNDA6ss+ZEOPfxXzjLZuoX8Rz0xPdI7f7e6cVruHng7KrBr80RzeW2imrd78X+VS19nvmjiSH4PUSaPBemUo/eIEdb5T2dYfX0ylNISHTzr903n1eFO5/9s7mB5AGi/9KZ1DlRrHr9yZH1s7YwIHwlfLW+rvLVVr6y7P1ScpAUrrA/nrVrmGgi2XfcJUOwmRviwMbJYPw3PBOJA9939DKhkA08XOb91TwWuJa9hklBZysnKAVxE5NvKqHK5pDfH+O3iXvJITSh5P4ZQ4u6bqfSPSC4horBVUsyZRWOxnMzQS3ElEXGWbHZ2pUwZnfNzcasCPZ5wOvtV7mfVrfo4nl50jF/ej3YVc9nrhtpcca+hd+UiYtlzpMuyj8T0U+z/esXsUKgoOjHriF3AKjYiiDRBCJkAVnZrBimdJNcyZvdo+wtXIQzGg7/Fq75AFCSjL+TTsy0WAZ944bQLiDaHnQTtpraImuq3cprAe1CTgaCDwTFE7ozHks6ehOhQ93hIlBtPlsdZU26Ni6ro8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -169,99 +123,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> >> @@ -2359,8 +2384,19 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
-> >>  		struct folio *tree_folio;
-> >>  		bool split;
-> >>  
-> >> +		/*
-> >> +		 * Try merging in both directions: if one folio is shared but
-> >> +		 * the other isn't, one direction will work. Merging will fail
-> >> +		 * if both folios are shared.
-> >> +		 */
-> >>  		kfolio = try_to_merge_two_pages(rmap_item, page,
-> >>  						tree_rmap_item, tree_page);
-> >> +		if (kfolio == ERR_PTR(-EBUSY))
-> >> +			kfolio = try_to_merge_two_pages(tree_rmap_item, tree_page,
-> >> +							rmap_item, page);
-> >> +		if (IS_ERR(kfolio))
-> >> +			kfolio = NULL;
-> >> +
-> >>  		/* We might have split the folio. */
-> >>  		folio = page_folio(page);
-> >>  		tree_folio = page_folio(tree_page);
-> >> @@ -2375,7 +2411,6 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
-> >>  		 * split_huge_page should succeed.
-> >>  		 */
-> >>  		split = folio == tree_folio;
-> >> -		folio_put(tree_folio);
-> >>  		if (kfolio) {
-> >>  			/*
-> >>  			 * The pages were successfully merged: insert new
-> >> @@ -2401,7 +2436,9 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
-> >>  				break_cow(tree_rmap_item);
-> >>  				break_cow(rmap_item);
-> >>  			}
-> >> -		} else if (split) {
-> >> +		}
-> >> +		folio_put(tree_folio);
-> >> +		if (!kfolio && split) {
-> >>  			/*
-> >>  			 * We are here if we tried to merge two pages and
-> >>  			 * failed because they both belonged to the same
-> > 
-> > [Severity: Medium]
-> > Does flattening ERR_PTR(-EBUSY) to NULL cause cmp_and_merge_page() to split a
-> > shared large folio anyway?
-> > 
-> > When page and tree_page are two identical subpages of the same fork-shared
-> > large folio, try_to_merge_one_page() returns -EBUSY early to avoid locking or
-> > splitting it.  Overwriting ERR_PTR(-EBUSY) with NULL leaves split set to true
-> > (folio == tree_folio), so if (!kfolio && split) still calls split_huge_page().
-> > 
-> > That breaks up the shared THP across all processes mapping it for no
-> > deduplication gain, since the resulting order-0 folios remain shared and
-> > still return -EBUSY on later scans.
-> > 
-> > Retrying try_to_merge_two_pages() in the reverse direction is also redundant
-> > when page and tree_page belong to the same folio.
-> > 
-> > Setting split = !IS_ERR(kfolio) && folio == tree_folio before clearing the
-> > error pointer, and skipping the reverse retry when
-> > page_folio(page) == page_folio(tree_page), would avoid both.
-> 
-> We could throw in a
-> 
-> diff --git a/mm/ksm.c b/mm/ksm.c
-> index 33c270aae3285..330b06175d509 100644
-> --- a/mm/ksm.c
-> +++ b/mm/ksm.c
-> @@ -2478,7 +2478,7 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
->                         }
->                 }
->                 folio_put(tree_folio);
-> -               if (!kfolio && split) {
-> +               if (!kfolio && split && !folio_maybe_mapped_shared(folio)) {
->                         /*
->                          * We are here if we tried to merge two pages and
->                          * failed because they both belonged to the same
-> 
-> 
-> But it raises the question how to handle folios that are "maybe shared" but have some
-> unshared pages that we could merge after a split.
-> 
-> We could also drop the early folio_maybe_mapped_shared() before the split this patch adds.
-> 
-> But ... I don't think we care about COW-shared folios all that much.
+Hi Huacai,
 
-Yeah, I thinks so too.
+On Fri, Dec 04, 2026 at 02:44:16PM +0800, Huacai Chen wrote:
+> Hi, Mike,
+> 
+> On Thu, Nov 26, 2026 at 7:19 PM Mike Rapoport (Microsoft)
+> <rppt@kernel.org> wrote:
+> >
+> > LoongArch selects ARCH_HAS_SET_DIRECT_MAP and implements set_direct_map*()
+> > APIs to allow coexistence of hibernation with KFENCE, see
+> > commit f04de6d8f252 ("LoongArch: Add ARCH_HAS_SET_DIRECT_MAP support").
+> >
+> > However, LoongArch does not have page tables for its direct map to begin
+> > with. It maps the physical memory with a hardware window, so there is no
+> > way to change the permissions of an individual page there.
+> >
+> > Protection of KFENCE pages is handled outside the direct map: they are
+> > mapped in the dedicated address space area and their virtual address is
+> > explicitly set with set_page_address() to keep page_address() working for
+> > those pages.
+> >
+> > Selecting ARCH_HAS_SET_DIRECT_MAP enables secretmem on LoongArch, although
+> > without the actual ability to modify the direct map, secretmem becomes a
+> > limited memfd and does not provide the security it promises.
+> >
+> > After the rework of the temporary mappings in the hibernation code [1],
+> > there is no need for LoongArch to pretend it supports direct map
+> > operations.
+> >
+> > Remove the set_direct_map*() implementation and stop enabling
+> > ARCH_HAS_SET_DIRECT_MAP.
+> I want to keep it.
+> 
+> Yes, for now LoongArch does not have page tables for its direct map.
+> The major reason is PALEN and VALEN are both 48, which means the
+> virtual address space cannot cover all physical memory in its direct
+> map and have a vmalloc space at the same time (unless enable HIGHMEM
+> for 64bit, but that is a disaster).
 
-Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
+Nobody is going to enable HIGHMEM for 64 bit. Even 32-bit support is
+gradually being phased out.
+ 
+> Things will change, new generations of our processor will support VA52
+> or VA56, then we can move the direct map to the page table mapped
+> area.
+> 
+> Current set_direct_map_* API needn't change, in future the direct map
+> will be above vm_map_base.
 
-> 
-> So I'll just fold the above check in when applying.
-> 
-> -- 
-> Cheers,
-> 
-> David
+Yeah, with the direct map above vm_map_base  it makes sense :)
+
+I'm going to drop this patch from the next version of conversion of
+loongarch to the generic core.
+
+> Huacai
+
+-- 
+Sincerely yours,
+Mike.
 
