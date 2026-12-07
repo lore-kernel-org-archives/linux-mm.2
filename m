@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF55A606A687
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 13:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C86F6606A326
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 13:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpIVWN5l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNmv78ZK
 Received: by kanga.kvack.org (Postfix)
-	id BDA136B05CA; Mon,  7 Dec 2026 08:42:09 -0500 (EST)
+	id D18836B05B9; Mon,  7 Dec 2026 08:45:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BB0FE6B05CB; Mon,  7 Dec 2026 08:42:09 -0500 (EST)
+	id CCA776B05BA; Mon,  7 Dec 2026 08:45:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AEDFA6B05CC; Mon,  7 Dec 2026 08:42:09 -0500 (EST)
+	id BDF3F6B05C1; Mon,  7 Dec 2026 08:45:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 906716B05CA
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:42:09 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 359D1A868D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:42:09 +0000 (UTC)
-X-FDA: 85517300778.19.36E9C51
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 9583DC0017
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:42:07 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WpIVWN5l;
-	spf=pass (imf10.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 60BE16B05B9
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:45:09 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id DF515120983
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:45:08 +0000 (UTC)
+X-FDA: 85517308296.08.4AD66BF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 58563180015
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:45:07 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NNmv78ZK;
+	spf=pass (imf06.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796650927;
-	b=RzU72qYoe/SklfJ6cvKeNW9dJpTV3HswqsFaTxMWee/o7oKeL4Qe5oirCUdITU54aFt+yC
-	xUeGZWuABRA6X6c5uZdCQn0jgQEOa3CrsZRnc8+LXJIKNG60Ltqpk5WzuDDIfBom91mN3r
-	NJqALvELrOuTgIOFxliJPrAlBNLhc2Q=
+	t=1796651107;
+	b=hQFR4zcrV4qah/AuTCkFDOeJoGpn8Hnxpiwq0Dm6JSJ5VrmlnAoqZzlYD/pMy8dsGQ8ZPi
+	zAPIHT5UFTvDqU27BA5ByPb7m2vYmaBb4lhIUJZ0A8NRijGqk69ilAP5b53pF45EWLzm9/
+	fbZEgGStUSjZBTf5ESyhFZV0lxBZO+s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796650927;
+	s=arc-20220608; t=1796651107;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=abVnnc8x0R33L8i9T4GQnPfM28H00Rk7wD7/AB++dwQ=;
-	b=QXIvp+VJfrCXH6kvViSD/Vpe9mrmlGxB3H7bPufAWm+LAuENPmJvxl/uKAqGc188YdcNR3
-	FmGiGViMcAniU0LRF3MwoPPQHkeNANA2AHidz2/WmP71MwRW/+BjLYEDcOh9HpQNoJnSll
-	Afu7pN/pKpk0YLYBPjoyl/QY3UcP7bY=
+	bh=7Wp2jb+8gruoF0hKN407lDz3KxRzoZDwi+CITSfPCBM=;
+	b=FPctde8O3u9GKSC8c996xNmlTyfeLukqKWG3apD3TacmBkO8ZKAL0O8GWXy1nNq+8bBoX4
+	y0JaxZzgu5r7yvCalCvbmIZaDwzdMAyQ7Xb6QMxSjDBDSrnqaN58NW0HVIcNAAD101Ll7p
+	5oIi6Bv7r0dmWpymOnnF9BZDPGzfbig=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WpIVWN5l;
-	spf=pass (imf10.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NNmv78ZK;
+	spf=pass (imf06.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B956B409B2;
-	Mon,  7 Dec 2026 13:42:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259901F00A07;
-	Mon,  7 Dec 2026 13:42:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D80FD62152;
+	Mon,  7 Dec 2026 13:45:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F641F00A12;
+	Mon,  7 Dec 2026 13:45:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650926;
-	bh=abVnnc8x0R33L8i9T4GQnPfM28H00Rk7wD7/AB++dwQ=;
+	s=k20260515; t=1796651106;
+	bh=7Wp2jb+8gruoF0hKN407lDz3KxRzoZDwi+CITSfPCBM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WpIVWN5lBmaxgHuSwjGDck2gikqQJ8X19MkqigF3533trAz8DEndIHMxF8C2DH2QR
-	 VY2MaCezSqChxFTm0HNBQUEmUuRjmTCtKsUZYVfXxsXRJW6TWRpc7MGmPLAhOngrUN
-	 Rg5iD+8vdl2SqboHSDBi7iTTSjYIIcD5+Xg5oixyuY0ZH35EQp3qqonNQvEblIbKYX
-	 7WU5++XVK11brStJfViGXb0QtiJKHcfAy3GiLJTNFSzeIsONRoPcnhoW8/EwGhn1nI
-	 +dFP+12Mq2/364Pjn2YqOFMz4Z96PFX8nJtpsJEYNYJbNyxSLW5K1YUw2J4PKcdppf
-	 dMnQWs/HEU02w==
-Date: Mon, 7 Dec 2026 13:41:59 +0000
+	b=NNmv78ZKfG+++M+gOLYawiaTkwoO7Jkj4CyYPSHjIJbWYjqqUOCruF6qXhC98DD5b
+	 PI3pb4x0+AfB5/GTTrm5oaVbFG63OjBXF5Rvel6a0q0Lo4zsg2fiwOsopiaZIX4eB+
+	 1OLEntO4W9PeyFum305ItorHawzps498/bWxXl+49b79uQL0JBtxpfYSIwuahLrs3g
+	 cDI0Lbav2qeLaCiLeoR6xldvYx0V2Y+13kWtjsRyM30a43bdJbN6COMmZ4W9jrLMHI
+	 3rKkURR8q6+sBOqeF5+Q9s4GG4R8cgzhHWMQtAcQdVPMlNCtKoahxZYPXPICdBFt9/
+	 ws9cXiYTduVNQ==
+Date: Mon, 7 Dec 2026 13:44:59 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Hang Zhengyang <hang.zhengyang1010@gmail.com>, 
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
 	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
 	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
 	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, 
@@ -73,27 +73,25 @@ Cc: Hang Zhengyang <hang.zhengyang1010@gmail.com>,
 	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH] mm/mincore: check each page's own swap slot in a large
  shmem entry
-Message-ID: <axa3WDXLyaHJEngw@gremlin>
+Message-ID: <axa36Dv1duMN1rOH@gremlin>
 References: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
- <20261206202147.45452ba4fe03ab0cd5464718@linux-foundation.org>
- <axa2X6pE4bNgAqWk@gremlin>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axa2X6pE4bNgAqWk@gremlin>
-X-Stat-Signature: 3qcdcksirghrcr5so6ty34rjjky1hhgi
+In-Reply-To: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 58563180015
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9583DC0017
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: ebzdm6tje4aur3ajykxemqk3wc8zpxfb
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796650927-815869
-X-HE-Meta: U2FsdGVkX1/5dWI9F1dTwvEM5DcYoo0M2S73PEsHfU+txxvKtkaoVI4ne/hf0U3fWxVLKp37N6ZqPvpi1wKjiNLwwq0d1OfTDWZosL5VtLnzQw15Mn6wyGMrkYk8ctBiF7XQ3kIA/U5PdTx/YvMe5vDlvYnYiZPgRR41dmEkUnjEZ3NEzJO4c/7HEU8gvA+10gBeK4TzbQ9rAIp14rj7V77TKQJTdLNWIwuSe9/BYmtwWPCjs7hTB5TG6/myCgUQ25XELJ0JnOgxFd1K+GxvqHd1AeDROJo7XRKuVNj4b3GaOCdcQMSVumKMFExA7GmQouP4Vx2B756Gp+Z3yTsG2oJDOkzZ3ewajk9gJwyqHvyGbIji9Az/jgnBMKVnLQDTVRilaX4s0KV6nRXT2KRzGR7IdFrADPHRJHxZ9q4bh+5QteLXpj59MPdlqVwPp3Lk4SaEm/JAupE8u7Ux2WApi+uCACGJpsLQJ/T3Hz+/4J4zHpmsnGAesnsAZPbocthQQ5dFJ7UzdOOTEtbt5ghXxw8CG0Ak0res3eaXNaHViTfFZTvcInhPi3Q5RKK1FEGIdROcx3R43g97fNmfzWGdwpel2zaNnPtkIYe9tCefuUyg2CH/phiX2re78aml/iFC3NSTZiRsGw9xFZnDfd6YK4+CeSI9oQSqQ+nK1q0tUEA5qsgZEOnfqp2hSlJ5KpGEzjAgzqgKH5NE8eMDTQ1QI2OmJsU0DzYilEztCaCYK4Vk9Bdkj0IACErmtqrE0pE1TgvuGF5axQO7iK/q9t00BFIG6YacsiCuLb1xGRjr8KjS4yMf7JygyfnUdIPKS4Gc5aUtZ/26TAmPr31rRTbw8ZygwSUtiKhq9qPwcfEdJ3JFO8BTp2rWbhB7Ukm1cMunn2OQyTEtlRSyE+UChAyWQcU2OOwMPAAfSU9IFcgMNSmx4wUAKgLhJM6td0vBDsrntqtSXuVgKzIBtgFqN+9
- 00MjapPo
- 6yRVBSSARMoSDZunHUr7SXETFdePSuK4jNeGXZnODkGH5yY75sEWdZIyf1lDSNzfA9Xnv8byKZBaS4vEI6Z6rtMt7l3GjAuPafsvghW3bDH7snbfUixn1Yblfg8q2bCy6+8eoIbL4LlntzgKjnk4jik2unS7jKWI12kmgroC2pT30S/5N2ai87oZ+cuZrjNcDi3J8UXSrelgh5itpaBD/E13vdTRnGRffPQP5GZKIQTXuUqvO93KCJqP1UC3AdVDll87EfIS4n2vpPP4lkcwmcWABnkK8tHkSHD7anD85Axy9Nq9LLR0ZlGYK60HrWYQfz8MorWLvxEKPHAwAVbvaVDwnan42gNXAmtkfnoiEUtxchOVqyFvc7Ggdzk8p/4IbSoUWDMoC2JvjlY5964UXvVX9B2n68KPcqx/ePnYZm5hB0gTFKhU5KtZzsoqAaYW/oEMSAI46pybcY++kwGXdVwI/PHdmJgytZA+TFYOcF3g1mhcnLKu8MFfPyaSMIDXN4Eu23GlhCk8yJJOWVkg0yTF/azxkFVxje2amzGlFQVfi4t/8m2Cwouq+0w==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796651107-507798
+X-HE-Meta: U2FsdGVkX19RR0vXOMDjNSwwCpA6iDqTaG5wFjJB9XZgNM3VsAFR1T2uNaXBo0yhicfsiJZqcUlR9GAAog08cZaogywonhVmbrwH5edzhoBzf3qHibWZknuhE8/TotnwSIQWjDh1wuFJKWD92LT7dfKav9jBla1IKcsCXhMMbcvXmQhIu4S+hvA8TScCXZW1/E7sbd5rC4Xwz5/NsZbBeU3I08tkzqfKvtfO9ymjqDkgKs8cn+7Ne8O3P24OMudFO4BLWC+Ovk6Asd1kIvmuTVLv7p3E+7onzxBf1QKCs/MiVcxcQgEk52ZhCZCARCMEffzEHqctrLrWsKfJYAKRVvlH8S/a4jTt3slTrrJAx576oAmBdcO/je10/xyrf0a1rpvCnRDGO43B1ukKgBXir5e6njahkncP4neCn/P979QIDwOMKIexLGjNCEtE4PkQfRup4+y0DOSHph3S3fVSGEN1xyzsNG6Wx8F/SlndhfmpUqWm5vuEHOkPGn1dUwVc3F4++Q5w8WOR85q4BooICQ1aczBro/bHUStSwOG8eAKfRi/6IJHjIDvqh9bg7LvRRwRNmM3v8WQotC4670VZULieorK+HhZXw+TIMND6GnUqbvEPNsOcqWpr4kKWgYKsFMQL65HK766vc1tQOI91ijgj169nUN2vZZ5ZMLsofx2Z11Cx//TLmrKD34macNjJ7C7RTl9BqXtb3iv2SkuOHG78IUOCAlRt8Z7Fy8Df8yqljb2ETYbCxIvtrvCgeIORwX7MjBvdRVDjKsVLv/b+PJC95ZdwslKVwJz0wpZKcA/Az32BQOFRtRCYCQjJXR83leMTt69AY0IAt0SRJWsg8tXa2JKUi+6yWjUrhfzQLFAP54gavJVbXucygdkJvNd8emN0l78cD/sIBEyr+BkqSOhJO2/OIsNBSK/YT0h0cPBkqo+hPeokfvrg5tRfdw/bXU4F/+UYrHN1WLCXgo4
+ X1e4Rrhe
+ vLXjGALJc9zpmFaTrG09UmOltHPUjsVEZFv4aEDla/NaF+HTlu+qrbH1ca6l3jjBFZqCFZ3D23QfTOmg71CSGCs8t4q5NU9I+7tObUp/niU2mkXM+3PQDW7Z32Q0JPai5ypit6pe35fu3vuMNn/2V33e4wYeu++88EpH8w1chYWyoE6au87gS1XU5b1Ost3NQBDeSIOtIzQHLpZkVL0gMJEkXPVzPOUTipvI4SvswYsID/Zs3nF5/DRXjDx7COEqdwE5ZlDFm6rimmZAbv6gNZlhlcb6CWTJzs4newrTNJQ0KM+V6sF+A3QEFoo9m4bH8b71jkeIK1xbp7+t8dP1xcFPvHwVWCi8w/Qm0AOt52tunPG2bUiQ3gjE8+X+HpxpYweEyDD+dh72MdwBtoNGFXO2bX6y9taLOpjKTErQxLJAgl7tZ+GqLO8KfkuO2lAc2WEB+gfSjgnFXVgar5CmZyeDWZAmeXxR3AlN5ynv/FEWGk8xwoaFs0GumQOYJsMBFHmP/3L8F0a6rkKslg48t+hKrc2h6W3GeOofhe3MLSUfr/akmyDNzyWmMk718slcq+4E4bIpaHtzZMfajjpLW3oGDZwCgeraQ2NTW
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,34 +100,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 01:37:24PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Sun, Dec 06, 2026 at 08:21:47PM -0800, Andrew Morton wrote:
-> > Your fix lgtm, thanks.  I prepared and tested a 4-patch series:
-> >
-> > 1: add selftesting for 2
-> > 2: add selftesting for 4
-> > 3: your fix
-> > 4: fix MADV_WILLNEED
-> >
-> > I like the selftest to precede the fix to make the fix more easily
-> > demonstrable.  This does create a tiny bisection hole but nobody will
-> > care.
-> >
-> > The MADV_WILLNEED fix is somewhat partial - it brings in the memory as
-> > order-0 folios, which is current behavior.  A later optimization could
-> > make MADV_WILLNEED use larger folios.
-> >
-> > I'll send those out now - please review.
+On Sun, Dec 06, 2026 at 04:21:54AM +0000, Hang Zhengyang wrote:
+> When a large shmem folio is swapped out, the page cache holds one
+> multi-index swap entry with the swap slot of the first index.
+> mincore_page() gets this entry for every index the entry covers and
+> looks up that first slot in the swap cache, so every page of the entry
+> gets the answer for the first page.
 >
-> I don't see anything? :P I guess got delayed?
+> The swap cache can hold some slots of a large entry but not others.
+> MADV_WILLNEED on shmem reads in only the first slot of a large entry:
+> once a 2M tmpfs huge folio has been swapped out and has left the swap
+> cache, MADV_WILLNEED on its range makes mincore() report all 512 pages
+> resident, but touching page 255 or page 510 still takes a major fault.
+>
+> Add the page's offset in the entry to the swap slot, as
+> shmem_swapin_folio() does, after checking that the entry is still
+> there.
+>
+> Found, fixed and tested by Claude Code, I handled the review process.
 
-Actually could you hold off on that.
+Thanks for acking that. But...
 
-The submitter has flooded the mailing list across multiple subsystems, and I
-don't want somebody who does that doing backports for something I (it turns out
-:P) maintain.
+>
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 
-I'll take over the fix.
+...You are flooding the kernel with patches, 11 series across 4
+subsystems over 23 hrs:
+
+https://lore.kernel.org/all/?q=f%3Ahang.zhengyang1010%40gmail.com
+
+Don't do this thanks.
+
+I'll take over the patch.
+
+Will give Reported-by/Closes credit.
 
 --
 Cheers, Lorenzo
