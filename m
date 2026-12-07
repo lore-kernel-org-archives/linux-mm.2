@@ -1,90 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D186F606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 09:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D020606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 09:42:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8m9j2fx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1yfBq1X
 Received: by kanga.kvack.org (Postfix)
-	id D85556B05B0; Mon,  7 Dec 2026 04:36:57 -0500 (EST)
+	id C0ACF6B05B1; Mon,  7 Dec 2026 04:42:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D5D6A6B05B2; Mon,  7 Dec 2026 04:36:57 -0500 (EST)
+	id BE2416B05B3; Mon,  7 Dec 2026 04:42:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C737E6B05B5; Mon,  7 Dec 2026 04:36:57 -0500 (EST)
+	id AD2556B05B4; Mon,  7 Dec 2026 04:42:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 940686B05B0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:36:57 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 177AB1A088D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:36:57 +0000 (UTC)
-X-FDA: 85516682874.12.8CF1B6A
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7ED3D6B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:42:02 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D097BA8639
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:42:01 +0000 (UTC)
+X-FDA: 85516695642.18.4BD5BA0
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 5DAB14000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:36:55 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b8m9j2fx;
+	by imf24.hostedemail.com (Postfix) with ESMTP id 1B847180003
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:41:59 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S1yfBq1X;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796636215;
-	b=mFeND3m9/v9LqFHHdOFT945G5A/hX/3T8SU2PtL7abyDhUCL4Bb2C0IPksHbnPkeX+fDJG
-	GyD+3BzW784z78wni8yoR90RA8Fmne6BbUprTjKHO54W07HMh/q0CIc6ShiPyYytrif+/S
-	gyoctVPrmRTxgjYOET/c6mAsBbUpLiM=
+	t=1796636520;
+	b=ndeO1HmlZrWXZ56c+LyB8vZYcmu9tia7Xu3wpa+UF+ov/iWvS4WMsypaYWvO7xAe8rWe8o
+	NqOGe7zzLizPAarrfL1rYLg1ExotjehAOC54DQo2Lz0+Mh8YzSorOoRk4B6QkBVC3PVil+
+	onI00xuUdBHQGTTNgK9L0GEcFCP1uIc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796636215;
+	s=arc-20220608; t=1796636520;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=m/S8us4seGuL8s0vvOpr02sS992nWfNLwWbICgtXqtc=;
-	b=FHTiFSTPwe1rLCsAgrXFQAKFiisx59L0NcKtdh04rh+7WnbPF+NJnIW8qfaxoko0e4Nxr7
-	5LA5V4cnXAYKphoF3HSNyGO87rULaiIwQmv9lEhmtDtIKGs01V/vR96xhfGbWLUC/bxJzz
-	ot/WqOa98UTWm9hLTAzoFKjRcnv2qxE=
+	bh=ae9YSLfDaEz2XUvnn/f+zuCEJb/IlcSa8KAdAak51mo=;
+	b=w7h129tKupwElKau1ir6sp9WgW6ApxG4Xic13kZuT63fsWG7JQs642Vb9aHHW+UyZBw1hq
+	QTrx0GTIR8f7zkGXFtAb1RWD1xcsmCteuu47iS5RzYiRGfeR62Ew5DJuRulfHTxjABgtNC
+	kpZLVQZgbh6M0/YKhjR24zk+zW+440Q=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b8m9j2fx;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S1yfBq1X;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D3CE2605C7;
-	Mon,  7 Dec 2026 09:36:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66F681F0093B;
-	Mon,  7 Dec 2026 09:36:46 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9614260112;
+	Mon,  7 Dec 2026 09:41:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE4561F00936;
+	Mon,  7 Dec 2026 09:41:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796636214;
-	bh=m/S8us4seGuL8s0vvOpr02sS992nWfNLwWbICgtXqtc=;
+	s=k20260515; t=1796636519;
+	bh=ae9YSLfDaEz2XUvnn/f+zuCEJb/IlcSa8KAdAak51mo=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=b8m9j2fx5cxAgMnAPU7QUPuVCVYSUdgS7MoVJB85rndjc/MY2NkKIQx8YFLTgn+hM
-	 uM2RZQ010rhL0wqgnI8ir9DsLZWOKsH3R9AwymGwvCa74UAlA1N9bHB1Yt0NwHJ8hL
-	 nmoHTXJx60pj15RyztBWyBaAMHS+tmO+Hq+4nUnGdkMOLffv6G7YMMwEfG7qqe2Rtq
-	 yZCan8NJCQ4apCxf5aA43HxSa3CNlaI+YuBdUnW9CpuFLoIQCTm0lkd81yZ2YMUyCV
-	 R63rZ9IMWtaF42O2XHAcAJBG9ukEXmvwooOtPrpJRIrJ+NYOZ5GmS+qJfW+zBhicJz
-	 2uwn5i9Qs43Mg==
-Message-ID: <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
-Date: Mon, 7 Dec 2026 10:36:42 +0100
+	b=S1yfBq1Xzyzbp/V0fTFOmTEVlkzm3NXZSmXFlRlGuVsbh22yUyUiuuDd00ehscIdu
+	 aOuBKnjkolL0iLWcFQmbxGeYD+k7XfO2DtMC5CFXDFfMQwrkNHlr6a7DB8WFhF1XuS
+	 K98rgfVnoa56RXAp7HtkCVH6XsSwdRGhyynGgIQ84vLX/bipDj51gha91sZMRKzhhD
+	 gfz1bm+bW3ectWy9wGBali77KZrKRnSVFBhnhh+ZPgZJiWgwVHWjuJ6NZJXNqmvyv/
+	 EHin4Lnxmmj8cbt4l99DEJQSQue9N+OXTMB79+T4B0GvnBt9UTgkR0vT/KmyeC6eIv
+	 mLlfrNyoPkpBA==
+Message-ID: <1cddb907-dff5-44b3-bc0f-b72651f8bd3b@kernel.org>
+Date: Mon, 7 Dec 2026 10:41:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
- non-CMA -> CMA migration)
-To: tarunsahu@google.com, linux-mm@kvack.org,
- Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Vlastimil Babka <vbabka@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
- Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
- dmatlack@google.com, Chris Down <chris@chrisdown.name>
-Cc: linux-kernel@vger.kernel.org, Zi Yan <ziy@nvidia.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>,
- Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Kairui Song <kasong@tencent.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v3 2/3] mm/rmap: split try_to_migrate_hugetlb_one() out of
+ try_to_migrate_one()
+To: "Garg, Shivank" <shivankg@amd.com>, "rppt@kernel.org" <rppt@kernel.org>,
+ "byungchul@sk.com" <byungchul@sk.com>, "rakie.kim@sk.com"
+ <rakie.kim@sk.com>, "vbabka@kernel.org" <vbabka@kernel.org>,
+ "harry@kernel.org" <harry@kernel.org>,
+ "ying.huang@linux.alibaba.com" <ying.huang@linux.alibaba.com>,
+ "riel@surriel.com" <riel@surriel.com>,
+ "akpm@linux-foundation.org" <akpm@linux-foundation.org>,
+ "matthew.brost@intel.com" <matthew.brost@intel.com>,
+ "surenb@google.com" <surenb@google.com>,
+ "gourry@gourry.net" <gourry@gourry.net>, "ziy@nvidia.com" <ziy@nvidia.com>,
+ "jannh@google.com" <jannh@google.com>,
+ "liam@infradead.org" <liam@infradead.org>,
+ "joannelkoong@gmail.com" <joannelkoong@gmail.com>,
+ "mhocko@suse.com" <mhocko@suse.com>, "ljs@kernel.org" <ljs@kernel.org>,
+ "lance.yang@linux.dev" <lance.yang@linux.dev>,
+ "joshua.hahnjy@gmail.com" <joshua.hahnjy@gmail.com>,
+ "apopple@nvidia.com" <apopple@nvidia.com>
+Cc: "Rao, Bharata Bhasker" <bharata@amd.com>,
+ "kinseyho@google.com" <kinseyho@google.com>,
+ "weixugc@google.com" <weixugc@google.com>,
+ "linmiaohe@huawei.com" <linmiaohe@huawei.com>,
+ "dev.jain@arm.com" <dev.jain@arm.com>, "fvdl@google.com" <fvdl@google.com>,
+ "usama.arif@linux.dev" <usama.arif@linux.dev>,
+ "kmanaouil.dev@gmail.com" <kmanaouil.dev@gmail.com>,
+ "linux-mm@kvack.org" <linux-mm@kvack.org>,
+ "rientjes@google.com" <rientjes@google.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261126-migrate-rmap-batch-v3-0-4112998fb472@amd.com>
+ <20261126-migrate-rmap-batch-v3-2-4112998fb472@amd.com>
+ <d9be1276-f380-4413-a27c-076072d2b2f7@kernel.org>
+ <594ab821cc50fa7d54010c2c9f8e447b3d9a23a4.camel@amd.com>
+ <db48abaa-b48f-4e9c-8b88-3b6fd64dd9ab@kernel.org>
+ <7c566a3d793dee253be6c17ec01c9b732d5b3a9a.camel@amd.com>
+ <d749c281-9494-4cb3-9cfd-2f75ec1e37fb@kernel.org>
+ <bc13863f02e595c464545af3a2c8ff09c349b03a.camel@amd.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -131,21 +149,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+In-Reply-To: <bc13863f02e595c464545af3a2c8ff09c349b03a.camel@amd.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: td6s3dgs5zyeon3xt6ou7oxzeiw4h5fq
+X-Stat-Signature: nnty96go38za75o1rrezhncqyy1qyxd6
 X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5DAB14000C
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796636215-159814
-X-HE-Meta: U2FsdGVkX1+4Sz+D1Tg/EXYc844/ZejEnkvte62HslDbjtYNbKfI6L46elsboT2qlkQdVpwRFZxjcplSZ20yJDBCJd2rwHJp8Ii3tPOwRkRJunctVt61Z9Kn5k3xP83TTPHPxoOXZJZeYZbIXZAr3HCctyzFNXdqaUpwPXAPO+OOlsOYJ4H+z8cvaksrTuwuqfYJYrKms/vc+gvY/y6Vkp9M7q9xqLOnQvbco9mdLq7uTGk/G+QoCtEdlTNOTOqHWl/MlURgo/CHtJRKxNY0w1uf4pN5BT4/h4IH6cctM0O9OIDYjrcTna0cOPouZpkkJ27B3vcF1n3p5p1WH8BES/LEo/46uibpVms5aPe1oQWWjvQy37uNEAEigbKJA+WTdEqHwez2+tnCQ5nX6zYvp6C8Y4ESWAs/VLrfL/aKbiXryvpRCGjHe7RpSOq06Ca7YUqKOVdXaqCoCnYCmXWInkwm9FOdGeCRuV4s09YC8YAcxweXk4OVh0lq3Vg6bqX5S664mJYqg3U36znaAx9tgNrH6rmR4JagtlZaIfePRtrcmCc/6k187PpZXyzSv17eSXUCcPjogxNx/WhYyyhfckQ7AVPfaVGnxiY8ZlvO63/F/pi68UJZRKExB2crgJTqBhjLwV21L9QtZOY3h4yaYHVgeJfAvc0Q4I79ubYzjl+6H3kKqsyVQUzRNCri4g7Da9/HAyoE+nWE0svst+QBX4m5Cw9FboCtTA5lVeiz7pv9fZzIdXuMPkQ+vNBSf2RmUu41hCfJHND8YreYoE423kmFYS1m8smcyidZpHW2OO1ooIfY8CshvRhH470R6sprJkH80RxsIlvu/TF4cwaBWFXNoeFOpnvrCnNHjJtUhW/TilZ70vlQy6HWUZJOwadzcLpsyDwMLueD/XzN5wmtHO3SV0hokXv6NRTCzfYFRokFbs+/7M7yuHijmYhNRZm6tTA3jQn31AUF1w//igY
- 3V0cC5Qz
- 8YsjzPlsO6xrxpg2VWCwVrp4QO2n5uJ0hJrEckSMxlDK26VvEjcMCXwbCsqqC7ylY1FN9/Gm39jbovAGQAlzKV8LSTIimFTMq5BAqJ2yzT+N51RKrzvDhyLdOSDinniEJ9/3X29+VaKXrWYRsE1al3kEwCIpUrF082NAui6X2+wnVbpALYiOFdKStSTcr1SlGs0AkJavLDRUkKqqfsgLYz4g/vNQ4hR4av2d1nomE/7F0tEXYVfbmN6FF1Uxik1Vexp4ckxJAJiYWBJ1P9X2NICFLnmW7oVW49e8CyF397/YZeb8mEJOMfdL9jzoQSudYQXdNAjXTEI1cEQm63B6RaXcAVNB/BacoODI7XriBj8UZq+GhuELRXQFsRb48e/j3Ud6LPfRcAHVIhS5wXbm/AYLFxOISsi63fwtEKyJBcdcUyT7xYR5RBknDNvR1gI+qRW2ZPpYl5qB1yVwsQr/3JopW6xS/Vyu1A/SfP0aMhuHvyAU90hIEQAfSMtRKb9UWmKE3
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 1B847180003
+X-HE-Tag: 1796636519-613185
+X-HE-Meta: U2FsdGVkX1+3/XHMjkd61TywHavNueuWDdAGinQJZP2bIQJJJ8AcGzLX4c55x3aJ7Om0prYIhsAySzQ2bYA76j/hQZR9b/4Y4RyV1p8xXj1aAJNVtoYbfZMr1Ouaps/OaUQGatzw2ocQXdEsMowtx5DMfL6RRf/QeyWOp5OpPndq/u9l0Wt6px5zvNRE+vkIwaATk0hZgBjgRv3dZRKz+1VOMnvwVzly081rbXeJvvLl4fX/zpbPit+SIZCrI3CcDNFMXqRh0NWjmlc0OxwPUkYd4jqeisOALbbRtsfguMLEsqiqQ4CpW1O8FSF0zztxidsbWWDgxoj/NiRXytafTq5t2bL1GCpoxhWmaqzHGmiNwzJjZAHs97HUcNZHZj2uDoYVC5iFeFYxF3nk1bdaY9G+m97IcHRnWvXqofJQ8gkFwdbbcGhsphSXlHeDFhG3RgUajPt64eVy054BVnHtBWv1iQ5OttElv/p4M4RKiGh5ew/s8qwRVkyOyml5GsTSoMAF1UMKH5SIPg8ie+xPRDOoiMnb88LyfHrFgkUFi5QDeLQKiTt+VyS1+w5vcaIBNcwRkeTUaVx4KWhu9mGv0MaYw/NmFvFidr2eVSOiGriIFrVDHGZjLK1dIg8brDirg6+S5oxQl0SDkbT4BIjpsH4PGbpBttyGZBBcXxW141cBYUdNNhvaLK2L7MlYR70WMVIYAbj4++MRtUFZg90JCJqkoQ6ySjT3IzYuCBtkPYtdkc5udrUuGse2abBd2lM2KzBZDQa/vZK630sV6VH5MCJW9qqIRr0r0GECk4bAkcMCsNFaxeGzgQ9VIbBcxxuCv/x+4ATDxr3wXb8KsNsH5LnP1wuyfJTwsuc7/mOxlPSBFLrEqr2F9ZeWTDDRq7tK4cA4ibaWU470mM/WJxOIqxfzvAHM+TEXM0JDd3dQuXd7xzke0+rS39xLK2FEpUpQa28NK5U9UB13p+h49cJ
+ +ms32+yr
+ S5Wsq5IjOuIArMxjqpfnw95/h/TKjCE3z1tXSchEynAUtcJrUGoT2dqIkfAQ+AT/QYv3nsbu+DWGnlv9iR8qlmr7sjcHWLYWpFixyKrIKy9QSpw8WEPN+PXX1Yy5xULxou0T2UJTj/ZMi6q3TEEeLTHm8bxzz7Y8nDcwnfbVT18XT1MOklk5jem30UFY/2KARK2NEbbqowiTtQWqMzt8XXjU1NpgpteZCkumwWy0ksJ0+GxphM+Yx4CYlLNoqJ233gvG7dBGwOVgeyYcGp2mOZ1G+2fWyfkz0fiPx4qJya+QByrRBT8VlKY5xtIdzeHY2WVXhsd2Vz2rbiwZlavNT3fi/sreW9ztxynNq9CP1GhPEL+DRMdwBf+PvrvlBAc1BdWKFRnJwzSCNLFGVnmz8/8PIUxXGl9FxQlQ2Q6ypkiqbZbASv/RZ4b99BPwRMXHoP3T9TR2Rzd2M63BegAiCoYDXjncUd+YFDt7CoW4xW4JnzSSm+GY8f8Z2xFq/eSf/8U9cohOPwCHbON0CyRkluWxksyEM5Fhv4FXM5P0JFw3WYbcv8JUPpi/098+t2JZhHPhnqHSrwId7yZSqHJZO9DCim8d9/NoaRJwJkK7vFV1GUKs6ZPCU8QfR002Mkiny3KmkzfnUG/VDM28=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,21 +172,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 18:58, tarunsahu@google.com wrote:
+On 12/7/26 05:58, Garg, Shivank wrote:
+> On Wed, 2026-12-02 at 16:39 +0100, David Hildenbrand (Arm) wrote:
+>> On 12/2/26 16:28, Garg, Shivank wrote:
+>>>
+>>> I'm thinking of something like having:
+>>>
+>>> try_to_unmap_hugetlb_one(..., bool is_migration) {
+>>>         // all duplicate code
+>>> 	if (migration) {
+>>> 		// migration related stuff
+>>> 	} else {
+>>>
+>>> 	}
+>>> }
+>>> then just call them like:
+>>>
+>>> try_to_migrate_hugetlb_one() {
+>>> 	try_to_unmap_hugetlb_one(is_migration=true)
+>>> } 
+>>>
+>>> try_to_unmap_poisoned_hugetlb_one {
+>>> 	try_to_unmap_hugetlb_one(is_migration=false)
+>>> }
+>>>
+>>> This would remove the duplicate code and also easy.
+>>
+>> Right, I was rather thinking of ways that don't require us passing booleans.
+>> Maybe a function pointer to give us the new pte or sth like that ... not sure. :)
 > 
-> Hi all,
-
-Hi,
-
 > 
-> I would like to start a discussion on whether migration of movable
-> memory to CMA area support is useful for others or not.
+> Perhaps, something like this:
+> 
+> try_to_unmap_hugetlb_one(  ..., *(set_entry) (..)) {
+> 
+> 	set_entry(..) // callback to poisoned unmap or migration specific code.
+> } 
+> 
+> 
+> hugetlb_set_migration_pte(..) { // migration specific code}
+> 
+> try_to_migrate_hugetlb_one(..) {
+> 	try_to_unmap_hugetlb_one(.., hugetlb_set_migration_pte)
+> }
+> 
+> It's a bit more indirection for just two users, but the code stay
+> in its own function. Would you prefer this or previous approach with boolean?
 
-BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
-movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
-unmovable memory?
-
-Or is this really only a CMA problem?
+I guess the boolean is simpler. Once we'd have a third variant it would likely
+make more sense.
 
 -- 
 Cheers,
