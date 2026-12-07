@@ -1,94 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E144A606A687
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 22:25:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6DE2606A686
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 22:25:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjFJiRBY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Y3Nzma
 Received: by kanga.kvack.org (Postfix)
-	id ACB1C6B05B3; Mon,  7 Dec 2026 17:25:20 -0500 (EST)
+	id AF25C6B05BB; Mon,  7 Dec 2026 17:25:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AA0486B05B9; Mon,  7 Dec 2026 17:25:20 -0500 (EST)
+	id AA3466B05BC; Mon,  7 Dec 2026 17:25:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 991636B05BA; Mon,  7 Dec 2026 17:25:20 -0500 (EST)
+	id 9DF566B05BD; Mon,  7 Dec 2026 17:25:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 546286B05B3
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:25:20 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id CC8D88098A
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:25:19 +0000 (UTC)
-X-FDA: 85518619158.14.8A0209D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 3184CC000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:25:18 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XjFJiRBY;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 34D156B05BB
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:25:34 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 73105C0A3D
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:25:33 +0000 (UTC)
+X-FDA: 85518619746.26.C77C85E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf18.hostedemail.com (Postfix) with ESMTP id D69A41C0012
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:25:31 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h+Y3Nzma;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796682318;
-	b=HxVQ6KhFrSEtBwHogjcbaiPoahv16ULNTIfNVGpiBbaJ8xuIkdDT1iPKT9us1DF5Op0D1d
-	ZU0ZlD+8DAvrT6MHvpceiP/ANE7A6KiUKoXcIkLdrm5fSPy7ssUoG2grSpcHpRzIn1sKH3
-	h8XWiopMC7Ne8Uf6ZUp37fXVWLMAkkU=
+	t=1796682331;
+	b=iENqB1jIRux9QfUTENKMYx8/Flq25VWj4L5tUlWzArPvzhz99XzqaRi6HYuNI22yMfvjD3
+	I5N7uInmWnrknZTQdpah4bJWUiRWKpDJnub0yP0z0oh9vcT+nBhbbuJjM+qzee0HRIY5gu
+	baQxr9uGqI+bvnO4rSu8C1XHa7HKLYI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796682318;
+	s=arc-20220608; t=1796682331;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6Nr6Az4LvqMafTGiRYFzYGUvVrJEf23FkxtcLMgbN4A=;
-	b=4UuecgBRmk1vsY0qMTfw/1/YfFeZOtf6z10FyFR9BJcCQoC8Y0kpyvZCz47snJDYGzve4N
-	8kLjm8JkR+sFAbTwfI4kd9HUL6Bu0V3X8/ESZuYs1KZEWVkSNoSoagsxz41BdL0ftcdF0P
-	ynZHvicP4Nt2PQX3HklEzy/GrXtUcX8=
+	bh=cgaHhUpfRVJfblc4cXhdT6m1g43MOMaq9qwWxuARFtk=;
+	b=IedJK6hvIvf3jegA5mFZSlfb45umNM9O2ifXnxr1BtLx/wXffkZtCcLTHaGN8MPy6kw+f0
+	kNniq/ApDp/Lui5pJ4bs8RjQ1uYkHvWtExModL7VoRwI5I3NYcX7X3eTILViVuj6cH55y2
+	wMomdBw6FJ/X+0N1r96SuePVs9pX7As=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XjFJiRBY;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h+Y3Nzma;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5285240B7D;
-	Mon,  7 Dec 2026 22:25:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8710F1F00936;
-	Mon,  7 Dec 2026 22:25:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 79450600FE;
+	Mon,  7 Dec 2026 22:25:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44081F00936;
+	Mon,  7 Dec 2026 22:25:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682317;
-	bh=6Nr6Az4LvqMafTGiRYFzYGUvVrJEf23FkxtcLMgbN4A=;
+	s=k20260515; t=1796682331;
+	bh=cgaHhUpfRVJfblc4cXhdT6m1g43MOMaq9qwWxuARFtk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XjFJiRBYIdKiwW1YQcYuysUFjX7Of6PYbsj1+Yx9fi0F5iAMf3/MYfLo0x4K3HQPQ
-	 t6YltDGdoaHXOkPCOvfyZGlA/mEry+okl93XwHyeDjyElEx+gK/p5SGX7lfGLGQDRm
-	 IJEakHqnMVCO1FA391eBFfHNqjOlNS0IyedVyxK4eoys6FheA3wT0qUi6vrsJMjeEo
-	 2FBpH6QgInxHBGtfb4KWQu0LgrV5Ion0Yp2nVc4nRcuzdXMpHQupfh1ZO3fab0uuO1
-	 ohLhd6/4jhYNoyKAwSlpXBkDc9aa1Gk/BWjj5+s3jZVJLeZLhgsk8W7rQ6l1Jd4QqX
-	 8/HCIlI5skfmQ==
-Message-ID: <sashiko-outbox-255283@kernel.org>
+	b=h+Y3NzmaJttPjMhx3+5ly95GRAJt+/zbsWlAX+6aUFGGQcKg5Awr8kiO+GU4BRQvJ
+	 VYwI1OQZx7j0U9/pxIPTIOROY+sMohMMMXYMovkhzp9wsO/SjQbTV8HfYocS7CjLe9
+	 KXi1ibfGmI/ti76Y+VFojRjuYt45cNmKV3y9gnQXveL0AC/7gNylJEr/BgTZLMHGOh
+	 gVN2ULb5YYxznckc2UErJR3R2vMEKKWeiAzZtCCDhjrd73bDAnDDLi7xClQO3X5s3o
+	 vTrNioWAQ6BLQIj7vqabAOdT3RHKewGBHD047hEZeUYasQit7nTt3DWIEohbRQ4Uan
+	 uEhmvd/+pxM4A==
+Message-ID: <sashiko-outbox-255285@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] memcg: charge kmem pages through the objcg stock
+Subject: Re: [PATCH] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Tejun Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Muchun
- Song" <muchun.song@linux.dev>, "Harry Yoo" <harry@kernel.org>, "Shuah Khan" <shuah@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, linux-mm@kvack.org, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Vlastimil
- Babka" <vbabka@kernel.org>, kernel-team@meta.com
-In-Reply-To: <2788e8100836344fe8609e7b2934fdadeba496e2.1796670031.git.chris@chrisdown.name>
-References: <cover.1796670031.git.chris@chrisdown.name>
- <2788e8100836344fe8609e7b2934fdadeba496e2.1796670031.git.chris@chrisdown.name>
+To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Hugh Dickins" <hughd@google.com>, "David
+ Hildenbrand" <david@kernel.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Liam
+ R. Howlett" <liam@infradead.org>, "Suren Baghdasaryan" <surenb@google.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, "Hang Zhengyang" <hang.zhengyang1010@gmail.com>
+In-Reply-To: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
+References: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:25:16 +0000
-X-Stat-Signature: rph53beau9fkrgdd5ex4um8ii6pcukkq
+Date: Mon, 07 Dec 2026 22:25:30 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3184CC000C
-X-Rspamd-Server: rspam09
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: D69A41C0012
+X-Stat-Signature: j4maebje8xbxu11fz5ee7a8poomzeqqi
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796682318-214619
-X-HE-Meta: U2FsdGVkX1/6nKD8OuTvsNEtpds215rv1L+i96TJ5+oo9G2mgjYhEVy7Orcb+0w3mDt6vLpbV/33cvo101+spdTYtgREIAR+5QYZPM00fDUl4LvXcnjwA6E1LFSLUajh30mbDX5JAoX2/zS9WQtLYwyiDf+Tf6FwQUQr+JaO0Hp+B3e3Oe57/F7CrqjBpy8qE2ZKR7ah2a5Vo57NoK552Omfb0s3wT4VItCUdS6vJWUFS+1q4tU/aiZiy+ngH63aYpyUbYOzAgZ/0eNm7dq/PwpDD7gQQ37dhF6UkHE+DW8VQluVUbfkfovEPwsl/zfE3zgUfpLByxGRiuvI6QjWu4kIwnXlF9Z3vDjcwng3rrCyhwXjSBerxBMdUDFhYmH5uo5sh4rPzv8SBIJ5EsIM0E3krWL70wvVP8Sct44ZOwIDR2E/Rl66aCzwZkLUFynhXrbDaaoh8WI//Me0doCc3GmFfCYWnlx14H/iozG9rEMbV5bYXa+TmEQSx+knT+zS6yW028knkCLmLcfSBRCOExssrgH3j/SOWdgUcvXO2BQb9iw/9TCjU07GGe+4UiwhPDsqa3VwJsA+E5WHznyuyM7PsYEsm33murfwF1SOTSmfHRjy/jOcKCrirKIH+jzCawkFIJVRbKIOGR8HKr1gLQIazQnRRHRHvH7HKxAOKzQhV6WEMNDUyKx+4BQb1lmwGKS69B7YK4JfHVwIyMImiCSvXr4nx+2dfngkuiHx6d+TnDp/oX0GGhlnVhasPC+Bs6upP62Sx5S4XFGPFpOJqXF9PIhwOZAIsqWev6kd3K8kB1bV5HN33do2WT33nGea0qdYjEYgcX38VsE6ZnMuExGF+1wwn7l60xL91WnOu9Nps8gyBP+LsnOn78N20Xk6os+QZPRK+b1/ZsqR0bg4uMKxK7GKZC2e3FpB55w0InPicqyNBF7gXzTfZciifmwuRQxAnAN8Yuho8S4lTht
- MZYdg6IK
- cgO58KkmFO4FRC4Cv7RUNDnSbxSRv88EMk8SDu68SIvoU1LSnxExuHazAIn5QvZZWaY8/CmsehN9QznaTpAuESTAbWDDqA2QcWO1VkjvAv+80tLtFMDT63fkeuVUZUdM6h97heDltcAQYSboO/BmGQU7kAG/M+C+59VFwDanY6Wnfqgn55/ESH0EZKSs8ZRYGsOnR+qRwZSydQPz5QHKcTOlM602F6EstB7KjZPF3ixkaQMNqj6+4PmL7UN7SlvmQkC/KihU7VVx4z/F08fe30mzPZGfAkiFvt8LIZgfqyO2cH368AUIzVGUjCBSqYOR4fXp/THPa9LOl9Y53teUm+zeb+3dOP9d/mOKoG5zR9ogxAQ+3zar3x7vrAorTNf7pV/K56ATP7eHEWdguPjnL9mJx9dMlMb9g56yI0nfj0AMmkrKzU3aBean6N/8+bdk3iC7dQA2kHWINDXS2FzuMwxaqOmNnqKMFDPCfQBmKBnAkkdg2p8rd0KXWl601ogrCDpeF7+u5cDfX6oca5IU5YJVermUU4jCTAZY1czbfpjSarVDTe9RhyNQ2rA7457zCojGLxK3EtF9FFNk0x4P0Wtva2HnwcTXZWCTepHqgJ+om7yS5ZrA11k0cUTqZwu9kDAlGpifUqEa6IY1yCyG9EK/uW4Y6ZfhwGB19MmTLV1a5R+PHIFqMm46Aw7YAGkTMv/+/b7axrKRzrvoL25ieJIvBFnZ0YrI9CIDS9NVgsUgjBanxlR7qgIiX9ag7KSwhlBGPyskJusvSTT2BUaHtxUSpYzYT52pxfWRA4AD+td7qNcFOSynWHdCtS0rc8OvK62vJNIVlQgxbsIhbTixwuhuE7Jqd8bJJdNpv7ygM8dmR7S8=
+X-HE-Tag: 1796682331-923272
+X-HE-Meta: U2FsdGVkX1+SNniMF+qvojGo7PWQxOPQp4EEoDxI2YQCeHtlri6fi/doHW8iub2hz9ZWOo1Xy9xEq92KDOZB7p4kd1iAo8N16XC3SDkPhuoBSlSa4Kem80g9fzDJEZyeCxRqo6M1prl7k55ro8Uy6IGtEBRWJ0gLwNfzCEsgzih3EKV4mdrvd97/BwJgwcq58zKAGoPbldD2kRlUPc2P9AfQR1WqMjla4QyPt+cJyCzQ7foFoOZv2E8ajNyAPBj81LV9vuT++ycVM94ukVtWpl0/+urRAj4uSGgzClxHsbSW/O/n2z9e6YH2CihREWnOgW0orZ7D0oJTEyUTqqnIutNm5lHg3mCnsbAzc5Z8JEeZ2eSHaIaUtCagZlLKqmEd1Jd4D0oyqZLb9Q77lgCE0Y+nCicyPGPoDAQBzkc1zEWk6/lg/dRQGxCLm+onMnwQvWqcPyg+qPWITbyKsTZVn/Vd0A2gGhKEo6kcPTuhM3OqMKjeZOMALd3VkNVIVRityP+aeTgQk28k9o68msUY8eOVqp+YeMxNG6f8jIwj8/amolkeE74szZT5zFzeWD1+v1dV5ixQmwIRI+eFh3/G3cP//VdJD+UoAqOCgiar9p4+d17DB14ulK9dnpofdIR7BmFGPIpUCozC81l0PDfLK8K8Eb17J19TzoVcfm1JdDkN/qv6vKuSocz02E6YtaGB1Gg2GcpS1RIP6EIRCyRrLzzU9YGkOFrRYnsKUPZcj+pheyas3BS+uxTIouRdXC+RkvFAhdm04jQYH7Kk8PhueTynVGAQtx914qekERGuCQMWL5pHZDe3GNLrF3YKpZnUW9sv3AIQ3CNTStqPe+iSbQdxPs/9Rvl5CGLciKEW4sLt2RtCsDH8tjmb3Rn8d0iuwo6YnTporrU3UXOVhmmtuAcKOpgzdSCQZSq5+DCFAhFTTqoJX8wF6dYmlUz922EpLRJTfYY9cbxya9uXvMv
+ +/3/Uf2L
+ UhcySUN7jrwVrHWDHnsWH0hYeQU7rHonsPugruxHUfHAhp6IvC+IrrZ+aDNCsGpqNFgED/Iy3LBRzDCFkgKVMzV5qg4baMkHfH8PDvqsuX9IPiku1F0TCUSwFzeB9hK61LdKf1ssEqJoAmZmaz9vL3jHhEVDnp3P75I4i1lJhGzvCva4grWjZkavFLircBTWmjlJ0WynRmSKj6mw8baXCM/YWCvDFpKxIsDo6AHAnOtell+xfNNzwT0sHuytm7xwCvkuzwZVTBMpo0a00xA9KnQAHijVpnGj8grwDb/dYevUutbPXoC4x4YimhlE3MpY2W2Q9D/tK/RluEFPVkC/A6I8rztJhoS7XGMTfIVptC7jJpQNN6OltyxoKKoh7KJlGIK516M3O2TY7ptA/fQFZVRdh78DDSiGVXt9YnoOj83VRAPLMudRVvwfxWQkAU0Yojs68Tfu2mdG1VxTyMo9GgVp8xy+ypYehmYMPpW4kKpb/VrOTofPo9mAp2fhn7hPqfc4adHuB+ohy6Ae71qogWgtmPcE5uZvMDxJFpiHnmpRkx6+flWT2NWcQlwGGlbajFGRvTEntuXmlmxjqJXXzndx16XZ9VDB+vuO6dGVQMCsS3YmRdqEfZ+DWl4cxhBWLrmKJWilikdeKeDCgB6LOW6g8zuFq9C8/oD2GC07sZe6ki3WOzLhfH7zn5RF4iUDn6j/9uFl+CRez+elmkzrTLRDdH9xHFfXzyEg86NTl3CScgKJPujZVSg32dDQu7lqorewG0o+M3C+SzF+bO0D2cz1/q4sH7LNQIApEZJ/7wVBHhggINHNcpfLzplnrIQzEHVobuzVvEs/z7skwT9Tl1Ks+oh1zvJxVzBdLm3EEQl92w52Do3bLfoEASt4y/OMme+hi4D5Qg6l9LfHcnSlU8oTI2GAFZSq9/Sg+bOmb004kZN0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,115 +97,91 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: obj_cgroup_release() spinlocks in NMI/raw_spinlock
-  free_pages_nolock()
-- [Medium] mm: order >=3D 6 kmem pages collapse stock caching in
-  __memcg_kmem_charge_page()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: mincore_page() locks i_pages and re-walks xarray per
+  swapped shmem page
 --
 
-commit dd8649b62d29f1771e70c179afe289847efc448f
-Author: Chris Down <chris@chrisdown.name>
+commit b4750ac201fbd33cbfa621482435a8c6dcfa0e43
+Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-memcg: charge kmem pages through the objcg stock
+mm/mincore: use correct swap entry for large swapped out shmem folios
 
-This commit switches __memcg_kmem_charge_page() and
-__memcg_kmem_uncharge_page() to charge and uncharge kmem pages through
-obj_cgroup_charge() and obj_cgroup_uncharge(), and marks
-obj_cgroup_uncharge_pages() noinline.
+This commit introduces shmem_swap_entry() to look up a shmem swap entry
+and its XArray order under the i_pages lock, offset it to the requested
+index, and use it in mincore_page() for swapped-out shmem folios.
 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index fb766ef066e4e..d47c1d98282ec 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-
-[ ... ]
-
-> @@ -3348,7 +3348,7 @@ int __memcg_kmem_charge_page(struct page *page, gfp=
-_t gfp, int order)
+> diff --git a/mm/mincore.c b/mm/mincore.c
+> index 0fe50f8a7e629..1e4e8ab3bc573 100644
+> --- a/mm/mincore.c
+> +++ b/mm/mincore.c
+> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_spa=
+ce *mapping, pgoff_t index)
+>  		return 0;
 > =20
->  	objcg =3D current_obj_cgroup();
->  	if (objcg && !obj_cgroup_is_root(objcg)) {
-> -		ret =3D obj_cgroup_charge_pages(objcg, gfp, 1 << order);
-> +		ret =3D obj_cgroup_charge(objcg, gfp, PAGE_SIZE << order);
->  		if (!ret) {
->  			obj_cgroup_get(objcg);
->  			page_set_objcg(page, objcg);
-
-[Severity: Medium]
-Does routing all kmem page orders through obj_cgroup_charge() and
-obj_cgroup_uncharge() break per-CPU stock caching for order-6 (64-page)
-allocations such as 256 KiB GFP_KERNEL_ACCOUNT kmalloc() calls?
-
-Previously, memcg_stock cached up to MEMCG_CHARGE_BATCH (64) pages, so
-repeated order-6 alloc/free pairs hit consume_stock() every time.  Now,
-freeing 64 pages exceeds OBJ_STOCK_PAGES_HIGH (32), so __refill_obj_stock()
-keeps OBJ_STOCK_PAGES_LOW (16) pages and spills only 48 to memcg_stock.
-
-The next order-6 allocation then misses both stocks (16 < 64 and 48 < 64)
-and falls back to hierarchical page_counter_try_charge().  After the next
-free, obj_stock stays at 16 and memcg_stock trims to 32, leaving every
-order-6 alloc/free to miss both stocks while acquiring both stock locks.
-
-Order >=3D 7 allocations and frees also now lock obj_stock for a guaranteed
-miss on charge, can evict an active slab slot and strand 16 pages on free,
-and hold obj_stock.lock across page_counter_uncharge().  Order-5 (32-page)
-pairs similarly miss obj_stock once a slot holds any smaller cached pages.
-
-Bypassing obj_stock when (1U << order) > OBJ_STOCK_PAGES_HIGH would
-preserve the existing high-order caching behavior.
-
-> @@ -3366,12 +3366,11 @@ int __memcg_kmem_charge_page(struct page *page, g=
-fp_t gfp, int order)
->  void __memcg_kmem_uncharge_page(struct page *page, int order)
->  {
->  	struct obj_cgroup *objcg =3D page_objcg(page);
-> -	unsigned int nr_pages =3D 1 << order;
-> =20
->  	if (!objcg)
->  		return;
-> =20
-> -	obj_cgroup_uncharge_pages(objcg, nr_pages);
-> +	obj_cgroup_uncharge(objcg, PAGE_SIZE << order);
->  	page->memcg_data =3D 0;
->  	obj_cgroup_put(objcg);
+>  	if (xa_is_value(folio)) {
+> +		softleaf_t entry;
+> +
+>  		if (!shmem_mapping(mapping))
+>  			return 0;
+> -		return mincore_swap(radix_to_swp_entry(folio), true);
+> +		entry =3D shmem_swap_entry(mapping, index);
+> +		return mincore_swap(entry, true);
+>  	}
+>  	present =3D folio_test_uptodate(folio);
+>  	folio_put(folio);
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index a5713109c843c..cf2ac194df49f 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -1238,6 +1238,54 @@ static bool shmem_free_swap(struct address_space *=
+mapping,
+>  	return nr_pages;
 >  }
+> =20
+> +/* Get raw softleaf entry at specified index, and the order of the entry=
+. */
+> +static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
+> +		pgoff_t index, int *order)
+> +{
+> +	softleaf_t softleaf =3D softleaf_mk_none();
+> +	XA_STATE(xas, &mapping->i_pages, index);
+> +	void *entry;
+> +
+> +	*order =3D 0;
+> +
+> +	xas_lock_irq(&xas);
+> +	entry =3D xas_load(&xas);
+> +	if (xa_is_value(entry)) {
+> +		softleaf =3D radix_to_swp_entry(entry);
+> +		*order =3D xas_get_order(&xas);
+> +	}
+> +	xas_unlock_irq(&xas);
+> +
+> +	return softleaf;
+> +}
 
 [Severity: Medium]
-Can calling obj_cgroup_uncharge() here deadlock in NMI context or violate
-raw spinlock nesting when reached via free_pages_nolock()?
+Can this per-page xas_lock_irq() and second XArray walk regress mincore()
+performance and scalability on swapped-out shmem mappings?
 
-free_pages_nolock() is callable from NMI and raw_spinlock_t contexts, such
-as bpf_arena_alloc_pages_non_sleepable() -> bpf_free_pages().  When all
-NR_OBJ_STOCK slots are full, __refill_obj_stock() evicts an unrelated
-cached obj_cgroup via drain_obj_stock_slot() -> obj_cgroup_put(old).
+mincore_page() already walks mapping->i_pages under RCU via
+filemap_get_entry(), discards the value entry, and then calls
+__shmem_softleaf_entry() to take mapping->i_pages.xa_lock with IRQs
+disabled and re-walk the XArray for every swapped-out page, even order-0.
 
-If that evicted obj_cgroup is dying and the stock slot held its final
-reference, percpu_ref_put_many() synchronously calls obj_cgroup_release(),
-which acquires objcg_lock via spin_lock_irqsave() and calls
-percpu_ref_exit() and kfree_rcu():
+In mincore_pte_range(), this runs up to 512 times per PMD while holding
+the PTE spinlock (and page-by-page across unmapped ranges), bouncing
+xa_lock against concurrent faults, reclaim, or truncation and extending
+PTE lock hold times and IRQ-off windows.
 
-memcg_reparent_objcgs()
-  spin_lock_irq(&objcg_lock)
-  <NMI>
-    bpf_free_pages()
-      free_pages_nolock()
-        ...
-          __memcg_kmem_uncharge_page()
-            obj_cgroup_uncharge()
-              ...
-                drain_obj_stock_slot()
-                  obj_cgroup_put(old)
-                    obj_cgroup_release()
-                      spin_lock_irqsave(&objcg_lock, ...)  <-- deadlock
-
-In NMI context this self-deadlocks if the NMI interrupted a holder of
-objcg_lock (or pcpu_lock / percpu_ref_switch_lock inside percpu_ref_exit())
-on the same CPU.  Under a raw_spinlock_t, it breaks raw-lock nesting and
-can sleep in atomic context on CONFIG_PREEMPT_RT.
+Since mincore() already permits lockless snapshots, could a single RCU
+lookup derive the subpage offset directly from xas.xa_node->shift and
+xas.xa_offset, or at least avoid the second walk and per-page locking
+for order-0 entries?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796670031.gi=
-t.chris@chrisdown.name?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-fix-mincor=
+e-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org?part=3D1
 
