@@ -1,102 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74B76606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FD11606A31F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=FmM9cA5F
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rUE4Nv0h
 Received: by kanga.kvack.org (Postfix)
-	id B0C796B05BD; Sun,  6 Dec 2026 22:09:31 -0500 (EST)
+	id 651BF6B05BE; Sun,  6 Dec 2026 22:09:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A95D06B05BE; Sun,  6 Dec 2026 22:09:31 -0500 (EST)
+	id 62EC46B05BF; Sun,  6 Dec 2026 22:09:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9ABAA6B05BF; Sun,  6 Dec 2026 22:09:31 -0500 (EST)
+	id 517606B05C0; Sun,  6 Dec 2026 22:09:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0422A6B05BD
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:09:30 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8DF211A07F6
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 249666B05BE
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:09:33 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 9D1DAA852A
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:09:32 +0000 (UTC)
+X-FDA: 85515706584.07.5792071
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	by imf19.hostedemail.com (Postfix) with ESMTP id C00811A0014
 	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:09:30 +0000 (UTC)
-X-FDA: 85515706500.18.8637ABC
-Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
-	by imf07.hostedemail.com (Postfix) with ESMTP id A520A40013
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:09:28 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=FmM9cA5F;
-	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.132 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=rUE4Nv0h;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf19.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.173 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796612968;
-	b=5rvtkPerGLjPQGi/64LyU7Tgs1l8nXjTuiYDdHD6OCFmTzd8nmwdKdh8dnGP7w+JP2SEG2
-	aAkHMGMKl7ATKIxA3Ufnd1M+GUiFds8clIBPBmT2gEQA5so/rMmBscbBwgCTl5QXYDED6m
-	T5dkwQpi/CPrsz3qvBp3PhMy2LNeACs=
+	t=1796612970;
+	b=u5W6/7EZ6ZAhLMTOPC/nxuH+abGLAWpkbK5X5RF3i3eu3tqdiMll8F0zZCvir+w3l+iDz1
+	MvNYAPdvwviwyKzSzCUh3GohkuLtBv9WNI0dHTG4ibt8UmPdyTJ/bBqrlHhEZjd9VevcEc
+	dFIPTBti6CCVctRwLb8+JevUoDHLl/k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796612968;
+	s=arc-20220608; t=1796612970;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8c/YOFfDy6tM67Yz63oTJ6EAhuHg2+MAD/YDzL343f4=;
-	b=4Q7+bFJzY2A8f6xTkl+Aan3ifKgyvhcr5VIq0dm2Oc9C3WlnWUBJy2Jay/H7/+iVm+79PX
-	ScjSET1CtniBdHrM8tfWbwzqy0WRD6aW3+cqVSDp17gh16b84mazd4c8nD3jtylmBahCJd
-	iNcqYT6FhmxvF61RfJtNfxQ/jOhlnjA=
+	bh=IBCVw7ZIdG4mUiat0zbKmqu5ZIN6mHiScwWFfhmPwHY=;
+	b=3RqExaP59QZMfsSMOsA5SvKd2FC1P0E2ZaYub/DfKYNZHQI7jY3iNi8oxljM1tMgHK9mW8
+	3p/e/reTRUU0uq+0JaDKbj7XR48ISBM0+QTbMgGVfK2GkFmWj78XsO9uBzvw1qIXtMOzY8
+	rm9qVPneMRAZkbsBeUMei2vDRmLOwjU=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=FmM9cA5F;
-	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.132 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-679a0b1c35eso959865d50.0
-        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 19:09:28 -0800 (PST)
+	imf19.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=rUE4Nv0h;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf19.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.173 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4d86f5328so18635107b3.0
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 19:09:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796612968; x=1797217768; darn=kvack.org;
+        d=chrisdown.name; s=google; t=1796612970; x=1797217770; darn=kvack.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=8c/YOFfDy6tM67Yz63oTJ6EAhuHg2+MAD/YDzL343f4=;
-        b=FmM9cA5FZ42C1f+BfvU7NNlJ9v74DNOZ1zTwJemFUhij6k8OTM532qY6c6U/Y9TbR9
-         +Dq2cfJs5EWIyL0G05yKQ4FhbV+1nme+GrNopd3aei9eCZ3e7Yt24mTE2MtvJ7RLZtzM
-         a0G/gePfAt46EHB/ZOnNzNI2PVteFQyeveMao=
+        bh=IBCVw7ZIdG4mUiat0zbKmqu5ZIN6mHiScwWFfhmPwHY=;
+        b=rUE4Nv0hk5kCm9sDnFm9QzdLn3AeeX6gyNHaLntSBnvEGm/Y8LsU8982pyfH4np4ge
+         a9sapkPQgUlbuRpMqDADC4E7/u8T/B9svBbcUFVBNkg+KyPDKNMyq+MXCPajrVrB4mVc
+         NSusSLjisCfo2cZqvEoLlJBiadTwZunB1oJCw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612968; x=1797217768;
+        d=1e100.net; s=20260707; t=1796612970; x=1797217770;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8c/YOFfDy6tM67Yz63oTJ6EAhuHg2+MAD/YDzL343f4=;
-        b=w1jJzoVpvSjedP4k7qRXZz141wwIMacrIWWfGSN25AvN71iMswdO2+2CxTatYYyRme
-         afRhWhDXq8FZZ3PckyktFrCl2aGbBbmXMjeZF4XzLhInwRHOOiW3Qqkm7li9yqsMVL5O
-         kROm2f8A7B4leFU1YHTebqPYh93ANILX0CM5LwEmRj6atCpmUdaXaa8+PtIqT1ZlqX8M
-         Amqb88P2nrHqpzTJgGzsua3vA4zKKa18fZGls66bGrTW2VCaq3HUly81uSn7a4VI0dNt
-         c/TZzIwOgnCswYhbX+XJ7/SMHMdI9vj0aKmxcN95svyv0b4go/Qga0yRWqvMPrbAP8Q7
-         kWiw==
-X-Forwarded-Encrypted: i=1; AL+hErEXoDiE8285kMe7MCEoyxPGEYvFn9IsP2B1Y6mzT1U+uCeBrlY6Sp5juUI5Q5jttSG5s8yp4qLIZQ==@kvack.org
-X-Gm-Message-State: AB4q+uHOK7k/PsiwE5iuKtgiVMoMRazSsrP4m0FPPpgypEapQh9S1e/c
-	GzyRM5knSJnHuMFKrYaVj8We50QiMQvOQn3FPYYWKxAKwAPVM16TRQJpfjsds/m666w=
-X-Gm-Gg: AZFdTZfKr3omy8Zq3ZsLhk+9DEV6wu+Vj0cis7cqugTJWMLs2BlBEWJMzMSuiD67M5O
-	8I/jHJyB6xE+SZiO3eSr34e36fIrq3Cl/py73B0FoG077ApkAixkAzk9Q4PBad/JTYxLnDM6CcA
-	dhLXMsEIY/av8XhSJddV8oEWvpKROdVjHCd8Heh0erABh3nZILXxRsGNft7BxeV3S8TwSm8oGZy
-	OUhIegg9VL62mbpiWZ4IuzFqlMugLnDdx4AcC4P4iRmW5wOPcWDNAxQbT6TjovnHIKWukiDIRKD
-	vBXoWDA9ywzn+HPM2ndoe/pphT8qKmgqh1sNPakf9iQmKBU1G0nqgBCo0Q3UY7DWsMSMXcX3GKz
-	YO0P07XLh+/NfmD3OsBnaaw5DR0H15PBCOVsIrZMc+svbyjD5+vNvQz60c3mRFxr/glyaolCWSO
-	fhsAliPdIfQJpFwud4zTQUR0CSBTmCvTgMlEDhincp1scgJ9cP9xoYpZCky3z0zbSwhr145wpRo
-	0iGu37rrpIY8AmVTUmC+J+vRHB1+sv+yPlvngMN5DuqrYVb+7wBQ/5HmEJRcvsCbwiHhH4vm13j
-	JSuNeCytaUVYQwkM3KX2VXsJdwA8C05JZzdy90qb3iThe+YnipiJ+AskIYcVmatDdr01RtjEBDX
-	bxBc2QOnyCgCSxM/upRA+g7iO/yQ6+yhhIR2OngJz8x6mbu3kR6PuqBmAjQjuwPAkRam/d37z5k
-	1frAwpTEzBFNkZURHfmGhRA9Mc7j70AFVMnXQCHrE0lD0jddPpZQ29tXrAEXmZuVCyr6vO7hcH2
-	CAF3BPdYZIl8VEJJSbm4VU=
-X-Received: by 2002:a05:690e:191a:b0:67c:332f:3fdc with SMTP id 956f58d0204a3-67f7248bd41mr4262467d50.82.1796612967849;
-        Sun, 06 Dec 2026 19:09:27 -0800 (PST)
+        bh=IBCVw7ZIdG4mUiat0zbKmqu5ZIN6mHiScwWFfhmPwHY=;
+        b=C2ROcAdld2Os7EoOyofojOZst/lvXK04uGa1Qh1atA6kwGE8mhzMZXleeyDOiQd2aN
+         E1qA3lYPRfMn5ndmsCztgs3Lmw4xg1FjYIyFlQlIagkmiQPuvs8h8eM3LufeAHONFRlM
+         LCiiKXK2vBDfFwq9s/XZocRZnzr30KkRrO14ekwWq1MUWycoGyIy6ZhZOsQXe8QrCwgp
+         NE7KsEowwHEcyt7G3QAc/SzRZK2STVPfw30FQ/xM/d1E608FrL5T5o0k1348yv9UTRUU
+         jN9lFL491ZxwE37ii27Up6FOKZFax4ivWpkSdy5RKBIPR0hKNVVvLP59SOXJ9loGf1t9
+         W3ow==
+X-Forwarded-Encrypted: i=1; AL+hErGlfxnPE9s+wm/ySJ78jvgHsstSnyV3bijZ9nMXdAZPsQMjGTX2+PVblXpi5F3WBuHLYmGf60Kyqg==@kvack.org
+X-Gm-Message-State: AB4q+uHlrPoaj9G+IRLkkZYTiH5pyPieyM1FLjg2Ztl0TnrB7dAu+vrX
+	VBk6//4G947YkcUvfTRpWDUeZa6D5z2VGRuMedZazCRxwH73JyrN+iWthtqKaw50+F6ZWkaeHZH
+	nmZv8qrNU828R21o=
+X-Gm-Gg: AZFdTZdN4XhSYIqqfpcG1nkKpxhSZwRASy/vSGQb6/oZQ9b/egZrI/aYzxBJbMdOubg
+	4/6EJPSEF60qXrbW5CEgr6iOO7X1lDldFSb7WgYKKiK1Kav2po+9CMt3d+bXH2YZnPvJusFHDrR
+	4eLstUp96U20AX7oU3dSEKboGfW8w0H0PRH5zwMHWXRtIOkcaI041zA24FHz1eVtqxvrCM4sWbb
+	+vSwjcFqnicTziX/fT3AI99CJyhp9GXFjqNVLylfctSZWehvJ8WVYVLNbcGP4Qd5y88VENduSqu
+	n5dAI0SdzW3j/VFZWZ1NaYa9xRL4JfbrQecjYTm9CYiP7irqwqeIzrBBbGZ6A6utYsfuMfPF61M
+	gbsz0P+0Jpyvd1LXou1RcliMY8WUjudzUZxC5gUyHdr+8Q9Y4tZaz9H9q34srA7RQ0v3gw0q3fi
+	ARflLxFX9wZgnB0BVm2s8le6VHuetYyCYlAc7PUz0ZsBsTWO6bsWNWsxqr+GRoYoxPTAydj/Tnc
+	L8WzVamol8BqqvBuEE2sfKzCDYn7WgkNSC6+Xp7sPCnAZzvTZZR9CU6ac3aEDQYZlmjJVBYeRXx
+	gNiWFbf6E6F8QvNp6Ek5blwaU3GKw/p/cQA44h4rQAxGmpQuTbV/pw0ARBq6p01Et9/yAfiyZzm
+	tXTbg1Ir0vDUQ3QuJQedhqq8R+XRPLMwadOFdDzKEhfOXArAQYquKewRGpPoAV6jilrbYb9KjKt
+	Up8jtahfdjsNG3T67bCeeUMb2FihotwImjpS5KRQTk1f9rjVX7vIE5a1rM/Al6wzwEmMchuee8I
+	FENEDeYNdHZ+zVtSuq8cFl1u/pkbV80eVX2vs29F9cf
+X-Received: by 2002:a05:690c:6207:b0:8b3:5121:3d57 with SMTP id 00721157ae682-8b660e13573mr37497777b3.63.1796612969958;
+        Sun, 06 Dec 2026 19:09:29 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1e19asm3923302d50.18.2026.12.06.19.09.26
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d59e7esm40363837b3.19.2026.12.06.19.09.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:09:27 -0800 (PST)
-Date: Sun, 06 Dec 2026 19:09:25 -0800
-Message-ID: <52dee5b5e00d5f469729485690e981800184b5ce.1796415960.git.chris@chrisdown.name>
+        Sun, 06 Dec 2026 19:09:29 -0800 (PST)
+Date: Sun, 06 Dec 2026 19:09:26 -0800
+Message-ID: <fc642c2ac7003ef4da583c859f4f43d182a3877d.1796415960.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796415960.git.chris@chrisdown.name>
 References: <cover.1796415960.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v4 5/6] mm/slab: Support disabling KMALLOC_PARTITION_CACHES at
- boot
+Subject: [PATCH v4 6/6] slub_kunit: Add a test for disabling
+ KMALLOC_PARTITION_CACHES at boot
 To: Vlastimil Babka <vbabka@kernel.org>,
     Harry Yoo <harry@kernel.org>,
     Andrew Morton <akpm@linux-foundation.org>
@@ -119,19 +120,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Stat-Signature: 77u871eqfrp63gh3bbodacanopmd76mk
-X-Rspam-User:
-X-Rspamd-Queue-Id: A520A40013
-X-Rspamd-Server: rspam09
+X-Stat-Signature: 34ha5fpzqafsqhyrn8kmie5osbwtyews
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1796612968-990737
-X-HE-Meta: U2FsdGVkX19vI2IqkLkGYXaSAfu670vs6qW58DAdyj56GYrioiVHhwImd3aUuV9hWgu1RMzHVvJgs3oXEwgxP/JK57nEBK16iJUJ3Hm+YJpGsOSe2rPBGyZTp7nkFtw+3NJ24yT9heL/cfyAEXXsaf0x+wC/h9bZExbMrtpQK5s079gZOnJhw8eB7qB7hkolqt3uPClS6tnoZTi0hPLJFfvBOXZS6xID7U4IFlo8RZqimJs56WznA7i8kkVn+qfb6RWM0x5CSu/+Nl7WxyqSQbbcw3UAGyrtRkeTZSctbtmOoWvadUtHlN6mgPoZs++yjzbQhTm0lLE05HMuLdHIRciClWSJ89CbaDOFF6uMzRmFDBeTIBjHZvz8u2o0uprJYclg8ozJ0J/1fFUweUo0QEc8KVCUJFsAp/63jpabWvkKgZELHEb2d17aQqzFW0MZ45qpc6Uvh1/klKk+4QfzX4xtsY/fgQXD+3umfKGiVn3KV8RQgoCZjYpxyQKW5AzRmdZmoN0/lKgksAzwUJkyuOusI7Xj1keLBG2QfFgJW/tn+sKcSa/u+voqzVvKOmUtFdZAJPgoqWLeWd2cJX6bz0V6UWTGGQ/rBV9TA08H53akkGEFT/XLzalZ6UKRqYxtp0M/gqAwSUYyKittrssbgcxVCvPO4mYXLysZeJDwrbaD/ViNmOsOxXsWRnrWJmGX6qUL23zQ3aC9Rpp/mxh7X3/C9BU9aYRgZ2QYOe3XkeotIvkW/w8HC9MqzlibGJ6tGTj2ZIzKU7D//EJdpNe2mHAzLv3J2GW/qLz02xF5bON9rJ79jBCAbmJhvA/e6Pai/imwpI9hnKDtIdk+UOR4DSQ1byS5ud++wiim2b4O+8Ce8wnU009wDp7Z8ezOQ8dsDWjkBH3OpC53tH+ycKBIGyoeDh8Idjyh4MVQP2mY/uOG7ZlvMofyfrRY3+ZBNTLdV2OuJtKrKwSu4sR9F3D
- lulhplz5
- yJl/6IU/deY3BcQodTO36zP3TqeduC/mTUR76IFIVTyOiVMtxhLEeibKqeistoGALtOOsNASO+97KUmtoIaJ1XAMBiSUidxAeIPkmiqNc9O0huUKeVhLC/QUnNm2xnTBRarxMVpUsTjL79m/uixbwtmimwzmdcTU8caFIV9yQCqoS1GryRo39+cO14xJPQifbdoHZYrEr4pJRmXbe7m41S9jZhwPjeURowKiPIX7HeChp/lD9aj8FV7Csie3I7pPgNByDyEymSGQxUaMtDFUILwuPfslZTLDhS4EDv/qh9K5dXbsLp26aAbd0U1IhwtMgvZY2F/QTjo8S4abMqLRdoLPVknuNcJy9w5QVXf5bkYnIro4HecQzLvGJXD4oPjw6V5TU4mN/2gwaZ6QY+opE8U8R+H632dPrjSjgs/wRgsw8+nTavGu7+Rc8yW+jhkqXA7UJNWK1T2Wl1ijAhBzd6Y6g6+G7WAZMLXDyxLG23mj0a70418Dztv0MvUc2tCYhCYH4U32UPVDv9ySJegUtDy/vxNf806vJp4ueVnCHX+DNPhwoirrJ3bXALrIYJj65RzkIzwtT+qs6wXk5uRtCz6MYLv4ORdHIxYUu1QX+ZPjC53WjC9x6wISp33MlpG7Y2uy8+IMsGr3BVj86ZZ3QO4hgkLd42YAvDAehFGqTDu2iNB9kxbd0P4k+zkQEMCq4Oc3YFq4pF+MV5S31UOVI0EQWwQ==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: C00811A0014
+X-HE-Tag: 1796612970-972550
+X-HE-Meta: U2FsdGVkX181HxxoonY7vcDXgx0/xo0ARN0Il3Jcq4DckZ118Lyznlz48nJR6xojlF1LxXNkKbcqxSdwonA5abwRdoJmioRn7ltNQSzs2GBriUZ6KlH5zc9DGqnNYEtuF+d5phAB+2IsTXNSQ7VmdEMEkc3GktqfJe4vyOtuHAd0mC9/Hbv5+HQwD5hiRytC95CbHguYVYlD6elfLP3Uk7QTSP35APurMV1GlVQygZglYSlCyPK3g0gsL/bqcoh4W903JSlXa9fOPPwzlmbuUUf08y0SYWrK+6kMAwGVy6D0pzTa06U/XuF7DOOHOYYKxOI4+6HY2nqhhYJ6RtFMilsVgpHbePOI4dGJbx82wist50KReCOcURJwe6018+IMHYZE/rAr2kwyb7ZzFyuWR1dIx+92i44Co1+NBnnYrxTGlhJr0IGnezFMk8tYmWg5e0volguruMdCiUNM8An/I4bplky1n9btEafjnZvjDicPh/y9xUqwRzHQFYVLPoiMnXMLWK8aWZ6Eoll7BX8ezaVXvAIS0Je6zdnfeF+a6UgqyjfKlBgQGJgr35zrY3zN42KXJzUVSGit/RiAmcij8T1/kCPuOYECUtAOKZug9fuDcw9WS1Yw1qm7/hfL8BIn2cxjO42QxU/DsryyFJ3FeyRpmLDj7GHJSIaWVhilmbRubE3gwHn4wJ+M/N+OZfdKNMZ9IkfX2urCzVf6Xy01U6+xVaI4t3I1lgh5DjjIDWRIRrv32oSMTTSd1otPVlvnpi6VTaio+b1Ve+ksjTPhuZsr4w5qBTC6JMLsmsA+8XQZPToebOxHB9x1EHSvxr7Yq2z+5tODpGFiEN2It/DYMUFy0U/OBXfuESLVeoJT8Nt++QAShJMEpYZlJ7uyS+4y4kQlcloZV4mk1nZAYD1bJ6LFyOmIKTsSwFc9fLhkR8noNHFhBKvMLSuTiex2lxnh20oavEg51OfLL6vG7ve
+ 3quPeaT5
+ 2iTWqsqLyQm1alEb+mUs4n7IYgMNjQtJW5YfI/v9OM7ywZ2v+vWoWtF1ZWaMUmhaOVWSI+XijUYfoUt5LDFzYcF/5ibP20DsZ6PD9ZQVvNDVBsqDMRBxzn92F0xHBdBxzS9D7z48Fxa4yZzh1ti6jkAetZ7YzWKaE0k1nVzHTWfHYRgfLiXL89A157jObDVh9AxkbwLAfv6Nf1mFEk+ci33e5gw11U7H9m8eIG0/ZDcdcqf1eyjEnRqhxd2IFdYGyaNQvUYPPry0OAJSsGfeQadBpbuaAw+ucoAd7O7RNCtI3GfWHTWiemdNAUp3VUm639m0JL2cbPUx8tNL3cJjrK/uX2+pU4pytTm+4HvcWUu02RQmZvUnKs6Y8walI+TBjI8v4Liu6z4dKg0NsJ0oFqbcbKijHbDEWijsKFOskAs5+/KTumhryuCw/bZ240Gsn1rSlPg1sGR+KboYA5Z4/z7BdhYa9Rf8kgI6EtBsCyE3lsZSKs6K/8pYr8/su40kyP6QTZ0oq64FZlB0Y2VY07DZywEgoPG8yPlCIM7eqDOeSN8MFrImKWOg+1U2qsX14GpbxlY0r9kx+Inxk4etxG4iA5xl4dAzUNhzeNQJZkdOHwC4F2TcDgac96VcbYInhFbLGXZtPEYwV7XC2dYhQYBokvKJB615E6Pm54oU03g3OOeHZHAvSp2csJZOXzTEc5pLB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,117 +141,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-KMALLOC_PARTITION_CACHES creates several copies of each normal kmalloc
-cache and spreads allocations across them. That costs a fair bit of
-memory: Harry measured about 18 MiB more slab memory after boot on a 64
-CPU, 64 GiB VM, mostly from under-used slabs [1]. It can only be chosen
-at build time.
+Check that the kmalloc partitions are separate caches by default, and
+alias the normal kmalloc caches when they're turned off with
+slab_hardening=nopartition. The test is skipped on kernels built without
+CONFIG_KMALLOC_PARTITION_CACHES.
 
-Add partition and nopartition options to slab_hardening=. Partitioning
-is still enabled by default on kernels built with
-CONFIG_KMALLOC_PARTITION_CACHES=y. When it's off, the copies alias the
-normal caches rather than being created.
+Make kmalloc_partition_enabled global and export it to KUnit so that
+the test can see it.
 
-Unlike SLAB_BUCKETS, the config option still decides whether the code is
-built, because with it every kmalloc() call passes a token and picks a
-partition from it. Kernels built without it shouldn't have to pay for
-that, so partitioning can only be turned on at boot where it's built in.
-
-Let's leave kmalloc_type() unchanged since each index simply resolves to
-the same cache when partitioning is off.
-
-Link: https://lore.kernel.org/r/179312451613.474906.1475329637924619088@kernel.org [1]
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- .../admin-guide/kernel-parameters.txt         |  7 ++++++
- mm/Kconfig                                    |  5 +++++
- mm/slab_common.c                              | 22 +++++++++++++++----
- 3 files changed, 30 insertions(+), 4 deletions(-)
+ lib/tests/slub_kunit.c | 45 ++++++++++++++++++++++++++++++++++++++++++
+ mm/slab.h              |  1 +
+ mm/slab_common.c       |  3 ++-
+ 3 files changed, 48 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index df77d75a1de1..0061767a99f6 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -7010,6 +7010,13 @@ Kernel parameters
- 				When disabled, allocations use regular
- 				kmalloc caches.
- 				Default set by CONFIG_SLAB_BUCKETS.
-+			partition, nopartition
-+				Enable or disable kmalloc cache partitioning.
-+				When disabled, the copies of the normal
-+				kmalloc caches are not created.
-+				Only available on kernels built with
-+				CONFIG_KMALLOC_PARTITION_CACHES=y, where it
-+				is enabled by default.
+diff --git a/lib/tests/slub_kunit.c b/lib/tests/slub_kunit.c
+index 30820e041d34..4409e727659a 100644
+--- a/lib/tests/slub_kunit.c
++++ b/lib/tests/slub_kunit.c
+@@ -359,6 +359,50 @@ static void test_slab_buckets(struct kunit *test)
+ 	kfree(p);
+ }
  
- 	slab_max_order= [MM]
- 			Determines the maximum allowed order for slabs.
-diff --git a/mm/Kconfig b/mm/Kconfig
-index 86b10b5f2d0c..7c1b09769fc5 100644
---- a/mm/Kconfig
-+++ b/mm/Kconfig
-@@ -265,6 +265,11 @@ config KMALLOC_PARTITION_CACHES
- 	  limited degree of memory and CPU overhead that relates to hardware
- 	  and system workload.
- 
-+	  The partitioning can be disabled at boot with the
-+	  "slab_hardening=nopartition" kernel parameter, in which case the
-+	  copies are not created and all normal kmalloc allocations use the
-+	  regular kmalloc caches.
++/*
++ * Each partition copy is a separate cache, unless the copies were disabled
++ * with slab_hardening=nopartition: then they alias the KMALLOC_NORMAL caches.
++ */
++static void test_kmalloc_partition(struct kunit *test)
++{
++	enum kmalloc_cache_type type;
++	struct kmem_cache *s;
++	unsigned int idx;
++	bool found;
++	void *p;
 +
- choice
- 	prompt "Partitioned slab cache mode"
- 	depends on KMALLOC_PARTITION_CACHES
++	if (!IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES))
++		kunit_skip(test, "requires CONFIG_KMALLOC_PARTITION_CACHES");
++
++	for (type = KMALLOC_PARTITION_START + 1; type <= KMALLOC_PARTITION_END; type++) {
++		for (idx = 0; idx < ARRAY_SIZE(kmalloc_caches[type]); idx++) {
++			struct kmem_cache *normal = kmalloc_caches[KMALLOC_NORMAL][idx];
++			struct kmem_cache *part = kmalloc_caches[type][idx];
++
++			if (!kmalloc_partition_enabled) {
++				KUNIT_EXPECT_PTR_EQ(test, part, normal);
++			} else if (normal) {
++				KUNIT_EXPECT_NOT_NULL(test, part);
++				KUNIT_EXPECT_PTR_NE(test, part, normal);
++			}
++		}
++	}
++
++	p = kmalloc(64, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	s = virt_to_slab(p)->slab_cache;
++	idx = kmalloc_index(64);
++	if (!kmalloc_partition_enabled) {
++		KUNIT_EXPECT_PTR_EQ(test, s, kmalloc_caches[KMALLOC_NORMAL][idx]);
++	} else {
++		found = false;
++		for (type = KMALLOC_PARTITION_START; type <= KMALLOC_PARTITION_END; type++)
++			found |= s == kmalloc_caches[type][idx];
++		KUNIT_EXPECT_TRUE_MSG(test, found, "allocated from %s", s->name);
++	}
++	kfree(p);
++}
++
+ #if defined(CONFIG_PERF_EVENTS) || (defined(CONFIG_KPROBES) && defined(CONFIG_SMP))
+ #define NR_ITERATIONS 1000
+ #define NR_OBJECTS 1000
+@@ -553,6 +597,7 @@ static struct kunit_case test_cases[] = {
+ 	KUNIT_CASE(test_leak_destroy),
+ 	KUNIT_CASE(test_krealloc_redzone_zeroing),
+ 	KUNIT_CASE(test_slab_buckets),
++	KUNIT_CASE(test_kmalloc_partition),
+ #ifdef CONFIG_PERF_EVENTS
+ 	KUNIT_CASE_SLOW(test_kmalloc_nolock_and_friends_perf),
+ #endif
+diff --git a/mm/slab.h b/mm/slab.h
+index 9fbbd6ea5755..179a82d52f8c 100644
+--- a/mm/slab.h
++++ b/mm/slab.h
+@@ -401,6 +401,7 @@ extern struct list_head slab_caches;
+ extern struct kmem_cache *kmem_cache;
+ 
+ extern bool slab_buckets_enabled;
++extern bool kmalloc_partition_enabled;
+ 
+ /* A table of kmalloc cache names and sizes */
+ extern const struct kmalloc_info_struct {
 diff --git a/mm/slab_common.c b/mm/slab_common.c
-index 9fadd8e723ac..ddae8721ba4c 100644
+index ddae8721ba4c..bd966d8afcc6 100644
 --- a/mm/slab_common.c
 +++ b/mm/slab_common.c
-@@ -422,9 +422,13 @@ static struct kmem_cache *kmem_buckets_cache __ro_after_init;
+@@ -422,8 +422,9 @@ static struct kmem_cache *kmem_buckets_cache __ro_after_init;
  bool slab_buckets_enabled __ro_after_init = IS_ENABLED(CONFIG_SLAB_BUCKETS);
  EXPORT_SYMBOL_IF_KUNIT(slab_buckets_enabled);
  
-+static bool kmalloc_partition_enabled __ro_after_init =
-+	IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES);
-+
+-static bool kmalloc_partition_enabled __ro_after_init =
++bool kmalloc_partition_enabled __ro_after_init =
+ 	IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES);
++EXPORT_SYMBOL_IF_KUNIT(kmalloc_partition_enabled);
+ 
  static void __init slab_hardening_set_all(bool on)
  {
- 	slab_buckets_enabled = on;
-+	kmalloc_partition_enabled = on && IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES);
- }
- 
- static int __init setup_slab_hardening(char *str)
-@@ -443,6 +447,10 @@ static int __init setup_slab_hardening(char *str)
- 			slab_buckets_enabled = true;
- 		else if (!strcmp(opt, "nobuckets"))
- 			slab_buckets_enabled = false;
-+		else if (!strcmp(opt, "partition"))
-+			kmalloc_partition_enabled = IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES);
-+		else if (!strcmp(opt, "nopartition"))
-+			kmalloc_partition_enabled = false;
- 		else
- 			pr_warn("slab_hardening: ignoring unknown option '%s'\n", opt);
- 	}
-@@ -1032,10 +1040,16 @@ new_kmalloc_cache(int idx, enum kmalloc_cache_type type)
- 		flags |= SLAB_CACHE_DMA;
- 	}
- 
--#ifdef CONFIG_KMALLOC_PARTITION_CACHES
--	if (type >= KMALLOC_PARTITION_START && type <= KMALLOC_PARTITION_END)
--		flags |= SLAB_NO_MERGE;
--#endif
-+	if (IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES) &&
-+	    type >= KMALLOC_PARTITION_START && type <= KMALLOC_PARTITION_END) {
-+		if (kmalloc_partition_enabled) {
-+			flags |= SLAB_NO_MERGE;
-+		} else if (type != KMALLOC_NORMAL) {
-+			/* Use the normal caches, which have already been created. */
-+			kmalloc_caches[type][idx] = kmalloc_caches[KMALLOC_NORMAL][idx];
-+			return;
-+		}
-+	}
- 
- 	/*
- 	 * If memcg_kmem is enabled and this is a KMALLOC_NORMAL or
 -- 
 2.56.1
 
