@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C3E6606A322
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 13:47:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56FCD606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 13:49:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT7u5wgZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDpHddic
 Received: by kanga.kvack.org (Postfix)
-	id 445816B05B4; Mon,  7 Dec 2026 08:47:49 -0500 (EST)
+	id 709866B05B1; Mon,  7 Dec 2026 08:49:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 41C966B05B5; Mon,  7 Dec 2026 08:47:49 -0500 (EST)
+	id 6E03D6B05B7; Mon,  7 Dec 2026 08:49:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 332006B05BE; Mon,  7 Dec 2026 08:47:49 -0500 (EST)
+	id 5CEC96B05BD; Mon,  7 Dec 2026 08:49:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 166AC6B05B4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:47:49 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9BCDB1408DA
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:47:48 +0000 (UTC)
-X-FDA: 85517315016.03.2F16EB5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 0800410000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:47:46 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KT7u5wgZ;
-	spf=pass (imf05.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 415E66B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:49:45 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id BEB4B409EB
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:49:44 +0000 (UTC)
+X-FDA: 85517319888.26.76A936C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 28D5B120014
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:49:42 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kDpHddic;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796651267;
-	b=FO3t8vw7B+z9JTCKUQrz82Hr6+qCvytt3DpW0anoAORaNNh0huoSEkcFNIRzY2WHRE2jTw
-	gDT1hZyACU81jhupbaY6rQIN8f4CkO5vjhlk0HG3sMgcTzZK/fsqGVv64BEbVc5TmB7Gcu
-	MH4/OHWRJPR8q8BztlyeosKhXv1Pcao=
+	t=1796651383;
+	b=yzdGl+q2bWpdp8Cdi/niUDv1v0pjkMNTUnjCOwEKmk6+H4Tc9pUmmQu4vX536aVTUSsJER
+	7ICNj2pVEKVzfT1qFQ0VEBCpIlb7ZIYqV+iehCDBlDZ6mSXphZ4vJhJK83khmEKPWhG3X5
+	0dObSQJIej7N7xtvSTPyJDRe2kCYaw4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796651267;
+	s=arc-20220608; t=1796651383;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=y4nAB9uZ8Iec/W4yFOP5Go1AGeoktrQQ/PIHNTmHPK0=;
-	b=DJU4aE7DoJXigT6AuI6en2aXOAjgtaxeqYit15op27vBMUdkk7CgAvmyNLDTQCOAAnGs05
-	k1p8N2w79uDzvdF7Gd9IysVdy8tZgWe6i4KRyLzy7RPzTIG1WAJ1lAS6P7/0MgjmmnhH2o
-	blbjs46fb5BBNCNdHbaho/EO6/+timY=
+	bh=Da7ycG9csMP+fpUjRosdOWWteH8STFbXKXMfhRXfdNw=;
+	b=Y2DIqMP69gjy2EGXmE0Qidi6GMJeWnhJIsR5NRY6svyqFFlmXSmfdCPaw284SC/G8kSFml
+	Qa+jGGmlErrjFEa2xkW8zIale1pZ/dLEi2w6NrkoR9vVUiJ9x0BV2uIIvUW+i//gmn/7ZN
+	ws32nFVvwETWNtVvfQrQnXLN9wJ6xlw=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KT7u5wgZ;
-	spf=pass (imf05.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kDpHddic;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 45C07408C8;
-	Mon,  7 Dec 2026 13:47:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B182E1F00A07;
-	Mon,  7 Dec 2026 13:47:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8CEE762154;
+	Mon,  7 Dec 2026 13:49:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5251F0093B;
+	Mon,  7 Dec 2026 13:49:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651266;
-	bh=y4nAB9uZ8Iec/W4yFOP5Go1AGeoktrQQ/PIHNTmHPK0=;
+	s=k20260515; t=1796651382;
+	bh=Da7ycG9csMP+fpUjRosdOWWteH8STFbXKXMfhRXfdNw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KT7u5wgZBReQXggS4rmwke5TWt3njP8UL/doBEWrb3k9A3vXwwpWPXytvT6Obwt36
-	 DaP06KwDQZwzqOMhdAFElLUMVWpDtEMhJFRjuwaUaspit0gayUM7gaW93AX4J+Ffrk
-	 c2+ldXhsUDq5UxZGSDeQBLamsMj3rKtMhVKiInKO1BAChMDWsdfLh2XXBXOt8k6gob
-	 pXtJnQRI1Dp3+tfEizvq93UEud086T7jbj2VtVtrvwZ5JQNoTohVhsxMvyqGq+KmmT
-	 wmOdEL9wlQLzIjN8UyqTe3wOwgF6OdVZEgaaUr5v7tWFXEXycax6UxbSqZaiCt7lk9
-	 xxvTXu3k4JCPQ==
-Date: Mon, 7 Dec 2026 13:47:44 +0000
+	b=kDpHddicn3OaeZkrxboJ0iSGjWdHjDJYxYLdOBJqR0BsKY73Q6QqyiA6AZOqQYzBB
+	 xBGOWNAoI88WRRZH5AE6w58MfedTPeGxcjSFFhn6jhUtcP3GHraRwGTFeFXqRDIrV4
+	 fVZomyQmbteqjbK8RobrlhMPgUb/NuXZ7FDLuLiG5Xa17PJetyPvUm7qCQTo8mNjpe
+	 CpTw0V8wsL6+FuBg2iaVjqM6OeCus25VJMx1uobdJa+wvul6KpVc5ZmR6PYA6/6LqV
+	 tf69zLf6ck1JjcXLVAvU+SlaoHqJvPlbBK7D+E5oKXkprbquRJ/Hq8GwmaCXfI5Ntb
+	 jf8aaG3Cvrz0A==
+Date: Mon, 7 Dec 2026 13:49:40 +0000
 From: Harry Yoo <harry@kernel.org>
-To: Qi Zheng <qi.zheng@linux.dev>
+To: Chris Down <chris@chrisdown.name>
 Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
 	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
 	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
 	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
@@ -75,26 +75,26 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
  when MGLRU is turned off
-Message-ID: <axa4dcVBWx0jZZoK@thinkstation>
+Message-ID: <axa5F__BzAO1J3nu@thinkstation>
 References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
- <5373ceb5-3a9c-49ca-b738-7fcb13530f27@linux.dev>
+ <axY59QWm-COPkVam@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5373ceb5-3a9c-49ca-b738-7fcb13530f27@linux.dev>
-X-Stat-Signature: fko7bi38hbfscqium8g4u9dirf1n4uw8
-X-Rspam-User:
+In-Reply-To: <axY59QWm-COPkVam@chrisdown.name>
+X-Stat-Signature: e5bywyk9xcq5deeg9p3ki45axbaho9e9
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 0800410000C
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796651266-861518
-X-HE-Meta: U2FsdGVkX19xqWUWpRcbIJK1TbjGMoaqHaTO4r5IfhAlIYBzPbtG+7TTR3TkbcEgx/Bd0zlbevx35+aN4m1HA6b5Aza/IaXMWQbCGXRHMQ/1q68UtphtPtcGu30OmKtfpvRB4VzHLbE8MNV4I8QbAWjDDSWOsq+IVUKQKEuES2Nhnhv7aZrMsR4RV9ev8eqDDXrdxoS5fOgomjVpPGWP1QVyaeCFKAxCwVYb5j2HHWT+fFBlswyCGlG/Wdcy7EqEfuiZumgOC607YiJExqmMxS6jXwd13w5gJYrwLjfApqX2lQTuzdv/bf+xw73nni96aTdXQfj8QK7n5ojsdqDU0ngccS8IkIk51yRVtcYmhgsYRu7s4BhWMNcZMWHD7bpzuS4MOz53i5Id4qURi03qgTnEZCXkCayDjmCm+7YbpAmdGSbUIWbSeqG72XhLJNtEOx4C01oH++VvQ+9gY6Q0cvVJaTDwXYu6sWQQ/UELrfAza0rCfkslb/d8LjyuTh09rOug1lmUZkOpCNXihc2e2ojY06ZHqCWkDva313OdMKEU+pHE7PDyj/JwrM1TsvEFtwqBdPPYLU8ijykpnJzsc4EgNrV1fTlX9yKP0c7okFwRz+9wEdYien1BxIInPw0pH1ppsC/Jx0DlMcPcHG8BXWI4kZzBB6Uf7zbRDeVjApKCX5fTgWdx8wi6QGiasrFnlcIs3nPSb4NedKKT4dASjLotqB52adWOfd57wRI5snIrX3IvjfpNFqZzNu4HnQyEIQ1ifzy/RfGY8uBExyJkyFbaLtBzUh4MM+KVQvtKgtZHQzEWn/L2cc0ipM3YbZoh2JLHCnV7HhIT/o5EKGbRnfRQMlNY0ayREIGEo/X4x/1Y1P/yp1XkhRLuIFfHaIzEaJ7sJWcblvR/d/Gpv3TfufWpzuzrzvGLUDzxZUc4HwIfRpUlSPk25djlgCCVlXov0FrjigbM0Q64wLWTskO
- aDQgZTqS
- riPEO4SvFTydEqmAA7K1q6j73wT59HZBZWZAv523Ai3asNS3f3EbdiEQGbkgs+LtYFqkjs3yF6pxzPbYQfDVvse9X1VHxyO1tO0AB7s2S1pVQiYGqO8hgPrXQR+iV5FE8oOhzr3rTdywBwihZREWriF0dwz4t1lSZpvBrCJZpU/9iaJEV/Ej8edYOEssnVCos6y+SjDJDRvyL0twZrJx7eh/dYX1eSNXlXJo6faOqvd5bJBL4B1R7I22KbNtazJFi5ckgym99s5aABlCfrLarZn0a3tonMxGcAgm7WnyaIJNLL+rjeI1vf3Zsnb0bhF9WP0dKYOYVchQkaEhskXs7s8tyPPouoYu9WtBX0DU9dwuymz/qIJ3nd868FAa0Js3gJ0Tq1a1UIklPsGQ/mEAxan1Iuz/bgmFgYZQ76Pj3nc9ocEgXQFiTGbv9aZOzJl8nEFYddMsJ/tug4z2doGl9+HrKLMsn+PImp0fw75u8ZaBk8EcGE5GKzgCKZqt8mCm1/GsMXUpB0byJ0hHxe4ADz6/cWw==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 28D5B120014
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796651382-524391
+X-HE-Meta: U2FsdGVkX1+SRhWKp5rJjlXjgcaFcYbtNnLlPkjfFn1oIbkAPt9Lyw1g5HnbyDgQwm8lxc1iPwGrQFtGCff1VmCnHvckl9mvRDHddnD/K0sJ1ShE/vreXyqQUioAI+WKlMqWpIwrQwZrkDrAmut+2R8x8fW6PYBvb5cl2OdyvOh1HOp8biJFejw/olp/N1Ncx4/AdykZdqnJ75PhkRCtdW/0H4ZsAjbfGrrA4bA7khDgzfl7b/nOX9KJTkRDlZPSUQ3y5g6fdW/G1YFU6Wp2rP2jM9hzgJMMOlG2q/FP7PF1r/GNaaF9kMc7mxkKO08FVQnrOviyXrFwMgGdsg82HPBpRX1Qm8NWy4xUzjJA8wikZpWlhZxaZGKR+92U6wujnFXB92XBbsrlgEGe+flkgRkgyCLYsGsg/AYTBj/XY+FpfTijI0kDLA73bPv75CChBxsaydq5OC0luwBB4KbAYbAjNA0lDTiJmrCrQfmLB1zGc7uGJd6q9E0Jc3cTu09jYS4v2haMvlvhKSOSnznDy6ntBZxsD6BXJSDTxLxZinVKsi6SsspTtVC4QNci56mmQqMunc7+t8XhG2au/f8BJ+MjmvzTflc3oZxNPgi4HLmDU5F5RdUNldMVr6Mm5nPMey2YEBq2kqe6S4/jJ5cMV9RPdkceRDavKjzpXxr9V/mjE85a5BrZMw7NtA5Fw90aLiMLzEBM04o5pLArgUeCpuBqw2LJ5rjWqCu+INbkf6gIbhP9oUpnX4YeEo+Lj5CiKGAf9gsqlj+rNTsS38pw4TS8dktv9yFCzuwnB/ErNojB5pJjtzQh1hayE16ak+EK15HFAXzWnvJYRnnvSQolRZf5TLlpZaa0gSrHJfXt7z+wBcE6XDnSbFh2bqT5dZY48xn4oQTj8CHu50Upb6RSz5sXvw8I0EjtHpwTEx58+/AIDlOVAuwdXi9JX2ieRtQacvhJG6rqXTbwQ1kjAEe
+ ek8ZeuV/
+ cHIVz4ULV17x0TQUZB1xwawnjIXaD2Ic0XMrpZAnXfPYQenKjgKWfW3Ws8mKFE+F4hDgGVrgohod5268ShSJlNaQQ8GMSyLihm3jAwRVPT8GPInqtKdzuJqDkc8Gv6v8Fyu/op8AJycc3MIrAHDjEDsF/G8086t8FYbZO1t2jKp94CSJVfGPlqaPBdGjCFrpr36M98VF+9mI781bDNCvklWX6zWhoMXIXN37pQ88ystZXEIDiggsWAdXLkq9aACqtT6u0xZGl7v0xZVRq6f3XLu98m7t5NHbxl5RuPgDcPkcm3P8QBss/2JoKUlKMy1zCJH8fk7Xwa8jaHP9dpBP3aiFz5vVlfY/ljruMFrzdQeyDuhb9u2MGetmGlhkJRJUEzeskUzALCYmp64aGgnAqqg+NJcAE1nrevQWsEg7vh9eOWS7gapneHWSd6uqzq2Yzz96igkrI7lBnTHTUWXWBu7HR8+K+cMOe9FhxluVmsh5sbjTtIfLPOhYC3VDBtgu3nY/KZwI5y5sOSJ2PTE7Pu+unXw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,47 +103,21 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 10:53:05AM +0800, Qi Zheng wrote:
+On Sun, Dec 06, 2026 at 08:45:41PM -0800, Chris Down wrote:
 > Hi Harry,
 > 
-> Thanks for fixing this!
-
-Hi Qi, thanks for reviewing!
-
-> On 12/7/26 10:15 AM, Harry Yoo (Meta) wrote:
-> > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> > index a44cdbb30569..63bdf6900aff 100644
-> > --- a/mm/vmscan.c
-> > +++ b/mm/vmscan.c
-> > @@ -4725,6 +4725,32 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
-> >   	}
-> >   }
-> > +static void __lru_gen_reparent_size(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
-> > +				    int zone, int type)
-> > +{
-> > +	struct lru_gen_folio *child_lrugen, *parent_lrugen;
-> > +	enum lru_list lru = type * LRU_INACTIVE_FILE;
-> > +	int gen;
-> > +
-> > +	child_lrugen = &child_lruvec->lrugen;
-> > +	parent_lrugen = &parent_lruvec->lrugen;
-> > +
-> > +	for (gen = 0; gen < MAX_NR_GENS; gen++) {
-> > +		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+> Thanks, I see the warning in lru_gen_exit_memcg() and the skewed nr_pages
+> left behind on the parent and have verified that this fixes both.
 > 
-> Do we need:
+> As such feel free to add:
 > 
->                 if (!nr_pages)
->                         continue;
-> 
-> With that, the common "this memcg never had MGLRU pages" case is a pure
-> read, and the redundant lru_gen_is_active() evaluations in the loop go
-> away as well.
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
 
-I wonder how much we care about performance here, but this seems trival
-enough. Will adjust in v2.
+Thanks a lot for quickly reviewing and testing it, Chris!
 
-Thanks again for reviewing, Qi!
+I'd keep the tags with Qi's suggestion adjusted (as it's a trivial
+change).
 
 -- 
 Cheers,
