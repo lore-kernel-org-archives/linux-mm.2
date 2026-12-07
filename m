@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48C09606A334
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 23:23:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6B3C606A32F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 23:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bezw8fCC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf42bwUM
 Received: by kanga.kvack.org (Postfix)
-	id 35C8B6B00EF; Mon,  7 Dec 2026 18:23:42 -0500 (EST)
+	id 9193D6B00EF; Mon,  7 Dec 2026 18:34:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3349B6B05B4; Mon,  7 Dec 2026 18:23:42 -0500 (EST)
+	id 8F0EE6B05B0; Mon,  7 Dec 2026 18:34:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 24B146B05B5; Mon,  7 Dec 2026 18:23:42 -0500 (EST)
+	id 7DF6D6B05B1; Mon,  7 Dec 2026 18:34:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id DA7D56B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:23:41 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 78263A88E4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:23:41 +0000 (UTC)
-X-FDA: 85518766242.01.95EDB17
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 206096B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:34:25 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B289D40B6A
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:34:24 +0000 (UTC)
+X-FDA: 85518793248.02.DA1B0F0
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 73115C0003
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:23:39 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bezw8fCC;
-	spf=pass (imf22.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org;
+	by imf24.hostedemail.com (Postfix) with ESMTP id B0A2118000D
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:34:22 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jf42bwUM;
+	spf=pass (imf24.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796685819;
-	b=uxrQHZQD2ccxjEGsnvA2Zz6dt80gr9Fzc1CPKCKfNDXaBfw2pqA4rmfg0/loyu5fncwlW+
-	fiPnkrOBqRklNRm9w/vXJy9f+E91KkwIC0TfdTgNCRVfRkPadMDPhmumv1aLRj7OuUlFQb
-	qYlZxtJOoHpTpbu2aBym8dpV6K+av60=
+	t=1796686462;
+	b=cs0nxY9cEJngnm5jkd3hWTBdVDN0FzSVom2/Yl9HXaJE+46QiNYJA3Y1Afp/0G9A1xT+pm
+	INfgFCtGEs8TMx/uOpcPsVRJZYcbjac9QAbMDit/N3WazNIWMym0kQFV6zVIGGH8KjZOOD
+	x1GUA+9E8ZlQoOa+dGvtMvVXyoaL0bk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796685819;
+	s=arc-20220608; t=1796686462;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=INTPKoGx7O1GSZQ4aWWWiNriiRJueP5AFKkrQuKsja0=;
-	b=8aoa8c5p3RGkVTmYmty4OKSs5m0QpvJ/fClQcHqUzV+ptiATcVp/djXDu1JVpYEsXOl874
-	UFaZMP8QeJI69Xq8ieAoGK2UA7HWcJnGhdWyhhuSjBvKkD9hw6QRgVP0Ixz7eXUTrjJHnn
-	pkq6VsUcVoB2C2D+Y//OOUiCA7duSkc=
+	bh=BrPKX75OXGRGOJnRAHua/M14LGkD+PneG7FIPMLyfkY=;
+	b=shz4oWBd8+WCS2lS+U91+8JX8JBZeHy26KtOs1EQYSU3IHfognVLsa5/FyFekvoYuL/lBH
+	Tnswl4r0XBA18n6+XehkeRO6JhWgk4cKBGK4VD8EENqh0sw0NLxzrmfQ3O/RBvW7fICOa2
+	yI1S4tsdr18sQSfbonBgVAX1rXbrVo4=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bezw8fCC;
-	spf=pass (imf22.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jf42bwUM;
+	spf=pass (imf24.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A1926410DD;
-	Mon,  7 Dec 2026 23:23:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A563E1F00A06;
-	Mon,  7 Dec 2026 23:23:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B5E1142B87;
+	Mon,  7 Dec 2026 23:34:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59E0D1F00936;
+	Mon,  7 Dec 2026 23:34:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685818;
-	bh=INTPKoGx7O1GSZQ4aWWWiNriiRJueP5AFKkrQuKsja0=;
+	s=k20260515; t=1796686461;
+	bh=BrPKX75OXGRGOJnRAHua/M14LGkD+PneG7FIPMLyfkY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bezw8fCCnvzR8uvYS8PfTM+B9e3TMH1yWj+98J3YwsrS0ei2YQe8J1L3KCyMb8j+J
-	 TdATbWDXTVn+FLYSwYq4z1lKj+xgRWhVhcBc7yuwj2dhKDcn/UbBZjhzmFEaOrXXSC
-	 7QS0+biOheYc0zgdVcr7h6UhLnzXLwuZiKud3aXx0KCA7mVGJZJpmWUer1DeHGtSzS
-	 9/WX286bT0dgdSAspzfBN9re9Pps97vtjSIhdqUF8euujuAlrqyQzxxaDUPpIeEZ0j
-	 cRHSvjde7pMg3Fvk/9c86ki88oPAvtj1VEgASHc+gRZdEjpqs7bakaOn7mB4TiI0RH
-	 DMSqpBUHfE14w==
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 2F69B198003A;
-	Mon,  7 Dec 2026 18:23:20 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-08.internal (MEProxy); Mon, 07 Dec 2026 18:23:33 -0500
-X-ME-Sender: <xms:5z8XaxQZnbmLaNjLGYJmVRZMn4j19NFahrVI-tO75EG6UPo5NN6kJA>
-    <xme:5z8Xa8W5VwTFVilvzly7zLCFpG6BSz26755vFqvyU-TqVw5XvaVRzpHC9q3PVmHzc
-    2_tqATtHIDI6vQu5pyjO7aJHXGr7hnm2XmSJgrVFEsqbmKzWAc_cQzM>
-X-ME-Received: <xmr:5z8Xa-DjiXVCTn4Pjn_GGnDAA602PCCNLYMFnYK2h9xo3FCblsOORw7qxls>
-X-ME-Proxy-Cause: dmFkZTEwyDDINFhHiGYLwON/oO7xGjQtvMO5RwjpZh/Qf9ETSJEW2LsWP2o5I9lBg/qymX
-    qzuUjQ9hc8K+BXDNqvGT/DoT+xUB41j5MT42UyC8ixBhlW1OjmdB15xfvL4jcTuhYzQ6CQ
-    5gucGuRLGzXUBMqvtwAOD1jjZx/zoBF3r+gGMGjIjIfI5FQPoqOkYmQqOQXGRqyyssN1SF
-    k5old62QHh2X1c3p0KQYJSA80oiSE0YpwrOIeO5FMntxpoYNejaEwWoRVY64VQ2g9i79ck
-    Ncl6h4xjepVYFKcfqy8GrMAnQsFT/BV8nCjSCsrvHDyMvQza3zr3WQIZajVRzKvAakUfCg
-    O4P5dCdf9Lk6CFJhMqYEn9AEs0wH6CuOjtBGIz/nGkL2XHsWed+e1mTBTf3RWlV7xsNIrr
-    6TobmfQnLwT5j7BNVQxTzMnOaW95fra9jbB9Vy5xz2s3RG3g4jagm00kq5dCwF6fhF73+c
-    /r73IUVjZzYrSq46nH2y76+5MeXDeweZRRNbcVu6dkGUnK86yPf3MVNOj3BZ8jcpv64i+j
-    PghzOgd53NMuOsayGuet6+g//DYWF5hvlfUL10pRIrUqqEp31l0HLDR4CWenyrQDnEYnBu
-    E97h1ZCJFxPLlLU7+tVfdQXct7e2tw+1su/C5q2M7jyKvXsyrICnZve4yt9w
-X-ME-Proxy: <xmx:5z8Xa_FOs7GT0OrhslDCS-djAwdcdcx46I695nr7ZtL-1oq1GqsCug>
-    <xmx:5z8Xa2dLKhlbID7WtfKjKBPLWQqh5Zsc4feTO0E_9ESVOKKopS43Jw>
-    <xmx:5z8XazGvtnhdfKM9_UYZ5KhdDbTUVM3EwCJRe8twZ4Mw88XpPE2azQ>
-    <xmx:5z8Xa2KAyZqm8GBha3rgtUCbmuClF93UPEQd3sqKr0lBOxz2CnBdgw>
-    <xmx:5z8Xa4sjOhfACOWcnJHSAilUDs6LKKsXy7lgm-j3OTwzBF8V4uxV2H8p>
+	b=jf42bwUMMjPDC400l7qYEGCvFQfYEyrfuxukM26109wEzNxvNlWhNJzibDojXrgSZ
+	 nuWxx+VkWbnVCuJGLXSnapyQKTY+vkxH+LvDQwpy3X82t+ntEIYt2rloUpHjZDR+Gi
+	 IXmy+rcxxbNUiGK0QwyJCgGb/KRzGSOiJ8FoRuWW0gp/+BLnmDVna7xnQKWQcXyEwg
+	 1+PhJQSE352Yu8+sIOT86l/ezdOGcuBTxev+IEu3Ji2ptqfajgPKhUhQI1E4XN6OHe
+	 17I6M8LlJY66oRgShBESST+1djn9rsQ/OqI6CtTwBbQ2C+S3ADpn56EZSZKi9gUnj+
+	 xnM4DNJ5WHsmQ==
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 0EAF8198004A;
+	Mon,  7 Dec 2026 18:34:02 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 18:34:16 -0500
+X-ME-Sender: <xms:akIXa8CbdpQBLoaDc5ctm7E9D456dgTcDsb4kimhrc_Gcge454Iwiw>
+    <xme:akIXawHl6jyPD2rctyySJYJ625N9uYwohsJGFRbPP4sWjHq4gxM7p4s-vlEDHDx5p
+    8iibBOWyCTwJkhaJ0z8Mamfr-WB9F13BwmK37vcqAneRYeh0yAna-lh>
+X-ME-Received: <xmr:akIXa2w0W6hc0ovrG28iA7uT7TFLyWZf7jEqfycgZBhpboWxemrSPMwPj_I>
+X-ME-Proxy-Cause: dmFkZTGpDXYqCg3DkO8DfuZjvbsFtT2fUFVwbLgYXqQVcRuNKWKhmnPKbIcZAsFm0eqcPa
+    nKjcUHiaJQMsfaVqC/bMAEn9aqOh9QnTvdqAojfUOVezX0cSDg6aJRDeCD7njw4xQSCM74
+    3sTZlZfXIC7Bv9slAtzIs6+ZiA1s+h5xdJ3coewwhRtOEuxMI/k6XWyioBep17Gr0iQnK6
+    VhI4kBn4j51J/rPBuHwP+wZYpK5ngAKRIt6t6zJPApyG1gQVRZ5DJv8b/lgJ6Lf0vZqbsB
+    sLXci7mDIpRWS4RnIvgomajdrHlm49l1TcTu2NABbsJz0XbLtmGTwWI6I2CMMtNkEREKjG
+    wMPirlQYZyy7jZVbjFe+CtrTImmCp4/gEnZTo9DfUHXAWorMHWPYyJ45OcFT6vaJFBGY+P
+    rkRyP6vymc2fngiOvvDArsEr/mth1AI+j2Hb1qHuD9TsotunjDn+cMKc6LeIty97tSjOv/
+    I0Tgn2OztRO6KlosdoQbjbsferP7SVOb3/Vj4BoKGN1HIqh78lujboSULO2qf3OQQ9xO9N
+    Fc9BtuMwF3XSF96UqBJlDlLYfRTldlt3aMyBSSH7fwEUehLbANpu2pKBIwE9KT2tYrFiI1
+    BRxMbvBcpSq2jXqtdpvbTW1IG6tmXrg7hWc+21Am7DZv5+Jl/oc1lDsPvPew
+X-ME-Proxy: <xmx:akIXa41iQAwJSgqXnpeYwpaCldAap_qIgDO00WtHBSrDv5XLi7oIow>
+    <xmx:akIXa9PMqcIFc74b6H4e1BK4k74YDXZGOPfvi2M9dvvTgU5nf8QMGA>
+    <xmx:akIXay3S1ylaoaB2WbWVkJHIwSpYYru14nlRHST8odAFoWdRKgOXuQ>
+    <xmx:akIXa67No5PtHo-cyKE_ZHVDhXzd650svrO1JN4Q9mVoXDXwcAx53w>
+    <xmx:akIXa-dUr1ekXZdgJvbj-IU4gxvurftqW64vNYQ8z-Yt_OWzuYjsYc90>
 Feedback-ID: i10464835:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 18:23:16 -0500 (EST)
-Date: Mon, 7 Dec 2026 15:23:15 -0800
+ 7 Dec 2026 18:33:58 -0500 (EST)
+Date: Mon, 7 Dec 2026 15:33:57 -0800
 From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -124,30 +124,30 @@ Cc: Hugh Dickins <hughd@google.com>,
 	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
 	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v2 08/31] mm/khugepaged: flush file after unlocking
- folios in collapse_file()
-Message-ID: <axc_0sALCYNmLMDh@shutemov.name>
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v2 09/31] mm/khugepaged: check for uffd outside the
+ i_pages lock
+Message-ID: <axdB265k2AcATuJy@shutemov.name>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-8-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-9-9aad65727632@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-8-9aad65727632@kernel.org>
-X-Stat-Signature: 7oewhnbjdw9zqip6m9t57i4txpiuj6uk
+In-Reply-To: <20261204-fixes_core_3-v2-9-9aad65727632@kernel.org>
+X-Stat-Signature: a5jiizmhamprgryaj5ckzeot16smaexw
 X-Rspam-User:
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 73115C0003
+X-Rspamd-Queue-Id: B0A2118000D
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1796685819-141012
-X-HE-Meta: U2FsdGVkX1/nVTME37+ByICLZtBlFxVpuSiC/S7g3jM8eIOhcLNwmtqX1cf2wetLM2ni7YP2u/tJJOaY+52qHC3b0spb0LlrgAoKTZk7GAXVjiltZ+uBNCF6iZd1q/5lx4rsEC4A3X6M7m0mAlw07SUqwZWYLR87I9Tz+mdnzAI/wIKsM8femAUydywju18lYoJeulEvlXwF7CoRoGFrbcQ2XxbmS4Ml8JhChVbbpzgyDW7HwnRLUn6C8L3VWk2jStMTWnyILWBA5J0Ve9XW3MroC1gy7cjDWXMGmlhod543oJntLgue0ea08Jb3x3ikV4rBEoUawoWRvEZhuHJb8/LGN7EtG5M63z2IyU/qrtiqSD94x7BfLa2IaEo40RYxGhW6Encv7njJs9pm+IAlsMQUSsbNRnN901nE9912vFgThjlaZafleb0y60cTwrzhe0V6HL9JoSlPpykeBQtbsvACroYFGRKy+y4RnZ176eWdsFE1kvS8hKv7klqW8dhkpNZbUfELRGkhssoERJo2mgY39MagfY1SQJDotLCtwQkAzoTT2NLyO27Fip7oQSLBDSsV+FrgdoPCcJevdq8dkueIjp9fyLekoNEJJe1Ila5q5jVvuwwZ8uWTRQndKlSbBbTnz5gu0RAxu1yNvHZ10G0tP4msc9pwa5hQKydJogWej9rmFj094EILuNXQjvgaeRRe2iq4WmGAdHs2L6RbXIuQdkdYy/IG4WTYyutOyYPOQLhu7G2R3E9KgQLPmM2D+JrFjD+av+RSuohPMix7scJ/MXLwkXkjKrJYcHb7mI3LPX5gUSFtYNI5g9RB1LFmxTqm3AiuwNoZZBdaenlN2XCpVYp7NVC6b8tI7mGnhHyemuzQr3S/kVk7U4mrnWJR3OMtwv1AzCc4ZYsaN5PCTxY7DZslN5Cb/MF9ZOdy153W+JOuQff1k+p2a6oeJTbAS0toK6p3hxjw8A15VtU
- PbBo7P6B
- NZdpn+1RNbO87qFLQ7eW7A0XvPckG1EmJ3FUsGv4o4uV+SENnpFFNXudraZ7D9X8/Xd9qLWEY/cA57OxkdFwe68FhH97NIGDp3p4lOsExwi9WXx7kvYZutCBCKvxIO6fdwKQ7oSXUA8T7uC2J6A17neUZpmcSUpISzgzeC4Y4E6eROd5Mlb/K6LdPnBeaSKWBIOxSAOokBDq9zOTsT+yORiwY5LM5a7hrAH7hHola+Faltx03uG6h/WZywm3nE/KMUrZw1MYB+eP598gCwPyXv18R9zOruOv0u3RpvJirn+bdpyPYq0FGLiKhI5VJg16Be/xGLXwD276jC6SCneigm9rT2uWaNjzUVt9IrXmAetbVdDAYOMw9LaVTo9Gq2Z0wzJ6VUwvHrvEvF4uhcW2Y9leZWBfEQUyWdttQwIvLbRlSHonDJ1qGSg1Sn7KQYaGm0qMEELWnQCkloAFIQVDMgPL87MCEpwL8r4+fMoL2EB/IwP73sZcaLNckYtIgGYeqXFTClxI8l1rj4ghz6keFa9TzD9u5OHu3vShqGieSDMah2uEr0sNCzs4xr1paDaE2NwZNcQSR85rpfn6xd9vhBXrek+nCGM4lYWQvLcRisXRx+znYMhjtElc5q3md+DjQmD+OJE9GvE4v9iPuThEZCbq46CpiVid6KGO3GqlG5frVqoadQr0Mo6txFQx9JuA19auz+dvzhcigfGiSWQk0gKv5oirQmZ7sN1jgc58UlY/KYn8ccW6A4OT2iJxcBJMUbOOm5nMo5u7D0M4=
+X-HE-Tag: 1796686462-885488
+X-HE-Meta: U2FsdGVkX1/iu9rDf+kKC4A1JhGTtPMEUV4Qhn/joFRS1VvKSRo65Kw1Y7ImM17sglV22xHC7gxagbJbkSAKv/irCm0012EDA0qVotUSdTyJifmRMRz4cAfBLiK6+Np14DXFayb83KJgZMG/S1b/RbNq8FdcDMMQBd/oCbtPIUKq3sYV3mStzGGlJ/j5QnhdSMyGIIQe8LWS6IEhRZf+rXrYDTwmkFRQLEheJIaWS/o/LQ+PDXZbG4BNKkOhw/bFww02XP4fnHLEKZAkoYMI/lr5449kQ9KqumTQ34fmvdQs00MRDetM89zw9Be4U4ycN1PY3LgaRcw6xDLwGVDo0pSQDhgr8FeUg+bKelRC7FzaAvPPsp4YAPLz8GNekuZldJta/xoLNBeNFmOrrP2Kro9e6ZBrlYVlwntlceeRT0Tg0RnVsWcikr//H2NMIu5jIp9i8LWh9hX0l1Vk9/pn6tJm9TAoIjxTF0ZD7xGDedyxKHb/xOdP72zFAB0otRsmNebPSW6IVzGFL6G5St1hgEGfTI49LyYit0Vy9dy95EHNSqdvCjgplZlCMccv9d6PlQIx2KXInGuMjYtrsHN4VWAnffaoHvHo+X7RsEyoN9UeNrq+inROfRv5JQlTQmvwKZiMf9UlUhaAVUrPnZrMQzWTVCiSNhFh/OeyOFMB1u8EdUQ/++ncEeTvi2gbJ96aVcH8FsOOaePrnkhYHUVjZFMtC3qGCrSwAa1L9q4xj4+qq4uiZCSJaj0blv5Hxj6JgG8aZILJUVW7mpp6+0oMJGnBcg0CyazpYAIsVqK+/V/aM4dDBuwXx3yaFUGKlHyr2os5E/oWUeDiRTMfbiCBXi7u53zsnlCqirIFzh/ADQ/A+8GcDp6JV3IZ05pyy2HWgEh8DiEsefogkc4hEUT1lz5xORcFsgFyFabqG2RIiNHua/yn0wuxgFWzj74juNwhc/z6TQMEcOXknhMqnEd
+ yhFqxbOl
+ RpWZoqha1mXi5Nnen0phORSAnYAyvU8vi/gh7OUPXLM+erd9a1ColdGAVPhmxFlNKotI3SEQ4dvEE/ibMwclvgQVOmFJAP7IzElxKBTBFG4g152U72hJ8VLj+x3MnX5HhBgHTiw0jIdwfJy+yiq1NfZJM2KJpvwLdD4SJw3UtgAmRr8CjpFbp6k60sv/Lg0k2O4DaVIrxMtSsSaN2ZI811Oj7FvCpyMUCEdgTfDEm+m9GujiDg50R6G8ajEm7UAzLIgRt34KHDq6ThxEQzYaRvE4No54DHQRZRHABUYek1DfeNHM+ChYZ+jUX6kcrYsB6zElvSEBfKVvlPANosjvrN2/98ZRpNDug+G/VydsAeOI4/Sh/XiPrWhkRLBze3s6+Y4BdBpKl1/C83Im9UsLqf4u+wzhc39YbX0q+7vmjizD9D1RqxBos/+2oh6TTvce8/nbS3ocb2WsZlj+w8E/qO27ObFyIAvNMFM1pDVKa6CdmpQjMIImm9tfuu89gEEQmrGm65f0FD5kWq6C2h2NtWHptFVNWiK7nYgSYUeLVkiwF172eLazdLkl6t4VIsTG6yQn3YXoEqxuGcTeNRlfey+CYFx3CdchB07Mf1jdyJqyttvMk2Ti8YpA2gGf/emGKJaMpOAjrm5LRuCjXfauzPPx+SXIhQA7pc3WP/rbK9ZYCNYhu3BR6wcuWi1uC2fUzgN9PEHywaJnCjYGsXqrwLUnu2Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -156,39 +156,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 01:49:59PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+On Fri, Dec 04, 2026 at 01:50:00PM +0100, David Hildenbrand (Arm) wrote:
+> collapse_file() walks the VMAs mapping a shmem range to check for UFFD
+> missing registrations before filling holes. It does this with the
+> i_pages lock held and interrupts disabled.
 > 
-> collapse_file() calls filemap_flush() when it encounters a dirty folio in
-> a file that is not open for writing. At that point, source folios earlier
-> in the range are still locked. The writable-open check is racy: a writer
-> can open the file after the check.
+> Consequently, a large number of mappings can cause excessive interrupt
+> latency.
 > 
-> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
-> takes a journal handle before locking folios, and a journal commit blocks
-> new handles while waiting for existing handles to be released.
+> Let's fix it by moving the walk before taking the i_pages lock. Hold
+> i_mmap_rwsem for read until the retry entries are stored, and take it for
+> write when registering UFFD missing mode on a file-backed VMA. This
+> prevents new missing-mode registrations between checking the VMAs and
+> installing the retry entries.
 > 
-> Consequently, we can deadlock: collapse_file() waits for a handle, the
-> commit waits for extent movement to finish, and extent movement waits for
-> a source folio lock.
+> Move hole counting and retry-entry insertion into
+> collapse_file_mark_holes().
 > 
-> Let's fix it by deferring filemap_flush() until rollback has unlocked all
-> source folios.
+> Also pass end - 1 to mapping_rmap_tree_foreach(), which takes an
+> inclusive last index. Otherwise, a UFFD missing-mode registration
+> immediately beyond the collapse range can incorrectly prevent collapse.
 > 
-> This has medium urgency, as it can deadlock ext4 in some scenarios.
+> This has medium urgency, as unprivileged users can trigger it.
 > 
-> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
+> Fixes: ac492b9c70ca ("mm/khugepaged: skip shmem with userfaultfd")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; simplify comments and description ]
+> Reported-by: Chris Mason <mason@kernel.org>
 > Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 > Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 > Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
 -- 
   Kiryl Shutsemau / Kirill A. Shutemov
