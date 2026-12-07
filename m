@@ -1,96 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E027F606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 10:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BBA3606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 10:56:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5YZRvJF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmDulwX
 Received: by kanga.kvack.org (Postfix)
-	id 98DF86B05BA; Mon,  7 Dec 2026 05:48:20 -0500 (EST)
+	id 114326B05B0; Mon,  7 Dec 2026 05:55:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 93E6B6B05BB; Mon,  7 Dec 2026 05:48:20 -0500 (EST)
+	id 0C4566B05B2; Mon,  7 Dec 2026 05:55:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 853A66B05BC; Mon,  7 Dec 2026 05:48:20 -0500 (EST)
+	id EF4806B05B3; Mon,  7 Dec 2026 05:55:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6BED26B05BA
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:48:20 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1016B8094D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:48:20 +0000 (UTC)
-X-FDA: 85516862760.16.3164C3C
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 586611C0004
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:48:18 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m5YZRvJF;
+	by kanga.kvack.org (Postfix) with ESMTP id C5C7E6B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:55:53 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id CB265140874
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:55:51 +0000 (UTC)
+X-FDA: 85516881702.21.69430A4
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 314DFC0015
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:55:50 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LTmDulwX;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of a.hindborg@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796640498;
-	b=s5Kt2vRwgVRM31pYNwrk0AApVJQVfxsso14lJGT8AOBA2dh/SVj1GajILip9R+Bxu2esFT
-	nUUVD7LC+ODbhFzI5wtbEVOQdOoqsUE9DTxRkOwrIdFq878fGtBvIY2XzGqI65gkBt2Hvq
-	4TZsu95/JHCW8KZXKD2u6AT4JScPQHI=
+	t=1796640950;
+	b=q13KsKHlnOKY6t+9lF3DXAHlSeDpQlh7tt+M2Tc47pqWvlPkMtSBrbvjDTFGnqaVmT7RMD
+	Xc3PMvxfBp033hZwvn0iI4tjjEf5kxoE5O3eLnegR0Snb1fasCYQct6BjYAi2OR1PGUxMf
+	9Sf7TG/WIR3taUf3gSCMlxlEtC6nlNY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796640498;
+	s=arc-20220608; t=1796640950;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=clxiQOmhcR2pSa3x7EznWScrN41+WHU3AeNN9yttRz4=;
-	b=0egMMjTdeFwQ5zj4SZYsVsKPIgrrRsYyZgMYPBlppLQMVV3CiMaBJEspmueh5VXL3d7Llc
-	iqIyq8SfZfzwp11yAt08+bJIT2TfxqFbQuH9/CTNSkRUmAZQA0cFkQAEsGVcZKn+nhd423
-	MD6Az9rZyZspq8TWLM3teF8bnDy06R8=
+	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
+	b=6p+C38w2OAfveXZfJ+d2eNJN8qAertRwIe3/xJbwzMUBVRykSo/+H7+hriLlcXlwdOvm04
+	sQK3opTaZAEog5gWaqXSEJQl+t/2LFJ43+yb3C+2zWF+b0a+9OnepauOa8ZXQBnv4xATnZ
+	9x/kdjTdNPQK1e3Hj3DCyGodIqTHPtA=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m5YZRvJF;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LTmDulwX;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of a.hindborg@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7CC6343E89;
-	Mon,  7 Dec 2026 10:48:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 912B51F00936;
-	Mon,  7 Dec 2026 10:48:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1807A615E2;
+	Mon,  7 Dec 2026 10:55:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B8381F0093B;
+	Mon,  7 Dec 2026 10:55:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796640497;
-	bh=clxiQOmhcR2pSa3x7EznWScrN41+WHU3AeNN9yttRz4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=m5YZRvJFKGj/Ex6q5SN9P9c3cYVjFY76hT6pyVBwslzi5oH8fG+fpLEqnMDhSqkBy
-	 hcSoFzBI1eeDOKrEf5TVwBLDIxN8CNdrlYRUhLI4lSG+kQmseFFthX/3uSFhYVaZ0G
-	 n1KrL0cEB/QdWrrdOqGcrNEr/QGzOpaWx49WUWFeqshceQCeF9AdQMUY8itghVZ/DV
-	 DTAjjROsDHgFsXE3/OgvZzIMtAb5KXPtI0RMb1qbhehL0WCJWdOTJxD+R1LGQCLQXD
-	 vEJ2oZYy8ge4Bd7LveP1/fZY3fJiRzCf2fl4peF7LzLbBHf44XU3REb6Uq3UCPzYYm
-	 nIiqFIY50L8VQ==
-Message-ID: <09080fee-24c3-4c76-a912-48cc6496b608@kernel.org>
-Date: Mon, 7 Dec 2026 11:48:13 +0100
+	s=k20260515; t=1796640948;
+	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=LTmDulwXzMSEC4ZPBUPK8aioFmIaqRSYYXt4B8mYNxdnst5FBL2zJcG9p/7ly+vOU
+	 daWW6SXaBbAETlzEJ2GaD5ReW3GN0LCa4n9oJ1JusTvLUtSdDUhjOFULkFXuRnqXic
+	 3WSksTbR8eJXAzcvrEdOAbcO2zTw41lnf2hjVZRoTyWhnmX/axiloLQUwcbs0G7KWU
+	 t6uhJlMoIUwoKIivBprOjdcNkuq8N+CuYA9QdSJtNYT/5OFxHsMe3eqSQWySzDjYiY
+	 1VsiL+pR6XUPfMs0JMHvn6Fk6dbGhaaor/p5jE9ir3Yw4DLYt9oo9Gjhl/4Bj9NyS8
+	 b6bLMHbIJbEKA==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Wilcox <willy@infradead.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Suren
+ Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Brendan
+ Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
+ Mike Rapoport <rppt@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Gregory Price <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
+ <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
+ <bjorn3_gh@protonmail.com>, Benno
+ Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor
+ Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
+ Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=
+ <arve@android.com>, Todd Kjos
+ <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Carlos Llamas
+ <cmllamas@google.com>, Igor B <igor.b@beldev.am>, Vitaly Wool
+ <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, Jens Axboe
+ <axboe@kernel.dk>
+Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
+In-Reply-To: <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
+References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
+ <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
+ <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
+ <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
+ <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
+ <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
+ <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
+ <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
+ <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
+ <879166BB-179A-412E-99C9-A3570DFA6890@nvidia.com>
+ <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
+ <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
+Date: Mon, 07 Dec 2026 11:55:31 +0100
+Message-ID: <87cxrd5pi4.fsf@t14s.mail-host-address-is-not-set>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: drop oom label in do_anonymous_page
-To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>,
- David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, kernel-dev@igalia.com
-References: <20261207-do_anonymous_page_oom_label-v1-1-de9bb3db3815@igalia.com>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261207-do_anonymous_page_oom_label-v1-1-de9bb3db3815@igalia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 586611C0004
-X-Stat-Signature: fm3kqygbhhrahujkatt14inyemc5q4dn
-X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 6qt1rh6fgyedyu57azexchdqwzswb6fy
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796640498-372027
-X-HE-Meta: U2FsdGVkX1+zOOAyFhEAR3ra+ePh7g7xc/8WtAjaH+FHnM+Bb8QR57E2qhz38qJEo4+a4vdU0WCwro0wvrGRwRNiYA3LSrVMFo3jBALWtOkqE6u9q16iEPyz5HR/dfJbxbb/+MI6+gS2AwKheFTJyaeXC92AyhkKUpKx7x6R5YjVC1XgTG2RiY7Qjd0/QMO2KBCI92G5yml13CbrDH/RlEWuAK0ag+USiWaCVWHBTPr91GMNPJBLhY/1CGz9DBy23b+csvC9NXY+ck3j5G3VU2gzGuGt8z0TmNYt975awRwfkLTAnGh6CvkxqC/hgm3fyyU+Ib7pfN1Oe0Z9WrweezwHF6MGfhA8lsPxpKntp7qFpVmbtSPfYLQaaDMtx+wISpktdKO3SXkia8ZXadPD5vm4VdXWcwsKlU+swCduPNaz6BXYSnJ4QHglSPaZ9bzkJFAEHVE2GexL/V2xtBmLY2fbdXEwoVX/gAf9DnzdZkvHLHyCcO0oz+7Vdr2ZyBm1PHY4WICu1mfcG87By3QvbIeD03ytYDTmuI7H3Y2uhx3brxdyBWbjOwzmbJTiwD0iheyoXHWYWDyUi+ob1jzKFmvQZVf1FaHvxMIHBYQNpOToPF6ZxcuWjYl0qfK9nNQtJL7BtXEDhXsOz/4rqZla2bQIwt08mxT39U6RRLYc7cvdnjJGSRUnajMFlzGI9acTylSUATZKbuqVfL6fN5J50BXJkGMDd3gTQoGTUrMXBmdOUdLDcVNB9R/N3Ln6zQc1G7UlaN/79u8d6NyK5ha03YUXfA7Lj/hIAHlYLtgon8glwWjSQ609IdaEgm6BcMirz7cR8IcUu4vK5xfIgcQPTIktn1/3WTMRVXOmresHwbEPe52N+pKBRM/0U4qo/OqkJoVtGfD0/bBd5Zo0UgivieJHzoMsqYqDLceNoDgeOsXLB4zjIun562zGdwOJToBiQU+48k8sbaEw1FCbHtB
- BcKVSNR/
- ujLxCbomc88thVPqyBVdMdlk3rC/57CQJ2CERaRgFBGdw/fJfBDTFiqcaAf4aiBlV0G/laJXiCM+XF1ukUQkBUUsy0SvaVAnw9/SNTRX/VMv3VJXDDD5bVnX5Ax8EqD00V2SrwEjOXAHdWed/5bKeWlgzOXDQhTC2sSUhB/mb+zWgDs3LePMyQVJGcCumLSumJRXWz/7gzRQtFtmfn35C5We17zbjGh8rOM4VfjPtvBC3LT9C+q5GpLpWxYkAEq2RNz3e+qc5wA7ZD7VS8bSuhwPYmARz0qyqOLVQpUrsrMNKSlTuI46BtiELoUQIU2qxIif2P24/levcAsnbj7Kn4fvK4W5bthmaqNi+ZI0Y9L0Bv4aokfoZOjxrTMCKxPUnQFvQM933csJSMYXykq1rlM78+a9KrCMWR1c3NvqIBUuJQlczn1YCgJb8wAiaYbqLh8cBL9TDOwLKqdO4yBK3d9nB6q74y+LDc8K+T2O/8aB1KhjFNC5nO8FkWx8Mixw3t8ZNPYQDFOF0536sFHId/uVAgkF/SJWuX4glaIwzhwr3yXHlNLoX6dmKmoUhIgR/CFNoRcVrVkYISvMCNAylDieOsbeS3O9GBaN8ohQqzK0OPnU=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 314DFC0015
+X-HE-Tag: 1796640950-82923
+X-HE-Meta: U2FsdGVkX18NEjVU+E+N3+aZiJLZNivuaiWaEeKoaD77T05NuPwgc5uZIYxVCtBS0Y/3T/8DtuTNfVvKkQhErRB9nfg9NUr/wzVtg1lwAM5nSk1y8dVIvevsSieRv1xh6DStmzDnR8Vob6toqEFMSwvlAVhzldjuu4zJ74uORm4JSkeGY1LFjz5LuVEr9H2ZuPXpPVz8NOHyUuLD5kz0mGiRnZDwQ2uVRQzApe98TkQGTVwkPXF3eZEwXg71F6AXwzIcwZJlC2W2aO/z9gJ+VJJJqznzB7GBnWELT23VHL2WPE10jrL0eb1ZLeSPEoS/OJru7pI163aIVOBsqojq57WVkRP/z4FxaURUiIujeFMY4H114uBQvinz0+otJonPmILRqTjJPJC77xzhqSD9CIu8h+rzm/y8VuXQyVOy8Xt+GFe1pvLBMfqjYN19KJubp+JwgnxX9Rd6H5F4M5sGbVaYNkgkTDUbLbuv+7ZgnMrRmlAhWFVOX02g903MLG31EB3J6GISsMfsSbck2TMbjaMGzSLkgWxeDXfIMtLMBMW60s66xFX6P1YSt2OSraylFKeYh+NFef0a10mdtgisWrxqAbw3mROX3fzmXMFcz1Iy16wXbA8VxaOrUG5OpizU4CghzJmj1SPMiegkw5qNfxxY2TNPDkUcv+FpbfoU9isqrVe9GZwY9EpHobENPf53C3YKOEg88DZKrk2NqxgXPKXPkBLoRtOToeVQ+AUJ2OoMyc09+34iSKY9UNpwizRKJvvMfXRfIbk/ZYjMWBT2IgnhLFJIy7mRCAWP91w9uR7O1/WegxcvLVEPqlnr7WMYJK3+Xsod2+xYd+4O5ymFQtx+78VlkAXK2acUP8ox60zUX35dii98MVxLmqQHfPv4RG5NDJyzN87AkJvKYNPHSR24zdo9aQVX1QgDl9tLxHcUuwF4uA6nJQS+OEsOxpF2xDJpuwWiMW+LYD447TF
+ pkh8NK64
+ 0QP8LU9elhOagXdNm7awk/EwFIK+gy32TobggM7/oo+m76xoH5mcL737qoNn/U0RVO8ocOlcef7zKt/8aKpwp0pynFMqwy3vBsQ5VFUGNW3fsVgodI8Y1421i2AV89GBIVWbLCUXvYGg09K/eiTzXsVkhduPWyHdjeY0+DlLwjSsxUiqZPezMYsriQ84JtWr3pMw/oGrhgck9bj+B+ia8mZPf6PsA+mcm+UZWQswGD3hRvmXo8djWK8svIKTaYZxLK1bCD94u1GldjLCxJPZDI4ZWWTKOXm+3fsrKD+/5powDGuVuPG4mnnZ8eSGu5KC9R4yJV9QAkddZaV1rkWmRi8aCt9PXn0UGcirULDhhj9HAd/pUApDNsbNhvKsRIaG4TcDTagXg9jp5BlL2W6w+xlvuO0QvCQwvnu/V31KgSqRh/sOhLrNUvlBowQ5jThAeLzLDN3GwYmunVLqyiVWdVKptP70T2k5L7IsN+UAvSrpqUylrw2fSg9oGU2Byj/27Zy7K6p+6ZSjVu3pvnCvBMPDwkMN5fZf6BlH8lpFwbgvo3S5LK5K69t7q8w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,58 +127,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 11:31 AM, Thadeu Lima de Souza Cascardo wrote:> Commit
-085ff35e7636 ("mm: memory: move mem_cgroup_charge() into
-> alloc_anon_folio()") dropped the preceding oom_free_page label, so there
-> is nothing that continues into the oom label anymore.
-> 
-> Commit a373baed5a9d ("mm: delay the check for a NULL anon_vma") dropped
-> the other user of the oom label.
-> 
-> So simply return VM_FAULT_OOM directly, instead of jumping to a label to
-> do it.
-> 
-> No functional change intended, disassembled code is the same.
-> 
-> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+"David Hildenbrand (Arm)" <david@kernel.org> writes:
 
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> On 12/4/26 14:24, Andreas Hindborg wrote:
+>> Zi Yan <ziy@nvidia.com> writes:
+>>=20
+>> <cut>
+>>=20
+>>>>
+>>>> If this is the wrong approach, I can just as well use the refcounted
+>>>> page underneath. I picked the frozen one because of Willy's suggestion
+>>>> on an earlier version of this series.
+>>>>
+>>>
+>>> I talked to willy and David in today=E2=80=99s THP cabal meeting about =
+this.
+>>> The consensus is that in the memdesc world, refcount should be only
+>>> used by userspace memory like anon folio and pagecache folio and
+>>> other kernel and driver allocations do not need it, unless there
+>>> is something special. But we are not there yet.
+>>>
+>>> To get to the memdesc world, we need to understand why drivers want
+>>> to use alloc_pages() instead of kmalloc(). kmalloc() can return
+>>> up to MAX_PAGE_ORDER memory, the same as alloc_pages(). And why
+>>> Rust chooses Page as a data access abstraction? Maybe we should
+>>> discuss this in LSFMM.
+>>=20
+>> The concrete reason for rnull to use page allocation rather than kmalloc
+>> and friends, is that this is what C null_blk does. rnull is a reference
+>> Rust implementation of null_blk, meant to facilitate an apples to apples
+>> comparison between the same functionality implemented in two different
+>> languages. If we use backing memory allocated via a different allocator,
+>> the comparison becomes less useful.
+>
+> We don't want people to work on raw pages, especially not in new driver c=
+ode.
+>
+> At some point pages will stop having a refcount and other fields. Anybody=
+ that
+> needs metadata assigned to a page frame then needs to use a proper memdesc
+> (folio, ptdesc etc).
+>
+> We'll have plenty of stuff to do to clean up all the C side of things alr=
+eady,
+> we certainly don't want to clean up the rust side as well "just because C=
+ also
+> did it".
 
-> ---
->  mm/memory.c | 4 +---
->  1 file changed, 1 insertion(+), 3 deletions(-)
-> 
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 124b816b066c..3aa89d9d1807 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -5616,7 +5616,7 @@ static vm_fault_t do_anonymous_page(struct vm_fault *vmf)
->  	if (IS_ERR(folio))
->  		return 0;
->  	if (!folio)
-> -		goto oom;
-> +		return VM_FAULT_OOM;
->  
->  	nr_pages = folio_nr_pages(folio);
->  	addr = ALIGN_DOWN(vmf->address, nr_pages * PAGE_SIZE);
-> @@ -5658,8 +5658,6 @@ static vm_fault_t do_anonymous_page(struct vm_fault *vmf)
->  release:
->  	folio_put(folio);
->  	goto unlock;
-> -oom:
-> -	return VM_FAULT_OOM;
->  }
->  
->  /*
-> 
-> ---
-> base-commit: 7591a647c7f31081a71c7092c2529b0dd36cd016
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-new
-> change-id: 20261205-do_anonymous_page_oom_label-bf4a9b85a852
-> 
-> Best regards,
-> --  
-> Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-> 
+I understand. It's not "just because" though. It is there to facilitate
+a comparison. If I deviate from the C driver and the rust driver ends up
+being slower (or faster), I'm never going to hear the end of it. Thus, I
+want to keep the two implementations as close to each other as possible.
+
+But looking at this from a different angle, given what you wrote, would
+you say that changing the C null_blk from using direct page allocation
+to using kmalloc or vmalloc is due?
+
+Best regards,
+Andreas Hindborg
+
 
 
