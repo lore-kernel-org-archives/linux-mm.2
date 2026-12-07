@@ -1,97 +1,156 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACE35606A6A7
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD872606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:42:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfyBaHI5
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=JS2FeSGY
 Received: by kanga.kvack.org (Postfix)
-	id E4A2D6B05BA; Mon,  7 Dec 2026 06:40:57 -0500 (EST)
+	id EEABF6B05C0; Mon,  7 Dec 2026 06:42:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DAC9F6B05BB; Mon,  7 Dec 2026 06:40:57 -0500 (EST)
+	id E9AB26B05C1; Mon,  7 Dec 2026 06:42:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CE9286B05BC; Mon,  7 Dec 2026 06:40:57 -0500 (EST)
+	id D62216B05C2; Mon,  7 Dec 2026 06:42:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 9DDAF6B05BA
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:40:57 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id C86FC1208F6
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:51 +0000 (UTC)
-X-FDA: 85516995102.17.71FF8B2
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 212F320007
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:49 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WfyBaHI5;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796643650;
-	b=QKNLryrw0GCS3ovdouxL/I2If9TW3lQoT9aiWTdGyRZcT/kfCOunP4BYAP+w+/4jjugA8y
-	Qo0572ECaN31P/y5jUg/PzrTcq1LQGjk9Ccs7fExGvVWCtPYfslLKkddmDJbqC5hGkoZpW
-	ZC/UCuFQtawttVF2jOjGwy3f+eaWaIE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796643650;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9E3336B05C0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:42:27 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2A2B61402A8
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:42:27 +0000 (UTC)
+X-FDA: 85516999134.16.CF8CD04
+Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 3B2E6100013
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:42:24 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=JS2FeSGY;
+	spf=pass (imf14.hostedemail.com: domain of cuiyunhui@bytedance.com designates 209.85.167.182 as permitted sender) smtp.mailfrom=cuiyunhui@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796643745;
+	b=fo6Fpk+RqH+HZseVywWmQ1RI72hLxWRWMVYcERKoyozCxsT8dDtGYVZgzYCdTRB6c0zayF
+	XOj+ZBBc6AbwHyFRPgop9G1jiaqDt9dHwogRGJbxURlhv/wVrXKNOmyYQjuhhVJKPuDyz4
+	cbZlzHnquO5a6G55CTDE8XVBJFNCZ0w=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796643745;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ARak9Z1R45pwlgF3GYSlRQEY4uJ4f4k59dHqOQG9DaI=;
-	b=xm8LigGATvyXvAALfRMsVfS351VxaREUwUxLCYjaj65KNLJnmD1Dya28xedVm7h4N/fN49
-	v9jru3cLJGUjpOj553IXYLI3rLNmzZn1BBxVhNWfHHefnlL55q3tDoMrSmGP9bruo6DTwk
-	H98g/SKJRX/YMUOyUjZMsUcbkmgmE9U=
-ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WfyBaHI5;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7440643A69;
-	Mon,  7 Dec 2026 11:40:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FE401F00936;
-	Mon,  7 Dec 2026 11:40:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643649;
-	bh=ARak9Z1R45pwlgF3GYSlRQEY4uJ4f4k59dHqOQG9DaI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WfyBaHI5kOczOabYxKSNbUOfrhlUhgpyu8UZJjLn26NLPLKMk/3JH9vOiL7j2sPRt
-	 Us3RtrBc6NqXgwSYBnIvmzMYI6p6ba5A3FILTKQfEhfBl2jLbspM1DDJ9UE4SyfTal
-	 nuu+v/Wk7lL6LeZXdDJyXm78SOA9KCwQ1dJhggSzaT3N2emTftk/spYRZkG6/WNt5a
-	 IhqVllifpUu6RSgxGIcSLFZNoQyYXYZLTjGDOH1JGjQ7Jj7BL6KTq5nBX0oDAsaqnq
-	 8cGy3aXR7GHr2+qgO45Vy2qwk9qZYOGyVZsaDKElc6I/iW+6Z9NP/lFDH/mNNyQbVv
-	 lIswdXAvVCkMw==
-Message-ID: <sashiko-outbox-253927@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/8] sched/fair: Avoid pulling tasks away from memory
- that cannot follow them
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>, "Peter Zijlstra" <peterz@infradead.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
- Guittot" <vincent.guittot@linaro.org>, "Mel Gorman" <mgorman@suse.de>, "K
- Prateek Nayak" <kprateek.nayak@amd.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Valentin Schneider" <vschneid@redhat.com>, "Zi
- Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Kefeng
- Wang" <wangkefeng.wang@huawei.com>, linux-mm@kvack.org
-In-Reply-To: <20261206-feat-numab-series-v1-7-2af21ad24718@linux.dev>
-References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
- <20261206-feat-numab-series-v1-7-2af21ad24718@linux.dev>
-Content-Type: text/plain; charset=utf-8
+	bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+	b=dFOulAruYt9qKxcK0UkFw+ab5VjiBd007Xc419oga+hRj4B1kF4gQCjFFC+MxZTYvqL/I/
+	xJ3uXejkXLm/eehr8hcjnPjWwTqF703dZK+fJLcQuLPNYqGo20TRtnOen9Qtyz4KskwWDd
+	Wf2Mo+nQtblgdDOySiUVX/gz500Vglo=
+ARC-Authentication-Results: i=2;
+	imf14.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=JS2FeSGY;
+	spf=pass (imf14.hostedemail.com: domain of cuiyunhui@bytedance.com designates 209.85.167.182 as permitted sender) smtp.mailfrom=cuiyunhui@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-53dbe9b8d6eso3143920b6e.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 03:42:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796643741; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mLhvo/9/IFKWH5RXqL1AcGrAgVDQK5c1dan6rfNjSpZ+YjRSL7fKKX1Qc1O/uTYx8Q
+         Ij7W3BRf4Onsk7Yqi+JNT658o3sxQS7X4d0ehoyaH2ZPP+LjUaqlFfAlDrWmkjtB+xat
+         Q/misvdCvDRhQb11sybfem8yfb63hLvNNpafR0JS7+0Aq6t/Cdxkaa1fBn4RgKoP+muh
+         9+p+Fk+OXJ3bwzjUMIRhtX+K7gNHoIV1zy2gilXvwHA56JwHYpNhYvPDMIJc6ZpqUetC
+         AwbjEZ0SIcmAQ9JTB6DiBXwU2dTfjk2gkGud9ztF/6XvD5eQb07GEcYMKzYt+Vhod3iK
+         kGEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+        fh=AuEMNj7kEeN6OCPZqncZfC1BUmdZmw+gB77O9ufp5eQ=;
+        b=OQxcfbNhR3R3IgI0d6cEsqOTRdY6cw4nJ5GI3Oq1ZwT0raEHWlKoKXFjYav0CrcqGX
+         OhTyPJacOrwoATr5Rpbu4d06KuwDlgsTGQKN4CRF+ODVGg4NRqRM9W/xBZb1g2+BPshB
+         OV3vh1cS/5NiyAgEOibrJCOrqHt/rydqSzFYIUfAdjHYJE3M06bPEPGa3x1/efeMiU52
+         WIDgLTnyIAnPlt/46Ege2sZ4h/hTIT63JKhhFRA20mMLHG+Pb0T00xVF3P85fwIhkvbn
+         5VAx/8eKR1iwRIX3hASYNSxyGdl6oo4S/spu6imcaXSBqWrM6kJNAMeA/ZxRYdjVxNTW
+         6PRA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796643741; x=1797248541; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+        b=JS2FeSGYGTfOixpLYj+4UVLqdKK5M+vUYGMqCVk8aC/I2AIWwh/mwId8FHzrxHhiNv
+         dWlp3RYHj5ukjbmHLJ2m4fJxMmmOuIuEh51iy4CHEwskenHWJy0NpNlTrxV8Qahyooi3
+         FWRw7414Ny4EjG3rSQP3Eci/01kSWNtsLqGXWzfA57CcsfGAW14OkwJ5a6NmVP38j1GX
+         effybq+FR6+oct2hEd406FlgBR+jwtPa4VQOh/mnyIqIVLs8wb8+JiGfHs1fr9fnvIVX
+         YP3xBq52p5z5d+wUO4eZSe0Dz2xd5BbsD4M8hBWsaMmJa72So7jdNqvdmhKc9PfNdBxo
+         wh9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796643741; x=1797248541;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+        b=l4yk7ojY9ICQZcwRQDxfVHWDEwKfwd/iva4jz9WWL9iqA9d3j5P1hjfzj5wO7orcDS
+         GX4mqsaEC3nHH9clypepl3vsxc0dR2GggpJbgvW9t1EdpWMz7AgWJbMadzZbQ4fGR5bw
+         u/1+9yxqYyViXZtbEWf4Shmy3Vu+pFdW9Q+svVXyatY2CD/oP0+v4BJinGzRq6PaYt01
+         fqHDRKVGZXK8KIHJZUg3F5k6hWx5PPEonL0HguStFyiTN/CzsaEc4FNhRPBQqQg5vz3N
+         hfU4Az6Op6Ag2+d3cc3x414AsZCgh6mB/yAe4nYP06/+fxKs2yNDf9aWtQ1wYYTIX97g
+         wnDA==
+X-Forwarded-Encrypted: i=1; AL+hErFGIz+ozcz8CrRqCSnkIkH01LQLchDpL/jtQ1ldokkuUtPGauUp4fjRG5p7W9Sti1els+gCqGQGmQ==@kvack.org
+X-Gm-Message-State: APuU4Z/w5F1YRcMBT76ApzygveXH/KzPIPl1l3Oal6O6nJXoFn2K//bI
+	mWKsDiVo9nAPZEDHIJbwnXq4CVe/iFW1QeGzU630aa/6mM+8OHHvrJzT2fHjSbSE0a0eI8pF9LE
+	F/QKTbs6Kt5eAudsWDRPmJyKwrMTf0j3eY9iD8TI7hw==
+X-Gm-Gg: AZFdTZd0BeSxX/yegHheAw/BunIuD4xY/g57L887mylur/kp/mCnnd064g1Q9jctBav
+	MGBPe5i9VuMwcH/0ranKeDfe0YrnItTkuX0qdLdZo5qS7hzHldbvez6i0O2tW44ZdOECgtcplTE
+	nRey/8Xekm6LoK3TZty9RVSdhUY4+HUSva8KT00m9sLxGRcWt2fly2UUc8pba0hYuDSK0XaRcYQ
+	PYV8SMck8NoYwBS7vDPKC55PqlZEphlih+hlbBarj4cAJpstcoc/qA5/Z5sjsIpQEtakqX9WVhk
+	gqmkNoXl1MAugY3Ub1er0GtFo4B6yVClwFSgiT3s7Dueg+j8UylPMdBUBb2HASGpMHY0eoXkxK4
+	zI6ILtgJxiqxJRNbaKLnXi4B0NF0Fd6P+HkZ7ILE=
+X-Received: by 2002:a05:6808:2e4f:b0:573:8f51:6f1 with SMTP id
+ 5614622812f47-57f207efaafmr6174440b6e.23.1796643741358; Mon, 07 Dec 2026
+ 03:42:21 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
+ <20261207023553.4591-3-cuiyunhui@bytedance.com> <sashiko-outbox-253162@kernel.org>
+In-Reply-To: <sashiko-outbox-253162@kernel.org>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Mon, 7 Dec 2026 19:42:09 +0800
+X-Gm-Features: Aa3M54rOAyDjEW-tTzVNxe5CUqpq6bBKCJtBgJtlP32aZZa1pCwIooTbktFUn3c
+Message-ID: <CAEEQ3wnajTMw0hhVfW74L_YR3uAt9bSUaPzmreL88-sjrVhF1A@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH v13 02/10] riscv: add infrastructure for
+ preemptible this_cpu operations
+To: sashiko-reviews@lists.linux.dev
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
+	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, 
+	puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, 
+	david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, 
+	conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, 
+	ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, 
+	samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, 
+	seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, 
+	cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, 
+	apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, 
+	nick.desaulniers+lkml@gmail.com, morbo@google.com, justinstitt@google.com, 
+	qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:40:48 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 212F320007
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 3B2E6100013
 X-Rspam-User:
-X-Stat-Signature: 3da5pnzypj45w18ebdikbtxtwgckihi7
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: 6gw5u8ghgbjg118xun8x1yaeeoy3esrh
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796643649-388684
-X-HE-Meta: U2FsdGVkX19fbIogCp/+Ly1uirq38dyMqFbFSsOORAsmGzsT5GkrMs04F5hx2LuskIeOequlIAH8G24BP4UYpp4bzwXafPYifcY3YFhJ8sm1mCz84+zxmcFhFKnN6ZenWE/VOK5FDYX7HZhQORspDOuFfDAqrSK+t5Eb3IoPKf1ZOjv4WhmWLakrHfcKXEbodRM/k5Srf9c9emgJeW/k0LAJDU/bzdudz/iKcp4bD+wrP5cMMiSnWx8Nq8zGl6clk1S97xsDek5yYdyLomzEJLxbytMXLtjUslF5r9lf6jO21uPwKh5fCBHezihPvCevuC/w14Lkd8o3hQ8n8VofEk1syxfjCIHKVfK50ynC43rj0paJSw8iJ5S8FIZ0vT8DmAYaaNQQJr2LIts28sdaz2Nv5zdm27mabWUq73pP/7F8tSDDgkDQgMbot6l/tFcAELUGBlnb7GyKWTEkl9kFd40k9fNBgRBny+FTjLmCtODTbf9zwL5dmm8OP9tmusG1Zh5XaYnpPZMF3hidJluzrHEsF0us67ClpdhY8APSNlm3+pJaSSvTV8XIQ+KGHfZolMqjDoNwHUuXiphOKL6rTkI+zGb/2G+t+hWNqEKd35GNRclS8AdwJcYvAWKd4OMOX3/JP6EsvhoS1waxcGlc12yrFYH6aub/edqyJKphxNZBM1LXVIAO6BtUNJwLGqTRemTasfuIqAxUOE1NNfj4cky4AmlQGCTMxAjpzXYyK2lQ/h+7UOXEtSbq2Bg02YrbkTb7+CrLAGpl50oigyOP6Htd6j7/kJjsjNflWfto1g3q8npFzRdw9sUAUJdBlLzvdJlJsjZsoTnS8rypmaACUbKqw15QrZqbxxTsoW1VSJznHmbTFd5c1m4Helfwge04/Rf51caaustsBmP/Y7W4+zrHFxzGMB/+Y9Z4Ez06iZ6AdzT49kK0VHjMD0veCJoWoFUN7h3FACv1Ra+iEuD
- Twbpki0y
- QFFMQ8n28ONhk/iKsWX4dGLil9chAf2GocSv09ixGmKUU2DGtaPfRocMnqp4GH9ykS10E9hSZCQKJg2LSI/1iV37nkMP8H81XYLfjBAsL0YySe426bNEi8iGVv/km+3TZBOKMxsL8jQBG3N+aEDJt4jz8vzfHyUIisKlv1S1LMOaUWC8TylApBzZh7F2+jOdq5B9SzzjmUqRJ/JSUaQg1/G5npCYX1uPi+labAHA4i8iwJTUpGT8SegMhg1TN5gSAhyrXjyc4/rSvMeQRXxKqKKrWkBY6/98OIcU+4tvMd+wTiyTKcD0KfP4U0i9BGREPxDj+0rohAIiNun5+XEcbebThryGPcWzMe/1aM0XARE2BHLQTS2VceUIUkbqR2OH20iO5+trY5NFanw7B6w1M2gYLo4xlwrrWbAmYHIjqL6LCLgOBktjOfzmvumLUTgrUD+/r+fSTMLY7f6eMDh93hIvDniIUpgmWusD9u4JoJQptKGQSeBL/tAKZ4gWgwajud2ftj+9trdRdJNeI3y6smwEQu5BNZR9MBA6H8yX1E0zJ2EsiU+w7+OOPpDsVE2hR3vDCwJ8a5EIwBh754KwmqiUNKk12a+BbtHYI20DjQ4DLNOzsrQCrYIVEFj4ydDvVSMG2wNvit9MtagK1hcWukVOlq7EpYbORe2rgEt3AL7kj+UogzSdyjDD6r9ZHZ+m/Ob22WnQ4h0NHXrcMEqRLByG8onlJS72SP5VFOS4f9tWatq+2wgZXKUlJNtRx2FUbE5NpRJURvPFI8iU5CdpiX+R5/eykPmop/F8z
+X-HE-Tag: 1796643744-627602
+X-HE-Meta: U2FsdGVkX1+yAUkb+meiFvOKXqd4Jhke05xpRew5AoOvtqq4WQUT08cvIa+G6WtilavghAI9QXfhT9axfjA2R15y4JZRXkEQuxUJ3JdXG5asKOMdjEkgCsXsvXTfLECS64YPJt5U/PgQZlzrJWWMLDi+yqzEvVtBPCX7BScdrHmOvw1qovuaTjRIl0CBAJWzM6f21YPpTiMYVxqEoOGbjCWmD84eOrRcCVW9/SYvd2Ete3fRme2RpzS8xoa+0kP/MlyE8ug5UbmmCsbp3BFkY1Mf3RJyZew3B8V2JNEYrigB71Q9sLG+0riIU7jAVhdyor221QHY3beONkegvkp41MqWpAMURY1E75ul5JY5EMb6/kXSXlm1/s19VcU+5nHFR0+cpIImmnEBFpuPQwA5hFa8KonO3/YT1ujiOvfU3T9QzpNKO1JGK7kfcu9zQzdjD5yXm9q3M8iQD8GMoYuOghkLjxkQcCp4BOhorUck4amEGeL7jdAJy4s94ja+JhOsp6G3AEcNRABH1/pP6N2JtfWWN/yVGIpRLbQQ026JdK4hosY1JICvMPuMqTT6skD1Q5x9xlawQrQzUUZ/m/Fae7WhsAYZgCaU6rW07eH9IWRJm0rBrkjD9pSb7vE7GtB300siqwg7dZ3pE2xT6v2e58je3mW3YWcLi1t9D73jtnSjuj5TMSb7Gr3guEFr+CRnqS52CXTD1eDECXEgSM1+9pv4Z1K6/W+Q1mj5T+d0foJtNVph+UvLzmx5GoEAx/DuAkOKCpf2icLFNUHRWi9RxO/dFrIxl3yo5GZbXRzAOMdV5qzMIHtl5cuCvGy7/94bO7CkVBhq3obkEjhSaBgTHobe6Q8dOmsmzW9kSOrXgQqFQXk8fVkZUd8OqC94d4RiI66VXhvJPV569C3q5M2P9+gQwXzxlifrhkhA1gxUHs8W/7FxFPbgRaW+NITd05u6K3bFrGS0IgxBBIUqdBi
+ +d1J0tem
+ GsWmvgJA0PM6F5hSoG5DySwLggcNj2coM86BxmpDKEKZbaGGeDxKC+IUIhbihxkuEe/2ZGx5o0x2XE32k8wg27qnHSFUQ1kPGu0HrQ/AOLXjSq0R9NmYblrn6FhER8o8VKn1wkaTNMT7XKK83NRaBFIJw7kqipgIijfGLvayeItQftki/ETjKJPeIqiya8FszZ71ctMt9aqIR9kOubKBJWaOiYRiHSYHf15IjlcURPi1mpn5QWF94vnX8/9pbX/DNhj4eyiYOyLJPjTTCcENBh8oA858ooBrYNvMUWxllOpswOV7ALW3tyD7TEOavDvnGEFRo2ygM10+9xclGHTuxDc7Xlym+nqiN8z9ZQOp3Vq+16MOlnFhNDoZLQ/sN345M9O/jkHZgmv8DypYOx5uYV+BeuqxotwdrqAU9/9gnwOavD3FxuZfVuZ49ZNieWEkY1OzjLP/nerrzpkogerFDibFMr8OfLzAZYgpcg7wWHv1GVdSDmJWnpmruJCMM6APL6fxw4URr3RxtVTj85okPZxQxjRmHY49IYIMYX5YuEK9TYtGYVFEMjPQHbCwbgX70yXIT4/D3LlA6wGd8c4C5P1iPP52r7eAFJBT6W1VzZy91LmPzVqNHne6Tqxdp2uU493nkd0BvoDUHlImYeWk1iu9+Xr7dyu5sBCZYLzsjnLKBNhwJC0Wm25A1Er+bF0nZ1zLVAlUTs1Ulew4FDeDOldxVREafD4zsFtyiilBVxFcsbsc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,232 +158,105 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] sched/fair: numa_nearby_cpu_idle() checks src_cpu sd_numa
-  instead of pref
-- [Medium] sched/fair: can_migrate_task() breaks LBF_ALL_PINNED on
-  stuck-memory refusal
-- [Medium] sched/fair: migrate_strands_memory() ignores non-CFS runnable
-  task contention
-- [Medium] sched/fair: numa_nearby_cpu_idle() counts non-preferred or
-  inactive CPUs
-- [Medium] sched/fair: numa_node_nearby() breaks when first CPU of
-  pref_nid is isolated
-- [Medium] sched/fair: stale numa_mem_stuck persists across execve() and
-  CLONE_VM
-- [Medium] sched/fair: O(nr_cpus) remote rq scan per task under busiest
-  rq lock
-- [Low] sched/fair: sched_balance_rq() checks mutated env.dst_cpu
-  instead of this_cpu
-- [Low] sched/fair: unmarked data race on p->numa_mem_stuck in
-  sched_balance_rq()
---
+Hi sashiko,
 
-commit 170499575ecf0462ec2e73ab37fdd65554e28380
-Author: Qiliang Yuan <qiliang.yuan@linux.dev>
+On Mon, Dec 7, 2026 at 11:05=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] riscv: thread_info reordering spills syscall_work into second
+>   cache line
+> --
+>
+> commit 3ffa0e07d317a203c62cf46226a4dea95f6f01cc
+> Author: Yunhui Cui <cuiyunhui@bytedance.com>
+>
+> riscv: add infrastructure for preemptible this_cpu operations
+>
+> This commit adds per-CPU GPR tracking in thread_info and pt_regs along wi=
+th
+> exception entry/exit fixup helpers so RISC-V this_cpu operations can rema=
+in
+> preemptible across CPU migrations.
+>
+> Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
+> Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
+>
+> [ ... ]
+>
+> > diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/=
+asm/thread_info.h
+> > index 523e95c1eedb8..7889ffe8ecc72 100644
+> > --- a/arch/riscv/include/asm/thread_info.h
+> > +++ b/arch/riscv/include/asm/thread_info.h
+> > @@ -61,14 +61,20 @@ struct thread_info {
+> >        */
+> >       long                    kernel_sp;      /* Kernel stack pointer *=
+/
+> >       long                    user_sp;        /* User stack pointer */
+> > -     unsigned long           syscall_work;   /* SYSCALL_WORK_ flags */
+> >  #ifdef CONFIG_SMP
+> > +     /*
+> > +      * Keep the offset and frequently written GPR state on the same
+> > +      * cache line. Match the state width to pt_regs and assembly acce=
+sses.
+> > +      */
+> >       unsigned long           pcpu_offset;
+> > +     unsigned long           pcpu_gprs;
+> >  #endif
+> >  #ifdef CONFIG_SHADOW_CALL_STACK
+> > +     /* Keep both pointers on one cache line for shadow-stack checks. =
+*/
+> >       void                    *scs_base;
+> >       void                    *scs_sp;
+> >  #endif
+> > +     unsigned long           syscall_work;   /* SYSCALL_WORK_ flags */
+> >  #ifdef CONFIG_64BIT
+> >       /*
+> >        * Used in handle_exception() to save a0, a1 and a2 before knowin=
+g if we
+>
 
-sched/fair: Avoid pulling tasks away from memory that cannot follow them
+Thanks for pointing out the syscall_work placement.
 
-This commit adds migrate_strands_memory() to refuse regular and active
-load balancing that would pull a task with stuck memory out of its
-preferred NUMA neighbourhood unless its CPU is contended and no nearby
-CPU is idle.
+Yes, syscall_work moves to offset 64 in that configuration and is read
+on normal syscall entry and exit. It also shares that cache line with
+scheduler state.
 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 7fc5845324f4f..515775a8db6ee 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -10823,7 +10823,53 @@ static long migrate_degrades_locality(struct tas=
-k_struct *p, struct lb_env *env)
->  	return src_weight - dst_weight;
->  }
-> =20
-> +/* Return true if @p could run on an idle CPU in the lowest NUMA domain =
-of @cpu */
-> +static bool numa_nearby_cpu_idle(struct task_struct *p, int cpu)
-> +{
-> +	struct sched_domain *sd;
-> +	int i;
-> +
-> +	sd =3D rcu_dereference_all(per_cpu(sd_numa, cpu));
-> +	if (!sd)
-> +		return false;
-> +
-> +	for_each_cpu_and(i, sched_domain_span(sd), p->cpus_ptr) {
-> +		if (idle_cpu(i))
-> +			return true;
-> +	}
-> +	return false;
-> +}
+The placement keeps pcpu_offset/pcpu_gprs and scs_base/scs_sp together
+in the first 64-byte cache line. Without CONFIG_SHADOW_CALL_STACK,
+syscall_work remains in that first cache line.
 
-[Severity: Medium]
-Should this check cpu_preferred(i) before treating an idle CPU as able to
-take the task?
+The SCS bounds check uses both pointers to check the stack extent and
+end marker. With CONFIG_SCHED_STACK_END_CHECK=3Dy, this check runs on every
+scheduling invocation. I kept these related fields together for that path.
 
-Under CONFIG_PREFERRED_CPU, parked non-preferred CPUs remain online in
-sched_domain_span(sd) with idle_cpu(i) true, even though sched_balance_rq()
-and sched_balance_newidle() exclude them via cpu_preferred_mask.
+I compared A (the current layout) with B (your suggested layout), using
+the same base, compiler and configuration, with
+CONFIG_SHADOW_CALL_STACK=3Dy and CONFIG_SCHED_STACK_END_CHECK=3Dy.
+The only A/B source difference was the field layout.
 
-Outgoing hotplug CPUs are similarly cleared in sched_cpu_deactivate()
-before domains are rebuilt.  Any such idle CPU in sd_numa blocks contended
-stuck-memory tasks from spilling over to idle preferred CPUs elsewhere.
+Both commands below were pinned to CPU 2. The table reports medians of
+10 measured runs per layout across two independent boots, excluding
+warm-up runs.
 
-[Severity: Medium]
-Is it safe for lock hold time to scan every CPU in sd_numa and call
-idle_cpu(i) while holding env->src_rq->__lock with IRQs disabled?
+Elapsed time in seconds; lower is better. Change is (B/A - 1) * 100:
 
-migrate_strands_memory() runs per task in detach_tasks() and in the
-unbounded detach_one_task() walk under busiest->__lock.  When all CPUs in
-sd_numa are busy, every stuck task repeats the full O(nr_cpus) loop of
-remote struct rq reads, stalling ticks and wakeups on busiest.
+Command                                                 A (s)
+  B        Change
+perf bench syscall basic -l 100000000   12.5745   12.5700   -0.036%
+perf bench sched pipe -l 1000000         2.6050      2.6100    +0.192%
 
-Caching the nearby idle check per balance pass (or computing it locklessly
-before taking busiest->__lock) would avoid repeating the scan per task.
+The observed timing differences between the two layouts were small
+in these tests. Given the scheduling-check access pattern and these
+measurements, I plan to retain the current layout.
 
-[ ... ]
+Thanks,
+Yunhui
 
-> +static bool migrate_strands_memory(struct task_struct *p, struct lb_env =
-*env)
-> +{
-> +	int pref =3D p->numa_preferred_nid;
-> +
-> +	if (!static_branch_likely(&sched_numa_balancing) ||
-> +	    !(env->sd->flags & SD_NUMA) || !p->numa_mem_stuck ||
-> +	    pref =3D=3D NUMA_NO_NODE)
-> +		return false;
-
-[Severity: Medium]
-Can a stale p->numa_mem_stuck persist across execve() and CLONE_VM?
-
-The stuck-memory fields (numa_mem_stuck, numa_faults_stuck, numa_stuck_avg,
-and numa_total_avg) are only initialized in task_numa_fault() when
-p->numa_faults is NULL.  On execve(), task_numa_free(current, false) keeps
-p->numa_faults allocated, and init_numa_balancing() leaves them copied.
-
-A newly exec'd program (or a CLONE_VM child calling execve()) can therefore
-inherit numa_mem_stuck =3D=3D true from the old address space and be refused
-cross-package load balancing.
-
-[Severity: Low]
-Is this plain read of p->numa_mem_stuck a data race when called on
-busiest->curr from sched_balance_rq()?
-
-CPU0 (load balance)               CPU1 (busiest->curr)
-sched_balance_rq()
-  raw_spin_rq_lock_irqsave(busiest)
-  migrate_strands_memory(curr, ...)
-    !p->numa_mem_stuck            task_numa_work()
-      <-- data race                 update_task_scan_period()
-                                      p->numa_mem_stuck =3D ...;
-
-Holding busiest->__lock does not serialize against current writing
-p->numa_mem_stuck in update_task_scan_period() or task_numa_fault(),
-triggering KCSAN warnings.  Pairing READ_ONCE() here (and in
-task_numa_compare()) with WRITE_ONCE() at the writers would mark the race.
-
-> +
-> +	if (!numa_node_nearby(pref, cpu_to_node(env->src_cpu)) ||
-> +	    numa_node_nearby(pref, cpu_to_node(env->dst_cpu)))
-> +		return false;
-
-[Severity: Medium]
-Does numa_node_nearby() break when the lowest-numbered online CPU of
-pref_nid is isolated?
-
-numa_node_nearby() only checks per_cpu(sd_numa, cpu) for
-cpumask_first(cpumask_of_node(pref_nid)) and returns true when !sd.  If
-that CPU is isolated via isolcpus=3Ddomain or a cpuset with
-sched_load_balance=3D0, detach_destroy_domains() sets its sd_numa to NULL.
-
-Sibling CPUs on pref_nid still participate in NUMA balancing, but
-numa_node_nearby(pref, dst_nid) returns true for every destination node
-and disables migrate_strands_memory() for all tasks preferring pref_nid.
-
-> +
-> +	return env->src_rq->cfs.h_nr_runnable <=3D 1 ||
-> +	       numa_nearby_cpu_idle(p, env->src_cpu);
-> +}
-
-[Severity: Medium]
-Does checking env->src_rq->cfs.h_nr_runnable <=3D 1 miss contention from
-runnable RT, DL, or sched_ext tasks on src_rq?
-
-When a single stuck-memory CFS task shares src_cpu with a CPU-bound RT or
-DL task, cfs.h_nr_runnable is 1 while src_rq->nr_running >=3D 2.  This trea=
-ts
-src_cpu as uncontended and blocks detach_tasks() and need_active_balance()
-from migrating the CFS task even when its preferred NUMA domain is busy.
-
-Checking total runnable tasks across classes (as in wake_affine_idle(),
-accounting for the stopper under LBF_ACTIVE_LB) would detect non-CFS
-contention.
-
-[Severity: Medium]
-Should numa_nearby_cpu_idle() scan the sd_numa domain of pref instead of
-env->src_cpu?
-
-migrate_strands_memory() defines the memory neighbourhood using
-numa_node_nearby(pref, ...), which anchors sd_numa at pref, whereas
-numa_nearby_cpu_idle(p, env->src_cpu) scans per_cpu(sd_numa, env->src_cpu).
-
-On overlapping NUMA topologies (such as a 4-node ring where node 0's
-sd_numa is {0, 1, 3} and node 1's is {0, 1, 2}), a contended task with
-pref =3D 0 on node 1 sees an idle dst_cpu on node 2 inside node 1's sd_numa
-and refuses spillover, while missing an idle CPU on node 3.
-
-[ ... ]
-
-> @@ -11298,6 +11344,9 @@ int can_migrate_task(struct task_struct *p, struc=
-t lb_env *env)
->  	 * 3) task is cache cold, or
->  	 * 4) too many balance attempts have failed.
->  	 */
-> +	if (migrate_strands_memory(p, env))
-> +		return 0;
-> +
->  	if (env->flags & LBF_ACTIVE_LB)
->  		return !migrate_llc_task_wrong_dst(p, env);
-
-[Severity: Medium]
-Does returning 0 here after clearing LBF_ALL_PINNED break the retry loop
-and let sd->nr_balance_failed grow unboundedly?
-
-can_migrate_task() clears LBF_ALL_PINNED above this check, and unlike
-LBF_LLC_PINNED, migrate_strands_memory() sets no flag to suppress
-sd->nr_balance_failed++.  When every candidate task on busiest is refused
-here, sched_balance_rq() skips the LBF_ALL_PINNED retry loop.
-
-As a result, it fails to try other busy CPUs in the same group, lets
-sd->nr_balance_failed grow without resetting on out_one_pinned, and
-disables cache-hot and locality dampening for unrelated non-stuck tasks on
-that SD_NUMA domain while repeatedly waking active balance checks.
-
-[ ... ]
-
-> @@ -14033,6 +14082,10 @@ static int sched_balance_rq(int this_cpu, struct=
- rq *this_rq,
->  		if (!cpumask_test_cpu(this_cpu, busiest->curr->cpus_ptr))
->  			goto out_one_pinned;
-> =20
-> +		/* Nor if can_migrate_task() would refuse to strand its memory */
-> +		if (migrate_strands_memory(busiest->curr, &env))
-> +			goto out_one_pinned;
-> +
->  		/* Record that we found at least one task that could run on this_cpu */
->  		env.flags &=3D ~LBF_ALL_PINNED;
-
-[Severity: Low]
-Can env.dst_cpu differ from this_cpu here after an LBF_DST_PINNED retry?
-
-The LBF_DST_PINNED path in sched_balance_rq() overwrites env.dst_cpu with
-env.new_dst_cpu without restoring it, whereas active balance always targets
-this_cpu.  When the two CPUs disagree on numa_node_nearby(pref, ...), this
-either suppresses a valid active balance or wastes a stopper wakeup.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-feat-numab=
--series-v1-0-2af21ad24718@linux.dev?part=3D7
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207023553.45=
+91-1-cuiyunhui@bytedance.com?part=3D2
 
