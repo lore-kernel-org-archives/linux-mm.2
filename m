@@ -1,105 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 228D9606A322
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:48:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D69E7606A68A
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZVVHGlO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdKvQZqo
 Received: by kanga.kvack.org (Postfix)
-	id 459DA6B05B3; Mon,  7 Dec 2026 09:47:54 -0500 (EST)
+	id D81306B05C7; Mon,  7 Dec 2026 10:05:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3E3936B05CF; Mon,  7 Dec 2026 09:47:54 -0500 (EST)
+	id D59186B05C9; Mon,  7 Dec 2026 10:05:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2D2206B05D6; Mon,  7 Dec 2026 09:47:54 -0500 (EST)
+	id C96876B05CA; Mon,  7 Dec 2026 10:05:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 099DC6B05B3
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:47:54 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 90B771C352C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:47:53 +0000 (UTC)
-X-FDA: 85517466426.09.14B29B0
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id CC314A0014
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:47:51 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AZVVHGlO;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 9AB456B05C7
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:05:40 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1A84412032A
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:05:40 +0000 (UTC)
+X-FDA: 85517511240.06.8D212E6
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 37D1D20017
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:05:38 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BdKvQZqo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796654871;
-	b=k10rDeQRY18du8HoyzmlCdZfh/esH5J36clmYVCYuU+uoIyYyOjT4iBumvRRaNC9ZaN4rj
-	2ofV35/dutKEFquss22Mqy3UUSyjAX/BraKI6F0LkMbknNMkrJiYYGRUkVVvx+jRzdo2Z9
-	Gu76UJT42/jlj4friwRJdlVYftZs6RQ=
+	t=1796655938;
+	b=P+X3OctppSw/6NWsvZEaYazqgccbP9s6ZltGI7j0/e8zh2mkbdDoOu9w+g5Nuozu78Hi7e
+	9WHSdWyZ2LgxZNMYptXlBmrXgknQ25la7R6RW0QDzKtxvLnuDE9SuFWPLq8CHj/QmgE6r9
+	ii/iF7C7ZcKk3bicLOsUY9gM4uCVce8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796654871;
+	s=arc-20220608; t=1796655938;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=32unxW1SqnphnkzzO9+E9NNuEEgcxKBvQ2BklVFduRI=;
-	b=4PvNCR83FWhIqPWHW3NSM+epstFkZYHUh1qcYQKe5SUP/Q+AzS/KrEymssaPl+x+2WVMru
-	13w7F0w5lolm7cBh4csVB2fwvgeMCfZGEuWdwiUkWrK1N96GR4oTVcwAcrf1USga7jMa8k
-	Y71D+7TjjxZw6K4tLbzHLfXLyxTFi7A=
+	bh=OHqZhD+curtmSReJGl4HRlBMnMZd9jlIGcMn2Vi8Wug=;
+	b=AExNe4v9dyyEKXLDG+8Ya5yQxC+4Fbfx4Stxir5a8wnzzq1dvlTU5sOtYRM+OtsUr2dQrQ
+	i76I+9jtTafzX9EZCvnxpliaXH6q80hfva7Fn5ofWe2leBEffdbbZ0Z/rR52hynGNBrQ3x
+	ZRKtH+rfLic8tbMOntXCPzFnqX+uBEs=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AZVVHGlO;
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BdKvQZqo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6881A621AA;
-	Mon,  7 Dec 2026 14:47:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91E11F00A14;
-	Mon,  7 Dec 2026 14:47:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id ABA2D418A6;
+	Mon,  7 Dec 2026 15:05:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E4571F00A11;
+	Mon,  7 Dec 2026 15:05:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654871;
-	bh=32unxW1SqnphnkzzO9+E9NNuEEgcxKBvQ2BklVFduRI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AZVVHGlO2z+vHsh1eVOuIWxS40C3PDUmktzFsmi2FNskZI77VVdt/A+jdcYdOkac1
-	 P44CiZtmjAeD+GRinAz7t/LKyAaDzs/VgAsO2dSBbwQjRuPMVKKJ5KtS1FNj0Ggas/
-	 esIF55OGYuAAkfN1+fiurSDjp9CDPpM5ImEoSCfNpq6djBI0w+atJx1zMmrRL4003g
-	 F3ufNKwQgQIaXiu3Yy41YKLPaKbCn1JTBZ0FQBpeoYWCkhWma2FQst1w5VoSzb+F2s
-	 puuK2OPnvVYZ2E+yHi707GrKG4oVOTSzyOdfoZOYIZGRsbEP0yv5dVNbIrF9LIZtwx
-	 4lMyq5VubjOXQ==
-Message-ID: <38be5eb5-3adf-4929-831a-13fdeb582d5f@kernel.org>
-Date: Mon, 7 Dec 2026 15:47:46 +0100
+	s=k20260515; t=1796655936;
+	bh=OHqZhD+curtmSReJGl4HRlBMnMZd9jlIGcMn2Vi8Wug=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=BdKvQZqo6oSWOsXfeNVwI80Z4M77Kh/ym5YnZRcMarnHY7AtgzG9TfhQY9uQYh8vI
+	 cAc8HnMSafUa5Fv8P4DFHSY9qJRvlP1PArzv2qICKZ57iUILXY48l1456fuGs88F5i
+	 rKr4rYPzDUPeyJvtUM24+Tba9KObR57wlvpIs9NzDC7QE9iIA8igajDgWPyiec9Evb
+	 dpInC8aFFkL30tFbsafcoE2kvPGQXtQoJHXLoScygdK962T+5ErbAKdv5zkiRbItQR
+	 wStcueaK+nePg8cSmsJ5/JA32ZI6uxZYn6owufYXet2rxzzFIH3th5++yFC4+QcTq7
+	 ToMlJncS4qPRg==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: page_alloc: do not capture HIGHATOMIC pages
-To: Dev Jain <dev.jain@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- Rik van Riel <riel@surriel.com>
-Cc: Zi Yan <ziy@nvidia.com>, Qi Wu <shijing.wuqi@linux.alibaba.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Mel Gorman <mgorman@techsingularity.net>, linux-mm@kvack.org
-References: <20261129142350.123923-1-shijing.wuqi@linux.alibaba.com>
- <2ec15e68-5993-4186-bf0a-198a5630cfe9@arm.com>
- <3eec3d9b-bea3-4deb-ad2d-7ece5b85cf4f@kernel.org>
- <DNB9FFSLL159.2Z1UJ6BMHJ5DB@nvidia.com> <axIeWvZRPpIrmbJY@shutemov.name>
- <f5355d9d-5d23-4b38-9380-f1a3e20496f5@arm.com>
- <axM7NP2_6idNMxQ1@shutemov.name>
- <88b7fe5a-a57d-4118-bced-c0978211b961@arm.com>
- <30644493-e9e5-425b-a37b-defc06026bec@arm.com>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Content-Language: en-US
-In-Reply-To: <30644493-e9e5-425b-a37b-defc06026bec@arm.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 07 Dec 2026 16:05:26 +0100
+Message-Id: <DNELDEE1SACX.222H35TE8YWEA@kernel.org>
+Subject: Re: [PATCH v5 2/4] rust: vfio: add common VFIO device handling
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, "Zhi Wang" <zhiw@nvidia.com>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+ <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+ <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
+ <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+ <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Simon Song" <xinmengs@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+ <20261204041727.4021092-3-xinmengs@nvidia.com>
+In-Reply-To: <20261204041727.4021092-3-xinmengs@nvidia.com>
 X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: CC314A0014
-X-Stat-Signature: d37jk6o6ukgmnyucyycd644raogstr1e
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 37D1D20017
+X-Stat-Signature: 17ra58ria45ikqcuzwogptajsjwhyrfy
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796654871-387899
-X-HE-Meta: U2FsdGVkX1/D/OerIROY9yG+9Ku8WKK29jxyRNbt422G/n3B+5JEHOV86v9b+SIOxUtL0qFa+IztWk6oc5XpMmNVWBj8Xs5MUw5w+WuQF/9i0ZZ5ke/oH69BjYyyvod18kOT/AaxB2TSYQY4fsjX1bBHqetdCsP13GPRJOuMcDB0kgJG0b58VX5GLdxpZMnYcNAoq5XqY9SS25FpUfjwexcgCLCf/pvElnn0aqnW29hKZmVk49ZQ+gF3g5QPYkRIDIhD80scu2rab1eFry5S9l/cpiD+Jg6Iyx1TXcqQhGmWToUfvUIURniif71PNlob6vFlwXkrg7iylbLD1zmqtYt4rXhdnthCZBEQrZ1U74Ah+e+/b0V79mizRbvczclCtdGPrbMhrQRAEPIZVItVzGwtS9xoYI7E6dlOpabZI3uVGZmu6yexD4Mp0CwN63zTNT/naWxJKe+Avn/8hEKQtJ1gCtlXFbQqudDLX83M2aBx6S1hKQT55zWpIqX/v09k8RM4ac7pwnQQbU8T0tXeCzTAbKyIedEGCIlsMpsuD5ZWWsyP2uJYrOs2v6ziFXPsbfg2YtmiFY3XI0Q++LUIh4G02BmWUttnENL01pp4YgqqlYTMRrdTI7UVKYPuTnhRSKXJwRwj9tXc8ge2M4jqWGIKa7S/B8QhHFb25uQ/PF+a6WEIlur1E1W88p7MXmOXnQyXYzc/pAxzKSfv0H2JZMskwjVgAtmIKI9bVnoK9tCfDvzO1mwvdBgCMJ9uNO2LDTXW8hktN6eEW6U0SLzdqSK8vw831CcwktyDb/NmrBkKWYc0mGoofBLTUhCWqaka8ZK+8ONSVTJZXlbaubCIQCmwz0FUmX01z+z1d5ruihGNJhLgVxrHOsyMah2p3JeMjA40go//r3K5eHMMDo1VhtXAJAb9qFlDCR8hu4wbtrUl1KQJC4PDzH6QMwb4W2xXl3vd0TXhJheVIGgtCoJ
- dCRgb7ol
- yPY4GH5qKJ2WL8JKvLb0PCfU2H5+Zsw6Ip2r+PQVKu7IAoO2pNDngS+C5KgkhPAnTSbblgGn8mpiz2mSF9/N8NX+Ynu8GiDAf/Q8ifAEAyXVcJ3S7+LatB3CXT2cUP2rbONmQrq77iZMMSjM/mMBwUgpiWAwmSW1I3ruyEk6TsZNUDTK3ozYdfqpJVD1rjx5eDRbn5W3h+naVYpfxsd3wl3IqLzGhmo5FBN8K6vvdnSD0HWB/5oeoHd6oSpnqMWMWOcbnljAGmCtxIOhSYlGYjv3Ji5nnz0ba2pKBy2SmBiD/NVfKAAanBwpQ96LgRoJwaL0w0/k5K3IvT8NufOkUPl8xxnYpnT4DbwdyOAUFw31MPCm/30yvqzn6T0oVmeO5cSQrbxbSdz3AtXT/C3UfO65Y42EcmOEEWYeuoT737rqlbuUUI5GdjQGAJmcr2p8TnmzgIO4TXFvN5hDTiPIOygl4hrF6p0Xlzl3BiPL1rxgbV/bZRdQr9ax02bc0RI0rF+UsfWxpmB9EURWVpcDTpzxl4Q==
+X-HE-Tag: 1796655938-155575
+X-HE-Meta: U2FsdGVkX1/LXW/sw8M4DJH+GtQQsinG8R/65bxi1V3dIbpBy48FY4Y3iaWosdWaVA1NhxQnDMM/uT5P1aFeoLZNAN0NEO6by7VHODoCEz33lhj8SL5BAnT0mBW6s7cXxmVVL2CfKqEG2muj022fDHd25kQdsa5LbJq3TeGxYvUoP6SyZn7z5xHKEHR45PV6eOwVEj1tz96fJg9qsQzyGyiJjzYki9bcROx3FxpNG1URbxluDQf+YUdke7zgENY2k+Z5jUO3iqd/OIF4DRdwtHmnTfggIIGzaikeaYdirewPaYiwxaNyHGZeymdBSJKsTx+P1wvQgEmtZtCrmpcGYnHnipYlLhXCOdtQ4tYkR1eDka3/2S/n+MKmHcW6Oug/YlQ+Dwpeby6xNd/2gU1t+5RXb7KBq+V3BrdzcXrZG6b8Balk98XfkqLfTaCQG+svxmtpdYfrRESWKP6a5ckc73IxwNtTJGbeGc1etDHmfxGNd9Ql7b7glbZyFSUPF6OPK4XEu5XWtuPUnowIyHDvCMGSrv0DYlWEeP4Jk/DZqzg4Lr1NN2Sye1iPHQoLIpauT8KuHgIk37vCB6s7kQGDMYiQXT6zxyfAgL8gjYuF2p1yFnC1Q1lAhuDysw97LPeKXx45mTRonY9/h8o/AMX0VpbUkOiO1DpCUoFcTQKJKKiB3zEyDmoKOsquQTz2598ZcTqnirFvyXZv5Gxwx80VM6wuMoMdYjXkcUY+tUYC1CGKWivBAS4GxrXjGmNIVNuXBwn1cHwnlJV1e5A80aj63DSNjaxElnFjQ0e7z4ly2is6/5Bm0sxa4vYwm5yQmNldgPqKEgW6a+ArrH+yLjkZGxPpFoWE+4LMD1pZNoxqdlh2anNJDX2kw8bzbvUpil94KmnbX2+U6EeCFWt0dwpDZGMSw36dMgqVr1LqOMgaiNRjkYYnd/XG/rJU6HKtj4cpZ5VpYaclbQoapmDazuG
+ TCeWWHZi
+ InGU3uAza/Kjdlo4B9cKJBc1VM+KQLWJo9T234hQK+27iO3tEzClaqiYTuQEImm7Hh/lPHB9btOU2cCYXnqO1lORZM8+oP1NPlwK95O1UA7zzxHL1w8b3Ft53tUJ5UDjf+6BsBQP8kpuEDTxi8NLxCWcBw1ruoG/smQ2ExH0/p9hXbm7lydSjy5tLLXFZ3li032S/+q/XqJtqu5Ybly+qlSrqEyiSDNAAQX6kgwIzdD83t7vmC8dmT083NimRpI2Cy+Di5/8DW8oW0yBXX7zfWEFyhoqciftybiYM9V/TVhpu4MavG/G2MbasdjiZeQ6nyd5Iwhbp5FMYpzKqhQKUN+jBBKwRvmWKwzQeiNfA2H+D9hx+Ok3YmPfEori9SO09CgSSNUW7qs3qCeTGbByKsAGrolbrvfAiAdviZf3pvspQqdPYChX/Oo/jtDZ4XDS7gzBP+nz/azyH+diu06nqK52ASNq3Y74ya/Wj1/3oTkBoEkTyIWowU5cGb8G7+iWE0+WcA2CbTPzZufU3HD461cRvrppPaLsYLE65yBgld6qdWj61f4X9oegQTktlYoane0K+NPngbrscuydES+QRT80cmUvHKoG0xmTyavDN1dZhJxOeDO0fpnpgBJiVLPPdpBZ8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,34 +111,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 7:28 AM, Dev Jain wrote:
-> 
-> 
-> On 05/12/26 11:55 pm, Dev Jain wrote:
->>
->>
->> On 05/12/26 4:02 am, Kiryl Shutsemau (Meta) wrote:
->>> On Fri, Dec 04, 2026 at 10:31:49AM +0530, Dev Jain wrote:
->>>> Looks good at cursory glance. You may want to audit all cases, for example,
->>>> perhaps we hand out a page which was not supposed to be handed out due to
->>>> watermark restrictions etc. Essentially, if capc->page == NULL but compaction
->>>> was indeed able to create the free space, we need to consider the cases where
->>>> get_page_from_freelist() would definitely fail to get that page due to "restrictions".
->>>
->>> I went through get_page_from_freelist(). With Qi's patch and mine,
->>> capture does not hand out a page the freelists would refuse.
->>>
->>> Watermarks seem to be fine: the captured page was just freed by
->>> compaction, and the page compaction consumes is the migration target,
->>
->> The captured page could have been freed independently right? Some random
->> free could have happened, and coincidentally it is suitable for some
->> task running compaction.
-> This one my bad, capc is a task-scoped structure, so a thread of the same
-> process running compaction would have freed it, not any random free.
+On Fri Dec 4, 2026 at 5:17 AM CET, Simon Song wrote:
+> From: Zhi Wang <zhiw@nvidia.com>
+>
+> A VFIO PCI device contains a VFIO device. Expose that relationship in
+> Rust so common device handling is independent of PCI resources.
+>
+> Add vfio::DeviceBase, a C VFIO device structure followed by pointers to
+> callback data, and vfio::Device, its alias for struct vfio_device. The
+> data is registration data and data kept from the first successful open
+> until the last close, which can borrow the former. Share reference
+> counting and callback-data lifetime handling in vfio.
+>
+> The helpers are unused until the next patch adds the PCI abstraction.
+>
+> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+> Signed-off-by: Simon Song <xinmengs@nvidia.com>
 
-"task" in the kernel corresponds to userspace thread, not, process. So
-only the task vs irq/nmi can interact here.
-Watermark checks are racy so if this interaction results in violating
-them a bit, it doesn't matter. The migratetype is more important.
+Reviewed-by: Danilo Krummrich <dakr@kernel.org>
+
+>  create mode 100644 rust/kernel/vfio.rs
+
+This should come with an entry in MAINTAINERS.
+
+> +        // SAFETY: By the same reasoning above, the open data is valid f=
+or this callback.
+> +        let open_data =3D unsafe { open_data.as_ref() };
+
+Use ForeignOwnable via Pin<KBox<_>>::borrow()?
 
