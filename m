@@ -1,94 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE1C9606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 09:25:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2F09606A326
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 09:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3ptW5sT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wX7wu8Mw
 Received: by kanga.kvack.org (Postfix)
-	id C338A6B05B5; Mon,  7 Dec 2026 04:25:40 -0500 (EST)
+	id C5DD46B05B7; Mon,  7 Dec 2026 04:27:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BE3E26B05B7; Mon,  7 Dec 2026 04:25:40 -0500 (EST)
+	id C0E986B05BA; Mon,  7 Dec 2026 04:27:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AD2FE6B05BA; Mon,  7 Dec 2026 04:25:40 -0500 (EST)
+	id B246A6B05BB; Mon,  7 Dec 2026 04:27:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 846966B05B5
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:25:40 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D0968A862A
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:25:39 +0000 (UTC)
-X-FDA: 85516654398.07.42FBAAC
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 376D84000A
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:25:38 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X3ptW5sT;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 3B7156B05B7
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:27:20 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id DF0C4140864
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:27:18 +0000 (UTC)
+X-FDA: 85516658556.15.0F5B4E4
+Received: from mta1.migadu.com (out-249.mta1.migadu.com [95.215.58.249])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 644EA40002
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:27:16 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=wX7wu8Mw;
+	spf=pass (imf11.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.249 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796635538;
-	b=8U+li8YW9m0pFw5pjDFa+Ye9LqIls7ZJhBlI0h51wwqv4LFFKDWIb+ZQyNSiSFseXSuEnY
-	lZaVNwQ+5KRzK5rZ1IQh6WgzwwLr6kw0I52jI+/1Cx0RboqophqfAonWk0dx032N9Mg4HB
-	Xe0E1mGMHMedGtM044M9nAm6+NEFITg=
+	t=1796635636;
+	b=03+UkuHrHZDXLBdm12AtDsTOh5TKaB6jTU5UdcMsxNlum84dBedlbuE+aZFGB5o4NFQc8c
+	Cmjr4YFjVObHKfVV+gk8es67vQo6ttT2FpEkJuP/YPa9ttJYskXZrwrVx8gm/FrsHER6FL
+	MjxutagEvgqBDEmoll+oxupfhgr5Y/E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796635538;
+	s=arc-20220608; t=1796635636;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Uj67xpROdNKDwtLLVYpZRgDLMN6HmI9ioAIns5Bm4sA=;
-	b=PjngZ3XfDFoJ2EycQys9pY/RPGSCUFKfWjQ/PqYkeN5eeKVUvO59gzNjOoeFgLj91fD4fY
-	xox7sAZiJycKgGdVVZcHEV9s3zujPZzkj946ovQCc8cm9j7kEmI1irlYnUkETs80oMzQlz
-	u15dyrBTImLMH0RVzmgTbvDhIiPOAYw=
+	bh=t7ouaw9yKKoFfX+i567RJZkx1VGi9PqRhO2UBpOcD2w=;
+	b=uYBswayv21frtRMDgAukfkUN9rKaHdhi0DWxRx9+Yhxk3cTBX4tgs7ckJYWnuaFZxyhKaO
+	02H9BVGO9vmmGVBzDQesvMhNG38aZA54mx2ktFNc/lO0fhymj2oln+T165mSVbnKUIjIG7
+	/2F7qY2s/qnvIOj/SboVnKh+J5586pY=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X3ptW5sT;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C0A9C61EE7;
-	Mon,  7 Dec 2026 09:25:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C468F1F00936;
-	Mon,  7 Dec 2026 09:25:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635537;
-	bh=Uj67xpROdNKDwtLLVYpZRgDLMN6HmI9ioAIns5Bm4sA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=X3ptW5sT92rH2jHKfWmnVPsJ2zMjJtdl6SLdgQnKRQrriYRc9oSlaFuxqlLe5ifYK
-	 H4bEOuJ6L+nITtS+YJNXBOlSJDsTHJrVhYKewCQYFpokn5ymPxDE4w2+tf5cU21DaL
-	 xg13SZkQzFs7uMXvjZ4h626MP1eHF+Bs0U6GKpss2VRa9JokxB7e87tfeiNi0n+Fmi
-	 lUQ9ZXg3C4bXogtxBcjRjRF7aAUToXW94Kox4SAH6yWLef74d3AYfcnz8PfxFHW6g/
-	 j3sjOLXuegCROzwzb8sj8Ugp3uTe5TUczQoN57AXrtGs3T/bMcjzAcHvqNV4kIJT6h
-	 rucyhSD2PdqeQ==
-From: David Hildenbrand <david@kernel.org>
-To: linux-mm@kvack.org, "A. Sverdlin" <alexander.sverdlin@siemens.com>
-Cc: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>
-In-Reply-To: <20261207080140.29643-1-alexander.sverdlin@siemens.com>
-References: <20261207080140.29643-1-alexander.sverdlin@siemens.com>
-Subject: Re: [PATCH v3] mm/mmu_notifier: convert !CONFIG_MMU_NOTIFIER
- range_init stubs to inline
-Message-Id: <179663553544.4055.1182705790380124806.b4-ty@b4>
-Date: Mon, 07 Dec 2026 10:25:35 +0100
+	imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=wX7wu8Mw;
+	spf=pass (imf11.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.249 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=uoyMI9DgXCck6l4901V0O+c3YBa5+wrnCUsKQVgpbC8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796635634; v=1; x=1797240434;
+ b=wX7wu8MwfCFgSyegtfqM/K6VQlsQCFS9l4X0faLvFkuX2NsKiyUqUDMuAAdwMfec1NS13O9o
+ jHdEmSSfFFjvXI63l1rBWubOp/QP4FcA6+xnRJaxDEbRF08oBx2fJ1LJCyyFlpT8nOtDYx9xMRL
+ brp2ykpQTfibjJSA/b9o7z0Q=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id d66a483c220d5e52;
+	Mon, 07 Dec 2026 09:27:11 +0000
+X-Mizu-Trace-ID: d66a483c220d5e52
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <11f99092-a77b-4e06-bb52-6b98f7baadd5@linux.dev>
+Date: Mon, 7 Dec 2026 17:26:56 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 34/35] mm/hugetlb_cgroup: charge faults to mm->owner
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ hongfu.li@linux.dev
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 17ckzwkxom9bpthb9gj1b3ad3imudbyb
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 376D84000A
-X-Stat-Signature: eps8qrn6kgiah3nawbm3td13nkcy9cjy
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796635538-717478
-X-HE-Meta: U2FsdGVkX1+wHkOT4ASpdw975nSvjDWJ7NCeoq7vacvruibAJ+XjcQ2sRMHMj2JOC9m+a+M4aDjyY/GVL4ihWOlDoh/wH2e+KSOnNhvdt9WSqMsSXu7NoiZNf6SQ4wohSZwSMiyokiXu7X1C/4xHK5boYRfuTjsI5qrG6XTY9q0407XSR2YXMVVyZne6WsOOEviggcQ4MBQVVcX9H2JDn0VKpJWwWLQKVYnSJAJJJjtKyKWA0r9OateRK8/88zCXQuxdM2CStGlgs8LjdnY54sX1bF+mJqzeUlVQyfifLL7MTud1YGdhvpF/hquhJYNoKcreYYofYxlhlGJsmsL/p0A756a8ffT4bg6mJzWwPnWS1J/hFGq9YclCnzyv/kGpLwHFkWyZH8QsIScHfi3X9kOOYSZ1w+c2dR9KN/XAvnAXjJmTwP6ZszfFsOa69khnpc4wjjYjAyB8rnVWUmuZHF5VP5xW4j6qgozE/z49GvII4qt+wm4Jq0ECxONM4Jq7AxQA4DMPL8s6eKlrv57ZEMXl/pWAsqg2tdZjPtmja6Hg2cGHfUr6gBe65cFslg7wNmgTjSa+dxg4uH6CE5sE56hDOUbsi9Hdykv4CW/CDS/k+Bgcku+CIWffOZZWxv0KDeVlV/5S/iw2wQewRF4ABlG+TBKS5yaMD9I/smeOBVxR+E3uX0OB6wvjixsTT4GpHeTorwVAXJe0oAu3LML9SHatmS7bTgEVdCuHRq3sUOb6XaOTJMP4hxzFeSKzhwN03XHdPUBWz9HvD33KvzYaE6/Lme1iI9JppbZlbrbduNJGh1Kv0BWlahVRR6WcNFq7lU38pCQYyypnrPFZOhEIFBuNFIq90xrzIImtPErBpPP2vRM2bXH9kir+l3TdS6qtswjG7m2B5XGVGJhgivJ3d7ZppKw3f6M9EL04dKEA4yZeoj6O0Je/cKEjR8YboofjUy+/xnOi2m1pry1Bn1q
- 3XgmKEmE
- M0Z/Sp6gVCYVDumUEVA/Ome6sba3i8Y/W1ngmCbOUpWAA23Glwf+g9fCVpDx7cbDp53j8X5JqKhdHUJ6Pu+hXjnygKW70kDoMgd18BbpS973rRS1zR+7e1cJ8w39uk0lgyHp4pDhRNSlqpfZGu9WXy8EHTEAXCiRZYGmWadNWM5XVb0ui4XHHDDRYBQ9xnQMV8uqaYp3OytNiFV7mG5AP4uKPbfXKOdXCNz72zMmWSdv9l7wR8+2OOhuzibPoKzWQyQWhX3m0JritzZ+EIo1IlvAXBL6QAPNOn59UlgeqBLGgu1IS5ijb2F2EjpeFDAxf1mXWPRGafpEpx8eEj7eRu9hT+4N7onxGnSq1oBWPPBDVYiyrv1Zww9WSFbjcvjp5Zv6SBPCETEH68g7kZWZ/090+x3HPoNYcVTAs8wD1gtHbl84cG1ZOofCDaP6nccpBn9e6+V7tK68mO7IKcXSiJW4nr4/hTp8l6pcMXFXkMmEA4roGvveTb2THLyA0toqmhTWDUz76EUveIezKS3FN7BWy6Oqfycx3H+Y3SxuA8SlLJcc=
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 644EA40002
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796635636-550759
+X-HE-Meta: U2FsdGVkX18Dlw7z/YMht0MkBdjLTJB8coAuSMXPpCBPZfPQn4uLz/HCRGRU0NMlPcXgXQBxttHrUiHK/gQ2ymevrtTilTorHXn1xTZK898UieenNrgleyCYFc0hca4rnf1Rk+fmbmtQheHfBjIa1e6lbbYjrjZKQasrY8LQrQd3b/IC+RctPQnwV2AS0s5QUTKFUPV4Uxl/klNCspXesktFfwxkCrCPX32XOWPDlXw0KE20KplxfDpLhvDUjgbFWfX4JfAQnZd2qCIoMPtAI9E1I2EwN/0jxFYzfaal7KZaqEKwlSFiVjxMxOuzrNLpxU2fzuI9Eex1q4tWdkcLbyiJS6VmeAD7uHMUl77zMHa+bhTjVqva3RbLmtoHyIL7S3hL0WWBlcQhukAa72J9LaNOvH8MMTSt3YeNKzIS/UGhOpHZVkezm+DJSbq0ALBTyS7OCCgp7dJLHo5gtU9ICCMk/jeseRG4pu8gS47WLacLagdQDT7KA4MttDFfCBftTaY1QLMxJAs5qN2KjmvnoZJcn32hkRq/7T5rWtYREFfBFG3Wjd5XamncRXacWqh9RT/BNai+WyKAIy1Qlv27Tk71VAEHWDdjyJS/pDRB9HdJ1QMoHXpDlB2mh9VJUXkWVRLnIBFnwKnFNqd53QPi/BxVP97+RSx+AWMznQIoAfILF86cb6pSWaiA2qClaCizWgO7tCDjTemMXXt67CUaU4JZuDeTtpvySdWwl63tCEueaOGtM2SsuvsHMNrxXjYuea3vEKk2KscOnNU1v2RrH6xb9DHKdeXUwRUxz9GY3hB7yP5EAPJ8knRUZCzZcRaXryc9FffLi1dc9WlkCWFSAjIqUnoSxgmWu2jP9QLQXBXvgc3+m3vmBA+xuEqsM4KGv+IjBoRp7F368E9LYshkWyqs78CwRoZ1A4HT/p23Exf8n3yrIsqLRA/13qalIMOn4Zk88TZciWr9aDeJBrk
+ PuyKgDCp
+ zvEfcwnlGZL1yNLotlH1v9PedC/i2MUrxcdecmALQD0TwRhktdW9zD97vLAbAKxMumEuzgQ6vMUwjlKSAi/DHJoHjydFVgmHD9vjQJsasgZ25XuYy37Qnc1X3kYZG64hvhpfNXou6e0H1phSq9HJdgiKQh0Z7P6RDXF+pLNDoKIVXWztstIspIYVxZlGUP16L20+4AtCMxHijnddzKC0KoD8uEviqf6M7mkxxUwQR75U7QmYZ40erKGfJtwdhM1lH4JkKKQN/eGqWDqmMHL3GmzRIa2cgl8UZkpcukNfXRNbQxWsU4jLhkrOe8DKHvx4ndgEB1v6iZbr9TG+12WUMpdEMFpHKNvemWc/cdz8mDrRkkgCuojdDfHI2xq6B+0Wu1tRnU2b6e1+RnYTepNFGy5As93CUWXST94snKbX/4RfWNmURG+OrW8eePcZ44vunZqAFofhHeVQOmyS4rxKl/ZGYeSRf+y7SNB8aMw3k+hVaSCWHDjGuZ78mkMjtLkJItzZ6EhXHHwmw7jtSrldF4Cs5vQ5TTmvaH1kj7XbWbm6e0kTWRNJp6luCTttKz7fjy5gV7x87dJmsPf3McsjgV9PkYZVwubYldXRX5580juNgEoCIJNQnmwXWeME1mC/o0HKcXneS5S2D8xQ/YLtybZfi4Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,45 +130,215 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026 09:01:34 +0100, A. Sverdlin wrote:
-> Without CONFIG_MMU_NOTIFIER, mmu_notifier_range_init() and
-> mmu_notifier_range_init_owner() are macros which discard all arguments
-> except range, start and end. A local variable which is only passed to
-> them is therefore reported as unused, but only in !CONFIG_MMU_NOTIFIER
-> builds.
-> 
-> This already caused build failures in stable kernels (e.g., 6.1.y [1]),
-> so prevent more problems like that by avoiding macros here. Turn them
-> into static inline functions with the same prototypes as in the
-> CONFIG_MMU_NOTIFIER=y case, so that all arguments are consumed and
-> type-checked. No change in generated code.
-> 
-> [...]
 
-Applied, thanks!
+在 12/3/26 19:37, David Hildenbrand (Arm) 写道:
+> We can bypass hugetlb cgroup limits when a kernel thread faults in
+> hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
+> charges the hugetlb cgroup of current, and kernel threads usually live
+> in the root cgroup, which has no limit.
+>
+> For example, a KVM's async page fault repeats a fault of a vCPU that
+> just failed at the limit in a kworker, which then charges the root
+> cgroup:
+>
+>      vCPU thread                     kworker
+>      ===========                     =======
+>      __kvm_mmu_faultin_pfn()
+>        hva_to_pfn(), FOLL_NOWAIT
+>          hugetlb_alloc_folio()
+>            charge fails
+>          KVM_PFN_ERR_NEEDS_IO
+>        kvm_setup_async_pf()
+>                                      async_pf_execute()
+>                                        get_user_pages_remote()
+>                                          hugetlb_alloc_folio()
+>                                            charges the root
+>
+> Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
+> allocate or reserve for an mm, like memcg does. If we don't allocate for
+> a specific mm, we use current->mm, again like memcg. Unlike memcg, which
+> falls back to the root cgroup, we fail the charge if the mm has no owner
+> (anymore), as we would otherwise bypass the limits again. As mm->owner
+> depends on CONFIG_MEMCG, nothing changes without it.
+>
+> This changes the charged hugetlb cgroup in these scenarios:
+>
+>   (1) Kernel threads that fault on a user mm, such as KVM async page
+>       faults, kvm_xen_set_evtchn() in the irqfd work item and
+>       iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
+>       of the root cgroup.
+>   (2) vhost kthread workers, which join the cgroups of the task that
+>       created them, now charge the cgroup of mm->owner.
+>   (3) With cgroup v1, threads of a process that are in different hugetlb
+>       cgroups now all charge the cgroup of mm->owner.
+>   (4) Processes that fault on the mm of another process, such as a
+>       userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
+>       /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
+>       target's mm->owner instead of their own cgroup.
+>
+> ... which should just be the right thing to do.
+>
+> This has low urgency, as it only affects hugetlb cgroup limits. Let's
+> not CC stable, as this might not be particularly easy to backport.
+>
+> Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-tree: mm/core.git
-branch: core-7.5.misc
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 
-Applied patches will appear soon in mm-next, followed by linux-next.
-
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[1/1] mm/mmu_notifier: convert !CONFIG_MMU_NOTIFIER range_init stubs to inline
-      https://git.kernel.org/mm/core/c/8635fb77
-
+> ---
+>   include/linux/hugetlb_cgroup.h | 10 +++++-----
+>   mm/hugetlb.c                   | 12 +++++++-----
+>   mm/hugetlb_cgroup.c            | 32 +++++++++++++++++++++++++-------
+>   3 files changed, 37 insertions(+), 17 deletions(-)
+>
+> diff --git a/include/linux/hugetlb_cgroup.h b/include/linux/hugetlb_cgroup.h
+> index 1c437eb2e1c30..97208bb9d9639 100644
+> --- a/include/linux/hugetlb_cgroup.h
+> +++ b/include/linux/hugetlb_cgroup.h
+> @@ -139,9 +139,9 @@ static inline void resv_map_put_hugetlb_cgroup_uncharge_info(
+>   }
+>   
+>   extern int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+> -					struct hugetlb_cgroup **ptr);
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
+>   extern int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
+> -					     struct hugetlb_cgroup **ptr);
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
+>   extern void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
+>   					 struct hugetlb_cgroup *h_cg,
+>   					 struct folio *folio);
+> @@ -225,14 +225,14 @@ static inline void resv_map_put_hugetlb_cgroup_uncharge_info(
+>   }
+>   
+>   static inline int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+> -					       struct hugetlb_cgroup **ptr)
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+>   {
+>   	return 0;
+>   }
+>   
+>   static inline int hugetlb_cgroup_charge_cgroup_rsvd(int idx,
+> -						    unsigned long nr_pages,
+> -						    struct hugetlb_cgroup **ptr)
+> +		unsigned long nr_pages, struct mm_struct *mm,
+> +		struct hugetlb_cgroup **ptr)
+>   {
+>   	return 0;
+>   }
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index 1b12277cd3f0a..92f27dd6c4604 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -2312,7 +2312,7 @@ struct folio *alloc_hugetlb_folio_reserve(struct hstate *h, int preferred_nid,
+>   	int idx = hstate_index(h);
+>   	int ret;
+>   
+> -	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg))
+> +	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, NULL, &h_cg))
+>   		return NULL;
+>   
+>   	spin_lock_irq(&hugetlb_lock);
+> @@ -3010,7 +3010,8 @@ void wait_for_freed_hugetlb_folios(void)
+>    * hugetlb_alloc_folio - Allocate a hugetlb folio.
+>    * @h: Hugetlb state control block.
+>    * @mpoli: Interpreted memory policy to use for allocation.
+> - * @mm: Memory descriptor of the allocation target.
+> + * @mm: Memory descriptor of the allocation target. With CONFIG_MEMCG, the
+> + *      hugetlb cgroup of the owner of @mm is charged.
+>    * @alloc_flags: Flags controlling the allocation behavior.
+>    *
+>    * Allocates a hugetlb folio and handles cgroup charging and global hstate
+> @@ -3036,10 +3037,10 @@ struct folio *hugetlb_alloc_folio(struct hstate *h,
+>   	int ret;
+>   
+>   	if (charge_hugetlb_cgroup_rsvd &&
+> -	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, &h_cg_rsvd))
+> +	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, mm, &h_cg_rsvd))
+>   		return ERR_PTR(-ENOSPC);
+>   
+> -	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg)) {
+> +	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, &h_cg)) {
+>   		ret = -ENOSPC;
+>   		goto err_uncharge_hugetlb_cgroup_rsvd;
+>   	}
+> @@ -7044,7 +7045,8 @@ long hugetlb_reserve_pages(struct inode *inode,
+>   	}
+>   
+>   	err = hugetlb_cgroup_charge_cgroup_rsvd(hstate_index(h),
+> -				chg * pages_per_huge_page(h), &h_cg);
+> +						chg * pages_per_huge_page(h),
+> +						vma ? vma->vm_mm : NULL, &h_cg);
+>   	if (err < 0)
+>   		goto out_err;
+>   
+> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
+> index 6ee771334a3bd..67446ad417571 100644
+> --- a/mm/hugetlb_cgroup.c
+> +++ b/mm/hugetlb_cgroup.c
+> @@ -281,9 +281,22 @@ static inline void hugetlb_event(struct hugetlb_cgroup *hugetlb, int idx,
+>   		 !hugetlb_cgroup_is_root(hugetlb));
+>   }
+>   
+> +static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
+> +{
+> +	struct task_struct *task = current;
+> +
+> +#ifdef CONFIG_MEMCG
+> +	/* Like memcg, charge the owner of the mm we allocate for. */
+> +	if (!mm)
+> +		mm = current->mm;
+> +	if (mm)
+> +		task = rcu_dereference(mm->owner);
+> +#endif
+> +	return task ? hugetlb_cgroup_from_task(task) : NULL;
+> +}
+> +
+>   static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+> -					  struct hugetlb_cgroup **ptr,
+> -					  bool rsvd)
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr, bool rsvd)
+>   {
+>   	int ret = 0;
+>   	struct page_counter *counter;
+> @@ -293,7 +306,12 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+>   		goto done;
+>   again:
+>   	rcu_read_lock();
+> -	h_cg = hugetlb_cgroup_from_task(current);
+> +	h_cg = hugetlb_cgroup_from_mm(mm);
+> +	if (!h_cg) {
+> +		rcu_read_unlock();
+> +		ret = -ENOMEM;
+> +		goto done;
+> +	}
+>   	if (!css_tryget(&h_cg->css)) {
+>   		rcu_read_unlock();
+>   		goto again;
+> @@ -318,15 +336,15 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+>   }
+>   
+>   int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+> -				 struct hugetlb_cgroup **ptr)
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+>   {
+> -	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, false);
+> +	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, false);
+>   }
+>   
+>   int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
+> -				      struct hugetlb_cgroup **ptr)
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+>   {
+> -	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, true);
+> +	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, true);
+>   }
+>   
+>   /* Should be called with hugetlb_lock held */
+>
 -- 
-Cheers,
-
-David
+Best regards,
+Hongfu
 
 
