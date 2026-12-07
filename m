@@ -1,96 +1,118 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFDDD606A69E
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 583F0606A681
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:58:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AZ3xH13n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTJMYNU6
 Received: by kanga.kvack.org (Postfix)
-	id CBE516B05B4; Mon,  7 Dec 2026 15:49:08 -0500 (EST)
+	id 24AD16B00EF; Mon,  7 Dec 2026 15:58:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C96416B05B5; Mon,  7 Dec 2026 15:49:08 -0500 (EST)
+	id 1FB696B05B0; Mon,  7 Dec 2026 15:58:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BABC36B05B8; Mon,  7 Dec 2026 15:49:08 -0500 (EST)
+	id 0EAEB6B05B1; Mon,  7 Dec 2026 15:58:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9B1756B05B4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:49:08 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2DD3C1409EE
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:49:08 +0000 (UTC)
-X-FDA: 85518376776.02.47FA65F
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 093B4C000D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:49:05 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=AZ3xH13n;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf28.hostedemail.com: domain of willy@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=willy@infradead.org
+	by kanga.kvack.org (Postfix) with ESMTP id D45FC6B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:58:16 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6748280450
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:16 +0000 (UTC)
+X-FDA: 85518399792.21.2F02808
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 92A4D4000E
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:58:14 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bTJMYNU6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796676546;
-	b=an0hi15sJcbaWlp9rDhqGyldH7DhstoqeW6GbwtxNVU4zlm60X9FQ8jNltu/Pg99/5w/3z
-	2Sm2NUsEB5ysW4lM+eYZiYI0yPUnfH+zl4wbbKJCyS/p9/FQLbW80bCfWcCZS2dzaJe5xN
-	SUaeD8nQzymZPlt647zjxvhLy5evNoQ=
+	t=1796677094;
+	b=3CjGqZl7TQvOcp8DIxagZq5X0m9px7DfX8MsjYojeN7hOPNJgl8EoK8+Deoc2SI9dgGmrB
+	okIYc6+jihnLQRcENKdVTnf98N/RLNfhKmANg6dfVmuRdYARmh2jXNk4KCwXD/FbqMlk33
+	09Wxl0eenWQxFnOKnvs50b1Nqypx8fg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796676546;
+	s=arc-20220608; t=1796677094;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LjotMhKuo7PUv9M9wfSe5/Sj0Z91Pu73Ub8NBhiesc4=;
-	b=Ew7z3C1htE0zkUKc+MM8Qsuy+GCdRfqwPXGC7cWOks+A3131+EKLiI3N3jmEoiE1k4fM7d
-	mqqXdMl+XO0EMHvF3gAH8L3DMF+GBAsew/Xt8BTFKxnZtPaUKMDSai07EbA+tdZbh55Xd5
-	AzMPWV6lSNOzzHgfew22SBo7iz1jtuM=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=GHidhCX64pTTGzQBegSSpSSBcs/jAWtXkvHBTOXBqf8=;
+	b=db/0nvAuptZMtc5H/YC0F2z5qK/l+wpsPmq61XM9cb3wvJ5RSyJyumuJoop0xfSHR8MiZw
+	aUIj3i71HwhOkU+ycjhFnlnD5MzcFjtmesVP4L9JAvx+NqeGcsGu8r9C1J0OIOiilU4x3v
+	RCdSHENQKVKlxU6vO1iZMd35lX4hHFE=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=AZ3xH13n;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf28.hostedemail.com: domain of willy@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=willy@infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=LjotMhKuo7PUv9M9wfSe5/Sj0Z91Pu73Ub8NBhiesc4=; b=AZ3xH13nNjiiI6kpjjdCsY6xMQ
-	kzFkG6uPxkg58R8XOss4odrerMSh63E1ETlnoWllPV4C5Wn1j0pRM/Te5hRaAUX8ZgwKSy4RTnZgP
-	AB4nvm8NFnEusvTPHc9lyIcwIFWz3Ynqkgasj9gT/Y+wTOuwivpvR3qEc7bTCkwj4OiJZ7bfaxZC+
-	JfRt2hDUdEpmUqIL/GV4mwEKOSoPr66Ieeoo87bKXNXd3WcZQbe9a7o+QSIFt1iFY8CE9p0sVYMS6
-	pPDHWE2lcmxsAmtt0W7hf8dhlRLQ8BN8lv58LQP6hrnXGQzKNa9vpjZau2XsnPp4RgXPikBcyHfoG
-	iAUyuA5Q==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafdw-0000000BglR-2ZE6;
-	Mon, 07 Dec 2026 20:49:04 +0000
-Date: Mon, 7 Dec 2026 20:49:04 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Shivank Garg <shivankg@amd.com>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] mm: remove unused vmstat and folio refcount
- helpers
-Message-ID: <axcbwFeftioEdeWj@casper.infradead.org>
-References: <20261111-unused-sym-core-v2-0-3edc7fb8581f@amd.com>
- <179456369702.3609.11370807693107108517.b4-ty@b4>
- <axcF6uT1__eUMPHp@casper.infradead.org>
- <269b34ad-bbea-4eaa-9988-5bc07dc6e0a4@kernel.org>
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bTJMYNU6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0E1A042A87;
+	Mon,  7 Dec 2026 20:58:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C781F00936;
+	Mon,  7 Dec 2026 20:58:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677092;
+	bh=GHidhCX64pTTGzQBegSSpSSBcs/jAWtXkvHBTOXBqf8=;
+	h=From:Subject:Date:To:Cc;
+	b=bTJMYNU6OGdBZhCi9cKeohFYTZH0eU4D4eLAwva2uhounLa/OMRwqPr1YwtDBP2o4
+	 +LavJxe9B463Sz6vI5/285Hu3SVdk8jxnKN50PLb200oF4mE9LqmXAHpQCo+Eng1bs
+	 GVeIwqkvEHXQ6Hinz+OLpRMpumLJPZObtHFaLARDXxnqANbu1WRSnO8iwpNTvshLvt
+	 ubJxR7hMjItj9rq2HXhLpUj6sDsWnNXQhvq1O2vTCv8RZ7fpyE2OEZQZf7dRbWJMXa
+	 FZh/OW1+eh3OzAAeJsxOjTbYGEZo7urHelLldCXLksWW+K13Y0eU4UgIJOKRPCju5p
+	 IzS0c6pPiN9mA==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH RFC v2 00/21] exec: move sleeping work out of
+ exec_update_lock
+Date: Mon, 07 Dec 2026 21:57:05 +0100
+Message-Id: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <269b34ad-bbea-4eaa-9988-5bc07dc6e0a4@kernel.org>
-X-Rspamd-Queue-Id: 093B4C000D
-X-Stat-Signature: ihtjg55e9tstswhwgyeqij6eudsoshay
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOyw6CMBREf4XctSUtDwVXJiZ+gFtDTFsuUCGUt
+ IAYwr9L0YUblzOZOTkzWDQKLRy9GQyOyirdriHYeSAr3pZIVL5mCGiwZyyg5KlNTXBCSYYu5z3
+ eGy1rcigigZJGIk8YrN/OYKGmjXuD6+UM2ae0g3ig7B3RzQS3SIThraxc5di+Y/s/bN+N3LhSt
+ tfmtamObCN/raI/ViMjlGCUpDSMwzQWyalG02Lja1NCtizLG4bXtWT/AAAA
+X-Change-ID: 20261120-work-exec-update_lock-7f4bec04bd81
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
+ "Serge Hallyn (AMD)" <sergeh@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6180; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=SekAvww8iCaEJNG5xWKLdt5fqw9wx42iFoZ/oZatkGI=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx26dioj0BUKsJVEN2fMABOj8ur6fSHi2yUFk
+ xRtHTP0+jaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcdugAKCRCOsFbVPuyx
+ LVo3D/wM4kHbXiQlpdtf52SY2ve6/WDeFh9dFPDsIOfI3Os70aWGKGM1HX8BaUYDWNkr/73eEME
+ 5awhBae78qMtdje0PlxliW4GOVdwlsxGwWzXu/up6tLVk7sfRAdPnThx1wYnE1Dw5bel98x7Lh+
+ 6/hPDzIG401aqsXa77DZ2w//NPStqEwvnQ573duyFLKoq6TwvmdLGq4qXYY00+WeNpv+i8+aUox
+ 2nTIGWfoiLKO4RcDahV6H1l3zCVd0CxgwahGzbCRM8uHc2ePIF9rQSxuTJQLV/MmBegmdR2mx7C
+ uylqihMbD3/O8DFsuOUCUPzsB95z3rLvabqJchnK4qZCi7aHgLAV9er3eURovCgEpWcZ66FOUq/
+ KWWy/J/gHkVvN6hl5S/8Z++25bmBKWQH3ytSfELDz7soKnJMyNmZarzaVf1NvMenl55fC5PWYGn
+ KfvzLqWgV31930bcQO1zK0epAzl73aDyislueKr0lD5Ab20dXsLldMJ/swSdS6peFbRxN7endVj
+ Z3xz84g3kwp695NDWEXspGHnGFaRdVBsupnQijBGRbSsy6e7Oo8yfjgQJrZBtxhBJdKBBIicjGo
+ CA66qoScDBmlexGR6HFRw+QGM8KHNH1sbP0zAn3CALJkRAsrgQzcvnY+59wAopoxpgBQrc1+Mcf
+ rPC2i8suOesn3TA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-Stat-Signature: kwjcdsjnkeos9fig4jcs7cz6opnc6rct
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796676545-753398
-X-HE-Meta: U2FsdGVkX1+L3uxYqZneBBPt2NH3jF6E/b9BNd9JbXoAwf1KsqnqzV2xWHZ/fhrl/mXgKFMx1dAyDCE+SRxyaM1RFPQnvmPSqfr8+Hd8cNDMsuQ4LmaQjuq5K9flof5OxKHDD4O8ykah6bVuL9ClhqEv+qclO/hhDbQr8s9/7sTqSnY+epJ9NJN0KyWRl1xLYddYqfEsn3SjEZUwNEHPz2bkA8e6noMlil7fiFN1LEkLzjwR6MbBzV135xLOYC7EaUcpHAr9wopKghE44aMeWZfhay6Kbdl4Nuss46pj+NKx72UinVh8JA+L6F3v4vm5XQnMWHgXuc9AI0N6F3sd0UFQKNrkdSArR6zhkideRzjMe41Gy0XW5w8izJKTucWp2zhz7/Cm13Im0f9RIRioB+MVtVjVoOtuXmrkakyJgqSp8SQ3nggLjhSAu5KqcKxiTHJBZe6W87Lv6cnJaTt8/adcf4LwXwgP1v5SNT1qXWT+aGJwcEUsr6FlbDJHos8okhHeKaxC+2c5cMvtVTQQOMhKgkH/m/+VMPa2ceXeYgpPgBczEu5xoDFX4DSaANYxkOixL881SlylKQOsS0iUpoQPMKT0Pm6vYqUWkmUPux1tyjYB+ebbRcG3kU7jFJIEYEE4mvB962E7xDXs3Zg4/WSmH9HCDzKiEiX0/4jlhpW4wEQgbLF8//tXCu2QiX6pXJI6rQym60WXe7BTgRySIho7zNKD9AyTW4JDU3vguQ6kTr4uFQGVLSTsSRPGSB3ApME04eD7UI770diKM8ETVPGQDk/n2WVHgAMZKqgnea9JLgPYLgqmewj2Tg9RqIuwPdq6qx/K5/21zU251CcOEKUT+E1JrCYlJSRasGtIcUKzcrtMHQ3iGNd5CSAR/Ie0wOQX9WVqWbjuzi4hB8MjG2wi6NTG3Q+MjTKF7PYK9cufAMgdWYk+NeN4hXCsbz984NqxVsnB+mPU9ApsMCx
- g3KujmwD
- jKu61KHEgDjygTyboO8vLkUr55KUaRv7685z35LbhZPKYtJkl9QTlW07VVd5XJaLe6ThAzYJPvpds9Bozq2hPSfjpA02qzoshpYHzmoDLAowEkDoLFaMVkJZX3MS0VmhpeTvvaQl+ifgoWVuUVT/YWrHBn+8EiFNfE086JhQiN/Tg+SfviybEL1IDUIn40B152C/Z6mtn1JeL+tIMQ7Q0EMniqtz5udX7sSCAETpsoJz7JBxH80g07S/PRBnzHFTvJ6k65pUOeWDi01ZKox6Z0woL2bipmVa8CR2sq9pDN3rxzfglLSVr6oRu9y3vBz0R5PcxsZGiYLJgZ21uGRp+HOguNNUR7EXWncav4TFDIWCVsVW5JVgOlr24O5W0lLojqFnq/4uL31ktWlQ=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 92A4D4000E
+X-HE-Tag: 1796677094-571653
+X-HE-Meta: U2FsdGVkX18ta9FZnIwf5KBp/rx0hiXijOVsHACHtPqqc8HD/IXXSRUirbYPIabTi0AExDk1wtXj2Cuz3LaySF9oHFmHq0r88VPk2N5K6uA7X7XK2Rpc9HFDcO/fkdOel8V1YjbZlIpt5vXA0ORXfMnwRUzCrABW1N7m0zUlpEGGnO2WqT2mYpp0G2+uBiyiiJPivHm9PiVwsyXazqmI0205tbX2VoLxFNit11sLx3feO9/QsGVnLVCjaHkSzTaRuKh70vkw2zl0OtGAJ2FizMEVpjTZc69qozZvDtqFRw1MEopTDZHZbv7utpGDw7U1mVi4GNcypaAKE/icqIrmFWo0X5sLfsb/mUjc/QJ+WvqSjNbI8EgZzwyPD7skMWUrL54tvL1xIbL3v0SkvInDwsk9JaV4QP5iUqoZ9EDpr1W0UW+ETftwvcdhP3GRueUtZBNbs4nJDdFFw9t7p4XGnN7KvNYf6oGVKJVdsn9BboDkqKPzSCu+nhUzExICtDG3O9/1qgPfYhHobinbtiYGT57ooZi+mS02qe46JGYX3u7DUdGoWE+vAMkfl1J8xgi2WSpxpTuPYrBpcNZGJXZpMkpaqHVsjNQfGAHZP06hdlgztYzupc/NGKZ9MtcsPqDVeXZ7gqmafCGC0EfpB7hF14hE1E00qZ8uzejUull4Xkd3z088iJwLt7CaUg43mQkCcTnetGUugE4GOdLwZGVmQQ5k6gT4GitM1CvZLiY8keSpzOvJ2jHJgWuAQo2nbPFnz1V/GOw8AK1HseEFUhr+YViC/JrunDTbEvVoxuJszKHa/IYuMS6jMfOChw6cyff2BSylr7lH02jNftxoY9bo3b4MpFiJbFd3yen016mL5MdgrhcPgyoPgZqEbkLjz0sEg0BkFwaFrtAOMMa+5ug6w4NAK5OPlx6QWIe+zmAdAnhJKMPLxF5rpc5fm5ISYJCis4zkB+ZiROrU+p+M5vG
+ 1/sUBGyX
+ AbU5TZurTSJZTSmrTZy9E5IxJdN78lFEqMMdagK3vPTBoE+i/RPz+tdBGAhmRYnc7QEXFZaUDARqHnjsXPYbmTN0GkpItDj2ZFYs7B+hOMOdBXQFW5811EWWQUDKGhbGgxUcH/WleyG761lILcxfIRXpGx+MGFWIUkxwOcxbZe2Z1o265fWMl1moGrANu1KO3xvkWsrG42TdiPI+E71AVcHkbADiu21pRVR1tTjN0YrNY6yU/pDmahmTfC1gU/FNs+amEvXXetLj8zSJa02bzGHfwnrJ1hO7QXM33hdgpg8fpDgDeXMVkv37k5jMhMpDs1EKKadJSx3mig5tTIYIZbo89EzBluYdpdvD9RbjnnePn7OJFq3oDIFaavkssvsIARPWRenMxC1LkB7Xybe3U1hsLp9oTIqdtMDpXaNBIEsiLqHEgO4zB3l/tNIdZo4Ei0MoUAhQdK9XROc3Pev+/Z+O92XL3KdjlHtCbouSZ4HfvQ3rrO8+7Ycr5FJR4A7ITom4PJ+kNl4GFsUL1Bq+J3g9Q7TGaozObPP5u/CAo+F66yVm0NmIpfiehKnQzexUewB7skacSTtUZXH2RZbHF0q/PEgzLnp1DnpvbPV9RLQu4EyX4ABu1LVuhjg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,26 +121,130 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 08:38:08PM +0100, David Hildenbrand (Arm) wrote:
-> > For example, folio_ref_dec_and_test() being unused is an indicator that
-> > the callers should be converted from page_ref_dec_and_test() to
-> > folio_ref_dec_and_test().
-> 
-> At least the virtio-mem user should be converted to frozen offline pages, not
-> folios. So folios are entirely wrong in that context.
+I've been massaging exec quite a bit to move a bunch of stuff around
+and get rid of a lot of sleeping work out of that path or at least move
+it out from precious locks that are used for access checks.
 
-Yes, you're right, we shuld be deleting both page_ref_dec_and_test() and
-folio_ref_dec_and_test().
+This is another round I plan to upstream. The gist is that we're relying
+on exec_update_lock in a bunch more places now and we've been
+willy-nilly moving stuff beneath that lock for a while. That's not
+sustainable. We need to clean that up and really only do the absolute
+minimum of work under that lock to avoid stalling tasks indefinitely
+just because stalls an exec. It's also just good hygiene because it's
+getting really hard to understand what that lock really protects.
 
-> put_page_testzero() is more interesting. I think at least the page_alloc +
-> page-frag things are also not folios?
+I've spent some time playing with various patches. Some of them went out
+independently. This is another core chunk:
 
-I haven't been too exercised about removing put_page_testzero() yet.
-page-frag will have its own memdesc that includes a refcount because it
-really needs a refcount.  The page allocator will naturally be converted
-to not use the refcount.  Same for CMA.
+* proc_ns_readlink() copies the link to userspace with the lock held.
 
-> folio_put_testzero()->put_page_testzero() is clear.
+* kcmp(KCMP_EPOLL_TFD) copies the epoll slot from userspace with the
+  lock of both tasks held and then waits for the epoll mutex which
+  epoll_wait() holds across a page fault.
 
-Yup.
+* perf_read() and perf_ioctl() copy to and from userspace with the mutex
+  of the perf context held. perf_event_exec() takes that mutex with
+  exec_update_lock held.
+
+* SELinux ignores a failing replace_fd() when it revokes inherited files
+  during exec.
+
+* A vfork() parent is woken up in exec_mmap() but a child that shares
+  its signal table with the parent only gets a private one after that.
+
+* SELinux and AppArmor revalidate the inherited files from the
+  bprm_committing_creds hook, i.e., with the lock held.
+
+* Move the time namespace switch out of the lock. It doesn't need it.
+
+* Drop the lock right after the new credentials are committed instead of
+  in setup_new_exec().
+
+* Don't take the mmap lock of the old mm in exec_mmap().
+
+* Look up the vma for a link in /proc/<pid>/map_files without
+  exec_update_lock held.
+
+While at it, don't take the mmap lock in exit_mm() either. It's the same
+leftover. A vfork() child that exits without having exec'ed waits on the
+mmap lock of the parent it has just woken up.
+
+* A vfork() parent is woken up before the child has left the mm, in exec
+  as well as in exit.
+
+What's left under the lock that can block is the hardware breakpoint
+flush in flush_thread(), perf_event_exec(), perf_event_exit_task(), the
+allocation in set_cred_ucounts() and a sleepable bpf lsm program on the
+bprm_committing_creds hook.
+
+The perf ones still take the mutex of the perf context but perf_read()
+and perf_ioctl() don't sleep in a page fault with it held anymore.
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Changes in v2:
+- Rename the task before security_bprm_revalidate_files() is called so
+  that the denial records of the file revalidation keep carrying the
+  comm of the new program as requested by Paul.
+- Call security_bprm_revalidate_files() after would_dump().
+- Allocate the new exec state before the task is renamed.
+- Add Peter's rework of PERF_EVENT_IOC_SET_FILTER and rebase the perf
+  ioctl patch on top of it.
+- Add a patch to call task_vsize() without exec_update_lock held.
+- Minor commit message fixes.
+- Rebase onto current mainline.
+- Link to v1: https://patch.msgid.link/20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org
+
+---
+Christian Brauner (20):
+      proc: copy namespace link after dropping exec_update_lock
+      kcmp: look up epoll target without exec_update_lock held
+      perf: copy counter values after dropping ctx->mutex
+      perf: copy ioctl arguments without ctx->mutex held
+      selinux: close inherited files that can't be replaced
+      exec: move unshare_sighand() before exec_mmap()
+      selftests/exec: test exec with a task sleeping in a page fault
+      selftests/exec: test exec with a shared signal table
+      lsm: add security_bprm_revalidate_files()
+      bpf: mark bprm_revalidate_files as sleepable
+      selinux: revalidate inherited files before taking exec_update_lock
+      apparmor: revalidate inherited files before taking exec_update_lock
+      exec: drop exec_update_lock after the credentials are committed
+      exec: switch time namespace after dropping exec_update_lock
+      exec: don't take the mmap lock of the old mm
+      exit: don't take the mmap lock in exit_mm()
+      proc: look up map_files vma without exec_update_lock held
+      proc: call task_vsize() without exec_update_lock held
+      vfork: wake up the parent once the child has left the mm
+      selftests/exec: test when a vfork() parent is woken up
+
+Peter Zijlstra (1):
+      perf: look up address filter files without ctx->mutex held
+
+ fs/exec.c                                        | 160 ++++---
+ fs/proc/array.c                                  |  13 +-
+ fs/proc/base.c                                   |  68 ++-
+ fs/proc/namespaces.c                             |   7 +-
+ include/linux/lsm_hook_defs.h                    |   1 +
+ include/linux/sched/mm.h                         |   4 +-
+ include/linux/security.h                         |   5 +
+ kernel/bpf/bpf_lsm.c                             |   1 +
+ kernel/events/core.c                             | 257 ++++++-----
+ kernel/exit.c                                    |  10 +-
+ kernel/fork.c                                    |  24 +-
+ kernel/kcmp.c                                    |  72 ++-
+ security/apparmor/lsm.c                          |  23 +-
+ security/security.c                              |  28 +-
+ security/selinux/hooks.c                         |  22 +-
+ tools/testing/selftests/exec/.gitignore          |   3 +
+ tools/testing/selftests/exec/Makefile            |   6 +
+ tools/testing/selftests/exec/config              |   3 +
+ tools/testing/selftests/exec/unshare-sighand.c   | 236 ++++++++++
+ tools/testing/selftests/exec/update-lock-fault.c | 547 +++++++++++++++++++++++
+ tools/testing/selftests/exec/vfork-mm.c          | 363 +++++++++++++++
+ 21 files changed, 1597 insertions(+), 256 deletions(-)
+---
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+change-id: 20261120-work-exec-update_lock-7f4bec04bd81
+
 
