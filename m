@@ -1,117 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE2FC606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:29:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FF4C606A321
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 03:39:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=mxqcZCwh
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ff9SxxeQ
 Received: by kanga.kvack.org (Postfix)
-	id 630B46B05B0; Sun,  6 Dec 2026 22:29:57 -0500 (EST)
+	id 118DD6B05B1; Sun,  6 Dec 2026 22:39:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6085E6B05B1; Sun,  6 Dec 2026 22:29:57 -0500 (EST)
+	id 0EF8D6B05B2; Sun,  6 Dec 2026 22:39:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 51F266B05B2; Sun,  6 Dec 2026 22:29:57 -0500 (EST)
+	id 006806B05B3; Sun,  6 Dec 2026 22:39:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 259C56B05B0
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:29:57 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A16C81C430F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:29:56 +0000 (UTC)
-X-FDA: 85515757992.13.39A6F77
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 7C079180005
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:29:52 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=mxqcZCwh;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf06.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C81506B05B1
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 22:39:36 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B0ECD808AD
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:39:34 +0000 (UTC)
+X-FDA: 85515782268.18.38E32E4
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 3F35040008
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:39:30 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=Ff9SxxeQ;
+	spf=pass (imf17.hostedemail.com: domain of qinyuntan@linux.alibaba.com designates 115.124.30.132 as permitted sender) smtp.mailfrom=qinyuntan@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796614194;
-	b=UF1x6MdQL05J9lxdmhKbgzZZLECkw65mRHRa9uMGqclQTTOwV38Xu9sUX3zlrNM4sJuG3D
-	cr379enFltnEjDnvglmXRtlpNB6cyIPnGOvThj60pb8rwCzCOIgWIGMR7VlTrylHi5Jb5e
-	4wNtR9zycT72d3m32fvTaqGzxtW/U0M=
+	t=1796614773;
+	b=NMLpyhrEi1kdok2fzebJnqw76BZGj814lVa3HFrBgRDZeg6I2IHSOE6y1uZVb7qqorgJyl
+	4E+3WJIbHVNU0wofHPMUZU1FOUWWH6bwWWZP36KfKHh6zFNs9sWVKR+V50fVQNzRqbXdlA
+	I43xaKEi2+ySsuH/DXLDza03P4t3mLM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796614194;
+	s=arc-20220608; t=1796614773;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8C3e3v60Wr8BgLi7AkRHtLIUwvPAEmtZtW9wlzaFyMI=;
-	b=sJjSgCQYRQa88gFzPmrsqD72k9QybVjDcj244hHPBhL+8NNXGdCmf7IbVC7uY9/5J0i0Ec
-	UXvjY6MUqcQR808ZxeB0XqcGlUQUjB5XJFYrqZrECjTk+c15KJqo6RSp3iY0i96vX+ybcE
-	3ERvoCJSHkHpLERFCTrK9To1AMNQfq4=
+	bh=MLtT0pX0lK9Irlo8m+lE8C347e66ruq0x5EQ7tk4qMA=;
+	b=f+1W6SvK0utabY7SBt/t/RRQshogb/XylNAmLlRgw30ubr3ln+jaq4oG7N4IuzERoklRCL
+	FdankiDkJEZ8H0Fh0V86ASdBR4ZeXb2gPe7Ne+pgHVPG/dSJF7pfTKpaxxtcH+ORWNlIAM
+	yUfvKCt8btVupsYJ/uihlqz/4TFrUBU=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=mxqcZCwh;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf06.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com
+	imf17.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=Ff9SxxeQ;
+	spf=pass (imf17.hostedemail.com: domain of qinyuntan@linux.alibaba.com designates 115.124.30.132 as permitted sender) smtp.mailfrom=qinyuntan@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796614189; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=8C3e3v60Wr8BgLi7AkRHtLIUwvPAEmtZtW9wlzaFyMI=;
-	b=mxqcZCwhM3Mf3dUY5/p0VA1ECJ65xMz3EKPZR5CiFsl5Iyugk8b45NJ00zgGH/su2SeSxeiaYWgF27KNlW8zeJQoV79/MM8+4w4hSjDALKFKiRtJ3DtP52JrnTdw0ErTVYoC7+Z5F5tTeoSbX4qFdlt/a9ZniG4loqz9t7mAnZw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R971e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=42;SR=0;TI=SMTPD_---0XGN2wXS_1796614185;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGN2wXS_1796614185 cluster:ay36)
+	t=1796614768; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=MLtT0pX0lK9Irlo8m+lE8C347e66ruq0x5EQ7tk4qMA=;
+	b=Ff9SxxeQz062TLLODV5Yjo/D775sia41AyWE090jA3UWQv1rdTuVqDF/Ck/S6TJkrG+W2UgBobdssEJU7JEdy2ggpAqOIiAZrJOoG4xCACfihN3D9byf1rAUOvPvQwjyQ1np6DxDu4aZw+yGyaorl7iUjzIZt0Co39SGaHfmQnU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=qinyuntan@linux.alibaba.com;NM=1;PH=DS;RN=22;SR=0;TI=SMTPD_---0XGN7VvU_1796614761;
+Received: from 30.178.69.127(mailfrom:qinyuntan@linux.alibaba.com fp:SMTPD_---0XGN7VvU_1796614761 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 11:29:47 +0800
-Date: Mon, 7 Dec 2026 11:29:44 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Cenk =?iso-8859-1?Q?Yilmaz?= <cenk@deepfinresearch.com>,
-	Zhang Peng <zippermonkey@icloud.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
-	Sasha Levin <sasha.levin@oracle.com>,
-	Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>,
-	Hugh Dickins <hughd@google.com>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] mm/rmap: don't defer TLB flushes when unmapping
- lazyfree folios
-Message-ID: <axYoKCwjbuCTFRfP@U-V2QX163P-2032.local>
-References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
- <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
+          Mon, 07 Dec 2026 11:39:24 +0800
+Message-ID: <4125a439-a89d-422d-8579-be33333bfa42@linux.alibaba.com>
+Date: Mon, 7 Dec 2026 11:39:20 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
-X-Rspamd-Queue-Id: 7C079180005
-X-Stat-Signature: 1a8gns5ajr9zphxahi8gefit6qpk7ij4
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 4/4] mm: zswap: mark the zswap shrinker
+ SHRINKER_NONSLAB
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: akpm@linux-foundation.org, mhocko@kernel.org, roman.gushchin@linux.dev,
+ shakeel.butt@linux.dev, muchun.song@linux.dev, mkoutny@suse.com,
+ david@kernel.org, ziy@nvidia.com, baolin.wang@linux.alibaba.com,
+ usama.arif@linux.dev, david@fromorbit.com, qi.zheng@linux.dev,
+ yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev,
+ xlpang@linux.alibaba.com, ryncsn@gmail.com, gourry@gourry.net,
+ cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261123105334.2524066-1-qinyuntan@linux.alibaba.com>
+ <20261123105334.2524066-5-qinyuntan@linux.alibaba.com>
+ <axLPxM7DUjURvh1T@cmpxchg.org>
+From: Qinyun Tan <qinyuntan@linux.alibaba.com>
+In-Reply-To: <axLPxM7DUjURvh1T@cmpxchg.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 3F35040008
 X-Rspam-User:
-X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: dg64ysdru7nusza8pp7xejgkieqr757n
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_IN_DEF_DKIM_WL autolearn=ham
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796614192-178597
-X-HE-Meta: U2FsdGVkX1+D/Jlvp8pZS5d2F8WSwpkavZfiaQGKkzoY4QG3JdRqeZGehRtuUtsoO+Faw1UpP1yk7z5CcUR1c+AX4st+m+GqLrwn5T1eTwFuu35s3G9gOmHvgyoRPIzSE2XEg6GAYCmSJdTV32+L1lj+psCA/m+J2f+xhk8TetAQfgtQGIttaTRXwXEKcs4MiM74LNOdzNPSbQqVt+zNZ4LX63Wwfj5srsGqBDKsxz7+AEMci3QpQIZ2UBzXwmFVi5upPHl9J+lADRWRe9P8x7saw0XucT+AGpGCTm4ESGup00ovlSNfR1ZU3ohH9/s2HQqpAnNeOp4TvLFn6EcC4pCXohr0VeBHEIGa5/CRjXmBJ4TTU2gIbF3KU7j3LeR52EC6IFkDF1hJlVg1gf9+/Ak4sH+twffkVkAQudvDmFE7jje8uI58wVn/RWe+82XEQQR+GuxUNDV+Jdlq4ktZdeZtXBPEFbC4Vq2ty+wHyi+tgrpu3w5Kq8hpplybUPmR/oyZE4C7z/KfujtH6noRRYm3DuaXN846B4n7cuKTz9EfFpzfC1w+9qBznCowGKzSu1HSJZwHG4y+MLhB3UBZVfNy/hAG26SalcGbIFdqQ+tI1hpsMUMGgd8oLeFF2DEv2O2+N1jJCIkVsoQSe8UnBLWvofRX49dzOuGOxtKDwLL0EEIRgjHVqI8NIfOW9H1cFrqjcLvw6XH2x58xBYqwD+xwTmPLY9UTjFjnitPWL87od3AfYUVZivnS4ySF2bRAmgxdy+ZVVzQcyGqzTk2a+RGGNo+G+UG2+cdd4t7tjDGUT/u2bGJEM+CM06JSaol+N5eeV/vmiWCJbVTGl3S3FBfYj8f9h04IrCdBJeSQNrqr746yChzkpX0CwpXu1cUg5fJh7LZ81PXvnE7bw+LNWV4xKPWqPjxR7qpG8HWCCfuCMnEkUuwG7QW0Tx9V77TLWMAE/VR5JAKHoflEDFl
- AzfBvTT8
- JLeO/xrThu/2t55CMUER03TAHK/ZW7fb7/RT7EFoXWYxVr6jSikVyRDlpx2o4J0FhiyP6N9HukaSeFlaM6HBDkw1+B0YwMKHDiJ422oI0K2RUxBrUdKCTw5j1iA/uP+jBhpWd9tTZhMMna7RFzI08w7XFl5uWOuXRV6LK3F9lpAiYA3bRBrDoOk001UNlJonHp/gkyZL5ERDu+lbY6VQN6G11J0TSsglPtVVNOcDLQ47AX9MZrNx0byFm8koRAydp6w6bT3lu4aJuLJUJKmWbN8AC69fv/gqWKMXQec9SEGq5kykiD++sUlEcbRRda/OXyhczDFC6TJx8r0RukMlyxF32O30ZbuHpPyEtgjArg1Cv/Cppd2dn2UtqD+XvV/ccCldazz/eGojGfkP/h3DwhafyCWS4AxZiz9p9y44yh5XD8YAL7gdCDgE0YiSDHOKZS3eAglm3MAhJggLGWGVgdWDUJFQi1vX7UiURmHKj1NTdn//eryzVsokRU8/5EJIfFHA3CAibCwoitWIpk64L7rkWLSBAQBlj9+yeUTT+67ROSq8Pp2wVK8ZfCoh/TkKzovTSPBUyJQ7X989db9jPorsS3BV4jDWT3yeac8aLnoaa2SM=
+X-HE-Tag: 1796614770-623854
+X-HE-Meta: U2FsdGVkX182Sj9ijijDj7GsuUIynLSo/PozI6oTejwT9uWSQOFlqHw+LeLdeq3eTecRhzZL7rHCDjQAFXHMhiCXsyFXU+MScq4ffA200+0qUKAQnbDEJVtVEsYU4KlbNwke8J28Sy00LRXt0XOcZ2elwgaCcrOGL2FdeG6l1kLbqLqf96DyZV77hoOY23Zn+Ht+oEO59bNtv41NqH4wajGA6AzNbvMzIH8HUi1TkjQyGwTwcoLFSh+X253mixkQrOnsOTLL/EMYoE3HLSoXXlG/I0rgtFUnK+BUl8/75F0dJ1ySlSPSb501m90BQ+3RHQAGbmwaldyUdS1ebnzypcP8Xl2Zx3tFj3/8pYN/vDnNty0dNlQPeN8TDHrhLV/bALwSP93g9T/JpA7+MoaJXOrWQ4J4xY5YF3J044sdUucYeFx72PRLKzfzf8ERJ4OOoBQg523sSSxtBWmhuNsucPZmnEE9Ge6DC5yBrpK9a4SmiUGciZP2fu5DM0bOZQUFjY0P1YreyatL0WkJf6O7BunMjvt84Wb+owlbtVSd1eXlx8IoF7/G83IihLl/laPp0/8+fRnlRUWEqRgZnJiCSs7zEnk5hh18RWdUmPKt9sekA2ZbcCak34gKYMn+JAOsdKjZ7xul/HP6jsKqYtZOgjUiHQCkC1fTIsugmW3XtfgAerAcW7W+ofi7KaV69u9wZVJzPyndQwbYK7ACdREWXjI5xLfU7Tv5NdiQwg1/HeggpuH/bTVml7XgFeWhNcbTKgZw2kzPFNXlL/cJbVQxXFXQo3coYcDa2CIaKYTqMGLI6r3Bd6RILP3pauX7G0rTlVoxOzmfIL0nHE6hUO70y+riYKzzKrmS5PPyWLLTWdNFlnbumdteMWSHePgAvq744qwk/DSu7RJMKq7k0YZDLg4QjkCz/Zz9Is38FIABZEsXeGj5JuamHVMChg8jNA3hxQXJkWfsv9ZujAG1cZO
+ uOL9QQIr
+ mhmxxCiu1EMmsU+CI4y63vC0bdIYBnxwAHYmGlvGWZWJl0VRqkjayf/I3jRG2rvNu4XnQ2NSi8qu5PQQy2rsgQlCK/ay5tG2Wz7Ut5PhGiwGnsP05Xtow7C4GJDMt+RJUMKBKhiu47UnPEk3m69TCAUxQ0tfPdq0hkX4Kho8r8g1JssvUzzHwROjA1pP95mfCRgBgzYmKqE9+lUIE0ogyKXqwsnGA8vwFhwt4XhDJT0NbaQShLdgZ4bNUWLmsogFGP8xFz8Gtni0VO/cCXOCcAsWGGKf++gDo7Jc2FEuzbuVakgu3Vx1E2I9F1v40e9Arf1jk0hVX5jpMNXKD6ejiK9fVf7YrlBNaQVfMjX+qgwmJqRMYYvzgu/CdRSpNl7ibF9mzedyek9kAbK3cHqKngPUQE1RD1uDHIgKfxRFQ2io/t0mWoAV18NoINnlbcVHKGuW2hl9g4cNQn+blxIJxFG6gdwkiKmqArJQCn+27ZNh7n5AF7/u+4lqVBsUxnfq4YaG4Rz+XZYixbubJ65zJdIoZiGX+MkcFBuV4/D+4RDjGHGtXhoRc0Dfy7GpTFJsbqihuq0ubJ0ZB3VziTHLSck6dBf1S1fXzmbuT4d/vyvMGwyn63frHLyMQaoxeR9HUEppBVd/i+E0JIYgWERRk9/GLwxPrIrzHTC1CWh0QWJCo5CJKHeWvlumnKVoRPPLrnwFbPH4IejdQy6lwZQ+hu6PBJM1QOJrrYXBHx4iSbIaHx3oBLzbjwgjiiJkv8oLidHRNCnBn5omt2EaEQWH2MCGcv1EsoAxzTEDiI85JAMLiPipHQZrsuYvhnA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,101 +98,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 05:25:05PM +0100, David Hildenbrand (Arm) wrote:
-> When reclaim discards a lazyfree folio, it clears the PTE but delays the
-> TLB flush. Until flushed, mapping a new folio into the now-none PTE
-> can leave some CPUs still reading from the old folio while others
-> already write to the new folio.
-> 
-> This is hard to trigger in practice and would mostly look like a weird
-> use-after-free bug in an allocator that uses MADV_FREE, but it can be
-> reproduced reliably with three threads pinned to different CPUs:
-> 
-> (1) Thread A populates the pages, MADV_FREE's them and then
->     MADV_PAGEOUT's them.
-> (2) Thread B reads all pages to keep TLB entries cached and verifies the
->     content of pages published by thread C.
-> (3) Thread C waits until mincore() indicates that a page is no longer
->     present, writes a new value to it, and publishes it to thread B.
-> 
-> Thread B can then read the old value after the new folio was mapped and
-> the content updated.
-> 
-> One way to handle it would be adding conditional flushes to
-> do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY and
-> UFFDIO_MOVE ... essentially anywhere we install new anonymous folios,
-> which would mean that these places flush quite frequently on concurrent
-> reclaim.
-> 
-> To perform targeted flushes, we'd have to keep some PTE markers behind,
-> which is also rather nasty and not an easy fix.
-> 
-> So let's not defer the TLB flush for lazyfree folios, which includes
-> folios in VM_DROPPABLE mappings.
-> 
-> To avoid flushing if the folio was redirtied or has additional
-> references, perform all non-deferred TLB flushes only once we know that
-> we won't restore the PTEs, right before removing the rmap.
-> 
-> The downside is that we no longer batch TLB flushes when discarding
-> lazyfree folios, which harms performance, but is the right thing to do
-> for now.
-> 
-> Fixes: 854e9ed09ded ("mm: support madvise(MADV_FREE)")
-> Cc: stable@vger.kernel.org
-> Acked-by: Zi Yan <ziy@nvidia.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/rmap.c | 14 ++++++++++++--
->  1 file changed, 12 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/rmap.c b/mm/rmap.c
-> index 038435994b99a..7459722d22d9f 100644
-> --- a/mm/rmap.c
-> +++ b/mm/rmap.c
-> @@ -2218,6 +2218,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
->  	struct mmu_notifier_range range;
->  	enum ttu_flags flags = (enum ttu_flags)(long)arg;
->  	unsigned long nr_pages = 1, end_addr;
-> +	bool flush;
->  	unsigned long pfn;
->  	int ptes = 0;
->  
-> @@ -2243,6 +2244,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
->  
->  	while (page_vma_mapped_walk(&pvmw)) {
->  		nr_pages = 1;
-> +		flush = false;
->  
->  		/*
->  		 * If the folio is in an mlock()d vma, we must not swap it out.
-> @@ -2329,11 +2331,17 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
->  			 * architecture must guarantee that a clear->dirty
->  			 * transition on a cached TLB entry is written through
->  			 * and traps if the PTE is unmapped.
-> +			 *
-> +			 * If we don't defer the flush, we flush only once we
-> +			 * know that we won't restore the PTEs below. We never
-> +			 * defer the flush for lazyfree folios: if we discard
-> +			 * them, the PTE will be none, and a page fault could
-> +			 * map a new folio while stale TLB entries still exist.
->  			 */
-> -			if (should_defer_flush(mm, flags))
-> +			if (!folio_test_lazyfree(folio) && should_defer_flush(mm, flags))
->  				set_tlb_ubc_flush_pending(mm, pteval, address, end_addr);
->  			else
-> -				flush_tlb_range(vma, address, end_addr);
-> +				flush = true;
->  			if (pte_dirty(pteval))
->  				folio_mark_dirty(folio);
-Dumb question:
-For the arch which doesn't support ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH, coud
-we delay tlb flush after the pte_dirty() check?
 
-My understanding is that the ditry state of folio could be lost if other CPU
-ditry the clean folio through stale TLB entry after the pte_ditry() check but
-before the TLB flush.
 
-Regards
-Yin, Fengwei
+On 12/4/26 10:35 PM, Johannes Weiner wrote:
+> On Mon, Nov 23, 2026 at 06:53:34PM +0800, Qinyun Tan wrote:
+>> With kmem accounting disabled (cgroup.memory=nokmem), memcg reclaim
+>> never invokes the zswap shrinker: a cgroup under memory pressure does
+>> not write back its own zswapped pages to make room; they are only
+>> written back by global reclaim or once the global pool limit kicks in.
+>>
+>> The zswap shrinker is registered memcg-aware but without
+>> SHRINKER_NONSLAB, so under nokmem it is treated as a slab shrinker:
+>> before commit 03375203e1da ("mm: do not allocate shrinker info with
+>> cgroup.memory=nokmem") it was skipped by the !memcg_kmem_online()
+>> check in shrink_slab_memcg(); since that commit it is demoted to
+>> non-memcg-aware at registration.  But the zswap shrinker is not a slab
+>> shrinker: it tracks zswap entries and resolves the owning memcg from
+>> the folio's objcg, independent of kmem accounting.
+>>
+>> This was noticed by Michal during review of the patch "mm/list_lru:
+>> don't copy stale shrinker id from non-memcg-aware shrinkers".
+>>
+>> Mark it SHRINKER_NONSLAB so it keeps its memcg awareness and runs
+>> under memcg reclaim with nokmem.
+>>
+>> Link: https://lore.kernel.org/lkml/697713c4-0857-485b-aba7-c74f37a3c8b4@linux.alibaba.com/
+>> Fixes: b5ba474f3f51 ("zswap: shrink zswap pool based on memory pressure")
+>> Suggested-by: Michal Koutný <mkoutny@suse.com>
+>> Signed-off-by: Qinyun Tan <qinyuntan@linux.alibaba.com>
+>> Acked-by: Usama Arif <usama.arif@linux.dev>
+>> Acked-by: Nhat Pham <nphamcs@gmail.com>
+>> Acked-by: Yosry Ahmed <yosry@kernel.org>
+>> Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+> 
+> This also fixes
+> 
+> https://sashiko.dev/#/bug/linux-9e938a12-299b-45b6-bc3f-dfab34a0132a
+> 
+> Would you mind adding this to the changelog as well as
+> 
+> Fixes: 03375203e1da ("mm: do not allocate shrinker info with cgroup.memory=nokmem")
+> 
+> please?
+
+Thanks for pointing out the debugfs issue, Johannes. Happy to add that.
+
+Andrew, since this patch is already in mm-new, could you please add the
+following to its changelog?
+
+This also fixes a NULL pointer dereference in zswap_shrinker_count()
+when the mm-zswap debugfs count file is read with cgroup.memory=nokmem.
+
+Closes: https://sashiko.dev/#/bug/linux-9e938a12-299b-45b6-bc3f-dfab34a0132a
+Fixes: 03375203e1da ("mm: do not allocate shrinker info with cgroup.memory=nokmem")
+
+If I send a v6, I'll include these changes there as well.
+
+Best regards,
+
+Qinyun Tan
+
 
