@@ -1,142 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3BEFA606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4362606A681
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:31:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vKgrF+Mt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uah96B9F
 Received: by kanga.kvack.org (Postfix)
-	id CF2A26B05BC; Mon,  7 Dec 2026 09:19:57 -0500 (EST)
+	id D0C376B05B3; Mon,  7 Dec 2026 09:31:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CA3416B05BD; Mon,  7 Dec 2026 09:19:57 -0500 (EST)
+	id CBD2A6B05B4; Mon,  7 Dec 2026 09:31:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BB91D6B05BE; Mon,  7 Dec 2026 09:19:57 -0500 (EST)
+	id BAD0C6B05B9; Mon,  7 Dec 2026 09:31:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id AD8716B05BC
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:19:56 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 081A4A077C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:19:56 +0000 (UTC)
-X-FDA: 85517395992.30.971D8BC
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 3C0A51C000F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:19:54 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=vKgrF+Mt;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.167.172 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 93AA76B05B3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:31:25 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 24BDB1C449B
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:31:25 +0000 (UTC)
+X-FDA: 85517424930.12.7C22402
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 31C9380018
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:31:23 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Uah96B9F;
+	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796653194;
-	b=41SXFSxuwBE7wOfSRVznFB2N3d0WcByWJf3AQf4UJiCILlSz1XBBc25IHGyKTzZdY1ZVsg
-	POw0rdUYqR5loT4JmYfnXH/pvyzwXSSebYayM0ZKR8KO5yESDBAe1g25N3QZ1exQkAydPu
-	wd1jUyCRvMLUzhAoi4Pu/g00BhysQ4I=
+	t=1796653883;
+	b=lrFpHg7ggOPjpBp2jxYBhOeYGYFsc+cE0D8H4vhyZVmdPkyQEWQ/9dKotgr1YweKLHu+fm
+	TGKWRR7LsI8acq1uPA+yk5A897wZ3ZxSdPShBihXiDl566PoYzV+4YCKY9DJxlEgRDTLHC
+	BQwP7+HIXrwdkHNLjuCezx1AyfmGZP4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796653194;
+	s=arc-20220608; t=1796653883;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eo0A8efpB5AMcT0Dc929pjYdCB4sQDDAHRCaC7+vqV0=;
-	b=oAu96A42aFzu3bFNdoRaww/NQOEi0n+GshxcjoRxUsEXktlNGJIIpTt61IiSARqwy2EBM+
-	8sOkX0Kiznr7RjA7KYOA0ZftLiSo0XP35Jhd70/kw4o2iz3JnZyVfkgaiGHhSSuta5/+de
-	0IGiC/dSGGAuuIrrYv6FmldGKNUnuN8=
+	bh=6tyuvkB7c2AwX1+4lVUYxm+5oTzK1d4Tgl+HDZfccZg=;
+	b=z2TyoEz2LmRdYjlM0jPI9tEEGQrFVgi0a8quNChcTDD9b9lVXBqo589xiP9TDdwNodwz32
+	JK1zRB7lX/jD8okXzvAe6b2tySBHU4Hx3cn7Gj0cIQ2aBzaF4+ZcZpbXC5ZYHZUxrDNGpT
+	1WgWhIdIoVKCy1JRx/AVze4VsuMIKi8=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=vKgrF+Mt;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.167.172 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-4f14642adb4so2051964b6e.1
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 06:19:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796653193; x=1797257993; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eo0A8efpB5AMcT0Dc929pjYdCB4sQDDAHRCaC7+vqV0=;
-        b=vKgrF+MtnHosqJFJcEy5w6lZ9NEGULL4vvTuTpC683zP/AIS9fAnXnC3ko82YjdoJT
-         4yD51e9kNQ0zKkAYWpdnBqJWLbm32UOkwwUeJMaxO0TKqZAOY44O9e5fJ+x4NAyXrmUO
-         ZWajQ3vVFglVVL+FwQNXo/7iaA9nGNJuL/4VJ8pgM3+Hjk2uGNuzxYrOd0MDPi9bIYoe
-         OqDw/9KhHemWCVuRN9cIsBmui2OygDNKbS1vBvjY/ZyLTIaGYIbvYH1vDnCqU1EDqSHc
-         3Z+wihirdqwb/kQkAIjRoF4vdJc5b9co2tU+2sbwiRwGcFUH32c5mUGd7AXDVy98v6G1
-         CnjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653193; x=1797257993;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eo0A8efpB5AMcT0Dc929pjYdCB4sQDDAHRCaC7+vqV0=;
-        b=S2KIMMk5ooxziWz28I6Yvk3U19S6v2GFjiqwiDW0iX5ZdZvSlVKkNJS7J0M6sxQrYi
-         kQ+fSRFGoDV943iIeZ34hV3AIiRZzDGYp2xpblTFMEZ4yaZPWXC4k6x+kiLPRzx6sd1i
-         fzgP9shMbyhQwToZO0K7HEQXM2yxBTygrsNt77k6ctSKVs3RRDUjqT6ctpx115Hw4sab
-         aBF4ga3p1rtOwNeFcBNF/mjMsT/OP52taoRtKZmuNOnjZF+eMkQYTHrRP0tmanmzosGR
-         hZBJAlrzEabt6M1JbU7TXUPmoZtaaU+QN4N21Hu0/HuQaJ70FLZMKwyv0ncU8Z3r83xy
-         YogQ==
-X-Forwarded-Encrypted: i=1; AL+hErGxkJTI+5whXnFCI3l/SEJ0NWJJ43YkfabgA5BdE/+py7fi1J7dEFVZfO9heoK8HgqK6Yjllv08kw==@kvack.org
-X-Gm-Message-State: AB4q+uGvxw9AS78Mm5vX/Efp/hNrdaSxeJfm8z6idPzkMTm+SurVdu3X
-	amE3ri3Ct4T4CPCf42E+D8/rlyyYy3Ol65eefG1RD0M125lRmCm1UpGN
-X-Gm-Gg: AZFdTZcnqXxcDxmtjHVc//aPR1FLVNVZTcW+PGeFvXugqUVv+w9JqI+Mz2oaXH6M2YQ
-	+ahQIC2cBvV87n+pouLHlMAW8m5fB/oCrI28kNuffopWkEIo4+fp4xG2bg0o2V7lQGfp2CcTQMv
-	RD4gM76LsXxN99Yczv0eI1RApnZ87UCovBSoeHRiYnvsNhHC+nemULkwmDmuWBJLFGSY9SOQIHf
-	FatJMPrtBwXXdIJ8XTERAyScFmPs4pPAglBRGuZNrfuDpQmRn/xBLICbdMoye6JX0UwH97pfZVi
-	rIZuo5dnhA9UVRQhCETsZp1aN1rF3v8ocGw458/vuHEsMCgQSX9xK0j29Kj3J7CAKJJVH8pZbn6
-	o33nqHn7LewGHdl3pF54BlhB8Hf9WiE7eLg4nFinfc3Wge0psb2OShblehRAUEdQ+HtbX+dQA2P
-	Ww3lwkIzBmWETzQ8LdL5j97wVmSpQCD4gF3jImBNGwCu/ioTJrA+OPMpjxnhJWN45KGuBxu11zn
-	aJ0bzqKaR/Vx1ItGlUDihmYgYZZ+Nm3ul8Sm4T6p2+uahyKlHLuao7EJAo7AzeizxcGqdYmEezR
-	YdkCpw6LkEtN83+qgxqeCPwKHuTT+cBjn1Tmuo5CcpL3qJ2ghkpXpx3zb5t2
-X-Received: by 2002:a05:6808:50a7:b0:4dd:18c7:544d with SMTP id 5614622812f47-57f207123bemr10263680b6e.31.1796653193228;
-        Mon, 07 Dec 2026 06:19:53 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5d::])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f4316d6sm7886083b6e.2.2026.12.07.06.19.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:19:52 -0800 (PST)
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Michal Hocko <mhocko@kernel.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Harry Yoo <harry@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Maarten Lankhorst <dev@lankhorst.se>,
-	Maxime Ripard <mripard@kernel.org>,
-	Natalie Vock <nat@pixelcluster.dev>,
-	Tejun Heo <tj@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Balbir Singh <balbirs@nvidia.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com
-Subject: [PATCH v9 RESEND 7/7] mm/memcontrol: restrict memory stock to leaf cgroups on v2
-Date: Mon,  7 Dec 2026 06:19:40 -0800
-Message-ID: <20261207141943.3506310-8-joshua.hahnjy@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
-References: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Uah96B9F;
+	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 93A1042ADB;
+	Mon,  7 Dec 2026 14:31:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DC321F00A13;
+	Mon,  7 Dec 2026 14:31:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796653881;
+	bh=6tyuvkB7c2AwX1+4lVUYxm+5oTzK1d4Tgl+HDZfccZg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Uah96B9F8l+xv6dJ8B1prqi9y/1HLoxpRDcG3Nia3fFbyFj3+oEDkBC0lvVpg9Mxs
+	 c+TatT7UDDYJS3T65hMU/9T0xyD9gC1tL7TqVQergyiCqEcDttDiD6mcBMXU6+hHku
+	 oN6BL1BN0neIz7cb8HxkP+ma7cJUgC84dd6YyKETCKCRACRedfLh9sEHUmw1WP9y8Y
+	 42XNsigJKC7VLd0EtmxCb1xw4KlEtox01qX3TXqad0NVVrHtdFz04IoatVkTQpmQV5
+	 j+rGFV2/SqNp949ImX6mXSlVKVg213CFe09Wztu3SdKQJI+2ec2T9COdWMokIQr9bT
+	 Urvoi7htzIv0A==
+Message-ID: <242cd5e2-259a-4b91-8493-a2160969f6f1@kernel.org>
+Date: Mon, 7 Dec 2026 15:31:13 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: pz8px1s6aquzybbx3b71jzc7shz5xq9w
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm, memcg: memcg is tracking changes through a dedictated
+ git tree
+To: Michal Hocko <mhocko@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Roman Gushchin <guroan@gmail.com>
+Cc: linux-mm@kvack.org, LKML <linux-kernel@vger.kernel.org>,
+ Michal Hocko <mhocko@suse.com>
+References: <axElxOlX-36DW-nn@tiehlicka>
+ <20261207140755.25489-1-mhocko@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261207140755.25489-1-mhocko@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 3C0A51C000F
-X-HE-Tag: 1796653194-621574
-X-HE-Meta: U2FsdGVkX18GDUYGCz++RleqUdcy3xJzs6GxX2IidG1QFTZzVpL2urRXeRQqXFQ+iUd2qfpliHOf5SqU7JAKvCTp0776JtUFTHawSVgyerP0UhmxPr+FXG+U2F609hHxl5QgEUhYZ1mWSVfCMXwL0eGR/N5lOgJfuaT2mCK1nkYZLUTXNPomwSXKYsB3wtTB2IlOGJ0jYoj5+UxLX5GNip8OcQiTkfOkXWUWrB6k4+xLMs3gLDPhl7yC6fzapBTP46Pmm1dm9LwuwYOiMrckq2hgLPNotkXT4100hQVFK2fT1S2kediP1cXYAzPxaoohWdM2O4oyNuTQ8fRj0UAgIXhfWlrSQXR7R+wvu+DcxHMyecaG955YwTdydXHHFJZXaLP2gKLB7uPyGUA6l6Ek+trAUuG72e8gGDHjsBwENjryh38m+JeiXxCUf6nUJBdsfdBFqwjJeBFGS9XBvbSwijIeGVak2EDLwe7YjJQsfkSj5GhkuRaKhkjYDYaMnxvp+P50PcpHe8Kd9tC8TOJR9dhqHgXgR3902WXXlY948AC294i/dfGGosof9k0cj6uf7H1ZgMeP7W8Q1IHyjTsCpGVdc+4eWDieLapUfTXAm5c4snb2bKbC/2SLOlvGWGKDGaXm4sfpqTtNV/XjFwJ/cLkx+g0/lgQcYCTyUduAe8DTvxTX70p4ilwJsbVy4JsrbfoFVVIneKfy7osDvcnpq4TXmfKKx1F7UIR/wQnMHPy+bXLwgddRUIzxqaT6ibuiLAToeQiPPQoRewqtOwyyI8HYD1aUhlnCKiU9I49nMyr6/p612tBvQ3oKEVWzYu6GzrKqjRJ2jEamZ4JeVDnpT9LZ3LBb08JeptNOGMeVA+7AdTNm4BGImYTnTwYy8EYncvu+GCOPYn/oxVyGUdXP79Ga8ZQmnsZ0HZkdxj7TgOoEKwKiEw85lbJe9KV5EBqYZFNtTEqJ1kUAYJMDWPJ
- MohRlOo7
- rD2pShpOt+iik1lVeNl69YSefoMQ4PKk7vJveGr21I50tP8x1NrWXYhh9Qr8B+Lg2SiayDj2HpaLoeTfk/qku2IUn7WEjzl92TCysL+PxYGZM+T3foP2Z8sqkqw8hdT7nSEajTWIWdOBarzzOkCCHpKnWaUucvo3XkkCNkcb65q0xukIwv+VrI+3sBzkjWe1+g5HumKDxXf1G0QxtNnjOav1bu2WOwDNsBKQR4FehBFhYByI+cArJFEhhgQ2YUVcyoABJLuyxlVPbh6tXfLk5377Z4GG7iExDi+Ha4vwfMjOCIA1KZQMNnLn0YKAFksZBDLWSicRbTquvNL0pfdxXbRMIdmGOS4zB9/5gbr+PYZyZg/dJTTKGRsGZd7oU8dQ30s//rjLACiJNu1tHCM3tiTQ9s8Dxt6E45cwV2Ni1CCRMWinIu34HYkfLm67adPLRcm+OymAom0Fe1C3orZMxnpXPsUUj6vkOH+Fh9kVrxIYPoO1EnbsRfNm4/TUacLZWsTw9hzbcFOS+Wb3PpU6OZXO3qa2wPHe6AGcizbSlcKn7LLEPazXR1pLHsyN+LKZo2qI9PgJ9An7znBIWjxmW1Awo1IuzJbJaJP8qzwXaOWoOr4fowUHemdgksdykMeL5sUF5InkyYETk0JAuqZlQPW/U6gBgmy2utT4HsdUG/riCgoGJVz/v1sNojSb9iwiG0zW6kBX4VX0wChKWCjwiXOScMABy3TwmVzvC
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 31C9380018
+X-Stat-Signature: eyg9yd1okkxhjxzcg31w9t4uykpzffoq
+X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796653883-66621
+X-HE-Meta: U2FsdGVkX1+jOwset4LTx2USzmc7RYP/FKA9T8U7sM10ZtIlgX5qsFgAZAmg4JLJjTazXQtPFWW4yFXoJ+9Ge0OaP4BuFFVb7ZZX772p8nWG0h5SyYJr1nVC4J63P5J7vaqi75IojHFYV//7HuTqH4BEndpb0ldSlVSMpHr12LlAIgbaObz+SoI4ffB26oeenLNs5652UVnmRK3zHko+fJKlHopXPya08i312xZxgTs4G47/XL+Kv/2eJFLY5CNlhz4il54/+UexGNXW+y7pAPr0QE5YonCoNtaYa8PeQTCw6AW+vE4s6C9uFWZvCsCAH0XIKzV6o/i/Y63Ukwsm6kS2xxxR7XHEZI2BrvnLobOZBxbtpLXQDlAoRq8d9TqC/eQ5y4rzw74AQTMSTza+lWUTHr2+EIME7OFaVr8ruT9brG13JjGq4K5QFpTUytuKqusKaWkxH+8rQtV/rhSIPVp+p2Och6Z9DmJ98S4if7CCAcI65F1Pf2WrgAbRqpcTu8ZYgGo8u7Pms6HQ4Se9oj/CJx9gtvBE4HHkQ1v7jjezuAFnSn3Y1xNAMrscpClleCkZ41jC0xRSQEMWy22kQMM5YZHzSkP5pfAiYy3+uRu2hfxB/Z3RgAAhTQRfPx9InieWCrDk9Ut8ul7wERES/Jfu1NbGZJJVApdKZWEhHoiq02/ZNcJxbPguCV52GZxrbLuFmjuj0tDjbNJBNmTkOU29ZupzM4WTrAu6prRpxOF9/AUwRKbj0J4oyU376ScCU8Rzgpx8EMu3VKsRpkEjfjYdpP8nV4FKyQGFwPC/bY47nWrGk7Cb4eJ+woQ+Y0j/G3hQ5uYIZFbwPGejw/AY6YHUM2IIu0RvkMXQCuyqS6uV89sKnyEijSTnQzChXPrK7GRvyL6TjreM+loD/LLlBXba/c/P+P9/VWBIAN/UTqzzXo98B7J0WaNTyG51lFtUY1v67S1owmwqIiZ8P/U
+ qwcGWmfE
+ GyizE/q1s8uuUpNnDaGgjjoLeAekQ1xedX3N9NX18klj1/zAt/0aXArXGMsYDGzugwxHk1FtR/iAkvNBN8zZw38dQE3cCGVjUF4ZywOw+8MUgTHvKZ+hC7J8v5c5NQUXPUOPofcTTTWki70wg5wRsA/AGAZ4EX8XVGAxQOuNImsYxefyQyw3nSBBIl1vmU6a5TwweTJKYsoJO1iBeObs8qf9rsuTZHKl7x0Nz+Q+M2rpwss8tbuZ8pnvsgTv2mA1n7wLYG+AZjYVnPj51raylL8N/y/Dyv48JhCgDYd5RYGpsfJcQ7GlvILjvO+jc/BK8ErikagsXrewJaWrQ0DTvC3m78gvc74ar05Jx3SDkqi/T4gMk4TbjSundWQhx2D0zV7iDBKt2YBBpcLb1wkvZ8gV88URp3y6dOon7Bi7HXPVQfxyKEtutUY6OTVy6gthJZKSdtYsRHsVXGi7oOnnAzJWBirY7SxHgbuUpVhd30f/PPAGIzZSHJMPUuG/prnIyAIYTH70NPCk+tJq4SDXNW36assf/+83fCbA64Jz3Gg767VgD3+7jkJW+mVMQilFdzQhvkPm22PHubdaYjFqAy75Vo/W6M4/geSTA/ps85FtjopViztIY94Kg2A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,89 +146,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In the old memcg_stock world, non-leaf cgroups in cgroup v2 usually did
-not get directly charged, since new processes can only live in leaf
-cgroups. This meant that stocking was usuaully only for leaf cgroups.
+On 12/7/26 15:07, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> memcg related changes (those that are covered by "CONTROL GROUP - MEMORY
+> RESOURCE CONTROLLER (MEMCG)" MAINTAINERS entries) are maintained through
+> a dedicated git (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git)
+> tree. PRs will then be routed through David's mm tree.
+> 
+> This is effective since 7.4 release cycle concludes.
+> 
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
+> ---
+>  MAINTAINERS | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 9b112419e48b..87fd8c40cad4 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -6870,6 +6870,7 @@ R:	Muchun Song <muchun.song@linux.dev>
+>  R:	Harry Yoo <harry@kernel.org>
+>  L:	cgroups@vger.kernel.org
+>  L:	linux-mm@kvack.org
+> +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git
+>  S:	Maintained
+>  F:	Documentation/admin-guide/cgroup-v1/memory.rst
+>  F:	include/linux/memcontrol.h
 
-In the new page_counter_stock world, stock belongs to each page_counter.
-To prevent unused stock from accumulating in non-leaf cgroups, prevent
-stock refills on cgroups once they have children, and schedule drains on
-non-isolated CPUs that stock the parent.
 
-CPUs that are not drained because they are isolated or because there was
-a race with a refill may keep a stale slot for the parent. This is OK,
-since the slot is never consumed or refilled, and will eventually get
-drained like any other stale stock through stock eviction or draining.
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
-One behavioral change is that processes that do charge directly to
-interior cgroups now do not stock. Reparented objcgs or swap-in
-charges used to refill and leave stock in non-leaf cgroups, but we drop
-this in favor of not stranding unusable charges in parent cgroups.
+I shall pick this and send it to Linus later this week.
 
-Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
----
- mm/memcontrol.c | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
-
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index a9f32e31369d5..ac7f67b535446 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -2229,6 +2229,22 @@ static void schedule_stock_drain(struct page_counter_stock_pcp __percpu *stock,
- 		clear_bit(FLUSHING_CACHED_CHARGE, &pcp_stock->flags);
- }
- 
-+static void mem_cgroup_disable_stock(struct mem_cgroup *memcg)
-+{
-+	struct page_counter_stock_pcp __percpu *stock;
-+	int cpu, curcpu;
-+
-+	stock = xchg(&memcg->memory.stock, NULL);
-+	if (!stock)
-+		return;
-+
-+	migrate_disable();
-+	curcpu = smp_processor_id();
-+	for_each_online_cpu(cpu)
-+		schedule_stock_drain(stock, &memcg->css, cpu, curcpu);
-+	migrate_enable();
-+}
-+
- /*
-  * Drains all per-CPU charge caches for given root_memcg resp. subtree
-  * of the hierarchy under it.
-@@ -4341,6 +4357,9 @@ static int mem_cgroup_css_online(struct cgroup_subsys_state *css)
- 	 */
- 	xa_store(&mem_cgroup_private_ids, memcg->private_id, memcg->private_id_objcg, GFP_KERNEL);
- 
-+	if (cgroup_subsys_on_dfl(memory_cgrp_subsys) && css->parent)
-+		mem_cgroup_disable_stock(parent_mem_cgroup(memcg));
-+
- 	return 0;
- free_objcg:
- 	for_each_node(nid) {
-@@ -4393,6 +4412,20 @@ static void mem_cgroup_css_offline(struct cgroup_subsys_state *css)
- 	drain_all_stock(memcg);
- 
- 	mem_cgroup_private_id_kill(memcg);
-+
-+	if (cgroup_subsys_on_dfl(memory_cgrp_subsys)) {
-+		struct mem_cgroup *parent = parent_mem_cgroup(memcg);
-+
-+		/*
-+		 * The parent's online_cnt counts itself and its children.
-+		 * Once the current css is offlined, a parent with an online_cnt
-+		 * of 2 will become a leaf again.
-+		 */
-+		if (parent && !css_is_dying(&parent->css) &&
-+		    atomic_read(&parent->css.online_cnt) == 2 &&
-+		    !mem_cgroup_is_root(parent))
-+			WRITE_ONCE(parent->memory.stock, &memory_stock);
-+	}
- }
- 
- static void mem_cgroup_css_released(struct cgroup_subsys_state *css)
 -- 
-2.53.1-Meta
+Cheers,
 
+David
 
