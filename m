@@ -1,171 +1,142 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB4C1606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 10:15:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13529606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 10:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=DCUu3BrN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L0bvTSLi
 Received: by kanga.kvack.org (Postfix)
-	id EC1546B05B1; Mon,  7 Dec 2026 05:15:13 -0500 (EST)
+	id 06D896B05B2; Mon,  7 Dec 2026 05:17:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E99066B05B3; Mon,  7 Dec 2026 05:15:13 -0500 (EST)
+	id 01E9C6B05B4; Mon,  7 Dec 2026 05:17:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D87A06B05B4; Mon,  7 Dec 2026 05:15:13 -0500 (EST)
+	id E4F686B05B5; Mon,  7 Dec 2026 05:17:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AAEC96B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:15:13 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 30EE080320
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:15:12 +0000 (UTC)
-X-FDA: 85516779264.06.53476A8
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	by imf12.hostedemail.com (Postfix) with ESMTP id A5CB14000A
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:15:09 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=meta.com header.s=pps82601-s2048-2026-q3 header.b=DCUu3BrN;
-	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}");
-	spf=pass (imf12.hostedemail.com: domain of "prvs=08016d3d25=alexghiti@meta.com" designates 67.231.153.30 as permitted sender) smtp.mailfrom="prvs=08016d3d25=alexghiti@meta.com";
-	dmarc=pass (policy=reject) header.from=meta.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=fail;
-	t=1796638509;
-	b=o8va0l7od4ez4yD2vOqRH/Am1xv6uCD3nt+b0m6vhqkeCJ59f3tC60SC2aPg7kUTO+W4hu
-	vTadJYt/FtfC8JhCt73OmNGCUsrgJRZ4JAIREORlc6ydip9V4sxCkK2emCMKir+ScmduvF
-	YcHM3SIxgH5Y37cSzmATlhKULX02UVI=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796638509;
+	by kanga.kvack.org (Postfix) with ESMTP id BC76B6B05B2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:17:12 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id A4E25A77D9
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:17:11 +0000 (UTC)
+X-FDA: 85516784262.26.9364344
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	by imf10.hostedemail.com (Postfix) with ESMTP id C7471C0019
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:17:09 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=L0bvTSLi;
+	spf=pass (imf10.hostedemail.com: domain of zhangbo0325@gmail.com designates 209.85.214.176 as permitted sender) smtp.mailfrom=zhangbo0325@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796638629;
+	b=qvV+4akTug0K3legGVPiTNsjzjHqJciNavI39P8+w/1imeKX4iDK3BnLC49V6dJJkSrfhf
+	qdcsHsH0hLT24GLcoytoqoT/IAF8cxt1xWxiUwG5e5Ve3wSubgndonE8//vI1bAa0LCYNU
+	6UMYSW4YTGao/RiiKA4c5zCbLm6e1hI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796638629;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HBQJhy1E2qoXRNSMdN9SghX2NfuRwbz9HV0RRcRx5R0=;
-	b=hg/E9JIAJdV9I7gz6DEEbr+U0VDsR+4iEOnsiWZi1zrrAkp0/3d6GqepBt7sCeU4hyZ7Sm
-	+VZlRSwkDzZyr2udxQCZekjJiElqilitZbK+fgcykdigetO11V3BHfBqawc8md3meggL/K
-	lXz+KuBQUnywhQB0QNx4PWjmLMptU7I=
-ARC-Authentication-Results: i=2;
-	imf12.hostedemail.com;
-	dkim=pass header.d=meta.com header.s=pps82601-s2048-2026-q3 header.b=DCUu3BrN;
-	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}");
-	spf=pass (imf12.hostedemail.com: domain of "prvs=08016d3d25=alexghiti@meta.com" designates 67.231.153.30 as permitted sender) smtp.mailfrom="prvs=08016d3d25=alexghiti@meta.com";
-	dmarc=pass (policy=reject) header.from=meta.com
-Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76iZCx3429946
-	for <linux-mm@kvack.org>; Mon, 7 Dec 2026 02:15:08 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=HBQJhy1E2qoXRNSMdN9SghX2NfuRwbz9HV0RR
-	cRx5R0=; b=DCUu3BrNkuhJxRGHIPE91mS8xJPJ6Cliw2BHTRzOGRK5IJCd4z7JC
-	PHeJ8eYZUB0Cs3ugK8bLXEB2FPui+mIfrGj2RFmnxdH4LJEgJdK0wb/PJEmvG1iS
-	2zAvYP9bz3y6b06lH/njIQrZfzdv1+5rJMPrv3I8/gQC3N6G02DL7dbWzs0xUtKE
-	ueOxmdhdNcpifLZvAJ2ycCjv2taG7Qh0XS4jMu3zdBmlicXUcxK6CmipTvmMC86+
-	oyN4KJJ/e4vTfXLKEeww2iiPuqk3UaHBSjmJSnr7Wfdk2e2kYTHTy/eXmX1mPiDs
-	Z5XaCwDpLtEt8pP4cF9jx0iNJhgQj9EpQ==
-Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com [209.85.208.72])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jchaaftk8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mm@kvack.org>; Mon, 07 Dec 2026 02:15:08 -0800 (PST)
-Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6b5654ad27fso1943300a12.1
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 02:15:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796638507; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sh3IxoU2hG4Kv7j4SaSSxKK0rKuuP7uEdhJZF1jF4xi9DJEcgDtsPUuqyxzxa7JGkI
-         r7hWt7XJ5zqMjOIRks62aNM7a/+jgNtlAQw5/SI7ra8OQ9b9LQFSZHVLxsRZhO30IJsA
-         z4GSH/h/pQONVnPO3CVBX1JZwDHgkpTtKJkNyAAe9afWol3Ph05+RyKcCjnbIaB0giBk
-         kasnNXYo5kAbFCTzs148ToBYQ2qmP5D1kROQJSX83zJR0vXeqXOTErqQUC4Gj1l+CEh9
-         VbyzirBbuK6x2xaKGlgiFStzvMm/1zm7Mugxnp5/VBomMZbM/51KZR6r+JyhNgrhKjxN
-         ibXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version;
-        bh=HE57eWe9WbAqjY/xOMD2ywOvcLu8+9t9Y6er8xGH2F4=;
-        fh=35VtPJBuvRcx+JBasITHD0su1YPxU9Qz6WRSsIFn7Ao=;
-        b=HZw1OTiW/4HPonDKysAZuS/PMaI1mWEamzN3qipe5XXaQ9YYcVKN/rCNAHqpfPTfRE
-         /53FvtDrAoToyeSITai5a3o6w/G50p2QPB12tUbkBJ3iI0BLeVJJei/nHZAUJSRnEGRg
-         rGSR9CDd+665ofKyq0N9nRH7uRw3ZbDhukSGEL69FgKpRQ/vHMBnn8fC3BXlw2ezd6Lw
-         Iq/KNudWQRjBiVW24SqSlJYmBoyHIBGtiC6l1qSrNKfH+9e0r338IOnpFdeYtMo9zdky
-         KSTw1pD0/5/dJPggOSk840kxNknsRIFm0AI1q2+YZDEvPoS3OJXdZ5Yf/2KlXOsJIcrx
-         giEA==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
+	b=RUPrGR7TcH2+0dxSQwSvJhUcCqAgKb717chWEeFbXzQ61x0Svk6/jCfmCEWzSW3tVgIBP9
+	mW35/qxVs6Lx4UUiOuqHJI+x2kBA3uM1R0O0UscLi3BKtSgn7/8KwrQbawthA2PWiqHKDq
+	oW0xD4WlrsULm4QBekr6Usxv2aNzoJM=
+ARC-Authentication-Results: i=1;
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=L0bvTSLi;
+	spf=pass (imf10.hostedemail.com: domain of zhangbo0325@gmail.com designates 209.85.214.176 as permitted sender) smtp.mailfrom=zhangbo0325@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f02f04a426so24327915ad.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 02:17:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796638628; x=1797243428; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
+        b=L0bvTSLi7BUrekp4FySlFg/8VQXdnX4hS3HxBfNcPDj3jdTs5TcSPRljyaR1Kx/XQn
+         IFzllKUvAVbIiCOsuS77O+Ji4/rvHJB6libyImT8GpnLlTiSZgxNZ1P4c1sTSQfpK3jU
+         SvMJcYxcK8DdQDeyTLSc/Nh8XNdHs49mEILdKypoQ0kWSHV9BE+I7DyOyYNfbG0qsRo6
+         Ielo6PVRdattgQ5l73s+sEezV9jm65RwuyVbIvBJys6jfZjYTEPozJtuQYzbfBiPm3st
+         kaGKrMvqFSyEPUH4w/CNY2xpAGQjUG2ZUm5IbGAcvbZsji9CKKbkuGnFnTaoSGEG5v2v
+         G1FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796638507; x=1797243307;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HE57eWe9WbAqjY/xOMD2ywOvcLu8+9t9Y6er8xGH2F4=;
-        b=hZmZMgQ6UwxHQUfBE5sn2xLAwA1EHdFseIgtb/vBwRnT/rFQF8TiiOGYeHIu5XipsE
-         YlczhrJtsPaA9QyBykrRVbckrV1YSMza5DrhZtbbJmwyCV5sBKF52GZ0D20w7pV1yudD
-         FUlO5RlqTLfzgIqi46jayTdwfd4qMBeGOmqqN8iUHcEPeSFdkmwLZEyb0n0HGb4JKiG2
-         AZNH+jV+OReo0wBsfAkLQFvcCLkL1yfq3+lYH0bieL/noze4LpdUMsw5iuWi+GVz7Ac4
-         MweYo/8YfOPeC509K+UkFQ6RS2KP3R1Q355BCsYcpisQ7reYPB2x25YpReAS+ryyWDf5
-         lwkw==
-X-Forwarded-Encrypted: i=1; AL+hErGjNS2El6VFKfAT8ze00bjAg1q3wS90tYte4Y4C4vy/9Lvmm2O61D1qB6vf1IzId3pPwQsGIbXV9Q==@kvack.org
-X-Gm-Message-State: AB4q+uEVCEKwerfNy3gubx1Lapm2TJ8pgZcubLu5rZGJLxm/pLxt3jWy
-	gs8sju9ogKBhPx9qPsQzNRMaNugq4StEZoYhXghUqcRPplnnOggsYAdJUyf1c64cjjmDr0km5aa
-	i2MBUa3RF3g5WsOtrOSX4CJpaYERzwU9jT1NgpNG8Ms1/7UlnuTuUMPB3W1JbHksTjvX4/XZSch
-	7dO6Zt/11/Sh2d1fFVDq4AlUKW9Q==
-X-Gm-Gg: AZFdTZdTgRP0zZLLHFLcF30vyKqdPBnq1PKbZggD8YT0Ci8iqPSVTY0VfUQdV6k/+8T
-	lCpHuXrtsmNxwCO60C0Sw/y2n9otr5NOYuaE4oPlMSsaQpQ26mUVoS+bH69HH8SCojW5WakBocK
-	8t4P3XSouSavkBEaNPPsHIfn3xZRtcf5JyaCP49SbitKiuFR+ciyFudAcj4Vk9C1Gc6wZhDFrTC
-	vV3uNXIVHN+Hp77EQ==
-X-Received: by 2002:a05:6402:c9e7:b0:6b7:9ced:824 with SMTP id 4fb4d7f45d1cf-6bcc1c0ce10mr5898582a12.26.1796638507159;
-        Mon, 07 Dec 2026 02:15:07 -0800 (PST)
-X-Received: by 2002:a05:6402:c9e7:b0:6b7:9ced:824 with SMTP id
- 4fb4d7f45d1cf-6bcc1c0ce10mr5898547a12.26.1796638506684; Mon, 07 Dec 2026
- 02:15:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796638628; x=1797243428;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
+        b=gCEMfm4htnFPSST3n15x9ujlAJzrdARFpoaCvXS93EyzCjy/cOxvhKIarFu5tJpVeR
+         OuuoH7SISMDhp1AI8g/6oI0lXKkIp9rrWVkPsKZ27XmqY0pWKB9J0v/bG2BQfCKh0NP/
+         4yYMZwAq0KAfzEhTqDt6F2DF8Q7GnCpHMF2W4WBwlCy84ObpNY8ddAEKeEODZLO0qeGX
+         xLr0MN3j7QENYP8JldFKJeXMGvt6TVERRAuzxNo/F1B9p4as9GtpEkePg7+x531zR+F/
+         DAYHlNVOwdv+VZYdJTY91+lVvBor2Fh4EKsa3+pRrENfWI2skIpJj+bXrAB+2AbV6yZp
+         N1Gg==
+X-Forwarded-Encrypted: i=1; AL+hErHajvpKotFtjHgKEjzZ0s55Cihzj7s9nY9W/6b4+k7GWXEEzdOrU6zHlTkv0ew3gqrF2km3A2wjfQ==@kvack.org
+X-Gm-Message-State: AB4q+uHbopOkcqdvQ9PtV4TlFQwhhK2mvna63+5SQLZay12eZlriV9YN
+	W1f0bGwrLT4Tqb1yFI/YVmBT6xoGvFlvM/RGa1ttMTwyGHh2k5gzA1tO
+X-Gm-Gg: AZFdTZfAfjSyMvhOVCTsu4HK2bKIPK1mqHFTml3f4Y2olHhG3Yhel3Vl6XMxJJ3Cmi3
+	GI1CbF5iVGuDJYi1BuCzrt1pN+QW4IQUALuxUgNL3MPWBOYwzndXjLCPGHyep6pl/3v2wazF6lQ
+	Ww5MPDDuU7QtnE/AZUbNmPX7qmTao++wlQEQzCyIebbPybOQmpHowykfrP+AZk1gevuaBzDtAd4
+	WifPWzeEyideo8//x+tnxrVQYi2jExqJmgkc0PRnoDVY2jGEr0wwFJx+VREogKzZifLSLxt6l2m
+	Nw9kmg/H4iXk87xkOYLbFGfED78AFRjCfOYiA6i3JDu2HOhQAtEO561b97Hm3EFfJpLEiUr7Ral
+	d29NjeMZszxXyljSS45wF5GwMj4g6mWSMD+7uLbGZAMCiWkERpU5YvX7gxLKtnOI8KTX9RoqurL
+	uNHr6v3v4EvwMHw/3lA8pkUmhGY85HGms6s8aLi1kYj3aCMLfXHi/uHkCFj5ktMJ6RLeFqpEsdZ
+	6xmvSjEQOpu0AOo91UUWkmBM3eQ3jh+iqY+9VUGy8mT/ITb3zE2bXV2jxaQHpmDk+rIMK2CEN/m
+	/tPV9RBeH2/L+RAiujxy5LdkE7HhO4Zhu5cteEefvH71Ruw=
+X-Received: by 2002:a17:903:178e:b0:2f1:aae1:6e15 with SMTP id d9443c01a7336-2f1ba232233mr89695635ad.60.1796638628539;
+        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
+Received: from zhangbo56-PC.mioffice.cn ([43.224.245.235])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa28sm46593155ad.19.2026.12.07.02.17.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
+From: Bo Zhang <zhangbo0325@gmail.com>
+X-Google-Original-From: Bo Zhang <zhangbo56@xiaomi.com>
+To: zhaonanzhe@xiaomi.com
+Cc: sashiko-reviews@lists.linux.dev,
+	akpm@linux-foundation.org,
+	axboe@kernel.dk,
+	senozhatsky@chromium.org,
+	minchan@kernel.org,
+	kasong@tencent.com,
+	hannes@cmpxchg.org,
+	nphamcs@gmail.com,
+	usama.arif@linux.dev,
+	yosry@kernel.org,
+	chengming.zhou@linux.dev,
+	chrisl@kernel.org,
+	david@kernel.org,
+	ying.huang@intel.com,
+	surenb@google.com,
+	ryan.roberts@arm.com,
+	kanchana.p.sridhar@intel.com,
+	wajdi.k.feghali@intel.com,
+	bala.seshasayee@linux.intel.com,
+	terrelln@fb.com,
+	baohua@kernel.org,
+	zhengtangquan@oppo.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RESEND RFC PATCH v5 4/4] mm: swap: allow direct reclaim for synchronous multi-page swapin
+Date: Mon,  7 Dec 2026 18:17:00 +0800
+Message-Id: <20261207101700.2842745-1-zhangbo56@xiaomi.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <sashiko-outbox-252069@kernel.org>
+References: <sashiko-outbox-252069@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202102818.1317130-1-alex@ghiti.fr> <20261204031611.7827-1-lance.yang@linux.dev>
-In-Reply-To: <20261204031611.7827-1-lance.yang@linux.dev>
-From: Alexandre Ghiti <alexghiti@meta.com>
-Date: Mon, 7 Dec 2026 11:14:55 +0100
-X-Gm-Features: Aa3M54o2CiduXug5fdNwPtSQvZY0qgFs_hLZdAsyWXWBcMycoMLE3o_ELMb8q8U
-Message-ID: <CAEmasaXsHLFX5yUsmFmiVMMy+A2R7ZsYmcUW5v8PqTSqvuuL2A@mail.gmail.com>
-Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP MADV_DONTNEED
-To: Lance Yang <lance.yang@linux.dev>
-Cc: alex@ghiti.fr, akpm@linux-foundation.org, david@kernel.org, ziy@nvidia.com,
-        baolin.wang@linux.alibaba.com, liam@infradead.org,
-        nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com,
-        baohua@kernel.org, usama.arif@linux.dev, kas@kernel.org,
-        vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, ljs@kernel.org,
-        surenb@google.com, shakeel.butt@linux.dev, pfalcato@suse.de,
-        jannh@google.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfX9Oy4zf69EybE
- n6qvrodXinFK8GdUQ5GUl5FNtBd9BQ5HjXLia2/HPmofIOft6OSCxm7EYLRAITQvXjKWji+acDH
- 0tgH577Rm/waoZwTvfsBVqjStjVpdVt+Dd2wBZscQE1Y5eHIbsXmTOrDuDoIuUoKWG80A1JmGrU
- 4zco7lU12RB87Y8eglgzOzuX7fo998ya7yIz8KvYpcdLNB8ctTulFG93RMCq5b6gOkEcry7ECzk
- i19wFzyDR4Eccbj9l+0XqGhs3GkvLs9leLBG64Q5cIBhjQCpBf3tXh9mjvhA3o59ieYdq8XdJFQ
- YgqVqd1li9lddsG/V2NLIDYRmUyTDbJttw/lgYveOwez87cvldUt17ejFjLkqQ4bgU9CwEOchuu
- bBM/K205rdNZ7OHAkR2T6hnB4vBq0JpcmGYovIFjCqhAJ5JBJyXTwbf3qULf7d8kkryYguuDml1
- KNqbP1VG/i5C/Uh8/mA==
-X-Proofpoint-GUID: tGJYGPvAHzfq9nfDgyo-96rZcc-SKWLu
-X-Proofpoint-ORIG-GUID: tGJYGPvAHzfq9nfDgyo-96rZcc-SKWLu
-X-Authority-Analysis: v=2.4 cv=OPqyTiaB c=1 sm=1 tr=0 ts=6b16872c cx=c_pps
- a=DTy5UCxgudPLKrSn28m7Kw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22
- a=rkphG_ADZ9jF2knf3u8A:9 a=QEXdDO2ut3YA:10 a=VzYV69SsQLkmnS9OQLw-:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfX12fPABpLilXu
- YLrw762dFWVu0T8V2zDOyjcyWoF6ttdA3SGtAfFTicN01p/3BUWfB3Y45kgzAQqZ0+TubqWfd4t
- KOFFBqs6hYhYcQe7nKJwAgnen/cqHjo=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: A5CB14000A
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Stat-Signature: euecjgc7qk5n95ph6641kw4td1u6zo3p
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: C7471C0019
+X-Stat-Signature: 1aqzt79nnaofb8bedg4e9tkm3n3hxzzi
 X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796638509-185731
-X-HE-Meta: U2FsdGVkX197duwkoMMLhqAZjfnmdAXGwMhuG5GtUnDHNrGcIrog5fK/5e0LCFqJSDOmP+bmsoqySnAeUraJwPdik9FZ7X5W4B+388Ass/NnrKk2eTkV73jXPa69IvVWuewCuIhtnCK3g9CH6cwQQPTyvpj4NEpenYX5NDU4BWRHBmMSGnsv1RrdKVYBYfg+DGRoX9M7riPg5OQTnUJmL2gQIZEuEnp11spMY6d34ijyB7lh86I5MGsZYNghtxuaCDLtUl8iKJhRWYpwz3HUOMb2yghsi8c0aRzND8C6Q95MndtsfSfdnTy65YlTjdb7rGgoiCA+MGbqI/zE46U9akAOg/Zvj7dlIiDDf8PphDq8DAZDrRSAasbNpNFhqNMfugkJVAwTtpGXKfQ3PvXMSvfuPJ31yyNkCdBtcsMjj6DuPfwQnIeeiHAKOXF2XHka8V7Wm4Vb15SKM7WGRc+4Ijtyv7ISZAiLlyn9n2T//x1M7JKISvzQh9hizP7cXbqkYLEZWdY/yqR6doV6bBQ6p8N88vJUARtBTrlJUFMKcXWuFAllVNyGdM4OxFuzQ6eWkiatrRLq1ApVzS0CVGxXc4tke/epvFGB3LYL94lSYL2mpWf62gqil1bImbeQ5idLgso4bK6pFVD6cJuagdgNwh4Gp048eJqj8q6e+taInCDfLyOyY8Vwzxr8Pf5BMeIKhZTS/b4Mzl9S51iM7FfAmSzGyEYqoyttyrfIXqevxPhQdrMldKt6yatoYx1tMLI1PMTXKLaaYH05rjRWVC08XbJD8byhCCMyzWSB/UviTHWJsW+n15mo1vf+c+yad6ZgCc5VbIUO7EZEHPEC1GbACfdq8mzCJiY9JaOADQXKBrxSivEZlUo28faswPN0ht7GX158w9bxVmZnYrJ7t7y9sgSFy5TyjTS0ILEDmFBOchEEOfh+Luk8J9SwxR2M9xnVoAyPA5njiG/QSP56hii
- tAUIuWbj
- gafwkg6yufzSRC+p8MknoMTvmm5XYR51fOdsVQk3m5TY5YqqVvR2oi2eY3/f2FVYjiPPgKLYhy40TR9OmBxCFCxCW8jvOt5CEsdDJy9j2aUxFAMyhSdsym1H4fRzpKRkiZQO+JkJ8o5sMH+zS7sUE4gruuL8zW4IjPSBj1oDBviZe+WuP6qGXLA07bbpAFp/vL1L/eRDpUkCH2uF3OrRKCYLPbceddS34ArA/WGPeSIXpkzLxshuDIAzTDyfMbiwV2xBGHn2wMFcl1Dx9v6yvnhvFqtzNxoIlRwXZACxFXpHCxMLNmiiNKgvJGOapKAbeR1GCSHVegdH9JCdKlmMlDIQsQe9Qe+K3qTQaCDnrpPm/aOk2MqtfOAZnFW4/A4KXNlq8V6ipCc4AGxLHviFVAalc41yFvqry3d0BBP/wQI8R41sKDU6GkRnOwZEtFpub0kykKCQsUSSj1Sz7IcuCRu6l1v+T/eGbtaQBSlFjdnWpEpXRaTcF3FjzpXc3dmU4L8JuJcMqnvHke1Kr8ozow5t1rwKNMTOL+yHbodGepFZ174rKU9Vbu15KNIWNL5z/XpWmeVxpXCz4skSPZxGegB3yym463rA9YIFN9X3NNj0OelO7nnuaMRB91lSvpfddGjrE05Xvg6YIBfBmaQx4CvkOTRZx9kJ9FOBkVKhjB8KDJAApnfq8sCh7eA==
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796638629-536063
+X-HE-Meta: U2FsdGVkX1+0Nhg6wn+z1MTQT8upthW611eJraGBKe61ez5LcVCB4E/aIqHjJP99PXzlMtBqQXx1WGseez1xZVqLpDyQDDTiidS5AhxafUc1hfF70e4WQMJMdJK1W7sMd/c3MRYK4/e+uZZhxHwycGR1rByRTGHEpsdrMCs91OHJwJoCcKtSiQ1wkTObeOGdOXy2jylR4eCuDenzGTmhd/uJnVfAriM/7kGQYqOZj7VWjxYJLd93sisXGqGWhDMcBIjxSrqLf266tnrKPOSj4+qDzG3DbZmWatutymjN14o64ipbxx8j28PvbxE4Udf1k2u6aXZ74/w9GBhrWzK7YDV2gv+ecUVFQVhh3WmHKs74gdtXOke/KbA6xUy4ys23XHH/ug05YoS70fbRWUSWQddJnk9pzoqxT0AXvMC6XwKRf3kgnjmGptrHFpO4eXw8RLPP1sVDg0sl2swxebdPJWSyJ8zCrit9BL6/7UzUeCwkbKf0J2iUFeogdAM7YLvXuaGKv0ULOq7krZ/ZKtdP/I7YtvgrZxjMrLsxM5AgnKD4pLg7XPGQNEys70EQEHa0W+gwO91FXhQOLMwoUfx/p9DZAMpZTJu/8mJUdoNCELj3hIwxEtLEv6YkD+nZbM5CI5Yaif24qTg9aNhQSGUmf6OK1th2jxo/mLqL1VXiZU2bVOpuqARwLVCCrubp5cXJTWluaS06L+yandcd98O8Z7lOJk7emuoCkPG8Zns55GhBpJyEJDKfiTX39hE1tbpG0E1Sb+s/Exoj5pMRUQG7AoArvcElwWtfRdbye426JccUbJ6aTJkPklI+IfTNJJWI0zy7Zed8QM5VqdmHU0uXQ6+kgB0e+69XOAyznq+eCKkt9YiaC1dhUuGgx5WVTEbpqsdOOiZ5hAc4X7/SYaTYiqXBg9PFqlxGzAI8YRheZ2Fo4NWpjMRJZvE3A2L/9lWGhbIKbr/6mLd8xONUO0+
+ vXGnf0V5
+ V5Ffz3pHGnV/wl9FEBsqHDYp17F0ZICJWszE3hORUTgrE6jDhSS43RGEgYZh15tZQ0iK0PR/vin15RXbpHuzAOzyt+l+o5VQuB9Qcrx8zt86mb610fSC4pbJiLb/FmgdIwkVrFpqCz7FwllyGP0g0NTp6w6gtanb1s1XObZtIUcd1uortHLGPrNnsmTXHs8x1FicDPHfTJY1OgGgnAP370v1nsK3be+pQfjze280OL1oACArS/hE4/flVEnvR2MowuHeYlKZQV2gCic74BEnuoUC6LtwMPtaBgu756USqOOWW/PBWpY1EHg4QtIgs2m0n/nonK+TacZLeiHskmi80RXlnArjcdvRfq896Lfan3Vvm40bm0uh+Lsz6hBK3bJZ7fcZnqUy++o82MzTfQTAKzP1XO0Cd+uSP4Gu/JU5rKIZQuUCLNAQG9H465RxgKQEELN4KbHbSQFrcUXLNHHs5RhouP+i3fdmfNIMT19uHplYgejMPo3YZAHD3Cu++ddyXvaKio5y4Czm9ePlWLDIzO4QCkAAayXZNGVtZKUXQrVZwJEKx3hkt74UKU/+WDY5zH13VebfLgDKNNeKv8g94cHu1HblfPM+I/Vot4Z0OWoBYuWw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -174,103 +145,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Lance,
+> Does setting __GFP_RECLAIM here override the THP defrag policy?
+> With defrag=never or default defrag=madvise on non-MADV_HUGEPAGE VMAs,
+> vma_thp_gfp_mask() returns GFP_TRANSHUGE_LIGHT to avoid stalling.  Adding
+> __GFP_RECLAIM enables both direct reclaim and kswapd wakeups, running
+> synchronous reclaim and direct compaction in the fault path.
+[ ... ]
+> Can unconditionally ORing __GFP_NORETRY regress order-2 swap-in for
+> MADV_HUGEPAGE VMAs?
+[ ... ]
 
-On Fri, Dec 4, 2026 at 4:16=E2=80=AFAM Lance Yang <lance.yang@linux.dev> wr=
-ote:
->
-> >
->
-> On Wed, Dec 02, 2026 at 11:28:10AM +0100, Alexandre Ghiti wrote:
-> >MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
-> >the PMD and zaps the PTEs of the range. The THP itself is not freed: it
-> >stays allocated and charged as a whole, now partially mapped, until the
-> >deferred split shrinker splits it under memory pressure. Until then the
-> >process has lost the PMD mapping, and the TLB reach that comes with it, =
-for
-> >no memory benefit.
-> >
-> >Besides, a THP is checked for being underused only once: it is queued on
-> >the deferred split list when it is created, and the shrinker drops it fr=
-om
-> >the list for good once it has found it not underused. A long-lived THP
-> >whose pages are freed later is never looked at again, so its unused memo=
-ry
-> >can't be reclaimed.
-> >
-> >When the underused THP shrinker can reclaim the range later, zero it in
-> >place instead: it reads as zeroes, as MADV_DONTNEED requires, and the PMD
-> >mapping stays. The THP is queued again on the deferred split list, so the
-> >shrinker looks at it again.
-> >
-> >For an exclusive anonymous THP, MADV_DONTNEED on part of it thus no long=
-er
-> >leaves it partially mapped: the range reads as zeroes at once, and the
-> >memory is given back when reclaim needs it, once the THP holds more than
-> >max_ptes_none zeroed pages. Below that, the THP is not split even under
-> >memory pressure, where the partially mapped THP used to be split: it kee=
-ps
-> >up to max_ptes_none zeroed pages, the waste khugepaged already allows wh=
-en
-> >collapsing.
-> >
-> >The range is zapped as before when the zeroed pages could not be freed,
-> >e.g. with max_ptes_none at 511 (the default), or when anyone else may see
-> >the THP, e.g. after fork or through a GUP pin.
->
-> Nice work (looked pretty good at first).
->
-> >Results on a large production workload (THP=3Dalways, max_ptes_none=3D0,
-> >allocator purging with MADV_DONTNEED), same allocator configuration befo=
-re
-> >and after this patch:
-> >
-> >  THPs and memory                       change
-> >  ------------------------------------  ------
-> >  THPs partially mapped                   -97%
-> >  memory mapped by THPs (AnonHugePages)   +29%
-> >  underused THP splits                   +145%
->
-> Emm ... some work may shift from workload threads to deferred split, I
-> guess :D
+Yes, this overrides the THP defrag policy, and that is intended. When a
+large folio swap-in falls back to smaller folios, the data compressed as one
+multi-page object can only be read or written partially, which is costly in
+zram. So for these orders we want the allocation to succeed, and that needs
+both direct reclaim and kswapd, hence __GFP_RECLAIM.
 
-Partially mapped THPs do turn into underused THPs indeed.
+__GFP_NORETRY is not needed, so Nanzhe, I suggest dropping it. This also
+avoids the regression for MADV_HUGEPAGE VMAs that the review points out.
 
->
-> Afraid overall host CPU usage could go up even if workload p99 latency
-> improves ... right?
+> Should generic swap cache code hardcode order == 2 for zsmalloc multi-page
+> compression?
+[ ... ]
 
-I guess it could in certain workloads, in this case, cpu usage did not
-increase (kernel cpu actually decreased ~4%).
+The swap layer cannot see the zram/zsmalloc macro. Nanzhe, I suggest using
+"order <= PAGE_ALLOC_COSTLY_ORDER" instead of "order == 2", which matches
+the maximum order zsmalloc supports.
 
->
-> >  PMD splits                              +10%
-> >  workload anonymous memory              +0.2%
-> >
-> >  Performance                           change
-> >  ------------------------------------  ------
-> >  p50 latency                            -1.7%
-> >  p99 latency                            -2.3%
-> >  throughput                      within noise
-> >  dTLB misses per instruction            -0.4%
-> >  IPC                                    +0.2%
->
-> And yeah, I understand why you want to keep PMD mappings intact. Some
-> workloads may already rely on MADV_DONTNEED zapping mappings (a partial
-> discard splits a PMD mapping into PTE mappings).
->
-> FWIW, An opt-in flag for process_madvise() or a new madvise() advice might
-> make more sense, just saying ...
+> Why is the order-2 adjustment inside the else branch of if (mpol || !vmf)?
+[ ... ]
 
-Thanks, I'm exploring other alternatives!
-
->
-> [...]
->
-> Cheers, Lance
->
-
-Thanks,
-
-Alex
+This is only meant for anonymous memory. Nanzhe, I suggest stating that
+explicitly in the comment and commit message. shmem is left unchanged, so
+the NUMA=y / NUMA=n difference does not matter.
 
