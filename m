@@ -1,128 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC3DB606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 06:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 626D9606A31F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 06:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=GMlgcVEr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8h6luao
 Received: by kanga.kvack.org (Postfix)
-	id A52636B05BA; Mon,  7 Dec 2026 01:07:44 -0500 (EST)
+	id 560846B05B1; Mon,  7 Dec 2026 01:17:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B4856B05BB; Mon,  7 Dec 2026 01:07:44 -0500 (EST)
+	id 5378F6B05B2; Mon,  7 Dec 2026 01:17:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 807616B05BC; Mon,  7 Dec 2026 01:07:44 -0500 (EST)
+	id 44DE86B05B3; Mon,  7 Dec 2026 01:17:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 48E8B6B05BA
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:07:44 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2C223A08DC
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:07:43 +0000 (UTC)
-X-FDA: 85516155606.14.21AF9ED
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 079AF4000E
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:07:40 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=GMlgcVEr;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf07.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.176 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id CA1326B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:17:40 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5D7531A07A1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:17:40 +0000 (UTC)
+X-FDA: 85516180680.13.D67F639
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id BFC814000B
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:17:38 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S8h6luao;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796623661;
-	b=olK9kl8VBpd00HjL1uFtepvzpuAd5tnrXXTuy81dcn+tyL4Lo6xPCW2yi0dmKOI7wI18yU
-	GfjiUe+xfvV5j0n567porsYrcgDJ1GF1TInrOxwD4qlryShe7yYHugCbEpoCndxhMYZwN2
-	OqSKp5ML1OQXANuEgraBO6i3sToDkQw=
+	t=1796624258;
+	b=ZG6iy1xd4bJcxkgpdwjYtUq9y7dCAIsJcQsjWMbulcMWMwECBGnnJOAGvOFiaplHQxS8ke
+	fyjl+kZny8IwsdXh+6DB5McMor9CXrmqdaRmThdnHEq113hLYc1GDuUnzduLU47ZKofsM/
+	1QXk0RC+RUG6EVmXJHz7Ute+6zInD7Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796623661;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796624258;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mdGbn4Fq58QnAmR7966yTZguxUbPfew+EibBOe3juVA=;
-	b=2O+qUQ5/8SRALot8fJ57J8vAl8VAbAg9/86VmHt/HKO8DsRAAR4yqwfkpn/n8P3ghmo36g
-	RqP4c9Oylk2qI7tQ947044VYcLsSCGVT8fA8MhhwqTDlxo53S6nJWsyCzeQ1l8DXsMobQr
-	xsffMaHZhYvmqtrrG7BBLNlGgAy5C4I=
+	bh=xcjQhgAFYsocbLdnjhPM0dzoJRh61CzOqKUcTH65NEg=;
+	b=QRFo/GVBRtbv31is9QRF06TJGd/ZErKNx6SemNS21qcC7fhspSjCN1TKsAYjKaDQWR7chc
+	fxwE64bQk6slKpImc89pkCMRTL8dFFA4SqnFZ2JZOZLybPNCULORRXc929AwfQX699horU
+	w9srBVL1Z5iQO8dunJ+WVoctQbOVM5c=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=GMlgcVEr;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf07.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.176 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3874cf36e63so4538336eec.0
-        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 22:07:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796623660; x=1797228460; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mdGbn4Fq58QnAmR7966yTZguxUbPfew+EibBOe3juVA=;
-        b=GMlgcVEri1oIz0RmRxkHz1UzhqZgcK0rqRnfRG3mxcvKdVh5kkHQP1uBKDjHAt6vx9
-         C5IwYFDT2izfJORhLB/lCex8dyjKgKacc0zTK/BlvsbFE+2lns9hOnxGMpk+y2qD86iC
-         Xe9VVzKQwTBwiYm2HDH+GGqzNsFy3N1x8HoxYN0DbJdmM32eCaGpNyuQsXoIFZmvQKpw
-         Vy4lD0eCBLUvNNCD/e8XGKGAoP5j/Ry3FLMQsj7VXh7bbjNcy4KuDR7Vt8X4oT8JKhif
-         qd4Iz71k5m+crysxBUQ6gnZ7SiyYAM7upbI3yVrkF3OSUD4WBw278jlQTVLxKueWjaLR
-         9hTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796623660; x=1797228460;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mdGbn4Fq58QnAmR7966yTZguxUbPfew+EibBOe3juVA=;
-        b=MFQvEks8H0GI4IiIHReSpAuOtgYFKWH+EYStR3XEE2AgMdbhEigs8pysQ33YFAkLjW
-         3mVaK/2EkLQwo/qp5tIXFC3aL4Ux8/h1TJFOtIc26wFDDP2VYiHBrUB1CIgmS/FGBt8M
-         Vt21bVPCkaAyGLtk7KnnYedU8GrPc5XnmBQBo/dmpCp1FfpN4k3xH9KbhTdujRMKwa8V
-         N70RJC8XUOgZe/BXGAOpPj9zejP+YfqsPMwkGDi0ZJRwyeMSHSpRiPLYJZ4zxdVUf0tV
-         NGHNkOb8IBFPSPJECfucMQf7ermaFhQ4EQrtpiNJBDp2i/tBe3LH6VZyrsQ+8vohsRJa
-         q3KA==
-X-Forwarded-Encrypted: i=1; AL+hErG7nLl/mHywAyOxxAQcCgqe8lF/ROgcSUsc6f+OGc9mXCDrpGdt3BH2MBO+e2PXljqPB/LmgvRU2A==@kvack.org
-X-Gm-Message-State: AB4q+uGPRqWwcIm6SX3kkRn/70ua0OkItxkrzea3mznCYb1d/Vd8hhHk
-	Z/x3RfdPbqiIzp4SohtvsYI6PaTiKyAi6Tpy85Y8t+o0VZ8wKWFfGVLl+685CZQbT9U=
-X-Gm-Gg: AZFdTZew+COJIv+4n/8kq2gug+r8b5FMYFoVohGbgMjHCS/4d1ZHTV2cTptORx+rdBR
-	bIPNqlefsguVCM6cfzrt9eqyUCUZnSpczM8qB6nfhJ6M93fOHXVge7On/VzkvpGVQETo0A5CnQg
-	52VNmb5LImu7iP3k0T9cxO3691euJokh+8gRiGpTgSOzZg5ngw6TiaWntR9POo5jbq61ywKqtUd
-	o0PNPcVFg0pbfkR77BhZblZhBBR5JNiz60aurxHC813v5jl708+GoIhXtoz5cM+9p62Lic8USlc
-	PoZebUfOk5heRSe1TAgWRsFU3ZsxJpef/jtSwNpTHkEERXYq4mGDX7hoYWWJthf4k3zDAw2Dprz
-	DDUryFE2ilZMBTY+Cog8yrHM3YgUfvPmZwo3v79gRD7+wFudtSr0Thnyne1SoPsK4bxVXhby818
-	SSC/aNBt0ROGZMU0QNflOUz1Za8Ou7ti50/9sHAOzwXFZ0CXMEFSO2f2K8shbUrHyOFt0XGP5wq
-	nka2koA1c0ScpGJtwjFeihJutyo6X411lhAMOLdqevG26uICoTQzAT4NjvlynIpdjdmS5B4MhuA
-	vql5UsucZ0H3oQl1AJPDH6WnHz/rqKDpZDHK6hfmHOZTozav2LiI4tsiBy1X4/4pwg8=
-X-Received: by 2002:a05:7300:fb8a:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-387521455e9mr13526236eec.22.1796623659624;
-        Sun, 06 Dec 2026 22:07:39 -0800 (PST)
-Received: from G6L4RL2QG9.bytedance.net ([61.213.176.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm42439039eec.14.2026.12.06.22.07.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 22:07:39 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Oscar Salvador <osalvador@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	linux-mm@kvack.org,
-	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH v3 3/3] mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
-Date: Mon,  7 Dec 2026 14:07:13 +0800
-Message-ID: <20261207060713.11094-4-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261207060713.11094-1-songmuchun@bytedance.com>
-References: <20261207060713.11094-1-songmuchun@bytedance.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: d9158k9ukfspt8bhk3q9mn48kh41yyww
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S8h6luao;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4625E618CE;
+	Mon,  7 Dec 2026 06:17:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2DC1F00A11;
+	Mon,  7 Dec 2026 06:17:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796624258;
+	bh=xcjQhgAFYsocbLdnjhPM0dzoJRh61CzOqKUcTH65NEg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S8h6luaozCHe0TcAnYsSTInAszo96kuddMUcdBfeyXnldAmZiYG2E5KMDK+5ZRDew
+	 Bj/L375N/ACPMKJ+kJ3cig9S4HFRzZDmkXEKXJcLx4Da/bY4ofzCfGRqY0lLkFZWVp
+	 39UI+uQzepivovZlTXMZIiTZUTlLXhFqY5Scmsg4jKaad7zingduZ++QxThQUFjT27
+	 5tCpaytWHZaebVbydSarW9bKxG+Vdas+Z8SK4Ypy/pUORQktYBfs3OhBvftnoTbvJC
+	 ZI/ooS0dfGR6LYwpOPvWXyOBtCLZwY3eRtarXwRkyDgvRC30Rq9EBP8nBcEYo9JQ0w
+	 sDg/oiSvl5/jw==
+Message-ID: <sashiko-outbox-253390@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v11 05/29] mount: Support MOVE_MOUNT_T_MNTNS in
+ move_mount()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
+ Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
+ Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
+ Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
+ Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
+ Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
+ Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
+ =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
+ Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
+ Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
+ Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
+ Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
+ Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
+ Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
+ Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
+ Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
+ Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
+ Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
+ Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
+In-Reply-To: <20261207044042.3902629-6-jarkko@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-6-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 06:17:34 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 079AF4000E
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796623660-970478
-X-HE-Meta: U2FsdGVkX19OZWH1llD6o+hRBOknfM1jp1Y2ivrsK21W+Vt8A9vyD7JLInH1CE3CITk3NLpYY261Ty4WsepXWNT5/CDZQWKbAM1wzi4d6mUvxFFBVENFIXK7oojAjcw2TL1I1LC/G5Src1rxpzuUp27/IGJOUXPh8pf5bTeYZG9xLYHDRX9HFA1U6bFR8TnVC1HRYDm+JI5Yf80cQRzhrquEPCxytQWxpSU33uLwrweTBwT+uQcP7qL/iJuBmjvr25AAHr3807/pkg9EoOHlE21BoUIcteEzbXd7xVMBVhB9mZFMVlwqdc50uNJnTobj4K6jkRZI5xRMjIg2C8s5voEDcJ+9ZFeeSmcv0zkYw85BGHW8Hfybh/rS9NNt26w2Y7JXxI9DnhYQdOK+EDAxxbqFP/xkRl+4NWN+g+X0CNvzQW09RT/iANy43aGbtspaUs3QJJitKDGuHZhIZU5rvsOIwSiTBT+9Xio13eWN+fI+2WxPalHS8OD2Arr7NLXP1PAAVlarZw8+szLg5GWtaWl0plsl+6WjhxC8b2BCuFTQvGMlZ3u0P4QuXpNJmjzTqOQ6CYIn3Q44dao2uAn/ftEMuY+jz+OL+8BziDpgPoF6u8RPJtbMi1ijlSnCwfdsiF5At9aNytykwDnKPaafSmuKfpJ++lqkm38BTGPIqbUJvbjojkpkGSFkvIEEBnHbUl8NNkCZihMGHAbib7JfdOEK8mp5MyKUtGEZk5lexrDqLAYWL6WuWtQI/H7zB15DwOjbzEOjXyWU49P6PVElNol8FHWpu0ELYHF6XJ0pMPA/3CIbstl3+6VHQzi6bvAhG9RILfBa4PD8EmZyqKy83g/7JFFnkFS8E1R1XutKoS6Ez+9JwTOzoOVmIWFQyn3S+pRkDTjDuqGkMHEupvDg6Wcd/eyldfc0D5CPq3Mym50vG9LpxFYpvAeCYYqpqX56HvQkfrCOXv0hEn+FYLk
- RawMYSKy
- sCjYTi7hyQ0kGcHblKpU+D9flWXTVUCybKrTneC28qd26vK9x91xduBm+pCqG72zNk5qNkeoy+FXMX8P8l9FGjAxPTI0gHcmDM72x5TSzIbaJPKaunCejE2M8Vo+3n7U0xY1AVS4wUnjdPkbdhtiuTbjVbQk5RK7wkBX2SGS2Doaf2oht6xXfdB0BtJtDswLoC+6IuZ+wChxBSiDMkb1vXOh5FG8wQIEfCb/c17ZIe2v/n6XO+8aIZdq4cAJOmXls6RrpvIMulF85OorQJNVpU/oVSUqAIwqgg4a6+v5Cu/OEUyVMKHxKmSysxyaZh2y25xpmMi5tuto3aTTbtLjbOCDT1AgdhjNvI9p7pG7V3LLsXgrs3w84VUAFZwkD1ZpFOOl9YLSEwdZSgeY83lYNrZsJEX243fDzNYOJBQVI68+xvLVEJN52MNmjW+FpbUkHtEP8/wIAcnvppDl4OIl8FTd/MIxZgxW48poUSYRBnx5GkGgLqtjzPGYi+9RYgiHxcGZCQBqIJz+PKfRixPDHgvAUMYzJrJxbWIEG9etHsnOFyTDdymoLng8MNxsd1eUS7e8VOSlyfZtXAj0=
+X-Rspamd-Queue-Id: BFC814000B
+X-Rspamd-Server: rspam03
+X-Stat-Signature: tgonjimc4irdn4eqbzn684t64ey6jysx
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796624258-683132
+X-HE-Meta: U2FsdGVkX1/w6oIU0CVbUwFcyi602Vh7duzzXuDjHMabyFCnv5sYqSVuGIT++2nW3lsg6DCX+2urg80ocZFtuEIznQ/rNdB8MBiyLTK3fxScbMMAPiztK3WaHFK+BjvVVw5VBaQmro57DwLj56PMiDjl/GdUge80Lno4mfTaCGxdRRSAT3Vgz9Rb54mFHjXzB8NCrP+bhPNOznH46pPzv5tXqBwKJTSkWdF3mRKhEK44tPPpTY5B+o+M/CHDfeugzN4MPsfZEPQb29qDEX5pU7T2xfRrAVNh/QnrAtEV18XBIKevt7nuKyNbAmVki6W8HaZoUu2/+w7rAq9Ad7grrBRmHmdoyRDWf94ZS6aSk6wsZNYo4mbxX/KZalwUSx8aS12g+WAYW00LLz4Kg+PK2vyzgCyiZQw/kbNfCZi4Y4VuVaUv1vlMrR0IglMbXjccBTk8tOLuDI5SP93WdKTIXUMeE830pXjO7EoymT09ho0Zz3jts09nzF3VX08UXHxL5j7HtzEay7+49Ghaau0piJryO2qeLGCYFcqLRAI4ZWUJwrjhvmw8cEDdzypHkg9Mjco4sXaMTxI9pGCC6Rmp+CKEoOsd3L8EOEl4Y+D4ng6ZoRkU6ulV7FvYix8NvcAcLHPzLdhq4U+0Wv3Sv1DGyNr033+WeuxlyXW585sR6yYCrgYF2b50lKfOQ5cn3Ac0uhlgfzKjvEozowHNzKWwdO1iBHHQAQ8IZx16GcO7f2t+5tnh9kNWITfsuyYYmCBNTT886a7ZJxVpza5nR26+HMzJ9t3KG8JB5K6KhmQsCsoLBnuEjyP32uFy+zPB5NCXidSc5e+tXv2r4PPC+rfUNMjRV+WbyC5GjF35xPutp3V515VQdQoZcH5xlDPEzY2vVjF4FnJky8p4shIPlQtIhONr8RMsMQmG7MbXxNchsd6s4VknQRqdau0lkd7RMXY2g8DG0xN3VySThVw4UTB
+ ktLQIG+7
+ WkC1eb33YfWvHefX4kw670DKqx4g3uIlCjQUs55re3MDVKz8zuOITUOFLtCgP743TWpJ4mh0CLQhuEoYIqAkP1TqDwjutNE60NwKke+MI3hGoBWL9KAI4nEGjvoUBq4ZQHtcbJ7JRuLv3Mjx7L6utpuagEWv+4/UoLAvBogXpSLstYspDWPMTf1QMTBper/8hja96UW9EdTOBJBXAcKLTTE2NMHr1j2p6DuxE2RbR1eNsNK6VMcAVoT6rBJtfKwvBv1/R8XGKjCZHt3svkSWusgIuOavMiL9qb2useJXPGHHB3Ce2czHBfHASAYDWAIOyjC3tOeQSUQpm8jMQri+DTComPZNiVWFWIwASCuKH4LKEuyavQ1FmBqWKsKcDp+5g+7ccbCtEy4Er+MohKgBfjOtBpVzuVs90TjaZdnIcP0ScTvwFF/zAYXbBwJxv5swOmfiHOjH8n3eJEgQFfJSUgJZLfIu9rB1mKcjlq37xbWTe3ULkIvzW/HzvyUWvHvkHhWqnM9Qo0azMCq+Kjzv0jUDGRHsUXS5B/8G5AkRihTYWiW0rHzVaHFnBhutC8RXBjZg3CokV3emmA27k0EJlJo+mjqPsYszYjYP4wzOAkhf1rHkO5OAJFvnpGyI4ncdE+CYJNCVYhYDFwuWfS/A1+NE7zj3KudYPIVyGIarFGWuSaXTMHVJWbXNl4lCSZrqXtmmD4wKCLIUZSagXQIv4hZ0lnJZ6r2KNGL3uKRp/L3ZAsRsy0U9M8L6K3iV2OIUV/Db7tCi9M1LMjb6p7uNd4GRzhUdgm7Ln1eQLM8Agn6taPxnt3o+yiXiMdvq9LHExdFEEyr7aAl0S7r4P0O56lrO/ZU3hcSwkUSoK7EH/7XRJ1agtDUEvyQwcp3ZlpUHnG1Dg6W0nSY0jDjbHfhRgBHZX6E9ypnpJLZwtveLRyf3WHWIMKu8u2fJXVA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,223 +123,157 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-HPG_vmemmap_optimized duplicates the state recorded in the shared vmemmap
-backing page and must be updated on every mapping transition.  Derive the
-state with folio_test_vmemmap_optimized() instead and remove the flag and
-its explicit updates to simplify the code.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] fs: attach_recursive_mnt() wrongly locks propagated secondary
+  mount roots
+- [Medium] fs: move_mount_mntns() bypasses chroot without CAP_SYS_CHROOT
+  or fs->root
+- [Low] fs: move_mount_mntns() returns -EINVAL instead of -EFAULT for
+  NULL path
+--
 
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
----
-v3:
-- Use folio_test_vmemmap_optimized() after renaming the generic query
----
- include/linux/hugetlb.h |  3 ---
- mm/hugetlb.c            | 15 ++++++--------
- mm/hugetlb_vmemmap.c    | 43 +++++++----------------------------------
- mm/memory-failure.c     |  4 ++--
- 4 files changed, 15 insertions(+), 50 deletions(-)
+commit 87ff66651cb3ce223cba4b6229612d62a67b95c3
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
-index 14af4396de7e..98338392789f 100644
---- a/include/linux/hugetlb.h
-+++ b/include/linux/hugetlb.h
-@@ -612,7 +612,6 @@ hugetlb_get_unmapped_area(struct file *file, unsigned long addr,
-  *	modifications require hugetlb_lock.
-  * HPG_freed - Set when page is on the free lists.
-  *	Synchronization: hugetlb_lock held for examination and modification.
-- * HPG_vmemmap_optimized - Set when the vmemmap pages of the page are freed.
-  * HPG_raw_hwp_unreliable - Set when the hugetlb page has a hwpoison sub-page
-  *     that is not tracked by raw_hwp_page list.
-  */
-@@ -621,7 +620,6 @@ enum hugetlb_page_flags {
- 	HPG_migratable,
- 	HPG_temporary,
- 	HPG_freed,
--	HPG_vmemmap_optimized,
- 	HPG_raw_hwp_unreliable,
- 	HPG_cma,
- 	__NR_HPAGEFLAGS,
-@@ -681,7 +679,6 @@ HPAGEFLAG(RestoreReserve, restore_reserve)
- HPAGEFLAG(Migratable, migratable)
- HPAGEFLAG(Temporary, temporary)
- HPAGEFLAG(Freed, freed)
--HPAGEFLAG(VmemmapOptimized, vmemmap_optimized)
- HPAGEFLAG(RawHwpUnreliable, raw_hwp_unreliable)
- HPAGEFLAG(Cma, cma)
- 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index a0f25fbb1a74..e5c1f2a7e586 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -1510,7 +1510,7 @@ void remove_hugetlb_folio(struct hstate *h, struct folio *folio,
- 	 * pages.  Otherwise, someone (memory error handling) may try to write
- 	 * to tail struct pages.
- 	 */
--	if (!folio_test_hugetlb_vmemmap_optimized(folio))
-+	if (!folio_test_vmemmap_optimized(folio))
- 		__folio_clear_hugetlb(folio);
- 
- 	h->nr_huge_pages--;
-@@ -1522,14 +1522,13 @@ void add_hugetlb_folio(struct hstate *h, struct folio *folio,
- {
- 	int nid = folio_nid(folio);
- 
--	VM_BUG_ON_FOLIO(!folio_test_hugetlb_vmemmap_optimized(folio), folio);
-+	VM_BUG_ON_FOLIO(!folio_test_vmemmap_optimized(folio), folio);
- 
- 	lockdep_assert_held(&hugetlb_lock);
- 
- 	/* Callers must clear transient flags before returning to the pool. */
- 	VM_WARN_ON_ONCE_FOLIO((unsigned long)folio->private &
--			      ~(BIT(HPG_vmemmap_optimized) |
--				BIT(HPG_raw_hwp_unreliable) |
-+			      ~(BIT(HPG_raw_hwp_unreliable) |
- 				BIT(HPG_cma)), folio);
- 
- 	INIT_LIST_HEAD(&folio->lru);
-@@ -1550,7 +1549,7 @@ void add_hugetlb_folio(struct hstate *h, struct folio *folio,
- static void __update_and_free_hugetlb_folio(struct hstate *h,
- 						struct folio *folio)
- {
--	bool clear_flag = folio_test_hugetlb_vmemmap_optimized(folio);
-+	bool clear_flag = folio_test_vmemmap_optimized(folio);
- 
- 	if (hstate_is_gigantic_no_runtime(h)) {
- 		/* Callers must filter gigantic_no_runtime upstream. */
-@@ -1658,7 +1657,7 @@ static inline void flush_free_hpage_work(struct hstate *h)
- static void update_and_free_hugetlb_folio(struct hstate *h, struct folio *folio,
- 				 bool atomic)
- {
--	if (!folio_test_hugetlb_vmemmap_optimized(folio) || !atomic) {
-+	if (!folio_test_vmemmap_optimized(folio) || !atomic) {
- 		__update_and_free_hugetlb_folio(h, folio);
- 		return;
- 	}
-@@ -3481,8 +3480,6 @@ static void __init gather_bootmem_prealloc_node(unsigned long nid)
- 		memmap_init_compound_page(page, pfn, zone, huge_page_order(h));
- 		init_new_hugetlb_folio(folio);
- 
--		if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
--			folio_set_hugetlb_vmemmap_optimized(folio);
- 		section_set_compound_order_range(pfn, nr_pages, 0);
- 
- 		list_add(&folio->lru, &folio_list);
-@@ -4115,7 +4112,7 @@ static long demote_free_hugetlb_folios(struct hstate *src, struct hstate *dst,
- 		int i;
- 		bool cma;
- 
--		if (folio_test_hugetlb_vmemmap_optimized(folio))
-+		if (folio_test_vmemmap_optimized(folio))
- 			continue;
- 
- 		cma = folio_test_hugetlb_cma(folio);
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index c8247a3d7bb8..aae5a65aaffd 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -398,6 +398,9 @@ static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
- 	int ret, nid = folio_nid(folio);
- 	LIST_HEAD(vmemmap_pages);
- 
-+	if (!folio_test_vmemmap_optimized(folio))
-+		return 0;
-+
- 	start += VMEMMAP_OPTIMIZATION_SIZE;
- 	ret = alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
- 				      nid, GFP_KERNEL);
-@@ -417,18 +420,8 @@ early_param("hugetlb_free_vmemmap", hugetlb_vmemmap_optimize_param);
- 
- static int __hugetlb_vmemmap_restore_folio(struct folio *folio, unsigned long flags)
- {
--	int ret;
--
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
--
--	if (!folio_test_hugetlb_vmemmap_optimized(folio))
--		return 0;
--
--	ret = vmemmap_restore_folio(folio, flags);
--	if (!ret)
--		folio_clear_hugetlb_vmemmap_optimized(folio);
--
--	return ret;
-+	return vmemmap_restore_folio(folio, flags);
- }
- 
- /**
-@@ -466,7 +459,7 @@ long hugetlb_vmemmap_restore_folios(struct list_head *folio_list,
- 	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
- 
- 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
--		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
-+		if (folio_test_vmemmap_optimized(folio)) {
- 			ret = __hugetlb_vmemmap_restore_folio(folio, flags);
- 			if (ret)
- 				break;
-@@ -488,37 +481,15 @@ static int __hugetlb_vmemmap_optimize_folio(struct folio *folio,
- 					    struct list_head *vmemmap_pages,
- 					    unsigned long flags)
- {
--	int ret;
--
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
--
--	/*
--	 * Very Subtle
--	 * If VMEMMAP_DEFER_TLB_FLUSH is set, TLB flushing is not performed
--	 * immediately after remapping.  As a result, subsequent accesses
--	 * and modifications to struct pages associated with the hugetlb
--	 * page could be to the OLD struct pages.  Set the vmemmap optimized
--	 * flag here so that it is copied to the new head page.  This keeps
--	 * the old and new struct pages in sync.
--	 * If there is an error during optimization, we will immediately FLUSH
--	 * the TLB and clear the flag below.
--	 */
--	folio_set_hugetlb_vmemmap_optimized(folio);
--	ret = vmemmap_optimize_folio(folio, vmemmap_pages, flags);
--	if (ret)
--		folio_clear_hugetlb_vmemmap_optimized(folio);
--
--	return ret;
-+	return vmemmap_optimize_folio(folio, vmemmap_pages, flags);
- }
- 
- /**
-  * hugetlb_vmemmap_optimize_folio - optimize @folio's vmemmap pages.
-  * @folio:     the folio whose vmemmap pages will be optimized.
-  *
-- * This function only tries to optimize @folio's vmemmap pages and does not
-- * guarantee that the optimization will succeed after it returns. The caller
-- * can use folio_test_hugetlb_vmemmap_optimized(@folio) to detect if @folio's
-- * vmemmap pages have been optimized.
-+ * On success, folio_test_vmemmap_optimized(@folio) returns true.
-  */
- void hugetlb_vmemmap_optimize_folio(struct folio *folio)
- {
-diff --git a/mm/memory-failure.c b/mm/memory-failure.c
-index a45e0cfcb9e9..355fbcf97e33 100644
---- a/mm/memory-failure.c
-+++ b/mm/memory-failure.c
-@@ -2028,7 +2028,7 @@ static unsigned long folio_free_raw_hwp(struct folio *folio, bool move_flag)
- 	 * hugetlb_vmemmap_optimized hugepages can't be freed because struct
- 	 * pages for tail pages are required but they don't exist.
- 	 */
--	if (move_flag && folio_test_hugetlb_vmemmap_optimized(folio))
-+	if (move_flag && folio_test_vmemmap_optimized(folio))
- 		return 0;
- 
- 	/*
-@@ -2045,7 +2045,7 @@ void folio_clear_hugetlb_hwpoison(struct folio *folio)
- {
- 	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
- 		return;
--	if (folio_test_hugetlb_vmemmap_optimized(folio))
-+	if (folio_test_vmemmap_optimized(folio))
- 		return;
- 	folio_clear_hwpoison(folio);
- 	folio_free_raw_hwp(folio, true);
--- 
-2.54.0
+mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
 
+This commit adds the MOVE_MOUNT_T_MNTNS flag to move_mount() so callers
+can attach detached anonymous mount trees directly into a target mount
+namespace referenced by an nsfs file descriptor.
+
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index 8039935db8d85..5c98b2c5c25a3 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+
+[ ... ]
+
+> @@ -2725,11 +2742,22 @@ static int attach_recursive_mnt(struct mount *sou=
+rce_mnt,
+>  	hlist_add_head(&source_mnt->mnt_hash, &tree_list);
+> =20
+>  	hlist_for_each_entry_safe(child, n, &tree_list, mnt_hash) {
+> +		struct user_namespace *child_user_ns =3D
+> +			child->mnt_parent->mnt_ns->user_ns;
+> +		bool cross_child_src =3D src_user_ns &&
+> +				       !in_userns(child_user_ns, src_user_ns);
+>  		struct mount *q;
+> +
+>  		hlist_del_init(&child->mnt_hash);
+> -		/* Notice when we are propagating across user namespaces */
+> -		if (child->mnt_parent->mnt_ns->user_ns !=3D user_ns)
+> +		/*
+> +		 * Notice when we are propagating or attaching a foreign
+> +		 * source tree across user namespaces.
+> +		 */
+> +		if (child_user_ns !=3D user_ns || cross_child_src) {
+>  			lock_mnt_tree(child);
+> +			if (cross_child_src && list_empty(&child->mnt_expire))
+> +				child->mnt.mnt_flags |=3D MNT_LOCKED;
+> +		}
+
+[Severity: High]
+Should MNT_LOCKED be set on propagated secondary roots here, or only on
+source_mnt itself?
+
+do_move_mount() unconditionally sets src_user_ns =3D old->mnt_ns->user_ns
+for MNT_TREE_MNTNS.  When a host process attaches a detached mount onto a
+shared mount in an init_user_ns mount namespace that has a slave mount in
+a child user namespace, cross_child_src is true for the propagated
+secondary root child, so child receives MNT_LOCKED even though
+lock_mnt_tree() deliberately leaves propagated roots unlocked (p !=3D mnt).
+
+With MNT_LOCKED set on child, umount() and move_mount() on it fail with
+-EINVAL inside the slave namespace.  Furthermore, if the master namespace
+lazily unmounts the shared parent mount with MNT_DETACH,
+propagate_mount_unlock() does not clear MNT_LOCKED on child, so trim_one()
+and handle_locked() leave child permanently mounted and un-unmountable
+until the slave mount namespace is destroyed.
+
+[ ... ]
+
+> +static int move_mount_mntns(int from_dfd, const char __user *from_pathna=
+me,
+> +			    int to_dfd, const char __user *to_pathname,
+> +			    unsigned int flags, enum mnt_tree_flags_t mflags)
+> +{
+> +	struct path from_path __free(path_put) =3D {};
+> +	struct path to_path __free(path_put) =3D {};
+> +	struct mnt_namespace *target_mnt_ns;
+> +	unsigned int lflags;
+> +	struct ns_common *ns;
+> +	bool is_root;
+> +	int ret;
+> +
+> +	CLASS(filename_maybe_null, to_name)(to_pathname, AT_EMPTY_PATH);
+> +	if (IS_ERR(to_name))
+> +		return PTR_ERR(to_name);
+> +	if (!to_name)
+> +		return -EINVAL;
+
+[Severity: Low]
+Why is AT_EMPTY_PATH passed to filename_maybe_null() when move_mount()
+forbids MOVE_MOUNT_T_EMPTY_PATH with MOVE_MOUNT_T_MNTNS?
+
+Because getname_maybe_null() returns NULL before faulting when
+AT_EMPTY_PATH is set, passing a NULL to_pathname returns -EINVAL instead
+of -EFAULT, unlike standard move_mount() without MOVE_MOUNT_T_EMPTY_PATH
+or other invalid user pointers.
+
+[ ... ]
+
+> +	target_mnt_ns =3D to_mnt_ns(ns);
+> +	if (is_anon_ns(target_mnt_ns))
+> +		return -EINVAL;
+> +	if (!ns_capable(target_mnt_ns->user_ns, CAP_SYS_ADMIN))
+> +		return -EPERM;
+> +
+> +	is_root =3D to_name->name[0] =3D=3D '/' && to_name->name[1] =3D=3D '\0';
+> +	if (is_root) {
+> +		if (flags & MOVE_MOUNT_BENEATH)
+> +			return -EINVAL;
+> +
+> +		to_path.mnt =3D mntget(&target_mnt_ns->root->mnt);
+> +		to_path.dentry =3D dget(target_mnt_ns->root->mnt.mnt_root);
+> +		mflags |=3D MNT_TREE_MNTNS_INIT;
+> +	} else {
+> +		struct path mntns_root __free(path_put) =3D {};
+> +
+> +		if (to_name->name[0] =3D=3D '/')
+> +			return -EINVAL;
+> +
+> +		ret =3D mnt_ns_get_root(target_mnt_ns, &mntns_root);
+> +		if (ret)
+> +			return ret;
+> +
+> +		lflags =3D LOOKUP_IN_ROOT;
+> +		if (flags & MOVE_MOUNT_T_SYMLINKS)
+> +			lflags |=3D LOOKUP_FOLLOW;
+> +		if (flags & MOVE_MOUNT_T_AUTOMOUNTS)
+> +			lflags |=3D LOOKUP_AUTOMOUNT;
+> +		ret =3D filename_lookup(AT_FDCWD, to_name, lflags, &to_path,
+> +				      &mntns_root);
+
+[Severity: Medium]
+Can a chrooted process without CAP_SYS_CHROOT use move_mount_mntns() to
+resolve paths and mount outside its chroot?
+
+move_mount_mntns() checks only CAP_SYS_ADMIN in target_mnt_ns->user_ns
+and always resolves relative paths from mnt_ns_get_root(), even when
+targeting current->nsproxy->mnt_ns.  In contrast, mntns_install() requires
+CAP_SYS_CHROOT before resolving from mnt_ns->root, and
+grab_requested_root() confines lookups in the caller's own mount namespace
+to current->fs->root.
+
+With an open mount namespace fd such as /proc/self/ns/mnt, a chrooted
+process that retains CAP_SYS_ADMIN without CAP_SYS_CHROOT can probe
+directories, trigger automounts, and attach detached mounts outside its
+chroot jail.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
+629-1-jarkko@kernel.org?part=3D5
 
