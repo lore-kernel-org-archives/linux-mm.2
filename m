@@ -1,108 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D5F50606A686
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 09:33:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D186F606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 09:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mW8cZf0B
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8m9j2fx
 Received: by kanga.kvack.org (Postfix)
-	id B82606B05B8; Mon,  7 Dec 2026 04:33:40 -0500 (EST)
+	id D85556B05B0; Mon,  7 Dec 2026 04:36:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B32FB6B05B9; Mon,  7 Dec 2026 04:33:40 -0500 (EST)
+	id D5D6A6B05B2; Mon,  7 Dec 2026 04:36:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9FBA26B05BD; Mon,  7 Dec 2026 04:33:40 -0500 (EST)
+	id C737E6B05B5; Mon,  7 Dec 2026 04:36:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 73D536B05B8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:33:40 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1542A1A0890
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:33:40 +0000 (UTC)
-X-FDA: 85516674600.17.33A5F18
+	by kanga.kvack.org (Postfix) with ESMTP id 940686B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:36:57 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 177AB1A088D
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:36:57 +0000 (UTC)
+X-FDA: 85516682874.12.8CF1B6A
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 6BEB71C0002
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:33:38 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mW8cZf0B;
+	by imf12.hostedemail.com (Postfix) with ESMTP id 5DAB14000C
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:36:55 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b8m9j2fx;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of da.gomez@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=da.gomez@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796636018;
-	b=6AVb8w6ObFWCwfSzONq9CkgrKZ7UEFfqtTs1QTcvShQGjQFHCFUfEsMTlSxTYyBn29hkOP
-	4/B842J4JkJ6AlsPgVYf0k+PYBi4XGzgynUZ02QRncNVJwHeykrvXrYehK5d3j3IJlZ8qc
-	63gOY9djJjsn96rWR9UuqYXY+kmQJ9Q=
+	t=1796636215;
+	b=mFeND3m9/v9LqFHHdOFT945G5A/hX/3T8SU2PtL7abyDhUCL4Bb2C0IPksHbnPkeX+fDJG
+	GyD+3BzW784z78wni8yoR90RA8Fmne6BbUprTjKHO54W07HMh/q0CIc6ShiPyYytrif+/S
+	gyoctVPrmRTxgjYOET/c6mAsBbUpLiM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796636018;
+	s=arc-20220608; t=1796636215;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9H01l2ttNkQJfRYG9AffUoX2wSkJBjOH3QPZebmUAII=;
-	b=sKS11LN4DLaSo8pd72rbvZcdCQBi9028T2YqQ6IxVPj3Z6CbvcKZlr/mp9amJDjy8+I91x
-	TjbV5zlPTHoNhnNZzOA+37RVm7Osz3mQDv4VhJvQoOZiWCTT6spf5hO4f82/VS+IZqOC7/
-	FlFGQyQEhB1OJrGd7JSvI2cqPtTxdFA=
+	bh=m/S8us4seGuL8s0vvOpr02sS992nWfNLwWbICgtXqtc=;
+	b=FHTiFSTPwe1rLCsAgrXFQAKFiisx59L0NcKtdh04rh+7WnbPF+NJnIW8qfaxoko0e4Nxr7
+	5LA5V4cnXAYKphoF3HSNyGO87rULaiIwQmv9lEhmtDtIKGs01V/vR96xhfGbWLUC/bxJzz
+	ot/WqOa98UTWm9hLTAzoFKjRcnv2qxE=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mW8cZf0B;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b8m9j2fx;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of da.gomez@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=da.gomez@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ED6DC61EE9;
-	Mon,  7 Dec 2026 09:33:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57A491F00A17;
-	Mon,  7 Dec 2026 09:33:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D3CE2605C7;
+	Mon,  7 Dec 2026 09:36:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66F681F0093B;
+	Mon,  7 Dec 2026 09:36:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796636017;
-	bh=9H01l2ttNkQJfRYG9AffUoX2wSkJBjOH3QPZebmUAII=;
+	s=k20260515; t=1796636214;
+	bh=m/S8us4seGuL8s0vvOpr02sS992nWfNLwWbICgtXqtc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mW8cZf0Bx1w8TkTVRTgCbrY9ropw2ap+nKVStSlTbTyTK16NP3ohZWxMuFgwkXptA
-	 SsWbubpMVkJLmM9flcUzZ1EQKEOm1iaTH/pKpoFjXu2Dzchx2H6UHw1pnuMchvLxCs
-	 Hl33d2t8kubTXdCEdRGiRHD2yVmqXb0O0Q5Z/osj8VQnoMSQ0riplF93tHntATGM/f
-	 /j8ggdx5yM27Wo2Rlp5WSK2CdrAH+vWSIcyPzvMejrSzCXVU3Qgq4LLCVitahCeHXV
-	 UhBxfqGeBHJcN0yODn6KTXc/ljyFfdvKKPOSLE+VWIn8tL5W9JAAcLs4NUPJ3EXjtF
-	 IptKfuEXs3pTw==
-Message-ID: <a9955f1f-83d0-4447-b757-05458ed6fd4d@kernel.org>
-Date: Mon, 7 Dec 2026 10:33:31 +0100
+	b=b8m9j2fx5cxAgMnAPU7QUPuVCVYSUdgS7MoVJB85rndjc/MY2NkKIQx8YFLTgn+hM
+	 uM2RZQ010rhL0wqgnI8ir9DsLZWOKsH3R9AwymGwvCa74UAlA1N9bHB1Yt0NwHJ8hL
+	 nmoHTXJx60pj15RyztBWyBaAMHS+tmO+Hq+4nUnGdkMOLffv6G7YMMwEfG7qqe2Rtq
+	 yZCan8NJCQ4apCxf5aA43HxSa3CNlaI+YuBdUnW9CpuFLoIQCTm0lkd81yZ2YMUyCV
+	 R63rZ9IMWtaF42O2XHAcAJBG9ukEXmvwooOtPrpJRIrJ+NYOZ5GmS+qJfW+zBhicJz
+	 2uwn5i9Qs43Mg==
+Message-ID: <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
+Date: Mon, 7 Dec 2026 10:36:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] Rust XArray for v7.5
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
+ non-CMA -> CMA migration)
+To: tarunsahu@google.com, linux-mm@kvack.org,
  Andrew Morton <akpm@linux-foundation.org>,
- Julia Lawall <Julia.Lawall@inria.fr>,
- Corinn Tiffany <corinn.tiffany@inria.fr>,
- "Liam R. Howlett" <liam@infradead.org>, Philipp Stanner
- <pstanner@redhat.com>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
- Samsung GOST <gost.dev@samsung.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>
-References: <20261112185748.8877-1-da.gomez@kernel.org>
+ Johannes Weiner <hannes@cmpxchg.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
+ dmatlack@google.com, Chris Down <chris@chrisdown.name>
+Cc: linux-kernel@vger.kernel.org, Zi Yan <ziy@nvidia.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>,
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: Daniel Gomez <da.gomez@kernel.org>
-In-Reply-To: <20261112185748.8877-1-da.gomez@kernel.org>
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 6BEB71C0002
-X-Stat-Signature: d4e3gpbx9q65knfwsnao1yuqraju5z5q
-X-Spam-Status: No, score=-28.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: td6s3dgs5zyeon3xt6ou7oxzeiw4h5fq
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796636018-52878
-X-HE-Meta: U2FsdGVkX18L4DT2sjF+zp6vaygI1Kjs0z2aP9V1VSboCzH6flhmWJPOaq+YX5DOGyRXguUnTIihZ/Y47m+CoddeFg65M0ioJwUnrRjQN24QQqbo8BOlS+IUfUAcaF5YRkuaAF5p3jMDMHWO6Bidjx7XaP+4vU2Izfgy065jrRY5FLpZBIYoUDGLeN6C6DkHXNlsGW8Kx8JDZL61A5yPiExHUgKaDSEjCSWbyx6SUac6chNnHPeH3C6oUGBB1RqwGs2hXw4nTPRPvYPsJhpcosmP1R8BeXexVta4X9HY3avZVA2Lns10o7I+xH/Sy9xMGbRuWaXDbjadmC4lO4QhDIqhPPp1r8T+WO98nVYagCAVUfmkZ9y62/5jnLWqFUPcMRDavf6ju9Z4tGRMecxJ3gSMApV8k0NrnFZdAbfRJH1cZRPUK0SKTPOLhFlI/TO2i43SO6JQkVfemz28vXBz4JvTQDWXeD2sj4jgRENrSEDtIHehvea8OLsnKz28AYrSJbH2oA3uzmLihunfFM9EZtLnM6hwv1eIUt5m5b0R8w81M9Q9OHQXRoI/AMaP5QqXjAyE4P5H7T1NNw1sh8eTxb+UISrrOF2d9Ri9FbzNnJIr4bPInHro+J1jZGeYqTe/2LmhrXBSJCFxvqj4U6kkyEE+Nxga5THOVlotZXcXW+uffcsbETB9yX4vV7HjIomXzTM39K7PFRNo3aICAapiZlJE5kJrI+i0DNd5IqUSiBOvFTiQyewlg2789dMli46VcB0v1W+JlqcrmKDrwzaoBavGZOlMgswm0LEVAy379H7psyJtzxOR6FdQ12Q8Hzd9iRaB9BUlE+lqrJhZWwbJXiGUWz/9w/pemiSsTKk2s1dDkl/f9OhHkhkeK+1tQdV2LMvtehx2wSZ5GsGbvL6b2Zmzb3vXcpJwf2R+ZpJ+KaCA8YRE/mCUbZA7r6ZxI94qLi3uxaXHyooR4SqsGVu
- QDBx4miI
- 8yvmAzY0LH1/gF2jxPnUoLJJjHTasGmZ+yM+yckes/CAfr2IzdadUE6aSGZ/bpG1UBEfevIyKeb2Y62OImCb82uBQACibJoJu5aOwPXoe6fUMaGa35Yl1E4Xv8F7Cl7qn6cZNDEZzWTHXy7PUmavagQ+LgvIFTU4FPlJVB9JYSHycJgnu45phVoYV2l3ftyyJ+wW6D/6pmbtQGlcclXN7xyGcX3hAauspGgAsmPyxlZeSDVRaSeGjOP0ktk+7eYlaRWz0DGBTPSNX954d8OVtCWFxQv6gvEvL/fAAXEZufIs3KPcRJruMOdg0agHY3T0Ny1BkvR4CTHF0jOaC9VDilOyyW4MB7rO6DfFSoITLsyzJWC0cCTQtss9e0KIpLN68IYrNFXm8FWiCqbqGyCbS9Hw5bFnFa6F0vxDKCaCzoII+RKyjiJivTbBbD/LgE4jbA1zz4duT8gDBPtVeKlnfLaxsNs1n1Z+crvj+rD5cid8fqy67LcKgFsScIpfpYiBzCYZAwL9vRQYNpNW7pkjTjo3CwWBei3AWtJ65MQZGuDFai+lurNDFM9KoEUWrX7dCXjw1IUaitSfFAV3wdMvSAxNR5Q==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 5DAB14000C
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796636215-159814
+X-HE-Meta: U2FsdGVkX1+4Sz+D1Tg/EXYc844/ZejEnkvte62HslDbjtYNbKfI6L46elsboT2qlkQdVpwRFZxjcplSZ20yJDBCJd2rwHJp8Ii3tPOwRkRJunctVt61Z9Kn5k3xP83TTPHPxoOXZJZeYZbIXZAr3HCctyzFNXdqaUpwPXAPO+OOlsOYJ4H+z8cvaksrTuwuqfYJYrKms/vc+gvY/y6Vkp9M7q9xqLOnQvbco9mdLq7uTGk/G+QoCtEdlTNOTOqHWl/MlURgo/CHtJRKxNY0w1uf4pN5BT4/h4IH6cctM0O9OIDYjrcTna0cOPouZpkkJ27B3vcF1n3p5p1WH8BES/LEo/46uibpVms5aPe1oQWWjvQy37uNEAEigbKJA+WTdEqHwez2+tnCQ5nX6zYvp6C8Y4ESWAs/VLrfL/aKbiXryvpRCGjHe7RpSOq06Ca7YUqKOVdXaqCoCnYCmXWInkwm9FOdGeCRuV4s09YC8YAcxweXk4OVh0lq3Vg6bqX5S664mJYqg3U36znaAx9tgNrH6rmR4JagtlZaIfePRtrcmCc/6k187PpZXyzSv17eSXUCcPjogxNx/WhYyyhfckQ7AVPfaVGnxiY8ZlvO63/F/pi68UJZRKExB2crgJTqBhjLwV21L9QtZOY3h4yaYHVgeJfAvc0Q4I79ubYzjl+6H3kKqsyVQUzRNCri4g7Da9/HAyoE+nWE0svst+QBX4m5Cw9FboCtTA5lVeiz7pv9fZzIdXuMPkQ+vNBSf2RmUu41hCfJHND8YreYoE423kmFYS1m8smcyidZpHW2OO1ooIfY8CshvRhH470R6sprJkH80RxsIlvu/TF4cwaBWFXNoeFOpnvrCnNHjJtUhW/TilZ70vlQy6HWUZJOwadzcLpsyDwMLueD/XzN5wmtHO3SV0hokXv6NRTCzfYFRokFbs+/7M7yuHijmYhNRZm6tTA3jQn31AUF1w//igY
+ 3V0cC5Qz
+ 8YsjzPlsO6xrxpg2VWCwVrp4QO2n5uJ0hJrEckSMxlDK26VvEjcMCXwbCsqqC7ylY1FN9/Gm39jbovAGQAlzKV8LSTIimFTMq5BAqJ2yzT+N51RKrzvDhyLdOSDinniEJ9/3X29+VaKXrWYRsE1al3kEwCIpUrF082NAui6X2+wnVbpALYiOFdKStSTcr1SlGs0AkJavLDRUkKqqfsgLYz4g/vNQ4hR4av2d1nomE/7F0tEXYVfbmN6FF1Uxik1Vexp4ckxJAJiYWBJ1P9X2NICFLnmW7oVW49e8CyF397/YZeb8mEJOMfdL9jzoQSudYQXdNAjXTEI1cEQm63B6RaXcAVNB/BacoODI7XriBj8UZq+GhuELRXQFsRb48e/j3Ud6LPfRcAHVIhS5wXbm/AYLFxOISsi63fwtEKyJBcdcUyT7xYR5RBknDNvR1gI+qRW2ZPpYl5qB1yVwsQr/3JopW6xS/Vyu1A/SfP0aMhuHvyAU90hIEQAfSMtRKb9UWmKE3
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,77 +154,24 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/2026 19.57, Daniel Gomez wrote:
-> Hi Matthew,
+On 12/3/26 18:58, tarunsahu@google.com wrote:
 > 
-> As mentioned in [1], this replaces the earlier v7.4 PULL, which missed
-> the merge window. This PR is rebased onto v7.4-rc2 (no changes), for the
-> next merge window (v7.5). It has been in linux-next since next-20261102.
-> 
-> Could you let me know by v7.4-rc5 whether you can pick it up?
-> 
-> [1] https://lore.kernel.org/all/20261030101626.0-da.gomez@kernel.org/
-> 
-> Thanks
-> 
-> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
-> 
->   Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
-> 
-> are available in the Git repository at:
-> 
->   git://git.kernel.org/pub/scm/linux/kernel/git/da.gomez/linux.git tags/rxarray-v7.5
-> 
-> for you to fetch changes up to 29f1617aa1dbd0803736403cd63c4965873fa621:
-> 
->   rust: rxarray: add rust xarray support (2026-11-12 10:14:36 +0100)
-> 
-> ----------------------------------------------------------------
-> Rust XArray for v7.5
-> 
-> Add a Rust implementation of the XArray (rust/kernel/rxarray.rs),
-> introduced as an experimental Rust reference implementation [1] of
-> lib/xarray.c, as discussed at LPC26 [2]. This lets Rust users, such as
-> the null block driver and possibly Tyr (under evaluation), experiment
-> with and evaluate both implementations.
-> 
-> The goal is to evaluate whether Rust helps with the most common class of
-> XArray bugs, misuse of the API by its callers, such as the long-dormant
-> page cache corruption that almost blocked the LBS work [3]. The RFC v1
-> cover letter has the full motivation, benchmark baseline and
-> roadmap [4].
-> 
-> This initial version supports store, load, load_mut and erase. It has
-> been tested with the included KUnit tests and doctests on v7.4-rc2, and
-> has been in linux-next since next-20261102.
-> 
-> Outside of rust/kernel/rxarray.rs, this touches:
->  - MAINTAINERS: new XARRAY [RUST] entry, maintained by Daniel Gomez and
->    Matthew Wilcox, with Andreas Hindborg as reviewer.
->  - lib/Kconfig: new XARRAY_RUST option.
->  - rust/kernel/lib.rs: register the rxarray module.
-> The C XArray implementation is unchanged.
-> 
-> Link: https://rust-for-linux.com/rust-reference-drivers/ [1]
-> Link: https://lore.kernel.org/all/20261009212431.0-da.gomez@kernel.org/ [2]
-> Link: https://lore.kernel.org/all/A5A976CB-DB57-4513-A700-656580488AB6@flyingcircus.io/ [3]
-> Link: https://lore.kernel.org/all/20260923-rxarray-next-v1-0-92eedf185649@samsung.com/ [4]
-> 
-> Signed-off-by: Daniel Gomez <da.gomez@samsung.com>
-> 
-> ----------------------------------------------------------------
-> Daniel Gomez (1):
->       rust: rxarray: add rust xarray support
-> 
->  MAINTAINERS            |   12 +
->  lib/Kconfig            |   11 +
->  rust/kernel/lib.rs     |    2 +
->  rust/kernel/rxarray.rs | 1407 ++++++++++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 1432 insertions(+)
->  create mode 100644 rust/kernel/rxarray.rs
+> Hi all,
 
-Hi Miguel,
+Hi,
 
-Would you mind picking this up for the next merge window? It has been in
-next for over a month with just minor conflicts with other trees.
+> 
+> I would like to start a discussion on whether migration of movable
+> memory to CMA area support is useful for others or not.
+
+BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+unmovable memory?
+
+Or is this really only a CMA problem?
+
+-- 
+Cheers,
+
+David
 
