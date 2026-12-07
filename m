@@ -1,68 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AD952606A31C
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 21:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6FB64606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 21:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDHAM04A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9hHkcLa
 Received: by kanga.kvack.org (Postfix)
-	id 0D1C26B05C8; Mon,  7 Dec 2026 16:42:02 -0500 (EST)
+	id 3DE5E6B05C7; Mon,  7 Dec 2026 16:42:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0342E6B05CA; Mon,  7 Dec 2026 16:42:01 -0500 (EST)
+	id 38ED56B05C8; Mon,  7 Dec 2026 16:42:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E91D16B05C8; Mon,  7 Dec 2026 16:42:01 -0500 (EST)
+	id 2A5216B05C9; Mon,  7 Dec 2026 16:42:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 6C1CF6B05C8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:42:01 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id ED6DD160AB4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:42:00 +0000 (UTC)
-X-FDA: 85518510000.05.C7C9078
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 43886A000B
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 066996B05C7
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:42:00 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B70D780B09
 	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:41:59 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aDHAM04A;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+X-FDA: 85518509958.30.281ED09
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 1E816140006
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:41:57 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S9hHkcLa;
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796679719;
-	b=Ky9trx+EppmWSx9gYVtb80bnybCKN5uyKoCIDpBxKoKew65qY9O3OJDqyHz88WWr0QZTxV
-	k5dw2z/GfuRT9TF1FZ6+qMJr4Jj0YApksVxHi1Qufe56DI4WRqQbUTVcs1a+R7NUU4eGBn
-	nR9KVghrPA/yXwY6eMyh32ML7yhlV2U=
+	t=1796679718;
+	b=t5yNMFbbDTt5CuIFH/3HtKyZqlChyTEgLy+Fw1SZxrUqFT3g1ZUqPkMLb3uhrHQZqNnwOW
+	eAscVfOS5r0rrt/1wjnoHqfhvUwoHxQJGRbyzJtdGsEgQbzB9ddvre2Y9p0rBZ2QyJQNom
+	2ZFA5hqZiLCef8LFxShXaqATaMDR+80=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796679719;
+	s=arc-20220608; t=1796679718;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3ohnBWHYHjmND2K5/tyB1kqA3U5heQlFLA3M3cRBwlY=;
-	b=3XVwTa0GD+BpDQGC5T6NdNkSCeNGX7s6SWXeSjBCW8WwBVXb3EYDH9aOGXW8RkoRDF+EYN
-	M7PGBTBKPJ4XXiDbUSMkFcnfL07XdG8iQWmztM72AkTbRQW8OsEJq4we0GdZU4/NEXMuZQ
-	h/xK5zshTe+VPB/FjjYIavTDmajC/Mo=
+	bh=y4b/snfVdMGgRsJ7xzFTOXUoF4YdgVPR4eOShFAS9UA=;
+	b=SXDtEv164+8xVZzadAbsPwWEJKKy0GANqpiv3R4A2To3w11qQllcSV5MT8AgRIMKbHt7cY
+	2iWme9zlrA0u64mjTbtrMjZLt8TC34ZjFebtmURM9XVwA2UQ5XGj4+weGLcC2Ex1e4mCF1
+	6nkG8uDdCTFK6Ly8NCPo08xG53BTbb4=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aDHAM04A;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S9hHkcLa;
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 973A8441F0;
-	Mon,  7 Dec 2026 21:41:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A410E1F00936;
+	by sea.source.kernel.org (Postfix) with ESMTP id 4608240623;
 	Mon,  7 Dec 2026 21:41:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FE11F00936;
+	Mon,  7 Dec 2026 21:41:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679718;
-	bh=3ohnBWHYHjmND2K5/tyB1kqA3U5heQlFLA3M3cRBwlY=;
+	s=k20260515; t=1796679717;
+	bh=y4b/snfVdMGgRsJ7xzFTOXUoF4YdgVPR4eOShFAS9UA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aDHAM04A7LJBuk2IVVJW4w2XBijvhmFAwFdXjtQVGsXVnD72Iugic2CaqQy4L29N/
-	 mf0sk/5P8I6fQoPqBNzZ81mbWbiO/TPdfuTrF5xo0Iu+jCaufPddCUWtF+4g5evMZY
-	 TKcfDHmqO9HqZ6/FP9tAbxjCeWgJGKlh1MQut+OkVaFfGD16t6bzj0MV/Bmwbtl34O
-	 RSJEMriUCanD3MKvVDNG3Vkk/KN832rCZz02LJEMU2597pL+Q4tSZhR3j/UDqurrgg
-	 OtWurEqLUbqI0qYw+NSh7jj6H4iKJQB5fPWsv6WxBLUTryFt0+iUMCv7nSO1hOUgJi
-	 xaWchIn4Zi/Vw==
-Message-ID: <sashiko-outbox-255195@kernel.org>
+	b=S9hHkcLaXzRPSdibn/EjDlbn9e2RR0nb3yCslufkcpgGB3BW5yQCwSl5Vp+Lc8SSu
+	 Mr4T/QcJUDFJ/AkbmrM9a3MxSQ7a3Qyii0pHx2PsEB17VclNd9wAI9BvpzwvajxUxi
+	 NH4OEQts6xKI6N65O4adPNVmwkatLuqEf+6wAqfbCDz3WU9ZcZQahddBfuGWHFcqfx
+	 NSLBAVMxL/uQxPsNEVQW35Bhh/G/XtNtzaAObcm0AqnCUc+XvXp15iuOX5yuQXuNib
+	 IL4LAT9kcz413VoKpQv75gc/co2jsX5jQzbiAct/2/ejnKflODBDzlJ5E2vuseV9fj
+	 ot+XjtJoGWx4A==
+Message-ID: <sashiko-outbox-255194@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/3] memblock: add memblock_phys_alloc_hugetlb()
+Subject: Re: [RFC PATCH 1/3] mm/cma: honour memblock flags in multi-range
+ search
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Mike Rapoport" <rppt@kernel.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
@@ -73,24 +74,24 @@ Cc: "David Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.or
  Salvador" <osalvador@suse.de>, "Frank van der Linden" <fvdl@google.com>, "Tarun
  Sahu" <tarunsahu@google.com>, "Samiullah Khawaja" <skhawaja@google.com>, "Suseendran
  Bhaskaran" <suseendranb@google.com>, "Changyuan Lyu" <changyuanl@google.com>, kernel-team@meta.com
-In-Reply-To: <34cde057de08e05f40a6b0e52e859d33e35f4595.1796592593.git.chris@chrisdown.name>
+In-Reply-To: <d111263f759cdf0ecbe91347784ee3f862f798bd.1796592593.git.chris@chrisdown.name>
 References: <cover.1796592593.git.chris@chrisdown.name>
- <34cde057de08e05f40a6b0e52e859d33e35f4595.1796592593.git.chris@chrisdown.name>
+ <d111263f759cdf0ecbe91347784ee3f862f798bd.1796592593.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:41:57 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 43886A000B
+Date: Mon, 07 Dec 2026 21:41:55 +0000
 X-Rspam-User:
-X-Stat-Signature: uoc4jcncotm1o8ee837ynz8jw6kponc6
+X-Rspamd-Queue-Id: 1E816140006
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 8snuukh7g3h14ugz8qd19xpkg4nqhcki
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796679719-782769
-X-HE-Meta: U2FsdGVkX1/SA1VyUEHW5psO7mKQrIXHLcRFxwnQC6usSrRyjciLtumBOYw8ieC1SvJZQZf/SAmdIEmt3q7k0unkFaACQ7G3Anz0u5Nf9l3UzHRpNN+9UOyErk6yJB22gRLjHHmO/sV9cQQHet4B+6sTx7Kt3wchcqG+adsErCcHZihE1w/kkeZHoCoiryH4Gqz3KKSKJXvlG2lJNUX9Amspxzbrm6cOlbwqiPArR0UaX8+fp5M3gJdl16F8O3TX0puV8iVKJoQQa6fhHcp/ePH0QCayHE06ulmI3FTb52GwbtCKldxg5xX/h24MMSCO3ZOym/+TGuMAuGXxaDQtdChr1qAXxISnzPiwibSvTeW0OUFAyU5vMMKqBm3ZhRgMLtXqpmbT7sxakR1oIrZ3pFhkAz5At5pAu1hjRd+qiuSNCZ2uukes9MxC1vTV1uV+efxPgs7aN5qCIPRUzpPzh3Nndzy4cOyBU37VobYlyzZ4SjuRsL9yJFVz0UWfthCDbhmh2mJ5CgFYeGLLBlxIveSIvL9qW2Qr/oNuBUpgL8Xh4Sbx4iAy3QOxHaQPKLh54+piZLVAvYwWz04dnjjpZyaFf5e15zBI8DEJvVYsyqw8pkEkuzQvPB3Oo/JygdHMu8Ygz0wgjfAR2oLGIZpz/6KhtavRJpH84xc/0kL7VLIAalxX7ZmVaZGN5qfgNHazqmbO3I3y7g3YG7Fe0nTDAtMIEGCkToTs0VS4nCTRPKcQ7AUoF2io72M8kx2uGhQrP5CLhQyEA8md7AxOsSVcrZLFBc2Xal0uW2ipcam/WsRkTcuhbEwFqfMac3LT/gIIu+fJFBm5diHTjATzCz00Tv7JqDizd09rIoxM20f026B3l42ReEL2Kl5qQbqFZZs9aVc4oZnf6IF3g6cedgcxQqD8aSPzxlR5cAVDvXHGFPbeTqETVZ259VfyBXw/TB4vnHI+nRvXr8iPteA/tWw
- AVlB8Ey7
- y561EMHuqyl7JSsSNi7gSJvrWU3WofiZj6bWfE6G/Ec064AKToqWX2RCNy2ADkHcwOASkK1lfgws8MsRHE8YHyp6qVMOtMINN8iiJ0XOygFZWezpbV8QB4cuFqyEZ6lo14IFGnFq26f8cGshk/DskIWKmWz0BYTxUxmc8e8oGJATTsMN+ZgcJ3rCR2HY5sRk4VIiPscoiE/tZBZtae32sxegMHNXjZt6r9V3o7996bdtsAIu4SMPtj8Uu1XzQOYr8gODWR7qCo1c/NCH5+i7M/RrqPQBR+TugDhSubm1rycYyoo77Cd1/F/GY/YMgLf5CyD0eHPVy05wEHqpRsyrGgZtjaZYwX08XUGDpOXPqJNlKhC3AiXhoHS52RTb+JYs/YZLBWzWYvK9ZIOhDHWsnkrwMBoEVU+FxcDaokyRz+meb02aLg344PyTz7i73HTCEyAQFIbLMXBfo3gm2p+VLCXQdgooWswsyQ+FaK4LPrkDS1rao7BPEr9rOQgXsrKkGlSMj4AvmuH7sKa/e3w1DGq+iFssXvyMocCAu6UGD+w0EG9yDstf4qDpHnT5mG7iNK9FkMKR5G8ntFqwgtDaOAuOD2tyv23rpPExLTGx9v1ic2x2qD1Ja2bhoNmtwb7aw0TRrg9E+gHLel1iRwWAbR5Kqyrckqv3pekt5zeF1NhwOHqEzIs8D13ivxs1j68yrovwVRpkSfZw43HePGL7tCo9+qki3/GkPH+yKyCcggvLnPVKPXm1hyb67EFr9TNP+Z9i/S/5dxF/db2BZ9rJT6CazXKwybFl/ahMf9jLhITihJrypq+McOF7QMXS913Qw6DsE78Q5u7ZKLsdAOJOdvLE7+A==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1796679717-201576
+X-HE-Meta: U2FsdGVkX1/JBiJyT0ANY/2UbrTwJKejqjuwV0harpiopU0FNn49aXAfbAZj9NbJGdlfSOTXhJNcqBDiGsNBg28U19ZDmeUEHs8jlhprDKoiYRaQk8EspwAvJkaftrv4frsclLnDIWpRFxmZsvlEZA9kxBnT9rGjCOT9srT3Y8ncnHx+Un+fVadztjBJOMr6x9cjzZX6uRPp/UO1Kas75txfvt2VF4boQtbMJ2n6Yey3fByfY7A0JgGxURsStMQ9pU/ESSGDi0Gj/LoWdKoowUSfe2c3+ttVyVUGXfoZu35Wz+fY7L7YlOeD5fzuCY/9wyRRbmHL9P5P46Nm0ssJC9sFgjl5aiy4LbtPYm7nbp1oKG9IhP6L0j8PdufCKvzOGZoLj0MXhCHHcvi0u7lmA8rvAKw/XCNtVfH2WELeZkSujeSunWFHLotNKVNnxPBnh9CWCCE7hSR4VGpXJJq32TdRG3Rn8BiYfadhP+Rrz6D/bleKI4RbEPAXiX8Hfud3po3U1Oq33tMcDb6w6YW3pVDUd3MndmDT9V2p8N87FCKHc0/K/H83Repj/wDhbxUGaL3fiNQ1ETaam6tHveR03AgNPSU6YhwfWafKQFGDi07uilKRtuecnyHs7ZSJounijw1BYTEJt/CqjXkD5MQzkXKbbvquhCiOmViaUuPl2TVY801O1+t0FFH7ohy4t1nPkEtTfSqvxtctdS7Q5cUnU7PgGWndza3MnRLTbpqO8cmM1C0VXwYRW4lg8F+YGDesRG2Denov7xrq7OGtCVbHMnscDUJsEaJPLRrYx3lJDNmYTgAKxsY4nP01A01fRxfq7iJOBU1J0czCYR9SJJ6WcAgZnNuoozrUpy7CJL9ZEyBSHv4vb3Nk/FHqOBzmQ9s5xCl84H0/blipSyGu5YqbtD6Sm/MviH+WuQe1hZ0TTNs2GBlbPyfI7GiZJpZn6ZoeBr4Icttlf9cLokAgpGv
+ iRU9Vjik
+ kyIUpwjM41O4sVGTNt67YDSWTRDkMjTsGZ59m7T4AENdDY6LYRNXzk2kL5qOqJF5+mFqFn7Vuficb48z8mbfz9h3SSVEyLNzbkP4wVuP4ZbJ/W8orOueN1uDsBiHfGGmglVDfIP2Uo0cNacPSdS2bgfJr7ofEgrESwZHtxq7RU4jbkdCJQcP3ZFG4ko5oOeonxP9VtZ3ddY6fFJF9ZXEWg4e3DNCJ/yHpx3Gye0odbLdjdqeP7bbMOwsAYslOk4mLuATdyPu1dD73sp5PbDSzfX4wdMoRNfEgsZJ9bb5RgEEv6ESswlkmsMJ1Le25wicYmSw49hCPoBvUkXb4oe5MlUuNqOWn7J58BUNUiJGm9roswH52/q3ifu4yaztPOl5al0UccG75GlNqLx42ryRYluU3NOiER6dKwraE/HpQhLGE+uazr2lzCpkHv+Cg84XLO2nq4OKd+5H/i465wdz8YlVEF625gcrP1vmfCF4+NIb+kTtAYvLP1rCbA8mmfz57uDsK/NJ7eBGX++bXAN8LdfnAJ6iHTP8srXq8N5TwPX3wdT8SQxG0VelPotO1Wl/OkHQVgbHzxyCQWr2vbLyRRQkPJJ0cdYRT4jBcefZ0A/pPzUJmOvo0bLDg9RJl6NEo78A+carfFltFLK95wPl5YoAKbh6lLceZgQb/TN0gaWzGxpdyAQCc+MiFC9HT7fZGVJ30jwpiagOlUZM7nsLfWNAed0FJ6zm0xRyg9XXC3dtdTI3VgrOHKQ2eHCO4IjwDd2v7zLAi5LJVRpl1hgNXp39c+65oqKV3Yw+HBP3+o8lOsGzL7HTOgxiERZ2vkLML0hWH
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,79 +103,44 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] memblock: linear align-stepped KHO retry in
-  memblock_phys_alloc_hugetlb()
+- [High] mm/cma: missing author Signed-off-by trailer in commit message
 --
 
-commit 6996f8f3c17715435a63547c318a50c15c14d90d
-Author: Chris Down <chris@chrisdown.name>
+commit 6a5dee08a51370cbbc299a2e3375a657051a4ef8
+Author: Suseendran Bhaskaran <suseendranb@google.com>
 
-memblock: add memblock_phys_alloc_hugetlb()
+> mm/cma: honour memblock flags in multi-range search
+>
+> When single-range CMA allocation fails with -ENOMEM (for example, across
+> a memory hole) and falls back to cma_find_free_range(), the search
+> passes MEMBLOCK_NONE to for_each_free_mem_range() instead of
+> choose_memblock_flags(). On KHO boots, hugetlb_cma_reserve() runs in
+> mm_core_init_early() while kho_noprsrv_only is active and before
+> kho_memory_init() reserves preserved pages in memblock.reserved, so
+> ignoring choose_memblock_flags() can place multi-range CMA areas
+> directly over KHO preserved memory.
+>
+> To fix this, honour the active memblock allocation flags so KHO
+> preserved memory is skipped, excluding mirror-only filtering since
+> free-range iteration does not fall back to non-mirrored RAM.
+>
+> Found by code inspection.
+>
+> Fixes: d59f43b57480 ("memblock: add support for scratch memory")
+> [cdown: update changelog for pared down patch and reduce to flags]
+>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-This commit extracts the HugeTLB bootmem allocation logic into
-memblock_phys_alloc_hugetlb() with explicit alignment and address range
-parameters, and turns memblock_alloc_hugetlb() into a wrapper around it.
-It also changes the KHO bootmem overlap retry to step by align instead of
-size.
+[Severity: High]
+The commit is authored by Suseendran Bhaskaran, but the trailers omit the
+author's Signed-off-by.  Should this include:
 
-> diff --git a/mm/memblock.c b/mm/memblock.c
-> index d81f2074e16e5..06636d2a04831 100644
-> --- a/mm/memblock.c
-> +++ b/mm/memblock.c
+  Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
 
-[ ... ]
-
-> @@ -1782,37 +1791,63 @@ void * __init memblock_alloc_hugetlb(phys_addr_t =
-size, int nid, bool exact_nid)
-
-[ ... ]
-
->  found:
->  	/*
->  	 * HugeTLB pages can be preserved with KHO and no preserved memory can
-> -	 * be in bootmem. So retry if found address overlaps with bootmem.
-> +	 * be in bootmem. So retry if found address overlaps with bootmem. The
-> +	 * next candidate is @align away from this one.
->  	 *
->  	 * Bootmem areas are normally not very large, so this shouldn't take too
->  	 * many retries.
->  	 */
->  	if (kho_bootmem_overlap(addr, size)) {
->  		if (memblock_bottom_up())
-> -			start =3D addr + size;
-> +			start =3D addr + align;
->  		else
-> -			end =3D addr;
-> +			end =3D addr + size - align;
-> =20
->  		goto retry;
->  	}
-
-[Severity: Medium]
-Can stepping by align on a KHO bootmem overlap trigger thousands of
-memblock_find_in_range_node() rescans when size is much larger than align?
-
-A candidate [addr, addr + size) continues to overlap a bootmem region
-[bootmem_start, bootmem_end) until the entire window of length size slides
-past it.  In bottom-up mode, that takes up to ceil((size + bootmem_size) /
-align) retries even for a small bootmem region near the top of the window.
-
-For hugetlb_cma, cma_alloc_mem() searches bottom-up from SZ_4G with size
-covering the whole per-node CMA area (tens to hundreds of GiB) and align
-as small as 32 MiB on arm64 4K without PUD section support, which can
-result in over ten thousand full memblock rescans per node at boot.
-
-Since kho_bootmem_overlap() already finds bootmem_start and bootmem_end,
-returning them would let memblock_phys_alloc_hugetlb() jump straight to
-start =3D bootmem_end (or end =3D bootmem_start top-down, bailing out if
-bootmem_start <=3D max(start, PAGE_SIZE)), bounding retries to kho_bootmem_=
-cnt.
-
-Also, both the comment above and the commit message state that retries
-scale with the overlap or bootmem size divided by align, whereas they
-actually scale with (size + bootmem_size) / align.
+before Chris Down's Signed-off-by to satisfy the Developer's Certificate of
+Origin?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796592593.gi=
-t.chris@chrisdown.name?part=3D2
+t.chris@chrisdown.name?part=3D1
 
