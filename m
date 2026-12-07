@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 075F460A263F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 04:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B014760A383D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 04:41:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ot/AO43M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEHf+xNa
 Received: by kanga.kvack.org (Postfix)
-	id DABBE6B05B8; Sun,  6 Dec 2026 23:41:23 -0500 (EST)
+	id 0D9626B05B9; Sun,  6 Dec 2026 23:41:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CE7726B05B9; Sun,  6 Dec 2026 23:41:23 -0500 (EST)
+	id 063B06B05BA; Sun,  6 Dec 2026 23:41:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BAE206B05BA; Sun,  6 Dec 2026 23:41:23 -0500 (EST)
+	id E20216B05BB; Sun,  6 Dec 2026 23:41:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8436A6B05B8
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:41:23 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 10A9D1C4331
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:41:23 +0000 (UTC)
-X-FDA: 85515938046.06.CDD0BF4
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 49D792000D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:41:21 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Ot/AO43M";
-	spf=pass (imf13.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B15EF6B05B9
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:41:27 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id EEB4E1A0802
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:41:26 +0000 (UTC)
+X-FDA: 85515938172.09.B43444D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 6E3368000C
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:41:25 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fEHf+xNa;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796618481;
-	b=cbzFda6KmHGFfIaFfTDDtJ+rXro8WEkdC7k/qrgZPHDneeKHm7AQLZZqpIiLXK2HnMD7vb
-	mOEwKbusKFjIzUk2NPXYb4Qb6mzzc56RhfqPKNnE+eoVG7mfZ0AzsCyjWQ5alyKKo6sGNd
-	r1e7W/mPAmds17zKnfU5F4anjTZhTNQ=
+	t=1796618485;
+	b=ondBFT0Us1RFt95jsmimuNo5F9YnAktfoO5V3f+F8lBK1zVxRHw26dKlzYS3JH61cNftSa
+	zSUO9UU8jKZXTtIisNp8bVQ2Tddb2927VAAlh54k/DAlGWMSYez3Mgcj0JzT+OIJX59eyy
+	jVmmB4c5LOxnFy4irTQCs0c+1mjkEFI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796618481;
+	s=arc-20220608; t=1796618485;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OxUbMjyBdiA7NlXc4oJZ1ZkjmrwtdWq/HdWZG5LAEDo=;
-	b=HGh30x9VayK3YdD2fwe1SboVSAAw1NbuEvqfcLtSM3sxdvMOG2VCDBziPFZ2Mw+8UEiQlm
-	rhDTcqynsoxwTcQuxR5OVuf2JKGms8OTnWm07NbhE83HRR1x3R4Zu+HCR/UrNw3vfAJhND
-	zWLwsOdYYdUyOuznIFA0bEabUreeysI=
+	bh=fXwHtoDg6JPnl1G+4MU8Xkks1fyOUyc0TSdQ0dXvrCI=;
+	b=4+1cnap8wHWBKTgWxY0vXmsvkImrM/qcZsfCFZrbERtG2X1zDw3rNACqm1p3QLKaHuonRd
+	r6mEcy01bxTjIFaF+hIDdfDNEfSWqRdeygWiVWUeevwoEGbDLiyd/np6RtT5Y8jZVjGKDA
+	Cv+3VkG+VYgrFENhI0oNu+Aibhmx4ss=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Ot/AO43M";
-	spf=pass (imf13.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fEHf+xNa;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 9015D41806;
-	Mon,  7 Dec 2026 04:41:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BDBAE1F00A3F;
-	Mon,  7 Dec 2026 04:41:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id D54BE60D5B;
+	Mon,  7 Dec 2026 04:41:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C3B3A1F00A15;
+	Mon,  7 Dec 2026 04:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618480;
-	bh=OxUbMjyBdiA7NlXc4oJZ1ZkjmrwtdWq/HdWZG5LAEDo=;
+	s=k20260515; t=1796618484;
+	bh=fXwHtoDg6JPnl1G+4MU8Xkks1fyOUyc0TSdQ0dXvrCI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ot/AO43MOl0X2qyX/vm7+YgJ5BkBaYDjq6b0w91olhZ+uabi92j/hdS67RiQQ6vaR
-	 7lMO00sr5OlN+wstF3c5dmYGB6AvcLVYzsfYEATnQQzzcHyAUSUTUY43LR0DGMa/EO
-	 2tT8PDcAr9tOPKGncivEf7tAhTeXrzCcG0+zpQyeaZBY9GNFsGuNsVS0mqkFgKCB48
-	 MgpnDNFFXAN3ufm+cuioGGw+OdonpG7d20JeNfaZWxwBhqaSa6DEfYztrSqjJZE1VD
-	 J70QjjsbjKfngY2qwlzFNW0TPVF9e/ctz/yeUm834s7y1f+wkFzgHcd7DCSR7jiGwr
-	 VT6SDJ2bk3wUA==
+	b=fEHf+xNaXmUz38ODFOQExrxUqfGeFbenUrED8CwzE200cieBy6I5gQnrjJSgm/ud7
+	 oLKp8wYWt1oh0ZcTeDREucN1fFGQ/swyGElQIxfFFwrQ7mzJnbDLdKffBThp7kOAfg
+	 IPHxFKWP1szzeC4TXmQUk4STJpVBYvJhMw8YVfyiD9TKqpa5EzwJOUa0ITHmy9modA
+	 AHA/isw7jKIuuCvXU9+4AE9yvEtdplmL5LuHt9aVnPWx3JsSmsabM16C5Q91dWiyJT
+	 94nKBN49HsRLpNOdQLdN9peEYqr6zMOkVnluKqdXKnKcfmGnyRRrBh+YpEcEelQiIJ
+	 EWPlSWlyA5Fzg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 06/29] security: Pass flags to security_move_mount()
-Date: Mon,  7 Dec 2026 06:40:19 +0200
-Message-ID: <20261207044042.3902629-7-jarkko@kernel.org>
+Subject: [RFC PATCH v11 07/29] mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
+Date: Mon,  7 Dec 2026 06:40:20 +0200
+Message-ID: <20261207044042.3902629-8-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 49D792000D
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: se1hqs55hudq3fritjxcett8pkdbn5np
+X-Rspamd-Queue-Id: 6E3368000C
+X-Stat-Signature: y3zzfniroc1tyxjqj45osw9q3zym9hd7
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796618481-202432
-X-HE-Meta: U2FsdGVkX18pGnzyz5BMDt+ZQ2VHGAFf6jHeApbFr3KwtzkQsSp7uzl89qUkJaGNvDk9Sfj/gZs2pPnZBziLb/YrJsdFI6uj7jDAmAfVLvICCqJIRa3QTmhe9SZ3Z9rIqZajiQTzMVZBoQNx9JrntHplG8FCyFVjSvIoxKzo/0ZTq4C6bSBXDywPr2nF6ijB6JBcI+8gcnYTxtdQvkA8/ubZmf4SRs9r8y+r5mg387R/HIRAV1bNDusV//6RA+SAXiJ66rq3mAGfgDnDIbl4EnF/jl4DDgHLIBK2qeIXFSZBibWYXRAHpakzP8hJzRlNl+/qA+y44+pqCefMxsz2NruWEBNOptoLm1YB9diBDOB5PhXaVn3E4CViLMFCR3NTTQ7UCRcHaXWzaDcMEUfAClUPE5Kw0ul3FeB/1JcVAiu+S545BV0rjSeabJS6oSdl82UykNtAGZFtZUw5rkdlBaxX/6ugOc/9THTM+XevTBhssxfsGdnldLtWomB5FPfBFmSKWM+TmfMHBE3f1es5tO0p+/ycgnL4qgyYFkRMrq3z90UDoB/g8+vVMhDF5FJLgfGKn/PZ5u3eZkJjwVJQ7GeZD5Y400lBhnhuXS76tWTOnFKklE1fZKSNXNfsun5z2cNHD38j/lXd6/R8ajEkKDPzBx3+WWTuEL/Nmuz+7X8yS8b7CXSuaowbjlJwSMcs6Xp/w5ZCO8eHetC+EtQZQw2Dwv8VqVmzJcwpesgEHEdIyKxkHWKMjgm21j46hLWsfXrTAmKZ14Ak4gGzcpV1Wu6OYJ5SJ3+Ud+fvziRbYCd1jECQ+/Pt+yy9rgRX6wyR47my0R8bFw6fY7/A1lcYULMVlST3z0d0Uo02+ygOx76vz8NfC1361R3MpCBHmnl6Quv6oYR8/qB4jiJCf/5UcAKgPywIljq9vV6615dRQ9b3Wsue6pKCK8HyH4wqLW7rKu0j7+EyGbq44d7RUK8
- lrOY0nt+
- TNnvIxRZbQK5/a+DzCbNPMDmAbt79AlCaV0lmCZkDe0CwhYTc7q4zdyqrSyV77u+OqVvqGtEwziKJCixDcnFz+anXHmlOadaVC3kZv5+hidVv31onWRsAssaNjye2BeSwUGwgjkGfsScxRViS0beOThKetxQRdHB8MGRJjysfT5ucT4yyRK5/2E8O22sFLNgZrGDvwQWIdyZ15fwlGECq3RyAVkNITJSqLgG5kSgQpGAB43x97nqgXCMIsT6+rbriSgYoiujvz9q3crqQ4z+wIdAnCUOw6D2DnwlRaHih3EFX89g4yRDleYohilGeoEdVdOfCAyBctoUdjctLJ4PM+3AOCkm19ESJy9jNvE8G8CaDgaWpRMnFBqaXsSMb09U/4pMPiXz9jn1tm5qw9n4ty1uW3PrNFkE5LQKsTYu7X5GAScFVXWePAzm8hwoq0GDURyQ85k5MlTkhYk4gGMEPiACRTSH68tcAg7RGppk0bFi6YqNxDOhgLeYH3GKkET0Ofi9NuDlNrnMJMu0g8e+VxtIqlL13FrhvB8fS5zrf/kToQUc=
+X-HE-Tag: 1796618485-212030
+X-HE-Meta: U2FsdGVkX19tNedvHtV1TP9eqR/dDPW3X+8xk1xobHDcy6RDFlCTVhPaeDcSzFtOmSeTl8ok2aBLHUIbB66LhJwNJ1Hj1+IXvMBwuQYM8HUyF8i5XZfi8LZ6X5oEzmTaA7td5Ky6XJk6t+7uTNSTwdGJQt7sG2Z7kTqKAb17T2Jz22JCA5OTDYbyLOOOziZSRFVO91y2QPU1xD+Jdb5P3eDEdCu9pYkw+b6WZnoeksu2g3GD+T+xXS01310V4UFb2Fykpu4stnR/n6lgYi3a054hqrqbtgsqplVDXiyqzVC0UY1oJMx54qNf/2tUnp5/vNAgQHHxuqW/yvMjP0kbLCWyJzzeScN9mgUX19jCiA/m9zvGUNwRIphWLMt8FA2PT3SaybzrkHfHicHvOagPlaW9Xue0e1wqsTzAl4uHQdYiqZtFI4BLJTuTjMQJf8LXw8RBqdKJTBHJeAgKitFzTqyf/OkJCUNPssxbL7WVhbLfu3blxsH3KTzOt8nDW+95la5wZ1olV2NboxE+LhU0S/5wkyszPx5on4pIJeUeSP1O/k2XZuAEWCnm6I+3LDsmLM6U4X0CM7FpLnRIu3Dz3zbPtQfTKYYHSIpB55eD74AiyhhWm9c9Vyl43atPXcadNnjPXiCeKRA23WYlo3oqlcwQF2ux9KWoY1EjwIeBC000UkjDZlPjBF+gLFIC/nUS3VRkTMgfS22kB08DmokBdD8DgwFR51Rxt+jsur6taEpTk9K8zrkdIAmNTF6ylIcxVFbUdXB4Eh6Ihg5JmJYxjQA90ulRTmRujH26tKRjwU9CB8vUR7AgGOkiHFa20nrUz1qHHzcJpzx1pyOVsdGNEOA8Gcz/FWhz781AR4FZyCUa7Nqr6OE6xcjeSHQefjbc4G9lpjDlWES/S+aMjPabvrsCHsaqRWbMyKGlECIe8MK4CfivLrnOxlZ7biY9pP4PkTO1u7UOfkGF0tsb2fl
+ 0uF3dz1Y
+ GnoNyw9eKjgxKILnCD9Ja/cEyi3ZRB4glskReiEoVqLxFZoJafbSh+rQnWok6YrY3EtWtZ212V5VYh1DTTqwXilAMb8a0+8DHj73DO7pX1yD4QBixGVv6N/9E3ochlxtC2atkSfP7Y2EkoPr2KbFRLqtu1mXJP6KRjqp7Sr7R1j3DLNk1WGQeeDH8llunhBKDF1FXK0mvWF1kUE0J5AFDotmCneGvjVAveLTcS9fy6t/WC3xZtpA+aGxoeQfLNfLOlfBJ0LI4n7l7miZFf7sNkELyTSyqa8LycR7RJKunXAzUfBK7h7BIoS5HjOiFdVIwYrAYnBwF6ylAzaOz3E6W8TI0ggcN2aHDfkzdmKLA6n6ge9ChD9d4hHCTyYjZdXTtYO6vl09PSEf8LlYmEYI5E9BMuEBRrVJ6KKfykrYT/+Gluo2f7N5wEa3P3yCyjIixPUN7DcKBmdgqfjjZ6ALpotoUHJERINvGKcWbn+5voj1yVcTtG0qJmaTaSQVfdqzJ3cYk63WrtUAcT5umBaFQ6cEkSAh3ZU+EMEHB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,161 +167,214 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pass the MOVE_MOUNT_* flags from move_mount() to security_move_mount()
-and the move_mount LSM hook so security modules can distinguish mount
-operations that carry behavioral flags such as cloning versus moving.
+Unprivileged container managers cannot use open_tree(OPEN_TREE_CLONE) in
+the host mount namespace because it requires may_mount() against the
+caller's current mount namespace rather than the destination namespace.
+
+Add MOVE_MOUNT_CLONE for use with MOVE_MOUNT_T_MNTNS so move_mount() can
+recursively loopback-clone a path from the caller's mount namespace
+directly into the target mount namespace file descriptor. Authorize the
+operation against CAP_SYS_ADMIN in target_mnt_ns->user_ns, apply
+CL_SLAVE | CL_COPY_UNBINDABLE | CL_LOCK_SOURCE when crossing into a
+foreign user namespace, and lock cross-user-namespace cloned subtrees
+with MNT_LOCKED inside attach_recursive_mnt().
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/namespace.c                | 9 +++++----
- include/linux/lsm_hook_defs.h | 2 +-
- include/linux/security.h      | 6 ++++--
- security/apparmor/lsm.c       | 2 +-
- security/landlock/fs.c        | 3 ++-
- security/security.c           | 7 ++++---
- security/selinux/hooks.c      | 2 +-
- 7 files changed, 18 insertions(+), 13 deletions(-)
+ fs/namespace.c             | 100 ++++++++++++++++++++++++++++---------
+ include/uapi/linux/mount.h |   3 +-
+ 2 files changed, 79 insertions(+), 24 deletions(-)
 
 diff --git a/fs/namespace.c b/fs/namespace.c
-index 5c98b2c5c25a..ffc0f1cecfe7 100644
+index ffc0f1cecfe7..352579cc16ff 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -4781,12 +4781,13 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 
- static inline int vfs_move_mount(const struct path *from_path,
- 				 const struct path *to_path,
-+				 unsigned int flags,
- 				 enum mnt_tree_flags_t mflags,
- 				 struct mnt_namespace *target_mnt_ns)
- {
- 	int ret;
- 
--	ret = security_move_mount(from_path, to_path);
-+	ret = security_move_mount(from_path, to_path, flags);
- 	if (ret)
- 		return ret;
- 
-@@ -4913,8 +4914,8 @@ static int move_mount_mntns(int from_dfd, const char __user *from_pathname,
- 	if (ret)
- 		return ret;
- 
--	return vfs_move_mount(&from_path, &to_path, mflags | MNT_TREE_MNTNS,
--			      target_mnt_ns);
-+	return vfs_move_mount(&from_path, &to_path, flags,
-+			      mflags | MNT_TREE_MNTNS, target_mnt_ns);
- }
- 
- /*
-@@ -4984,7 +4985,7 @@ SYSCALL_DEFINE5(move_mount,
- 	if (ret)
- 		return ret;
- 
--	return vfs_move_mount(&from_path, &to_path, mflags, NULL);
-+	return vfs_move_mount(&from_path, &to_path, flags, mflags, NULL);
- }
- 
- /*
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 87d9d06710cb..005a350681c3 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -80,7 +80,7 @@ LSM_HOOK(int, 0, sb_clone_mnt_opts, const struct super_block *oldsb,
- 	 struct super_block *newsb, unsigned long kern_flags,
- 	 unsigned long *set_kern_flags)
- LSM_HOOK(int, 0, move_mount, const struct path *from_path,
--	 const struct path *to_path)
-+	 const struct path *to_path, unsigned int flags)
- LSM_HOOK(int, -EOPNOTSUPP, dentry_init_security, struct dentry *dentry,
- 	 int mode, const struct qstr *name, const char **xattr_name,
- 	 struct lsm_context *cp)
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 40831fab5470..9c8f8da83251 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -387,7 +387,8 @@ int security_sb_clone_mnt_opts(const struct super_block *oldsb,
- 				struct super_block *newsb,
- 				unsigned long kern_flags,
- 				unsigned long *set_kern_flags);
--int security_move_mount(const struct path *from_path, const struct path *to_path);
-+int security_move_mount(const struct path *from_path,
-+			const struct path *to_path, unsigned int flags);
- int security_dentry_init_security(struct dentry *dentry, int mode,
- 				  const struct qstr *name,
- 				  const char **xattr_name,
-@@ -858,7 +859,8 @@ static inline int security_sb_clone_mnt_opts(const struct super_block *oldsb,
- }
- 
- static inline int security_move_mount(const struct path *from_path,
--				      const struct path *to_path)
-+				      const struct path *to_path,
-+				      unsigned int flags)
- {
- 	return 0;
- }
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index eaebc3c60c5a..aefa71bc1cd2 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -742,7 +742,7 @@ static int apparmor_sb_mount(const char *dev_name, const struct path *path,
- }
- 
- static int apparmor_move_mount(const struct path *from_path,
--			       const struct path *to_path)
-+			       const struct path *to_path, unsigned int flags)
- {
- 	struct aa_label *label;
- 	int error = 0;
-diff --git a/security/landlock/fs.c b/security/landlock/fs.c
-index 2ab67bcad198..32d882a79001 100644
---- a/security/landlock/fs.c
-+++ b/security/landlock/fs.c
-@@ -1547,7 +1547,8 @@ static int hook_sb_mount(const char *const dev_name,
- }
- 
- static int hook_move_mount(const struct path *const from_path,
--			   const struct path *const to_path)
-+			   const struct path *const to_path,
-+			   unsigned int flags)
- {
- 	size_t handle_layer;
- 	const struct landlock_cred_security *const subject =
-diff --git a/security/security.c b/security/security.c
-index c50f833d55a6..c93c94103d2e 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -1185,15 +1185,16 @@ EXPORT_SYMBOL(security_sb_clone_mnt_opts);
-  * security_move_mount() - Check permissions for moving a mount
-  * @from_path: source mount point
-  * @to_path: destination mount point
-+ * @flags: MOVE_MOUNT_* flags
-  *
-- * Check permission before a mount is moved.
-+ * Check permission before a mount is moved or cloned.
-  *
-  * Return: Returns 0 if permission is granted.
-  */
- int security_move_mount(const struct path *from_path,
--			const struct path *to_path)
-+			const struct path *to_path, unsigned int flags)
- {
--	return call_int_hook(move_mount, from_path, to_path);
-+	return call_int_hook(move_mount, from_path, to_path, flags);
- }
+@@ -2577,6 +2577,7 @@ enum mnt_tree_flags_t {
+ 	MNT_TREE_PROPAGATION = BIT(1),
+ 	MNT_TREE_MNTNS = BIT(2),
+ 	MNT_TREE_MNTNS_INIT = BIT(3),
++	MNT_TREE_CLONE = BIT(4),
+ };
  
  /**
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 5f6a81868341..efa003d0e142 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -2835,7 +2835,7 @@ static int selinux_mount(const char *dev_name,
+@@ -3809,31 +3810,28 @@ static int do_move_mount(const struct path *old_path,
+ {
+ 	struct mount *old = real_mount(old_path->mnt);
+ 	struct user_namespace *src_user_ns = NULL;
++	struct mount *cloned = NULL;
+ 	struct mnt_namespace *dest_mnt_ns;
+ 	int err;
+ 	bool beneath = flags & MNT_TREE_BENEATH;
+ 
+-	if (!path_mounted(old_path))
++	if (!(flags & MNT_TREE_CLONE) && !path_mounted(old_path))
+ 		return -EINVAL;
+ 
+ 	if (d_is_dir(new_path->dentry) != d_is_dir(old_path->dentry))
+ 		return -EINVAL;
+ 
++	if ((flags & MNT_TREE_CLONE) &&
++	    mnt_ns_loop_target(old_path->dentry, target_mnt_ns))
++		return -EINVAL;
++
+ 	LOCK_MOUNT_MAYBE_BENEATH(mp, new_path, beneath);
+ 	if (IS_ERR(mp.parent))
+ 		return PTR_ERR(mp.parent);
+ 
+ 	if (flags & MNT_TREE_MNTNS) {
+-		u64 seq;
+-
+-		if (!anon_ns_root(old) || old->mnt_ns == mp.parent->mnt_ns ||
+-		    mp.parent->mnt_ns != target_mnt_ns)
+-			return -EINVAL;
+-		seq = old->mnt_ns->seq_origin;
+-		if (seq && seq != target_mnt_ns->ns.ns_id &&
+-		    seq != current->nsproxy->mnt_ns->ns.ns_id)
++		if (mp.parent->mnt_ns != target_mnt_ns)
+ 			return -EINVAL;
+-		src_user_ns = old->mnt_ns->user_ns;
+ 		if (flags & MNT_TREE_MNTNS_INIT) {
+ 			if (mp.parent != target_mnt_ns->root)
+ 				return -EBUSY;
+@@ -3846,6 +3844,38 @@ static int do_move_mount(const struct path *old_path,
+ 			if (m == target_mnt_ns->root)
+ 				return beneath ? -EINVAL : -EBUSY;
+ 		}
++		if (flags & MNT_TREE_CLONE) {
++			unsigned int copy_flags;
++
++			if (!check_mnt(old) || old->mnt_ns == target_mnt_ns ||
++			    (old->mnt.mnt_sb->s_flags & SB_NOUSER))
++				return -EINVAL;
++			src_user_ns = old->mnt_ns->user_ns;
++			if (!in_userns(target_mnt_ns->user_ns, src_user_ns))
++				copy_flags = CL_SLAVE | CL_COPY_UNBINDABLE |
++					     CL_LOCK_SOURCE;
++			else
++				copy_flags = CL_COPY_MNT_NS_FILE;
++			cloned = __do_loopback(old_path, true, copy_flags);
++			if (IS_ERR(cloned))
++				return PTR_ERR(cloned);
++			old = cloned;
++			if (d_is_symlink(old->mnt.mnt_root)) {
++				err = -EINVAL;
++				goto out_cloned;
++			}
++		} else {
++			u64 seq;
++
++			if (!anon_ns_root(old) ||
++			    old->mnt_ns == mp.parent->mnt_ns)
++				return -EINVAL;
++			seq = old->mnt_ns->seq_origin;
++			if (seq && seq != target_mnt_ns->ns.ns_id &&
++			    seq != current->nsproxy->mnt_ns->ns.ns_id)
++				return -EINVAL;
++			src_user_ns = old->mnt_ns->user_ns;
++		}
+ 	} else if (check_mnt(old)) {
+ 		/* if the source is in our namespace... */
+ 		/* ... it should be detachable from parent */
+@@ -3885,23 +3915,36 @@ static int do_move_mount(const struct path *old_path,
+ 			over = mp.parent->overmount;
+ 		err = can_move_mount_beneath(old, over, &mp);
+ 		if (err)
+-			return err;
++			goto out_cloned;
+ 	}
+ 
+ 	/*
+ 	 * Don't move a mount tree containing unbindable mounts to a destination
+ 	 * mount which is shared.
+ 	 */
+-	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
+-		return -EINVAL;
++	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old)) {
++		err = -EINVAL;
++		goto out_cloned;
++	}
+ 	dest_mnt_ns = is_anon_ns(mp.parent->mnt_ns) ?
+ 		      current->nsproxy->mnt_ns : mp.parent->mnt_ns;
+-	if (!check_for_nsfs_mounts(old, dest_mnt_ns))
+-		return -ELOOP;
+-	if (mount_is_ancestor(old, mp.parent))
+-		return -ELOOP;
++	if (!check_for_nsfs_mounts(old, dest_mnt_ns)) {
++		err = -ELOOP;
++		goto out_cloned;
++	}
++	if (mount_is_ancestor(old, mp.parent)) {
++		err = -ELOOP;
++		goto out_cloned;
++	}
+ 
+-	return attach_recursive_mnt(old, &mp, src_user_ns);
++	err = attach_recursive_mnt(old, &mp, src_user_ns);
++out_cloned:
++	if (err && cloned) {
++		lock_mount_hash();
++		umount_tree(cloned, UMOUNT_SYNC);
++		unlock_mount_hash();
++	}
++	return err;
  }
  
- static int selinux_move_mount(const struct path *from_path,
--			      const struct path *to_path)
-+			      const struct path *to_path, unsigned int flags)
- {
- 	const struct cred *cred = current_cred();
+ static int do_move_mount_old(const struct path *path, const char *old_name)
+@@ -4834,11 +4877,17 @@ static int lookup_move_mount_from(int from_dfd,
+  * @flags: MOVE_MOUNT_* flags
+  * @mflags: mount tree flags for the attach
+  *
+- * Attach a detached anonymous mount tree to the mount namespace referred to
+- * by @to_dfd. If @to_pathname is "/", the tree becomes the initial root mount
+- * on top of the nullfs root of an empty mount namespace, which can happen only
+- * once. Otherwise @to_pathname must be relative and is resolved beneath the
+- * live root of the target mount namespace.
++ * Attach a mount tree to the mount namespace referred to by @to_dfd. If
++ * @to_pathname is "/", the tree becomes the initial root mount on top of the
++ * nullfs root of an empty mount namespace, which can happen only once.
++ * Otherwise @to_pathname must be relative and is resolved beneath the live
++ * root of the target mount namespace.
++ *
++ * Without MOVE_MOUNT_CLONE, the source must be a detached anonymous mount
++ * tree. If it has an origin mount namespace, the origin must be either the
++ * target or the caller's current mount namespace. With MOVE_MOUNT_CLONE,
++ * the source is recursively cloned from the caller's mount namespace,
++ * without requiring OPEN_TREE_CLONE or may_mount() there.
+  *
+  * The caller must have CAP_SYS_ADMIN in the user namespace owning the target
+  * mount namespace. Source trees crossing user namespace boundaries are locked
+@@ -4943,12 +4992,17 @@ SYSCALL_DEFINE5(move_mount,
+ 	if (flags & ~MOVE_MOUNT__MASK)
+ 		return -EINVAL;
  
++	if ((flags & MOVE_MOUNT_CLONE) && !(flags & MOVE_MOUNT_T_MNTNS))
++		return -EINVAL;
++
+ 	if ((flags & (MOVE_MOUNT_BENEATH | MOVE_MOUNT_SET_GROUP)) ==
+ 	    (MOVE_MOUNT_BENEATH | MOVE_MOUNT_SET_GROUP))
+ 		return -EINVAL;
+ 
+ 	if (flags & MOVE_MOUNT_SET_GROUP)	mflags |= MNT_TREE_PROPAGATION;
+ 	if (flags & MOVE_MOUNT_BENEATH)		mflags |= MNT_TREE_BENEATH;
++	if (flags & MOVE_MOUNT_CLONE)
++		mflags |= MNT_TREE_CLONE;
+ 
+ 	if (unlikely(flags & MOVE_MOUNT_T_MNTNS)) {
+ 		if (flags & (MOVE_MOUNT_T_EMPTY_PATH | MOVE_MOUNT_SET_GROUP))
+diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
+index 7d413418426a..cb4f7175db02 100644
+--- a/include/uapi/linux/mount.h
++++ b/include/uapi/linux/mount.h
+@@ -78,7 +78,8 @@
+ #define MOVE_MOUNT_T_MNTNS		0x00000080 /* Resolve to_dfd as mntns fd */
+ #define MOVE_MOUNT_SET_GROUP		0x00000100 /* Set sharing group instead */
+ #define MOVE_MOUNT_BENEATH		0x00000200 /* Mount beneath top mount */
+-#define MOVE_MOUNT__MASK		0x000003f7
++#define MOVE_MOUNT_CLONE		0x00000400 /* Recursively clone from path */
++#define MOVE_MOUNT__MASK		0x000007f7
+ 
+ /*
+  * fsopen() flags.
 -- 
 2.47.3
 
