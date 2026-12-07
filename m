@@ -1,79 +1,76 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5602606A322
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:42:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACB61606A322
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:42:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku6Zt2yT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnjFSOI5
 Received: by kanga.kvack.org (Postfix)
-	id C88B96B05B8; Mon,  7 Dec 2026 09:42:12 -0500 (EST)
+	id AB4166B05BA; Mon,  7 Dec 2026 09:42:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C5FE66B05B9; Mon,  7 Dec 2026 09:42:12 -0500 (EST)
+	id A8B1F6B05BB; Mon,  7 Dec 2026 09:42:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B4F236B05BA; Mon,  7 Dec 2026 09:42:12 -0500 (EST)
+	id 954356B05BC; Mon,  7 Dec 2026 09:42:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 843916B05B8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:42:12 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 10FC71609D0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:12 +0000 (UTC)
-X-FDA: 85517452104.08.B7F0E6C
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 67A5F6B05BA
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:42:18 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id E5AF240943
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:17 +0000 (UTC)
+X-FDA: 85517452314.06.004BCB8
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 3B9C64000F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:10 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ku6Zt2yT;
+	by imf28.hostedemail.com (Postfix) with ESMTP id 17713C000B
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:15 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QnjFSOI5;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796654530;
-	b=IAKEERtQJJ6N9rycZlngHKAH8awXNqwS3fy2Pd/gJfb+DoMGow5FrnFMzrjRPJnPqzxpYS
-	tZGgSYTaXqCHQdr9GoIdGSPul5dSMNzfLSvKlNLd0Q3JWpse0/+b1puTh+2j0nLaEPorFh
-	VqrlAUBYvJKoFqKDstitSOw9ZghvkdY=
+	t=1796654536;
+	b=8kL5sYRizqglnO4e+Gqdckoz2X0Vx4wHYsac1GnhTIVki2IuDwYdtrsrgPURw2nxjnEfX7
+	n71zi/2u7ayjCCUMbnLRLfgpNdznudsAYR0tGBPwJX4GLhWDjvtkAy0bFER15kW9Dd9KGE
+	fCuptsFEfKYx/wyMdFUSDn8EBXMFw/8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796654530;
+	s=arc-20220608; t=1796654536;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=hVUD0xb2bjwJrbIwNCHJfzIcHXPlwba40MtwzvIWCE8=;
-	b=AXYqtqZ29I164BsBBaKwCEnEAOc9GPxXhxB9eKz600co26/ajKWg14ZadINhmmzXiwseFc
-	sVRzxJSPU1U8CYzJpEvOtGIeCi5HDnu9Y3lj3nUbAgIXEQWNyI0PhmLoQtzh0FEzR0uR/M
-	WRT9bRI88O7n0idqJd9oQk4XKlilQNI=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Yfc0GvpBSvdnRc+2Q4fOB0STJ02MSJKVJ00BjgNHKdg=;
+	b=vYH0AV4qf95Nl96VNitTH8aOtxILA7haNEApMCE1fTJSm8lcVc4z5pvQ8eM4jSgGashwzR
+	pVWjotPHi0o+hjleA5GGFs8Qfgp4w7MZjVbUx6SlJ65v/Iu7oXq9+v34XT8c4apDxqHM4S
+	idw9tWjBxKEwoUG7/+roU/Sn0+oVQs4=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ku6Zt2yT;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QnjFSOI5;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 69E4A44793;
+	by sea.source.kernel.org (Postfix) with ESMTP id 6EAAB45374;
+	Mon,  7 Dec 2026 14:42:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E887F1F00A15;
 	Mon,  7 Dec 2026 14:42:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00D711F00A13;
-	Mon,  7 Dec 2026 14:42:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654529;
-	bh=hVUD0xb2bjwJrbIwNCHJfzIcHXPlwba40MtwzvIWCE8=;
-	h=From:Subject:Date:To:Cc;
-	b=Ku6Zt2yTdj7pxGJMuOQnokKPjHCiBhr5ugPkXbdYRfwTjebBydaaw34WCz/25xgja
-	 08G9qLMTZ6LEFroJ7B6JyTt83UyZPBO0fDk4r3noGtLi+jalRj+MORbkYoXWjFsMgu
-	 zbvQFRfhu8STnEdKupUrpCs4Be9Jnp+kYxtnJVNZHWvB4X/yIbfmujT01vUW+aT2Y9
-	 DqN+E4zapCa//n1ei/j7dE9HeZ3kpn1Aetk7zgjCQFH66X0/XoOpRtPL6+SJeC8MVp
-	 46f6lFgkoWdWQhTXOrKGOpEjnj3zLmsKqgpYvb8Y2eBvkdGdiXyft9mgqn+ASiBiNT
-	 nNx4+LZeqHEoA==
+	s=k20260515; t=1796654535;
+	bh=Yfc0GvpBSvdnRc+2Q4fOB0STJ02MSJKVJ00BjgNHKdg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=QnjFSOI5MfByLipVasDy+gmbOxae/KPT0ldqGMYwhZKrRVzCVLCkDwg+B31evwrbn
+	 fAgZy4oa8LjwgMdRAADQUHwNS6cXWg2AKwRSXKo/rw183X8cG7wGYb+ws/yZcipflu
+	 mlJUrrygkWjAg644gT1+h8U9CK56bWm5a7GXIQn+clX9+7MIz86Bm8KfCkRHeQbSnG
+	 o1PEX7CqK/D136r9O0IGYACfWM/IxpFxJrFzmCDaANy+7L+Z6QRmJEN1LxTEVw5Xxl
+	 gPSNufte/mIWAHtZJJTGa8R9ixbQwrATQeDOvL9i5BdiVfbzjYEVW/2A7HyKnsBAKu
+	 4wER1YQheHzuA==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Subject: [PATCH v7 00/10] rust: xarray: add entry API with preloading
-Date: Mon, 07 Dec 2026 15:40:53 +0100
-Message-Id: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
+Date: Mon, 07 Dec 2026 15:40:55 +0100
+Subject: [PATCH v7 02/10] rust: xarray: add `XArrayState`
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHbFFmsC/33Q3UrEMBAF4FdZcm1k8jdJvPI9xIvYTHaD0kqyl
- C1L3910QVdp8PIMzHeGubJKJVNlT4crKzTnmqexBftwYMMpjEfiObbMJEgjJCh+CaWEhdN4Lgu
- vNEYOIBUksFoTsrb3WSjly818eW35lOt5KsutYhbb9D9tFhy4J5NSNKSGBM/vVEb6eJzKkW3cL
- L8JBAnYI+RGiEELtCpFtSfUb8L3CNWIZK0d0Ly5QHJH6DuBoHuE3q5Ak1qHsx5oR5g74UH2CNO
- IKFyIgTRYcDsCfwjR/tkjsBEioY9WOZPs31+s6/oFSHt1OQICAAA=
-X-Change-ID: 20251203-xarray-entry-send-00230f0744e6
+Message-Id: <20261207-xarray-entry-send-v7-2-a49dd24aa827@kernel.org>
+References: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
+In-Reply-To: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
 To: Tamir Duberstein <tamird@kernel.org>, 
  Andreas Hindborg <a.hindborg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
  Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
@@ -91,39 +88,37 @@ To: Tamir Duberstein <tamird@kernel.org>,
  Roman Gushchin <roman.gushchin@linux.dev>, 
  Uladzislau Rezki <urezki@gmail.com>
 Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- Philipp Stanner <phasta@kernel.org>, Sashiko <sashiko-bot@kernel.org>, 
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Lorenzo Stoakes <ljs@kernel.org>
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9663; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=FbzYXZIQXGSTm84cm3qKm6cfpV55OUdkArjrwbUt2s0=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrFsWLNVz9oPTtND+LjXdka8rZXpMvQxzvMsxyb
- Nnq7b6y2i+JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxbFiwAKCRD6UCkIqsW9
- 0HjuEACmleWstlFofN6DCGBu1F3qt3CDeYzev0uLR4JH0dz1i8a5tBvrBcNOjcG32RCdOBV4YLh
- BNco7vfIqsfRhBjD79/ttnLIqvjKZ4L1ZkBdOlgZaYcRk7A/yVojTM15bkKAcF51S6tS1Ejfy36
- 4o7oeR8GlCo8VsuUQiaBzDP1PMRCzc9mdSvR30Gmp/xXeUnmwDICIb54GrJ2brsDbwZ8/Cihlrl
- b816rMgs/L1d8JPv8U3/6A8UJEJ2WHcTUn9I1Me12K+ywQBbA42Sn4J6Yem4pKyI0OGs8dobl5U
- Ra2MMRKD3ypo5ozChGEzHfbeeC+r7ndrQXVmPdOmZQ14VMLmGOZu0Yt2vd8inL2i4C9Bwh9zqVu
- rRP+7mJ0LiBLukcLEP0+OchAzo53OS2w7c0C0dnd+JM0+fwbTOhsskGGJRpCOMAgFhqNxnt4cMN
- VWg63+0TG2pWaIqIlVc8JlqDXnkbMJclbCjrKuBvD74eZyZYITkrE3kYasyHfyCqW7Ti43awm/9
- /zQlYERGLzJ+zOZw1JARt941vDZaU4TglYKfPlG6ZP00EBs/Hk3KECAd6rLs6r4nMJh4wMCx0AT
- I6j/ZpNsEb/76u7hyUURvq1uJbMPvmZVvPLI485JVrC3iQhCae/TXIoYYSud24Oc9nYi1wSm13O
- MT7MUkovPMhvWdw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6530; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=hj4OAUx4cXjI6P3ZbWPc+c/JcJlwYK4UedEmQjrL/Fw=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrFsWpgBYZ8RneUvR4WatGDKADxthr8XMOuzLUA
+ /GoK8KaM++JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxbFqQAKCRD6UCkIqsW9
+ 0MrPEACF402mfp19xBSmsjmoCM0ISocQhXuxTjSUpIKuf32V6s1Zgyo4YDDptIr6E3bcvwBHKi9
+ U7ArcomLf0kNQI7AjPG2Y/e6lAAViQWA+JmDOC2p7VQjhjy3ozgoXVNZGuGY41Il7gG/eXCHDr0
+ cBlXeGUbu7osfKsQa0MyYMy+PFJ3oXBICT1X/iGoFe3paGz1AlR55FsWBD5MOUmc5nQwVSO6mTt
+ vuvK3TCn+sW6fhHeI5FAKDYAR1/j0NnYIzvnzMDj89urlIKtOCHO+lJ3PuK/zDEOSUquAOxFZVo
+ lf1RyS32iQXXeRFS6IxdkIySCqaxR7j9BYDjxFmwzkBlC2JtgTurXWvf82KxGjW3hi3FTsky37U
+ 8/e+NBJg5qzjUuP/l93NcZMluQY0xs/BbjhqEau6JukFszLBHis892OxrN4R9smxHcP0SojGSZa
+ T85pXAEx3+XCRVMi0i9ml+HgoMcm6SE+2axw0eV+Ck9F5hbiMlnntFsUw+A5DUdIgOLdRs2TIld
+ GwqDwERYRVwSK+hM0tjiLZIbaZsZ0WLx5hT4oIRMnp2T0XlE41rA5bhaFjnvw/QBayR67+SqpYl
+ 8510c8dG4FRlgCQNEaImQ6OqDW090EMH38aj4sZwKjOHyjDX9tPihRqBgRNDLiMRdpjrBohqYjl
+ FeVTFEqgADoZszQ==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
-X-Stat-Signature: 5ur33ytfc3wc13b7gusbz8mpbio3obr9
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: nnfxhpm49npd57kexwpxwqe1185xeq8o
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3B9C64000F
+X-Rspamd-Queue-Id: 17713C000B
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1796654530-612759
-X-HE-Meta: U2FsdGVkX18bssppaGMpr2b6rXdKTffseFpSXHUbv8qjbWykDY6jqRj3SaGVZjG0ozUpSkIAyIaKR5LG5RVf6AZO8b6JV5dIBoVcFtAAwgrAyr6Oy3IgQaESYVbu2zxCURX77/7ErEJJ2F+jgWMTeYz7dcvLZDxz7luuT6L0qP4cDZSSWEzTLiDmqpRIcqbET+AcAFKOFA52IouAoBjV3wU64pQUnRJQc8v5EbNJn51sWf3XKDbuKev9EWTunN7OTt+sz9TcBFgfSISroco494l6Tle46Rv5XQB02xqPQIZeUokxGQu97/4w3kLMJae53eQUQEMo+NEnktGCSVw73ND5faaNluDrCW/iMcqAtd1oQ7TZeRQXCOiR+4lnhLX2KiX5OV/Q60g5QHd64K9+wKXAuYE1HD0CP/LpcCtulfO6Nw4nWfRcex5tq4rzrYYv1KFL4e9iKUzW1uy+/4vQeqSxbJ06SUKp6K4OBgsD14+H0E3GuG6zQ9M7mWnN9ga/tp1JUSZBnoWh4Zw6jUi/Bzdr2v6M/rKQ5IvD3t+z+Rk2dck2Ad0Mm74gq2whbSXzewnpz9ljldTvZhzPSiQQZT967O/7yb9BqVaAouoZdjhX20byX7vRZ0EPpW3fqP7G3YdGFo5sQnReiNnfODMjsDSgMuQzCL45EhNeV5iKFKDzBcdROcuHbkC1F+4vvgUalQrSl3v6p0yhmfAxG6Ew1jWMbK3rsIe2M6oJ/1bCPbBAAzrAVG+GXfC9TtHlK2YaAZ2Ej9JQskAZGuFXH4SX3fi8wnip1G+9Qv4MOXUKO1C4NaZx5daws2gUjALg3/zfS1NtVw6wQ+OvVHV93D7m9S7bKl6KDtuXIryFRCR82ScqxWv8YbeBRrW0cMnKlGGw+YhIrYhEPD6VLq9EtPj2c4ZFHvG88YrYg7FsDiryCARhhbjNQ0dU9JitULH/sflcNwuJfHfNTwbOfUv05Rs
- /Yeoxqze
- rRnRCuxDh+sytC6+wNR0nJYZ9IykzOtAr2KJcL5tw4q7V9IcyqbIAqHDDOpewj3G4Wi3unwaaQkDhyr8ZgMcdon8TBsA8nspy5FnzXr1yWs7AAQiQoNttaoMQnViprvisufKB2TC+gucTKP1sV6WYZ6XguyOwMDJD4JrGV9D0/AEp3Qtb+wv3AJrqALzPfQM/WePz0jkBF/UvegziIQcKSKY2D5LNza8kgg899fHQYQ34fx1pd2YWJeb5fCJsFqKB4GxLT0t5VBouSzRzveC6Zm4VSV95KnfRjUGmZNwsAfgW024hh054w0e34ldgcjmi0i5iz67xCS180pQj3R+BrGKRdWeBduWqBTbnGi4mcXaSpTsU4cCwv0MxPdn/mx0LcCe/hVoT/xpndV7bAW8f00KmoLI75tW4T2WN6YDffa+zxB9/Micu2mVuGdYufW1nNyfhjPkBtHoghUYNfGNobHaxca5hScR4g790pV7CDzxXY12MZgyhTLWFLaD+1KG60wEjINgrbtcyc2ngQfY7+WVIw7ubZCAHbsHH6tiLY2bNWVY0jpKt1hrojg==
+X-HE-Tag: 1796654535-771880
+X-HE-Meta: U2FsdGVkX1+NdenMjndpcVbR6pgxpPs53i7SU88sCsU8XS2QAPsQVJJu5Zqt37pNZqaLggs/0fxtv4Xkiz42E77LP5u6/pCoW6Tj7BtMlKRykb3GSSaUQfBjgLu1aFnrIYrUVAtVLwjCEiAEtCkDwvzmKAJGYzu16NSfAixKBIs6238J2EV+hJHgiL8MY0kTJhtrWrLr8mydFLEL9n1guRM8zoZ7KWt7Dws7CFzk8y+qmVN0b7iSdYGy5hvuAjU7nu8mRqPMe6xSGOwo/PuxFu7sDv9BgDR90+0p/Fs80D2c1004FUcKQWS09ridwctmQIqcwDgoINCsSFUofRALbCtJz/gpN1TKEoHH8Ah4extZC7/uMrzmBXbKUwcl2bi8ZDwCYeYBVrDmNfuF2/YVMJ3nxVbzH6nPPrULZOddxW3DFhtv7M0237+fBaGZ6guBc7kdHkhgqc9isLYrPqO/21Z0INkCAQFEEqdN6wGVBEiBLo30AKTE3hEeIXWdFuj4gSzUxHS6/8SFPnvajE8tKW7FsWs6Sb+vtrtUsXY5XqJIAncz0KNgLS8VOIwPh8C30ezY3h1mbbl0SCdLXYI5cioLLeNkf3cHQ+Bw2kBIHg75WSx2xscLodcmgDlQ1I0E7ICQh2rD4yxkHvSqCvC5AHhZmRhRLfzWowx90iAuSd7ow1SeALb8Q00qL98pMIjY7VKu5zKfB/8snaAw6yGYeYk4ZvpCPSGH2ZvqcEhJJLkDazHhrlfxOvlyxDDr7biCnLmCKRqTt8EuhrjY+ON49hZicfFc0IkV0q5ggmP1BmUIHgXzeaQSmZJcyrJWNe+6kkrOYnf3QHKbntkW1jI7kkNcP34qOPV+Do8ixGjeij9JEghmLbXd1eEkEes1JCyorXByueUE29fMkoqmdNafsbMfmbEOhgSp4MOt7DL9Q1yvECn4ky/R/oz66j9yd/eijO0QBRP1FHWSdYGRpud
+ qkCgURkc
+ EIlO3/yK+SoMp5JVr2SaLE6H/dRHDOamjfgEPCChegyTPXjyA2tEaI9k2Qo0YEoHmZW/odkqY0/bfka6nfgbbmXDZgbQnVGjTCmyD7lPop49N58reuaLRikD2tAqI9BozW9wwgRyDCK/HaK8dRsoyCZCxqWErEZ68GGZ8Ro+6fhWgSzuEPN5vzu/BIrwCJgC2Eg2RjEq5GC6oJivjFoXFoxXHWp0SoY//xb2PI7gWHWVKG3gGMdKqsQm0hwWUvvIRvwbmSjteOj8Z3yWE7EEbsdEtRno0hqS7AiK1P/GNrCiTjD40/zO65iO03O/LDsLmgSsbZTDlVNIBdnkxuTAFOyfXUpOnHBVyv5WKMs9K+7tteZi3VL2QMCFgfW81tVHeIoTbtN8DOAH2fqizP/thUUpYcoGdVZ/DHEQ2AWczA6avSz9rSMuIrEIXrUKRPju6Umte1OGE01Ujur6wAzdewVsE50JpI9wAf+csciDgxpqX64Zvx3g1IOxCJw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,187 +127,173 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch series adds an entry API with preloading to the Rust XArray
-abstractions, along with the sheaf abstractions that preloading builds on.
+Add `XArrayState` as internal state for XArray iteration and entry
+operations. This struct wraps the C `xa_state` structure and holds a
+reference to a `Guard` to ensure exclusive access to the XArray for the
+lifetime of the state object. `XArrayState` is generic over the guard
+borrow through a `Deref` bound, so it can hold either a shared or a
+mutable reference to the guard.
 
- - Patch 1 moves two static C helper functions to the xarray header so
-   that they can be called from Rust helpers.
+Use the new state in `Guard::load` by replacing the call to `xa_load`
+with `xas_load`. The `xa_load` function takes the RCU lock internally,
+which we do not need, since the `Guard` already holds an exclusive lock
+on the `XArray`. The `xas_load` function operates on `xa_state` and
+assumes the required locks are already held.
 
- - Patch 2 adds an abstraction for the C `xa_state` structure and uses
-   it in `xarray::Guard::load`, removing an unnecessary rcu lock. This
-   is a prerequisite for all the subsequent patches.
+Unlike `xa_load`, `xas_load` does not filter out internal entries.
+Arrays created with `AllocKind::Alloc1` store `XA_ZERO_ENTRY` at index
+0 when they are expanded from empty, so convert zero entries to `NULL`
+like the C normal API does, exposing the `xa_zero_to_null` helper for
+this purpose.
 
- - Patch 3 is a simplifying refactor of `xarray::Guard::load`.
+The `XAS_RESTART` constant is also exposed through the bindings helper
+to properly initialize the `xa_node` field.
 
- - Patch 4 adds two new methods for finding items with keys that are larger
-   than a given integer.
-
- - Patch 5 adds an entry API.
-
- - Patches 6-7 add abstractions for sheaf-based object caches to the
-   `alloc` module.
-
- - Patch 8 enables sheaf support for the xarray kmem_cache.
-
- - Patch 9 adds preloading to the new entry API.
-
- - Patch 10 documents that `Guard::store` may temporarily drop the
-   xarray lock.
-
-The feature additions in this series are dependencies for the rust null
-block driver, most of which is still downstream.
-
-Best regards,
-Andreas
+The `guard` field of `XArrayState` is not read until a later patch
+adds `into_guard`, so it is annotated with `#[expect(dead_code)]`
+until then.
 
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
-Changes in v7:
-- Rebase on xarray-next and drop the two patches that were applied there.
-- Create the arrays in the examples with `new_xarray!`.
-- Move the sheaf abstractions to the `alloc` module (Danilo).
-- Replace `Deref` and `DerefMut` on `OccupiedEntry` with `get` and
-  `get_mut`, which borrow for the lifetime of the entry borrow and work for
-  any `ForeignOwnable` (Sashiko).
-- Keep the walked `XArrayState` in the entry returned by `Guard::entry`
-  (Sashiko).
-- Fix the documented failure condition of `VacantEntry::insert` and
-  `VacantEntry::insert_entry`, and the documentation of
-  `OccupiedEntry::swap` (Sashiko).
-- Do not mention `Guard::insert_entry` in the entry API commit message
-  (Sashiko).
-- Allocate from sheaves through the `kmem_cache_alloc_from_sheaf()` macro
-  so allocation profiling hooks run (Sashiko).
-- Use `pin_init::raw_init` in `Sheaf::alloc` (Sashiko).
-- Carry the cache mode in `SBox`, so `SBox::into_ptr` and
-  `SBox::static_from_ptr` are only available for static caches (Sashiko).
-- Take a `&'static KMemCache<T>` in `SBox::static_from_ptr`, and document
-  the `CacheRef` invariant where it is established (Sashiko).
-- Add missing `#[inline]` annotations to small sheaf functions (Sashiko).
-- Use the vertical import style in the sheaf module (Sashiko).
-- Link to v6: https://msgid.link/20261120-xarray-entry-send-v6-0-1f69d7385f70@kernel.org
+ rust/bindings/bindings_helper.h |  7 ++++
+ rust/helpers/xarray.c           |  5 +++
+ rust/kernel/xarray.rs           | 75 ++++++++++++++++++++++++++++++++++++++---
+ 3 files changed, 82 insertions(+), 5 deletions(-)
 
-Changes in v6:
-- Rebase on v7.4-rc2.
-- Assert pointer alignment when inserting through the entry API (Sashiko).
-- Correct the documentation of the sheaf capacity: the requested capacity
-  is a minimum, and requesting a larger sheaf yields an oversize sheaf
-  rather than a warning (Vlastimil, Sashiko).
-- Describe static and dynamic caches by whether they are destroyed, rather
-  than by the language creating them, in the sheaf documentation and commit
-  message (Vlastimil).
-- Document that dropping a `Sheaf` never destroys its cache (Sashiko).
-- Document the reference counting done when allocating from a dynamic cache
-  (Sashiko).
-- Merge the two identical `Sheaf::alloc` implementations.
-- Add missing `#[inline]` annotations to small forwarding functions
-  (Sashiko).
-- Move the trailing empty comment to the last item of the import list and
-  mention the `crate` to `kernel` change in the commit message (Sashiko).
-- Remove the `drop` call from the `Entry::is_occupied` example until `Drop`
-  is implemented for `XArrayState`, to keep each patch clippy clean.
-- Link to v5: https://msgid.link/20260902-xarray-entry-send-v5-0-d18adae40708@kernel.org
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc7..517c5872ad25 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -130,6 +130,13 @@ const xa_mark_t RUST_CONST_HELPER_XA_PRESENT = XA_PRESENT;
+ 
+ const gfp_t RUST_CONST_HELPER_XA_FLAGS_ALLOC = XA_FLAGS_ALLOC;
+ const gfp_t RUST_CONST_HELPER_XA_FLAGS_ALLOC1 = XA_FLAGS_ALLOC1;
++/*
++ * `XAS_RESTART` is `((struct xa_node *)3UL)` -- a sentinel pointer value, not
++ * an address. Cast to `size_t` so bindgen emits a plain `usize` constant; for
++ * pointer-typed macro values bindgen otherwise generates a `pub static mut`,
++ * see https://github.com/rust-lang/rust-bindgen/issues/3347.
++ */
++const size_t RUST_CONST_HELPER_XAS_RESTART = (size_t)XAS_RESTART;
+ 
+ const vm_flags_t RUST_CONST_HELPER_VM_MERGEABLE = VM_MERGEABLE;
+ const vm_flags_t RUST_CONST_HELPER_VM_READ = VM_READ;
+diff --git a/rust/helpers/xarray.c b/rust/helpers/xarray.c
+index f6cc05b26cc0..473d7bd47a74 100644
+--- a/rust/helpers/xarray.c
++++ b/rust/helpers/xarray.c
+@@ -39,3 +39,8 @@ __rust_helper void rust_helper_xa_unlock(struct xarray *xa)
+ {
+ 	return xa_unlock(xa);
+ }
++
++__rust_helper void *rust_helper_xa_zero_to_null(void *entry)
++{
++	return xa_zero_to_null(entry);
++}
+diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
+index 473aa28ff167..2e00f080c6cd 100644
+--- a/rust/kernel/xarray.rs
++++ b/rust/kernel/xarray.rs
+@@ -8,7 +8,10 @@
+     iter,
+     marker::PhantomData,
+     pin::Pin,
+-    ptr::NonNull, //
++    ptr::{
++        null_mut,
++        NonNull, //
++    },
+ };
+ use kernel::{
+     alloc,
+@@ -237,10 +240,8 @@ fn load<F, U>(&self, index: usize, f: F) -> Option<U>
+     where
+         F: FnOnce(NonNull<c_void>) -> U,
+     {
+-        // SAFETY: `self.xa.xa` is always valid by the type invariant.
+-        let ptr = unsafe { bindings::xa_load(self.xa.xa.get(), index) };
+-        let ptr = NonNull::new(ptr.cast())?;
+-        Some(f(ptr))
++        let mut state = XArrayState::new(self, index);
++        Some(f(state.load()?))
+     }
+ 
+     /// Provides a reference to the element at the given index.
+@@ -323,6 +324,70 @@ pub fn store(
+     }
+ }
+ 
++/// Internal state for XArray iteration and entry operations.
++///
++/// `R` is the borrow held on the guard: either `&Guard` for read-only callers
++/// or `&mut Guard` for entry-style APIs that need to surrender the borrow back
++/// via [`XArrayState::into_guard`].
++///
++/// # Invariants
++///
++/// - `state` is always a valid `bindings::xa_state`.
++/// - `state.xa` aliases the xarray reachable through `guard`.
++pub(crate) struct XArrayState<R> {
++    // The borrow is held to guarantee exclusive access to the array. It is
++    // not read until a later patch adds `into_guard`, so silence the dead
++    // code warning until then.
++    #[expect(dead_code)]
++    guard: R,
++    state: bindings::xa_state,
++}
++
++impl<'a, R, T> XArrayState<R>
++where
++    T: ForeignOwnable + 'a,
++    R: core::ops::Deref<Target = Guard<'a, T>>,
++{
++    #[inline]
++    fn new(guard: R, index: usize) -> Self {
++        let xa_ptr = guard.xa.xa.get();
++        // INVARIANT: `state` is initialized to a valid `xa_state` whose `xa` field aliases the
++        // xarray reachable through `guard`.
++        Self {
++            guard,
++            state: bindings::xa_state {
++                xa: xa_ptr,
++                xa_index: index,
++                xa_shift: 0,
++                xa_sibs: 0,
++                xa_offset: 0,
++                xa_pad: 0,
++                xa_node: bindings::XAS_RESTART as *mut bindings::xa_node,
++                xa_alloc: null_mut(),
++                xa_update: None,
++                xa_lru: null_mut(),
++            },
++        }
++    }
++
++    #[inline]
++    fn load(&mut self) -> Option<NonNull<c_void>> {
++        // SAFETY: `self.state` is a valid `xa_state` by the type invariant. By the same
++        // invariant, `self.state.xa` aliases the xarray reachable through `self.guard`, whose
++        // lock we hold.
++        let ptr = unsafe { bindings::xas_load(&raw mut self.state) };
++
++        // Unlike the normal API, `xas_load` does not filter out internal entries. Arrays
++        // created with [`AllocKind::Alloc1`] store `XA_ZERO_ENTRY` at index 0 when they are
++        // expanded from empty, so convert zero entries to `NULL` like `xa_load` does. Retry
++        // entries cannot be observed here because they require concurrent modification of the
++        // array, and we hold the lock.
++        //
++        // SAFETY: `xa_zero_to_null` only inspects the value of `ptr`.
++        NonNull::new(unsafe { bindings::xa_zero_to_null(ptr) }.cast())
++    }
++}
++
+ // SAFETY: `XArray<T>` has no shared mutable state so it is `Send` iff `T` is `Send`.
+ unsafe impl<T: ForeignOwnable + Send> Send for XArray<T> {}
+ 
 
-Changes in v5:
-- Rebase on v7.2.
-- Update the cover letter.
-- Adapt the entry API to the new lifetime bounds on `ForeignOwnable::Borrowed` and `ForeignOwnable::BorrowedMut`.
-- Squash the `xas_load` conversion into the `XArrayState` patch (Tamir).
-- Replace the `GuardRef` trait with a `Deref` bound on `XArrayState` (Tamir).
-- Filter internal `XA_ZERO_ENTRY` entries in `XArrayState::load` and `load_next` (Sashiko).
-- Add a new patch moving `xas_result()` and `xa_zero_to_null()` to the xarray header instead of duplicating them in the Rust helpers (Tamir).
-- Require an exclusive guard reference for `XArrayState::insert`.
-- Add `XArrayState::replace` and `XArrayState::restart_at` helpers and use them in the entry code (Daniel).
-- Clear `XA_FREE_MARK` when inserting through the entry API (Sashiko).
-- Reset the `xa_state` cursor before retrying a failed store in `XArrayState::insert` (Sashiko).
-- Check for NULL before running the object initializer in `Sheaf::alloc` (Sashiko).
-- Set cache object alignment to the alignment of `T` in `KMemCacheHandle::new` (Sashiko).
-- Restrict the `SBox` raw pointer round trip to static caches (Sashiko).
-- Implement `Send` and `Sync` for the sheaf types and `Send` for `XArrayNode` where sound (Sashiko).
-- Add `#[repr(transparent)]` to `XArrayNode` (Sashiko).
-- Document that dropping the last `KMemCacheHandle` reference may sleep (Sashiko).
-- Add a new patch documenting that `Guard::store` may temporarily drop the lock (Sashiko).
-- Import `kernel::fmt` in the `StoreError` `Debug` implementation (Tamir).
-- Add the `__rust_helper` attribute to the new C helpers (Sashiko).
-- Add `#[inline]` to small forwarding functions in the xarray and sheaf abstractions (Sashiko).
-- Fix the SAFETY comment in `OccupiedEntry::insert` (Sashiko).
-- Fix the `KMemCacheInit::init` documentation (Sashiko).
-- Update the `Guard::load` simplification commit message to note it establishes the untyped pointer style for the rest of the series (Tamir).
-- Remove a stray blank line in `Guard::get_mut` (Tamir).
-- Expand the entry API commit message to describe and motivate the added API surface (Tamir).
-- Collect Daniel's Reviewed-by tags. The tag for the `XArrayState` patch is dropped due to substantial rework of the patch.
-- Link to v4: https://msgid.link/20260604-xarray-entry-send-v4-0-965f6028790e@kernel.org
-
-Changes in v4:
-- Rebase on v7.1-rc2.
-- Drop `contains_index` patch (Tamir).
-- Use `kernel::fmt::*` rather than `core::fmt::*` (Tamir).
-- Add `into_guard` to `VacantEntry` and `OccupiedEntry` for releasing the entry borrow while keeping the lock guard (Alice).
-- Refactor `XArrayState` over a new `GuardRef` trait to support both `&Guard` and `&mut Guard` borrows.
-- Improve the `XArrayState` type invariant and update SAFETY comments.
-- Document the `(size_t)XAS_RESTART` cast in `bindings_helper.h` (Tamir).
-- Use GFP_ATOMIC when allocating under spinlock in the examples.
-- Link to v3: https://msgid.link/20260209-xarray-entry-send-v3-0-f777c65b8ae2@kernel.org
-
-Changes in v3:
-- Fix a misconception about sheaf availablility under `CONFIG_SLUB_TINY` and `CONFIG_SLUB_DEBUG`.
-- Add missing patch to enable sheaf support in xarray kmem_cache.
-- Update commit messages for last 3 patches.
-- Link to v2: https://msgid.link/20260206-xarray-entry-send-v2-0-91c41673fd30@kernel.org
-
-Changes in v2:
-- Rebase on v6.19-rc8.
-- Update the cover letter.
-- Implement preloading with sheafs.
-- Investigate generating RUST_CONST_HELPER_XAS_RESTART as pointer -> Not possible.
-- Correct wording of commit message for patch "rust: xarray: use `xas_load` instead of `xa_load` in `Guard::load`".
-- Correct wording of commit message for patch "rust: xarray: add `find_next` and `find_next_mut`".
-- Remove last patch (lockdep static key fix) from series, to be sent separately.
-- Expand note on why store to occupied slot cannot fail.
-- Change signature of `OccupiedEntry::swap` to match core::mem::swap.
-- Move // NOTEs about storing NULL closer to relevant checks.
-- Move `insert_internal` to `XArrayState`.
-- Share logic between `find_next` and `find_next_entry`.
-- Rename `XArray::get_entry` to `XArray::entry`.
-- Make `load_next` a method on `XArrayState`.
-- Move load logic to `XArrayState`.
-- Use `PhantomData` to capture lifetime of `Guard` for `XArrayState`.
-- Link to v1: https://lore.kernel.org/r/20251203-xarray-entry-send-v1-0-9e5ffd5e3cf0@kernel.org
-
----
-Andreas Hindborg (10):
-      xarray: move xas_result() and xa_zero_to_null() to the header
-      rust: xarray: add `XArrayState`
-      rust: xarray: simplify `Guard::load`
-      rust: xarray: add `find_next` and `find_next_mut`
-      rust: xarray: add entry API
-      rust: alloc: add abstractions for allocating from a `sheaf`
-      rust: alloc: sheaf: allow use of C initialized static caches
-      xarray, radix-tree: enable sheaf support for kmem_cache
-      rust: xarray: add preload API
-      rust: xarray: document `Guard` lock drop semantics
-
- MAINTAINERS                     |   1 +
- include/linux/radix-tree.h      |   3 +
- include/linux/xarray.h          |  26 ++
- lib/radix-tree.c                |  19 +-
- lib/xarray.c                    |  12 -
- mm/slub.c                       |   4 +
- rust/bindings/bindings_helper.h |  11 +
- rust/helpers/slab.c             |   7 +
- rust/helpers/xarray.c           |  15 +
- rust/kernel/alloc.rs            |   1 +
- rust/kernel/alloc/sheaf.rs      | 790 ++++++++++++++++++++++++++++++++++++++++
- rust/kernel/xarray.rs           | 577 +++++++++++++++++++++++++++--
- rust/kernel/xarray/entry.rs     | 417 +++++++++++++++++++++
- 13 files changed, 1837 insertions(+), 46 deletions(-)
----
-base-commit: fe0612239662b50da2fb7b95409be1f3aa7a2f1f
-change-id: 20251203-xarray-entry-send-00230f0744e6
-
-Best regards,
---  
-Andreas Hindborg <a.hindborg@kernel.org>
+-- 
+2.54.0
 
 
 
