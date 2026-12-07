@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32C45606A697
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 18:25:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92EE8606A69E
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 18:25:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUd3ZGZp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emzvoCsO
 Received: by kanga.kvack.org (Postfix)
-	id 24AAF6B05B9; Mon,  7 Dec 2026 13:25:02 -0500 (EST)
+	id 6B7C06B05BD; Mon,  7 Dec 2026 13:25:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2227A6B05BA; Mon,  7 Dec 2026 13:25:02 -0500 (EST)
+	id 68F246B05BE; Mon,  7 Dec 2026 13:25:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0EA466B05BB; Mon,  7 Dec 2026 13:25:02 -0500 (EST)
+	id 5A4806B05BF; Mon,  7 Dec 2026 13:25:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D4C266B05B9
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:25:01 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 69E6CC0A74
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:25:01 +0000 (UTC)
-X-FDA: 85518013602.14.FDCC249
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id DA83A6B05BD
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:25:10 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 4483D1C455B
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:25:10 +0000 (UTC)
+X-FDA: 85518013980.16.DA1B36A
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 540784000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:24:59 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fUd3ZGZp;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org
+	by imf19.hostedemail.com (Postfix) with ESMTP id 325A11A0014
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:25:08 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=emzvoCsO;
+	spf=pass (imf19.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796667899;
-	b=x81qvaV6ZTVj3zMYVb6yxVji2SNUfIwoh42fubtE08qJjrdCgDjie31+bsLan7jbtRb9wi
-	v0isL27o1dLawjJwe/nH/qz/pPuUidzAS6ONXza5VoGVOXKCanYwdVDOP8bLdtYXWKeKl5
-	wIVpI8TqOgnQtoFUwfMjqSTzobRul1Q=
+	t=1796667908;
+	b=FMmfKfoHfo2Vbuhy8zXb9ehjPGG2hK/31IRDgvUWY8fRwqRbC2W5HuAaIPjn9fSMbzrBun
+	JzQj2Dhf7IE3Q+iI7vlOgVWYvROXIVGMbxyosOgQePtXmuuXFHHSLkxMhFPCQGPGqj3Wwi
+	pJAyODMd4ogQRXI95dRH/QeT39M0et8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796667899;
+	s=arc-20220608; t=1796667908;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WaL7LYv9srak05Jhk/UOeqqySj8AzdVgpUYhtZ+UCOs=;
-	b=KHF64uxotLDKl7ZMaLt2yX/7F5dHswwrEzETzGBm3U9xnHj68OnX8Fkm9shiUmkjasljNJ
-	pzb77fxFp5hXSGJzPigqmOkOZRuh9v/OIArIm9rLQkMS0BkjO17FSsexvpDM60ZGLf1CFH
-	VEYslxvWbKT8muAVC2pN726LrbdT2uc=
+	bh=GpTSUdj20FovK0occ/Q2q9g8z86JTcODrwLKaF+v280=;
+	b=RnmbASfNEEkdVFvupXovxhVnzmMl3QkdcmnBbMgmoqkOkJ+poY19vlyEk2Sc4epBhuDNj0
+	3wXwhzqB8SkvK/2haOsF8j1b2ozAvzv1Imx2nigc8IfjamTzNoCnf13sol5H6WGOpMjl2a
+	60V5mYIiGwfKyn8SmHrVdBIrIC9/f/w=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fUd3ZGZp;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=emzvoCsO;
+	spf=pass (imf19.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8944540108;
-	Mon,  7 Dec 2026 18:24:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9741C1F00936;
-	Mon,  7 Dec 2026 18:24:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7AB6F412D2;
+	Mon,  7 Dec 2026 18:25:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B0DE1F00936;
+	Mon,  7 Dec 2026 18:25:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667898;
-	bh=WaL7LYv9srak05Jhk/UOeqqySj8AzdVgpUYhtZ+UCOs=;
+	s=k20260515; t=1796667907;
+	bh=GpTSUdj20FovK0occ/Q2q9g8z86JTcODrwLKaF+v280=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fUd3ZGZpA16k4ViVkaT9FLnbr/EaJAL8ZLTcv8lHc+aULWZ+lXQPI5mPaRn0Wqml2
-	 C9ujd4td+ho5vZMatfUn5gtVkG8fwKHLgmeVt7rv7GkFDn1h9Ilwe2fQEmGh8xZEwZ
-	 UUasrQWX6XN0wkDb77LJMwkOQFICcnu1y6V/AJcMgOSq0G0cq2qj86gGTaJX8n1hQQ
-	 vxVPd2FgD1HknYZOGd3EsPVFw8m4pqqzGJA0L/2vJkJK9Dy5v3bq9kKkDrJ8WPttHC
-	 h2GWCzkX71q/TSmhKmbN95nMDY4bGDBnObE+L/26+rLOKi5qosVG0PSuHX/5fLtWTc
-	 gtKEt2I1w9nUw==
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 933D7198004A;
-	Mon,  7 Dec 2026 13:24:53 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 13:24:55 -0500
-X-ME-Sender: <xms:9fkWa2Xbefkwk1FZlGOUBRKUdtfn4aINoixqTpSjyFgynqUimnIX5A>
-    <xme:9fkWax1g0a9Tb1Rv1s_BL33BcGlQN0yaIKiziYzDPJUoDtlrV9sBT1t0Yjlmvksu5
-    CV7WfW6msCkReGRtTgU6D_DH2HnfE6_LY7FGlM2ddkfbXR_TlbLRhHw>
-X-ME-Received: <xmr:9fkWa9PumtN77aFD0T6Vkr067mDv6wa6RPUV2iOl-YhvSWQiQQchotc5-Ac>
-X-ME-Proxy-Cause: dmFkZTE2QLxZ/PufktRNZNWZD78ifO/yCn+N4nTiY3QkGp6NrSl/gu+7Djg26GF5dn/6XB
-    szOVD+vRKodxOL7hfNv/S9/rLJv/kBNIiNpfilAWoSv0U3lFIdLjFafZgl+S+U8JAKusHE
-    GP4CuIg2o85KFVIzyW8c5nQRfe754Npvb4ISIQLbApPvhW4xnqBCy+H7EBG+vhvepzNKLu
-    Iw7eml6YgngdK6qenxKV0fSd/iARrEfkkcbpnxws93pJWOhdB03+9DBV+As+PWqSEkTsa1
-    y0HdHHKdAT4GiJbNkxC3dZgMDAPpGkoMZypjObpO1Vk/zMBdl1SaxOz4bSTnOchZjEkOTt
-    hpxsYwnSN61cNwEJ9T4wKPx0AkTPK0Fm5BejVwVhEjtqQCgFSDsELB1WfU76rU1b2O+S6n
-    ZRJR8oRaDChWjUVJYs9+05CBqMrB2DjMM8kDj51TbnNcuhXwrkfGV71KpnbEnR+1lKmk/o
-    6XCV2TsQAJpjlBq4QEHfZPKPxeBuc3tFHnJQ3kmcnVf/WvgZaAC/NJuJdHETxhGx4J3gUK
-    dbLmoE22uHeDW3UuaxqElUzXD/1/BxU/AgGK1SfkJNkH9f2Jy7e03FkgfkVG327u8j4o+B
-    RPkQhPW4RpCMvwmgNs5zC1J/kkZSIjs/ALKZdYuPo1PDe3X6kyMTpGkXQhPg
-X-ME-Proxy: <xmx:9fkWa00Z3-wfYZ8U_Etru2O2v4dX2XSJz5zgCPMCR86gbH7FYbhYHA>
-    <xmx:9fkWa008AZgdJPjXhc1BichICBXq5uxowhVYGA5p_Wz_SAwbpDie-A>
-    <xmx:9fkWa68psw2zF-uy-f223YdyJiVYypNdEp-CasmFFpik6Nk95iBgEA>
-    <xmx:9fkWa4bgIwVNBlUFHQre3Bg3V_uVOc2n6f7Da45hgDI0VGI798VToA>
-    <xmx:9fkWaxzn-e5V9ALB4VW7VMPJCvn1axD8p_X2TAiFENKH3FpOdYvCPEkF>
+	b=emzvoCsOyS4C9k41PhWqk5elbZnOIqMfTYfKiIvTRk8NC6omHKPOqy/qbUCqc6gMo
+	 ka6ItOVDku3ng8RNTzwqZBavxWrkvjZ8zjovj4qs13/i6ej8Wrn40LOyMfHvR58hKb
+	 jnB4BJn1rxTXVxdhELZ/aCzA+mEsDVOarEkVWg9vIPq1GlcLQaoJQSZ/SWxGXD1Jow
+	 zxjJl7ji7hXESxSreTBwiXS0jOHYfIk16X6IAoKH9NZgTaq/fFmYEIzm4ItmQyn2H/
+	 TxN0TV+QIk7pESmV1R9xQr/tVLgDnB0iiyayxy7SXadcM45eLJPWGPpjpHw83zkNn7
+	 BFf2lw4eglF2w==
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 74664198004A;
+	Mon,  7 Dec 2026 13:25:03 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 13:25:05 -0500
+X-ME-Sender: <xms:_fkWa6ZUAsougB6Bi8WyFRIa737CgZnxy3JCUkOjaw_rQi_aBaBwCg>
+    <xme:_fkWa8pmyTwA9OuoduG__FDU6liuarfWJVCPR5IfT5XwDwDgoO7dkmljTPh38KOsJ
+    9z_MgQGEmRVklAGgqMpyuVhuLJXhVItta_86YWdhE3ZfTHCxbM0Pbo>
+X-ME-Received: <xmr:_fkWa3w0sdwNgKQP1lUoo3441EyLtCLy0lZW5xsHF7UCT5es9HNg1V_XiYY>
+X-ME-Proxy-Cause: dmFkZTGr/KDGB6HQEnBfrcFtrAC0MsOuApo/DVTAJjy7cLwPHpg0hsRyjP/tztOWnXUqEP
+    O7l8atitwFylP81vYPmYSJe4EpFdBRbb596eoN+2tRKpzW454mdVHCqPsw3Q3Do3zCoS28
+    LUTSbLsSzf/QxEGgjohgLPzmSgUgsFkbp6pHdnROsfuV41eBtrUxx2dbeq2GzmIFkcB78O
+    3T9cudjgBjkZmjZyo8Gt7CYSO9FfppDmtxuSZ5v3QP76tnfdAjVKIhqdmwNudIqm4BpjLP
+    dej5dzFOrUPk9mDoyIVrTJWvUiVQH5RTj4BaTqpt/54HeFX/lPbA61Uud49yqyOW5MvhNS
+    amkwDAphc9D+YyL9GHqVvWX+vBLwlxW+CWzXMTs/m0nc+xHSa6cCVmPJ64wzHV9LK23JqV
+    T8iYCYLdzBJjIJ8lZQ3XAL+A9lGmyMBBRCJHgb90wvNPPHWrm1K69ho10MNFMw6FUwNxO8
+    D9XhOlrB95h28e2x4ys8SW/08TTmtzMMmd6eLlxaQGJ8A2wAFASsKlBHLZHsrE53leBNGR
+    /P6oywmOOWvbsWmbA5ly6hglw7XmaR8N7xYljP2RxsuiDDsCMahpZSKXqV52vRB3Qk2Gz9
+    2XVSU8FCGosEReNLtV5h8ZBRASrFjBtTO8Bj/9SFF031B9in1BKhy2dFurmw
+X-ME-Proxy: <xmx:_fkWa0KYvJOK0ZjU4o5gBtihkFnwoj59AriqkkKWt41yiwGEOLFaYQ>
+    <xmx:_fkWa55oPCSoNmYmlf8B8a1ECFAavVQsCelXdaVHLI5wdBVyGZa2rQ>
+    <xmx:_fkWayzOYQVU-8C-AkEqWCEx8klglIoozJDIHCaA9talQkRyjrK8tQ>
+    <xmx:_fkWa783hGsBz__XZi1ghHZdZXu7v9xKOO3bqPJjr90bXrCo8wO1qw>
+    <xmx:_vkWa2FA6Oq5ojtsbImNjdD8EQmi6Y0hB8TC6byCklr6poe0DNHelFOx>
 Feedback-ID: i10464835:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 13:24:52 -0500 (EST)
+ 7 Dec 2026 13:25:00 -0500 (EST)
 From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
 To: Vlastimil Babka <vbabka@kernel.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
@@ -108,27 +108,27 @@ Cc: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	kernel-team@meta.com
-Subject: [PATCH 2/4] mm: page_alloc: make compaction_capture() honour ALLOC_NOFRAGMENT
-Date: Mon,  7 Dec 2026 10:24:37 -0800
-Message-ID: <20261207182441.2810512-3-kas@kernel.org>
+Subject: [PATCH 4/4] mm: page_alloc: convert a whole block taken by compaction_capture()
+Date: Mon,  7 Dec 2026 10:24:39 -0800
+Message-ID: <20261207182441.2810512-5-kas@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261207182441.2810512-1-kas@kernel.org>
 References: <20261207182441.2810512-1-kas@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 540784000C
-X-Stat-Signature: wx187ju7qbparhy5y438dcna5ah7iwrr
 X-Rspam-User:
+X-Rspamd-Queue-Id: 325A11A0014
+X-Rspamd-Server: rspam03
+X-Stat-Signature: ay6wzzi5f473y6csyt6ktc6ut7mrpicz
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796667899-244724
-X-HE-Meta: U2FsdGVkX18wCgShlB5AlugqvEUWb42gZBnyDaibpWlCk33V3tTa4+TKDb1J9Rck9yJUVHVqD8dp4ykHq0Uknb4/B2QpbjmSlffEco1JB77uxo23ciQJy9jVbPXiSTB/vsVrrUI1FwFhnfxWxGfA6rTABaICNhXYLJ3JtxKfbB2BjASOPmVfN0fihw/W92H7sQOGdFiIq2/MdpkA4mIxWES/XgfxTBVPbpwL6B+0rpCa3rXjj8xw1dYiVNDlh1hgLAoxwmf9uNNXoERSGNshWXhEjA8otN+57IS4y2iBgkr+6TrA5XJ/cUsq1SnF51wQu/1tsfGgAM4Cf5NLDy8wv8/mZAKg6RivSVP5lUH/i4vJUJLH0rb4uhvEYRefKRwOLkkLac3a/fq88sposFXpdzDM/17YsK3AabeqdSrUO2nYnVeHuCGqFmHcU1VVJpOI56BWTkVxS/th8sBY5O0qM4k2RAuQoMshYKOELE4Cypj9bBSUPjaFY7lv3mccF41c5SD7+H9O5alkuLnhFi9i/QBFJSw9SGerVdKAAMKL6sRy/bgBymi4hAZ9TRcPSrhAxpVosFjVm3goa2YxfEVBeG83VO2BYCzQPCyT5WZUTELxmLFarrwW6RSNt+JHukuvPoHyeHqH0Qihg8ZlaQZHj0yJ8739sZ82ffY/l0bLjuuYyUiOxljfXk9RkS8pDqa+5jBHrVBNh72fOl2JAJrNkCgCb4SDGd3xrzGA173Y5i0MBSaLAo1kOLbUagdWygKVJUVDtYkoPocFMJL47ik0a3NC1frs57YG1BxXmsj3l0snQASDyqYID1PtlXqW8HpI1FChCoB/ee9h59q+wyf2+3enklVrL9oYNaQ+jTjhmzifmlIcEG3BBGxV6A5ki0escn4vbJohgoBEOmV3GeksG+1jYbPLgG5qqCD2Q3wsABjUqN0pWvnKw2xPhR28sQ5WKzU5DUkftG1qKHQfMQO
- PuvmviTq
- LRTkMuTWnd/ufXabS0H/o7S41aoBe8ZCSgVommEPHFkGRTs4xNybqSQ1y6ZEc9qU+Gump6CsCbqsdImSQj6NJlN6lMeLyDnKeF0DTZvzXxKrU5SWi4f4SVADe94/Q6IbYzgJRln65fh4VKuwxxNjemJn5M4olaQ5cn9yJnkFPZ6a2MsEpbHlSn5s6+oUlwSKvksjn4ZzPd+8/lFoLhEUoqsFhd8EeNEPj5cMNpHEFvCeMauSoyIMbEC6z3QJamRv7++bg9XoYORi2BDdDMoOLNPDDOrZzz024R4J56U+0toh3uAyAuLMJ9U47KM9pepaoAHUwa8eyoXdA/4IX59UL2Hp+C+x3M5ycSz30g0jWSzx5LSxkg/kzpnTK6rSQK/RUDqLVbJgwuLmS3/ZsvArfZFa6vy0Q0I3LSdpgfUy7NH97zLmQP6n9+n9Yk1k84po3RR6kbuMbtLzjqHp6w1NWuUhaTZN0CAzIZi8hmVXldEJjMqpMIpbt3VYvCetGSs2pRIpBa/Mppg+fvdCCQFKryA4ukpQ+kuYg7OeQ/2R5yHACyOQTZnwC/kgGB3T0gZlqt9IL+o18g/mbXxJ9Sj9Q1mn7Sw==
+X-HE-Tag: 1796667908-729634
+X-HE-Meta: U2FsdGVkX1+SGp2FoGjmobjCzWoDgOXdjyxZPFr8M8NFcay49Mrkrq9doKkzXaEm3q0NChXpsS6itkc/Rp3j7omTFqa+TF4C9EVLwCQmx2L+KBKyjGNtlwa08T/HOd+nEQo15kxYcDcoWZ+6I45EToF/LpGe6/lTnWG+Ds/DLawi8zWUR9LxjDhhRkVJn7SxWYCrJ//nbwybzrnOiD5ZNvPRTgPrJ9hMWf+z0fWKYjfp6namDt44ErllZPi66xAcPT658lC5Y2rdj1GSgl4r8EIhbMntBEnCmlABOIoAB1w+jb6wXOYg7YAwYVOn6QrNJJNKE4T21z51at3ZR5h8vgTAdcH7AszyUDhr86m4wJw9vJlGAD0GDyRm3byuuyK+/vONV+yMP9J6pzeS2uwZbg/l7EX6SvCi9AggDyFkL0fX/WRMcz2yHk00b4odBSKqfHtlTNzLbShgu5OybCYKlHWUn7JklRdfJZ6Z+viDPqnBKrl2Y2Xk5zH9IRC9+lqOMVoPJx66YoOtt0KeO2Nn7bv7YHAovTEsXf5EtR1VoWHmgUqcPRhLQ0kdIr2HNDOOApo8YN7zJTEfySPK6O2yrsmnkjEqV1SgUqlMZHB+iIGSg3/fuvp0oLGGKf/fQznLO5nskiE2WyebvPUGmi+sGwxNz9Nj45RKDKTFDVFEVcyMJHnG/3jWmGwufyL3OxnIlDUKOcr3D7TEv0lR+Vv2JHFmx4txn3vz38IhUo5Yl5F1GaNKQ47dq5RTFg3JwiIqf9nyInlbVDm53uX7tTE6Qfmwd43AeRKcIOi1GmG5dPGFfyLgVAFZNMM4GKXwQ7TdaNbZa+qoSshd/c/WjNXeh/THqyRI1MBojehSsV4cW1ld0tAYnIkDe/meIkwJG9Q2+5SzmOR99yo+mcKAemaMTRRZ5qBn0A+tq6scWsA1HuTaMtrNk2gfLEQU3jWcGYPQuhdVVxfqXkvTNswaMxG
+ 7M4FtpuP
+ V3Er9me1PDxRwPWUvzBXhaCb5Emcjqc03bzuoQAAdbF5N9n2UeVlOsNZrdwmePxEdDgUPYtwTtOM/vtv6SxpaWokW8t+HUbD8KMYTzHoMbZlW7iCcnhmW1RFPl2Dc5u6HstjW08jALKxsOS3M74kB3ha0bCMZipUP7HJEGR4j7Tsig2EDwMm2brnihG1KgTL9lgtz5BCWWAirc45nWPlB2Frpa7a5OTFc/BD8rHC08caHfV5CEaX4eSF6BfFvUAQ3gs+ZWDivailBXoHZ75kQWheVCMC4yFk2nXywCNZvQXmAD/QrB8ehBZBJMEXu/qW6vFZcaCls9Jgba4RADzchzFk1goPR46P81Yzd9Lay7lKVeE0cvbpM41Ubrt2B7LjGhmZzLo1AJlh2cNafnLtNOVQldE2s4hsQci9QpvlID+nZ33ss9WbUeKQDoiVGF7cD3c9otOKiRiYg4A34R72mdx7RUjFur3yr849LjQ21Uaa5bTGztdoYKXPGfVW/mzdwuytzrlyw9W60pc0f0xgMKbnGeUOviX5wHQt/
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,83 +137,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With defrag_mode, slowpath allocations carry ALLOC_NOFRAGMENT until
-reclaim and compaction have failed.  A request below pageblock_order may
-take a page of its own migratetype or claim a whole free block, but not
-steal from another migratetype's block.
+When the freelists give a whole free block to a request of another
+migratetype, try_to_claim_block() converts the block to the request's
+type.  compaction_capture() hands out such a block without converting
+it.
 
-compaction_capture() ignores the flag.  Below pageblock_order it refuses
-only movable blocks to non-movable requests, so an unmovable request can
-capture a page from a reclaimable block and the other way around.
+That is harmless while the allocation is freed whole.  A partial free
+puts the pages on the old type's freelist.  A THP that captured a whole
+unmovable block and is then partially unmapped returns its pages to the
+unmovable freelist.  Unmovable allocations fill them next to the THP's
+remaining movable pages, and the block can no longer be compacted into a
+huge page.
 
-Under defrag_mode, order-0 unmovable and reclaimable requests compact at
-pageblock_order but capture at order 0.  They take the first page of the
-other type that compaction frees, mostly pages it flushes from the
-per-cpu lists.
+On a full 16G VM with slab churn and defrag_mode, THP faults capture one
+to six whole unmovable or reclaimable blocks a minute.  They take 67 to
+171 such blocks a minute from the freelists, which convert them.
 
-This is the mixing defrag_mode is meant to prevent.  An unmovable page
-in a reclaimable block keeps the block from ever being freed whole.
-With slab churn on a full 16G VM, 9 to 58 pages a minute are captured
-from a block of the other non-movable type.
+Convert the block as the freelists do, for any pair of types.
+HIGHATOMIC, CMA and isolated blocks are never captured, so they are
+never converted.
 
-Pass alloc_flags in capture_control and apply the rule of the freelists:
-under ALLOC_NOFRAGMENT, refuse a page below pageblock_order from a block
-of another migratetype.  A whole block is still captured, since the
-freelists would claim it too.
-
-With the check, no such page is captured in the same test.
-compact_stall, compaction failures and throughput stay within run-to-run
-noise.
-
-Fixes: e3aa7df331bc ("mm: page_alloc: defrag_mode")
-Reported-by: Dev Jain <dev.jain@arm.com>
-Closes: https://lore.kernel.org/all/2ec15e68-5993-4186-bf0a-198a5630cfe9@arm.com/
 Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 ---
- mm/internal.h   |  1 +
- mm/page_alloc.c | 10 ++++++++++
- 2 files changed, 11 insertions(+)
+ mm/page_alloc.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 887412565150..b8b16ec8fa0a 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -903,6 +903,7 @@ struct capture_control {
- 	 * original allocation order so prep_new_page() is consistent.
- 	 */
- 	int order;
-+	unsigned int alloc_flags;
- 	struct page *page;
- };
- 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 0d637b993df0..0bc2c81fe8f8 100644
+index bcd984d4ef70..be4f1c07b5c2 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -739,6 +739,15 @@ compaction_capture(struct capture_control *capc, struct page *page,
- 	if (migratetype == MIGRATE_HIGHATOMIC)
- 		return false;
+@@ -774,6 +774,14 @@ compaction_capture(struct capture_control *capc, struct page *page,
+ 		trace_mm_page_alloc_extfrag(page, capc->order, order,
+ 					    capc->migratetype, migratetype);
  
 +	/*
-+	 * Under ALLOC_NOFRAGMENT the freelists give a request below
-+	 * pageblock_order only its own migratetype, or a whole block to
-+	 * claim. Do not hand out what they would refuse.
++	 * The freelists convert a whole block they hand to another
++	 * migratetype, see try_to_claim_block(). Do the same, so that
++	 * pages freed from it later go to the right freelist.
 +	 */
-+	if ((capc->alloc_flags & ALLOC_NOFRAGMENT) &&
-+	    order < pageblock_order && migratetype != capc->migratetype)
-+		return false;
++	if (order >= pageblock_order && migratetype != capc->migratetype)
++		change_pageblock_range(page, order, capc->migratetype);
 +
- 	/*
- 	 * Do not let lower order allocations pollute a movable pageblock
- 	 * unless compaction is also requesting movable pages.
-@@ -4224,6 +4233,7 @@ __alloc_pages_direct_compact(gfp_t gfp_mask, unsigned int order,
- 		.zone = NULL,
- 		.migratetype = ac->migratetype,
- 		.order = order,
-+		.alloc_flags = alloc_flags,
- 		.page = NULL,
- 	};
- 	int compact_order = ac->reclaim_compact_order;
+ 	capc->page = page;
+ 	return true;
+ }
 -- 
 2.54.0
 
