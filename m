@@ -1,97 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 166A0606A321
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 10:34:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7944606A33D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 10:36:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Mgg9k9ET
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=D8+4KDIN
 Received: by kanga.kvack.org (Postfix)
-	id 17F116B05B5; Mon,  7 Dec 2026 05:34:10 -0500 (EST)
+	id EA2296B00EF; Mon,  7 Dec 2026 05:35:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 155996B05B7; Mon,  7 Dec 2026 05:34:10 -0500 (EST)
+	id E79FB6B05B0; Mon,  7 Dec 2026 05:35:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 092BF6B05B8; Mon,  7 Dec 2026 05:34:10 -0500 (EST)
+	id DB68E6B05B8; Mon,  7 Dec 2026 05:35:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id DCE126B05B5
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:34:09 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id CA7D61A089F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:34:08 +0000 (UTC)
-X-FDA: 85516826976.26.61EECCF
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	by imf18.hostedemail.com (Postfix) with ESMTP id E49831C0009
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:34:06 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=Mgg9k9ET;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf18.hostedemail.com: domain of cascardo@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=cascardo@igalia.com
+	by kanga.kvack.org (Postfix) with ESMTP id BCD5C6B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:35:56 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5FBF31A08B3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:35:56 +0000 (UTC)
+X-FDA: 85516831512.15.6D87CAE
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 6A8B840008
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:35:54 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=D8+4KDIN;
+	spf=pass (imf01.hostedemail.com: domain of peterz@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=peterz@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796639647;
-	b=d5bLn7qvqqa7KSE1tD5snWAvpNhUkWt+uY0+TU6/CYQJ/0UWF8Sj2srXw26nN3Sl1jvDbw
-	ZOzMKh9i3Hs0iPnkt/jcVwineouMCqNyOY6fevgbQbvCREivMht7qvUq40ulWMwKMbzRka
-	d2tzXmLW+6rmEnaZpwmlW31JaYe7+eY=
+	t=1796639754;
+	b=8lOGv9089LknLG+Eqz24Fny/KB2qQmEXctZT76pRtJCFFf3wBid1JhwJ8VGTbk1HqyIHe3
+	+m35VjWvhZGPTzI2wPF231SwmRLqGcx4Lvj73KYVLDS91bvUwbF3LyHNXxK2NW+Q/EQ+CM
+	bsANpufSEzi8glWbOqnAZug6P4Ny5O0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796639647;
+	s=arc-20220608; t=1796639754;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=17Qj6NLx6A9iF8HJgEFdcBxADsains88pp5/ZvYWtA4=;
-	b=laaczBKWGnlkBnXx2BjEhKW0UKvkD6KT0WtvKcGCm1g10pCNKcIwKBdWje7yNrn2bj1uCq
-	bCWDO6E9LhJ0NzxDbDKo+3fVlPdUeEATap+T7GIcQTKG6iCK2k7ZRbyVKOeg2Ge3qfXlDb
-	uDG9+a/QB6hc29AAlntmbIdLyVrIr9Q=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Mo5CLFUzA9JkOBbCd3BxUbCDr7Y77kPyew4xURYRCUI=;
+	b=yqiSE3y5hxgsdeVQv3hj54ymoMYBqcLIsAxBSZHJ02ZspodXYYRrQ2lorxlna/yKBibNpe
+	/6RCQ2TyMCI2c2ZcvtEOW1aGcHgt5SRgdRqVf0Iovx+o0GJR49ShJXhtAYZbzeMkO5Iy9r
+	yPRuQ8oqo0wS8cOyE9dVNqu3BR/3a2Y=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=Mgg9k9ET;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf18.hostedemail.com: domain of cascardo@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=cascardo@igalia.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=17Qj6NLx6A9iF8HJgEFdcBxADsains88pp5/ZvYWtA4=; t=1796639646; x=2111999646; 
-	b=Mgg9k9ET9Fg0TOIGQ/nyBl+qKgnFX+rtDfdkFU4DN9UlEGKx6zohCDDRdaCvPKcoytMwISRDZn0
-	TIKumfAtf/zqaDsdHcKzKXD53LT9q2AW/9R+7Y4epdmG0oFEtf9pkd2LDp3fm0Dmvn8mpW4ZzRsZ6
-	ZZzyHVdsxTY8mbVrDzDhWfpoICwuTu6DaqEnfMFJe7xwR/wgf7ypJrfIVoY/XI9nxgGAZJLH1wT/y
-	7ml595Xdp984yDGu/gVV+GucvtvA88tbwpA21i28EyOt4q8LWDMIwhushzcRz9ln8XQmBTFkkZ2tk
-	ciMPgWgwu08acZeHd5OUVTfcTNl7rTWJ39wg==;
-Received: from [200.173.48.216] (helo=[127.0.0.1])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <cascardo@igalia.com>)
-	id 1xaW2m-00000002zw2-0H5E;
-	Mon, 07 Dec 2026 11:34:04 +0100
-From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Date: Mon, 07 Dec 2026 07:31:57 -0300
-Subject: [PATCH] mm: drop oom label in do_anonymous_page
+	imf01.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=D8+4KDIN;
+	spf=pass (imf01.hostedemail.com: domain of peterz@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=peterz@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=Mo5CLFUzA9JkOBbCd3BxUbCDr7Y77kPyew4xURYRCUI=; b=D8+4KDINQEK+IsrFUV6L6AdYbU
+	FpfAvHZyzatRoajry5dhA5MH0WoORl6nuFqV1dFYCBkzXAcqqFT8MfNKPy+glxukIGkeJW/imdTb6
+	73uySPewgh+rba67uDKv025o0tYfFNDy0sLJc6hu/Ocx9RJr9Viwx0aL2WqKvrrEWho3Ap8TkoNHR
+	UEsOgCeyrUW8FUh/M3FRMxcsUN/o6SOnZuht588tyVzzcbkE39lNJohKulnlA+fYwAsutivFTaMYS
+	xePGgg25gUhx6kciEd8vOtRqNR7D0pwlvUsrs0Gnh8jq7JQp+DvWCGbSk6hZfYSPeA5KijEZ//8i9
+	HwwnpsXQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaW4G-00000007Ttx-1Sru;
+	Mon, 07 Dec 2026 10:35:36 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 631AA3005E5; Mon, 07 Dec 2026 11:35:35 +0100 (CET)
+Date: Mon, 7 Dec 2026 11:35:35 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Nam Cao <namcao@linutronix.de>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
+	Justinien Bouron <jbouron@amazon.com>, Peter Xu <peterx@redhat.com>
+Subject: Re: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+Message-ID: <20261207103535.GK2668564@noisy.programming.kicks-ass.net>
+References: <cover.1796634200.git.namcao@linutronix.de>
+ <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-do_anonymous_page_oom_label-v1-1-de9bb3db3815@igalia.com>
-X-B4-Tracking: v=1; b=H4sIACmLFmsC/yXMUQ6CMAwA0KuQfrsEFmfQqxizdFCwBlaygoEQ7
- u7Uz/fzdlBKTAq3YodEb1aWmFGdCmieGHsy3GaDLe2lsqUzrXiMErdRFvUT9uRFRj9goMGE7oz
- XUDusnYU8TIk6Xn/7/fG3LuFFzfwt4Tg+0/j/f38AAAA=
-X-Change-ID: 20261205-do_anonymous_page_oom_label-bf4a9b85a852
-To: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, kernel-dev@igalia.com, 
- Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-X-Mailer: b4 0.17-dev-04696
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
+X-Stat-Signature: dqiz9ffcoqop4ko9akgjuzw7uo741fb7
 X-Rspam-User:
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 1eijatzjdz915ekjaiunxdyhzp9kmdxb
-X-Rspamd-Queue-Id: E49831C0009
-X-HE-Tag: 1796639646-973601
-X-HE-Meta: U2FsdGVkX18pDhCljFJzNE9Kg/XAcqjHNCDOvgJdr5++g2Pj+y08e/A69AoBDfZJYsYlzNKMyf7VB7s9BSKgw+OzdlRqJBDzOTbKTz83+8YRKmrehDy+QdkJBOA+WeytKyf6XbBBlgjaVIoL6qPDF1oZvcU0BMtA98qHfkorPScMpQeYf7vHpPatXgqeObzCByQ/ls0xyIn3ccOA6u0fnbliNRp5QFfEZPb1cZkSIf+YKzqNzD7m/o8Ksma+jVLWlRvgfBCeYhXByumqF3eICiRBEFSyS3dCLtxAF5CHeVmEuhVGrBvimdVOcN2lCX84ztto4YfE4lJX9smmYVOWQpvlrihkLEAeIu1nzNVMa1Mtbl46I67to3OO79B0sQ6UIUSve6NSGagvzdUzLjQsYyG69fzqdzHL3vsKnC/3/yoM/pCieWz4w8W3eSfGUI5hsvR7WhFWkLX6oqA07zrKwgKRdY/POR1/o3YRbcqkYtchpceqzqnMVSHXXJLFbb2qXvHnUUd6gFPy73qtAro5m/QsmddoJLTaUAzPSyhnDzIfqHGggGdAgOBEyEkrQd/JqCPx5TWmn/h3XpySiVJ8Od4VtrdjvHyzrMOkIq5kgW4T2quAebTCfoLQeID0vUSEtwhzeHmcv3WZyvlhD1PzO291qEXLTcsh853y+3StCt2CALMpDElh53Ku17Cdi5FlydJ43vsVmG/JMWFimNzDIlTO2dN/qSdKXgc3bLctY+sEfcLLI9Q3J48LpWP4wfXT5EwMWk0c/YjLUD05ezRMujpZnv6MgNt68fRt0vTNIqfdhQmDumV4esimoDdiLNzzVD+FNtutVYHgB2whA+oVYVDB0GKMeBECCPyRyX8Id2HhSEJvHzXhlKOCRPs/yw1+ksNeiQ19lxsmUL8FKT5stUx+mlgRFZSqK7MYrQF7FBYbJ51z/6fZ9MvmkDn9LbF1n6MHQtXO8pTufvrF7u4
- u/0FHNyS
- kz6hY1l+bnfo02nwzkM906RzIKW7xu0jeYM+vEV5Bdq1002GuvXhzPOE6rRzkNirHthL3i5S0inyo7pLQoh5ZktcIXhqoPSxBZTfdUueCRPnPXTEDbUqaNSVqEFU5JLmUXptT0w5hnapKGq2umtlBPs2cczFk52xgdJ21cUGcMqB+5+H827vow7w2QeiDhnzqyy/FMS53jmOJ5CGHsfHCNQNnm02zsWXJxm8QeZ/r38YJYcIs4HOa2ziVhL1V44CmLgh84gomPsm4P0K1/1ktbnjtMu/5R4oOLRV8f50FwStx4pz135TmeL9jRrzEwVXNccTcsTOh+qDt3JmejIJMuMhauivT2HDwZcvyUM379qvEfhq8NpvawzzCe/z1plMwhXzLPU/3wStLCp5CCA/bRNxWnkmICcU9w7rscVvW4ANJ7m2FSxxxOmmO1O72+N000Kqx1bQCkQRav360T4FpJmjPr7nilzpxD2qxQR/2C0BD4ImzsGrn2IjwOD6gZ28ALHdY
+X-Rspamd-Queue-Id: 6A8B840008
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796639754-788743
+X-HE-Meta: U2FsdGVkX1/2F06mSC3Yp0Pyz4U3NzezRm+qkVmC2TJ86oSa3wdbQ0IjHfrAbQ/Nh42oh9VGYG2V8vUzxGGVdH9l1EhxK8OAOI8bR46tB/eNS+aXusRV72G3u4lzq8G8jk6l6lzryc7Hb+mjE4fXytdNYMJHve2D0IwR8pQDJgNEb5rvcEWIUOBalhokLIcXnprhejmdQjqhnoPttyPSoQz4oRNc2uhZHKnq8gBOXjLJ8sVzNiwYEojA0jS9ufaJtEgUT/212zsBwH5x1EPI+AXPOiDDe7YGw+RHMeKZwvrgn+UQmGHkezJmziDBHU+4yF3Rljs2kWiYL8zYBeipC0gwWsng8bcIJVncJdDH06KOfpHlWDxguQD05fl1vivUGPedQWrt3GqsW+cfDV74YDgNn2Kj3fOSQ/iPD+ujUUyxPUbs21zxFTLQ1ov4xIou/RiBi9uQQYnPch+TSBbjf0YZcVAN0KHKXrkV5JWvov0s35iLtojKhNQcuTtWfiAYTfbPp4TSmhYc03j/1I5EEtpn+B8kSmZeNm3+RFlhTC9Rm1rbEG9yAox3VXCSk5zki/HPeEuNLyqy6xISEtFiTO0FH9S/2JS4sP9F5NxhXvXPNHUZyjhtM3vWaqnNLntYwe9g4rNyoaGpaTuE4zxnd/5SHW/M7JfK79+ax7Zzfc9X46PfY2/81NI0bThbQugwqUUxK0wVJSK/2nmC8r+oRcpBOF4fjfZy3HdMDspMcwb05J61Mg9ly+kmY02OMVDBAyHirhNcJ0d5VN5WSJO2coJmYP5tL8PzBKPwN7bzYYCgrmhrJpqn8HJZBMkC2XJ4cAkbxo9FcQh5yPM2rRly6o8uGGpGUwEurj2+r7VG7EaglGHgdaGz81MvLzbjqjORCJjhCm603kK/DvsqL+NNKAIQ27dokldovpEkEGIuXQkoxBmymBCBChbsiHirapy0+xJhcOpgpf/esqif2X5
+ mGXREmQj
+ QEz1F/FhKEco2pt4t8d/KZfw/WobeFH2efL+KN6t0lk9LSky6qn5xYdENsyZolHVEnaFcJ+/yJTFvnbbzhFTT5jhVWPgFSC38NglgrspewVDF0oUYfXKOYH6ET8yt+emrjPSpfZeEErlGBHfqaSBWD/Ix2E4uY+E7mtZXSJRFLjwWhupJeEuli6Ky9WVFx6WVTWVOKBDoWX2pjgKTTUo2x/c5o3YU3VFvuKpROl+PPL5ZYBrT/dtI+Sg63WvBUjvV6HIO+6TLRQZ7GvnS9BejESFioT55wjhbMcfbUxM5djwTpvmH8FFmU1kA7kUEMtoFhOPhn4A3BJKsO65y3v7feGFaDkNuk/foRoHJdrWdlK+t00cBAZWqFW/XJtNGEwVX9TCMq4V1te4ylEyWcHMQqkxUhg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,53 +113,17 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 085ff35e7636 ("mm: memory: move mem_cgroup_charge() into
-alloc_anon_folio()") dropped the preceding oom_free_page label, so there
-is nothing that continues into the oom label anymore.
+On Mon, Dec 07, 2026 at 11:00:59AM +0100, Nam Cao wrote:
+> PERF_COUNT_SW_PAGE_FAULTS is implemented by every architectures. This
+> complication is not necessary, as it can simply be done centrally in
+> mm_account_fault().
+> 
+> This slightly changes the event's semantic. Before, it also accounts for
+> erroneous faults; now it only accounts successfully-resolved faults. But it
+> is unlikely that anyone cares about that. Before Peter Xu's series [1]
+> which made this event consistent across different architectures, each arch
+> implements this event slightly differently, and there was no complaint.
 
-Commit a373baed5a9d ("mm: delay the check for a NULL anon_vma") dropped
-the other user of the oom label.
-
-So simply return VM_FAULT_OOM directly, instead of jumping to a label to
-do it.
-
-No functional change intended, disassembled code is the same.
-
-Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
----
- mm/memory.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/mm/memory.c b/mm/memory.c
-index 124b816b066c..3aa89d9d1807 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5616,7 +5616,7 @@ static vm_fault_t do_anonymous_page(struct vm_fault *vmf)
- 	if (IS_ERR(folio))
- 		return 0;
- 	if (!folio)
--		goto oom;
-+		return VM_FAULT_OOM;
- 
- 	nr_pages = folio_nr_pages(folio);
- 	addr = ALIGN_DOWN(vmf->address, nr_pages * PAGE_SIZE);
-@@ -5658,8 +5658,6 @@ static vm_fault_t do_anonymous_page(struct vm_fault *vmf)
- release:
- 	folio_put(folio);
- 	goto unlock;
--oom:
--	return VM_FAULT_OOM;
- }
- 
- /*
-
----
-base-commit: 7591a647c7f31081a71c7092c2529b0dd36cd016
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-new
-change-id: 20261205-do_anonymous_page_oom_label-bf4a9b85a852
-
-Best regards,
---  
-Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-
+Not only failed faults, on x86 it also reports things like emulated
+vsyscall faults. But yes, I doubt anybody cares about that.
 
