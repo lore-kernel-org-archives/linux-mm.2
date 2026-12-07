@@ -1,69 +1,68 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B03C4606A321
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 01:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE31C606A31F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 01:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeZM9N5o
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEHcjpQD
 Received: by kanga.kvack.org (Postfix)
-	id 4C1706B05B1; Sun,  6 Dec 2026 20:40:35 -0500 (EST)
+	id 55CC96B05B2; Sun,  6 Dec 2026 20:40:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 499136B05B3; Sun,  6 Dec 2026 20:40:35 -0500 (EST)
+	id 50DD26B05B4; Sun,  6 Dec 2026 20:40:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3ABC66B05B1; Sun,  6 Dec 2026 20:40:35 -0500 (EST)
+	id 3FBE16B05B5; Sun,  6 Dec 2026 20:40:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0AA1B6B05B1
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 20:40:34 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8176B1A015D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:40:34 +0000 (UTC)
-X-FDA: 85515482388.05.2FF3A13
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id D0330140007
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 0C63C6B05B2
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 20:40:36 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 20A40C0865
 	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:40:32 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WeZM9N5o;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+X-FDA: 85515482304.15.28EFAB4
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 7DB4D1C0006
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:40:30 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fEHcjpQD;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796607633;
-	b=qNmqkftSTFpcX1cV5Le+S025z0KKVNNt1ZEQMJyF3lQ0eBvHI/mhpJOcBzGo5lLT6P4A1E
-	GsJvkng5+NvG0HVITTU82EzdclVNpdoJeP7bi2FbzZ54Xvy6x4r6A8pgi3yykdz/KNvkhc
-	ThM1+4GJfsOk4FKYAdh0gAKuYdkJHsY=
+	t=1796607630;
+	b=2LTuBtpRa4ceRBZ0B1vK/IcJAVt2dV6T569dZvQjnmqqvkpjadCsc/QBdg4atJvlxQ2gxg
+	ybBIdjcR+35NFr60TxO+Cr6+n4fHznU1flCrCPaTTxxaCxH8WVz1ijGlfsg06f1RgZ7oMm
+	iN46ZqPp/q3miNJAdpte5F2Sn7Jso0I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796607633;
+	s=arc-20220608; t=1796607630;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3xaMZGABRL0gnMJ0ndEZlp6OMHhdWi/SvKSegPlwl+0=;
-	b=eZ5w6seE4hJ1myAP1NwW9OInWMEJXMWnpQIH1nl8jh2dsa3Vf2w8e9rqyacGXwbTLaSB8d
-	dJFqWR9fxG3FU4CnwxJIWNjPmQYKbm4yrneuJDa6UM/vdpXDseiI9hbNe9lL12PHf12c86
-	CsRvzpYyQNTOKtOkwyEZZKgzIg6LKYE=
+	bh=ZhG1yM98JRNYcb7Tq/c9wzR1LRGR5yo3UKoaMCbUXAY=;
+	b=NK+b3ke6sSQe1IKygJxn/4E7gNESKK4rHg8IhDw6gaaGFZMt8CKNSNoTdz4Tt05KHSCwGr
+	yb7jOxvLZClLvIXCZloDpE7QwOeoOaTFirGjVuHmenVnQv3MWspUbA5zUypsAVGafDD21X
+	xUPAXKHV1L4OEICRxWM2jSrYqfGKzkQ=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WeZM9N5o;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fEHcjpQD;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 34B16429D6;
-	Mon,  7 Dec 2026 01:40:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46E6F1F00936;
-	Mon,  7 Dec 2026 01:40:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BF81A60EE9;
+	Mon,  7 Dec 2026 01:40:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA901F0093B;
+	Mon,  7 Dec 2026 01:40:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796607632;
-	bh=3xaMZGABRL0gnMJ0ndEZlp6OMHhdWi/SvKSegPlwl+0=;
+	s=k20260515; t=1796607629;
+	bh=ZhG1yM98JRNYcb7Tq/c9wzR1LRGR5yo3UKoaMCbUXAY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WeZM9N5oCrL6HmMiKIvTV1l+ibKE1EJ3E0AfbXCSa/vbXiNCGWQ4JTPRf067K51sI
-	 zNcNqPqdqBD4Gy+PxPzneLQC/A9ZKsq88xDfsGvXBE1mpfP9gGldk+gPFBFNEeeeQI
-	 2vEbn34vOd2J+hV2pUpaTNJDDAAkjy18+hv9Jca9e+coEtCgnFq3cBnmnONchJtZhX
-	 TAFI9KxjvMJhQizYcmEuICAO0YGqlZFrf6Idw/6anu8GxAL0hDSh91CFXclcephBK7
-	 ISfEb2sWnVAiMgfOMZaQWB/vPaYqKjmPBDw/aRf0YWh8cnv3kjkl1yqe/hFC6wkh4A
-	 JAy2GYBNPViTg==
-Message-ID: <sashiko-outbox-253095@kernel.org>
+	b=fEHcjpQDhUgn5ILrrzGTF7mDO8n8fDg6/vr+JmoPN2V974e5iYcOXhkakaxV5zsSx
+	 TMb9C/yMBY1q4tJoTJhIy0XMAu6iZ2HBXxhIsKWHlOkspLaYpYpNvbzuW6agoKsQcv
+	 NelgVMvRPE2UqYhnjimRgxHkANfJ7zL+wCWQoczo3T/mbyeaO+tcIGy305wX1eAv3L
+	 4s8X/DdiLo25cLjlEMKtN9eZm5M0+RVvI+cGSgN6+aEL4cXb4KtuslUFmKERUtTlrz
+	 /A5dITReYf7C9tD6FnUYpHCjYwTHL0U+iqzUNeI/EslWiYYDPdUZtX8iQ2NVrLcHAM
+	 vcXL2dScG1AKw==
+Message-ID: <sashiko-outbox-253093@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 5/7] sched: Extend task command name with
- TASK_COMM_EXT_LEN
+Subject: Re: [PATCH v9 3/7] treewide: Prepare for expanding comm length
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Zijlstra" <peterz@infradead.org>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
@@ -73,26 +72,24 @@ To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Shao" <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com, "Petr
  Mladek" <pmladek@suse.com>
 Cc: kernel-dev@igalia.com, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261205-tonyk-long_name-v9-5-98244983d8b3@igalia.com>
+In-Reply-To: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
 References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
- <20261205-tonyk-long_name-v9-5-98244983d8b3@igalia.com>
+ <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 01:40:30 +0000
-X-Stat-Signature: 91ene1qerkarzm3tfrm4gngwcszhbe8j
-X-Rspam-User:
-X-Rspamd-Queue-Id: D0330140007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Mon, 07 Dec 2026 01:40:28 +0000
+X-Stat-Signature: fk5u8pqcwiq5zzdcamuss37wtcixrg6o
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796607632-880396
-X-HE-Meta: U2FsdGVkX18Z6KYFEUF0XEr0TP7UdiNxzAy41Y6phQpcZcJeWylBhdVcgWpk4uieZnAaNjYq3TG+9L/UI7MIJfdyxhWN+/gqe7M//v4TqJLKH2NWGK8S/KNvUa2MZX1qrjS2O7fzrcEZiymCV0d3+4sFv4cGtxJP5stKjj1d93gPLqse4z1KwG2FFqGOt8eBa1ABbUw1ifXd8rBDFYr9m5nQ0PIO+LY+wWgS28UBbXSGT+Ww6QK2OlHIVtH9Q3lykqVHj/7XcBHh4zB/hUDwK8Wpdf4/Ntj1moG67rBoTZ3d1Zm6ONU+oWqh1Yh+uok77nir7BGIQyCtE9pwk4srDUeOBAiaPgslwWUBrfNY6uRYkXJmxfdcRJ+fNopETdiq9uKXBkQbkBcPdbqKzFUSqMqLbjpZpfgYavxeX/tnh+ixatrcJFcQC5i+qK02YBtkp5ghX41Lsn483XtTt4U9bWagCwQX+gQDAIxUH1AfKyXpZ8PV3ja0RcgwuOTSk0WK7OzLmb7AlhfxoeSqZoaP+bQLEHZWbZz2hdxdRPqkXpAkQpWhavfNULSej0OKlitpKfwbFFC8jLJnVcxmM3BnpbBd4t2kcau5Bs5eqcYy2lCUJ61WZrmTlQzQfScWIwZQZHRTExM8pNM186YnO9wU8NrcA9RS/UxvDM9y4JQlWCcMJupgmUC4V/aGAkp5copEnUzktKIGpD73mmfMIjm5Epg1uGACPnfULHfni7rMtS4/+47R1qX2l9eN9ydObSYLbZkY8RFBvBflR2MUBeW9ARSHC/Cmbx+rsI0oBCkiFsTBW2Y9KjNOz1vAk/raq5IPVIglFwK/289i7s9a9+XlMFdzuqJeqTQZKQUKm92iSiKSJTaWe+cyhwDyqiBcH/0wV/NH2SZV8pyg9lqwUyjcu63/i2H50N98o0W+U6M/0E5AwqGYctpiGWvL8SbxiHzO22Et9FPDZ0ibHEsfLEf
- kKJNM+7I
- 0VNvWZOdB49EyMXgmmXvvCFTfilJ51A+ouKrt4UJZFQzf36FjRZw002coQeEMuVV6z01R3q9OIk1fQPxDIRekd+9gq8KmiVdWpj6Oi+XyKToVs+Xz/yUdbxJVoGAAftGZfNP+w8SYffD5NiRRlqrOunIemGLHlz3Je+NiECpYyT5Vu7dfTjbRRZz9Ln/iSe0chRKi2fRlvdwSgynrs/PEeGsZj9rhKHF5kcnvXUr/YHt+oD5mkPueOH4hiLBLKEVZPCgtLs7nM3K+Om1iqro2lQeL+XP5O7HWGW8WID9J08iiolvi5X7MqBa4CnQn2O5bCkXc0WJfbSAIuBQcxFWGPI2O9nR3u1VmOuUrXdTvZSv9QowbGCimTPT/45pk0vFbeUtS+GqdM89wZQh/QvXYXEyXvroG1rO5xo9RI3brR1be3Y+NfDfAnizYBIHg+5u/+fPDEiS9KUFlHt6ZOu+befsbeRgyXO4P6l/5x2RPg1wnXsr5kK6dLLU2pg5fsuQXIKuFFCVhvRB51H4fCLPFbrGO74U/xvgi2hliquudnI2LSjmU9SunY3VffkvJ1mG2pj4M1aEswQ92KSiWo+Khq03ntqsqXERbkTlwhOAnRC0icMKCu5gQ1qyCMp2E0D3/O7NL3eO5qwyCs+SVcc3aNYiQv3k89LlNCTxmmfBK/BFngpQ3jXCZn+2kfPxbwr1bAWgVQBNWOdXYxawTpzNPF2qbTzEagNEW//OqE3TBl96+smMP0p5YFWIWztzjCKa33FPBIgEweli8EGoIolV+8AUhTkyzKMsliYhb/rXe4PjFqJCiq9Z1BG7Yw7NZvRGHZ2HR97Ov9bZp0ukH5uu57SAiAQ4fstaYIX4Z8hzEDJ3zyXs/4QTZOfM8EtTWB1aRl7l5yDhoRQGe1tAl5up++HVm+4QKrgJxKpxZnUCAjqFwIlZSHduwK7dNWHahQAmrHdZC4hhtJ27ylYtquY6belWKR5Jp
- 26BE9+6X
- z8G5qTkSr1C7Fv3NzDU2lw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 7DB4D1C0006
+X-HE-Tag: 1796607630-650521
+X-HE-Meta: U2FsdGVkX18quEaZ8aUn5FACLdswHZkDDtZw2KlsihJ37FHW1yQnFWbQSPpyGmv28uxGa3ahcL5717yMFIDrWFDYyXPMkQwG3KFK8Js4ONB75b69Elg4K4uz3zgCCFF/UpVuU8PwLTu1t3pGxaBM53ArYXF4TmVdQmUgkEyDFiHXRi3+iaLCbxNfQxOZsUiKLho70CK93emv531d4U6Y5nPSexcUjX5eY7puCoPYNUQqaRMLoRvslXVuoNGr7EF2zDqv+8oWNEB7Ipvg5CBneAE29WgsIMlCofcMP0s3g5cAdBW4SprdYVQxpFp6IGD0WyGSkpMOvMK8IC2HTOh93ydBZrK6DpOd6ZQU8vQ7HX4w53FE83mP2YZ0BMbsSIt8klBw8Ehl/mDT/CDVgYlc1OYjwoDSgNeSi5OzyqeE0LeuE68n6pXUX0LUolmsJ7iyXCjeatQj4hBFdFkjSEUIEZ+GSkT/dVrKluRVF9O31/FWLTjRxcNBR67DP5cD+dfRQeJmIe/LSOUfCQqL6gY4XYBV15EeDHRpaAyyRVvMdfY4fNY6fjNUrKMlHfMJSPr0DB6IH9ctKM/H2rI+yucPmA++5n/eoptY1/xGvlF3e3KZ9Bn4gRSgsu5K+/Sp014eKrnZ7xM1V4LLqgGN9rP66kdmXGuGlW5muuXaeKQKE5M9Wme9KtgHjlHXt/3OrA0F53e8p+EAavI7FSJEzawIQRknFFTknqTM8YjdGu6VoWWCqnbRRsDrcbaN5ouPb+/iI/1oUqijwexj6tccOHxDO7UxdZug6CEmvqOYREVayni0rTU47KcutbWm5NNaaopm2LFs9B9qLXbWQNZzlYJhZ9uekvtARpKW/5HPsFP8mXvKCy+FXRkeXxHWol4LHD+n+WXISpShLnv6qDzlREpMDHI+yti3QpTc7Y+llh3hjIZ2y/YATStSEQTTB/QyF8kP1K7Sk2/RXg2FdEACwLH
+ YEqB0Q88
+ uZaGSyBWBRN3sUZDq0YTRxz6mIrYvQrniWINyl2PHiXOpCgmVUSZlxmzpt4WqRRelLl88HoJzlHZgIYh0OmZob9ToI+3NrjsPYr85alY3V4ZBmoh7/+5KplWeUREd4tb8NFIw4mIunfPNTqfCxUjHWZ+GF2SN4ieEXEolBk2f7OAdP1dlMH7Jm17qMC7Ga/OKBKcrNdwmuXoUh/3uhdxGPPEa3vE9+7RiIXOLSkMrik6NcEHK1EazixCPxqFe4+HG3PjPwrU18ve038OU1Hd9y2sqR4DXRf6zu70y3//SlVvElDyPL/Hfc7UJnj10fdkkQH9IOLUZ5BdhfrP0hzINjV1ZC8e8Za6NOe3Cvbd5KazuTkR+HUYtbzrSdhkoL6CRO8SZblENzeCU6CS7c5yq0EnZSeakDi8YCcpw8AzTUzhVc5dbnY0hWxlhK5y/TC4BmMZQ/iX7fynbtFVYyuCPCYD2QqeLwXDoNw4yShdaQhyAV/20umEVH4R+6+PrOOLPydU1xq6YhvetrO/2idzNCQN/84q5T8itqId0h+cGsVgfIXwpfMF3T/tJgsveZDdEvgrzD4mKNNE6m1SqgLPRNzSmlFeLOWOn/vRX4Tg0XlJNyRKPYEk3Z1fgjNt3RsxfjJ4Nt1ieSkUSejdv8yHjw9BnRf5XqD4MqhLEiHOFfVgKgigNJ6qstBNteOl9dFAfba4LOZMqGU3I/QaaK2A1HwfHZh/5u/NBY7oE3sPFw8UZFhmkkFMKrcXm1YFqcObUAtbM6CxCwFIUqjHWk+nXBc2TRGzsQ9u7BTTNAr3HB0fLx3SCfjeqtPuGGsfb1xHF/8cUBKFTHJpL6xhL82TH5YINBg2jPcKQv75G1OjzGcZcRj6ah6MnoS70A6m8ELasqVvrWpwOAoh7dGRI/sRIpShj0C5/tjkIVICsxjraZqato1g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,149 +101,161 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] drm/i915: uncapped allowed_task->comm in
-  intel_display_driver_check_access()
-- [High] stm: missing current->comm argument in stm_char_write()
-  strscpy_pad()
-- [Medium] selftests/bpf: negative verifier tests fail with 64-byte
-  task_struct::comm
-- [Medium] sched: existing userspace APIs expose uncapped 64-byte
-  task_struct::comm
-- [Low] lib/string_kunit: string_copy_task_comm() keeps TASK_MAX_LEN at
-  16
+- [High] stm: strscpy_pad() in stm_char_write() omits current->comm and
+  breaks build
+- [Medium] drm/i915: intel_display_driver_check_access() misses
+  allowed_task comm cap
+- [Low] drbd: drbd_thread_setup() caps current->comm to TASK_COMM_LEN
+- [Low] treewide: commit message has \n typo and inaccurately describes
+  changes
+- [Low] blktrace: redundant strscpy_pad() under raw spinlock in
+  trace_note_tsk()
 --
 
-commit 7bce6f501da736f6bd984badad834c1cf8bbaa59
+commit 78cf69b4efad616f2cbe2d0c0640f37b21fd0a13
 Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-sched: Extend task command name with TASK_COMM_EXT_LEN
+> treewide: Prepare for expanding comm length
+>
+> A lot of code make assumes correctly that current->comm has a length of
+> TASK_COMM_LEN. Before expanding struct task_struct::comm, prepare the code
+> to work with only the TASK_COMM_LEN subset of it.
+>
+> Use the optional size argument for snprintf to make sure the copy will
+> match the destination size. For strncmps, set the compare to one less byt=
+e,
+> so the compare can work if one string is capped by TASK_COMM_LEN and have
+> a \n as the final byte, while the other string has a character on this
+> position.
+>
+> Signed-off-by: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-This commit defines TASK_COMM_EXT_LEN as 64, expands struct
-task_struct::comm and copy_task_comm() to use it, and caps
-proc_task_name() and prctl(PR_SET_NAME/PR_GET_NAME) to TASK_COMM_LEN.
+[Severity: Low]
+Is this commit message accurate?  A TASK_COMM_LEN-capped string ends with a
+NUL byte (\0), not \n.  Also, snprintf() does not have an optional size
+argument; the i915 and nouveau hunks add a %.*s precision specifier to the
+format string instead.
 
-> diff --git a/include/linux/sched.h b/include/linux/sched.h
-> index ecdcf501b28a1..02cc6f0691e09 100644
-> --- a/include/linux/sched.h
-> +++ b/include/linux/sched.h
+The changelog also omits the changes in kernel/trace/blktrace.c,
+kernel/trace/trace_events_filter.c, and drivers/hwtracing/stm/core.c.
+
+> diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_mai=
+n.c
+> index 890d1c898f239..c2f4929a10282 100644
+> --- a/drivers/block/drbd/drbd_main.c
+> +++ b/drivers/block/drbd/drbd_main.c
+> @@ -304,7 +304,7 @@ static int drbd_thread_setup(void *arg)
+>  	unsigned long flags;
+>  	int retval;
+> =20
+> -	snprintf(current->comm, sizeof(current->comm), "drbd_%c_%s",
+> +	snprintf(current->comm, TASK_COMM_LEN, "drbd_%c_%s",
+>  		 thi->name[0],
+>  		 resource->name);
+
+[Severity: Low]
+Should this keep sizeof(current->comm) instead of shrinking the bound to
+TASK_COMM_LEN?
+
+drbd_thread_start() creates the thread with kthread_create() using the same
+format string, so copy_process() populates current->comm up to
+sizeof(current->comm).  Once task_struct::comm is expanded, writing only
+TASK_COMM_LEN bytes here truncates names for longer resource->name values a=
+nd
+leaves stale non-zero bytes past index 15, breaking the zero-padding invari=
+ant
+of task_struct::comm.  Keeping sizeof(current->comm) or using set_task_comm=
+()
+avoids both.
 
 [ ... ]
 
-> @@ -1194,7 +1195,7 @@ struct task_struct {
->  	 * - set it with set_task_comm() to ensure it is always
->  	 *   NUL-terminated and zero-padded
->  	 */
-> -	char				comm[TASK_COMM_LEN];
-> +	char				comm[TASK_COMM_EXT_LEN];
+> diff --git a/drivers/gpu/drm/i915/display/intel_display_driver.c b/driver=
+s/gpu/drm/i915/display/intel_display_driver.c
+> index 204810a11e463..782d1590e7c67 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display_driver.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display_driver.c
+> @@ -443,8 +443,8 @@ bool intel_display_driver_check_access(struct intel_d=
+isplay *display)
+>  	    display->access.allowed_task =3D=3D current)
+>  		return true;
 > =20
->  	struct nameidata		*nameidata;
-
-[Severity: High]
-Does widening comm to TASK_COMM_EXT_LEN trigger -Wformat-truncation in
-intel_display_driver_check_access()?
-
-Commit "treewide: Prepare for expanding comm length" capped current->comm
-with "%.*s[%d]" for current_task, but left allowed_task uncapped:
-
-drivers/gpu/drm/i915/display/intel_display_driver.c:intel_display_driver_ch=
-eck_access() {
-    ...
-	char allowed_task[TASK_COMM_LEN + 16] =3D "none";
-    ...
-	if (display->access.allowed_task)
-		snprintf(allowed_task, sizeof(allowed_task), "%s[%d]",
-			 display->access.allowed_task->comm,
-			 task_pid_vnr(display->access.allowed_task));
-    ...
-}
-
-Both drivers/gpu/drm/i915/Makefile and drivers/gpu/drm/xe/Makefile enable
--Wformat-truncation unconditionally, so this breaks i915 and xe builds
-under CONFIG_WERROR, CONFIG_DRM_I915_WERROR, or CONFIG_DRM_XE_WERROR, and
-truncates the PID suffix at runtime for tasks with long names.
-
-[Severity: High]
-Will CONFIG_STM fail to compile in stm_char_write()?
-
-Commit "treewide: Prepare for expanding comm length" dropped current->comm
-from strscpy_pad():
-
-drivers/hwtracing/stm/core.c:stm_char_write() {
-    ...
-	if (!stmf->output.nr_chans) {
-		char comm[sizeof(current->comm)];
-		char *ids[] =3D { comm, "default", NULL };
-
-		strscpy_pad(comm, TASK_COMM_LEN);
-    ...
-}
-
-Two-argument strscpy_pad() treats TASK_COMM_LEN as the source pointer,
-breaking CONFIG_STM builds.  With this patch, the stack buffer comm also
-grows from 16 to 64 bytes; sizing it to TASK_COMM_LEN and passing
-current->comm to strscpy_pad() would fix both.
+> -	snprintf(current_task, sizeof(current_task), "%s[%d]",
+> -		 current->comm, task_pid_vnr(current));
+> +	snprintf(current_task, sizeof(current_task), "%.*s[%d]",
+> +		 TASK_COMM_LEN - 1, current->comm, task_pid_vnr(current));
+> =20
+>  	if (display->access.allowed_task)
+>  		snprintf(allowed_task, sizeof(allowed_task), "%s[%d]",
 
 [Severity: Medium]
-Do the BPF verifier negative selftests for task->comm need to be updated
-for the 64-byte array size?
+Should the sibling snprintf() for allowed_task also cap
+display->access.allowed_task->comm with %.*s and TASK_COMM_LEN - 1?
 
-Because task_struct::comm is now 64 bytes in vmlinux BTF, the verifier
-accepts accesses that task_access_comm1 and task_access_comm2 in
-tools/testing/selftests/bpf/progs/task_kfunc_failure.c (17-byte reads) and
-kernel_btf_array_out_of_bounds in
-tools/testing/selftests/bpf/progs/verifier_btf_array_access.c (variable
-offset masked with 31) expect to fail as out-of-bounds, causing those
-tests to fail.
+allowed_task has the same TASK_COMM_LEN + 16 size as current_task, and
+display->access.allowed_task is a struct task_struct whose comm will expand
+too.  Since drivers/gpu/drm/i915/Makefile enables -Wformat-truncation
+unconditionally (and -Werror under CONFIG_DRM_I915_WERROR), leaving this
+call unbounded will trigger a build warning or error once task_struct::comm
+is expanded and truncate the [pid] suffix in the debug message.
 
-[Severity: Medium]
-Are several existing userspace interfaces still exposing the uncapped
-64-byte comm despite the commit message saying existing APIs are capped to
-TASK_COMM_LEN?
+[ ... ]
 
-begin_new_exec() calls __set_task_comm() using sizeof(tsk->comm) - 1, so
-execve() of a binary with a long filename immediately populates up to 63
-bytes in task_struct::comm.  Beyond proc_task_name() and prctl(), existing
-interfaces that still read or format the full comm include:
+> diff --git a/drivers/hwtracing/stm/core.c b/drivers/hwtracing/stm/core.c
+> index c7715439964e8..387f7596c0a9f 100644
+> --- a/drivers/hwtracing/stm/core.c
+> +++ b/drivers/hwtracing/stm/core.c
+> @@ -634,7 +634,7 @@ static ssize_t stm_char_write(struct file *file, cons=
+t char __user *buf,
+>  		char comm[sizeof(current->comm)];
+>  		char *ids[] =3D { comm, "default", NULL };
+> =20
+> -		strscpy_pad(comm, current->comm);
+> +		strscpy_pad(comm, TASK_COMM_LEN);
 
-- audit logging (audit_log_task_info(), audit_log_multicast(),
-  __audit_log_nfcfg(), audit_log_task(), audit_log_lsm_data(),
-  dump_common_audit_data(), and ipe_audit_match()), while sibling paths
-  like drivers/tty/tty_audit.c stay capped at TASK_COMM_LEN
-- coredump %e expansion in fs/coredump.c:format_corename()
-- taskstats ac_comm in kernel/tsacct.c:bacct_add_tsk() (up to TS_COMM_LEN)
-- ALSA OSS process-name matching in sound/core/oss/pcm_oss.c:snd_task_name()
-  (now matching up to 31 characters instead of 15)
-- kernel/bpf/helpers.c:bpf_get_current_comm() when given a buffer larger
-  than TASK_COMM_LEN
-- /proc/PID/sched in kernel/sched/debug.c:proc_sched_show_task()
+[Severity: High]
+Does this drop current->comm and break the build when CONFIG_STM is enabled?
 
-This breaks existing userspace consumers such as ALSA OSS configs written
-for 15-character names and creates inconsistent record lengths across
-audit paths.
+The two-argument strscpy_pad(dst, src) treats its second argument as the
+const char * source string and enforces __must_be_cstr(src), so passing
+TASK_COMM_LEN fails to compile.  If the policy lookup is meant to use only
+the TASK_COMM_LEN prefix, declaring char comm[TASK_COMM_LEN] and keeping
+strscpy_pad(comm, current->comm) also avoids leaving uninitialized tail byt=
+es
+in comm once task_struct::comm is expanded.
 
-> @@ -2050,7 +2051,7 @@ extern void __set_task_comm(struct task_struct *tsk=
-, const char *from, bool exec
->  static __always_inline void copy_task_comm(char *dst, struct task_struct=
- *tsk, size_t len)
+[ ... ]
+
+> diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
+> index 8cd2520b4c99e..edc1377c3e3cb 100644
+> --- a/kernel/trace/blktrace.c
+> +++ b/kernel/trace/blktrace.c
+> @@ -214,12 +214,14 @@ static void trace_note_tsk(struct task_struct *tsk)
 >  {
->  	const char *_src =3D tsk->comm;
-> -	size_t _len =3D min(len, TASK_COMM_LEN);
-> +	size_t _len =3D min(len, TASK_COMM_EXT_LEN);
+>  	unsigned long flags;
+>  	struct blk_trace *bt;
+> +	char comm[TASK_COMM_LEN];
 > =20
->  	if (!_len)
->  		return;
+>  	tsk->btrace_seq =3D blktrace_seq;
+>  	raw_spin_lock_irqsave(&running_trace_lock, flags);
+>  	list_for_each_entry(bt, &running_trace_list, running_list) {
+> -		trace_note(bt, tsk->pid, BLK_TN_PROCESS, tsk->comm,
+> -			   sizeof(tsk->comm), 0);
+> +		strscpy_pad(comm, tsk->comm);
+> +		trace_note(bt, tsk->pid, BLK_TN_PROCESS, comm,
+> +			   sizeof(comm), 0);
+>  	}
+>  	raw_spin_unlock_irqrestore(&running_trace_lock, flags);
+>  }
 
 [Severity: Low]
-Should string_copy_task_comm() in lib/tests/string_kunit.c be updated to
-use TASK_COMM_EXT_LEN for TASK_MAX_LEN?
-
-Commit "lib/string_kunit: Add test for copy_task_comm()" defines
-TASK_MAX_LEN as TASK_COMM_LEN (16) and BIGGER_LEN as TASK_MAX_LEN + 3
-(19).  With copy_task_comm() now clamping at TASK_COMM_EXT_LEN (64), the
-bigger destination buffer subtest passes 19 < 64 and no longer exercises
-the clamping branch.
+Can strscpy_pad(comm, tsk->comm) be hoisted out of the loop and before
+raw_spin_lock_irqsave()?  tsk->comm does not depend on bt or
+running_trace_lock, so copying it once beforehand avoids repeating the copy
+inside the IRQ-disabled global raw spinlock when multiple block devices are
+traced.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-tonyk-long=
-_name-v9-0-98244983d8b3@igalia.com?part=3D5
+_name-v9-0-98244983d8b3@igalia.com?part=3D3
 
