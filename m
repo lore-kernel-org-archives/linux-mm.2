@@ -1,129 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09B0A606A335
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F5A1606A699
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Onz3CwGf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCZZlR+C
 Received: by kanga.kvack.org (Postfix)
-	id DC1ED6B05C0; Mon,  7 Dec 2026 09:42:35 -0500 (EST)
+	id 054DB6B05C1; Mon,  7 Dec 2026 09:42:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D99606B05C1; Mon,  7 Dec 2026 09:42:35 -0500 (EST)
+	id 02B4A6B05C2; Mon,  7 Dec 2026 09:42:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CAFD26B05C2; Mon,  7 Dec 2026 09:42:35 -0500 (EST)
+	id E5DB16B05C3; Mon,  7 Dec 2026 09:42:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id AB1A76B05C0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:42:35 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 952236B05C1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:42:37 -0500 (EST)
 Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3E122A09BA
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:35 +0000 (UTC)
-X-FDA: 85517453070.01.CA6CD67
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 1344A180009
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:32 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=Onz3CwGf;
-	spf=pass (imf06.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.48 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1D11DC09E7
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:37 +0000 (UTC)
+X-FDA: 85517453154.01.F142EA8
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 12B4D1C0012
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:42:34 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lCZZlR+C;
+	spf=pass (imf18.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796654553;
-	b=0vyBjcbbhJfXdX2xsZSuWEzblcBST2nYGqIxXk/A8soD8V+hYo8mry9E6UV6YrfHGdTIkm
-	0HfuRaaVD7tIXuLUKaPhgYDowjRB0CZa+5zw2+sAND0Mc0oVxsOedSzAcYBqwKcv0z/46F
-	cWwOr9QBFU7BJwFKtSUnUqRJNDbayD8=
+	t=1796654555;
+	b=qpxDyondM9Yqp7RkLHQGnF8mDPFolXmRAIBE2BMHRkEcnP8Drkc2dsheZhAYN/EPYX3Ad2
+	SePBAKNsYssrTI7hOcdeMn9pSlp/BZ6uM95tMoFmL+C+vrYB5d0BJlVB+y8wQCf5lhA1DV
+	/KEBasYNsvvNPhlUM55zuH35XatK5Xo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796654553;
+	s=arc-20220608; t=1796654555;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AHWOtK9jytMpI3XOyJc584o0cGfR1yvwvJY3i5snpHM=;
-	b=JGVWWGYxM7+xM6XpariFvuRZ8YdhkpmvJvYNRxlrHB3PlNlqYtfIK7zOMTiQIcGKReQZCi
-	6fd6MdFObOqKX+3lqR6ZafDHIhpg3wIOYlcIG40s1vKSrGh1SPY9NIqUP6g2sGr85MO+qp
-	oeYB8N72lM7RuebKnjK0v5t0jjNFIp0=
+	bh=Ge13oA5FS2X7GUjBcXYT/VRRQyPzRgwfzTISPnlSuEo=;
+	b=UbfiRm18Yku/mBNRZsI231xBwFjHeUlx7Ke/Rk2lVRGWDi/ca6QafjHwep04F3SSBpw7my
+	b9/PkwxehFS1e2EKsQTf+++lw5eOARbpemEMu0bHc5qbWEIhTMeyY1EBvmiVVZxQ29deKx
+	4SKHajdbm9x5iw3YdqnvqamZRNB9zSY=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=Onz3CwGf;
-	spf=pass (imf06.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.48 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so26475905e9.0
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 06:42:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796654551; x=1797259351; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AHWOtK9jytMpI3XOyJc584o0cGfR1yvwvJY3i5snpHM=;
-        b=Onz3CwGfBigORZxKKj0SqPVY7AU0JCY6o3F9l6Ql8mQW6+NEy+zxHSgXPJb94SwVfi
-         yjQFk7g19bbaXOJzbn309zAYrDYQtmvkkBNeWTl66bztM8bq7neuFibpe3G2+xWC6u4d
-         xobaKXnodSvn7f3cQarahZKp8FOyBmoh14JffQ+M+jxehCOIrCfAvGX6wcuw1YNHum7r
-         3Ka5qunYjqd3MZ9zmnAcnxz07diaZ+e2WNIMJ+6OarZuz/posGWxdFjxMg4EDXjcU2gw
-         syHyRKCyfpCAzUvzy+vaP9yEVHxnmoUHbRxscF60m+hqv5py/C5gBQ9ht4r4BHTASsid
-         HhjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654551; x=1797259351;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AHWOtK9jytMpI3XOyJc584o0cGfR1yvwvJY3i5snpHM=;
-        b=unYz9DxXniFnf/LrApUrFx3Tc/fWFkXEflFRlO6DTrocZnVD8DcUXS2zcJHgAzsa6Q
-         T4sp8rdjq7u16pRPaEs/WMnC7d+bre12Z7nNvaz6IJ/CDqMORSmi6Av8jSzRq9oBxfw1
-         YqFXk5qpIroo7ZkMtpOepuTqLVhd7yIWBHehNHMwtnRuLzfIHILe+tfrTlSWRgy4G0qs
-         avnMxpf9jyyEutVfV7cGHDNmMo/2XlrcBB5tcSxntWbUk6Nct9GIMv/bOEdpPv/56uuR
-         skVV0Km9x57nR2aeZchBWexEjo5jT5AjZuBAL4+c5PVM7F9ROFrKeFDh/bkY9lraL36u
-         JUVA==
-X-Forwarded-Encrypted: i=1; AL+hErE/mv+O+fvE4gAUfRBuDEP75rdih1VhtmDm7ze09NGvGgYfI3CXbHbbMfHW5YLSS9+msHFIpqlO7w==@kvack.org
-X-Gm-Message-State: APuU4Z8K9Z11vdRd2E/JwexrveDItLKoZaBP2/+lJhV//ntkymYIFt5b
-	GKZaANjWdR3CrbkXrLilnIKnF0m+vdncHEDXrxhlAq2yfCsQZql7A82P8gH4LnmUcLk=
-X-Gm-Gg: AZFdTZdYaLTPDBrTlp79bPolBP7HVLpwMoMZVysTN2vBlkW5X6zmPl2p0oNhckB8JLU
-	y/Tk24yVFaVMZpj4LAllLgnodh4tGoWqie4itjMV0jVporhMOeJ9ED8ZviNl5u7m9Q8rZxUCDvn
-	Saf4R8LV0gTz9olNTItANSpONh2AFR2JQKhReyj/xBEyu0Q03WPgeRObWw7hIT6QuibZeLs95o7
-	c97izTBxc4j1B6Wjr2lxGZzmW4+3JST6ppl0XROUNXlsF0h/bQpgi4wCVQIhk44LywSTLIzygRM
-	jYK+nMUaJCQhVykgQ3/dA08aJ2HHPDO0aKsuCsg25zkkARfBFRqnwsAyqonZG2FE3Jyy/A6TNGq
-	eSczWZYnXQlIuoqNjvS053i8Hgrm+0N6s5Xl+I6iqs4JULewjuDIp6R8rZ6NFnzMB/Zer+wbE9X
-	TVStJiMkIU5wZMLGkFceqvAjsEWaVNEPfy5LLAMqTGEUk8g86n6lv3FVxAzSU2wPz2hYJOt3EOS
-	2tbTNpU3GIWWiKRD9FpAZGxHX2lO/k4pO4beUhniDl9JVOEf7u5FVdr7vGBOoMrs42wAAEqNIOh
-	0EYb3sOrq+ghyDE3jU/K8HAoIKWMJ0YPCsU=
-X-Received: by 2002:a05:600c:4595:b0:4bb:c483:ec99 with SMTP id 5b1f17b1804b1-4bbeb6ec489mr204488435e9.4.1796654551457;
-        Mon, 07 Dec 2026 06:42:31 -0800 (PST)
-Received: from localhost (nat2.prg.suse.com. [195.250.132.146])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm441241515e9.2.2026.12.07.06.42.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:42:31 -0800 (PST)
-Date: Mon, 7 Dec 2026 15:42:30 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: sashiko-reviews@lists.linux.dev,
-	"Paul E. McKenney" <paulmck@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing
- in exit_mmap
-Message-ID: <axbF1lkAO8Fo8bq-@tiehlicka>
-References: <20261202212147.379270-1-mhocko@kernel.org>
- <20261204090827.568530-1-mhocko@kernel.org>
- <sashiko-outbox-251335@kernel.org>
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lCZZlR+C;
+	spf=pass (imf18.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 55FC5443A8;
+	Mon,  7 Dec 2026 14:42:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A9D1F00A15;
+	Mon,  7 Dec 2026 14:42:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654554;
+	bh=Ge13oA5FS2X7GUjBcXYT/VRRQyPzRgwfzTISPnlSuEo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=lCZZlR+CzDw8gZ+kHsixstEgWnyBqkJUKG8BSynDAlLW8yyfRicuD8LfCjqIteh4Y
+	 ou8kdqYEaD56PM40ZEDATlTLKeUa/zCldYTCVWXL0QrbSeR4f+UygW+J7lgixBh/nC
+	 SvgBbergYy1FjiF10Z1MtApVLTiZHaPMHFtuI9Hm58bXiZ6kJVzrsMwgXfXMjW7sT6
+	 AU1ULbXIuUVHCly9x5aspd/xiKL9ESWpRj0AFs+29hAGPo2J3GSx8RfNGpqn2/kB86
+	 dkBajjVLJxUGMwbLakafJ8ugPTom1LfH/Ff8gP6PMHBTLyDGJT9312L5dkAVslrVWE
+	 6MwjkDpU/2aaw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Mon, 07 Dec 2026 15:40:58 +0100
+Subject: [PATCH v7 05/10] rust: xarray: add entry API
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-251335@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-xarray-entry-send-v7-5-a49dd24aa827@kernel.org>
+References: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
+In-Reply-To: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
+To: Tamir Duberstein <tamird@kernel.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Matthew Wilcox <willy@infradead.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Uladzislau Rezki <urezki@gmail.com>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=27290;
+ i=a.hindborg@kernel.org; h=from:subject:message-id;
+ bh=2bBGop+mgY/m7VDoGeXwDr1iY4tycOSuAv1b+s3Hiag=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrFsWsZpBVbL/vfpUO8K9DVXHjGe66mSOL1Oogo
+ BGOUlUbzpKJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxbFrAAKCRD6UCkIqsW9
+ 0L5JD/wKfr9Wd6y4KxFlA4vwC/ntDgLhg89MT8dF5w5mpqwXaGsZZx2EMcTwFmI5sE+lU8Yrk9J
+ rRJgQAZxV8YdopA0QWMwDPC/Hcp6ty3WdNNAsu3zbD3T3afpLVqlMgK5oHx92rhIW1G/TCpLoxq
+ OJZxUhhEtyMGqf77MfzqVGLYyDuYfy3nR1htmQIQcXc5lyLw2J4bOmPUBpi+nHNG2Cp9Rjf63Fi
+ G9/T/rFbbay1xlYFBs2YOwZWN4jQuoAKSS4cXU2oT+l1sobE9nmwI546RUuolwyUcLmORm0hQL9
+ vPpwe7lbKBG0puJq6/uq7t3gLoEkFDtwIi/N3SuWvEgNw36w9i8x4WK5CrI6GwMe8Xwyj0+QHVS
+ ErK90tZrXHJ4QmE/wStDjgWKmsuwo3+BPsedYzJ5MIhXXtVJ1O7fis0ooCDWLaLd/9Ba4iFulVG
+ x0niEjBdbGzrHhxrsmZHWHAlM9J10Q7vrylLdjs+8Tp79/3di+RkTOj1gPUzwnstIehI8dNSeHi
+ 8SfHba+jSGk5w0pW/YblzGxlJFZ+V363yT6MaFZqlbGuD2DDLvN4WiNt7FeuaCvZItr5BecQXcP
+ 5rHXP2n6Yi2fhjLZR2xiprHsWSFhw4nQxEpKTg5NkZ8qTc5baSPNbMDIUqSR5cRdHD+BFvxrhFN
+ xD62hoSQ89bIN2g==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1344A180009
-X-Rspamd-Server: rspam03
-X-Stat-Signature: gtrt58jn4z4pstptu6imcps8c6d5acr7
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796654552-226265
-X-HE-Meta: U2FsdGVkX1/vDtLjTaDMNsPI6b0193scLxGCdhFknMtDve/yQOFRPpm3z/OPrqoxyUhIXcq2XGYsQyfSahQ9cXnvGWk1YVoq+skKVEQPJiAaNorqbacgo/PaT5AJ56IGbA6c+oSzEzKn1CdTRKXGLb+BtCJsbeBo8NuOqzZTPo0sT9ts+T7b/mJLyR+zVxEBPTlBOZ9plrLbmacQiNiFIwlv+Klsixwl2if4SEHT7Tj5aneoBOxn8b8dvZgppCV+BOsmtmVAu5QDFLCbgcTaqz06l9HUQ5FAEGdNPeOQkXd9IdQI9Mi0/HCM5DvX+RyDC0L5LCJZExRmXHpW9laFzmZNnWGz8XyjD4dtfW3YQsSV/mJGpSuZtIEvyHawjI9jAv+sHqUl+QXhjkTA/Q1bZBszgN6N95CCEW/1Mss9Yxv7WmKWyZ4AjryTWiq5BT7K+GxtYVVbpvBdqcahwwlIcZeAnbwsK0aBxDTa5fwD4UpmlLH1UoaHeAeAg2vLNxMty48QWo7d/8CSWutO2KFDtS6htAfD3O3M8ajmsAO8HQ2bfabAAV3dUXknh9glG2/pFWbzGtcp5BzZideihaEk03KrkeNqmb1Rveq/qpcNOxgboQDes8PDDUm58IA9tDCmQAmMrrgSIh1mSACiKS4pl55pQqzHCCIJaJhzfRwRa89h9zzAsLWvjgm+M91RYk8ISOSE3zuYe8ExO2gqG3PaFO1jc3ZBfJ/ScckyqbeuqNKVxl9cDrY80+1PihVEVvviOlGGeYKWT/H10bqqq+h8C0HuaWz5e3jHBdQI5bzbZtCQepQ9lajoAigPqPe2ZckbjxRA5WXDwJ/JpfCqN71SxlmIhQTIcdZlNqJj9g2gT0aFD78WHnqC8gc5DohevhgRU25z/d2KA7LDTNuEQa81cOw14cL1g3tZ4BxthP+HAHaIaQ7/Ljcx3Vy8SunH/xMOUiYjmkugXtcdjV/5byh
- EUNUuKQZ
- q7X3E/Ptq1hYfoiBvzTMfKNFtIshiuqYvaS/wIp+GLac1dc2/g1K9F0z3Min7TWi7F8qi2cPRja+JpSvB7Sey4MNUV5NukZpdcwm0dOS8pRek540sbRVePPgAr0eGO1R6WtVoLrViOlrubHwMdGa3bP1UsZhWQxxanChqmNGVOF54JKzs7zHKIPfLGKadTXpj1PZKMFChGtrCg2VMFsgY1a1PKJK2nnDI40spKge48FhWsEb9hEPoSj0XXBdOZhEI9vKn6l5ltohuJBNfd/8Jxg6G7TNnf/mNkFk89NT9O7SG9NLjpIg6rmhFreFmF71zftV9At3Z6NQjROdoPTSz3jPY6fNsUiFcV0i99zSdxiiIITo82EoZJEhLqARSsuQ1wnpw6xtJmyhJ6ML/7YhUwnPNExRG4Ob1E0TH/DMdXo6Pv07938zwuKW7yiOLCFmY8kyFskcjBJT9y1TuCErZbGql7nC4fpKd53OtHpk+rln64kY03RkbU+4z2DVMAv5iSEhd4u4U6FVy/s7vKleM8iyn1huX0THHtZtRSuHD1vVSXg/+Vkb6FHJUa1+YZB9UdBNfN77IrEozBgNxAivIKdbuNA9N5YJR5cqQQ6Y5Sl8w+RolTpRRj7lb5mR5iQ/tsa62pWlFLHKIDWnaKGaLcVzw2+tY70it7EQ5VnlokwN9xtoXeoW/vd5OgvNmU50Tiijh45cCuUVvBH8=
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 12B4D1C0012
+X-Stat-Signature: za89z8qo1joupeq3yiyxnugtojxxgzkq
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796654554-758797
+X-HE-Meta: U2FsdGVkX19qfRjpI7I7/0aj9RjBj1nejV98hYlv7Q4HkktyReGpxRT/k/KJRAnoAGqeY1ER+0CnFRuiotEu0bTVMzaYkYpAFzTbFqGb4CbmB1u/ebX6gL7WFdG1ehzNMMKBCG8o82E1fgZunQzHrjMZ8WhakgvhsUuweS8lC3FHcHVD5A8tZIQKu+hrD4KIO6Pmdr+FIANTkDmVcITcwZevUyy1qYmr+zs4byak+zF8v5HbzLyl98xDtkrxS4uQqmKNub4Z+DYEUGWOZLC0E1jEPJJ2WB2ww4aNyl0qRCZPCdoNC74NbsJ0m2uVZdWrTfCYvMK94y4Pdxg6pQ5qqqUPT/UMTedEIPp53g1PnP4TYapcdGrY4F3uXOe/t1bofwEzyrBz4unLaHETYPDrTCHHHoPMkryI1hi6fmqn2Gt6wKFk3mS4H3UEZcYJQCxTAbyp/Mw5if90+uLYG2sBzGopGlqEX/ObiadfntFbiPapQnMNrcKUPwn1H7Sr4fCcORIwgiaDvQkjpDcb/nc4kMZLwf87xExtypfLOJhkzJD8FskTHX1Zx3s1JEzX9QF/4dll/BG5lpJOaSJWCkzaz1m/pspkLMFmyQsn4Z3pFOY05DQ0nlGi1DpNtETp+T5Q6Aqpx7JzkPNtdp8G/DbsWSJHCGyHeEkMAMXwfetHSkqc870zhARflisUELmsn6a50kyKPjntN3lIId+8qKwyerGoj7Nrt5V9xDvSTAxpLX5WjhMrIJGwFNkdrnWLS/NJzfK0cbLzcWf7Epks1+CEODi6lpaJTVgw56RKElkNSdtETm+rV1p12V4tVcbCzirleylRTQR3J58sek1CoLYsXqDQg/Rx2hnpEdeLzW80LQ2yGlnx1Bge5xPKTa2a1giUnpz9s9UuX99XkMQXG3U8ZDYRhpGYkeqQInDajFHMxwKzg57AR+pZmADcAOEM5BDS8EOVpIdIIjrxiTwOlxg
+ erHtaABj
+ 7Lnbuz7sln+XmBwZwa8mf1Vi9C0Rz4S59CnpcBg1h1gWsO4AtRqVIHsR3SFSAhbv2HmZTdhDAcP/LA/MB5j3P7uZzBJGoJ0lauvGV5m+FXjU8AIUglY1+GsdlQIynGj9nYUf1J98dj9i4OPciZXzCqX0l1IdgXRtNiE1rKAv+T/nhaD+6JAhFx3TJpuHsLfiMcNIvNh2qqeY0dfyotq+RoW1BYimZbFucWfbxaFtzcgzyIwJxyTxIXBw667OK7xiY1tAZKEsaxGKr1Nso7w7KD5hWfAQwmU/p1Se5LCVXQcMlZlV86pBh4XEMMQdpokWpPNmMv+WBhJObpOXub8tHebgGQufaBNx9+CcgzMA5CPeJDND1KK6DNLdEZUImjvIk5B8Ox3vSsxjUYg7yxF3xUE9VJWD+9k4IOwrYuVZlGKmYT1uHhOTJ2v+n5GFZqklSgn5637+51wJSksDQ9SQ/gLFyzoay6czVRSd+lsgKS8DojZHETKkV1cLGsQiQruHcigVhiUPtT5s2SpTNB8vIqnZF3+663rITLxDB2ATE7rj4H2Byx2UV5I0XDiJOfYjYKm7UkGt7Yqd21K8CS0MUoXvZDXSM/mqyduHM25QkgEKyBSr+LKjFya7UO09nOfaAuDm80i2UR0M5KOu5BescWAmX+3hQkivy9/qZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,92 +128,736 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Let me add Paul, see the question at the end please. I am leaving the
-full report for more context.
+Add an Entry API for XArray that provides ergonomic access to array
+slots that may be vacant or occupied. The API follows the pattern of
+Rust's standard library HashMap entry API, allowing efficient
+conditional insertion and modification of entries.
 
-On Sat 05-12-26 09:08:49, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: unconditional rcu_barrier() in exit_mmap() causes
->   host-wide IPI fan-out
-> --
-> 
-> commit 9787fa5ac768ab0418163ad0ad5fc79777504b21
-> Author: Michal Hocko <mhocko@suse.com>
-> 
-> mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
-> 
-> This commit moves mm_flags_set(MMF_OOM_SKIP, mm) in exit_mmap() to run
-> after free_pgtables() and tlb_finish_mmu(), adding an rcu_barrier() for
-> OOM victims before setting MMF_OOM_SKIP.
-> 
-> > diff --git a/mm/mmap.c b/mm/mmap.c
-> > index 43e2a1ede9b84..754e3efa73666 100644
-> > --- a/mm/mmap.c
-> > +++ b/mm/mmap.c
-> 
-> [ ... ]
-> 
-> > @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
-> >  	free_pgtables(&tlb, &unmap);
-> >  	tlb_finish_mmu(&tlb);
-> >  
-> > +	/*
-> > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> > +	 * killer will only skip this mm if it's already freed all it can.
-> > +	 */
-> > +	if (mm_is_oom_victim(mm))
-> > +		rcu_barrier();
-> > +	mm_flags_set(MMF_OOM_SKIP, mm);
-> 
-> [Severity: Medium]
-> Can calling rcu_barrier() unconditionally here cause host-wide IPI storms
-> under memcg OOMs?
-> 
-> rcu_barrier() serializes on the global rcu_state.barrier_mutex, sends a
-> synchronous cross-CPU IPI to every online CPU with pending callbacks
-> (including nohz_full and rcu_nocbs CPUs), and flushes bypass queues,
-> hurrying CONFIG_RCU_LAZY callbacks host-wide.
-> 
-> Because memcg OOM kills are not rate-limited and mark_oom_victim() sets
-> MMF_OOM_VICTIM on every victim, an unprivileged workload in a
-> memory-limited cgroup (especially with memory.oom.group=1) can trigger
-> repeated host-wide rcu_barrier() waves as tasks exit.
+`Guard::entry` returns an `Entry` that is either `Vacant` or
+`Occupied`. The functionality provided by the two entry types is
+motivated by the needs of the Rust null block driver memory backing
+implementation:
 
-Yes, this is quite possible.
+- `VacantEntry::insert` inserts a value and returns a borrow of it.
+  `VacantEntry::insert_entry` inserts a value and returns an
+  `OccupiedEntry` instead, for callers that need to perform further
+  operations on the slot after insertion.
+- `OccupiedEntry` provides access to the value through `get`,
+  `get_mut` and `into_mut`, replaces the value through `insert` or
+  `swap`, and removes it from the array through `remove`.
+- `Entry::is_occupied` and the `index` methods support conditional
+  logic and bookkeeping in callers.
+- `into_guard` releases the borrow of the slot and returns the
+  underlying guard, so a caller can continue operating on the array
+  without dropping the lock.
+- `Guard::find_next_entry` and `Guard::find_next_entry_circular`
+  return an `OccupiedEntry` for the next occupied slot, the latter
+  wrapping around at the end of the array.
 
-> This also runs when MMF_OOM_SKIP is already set (such as by
-> oom_reap_task())
+The implementation uses the XArray state API (`xas_*` functions) for
+efficient operations without requiring multiple lookups. Helper
+functions are added to rust/helpers/xarray.c to wrap static inline C
+functions that are not directly accessible from Rust.
 
-Yes, I will add the test. Adding a barrier when the oom_reaper wins the
-race is pointless.
+Also update MAINTAINERS to cover the new rust files.
 
-> or when free_pgtables() queued no RCU-deferred page-table
-> frees.  Skipping rcu_barrier() in those cases, or using
-> rcu_barrier_throttled(), would avoid unnecessary global barriers.
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+---
+ MAINTAINERS                     |   1 +
+ rust/bindings/bindings_helper.h |   1 +
+ rust/helpers/xarray.c           |  10 +
+ rust/kernel/xarray.rs           | 182 +++++++++++++++++-
+ rust/kernel/xarray/entry.rs     | 405 ++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 595 insertions(+), 4 deletions(-)
 
-Paul, is using rcu_barrier_throttled generally recommended.
-Documentation is not really explicit about that but talks mostly about
-tests...
-
-I will fold this into v4 unless there are any objections
---- 
-diff --git a/mm/mmap.c b/mm/mmap.c
-index eeb39eaeb23a..65d336c8b2ca 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1330,8 +1330,8 @@ void exit_mmap(struct mm_struct *mm)
- 	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
- 	 * killer will only skip this mm if it's already freed all it can.
- 	 */
--	if (mm_is_oom_victim(mm))
--		rcu_barrier();
-+	if (mm_is_oom_victim(mm) && !mm_flags_test(MMF_OOM_SKIP, mm))
-+		rcu_barrier_throttled();
- 	mm_flags_set(MMF_OOM_SKIP, mm);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 222b7fc2c3aa..845503be1f28 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -30500,6 +30500,7 @@ B:	https://github.com/Rust-for-Linux/linux/issues
+ C:	https://rust-for-linux.zulipchat.com
+ T:	git https://github.com/Rust-for-Linux/linux.git xarray-next
+ F:	rust/kernel/xarray.rs
++F:	rust/kernel/xarray/
  
- 	/*
+ XBOX DVD IR REMOTE
+ M:	Benjamin Valentin <benpicco@googlemail.com>
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 517c5872ad25..dd7c84b1a564 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -127,6 +127,7 @@ const blk_features_t RUST_CONST_HELPER_BLK_FEAT_ROTATIONAL = BLK_FEAT_ROTATIONAL
+ const fop_flags_t RUST_CONST_HELPER_FOP_UNSIGNED_OFFSET = FOP_UNSIGNED_OFFSET;
+ 
+ const xa_mark_t RUST_CONST_HELPER_XA_PRESENT = XA_PRESENT;
++const xa_mark_t RUST_CONST_HELPER_XA_FREE_MARK = XA_FREE_MARK;
+ 
+ const gfp_t RUST_CONST_HELPER_XA_FLAGS_ALLOC = XA_FLAGS_ALLOC;
+ const gfp_t RUST_CONST_HELPER_XA_FLAGS_ALLOC1 = XA_FLAGS_ALLOC1;
+diff --git a/rust/helpers/xarray.c b/rust/helpers/xarray.c
+index 473d7bd47a74..0dec6f4e01a6 100644
+--- a/rust/helpers/xarray.c
++++ b/rust/helpers/xarray.c
+@@ -40,7 +40,17 @@ __rust_helper void rust_helper_xa_unlock(struct xarray *xa)
+ 	return xa_unlock(xa);
+ }
+ 
++__rust_helper void *rust_helper_xas_result(struct xa_state *xas, void *curr)
++{
++	return xas_result(xas, curr);
++}
++
+ __rust_helper void *rust_helper_xa_zero_to_null(void *entry)
+ {
+ 	return xa_zero_to_null(entry);
+ }
++
++__rust_helper int rust_helper_xas_error(const struct xa_state *xas)
++{
++	return xas_error(xas);
++}
+diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
+index 414be00e0914..66b20f3f9710 100644
+--- a/rust/kernel/xarray.rs
++++ b/rust/kernel/xarray.rs
+@@ -13,11 +13,17 @@
+         NonNull, //
+     },
+ };
++pub use entry::{
++    Entry,
++    OccupiedEntry,
++    VacantEntry, //
++};
+ use kernel::{
+     alloc,
+     bindings,
+     build_assert::build_assert,
+     error::{
++        to_result,
+         Error,
+         Result, //
+     },
+@@ -273,6 +279,38 @@ pub fn get_mut(&mut self, index: usize) -> Option<T::BorrowedMut<'_>> {
+         Some(unsafe { T::borrow_mut(ptr.as_ptr()) })
+     }
+ 
++    /// Gets an entry for the specified index, which can be vacant or occupied.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// assert!(guard.get(42).is_none());
++    ///
++    /// match guard.entry(42) {
++    ///     Entry::Vacant(entry) => {
++    ///         entry.insert(KBox::new(0x1337u32, GFP_KERNEL)?)?;
++    ///     }
++    ///     Entry::Occupied(_) => unreachable!("We did not insert an entry yet"),
++    /// }
++    ///
++    /// assert_eq!(guard.get(42), Some(&0x1337));
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    pub fn entry<'b>(&'b mut self, index: usize) -> Entry<'a, 'b, T> {
++        // Keep the walked state in the entry, so that operations on the entry
++        // do not walk the tree again.
++        let mut state = XArrayState::new(self, index);
++        match state.load() {
++            None => Entry::Vacant(VacantEntry::new(state)),
++            Some(ptr) => Entry::Occupied(OccupiedEntry::new(state, ptr)),
++        }
++    }
++
+     #[inline]
+     fn load_next(&self, index: usize) -> Option<(usize, NonNull<c_void>)> {
+         XArrayState::new(self, index).load_next(usize::MAX)
+@@ -337,6 +375,66 @@ pub fn find_next_mut(&mut self, index: usize) -> Option<(usize, T::BorrowedMut<'
+             .map(move |(index, ptr)| (index, unsafe { T::borrow_mut(ptr.as_ptr()) }))
+     }
+ 
++    /// Finds the next occupied entry starting from the given index.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(10, KBox::new(10u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    /// guard.store(20, KBox::new(20u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    ///
++    /// if let Some(entry) = guard.find_next_entry(5) {
++    ///     assert_eq!(entry.index(), 10);
++    ///     let value = entry.remove();
++    ///     assert_eq!(*value, 10);
++    /// }
++    ///
++    /// assert_eq!(guard.get(10), None);
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    pub fn find_next_entry<'b>(&'b mut self, index: usize) -> Option<OccupiedEntry<'a, 'b, T>> {
++        let mut state = XArrayState::new(self, index);
++        let (_, ptr) = state.load_next(usize::MAX)?;
++        Some(OccupiedEntry { state, ptr })
++    }
++
++    /// Finds the next occupied entry starting at the given index, wrapping around.
++    ///
++    /// Searches for an entry starting at `index` up to the maximum index. If no entry
++    /// is found, wraps around and searches from index 0 up to `index`.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(100, KBox::new(42u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    /// let entry = guard.find_next_entry_circular(101);
++    /// assert_eq!(entry.map(|e| e.index()), Some(100));
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    pub fn find_next_entry_circular<'b>(
++        &'b mut self,
++        index: usize,
++    ) -> Option<OccupiedEntry<'a, 'b, T>> {
++        let mut state = XArrayState::new(self, index);
++
++        let (_, ptr) = state.load_next(usize::MAX).or_else(|| {
++            state.restart_at(0);
++            state.load_next(index)
++        })?;
++
++        Some(OccupiedEntry { state, ptr })
++    }
++
+     /// Removes and returns the element at the given index.
+     pub fn remove(&mut self, index: usize) -> Option<T> {
+         // SAFETY:
+@@ -412,10 +510,6 @@ pub fn store(
+ /// - `state` is always a valid `bindings::xa_state`.
+ /// - `state.xa` aliases the xarray reachable through `guard`.
+ pub(crate) struct XArrayState<R> {
+-    // The borrow is held to guarantee exclusive access to the array. It is
+-    // not read until a later patch adds `into_guard`, so silence the dead
+-    // code warning until then.
+-    #[expect(dead_code)]
+     guard: R,
+     state: bindings::xa_state,
+ }
+@@ -487,8 +581,88 @@ fn load_next(&mut self, max: usize) -> Option<(usize, NonNull<c_void>)> {
+             }
+         }
+     }
++
++    #[inline]
++    fn status(&self) -> Result {
++        // SAFETY: `self.state` is a valid `xa_state` by the type invariant.
++        to_result(unsafe { bindings::xas_error(&self.state) })
++    }
++
++    /// Resets the state so the next operation walks the tree from the root,
++    /// starting at `index`.
++    fn restart_at(&mut self, index: usize) {
++        self.state.xa_index = index;
++        self.state.xa_node = bindings::XAS_RESTART as *mut bindings::xa_node;
++    }
++}
++
++// Operations that modify the array require exclusive access to the guard, so
++// they are only implemented for `XArrayState<&mut Guard>`.
++impl<'a, 'b, T: ForeignOwnable> XArrayState<&'b mut Guard<'a, T>> {
++    /// Stores `new` at the index of this state, returning the previous entry.
++    ///
++    /// The slot at the index of this state must be occupied. Storing to an
++    /// occupied slot is a simple pointer swap that cannot fail, by design of
++    /// the xarray data structure.
++    fn replace(&mut self, new: *mut c_void) -> *mut c_void {
++        // SAFETY: `self.state` is a valid `xa_state` by the type invariant. By the same
++        // invariant, `self.state.xa` aliases the xarray reachable through `self.guard`, whose
++        // lock we hold.
++        let old = unsafe {
++            bindings::xas_result(
++                &raw mut self.state,
++                bindings::xa_zero_to_null(bindings::xas_store(&raw mut self.state, new)),
++            )
++        };
++
++        // SAFETY: `old` is a valid return value from `xas_result`.
++        let errno = unsafe { bindings::xa_err(old) };
++
++        // NOTE: Storing to an occupied slot never fails. This is by design of
++        // the xarray data structure. If a slot is occupied, a store is a
++        // simple pointer swap.
++        debug_assert!(errno == 0);
++
++        old
++    }
++
++    fn insert(&mut self, value: T) -> Result<*mut c_void, StoreError<T>> {
++        build_assert!(
++            T::FOREIGN_ALIGN >= 4,
++            "pointers stored in XArray must be 4-byte aligned"
++        );
++        let new = T::into_foreign(value).cast();
++
++        // SAFETY: `self.state` is a valid `xa_state` by the type invariant. By the same
++        // invariant, `self.state.xa` aliases the xarray reachable through `self.guard`,
++        // whose lock we hold. `new` came from `T::into_foreign`.
++        unsafe { bindings::xas_store(&mut self.state, new) };
++
++        // All arrays created by this abstraction have `XA_FLAGS_TRACK_FREE` set, so the
++        // free mark must be cleared for a newly occupied index, as `__xa_store` does.
++        // This is a no-op if the store above failed.
++        //
++        // SAFETY: `self.state` is a valid `xa_state` by the type invariant, and we hold
++        // the lock on the xarray it refers to.
++        unsafe { bindings::xas_clear_mark(&self.state, bindings::XA_FREE_MARK) };
++
++        self.status().map(|()| new).map_err(|error| {
++            // SAFETY: `new` came from `T::into_foreign` and `xas_store` does not take
++            // ownership of the value on error.
++            let value = unsafe { T::from_foreign(new) };
++            StoreError { value, error }
++        })
++    }
++
++    /// Consumes `self` and returns the inner `&mut Guard`.
++    #[inline]
++    pub(crate) fn into_guard(self) -> &'b mut Guard<'a, T> {
++        self.guard
++    }
+ }
+ 
++mod entry;
++
+ // SAFETY: `XArray<T>` has no shared mutable state so it is `Send` iff `T` is `Send`.
+ unsafe impl<T: ForeignOwnable + Send> Send for XArray<T> {}
+ 
+diff --git a/rust/kernel/xarray/entry.rs b/rust/kernel/xarray/entry.rs
+new file mode 100644
+index 000000000000..55edf576ccab
+--- /dev/null
++++ b/rust/kernel/xarray/entry.rs
+@@ -0,0 +1,405 @@
++// SPDX-License-Identifier: GPL-2.0
++
++use super::{
++    Guard,
++    StoreError,
++    XArrayState, //
++};
++use core::ptr::NonNull;
++use kernel::{
++    build_assert::build_assert,
++    prelude::*,
++    types::ForeignOwnable, //
++};
++
++/// Represents either a vacant or occupied entry in an XArray.
++pub enum Entry<'a, 'b, T: ForeignOwnable> {
++    /// A vacant entry that can have a value inserted.
++    Vacant(VacantEntry<'a, 'b, T>),
++    /// An occupied entry containing a value.
++    Occupied(OccupiedEntry<'a, 'b, T>),
++}
++
++impl<T: ForeignOwnable> Entry<'_, '_, T> {
++    /// Returns true if this entry is occupied.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// let entry = guard.entry(42);
++    /// assert_eq!(entry.is_occupied(), false);
++    ///
++    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    /// let entry = guard.entry(42);
++    /// assert_eq!(entry.is_occupied(), true);
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    #[inline]
++    pub fn is_occupied(&self) -> bool {
++        matches!(self, Entry::Occupied(_))
++    }
++}
++
++/// A view into a vacant entry in an XArray.
++pub struct VacantEntry<'a, 'b, T: ForeignOwnable> {
++    state: XArrayState<&'b mut Guard<'a, T>>,
++}
++
++impl<'a, 'b, T> VacantEntry<'a, 'b, T>
++where
++    T: ForeignOwnable,
++{
++    /// Creates a vacant entry from `state`, which has been loaded at the
++    /// index of the entry and found the slot empty.
++    #[inline]
++    pub(crate) fn new(state: XArrayState<&'b mut Guard<'a, T>>) -> Self {
++        Self { state }
++    }
++
++    /// Consumes the entry and returns a mutable reference to the underlying
++    /// guard.
++    ///
++    /// This releases the slot reservation but retains the lock guard so the
++    /// caller can perform further operations on the array.
++    #[inline]
++    pub fn into_guard(self) -> &'b mut Guard<'a, T> {
++        self.state.into_guard()
++    }
++
++    /// Inserts a value into this vacant entry.
++    ///
++    /// Returns a reference to the newly inserted value.
++    ///
++    /// - This method will fail if the nodes on the path to the index
++    ///   represented by this entry are not present in the XArray.
++    /// - This method will not drop the XArray lock.
++    ///
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// assert_eq!(guard.get(42), None);
++    ///
++    /// if let Entry::Vacant(entry) = guard.entry(42) {
++    ///     let value = KBox::new(0x1337u32, GFP_ATOMIC)?;
++    ///     let borrowed = entry.insert(value)?;
++    ///     assert_eq!(*borrowed, 0x1337);
++    /// }
++    ///
++    /// assert_eq!(guard.get(42).copied(), Some(0x1337));
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    pub fn insert(mut self, value: T) -> Result<T::BorrowedMut<'b>, StoreError<T>> {
++        let new = self.state.insert(value)?;
++
++        // SAFETY: `new` came from `T::into_foreign`. The entry has exclusive
++        // ownership of `new` as it holds a mutable reference to `Guard`.
++        Ok(unsafe { T::borrow_mut(new) })
++    }
++
++    /// Inserts a value and returns an occupied entry representing the newly inserted value.
++    ///
++    /// - This method will fail if the nodes on the path to the index
++    ///   represented by this entry are not present in the XArray.
++    /// - This method will not drop the XArray lock.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// assert_eq!(guard.get(42), None);
++    ///
++    /// if let Entry::Vacant(entry) = guard.entry(42) {
++    ///     let value = KBox::new(0x1337u32, GFP_ATOMIC)?;
++    ///     let occupied = entry.insert_entry(value)?;
++    ///     assert_eq!(occupied.index(), 42);
++    /// }
++    ///
++    /// assert_eq!(guard.get(42).copied(), Some(0x1337));
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    pub fn insert_entry(mut self, value: T) -> Result<OccupiedEntry<'a, 'b, T>, StoreError<T>> {
++        let new = self.state.insert(value)?;
++
++        Ok(OccupiedEntry::<'a, 'b, T> {
++            state: self.state,
++            // SAFETY: `new` came from `T::into_foreign` and is guaranteed non-null.
++            ptr: unsafe { core::ptr::NonNull::new_unchecked(new) },
++        })
++    }
++
++    /// Returns the index of this vacant entry.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa: Pin<KBox<XArray<KBox<u32>>>> =
++    ///     KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// assert_eq!(guard.get(42), None);
++    ///
++    /// if let Entry::Vacant(entry) = guard.entry(42) {
++    ///     assert_eq!(entry.index(), 42);
++    /// }
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    #[inline]
++    pub fn index(&self) -> usize {
++        self.state.state.xa_index
++    }
++}
++
++/// A view into an occupied entry in an XArray.
++pub struct OccupiedEntry<'a, 'b, T: ForeignOwnable> {
++    pub(crate) state: XArrayState<&'b mut Guard<'a, T>>,
++    pub(crate) ptr: NonNull<c_void>,
++}
++
++impl<'a, 'b, T> OccupiedEntry<'a, 'b, T>
++where
++    T: ForeignOwnable,
++{
++    /// Creates an occupied entry from `state`, which has been loaded at the
++    /// index of the entry and found `ptr` in the slot.
++    #[inline]
++    pub(crate) fn new(state: XArrayState<&'b mut Guard<'a, T>>, ptr: NonNull<c_void>) -> Self {
++        Self { state, ptr }
++    }
++
++    /// Consumes the entry and returns a mutable reference to the underlying
++    /// guard.
++    ///
++    /// This releases the borrow on the entry's slot but retains the lock
++    /// guard so the caller can perform further operations on the array.
++    #[inline]
++    pub fn into_guard(self) -> &'b mut Guard<'a, T> {
++        self.state.into_guard()
++    }
++
++    /// Removes the value from this occupied entry and returns it, consuming the entry.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    /// assert_eq!(guard.get(42).copied(), Some(0x1337));
++    ///
++    /// if let Entry::Occupied(entry) = guard.entry(42) {
++    ///     let value = entry.remove();
++    ///     assert_eq!(*value, 0x1337);
++    /// }
++    ///
++    /// assert_eq!(guard.get(42), None);
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    pub fn remove(mut self) -> T {
++        let ptr = self.state.replace(core::ptr::null_mut());
++
++        // SAFETY:
++        // - `ptr` came from `T::into_foreign`.
++        // - As this method takes self by value, the lifetimes of any [`T::Borrowed`] and
++        //   [`T::BorrowedMut`] we have created must have ended.
++        unsafe { T::from_foreign(ptr.cast()) }
++    }
++
++    /// Returns the index of this occupied entry.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    ///
++    /// if let Entry::Occupied(entry) = guard.entry(42) {
++    ///     assert_eq!(entry.index(), 42);
++    /// }
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    #[inline]
++    pub fn index(&self) -> usize {
++        self.state.state.xa_index
++    }
++
++    /// Replaces the value in this occupied entry and returns the old value.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    ///
++    /// if let Entry::Occupied(mut entry) = guard.entry(42) {
++    ///     let new_value = KBox::new(0x9999u32, GFP_ATOMIC)?;
++    ///     let old_value = entry.insert(new_value);
++    ///     assert_eq!(*old_value, 0x1337);
++    /// }
++    ///
++    /// assert_eq!(guard.get(42).copied(), Some(0x9999));
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    pub fn insert(&mut self, value: T) -> T {
++        build_assert!(
++            T::FOREIGN_ALIGN >= 4,
++            "pointers stored in XArray must be 4-byte aligned"
++        );
++        let new = T::into_foreign(value).cast();
++        // SAFETY: `new` came from `T::into_foreign` and is guaranteed non-null.
++        self.ptr = unsafe { NonNull::new_unchecked(new) };
++
++        let old = self.state.replace(new);
++
++        // SAFETY:
++        // - `old` came from `T::into_foreign`.
++        // - As this method takes `self` by mutable reference, the lifetimes of any
++        //   [`T::Borrowed`] and [`T::BorrowedMut`] we have created must have ended.
++        unsafe { T::from_foreign(old) }
++    }
++
++    /// Converts this occupied entry into a mutable reference to the value in the slot represented
++    /// by the entry.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    ///
++    /// if let Entry::Occupied(entry) = guard.entry(42) {
++    ///     let value_ref = entry.into_mut();
++    ///     *value_ref = 0x9999;
++    /// }
++    ///
++    /// assert_eq!(guard.get(42).copied(), Some(0x9999));
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    #[inline]
++    pub fn into_mut(self) -> T::BorrowedMut<'b> {
++        // SAFETY: `ptr` came from `T::into_foreign`.
++        unsafe { T::borrow_mut(self.ptr.as_ptr()) }
++    }
++
++    /// Returns a reference to the value in the slot represented by the entry.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    ///
++    /// if let Entry::Occupied(entry) = guard.entry(42) {
++    ///     assert_eq!(*entry.get(), 0x1337);
++    /// }
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    #[inline]
++    pub fn get(&self) -> T::Borrowed<'_> {
++        // SAFETY:
++        // - `ptr` came from `T::into_foreign`.
++        // - The borrow lives at most as long as the shared borrow of `self`.
++        //   `T::from_foreign` is only called by methods that take `self` by
++        //   value or by mutable reference, so it cannot be called before the
++        //   borrow ends.
++        unsafe { T::borrow(self.ptr.as_ptr()) }
++    }
++
++    /// Returns a mutable reference to the value in the slot represented by the
++    /// entry.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    ///
++    /// if let Entry::Occupied(mut entry) = guard.entry(42) {
++    ///     *entry.get_mut() = 0x9999;
++    /// }
++    ///
++    /// assert_eq!(guard.get(42).copied(), Some(0x9999));
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    #[inline]
++    pub fn get_mut(&mut self) -> T::BorrowedMut<'_> {
++        // SAFETY:
++        // - `ptr` came from `T::into_foreign`.
++        // - The borrow lives at most as long as the mutable borrow of `self`,
++        //   so it does not overlap with any other borrow created through the
++        //   entry. `T::from_foreign` is only called by methods that take `self`
++        //   by value or by mutable reference, so it cannot be called before
++        //   the borrow ends.
++        unsafe { T::borrow_mut(self.ptr.as_ptr()) }
++    }
++
++    /// Swaps the value in this entry with the provided value.
++    ///
++    /// After the call, `other` holds the value that was in the entry, and the
++    /// entry holds the value that was in `other`.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
++    /// let mut xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(42, KBox::new(100u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    ///
++    /// if let Entry::Occupied(mut entry) = guard.entry(42) {
++    ///     let mut other = 200u32;
++    ///     entry.swap(&mut other);
++    ///     assert_eq!(other, 100);
++    ///     assert_eq!(*entry.get(), 200);
++    /// }
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    #[inline]
++    pub fn swap<'c, U: 'c>(&'c mut self, other: &mut U)
++    where
++        T: ForeignOwnable<BorrowedMut<'c> = &'c mut U>,
++    {
++        core::mem::swap(self.get_mut(), other);
++    }
++}
+
 -- 
-Michal Hocko
-SUSE Labs
+2.54.0
+
+
 
