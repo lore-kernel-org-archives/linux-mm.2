@@ -1,133 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06A21606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 06:00:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4FD8A606A681
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 06:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oxHjBj4D
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=B6zBJtoR
 Received: by kanga.kvack.org (Postfix)
-	id BF1166B05B5; Mon,  7 Dec 2026 01:00:53 -0500 (EST)
+	id 4FB216B05B2; Mon,  7 Dec 2026 01:07:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BA1C16B05B7; Mon,  7 Dec 2026 01:00:53 -0500 (EST)
+	id 4D1CC6B05B3; Mon,  7 Dec 2026 01:07:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A8FD26B05B9; Mon,  7 Dec 2026 01:00:53 -0500 (EST)
+	id 3C1686B05B4; Mon,  7 Dec 2026 01:07:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 40AD16B05B5
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:00:53 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C64A91608C4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:00:52 +0000 (UTC)
-X-FDA: 85516138344.01.A46033B
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 425BF100008
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:00:48 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=oxHjBj4D;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf05.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+	by kanga.kvack.org (Postfix) with ESMTP id 14C7E6B05B2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:07:34 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9011E1C4251
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:07:33 +0000 (UTC)
+X-FDA: 85516155186.22.97FBA24
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	by imf02.hostedemail.com (Postfix) with ESMTP id E607480007
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:07:30 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=B6zBJtoR;
+	spf=pass (imf02.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.169 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796623250;
-	b=LKuu8HW6H25P/wD5OKgxY/BZldFGj7Ae7iRh/y1FOEnHGBvN7ktgSjqbWfR80P6cBF9fIt
-	aD/rp0+jVulsKwD4DtR/Bc7oB08c1CPQdO9HoXAvtZRq+G82fUCXJtL7apCvvXjSLYjuvg
-	OTgog2gW2HH8LQdDbSvCOFcSeqyy2dk=
+	t=1796623652;
+	b=pr2jAJ2xoich7RWLqq7tm0y5NAnptbgwNXFrTW3V+aHUEwI8PXxL/SoUonYJUIAG9cSqvy
+	xw30H2mU8nuvz0SjpQBKDpOIPhRf34yTzooAcOV9yxh23bUpBEWayYZA7WJNJItaG0WFmo
+	/Ry9XMG9R+wWW/DKrKEbUwD4k1Xh4uQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796623250;
+	s=arc-20220608; t=1796623652;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=R5h443m9htFyNnluq05rDW5sp3XorBBdgcvTA+YMlFE=;
-	b=hP0LUX/KKHYADlbBnvUIXDbwtcr3Sf48ObZvODKQlTdvO92OQHJXoaHyI7iTMUGHpl69mN
-	oRvOaw9xlwzLCkK87hWNpQKKL0wtSKyBCWcpQ2aWI4dEkZ1pX5fGo9+qoNiB2eXDRN4uZ+
-	nRaBb86pwPtRpgK58tGFzRc+AQ23kQM=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=w06u3Y923oHdgpO+JAFJ1Aa+UUdzLQ4drro0Wc/FtAQ=;
+	b=NNHsu7Pw3PyFowSM6i1NC+8dNoPduC501tEI/mJWbYyZdRkllPGM5WluyD0Gi0C8U1JjIc
+	dwRGSXwAbiGz3C2CxyzYJ8eUSNhMREDHer/pRysOioPROoonKRsumH5LyySym+tvoPkbt2
+	GvZHFRFZge4qvAymhUpiaBzz2BSqh7g=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=oxHjBj4D;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf05.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796623245; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=R5h443m9htFyNnluq05rDW5sp3XorBBdgcvTA+YMlFE=;
-	b=oxHjBj4DZqdnUySsER7bv73ADrMzf6JD1I2Sy/ghxUJGUHs0nXXmRrTh/9L5RKU5nuoJHtuxdasPYrO2pJoEvaO/mjCjsx2EGX58VaqvdMztQLlMJaP2B4Gy0qrdRHLnrQB5BJ7U1ZX/nxcENMEsEh05ictZ01TbGzApEimavAU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R661e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=82;SR=0;TI=SMTPD_---0XGOyQBW_1796623235;
-Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGOyQBW_1796623235 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 14:00:41 +0800
-Message-ID: <9a082986-860c-4b46-9f87-00b04cd670e7@linux.alibaba.com>
-Date: Mon, 7 Dec 2026 14:00:34 +0800
+	imf02.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=B6zBJtoR;
+	spf=pass (imf02.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.169 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38747f42472so4820648eec.0
+        for <linux-mm@kvack.org>; Sun, 06 Dec 2026 22:07:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796623649; x=1797228449; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w06u3Y923oHdgpO+JAFJ1Aa+UUdzLQ4drro0Wc/FtAQ=;
+        b=B6zBJtoRKNwjNo5UlDuJlXL3ABndjnPvXYtadSEs1LhVHXDtfCYy/rI4FTe3BKWVvK
+         iWtw+Nq487AgMW/Q1Z2Mke26Fma/u+gidV8jC50pY1IFOk0ZaY/TLJhyuDM3BgLPpxhK
+         eZPimiroE3iu1+BSrM+cuw5fEqY4Oj6HUlB/d4cye+skUCNsjsgE6bZBFauyzrD4Gg8h
+         AKxewHWo3eVed82g6ETWSnJ6IUav6loaEBSaQjxvAJpQgYWRCiwu5lLTIiHIVI1Q8f4/
+         IKlOXKPc3VsUIRppOhjgQlKACN/no7Lvqjv9fJ6Iq601z1UBMQW5pYOvEIrDOJJ+foO2
+         cX6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796623649; x=1797228449;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w06u3Y923oHdgpO+JAFJ1Aa+UUdzLQ4drro0Wc/FtAQ=;
+        b=J6nvMEfwjxNvmqeS2WlYAZHnOrj/WiVbgA8ObuA1PQyk5xrb8oNq8xEsT90Wwn0Z81
+         d+nAR2TFPR4YA2BQFyLByXeJ5b/3pt9t3HVMiyevrXTFkekc61a/jpSrXp1+jvLH1Uwa
+         6FpKlA2K6IRP+m0enHoe3SRJfoCdUrCr0Q9d6lNZ41Ft68mhZvMN/Ji4lYuV4svw/ICo
+         iZRWBJ1EYHcwZ+9tXnqYqcdsJu9D8Ym7hQlw1CXClY02RkN9T1XqbLyQc1k28ItJR049
+         P/HDRam4wPE3lPdzDKkgB2JPWp6MaK794an5S0/oAEvIqjKD6nqGl6Nxi860KemzIzZd
+         TT8A==
+X-Forwarded-Encrypted: i=1; AL+hErEZMTl4yuIxgeHJc6R9Nkdb+Q90rNkElOpYRbFpvnTriZj1Ju4tc4YLADZCnHuzNyn8ohU5jkbZUA==@kvack.org
+X-Gm-Message-State: AB4q+uGUrvbshBgH5GKrDuZTsgZ+1bF545bkDsuiHjEEnS9W0sOlVuEc
+	6Jqc5mhEjre5Udbdy0hxmeBvbuJCiXY/hkZQpgnWLOOuHIMkU1nPVvh1dvmnpmr1iTk=
+X-Gm-Gg: AZFdTZdrL7weR4Agk+pRNYZDSefhaH1Q5uIWhrpG+VmbHaQFa6pULWNK3Hh0QgMFf8l
+	W5iY4mhzw59SWfIcBr7p15TXpEXSnGKQp/z9R97ngSWDvPPhWa3/zqwZgWzaY83IBg3+8mSKNjj
+	eHJPXD2rHfIsu/5xyRCJOJzTvw9eiHKvNAp+C2xN7cizETMZm36zVnTh+5WP9yVkp4b/XlSLCCm
+	2N3RxemJO/7qanXvSinSiiFKasLr8dt/YSe/BOasKyQciRd6EmENAgV4QQA2RMpPfSZwIaYRpB/
+	bFWIgxUZiKJ74CvBobWOcrexgUmUnc0kcysbMqGbdSeexs7mrCVx6h/Jjn0rnfsCv3xHnthIHAS
+	Z8ijvyrpSsrcKEEDO61ImxIwyH/leOCtWWuAyO9Xv60TD20U/7HubHIjlrxJ/ReK6EdMA4FiuZC
+	hrMyFWsnOUNOH8t1ol68nekdYMHr3ioM5bCdOasuDoKNIrRIO5dLWmyuH3sZdqQ8Kq/qOmAanDL
+	2kv8gfphoP/iy3nOEe6Uw3jTP1PuA6xf6b3V/IxhhlScUbe4Q5Ab/LCt0JDxIZWPDPH6bg2HBki
+	s1vqxUtvi1vOfBSD38isVvzvzaXQcYwkEB/Gm5s9hgU40e43CvNYUS4dY8SzOw9I1Q==
+X-Received: by 2002:a05:7300:2690:b0:36c:a44c:1763 with SMTP id 5a478bee46e88-389949ce29fmr3399666eec.32.1796623649197;
+        Sun, 06 Dec 2026 22:07:29 -0800 (PST)
+Received: from G6L4RL2QG9.bytedance.net ([61.213.176.9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm42439039eec.14.2026.12.06.22.07.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 22:07:28 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	linux-mm@kvack.org,
+	Muchun Song <songmuchun@bytedance.com>
+Subject: [PATCH v3 0/3] mm: Track vmemmap optimization state in shared backing pages
+Date: Mon,  7 Dec 2026 14:07:10 +0800
+Message-ID: <20261207060713.11094-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 12/31] mm/khugepaged: check PMD support with the folios
- locked
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: E607480007
 X-Rspam-User:
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Stat-Signature: scectagdidsdrqcm7t6zrxmn7skqrmf1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: ii3gxy4sdqta9dayzmnzyaksyetz4dmd
-X-Rspamd-Queue-Id: 425BF100008
-X-HE-Tag: 1796623248-414406
-X-HE-Meta: U2FsdGVkX19k4xDl/GEfGjYHi5gkhqIDNxZRJ9rpO4kQk+AIAehzAtWHbKduIBUgNKuJ2CTI0+J+ytwB2bTuf7G8JEWkmmz29ulWblH2knGqAuktZjDbXm85iuDNkyhTz62Jz/UxAKFVVqjw5k+WLTRpxGP0O+tAmEZHF3/emFcFUZYLjvbJDIKutO5VzHt4JPT0c3xAFvTOm+x+mlX+3enT5vK/yH32lay3zAih+DU/GA447O+oBGMSJWOAkT39/PYeQg/If2MrSLcIjBGNwMvgagTQZayP4b6+IJLNtSVN1DeH8pfzrASN33At/FFG7xdknrBAUBYvSZInNZZ1ZDDYmzgKCHdNCyn8oZqFHQTiXbzIEThH+fJnFs5xOOyIhTvg/bjEnlNTF3bWHuaHtH+CrPuxvMnhgIMA5XRLD3FrubwSSUP4DuYBnNZL/mRA6AnUMhV+68kPOqLE2mkVt1vSm1qn9Uva3Zc9a96zE23J47CtUTS5KL5ZXDyA3Ky/vUxsFSDWFxSiukNpqwPyo2b2EVhEVhdF2ijvTU9QrBkq5sZycAdWv9Z93hW4+lo47qDxxSAA/fTkMobgqq4npLw7DRhW32QlofKzMhOCJOahrHhiXEvGejp6342d3Pbci4GzWWBoy4Jpj5LuAnfKeH42mqWyecMZr62IZUAOTxHlAzJaZ6L7V+1PaEh2UtR63yDGwBCx7vdB29uIdGE490fqVdoXwlkM6KCtudnZDLUarBTDmwyNtnQXJWrOwu55uoFpRH9iheuvCDHv+vU1AKEssqczCIjNTBrH5Gm9NFIEX5XnAnyh2dfANnMOgDY4k021sLWa/w1r1UtxGQGGq8OQHe/21cvzfaSQWqDJzAo+TZF18HrOCHloqy0snJ1J37ZFxUophhL6DdpjZjKdMQ/MgxRoJiI7WOLZ5Bo6si23TOmXylLEyuyMwi0RYOVwkm/n39finCur1ZbUIh5
- qXKqMB53
- usJsgmDcllOqn88o85Gs2yGCB2udR8Z67e31OWe9x7LRUAwjat14bU2YW/GkELxKaewIgLpTFDwLk3BHNhO5iddcEfjDPCMKWa1IpsMdMDOGwL4iIR7ErTX/Gy1Zh8Bbh/E12+MXAv9AmtjmA7ANL+AwrlZaCIrTRJ5UT4ZGhwEBZardV6K8bqs/w1hB2QYsMw9y+o6SlBwID4i9Wd1WjQqs26GOQt5aZ2pYes10T3XINlaztZ7oBmGlgZBauLiDQEqQYpmUFVBhP/r6iji3C4PBeMd0tAsamOidLacyYTs/0HLDxL95XA3OsVZ1R/Qkh0xu5TLtGjZgdcwEeg6EojG4hMxbvQwDuswbGv7tGvRGPORihw8pKQ2SGsdYuaMFyt9rcZErX7uNeZFDQWh4yQ8+CTTkzPOgvDBhMzewxULB/BtM0pxaqk91wS0buaHiSjJ57rz5fBMtMrgSXW5kd6o58QTA4YDZeQPP1FpDnZMh5NtYY383OnvHv5EV359O4VMpgoWPD61/QTwNg8mzRh5JK8Igv+BOcWSEYKOsVq2eRry2+XH6pDbNDASdMqSIl/cM1AKdH5wsal9yQMLoeTo2DYJcRUGm5dLQikOZ8aUF4snpx2fCEUnDp6WhhNu8L/vbPA6jweg9mxEnH5TJ1BqXHDw==
+X-HE-Tag: 1796623650-541995
+X-HE-Meta: U2FsdGVkX1+EQE8xr4u61LR46l7rKSCJQflJRl5oWHcDoPJQH3nJuywerXUTAvqnoSHxVDDpcdAYjKd30KDvBzQxUgh9Zxx7DMxbdlpzgPn8VaJOqfcQ3sr6h9stfLjUqH9jbcNhAhAk1Ia+B20JcBOaKVCBTMk8hXbjcxs1GmHGyBEO3f+nKfj+dmCmrbSFmO121E5/GX/Ot5yV1U9BsFdysEb/YNOd20ksB8tDuJ4z9xfhASKgvRa77OVRZTVhTGzI9DKU+MrNmK0ejjXxv9vqFB7VW7Xhn4T1Z1adu33Fcw5nZgKlJdYeV29gUImu4RXg/5iuscB7B1z6CEWERpUe5xae6iOpbUUfhl4mu3tDVh4jGgZNgZEyUwuX35oEeBnycrnSVtAqgTNjSNIfBfwoxs2rkWiyPiKGdqoIqbhu8fGG/AjqWIL17vTzpB19eeLRUTMLn139mMjPk0TyxvMlw4hJeLHyYtmNCxqzatjokSqIHyq6dDy9UCe+jRrynUUTo7PptUuUNSW1ENP6QdyfXcyWkgaRaHNpB8ZPUrnya7Im+auk+eQqFg3NtkmegY6zXTEb9u4LOfE/6JJgOQ+8/X7FQ6ncaUHfxTSrLP/yolWRyvIWaVKPuCEDhVGCg06v55/ZdXoSQJkzbf4eoFxoRLmnSPOsnRmvSK8i7bXrapP3S68DWTJ86zZCc/7kxa5APrl05VEGaN/TGmmzD81mIVPGVcMuvyLbaFhCajAyjc19al9DCCw9tMgIrPYlFagAhqnC7tw1+pespZj0cBf7p6JNxA0AIcRbCBv2KYEKjyFDDU3XCuIFE4YEEaUlEGmK8wlhb/By3Enb0jN3PDN2NyQhryme7ceuDZ3iUwmOjQrtKfQDVoin9UFTY8uDdpYijZj9GGYr2Gst0uEtQhmEuiQqd8DRT4b7iQzDJX6hPZhvNd0N79iuPFIdyXt+ilzkhghuNxRT2yTvf8Q
+ kn88Cdut
+ HTwu/ZTtT9alTbT/Rhb8vmNqnpXq+skUjVuQDpQeohfzLP7EnCjo+rjPyzo7TxVoJ50ieB49udSmtwHusMtebbO3elr8Txh0lWbDKpc7fU0O7/HbecBxrP9ls8E7XDbUKA75XH0/5NeWsWdZ8gqDyg4NtEaTVz5mnpoylVzv+VkXBgiLxiPKd0CnnPcvOGRszh1hJp6C2ITdiVfyaO2KcJLC88ymNHGjvVPZOFaRVXDejAaH6Y2HoISFvXrY+riyXcDCMCUDzhLc6SUzF0qBPfsO8k/2Bqz4w0Ja49eWZQhBGhm+Z/yg0sxgKxeuNIGNlKLvzLeOwj0aou1MsGrk5QQFYvt43ekXes5pUrT2pyvTeS0518sCPDs/pQaLinHxwSL6LhoL7qE2LemYQMnw53sRagg1yeyiweq3ZuF+14CFwzjsZ0rkQ+jLfKgK4zdebgnikMvt3dFP1HSJmaaTd2BP8CGpbe9YoAbM3AC1k+c5AI2UucEmqvMjoOtKbLwG+kn7X8dRoaVY4wAoy30Pyo9ajGdhzYjeg9jqjMmDbruRJIRC1pXvIcIuUZw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,63 +128,78 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Folio-based vmemmap optimization currently requires HugeTLB to maintain
+HPG_vmemmap_optimized separately from the vmemmap mapping.  The runtime
+update is counterintuitive: when TLB flushing is deferred, the flag must
+be set before remapping so that it is copied to the replacement head
+page, then cleared if optimization fails.  Boot-time HugeTLB setup also
+needs an explicit transfer from section metadata into the flag.
+
+The same representation is useful to future shared-vmemmap users [1].
+The FS-DAX prototype currently determines whether a metadata page still
+uses shared backing by looking up its vmemmap PTE and comparing the mapped
+backing page with the shared template.  A future revision can instead
+test the common flag directly through the vmemmap address, avoiding
+page-table identity as the state representation for shared metadata.
+
+Reuse PG_owner_priv_1 in the first struct page slot of each shared
+backing page to record the optimization state, and provide
+folio_test_vmemmap_optimized() as the common query.  This lets consumers
+determine the state from the folio's vmemmap instead of maintaining and
+transferring a separate copy.
+
+Patch 1 moves MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h, which lets
+vmemmap-optimization.h include linux/mm.h.  Patch 2 introduces the
+generic state representation and query.  Patch 3 switches HugeTLB to
+it and removes the private flag and its explicit state updates.
+
+[1] https://lore.kernel.org/20260903122128.12264-4-songmuchun@bytedance.com/
+[2] https://lore.kernel.org/20261205121205.83068-1-songmuchun@bytedance.com/
+
+v3:
+- Patch 1: Drop the unused RISC-V vmemmap-optimization.h include and
+  update the description (suggested by sashiko-bot)
+- Patch 2: Replace PAGEFLAG() with page-only accessors to avoid exposing
+  invalid folio accessors (suggested by sashiko-bot)
+- Patch 2: Rename the common query to folio_test_vmemmap_optimized()
+- Patch 3: Use the renamed folio_test_vmemmap_optimized() query
+
+v2: https://lore.kernel.org/20261206081324.8274-1-songmuchun@bytedance.com/
+- Patch 1 is new.  It moves MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h and
+  drops the LoongArch include of vmemmap-optimization.h, fixing the
+  circular include that broke the LoongArch build (reported by
+  sashiko-bot and kernel test robot)
+- Patch 2: Move PG_vmemmap_optimized to PG_owner_priv_1, since
+  PG_owner_2 aliases PG_anon_exclusive on THP tail pages (reported by
+  sashiko-bot)
+- Patch 2: Document that folio_vmemmap_optimized() returns true only
+  after the TLB flush has completed (suggested by sashiko-bot)
+- Patch 3: No change.  The race between folio_vmemmap_optimized() and
+  vmemmap_restore_folio() reported by sashiko-bot is fixed by [2].
+
+v1: https://lore.kernel.org/20261204065009.1392156-1-songmuchun@bytedance.com/
+
+Muchun Song (3):
+  mm: move MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h
+  mm/vmemmap-optimization: track optimization state in shared vmemmap
+    pages
+  mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
+
+ arch/loongarch/include/asm/pgtable.h |  1 -
+ arch/riscv/mm/init.c                 |  1 -
+ include/linux/hugetlb.h              |  3 --
+ include/linux/mmzone.h               |  2 ++
+ include/linux/page-flags.h           |  3 ++
+ include/linux/vmemmap-optimization.h | 21 +++++------
+ mm/hugetlb.c                         | 15 ++++----
+ mm/hugetlb_vmemmap.c                 | 52 ++++++++--------------------
+ mm/memory-failure.c                  |  4 +--
+ mm/sparse-vmemmap.c                  |  6 ++++
+ 10 files changed, 45 insertions(+), 63 deletions(-)
 
 
-On 12/4/26 8:50 PM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> A collapse that races with chattr +j on an ext4 file can store a PMD
-> folio in a mapping whose maximum folio order no longer allows it, as
-> the maximum folio order can change once the page cache is empty.
-> 
-> ext4_change_inode_journal_flag() empties the page cache and then lowers
-> the maximum folio order under the invalidate_lock. But collapsing only
-> checks early, in file_thp_enabled() under the mmap_lock, and
-> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
-> triggers:
-> 
->      madvise_collapse()                ext4_change_inode_journal_flag()
->      ==================                ================================
->      mmap_read_lock()
->      file_thp_enabled()
->      mmap_read_unlock()
->                                        filemap_invalidate_lock()
->                                        truncate_pagecache()
->                                        ext4_set_inode_mapping_order()
->                                        filemap_invalidate_unlock()
->      collapse_file()
->        page_cache_sync_readahead()
->        xas_store(new_folio)
-> 
-> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
-> out of journal credits, resulting in SIGBUS and an ext4 file system error.
-> 
-> Let's fix it by checking again once we have the page cache folios locked,
-> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
-> the race now fails with -EINVAL, like one that starts after the chattr.
-> 
-> While at it, drop the shmem related TODO+comment and just check shmem
-> as well, as proposed by [1]. This change was made possible by
-> commit eb92d97f7e6a ("Revert "tmpfs: don't enable large folios if not
-> supported""), which went into 7.2 along with the commit we are fixing.
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+-- 
+2.54.0
 
-Thanks for the cleanup. :)
-
-> 
-> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
-> 
-> Link: https://lore.kernel.org/all/12bac4614aa4b37490e92051d484f4f2cb215076.1789701677.git.baolin.wang@linux.alibaba.com [1]
-> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; adjust comment and description ]
-> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
-
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
