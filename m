@@ -1,101 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31080606A333
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 01:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1924606A322
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 01:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TXR/n/TV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkfhjvzX
 Received: by kanga.kvack.org (Postfix)
-	id 11D296B05B3; Sun,  6 Dec 2026 20:25:37 -0500 (EST)
+	id BC5E56B00EF; Sun,  6 Dec 2026 20:40:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0CE0E6B05B4; Sun,  6 Dec 2026 20:25:37 -0500 (EST)
+	id B765A6B05B0; Sun,  6 Dec 2026 20:40:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EFF2B6B05B5; Sun,  6 Dec 2026 20:25:36 -0500 (EST)
+	id AB3F76B05B1; Sun,  6 Dec 2026 20:40:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 645AD6B05B3
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 20:25:36 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D1035A856F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:25:35 +0000 (UTC)
-X-FDA: 85515444630.08.7580112
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 5EE334000E
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:25:33 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b="TXR/n/TV";
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf12.hostedemail.com: domain of lkp@intel.com designates 198.175.65.9 as permitted sender) smtp.mailfrom=lkp@intel.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 8625A6B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 20:40:31 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 16B671A07DE
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:40:31 +0000 (UTC)
+X-FDA: 85515482262.16.BC3AB56
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 681441C0008
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:40:29 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LkfhjvzX;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796606734;
-	b=0/j2O1g0pfebkjqI7kwFG6XArgn7NWX9++3qgbfAOfoYgEWhVdfiPKuYa0XYHZu++S1cn3
-	VRVco7GEJqHnsoehveNNeTzbJkAUTLWJAS3cfv2Jy4cZ6zufV6NN7WyLCkYNtht1dN0wuq
-	Wy51LOkS+QBI9CZjXB21c8mhRPQ6ipQ=
+	t=1796607629;
+	b=heitG7v4ckwO+nnlBcUjcP+gVVtArSPdFBR8tRZeUwY4/6/WCbP05WRD36v67V2zgZifD9
+	Db5+JasBCSTpwnjzOhJC7seNy1r2pexljMPSXbjRwtqTQn/blVd7Za3gmobiP6NTfaefKW
+	HMNXJmlLAj415IB4k3lOK8fa3Er9ATE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796606734;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references:dkim-signature;
-	bh=5ALTc3fMBR61ArLmtEsse6sBEGmj8ueg1Qh+MjE0ybo=;
-	b=TSFfSYg+aR6JMMLjyucop0FpRUe6dg3USabRHrxEPHNdOLAH4y0gWporXqI+5gofKpkvuc
-	W6ZRkNBuaJwrG5C4itCGRKbJGzE1bnhMz666h+aZ/axLE/SeyWB0i/Doma5vdrigsBGJN1
-	/2S5/E0su54/5OfRmOAZ4o9ccUp0A+M=
+	s=arc-20220608; t=1796607629;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=pYxBjvBqcXjC5U1QlokB+p1rcqort77xkE92fXi+CfI=;
+	b=xWm8LovoU9fQwA/rSQKlqR7xHG6oOoMCGgkT6X7GMoqK3UZNbbSdmzH0d/XX9Ox9nMMHGP
+	uROY+WqYn7nwL4F7jsKF7Kf63PcOZ8ovEL0Hflkeh3B4eu0xloHFer4FhrK4QOs7NdRKBj
+	cvPc7TjHpywOnKZJcGbwAM2LcZaxec0=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b="TXR/n/TV";
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf12.hostedemail.com: domain of lkp@intel.com designates 198.175.65.9 as permitted sender) smtp.mailfrom=lkp@intel.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796606733; x=1828142733;
-  h=date:from:to:cc:subject:message-id;
-  bh=5ALTc3fMBR61ArLmtEsse6sBEGmj8ueg1Qh+MjE0ybo=;
-  b=TXR/n/TVlqMLnbO4qnjnZvj3Ek+Sc5O4Y42Pfb2EgtGe2/7bTVmTDuWB
-   5fKLWIEdNm2X2iYH3LWhpPxvpHbAS9MEs+iV0xw9/HrHiGKeZyiMLMVQi
-   oEzZe6+Xq6UMYeRuEHTILwBFzzLW+hwbt6bTlp0tS7wcbn5183vwi9bYn
-   //0WLysSq7RnikskePxbKJ8HL+evXHMnVrMJB7MNUsz4cOlBvSjO4ynCd
-   nvKRx1jBUci4jNSPJlW4XK6PSRRbpeC8krWSAn4GhM5fwCMGkPjSww+c6
-   NuDVDsKXrYBTWAfmDHQa4q7J/arzBxk6pC3cPU2ReZnucySnz0lQhIM/p
-   A==;
-X-CSE-ConnectionGUID: U1Pw+9WsSjOwzoyfLax2yw==
-X-CSE-MsgGUID: Wo9Cx6YbQFO4EEJYJHRo5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5421834"
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="5421834"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 17:25:32 -0800
-X-CSE-ConnectionGUID: oSGGpWeIQVSeGtDMVpoVvg==
-X-CSE-MsgGUID: w/sNnMQDTbCf3zLovIHKmQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="14469759"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa004.fm.intel.com with ESMTP; 06 Dec 2026 17:25:30 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaNTr-00000001ofp-45Kr;
-	Mon, 07 Dec 2026 01:25:27 +0000
-Date: Mon, 07 Dec 2026 09:25:02 +0800
-From: kernel test robot <lkp@intel.com>
-To: David Hildenbrand <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Linux Memory Management List <linux-mm@kvack.org>,
- mm-commits@vger.kernel.org
-Subject: [akpm-mm:mm-new] BUILD SUCCESS
- 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
-Message-ID: <20261207092502.zh361RBf-lkp@intel.com>
-User-Agent: s-nail v14.9.25
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 5EE334000E
-X-Stat-Signature: acfmkdudkqmdqnxu7z4it93wz55nta7j
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LkfhjvzX;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5C517449B1;
+	Mon,  7 Dec 2026 01:40:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70D581F0093B;
+	Mon,  7 Dec 2026 01:40:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796607628;
+	bh=pYxBjvBqcXjC5U1QlokB+p1rcqort77xkE92fXi+CfI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LkfhjvzXIBOqPGnyz5e3KKVPymmZTWeu0pEOL2yPovCb1U20d4OyfXZI/Xh1lKuja
+	 YTLOphA6udLoLjrBnOCN3TRgCPguqTvRn//kyCRaxe+i78Pf1u9mUTI9RNAwCLx6NQ
+	 sNA6gYfJMMIcMO0be7gaAcQUrynkOMkkBiuMsk5K6cVstsSbtVP1A2IkmwqxweL1oh
+	 l189j0nSx/rzp4eu9CmXDkXHa4ghhsifHLCldGmnSvLqVuUsOV4S5+pxXMQJzqEMo8
+	 +qk4cZL62Q6cSTIKAdIx/tv0C5kmOBd+CJZzxU09N3yh9J/mu8GYBEcxHyqf9oamVm
+	 6okgFaUpnsk3g==
+Message-ID: <sashiko-outbox-253091@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 1/7] treewide: Get rid of get_task_comm()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
+ Guittot" <vincent.guittot@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Christian
+ Brauner" <brauner@kernel.org>, "Kees Cook" <kees@kernel.org>, "Shuah Khan" <shuah@kernel.org>, willy@infradead.org, mathieu.desnoyers@efficios.com, "David
+ Laight" <david.laight.linux@gmail.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, akpm@linux-foundation.org, "Yafang
+ Shao" <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com, "Petr
+ Mladek" <pmladek@suse.com>
+Cc: kernel-dev@igalia.com, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261205-tonyk-long_name-v9-1-98244983d8b3@igalia.com>
+References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
+ <20261205-tonyk-long_name-v9-1-98244983d8b3@igalia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 01:40:27 +0000
+X-Stat-Signature: 87wecrak37ic4gejhx384mcasa1se86r
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796606733-366141
-X-HE-Meta: U2FsdGVkX19NLZaoqU9JX3i5Wg/lihp9H4E19sjxoxf/ggTgLJykoIWDWPIUDJiNtcW39QapR2xOy5bR9LechcFLKaamWVnRjGl9ZBPxN/w6SmOX8M/ADfs1qTHPRT+1g21CMf8qYEcil68w/scMU3Ua+DWs74qC5o0DHHPmr0YfKJwRV12FV5IBwOERJ2Owvvxuy24qu5QpdtPlv1FWEtLefrH8Flbz13arCYun5F2US9SB/96G73iP8excktq7Sjv2xiPAdDRShCh/k0FwpF2BBxzrfnBCT6eOk2LaQ5n23/eJ9KsZ05RtfGWjfziuZz0rb0mJxrYeo89BkCZJs586UTgOJb3VyQyg3R4FfsnH3zmwGKeqdiMKbNNN/xEGdlgLRtiyPz08q9hMrhgPKJFY+XN0tDeKnXTNhVqwpmRObL7eYjVbNO3GuYHMQoRx6/PDe9A9hleIxQt3KSMLBTSVCyN0UPuvLFKyiu8V2O8ln/xWYPgGUhfbFpXPFeiN80Cgl80dRo9avVw3wBfJc6+TU81sJP4jEqZHOz+tIaSKCTgcWsoLlOURuInQw3INXtsDEED7g3Ez2bJ8augZUEU9h/VTVA3saVtbDaEVNd2q4BbEusIq6UyilI6BH13hjNnFu0fCxAAS394SYgvnJQ+WNT6hsUZjZSbnpi69+joXyqbwo+K834F9odA4Df86zsYnzSpojJa/XF5rNSOGPrYAGpSDDzWyp2AP+P8v7eu4CNvX/LsYt5VbLkDr4SJ/ev3B//EASMN3WNmong7m38BPjqwBoni+lOst2bJf/mR0Oyx3x/mqPlCxX5WkySOdQUhgOWPWcDhvvETzQMXDTFFoDbfnrffkHRvGJOJDyXKb2BuEnpl/k9zooGp+VuK23bYOd0X/E3l93Rta+budEJqW4ybAah5zxtNLsb/jyQ0dCO9TZC2xrbMC3YVkX7QPobzXwH12nnZfF1TGnhK
- VKdKKPhr
- 2aA+TBCeFxaUD9e6ihjGoiuFsGM0MA/ZMG35gsUYdIos5NCjQ7VZMCI6H2Y70ozvpzgsqahQSCipM6NH1xg1yW/pa04L4VhjvhjIqhR4EBCD7LuW2il2/Al8jVHMys/wTTKJnZodouDTMHLJRbu5s7sWQb8zkMG+lwNnXpidJw7QVnS6Rv80MYsQxzzvL69XaQVYW55Xf0IUXnR/GqH79fXcMhCdSM4+iBBckF79yhQsVDwEJR9e9Zk9yyfhHrbOcjmG+bwWDGJvxVuPPh0Lc+FaS/0HTDcxtwu4bawRFq0oFHzPeLZCoeSzrkmnJXpB3Fk7Bwh7+RbtEJRS/mCiZ9QJVhalfctJuuie5731OAwSlTWy3whR86sR3colzk8yeWYkK2VYwJKWBixpJr5lS5IkOKY0ba8cvKmqPnhb/6+TMIRo=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 681441C0008
+X-HE-Tag: 1796607629-496407
+X-HE-Meta: U2FsdGVkX18MXYOibsJfnJhWBk2x6fY6sqIMD5C2iCqy7EUUWi5Sls3NyQ02WrDD9K50gxmuUB1EFKZtm91peGYcxZy1j8DISIz3bXhQ42zow9KsLY2kmmOYHt2mfnfjKJKtQBpiPMpSGOvTNddYROgxyraZShExuTB1g4h8mjPIhkZpLV3IZIgo+3xT5LdoMKyvNoJhiYSO5+OIZsrlZufCD7qYyH1Vl0776VQ0Ij+fzYB0e/y5kv4bNU8/tLK/Sdbwoocn1Y5QPoNxQDHdvA0xUZAs4yBMHthY4DACKqJldNOcPMYJ1FVdnmDhepLnIcJwc00OdXtAMzxaQRQVFW2hm/YQ7kIG8AOnXGCiaLdMRKQNQHL2EPP5Z6XyvAHgVSMmdmhOALk0Y3mxXGGVyuljtFlLdItOZD7cBNpE2Fy9l8IdKhsTq1a7MB2UxvNNvx2Q4AVZWIDDdIrIDJNG2iQwHFdlxA7Cbju536JROCPoWzVTC1z/XzBX3EMxE+g1mRnmY6Z0cDUfRDAUjMuyuSWuXW8ZHyg0TEFoyXDgL3Y4ebRxzRcv3Iv/QFaNZEfElZ3hwIvdQtCGhnZLBMqsRHUAqkzmhrL1d/PCqaqX2BPQ9db06BUs8HOhTTJA1bRqGEPpK5eiOvfjWgfsMjoq7MOngciyxoZAYsxgp9BZ0quW63AliawQTvPzBnwhoP8Mq1S4lT1x3Xbspzwz0xCTiMiIm/U/bt1ypNB6v8efw/3QoDla/86/1IVpbalVzUXCL0uWNUYulFFLvo+Ej1z8AJst/HTXC7jNbCGXTziIlxY7PqC9lQRKEfeSSfZeM8kTgJmOL42ABKoHiucZ1swdxF1ffvU5OjEtuj3l1yPqzs97IGaanQbXvElRIogFhQH82oAUpiGjmOenu9n7JFRFs+3rA7EvF5Ys17Kn0vSudaTe8IoDvjMpMv+Hu9YKwdLSRvwn77SC//KvJKOJbnO
+ X4HF0M70
+ TDX7sDMWVWi2Wp0S5djBvtkt+WLRAkailLG0NeDOvu0DMtons4qyA0vGQkslsWTAmhetrQEfF1GSIBLRtqF/htAEeV8/OKbKXEZoWe46id+KM0rJjsWk4VZJjBMyKSp/XiE3/H7Sb3fWSl3jp4Mt2/L1gv+Ao/82ry2O6t4E9zUfAWrXl1Z0D0nxwgCgmONOLNGC5dHALURWjx+cernUo0fFo2aKtjtVVydnyGA1X8+P+GQFkm8xGQ7ojBXitwT7yWkf/nXX2S8eLCPSNWBfUUPQWjbUBvAk+B4+VWaazy1jFqtj7ZVjs9JVpbyHtRodH4KU2QBt29gV0q5L645Xa0tzaEPpu8AelREc2wsjuhnB79M02gQknzxUJMj5+tmNl5qyiNdGCsBQtr9bNxGZ2rAFiMfdzJZGCgcVIj8gZ7FVuZiOpufXQhdHTIqoCGkV3eeeMdjx9hXbAI68WKIjZ7tg3bCzqM8FGf6lL7KLf/FApcz+FdepyUSMf42L/Xn99/JxSuFaixpn7u2JDETWMcTRvhK/t0vGuPu2dmHFh7ZP3vhiwCgu2fNRWgq3WyJf8ZrJNsG3J+gmOyqRl3+oDBP7c4570p8iiIRvN3Vlve16BhS9quAoD4Mcgtva+C5vMgjlG1Db2E76FSsuHX1fhqDX8WjEbAkH+Kj+r4Tawk5YsGUTUWYG3sjHkqnqNlbXbOCagAVR7i/nP9Qpo6Do5Jcw4qKmMH8SZdGfIPNWrNp/gmIp+Xnuwg1Y9EflLFHNM7CNESGbAEvRGAGXGcKJKLf0ogAt4RBVa0syUzlpB+yNhDQhzzOQd/gUQtPRTrpGaiS27O71I2UM5uaqRVdi3ifyqdj0H/c+3+dp8uGs5+19kXtcs1RoZp2yEmKDcjq3xIGW3WnXKUProW28sCbE1pTGmBID4L6I4ZIlaRY1QHdpMEd/19kq25F8uSKo9zMhFAdW7TwcE5z3HwW+YRJLte6sFc2B2
+ 8334J+K/
+ JF1bqUPyQm+CLSUFM3RBLT+++3X69mJ6WsKlC7c+zo4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,213 +101,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-new
-branch HEAD: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361  mm/memory-failure: don't leave a filtered HugeTLB page poisoned
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] smack: copy task comm before rc <=3D 0 fast-path exit in
+  smk_bu_tsk_to_obj()
+--
 
-elapsed time: 767m
+commit 90c49dc467d9278729c5fc63554bf504bd68042c
+Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-configs tested: 193
-configs skipped: 7
+treewide: Get rid of get_task_comm()
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+This commit removes the get_task_comm() macro and replaces its callers
+across the tree with direct strscpy_pad() calls on task->comm.
 
-tested configs:
-alpha                              allnoconfig    gcc-16.2.0
-alpha                             allyesconfig    gcc-16.2.0
-alpha                                defconfig    gcc-16.2.0
-arc                               allmodconfig    clang-24
-arc                               allmodconfig    gcc-16.2.0
-arc                                allnoconfig    gcc-16.2.0
-arc                               allyesconfig    clang-24
-arc                               allyesconfig    gcc-16.2.0
-arc                                  defconfig    gcc-16.2.0
-arc                   randconfig-1000-20261207    gcc-8.5.0
-arc                   randconfig-1001-20261207    gcc-8.5.0
-arm                                allnoconfig    clang-17
-arm                                allnoconfig    gcc-16.2.0
-arm                               allyesconfig    clang-24
-arm                               allyesconfig    gcc-16.2.0
-arm                                  defconfig    gcc-16.2.0
-arm                   randconfig-1000-20261207    gcc-8.5.0
-arm                   randconfig-1001-20261207    gcc-8.5.0
-arm                   randconfig-1002-20261207    gcc-8.5.0
-arm                   randconfig-1003-20261207    gcc-8.5.0
-arm64                             allmodconfig    clang-24
-arm64                              allnoconfig    gcc-16.2.0
-arm64                                defconfig    gcc-16.2.0
-arm64                 randconfig-1000-20261207    gcc-10.5.0
-arm64                 randconfig-1000-20261207    gcc-12.5.0
-arm64                 randconfig-1001-20261207    gcc-10.5.0
-arm64                 randconfig-1002-20261207    gcc-10.5.0
-arm64                 randconfig-1002-20261207    gcc-12.5.0
-arm64                 randconfig-1003-20261207    gcc-10.5.0
-arm64                 randconfig-1003-20261207    gcc-8.5.0
-csky                              allmodconfig    gcc-16.2.0
-csky                               allnoconfig    gcc-16.2.0
-csky                                 defconfig    gcc-16.2.0
-csky                  randconfig-1000-20261207    gcc-10.5.0
-csky                  randconfig-1000-20261207    gcc-15.3.0
-csky                  randconfig-1001-20261207    gcc-10.5.0
-csky                  randconfig-1001-20261207    gcc-9.5.0
-hexagon                           allmodconfig    clang-24
-hexagon                           allmodconfig    gcc-16.2.0
-hexagon                            allnoconfig    clang-24
-hexagon                            allnoconfig    gcc-16.2.0
-hexagon                              defconfig    gcc-16.2.0
-hexagon               randconfig-1000-20261207    gcc-11.5.0
-hexagon               randconfig-1001-20261207    gcc-11.5.0
-i386                              alldefconfig    gcc-14
-i386                              allmodconfig    clang-22
-i386                               allnoconfig    gcc-14
-i386                               allnoconfig    gcc-16.2.0
-i386                              allyesconfig    clang-22
-i386        buildonly-randconfig-1000-20261207    clang-22
-i386        buildonly-randconfig-1001-20261207    clang-22
-i386        buildonly-randconfig-1002-20261207    clang-22
-i386        buildonly-randconfig-1003-20261207    clang-22
-i386        buildonly-randconfig-1004-20261207    clang-22
-i386        buildonly-randconfig-1005-20261207    clang-22
-i386                                 defconfig    gcc-16.2.0
-i386                  randconfig-1000-20261207    gcc-14
-i386                  randconfig-1001-20261207    gcc-14
-i386                  randconfig-1002-20261207    gcc-14
-i386                  randconfig-1003-20261207    gcc-14
-i386                  randconfig-1004-20261207    gcc-14
-i386                  randconfig-1005-20261207    gcc-14
-i386                  randconfig-1006-20261207    gcc-14
-loongarch                         allmodconfig    clang-19
-loongarch                         allmodconfig    clang-24
-loongarch                          allnoconfig    clang-20
-loongarch                          allnoconfig    gcc-16.2.0
-loongarch                            defconfig    clang-24
-loongarch             randconfig-1000-20261207    gcc-11.5.0
-loongarch             randconfig-1001-20261207    gcc-11.5.0
-m68k                              allmodconfig    gcc-16.2.0
-m68k                               allnoconfig    gcc-16.2.0
-m68k                              allyesconfig    clang-24
-m68k                              allyesconfig    gcc-16.2.0
-m68k                                 defconfig    clang-24
-m68k                        m5235evb_defconfig    gcc-16.2.0
-m68k                        m5282evb_defconfig    gcc-16.2.0
-microblaze                         allnoconfig    gcc-16.2.0
-microblaze                        allyesconfig    gcc-16.2.0
-microblaze                           defconfig    clang-24
-mips                              allmodconfig    gcc-16.2.0
-mips                               allnoconfig    gcc-16.2.0
-mips                              allyesconfig    gcc-16.2.0
-mips                           malta_defconfig    gcc-16.2.0
-mips                   maltasmvp_eva_defconfig    gcc-16.2.0
-nios2                             allmodconfig    clang-20
-nios2                             allmodconfig    gcc-11.5.0
-nios2                              allnoconfig    clang-24
-nios2                              allnoconfig    gcc-11.5.0
-nios2                                defconfig    clang-24
-nios2                 randconfig-1000-20261207    gcc-11.5.0
-nios2                 randconfig-1001-20261207    gcc-11.5.0
-openrisc                          allmodconfig    clang-20
-openrisc                          allmodconfig    gcc-16.2.0
-openrisc                           allnoconfig    clang-24
-openrisc                           allnoconfig    gcc-16.2.0
-openrisc                             defconfig    gcc-16.2.0
-parisc                            allmodconfig    gcc-16.2.0
-parisc                             allnoconfig    clang-24
-parisc                             allnoconfig    gcc-16.2.0
-parisc                            allyesconfig    clang-17
-parisc                            allyesconfig    gcc-16.2.0
-parisc                               defconfig    gcc-16.2.0
-parisc                randconfig-1000-20261207    clang-24
-parisc                randconfig-1001-20261207    clang-24
-parisc64                             defconfig    clang-24
-powerpc                           allmodconfig    gcc-16.2.0
-powerpc                            allnoconfig    clang-24
-powerpc                            allnoconfig    gcc-16.2.0
-powerpc                      ksi8560_defconfig    gcc-16.2.0
-powerpc                mpc834x_itxgp_defconfig    clang-24
-powerpc                       ppc44x_defconfig    clang-17
-powerpc               randconfig-1000-20261207    clang-24
-powerpc               randconfig-1001-20261207    clang-24
-powerpc64             randconfig-1000-20261207    clang-24
-powerpc64             randconfig-1001-20261207    clang-24
-riscv                             allmodconfig    clang-24
-riscv                              allnoconfig    clang-24
-riscv                              allnoconfig    gcc-16.2.0
-riscv                             allyesconfig    clang-24
-riscv                                defconfig    gcc-16.2.0
-riscv                 randconfig-1000-20261207    gcc-13.5.0
-riscv                 randconfig-1001-20261207    gcc-13.5.0
-s390                              allmodconfig    clang-17
-s390                              allmodconfig    clang-24
-s390                               allnoconfig    clang-24
-s390                              allyesconfig    gcc-16.2.0
-s390                                 defconfig    gcc-16.2.0
-s390                  randconfig-1000-20261207    gcc-13.5.0
-s390                  randconfig-1001-20261207    gcc-13.5.0
-sh                                allmodconfig    gcc-16.2.0
-sh                                 allnoconfig    clang-24
-sh                                 allnoconfig    gcc-16.2.0
-sh                                allyesconfig    clang-17
-sh                                allyesconfig    gcc-16.2.0
-sh                                   defconfig    gcc-14
-sh                    randconfig-1000-20261207    gcc-13.5.0
-sh                    randconfig-1001-20261207    gcc-13.5.0
-sparc                              allnoconfig    clang-24
-sparc                              allnoconfig    gcc-16.2.0
-sparc                                defconfig    gcc-16.2.0
-sparc                 randconfig-1000-20261207    clang-17
-sparc                 randconfig-1001-20261207    clang-17
-sparc64                           allmodconfig    clang-20
-sparc64                              defconfig    gcc-14
-sparc64               randconfig-1000-20261207    clang-17
-sparc64               randconfig-1001-20261207    clang-17
-um                                allmodconfig    clang-17
-um                                 allnoconfig    clang-17
-um                                 allnoconfig    clang-24
-um                                allyesconfig    gcc-14
-um                                allyesconfig    gcc-16.2.0
-um                                   defconfig    gcc-14
-um                              i386_defconfig    gcc-14
-um                    randconfig-1000-20261207    clang-17
-um                    randconfig-1001-20261207    clang-17
-um                            x86_64_defconfig    gcc-14
-x86_64                            allmodconfig    clang-22
-x86_64                             allnoconfig    clang-22
-x86_64                             allnoconfig    clang-24
-x86_64                            allyesconfig    clang-22
-x86_64      buildonly-randconfig-1000-20261206    clang-22
-x86_64      buildonly-randconfig-1000-20261207    clang-22
-x86_64      buildonly-randconfig-1001-20261206    clang-22
-x86_64      buildonly-randconfig-1001-20261207    clang-22
-x86_64      buildonly-randconfig-1002-20261206    clang-22
-x86_64      buildonly-randconfig-1002-20261207    clang-22
-x86_64      buildonly-randconfig-1003-20261206    clang-22
-x86_64      buildonly-randconfig-1003-20261207    clang-22
-x86_64      buildonly-randconfig-1004-20261206    clang-22
-x86_64      buildonly-randconfig-1004-20261207    clang-22
-x86_64      buildonly-randconfig-1005-20261206    gcc-12
-x86_64      buildonly-randconfig-1005-20261207    clang-22
-x86_64                               defconfig    gcc-14
-x86_64                                   kexec    clang-22
-x86_64                randconfig-1000-20261207    clang-22
-x86_64                randconfig-1001-20261207    clang-22
-x86_64                randconfig-1002-20261207    clang-22
-x86_64                randconfig-1003-20261207    clang-22
-x86_64                randconfig-1004-20261207    clang-22
-x86_64                randconfig-1005-20261207    clang-22
-x86_64                                rhel-9.4    clang-22
-x86_64                            rhel-9.4-bpf    gcc-14
-x86_64                           rhel-9.4-func    clang-22
-x86_64                     rhel-9.4-kselftests    clang-22
-x86_64                          rhel-9.4-kunit    gcc-14
-x86_64                            rhel-9.4-ltp    gcc-14
-x86_64                           rhel-9.4-rust    clang-22
-xtensa                             allnoconfig    clang-24
-xtensa                             allnoconfig    gcc-16.2.0
-xtensa                            allyesconfig    clang-20
-xtensa                randconfig-1000-20261207    clang-17
-xtensa                randconfig-1001-20261207    clang-17
+Link: https://lore.kernel.org/lkml/CAHk-=3Dwi5c=3D_-FBGo_88CowJd_F-Gi6Ud9d=
+=3DTALm65ReN7YjrMw@mail.gmail.com/
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+[ ... ]
+
+> diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
+> index 3a4a33568297b..9c6d51318f945 100644
+> --- a/security/smack/smack_lsm.c
+> +++ b/security/smack/smack_lsm.c
+> @@ -138,6 +138,8 @@ smk_bu_tsk_to_obj(struct task_struct *tsk, const stru=
+ct task_smack *tsp,
+>  	char acc[SMK_NUM_ACCESS_TYPE + 1];
+>  	char comm[TASK_COMM_LEN];
+> =20
+> +	strscpy_pad(comm, tsk->comm);
+> +
+>  	if (rc <=3D 0)
+>  		return rc;
+>  	if (rc > SMACK_UNCONFINED_OBJECT)
+> @@ -147,7 +149,7 @@ smk_bu_tsk_to_obj(struct task_struct *tsk, const stru=
+ct task_smack *tsp,
+> =20
+>  	pr_info("Smack %s: (%s %s %s) %s %s\n", smk_bu_mess[rc],
+>  		smk_of_task(tsp)->smk_known, oskp->smk_known,
+> -		acc, get_task_comm(comm, tsk), note);
+> +		acc, comm, note);
+>  	return 0;
+>  #else
+>  	return rc;
+
+[Severity: Medium]
+Should strscpy_pad(comm, tsk->comm) be moved after the rc <=3D 0 check?
+
+Previously get_task_comm() only ran for pr_info() when rc > 0.  Hoisting
+strscpy_pad() above the early return adds an out-of-line sized_strscpy()
+call and memset() to every normal check, including the receiver loop
+under ipc_lock_object in pipelined_send() -> security_msg_queue_msgrcv().
+
+Moving it alongside smk_bu_mode(mode, acc) keeps the rc <=3D 0 fast path
+free of the copy.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-tonyk-long=
+_name-v9-0-98244983d8b3@igalia.com?part=3D1
 
