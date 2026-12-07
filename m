@@ -1,150 +1,133 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6186606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 05:49:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06A21606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 06:00:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nQbyXKWm
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oxHjBj4D
 Received: by kanga.kvack.org (Postfix)
-	id D5E506B05C2; Mon,  7 Dec 2026 00:49:49 -0500 (EST)
+	id BF1166B05B5; Mon,  7 Dec 2026 01:00:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D352F6B05C3; Mon,  7 Dec 2026 00:49:49 -0500 (EST)
+	id BA1C16B05B7; Mon,  7 Dec 2026 01:00:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C4CAF6B05C4; Mon,  7 Dec 2026 00:49:49 -0500 (EST)
+	id A8FD26B05B9; Mon,  7 Dec 2026 01:00:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9A7406B05C2
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 00:49:49 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 19DE2808CA
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:49:49 +0000 (UTC)
-X-FDA: 85516110498.21.48BA70C
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010068.outbound.protection.outlook.com [52.101.193.68])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 04ADA140006
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:49:45 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=nQbyXKWm;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf23.hostedemail.com: domain of bharata@amd.com designates 52.101.193.68 as permitted sender) smtp.mailfrom=bharata@amd.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796622586;
-	b=UmSaJavEluheY2vvEsUadwnoPNvB5oM+Fifg+SKcfFNQWXnrk+jHAylfpBI2lVtMTdC3kf
-	vap2BgQuVCkT3mgmfkOTWOqhSqZzsj4Xvzd83ZNcBQNTDJbd6XzSyDvIVzkm8AyjlhZ7Th
-	lgNYbxeNTLNWRs+6OV5K/M6MYCxPkEo=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796622586;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 40AD16B05B5
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:00:53 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id C64A91608C4
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:00:52 +0000 (UTC)
+X-FDA: 85516138344.01.A46033B
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 425BF100008
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:00:48 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=oxHjBj4D;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf05.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796623250;
+	b=LKuu8HW6H25P/wD5OKgxY/BZldFGj7Ae7iRh/y1FOEnHGBvN7ktgSjqbWfR80P6cBF9fIt
+	aD/rp0+jVulsKwD4DtR/Bc7oB08c1CPQdO9HoXAvtZRq+G82fUCXJtL7apCvvXjSLYjuvg
+	OTgog2gW2HH8LQdDbSvCOFcSeqyy2dk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796623250;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vUJCy6CU3VqZY247E1faVLBf0/WP9V3FCs/mIxmfKDU=;
-	b=Cgb9Ax1qhue/zWeOW8MqFlC1Dpt4n39GY0ErSuIavXTCqIuySGx8Li+Ml4Tnkh4ayHL9h1
-	t88m8jVRP6XpS8c0uXiOKbzCt3+lkWX/Cc6OrOtzwg2+QYRhmkyNEiDDxbeCInwPPMtYxf
-	/bxDeAuya4nJpZjkn1aVaDRgWz33QD8=
-ARC-Authentication-Results: i=2;
-	imf23.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=nQbyXKWm;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf23.hostedemail.com: domain of bharata@amd.com designates 52.101.193.68 as permitted sender) smtp.mailfrom=bharata@amd.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vqpcpdDDvApLy6oSoJ20t0VbYLD5Frd6mg9GfdvkjtADJt6BxbxPQuOWC7EOJkjnmwd4lJ93l1QhGFd9ThmbrAOVFwtHVSobiH3pm4Sjxguzy/5vXwn1YXLAdQ3qXGilIS1WiaI988ir5YycD6XRkQDB5h03WFLR3DXXOzfAM7OsbyvRb2Ulhr4R5TtHIa3HXtjfdz7a2CuBFd+9XWtUbE8MXfDdFDQPxKtWEwJ3LUbc8OVcQyBIn3FMrzM7P8A930pQ1mAQRTKgsXg/ak6ESE5TL3rp6eVxBazdWnA1l9UybA/9IDnqHPapwpFVJMwKfC2uMJYHN69l6O0RV8pATA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vUJCy6CU3VqZY247E1faVLBf0/WP9V3FCs/mIxmfKDU=;
- b=s54kp9Tv87vebrLXhvD8eZTTEGLkJ3MMHl0MuPFxaJFKky0LyS+zV2FpiAfUrxrzJLE+AKMdA0awPMPHyA2nIQJ53zBFh42I9hxonNTJUibkCRQ3xCL/VeQNDRr5Fi5Q/3/VE6XXfe3d/gqDRDtjUUObgz4rxYCA4zKs2ZhL7CAhaPzO1YJ0sKbOdeIPmFFWERWPktR6uCo1rIl+c6AODKg2NhgY5B68EFFOwykmUyzR7ONvfPhGglLlpExyk6WGv4PuHR2KC583osK4cZBiURALBURrCwpyvZ/iifZclgneuEUH2w50nQu5HR8ZmfiveooxLgM5jRLujs0WhHm07g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vUJCy6CU3VqZY247E1faVLBf0/WP9V3FCs/mIxmfKDU=;
- b=nQbyXKWmBuUnuXnT58DDgcEaP59UvSbx+c3ap//LYXscojiC4knGyRHVJG+3UHx1soX5EAsNDN1TmWnB8O7Jyh18srX3m2Vy9OBJzfkN6H2q/5C6qNrAD/8bylhBYMf3V33NhVnWRO5K7cXvkjspFK9TXuLq1kOwECxyKezC7FU=
-Received: from CH5P223CA0005.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:1f3::17)
- by BL3PR12MB6617.namprd12.prod.outlook.com (2603:10b6:208:38c::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 05:49:35 +0000
-Received: from CH01EPF000BE949.namprd02.prod.outlook.com
- (2603:10b6:610:1f3:cafe::26) by CH5P223CA0005.outlook.office365.com
- (2603:10b6:610:1f3::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 05:49:35 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- CH01EPF000BE949.mail.protection.outlook.com (10.167.244.197) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 05:49:35 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 6 Dec
- 2026 23:49:35 -0600
-Received: from [192.168.0.152] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Sun, 6 Dec 2026 23:49:31 -0600
-Message-ID: <be09de02-256e-4a6f-a210-51173c584eb9@amd.com>
-Date: Mon, 7 Dec 2026 11:19:31 +0530
+	bh=R5h443m9htFyNnluq05rDW5sp3XorBBdgcvTA+YMlFE=;
+	b=hP0LUX/KKHYADlbBnvUIXDbwtcr3Sf48ObZvODKQlTdvO92OQHJXoaHyI7iTMUGHpl69mN
+	oRvOaw9xlwzLCkK87hWNpQKKL0wtSKyBCWcpQ2aWI4dEkZ1pX5fGo9+qoNiB2eXDRN4uZ+
+	nRaBb86pwPtRpgK58tGFzRc+AQ23kQM=
+ARC-Authentication-Results: i=1;
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=oxHjBj4D;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf05.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796623245; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=R5h443m9htFyNnluq05rDW5sp3XorBBdgcvTA+YMlFE=;
+	b=oxHjBj4DZqdnUySsER7bv73ADrMzf6JD1I2Sy/ghxUJGUHs0nXXmRrTh/9L5RKU5nuoJHtuxdasPYrO2pJoEvaO/mjCjsx2EGX58VaqvdMztQLlMJaP2B4Gy0qrdRHLnrQB5BJ7U1ZX/nxcENMEsEh05ictZ01TbGzApEimavAU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R661e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=82;SR=0;TI=SMTPD_---0XGOyQBW_1796623235;
+Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGOyQBW_1796623235 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 14:00:41 +0800
+Message-ID: <9a082986-860c-4b46-9f87-00b04cd670e7@linux.alibaba.com>
+Date: Mon, 7 Dec 2026 14:00:34 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v0 0/4] pghot: Async batched hot page promotion
-To: <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>
-CC: <jic23@kernel.org>, <gourry@gourry.net>, <rientjes@google.com>,
-	<weixugc@google.com>, <ying.huang@linux.alibaba.com>, <dave@stgolabs.net>,
-	<yiannis@zptcorp.com>, <kinseyho@google.com>, <joshua.hahnjy@gmail.com>,
-	<yuanchu@google.com>, <linyongting@bytedance.com>
-References: <20261207054318.416224-1-bharata@amd.com>
-Content-Language: en-US
-From: Bharata B Rao <bharata@amd.com>
-In-Reply-To: <20261207054318.416224-1-bharata@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+Subject: Re: [PATCH v2 12/31] mm/khugepaged: check PMD support with the folios
+ locked
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE949:EE_|BL3PR12MB6617:EE_
-X-MS-Office365-Filtering-Correlation-Id: 76e3408e-3112-40d2-597d-08df5425dfcb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|7416014|82310400026|18002099003|22082099003|10067099003|56012099006|261021123027099003|261022105027099003|261028144727099003|261026140227099003|261102123227099003|261021121427099003|261026121527099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	5BLHM1V62bgKcnv1gSAkRyFF1E1ii3Z5R1KyMhgDCjl6obQzOhODEMv2nOICxQnfC7BzLVGGhMsn8woA2x5qL0xxp6rqEDJYTlWlGxhwdaIzEU6owF3XGlDUmX0faoF2mvwhmYXHd9zFNd5e4J3JiCmToHHPsaH/YWDcNKrb1UO8xIf12U0Cz1axtZeXt5k+Ayel8ZN4Kxya5OFUnELoHDoXTB5vH+/ZAzZYZW6kwo3puBuyxOy+1x4pEg4yIGOy0LQNuPXQcLdCLPFurjBFkUgfUvYEYa71tkTcoGKCPEWjef1jlejlBFkBT0ls+YMTLd3b8AWGGR04os5lWJW+/oHepe9JTbgY7BptVU58kqGJuX6H466WPJ4MbzDzsYcKfGhy0caXWGzz2ZU11Wzf/CUys/McKCVZhnRlIN8avOa90/Nr24upAIgdq7BAS/EwUpWsEys4OoAXLL7/lPp9EgJt8+I3v5Narl66x51b84WhrM3bRtznSVXML33i7pI6uR6Qh7jV5bgKnF6aDTc8Y7Rri9GPkUXEkjk7UOu90gRjhBZYYxku8HzTfIbCCmHh747eI/OHwjUz274wnwzhSMKT+GYBvwS/KjkIBdwmWp13lWsdGqQXGaWTAYYHDQuCblFaI4kLzQFmfTFqUvscyApaR21CxwEoFFhmjf15Vl9fPwF2rBIvBIqNv7SLxaYS5rNFBR159g4wLv6LT6mvnQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(7416014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261021123027099003)(261022105027099003)(261028144727099003)(261026140227099003)(261102123227099003)(261021121427099003)(261026121527099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	c3jC7kDyfPQebbmvjJmAMD+0ylrSq6mHxLqPv1aDrOvtY5M1476YxGIaHWtGc3rhBCUUpU7iXy5vzVfDkR7cZDjSdV92nWQBq0J5Whi1+4UgrAwD4WrDmll9FAuZKEYsRgI/Kmq2gOccqAQfjxWd2OOBvEN41FOTrJVWy8Wul7DlxJG0Hi9dOggyUFSkEo85gCDcP0009J4cgJMrTXjuTikCEFozYCHdtWF2RStIXm9J2mXoOd/xUpHuAC1K58taJB0tPlMeljP6YPPgTpSbFn2IjfZYnsmNAt6TBGc74+pqQRAcbKQY1qiqxOZXS9TXJqmTEkNimLiW1Hqq6L7gIrWz3kisLJtDml7sjPei6Xils+DpT3m8uAdvMqFrJjX9m1L+SDvBuDGyF6C0DtjwNjj1t4Af/zxSb2WFnrNuX1puI4fmbVDPKLlr+FAKkUqU
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:49:35.4517
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 76e3408e-3112-40d2-597d-08df5425dfcb
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH01EPF000BE949.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6617
-X-Stat-Signature: iuxczuktu8n1thajfzjyni1j6dtzpwru
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 04ADA140006
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796622585-522370
-X-HE-Meta: U2FsdGVkX1/jk6fhFKDnSc28xrU+NPrWsi3s4mQ8mcgvGXJXrqVN4dax41xpc7xiFcpdWf9PO1u52xDBS3RIgPT17ch6A3Z0oYP1+MUKYYb23E06C8neX2dNRT/KTh5ZPxo9cxL2RnbuNcETgScttysLEgAfK8+mClf1ksQLMeBneo/J6rCTjHAFCYi4HGY4FJczKawalfJYN2dA6y7ADbFbTEdg2yYh9GzKRfNqRvyp1EpJUkmuZIVfgU3x6K4V7uafNWkZ3UARxG3uzj3BjcBTNlMpR4Ye74MvhZRBhBj4GVn1u7hLGCFPw56QH9htQe7HYTzahrMLUOZLs5CBLgFmLhos0hj/QdogRbHZ2WRdX5Vc66W/d0ahQ/czBexRIXGciy+VAcxzzSbBp9Tm0hORbG/YjPGuSXUaXklgvJCQSz9votauxZMdQoisZj5nS25C/qmHRcjJOhdDBPsrhW4+dGt0SB/DEHXaaAsRH00be8NIXouSOw5sDXiW1WVqWyDBGgwFAcsxD6N0cq11l88RiskZFJBxUbFbE/gi44f3q8ihg9Njl1+LUS9paDe4ZF5eS+hM212CxS9cZ9TgFEUIpLKZQuVyIjcEBXtl8oAEQ6aPEu3VKQLJkJsnLUuErDxGaGQJ+s1LsGXpB1iWM1MkwQ0ZNtKU0I9lTKil57zfS8qaFAsOdmefJfcISbw2WlU1K1J2xt7zNQuUcW052FjiUNHnGaoPdQLawaIE7TMswyaupG/M7ozfzkRT5fsSqNm+H8rnzToTkpGst0CE2qIXsn0u39oqNZ/w/TGzCjGHGRlCTlupW6NWej99yCrGzKT7Sx5H4jbsEumUxLZhzG+dnz5MTS8xabYViJro+Qz2BIGX+GY6AvjKKhDUyP9qdXb+/JklWaVGTbB0NAqZ76dlIRipvosAC87wAASw6KnrgrSB2oTMe8HK71o7utAAcgqyGlgui79Kzg2rGDB
- pOsttyyN
- t2TDpWzYtSb2H+pugFIhvqAKPvr2zlD58eM/q29vRMq99YUM3+nAxJGJVmGjNloKa/j3xaYCk6Asr5eftsbzM0WwsqFw1s/r7SwqrI7ZmfWwGgY5V3OQIctUKBJZccTl0veyQIPkQeCeInxZwwNDaktyEDhlvdoeI0z1s8cIUL4S9pjJMnuqvwdP8MsO96AnoYlgOj1lU1+aVll7g4sTUGmK+fIJmNgessco5TQ8TUww0RGZlqxzVVHGnUoczXHmkTHUMSHFT/l1rPYvYrzv3Xiy88pfS5ViMrtUlw8HWbXi2A4BdzX8rFzIV+yE3FItn9aV5SWsRmdHUM6OfZ8Ako604xnr7OqB0wTVaEP95Syfx79cQcO2t6JUyMEh6RLtu+O+AvWbJZzJqdbnbYfdSqagZ9td5S/c90lsGvCmbMfj5Dv7hxF51TK4H71on11NdWR9IuFpDpSokf05nBM/DTqTqywtoIRsl5zi6XuOo0CMnoDM63/WhtQ3kp+a+z2ef/ZhMA8d1b/iAJ9eeH0psHY3dADnPWEpaBU0aZ1h2du8WvbcCkaYpetW9xPl9hnQONp/2+W/LJoKAWooj+WMUuvx0Gi0EiHUU1xih3gy3FPAsFbBzNG3izdvqZsXT+VOfK3Hhd8EoASOC9O81S2lxeqAHTit0GO3uu5Iretc7+LofD4VVqGJ1p3KHata9Cc/Fi8HUu68csnbr7MGemzo9lSf1hj6OsZnmfzCvmobBbYYbDk8=
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: ii3gxy4sdqta9dayzmnzyaksyetz4dmd
+X-Rspamd-Queue-Id: 425BF100008
+X-HE-Tag: 1796623248-414406
+X-HE-Meta: U2FsdGVkX19k4xDl/GEfGjYHi5gkhqIDNxZRJ9rpO4kQk+AIAehzAtWHbKduIBUgNKuJ2CTI0+J+ytwB2bTuf7G8JEWkmmz29ulWblH2knGqAuktZjDbXm85iuDNkyhTz62Jz/UxAKFVVqjw5k+WLTRpxGP0O+tAmEZHF3/emFcFUZYLjvbJDIKutO5VzHt4JPT0c3xAFvTOm+x+mlX+3enT5vK/yH32lay3zAih+DU/GA447O+oBGMSJWOAkT39/PYeQg/If2MrSLcIjBGNwMvgagTQZayP4b6+IJLNtSVN1DeH8pfzrASN33At/FFG7xdknrBAUBYvSZInNZZ1ZDDYmzgKCHdNCyn8oZqFHQTiXbzIEThH+fJnFs5xOOyIhTvg/bjEnlNTF3bWHuaHtH+CrPuxvMnhgIMA5XRLD3FrubwSSUP4DuYBnNZL/mRA6AnUMhV+68kPOqLE2mkVt1vSm1qn9Uva3Zc9a96zE23J47CtUTS5KL5ZXDyA3Ky/vUxsFSDWFxSiukNpqwPyo2b2EVhEVhdF2ijvTU9QrBkq5sZycAdWv9Z93hW4+lo47qDxxSAA/fTkMobgqq4npLw7DRhW32QlofKzMhOCJOahrHhiXEvGejp6342d3Pbci4GzWWBoy4Jpj5LuAnfKeH42mqWyecMZr62IZUAOTxHlAzJaZ6L7V+1PaEh2UtR63yDGwBCx7vdB29uIdGE490fqVdoXwlkM6KCtudnZDLUarBTDmwyNtnQXJWrOwu55uoFpRH9iheuvCDHv+vU1AKEssqczCIjNTBrH5Gm9NFIEX5XnAnyh2dfANnMOgDY4k021sLWa/w1r1UtxGQGGq8OQHe/21cvzfaSQWqDJzAo+TZF18HrOCHloqy0snJ1J37ZFxUophhL6DdpjZjKdMQ/MgxRoJiI7WOLZ5Bo6si23TOmXylLEyuyMwi0RYOVwkm/n39finCur1ZbUIh5
+ qXKqMB53
+ usJsgmDcllOqn88o85Gs2yGCB2udR8Z67e31OWe9x7LRUAwjat14bU2YW/GkELxKaewIgLpTFDwLk3BHNhO5iddcEfjDPCMKWa1IpsMdMDOGwL4iIR7ErTX/Gy1Zh8Bbh/E12+MXAv9AmtjmA7ANL+AwrlZaCIrTRJ5UT4ZGhwEBZardV6K8bqs/w1hB2QYsMw9y+o6SlBwID4i9Wd1WjQqs26GOQt5aZ2pYes10T3XINlaztZ7oBmGlgZBauLiDQEqQYpmUFVBhP/r6iji3C4PBeMd0tAsamOidLacyYTs/0HLDxL95XA3OsVZ1R/Qkh0xu5TLtGjZgdcwEeg6EojG4hMxbvQwDuswbGv7tGvRGPORihw8pKQ2SGsdYuaMFyt9rcZErX7uNeZFDQWh4yQ8+CTTkzPOgvDBhMzewxULB/BtM0pxaqk91wS0buaHiSjJ57rz5fBMtMrgSXW5kd6o58QTA4YDZeQPP1FpDnZMh5NtYY383OnvHv5EV359O4VMpgoWPD61/QTwNg8mzRh5JK8Igv+BOcWSEYKOsVq2eRry2+XH6pDbNDASdMqSIl/cM1AKdH5wsal9yQMLoeTo2DYJcRUGm5dLQikOZ8aUF4snpx2fCEUnDp6WhhNu8L/vbPA6jweg9mxEnH5TJ1BqXHDw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,97 +136,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 07-Dec-26 11:13 AM, Bharata B Rao wrote:
-> Test results summary
-> ====================
-> All runs are on an AMD EPYC system with two DRAM nodes and one CXL
-> node, comparing NUMAB2 on the base kernel (sync, migration in the
-> hint fault) against async-mig (kmigrated, default batch of 64).
-> Detailed results for each benchmark follow as separate replies.
-NUMAB0 vs base NUMAB2 vs async-mig NUMAB2, W32 pointer-chase phase shift
-=======================================================================
 
-Machine:  congo, AMD EPYC 9756, nodes 0/1 DRAM (CPUs), node 2 CXL.
-Kernels:  7.4.0-rc3-base+      hint fault migrates the folio itself
-          7.4.0-rc3-asyn-mig+  hint fault records the PFN; kmigrated
-                               promotes in batches
-Workload: pghot_phase W32: 32 threads, eight 1 GiB phases on CXL, 4 KiB
-          pages, 8 GiB, 83,886,080 dependent loads per thread per phase,
-          40 s spin warm-up so each phase takes all 262,144 of its hint
-          faults in its first lap. Defaults for all NUMA balancing and
-          kmigrated tunables except kmigrated_batch_nr as labelled.
-Cgroup:   every run is inside one cgroup v2 group which is a child of the
-          root with the cpu, memory and pids controllers. The memcg is
-          therefore active and the benchmark's 8 GiB is charged to that
-          memcg. The cgroup PSI rows below are this group's pressure files
-          and count only the benchmark's tasks.
 
-Results (mean +- sd over score runs; each boot runs its own configs
-interleaved)
------------------------------------------------------------------------
-                          base       base        async      async
-                          NUMAB0     NUMAB2      b=64       b=1
-  runs                    5          5           5          5
-  busy_s (s)              198.7+-8.5 84.6+-1.1   85.4+-0.6  85.5+-0.6
-  busy_s range            184-206    83.5-86.3   84.7-86.2  84.8-86.2
-  pages promoted          0          2,097,151   2,097,152  2,097,152
-  migration failures      0          0           0          0
-  user CPU (s)            7,144      3,694       3,861      3,837
-  benchmark sys CPU (s)   0.20       23.3+-0.7   4.30+-0.18 4.39+-0.24
-  kmigrated2 CPU (s)      -          -           2.48+-0.01 4.13+-0.07
-  sys + kmigrated (s)     0.20       23.3        6.78       8.52
-  first 6 laps/phase (s)  1.015      0.489       0.612      0.686
-  cgroup memory PSI (ms)  0          0           0          0
-  cgroup CPU PSI (ms)     1.8        5.2+-0.8    0.72+-0.10 0.63+-0.07
-  cgroup IO PSI (ms)      0.01       0.02        17.3+-3.0  1.2+-2.5
+On 12/4/26 8:50 PM, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> A collapse that races with chattr +j on an ext4 file can store a PMD
+> folio in a mapping whose maximum folio order no longer allows it, as
+> the maximum folio order can change once the page cache is empty.
+> 
+> ext4_change_inode_journal_flag() empties the page cache and then lowers
+> the maximum folio order under the invalidate_lock. But collapsing only
+> checks early, in file_thp_enabled() under the mmap_lock, and
+> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
+> triggers:
+> 
+>      madvise_collapse()                ext4_change_inode_journal_flag()
+>      ==================                ================================
+>      mmap_read_lock()
+>      file_thp_enabled()
+>      mmap_read_unlock()
+>                                        filemap_invalidate_lock()
+>                                        truncate_pagecache()
+>                                        ext4_set_inode_mapping_order()
+>                                        filemap_invalidate_unlock()
+>      collapse_file()
+>        page_cache_sync_readahead()
+>        xas_store(new_folio)
+> 
+> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
+> out of journal credits, resulting in SIGBUS and an ext4 file system error.
+> 
+> Let's fix it by checking again once we have the page cache folios locked,
+> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
+> the race now fails with -EINVAL, like one that starts after the chattr.
+> 
+> While at it, drop the shmem related TODO+comment and just check shmem
+> as well, as proposed by [1]. This change was made possible by
+> commit eb92d97f7e6a ("Revert "tmpfs: don't enable large folios if not
+> supported""), which went into 7.2 along with the commit we are fixing.
 
-Async-kernel NUMAB0 on the same boot as the async runs: busy_s 185.7+-9.7
-(n=3), benchmark sys CPU 0.17 s, same PSI as base NUMAB0.
+Thanks for the cleanup. :)
 
-pftrace run, benchmark threads only (one run per config)
----------------------------------------------------------
-                                    base NUMAB2  async b=64  async b=1
-  page faults (all)                 2,097,156    2,122,003   2,098,804
-  page faults (all)                 2,097,156    2,122,854   2,098,852
-  NUMA hint faults                  2,097,152    2,097,152   2,097,152
-  time in page faults (s), total    21.80        1.88        1.42
-    - in migrate_misplaced_folio    12.75        -           -
-    - in migration_entry_wait       -            0.55        0.004
-    - remainder                     9.05         1.34        1.42
-  migrate_misplaced_folio calls     2,097,152    0           0
-  migration-entry waits             0            25,299      935
-  mean fault, total (us)            10.40        0.89        0.68
-  mean fault, remainder (us)        4.32         0.63        0.67
-  kmigrated batches                 -            32,771      2,097,152
-  time in batches (s)               -            2.32        4.42
-  kmigrated per page (us)           -            1.11        2.11
+> 
+> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
+> 
+> Link: https://lore.kernel.org/all/12bac4614aa4b37490e92051d484f4f2cb215076.1789701677.git.baolin.wang@linux.alibaba.com [1]
+> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: rework code; adjust comment and description ]
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-Observations
-------------
-1. Hot page promotion helps the benchmark. NUMAB2 finishes in 84.6 s (base)
-   and 85.6 s (async b=64) against 198.7 s for base NUMAB0: 2.35x and 2.32x.
-   NUMAB2 runs promoted the full 8 GiB.
-
-2. Moving migration out of fault context cuts system time.
-   Benchmark system CPU falls from 23.3 s to 3.91 s (-83%) at b=64. Adding
-   kmigrated's 2.47 s, total kernel CPU spent on promotion falls from
-   23.3 s to 6.38 s (-73%). In the bpftrace run, time inside page faults
-   (inclusive of migration on base and of migration-entry sleeps on async)
-   falls from 21.8 s to 1.88 s (11.6x) and mean fault latency from 10.4 us
-   to 0.89 us, with no migrate_misplaced_folio call left in the fault path.
-
-3. Batching does not hurt through PSI.
-   Memory PSI is 0 for every run of every config. CPU PSI is below 1 ms on
-   async (base NUMAB2: 5.2 ms). IO PSI is the one signal that rises: 17 ms
-   per 85 s run at b=64 (0.02%), against 0.02 ms on base. It comes from
-   threads waiting on pages kmigrated has unmapped for a batch.
-
-4. Single folio async migration is not advantageous; 64 is a good value.
-   Compared with b=64, b=1 costs 67% more kmigrated CPU (4.13 vs 2.48 s),
-   1.8x more per page (2.03 vs 1.10 us), and delays promotion: first six
-   laps of a phase take 0.686 vs 0.612 s, and the per-second promotion
-   counters show about 2 s per phase instead of 1 s. busy_s is the same
-   (85.5 vs 85.4, sd 0.6 each), so completion time does not favour b=1.
-   What b=1 does win: IO PSI (1.2 vs 17 ms) and no migration-entry
-   waits.
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
