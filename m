@@ -1,183 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A880F606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:07:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35553606A32D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 20:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ls9Ku86j
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lr9zzd4k
 Received: by kanga.kvack.org (Postfix)
-	id C3C326B00EF; Mon,  7 Dec 2026 15:07:37 -0500 (EST)
+	id 5859F6B05B2; Mon,  7 Dec 2026 15:08:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BEBF96B05B0; Mon,  7 Dec 2026 15:07:37 -0500 (EST)
+	id 50F8B6B05B3; Mon,  7 Dec 2026 15:08:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AB43D6B05B1; Mon,  7 Dec 2026 15:07:37 -0500 (EST)
+	id 425B16B05B8; Mon,  7 Dec 2026 15:08:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E3E5A6B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:07:36 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 801A71409EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:07:36 +0000 (UTC)
-X-FDA: 85518272112.24.1D63EE0
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012026.outbound.protection.outlook.com [40.93.195.26])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 8A2271A000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:07:33 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=Ls9Ku86j;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf19.hostedemail.com: domain of ziy@nvidia.com designates 40.93.195.26 as permitted sender) smtp.mailfrom=ziy@nvidia.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796674053;
-	b=htjZr37o5d4Im3cZOmeClVnamC/6WICVKx+0s6pP5+mzfa50KL5yokkjdmpa4F48SlulsX
-	R7rHn8O7G7X9LAB2zJuXLm1SjtLa1P17Xi8TN8d/DYbC5OMM6RIyWZt3iJjrNZ0IZVTTEc
-	XR1WN2+zqd0Ju4G435igBR87zwaj338=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796674053;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	by kanga.kvack.org (Postfix) with ESMTP id 174956B05B2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:08:25 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id A34DBA8439
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:08:24 +0000 (UTC)
+X-FDA: 85518274128.14.C6226BE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf24.hostedemail.com (Postfix) with ESMTP id E826B180011
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:08:22 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Lr9zzd4k;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796674103;
+	b=sjTp2ZPg1Jc93GpFGRZBO+2Z65Q+e/xotCl9wdTJQrhl8qFMAM1mMCZg7Jqb7a01Ip03gb
+	IkOq9S9jm9y88WXapjkS9EuDusLQ1zzlGBmb0rA/u+f01T9HCGPlY5wSd3sIBlgKLHV7Fs
+	Hcdc2cNSTOnnrzI2my2cTDnhFVsWI9k=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796674103;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JISHptizBg/atxYryYms+uoRFJ1ywUl+95r/d2YENp0=;
-	b=eLpPPNVNepntV5hZo4GEYL/Dk99rC0QXY8cbAlL2mm2Dsw8Qhrv+6faGQWQ0OZzFdXbnHw
-	/V9xhkvZHbTcMSmcvbBQAPTB9HAOAxJ8CO7Vhn1LRMms1pmp2mW2fCfXrhbPMDpTuFEaIq
-	eXaAUYMv/cc0dL156pgdalIzCSJ+++E=
-ARC-Authentication-Results: i=2;
-	imf19.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=Ls9Ku86j;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf19.hostedemail.com: domain of ziy@nvidia.com designates 40.93.195.26 as permitted sender) smtp.mailfrom=ziy@nvidia.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Sa2WbVv7QJL5EiylSGiJBrukujjfqfRrtIJ48dRn6K0SplwILPCmKwnK6aR6sdb4CCpLHQmUB9615XjbFt4Ww718hM4frJcBfI7CUsa43d6hHOL+Zj4IHrNhcCXtgMzWzi+qrGwy+2gBTBC4VUA3ILCJcZ2+FYDeAYyrLnPPcqmWq5rJfSK7MLfU/vYF8kca0QWkThP3YOwSyCJ28aLRc7SRHOxlBVEpw0RTbcn8Piaepb0EuGKFbMlJvsMRmaH1bP+LmgzBDD2InCvHWc9iiwu1S+YtfmBY4x4JEMc+eovpMC2rMSe5Uweu+OLPVIfmv/BtCo6YT6KK+FQg+A4LPA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JISHptizBg/atxYryYms+uoRFJ1ywUl+95r/d2YENp0=;
- b=bC6SXAMvJiJfIA+DkqoXa4qn5HS2UFogCdV60sOzLZ54MvFXfemc+d6Fl8h1yDVLgBHW5xHqC2wh7n1Bdiits6/3tRVVw0AzjhkTt4AsYXj9fZrxv9ctmd8AV8wFS+SiqIaxrzrgtNXYI9Hez1Qr7HnJZJHoQEZbL6DGn6GqUrlzuC936KO9TBO360iFd98IpyEIHIq+PGaCzUCQx1rd/R6ZtSpW4WI9d0aYe2iQoyjOcpGmTDhciNCm58n3Pc8jEuv2CPNZTWLEUFLEpzXxXE5yi7lyH5m9+jpsoDARsRnNUG9m4Vaxia0unsxn8nWWzEB2lDcNUOyJ/hsYmweikw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JISHptizBg/atxYryYms+uoRFJ1ywUl+95r/d2YENp0=;
- b=Ls9Ku86jlCmqiNB5UGT6uio0n7ieX204ML3BP5lfuqreaPYRSfXX408RIcRXEmlvCrulPHXVSTbRJ3+4guQaSF7xg0kL/9AnKgoo91QwTajxD0Is+He9g/GDXiVcgecoIaDl61lZRyKlZhzi0JxdGnR4hrenHlihMW1PjnsK2mydd1NouJh1CdW2E94I4S2eCMeXGbsO5YLBrOBAKiTiUEywW/W3An5bstEKDPGoz+r+2ZyupafCSN1Y5gKWJpcZtIMm6FcN/e+c29RD8+za+hhxulAzmSAu67n77Eqcsszcw8k71OSPQ5bdtfB7poXT3/G63A2gqG2BxK8AmC2GGA==
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by CYYPR12MB8937.namprd12.prod.outlook.com (2603:10b6:930:cb::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 20:07:27 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 20:07:27 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: David Hildenbrand <david@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v2 4/9] LoongArch: mm: don't let GUP-fast follow
- invalidated THP PMDs
-Date: Mon, 07 Dec 2026 15:07:25 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <EE459456-3765-4E2A-9BCF-4A2CDA50B531@nvidia.com>
-In-Reply-To: <sashiko-outbox-251072@kernel.org>
-References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-4-3d4c746e8839@nvidia.com>
- <sashiko-outbox-251072@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+	bh=5k+OxQrh6JtT3KC/zG8foMHc5scm0j0d1qi5I2vhPY0=;
+	b=m/dUFVvKpYxvOaljHowQInNHiaKOcVOFL4fcCKy6ryByf2IOA7CoOXWljCxLoBZk9xUnQa
+	PEK7S+LEzFRVK8DIgFLLFwAvg4e+6txruM1PkBz8s/o3gh4YPPpGBnz48yGZ2J8wAY70u5
+	nKt1As3roB4fV/gaQ1MKvoaoBGDgq/A=
+ARC-Authentication-Results: i=1;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Lr9zzd4k;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 73577455CB;
+	Mon,  7 Dec 2026 20:08:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A111F00A13;
+	Mon,  7 Dec 2026 20:08:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796674101;
+	bh=5k+OxQrh6JtT3KC/zG8foMHc5scm0j0d1qi5I2vhPY0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Lr9zzd4k/ToNR+90nwdr20wl0HQbNUlvEkVwrKhWK4B7Hlxsmf0P5IyJUY7zfMZ24
+	 rQ5+txwpMw+ePTlr8B07dfutVy61Q01QhOXff4Rqu0QqrUm256V/PKy+t2DQlNGwQo
+	 8/z/3NQ+lJBFkAY2OZxe3H8bBmM18GqB87RekYpsyILHY8qVBqTGmfaxKPsGcigSV1
+	 KCbX6JvEaSAKBt3B0zIQCsd6JUpdGEfr6g9gTuuELTEDDXReYO+ubdn7RcDeqbi3tP
+	 YIOutRoxko6LpYhOkBMuD8vEGoPOhvqnTP3VvusvbrtzuUuSgGoD7sGcwSWvD9xJvJ
+	 kPGzAXQlwCY7g==
+Message-ID: <sashiko-outbox-254975@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu
+ variable declarations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vineet Gupta" <vineet.gupta@linux.dev>, ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net, bpf@vger.kernel.org
+Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, linux-mm@kvack.org, akpm@linux-foundation.org, chris@chrisdown.name, acme@kernel.org, yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev, nathan@kernel.org, nsc@kernel.org, linux-kbuild@vger.kernel.org, ndesaulniers@google.com, morbo@google.com, justinstitt@google.com
+In-Reply-To: <20261207192655.247988-1-vineet.gupta@linux.dev>
+References: <20261207192655.247988-1-vineet.gupta@linux.dev>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BL0PR01CA0105.prod.exchangelabs.com (2603:10b6:208:25::27)
- To IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|CYYPR12MB8937:EE_
-X-MS-Office365-Filtering-Correlation-Id: b7e1eb84-9f47-45c2-ab32-08df549db748
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|4143699003|11063799006|261009223027099003|18002099003|22082099003|56012099006|261028144727099003|10067099003|261026140227099003|261022105027099003|261026121527099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	W6BbzAelF8kJDcusDFa1VpfqDD5LxDoM8SOI7fGK0q9saaAxrlezwjHH5+SCPZfhRmGBZ/ITWA7zZi8B9iRho4N5POzXbOJxJHXnvObxXMDoP8bMXEhn7HK26YBYgrr6QCu4+qdHh1vmfeeXiLfqkcsDmME8vLLgezpNnCtitdBNr/TgdXc6b6/4Lx/Za5rBfxEPsj2oC5NwoDW65R8fTMnS98AyToZWNWZamTkJp5CawfuOo6qowaJI0JFJ5skT2WL6lIQsxsogtprFGhkgLEBD7pGOTKpys+dIDGEQGpvfYwnFQVKERhggwq/r+cL7LsJ8M1XrkufaOhp7aTJSrYkJxt3ImVmZz8z96ytxCX5UdHvvDKmstl/h7ENbNFErR4iFcEfJ3TutLgt2lIpZ0WrwTRLWtG0kwU9G1GuVWdEstvB0bUWs0Rb+TV/Nec57OJ617g2a+FNXBFBWahqrYZ6dhrKPDsKrcf8MhE1YEVMu7WO60U0XinfrTEHVUKThnthE6dxlhx4he8oAWeEKpgUPPTsB2x5Z/MRLwKY4LGstimVBowTPYuFKX5LlIBHRphk3uklo1txv5jT/TPtihtRcmiP2fQammCk27NWM/iq2T7hLiLbHZAWT4Cc7SZeo770YLowp8wH69EjEUJ0v2JwLxHB+h+YrQwMsPIuqjDw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261028144727099003)(10067099003)(261026140227099003)(261022105027099003)(261026121527099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?L0N4bFVIN1F5T2F5SGhvWTJ4V0lJUUs1RFJkZ292bm5KV2prZGdYem5DV2tL?=
- =?utf-8?B?L0ZCRUVjSStFRG83S1I0Uzc5UW02TXVqYUcvcm56N2lVSUtSN1MrZDRXTElY?=
- =?utf-8?B?R281dTF1WU5HYXdOdnpuUnpsdUxvMmZhcFRvWHZIZ0hpcnp1bkYyVkNvcStQ?=
- =?utf-8?B?Z25UWk1vZmZnVEZwOGNSVS9EaWdUZ0FmYm1jeVE2d2F4amd6VitKVk9sRWsr?=
- =?utf-8?B?TXZtcEdjZnBqNjBKanJWS240Nmg5Z2VXa0NaeUdyZVVOSXVSd0Yybm5OMm43?=
- =?utf-8?B?WDREd0QwRzc4bXV4dGgrQndkbXBZYlBOM1VHK1FDQ2FwODNKV3FkZWJZcVU1?=
- =?utf-8?B?MmRHMmlWbzVXQjlBVEN6aEwreUlhdlJvZ2IyRUsrMjRXMlBHOGloSDhrbnZh?=
- =?utf-8?B?RG4wT1ljaUZGd0kwM2R3dkxwNDNjNjd6cVhYb0JwZW5maWUzR01hTThmSFJv?=
- =?utf-8?B?VVNsTnpDQWU0dVhNeXJrblhPNzRneEt5VW5ZeWMyOGc4TVEvQ2x1OEowOC9p?=
- =?utf-8?B?SnQya3cvNnNFNGlvdk1GUlR5MFZOcnJMdzFTbmcvM1FzN1BvNGhMRTdHbTM3?=
- =?utf-8?B?cjVFUnJOT09zeFBSWWVtOE4xQXNkMFB6MnVjNys2c0NwNXJ5enE4WkdScnU5?=
- =?utf-8?B?OGFaRUwwOUYxZkJXSkNsZEFZQno2eDVXNEJVRDE5c2VXeGt1NldMT0dqd0sy?=
- =?utf-8?B?V21OUkFkTDZQOXpiUjNiUUxqaDUyY2t3MWVOSEt1eEpiRDhsaklVSmpTZzdu?=
- =?utf-8?B?M0FuZHlkMm1BbUZRSG02ZGFKcFEyYmhlNDJXVnlIdkVsc09xbjNvTFFkeXhP?=
- =?utf-8?B?Uk9Ic05vN0E4aWYwZzVrWXJsT3FTTWhXWTlXVENRWEFYbStoWWhja0lJUDYw?=
- =?utf-8?B?VUppaTR2eXo2anNFcm1jYkwyWTMvNThuK0VobGE0MHpJV01hSUM5Si95eGNR?=
- =?utf-8?B?V3lNL0UyQmFLMXQyY1NVVXA1dDBXRWNsTnd3MVlGNXZCY1NNUWRGQ2p6aXJy?=
- =?utf-8?B?QlBNcFN3UTF1L2hOMWRrNW5xbE44SDdsVnF5ZVUydXN1M0ZUYUlzQ1FPNzFS?=
- =?utf-8?B?bWROSlJCYWg4TktPUmcwYlFPSU1XMkFVMXZTVWozOHlmdm9LSUd2WXhLcHNS?=
- =?utf-8?B?d0xFc2NhMlRzZnFGYXpyR1FMZXZXa0JYeVEwNmRkdkE3a2c0dUUrTVFVbTB3?=
- =?utf-8?B?NnkzS0g2NzFic1BBZWlsdXBpSVYzWERQUGFmUVJmaFd0MDdsK2ZYQlFIZEIr?=
- =?utf-8?B?Z3d1VS9tbFRBYjhHeFZmSytjc08veW9UZjZXVEJ1UDBBbnM1VkJQbGlzRTRh?=
- =?utf-8?B?eW55SVJvYWE3Zi90Z2tNQUFjU1o0ZWpwYnVZbmV5ZEppaXNoOHFtTUovTDNx?=
- =?utf-8?B?RGswc1dncWc2dlpOdGNIdHZUcldzOW9Ic1dzSjZNbHVia1czZkFsd3FFaVFV?=
- =?utf-8?B?RDk0ZmgzTDRlcitrcnNieEcvWG5uY3pUcWRuT0xVMWxBVDlzOW8yeGtSTkVa?=
- =?utf-8?B?aGJVcU1ISzFnNkY5ZkF5eEYyKzN4VkJpWWV5NTJPMTJVRDRRM0JTekU0SUg2?=
- =?utf-8?B?REJrYnN4RXdIREwwSzdHdEp3Qk5MQS9RaGtKYWVoc0VNaU5jMUtJNDZEQkxM?=
- =?utf-8?B?NmRaKzZ0OUw4ZFlNRTNCSVpGWUJuZWtDdUVSSWdMSzNMamFMWEVGNVBxZkQ1?=
- =?utf-8?B?Ulo4SnNtYllNZm9GUmhWeXlLVzFNWnlvMFVVcHpsK3FXMVNVbStpRFBFbVZm?=
- =?utf-8?B?VkFmMjJUMFZXb0FmSnBnTnVQV1VXZFZiVHdYV3NWVGd3ekZNdDk5OWl4Rk5o?=
- =?utf-8?B?RHdYOWF6WFAvNzVjdlNFS1o5UXAwMEt5NGMvYTJtSVJ4L2RBVEVzeEcxNDJp?=
- =?utf-8?B?NVlrVGZ5UUZ5Q1lrcmd2aThXelBHMEE2aU54RDRZTno0OXVZMTRFc0xCaXVm?=
- =?utf-8?B?RVBISVE4L2FaVlZVSlRaZDMwMk9ReUxyNU5zNXoyaFU4bDBzbUVRdjdxMlhJ?=
- =?utf-8?B?WlVHUzJ0eVpva1Z5NEhmODlsRGdidG1SbW8yWGV1TnY0RWlsOFY4UUYrMmVI?=
- =?utf-8?B?TnUwNDRhUWZ0LzhXZUp0Q2h0ZnNybWxES0gyc2JpZFZRai9YL3Q3YTZkMWVF?=
- =?utf-8?B?MERlUGFzR2p1Z2NhNWN3SjgyUVNjL0lHcGhFMXRGYWpzdW1xYTA4Vzk4QzhB?=
- =?utf-8?B?MnFSVVpNTVFqS0QwRmFoVi9sMDNiY3pRWXV3RFRYUG42azNRMk1BaUVXMVp3?=
- =?utf-8?B?aU5QZnhqUms3NHNneVFBMXV4cWUya3h6SHdMZUM3R0szN1hybnVFRVZXZTAz?=
- =?utf-8?Q?9WiB2mQubqNXoJ08vl?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b7e1eb84-9f47-45c2-ab32-08df549db748
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 20:07:27.3382
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PYtsMyIR9LkIHcXbaOjDEo9+2TldzwqLHGGd13LFJuAWf24DKcixIybRp5WRiYfJ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8937
-X-Stat-Signature: 46qp8znta9b9ohtaqh8j8y3ki8jtpq94
+Date: Mon, 07 Dec 2026 20:08:19 +0000
+X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: E826B180011
+X-Stat-Signature: un858jkcex1ykwcgx3b9j6yyo7ky8dwb
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 8A2271A000C
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796674053-638462
-X-HE-Meta: U2FsdGVkX19A0Ygn0HdtD/bi7aD6973P/VJyTYnsT/z1JR+m79kuMZJmsR3n7/N7x7f+pyzfftgZiU3LFdHeWw9M/Axg3oVdQFha0nw59b3Uh2aF20GuDM6FTJnBTIB4Usqfh+w49yn18UrG8bq7GdhcysFl77pUC8RMZvmLMxgn2f1ZxXLAheZtM5E55FvuKLH6UMKqPGTWZAL4RjASXpKeG69G2d7NM8oD/pfRb60JGLEWCYcJPYxKb7hQqJIC9PLmRlGCDNvpefso/Y6zcbAZFa3akWIBQLJPy0aoS9ToZv17vV4SdrIycDmyEVGt5gv982ITY32Omaw7Nman1aRjB5B7IwkSAryGfwCD3uxbveH23Ic3Dc1ao29cnPdVyF/jCbriZSeCz2STHwGH/qm3HizgabRvZBTbiQ7qz/IqKPXBpcOmHEbkSPJVpl+5s+RY3nzVuSgWnHNHXCwuRRm3OyrMUt74zDQDiLGGwri5246HusXTjEx4rYOaZRd2m4nzX1Sxg8oNersUNySCX/SCIpFNloRGk3Z8/aaLDkNiNAiwiUd3OmThflVnlKnz+ao6jLo30csNhQoyTiUI6Ez8K3avR5am82sWeYD3SCT8seFyoxnopx3WigAAwVSXPerrG9N/28/WqmgYauIqyw9KtcRIRn2SOprmuTDl0otuB+2zD7YG7CYndsRVU7dlpE75ELgDOYmCeC9QscJg6pLgx+PHKQ7LuF6+f8xu4yQBhGa4iLqEUS5UT1Y+cQ8yz9B0idpmCUglbg3UG835DgVBJNdg2eJWbKROVDftU/E5ZyWXPiNwtAMMdLiNboLahR4odj7KgrEbqsTstaRjgkPjLx5rMEjJ78MuqlszkgnalyRAvVE8C/Sw+AcKr41HEEYB6e+BvRRTeq5gAb39udsTCnTr3JamcAwpkyzPliv/2g+79gtBbyQRnzQjOf5Gv8vdNMOUyHj8urUKBY7
- DT88OJ8j
- mpLyhorqqdJ6YdJJG/Y35qKSJO3+y3HjBPg42u8fF8/6IXfevonrculUM5SoHMelQ38tUB/4n4CFg7Ksczj82fPKbI6EwOC4X9AZ3awZfTbZZzSVOXtNYMfO+fJtiIvPmpvU3nF24kAT8qwL4YqLse49n7zfoXB4dXLTI3NANzCSeu6BgtkNyOs+RKUEcm45pTKw7/XrOnrLPGlns+AQ0ZgFp+1O4qGVDJshckBfA0V9VLXEmgDu7nhdhM1/o3IiZ4U5irwjx+Hl5kMBL/erZbCSAs6dLKTg1S6nrMI8lc+7D1tNnIxIUYyd5BcxrNc5l8L3B2DaN8mT2G3nXNMj+/ZccCLDdpC+7dJzafY1Du+TN0o9LLm5BWdMh1nc8mIB7VR3vRf9ZHYvTDHRlzFvRVdwVhZvSbmed/r0SYGlrF7qQ85kWE4lLz63v6uyEGhhefVISr+dp710qu9Z2swrhti3fS7WG6rvnjlIgaoT2DFU8Zehpgoo9FeqXkr0C7yVvcGc2busj2o6Z3rfsqadX0UH9TC4OLJ5BDoTKd9xRsoHnwXVVp3wza20O40O983lgNVTijQnfExVld2D5dkLBhqsC4wjJKV1WaZTT4gYajEsWEJOccWrSb60v44ovJkNiZS2YB1M58rJAu3V6Nvqf5P7l1Eb4KbfmTYKkk2radmM4+SR1vJfe3r05lRjMJMusBBXtqMbMmLrkp/oZKnkGd5hGG82OVFs3sIQh4rSNySS5Ij+XHcChHxTebqwMFYw9uDlu523CPWnM7Sgx86Xo9+PA5mFtAlendUrMGmgLASYb1SPo3cJyI7YFAkHRqHHei3+Y
+X-HE-Tag: 1796674102-502982
+X-HE-Meta: U2FsdGVkX19WMOZDwZMW8cO4JW9fprIaNrz9aSPuUEHGs2mnQ6zu9v0tCQnPGrEmsOAS3LO44EVlA6blYf4WNGivSBonA/Y7BgNKceRdpIOtvrDCQ6u53GsbNQs2VHG2lBTRRRaBUczqSseUMdMfy0/8yb7pHLblmEO6a9LtcVCn3+I8ReyW2+L8ii1AVXuhOr6WuRodTKm1vQlgBce4cDuEi6VIa/ilb7aM/c609uWyHZJV7IGn2ypiVNza3WLdFZKcFO+AadvY8OXAeAI3pSHj8rXdCoccBLwLFS2jWnm4qqknV2QUSUk5MSi7qhu9Ec6AfRxsDoIJHNzLk1S8FcHAD0xL25YcWYObxL/05qPu3EJw6cV9krl3sTXDae/9FZ10YBS5F0SRkwsvTnMjVkpNoTaqPcICQA3HsJ6k7DNGmyaU+2qQIo4XmYcohK6sSOLj9TcPm4ghUne7kWAgJzd8qYA2b/1w9DbjIv5rr3ilaJhRfFfcC/rwgH0GimKYQ/cbRzuTjbBYhk/n827+jsFA2ZY7uDY79/f0xO762uY6MXlruFuWVb3ZggUl7FYKmkoBHHY7j/NQQeooklFYdzGob1saQ9R4EGKhgPV/c9UlfUy50S4n4Rj2lsI0+kORdb7VyqQTIpwfl5MVelyOFnopvqxT9aJgNaICI2ezBzHyuTyiKEkubGMQ64uiRMCoeLSM0Yf1wsIAamKSHSvMuq+fm/27p2ARKvhuTvfPEfl6LBoNFGALlx9fNWCK+WJ8E4xqVmArGbIun+5HcNfp9U9uy6MuoafBkAhVuuXn7RV8u7m7Y/KT7EXJ1NYm9iNtFye9/yKxZ/TPaSp36hckxRDGasSXCU/ispGLe+/ImevVNvd18TitHcJktptJH7GKU8xBZlp7C46dR4Cvf4ALaQ/9gydpBkndHA6fN7nXUG9bpXjCky8g02K3UFzPPAgpeJJp5ZF6AkHPjXWdbsJ
+ Wza2X2H6
+ lWUMLMYkbh5vPP+hyAorneYv+dxS7QnysIcMZa0ONz59GWG2Q2tKDUrOSQqFcnkIHU7vn/WK1irS2MyozrEQtrt0VlJhNyPWorGoJEazbvYFJbdkf3RhTvs88kL3xJQdboO9qVVya64xRw2nSVAQCnjuxTkFi9WaLqBJtKsUXtlU9khgCtbUxQFcWOUbHvUe62hMEnvZ7S5W3zBSuexNABbfA4xbha+y5TQEl81wXKND2K9j3FGhWswnduFTAvLmlRVi+2WeBIibX0FngxTCuR9YmH2Rh3wLwdLWVt+sVKdTgOAPfsickfk+JLLKVTRYywg8jQ4BryHav949A1kDvV2nSloJytgSDHhZqscKDWRg/gHe914KxlFSUNar7dUaCa5MxlCGjPZVNOkqqtvnmEEy/ECyGZlKD3npaaFUHHP7GT39+mdZ9Uh7uyrGY05YV3pgOjR1GtiMXSdZl6QrMYOZBpnFOJmWse5GdyY/NY5cWkXNQp3YBbRu34Sa2Sj02+dMRk/cHpsX9gveCimTq4Yt63l2UKGOEcbb9xceQuErAjhWLYc0cp5MXbsoIqM1ZXIH1QBSIDtUybUEoximHS1fWUixZo/9yFEw4xwqKg/5LbJ8H31qUUUebtp98BGCcg0yBy+FBxI5+uBM/0fRtQiQmHc3TFuhBa+LRZFfvMtwtvM6Br99PgqsTJQc92JRggVX/dG1FUPm8ChWi7BrU5fVIQeJCqOPmmzv01Xu6s9ps/42D3ErFr5Dr//TNyGaPGhBvsR1DpK8JkQ9NssY5IcHL9nkc0mLToyYdgnMRUBQb6BMpgAfxGH0DQDJJRWEATkuCfy8yMZlEmMIQ7Pe2iD9//w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -185,59 +91,93 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 4 Dec 2026, at 23:19, sashiko-bot@kernel.org wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] percpu: missing Fixes trailer for commit 9216c9162378
+--
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] LoongArch: mm: missing Fixes trailer for commit ddc1729b07cc
-> --
+commit 2d0a97d09df486ff2765c2d9c7dd9d96617fe41c
+Author: Vineet Gupta <vineet.gupta@linux.dev>
+
+> percpu: do not put btf_type_tag on per-cpu variable declarations
 >
-> commit 58bf1239853f23352ee5f954933f2c215b85b155
-> Author: Zi Yan <ziy@nvidia.com>
+> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
+> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
+> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
+> declaration specifier position on the variable's own type.
 >
->> LoongArch: mm: don't let GUP-fast follow invalidated THP PMDs
->>
->> pmdp_invalidate() does not change a PMD to make pmd_present() returns
->> false. So the generic pmd_access_permitted() returns true for an
->> invalidated PMD. This allows GUP-fast to grab a reference on the folio.
->>
->> Code that invalidates a PMD and then decides whether it may drop the
->> mapping relies on GUP-fast backing off from an invalidated PMD. x86, arm=
-64
->> and powerpc already reject invalidated PMDs in pmd_access_permitted().
->>
->> Provide a LoongArch pmd_access_permitted() that requires _PAGE_PRESENT,
->> so invalidated (and PROT_NONE) PMDs are not followed by GUP-fast.
->>
->> Signed-off-by: Zi Yan <ziy@nvidia.com>
->> To: Huacai Chen <chenhuacai@kernel.org>
->> Cc: WANG Xuerui <kernel@xen0n.name>
->> Cc: Jason Gunthorpe <jgg@nvidia.com>
->> Cc: John Hubbard <jhubbard@nvidia.com>
->> Cc: Peter Xu <peterx@redhat.com>
->> Cc: loongarch@lists.linux.dev
->> Cc: linux-kernel@vger.kernel.org
+> arch/x86/include/asm/processor.h has
 >
-> [Severity: Low]
-> This fixes a bug introduced when pmd_mkinvalid() and pmd_present() starte=
-d
-> using _PAGE_PRESENT_INVALID without an arch-specific pmd_access_permitted=
-().
-> Should this include:
+>         DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
 >
->   Fixes: ddc1729b07cc ("LoongArch: Let pmd_present() return true when spl=
-itting pmd")
-
-Will add this in the next version. I am not going to Cc: stable as
-LLM cannot find any related report. Otherwise, let me know.
-
+> which an x86 defconfig preprocesses to
 >
-> --=20
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-anon_vma=
-_uaf_fix-v2-0-3d4c746e8839@nvidia.com?part=3D4
+>         extern __seg_gs __attribute__((btf_type_tag("percpu")))
+>         __attribute__((section(".data..percpu" "..read_mostly")))
+>         __typeof__(struct cpuinfo_x86) cpu_info;
+>
+> and GCC warns:
+>
+>         processor.h:232:36: warning: ignoring attributes applied to
+>         'struct cpuinfo_x86' after definition [-Wattributes]
+>
+> which -Werror turns into a build failure.
+>
+> The compiler is right to object to a type tag on the aggregate, and the
+> issue is fundamental: every variant of an aggregate shares one DIE, so
+> there is nowhere to put it. clang drops it silently and GCC warns.
+>
+> The tag is meant to record that a pointer points to per-cpu memory, and
+> cpu_info is not a pointer.
+>
+> And this gets worse: for a pointer-typed per-cpu variable GCC attaches
+> the tag to the pointee, so
+>
+>         static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
+>
+> comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
+> is the other way round: hrtimer_running lives in per-cpu memory and
+> points at ordinary memory, while that record says it is an ordinary
+> pointer to per-cpu memory. clang emits no tag there at all.
+>
+> Add __percpu_var, which skips the BTF tag (__percpu under sparse) and
+> use it in __PCPU_ATTRS(). The cpu_info declaration above becomes
+>
+>         extern __seg_gs
+>         __attribute__((section(".data..percpu" "..read_mostly")))
+>         __typeof__(struct cpuinfo_x86) cpu_info;
+>
+> The pointer spelling, T __percpu *p, is unchanged and keeps its tag.
+>
+> A side effect is that an x86 defconfig built with clang (not GCC) loses
+> 140 TYPE_TAG records and the 140 pointers to them, and .BTF shrinks by
+> 3360 bytes. The reason is that before the patch, the tag on the
+> declaration also tagged the type of the explicit cast in
+> __verify_pcpu_ptr():
+>
+>         const void __percpu *__vpp_verify =3D (typeof((ptr) + 0))NULL;
+>
+> clang records the type of each explicit cast in DWARF, and pahole
+> converted these types to additional "orphan" BTF records, not referenced
+> by any other BTF record. The verifier uses the percpu tag only on attach
+> function arguments and struct members. So the loss of these tags is
+> actually a net improvement.
+>
+> Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
 
+[Severity: Low]
+This fixes a GCC -Wattributes build failure and wrong BTF type tags on
+per-CPU variable declarations introduced when __percpu gained
+btf_type_tag("percpu").  Should this include:
 
-Best Regards,
-Yan, Zi
+  Fixes: 9216c9162378 ("compiler_types: Define __percpu as __attribute__((b=
+tf_type_tag("percpu")))")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207192655.2479=
+88-1-vineet.gupta@linux.dev?part=3D1
 
