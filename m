@@ -1,80 +1,79 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A26A4606A31C
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:41:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67D9E606A339
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InDC03Ou
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FODH4aLo
 Received: by kanga.kvack.org (Postfix)
-	id 967026B05B4; Mon,  7 Dec 2026 14:41:38 -0500 (EST)
+	id 1F1396B05B5; Mon,  7 Dec 2026 14:43:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9180C6B05B5; Mon,  7 Dec 2026 14:41:38 -0500 (EST)
+	id 1C8CA6B05B7; Mon,  7 Dec 2026 14:43:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7E2CD6B05B7; Mon,  7 Dec 2026 14:41:38 -0500 (EST)
+	id 0DE906B05B8; Mon,  7 Dec 2026 14:43:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 45D3C6B05B4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:41:38 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 687FDA8737
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:41:37 +0000 (UTC)
-X-FDA: 85518206634.19.0827DAA
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id D686A6B05B5
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:43:21 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 528C1A0A79
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:43:21 +0000 (UTC)
+X-FDA: 85518211002.25.B48BFE7
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 943311C000B
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:41:35 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=InDC03Ou;
+	by imf29.hostedemail.com (Postfix) with ESMTP id 95723120011
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:43:19 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FODH4aLo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796672495;
-	b=p0EF/oHqoIUrQ3tZqNe9Wnj4oTRrqwwmxJBT21AbfIMAEdgrIBlNRHVJ+7IeMFGlaQ+srw
-	GcZ8QPIa8NKyMhQJncKkIpWVfFbI1zkldfEndjfE+nlZheBIH1zHtJGze/L+V3BRhrRKo6
-	oeL8ToSLNCTfhVqeemgZebl1K1oyRys=
+	t=1796672599;
+	b=lAMt3TG8bQJJwzhzQOM57dVU+fNCm6kjKlD9rVaLykqNUy0Kw3cwkD5wNiIojPGVRsiPym
+	Wh/mHS19FwIB8+/CDkRh4Z7MUd8hzmJ4Mq46NtVRJok74WslTt9TRjAeT0ctkDIQoMGIdV
+	0Er+7q0dtLHhVUjHig0BddcAM6I1leQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796672495;
+	s=arc-20220608; t=1796672599;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oRCGBbIdZSbWl/Yk/JDW8+tYmceBlm9THBfdIaXZbWM=;
-	b=VZ+Y8XMaGEh+i9smMcShWahNZDyIuGh0+A0FbjUAJ3wUziL9wkTh8fK1JCv1dcI5O5QOnf
-	9G/uUSQgJOEPfrtS/t1tgPOYv268y9kR53vZCFCkjwvMsb68AmgcYyNkcajB4Bf2xJfEI2
-	MZ3AwASqgMPL/WZrBpNsqg3UqYtDK3E=
+	bh=zOH/maiS2Star94IBoXdBKuqA4zz2MOG8pxkR8NDVm0=;
+	b=pXXKH5RoNkxx29uFbHfiQyLkYrzdXqBK0VptIYuOZwB0HuXeqLHOqgrpkAlale2zJ3wh9y
+	5PUs475mB5jhbMOL4NlCvuf+Sssi0X+LT6fOMZhE3I2otqNukNEeoIe2u+mSqT2CvFLzmN
+	e+3h/EzYFl1QBG4QLxYNu2sSiutshSM=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=InDC03Ou;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FODH4aLo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A343460A4E;
-	Mon,  7 Dec 2026 19:41:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2842A1F00936;
-	Mon,  7 Dec 2026 19:41:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 26B5F62354;
+	Mon,  7 Dec 2026 19:43:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C3161F00936;
+	Mon,  7 Dec 2026 19:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796672494;
-	bh=oRCGBbIdZSbWl/Yk/JDW8+tYmceBlm9THBfdIaXZbWM=;
+	s=k20260515; t=1796672598;
+	bh=zOH/maiS2Star94IBoXdBKuqA4zz2MOG8pxkR8NDVm0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=InDC03Ou5KDsCM9XnSn0b3JN6FuSxPalfxGpeevuPSJU3RHLaQWNckXlcu4eqKHfL
-	 z/ExLvV0joBECOg8cRpFfOlA5RPpAhJVyQw9t0FvGaYfQhklFxhuLcqjRIuU7SVxAA
-	 +iIfFaWoh60MAuyaFRKZ0r9TWLMpNPfnMdmTgavFW+vFvSRKma7e9zoPdWTeLiBAFj
-	 5aWiXcDHnwZfNhp7wyhyYTg1gKceEOoQvlVnJMJ//R/U73tisxX3m8mwJx16BcjQDQ
-	 ZqbSng6GhIWGG69qXovOVCbzxP1LnDPzIpsw4o1maPkJp6tplMWyKirSNX3cBaU/yb
-	 wjRItmMXeiaWw==
-Message-ID: <b52515cb-ac07-4cb2-b182-89b01139a006@kernel.org>
-Date: Mon, 7 Dec 2026 20:41:29 +0100
+	b=FODH4aLoKLbgSPohzU3ytTfxL0hzVXWkzPFrFJCfbG47bhoKlIXOCf1wsA9KZVCOC
+	 yUYQuLCVFoddQP6qNGr1khMlSv7/ZEv3DCuCJW61xbS23e4MhWNci+DZKN3FoxcoT7
+	 vV+4w9ykBS/BGQ01KG2qAPNr9jWz1FQgM3BScGamGmJ2S7vKpT9FjUK1bmd8AAddVA
+	 kcfDsGLRZVXQLc0ZhpFt7Wm8WdPOeqdiCkGu/gAp1JitUzssVmjcfN3b6AS+wI9hW9
+	 7w0Nm+eRKzfGpP7enYBJc4d3gde1HRBPcT3uIjpFMqw6ZrnMYRqrSyT68s8tbNfOxO
+	 OpKYU3LOlHLfA==
+Message-ID: <f4d233ac-1cf9-4b01-80ac-50e114b4c6e2@kernel.org>
+Date: Mon, 7 Dec 2026 20:43:13 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] mm: remove unused vmstat and folio refcount
- helpers
-To: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Matthew Wilcox <willy@infradead.org>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261111-unused-sym-core-v2-0-3edc7fb8581f@amd.com>
- <179456369702.3609.11370807693107108517.b4-ty@b4>
+Subject: Re: [PATCH v2] mm/filemap: bring a folio uptodate if all blocks below
+ EOF are uptodate
+To: Carol Soto <csoto@nvidia.com>, mm-ci-bot@kernel.org
+Cc: akpm@linux-foundation.org, rppt@kernel.org, vbabka@kernel.org,
+ linux-mm@kvack.org
+References: <20261201212140.1168851-1-csoto@nvidia.com>
+ <50634d50b710df921eb20fdecd62abff3ad086f2f66d3ff5b1b59e783186fb2e@mail.kernel.org>
+ <b3551e8b-85d6-4595-a52a-e2077d7fa364@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -121,21 +120,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179456369702.3609.11370807693107108517.b4-ty@b4>
+In-Reply-To: <b3551e8b-85d6-4595-a52a-e2077d7fa364@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 943311C000B
-X-Stat-Signature: 1h1xoqzeceriofxusb81c4zu5nzzhj54
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: t8bgriqcziis7ybgifngub3ank388uqx
 X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796672495-782346
-X-HE-Meta: U2FsdGVkX1+MABt6wvx5IrcvWdiZhpablJVi2s0398+jGISkb4y9Z6NTkeVkQUHhOTMw3znu4hdSLCKyQxoY63Lm+vfgiZMSU4Y/qHkoPSCALCHmaLMEqWzWifPtmwdYaE0LV2YBgNrDf72qPJ9EnDhTtQsavGzhyhgxNeF/z1/n4intsvTU74LUJZZqvjGShJS4hrIJZ/NHlAjSstjkqJgIGA0AgZRV3sML0EjfxKvDHVOPtjnxNqbf+fzx2nPOI5yk9FWhzUH86IkmchmGnJiUIiQyTckF6CKgQ9QOq0P5FewXBH8gBQiQAegdrMMGI/51+1rC4Kb2s8hNBPK18K1EmxYE14fhW/YJlGLoA3e5tvWrAC2n10Kcs88dN32gFHv4DGfhwmKBRXN+0Clu9xDwxmXQWhDcOji4RktII5iUqkW0yw2WJopP+49tVZaEQaOPFR9LnQejarpFFV1jAN+Gjo1qVYo3cV3lDFPnrOtPqoXrqRapi9jb7aC6WQhC0QG8Rgok+0Q5JOgJIFo+wn3DnDG15xgLvET6Kob6ucb1yVLe/tYy5tpeayX1PSRbkoxy76laBIuiEzZkmGIl9FZ6aRglfyO3fJc/6NxlfEsQAjiuyoeL18s5tFBYZY2UOFPn+VOOGtmz6uA0Pj/Byut6DTJ2y+xa6OS2u5V3/NItYxCUfEl5ktdfjHWfMIJN8E46dhFeW7KOve9A05gtkQJQuhAI75bcR8dgYP4eBxuQLAk0ivVolopXJjFjmFUri+Acxqo72bvsq3jyvTIO21jleacZbD+Fg/2pwJdztHVaqvMvjJ9JOd29jqBZeyb5h6hS/w8+raLlgs+FYje9OMNqIYat2bpLEvffUqBGEzUi67WQvvuCpCctgePbcw78t5xKPbGe3Hbn18VZTdfCCLFOY2wlsAPJ8AtghCo0n4vcSQ6Vzu+ERq5LsebrtDY34Xqq73AET8hcrJbEMjD
- XWa31Hee
- t3CMOKRBjpIXwTthlbeNYSbzJ0yi9D5UHMRSPL5Z4OBdtTdfciGsT69iF2M0YwUncsiNvn1EN9NouEIvpcEsMvdzi3Lg8iQe89bqlEOlhhjHOyNNKTcIg7T3myTMWXr34QYhxWdo7NWQhjtyUssxkwsGUbIHLGYKUVv8TiMuh/cidXut2hgIsx0PPk0qmFtA2FfaMkLI4stNciqqf6PeMP6NBCsxp5IL93JZ4R3jgRae5zacW94wt82M027S1fk1dZskyCukrOhCs0H0/hsvkzVh8QH2HLWRv3OjqY1nKYanUgLxJMmgOIwM6kLvC8m7NAeyx/KMZnecmYayQqnHUj+Y8W3uvK7vM3M3j50D85MkVlwCU77v2wNBzASejktSsLsFfeV2jbhswi8MdZsvrDV/P7AVh8FzarUQF070W1drsBKH/QIFI744FxKVKt6TyFzEQJS9I8ureE1VQQe1ymWKPFL5/zKAKkalAOAFe0hunLWOAgewAY0hnlq2VbOcI4YJ1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 95723120011
+X-HE-Tag: 1796672599-208800
+X-HE-Meta: U2FsdGVkX18GTHrY4sMf/JGXzCz/4bFooGmI8RFx1UJlWV3PgEsWWVX9iZnFoHNuK4EChALk60a+iubhs52NumdnlnR29vP0EBYkZhfzy4U4fpcCE99IPo47bbKD5AI85T1/mQZNIU2B5wluoB1A7U5Urb8CXCvJhDE1F3DS651pYkSIvaMIDaPl/qEtkD9aXc2pYUbNFv4IgUTkpSx8TqTD62FsNRHnoJdpKYHiomNPrju1Dl5m9255Q9JnNspAb6Eo482A5lbBFn2/hYJehaXEEcw54TNS/UEvvGEaqe6uhGJtr0BcT6jDkorU7Hltd6MB5XW0NMfP+H6DGySgFMcDVjuGXhfeu6mvayerllyUwwg1zO5jmwdjPkwfSfurLhMzecnGxStKw21z0nUhwe0+EpbQvSQ/DqmVGs79umxaLJ8bxOgiZR0DkBGpZ7NHm9kbOulvcYkjyXHktfdmUIKbXwPBNjFIfy1MmfG+S3NktqIObMb7sw4AmqAE3cmVJyh6g3Rw7z0NrVRSuXLo35mlQkhBCzWG51d9z5XtJMjWSGsZ9+QhEwECgPbWwi/86qXdN676/DX0fva4vU5/VpEDPte9tRGTlDianZl1amYqoAF9pxFmOg4/xHINGmnDwbW92a+nWmnFn3vhTdw0xMtvBt3Bcruhg/cOviMHul3MPDYrqRZg9usNHheR885DNu+S8q4t1SGOnY4NcMpoEV/5ilqtM2GpmcABNMkIMwaWZ/FIKm3CSLiDjN0UMnehOtHt9XuloNoXUDepAG7FkzN3ZnjumYpMpGqYK1RQfeYNEjsiJ3Cw8pNEEmVW1IQLyw3AQqGkWuvU+dDnsz6eU57tKcotK4BYEa78CtXoDPz6Ht9bdVSOImMmyoR9oOX4u9j8SraLsxxQkBe1+1oE9FjLVHFTGg65GTNc1QGkQzplhX97zxtSidAta6gc7tI1eiNyHKGTXeFp3aFwkXW
+ hFduyGAD
+ yWqbviTliqXZC3UqAzqwRitCnIOkiJX8VgIEzWfmmbKkja5VxvoOJv+nZaLu+BaYX7IdksSs0CCKTN/MrsqV6CtA8dO3V9nAak85PiKEcC/I31pmueNL4dWQoMKWnR1WC43I7hb9OgpUE422smnuOuG1jK0nvKiXzFjUWog6SonbfhV+wFl8EjRUfHCsZPr3pHgPjKWOca6QES7WeH9s9OVO9uvFs7aghiR6mpWOY0TJEuKlv/L+a4taiP7pop+YfcRQzX2eIRvLJMUcsVXr1fwTh5K/yZC6fMdcGwVp/KbBlIBFIHwMjQA/qFAGUtfjfrmpgSzvW8EchtM7T+Bhqos/lkARRhnIppT53mVYBNSN3ThCBwer2jkzwm70KfgExdYxtTNS4UTt69jrPJ7XjgMevZfBpHnkX7xS2JDBrCQyxeBmatU3Gvzn2LjK03AddvSxYlyo8/F+ORWhFyRyxUOr05lFJHntDh3iJ/ysqSyKQe4eIUCPw9+CnEYroIfGff28sNTsCSwXahaplqf5meqgy41AU27YgqWqX3lNfOTIA7/kgjZshiG+leuNMN6qXkVRTK8iqaQQW5TezAOhgd/co0CV0jiJIqwsx7b9rSwotQFk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,43 +143,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/13/26 10:54, David Hildenbrand wrote:
-> On Wed, 11 Nov 2026 03:34:32 +0000, Shivank Garg wrote:
->> This series removes ten static inline helpers from
->> include/linux/vmstat.h and include/linux/page_ref.h that have no users
->> left anywhere in the tree.
+On 12/7/26 18:59, Carol Soto wrote:
+> 
+> On 12/4/26 9:06 AM, mm-ci-bot@kernel.org wrote:
+>> Dear patch submitter,
 >>
->> I found them with the kunused scripts [1], which I wrote with LLM's help.
->> The v1 cover letter [2] has more details on the scripts and how LLM was
->> used.
+>> CI has tested the following submission:
+>> Status:     FAILURE
+>> Name:       [v2] mm/filemap: bring a folio uptodate if all blocks below EOF are uptodate
+>> Patchwork:  https://patchwork.kernel.org/series/1228646/
+>> Matrix:     https://github.com/linux-mm/linux-mm/actions/runs/47349578774
 >>
->> [...]
+>> To check out the tested tree, run:
+>> git fetch https://github.com/linux-mm/linux-mm.git fa7142277f7c0d4ab4d02b5c98ff4430463e0b87
+>> git checkout FETCH_HEAD
+>>
+>> Failed jobs:
+>> VM tests: https://github.com/linux-mm/linux-mm/actions/runs/47349578774/job/145098144827
+>>
+>> Failure log for VM tests:
+>> Step 'bash .github/scripts/build-kernel.sh' failed:
+>> Building kernel with MM selftests configuration...
+>> mm/shmem.c: In function ‘shmem_swapin_folio’:
+>> mm/shmem.c:2583:21: error: implicit declaration of function ‘swap_entry_synchronous’ [-Wimplicit-function-declaration]
+>>   2583 |                 if (swap_entry_synchronous(si, swap)) {
+>>        |                     ^~~~~~~~~~~~~~~~~~~~~~
+>> make[3]: *** [scripts/Makefile.build:290: mm/shmem.o] Error 1
+>> make[3]: *** Waiting for unfinished jobs....
+>> make[2]: *** [scripts/Makefile.build:572: mm] Error 2
+>> make[2]: *** Waiting for unfinished jobs....
+>> make[1]: *** [/home/runner/actions-runner/_work/linux-mm/linux-mm/Makefile:2244: .] Error 2
+>> make: *** [Makefile:248: __sub-make] Error 2
+>> ✗ Kernel build failed
+>>
+>>
+>> Please note: this email is coming from an unmonitored mailbox. If you have
+>> questions or feedback, please reach out to the Linux MM community at
+>> linux-mm@kvack.org.
 > 
-> Applied, thanks!
-> 
-> tree: mm/core.git
-> branch: core-7.5.misc
-> 
-> Applied patches will appear soon in mm-next, followed by linux-next.
-> 
-> Please report any outstanding bugs that were missed during review, so we
-> can either drop the patch series or decide how to fix it up.
-> 
-> It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-> though the patches have already been applied. If possible, patch trailers
-> will be updated.
-> 
-> Note that commit hashes shown below are subject to change due to rebase,
-> trailer updates or similar. Further, this is not a guarantee that the
-> patches will go upstream. If in doubt, please check the listed branch.
-> 
-> [1/2] mm/vmstat: remove unused folio stat helpers
->       https://git.kernel.org/mm/core/c/b5466234
-> [2/2] mm: remove unused folio refcount helpers
->       https://git.kernel.org/mm/core/c/7b474ef2
-> 
+> The build failure appears unrelated to this patch. The tested commit changes only mm/filemap.c; mm/shmem.c, including the failing swap_entry_synchronous() call, is unchanged from its parent.
 
-Dropped for now by Willy's request.
+yes, temporary glitch, please ignore.
 
 -- 
 Cheers,
