@@ -1,91 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7986E606A33A
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:04:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NR/Y6pOO
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 294F6606A322
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:08:15 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 6B5F86B05B2; Mon,  7 Dec 2026 09:04:44 -0500 (EST)
+	id 5371C6B05B0; Mon,  7 Dec 2026 09:08:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 68CDA6B05B4; Mon,  7 Dec 2026 09:04:44 -0500 (EST)
+	id 50F956B05B5; Mon,  7 Dec 2026 09:08:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5A27E6B05B5; Mon,  7 Dec 2026 09:04:44 -0500 (EST)
+	id 44B916B05B7; Mon,  7 Dec 2026 09:08:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E66176B05B2
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:04:43 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 6829AC09B6
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:04:43 +0000 (UTC)
-X-FDA: 85517357646.11.C9F12A8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 920C280022
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:04:41 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NR/Y6pOO";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 259766B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:08:14 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9E894809D6
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:08:12 +0000 (UTC)
+X-FDA: 85517366424.15.9D65A71
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	by imf20.hostedemail.com (Postfix) with ESMTP id B04911C0008
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:08:10 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=none;
+	spf=pass (imf20.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796652281;
-	b=s63H3uLMStqyp73xVkaKHi501fN66QQDN123Sr8aMP+iAoby96gX28z8AK47FW/76zW5iC
-	EcTCWoj1maMoVKEJOS2IrJ0xjXR9wDejyfmoNQgF9VCmEMKaK0bKHfJo+ci7hzFYn3Auzw
-	oGelqw2u09eiIwFnUyBwU8RrH5x+NUc=
+	t=1796652490;
+	b=2dJzB0y6/5sZ4PZuJWKOzHnG+I8FvZbSmKJNII9wEext95/TTUD3U+N+mmPDdDmcThL9o0
+	JK3nHf19PnKyONsIRmkA1HXmPsW02pRecIplrkodZGQ3Xcp+NVeR3khdr0zEkkPdtmduwU
+	yetEntyt6Qm+0BVdluGXGQt+MlL2PaA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796652281;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8VVFn653lvuTwDs8pk7iADrwx7/bNIb6s/ZjcuVMHlw=;
-	b=mKafFx1AbYAsVJw6aTPBWH4iXip3VleA+IraeNDFNUakkokcsxxGHYPyYyDJ+bzICZfqR0
-	ND4GJ29OINo8gw5L3Jc013cB8aPErxVjtwkdaw5JEpU9P+BfjNTaTfHyktdG6x/9yV4swo
-	JCmiFMfj2u7Udgkhs1gWFPC3YoHiFmk=
+	s=arc-20220608; t=1796652490;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rjLTQxyQSkm4JEeDHJkbzQD870pfCix9RZXuVQpJLpw=;
+	b=MqMAha6C9mFZzOhKX8fCrFtfZbHSs2AcOUUJLnGikpRSQsHx4T3gTF6EgOFOgfpb1sjwZw
+	LwpiK8yfebh3+MJ7mq3A+XOlfBgWjVAO8EIxG91ITPVvv3gfov72H9MaHuqvQlfrlCQrBu
+	LZT4d69hrWc1QPpiy3572Ktlp8+JLcY=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NR/Y6pOO";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C353F43E8D;
-	Mon,  7 Dec 2026 14:04:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 571A81F00936;
-	Mon,  7 Dec 2026 14:04:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652280;
-	bh=8VVFn653lvuTwDs8pk7iADrwx7/bNIb6s/ZjcuVMHlw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NR/Y6pOO/0tlFDvjZaKK63KIib0ZTImBpc+Lvdd1W6gBUqCk7ke5U1ghkJOYGWRaS
-	 kk7IPFMXfuShQPuGgEm9KzatzzobY/MqgoyJxRzkA6+/N7s+EqodxESBpAeQ13upbs
-	 3qaUIRhkSO6nEg7+/Q8/ZWElp76/LnQO6upWAsA22kpPdT2NmtoEZwDw4YoZrd+x+4
-	 YG4aHA9EZKXY6BrkXI925I/QMzhzrnMvC9gW/LB0lx+rLtHiJCczs/83FpjGZ/wjz4
-	 IrNEw4K89dVMA3ohnYBb1KIdA6PkzsS6yqW46cCPbEOHWDDLMgI7qqVHQba/0QeKCN
-	 ALSfokz91RGNA==
-Message-ID: <sashiko-outbox-254196@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/2] kho: allow disabling KHO at runtime
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Avi Kivity" <avi@lists.scylladb.com>, linux-mm@kvack.org, kexec@lists.infradead.org, "Alexander
- Graf" <graf@amazon.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Pasha
- Tatashin" <pasha.tatashin@soleen.com>, "Mike Rapoport" <rppt@kernel.org>
-Cc: "Avi Kivity" <avi@scylladb.com>
-In-Reply-To: <20261206140340.169986-3-avi@lists.scylladb.com>
-References: <20261206140340.169986-1-avi@lists.scylladb.com>
- <20261206140340.169986-3-avi@lists.scylladb.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:04:40 +0000
-X-Rspamd-Server: rspam04
+	imf20.hostedemail.com;
+	dkim=none;
+	spf=pass (imf20.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso3001593f8f.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 06:08:10 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796652489; x=1797257289;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rjLTQxyQSkm4JEeDHJkbzQD870pfCix9RZXuVQpJLpw=;
+        b=y7hP+NrF2OAcvCADLLWy4FXr9PIOzHt7XcIYyX0GMmNbTzd2ltdQLKXMtvydbN3Vv3
+         4saGn1TXU5SES3k69SageHu4dxAENk3/2cFWRQRWo19YBrrd5gsyXwxmQnBrPUeQaTcZ
+         oHp95YouZ5UTHrBsba3A+fjXGQ7U5HiAk3Kxm/GCJDrbKu/KpGMznWVPz2AGs640+A+V
+         Ndhnnuk8M/ZBqgSGNfBPG8X4ADjggF4Ngz5y1dEIONdgrxIQqGnXemgXdPBQehGAXpHr
+         MZy0NS999MP0omuNz4HjbKRqpGqOWz/t1Ud/TzEaiJUEjPQ695J5di6FCZ+bNNf0sJB5
+         m2Ag==
+X-Gm-Message-State: APuU4Z/1vFBlPSPtXiLNn5gRmhMpv0fqzPAZXWYS8TfZFKcdAWcsU5I6
+	UK2xvI4rA2pg37/qmyPyh2bGoYJUhO3mj7pLSBsjisOpxjPtJaLzFixB
+X-Gm-Gg: AZFdTZchqMzWcmKbVG+3Sg8NLau8PB8SuMpQmsLftnNDAANLxDB1hPDI688RRYythrX
+	LXbc/rgtecbynQMb5BriNcsvgLwhpWbjRQMwBZ12T9hYai3s3W33/FVMf7whRFV2kdtU81uXAII
+	uMS6kgas9VFstyJ4HJhFlHo4kCU0iBoUtiErIGfi9SwGykJN8uTzqMmMfQ1RJ2xSSvepulxN2GP
+	FI/c0AIVVqx3zaIHsKkmVJTYOpEN4lUoD2pj9uwffdD1f08g3Phl5bP9cjGCz2dKBkCglwmWcmY
+	c4j027goRzr6MsaF/juFd/x+VWMZYeCcFtCSBipAr87q8/RH7QylMMo4WZKvUfBQw51eEyTBSZV
+	+aS98/mzBq5HmIeRU3EdlGPkfd7VuxHfEpXqNRssFZD+I/f7iJmQAmdK4HdLTvoGV8sQAsKfIWp
+	YdnyGdV6xRoDYR3ukarAKUOJtiO5r2m4BHc8OTV2vYobCO5P65orn4CAjHaMfmgJVZ5Teb9BshV
+	p4Jg24bZuZgwzM+wVEc1+uXdrAw+K2x+GR/grZG37J66SkqhGqe0LSKrds9LewTEET2Fivzd+yV
+	zI8DQP53Y65/EWf4XiT62VgP9sJ4OYI8TMZnYxA=
+X-Received: by 2002:a05:600c:34c8:b0:4ba:4928:8aec with SMTP id 5b1f17b1804b1-4bbeb895c31mr238994025e9.9.1796652489273;
+        Mon, 07 Dec 2026 06:08:09 -0800 (PST)
+Received: from tiehlicka (nat2.prg.suse.com. [195.250.132.146])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf1714d53sm144329265e9.1.2026.12.07.06.08.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:08:08 -0800 (PST)
+From: Michal Hocko <mhocko@kernel.org>
+To: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Roman Gushchin <guroan@gmail.com>
+Cc: <linux-mm@kvack.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	Michal Hocko <mhocko@suse.com>
+Subject: [PATCH] mm, memcg: memcg is tracking changes through a dedictated git tree
+Date: Mon,  7 Dec 2026 15:07:55 +0100
+Message-ID: <20261207140755.25489-1-mhocko@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <axElxOlX-36DW-nn@tiehlicka>
+References: <axElxOlX-36DW-nn@tiehlicka>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 920C280022
-X-Stat-Signature: 9cfxi8ea881f884kbd6ecep9i7u8ub5r
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1796652281-116500
-X-HE-Meta: U2FsdGVkX18axR1HuXn8LVqag0M3EVPUvoEJTS7CWvt8pBKWc9ma4QYDQekTWPWeE49MUELZY+zQsU5pLrpQfPfIprjEONAsdr8BgoOQ54zhprXyP8jOtzD3Zrx2upUtP6hSdyDKYVlJgQQuqkU8ICwJOEiCGQfeUSrE+nO+bkUk3XtPrGFm/xHtEjkDvSDWPdXUdbhIU5Y4GZ4x/QSVO41L/u5QdW/tRGB6qsogkq6uzyS+tjwLs6XPAkWLedydJ4+7HHdLcaJVrgNEmihuhXzsE9Oapl0XkLNqKwNMivKgzxM+BVawFtADDuIVZ7ej0ueoQNIS/n4vSWYXAU+UojmAaQur3F4n/MBymWnLjSECAXsgat/Qr/CmzUxbtR9hPgP9krZb2YmpJBXmvGdAZhJtmHC90OPXnWxcWwHslzdZ4gbUt36AbuqqVcXlhXMHBl84kFNeO5G3rocg+scC+Z4RVtR94x4XAGHHMfvJX4MEqWaLSNyZN6ngqyC/VGvlyctqKnOiYWvYGl93Cq6zlh/909Pkw0NJXTcCORjz2W9BS5dxCeQtfDDhxCi2KP7ik43nC1g+6PbVtSqU1War4p/cF9Oh2nVkRvK5IS7S0M1KYDEu6PX06wf0ByZtsskdcR2PQ+ryVII3K+6LqyVt9whT5qdUAsSm4RqXwlVRNOlvtVqCz8zDJ6nE/m3QA5UHXyxZgQsV0p11FTr9MqtNZfwtUVJuFrZxh/a+doj8/34i/HQaBAj7zElfVkcz5eIW1gAyHKTbToa6KPRvO16h5vgLqz0iKaAEM/OfDhYeiMHhrERY0yJM2gOA6eg47vOe/c832FvM0iBdO5KWlojZro4fSI4M36tC2VILBAeuSMmTVDI8QvHPI3uYmYY12bB7ouwsKRaNV8YAT6D6L8Q80U1/K6INTcv2tejmDryrVe8ntB3/h6OmCsi6y+bz7Pqjxmk6puvZFvExvlDojLl
- SAqwLJ59
- u3IpJC3wR6Fht4FnYTBsirBOOtuWnvyx7k+v580czUFIq+77K/PyV/lTZVefbQ0dIT3wwbntQkb38AbRctMxJBSQytwroDm5VMCY3AbfXB8PKykiZlhypsr+8wFMcaXnFKL4W063OXIRq74fNDff/NSMDJHYWsq8qxWdtKM8VFP/d6S1FQhxk+bqj4/EE8ghPOHCXsU+G1qmdgBSSiuBKW2Lo6f50oJH+/a69z0GgMSdO20ffu6e+5MAtY51Lo7c5HZqT44PgG/gVqEFWN9PH3/X+JFiUcBcbgqA3zoHsbXy39vlvX/eNmil59D0jvRtW1dGMeMqdVgI+nHVECeuPc42B8dAjrxu/WiRfG7WTrELPRAx8Fuai6nL2zFQo3F2iN5paTJdLgksLp66Z4rjHFxJZHxPNd6FEzZxJ8W5zmRtoxkbPY7gYX0wDnL5kMH5cXb3Wkvs5Y8fA0uHI2b+kqODa7yAjJQKszaOW7kkQkFnE1wgRbN+BCC9Hw/lJ+r2fmIJ1XNvFYqFwHJihl7XfkzJWCIZy3LKl1Wd63mBUdGTXY+Wv9ttypTRbNXUz6YjkX5zQ+GR34x4d/ZYX0CuABr/uEZ0Zta3c/s9I35MLuqKuCC2hbBAnO6MRt87jlu4S4XCViGcH46ezEo23D3CebkFdXZvjqLPSGrohkSWtBFUxnIdhyjBAgmcGjRTmT2elngxUN/5zei7zaqicYqWlGX8eumLBzJbqvgT3VlVhgyRCHr9AU297wD7JQ5br2MFlJbmneiV6mPjsuc8pwFXqEhGr4x+vnkOJDJ7bQa8xoPU4XeZnetdD6MbuuX/Irkqvhg3i4Vr/yOnbEUbjDh+m+5Lc8mnNBanJbWVoeAqG2y4wQLreoY19jw8KEw==
+X-Rspamd-Server: rspam03
+X-Rspamd-Queue-Id: B04911C0008
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Pre-Result: action=add header;
+	module=dmarc;
+	Action set by DMARC
+X-Stat-Signature: ni9qe7nhq6jfgrxqk6rb83fb7efstd7b
+X-Rspam: Yes
+X-HE-Tag: 1796652490-998327
+X-HE-Meta: U2FsdGVkX1/i83mLCbpj5NILZrlOJQKYjxEE10CUvCgU6Rk68ZhT6YBmlmR2ergktBfOZWdBdwJqPB313Pa80MCOmIho6AmsDP7MR1xzQ0+OhL2atlpDMsRvVv4fe+J6P5WNIal5LMXHESD1Y12K9W4Pe6OfJouBypqs+0QzWYM+uziuoDyEsfgsR5rNDDVLrvLb1UGY7YCkJWD2UA1Izs2q0rRPwXMMfc0qLw+hzWBf9kkl0cFslkzLJr1oLea7Fw1wAj2R6VZNRhqtBong15tT9SGZkF4X+WOKSmoi/lng5830FmT02he8VYq77rKgnkQpF2PFQmOjTHyPpgzc6RR1SjSBOc0TAQ/zlGVmkn8hkE8J10J2D6n6dWpD3guAGqvTqtBkwZwLCOZel/RZaHq+tWe74dPF8TJDlUblVzJGk+3oeAgLi+3UvEga+fLhgURHbNNKHSCFxmUkRy0S4a5emMQpchFdZuLGrhvvD1GBIwZePKlp58f8BMTXto65LQyVN25lz29/+smYlV20ThWQimCn3AjUH6DEOD9kR+z784DKQIkTWutfPG/OAoVRcZrreaWQfVkW4o4wfJ/EwbLWlSFbyxrNPKK+MF5QGJeDEbiT5R8FInTEtPSt3A364tAqr5xlX5KbvqyG47tOxEbbuTWCL8xFWbzz+TPffYgcI8RPpVRgrsePYjwp55d5K41elB0etDXclMQWm3/2RWRt2fyaYlTEgkKecQ0ih5PMWUC0D8M4CbKKsuIFxl4gDJgHTPN70I32hsB1Gf57fgn7VVP+yCR3Mx+pK1oTVl11nLYwlDDeuHBNLoTaF8fVOxsPMVh86TXtw2GB5QXqSmBXY79+LnaA7sWlMggbCRtZt3rK6m6oddMwbsMDOrtXHQDntIICkw7r32DM0ED+W5qns5FLa01HazoWlSE1vl3YggG1k892o0awiDL4pzT9kybEBzeHJ1JD3T0epNO
+ gPST3arG
+ hxic3o4uHrNi+V73Fx3JjEKs7kLBe49Irgt+AfTXDjerUIX+XooQs5baIJrwAbInZpfmpzVwLDdlJ69wW7Mrq1JLiVK4VLuAYyN0i37OSJX/uWUZQmQlCU0Tho3gn69Cd1f56RxngrB7DQqjGPYKoLroTZQyr/oTWp7qVZThvay+OC5a7daO+9E6db0/PYsJt6HCoFM3rZyOdWmxiDfZHSlhR3tRVOSN/1S3DB18OZg5GI5QWTZY4n85ZZd7ia2Nj4B/bATjMvn5NHG4aMj9FKcDG8bO6EV/a/FjvwnC1Vay2XzR2kXlKQiVKg2wNqA481eZ8E2QSd52KPoPZG9HF237SHZeCMXf7PQQvZahBivCDs6mVGkd09mNlZczflUwHBoPvHrjm8yAo2F75wZITC9pQ3GX9TIUlQAHQXe132u18vMOYUxCwHubl6agLstuWv5WwrFSESZXfYjxuJC0792jTwMQSBO6AvcFjybscshxMIxfGlrOt+ahOHFObqnJlNhHV0fZP7x5KZDP8JSgUvf4ELO+9nb7Wvyy3d448hc5zjJD5URrxdRtgwhSDAxMtgSp8SZcHsW+RkScejV0bm9BpxWQIwMPChaHyxJz3RmCQslEAaqBKv8O78w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,234 +115,34 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] kho: missing Signed-off-by trailer in commit message
-- [High] kho: kho_disable() underflows zone->cma_pages after KHO boot
-- [High] kho: kho_disable() converts mm/cma.c CMA pageblocks inside
-  kho_bootmem
-- [Medium] mm: missing cond_resched() in release_cma_pageblocks() causes
-  stalls on large RAM
-- [Medium] kho: kho_disable() holds __kexec_lock across
-  get_online_mems()
-- [Medium] mm: release_cma_pageblocks() ignores move_freepages_block()
-  error
-- [Medium] mm: release_cma_pageblocks() skips pageblocks in second zone
-  of chunk
-- [Low] kho: unsynchronized kho_bootmem_cnt reads in debugfs show
-  handlers
---
+From: Michal Hocko <mhocko@suse.com>
 
-commit 05f153adfa6f51382918aca4886306407993499d
-Author: Avi Kivity <avi@scylladb.com>
+memcg related changes (those that are covered by "CONTROL GROUP - MEMORY
+RESOURCE CONTROLLER (MEMCG)" MAINTAINERS entries) are maintained through
+a dedicated git (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git)
+tree. PRs will then be routed through David's mm tree.
 
-> kho: allow disabling KHO at runtime
->
-> When KHO is enabled, its bootmem areas are released to the page allocator
-> as MIGRATE_CMA, so only movable allocations can use them. This shrinks the
-> memory available to unmovable kernel allocations, which hurts workloads
-> that
-> mlock() most of memory, even when kexec handover is never used.
->
-> Add /sys/kernel/kho/enabled. Reading it reports whether KHO is enabled;
-> writing 0 disables KHO and converts the bootmem areas to MIGRATE_MOVABLE
-> with release_cma_pageblocks(). KHO cannot be enabled again afterwards,
-> since unmovable allocations may now land in the former bootmem areas.
->
-> Disabling is refused with -EBUSY while a kexec image is loaded, since its
-> segments may live in bootmem with checksum verification skipped, and when
-> live update is enabled, since it relies on KHO to carry its state. The
-> kexec lock is held while disabling to serialize against kexec_file_load(),
-> which consults kho_is_enabled() when placing segments and deciding whether
-> to verify checksums.
->
-> After disabling, kho_bootmem_cnt is cleared so the former bootmem areas
-> are no longer special-cased by kho_bootmem_overlap(), e.g. for hotplugged
-> memory or new preservations. kho_enable is no longer __ro_after_init and
-> is accessed with READ_ONCE()/WRITE_ONCE().
->
-> Assisted-by: Claude:claude-opus-5-5
+This is effective since 7.4 release cycle concludes.
 
-[Severity: High]
-This commit is missing a Signed-off-by trailer from the author.
+Signed-off-by: Michal Hocko <mhocko@suse.com>
+---
+ MAINTAINERS | 1 +
+ 1 file changed, 1 insertion(+)
 
-> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec=
-_handover.c
-> index 42c6609a1766a..0c215e29376d5 100644
-> --- a/kernel/liveupdate/kexec_handover.c
-> +++ b/kernel/liveupdate/kexec_handover.c
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9b112419e48b..87fd8c40cad4 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6870,6 +6870,7 @@ R:	Muchun Song <muchun.song@linux.dev>
+ R:	Harry Yoo <harry@kernel.org>
+ L:	cgroups@vger.kernel.org
+ L:	linux-mm@kvack.org
++T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git
+ S:	Maintained
+ F:	Documentation/admin-guide/cgroup-v1/memory.rst
+ F:	include/linux/memcontrol.h
+-- 
+2.56.1
 
-[ ... ]
-
-> +static int kho_disable(void)
-> +{
-> +	unsigned int i, cnt;
-> +	int err =3D 0;
-> +
-> +	/*
-> +	 * Holding the kexec lock serializes against kexec_file_load(), which
-> +	 * places segments into bootmem and skips checksum verification based
-> +	 * on kho_is_enabled().
-> +	 */
-> +	if (!kexec_trylock())
-> +		return -EBUSY;
-> +
-> +	if (!kho_enable)
-> +		goto out_unlock;
-> +
-> +	/*
-> +	 * A loaded image may have segments in bootmem and no checksums, and
-> +	 * live update relies on KHO to carry its state over.
-> +	 */
-> +	if (kexec_image || liveupdate_enabled()) {
-> +		err =3D -EBUSY;
-> +		goto out_unlock;
-> +	}
-> +
-> +	WRITE_ONCE(kho_enable, false);
-> +
-> +	/*
-> +	 * Stop treating the former bootmem areas specially: preservations
-> +	 * there are now allowed and hotplugged memory is not made CMA.
-> +	 */
-> +	cnt =3D kho_bootmem_cnt;
-> +	WRITE_ONCE(kho_bootmem_cnt, 0);
-
-[Severity: Low]
-Can clearing kho_bootmem_cnt here race with the debugfs show handlers?
-
-bootmem_phys_show() and bootmem_len_show() in
-kernel/liveupdate/kexec_handover_debugfs.c read kho_bootmem_cnt on every
-loop iteration without READ_ONCE() or __kexec_lock.  A concurrent read can
-trigger a KCSAN data race and emit a truncated list if kho_bootmem_cnt
-drops to 0 mid-loop; snapshotting it once with READ_ONCE() avoids both.
-
-> +
-> +	for (i =3D 0; i < cnt; i++) {
-> +		unsigned long start =3D PHYS_PFN(kho_bootmem[i].addr);
-> +		unsigned long end =3D start + PHYS_PFN(kho_bootmem[i].size);
-> +
-> +		release_cma_pageblocks(start, end);
-> +	}
-
-[Severity: High]
-Does release_cma_pageblocks() underflow zone->cma_pages after a KHO boot?
-
-On a KHO boot, kho_init() returns early and skips the
-init_cma_reserved_pageblock() loop that increments zone->cma_pages on cold
-boot.  Those pageblocks instead get MIGRATE_CMA via
-pageblock_migratetype_init_range() -> init_pageblock_migratetype(), which
-never updates zone->cma_pages.
-
-When kho_disable() later calls release_cma_pageblocks(), it unconditionally
-decrements zone->cma_pages for every MIGRATE_CMA pageblock it converts.
-That wraps the unsigned counter (or steals from unrelated CMA areas) and
-corrupts /proc/zoneinfo and auto_movable_stats_account_zone().
-
-[Severity: High]
-Can this convert mm/cma.c-managed CMA pageblocks that live inside
-kho_bootmem on a KHO boot?
-
-On a KHO boot, kho_populate() calls memblock_set_kho_noprsrv_only() early
-in setup_arch(), forcing subsequent memblock allocations into kho_bootmem
-until kho_discover_noprsrv() runs.  dma_contiguous_reserve() runs in that
-window and allocates the default CMA region inside kho_bootmem, which
-cma_init_reserved_areas() then activates for cma_alloc().
-
-Passing every kho_bootmem range directly to release_cma_pageblocks()
-converts those active mm/cma.c pageblocks to MIGRATE_MOVABLE, allowing
-unmovable allocations into them and breaking cma_alloc() while leaving
-cma_areas[] and totalcma_pages out of sync.
-
-[Severity: Medium]
-Can release_cma_pageblocks() drift zone->cma_pages when a bootmem pageblock
-straddles a zone boundary?
-
-kho_reserve_bootmem() does not avoid zone boundaries, and on arm64
-arch_zone_limits_init() sets max_zone_pfns[ZONE_DMA] from firmware without
-aligning to pageblock_nr_pages.  For a pageblock that starts in ZONE_DMA
-and ends past zone_end_pfn(ZONE_DMA), prep_move_freepages_block() fails its
-end-PFN check and move_freepages_block() returns -1 without converting the
-pageblock, yet release_cma_pageblocks() ignores the return value:
-
-mm/page_alloc.c:release_cma_pageblocks() {
-	...
-			} else {
-				move_freepages_block(zone, page, MIGRATE_CMA,
-						     new_mt);
-			}
-			zone->cma_pages -=3D pageblock_nr_pages;
-	...
-}
-
-That leaves the pageblock permanently MIGRATE_CMA while still subtracting
-pageblock_nr_pages from zone->cma_pages.
-
-[Severity: Medium]
-Does release_cma_pageblocks() silently skip pageblocks in the second zone
-when a MAX_ORDER_NR_PAGES chunk crosses a zone boundary?
-
-When a kho_bootmem chunk starts in ZONE_DMA and crosses a non-MAX_ORDER-
-aligned boundary into ZONE_DMA32 (for example on 4K arm64 where
-MAX_ORDER_NR_PAGES is 4 MiB and pageblock_nr_pages is 2 MiB),
-release_cma_pageblocks() locks only the zone of the chunk's first page and
-skips later pageblocks with page_zone(page) !=3D zone via continue instead =
-of
-switching zone locks.
-
-Those skipped pageblocks remain MIGRATE_CMA permanently and keep the second
-zone's cma_pages elevated, leaving part of the bootmem unreleased.
-
-[Severity: Medium]
-Can releasing large KHO bootmem areas stall the CPU without yielding?
-
-On multi-terabyte machines, KHO bootmem can span tens to hundreds of GiB.
-release_cma_pageblocks() walks every MAX_ORDER_NR_PAGES chunk acquiring
-zone->lock and scanning allocated struct pages one by one in
-__move_freepages_block() without calling cond_resched(), which can starve
-concurrent page allocations and trigger soft lockup or RCU stall warnings
-on CONFIG_PREEMPT_NONE/CONFIG_PREEMPT_VOLUNTARY kernels.
-
-> +
-> +	pr_info("disabled, released %u bootmem areas\n", cnt);
-> +
-> +out_unlock:
-> +	kexec_unlock();
-> +	return err;
-> +}
-
-[Severity: Medium]
-Does holding __kexec_lock across release_cma_pageblocks() invert lock order
-with mem_hotplug_lock?
-
-release_cma_pageblocks() calls get_online_mems(), which blocks on
-mem_hotplug_lock, while memory hotplug invokes crash_handle_hotplug_event()
--> kexec_trylock() under mem_hotplug_lock:
-
-CPU0                              CPU1
-online_pages()
-  mem_hotplug_begin()
-    /* holds mem_hotplug_lock */
-                                  kho_disable()
-                                    kexec_trylock()
-                                      /* holds __kexec_lock */
-                                    release_cma_pageblocks()
-                                      get_online_mems()
-                                        /* blocks on mem_hotplug_lock */
-  memory_notify(MEM_ONLINE)
-    crash_handle_hotplug_event()
-      kexec_trylock()             <-- fails, skips elfcorehdr update
-
-This does not deadlock because crash_handle_hotplug_event() uses trylock,
-but it leaves the kdump elfcorehdr out of sync with system memory, and
-holding __kexec_lock while blocked on mem_hotplug_lock or scanning bootmem
-also widens the window where __crash_kexec() skips a crash dump on panic.
-Releasing __kexec_lock right after clearing kho_enable and kho_bootmem_cnt
-avoids both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206140340.1699=
-86-1-avi@lists.scylladb.com?part=3D2
 
