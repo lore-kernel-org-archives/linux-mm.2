@@ -1,107 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6708606A68D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:25:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8710C606A68B
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:33:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYXZ9SiL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko7Xb3oC
 Received: by kanga.kvack.org (Postfix)
-	id 4AC566B05C5; Mon,  7 Dec 2026 10:25:18 -0500 (EST)
+	id 978996B05DD; Mon,  7 Dec 2026 10:33:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3BDE36B05DA; Mon,  7 Dec 2026 10:25:18 -0500 (EST)
+	id 950A06B05DF; Mon,  7 Dec 2026 10:33:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1D3066B05E2; Mon,  7 Dec 2026 10:25:18 -0500 (EST)
+	id 868B26B05E2; Mon,  7 Dec 2026 10:33:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 97BE66B05C5
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:25:17 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 61F006B05DD
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:33:30 -0500 (EST)
 Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0AE5280A1C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:25:17 +0000 (UTC)
-X-FDA: 85517560674.17.721CBC2
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D52F7C0A06
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:33:29 +0000 (UTC)
+X-FDA: 85517581338.17.AB05AC2
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 4EB9FA0010
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:25:15 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IYXZ9SiL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
+	by imf10.hostedemail.com (Postfix) with ESMTP id 2160FC0022
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:33:28 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ko7Xb3oC;
+	spf=pass (imf10.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796657115;
-	b=lXZXoUvcv68BzC0h6Ke05a82juBdxMDbBmfZ2G4S+nFqC3Gxx0UFbqAoViaUysyzFEqZjK
-	dKuhEy9gXj32z3uXCdrKI9eGFb1RjHyzjCupz1cgmIH+lUaQEmirx4V9E+TsfO/Pfl5ihC
-	U1mSlLV/iZUmESeRUAtsu31zrJ7nurE=
+	t=1796657608;
+	b=xjZXmXl+h5YYYAzqbH6Et9n6rxcq1lF0jaagBJWwZ/q7UgfJJZKz6XwUitL6R5oauXiLXw
+	Fe7f09tnIaDi0hN61EVXjwzkALl3P5Cb1rIz/2U+oh/sZMJ1OJX/PLXbXxqQqD4IGbcs2O
+	TswNQkn0SQwwZ5SIY9xfn69siuu4F8k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796657115;
+	s=arc-20220608; t=1796657608;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bF23IFBUQFUe/nk7wX8WhFvN4gX49fVXrsgwcxwBhLw=;
-	b=kIAp2oqLh3w9CY8shdyfqSGsSRgWRcR6WBuTnSvA08GkxyOxeDvZdgaYvphDAVu7d/+aiD
-	pjFJ42vCl3a7XXWQ90pNMXFmXPldl7ik+5SqoKb22XqcvjZqyA9WoEV7oopMgJ49erJCs9
-	BWs8zf8tj3I+K9K+yYQnEgdSAlFge5E=
+	bh=rKI+dkfgEw89BGPxcsmkwI3t8yXrBPXrHZEqYkw+SEI=;
+	b=6OuO2fwtsN9CcHb2Qg9rdp04defRIarPSBs/lU2fFLPs5/F7bAWLcS+G4hNAypa9Kn1u5M
+	yCVIeFssf6gdmqDQ1HlN7GDCpwEd5pam3HjF7knZTi/nGWZZqRNlDrYQCzLevCQQ32aJG7
+	6RzMvASgo0DM/LRJuxqfkMsQgv0xalc=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IYXZ9SiL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ko7Xb3oC;
+	spf=pass (imf10.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6FC4A40822;
-	Mon,  7 Dec 2026 15:25:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9637A1F00936;
-	Mon,  7 Dec 2026 15:25:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6294143B6C;
+	Mon,  7 Dec 2026 15:33:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99CC11F00936;
+	Mon,  7 Dec 2026 15:33:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657114;
-	bh=bF23IFBUQFUe/nk7wX8WhFvN4gX49fVXrsgwcxwBhLw=;
+	s=k20260515; t=1796657607;
+	bh=rKI+dkfgEw89BGPxcsmkwI3t8yXrBPXrHZEqYkw+SEI=;
 	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=IYXZ9SiLa8pFTWZLYs6VkcX7SctHLREU7gtr9gzBpZCG6VqmRH/4WqcbQY2BO1+Um
-	 v47O3IatloOAtCFCG6a2eYX/KLB6DxpF3InNUS+N0tBAoC/ZqNN+4GA9q1wGVNEG3Z
-	 IyLRtGMOP+GVxJidR+uztCOiBr/8SBvxS0qrtkYZEcd4haHCrRX8NC45a9ViTNozPt
-	 xhQRktErED7cXuUZ48xzBik7C45Z48QTT1frqgW6mSGTBcWZIFGr3qy4hKCn/2QpZd
-	 QO+ieoeA4Pskgl5lY5SxGf6zzW8xrTx7EImfHKgQT++YSBPGy3dGCPM6ZdTPJ4zoak
-	 FM40exHirz1GA==
+	b=ko7Xb3oCmcEBYqoqjCGf2D6SL9XZNKHA+geEWkc6Ucy9/RDnwipwZnD53ax91Giid
+	 h7S+BTn4WM/YUICmEptiHCCYQwp1hDawF7ssPzHg32USMVDCQS8PqRtDuIrFZ5N27g
+	 eSSNxFrH+BuVBa+eiydb7e0zXusQLXvXz0OLU3Aol8Ba48PXUbtfG0Phg6w+2p7byj
+	 GEzLtGeJtdLc6Y25g2zihh2lL9NKYy19v97hbxXt2uJKy5EslRdrVQJZoiCBZ9hVD7
+	 MX9wvBBtd4MaFGapRrdLTUH/1s4HpKuM6eHWJgKDbfvaxiHLg/S1NAVDWXGSnYRLJY
+	 KMs+73+aPjVZQ==
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 16:25:03 +0100
-Message-Id: <DNELSF4CEQ1J.QYFLGJI7NZE9@kernel.org>
+Date: Mon, 07 Dec 2026 16:33:17 +0100
+Message-Id: <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
 Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+ <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
+ <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
+ <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
 From: "Danilo Krummrich" <dakr@kernel.org>
 References: <20261204041727.4021092-1-xinmengs@nvidia.com>
  <20261204041727.4021092-5-xinmengs@nvidia.com>
-In-Reply-To: <20261204041727.4021092-5-xinmengs@nvidia.com>
-X-Rspamd-Server: rspam11
+ <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
+In-Reply-To: <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
 X-Rspam-User:
-X-Stat-Signature: iece8dztoa4cgjf9mnr7osu3ofkntcgm
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 2160FC0022
+X-Stat-Signature: a5j9fdjppo3gx4h6ra9988njxu641q5r
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4EB9FA0010
-X-HE-Tag: 1796657115-388158
-X-HE-Meta: U2FsdGVkX1/KwD3AFalFgsdLarRQ5NoES+/83B4lvfvQf0G1kW6PlKKqPZ2SyDhOPbhZHkHfAC6D2kHpfMR0RJwmk60djUQWTc73ZwLOGeaEQMurS4NF5lQsFseDZ/fnCKhPO7IMwrMLNQx++k+XPCGy0ykTAkYEhpu+YIcknDIDr06NuV/9ZQNZNxchwz6h2uDp7aCxWxRgBgZ/YlvMX9izPAIEPO5T+ENELJG0OiwuK3zWalavQq//LOKju/L0/SDTUpxodVIaJNywdzaSpP8GQzEwSQtpsPgkHDmDWy+IMDK3ALz3t+Nn9Gj2BklYg5IoPwM2IaZcZHlX36EAib1KYifCHmMjyPKMAOocA27MbdooJAOKtUxvYRYf05EXrzaHyElNGDQdkW9QT2N5tjL6EgPMmZ1pss57JhyfYhZ8DFdThDhZ4SbYdKthgb4THCOPPCL9zQtQqWMr9U9eJKk3TGYn9uEHp1GMZwf3JKQiokWA4IuWW2QLAyKaqpZT642cj5wmIrAL+/9k4Ncem7jQV2LDt2WaRCRdJrioiaUrPR6hykKm2zSQ8yLDbzzMUnd/+EnsFZ2QquKid/7xy+HPzhws9iJBcwMAPZEu09iCuYb9lkVNz9D/pl+SJRo7+DKX1ChlAOUs9nGFj7j+e88JYZsK0JwYSb4OhqWKsPX6YisFeqgj2wuZs/vj+BaM/nEpoUh3KL9gESmuoP7NLpqx9Yh2rkUxfeUyFQFF+I17bSLzwPMBDveuRf4rJESv8CIlRmbf5KsJuFLjx1B6d/QgoV9ZMjUhJ8JT8dbtcNj4f7CguI237W0IAyjCzBY7roCkcwzN/+xpB1ZDhkZkb1MT0CffcoUtrDFHZbhusQcfs/znn6/MVJf3iRfyi6CnGU3jDRm9Oz7S8LUd48gnXiySNhrzDOXcgIKl8kvX0eRLTFhlLZ9BI+TuoTpsRaBqAJzicGRBDRwFisTTMoE
- ejAyrU4V
- jAYULPO2YlJYgXW+sn7Jm+f2fQzTXOciHFnLl0rEGLBCHyB1jzEvIq77M1hMueUQctwbkU1f5Ew7A6kfvkkE6cZ2IndYd/mz6dLI4jX2Jgai/tRPNdCPyZHqbgPyTRl8/kEjxEUkiJOn7Qh11buJN942TOkl1WvTFsFQ7DacqRVGdUheCwUjpL4HmWmWoud+F06ICrsdP84HXcViutHyUPyf0XcrW+do4tZAuPL7lnj8C6A1q5EDwWC7dxT38TEFXA6MxPGjDGJcKeehy6gDl/HOWkNGMDYsSYKh+WWJYcuqtQhQ+2PBbbXzK7RPLYIh8F50S1qQ+ITs6WSJPaEYSLYCocb/NXi/jJ1fhhpJkj2Kv3JMteEKzHclTYPhq27PSRAe8+r4xVsJzSaVZu4a4uhbzBVIzFH6MK8gHt+pxW7fVI+03c+bqk6p22azsmU9r5vXG+DsA2tS8yBYfIimBauii0SRjyr6vCWLOkEFWVFSGa+rro8Ygl9qDseClMXk5TELklH14Cw5dxa17kIz9ZN8ts2Fn9Qsrx2v9P+CPxbJTqgv0nTz/eYePT6A15M5WBCqMkWp7PUnhIoc=
+X-HE-Tag: 1796657608-791373
+X-HE-Meta: U2FsdGVkX19KTv6khzzX3wCR/pdS4ae8qmv0q2tx425BbBQLJHYATJrP8aMQyvLg3eBQTi6Y4DJzQmoUmB4R7iHkB+CLaka3R/FyD4qjgthWkMr5Bm8S1/RiCFr1npMxcWAVPmW+3YIozUKGYlhspDQpzRiW5Wxis7NYJuB0IduN55P71ZiYzch5YCysRLHMGlM8Htj7HVek6runYpiNmUasu/W3u+SeC4OI8jr36VWfgJ0hEqLIyJBGk7tbfyvMUnC8CVp6bTJyx3kPtyrwx/S5aLL5MfjhpgMW/NemQXKdom/h9jb6lwE50kuc0dUR3tGibX8LYy62a5Bz3y6DDCiN0htS5cqCiJOgQ2N8nqzeSH6eOsbpe9seY47no0V5APFBJjEa2ZaOUCzigNkx1VxntAekyA/ZqQA2w6EpYuCmb7Gz0B37+YaDO+z6BX/NFqBesPEMiLqhDrtTmwTpEApkywMKvaWpcVfM3yUWt85WAQ40Cw+pLc1n96UVldLphO/gkGrPPuW3bhjwB3l0js3yZgFguTqRK1H7KVQbz1DPb0eWUZSDi16KklQ3dCCX6A9LBdJ9w9GLVw3J27+yi8MDGy2un6Q/xtNfK239LP0cHGHbS4wrL8I1ICd5HdQjwSDZfAX0D6bRA17z0l1a2hHixOvDsFV+XMFU4agmSuvK4Ku77Eevfrf5eLmRRwuW+obOkbQqxGwl8zgJrunWDabOWr5e+NEggEPGHVJiGpnRqyK9p+c92ncliG2wMOVCIi8gfN2mlVDVdRsBB+nkEvGwvC3S7FodxSjRxSNnCD/kgVaykdqEVGzzTw2mUWxApmiU5yliew8RL+OGybnAeoTgCNkbhtCB4lkHgHybPLHq7J3c+5WUPPlkAZH5sDAvskNzOnxji9kIMvmeLECT1uoq1ESCPlFrafnLoVqQlt6C980m5CTG8qNcELQIEsdXyZXlRn/dVO5TzG2Cao8
+ 8mH8KNSe
+ H/6CU8Rzbxo1goi6j7Lz65LvfdUFMZb+x556sbMVgOrAcG9E3SUifbaybEFEKTnMy91gUFRugTfgHMvP+uI/wLPN4TIq3KxQiHQ0fYakAVlF+tEOpupJUEu9qWHlzxizykZqK7sNaM1r5UL5mzf5pKu6NWBDMqWNuAc39QdqKyz9zBVAVfeX1op8pHPLQ6bliDYM9tcvXtWjNp19yCGF7sVLIJjl7p5lKMt8hD8DFSROTQ8nKr2YY8rV8voPiUBOaoS7GyDs3z3Opf3y94ivmFuD62i/UtR8TA6bqKU02fWFu6S0288v4E39Mf7WvMoHI/g4RvSXv2ynat1pqOIausKCm1WQcEMC/PdxJ7j6pML/2EKAqO0yqy1lRXxvYAKc6PMeZCqNUK+q7zHyUyebwNP49plYobJhvzgXprxYCC0bi9yUg8Cbudxtb7DsV5q1fuCHoRRuXQ/b+tOpdbTBOVS6/yYMRW6KC1WHg1kfGQ2EhApmDLI/gbutqNDSEJd7rml1NTwKpTQVoZzb7aU7J4xQo0/r8J8Wwa/PufL7hm8AFpctORcOL6llJI3GFaP1rTmakfIz6n0eZa1E=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,87 +112,91 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 4, 2026 at 5:17 AM CET, Simon Song wrote:
-> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-> index 078da469d98a..ae701027b101 100644
-> --- a/rust/kernel/pci.rs
-> +++ b/rust/kernel/pci.rs
-> @@ -459,6 +459,19 @@ pub enum ErsResult {
->  }
-> =20
->  impl ErsResult {
-> +    #[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
-> +    #[inline]
-> +    pub(crate) fn from_raw(result: bindings::pci_ers_result_t) -> Option=
-<Self> {
-> +        match result {
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NONE =3D> Some(Self:=
-:None),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_CAN_RECOVER =3D> Som=
-e(Self::CanRecover),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NEED_RESET =3D> Some=
-(Self::NeedReset),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_DISCONNECT =3D> Some=
-(Self::Disconnect),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_RECOVERED =3D> Some(=
-Self::Recovered),
-> +            _ =3D> None,
-> +        }
-> +    }
-> +
+On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
+> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
+>> +/// The registration of a VFIO PCI variant device.
+>> +///
+>> +/// Owns both the VFIO device reference and the registration data, tyin=
+g
+>> +/// resource lifetimes to the PCI binding scope `'a`. The device is reg=
+istered
+>> +/// on construction and unregistered when the `Registration` is dropped=
+.
+>> +pub struct Registration<'a, T: Operations> {
+>> +    dev: ARef<Device<T>>,
+>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
 
-This should be a separate patch.
+This should just be T::RegistrationData<'a> and Registration should be
+#[pin_data].
 
-Also, please just make the function public and document that it should only=
- be
-used from PCI and VFIO core code. Once we have the new build system pub(cra=
-te)
-won't work for this anymore.
+>> +impl<'a, T: Operations> Registration<'a, T> {
+>> +    /// Allocate a VFIO PCI device for `pdev` and register it with its =
+callback data.
+>> +    ///
+>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not m=
+anage DMA ownership, or if
+>> +    /// it provides an SR-IOV configuration callback, which this abstra=
+ction does not support.
+>> +    ///
+>> +    /// # Safety
+>> +    ///
+>> +    /// The returned `Registration` must be stored in the bus device pr=
+ivate data of the driver
+>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped w=
+hile that driver is being
+>> +    /// unbound from `pdev`, or when its probe fails.
+>> +    pub unsafe fn new(
+>> +        pdev: &'a pci::Device<device::Core<'_>>,
+>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
 
->      fn as_raw(self) -> bindings::pci_ers_result_t {
->          match self {
->              Self::None =3D> bindings::pci_ers_result_PCI_ERS_RESULT_NONE=
-,
-> @@ -813,6 +826,32 @@ pub fn domain_nr(&self) -> u32 {
->          // handle.
->          domain_nr as u32
->      }
-> +
-> +    /// Returns whether the bound driver manages DMA ownership.
-> +    #[inline]
-> +    pub fn driver_has_managed_dma(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchan=
-ged.
-> +        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct p=
-ci_driver`.
-> +        let driver =3D unsafe { crate::container_of!(driver, bindings::p=
-ci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `driver_managed_dma` is immutab=
-le while registered.
-> +        unsafe { (*driver).driver_managed_dma }
-> +    }
-> +
-> +    /// Returns whether the bound driver provides an SR-IOV configuratio=
-n callback.
-> +    #[inline]
-> +    pub fn driver_has_sriov_configure(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchan=
-ged.
-> +        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct p=
-ci_driver`.
-> +        let driver =3D unsafe { crate::container_of!(driver, bindings::p=
-ci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `sriov_configure` is immutable =
-while registered.
-> +        unsafe { (*driver).sriov_configure }.is_some()
-> +    }
->  }
+This could also be a generic error E.
 
-This should also be a seaparet patch.
+>> +    ) -> Result<Self> {
+
+This should return impl PinInit<Self, Error> where Error: From<E>.
+
+>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_conf=
+igure() {
+>> +            return Err(EINVAL);
+>> +        }
+>> +
+>> +        let dev =3D Device::<T>::new(pdev)?;
+>> +
+>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pin_=
+init(reg_data, GFP_KERNEL)?;
+>
+> Eh, why does this need to be boxed? Actually, why do we need to allocate
+> separately at all? Couldn't `Device` just hold the registration data by i=
+tself
+> instead of having to hold a pointer?
+
+Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do ac=
+cess
+T::RegistrationData via Registration (see below), plus the registration dat=
+a's
+lifetime is better represented by Registration having explicit ownership.
+
+>> +    /// Prepare the variant driver's state for a PCI reset.
+>> +    pub fn reset_prepare(&self) {
+>> +        T::reset_prepare(&self.reg_data);
+>> +    }
+>> +
+>> +    /// Complete the variant driver's state update after a PCI reset.
+>> +    pub fn reset_done(&self) -> Result {
+>> +        T::reset_done(&self.reg_data)
+>> +    }
+>> +
+>> +    /// Signal the VFIO error interrupt and return the PCI recovery res=
+ult.
+>> +    pub fn error_detected(&self) -> pci::ErsResult {
+>> +        // SAFETY: This owner keeps the initialized VFIO core device al=
+ive.
+>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detecte=
+d(self.dev.as_raw()) };
+>> +        // The VFIO PCI core only returns results `pci::ErsResult` repr=
+esents.
+>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::None=
+)
+>> +    }
+>> +}
 
