@@ -1,146 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18565606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5761606A32F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 19:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=U6ZFHZ8X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAb3hjwp
 Received: by kanga.kvack.org (Postfix)
-	id 299546B05BD; Mon,  7 Dec 2026 14:16:25 -0500 (EST)
+	id B34B26B05B4; Mon,  7 Dec 2026 14:22:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2717A6B05C0; Mon,  7 Dec 2026 14:16:25 -0500 (EST)
+	id AE5056B05B7; Mon,  7 Dec 2026 14:22:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 187526B05C1; Mon,  7 Dec 2026 14:16:25 -0500 (EST)
+	id 9FADD6B05B8; Mon,  7 Dec 2026 14:22:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DE1FD6B05BD
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:16:24 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7C28D1C457E
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:16:24 +0000 (UTC)
-X-FDA: 85518143088.06.953835D
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 2053210000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:16:21 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=U6ZFHZ8X;
-	spf=pass (imf14.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com;
-	dmarc=pass (policy=none) header.from=ibm.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 7BF066B05B4
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:22:28 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id F35D1C0AAD
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:22:27 +0000 (UTC)
+X-FDA: 85518158334.07.8E801A4
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 5031040010
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 19:22:26 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZAb3hjwp;
+	spf=pass (imf12.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796670982;
-	b=QtW8JTT6ikz2UhCHk2czjs7IEs3qEm9Apx9rGdIuZ5zlut/PJjk+6w0GOlsVeZf2TwM/7a
-	3lr7pa8PIhJqJxZZPU0O5vrEdzTobYa+k7HAOSUPVAdsacu2lJVLfn0Th59BDTu9pjSXiv
-	HrQ80K2igou8s/JXeWHNzrHImzULF9k=
+	t=1796671346;
+	b=KQYOblrkctMf5HOcVKbvXfD7jXOxYmrs4KMWpLK/vZM6m3RTMSCZEQ6Ip7I3wfE1SvIkpw
+	grlTOSavDBknzArIZLxVhHKdOI7/zr5dQfO/iOjOmUNSa/LDhq6EN6q0egHlyeYSvC9fMt
+	Acvr2XZX/zAMGRPIW8vOSsXUmnbVy0w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796670982;
+	s=arc-20220608; t=1796671346;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gTjYJz/LY9RI/KDxf9pyV1vPwV7zC0gamb9bnLclD7Q=;
-	b=OjqT1WVmBZMz4Cjnqprr371qdKwSPxOHTABXExcJCEuO0OKvDiv9OwfloWnPHIbTIJ/rRe
-	Vn9wHzqqK5pDshAK48EFMsSQMgiibx4xM0L6fyWurVg+vQqHvLVUQBY/tX1KGwxgwFRuRq
-	bw4gMh9/U++Ado7fE0vKza88pEbv77o=
+	bh=TGr33C/AV+LnrM1SkgX1d+JfS69ue/wNSLIGEPR8mak=;
+	b=IK2T848HINBscPdI4lk+OgEzX4wKHqmRx6FpNaDONzX+MNSmHQ3B2I42wM+PuOiFthZ91w
+	VmEEEelToF1se5mFBUT9ANTO/H2oCjI3HnOi21Us27GRZHtjZ36BCWXQItPFVCik09pJP8
+	hFaW7jpmKGy5+nW2NHCNhKlSZBqwbbY=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=U6ZFHZ8X;
-	spf=pass (imf14.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com;
-	dmarc=pass (policy=none) header.from=ibm.com
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUv2l1381739;
-	Mon, 7 Dec 2026 19:16:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=gTjYJz/LY9RI/KDxf9pyV1vPwV7zC0
-	gamb9bnLclD7Q=; b=U6ZFHZ8XJvXPG5aoWXr6sSrTkP5UY4QxBS9p/1WMr5vebg
-	YWFuQ5UvxqDOJ8A6BFHTbA/GLBQq+LTxj159H0nAFVbk2KBUTmExOUqwQFrFxv6/
-	nnn13D5+5fiwh1JqfIhO50MEfa/w3EXITxxrYEr+sA9sdRnB0cmOs5cxOx87zQtQ
-	XMCni0Viut8Oj2iUFw0XYeN70ipZ9YCKh7h/rGv9rijmSxacFSpZDTf+XqV+wV1x
-	oRZ6waT6EONenQFFIxa3Rr948otDG8Ygx6ivzRKYKc/f3odXqgrhC0OeUu1s3g7c
-	Ac5JwH2HfmtsXNSYQNKNUyl0F72WZU4/ZX54KfYg==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7fjkf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 19:16:13 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JDg8S1649542;
-	Mon, 7 Dec 2026 19:16:13 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gxr0v-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 19:16:13 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7JGBHf20579026
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 19:16:11 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6282D5805A;
-	Mon,  7 Dec 2026 19:16:11 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8E91758056;
-	Mon,  7 Dec 2026 19:16:09 +0000 (GMT)
-Received: from osiris (unknown [9.111.68.44])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 19:16:09 +0000 (GMT)
-Date: Mon, 7 Dec 2026 20:16:07 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-        Muhammad Usama Anjum <usama.anjum@arm.com>, linux-s390@vger.kernel.org,
-        linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-        kasan-dev@googlegroups.com
-Subject: Re: [PATCH v8 11/15] s390: Distinguish hardware and software PTEs
-Message-ID: <20261207191607.40922Dde-hca@linux.ibm.com>
-References: <cover.1791365932.git.agordeev@linux.ibm.com>
- <c22ed0a2d9ff0f4fff69a17332a377c460d993dc.1791365932.git.agordeev@linux.ibm.com>
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZAb3hjwp;
+	spf=pass (imf12.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D087160122;
+	Mon,  7 Dec 2026 19:22:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 120301F00936;
+	Mon,  7 Dec 2026 19:22:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671345;
+	bh=TGr33C/AV+LnrM1SkgX1d+JfS69ue/wNSLIGEPR8mak=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZAb3hjwpAyOPURrsvx5T8ccAe1M6T7bpBVDyzviIeO2qyaRANxrTfanyiEQr5oPyP
+	 bf95BAqSXoDquaGKIPKxth25AOB6l+d8QBmtvCDrWASmk6TViZ7HUHbqpWu+lzPzTS
+	 yI1vruV0IjFfgRg64P2wkXA4EFlCxW7FnMIxb8kv0tuD5zONg/JkwlgVbfNJRMzR2k
+	 IUuEQ58IKRwOOmHJp2sR9s12H+kUW48BKHV7TXLol4RMyjAAPWJ5fTHsKcTUzzhoVJ
+	 Hnl9mRCVRrk+ieaDxJjXmCf4QRZG+UdHVd1GEcQh8XzU1JuOUPrMzcSt727xFzVMM5
+	 ipzErbI63CQ9Q==
+Date: Mon, 7 Dec 2026 19:22:23 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v5 8/9] mm: zswap: Refactor and optimize
+ zswap_store_pages() batch operations.
+Message-ID: <axcHGVsHU-iawF6f@google.com>
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-9-kanchanapsridhar2026@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <c22ed0a2d9ff0f4fff69a17332a377c460d993dc.1791365932.git.agordeev@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfX+xrttb/iDeP0
- 7p9RD13IhN9Bntiqs+t4Nb1W0SCkulFNSvBWnsmuPX9ddLYD1/GPWb0iJs6OSLIDvQahuU6mfbY
- fLFwhfEz8VVuQn6YLk+za2cFQOmiPLQ/dDNYe8aczvnQEMfPZjCXef0DMcnK/p8lhedHIw2byO4
- aRVFBlPnrDGFVRO9boM3+aL4OV2Mw3tm0zMZA3WO+FfhVd6kl3wGAGJ4SPcu/X/StTQX/hIWqyG
- +RI7w1bYHBl8sBEtJFWI1pHii6CYh563dpuRakEk3PVbZPYYk5xu5IAlBoMyR6crJO5QmKbJJJE
- 3mpsxhFdTsOuz1d/B6DuGXsIOi+3KaEiH9nC3t7dRMbi6VFuf+zPLWI92biLeJqDERFW6592NYX
- WdOLcFVnRtrYREyRC9RjXkxWL3Sbr6q6w7/vjJzA1zYAGPI81GKmFGGGuqEwgeuPb5nxhlNQw1c
- oOnyM/IFjLVY+tfxmMQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfX5JUmysFcE/sS
- 4PaKCWDCY7EJ17asT/UxcxkqHdBEe/I0a1ot2KRO+HRSAkG19bF74yIWaphRooeBJvNG82er0i/
- jAJzuKt/MOSWRPGXkxP5vD1on+UOcOY=
-X-Proofpoint-GUID: uNDEdPr3Of7IcP04ulVnW5yZfR0qMgMH
-X-Proofpoint-ORIG-GUID: 2ydca_LE9_d4fd8Fqhn7fHJP81-Sapmf
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1705fe cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=hb9I6o-M548R8r6-sdEA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070065
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 2053210000C
+In-Reply-To: <20261201053711.8090-9-kanchanapsridhar2026@gmail.com>
 X-Rspam-User:
-X-Stat-Signature: b5rut8hwwrcpbfrttgjh1r3ndoudangr
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 5031040010
+X-Stat-Signature: uf7d5otu7979qg5x76chigx48poaouwo
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796670981-807890
-X-HE-Meta: U2FsdGVkX1+Ei0Yx25foT9vxEuhsK7uIaWBk3+NUIA8bFe9ros3wyEbWNbivAs+twZk729HBZiwcveF0H/px+lBrtt+/DXX+bwAGBJXAUTrHYf08pSiVdknihFFEUCqmi4e6TjXqR9JIhKsELBTT5vqCZK8byQZaCps8L+d2C8onblH3qfIa4qd2mo8RzhM4W75FSZBwMVEr/WvO/3eeyFyZUYPx+xbaQQP5O+OLOHxcEi3i4eo+IMJtPGu3FdWYL4Y70r3OrA6Sq3vNxhF4SmD+P0mezdvgJVQqnlq746QPg/+JyL8cXXmLMHQ259OZoJSPFuY/A/s4J+NAnc9nQiI1nJpEQ0aKG513iGMjJ4Ls+Z8Wn0rfYQR9TyHCp+CyQBu+sMoQwMMQ5SR7o+LtxvR4C2dd9f5HbWuoA6R2vzxOfVFOCPqJ+i/4+PKOWLHmC/iHzcsFYkp5ImQQ9RYE1NmyiU3xQZAO3bJcUg1I/9kANF/ZhIhwcU9x11ZxIfouHoG2rdW+2zEwfMiXeFSA9Z+cY7dZ10njHxdS7Mh2hJHQLb13/EgiBncG9wz1BzGlCB1SBI+qEad92cQnI7jQFPvHoIMNfoolB9YlAl5Vt218NI0k2c5zoMVs3p8IfBrDbUmOWHGQjaphiTF8Msw6/uURG774DlPX4VSGTlfviOT6wW7oBVvY1OWC5E170G9stqkRbyoYh3YarVJ1Nn24Y0mySVWCibOULJ3j9fGadsSs0+r62p6xWgDH4gAHUYHbiIX0Wf73Iy1n7ZqXOeKIdqv2M+JVjtOiYEiF2dNN1PW7JQUROECk2PBajXu29pt47QZEFMVZjCHLVfRfV7vicQuqGTgKUGMl4alxB0Vtp0Bj3ybQrXmXkcFzQa6ZHwx94xSOMRewQvfYAN3PHwcesrkXX9UDrmEzXZOkZS2hGqz+4gTZdERnwdH65JkTqQLs6tCLmUXIsRFAsF0WDal
- LZeYLSPr
- 5HNBGddT1T7iw9UeTkNmduG+jt+xAhJbfvL/eo32q6sbHjmWo6vO+sQIQ8lMOKZ2T6BmaISFBkQuzQ7IASLJjrU1nq2ViYwZ9P52XJj8GpzMR9F6Z1RWLcXlIymnVcSls3Mj0I+wrOFQ7tcsExUB2nB4Do9NdiXAj+6W+lMnLcGLu0Uu+nSMDXHCR2ds42lSJE8WHZ/0BDJFId23y+5PX54RjWhHArCGBO2we4IHshKwT9HLaB0Q7k551HKLgbVBXISpaSfeQtb00tOsWcFLjbt7oq9yzqldbayQPTSeqS2m79whAW3yfBg7CxToATXeJZ79iD/XDOKQy8j1C1s+R6A3vwGu5bjlnfE7J8sx6x0/jFId4svdUsiHk/kc08Zav0/lVeiP9TSCd1XZ8TOzSTgT82KSRdN/G34RU0KFsvWEx19InTuORCEYmB5Xrcr/337i2tmIg406BwPYSoX68SGr1wPAyxXpEDlby/8ScryXppBB3vQuSFBUC/hJM3WH62UQgiWWlKPCWwtuQVpvZEWNPredluHkdCHOdOBXIAim65md5QzPf5GJsS7GEuGLsE/RpRG2OYix2JT2Qzi9l5mxr2D9xDM/IMdjpxOjXrKQdS+e51If0lo7iWjwMAqMrUFoQ
+X-HE-Tag: 1796671346-810373
+X-HE-Meta: U2FsdGVkX1+WjQSi5lE1saMUuZ0RCV4tL5pTZKz02DU4O2M7FjydOCxJSoPhgOnUieoevlWMekJEQO1KwTvK5ZlcwY91ye7kUCRDeDiOHHCPeKTWLT0ngsuJl34uF+2Lc2pTptxtgJuHOv/IFYy8zCwkhB3Sfo6hXGNXdV/423hZHXIqW6qDaiUdNfeB2SxUDFQkkn1TW+n1bmjhMYobPuhxKMkNpgXtNDaQjMx0rVzQpu7q1tjzGY+qfPLKCrmk+gToAjFI/84erAFB3GRdY8oK4LvbDVtW8ym1DRjWdfoDBa/4Yfx/7g41u56Q4hyCvFnhdc8yfwuK2RFlZJSSgB72pPql4gt9AzGs4EDkWoBmWdCf9FBIs7ehLvAB8Qe0kcq5U+XrHipiXEDBU+Y+Y/fdFVI+S+j+OvztEUwdK+yfJONAJyHbjgFVytzsdsbP5hgCcmo2AoVmImr2Rjqab3hTwnCOuIYn9PtdaAprwiZWmGIK4zxAIssQUKxzgNy8c+LpTDPSFUay8la9PNb86r0ar3o+4O1o4ZMUFY9U39X8HftHZRwSLHrWOPKXtMvAytkJbVC3FKe0PfvQJ8Rlij8Yr8VoYLC6hoZvda1ZJgPZyh1AtlDRQAbo6AcTwScHJjF88lphqbrxZCtW0RsvvCwdszcskU5QGSdUM+u2kvUw1C498/i6BkgsDVUpUlqyrmctCY0s8Z4r8iQ3MVAw9OqrMAsCCREWph1r3BpBMezg8aLVS+neldqhYoMSNq42I9/mNWR2x+R8FfykF9h0P0Tg5yMG/uPYOahqC5IGgD/x840YEtoTDlMekiud4wqWGlqv7yTJL0YFkiFnBgELuC0uNE8EkbKqoDAJ8LucQXmYvB1fQDl0GW3UuPRzQR9xwpJEpWHmrNlQ1Q+vn9e/cVu9onZoQ87w+ZMJ7i4C1dSXks1hsN2nEbHDx8Rg5SWWcing1ZrjGO6wp8sHAQs
+ 6DH2ahqb
+ LQ8VH8fKtY7hhVp9gsKVtJFPcBqhhTuclwihgklCoRZHWna3e759QTCLrbG1BeeEHHeFCjDbcPzFi5fE/uSpAZIgFWr2v/IDHS9MfR/fvxIyCO8mE2gR4tynWuE6J4KQQ9cjzhARyU5GSrgkN3UVw/MRRdcsYCK1WKmUJhc7qGbPxAsbAH5SBs6xcfY3iDqaExalFAEGoZzo8WUKfqY1Jo/RvhGMUnHZsw0W71078P/DmgUrOdCsjcUSAgxRZD8DNEPmEflEHiGn+/NoKzNgO1MXPADeDMHnJKyavICx5yWBb5trMOjmvZvoJDTqGX+HdvE/PZP4QG8s2y/siVA7VKX8GZ2oZXN+Dj9t5Ny6jRDDGoInopfCRHEqyk5IsIHxT3IFpB2Sps2ylcj5Gl9IqkY2big8isZoFTeQSWVURBzkpPA7iljXy+M1oU5wAsfCNC+hKzeAXrMxN6VKofSUZTf8GKH/w9/FRsCpNSjeYV92v6AQUlMNXaeg9dTZP0kKiMWmehYhRGHmYTrTnL6SK8JwGgxC7QWb1UCPIqKqWWkuAcA9R8847fC4Z/Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,60 +97,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Oct 07, 2026 at 01:41:54PM +0200, Alexander Gordeev wrote:
-> This is s390 version of ARM64 commit XXXXXXXXXXXX ("arm64:
-> distinguish HW PTE pointers from SW PTE value pointers").
+On Mon, Nov 30, 2026 at 09:37:10PM -0800, Kanchana P. Sridhar wrote:
+> The various stages of zswap_store_pages() are broken down into routines
+> that work on a batch of data when a large folio is being processed:
 > 
-> It distinguishes hardware and software PTEs, introduces hw_pte_t
-> type for hardware PTEs, while software PTEs still use pte_t type
-> and enables ARCH_HAS_HW_PTE_T configuration for s390.
+>  zswap_init_entries()
+>  zswap_tree_stores()
 > 
-> Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
-> ---
->  arch/s390/Kconfig                    |  1 +
->  arch/s390/boot/startup.c             |  2 +-
->  arch/s390/boot/vmem.c                | 17 ++++-----
->  arch/s390/include/asm/gmap_helpers.h |  2 +-
->  arch/s390/include/asm/hugetlb.h      | 18 +++++-----
->  arch/s390/include/asm/maccess.h      |  2 +-
->  arch/s390/include/asm/page.h         |  3 +-
->  arch/s390/include/asm/pgalloc.h      |  6 ++--
->  arch/s390/include/asm/pgtable.h      | 54 +++++++++++++++-------------
->  arch/s390/kernel/uv.c                |  4 +--
->  arch/s390/kvm/s390/pv.c              |  2 +-
->  arch/s390/mm/gmap_helpers.c          | 18 +++++-----
->  arch/s390/mm/hugetlbpage.c           | 20 +++++------
->  arch/s390/mm/maccess.c               |  2 +-
->  arch/s390/mm/pageattr.c              | 10 +++---
->  arch/s390/mm/pgtable.c               | 26 +++++++-------
->  arch/s390/mm/vmem.c                  | 26 +++++++-------
->  17 files changed, 112 insertions(+), 101 deletions(-)
+> The struct zswap_store_context is used to pass constraints and data
+> among these batching components. The resulting code is highly simplified
+> and maintainable, where each of the batching sub-routines of
+> zswap_store() can be optimized modularly.
+> 
+> For instance, the zswap_tree_stores() now does the zswap atomics
+> counter increments, getting pool references, getting objcg references
+> and objcg zswap charging at the batch level. A new
+> obj_cgroup_charge_zswap_many() is added to enable batch charging of
+> compressed bytes for multiple pages/incompressible pages in the batch,
+> in order to accurately update the MEMCG_ZSWAP* counters.
 
-...
+Too much is going on here. I think it makes sense to batch objcg
+charging/referencing, and pool references. Please do those in separate
+patches, ideally with incremental numbers.
 
-> -static inline void set_pte(pte_t *ptep, pte_t pte)
-> +static inline void set_pte(hw_pte_t *ptep, pte_t pte)
->  {
-> +	hw_pte_t hwpte = (hw_pte_t) { (pte) };
-> +
->  	if (pte_present(pte))
->  		pte = clear_pte_bit(pte, __pgprot(_PAGE_UNUSED));
-> -	WRITE_ONCE(*ptep, pte);
-> +	WRITE_ONCE(*ptep, hwpte);
->  }
+For the other refactoring stuff, I don't see the point of having them,
+at least not in this series. I thought zswap_tree_stores() would hold
+the xarray lock once and inserts all entries but it doesn't seem to do
+so.
 
-This looks odd to me: with this we end up with a hw_pte_t on the stack
-(and it is the only one tree-wide). Shouldn't this rather be something
-like this:
-
-static inline void set_pte(hw_pte_t *ptep, pte_t pte)
-{
-	if (pte_present(pte))
-		pte = clear_pte_bit(pte, __pgprot(_PAGE_UNUSED));
-	WRITE_ONCE(ptep->__pte, pte);
-}
-
-...which would avoid that? I guess this sort of layering violation
-should be ok for the only primitive which actually does write to
-hw_pte_t pointer.
+Can we drop the rest?
 
