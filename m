@@ -1,93 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A01C606A6A8
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 23:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14A52606A334
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 23:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8RoUsXm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFrQPQoY
 Received: by kanga.kvack.org (Postfix)
-	id 63C386B00EF; Mon,  7 Dec 2026 18:03:14 -0500 (EST)
+	id BC5936B05B1; Mon,  7 Dec 2026 18:08:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6141D6B05B0; Mon,  7 Dec 2026 18:03:14 -0500 (EST)
+	id B76846B05B2; Mon,  7 Dec 2026 18:08:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5533E6B05B1; Mon,  7 Dec 2026 18:03:14 -0500 (EST)
+	id A8D4D6B05B3; Mon,  7 Dec 2026 18:08:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2E77B6B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:03:14 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 964FA1C4609
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:03:13 +0000 (UTC)
-X-FDA: 85518714666.20.611C83D
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 7F8856B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:08:15 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 02D19120B21
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:08:14 +0000 (UTC)
+X-FDA: 85518727350.19.3EE8806
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id DEDC7C001D
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:03:11 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R8RoUsXm;
+	by imf29.hostedemail.com (Postfix) with ESMTP id 104A8120007
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:08:12 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CFrQPQoY;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796684592;
-	b=zecxe0dUWfQPOX8ca60fv/bYWX4bfWUIddkAU09HD3gH818BnLriUfL7e/x13kk4QrzimP
-	3MMVbUVJVJzf5ul4fdQYnf9ksjyhTdEltI8MX+7HWNYTdXp462hv0q4edXm3a5TxDwyMK8
-	OIJ9nwxP/erDW99MtNrvs2zl9nod0P4=
+	t=1796684893;
+	b=GoQ2wYajvCs5RcbhFUR38nVcgepa8hA6uCI47RIptC230rwbyUrrk7MStiwEA8mOAs83xW
+	dpPwhx9QYEtQT0/TOHLepkU6+pc6xUftUDXeEW7QAmS6kt6bN8fQIwix0pVCduEpil/1+i
+	dXNJh1mgQcR3eA2WiZ7a6vIa5+cio+M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796684592;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
-	b=V25PLWyHzHpRy8634ZhkASgIhHskhgaBNbJA5Tbjbdn3GEdNGanAJyomlxg8ciosI6Oemi
-	rt3X8NW59591hT6fn0moq1SrgG5bTkOWFVT7Vr931aqKehXXpjmBqQPHVqlpLR0DqsnLgG
-	L6eaHDBYIRSqnKBCRytLcJVYV6+id1A=
+	s=arc-20220608; t=1796684893;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=mfLHSC178tW+vHoqJ9zjzoBxOMuZeq55CHzt2+FBMLU=;
+	b=C5ihjxsLqkvD7wwLdgFim6sfBzRvdVBMF5CgurS+jnJmdANGuszn9Zq8G+0r4j6QTIClpe
+	aLYyZN4ZCcMfVSKfolNEoX7BJWjZxWDttFuDgWhuTbHj18sb4cUY0W3ad5c17SmIdEvGDa
+	0hOljzlollRqWpL3pH+TZQfrZHmCPgQ=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R8RoUsXm;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CFrQPQoY;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1C821455F9;
-	Mon,  7 Dec 2026 23:03:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781731F00A15;
-	Mon,  7 Dec 2026 23:03:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3DB30439A5
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:08:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7A71F0093B;
+	Mon,  7 Dec 2026 23:08:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684591;
-	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R8RoUsXmku4NzhxnV3oU9ZTJJolz5+jAWKN3BGN+LYX0kI7dzButRPQFShZIg6n4m
-	 ThvLbLzurpaHcdBKAw78ZMyjxUrlL/eR3xnT6JD+VygMlkbABkZLywHk9hJbHO+/JJ
-	 JaD9jjb67rRFK089jTXkJpneel6iAjHTM8r+exnrJpJYjMjkdfvaVMPkbK9fHvflut
-	 Cy63xgAVSd8/4bOiUyG7zLIOtRuQVK+FhW52hbPVERy0OkjV+0vg7ZPIDe1+iIPfVn
-	 upvBNnxob/UooTYZGQBOJzRgVullI8romku/89lrYqKMXF+tF+RtgrcCu999VgAeYY
-	 v495DM7kZd8CQ==
-Message-ID: <sashiko-outbox-255349@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 09/21] selftests/exec: test exec with a shared
- signal table
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:03:10 +0000
-X-Stat-Signature: utq14zigcus7c8aesxxzybdqbrqyddcu
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	s=k20260515; t=1796684892;
+	bh=mfLHSC178tW+vHoqJ9zjzoBxOMuZeq55CHzt2+FBMLU=;
+	h=From:To:Cc:Subject:Date;
+	b=CFrQPQoYgLKrXh4X987zHrh00gLjSM8BzVVSFINobQb50o36pe9T/t4mxQcZDtoPV
+	 NnijBfWCoKJUTKnewGhqc45fSOxh6YB8R+KfBRY83Ad3XWzk2rtC2L5HqUHdWCdKyL
+	 UF+ub/wibZDzy4+wKQf+ovv6HotMLYfJzjrGpQi02b4apoooGHnc8yz3XWEksaO3wI
+	 mq85fGm3BmfFmDRI2LBnUzKI9D/8Zxa0w/aIcSohU8xdxQ9on2jRxvEw1cnCtqchHS
+	 sahs4iy4qtaoUDdxgpPLVxZE5ML9ZjQifVw8T5tB8vvZUP8NRvdPQQjQHL7j6ulkMG
+	 LWxdpwITv9d3Q==
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfauth.ams.internal (Postfix) with ESMTP id DA2BC198003A;
+	Mon,  7 Dec 2026 18:08:08 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Mon, 07 Dec 2026 18:08:09 -0500
+X-ME-Sender: <xms:WDwXa__9lD1edWMdyu2aUqs1_POV1VO5fGuMzUZL5mjZLGHekE1K9Q>
+    <xme:WDwXaz0Rtog2QUvpUr4IYjG4RZzhnNeiieVmWGdPIU6LzXbwydPrqyFWZa6RLk5jS
+    VIJNtFWHx_YD6iPPduXPyi6UAMKyYFYQlyNDeWAxJNjRnQLduipinFzCw>
+X-ME-Received: <xmr:WDwXa8gy11zjxozLSqdgwHX9wrOO3hn2-MxTiPMDHCdD5jNxYQehKnKpm_k>
+X-ME-Proxy-Cause: dmFkZTErSar30ttgj6UGe/DiuRfU5+k9DHStkkLZXkYCxR47JX4vmzLmpau7/S0LKf9gtf
+    EeSU/X0X7gVMq4G0q7EaSmIjFUxeqTBjjvnhpsl3Vq4DOesc30AEO1oCpKYv9JChDrurlQ
+    yJwD99Xs4ctYOyCSm2+whTrxCIwoua9GgbLM3qrAUQW4pU5lQBJGgXy3HdF3nSbTcnICDC
+    wt41SzjG0scak4ye+uL3dt7bI+xDw7lFoV75LXsT/Oy27LAmMy8nc839icSIA9OBxl93Y9
+    eZBhWk3u+K9uy6qAm47TSxZ4Ua0Hs4vF+V2tkST7qvuPU5F3gR7wSyh5lOt+h9iSOFRCfM
+    fD9POS71bSAa/zv1PyytViTMWcZ9TTLSNiASz8Mt6G9VTSSA7PJSK+7Vk030V4zWIoJJdN
+    MzSMiTEz7Wwz4zxktTFcann/phV0FrKJSjxLwsmEw5uhVJb0RAGnhuW+1F24IG2fn3VMdz
+    WU2yRsdP6Vy3eHUAoesnBIgFJKDV49I25MYgyqunKxM2O+zjkbD9+9dGdRYBcETxas+uvN
+    9ue29JHxe6gahu1ELqTU8ONxifHG3gIh4aHMutnfgLqm2dCMDWQwtSRAHGTrnfeyiioBhd
+    KO8uBfYwa7X3cbaFwTiMZP6Uh1VuuUlFS5zt/p4fHcJbUEc4OOvlSC7mZZFA
+X-ME-Proxy: <xmx:WDwXa7bNCnKMRoC9td_gBtKgxuXbZPRA-HcyNO0gv9fJegeRWFvBhA>
+    <xmx:WDwXawU8Izg4nPmUXgQRe7Wva3jFIn7Z0WMMwdJaGtKv40_xa3Yf2Q>
+    <xmx:WDwXa7Gr9p74hn0YnDC479kZd1j2U4epPxSR8aTfl1BblihT6Zhq2A>
+    <xmx:WDwXayYrXqsP5GUOMDcOeQG0sztAjZ8GphfW0XcBTDXPUWspJNsl2A>
+    <xmx:WDwXayHPjlqCHmIsWb1KQ5jasC1kYZCTfbsB3bfGjsVeDNWR4b7UF_oW>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 18:08:07 -0500 (EST)
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: David Hildenbrand <david@kernel.org>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Chris Mason <mason@kernel.org>,
+	Gregory Price <gourry@gourry.net>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	stable@vger.kernel.org
+Subject: [PATCH] mm/shmem: skip fault-around during hole punch
+Date: Mon,  7 Dec 2026 15:08:03 -0800
+Message-ID: <20261207230805.3005925-1-kas@kernel.org>
+X-Mailer: git-send-email 2.54.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: DEDC7C001D
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796684591-644056
-X-HE-Meta: U2FsdGVkX19lln9lwbW3JbcdRJz0XkNLgiR/6qCX0hclYFI0MDz9cYcxoeaQ3BZGMu5juZZzAV+xrb5PmW2K3OjQbcXtXfCqNEsshX75XaRCfkrsQ2P0qJZkLvlqYgtiNyvek10/4Om6DvbFrXsFzyGUC1QdPGF+LXARAwqnVGnqLb1Y7osl/uaAlJABn4VvY9EtsPAOnYkreLOXXfY1EtGIVEwj/NbAa6RU91EXFRkMqKXLjzbpRaLerq5074O5b4QBumQgxNg3GlTVddpbWiUhOUBbR+VYDbWGuGO/USZziFJdWW7h8uiOyaN6TxYjMHRoidKncSGvgwsfhXR/Z0RFMaNlbUlS0ZWRsXowGRDNYv4koxmV7E/w0kufXgRq0KtkM1Pk9Ho4hvOiB07Dc2LCHM3zB1OlqQFy9LvnHEf3g6nIKYI3keLvXRcLBFXj4BJT25ypWeuHvyA0ZHKP4pOzqcsDEpuB8HFUKBZIp1I7trqi5P0ThL1EnHhqhmw61qiwh85xYgnZukZv4QUfL3GjsgW4xxpJuarThZHhKBX+3Qd5N96oE6s3/bIoUrVDNmfsgZAhj3IyDQFUT2+vBXKSncR2yvWzdhg7w9kJ3ZqzN5dXPok47ttkCfNttzf5HLIr5wmNUT6Ayr5g9eER8ohB/MN041FGuF2BH6y3nF/kwDcQQ6jEVByrCUZ19lRg3Gg53gcxikFF4EbvAVzCag/aKrwMcD263FjjmDBJq7LWjI6v4vJWuhiiXIh7AcDKrC0P/47PivqSSVMhKXmNh9Hq7suKdQaxIWDg493kmHQaKjOJTKZ3bVXV5MKtXFvA4gGyon7bacxS5CZohlSq8ZgeAguXuWOc0VCAjRgFbDgAFFNAHPqx/QPARXPEH4w2Fz1lEWyK3bY9QEWKSmrmK8N9TqxTWfqydyrKFLGeaGhYSEmLuoCgyD6o1GvR+JPcuau1xC3zl1ztN+FN9wd
- d5GTnO50
- LZkvuAGAaJryRtW1Glz169FdSslN9eC0R0TAjJP9gtID12LJgSm3ndL7aidQk/89MyIyiJPiAnPtW2hItVtzT4oMfv3KY7DjhdkNPpFjYlxPi+CAv/S7jwRFxkjKYsBXXlql2gO12sxMkg5UKfh8fQf5bsJhmwwwCuHV3MGKJukKtvqJgqGFwhbaN08oJWU//EwreDF/2rhyRdlxdz185LB14aEWenYIs5tqH+373Pm9wS5TxeTl7+NBLTTwJP5d9glL+p1p/ZuvD5ZE9OQUCDSEX+6U9UOtn5hpD+8EFfEhNLfVgdX2UtasUHDVXr1MKVVk/Hszb00c64hFEK6WeFwzt7D5gMedza1Gx55BqzXB2xrTBdWp2YYE4Bwz0/bYK5TOnQdJITzuqxt/7y9QL6Kdstwyo866KJ8uEoSeJ8BLUoIbMYaMTePhujYw6NA3v/bhEP3PNbi6kydoy/+Dwc/yNpTpIexaRr+cjXoSGtxo1UzuD3d52uMrVLhACvj4R/Nces0zPdC5QPmkd3cDZpA6GWP/mCOURpqJjoWoxfzXMCUggXNmQXGW0c944aCprogo2ggxHZKcb1l0bX7tRfzAyueEYwkCIu3zhqfRUcnDg+PoY6ASR+iqbYMczPHcbv2cpW6iVTwTZotbJEa3cxEcTT6yQ96NMGvklul0DjSWISJwzd0bXiYjpZYPEQeTCw/NhCwPakPhUz0hrzs2XYmloQ7ww01bnEqJM37mYIWS2Gre3orUGUMdA5+Yj3Em3kjHqwKYQ8CCS6L5sv+KMVsA8dureLxWVcdQnA27fxlyYdQGkTr7vUCoTqVFfWKaL0aPQ
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 3x1aort3y9d6p641i7us7wawnmbf6zpp
+X-Rspamd-Queue-Id: 104A8120007
+X-HE-Tag: 1796684892-461843
+X-HE-Meta: U2FsdGVkX1/LvVIjBB/YgEDSglAFj6R257lyHJw093etxpMOhGJ7WrgQNP+bZH5uHcVHX0bsTpZgq0lfEYAXfop1q/ExvSdwM4BGqa2xccC4TJghLNWcSHf79GKYNiekRZJhhPOt2jSDp8l85irLwoGCYc/ubAmO8E0VSUTtaZgIgFGnouXcfZqM40oDwf9W59DNpzCNZzPHMOAGNQg/QbvE0vI8VRb+Sq8NXZeesVVrHfxK030ryTz1sddr3dFwDO37gJ8Hg3KhEvjkKQwt6BvE/GftNg1M1fc64oenVVcWXT44uN1isijxryq59ObxKU64gDDuiCNzPmW8SUovPA8LCTgEi4FX+g2zbZi7fTVeos7aC1/XIc9oF0mGr9GeYmWu5wbq3m7WIW34fIXpJv2a04OJpD8tbJ8+ezQ48FMVpemB7quYWhxaTTIDdYB25/JkTiyCEZeXmxPLDIyjPCzZm+fQZxn4Xop4goAmiRrXl5WNC4OmZKX+W6fvO0s+EoOLguH717cv+V7dax+zRJCnkJJHVFDXuGDCgTZtU13AN87r0PR0R4XA4I55nqtKz6/hq0pnGpv320WmnygsGTo3IIhbbH2pf87j0B9xevzmzaxE+oFEi3ClVKSfJpcXblXJPmEmzD8PtaI16wnW3kQAHUe/1zTwWDKAMFEsBrorRrLPw8VrOEiHB8rxLjnMSiRVfv5xyjMLhxQXOemMzZ2rJPWQhoazbaLsIJ5055mcQOXmR7XQs/m/RC34lRLVA/cDCASxWqtNBRub0JhKURKi3W6TM2WGjXcYXag1qiDv6eNdCCSF57yop5xRqbBOagURxAUC2hrellcqhcAdTqtB904iAxj5fD7Gi+tqkHcF88dvbdSRfFjBegs4h8wkjOclGIPNhXPd2U5Ggt3mICODUD4L9H+1neRNETg4PDT+t5KtQd+HQuRt4ckX1adSxKy9EpMgcHDUG9OvD4f
+ 9hDduDwF
+ SInAEPEu9WnwneV3jnsamEgSvh+btXw+b2xWdEqPK6Kq/QL87FYWLFkhZblE4JfD6zC3UzChLF2DP/4T9o3y6gTzRB98wYjZuZAVdTe7/2ZfY2dLw8O2fmN6uoU208TALBzag5PXLxIjZ33Gu6R9aqih4DFZ5E9e//3Oz8P4bkC0+NsBP2gQXPYbFT+DE256cZrAwHZ8EEtcFjSQy4b12p9wYSzGMF6H3IWXBlTZHq/fIYZl+2IoE22R0jbH5srodfNCpbsZSwUZQgBXf29MvSKX11zorjefbD+T7kvdMLHmf//WBPiTnmn4j4j6eWlKVPEs3v6VynMqjsiygjdnuDr5+ut2iZzYo8YTjEc7YyDQN3rrToNcq5baUI+AkZmx/V0msRaDmNYO+gksgofHlNSLiL2N6o6c/q1ZZh5rjK8LUdbWDrvhuJMj7paMBuL0diaRezpCpOpGhrX+BGUJIcLQU3prMdcpbU3ca4fzeRVFHuR6JG0Phy08tgCWtpkOkzedixO/a04IE1OoQHBHQ2zGihdD/+/BdKmgrSctwO3v+U4WhH6m3egqIhXpTocMfdjNAYyTUMghIHAWPVR9hqPDEnSBZDTAp9TkOXcKsiA+m7Ns=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,131 +126,164 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] selftests/exec: missing linux/mman.h include for
-  MADV_POPULATE_READ
-- [Low] selftests/exec: unconditional 1 GiB mmap() assert fails on
-  32-bit VA splits
-- [Low] selftests/exec: shared-TLS concurrent libc calls in
-  exec_unshares_sighand()
-- [Low] selftests/exec: passing sched_getcpu() directly to CPU_SET()
-  macro
---
+While punching a shmem/tmpfs hole, page faults in the range wait in
+shmem_fault() for the hole punch to finish. Read faults try fault-around
+first, though: filemap_map_pages() maps the faulting page and the pages
+around it while they are still in the page cache, and shmem_fault() is
+never called.
 
-commit 666740019012be852d02a6f0cd4fbe6938a98066
-Author: Christian Brauner <brauner@kernel.org>
+A reader that keeps faulting ahead of the hole punch remaps the pages
+before shmem_undo_range() gets to them. The hole punch must then walk the
+file's VMAs to unmap each of these pages, while holding i_rwsem.
 
-selftests/exec: test exec with a shared signal table
+Consequently, any user that can read the file can make a hole punch, and
+writers of the file, stall. Many mappings of the file make each walk
+slow: with 20000 of them and such a reader, punching a 64 MiB hole takes
+16 seconds instead of 10 milliseconds.
 
-This commit adds the unshare-sighand selftest under
-tools/testing/selftests/exec/ to verify that exec gives a task created
-with CLONE_SIGHAND (and without CLONE_THREAD) a private signal handler
-table before resetting dispositions or waking a vfork() parent.
+Give shmem its own ->map_pages() that leaves the fault to shmem_fault()
+when the fault-around range overlaps the hole being punched. shmem_fault()
+then waits if the faulting page is in the hole, and maps only that page
+otherwise.
 
-> diff --git a/tools/testing/selftests/exec/unshare-sighand.c b/tools/testi=
-ng/selftests/exec/unshare-sighand.c
-> new file mode 100644
-> index 0000000000000..425b46d4d5c9c
-> --- /dev/null
-> +++ b/tools/testing/selftests/exec/unshare-sighand.c
-> @@ -0,0 +1,236 @@
+Like the check in shmem_fault(), the new one can race with a hole punch
+that is just starting. That is fine: racing faults only need to be rare.
 
-[ ... ]
+Fixes: f00cdc6df7d7 ("shmem: fix faulting into a hole while it's punched")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+---
+On top of mm/core.git shmem-7.5.misc: it needs the helpers from commit
+72b51473e18a ("mm/shmem: reject userfaultfd fills during hole punch").
 
-> +static int sharer(void *arg)
-> +{
-> +	/* The parent only gets to see this if the table really is shared. */
-> +	if (!set_disposition(SHARER_SIGNAL, handler))
-> +		execl("/proc/self/exe", "unshare-sighand", EXECED_ARG,
-> +		      (char *)NULL);
-> +	_exit(EXIT_NO_EXEC);
-> +}
-> +
-> +TEST(exec_unshares_sighand)
-> +{
-> +	char *stack;
-> +	int status;
-> +	pid_t pid;
-> +
-> +	ASSERT_EQ(setup_dispositions(), 0);
-> +
-> +	stack =3D mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE,
-> +		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
-> +	ASSERT_NE(stack, MAP_FAILED);
-> +
-> +	pid =3D clone(sharer, stack + STACK_SIZE,
-> +		    CLONE_VM | CLONE_SIGHAND | SIGCHLD, NULL);
-> +	ASSERT_GT(pid, 0);
-> +	ASSERT_EQ(waitpid(pid, &status, 0), pid);
+Discussion: https://lore.kernel.org/r/axcgU_-Fxl0pmi6y@shutemov.name
 
-[Severity: Low]
-Can parent and child race on shared TLS here when making concurrent libc
-calls?
+ mm/shmem.c | 54 ++++++++++++++++++++++++++++++++++--------------------
+ 1 file changed, 34 insertions(+), 20 deletions(-)
 
-clone() passes CLONE_VM without CLONE_VFORK or CLONE_SETTLS, so both
-tasks run concurrently with the same TLS pointer (THREAD_SELF and errno).
-Because this is the first test in the forked harness process, neither
-waitpid() nor execl() has been resolved yet, and the Makefile links
-dynamically with -lpthread without -Wl,-z,now.  Under lazy PLT binding,
-both tasks can enter the dynamic linker at the same time with the same
-THREAD_SELF, defeating recursive mutex checks (such as dl_load_lock on
-older glibc) and crashing or hanging the test.
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 72f5dd2986a3..5717e0c2180a 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -2983,13 +2983,28 @@ static int synchronous_wake_function(wait_queue_entry_t *wait,
+ 	return ret;
+ }
+ 
+-static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
++static bool __shmem_faults_blocked(struct inode *inode, pgoff_t start,
++				   pgoff_t end)
+ {
+ 	struct shmem_falloc *falloc = inode->i_private;
+ 
+ 	lockdep_assert_held(&inode->i_lock);
+ 	return falloc && falloc->waitq &&
+-	       pgoff >= falloc->start && pgoff < falloc->next;
++	       end >= falloc->start && start < falloc->next;
++}
++
++static bool shmem_faults_blocked(struct inode *inode, pgoff_t start,
++				 pgoff_t end)
++{
++	bool blocked;
++
++	if (likely(!READ_ONCE(inode->i_private)))
++		return false;
++
++	spin_lock(&inode->i_lock);
++	blocked = __shmem_faults_blocked(inode, start, end);
++	spin_unlock(&inode->i_lock);
++	return blocked;
+ }
+ 
+ /*
+@@ -3017,7 +3032,7 @@ static vm_fault_t shmem_falloc_wait(struct vm_fault *vmf, struct inode *inode)
+ 
+ 	spin_lock(&inode->i_lock);
+ 	shmem_falloc = inode->i_private;
+-	if (__shmem_faults_blocked(inode, vmf->pgoff)) {
++	if (__shmem_faults_blocked(inode, vmf->pgoff, vmf->pgoff)) {
+ 		wait_queue_head_t *shmem_falloc_waitq;
+ 		DEFINE_WAIT_FUNC(shmem_fault_wait, synchronous_wake_function);
+ 
+@@ -3077,6 +3092,18 @@ static vm_fault_t shmem_fault(struct vm_fault *vmf)
+ 	return ret;
+ }
+ 
++static vm_fault_t shmem_map_pages(struct vm_fault *vmf, pgoff_t start_pgoff,
++				  pgoff_t end_pgoff)
++{
++	struct inode *inode = file_inode(vmf->vma->vm_file);
++
++	/* Leave the hole being punched to shmem_fault(), which waits */
++	if (shmem_faults_blocked(inode, start_pgoff, end_pgoff))
++		return 0;
++
++	return filemap_map_pages(vmf, start_pgoff, end_pgoff);
++}
++
+ unsigned long shmem_get_unmapped_area(struct file *file,
+ 				      unsigned long uaddr, unsigned long len,
+ 				      unsigned long pgoff, unsigned long flags)
+@@ -3508,19 +3535,6 @@ static struct folio *shmem_mfill_folio_alloc(struct vm_area_struct *vma,
+ 	return folio;
+ }
+ 
+-static bool shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
+-{
+-	bool blocked;
+-
+-	if (likely(!READ_ONCE(inode->i_private)))
+-		return false;
+-
+-	spin_lock(&inode->i_lock);
+-	blocked = __shmem_faults_blocked(inode, pgoff);
+-	spin_unlock(&inode->i_lock);
+-	return blocked;
+-}
+-
+ static int shmem_mfill_filemap_add(struct folio *folio,
+ 				   struct vm_area_struct *vma,
+ 				   unsigned long addr)
+@@ -3531,7 +3545,7 @@ static int shmem_mfill_filemap_add(struct folio *folio,
+ 	gfp_t gfp = mapping_gfp_mask(mapping);
+ 	int err;
+ 
+-	if (shmem_faults_blocked(inode, pgoff))
++	if (shmem_faults_blocked(inode, pgoff, pgoff))
+ 		return -EAGAIN;
+ 
+ 	__folio_set_locked(folio);
+@@ -3573,7 +3587,7 @@ static struct folio *shmem_get_folio_noalloc(struct inode *inode, pgoff_t pgoff)
+ 	struct folio *folio;
+ 	int err;
+ 
+-	if (shmem_faults_blocked(inode, pgoff))
++	if (shmem_faults_blocked(inode, pgoff, pgoff))
+ 		return ERR_PTR(-EAGAIN);
+ 
+ 	err = shmem_get_folio(inode, pgoff, 0, &folio, SGP_NOALLOC);
+@@ -5656,7 +5670,7 @@ static const struct super_operations shmem_ops = {
+ 
+ static const struct vm_operations_struct shmem_vm_ops = {
+ 	.fault		= shmem_fault,
+-	.map_pages	= filemap_map_pages,
++	.map_pages	= shmem_map_pages,
+ #ifdef CONFIG_NUMA
+ 	.set_policy     = shmem_set_policy,
+ 	.get_policy     = shmem_get_policy,
+@@ -5668,7 +5682,7 @@ static const struct vm_operations_struct shmem_vm_ops = {
+ 
+ static const struct vm_operations_struct shmem_anon_vm_ops = {
+ 	.fault		= shmem_fault,
+-	.map_pages	= filemap_map_pages,
++	.map_pages	= shmem_map_pages,
+ #ifdef CONFIG_NUMA
+ 	.set_policy     = shmem_set_policy,
+ 	.get_policy     = shmem_get_policy,
 
-Using raw syscalls in sharer() would avoid concurrent libc calls over
-shared TLS.
+base-commit: ec05e6db931d4aee714ef0fc23b8a42543df648c
+-- 
+2.54.0
 
-[ ... ]
-
-> +	/* One page table entry per page, all of them the zero page. */
-> +	writer.map =3D mmap(NULL, WRITER_SIZE, PROT_READ,
-> +			  MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-> +	ASSERT_NE(writer.map, MAP_FAILED);
-
-[Severity: Low]
-Will this unconditional 1 GiB mmap() assert fail on 32-bit kernels with
-CONFIG_VMSPLIT_1G?
-
-WRITER_SIZE is hardcoded to 1UL << 30, which cannot fit in a 1 GiB user
-virtual address space alongside the binary, libraries, and stack.  Since
-the mmap_writer thread is only a best-effort helper to widen the race
-window, falling back to a smaller mapping or skipping the writer thread
-on MAP_FAILED would avoid spurious test failures.
-
-> +	madvise(writer.map, WRITER_SIZE, MADV_NOHUGEPAGE);
-> +	madvise(writer.map, WRITER_SIZE, MADV_POPULATE_READ);
-
-[Severity: Medium]
-Will this fail to compile on older C libraries without linux/mman.h?
-
-This file only includes sys/mman.h, which does not define
-MADV_POPULATE_READ on glibc < 2.35 or musl < 1.2.3.  The exec selftest
-Makefile already passes $(KHDR_INCLUDES) in CFLAGS, so including
-linux/mman.h makes the UAPI definition available.
-
-[ ... ]
-
-> +	CPU_ZERO(&cpu);
-> +	CPU_SET(sched_getcpu(), &cpu);
-> +	if (!sched_setaffinity(0, sizeof(cpu), &cpu))
-> +		sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param);
-
-[Severity: Low]
-Can passing sched_getcpu() directly into CPU_SET() misbehave when the
-macro evaluates its argument more than once?
-
-Per CPU_SET(3), CPU_SET() may evaluate its cpu argument multiple times;
-musl libc evaluates it three times (for the bounds check, word index,
-and bit shift).  Because the thread is not yet pinned here, migrating
-between evaluations can set the wrong CPU bit or, on systems with more
-than 1024 CPUs, write past cpu on the stack.
-
-Storing the result of sched_getcpu() in a local variable and checking
-that it is in [0, CPU_SETSIZE) before calling CPU_SET() avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D9
 
