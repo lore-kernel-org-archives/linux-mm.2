@@ -1,102 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EAA85606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2FB8606A326
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 14:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S74wRkrr
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LpuJYkCj
 Received: by kanga.kvack.org (Postfix)
-	id DE2F86B05B1; Mon,  7 Dec 2026 09:39:50 -0500 (EST)
+	id 13ACD6B00EF; Mon,  7 Dec 2026 09:40:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DB9D06B05B2; Mon,  7 Dec 2026 09:39:50 -0500 (EST)
+	id 112036B05B5; Mon,  7 Dec 2026 09:40:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CF70F6B05B8; Mon,  7 Dec 2026 09:39:50 -0500 (EST)
+	id 04FAD6B05B8; Mon,  7 Dec 2026 09:40:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id A9EC76B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:39:50 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3BB9BC0292
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:39:50 +0000 (UTC)
-X-FDA: 85517446140.18.F4F9CC7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 91C4A140006
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:39:48 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S74wRkrr;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D4B1D6B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 09:40:45 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 726C240A3B
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:40:45 +0000 (UTC)
+X-FDA: 85517448450.23.0A49F71
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by imf28.hostedemail.com (Postfix) with ESMTP id A44D9C0019
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 14:40:43 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=LpuJYkCj;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf28.hostedemail.com: domain of 3asUWawsKCK8hjhTTcSgPcQVddVaT.RdbaXcjm-bbZkPRZ.dgV@flex--suseendranb.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=3asUWawsKCK8hjhTTcSgPcQVddVaT.RdbaXcjm-bbZkPRZ.dgV@flex--suseendranb.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796654388;
-	b=26AoXMwPJqWxiCCtVYsJ7wwV129dxj/LKltUQ6mNQN1NoAEUHykUftSlyPv/vKvTMBGCiW
-	7LPtP/o6dUR3V0PMdYq0St0PiXQeLsp7/cgq5RmULt5Y56Xk7ZIcLPefg/Td7xTbctPZHm
-	rUOK+s3UYhR8Nb2OfJEsQItR7SDipd8=
+	t=1796654443;
+	b=N8RwJPQFdnpvjMROi4YNAxXLhtWcCaY1Lke5QkMD4pDpaeI7z5qVZAgvknnJyvT99NF2bZ
+	RYsE7kxA81IwCO/sRigPC5Wsei0F7kANkkDS+Cgdl1Nh+QYXdI7uaQJSHRtFt5RPgYdUsD
+	0ZhYKNJWpcfjy26ocao6Qf6vYje93Ts=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796654388;
+	s=arc-20220608; t=1796654443;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2kEewkLQ8eLmj07Lx6rRB+94AeV7gEhZBJoMs5O5YdI=;
-	b=wm+S8aqHp0U13IrbgmezYmmK46lN1xzWHgy3pejSLc77i9V159Z0K4upN1FD52i+3k6O8G
-	hEvvAI3zPweAnQUYtp018NMsjeaxOmxf5jrdbv4oBGCnsOeJMlgMB0kFY6hRgQGlsptabT
-	diLeCCxUCZeGH8ji6pUC5WV6BLZDV/c=
+	bh=u3Lg0Ji222gI+CkxwZR0QVnErUOybpJGYqj4C9Y2Cns=;
+	b=eTI8dFHBIfSUMfbLTZgdP34Hg2l8srB3ZXe5NTAfUqnzlRDDgXDtKxG/Mr1pGL13lGbXfW
+	oTTv33xv0L/pEiSW3kV+dTUm5UrHrSmxYFCHrid4m7tE8PihDKbC+ETNEFF2ZwDN54wbFr
+	77eYd5fDFzlWbGxjA0qUteyKhEVNJrg=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S74wRkrr;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0A31E621BA;
-	Mon,  7 Dec 2026 14:39:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D151F00A11;
-	Mon,  7 Dec 2026 14:39:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654387;
-	bh=2kEewkLQ8eLmj07Lx6rRB+94AeV7gEhZBJoMs5O5YdI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S74wRkrru+Ty3lnII2KxMbva/D6VGvWQhp5sdLRw3XiTHqhNoagIIWrcwXqNkg4UL
-	 ai2nE0RfwVkJ+1ev/fmy1OXQHS/Q3ZrqFgJNPFN7pWqhgEmCu40EiyoFTBOETBPuMz
-	 3ZlhsOC5P1oIpYuhNeMzcaM5KqjchMTNjw6f1kqhSrop1doe7U1cAjr4dxKpPcX+Q8
-	 8KLZjdUr4OZgxJa3ZYX/G6RTWIJNxoJGIK81+3hfvwt3qcDRJ/JpVlQRXr5UCEL17q
-	 vcicFGhP6UyNe5Fh0h/RGYFtj/2quVnVi/IhZElj6HXw5+CaFQ22XRG4yA+n/RJ84y
-	 1fPBXVVBhac3w==
-Date: Mon, 7 Dec 2026 14:39:45 +0000
-From: Harry Yoo <harry@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, linux-mm@kvack.org, tj@kernel.org, 
-	mkoutny@suse.com
-Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
- when MGLRU is turned off
-Message-ID: <axa7lGfnhydarCcg@thinkstation>
-References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
- <sashiko-outbox-253315@kernel.org>
+	imf28.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=LpuJYkCj;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf28.hostedemail.com: domain of 3asUWawsKCK8hjhTTcSgPcQVddVaT.RdbaXcjm-bbZkPRZ.dgV@flex--suseendranb.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=3asUWawsKCK8hjhTTcSgPcQVddVaT.RdbaXcjm-bbZkPRZ.dgV@flex--suseendranb.bounces.google.com
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce131c6d29dso2266780a12.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 06:40:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796654442; x=1797259242; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u3Lg0Ji222gI+CkxwZR0QVnErUOybpJGYqj4C9Y2Cns=;
+        b=LpuJYkCjhdhTBcizWR8hxYMWZxqfpLklJ8sJdxarxvlyCgNcFYLfzvr5lcJGTjpGdg
+         DdSMam21oI9zDpBsRKWiRW1b9IfCzg0n6c8Kgw9NetaN7sEbRef6/RGL2Jcfilk7RXw5
+         zomNlynyefULG1jpQc+akHSpi4oJDL41gE7+0UcqQ9VoiM6tCgueZakHK3WkuTH8HtaB
+         SWJ9JwaLpncTJAlvxKzjJLJ59DsgQ+lkdqTIxeXI83Vl8GbHZbVrBPqrn2vLmSvBeAVn
+         EBqT6CHsyjQSWldnODmD2TbEJgF5vtyoptrUH3Whag2fp+G8L5GcwWt+wOWANUO+XJIt
+         jIxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796654442; x=1797259242;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u3Lg0Ji222gI+CkxwZR0QVnErUOybpJGYqj4C9Y2Cns=;
+        b=dZD5i+UGRVw5KfgLV4AhdKQuhVCPc1dIgBNIktKcVjYFdKhE5pfvbs7eW69JoLmj3J
+         Vb1xSAxUZN7YKnHiKWRFfG0CxrbsGyVbTYvVxNmr/ndqpNts7z4hZEXZn/t+bgbpSL8q
+         rlK7QWtBJtpeaqpoZYDVBQLF1c7fEu9/lMgZAfPcsAv5zRyQTucZjrxM+VkeK2f8b9IV
+         oVGjywkkYp5lWq8zPx2ymv3Ctrxv9lAjnWWq2TbI/LyIkAowFNhlC1fJEHgLdMATKN/s
+         zkGlbiDzwJ5xzzz2NagwKRcdkqTwnYKuXx3XWcxGKUCdG5QuMWHiLCiYry7Bhr15YWcv
+         MWSw==
+X-Forwarded-Encrypted: i=1; AL+hErFvOdgl8im8kUm3maIOlibTmZzXfP4u1vTlHNjRjlku5mkKM7tyKWLVB7InQ8Zr/FflIGXAh30ZaQ==@kvack.org
+X-Gm-Message-State: APuU4Z8BORm6WumF4WCHgIVsTj7lahXv1xUvHHxh8In2//Rd94G36TME
+	3OJzmllUseAG3iO54i7PEmU9ua5L0U/o0r/HR0QlxCILICiSoCyQRDV+u7zO6t2E2x5009OhkWe
+	gwAzhlzVHyvl44nT6bDzelL/P+g==
+X-Received: from pgcjt10-n2.prod.google.com ([2002:a05:6a02:8b0a:20b0:cd8:baff:81d8])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:9684:b0:417:df56:5b7c with SMTP id adf61e73a8af0-417df565c68mr3864505637.16.1796654442213;
+ Mon, 07 Dec 2026 06:40:42 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:40:35 +0000
+In-Reply-To: <axMgXKkaFfD7OKoG@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-253315@kernel.org>
-X-Stat-Signature: xwsegb5rm9m8jozo7ybxacc5rbqxok7x
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <20261202001946.1226273-2-suseendranb@google.com> <axMgXKkaFfD7OKoG@chrisdown.name>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261207144037.2079479-1-suseendranb@google.com>
+Subject: Re: [RFC PATCH 01/11] mm/cma: clamp multi-range search to 4G and
+ honor memblock flags
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Andy Lutomirski <luto@kernel.org>, 
+	Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Changyuan Lyu <changyuanl@google.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Dave Jiang <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>, 
+	Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>, 
+	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	nvdimm@lists.linux.dev, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Queue-Id: A44D9C0019
+X-Stat-Signature: 4hcnpy1jziwka1ucoyuu4yj38n7exrpg
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 91C4A140006
-X-HE-Tag: 1796654388-81631
-X-HE-Meta: U2FsdGVkX1+fMwzzRNlCyNu5ppQ5t547WNp+myTtFTW/1he/6VtiVtQ2bLDCpR8AyFujJFdhYYyx2dbBmylEKQF8IS3mOuFCRFv30prOpLQ4SyryR7/7wgJlx3sOWOVV5MU5k5EgcDvV/QcG1WOWFfIXduaN7GTk53YsKCenOib8/XNRvPHhi5d4zvw9suUHKoDmPWqf7In61RHmbxRAuhs7yMlOu5CX8LzKeX2p9OjqB+q8NzAmvMl62R0vU1DY6F3bHHnE8QU3VgYpM/LcBRyI9aYYqrqq8D1VnyYi7SIhslnwxLZW87gH3mAU+r/0Du667otYdwfIv/tVJLN3KZ234sUvAfLT9u2oqfjMCxBx68hNXdTT5bc9a9wvPsv/eEbCYotzPtxkB/Eow91E1hCzVaBRmIu8+tkvQ+MFvWzphcxahwaj1ovQAX4Qx/Id+g8jUA5A7pTiOWnGmx/AffWlnvkI/LP1hVLTE3Cib/BbdATWIfwU28k0tvpaOgkD8NU7KRP5TbeXRRbTXWy2o5CVbrjD07lUboLufdDVCd0fnbI2CaGvsgvVniSgq/c+T+P3O+HH8dmzuSinXVwennglEu0/UANDKQkv8vYaD1QZgmksSUEPvfeLLd381td32hq0qlopQpcqrrpDNGNMajLpb4R+mNRmN98IfM7zcY5CD9V1X1jisLUV6nZwlRGyuHnd4mY0ROEvsRcjItCiSeHStZJOiYimHMPZQ9ZS6U7PDW95OxeWlh8e1Mlf2NgaI8YiM1OJRtAytVrlws5+la9Nht1xJuS6RM0sls6f9vZbhFPJzbQJW13Df1NU1UTGWgLN18RHuo1862oUQy1gqjnnxa0klOfwvXGg+K9I0kAQyuBZKwLiM+SEajHFEFCJIvjzxptX2AkJITl8mVPeulOF44xVBqnc71o3jWQ0eU69cEky9+5OuRXGVMVPgtKCHLhzFfegI78zJ6vZG9V
- S/UfgkEH
- h2N3wzzjy/0UQGzGOCF7tBeQPaoCQCMpWL9385sKxNHcQG2W0J/vPRZp9bRgrpOoCsl5gspNRN+YTGsa12GVYRx3wgYJRfEprMJolpGnPLyefdbPtQ56Gyfhork/4SvntI3uIg2DHHHmVbyFv/u40DtWG/PYBtQsdzloaIlj3JX5Jv7oimH38aSdPJC6DKsSHKR2cjqbtHrBIFzTTBlvIU6RK6CjiWvMZJ0a5POSMD7nQ0XDEG4bE9yHdVlZ6YCjbc1Ex76+OwjLRLxhqt6/u+nx+8XkrwHikNeWIbortM5ZFOCxsTd6PC3KD53Q5GGN0Fne9Ev8W3US8/ikkiK0DXcr0ts9vZqLB/8lgMj5POObvFmazqwtF1wAWn/nyVKGL3k+BPaP7FtuWWarYIPMqPenrw0iS/R7UJ3ZOzHESn9rieAefahJJdu5+8PRHB0g0ydJOgVmWjWhqlqp520+NmjWkqC3HnD//nZQYef6vgLpy8BqvsxyKnQWrqQ/ezhpnXYZSkGZETI598//RvaogxkGgJpIJDWcYF/ugxuVe7NfYasoBrx0Z6sBIF2HvuVoWNnWQexqg00cxfV1sHTSrx7TlDQg38FqJiyFzXa0erqKLDP7iPcHzHK3G6F80v4DxlBRo
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796654443-34396
+X-HE-Meta: U2FsdGVkX1/WfIseOv8KDr/IFyLP+mvkoYHAkJv4OSCg7IHN0KBw7qsoB9h/CBywfTOr151nq3Jt2xoi2xBK1gl3IuFA7F8IVbCEbew25ECpPu6NQj4GbT6gbatLyvFuYAT6ijKXCXFDA/czWW96Y92VWUFlIMHHnnGuADN/EIc2vz/Va6fGQGLoWouxG8o+F6+WpD64w+dX/ZHTVquIGEJnthFij91PzbovPShoT9EQg9ghtkWoZu5F7hpvvJ6Ik2DpC4402nTrGvmabS+TjymJCuUpOjZpzQSdccRD/LbuhPkp0GleKWLNeQOBqqs670y/prXo3ghdg/E8pLL6HJ/SnmrNEU6XqgqoAcskg6c0UuVbdbDGsAbY23GeLx9lNHrkkfTQHFeDQIc/JJVFhj5JALxmzum/6+WTVqWBw2tkHpQiXF6f85kbNf0HojYd6LRwl2Go17kUOKXlfX1ICJD43V3XwHH95bXTzOacblAqrB+IdgJpW40JefmPM6aMRmZCev9R7CRvTxrsxIpUIImruVN5EcU0Tvym0lKc7ghBy7tauNf/KV5h1g0Qk5vyZ8t9FKYo2sSHA+NgFrWmatNlBFdLba97ukz6OCcfOhkoVlCY+ZOM+WhmMo87yHyG+2UTQaQx4MWfwoxKH1JlMxzCRWsb3JqYn++AgZIRGSnYKrBlIdJpS8YsDJj0PGYFP4vAZ89FiKvPIHcDcdVp9J92sHBLRjivWzi99yDWrmBKSHu3B5ORn+BbBdm+b3yoqrTL5oRvd3iF1QZlji/pAPWMxQnsVFFK32Dj/tsQZi8oysCNIfV1pdzEIc2NY7TWAO3pVWO/nzTMg3CIfGTF15sg6y2MdofNl0WWbyHdRsobphOQcwEfLH5MN3nCHhcW886u6g94blFqPx5f4m7DRpIo7qGzNogIsytwe6IQXXTviBPxhw8n5wKmpQ+Nga14KaktEPZfY2ZlVdi9jmH
+ 1psuNWkv
+ ocj8fIbVJmH8E7pUcoTHsZGTs1ChY5TmdnbnQUdvqfj/M1WEdV604/Qrc9QVTrlzTwR4y4uEsPDXEe4i8F1nHXtOXW2sV/2q068PEQKV6iPsvgttGSZ+CRY8m0371maHtbl5VzpDYOC7lLoOw7vRf2iFrnfHBv5oeGlUg4+t0wCKQgrkCevV7a55hoviRHl0lFuyOYbMA+Je0YX2dx2qYPBikRfTpCkF8INMJ6XDZjAgqyrwn0kLgpplzk0s7UuCDclp+K1hw1agMepxRe0UV7/T3s6IWV5Mx3mCK7rNFYvjrmW/R9MxahOx1ZIlO8C5Tk1yjhHG01rK/YClhcIwma869wSGvbHXz16VCEXgGaCd3RtYxp9PG8OTADqbZpy93IyVmYfwWDEVX6cgGLqoMvFmYWqIJoeItiIjqtvzDz3XDSvZB/7QImorjUk6v/CkzBH09wEJoM3DUyb9rI1+hnG05cNoblImBt33c27arT8oiER+PdInVNf8exXisONmlQOTejVKN/aPeRZxd3OfGM1RZ3X9S/0VIV9q2jnqV7ohCVLeYBUDm5PVvJpiZe8Vjw6TgRBtP/7fwxY5YXtowkOcGFnAgUET9WrR8BIm5od389BvUVpBT6FaUF1ldPE+SQPNr+1DFQ/4sq/i9aL2fbGNDB+ca/kawiuGNcfgUAoJiQTf8c/1rrijQg+KHUSReexBTSboyKZbOYRjb1cJe6nb8xRdyfP2V0PggOoufhds6KpYyBFhq8lYdDCrQjAyURSXVcsR9t8TzOqJlqh7rxhgtg17XscbTCudLNWghsORVyHdtB/VJPl2FQAJP4SqgfCF/kFN4DtfTz43Nol0u9zU57ECsAUUIiLZHGi1cAlYD8fGUa9qGFaPtQtF1gA7MrwK+
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,78 +130,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 04:58:32AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm: lru_gen_reparent_size() skips offlined zones with stale
->   nr_pages
+Hi Chris,
 
-^ This one is already discussed with Qi
+Thanks for testing this, catching Mike's 4 GiB fix in mm-new, and
+carrying the pared-down flags fix in your series [1].
 
-> - [Medium] mm: missing zero check in __lru_gen_reparent_size() causes
->   redundant work
-> --
-> > @@ -4800,9 +4825,12 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
-> >  	child_lruvec = get_lruvec(memcg, nid);
-> >  	parent_lruvec = get_lruvec(parent, nid);
-> >  
-> > -	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
-> > -		for (type = 0; type < ANON_AND_FILE; type++)
-> > -			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
-> > +	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1) {
-> > +		for (type = 0; type < ANON_AND_FILE; type++) {
-> > +			__lru_gen_reparent_folios(child_lruvec, parent_lruvec, zid, type);
-> > +			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
-> > +		}
-> > +	}
-> 
-> [Severity: Medium]
-> Can for_each_managed_zone_pgdat() skip an offlined zone that still has
-> non-zero deltas in child_lrugen->nr_pages[]?
-> 
-> offline_pages() drops zone->managed_pages to zero via
-> adjust_managed_page_count() without serializing against cgroup_mutex or
-> lru_lock, so managed_zone(zone) can become false before reparenting runs:
-> 
-> CPU0                                  CPU1
-> walk_update_folio(F in zone Z)
->   folio gen: old_gen -> new_gen
-> child C marked CSS_DYING
-> reset_batch_size()
->   applies -nr/+nr to parent P
-> MGLRU disabled -> drain_evictable()
->   lru_gen_del_folio(F)
->     child[new_gen][Z] -= nr
->                                       offline_pages(zone Z)
->                                         adjust_managed_page_count()
->                                           zone->managed_pages = 0
-> mem_cgroup_css_offline(C)
->   lru_gen_reparent_size(C, P, nid)
->     for_each_managed_zone_pgdat()
->       skips zone Z                    <-- stale +nr/-nr left on C and P
-> mem_cgroup_css_free(C)
->   lru_gen_exit_memcg()                <-- VM_WARN_ON_ONCE()
-> 
-> lru_gen_reparent_memcg() shares the same for_each_managed_zone_pgdat()
-> filter when MGLRU stays enabled and offline_pages() migrates F out of Z.
-> Because lru_gen_exit_memcg() checks nr_pages[] across all MAX_NR_ZONES,
-> skipping Z leaves parent P's stats permanently skewed and still fires the
-> VM_WARN_ON_ONCE() on child teardown.
-> 
-> Iterating 0 .. MAX_NR_ZONES - 1 unconditionally (as reset_batch_size() and
-> lru_gen_exit_memcg() do), paired with an if (!nr_pages) continue guard in
-> __lru_gen_reparent_size(), would handle offlined zones without touching
-> unpopulated ones.
+I'll drop this from v1 of the extmem series.
 
-Uh, this is far more unlikely to hit in the real world IMHO :P
-But fair enough. Will adjust in v2.
+[1] https://lore.kernel.org/all/d111263f759cdf0ecbe91347784ee3f862f798bd.1796592593.git.chris@chrisdown.name/
 
-Planning to post v2 ASAP (realistically on Tue. or Wed. this week)
-
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org?part=1
-
--- 
-Cheers,
-Harry / Hyeonggon
+Thanks,
+Suseendran
 
