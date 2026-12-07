@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD50160A382B
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:40:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FC65606A336
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn515vUu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ap4iFETz
 Received: by kanga.kvack.org (Postfix)
-	id 98DF06B05B1; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
+	id E49266B05B2; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 93F676B05B2; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
+	id DF9E86B05B3; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 855BE6B05B3; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
+	id D3A296B05B4; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 57F7B6B05B1
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B51516B05B2
 	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:40:45 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E34721205C3
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:44 +0000 (UTC)
-X-FDA: 85516994808.28.DC192DE
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 492131C43A2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:45 +0000 (UTC)
+X-FDA: 85516994850.18.CE37350
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 371FD140002
+	by imf23.hostedemail.com (Postfix) with ESMTP id 922D714000B
 	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:43 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mn515vUu;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ap4iFETz;
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1796643643;
-	b=yp9qpSNFJMHTUUoEyzIBLkLzYTjfqcKMs0Og6WVSSDCS/r+OY/QnCjZu4w229X2rLJ2524
-	jCN58C5JNAV4avouirjF6HvWwA70DZUx0EpeUMw2pa7JPFRcxk+eKt2aCnfyD0b8wUtPWA
-	IS9to+MQfaVyGShWK6vWLVgdx4Yaj7A=
+	b=qmZ/SxX+2IkQSUbI4/0CHZPH57cR3u/MRT5Xub/fNbEYXZ12OYt6Af2VH+tGA47NxWAPPw
+	bYcKg7LKxL0cMQ2jPB2sNEm0/vr04+79MuAHvcIznWS83FV/hoE7CGMmt/crNDAVb2K3nM
+	pykDpz2OJFcbtV5wSKbGrU425c+Q61o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796643643;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZszRuq2ZvegQ0PnfOBxXob017xGPIZxw7sY7BXtYsJM=;
-	b=ryaryL24VTwx/W5PPUs4vQ+Tia1Rotbv7roGdeH5LHNlrQXVFHsMaxvdbyU0OxCjQ0Vj1s
-	ji3w4Rry0A05UKKLlbfFdphPtB+LkPIc4JKc4Il9TpgSVIWJ/b5rdW3oE2ZHnk4um8sAbC
-	zQwlrzHLXFBBSu0wdGH1CPKLECa/zmI=
+	bh=qKg6zcTzoUJ/5tF1RQbhr2LmaQQ+dnami0NOcdtNlOc=;
+	b=mbx76Kao+525HM/B3MG8tK5VGzKhuhARZuo+WbfHgTaG/sXCZU33FW+D0QCJQtHFMIQCRP
+	osmXD5V6B6BO6EuNaDKrfPmYtxfKmkt+KciYTAI9U8r/jrpTK/vfNF9Jw5Z8bvZKQqv62t
+	IGdq05B/298+D5rLVc7EubZ6IJ4Voh8=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mn515vUu;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ap4iFETz;
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A302B40EAF;
+	by sea.source.kernel.org (Postfix) with ESMTP id E001843D9E;
+	Mon,  7 Dec 2026 11:40:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D6A1F0093B;
 	Mon,  7 Dec 2026 11:40:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83171F00A1E;
-	Mon,  7 Dec 2026 11:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643641;
-	bh=ZszRuq2ZvegQ0PnfOBxXob017xGPIZxw7sY7BXtYsJM=;
+	s=k20260515; t=1796643642;
+	bh=qKg6zcTzoUJ/5tF1RQbhr2LmaQQ+dnami0NOcdtNlOc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mn515vUuiK2yelYf1OoKFc5XoZ5ozFyRL6cgkyHRRtGjCJ2lQs4KT3mFV10SQUSqu
-	 10wwIVbdkT50yd40yTogFpj6zsvf0JivLm6xeJJZLQ5pKwr0PMwd6tIjbmSEikNhvJ
-	 ZFEr8tP3kEX70NqUnIxR6GlFm1wQHSKmt4Gu6GYwJfINdrfv5hGeOlss0bWqgVxFlk
-	 cRqbuT/DSPk7N6jCaDokQkth2pGopWRcnkZzDtccpa8/0GBywEQ2jYyoGgtDnflnOt
-	 E4ABhvhtC8pKBDnVebEgnzOACIPZXUwTseHM7MmA5Exw6986ixpF2gJrbzdfZYwYSq
-	 zRM2UmDaIZSUw==
-Message-ID: <sashiko-outbox-253921@kernel.org>
+	b=ap4iFETzRph5LQ1MACfz1RZrEuGnGu0PTSLlg0ld62aenTHZTHanfozhWYVbLeJul
+	 jRPY4hd6ILyF23rl3YhGTEySbGyPBRuC9EWwG/4VHiWzWfOy7SBON/f7fKFQV5FxKT
+	 xxZ8uDT4Pnn+wy3ogjPsxOKI1VQdE3CKWOGp5++YXNtROLNO6VeYdR+dIRr4j6JbrC
+	 Y9L68vxLyPM/XengwZZm0sT/PHsFwf2/s5MBPbG06WJql5CnjVxHEYYlaLHcjkreBP
+	 a4lgigIPq5JYUMdmzDQ5kUM9HpFrQHfHLfXG7GBgiIAHN6EdvpzFNQJz6y6kj+WpzV
+	 r5jtBAFGWY03A==
+Message-ID: <sashiko-outbox-253922@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/8] sched/numa: Sample the accessed bits of pinned
- memory
+Subject: Re: [PATCH 2/8] sched/numa: Cover hugetlb mappings with
+ accessed-bit sampling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qiliang Yuan" <qiliang.yuan@linux.dev>, "Peter Zijlstra" <peterz@infradead.org>, "Ingo
  Molnar" <mingo@redhat.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
@@ -74,24 +74,24 @@ Cc: "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goo
  Segall" <bsegall@google.com>, "Valentin Schneider" <vschneid@redhat.com>, "Zi
  Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Kefeng
  Wang" <wangkefeng.wang@huawei.com>, linux-mm@kvack.org
-In-Reply-To: <20261206-feat-numab-series-v1-1-2af21ad24718@linux.dev>
+In-Reply-To: <20261206-feat-numab-series-v1-2-2af21ad24718@linux.dev>
 References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
- <20261206-feat-numab-series-v1-1-2af21ad24718@linux.dev>
+ <20261206-feat-numab-series-v1-2-2af21ad24718@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:40:40 +0000
-X-Rspamd-Server: rspam04
+Date: Mon, 07 Dec 2026 11:40:41 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 371FD140002
-X-Stat-Signature: xug56dzkzuxw914tsyzb67r4pnj6if7h
+X-Rspamd-Queue-Id: 922D714000B
+X-Rspamd-Server: rspam03
+X-Stat-Signature: t3xuc7br3soz1yczuxrspi695g43oy6a
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796643643-983899
-X-HE-Meta: U2FsdGVkX1/DmV/ZS2Lk5JRXxWrByAYAZ3jv+n29DHjennjeCzIpoZOsEQUeOF8Flz1KKEhECQr58WXVMdyPPC2ulDcC1kmvT4hsZO5LdRT9FVZLQ3/rflgvSFaHCKl9L/qxbcwdhVKfGCjlQdw4KeaADN1SRnxHRyvHO5nExmw9WZ4ttj9euFoqCi1Xv8gS+iabjC1kdr470GbNQpLzdODDCPTQ2FK2ujiWxhC/gCE6Gi2kfKWoWYJBpzslecttJjlr37zvivO1k90hj5QUQejM04tYdpxEY61NO9nTcbbbQRFap7pmjbMMts6RFwxbLOoN5UZA2ZRVbSyeCVxtlr8ZKVBX6bixn7AcLRhi/yI5U5kTcO37SLa+E7DQlaPU2lBwBRu6+sL4UklWEc+iFkePRNq/Bot99I52qjN8qzz7+/CWxfms0qsRJAFLYkXfzVzOnIsPFw0rfae9tj0OD6Z6jLzng7rgRpHVcJfJnhbsV9Q3rPVl7X5iulLA5cpAanpTCoYbi8ps+Pq1zoXSDSHM4oBr5GNcNwXSR4FPROTmy2Y2+iA/Vy1dPetWUbgD5VuuOdbNDuPgZJso5PIObp3tdCpgsKp0I3gw7cHBNyqrZycIGx/zjzvk/WjLjOGAKWetGXsWqCcDf4Q+Qi1WmAJPxR+Muqx/HDXxngP/ujKA5PoiUzd+f3hFgHbk57VFaJ+zsAkEz7Z9RfFjvE3nu3l+50+tpw4P9sxzaFBQBNLOkY117Z1FSdg2953B/wyo/C85vi8a0+PkwjaMOz81cb58HRFc1eQKt83vkrjSEBp5REnmgvcUcYH18cG3/nEjaTyDCXJZRJyGjYI9iJ1QR0m4xdFVRxksjR4k7lZ1wI2jMPyi8Xa1eizDP/VkOY+DsCrEmLQ8I7IQ31+V6t5I7TOuSUTdPxQbeOnpEfCOQEFocsUNz61mK8wGts5SrSjpOPwiB49LThJXajqjrWx
- NWKwjUUB
- tGpmu8IbgCITZXTO6w9cuC3EMkw5X6Ra1JN5icoi/ACjzOAafGmsCRz0Jwl0zsCNMz+SA/LnBpS2WKHr+z+kQu/3D/NfhYxaQ+I0b58FIYXWQY6J7LzfUp0BPS8fAMPCLwOGEV3wDdtVvGTUlEvh3U879x/34J9qXBrSehG9781UecuYcELhB5WlPzlSIMKxihkhS11PcHoDTOKIBXAVJ0fFgzrs1tc1pDTMem0peYZhvoiVr9skw5l7oG6nw1lRo/9lNQUuhOjTp9UA+UNA6P+0uIzUoXLOEuPU04OMq0ETIALu8dLVoTBIo3SnNpRdrPk6SxE03fpKXyvgp4EV0+Y0bM5zcr2SMd1w7Ahe6nhiiB9yu5EQo6opnGoqPaT9EtVc44QQY2vDTs7Ee8g1fs3xJmiAkzJoq9XipymOhFPiXhLOoMrEUnhaeilMEr+Bww0UUwXrN9LV+tqzyX2r8G2fnFraZxyq7yDcPCaBIavsl1YMs/CD/mYBt3vPO5FYynu66nc69i1qU0opJW5pBr3ADl1j0hQYAbcCJAhgd7+TqCAESV7jFOJGVvdbuO2l0SISuKFkMuMfTF17pbAeqXmifTTkCdorsvL1UGdlZ41uvScwSCnagl2Na4bPSiShj/csrUx8zjYsCjoMR3UWng9qpJBKI+l9OOKE0wqkdhTEvkoMoIW1ejeKLh1S8+cQ01himzXvKPDcBQdg19b1hHAunSJy4XL80KF/7AQcPCYFVY7D8iuvhQdi41aXAx1M7LT5irrVv1O3lh38XMQ1PZlWwrX2P4oP4ynxf
+X-HE-Tag: 1796643643-459291
+X-HE-Meta: U2FsdGVkX19qU3XkZgOVvxYqW8F5KhAc/Oc0zoyWuTIIwQl0BwSbz1GU9MTDpzwtRelp8GNiXQi7r+En2ULttV5TbDOfaCUTthqJ0/FYsmanv8+9ZiZPrKzIDIcCs+CN5eBdHhXlVdFuo5RwDKmVP7Tae7vn8vGK8VQs/j4Tw/L2XCRr7MxxC0HbIK/t3JdzKvnNpYBJFgGoxGMWgVeYSOvdmh+dj63TwY3W+0sUaEuqvOHDVyyEdt8UdjgKHSzKn2bA3RDDE3PldigmygyJrrtyvdGTsfS8phU2dremODhmvr8uTrsUHBJxXm/TEG8Mngn8PuYSuHVRmJ9Vu3e8sCsvGbExm/p0lNt7NGdE/y3Xqk1p+L8PL8cX9jhGxYCVcsq0Euq+pRpWF2pf0R+gDGYux6SYkW8l66CGTQKJdpV0CKug3fX7t1eYQczR2/RmjW4e7blcA6xn2EvXSemk2UJZbo2gc1Vw3dUyCkbkouNzRxxBBLKa7TNLySHuNUo+X5lisN1jNXt1FCn0ic+VLEGuJZKMvF845gWDIY0rV2aLwIYsPk/Lh1Yl5invHpJVtpdehTzzgZ4mXU0fdK3aPgVS9bcR22fsj74dh9Rdim7bc/v1M769XzVhg7qxS6X31I9Z6ijdEq8mbICD59Gh3bWBnUGNaHL1oCaBSN8Y/cVTLjYwf3kHQnyuusEfeixi+wiZbEY1MyBPcEdB/zE+6BTZrJi8ASyRo3IfepwscMI+tu/XmfqPKKrnrtM9s+/QqymPOuiR86Y4VWWN2XqvKpehbNHxY746197ZdpWhhwB5iJ8xrddQxEAgypFteQvV8otW4tCu1CnAJ/6QYYP+ZxIJGDOcqbRvCDoov14EdxN1LSAsSIiO95NyV3hAZw8O30h6Refw6P2CqHWTz0tTDwPSK0C2jnYl+U60CxfYpzw+DTh5AuI5VfYG92jgmSSHeXjs5l9oKsb9spff294
+ XjpU5930
+ kXSU7Av6Lq/+bo8q5/RwAMBSPDpCFAz22HWfEHJGJ2bS0MFe5XC/JMLOoMhbakX9VnBsGgn90feDqCDKdFWfC4f/tx7IhgtAFpAEMWuJ9CudTCuE7RpjGw3MULcjjsS8W5/Ag1J3qk5t7XB5uSrellCSbfIOjNfYktwBpih6iZW1D8NHUZRdn7/oSefLEdgz3h02kj2l1EhJCjkOkCoDMbKTcdOEumvnySN+u1LcUR7F4XUXYsEqC8NmKZ+zkXaaQiq0Rg/CUvnlxPmFx7mFgXSLosSsgnpmBPkKua6fHXkwdEBRWCLNi2mwhqTdpSUhgZNGSAq86JfzhV0+A2JiKlCUqHQe7ITNOH9VLCbrPSXW/aUkI+49g7KHeDryMTBdeJG/2q2/1tX9bJmNpKLrtW0dzqpm1tS3GOXdyOzddoMOp3oKiVd9J+ZLMyGujFCaxC1EbyNf5WGf67meg2NY6QXKenIIrI146h/bMfhimVkrXw1H0ojnh5wHmueUWqTMHmKDkB9ynEZny0a0u+s1+15+Keo/7LX9hbxneU1BV05IcCLCMItPTxMzFYG+BF4LFwrduaJFzmSdfITrlcNjiUQNLqNSrZs2y/7q/YqwXIIV28nIUknZrXXlpy9LsZrwrTKpdqLgzfY18qHWgKp0nd67Q7ayk9kH3Xu15+5WVVO7NB6LIdXoRNfHRGjxG6RXj7IXal7KoY0I+RCWJyfAWn+mqCLOt8psCIUJUU3SMPp18O5lezmjXETgpeiPreuGd6sc5QvfjSkRM1JWsF8zuOBniapekDx/qc/K0
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,199 +101,165 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] sched/numa: pinned memory sampling ignores
-  NUMA_BALANCING_NORMAL mode
-- [Medium] sched/numa: redundant second page-table walk gated on sticky
-  MMF_HAS_PINNED
-- [Medium] mm: numa_sample_pmd_entry() clears young bits without
-  updating folio flags
-- [Medium] mm: numa_sample_pmd_entry() unbatched young clear skews arm64
-  contpte
-- [Medium] mm: numa_sample_range() lacks arch_has_hw_pte_young() check
+- [High] mm: unsafe live hugetlb PTE clear-and-rewrite in
+  numa_sample_hugetlb_entry()
+- [High] sched/numa: unaligned hugetlb addr and sub-page rescanning in
+  task_numa_work()
+- [Medium] sched/numa: task_numa_work() bypasses vma_policy_mof() for
+  hugetlb VMAs
 --
 
-commit 4157d1ea67f228a213fd834240238087129e0800
+commit b3902b9b6f9c37a09aafdc6ea201a0e4a111f602
 Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-sched/numa: Sample the accessed bits of pinned memory
+sched/numa: Cover hugetlb mappings with accessed-bit sampling
 
-This commit adds a page-table walk in task_numa_work() that tests and
-clears the accessed bits of DMA-pinned folios in mms with MMF_HAS_PINNED
-set, feeding the sampled per-node page counts into task_numa_fault() so
-tasks with pinned working sets still receive NUMA placement signals.
+This commit enables accessed-bit sampling for hugetlb VMAs in
+task_numa_work() by adding a .hugetlb_entry callback to numa_sample_ops
+and treating hugetlb VMAs as sample-only ranges.
 
 > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 8a55571b9719d..14a4a15ac2747 100644
+> index 14a4a15ac2747..eaf8b77ecb6ac 100644
 > --- a/kernel/sched/fair.c
 > +++ b/kernel/sched/fair.c
 
 [ ... ]
 
-> @@ -4347,9 +4350,14 @@ static void task_numa_work(struct callback_head *w=
+> @@ -4378,8 +4378,11 @@ static void task_numa_work(struct callback_head *w=
 ork)
->  	if (!pages)
->  		return;
+>  	}
 > =20
-> +	if (mm_flags_test(MMF_HAS_PINNED, mm))
-> +		node_pages =3D kcalloc(nr_node_ids, sizeof(*node_pages),
-> +				     GFP_KERNEL | __GFP_NOWARN);
+>  	for (; vma; vma =3D vma_next(&vmi)) {
+> -		if (!vma_migratable(vma) || !vma_policy_mof(vma) ||
+> -			vma_is_hugetlb(vma) || !vma_is_mm_managed(vma)) {
+> +		/* Hugetlb pages are not migrated but their accesses are sampled. */
+> +		sample_only =3D node_pages && vma_is_hugetlb(vma);
+> +		if (!sample_only &&
+> +		    (!vma_migratable(vma) || !vma_policy_mof(vma) ||
+> +		     vma_is_hugetlb(vma) || !vma_is_mm_managed(vma))) {
+>  			trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_UNSUITABLE);
+>  			continue;
+>  		}
 
 [Severity: Medium]
-Should this check sysctl_numa_balancing_mode & NUMA_BALANCING_NORMAL
-before enabling pinned-memory sampling?
+Should !vma_policy_mof(vma) still be checked when sample_only is true?
 
-When kernel.numa_balancing is set to NUMA_BALANCING_MEMORY_TIERING alone,
-folio_can_map_prot_numa() skips top-tier folios so normal cross-node task
-migration stays disabled.  Without that check here, numa_sample_range()
-walks and clears accessed bits on slow-tier pinned folios whose counts
-task_numa_fault() immediately discards, while top-tier sampled counts pass
-through task_numa_fault() and trigger task_numa_placement() and
-numa_migrate_preferred() migrations across top-tier nodes.
+Short-circuiting the whole condition on !sample_only skips the policy
+check for hugetlb VMAs.  For an explicit MPOL_INTERLEAVE mapping, which
+intentionally leaves MPOL_F_MOF clear, task_numa_work() still samples the
+VMA and biases threads onto a single preferred node on ties.
 
 [ ... ]
 
-> @@ -4468,6 +4476,12 @@ static void task_numa_work(struct callback_head *w=
+> @@ -4475,9 +4478,12 @@ static void task_numa_work(struct callback_head *w=
 ork)
+>  			start =3D max(start, vma->vm_start);
 >  			end =3D ALIGN(start + (pages << PAGE_SHIFT), HPAGE_SIZE);
 >  			end =3D min(end, vma->vm_end);
->  			nr_pte_updates =3D change_prot_numa(vma, start, end);
-> +			nr_sampled =3D 0;
-> +			if (node_pages)
-> +				nr_sampled =3D numa_sample_range(vma, start, end,
-> +							       node_pages);
-> +			if (nr_sampled)
-> +				vma_set_access_pid_bit(vma);
+> -			nr_pte_updates =3D change_prot_numa(vma, start, end);
+> +			nr_pte_updates =3D 0;
+>  			nr_sampled =3D 0;
+> -			if (node_pages)
+> +			if (!sample_only)
+> +				nr_pte_updates =3D change_prot_numa(vma, start, end);
+> +			if (sample_only || (node_pages &&
+> +					    mm_flags_test(MMF_HAS_PINNED, mm)))
+>  				nr_sampled =3D numa_sample_range(vma, start, end,
+>  							       node_pages);
 
-[Severity: Medium]
-Does gating a second full page-table walk on MMF_HAS_PINNED double NUMA
-scanning overhead for processes with no pinned memory left?
+[Severity: High]
+Can end land in the middle of a huge page larger than the scan chunk,
+leaving numa_sample_hugetlb_entry() with an unaligned addr?
 
-MMF_HAS_PINNED is never cleared once set, so any process that ever did a
-single transient O_DIRECT I/O (iov_iter_extract_user_pages() ->
-pin_user_pages_fast()) will run numa_sample_range() on every scan
-afterwards.  Since numa_sample_pmd_entry() only skips !pte_present() and
-walks one base page at a time, it re-locks every page table and calls
-vm_normal_folio() and folio_maybe_dma_pinned() even on the PROT_NONE PTEs
-change_prot_numa() just installed, extending PTL contention and
-mmap_read_lock hold times.
+With the default 256 MiB scan size, a 1 GiB hugetlb page is split into
+HPAGE_SIZE-aligned sub-chunks, and walk_hugetlb_range() passes the
+unmasked addr to numa_sample_hugetlb_entry().  Ignoring hmask forwards
+that unaligned addr to huge_ptep_get_and_clear() and set_huge_pte_at().
 
-Could sampling be done inside the change_prot_numa() walk, where the PTL
-is already held and folio_maybe_dma_pinned() is already checked?
+Several architectures require a hugepage-aligned addr: on PowerPC 8xx
+SZ_8M, set_huge_pte_at() writes *pmdp and *(pmdp + 1) from
+pmd_off(mm, addr), corrupting the next PMD out of bounds in the upper
+half; RISC-V misses leading subpages and Alpha hits VM_WARN_ON_ONCE().
 
-[ ... ]
+On all architectures, rescanning a 1 GiB page across sub-chunks contends
+repeatedly on mm->page_table_lock and over-counts pages_per_huge_page(h)
+when another thread touches the page between chunks.  Aligning the range
+to huge_page_size(hstate_vma(vma)) and masking addr &=3D hmask fixes both.
 
 > diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index ffe4e45cc97d1..d11c38828ee87 100644
+> index d11c38828ee87..fcdcf69f8e6c7 100644
 > --- a/mm/mempolicy.c
 > +++ b/mm/mempolicy.c
-
-[ ... ]
-
-> +static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
-> +				 unsigned long next, struct mm_walk *walk)
+> @@ -996,9 +996,39 @@ static int numa_sample_pmd_entry(pmd_t *pmd, unsigne=
+d long addr,
+>  	return 0;
+>  }
+> =20
+> +#ifdef CONFIG_HUGETLB_PAGE
+> +static int numa_sample_hugetlb_entry(pte_t *pte, unsigned long hmask,
+> +				     unsigned long addr, unsigned long end,
+> +				     struct mm_walk *walk)
 > +{
+> +	struct hstate *h =3D hstate_vma(walk->vma);
 > +	struct numa_sample_walk *sw =3D walk->private;
-> +	struct vm_area_struct *vma =3D walk->vma;
-> +	pte_t *start_pte, *pte, ptent;
-> +	struct folio *folio;
+> +	unsigned long psize =3D huge_page_size(h);
 > +	spinlock_t *ptl;
+> +	pte_t entry;
+> +	int nid;
 > +
-> +	ptl =3D pmd_trans_huge_lock(pmd, vma);
-> +	if (ptl) {
-> +		pmd_t pmdval =3D pmdp_get(pmd);
-> +
-> +		folio =3D pmd_present(pmdval) ?
-> +			vm_normal_folio_pmd(vma, addr, pmdval) : NULL;
-> +		if (folio && folio_maybe_dma_pinned(folio) &&
-> +		    pmdp_test_and_clear_young(vma, addr, pmd)) {
-> +			sw->node_pages[folio_nid(folio)] +=3D HPAGE_PMD_NR;
-> +			sw->nr_young +=3D HPAGE_PMD_NR;
-> +		}
-> +		spin_unlock(ptl);
-> +		return 0;
+> +	ptl =3D huge_pte_lock(h, walk->mm, pte);
+> +	entry =3D huge_ptep_get(walk->mm, addr, pte);
+> +	if (pte_present(entry) && pte_young(entry)) {
+> +		nid =3D folio_nid(pfn_folio(pte_pfn(entry)));
+> +		entry =3D huge_ptep_get_and_clear(walk->mm, addr, pte, psize);
+> +		set_huge_pte_at(walk->mm, addr, pte, pte_mkold(entry), psize);
+> +		sw->node_pages[nid] +=3D pages_per_huge_page(h);
+> +		sw->nr_young +=3D pages_per_huge_page(h);
 > +	}
-
-[Severity: Medium]
-Should numa_sample_pmd_entry() call folio_clear_idle() and
-folio_set_young() after clearing the accessed bit here and in the PTE loop
-below?
-
-Non-reclaim accessed-bit scanners such as page_idle_clear_pte_refs_one()
-propagate youngness to the folio flags so folio_referenced_one() can
-recover the reference via folio_test_clear_young().  Without those
-updates, hot pinned folios can appear idle to page_idle and DAMON, and
-shrink_folio_list() can miss references on pinned file-backed folios or
-transiently pinned folios once unpinned.
-
-> +	pte =3D pte_offset_map_lock(walk->mm, pmd, addr, &ptl);
-> +	if (!pte)
-> +		return 0;
-> +	start_pte =3D pte;
+> +	spin_unlock(ptl);
 > +
-> +	for (; addr !=3D next; pte++, addr +=3D PAGE_SIZE) {
-> +		ptent =3D ptep_get(pte);
-> +		if (!pte_present(ptent))
-> +			continue;
-> +
-> +		folio =3D vm_normal_folio(vma, addr, ptent);
-> +		if (!folio || !folio_maybe_dma_pinned(folio))
-> +			continue;
-> +
-> +		if (ptep_test_and_clear_young(vma, addr, pte)) {
-> +			sw->node_pages[folio_nid(folio)]++;
-> +			sw->nr_young++;
-> +		}
-> +	}
+> +	return 0;
+> +}
 
-[Severity: Medium]
-Does calling ptep_test_and_clear_young() one base page at a time
-undercount arm64 contpte-mapped pinned folios and amplify atomic writes?
+[Severity: High]
+Is it safe to clear a live present hugetlb PTE with
+huge_ptep_get_and_clear() and rewrite it with set_huge_pte_at()?
 
-With CONFIG_ARM64_CONTPTE, contpte_test_and_clear_young_ptes() aligns to
-the full CONT_PTE_SIZE block and clears the accessed bit across all
-CONT_PTES entries on the first iteration.  That iteration counts only 1
-page instead of CONT_PTES, while the remaining CONT_PTES - 1 iterations
-return false after re-executing cmpxchg_relaxed() over the entire block
-(16x to 128x undercounting and O(CONT_PTES^2) atomic updates per block).
+walk_hugetlb_range() only holds hugetlb_vma_lock_read(), so a concurrent
+fault on another CPU can observe the transiently cleared PTE:
 
-Omitting a pte_young() / pmd_young() check also causes unconditional
-cmpxchg_relaxed() writes on cold arm64 entries and ptep_xchg_direct() /
-pmdp_xchg_direct() TLB flushes on cold s390 entries.  Batching large
-folios with folio_pte_batch_flags() and test_and_clear_young_ptes() after
-checking pte_young() would avoid both.
+CPU0                              CPU1
+numa_sample_hugetlb_entry()
+  huge_pte_lock()
+  huge_ptep_get_and_clear()
+                                  hugetlb_fault()
+                                    orig_pte =3D huge_ptep_get()
+                                    huge_pte_none(orig_pte) -> true
+                                    hugetlb_no_page()
+                                      VM_FAULT_SIGBUS  <-- spurious fault
+  set_huge_pte_at(..., mkold)
+  spin_unlock(ptl)
 
-[ ... ]
+Before acquiring huge_pte_lock(), hugetlb_no_page() can return
+VM_FAULT_SIGBUS (when HPAGE_RESV_UNMAPPED is set) or VM_FAULT_OOM, or
+allocate and zero a spare huge folio on private mappings.
 
-> +unsigned long numa_sample_range(struct vm_area_struct *vma, unsigned lon=
-g start,
-> +				unsigned long end, unsigned long *node_pages)
-> +{
-> +	struct numa_sample_walk sw =3D { .node_pages =3D node_pages };
-> +
-> +	/*
-> +	 * Like the MGLRU page table walk, clear the accessed bits without flus=
-hing
-> +	 * the TLB: a stale TLB entry only hides some accesses until it is evic=
-ted,
-> +	 * and a flush here would interrupt every CPU running the mm.
-> +	 */
-> +	walk_page_range_vma(vma, start, end, &numa_sample_ops, &sw);
+On ARM64 and Alpha contiguous hugetlb mappings, huge_ptep_get_and_clear()
+zeroes the entries without flushing the TLB, causing set_huge_pte_at() to
+see !pte_valid() and skip clear_flush(), violating Break-Before-Make.
 
-[Severity: Medium]
-Should numa_sample_range() check arch_has_hw_pte_young() before clearing
-accessed bits, like MGLRU does in should_walk_mmu()?
+On LoongArch SMP, huge_ptep_get_and_clear() is non-atomic and races with
+lockless tlb_huge_update_modify, silently losing dirty bits.
 
-On NUMA-balancing architectures without hardware accessed-bit updates
-(such as arm64 without AFDBM, riscv without Svadu, LoongArch, and s390),
-clearing the accessed bit causes software access-flag faults on pinned
-memory.  On s390 in particular, pte_mkold() sets _PAGE_INVALID and
-ptep_test_and_clear_young() invokes ptep_xchg_direct() ->
-ptep_ipte_global(), triggering global TLB shootdowns on every pinned entry
-as well as faults on the next access.
+On RISC-V SvNAPOT, s390, and PowerPC Hash MMU, this sequence performs a
+synchronous TLB or HPTE flush on every sampled huge page, contrary to
+numa_sample_range()'s no-TLB-flush design.  Clearing the accessed bit in
+place via an atomic huge_ptep_test_and_clear_young() helper would avoid
+these issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-feat-numab=
--series-v1-0-2af21ad24718@linux.dev?part=3D1
+-series-v1-0-2af21ad24718@linux.dev?part=3D2
 
