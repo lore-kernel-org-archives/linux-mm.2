@@ -1,125 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64ADD606A330
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 18:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BD68606A334
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 18:22:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PBuPTJUA
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1
 Received: by kanga.kvack.org (Postfix)
-	id 2B7D26B00EF; Mon,  7 Dec 2026 13:21:23 -0500 (EST)
+	id 923686B05B0; Mon,  7 Dec 2026 13:22:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2414B6B05B0; Mon,  7 Dec 2026 13:21:23 -0500 (EST)
+	id 8D3A76B05B2; Mon,  7 Dec 2026 13:22:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 12FA46B05B4; Mon,  7 Dec 2026 13:21:23 -0500 (EST)
+	id 7C4216B05B4; Mon,  7 Dec 2026 13:22:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id DC0726B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:21:22 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 671341A04A8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:21:22 +0000 (UTC)
-X-FDA: 85518004404.01.2F71AAE
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 5DAE820007
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:21:20 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=PBuPTJUA;
-	spf=pass (imf31.hostedemail.com: domain of urezki@gmail.com designates 209.85.208.41 as permitted sender) smtp.mailfrom=urezki@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4CE056B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 13:22:31 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id D606A1409A4
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:22:30 +0000 (UTC)
+X-FDA: 85518007260.23.FCBDD7E
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 47D0640014
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:22:28 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=h0Rk6ln1;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf17.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796667680;
-	b=NP8jxfZY5Xu2xg0DhuIfOQqW6bpgdMqhDmehZWaQR+5k8VkwVtYO//M9FudEE2165BtOq8
-	mmjYpaZDayLTbD0DDtcAft1dbTo/7XpwC/JC0YfHCfV5Eogjfs4UPtP2F81SO1pM8xjQhe
-	mQYz1Ktwn1ZfYckWy74KeTLnhTKdKUs=
+	t=1796667748;
+	b=bN/khOBCL9FVUsFpdjL8x9hrCkVvz8mjXQwmzUO/PPkLLf8jcgJj+4cM9v9/f3785XBVrj
+	iSPzjrtZzjJ7RN2aGyioF1eOchjQD6ACFFTNi6iP2ULFEUdRHA7OyI7Hg4UeL+uO0fL84x
+	V+fkin1qAvXwBja0gUWyDmvxk+SfgFo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796667680;
+	s=arc-20220608; t=1796667748;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4O3OJA0nBbUKA5hCJahsNBVisrpjyt6TeSG9T6BscEY=;
-	b=HH1u21ck3ZJAklqUwJ2iLnNjeU61j+qVrmzWBlqyiA4X0G5F68LoY5ihXUOOFwYYcgqF3r
-	6Rglhdz0wDlFNXdw8FYQo3hOb0bzi3gklh6DpH3IJ507BffJNsc6HQ+25ebdw1EBaa/Fgz
-	4u58/kYfxkx9KN1Z+32vSpqcn6hIZQY=
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	b=oh42jbokogYJVy/AT3aa5cwaboX8i0Kvci/RLA0eNhOFbeGFjnsh0u+1mNTrzZjb1KL+In
+	l5qimYdIa7VfK9NrM1/pqWhWSidKPPWriy1ZfzJLB0AbQAP72dp58vhwNrZ6uEyENzMUUw
+	9e894H8wqYP9+sc4r0MIlHADar6eEiU=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=PBuPTJUA;
-	spf=pass (imf31.hostedemail.com: domain of urezki@gmail.com designates 209.85.208.41 as permitted sender) smtp.mailfrom=urezki@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so4564151a12.2
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 10:21:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796667679; x=1797272479; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4O3OJA0nBbUKA5hCJahsNBVisrpjyt6TeSG9T6BscEY=;
-        b=PBuPTJUAgVIGl+W2zMQuupVywHlF9QWfBWu0ZPb8jujFudD+XBblOx1dHvAVmM/OBk
-         YMDiv3t/ozObpYFU+qdARrgrHZYlm8vFS8vhI8rgxdYSzkiG7NO7qz7A+zBcJxxyTycx
-         /nzhW150/WhgeOnhZtD8Hu7RZr1cwjhPgYM17Ni9f+b5KYQYR+92JfbB2L/X5cMnjWDa
-         7MweSIpt7BnOQFXcOmPv6g1my+Xhf0/Uk4B04uOi6OwDX1ZNhq7XDfatMQYzKaiWEGwY
-         AqidV2N6685nNxvlFYxufrwIaqEIFOmLRpB4UlNMssQUjm6/O8LAsJe3iKQLqw1RB4f6
-         qXPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667679; x=1797272479;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4O3OJA0nBbUKA5hCJahsNBVisrpjyt6TeSG9T6BscEY=;
-        b=HlVKxyAYhFq6wGEGVOWuKTuJHuyoo2pApv1+gU6jQ9cXrP33N0YgnPlsNmdOG5+TAS
-         WUKB0Tacqif4g1yw8hhkMqIbNoDZmP7ZB1qPcNglhU9fsa2e7GEes8QuTpaYQkfBKDug
-         B97LG2PT/sxaHNum8ItNRHClAIw1Ls5qCS/s+X6qBHFuM38LLtMmOOc6NZ1rEyI+Z4MK
-         fQtnrACfHvlGlA5LL0HrYkG4kntSlJcGdyaRXc+4oGq4HtTWQgbe0HPCBraLfhL5DP4Y
-         5PE1MGTTMnrewbxA3GnZEaRnWY9XOzEQdR4QCZ9pRJVSFdNV3PQW38zjI5q3HKXKp8n4
-         vpzg==
-X-Forwarded-Encrypted: i=1; AL+hErGYUJUksmfrQHNTRWSy6OnBYzQm0Sppmc+/pojC3dUEUIjVX5iADQZgcuQpardFmNAowOqm07vQpA==@kvack.org
-X-Gm-Message-State: AB4q+uHsTR91KjPykEZyi68+s7zPvWWmw2WOCDtvZs+s0vDaHbaSHMHj
-	vDG2QfZafgymuvKwfEMdMO83N9jnsKE2bR61uTh9LqxDoF0CKGr6TqLv
-X-Gm-Gg: AZFdTZeFL7PJ7R4i0pX/anun3sGbJ9DHL42z1brQ8vKx6G4/LxB5lY40f/h3Ir3PUd7
-	+/dtDuQEy037zH15Lt8HYL9H/z6+Dvr2chGeykRr4mDddR7OHZvePQLOs4fYSkDXqZ8IHtHqpNX
-	kqKA5lHweQiqbcF8j6vGmhEzgx5WVarYtdoYhrme0jQuYl4BuvwarElQS1Myq060aMIN9WHXflE
-	T5xBGMIzBiD/yCq7jFCDODDI4t0TFhrmUBEuzw+iJwtct69HakCvZVdSan5zTlMGyMt1iLjyymJ
-	1Loge9mU9qy1gARVrJXSQbIqfgIGxeu1oC1NaRITJJILuJna885kG/VdNpoEKQk1fU7FzVqLp2W
-	mJS4YNMC7SP2lw1q1sgYxy8dEzUxC5beTHSR0B1dv+nI5lKNGZnm+BXG9swDvHsIVxXG3wWlx2O
-	od9/eaIiwj6/SzwfEUOFuvytzRz4NQMCSm5KsOresLmfDmVd9kYJKqenDxftWDHiiV8Zhj/EuN4
-	zycNM2OIJct7Wa+/JcbXAIaOXcHrO0JgpCekmtosxZsrTYnc5FuyTUEl7SvkjSvCExqu0mtp2kN
-	o4T0lF3ZtwL1+g==
-X-Received: by 2002:a05:6402:4506:b0:6ba:b340:4d1 with SMTP id 4fb4d7f45d1cf-6bcc115d117mr6807696a12.21.1796667678780;
-        Mon, 07 Dec 2026 10:21:18 -0800 (PST)
-Received: from milan ([2001:9b1:d5a0:a500::24b])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb4461sm3565077a12.3.2026.12.07.10.21.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:21:18 -0800 (PST)
-From: Uladzislau Rezki <urezki@gmail.com>
-X-Google-Original-From: Uladzislau Rezki <urezki@milan>
-Date: Mon, 7 Dec 2026 19:21:15 +0100
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>, linux-mm@kvack.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: Re: [PATCH v2] mm/vmalloc: Bail out if in softirq context
-Message-ID: <axb5G37Z7B0L57mi@milan>
-References: <20261201173727.90526-1-urezki@gmail.com>
- <axYhGg6Op8nFoO9q@fedora>
+	imf17.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=h0Rk6ln1;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf17.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796667744;
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=h0Rk6ln19s80kwcezpd3wl6zDMTTNYa7eb4kfnzNfkb5qWadcZuKHKWangcMcksbH
+	 VH39eXJuwp68O/lt7OZR2D6d1On56TjsoLv+oyJBTvInAHdjkp83vI1JKCxa1mAfZ3
+	 mj9ln/9YlfKpK+OZkoOwAbhuw69o3AO+A03ANLWs=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c~vC8tKtd_z1164611646eucas1p1G;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182222eusmtip15a8acf0127ba68b74a827892d5bd1447~vC8rOi5Mm2962829628eusmtip1a;
+	Mon,  7 Dec 2026 18:22:21 +0000 (GMT)
+Message-ID: <b4d2a4cb-50c0-45ec-9228-5cda23e21fae@samsung.com>
+Date: Mon, 7 Dec 2026 19:22:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axYhGg6Op8nFoO9q@fedora>
-X-Stat-Signature: ugnskcdsg49qnxqeksa5jp7c7ndqmyxe
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
+ search speedup
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
+	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
+	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
+	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
+	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axYg7RGyOhgTTheN@google.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
+	<axYgcgKnVdGxkv2M@google.com> <axYg7RGyOhgTTheN@google.com>
+X-Rspamd-Queue-Id: 47D0640014
+X-Stat-Signature: kdy8ybcjykmbt9bj1zszghqkwytr1g9o
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5DAE820007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796667680-539744
-X-HE-Meta: U2FsdGVkX18r3qa8kGiEgUZ8pfR+DGQQVBgrmL3k2m9SMDpUwWVhvIlCih41bUWiy9SpWXymaW1+C+B3KHayQ9SrXp10pYfaCWvju7SO/CE8baHzwoPUoo2pByyCl7iQeijjotv0euygI4olFJYHtgAKdBUEh+txStZI/nvTr3wZRe7iaL/nDzYcLvBnm5Je699teqXjPj3wjNDr9M9xBUrdaM7ZhrxZicbSlIjgfMQy7Er4qc6cfN2Jwo5frNkFbvZUso2W5wlHbSj9FXZEVaFqaOmJ9wkZi9vyVnkARNnFwHCx76v/c6En/IBOC5pHBAVmPEXv/WMEUKST27WEYTuBKBC71Tbk7nXQH43PYyKeUaCmg/S/r9oieFify2ZS9EyQgzs/cnSdYjHyazO//IY2Lwz06iZ0YfvrofenhtIQT/6+n45PUMfPmSvOojFzlvyqQ71fECYkIljt6pgTV28mdykT2vImzKc+WAVgzRoZ3Rb9xBJ96C8BUI/mtxSkfNBhKOJeBeTI0/ACCdZBcqSWpJQT64acZUKDWuFL631U5FPqsoQoXkSi9GXgDUwy/cTpRps3KlpDlHH3Cm3HWpwJLbmW1ibLbpCuFOAGAimG7h8KnAbcs2jVEPffTAY88ahJ18Id1mp2khhtUFmFlI3UdugXjVAvOZFgdrOq9ZpW4wEfPun6bnhZeCF8ggtQVQIiWYQFMVSkAM60RR0ARYu4HHr9N+PX0TPjtqWIEDm6OFXfhreohgWLt11tp9Anx5X1W0i9DxFdUtzSODdT3jCeGx+uHPNBEkok+jdjYn/hF0RMIln+HJnzGjqtklSTxkuWleUdRRDCn48bEs+3i5wtig01lCgnzqbkoJiYSsgbmFPkFg/HnFx3nR+mA4dY5lIJ1DgyR1/cgcGs1zM7KJ8B0KgWPl8TfkNLMSoCVPmeFFD1aIqQwZ0Upeh7KKCZDNd7q6+1W6Py3j84DHi
- AV9nHuKC
- gHGhQPxS+t5qpo3mAdQejOMLrlscLiK7guq1FKg77BwhXRB6+zG0ut2Do6ZHEVywzowtk+7yRL/SeTVsxILUtzBrHnBmsGmoJJnJEk6sOo7Mj+15ta2nAgyu3I7m5/DRzaylHU9QVRLCQN42xLt3YiZubI2+mGhJNxXvrOsccUZS/bezpQarh/H3QAq2Qt9GuSBe5RALTNv6xuZp5xGO91OuywHDd/zNAa9SK9TKcX7Sf/3ZSPKBm6qf0ZUJf93jXuxWN8cAaRBxZ0D2WViEYd/TtdG0498pEAE1pz+A8Xd3wKNdoEyvElZ5rcftwB+bUFKVwfW4LCltDO7222uFERPoC/aCq6hSuGcZ9AEH5qJ1O5uydn06WjUoxwr9LUgF3s90k9J+9J853tT7Vd0b/egdDFLsbtnF2BmNnnBhcENfR/VZf3YNP2dTLDG9xRTEG0KUh+WbwDFYvuX8yylbB6idp9DyP9jQYcTiIhZLyfqoLpDDU95GXhxdRc2d1PdWl8iVcTB/9PwZ3x5ZS9ZjlwIQEl/LrPpUu3W5ex4RpCAv9ozLKuBcJ+Opw2X67ALf+yPP7d+Kt0hPW3Bz3CgPjY8EQ41QR4ugwd76fNMK3bYRsx0ncgj/kHwwKiPDCQpOh2Zh9EjYUwYhg5jjw8031Ks5qn9qvXWjYIMPnN+lk3CwCtLc2LwXeex/yTfwKzP99h5YZz9bJbWob3pk=
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796667748-159823
+X-HE-Meta: U2FsdGVkX19K2CNWjz1yLZ2Og/rd6/JqhNtzwseaXr8J7AUX9QZo1WOGI1nKCScW7ZPEAZzrvOuuUym2VcUrPcdvzZ1kqZXoZVBc3q5fnxl//uObFulgQiUlX1+FwLTE0/XLZQyAAvUUhplnouNPhXuooEe0BKDUcKDXG7VE0jYlwR7jUx4w/7asbEESZk9CpIrj5Tjv/H9+WwvgjxvJWHkj5pZJ8eHAZ911II6TeVUv9C/ZKCsJLX/58+jPchHqsR+nEk6T8F1wj5WT+HsWqGMotulrXFjFVgXbmZ0rZJvuEEOuel7pR/j6E0ziA1TCm40abbr+YqAzT3oWEvDYA2YpaVQodyvH2AzjFTX93a3AsKQwBLusODQRDAUj97UjKCNF2/wD7CCsQrJLuRH4CfZg01GlCctjzAZIB++JvOfmgsJrbhniE5A3oPP7zRzznJ5u3J7cNTUt0fE3z9QjpI9m2/qnzy3SKsLY7wv9JBy+D/xx2xPsZGTgZ5V/cWiIxcc2nGksUvl96iLblIKJGCm9O9oh8IilmJQv940R6YNRIGwPaGCN2OJW46oS4/BSM0auiiBYYMkjBMfOqsxu1u9U07zg7yVyhGQpd87fCjOUcqtQp8ng+O4j0o9fmzsYMyugGCPTZAmv5F4Gix6er4THGoHlumRmYjffnrl2uKKsEmju7Zw+rK0gkhu4L+MPa/Vms8lcqIYcN+KUj0TCY6i2vcmQApegVbOC7dpq3hJ7Iqg4xfKqpgGzzeQGl8epB9bdepJZ4AtP1ofrDYqBZv2B51d7fxc1dZS93dSFv6TLjE4RZmFGtmNbcbXxHCEVXyvFNo1KRxKKE1kU1XGvigRgCLEa2wtvRatGkDHkdc5chMYhzRGoYlic5Ys3AbPwJTSAeQkWpYKTv26tHpFbAub+gIKaz9qLZfWbUc1dO4b4Y+IX4YSM2QUQQ36kcNA2kw6PUDrw2jtCTyRmwd0
+ WghU/yo7
+ M/F0ZBKKYLf1cAs/ERGeGV1t0gn07NZnaaf6pmsYfimu89DYVrSP0pbkte/o8m9PHfKaFO3OStnWSmp6wdn34F6XqDs9B3FwVHHTywiY8C1fFELZAglObU87pcTKk8zIXFrMbahhcPfP5ZZKARVGUB3vuSmRWjttK+FaC8BIngUIvaNAtROGYwDqdsWi6tdQqSqf+AQIlZUR8ELCyniJhxfljoFV0EJk9kzOygILZMEPUJOrSBXn4ipxbtt1zEBdCI4twGAygHnnsm0p7uCSeRQi+mQHYQaAUs1GP
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,47 +134,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 10:59:38AM +0800, Baoquan He wrote:
-> On 12/01/26 at 06:37pm, Uladzislau Rezki (Sony) wrote:
-> > vmalloc() is not allowed to be invoked from the NMI,
-> > hard-irq and softirq contexts because doing so may
-> > deadlock on internal locks.
-> > 
-> > Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG()
-> > on BH disabled context") replaced the deprecated in_interrupt()
-> > macro with explicit in_nmi() and in_hardirq() checks, but
-> > unintentionally dropped the softirq context check.
-> > 
-> > Example:
-> > 
-> > <snip>
-> > vzalloc() in a task
-> >  spin_lock(&vn->busy.lock)
-> >   <------ Hard irq
-> >    irq_exit()
-> >     process softirq on the same CPU
-> >      vmalloc()
-> >       spin_lock(&vn->busy.lock)
-> >        spins forever
-> > <snip>
-> > 
-> > Restore the original context restriction including BH-disabled
-> > task context.
-> > 
-> > Use WARN_ON_ONCE() and return NULL instead of BUG_ON(), so
-> > invalid callers are reported without triggering a BUG.
-> > 
-> > Cc: David Hildenbrand (Arm) <david@kernel.org>
-> > Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
-> > Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-> > ---
-> >  mm/vmalloc.c | 7 ++++++-
-> >  1 file changed, 6 insertions(+), 1 deletion(-)
-> 
-> Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-> 
-Thank you!
 
---
-Uladzislau Rezki
+
+On 12/7/26 04:01, Sergey Senozhatsky wrote:
+> On (26/12/07 11:58), Sergey Senozhatsky wrote:
+>> On (26/12/02 18:33), Michal Wilczynski wrote:
+>>> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
+>>> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
+>>> than x86_64 has general-purpose registers, and tests for an external
+>>> dictionary on every candidate, even when none is loaded. On the 4K
+>>> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
+>>> replaces.
+>>>
+>>> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
+>>> up the hash chain search without a dictionary": input without a
+>>> dictionary gets its own copy of the search, without the external
+>>> dictionary branch, which checks the maximum match length on pointers
+>>> it already holds. Output is unchanged.
+>>>
+>>> The pull request is not merged yet. If upstream changes it, this patch
+>>> follows; once a release has it, the next re-sync replaces this patch.
+>>> Note the change in lz4_deps.h's description of upstream/.
+>>>
+>>> Link: https://protect2.fireeye.com/v1/url?k=5b5d5526-3ad64061-5b5cde69-000babff99aa-cc3caba8e94f1042&q=1&e=6caaac6b-409b-47c1-97e5-17a95b024f96&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2216
+>>
+>> Worth noting that this and next PRs are not merged upstream yet,
+>> as far as I can tell.  Do we want to wait until they are merged?
+> 
+> Ah, #2217 was closed in favor of #2230.  It probably makes sense
+> to not take any un-merged PRs (now and in the future).
+> 
+
+Agreed, the intention is to carry only merged changes, ideally released
+ones (#2230 is merged already, just not released yet).
+
+I carried those patches in v3 so as not to regress zram, as explained in
+the cover letter. v4 will drop 16-18 and take only what upstream has
+merged.
+
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
 
