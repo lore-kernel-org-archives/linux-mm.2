@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0A8E606A684
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 21:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94D18606A68B
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 21:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GI9OtJy2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ev2pdbhd
 Received: by kanga.kvack.org (Postfix)
-	id 50D736B05CF; Mon,  7 Dec 2026 15:59:41 -0500 (EST)
+	id 052666B05D1; Mon,  7 Dec 2026 15:59:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4BDAC6B05D0; Mon,  7 Dec 2026 15:59:41 -0500 (EST)
+	id 002316B05D2; Mon,  7 Dec 2026 15:59:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 385946B05D1; Mon,  7 Dec 2026 15:59:41 -0500 (EST)
+	id E337D6B05D3; Mon,  7 Dec 2026 15:59:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id CE3216B05CF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:59:40 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 47A33A88CF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:59:40 +0000 (UTC)
-X-FDA: 85518403320.03.E4AADE5
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 912FB6B05D1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:59:49 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id B9124160988
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:59:43 +0000 (UTC)
+X-FDA: 85518403446.05.063D703
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 684801C0008
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:59:38 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GI9OtJy2;
+	by imf26.hostedemail.com (Postfix) with ESMTP id EB697140003
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:59:41 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ev2pdbhd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796677178;
-	b=KgDL94yCWUoKIl42qiuSPP1wfo69dYUPWTvkh9cenKq0CJtYb/fZPpXuY3cP06w+7J0kOu
-	D5YGsuJ/FqCEJClakHHNvigjSeP9AQGtzEY+30JEwffC7ygfai/vNpOtXjBX32DpXIo4Cy
-	hcjndS3qI5zsHZWHpl+asS+3+aGMEWU=
+	t=1796677182;
+	b=UdxkFbmd52FMeC2Bzr1I8imzS0hFSiz3Jik7yzOfruJv6ZjJg9t00L1g/9io+4mFhIgMAf
+	CTh5dwoNL9vz7peQ0gPcBG/sZoPobJ12zfxVOkbYMIYGy4352g0lNW/DHKkflnO+FnNcaD
+	jCdD5MiUzHi8tGmfEjycudU8EOfQhYo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796677178;
+	s=arc-20220608; t=1796677182;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ty6rV0LJG/+r/p0jIsK4QKurHzJ1yZLcYjTLp37GXUE=;
-	b=1ovRgcwYeCIbM/B0wQdiiBOXWzBUHcaYzhGtzu2vLSd0zdVgTY7oHAyT5i9jTqkg4ZN7Ab
-	6u2tiHD+E2r10WgN9Z+WqgShnejCVQEVF2/zOLbiMmmhDpnO8LlPUDR1aSg6zPEGv9nyVk
-	g2ndwS1+o8VoqzQK0WAai5ooTwlTtwY=
+	bh=KM+MwALKu07SXh36troP57i2FziZond5PxN/gCFTzkk=;
+	b=4vSYxZIG5hGRJ4T/nDXsCsOi9c3Xwjaq6DfGEuIEqh36uye/98UPaDe9NUoWQov6+E2T67
+	SUR+P9gq1PI6Nqfzqt4ngtJXQbL22DZyGz3n0PzsLlIG9cpSUYK32++a/8egdLoU7GrbeP
+	oBV68m4N53P5c1aJPlmnu3gmaIEvY24=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GI9OtJy2;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ev2pdbhd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9BF3B41576;
+	by sea.source.kernel.org (Postfix) with ESMTP id 20B4C4526E;
+	Mon,  7 Dec 2026 20:59:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3B81F00A04;
 	Mon,  7 Dec 2026 20:59:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 889711F00A06;
-	Mon,  7 Dec 2026 20:59:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677177;
-	bh=Ty6rV0LJG/+r/p0jIsK4QKurHzJ1yZLcYjTLp37GXUE=;
+	s=k20260515; t=1796677181;
+	bh=KM+MwALKu07SXh36troP57i2FziZond5PxN/gCFTzkk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GI9OtJy2Z6zecbuSGGoO7B1FR7bV18kjvEHMXorrmH/cOVuv5Da6Azwd/vXZciyfH
-	 2joXttG9HrbA2zlN1t3cxwoKT72/TwZ2vOp8xryN71S1uR48CfowQhhh7HZ3oMTqIm
-	 8YYcl/J5MHuIx6Lnb2ssh+UtuEQi3ZqqNgBxYkga5rBCaUEfE2B8+mhJJpgJtJAxdp
-	 dKmSNWYYGYvJ3oHrNuBKWpz86te/mWRcMR3Cn2aEq8e7Zl/cf9Ba3OYXlcoJow3ogl
-	 WHwHo6n7ScKv2iWMwh7RS3PRVaM3rcF05oW8b7oxwSff3wTA8jgVmpeyK/apNxBxxr
-	 6MskSJuGEylug==
+	b=Ev2pdbhdM/YYLJZM/TrRBBuzWz/l/gcaWASC6s4OFf3S3mpovMmdMdWfn2Yu7YJqY
+	 eV+HP1kJ7i9VFJpl6dj1nT5WvaYK3p6ar5Apq1DvClxq57pnGN6/ux0CJNVOP8EzPP
+	 CLkyMRm5g/r2Yjfh/yweWainu3gJ4EXtx+qh9eLPrgEvUmPTdoUG2Q/2Q5Xoi/LM7y
+	 HLAxgev9TwXsaJxVIhKH8lLmfy9j+AbkxZUF5cgP420RJjiEYlTxdm//y64VVJxOc1
+	 v55EGmw+su6fNE9vXE2DFQcrnhDwj2F7lQTHjTyTT9ejvSn++h7KYAKrz9oPl38tn5
+	 E6JUdD0OoR3jA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 21:57:25 +0100
-Subject: [PATCH RFC v2 20/21] vfork: wake up the parent once the child has
- left the mm
+Date: Mon, 07 Dec 2026 21:57:26 +0100
+Subject: [PATCH RFC v2 21/21] selftests/exec: test when a vfork() parent is
+ woken up
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-exec-update_lock-v2-20-74de97910ece@kernel.org>
+Message-Id: <20261207-work-exec-update_lock-v2-21-74de97910ece@kernel.org>
 References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 In-Reply-To: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -82,35 +82,34 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5379; i=brauner@kernel.org;
- h=from:subject:message-id; bh=NwPYjRUbIIMagGTBd0MrbkO8PeoxAynihBf2+2G5UKg=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3b/AiPDqDSyuW/5zhO2zRsHtihxOwXIj7AI
- 8PaH5fsFUqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcd2wAKCRCOsFbVPuyx
- LfHZD/0Wo8F4yAm6upyF2hzl5zly4rY3tLSOuFk3YDKWy4V39nr5mJ94uidO1JObLG3YXYbgCAx
- AHjCEqjD1dppXiTtEamsvOGtGjd9Nnct+02dq1Kc6ltq2T564fA+C/OBYLTHKuspuQLursxmiPq
- pZUblDLoX6nKDrrZnBhBj3VPTouu2finoFuSLX2Lrm8xTiOh3Uqozq6rnSaC58c8FeYeVcFv2lV
- 1JE70Ov9A2YHbzX2Jypb8CLInpc4dc8Va79Mwe743kloebkIaDan9xqlH52Qg8pJXrwCjU31iFw
- 3Xh4414klGCKcGof497eOBGU3Y/U/HkH1re7C57XDpsjoDFPrlDdZBLT9Km4Np1Ycd1WxjhRDKK
- OYgSCztTBwe1xQ7wvfHhTwTFzc4aQCisikq6zF1zxjmxe9O+FZox9wjK6pClVS1Pqfyqm3+SJzF
- KtZhgMVNamN4cpszgn2nCHAcF0DnhMKLQGJwi/LxiuBn4gxj6krLkYkwwVaivTv90GLBnlcJbKL
- YIlElTZIEDEdPSl296A8eciol/Rx66WjBeW1nq0V/yYqyB7ce+Mh2iTjt/EE9YpTe4q9cTagxM9
- s8ONWQEaVs3op4nSZ85nBxyQDf8Vm9Mg1s9S98IesBP6eDVTod8pKR3U1Tyob6WaLGCA2jlNGm0
- XVQ/qjna9U1q+TA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12229; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=hKHNfpn2geDLf4ROJ3OZAKv4I5DzT+NQbSyIKs+6leA=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3dGt8SqrnjHYOXntmvznt5cK6RIjWlVsMA3
+ BMB06eT7OmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcd3QAKCRCOsFbVPuyx
+ Lf0bEACheAyisGDdm0rQ9RXRPVuq89vBRPgZWiDxMqpq6xX3Ug8MTj2UdM9oCGC2Y9RQ3bZoc60
+ FL+KoyRhNBrhiHlcxVP2CA883lI+dv6XM48UpAZng/fRqsPn16h/TszwXeDmkwXG3PLTNQY67Xp
+ mG7hWn51pIoqlG4ma1xrEwFjf0CgFcEOtZ+1HLB3L+JitF9m76JsismQZ1YuyAaFr8GiQ2CV1mR
+ xX+7jrYNlex76oBtE1KSpDk9so7aqtd6l/pxc4AkdfmxO+BO0n1wNtGiP2ASY8DIdKGTqgUuS68
+ kWHl2dVadYChQlDBY2s8ZEFjkT3gebWXtaoEsV6XLAeqTGe3e/l03BeTnEp25dLzpyt5C2XdjAe
+ iMRFmLi98cjunh2BIJ6nNEIEFJU6Dgd7cObHewMg8hAq7QNUm6E4gFdUmwnEf6Brep154Gb5fvi
+ pf+8K0Gk3U6Lh9QCVicqS+TcAlnB6qQA+qmk7/Gs/82YrNJlkJoqwmHTpQFGZhDGXBmfuPlhwC9
+ +lEkNgFy4MbO06GL5yMfN2VpH1fCMDZjSqkd16JVFNSW9Fd+zHGW6ItHqvvgDDtszBKU1FBYI/G
+ SJHhVgOXqjXozcrd5EomODCoHzdza0KNqyuBmnDUj3wBm26wloQ0LlQ92c6+N/JTtF8iBXJoJ3N
+ +6u8IhLxHTQv5dA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Stat-Signature: futp1uaaogb7giqsr5qxygp37wf6oix7
-X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 684801C0008
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796677178-24928
-X-HE-Meta: U2FsdGVkX1/mTy4Pm3ZwwUnQcYUVb71sTPcporZewhJz3xhLp5fmQQT+czgvf88nfMiBJaHh2L+CZuPK+hiLA8E6+FZKi98AQUuv10Ox7IsdTmIVSwDesY2uvfRYS7DoCjdiG5nPDvBZqMQvxfgP1mYrbBXFlxtHMoFE5HB+mpIsOfoJw/NWhaY3ipPmj6ssWmDEKxxnMPmyV4CkqoT8orbGU1/rtDvsOeKKC+F7SBQA3eFtt/41uHY61oYBDHc9znsol303cB+nCJJZJBiAu5XnklYyRsx1FjBDHMZBsKmNhXKw/sSGpLDCZcs3Q+Z5z0qyvD9+ASgock/CzsDubSYXoxghVa0SNqyjj/OD8LX1SyS3WdaxJKtkN+eJMpq/gQMApyOvVmmrQLJuW6kzOwJws0CHC1alJrQTS9giqQYtc1xDte+sXqehBZl0oqhY88kRZ0XgnuGuvvPjc9qqOQkSb2x/O0Bwfq01xfQKtAAXdHWnXA8puCBs0JW4fJcyRGnhDya4d+mbqTnHm0rpKDlghbilBKhkeu/pdF1LsAHHtdb5G9mfpnsoe+/agMcz+8jADWkvxGVwPdEn/kk5j6gQSg8DFLw+vXYLeuMsTRU6RiCeyDFhNVEKayHYIyJNEpOt+y2ckrIQFBSB5C0cUJlRrQ1Q1MvMd7b53Tra/PiqLFNV2BOxT5OlHwKdsCTvPBdGQqASKCIPZLqX8V9O93su/chfWq9+dtD834TUsjFncR9b/zTUpemypxYYLpf3eanmQaxMHwtfpdpLAzxa4x7dKdoOWUcmMwLE5UI707KWvsFNhtvZAZT9KfjAuERHwubdj59/+A6bcVp5UEcCLsgI8bdpXT0i5o5UsGX1NzHl/di2WafqDB6OhQhQks7lXU9tqxQMIIY84Ehniawmjiu7BReam8mnjlTGjWA9WbcQB/Yj+mzRHHCCERAWCQtGJDdm/uiCrsV47ZKctAm
- 5ZwWH36Y
- 93cfIuppjNNS0FDdPtDpuS1Sk2LhCWVlDJZAcUXyeflWlvUPcJa//Ixf/dZFqPflS3UQmmXGHYAnMjuH+sS/zW40pejLMxlOYlwKXydHK/n5u3zo4HTw18X1F+KHCX+XBSaQK6ofdRYpqMQMG4Hdd28364XWjJe5r+bLhZJO/HLL10dqJKsTria9z3fJqjdjfeJC5A64IEzFWTe6/IGzfrLjV4lZqwzVjoF7SqLt0yprzodzUiXuNfRSGxe92YVVLtZSDF8MdSK3qZGJNDS4lG7Fkn2A6he4pfjyLr5QDosgpqzTON88wz0gQdyJHbmVGxuoc/lyMljM4L9Fdjnif5sJyBnJDer8saa3zxV/3dukJOvF8W0H7IOJYXs3usmRo/vbHzSgHRrTzBoTytuvbq2pNa9KUvtgDPF5RAtYTFWKy643XTlksqFO6UWv1dA0+DbpyVHeegpV006uw5nVqO6QZaJbm5X2omB7kg5FcdM1QSbATVAJ9FgjOFwBxvbLmeJ2LXDm8gculfG4kinoGv2TNTg==
+X-Stat-Signature: 6z4m8biqudtp5wiwrh9ae386rps65u6d
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: EB697140003
+X-HE-Tag: 1796677181-889437
+X-HE-Meta: U2FsdGVkX19oU0GdxGa3b+2TyNs/zr5XTHT46uSgd7DMliQu2+rIybS2Db5wlv99PX88vz5wNfJt9pfVt+fIEMN8jCu1wnOGQptLtP/MKIvtlM5WN7e3Ce4s60768TifFglm3W/PP+soVIVRoCdsNm7hOb0mNny3hoUbSWJYz412rnKaA+Kyv2WqsDqyNsfWd3KxwWfH59crY5EJkLy82NCkGtXPvgC56ffWcbRV2bc6alJuwqHom/j6i1BZ0+O9A8vpRNcyoN+GEH/KXpHzqlWcuwEsEqvLZUL+gFzugIP5VtdcBuDPFlT7JnebUwjj2RsUfGlN92qGDvEaOPgoVxL7wxsjYl9SYKaBPKl2w+zHO58PmtR0WSrqz9ZXhOcMHe+qjqBLoLsnGM6gfcXWDXVKKZD6YXt6PYeDLD/L+iysdk4KlebL2HjnpPX629ig2ATodTaZOx3NUkMXFKzvrAhWLW5s1q1nZt0sZGbq4GndseU8XGvjypXEfIzSra+yOsAmDRhhCCMysH08rSu8NeB8tYGEP0acHTyjaw0l4IUGpL5sFEBcMwsTjrLlqxEU8pFVcnA7Pmwb9NBDIHXHrUZt5TvpSRDxPDoUgkrVURI3tBB7enwhQd+C87FipkFXMZxWQovUsxZ0UWNbyVnLCsMgPVAYCHdS1zpnKizIa/rkf45nacP0zebrmC7nsmcXsquz5ZP2gihpPLefW62d9rf4yOACXXRT14tWmAezTwU/C1Dj6YmVX7+fEWlfvY3bhJFjRq3uJCp9vMd9ZMQ1OwOlt5Wg9JpT3q491g6MtpVoiaAO4BxFbx9/hlHBNv6kesyL+aLMZ8Ae9xrEIY9vB3tPY0t/aQWQMMlBLablPSFtJp0ljjq3YiMr4gshb6sR3DcO8d//3GxCoVYd5QEyt1husu1o1hCgwXRACjFX+40TJJT5fsKfn1hNk8DECUiB7Z6v0lOZLgE8UPuWjuM
+ Tp0wSovJ
+ JcHuqT/W5pv8zFpiPjNZASK2GCoJbqXv3fyKhcEQaHuFqtcsLmAgj3WyKZ3K4ejVs40by1v8mkkw8UZ9aojKYtMyyXa5QpjhnYrLvQiJATRa3/u1hO0ha+lzRO0U+V+hXwmotj48uWQIFiZ98Q3L1XhQ6nz/iZLbnO9AzlLFrZaSCPHzXEHlZXpPAr9VRxkbfkPvUzfvtgH4kogZg87NGO2tLz+TB1XsLibRHdq/lJB9VE4RLe1aHZRhdC4rRVJ0k8DZoVWFz9kF4inXPlGW5qqTY1g/sEo0SDsVcilotQ6PF9z6wHzCOuiiPkgxT1DchlPvA+Xl2IiqnQNyjVH19mjWWRQF3oMcWw0Ea1orjRj/eFmBH0PI1oT6vF+Hh0mnoCQd1tI9Qxm9CACcYRur1wry5RSmX+3SuXcYLYwV5AEVrFhjGOUb580xePqAeFMMtz2tSpTYryzF+Z6+veskcaUtoq9oJKj4x4hmXKuhISUGzMvXlRXX94YxVHA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,151 +118,426 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A task that called vfork() sleeps until the child has released the mm in
-mm_release(). But exec_mmap() releases the old mm, then waits for
-exec_update_lock and only then switches to the new mm. And exit_mm()
-releases the mm and only then drops it. So the parent is woken up while
-the child is still on its mm.
+Test that a task which called vfork() only runs again once the child has
+left the mm:
 
-It wasn't meant to be that way. When mm_release() was added in 2.2 it
-was called after the task had been switched away from the mm. exec only
-moved it in front of the switch in 2.5.56 because deactivate_mm() and
-the write to the child tid address need the old mm (cf. [1]).
+- when the child execs
 
-The release has to stay where it is as it can sleep in a page fault for
-as long as userspace likes. So take the wakeup out of mm_release(). Wake
-up the parent in exec_mmap() once the task has switched to its new mm
-and in exit_mm() once it has dropped the mm.
+- when the child is killed in the middle of the exec
 
-While at it, fix the comment above mm_release(). It hasn't been called
-after the mm was removed from the task since 2.5.56.
+- when the child exits
 
-[1]: https://git.kernel.org/pub/scm/linux/kernel/git/history/history.git/commit/?id=03a85f8e25d52e15112eb5e146e2766337217ed5
+A parent that is woken up too early only has a few instructions to catch
+the child on the mm. So the parent runs in a realtime scheduling class
+on the cpu of the child and preempts it as soon as it's woken up. That
+takes a kernel with preemption. The tests are skipped without it and
+without the right to use a realtime class.
+
+To kill the child between the release of the old mm and the switch to
+the new one it has to wait for exec_update_lock there. So there are more
+readers of its /proc/<pid>/stat than the cpu they share can run and some
+of them are preempted with the lock held.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/exec.c                |  3 ++-
- include/linux/sched/mm.h |  4 +++-
- kernel/exit.c            |  7 ++++++-
- kernel/fork.c            | 24 ++++++++++++++----------
- 4 files changed, 25 insertions(+), 13 deletions(-)
+ tools/testing/selftests/exec/.gitignore |   1 +
+ tools/testing/selftests/exec/Makefile   |   1 +
+ tools/testing/selftests/exec/vfork-mm.c | 363 ++++++++++++++++++++++++++++++++
+ 3 files changed, 365 insertions(+)
 
-diff --git a/fs/exec.c b/fs/exec.c
-index 1def3165fa51..3cedcbdfedb1 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -851,7 +851,6 @@ static int exec_mmap(struct linux_binprm *bprm,
- 	struct mm_struct *old_mm, *active_mm;
- 	int ret;
+diff --git a/tools/testing/selftests/exec/.gitignore b/tools/testing/selftests/exec/.gitignore
+index b27f4db42f87..24f8f80543df 100644
+--- a/tools/testing/selftests/exec/.gitignore
++++ b/tools/testing/selftests/exec/.gitignore
+@@ -18,6 +18,7 @@ null-argv
+ /set-exec
+ /unshare-sighand
+ /update-lock-fault
++/vfork-mm
+ xxxxxxxx*
+ pipe
+ S_I*.test
+diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
+index 70f090a5f764..7d61203d6547 100644
+--- a/tools/testing/selftests/exec/Makefile
++++ b/tools/testing/selftests/exec/Makefile
+@@ -22,6 +22,7 @@ TEST_GEN_PROGS += null-argv
+ TEST_GEN_PROGS += check-exec
+ TEST_GEN_PROGS += update-lock-fault
+ TEST_GEN_PROGS += unshare-sighand
++TEST_GEN_PROGS += vfork-mm
  
--	/* Notify parent that we're no longer interested in the old VM */
- 	tsk = current;
- 	old_mm = current->mm;
- 	/* Clean up futexes and release the mm */
-@@ -894,6 +893,8 @@ static int exec_mmap(struct linux_binprm *bprm,
- 		mmdrop_lazy_tlb(active_mm);
- 	}
- 	futex_exec_done(tsk);
-+	/* We've left the old mm so a vfork() parent can run again. */
-+	complete_vfork_done(tsk);
- 	return 0;
- }
- 
-diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
-index d7c6a942aa7e..2adfba621713 100644
---- a/include/linux/sched/mm.h
-+++ b/include/linux/sched/mm.h
-@@ -158,9 +158,11 @@ extern struct mm_struct *mm_access(struct task_struct *task, unsigned int mode);
- 
- /*
-  * Remove the current tasks stale references to the old mm_struct on exit() and
-- * exec(). Cleans up futexes as well.
-+ * exec(). Cleans up futexes as well. A parent that sleeps in vfork() is only
-+ * woken up by complete_vfork_done() once the task has left the mm.
-  */
- extern void mm_exit_exec_release(struct task_struct *, struct mm_struct *);
-+void complete_vfork_done(struct task_struct *tsk);
- 
- #ifdef CONFIG_MEMCG
- extern void mm_update_next_owner(struct mm_struct *mm);
-diff --git a/kernel/exit.c b/kernel/exit.c
-index 38de318a07aa..6120f0dc3b17 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -554,8 +554,11 @@ static void exit_mm(void)
- 	struct mm_struct *mm = current->mm;
- 
- 	mm_exit_exec_release(current, mm);
--	if (!mm)
-+	if (!mm) {
-+		/* kthread_stop() waits for this. */
-+		complete_vfork_done(current);
- 		return;
-+	}
- 
- 	sched_cache_exit_mm(current);
- 
-@@ -579,6 +582,8 @@ static void exit_mm(void)
- 	enter_lazy_tlb(mm, current);
- 	local_irq_enable();
- 	task_unlock(current);
-+	/* We've left the mm so a vfork() parent can run again. */
-+	complete_vfork_done(current);
- 	mm_update_next_owner(mm);
- 	mmput(mm);
- 	if (test_thread_flag(TIF_MEMDIE))
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 6d7ca36f2611..7981e9e14c84 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -1412,10 +1412,21 @@ struct mm_struct *mm_access(struct task_struct *task, unsigned int mode)
- 	return mm;
- }
- 
--static void complete_vfork_done(struct task_struct *tsk)
-+/**
-+ * complete_vfork_done - wake up whoever waits for @tsk in vfork()
-+ * @tsk: task that execs or exits
+ # binfmt_misc must not be reachable as an exec source or as a stacking layer,
+ # or an 'F' entry can pin the instance that owns it. Unprivileged, no bpf.
+diff --git a/tools/testing/selftests/exec/vfork-mm.c b/tools/testing/selftests/exec/vfork-mm.c
+new file mode 100644
+index 000000000000..43cdae8e1e7b
+--- /dev/null
++++ b/tools/testing/selftests/exec/vfork-mm.c
+@@ -0,0 +1,363 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Test that a task which called vfork() only runs again once the child has
++ * left the mm, i.e. once it has switched to its new mm in exec or has dropped
++ * the mm in exit, also when it is killed in the middle of an exec.
 + *
-+ * A parent that sleeps in vfork() must not run before the child is off its
-+ * mm. So this is called once @tsk has switched to its new mm in exec or has
-+ * dropped its mm in exit. kthread_stop() uses this completion as well.
++ * The first field of /proc/<pid>/statm is the size of the mm a task is on.
++ * The parent has a mapping that is larger than anything the child ends up
++ * with: an exec'd image of this program is a lot smaller and a task that has
++ * dropped its mm shows 0.
++ *
++ * A parent that is woken up too early only has a few instructions to look
++ * before the child is gone. So it runs in a realtime scheduling class and the
++ * child, which is on the same cpu, doesn't. On a kernel with preemption the
++ * parent runs as soon as it's woken up and the child doesn't get any further
++ * meanwhile. Without preemption the child gets too far for the parent to see
++ * anything so the tests are skipped there.
 + */
-+void complete_vfork_done(struct task_struct *tsk)
- {
- 	struct completion *vfork;
- 
-+	if (!tsk->vfork_done)
-+		return;
++#define _GNU_SOURCE
++#include <fcntl.h>
++#include <linux/futex.h>
++#include <sched.h>
++#include <signal.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <sys/prctl.h>
++#include <sys/syscall.h>
++#include <sys/utsname.h>
++#include <sys/wait.h>
++#include <unistd.h>
 +
- 	task_lock(tsk);
- 	vfork = tsk->vfork_done;
- 	if (likely(vfork)) {
-@@ -1449,8 +1460,8 @@ static int wait_for_vfork_done(struct task_struct *child,
-  * mmput is called whenever we stop holding onto a mm_struct,
-  * error success whatever.
-  *
-- * mm_release is called after a mm_struct has been removed
-- * from the current process.
-+ * mm_release is called when the current process is about to
-+ * leave a mm_struct in exec or in exit. It's still on it.
-  *
-  * This difference is important for error handling, when we
-  * only half set up a mm_struct for a new process and need to restore
-@@ -1482,13 +1493,6 @@ static void mm_release(struct task_struct *tsk, struct mm_struct *mm)
- 		}
- 		tsk->clear_child_tid = NULL;
- 	}
--
--	/*
--	 * All done, finally we can wake up parent and return this mm to him.
--	 * Also kthread_stop() uses this completion for synchronization.
--	 */
--	if (tsk->vfork_done)
--		complete_vfork_done(tsk);
- }
- 
- void mm_exit_exec_release(struct task_struct *tsk, struct mm_struct *mm)
++#include "kselftest_harness.h"
++
++/* 32 bit architectures that only have the time64 system calls. */
++#if !defined(SYS_futex) && defined(SYS_futex_time64)
++#define SYS_futex SYS_futex_time64
++#endif
++
++/* Makes the exec'd image wait to be killed. */
++#define EXECED_ARG	"execed"
++
++/* Exit status of a child that never made it into the exec'd image. */
++#define EXIT_NO_EXEC	127
++
++/* How often the parent looks at a child. */
++#define ROUNDS		16
++
++/* What only the mm of the parent has. */
++#define MAPPING_SIZE	(1UL << 30)
++
++/* How many readers of /proc/<pid>/stat share one cpu. */
++#define READERS		8
++
++/* Size in pages of the mm @pid is on, 0 if it has none. */
++static long mm_size(pid_t pid)
++{
++	char path[64], buf[128];
++	ssize_t len;
++	int fd;
++
++	snprintf(path, sizeof(path), "/proc/%d/statm", pid);
++	fd = open(path, O_RDONLY | O_CLOEXEC);
++	if (fd < 0)
++		return -1;
++	len = read(fd, buf, sizeof(buf) - 1);
++	close(fd);
++	if (len <= 0)
++		return -1;
++	buf[len] = '\0';
++	return strtol(buf, NULL, 10);
++}
++
++/* A kernel that preempts kernel code says so in its version string. */
++static bool kernel_preempts(void)
++{
++	struct utsname u;
++
++	return !uname(&u) && strstr(u.version, "PREEMPT");
++}
++
++/* The child only gets to call exec and _exit(). */
++static pid_t vfork_exec(void)
++{
++	pid_t pid = vfork();
++
++	if (pid == 0) {
++		execl("/proc/self/exe", "vfork-mm", EXECED_ARG, (char *)NULL);
++		_exit(EXIT_NO_EXEC);
++	}
++	return pid;
++}
++
++/*
++ * Same, but the child tells whoever reads from @tell who it is and waits to
++ * be told on @go. The kernel clears *@tid when the child releases the mm.
++ */
++static pid_t vfork_exec_tid(int tell, int go, int *tid)
++{
++	pid_t pid = vfork();
++
++	if (pid == 0) {
++		pid_t self = getpid();
++		char c;
++
++		*tid = self;
++		syscall(SYS_set_tid_address, tid);
++		if (write(tell, &self, sizeof(self)) == sizeof(self) &&
++		    read(go, &c, 1) == 1)
++			execl("/proc/self/exe", "vfork-mm", EXECED_ARG,
++			      (char *)NULL);
++		_exit(EXIT_NO_EXEC);
++	}
++	return pid;
++}
++
++static pid_t vfork_exit(void)
++{
++	pid_t pid = vfork();
++
++	if (pid == 0)
++		_exit(EXIT_SUCCESS);
++	return pid;
++}
++
++FIXTURE(vfork_mm)
++{
++	char *map;
++	long pages;
++	/* The clear_child_tid word of a child, shared with the helper. */
++	int *tid;
++	/* The cpu the parent and its children are on. */
++	int cpu;
++	/* The cpus the test was started on. */
++	cpu_set_t allowed;
++};
++
++FIXTURE_SETUP(vfork_mm)
++{
++	struct sched_param param = { .sched_priority = 1 };
++	cpu_set_t cpus;
++	long size;
++
++	if (!kernel_preempts())
++		SKIP(return, "Needs a kernel with preemption");
++
++	self->pages = MAPPING_SIZE / sysconf(_SC_PAGESIZE);
++	self->map = mmap(NULL, MAPPING_SIZE, PROT_NONE,
++			 MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
++	if (self->map == MAP_FAILED)
++		SKIP(return, "Can't map %lu bytes", MAPPING_SIZE);
++	size = mm_size(getpid());
++	if (size < 0)
++		SKIP(return, "Can't read /proc/self/statm");
++	ASSERT_GE(size, self->pages);
++
++	self->tid = mmap(NULL, sizeof(*self->tid), PROT_READ | PROT_WRITE,
++			 MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(self->tid, MAP_FAILED);
++
++	/* Too many cpus for the mask: the helper takes any cpu it can get. */
++	if (sched_getaffinity(0, sizeof(self->allowed), &self->allowed))
++		memset(&self->allowed, 0xff, sizeof(self->allowed));
++
++	/* The policy isn't inherited, the cpu is. */
++	self->cpu = sched_getcpu();
++	CPU_ZERO(&cpus);
++	CPU_SET(self->cpu, &cpus);
++	if (sched_setaffinity(0, sizeof(cpus), &cpus) ||
++	    sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param))
++		SKIP(return, "Can't make the parent preempt the child");
++}
++
++FIXTURE_TEARDOWN(vfork_mm)
++{
++	munmap(self->map, MAPPING_SIZE);
++	munmap(self->tid, sizeof(*self->tid));
++}
++
++TEST_F(vfork_mm, exec)
++{
++	int status;
++	pid_t pid;
++	long size;
++	int i;
++
++	for (i = 0; i < ROUNDS; i++) {
++		pid = vfork_exec();
++		/* Look before anything else. */
++		size = mm_size(pid);
++		ASSERT_GT(pid, 0);
++		kill(pid, SIGKILL);
++		ASSERT_EQ(waitpid(pid, &status, 0), pid);
++		/* It didn't exit on its own so the exec didn't fail. */
++		ASSERT_TRUE(WIFSIGNALED(status));
++		ASSERT_GE(size, 0);
++		ASSERT_LT(size, self->pages) {
++			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
++		}
++	}
++}
++
++/* Take exec_update_lock of @pid for reading until it's gone. */
++static void stat_reader(pid_t pid, int ready)
++{
++	char path[64], buf[1024];
++	int fd;
++
++	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
++	fd = open(path, O_RDONLY | O_CLOEXEC);
++	if (fd < 0 || pread(fd, buf, sizeof(buf), 0) <= 0 ||
++	    write(ready, "", 1) != 1)
++		_exit(EXIT_FAILURE);
++	while (pread(fd, buf, sizeof(buf), 0) > 0)
++		;
++	_exit(EXIT_SUCCESS);
++}
++
++/*
++ * Kill whoever shows up on @tell right when it has released its mm in exec.
++ * It only stops there if it has to wait for exec_update_lock. So there are
++ * more readers of its /proc/<pid>/stat than the one cpu they share can run:
++ * most of them are preempted at any time, some of them with the lock held.
++ */
++static void killer(FIXTURE_DATA(vfork_mm) *self, pid_t parent, int tell,
++		   int go)
++{
++	struct sched_param param = { .sched_priority = 1 };
++	pid_t helper = getpid();
++	cpu_set_t cpus;
++	int ready[2];
++	int cpu, tid;
++	pid_t pid;
++	char c;
++	int i;
++
++	prctl(PR_SET_PDEATHSIG, SIGKILL);
++	if (getppid() != parent)
++		_exit(EXIT_FAILURE);
++
++	/* Any cpu the test may use but the one of the child. */
++	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
++		if (cpu == self->cpu || !CPU_ISSET(cpu, &self->allowed))
++			continue;
++		CPU_ZERO(&cpus);
++		CPU_SET(cpu, &cpus);
++		if (!sched_setaffinity(0, sizeof(cpus), &cpus))
++			break;
++	}
++
++	if (read(tell, &pid, sizeof(pid)) != sizeof(pid) ||
++	    pipe2(ready, O_CLOEXEC))
++		_exit(EXIT_FAILURE);
++
++	for (i = 0; i < READERS; i++) {
++		pid_t reader = fork();
++
++		if (reader < 0)
++			_exit(EXIT_FAILURE);
++		if (reader == 0) {
++			prctl(PR_SET_PDEATHSIG, SIGKILL);
++			if (getppid() != helper)
++				_exit(EXIT_FAILURE);
++			stat_reader(pid, ready[1]);
++		}
++	}
++	for (i = 0; i < READERS; i++) {
++		if (read(ready[0], &c, 1) != 1)
++			_exit(EXIT_FAILURE);
++	}
++
++	/* The kernel wakes us up when it has cleared the word. */
++	if (sched_setscheduler(0, SCHED_FIFO, &param) || write(go, "", 1) != 1)
++		_exit(EXIT_FAILURE);
++	while ((tid = __atomic_load_n(self->tid, __ATOMIC_RELAXED)))
++		syscall(SYS_futex, self->tid, FUTEX_WAIT, tid, NULL, NULL, 0);
++	kill(pid, SIGKILL);
++
++	/* The readers go when we do. */
++	for (;;)
++		pause();
++}
++
++/*
++ * A child that is killed in exec after it has released the mm doesn't get to
++ * switch to a new one. It leaves the mm when it exits.
++ */
++TEST_F(vfork_mm, exec_killed)
++{
++	pid_t parent = getpid();
++	int tell[2], go[2];
++	pid_t pid, helper;
++	int nomm = 0;
++	int status;
++	long size;
++	int i;
++
++	for (i = 0; i < ROUNDS; i++) {
++		ASSERT_EQ(pipe2(tell, O_CLOEXEC), 0);
++		ASSERT_EQ(pipe2(go, O_CLOEXEC), 0);
++		*self->tid = 1;
++
++		helper = fork();
++		ASSERT_GE(helper, 0);
++		if (helper == 0) {
++			close(tell[1]);
++			close(go[0]);
++			killer(self, parent, tell[0], go[1]);
++		}
++		close(tell[0]);
++		close(go[1]);
++
++		pid = vfork_exec_tid(tell[1], go[0], self->tid);
++		/* Look before anything else. */
++		size = mm_size(pid);
++		ASSERT_GT(pid, 0);
++		kill(pid, SIGKILL);
++		ASSERT_EQ(waitpid(pid, &status, 0), pid);
++		kill(helper, SIGKILL);
++		ASSERT_EQ(waitpid(helper, NULL, 0), helper);
++		close(tell[1]);
++		close(go[0]);
++		ASSERT_TRUE(WIFSIGNALED(status));
++		ASSERT_GE(size, 0);
++		ASSERT_LT(size, self->pages) {
++			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
++		}
++		if (!size)
++			nomm++;
++	}
++	if (!nomm)
++		SKIP(return, "The child was never killed before it got to the new mm");
++}
++
++TEST_F(vfork_mm, exit)
++{
++	int status;
++	pid_t pid;
++	long size;
++	int i;
++
++	for (i = 0; i < ROUNDS; i++) {
++		pid = vfork_exit();
++		/* Look before anything else. */
++		size = mm_size(pid);
++		ASSERT_GT(pid, 0);
++		ASSERT_EQ(waitpid(pid, &status, 0), pid);
++		ASSERT_TRUE(WIFEXITED(status));
++		ASSERT_EQ(size, 0) {
++			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
++		}
++	}
++}
++
++int main(int argc, char **argv)
++{
++	if (argc == 2 && !strcmp(argv[1], EXECED_ARG)) {
++		for (;;)
++			pause();
++	}
++	return test_harness_run(argc, argv);
++}
 
 -- 
 2.53.0
