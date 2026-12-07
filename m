@@ -1,78 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFA49606A321
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 05:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6186606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 05:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4WPZ3BFW
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nQbyXKWm
 Received: by kanga.kvack.org (Postfix)
-	id 6A49A6B05B1; Mon,  7 Dec 2026 00:48:36 -0500 (EST)
+	id D5E506B05C2; Mon,  7 Dec 2026 00:49:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 67BA16B05B2; Mon,  7 Dec 2026 00:48:36 -0500 (EST)
+	id D352F6B05C3; Mon,  7 Dec 2026 00:49:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 594F86B05C2; Mon,  7 Dec 2026 00:48:36 -0500 (EST)
+	id C4CAF6B05C4; Mon,  7 Dec 2026 00:49:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2EB0A6B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 00:48:36 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id B85EC801A7
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:48:34 +0000 (UTC)
-X-FDA: 85516107348.30.BAD38D1
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012004.outbound.protection.outlook.com [40.107.200.4])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 96D5F40008
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:48:31 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=4WPZ3BFW;
+	by kanga.kvack.org (Postfix) with ESMTP id 9A7406B05C2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 00:49:49 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 19DE2808CA
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:49:49 +0000 (UTC)
+X-FDA: 85516110498.21.48BA70C
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010068.outbound.protection.outlook.com [52.101.193.68])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 04ADA140006
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:49:45 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b=nQbyXKWm;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
 	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf17.hostedemail.com: domain of bharata@amd.com designates 40.107.200.4 as permitted sender) smtp.mailfrom=bharata@amd.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+	spf=pass (imf23.hostedemail.com: domain of bharata@amd.com designates 52.101.193.68 as permitted sender) smtp.mailfrom=bharata@amd.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796622511;
-	b=XXQqJpZnNJPcbK0mlICH6g6lf2+oVo7jV0JZ/+oglHtjo/+W9jGTPSKKcs3Rer1EHMRxpJ
-	xAuqsudFs2HcgTyr6Dytm4FDqcBQAtNsj62lyuG9KqbW2+6z9jXdJoeXjDbVR4vT8zMk11
-	xkHiakj15W0lWZ+wBXfJcGoGcfJrUFo=
+	t=1796622586;
+	b=UmSaJavEluheY2vvEsUadwnoPNvB5oM+Fifg+SKcfFNQWXnrk+jHAylfpBI2lVtMTdC3kf
+	vap2BgQuVCkT3mgmfkOTWOqhSqZzsj4Xvzd83ZNcBQNTDJbd6XzSyDvIVzkm8AyjlhZ7Th
+	lgNYbxeNTLNWRs+6OV5K/M6MYCxPkEo=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796622511;
+	s=arc-20220608; t=1796622586;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wM7bHMr9YQh99yom0FOoFtgCBJ6ZUNTIxavlPqPMc3k=;
-	b=20OvDKLqPq1D0r/LlNxtHN2BCv4eITvBXzPURHvpOBuXziZKS4RI/kbwLpPp+FNie9MBMk
-	7z29pHVVnR463znnGTnvKH8kipWzo/T8tLKZYeLosjgGXTqRWcDrYaPWekMYgTKAvPZ9Jv
-	uDAFZMkgv4axwFIxD8QFsjD6En0x5+8=
+	bh=vUJCy6CU3VqZY247E1faVLBf0/WP9V3FCs/mIxmfKDU=;
+	b=Cgb9Ax1qhue/zWeOW8MqFlC1Dpt4n39GY0ErSuIavXTCqIuySGx8Li+Ml4Tnkh4ayHL9h1
+	t88m8jVRP6XpS8c0uXiOKbzCt3+lkWX/Cc6OrOtzwg2+QYRhmkyNEiDDxbeCInwPPMtYxf
+	/bxDeAuya4nJpZjkn1aVaDRgWz33QD8=
 ARC-Authentication-Results: i=2;
-	imf17.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=4WPZ3BFW;
+	imf23.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b=nQbyXKWm;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
 	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf17.hostedemail.com: domain of bharata@amd.com designates 40.107.200.4 as permitted sender) smtp.mailfrom=bharata@amd.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+	spf=pass (imf23.hostedemail.com: domain of bharata@amd.com designates 52.101.193.68 as permitted sender) smtp.mailfrom=bharata@amd.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kX+leChQNtMdV5McDslCX2jCyPdXrO/4ulS9KG6vaZ50UAAnaw4FACqFUSB2RlrUaN3dXFF8mR4tEDnSJG2899IBofMuNyXIz8SVm5YVhOfemsGQA4mxXHKl5xVVi4SsT0jLCLMZ4OURuRF+mag+nhJ7mjlJNP/kwmrXSPdKuWNOG/t6pDpcmJHkfseOqZSfr/4zPgADPUudtGOKyCu52WMAg8HaYrOP6z+b3A8ZotH4dvKk8dOeEsfi1ncN58g7lD5nJcXw4aTWqJ6rwQnyZIrHgjB0jCOtLyP/YHDTv9CrEbK4gQJBjQGaCoMDGzLcUHisetcI2NV/d5w0ROm/Qw==
+ b=vqpcpdDDvApLy6oSoJ20t0VbYLD5Frd6mg9GfdvkjtADJt6BxbxPQuOWC7EOJkjnmwd4lJ93l1QhGFd9ThmbrAOVFwtHVSobiH3pm4Sjxguzy/5vXwn1YXLAdQ3qXGilIS1WiaI988ir5YycD6XRkQDB5h03WFLR3DXXOzfAM7OsbyvRb2Ulhr4R5TtHIa3HXtjfdz7a2CuBFd+9XWtUbE8MXfDdFDQPxKtWEwJ3LUbc8OVcQyBIn3FMrzM7P8A930pQ1mAQRTKgsXg/ak6ESE5TL3rp6eVxBazdWnA1l9UybA/9IDnqHPapwpFVJMwKfC2uMJYHN69l6O0RV8pATA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wM7bHMr9YQh99yom0FOoFtgCBJ6ZUNTIxavlPqPMc3k=;
- b=KHcRJpXb4K66a/SUV50iiqqk2QmftaSTPY8clq7wkPm/+Zyxt46iOwNUhFbWAo2EsXfdWDhu6y6VecVWbOxR6nEF3L8UmK0dm3IRIoryiSkqK6t7WfkYD6rtaQF6EDe68wFNdBYBeByi2RiJu89bpB7eGetl3A6dQJzmEKzdg0xqjrVC37/aZ8xls7STvpr9mW/cEtcpINW2aPurJ7ZRvj1AJnbwdrqy0oRp7lp2C7byZuxFeliZnv62grCuyldA+Zf6shgW9KRjDmQYWidB7VJrsAcGEoMU9AXcgO74FtVWuNrCwUqlXbIT1fjQI//azOvNLxz2hBJZwabp3WUX/g==
+ bh=vUJCy6CU3VqZY247E1faVLBf0/WP9V3FCs/mIxmfKDU=;
+ b=s54kp9Tv87vebrLXhvD8eZTTEGLkJ3MMHl0MuPFxaJFKky0LyS+zV2FpiAfUrxrzJLE+AKMdA0awPMPHyA2nIQJ53zBFh42I9hxonNTJUibkCRQ3xCL/VeQNDRr5Fi5Q/3/VE6XXfe3d/gqDRDtjUUObgz4rxYCA4zKs2ZhL7CAhaPzO1YJ0sKbOdeIPmFFWERWPktR6uCo1rIl+c6AODKg2NhgY5B68EFFOwykmUyzR7ONvfPhGglLlpExyk6WGv4PuHR2KC583osK4cZBiURALBURrCwpyvZ/iifZclgneuEUH2w50nQu5HR8ZmfiveooxLgM5jRLujs0WhHm07g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wM7bHMr9YQh99yom0FOoFtgCBJ6ZUNTIxavlPqPMc3k=;
- b=4WPZ3BFWRfzO0CG92RP/xeyywnMiRYMyuUElaTjB6loCKTd4F7Ddwpmk6sz1KfZWuncggViP/oRQ8Q7uTZq2tj8C89jcX9Lg8y2pFsEH8hWBuT3FjSjgxgF3lkjwWjnzuvAVDol8aN/8C3OERKeyg+Qd7pEidbT5QlypIGIJkJs=
-Received: from CY5PR15CA0151.namprd15.prod.outlook.com (2603:10b6:930:67::19)
- by IA0PR12MB8648.namprd12.prod.outlook.com (2603:10b6:208:486::19) with
+ bh=vUJCy6CU3VqZY247E1faVLBf0/WP9V3FCs/mIxmfKDU=;
+ b=nQbyXKWmBuUnuXnT58DDgcEaP59UvSbx+c3ap//LYXscojiC4knGyRHVJG+3UHx1soX5EAsNDN1TmWnB8O7Jyh18srX3m2Vy9OBJzfkN6H2q/5C6qNrAD/8bylhBYMf3V33NhVnWRO5K7cXvkjspFK9TXuLq1kOwECxyKezC7FU=
+Received: from CH5P223CA0005.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:1f3::17)
+ by BL3PR12MB6617.namprd12.prod.outlook.com (2603:10b6:208:38c::22) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 05:48:26 +0000
-Received: from CY5PEPF00000E88.namprd05.prod.outlook.com
- (2603:10b6:930:67:cafe::9b) by CY5PR15CA0151.outlook.office365.com
- (2603:10b6:930:67::19) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 05:49:35 +0000
+Received: from CH01EPF000BE949.namprd02.prod.outlook.com
+ (2603:10b6:610:1f3:cafe::26) by CH5P223CA0005.outlook.office365.com
+ (2603:10b6:610:1f3::17) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 05:48:26 +0000
+ Dec 2026 05:49:35 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,22 +80,18 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
 Received: from satlexmb08.amd.com (165.204.84.17) by
- CY5PEPF00000E88.mail.protection.outlook.com (10.167.247.187) with Microsoft
+ CH01EPF000BE949.mail.protection.outlook.com (10.167.244.197) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 05:48:26 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 05:49:35 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 6 Dec
- 2026 23:48:25 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 6 Dec
- 2026 23:48:25 -0600
+ 2026 23:49:35 -0600
 Received: from [192.168.0.152] (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Sun, 6 Dec 2026 23:48:21 -0600
-Message-ID: <680788a8-064f-4a3c-ac31-b8706219f77e@amd.com>
-Date: Mon, 7 Dec 2026 11:18:21 +0530
+ Transport; Sun, 6 Dec 2026 23:49:31 -0600
+Message-ID: <be09de02-256e-4a6f-a210-51173c584eb9@amd.com>
+Date: Mon, 7 Dec 2026 11:19:31 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
@@ -113,42 +109,42 @@ Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PEPF00000E88:EE_|IA0PR12MB8648:EE_
-X-MS-Office365-Filtering-Correlation-Id: fe38806e-dfa1-45ed-eaa9-08df5425b671
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE949:EE_|BL3PR12MB6617:EE_
+X-MS-Office365-Filtering-Correlation-Id: 76e3408e-3112-40d2-597d-08df5425dfcb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|7416014|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|5023799004|11063799006|6133799003|3023799007;
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|7416014|82310400026|18002099003|22082099003|10067099003|56012099006|261021123027099003|261022105027099003|261028144727099003|261026140227099003|261102123227099003|261021121427099003|261026121527099003|261009223027099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	qMlCNmFkiSTfBAPPBkFA4loXxuX687/US7gJo+hZiXFJXMURRMbP8MjtLGtY848OCSxX3Mx/8J3kndyRMXoR7twarqG+tWipqNSqxwHDX4MAi/Qhl0nWCS97nbniCWTgzPz1ocrzI4NXTSYQcpMBk0oBogvDGB03RnqtCEfAN9ovV96uwHeHBPS51Q6k/twVq/oyb14BgyWzPSqEIP4zRJJFOXp5yRxARxkYbmeutnABPjuFRDwGAc/N3YOTJEehG8bDcVuXeDPOzn2TERRZ2rFFFBWTRaTtEOdZsMTrtT/KpBsc6QYNSA4GsUhVjGTUaCtKWPZygfP/2t03QcJzrhdIP/vqO+81OBPOmiULFLYW8QegHNzW5cLr/H8enTRRMXmZ/+68gEPlnWm/OQ4PYyUdKhu8KK6uSXbtsT65uJ2h4ndn7wUTqZ3USteRlxk6PrQmC6k4IngEbi1il8pJx9BL13ulqMNQA+7iXL3pRBq35ZgYTPqJY3CroJ1B2WIwsaR4YGfyUlGqc6BZGLhFIfIZM+S2vryRzKr0Y1GdOPCwCwNTyv7S/OxwrBcIx7PKhQazaODMVa5Z8+JoGKweo6XY86zT6yKFIBcdtPF+rFORT5E9J9Jja1f6iocUQRF6EgXrpxFVo5XKeDgsctOaQKCC+IMn2bbbYyIvrNfTlfwx/2LVkIUgVhSvTTFjHl8Yd4CSr5DGM0jDPKibiQ8zfQ==
+	5BLHM1V62bgKcnv1gSAkRyFF1E1ii3Z5R1KyMhgDCjl6obQzOhODEMv2nOICxQnfC7BzLVGGhMsn8woA2x5qL0xxp6rqEDJYTlWlGxhwdaIzEU6owF3XGlDUmX0faoF2mvwhmYXHd9zFNd5e4J3JiCmToHHPsaH/YWDcNKrb1UO8xIf12U0Cz1axtZeXt5k+Ayel8ZN4Kxya5OFUnELoHDoXTB5vH+/ZAzZYZW6kwo3puBuyxOy+1x4pEg4yIGOy0LQNuPXQcLdCLPFurjBFkUgfUvYEYa71tkTcoGKCPEWjef1jlejlBFkBT0ls+YMTLd3b8AWGGR04os5lWJW+/oHepe9JTbgY7BptVU58kqGJuX6H466WPJ4MbzDzsYcKfGhy0caXWGzz2ZU11Wzf/CUys/McKCVZhnRlIN8avOa90/Nr24upAIgdq7BAS/EwUpWsEys4OoAXLL7/lPp9EgJt8+I3v5Narl66x51b84WhrM3bRtznSVXML33i7pI6uR6Qh7jV5bgKnF6aDTc8Y7Rri9GPkUXEkjk7UOu90gRjhBZYYxku8HzTfIbCCmHh747eI/OHwjUz274wnwzhSMKT+GYBvwS/KjkIBdwmWp13lWsdGqQXGaWTAYYHDQuCblFaI4kLzQFmfTFqUvscyApaR21CxwEoFFhmjf15Vl9fPwF2rBIvBIqNv7SLxaYS5rNFBR159g4wLv6LT6mvnQ==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(7416014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261021123027099003)(261022105027099003)(261028144727099003)(261026140227099003)(261102123227099003)(261021121427099003)(261026121527099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	vJgKcYoOSIazxqFcIo+lORWDR03zzBr2kz5pbIoonuzFHKdL3VEJ15FzOwSJeLjbDB+YC9z4cQOeLy07f4JbI5NQ/PdGy43u55YjULjX22r3POtZZko8UDqPb1pI4CDP7LdY2j3KmMI4d4NxO4NQ4yPuI+y1Q86ouvpKje4aEW7LUnJzrrlNkpQIfapBu8U9jTWIEmSBDPBgTwB+vZ7rd1ig7I9Ny20nkP9c8Gi+EI3ZDE43TfG36LGQVRnAgLH5YxbI/EwHPzPgjZS76e14ff27Sc3wI5soyW719qJ5j7BoX3JuvXso0qkEg4TQPwnyBUqdPwBP62JpL9n5iWCSpDObvBRaRcpqwinSW3+ss90XpAYzdt+nXER6icdsdlBKoLRtbFnaYnh4IgAkfeoizStVpCnlRRmTfvrZapV7a7StjdZ8YXSzOqVydq1/9P7Z
+	c3jC7kDyfPQebbmvjJmAMD+0ylrSq6mHxLqPv1aDrOvtY5M1476YxGIaHWtGc3rhBCUUpU7iXy5vzVfDkR7cZDjSdV92nWQBq0J5Whi1+4UgrAwD4WrDmll9FAuZKEYsRgI/Kmq2gOccqAQfjxWd2OOBvEN41FOTrJVWy8Wul7DlxJG0Hi9dOggyUFSkEo85gCDcP0009J4cgJMrTXjuTikCEFozYCHdtWF2RStIXm9J2mXoOd/xUpHuAC1K58taJB0tPlMeljP6YPPgTpSbFn2IjfZYnsmNAt6TBGc74+pqQRAcbKQY1qiqxOZXS9TXJqmTEkNimLiW1Hqq6L7gIrWz3kisLJtDml7sjPei6Xils+DpT3m8uAdvMqFrJjX9m1L+SDvBuDGyF6C0DtjwNjj1t4Af/zxSb2WFnrNuX1puI4fmbVDPKLlr+FAKkUqU
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:48:26.0458
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:49:35.4517
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fe38806e-dfa1-45ed-eaa9-08df5425b671
+X-MS-Exchange-CrossTenant-Network-Message-Id: 76e3408e-3112-40d2-597d-08df5425dfcb
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY5PEPF00000E88.namprd05.prod.outlook.com
+	CH01EPF000BE949.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8648
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 96D5F40008
-X-Stat-Signature: 3b1q3cswezasyqsdprwgcrsa36g3ji9g
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6617
+X-Stat-Signature: iuxczuktu8n1thajfzjyni1j6dtzpwru
 X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796622511-442610
-X-HE-Meta: U2FsdGVkX19CiQnJ2mrTLlSUqd+nvHatv+WCa4n7mj9d4hNsjzEJqVF2lYrTpIv2X+3sT4U9dOsdLIDjQC+jF4qWONH2zugzBggIT9YsoLZoyib+p51MsNOOMno2uk7UaO0wn3UgTH2YII9DX+eTyW5EQxEbZosxjj3iVvk+PtvCGcA5EwaeUPzocORi3JrSoUdH9+uYWBzH3IDBh5PoCFiIVhhxsY4bgv8a6SpRHBQOvT2VVOxLBFvnbS+edKwzsGoHcXkSYY9rUx92V4UBdXV+8wl2N337e/WWZ/vWe9p/cMwettTYHynmYhMB3BKOlX2RHPTAO1L8JhdP1MWc+BJ/LuuScEijprIc2to0cJtU4BWW2bMdKMKfwl04XAvSsOSxqI1Kx+hWn4jgx7js4aeaYMzvA8bSIXm98TVFgS5mL3Mf/WWeM/FJ3RCY4xpsIB0SosdNaaM3sO0SiDzugzKs1BHUDXfXBgjv9LiXc5mTpwvTsNIFtqasQJVed5QIjakOrmeQa2BXaZPp+RpXjnCh03MyZmbU6dgKQXEjEzgANVFFDi7ai1M/JvGCtYPnp7VVE/nfrvhyNE954JoYywZsAkNQMr2+n2rOAmoQfBuu+6TfbnOr11wQfps/KnIvKwOoPHJMOMIKxVF2F9u+oRI31v8pND+nEw/53vTNi64oWoWKwXhkoFSIXjpvt+tEeKFz/1Aek3lhaeIBJ6bZVmDqduqygDzbaT3Q9UYEgzSFDRT31r2a/D0HVGN08TDiMUI1MookhEN8zsmQFoYWfnRhNbcytJpqeIwttcKagyMmPx2Et/tpMq8CD1kHueUPgkYfA8gLZ8sijWdUy308NuL2XbzPGufn/EtgYbS9p9mUE9meINw235h3f0rfolIHSB7aoHFuoeUog3C0AirdpQGi5KZH1uGx/unaWwf/6rR8PMuMHEbmWLQ4QfBloIP8iQIGoJkdkfdHQ36aUa5
- LP4ydiUH
- tthvi3EjWGChPJ/6y5LHPiLZuZ1ei9JSqvNd7kd0HOcPP93E22N1OdBaEwRPND2UxPb7YCUZhk7//YfmSONeVjxJ2PMl8ptkKwghu2h791lQgBUzVNofw1UkserR9Qwo8s+Ce7wR0BUivNjwjj6HU4TlMdhXJy7PjjWND5JcV4Hs7akGjW9R8L3w0133v6yHjuHqkmz2bBM8Ve5nxnxyytQAw5q1wy2qL+rYHED93wqDN4iZ8O3KFWDCaW3Bi67HXP1XXYmpwWIjeLpcYB8TOi2BNVghLV3f72ugRVsbtfwJB0xHOEvY+wIQI9+kjSHvKBfeuxwNZx2lrfBLGQ5H5gR8Kybv+pG8bhQw9Wo2u4MF6vv1hv1RzE1x/cRLQct4MYVJmhrC3fljJEH/nkZ8lVhA4vJFiBNhvxMzCmxLV3pCccnvvJk0Yd4iXptCkSYnrs57Cos86SP8ca5bDY2IicficV8t2UUZaZbUJ1UwOX1Nn656zaKCx/4QmHj98yoA1Mu3G/cI2ENrEIETFU2BorEFgSR2xwXGxu0yKoIKLsTyabGXPH8dzEoHhddgTDWruphWwQTGC0nFN9hfQh7fV5FY8Nl5jdu6GG8Lst2y+fJffPEkZJ111vQTckECMmfmRqypWQEXjQT4+z07R0vYlh3YppsGzJCXvYBmdS4YmpTsO62Nl7tO/AcYtHHMUPOWOD9k0NbLPIFwHcK7Kcf1ZVqsrR9NfbudHWtDfZo4bFnvPwFJwKfqIH0u31ke2fxQGW1Sp9ikImxz7sJlYkHytYH4S1Y5ZFvzfvwIFN5Kl5AjKMgcFwWEHN3aNqA==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 04ADA140006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796622585-522370
+X-HE-Meta: U2FsdGVkX1/jk6fhFKDnSc28xrU+NPrWsi3s4mQ8mcgvGXJXrqVN4dax41xpc7xiFcpdWf9PO1u52xDBS3RIgPT17ch6A3Z0oYP1+MUKYYb23E06C8neX2dNRT/KTh5ZPxo9cxL2RnbuNcETgScttysLEgAfK8+mClf1ksQLMeBneo/J6rCTjHAFCYi4HGY4FJczKawalfJYN2dA6y7ADbFbTEdg2yYh9GzKRfNqRvyp1EpJUkmuZIVfgU3x6K4V7uafNWkZ3UARxG3uzj3BjcBTNlMpR4Ye74MvhZRBhBj4GVn1u7hLGCFPw56QH9htQe7HYTzahrMLUOZLs5CBLgFmLhos0hj/QdogRbHZ2WRdX5Vc66W/d0ahQ/czBexRIXGciy+VAcxzzSbBp9Tm0hORbG/YjPGuSXUaXklgvJCQSz9votauxZMdQoisZj5nS25C/qmHRcjJOhdDBPsrhW4+dGt0SB/DEHXaaAsRH00be8NIXouSOw5sDXiW1WVqWyDBGgwFAcsxD6N0cq11l88RiskZFJBxUbFbE/gi44f3q8ihg9Njl1+LUS9paDe4ZF5eS+hM212CxS9cZ9TgFEUIpLKZQuVyIjcEBXtl8oAEQ6aPEu3VKQLJkJsnLUuErDxGaGQJ+s1LsGXpB1iWM1MkwQ0ZNtKU0I9lTKil57zfS8qaFAsOdmefJfcISbw2WlU1K1J2xt7zNQuUcW052FjiUNHnGaoPdQLawaIE7TMswyaupG/M7ozfzkRT5fsSqNm+H8rnzToTkpGst0CE2qIXsn0u39oqNZ/w/TGzCjGHGRlCTlupW6NWej99yCrGzKT7Sx5H4jbsEumUxLZhzG+dnz5MTS8xabYViJro+Qz2BIGX+GY6AvjKKhDUyP9qdXb+/JklWaVGTbB0NAqZ76dlIRipvosAC87wAASw6KnrgrSB2oTMe8HK71o7utAAcgqyGlgui79Kzg2rGDB
+ pOsttyyN
+ t2TDpWzYtSb2H+pugFIhvqAKPvr2zlD58eM/q29vRMq99YUM3+nAxJGJVmGjNloKa/j3xaYCk6Asr5eftsbzM0WwsqFw1s/r7SwqrI7ZmfWwGgY5V3OQIctUKBJZccTl0veyQIPkQeCeInxZwwNDaktyEDhlvdoeI0z1s8cIUL4S9pjJMnuqvwdP8MsO96AnoYlgOj1lU1+aVll7g4sTUGmK+fIJmNgessco5TQ8TUww0RGZlqxzVVHGnUoczXHmkTHUMSHFT/l1rPYvYrzv3Xiy88pfS5ViMrtUlw8HWbXi2A4BdzX8rFzIV+yE3FItn9aV5SWsRmdHUM6OfZ8Ako604xnr7OqB0wTVaEP95Syfx79cQcO2t6JUyMEh6RLtu+O+AvWbJZzJqdbnbYfdSqagZ9td5S/c90lsGvCmbMfj5Dv7hxF51TK4H71on11NdWR9IuFpDpSokf05nBM/DTqTqywtoIRsl5zi6XuOo0CMnoDM63/WhtQ3kp+a+z2ef/ZhMA8d1b/iAJ9eeH0psHY3dADnPWEpaBU0aZ1h2du8WvbcCkaYpetW9xPl9hnQONp/2+W/LJoKAWooj+WMUuvx0Gi0EiHUU1xih3gy3FPAsFbBzNG3izdvqZsXT+VOfK3Hhd8EoASOC9O81S2lxeqAHTit0GO3uu5Iretc7+LofD4VVqGJ1p3KHata9Cc/Fi8HUu68csnbr7MGemzo9lSf1hj6OsZnmfzCvmobBbYYbDk8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -164,171 +160,90 @@ On 07-Dec-26 11:13 AM, Bharata B Rao wrote:
 > node, comparing NUMAB2 on the base kernel (sync, migration in the
 > hint fault) against async-mig (kmigrated, default batch of 64).
 > Detailed results for each benchmark follow as separate replies.
-Redis GET latency: NUMAB0 vs NUMAB2 (sync) vs async-mig b=1 / b=64
-=====================================================================
+NUMAB0 vs base NUMAB2 vs async-mig NUMAB2, W32 pointer-chase phase shift
+=======================================================================
 
-Machine:  AMD EPYC 9756, nodes 0/1 DRAM (with CPUs), node 2 CXL
-          (memory only, lower tier).
+Machine:  congo, AMD EPYC 9756, nodes 0/1 DRAM (CPUs), node 2 CXL.
 Kernels:  7.4.0-rc3-base+      hint fault migrates the folio itself
-          7.4.0-rc3-asyn-mig+  hint fault records the PFN, kmigrated2
-                               promotes; kmigrated_batch_nr 1 or 64,
-                               kmigrated_sleep_ms 100 (default)
-          All other NUMA balancing tunables at defaults.
+          7.4.0-rc3-asyn-mig+  hint fault records the PFN; kmigrated
+                               promotes in batches
+Workload: pghot_phase W32: 32 threads, eight 1 GiB phases on CXL, 4 KiB
+          pages, 8 GiB, 83,886,080 dependent loads per thread per phase,
+          40 s spin warm-up so each phase takes all 262,144 of its hint
+          faults in its first lap. Defaults for all NUMA balancing and
+          kmigrated tunables except kmigrated_batch_nr as labelled.
+Cgroup:   every run is inside one cgroup v2 group which is a child of the
+          root with the cpu, memory and pids controllers. The memcg is
+          therefore active and the benchmark's 8 GiB is charged to that
+          memcg. The cgroup PSI rows below are this group's pressure files
+          and count only the benchmark's tasks.
 
-Workload
---------
-redis-server 8.8 (jemalloc, io-threads 1) on CPU 64 (node 1), memory
-policy MPOL_BIND nodes 1,2 with MPOL_F_NUMA_BALANCING. 62.2M keys with
-1 KiB values are loaded with numa_balancing=0 (77 GB used_memory,
-81 GB RSS), then the whole process is moved to the CXL node with
-migratepages. numa_balancing is set to 0 or 2 when the measurement
-starts. Node 1 has ~256 GB free, so every lower-tier hint fault is a
-promotion candidate (no hot threshold, no demotion).
+Results (mean +- sd over score runs; each boot runs its own configs
+interleaved)
+-----------------------------------------------------------------------
+                          base       base        async      async
+                          NUMAB0     NUMAB2      b=64       b=1
+  runs                    5          5           5          5
+  busy_s (s)              198.7+-8.5 84.6+-1.1   85.4+-0.6  85.5+-0.6
+  busy_s range            184-206    83.5-86.3   84.7-86.2  84.8-86.2
+  pages promoted          0          2,097,151   2,097,152  2,097,152
+  migration failures      0          0           0          0
+  user CPU (s)            7,144      3,694       3,861      3,837
+  benchmark sys CPU (s)   0.20       23.3+-0.7   4.30+-0.18 4.39+-0.24
+  kmigrated2 CPU (s)      -          -           2.48+-0.01 4.13+-0.07
+  sys + kmigrated (s)     0.20       23.3        6.78       8.52
+  first 6 laps/phase (s)  1.015      0.489       0.612      0.686
+  cgroup memory PSI (ms)  0          0           0          0
+  cgroup CPU PSI (ms)     1.8        5.2+-0.8    0.72+-0.10 0.63+-0.07
+  cgroup IO PSI (ms)      0.01       0.02        17.3+-3.0  1.2+-2.5
 
-Load: memtier_benchmark 2.5.1 on node 1, GET only, uniform random keys
-over the whole dataset, 8 connections x 12,500 req/s = 100K GET/s
-fixed, pipeline 1, 900 s. Redis is ~35% busy at this rate, so the
-server is not saturated.
+Async-kernel NUMAB0 on the same boot as the async runs: busy_s 185.7+-9.7
+(n=3), benchmark sys CPU 0.17 s, same PSI as base NUMAB0.
 
-Two pageable-memory variants:
-  4K   redis default (disable-thp yes): 20.3M base pages
-  THP  THP=always, disable-thp no: 39.7K 2 MiB folios (100% of anon)
-
-Metrics and where they come from:
-  client  memtier's own latency output (round trip over loopback).
-          Whole-run p50-p99.99 and max are memtier's standard
-          figures. Promotion-phase ranges are derived: 30 s windows
-          built from the per-second percentiles in memtier's JSON
-          time series (request-weighted mean of each second's value).
-  server  Redis's built-in latency tracking (INFO latencystats) and
-          INFO commandstats for GET. These are standard Redis
-          metrics, but they are cumulative. The benchmark dumps them
-          and runs CONFIG RESETSTAT every 10 s, so each 10 s window
-          has exact percentiles; "worst window" and the whole-run
-          totals are derived from those windows. The figure is GET
-          execution time: a page fault taken while executing GET is
-          included; work outside a command (e.g. task_numa_work on
-          return to user) is not.
-  CPU     redis main thread utime+stime (/proc/PID/task/PID/stat)
-          divided by memtier's request count. Network syscalls
-          included.
-
-Fault timing comes from a separate run per config with fentry/fexit
-probes on the redis main thread (handle_mm_fault,
-migrate_misplaced_folio, migration_entry_wait, task_numa_work) and on
-promote_misplaced_memcg_folios (kmigrated). One run per config.
-
-Results, 4K pages
------------------
-Whole 900 s run:
-
-                              base     base     async    async
-                              NUMAB0   NUMAB2   b=64     b=1
-  delivered GET/s             100.0K   99.73K   99.91K   99.91K
-  pages promoted              0        20.07M   20.06M   20.07M
-  GiB in DRAM at 360 s        0        66.5     65.8     66.2
-  client p50 (us)             31       31       31       23
-  client p99 (us)             47       55       47       47
-  client p99.9 (us)           55       79       63       55
-  client p99.99 (us)          71       535      95       79
-  server GET time (s)         142.9    126.4    109.5    110.4
-  server GET mean (us)        1.60     1.42     1.23     1.24
-  server p99.99, worst
-    10 s window (us)          17       366      15       18
-  redis CPU per GET (us)      3.79     3.65     3.43     3.47
-  - last 300 s (us)           3.79     3.22     3.16     3.20
-
-Promotion phase (first 300 s, 20-89K hint faults/s). Ranges are over
-30 s windows; client values are the request-weighted mean of
-memtier's per-second percentiles:
-
-                              base     base     async    async
-                              NUMAB0   NUMAB2   b=64     b=1
-  client p99.9 (us)           49-55    170-359  58-64    54-59
-  client p99 (us)             47       47-63    47-55    43-53
-  server GET mean (us)        1.60     1.55-2.65 1.30-1.95 1.31-2.06
-
-Redis main thread, fault probe runs:
-
-                                       base     async
-                                       NUMAB2   b=64
-  page faults                          20.56M   20.07M
-  time in page faults (s)              42.45    15.71
-    - in migrate_misplaced_folio (s)   30.47    -
-  mean fault (us)                      2.06     0.78
-  faults > 131 us                      10,058   0
-  migration-entry waits                0        26 (1 ms total)
-  task_numa_work time (s)              6.71     4.21
-  kmigrated2 batches / time (s)        -        326,847 / 25.89
-
-Results, THP
-------------
-Whole 900 s run:
-
-                              base     base     async    async
-                              NUMAB0   NUMAB2   b=64     b=1
-  delivered GET/s             100.0K   100.0K   100.0K   100.0K
-  THP migrated                0        39,370   39,367   39,368
-  client p50 (us)             31       23       23       23
-  client p99 (us)             47       47       47       47
-  client p99.9 (us)           55       159      55       55
-  client p99.99 (us)          71       287      87       87
-  client max (us)             511      911      303      319
-  server GET time (s)         119.6    66.5     61.7     61.7
-  server GET mean (us)        1.34     0.75     0.69     0.69
-  server p99.9, worst
-    10 s window (us)          4        126.5    4        4
-  redis CPU per GET (us)      3.50     3.00     2.95     2.93
-  - last 300 s (us)           3.50     2.93     2.92     2.91
-
-Promotion phase (first 90 s, ~450 PMD hint faults/s, ~230K pages/s):
-
-                              base     base     async    async
-                              NUMAB0   NUMAB2   b=64     b=1
-  client p99 (us)             47       148-165  45-47    46-47
-  client p99.9 (us)           56       256-287  61-62    60-61
-  server p99.9 (us)           4        125-127  3-4      3-4
-
-Redis main thread, fault probe runs:
-
-                                       base     async
-                                       NUMAB2   b=64
-  page faults                          80,089   41,784
-  time in page faults (s)              4.87     0.04
-    - in migrate_misplaced_folio (s)   4.80     -
-  in-fault THP migrations              40,644   0
-  mean in-fault migration (us)         118      -
-  migration-entry waits                0        2
-  kmigrated2 batches / time (s)        -        2,761 / 5.60
+pftrace run, benchmark threads only (one run per config)
+---------------------------------------------------------
+                                    base NUMAB2  async b=64  async b=1
+  page faults (all)                 2,097,156    2,122,003   2,098,804
+  page faults (all)                 2,097,156    2,122,854   2,098,852
+  NUMA hint faults                  2,097,152    2,097,152   2,097,152
+  time in page faults (s), total    21.80        1.88        1.42
+    - in migrate_misplaced_folio    12.75        -           -
+    - in migration_entry_wait       -            0.55        0.004
+    - remainder                     9.05         1.34        1.42
+  migrate_misplaced_folio calls     2,097,152    0           0
+  migration-entry waits             0            25,299      935
+  mean fault, total (us)            10.40        0.89        0.68
+  mean fault, remainder (us)        4.32         0.63        0.67
+  kmigrated batches                 -            32,771      2,097,152
+  time in batches (s)               -            2.32        4.42
+  kmigrated per page (us)           -            1.11        2.11
 
 Observations
 ------------
-1. Promotion helps this workload. Once promoted, GET executes in
-   ~1.2 us instead of 1.60 us (4K) and 0.66 us instead of 1.34 us (THP)
+1. Hot page promotion helps the benchmark. NUMAB2 finishes in 84.6 s (base)
+   and 85.6 s (async b=64) against 198.7 s for base NUMAB0: 2.35x and 2.32x.
+   NUMAB2 runs promoted the full 8 GiB.
 
-2. With sync promotion the promotion phase raises tail latency, and
-   async-mig removes that. Async-mig keeps all three at NUMAB0 levels
-   (server p99.9 3-4 us, client p99 ~46 us, p99.9 ~61 us).
+2. Moving migration out of fault context cuts system time.
+   Benchmark system CPU falls from 23.3 s to 3.91 s (-83%) at b=64. Adding
+   kmigrated's 2.47 s, total kernel CPU spent on promotion falls from
+   23.3 s to 6.38 s (-73%). In the bpftrace run, time inside page faults
+   (inclusive of migration on base and of migration-entry sleeps on async)
+   falls from 21.8 s to 1.88 s (11.6x) and mean fault latency from 10.4 us
+   to 0.89 us, with no migrate_misplaced_folio call left in the fault path.
 
-3. The work moves off the latency-critical thread; at this
-   concurrency it is not reduced. At 4K, redis spends 42.5 s in page
-   faults on base and 15.7 s on async, and kmigrated2 spends 25.9 s.
-   The sum is about the same as base (1.29 us per page in kmigrated
-   vs 1.52 us in the fault). With one faulting thread there is no
-   fault-path contention to remove.
+3. Batching does not hurt through PSI.
+   Memory PSI is 0 for every run of every config. CPU PSI is below 1 ms on
+   async (base NUMAB2: 5.2 ms). IO PSI is the one signal that rises: 17 ms
+   per 85 s run at b=64 (0.02%), against 0.02 ms on base. It comes from
+   threads waiting on pages kmigrated has unmapped for a batch.
 
-4. b=1 and b=64 perform the same here. Redis is single threaded and
-   touches a page under migration very rarely (26 migration-entry
-   waits in 20M promotions at b=64, 2 with THP). So the larger unmap
-   window of a 64-folio batch costs nothing measurable.
-
-Caveats
--------
-- One run per config. p99.99 and max are single-run values.
-- Probe runs add fentry/fexit cost per fault. Absolute fault times are
-  slightly high on both kernels, and latency figures are from the
-  runs without probes.
-- No memory pressure: node 1 never fills, so demotion, the hot
-  threshold and the promotion rate limit are not exercised.
-
+4. Single folio async migration is not advantageous; 64 is a good value.
+   Compared with b=64, b=1 costs 67% more kmigrated CPU (4.13 vs 2.48 s),
+   1.8x more per page (2.03 vs 1.10 us), and delays promotion: first six
+   laps of a phase take 0.686 vs 0.612 s, and the per-second promotion
+   counters show about 2 s per phase instead of 1 s. busy_s is the same
+   (85.5 vs 85.4, sd 0.6 each), so completion time does not favour b=1.
+   What b=1 does win: IO PSI (1.2 vs 17 ms) and no migration-entry
+   waits.
 
