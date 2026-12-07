@@ -1,94 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7B71606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 08:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16158606A321
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 08:52:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6gS3GvM
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=iwwm1Pb/
 Received: by kanga.kvack.org (Postfix)
-	id 2449F6B05B2; Mon,  7 Dec 2026 03:49:43 -0500 (EST)
+	id 112DC6B05B3; Mon,  7 Dec 2026 03:52:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1CCC96B05B5; Mon,  7 Dec 2026 03:49:43 -0500 (EST)
+	id 0C3B36B05B4; Mon,  7 Dec 2026 03:52:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0BCFF6B05B7; Mon,  7 Dec 2026 03:49:43 -0500 (EST)
+	id F1B0B6B05B5; Mon,  7 Dec 2026 03:52:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D1CFD6B05B2
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:49:42 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 506E01C3988
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:49:42 +0000 (UTC)
-X-FDA: 85516563804.30.BE1A3AC
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 9626920012
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:49:40 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I6gS3GvM;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D386E6B05B3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:52:55 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 727C3A862E
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:52:55 +0000 (UTC)
+X-FDA: 85516571910.05.43404E3
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	by imf26.hostedemail.com (Postfix) with ESMTP id B51EE140004
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:52:51 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=uniontech.com header.s=onoh2408 header.b="iwwm1Pb/";
+	spf=pass (imf26.hostedemail.com: domain of zhaozhengzhuo@uniontech.com designates 54.204.34.130 as permitted sender) smtp.mailfrom=zhaozhengzhuo@uniontech.com;
+	dmarc=pass (policy=none) header.from=uniontech.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796633380;
-	b=30GbYE5z9JJAW0jkCpNi/ka1diDICQ2qSPCDmFa34l0+NuNqtl85Sfric6LrplTZC0cvgr
-	p3TR+/+5I6DNbsTChVyly+/SfP/pNePppceQZDuKkxbh0mgGPjHL6Z4ifJZKvfiLpwv4C5
-	6bMkgH/eL3coqAkbmOiK2y3wCoq11Xs=
+	t=1796633573;
+	b=sAuEpX+ZA5o2KKaxtup9bp2jdfCkPOTTrmNayr2Kcls4QgW6gvt6w76sSMyThRiBVt5WMq
+	6nk1pp9NQe7h29KCEFJaGtW9VnysEj1u75Jc1BFNmSC4+aWqBgrx+cxrxkKtuuYXNdtfY2
+	vPPzMGL/migVU3YAVKjgQvP7YKpzwFc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796633380;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zRb6VY8lDYXLCy/IPqv5nA+hnE05IjMGZJavdDD9A+M=;
-	b=AkmMrQnPgPK3a7WmWM5575d5ctS09PzLjyD13aIpnE8wsCwtS3As9eefUJQCirrBikDW7C
-	NFyuH+5AxNPIbYuxHNYXScKa+lZZQy4FdzJ9QMKtmlhnTJyI7KotkPdU6CVk3KqPBzj/H9
-	NM+BoCDspSy7n8LHuvaiymgXxQ5MPYo=
+	s=arc-20220608; t=1796633573;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=mEQ1AtQTzZkfhtq0tV0D56CfBhY58LKyxo3kL8GBd9I=;
+	b=Ph7ZutM3ZQwDoQqWLpiGZ22CRC1Cde127AwYOXVXmG8X/Z6EHRBLEjoSJzcQU6tp/seSfz
+	BdHYUmJ8t/pqGSSK1jDqCjeJXa89Mhl6pY/7vOwMKWSczAMSkEICTSMDE7xdAzIwmeYtb2
+	aHXYYWjdBnOkxY3wcDcguwYN6uIbdps=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I6gS3GvM;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 97FE14245B;
-	Mon,  7 Dec 2026 08:49:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0940F1F00936;
-	Mon,  7 Dec 2026 08:49:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796633379;
-	bh=zRb6VY8lDYXLCy/IPqv5nA+hnE05IjMGZJavdDD9A+M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I6gS3GvM/CnJI6pGwEbySUQo19JdpxbLIUXHtEYrW8oN1inrTpAJ0adLKqbEbHaWw
-	 M3ojcRg/1q4J92LEXyXKjkEgLRNvwLRrRiIxwEij77AI5Yi7T47tqyi3zymDiRM+kW
-	 8wtdIOUxfJKSwoM/0VuK19cesuf0V5dF0CfceJuAxNQ23mYNtaHFVSphyr9IilsRBx
-	 DB9XWGbcICJz0ZjbvCicUsVry54qPrVDigQARrMmanWyJCjM09OBUn3WPWV09XW0YR
-	 oRuzve9nq1/dzjUglwKVugQCPqrSGuamLXqwKDRdV+cjMWRfqfaJkYXRWsJ4gsIDc9
-	 YhL8RjnxSeTyg==
-Message-ID: <sashiko-outbox-253627@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 5/5] zsmalloc: back off deferred compaction on
- no-op runs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Yosry
- Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Barry Song" <baohua@kernel.org>
-Cc: "Brian Geffon" <bgeffon@google.com>, "Minchan Kim" <minchan@kernel.org>, "Richard
- Chang" <richardycc@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Xueyuan Chen" <xueyuan.chen21@gmail.com>, "Xueyuan
- Chen" <xueyuan.chen@vivo.com>, "Nanzhe Zhao" <nzzhao@126.com>, linux-mm@kvack.org
-In-Reply-To: <20261206084905.2849666-6-senozhatsky@chromium.org>
-References: <20261206084905.2849666-1-senozhatsky@chromium.org>
- <20261206084905.2849666-6-senozhatsky@chromium.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:49:38 +0000
+	imf26.hostedemail.com;
+	dkim=pass header.d=uniontech.com header.s=onoh2408 header.b="iwwm1Pb/";
+	spf=pass (imf26.hostedemail.com: domain of zhaozhengzhuo@uniontech.com designates 54.204.34.130 as permitted sender) smtp.mailfrom=zhaozhengzhuo@uniontech.com;
+	dmarc=pass (policy=none) header.from=uniontech.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796633546;
+	bh=mEQ1AtQTzZkfhtq0tV0D56CfBhY58LKyxo3kL8GBd9I=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=iwwm1Pb/1Mjoqi1b/EEzjQwSB3nz9oMXTY7RhrjEgBi1Vteineu62U2/PebpgTcqn
+	 eC94rUrOpfdYeyv0Dk0Xt3Tn23icZTK3vEX3G1PvOoPN30Ip0R9SPMIMYCUrmP2f+z
+	 L40YH0tYG56m8bR4+hdOSsDcDVCOF32YrAzkYLaE=
+X-QQ-mid: esmtpsz11t1796633541tc656c106
+X-QQ-Originating-IP: VzWpNd/URW7j1r+18lJb/2aEH+olrOhaJIBoaGCAH6A=
+Received: from PECI3347 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 07 Dec 2026 16:51:39 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 1491536306664406038
+EX-QQ-RecipientCnt: 7
+From: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+To: Alex Shi <alexs@kernel.org>,
+	Yanteng Si <si.yanteng@linux.dev>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	linux-doc@vger.kernel.org,
+	linux-mm@kvack.org,
+	zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+Subject: [PATCH] Docs/translations/zh_CN/mm: fix CONFIG_SPARSEM_EXTREME typo
+Date: Mon,  7 Dec 2026 16:51:06 +0800
+Message-ID: <348AF72591419D23+20261207085137.917042-1-zhaozhengzhuo@uniontech.com>
+X-Mailer: git-send-email 2.50.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: Mf+wQkWJ2TuY/InCumzVqN/6j1JPq23dXUlQu8HQAObRbWGrZHE7wdjZ
+	k+Me3mFM2O0xIkk4we8nDuvjmcWXXot1h5awSDgNND4Oh1aeBiilqjZiUY/AHtBSFbRqLDz
+	AinzQuO3i7jJEnRwis1QGLRJHPuFUNLRf/4S2Bp8Dqr5oENuxLgVITZsMS3zx3cBrLPND7U
+	9UeXDqe7DqWr2oKidBJgDymLQbg5GduUe0ur37JApYo5vW0W6+EZFA2lgEYlnYJWayQPoM2
+	RSHwceDdr594GbDLJ4AHV1T2qo7SlYub0c8zy3i1AvFOU5dtR+aDZKVJ4u232qQJnJG2Qxb
+	O6N8yxSMuoEsIg0Ye0u4dGeOctN0B1cuy7XnTBU19Y+t5t5Ey4CUqd1e8mtX4yYaFZrnwJV
+	VJcmYZsG5BLIG3lOv8pmOG6pyspsteQd5dpTE0QjbAv+LUXWhpO8Jl72szRRyLjKNKbE4y/
+	VzvHnhPZHLLQH2+SZ4iONKG2o8jI/C3keZn4h4UxIZiGg1YIVAig0MLAoHi6imML/UN/Jj/
+	Ia9jhtbkCP0Lwycm933VWeymtlBrBgYUEDmOGp8uaTszTrbAvdTtX3YTcBQG1vLU7L8mm1F
+	+sZSiDc4BPCZxGZgjfLx6Ru2CP7yssD324g88mP6+TCH5BHJAeTj16apQjV1pRZQu9zzspU
+	thcgkde0kTj08Ayn05sLjpdw79x0NXtlPsR1/7LucXbwWF1dVHVlk5ZCEtu2ocb4fERORaW
+	hVE2nXk867l1aSrn3hqgI9m7/69MWcnYA6/apFv6mEAdKHS2+bI9y2idGBPWL/kNt6qB9z+
+	iYBql5PU3apUcN6tubO+dR+WrSEzRRR530ki1jOOz75oOzKN+zkgueZL3xsvtP9+FuDgeqc
+	9dxEIWLYvy6k/lYapu0OBlZTCnLXrfCRzmRm3TwCKg2hf+3d/bDJ8j7SAsaOtNzpU1hrN9X
+	RW/BxWLPuN6R9hd3r+vyLcBpby41aQZlvocv+I8fGOodV1e7vKzuxmxjOPqxsL/u8AErYve
+	miochZ7PB/ZLPFqVJpt3Jj164ukXJLRaRMHv388jmOLfVnzDgHK4qQrnfYdkg=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: B51EE140004
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9626920012
-X-Rspamd-Server: rspam03
-X-Stat-Signature: mukgsrke9hmiakapwu59a17ti6u3oae9
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796633380-936400
-X-HE-Meta: U2FsdGVkX18DhToX+0T7HDZ5mMK0v3ib5GrA1RFKB+1oTMVL5jBT70dITX7pv3/DVoQsPRyYvZfAHNZ480zT6aYQQe/FzRcY1op6ox0RS+LY84/hDoNJslC9WE7APy9fuVdss0KHWAJGHdwUFEdBRV+l6Gl9eaFSafaDqYsEnnYEKRw5g70R1bhgR0Osmw12176d30g6cLuwV38jcBKYXb3CZWwcVK9QoBGpPl2e2QXCILpkbLVKr64o7rC5wCsboBiYxBSGDOqlbE8g26hrSSbnEU1nYpGYZIGa9QUQbrHXrhnlNKb/hY19Gwdi5JhVmTqiHUjqwNkbA5dM09q0YkwzqZVzIYMeoD48x4IoUYT7L3EGpbKkoevecJkcH133u6oQSkSUwG/iLWRH7Lu+gZR1mC1U2gUKMZ3I6KdTmshkfEb+O8K9aL0/lfeGQbdjvY37K3VKVYQHHU1tV+Zhi33Ui3wHTy4aRUBT1sy/YSTQhZGxF+f+eGd+SpOForf43ZO9ThKvA5FL0xkBuCPz8wqW3gY5qT+nQkj1AxW1X2BcovTy1NqcgcAHuVRy+dIHVui7JEUrbnwOyuxZ97oUJR5Wrx/9+P4alj0zXA+Op7zX5Xavnay5/EFGTCMHeenfcuXFgDKpMHqhdqWQiUXHxbIU02SrCeYq0E720TgUMUknP+ON5UH//0179mYqFFaUwVMa3qwzFwgHsPxByUcQ6toSc6wL5TdHKw1w72da9IVENjH+L4S0MW8zXyEJxj17PNstwr/emahH1Ig+XM+94RINu9Nx+dItfF4pk+MZHppqaZ3Jjv6CaMl7vj0FQR3EtBZul24G8+NGAAbuENwqeDopHvpo247+48DtjGy3ze9WOVb4Spo95YtSW1eIsYOQym9HUlO50+0zdUFsNHqt3zYbSmKd2puVXh22+h7MYIXlQ3jhEcCuhyNBym57MUwJSUMuoGcURyU4qVVQcCs
- xviV6VRq
- RRbqiibNrM7BrtdwFJrnP4J7nuoKWx8QBP7CYVy35zZB3D0u/yglAWIOaFJ+eYKOhH8CzipeCgNEIC1cYW2ERc3DSYpUz9v/USny96kR8sCrVtF7hxbcgN6EyQ59CnE6+/dVo8IPi6BUSLRj8CNTXfzzXN7L8h6EM8ki+EN5GDkj7Zk2ClxWszro2l1nIzHXQEWSVmd26jpL/0ingqy2aY7NT0tN6cGqqs0DG5+xt+o7OdWE291px9RJYbmZz12IqfxYBufEecVTINl+ZNxywuPBxjbFm70NnwGgSLxpfuuDkYDHFasXgfnmnrG3peRYQ6cm7LEpZVuHM3QZJoua86rKeufnQmUeNlOW0TyCa0qajvGK60Sr2NCRIPeahVi5j0OlTHZLY8WmVozOSel41ToiVenzTPvKEMGHnYa59owia2zT+8l5LEHtgmEJJKK1OtG3T0e4MPEYyHnk5vFFMdtTC7WGcghaKTPxDoMivQbyPoOcaxZdGlc5lYOYa/+FnRqaCMHM65BfAmaSDYlLjnQeQvlYNbCB9Cvb8SFvgqaDp/ibywu96CCSnnx8jiuNy0YXhdoAwIt/34LS8ExnrrwhUKa5rj6bHLwU65LDnJWiHCZax4G6zG9LPh+I971DgIEDPRUIVdNQwcQlukRNNKg4VmNxHF3Z8dgCaJAUBQdlXQGrgoIlOt5O03R8I4RCOyO9rnYSEX52yjvsQx5WN4lhv3kMnZp8UogLrQ+VPgpnv+UnFyiZR+ovD4V95Res4ZNKDkEuOdwvjnZmhfwYnHyO0zpERquW+pNv9GE1wnQCQmKq8NarZMELDCO6Qi+V6Tdn7oDNunyLPx7a9lgFVf135Az/dptqM3yye25ZxfEV3ZfFkBq80vqW1dS5kJB9XF3JEf77Gp9+FuCo=
+X-Stat-Signature: 76qyzmnsksdcxbp94pk3yfy3uqk3gpnw
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796633571-48636
+X-HE-Meta: U2FsdGVkX1+/vteYX4KVPlUgb+mC0xjNw8zZgNy63B7UV8ncOmTA+2j6BNGJVKCN7/NjMJe4tWo0gPNS2IovNYvTE2/TqZDAfDI+AoDWL5izEqqttP1hhlwVIJiwkHgQZMGrUkCDUSx9dIo76xk5vVVh+kQDa+2MbfwICX2hegAQ8O0g8Iy4RxibfnemAZgZr+Ej9r9Q6iwk6fAIDpZmhQGYQ7rXB66zhczs9suwSpDQWjm6nzjMiGpwJB7YccpQXwyM9CSl2d4rjerdZa6jostG4Z77hKMhMMnP+U7qjvVj++TGjj2Oie/6Rzhh8wsAcJlLwLgtCxOLyMkaM1TlUi4wuKiKHpoPU3xOfuX2XR/12FrWQgfYY3GOJYGjBLeS4H0LybxxRzKtBq35TzQzgX8wJL2zr9KlSl5pEXMkHlan369/qVp1ahEKLWdBkDyOWLvFPAwA73nGHX44rvKpJabzug+2AtXcUFDusL2ctzEqoorN8Bl+OFLLTr6xaXqJ/QHcMYhHF+xd5wDBJ0yA7ykRtgL0qFfK8BTPthnoABqtXtGOCaDJ77S5vB9tndSF4UUdbJGQ5Lg8T3bTqaVVpx4j7R6VMUe+mW2Ruafj7ZzYdsRgKqYQNuZT902x78Rpv4S4dpPcZ7RRKGeuKUXHcjQv/C0T179WeRp30fVqYaVjMJZON7M7EeNhDMxFSIu4HwTCwVDm/ifCcXDldCev1rtkKKQ6mYscP1wKPP34rAkHJ073EvUswNaTlbKoOQVlvANLyM+AVZDHwQSFRyoioKOXr17pDdmkKQcgP3vFQltZWMSZKr5oCVR6LiF/szJSIiWK8+cRLOvBA6oMqaH8P3RJ9KFuibNfHpPqNLkTTW8V3UlykKXf5+yRqLjSmeB1PLm4Gd39K0BADb/hs8AOcZh36uC3Q3pKfHOoMejZg4CPX5jlbJ/NtkOXNjp5Y9ELhevZ6hs4G2q3yXIoazR
+ zacgBZ3s
+ CPE901fh/3ppGG5kxa5thGrb+VczZI/J+ul8MSnLtMLycj855nn9djHzajoKvImWYVzapfemAJQAfC72f+nPqRGKjcBAllDLzmqBvktiP/B4Oj2chENliHdoWsL0YQGVabQSN34KY6Ga/NWt62EUXaM/+qSYMoBXVN+ErI/irOMxSQQC9G8HHV1uthdRYVYeEpRdIdYRBJZOh4lf5TXEuowfX8Bar5b1ZXOkLoWEABiWsSVipg+G+iw/78oB1G6Hf+kYIPFNi49AUBhvDg5y0FMSe2BWUoPnmFkZNE9IypI1cIcJ8ZKOeeyv76Orw0V5pTmaIiaWI89ly/AOgOPLnssoi4UgEjQ63qG/uDjnLVOClweM1fk832O8o8bScmujlhYBpeCwvSQ/hpD0lmgTSbnXDuzHVbgFKPcVfRpaZEtVZq8FoOlV3UR1H0+GEkQs+NSmzmBZjFVdidJWCk8AHDZoTM6l5QszShS5VUS73ek22y4cB+KNmVF2XPNPyZgEfuhBpXIM6DTWCV5/MLDl/3YrFYQUWbNlGL2f8JqHZvSdP0NGO31JcYiOM98mO3J+D106FwZEATh/kC/mZKIbOPTqcJWfe89FILB5qDQaaqDvC2MtWA/aynNBt+W1fte6NzJFMwIZgmZ7Tfdz6g7sGx4kONA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,195 +116,30 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] zsmalloc: zs_free() during async_compact_pool() queues stale
-  defer shift
-- [Medium] zsmalloc: zs_set_compact_threshold() leaves long compact_work
-  timer armed
-- [Medium] zsmalloc: async_compact_pool() backoff clobbers
-  compact_defer_shift reset
-- [Low] zsmalloc: TOCTOU race queues compact_work after
-  cancel_delayed_work_sync()
---
+The config symbol is CONFIG_SPARSEMEM_EXTREME.  The translation is
+missing "EM" from "SPARSEMEM", so it refers to a nonexistent symbol,
+while the same paragraph already uses the correct spelling below.
 
-commit d175cc7853ff2adc9bcbb26891f6676f09920b5a
-Author: Sergey Senozhatsky <senozhatsky@chromium.org>
+Signed-off-by: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+---
+ Documentation/translations/zh_CN/mm/memory-model.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-zsmalloc: back off deferred compaction on no-op runs
+diff --git a/Documentation/translations/zh_CN/mm/memory-model.rst b/Documentation/translations/zh_CN/mm/memory-model.rst
+index c0c5d8ecd880..2f3627bc3dca 100644
+--- a/Documentation/translations/zh_CN/mm/memory-model.rst
++++ b/Documentation/translations/zh_CN/mm/memory-model.rst
+@@ -75,7 +75,7 @@ SPARSEMEM模型将物理内存显示为一个部分的集合。一个区段用me
+    NR\_MEM\_SECTIONS = 2 ^ {(MAX\_PHYSMEM\_BITS - SECTION\_SIZE\_BITS)}
+ 
+ `mem_section` 对象被安排在一个叫做 `mem_sections` 的二维数组中。这个数组的
+-大小和位置取决于 `CONFIG_SPARSEM_EXTREME` 和可能的最大段数:
++大小和位置取决于 `CONFIG_SPARSEMEM_EXTREME` 和可能的最大段数:
+ 
+ * 当 `CONFIG_SPARSEMEM_EXTREME` 被禁用时， `mem_sections` 数组是静态的，有
+   `NR_MEM_SECTIONS` 行。每一行持有一个 `mem_section` 对象。
+-- 
+2.50.1
 
-This commit adds exponential backoff to deferred compaction in zsmalloc,
-doubling the delay from 5s up to 80s on no-op or contended runs and
-resetting it to 5s when compaction frees pages or the threshold is
-changed.
-
-> diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-> index 3de59cbfa7628..4b9a1a96214ec 100644
-> --- a/mm/zsmalloc.c
-> +++ b/mm/zsmalloc.c
-
-[ ... ]
-
-> @@ -2162,26 +2164,41 @@ static void async_compact_pool(struct work_struct=
- *work)
->  	struct zs_pool *pool =3D container_of(work, struct zs_pool,
->  					    compact_work.work);
->  	unsigned int threshold =3D READ_ONCE(pool->compact_threshold);
-> +	unsigned int shift =3D READ_ONCE(pool->compact_defer_shift);
->  	unsigned long total_pages;
->  	unsigned long pages_to_free;
-> =20
-> -	if (!threshold || atomic_read(&pool->compaction_in_progress))
-> +	if (!threshold)
->  		return;
-> =20
-> +	if (atomic_read(&pool->compaction_in_progress))
-> +		goto backoff;
-> +
->  	total_pages =3D zs_get_total_pages(pool);
-> -	if (!total_pages)
-> +	if (!total_pages) {
-> +		WRITE_ONCE(pool->compact_defer_shift, 0);
->  		return;
-> +	}
-> =20
->  	pages_to_free =3D zs_pool_can_compact(pool);
->  	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
-> +		goto backoff;
-> +
-> +	if (zs_compact(pool)) {
-> +		WRITE_ONCE(pool->compact_defer_shift, 0);
->  		return;
-> +	}
-
-[Severity: Medium]
-Can concurrent zs_free() calls arm compact_work with a stale backed-off
-delay while async_compact_pool() is running?
-
-process_one_work() clears WORK_STRUCT_PENDING_BIT before invoking
-async_compact_pool(), so delayed_work_pending(&pool->compact_work) is
-false for the entire run.  On 64-bit systems zs_free() does not take
-pool->lock, so it can reach maybe_schedule_compact() during zs_compact():
-
-CPU0 (kworker)                    CPU1
-async_compact_pool()
-  zs_compact(pool)
-                                  zs_free()
-                                    maybe_schedule_compact()
-                                      delayed_work_pending() -> false
-                                      shift =3D compact_defer_shift (4)
-                                      queue_delayed_work(..., 80s)
-  compact_defer_shift =3D 0         <-- 80s timer already armed
-
-Once that 80s timer is pending, later maybe_schedule_compact() calls
-return early at delayed_work_pending(), stalling compaction for up to
-80s instead of resetting to 5s.
-
-On shift =3D=3D 0 runs, a concurrent zs_free() on a size class not yet
-reached by zs_compact() can also queue a follow-up wakeup for 5s later
-that sees a freshly compacted pool and needlessly backs off to 10s.
-Similarly, a zs_free() during zs_pool_can_compact() on a no-op run can
-re-queue with the pre-increment shift before backoff takes effect.
-
-> -	zs_compact(pool);
-> +backoff:
-> +	if (shift < ZS_COMPACT_MAX_DEFER_SHIFT)
-> +		WRITE_ONCE(pool->compact_defer_shift, shift + 1);
->  }
-
-[Severity: Medium]
-Can this backoff write clobber a concurrent compact_defer_shift reset
-from zs_set_compact_threshold()?
-
-async_compact_pool() snapshots compact_threshold and compact_defer_shift
-at entry, before zs_pool_can_compact() and zs_compact() run.  If
-zs_set_compact_threshold() updates the threshold while the worker is in
-flight, the finishing worker still branches on its stale values:
-
-CPU0 (kworker)                    CPU1
-async_compact_pool()
-  threshold =3D 50, shift =3D 3
-  zs_pool_can_compact()
-                                  zs_set_compact_threshold(pool, 5)
-                                    compact_threshold =3D 5
-                                    compact_defer_shift =3D 0
-  <below stale threshold 50>
-  compact_defer_shift =3D 4         <-- overwrites reset with 80s delay
-
-Even when disabling with threshold =3D=3D 0, zs_set_compact_threshold()
-writes compact_defer_shift =3D 0 before cancel_delayed_work_sync(), so an
-already-running worker can still leave compact_defer_shift non-zero
-after cancellation returns.
-
-> =20
->  static void maybe_schedule_compact(struct zs_pool *pool,
->  				   struct size_class *class)
->  {
-> +	unsigned long delay;
-> +
->  	if (!READ_ONCE(pool->compact_threshold))
->  		return;
->  	if (delayed_work_pending(&pool->compact_work))
-> @@ -2189,8 +2206,8 @@ static void maybe_schedule_compact(struct zs_pool *=
-pool,
->  	if (!zs_class_can_compact(class))
->  		return;
-> =20
-> -	queue_delayed_work(system_dfl_long_wq, &pool->compact_work,
-> -			   ZS_COMPACT_DELAY);
-> +	delay =3D ZS_COMPACT_DELAY << READ_ONCE(pool->compact_defer_shift);
-> +	queue_delayed_work(system_dfl_long_wq, &pool->compact_work, delay);
->  }
-
-[Severity: Low]
-Can a race between the threshold check and queue_delayed_work() leave
-pool->compact_work armed after zs_set_compact_threshold(pool, 0)
-returns?
-
-maybe_schedule_compact() runs from zs_free() without synchronizing
-against zs_set_compact_threshold(), so it can pass the threshold check
-and compute a backed-off delay just before cancellation:
-
-CPU0                              CPU1
-maybe_schedule_compact()
-  compact_threshold !=3D 0
-  delay =3D 5s << shift (80s)
-                                  zs_set_compact_threshold(pool, 0)
-                                    compact_threshold =3D 0
-                                    compact_defer_shift =3D 0
-                                    cancel_delayed_work_sync()
-  queue_delayed_work(..., 80s)    <-- armed after cancel returned
-
-If compaction is re-enabled within that window, the stale 80s timer
-blocks maybe_schedule_compact() from scheduling at the reset 5s delay.
-
-[ ... ]
-
-> @@ -2218,6 +2235,7 @@ int zs_set_compact_threshold(struct zs_pool *pool, =
-unsigned int threshold)
->  		return -EINVAL;
-> =20
->  	WRITE_ONCE(pool->compact_threshold, threshold);
-> +	WRITE_ONCE(pool->compact_defer_shift, 0);
->  	if (!threshold)
->  		cancel_delayed_work_sync(&pool->compact_work);
->  	return 0;
-
-[Severity: Medium]
-Should zs_set_compact_threshold() also shorten an already-pending
-pool->compact_work timer on non-zero threshold changes?
-
-When compact_work is already queued with an 80s delay, resetting
-compact_defer_shift to 0 leaves that timer untouched.  Later zs_free()
-calls return early at delayed_work_pending() in maybe_schedule_compact(),
-stalling compaction for up to 80s instead of resetting to 5s.
-
-Using mod_delayed_work() when changing to a non-zero threshold would
-apply the reset immediately.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206084905.2849=
-666-1-senozhatsky@chromium.org?part=3D5
 
