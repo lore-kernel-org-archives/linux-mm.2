@@ -1,124 +1,182 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BBA3606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 10:56:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FB07606A31F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmDulwX
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=jzf1sjbI
 Received: by kanga.kvack.org (Postfix)
-	id 114326B05B0; Mon,  7 Dec 2026 05:55:54 -0500 (EST)
+	id 67B646B00EF; Mon,  7 Dec 2026 06:04:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0C4566B05B2; Mon,  7 Dec 2026 05:55:54 -0500 (EST)
+	id 62C236B05B1; Mon,  7 Dec 2026 06:04:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF4806B05B3; Mon,  7 Dec 2026 05:55:53 -0500 (EST)
+	id 4F4996B05B3; Mon,  7 Dec 2026 06:04:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C5C7E6B05B0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:55:53 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id CB265140874
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:55:51 +0000 (UTC)
-X-FDA: 85516881702.21.69430A4
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 314DFC0015
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:55:50 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LTmDulwX;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of a.hindborg@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796640950;
-	b=q13KsKHlnOKY6t+9lF3DXAHlSeDpQlh7tt+M2Tc47pqWvlPkMtSBrbvjDTFGnqaVmT7RMD
-	Xc3PMvxfBp033hZwvn0iI4tjjEf5kxoE5O3eLnegR0Snb1fasCYQct6BjYAi2OR1PGUxMf
-	9Sf7TG/WIR3taUf3gSCMlxlEtC6nlNY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796640950;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id DC4726B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:04:00 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 742AD40261
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:04:00 +0000 (UTC)
+X-FDA: 85516902240.30.B1C15B4
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 078A814000B
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:03:57 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=meta.com header.s=pps82601-s2048-2026-q3 header.b=jzf1sjbI;
+	dmarc=pass (policy=reject) header.from=meta.com;
+	spf=pass (imf23.hostedemail.com: domain of "prvs=08016d3d25=alexghiti@meta.com" designates 67.231.153.30 as permitted sender) smtp.mailfrom="prvs=08016d3d25=alexghiti@meta.com";
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=fail;
+	t=1796641438;
+	b=Wh+FsHJTTArEv/juY7pGN+vRwNfWCzZsb9S9Lld4lQ+wzvK1MVywLlN36Fgyzhq4xzhKcg
+	Ce3APcBo7va2Qeul/sC6kYfrQ4l1UZ3H01Uhb1Tjmdtmv2Z36uUfFTbsnQiL0u/b6T+DMl
+	qxDUIPQicm6Em1d/yP78mFx14We/yHE=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796641438;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
-	b=6p+C38w2OAfveXZfJ+d2eNJN8qAertRwIe3/xJbwzMUBVRykSo/+H7+hriLlcXlwdOvm04
-	sQK3opTaZAEog5gWaqXSEJQl+t/2LFJ43+yb3C+2zWF+b0a+9OnepauOa8ZXQBnv4xATnZ
-	9x/kdjTdNPQK1e3Hj3DCyGodIqTHPtA=
-ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LTmDulwX;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of a.hindborg@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1807A615E2;
-	Mon,  7 Dec 2026 10:55:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B8381F0093B;
-	Mon,  7 Dec 2026 10:55:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796640948;
-	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=LTmDulwXzMSEC4ZPBUPK8aioFmIaqRSYYXt4B8mYNxdnst5FBL2zJcG9p/7ly+vOU
-	 daWW6SXaBbAETlzEJ2GaD5ReW3GN0LCa4n9oJ1JusTvLUtSdDUhjOFULkFXuRnqXic
-	 3WSksTbR8eJXAzcvrEdOAbcO2zTw41lnf2hjVZRoTyWhnmX/axiloLQUwcbs0G7KWU
-	 t6uhJlMoIUwoKIivBprOjdcNkuq8N+CuYA9QdSJtNYT/5OFxHsMe3eqSQWySzDjYiY
-	 1VsiL+pR6XUPfMs0JMHvn6Fk6dbGhaaor/p5jE9ir3Yw4DLYt9oo9Gjhl/4Bj9NyS8
-	 b6bLMHbIJbEKA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Wilcox <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
- <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Suren
- Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Brendan
- Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
- Mike Rapoport <rppt@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Gregory Price <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
- <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno
- Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor
- Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
- Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=
- <arve@android.com>, Todd Kjos
- <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Carlos Llamas
- <cmllamas@google.com>, Igor B <igor.b@beldev.am>, Vitaly Wool
- <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, Jens Axboe
- <axboe@kernel.dk>
-Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
-In-Reply-To: <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
-References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
- <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
- <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
- <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
- <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
- <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
- <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
- <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
- <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
- <879166BB-179A-412E-99C9-A3570DFA6890@nvidia.com>
- <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
- <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
-Date: Mon, 07 Dec 2026 11:55:31 +0100
-Message-ID: <87cxrd5pi4.fsf@t14s.mail-host-address-is-not-set>
+	bh=Yb54w5XsIDGYikS2ib0SM5IyAm7BBDGMZGgGHtU5u8s=;
+	b=bG50JlPgwYU10flLjWCkZRUrgrTayJaHnve95AEUJ+0HxsLt0SnQMPi6H3PdZZMoImbbjc
+	Le2VFrjkbBUjdb7Db3VUNnpNZegqjI0BEQ59jTLU8cCc1HABJ0FJtjk4xuVG08j4/xE1tx
+	dSE8Zj8ITX8NJzxbd/pzpnmEPHCElE0=
+ARC-Authentication-Results: i=2;
+	imf23.hostedemail.com;
+	dkim=pass header.d=meta.com header.s=pps82601-s2048-2026-q3 header.b=jzf1sjbI;
+	dmarc=pass (policy=reject) header.from=meta.com;
+	spf=pass (imf23.hostedemail.com: domain of "prvs=08016d3d25=alexghiti@meta.com" designates 67.231.153.30 as permitted sender) smtp.mailfrom="prvs=08016d3d25=alexghiti@meta.com";
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B7APoOi1187311
+	for <linux-mm@kvack.org>; Mon, 7 Dec 2026 03:03:57 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=Yb54w5XsIDGYikS2ib0SM5IyAm7BBDGMZGgGH
+	tU5u8s=; b=jzf1sjbI0zFrua9sELJWAbs6MdeJj2H8WlPEcXv9xTNz7VWxL37Y1
+	/nIvwxeNYV7Gl4GIN8v9btJma3U3N4VJJPimi5oVfde6AK+/cxRXSK09PJy5yeT8
+	7YVk0ryExg8PfIZCU0jPT00sHPOjFn1J8eBziYnoX5vYn5OW+rr+YeXojYSvzW1T
+	G820y+n1vD8xVdo1bmsd+VD8nyIJhBegpLGuM0lf4POc/9TPNllL4UC8kfMi+q2L
+	EEGHbGTWXdYjEqEMjsrVg15LNY98/BENVMRSAhvOny+Zm06rbkz5QJ209OJIjrf1
+	nvkZcUXKKHnFuRhhuaMIEn6hg9+qy03xw==
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com [209.85.208.69])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4jcf5d8chc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mm@kvack.org>; Mon, 07 Dec 2026 03:03:56 -0800 (PST)
+Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6babdbe05e8so2508190a12.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 03:03:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796641435; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KdPAS1cn30n8o3RDp7XiohlSyjyNdsaiuOqjZlj9QwMqJnhtMEbo6hO4JZYZ4fSW/y
+         bABA9Efqav+vYjwb0Q5qMH0FzQOXc8II4RxqOZnx4wD7zGUTRVjatDY1z9G1ltMOl+Mx
+         JfMhxxGTzTDLX4kwTiLUJPTDPKeIGpABGL4cNcgjkn1psZnkrLeKciyOQRcaNPb1tUmO
+         rvVrunVZDJxLWBq80hbThj8txFh9C3NONmV/wpIq8wyowM8DfnWGX8mRcBc+S2gzCn5j
+         ozlcionLdXx14j8RUBKwpY1lPM9EnFPQUlsDktTe8az9tEdEF2XLtA19UtqtcQoKq0s9
+         o+kQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version;
+        bh=rwEha6GhguAnOQzl5ASoHBbY+9MVjffmwprLUlMOBA4=;
+        fh=qyZGoS55OkDl1X9Jj05oKt/K1A4SpkArQhgvFW4vBa4=;
+        b=FY7ze9UfkjMinjZQZu8iU5aDrGqGf34tmxXYtIvhVDIzVL5pJVRNYdr1nvkzjHgMFW
+         EA9hyQJI6zS36LRTZGiKJYv15EyfWOM7m3jJmHPFpPVhuOBHvPo0LHhl09XriOZL4Y35
+         6hR8uhek5kH/QA8RLXLO2UI9Oa2/GkHXvrTQxwlWZ02Hu4GqBFB+xxUSRGswTe0i0csJ
+         REdrxWdC4G6K4KOE8wwQCv5boTzCiM5C5nSB22mn2dZSYJ0Mm34iipXYA74SjKMxYwc/
+         6oDh8NZAuXHR0KIGJpl2/5fKa4b4KQwYNxcUTe3dUnLBZDUNUDhZf7Tjx3rPgixMseuv
+         dptQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796641435; x=1797246235;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rwEha6GhguAnOQzl5ASoHBbY+9MVjffmwprLUlMOBA4=;
+        b=K6xTJ2F4dDJkL0yUslW+YR/DloRkBT/qWiCQM9yHBnz3CLIenDW8Kd72obEEkW1b2B
+         qCiXiDqydmScEBHSZl/F4ux4mqhXSiaUTR3ILhrbOtwjZz3XKub6pV7y4CBpM2+i1y5z
+         a3M9i9FfRwFVHLuN35J41E8msAKnwnoKzjmzCCoax76BSIdz9GtrAW7rbBcEI3aWoXOw
+         aPEulwpZctd8QlbXH2lE7HvVVj/l4B1e18/38xw2bEuYCK62kGWIQNJYFzgSk6NY50th
+         VLTbJ+zx208SsvXRgFSTqxXJNoeEZvpX+ghCYofwPMatT2z+4uFH3k2LT1HNTOfHpLPo
+         IHMA==
+X-Forwarded-Encrypted: i=1; AL+hErFPuBIYTyrcn6lHdvlfPgazypuQXsWNiwX1SFjiUHTte5N6CYlwhOwB1/W0Nj+9qMozkHcdno/dMA==@kvack.org
+X-Gm-Message-State: AB4q+uE06+lWodU7qYOqBS96153ir7AD8NzBpV3C7yFWUzJVd4EhRQll
+	rjQsGYNEpD+lF90tUvqYqRK1TC3wM9KFaKJ4UrKGJV67xfIl7ZNEZmlezrGBx30yCcbnh4DiZs9
+	01ySIbIy0kc4aNLliNiK7wCQ5NyYOt9ONXs2KZ5ZbeGLf1PQiG1f25ERZQ0a5MAdrWq/peoohxi
+	4a6hMgaH9h4cmI/cnjPSUzb8pFAw==
+X-Gm-Gg: AZFdTZf20aQSu8PMjSVSxWwCMv8WwWA2PThE/GVO9E+P06liKDgrDDOxKc6UOCuX2x+
+	hNoDhNqPyHhP5iOkx5VDrKhB1zfUvt7N596OXJS1WxsJ07Ng+nIklijQpU8kOibdes3Otm8PqpH
+	Hrg4sjdyuSl2E9p/+3FY9yygs8dEqLcdmJrHHu3w6NUkg+TVSTNm8Xj9Xzqpdze+kEVXwVBIwa2
+	jw4TBgm2noqFpahAw==
+X-Received: by 2002:a05:6402:5019:b0:6b6:fec8:d0a8 with SMTP id 4fb4d7f45d1cf-6bcc125e654mr5543390a12.43.1796641435342;
+        Mon, 07 Dec 2026 03:03:55 -0800 (PST)
+X-Received: by 2002:a05:6402:5019:b0:6b6:fec8:d0a8 with SMTP id
+ 4fb4d7f45d1cf-6bcc125e654mr5543355a12.43.1796641434908; Mon, 07 Dec 2026
+ 03:03:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAMgjq7AicLjfOe5RVtkPCmzqNQSf+An+OzfwevkVUwxqyAT=Zw@mail.gmail.com>
+In-Reply-To: <CAMgjq7AicLjfOe5RVtkPCmzqNQSf+An+OzfwevkVUwxqyAT=Zw@mail.gmail.com>
+From: Alexandre Ghiti <alexghiti@meta.com>
+Date: Mon, 7 Dec 2026 12:03:43 +0100
+X-Gm-Features: Aa3M54q6d0CaZhbuwR6yuKtmZKKEcMtZvh5dQQOMImHa2hjV6ebNuPxR5u4oKls
+Message-ID: <CAEmasaWiGW5rQdFjs8Oq7N8XNjmwz_ts9o6=K1RFo24hSJdvMQ@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Johannes Weiner <hannes@cmpxchg.org>,
+        Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>,
+        Chengming Zhou <chengming.zhou@linux.dev>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+        Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+        Hugh Dickins <hughd@google.com>,
+        Baolin Wang <baolin.wang@linux.alibaba.com>,
+        Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>,
+        Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+        Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>,
+        Shakeel Butt <shakeel.butt@linux.dev>,
+        Axel Rasmussen <axelrasmussen@google.com>,
+        Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+        Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org,
+        linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam11
+X-Authority-Analysis: v=2.4 cv=RotQvymK c=1 sm=1 tr=0 ts=6b16929c cx=c_pps
+ a=Tczdrg5if7+wQeIJmxD/XA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22
+ a=pGLkceISAAAA:8 a=I5vSYJZm1N6lZevQSfsA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfX6W5croao9ad6
+ AWGQqQpy94VI5lMCUWO8J/kiCVunlTzue4a3CplmexMOIzUr1JKjhN8upsAyvbA2JLMp0cRMJqS
+ tWbirWp2Vr++8FUf6V6apsObSN4yh4oDUuFrQqR96YKqc3DAEOTE1yyTGINKK+Iy27sRpgi5drI
+ 3UrMOcgSqkpzhtFRfP6axh2xWGi1Y6BbdUsunQm4w5MokbaofPs6eUb+qUDkWAENI7/C2lnmIrE
+ 1cmoAR8lSh+YaF55/vZNdH9oLvOislmrxg4+bTxT64KdxXp5HlZqjc3L54ChumK49HHkSiIHLEV
+ kQIhkZ4S8rkPzw0OlSlxe3ujuBLBLWl9uTVc/2pZ3Gq/KMu2RtN03Fgy/D7xpmxM9L65JiTxwxo
+ wIuGwycsaI7JcrkGlOORaWNKxiRpLiaQL7C0H9Jo0fT6bjocsVZYqNJO0V+aH6jqUPejiiNrXBW
+ yS610CxLAxUeAtHnJzw==
+X-Proofpoint-ORIG-GUID: 948PnTV_myV6V7YfzDenXfHbeU2u1QPj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfX8CmXs05ErpOe
+ g+6PWO1nEl8jpfBtfMdf9nYrC87eW8pC2AfIqKdqIQMlZ59mTZVPq+w0oshOlnyxyMwerPZWbL/
+ ZlNJNL01OPV0irpiqbDaAlEawPuiguI=
+X-Proofpoint-GUID: 948PnTV_myV6V7YfzDenXfHbeU2u1QPj
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: 6qt1rh6fgyedyu57azexchdqwzswb6fy
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 314DFC0015
-X-HE-Tag: 1796640950-82923
-X-HE-Meta: U2FsdGVkX18NEjVU+E+N3+aZiJLZNivuaiWaEeKoaD77T05NuPwgc5uZIYxVCtBS0Y/3T/8DtuTNfVvKkQhErRB9nfg9NUr/wzVtg1lwAM5nSk1y8dVIvevsSieRv1xh6DStmzDnR8Vob6toqEFMSwvlAVhzldjuu4zJ74uORm4JSkeGY1LFjz5LuVEr9H2ZuPXpPVz8NOHyUuLD5kz0mGiRnZDwQ2uVRQzApe98TkQGTVwkPXF3eZEwXg71F6AXwzIcwZJlC2W2aO/z9gJ+VJJJqznzB7GBnWELT23VHL2WPE10jrL0eb1ZLeSPEoS/OJru7pI163aIVOBsqojq57WVkRP/z4FxaURUiIujeFMY4H114uBQvinz0+otJonPmILRqTjJPJC77xzhqSD9CIu8h+rzm/y8VuXQyVOy8Xt+GFe1pvLBMfqjYN19KJubp+JwgnxX9Rd6H5F4M5sGbVaYNkgkTDUbLbuv+7ZgnMrRmlAhWFVOX02g903MLG31EB3J6GISsMfsSbck2TMbjaMGzSLkgWxeDXfIMtLMBMW60s66xFX6P1YSt2OSraylFKeYh+NFef0a10mdtgisWrxqAbw3mROX3fzmXMFcz1Iy16wXbA8VxaOrUG5OpizU4CghzJmj1SPMiegkw5qNfxxY2TNPDkUcv+FpbfoU9isqrVe9GZwY9EpHobENPf53C3YKOEg88DZKrk2NqxgXPKXPkBLoRtOToeVQ+AUJ2OoMyc09+34iSKY9UNpwizRKJvvMfXRfIbk/ZYjMWBT2IgnhLFJIy7mRCAWP91w9uR7O1/WegxcvLVEPqlnr7WMYJK3+Xsod2+xYd+4O5ymFQtx+78VlkAXK2acUP8ox60zUX35dii98MVxLmqQHfPv4RG5NDJyzN87AkJvKYNPHSR24zdo9aQVX1QgDl9tLxHcUuwF4uA6nJQS+OEsOxpF2xDJpuwWiMW+LYD447TF
- pkh8NK64
- 0QP8LU9elhOagXdNm7awk/EwFIK+gy32TobggM7/oo+m76xoH5mcL737qoNn/U0RVO8ocOlcef7zKt/8aKpwp0pynFMqwy3vBsQ5VFUGNW3fsVgodI8Y1421i2AV89GBIVWbLCUXvYGg09K/eiTzXsVkhduPWyHdjeY0+DlLwjSsxUiqZPezMYsriQ84JtWr3pMw/oGrhgck9bj+B+ia8mZPf6PsA+mcm+UZWQswGD3hRvmXo8djWK8svIKTaYZxLK1bCD94u1GldjLCxJPZDI4ZWWTKOXm+3fsrKD+/5powDGuVuPG4mnnZ8eSGu5KC9R4yJV9QAkddZaV1rkWmRi8aCt9PXn0UGcirULDhhj9HAd/pUApDNsbNhvKsRIaG4TcDTagXg9jp5BlL2W6w+xlvuO0QvCQwvnu/V31KgSqRh/sOhLrNUvlBowQ5jThAeLzLDN3GwYmunVLqyiVWdVKptP70T2k5L7IsN+UAvSrpqUylrw2fSg9oGU2Byj/27Zy7K6p+6ZSjVu3pvnCvBMPDwkMN5fZf6BlH8lpFwbgvo3S5LK5K69t7q8w==
+X-Stat-Signature: sg1yruyso9ye1qxgc8o8mxp3adbee1g4
+X-Rspamd-Queue-Id: 078A814000B
+X-HE-Tag: 1796641437-480528
+X-HE-Meta: U2FsdGVkX1+lS5vStvCcr0Y5NAsVDiPbDikRCbxBiL6jsj8R/9p6e/UK2vD/YGqBJfWScwHgk0qhFEq2lNvf+LtXCA1NMG8x2HPwhiKD7OHfCSSPqAQilxKn7FrOZmQM6SuxukmlO7WHD8HFbrOI7Sf5KP3fYzUh+qpqwhjbchvjL7ncTQ0zwnPD4aZkM8SsETDpimNo40Yzs+vc0Ryz/S30IHqtPPltwXb7/CB4Pl5lRP/fvDLT1lnJ/mQlCDBuWRytFX/iV4F8x+Z7x935g9UZOEgOfKcc05518f6qqNpNtypK8NZ9NK9nY5R/HSuFg2sD6GR1Go0j0apLiSjKYvlYthyQ0alGvryo02SRG8GSoaaEJV4eknB8gDp9CiQ9EtyrWtE95IFKjOUMEfZ7cbTKCwM2AqyQ/kWjqTLqzlm3JAAux+HdvGwYdSBes2B4Vhk8QHkquFoHfYUJS8JFTPojVCAVdvx++H64fih5fjyCxV+Ggbbc0c/99oofoxI2PKpOssiflNR9lA3h/vQq8OBLYA6Sj9Xdom5lrG9+PwIJU+1IZU6KWl1YmcrntIrI40ig7FVliewcaFYExLYWBbAPYw7qc9tKFw63JgFboJ9AcQzbN+jgR4WIy9UCuEbVACCuc/VHg8MQn2UqVzMBKfegv6pvcBrnsuQnryOxMpYEMJ+V+v9CSrq0+vsM6FYoXnMXOMoqqYEQMDqS38t18sjt0T3HToBWSGdGERdYk/vRvHizlAgMtO/XdL+DliOv4exfqZJcSxr7X2CjJj0Feeg6X/FlvHSDzcQmH3jQgEd4uJkVQ1dm9UGMw9WleGs9wJ+kkDWdzG6gJsUmsV8fqKJIleMuZxn3lvGr4bquCuLJoApQL6jSPbpA2WY0gqEVWvBMjmD/GfYJ8dwxmdrNkr4QMbWkEmgaAOmZ1XrjivbtGrBA419AUbO7oxp3AzO9qQ4hC5FRbci0v3+dKp9
+ 3StaXBag
+ i8SLKuS+nfXpZa98mEK0Sk8hLwLVq4LjKkKlL7U28245bCmLyBl58rvydXHuzMGSfm58VtpcRbzYu9ntjYmZi/JsaWXneqC+/A3YvtcqCiIXMME1QFd+AF9qN+fIwTE0HRauw9ywubNb9P20A6gh9OjOTCJq/o6D8udPiKwyBrpe02BMqqBG9ZqaEdmYJk76lVUmhWoJ6+cxD7+9C7ob97eGvCJ3Q88405nXF0AVIJfVz2fanQY82IjLYmSai3lgMwJQGLFncJXh1e/KVhIXh83L8BNm8IWya82B+OS61kWNKNBCZy6dzq8kpi7SOc2dkCroCTk/g6cciZRTBF7J88qrQaR1a/qyUfgwfFRxyWutsAzZ8UPcujykHQ4iU+71XL3TYNQD5mqN6c9NzZ6MUzpu10m3TnTwS2u68fl/EsTWOP6BGN00pc1at1pz0S5nrmWzfHyeVdHHaCZa/J3u7hY6gNhx9QeAWvialjsxBGUIxTf1qljaUC1J4Ir0SstcajpNgf5bBsnDNU1rf7Sdf2m6UCDJN8vuFxrpCTF0lkZ9krwKIBULQked2RIOzzvq9lIfJ2UWfN4YhCioghgcpf+cvaeQMMpTpcOZeMgwgoEE/5XKRJewpC+mJZUDMy2MnguCrAlcakXdcXJn5cgOGrzWsirBRrgbkm1guiS9TkqQFdcbfskCgcmnOY2ZsHXpdu3JlB3q57NcmsUY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,64 +185,121 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-"David Hildenbrand (Arm)" <david@kernel.org> writes:
+Hi Kairui,
 
-> On 12/4/26 14:24, Andreas Hindborg wrote:
->> Zi Yan <ziy@nvidia.com> writes:
->>=20
->> <cut>
->>=20
->>>>
->>>> If this is the wrong approach, I can just as well use the refcounted
->>>> page underneath. I picked the frozen one because of Willy's suggestion
->>>> on an earlier version of this series.
->>>>
->>>
->>> I talked to willy and David in today=E2=80=99s THP cabal meeting about =
-this.
->>> The consensus is that in the memdesc world, refcount should be only
->>> used by userspace memory like anon folio and pagecache folio and
->>> other kernel and driver allocations do not need it, unless there
->>> is something special. But we are not there yet.
->>>
->>> To get to the memdesc world, we need to understand why drivers want
->>> to use alloc_pages() instead of kmalloc(). kmalloc() can return
->>> up to MAX_PAGE_ORDER memory, the same as alloc_pages(). And why
->>> Rust chooses Page as a data access abstraction? Maybe we should
->>> discuss this in LSFMM.
->>=20
->> The concrete reason for rnull to use page allocation rather than kmalloc
->> and friends, is that this is what C null_blk does. rnull is a reference
->> Rust implementation of null_blk, meant to facilitate an apples to apples
->> comparison between the same functionality implemented in two different
->> languages. If we use backing memory allocated via a different allocator,
->> the comparison becomes less useful.
+On Thu, Dec 3, 2026 at 5:32=E2=80=AFPM Kairui Song <ryncsn@gmail.com> wrote:
 >
-> We don't want people to work on raw pages, especially not in new driver c=
-ode.
+> >
+> On Wed, Dec 2, 2026 at 1:58=E2=80=AFAM Alexandre Ghiti <alex@ghiti.fr> wr=
+ote:
+> >
+> > When an anonymous folio is reclaimed, workingset_eviction() stores a
+> > "shadow" (the eviction cookie) in the swap slot so that a later swap-in
+> > can be recognised as a refault and, if the refault distance is short
+> > enough, the page can be re-activated. This is how anon workingset/refau=
+lt
+> > detection has worked since commit aae466b0052e ("mm/swap: implement
+> > workingset detection for anonymous LRU").
+> >
+> > zswap writeback breaks this in two independent ways:
+> >
+> >   - Over-count at writeback: the shrinker allocates a buffer folio in t=
+he
+> >     swap cache, and the allocation path counts that folio as a refault.
+> >
+> >   - Lost eviction cookie at reclaim: adding the buffer to the swap cache
+> >     overwrites the slot's shadow, so the original cookie is lost; when =
+the
+> >     buffer folio is finally reclaimed a fresh, inaccurate cookie is min=
+ted
+> >     in its place.
+> >
+> > This series preserves the shadow within zswap itself, without any new
+> > swap-table or swap-slot state. At writeback, instead of erasing the fre=
+ed
+> > zswap entry, the captured shadow is parked in the zswap tree in its pla=
+ce,
+> > so it outlives the writeback buffer folio.
+> >
+> > Finally, the refault evaluation is moved out of the swap-cache allocator
+> > into the swap-in callers, so allocating the writeback buffer is no long=
+er
+> > miscounted as a refault.
+> >
+> > Results
+> > -------
+> >
+> > Measured with a sysbench OLTP (MariaDB) workload in a memory cgroup siz=
+ed
+> > so the dataset and InnoDB buffer pool both overcommit it, with the zswap
+> > shrinker on so entries are continuously written back to an NVMe swap
+> > device (classic LRU; MGLRU off). Anon workingset counters over each run,
+> > baseline vs this series, mean +/- stddev over 6 and 8 runs (runs where
+> > mysqld aborted, which happened on both kernels, are left out):
+> >
+> >   workingset_refault_anon   17.93M +/- 2.17M  ->  12.70M +/- 1.08M   -2=
+9%
+> >   workingset_activate_anon   3.52M +/- 0.45M  ->   1.03M +/- 0.09M   -7=
+1%
+> >   workingset_restore_anon     721k +/-  126k  ->    153k +/-   18k   -7=
+9%
+> >
+> > Normalised per transaction, the reduction is -34%/-73%/-80%, while the
+> > swap work per transaction is unchanged (zswpwb -1%, pswpin -1%), so the
+> > reduction is not from doing less work. The run-to-run variance of these
+> > counters drops as well.
+> >
+> > Throughput is unaffected: transactions/s is 806 +/- 122 -> 861 +/- 94,
+> > within the run-to-run variance.
+> >
 >
-> At some point pages will stop having a refcount and other fields. Anybody=
- that
-> needs metadata assigned to a page frame then needs to use a proper memdesc
-> (folio, ptdesc etc).
+> Hello Alexandre,
 >
-> We'll have plenty of stuff to do to clean up all the C side of things alr=
-eady,
-> we certainly don't want to clean up the rust side as well "just because C=
- also
-> did it".
+> Sorry I joined the discussion late again :P. was busy with a few other
+> things. But as I took a look, this one is really not just a zswap problem.
+>
+> Swap readhead also suffers similiar problem
 
-I understand. It's not "just because" though. It is there to facilitate
-a comparison. If I deviate from the C driver and the rust driver ends up
-being slower (or faster), I'm never going to hear the end of it. Thus, I
-want to keep the two implementations as close to each other as possible.
+Oh that's interesting, indeed swap readhead folios get "refaulted"
+during readahead even before they are actually accessed. And if not
+accessed at all, they get a new eviction cookie when reclaimed.
 
-But looking at this from a different angle, given what you wrote, would
-you say that changing the C null_blk from using direct page allocation
-to using kmalloc or vmalloc is due?
+But then it's all about what the cookie means: is it the time of last
+eviction from memory? Or last access?
 
-Best regards,
-Andreas Hindborg
+> and about 3 years ago I
+> tried to implemeted something like hold the shadow in page->index
+> until the folio is added back to the VMA (actual fault) and it worked
+> internally. Because when the folio is still in swap cache and being
+> mappingless, it's folio->index is compeletly idle. And given the fact
+> that folio->index is suppose to mean the offset in the mapping, when
+> the folio is in swap cache mapping, it's offset is swap entry which is
+> in folio->private already, folio->index then can be used for something
+> else. IIRC that's not hard to implement, but it might be a bit ugly
+> unless we find good definitions for helpers and structs and need some
+> smart tricks to handle a few corner cases. We moved away from that
+> during the rebase because the gain was trivial for ZRAM, and since we
+> mostly use ZRAM, we tried pushing that upstream, but it's very
+> outdated. But will something like that work better? And maybe we can
+> work on a similar approach? So we can reuse it for both ZSWAP / common
+> SWAP readahead.
 
+So I implemented this solution and I have to admit that it's much
+cleaner, requiring fewer zswap additions and less zswap-specific code
+inside core mm.
 
+I can send an RFC and take the temperature if you want.
+
+Thanks,
+
+Alex
+
+>
+> Oh and, we need to carefully handle the usage of folio_add_lru(),
+> refault evluation must be done before that. For readahead and folio to
+> be actually installed later, we need folio_mark_accessex(). (This is
+> somehow related to my recnent work with MGLRU-FG, but for now let's
+> just use folio_mark_access, later we can use a flag to tell LRU that
+> it's a mapped fault and not a common FD fault, LRU_REF_MAPPED there).
+>
 
