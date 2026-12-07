@@ -1,142 +1,120 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13529606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 10:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2CD36606A322
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 10:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L0bvTSLi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCpU198K
 Received: by kanga.kvack.org (Postfix)
-	id 06D896B05B2; Mon,  7 Dec 2026 05:17:13 -0500 (EST)
+	id 48C9E6B05B5; Mon,  7 Dec 2026 05:17:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 01E9C6B05B4; Mon,  7 Dec 2026 05:17:12 -0500 (EST)
+	id 43DB86B05B8; Mon,  7 Dec 2026 05:17:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E4F686B05B5; Mon,  7 Dec 2026 05:17:12 -0500 (EST)
+	id 3800E6B05B5; Mon,  7 Dec 2026 05:17:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BC76B6B05B2
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:17:12 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id A4E25A77D9
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:17:11 +0000 (UTC)
-X-FDA: 85516784262.26.9364344
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	by imf10.hostedemail.com (Postfix) with ESMTP id C7471C0019
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:17:09 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=L0bvTSLi;
-	spf=pass (imf10.hostedemail.com: domain of zhangbo0325@gmail.com designates 209.85.214.176 as permitted sender) smtp.mailfrom=zhangbo0325@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 0DFA16B05B5
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:17:34 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id A312540990
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:17:28 +0000 (UTC)
+X-FDA: 85516784976.03.28F5E60
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 04BA6160012
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:17:26 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BCpU198K;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796638629;
-	b=qvV+4akTug0K3legGVPiTNsjzjHqJciNavI39P8+w/1imeKX4iDK3BnLC49V6dJJkSrfhf
-	qdcsHsH0hLT24GLcoytoqoT/IAF8cxt1xWxiUwG5e5Ve3wSubgndonE8//vI1bAa0LCYNU
-	6UMYSW4YTGao/RiiKA4c5zCbLm6e1hI=
+	t=1796638647;
+	b=skZxsyO/itL/Gt4tTmycRqLv46v/3nGsvqdV5RCBTz1KZaAIC0iu2wuLydo6DozjHxMjd5
+	FqEdayrY1syTt16bh1rqdynKQzpz3N8O0n/SMY472CM1jAS50t5iWUdq0f6131zRs2o3hd
+	1F1QQJEcdKzzfP8sAPeAex5AKE/CBhs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796638629;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796638647;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
-	b=RUPrGR7TcH2+0dxSQwSvJhUcCqAgKb717chWEeFbXzQ61x0Svk6/jCfmCEWzSW3tVgIBP9
-	mW35/qxVs6Lx4UUiOuqHJI+x2kBA3uM1R0O0UscLi3BKtSgn7/8KwrQbawthA2PWiqHKDq
-	oW0xD4WlrsULm4QBekr6Usxv2aNzoJM=
+	bh=KxTMZnVFnGdQHPVEso7kKQ9if60q8IPuhRj+JJHPuB0=;
+	b=u3ZUUwl/+e5bd2SW7nA1piFpqrQJNdYvrl38fVN1W4rTrj5r2DEIHoc/6obu6tNdU5lBmd
+	r+hLPSnZX1OPWwpG02jW7XmeKZ7em5IQaFAx67wt4MhNR3YaHk6tH6MenI2POEvZTj4x3Q
+	4pRFL2dONcv8Kbd3PNn4VWIWADUooDg=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=L0bvTSLi;
-	spf=pass (imf10.hostedemail.com: domain of zhangbo0325@gmail.com designates 209.85.214.176 as permitted sender) smtp.mailfrom=zhangbo0325@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f02f04a426so24327915ad.1
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 02:17:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796638628; x=1797243428; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
-        b=L0bvTSLi7BUrekp4FySlFg/8VQXdnX4hS3HxBfNcPDj3jdTs5TcSPRljyaR1Kx/XQn
-         IFzllKUvAVbIiCOsuS77O+Ji4/rvHJB6libyImT8GpnLlTiSZgxNZ1P4c1sTSQfpK3jU
-         SvMJcYxcK8DdQDeyTLSc/Nh8XNdHs49mEILdKypoQ0kWSHV9BE+I7DyOyYNfbG0qsRo6
-         Ielo6PVRdattgQ5l73s+sEezV9jm65RwuyVbIvBJys6jfZjYTEPozJtuQYzbfBiPm3st
-         kaGKrMvqFSyEPUH4w/CNY2xpAGQjUG2ZUm5IbGAcvbZsji9CKKbkuGnFnTaoSGEG5v2v
-         G1FA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796638628; x=1797243428;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
-        b=gCEMfm4htnFPSST3n15x9ujlAJzrdARFpoaCvXS93EyzCjy/cOxvhKIarFu5tJpVeR
-         OuuoH7SISMDhp1AI8g/6oI0lXKkIp9rrWVkPsKZ27XmqY0pWKB9J0v/bG2BQfCKh0NP/
-         4yYMZwAq0KAfzEhTqDt6F2DF8Q7GnCpHMF2W4WBwlCy84ObpNY8ddAEKeEODZLO0qeGX
-         xLr0MN3j7QENYP8JldFKJeXMGvt6TVERRAuzxNo/F1B9p4as9GtpEkePg7+x531zR+F/
-         DAYHlNVOwdv+VZYdJTY91+lVvBor2Fh4EKsa3+pRrENfWI2skIpJj+bXrAB+2AbV6yZp
-         N1Gg==
-X-Forwarded-Encrypted: i=1; AL+hErHajvpKotFtjHgKEjzZ0s55Cihzj7s9nY9W/6b4+k7GWXEEzdOrU6zHlTkv0ew3gqrF2km3A2wjfQ==@kvack.org
-X-Gm-Message-State: AB4q+uHbopOkcqdvQ9PtV4TlFQwhhK2mvna63+5SQLZay12eZlriV9YN
-	W1f0bGwrLT4Tqb1yFI/YVmBT6xoGvFlvM/RGa1ttMTwyGHh2k5gzA1tO
-X-Gm-Gg: AZFdTZfAfjSyMvhOVCTsu4HK2bKIPK1mqHFTml3f4Y2olHhG3Yhel3Vl6XMxJJ3Cmi3
-	GI1CbF5iVGuDJYi1BuCzrt1pN+QW4IQUALuxUgNL3MPWBOYwzndXjLCPGHyep6pl/3v2wazF6lQ
-	Ww5MPDDuU7QtnE/AZUbNmPX7qmTao++wlQEQzCyIebbPybOQmpHowykfrP+AZk1gevuaBzDtAd4
-	WifPWzeEyideo8//x+tnxrVQYi2jExqJmgkc0PRnoDVY2jGEr0wwFJx+VREogKzZifLSLxt6l2m
-	Nw9kmg/H4iXk87xkOYLbFGfED78AFRjCfOYiA6i3JDu2HOhQAtEO561b97Hm3EFfJpLEiUr7Ral
-	d29NjeMZszxXyljSS45wF5GwMj4g6mWSMD+7uLbGZAMCiWkERpU5YvX7gxLKtnOI8KTX9RoqurL
-	uNHr6v3v4EvwMHw/3lA8pkUmhGY85HGms6s8aLi1kYj3aCMLfXHi/uHkCFj5ktMJ6RLeFqpEsdZ
-	6xmvSjEQOpu0AOo91UUWkmBM3eQ3jh+iqY+9VUGy8mT/ITb3zE2bXV2jxaQHpmDk+rIMK2CEN/m
-	/tPV9RBeH2/L+RAiujxy5LdkE7HhO4Zhu5cteEefvH71Ruw=
-X-Received: by 2002:a17:903:178e:b0:2f1:aae1:6e15 with SMTP id d9443c01a7336-2f1ba232233mr89695635ad.60.1796638628539;
-        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
-Received: from zhangbo56-PC.mioffice.cn ([43.224.245.235])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa28sm46593155ad.19.2026.12.07.02.17.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
-From: Bo Zhang <zhangbo0325@gmail.com>
-X-Google-Original-From: Bo Zhang <zhangbo56@xiaomi.com>
-To: zhaonanzhe@xiaomi.com
-Cc: sashiko-reviews@lists.linux.dev,
-	akpm@linux-foundation.org,
-	axboe@kernel.dk,
-	senozhatsky@chromium.org,
-	minchan@kernel.org,
-	kasong@tencent.com,
-	hannes@cmpxchg.org,
-	nphamcs@gmail.com,
-	usama.arif@linux.dev,
-	yosry@kernel.org,
-	chengming.zhou@linux.dev,
-	chrisl@kernel.org,
-	david@kernel.org,
-	ying.huang@intel.com,
-	surenb@google.com,
-	ryan.roberts@arm.com,
-	kanchana.p.sridhar@intel.com,
-	wajdi.k.feghali@intel.com,
-	bala.seshasayee@linux.intel.com,
-	terrelln@fb.com,
-	baohua@kernel.org,
-	zhengtangquan@oppo.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RESEND RFC PATCH v5 4/4] mm: swap: allow direct reclaim for synchronous multi-page swapin
-Date: Mon,  7 Dec 2026 18:17:00 +0800
-Message-Id: <20261207101700.2842745-1-zhangbo56@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-252069@kernel.org>
-References: <sashiko-outbox-252069@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BCpU198K;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 41AD2612AC;
+	Mon,  7 Dec 2026 10:17:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558001F0093B;
+	Mon,  7 Dec 2026 10:17:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796638646;
+	bh=KxTMZnVFnGdQHPVEso7kKQ9if60q8IPuhRj+JJHPuB0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BCpU198K3a/Xv2IdKtj8V/UJZ2BELPbgMuKbpNj056sQF1qciHFqdjtQVROaFd7+Q
+	 S2TvCovUn619XQlXV1C+E5Rionk2XbDMbBEBtnbTRbGzO4Av/wjc+LVYhcI4o/pRSk
+	 2gdK13Tyupd9keC/u/i6LUBM6lBmY8PmNxqshs+RP6NuKtWKnbJs/6b52A/XnxotJE
+	 h/QryRHUB6cfZXMIxe+EvUDv51qLkdwzNC/cR8nyTIJQnI1CE9AI9qGRgbtIRWnU5o
+	 H3sXArwLEWUv4H/29UBW9SeYMj02H16aipgRllo19WqUYYZWRm6fpjdpOy1OEkmqGR
+	 1//SoNORQ67gA==
+Message-ID: <sashiko-outbox-253777@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v11 19/29] exit: Support P_RUNFD in waitid()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
+ Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
+ Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
+ Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
+ Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
+ Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
+ Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
+ =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
+ Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
+ Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
+ Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
+ Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
+ Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
+ Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
+ Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
+ Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
+ Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
+ Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
+ Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
+In-Reply-To: <20261207044042.3902629-20-jarkko@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-20-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 10:17:21 +0000
+X-Stat-Signature: fc8t4rct9kdagjmsfw5iugopn3zrn4x3
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: C7471C0019
-X-Stat-Signature: 1aqzt79nnaofb8bedg4e9tkm3n3hxzzi
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796638629-536063
-X-HE-Meta: U2FsdGVkX1+0Nhg6wn+z1MTQT8upthW611eJraGBKe61ez5LcVCB4E/aIqHjJP99PXzlMtBqQXx1WGseez1xZVqLpDyQDDTiidS5AhxafUc1hfF70e4WQMJMdJK1W7sMd/c3MRYK4/e+uZZhxHwycGR1rByRTGHEpsdrMCs91OHJwJoCcKtSiQ1wkTObeOGdOXy2jylR4eCuDenzGTmhd/uJnVfAriM/7kGQYqOZj7VWjxYJLd93sisXGqGWhDMcBIjxSrqLf266tnrKPOSj4+qDzG3DbZmWatutymjN14o64ipbxx8j28PvbxE4Udf1k2u6aXZ74/w9GBhrWzK7YDV2gv+ecUVFQVhh3WmHKs74gdtXOke/KbA6xUy4ys23XHH/ug05YoS70fbRWUSWQddJnk9pzoqxT0AXvMC6XwKRf3kgnjmGptrHFpO4eXw8RLPP1sVDg0sl2swxebdPJWSyJ8zCrit9BL6/7UzUeCwkbKf0J2iUFeogdAM7YLvXuaGKv0ULOq7krZ/ZKtdP/I7YtvgrZxjMrLsxM5AgnKD4pLg7XPGQNEys70EQEHa0W+gwO91FXhQOLMwoUfx/p9DZAMpZTJu/8mJUdoNCELj3hIwxEtLEv6YkD+nZbM5CI5Yaif24qTg9aNhQSGUmf6OK1th2jxo/mLqL1VXiZU2bVOpuqARwLVCCrubp5cXJTWluaS06L+yandcd98O8Z7lOJk7emuoCkPG8Zns55GhBpJyEJDKfiTX39hE1tbpG0E1Sb+s/Exoj5pMRUQG7AoArvcElwWtfRdbye426JccUbJ6aTJkPklI+IfTNJJWI0zy7Zed8QM5VqdmHU0uXQ6+kgB0e+69XOAyznq+eCKkt9YiaC1dhUuGgx5WVTEbpqsdOOiZ5hAc4X7/SYaTYiqXBg9PFqlxGzAI8YRheZ2Fo4NWpjMRJZvE3A2L/9lWGhbIKbr/6mLd8xONUO0+
- vXGnf0V5
- V5Ffz3pHGnV/wl9FEBsqHDYp17F0ZICJWszE3hORUTgrE6jDhSS43RGEgYZh15tZQ0iK0PR/vin15RXbpHuzAOzyt+l+o5VQuB9Qcrx8zt86mb610fSC4pbJiLb/FmgdIwkVrFpqCz7FwllyGP0g0NTp6w6gtanb1s1XObZtIUcd1uortHLGPrNnsmTXHs8x1FicDPHfTJY1OgGgnAP370v1nsK3be+pQfjze280OL1oACArS/hE4/flVEnvR2MowuHeYlKZQV2gCic74BEnuoUC6LtwMPtaBgu756USqOOWW/PBWpY1EHg4QtIgs2m0n/nonK+TacZLeiHskmi80RXlnArjcdvRfq896Lfan3Vvm40bm0uh+Lsz6hBK3bJZ7fcZnqUy++o82MzTfQTAKzP1XO0Cd+uSP4Gu/JU5rKIZQuUCLNAQG9H465RxgKQEELN4KbHbSQFrcUXLNHHs5RhouP+i3fdmfNIMT19uHplYgejMPo3YZAHD3Cu++ddyXvaKio5y4Czm9ePlWLDIzO4QCkAAayXZNGVtZKUXQrVZwJEKx3hkt74UKU/+WDY5zH13VebfLgDKNNeKv8g94cHu1HblfPM+I/Vot4Z0OWoBYuWw=
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 04BA6160012
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796638646-624392
+X-HE-Meta: U2FsdGVkX19IXojbJSo302EaZZbgoend4tzXocaiWu0c9IO53Asbm2sDrMxVZPJLH9z8VGKpv2vLADD2mK9LMHGxI+LMgN/JfXmJCtQn6A3tn9shmaloiiGH0T1EbBrOgFjlPRQ4osJJmMZGofhI1tl/PSdKOfHR9pv03Ww9gYyqQ7fcnykHEuydS0F0+UZnSkuWujQc6aLCUpLQWuBJ1zseZmSXVAwRh4e8SdKlbi0rHy/tQ4M445jJcD/34LoFevYUfpGsdu963HC4SKd8PLn1lVZrIwzjX2mwgAvO17i7MWncyIjAQEm3S8ELzDqV6Wdfe+oW3k7g9KKp/PCyHFeXOkY4J23LAZLhvSXwmELUlT/LJpXu4qoTQivxWtx2fVmoyCUybRTFcq73nl5fitdXZwxIoWYYB9YiBGR3zz7sSjLOAVqdSFZKuzuIWXKX5tHF/Bi7mqp5gSmr7cVoZPIgbqkyLEmqQszIMYb1ZuAGWd5oTA3flxrEEwzXlDLpOtzgLg2xPQ2FQCvDOBgxgGy4caBqdywtdqbwFVZusR1hsOgIZDEJEU00D6HNves3cKT2Wyx/QltIbIWGOlj+YlSlS3gWPdZCEfNoYNRdlejq7070xgNpXKylNcwQ4fWR7d6hq9aRNxPKOYZYfIgg7gzuR/W1RFv9hZmwWZs7BIL9JI5yQKvkOHwxZZ+RU67m9skEOKOhcaH5HxnSmzrg2qzIMykUnQed9/Y65lZpSeWH3b/ZmRv3IKWY2+PUoC0/WlRg3rM7xz4aPesRtb313uIDe9jL3LKo5asFodksRP2FAIZpcD7/35Ft2RApazJ5Zkm4cQufonoHNkdiMuEHaWx/6DsQ1FJuZsJc6qc/C0yp2O7/9h2QFUS16HRErEiz+ASBAR5ncV8k+xrUf5WHfaSsBm+6oGCOpJUkz/aIrLcA22SJPps3+HCzUSclP3AsOEgxfIoURuwfk6pWa2Q
+ o0LZqkg2
+ wX7Y3xT6qmSd9xlduubNn30H+eTqYHcEH+8pdoIsgqXWVR1coqXHPKKqsuWX4O8nuRA6Hj216WGm4Y6Z5N5p1nsnT8hSjKO1Mc+NhzSSTge9/yHmasIGpE9XZQjpAYW1EBXLrHVrbopVkwCU1BvFYYkX4uGiB/isDt8hQxIbI1w8lkhHx1Bdzuj1cEdedYzW+k75VUXVHJPXdo1g0MS43zd6nm0BZwFg2LGM7aHcfN+RqpRk2mCP/T681qFCT1SsrK+hq8BGQb6c6s7/5e3OzKDaCrhIyd3ddRKjYiYGwtGDAd+9oQYFTqx73e5qoGdO1svec4rvDHGTiZ4ezJE9t0Y2NVWIgWgc87Q0G4Szk/GoGnFi8jZruVrJT4KyBXjQXd6pu4Ij1J2+9Psomllf3EqEVymBeU0QhRQAUDWPHD56NyIBXk+PBM0RKltZSZLE1dpzs1SfYUwn8g0OdtuXEIMd1r4V8rjvI1uyGtAPI8DNhmtAgpfMTfGyCxwXNwmTFceqaGCpG2l8+dVogkJHGnTmg6EQB02chHxEyFsQZ2U58YbakRjUEv1uADhS+ch1u4psdceOjG+X+/sEdG/LvWrOQsGKf6MuCqROGljfiFximDkOVWgozfAqxPxVQlLRY7hdpuF6XO6bbimdkaEevFNVSD89Ekyo3vtXfpT+f3aLh5MU2d3uzYsIcL9/Yn3b2EnFQQE4r7MdgcX5Uexj0isWgv1kOIZf3DyO3OiIig7huZ6L8gBXsRAA1w7y0XSO9t09GXMLOmadHXn8IJJ+JATZeHDJYKG3tkdNgDMzqa5LQymuB5xksemBib+BIyUBYKbf3pW5Wf1+miCSxULxGeHLPATBLbSo+Qnuv7jvF0Ul6ks061a56Kxs5TLkUk7ulnfLbFHn9K4gQI19Hse6al/kwgLK/DClJOSlV7ohAi69h3OnaVcVEy/iUKg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,38 +122,162 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-> Does setting __GFP_RECLAIM here override the THP defrag policy?
-> With defrag=never or default defrag=madvise on non-MADV_HUGEPAGE VMAs,
-> vma_thp_gfp_mask() returns GFP_TRANSHUGE_LIGHT to avoid stalling.  Adding
-> __GFP_RECLAIM enables both direct reclaim and kswapd wakeups, running
-> synchronous reclaim and direct compaction in the fault path.
-[ ... ]
-> Can unconditionally ORing __GFP_NORETRY regress order-2 swap-in for
-> MADV_HUGEPAGE VMAs?
-[ ... ]
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] runfd: deferred fput in runfd_waitid() can deadlock
+  RUNFD_AUTOKILL
+- [Medium] exit: P_RUNFD overloads waitid() with non-reaping UAPI
+  semantics
+- [Low] runfd: missing linux/errno.h include in include/linux/runfd.h
+- [Low] runfd: unused linux/freezer.h include in kernel/runfd.c
+--
 
-Yes, this overrides the THP defrag policy, and that is intended. When a
-large folio swap-in falls back to smaller folios, the data compressed as one
-multi-page object can only be read or written partially, which is costly in
-zram. So for these orders we want the allocation to succeed, and that needs
-both direct reclaim and kswapd, hence __GFP_RECLAIM.
+commit 38f7f355afbf47a4b9c2ad662145af98dc81de1c
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-__GFP_NORETRY is not needed, so Nanzhe, I suggest dropping it. This also
-avoids the regression for MADV_HUGEPAGE VMAs that the review points out.
+exit: Support P_RUNFD in waitid()
 
-> Should generic swap cache code hardcode order == 2 for zsmalloc multi-page
-> compression?
-[ ... ]
+This commit adds the P_RUNFD idtype to waitid() and wires kernel_waitid()
+to runfd_waitid() so callers can wait on a run file descriptor until it
+reaches RUNFD_DEAD and read init's exit status without reaping it.
 
-The swap layer cannot see the zram/zsmalloc macro. Nanzhe, I suggest using
-"order <= PAGE_ALLOC_COSTLY_ORDER" instead of "order == 2", which matches
-the maximum order zsmalloc supports.
+> diff --git a/include/linux/runfd.h b/include/linux/runfd.h
+> index b3f425b64baae..910cbcd07fed0 100644
+> --- a/include/linux/runfd.h
+> +++ b/include/linux/runfd.h
 
-> Why is the order-2 adjustment inside the else branch of if (mpol || !vmf)?
 [ ... ]
 
-This is only meant for anonymous memory. Nanzhe, I suggest stating that
-explicitly in the comment and commit message. shmem is left unchanged, so
-the NUMA=y / NUMA=n difference does not matter.
+> @@ -39,6 +43,12 @@ static inline void runfd_exit(struct pid_namespace *pi=
+d_ns,
+>  			      struct task_struct *tsk)
+>  {
+>  }
+> +
+> +static inline long runfd_waitid(int upid, struct waitid_info *infop,
+> +				int options, struct rusage *ru)
+> +{
+> +	return -EINVAL;
+> +}
+>  #endif /* CONFIG_RUNFD */
+> =20
+>  #endif /* _LINUX_RUNFD_H */
+
+[Severity: Low]
+Does include/linux/runfd.h need to include linux/errno.h for -EINVAL in
+the !CONFIG_RUNFD stub?  Right now it only includes linux/types.h, so
+including the header standalone when CONFIG_RUNFD is disabled fails to
+compile.
+
+> diff --git a/include/uapi/linux/wait.h b/include/uapi/linux/wait.h
+> index 85b809fc9f118..fc36f4e12d6e9 100644
+> --- a/include/uapi/linux/wait.h
+> +++ b/include/uapi/linux/wait.h
+> @@ -18,6 +18,7 @@
+>  #define P_PID		1
+>  #define P_PGID		2
+>  #define P_PIDFD		3
+> +#define P_RUNFD	4
+> =20
+> =20
+>  #endif /* _UAPI_LINUX_WAIT_H */
+
+[Severity: Medium]
+Should P_RUNFD be exposed as a waitid() idtype when its semantics diverge
+from the rest of waitid()?
+
+For P_ALL, P_PID, P_PGID, and P_PIDFD, WEXITED without WNOWAIT reaps the
+zombie and consumes its exit status.  runfd_waitid() instead leaves the
+status reusable on every call and accepts WNOWAIT as a no-op, while
+rejecting non-NULL rusage and standard waitid() options.
+
+Because kernel_waitid() short-circuits P_RUNFD before
+kernel_waitid_prepare(), IORING_OP_WAITID also fails with -EINVAL for
+P_RUNFD unlike the other P_* idtypes.
+
+When pidfd needed repeatable, non-reaping exit status retrieval from
+non-parents, fs/pidfs.c kept waitid(P_PIDFD) reaping and paired poll()
+EPOLLHUP with an extensible PIDFD_GET_INFO ioctl.  Since runfd already
+reports EPOLLHUP in runfd_poll() and has runfd_ioctl(), a RUNFD_GET_INFO
+ioctl would avoid locking in an inconsistent waitid() UAPI.
+
+[ ... ]
+
+> diff --git a/kernel/runfd.c b/kernel/runfd.c
+> index 065112119c106..7650e2f04b571 100644
+> --- a/kernel/runfd.c
+> +++ b/kernel/runfd.c
+> @@ -19,6 +19,7 @@
+>  #include <linux/wait.h>
+>  #include <uapi/linux/wait.h>
+>  #include <linux/file.h>
+> +#include <linux/freezer.h>
+>  #include <linux/fs.h>
+>  #include <linux/anon_inodes.h>
+>  #include <linux/runfd.h>
+
+[Severity: Low]
+Is linux/freezer.h needed here?  wait_event_freezable() is defined in
+linux/wait.h (already included above), and nothing in kernel/runfd.c uses
+any declarations from linux/freezer.h.
+
+[ ... ]
+
+> +	{
+> +		CLASS(fd, f)(upid);
+> +
+> +		if (fd_empty(f) || !runfd_is_file(fd_file(f)))
+> +			return -EBADF;
+> +
+> +		f_flags =3D READ_ONCE(fd_file(f)->f_flags);
+> +		run =3D fd_file(f)->private_data;
+> +		refcount_inc(&run->usage);
+> +		/* Don't pin the file across the wait: release may kill init. */
+> +	}
+
+[ ... ]
+
+> +		ret =3D wait_event_freezable(run->waitq,
+> +					   READ_ONCE(run->state) =3D=3D
+> +					   RUNFD_DEAD ||
+> +					   READ_ONCE(run->state) =3D=3D
+> +					   RUNFD_NEW);
+
+[Severity: Medium]
+Can deferred fput() when leaving the CLASS(fd, f) block deadlock
+RUNFD_AUTOKILL if a peer thread closes the last control fd concurrently?
+
+In a multi-threaded process with a shared file table, CLASS(fd, f)(upid)
+takes a reference on the struct file.  If another thread closes the last
+fd before the block exits, fdput() drops the final reference via
+__fput_deferred(), which queues ____fput -> runfd_release() onto current's
+TWA_RESUME task_work:
+
+CPU0 (waiter)                      CPU1 (peer thread)
+runfd_waitid()
+  CLASS(fd, f)(upid)
+    file->f_ref: 1 -> 2
+                                   close(run_fd)
+                                     fput_close_sync()
+                                       file->f_ref: 2 -> 1
+  fdput(f) -> fput(file)
+    file->f_ref: 1 -> 0
+    __fput_deferred()
+      task_work_add(..., TWA_RESUME)
+  wait_event_freezable()           <-- sleeps with ____fput queued
+
+Because TWA_RESUME only sets TIF_NOTIFY_RESUME, wait_event_freezable()
+does not wake up or run task_work_run().  runfd_release() never fires
+SIGKILL on init, leaving waitid(P_RUNFD) blocked until externally
+signaled.
+
+Dropping the verified runfd file reference synchronously (for example via
+__fput_sync()) or draining task_work before waiting would avoid this
+deadlock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
+629-1-jarkko@kernel.org?part=3D19
 
