@@ -1,107 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D61A3606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:14:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A05DF606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tnag2aMJ
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GC1J0oim
 Received: by kanga.kvack.org (Postfix)
-	id D726E6B05B1; Mon,  7 Dec 2026 06:14:35 -0500 (EST)
+	id AB3B16B05B2; Mon,  7 Dec 2026 06:15:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D22FF6B05B2; Mon,  7 Dec 2026 06:14:35 -0500 (EST)
+	id A8A516B05B3; Mon,  7 Dec 2026 06:15:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C10996B05B3; Mon,  7 Dec 2026 06:14:35 -0500 (EST)
+	id 9C83D6B05B4; Mon,  7 Dec 2026 06:15:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A5B066B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:14:35 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2D3C480263
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:14:35 +0000 (UTC)
-X-FDA: 85516928910.08.9A11237
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 84FF8140007
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:14:33 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tnag2aMJ;
-	spf=pass (imf26.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 754A56B05B2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:15:00 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 063DD1201E7
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:15:00 +0000 (UTC)
+X-FDA: 85516929960.15.8CF8201
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 04199A0012
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:14:57 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=ideasonboard.com header.s=mail header.b=GC1J0oim;
+	dmarc=pass (policy=none) header.from=ideasonboard.com;
+	spf=pass (imf15.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796642073;
-	b=ViSwrW3VWhc7kwZsm5mXCwEBRQvKzsE5Ia8Wl9m0aPQd0wuiErDczJtIsgKkfUwHYNZXjB
-	ShpaHLtrIf6NFmb+iFsL7kWMvyVxybHLfx9++Q4ycu2VeURRisrVOgSUrbQtm1stUSf2W3
-	moQOOhGJ7cKZKS1Ze/igpjWWTmYZDqM=
+	t=1796642098;
+	b=BHFgQ1Wv5KrhOn5KO2F2YZR7YWgLqp6awxNf8pS3+I9cUXu97doIe3z09HGtcx+dG/duh1
+	YS/GLjCUEQtuKXEqaK9gQ07Amk1dRoInw+V/ZqyNvwmkg96w6CMNCXUf5FGnaI94uYJF0T
+	/KYm1FfLBBqwWpWmuX8ydNHYXh14zLg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796642073;
+	s=arc-20220608; t=1796642098;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SB6lv+LWGLILTOo4SiUg6ux0lsnk7W47dLMWZ1nXwXA=;
-	b=yhPlOBX3ecqzRipyGRXhtnByMVH6Z4kh07nFrOF4iGD2Um0CCONSVNpZeWd7puFy188jE0
-	gdvKott/zmTKBFKQcpBuLK0e5tXoWx5F8uNkBGLtKIszF993HM1un2z3o7mfOe4O9rafKX
-	Ny3T4ez3i55SVIRyMHyvgiPtwfgBXYQ=
+	bh=bMJhZO7ru4WszN060gCa+5DHAcXwwwRwhPkcGvVTgiY=;
+	b=SaLHByxCD645a1BtfKgldKbph4Pb2jdGYQ9S+fpgzoUKoTg7PC7aUXDoyGA391beNIUPHh
+	eIFWGngpbrHmdYSqS/VX64WiJw2C5BQDyt3SGdNag/WGUqvWhVOVVBzsO43VDi7Ra0ly6Z
+	A/RcL9pNs0rWX/I1vlvYlvEYLHW07EY=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tnag2aMJ;
-	spf=pass (imf26.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AC20B417D9;
-	Mon,  7 Dec 2026 11:14:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755031F00A13;
-	Mon,  7 Dec 2026 11:14:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796642072;
-	bh=SB6lv+LWGLILTOo4SiUg6ux0lsnk7W47dLMWZ1nXwXA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tnag2aMJCww5YV9/nG6GVI+4CAxrVAtek5uMjD4Wbaigtjcv4ntWcwdrfYVqwIri0
-	 4dzbanDvHvKF65DRXAXRwiIjxW+yMzbLqUJ8k20n8GhxauiGAWFGSax9YTIWkVRYg9
-	 IQVRU7cvtBOxlK0gsxj7CJZs0rgxKsVb8jv9PXF006UEa2slgiMQgdIcZvEx48q/72
-	 BMwaaI3jNczyi7RYqqvgiWXizTCTuLAK4eigK4fs7ltP5x7x+Bbac2kpJRv6iLV9Jg
-	 MiInIsNe6hgGCB4yfCF9w0t6sKk/+bYHBlyPuuL8QW+NUQ6H5N5XtgP2SdEaJF1irB
-	 y5cjhbPmBVCJg==
-Date: Mon, 7 Dec 2026 11:14:21 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrii Nakryiko <andrii.nakryiko@gmail.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
-	selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
-Message-ID: <axaU7-trEVIOxi5b@gremlin>
-References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
- <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
- <CAEf4BzaZCcCUi4Gb7euH=cB1Oqy06hiw7nF5L72VA0fh_HUjHQ@mail.gmail.com>
- <fb398f5a-713c-46c5-ad45-3500d5c925e0@kernel.org>
+	imf15.hostedemail.com;
+	dkim=pass header.d=ideasonboard.com header.s=mail header.b=GC1J0oim;
+	dmarc=pass (policy=none) header.from=ideasonboard.com;
+	spf=pass (imf15.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com
+Received: from [192.168.0.43] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 5F61E448;
+	Mon,  7 Dec 2026 12:12:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796641932;
+	bh=VK4ip+R8ltd4Yr11Gdl8AtCj4Mx18tJIJTZzGzKZysE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=GC1J0oimA4e2CAsoeMp2SBPnJx5Utez/BAvkvaAcno7nBnzoNRNMoxye83fD5zxuB
+	 jFvzMVkb5Ow/uWm1n7vXZl8A+hK0nuzYNjHvENxkph35pDfIbt3sItOTLVlwnqegmh
+	 CwDR+pzGXXvMHBP15DrLKlKFLm+9sgqGJ5+n2n0U=
+Message-ID: <dd534620-b68f-4d7f-8af1-2d01fb92de9d@ideasonboard.com>
+Date: Mon, 7 Dec 2026 11:14:51 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fb398f5a-713c-46c5-ad45-3500d5c925e0@kernel.org>
-X-Stat-Signature: uck8muzhy3hpt15ir5toxaastg55p59e
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] mm: cma: Pass ACR_FLAGS_LAZY to
+ alloc_contig_frozen_range()
+To: sashiko-reviews@lists.linux.dev, Vlastimil Babka <vbabka@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan
+ <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, hughd@google.com, kieran.bingham@ideasonboard.com
+References: <20261202-lazy-cma-allocation-v1-0-af432f823fbd@ideasonboard.com>
+ <20261202-lazy-cma-allocation-v1-2-af432f823fbd@ideasonboard.com>
+ <sashiko-outbox-248086@kernel.org>
+Content-Language: en-US
+From: Dan Scally <dan.scally@ideasonboard.com>
+In-Reply-To: <sashiko-outbox-248086@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 5337m151sidhduokyrqasb4nsmqe8ez9
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 84FF8140007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796642073-987650
-X-HE-Meta: U2FsdGVkX19uHWCRaNU8Q1gpHNwmAOY19YLePweYsxfsyFcZtoUe0KaubOm5vN77ZQZJX4FAsmRIRMWkwrQYkZnPiMFZZ5cwugxKvvEt/xjPrjb5a/gWNjPflCtQhda4sPH8bi5WgdhgrBBCLKyT37/az/5L5M7ujNX7kiI9v2ayh7QuzUJd8zXG1K7DZNUXZjS3rbJfjPNmAot1wRlE0MVCEOBByt5ZwvJyiMNbw4t6z+bjntT8bhpxGEdaJkXnj4mIpXfXqLO+IouIpJHIJmY+px1A7JxCUN/Ne8/61nML1eFRYGLztgPkkW29YYaUNQerOUOWxMzbDCr0UIcULIfcKBtZbwhovA2VD3zIych8mX6TfH0Nh2cEuIorddAdTkg0FbOBsduS3mQUFjSLfHDQWEZoqHFMmmvGnQosCiR77P6kJYQebyp1NeM2RGIJ8zZ/8eVZp3LpGNATlvWc2PbBEPr87KD1duLgTE/2h5bboiMZkKzlMgaSumPuAknutNkUgobdvoqrGyr1GLqH+1bUKEUuMLqhyGJplbJuYVRz/sxF3oLeV0NIdcRZqoEnj5ryPE9oTRCL6B6P6ZZ9c6+lYDksbY4qOGOigCbpjFK9S2nsNng3MoMwgIIK6orZpQ4YHgIiu3KUj5ReQVVTqGHp46GlNMpe6qMLbTbF4be0Ufnh543SlQBRexJp+NrFTT/6CaRYti3NqL5ZsLpfR8ZOyb3etTogYXarhYaFvSqPecDLmiIL5hWQUPr+p9dnJfSxWf0JB6Mq/qZmkPdc2mHKYkNVFHwkiapzr+nPNzdzxmfJM+u1DIDgoRhEK0TuLCQzZfubK2w/AkEUUrUm7aAndH4aIDfvdlw+avCDYgFpC+wUA6nAzN/o0Y7MxrQm/y2NA0f8K7Ft5CQc2Ei9s5tvGZGSG9fCcAY8ge3mybdWe+3i6nInWUsc/7b6maZqkKH8o0EopNq5I5bSWx+
- K1yj/R9O
- sobd1cJZlkdQmgH8odd3t6rHsVr5T+QzMkBxvANyfFRnXssOxChu/G76tyuad+FH5Q8pRfz4zUV8TFdY27319Er+nWa6Pece1pSHmAFTHn4xe44Ym4ykMrCHrWn5OvPLfbR/G87YyjzA6ej8DmVNVLWqr0xA3Z40AM1NLfvleHzzAYXL1RkJdGMah1HdJjOFTqhhshj5Q0N0N1dBapCQC6yy0U2lJKx8o974dmd0FWYInahENGFL9y/6obaZTdgTjSFr6fp3ewf5R4wMzEYl/z8/qBtpOhzoReXD5m1fp88MM67yTdQACC3uj0vexsiGXamVN6rRCpVloEL2kf+9FwH/p/SK3cREkaLzSTMKZoF4dUAtjy/3OMJnAowbTRrqACo5+touEj3rwOEWvavPwGbSmC5tJnzG3o3civMSkVRLZdSynkZYrZn64SkSOPYa7YKWuCGZSdry3CIzLuZ3USH20SNmmXx6tsInjCh/rAD3LeVT3Uccu6IKpm3CUECscDJm1l1mBnrB8HRY+PODL6fG7CeHdAmkdnVOyaCfRXeLe9QkhTKdPi89N9A==
+X-Rspamd-Queue-Id: 04199A0012
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796642097-642467
+X-HE-Meta: U2FsdGVkX193qEq/dU/044nNhDIrvyQDhgeUVl3kN30Bmhq6FzLE19s7m01B2uPvOODRwiQp/01P871dmlgWQnmPT0mfNy6DQRCKqYYmqR7zKbQAPmN5+9qrdgbXNyigEMzp306NstrAKZ/oRgkD3cL0a4GC5Tiy3Oq0ZniLgfWhzwplXCLhG/ABdAFsqUez3WFRee6nsc0X3QFg2O75bIdSI09U2se/Vx5HG1Al92vBTr9C19GuVA+2XGgFIUtp97ergRntl4Q7chTrky66rkKLibx7aXafR2JdWQ1WJu72JcERBabDe9Uy8utospGC/Y/TE15rcoQHFGpHsnDNvSSj7Hs8lwft3mJJFJexa+FILO4vGFNa6LI9cTkm/Bvpvsjd4jwCg3wEOufEKcOvNqbA9Toeyhpg/hvrG3W5Fhs676dpfwqdKvzitObiVlHOjKDxRPa10Y9eBGJD7tnl8tquDX48kDGNThj62kc9ERWKLRT4DQPZ27ANSu5uFkGp0R8yPpFoD9nLfFJZOkEQP2TI86E+nu2hKstbsTEEn8VQ/H0QGop2ft6Ydn0EQxgHc2iS6PpbGCod9eCfgtu6qYQt+UIdEvSUA1GVJ1oheo5gMsmE77VRSWE+TdOC1XaF4efywKO6ye4zYvnOOFgzp9YKLshuJW6vekIOsAAzPP7HAPyGWWyCkt1XeHWcZQxg9vDBN6y1z+Y0DID7tgA0DucmiDznpGNSMC7sEcahjl6CMTLv2bOf5/hhjGj1lTcFkyvzCsrTFtB5DfcPSjy/lTVJVVHO9bOBzndbAJemvEYd5EfxFMZ7ma4CvJ2jDjOPVaRgkQ7bqJZflO3Dab+ABxNu0xyjX06qxNbyZ+4WdWSB1Yfwx2QHK8JVz2TxKuGx4Ewhs+bXNVb3zQQcxWhNl4e2rS5LlLkXsjwkej2koaEm0hEaaQwZpQJd+bSyiqDSZZH8RmxZ8EQT8i57S21
+ GUkCDdS0
+ RYxmXiq/3Td7WYdXiXWhJkbZdAPEYAwYBmEmP+PLibm6tMBoz5iQFZ32PNvgJRYNb3BRbQg4NKFNMp3xoNQCrMvTe4TTdHcRaFr59/N+zIFxVZxf/9VtrsO3BMam3SxmJYpC1aAf53icD3fG4fOpYfS2irc++G4idtlOU42o6s716+OJ38LJrzYt3LymZsTo/vn68Tl3pnsaRviavNiPSUCXbQQslfhW1g8kJ8d4kCwVBh3u2UmKlbZTDRYwZle6XpzCSYsndApPfjDhCvrNwS1qsKJSv6mkC2j+o3Jx7AfoxYpjBdIZv0FtT1R7TFBiuKI2Z1hMIFaNXkFrnsXyeoAqc0LbZytzK2rIQlPcIl3URuauetiAdvWQNBR/LB7mSvNncY1+Wnyh2VG1u5NNiDbLxsfd6kyIvTNDSKWbTF0SjZEqCmafMKVO5FQLILR7XlalqUwaFxJHOd3YSFSWcs1DqvOXWbifskaguvaXAP7529ciQe6bLrZT+XtSZhrfJclyrRUK9+77swcaIRkwpTNpt/j+eELlc+oCy/LJ8SVvlITKtjHAeaJjJ7g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,17 +99,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 10:43:19AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/4/26 22:30, Andrii Nakryiko wrote:
-> > so my AI asked me to point out that on GCC mk_vma_flags() is not
-> > inlined nicely unlike with Clang, and that mm folks might want to look
-> > into making this GCC-friendly.
->
-> Ack, that's something for Lorenzo.
->
+Hello all
 
-Yup, let me investigate that separately, thanks for the report!
+On 03/12/2026 15:14, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] mm: cma: migration thrashing in cma_range_alloc() on
+>    ACR_FLAGS_LAZY pass
+> --
+> 
+> commit bff27908fdd0da13045bbc4d2d80382f106a9a63
+> Author: Daniel Scally <dan.scally@ideasonboard.com>
+> 
+> mm: cma: Pass ACR_FLAGS_LAZY to alloc_contig_frozen_range()
+> 
+> This commit reworks cma_range_alloc() to attempt contiguous allocation across
+> the CMA range with ACR_FLAGS_LAZY first, falling back to a second pass
+> without ACR_FLAGS_LAZY if the first pass returns -EBUSY.
+> 
+>> diff --git a/mm/cma.c b/mm/cma.c
+>> index 0c97aadcfea40..22a9c203cafb9 100644
+>> --- a/mm/cma.c
+>> +++ b/mm/cma.c
+>> @@ -706,9 +706,10 @@ static void cma_debug_show_areas(struct cma *cma)
+>>   	spin_unlock_irq(&cma->lock);
+>>   }
+>>   
+>> -static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+>> -				unsigned long count, unsigned int align,
+>> -				struct page **pagep, gfp_t gfp)
+>> +static int __cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+>> +			     unsigned long count, unsigned int align,
+>> +			     struct page **pagep, gfp_t gfp,
+>> +			     acr_flags_t alloc_flags)
+>>   {
+>>   	unsigned long bitmap_maxno, bitmap_no, bitmap_count;
+>>   	unsigned long start, pfn, mask, offset;
+>> @@ -766,7 +767,7 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+>>   		spin_unlock_irq(&cma->lock);
+>>   
+>>   		mutex_lock(&cma->alloc_mutex);
+>> -		ret = alloc_contig_frozen_range(pfn, pfn + count, ACR_FLAGS_CMA, gfp);
+>> +		ret = alloc_contig_frozen_range(pfn, pfn + count, alloc_flags, gfp);
+>>   		mutex_unlock(&cma->alloc_mutex);
+>>   		if (!ret)
+>>   			break;
+>> @@ -786,6 +787,21 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+>>   	return ret;
+>>   }
+>>   
+>> +static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+>> +			   unsigned long count, unsigned int align,
+>> +			   struct page **pagep, gfp_t gfp)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret = __cma_range_alloc(cma, cmr, count, align, pagep, gfp,
+>> +				ACR_FLAGS_CMA | ACR_FLAGS_LAZY);
+>> +	if (ret == -EBUSY)
+>> +		ret = __cma_range_alloc(cma, cmr, count, align, pagep, gfp,
+>> +					ACR_FLAGS_CMA);
+>> +
+>> +	return ret;
+>> +}
+> 
+> [Severity: High]
+> Can the ACR_FLAGS_LAZY pass thrash page migrations across the entire CMA
+> range instead of failing fast when movable pages sit in per-CPU LRU batches?
+> 
+> In __alloc_contig_migrate_range(), ACR_FLAGS_LAZY only skips
+> lru_cache_disable() while still running the full pageblock isolation,
+> reclaim, and 5-try synchronous migrate_pages() loop on every candidate window
+> in cmr->bitmap:
+> 
+> mm/page_alloc.c:__alloc_contig_migrate_range() {
+> 	...
+> 	if (!(alloc_flags & ACR_FLAGS_LAZY))
+> 		lru_cache_disable();
+> 
+> 	while (pfn < end || !list_empty(&cc->migratepages)) {
+> 	...
+> }
+> 
+> When a window contains a folio queued in a per-CPU LRU batch,
+> alloc_contig_frozen_range() still migrates all other LRU folios out of the
+> window (or retries migration 5 times if the batched folio is file-backed and
+> already has PG_lru set) before failing with -EBUSY. Because
+> lru_cache_disabled() is false during the lazy pass, migrate_folio_move() ->
+> folio_add_lru() and folio_putback_lru() also place newly migrated and
+> put-back folios into cpu_fbatches.lru_add without PG_lru set. If those
+> destination folios land in higher unisolated MIGRATE_CMA pageblocks, later
+> windows in the same lazy scan fail test_pages_isolated() on the folios it
+> just migrated, and when bitmap_count > mask + 1, advancing start by mask + 1
+> repeatedly re-isolates and migrates overlapping windows across the same
+> un-drained folio while holding cma->alloc_mutex.
 
---
-Cheers, Lorenzo
+Hmm, ok, perhaps alternatively we might use the flag to attempt an allocation via 
+alloc_contig_frozen_range_noprof() that skipped __alloc_contig_migrate_range() entirely...which I 
+think would mean that allocations would become much more likely to fail but could still succeed 
+through the "fast path" as long as none of the pages in the given PFN range needed migrating.
+
+That does perhaps make the change less valuable as a whole though given Hugh's series should 
+supersede it...does anyone have a view on whether it's worthwhile?
+
+Dan
+
+> 
+
 
