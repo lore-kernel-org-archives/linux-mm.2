@@ -1,98 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFA75606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:55:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB77C606A31F
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:58:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeGWE85N
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjlI0314
 Received: by kanga.kvack.org (Postfix)
-	id D78F96B05C0; Mon,  7 Dec 2026 10:55:03 -0500 (EST)
+	id BABA26B05EC; Mon,  7 Dec 2026 10:58:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D50776B05F6; Mon,  7 Dec 2026 10:55:03 -0500 (EST)
+	id B83136B05F0; Mon,  7 Dec 2026 10:58:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C96536B05F7; Mon,  7 Dec 2026 10:55:03 -0500 (EST)
+	id AC0856B05F8; Mon,  7 Dec 2026 10:58:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6A7016B05C0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:55:03 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 11FF18015A
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:55:03 +0000 (UTC)
-X-FDA: 85517635686.10.564E3BE
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 7B1AF6B05EC
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:58:17 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 064ACA0523
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:58:17 +0000 (UTC)
+X-FDA: 85517643834.25.5F09C0D
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 7D26FC000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:55:01 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WeGWE85N;
-	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	by imf18.hostedemail.com (Postfix) with ESMTP id 4D1711C0011
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:58:15 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZjlI0314;
+	spf=pass (imf18.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796658901;
-	b=qYnl0Vwh+PY0IG/zAy3hAK3RnPaTKxVNkeJ4iMTac7sHdKRHxFZfZkPHB/CxP/OUqVNZz2
-	ys22oPS9U1bz99j5rjKmjU+3VxE6KiBo2nBbiDV2SZn8mX/EHgm2yv7xmOhrPMg2sFTmKq
-	K3ahriOiGfzZwc9BvntNIvSW1Momahc=
+	t=1796659095;
+	b=i2t4R8+8LVdq/di41Z1hHZ/jvSBgCCRV3ooFYY7D528/p7KERNJxy+Ib5EPYiQrdkGRDjz
+	va4SNY4FLz4ZNECu738+7buzumk2Tx4OzIOYc4smHvEE+mHyT3aq3G2rTbmHMyBFDBeiox
+	DPpFiFYBV0IqCTSiNO+O4w/ynjlVo6k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796658901;
+	s=arc-20220608; t=1796659095;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s1FpUbA3sx9T0P3e/IRpntHlwUJJGjHdTTt669DyWok=;
-	b=rG6/qgGjXVy9lWcN1Ud9+fGKn9eA1u/bFoJCQP4aMTiVcFtGWn5qtea2j3ha0I4sC0Y8IB
-	KdlOz7nCucu3kzSEPemJ6US2d+azwXC9TE7gxjTqCbd2SNRfswbtX3An3isaOGmkjSr1fY
-	2VLyrDNnzgc8OaiJ535QNRz2W+kcn4Q=
+	bh=Gn919W6KL1goFRDIb/e1hAS03pivfcI5TgvvgZdXWgA=;
+	b=aT99PJyOby3PObFGHi3K62fLz+2/Wy2XRcam+GwQAcKb3udJV/Yk0Ntmq6oOsDUTjr7lo9
+	QgrhQZBLzpaR2naiGagPVCHmLfE/VGLMFu580BaGtKfo7xcrsNqJdbSqpgGWe6nCZO7ABR
+	qa1Yn9UTQE7l2BtWAipWtMNZtPL85kg=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WeGWE85N;
-	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZjlI0314;
+	spf=pass (imf18.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9502842373;
-	Mon,  7 Dec 2026 15:55:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1711F00936;
-	Mon,  7 Dec 2026 15:54:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6AF1741462;
+	Mon,  7 Dec 2026 15:58:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44A01F00936;
+	Mon,  7 Dec 2026 15:58:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658900;
-	bh=s1FpUbA3sx9T0P3e/IRpntHlwUJJGjHdTTt669DyWok=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WeGWE85NbLYj8urwRN9XY1ehlWJcyiS5m5EC2r+mgGX115giP9vErgxWata1QaxIJ
-	 aVseSLpd2pn/VIpn/a0/YgtZTZIfQMtFCnJ/ks6X4+KBOVMmdA9/VE2l/bbSsbX8U4
-	 V3ZNil1zp+EmXk6aMnx/QOJVjgZx6t34JeSUANcXIsQ+BTA51rrbOsACXEaGV4kzD3
-	 uU+qmzTip7FR6iXaxeO3c5SLsrIDv1yGQK0FBTyAiJh9qete4OmmzjkTb5xVg+p0mt
-	 2KwWJ94aXG3RwAN/FNxD7WilLP7lLEdA/CaD7ir/8MSL4QMeM4bE51iqTOC1EOHbYJ
-	 1vNM3eYmJiizg==
-Date: Mon, 7 Dec 2026 17:54:53 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: me@amir.fyi
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>, netdev@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH net v2] tcp: avoid table_perturb overflow on single node
- hosts
-Message-ID: <axbWzZjsZR54UR8F@kernel.org>
-References: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
+	s=k20260515; t=1796659094;
+	bh=Gn919W6KL1goFRDIb/e1hAS03pivfcI5TgvvgZdXWgA=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=ZjlI0314iW1lMXemdZIKiYpkLezSgOIenZfQO67JdAHrB+zJuChBXLSDKwWhyzBDi
+	 UlitgtBxr71p03BHOmuzB3tiO5y9DtGUI3uEb7+4UXNJOeoiCIqvgc0KOp0x9qHMF3
+	 HZWTXBCinvjK97971IYkn0yd1RK7DeCwYPf0MhLjunseDvJZPMAI1LHdC7nEYsbrg3
+	 6R0E39ccClNFMWQ3RmZ6HmpzEh7gnxAD4Aef4gUdXdY/j5mfU1+v87sRAw5XYxpatP
+	 cAyrGWgixp0B4Jqa4/zHRmK3EitNOrqcTjsyGwNCSX/6T93gRgrD5Kgd9EKgCnm0ml
+	 5bp8SKUeyBuwg==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
-X-Stat-Signature: ptnnxbse9w9hnho73g1scoffxfy9iayp
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 16:58:04 +0100
+Message-Id: <DNEMHOUF4F6Z.3EZ8AAA26YW9@kernel.org>
+Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+ <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
+ <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
+ <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+ <20261204041727.4021092-5-xinmengs@nvidia.com>
+ <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
+ <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
+ <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
+In-Reply-To: <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7D26FC000C
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 4D1711C0011
+X-Stat-Signature: 1az5yd5tqwwajb1j45cqjn1rrowjey6f
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796658901-349183
-X-HE-Meta: U2FsdGVkX19YQiv7PJPsw/35p5KUSu0pUJoj2hSvq1quwlTYgXNQ0HsryHcjBd24E7wTfMZa80kzrIyjmKiZcfZ0NIzg9HnwbY9gge1/bTZpxpxjzx0lVzO4HvQkbP6bOI4KbGFRfNr4ZKUbjBXa+t3e+afsqbPH51cKSUDhyz/SI7yr2TxGJJKWcf9IPvXcpjGTCb9ymPobNeiFn3q4rS1FALE0RFIfK5nGT3OR3Fj9/itPQGnuWaUcPdKZSTGZIzbEIfYTF+9uPvuxSALY88MEtW71zHXEr6Bhj9nXWTSCi8jkCqnyOj4512o6RR7vJutJNBitv692L72kzN25EZHAoXzBG229f+vBbYNeeMiGHlOItD6R5jSCP7ABaBs3bFGHRyjJ4BkXh5BNvbeX7R1Qt44oAOmMCv+5R2ZDVDrR4Zrr2ArGmvAPj+7f/vMAxOcBdM3tLnilBzHZ0J6cCpV8P7H0unnb4Tg3OZbG7txgupf/9nsWj4julsGuf98zLMHJM9KiqmyTn7NwJk5YKGOM7gvWhntfokuTkTOgcgLHTchQma3yL9fNkVMupIpYRJ/go+qObZW+r7wwRx1z5AAUOooRetoJKa5rBb3XQoMEdMzzNFieMk5Cw0DJvoczeQca4qWqivC+9PlhyrEl96F8SRLK5R3Mo0ozm9DtWpDQ4h9nPLEc0ojd5vvODR+1DGOwiifaiGzNgNCfzOCtI+hMMr5wTdP4d8rpFBNj+DZckgrSWuDZb2+MjssFDGxZuPc0RCAPsCxMGP3bK6Nw/EuXR+SPTGTYbNCqPi5FuPgPtXm9ncw3xnLsDDtzK19uKOVlHW75r08Nr1K/VSmK86xLpWP/5jnKc1tPAbjKEuqHONm3CKwohPmBqFrf3feAax5LIVgzJZmH13rI8kQ+fsNppX7l+D/WA0aXs/RapGy7NjQoiCFBCuWk9Mgdz0kGhvoci5BmtQUrIFftxHO
- YJqOkeMh
- 60iDRUpVCLxlghMqDfhzc7cTBHPLuKPSfeHHr4t53d2PPz9WNUDd43f6PjK1OF3pix0DnMD+nvkEBzP5/vU3FPyb6oWACrX5Jb+4ps10zRSBF7SLwQWkzbnr0JQEPYUDyXfGI6qYk4E+YJWxGHcGQNj6fiNMEZlgbmn3gOSBfLBuBB5WCm+qcYAmfRFjR0zXhymdNpMTLUwXaX7XXk6EnYsxQ8jGVPpSnm+QmKT4S9bUNKJGYJHGmaKa3u5+K/Ei/tWlJDkcZlBITTyA/4ukzG1H+t4G4KSeVpfUAAK79Dvg5w7t33Fu03QTmxhrzmh79KsaScvh0UAGtnqLbDfW+Cz6AF0m9vW0ZfIYjtpPtBN5/nTn6N5G/mpBizs2/d0GycAEW0Hur9a8rLNTywvMxun36glxbMbpjggCyF82y0kslTFdnX/2Bw3msI0qceIGdfefloo3IOJ3sSCHYoVmxrJ0r5wIK+yUJzZq1NSGduQXYLqsT6ufSLHtsXCl/F3SSSiiKABrrhpJ/6TsnC5s9RjLa4Wr2Wb2a2Qq3a/rMqkaar5c=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796659095-189194
+X-HE-Meta: U2FsdGVkX1+EY7ps531IbrklZzo+hnl++aCSHxyVi8xVKSjdXpTAslI9drFDawJHJKbz+XO0DL8AqT3pgaAryufBbILm+jUcwX3SS6M9D6Crz29ActkJjXxNoW5+zWpn82DjIzjpXAtp8OA0qWCh2x8e+Ma9OOrVdEIGbezznz5Ya82Dz2F30MN0nbMzS+ZSObD9vbNB9biP0RkAbjBHAqwFT13JAsathKNgfkKMHO5EDRC72YXn8UjoaTAJyjoQAVqBMngYStBi0IOJIbB2hcqefUMiKOLmfHMPxQ8Y2sp6Z2NLf8/1rk5eFzMgxIkXPGtMJxhYuY2kJd9btSLIpykAq+lY5P7kdw2HxJ/UuCt6iYCR6CJjAg8N0D2gPdrWgA/Lhz/fGZHF3Kl4Bn1emikFEyFPncqXPocYnEkGTJL+H3QPPHaAjKBzOYnFnpVd6+jmfoyTykxDdgDonQ29UINrZf5tVrVs2MZ/4m8WhbU5fepekaoeDLvqHOanDV6aKLiWj/TAapwO0Qa2qwialPm29g6a7/jDBBy+cuHHVDjLKvwh7FQwh1zq5vLfmY9ng+UaQziAr8KY7ik6rbJhjYfmnaPi/7SWwXQEoQNhoq1YU2qWod8mMQIQS/R+EAnE15wQ5Th4RzPhhT5J+xsXXY917+uSXRltn91tVB8GTAd9a+ewb6xpFN3gqWeleICir+64jaZu25ACA0r1DATWzzarUqc+e1eY9cT+gRTiOgFVhdzXgqUKpq6mbD6ef/UDRd2BRBLjS91vTAG7kAlSvTaL0mIFxQQ3A+CFJgBeMHLwY9J3Cdpl+3QmvHDMJRSQ+dSDWAuxFEhRF0z9B6OlrPUwqjV040UiWwL2AJKXP/A6pwRon1hoDVjcpFyJrxO1hwkcASkXmbz9Z7R2aNefwjC42DZemhkkirUHjjaUlaw8lGhNKJOc3UH1OruTRul/OzA8eQgZRP5IWotBnv2
+ S8UqZWur
+ H3FvhtLbJvfWEU+RRFGFTWiIGSvHw3vQa5RxySUyPhV4BDgAKeYgPjXz/L/8JEYAvLXfHMGiYprUefuWYFv7gjhjVCOVc3Ts6OndZCmR0Yqhn+ss2rNgeNRe2F3vC/f42Jhy9Ypt3984Wa39rOHipf07kc1dJNRVdcu11OJnbeo9tXd6fo7/pPk3PNl10I/awkVjHMxe4zCSGiUKg5+GZh2GLGZYBuDqGIZt89P24VrcrMsTHSHQTLe20rW1GomJZYGDjDfDTp/XkMZJoCJsrDLV3leHOLmC2m7YvkUakRNmRcfTfoLLMKkATT4oFreYwdZP77f6aEu7iHA0hBSf0pckkqRjLrSi0nctawtrQwt4upPLj6htD0xWXiHX0nmadhVzO6paE3/Mpu7Hm0tHmfM/3fHGBdI4bb1TCUKjtEZB3Gny7Lp6ziTI5nTnjCZ1W4ZztAOElZTfA88bsb0suMo7QO3LrAlA+mzkgfr4dG5ld45jwsV7frrI3YbuYWkSAk+NiXemvU9LPiPE/iB0RCzx4evuvEFnx5gDK4ofvQWCiJOHUJfJPTBMTO0JghUQCEyx05oGPYbVoQWg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,48 +114,126 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 07:35:03PM +0000, Amir Hosseini via B4 Relay wrote:
-> From: Amir Hosseini <me@amir.fyi>
-> 
-> Since commit e67b72b90b7e ("tcp: use alloc_large_system_hash() to
-> allocate table_perturb"), table_perturb comes from
-> alloc_large_system_hash(). On 64-bit hosts with more than one node with
-> memory, hashdist is set and the table comes from vmalloc_huge().
-> Everywhere else it needs one contiguous 256KB block.
-> 
-> When that block isn't there, for example after many HugeTLB pages were
-> reserved at boot, alloc_large_system_hash() retries with smaller sizes
-> and ignores low_limit. The caller is never told. __inet_hash_connect()
-> still uses all INET_TABLE_PERTURB_SIZE entries, so the first connect()
-> writes past the end of the table.
-> 
-> I hit this on a single node QEMU guest with KASAN, using fail_page_alloc
-> to fail just this allocation. The table was halved to 32768 entries and
-> the kernel crashed on the first connect().
-> 
-> Switch to kvmalloc_array(). If a contiguous block is free, the table
-> comes from the linear map. If not, kvmalloc_array() falls back to
-> vmalloc(). Either way the table keeps its full size.
-> 
-> kvmalloc_array() was also proposed in 2022, but
-> alloc_large_system_hash() was picked because it spread the table across
-> NUMA nodes. That changed with commit a06157804399 ("mm/vmalloc: request
-> large order pages from buddy allocator"). Now vmalloc() takes the whole
-> table as one block from one node when it can, and only spreads the
-> pages when there is no such block. That is the same case where
-> kvmalloc_array() falls back to vmalloc(), so NUMA hosts lose nothing.
-> 
-> Fixes: e67b72b90b7e ("tcp: use alloc_large_system_hash() to allocate table_perturb")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Mike Rapoport <rppt@kernel.org>
-> Link: https://lore.kernel.org/all/aw7fxwCeHX5jFYW1@kernel.org/
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Amir Hosseini <me@amir.fyi>
+On Mon Dec 7, 2026 at 4:40 PM CET, Gary Guo wrote:
+> On Mon Dec 7, 2026 at 3:33 PM GMT, Danilo Krummrich wrote:
+>> On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
+>>> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
+>>>> +/// The registration of a VFIO PCI variant device.
+>>>> +///
+>>>> +/// Owns both the VFIO device reference and the registration data, ty=
+ing
+>>>> +/// resource lifetimes to the PCI binding scope `'a`. The device is r=
+egistered
+>>>> +/// on construction and unregistered when the `Registration` is dropp=
+ed.
+>>>> +pub struct Registration<'a, T: Operations> {
+>>>> +    dev: ARef<Device<T>>,
+>>>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
+>>
+>> This should just be T::RegistrationData<'a> and Registration should be
+>> #[pin_data].
+>>
+>>>> +impl<'a, T: Operations> Registration<'a, T> {
+>>>> +    /// Allocate a VFIO PCI device for `pdev` and register it with it=
+s callback data.
+>>>> +    ///
+>>>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not=
+ manage DMA ownership, or if
+>>>> +    /// it provides an SR-IOV configuration callback, which this abst=
+raction does not support.
+>>>> +    ///
+>>>> +    /// # Safety
+>>>> +    ///
+>>>> +    /// The returned `Registration` must be stored in the bus device =
+private data of the driver
+>>>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped=
+ while that driver is being
+>>>> +    /// unbound from `pdev`, or when its probe fails.
+>>>> +    pub unsafe fn new(
+>>>> +        pdev: &'a pci::Device<device::Core<'_>>,
+>>>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
+>>
+>> This could also be a generic error E.
+>>
+>>>> +    ) -> Result<Self> {
+>>
+>> This should return impl PinInit<Self, Error> where Error: From<E>.
+>>
+>>>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_co=
+nfigure() {
+>>>> +            return Err(EINVAL);
+>>>> +        }
+>>>> +
+>>>> +        let dev =3D Device::<T>::new(pdev)?;
+>>>> +
+>>>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pi=
+n_init(reg_data, GFP_KERNEL)?;
+>>>
+>>> Eh, why does this need to be boxed? Actually, why do we need to allocat=
+e
+>>> separately at all? Couldn't `Device` just hold the registration data by=
+ itself
+>>> instead of having to hold a pointer?
+>>
+>> Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do=
+ access
+>> T::RegistrationData via Registration (see below),
+>
+> If it's part of the device we could also access it via the device.
 
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+It would involve unsafe code though.
 
+>> plus the registration data's
+>> lifetime is better represented by Registration having explicit ownership=
+.
+>
+> True, but we also don't have unpublishing methods so the `Device` will al=
+ways
+> have a reference to the registration data, so whether having a dangling
+> reference in the `Device` or having already-dropped-data in `Device` does=
+n't
+> look like a big difference to me.
 
--- 
-Sincerely yours,
-Mike.
+In this aspect it is not a big difference indeed, but since you agree that =
+it
+better represents the lifetime, is consistent with other implementations (e=
+.g.
+DRM), and saves an allocation, let's keep it in Registration.
+
+> The only mechanism that prevents `DeviceBase::open` from touching
+> `RegistrationData` is the assumption(?) that it won't be called after
+> unregistration?
+
+This is guaranteed by the subsystem, we could theoretically represent this
+invariant with a trait, e.g.
+
+	trait RegisteredContext: DeviceContext {}
+
+but that seems overkill as other than in DRM it would mostly serve a
+documentation purpose.
+
+>>>> +    /// Prepare the variant driver's state for a PCI reset.
+>>>> +    pub fn reset_prepare(&self) {
+>>>> +        T::reset_prepare(&self.reg_data);
+>>>> +    }
+>>>> +
+>>>> +    /// Complete the variant driver's state update after a PCI reset.
+>>>> +    pub fn reset_done(&self) -> Result {
+>>>> +        T::reset_done(&self.reg_data)
+>>>> +    }
+>>>> +
+>>>> +    /// Signal the VFIO error interrupt and return the PCI recovery r=
+esult.
+>>>> +    pub fn error_detected(&self) -> pci::ErsResult {
+>>>> +        // SAFETY: This owner keeps the initialized VFIO core device =
+alive.
+>>>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detec=
+ted(self.dev.as_raw()) };
+>>>> +        // The VFIO PCI core only returns results `pci::ErsResult` re=
+presents.
+>>>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::No=
+ne)
+>>>> +    }
+>>>> +}
+
 
