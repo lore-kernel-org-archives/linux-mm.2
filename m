@@ -1,147 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 356EB606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 01:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31080606A333
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 01:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=YDsnXz4U
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TXR/n/TV
 Received: by kanga.kvack.org (Postfix)
-	id 313006B05B2; Sun,  6 Dec 2026 20:23:01 -0500 (EST)
+	id 11D296B05B3; Sun,  6 Dec 2026 20:25:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2EA696B05B3; Sun,  6 Dec 2026 20:23:01 -0500 (EST)
+	id 0CE0E6B05B4; Sun,  6 Dec 2026 20:25:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1D9126B05B4; Sun,  6 Dec 2026 20:23:01 -0500 (EST)
+	id EFF2B6B05B5; Sun,  6 Dec 2026 20:25:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id BC9936B05B3
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 20:23:00 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 47A691C42EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:23:00 +0000 (UTC)
-X-FDA: 85515438120.24.B8D67FE
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 46E54A000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:22:58 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=yiyuzhou.io header.s=zmail header.b=YDsnXz4U;
-	arc=pass ("zohomail.com:s=zohoarc:i=1");
-	spf=pass (imf15.hostedemail.com: domain of yiyu@yiyuzhou.io designates 165.173.180.15 as permitted sender) smtp.mailfrom=yiyu@yiyuzhou.io;
-	dmarc=none
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796606578;
-	b=anOgTwJ6uEtC69ML25oRJrmTQMykaXl76JUur2EzxXg144Him4LVeFc0c3/ci1OcRbnhIF
-	wbdcUuqo63N6OM+6lZJ8gOw0sb0gJXwHHLNoEd3+oSgQ61pKub1gUOO+dncpw2xf1Ugy71
-	YHal2TBYLez7Bea5Zn6Hcr5ubW4G9n0=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796606578;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 645AD6B05B3
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 20:25:36 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D1035A856F
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:25:35 +0000 (UTC)
+X-FDA: 85515444630.08.7580112
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 5EE334000E
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 01:25:33 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b="TXR/n/TV";
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf12.hostedemail.com: domain of lkp@intel.com designates 198.175.65.9 as permitted sender) smtp.mailfrom=lkp@intel.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796606734;
+	b=0/j2O1g0pfebkjqI7kwFG6XArgn7NWX9++3qgbfAOfoYgEWhVdfiPKuYa0XYHZu++S1cn3
+	VRVco7GEJqHnsoehveNNeTzbJkAUTLWJAS3cfv2Jy4cZ6zufV6NN7WyLCkYNtht1dN0wuq
+	Wy51LOkS+QBI9CZjXB21c8mhRPQ6ipQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796606734;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=;
-	b=rK1Hhfto8rtg11ltY2pZ/pZMVwPCdScIuyTpgXCoV+7Kg2uiR73LtJnra7f6YXPp+pp8fY
-	/kygqtb41bAZ5dJ9YcX4SZSU/3fGsPIebHZmjk13PB1n6j/5Bf1lwu94+7NmZSYdr3SCd7
-	yeSvLAdP6JDMmiUpj7JNen4Lw1ycPGA=
-ARC-Authentication-Results: i=2;
-	imf15.hostedemail.com;
-	dkim=pass header.d=yiyuzhou.io header.s=zmail header.b=YDsnXz4U;
-	arc=pass ("zohomail.com:s=zohoarc:i=1");
-	spf=pass (imf15.hostedemail.com: domain of yiyu@yiyuzhou.io designates 165.173.180.15 as permitted sender) smtp.mailfrom=yiyu@yiyuzhou.io;
-	dmarc=none
-ARC-Seal: i=1; a=rsa-sha256; t=1796606557; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=WubWxiw5gVTziyn7Hv3wfg6XDRD5GogsiutYROhz/zUudfTscH7a1wkYpH6srkXNouBSSqpCzFvzZiiJGuWeU2dVGjGZj3l91cQTd9Z3rZP7WypiMkaNS5NrOycgZi4zCU69TStH9r2T0g0I+qbMRdrnI+toYkSnMiTFVG1uaFI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796606557; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=; 
-	b=d4slp0rYKt0ITDWJ+6yViIHpV+dM4855UbmR3owB4oFaP1tLjhlZN6NPVQzDyzS6ZriTRU3EKBQh4sN4G02oR8xTHDDOzJMSa0mUZww4PKmtlUJ2mlwFwy2VKwAORPAaqjzq/Uj7HrXqEwrjuVnZ9YjJYmUGibtV+TF8eOLcVgE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=yiyuzhou.io;
-	spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
-	dmarc=pass header.from=<yiyu@yiyuzhou.io>
-DKIM-Signature: a=rsa-sha256; b=YDsnXz4UVevOo3euAzyyF45s057ft8fex7l0MPlzLqedNe9VWrHuEIrQVG4IQqmj5yE40MPXMq66wXXuo+ljhh63XHV78zarHzjY16UDpCTfx0mqcnRWQxNFKbncpUNUAcT7w+Lz8gNxzunny83/I92NhnqNyCPFvAiiSeQC8JQ=; c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1; bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796606555654368.3514030312725;
-	Sun, 6 Dec 2026 17:22:35 -0800 (PST)
-From: Yiyu Zhou <yiyu@yiyuzhou.io>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Yiyu Zhou <yiyu@yiyuzhou.io>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Harry Wentland <harry.wentland@amd.com>,
-	Leo Li <sunpeng.li@amd.com>,
-	Rodrigo Siqueira <siqueira@igalia.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Sunil Goutham <sgoutham@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Ratheesh Kannoth <rkannoth@marvell.com>,
-	Geetha sowjanya <gakula@marvell.com>,
-	Subbaraya Sundeep <sbhatta@marvell.com>,
-	Alex Austin <alex.austin@amd.com>,
-	Andy Moreton <andy.moreton@amd.com>,
-	Brian Norris <briannorris@chromium.org>,
-	Francesco Dolcini <francesco@dolcini.it>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Nilesh Javali <njavali@marvell.com>,
-	GR-QLogic-Storage-Upstream@marvell.com,
-	"Theodore Ts'o" <tytso@mit.edu>,
-	Jan Kara <jack@suse.cz>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Kees Cook <kees@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-tegra@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-net-drivers@amd.com,
-	linux-wireless@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH] treewide: fix typo "accomodate"
-Date: Sun,  6 Dec 2026 17:22:24 -0800
-Message-ID: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
-X-Mailer: git-send-email 2.56.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
-X-Stat-Signature: uhqsw1mqeyteqwa576wrkzmssh3681tp
+	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references:dkim-signature;
+	bh=5ALTc3fMBR61ArLmtEsse6sBEGmj8ueg1Qh+MjE0ybo=;
+	b=TSFfSYg+aR6JMMLjyucop0FpRUe6dg3USabRHrxEPHNdOLAH4y0gWporXqI+5gofKpkvuc
+	W6ZRkNBuaJwrG5C4itCGRKbJGzE1bnhMz666h+aZ/axLE/SeyWB0i/Doma5vdrigsBGJN1
+	/2S5/E0su54/5OfRmOAZ4o9ccUp0A+M=
+ARC-Authentication-Results: i=1;
+	imf12.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b="TXR/n/TV";
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf12.hostedemail.com: domain of lkp@intel.com designates 198.175.65.9 as permitted sender) smtp.mailfrom=lkp@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796606733; x=1828142733;
+  h=date:from:to:cc:subject:message-id;
+  bh=5ALTc3fMBR61ArLmtEsse6sBEGmj8ueg1Qh+MjE0ybo=;
+  b=TXR/n/TVlqMLnbO4qnjnZvj3Ek+Sc5O4Y42Pfb2EgtGe2/7bTVmTDuWB
+   5fKLWIEdNm2X2iYH3LWhpPxvpHbAS9MEs+iV0xw9/HrHiGKeZyiMLMVQi
+   oEzZe6+Xq6UMYeRuEHTILwBFzzLW+hwbt6bTlp0tS7wcbn5183vwi9bYn
+   //0WLysSq7RnikskePxbKJ8HL+evXHMnVrMJB7MNUsz4cOlBvSjO4ynCd
+   nvKRx1jBUci4jNSPJlW4XK6PSRRbpeC8krWSAn4GhM5fwCMGkPjSww+c6
+   NuDVDsKXrYBTWAfmDHQa4q7J/arzBxk6pC3cPU2ReZnucySnz0lQhIM/p
+   A==;
+X-CSE-ConnectionGUID: U1Pw+9WsSjOwzoyfLax2yw==
+X-CSE-MsgGUID: Wo9Cx6YbQFO4EEJYJHRo5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5421834"
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="5421834"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 17:25:32 -0800
+X-CSE-ConnectionGUID: oSGGpWeIQVSeGtDMVpoVvg==
+X-CSE-MsgGUID: w/sNnMQDTbCf3zLovIHKmQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="14469759"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa004.fm.intel.com with ESMTP; 06 Dec 2026 17:25:30 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xaNTr-00000001ofp-45Kr;
+	Mon, 07 Dec 2026 01:25:27 +0000
+Date: Mon, 07 Dec 2026 09:25:02 +0800
+From: kernel test robot <lkp@intel.com>
+To: David Hildenbrand <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>,
+ mm-commits@vger.kernel.org
+Subject: [akpm-mm:mm-new] BUILD SUCCESS
+ 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+Message-ID: <20261207092502.zh361RBf-lkp@intel.com>
+User-Agent: s-nail v14.9.25
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	T_PDS_OTHER_BAD_TLD,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: 46E54A000C
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796606578-804948
-X-HE-Meta: U2FsdGVkX1/+z1Ab/CwQ8AWAw91mEobs4T86zUkLkD5zUuzQEljFYEURZgFnWo5+9ne7zxvnq5kC6d3kkTTwrGdmmsaEoUK9aUqGRPrsMAYMM2bTun3Rz4TteyI+Bu9o7Yt2DGtWvMLB2tuqs/iiXwQ0F/+GiSgq8zDb9rKRX9LuK6P6Ejtbi6qsG8211AJkD//XOluncr96LtisZ/LlGH+oWFqIYP4LNHFYZV8vmHsZPxnaJql98wEG571PfF4729w3tVoveqMRYTzJVYKhAGu6hWx+L6YxvAW9g2h4W+defZUYeXL4Y36iC0IEWLYeErOOWVUeEML77rddZigrlTusU7XsOYBnvobdnIrx9GhjIvW01sC8y6cpm9WwhFnZD/phBetZSX6pHLXWIWkKUPx5TkLLzeH/dZJPmunFCGdMfXbnVGt08WnsNRa6UE1OXDZpUleKo5gsG7t8SOncu0qesu4nUxAj3LclnITx/6YJC3xXLnJQnizEY1YTKS0Go5JB2B45MP9up3FySn2cOnTsCgrEZttiY/JkJsnxoIBMVSFDPMdRcSPNJEe3vf6Pr0VJqOb1EwR2Xssn8T+AldhoIQ/yNTDCRs8zCaorh8Os7SrRolQcRdHP2tkp99UhhnI130vguuHAXSDolm1mx2d9NLg+iaxAEsJLdeXOeJsTV3dzUE/c+IQxeDu70zP5uqednDJJVw1Pa6PDwYh4yWrss/bd9DJaXU1yxf17oUXxeMHGTpMZkID9SkGJz9qR/ocwLq8IQzNGw3vMiLm5YyRXDLicKh3TAMmygsK2nZgUy9ZfIwkBpaSy9fFzoR1Wai1rlaXQpLpsHkzBozVwbfE/y4uD3sTASIe5K8GlEXni5OBpkI/FLW5OEngnu73eIf39kzCXufWBLk4GZXdXB0SD7c2eoU4hzOuJqxoxf+eNf6ERiADBHIO1mjiLiZj9i79Ja4wN/4fP/yNqTx2
- wJo1XgJU
- UJwO3d+WfYaZV69BysDSVZdsOtAePzjXUdFW5mPMjDyCi/4kSX2jbHmFt0RzyVm57V25+EAcC8A6Y3YIJTFESA6rRAejnL75WBHAWmApJtkKK9INFozt1/329ob6AmKTbxpktMkxKcFRmLZs6suilmc/5QZBNam1FVP8bK/xdGI7JjtcfMXboHnoNaYdtvaDfntfuoEMv7FD3sU+KSx2nFHkM5FSPGxKNni2AskJU6JBRKAeWspgANtmTxGM0HUzUf0EMKASxu94vddZYUyPCCJ0CuviLBAVegqwhXSZ33ZSZsD1oPE554eHk23JMcOqYrytyA3Qw8RJ8mVGLlme23RlaU60vN6XQc8hzRVvGfaBiAxthRRA2KE9pCcknDuSM2dBy4jbHydaAKHugW8xZSOGuuDOpb3fJpJJjEGJ9o2y0DPdfq0/PWZ3WSRU21Qcdnxo5ON0zzrd6Ccp5lIFa87IfB3DiYGpvyS4z6o/fKYCAlkxTWHrky1hW1HKQoN4jBqNcZpde0cw3WxcQ5Lxq2ZR2YASuVVCC23lfcFPRENS2fMWrk6VJF+fJZPK52uwlNTnAq9uYNZl7V0071Ui+qBAt/ZYg0xrzWhUt11cpI4Dj88s4HP6wmb3OcVF+HSV3mBcWgJXSb0p0XiI=
+X-Rspamd-Queue-Id: 5EE334000E
+X-Stat-Signature: acfmkdudkqmdqnxu7z4it93wz55nta7j
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796606733-366141
+X-HE-Meta: U2FsdGVkX19NLZaoqU9JX3i5Wg/lihp9H4E19sjxoxf/ggTgLJykoIWDWPIUDJiNtcW39QapR2xOy5bR9LechcFLKaamWVnRjGl9ZBPxN/w6SmOX8M/ADfs1qTHPRT+1g21CMf8qYEcil68w/scMU3Ua+DWs74qC5o0DHHPmr0YfKJwRV12FV5IBwOERJ2Owvvxuy24qu5QpdtPlv1FWEtLefrH8Flbz13arCYun5F2US9SB/96G73iP8excktq7Sjv2xiPAdDRShCh/k0FwpF2BBxzrfnBCT6eOk2LaQ5n23/eJ9KsZ05RtfGWjfziuZz0rb0mJxrYeo89BkCZJs586UTgOJb3VyQyg3R4FfsnH3zmwGKeqdiMKbNNN/xEGdlgLRtiyPz08q9hMrhgPKJFY+XN0tDeKnXTNhVqwpmRObL7eYjVbNO3GuYHMQoRx6/PDe9A9hleIxQt3KSMLBTSVCyN0UPuvLFKyiu8V2O8ln/xWYPgGUhfbFpXPFeiN80Cgl80dRo9avVw3wBfJc6+TU81sJP4jEqZHOz+tIaSKCTgcWsoLlOURuInQw3INXtsDEED7g3Ez2bJ8augZUEU9h/VTVA3saVtbDaEVNd2q4BbEusIq6UyilI6BH13hjNnFu0fCxAAS394SYgvnJQ+WNT6hsUZjZSbnpi69+joXyqbwo+K834F9odA4Df86zsYnzSpojJa/XF5rNSOGPrYAGpSDDzWyp2AP+P8v7eu4CNvX/LsYt5VbLkDr4SJ/ev3B//EASMN3WNmong7m38BPjqwBoni+lOst2bJf/mR0Oyx3x/mqPlCxX5WkySOdQUhgOWPWcDhvvETzQMXDTFFoDbfnrffkHRvGJOJDyXKb2BuEnpl/k9zooGp+VuK23bYOd0X/E3l93Rta+budEJqW4ybAah5zxtNLsb/jyQ0dCO9TZC2xrbMC3YVkX7QPobzXwH12nnZfF1TGnhK
+ VKdKKPhr
+ 2aA+TBCeFxaUD9e6ihjGoiuFsGM0MA/ZMG35gsUYdIos5NCjQ7VZMCI6H2Y70ozvpzgsqahQSCipM6NH1xg1yW/pa04L4VhjvhjIqhR4EBCD7LuW2il2/Al8jVHMys/wTTKJnZodouDTMHLJRbu5s7sWQb8zkMG+lwNnXpidJw7QVnS6Rv80MYsQxzzvL69XaQVYW55Xf0IUXnR/GqH79fXcMhCdSM4+iBBckF79yhQsVDwEJR9e9Zk9yyfhHrbOcjmG+bwWDGJvxVuPPh0Lc+FaS/0HTDcxtwu4bawRFq0oFHzPeLZCoeSzrkmnJXpB3Fk7Bwh7+RbtEJRS/mCiZ9QJVhalfctJuuie5731OAwSlTWy3whR86sR3colzk8yeWYkK2VYwJKWBixpJr5lS5IkOKY0ba8cvKmqPnhb/6+TMIRo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,306 +103,215 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Correct "accomodate", "accomodated" and "accomodation" to their proper
-spellings. scripts/spelling.txt already lists this typo for checkpatch.
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-new
+branch HEAD: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361  mm/memory-failure: don't leave a filtered HugeTLB page poisoned
 
-All changes are in comments. The copy of include/uapi/linux/elf.h under
-tools/ is left alone, as tools/include/uapi/README asks; the perf tools
-maintainers sync it separately.
-Signed-off-by: Yiyu Zhou <yiyu@yiyuzhou.io>
----
- arch/powerpc/mm/book3s64/hash_native.c                | 2 +-
- drivers/gpu/drm/amd/amdgpu/vce_v1_0.c                 | 2 +-
- drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c       | 2 +-
- drivers/gpu/drm/tegra/hdmi.c                          | 2 +-
- drivers/net/ethernet/cavium/thunder/nicvf_queues.c    | 2 +-
- drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c | 2 +-
- drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c   | 4 ++--
- drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c   | 6 +++---
- drivers/net/ethernet/sfc/siena/mcdi_pcol.h            | 2 +-
- drivers/net/wireless/marvell/mwifiex/pcie.c           | 2 +-
- drivers/scsi/atp870u.c                                | 2 +-
- drivers/scsi/qla2xxx/qla_iocb.c                       | 4 ++--
- fs/jbd2/transaction.c                                 | 2 +-
- fs/nfs/flexfilelayout/flexfilelayout.c                | 2 +-
- include/linux/i2c-atr.h                               | 2 +-
- include/linux/time64.h                                | 2 +-
- include/uapi/linux/elf.h                              | 2 +-
- lib/rcuref.c                                          | 2 +-
- 18 files changed, 22 insertions(+), 22 deletions(-)
+elapsed time: 767m
 
-diff --git a/arch/powerpc/mm/book3s64/hash_native.c b/arch/powerpc/mm/book3s64/hash_native.c
-index ab2a80e59011..dac0ce89b4af 100644
---- a/arch/powerpc/mm/book3s64/hash_native.c
-+++ b/arch/powerpc/mm/book3s64/hash_native.c
-@@ -75,7 +75,7 @@ static inline unsigned long  ___tlbie(unsigned long vpn, int psize,
- 	 * We need 14 to 65 bits of va for a tlibe of 4K page
- 	 * With vpn we ignore the lower VPN_SHIFT bits already.
- 	 * And top two bits are already ignored because we can
--	 * only accomodate 76 bits in a 64 bit vpn with a VPN_SHIFT
-+	 * only accommodate 76 bits in a 64 bit vpn with a VPN_SHIFT
- 	 * of 12.
- 	 */
- 	va = vpn << VPN_SHIFT;
-diff --git a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
-index f8ad4688c58f..a196f37b549a 100644
---- a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
-@@ -550,7 +550,7 @@ static int vce_v1_0_early_init(struct amdgpu_ip_block *ip_block)
-  * Ensure that the VCPU BO has a 32-bit GPU address,
-  * or return an error code when that isn't possible.
-  *
-- * To accomodate that, we put GART to the LOW address range
-+ * To accommodate that, we put GART to the LOW address range
-  * and reserve some GART pages where we map the VCPU BO,
-  * so that it gets a 32-bit address.
-  *
-diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
-index 72fc28feefb2..ff2da754ff40 100644
---- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
-+++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
-@@ -895,7 +895,7 @@ enum dmub_status dmub_srv_hw_init(struct dmub_srv *dmub,
- 	cw4.region.top = cw4.region.base + mail_fb->size;
- 
- 	/**
--	 * Doubled the mailbox region to accomodate inbox and outbox.
-+	 * Doubled the mailbox region to accommodate inbox and outbox.
- 	 * Note: Currently, currently total mailbox size is 16KB. It is split
- 	 * equally into 8KB between inbox and outbox. If this config is
- 	 * changed, then uncached base address configuration of outbox1
-diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
-index 54880e5d5256..6cd95f87ca3f 100644
---- a/drivers/gpu/drm/tegra/hdmi.c
-+++ b/drivers/gpu/drm/tegra/hdmi.c
-@@ -520,7 +520,7 @@ static int tegra_hdmi_setup_audio(struct tegra_hdmi *hdmi)
- 
- 	/*
- 	 * Tegra30 and later use a slightly modified version of the register
--	 * layout to accomodate for changes related to supporting HDA as the
-+	 * layout to accommodate for changes related to supporting HDA as the
- 	 * audio input source for HDMI. The source select field has moved to
- 	 * the SOR_AUDIO_CNTRL0 register, but the error tolerance and frames
- 	 * per block fields remain in the AUDIO_CNTRL0 register.
-diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-index 3ffa672ca29f..8e5a7756f8ab 100644
---- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-+++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-@@ -178,7 +178,7 @@ static inline int nicvf_alloc_rcv_buffer(struct nicvf *nic, struct rbdr *rbdr,
- {
- 	struct pgcache *pgcache = NULL;
- 
--	/* Check if request can be accomodated in previous allocated page.
-+	/* Check if request can be accommodated in previous allocated page.
- 	 * But in XDP mode only one buffer per page is permitted.
- 	 */
- 	if (!rbdr->is_xdp && nic->rb_page &&
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
-index fa4ea1258d29..3ff613f6d3c9 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
-@@ -337,7 +337,7 @@ int rvu_set_channels_base(struct rvu *rvu)
- 	/* If programmable channels are present then configure
- 	 * channels such that all channel numbers are contiguous
- 	 * leaving no holes. This way the new CPT channels can be
--	 * accomodated. The order of channel numbers assigned is
-+	 * accommodated. The order of channel numbers assigned is
- 	 * LBK, SDP, CGX and CPT. Also the base channel number
- 	 * of a block must be multiple of number of channels
- 	 * of the block.
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-index 199723d5ec94..5505bb0a8c72 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-@@ -2168,7 +2168,7 @@ static int nix_check_txschq_alloc_req(struct rvu *rvu, int lvl, u16 pcifunc,
- 		return 0;
- 	}
- 
--	/* Get free SCHQ count and check if request can be accomodated */
-+	/* Get free SCHQ count and check if request can be accommodated */
- 	if (hw->cap.nix_fixed_txschq_mapping) {
- 		nix_get_txschq_range(rvu, pcifunc, link, &start, &end);
- 		schq = start + (pcifunc & RVU_PFVF_FUNC_MASK);
-@@ -2302,7 +2302,7 @@ int rvu_mbox_handler_nix_txsch_alloc(struct rvu *rvu,
- 	mutex_lock(&rvu->rsrc_lock);
- 
- 	/* Check if request is valid as per HW capabilities
--	 * and can be accomodated.
-+	 * and can be accommodated.
- 	 */
- 	for (lvl = 0; lvl < NIX_TXSCH_LVL_CNT; lvl++) {
- 		rc = nix_check_txschq_alloc_req(rvu, lvl, pcifunc, nix_hw, req);
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-index 7fadd0e1329c..0124d1ea09f0 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-@@ -3067,7 +3067,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
- 	 * - If reference entry is not in hprio zone then
- 	 *      search range: ref_entry to end.
- 	 * - If reference entry is in hprio zone and if
--	 *   request can be accomodated in non-hprio zone then
-+	 *   request can be accommodated in non-hprio zone then
- 	 *      search range: 'start of middle zone' to 'end'
- 	 * - else search in reverse, so that less number of hprio
- 	 *   zone entries are allocated.
-@@ -3094,7 +3094,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
- 	 * - If reference entry is not in lprio zone then
- 	 *      search range: 0 to ref_entry.
- 	 * - If reference entry is in lprio zone and if
--	 *   request can be accomodated in middle zone then
-+	 *   request can be accommodated in middle zone then
- 	 *      search range: 'hprio_end' to 'lprio_start'
- 	 */
- 
-@@ -3242,7 +3242,7 @@ static int npc_mcam_alloc_entries(struct npc_mcam *mcam, u16 pcifunc,
- 	hp_fcnt = npc_mcam_get_free_count(mcam->bmap, 0, mcam->hprio_end);
- 	fcnt = mcam->bmap_fcnt - lp_fcnt - hp_fcnt;
- 
--	/* Check if request can be accomodated in the middle zone */
-+	/* Check if request can be accommodated in the middle zone */
- 	if (fcnt > req->count) {
- 		start = mcam->hprio_end;
- 		end = mcam->lprio_start;
-diff --git a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
-index b81b0aa460d2..0d91f4f36298 100644
---- a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
-+++ b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
-@@ -6861,7 +6861,7 @@
- /***********************************/
- /* MC_CMD_CLP
-  * Perform a CLP related operation, see SF-110495-PS for details of CLP
-- * processing. This command has been extended to accomodate the requirements of
-+ * processing. This command has been extended to accommodate the requirements of
-  * different manufacturers which are to be found in SF-119187-TC, SF-119186-TC,
-  * SF-120509-TC and SF-117282-PS.
-  */
-diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
-index ecbe864b0797..061ee3e2a8ca 100644
---- a/drivers/net/wireless/marvell/mwifiex/pcie.c
-+++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
-@@ -1403,7 +1403,7 @@ static int mwifiex_pcie_send_data_complete(struct mwifiex_adapter *adapter)
-  * are filled with payload length and payload type. Then this payload
-  * is mapped to PCI device memory. Tx ring pointers are advanced accordingly.
-  * Download ready interrupt to FW is deffered if Tx ring is not full and
-- * additional payload can be accomodated.
-+ * additional payload can be accommodated.
-  * Caller must ensure tx_param parameter to this function is not NULL.
-  */
- static int
-diff --git a/drivers/scsi/atp870u.c b/drivers/scsi/atp870u.c
-index c608d22ad2c6..ed00d3625467 100644
---- a/drivers/scsi/atp870u.c
-+++ b/drivers/scsi/atp870u.c
-@@ -1127,7 +1127,7 @@ static void tscam(struct Scsi_Host *host, bool wide_chip, u8 scam_on)
- 			}
- 	while (1) {
- 	/*
--	 * The funny division into multiple delays is to accomodate
-+	 * The funny division into multiple delays is to accommodate
- 	 * arches like ARM where udelay() multiplies its argument by
- 	 * a large number to initialize a loop counter.  To avoid
- 	 * overflow, the maximum supported udelay is 2000 microseconds.
-diff --git a/drivers/scsi/qla2xxx/qla_iocb.c b/drivers/scsi/qla2xxx/qla_iocb.c
-index 88bae1166a24..62e85531a3ce 100644
---- a/drivers/scsi/qla2xxx/qla_iocb.c
-+++ b/drivers/scsi/qla2xxx/qla_iocb.c
-@@ -4425,7 +4425,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
- 
- 		/* Allocate additional continuation packets */
- 		if (avail_dsds == 0) {
--			/* Continuation type 1 IOCB can accomodate
-+			/* Continuation type 1 IOCB can accommodate
- 			 * 5 DSDS
- 			 */
- 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
-@@ -4448,7 +4448,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
- 
- 		/* Allocate additional continuation packets */
- 		if (avail_dsds == 0) {
--			/* Continuation type 1 IOCB can accomodate
-+			/* Continuation type 1 IOCB can accommodate
- 			 * 5 DSDS
- 			 */
- 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
-diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
-index 85d84d909f78..505a65ac3970 100644
---- a/fs/jbd2/transaction.c
-+++ b/fs/jbd2/transaction.c
-@@ -203,7 +203,7 @@ static int jbd2_max_user_trans_buffers(journal_t *journal)
-  * Note: because j_state_lock may be dropped depending on the return
-  * value, we need to fake out sparse so ti doesn't complain about a
-  * locking imbalance.  Callers of add_transaction_credits will need to
-- * make a similar accomodation.
-+ * make a similar accommodation.
-  */
- static int add_transaction_credits(journal_t *journal, int blocks,
- 				   int rsv_blocks)
-diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-index 5c289737366f..f3b76c1f87ef 100644
---- a/fs/nfs/flexfilelayout/flexfilelayout.c
-+++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-@@ -135,7 +135,7 @@ static int decode_nfs_fh(struct xdr_stream *xdr, struct nfs_fh *fh)
-  * I.e., kerberos is not supported to the DSes, so no pricipals.
-  *
-  * That means that one common function will suffice, but when
-- * principals are added, this should be split to accomodate
-+ * principals are added, this should be split to accommodate
-  * calls to both nfs_map_name_to_uid() and nfs_map_group_to_gid().
-  */
- static int
-diff --git a/include/linux/i2c-atr.h b/include/linux/i2c-atr.h
-index b52a7b9ec536..3f4d5dca5394 100644
---- a/include/linux/i2c-atr.h
-+++ b/include/linux/i2c-atr.h
-@@ -24,7 +24,7 @@ struct i2c_atr;
-  * @I2C_ATR_F_STATIC: ATR does not support dynamic mapping, use static mapping.
-  *                    Mappings will only be added or removed as a result of
-  *                    devices being added or removed from a child bus.
-- *                    The ATR pool will have to be big enough to accomodate all
-+ *                    The ATR pool will have to be big enough to accommodate all
-  *                    devices expected to be added to the child buses.
-  * @I2C_ATR_F_PASSTHROUGH: Allow unmapped incoming addresses to pass through
-  */
-diff --git a/include/linux/time64.h b/include/linux/time64.h
-index 9934331c7b86..49f8f25e4644 100644
---- a/include/linux/time64.h
-+++ b/include/linux/time64.h
-@@ -36,7 +36,7 @@ struct itimerspec64 {
-  * Limits for settimeofday():
-  *
-  * To prevent setting the time close to the wraparound point time setting
-- * is limited so a reasonable uptime can be accomodated. Uptime of 30 years
-+ * is limited so a reasonable uptime can be accommodated. Uptime of 30 years
-  * should be really sufficient, which means the cutoff is 2232. At that
-  * point the cutoff is just a small part of the larger problem.
-  */
-diff --git a/include/uapi/linux/elf.h b/include/uapi/linux/elf.h
-index ee30dcd80901..91995dbd3ad3 100644
---- a/include/uapi/linux/elf.h
-+++ b/include/uapi/linux/elf.h
-@@ -408,7 +408,7 @@ typedef struct elf64_shdr {
- #define NT_AUXV		6
- /*
-  * Note to userspace developers: size of NT_SIGINFO note may increase
-- * in the future to accomodate more fields, don't assume it is fixed!
-+ * in the future to accommodate more fields, don't assume it is fixed!
-  */
- #define NN_SIGINFO      "CORE"
- #define NT_SIGINFO      0x53494749
-diff --git a/lib/rcuref.c b/lib/rcuref.c
-index 5bd726b71e39..6e7aa8dea2c3 100644
---- a/lib/rcuref.c
-+++ b/lib/rcuref.c
-@@ -147,7 +147,7 @@
-  * All reference count increment/decrement operations are unconditional and
-  * only verified after the fact. This optimizes for the good case and takes
-  * the occasional race vs. a dead or already saturated refcount into
-- * account. The saturation and dead zones are large enough to accomodate
-+ * account. The saturation and dead zones are large enough to accommodate
-  * for that.
-  *
-  * Memory ordering
+configs tested: 193
+configs skipped: 7
+
+The following configs have been built successfully.
+More configs may be tested in the coming days.
+
+tested configs:
+alpha                              allnoconfig    gcc-16.2.0
+alpha                             allyesconfig    gcc-16.2.0
+alpha                                defconfig    gcc-16.2.0
+arc                               allmodconfig    clang-24
+arc                               allmodconfig    gcc-16.2.0
+arc                                allnoconfig    gcc-16.2.0
+arc                               allyesconfig    clang-24
+arc                               allyesconfig    gcc-16.2.0
+arc                                  defconfig    gcc-16.2.0
+arc                   randconfig-1000-20261207    gcc-8.5.0
+arc                   randconfig-1001-20261207    gcc-8.5.0
+arm                                allnoconfig    clang-17
+arm                                allnoconfig    gcc-16.2.0
+arm                               allyesconfig    clang-24
+arm                               allyesconfig    gcc-16.2.0
+arm                                  defconfig    gcc-16.2.0
+arm                   randconfig-1000-20261207    gcc-8.5.0
+arm                   randconfig-1001-20261207    gcc-8.5.0
+arm                   randconfig-1002-20261207    gcc-8.5.0
+arm                   randconfig-1003-20261207    gcc-8.5.0
+arm64                             allmodconfig    clang-24
+arm64                              allnoconfig    gcc-16.2.0
+arm64                                defconfig    gcc-16.2.0
+arm64                 randconfig-1000-20261207    gcc-10.5.0
+arm64                 randconfig-1000-20261207    gcc-12.5.0
+arm64                 randconfig-1001-20261207    gcc-10.5.0
+arm64                 randconfig-1002-20261207    gcc-10.5.0
+arm64                 randconfig-1002-20261207    gcc-12.5.0
+arm64                 randconfig-1003-20261207    gcc-10.5.0
+arm64                 randconfig-1003-20261207    gcc-8.5.0
+csky                              allmodconfig    gcc-16.2.0
+csky                               allnoconfig    gcc-16.2.0
+csky                                 defconfig    gcc-16.2.0
+csky                  randconfig-1000-20261207    gcc-10.5.0
+csky                  randconfig-1000-20261207    gcc-15.3.0
+csky                  randconfig-1001-20261207    gcc-10.5.0
+csky                  randconfig-1001-20261207    gcc-9.5.0
+hexagon                           allmodconfig    clang-24
+hexagon                           allmodconfig    gcc-16.2.0
+hexagon                            allnoconfig    clang-24
+hexagon                            allnoconfig    gcc-16.2.0
+hexagon                              defconfig    gcc-16.2.0
+hexagon               randconfig-1000-20261207    gcc-11.5.0
+hexagon               randconfig-1001-20261207    gcc-11.5.0
+i386                              alldefconfig    gcc-14
+i386                              allmodconfig    clang-22
+i386                               allnoconfig    gcc-14
+i386                               allnoconfig    gcc-16.2.0
+i386                              allyesconfig    clang-22
+i386        buildonly-randconfig-1000-20261207    clang-22
+i386        buildonly-randconfig-1001-20261207    clang-22
+i386        buildonly-randconfig-1002-20261207    clang-22
+i386        buildonly-randconfig-1003-20261207    clang-22
+i386        buildonly-randconfig-1004-20261207    clang-22
+i386        buildonly-randconfig-1005-20261207    clang-22
+i386                                 defconfig    gcc-16.2.0
+i386                  randconfig-1000-20261207    gcc-14
+i386                  randconfig-1001-20261207    gcc-14
+i386                  randconfig-1002-20261207    gcc-14
+i386                  randconfig-1003-20261207    gcc-14
+i386                  randconfig-1004-20261207    gcc-14
+i386                  randconfig-1005-20261207    gcc-14
+i386                  randconfig-1006-20261207    gcc-14
+loongarch                         allmodconfig    clang-19
+loongarch                         allmodconfig    clang-24
+loongarch                          allnoconfig    clang-20
+loongarch                          allnoconfig    gcc-16.2.0
+loongarch                            defconfig    clang-24
+loongarch             randconfig-1000-20261207    gcc-11.5.0
+loongarch             randconfig-1001-20261207    gcc-11.5.0
+m68k                              allmodconfig    gcc-16.2.0
+m68k                               allnoconfig    gcc-16.2.0
+m68k                              allyesconfig    clang-24
+m68k                              allyesconfig    gcc-16.2.0
+m68k                                 defconfig    clang-24
+m68k                        m5235evb_defconfig    gcc-16.2.0
+m68k                        m5282evb_defconfig    gcc-16.2.0
+microblaze                         allnoconfig    gcc-16.2.0
+microblaze                        allyesconfig    gcc-16.2.0
+microblaze                           defconfig    clang-24
+mips                              allmodconfig    gcc-16.2.0
+mips                               allnoconfig    gcc-16.2.0
+mips                              allyesconfig    gcc-16.2.0
+mips                           malta_defconfig    gcc-16.2.0
+mips                   maltasmvp_eva_defconfig    gcc-16.2.0
+nios2                             allmodconfig    clang-20
+nios2                             allmodconfig    gcc-11.5.0
+nios2                              allnoconfig    clang-24
+nios2                              allnoconfig    gcc-11.5.0
+nios2                                defconfig    clang-24
+nios2                 randconfig-1000-20261207    gcc-11.5.0
+nios2                 randconfig-1001-20261207    gcc-11.5.0
+openrisc                          allmodconfig    clang-20
+openrisc                          allmodconfig    gcc-16.2.0
+openrisc                           allnoconfig    clang-24
+openrisc                           allnoconfig    gcc-16.2.0
+openrisc                             defconfig    gcc-16.2.0
+parisc                            allmodconfig    gcc-16.2.0
+parisc                             allnoconfig    clang-24
+parisc                             allnoconfig    gcc-16.2.0
+parisc                            allyesconfig    clang-17
+parisc                            allyesconfig    gcc-16.2.0
+parisc                               defconfig    gcc-16.2.0
+parisc                randconfig-1000-20261207    clang-24
+parisc                randconfig-1001-20261207    clang-24
+parisc64                             defconfig    clang-24
+powerpc                           allmodconfig    gcc-16.2.0
+powerpc                            allnoconfig    clang-24
+powerpc                            allnoconfig    gcc-16.2.0
+powerpc                      ksi8560_defconfig    gcc-16.2.0
+powerpc                mpc834x_itxgp_defconfig    clang-24
+powerpc                       ppc44x_defconfig    clang-17
+powerpc               randconfig-1000-20261207    clang-24
+powerpc               randconfig-1001-20261207    clang-24
+powerpc64             randconfig-1000-20261207    clang-24
+powerpc64             randconfig-1001-20261207    clang-24
+riscv                             allmodconfig    clang-24
+riscv                              allnoconfig    clang-24
+riscv                              allnoconfig    gcc-16.2.0
+riscv                             allyesconfig    clang-24
+riscv                                defconfig    gcc-16.2.0
+riscv                 randconfig-1000-20261207    gcc-13.5.0
+riscv                 randconfig-1001-20261207    gcc-13.5.0
+s390                              allmodconfig    clang-17
+s390                              allmodconfig    clang-24
+s390                               allnoconfig    clang-24
+s390                              allyesconfig    gcc-16.2.0
+s390                                 defconfig    gcc-16.2.0
+s390                  randconfig-1000-20261207    gcc-13.5.0
+s390                  randconfig-1001-20261207    gcc-13.5.0
+sh                                allmodconfig    gcc-16.2.0
+sh                                 allnoconfig    clang-24
+sh                                 allnoconfig    gcc-16.2.0
+sh                                allyesconfig    clang-17
+sh                                allyesconfig    gcc-16.2.0
+sh                                   defconfig    gcc-14
+sh                    randconfig-1000-20261207    gcc-13.5.0
+sh                    randconfig-1001-20261207    gcc-13.5.0
+sparc                              allnoconfig    clang-24
+sparc                              allnoconfig    gcc-16.2.0
+sparc                                defconfig    gcc-16.2.0
+sparc                 randconfig-1000-20261207    clang-17
+sparc                 randconfig-1001-20261207    clang-17
+sparc64                           allmodconfig    clang-20
+sparc64                              defconfig    gcc-14
+sparc64               randconfig-1000-20261207    clang-17
+sparc64               randconfig-1001-20261207    clang-17
+um                                allmodconfig    clang-17
+um                                 allnoconfig    clang-17
+um                                 allnoconfig    clang-24
+um                                allyesconfig    gcc-14
+um                                allyesconfig    gcc-16.2.0
+um                                   defconfig    gcc-14
+um                              i386_defconfig    gcc-14
+um                    randconfig-1000-20261207    clang-17
+um                    randconfig-1001-20261207    clang-17
+um                            x86_64_defconfig    gcc-14
+x86_64                            allmodconfig    clang-22
+x86_64                             allnoconfig    clang-22
+x86_64                             allnoconfig    clang-24
+x86_64                            allyesconfig    clang-22
+x86_64      buildonly-randconfig-1000-20261206    clang-22
+x86_64      buildonly-randconfig-1000-20261207    clang-22
+x86_64      buildonly-randconfig-1001-20261206    clang-22
+x86_64      buildonly-randconfig-1001-20261207    clang-22
+x86_64      buildonly-randconfig-1002-20261206    clang-22
+x86_64      buildonly-randconfig-1002-20261207    clang-22
+x86_64      buildonly-randconfig-1003-20261206    clang-22
+x86_64      buildonly-randconfig-1003-20261207    clang-22
+x86_64      buildonly-randconfig-1004-20261206    clang-22
+x86_64      buildonly-randconfig-1004-20261207    clang-22
+x86_64      buildonly-randconfig-1005-20261206    gcc-12
+x86_64      buildonly-randconfig-1005-20261207    clang-22
+x86_64                               defconfig    gcc-14
+x86_64                                   kexec    clang-22
+x86_64                randconfig-1000-20261207    clang-22
+x86_64                randconfig-1001-20261207    clang-22
+x86_64                randconfig-1002-20261207    clang-22
+x86_64                randconfig-1003-20261207    clang-22
+x86_64                randconfig-1004-20261207    clang-22
+x86_64                randconfig-1005-20261207    clang-22
+x86_64                                rhel-9.4    clang-22
+x86_64                            rhel-9.4-bpf    gcc-14
+x86_64                           rhel-9.4-func    clang-22
+x86_64                     rhel-9.4-kselftests    clang-22
+x86_64                          rhel-9.4-kunit    gcc-14
+x86_64                            rhel-9.4-ltp    gcc-14
+x86_64                           rhel-9.4-rust    clang-22
+xtensa                             allnoconfig    clang-24
+xtensa                             allnoconfig    gcc-16.2.0
+xtensa                            allyesconfig    clang-20
+xtensa                randconfig-1000-20261207    clang-17
+xtensa                randconfig-1001-20261207    clang-17
+
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
