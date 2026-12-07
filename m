@@ -1,83 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 828E0606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 17:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB90E606A6A0
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 17:49:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEDjlZsd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPdSZ9m6
 Received: by kanga.kvack.org (Postfix)
-	id A51686B05B0; Mon,  7 Dec 2026 12:43:15 -0500 (EST)
+	id EA63C6B05B3; Mon,  7 Dec 2026 12:49:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A022E6B05B4; Mon,  7 Dec 2026 12:43:15 -0500 (EST)
+	id E7E5F6B05B7; Mon,  7 Dec 2026 12:49:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8F5FF6B05B8; Mon,  7 Dec 2026 12:43:15 -0500 (EST)
+	id D93876B05B8; Mon,  7 Dec 2026 12:49:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 66F736B05B0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:43:15 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D6DA280A67
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:43:14 +0000 (UTC)
-X-FDA: 85517908308.23.15127B2
+	by kanga.kvack.org (Postfix) with ESMTP id B6FD96B05B3
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 12:49:50 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 40EE780A75
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:49:50 +0000 (UTC)
+X-FDA: 85517924940.19.9A2878D
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 21143180014
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:43:12 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nEDjlZsd;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf22.hostedemail.com (Postfix) with ESMTP id 8C339C0008
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 17:49:48 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NPdSZ9m6;
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796665393;
-	b=Q4DMk2ZeOI6lzd6mBJAlPxrMYDKNsLscSvgt1qvhwzkebJxpqEn5lYy74wdV9UndDuC1PL
-	MiucxOsd6bsqgImkwhOoJPPnQTiaCyVFkISUabrudGJwo1dcBHNe2pg0BjqvnYEJgBUIE/
-	uj6D/181uHlHbl82JzmXFT9akUrCtjM=
+	t=1796665788;
+	b=loNFk3Phk+xpaeuCOHZ0ytVoRUd4YhgYVgqDVRR/80f4Kr/pvfv2reZscjF+EMPM16sdIV
+	DB0cmgaDgUnEdlEQ76suSDonk5eZqrk7WeY0UsSdkOa8CPuShPg9GwFixy5p8eMD2KDOEU
+	6RWF30xs753UHMLomRDw+W73Kf4+WOU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796665393;
+	s=arc-20220608; t=1796665788;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MQMct79talKFMLT80j5/cLTeAM+kAlevUXtf6DulrEs=;
-	b=aA1dLRIQ5OMTVgvwcS+b823w/SDipkfw/pLrmB2QqQlJoldoij8sW6lboFiKBYAQizY3tv
-	HO6tW1sFOPMsrdCsvcBydFVKJT1bDl7jziaEIsk7ENww37JFxC0ue7+G1AGxzgrSq5ahkj
-	+gn4GLpUbj3+vwukT+OnbyQc/r8McEY=
+	bh=eOqVEYqKENP1XfOFlVc57HH3SDj9PMYfwDGCMstvbQo=;
+	b=TGLHZDaQ+inFKrVgA7iaA5A/PUXr3vY7qJWWI1Jy5amW1IvotNL0ncTiGgCNUzJ+8wqAKa
+	uyN7jCX3MjD9/BqIgxareUAfpX7eRxBpeOnOfSpmTT9Cjx/nBdK4iatW9PnyTQDCd5nAO2
+	vQHIqK9dfP4TmMqxJho+w89OkSk6bfs=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nEDjlZsd;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NPdSZ9m6;
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9EF7361210;
-	Mon,  7 Dec 2026 17:43:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A4FF1F00936;
-	Mon,  7 Dec 2026 17:43:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 27E0761210;
+	Mon,  7 Dec 2026 17:49:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6ACE1F00A1B;
+	Mon,  7 Dec 2026 17:49:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665392;
-	bh=MQMct79talKFMLT80j5/cLTeAM+kAlevUXtf6DulrEs=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=nEDjlZsdSh1a0ScQVlvbyLxDfwQdJ06z2ai0yHY/8lqWL1+FKrpZJD9A9N6sY5MbE
-	 bvjLHkI2z1d4PTNkb0bcxcizYAknCCtCdG2edzsIaUVvwV9LX0Fa5C/VNtyOIfyXCw
-	 qXq3AJ5gY28YEzuyl8VZ5RQ9hlxmv0NjJ1neEUilxlJ7tms+rhOAqWR61GEJdBzyWJ
-	 YCF81at/hZixe83EShUh21eaENcxa8/eGSfQjpcmTqSWA98jCQS96aoA1HDy0Pt7+V
-	 x8SgCDwGRrTvjHewTTieT+yu+yPo25gDOrX7s5giaXAQ3eV7fd8XiL3N1PgX0Bz+A9
-	 jbhPttGH91Tkw==
-Message-ID: <7a4de3a3-dc0b-440e-aba3-a0a341de395a@kernel.org>
-Date: Mon, 7 Dec 2026 18:43:06 +0100
+	s=k20260515; t=1796665787;
+	bh=eOqVEYqKENP1XfOFlVc57HH3SDj9PMYfwDGCMstvbQo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NPdSZ9m6JfY1W7kZeiWdc/PjJV0vPg81v9wS0O2ac4w1ncfJesZZDKgoXU8za/hD8
+	 RMl6sAgndFAn/v7m7rx2ydatKWy+ardss/4FkQJ+OCH/hxIpg7Q1gBPiNEizd/IxNp
+	 t8qK9fKcVxQAfT36Gcp7dOK6BrQMZYOMMRoYJY7Fbb9vyNlbw6ykaq2bsqSpb3/YPV
+	 uP+APbqdE7R0We6wS2hIigF/oB6k8y4ctMpOIRUmK50Qfu9+ybQjaN9VsZHE5b/iaz
+	 rReNNlBVUHs53lqEbsxAWh6DM/nmMoZ/YI1TGMdpCd17OwugHQjsbXe2XPumlk9xtT
+	 xmcQRqTBgOhmg==
+Message-ID: <e2fce073-d972-45bb-8377-3552b07a6dce@kernel.org>
+Date: Mon, 7 Dec 2026 18:49:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm, memcg: memcg is tracking changes through a dedictated
- git tree
+Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+To: Suseendran Bhaskaran <suseendranb@google.com>,
+ Mike Rapoport <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams
+ <djbw@kernel.org>, Alexander Graf <graf@amazon.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Changyuan Lyu <changyuanl@google.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang
+ <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>,
+ Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan
+ <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka
+ <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+ kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
+ x86@kernel.org
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <axAvBGwomUIAwRLo@kernel.org>
+ <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
+ <20261203002447.1164611-1-suseendranb@google.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Michal Hocko <mhocko@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- Roman Gushchin <guroan@gmail.com>
-Cc: linux-mm@kvack.org, LKML <linux-kernel@vger.kernel.org>,
- Michal Hocko <mhocko@suse.com>
-References: <axElxOlX-36DW-nn@tiehlicka>
- <20261207140755.25489-1-mhocko@kernel.org>
- <242cd5e2-259a-4b91-8493-a2160969f6f1@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -123,22 +142,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <242cd5e2-259a-4b91-8493-a2160969f6f1@kernel.org>
+In-Reply-To: <20261203002447.1164611-1-suseendranb@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 21143180014
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 8C339C0008
 X-Rspam-User:
-X-Stat-Signature: agp1q9a68o9xr77mrr43kr97zcpuxqp4
-X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 1kjkzn3pd48ydbwjrzqaoxf8bicnuwsk
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796665392-568950
-X-HE-Meta: U2FsdGVkX1+55l9RlAdi/tgymv4TurjLfvD3jrCysY+JdPomMwivVW+cv16JE1rva/dn0rcbJz2R06QhQVx1sokz2QqaoVrKV+RV5FdWt2Buxc9AaaqvrLTiS6oZuk9SLUvj6e+WC1XBzYuSvdeD94/1j5OBisOcRknZTTh3gR+f7dG5z8VOGIdiiMQ8D43LDOoru7Wx/Jy5lcbwJ6Gjldpp/wiIBAgQQ6hULpWvwIlpWmeYswwEhIPBxpXL8iHTcOz0Z+M+PbDhanY93T+tCYqzgYJh7nMmwF0TMrV0AP/ja0ZeXEYH9VHjvG9N2yswOkUShN65OtpdZ+XPoxYVXnhBI9A6A2WeK2+NYNc8Gmmv7ioqLmSWesYWS9uT8WZ4jJ9Qov4Je2fiP16bEd9967Ker2H9earyJr+TpxTKQ9JdlsG1YPW1rCYYiPx2lvmUuuuX18/ZLyA3wKdrY3Ud0vGc2njf2qYiVMEyraz6fwpw/3kaScKlQeWuO9WG17M6M9Q7prhDvnyq4FCPF3gjo7h54cgtGRUlqWhF8imwJI1wMOVT0eGX59vwGCYrt3Grqu/usNJw5qlrBtGOfuVfFeIiUR9N2XT6ocokgkIhSbIaDzCC0jC4+bMswZFnXAzE/sbWQeGLnHDUPwsd2I33KYeR+FCmGHAwCmH+Jl3FKAkIkmcmJ+JBfCKD/BkhDYNfynzbBhcOipU9KYgA1EZSAT0ZCUk+AfYD2E6E8DDkqb1tGBoWcBsndYaIf5x2yM/Ztx+5mGTue4hcZwl6Nl4R878HyURUbpupTDguwqN8A7YNVwY85mig5PjttJbixYAA6WHv65Bd9IBhoCScbvzuti4M4FgDiOsiA+RypbPcJQSmDJ0vvtTuVpqY5sW/MRDW78tsjHzS70kZg53W8CsXTr9dQTC1lt7/pF/J5IQu2S7gffkyazx5yZx6xw1sG9LuOLfPT0JmFBJnT4IxCOF
- 5S3C3T+e
- 6nl1G4OG6b6cA32Zj+H6PFp44HaHb1ZS7i0CRuecIzAmDMhUXrScEL2soVggXpQ35EPriNmBSlhb8d617kEIUDQ556Q5P78mA4TcLTc2FlFnp/Dw+lDBqEX7jMTKpQf70wLWsRoe6Hz9eqtun6Jp2pthZom1wu1e2j0g6TST7/ICJH1F/4SdiMskx6dUzpSOalG7NXkOcclHNJu6KUmpwT8hFKYO0/kL7sB5pcoB5JG9DM5+je7ORnHt0Iw/kfQJ14hzrIcPCfCACyVirF5pYJtzJLoZVjMs0evHiqTQMyw10L5yLIHj5IB2lDqtVblFxuj1tqjYX/VB39ppE5efohm0M8x0xdvEc87QTcS+B9lVoAMJp0GTYIloNX2MjPlAYqOuvdB9wCeS+itUp7Ivf9Wj+xYsGwhbKLaNv1itd+vHRoYzUafqDlO+InjIBzv4cUyUbxIXHw154b0OAuEqP3pkSX5QpMcNcFm4U/r7mUBUz6QyeJ2cp4v/baE3IpZr7aCu2vCuBcRAzunZlWZfDa4ivyTiVlAd5a9JNpoj7QzB+cuD7uMByAWQmpuYd0DjKS6J+jlwdyW4kNv09QszUCBFbjk/1XVCPjj+2JcIe2Y2J6/j7YqNrUmlSvA==
+X-HE-Tag: 1796665788-951784
+X-HE-Meta: U2FsdGVkX19n/sxJ4ju583K/vvRrIMQpq6OCpDbVN71lUNMHfcDI5mZE/EkRZhueq2IsoxArwtsx3LO1s+CYgQVY1MF590LGW8E3Zr6CbIm5w/IS1aLj8Q3U745imeDNg8WjhmY2cNdekQs/TYIj+9hcUm/GCKnov5YVwspjsJ38OWu+qjxbp6pVH8FQsJgF39gJWZVlBnL5EoAY851z2nWWFLrwaoSB29ymBHnp/42dNkJz63x21audwxkQtE+XxzmcO2bYW/yd8epSqZ+tpPoNFdLXfY6EhgeqARgqQMFv3sflq7LBegD0Pfwl/xL71MLTJl49D4oLTAWs4/djBOT3a5K/P0Gb62u2IjVQmkoeW0jZsWp0n7SMrq+oJqXsnDKUaou6LqaGgBPy+It9D+2PnPy1Ro6a1zVzOqDd3Du46KCkbilw0vxBcGq7RxgWaXAnDUvFfWwvDpGUQYDM3nWQ97JhXFyHp7cvA1fSoLBdgyeO6gzhJEo5rkTAdCiGEuowwHHVsVBDA9ZrJHxGIcdmFGHQYVihKNrmmScVXJLxtU3FGNvUjG4soizcWvA1RuhREcOSr5C/JTNUK2/eqyOz2GZWp4DIRcdaptLy0MyZtgHjcRo15/R3dKrde08hOgEqzeChw+SJHJ9R4SQvxLp6Ahyxtr9MfmcN0X9aIKSrILV/Wufw4bAteV4WDLxfJvoQdhZRTqs5yq3WPrAu93tEdABC2zkAn654KWf6tERKRgaHM2ThkLiChAyFiMjUJphVuzffDsn0NT7Z+oL6pCosCrJ4zahV6fDBAg4BwfqJDMXt5PhmaYgg+yuXZqa4/KcG28sTeCnnokMO5SHpl1mpAOvpRdftgVgxLfg1d+De25O4d95uzULSRPh4EqpyICn4BAXEMNLeHH+1XxLXO6K9+HxU59tS2nTwbKw36Cg+AsZ7LfangcJp7FbTJqLRiHj88/7GjefasEna2MC
+ tE9bPJBY
+ JXYmvQw7GOAFWxyqNufjFoz+gkRN9JmKaHKxRYmku5MBGYa+gHvWQSU04xyzDcRVz/zOj0Lzksu8YZYH4BfPV0F9l6x2kR88vP6rVha+Q4Z4cWOtzfWIk+dVh0F1NfzzZEsLL0sKFSmskmdVLX752NvYRI9CEzumUXvx5A7dq3n04HOhNFggA0z2kz6vqhGZnHq4kB60+1iXWMtfGQPZP7TFT9SsG2fpH9wkM8LRhWwqBZH4+J39Zp6NP4vF8e1E5rQYyd3d3WYZYaSOgW3eLUpNJKu7ZeFIt+FCzTXBkFd77qklXBak+4Y3QNg1izp+Z0pKFy8qF78uIbguuLoY+7r0luStfyHNbBlq8de+4eBWZ6REFLry1h3YZk40FL573b4raddswfmj/Qh3lmVWgMGj/+6qu2HJ2ivjClUD2DEdIwXc7bKe45cfuvSx0pANCNSqhAlAFznallTe6EpMqd/DGFTXfl3xQfNIhFmS2uYuv8to=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,43 +165,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 15:31, David Hildenbrand (Arm) wrote:
-> On 12/7/26 15:07, Michal Hocko wrote:
->> From: Michal Hocko <mhocko@suse.com>
->>
->> memcg related changes (those that are covered by "CONTROL GROUP - MEMORY
->> RESOURCE CONTROLLER (MEMCG)" MAINTAINERS entries) are maintained through
->> a dedicated git (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git)
->> tree. PRs will then be routed through David's mm tree.
->>
->> This is effective since 7.4 release cycle concludes.
->>
->> Signed-off-by: Michal Hocko <mhocko@suse.com>
->> ---
->>  MAINTAINERS | 1 +
->>  1 file changed, 1 insertion(+)
->>
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 9b112419e48b..87fd8c40cad4 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -6870,6 +6870,7 @@ R:	Muchun Song <muchun.song@linux.dev>
->>  R:	Harry Yoo <harry@kernel.org>
->>  L:	cgroups@vger.kernel.org
->>  L:	linux-mm@kvack.org
->> +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git
->>  S:	Maintained
->>  F:	Documentation/admin-guide/cgroup-v1/memory.rst
->>  F:	include/linux/memcontrol.h
+On 12/3/26 01:24, Suseendran Bhaskaran wrote:
+> Hi Mike, David,
 > 
+> Thanks for taking a look and sharing your feedback.
 > 
-> Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+> On Wed, Dec 02, 2026 at 04:45:24PM +0200, Mike Rapoport wrote:
+>> I agree that we need a generic way to define memory carve-outs, but I
+>> doubt that a command line parameter is the way to go.
 > 
-> I shall pick this and send it to Linus later this week.
+> The primary requirements I am trying to address are:
+>  1. An arch-agnostic way to carve out memory across ACPI x86_64,
+>     ACPI arm64, and DT arm64 without per-host firmware changes.
+>  2. NUMA-aware carving without hardcoding machine-specific physical
+>     addresses or firmware holes.
+>  3. Preserving the exact carved ranges across KHO kexec.
 > 
+> Specifying the carveout via the kernel command line was the most
+> straightforward way I could see to satisfy those across both ACPI and
+> DT platforms. If you have a different mechanism in mind, I would be
+> glad to hear it and explore that direction.
+> 
+>> That sounds backwards to me. These ranges should not be mapped from
+>> the start.
+> 
+> Agree that not mapping them in the first place would be much cleaner.
+> Because init_mem_mapping() (x86_64) and paging_init() (arm64) currently
+> run before NUMA discovery (ACPI SRAT / DT), carving per-node in the
+> kernel meant RAM was already mapped and had to be unmapped pre-SMP.
+> 
+> Please let me know if there is a cleaner way to avoid mapping them from
+> the start (for example, parsing NUMA topology before setting up the
+> direct map, if that's an option).
+> 
+> On Wed, Dec 02, 2026 at 04:10:37PM +0100, David Hildenbrand (Arm) wrote:
+>> And I am also not convinced that we want more of special+weird core-mm
+>> infrastructure KHO for ("mm/extmem: preserve carved regions across KHO
+>> kexec").
+> 
+> The motivation here is live-updating hosts where carved regions back
+> running VMs and the exact same physical ranges and contents must survive
+> KHO kexec.
+> 
+> Existing KHO preservation mechanisms (reserve_mem= and
+> kho_preserve_pages()) operate on System RAM tracked in memblock.memory
+> with boot struct page arrays, whereas carved external regions are
+> removed from memblock.memory before struct page allocation. Because cold
+> boot specifies sizes rather than fixed physical addresses, Patch 11
+> saves the resolved region descriptors in a KHO subtree so the next
+> kernel revives the exact same ranges.
 
-There is a minor conflict with "MAINTAINERS: add Harry as reviewer for memcg"
-staged by Andrew, so it's best if Andrew just queues this one as well.
+Maybe you'd want a way to represent them in memblock. mm/extmem.c sounds like
+the wrong approach.
+
+I don't want any further KHO special-infrastructure in core-mm.
 
 -- 
 Cheers,
