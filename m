@@ -1,90 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F240606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 04:15:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1FAB606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 04:21:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ix2rD/Qy
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=p/tr4iij
 Received: by kanga.kvack.org (Postfix)
-	id AB22C6B05B1; Sun,  6 Dec 2026 23:15:47 -0500 (EST)
+	id CBB0D6B00EF; Sun,  6 Dec 2026 23:21:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A3C546B05B2; Sun,  6 Dec 2026 23:15:47 -0500 (EST)
+	id C6C6E6B05B0; Sun,  6 Dec 2026 23:21:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 92AD26B05B3; Sun,  6 Dec 2026 23:15:47 -0500 (EST)
+	id B81E96B05B1; Sun,  6 Dec 2026 23:21:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 1BD046B05B1
-	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:15:47 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 8A4C5C0853
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:15:41 +0000 (UTC)
-X-FDA: 85515873282.17.10788BC
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 8CCB36B00EF
+	for <linux-mm@kvack.org>; Sun,  6 Dec 2026 23:21:52 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 00CA41C426A
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:21:51 +0000 (UTC)
+X-FDA: 85515888822.14.4F131B7
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id CB000180005
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:15:39 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b="Ix2rD/Qy";
-	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	by imf20.hostedemail.com (Postfix) with ESMTP id 46F121C0004
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 04:21:50 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b="p/tr4iij";
+	dmarc=none;
+	spf=pass (imf20.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796616940;
-	b=A06XCeDU9ntOD0+II32SDnQ7M9cUbWKNk1zLLLJUW7lhkkOuVkOjqwW78vHeF+169YAzI0
-	Oknt9/kR71iiw8oS7mgi6AP/wlewk71CfQI5mmVVGMgCXEffd/Dk8CBNe98Q9QN0ZWaJTs
-	APkxYErKB0GRiETuv8kX9vuTP0O5m5U=
+	t=1796617310;
+	b=5dcs5v/2oRF5CqWjZuej7pf8iE9nEsxD57IZTTtbRwOaLN3uPcecxw76Z08AGssDGzxf0P
+	jax/U/pvediAzNgHO8rDchraxb+c9Jlq0Nyy2wSBH9a8TfzvKvbKZ5MS2u9Z4r2pFu1aMU
+	O9Y/E8H1KDRDE/xfdcqYR7eZIwIz5F8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796616940;
+	s=arc-20220608; t=1796617310;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zSX4shPyhVSXxWE7UDaEhtcNy5s0brBL1YhPlN8qO9E=;
-	b=ZxiyRk0dL5rDV2TjvZUQs4FuENUSUck5KpiStRzDcXRF54splhtXh1WQ0WRoY1i1JRBL6i
-	N4Q/5Z+5Eh+TVS7BdzoGi8FQgE8pdVIh1fGSmllFw+dNhQC22U6icYkA1xtCxJu8jEay8q
-	rqxow2Iw95JuVANzS1PosVHsMGfTa8o=
+	bh=cP+ObODHSDJ//E5lkjJaWov+NB/g+GJUV41BhHFAHEo=;
+	b=jPgQB8cMkWm5adnsq3YDAOXAUgbVAkdvg+XIQM9IFMFS9M90r8qxteDONcUjxamSh7i6m2
+	AjlahNuFeF4p1O0NzUShbV+7Pl0PTYxcTkp0ukaCNNwxZU/ahayKMCN26WNcv1U5Uj9r7u
+	f+loc7rSiCtrXor1eYb/BIoVFy3hv3M=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b="Ix2rD/Qy";
-	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	imf20.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b="p/tr4iij";
+	dmarc=none;
+	spf=pass (imf20.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DF97D6004E;
-	Mon,  7 Dec 2026 04:15:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6983D1F0093B;
-	Mon,  7 Dec 2026 04:15:38 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4178361840;
+	Mon,  7 Dec 2026 04:21:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D2A1F0093B;
+	Mon,  7 Dec 2026 04:21:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796616938;
-	bh=zSX4shPyhVSXxWE7UDaEhtcNy5s0brBL1YhPlN8qO9E=;
+	d=linux-foundation.org; s=korg; t=1796617309;
+	bh=cP+ObODHSDJ//E5lkjJaWov+NB/g+GJUV41BhHFAHEo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Ix2rD/Qy7Gdxzt/+fRP4tQ2qS3BMzOAEBdaGDs0fP8DPWg3b7LpCwuemdbqe0lUEr
-	 AiSkgOHkHWIGEyqPWTq8PYHFIO6vJupjbReL43QM/jiIE3gE/DYbQf2Kl+S58k++H1
-	 ryKxH4WX5dD+DuG1QfdcTxII45phlHjj+Jxj9SuM=
-Date: Sun, 6 Dec 2026 20:15:37 -0800
+	b=p/tr4iija68mMquFPzZZacRtesMeURhKa52a1tCIbU3ZuRL2GaYUbDvAvwXbri93/
+	 yFiR8+qA9T3/xAc7h59zpXw0rKksbQDNX1HgHocqboKNK7NymRa/OCMcSPycPNg1dM
+	 /9F+xneyWCdA8Tgj4G5tawsHCnmUYvqiGxIdLMrk=
+Date: Sun, 6 Dec 2026 20:21:47 -0800
 From: Andrew Morton <akpm@linux-foundation.org>
-To: Egor Shalashnov <shalasheg@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, dennis@kernel.org,
- tj@kernel.org, cl@gentwo.org
-Subject: Re: [PATCH] percpu_ref: replace the global switch waitqueue with
- hashed waitqueues
-Message-Id: <20261206201537.d41706c07d347236f1dc071b@linux-foundation.org>
-In-Reply-To: <20261207001028.523644-1-shalasheg@gmail.com>
-References: <20261207001028.523644-1-shalasheg@gmail.com>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, Vlastimil
+ Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, Pedro
+ Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, Jann Horn
+ <jannh@google.com>, Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, Kefeng
+ Wang <wangkefeng.wang@huawei.com>, Usama Arif <usama.arif@linux.dev>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/mincore: check each page's own swap slot in a large
+ shmem entry
+Message-Id: <20261206202147.45452ba4fe03ab0cd5464718@linux-foundation.org>
+In-Reply-To: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
+References: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
 X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: CB000180005
-X-Stat-Signature: hhhn1xqz9ie3t6jhxuks1ci6ux55fazp
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796616939-472737
-X-HE-Meta: U2FsdGVkX18cy0Remflmj4H0KBFEiLPH7+AAC1c4ZQh3VckEgaid7fSx/xeb96YhsmjOCQbUPRHD5iy8dZvX0Bag1J8p0f4dcJNxtfyLOktQVE0isjl4yqlB8J0F36J3+n45CeIHFWtrtjhCZVofbaZL/ae03gJjLXhu7aOhyQMSo4bTimEPRJy9gQewCIarqugXJ/cxnmaLPLuVA46xIyto2X91/lyHh+7ljbnZw6a9HDlzqRfkPTe0f7piAcvomz7RLXiiMSmQ84m6rV+ItqDQzG2Rab8cz6lAsiJ5xi3/3UA65zrFFfu+b9WeDBU+9AJS8nERnmp9zS67ZWsCDPTlRAkhR9BJyRyKVCRDMBrD7Fz5m9/AL75B+kQ2zfTDlEzHBn/LwviH/VgvhC4tiJHkLMb3R/zEdNIT45phL7fZe3nc1T897eetd8sCPemMQ51mL1njehW///Ywc0Xv/AcrO3DbGAOv6hLGg5h7Xr54xZTuKNYad2ExLN0v9D3ALEZ4XTXZ4b3i+Ou41iGnqyKea+gWEyNvETwy7B+WfLZ143JHjVR1QAbePfMcjcxJwuW1D2B5l3GXupB/m8HvrfYaYrUfYbetzxUUhhaVFTCdyga6jPceulNlbxz8xoAkWMAJ67wU5sXaho2+tvR9MXOiarMGAJd8yA+k7C5wnmvI4FOS7Y1f+P0Ae1fT2waXh3qVmuMSJL+/MOygNMcie6kxDC4qXfhei0z/iucxPMXmoklPwMhe2AR+IMP8jN3459C5OAZuEMPkHvAgzUq2BkigUK/sXsAPHVOSe2nusYwH+n/rPO2gC7c8IroLIVa4kr7pcEJbYFgZjBHl9mGG8NNqjhChtbwIV23jKU4xrNoHYYMEt6qTYk/RJqDqPvwgETutABL4LEjFDt+h/cslRDJPcTNVS56OPVn40qHssT/jgFD79fg1+6KE2MnW8uyvO4NtrEbA5Gy2txNv2aM
- ATqRIrO4
- deaqFGASkFroqjJIIcvZDrPas/4puetKymAJm52hvEx+WVcwSExe0QKdlkpZjRw/L+Dki6WjsnDX/mIX+mQdtwV2PLd6C6hoAScR12jVA+d7Mfm1MWLcojGDR3bomh7zj9I0oCK3zZOSnJbnK6nuZVTBO0/LM/O0ovb7OYs1lqx89cllRkdV0nreS63Mw8vHqGQduldVfSJ1yWl2b/E60mOwN81nc3CrQiZ82NiJNMXCyCK9olmn16JXoZvnCelnGEPJlIHrn5syfUUQEyvqjhGc5QEi8gU5dTYm6an16m+4emlnK9AE7iOrluNG6FLJArekV45U+UeVODFPEsEQ3G7OUOQ0xl5h/BtxBtl+hmXk8s21aa/UrN2Ap74tU/L7b8p+cDiuygAk4h4AcgoJbT1NOrxcwS2AwUR8KWZSti4SJvoZ+q5Hve696VNy4TcWQPi5OnNQfGCm0yDWWH2aOeuZ8TbiQavIZ0bG0M/ByNb4yHHWX6crcCmZewlUVIaoGuHfmsg07UiZbNvb339oP3+RmRw==
+X-Stat-Signature: a91cbjiegt47c4fdkbon5yfdtbek7weq
+X-Rspamd-Queue-Id: 46F121C0004
+X-HE-Tag: 1796617310-717977
+X-HE-Meta: U2FsdGVkX18CKKZZv3m+j0R2euZxCSvxZGy7hIKQvekQwXvLs7l7dPWhtrMbUQ2ZCUd/HAqMWmK9fo0CNYLzeXOWDN3iwbSBHSQ2HRHbs6biIHE26ZkqzeEll9xILrEzspxyxWgxG2pOtfBp+RiqrPvrmAYQ5j4cPc9huqF4shr8dymozjZDAhLu4rIemOnqG/wZwpV82Ja6XyoBXZQkN+jeVQWCOXiP3+J8l1qLhJca3iAGyVuOvPbGQm37CSVl0QSBMyLn4emejInm7bT9AdBsYlJtCcBRTB1PdPUOyWWWA9gGa7iZlj5umnnp5cJQhbQugW+OFGrC23rLwxuNGDr1x5frNQu/bIyY/Uz/zMKL6eiVw0CwmP8CcRRnx+MrFJ/LMdM733QfhUX/W6I63C04HzFrUXEKDvaHFXlq62klSAFMAOzGTHDS5k+2I2/mqgP2EbJm3M9+wfUqLvlj6Bl6O9H/zwy/gsiPZA7D7zPZVyXdYYxWCfSsYQJTF+oync7634KPafN139fbQASYPjR+RtfNW7FeLEqd5wrRIqlFEzTetvrv3HJx1J0NCvuKAuJ2pq43j2Ng5Zz4/z51q5ZkmEpbnjAJt8VBm7nsPm0mwUtyeCrqyWjQzRl1ET2XTQ7rBUDHRO81057KBAVjiaJp/D6s+tu14gZVUx/voMUpJhBV61YW7fTkE1KT2tst1yZfguKtmXCkyGgZ9u/rESvpZDc///j4gmcEgLIxyaK/YbWclNoWb0YXEiEaizokBPSMLGEqtWBQISc3Sby3gy+r6hdYSkpttUho2gmfmij0/fCQyWceBZAcZ3VIl7ZFO65yCCWRweOCqV6Pjg5oQSUQ5XjWvQjzEBmdmJHI4buGiWQzXXRbBwsXr2EOrtAvnRdsBTItziZewT9G/DpbC1Bl7qkC4rrUGiLp7Ry1MGu8ldTs0lrR92lTVxGR0kS38nhBaBKAEIp9PsudDyz
+ lbR+nhkX
+ Mcyj1fFJNv1mHqBgTgviOkIEzwmK7q/oR84aCOk9d6fkPaTPd5NaaoBfWj+hIzHGcDO5iZqkvvx/Qbm0E9gjARsm7Ck2dMaFXOSNZLkRGbLNy9y1IcGVR0+8yrlY6HztEUvm46msWHI+OH521horUoMSau2mlZbCvniqki39fk91GEeOUfEF4PBuIhcWnHYVt/u8IPwQwTEg8q8LPQkAKvANsaDVCnI9gaejPiKlo/5AJpdUAbzJYhNGOkOBZMGgn9fAURuUbr3Nqcx8x+S0fq0GaWKVMvEKg+Z0qPjRzDokF0NzSns53p8OLlr1WrUeOLfeSgkcNkFdAaIePl69gt8Fp7VGmQhmu9+e5K/K+G+RmHZj7E/i58nTksCzB7WIqlxK9eXA1PNGx1O9elzzW4brDIuuJ1Ofcf+cLal4zVgIYTxvDmWektY2hUg28VsHHdaPtX2GuQo1/XHSkNIf/QzFdZKy190aY82H6P2QutKYqmYzUAEomkvP5AS4OHunjTMRpxu7QrSNIcSTLnyEmgdeJ8w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,118 +99,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon,  7 Dec 2026 03:10:28 +0300 Egor Shalashnov <shalasheg@gmail.com> wrote:
+On Sun,  6 Dec 2026 04:21:54 +0000 Hang Zhengyang <hang.zhengyang1010@gmail.com> wrote:
 
-> Currently, percpu_ref uses the global percpu_ref_switch_waitq to
-> wait for mode-switch completion. Concurrent transitions of
-> independent references contend on the waitqueue's internal
-> spinlock. Completing one transition also wakes tasks waiting for
-> unrelated transitions, causing them to recheck their conditions
-> and go back to sleep.
+> When a large shmem folio is swapped out, the page cache holds one
+> multi-index swap entry with the swap slot of the first index.
+> mincore_page() gets this entry for every index the entry covers and
+> looks up that first slot in the swap cache, so every page of the entry
+> gets the answer for the first page.
 > 
-> This patch introduces a separate hashed array of 64 cacheline-separated
-> waitqueues to reduce both lock contention and unrelated wakeups
-> without introducing a separate waitqueue for each percpu_ref.
+> The swap cache can hold some slots of a large entry but not others.
+> MADV_WILLNEED on shmem reads in only the first slot of a large entry:
+> once a 2M tmpfs huge folio has been swapped out and has left the swap
+> cache, MADV_WILLNEED on its range makes mincore() report all 512 pages
+> resident, but touching page 255 or page 510 still takes a major fault.
 > 
-> The issue was noticed while investigating full-volume discard
-> performance in a thin-provisioning implementation in an out-of-tree
-> module. Logical regions are processed concurrently, each requiring
-> its reference to be killed, drained, and reinitialized after
-> processing discard. Each percpu-to-atomic transition completes with
-> an RCU callback that calls wake_up_all() on the shared waitqueue,
-> even when no task is waiting for that reference.
+> Add the page's offset in the entry to the swap slot, as
+> shmem_swapin_folio() does, after checking that the entry is still
+> there.
 > 
-> In module-local fio discard benchmarks with 128 jobs, one pinned
-> to each logical CPU, the earlier 64-lock results and the new
-> 64-lock/64-waitqueue results gave the following completion times
-> in seconds:
-> 
-> Volume (TB)    Locks64    Locks64+WQ64    Speedup
->           1      0.722           0.116      6.24x
->           2      1.399           0.207      6.77x
->           4      1.471           0.390      3.77x
->           8      2.834           0.668      4.24x
->          16      4.997           1.312      3.81x
->          32      9.467           2.354      4.02x
->          64     20.311           4.946      4.11x
->         128     40.135           9.532      4.21x
->         256     83.590          19.501      4.29x
 
-Thanks.
+So mincore has been busted for a couple of years and nobody noticed.
 
-We should be able to use wait_var_event()/wake_up_var() for this?  It's
-256-way hashed and doesn't take a lock if nobody is waiting.
+And our selftests never caught it.
 
-LLM spat out the below suggestion which I haven't checked closely. 
-store_release_wake_up() was news to me!
+And there's a somewhat similar issue in MADV_WILLNEED.  It's a
+performance thing rather than a correctness thing, but it's arguably
+more serious: MADV_WILLNEED only brings in first 4k page of a
+swapped-out large shmem folio so the remainder will still get major
+faults.  
 
-: store_release_wake_up(&data->confirm_switch, NULL) is
-: smp_store_release(), smp_mb() and wake_up_var().  wake_up_var() tests
-: whether the waitqueue is empty without taking its lock, so it needs a
-: full barrier after the store.  Without it the waker can see an empty
-: queue while a new waiter still sees the old ->confirm_switch, and that
-: waiter is never woken.
+Your fix lgtm, thanks.  I prepared and tested a 4-patch series:
 
-(I suspect that as wait_var_event() becomes more popular, that
-256-entry array won't cut it on big machines.  We can address that
-somehow when it happens, although that's a bit lame)
+1: add selftesting for 2
+2: add selftesting for 4
+3: your fix
+4: fix MADV_WILLNEED
 
---- a/lib/percpu-refcount.c
-+++ b/lib/percpu-refcount.c
-@@ -5,7 +5,7 @@
- #include <linux/hash.h>
- #include <linux/kernel.h>
- #include <linux/sched.h>
--#include <linux/wait.h>
-+#include <linux/wait_bit.h>
- #include <linux/log2.h>
- #include <linux/slab.h>
- #include <linux/mm.h>
-@@ -70,8 +70,6 @@ static inline spinlock_t *lock_addr(cons
- }
- #endif /* CONFIG_SMP */
- 
--static DECLARE_WAIT_QUEUE_HEAD(percpu_ref_switch_waitq);
--
- static unsigned long __percpu *percpu_count_ptr(struct percpu_ref *ref)
- {
- 	return (unsigned long __percpu *)
-@@ -188,8 +186,7 @@ static void percpu_ref_call_confirm_rcu(
- 	struct percpu_ref *ref = data->ref;
- 
- 	data->confirm_switch(ref);
--	data->confirm_switch = NULL;
--	wake_up_all(&percpu_ref_switch_waitq);
-+	store_release_wake_up(&data->confirm_switch, NULL);
- 
- 	if (!data->allow_reinit)
- 		__percpu_ref_exit(ref);
-@@ -309,8 +306,11 @@ static void __percpu_ref_switch_mode(str
- 	 * its completion.  If the caller ensures that ATOMIC switching
- 	 * isn't in progress, this function can be called from any context.
- 	 */
--	wait_event_lock_irq(percpu_ref_switch_waitq, !data->confirm_switch,
--			    *lock);
-+	while (data->confirm_switch) {
-+		spin_unlock_irq(lock);
-+		wait_var_event(&data->confirm_switch, !data->confirm_switch);
-+		spin_lock_irq(lock);
-+	}
- 
- 	if (data->force_atomic || percpu_ref_is_dying(ref))
- 		__percpu_ref_switch_to_atomic(ref, confirm_switch);
-@@ -364,7 +364,8 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_a
- void percpu_ref_switch_to_atomic_sync(struct percpu_ref *ref)
- {
- 	percpu_ref_switch_to_atomic(ref, NULL);
--	wait_event(percpu_ref_switch_waitq, !ref->data->confirm_switch);
-+	wait_var_event(&ref->data->confirm_switch,
-+		       !ref->data->confirm_switch);
- }
- EXPORT_SYMBOL_GPL(percpu_ref_switch_to_atomic_sync);
- 
+I like the selftest to precede the fix to make the fix more easily
+demonstrable.  This does create a tiny bisection hole but nobody will
+care.
 
-Could you please try that with your discard test and tell us how it
-compares with the Locks64+WQ64 numbers?
+The MADV_WILLNEED fix is somewhat partial - it brings in the memory as
+order-0 folios, which is current behavior.  A later optimization could
+make MADV_WILLNEED use larger folios.
 
+I'll send those out now - please review.
 
