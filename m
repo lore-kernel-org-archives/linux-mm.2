@@ -1,152 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B010606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 08:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D0C3606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 08:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SONVVEHz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7gbQgqP
 Received: by kanga.kvack.org (Postfix)
-	id E6AC16B05B0; Mon,  7 Dec 2026 03:43:35 -0500 (EST)
+	id 3F2C66B05B1; Mon,  7 Dec 2026 03:49:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E1A756B05B4; Mon,  7 Dec 2026 03:43:35 -0500 (EST)
+	id 3C9096B05B2; Mon,  7 Dec 2026 03:49:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D095B6B05B5; Mon,  7 Dec 2026 03:43:35 -0500 (EST)
+	id 2DF136B05B5; Mon,  7 Dec 2026 03:49:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9C8986B05B0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:43:35 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id E63E41608FC
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:43:34 +0000 (UTC)
-X-FDA: 85516548348.14.44F8C94
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 51EB52000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:43:33 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SONVVEHz;
-	spf=pass (imf03.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id EFF2D6B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 03:49:41 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 6DE39A090C
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:49:41 +0000 (UTC)
+X-FDA: 85516563762.18.00663B3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id BA7C3140007
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 08:49:39 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=d7gbQgqP;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796633013;
-	b=ajkvXgjuF52JzNlha25AwInHu/VeVGjDtWUtWuUIwAhA7oO/1FJ5Zg7x6laiVxlPjTefNT
-	3nJYlifyxZO/2uI4D05V5w5QYPyTeeYJ7AHMoouNHGhJ5qmIVL+2NGKiUn/AMlGDRIYQeh
-	BHB32oMBE/K0NvjB7Nsx6pByDATfgG8=
+	t=1796633379;
+	b=SCPo35QF4lqP8GpnMcaa+l2G7pik9tIVMCOS23nC5VHXen6f1AWHrpb9uFTDdPBe59bKxu
+	lMsn3u407+oaEsRwlvYkzTBlp3HZV1VuHmQDyr6YBFMUgWaCv0YvVkOSNHqEFQv+lN7n1B
+	aFDCcs3ggPVpSVXeX9OpJXQPzo1u1B4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796633013;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796633379;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dZfRzhpxoIyuQ9og46uwh0ldHM9hpKtsF+QOfzWNORo=;
-	b=fyWDS21RF7pFOAx9fYPy9bm0JQ1KjGpXUg+ogpRhq12QwZJQCzKV+5dp02o58M98Au2VnU
-	RuosUsBuRC+7g+o8lI7NDY3Md3MDxJ6Iv/F/TDz12DQMTAMCpvQbG3ctURQscf6Jq28R/n
-	AXF2SXXy9nEzoGiVDsMq6190EdYtbt0=
+	bh=Kvw4mCSiuZIkD4vdA69EsAS/DhI8+T6/KJvggU4mvj0=;
+	b=M9hzuLfknbTkQsPWLLju7GO/rWDfpa2ss+OJBwYXqtuMV4q+FkYfi7D4Tz8EToMQigcBrz
+	IMDqRWQEXNfPgHIoFqwzWxN0CGgE0/v3zcV6J0WDb9aYQDtMpuEPS9eeHBCukCSPAENGkG
+	2rBUgaShenwepLMbOVbkjVw2hI7vNaA=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SONVVEHz;
-	spf=pass (imf03.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=d7gbQgqP;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id C382460F69;
-	Mon,  7 Dec 2026 08:43:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C26911F00936;
-	Mon,  7 Dec 2026 08:43:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B704F41927;
+	Mon,  7 Dec 2026 08:49:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B46A1F0093B;
+	Mon,  7 Dec 2026 08:49:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796633012;
-	bh=dZfRzhpxoIyuQ9og46uwh0ldHM9hpKtsF+QOfzWNORo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SONVVEHzJPQZXLP9bgqKYDZRDSG7r7vdtbQtx+rybPDKQqq+zlnaJOE1EYsyFeZyo
-	 HB+6CWjWQn4rQJvg1VWYsYpV0OpIlr+FHdKwrFYCkO9wqbSbujZxnvbk1oeSYOeiPL
-	 ZYtCzdAvx4ZELG3wxaSyyaA93ZTX9KLmwwDQ0y4jjmupZL9Ys+1Na1924ANClq/uHf
-	 k/xds2BaxuixRNXlkKcs6TeNMvM28GPq23gPDACoRoCEElFTmmflACXpDnygyQRYD8
-	 jljMp0q8qCBuqNuhl2HYvlttmyp0rI5e80hH4tV8iZ8fnVdoQP2XqUwvuvuG/iSpXV
-	 HOL1G7Yv4YblQ==
-Date: Mon, 7 Dec 2026 10:43:28 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 18/29] runfd: Add RUNFD_SHARE_NSFD ioctl
-Message-ID: <axZxsP5AGHZ1QCS8@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-19-jarkko@kernel.org>
- <axZu2A0VqplFTLdZ@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axZu2A0VqplFTLdZ@kernel.org>
-X-Stat-Signature: ho4jxo48uwzzjg6is4dbfrzye118nf5h
+	s=k20260515; t=1796633378;
+	bh=Kvw4mCSiuZIkD4vdA69EsAS/DhI8+T6/KJvggU4mvj0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=d7gbQgqP2tcA1GTyWpw21xgCLn5YQyVOj/xUlJbFLKoKUQw/db4jdfyHTjDRww2nD
+	 P9cAlmezxCGDiFy4JS7zg7HrrUghq+Ufr7rN4hxdWPACkHinjDm/toM3zBnGqOqTr2
+	 owrIH5H2gW6F0ZAuec01g3K/WP9deQuDc5h7I+3Awt0D5wLJJV/4oz2pRLX1zf4+wQ
+	 1BPi9uGwBqA6MMzdjufsgOt3+5M4WVFzpRg3IRlow9r95HI4QX73/nZPKlfGm0mV7/
+	 cUuTUbyE3PdvFO5UkSmtyxWGnt/Plf6/E3U1Ki54aD91lerK0s0CH99ZaXGrZMTdxr
+	 /cizRqAMqehCQ==
+Message-ID: <sashiko-outbox-253625@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 3/5] zsmalloc: add deferred threshold compaction
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Yosry
+ Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Barry Song" <baohua@kernel.org>
+Cc: "Brian Geffon" <bgeffon@google.com>, "Minchan Kim" <minchan@kernel.org>, "Richard
+ Chang" <richardycc@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Xueyuan Chen" <xueyuan.chen21@gmail.com>, "Xueyuan
+ Chen" <xueyuan.chen@vivo.com>, "Nanzhe Zhao" <nzzhao@126.com>, linux-mm@kvack.org
+In-Reply-To: <20261206084905.2849666-4-senozhatsky@chromium.org>
+References: <20261206084905.2849666-1-senozhatsky@chromium.org>
+ <20261206084905.2849666-4-senozhatsky@chromium.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:49:37 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 51EB52000C
-X-Rspamd-Server: rspam09
+X-Stat-Signature: 9tmjwz3sgzbo6n7juw85qfqbopq7agzz
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796633013-368375
-X-HE-Meta: U2FsdGVkX19qeuTN++XI5DMs+YJJW8Ns6afVcBJ12UbIIshDvduIuS/e8hyNgqK1HV4QGVv78fAbX3LJ++CkA6qo9pgrXpBoYQJPky2TrZFieF2R/fQ9sJOf/4k74Br9AaGLX9Q5ZkXe0dixKxcWLy/cu37taQlbMqfhQOY2tGEAwOjb+T9Gzai+hGzKaiWfqeXcRSH2A1zK8krvgirct8MoMVn7Cs+mSnUXCUquqKNK93aco649SHYs6ypNdw5JeYkYkkU5ABJmOZ94iDNQGMjKBa2QCHrJKfzDV8Mq/kChcHRr7D0nOLYWeU9jNuYqqlfACjtzyivLn8fuPfx8UQwCjmNctJSyp9tS1u7IOOJbwA6tGJ6cQCdl0GkLmykoPxW1QpvwAzX7PWY5dz/ZgANvGmob+Z47FgY8qrEnvuv2lP1XKkk46rOlSukUpcROg2NsxzFr0EkowVs/9jn+iwJzl2/IkvXKLO1CxYOD9PIBei1a+h/o/in0/jlzeOC9hHDg66Vp6TVsi1n3BYKncqTVokqrPVK+0IJFO9yQyFbhNswCUj97CtuTBAFq88V5YVcNT/RjklzKjprnVgbRFFa995FXVOHi2vN0HidO9O2km6xZxG5HGRB3LHxUnwYVW6pBO0zINLTfgx3nE6bKw6nAVuD8KANzSH+TqDzm06ifz3FJTcWc0l17RJnQvhVjrt1P4KTetFAafw1jXihX6eH8+Zh9qONRQNIWP97XRsSRD/vD2a4Kpo7iF8VBmNak3Ov5QovlBQAWpZH2aesfPpcKtismn6cS58r+gTKb/uPtv4FJ0YfkWElJC/N+/hiGsc92Ei3KQSgDSWVCnzedjdEFJG5jM+kisVvHdqrH30qfdUE9XsTZGKxXZNyUeVHoz7ACFd2JOjauvWAcvr7oO9GtixawiIzC0hnEcDKBMOoSlV72QqIzQwFHpbVK3iq98dd5j07nUwxZPSIBUZ1
- tb4IHiL2
- NVJyt1wNVWIqM6z6FQQ86//9mWayWOiQ8DwiZNkZB7sj0S26HBAhppTxgEgWrr3zjoQdxEunyi4gHi58f4blU+Q17ivAqS7yWAuH5PRidL8RrD1Oh5is9176ovZuvSClxqE2tfbYLTATjKDIwMgr3kbZOi4AIS1IsJFZTpE2SP2dEirSgEmqwRdx7PftC6uSi07TpzxmVlDx+SxWgzhwxr47ix+icY0pxhjOLhLUS0fNLWP/euzyeNhqnUAhPtSZpsW8AF+jiAMAYEfq6owN3in7I/TYZOgL9dC14QdQNveki0LbE1DScwx3aOmC8+1uyYSrpLqOioB5Tae8fUHWtDySJpl1q67+BGgR1AlzQQwyYWb0L66feyucANybY9aYpiD9LYzC2CtqtHTbcx02vSyHBlctYjunjK5ExfaBKXE3XF2io0txQrBncCRkOgR4HQBnm2Z1Cjv6uijBDfLfotC1YIMvWoDnWL902bipV0ZxAzNZHgm+L5SEIeYJSqrVHTvCkHDDyft/A7rqWLhjWDlsXmFyvTPF2r5HYXZE8ZFCMHG5nEzovuMFeIHvAcPblFCoidWQ+UhGitQM=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: BA7C3140007
+X-HE-Tag: 1796633379-19585
+X-HE-Meta: U2FsdGVkX181vJ62u0eX4NwiAGgMxMX3/dxkpJqf1mki/X4AMmqdFaxAgnKLzjIE4sVlVvKtPyNMt7z1/XVacszIf1vGNWJ789sr2PUAxh4xN8Xo+DUyDd1RmacNwjFMELRI8R23l6LQT8xFy+8oKUlsXg4K16Dl5vCZuIP88DSLzcEAPlZgsSnmblqrcJA8AaWUWxZQ82Ko0SFzxFuoZPjqqHh8YxzszmOU73fplj+lU6KdVcuM+OWHCKvQpWAHTAKx/Qyl2FB5sHI6qPywGqFHXzfEwb1cJhaOzNsO+F+UNazOJxqaKNJityKZTRawoMxH0HSqCl46on8DmF29FRdq2EblvphESfpDymaOuKPAWDUVv989kdnlHozdMc2ugLGguXAja2POlbQSKoUaorc0SiJmreLG4CsYkdG1YqGOIT2iiiy1KtXQF4qyIOG4KvOkGigxEZSNhOJxm2dNX4v70uID7Ewbl0oNN+jjPYUQikXpPccXEYRRFb65rV7CSsdUrVps03FZC1SvWegTDwmEgHF7Csm0epTr4Vh9Ck4Nm5yuGIvK0zzvq67Ls6lfVBXyQYkbU1oZXrgc48BTEf0BlSweQXbozohgtnvErczl6xdYmKBOODHX+EApNAuCuNVPmwpdy0MfDe7Z/em+arRxK13mwU4x/wmMRZxSud8UmoM1JEUdlpnm1BaDrBXyS9L9gu1cLMLuMgEA0njSKfrLfXqRfhUlVWrrIIQXS8QM3FYRiRGkOJ7wsG5+0x4s1vbtqrqWJ2rdBfe01vRPUoyAVtIQJkEPeCXLF0HhLe73oWeFfpBMvU4Xxc36I0IWSSyBeTDsvyfUNJpNkhN4x4IKJ5+rIY+/PyDGzNRw0hHLtYfT8kCIYZVH7kY1z0q7/XMLMZ37I/ew9EWtGUSuY4GLDxaimDq9OcGLfL/LoF6mmw9LwNfUk3beGbj+Pdh97sltyudwTyggCMHoQLH
+ rOtsJUj9
+ 51ywfYYIg2DUt/ZwNJ8M3p2k0SOKgEkroYL0iwPl+DHtvnIWuIuStgkfHaMSsVak2N7CHyPhmExe7OBNbZwbmiNfFi04RI5zwcfEccqZe6vFnSLaY6GzsZlrYGvkbFUKHRboXdOGPb/2OSrjy3eUx8RWfpFmw3VCYqUQhRVuy1vPyuFTIyPvKrdjTnblRSt/1oeDNKwCtLGu3ro5NB8YoDSqs3j55Vw/K8IjRwULfSxbZ8LWMHrdBYK1hPvC3rOp3K+QoU6LxQIo6KG6EqZ/SHdX4arnrLd/Y9dyPDOY5iEgS9cFWfU3zh8DEQSSYF3yWdWkKItKVHpzyoxogqpjFqJ1iFTJwsnJseMWimargR0t6FlAJk11izqTI11aQet0k7PnGRBhcsjlEu1mK6HdBgiVd3f0MHlEOe57BQn8Cd3BjbJGEYKlWk8QGPijkHebCqdwi/p7vYWKAyyGgF98tryAIWGJfBYotjJwZhTMK0ozJGwFfRbNm87m1xtIMgCQjUAQ+r9yavLnvzPcVjur7QZVqP2gMyCzZo81TrBahaG38ER+NZiBHnoYTTDBOe64AKRBIfO8QmbzoErt01tXOhqveh0IQdxWlblAOrORKSKmoTH01eFOx0ij/PxBxrz6qKmgDy6lXURGfSe7IV/TLRB3+HirJDbp3GaB0wH1D05mB9cFjnAk6QA8g7i8l6vjUlh+OmD+TLaDyfE1afFmpzS8GgOCyip1vOVVTPKS3XuSeB5UbpDxk+zxyrBUu7M0NIWqTPCqt/x21f27mHflj44CWb3y5LnImxa9VdndFb+lUcg4yPqB4UpVtQ1JdifLuaAWnDEz0bzE+5pD9J/ZPY7c7yAEQvp6zBuQc7k351TG94EFxe1DsVdS54cj7fCQM5dqUZ9ZkHmRKfj3evp0ZZhjV3z9LNEiMFu3b0PrCeCk7A8q5tCQU4WWKOA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,45 +95,95 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Mon, Dec 07, 2026 at 10:31:25AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 06:40:31AM +0200, Jarkko Sakkinen wrote:
-> > runfd() isolates every namespace by default rather than relying
-> > on unshare() deny-listing, which prevents workloads such as
-> > host-networked sandboxes or sidecars sharing a network or IPC namespace
-> > from opting into specific existing namespaces.
-> > 
-> > Add the build-phase RUNFD_SHARE_NSFD ioctl to replace the run's
-> > cgroup, IPC, UTS, network, or time namespace with a supplied nsfs file
-> > descriptor in-place under run->lock while the run is still in
-> > RUNFD_NEW, rejecting calls with -EBUSY once CLONE_INTO_RUNFD
-> > begins. Require CAP_SYS_ADMIN in the run's user namespace, and
-> > require CAP_SYS_ADMIN in the target namespace's owning user namespace
-> > when the caller is not already a member of that namespace, and call
-> > security_namespace_use() on it.
-> > 
-> > Add runfd_get_nsproxy() to hand the run's namespace set to other
-> > subsystems, and fail RUNFD_SHARE_NSFD with -EBUSY while the set is
-> > held so its members stay fixed for the holder.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> It's a Process... It's a Thread...
-> 
-> The thing is that a process *is a* container; invisible at first sight
-> because unshare semantics do not make it apparent.
-> 
-> By turning unshare semantics around into share semantics, previously
-> invisible containers turn into Holy Containers, managed by run.
-> 
-> This follows the same philosophy why we don't have e.g., special data
-> type for thread, and retains all three entities as transmutated
-> versions of the same entity.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] zram: zram_meta_free() leaves deferred compaction enabled
+  during teardown
+- [Medium] zsmalloc: false sharing between pages_allocated and compact
+  fields in zs_pool
+--
 
-I'd compare runfd() as a distantly similar way to solve the container
-problem as seccomp() is for syscalls, and it is similar reasons nice and
-ergonomic to use in order to address these daunting issues in user
-space.
+commit de318006a24f3db909561ede9a42b5792590dfd5
+Author: Sergey Senozhatsky <senozhatsky@chromium.org>
 
-Br, Jarkko
+zsmalloc: add deferred threshold compaction
+
+This commit adds per-pool deferred compaction scheduled via a delayed work
+item on partial zs_free() calls when reclaimable pages reach a configurable
+percentage threshold (defaulting to 5%).
+
+Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6Ok=
+fEfsmJHzDHLPS3FCUQg@mail.gmail.com [1]
+
+> diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+> index c0bad8214853f..3de59cbfa7628 100644
+> --- a/mm/zsmalloc.c
+> +++ b/mm/zsmalloc.c
+
+[ ... ]
+
+> @@ -279,6 +281,8 @@ struct zs_pool {
+>  #ifdef CONFIG_COMPACTION
+>  	struct work_struct free_work;
+>  #endif
+> +	unsigned int compact_threshold;
+> +	struct delayed_work compact_work;
+>  	/* protect zspage migration/compaction */
+>  	rwlock_t lock;
+>  	atomic_t compaction_in_progress;
+
+[Severity: Medium]
+Can compact_threshold and compact_work share a cacheline with
+pages_allocated on some configurations?
+
+Every partial zs_free() now calls maybe_schedule_compact(), which reads
+pool->compact_threshold (even when disabled at 0) and
+pool->compact_work.work.data.  Meanwhile, concurrent zs_store() zspage
+allocations and full-zspage frees atomically dirty pool->pages_allocated.
+
+On 64-bit ppc64le 64K kernels (128-byte cachelines, even with
+CONFIG_COMPACTION=3Dy) or 64-bit 8K/16K/64K builds with CONFIG_COMPACTION=
+=3Dn,
+pages_allocated shares a cacheline with compact_threshold and
+compact_work.work.data, causing cacheline bouncing across CPUs.
+
+Separating compact_threshold from pages_allocated with
+____cacheline_aligned_in_smp avoids this false sharing while keeping
+struct zs_pool within the same kmalloc-4k slab.
+
+[ ... ]
+
+> +static void init_deferred_compact(struct zs_pool *pool)
+> +{
+> +	INIT_DELAYED_WORK(&pool->compact_work, async_compact_pool);
+> +	pool->compact_threshold =3D ZS_DEFAULT_COMPACT_THRESHOLD;
+> +}
+
+[Severity: Medium]
+Does enabling deferred compaction by default cause compaction to run during
+zram teardown in zram_meta_free()?
+
+zram_meta_free() frees every slot via slot_free() -> zs_free() before
+calling zs_destroy_pool().  If recent writes or discards (such as
+unmounting a filesystem) left pool->compact_work armed, the bulk frees
+punch holes across size classes and push reclaimable pages past 5%.
+
+When compact_work fires mid-teardown, async_compact_pool() runs
+zs_compact(), migrating objects that are being freed and contending with
+zs_free() on class->lock.
+
+On 64-bit builds, zs_free() does not take pool->lock, so
+rwlock_is_contended(&pool->lock) in __zs_compact() never yields
+class->lock.  zs_destroy_pool() then blocks in
+cancel_delayed_work_sync(&pool->compact_work) until compaction finishes.
+
+Calling zs_set_compact_threshold(zram->mem_pool, 0) at the start of
+zram_meta_free() before the slot_free() loop avoids compacting a pool
+that is being destroyed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206084905.2849=
+666-1-senozhatsky@chromium.org?part=3D3
 
