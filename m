@@ -1,94 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0C87606A68C
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4DF87606A68C
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 15:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW7iqDP6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHhdrZqx
 Received: by kanga.kvack.org (Postfix)
-	id 1CD4F6B05CF; Mon,  7 Dec 2026 10:11:07 -0500 (EST)
+	id 9BC956B05D6; Mon,  7 Dec 2026 10:11:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 17DAD6B05D3; Mon,  7 Dec 2026 10:11:07 -0500 (EST)
+	id 994536B05D7; Mon,  7 Dec 2026 10:11:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 06D196B05D5; Mon,  7 Dec 2026 10:11:07 -0500 (EST)
+	id 883C86B05D8; Mon,  7 Dec 2026 10:11:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 766826B05CF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:11:06 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id D79CD140908
+	by kanga.kvack.org (Postfix) with ESMTP id 60C246B05D6
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 10:11:10 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3A3E7140908
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:11:07 +0000 (UTC)
+X-FDA: 85517524974.06.5087FE0
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 8B36140014
 	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:11:05 +0000 (UTC)
-X-FDA: 85517524890.12.37DCB45
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 242364000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 15:11:03 +0000 (UTC)
 Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fW7iqDP6;
-	spf=pass (imf11.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZHhdrZqx;
+	spf=pass (imf11.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796656264;
-	b=MRaE0HJ9OIM22Yg1S9t2+QnPeIY7sczS3O87w+5RO3ksNBESenshRPskExEZs4JEalLkTe
-	j7KOTN+368A7fkBgeAWV1CuSe7U9a3isozvh79jBvrB3UgwvWXeYLMMaLofKfy8HLIfXCq
-	xsq/By5c3QdGYd5Vn4k+vPgFLJMQNY8=
+	t=1796656265;
+	b=QqFvR5Qq80KQ3uPIqx8AJQbK5bCT300Ut16qrR0Kx5pSnQT1wwYeo409XqN6Gqvxi4WtNK
+	9iJYkm4Xzpqi04loBDijC/9OS5ysJXTjatNRYxoPb7MyYD7NET3c0a5B4vyvdR4UVzPalJ
+	/FynaWP9QWRrYM/ghLkXFlzaX6H1/z0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796656264;
+	s=arc-20220608; t=1796656265;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=ICSn1p7TrX+QTtejrlMktJmgg0Ew1QKvNNhjp3DFh8M=;
-	b=E0YzQDM9nAQQreJc2QrkJH+88wblDmvOVlo4VET0hRyLatUAmJkV2Al4pgWoF9gtCPuWoM
-	AI1Kbe11C4IlV9iyI3UKr54+Kme0CpLIpXEQaf9X1mluMOclWSoo3AUlKhGAwSZpTG/m9Q
-	J97T2cb87ufPEHtbrDc8PqVNgMX/6vA=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=LbAHyg/it7ZVgpsEOgCPMImA+bxV5B3oa7Y+0ImrmE0=;
+	b=zOWHce7kLMLA16pyAPlyBdwEghVOo06SbWUUcz+QLdcSJ4ngBBaNvC6xuwGPu6ysG2tk2z
+	WuYGS4TKFG9MVjM4FKvwRjQ3LxzYs3JtsV/wI/zUBb/ZReWcrKeYKhh2LVWh3NAxCfmzcX
+	lhlgHLHP29dH2P+p4r8clz1bBm+5IFw=
 ARC-Authentication-Results: i=1;
 	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fW7iqDP6;
-	spf=pass (imf11.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZHhdrZqx;
+	spf=pass (imf11.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 44C8C40B21;
-	Mon,  7 Dec 2026 15:11:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2A31F0093B;
-	Mon,  7 Dec 2026 15:11:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3049B62276;
+	Mon,  7 Dec 2026 15:11:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9021F00A10;
+	Mon,  7 Dec 2026 15:11:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656263;
-	bh=ICSn1p7TrX+QTtejrlMktJmgg0Ew1QKvNNhjp3DFh8M=;
-	h=From:To:Cc:Subject:Date;
-	b=fW7iqDP6HuB5CXG5lOccOsg/hMt3hrEoOIqMLQgZO0s5PoLVJfyecz76aOOW8IWR2
-	 2m55IlJ2GVTCvhfLv69qIBVbWsGJLF4Lwn4FfeKzc/SpLiEcMpjJisGE/AER7qdJLy
-	 Cjrbk79VCSZjotx7p3atnKCrB63wHB5Bu1V3NcuDIjuxpgH2t9OjN5Lr3rfyYeTfp1
-	 rFAYq8vvBiWnurK/SggRaJKPyj++3I8aWHZIEUoTDaCZHmLsfZh2Db2vuDMXJK7WPx
-	 giVwB/+YzRyAaT1EhhmGCyjlwgPWNdzPcdUXJhkmmAPcqD4PoRXnra2179d5IiH+jx
-	 NU5JShY80EViQ==
+	s=k20260515; t=1796656264;
+	bh=LbAHyg/it7ZVgpsEOgCPMImA+bxV5B3oa7Y+0ImrmE0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZHhdrZqxzXTlwGJtA10BynwtMH82wM3WdnuZ82G7FtgZK52poe+2hxgiyg+9Xn5Dx
+	 IdhR1a+zzkZWro+rC3ZjRwFKVhEWzpCSinec1H4Co3GD+I7tnJzoC9xdDGNu2bDUrI
+	 wuvkM8lPUWAxR0Us5hfEK+PCMwUdlw5MiVHONwrcJB7WI6wIDAcxoCzCagDVi/puxl
+	 m8CwRU1NjhyjBnKVJomIhPHC81ELdjbJIeALdHuFUCr64AzP9zX4dX/K6kByaVK6iB
+	 7+EnpOREja28IQzn7n+W6l/fgB3zVqiRhdyTJakD380dLAycWYfRAuJY6Xvhw8NRls
+	 Bgsw37a3TwB2g==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
+Cc: Kyuwon Cho <kyuwon.cho@skku.edu>,
 	Aveline Noir <jm5905938@gmail.com>,
-	Honggyu Kim <honggyu.kim@sk.com>,
-	Hyeongtak Ji <hyeongtak.ji@sk.com>,
 	Quanmin Yan <yanquanmin1@huawei.com>,
+	SJ Park <sj@kernel.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	stable@vger.kernel.org
-Subject: [PATCH v4 0/4] mm/damon/paddr: prevent address wrap in action walks
-Date: Mon,  7 Dec 2026 07:10:44 -0800
-Message-ID: <20261207151050.88453-1-sj@kernel.org>
+Subject: [PATCH v4 4/4] mm/damon/paddr: prevent address wrap in stat walks
+Date: Mon,  7 Dec 2026 07:10:48 -0800
+Message-ID: <20261207151050.88453-5-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207151050.88453-1-sj@kernel.org>
+References: <20261207151050.88453-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: wyxshkfz77x4j7mequsn6mbsbgpxydgs
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 8B36140014
 X-Rspam-User:
-X-Rspamd-Queue-Id: 242364000C
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: mh6kx39ajp5kohhk39rff4dxcsow6fgk
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1796656263-601550
-X-HE-Meta: U2FsdGVkX1+b6GiAg01JkPFRqQikNmJR2HqkFSkADno4xCs6gV+4zWI4so50tKfkYEFAycG/2henVqxA6TE/Tt9PmtLOnOUm9gsEVlVSlFdnoh/XLwsqT8YVetJQgH63qc7kZWDIAgQHz2oSSJk13lGLfNkJKpc3+1Wvo8hjwE+w6rsmLkGBHQmx/55Cy4NUIm/L7lv2rx+XK5wrMqTIVbNsKQu26tJ6EE4F3MHsSlTh9YCBw36LKpwKM+EeWnQfb68dz+scwgNfbXXXG7MmliVNwrlrpzuAwiktCholF3eLHU+iy+JJ7CIHbhrKBm2wRs4L+X+G5EaD+wmyjxSaFI74z5sb9cP4Jq83yNFPxUB7L2jBljJBtd81/daZWfZbiK9aOr2Qe1UEDIhbC2wwb5FxypZlwYPYuVtnlLHsb8xMYGi6sNsOKjOF7ps6kyZsvXr0bB5gNoN8oPUN3vsmIBsurWk65XCfJy+4o7F9IBnx5lEZm10UOJHq/1Gxhh5NVGsBuOfSrxjjJQJVaNjMQpJ5s7rbiSiXwZPzk7Ok+zIRyYD+tKuE3OQECGURSbaFWrZmsdrHlPZcQXGrUO1NEMvptujkvgxcPUHOpZuYeBaSz8ydcsQDf5Jltl91/Q70eiXT/mQL3ImFLCbG9YX2pSwAImXvwi5pJTY+xHxkhfwGkBmcpanrouTA713OiebOopHlSAge3dy37BcljjnIf3dq+CCfhB0oP1SIUaZoiso9UbIc5HI8ZBe0ba2HXvUOprX2DrU+DndNJoLBxoU5BAvyIjNfhkRd39Fnejww7hyHQ4HoGnXQpey+NMn8cBSSb8SgqR6fa8dXAPvVamtOhZggZ+P7CEuxS7S5uWLCybyznBbtKBkzfBUN8fjBUjmEkYtPt0LXoA/HtRJ2P1zp1khllAIKtC9F7O14RPHvu8W+n4FgpR8A/nSXl0mSTNWsjBQTfZMbmw6jrFvGYCw
- y3c9Hmk7
- Fmzq4l87oG4Y0tteFL1tgp/NeMiqghZY3p3PtEgS0a5z3Q/Ok0fMCK4rIJUc1njm6Ilu9wRG+0EQ6EoVYAOFaruS1MoH59dp9b8UhXXqA1kzuziD9AvaRr2IHIikDSRMPUIgo9XkIxr2CKcPDiaUGwQfjnq3zqwaIWB93fWeDk+Wy3Qgc4WybAlVhE5FhmrFsY2/Qf+ZfyuqdLoNJPucksgwDIny4XVrTbOosQg6ezBddoc5x8iQqoDL3iLYRWaiq8J2ipFTAVuGdVeFBLaM2NjrXGu3+rmpiHP/6MdzDkkHpilRC5vC9ba0Rr1l0Fn9VauyTySMW/D/DoENqzYYgtE2gqRdlcQW4cd289nYtIiJrbtQYBcgqj9aA6ADfiQqB2Yd+kz1Z6RGLFsSFyTarYzJfsUQRbOTQhmqY1XQE4TGm+dYbxOm2eGDLr9SWRljSjad1c6mEQwaxuZE=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796656265-544635
+X-HE-Meta: U2FsdGVkX19jtsu8zR0KFaciZfCDen4qv+vf8dUzP/RGq4mB+7CjeShpSMm6PDM17psYxDdVNVT1v8cdFkDgeDBx1uYTctPh0WqP4Okr3UUnxUG4nzrCZ37CpkF02URylTLHyC4Jm6H03K4KvR8rM0qU9V+kdflHKRGQ6fDIdSN4U7PG08959roP/505gNXD0P4I231ezuJkSV2o53lTaA7/1SycW0mqGY31EQGzHspXK+GF5Bsu26NNW2jpnUoHiZm+yGCBBx2lUp5+jXIdxHIxk2Zmo8nfStPBpIu/9c4SKq/vOreOCKkY6Bjm5wpwwBYdEQQ18qtdwUSHzHJ3u1n3PnUebqiHdOTMX5JLV1sziSxtZcMBbOg8H/3SVNzmNbxNLpEkIIwUb9IFBL3e+upGWBipffJyeRZh2iWuOK9roX1MsYXso3axKyGKYBNnER6cw/K7BzsTteANiyzwPjN+XEj7WgGHtaMijdB+g2coqKyQ+InlzlalbjwRz8L8MW4cZoCllsmq/RlS8jfVUO6neb+2fvrzF5VJHCnK7b1gEaVzOxe6FkZ7j57sZh6+uJWC3k58t1acbrRYj1oQzUO2Ta9NMhvqteK7ftL9SAZXbRXn+SN5vX1h/ZPY3tMOpGActVDmWbzQlsJjdAJL2yTcv505xebW1h46XMelmMpEqY4pzGVwbZfHDmtK2WdCHacUuexu0mIKvS97f1GLtNED+CKqrkn5QecM6hJSLl3Ovt3FhqThBvnYSuZUEzg/zczwM6aM7Fy4hBnelucdPzy4pzRW2/IhcO2iODdY5ZyAUnDUK8eSoxIN3quLn5TRhqtE535Issv+Rz+MLHtGc4S7CjoubdyYsy7r2B1Eo/UixDkBdEp/MEyjkAfrIuQUEzxokgnJO48Srj8kdrdA9cxif0Tcbcy1t258eUhQTNhHOqoV8ePjNEDg9m8qCIL9H3vC4mdO8cE6vlguy+E
+ 4VsDWDEg
+ BVqbXPnXMePz/0wJ2O3mQ5xsMKDM2gWjKdcQ3mxfBo6/DvFr0kxgEuYARwbvwngSS4ea6+XtB8cxeJeai2kKCXH1DCVbArEZwVpEfJ4+83bxffCEvDJ9zo67IfDpjIHGb3q84P4EsXaQ/8jRHVuInR+E26ch2PlDulAUYjRipX8chpQOV19uogZ3VLzCx2sCuQEclPvli7Ft7v/z2d6SU270OQUuNMAzWqBVG76a3YCXGSEDr/9JJGlpqQDTp1gx65q9HZxmTO6EtogqAxYma74WCraRPYQa2/+sA+C/SYQMIKCkbBZoOh/2pfA0q18+xWI9TVh1/hJeORzD51CIv4CNpZXwXL317zQSa5SJ3wsd5VGpV10POZ5S8UX8cA5yYFL8YBTDz3Nh92aKlQSl8CUUcnt+N2nwQUDs/4naMndzuZrTI0hgDhvUiJJ/p/TnwvTANPA6qq0O8sgvzXfO1duu14HRLTF82Rn6elU1wMr/bDI4Qk5GkMdIkwQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,57 +100,71 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-The four physical-address DAMOS action walks advance a page-aligned cursor
-by PAGE_SIZE or folio_size().  If the physical end of a region is near
-PHYS_ADDR_MAX, either addition can wrap the cursor to zero.
+damon_pa_stat() advances its cursor by PAGE_SIZE or the current folio
+size.  If the physical end of a region is near PHYS_ADDR_MAX, either
+addition can wrap the cursor to zero.
 
 Depending on where the wrap makes the loop restart, and on the folio
 states and sizes in the address range, the walk can repeat multiple times.
 In the worst case, it can be infinite.
 
-As a result, kdamond can affect unexpectedly much memory and consume
-system resources.  Users cannot stop it because the busy kdamond does not
-respond to DAMON sysfs input.  Regions ending near PHYS_ADDR_MAX are rare
-in practice, but the consequence is severe.
+As a result, kdamond can consume CPU and system resources indefinitely
+while accounting filter statistics.  Users cannot stop it because the
+busy kdamond does not respond to DAMON sysfs input.  Regions ending near
+PHYS_ADDR_MAX are rare in practice, but the consequence is severe.
 
-Calculate each converted end once before its loop and saturate every
-PAGE_SIZE or folio-size advance at that end.  Keep the fixes split by the
-commits that introduced the walks so they can be backported independently.
+Calculate the converted end once before the loop and saturate each advance
+at that end.
 
-Changes from v3
-- v3: https://lore.kernel.org/cover.1796405525.git.kyuwon.cho@skku.edu
-- Collect R-b: from SJ.
-- Wordsmith cover letter changelog.
-- Rebase to the latest mm-hotfixes-unstable.
-Changes from v2
-- v2: https://lore.kernel.org/179636379461.1106205.17118044826561378975@skku.edu/
-- Restore the impact description, including the indefinite repeat, using
-  wording suggested by SJ Park.
-- Hoist each end calculation before its loop and fold the separately
-  posted endpoint optimization into the fixes, as suggested by SJ Park.
-- Correct the Fixes tags after SJ Park noted that the pageout tag was too
-  new.  Aveline Noir identified the commit that introduced the pageout
-  walk.
-Changes from v1
-- v1: https://lore.kernel.org/all/179614474316.1073623.13833808548597202010@skku.edu/
-- Split the four wrap sites into one fix per introducing commit, as
-  requested by SJ Park.
-- Use "size < end - addr ? addr + size : end" at each advance, without a
-  helper.
-- Move the unrelated endpoint-conversion optimization to a separate
-  patch.
+Fixes: c0cb9d91bf29 ("mm/damon/paddr: report filter-passed bytes back for DAMOS_STAT action")
+Cc: stable@vger.kernel.org
+Cc: Quanmin Yan <yanquanmin1@huawei.com>
+Cc: Aveline Noir <jm5905938@gmail.com>
+Suggested-by: SJ Park <sj@kernel.org>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Reviewed-by: SJ Park <sj@kernel.org>
+Signed-off-by: SJ Park <sj@kernel.org>
+---
+ mm/damon/paddr.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Kyuwon Cho (4):
-  mm/damon/paddr: prevent address wrap in pageout walks
-  mm/damon/paddr: prevent address wrap in LRU action walks
-  mm/damon/paddr: prevent address wrap in migration walks
-  mm/damon/paddr: prevent address wrap in stat walks
-
- mm/damon/paddr.c | 52 +++++++++++++++++++++++++++++++++---------------
- 1 file changed, 36 insertions(+), 16 deletions(-)
-
-
-base-commit: 9095e74135e9934b8961f50beb4f49f6841ed338
+diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
+index 98edc65be0fe..1ef4ed1d86af 100644
+--- a/mm/damon/paddr.c
++++ b/mm/damon/paddr.c
+@@ -402,23 +402,28 @@ static unsigned long damon_pa_stat(struct damon_region *r,
+ 		unsigned long addr_unit, struct damos *s,
+ 		unsigned long *sz_filter_passed)
+ {
+-	phys_addr_t addr;
++	phys_addr_t addr, end;
++	unsigned long size;
+ 	struct folio *folio = NULL;
+ 
+ 	if (!damos_ops_has_filter(s))
+ 		return 0;
+ 
+ 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
+-	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
++	end = damon_pa_phys_addr(r->ar.end, addr_unit);
++	while (addr < end) {
+ 		folio = damon_get_folio(PHYS_PFN(addr));
+ 		if (damon_pa_invalid_damos_folio(folio, s)) {
+-			addr += PAGE_SIZE;
++			size = PAGE_SIZE;
++			addr = size < end - addr ? addr + size : end;
+ 			continue;
+ 		}
+ 
+ 		if (!damos_pa_filter_out(s, folio))
+ 			*sz_filter_passed += folio_size(folio) / addr_unit;
+-		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
++		addr = PFN_PHYS(folio_pfn(folio));
++		size = folio_size(folio);
++		addr = size < end - addr ? addr + size : end;
+ 		folio_put(folio);
+ 	}
+ 	s->last_applied = folio;
 -- 
 2.47.3
 
