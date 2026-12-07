@@ -1,98 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C4CA606A337
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 16:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83315606A31D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 16:07:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6lFgPu/I
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NsecGSam
 Received: by kanga.kvack.org (Postfix)
-	id 2DDFE6B05D4; Mon,  7 Dec 2026 11:04:14 -0500 (EST)
+	id 7EDB66B05EB; Mon,  7 Dec 2026 11:07:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2922A6B05F4; Mon,  7 Dec 2026 11:04:14 -0500 (EST)
+	id 7777D6B05F1; Mon,  7 Dec 2026 11:07:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1CBE26B05F5; Mon,  7 Dec 2026 11:04:14 -0500 (EST)
+	id 665D66B05F2; Mon,  7 Dec 2026 11:07:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9D0566B05D4
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:04:13 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 27A3D1C41F2
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:04:13 +0000 (UTC)
-X-FDA: 85517658786.01.7BB60CF
-Received: from relay.hostedemail.com (unirelay03 [10.200.18.66])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 2CEDF80017
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:04:11 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	none
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id EB8416B05EB
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:07:13 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 54798C0A3C
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:07:13 +0000 (UTC)
+X-FDA: 85517666346.13.2341247
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 2E05CC001F
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 16:07:11 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=NsecGSam;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf10.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796659451;
-	b=yBCu607eXDkhUWc/L0jcn34BLUA91Tu+3vLcfjvmGyNnHSTWsM7V7rG4xw95hPt8FBOzKg
-	dEUENoS9lM2NJfTNrih7DD8KXO5BhaTJ5xhD9+kxRF0RJxiSO73AcRpEDqpElBBj+3ChUE
-	/YRnMvsN0YPwLXYAOQD3noBG7PevpdA=
+	t=1796659631;
+	b=Z+Pmt7a/Moe6rXWb57JLPR9ciwD8j33g/tRBeaq0BiCnd86pUOiTwVJ05UoNhrRLUUGANB
+	+4jsmQsaAD2kPZ9ZJdpvVwijoz/AoeJ6SY6uun7AzOvelK1FZiKu4J3F2ZehqwbHjwDYZl
+	KOi7WFGvUtB8CFBVTlk6X08HRD01iyY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796659451;
+	s=arc-20220608; t=1796659631;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XzmsfSU7Fx1LRnqu5xAn/zQm9u55eOvUqAjBeVGSR3Y=;
-	b=Tz999OuW2URgWO1BwZK1XJUL9LjYu+fZibVbAclZtBpPgIUs1k1ddhokUjVv6Qwl1wWpuP
-	elaOtZ44qyY1Zkc3kaF9M4jCwehOxhaB8DbCb7lxQmG6wwM/JyN4yrHHevuIHcEXJ6W54I
-	4NokyJsvaoZqxn7TVAsG6ED5AvtmHpA=
+	bh=0T8BJFiRXDloEn/EKETAL9O2kfTXmFN1W+rotcIGKQg=;
+	b=2QQTqymZDNCH6T1Ovk8k8KIlC7TbCtgNpxWTupcucZ5sLpNaegR9UWFqK8Dklohi+amivC
+	u1kPmhk+XbwUC5QjBE0+RmpMVlVEj18WIcX+rh1JVsxJAcBL3MH69tzsxNon4p+gNS/icE
+	JB29q3z9N5+O73U0L5+GjqXcxBa3vr0=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	none
-Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E03BCA09FF;
-	Mon,  7 Dec 2026 16:04:07 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id 66A3B20010;
-	Mon,  7 Dec 2026 16:04:02 +0000 (UTC)
-Date: Mon, 7 Dec 2026 11:04:00 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Nam Cao <namcao@linutronix.de>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
- <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
- <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
- linux-perf-users@vger.kernel.org, David Hildenbrand <david@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- linux-mm@kvack.org, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
- <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>, Justinien Bouron
- <jbouron@amazon.com>
-Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
-Message-ID: <20261207110400.1032794d@gandalf.local.home>
-In-Reply-To: <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-References: <cover.1796634200.git.namcao@linutronix.de>
-	<456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	imf10.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=NsecGSam;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf10.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 421B51476;
+	Mon,  7 Dec 2026 08:07:07 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E1FBB3F632;
+	Mon,  7 Dec 2026 08:07:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796659630; bh=SGBphTOEld+iWC06KSqPmeuqG7XLxYL0mahFKx9xZCo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NsecGSamb0MjbMwl+65IvQw3iU6iwueFtAxVpFXsyVZ8U5n6w25HrHJftGYNndqP0
+	 6wzihRP/zMfmIkyz3U0Nc/CJILppGBxnLPBKp6+2FxK8PpiJN4SmNIXsFIDKtM/zuS
+	 FcL7zPkccLbUk9WqN+tU8rqTrbBqbK3IkiilTuN4=
+Date: Mon, 7 Dec 2026 16:07:04 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Harry Yoo <harry@kernel.org>
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>,
+	Kees Cook <kees@kernel.org>, Chris Down <chris@chrisdown.name>,
+	Koichiro Den <koichiro.den@gmail.com>,
+	Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, sashiko-bot@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mm, slab: guarantee kmalloc alignment for
+ kmem_buckets_alloc()
+Message-ID: <axbZqJ_pP4fHxe11@arm.com>
+References: <20261204-buckets-align-fix-v1-1-1526f39fde03@kernel.org>
+ <axbHZVUUgnBVoCGu@thinkstation>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+WM37eWAl9EzaHaVp9VDxvgLSn6/L1maM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=XzmsfSU7Fx1LRnqu5xAn/zQm9u55eOvUqAjBeVGSR3Y=; b=6lFgPu/I3K7RKlMN5GmkeWIruov10GS7rBVah6ghHfl8IwZHD9kskE1UC+IDrgsWltvdDmUmwU9gQcd+QTBrH33bNI+1suWoOGeD0SgYBtVQmXsA2qJzuS4naWStLaW0F2HWzEeOzUOFrUM+BynYRMhqyTBGgAgTjyLWDdO5UE0=
-X-HE-Meta: U2FsdGVkX19H9w1NfKYGk48S6J4wko5y+RgfJI/FqnokoMwZ3IYMPnj4PMTeXa70hrHoF6jfeddlMnWrsclcqXDoOgOu7cBKxxnco6EwbP2rY0b2XR+CjNxjFNXt6O11VvPpkiB8V1caUs7MHLkrIfIhObyLmXSvzE/7h7D36IjBuJYGW3TH8MlLU6x4TW61mYgk+O1daO8Bs6KF5QCir4DumQVudW48fgMIASzsEO3dBIqg+jFf4bVfMjqQedS3ATdPasSHCB2QqaQ8Vx/crDIBv473/e3XbGkSsFXOhAvFPhHflXr6EjBeVMncBm8t3RfSADxPgWWdC12Visv74SBdhtmPVcKx3huDh3za/t6iSQgI1lvQ8kqCH4Yh3HGTGKeZlAeSKGs=
-X-Rspamd-Queue-Id: 2CEDF80017
-X-Stat-Signature: iyq1mcy6dba8uk7ocmggkodjrrertg6n
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axbHZVUUgnBVoCGu@thinkstation>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-HE-Tag-Orig: 1796659442-374561
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 2E05CC001F
+X-Stat-Signature: chnkhexs419xqcgd3nq7i69w1euywf9r
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796659451-668829
-X-HE-Meta: U2FsdGVkX18gp8yg3tg5rOO5LNX72GsRcWHNX7lYfb08LkQVGDVVHN6TkC5rEA5Aqc1shTPh0qLPWRjy7Vo6z0O61BeNgRjZQhTwr+GJRZeaMKceJCxXxxnd2KnE/B9el5Mkp6BhKvR7B0/9AcavEQ8crYR12SPHgoF0nu/xYt+xsYSsVbFssC7I4da5k3FlkMeTSOYbctqB9CjRJIDqPRy69Qi3U7MoJK7oQzQMKcrzZ2fZkxWPb21Hi/h/xbetbsRKl01wmFow0zqTavNjV8HarFt+PxWfH6siOE+Pmr5kwwaplk9chs+DTFqPWuSQD5INUKTBhsrsxpAnRaSnDu43T19d7+uS3+Q4I3vvv0NMQqKH+u5ihnuxLiZh7U8x0t64kz2x67GKnbZ7Kc1G5YWjpm5otimCgNWi0H8EiPRWcZHjHQjyMb1sRXO0Q/7oWs05ejSli4loI09AHy6a0hqC9dDCV09n0bPRSqRDGf0TBw8T7RVBeMyYh4SBqw09KrxwFs2NnCPFr07dMo92jK7xJHT800pfnnqZ+Ve0E1JS3YCYYX+0to8WRtS8pazVqEWZnO4BiKanHj6wRa1vJs2fEDF2E99NQCGyOwxJvbUKtqSAgZ5rhr+mMLZOFOrm/FdJhok8Z6ZeyPHIQ5XuGREuzKdCgn1yWsAga0Y22TnPyXIsWlCckn6zyfTiKtDlABJXYkYre+0fNYaolZ6yh5SDSLJhE76JlS9mTKraHRVf8Q1pFxHoZbl1aYZgScT26HqWtuKyQ8Iq8NmqQA5i5kyMeoHIKIaNwZ2tzEINoVeIqxrhtkdrhqOkeQ1tXg3ht/L8PZ5St6h90nV7WEWh4vRswM1yrW6rGA3bE3Uo+7zgMVTPnKuhWb8gW/l1rWaAPAQFcnxDRM3R0RLUio/s0sVI95HqZ+mhq9R2S/lY503x7+teDAwx7UIuzzYJSqSgFaJui4Au8spGmdcOoJT
- zcHu/nEJ
- kUTs2tMYffmEzOcVPIv6hAfddUDGNb2VhzAbK+KPILraeEQiHOaU4k/sGw/9KIygxFdLmVbtsfDWVXRxppO5H+PaLPI2L+xOBecvgFd+WeErAR3iexfl1ewfhejka0gLB8JeNbTVGAjKEwyGMWrvr7WbDbA==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796659631-511577
+X-HE-Meta: U2FsdGVkX191UDgIYLS+iVC8vUfhLGC/3F3J+D51vhAb+7Ufwg+AoiPwHh13oKIe5xHD5LC6oYmw8R+zcPCaYnRDn8tDy81T+cBOrzqElMZr9GbLdWsBq9L4yPp+qckWp2Q+fELxRrKvW5JbRZyKUH2qlwtRnDVxg3nBnqnlb75wlWyXUIFmpxfLKiuOMc6jr6qrSOCqYqaF/jbJe3fSV9xThHQ8Xa85FTpJQauvdKYxZHKPAbHf7PIFVviQl4RbZnljDCoUUyP4LwuOrG1pD9ndHil/LqnkagYCQzUpKhejWZHssnyB0L/vblMEJtGB10cmZUv/Q5mcaFHL5tl+vsQAY3f7lv2zrIX+OI3gEK8ZK2fWyIZUejloyQTzjlhNmdzGwlZ0LEOonR16AA5p6cjMXy35rbADkUTxTyJDmTsOLXo9iIbJlPB7ZJrPIpKDO4ysOvYFg2NsjTVlyZBUi5b8lA6zbm9otbZWs+xNWWaQEC6EnBrypXTndeOsn+TAdERWg9+Fr9flznL775OD1uMP73RHRMVbDUw4PQJG7o9qCsgc9J3l5FgbZpgd+Hj/QUL+1Tx/o1WwQAat19XsxQS9StKdp6MX2shVg6bYkwjkqOMCm7Qn72OJG+kwfF4qt7DqssWCg4Yq8fMvul7l0GkwAGIRMDfRSWRRtIJUiVLT7uL52a6aoQkwq84TweLlduNLTII519EqnxaJOAtOOOhNWkfVJOHvkx7noypzP+DvzW9obUhk/P5dcEpUdoMGcvNyTPt53IsnMEyE0apUdWIk1YmjvuPk7qQNKyb5lws3GcZXLAQwobIYfRToGI8NHuucBC9fgBvdqj1lm86tGSoJ3xLW/dDoki3G/7X10/QhnOo6ISbPuXBbttAQlHfc5aYJPRnRaloT+JW+aCAHS3kMk5Pdjv0w3gWyacF4CgTBGR+FvV5NhwBQYL67Bs7bUqPO0lqL3jBIpLsFAEU
+ Tp3IOnEo
+ ikHtKy4eDxnAD9BwYydjXr5ChAgBf/hgxHZ2sQ2s+xAHfuApO1NNjZgAhZdwvbCXx3rz8RpubF8bFKukTtClsmeOxZ2sOWGJ2oNLtdQfKTUw39qVpjrwkenhS8BayrpRUteRRenrYyQoMOEEKIdTqNw4VQkOh61Gdgtr5LdVszqLbOue/kV7CZF7d5fI1JqeaRvGOjPpE8ok021SXd3sLuRPDaAJwccvicXu6HQyqMQUWTrIqnWalptj837M2D2K7G0Drmlx0I1LuM+HBOlLHp1fcjbPZhWZoJam69E//cJrvXEoLdLS486ER1wJT91OiyloaD+CO1qycvUtY5xKBnfEhKt6xlhi6uYJVQuhHxRSL0wVvgozxScGGOry58XC83O5s4SE68XRZ7V+iYX7gpi1uS3End/WWoDEFxCZoJu6kK3RSCRM0UfIh8OvJ0B70MVs8MpMCxRtxtILQ/j1J/2wc9lkChTWQKoDznF0N0GQonLAyJ6XkwQwvgIBh+9pP5mXeSBDysOaVaVa159YId0nkyWuT6x1cyb1ot8s0Z8CQAAACQ2sNIp4MQtB5ws3Gb/GUSwNFTHylT7hTqymshM+DFYbjw/9hjw6LjLjeIKQcSDBlk5pdW1Lcfu03J+mxhO/g
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,25 +98,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon,  7 Dec 2026 11:01:00 +0100
-Nam Cao <namcao@linutronix.de> wrote:
-
-> The page fault trace points are only implemented for x86 and riscv.
-> However, there is some interest in adding this for arm64 as well.
+On Mon, Dec 07, 2026 at 03:34:48PM +0000, Harry Yoo wrote:
+> On Fri, Dec 04, 2026 at 06:17:19PM +0100, Vlastimil Babka (SUSE) wrote:
+> > Sashiko report for my patch suggested that it broke
+> > __assume_kmalloc_alignment for kmem_buckets_alloc_node_track_caller().
+> > However it seems to me that's already the case for kmem_buckets_alloc()
+> > which does have this annotation but indeed the buckets are created with
+> > no special alignment.
 > 
-> Instead of repeating the same code for each architectures, move these trace
-> points into mm_account_fault() and make them available for all
-> architectures.
+> Uh, I thought buckets will naturally have the same size & alignment
+> but overlooked that buckets could have separate alignment e.g.)
+> due to debug metadata or KFENCE doesn't know that it has the same
+> alignment as kmalloc caches.
 > 
-> Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
-> Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.com/
-> Signed-off-by: Nam Cao <namcao@linutronix.de>
-> ---
+> > Since kmem_buckets work like a private kmalloc() array of caches, it
+> > makes sense that they provide the same alignment guarantees, which
+> > actually goes beyond ARCH_KMALLOC_MINALIGN guaranteed by
+> > __assume_kmalloc_alignment.
 
-BTW, there's been sever requests to me about timing the costs of page
-faults. I currently do it with hacks with kprobes and function tracing but
-it would be really useful if we could have a page fault entry and exit
-tracepoint for timing purposes.
+[...]
 
--- Steve
+> I hope we don't need to guarantee kmalloc alignment for buckets in
+> the first place but that's what we have now and this fixes the problem.
+
+Yeah, we do for the DMA bounce checks. Some search shows memdup_user()
+buffers called from i2cdev_ioctl_rdwr() can end up in the DMA API.
+dma_kmalloc_needs_bounce() makes assumptions about the buffers alignment
+based on size. The patch looks fine to me,
+
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 
