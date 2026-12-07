@@ -1,93 +1,152 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4A56606A31D
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 23:36:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0201C606A32D
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 23:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HENf+mpU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Av9LrdMP
 Received: by kanga.kvack.org (Postfix)
-	id C2CFE6B05B3; Mon,  7 Dec 2026 18:36:51 -0500 (EST)
+	id 06FCD6B05B4; Mon,  7 Dec 2026 18:38:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BB5586B05B4; Mon,  7 Dec 2026 18:36:51 -0500 (EST)
+	id F3B816B05B5; Mon,  7 Dec 2026 18:38:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A7E006B05B5; Mon,  7 Dec 2026 18:36:51 -0500 (EST)
+	id DDD616B05B7; Mon,  7 Dec 2026 18:38:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 359536B05B3
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:36:51 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 40D6E12051F
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:36:50 +0000 (UTC)
-X-FDA: 85518799380.17.525DCC5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 9484F1A000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:36:48 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HENf+mpU;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A72B06B05B4
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 18:38:14 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 294D740B78
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:38:14 +0000 (UTC)
+X-FDA: 85518802908.06.DEF7044
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 39E711C000F
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:38:12 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Av9LrdMP;
+	spf=pass (imf21.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796686608;
-	b=LKc4CadOCNU8j5OvOO5qHshI4jLeFEgTsSe0cgs4iQWOx57P8AamZzj2xSbpen4P85YtcU
-	eIQSloIUFIsm4OHs35G3B5ApFzzS1Kb2ilsEjNRKo3QUc0gvs/9uyI3hMTafkmmUhiYdpx
-	ludTkqEcPZw5ER3HI/JfBxWZwu5IJsQ=
+	t=1796686692;
+	b=BzUvI3X9RcdCpuxZgbsS2QuOywMOpSwyJ2G/Q7vzvxZbstmZiAEdvgIZ02GFKuEZUG5av7
+	4X2oMPQ5wGOfimUxLG2z2jMUPuolNplczpMWF9KnRsekqyGXcv2cvSwbwWXgp9BPi1dD7U
+	lwHfQ7UwwPPqAZSj0O+a9AJJKw6uLUQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796686608;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796686692;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RItvus+68zhmMKNnMDiiygTJ4VdB0UeSS8p7qGw71lk=;
-	b=ugkK4Wu8LMbhni/BzppTSflS1Z3N//O8S/HQimgx2UKUwL7NOYP/DLB+tzhiy/oCTgPkZQ
-	XZ9l6GTzWDd5axsh58xWOc+UXZsUE9XN4kQNwnWEaLjDi5VXFysJm9sKvJbnEh/czTff/X
-	6OQqa+oVL0Xefvtnq7VmNbwZPph9gy8=
+	bh=Fd5YcPbuoFAk9OaP4GKo6bNnmKLRjZrDbyLR1TRgAi0=;
+	b=VILFnZrWU+jweI96KWUK2e2ZMKf5ob6A7S6v7+M9ptTUrveoZ6H7orempD8V5BHrwuDAPc
+	L4u9ieOVEL46g+br/cCBPKBCyHnSz58wuAF8N35glxqseEZVg/CkAGIwFkJX8ODdomj+pN
+	WZtECkUSMoxWLdcRLrjcuGvvof1lWcU=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HENf+mpU;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Av9LrdMP;
+	spf=pass (imf21.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D6FF740BF8;
-	Mon,  7 Dec 2026 23:36:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FAF31F00936;
-	Mon,  7 Dec 2026 23:36:47 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B01B8612ED;
+	Mon,  7 Dec 2026 23:38:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55B3C1F00936;
+	Mon,  7 Dec 2026 23:38:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686607;
-	bh=RItvus+68zhmMKNnMDiiygTJ4VdB0UeSS8p7qGw71lk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HENf+mpUsAuDB7INjenQLcGI1bWUWrybDcXaS0TqiTYq7pQsZcWIcWBCd3+mlQRBr
-	 tr2MufWADKStm5jGkbiTG51l2klNpjJCgVVxAKCOlRRSZ7gQpOVgJVL0ICqL4cb9Ea
-	 H2kQm9+5mFZ8eg/p/pT0YPRRQ7AvrK1hQe5u1Y/foC1GTL03BQMMeaf8A/BT7rfF3C
-	 r22ExptI+7OmR/Gh2EY9s60WvHe7FMefC/6WAdyFvgLzl5/vQJ2q5nEDnjSif6GFS8
-	 xrsm5DfUrRLGI2uxXak2vWSmYsZ0pnMkTWR0rmLqWgFCYohEFUiUXQFFCAo7DDOj22
-	 aAGbw8e8iJdsQ==
-Message-ID: <sashiko-outbox-255397@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 12/21] selinux: revalidate inherited files before
- taking exec_update_lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-12-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-12-74de97910ece@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:36:46 +0000
-X-Stat-Signature: 6dpnwn3t51fezdtcz5zemhmns5ho8hjf
+	s=k20260515; t=1796686691;
+	bh=Fd5YcPbuoFAk9OaP4GKo6bNnmKLRjZrDbyLR1TRgAi0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Av9LrdMPkBxl6Elp1OzRr8fr6VQwQCp2zamLGXTLYfms9ei6Tv/vtZjQjGtKbybOp
+	 OZqj3mEVbVnU+cTRpdQzBXi1xmAYhJS4AghVokT5YGzxxq5C+Cz50BQ+PSiSO76QLs
+	 VrxxeWFXUKHI+m7Vu8zkRUKx0x4Zu7F9egnbO9xU0DZRe+ZTK9bN3KpJ6fxnzcceKJ
+	 MhJIxiGtvL+w/tyyoJ6dXg5QgDFGJGB4cOnaI5KxkRfMBbCYEVVJgZxgqmmgqBIxvG
+	 8CoWnEIiPHERwore9QYctsGRmu7lpNlE5i4d7TMkcnZypI7RR7iOKcOvjywCrKdIEu
+	 79z7f8vepnYUw==
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 5A537198004A;
+	Mon,  7 Dec 2026 18:37:52 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 18:38:05 -0500
+X-ME-Sender: <xms:T0MXa_ZDZdK9kBuIeoLIeqihoIQnlVRcG7ZX0fqOJiNLHZSd2fR45w>
+    <xme:T0MXa0_8tvux0hYlHqhIX0oaZCweT6z-dOUMgqojz_4YszfOtzm8zsD_iMBufUnzl
+    MAsrUAitG2pxhq1Nw9w2yuLA3pxAHFQlzmxmvSxsCmN70578xWx6i7R>
+X-ME-Received: <xmr:T0MXa22QJUH7qwq3Iyu0NvmKMSVbAiR08badbS6ZJNdkqiLVrJP1iNzp5qU>
+X-ME-Proxy-Cause: dmFkZTENR5wh5he4GaJoKyluA0BBK89ZSKGBvxt+XdfpwGUMgFvCPCPiCSm9iTcrq6WXkq
+    v5RJaqiU7NHV5ob3V71SeSwgbsoCPXj3rRjTgMuBkGbRpqUDLklW+0fyMvQ1OtmlIV53/F
+    mV3S1fYARkpgyhl+DaM6DY8gqUbxhV3OjVJ5G/N9/T4JoPXnqhcVHd2RtPFc6/f1R0xx8r
+    uPsIZg3xQJp8Q7rm/Q6BNQqu4j9+LBa4rGv+dSbYJsMphe+gdbzkXYXKJ4SEf8HF8WzyRV
+    8gkb/3TndP/8Aw/GkgIc0ahM4BSwaEDHyWdK/U6bjUlEHgmrjSSC4jMHtQquuelR95D4Lt
+    M0TwjoitoJcv0oNkQWEoPPB6Yv2rAxopjDitte7lRjh6jl8uySlxIZDD3/GRmpufifRdCo
+    UdRpWXv5ljmsIwiemDijB3GPLLmlok7YUHAFYmKEajX33BNCrQs0MJb6yZGyIU9Z+IS8mY
+    VMtWC8M5/Qn7HICx3vBqGJzlDLg6PJ72xFCas1WBIcpb2PsRjI7ezV5bwwACEjMkPDISBQ
+    20yEiv+oGRj+J3YCKe7VylBUCT6YLjj1QaGApQ1MvdI86RJaX/in5BIIhxRdQfFp2PCNcP
+    F1pSs69vw4TfNzY2DdRAQ8+ooyCTqpFtTQmdGQP73wnWMbEQbiEQ3T3ohtUA
+X-ME-Proxy: <xmx:T0MXa792PhSo-Ckl37afmQzLNx--94L66mJrJciybG1eaYXcxmXcFQ>
+    <xmx:T0MXa9gLy-tkj0eqz1fx4Fv-9xn9spmtQnGa9C7IMYPwNLNDMoOIAA>
+    <xmx:T0MXa8mI9tyIArz6X0IncISsr58XR6FhrtPzWcF3dHdtmQQTiSn7ZQ>
+    <xmx:T0MXa9N5zMMRMV2cGcupzIN4pYv2K8GnbkhMC4UHKcYiAVPSyfXyMg>
+    <xmx:T0MXa-L-yh5xNEwGCsbZ9e_e40g3lA9LgQ2rQvwIet_lNviUMpULONrb>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 18:37:48 -0500 (EST)
+Date: Mon, 7 Dec 2026 15:37:47 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v2 10/31] mm/khugepaged: don't wait for userfaultfd
+Message-ID: <axdDLEyJ1-xAgukY@shutemov.name>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-10-9aad65727632@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-10-9aad65727632@kernel.org>
 X-Rspam-User:
+X-Rspamd-Queue-Id: 39E711C000F
+X-Rspamd-Server: rspam03
+X-Stat-Signature: at5wc43htjd6f3aybswp81umjqpjpgfq
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9484F1A000C
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796686608-537219
-X-HE-Meta: U2FsdGVkX1+sV5297SBBIBTH447Aet1U+8HwzkUAZSGn49oueZi1lPfNkUEbcu+t7kPc7Cul6jX11kZ2mHRdzK8IPUFHKv0aVqCeyqjeyUXOY/IYsSL6OsEwZDqzFpt/r6eGr6Uvt4LffEM3U+2s+ZgBiSeK1Pnlj9fDeSGZirqG/qIUzPfJ6z4U9bzcPJ4/FFKcy4ta3irGJnXfU8e6GrNsu3ktPOeUWclZKIMR8eBKRswP9IQM0q8MgCgXbjmP1/akG3jlWvzpfVCbb9MxxAZhw/5RPYEP7BMIghsDvEAlREE+uZcDBKeXP6WjVF4Tr+Pd4c+fpN57+2+QgqpT3s6ndSbC1D5yZramVZDbTUst9WFpup9YMc+YnwKTMkxjbNxhyLwW6MbkXbFwNqUGwZMbf6ybAOyOmTkxsZNL+Bv44PJaeMsOA81iLndriM2DXJP2wbPk0QJGpPAFfMFrf+JadkhQlEirlDjMn2ebdlIdnytDPAS2kMaY1LL6vTq3K4yagfyy3HQ9TnipcXpwnJIgUyTJdeTx6mVsLCSqZGUBVIB4evDXGBi3AKwQkpR9D109xMeJ+UGVnte2VySt/W1+1/TGvLtTIKfIyQIkrAtB0InF+KpNfjlfhmCIdQMx5eQI3lT5JM+NXRpu1x1B4TyUJBF/NxNVTdZTxx65bULmtHGtipqM3HAxoB5rjZ9K3AFdigy1NNco/LabpGDX6pfkFSRYoLaVOT3PqMWN75Icv+dl9tThsH8mzcy7a0QBWUgqqEQfo4IkPALPsDY2PHGELB5e8wC4/dYYDSJTrPwg//8IOuQlni1ES+0p35OMInfnEHDPTKZQ0A2Wu4ZwhoWG95VH+T8p0tQIgb5XiV2/erdPu9qs336+/VN9D2JtLlyKYl5dk9kay0trPOFXxAuWkj4Zp8MuIn+QTyy4mD30CUuFaejFXqTNB0b2fi3AWvz+nDu+VvWq7OcLm5W
- l5pyFsuO
- 7+f2LSB075qLOdIbGB7zKm43Kux1SZ9pBDfC0TrMmYAg+QJapXq6CV5hTvZNtH1Shp3NwlVYiQnNqcQAoSa5WN+5VIjcyNpcso66XqieZOgpLuq5vtPo7sgdiLJFxALZKkjmhM/FC2pH5kSzPQlm4o2a3vsnKmP5xExIFFJd+e+m3uEs/TJpp7NomFvPMuDlHnn4hbpwkVclTpvFBjHRa5xPxA2UBHT5B1DuHmOT0/wlH4dEY05OOsPOvsVxSuenkJxEDj1ZGiatAOF1uOfsDtZlBk8Tvqcul68QP252NuokDg5nV1kJuwUZdn3MsMZPqettsrF1RZ/wmB7U3M7/Ji9dnYO3lz+TPAIeAp0jKbCWNg8G8O4hEpwKK5uaoHjuIWhmQc2g6smuht7ezRZarAlhmEPk2+w79u9q124ucb4yZQ0ZjGmzKnYXfItJI073Po3Hk+YSEAsBVSBc+Qvl+0VwKpe5L5ktFHOGcSpH4yQdzSfq6jW1RZQcKJtK/eI/OUe5TbIWVvC7gKIAHQ75pPQ4cNpPzhU/QFyfic+pkD+8Ot1Od+2Kt0UW141+MkEvB9alKUfMZxqwPrGPZ1g2XGw2Bl9YMC419m6LYLjFDXCr8Jus5UJttNk1Z8sMgQKkLLNM5DjmvfCsIpWMMcWrvYNDVhhWylvwaG5x/hje9B1w6X1hjmdHbVhL9VLxIEBW/aon4NeAFoV73iXs8pr0e/VcvJlUS3U/hPiIf52BTvbR8W1pFLJkFdzFLIFNlIMVJut426nMPa2hJs7HXVKljuUpxpzPrMB00gmaEXdZsbW+7apbXwsZat+bgU5oDFFgpMch42f2lrvnzEWcM6qk/8ohtFQJRbBrHaKKcibQx8cdhUHKLiDF834rseJdubBnt0hYa
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796686692-245242
+X-HE-Meta: U2FsdGVkX19ecPXlel0ggWRaP/zZM3fP/Bi+VZnBQOd0aXa79RKqkuMn92dJltS6ymCTbQY7oLVFUOdHuwkpYzB3KO1GTlAebQ3fw69/IVvS3+cB+2Z3iRDknOE/Ybi27g56k9M8wlTlaT7EJz0C9Lt7omCeBkXz9nSlEBmCfetjLMq6wr2ASUIcYW6b14rH9uuj/2OjsDQMsrCU/HugI0D7QW+IzgR7h2uoq20u/DdfBPllcDKRgckNISAv5iYLRY5hZreogyVajbwn8zYC/4ClRrzavKLBihRM3pCqWNaZ6xlOgyfoS8JLLgreMMI2u2fSEQYibX7DUKJSg2paOOYqOTHKI8tk6Z7W81zrgzkyOhuCb2j2fhMb1nWhpkUQ+bOaG7Q3EHcJkntYWWrXOFvuTC6ln44/VvLG4mBxoLtu5Gz7kyINxon5FQH70m5ZCSkZ1/nfhN7xvtzLXHvldkybHVSNMmaiK0vkf9nA73OG4HN2hhzIfbxp1QcGmAuIrIR8m/wjJIi85kM7QaZdENi3dXO+cpMtUkybYf22UwCuiFPYyPq0fSeNiTxoHuh6kBN04VxycP2V3kIfvOWcQ6Awcny6goE8ACO/MTwH3Z5wLbMc6ySe7rTI6vM7+VwK7N2Wo+opFhQYfwyqhmYWCjBGOvfyOg8utNxrjor07TNzqtrMWDb2ejYLLpnQqj86Fp4m5k7gtY7iRstYY2g9aH7RnQ9lrmkYJeCrCUE1MzwFVDRfQ68BeKd0RK1/HrkfvYNdyXr6xlFiedNl0T8llER0DgEdUx8Og0u/84mlpmU3+2TlcGDpgt8HinVr0OAJuBpudGHlRbk6Wy0rujaPytt4Jfu+XW3nFmuz03TmLgL06lNICDlmHBnOxS9mPAW18Jz4ZePzLah92N8GeMuZrlNIPad7E4WKY9b7utZUSvfTczWHk/SbozCceo1p9Vtu1g69/L5WBhsL4BiAviz
+ If48umbV
+ 9cyJJGojasMHtaam9M+2w6ytKPedCrRP8BoqyHPMNYjjy494KTYdpCDYmutjR6q0mcHWSczQkHlPbiz/Opef5BsYdkoFH80xhoRg4XxZEWuqJj84F7G3bZvdZY+GAbGXtIUuAYijx+hEdW12bdPKKo2ggKklEXHMjbzsmd87S82KLoyA5Mxkat1dlIr/hK00dDbG+nTjzp8uPrC4S5A7rJZpe+i15zC9eXTCxlLYKPPhsBIR9W0ADbbgAZlXYPDBZBFI/7TQ4cofK5oBH9rZ3cOsDR24/TyJkJeyk/aa9UM7PSfk71LmWLQE7ZFF9TTtZB1dOfbgkUUoHfD9ji6oNNEbKaubdk/eUp0whK1P4wP/6iZVGPQo7r6Q+9GG+z6VNNaFejmvgtG3ZqtscdN9irXEfC2W8e/HoFoxXPwKnpVGB3Agg4c59W8YF60BK04zNe6ZFEhbIsm94syliY/YF+z6M/VUhUd8o3KE7GRKVUBuc1rNaXKMgHr3zeSWGaG+8I5lSNsBjtGS5/vXGcRc/hRIMtjHnuF/8hzs5FZaSQpKzYZpbFD61pxlyrROme071kkqkwv2h5vFrlMk6mAk6EmkQxi1VwLf/7OqbNLoYhjc8H/1SdHrhVWbES0D0LUHmlQe4kjmeEWwb3aj3M+d2Z0L0jt6lOiIGb2Nh
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,96 +154,33 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selinux: no_tty() runs before flush_signal_handlers() on exec
---
+On Fri, Dec 04, 2026 at 01:50:01PM +0100, David Hildenbrand (Arm) wrote:
+> khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
+> MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse on a VMA
+> registered for both MISSING and WP mode. The fault flags are
+> FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
+> TASK_UNINTERRUPTIBLE.
+> 
+> Consequently, khugepaged or the MADV_COLLAPSE caller can sleep forever,
+> if user space never resolves the fault.
+> 
+> Let's fix it by rejecting anything non-present that is uffd related by
+> checking pte_swp_uffd_any(), just like in collapse_scan_anon().
+> 
+> This has medium urgency, as unprivileged users can make khugepaged sleep
+> forever.
+> 
+> Fixes: 2bad466cc9d9 ("mm/uffd: UFFD_FEATURE_WP_UNPOPULATED")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 0bb3d3afc2ce9f3bf0eaca18ffdbb6f470a99f18
-Author: Christian Brauner <brauner@kernel.org>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-selinux: revalidate inherited files before taking exec_update_lock
-
-This commit moves flush_unauthorized_files() out of
-selinux_bprm_committing_creds() into the new selinux_bprm_revalidate_files()
-hook so inherited files are revalidated before exec_update_lock is taken.
-
-> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index ebad9760038b8..9e12bf079a829 100644
-> --- a/security/selinux/hooks.c
-> +++ b/security/selinux/hooks.c
-> @@ -2531,6 +2531,20 @@ static inline void flush_unauthorized_files(const =
-struct cred *cred,
->  		fput(devnull);
->  }
-> =20
-> +/*
-> + * Close files for which the new task SID is not authorized. Called befo=
-re
-> + * exec_update_lock is taken as closing files may block in the filesyste=
-m.
-> + */
-> +static void selinux_bprm_revalidate_files(const struct linux_binprm *bpr=
-m)
-> +{
-> +	const struct cred_security_struct *new_crsec =3D selinux_cred(bprm->cre=
-d);
-> +
-> +	if (new_crsec->sid =3D=3D new_crsec->osid)
-> +		return;
-> +
-> +	flush_unauthorized_files(bprm->cred, current->files);
-> +}
-> +
->  /*
->   * Prepare a process for imminent new credential changes due to exec
->   */
-> @@ -2544,9 +2558,6 @@ static void selinux_bprm_committing_creds(const str=
-uct linux_binprm *bprm)
->  	if (new_crsec->sid =3D=3D new_crsec->osid)
->  		return;
-> =20
-> -	/* Close files for which the new task SID is not authorized. */
-> -	flush_unauthorized_files(bprm->cred, current->files);
-> -
->  	/* Always clear parent death signal on SID transitions. */
->  	current->pdeath_signal =3D 0;
-
-[Severity: Medium]
-Does moving flush_unauthorized_files() here cause no_tty() to run before
-flush_signal_handlers() and break SIGHUP delivery on controlling-tty
-revocation?
-
-In begin_new_exec(), security_bprm_revalidate_files() runs before
-exec_mmap() and flush_signal_handlers(me, 0).  Previously, no_tty() ran
-from selinux_bprm_committing_creds() after caught signal handlers had
-been reset to SIG_DFL.
-
-When a session leader in the foreground process group has a custom
-SIGHUP handler and transitions to a domain denied tty access and
-PROCESS__SIGINH, no_tty() -> disassociate_ctty(0) -> kill_pgrp() sends
-SIGHUP while the custom handler is still active.
-
-complete_signal() then sees sig_fatal() as false and queues SIGHUP
-without setting SIGNAL_GROUP_EXIT or SIGKILL.
-
-Since flush_signal_handlers() does not promote queued signals,
-selinux_bprm_committed_creds() sees !fatal_signal_pending(current) and
-flushes shared_pending, silently dropping SIGHUP so the new program
-survives instead of terminating.
-
-Additionally, when SIGHUP is already SIG_DFL, no_tty() now sets
-fatal_signal_pending(current) before exec_mmap(), allowing a contended
-down_write_killable(&tsk->signal->exec_update_lock) to fail with -EINTR
-and abort begin_new_exec() before commit_creds().
-
-Since no_tty() does not close files or call filesystem ->flush()
-methods, keeping controlling-tty revocation in
-selinux_bprm_committing_creds() would avoid both regressions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D12
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
 
