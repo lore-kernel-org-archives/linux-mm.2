@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05CEA606A321
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACE35606A6A7
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 11:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbuPeLTN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfyBaHI5
 Received: by kanga.kvack.org (Postfix)
-	id 0B6586B05B9; Mon,  7 Dec 2026 06:40:55 -0500 (EST)
+	id E4A2D6B05BA; Mon,  7 Dec 2026 06:40:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 03F256B05BA; Mon,  7 Dec 2026 06:40:55 -0500 (EST)
+	id DAC9F6B05BB; Mon,  7 Dec 2026 06:40:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EBDC36B05BB; Mon,  7 Dec 2026 06:40:54 -0500 (EST)
+	id CE9286B05BC; Mon,  7 Dec 2026 06:40:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9F9786B05B9
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:40:54 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 37E4B8032C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:54 +0000 (UTC)
-X-FDA: 85516995228.10.6398738
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 9DDAF6B05BA
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 06:40:57 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id C86FC1208F6
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:51 +0000 (UTC)
+X-FDA: 85516995102.17.71FF8B2
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 850318000C
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:52 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lbuPeLTN;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf31.hostedemail.com (Postfix) with ESMTP id 212F320007
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 11:40:49 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WfyBaHI5;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796643652;
-	b=oANx4D7XzljUSFq/K4jvy2DuuQxjQGkF18D5JtPKeBTX7hpCdTcFXTFqYpx4ZziXGGtVoN
-	6eUamcDHcgTO0Ll9UMkWsRzOXF1dQKnyFOV+g+xJKge1IiWxnv5yZfHxtB6EKjU4R7VTKm
-	ztWCJ0tIi6i9U78F+8u7p8CnicLk86k=
+	t=1796643650;
+	b=QKNLryrw0GCS3ovdouxL/I2If9TW3lQoT9aiWTdGyRZcT/kfCOunP4BYAP+w+/4jjugA8y
+	Qo0572ECaN31P/y5jUg/PzrTcq1LQGjk9Ccs7fExGvVWCtPYfslLKkddmDJbqC5hGkoZpW
+	ZC/UCuFQtawttVF2jOjGwy3f+eaWaIE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796643652;
+	s=arc-20220608; t=1796643650;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hilyjlTYsJLKD0ZU8Y+8EcrOAmjlO0P8KK1oBlHRoiA=;
-	b=VaOdc5gIMpWMTaKfh9WUfmdPYglnoAEfYUJWNtCiRdJ6KeySbsFx7BfPzzBrCYuchnyFRL
-	LV22RIFAP48d5lP5Av5LvDDwiIP7bFyYhg5DNXb0iIGnnMJJWaJ5J74DaCew5h6hyZB6ya
-	AOwXA1yjInjtbXfWP4MIqaZM6q8iqpo=
+	bh=ARak9Z1R45pwlgF3GYSlRQEY4uJ4f4k59dHqOQG9DaI=;
+	b=xm8LigGATvyXvAALfRMsVfS351VxaREUwUxLCYjaj65KNLJnmD1Dya28xedVm7h4N/fN49
+	v9jru3cLJGUjpOj553IXYLI3rLNmzZn1BBxVhNWfHHefnlL55q3tDoMrSmGP9bruo6DTwk
+	H98g/SKJRX/YMUOyUjZMsUcbkmgmE9U=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lbuPeLTN;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WfyBaHI5;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CF99F416ED;
-	Mon,  7 Dec 2026 11:40:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4711F00936;
+	by sea.source.kernel.org (Postfix) with ESMTP id 7440643A69;
 	Mon,  7 Dec 2026 11:40:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FE401F00936;
+	Mon,  7 Dec 2026 11:40:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643651;
-	bh=hilyjlTYsJLKD0ZU8Y+8EcrOAmjlO0P8KK1oBlHRoiA=;
+	s=k20260515; t=1796643649;
+	bh=ARak9Z1R45pwlgF3GYSlRQEY4uJ4f4k59dHqOQG9DaI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lbuPeLTNHF5SK0FjQQ1Ox96T4e5dJM91dcRYItNIekv2/f3bRuB3yj6pIbZDG64BJ
-	 OVomlxHiB/h2migPy9fk5r3cilavylxUd1sAsM9Y2JUQojwQ4WQBAG6QOU1lxP/HOV
-	 h7saSn1Te43Im4olTQed6xk6Q6Y49cloz0gOYMquLMyB5fRToDemCJQatjAbiK8bly
-	 w+RRZQ71b9Sk5sqYzUUD0Vo6aP9jk+7f7heXofyRK62PIWfIyK6HnXD4Zv0ORNP1Cj
-	 a+M+Xf4OfOGvt/9zXpnrAj3lmYnQiEUGqaKUmnfAGkqO9PbhmgE3qhNmu99FdB7lGX
-	 7skGg85U1ZSuw==
-Message-ID: <sashiko-outbox-253928@kernel.org>
+	b=WfyBaHI5kOczOabYxKSNbUOfrhlUhgpyu8UZJjLn26NLPLKMk/3JH9vOiL7j2sPRt
+	 Us3RtrBc6NqXgwSYBnIvmzMYI6p6ba5A3FILTKQfEhfBl2jLbspM1DDJ9UE4SyfTal
+	 nuu+v/Wk7lL6LeZXdDJyXm78SOA9KCwQ1dJhggSzaT3N2emTftk/spYRZkG6/WNt5a
+	 IhqVllifpUu6RSgxGIcSLFZNoQyYXYZLTjGDOH1JGjQ7Jj7BL6KTq5nBX0oDAsaqnq
+	 8cGy3aXR7GHr2+qgO45Vy2qwk9qZYOGyVZsaDKElc6I/iW+6Z9NP/lFDH/mNNyQbVv
+	 lIswdXAvVCkMw==
+Message-ID: <sashiko-outbox-253927@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 8/8] sched/numa: Share sampled accesses between the
- threads of a process
+Subject: Re: [PATCH 7/8] sched/fair: Avoid pulling tasks away from memory
+ that cannot follow them
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qiliang Yuan" <qiliang.yuan@linux.dev>, "Peter Zijlstra" <peterz@infradead.org>, "Ingo
  Molnar" <mingo@redhat.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
@@ -74,24 +74,24 @@ Cc: "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goo
  Segall" <bsegall@google.com>, "Valentin Schneider" <vschneid@redhat.com>, "Zi
  Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Kefeng
  Wang" <wangkefeng.wang@huawei.com>, linux-mm@kvack.org
-In-Reply-To: <20261206-feat-numab-series-v1-8-2af21ad24718@linux.dev>
+In-Reply-To: <20261206-feat-numab-series-v1-7-2af21ad24718@linux.dev>
 References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
- <20261206-feat-numab-series-v1-8-2af21ad24718@linux.dev>
+ <20261206-feat-numab-series-v1-7-2af21ad24718@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:40:49 +0000
-X-Rspamd-Server: rspam11
+Date: Mon, 07 Dec 2026 11:40:48 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 212F320007
 X-Rspam-User:
-X-Stat-Signature: 5ix3mm9mi489awy9o1uidycmd87kiza6
+X-Stat-Signature: 3da5pnzypj45w18ebdikbtxtwgckihi7
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 850318000C
-X-HE-Tag: 1796643652-505054
-X-HE-Meta: U2FsdGVkX1+r0aJWGb+HOVkV1NOora3flX0R9/rcZRTQm83U16En1po26p2/pDyzpXIgqdQ4QBbz50hp9bNqPH2wb3KI1EkmHY28v20WK6br4PZnzMyHT5N8VhaxLbfz3AxPkr2ImE9FwAyDHzzxe5pvUkkUiK/bZhO8EzhtMoVljg1zJHGIa0UXYhUhVjfDszDOR4O0ej308CwIpuHMKS/1wnV6eLw1eNXtBubyHhDyWWBFnhXKVO/yW53Tqk0QXFCQWDaTuVu/CG2gDPQYg2rWgEYRhu9ge0Kw1mhcCJexPw102ocnel/bPog30e6bMPJlp+5iThKfa9VR9l/BjQkg1CwEQ8aRqPelAODR56le4r3ZDyvnRTgd9wiOmAIafiY2jo+XZudynS/6Kgk2Dr0vZccQw93eIJKq6uFkDwFtWLNlxBAiQUVNZh3nCjgC5tEcjOvHvegER2DsCxDE12294tRFWVcxZOWwtpM+m5tfTMJuzX2MKtkSZ8f8hQ3Ixc7PM4qac1Xev0jsqfwQf4HBPFM/JdLPNspZoqw0/yYICRSl5xJOjC4szgysrUvKKComYiTHhELfgTtHGHWDU+X59Q4uOKIYyALS4DvuQ4s2zIS6ws9IaqNaWo+d7CkA5z+hO5C9TsFCjIjULReDpu0nocuY5YHI729XRPWOusM12n1FuxhZFtx3+/FQmhHlWrTh7QPxPWzIKRXgP5wXSU1Eei8oyGDyrjJ90XRRfPob5V0chv9NLfo/MK3LrzDEi6YAXtTGmlFvyqS145+hp9AyCPIcvfXIRWnzxy68ndmNu7Nibiripi7VUpDhq3P5eM5N9RVdzELHlc46Glc55c8VceuQ9N+eg+GDlHSD9ipbBwWZvhbSSwE6+iGd6mTJnf5fo8Y5U1Nyiyd9YKxHksZpZYDfaiUGlMCncBRWP6LoRwEBNdumjOjr/H52tDgXaQNmZkOgURvbZfvGsV2
- P0Kis0wY
- uxc9OG29w7qSnCIvjjfyv9W5EseO+CHw2qXEeU9S9aIVgoIlJ71+jbewR/YVlSRyjBLBeNyEaME0t50em4bHlPCeV/ZY4tOUTqGZikrgdUIQAVxkPrjS9bEk/yhiL0/2rA69izrpr1YnV5s2yVslBtOBb6G32Rs3FfQiACr4QYiTrXXXiY/tJIKDQ0I/98gugWnQ6Ii7WSk9ZujIZ0jKZF/R1DWzzIDrdVKIXLNPLQMIBZPsLs1fGk5qE9cT5r3NwjQnYIBWVaiAJB2Sj4xjbQ9WSeZ2+h/Fw5pejqsQk/xQouRTBxjt26eSvzVSeLZ5X8GIAbD6Jj3ah5xwzy5IN6TlhVYRn8gtESHfHobBAAvzxsjF+zrpx2i+gPCrdfcWr3n9nA+rJSHO2NH9Z4/byg2PiVLBLOdnoE8QY05EFbRwsEu5ccsVutMlvKISQkkoUqDiK5P5HAVLOIFFr3ZKQ0YFHKIZUFEoO4Cs7AqNykD83d6379YgUIpsTFJD4DWHozo4XR5aZ8djaMAIbj+DpuYcy8b1mo5UrDS8eznJwb/26t1i0UDLBGxHebAkafLwt1kPLpFMc9Mjn7C8tQ1WNxnq+PmbihdPK3M2/miz+eFa1Wkaq6+47ZXahCpDsNMs+N95xFh3U4S/yTQxdYoYSJnzLo0UH5+AYgTNxtK+W+ntCpUAD75uN+pVQGFCW2JamRrZVT5AzvpIhW1rnnRTBLYjnHsg18RnNlFNFkNHZdpMuD2U8QbXG26i7PdJ9s4JyKt1iSlN0mi8DrIoDY/124QAR5x29nBzybx4F
+X-HE-Tag: 1796643649-388684
+X-HE-Meta: U2FsdGVkX19fbIogCp/+Ly1uirq38dyMqFbFSsOORAsmGzsT5GkrMs04F5hx2LuskIeOequlIAH8G24BP4UYpp4bzwXafPYifcY3YFhJ8sm1mCz84+zxmcFhFKnN6ZenWE/VOK5FDYX7HZhQORspDOuFfDAqrSK+t5Eb3IoPKf1ZOjv4WhmWLakrHfcKXEbodRM/k5Srf9c9emgJeW/k0LAJDU/bzdudz/iKcp4bD+wrP5cMMiSnWx8Nq8zGl6clk1S97xsDek5yYdyLomzEJLxbytMXLtjUslF5r9lf6jO21uPwKh5fCBHezihPvCevuC/w14Lkd8o3hQ8n8VofEk1syxfjCIHKVfK50ynC43rj0paJSw8iJ5S8FIZ0vT8DmAYaaNQQJr2LIts28sdaz2Nv5zdm27mabWUq73pP/7F8tSDDgkDQgMbot6l/tFcAELUGBlnb7GyKWTEkl9kFd40k9fNBgRBny+FTjLmCtODTbf9zwL5dmm8OP9tmusG1Zh5XaYnpPZMF3hidJluzrHEsF0us67ClpdhY8APSNlm3+pJaSSvTV8XIQ+KGHfZolMqjDoNwHUuXiphOKL6rTkI+zGb/2G+t+hWNqEKd35GNRclS8AdwJcYvAWKd4OMOX3/JP6EsvhoS1waxcGlc12yrFYH6aub/edqyJKphxNZBM1LXVIAO6BtUNJwLGqTRemTasfuIqAxUOE1NNfj4cky4AmlQGCTMxAjpzXYyK2lQ/h+7UOXEtSbq2Bg02YrbkTb7+CrLAGpl50oigyOP6Htd6j7/kJjsjNflWfto1g3q8npFzRdw9sUAUJdBlLzvdJlJsjZsoTnS8rypmaACUbKqw15QrZqbxxTsoW1VSJznHmbTFd5c1m4Helfwge04/Rf51caaustsBmP/Y7W4+zrHFxzGMB/+Y9Z4Ez06iZ6AdzT49kK0VHjMD0veCJoWoFUN7h3FACv1Ra+iEuD
+ Twbpki0y
+ QFFMQ8n28ONhk/iKsWX4dGLil9chAf2GocSv09ixGmKUU2DGtaPfRocMnqp4GH9ykS10E9hSZCQKJg2LSI/1iV37nkMP8H81XYLfjBAsL0YySe426bNEi8iGVv/km+3TZBOKMxsL8jQBG3N+aEDJt4jz8vzfHyUIisKlv1S1LMOaUWC8TylApBzZh7F2+jOdq5B9SzzjmUqRJ/JSUaQg1/G5npCYX1uPi+labAHA4i8iwJTUpGT8SegMhg1TN5gSAhyrXjyc4/rSvMeQRXxKqKKrWkBY6/98OIcU+4tvMd+wTiyTKcD0KfP4U0i9BGREPxDj+0rohAIiNun5+XEcbebThryGPcWzMe/1aM0XARE2BHLQTS2VceUIUkbqR2OH20iO5+trY5NFanw7B6w1M2gYLo4xlwrrWbAmYHIjqL6LCLgOBktjOfzmvumLUTgrUD+/r+fSTMLY7f6eMDh93hIvDniIUpgmWusD9u4JoJQptKGQSeBL/tAKZ4gWgwajud2ftj+9trdRdJNeI3y6smwEQu5BNZR9MBA6H8yX1E0zJ2EsiU+w7+OOPpDsVE2hR3vDCwJ8a5EIwBh754KwmqiUNKk12a+BbtHYI20DjQ4DLNOzsrQCrYIVEFj4ydDvVSMG2wNvit9MtagK1hcWukVOlq7EpYbORe2rgEt3AL7kj+UogzSdyjDD6r9ZHZ+m/Ob22WnQ4h0NHXrcMEqRLByG8onlJS72SP5VFOS4f9tWatq+2wgZXKUlJNtRx2FUbE5NpRJURvPFI8iU5CdpiX+R5/eykPmop/F8z
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,322 +103,228 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Medium] sched/numa: first scan samples dropped in
-  task_numa_fold_samples()
-- [Medium] sched/numa: unconditional persistent sample arrays in
-  task_numa_work()
-- [Medium] sched/numa: missing ordering and load-order race in
-  task_numa_fold_samples()
-- [Medium] mm: per-PTE atomic RMW under ptl in numa_sample_pmd_entry()
-- [Low] sched/numa: unmarked concurrent accesses to numa_sample_seq
-- [Low] sched/numa: non-atomic increment of mm->numa_sample_seq in
-  task_numa_work()
-- [Low] sched/numa: 32-bit overflow and zero-max edge case in
-  task_numa_fold_samples()
-- [Low] sched/numa: unprotected read of signal->nr_threads in
-  task_numa_fold_samples()
-- [Low] sched/numa: numa_sample_seq not reset on fork() and execve()
+- [Medium] sched/fair: numa_nearby_cpu_idle() checks src_cpu sd_numa
+  instead of pref
+- [Medium] sched/fair: can_migrate_task() breaks LBF_ALL_PINNED on
+  stuck-memory refusal
+- [Medium] sched/fair: migrate_strands_memory() ignores non-CFS runnable
+  task contention
+- [Medium] sched/fair: numa_nearby_cpu_idle() counts non-preferred or
+  inactive CPUs
+- [Medium] sched/fair: numa_node_nearby() breaks when first CPU of
+  pref_nid is isolated
+- [Medium] sched/fair: stale numa_mem_stuck persists across execve() and
+  CLONE_VM
+- [Medium] sched/fair: O(nr_cpus) remote rq scan per task under busiest
+  rq lock
+- [Low] sched/fair: sched_balance_rq() checks mutated env.dst_cpu
+  instead of this_cpu
+- [Low] sched/fair: unmarked data race on p->numa_mem_stuck in
+  sched_balance_rq()
 --
 
-commit d6370d2628fc9e0af9e87188691513b7d5a55396
+commit 170499575ecf0462ec2e73ab37fdd65554e28380
 Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-sched/numa: Share sampled accesses between the threads of a process
+sched/fair: Avoid pulling tasks away from memory that cannot follow them
 
-This commit moves per-node accessed-bit sample counts into mm_struct and
-has each thread fold an equal share of unseen samples into its own NUMA
-fault statistics, waking sibling threads via a per-mm sequence counter.
+This commit adds migrate_strands_memory() to refuse regular and active
+load balancing that would pull a task with stuck memory out of its
+preferred NUMA neighbourhood unless its CPU is contended and no nearby
+CPU is idle.
 
 > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 515775a8db6ee..4809c06c4de6e 100644
+> index 7fc5845324f4f..515775a8db6ee 100644
 > --- a/kernel/sched/fair.c
 > +++ b/kernel/sched/fair.c
-
-[ ... ]
-
-> @@ -4316,6 +4320,81 @@ static bool vma_is_accessed(struct mm_struct *mm, =
-struct vm_area_struct *vma)
-
-[ ... ]
-
-> +static void task_numa_fold_samples(struct task_struct *p, struct mm_stru=
-ct *mm)
+> @@ -10823,7 +10823,53 @@ static long migrate_degrades_locality(struct tas=
+k_struct *p, struct lb_env *env)
+>  	return src_weight - dst_weight;
+>  }
+> =20
+> +/* Return true if @p could run on an idle CPU in the lowest NUMA domain =
+of @cpu */
+> +static bool numa_nearby_cpu_idle(struct task_struct *p, int cpu)
 > +{
-> +	unsigned long scan =3D READ_ONCE(sysctl_numa_balancing_scan_size);
-> +	atomic_long_t *pages =3D READ_ONCE(mm->numa_sample_pages);
-> +	unsigned long *seen =3D p->numa_sample_seen;
-> +	int nr_threads =3D get_nr_threads(p);
-
-[Severity: Low]
-Can the unlocked read of p->signal->nr_threads in get_nr_threads() race
-with concurrent thread creation or exit?
-
-get_nr_threads() performs a plain load without READ_ONCE(), which
-triggers KCSAN warnings against copy_process() and __exit_signal().  If
-the compiler reloads signal->nr_threads between the division and
-seen[nid] +=3D delta * nr_threads when a new thread is created, seen[nid]
-can overshoot cur and underflow cur - seen[nid] on the next fold.
-
-Reading p->signal->nr_threads with READ_ONCE() avoids both the data
-race and the reload hazard.
-
-> +	unsigned long cur, delta, max;
-> +	int nid;
+> +	struct sched_domain *sd;
+> +	int i;
 > +
-> +	p->numa_sample_seq =3D READ_ONCE(mm->numa_sample_seq);
-> +	if (!pages)
-> +		return;
-
-[Severity: Medium]
-Can loading mm->numa_sample_pages before mm->numa_sample_seq and
-advancing p->numa_sample_seq before the early returns cause a sibling
-thread to miss newly sampled scans?
-
-CPU0 (scanner)                    CPU1 (sibling)
-task_numa_work()                  task_numa_fold_samples()
-                                    pages =3D READ_ONCE(mm->numa_sample_pag=
-es)
-                                      /* sees NULL */
-  mm_numa_sample_pages(mm)
-  numa_sample_range(...)
-  mm->numa_sample_seq =3D 1
-                                    p->numa_sample_seq =3D 1
-                                    if (!pages) return;  <-- skips scan 1
-
-Because p->numa_sample_seq now matches mm->numa_sample_seq,
-task_tick_numa() will not wake CPU1 for scan 1, and an OOM return on
-the kcalloc() for seen has the same effect.
-
-On weakly-ordered architectures, task_numa_work() also updates
-node_pages[nid] with unordered atomics and publishes mm->numa_sample_seq
-with WRITE_ONCE(), while task_numa_fold_samples() reads both without an
-acquire barrier, so a sibling can observe the new sequence number with
-stale pre-scan counts.  Publishing mm->numa_sample_seq with release
-semantics, pairing it with an acquire load before reading
-mm->numa_sample_pages and pages[nid], and updating p->numa_sample_seq
-only after pages and seen are ready closes both races.
-
+> +	sd =3D rcu_dereference_all(per_cpu(sd_numa, cpu));
+> +	if (!sd)
+> +		return false;
 > +
-> +	if (!seen) {
-> +		seen =3D kcalloc(nr_node_ids, sizeof(*seen),
-> +			       GFP_KERNEL | __GFP_NOWARN);
-> +		if (!seen)
-> +			return;
-> +
-> +		/* Start from now, do not claim what was sampled earlier. */
-> +		for (nid =3D 0; nid < nr_node_ids; nid++)
-> +			seen[nid] =3D atomic_long_read(&pages[nid]);
-> +		p->numa_sample_seen =3D seen;
-> +		return;
+> +	for_each_cpu_and(i, sched_domain_span(sd), p->cpus_ptr) {
+> +		if (idle_cpu(i))
+> +			return true;
 > +	}
+> +	return false;
+> +}
 
 [Severity: Medium]
-Does this drop the entire first accessed-bit scan for both the scanning
-thread and all pre-existing sibling threads?
+Should this check cpu_preferred(i) before treating an idle CPU as able to
+take the task?
 
-On scan 1, mm->numa_sample_pages is still NULL during the entry call to
-task_numa_fold_samples(), so p->numa_sample_seen stays NULL until after
-numa_sample_range() has cleared the accessed bits and added the counts
-to mm->numa_sample_pages.  The post-scan call then enters the !seen
-branch, snapshots those post-scan counts into seen[], and returns
-without calling task_numa_fault(); sibling threads woken by the
-sequence bump do the same, delaying NUMA placement and numa_mem_stuck
-detection by at least another scan period.
+Under CONFIG_PREFERRED_CPU, parked non-preferred CPUs remain online in
+sched_domain_span(sd) with idle_cpu(i) true, even though sched_balance_rq()
+and sched_balance_newidle() exclude them via cpu_preferred_mask.
 
-Distinguishing threads whose baseline is zero from newly cloned threads
-that should snapshot mm->numa_sample_pages at creation avoids
-discarding the first scan.
-
-> +
-> +	/*
-> +	 * One scan samples at most its virtual budget. A thread that has not
-> +	 * folded for longer gets no more than that and drops the rest, so a
-> +	 * long sleep cannot swamp its statistics or overflow task_numa_fault().
-> +	 */
-> +	max =3D min_t(unsigned long, INT_MAX, MB_TO_PAGES(scan) * 8);
-> +
-> +	for (nid =3D 0; nid < nr_node_ids; nid++) {
-> +		cur =3D atomic_long_read(&pages[nid]);
-> +		delta =3D (cur - seen[nid]) / nr_threads;
-> +		if (!delta)
-> +			continue;
-> +		if (delta > max) {
-> +			seen[nid] =3D cur;
-> +			delta =3D max;
-> +		} else {
-> +			/* Keep the remainder for the next fold */
-> +			seen[nid] +=3D delta * nr_threads;
-> +		}
-> +
-> +		task_numa_fault(-1 & LAST_CPUPID_MASK, nid, delta, TNF_UNMOVABLE |
-> +				(nid =3D=3D task_node(p) ? TNF_FAULT_LOCAL : 0));
-> +	}
-
-[Severity: Low]
-Can MB_TO_PAGES(scan) * 8 overflow on 32-bit kernels before min_t()
-clamps it to INT_MAX?
-
-sysctl_numa_balancing_scan_size is an unconstrained u32 in debugfs
-(scan_size_mb), so on 32-bit architectures with CONFIG_NUMA_BALANCING
-values >=3D 2^21 wrap in unsigned long.  When scan_size_mb is 0 or wraps
-to 0, max becomes 0 and the loop discards seen[nid] =3D cur and calls
-task_numa_fault() with 0 pages.  Computing the bound in u64 and
-skipping when max is zero avoids both issues.
-
-[ ... ]
-
-> @@ -4394,13 +4475,10 @@ static void task_numa_work(struct callback_head *=
-work)
->  	if (!pages)
->  		return;
-> =20
-> -	node_pages =3D kcalloc(nr_node_ids, sizeof(*node_pages),
-> -			     GFP_KERNEL | __GFP_NOWARN);
-> +	node_pages =3D mm_numa_sample_pages(mm);
-> =20
-> -	if (!mmap_read_trylock(mm)) {
-> -		kfree(node_pages);
-> +	if (!mmap_read_trylock(mm))
->  		return;
-> -	}
+Outgoing hotplug CPUs are similarly cleared in sched_cpu_deactivate()
+before domains are rebuilt.  Any such idle CPU in sd_numa blocks contended
+stuck-memory tasks from spilling over to idle preferred CPUs elsewhere.
 
 [Severity: Medium]
-Should mm_numa_sample_pages() wait until a scan actually encounters
-pinned, hugetlb, or DAX mappings?
+Is it safe for lock hold time to scan every CPU in sd_numa and call
+idle_cpu(i) while holding env->src_rq->__lock with IRQs disabled?
 
-Allocating mm->numa_sample_pages unconditionally here attaches a
-persistent per-node array to every scanned mm even when the process has
-only ordinary migratable memory.  Once mm->numa_sample_pages is
-non-NULL, every thread in that process also allocates a persistent
-p->numa_sample_seen array and runs the per-node fold loop twice per
-scan even though mm->numa_sample_seq never changes.
+migrate_strands_memory() runs per task in detach_tasks() and in the
+unbounded detach_one_task() walk under busiest->__lock.  When all CPUs in
+sd_numa are busy, every stuck task repeats the full O(nr_cpus) loop of
+remote struct rq reads, stalling ticks and wakeups on busiest.
 
-Allocating mm->numa_sample_pages lazily when a sampleable VMA or
-MMF_HAS_PINNED is seen, and skipping task_numa_fold_samples() when
-mm->numa_sample_seq has not changed, avoids this memory and CPU
-overhead for normal workloads.
+Caching the nearby idle check per balance pass (or computing it locklessly
+before taking busiest->__lock) would avoid repeating the scan per task.
 
 [ ... ]
 
-> @@ -4590,17 +4670,11 @@ static void task_numa_work(struct callback_head *=
-work)
->  		reset_ptenuma_scan(p);
->  	mmap_read_unlock(mm);
-> =20
-> -	/* Account the sampled accesses as faults on the nodes of the pages. */
-> -	if (node_pages) {
-> -		for (nid =3D 0; nid < nr_node_ids; nid++) {
-> -			if (!node_pages[nid])
-> -				continue;
-> -			task_numa_fault(-1 & LAST_CPUPID_MASK, nid,
-> -					node_pages[nid], TNF_UNMOVABLE |
-> -					(nid =3D=3D task_node(p) ? TNF_FAULT_LOCAL : 0));
-> -		}
-> -		kfree(node_pages);
-> -	}
-> +	/* Have the other threads of the process fold the new samples in. */
-> +	if (sampled)
-> +		WRITE_ONCE(mm->numa_sample_seq,
-> +			   READ_ONCE(mm->numa_sample_seq) + 1);
-> +	task_numa_fold_samples(p, mm);
-
-[Severity: Low]
-Can concurrent scanners lose an increment on mm->numa_sample_seq?
-
-task_numa_work() only holds mmap_read_trylock(mm) and can be preempted
-past mm->numa_next_scan, allowing a second thread in the same mm to
-scan concurrently and reach this non-atomic read-modify-write at the
-same time.  If a sibling folds after the first write and the second
-write stores the same sequence value, the sibling misses the
-notification for the second scan.  Making mm->numa_sample_seq an
-atomic_t avoids lost increments.
-
-[ ... ]
-
-> @@ -4633,6 +4707,8 @@ void init_numa_balancing(u64 clone_flags, struct ta=
-sk_struct *p)
->  	/* Protect against double add, see task_tick_numa and task_numa_work */
->  	p->numa_work.next		=3D &p->numa_work;
->  	p->numa_faults			=3D NULL;
-> +	p->numa_sample_seen		=3D NULL;
-> +	p->numa_sample_seq		=3D mm ? mm->numa_sample_seq : 0;
-
-[Severity: Low]
-Should p->numa_sample_seq be reset to 0 on non-CLONE_VM fork() and on
-execve()?
-
-init_numa_balancing() runs in sched_fork() before copy_mm(), so p->mm
-still points to the parent's mm when !(clone_flags & CLONE_VM), and
-dup_mm() -> mm_init() then initializes the child's new
-mm->numa_sample_seq to 0.  Similarly, task_numa_free() frees
-p->numa_sample_seen on execve() without resetting p->numa_sample_seq to
-0 for the new mm.
-
-The stale non-zero sequence number either triggers a spurious
-task_numa_work() wakeup or collides with a later scan count if worker
-threads advance the new mm's sequence before the main thread ticks.
-Gating the copy on (clone_flags & CLONE_VM) here and clearing
-p->numa_sample_seq in task_numa_free() keeps the sequence in sync.
-
-[ ... ]
-
-> @@ -4689,7 +4765,8 @@ static void task_tick_numa(struct rq *rq, struct ta=
-sk_struct *curr)
->  			curr->numa_scan_period =3D task_scan_start(curr);
->  		curr->node_stamp +=3D period;
-> =20
-> -		if (!time_before(jiffies, curr->mm->numa_next_scan))
-> +		if (!time_before(jiffies, curr->mm->numa_next_scan) ||
-> +		    curr->numa_sample_seq !=3D READ_ONCE(curr->mm->numa_sample_seq))
->  			task_work_add(curr, work, TWA_RESUME);
-
-[Severity: Low]
-Are these plain accesses to numa_sample_seq safe from KCSAN data races?
-
-Under CONFIG_NO_HZ_FULL, sched_tick_remote() can invoke
-task_tick_numa() from a remote CPU while curr is executing
-task_numa_fold_samples(), racing this plain read of
-curr->numa_sample_seq against the plain write to p->numa_sample_seq.
-init_numa_balancing() also performs a plain read of mm->numa_sample_seq
-concurrently with WRITE_ONCE() updates from sibling threads in
-task_numa_work().
-
-Using WRITE_ONCE() for p->numa_sample_seq in task_numa_fold_samples()
-and READ_ONCE() for curr->numa_sample_seq here and mm->numa_sample_seq
-in init_numa_balancing() silences these data races.
-
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index f4bb2a980072e..12db0d179b299 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-
-[ ... ]
-
-> @@ -998,7 +999,7 @@ static int numa_sample_pmd_entry(pmd_t *pmd, unsigned=
- long addr,
->  		young =3D ptep_test_and_clear_young(vma, addr, pte);
->  		young |=3D mmu_notifier_test_young(walk->mm, addr);
->  		if (young) {
-> -			sw->node_pages[folio_nid(folio)]++;
-> +			atomic_long_inc(&sw->node_pages[folio_nid(folio)]);
->  			sw->nr_young++;
->  		}
->  	}
+> +static bool migrate_strands_memory(struct task_struct *p, struct lb_env =
+*env)
+> +{
+> +	int pref =3D p->numa_preferred_nid;
+> +
+> +	if (!static_branch_likely(&sched_numa_balancing) ||
+> +	    !(env->sd->flags & SD_NUMA) || !p->numa_mem_stuck ||
+> +	    pref =3D=3D NUMA_NO_NODE)
+> +		return false;
 
 [Severity: Medium]
-Will executing an atomic_long_inc() on the shared mm->numa_sample_pages
-array for every young 4 KiB PTE extend ptl hold times and bounce that
-cacheline across sockets?
+Can a stale p->numa_mem_stuck persist across execve() and CLONE_VM?
 
-On 2-8 node systems, mm->numa_sample_pages fits in a single cacheline
-that sibling threads on remote nodes read in task_numa_fold_samples()
-while the scanner performs up to 512 locked atomic RMWs per PMD under
-ptl (and likewise under pmd_trans_huge_lock() and huge_pte_lock()).
-Accumulating counts in a scan-local array or run-length accumulator and
-flushing them with atomic_long_add() after dropping the page-table lock
-avoids per-PTE atomics and mid-scan cacheline contention.
+The stuck-memory fields (numa_mem_stuck, numa_faults_stuck, numa_stuck_avg,
+and numa_total_avg) are only initialized in task_numa_fault() when
+p->numa_faults is NULL.  On execve(), task_numa_free(current, false) keeps
+p->numa_faults allocated, and init_numa_balancing() leaves them copied.
+
+A newly exec'd program (or a CLONE_VM child calling execve()) can therefore
+inherit numa_mem_stuck =3D=3D true from the old address space and be refused
+cross-package load balancing.
+
+[Severity: Low]
+Is this plain read of p->numa_mem_stuck a data race when called on
+busiest->curr from sched_balance_rq()?
+
+CPU0 (load balance)               CPU1 (busiest->curr)
+sched_balance_rq()
+  raw_spin_rq_lock_irqsave(busiest)
+  migrate_strands_memory(curr, ...)
+    !p->numa_mem_stuck            task_numa_work()
+      <-- data race                 update_task_scan_period()
+                                      p->numa_mem_stuck =3D ...;
+
+Holding busiest->__lock does not serialize against current writing
+p->numa_mem_stuck in update_task_scan_period() or task_numa_fault(),
+triggering KCSAN warnings.  Pairing READ_ONCE() here (and in
+task_numa_compare()) with WRITE_ONCE() at the writers would mark the race.
+
+> +
+> +	if (!numa_node_nearby(pref, cpu_to_node(env->src_cpu)) ||
+> +	    numa_node_nearby(pref, cpu_to_node(env->dst_cpu)))
+> +		return false;
+
+[Severity: Medium]
+Does numa_node_nearby() break when the lowest-numbered online CPU of
+pref_nid is isolated?
+
+numa_node_nearby() only checks per_cpu(sd_numa, cpu) for
+cpumask_first(cpumask_of_node(pref_nid)) and returns true when !sd.  If
+that CPU is isolated via isolcpus=3Ddomain or a cpuset with
+sched_load_balance=3D0, detach_destroy_domains() sets its sd_numa to NULL.
+
+Sibling CPUs on pref_nid still participate in NUMA balancing, but
+numa_node_nearby(pref, dst_nid) returns true for every destination node
+and disables migrate_strands_memory() for all tasks preferring pref_nid.
+
+> +
+> +	return env->src_rq->cfs.h_nr_runnable <=3D 1 ||
+> +	       numa_nearby_cpu_idle(p, env->src_cpu);
+> +}
+
+[Severity: Medium]
+Does checking env->src_rq->cfs.h_nr_runnable <=3D 1 miss contention from
+runnable RT, DL, or sched_ext tasks on src_rq?
+
+When a single stuck-memory CFS task shares src_cpu with a CPU-bound RT or
+DL task, cfs.h_nr_runnable is 1 while src_rq->nr_running >=3D 2.  This trea=
+ts
+src_cpu as uncontended and blocks detach_tasks() and need_active_balance()
+from migrating the CFS task even when its preferred NUMA domain is busy.
+
+Checking total runnable tasks across classes (as in wake_affine_idle(),
+accounting for the stopper under LBF_ACTIVE_LB) would detect non-CFS
+contention.
+
+[Severity: Medium]
+Should numa_nearby_cpu_idle() scan the sd_numa domain of pref instead of
+env->src_cpu?
+
+migrate_strands_memory() defines the memory neighbourhood using
+numa_node_nearby(pref, ...), which anchors sd_numa at pref, whereas
+numa_nearby_cpu_idle(p, env->src_cpu) scans per_cpu(sd_numa, env->src_cpu).
+
+On overlapping NUMA topologies (such as a 4-node ring where node 0's
+sd_numa is {0, 1, 3} and node 1's is {0, 1, 2}), a contended task with
+pref =3D 0 on node 1 sees an idle dst_cpu on node 2 inside node 1's sd_numa
+and refuses spillover, while missing an idle CPU on node 3.
+
+[ ... ]
+
+> @@ -11298,6 +11344,9 @@ int can_migrate_task(struct task_struct *p, struc=
+t lb_env *env)
+>  	 * 3) task is cache cold, or
+>  	 * 4) too many balance attempts have failed.
+>  	 */
+> +	if (migrate_strands_memory(p, env))
+> +		return 0;
+> +
+>  	if (env->flags & LBF_ACTIVE_LB)
+>  		return !migrate_llc_task_wrong_dst(p, env);
+
+[Severity: Medium]
+Does returning 0 here after clearing LBF_ALL_PINNED break the retry loop
+and let sd->nr_balance_failed grow unboundedly?
+
+can_migrate_task() clears LBF_ALL_PINNED above this check, and unlike
+LBF_LLC_PINNED, migrate_strands_memory() sets no flag to suppress
+sd->nr_balance_failed++.  When every candidate task on busiest is refused
+here, sched_balance_rq() skips the LBF_ALL_PINNED retry loop.
+
+As a result, it fails to try other busy CPUs in the same group, lets
+sd->nr_balance_failed grow without resetting on out_one_pinned, and
+disables cache-hot and locality dampening for unrelated non-stuck tasks on
+that SD_NUMA domain while repeatedly waking active balance checks.
+
+[ ... ]
+
+> @@ -14033,6 +14082,10 @@ static int sched_balance_rq(int this_cpu, struct=
+ rq *this_rq,
+>  		if (!cpumask_test_cpu(this_cpu, busiest->curr->cpus_ptr))
+>  			goto out_one_pinned;
+> =20
+> +		/* Nor if can_migrate_task() would refuse to strand its memory */
+> +		if (migrate_strands_memory(busiest->curr, &env))
+> +			goto out_one_pinned;
+> +
+>  		/* Record that we found at least one task that could run on this_cpu */
+>  		env.flags &=3D ~LBF_ALL_PINNED;
+
+[Severity: Low]
+Can env.dst_cpu differ from this_cpu here after an LBF_DST_PINNED retry?
+
+The LBF_DST_PINNED path in sched_balance_rq() overwrites env.dst_cpu with
+env.new_dst_cpu without restoring it, whereas active balance always targets
+this_cpu.  When the two CPUs disagree on numa_node_nearby(pref, ...), this
+either suppresses a valid active balance or wastes a stopper wakeup.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-feat-numab=
--series-v1-0-2af21ad24718@linux.dev?part=3D8
+-series-v1-0-2af21ad24718@linux.dev?part=3D7
 
