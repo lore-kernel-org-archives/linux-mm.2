@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51989606A31F
-	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 05:17:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DDED606A322
+	for <linux-mm@archiver.kernel.org>; Mon,  7 Dec 2026 05:17:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJcPesGG
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cmjZhRTl
 Received: by kanga.kvack.org (Postfix)
-	id 460DB6B05B5; Mon,  7 Dec 2026 00:17:50 -0500 (EST)
+	id 28C1E6B05B8; Mon,  7 Dec 2026 00:17:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 438646B05B7; Mon,  7 Dec 2026 00:17:50 -0500 (EST)
+	id 264556B05B9; Mon,  7 Dec 2026 00:17:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 34E176B05B8; Mon,  7 Dec 2026 00:17:50 -0500 (EST)
+	id 153146B05BA; Mon,  7 Dec 2026 00:17:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 0C87E6B05B5
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 00:17:50 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id CF7FEA08BD
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:17:48 +0000 (UTC)
-X-FDA: 85516029816.21.26DC10F
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 902206B05B8
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 00:17:57 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2599D1A0812
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:17:57 +0000 (UTC)
+X-FDA: 85516030194.12.D571E72
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 4507A1C0003
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:17:47 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=gJcPesGG;
-	spf=pass (imf21.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf20.hostedemail.com (Postfix) with ESMTP id 9A6061C0007
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 05:17:55 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=cmjZhRTl;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796620667;
-	b=WYmaPnUpWKAeKGneg93fh1d5LtSTEgM/F3OBo89BENFtt1FGaqN2j3uFLfFRhwESnhheo9
-	6puYvpPfLXB4zRlUGFu7qxn587RuKiC31uVtq+0g71EgrwFHkZ81mfPPE0oiU6GPlx6zam
-	CxjsbUca5qi/IbJg+hZKdg3omP1blRE=
+	t=1796620675;
+	b=RyrUAbFCgT+dQ2/GaQ6RUrP8R/bRvVU02pbpDNJi0L1loN4s3WsusxTJ98xXO5tDiG/lIo
+	XF4bQt83AQ0USA4lVrajErYPkE0IoCglvvXn5Aoq1LHyqQsePg1NEwzpYn0GKRzUKjgyio
+	xGRpZTQt9PHUORCwDTaqtFJYDyJ9nwo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796620667;
+	s=arc-20220608; t=1796620675;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DbHdGY2IBZbnH0WPsUE+U8DhVtrabKiWtwZ6LBe/u+8=;
-	b=RBWVN3hjN3z7PdHYCJjh5ZAt6r54QdRxuqmbIfvV1EoOSCMgpJIFvLYydiE14N3js3+6tp
-	g3hOAwRAaf6EYxSmxrmYMRybdXPhy3KtFkTcmx3G6HeuLMcVHMCyeq+mGiXor+XZKs2isL
-	RwupsuACZxDo2QvkwHqokLR6xZ2Q0fY=
+	bh=prU4QalC8do4bY8RJm97ARMzRCb+M2fOYVywC7jnAx4=;
+	b=mldNzDAiHFgS1AhoEFlwN7Y99HX1gTgtG3WYg6nA3YVpAcjtAZ6TMe2cARcU156eJ40luR
+	aNZF8jw/DBdJN1jsWxNWbDTWJCiVGOKBvzCi/80rz62bHwAKLGbGL3tdjr9Dmq1VkE9oK0
+	RxJpOniezAO1qwxLe9O/Ay7pPsAtlfI=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=gJcPesGG;
-	spf=pass (imf21.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf20.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=cmjZhRTl;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A4A5960E21;
-	Mon,  7 Dec 2026 05:17:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA431F00936;
-	Mon,  7 Dec 2026 05:17:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C9F4561C5C;
+	Mon,  7 Dec 2026 05:17:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F9B1F00A14;
+	Mon,  7 Dec 2026 05:17:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620666;
-	bh=DbHdGY2IBZbnH0WPsUE+U8DhVtrabKiWtwZ6LBe/u+8=;
+	s=k20260515; t=1796620674;
+	bh=prU4QalC8do4bY8RJm97ARMzRCb+M2fOYVywC7jnAx4=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gJcPesGGVNlBtsu/jiVIJ9h1DbAJS27SPSw/xQtGy2Y1jmH3HgBCAxSXdWGIHhwKE
-	 Ah24yKeVY12R1UoPd7Z/1GbBZGGufDRVMRbQDeyeV7+cZlaQD0YoNzaxtP4k95AeDb
-	 u2igoB1nHdm3Bp9almg3yNgq/utRAFfvPDgkBP2IGPfIaCjS70jQ79xanWg+kkTWlN
-	 aU53TeRL8UMTbyGCeaYMZcMl1NpWxLHMRtkTpATos9Zda65tAM0ZhsJJTezz2hZ7sJ
-	 GHZbyBCyzo5T7hmiZjO9doTsD4e7NgiSJRn3LnwSMKpp3HexnzAc6D2jrqN8SW2vvV
-	 ITQU/EMJYz4JA==
-Content-Type: multipart/mixed; boundary="===============1078793865402974142=="
+	b=cmjZhRTl8AwlY4z1kglWmn8AfvvwCiRewxocsPhoG/MmK/RoRxrCMos46Bbg2oR/D
+	 paDrBuSN4Kna+IvGxWH/BiXOnskuz1U2cXAf8ywmlCU0/3gxYTTDpltio/TmM9UD38
+	 OiwJGjv0luZxPkj1XoWPhPlWQLUhTpn99AZHwb7sEFdbsNkpWgi7HRYOa4BRNlaAc6
+	 nkvt+WFc5XRKmxelXs6Dzt46HW6lzsjo0NYbFF6/oD1o7cmzuN1oBuAWDsE1g6Fxmk
+	 tL47/dXpcU4imvCaQYCA4Yg28IIts8oPYLclEzZUFcl66ZupyWL5ZotaWgQ1CMkNAu
+	 t7NWdMtEp5nnA==
+Content-Type: multipart/mixed; boundary="===============3765839995230791532=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <deccdfe7fb23e403e7300eedf562c01e3f8600781bf4caf51ea9ab18e0b43f7b@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-26-jarkko@kernel.org>
-References: <20261207044042.3902629-26-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 25/29] security: Mediate run creation and entry
+Message-Id: <3cf2886caf7fb3e956d6c4e1f9561de52a43279f386f61111e0c7c20df1037bb@mail.kernel.org>
+In-Reply-To: <20261207044042.3902629-13-jarkko@kernel.org>
+References: <20261207044042.3902629-13-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v11 12/29] landlock: Use the common namespace use hook
 From: bot+bpf-ci@kernel.org
 To: jarkko@kernel.org,fsdevel@vger.kernel.org
 Cc: jarkko@kernel.org, bpf@vger.kernel.org,
@@ -101,19 +101,19 @@ Cc: jarkko@kernel.org, bpf@vger.kernel.org,
 	ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
 	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev,
 	mason@kernel.org, ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:17:39 +0000 (UTC)
-X-Stat-Signature: o4bnhsfs151xo144bp34cw1y7cdzzgyb
+Date: Mon,  7 Dec 2026 05:17:48 +0000 (UTC)
+X-Rspamd-Server: rspam02
 X-Rspam-User:
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4507A1C0003
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796620667-847105
-X-HE-Meta: U2FsdGVkX1+XQek81sUd+H1Z5zks8tzAKnD2PxVXD8Wc/2C0fsN0zpIjs8b2V9krQsAnM/J8zQjJ1k3NeJFbN1JTzxTZYPKRCkhahO2N8h/k6/lbInGBHMOJbgxZawTjl7dstBqZBNYgSyR4D0+Rcu5QSz8xhb8X7bvb58O2bodcStAfywD2Fz8D6YetR9EPGO4IoBF4abGfVfsrKig7hDg67EdIQgjFxLfRpws7spUZnRI4F//rtHcJgFTjwYAlI1cB7zRS85l4EzU5hkb4TwAw4Rn7WyL0i+VM/KSYiEQUOk6xOzAN71b0DwYuct4YgBq+84F976y6Na3SAnbtLVRAnq+A3ulvi4wbqUiubuYE+Sv1U2DgLssrQ+hfszpkj8arLiO2c/cskAFDFwTd5jjP6XJsEduZxg2FPw8QYZb6O51W4y4g/2MUenU/lNvGcDyeBZQ2/n0Y+q9m4PG9ANAw88tfhUlaXVwOopwjtRYYQHHd6Y76cxXRE2HpFZu0tcnJ2v/QfBCcBOzevZXNDQNGcWeNR1sGzBIZJAoOVimSYpJIMJLRR1ftgis7uaM3HVj3TQj659SEgJgA3J1c9HioHVRZN30gSGCI7X2H5eFLu02Oekc2bDKnq0ScX/x4VLvOml7Njb1nntHa8kIcTJi8eWFwHmENvuQbV3iokB/ZwRJI7wrsx63wgZZzTawG56H3aufV6TKTDdBZmv2FVrF8IfopyMAVmCeQ+uDK9WliDwbqj6Q7ORldALJg0vDVc00VK87KE0QFfXMQ0GCl5QW+GCLikNlVZECnugL2f/P/IFiEP3WKrBsISOG5dEwgOSHiKCB02L0XjTiUaQwCpKafT/MAq/QfO6gQLXxh1aXRMbf2ulFePnpbZjsDXgU4ewLhxWAYWB8Tj5+e+EEIXGz8gJMGWRuV86+JtCSyRSBdlrKElD81fekQh7SgNT9p1ZAVzSM2PhuMzh3gkwE
- oaFek4LN
- dxOoDQpmiyD2ES3utgzq/XaVD8aTHNSU0IdM7aabFciaBl0gLJMTOTRrOcEoV1KnMWL+HxEUph2c6SeOD+sInLtLvMpLA0Yyoj7+GTAtKEbtKl0D6m13+lV4h/7JLHz1x+YYHFR4Lu+ql77VEforKhLa46vUwP9lybLUZeeJdNlW2nGt78B+WTX/Wx86EL6JIcH0XuI9jc4uhbRwm6XzL/5mkNOwRF/tgv4DqrPwz3vWNRdUBMBfuyBaq0HNcK8VWt8QVIkcPtRNge8uVvsVAhiC8pP9PGP9Wwl1zmuQlYgRFDAoQVt8qTM7a2i8aaZW/3nzCP/QOmUK/RJLBcjCglNtzZPLGjp9g7lhs3ml8XanWtB3yYNbHOLAKzLthMa6/VM6R1i4E1+7kKD40RKDye+VOhgHE6o3mGd5f6QFRKPuXdYVUTL5Qg7KfY9CGUETqCzgz8DeOh3pL96R4A1DjOBv7ovrvE+fa/6rS241sHkOiU98PQCx0f+hhR0+1s4la5YsqyHJ3alRZXVaXrLXNT8wZ4lAWVdOfjsNUmTDg3SG52vx1eoQCz2gq2ZaDseXSlDxNIuOhVwpU4vCd1GgLbCTi+oce0s05cJ4gkAimJzeMhr7BhKA9k6DE6mIZLRxhaoQxNUFUKujQ5zCftkG0+zvPp17aVP/9Xvjl3nNBUoosXyKQFz42m396RQ==
+X-Stat-Signature: 4b7payxrbpbw1r5d6u7uxmyecpdti8ay
+X-Rspamd-Queue-Id: 9A6061C0007
+X-HE-Tag: 1796620675-446028
+X-HE-Meta: U2FsdGVkX19vR9Pw81g2kWcaWcJaf1QQL6rE2ny8h64pilJIFlTP2x+o7mMaQP6eYZ4rbNsrQauFbvn0yYw1msdQyDKYWcE9OxhAzuOBnXwMjqToB6LeTfPJAp1X3JrFsSvJTPuBG+2IR/bRHYRUV3i+g/JO9Tbj+N3J7s5ruOVUYX1WpC7LH3mDYNewdcx9sMeNSl4MiWeHqgKSh0PS2h5lsGITKLTa9Tut+ITo7Yo8jUudxkewMLxGssRRH4EnmwIhNaTOhzkAs7+a7C6btlZsC1+nojKHqXYTvdNBaGlzdGVklfXX0XAglv3lvUIp3jP/3pq9vI5tSoGsA0KTdJ3SQmdt06HhzdCXlMFQSPUSGIURFZqLUlfIEQrpiQYHRCHsFBKXD1RXzHI1W1htROEEIS7p7Aeer7ESZ1Z6IXxvhkZKryMqXGgBkPNNJj04rXyL2RBN0WA18CNTP2H4+oKKEftDMSHNH92bP865xTIPQKe+5K5ok1WBVpj1ziFnucKrKmSJJHFU2Hcu3NSl19DGUSomtp052wTVIkVAUxyjXpIWqFecy/VwEk+PhiWLqWW/QbK5LqwdMVt332IAXZD6Q10bC+A9TlQIeqR4Q9SkJi0a3MC4/lfnzIIBQld3q9rCxWd7l/E6M2WUvwqhvCJ1+SgnkWVYrps8IGM50RP7YkvRul3KPXFyoltHVenY1w28+w+rQ2yR1NozBEflRcwH/FlLfV7FqM7HHBlksA/4o5vHVz2xL+TCvXOP0HHEWAu0UzEnelkEKXNeXuDjY6nDoxUVQHuc82Tr9qMjAk//SKqVn7mneOztFQLylbP3J5fokZx/vmyshnTABA1sY3dGq7xMjXPL+qX62jzcPAG4yw/0i5/kYJgIBEd1LPsK+WUnRsVZtGX83/BpRzKVxlxip0Ej3jpoOT6bwoInb+LBya6n0G190qhZdmaH1sHAeZ2NqxfK8kB60gzqPXU
+ wtC2PVBB
+ /7gHF3v24KmjVLpZSKGlYkPxa7TmgEHdEx5S0/sO2G9rggLPRz3VCYg/yh9rba0uPfgoI+BhixGxd33zJwyiq4YP12IRex3nWuvP/61ioERTYhGZ1+2lxsAZfDej8B9UsMX3nXdP2jhdULvA/eGapR7uHCdShLnypyNTO3D30mH5gRBnDCpmTJd169wl9AouDQ6t980Mwb5xKMzPvanzs54sxHVt+HnXZ+uUFUP6fSmUxDPUfwnAlVbWL3npCqOsnTgTLT0kiV7b7WQu2O/q/mX9X4WpdU0Fru+ou+alpGEYfHc+Ji5SIKU2aTBABoWqw4fd9nobJg89Fex4BykC7dYWlGbIuzgy8xJahfZfoDBuHqDzcnVN/9/dwfPd2CjJZUPqImdVg0w6U7/PBNP0DyMwbx2YAvBAjANr3KJcouNk6fw1wu2LD7DV8uIAes78/0NJ5yBfoG3hUmffweZiuuWARm4VpzdkSe1/uqSY9dbN1sYV02YvfpywEi8blkvhoTHnvzVdvFlDjpEM+jKMyDcNW2lmE9TgJqZrY3p9vC65Wc1St5QoTJEq2aRZirkqtky2dRAJh4bJ902mcKTcF42XxYp19RwyGP7f7F2i0S41egQRJTSsow/KMBo1QKbg6G9DeH9k8W16LRAcT1wZY80n309PPeM3H21ntBemYtvb3TsnKAFuSEIcDZQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,60 +122,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1078793865402974142==
+--===============3765839995230791532==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> security: Mediate run creation and entry
+> landlock: Use the common namespace use hook
 
-TL;DR: Nit only: the runfd_put()/runfd_free() split and err_put rename in
-kernel/runfd.c may be unnecessary for the new LSM hooks; consider a separate
-patch or explain it in the changelog.
+TL;DR: Nit only: a selftest comment in ns_test.c still refers to the removed
+hook_namespace_install(); it may need updating to hook_namespace_use().
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-> @@ -98,11 +98,8 @@ struct run {
->  	enum runfd_state	state;
->  };
->  
-> -static void runfd_put(struct run *c)
-> +static void runfd_free(struct run *c)
->  {
-> -	if (!c || !refcount_dec_and_test(&c->usage))
-> -		return;
-> -
->  	if (c->ns)
->  		put_nsproxy(c->ns);
->  	if (c->init_pid)
-> @@ -114,6 +111,14 @@ static void runfd_put(struct run *c)
->  	kfree(c);
+> diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
+> --- a/tools/testing/selftests/landlock/ns_test.c
+> +++ b/tools/testing/selftests/landlock/ns_test.c
+> @@ -768,10 +768,9 @@ TEST_F(ns_create, clone3)
 >  }
 >  
-> +static void runfd_put(struct run *c)
-> +{
-> +	if (!c || !refcount_dec_and_test(&c->usage))
-> +		return;
-> +
-> +	runfd_free(c);
-> +}
+>  /*
+> - * setns exercises the namespace install path: validate_ns() ->
+> - * security_namespace_install() -> hook_namespace_install().  This is a
+> - * different LSM hook than creation, so it must be tested separately for each
+> - * type.
+> + * setns exercises the common namespace use hook via
+> + * security_namespace_install().  This is a different LSM hook than creation,
+> + * so it must be tested separately for each type.
 
 [ ... ]
 
-> -err_put:
-> -	runfd_put(c);
-> +err_free:
-> +	runfd_free(c);
->  	return ERR_PTR(ret);
->  }
+This isn't a bug, but the comment above TEST_F(setns_cross_process, setns)
+in the same file still refers to the removed function:
 
-this isn't a bug, but is the runfd_put()/runfd_free() split and the
-err_put -> err_free rename needed for the new hook?
+ * hook_namespace_install() in security/landlock/ns.c), so per-type variants
+ * would not exercise different code paths.
 
-The old err_put path appears to handle a security_runfd_alloc() failure the
-same way.  Could the refactor go in its own patch, or could the changelog
-say why it is here?
+Should this now say hook_namespace_use() (or check_ns_type())?
 
 
 ---
@@ -183,5 +163,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============1078793865402974142==--
+--===============3765839995230791532==--
 
