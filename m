@@ -1,102 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D949B606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4F8A606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2oXqiM7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NksND1cb
 Received: by kanga.kvack.org (Postfix)
-	id 622F26B05B0; Tue,  8 Dec 2026 16:22:51 -0500 (EST)
+	id B11236B05B1; Tue,  8 Dec 2026 16:28:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5FAA06B05B2; Tue,  8 Dec 2026 16:22:51 -0500 (EST)
+	id AE9056B05B3; Tue,  8 Dec 2026 16:28:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 510D66B05B3; Tue,  8 Dec 2026 16:22:51 -0500 (EST)
+	id 9FEE26B05B5; Tue,  8 Dec 2026 16:28:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1614B6B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:22:50 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5A269140231
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:22:50 +0000 (UTC)
-X-FDA: 85522090500.23.FD832EC
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 742D26B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:28:17 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 814B3A021B
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:28:15 +0000 (UTC)
+X-FDA: 85522104150.14.E9514DC
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 8BFA04000A
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:22:48 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D2oXqiM7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of song@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=song@kernel.org
+	by imf19.hostedemail.com (Postfix) with ESMTP id 6BF531A001B
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:28:13 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NksND1cb;
+	spf=pass (imf19.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796764968;
-	b=wN8tLfG1EZo3PPwnBF7UEKnYK5CE2x/ZC33+Q8c6NVS+fUNqzM/QII7mvLQMHKhrUNszih
-	w7Jtv/dI7Y11x4NhhOWQwzeUsootSirlZiCgoxM8ee2n0OZuttOxE+pwqMEbs5fJ0VJx8+
-	D7FnFXSNBv+ElZHnOYKyD7igjIff5Gk=
+	t=1796765293;
+	b=g2aEvY4Nm8jdhGuAcPzquUBlOsMotUMHF/ZdFx3qDaXcD7ViRYWmZcMAy4ZGzlSiq9XaLJ
+	NwRk8UYX4eoBoVOEokIrtvu246bFNOJNhqMiio67Kg+EbUJJHag0iRLjJhMDXkNGM+Jt+1
+	oeP6DeuPFnra/fP/I+x0uiBfmmTquUE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796764968;
+	s=arc-20220608; t=1796765293;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1rqIpYozsAV7EOnvP68WNilHXw0EvhyJ0C+u56kJqiI=;
-	b=ukcFbjfThR1FF2hKXkyUu3ucS5EKeMtZOhaGx5owI9Akzb2oncBZcthCFS9FXLmXPCbBOW
-	/xXonzZ53E04okf75/3U/4/uOpsEzlSZqcM/b7DvOrEcaTVouxyiFH7UdeUgaccwxPi8lY
-	aONDh82w2gySYjX7IQ9NBU0Wmcn5nb8=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=7rslHSPU8HRSR1W3Ac+vKRcqvpCELSztC5v5YqtaSEg=;
+	b=0H6GX+jmdnRh0kDh0vI80J/mrxOsYgB3YwBkoWPn0HVlTuPcGO+BvpC1i9UjE1G7rlJFDU
+	YiakKojt2O8eVHHBc19YboJWLibITarZPYFe54AOXtjzXHGIVY6rX4k3Dg0R0reDzhz+/s
+	W6N6S6LVo0b3VZivvjt93N5701CurrQ=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D2oXqiM7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of song@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=song@kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NksND1cb;
+	spf=pass (imf19.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0EB2F4020A;
-	Tue,  8 Dec 2026 21:22:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2441F00A04;
-	Tue,  8 Dec 2026 21:22:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B158640178;
+	Tue,  8 Dec 2026 21:28:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20FBA1F0092B;
+	Tue,  8 Dec 2026 21:28:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764966;
-	bh=1rqIpYozsAV7EOnvP68WNilHXw0EvhyJ0C+u56kJqiI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D2oXqiM7MIdxIZUTjKPG8jyNXKBBNISKlWfXyPyaBMkPuJPc6Tu7RxVejBRhPFycv
-	 4BqWLIiHxc6VIxICkx5Qser54dttCE2UvSqPOJp6twrhBhn3kO8Kliqt2ag6+FqrVK
-	 oBGUjYWPUzHiPsh7TuwaZlI/Rf3FYLgyXUX+KC3I/n2GkgDHBZ+j76tapuqr6vdnh7
-	 A+Wm/LdeHXf5GkoxM9/0gFgPMdN3sZNEKfWEgl1HGOAzjKgV0N2Yue6kix2CngKTIq
-	 qeBMROF+5yQbC8EWfrwFFkIhE5DmpZ6RiXw0kCbfBTyHnccokGMhkff0qb+spY7ALk
-	 fGSEf2eagJRSA==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	ojeda@kernel.org,
-	david.laight.linux@gmail.com,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	linux-mm@kvack.org,
-	Arnd Bergmann <arnd@arndb.de>
-Subject: [PATCH v4 23/31] kallsyms: Make the kernel text address checks __always_inline
-Date: Tue,  8 Dec 2026 13:20:15 -0800
-Message-ID: <20261208212023.2149318-24-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
-References: <20261208212023.2149318-1-song@kernel.org>
+	s=k20260515; t=1796765291;
+	bh=7rslHSPU8HRSR1W3Ac+vKRcqvpCELSztC5v5YqtaSEg=;
+	h=Date:From:To:Cc:Subject;
+	b=NksND1cb8Iyf5oueJuS+hubB9HadeHIUGRFoCQpUcpepviDVXyeJ0M9clOZSxFa7E
+	 QCBnrcaX3dHUzeHUDXr1OY/kCZyrtdWpJeKZh26Myf3VSa0QvGuQ8+VnmiFk4a5mCf
+	 VCn6zfDRjdmYlZX4V719ort8WcZ3CJUjFz9+58dIorD4mDa4ASNq28o8JdvGv4wqdM
+	 J43NcKGNxa5FSA7QYDpFWOz1PE2hzlZXJedRqAar29ZiSE0UrKA0RKDMJE/G/RCHbd
+	 a7avIfLXDuduTeXvx8WqBfxyc4FpQN2yQNG+j/R0J9kBviYJELws2/Rp0JCGAshYxq
+	 L8bGAUVO7npbw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 7E036780043;
+	Tue,  8 Dec 2026 16:28:10 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:10 -0500
+X-ME-Sender: <xms:anYYaz4Tc_dGgJFrDfCeWqb-dzCi9MBc4-x-akBddf7ex_UqJY222Q>
+    <xme:anYYazu5_xv3Km53NsB_BE1Qq8UAWdBqFkgm0d-_26_8XPLcPjRkOOWPTCTUToxX1
+    JJy8OeXT-qWgATbYQyIX8KdHRMTyU6Sfr3zi_p246WXJgCZySv9aOc>
+X-ME-Proxy-Cause: dmFkZTGzurEzPZ4zrXfwtSWlCVXoQSJ+TVty/3+natl1dUkxhYIbIT/EurMTgzePAynTKA
+    /LB+DXn/i53t7WBHzrx5JSbNaSRV7GFOyat9NftqGkjfsw8rvzIKal3+VN8qkX2x3pvilB
+    KV/28hAeAfxYRoVxnfnEiACPQBqjy7KhiA0DoNaA1xL5ODOJi8MUbMQhPQdRmXQBl60LYi
+    vWtQddfwOSv3JcvQU9KUXcOu6xz3OESyTBQvznSRmLjoZdNyI9240e+U5pH4Pln5kzl1BB
+    xOxAwDfUytBizF5EtD18I+QJdtX4CGblH/wybN6OFW1KgxRRdeYKgtIBr7siebVImAaYJM
+    f2KfKdx6JYGActcIVjDVwUKsd2wNiI7QBuLQ8JAppQBFWdxZIFFEE13nl0OkOCyc0kMJjd
+    OrWuC4QDDi6Bd6VjCZkpfFkjvOkEjslletpOvH1fevTDEbXDzIQhRVNpyXu37g+zIny0m7
+    HCCeyiswOVdMwUI0mjrHE/JSJR6JMehzCSwLV+bbhFFATTm4zeaM5/1WnOnhXpZXoYP8si
+    iiMyoMN8Yg+Fqvw6F/M1AkNOMUVuwMsB2rlQewIf85P6tm2hA5aZ662lgjEZ+kdDxbIcMI
+    xEPjalBLgMPbSLNcbiW37Fc/wZgmVgThmujA3jvaoreXb99/XyEmFNC0jBxA
+X-ME-Proxy: <xmx:anYYa6FWK0zQ0LwVn69SrYXke2i524X2SBUX4KYBVQo9iZ2eHL1LQg>
+    <xmx:anYYa8GRJxoWtzvH8pCxB2kGoK5uzbsf3S6qtEM8avpMxm0cqxO7mQ>
+    <xmx:anYYa9CkfZnFdTD1oAVNKXWTepVjj4VaY5GhQ7POqgnPImQq7XZswg>
+    <xmx:anYYa7-i8NGYK4R9VvZd7zVc-RQutbZOy7Vndfdb_49lqLLP7-VapA>
+    <xmx:anYYa_cnkxoZsAzX9fjKx6jNUvba-J57xqUd7KmW1y8sgr1B8vcDtgVU>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 1614BF60088; Tue,  8 Dec 2026 16:28:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+X-ThreadId: A62GmMU3vmcs
+Date: Tue, 08 Dec 2026 16:27:49 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
+ "Rik van Riel" <riel@surriel.com>, amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
+ memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
+ song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
+ dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
+ sched-ext@lists.linux.dev, linux-mm@kvack.org
+Message-Id: <20261208195337.14861-1-mason@kernel.org>
+Subject: [PATCH bpf-next v4 0/7] bpf, fork: fix use-after-frees on task pointers
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Stat-Signature: e6fbrcqpyxhsq83oefd7oo3ipr5qjuu5
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 6BF531A001B
+X-Rspamd-Server: rspam03
+X-Stat-Signature: b7383rsxwxsi8ziobg55iop3x4nwyn59
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8BFA04000A
-X-HE-Tag: 1796764968-381024
-X-HE-Meta: U2FsdGVkX1/mjDyy2ZqDzL+xeaAGlPO5xEIuuwB8sXfM45IBqF3TUnccRFCN9F4ihAaN/8Na90eBbi8M3DB/sQC5ROsBcSHOu3QNq96hCUCa/O+hjyDFag8VnuC0uH9JgQvjzH2YI1D5yHNYKTvnA8DMkw59BT3aaUBMawHfuMfLSbgU/IuH/JUAdptKbRILrM8iy+TsvfLVoWY/WuC58OP0vgM0g7UDvSRoLnLag0u2wd7K3Kt9OLuE/Bk/gM8I+T2rsAg/ZarxsVzU6TI4USr+Y6VFlvo66S2rAJb73wAVVhKoVqjf6aDW880iIuu9vZODgqSOv7tKIPs6Nns8H85pwyZVOkNLCj54ND6IFalZiSz4G84DvdwScjWp2LVnHT0dUPHIln9WMhX1bJZlxgCFB6HmYOUWrqf98eh/ilA1Jt7oBhWsChwELLe6MBxXD4aLvfccBlyKkuv2hDmLPEuWI7RoqPAi2S4L+TZvUPP0NK7PL/zH+tF4a1iq5DY4zBUfKKwlJDVHULcS7nSI7w32T2YUxKkwNYtFtEQ73TnrRaMPvdUtQFyJHi4DkiuP2C4BE2qSgwnl7cYhuJoroIBd+BfI4j6G6jEfJEWJRqSbAlYnkqdUbfxtYMx5JVyL8gQ0utkNNo6tDJNfiRmSLh6hmd/HnwEnRtGyYHjqVjETUXrwewj2o2Ivv9+51En1QyLF9s94zPpUaxiA4ML1000wWXuOEogDh1PHv0W3WBIs/cOOsJ0sCikxODG+ir/ViJTnCpvAzs0vwR8a9ukFJM+G4W0d6XIe/40xsDr5pLl7KsIzECd/t8lh/aw+tNoAn5cqRS441mpMWI11Efq+yQ4EsDSntP27gUPjysA2p/vqO6LJ9VvYhcsHwyMU5YVoE0jwxMj0kH5zEZJ2AoEggFHG/Yaxp0+vuMDjJj/nH7CEKLpMn8NVNHIEaqeEnmu1HIvuIHGyE45Z8T44x7m
- HlMDAiTg
- 3BExu5xD0lo0pwseRvWqhimLhHn3xvbrkXYXzjgYc1Ca+4DXPsF8wNB1yJZuz7CB0JvFEX/344mlBWADm63QOAH0tpjAI8lrrn2xhWR6+jqRhNW1npE3qYEmfPCosBfJK/1RS5l8Tvcz/EIe0THDFjItE2GO+WUBDDphOxbxNn5SQZe/nMzavzPfXgDZgXScnjlF5eH4MkjVUuA6+/2/YiOlNPgKMe56LtslC3+HsOoL/5yS3NzhB+Bu7WVWEUENE9jDuRzuNiRgVVlLWO8b0QbCY19pjig1Rqi2CoddUjzr/unHUzOBn09s10xo2oQj5NjLB52PboBhxFKs/GDikTi0iBcFM9VKOUTjW5jTvByvVgAwRl4wIYd8g7vTiZRPMnXsxgLXrkoD16POaCv4s2yL2eroIO14C/5RaWatEU2wnkI4rzjXJ4nv7IXm7Eoq6HKBr3446CjOGuMql6Yuffxf2W6Wg+Cna6Jayb3ilsBA7PjHlW4cSKLZw//H9M9Jh0hk/K1ICggXksGbMVuyh/5UIcJutIZrLa7en5Hbxi87vwAcSnTF+e43sOeKPysxy+uOtH1TF7/YrnQpt4RRZhWyXfsEKTBXT9s3b+Vh9UlTRrwpgPIKK1t5z6mF/0MV+BNrDVTx4OZw1yQw=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796765293-121724
+X-HE-Meta: U2FsdGVkX1+smN/P5VYSmSvSeK0IgDXUFEhfnDAiQCFmcX1r42+4SNeZPmjEOaQq9X29v3SeBxsEcdlRk+ycYUQ2/Hwy6M4MkNNlIjzHtIGO0crTjgjpEHZkS11VvKg5XdLZQrOiN5F87wWUum6TM1+nHYMgLC2W65NjYj2uK2LRNcE6f3U4J4rZegeKsY+hrZGOpLBSYAwihQ/eeL8vh6Gxn1g+mgNp8A79BiGU2m6s0SlGiun7CyNNhLj3i8o6m37CNxxuE0HWNlb2fplvvazFSOwwh3HMLKxjVEn027XdowFfhRCJkP57kMDeAlH099HCOmv37MRPcahIHKn+feyaBJ3Iy8qBRGaJaVpE49uz1qUlAgUlG7EW7TbAPL1HJOmvJDuCCK1MRvAAj1JFcm5FH1BPTAIp5KJzZ1xvziHNgU8ll00RgRAvoZEDWWtsRvNPl7dn4Y+DFQw4nsQm67DNPRBuI/Yd1pybw1tJHjfDChZEq7gxM5bNqBre0VBnBER55pwMryD0zLM9PXkTd2iVeYX9Rb+Npt5kqraWKshkxYgppqS1mF8xNPv19KrF2SsuSThummbLpsRn+fJwkkA8dOBYYpvTBGxc5QsmmFBdGKHyKQUrYPKtmHwjfj1WPcUfaLd9p7c3krbsBQKXRdJoD1SE01N/dH4oJ2t5fgp2Inb/ypNt8fpcx8xS/EjZRpCvOQD48nx4UZxXSXEak1CTISPf24yoCDM+KcxsUFdVKwDWh05H06bw5rCyp9YSeA/9LpbLkoASZtNaRj8XnvxaBntaKF9ImYeWM71EKNXKTW89jRk/fpipHY8pXNzRR21hylqAjsAUdR5t0D6VKj2K98Ex/sjQEccowgPzBfkoVkxGEr2sDWK/RGSyoRVBcf79jVwcbFMLPU57XpxHva3GiEPnnuV1I15pApRGE/KI5eGgq0zGXbxFCkPh1w6MvFEjByqwVMyTyUfjbgm
+ +I35vILP
+ 93yQlyZQRNTeO3q8TzfNniLFVGtLR7iW0E+dePfWb7jubMS7+G+GA+h/oo8QH8cj/r6KwyuEMWdfOmYawvLJb3yGKO/Ma1VKGzbjO1ipAqZpadkFzBmobqJ/tLx6Gt14DzYBi3RdK1AnF/UdY+ihB2U65CWWuOe8JFII5MP5Xm4bCl66jbdtPimBGPqCyAYvbfsg/uy5e3grjPQuMw9kZOQ1adiz9JbKMDJRZFSjBI4idOUwZjLZqpMPeUKgdPlyJz6TzmG9T4KTazzcr/ezDBA25lpCMjhNtXaIXbtOargg4tEXOq+1lWHnMCJgFkyNZw5rkqOhH/wDFmzCKA8Q9T95OzKGUIkvPZczMLIgQE3z1aFLXcUCQft5tEG0HXAV5CW5YZk4369QJcSNNDa0wxeX4O+q/zLZOwqYvqlomfIwp1+CWo/tnD426IV/ZFrpnjzfzoIolGgkxCX7KYPVr5/Qf73usEB8JGi9m/0C6BCIwBxw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,77 +127,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit c0d80ddab899 ("kernel/extable.c: mark core_kernel_text notrace")
-made core_kernel_text() notrace, because the MIPS function graph tracer
-calls it and tracing it recursed without bound. core_kernel_text()
-calls is_kernel_text() and is_kernel_inittext(). is_kernel_text()
-calls __is_kernel_text() and, on architectures that do not define
-__HAVE_ARCH_GATE_AREA, such as MIPS, the in_gate_area_no_mm() stub.
-These are plain inline functions, so an out-of-line copy of any of them
-is untraced only because inline implies notrace.
+Hi everyone,
 
-Make them __always_inline, which implies notrace. No functional change.
+This is v4 of the AI generated fixes for stale pointers in task_struct.
 
-Cc: David Hildenbrand <david@kernel.org>
-Cc: linux-mm@kvack.org
-Cc: Arnd Bergmann <arnd@arndb.de>
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- include/asm-generic/sections.h | 4 ++--
- include/linux/kallsyms.h       | 2 +-
- include/linux/mm.h             | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+Once a task has been released, its pointers to other tasks can be stale, and so
+can some of them while it's still being forked.  Patches 1-5 fix the kernel code
+that trips over that, and patch 6 gives BPF programs a safe way to get a task's
+parent.
 
-diff --git a/include/asm-generic/sections.h b/include/asm-generic/sections.h
-index 0755bc39b0d8..a40baf2122d5 100644
---- a/include/asm-generic/sections.h
-+++ b/include/asm-generic/sections.h
-@@ -193,7 +193,7 @@ static inline bool is_kernel_ro_after_init(unsigned long addr)
-  *
-  * Returns: true if the address is located in .init.text, false otherwise.
-  */
--static inline bool is_kernel_inittext(unsigned long addr)
-+static __always_inline bool is_kernel_inittext(unsigned long addr)
- {
- 	return addr >= (unsigned long)_sinittext &&
- 	       addr < (unsigned long)_einittext;
-@@ -208,7 +208,7 @@ static inline bool is_kernel_inittext(unsigned long addr)
-  * Returns: true if the address is located in .text, false otherwise.
-  * Note: an internal helper, only check the range of _stext to _etext.
-  */
--static inline bool __is_kernel_text(unsigned long addr)
-+static __always_inline bool __is_kernel_text(unsigned long addr)
- {
- 	return addr >= (unsigned long)_stext &&
- 	       addr < (unsigned long)_etext;
-diff --git a/include/linux/kallsyms.h b/include/linux/kallsyms.h
-index d5dd54c53ace..2bf4c10adf56 100644
---- a/include/linux/kallsyms.h
-+++ b/include/linux/kallsyms.h
-@@ -24,7 +24,7 @@
- struct cred;
- struct module;
- 
--static inline int is_kernel_text(unsigned long addr)
-+static __always_inline int is_kernel_text(unsigned long addr)
- {
- 	if (__is_kernel_text(addr))
- 		return 1;
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 040cff64381b..722d5a8565b5 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -5378,7 +5378,7 @@ static inline struct vm_area_struct *get_gate_vma(struct mm_struct *mm)
- {
- 	return NULL;
- }
--static inline int in_gate_area_no_mm(unsigned long addr) { return 0; }
-+static __always_inline int in_gate_area_no_mm(unsigned long addr) { return 0; }
- static inline int in_gate_area(struct mm_struct *mm, unsigned long addr)
- {
- 	return 0;
--- 
-2.53.1-Meta
+The short version is that I'm giving up on fully fixing this, I'll let the bpf crowd
+work on the other changes Alexei mentioned were already in flight.
 
+- Patch 1: BPF thread walks.
+- Patch 2: idle tasks, which never get a new parent.
+- Patches 3-5: taskstats, amdkfd and kdb.  Patch 4 isn't tested on hardware.
+- Patch 6: bpf_task_real_parent().  For idle tasks, it needs patch 2.
+- Patch 7: a selftest for patch 6.
+
+Changes since v3:
+
+- Patch 1: refuse tasks that have been reaped or are still being forked, and leave
+  fork.c alone.
+- Patch 5: use rcu_dereference() (Doug).
+- Patch 6: add bpf_task_real_parent() in place of bpf_task_from_pid_rcu(), and
+  drop untrusted_task_ptrs (Alexei).  pid_alive() is also true while a task is
+  being forked, so the kfunc checks rcu_users as well.
+- real_parent and group_leader stay in BTF_TYPE_SAFE_RCU for now, so programs that
+  read them can still get a freed task.  Taking them out would swap that for another
+  use-after-free until legacy pointers are gone, because helpers accept those even
+  after the RCU section has ended.  And with clang, real_parent would stay trusted
+  because of its __rcu tag.
+- Patch 7: test the new kfunc.
+- Patches 2-4: no code changes.
+
+v3: https://lore.kernel.org/all/20261207195925.14861-1-mason@kernel.org/
+v2: https://lore.kernel.org/all/20261204233428.14861-1-mason@kernel.org/
+v1: https://lore.kernel.org/all/20261203200612.26376-1-mason@kernel.org/
+
+This is on top of bpf-next.
+
+Chris Mason (7):
+  bpf: don't let the task iterator reach freed tasks
+  fork: make init_task the parent of idle tasks
+  tsacct: don't read the leader of a reaped thread
+  drm/amdkfd: fix exit races in kfd_create_process()
+  kdb: don't read the parent of a reaped task
+  bpf: add bpf_task_real_parent()
+  selftests/bpf: test bpf_task_real_parent()
+
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h         |  3 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 33 ++++++++++++-------
+ kernel/bpf/helpers.c                          | 18 ++++++++++
+ kernel/bpf/task_iter.c                        |  3 ++
+ kernel/debug/kdb/kdb_main.c                   |  3 +-
+ kernel/fork.c                                 |  6 +++-
+ kernel/tsacct.c                               |  6 ++--
+ .../selftests/bpf/prog_tests/task_kfunc.c     |  1 +
+ .../selftests/bpf/progs/task_kfunc_common.h   |  1 +
+ .../selftests/bpf/progs/task_kfunc_success.c  | 23 +++++++++++++
+ 11 files changed, 81 insertions(+), 18 deletions(-)
+
+
+base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
 
