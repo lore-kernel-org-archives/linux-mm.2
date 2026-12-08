@@ -1,107 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1CDFA606A330
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23D3D606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv1aO99O
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ajOKb5N+
 Received: by kanga.kvack.org (Postfix)
-	id ED1E16B05B5; Tue,  8 Dec 2026 01:35:25 -0500 (EST)
+	id 3D9F86B05B8; Tue,  8 Dec 2026 01:37:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E81F06B05B7; Tue,  8 Dec 2026 01:35:25 -0500 (EST)
+	id 38B006B05B9; Tue,  8 Dec 2026 01:37:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DBF8A6B05B8; Tue,  8 Dec 2026 01:35:25 -0500 (EST)
+	id 278506B05BA; Tue,  8 Dec 2026 01:37:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B573D6B05B5
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:35:25 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id BB0B71A0AC2
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:35:24 +0000 (UTC)
-X-FDA: 85519854168.11.269A5E1
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id CAEC880012
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:35:22 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cv1aO99O;
-	spf=pass (imf02.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796711723;
-	b=nlS2YJmWnPyHcpo6mC74MLXBHRRSiRctlRASFPzxbUJulaSqH6kRLKX5iMM31GlYXcf6zv
-	I0bR+BGKYzpMEhWh/k3xtgR/e7DRzMDzYKSaQa/SA6ODRsIBt6pgpHqV1/irl0v2xJVLsL
-	Im7N3Z8gftfK55xodIpCHI8Skt4++4Y=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796711723;
+	by kanga.kvack.org (Postfix) with ESMTP id A49AA6B05B8
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:37:08 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2915040BED
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:37:08 +0000 (UTC)
+X-FDA: 85519858536.02.EF88A2B
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 2E7011C000E
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:37:06 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ajOKb5N+;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf18.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.172 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796711826;
+	b=DaRTqT7KP+BPJh0lEgvThxxXP5Cj1Y/ZG2IK28eF+JjkW82oHB3/AhthjUVjRJDTzp/LEh
+	se/j7NBizM6VQ+JMym688dfF7HOxV3WcjlQCg4exJTH0MhSDznUKO/wBcWtXyEzxJqZvd7
+	lej0coiurqDjCtjeMch+AZlJwxllmAM=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796711826;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8Gms3dwyFh/d+DqbM8tgA95V7noXLLynYA9BC93ZrDc=;
-	b=K5v+TfLT4wtc2ORIMd5C0tQHD2hG42JULT62S6g2nAQ6/NUd1rWriPN4lGY1Y0TW1vU3XQ
-	6AgeUF8hyS2SHfOZHWqH3HcYZf7itQCUd3FCLuF1haQ+TZ9hk42NPAcISzC/cP7PCmyfRz
-	FDZ2K1h+hvLcOGvbj5XxhmAiwq8237g=
-ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cv1aO99O;
-	spf=pass (imf02.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0675F44586
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:35:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1ADD1F00A12
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:35:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796711721;
-	bh=8Gms3dwyFh/d+DqbM8tgA95V7noXLLynYA9BC93ZrDc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cv1aO99OuzNMCxkNmuUnR7jVvAdM+qZ1hx3EvyAlFbgPVtsljtVSNy579IXZvFDTD
-	 XZFlfLnAZB51rmG0UhZ0C1BQ1SiuR9s2DXf2aqutsyqSo8sRJdCoB2ql1RV7tKndLn
-	 aKhV+euKkcAF2CbEGmgjPiRZ0xzh5Kg2rtXNv9W+YRvydZ3jkvayYvEK2QQbOhC1rV
-	 zzfG6AKYBhY09+BUipN2vbX9Y7Up+Wmnf4CGJhr8eXbguy6/wHZJnFQTSzNIygPxEK
-	 PjOca3s553dkPrROJUV9CyTwuOLmLuyRvunnYMWz4BNepffiL1W9KbfCtl6h+mN0L7
-	 XiwiBSp0eWlUQ==
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-91e8a05ec5aso45880446d6.1
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 22:35:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEHCNvCBtzjL995SUAMiW9ZysYmGBJBc+UsKv9WjSeZzniejKBk24arcL3VVQD5lAd2JT4h7oGY8w==@kvack.org
-X-Gm-Message-State: AB4q+uFFO+L9z4MY7cTjpxaEL8fZtOji02NsR+ZtVqikK9nEXifK88al
-	2P994uoKMqnmlECknbms36i015+EoNWlhU0bl7PyMWZGOlWjwua3e3emcgkYHIf56q6MIJKfn5I
-	zTZPWwSiQnURaQF9UutoeTwBYpt+sj0I=
-X-Received: by 2002:ad4:5c82:0:b0:921:2e2d:2a7f with SMTP id
- 6a1803df08f44-921e245179fmr183166806d6.14.1796711721195; Mon, 07 Dec 2026
- 22:35:21 -0800 (PST)
+	bh=3+flec3bj7s3I9jlpDXWXOzqshLEga/Q3USbJonnCQI=;
+	b=HXzgZQX4HSy54Vs7c9yrmyY0rMVsk4cCxSfAgqkCsuzsKnjuMrT+MxbH+txM3jrz8rxWsf
+	7/rokCs67ZGStb2Hcd9yu/3FciQQOmr/o9UPkaU/k+3816HErBRF8yU91s7zWUsrHjgVTm
+	rwRNLVigX986UcpeoSzfMpMrlgxhq7Q=
+ARC-Authentication-Results: i=2;
+	imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ajOKb5N+;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf18.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.172 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b035644debso5782041fa.3
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 22:37:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796711824; cv=none;
+        d=google.com; s=arc-20260327;
+        b=W9sXTkIsdhMFN9XWVnhnZ9Bf+niF3GjPh/h1XFGMgEh6b2ATXb4JAbPR1psKc1CE9w
+         ENC2Sor+EQUb7ur38HmlTSVDI8ARoSbYhEEFYhxCtnVrOChKF7L4HC6ZAxgIbpTstWtP
+         pOlBh2/3HbGHlatHcwNRISxBtJEWfIIyKVvbotIENN2J6SKFAcqmwvpnyXfMFsefckBd
+         vWNSzh6Bw37fjrAPfGNKqviM8WeXIfQoGZT3gNt6TpDbYLwltqqLXf2z2UlIFgLvkwMF
+         T1C1sG8X78b0DiK1NC880V3M2CnU7n3JwboqvV35GdEDa7p811tpO7gdBb2TF5QB/UVs
+         XR6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3+flec3bj7s3I9jlpDXWXOzqshLEga/Q3USbJonnCQI=;
+        fh=1wyXFzdFtuudBH7CI6bsgizxRUAbgChjgquODr4u+SE=;
+        b=P25xsF0RhOO+hF6stnlMrsovXwfjRElvbZnIhH6kZ0hR4DSKC76gJP/VMGsQ0F0Qrb
+         87rvesGwCRo/O/We7UzKf50lpOhOkAISt/akGLK1aYKKKWKu5zqTLBAF+hxj3UEVque9
+         h/UZUQwVGYXgtxF4RpJOUVXN8Gu4RsqlLv4M0ksJ0pZukqJfVuMcgThYATzeVvApxZv+
+         xrDSwNlnu0rH6VE0SsVT98bvwzCkRbNuComhPZdbDXbeqqp+dPQxqLYpNJEcm23CrmUb
+         eYmRlxesZn5MPO+zaYtKYb8XV0cthCtkdGbyPQ2/j/vtTxqE4AMd8GD6IWXnldKKRF03
+         29zA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796711824; x=1797316624; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3+flec3bj7s3I9jlpDXWXOzqshLEga/Q3USbJonnCQI=;
+        b=ajOKb5N+7MijWg9saWWn1w1i4sqVmt2XURslu+MICTvioRBdL8oi3JpWn2uM33j3DK
+         nbu1TL8QKx913uouS99JjSFBfs1e/D5FgrN0v4hWBla15WLoG5rrYQl3Vs4GeF0+xih2
+         kRpGufThH2ZJMLr6oe7ySLzZWQsuy1TOJBsRNX1QDg2DosLloMIGBpUpfzruITwB1NyC
+         LsIX58a0+VL6hT777RPN1yDiKErHxAziTyyf1b7MFhZQhkblTs6TCbt2sJw/Yt0H5s3Q
+         /ZVbwSPSvou0x29uCZYSHQDBf2bBo/4XozQso//028pPQ86X3eCuAfpIAeI+Vxh8jjeB
+         eMeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796711824; x=1797316624;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3+flec3bj7s3I9jlpDXWXOzqshLEga/Q3USbJonnCQI=;
+        b=cnWSC4wU9KAk7sN6pgYEylME7QcYYvd7uhxbjSj18KYigpKc/03j1fpO2mXotTAOnZ
+         mPhnwF1Oo5WDQ7fIHYz2b9+hBm/fbQSX5hqoVMjuRooyovQC4UM0gZjO+8/9hyw6ckZ3
+         8cdgqvjO0EHYwQe/GoA5pXkLDgsgnebMp6COpsydKodV+KbHY676Mxhcw88Nn/8S2NeO
+         tBSo1IVECPwDg5Fytc2XLRB5rsfNprq4RglyYbE+hD59oh9dS+i5mAluXn5Oxa+AEznU
+         sIoY8yNYvZ1LbACo6L33529F3xNb7dL5T6t4wUxOBtVCRtfAu8JwTpyajzuXBkddA3Ii
+         rSyQ==
+X-Forwarded-Encrypted: i=1; AL+hErHoI/BM63BYwzcdqc+dIuSBHz8/3p4ngTo1OIT57OXhP1afak6MLI8d+bClpebLvNjSLu2Wn3xDxg==@kvack.org
+X-Gm-Message-State: AB4q+uGEdVE5oOPliUwcEt7uMvXaAb6ahoHUSqtB20OGRknAjLBfFsJj
+	OYrqh8+HvYoexlrtg1JGAZMVmpNMQWWvGm+ITIQQBcVehquKUTfmR6R41a2gPmT3jm1UvqU8bXy
+	e8q6YIdfE3fLq7jvFPFuRue6mVHJBDlU=
+X-Gm-Gg: AZFdTZfsQ0ZFK67J0kBmJqBV4z//vDQ/QcN10W2k3rWDO68ZO5IUtnu++biGu0LL8kv
+	a8MNXs83IBCyOwC/hjdzQQ3lMowqsvdPJGacMAVSR7ey+vrZxwWNe+R/s1LQY577MrSd8KBrT0B
+	/LwM4wE3VP7sVTRRjBSOUEptu1P2vHrbN69FOosppY/sKbTxiXwERvKdA+aj/l1BT3DN0BxSDlM
+	8gz3oMy90/ELUcmQjm9qE46gERVjMzH+uybA4iEMcATb+tB/j4+P2F/O4sQxekpu7+mQuxWwtIi
+	4BLNNON+qGp91tg5VvfhN2TbFqSUEJZ8plu6AhH9+ZtSPTin5agYnI2zcQC3N3KnDMeNW4dOsEc
+	OY+tQ5my5pCsW32FTjWkwEBDyl4l9EmnylkyMmg==
+X-Received: by 2002:a2e:b8d3:0:b0:3ac:e4cd:d824 with SMTP id
+ 38308e7fff4ca-3b0044d34c8mr29123841fa.25.1796711824439; Mon, 07 Dec 2026
+ 22:37:04 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202084826.2131931-1-youngjun.park@lge.com>
-In-Reply-To: <20261202084826.2131931-1-youngjun.park@lge.com>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 8 Dec 2026 14:35:09 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wp5Eiz57WOx1kLKTV7ba=mn8Xp0KVpbaH20NooUH1Dxw@mail.gmail.com>
-X-Gm-Features: Aa3M54pHCc-g-6uoe1lLIWOQ2K_s3CNm9h3cQ33vb-L_D8DkliKaDaU6xJY7DaU
-Message-ID: <CAGsJ_4wp5Eiz57WOx1kLKTV7ba=mn8Xp0KVpbaH20NooUH1Dxw@mail.gmail.com>
-Subject: Re: [PATCH v12 0/3] mm/swap: swap tier phase 1: priority as tier,
- per-cgroup via debugfs
-To: Youngjun Park <youngjun.park@lge.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>, 
-	linux-kernel@vger.kernel.org
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-10-kanchanapsridhar2026@gmail.com> <axcHf9CgdfA2oxu1@google.com>
+In-Reply-To: <axcHf9CgdfA2oxu1@google.com>
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Date: Mon, 7 Dec 2026 22:36:52 -0800
+X-Gm-Features: Aa3M54q4j5W_rL5qkU-rTmPOHB6GixM4aX9Pn1LIThsLbtpztE_vHLAENse4Kro
+Message-ID: <CACpmpodQWVfzOLYVOH_MwP0EAG_sn_Ns47J4afm-U0GqmYqCfA@mail.gmail.com>
+Subject: Re: [PATCH v5 9/9] mm: zswap: Batched zswap_compress() for storing
+ large folios in batches.
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: c9gyppsnuu1f4iau1xnp58i9sqsfk3d9
 X-Rspam-User:
-X-Rspamd-Queue-Id: CAEC880012
-X-Rspamd-Server: rspam03
-X-Stat-Signature: gmb6c886skxnbahb1i9h4wmao68ynpiy
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796711722-354162
-X-HE-Meta: U2FsdGVkX19bCd4Z/fZ2tkv+j9EIwaZZHzqW1FW11vBFzJUmEh3aDJ/Ul7wEtrWpaVx8OeDlfJGnfM/crx/YSqQUOdjscd8MiWbdtZjmh/p3ZQqBXsCKY1GTfUxUP3zhKEz7hXTTRvTx7dEomcECLQMykY5iWwi+N1/F0j822dMNC9aaE/PCQB50JfionCtyM72xST9UHB1XJRYi/A594cex5wxDr/LTKnQsO272gJ9HejL8pUBG5LSuaxaQ/NuSBRn+Kv0rNHGjxFta2+pLNV6j9pO/H0/6YNXeHhr2tShDXVO7oRZHM7U7MfCIps9aHS2R16qTsBXaPVzVvukvA3G5a1s+YERvlCpGrmzhsOiJzjRyu+1BUgN/PWg8CaAm0GytDCCsGHdtQYKZGpFaG94Wb2fo+Pk2/PaKH7ND/WbGySjbTZHtfLw2wbP9fHc/IZlB79nm2WSWlzofPkO5BPjZj0AUEyJB/i95A6MCRxOJMc27u7IThD93KyFKk47ImCUTDviRagNgFA+Kd7guex0Tn58ohjW97SjZVjziS4XEuH8TcNMrf15Log+Nzgy9N01xsm/Gg77GJ3HgCkqGeXV2zQad9WjA3WBHDzs7ZSq1F94864OuCsqFAQPPKbCWJKZashNFJLx84MX2yOMaQG/8p23mVlk8t47hpsKTL8c0dExDn9fyTv14Uta/KcEugOYj5Iuy21fsbYeXu6R06c6BCaFybSV2F/l2fiXd0wnqT0/KGah1AL/CfB1OGF76/o/dI6UYRPFOFJqjE67e5gaeMvOPNOEWXO7Ug5hR2VecUWjrIM8Dp8jknsHr+TJcpXxFPNViFKZSNRpvYRI6O/2llizena4flR/rDyO6Apds+aIDDMY/+8155JkCb12kSyuaXrfOH9AMYCu0P7KpobMPI7C6bs9KMjRWwVC1xT5398cF+fpXGX0qF/FOFk5XPcdfPDQlwEaXuL0NzYB
- bu/nw2rz
- vjzYYG6TF7b20hrSPttDHSJdbqFS5moIsGo/vV6zmzJQYoqDldWms6ajNZSF3YwxAxCWWGHeJ4HHdtFn+5FshaKyApigf6a1OboNXaXaMB0uoiV0C83ykr8XN7qi4hXfZ0Xf1XlUL4/M7o1BDi6B0ltyjfxuVKDykSUZZFj7uG+///4RULftZcvDsuy93b1tguh2s4F4wgrKijiogIoOIAqxDvitM9y3eRP67lTXkysyxZFDrJnoG4yFrLGQUG8XyKMO74jg54YjYsfuwCwft0KNI42yU4KTnWKLr12rHfSJv1m9QLKKLoqBXoLs7CmJuIhXMmNDUSgKWVsTOao/URpbrAHJTV2Wva2jNq+VoOalFav+nMI6nlUzOGvbQ0Re9kAlf3ayMs9B+jEZl9F4W6M68i8Y29hV1PYBfhr3HqH1PxVA2KXjphnwPQrrtVv4O1DKhg2qbTHCfhmjUNH8GC5zPUxtHV0lAFv268TEEuSRCG2ZP4SJ3Siuwib19cdaRzJgQUPniY1J/XDi5tLl0W4HQ79qWADS1dxo+QLf/+Hm+jI11R6gOen8Llcm8IVKgja1W+z0yseG4lHinh65ehG1wtdK6IIU2dofEHvwLxiAjaps=
+X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 2E7011C000E
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796711826-222426
+X-HE-Meta: U2FsdGVkX1/FaqbxJOb3tf1WQFrlD/plaHDio9QBcOrYCTDigru6wPC/8Fug+My+pOMYM4WLYWlso33A6ObHO3zXrQeNJUyYGMtyhmC8+d3nfVstXy8eu/PvFIdrKFxFC/olk6ZjR1LdOTVvRwauAXlhrQVI6tgcUxmeqJsvDhUdFz4DR4GpmVI9ABE5BMBqKeIDDdK9SVAtLdi/a2Bs8Xl9fLmKfipTm+svmjlUPkkyooxCJam/nXaqybPAcpX3/HU7OiKlum+MmqPpQihBe5j8QaH+3adkhjG8pWulZu/e62p82rZe68u2jevUCOISRXVOfgdkriGTiikx22XPjdeLqMWpAm4+rf8aYLteAKBYAOslL/M6WaPGfq09cvFSgCPaxTwTZ9sZJo13dT+qUyvhcA5Hy7QLNIROUci8F6diomo/GQNyDRfmyyjgSlMeqJ/jucR7c89ofu4zy4z5DD/z9qhM2LcOVXLIxQQyM1ecdWzjcEm42oZcpE0m765UVa69gcy1bd1Jfh9eNkJTFtKFEfkLLOkTQS7bfobEw7FTcaP3K/EL6dXUQq3veVVH3TUQRT52La1K92LysByevIl3r2oBsdiNq2ATpQFg/z66I/FQ+/vHKPCljLOhrV4QX1GBqnMFDXoVFV/YmvYpa/3e/5rKNau57N+uW9xL27B4Re4BxT3+DQqhfzf4nV6+59xEyXtXO4soBYQ4iFYpYsmOAjPYhWTlk+UvnkXX1fP2YqeDTqD015RzTd+qXn22jjVDkdVkGw31eDk/i1SImh9mNd07NrIfC1dZNxxwSOlbHQx6r3f2FQ0rGGGms4H3tnvTwv5tMp2xd3JLzwwRl8yo/zo1WqDMixrJpg8auvco8eYDccr/FxuPebk4qIxVoa4QUsmghFpAk0x16nevbyH3QMMvtNVmoJZAoZ6ZrUVo4TxJmR1KhhbCdsAdrckD6pNiyh8wWIaPssqWtdK
+ 6o4TMMqw
+ D6uLH0CMjIgSc2cnz26dNNJ2y2Xxz2fi7o7ug27ntMLGywUo2CR2V9OVNnjFwzlffOhAe63BV2gEmQrEsm4WKqvCfSoIpVMiKrrtMNUnd6bftYCzZdDe2tuuoMKI/BR6JeBKtowQo3Ci+yiRXR+DuAi/08Q0iRGnCbwjUZW1fzHQg3CnmjY3bGy67207cPfmAouOHJuLc0Qjv9gu/58Ezjy35QhSZuphePX0tJ1VU4HtUGK1W4Fd5B6vO5pVdaewfuKAXgubGB5kKy8OEzlE5WS6VTsWU0uK44hFdx9UoRbHAfw5BfR/1hNQk4V4TKvy0I2am1ROt5eJWoJcpx20WDAsHZIq/lrbAS6CpTz5LjZZHBbqsn0ykor6kdOOKgxjB1PJDPnZxD2/uadBQd5H6+J4riNMOFi50uze3fX6TFk72FTdsN+RfMUTk7pAAQaRfhQnb6GmMLfjWFJ3voo/ye9m1qWdlegqcwGZc+givgvL6Ral0iSdJKh1lGPknTVU8ZTCEBgCQv/9G+dkoRl/c99kidXEWOHxp7JPvyWj12SX5XPrpxSK9KenKEyDRUtgdd0bE+AdsqlwI7HfW7Kf6eItz+lE5CFbq2G3GN6jNgG8wOa2O3nl0jbMsoro1yIbtgtnnQDIyqgCHJeApMYOUSUXb1YmoJRPnbKNK041bB4uhqsHHqJDX0ztvol0/9Kg0VwBy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,109 +149,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 2, 2026 at 4:48=E2=80=AFPM Youngjun Park <youngjun.park@lge.com=
-> wrote:
+On Mon, Dec 7, 2026 at 11:25=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
+e:
 >
-> This is v12 of the swap tier series [1], reworked after the v11
-> discussion [2][3]. In this phase 1, a swap priority is the tier, and a
-> per-cgroup maximum swap priority is set through debugfs.
+> On Mon, Nov 30, 2026 at 09:37:11PM -0800, Kanchana P. Sridhar wrote:
+> > A new batching implementation of zswap_compress() is provided for
+> > compressors that do and do not support batching. This eliminates code
+> > duplication and facilitates code maintainability with the introduction
+> > of compress batching.
+> >
+> > The vectorized implementation of calling the earlier zswap_compress()
+> > sequentially, one page at a time in zswap_store_pages(), is replaced
+> > with this new version of zswap_compress() that accepts multiple pages t=
+o
+> > compress as a batch.
+> >
+> > When the crypto_acomp is used to set up the per-CPU acomp_ctx
+> > during CPU onlining, the compressor's batch_size is obtained by calling=
+:
+> >
+> >   crypto_acomp_batch_size(acomp_ctx->acomp)
+> >
+> > This is bounded by ZSWAP_MAX_BATCH_SIZE to limit the memory
+> > overhead and to reflect the store batch constraint of max # of pages in
+> > a batch. The clamped batch_size is stored in the per-CPU
+> > acomp_ctx->comp.compr_batch_size.
+> >
+> > As noted in previous commits in this series, ZSWAP_MAX_BATCH_SIZE
+> > per-CPU compression buffers are available for sequential and batching
+> > compression algorithms.
+> >
+> > Regardless of compression batching, we always process large folios in
+> > batches of ZSWAP_MAX_BATCH_SIZE.
+> >
+> > If the compressor does not support batching, each page in the batch is
+> > compressed sequentially. For batching compressors, up to
+> > acomp_ctx->comp.compr_batch_size pages in the batch are compressed per
+> > call to crypto_acomp_compress(). The first phase of zswap_compress()
+> > thus only calls crypto_acomp_compress() until all pages in the batch
+> > have been compressed. When this finishes, the compressed buffers and
+> > compressed lengths for the batch are available in the
+> > acomp_ctx->comp.sg_table->sgl scatterlists.
+> >
+> > A new zswap_update_entries() then iterates through the (up to)
+> > ZSWAP_MAX_BATCH_SIZE SG lists in acomp_ctx->comp.sg_table->sgl,
+> > allocates zsmalloc memory and copies all compressed buffers to
+> > the compressed pool. All existing functionality on zswap
+> > writeback_enabled (or not) fallbacks under various error conditions
+> > denoted by the crypto_acomp_compress() return value [compression error
+> > is also stored in the individual acomp_ctx->comp.sg_table->sgl
+> > sg->lengths in the crypto_acomp_compress() fast path], is essentially
+> > preserved.
+> >
+> > A significant zswap architectural change is that the batched
+> > zswap_compress() incorporates Herbert's suggestion for SG lists to
+> > represent the batch's inputs/outputs to interface with the crypto API
+> > [1].
+> >
+> > The introduction of zswap_update_entries() presents an opportunity to
+> > optimize the task of storing a batch of compressed buffers. Subsequent
+> > RFC patch series will be submitted to optimize this phase by replacing
+> > zsmalloc with the SLUB allocator to improve zswap_store()/zswap_load()
+> > latencies.
+> >
+> > The batching framework introduced in this series improves zswap_store()
+> > latency by a lot.
+> >
+> > Validation was done with mm-unstable as of 11-17-2026 and with this
+> > patch series.
 >
-> Motivation
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> After the v10 discussion [4][5], I would like to first land the parts
-> that do not affect users, before anything touches memcg, with two goals
-> in mind.
->
-> - Make per-cgroup swap device selection possible.
-> - Serve as a bridge that causes no trouble when the tier interface and
->   memcg support are introduced later.
->
-> Swap priority already gives us a tier-like structure.
->
-> - Devices with different priorities are used in priority order.
-> - Devices with the same priority are used round-robin.
->
-> So each distinct priority is one tier: a round-robin group, with
-> ordering only between tiers. The existing plists are already sorted this
-> way, so this series adds no tier list or new field. It only filters the
-> existing allocation walk by priority for a given memory cgroup.
->
-> This is phase 1. When tiers are extended later, the same view holds: a
-> tier is simply named by (or replaces) its priority, and the debugfs
-> limit becomes the memcg interface.
->
-> The swap queue of the per-priority allocation series [6] is such a
-> per-priority group. I think that concept could become the swap tier, if
-> the discussion goes that way. Kairui, Chris, Lian, what do you think?
-> Whichever lands first, I can rebase on the other.
->
-> Use case
-> =3D=3D=3D=3D=3D=3D=3D=3D
->
-> Interactive groups should get the fast tiers, and batch groups should be
-> kept off them. A top-down priority limit is all this needs.
+> I said it before, and will say it again. Please drop this patch. I don't
+> think the complexity for this is justifiable. The improvement it adds on
+> top of the store batching is not worth it in my opinion.
 
-Hi Youngjun,
-
-I'm also thinking about another use case. On Android, for example,
-people use zram, which supports writing idle or incompressible pages
-back to slower flash storage.
-
-If we view zram as a faster tier and flash storage as a slower tier,
-this model essentially allows data to migrate from a faster tier
-to a slower one.
-
-I'm not saying that swap tiers necessarily need to support this model,
-but it might be worth considering if we want a more generic
-architecture that could also work with virtual swap.
+I don't believe this is a good idea, since data I published in v4 and
+v5, and based on the data I will be posting with v6, we do see
+significant latency improvements with zswap compress batching, and not
+just with store batching. My cover letter in v5/v6 also includes an
+analysis of why we see the latency gains.
 
 >
-> Per-cgroup swap in debugfs
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D
->
-> Johannes suggested [2] trying swap priority as the tier. Based on that:
-
-This looks quite clean to me. Sounds good.
-
-Maybe I'm overthinking this, but I was envisioning a swap tier
-architecture where data could migrate from faster tiers to slower
-ones based on some idle tracking mechanism.
-
-For example, in zram, slots that haven't been accessed for a while
-can be marked as idle and subsequently written back to slower flash
-storage.
-
->
-> - Patch 1 introduces the swap tier as a swap priority.
-> - Patch 2 skips tiers above a memcg limit in the allocation path.
-> - Patch 3 sets the limit per cgroup through debugfs.
->
-> The effective limit is the lowest one among the cgroup and its
-> ancestors (parent 50, child 100 gives 50).
->
->   # swapon -p 100 /dev/nvme0n1p2
->   # swapon -p 50 /dev/sdb2
->   # echo "/batch 50" > /sys/kernel/debug/swap/memcg_tiers
->
-> /batch now uses only sdb2. Writing "max" removes the limit. Limits are
-> keyed by cgroup ID; a removed cgroup is shown as [removed:<id>] until
-> deleted by ID.
-
-I'm fine with using the cgroup path. In MGLRU, however, the current
-debugfs interface uses the memcg ID, so I'm more accustomed to
-using memcg IDs :-)
-
-Users can write the following command to ``lru_gen`` to evict
-generations less than or equal to ``min_gen_nr``.
-
-    ``- memcg_id node_id min_gen_nr [swappiness [nr_to_reclaim]]``
-
-
-Either is fine with me, but is there a particular reason why you
-prefer the cgroup path over the memcg ID?
-
-Thanks,
-Barry
+> You're holding the rest of the series hostage by insisting on combining
+> them.
 
