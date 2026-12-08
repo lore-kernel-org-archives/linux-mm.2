@@ -1,89 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69778606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B396606A33B
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MDNWPqYx
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VnrQ9k75
 Received: by kanga.kvack.org (Postfix)
-	id 8B2EF6B05CE; Mon,  7 Dec 2026 21:54:54 -0500 (EST)
+	id 252B86B05B0; Mon,  7 Dec 2026 21:58:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 88A846B05CF; Mon,  7 Dec 2026 21:54:54 -0500 (EST)
+	id 229D56B05B2; Mon,  7 Dec 2026 21:58:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7C77B6B05D0; Mon,  7 Dec 2026 21:54:54 -0500 (EST)
+	id 16AA56B05B3; Mon,  7 Dec 2026 21:58:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 598916B05CE
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:54:54 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id D2AF51C446E
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:54:53 +0000 (UTC)
-X-FDA: 85519298466.19.5A03EDF
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	by imf12.hostedemail.com (Postfix) with ESMTP id D6DF64000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:54:49 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=MDNWPqYx;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf12.hostedemail.com: domain of joseph.qi@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=joseph.qi@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id E8F476B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:58:35 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 742C6A058A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:58:35 +0000 (UTC)
+X-FDA: 85519307790.14.01EB90C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 96FE920012
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:58:33 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=VnrQ9k75;
+	dmarc=none;
+	spf=pass (imf03.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796698491;
-	b=OfDTX/PZXqUCnGPByamus16CRGmI1DBje3XZ0bCcnrJ2GKXrwN71C2aNvButCRg2e8Watn
-	mkC4HFN2Ui6SDPDaDUWhwotkj3mpiT6IAAenoIEzRzrSaPSCPGwuGKSqM1oXbPL6ZlYz2p
-	G+7d/+aRzZezpC44UifJjgfNkBjXi00=
+	t=1796698713;
+	b=GmDITvRZS0oTEdRLmfhBesRgH19j0uysnVZtisHtnkksoqF/W7Sdq1gWRRZbW7CRq8jFW/
+	9c/qGd9w+bI0S6VdJA6DWA0A4jcr0IzRHyEa511GH/81EZcghtWlHrsjoDEjVj9L8D2tsU
+	6dNvsl1UKIgRZomrE+byCNMDii5ZKLQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796698491;
+	s=arc-20220608; t=1796698713;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SZqeUxQOPb1xRS5kKy6xgqGQ6vsdvNVDXuXW1R+cTOg=;
-	b=Gb2Ihi3kHc4wLNBzYkAwhggY8Z/bux9WFM98zPClVXS3oCM+BTEV5I0Z6iAcIcRq+aE8Dj
-	A7UyHVilNZd+Jxj79bk1BuDDeb29tQbUgH6iptdvVZf31eS24yY0IyuVF2mpyLvj7krNJA
-	jOJMIDdl7GQ2wKjPMV6stKsuE7z7mzo=
+	bh=AszqYacMO6SRN1Vl2yxHidp3n+Wn3oW+RIF7eL0a8K4=;
+	b=NZqITO5jpTrfgfOq4uSs6eZnNoE67fI06f0Zq1442Vx0DSf8TAfPBWYh1Ms03bBH8Q4pS6
+	J7/Aeje8x5ojRVJ3sqDGaFY3IneuGQPauWoO5oTQWiY+GdRE/skXLgM8XMhuL+z/FISHkN
+	6W1TUKpN6B5hm2SzCUa96LWtCLx1Yo0=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=MDNWPqYx;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf12.hostedemail.com: domain of joseph.qi@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=joseph.qi@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796698486; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=SZqeUxQOPb1xRS5kKy6xgqGQ6vsdvNVDXuXW1R+cTOg=;
-	b=MDNWPqYxCeWsGuBODMYGjoEqaEgNQ/a2USj2fP6j5+BlklJBhUbqb3bcCkjmm2bBGxwcbexEJVSHWaMOH4n8KEncagFI9Snl2PHuyzf90VbCAQ//Dq2mTjCwccoW4QSRuNgS+HodjOrWKr5gZmG12xCSNwps/5Xa665mYdb/TNU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGejSH-_1796698484;
-Received: from 30.221.145.243(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGejSH-_1796698484 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 10:54:45 +0800
-Message-ID: <2fb0400e-0b33-4d6c-b117-b8e77574ef59@linux.alibaba.com>
-Date: Tue, 8 Dec 2026 10:54:44 +0800
+	imf03.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=VnrQ9k75;
+	dmarc=none;
+	spf=pass (imf03.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BB349408BC;
+	Tue,  8 Dec 2026 02:58:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCA3A1F0092B;
+	Tue,  8 Dec 2026 02:58:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796698712;
+	bh=AszqYacMO6SRN1Vl2yxHidp3n+Wn3oW+RIF7eL0a8K4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=VnrQ9k75g9atiM9c8+ArWgdHSYOFxk5hr+4xaFGolu22r4uJZoDCMmxO5qOKY/tk6
+	 wW4NlVUpT1fw4OQNwKY7vjU29QLwtpugrT9uGGnpKFC1wSPazy2wzryf0EO3E7Cb2H
+	 1htXNVpZUNfuO6WAYqje8ylVFV3tb2mGGB7HJyfo=
+Date: Mon, 7 Dec 2026 18:58:31 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: daejun7.park@samsung.com
+Cc: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>,
+ David Hildenbrand <david@kernel.org>, Matthew Wilcox <willy@infradead.org>,
+ Zi Yan <ziy@nvidia.com>, Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner
+ <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun
+ Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, Ryan
+ Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song
+ <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, Usama Arif
+ <usama.arif@linux.dev>, Suren Baghdasaryan <surenb@google.com>, Brendan
+ Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, Sashiko
+ <sashiko-bot@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
+ objcg
+Message-Id: <20261207185831.ec705da03a14188e0c416ced@linux-foundation.org>
+In-Reply-To: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
+References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2: use kmemdup() for inode block snapshot
-To: akafelixab@gmail.com
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- kernel test robot <lkp@intel.com>
-References: <20261208-ocfs2-kmemdup-v1-1-fc7319de03f7@gmail.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261208-ocfs2-kmemdup-v1-1-fc7319de03f7@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: D6DF64000F
-X-Stat-Signature: kodjk8i4znj8k48c3454s4zk5ukt4dxx
-X-Spam-Status: No, score=-25.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: q3d1zgeozi1bxb5aamaoo5sbwkukosho
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796698489-107725
-X-HE-Meta: U2FsdGVkX1/J0GFryOOjumDUP0AnzXhXtVhq11E/Hwt3Ba4IDlHfyoA5Is3boqTxGtdf3meVbqiOkHARFMkb7ONMTxs1UT4Dxflh+TS3jBmRqsgNXlTaHvBE0uzeuX6z6Kn/84jlqiIm1WZshmopNnmv4GKhOt3BIfEwk0KgRl1M/MjILrMc7QergfwpaB3Mt47WMpAWXIjQYQONE+MWItfVi9gF3jS7ArbIwrgD6M1/3Fxl4QCh3H4Vt0dR4TTZM3o+HK1UXv3idnLGp7NS99jDt28hCw3DyRGAuNE6NvzcMbTW3YkD6FF/jIvI5k6BvWIhHbQ5sCuUZdSQCuVPVMQ5sMo/UNSywYMhRwzJb5jFonSKeQZ49krxd7EgqkWo9cc7Vli3DedmNicBgoMkqx35XI9hGwETB/ejdXTRMbaf0wE3S4Jw2F9ul6iIdl99jnatZ5qT6KIP/P1g9q19B4kVCQQh3ZeY9QTp2m5LLFqsUCrYGERpu3kp8IKgM+MJhoG+M6ZUvAR2Jdcijr5Lcq48Stn8EHcLefeLtSed0nlbDP4d5vzZJBWUnXEwowrhtAHhRlkqbYZtMu3kGFI8A7QJ6bbo9WP9CrsBwuc2xuLIonAO/au0gRBEeLmQy/aH0elRs8hYh7Cd6fTeDKZMiiCWYUW3QVVOZam0YMnXHN+1mHVMXvEhoknQEBNy8y+SiXf0YGEEbVjDBvDy3A2pVVClr1IEPCULFZokQqSU3AjMdDXgYsSI90/p37gZBhj+BKJu4ICCHApQDnsw2fswmZ9p3DnoOLCHxmainW4xJpVgSwak7zaFlCjjAG4Q6+fVZgPlgyLmDLu5cketBJX7hh+UyO0uQzrh2OjrqUhgSglbqb1maI6ScjeheO5cyRBJ1HuATzNENLRJ2WTdf6G1HWpBH4iGGkIGccrXSmDqaR7vp0ACA8HrSukEEI6iRERlWN18RFu5aiL/zrc6Kn4
- J+RL/2uQ
- lyPRwlQUnGEwS85jsXyNwJl93QK9dH2+uLxEyZ7YB1oT4dwCl/I96mODVK7JUfBxKuC568vBN4Z7ABaqXsQJM85es03EFhbjeZvzyzbcTH0ZuDlTVv157zxkuFl+nWWI1TEgv4SbZ1+j/TBaiR7LLLTV4Vp3ab5BOy6V1OkRDdHvZxloHC3qpgs8HIilmkI2hCLkGw2Wfsf3JniwURjWsd2bITNlfhi7YTFaUucTsNYIXxe34Ne674qccdVN8iOGc5Ep+fXx3X3XuW7x4BsfDrx2ry3Y3DMMlBVPP9Ig1ytBIOXaBJdRhSq+33uJIA6DrsdxvE2QygEeM8GC80IRHwu4i5DnGbFET7fwNzO9j+DTi7cUEDvr4+4Ouwa9M+abxj5nU48EnAStZiPxK9lHRbu4UsNsg8pGXz7DTHsqkvD4+jNFGGtveG3T9vlnqi9PUMh8u4sRJjW/9Q0MghZMhlkYJ/ftqbavuUr7PCg5zA7Q6ZSiWte5eR08pYvl/rggpPMzboNWTEtM9o9zG6TnKwGAgPEyiyEKlOPkVp/tM0rqIK1+RG7lCui/LoJRFV0BVdiQ0
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 96FE920012
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796698713-958308
+X-HE-Meta: U2FsdGVkX1/HeUNRRvimpDWKcu6vOgVLGdqjCDX8c+xbO+VOoAOy5kyW6NlbfSrT9GhPydbLthXPAnN2DH2ZOIiVoQK0FRSel8If39ZamCsmdWDx2G5Yx1MmGCJdzML/S2/2+ryPhzvLUY1a5p8kTU5bOQOTIyH/mPBxS5rgLoXmTeIqrzKmnm0V0M2OEYCPbRzhTVuwYHzm1vbBCMBeHkWh4uQGs/2JSfw0BzZnxfCbCYNuRoyEcqgp1FqdX9tdEwKMqRujfEGbtT45yM124mVfv6x6egukUlFU3G50rJP9asO8liVIR9JWOsjOg+pX3yFRO6auMKVzwgcyqvHFGQLrDQo2zkT/+AjI6xvetUS+H+K4l5r356gyrqSbjzIIL2LbG/GAF4K/ODjbRPIBQNX4jxPOYJb5CQ3k9cumtTCwK1zWbbhRn2AH5k4zWWAlrIZh9SGO9wNcsDLVe0Bm5fdzOBcpfStNQLzCy8NiS5L0eDQVYhK6/rhNGGnGp+8gflOBNnfks0ayihLp4wzC0pTc7oS0JXV8dteY34KIR9g3WpwLZPseF3f10ySFTTnmvl9xRXOvB7SsYYK56wYOeToIpi1yvAfRydoRttwS+XEbOuUclFIf3PdZux7+r5XuZEAvg+kvk9JoS8jQt/xx28OXcPt9Tm9qzb0yLFBJV6WFziFz+wUuWyOXsgMINwWbUGmPfr5q+a6cavmcVsnREkLFVgTLeLLI6jlMWyzeW0Js089PI4XqxMgRMur4WIfu0YZpud3t9ToX9FRLslGM/HgYnkrdyxqw8qSxLky5Fp+4NNQQ3uRIjimBha+Kjve9tNnMqI/MS69XOnRoh8kquBHKtKtDALJEbdIkpHy4p8GopA2ur/AHTVVRcmoEZRfulh/ESN7NkdhHhRnoCuuvRg74b/xEbWadq7khird+CchO1iinL1NjUIeEx9O2rx4JzHbIEzv9GMtewrPBKov
+ X8jzGznu
+ u9y9lt7PmPUcCosoyO3CDgvNd9TY0Vn+I9vSNjk+Mtm5yHAD1u6KN9ChpCr0j/prw/ahZgCLci3P/e97M9Su7TdGYhlB9MjGF/Ziswli3+84qh4wkzciVRcn2ux7sslmJVOoSpb8zz1mxGbHje8bFFZsqqbXn5kl13IwccQ02CboKW0ufRFsQMQxjPRzpwdq0tN5oOzImNG9tbHfIjP2Ssig171xuUaM2Orhu80FRbz4rWEHMJXpQ3l1cMpyMAyYIa2kYmBxZJE/ceCByKMcCDLtZBrY/h00zcsXeL3X87b0TNbIQ62LfEjW8SuqkE1weNSjC4vf+zaIh0pCqv/a4t0VqvP6bifYU0E1U4EuLEztCCI4ubu1FcuFNbYCbHwNQB/S39YYkskedPFGqfreUvc7TOR1MAKttDMbgt8qgHIpXtoO3UTNM8nWzspaz/gZ5PnJKJjiLj0SiWT8wGwHsu4IowkQGCr8Q4G5f+vSIuMYT2ZjiaRanFNHpTkKmGrzi7PABAMA+eMLUZS1jcK6+zqjvTcyUf7lRUugM22iM4R9T8fGek61+frMDeatUP105P3Wq9lq6hvNlqffwOO6BHADMnDNdE2zrrpKIAlI7OlIFVjvlgnqgaQ7MqO4fAyU2SsBwDQy8ZEsgAChr4VSTQr9/SpD17eB2y3HeyCLJz3IDGUUqfaTuRNqM8eSX4lSyVcGV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,57 +106,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This has already been addressed in:
-https://lore.kernel.org/ocfs2-devel/20261207110417.733837-1-joseph.qi@linux.alibaba.com/T/#u
+On Tue, 08 Dec 2026 10:11:09 +0900 Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org> wrote:
 
-Thanks,
-Joseph
+> From: Daejun Park <daejun7.park@samsung.com>
+> 
+> page_cgroup_ino() can see a free page as a folio and then load its
+> memcg_data after prep_compound_page() made it a first tail page. There
+> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+> objcg pointer. Reading /proc/kpagecgroup as root then oopses.
+> print_page_owner_memcg() can oops the same way.
+> 
+> A PageTail() recheck after the load misses a folio that is freed
+> again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
+> instead, so the reader gets no memcg. Make _nr_pages an unsigned long
+> to keep the bit in bit 0 of memcg_data on 64-bit big endian.
+> page_owner tests the same bit to print "Slab cache page", so also
+> check PageSlab() there.
 
-On 12/8/26 10:42 AM, Felix Huang via B4 Relay wrote:
-> From: Felix Huang <akafelixab@gmail.com>
-> 
-> Replace kmalloc() followed by memcpy() with kmemdup() when snapshotting
-> the inode block before filecheck repair.  This simplifies the code
-> without changing the allocation flags, copy size, error handling, or
-> snapshot lifetime.
-> 
-> No functional changes intended.
-> 
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/20261207111358.DjlJKfBq-lkp@intel.com/
-> Signed-off-by: Felix Huang <akafelixab@gmail.com>
-> ---
-> Cleanup for a Coccinelle warning reported by the kernel test robot
-> against akpm-mm mm-nonmm-unstable (the commit id in the report,
-> 6a1a4080bd91, no longer exists after a rebase).  This patch is based on
-> the branch as of d69357a7d8dc.
-> 
-> Build tested with CONFIG_OCFS2_FS=m and =y.
-> ---
->  fs/ocfs2/inode.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/fs/ocfs2/inode.c b/fs/ocfs2/inode.c
-> index bf3b30da86d22638721f8cb9db15be57352e367b..e42e0a06e8840e26916388f6409c6ddc5d924175 100644
-> --- a/fs/ocfs2/inode.c
-> +++ b/fs/ocfs2/inode.c
-> @@ -2291,10 +2291,9 @@ static int ocfs2_filecheck_repair_inode_block(struct super_block *sb,
->  	 * taken afterwards would record that stray flip rather than what was
->  	 * read from disk.  A field by field undo would not restore it either.
->  	 */
-> -	orig = kmalloc(sb->s_blocksize, GFP_NOFS);
-> +	orig = kmemdup(bh->b_data, sb->s_blocksize, GFP_NOFS);
->  	if (!orig)
->  		return -OCFS2_FILECHECK_ERR_FAILED;
-> -	memcpy(orig, bh->b_data, sb->s_blocksize);
->  
->  	rc = ocfs2_filecheck_validate_inode_block(sb, bh);
->  	if (!rc)
-> 
-> ---
-> base-commit: d69357a7d8dcf4c815773d1f8c2f300b5dd19c82
-> change-id: 20261208-ocfs2-kmemdup-01a8ad7942aa
-> 
-> Best regards,
+Thanks.
+
+Changelog is a bit painful, sorry.  "mm: fix /proc/kpagecgroup oops
+during large folio allocation" would be more typical.
+
+And let's lead with the important info:
+
+: Reading /proc/kpagecgroup can oops when a large folio is allocated at
+: the same time.  Reading the page_owner debugfs file can oops in the
+: same way.  Both need root.
+
+The mm/huge_memory.c hunk alters a comment which was added by
+mm-unstable's "mm/huge_memory: set memcg_data before a split page
+leaves the folio".  That's undesirable for a cc:stable patch, but I'm
+thinking we don't need cc:stable for this.
 
 
