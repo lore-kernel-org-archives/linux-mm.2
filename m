@@ -1,111 +1,138 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7538D606A32F
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:53:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 914F6606A333
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:53:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JkAfDzMa;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MgJZlV/q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsxNdR/u
 Received: by kanga.kvack.org (Postfix)
-	id 217416B060B; Tue,  8 Dec 2026 09:53:30 -0500 (EST)
+	id 880976B060D; Tue,  8 Dec 2026 09:53:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1EEC56B060C; Tue,  8 Dec 2026 09:53:30 -0500 (EST)
+	id 858056B060E; Tue,  8 Dec 2026 09:53:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 12B5F6B060D; Tue,  8 Dec 2026 09:53:30 -0500 (EST)
+	id 746E26B060F; Tue,  8 Dec 2026 09:53:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D94E56B060B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:53:29 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 23C151A0BB5
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:53:29 +0000 (UTC)
-X-FDA: 85521109338.10.7532491
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 6229740017
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:53:27 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=linutronix.de header.s=2020 header.b=JkAfDzMa;
-	dkim=pass header.d=linutronix.de header.s=2020e header.b="MgJZlV/q";
-	dmarc=pass (policy=none) header.from=linutronix.de;
-	spf=pass (imf17.hostedemail.com: domain of namcao@linutronix.de designates 193.142.43.55 as permitted sender) smtp.mailfrom=namcao@linutronix.de
+	by kanga.kvack.org (Postfix) with ESMTP id 305E16B060D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:53:39 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B67D71A0BBD
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:53:38 +0000 (UTC)
+X-FDA: 85521109716.24.39A4E00
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf27.hostedemail.com (Postfix) with ESMTP id E972940014
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:53:36 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="FsxNdR/u";
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741607;
-	b=G+EAq0Qqs5vR+v6aSf7Qs31spb2Gs6UkDpDrn7x4L8XJMVHt7NNF6IsFRwWq5X5hrLp6+X
-	VP/v/OLdzx4VyOF4E4lBU2L9Sr5oTwGjXTXzvHc3JYgm2TNg/ThwTC4VD3nbdiO8MdY9UF
-	2t2xTUjQi+1C+dBdCRdpb7YVQPhait0=
+	t=1796741617;
+	b=R2OwytPfeRSjHsolSQDh1Br22G+cz2dE8ZhxIFryEnQO+GvMEW3WCZVpOj0zWxR0GgczGs
+	gfaAFb+ouZUqLy9oFhaED00daaTzx3VJzVcCY9G6Hzf3ViezK+muwswYiO//Xd3GDUeBuI
+	MndR2gtF9KQjLzQK0JbxMwIDztgvpuc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741607;
+	s=arc-20220608; t=1796741617;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
-	b=pHXkKx4YLURZVJt5ykKK9w3GKEG0eTD1r723wzYBjIr8E8j/EWa3BD+WeqNODIm1fuxlwD
-	dKStP61fxkC0NofYo7EOpqxUC2LgBPFJmRdDI02/OvNRoLwDvXLaqHBPkgh+ZfywecTXnJ
-	j5TZFP6mTeUQJPTt77BDnLrFJ4hqVd8=
+	bh=jL/PeC1ki6MaW92TOOXt+fo/Ry5vliRTBnIc021Os6o=;
+	b=mBGgveEOdFN1pLcFkeE5w6K3zLzWbRS3n+WGxnCGXHZEc54CzINHsaAERgDpxyuADMcv0i
+	gHOb+zY+6heMvytT9o3KJ5kblyw23JIm1CJf08DwsVgOVhyndiFALYi0aqgj2gZaD99AYk
+	WYPLnMuOg9trb39iLt5yG0EfWT2eH98=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=linutronix.de header.s=2020 header.b=JkAfDzMa;
-	dkim=pass header.d=linutronix.de header.s=2020e header.b="MgJZlV/q";
-	dmarc=pass (policy=none) header.from=linutronix.de;
-	spf=pass (imf17.hostedemail.com: domain of namcao@linutronix.de designates 193.142.43.55 as permitted sender) smtp.mailfrom=namcao@linutronix.de
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796741605;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
-	b=JkAfDzMau039BJNEvIFZK1TKuvYZAR+fDLr1nlQIp5RijDk1Hcpgrkozk6jbWcUvMtnGht
-	st6dIElHkiZA3wjqeO3pamHAxTuD6PhaO7oetAk0JN0/82b9bEjvYu8ZMqIBomq3DFhU7s
-	txcgKjUCMnNfnEiDZc+MN/2qSHS1tuCyCnznf0h8PSg7K28fNZQict4kzbd844OP8LX22p
-	4ScuBwV4/Z0/990n0d8KIAXSyIjwfr5N0qpGO2Cwevsqnbn9Vk1k5f9t+5IUUuwKhaZd6u
-	sGFGb6NgDvJudJbZm0IJzx3Kt6idWikhwGpmKfXqO6fz4dh0bI1Ugj8iNbHOAA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796741605;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
-	b=MgJZlV/quSCbTo5e8esTZujGW3WUu+m1nk4Ks33tpaO3W+yBrJLYMoOz0U36MeWnsEevz0
-	v7AxUj5i8UlNJVAQ==
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Alexander Shishkin
- <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian
- Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
- David Hildenbrand <david@kernel.org>, "Liam R . Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Andrew Morton
- <akpm@linux-foundation.org>, linux-mm@kvack.org, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Balbir Singh
- <balbirs@nvidia.com>, Justinien Bouron <jbouron@amazon.com>
-Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
-In-Reply-To: <20261207110400.1032794d@gandalf.local.home>
-References: <cover.1796634200.git.namcao@linutronix.de>
- <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
- <20261207110400.1032794d@gandalf.local.home>
-Date: Tue, 08 Dec 2026 15:53:23 +0100
-Message-ID: <87o6avj02k.fsf@yellow.woof>
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="FsxNdR/u";
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 81F6F62609;
+	Tue,  8 Dec 2026 14:53:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317891F00936;
+	Tue,  8 Dec 2026 14:53:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741616;
+	bh=jL/PeC1ki6MaW92TOOXt+fo/Ry5vliRTBnIc021Os6o=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=FsxNdR/uboup/qVnjVpaEXYQTd59Qs6XrTDBPGVnxE9Z2Y//xrmMTTaRhxqvTgTHk
+	 TlI1fERNCQbjXPXTUNOFLZBzgMBvpfb9u8UePtR8eqOvD2qjeiO+d1ixK46Qa/ZPfw
+	 Vo+RfIU5koqWFVhVkuSIuX/MrS1UL+zNA4QlQ+e5swhyGbRUfT6khu2YC/juPViiyW
+	 GN/a28y6Pq4PzhrxF/erRwXkTNtu1pG3cWZX21yDyWJsQT3X6/IdPTpM/BqqSM6UqW
+	 98YR/zAjic+X43ZlefRHYE80vS7OXwowJQEowyWmIAEzSoqV79ximYlBZrNNADWUKC
+	 TFNN9AHbRkL3Q==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Tue, 08 Dec 2026 15:50:05 +0100
+Subject: [PATCH v3 13/33] hugetlbfs: fix integer overflow when punching
+ holes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Stat-Signature: 9udjcwrimsqczksr35d1axkp7pts1b9p
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-hugetlb_fixes_2-v3-13-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ Sashiko <sashiko-bot@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1972; i=david@kernel.org;
+ h=from:subject:message-id; bh=FyXQ/4cs4fALfZd+fDQNZUxO6Bv8SQGImjDAvrKF4Ec=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCUe+skrr5sfpZ+/fa2yfvpmP+GUguPBopuZm91qW
+ xbcOXW1o5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIlIT2dkWOn28L5EhvSKRROF
+ u1dmOjZuWJWYsPXkHpmzEyv6/82/qcnw3/es3f0n9kyBZndFs+yuC+2+dt/l2b8Psnur7f7X/7F
+ m5AQA
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: E972940014
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 6229740017
-X-HE-Tag: 1796741607-216297
-X-HE-Meta: U2FsdGVkX18rtxiUaGSBqr1LVdOu/zTsxKip95ixhu/5wMMEAkegw5aLIgLDIm9JrxPhyJYB/BG1I9VDmKaDtdmBERMedS7qjFNBfk0Mp6n+M0bjTQsUYWNp84MCIr94o+PiatuB5ON46FfBgdJlz6CLN9D2y7rW0RxRwR1Ze2K9oGciRdBhsKLANCgnU79lj5HXxszxE1wEpzLObgm+pOxa23nZxQPFNDJmxhvyJV4Ok1TyjXfyPRmckiPQjP2Mh/PdtKmSZxsuLBi1OJWdiN52op44LV0DnIvVz6biDUEKwzOfMoph+tegZ0XzM9bf/XlgKnY/IadQVn1OhBdR2nSNQj/IuRZzMh5q9jVVNYKx7X5b5W1ODHBq7NWJlnYswdq1wcoX8UKzNg6EWfRgvD+5R6qenGzx38P1XDUJx3K6hnHkDRjUDWCALPdZ9e67EC65w4Q2SRXcG0fvym6hHDriirWqj52OOXpKCixZT47ih7zgM6cV2bNjb+jZGrW1Cl0D38bk3HiHTugTf6m1AD3dvkNjMQ4n1yVrFH+zqWHaDBVBiitMqoCyF620APSb59z2X+e+foO/UwfQJEK538Vt0t4QXrNHP3rvYQCz0t88j2BO+lPD7hQi0EBJV+XdZEXUmsUOignS/W3XV/J4On8YW5p8vjANMFTfn2H36KZOz1+K8RrCGmJgs+7yFK0d2pagVsxInP6un1TZ31Xqcf/8pV7ZMm3JNFDotL3Oq9TzMAd6fKXrQSI5frYvG9Mzye2im0TIhOTiD6BKWVm9WWANvAqAlOftxmFkbFXdbhLzTr6x2OuHErhKHRQfCCR7QuZCex6vj+JgXrXBte1amiEz0aUneZ62fFnt3R9DZWHEy+FCp6L7dD23+RzwyHrvQSlE1xok8F2Kf4asb+GvDmhoS5txhvPwu9SM0RjZI11VUZATi4bomKhzxE73Bc28OOCqE6x7Q/u+TRCD1sm
- MiQL2LOB
- ygkviZ6eHNj9VQIUOO4wDKSYbLBlDPZW0GagMfdQ3DKxIcwC6q2YwsvZJwUhkkLEYHkdSNonnROjYEzD7OTlA308guyc3xgC5CY2QkbqQecFznAxLMyOp7pVEtp63mso3bwPN6knyRPtOa/7VisAagcBfSG9gsIwXtrru0RMpSnyzxMHFa0teKIEFpmfq1z335YfSnBq4lR2ntAAfYSeUoW2+v8Ot6YzTxcDHlNY2js9+zf5DP9Hmus6kSrGYVAM3cN8tb3dUYgFsFvBr0lT8QADpvHqL3DSfV2hUdtQzJJuLff2zAR7in6aD9TFQgD8XOF5bYiD81klVCX4otBbBJOXVf/uMyAIF69cmFX9yjL4VBDrYQtBjwBlu587TH0xGvp/taWL1xBh+s427qeAguJJXErzm8GYXH0laVZg3fqmmDIbcApsKDTHZoCBL4DhXeGaHJ8qpv6DBFtQ=
+X-Stat-Signature: yramypajxheykys7kyqu3ssfyicj37fz
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796741616-503031
+X-HE-Meta: U2FsdGVkX18FV3vzuOXDKPKW8bFL0Gd/ZgX82G3pjtugdTbpMfR5qfrzbfJWtdty70KGl0nqBIuBSy2ohILA2Rk8fbJbPAfObXMpnQTU5hyDUuSkz7GkxbXZBBdMeDp97x+cTwK5Ocv/WjcTU6Op+Bl2AhMC+CqWcLF+ARR2BlaCWVsJAp0ACqgx+lCJuNkw4m9ZQ+0NcvabKY21qWUspv+Bnq6LsnaSWRWDZYF8oZilR0C6AFqdMAxBLTdf31hZJI19bVISLv2LMVj2HVVpR2ibwoNrqMBlJ+MC6ZVwvpIIY/UjmugKVFShdQszpnYRRNg63dUSbieMssthmWTogndcJwug75CgX7fnS28NP4htYZJn50Ekf+4thsdmkR8ujyu+u0mlMj5d07M2T3UHw0Q/GlsLZ39TOigy54Gi/JG+GxM2SAC1WHZ6TFd40tnM2XXT2DAXD4GPqxTNLPSRmtGM0++NMBpVumyG9HrvJhLoK/3BsNdIrN/Lbn3yjdSnjlT8wATHGsc2E8CekDyC4mkuCWbQ/rITwlS3YhAlG1t5AUgkS1/df/70HnL16yTLXl0zTHgooQqDbL9z2T311RBqBFR6m3umNycCkrjinIwVPMPenVSHZg6gGQSicIwojiweggkDXcC7k8tliRCrnhQPShxcENJZaSbc0ZT5VlzzY9lqZFxJNLuiWcDA0Txl7txM5cUGk4s6YbMfINzbbMcgklTjE3D0BPUAbd8WSfgb/gaqRcVqePuwgPDq0DNLc05pTk61XLnx+8sEme/4F6SPeiuYqF8wiG0dOYd///dSteoO6H3+LlsdLJnFBWwUh3l4zXvqUe63kH+9X61eAVScwjr7qqPpPko8lpU6vAIMlObmrsKlw5EPGi8nxteVGD12MfrztAoGi12mYNB0pJI4LqYNlGmjI0FP0Jofazcyrn5vJPwwQYXKMX+pxB4fI17sQXUuZYzN/FxhoPr
+ QVAWkOLi
+ womLbtzA6EmWMS84uY/U+N8ZjIuqT2bfy8BMAzyR1ZCLt4MXCDdpBpEMFLt+/IluFtbWBRYd6tU/N3tm1L+ac4AHrqsf7qF7USn2ROjh8avIjLruRXFV2Xal9KnlTxEhziUPeCndniUZ7iuesD8JWwBMEu0P1TG5fBNjA1Y/xpG2x/EGOW1Nsez3NQ/QONa7YwFwf6/8qQUNCX4LwudqaOG19D+asWof4ZLkCSLVBLOyDxwzY1w7C4rCFFGCZzS1sV3/+8cU7+z20Gk28UZIsQLpplhHuvuSatxKqzVYTgQ2ukKnifjig7p8gESbaksSccZMrNFlxGPNFQ/pjj4294JfT80dBHzY/HlzZbxMc0Um/zD4mECfjHxPMkWR7GHQIRoNQNOu/pS6JwRD3a5sKCkXLjlOiu1b/fv8JAdyt7utRKM+n7qpsXZJKO4i5tkqoVyphdPi4YGCD9qbt6wYhiMxqOy9GPGZ5UgTNFF6OOHSWwCi9Hk/llfQgsDYem6OPNdbGO56pbMBvp3YHIEq7bDfGNYBUgCxbhl9OTd8JpyKXk0k=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,19 +141,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Steven Rostedt <rostedt@goodmis.org> writes:
-> BTW, there's been sever requests to me about timing the costs of page
-> faults. I currently do it with hacks with kprobes and function tracing but
-> it would be really useful if we could have a page fault entry and exit
-> tracepoint for timing purposes.
+hugetlbfs_punch_hole() rounds up the offset to find the first full huge
+page in the hole, and zeroes the partial huge page before it, starting at
+the offset.
 
-I think the best places for those tracepoints would be
-kernel/entry/common.c so that we can avoid the work for every single
-archs. We can create irqentry_exception_[enter|exit]() which would be
-wrappers around irqentry_[enter|exit]() with the tracepoints.
+However, if the offset falls into the last possible huge page below
+LLONG_MAX, but not at its start, rounding up overflows and hole_start
+becomes LLONG_MIN.
 
-That would be more involved, I don't think I want to include that in
-this series.
+Consequently, we will zero from the start of that huge page, not from the
+offset.
 
-Nam
+Reproduced by allocating that huge page with fallocate(), placing data in
+it through udmabuf, and punching a hole starting inside it: the data
+before the hole gets zeroed.
+
+Let's fix it by clamping hole_start to offset + len on overflow, as
+there are no full huge pages in the hole in that case.
+
+This has low urgency: hugetlbfs supports neither write() nor mmap() of
+that last huge page, so only something like udmabuf could place data
+there, which no reasonable use case does. No need to CC stable.
+
+Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ fs/hugetlbfs/inode.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index 4a92f31c88e1a..8ac8925d7ad8b 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -672,8 +672,12 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
+ 
+ 	/*
+ 	 * hole_start and hole_end indicate the full pages within the hole.
++	 * If rounding up overflows, there are no full pages in the hole.
+ 	 */
+-	hole_start = round_up(offset, hpage_size);
++	if (check_add_overflow(offset, hpage_size - 1, &hole_start))
++		hole_start = offset + len;
++	else
++		hole_start = round_down(hole_start, hpage_size);
+ 	hole_end = round_down(offset + len, hpage_size);
+ 
+ 	inode_lock(inode);
+
+-- 
+2.56.1
+
 
