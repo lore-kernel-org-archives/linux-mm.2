@@ -1,119 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8A44606A333
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 16:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D7A5606A695
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 16:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7Rs1/+f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZt9r+B7
 Received: by kanga.kvack.org (Postfix)
-	id 045BF6B05B3; Tue,  8 Dec 2026 11:38:49 -0500 (EST)
+	id 00FA16B00EF; Tue,  8 Dec 2026 11:48:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F39416B05B4; Tue,  8 Dec 2026 11:38:48 -0500 (EST)
+	id F01686B05B0; Tue,  8 Dec 2026 11:48:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E4F866B05B5; Tue,  8 Dec 2026 11:38:48 -0500 (EST)
+	id DF0816B05B1; Tue,  8 Dec 2026 11:48:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C1F516B05B3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:38:48 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 43731140157
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:38:48 +0000 (UTC)
-X-FDA: 85521374736.30.1ADF498
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B84046B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:48:46 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id C3414160151
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:48:45 +0000 (UTC)
+X-FDA: 85521399810.26.5602912
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 93EC014000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:38:46 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="D7Rs1/+f";
-	spf=pass (imf09.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf18.hostedemail.com (Postfix) with ESMTP id 045B41C0009
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:48:42 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fZt9r+B7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796747926;
-	b=2eTMZ1H1NxzS44LjRtQ8f3QHedZ8dreoIUwa5cJGfI5la6jG+ozAci+GUM2Rmh+13tS1wX
-	/6fxqzGoN5ch+eZtcIA4eRlpazq08U4cyBjf8Ts0gZCh6nehrUKBj8fX3sjqXUrX+J5ysD
-	bmbz+TwqMWaFyHEMzfOgn94Fr/sMJXI=
+	t=1796748524;
+	b=ghQy9NNtlRltZOGru5i8Am4K4i8MW/fXzS+rfzwWFm3VtMYkYZ2CUskqPZncC4I+kK2Wip
+	N2olzaAvM+XiGI1fgfVvco8nvoPFkCkcYvbu9lZ6hmMbIuYtbUgbQA5C1cO7UIHCZFVa1U
+	crU0tkK66Yc52B1ZBO8HUK3skizZAFs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796747926;
+	s=arc-20220608; t=1796748524;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aJyQtWNYRGHGZUjUHNS2O4aMtqFCVPYHVp4HXBeDnw4=;
-	b=iS6XAlKRqbgu/QLQZ1MPsm84CyKsxNYXHnCBBFMutv8NBnsPSJx6f5Cs5qVT/3UCEehDCu
-	zKhhJApq1a2NAaLba/mtUcgs+4w81t1dbQR1Iak0N/jYltDyH6qfBAHyO8PE1pZ7FmLqf3
-	P02qXoEctwWrjIv1trjYEcetbeadL9Q=
+	bh=rNs5qDwnsnUaUF3xRv/W8EtfrhSF3iDKmvzGBrmXciU=;
+	b=fAUeBb4AZncVqEw0Sv4TjFVZA+PJsn+ybG/fyA2AtkcYsEijpjxMCfMeOyr1asQI2c0KzL
+	PotwKwBJ0spchdnDNKeqzrY2WIl1Uqd6uZuHy+fCipF16Yz9KsguevTVZBXS6pbEotl66S
+	nIKGmKOtxjCfpVwq7s4WElyhzPJvTlU=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="D7Rs1/+f";
-	spf=pass (imf09.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fZt9r+B7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B978340C40;
-	Tue,  8 Dec 2026 16:38:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 327301F00A10;
-	Tue,  8 Dec 2026 16:38:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6B36C408A9;
+	Tue,  8 Dec 2026 16:48:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3ECE1F00A11;
+	Tue,  8 Dec 2026 16:48:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747925;
-	bh=aJyQtWNYRGHGZUjUHNS2O4aMtqFCVPYHVp4HXBeDnw4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=D7Rs1/+f670T5v1mDUJ1DibkJXj8lk3AdYOjeMd00TrHF/q1c89W4CiLv559srAPi
-	 RjbQXZE1bqbpa5F1DJx+orCIEpDVgBiJN07JL+R8AfS33wzdkimb9bbXc1YvPmI7cp
-	 KaqlbsVkK1A5pP+JZuh0Urqq748qlNuGS9ajJFx1dCvT86r+1Jj5OSqlQGu0CShsyv
-	 Ihyt04a81A7BA+wvQ+F5fhw41jtLNdTkRQ/J/cfHKKlm7NM4QVxiCVOzXg3LjRXZMF
-	 AY8J6xvf7jQyoz/uG2eDzJO/7VCwOInZnakJPEbkx8SWZ96/WVsaFkuHpF6ejVV5uW
-	 3t2LmEf1jMgIg==
-Date: Tue, 8 Dec 2026 18:38:33 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Rik van Riel <riel@surriel.com>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 09/54] x86/mm/pat: separate CPA request flags from
- internal state
-Message-ID: <axgyiR2L3NJMBd_K@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
- <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
+	s=k20260515; t=1796748521;
+	bh=rNs5qDwnsnUaUF3xRv/W8EtfrhSF3iDKmvzGBrmXciU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=fZt9r+B7UCQ23FbNn9IJPnotemMGjpSxPkUBLBiSK4G8coIjgo6NI7WS3xkCJtRAH
+	 Xv2eYytolGTZUiGSrbTHoet3H/e8fxFOYHSrnYMuVRcC7utghzi7Bk7++hW14rsLj2
+	 i1cOiCjjhWy/DsFluL4iBPkD60y2OH79SRlaDqUxzItqoJ/pCZqNULjxuzcGf6PutE
+	 l4imWBHhlll8T+bf8zTlweegEn4AnXwilAhG04FgBW3tXef6Qv/O5LGBlUlcnlJvL4
+	 2vhUSu1PgRvZDAmnAtkH2pZcy7pcIM2n0GNLRi2rFWOhvxfPPNeNu9FqVly0PwF8J8
+	 WTFJLuBdunjwQ==
+From: David Hildenbrand <david@kernel.org>
+To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org
+In-Reply-To: <20261208082841.24611-1-azpijr@gmail.com>
+References: <20261208082841.24611-1-azpijr@gmail.com>
+Subject: Re: [PATCH v4] mm/shmem: don't allocate the replacement folio with
+ the folio locked
+Message-Id: <179674851943.1387304.9056097039547206747.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:48:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
-X-Stat-Signature: rgj8qxnd9qtqu9pmrgu5de9rninboqsi
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Rspamd-Queue-Id: 045B41C0009
+X-Stat-Signature: 1hn3qp4uxmkr65dtb9csuda18rj8tp9q
 X-Rspam-User:
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 93EC014000F
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796747926-577350
-X-HE-Meta: U2FsdGVkX19XwZVnfhtlrdZQ6CRWbMue1Zw2iYvz+HD+SqyeZmW8nLgXGz6zwIX56DoCAjkD6lT9UAz+wnm4PMtU0+mgZrLkHSrDsv5cXG3P+dORyR9q1zgCLWrC+eY3F7YZpsZ5Mpc0bSJxwwvKAmybkK9Rl3Ko3pf2qHaCHXkyp+ZUfA/bsRg9CekrDTyyW6zH/GwXtSpZ8OOru2pFSVxho27UHaRvyXhLGZ8F7rl4D1PCDrmpoc8pBFrPppa3+Ak7Ebl1B+8Zg6Bvfm+PZ1GMW4loREcTg3Eb2bo8UN9bIKGkSGcEkf+iihU+5nkKlwfhf0H3sDgLlrRoAjnO202aTvivOLfGVi5G8gHcqNa9Ld7TQqWo0mL+0zaROszCRplknM9tob8iNY0hqYCVNLCcqABDDQ0Lmy1M8ryVXVR4vLyu2jpp/hO509DMpK4JfSyabAPNXzpvlzO5KS8SF/P7guHiT/oSk6qdZcVuRc+IXXvcl6a7Nv0sGC9a5NVV3hvxYUb9GM/GnDDKnygO6q3Gyy86KXeiLEoGw/y4DRHeNTekLE2o2ZwnzZrVxcPdXv/qy+wiX9QF69prx51kpfdZFEnjaMdbR6xOb6WFTTSiWhY6dGGC6OrTLnk9Hm1nClnOTVridr+h48oBEH5e+DWG0enNvMWWuo7rfJOD5O6+e0clXSTILxvCNp/IH6jA2VeK3SjdnJrpEJZXozO68LPd1672kqGFqbaHHaxhqJQoRD7fgQPWIDauyOc+F/v/99EUrfdvNrLNSyyMOTRjqK/6AOC1XIyVTaqfMCjGA+nvpkCTE18ZrQayeqaS3e7/PFNGlQ3UCRfFkCW0N8yeKvznXdP49ylVbTx3Yhth3XmOFkTBfSrnEjwymheMdBlzDfMq+/POKiOqRkP4LaYJsg2vKlkGiJu92biUaWQ14KpjMhv8RQT12EoqSWHXVeCT2BOEVTnFpU9Ttd073Ar
- fYS0Mvbq
- F0uRJEMrzDm7IiVw9lQgCdoAprEcG5HR1YMFPFgKrkstpQ6tPAXgmDtLy35SxqHvY7BxbpCIy82EP/coI100KfgdcGRq91yvG4Pgvx2I+XHcW9q8AVkUv7YrlCLpxZShpvacakDo+CSooOrfJYMaNQ6lUG+XFeEr2/KGtJH1ZCiUMiGZ/4U0gI/OXQPzMiObi40DbprWbAaH7/5myCIC1TDez4gLgB8Wczybx2G/k6QFhRDNrj8x9k8EldZshB5HRKPKq/1oqRuTnCKZFlXL7NCFMpR4byW1ennnkcHebz6T0PrmHTOq6sM/wanlErnQI+t5L/O0B7hUsYu8sP0RIqbjARr6zL/IvsQIUCoyIk4lbtbtjjcPGDdUyLQdcfmRteGwZfxkYydmYwH8x2ABoPU0BB5prVWaXIZm+18/IsgLO0PJpruopcCaG4h5VnjA9Mt/rlTqWlePb7Hl8Cxh+XWSmKV6Gw97AS/DPjKor9AsnFlNa6H8bGNPc14YmoI/nBgP+YrsRr0msoKhztKm5temTpSUYE8p8zqexQ6/TXsF2y0FWi8rwcSmK1oCHp1xHU5nV
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796748522-586679
+X-HE-Meta: U2FsdGVkX186Nr9eUIZvvApyZTRU1QR8CCZNbGcadopNnFndT/rC/HI8CaX8WLoTfgMZg00N0rgRt2f/sjl+XG/YjCzRi5RlKKcB70mWkFSF8RbojoX9SJd+yldVwAjsf2lm+U382r/Z45O9p/h8Bwj+QfdovLrJ14qd6u9rmpOJUxwp0JvxD/3CNSnSBSzKjgklTrzhdySvTWZ4F/9frvFUiPH82BHom+8w8N/aZQCUVknU+o4vvNG6nirIEY8BGRPj0tSd95s2BbCoCnOh9Idn+ucrIZoNXUtftxOMsGkVSNz92nuehWCUJdoviAeRCG7W9mqLAw9u2VJeYjjypZvc6Ef1PN9klWb9r2HlnAonGHPVoVEFn7fq1gJ+rv5tevV4NgsGp/n8bk1efblhezVk0OtxIovgrRPNopBRmKcMbF2g7ixsIMce+E4RyCr4Gds5FCv+ACeG6qv6mPEPO/OFutWfv6A9npUmlOfuJzt02i9j4+Bd/BpH1bbNxRWldoI53Dxjz7Sp2Cunt14seHfgwlDigRnQD7ULzWENE/jz1AQJijQE08Vjg7cDequzC0JF0XW3NrgvJsKz99GJqtTkgz4TvFotEZUwgX+ydOz/YVda2OE1Hx/rrKhR7qzunYByI7gsXY/d5SGW2cxDQGL9Vru45ouih7a6kan7Gv/+zHPPPlpQ3p4fXDYKGFltiZCPmHHs4iAeMqTgDhsWefeQn8tYKAm8uNOk5ieZYdTM6wb56s0cdv72252ytigtx8CVnRNGrtGSZ7aqe5hJv6ul5t6xaDrAQNqyr+9nTP32PDt6r3UjwSIOhMNIMl7KGJGXEfX2BfEu0CWe8Tg0lcHxgCk8583IU/LK3RoA25WPwWGcVFQEYp6KoPkoQ2jFGkkQPJgcrYxV0+tTnEm5l9WLxB/mF5jt6x0FupuCXQxmtxv9eNob8B+Zw/j/tLUS0pHFCa2Jone8tzj0G0Q
+ rIhGJAqO
+ UCCjqcWEQ4iKCtX8itCdBO0Rb4lE+DOeEaHlz6VVBhPsQemexa9geTYBAnAEPobddsVOF12JYeRr/N0gAxfnlGZDLFdZKxmfroF+TXLMRbEIAGOxLSLGZ1SsULbprwM3OIX7o+qiXh6hPGTMNON1jh/3QwjQbti58jGEpsX0uUeBO+gJBVuPJoVvR/m1EYBmF2V9DPSpLeI+p40jzgqg8LBmw6WKUGGEIWxJCCKAUDay1q54A5poK1DXEkO/5pfVoYLbknqVf736KhosaJg1+2GJSjNBJRMYOoPDgmglyXgzJkS6LIR+no/MUZcIUsRZtwpn+OciTC+MgZSUDpcROdY2WFzGVOP9Rke+mm3qOt1h6X27W9cwI8xudJveV2Ee8E8JwYHO+LCas2P5Tk4P1dC1JoGsQRn6i5WD16TN2lNdpoUAWzJhcY1bv9ztrEs7iawh8pvNaVpvdxE2tRatoWrEMQQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,47 +97,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:21:53PM -0500, Rik van Riel wrote:
-> On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> > struct cpa_data has a mixture of flags stored in the flags field and
-> > in
-> > several bitfields, such as .force_split and .force_flush_all.
-> > 
-> > The use of plain flags and bitfields for caller-requested behaviour
-> > and
-> > internal state management is inconsistent: .force_split is a caller
-> > request, while the other bitfields are managed internally by CPA
-> > functions.
-> > 
-> > The same is true for CPA_ flags: CPA_FLUSHTLB is set internally when
-> > a TLB
-> > flush is required, while the other flags express the desired
-> > behaviour.
-> > 
-> > Keep caller requests in cpa_data.flags and move internal bookkeeping
-> > to
-> > cpa_data.state. Replace the bitfields with CPA_ flags.
-> > 
-> They could probably be a smaller data type and get
-
-I keep the two unsigned ints :)
-
-> packed into the same unsigned long, but for cpa_data
-
-I kept two members so that request and state bits would be separate without
-the need for accessors.
-
-> it really doesn't matter, so ...
+On Tue, 08 Dec 2026 09:28:25 +0100, Jose A. Perez de Azpillaga wrote:
+> shmem_swapin_folio() allocates the replacement for a swapcache folio in
+> the wrong zone while holding the folio lock, usually with __GFP_FS.
 > 
-> > No functional change intended.
-> > 
-> > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> > 
-> Reviewed-by: Rik van Riel <riel@surriel.com>
+> The zone check doesn't need the lock, so allocate the replacement before
+> locking the folio. The folio can't be split in the meantime, since we
+> hold a reference to it.
+> 
+> [...]
 
-Thanks!
+Applied, thanks!
+
+tree: mm/core.git
+branch: shmem-7.5.misc
+
+Applied patches will appear soon in mm-next, followed by linux-next.
+
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[1/1] mm/shmem: don't allocate the replacement folio with the folio locked
+      https://git.kernel.org/mm/core/c/d0426356
 
 -- 
-Sincerely yours,
-Mike.
+Cheers,
+
+David
+
 
