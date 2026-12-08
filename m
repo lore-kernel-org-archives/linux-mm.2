@@ -1,104 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0A49606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97251606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/d70e2Y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZPaOmKk
 Received: by kanga.kvack.org (Postfix)
-	id 918A36B05BA; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
+	id 2146F6B05BB; Tue,  8 Dec 2026 14:25:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F05E6B05BB; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
+	id 1E8EE6B05BC; Tue,  8 Dec 2026 14:25:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7DEA06B05BC; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
+	id 0643D6B05BD; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 509726B05BB
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id CDA8A6B05BB
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id CB52A8020C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:43 +0000 (UTC)
-X-FDA: 85521795366.07.599F070
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id BF92540006
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:40 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Q/d70e2Y";
-	spf=pass (imf04.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4470FC01DC
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:45 +0000 (UTC)
+X-FDA: 85521795450.08.D7A9D8B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 143F51C000A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:42 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jZPaOmKk;
+	spf=pass (imf20.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796757940;
-	b=QMYy7ChJcWjA5MNjTjIXOkBWTsGGH5do8vs3uOaxs1uGTpi+RT/AO9leyG43OguDkw3blW
-	JoooJp4g94kVA9XwbztQrMxjnrvoky1e1K8SF9AaJ3arlOfC5/suCA07kjFUg1j5CbkJ3J
-	wCbudy9LG0k3S+9i688U4xHuXJp7t0s=
+	t=1796757943;
+	b=phklc+M8SshQW11b9XFtymRGdBKcOFxk1HBz+ZK5bJN35GM7Y6oMVvDyQVPeNdAjjAylqN
+	s24PZhHT5UQq2KplNYpte0ok2GPyKIs2ui7/OWRrQmluDvUDYnI77ZQgB5najr1Z4W7KED
+	b6ShzkDmIzeHQCQj/+P5fA6x7UIVbng=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796757940;
+	s=arc-20220608; t=1796757943;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+S28tO3pgRCRuF8+0AxUsyKIwmqsqQIIdio8ZN/zNos=;
-	b=NHB2zrjpdDhnbRI8DgB0f2aZ1IcEgjWSvxOYBc0uERZaCb8yUggraYz2lEnxYscpOzXkDv
-	aKmze6HNQivxs7gXXQE0I64MiXPXTKomkNh3cb0BT5jKvQG7iCWUjZap3ZmFyJXK7Y8jte
-	FklgHol4Lo2DREAa2VZAYdv0A4z9Jms=
+	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
+	b=DAZBmV2uXCNxT+O3jbkxoiSBtRPT9z+4oNDDmkZztE5ADn4gg/tQJdbbMk1jcSv1hdS4z+
+	K6Z9BxTqhagRc2hKIOCwH5wGc5Q6aJgzc087MyDtyuQHhuKcq4Asj0Ztw2Zy/5Nx6S1ybI
+	UDU042JWfiak1zhVjwb0HBTGqx/GgDw=
 ARC-Authentication-Results: i=2;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Q/d70e2Y";
-	spf=pass (imf04.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jZPaOmKk;
+	spf=pass (imf20.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5045762739;
-	Tue,  8 Dec 2026 19:25:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4FB6A432DC;
+	Tue,  8 Dec 2026 19:25:41 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796757940;
-	b=0xOOA1RrZalonoxTnjoAoejlnxYBG9LeR3DD3wQ9haoMmMTtgbmzzuBxPGUSyj/yetMt
-	 4sL/qpUvpZGZUup6frclAQ5ONkIemoliYmUkTkgmtJl34pLFKUs5bEw0W/vVdMkxZ+0T1
-	 aatAxv3eq3zLQ7EP3SfFUx2mw8j5wUQdiYugE0h5az/SUi7hRprV1k4XeEkNV6P0o/whD
-	 0Mt3j+sxr5J6hKN9ROPZOw4Kg4TfrtEid0HpWaJ3A4v2U6K3e0qIfrO5kolwz/7YSl/wB
-	 kVaxf3Nby2ThZQURIY4zwnXLM5bvyZlWOivr/VEOerUi4s8RepXxAATWkqbhEirYRSQ==
+	t=1796757941;
+	b=TtoKEfddt2DHIcImU6n/zSU5cyLNrc1xKp7cTAYfzOu1q9qXW8GKif4dIKPKAbCDscce
+	 XZuIgM5BKqE+fpVwu8ms36pBv56bzaaGzuRmUJBROLK3X2sVgVw+qq1voI9jnMKARKVVI
+	 xR/WdGNvwMJRnmhay/b/S14uQoaG8UbY/+TjtuDq0/S4xzrSXhcNDNVt8ty0YiqCNOOPH
+	 PUfA2oBLvWGTFkPqYfniU06B+z9YKxMPTgJQtU4PXaZyWkdO3IQu9pCI7Q2FeOXIgQfUy
+	 1bjmNJrJDEpNFw9/nfT5arhUzZl5iWxnAyXhlMv+avObufdJ2vPNOfskrIXInSpPsJw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796757940;
+	c=relaxed/relaxed; t=1796757941;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+S28tO3pgRCRuF8+0AxUsyKIwmqsqQIIdio8ZN/zNos=;
-	b=JDGUDaUT6+a0YYbC47sS6qMVDebRm8qQqZ0Iwr7tOJVaEaCYwbmxOlfme86ityvvq2uo
-	 WOqo7wQJwXESMWSPZ3MkI1RVNhDE2Q0so1UD+lLYu4dYHZofTLe9JmXYa/AZG0QgvtLES
-	 CTHxloYCZTSEUlqPTS4//nnLDtxxzdtHCnHoVimt0t9wqJ+hIAbF5P2DT9yTmT92Akgcs
-	 PTmVYsg7u6YsitmHDo3oa9s5NEFUNdF+cBtXj0Srq8cbwwl5/AwJbmw/Daz4xvy+qhUqw
-	 L9IPpb3vibMbjE6xvljjfM3rpakaWN1/yjp/+EpmUMNWCq4Hpg6vNh8dlz1tj3HDFmA==
+	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
+	b=zuFrmiKMevVBfU1TXNNeHWLyQA6inmAUjZxIJuSl1xW3yiY1OXm+xtjmf4ZEYR3f3eO2
+	 4QBTXS5R1gbfV1rBNZ2RiUgiiM0d8yo6jmMTtghvg0c0tSbO54O/g338uFQ8iYbsoBrk1
+	 +sQE18ECUh0I5Cy1d0FlK80iroktybzx2I/ctGRutJYTjs1PZn6mtrnXN7qnNj6nkTo5l
+	 p4v4KMAp/FhL9KhekG7nqxjJpZxulOMr73THLV1F27oDn8JbHyoN5F7d/GBA9irvONYYw
+	 46jm45DHouNzh0+WTu31uMVIOak1IV8cjImkJgeFlRQfcyrDJ+JD1T1rHWkBv3yWe1Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 43E921F00A11;
-	Tue,  8 Dec 2026 19:25:37 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 18B5F1F00A1A;
+	Tue,  8 Dec 2026 19:25:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757940;
-	bh=+S28tO3pgRCRuF8+0AxUsyKIwmqsqQIIdio8ZN/zNos=;
+	s=k20260515; t=1796757941;
+	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Q/d70e2YmPI/88MRrIWMJU3DMSq/muJHMgcleA8EnC8WHCU2KVzRmPj/tVyEEJQIf
-	 1oD+22PKpxLBFF5zaFFkX69mqBZSoouYQKzYqwEE5mK680KZLQeydH7wRaX54WuSbU
-	 P8LF8gr1fYHIkuM5LWMYtlIPnrwzUBDsANCRo2TMPu++c6xmJ+DFY/ESxa9/jZSPoM
-	 2q5XEE3BNEKK2lgeclr5julmzqqY+gbLHsCCcypH4BeSrMvmpy+iKg9BgkzOWZMkGU
-	 4s5jVFVNHAN8YdWXrEkrsN7/Dv3lTbIGY6FL8pVevMwsSTDtI9iNrQAN3wAj9maYNe
-	 cyl/48ayMNSBg==
+	b=jZPaOmKkI3am8ZcYLMbNBNu3twdTgF4UF9agaAuqpgkq4fZ0xvKU0YJmHRaVNLuxT
+	 4V4YGnm1W2nEzGPF4EX7Ba2LEylfE9OdwKv/MlVswQTePaFNIQCpKMno37AFevNFTm
+	 La4aULYm5Vr8UPo2+inFCttSmSf4kTkmQi87kf8jaRUBGJ79T/EM5N80nG2VBrenyd
+	 Scq+qUcgnbbCzpUJ3S9SN59AzD5Zb+rGEre+pcmNtSW80/u/vFj2c8itsmSpg14Z5w
+	 oYaoC175ewW8Px6W3RkUwXydNbAMrso98uyC8G09C/enT+rHk/m5CsDmHkLu6b4AK6
+	 Jt3y4/15ONXmQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67A3151509;
+	by lkml.kernel.org (Postfix) with ESMTP id F093551515;
 	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 03:25:22 +0800
-Subject: [PATCH RFC 5/9] mm/workingset: hand the eviction objcg to the
- shadow container
+Date: Wed, 09 Dec 2026 03:25:25 +0800
+Subject: [PATCH RFC 8/9] mm/workingset: drop the memcg ID and node ID from
+ shadow entries
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-objcg-map-v1-5-a896dc7ca970@tencent.com>
+Message-Id: <20261209-b4-objcg-map-v1-8-a896dc7ca970@tencent.com>
 References: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 In-Reply-To: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
@@ -118,11 +118,11 @@ Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
  linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
  Michal Hocko <mhocko@suse.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=12990;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=22817;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=1zmBRlNoORq0tbORT3i909UdlTKuY3gQiZPCNp2JN1w=;
- b=lgSa/14aBC9+Bbl7Rqqz5Q7DBFKzABjaBIbtk4fRKhn5XqsEyo/2+QWHqQ4Nva+qh6BI0jNdY
- fouSbZeLtiEDzBsHNz82pwzkTP80047zWnWaK/dsxJyvcSFsFGSGAVC
+ bh=K3HSWX1Gj0W81djsm3I7vWn8Sak1cM6SKzDzj/qT5So=;
+ b=chsB4pCgR5tctpqselS89DIgDu47XZ6LnU6R7Psj1/6zVqUB86HNmAO/S75XF3WB7tG7G5nzs
+ BG/m3RiiSYyCnuh1lWLnwlescttNxGmLPP2Aq+lgYSMCYXjA2hIA9AM
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -130,18 +130,18 @@ X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
 X-Original-From: Kairui Song <kasong@tencent.com>
 Reply-To: kasong@tencent.com
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: BF92540006
+X-Stat-Signature: sw3qauwtqrko3o7zgf4mjm6a15633inq
 X-Rspam-User:
-X-Stat-Signature: cmafaxq7o87kaxznummog7jz5cbk6xox
+X-Rspamd-Queue-Id: 143F51C000A
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796757940-55923
-X-HE-Meta: U2FsdGVkX19HtalbUNr/rix5PjuZ2gx5avzCkazjemD8CWzR5x5K4iWikDnFDSkqy6YFqhe+P6vr6Rj9aIwx4e4kiAyXxWX4C26d4nFF9qrPHk/swoITQVp/iuZkf86xw/dcL9q/OmPUih/yM5zoo7ziG9KZyWmZqgEISbp/m5cZXmd/hw7ISW4CyLmOWefA6cQ5w/Bo0OWRFO9m1vHOSV43JPZCfsvD9dI+cwn6d33OPgAYBlaDOkeqs0Fqs0GtLuPJ+MDjl6Yc5djxQCyRyh/FKu5OIp+OwbTOr68Xs1Jbbq5uzXyNi6u5Y4FeGTXCqfZpnYK3iRiNEmXvwuzCDrqayX4CR0BnVfMTCA+pgEnBX7FBKj3yUp4jpG6eBYPoVxptAfXVk0FhX7uTexUZYrtXu0lofd1GVvEeTpI2Mo1sXy5x4aOi3ibSCkNEjyOfbPW6rgYfGJEuEvPTFXGit9GuSalAbZS1Nc2+sa3vlrxgNKbzg5IcosAtz4eUD8fHgRmt+it1HmE/h11+zZEs6+k78HyYmlqTzQQ1FNEJ2WLGmVEq1xnt6w8OGEvhmQaoTDKrKNrQPrF0yuF6q8b1cHPPQfX20B4WyQMjuohedmHNDAx3KM6rasMANYpNrVYNoSrrVKwBpC68YhJ/yKmNyiu9hTl1UbH+vQZrI8WIy+6PJU/qM+XT2tsV4zlUdX0EfdlfrbUC8+szPi6HsHlb5iBmE6TZE7OfKwy5JSNR/MHwJQAJDw3o9/uznd6JktYOrv51tx1T8GH4jqsQmT2oF+oSERFe1+fUfOUkXY0oEokt4kPUq1d3x9c0+wKAvH6SukRuqohBHgi38p/XAPjrYSFMczQhhUgqsBcK+yVCMKZ1lZpKWE1OWEiqcCYqClxQlD3ns00zbUtgl/G//jwcqPd1eGu0yxqEMcb3DeXxHUo0uiadI2eV2zBGILSFToBRe5MtgHSgU6C8CpyfaQc
- fj5xtFtY
- cv7MppYGRA+vfH3fr1q7CIfLxAmmmJOV1E+Z3fVH4qlgnptPGnnSBapfvmFud0KGVQEMpgKV95Z5ZKs4mTVOu/baFY3sukYLTd6zVpCjXZ/QYpdADOVaNOy+1C5j+erDchM+jNkhbMahafd7XneEBVmi6xMNqw9qmXLZ5stoMQGPItVrmIcbAxGG7kbudhrnJLL0pWq+QRcVPLpgreOLkFoVY6rEXtQRjEZOVZa2ZNvaXfhgXLoQHTLP5m3YQfWH/qaHiG2oevFx0hplCgNK3GPw98gZ+2wHriN9pSAO/sedwpyO3GHgVw7+Ue2kVo3iI18DYu9ymVAUXs5NV+T32mg1GrX2760NNAmkD4aCjh/FG4J3Y08KHuTVOjFvlPx0WyQDEN5uRKMmEVlivIj+d/yZkmst8T1qnD4Ycs6zh36zeHQiAnlGmwJRIYsfzG0NZllTXTu45q1VAuj6/x7Wd+OfF64uFX+9qiWxMmT6Uk5kzvA8aWrKMxoQyDBjE0gjZQC5hiB4IWOLIpExQAk9k1bukPN9pSCIGeoFsU3yb6uw/+UIMOLF8rh4q+SQjCTV5ZHljmro6yTqGY3V4nA0y1gPTCywFPdX1W4uvVw57vwDcBiVi0I0MfvdXDVMzLv8iXxNcUs+EE15mZMz2/cBHYI4Zeq8Gqlx8TW7kJqBYBEEmEan35P6QKuDiDmghdEOkK8ET
+X-HE-Tag: 1796757942-865479
+X-HE-Meta: U2FsdGVkX19JzqXXaCSfdqOimC0wIoAkQfft2ayKaLpxrKNtTZlBv6JVIGixzJDeuiciIupW8cB7iZwA4YA+RxgxYO/8MZotaxE9/FNxMfLHWRhz8DlEj+aYuI2Pq0uWjv9i+OYLM9g4TLaplV+Ii5jqZHgVdRpRW+KSQsB9E+IBfJVORrZwj7wJZmDl1X8ahzoJ+3AQVK9lp1QBCC+/gblTqkGDVEyykjZhJygCiaVQDw8FbA41EWb9MfDHxaGWpd2mxkRXmb0+yqgd4iszksC++yG3H3x0ZkxoQ/dx2/PybHvEoOPx9C+vDmeJirgVpqqhASR09dsSj++fPcdogcdE4wp2wCqIFQWIcVNUSf0a7wEcJ5VtKjz9c1SdJlIPpfBA09m1Z6s5ncZoNRsJuKlipFm/LhxMtM2LM7wrAwETg1XyVvKtYakgVGeXGmtPFJHJNor9KZ6pEyaeMiFKDoXw2vMtHVQ11YvZ1IN6ymds1kH3brdCUTtEwwRSXWtpS4/sf8RbsrR7/RbQRUu/j3k6094WO6hjVp/mJM668/zNH2TgMwB4MkY3RvjiEKCY25Nym3KUCpIQl52NLoOabYR5wyyjbnZ+GcfWZhk19XFN7acH9aWd1kppBoFtGVA8KC4JTS3kDHDQOOvRIEbQoPFKtVN1hMQfJvWyvd6qnsHou9PpZyavWbGxRYeTZn+aDghI4fNczj0wtO0Pc+xWF2vSvK0piwlhLNvsoqfs+FQZlwWX4pOr3iN5AtzfNB/kItI8wrVnlkgCa+d0+nG3EWGizB5PjJSYSi/rz76BaepZpoV3rZ/2g7OFoRVOHReyRYUOcx/L9ueeGpVdEOJ/rmo54OTIb2eIp5XgAPePJ3kD9fWGDlEkny7C//cjYUNiE3tQV+ok81GfEU3iBPUw7Y1YDUrkgakBQsGw/Eq2jcZ2fcLsYDM970HQot4WMJkbksp7HrRCp4k7G1jGBwB
+ idNPianl
+ 9FZ5VUmY6pIGdUdNnGZeeAuvrErwdgTXEGQxOBRWWyBXqddu/IzHwKg5gTaInpqpG118Q3UFwAsOrkwesz/dHAyjZgk/z4I9Vx4nHxPRNQRJqOVdXk/cyPn+/b6VE1pDFp+ULXvdch5EN9szlHBuyHCjc+mVs6azdavTQ5pmbBSm6S5FDUID/nRbEbcOY86fFIvD5eSnbIwUTVdOTfo1EpH7vFH+c1DmLGsnX9RyW+ZLciTE0+naAC5KRH+luSL328+AlDlcu2Z0lG+Ge5xHzZwnxPVbLvv2o8v9KXZsc/aVyK/72+DtNGZvkNlyAxXMp4+q0xoeOQVme9bQ7Xj52QQ1UGU0PvAFVq3RVp3JTTgIgwUcxlw5osd86V6oHIfqGJToXNg/G+3+XI5/AUAJuagk6t+bGthMfTcnKlG+yFhHlxwom0SvW8Ndr1YI94UPV/BWvLTZX3t3/DoYzM80hgrmwlDI/i37Owlx0DHVczSvyddxlYdKPk5AWqKq2KD6dOTq5qNgbdkLpYCTxkkd7YncP2NP13SQAHnrBGt7jYojbv81Q9ATHW/M+/oSl6bQfmJb2pfzRoxCXQwsVecSRpOHDESgGHFX9qxv/xHlFF4zXeAruaYjA3JSVJzCQmntaFXvWEcZQmkNW1xY5VG6S2K6RoChnYraIYnQ2zN/ntgm8nvqefRB5kjnReFC76Eu7CsWwmS4gINH0Tsazk2u2mEmOI4i0A9V68f2E4dS+eJ9Rj/xpK4WdkZgkuA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,352 +152,602 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Kairui Song <kasong@tencent.com>
 
-In preparation for dropping memcg and node IDs from shadow entries, wrap
-the shadow value and its eviction obj_cgroup in struct workingset_shadow.
+The xa_node objcg_map and the cluster owner_map/shadow_map now record the
+eviction obj_cgroup, so the packed memcg ID and node ID are redundant.
+Resolve the lruvec with obj_cgroup_lruvec() and pass struct
+workingset_shadow around instead of a bare value.
 
-workingset_eviction() fills the caller's struct workingset_shadow with
-the shadow value and a pinned objcg from lruvec_tryget_objcg() (the
-reclaiming target_memcg's lruvec on classic LRU, or the folio's own
-lruvec on MGLRU). If pinning fails while memcg is enabled (dying cgroup),
-it leaves the shadow empty rather than planting an unattributable one.
-
-page_cache_delete() records the eviction objcg right after xas_store()
-via xas_set_objcg() using the parked cursor (which installs an inline
-default owner when this is the node's sole value entry, reverting the
-slot to NULL on -ENOMEM). workingset_update_node() clears the node's map
-via xa_node_clear_objcg() once nr_values drops to 0. Swap shadows are
-wired in the next patch.
-
-Shadow values still pack the memcg ID and node ID until a later patch.
+Reserve one always-set value bit so a packed shadow can never equal
+xa_mk_value(0), which the swap table reserves for an empty placeholder.
+Timestamps widen to 61 bits (file) and 56 bits (anon) on 64-bit with
+memcg enabled, so bucket_order coarsening goes away; without memcg only
+NODES_SHIFT is packed.  A shadow stored directly in xa_head has no node to
+hold an owner and stays unattributable for now.
 
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- include/linux/memcontrol.h | 22 +++++++++++++++++++++
- include/linux/pagemap.h    |  4 +++-
- mm/filemap.c               | 21 +++++++++++---------
- mm/internal.h              | 34 ++++++++++++++++++++++++++++++--
- mm/vmscan.c                | 11 ++++++-----
- mm/workingset.c            | 48 +++++++++++++++++++++++++++++++---------------
- 6 files changed, 108 insertions(+), 32 deletions(-)
+ include/linux/pagemap.h |   2 +-
+ mm/filemap.c            |  44 ++++++++----
+ mm/internal.h           |  19 ++++-
+ mm/swap_state.c         |   2 +-
+ mm/swap_table.h         |  12 +++-
+ mm/workingset.c         | 188 +++++++++++++++++++++++-------------------------
+ 6 files changed, 146 insertions(+), 121 deletions(-)
 
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 65e7a49b24f6..6e5ea678c55e 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -905,6 +905,23 @@ static inline struct mem_cgroup *lruvec_memcg(const struct lruvec *lruvec)
- 	return mz->memcg;
- }
- 
-+static inline struct obj_cgroup *lruvec_tryget_objcg(const struct lruvec *lruvec)
-+{
-+	const struct mem_cgroup_per_node *mz;
-+	struct obj_cgroup *objcg;
-+
-+	if (mem_cgroup_disabled())
-+		return NULL;
-+
-+	mz = container_of_const(lruvec, struct mem_cgroup_per_node, lruvec);
-+	rcu_read_lock();
-+	objcg = rcu_dereference(mz->objcg);
-+	if (objcg && !obj_cgroup_tryget(objcg))
-+		objcg = NULL;
-+	rcu_read_unlock();
-+	return objcg;
-+}
-+
- /**
-  * parent_mem_cgroup - find the accounting parent of a memcg
-  * @memcg: memcg whose parent to find
-@@ -1382,6 +1399,11 @@ static inline struct mem_cgroup *lruvec_memcg(const struct lruvec *lruvec)
- 	return NULL;
- }
- 
-+static inline struct obj_cgroup *lruvec_tryget_objcg(const struct lruvec *lruvec)
-+{
-+	return NULL;
-+}
-+
- static inline bool mem_cgroup_online(struct mem_cgroup *memcg)
- {
- 	return true;
 diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index 0363ce1b1e5a..6d790558cb01 100644
+index 6d790558cb01..a949cb86b03a 100644
 --- a/include/linux/pagemap.h
 +++ b/include/linux/pagemap.h
-@@ -1338,12 +1338,14 @@ size_t fault_in_subpage_writeable(char __user *uaddr, size_t size);
- size_t fault_in_safe_writeable(const char __user *uaddr, size_t size);
- size_t fault_in_readable(const char __user *uaddr, size_t size);
+@@ -1355,7 +1355,7 @@ loff_t mapping_seek_hole_data(struct address_space *, loff_t start, loff_t end,
  
-+struct workingset_shadow;
-+
- int add_to_page_cache_lru(struct page *page, struct address_space *mapping,
- 		pgoff_t index, gfp_t gfp);
- int filemap_add_folio(struct address_space *mapping, struct folio *folio,
- 		pgoff_t index, gfp_t gfp);
- void filemap_remove_folio(struct folio *folio);
--void __filemap_remove_folio(struct folio *folio, void *shadow);
-+void __filemap_remove_folio(struct folio *folio, const struct workingset_shadow *shadow);
- void replace_page_cache_folio(struct folio *old, struct folio *new);
- void delete_from_page_cache_batch(struct address_space *mapping,
- 				  struct folio_batch *fbatch);
+ /* Must be non-static for BPF error injection */
+ int __filemap_add_folio(struct address_space *mapping, struct folio *folio,
+-		pgoff_t index, gfp_t gfp, void **shadowp);
++		pgoff_t index, gfp_t gfp, struct workingset_shadow *shadowp);
+ 
+ bool filemap_range_has_writeback(struct address_space *mapping,
+ 				 loff_t start_byte, loff_t end_byte);
 diff --git a/mm/filemap.c b/mm/filemap.c
-index b529d7511cbd..1112b505fe97 100644
+index 1e12e8f8064a..5cb0b270e330 100644
 --- a/mm/filemap.c
 +++ b/mm/filemap.c
-@@ -128,22 +128,25 @@
-  */
+@@ -851,7 +851,7 @@ void replace_page_cache_folio(struct folio *old, struct folio *new)
+ EXPORT_SYMBOL_GPL(replace_page_cache_folio);
  
- static void page_cache_delete(struct address_space *mapping,
--				   struct folio *folio, void *shadow)
-+				   struct folio *folio,
-+				   const struct workingset_shadow *shadow)
+ noinline int __filemap_add_folio(struct address_space *mapping,
+-		struct folio *folio, pgoff_t index, gfp_t gfp, void **shadowp)
++		struct folio *folio, pgoff_t index, gfp_t gfp, struct workingset_shadow *shadowp)
  {
- 	XA_STATE(xas, &mapping->i_pages, folio->index);
--	long nr = 1;
-+	void *shadow_val = workingset_shadow_val(shadow);
-+	struct obj_cgroup *objcg = workingset_shadow_objcg(shadow);
-+	long nr = folio_nr_pages(folio);
+ 	XA_STATE_ORDER(xas, &mapping->i_pages, index, folio_order(folio));
+ 	bool huge;
+@@ -876,10 +876,10 @@ noinline int __filemap_add_folio(struct address_space *mapping,
+ 	for (;;) {
+ 		int order = -1;
+ 		void *entry, *old = NULL;
++		struct obj_cgroup *objcg = NULL;
  
- 	mapping_set_update(&xas, mapping);
--
- 	xas_set_order(&xas, folio->index, folio_order(folio));
--	nr = folio_nr_pages(folio);
--
- 	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
+ 		xas_lock_irq(&xas);
+ 		xas_for_each_conflict(&xas, entry) {
+-			old = entry;
+ 			if (!xa_is_value(entry)) {
+ 				xas_set_err(&xas, -EEXIST);
+ 				goto unlock;
+@@ -888,8 +888,12 @@ noinline int __filemap_add_folio(struct address_space *mapping,
+ 			 * If a larger entry exists,
+ 			 * it will be the first and only entry iterated.
+ 			 */
+-			if (order == -1)
++			if (!old) {
++				old = entry;
+ 				order = xas_get_order(&xas);
++				if (shadowp)
++					objcg = xas_get_objcg(&xas);
++			}
+ 		}
  
--	xas_store(&xas, shadow);
--	/* If xas_store() didn't clear marks, do it now */
--	if (shadow)
-+	xas_store(&xas, shadow_val);
-+	if (shadow_val) {
-+		/* If xas_store() didn't clear marks, do it now */
- 		xas_init_marks(&xas);
-+		if (objcg && xas_set_objcg(&xas, objcg, GFP_NOWAIT))
-+			xas_store(&xas, NULL);
-+	}
+ 		if (old) {
+@@ -913,13 +917,20 @@ noinline int __filemap_add_folio(struct address_space *mapping,
+ 				}
+ 				xas_reset(&xas);
+ 			}
+-			if (shadowp)
+-				*shadowp = old;
+ 		}
  
- 	folio->mapping = NULL;
- 	/* Leave folio->index set: truncation lookup relies upon it */
-@@ -221,7 +224,7 @@ static void filemap_unaccount_folio(struct address_space *mapping,
-  * sure the page is locked and that nobody else uses it - or that usage
-  * is safe.  The caller must hold the i_pages lock.
-  */
--void __filemap_remove_folio(struct folio *folio, void *shadow)
-+void __filemap_remove_folio(struct folio *folio, const struct workingset_shadow *shadow)
++		/*
++		 * Pin the shadow's objcg before xas_store() clears its map bit
++		 * and potentially drops the last reference.
++		 */
++		if (shadowp && old)
++			workingset_shadow_init(shadowp, old, objcg);
++
+ 		xas_store(&xas, folio);
+-		if (xas_error(&xas))
++		if (xas_error(&xas)) {
++			workingset_shadow_release(shadowp);
+ 			goto unlock;
++		}
+ 
+ 		mapping->nrpages += nr;
+ 
+@@ -959,7 +970,7 @@ ALLOW_ERROR_INJECTION(__filemap_add_folio, ERRNO);
+ int filemap_add_folio(struct address_space *mapping, struct folio *folio,
+ 				pgoff_t index, gfp_t gfp)
  {
- 	struct address_space *mapping = folio->mapping;
- 
-diff --git a/mm/internal.h b/mm/internal.h
-index 8942e57744a9..375a0b378013 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -29,11 +29,41 @@ int __copy_remote_mm_str(struct mm_struct *mm, unsigned long addr,
- 		void *buf, int len, unsigned int gup_flags);
- 
- /* mm/workingset.c */
-+/*
-+ * Shadow value paired with its eviction objcg. workingset_eviction() and
-+ * __filemap_add_folio() return a pinned @objcg for workingset_shadow_release(),
-+ * while RCU lookups such as swap_cache_get_shadow() borrow @objcg until
-+ * rcu_read_unlock().
-+ */
-+struct workingset_shadow {
-+	void *val;
-+	struct obj_cgroup *objcg;
-+};
-+
-+static inline void *workingset_shadow_val(const struct workingset_shadow *shadow)
-+{
-+	return shadow ? shadow->val : NULL;
-+}
-+
-+static inline struct obj_cgroup *workingset_shadow_objcg(const struct workingset_shadow *shadow)
-+{
-+	return IS_ENABLED(CONFIG_MEMCG) && shadow ? shadow->objcg : NULL;
-+}
-+
-+static inline void workingset_shadow_release(struct workingset_shadow *shadow)
-+{
-+	if (!shadow)
-+		return;
-+	obj_cgroup_put(workingset_shadow_objcg(shadow));
-+	shadow->val = NULL;
-+	shadow->objcg = NULL;
-+}
-+
- bool workingset_test_recent(void *shadow, bool file, bool *workingset,
- 			    bool flush);
- void workingset_age_nonresident(struct lruvec *lruvec, unsigned long nr_pages);
--void *workingset_eviction(struct folio *folio,
--			  struct mem_cgroup *target_memcg);
-+void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
-+			 struct workingset_shadow *shadow);
- void workingset_refault(struct folio *folio, void *shadow);
- void workingset_activation(struct folio *folio);
- 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 3db55735b862..b72c1f7e3947 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -642,7 +642,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 			    bool reclaimed, struct mem_cgroup *target_memcg)
- {
- 	int refcount;
 -	void *shadow = NULL;
 +	struct workingset_shadow shadow = {};
- 	struct swap_cluster_info *ci;
- 
- 	BUG_ON(!folio_test_locked(folio));
-@@ -693,8 +693,8 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 		swp_entry_t swap = folio->swap;
- 
- 		if (reclaimed && !mapping_exiting(mapping))
--			shadow = workingset_eviction(folio, target_memcg);
--		__swap_cache_del_folio(ci, folio, swap, shadow, true);
-+			workingset_eviction(folio, target_memcg, &shadow);
-+		__swap_cache_del_folio(ci, folio, swap, shadow.val, true);
- 		swap_cluster_unlock_irq(ci);
- 	} else {
- 		void (*free_folio)(struct folio *);
-@@ -718,8 +718,8 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
+ 	int ret;
+ 	struct mem_cgroup *tmp;
+ 	bool kernel_file = test_bit(AS_KERNEL_FILE, &mapping->flags);
+@@ -988,14 +999,15 @@ int filemap_add_folio(struct address_space *mapping, struct folio *folio,
+ 		 * get overwritten with something else, is a waste of memory.
  		 */
- 		if (reclaimed && folio_is_file_lru(folio) &&
- 		    !mapping_exiting(mapping) && !dax_mapping(mapping))
--			shadow = workingset_eviction(folio, target_memcg);
--		__filemap_remove_folio(folio, shadow);
-+			workingset_eviction(folio, target_memcg, &shadow);
-+		__filemap_remove_folio(folio, &shadow);
- 		xa_unlock_irq(&mapping->i_pages);
- 		if (mapping_shrinkable(mapping))
- 			inode_lru_list_add(mapping->host);
-@@ -729,6 +729,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 			free_folio(folio);
+ 		WARN_ON_ONCE(folio_test_active(folio));
+-		if (shadow)
+-			workingset_refault(folio, shadow);
++		if (shadow.val)
++			workingset_refault(folio, &shadow);
+ 		folio_add_lru(folio);
+ 		if (kernel_file)
+ 			mod_node_page_state(folio_pgdat(folio),
+ 					    NR_KERNEL_FILE_PAGES,
+ 					    folio_nr_pages(folio));
  	}
- 
 +	workingset_shadow_release(&shadow);
- 	return 1;
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(filemap_add_folio);
+@@ -4733,7 +4745,7 @@ static void filemap_cachestat(struct address_space *mapping,
  
- cannot_free:
+ 		if (xa_is_value(folio)) {
+ 			/* page is evicted */
+-			void *shadow = (void *)folio;
++			struct workingset_shadow shadow;
+ 			bool workingset; /* not used */
+ 
+ 			cs->nr_evicted += nr_pages;
+@@ -4742,7 +4754,6 @@ static void filemap_cachestat(struct address_space *mapping,
+ 			if (shmem_mapping(mapping)) {
+ 				/* shmem file - in swap cache */
+ 				swp_entry_t swp = radix_to_swp_entry(folio);
+-				struct workingset_shadow swp_shadow;
+ 
+ 				/* swapin error results in poisoned entry */
+ 				if (!softleaf_is_swap(swp))
+@@ -4758,12 +4769,15 @@ static void filemap_cachestat(struct address_space *mapping,
+ 				 * invalidation, so there might not be
+ 				 * a shadow in the swapcache (yet).
+ 				 */
+-				if (!swap_cache_get_shadow(swp, &swp_shadow))
++				if (!swap_cache_get_shadow(swp, &shadow))
+ 					goto resched;
+-				shadow = swp_shadow.val;
+-			}
++			} else
+ #endif
+-			if (workingset_test_recent(shadow, true, &workingset, false))
++			{
++				shadow.val = (void *)folio;
++				shadow.objcg = xas_get_objcg(&xas);
++			}
++			if (workingset_test_recent(&shadow, true, &workingset, false))
+ 				cs->nr_recently_evicted += nr_pages;
+ 
+ 			goto resched;
+diff --git a/mm/internal.h b/mm/internal.h
+index 375a0b378013..f055b1276ad2 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -50,6 +50,19 @@ static inline struct obj_cgroup *workingset_shadow_objcg(const struct workingset
+ 	return IS_ENABLED(CONFIG_MEMCG) && shadow ? shadow->objcg : NULL;
+ }
+ 
++/*
++ * Initialize an owned shadow, taking a reference on @objcg. Must be paired
++ * with workingset_shadow_release().
++ */
++static inline void workingset_shadow_init(struct workingset_shadow *shadow,
++					  void *val, struct obj_cgroup *objcg)
++{
++	if (objcg)
++		obj_cgroup_get(objcg);
++	shadow->val = val;
++	shadow->objcg = objcg;
++}
++
+ static inline void workingset_shadow_release(struct workingset_shadow *shadow)
+ {
+ 	if (!shadow)
+@@ -59,12 +72,12 @@ static inline void workingset_shadow_release(struct workingset_shadow *shadow)
+ 	shadow->objcg = NULL;
+ }
+ 
+-bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+-			    bool flush);
++bool workingset_test_recent(const struct workingset_shadow *shadow,
++			    bool file, bool *workingset, bool flush);
+ void workingset_age_nonresident(struct lruvec *lruvec, unsigned long nr_pages);
+ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
+ 			 struct workingset_shadow *shadow);
+-void workingset_refault(struct folio *folio, void *shadow);
++void workingset_refault(struct folio *folio, const struct workingset_shadow *shadow);
+ void workingset_activation(struct folio *folio);
+ 
+ /* mm/folio.c */
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index 50a4412fe2fd..ef938ecc78ad 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -535,7 +535,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+ 
+ 	/* Run before memcg1_swapin() clears ci->owner_map (which pins shadow.objcg). */
+ 	if (shadow.val)
+-		workingset_refault(folio, shadow.val);
++		workingset_refault(folio, &shadow);
+ 	/* memsw uncharges swap when folio is added to swap cache */
+ 	memcg1_swapin(folio);
+ 
+diff --git a/mm/swap_table.h b/mm/swap_table.h
+index d333a7c2dad0..d6c424386390 100644
+--- a/mm/swap_table.h
++++ b/mm/swap_table.h
+@@ -143,6 +143,7 @@ static inline unsigned long shadow_to_swp_tb(void *shadow, unsigned char flags)
+ 	BUILD_BUG_ON((unsigned long)xa_mk_value(0) != SWP_TB_SHADOW_MARK);
+ 
+ 	VM_WARN_ON_ONCE(shadow && !xa_is_value(shadow));
++	VM_WARN_ON_ONCE(shadow == (void *)SWP_TB_SHADOW_MARK);
+ 	VM_WARN_ON_ONCE(shadow && ((unsigned long)shadow & SWP_TB_FLAGS_MASK));
+ 
+ 	return (unsigned long)shadow | SWP_TB_SHADOW_MARK | __flags_to_swp_tb(flags);
+@@ -193,9 +194,16 @@ static inline struct folio *swp_tb_to_folio(unsigned long swp_tb)
+ 
+ static inline void *swp_tb_to_shadow(unsigned long swp_tb)
+ {
++	unsigned long shadow;
++
+ 	VM_WARN_ON(!swp_tb_is_shadow(swp_tb));
+-	/* No shift needed, xa_value is stored as it is in the lower bits. */
+-	return (void *)(swp_tb & ~SWP_TB_FLAGS_MASK);
++	/*
++	 * No shift needed, xa_value is stored as it is in the lower bits.
++	 * SWP_TB_SHADOW_MARK alone (xa_mk_value(0)) represents an empty
++	 * placeholder with no shadow recorded.
++	 */
++	shadow = swp_tb & ~SWP_TB_FLAGS_MASK;
++	return shadow == SWP_TB_SHADOW_MARK ? NULL : (void *)shadow;
+ }
+ 
+ static inline unsigned char __swp_tb_get_count(unsigned long swp_tb)
 diff --git a/mm/workingset.c b/mm/workingset.c
-index 79cfaefad772..c6f62c1b1341 100644
+index c6f62c1b1341..cadc97aea670 100644
 --- a/mm/workingset.c
 +++ b/mm/workingset.c
-@@ -238,7 +238,8 @@ static void unpack_shadow(void *shadow, int *memcgidp, pg_data_t **pgdat,
+@@ -181,10 +181,15 @@
+  * refault distance will immediately activate the refaulting page.
+  */
  
- #ifdef CONFIG_LRU_GEN
- 
--static void *lru_gen_eviction(struct folio *folio)
-+static void lru_gen_eviction(struct folio *folio,
-+			     struct workingset_shadow *shadow)
- {
- 	int hist;
- 	unsigned long token;
-@@ -251,6 +252,7 @@ static void *lru_gen_eviction(struct folio *folio)
- 	int tier = lru_tier_from_refs(refs);
- 	struct mem_cgroup *memcg;
- 	struct pglist_data *pgdat = folio_pgdat(folio);
-+	struct obj_cgroup *objcg;
- 	unsigned short memcg_id;
- 
- 	BUILD_BUG_ON(LRU_GEN_WIDTH + LRU_REFS_BITS >
-@@ -259,6 +261,11 @@ static void *lru_gen_eviction(struct folio *folio)
- 	rcu_read_lock();
- 	memcg = folio_memcg(folio);
- 	lruvec = mem_cgroup_lruvec(memcg, pgdat);
-+	objcg = lruvec_tryget_objcg(lruvec);
-+	if (!mem_cgroup_disabled() && !objcg) {
-+		rcu_read_unlock();
-+		return;
-+	}
- 	lrugen = &lruvec->lrugen;
- 	min_seq = READ_ONCE(lrugen->min_seq[type]);
- 	token = (min_seq << LRU_REFS_BITS) | refs >> 1;
-@@ -268,7 +275,8 @@ static void *lru_gen_eviction(struct folio *folio)
- 	memcg_id = mem_cgroup_private_id(memcg);
- 	rcu_read_unlock();
- 
--	return pack_shadow(memcg_id, pgdat, token, refs & 1, type);
-+	shadow->val = pack_shadow(memcg_id, pgdat, token, refs & 1, type);
-+	shadow->objcg = objcg;
- }
+-#define WORKINGSET_SHIFT 1
++/*
++ * Reserve a non-zero valid bit above the xa_value marker so a packed shadow
++ * can never equal xa_mk_value(0), which the swap table reserves for an empty
++ * placeholder slot with no shadow recorded.
++ */
++#define SHADOW_VALID_SHIFT	1
++#define WORKINGSET_SHIFT	1
+ #define EVICTION_SHIFT	((BITS_PER_LONG - BITS_PER_XA_VALUE) +	\
+-			 WORKINGSET_SHIFT + NODES_SHIFT + \
+-			 MEM_CGROUP_ID_SHIFT)
++			 SHADOW_VALID_SHIFT + WORKINGSET_SHIFT)
+ #define EVICTION_SHIFT_ANON	(EVICTION_SHIFT + SWAP_COUNT_SHIFT)
+ #define EVICTION_MASK	(~0UL >> EVICTION_SHIFT)
+ #define EVICTION_MASK_ANON	(~0UL >> EVICTION_SHIFT_ANON)
+@@ -196,44 +201,63 @@
+ #define LRU_REFS_BITS ((LRU_REFS_WIDTH + 2) - 1)
  
  /*
-@@ -345,10 +353,7 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 
- #else /* !CONFIG_LRU_GEN */
- 
--static void *lru_gen_eviction(struct folio *folio)
--{
--	return NULL;
--}
-+static void lru_gen_eviction(struct folio *folio, struct workingset_shadow *shadow) {}
- 
- static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
- 				unsigned long *token, bool *workingset, bool file)
-@@ -392,16 +397,16 @@ void workingset_age_nonresident(struct lruvec *lruvec, unsigned long nr_pages)
- 
- /**
-  * workingset_eviction - note the eviction of a folio from memory
-- * @target_memcg: the cgroup that is causing the reclaim
-  * @folio: the folio being evicted
-- *
-- * Return: a shadow entry to be stored in @folio->mapping->i_pages in place
-- * of the evicted @folio so that a later refault can be detected.
-+ * @target_memcg: the cgroup that is causing the reclaim
-+ * @shadow: zero-initialized output for the shadow entry and pinned objcg
+- * Eviction timestamps need to be able to cover the full range of
+- * actionable refaults. However, bits are tight in the xarray
+- * entry, and after storing the identifier for the lruvec there might
+- * not be enough left to represent every single actionable refault. In
+- * that case, we have to sacrifice granularity for distance, and group
+- * evictions into coarser buckets by shaving off lower timestamp bits.
++ * When memcg is disabled, no objcg exists so we pack only the NUMA node
++ * ID into the shadow value. And anon shadow reserves some bits for swap
++ * counting.
   */
--void *workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg)
-+void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
-+			 struct workingset_shadow *shadow)
+-static unsigned int bucket_order[ANON_AND_FILE] __read_mostly;
++static inline unsigned long shadow_eviction_mask(bool file)
++{
++	unsigned long mask = file ? EVICTION_MASK : EVICTION_MASK_ANON;
+ 
+-static void *pack_shadow(int memcgid, pg_data_t *pgdat, unsigned long eviction,
++	if (mem_cgroup_disabled())
++		mask >>= NODES_SHIFT;
++	return mask;
++}
++
++static void *pack_shadow(pg_data_t *pgdat, unsigned long eviction,
+ 			 bool workingset, bool file)
  {
- 	struct pglist_data *pgdat = folio_pgdat(folio);
- 	int file = folio_is_file_lru(folio);
-+	struct obj_cgroup *objcg;
- 	unsigned long eviction;
- 	struct lruvec *lruvec;
- 	int memcgid;
-@@ -411,17 +416,23 @@ void *workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg)
- 	VM_BUG_ON_FOLIO(folio_ref_count(folio), folio);
- 	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
+-	eviction &= file ? EVICTION_MASK : EVICTION_MASK_ANON;
+-	eviction = (eviction << MEM_CGROUP_ID_SHIFT) | memcgid;
+-	eviction = (eviction << NODES_SHIFT) | pgdat->node_id;
++	eviction &= shadow_eviction_mask(file);
++	if (mem_cgroup_disabled())
++		eviction = (eviction << NODES_SHIFT) | pgdat->node_id;
+ 	eviction = (eviction << WORKINGSET_SHIFT) | workingset;
++	eviction = (eviction << SHADOW_VALID_SHIFT) | 1;
  
--	if (lru_gen_enabled())
--		return lru_gen_eviction(folio);
-+	if (lru_gen_enabled()) {
-+		lru_gen_eviction(folio, shadow);
-+		return;
-+	}
- 
- 	lruvec = mem_cgroup_lruvec(target_memcg, pgdat);
-+	objcg = lruvec_tryget_objcg(lruvec);
-+	if (!mem_cgroup_disabled() && !objcg)
-+		return;
- 	/* XXX: target_memcg can be NULL, go through lruvec */
- 	memcgid = mem_cgroup_private_id(lruvec_memcg(lruvec));
- 	eviction = atomic_long_read(&lruvec->nonresident_age);
- 	eviction >>= bucket_order[file];
- 	workingset_age_nonresident(lruvec, folio_nr_pages(folio));
--	return pack_shadow(memcgid, pgdat, eviction,
--			   folio_test_workingset(folio), file);
-+	shadow->val = pack_shadow(memcgid, pgdat, eviction,
-+				  folio_test_workingset(folio), file);
-+	shadow->objcg = objcg;
+ 	return xa_mk_value(eviction);
  }
  
- /**
-@@ -644,6 +655,13 @@ void workingset_update_node(struct xa_node *node)
- 	 */
- 	lockdep_assert_held(&node->array->xa_lock);
+-static void unpack_shadow(void *shadow, int *memcgidp, pg_data_t **pgdat,
++static void unpack_shadow(void *shadow, pg_data_t **pgdatp,
+ 			  unsigned long *evictionp, bool *workingsetp)
+ {
+ 	unsigned long entry = xa_to_value(shadow);
+-	int memcgid, nid;
+-	bool workingset;
  
-+	/*
-+	 * A node-wide default owner covers unset slots and is not dropped by
-+	 * per-slot clears, so tear down the map once no shadows remain.
-+	 */
-+	if (!node->nr_values)
-+		xa_node_clear_objcg(node);
+-	workingset = entry & ((1UL << WORKINGSET_SHIFT) - 1);
++	entry >>= SHADOW_VALID_SHIFT;
++	*workingsetp = entry & ((1UL << WORKINGSET_SHIFT) - 1);
+ 	entry >>= WORKINGSET_SHIFT;
+-	nid = entry & ((1UL << NODES_SHIFT) - 1);
+-	entry >>= NODES_SHIFT;
+-	memcgid = entry & ((1UL << MEM_CGROUP_ID_SHIFT) - 1);
+-	entry >>= MEM_CGROUP_ID_SHIFT;
++	if (mem_cgroup_disabled()) {
++		int nid = entry & ((1UL << NODES_SHIFT) - 1);
+ 
+-	*memcgidp = memcgid;
+-	*pgdat = NODE_DATA(nid);
++		entry >>= NODES_SHIFT;
++		*pgdatp = NODE_DATA(nid);
++	} else {
++		*pgdatp = NULL;
++	}
+ 	*evictionp = entry;
+-	*workingsetp = workingset;
++}
 +
- 	if (node->count && node->count == node->nr_values) {
- 		if (list_empty(&node->private_list)) {
- 			list_lru_add_obj(&shadow_nodes, &node->private_list);
++/*
++ * Resolve a shadow to the lruvec whose eviction clock produced it.
++ * Caller must hold rcu_read_lock().
++ */
++static struct lruvec *shadow_lruvec(const struct workingset_shadow *shadow, pg_data_t *pgdat)
++{
++	struct obj_cgroup *objcg = workingset_shadow_objcg(shadow);
++
++	if (objcg)
++		return obj_cgroup_lruvec(objcg);
++	if (mem_cgroup_disabled())
++		return mem_cgroup_lruvec(NULL, pgdat);
++	return NULL;
+ }
+ 
+ #ifdef CONFIG_LRU_GEN
+@@ -253,9 +277,8 @@ static void lru_gen_eviction(struct folio *folio,
+ 	struct mem_cgroup *memcg;
+ 	struct pglist_data *pgdat = folio_pgdat(folio);
+ 	struct obj_cgroup *objcg;
+-	unsigned short memcg_id;
+ 
+-	BUILD_BUG_ON(LRU_GEN_WIDTH + LRU_REFS_BITS >
++	BUILD_BUG_ON(LRU_GEN_WIDTH + LRU_REFS_BITS + NODES_SHIFT >
+ 		     BITS_PER_LONG - max(EVICTION_SHIFT, EVICTION_SHIFT_ANON));
+ 
+ 	rcu_read_lock();
+@@ -272,10 +295,9 @@ static void lru_gen_eviction(struct folio *folio,
+ 
+ 	hist = lru_hist_from_seq(min_seq);
+ 	atomic_long_add(delta, &lrugen->evicted[hist][type][tier]);
+-	memcg_id = mem_cgroup_private_id(memcg);
+ 	rcu_read_unlock();
+ 
+-	shadow->val = pack_shadow(memcg_id, pgdat, token, refs & 1, type);
++	shadow->val = pack_shadow(pgdat, token, refs & 1, type);
+ 	shadow->objcg = objcg;
+ }
+ 
+@@ -283,26 +305,25 @@ static void lru_gen_eviction(struct folio *folio,
+  * Tests if the shadow entry is for a folio that was recently evicted.
+  * Fills in @lruvec, @token, @workingset with the values unpacked from shadow.
+  */
+-static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
+-				unsigned long *token, bool *workingset, bool file)
++static bool lru_gen_test_recent(const struct workingset_shadow *shadow,
++				struct lruvec **lruvec, unsigned long *token,
++				bool *workingset, bool file)
+ {
+-	int memcg_id;
++	pg_data_t *pgdat;
+ 	unsigned long max_seq;
+-	struct mem_cgroup *memcg;
+-	struct pglist_data *pgdat;
+-
+-	unpack_shadow(shadow, &memcg_id, &pgdat, token, workingset);
+ 
+-	memcg = mem_cgroup_from_private_id(memcg_id);
+-	*lruvec = mem_cgroup_lruvec(memcg, pgdat);
++	unpack_shadow(shadow->val, &pgdat, token, workingset);
++	*lruvec = shadow_lruvec(shadow, pgdat);
++	if (!*lruvec)
++		return false;
+ 
+ 	max_seq = READ_ONCE((*lruvec)->lrugen.max_seq);
+-	max_seq &= (file ? EVICTION_MASK : EVICTION_MASK_ANON) >> LRU_REFS_BITS;
++	max_seq &= shadow_eviction_mask(file) >> LRU_REFS_BITS;
+ 
+ 	return abs_diff(max_seq, *token >> LRU_REFS_BITS) < MAX_NR_GENS;
+ }
+ 
+-static void lru_gen_refault(struct folio *folio, void *shadow)
++static void lru_gen_refault(struct folio *folio, const struct workingset_shadow *shadow)
+ {
+ 	bool recent;
+ 	int hist, tier, refs;
+@@ -355,13 +376,14 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
+ 
+ static void lru_gen_eviction(struct folio *folio, struct workingset_shadow *shadow) {}
+ 
+-static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
+-				unsigned long *token, bool *workingset, bool file)
++static bool lru_gen_test_recent(const struct workingset_shadow *shadow,
++				struct lruvec **lruvec, unsigned long *token,
++				bool *workingset, bool file)
+ {
+ 	return false;
+ }
+ 
+-static void lru_gen_refault(struct folio *folio, void *shadow)
++static void lru_gen_refault(struct folio *folio, const struct workingset_shadow *shadow)
+ {
+ }
+ 
+@@ -409,7 +431,6 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
+ 	struct obj_cgroup *objcg;
+ 	unsigned long eviction;
+ 	struct lruvec *lruvec;
+-	int memcgid;
+ 
+ 	/* Folio is fully exclusive and pins folio's memory cgroup pointer */
+ 	VM_BUG_ON_FOLIO(folio_test_lru(folio), folio);
+@@ -425,12 +446,9 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
+ 	objcg = lruvec_tryget_objcg(lruvec);
+ 	if (!mem_cgroup_disabled() && !objcg)
+ 		return;
+-	/* XXX: target_memcg can be NULL, go through lruvec */
+-	memcgid = mem_cgroup_private_id(lruvec_memcg(lruvec));
+ 	eviction = atomic_long_read(&lruvec->nonresident_age);
+-	eviction >>= bucket_order[file];
+ 	workingset_age_nonresident(lruvec, folio_nr_pages(folio));
+-	shadow->val = pack_shadow(memcgid, pgdat, eviction,
++	shadow->val = pack_shadow(pgdat, eviction,
+ 				  folio_test_workingset(folio), file);
+ 	shadow->objcg = objcg;
+ }
+@@ -439,7 +457,7 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
+  * workingset_test_recent - tests if the shadow entry is for a folio that was
+  * recently evicted. Also fills in @workingset with the value unpacked from
+  * shadow.
+- * @shadow: the shadow entry to be tested.
++ * @shadow: the shadow entry and its recorded eviction cgroup.
+  * @file: whether the corresponding folio is from the file lru.
+  * @workingset: where the workingset value unpacked from shadow should
+  * be stored.
+@@ -447,54 +465,44 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
+  *
+  * Return: true if the shadow is for a recently evicted folio; false otherwise.
+  */
+-bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+-				bool flush)
++bool workingset_test_recent(const struct workingset_shadow *shadow,
++			    bool file, bool *workingset, bool flush)
+ {
+-	struct mem_cgroup *eviction_memcg;
++	struct mem_cgroup *eviction_memcg = NULL;
+ 	struct lruvec *eviction_lruvec;
++	pg_data_t *pgdat;
+ 	unsigned long refault_distance;
+ 	unsigned long workingset_size;
+ 	unsigned long refault;
+-	int memcgid;
+-	struct pglist_data *pgdat;
+ 	unsigned long eviction;
+ 
+ 	if (lru_gen_enabled()) {
+ 		bool recent;
+ 
+ 		rcu_read_lock();
+-		recent = lru_gen_test_recent(shadow, &eviction_lruvec, &eviction,
+-					     workingset, file);
++		recent = lru_gen_test_recent(shadow, &eviction_lruvec,
++					     &eviction, workingset, file);
+ 		rcu_read_unlock();
+ 		return recent;
+ 	}
+ 
+ 	rcu_read_lock();
+-	unpack_shadow(shadow, &memcgid, &pgdat, &eviction, workingset);
+-	eviction <<= bucket_order[file];
++	unpack_shadow(shadow->val, &pgdat, &eviction, workingset);
+ 
+ 	/*
+-	 * Look up the memcg associated with the stored ID. It might
+-	 * have been deleted since the folio's eviction.
+-	 *
+-	 * Note that in rare events the ID could have been recycled
+-	 * for a new cgroup that refaults a shared folio. This is
+-	 * impossible to tell from the available data. However, this
+-	 * should be a rare and limited disturbance, and activations
+-	 * are always speculative anyway. Ultimately, it's the aging
+-	 * algorithm's job to shake out the minimum access frequency
+-	 * for the active cache.
+-	 *
+-	 * XXX: On !CONFIG_MEMCG, this will always return NULL; it
+-	 * would be better if the root_mem_cgroup existed in all
+-	 * configurations instead.
++	 * The per-node objcg identifies both memcg and node without recycling
++	 * IDs. A NULL objcg means memcg is disabled (node ID is packed in the
++	 * shadow) or the owner was not recorded (treat as not recent).
+ 	 */
+-	eviction_memcg = mem_cgroup_from_private_id(memcgid);
+-	if (eviction_memcg && !mem_cgroup_tryget(eviction_memcg))
+-		eviction_memcg = NULL;
++	eviction_lruvec = shadow_lruvec(shadow, pgdat);
++	if (eviction_lruvec) {
++		eviction_memcg = lruvec_memcg(eviction_lruvec);
++		if (eviction_memcg && !mem_cgroup_tryget(eviction_memcg))
++			eviction_lruvec = NULL;
++	}
+ 	rcu_read_unlock();
+ 
+-	if (!mem_cgroup_disabled() && !eviction_memcg)
++	if (!eviction_lruvec)
+ 		return false;
+ 	/*
+ 	 * Flush stats (and potentially sleep) outside the RCU read section.
+@@ -509,7 +517,6 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+ 	if (flush)
+ 		mem_cgroup_flush_stats_ratelimited(eviction_memcg);
+ 
+-	eviction_lruvec = mem_cgroup_lruvec(eviction_memcg, pgdat);
+ 	refault = atomic_long_read(&eviction_lruvec->nonresident_age);
+ 
+ 	/*
+@@ -528,8 +535,7 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+ 	 * longest time, so the occasional inappropriate activation
+ 	 * leading to pressure on the active list is not a problem.
+ 	 */
+-	refault_distance = ((refault - eviction) &
+-			    (file ? EVICTION_MASK : EVICTION_MASK_ANON));
++	refault_distance = (refault - eviction) & shadow_eviction_mask(file);
+ 
+ 	/*
+ 	 * Compare the distance to the existing workingset size. We
+@@ -565,7 +571,7 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+  * evicted folio in the context of the node and the memcg whose memory
+  * pressure caused the eviction.
+  */
+-void workingset_refault(struct folio *folio, void *shadow)
++void workingset_refault(struct folio *folio, const struct workingset_shadow *shadow)
+ {
+ 	bool file = folio_is_file_lru(folio);
+ 	struct mem_cgroup *memcg;
+@@ -827,29 +833,13 @@ static struct lock_class_key shadow_nodes_key;
+ 
+ static int __init workingset_init(void)
+ {
+-	unsigned int timestamp_bits, timestamp_bits_anon;
+ 	struct shrinker *workingset_shadow_shrinker;
+-	unsigned int max_order;
+ 	int ret = -ENOMEM;
+ 
+ 	BUILD_BUG_ON(BITS_PER_LONG < EVICTION_SHIFT);
+-	/*
+-	 * Calculate the eviction bucket size to cover the longest
+-	 * actionable refault distance, which is currently half of
+-	 * memory (totalram_pages/2). However, memory hotplug may add
+-	 * some more pages at runtime, so keep working with up to
+-	 * double the initial memory by using totalram_pages as-is.
+-	 */
+-	timestamp_bits = BITS_PER_LONG - EVICTION_SHIFT;
+-	timestamp_bits_anon = BITS_PER_LONG - EVICTION_SHIFT_ANON;
+-	max_order = fls_long(totalram_pages() - 1);
+-	if (max_order > (BITS_PER_LONG - EVICTION_SHIFT))
+-		bucket_order[WORKINGSET_FILE] = max_order - timestamp_bits;
+-	if (max_order > timestamp_bits_anon)
+-		bucket_order[WORKINGSET_ANON] = max_order - timestamp_bits_anon;
+-	pr_info("workingset: timestamp_bits=%d (anon: %d) max_order=%d bucket_order=%u (anon: %d)\n",
+-		timestamp_bits, timestamp_bits_anon, max_order,
+-		bucket_order[WORKINGSET_FILE], bucket_order[WORKINGSET_ANON]);
++	pr_info("workingset: timestamp_bits=%u (anon: %u)\n",
++		fls_long(shadow_eviction_mask(true)),
++		fls_long(shadow_eviction_mask(false)));
+ 
+ 	workingset_shadow_shrinker = shrinker_alloc(SHRINKER_NUMA_AWARE |
+ 						    SHRINKER_MEMCG_AWARE,
 
 -- 
 2.56.1
