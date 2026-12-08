@@ -1,92 +1,134 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC63D606A333
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 08:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76DCA606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 08:46:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FiebUtIr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yaIK7gZ/
 Received: by kanga.kvack.org (Postfix)
-	id 5ECC96B05B3; Tue,  8 Dec 2026 03:31:23 -0500 (EST)
+	id 859536B00EF; Tue,  8 Dec 2026 03:46:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 59D8B6B05B4; Tue,  8 Dec 2026 03:31:23 -0500 (EST)
+	id 80A476B05B0; Tue,  8 Dec 2026 03:46:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4B3746B05B5; Tue,  8 Dec 2026 03:31:23 -0500 (EST)
+	id 6F8B86B05B1; Tue,  8 Dec 2026 03:46:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 27E0F6B05B3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:31:23 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 36B7880BC3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:31:22 +0000 (UTC)
-X-FDA: 85520146404.08.CBAE209
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 5974A40010
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:31:20 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=FiebUtIr;
-	dmarc=none;
-	spf=pass (imf12.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	by kanga.kvack.org (Postfix) with ESMTP id 472D86B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:46:45 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B7724A80D6
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:46:44 +0000 (UTC)
+X-FDA: 85520185128.03.76C0FD7
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	by imf05.hostedemail.com (Postfix) with ESMTP id C80F2100008
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:46:42 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="yaIK7gZ/";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf05.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.43 as permitted sender) smtp.mailfrom=azpijr@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796718680;
-	b=W8+Wa2c20Lnj7P3MpvT8yWUunLDwcnjGifyrsvENbafbmRcJbfj12i1Zql8mxIJLkTf4gz
-	M/6LhG23zqON5Qo48tFqcoDpnQGanfL3x2Jt/jEjjCAqy0mRzmQZEiXTUwoDeMdFCbG9fJ
-	Fc/Ge8d/k+p9E79ndBIshnnL1Aa1YpE=
+	t=1796719602;
+	b=GJFLGtuhTxjMAkYVPFu4hkPCWz5ASIaGTQ3FyyAPsRlK5oAot6dlno5Nkijjeslff5RV2D
+	orjYR5V6WjbH5NbTwEL6Utb32tDlodd6nqXSuTpfCbj23p7xo3t83yn5r/8Y+FM4fWw4zH
+	LWnzhjKZ1od04FSIJ1Eg1oPI3yvQUts=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796718680;
+	s=arc-20220608; t=1796719602;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9RtZLeydmEjSqThcrXCvMH9/7AHBJC993G7oKN4BGCA=;
-	b=uzZbVhSgfXnpROTTFXoYaF3vIGUrcSvRTXB5uLNATTSlpL9I0L8SjrXOVspt+JZKagk+MK
-	WaP7OEZS8OkDt5Y1mEzyOruS3JgguP30dSmpC8UemgApZ8m+IAz2YIGxQXLZxGaJl/dTky
-	bjpkSI6qdT93nz6RPry68plXPs0919U=
+	bh=OJEt8Blw2f+OPVWoiCoucHTI/OANLNDSgqmnZjTI5AA=;
+	b=K+8ebiTr4M1ttk5C1rmgGS5SDmC5XEKMbWCAbEHjiFo8gpt8YKo59vHhCpqMH1gNgnfpVo
+	sDUtwCuX/wF0c1fvdy55sy4Vxyg01ydxAsLUtQfv0Je4pNjd0zvzUrA3hbvR5O1yMwpvOW
+	Jd0GADH1C9SYI/av1CFPfoLhEnSVPkQ=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=FiebUtIr;
-	dmarc=none;
-	spf=pass (imf12.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 810074077A;
-	Tue,  8 Dec 2026 08:31:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3905D1F00A04;
-	Tue,  8 Dec 2026 08:31:19 +0000 (UTC)
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="yaIK7gZ/";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf05.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.43 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso2970244f8f.2
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 00:46:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796718679;
-	bh=9RtZLeydmEjSqThcrXCvMH9/7AHBJC993G7oKN4BGCA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FiebUtIr2D++2MaWXCZ4g2JK+iE7NE3JgdeWyug1V/iqTzvVnUHc7JVEXMvjjT/xB
-	 I7CmQCAMEVdV5CW/i4hz3aQKHhg9bqJyK7kn9OVCgdvyXGytphjsAjV3HIduIZlRov
-	 NAkI+EZpw8+voEKUxaIftTtlvKZv2gDUUQqY5VeM=
-Date: Tue, 8 Dec 2026 00:31:18 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Egor Shalashnov <shalasheg@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, dennis@kernel.org,
- tj@kernel.org, cl@gentwo.org
-Subject: Re: [PATCH] percpu_ref: replace the global switch waitqueue with
- hashed waitqueues
-Message-Id: <20261208003118.2036bac57aa860b82be37db1@linux-foundation.org>
-In-Reply-To: <df5c7ad4-c2e8-4c2d-9198-e3c9ff8a99dc@gmail.com>
-References: <20261207001028.523644-1-shalasheg@gmail.com>
-	<20261206201537.d41706c07d347236f1dc071b@linux-foundation.org>
-	<df5c7ad4-c2e8-4c2d-9198-e3c9ff8a99dc@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796719601; x=1797324401; darn=kvack.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OJEt8Blw2f+OPVWoiCoucHTI/OANLNDSgqmnZjTI5AA=;
+        b=yaIK7gZ/raLcLOm8A8Lae5U3JmzN2Ylw1Eq69xpdt38Q4vbbJDeDQc2sefZnDjnAA4
+         hpBQpO356rRjS7y50AquxAjU/1pvM7VY9y6+lNNz1Xt+QLRJ35OL7bn8HomlUUrwUC9v
+         BFa0/G3iqzZtvMTCdnwWFDlpBl0nyLQGGzh8o0Cc5zp4tayXRq5sPM9jenRyb8S1Mf/d
+         GTEdHF4oou88IHTTtcpp+HJdS7bhmLk9D8bFG52CSWyedJ145rNnG2tDCAeKMDqQ6f2V
+         tcQlECTWwizuPi/vY8s8+AgNmHWZ3l65eT+A2SxkFNd+lVkHq1tgcgjwN+I1vxLFqwnS
+         Dl2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796719601; x=1797324401;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OJEt8Blw2f+OPVWoiCoucHTI/OANLNDSgqmnZjTI5AA=;
+        b=yfbEjwEqUdAuzAxMvKE85RDCHSQOd42B9BIYbCzKCZykIGVlVfulup+1nZGRSto9bc
+         ycqB7hRXnsVDH1Ut48YtPucF6RDV8wWhT+LPp7y+kPgsYX0FiIZbDX+Ki2mBJwPlt2kl
+         K/whWUE2db0Tfacui4VONFRforNRt5snR0OY1EW3iM2+hVq8HQwEVuhRZMBgpDhgCJH7
+         7///8ny/6NAYvDsybJz2sFuMVdGtiVdtsnCclknSfb97eVfreFblpwSAQ1Qcuj2ZFkzt
+         XsUB2y8W3vJwRrZSRDb1QVqlTptEGj5PUpdTBByYeU8qgqOs3hadqlZWAXsu0Z8ww0a7
+         iF5g==
+X-Forwarded-Encrypted: i=1; AL+hErG3LT52fmummWqMuZulzQe2kwBsVlczC+pmS0QTbDBMsAQcTLzx76IRERtqIBG8rxIv9f8uW8eWWg==@kvack.org
+X-Gm-Message-State: APuU4Z8k7URn9e4wbXduSgE6GveH2NRFTC3FFSl4AuF1x72YqI06pFfk
+	r4wl3GvuxKsy5qrt5MBxQezPXLrdI35z9kT5tZbq9qz/U9eKRFDJQbat
+X-Gm-Gg: AZFdTZdcvUF2yg/8tV15NWwoBLpOFCGtmOKFpXAZo0s4VJUWEptSF3FZyf6++7TxEda
+	YOs0lBo1Tso8sTxYdbuY3/XaiAdaqHSvzo8AO/zo8pedYDpBNdiamOtNpKUi/gNgo7gBvEdNKbD
+	7IqzdjihVzLHQKWAGtAn+ZQbPkwbuFOmaf3nrgMJhhmZ/jJloZ2J5ojeVG8sFyE2lv2U8YQIH/1
+	FPhfSuXGhEGdp+JNeljFpPj9Au5olIqQNkfEVYfubpmqY9mcexv09LbzwcJvKeAoQGOWlovahja
+	+QCN5Xi6ukvpTKz43uBILc3mJgS2Z48hsC0IB8XeeBbSVze3iECa+Ol94SqyXevetloAct3UTu+
+	OU1Rs/p4V5MJJUc4lsbXpQKq/Hhj2Dha5RestFQ6WsE/Re44GR4EWDPKT7Mq3lIRo7b5gjp9P+6
+	OGsQ8PGgIk611elNTqrvaLQwhj3QPtg38jAID+4vCeijb4ZfNoSmQGQ102yVEVm+nCztvqBwAOm
+	+yoi0yiT7VoPfkGJCs1c5LmKOiV42QtlI5T+35ANV/fVtVezGvXSmEkni5lFi6TrOaDJMG/I2GV
+	OL1lrGY8O7OwtlmVU1kLLxi9LBwkuaTSZORPgqkJWYF25KLpNKPzUyg=
+X-Received: by 2002:a05:600c:8b10:b0:4a3:5a98:c279 with SMTP id 5b1f17b1804b1-4bbeb8bd9famr274148125e9.8.1796719601172;
+        Tue, 08 Dec 2026 00:46:41 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc08e0c76esm34055845e9.2.2026.12.08.00.46.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 00:46:40 -0800 (PST)
+Message-ID: <502a663b-8a25-406d-b643-a37cddefdf11@gmail.com>
+Date: Tue, 8 Dec 2026 09:46:39 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/4] mm: move MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h
+To: Muchun Song <songmuchun@bytedance.com>, Oscar Salvador
+ <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>, "Liam R . Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Lance Yang <lance.yang@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org,
+ Juergen Gross <jgross@suse.com>, Stefano Stabellini
+ <sstabellini@kernel.org>,
+ Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+ xen-devel@lists.xenproject.org
+References: <20261208034431.2106799-1-songmuchun@bytedance.com>
+ <20261208034431.2106799-2-songmuchun@bytedance.com>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261208034431.2106799-2-songmuchun@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 5974A40010
-X-Stat-Signature: qyrig3aafqjfeaad3ydeyw343whshrwc
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796718680-815824
-X-HE-Meta: U2FsdGVkX1+NRi0A8Cf6CE/Udn2EBVdAvvbx9k+LVLqpNOVG9nO7KJbZHTyXFWEqqS7sOodKG7l8Ly3a12RsdoMyS//r+iXIlThL557ceqIUNCxerT38SkDF9U5Vn/Z1osmRELVajMHooSZL8OsC+XqgkQMphYN3zB/+xsCpVODFAVxiz/XfWSGaLZL9/dUrbUMi2bkMtedpF1JHgPQy3T62XQ3iGilSv+elReHCdK2fIKiH8jJZ+3lVy76wfOYyvJX4tvpF4g5n8ZUibv0cfgi1+NQuTXgLmiCXSU8jVh9H+G1GYGSnsoEdMV7aKC2SgIG2kUHhP+vZKTsE3qLITuKC/Kbb9fBWu7/F4siyF+sM2EXX7yLLdNwQ+jlKbO9iKfLVyCABIxIJPvK4gwh90dLzW2eURlPtD2JntfSCf8p1xUME47fEWGvJDr8mmk2peA6YHtt0X68HfaQKMa/s9Og6UGZJfSjomLfpNaNNSiyQYUbiRc4GRIjfA/NqyzAqB0o2lj9ERDzbzMBXiHuK+MpbGbzW//mDquYbzUUEQd3wYVzv4+zeeS/JvCXs8ygHw9LRjP9APtY6uR302ZktyI6XS+xFTXXX7MMLWfQ3v8t+kH23TXWHFGDA1YgNGCOO13PIRcCYsB7DPGAMib0xFgjfrYYFortRtVRybPIB6aR3ycfncsBQ/MBqqbk8nFOXXY/UVRyfjv7f1lMAUhydWmK2fOgkNTRZdFJgEsIIrvolMwFUufNu7kzRstbacU/oNs7a3BbxvX/iP2IhIJQobRsRiNXmFGKq01a/Lf+3HMgYOJ/AcuqkBcYs1YgFCBz5i62a3fuhvm0fJljwwx8TApzG3m6BVe+/Lte1C3brlW+soONOdn82RONVtQjquAN84qG4rQ0m3wWJ7yTPocrUGRtrrEefr4PGTix9SCElwBmzhEqKn2MBoIfChC1v4HqxZbvdGLh1o2FXJEyE7o1
- Zn4LzOev
- 3oN6eiExskbX7+uFu1l/x1B0ewHjJA3NxD5WxQp8eoyLJcIXRLU4WzQBvapE5TdE3bv8lII8DglbhOAlhnAwUzYtafu3/wB9XicrXILRmFHW2MvaSU4UUNtEZDWVhfaqA61Z0L4KiQ9odJQdG013fWp7Rpzh/U0oQoMFAAp9Rn9D9ms9DK4eQVPzqYY4Ym2Cv2zjofYRiGuKv6pppyWNmT9TVpnziIgQJxprP+h/PLVi7d6/Y0HR8fmZVUEs+Bar8D5IN4KcB2V5A8Xbl0DJmRViTZYorZBrgbkB1/Mr46z7SNYaN9TUQHJ5wkH6qpAh5rYHwsdpNbhS9H3JK+DQfzyJ9TsBTdnbFMedF1AweLkL46xrmt+4vWc75QwqB6YSv1zMwO6wB9sMPABXTYjTSr3oyxte+SEDhHzxmS+E1R1PZY4/shRzB2QO3AIER3CwgH6B1GhuI201oChlHSPRkw5bjXwW+zo96giVr75rdYskOD51yW09zfhlsJg==
+X-Stat-Signature: gydnie1s3jhjtgeij16yrcugrfgc4zc1
+X-Rspamd-Queue-Id: C80F2100008
+X-HE-Tag: 1796719602-279054
+X-HE-Meta: U2FsdGVkX19T/nnjxPfhbgwUAjNbvuR8x/hTlLVGwDgVb0VBzZ2OS0FapWPI0S6QcYfBh4qq3tu2BPUq07PUTyxkFCo1h6ipgqiHA5hp7TzjKbW0jcFYVWdM2fVjWVw5hl0+V511793L0V2ad2KAbFYfMH8iygOEJaRzY62Jx5Q8egkc58Qv0PoJ+QDALuJ3C2WlCCJgWjUXoq2wNp06vxVI/xiIS2MqUvSCcmE7BLKKLsylokiwcHafguqRheY/lQsVaa7IHpKwUAdM/odc5RrHMtkvI6eVu0mR6UkfuHgIv9xjs7aXv5UZtz60orqsdUyGGjdO1s2dSaYoGbS70lFvHLy5CZZEtqkbqc+c4dfIbokmldFAak9EnUeT+cr1pJ9DQ4vvIyuvzrxs48bQnhhrt2ybUGSTZ2P2rtrCPY+XHPdqWB9KVMemBwq7WvGVHO33ewJF7wkhT531FR50dhEh/rTJ+rhc63klYQFzM8MLldisz+5b9Z8KrLnumOnThy2M2LPO6yKXGBuLPCwLEeA6orCf2RoHKcurk4qRe5jEUyIAqMI+84/gprvhMKxhcUurB07SkmoNPLqENCnwZieDxNVPXnoq9A4pt6Khd2cWE33oID5NQzqaiMdTTdnBI5YL8XlyrBV6Y61Guky+dFnmYBS93tPBL1GdrdhujL2OkazGVNkcf6C6BoBx8q7SCCwqF/4QMccBnUpQNmLg6+CbAqPyJcGLT5yz1OuxDCyWyGGq6XAAAG4MocwRDm+j0OUYiB19YziJSaDFGg/uDMSgh/NltFcSiBmqXm7nmQr4aSuqgJcQ8mdaIQbjP0i0x3whP7kfLGbk1ZBGruP+AecMLFR0mNs/5az8ZLrIqdo08jarrT0vqVf6tuutOApEA5T021znNgJOabanX+LKfShitP1BuSul2XLcgq55fZ6tDk7hu7aAouhvJR00j3U5sKKVP7NZosEFn35DgY8
+ lj1mVIdC
+ Bx+ZDbddjm68qsu9BZp6uvLvHIMl3o1Cv6oe3rg8PjuLcQ1zAP6lpiFlZoDP4vTmf9lmvosUqpNAMHDp3oNDeHuygLiXTx/9d+wEcGDeOFpC48ORLDAIt2uWCQThfll8hQvzlGUV2QS7kWVbfSahCcgGhNloGavvp5UrdPIHIg8wxOV2/iCJO3r8HqgMdQeI5Q+MrgTkUqBW4JV4fgKL/71GS8CgazQ7SdKlRNwVHFT2XrycFUhUsnpg7W+M4ajp65VW179WmTJvqU+5rcsL3pK1yE7yzBAddUZ/eEjnhHNSSlvEhoWqYgyBak1hINqgGrbPq8TO80yRwwfhrx9fml+QTZ5UVDvfbzoGnLY8pPfTt/G5D4HFrF8e+JydAHeepzIr/W0gdaYvnpjrIWA7sDtmRpqvdBTATTrh9Sp8cjQVFwzHowpsQ1+CKAjIkMTG4J+OthqJGDwX3OeLGN/c4AN8l2L1H5n8cmpsJlbWqOpk4nD3RmFmOl9frf14wAAEi6IYLuz0l235xkI3fz4GA2DB7jYQJo2Nn7YlFq9ngwE8u4m53vl0t3G4BKFLvQ3T0lHvmcaMWFMNIm/D+wq+kcP/kOEBrAPCzv4ukcNr16lJAXh+HG+G5nNX9+uoTa9n1Ld/QG6z9YVYRI4cUDidSoOQUEvlAY/kNWxzIEjdAlVbODt7qoDeBZSc0Ov8QAux5rvTN7Q0dA+2HP68VQckDlXRxSyiDOm6IWOsjTFaEqcfm7i3tJ6ZmxQZB7qpYECdMUQUHSswYpc1ado8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,55 +137,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 7 Dec 2026 22:10:20 +0300 Egor Shalashnov <shalasheg@gmail.com> wrote:
-
+On 12/8/26 4:44 AM, Muchun Song wrote:
+> Mask-encoded compound_info requires every folio's struct page array to be
+> naturally aligned to the folio size.  Move MAX_FOLIO_VMEMMAP_ALIGN next to
+> MAX_FOLIO_NR_PAGES in mmzone.h and gate it on compound_info_has_mask() to
+> express this requirement directly.
 > 
+> LoongArch and RISC-V include vmemmap-optimization.h only for this macro.
+> Drop those now-unneeded includes.  This allows vmemmap-optimization.h to
+> include linux/mm.h in the next patch without creating a circular include on
+> LoongArch.
 > 
-> On 07/12/2026 07:15, Andrew Morton wrote:
-> > Could you please try that with your discard test and tell us how it
-> > compares with the Locks64+WQ64 numbers?
-> I tested your suggestion with the same discard workload.
-> Here are the results:
-> 
-> Volume (TB)    Locks64+WQ64    wait_var    Speedup
->           1          0.116       0.104      1.11x
->           2          0.207       0.212      0.98x
->           4          0.390       0.386      1.01x
->           8          0.668       0.682      0.98x
->          16          1.312       1.340      0.98x
->          32          2.354       2.456      0.96x
->          64          4.946       4.762      1.04x
->         128          9.532       9.405      1.01x
->         256         19.501      19.822      0.98x
-> 
-> My concern is sharing the table with other subsystems.
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
-I can see that - wait_var_event() isn't future-safe.  But otoh you're
-the first to ever have problems in here (to my knowledge) and making
-it much more scalable than it used to be will continue to keep those
-problem reports away.
+LGTM:
 
-otoh2, Sashiko makes good points.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-If we stick with the private array it looks like we should avoid the
-static initialization and add a percpu_ref_initialize() call into
-start_kernel(), which is fine.  Pretty early - prior to cgroup_init(). 
-Just to make lockdep more useful for this code.
-
-And that wake_up_all() in there always takes the lock, so 
-
-	if (wq_has_sleeper(wq))
-		wake_up_all(wq); 
-
-should be usable here.
-
-> In this particular test, the two implementations perform
-> similarly. However, the test does not measure the effect of
-> concurrent activity from other users of the shared table.
-> I would therefore still prefer keeping the waitqueue table
-> dedicated to percpu_ref, to avoid potential contention with
-> other subsystems in either direction.
-
-ho hum, I guess so.  I expect the patch will be pretty simple-looking.
-
+-- 
+cheers,
+jose a. p-a
 
