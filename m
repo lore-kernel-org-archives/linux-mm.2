@@ -1,127 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11D8E606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:29:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B826606A33F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5fF3Q7U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeEeIZmF
 Received: by kanga.kvack.org (Postfix)
-	id 7DE046B05C0; Tue,  8 Dec 2026 16:29:02 -0500 (EST)
+	id 8D5D66B00EF; Tue,  8 Dec 2026 16:35:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7901C6B05C1; Tue,  8 Dec 2026 16:29:02 -0500 (EST)
+	id 8869F6B05B4; Tue,  8 Dec 2026 16:35:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6A43B6B05C2; Tue,  8 Dec 2026 16:29:02 -0500 (EST)
+	id 79C6B6B05C1; Tue,  8 Dec 2026 16:35:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 41EF76B05C0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:29:02 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id D1EC31A0180
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:29:01 +0000 (UTC)
-X-FDA: 85522106082.22.DC6D4EA
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 5341C6B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:35:27 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D5C381C2BD0
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:35:26 +0000 (UTC)
+X-FDA: 85522122252.18.3F83D7E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id BE1AE1C0004
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:28:59 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T5fF3Q7U;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
+	by imf08.hostedemail.com (Postfix) with ESMTP id 27563160006
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:35:25 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IeEeIZmF;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796765339;
-	b=ONjbUzCxAXhD6m6zA8Fp9kMo+DT7PRIppYjeTKGLHMpocNeH8wCwTkVKaTlekkf8jZcZog
-	jRkzvkuEacUCCbsZsQfS2mAnqQYmGDjHyCLWef0icSwQvaP3zI+zUw/ckN1uNKccSfEvQB
-	Ru8amb/lXR0uMi1oUjFLCfxVfjxIV38=
+	t=1796765725;
+	b=3lQJY746uooXo2oPPl6Dv63t3W6ZVw/DW/VNbNKBVEuKwYq4xog3jG0MqKuftkqRbIr0Fp
+	lIOdBF/zdZ/sylaialhz+En/DvWUBaw80Tt0E5EQEEnkZup8MwG7e5PJDUge7DFqJwXHUh
+	OB1KIjN2sZMxwuLdNjScR0D7YxNSuus=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796765339;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796765725;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jDBxDm1HLkz7+voTc2XvhLed28TaUs0eBgc75TwJ45Y=;
-	b=kWH9SIrxm6rS2Czc9swmqzXYmu9P+dXIK4qPFfgAe0oR9zzAnpj/tFJsP9NTwJ4Qbm/oTX
-	Cq5UuS5EaV1M0BkDGwcTrr1jEqUKfw44Oq74xkQSpJoFuy0yhfkUP131uTOOtvPRG/aLD4
-	pkTbB+zlI1yDtLNi2Ua5waqBoXM4Bt4=
+	bh=Sedl1oTzla/yFOPo0CUyfkLfJPhOa/aKeKJKqC/pcrc=;
+	b=fcSf5KnJzar/db4er5X0I6zQfplkxX0JjiDVQZabIei00AnQVsJyV0U+USGLkHS+Hry4N4
+	W6bVuSX64KXLPb7Ya1nVrFqtOzV67S15WZpFhc6ggNV5tB/kWXD65XFlFRwJqBIMdQkUqN
+	GWaiRE5J0IaNfhO4FGYYwVVYsiTS54I=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T5fF3Q7U;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IeEeIZmF;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 12BAE45929;
-	Tue,  8 Dec 2026 21:28:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F8981F00A07;
-	Tue,  8 Dec 2026 21:28:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 61C41448BC;
+	Tue,  8 Dec 2026 21:35:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED80B1F0092B;
+	Tue,  8 Dec 2026 21:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765339;
-	bh=jDBxDm1HLkz7+voTc2XvhLed28TaUs0eBgc75TwJ45Y=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=T5fF3Q7UihXOgNiPLHos6+x0D1esRLw2rXrvISOzrJw8DVcHPuvaMpZHvHhevbxq/
-	 Df6o9XALyTD4curdr7ygrt4mdTsJ/qpU/REpJdFWvYRIHlM3oA9UczHH2rP+k/09kC
-	 3GNlsUx3VPzN/8WrZedA//sr5WhIBpwH4yx15aqdx3T5RapOIHWIY+pYsNuyPISrSX
-	 qaRdiiQ7h3JQmOW8Q9dtYdG/g9GCpobSumoZ5Mr484KehHrNdHj6i2pHVQt2Yr6wdp
-	 +sTEV/FjaOiPmtZwJYLruAFVSDvRROSligAklS3XF3oqZ+MoqDn8Kcj7gOwdrXqHFk
-	 Eh1/hHtCfPGQQ==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 27432780043;
-	Tue,  8 Dec 2026 16:28:58 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:58 -0500
-X-ME-Sender: <xms:mXYYa6NHb166hXAk8UjNUyqnRyJUyrwohrxZZiAg-2ycCqsLsrljAw>
-    <xme:mXYYazzGkG9_sWHDHvnzU3ppHWzZwMzGXyF3dY_Cw_UXC_wlVzfvUU4S5h4ahy7fi
-    uz2l6muwnZJ74UUl6QabWSmzAMEsJ5TUYZBqomCbPxWci4PMAaJ0e4>
-X-ME-Proxy-Cause: dmFkZTEIFCQqlyqK6TrlgrQ0k0GYCZ9KGsUifZK1g5ceTfVhsINUfBythkKt+3xOF0O3AB
-    q3sZ3U3CBlC3T98sV/b6bB1b77Ulsb7y/GruKRpUKcxu9+qPBXO9YbdPGa8gINyDh+2vLV
-    Yi3BThI0hRzTED3DyKCrg4ofhMG9Ox+N6OtRlaYE6kUcHFt+3RxpM3/LJejSsXzXApIwUF
-    NXUkMDWtPxFsje4j3xlwQLftdbpoMjRhQ1DGKOqqIAUYDwUpPohjiD+cZ8/EbXiLSDAk1c
-    mkfOb25DXsnZo3ja4b9PWXY/hTsvqkJcIqTlNCL+T9YoGD1sbLe+gPY6EQMGh5SAbRgoeP
-    YADtwMamtLTM5l0O5C9Bf7a4ud4jseaULOHm/ehokoxh/ynO1uszuqy3vTA+HHWwQchpMD
-    R4xwOgjdo3exXVsvYUknt6tzrOBmPJZNG1Cmx2oTipuWfYJ0gc0Xllj7NAy+hrJDGRPJfX
-    m+2dwBLgk0s/0/mv4ghvEajPPCYz1hf3NQUx4K+kZ//HkRxg4dVlpiTbTzT4OdkpIoX+aZ
-    rXkbaN38qVjd/UQTE5q9CriBTAKB8EmbUWGJ4rqTbCSjW8RdL3N1nJrOi8AcMfJ1YiTsVr
-    4ttnlukqrKYrz9xyk8ATlaDwjGLEKXY2/TGz+6FjDTNxl/+zLCdRoDULFd7g
-X-ME-Proxy: <xmx:mnYYawbS4I4gLpwA0X4WbgILcMFLA2NdQErM0yWQOZeM8AHyoGW1BQ>
-    <xmx:mnYYa8LZZeWYzpL_WzUvVkaOTk80VsLa-MO1x1gMIzA9JRvv2q2QFA>
-    <xmx:mnYYaz0zn1aBheJ3mHi2DT9KTDwsPlQgO23Kfu4WsM5T-9esQxI16g>
-    <xmx:mnYYayg1rFGO5RVYSWpWLXMHsxFGvZMPPKstc7RLEPt_p_QE8lzYKw>
-    <xmx:mnYYa6zUxgld_A_zeMMqpX_gMIPois8wCKxtbD9k68LB0YQVLlq6RbGJ>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id CCE17F60088; Tue,  8 Dec 2026 16:28:57 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796765724;
+	bh=Sedl1oTzla/yFOPo0CUyfkLfJPhOa/aKeKJKqC/pcrc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IeEeIZmFYSOLj/k+EkIw3u3zpFHEoiAKkGdHTIMzvBQ5FiCcDxPfzuQfwIYI31f+l
+	 YSWRsdOHyyCqb5OjaMgpfe5I3lSNf6U5pDeviIud0HlSyx1DSHcI7VsbEfcOaf8yVe
+	 cvNsePpR5pRFAOOy+jynYTzJrQsw576aBXl/DcKPV0nIKbQHJS1Vqy+6qNIltTe56J
+	 8sZqfcGcGVRcGfT7/RkWMqEE0uswt/esO4HNhNYgBTYh1qhD6cz1iP1HR7Bns23hrH
+	 6Cj8Twddvp4E/8iUkT05i+KKBbCyTKDZGdLX7lR5TXXVaN3pLgSxUzOwW0Re4jTKm0
+	 GvRxciqn86sNg==
+Message-ID: <sashiko-outbox-257521@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] printk: Convert /dev/kmsg read to read_iter
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jens Axboe" <axboe@kernel.dk>, "Petr Mladek" <pmladek@suse.com>, "John
+ Ogness" <john.ogness@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Sergey
+ Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org
+In-Reply-To: <20261207-nowait-printk-v1-1-c1a082a7bd98@kernel.dk>
+References: <20261207-nowait-printk-v1-1-c1a082a7bd98@kernel.dk>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: A62GmMU3vmcs
-Date: Tue, 08 Dec 2026 16:28:37 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
- "Rik van Riel" <riel@surriel.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
- sched-ext@lists.linux.dev, linux-mm@kvack.org
-Message-Id: <20261208195337.14861-8-mason@kernel.org>
-In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
-Subject: [PATCH bpf-next v4 7/7] selftests/bpf: test bpf_task_real_parent()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+Date: Tue, 08 Dec 2026 21:35:23 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: BE1AE1C0004
-X-Stat-Signature: h43y54s8wq1g8bdnnudxtts1jhktgbm8
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 27563160006
+X-Rspamd-Server: rspam03
+X-Stat-Signature: knxt4zz9d9yqtz4eto1rfi1xw1cjimdf
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796765339-802166
-X-HE-Meta: U2FsdGVkX1+Qg7xW0yRzzIZj48L/doNXrMKU5NPnFdXjBAleH1L0Y+RMNxPo2fjuZgIQz8szEBaKb9qHB8T8OXvczY6ZYBgcsPsWOe6K7xGAUBXjkIg0goZ6jniHHE9h+KljcjKoq9Rcpin9aWYUiFJhtPvhQjBHHJk1r+bMrdy614UYA4MROb8wU+VLDvUwXXb3Y6jMY+SiSVZOuqBzD/SIvJhXsYyXEVJdTa4H9c9u+OszYV2mUX4saJ+c8kveN4n2a8HusALF0woksMtiV1mb1b9kVDlCWWzrnb9CQi9jMb430AO4clyEiVZM50SsEFMO2nmV/BIrompg5vy+B0UMk/gRaJdcMUGFcdkn+rxkDU361J5uVwMt1giIp60dOAHeeQF90rLOfjk2mT9oCUfNMqgLURiXyWvbJRBmXeBM0iEJnNJx0jX0QWtsqX/xUeEENBK57zaP+zEO+OzUQkRRbZCcDh38bDouFYlvY6jUlgbojAL519do+bVa/s5XKODzZbNt6dyA6n5p2ao/zLPiw81fiN35TztFBYREG/ClwxZtWpsEySsetMaj3+yqIC9er77TcxAD7THJZku8GMfeJm/Y2tdoNSCGVcZlqV8ZL3vFZTKp3FXXpPCOKfaBzTv726UFnHZxvkEBeCXnFkbNWEECWrRLJ3be9/jhal2UivOOtPSHYUBP/F1U1RRYtBQE2twSzfVOZl42NmzKsdUUC73eP/hVlYj05qS/32wiZXVbuW+sKAB+DLzmybU+vqkq1MR5mWd2TpY6Rax3kTzUa33LBWGANcvK+xTPzFWrJrRPemEWoZxKpYe+t+iXkiZaAOF5MLAnMITGnbTrf6oNF0c3TO+7TJe2ny5Ea4oCwhhpEVnzF9zT3hRB2uhFmXUDEqBP9UzWjEqM7LENHisw0vmglN9zUuHpCjgPqQSzDCV+B+OUos5pM9H6X2unholo9BKbRSIwGbn3u3/
- QrB1I1xF
- jY7RiruDEPsMtadNCl/rC7JzjCu+4xlBeVBEFU/z7K5f6lnhV4hq6t5TQE+EYoHshCaAY9GW6tkmUwH10rBHGtppVRShufEE9GBHZq0lxuE+m+0qcQJB7N2gKul5sH9ez1ACOix7UMflZyr59Mo2kHIozQwGtakn78mJH4X8AJiDQ1h4nnk1ukzJn6NZFrPJ2JC6sFRGxLlncOopGVGcmdxvsfteMZDfOihpscDEkGAIdrsEXN6OFANE+AXbKPgmhZIOyfD7f4ceqi/Tl+c4rtCCsq15ncIa685xL2sPGNEaL+SnZyevyiRLB8p6jj3AIhAGWNzhfNsd6Sy2dVT0rTPRUGgBB8bsSk+S1/SP03b2DiZN7cHMLJKW+p4e3ml4R09StnbzjtuxZ9dPz1yZAslLWG50dIgs5tV+D7cpNu0KMG84aoP/0Cw9Zj8lRHPAh/1+a2C+1nLOKnlPed2CIuea3D8QFaaAlNNBdiWpEK1A1XfXKSAZhex5jZqoBrwgv9KPHdjm2BSYc4ng0P3KgIwcUM9ok+QSqP1lF
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796765725-938080
+X-HE-Meta: U2FsdGVkX18V2ZUGdRZOVCtsihyiRSHvuwbvf5WGYuL6RdPdAalXCvcNwOI2NoLAVw5xpfJdsaeebgIuYDZCfu0W4L7HCJ+PtMmSqyVsUSDkAs/6yxTPcESLnm8B19p+AZLxMRAaEdisoLcaAKQJzd3+y+QJT3hxVQY3/Y3Y3EKhsD5HRdcgSlYqKn6zYr6cNkxWMGMppG4uQx1WHPf0Y6zYG6cQM38AjbSGTjAqrJWrXmhrv08DUnpHd9OwSERGL2o+Df+gqWrGJ4QnLqnKpqF4vbpvfoUHMTL73ScU4c38CV/AkXowzFTgdCWc+I2sh0oPHpA2A409pt9G/te4Fyv1uPDch/SmSniHueKWmknSVhrd0/8G6aUJ2XWTgRBBujvQGLaidwt+cnhRx76jCBvwp8TexoXIrGAoXC6JzVekP02BSEIXnGakiWnO04Cjm6sYvA0u636OQ5XKAcWmbwnopadZjMXhEHVu9wHnBxFl1XqcRVwG3aJvpA9DAEd3+fwhv0i1s7rCC1J0IChaL/bunktEjr0u1i+3IWLRBqTrN6HRRN6od6FA4Bt3RW6VnWcy5IVTfBx90xB6yUClfrnEu59SnvO2LFku76M+NKeeLHk8bLm+NUo4x8m0/RDpPpJ6K7/cpKtvyd6EV+toYKf5Iy0A8iuQw2EmY135HtVMqYdrL/lVnG/jRikC1fq19qgfaVzYoTHDyzw7+WmbfaAq0wyq6QP6djtjn9RsUH9Ay2jSCtsQNblDpAbbw3lfV2IDRinlCItJbY9ntceudgaORycJWZFNllwyDiqoYAx9BNBqw9ZBLRY/DkTJtuBR/NkUjN6UoRTEe7VLFusYuk9QiE1B4v/Uq1bTZKCyk+HwirIxk5mP0/2S1Rwkxem1qNBnH+WcdUqyxiMDmEloOjzjRSIv9bfEbjZq7VwtmLKluYYG7CLo4jlCZZkEBR0bXht9qKnGdwB6fidGSJl
+ gib6K7LC
+ lbFOEn+hfy22ECEh8lA3yKVycUkrAuCdjGRNG6C0d1hTgVhie5k5k6inU4wiztq+62FR86uTVTRM4A6UZ0opsJ9bTS6YMz9YdyQlCB8xwcPkXXjMwDIBH5CDkzyHiBaibDtgztZv7/U+ryFjzXKWiegmmkOSb2WxM3IJehC6CT8xjCdgz36NO8cyX6U5GvlqkSSTEdQqn4T64ZHf4p0OFp/9iC88HgWyCMXVkhcP78/+pn8Sfb61Sl89l/NTm4LM7HM1kdd6G9einZR8aDwPWSbxUGrnIWbk3YrTCJiKl3HyzsBtDvMjIzfQsyfeAe+tlzGpmJb3XTriWBjRIiosAsdfZEdnP9nwOy+K/MfRbXu/3tCvRbrBOmqAt1fTlEqqvlnQsnWptX/R6sTCSKB+kUcN1OiSZVb5Z2+f3Fxc38cp6r/OCxDRR9DQ1vYhnrL2qPse0YtnBswrGzx2DFcigvNCPzukNLM+uC5O19W1cz830iNia4Lz1MMya4kxeVdvkgjsHAnxoTK5BFvuvDqI+jMGdUTp5jzqF3k+lf1uIQAuEIG28kOK7OufjXrhA67Ueebuvd18RpdMKqFVnnn5PFO3Sso++slj2vBZ+VlVDtlrmJRoclmhYNe3/49WJO+tKoeiWyFNr99EHAhBqK0jOKXY9WGNj8Eo+xkKOMOie6g0qEVyv4tKLZ4lxTUv/YFo9VWAuj27z9RDoZrHJ3P/WE007kjPbt2fQNJDkmaj+bwN0XLxs6SHDJrGqLSrF2SJrRhr8CoJjCkS0InASZxA0naJvXf6uFJaLjOJy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,72 +96,97 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that the new kfunc returns the parent, and that programs can pass
-it on.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] printk: devkmsg_read() mutex_trylock() mismatches lockless
+  devkmsg_poll()
+--
 
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- .../selftests/bpf/prog_tests/task_kfunc.c     |  1 +
- .../selftests/bpf/progs/task_kfunc_common.h   |  1 +
- .../selftests/bpf/progs/task_kfunc_success.c  | 23 +++++++++++++++++++
- 3 files changed, 25 insertions(+)
+commit e028f6c41d127c36ee9573f2c8ac37075d70f31a
+Author: Jens Axboe <axboe@kernel.dk>
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-index 30d403028f984..b2be4701d08f7 100644
---- a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-+++ b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-@@ -175,6 +175,7 @@ static const char * const success_tests[] = {
- 	"test_task_from_pid_arg",
- 	"test_task_from_pid_current",
- 	"test_task_from_pid_invalid",
-+	"test_task_real_parent",
- 	"task_kfunc_acquire_trusted_walked",
- 	"task_kfunc_acquire_after_spin_unlock_non_sleepable",
- 	"task_kfunc_acquire_after_spin_unlock_explicit_rcu",
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_common.h b/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-index a0c599b58c290..a0e39b2ccd594 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-@@ -36,6 +36,7 @@ struct task_struct *bpf_task_acquire(struct task_struct *p) __ksym;
- void bpf_task_release(struct task_struct *p) __ksym;
- struct task_struct *bpf_task_from_pid(s32 pid) __ksym;
- struct task_struct *bpf_task_from_vpid(s32 vpid) __ksym;
-+struct task_struct *bpf_task_real_parent(struct task_struct *p) __ksym;
- void bpf_rcu_read_lock(void) __ksym;
- void bpf_rcu_read_unlock(void) __ksym;
- void bpf_local_irq_save(unsigned long *flags) __weak __ksym;
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_success.c b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-index 6545b124dee14..7e2d9397ceec8 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-@@ -351,6 +351,29 @@ int BPF_PROG(test_task_from_pid_invalid, struct task_struct *task, u64 clone_fla
- 	return 0;
- }
- 
-+SEC("tp_btf/task_newtask")
-+int BPF_PROG(test_task_real_parent, struct task_struct *task, u64 clone_flags)
-+{
-+	struct task_struct *parent, *acquired;
-+
-+	if (!is_test_kfunc_task())
-+		return 0;
-+
-+	parent = bpf_task_real_parent(task);
-+	if (!parent || parent->pid != task->real_parent->pid) {
-+		err = 1;
-+		return 0;
-+	}
-+
-+	acquired = bpf_task_acquire(parent);
-+	if (acquired)
-+		bpf_task_release(acquired);
-+	else
-+		err = 2;
-+
-+	return 0;
-+}
-+
- SEC("tp_btf/task_newtask")
- int BPF_PROG(task_kfunc_acquire_trusted_walked, struct task_struct *task, u64 clone_flags)
- {
+printk: Convert /dev/kmsg read to read_iter
+
+This commit converts /dev/kmsg reads from ->read to ->read_iter, sets
+FMODE_NOWAIT on /dev/kmsg, and uses mutex_trylock() on user->lock for
+O_NONBLOCK and IOCB_NOWAIT reads.
+
+> diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+> index 5dbcf8a9909bb..280273d45a78a 100644
+> --- a/kernel/printk/printk.c
+> +++ b/kernel/printk/printk.c
+> @@ -798,22 +798,30 @@ static ssize_t devkmsg_write(struct kiocb *iocb, st=
+ruct iov_iter *from)
+>  	return ret;
+>  }
+> =20
+> -static ssize_t devkmsg_read(struct file *file, char __user *buf,
+> -			    size_t count, loff_t *ppos)
+> +static ssize_t devkmsg_read(struct kiocb *iocb, struct iov_iter *to)
+>  {
+> +	struct file *file =3D iocb->ki_filp;
+>  	struct devkmsg_user *user =3D file->private_data;
+>  	char *outbuf =3D &user->pbufs.outbuf[0];
+>  	struct printk_message pmsg =3D {
+>  		.pbufs =3D &user->pbufs,
+>  	};
+> +	bool nonblock =3D file->f_flags & O_NONBLOCK ||
+> +			iocb->ki_flags & IOCB_NOWAIT;
+>  	ssize_t ret;
+> =20
+> -	ret =3D mutex_lock_interruptible(&user->lock);
+> -	if (ret)
+> -		return ret;
+> +	/* a blocking reader holds the lock while waiting for a record */
+> +	if (nonblock) {
+> +		if (!mutex_trylock(&user->lock))
+> +			return -EAGAIN;
+> +	} else {
+> +		ret =3D mutex_lock_interruptible(&user->lock);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Can returning -EAGAIN on mutex_trylock(&user->lock) cause lost wakeups
+when devkmsg_poll() still reports EPOLLIN?
+
+devkmsg_poll() checks prb_read_valid_info() on user->seq without
+inspecting user->lock, and mutex_unlock(&user->lock) never wakes
+log_wait.  When two readers share an open /dev/kmsg file description and
+unread records remain, a concurrent io_uring IORING_OP_READ_MULTISHOT or
+O_NONBLOCK EPOLLET reader can stall:
+
+CPU0                              CPU1
+devkmsg_read()
+  mutex_lock_interruptible(...)
+  printk_get_next_message()
+  copy_to_iter()
+                                  devkmsg_read()
+                                    mutex_trylock(&user->lock)
+                                    return -EAGAIN
+                                  /* parks on log_wait */
+  mutex_unlock(&user->lock)
+                                  <-- stalls until next printk()
+
+In io_uring, io_read_mshot() turns that -EAGAIN into IOU_RETRY and
+io_poll_check_events() leaves the request parked on log_wait, so
+buffered records sit unread until an unrelated future printk().
+
+For level-triggered poll or epoll with O_NONBLOCK, devkmsg_poll() keeps
+reporting EPOLLIN while devkmsg_read() returns -EAGAIN, busy-looping
+until user->lock is released (or until the next printk() if
+devkmsg_llseek(SEEK_SET) rewinds user->seq during a blocking read).
+
+For oneshot io_uring IORING_OP_READ, that same mismatch makes
+__io_arm_poll_handler() spin through poll add/remove cycles on log_wait
+until APOLL_MAX_RETRY is exhausted and the request falls back to io-wq.
+
+Dropping user->lock around wait_event_interruptible() (like
+syslog_print() does) or waking log_wait on unlock when unread records
+remain would keep devkmsg_read() and devkmsg_poll() in agreement.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nowait-pri=
+ntk-v1-1-c1a082a7bd98@kernel.dk?part=3D1
 
