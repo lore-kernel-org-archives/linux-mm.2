@@ -1,95 +1,136 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C787B606A330
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 17:01:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2AEE606A33B
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 17:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbOhMjfo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x3e2C9YD
 Received: by kanga.kvack.org (Postfix)
-	id D23B16B05B1; Tue,  8 Dec 2026 12:01:45 -0500 (EST)
+	id C88D96B05B2; Tue,  8 Dec 2026 12:02:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CFB9E6B05B2; Tue,  8 Dec 2026 12:01:45 -0500 (EST)
+	id C38B26B05B7; Tue,  8 Dec 2026 12:02:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C11EC6B05B5; Tue,  8 Dec 2026 12:01:45 -0500 (EST)
+	id B4FAD6B05B8; Tue,  8 Dec 2026 12:02:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A04C26B05B1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:01:45 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 300C9A6C88
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:01:45 +0000 (UTC)
-X-FDA: 85521432570.05.3F1EF75
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 7CAB7100019
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:01:43 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gbOhMjfo;
-	spf=pass (imf14.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 47CAF6B05B2
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:02:09 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CF1E240174
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:02:08 +0000 (UTC)
+X-FDA: 85521433536.19.D8BEF5A
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	by imf05.hostedemail.com (Postfix) with ESMTP id C0038100016
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:02:06 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=x3e2C9YD;
+	spf=pass (imf05.hostedemail.com: domain of ekffu200098@gmail.com designates 74.125.82.43 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796749303;
-	b=b0tGCQGFN89yeLOCnNJCTE9dQQmCLQO6Fr6VyXNRIlwYixaS6MOHVnCenUA2LJikIBvOyF
-	OonT7uYQa1XfcSo9ekQ7ijaQlepQcYs6MtzWJPvjye1uZj5Gl7L8F8C1SWR2A7bkDSYAPv
-	TbnAlAJMmGiOnXn8TMYzZiRWVmxpRwU=
+	t=1796749326;
+	b=u1C+4207Xo7xUIO0+Na8mgyuq3t2mLzlckpve4l5ofmrwTABtFTLSrkcLaRL53o6KX0r+F
+	3f3TOoIr0NcWqfQbH7rGzJ+w0qguWQf1/LXPylJdH1q94PAMYZNoU2PkDsbJhz2gFi0IRc
+	dfDhjb9UJdcTMc6LgZR+ljNEsv1eJqY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796749303;
+	s=arc-20220608; t=1796749326;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AnJ/aNveWfYKn4W1QM519lIHsJldIbZznWrRA3XUGQg=;
-	b=4QvhWIXtfWW6qYAmekyslT03Xe0/g1gk/pUKNIBbSBCnXlGIids9C/EvGnIr0BSHM/KeVK
-	eunC+8FPhkL5C4hCaaasDA8642cfYvAyDCm32ypwcB+Agjgg0L6fZLUP61PqJos+PquLwO
-	96igKsZZZa0fvAzMDN6BzqfVwk5KuVw=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=23dmWl1mFKzvmmCdNrF0J1JMHuPgOdxennWcnpegvq4=;
+	b=rQGq191a6E2L4LF5fWxzcCutuYIcKeQpK9+1Zsf+k1G8ttPjpM+YqoCxcpgDX8ha9SF+IE
+	3bVXH0MDy4nllnxFol0hbv4pPciQfFLZk8feQCAAo3nNzFqzMUKOiSGdQZijhwVi5yvptB
+	Q7La3xJSXqWM56ez7iERogvjJ8oFahM=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gbOhMjfo;
-	spf=pass (imf14.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AA5A26270E;
-	Tue,  8 Dec 2026 17:01:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6697C1F00936;
-	Tue,  8 Dec 2026 17:01:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749302;
-	bh=AnJ/aNveWfYKn4W1QM519lIHsJldIbZznWrRA3XUGQg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gbOhMjfoAah1xSTqKjOuSkpWlWiQ8+mVnq8GvIzT5Qrtf8DnWQTl6WI4v+KiV2zRK
-	 N+2gjNRk9VYn51hRgUomBZyfwaTziecnfihDGswbjU61DfwcsCNqhQNyeD5xBkO+RU
-	 D6s6huiB1lrJ3BovFKrvNIvlK1jTApjuOG90upjTgN2wDWvD/m9ol+OAVHi71Iy2sP
-	 77/IHrIXNoeunLbmEk/mmnorpdHoZ4pCJZf9P/W+lDVtZ2BFF/ONhDKyvJwwkv+6BT
-	 GvYUX3457kqmMLKR+j8MafjMr2vao82v61/dlyEDYwDZTDOBqCrEV8qOJ3hecV/C2N
-	 SIrLJmESofmGw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Imre Kaloz <kaloz@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	azpijr@gmail.com,
-	Vlastimil Babka <vbabka@kernel.org>,
-	linux-mm@kvack.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Subject: Re: [PATCH 6.6.y] mm/slab: sample slab_state once in kmem_cache_destroy()
-Date: Tue,  8 Dec 2026 12:01:13 -0500
-Message-ID: <2026-12-08-1-daily-reply-0010@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206-slab-66c-v1-1-2eb068a9f5c6@certik.com>
-References: <20261206-slab-66c-v1-1-2eb068a9f5c6@certik.com>
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=x3e2C9YD;
+	spf=pass (imf05.hostedemail.com: domain of ekffu200098@gmail.com designates 74.125.82.43 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d60183f9so1080377c88.1
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 09:02:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796749325; x=1797354125; darn=kvack.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=23dmWl1mFKzvmmCdNrF0J1JMHuPgOdxennWcnpegvq4=;
+        b=x3e2C9YD6bpWe/O6FIITbEEAYsZzQOQKzQheIyrgOQdZ6fWpgkXGsz14GrXC+44V8d
+         QkJFDtyQ+9Qonxv8xvC0zTWRbbnTQ/FHWuawPyfvMksGD/vRnFmwfDBrS0CYwxpO0ENO
+         8GbWotQjzvfg4B9MmwC4jQWtEybxvfXjLGUdu0ZNvW5TArjechZFg8G8J/r7EBJuFLjD
+         BAFaPofshoVfB0Z+LTAUVi2eoY9xZcSH6z9AQu5cq5WvNzj/V3ffrBAwSslhVPC1ukf7
+         m9OiKFMKEu/bXWRLfRbuo97h1jlfvRcTArM0gw/Y83YC5prVI6c+rbNAIPCN5U+sUMkA
+         uoig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796749325; x=1797354125;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=23dmWl1mFKzvmmCdNrF0J1JMHuPgOdxennWcnpegvq4=;
+        b=1KhJ5pDOZqqQxdNhWOzsbTnebZWqk71rzknLptcF9ciEPWmESYcjrajDAGnt9o+k2I
+         JizoSRfxEr8iuKpDBMJGA0Atu+H7UgpURxJc37uQs7L1Vziru1gRHXVdedzX+5l6lOPq
+         xjOXpnam9C11+NUcWhVXySdqgcdMDVzwZsg/MQcjNfWLaOj+NukbP3BRQu+uvMu0ELTn
+         eJzL3+2r9BeZZyaNYPx7yP8ebqLX/rl4AsgdIaMKoGqLRxHKI7skMg/tN05u7mMGXD6g
+         IPX8GCWGhmt7U1u0kUTTI1ZjIQ0mOrrw/WfPmWeqZNY6Ieds682MWqiPEd7N7a6Ll9GF
+         mn6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHMFx4rAoinRcnk7jzjCvv4cUuiz/Khqz9Ymk+2zeeE8oE8DeLp7q4Xe3Gt7v+o5n9OsYV9TNgGtw==@kvack.org
+X-Gm-Message-State: APuU4Z+yHUWnXtRUExkV2abKFBpDYQLVFip+qMI2H2NVLx2cZfU1D0k5
+	szzfxRyqoakIpsyuHH8oDBJLIOTqASEAkisgrgmXd63sKK37bxym9c5B
+X-Gm-Gg: AZFdTZdCmOfut9Pf3fsqclcyuSn02v4fzKlZ+ZfOnTm2oOSNg/x97KmNKGnpvDt5YJe
+	dqW5BtXMw7rJqHLVx9FZy8Izzy8jw1M4RksXipDwrvD4GCzU0YEiH+fiKev5EN3z8tyxJ3u2JKy
+	MyQpouHDwktdJub8DR8lZPpkIKvekajbIUoTpOvR/PFDJ4z5lM7QPllNB0+ROZL126bV4Zys9d9
+	mbYU+i5Tv/6fXTgYU+EYgq8N0UZNfu9S15jtQpYFzSN8DS3G4nDa2ajaICVG8ledF+S7t2+WOG1
+	33CZdvZ7h0Q/p1eJIekC0FMAZ9FQJz/b2gxNa57m5598q7x4bwhG8OEUpAqpQLbfd0IW7JZunjP
+	Zf5El1z7iP0259xgSF6L0RNWqsrca0d89sixh+s0mb+eFq3amx9rwpBduM9P91cSl/LsOFk1+DQ
+	sjbTzUBaA31jE028ZdR4mSAhz23grCUrtJnob/QiCa7v3hTn3+ycbvRaxu7sW2tDFx4N82Otipj
+	3QomYeAfkTlVtGkaXaV+AmzD6TVunZdRcQ5pLM0uR302f2tFpgEprlsAroLVq9P8EX1QiqoJKDp
+	lttt4cN+bY2JuxGSnd49qpUgZkA+fYpjdsgDSRzJdZ76fnIRsJyuqeM1Hb02MRToZIArMucD14v
+	GeiE7
+X-Received: by 2002:a05:7022:b159:10b0:138:30b1:4c00 with SMTP id a92af1059eb24-1b5d705e185mr13498897c88.3.1796749325236;
+        Tue, 08 Dec 2026 09:02:05 -0800 (PST)
+Received: from [127.0.1.1] ([110.9.142.4])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6451976sm42447117c88.10.2026.12.08.09.02.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:02:04 -0800 (PST)
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Subject: [PATCH RESEND v2 0/4] mm/slub: two small cleanups and a small fix
+Date: Wed, 09 Dec 2026 01:58:07 +0900
+Message-Id: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3NPQvCMBCA4b9SbvYgvUL9mO3qoKM4xOSiByGVX
+ FOKpf/d4Pgs77uCchZWODUrZJ5FZUwVtGvAvW16MYqvBjLUt2QOqLE80dnoSrQTo8qXFT1bj5m
+ nkhP2bXDdsQsm7Alq5pM5yPJf3OE63IbLGR7b9gNu4pgyegAAAA==
+X-Change-ID: 20261208-slub-calculate-sizes-dead-return-61fc393f0f72
+To: Andrew Morton <akpm@linux-foundation.org>, Harry Yoo <harry@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>
+Cc: Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, 
+ David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sang-Heon Jeon <ekffu200098@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796749321; l=1596;
+ i=ekffu200098@gmail.com; s=20260723; h=from:subject:message-id;
+ bh=j29PbVAJnHP6VfK+VeURV9qOQNhq65dYhJVOgZef2Cw=;
+ b=ygZgWpfLq/HxEteIDmt2fl6Lps8pbK3RnG6M72T4Djw1uTlTNu4Ti15E2aSsDT6FlJtB6n6Ov
+ gxm765dyas2CXEwEYQn5TfqHMEyvTrZRd/itXvVyC6dz2El77mBahVh
+X-Developer-Key: i=ekffu200098@gmail.com; a=ed25519;
+ pk=LAMITDi51RK/pAL8zOGzYEnuA92ed9a9bPklFCRuhf8=
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: C0038100016
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 7CAB7100019
-X-Stat-Signature: rtyg5pki3y4iederx9esj9w1tttyaoxa
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796749303-540443
-X-HE-Meta: U2FsdGVkX1/Xl1sqZFA8b3Ieg+LzHDpspgILxgnKax8Nmnc+2kMqPs4W7o90uHo+lx/33dA4248bSpvqjyzINsQoAzMyhuZFx+AYDP9JtpHuS7IEgAWDW+VJ+6vNhFu8Q83GPetcvxhqdiUrs8kH72nhPikw1IiarvvjAZCIDKMJVe8Ic9naigItA+c2M/nGvcmJlmpedLzEiBUAVrc5wH96NH09sQq990e1I91uQ36AMbK+2SpE4nWYF4eyY1OX08GZjrItBJXxAVAGW+/8z9JsWp/vcv7gELJuc4xmjqhdyOJvBAk1udaxGGDM0at7Wm/I0rAwrobwyizIzadmUrYjgENUcUW1Hzjz+PIQJ256CEJInMfkwEA5Dn8/AjlzLqar1oTQZyfIr31RXUSaFaA3siAQAOa1+asqXu67+8pp5uWT7Yvg7+to47s95VGDSk3NN152J4dwu7IKWVONLBP34VPSSj3a/+507lxkV5904KP4sUJgoJv1NneM9knhJ6QNIr/G4KNVxzY5Sy8trh5Q9PArJbqFfVE04+9cjUOSGgOrJsxh30a0+rInkff+vVoOfPn+AGOieQfKKT5k+XzTym0mmpzqPLLdbPzDTQcNRye1VPIS3/lWNLF5euHnT+5AA4fTiRilUt21Pi+G+Snx30hn2xrk96Lufew/Ye0MQoUu6EznfOodE4OsQfUtYWpIjwdkqLcVi6S8qh+pkyF4G5H5bZ2GPBKrReo/xWg+benJD3uuOZwQo/n8vZk5k41AumiFGjn3WQGhDZNMlMireRCIQM8Z97yWBomzHj9Y+LhQiXwF1N6RO29+1b8ARTPtiKjDlwIwfhDnvkpp8cxMLWJltwXrk2yIrJQl2DzMxwD4xg9wLPTw8LC3cFdF0OL84IfjokiMH4d/uHmzadAwMokPQ++gVjTzn53PmVpmJfv9Pnn6XHzhVqf9xJLSkB4hAfcXEG/f49H4jjz
- 3WfZ/NBX
- uZDSVTFjEVnRPWzpAVTAft4VcUcIAvx5b1V/a4rptEXBYou0GpF7B9WiSuILrgBf8OCrh6XK5a2499inwLr9MrAbjSB4xtQ7YfmWdOnthUYJFR3laM3qAImhUT+7ZsG3hLu8TzFr/T+n/jl3gjVORVueHpHSLrnVI/xKmUHNEKMmZlmixlCLroVjG6EhgQtGuO14ah0oKE2gnnrAUgdxT+QNFGTNZJzeXJ4K/I0clxj5174wSmfQSYDGKJAk3k9pT35Eo52aaRdBrV4/hHbrhvz4IBLKAiwByeNwaviNGZ0Ii/wisDvAe4/0oAIINKdCmjBpKPqEjptiG9t+1pRphcYGEj5YAD8PJM0AX55oDY5Oe3NfRNPmUvTG2aXixIfpYqkBoFAWwXVvelk7MM5yykT34ZgTEXU43duBIlCtFlfl7lwEBW0KGXI/bdg9LK2IqLc/MqGUeuCnlIPG+k262jK7K/vbfooKQMI5n5RfigHcNC2Pu6i8UTe1xI4DCzC+23aiWPiRnaArR0NwGmNIQbJuaN/5f/Ikn+Yt0ONPGyWiIm/ArwQnd6ZaoPGDb+gp8mM+y14H3dAOfBVEdIC2Y8fjAhVykDcE0QEm2CA8qDPUoHv8=
+X-Stat-Signature: t4gc9hseji16h5syoooqph4nizsr4yj6
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796749326-27011
+X-HE-Meta: U2FsdGVkX19T221vKEkKXJjN/CVRqDNzCYRK3qwIztZ+jzIjDX9iwiRfJXVzbAQ76ovz/zVWXkgejHT1GjdY5SMdZcapY3vUCvqeoAk3OFzVUNtceX3HD3lzLkrgolcCDHYI0s8ylRznJgCUHnLgxc6GMKHuM574PJFbGHJphl/+FVukX1CHsB42WxMiZPiTUl9laB8vETrS1fJcDYgR9+tMAgcb/mfah2ScnTFHoC9WI0vQOn4JDiWYjmtX6m3KiTuWZS5Pao2nQqCwvcPDQXS5HFP14vnLc8nC6xU3p8JgWyjPcXBw+qeEj3QSjrVSIwUK64uk4Ru5PVZSfUqp5qM52BNkfU/RmsEErfEjgamVDJcSN8Au0Mp90oq1/HrTFu4kPIbUJw1qsEfu/fEd7g4BTNu2U2mRKxjbo7izgOT0FE8v84tRiYPFVRsF5LjYOxERabq1AEdDUCikocsCX3IyMkgMc82DNw8rEFDmv6ob95UXhiEUU3KNVYEJFbA2Szh6PWrPTyVyfQGRyi4mvzXPN2fHJE7HeGYIJWZKXikBTvyTOzBvMoLlFmkAzlSKRvpWKosv/yv3BhfSfWqoqEe9facxXV87ik4Sa3jSb0LipqLfGYhJLFIEgfcH5odpGXDzLjb5ayJTg8uMvxxsFeOwuNaNNBmt/eMkZsIz61MCZDXacixYju+MBEHw9v1+HPpeqaVu+MWGAFbr4CGBwiLKc+vaFN+asPYTMFTd3CpLRbKxb0MkqF0eOJqxH4Kkm9WyNhQuIp35C/NSsyrNDx+1Dq+gxt/uEIrsVDOA7GudhNClKy5s3dJQPMTlE6bxan1n4OYEyEeh1TR/cOucW6Ad/1jBNG3lXF4hgOLYpHfl56efQWD4DtJVRyPOS9pIs8cG1Sbke6F3n+IVaw164Ksg0NZeOkMsNPs9n+mTGw4lx8KFAu6XdKh+Rn6/uYXUMJ/sWx691MwBX1/84Zl
+ Yb21mF2T
+ uB9t6RU4MsqwCD4Y5Xpkxwm/GUdtN/7I2TdTTHvLxs/towmpfOWJ1lxqgF9hUQL/+VfFxoSMQJiPERGkFIbO/FQKGYveYWejI1EFLg5w8Juy7q3PEAqca0zi4zdAdNvh+JTjpySgaRqXwd2+oJuEaz65bDtffLUIQxDupcH8EHDJZ8MbPwMCwumtPhUi5uhF4DemZkShLUsniNkjrEfH7qDR+Daf5q6kHS+rObx/0eVONJYfHnFf5jFgsrPF3qgwwh1i4OgaW+eGOzZmKHEctnV2CubcVBr+lRD8ME+wBLoSFJ1mVRV6IEzg+BWwtxcEmHqGeOHJv8HDbPZS4WW9If55rDpiSTZB8QCUAUvaSDGNZFMzSIMsjtEoo0qUwaur6hJl2iqlqcRek1l58lkyqUkOHtrCDQxEmYkFzkKSi/OQePppg5VhMnX/N8inGCAyoFxRV7AgVsTvZDIgwYZVNEpj/+12cHImuG4zWdkE6f3LKZFyQdiEzcVpT2JomhbSOYP5EDP3x+CWfFV3GuWkNGwaEjA1wDlW/e3WOowa+R00AkW6vzUPVGESxdYkCrrYLUiZBqVKpWwgOODHs5LxAadBnxqZEGZVURXzBZ+eUzShreVgMB0ONQa1O7Fmu2+suSKLeVIiNvrgLq+3tNIUJjI6JMQ+SXkweP3o9
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,16 +139,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> [ adapted to 6.6.y: guard sysfs teardown with kobject state bits ]
+Hello,
 
-This doesn't do what 088bfdc0d794 ("mm/slab: sample slab_state once in
-kmem_cache_destroy()") does: it makes sysfs_slab_unlink() and
-sysfs_slab_release() test s->kobj.state_in_sysfs and s->kobj.state_initialized,
-under the upstream commit message.
+I don't know why Gmail blocked only the 3rd patch of v2 [2], and I
+failed to resolve the problem. So I resend this revision with b4.
 
-Harry, Vlastimil, could one of you ack this approach for 6.6?
+While reading the slab code, I found two small cleanups and a small fix.
 
+Patch 1 removes the always-true check in calculate_sizes().
+
+Patch 2 uses kmem_cache_alloc() in bootstrap() instead of
+kmem_cache_zalloc().
+
+Patch 3 copies only the requested size in kvrealloc() instead of
+ksize(p) bytes.
+
+Patch 4 adds a test case for patch 3.
+
+These are *really* not urgent, so it is totally okay to respond after
+the firefighting is over.
+
+---
+Changes from v1 [1]
+- factor out realloc_orig_size() from __do_krealloc() and use it in
+  kvrealloc() (patch 3)
+- add unit test (patch 4)
+- add reviewed-by tag by Jose to patch 1 and 2
+
+[1] https://lore.kernel.org/all/20261201165256.1286791-1-ekffu200098@gmail.com/
+[2] https://lore.kernel.org/all/20261207170310.2766044-1-ekffu200098@gmail.com/
+
+---
+Sang-Heon Jeon (4):
+      mm/slub: remove always-true check in calculate_sizes()
+      mm/slub: use kmem_cache_alloc() in bootstrap()
+      mm/slub: copy only the requested size in kvrealloc()
+      lib/tests/slub_kunit: add a test case for kvrealloc()
+
+ lib/tests/slub_kunit.c | 27 +++++++++++++++++++++
+ mm/slub.c              | 64 ++++++++++++++++++++++++++++++--------------------
+ 2 files changed, 65 insertions(+), 26 deletions(-)
+---
+base-commit: 0b0985aeb9979c5fa5c3b872cecdf97ed4ed2b3e
+change-id: 20261208-slub-calculate-sizes-dead-return-61fc393f0f72
+
+Best regards,
 -- 
-Thanks,
-Sasha
+Sang-Heon Jeon <ekffu200098@gmail.com>
+
 
