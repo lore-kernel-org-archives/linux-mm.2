@@ -1,141 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B28B6606A336
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 18:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE5F9606A688
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 18:09:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1Rcvw/g
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UleOnrmY
 Received: by kanga.kvack.org (Postfix)
-	id AEE8D6B05B5; Tue,  8 Dec 2026 13:01:14 -0500 (EST)
+	id 952CA6B05B1; Tue,  8 Dec 2026 13:09:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AC4E46B05B7; Tue,  8 Dec 2026 13:01:14 -0500 (EST)
+	id 8DBCB6B05B2; Tue,  8 Dec 2026 13:09:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9DBA86B05B8; Tue,  8 Dec 2026 13:01:14 -0500 (EST)
+	id 7A38A6B05B8; Tue,  8 Dec 2026 13:09:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 036756B05B5
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:01:13 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 947391A0127
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:01:13 +0000 (UTC)
-X-FDA: 85521582426.01.37D7A34
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 7F89340003
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:01:11 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Y1Rcvw/g";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 4EBE16B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:09:24 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 801F912018F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:09:21 +0000 (UTC)
+X-FDA: 85521602922.10.4733BEA
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 82BBC20019
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:09:19 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=UleOnrmY;
+	spf=pass (imf03.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796752871;
-	b=pjrXOKrTmLNViyyqisIhS1innnoHaTyYCRQHN/7X58NNqUnyZcWlOrwqKGDVRLj4XZN1xa
-	Wx+c1xTCLK/Ymdqn/rGloLVL/hBOB/bjRN6kZ/RzIl3guXiXz0JdYtEik9oc3H7AV6Eob3
-	0DVyfA4AWKdconQsYC+KqaCXAJxuo5w=
+	t=1796753359;
+	b=lp6D+ern5o4MTJk1vof5uo4ZsgVA3jNm0k2IznLLO3AeyicH3spK2XQqTv+4+eofJJTWkn
+	56YJkNwvE07MIIz4gSxtv6xahBTj+Cm0VStR3pznydU1YKzrI83kaDpR+2u7ipfAPNTF8w
+	SQbqdZuFrQhye4gj/1Q5s1HZ+V435Pg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796752871;
+	s=arc-20220608; t=1796753359;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pZeIkOyqNj8+qF/kAwD7WNY+/1y1MsKlGmj07CcQ+Js=;
-	b=7dLAxOwXkDucnrYB7iDgNc2cKGaPVJYWt5+10OdmjvbMtzI+FdguJWo/TgFabnp9XLdmav
-	eAWP8oh5ufzg8VnysWR4LG1z7lKs4OYhTe+qrh6rp+Xv32AhpsfhfgXcm1+fjx9I2NYQ9G
-	lzsheTh2OTQRF+euV/0vxHl0cxRULcM=
+	bh=TLlpTvYb/nVL26dVmw3HItRA296MejoykbKB20FH36M=;
+	b=OoYlHG8EowG0lrDtEvXDSleOiSp++Ifm9h9zzrWJOMfaPc2z4iVYK+MO1vhZc9Nvr2CTzt
+	xQOQ9mq0MA1BJMowA9YSU6eeWlAFgBLHolHLoaZigosHsSMIvbY+L8x7LM+eVNal/7mm5T
+	G8z0VOSpiLnG5f7L0WD804IKGLw8viE=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Y1Rcvw/g";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 988F940603;
-	Tue,  8 Dec 2026 18:01:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A7E01F0092B;
-	Tue,  8 Dec 2026 18:01:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752870;
-	bh=pZeIkOyqNj8+qF/kAwD7WNY+/1y1MsKlGmj07CcQ+Js=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=Y1Rcvw/g6Io3vjOISIKZ3SAXY9B08DZBw5SK64auyeMvNuMYwhLvAFmAWqAmP+9Xb
-	 pzA3gOz9hq69UxLqroIaQL6OAJiB4FqlvQlW5jYkkGt6VXhN//7YkWEYECLC3RqTF9
-	 h1beJrkId4QUc945XMZmrnZECchhRGaxHD+tJghLiEr5dWWLGxEAUNTE5VAHQm+QMo
-	 ztidLVusKCftsUSb5ykoVFCZNp4S9y5pWyPim/K68empGtMSSP064BKie1Z0MBlKOU
-	 /39RMF3tOPAl+R8kSS+ClfQpZ33pw9zuOufJDgP8ll9H7MuzcCZqGAblPUgK/B9wGX
-	 UBhGNDHl+3Ujw==
-Message-ID: <c33e737c-ca18-4399-899f-36dcb545fb4f@kernel.org>
-Date: Tue, 8 Dec 2026 19:01:05 +0100
+	imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=UleOnrmY;
+	spf=pass (imf03.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so65310a91.1
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 10:09:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796753358; x=1797358158; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TLlpTvYb/nVL26dVmw3HItRA296MejoykbKB20FH36M=;
+        b=UleOnrmYgcbPAdSxXkMGOFteeUcl8nCgKU0nagr4O4dD8cbnRZRGLdjL4JbeBKtIEH
+         gX7LNPleeMrVuCbLPFATyC62BjtP2yN5qKrPJU8KVvM2smCKiqbfrZTYcGcMw2ZXKL2I
+         rB32WFl9mdDas2YorlF3TAHzenI0AImZXOjn6ndUQd7XWFIKLpcX9xOI9ZIGQUlDaNHp
+         5R/ZmPOgQgTMBzH7eaa9j4pZJQfj3LVikQi3m3gjCMjT0tETrFYyvFdlNmbjxmcxatcQ
+         huIqSqDp6uNmrxqdDWVuic6puhYb+NWI/Cy0LKyo1Xi7uf0V7S6MPmwNb0Q9+nQS5+SJ
+         0HVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796753358; x=1797358158;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TLlpTvYb/nVL26dVmw3HItRA296MejoykbKB20FH36M=;
+        b=ueEajVuc0fvVEvtL8wfHnCltxvU4M1sE+l6QxDLNbXIOqqBkRrvWaRPzsMQ8q2zWYn
+         toD0W1Z+pIkGlrxwbPZM9xJtSkCAhnySzA/usv78iz8ON2+LQYChYa+Dm8RE4iIoKNTk
+         r+kJzMPtQZ4jTVtcXjQQoUyO6l+7ZWdeRbk+4zw0Cz7Omdiphus2cRtW4MJwroA2hUL4
+         o1PTG9QKB3kF0XtFM9w0Xho8pRmYvYIEhb7r6yqWHyaRBm8SaAttco1N6AlO2WzRL9SI
+         LNYkRspnJQdSv/cD765e1KMn829xqNoaDbmerDHQNHUAMiKmKfySegIjexcM3LsR7UNa
+         QIQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGXxX0sfaCjEuTWLutkTCSEQBeTCwKhl+fo2jeWPCEdHJYcngezixTSzT6QeD7miwdlCIyVySCyJA==@kvack.org
+X-Gm-Message-State: AB4q+uHJCKleFoTL7f3TFbUcoPpYs7LlwvveOH8FFFVOcSkBJJHn0aE9
+	pOX/SG71LHgEVj0AP9VF5HU6pcn9vF1TSqfdDq62e1EYwQFpsjaLdd9O
+X-Gm-Gg: AZFdTZfkzJygzcavx67agolbxiUVq/dPjcWgTUL/jiGj+OtVeYXJb9gm0itVG7j8R88
+	0TlDx6KmBtzNvTt0G+IfMs0jodxyzeDecQTH5vHqhYA+yZhmm0ex3wM3mUrvKsRvdZHbD0pj2PR
+	4nV2euwRjKjZXenC/aPk1vSzemT2LC6x/T8RpBPyPtOh70M3FR27v9MRtckxcaONbme0M26FSJy
+	rP3aynP2xPPJBY9q2pwAXhK/LWLTQijuRPs+X33nMlHKI0D2TcZ3A29OJ7B7qwRLoCTtnpgERHN
+	eZG/kdlmN0VfI+kFhzAm+OziUU7uUNdWNWp9Cut5X7jEXBPgrn5/q8nj8ecU4YM3dbRFx/gSG4o
+	zRzlhdnvNEsBwCTnIZVYmCRaIfJ4bft1GJCW/ngIEWweGn4iGv618h3XIiRUA3VIyy08gaGpcXI
+	Pg6ypauG6inWEp6EQxNSvZ64DyZWftdZUDDrYGrMuq82+dn4dnQoAn2yVL9bDOju3qH9pkRUON4
+	U7mDInltKVrip8xmelwBijzAWVRoSUKWwuxnJQKFa18ugUNxQQxvBUxyEpnLTK6KVtK+x3Zegtt
+	/ym9zWWbhMLtuvqIo0dvd8ufu+Xt8d2x5x52FsyR6MGVKzNdtQ/t5nBoiaBiQPMXeHeLYw==
+X-Received: by 2002:a17:90b:58c8:b0:3b7:e55b:c580 with SMTP id 98e67ed59e1d1-3b86f39c556mr248561a91.34.1796753358175;
+        Tue, 08 Dec 2026 10:09:18 -0800 (PST)
+Received: from KASONG-MC4 ([101.32.222.185])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b871789f04sm38786a91.3.2026.12.08.10.09.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:09:17 -0800 (PST)
+Date: Wed, 9 Dec 2026 02:09:08 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Barry Song <baohua@kernel.org>, "Harry Yoo (Meta)" <harry@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Meta kernel team <kernel-team@meta.com>, 
+	Linux-MM <linux-mm@kvack.org>, 
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-ID: <axezbfycwzxsFa87@KASONG-MC4>
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+ <CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
+ <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hugetlbfs: unmap private CoW copies that race with
- truncation
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Jin Huang <studyjinhuang@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>
-Cc: linux-mm@kvack.org, David Carlier <devnexen@gmail.com>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261208144146.611017-1-studyjinhuang@gmail.com>
- <c9840d0e-0b21-4dfe-b220-988d68ec938b@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <c9840d0e-0b21-4dfe-b220-988d68ec938b@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 7F89340003
-X-Stat-Signature: fgna4jsrxp69a481ya8scxsstjau5hbx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
 X-Rspam-User:
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796752871-805418
-X-HE-Meta: U2FsdGVkX18uoc3uZEF4pJ8pEYiE+NB9d9liwNotg+SE/Tg21fDOGxOL7f949Dvlkcwtz+RGAgfBgi7O6Du3622EruWAevGFTuIMF925xArpocuetB5a5jZ+RgLKaqDERPibjRuFROqwVZ3nt0AjhjepMm9bsEhcZ59U6S0YXyPUPXKQZzmxHgtaenLB2ZCKwGo5qHjRqRMx54VwAlGcMGf5ZWOGpUZHtRzPNSMZIySQNr+fEB9WPcx7yo0Uqkjyka1+hVn90Y4vfQQIgG4Kn6ftaf3B4BPb1DqSifnUEpl7LUA7KlD5cjfHIBMhq8oYTMyZq5+ICRDDKLjF+kTiWpAK2SEt+XAsrx/BCdCjTzyoC4Ui6xf6/NEfQDb3O1DvsgCxQKiwF/7MZ/I7wzP776XtYD5RdwkQ1zCz6zz7RPqqRTMdBPTB8kekv17xfOr8rHKyZNtGcKEH/mwxx1UWHJ1XgKGbwyCXCf5xcDK1YbzivSgfinljWq8G1SDFSRZr3uwa0r8VIsWP+bD8o/nxuc5JiXCxCya/T+zctDtgLXMjqe+DAPCWEPkFFvH38P3/QOUHbuNHeb8uZgY7badMAYxHj41qUzBX14vKLyYt7OEgPA0FFgJ0MtIGnSty/M4/UkPjo8YV9otQGcSfkGsij+zAqy8+8iNCWK1ftSaNQaaVZTpBTRjFkYdrey8TBecOiAot6R1djOKJpAkR+PPalY7OK7wMFuUzelt3OB1hwSzlZDuJc0H9N2oNenEK5sFCad60ofgQawSaThtZDxWkl6/x04wmLedHOiDZmbiwc02EdEC2M/VlmMTJ0IjMw7Kias+DRz3CpLhaRxKkUrXKcEO4u0AZ60yC12nF0MvsupzcW/gcpiQhdAd0nfhkVxZ3m/LVs3QhBPUweJpVzPclusUkWxgqov9mHB+8sSC1Iem8SugqasJxKT0De1SyjQaqjjQpRg8r+o4Wm8AfUsm
- 0nEJAQdO
- WgBT5LL9XeADfn4eGsGwIrwxxfG/2iq/1v2YNXHeCmwXdIHgvg3LU/jbOGxkjc8FQm7Tcl3yfRXA/jt64OxOI09fUvdyJtD/ZdM4Hdes3RP1VAYBQ2nwwkQY97L7X0Pd03J3Qyycvq+fW7ebwmllYNZX6AGF5K1GlSJLKKQH2l6aWO2nq1c+7gGEf3PmWL+sp2dHda8SAfzpN38X7IIMyiZZ2EiqLsldJFU4qBEQ6VXx6XXECrc0rIDqMIwqh8qUjogKy5Wq0B9RPSn1wypL2LcCNu/B+rAYUWRVh8izhArDzoCnc2WqkMlviO5V3uAmoJ5YT9pnKNcWGoSJfT3WcUzGFLgHl4IAhWOnA7EgSz6feOaMuWdk+LMbn7kOiyuRcLrLv8UMZZz+17SeKnp/hjpKqIPgqrpXPUfMtxIH+9/78uZ2h1xgUdv6IzPlM4SGMHgqWYnqk1N4Lv9kzxGI/FBKXZadhXwocEF/zYY6ugAn4NrWvjCxBTxkgFyjGOjzS5yfGRWiNzzEv2TPQ3WiWWqSccaEp4tgFWqN3dYGhS7JlvvCsCDIAo50f93I0+ggNRfN4nNJyPYNahTy1X9GjOuuZig==
+X-Rspamd-Queue-Id: 82BBC20019
+X-Rspamd-Server: rspam03
+X-Stat-Signature: cupa9y6enobwd9ccymrmmrrr3m774o8x
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796753359-731354
+X-HE-Meta: U2FsdGVkX18Nf4LtLfvK5uCHbfwAlXQU1hI+IQ+XzXvk1F3UHiveO5gFY910Rot6zV+T0Ggrnt4/jtpYReaYV9Cztis284HXfjSxHs385/M1BeyS3QYNXPb/K9zFihXyiW13k54Iv6Z106v0kMVYr2R4kD0KFA+aekSCMo/AcJDm1yNPoTFxBsG5GyONutTMAz8gP8bt/hLgqgU8m2HEBzFg4DIEulVSflmdZJ9QTUVKdNpKKC4ktAaRad/x4Rfo58Jnz4LA6hR6c1CF8vqvyPND7RBzc2pLHSqMauIxiT/bvDOAn0CymHDOTW1md0OuV/QlrMOxAEhvdNp90uZ2RdJrfYBliB8zo+FpM8rCUqUtpqhRXcCWxyOU89tviqIRN5y4jAneQKp3EuKny4KevuKucTZ/ZKem6ACDAWG7pBsRq4G6ryaFAiGAJWi94zJiuBah1T58o+PFa4QPp5MMMnc/O7qY/cvd3YiKlphKsLFikChbuGeWrQyKkFzMXSGtfVjp3izt2kDzJextACsjdV0+mzLQQKQbQE11UwvT9JnsFIx+CWXUN/JI5RcLnl4yXetXhqMVLzCfHM0OPz/2g6y97Ai/LU2s09/CUmzgWMPVY84brY8nMT0z4eCYp6joK1JRsW+HAmOg0DvICLsdYMG+zkE3E8FPHPz/Pb71wjtNBH/MfsIKPPKyArAHN8nHYULe5Ow0Nh4GX4cpDmDiTBJs033HDvmWV6I6mp24OwjEeY1vqfg2EBuelg5oTSsh8acyJWuvfh2CS3LEVDp6ftDtIJFNJV8J+jvWByXmGf4gY0pEYYsyPs3C9O17qiNURmjrUwIKOq4lcINci7tqHf2U3IybUniPLa/HBpB4GAUFDNSdAtFl0MHvwY7QQGYoLWSQ4kJHPo3iwDZGF22n6eS3UfFL8B8OJdW6p2Gcjbk9BKgx0w8Zm98m4xafesXvWSqmwgOj8DDuNXJSnzb
+ tPxn7aEA
+ TkDoxRWUP+ucr/AoUTBaeizGaKXdeKww1F+1KdV7Cn7MgWP1Pxfh1px2oyKujK5QM8z+UV8apoFV3/JWkrJTprdI41mknGDY5iH0DFFZj5t2Dv+BGpXb8moC7meIvzp0JsT5KapgEZGAkk7uZ0VAyKF7GFyjJ8Mv2MVLrM7r3Zx9veyUYU/3XlVF641eHGQMQ4g8sHdnrXpnG+CjBvOdF6FQ9wFycSi6Zmp0JGyVgTjDUsXIQMxLh6w4y6QX01CSCnIlq+gPdb6req3rR3fNfr7MPniCjzaRn4NWkQQbeknfONnyFuKVZPbO691u97e6dPDjWytOZg1CmZQRCnKe77BSYF1cmE1/iZQ5Uk+E16UqsxleplmJJ+IF1Ai9eClGUFJi8aDpU02nompE59ms/9NT4uIip2IJkvO/EK2iQTavX3QuU8iQY6Dii/EQTHUtXLQwuE1l04MclYE6LkQLfpBKFR9Y8jHrnm/M3auIfZV03D2g55NAlFHrTbpFhJHHDRkPh90LjfeWh0AaNnDQ3ZYY7haw90IEzNHE/Zfwp0/BGlVyoyk/QssNazcZVdFmZSmaFkfI625KTaCTDvCY1VZqATa2zbdgSRv/Zff/WhpqmtvLl+TyNMojCxld1QPZYTNllIW5/4j5viHZRPTSlEJ6c6Il8rJWi2lWkDB/vk0VEhRUmzIKIiSxGTlMnD2r4jhbMuezWZ6YOxzcnsq4iLn5s1ltMuBVFZIEn7pZOH0n70PoKFKepHxFL5A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,54 +135,73 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 15:59, David Hildenbrand (Arm) wrote:
-> On 12/8/26 15:41, Jin Huang wrote:
->> When a fault in a MAP_PRIVATE hugetlb mapping finds a folio in the page
->> cache, it maps that folio, and write faults replace it with an anonymous
->> copy: hugetlb_no_page() does that right away, and hugetlb_fault() does
->> it for a folio that a read fault or UFFDIO_CONTINUE mapped earlier.
->>
->> Truncation updates i_size, unmaps the truncated range from all VMAs, and
->> then removes the page cache folios under the fault mutex, unmapping them
->> again if they got mapped in the meantime. If a fault maps and CoWs a
->> page cache folio after truncation unmapped the range, but before
->> truncation removed the folio, nothing unmaps the anonymous copy:
->> truncation only unmaps the page cache folio.
->>
->> Consequently, the copy stays mapped beyond EOF after ftruncate()
->> returned: accessing it does not raise SIGBUS, and the process keeps the
->> folio until it unmaps it.
->>
->> Before commit fa27759af4a6 ("hugetlb: clean up code checking for
->> fault/truncation races"), hugetlb_no_page() and UFFDIO_CONTINUE
->> rechecked EOF under the PTL, so a page cache folio could not get mapped,
->> and consequently not get CoWed, after truncation unmapped the range.
->>
->> Fix it like truncate_pagecache() does: unmap the range again after
->> removing the page cache folios. Mapping and CoWing a page cache folio
->> happens under the fault mutex, which remove_inode_hugepages() holds
->> while unmapping the folio and removing it from the page cache. So once
->> remove_inode_hugepages() returned, any such copy is already mapped and
->> no new ones can be created, so unmapping the range again unmaps them.
->> hugetlb_vmdelete_list() does not skip private VMAs, as it does not have
->> to take their VMA lock.
->>
->> Faults are not affected; only truncation walks the mappings twice.
->>
->> Fixes: fa27759af4a6 ("hugetlb: clean up code checking for fault/truncation races")
->> Reported-by: Sashiko <sashiko-bot@kernel.org>
->> Closes: https://sashiko.dev/#/bug/linux-389d5e1c-e977-41c0-81d7-9e67d87447ed
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
->> ---
-> I'm reworking the relevant fixes right now and will resent them. So this should
-> be left out for now.
+On Mon, Dec 07, 2026 at 10:07:21PM +0800, Andrew Morton wrote:
+> On Tue, 8 Dec 2026 16:22:28 +1300 Barry Song <baohua@kernel.org> wrote:
+> 
+> > > ---
+> > >
+> > >
+> > 
+> > Hi Harry,
+> > Out of curiosity, in what scenarios do we actually need to switch between
+> > MGLRU and CLRU dynamically at runtime?
+> > This has turned into quite a monster, with tons of corner cases.
+> 
+> Very good question.  Claude:
+> 
+> : You asked this in March [1] and so did Michal [2], in the thread for
+> : a6a8c087dce0 ("mm/mglru: fix cgroup OOM during MGLRU state switching").
+> : What I can find:
+> : 
+> : - Server fleets which can't reboot to change it.  Yafang said they are
+> :   enabling MGLRU on Kubernetes production servers that way, and want to
+> :   turn it off again where a workload gets worse [3][4].  Kairui said
+> :   they keep a fix for the switch downstream, as a fallback in case
+> :   MGLRU doesn't work well.
 
-I'll include an alternative fix once I repost the two relevant fixes (likely
-tomorrow). I'll CC you.
+Honest, at least for Kubernetes, using MGLRU is just a terrible idea
+until the FG series lands. We have disabled all MGLRU deployment for
+public k8s services last year due to the workingset issue:
 
--- 
-Cheers,
+See some report from other third parts:
+https://github.com/GoogleCloudPlatform/cluster-toolkit/pull/4255
+https://github.com/kubernetes/kubernetes/issues/127844
 
-David
+Which I also described how FG fixes these issue in the cover letter.
+
+Switching the LRU at runtime is usually a even worse idea... Basically
+it shuffles the metrics and leave almost *every* folio and shadow in
+a wrong hotness status or with malformed info.
+
+So I hope we can patch it to a actually usable status and make it
+usable by default before others :/
+
+> : 
+> : - Android.  init.rc writes /sys/kernel/mm/lru_gen/enabled whenever the
+> :   persist.device_config.mglru_native.lru_gen_config property changes
+> :   [5].  That is an experiment flag, so it happens on a running device.
+
+And android don't switch it at runtime, right? I think Barry know more
+about this.
+
+> : - Distros which build MGLRU but leave it off.  openSUSE has
+> :   CONFIG_LRU_GEN=y and CONFIG_LRU_GEN_ENABLED unset, so its users opt
+> :   in through sysfs.  There is no boot parameter, so even "turn it on at
+> :   boot" is a write to that file after the LRUs have pages on them.
+
+Distros may tolerate it a bit more for desktop, but AFAIK users either
+have it on or off, on boot.
+
+> But this patch isn't only about the switch - it's also about a zone
+> losing all its memory before the child is reparented.
+> 
+> That being said, the patch is quite a pain for my merging and
+> scheduling plans and it seems to be churning around a bit so I'd like
+> to pull it out of 7.4-rcX hotfixes and into the upcoming 7.5-rc1 merge
+> window.
+
+I'll send a FG v9 very shortly, based on Harry's v3 I think, (I've just
+done the re-testing after rebase to v2 and just saw v3..). The
+conflict is purely because of code shuffle. So Harry's fix comes
+first I think? The conflict is still trivial.
 
