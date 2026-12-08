@@ -1,116 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF0B5606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27D4A606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:19:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b=MAUXJNwN
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=DreS2liP
 Received: by kanga.kvack.org (Postfix)
-	id F17AF6B00EF; Tue,  8 Dec 2026 01:14:49 -0500 (EST)
+	id 0068E6B05B3; Tue,  8 Dec 2026 01:19:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EC8A86B05B0; Tue,  8 Dec 2026 01:14:49 -0500 (EST)
+	id F20656B05B4; Tue,  8 Dec 2026 01:19:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DB7B26B05B1; Tue,  8 Dec 2026 01:14:49 -0500 (EST)
+	id E0F036B05B7; Tue,  8 Dec 2026 01:19:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id BB89E6B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:14:49 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id BD545A0B1B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:14:48 +0000 (UTC)
-X-FDA: 85519802256.07.9A59499
-Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
-	by imf18.hostedemail.com (Postfix) with ESMTP id F06F51C0004
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:14:45 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=ugreen.com header.s=pkvm2402 header.b=MAUXJNwN;
-	spf=pass (imf18.hostedemail.com: domain of warren.xiong@ugreen.com designates 54.204.34.129 as permitted sender) smtp.mailfrom=warren.xiong@ugreen.com;
-	dmarc=pass (policy=none) header.from=ugreen.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B83306B05B3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:19:14 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 50F61A889F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:19:14 +0000 (UTC)
+X-FDA: 85519813428.10.020C657
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 64D472000A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:19:12 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=DreS2liP;
+	spf=pass (imf31.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.173 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796710486;
-	b=pA3J1DtTtX0g3YA6UWZi4sJijSphjs8xFRC3wImCGCpnu+OkPPdYmXpQs3zAUNIw+/eUpd
-	VTnhV0cFy+gflE78r4vK1hNd2GtWWvUus+XYbmAPNJLDlb+t0T4SSKia/j8LI1EsL+mARn
-	xPobw/CDRKZf397wbteNJbFUqPco0HU=
+	t=1796710752;
+	b=Ol7lrdKv822afW4w7I7aW9Dg/E5BHMbE2oxv7udmvai6LSOTz6hA1AlkeQ0xGpC08E3ksE
+	cu4lRQCLWWI2VAOOqqoN7cYL9A+NLQdWos6nPX/oCTQMWrRC9FgsxI5TVEXE1g/M76XlIK
+	rT3Eagsl5ks0WpQrGr8WO+dgnmPOy1Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796710486;
+	s=arc-20220608; t=1796710752;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=OcGe0dU/10zdprTI3VJ/bOdYRAirZj7H32J5doU+ScU=;
-	b=g+rFfG7ivjRrBw5LgsWy/+zkFamXEP8u4TFHK1iOe5J7UhFA669C/+/wCjuqo1d+mnftg/
-	urTXXz/da2PDvS0tmGYRgjpNTwYQGVdBVgM4CjliX2UD2MWV1uUL3vPnjsj6NZjeDMQouG
-	MW9EBWzgJMgoFrniGRrQUBAsgt9q1C0=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=U4Wsx0zjlkyGeVV36IKqEmJtkj2N7J0v+xv/kfq6WLM=;
+	b=1kewC8m63+Qy0hy3h9BgWpcYAfVxC1DPxrKyEpzZc1pb4vxiYaHzhxDbG9eCg0gPUlhvxc
+	yfmwmVfmw5DHC9Kl+dbUfYRqFJthXkuF7mXmGeFUP25f/YTZq/MFJ/WI8n5dgphrZ1XN1P
+	RV7cvXQQRrKYNiZtAaLHS1nVZA7CMC4=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=ugreen.com header.s=pkvm2402 header.b=MAUXJNwN;
-	spf=pass (imf18.hostedemail.com: domain of warren.xiong@ugreen.com designates 54.204.34.129 as permitted sender) smtp.mailfrom=warren.xiong@ugreen.com;
-	dmarc=pass (policy=none) header.from=ugreen.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ugreen.com;
-	s=pkvm2402; t=1796710431;
-	bh=OcGe0dU/10zdprTI3VJ/bOdYRAirZj7H32J5doU+ScU=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=MAUXJNwN53XhsXSZOW+QPEGmg41viIm68CeriqFRk1/TeuaArZ6I9p8eTNstQKpkA
-	 mPWHMW68U6zDHKihx1dMciRGLwpzm35XA9CKkNMBsFhPnbq+/hhhdyHDpMRs3XTgfD
-	 l5IcUyv1IGnOHWKAKY8X0qNusNto/6ImsFeYEa30=
-X-QQ-mid: zesmtpsz3t1796710430te8b94b6d
-X-QQ-Originating-IP: fKOe6JFwLNHICWCRqYWdx8w2X5LuenQcWqCNAUuTUVE=
-Received: from ubuntu404.ugreendc.com ( [113.90.157.158])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 08 Dec 2026 14:13:42 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 17433501307040869211
-EX-QQ-RecipientCnt: 10
-From: Warren Xiong <warren.xiong@ugreen.com>
-To: akpm@linux-foundation.org,
-	david@kernel.org
-Cc: liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	shuah@kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Warren Xiong <warren.xiong@ugreen.com>
-Subject: [PATCH] selftests/mm: check mprotect return values in soft-dirty test
-Date: Tue,  8 Dec 2026 14:13:40 +0800
-Message-ID: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
-X-Mailer: git-send-email 2.43.0
+	imf31.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=DreS2liP;
+	spf=pass (imf31.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.173 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b51389f58cso44135197b3.3
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 22:19:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796710751; x=1797315551; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=U4Wsx0zjlkyGeVV36IKqEmJtkj2N7J0v+xv/kfq6WLM=;
+        b=DreS2liPe2q30KjZfwlZcBYh1md+gk7GKf/r6vWw0zjZ9FTSp5+kCABgDV3jFASnPG
+         N3znZ8eP0VuJhHWYV0KeMRU5AwjPHd64BtrveX0Yon7EKrIOxU/2mgEFt46TNX8IORyY
+         YBkDpHCu54w8+70Jn7PbeMmxL1Y/7UR9uqCpM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796710751; x=1797315551;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U4Wsx0zjlkyGeVV36IKqEmJtkj2N7J0v+xv/kfq6WLM=;
+        b=11EvEY4fq22Mc++8NPW69ib8oHTRp8YPEEbv0RLgpY6SLjr+lN6sZOYu7DYPGMECfo
+         oBPpSvay0NNCLPzZjCNLKKlM++KWk4xz9tC0k6I0LOkejdtBWhIqGP189JRaStUg+C7L
+         ZhIxhV7ZWoWjaGbukLHUyHBlDMcNk8G9NHfk9oRUYstzIVRG0PtmSH9PFKU7lMIRhjDr
+         GJAa/tmrmit3b12O/tzA7NFrRLdTZkz1CnmXPPK51DiLxXZLa1s2bRXDxzJpa/QpD185
+         X0iCEKBNkkLuM0T3onZnAOZydP7Hfg20mMJv9Y6oG1Zezkt9ShhiadqG55J6e4zgYitz
+         8UmQ==
+X-Gm-Message-State: AB4q+uE++eYUvFX5ZIhAIRQjM3ZCn+mYoIjvLTshXJmtQdPwuoIUBwBX
+	ei8/UWe3ZkEcnh3q0mLopzzyiqMwxX21pIeS5LEkuZzkwubG09TpKlEMk/SudG+RfkU=
+X-Gm-Gg: AZFdTZdPrQrBv8K1a68xO7rAXlcMlFyzAIRnGGjz4t64v993x/fpol0byWdDjLqO4HQ
+	Lqvljwpb0BGH7dDlGGQD+ZlM3/SPcU1s50QZ1WupUD/RLByOnjE7Q5/AEYfX+g0PFgyGzafozF4
+	r3Qx3xlU5FDzuij/01GSzZeqM/nvItcZRdh4mwVvKqLGcK1OcNZ8gnqHZAQIdQrFywoMDe1NbGr
+	8SEOBVCW8+ZctklhVsAJqIjRxDMas4OdQlqT9P3Iiqj8IclIr687rBtXZ5hpGwkBqtPfOHXXqpx
+	GLZa8TwWM3cfadbfaOaNk+xghknYGwgTcAF0BAWgR6sei64v5YUurrHCB9DtoJfErK09kipti98
+	J90slM6HvN05LMGocIEDCBZnUHBywW5jIlffWTQeNWn2OqXHP95hmFsiy3VaDfaeZCcXpBatLKE
+	Aptw5szo+5rhP+gBx16T7SIz1HIZPSrx/pkCgCuxT2k8p5Cjmr1HJsP1pT2cF2/z/c/DPdg21T1
+	m4wQflwgYLCgeOsjVv+ipCGrVx65b80GfxvV0WNsGAHfAlXYFISxuOwOHmhy/5GKpEbpkU38SH+
+	2muXP+DS04syxqkPGdW+RoR0Nn4miB1JQg38leC+hccHgAmr6yxJzijehTWbp0lUOqL7M5siGgA
+	r+BUyYJ30yoe2Q1xvEjBTSjOxbw0GOdB518q9tkKbROY55YXwOJkt7+dtfTWEH4vbPDJxa/xbKQ
+	g9cjISlP34tAbFWtw9jpoZwS4DKvCvnDt7oChZ/QuOY6LBd99RtPdDUMgRCZVagDtH24uQlYJk6
+	GnPSDe+IHqhCl200NB03XE=
+X-Received: by 2002:a05:690c:6f82:b0:8b5:bc5c:4f8f with SMTP id 00721157ae682-8b660d4f4eamr48607287b3.48.1796710751377;
+        Mon, 07 Dec 2026 22:19:11 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6608676d6sm56401167b3.12.2026.12.07.22.19.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 22:19:10 -0800 (PST)
+Date: Mon, 07 Dec 2026 22:19:06 -0800
+From: Chris Down <chris@chrisdown.name>
+To: tarunsahu@google.com
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com,
+	linux-kernel@vger.kernel.org, Zi Yan <ziy@nvidia.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>,
+	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Kairui Song <kasong@tencent.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>,
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org,
+	Frank van der Linden <fvdl@google.com>, Rik van Riel <riel@surriel.com>
+Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
+	non-CMA -> CMA migration)
+In-Reply-To: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+Message-ID: <axehWlyhEJx5Qd2s@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:ugreen.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: M9U6erWNshaGc3iUGaBvTNm3pkXuxXQAcYA0tviP0kOJCTuG7iNKR0w/
-	6Uu2DFMF3dEDaMAFSFYNBpZOpCAx5RRjQHqDXYREWPxRvwVmmB+oY5TbGak1q4QvY027R7X
-	52vLTDeN7kHGDkX+UUDBaWeouo/3GrDAlq9fZ6bLKppsKfwX2js+UXF7mIoVK9+4UxWKiGs
-	uXFbulk3ifPioDzK4wnZLK1aNgegH+B+iM+5FafFy7yutYkdOgdDPesx2qbpzfkb1Ws6BFg
-	OLa0plywqevndc/fOjcbuf+BA7w/0yA3zLOsHlgKQWD4HB3VfokpQxuUH+aNBqbAYAM5SXu
-	voDJ4FDuBHwTV/27TOY3WGl+pZVXceHniPumxsjd5reKw4KjK1FZpCkZmKy7t/UpB3sFxwm
-	XRQy+Kqgzh+duRKvm1rlkxwRw+rbJstcWJOZXmb+DLk77s4w01Q5UaeYxCUseY2s46qrerc
-	sGB+lomewGSG0JtV3jVj7MyzblFp5PEP7z9hNC9ksnRjRmfM9VPyV7NjsH0Z6r7/ToRbYtU
-	pm+u30s3brbSGQ2i2dsJ1te4DgV3Q9dVRVWIcv0pnMHTFh/6XWFImH4Qtu9Hz9SR7paSlEW
-	QTToWc0qmeHTU19pN3nTJX5N1QMEO4qZ1S1o0b+xPy5WqqNhbaJQoQa+p6xzve1J1ywDJXe
-	mfKeQBkWWniAXlhirMLEaWGF/1+INVlebCdr9jnKYCTWfS2k4ev/YOvPwYD88YVQvsJ+SOK
-	Jyw/6ZJeNwFdAJsUNGPGSZ5Xw+eWGLJHxNRFRZWPwXcoURScWQhwsuIKinEVaqHaC1b7sOL
-	4h4ZKjJ3VYYj4gu4hg8/dGSow8FLHquuYjw4eq5zzTAVgCHbnfYFPqqlqk3DkG0e7ul8YLl
-	SCrVgzmA4a0JMd4sT15oOqFIsqm5p9ef2b5IRjs7b6jXkKPG9FcBz6P0XS2yGWe+oKpv7hH
-	Cy6jvMlkD28FO1YsgWXUPBMHghEUQIakaCHJcoIz3JaK5CEefCSDX6pkRhJA3oUvopdA7RM
-	37l6gLcM9FRSbqR+hpIfVo/QgcKeQcxSh6MTcv51tYTW/vmksn
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 64D472000A
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: F06F51C0004
-X-Stat-Signature: uzoig8xo5rcgddps77b7j8y9m9gn93h6
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DIET_1,DKIM_SIGNED,
+X-Stat-Signature: 17cmoysozmxzmgonkmnn3r5iqzgffk5k
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796710485-869112
-X-HE-Meta: U2FsdGVkX18y2hOuGvBI5Y+bvRhLnPWdyf/Z9zT9JQBI99E8+LNCbZBzpdxfxNNmlbkxfgUpKjy5wGmvxNxqJtiz4yA7FkWvJftnrNn0yWEuT0zTRxUudkh2fjpdfDWpkojPFn07lRP+DcukdezUSulEJV5d6EpDpJyFISp+PWgMEV9XJvHHe+38M/lYeUYY1aLj7SEFXMP6grMd257X+KmNN3+NmttFdmXVsZRZ8CFVkoh74wnz21KhGZJBP4KC/UJCnmZOwGXvVJXKpXU/dGNQq4N+Y/uMGADWwH+N7bdTDdqOzz0HzV2RNDzXUbOz9r8AesJ033UhDkcF5/Ndnc82+qFFl0eOPzuCRruHaAlgV3+bxcQpt33bODCuzsmSfUiB3pHC/9kZHooDIZOdOXRMvRL2kbnFERMpZjg0GPYTJvwWnwHuroXhpwkmVso7B6TUEEn7vTkZ2sb+hjKrhAIOuZcYTOjDaGMJMR308zH5bmfzozl73Mk6g5rDVzo2cePtJX94xKDiq/WQmAGT9l6LaHECVkSfLa2rFLTQMaOe8adXzwffYAqQpnig0C1IKhvg758N4f1LYDYiNMU05QFNoYE802GhxXNCLaSYMnD2Dd0Zwz6e0wYN8EH3Bi9aR/C0JMdX3ZYkW6aK2t5Ilu/HM+YVgqUFuwZd8F9cHv6bmjauuMePqSXCTwA6nxxn//hAPC9LHItCobeCsywn/rGHENaiD5A1Mm6lCsyZGscNpYg7i3hyVd2GVSR6Sm0JP0+a/Vf6QOboZppShLb0Zwz9TI9F1K40Zp/pA8V8MOC6ckeWV9bAPGfl+tPXqW77TQ6zqwpxdRN6AxfuCGeZKpP6Qn0pYiFFeXwT7ganhuvnrJu6x0a9hHGC+z0Ive7+ZI5U52tddesg+JEW6HZpImmoCCtt2YAc1Ty+YC40qv4DUhhFTWk6BpyDS6JlAljtKw/4HLlkJ476l15slF+
- 7wrbDp3A
- TGO0c9CNZmj/C9z8Ir4/BmrFK1PnVE1jUInF0vYIB6nBK/K44rHZUZfZ1zJPBEkU6/iHlJHB5qIBaToWJQrH/O7S/P5BtItU6BS7gNACfFiNxasNFjTWLFRxPNm0ZtgVM8PLE4OcVJd/KZjct4/92JqIUV5DpNjhYYY3ZuaRq4NKXh173LL0Eb6sdVmjU/CBOhILcHa0yno3RhZLG5Mdh3x1FfJxA8nWxmKRtVkyADPiOIAXl2MSdABxrL/2Ivd4C9yovFGSvoM9x8v+oFTjyYoANlWi13t6IqnyE+iiBEkaPIA232tWaMsq9QQfNWpbQWflmmrHi0rxCoLoVdu0yOC8C27qqor15N9Bn3eYJdki1mlMjwG50gTv3IUKJrxLR0OJhV5f6/XNU1sb60wZeuNMmGJLu12yMAz5BiDDd45V1RgbxgK8FQ20K5McpM8WMt7oBxge0FzMxRDEt6se3FVzRnJiAsZrxz3lnREC+/o7roufnHVaEafXFosc4nj/4znvx7HQRhgYsxRxt0Nj+TKrp3Ki32v+W/R6QvE1056YaRwydnYptr0S2ng==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796710752-553606
+X-HE-Meta: U2FsdGVkX19OGpoJIMOVNDsSDjmO5f2Emn7n0K9VgAuQhr8kOnBbY+bE0obDau1HPIxzaVJFqlaWgmfvXbCmqIx1tkZUwByLZwvD+EIYc4TF/kT68hN8Xvohy8PMk5TjUwKhgRZRuTxBvECd3VJa8QsT4izskTqHkESoNMGTK03wkBLAKN20N55R/49Enr1qUxXdNy0k5cC3/lUbIDzDk5NHvCVld7rBMBb39DrInLLR4WiUhX9X58ihVkcYlRKw2REWI8NXR/2Lb18eJb8gAWLsV2qmnlJqK6rBWw60meD5rWMXhNYYi3QxA6vbIdVMHEazBiAtbra8n0NdUCX5RqCbg+HFA3cZ+jOJ5m8SbJPFn4t9EtbeYotdXL21vZwXJmFJel7UeJE3beZmxzSkFNFDh4ywHLihCahkLGxrfgaXrlJYHCOG9YYHx8j+4Cpc/I1yzwrAq6G6b650UcE56zt+NLS4nw/zuq+3Nbc9ksoNXQVWkaBcvugQlRxhHW8+5IBXOJ+J5A8t5q8l4hRZgywusHfTBTwuk4STv3pl0hRJkJVFJqRTSi+OZREwzxvJtSGKNW+jFnH5k6UientNmT89nT+2WQtA6X6hxumWX8/Rjjd3dOcJ06oYoi0WTG1k/Bt8WESss3thYbq08a1XLMPU9qtOBn/G1k8YlfGRtw6jj1cACQaL5B+x02AhureqdwBg09g+9qP3zLrtpwdD7jCpsKU9V0wT1bIjcVMBQ/stSgaPam2qmX/m/OnirMLfUNbeBV0tMOmnQV47pzuiFOdwwTbQvY2o0MPgU1lZtglwuDU0I+8jjXxsnCBodI48AEW33Hjh37FEVlXPmrpmLa8ciDVbNKtQmNLQCVYedjyEnSGYeN4lj9dmZDwqwQ3RJVQhFdgenNA+Sim/JTmlDci6znBAJEr5+wiHCxYdQWfl9JtjoaU73sOnbj7EL1a510q3fTgbXmZOJzgdlF6
+ 5BpVTroQ
+ J8KkFR2u6j7RwRQTZsz4AKRbIH+heTzNzzBKhjtWK8JYMcqPR55mlWkHpP6Smhgb9hkOrvz+a76D0Z4bdKMr4e3MJIZEUdJ1eqwDUbAKRgc64exY64a1yH6dPCMKScTtmao3kaFJNELjSQbWAXMAjTOgXo3YLuWMLKqJgcO/SFuDLhW7ViHwcS5YZfOX9WbKwG1pzJT173XnNJKJu4SCW2/0hWtVhQ3Up1u/P5ZebSKkdzeXnBS8wq7LnnDDFLFGgCQFBcGTetK9MLRA4thV1HCZ64iIbmR9toZhQhDtbBhHFMgmnCYJfNY/LokdpduaxnnqeysAxTyCqprN7MMuUJvpujmrHNJo9I5iqnuEm/oLATM1+cGnDFB19nFqZpp1SDkFYCWGbvUGwDsX8xGuCiSbO0G1RiRMZVmjQEgBbxkYmGdCJwIZ9v5pHhj2+jOSaBPlN6msDqdGuH7UrrKyoB8QK9qW9wPCH1aDGRFQFX0gjihgfIw6li6LpIylEjaet0bqhZIIXOgsTUjhKXVKthHsWWfM2aSjC0SlTfR5ObKOz/XwGnmosXijqUnGPkC4wDDHhBS7boUX/T6rk8V9vtXtUv2R2Gm1Y3IQ9IREacSlJFkPAtkavfsGA+rK7FOOB/MheyjiFLPkTZGiuYoQSZFf4H33nS6n6KVLdOOI74ImPG57kitKmxbDPONtkPLBriUdQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,51 +138,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-test_mprotect() does not check the return values of mprotect()
-when changing a mapping to read-only and back to read-write.
+Hi Tarun,
 
-If the first mprotect() fails, the mapping remains writable
-and the subsequent soft-dirty checks can still pass without
-exercising the intended protection change.
+(Tarun and I discussed this a little elsewhere, but also leaving some
+breadcrumbs here to help future readers.)
 
-Check both return values and abort the test if either call fails,
-matching the existing error handling in test_merge().
+tarunsahu@google.com writes:
+>1. Are others seeing this in production or testing (either with small/
+>   moderate CMA like 10% / 64 GiB or large CMA like 90% of RAM)?
 
-Tested on x86-64 with Linux 7.0.0-44-generic. All 19 tests pass.
-Temporarily passing an unaligned address to the first mprotect()
-call makes the original test pass while the updated test exits
-with failure.
+We saw this in production at Meta in July [0], and in our case most of the
+CMA in question belongs to KHO.
 
-ChatGPT was used to identify the unchecked return values, draft
-the fix and changelog, and design the fault injection test.
-The submitter reviewed, built and tested the patch.
+That was a 7.1-based kernel with KHO on by default booted with
+hugetlb_cma=6G (these are relatively boring and have one NUMA node).
 
-Signed-off-by: Warren Xiong <warren.xiong@ugreen.com>
----
- tools/testing/selftests/mm/soft-dirty.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+From what I saw it goes something like this:
 
-diff --git a/tools/testing/selftests/mm/soft-dirty.c b/tools/testing/selftests/mm/soft-dirty.c
-index e6fe4259b..f9fdf0298 100644
---- a/tools/testing/selftests/mm/soft-dirty.c
-+++ b/tools/testing/selftests/mm/soft-dirty.c
-@@ -167,11 +167,13 @@ static void test_mprotect(int pagemap_fd, int pagesize, bool anon)
- 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
- 			 "Test %s-%s soft-dirty clear after clear_refs\n",
- 			 __func__, type[anon]);
--	mprotect(map, pagesize, PROT_READ);
-+	if (mprotect(map, pagesize, PROT_READ))
-+		ksft_exit_fail_msg("mprotect RO failed\n");
- 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
- 			 "Test %s-%s soft-dirty clear after marking RO\n",
- 			 __func__, type[anon]);
--	mprotect(map, pagesize, PROT_READ|PROT_WRITE);
-+	if (mprotect(map, pagesize, PROT_READ|PROT_WRITE))
-+		ksft_exit_fail_msg("mprotect RW failed\n");
- 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
- 			 "Test %s-%s soft-dirty clear after marking RW\n",
- 			 __func__, type[anon]);
--- 
-2.43.0
+KHO's scratch areas are MIGRATE_CMA and 2x the size of what the kernel has
+allocated from memblock, which includes CMA areas (and before Mike's
+3ac98437016c ("kho: fix bootmem sizing") anything allocated on a node was
+counted twice, too). So on 64GiB hosts, which otherwise reserve about
+1.4GiB at boot, I'd expect 4 x (1.4 + 6) = 29.6GiB of scratch. Tellingly
+the reserved count in their boot Memory: line went from about 1.4GiB to
+about 30.7GiB, which with the area itself is over half of the host.
 
+Allocation failure warnings then went up several times over, and as you can
+imagine we then turned KHO off. Most of the reports I've read are plain
+exhaustion with CMA full as well, but at least one looks like your case in
+GFP_ATOMIC:
+
+    Node 0 Normal free:7306324kB ... inactive_file:38532644kB ... free_cma:7216116kB
+
+Going by the code, with Mike's fix the 6GiB area would still add 12GiB of
+bootmem, so I've posted an RFC which leaves hugetlb_cma out of the sizing
+[1], though that only shrinks the problem.
+
+[0]: https://lore.kernel.org/r/axTNg2I4HQ0QUmOm@chrisdown.name
+[1]: https://lore.kernel.org/r/cover.1796592593.git.chris@chrisdown.name
 
