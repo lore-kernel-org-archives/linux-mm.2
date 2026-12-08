@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37555606A33C
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:46:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C58BE606A692
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:46:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGQGAFw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chuZFrhX
 Received: by kanga.kvack.org (Postfix)
-	id 3DA306B05CB; Tue,  8 Dec 2026 09:45:47 -0500 (EST)
+	id 0A5EB6B05CC; Tue,  8 Dec 2026 09:45:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3647D6B05CC; Tue,  8 Dec 2026 09:45:47 -0500 (EST)
+	id 07DC56B05CD; Tue,  8 Dec 2026 09:45:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 204D66B05CD; Tue,  8 Dec 2026 09:45:47 -0500 (EST)
+	id EAF3A6B05CE; Tue,  8 Dec 2026 09:45:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B0E9F6B05CB
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:45:46 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id ADF4A120C62
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:45:45 +0000 (UTC)
-X-FDA: 85521089850.03.C2B3188
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6E13E6B05CC
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:45:49 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id B697D140B3F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:45:48 +0000 (UTC)
+X-FDA: 85521089976.18.235EB6A
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id F078C180014
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:45:43 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cRGQGAFw;
+	by imf05.hostedemail.com (Postfix) with ESMTP id 0CE6B100013
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:45:46 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=chuZFrhX;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741144;
-	b=j9G5UeJVTXFA1D4S9Pjm/vSAPifn2n8NC63XjWuyvb0fOKoqGG3/erOZPZjVCeUZvQVbFB
-	3BXMtfSY4YXTWnwBjNmvJNlVkE5lBWc9/ZK9BWLHsqsxx3BSdUR88ceCjEyHoezyTEk6Wd
-	35i0bUvoE511EEFNFbJ4oDo8bWiZojc=
+	t=1796741147;
+	b=7WuiDYttBGv7+zjyZygd26KZUIlwwr0qhMA+A+oAaSBzfQWAtaC9KDp3YhecicrI5N+6qU
+	3drD1/eT31qOEnaee1fyHOJ9IpvZtbdLKCnoyAMclGDVzjiffCRP7Fh9Im/EhMOpxoKGvQ
+	1G+6MSYJmhgMid9tZ5fXLqELbf+CYwM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741144;
+	s=arc-20220608; t=1796741147;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wvy/9I9tW2OUD8Dca+qmbvjQN+lCkoqlLVI2hChesSw=;
-	b=TOhZ34QnOqlwlu8174gIawYz1BGojtPwi4u0HWkyRPJz9/x19GGEAhrXFhu7K/Geyxr9pH
-	mzv2yE9UZhjTmKXBh76f47AL3PC8vbaZ3lIv8wOcx7C7noLri7GyYQFqsb6A+GVACz+9ZI
-	GWPsv7rkusp8VBTEP+F6ID9lon2vQUs=
+	bh=dx8lDmfMcTQQLXQn75hjEBHMwSRbd7B7KZ/L5fEXZsU=;
+	b=RO/AIjqcNw2kDfA9ZDSI6UdZk2Sz2MiEO6m18m+8TwO2h8uapAa3TpNB7aWDC8/L3PxhTz
+	2vTmbic24e2PglFKb0/X7SS2+OtAPWlb+GqyrBF8dc1THvJf1A14zGcCmebbuBsJ5UPQus
+	f0/SHXvRoXePGdP11N4b3a3tNgiI4CM=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cRGQGAFw;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=chuZFrhX;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 7227641521;
-	Tue,  8 Dec 2026 14:45:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A17331F00A12;
-	Tue,  8 Dec 2026 14:45:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 59B9340C18;
+	Tue,  8 Dec 2026 14:45:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F3101F0092B;
+	Tue,  8 Dec 2026 14:45:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741142;
-	bh=wvy/9I9tW2OUD8Dca+qmbvjQN+lCkoqlLVI2hChesSw=;
+	s=k20260515; t=1796741146;
+	bh=dx8lDmfMcTQQLXQn75hjEBHMwSRbd7B7KZ/L5fEXZsU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cRGQGAFwCgcmlOxGN1YJ7F8Ok+qA1SQTEP0OHBWgSWoysKuGVtqntYpn1I09b2j8/
-	 izMTxCuJMHRiMQ5zgUAiH9LcFdk1UY7RiicnzXxg5zc8AG6q9D6RSouwMNP8yEirjK
-	 /sFvGxVGBfRQRjsw5cxhUlt+1aecfIwdX530gldHccM+D8yImDsKQ2cSzEGE1pgsTy
-	 ujduVpq24yuJwqIGyZX4Td5hFqsuAbRoqj5nJxj+qgbx0k8u+cy+TAUT6sKClV/9KH
-	 aKPJZuyV8zyaRh4VkYCZ/XIDo9+0rg2yw6fRQlIDLHmQ+DkbH2oF9FhEGlAFvadwQ0
-	 rla92ev6UZPHA==
+	b=chuZFrhX97OmLHhBVFV0bHEaIthuJzFJX4dwY3fM7To2pUICTTBOZwWAjy320vP8T
+	 MVan3+SmWcIm8orHowhZTD0htijZVO3MsOpt1RHMtD1AfWDZdgR4eh7Ba+hrXyOkqM
+	 sQwnF7kl77fcUjRoidLBANvkK1mmY1SQP1LChgDIFUJ4q4f8CjrC9zhlEoPfOlw+Y5
+	 wC2TWNRBxFUBQtqVkOsyxhLsqkv+0TDp0y+RSAzCVZXhv9St1u57+y48Ll6DuLlEEm
+	 EIh1nYbrv21YPvggXHZw41ZDd+VeRZTYVwnk0yk+bKTBHthZEKRrqVqeKSseAlKfU7
+	 hLCRhzSLRgB2A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 08/30] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
-Date: Tue,  8 Dec 2026 16:44:38 +0200
-Message-ID: <20261208144501.1176622-9-jarkko@kernel.org>
+Subject: [RFC PATCH v12 09/30] userns: Factor out install_user_ns_cred()
+Date: Tue,  8 Dec 2026 16:44:39 +0200
+Message-ID: <20261208144501.1176622-10-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
-X-Rspam-User:
-X-Stat-Signature: 817excohsmyo1r664db1pmwt5mbd6f3j
+X-Stat-Signature: pbjf9a6x57tcj1dhnumg7cyhjao4k9qx
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: F078C180014
-X-HE-Tag: 1796741143-322370
-X-HE-Meta: U2FsdGVkX18O46IvVlU5+4SfaaPz6D2TdjiaheOyI1OtYsbiVJxxvRH20NtDBaLBsEdFBEl5BK5YhGPpe44bAuIYWYCDUcqJ1tOd0BPIQob9/Cgga7OjVOcAQskfsZAtJUud1ADcXYO+H7LThe9mCwEmFDl7NB+XWF9MhMIQfCriqFF7adzbhnQvsOtyaMwg+Kmy66zncmSrhi+0pwG0OYkk1MvO1Nhjf6q8TksjYTgQtwYriE7teAiiIbSAclrsJg4rMu/WHQR3l9hSwlZsk/4v6RwlQS2seneWOb9JfstKRNAyapell4OpHKrk8Z/Bgr6HJFWZzjRMLpCNu/DRUQKpfLKwzXIFSTKovYo9GKZkqkRlgOuLOl0+oKCtElu7kNXibcyA7n8BVuAJbtSylUcLCKBrUioGf8FNbMmqnyQmYheAFr9DWnyYLz+xAZGd6bA2yVBEcCiqxjESW8pqx5IIpzPnnVchwJNTkq+EKTP7vKbm628BK3tEbD8Wq+piCvJY01zqa742TcCYxqEvbA6PnCLTGb217vHHGwaNmcnDY9d1NqUIvSgoou9sy5lVnsuEopY0V7eyTtfVFlb9BdJ58HgWFFSSB83pW7zogYlvgpFjHfezkARe7/sNQ4W4RFQtcxgDOJk8vZf4PQvYgXGhNt/ZDi8qq3Ro9nSqz9muOY+DyrqrK2pPheh92XnuHPhAYmpCCqd4UkCnPuw3b7Mdl4i+UQM3RWvH8tX+1f2VLMWEr4anJi+3T+FOX+qY2PMLrsyrgIXt2/C7QF9OVwGCI3Myf6JVtpL3gwogtMPv8WT+ShfjcRtR2ldEalunyiFi6QSjixol2HbvYLZJtV7SnbTrgJB8XDglnX0wN+R2kfUHOz/zVyf1VfoAi/itNDZ8V/onitO/tw0faAD/FWxeXpqa4zQjs4i04hBlJhwOuQYMKeZJ0Vy69Ysua/u79BuW7SEXW+np9vNRJY9
- FxDZ77md
- h2ZGYVNieuKnSL6rvm+Nelz6l2mEug6TfZfVU3Y78lkGCZrmMlTS+P/g5BgjSlI+fdPkHLly5MUSZS7xddMaiOX3yH34lWcuHzkg+9fGw60J5Xenc+KyzKPaYu+uEZ18LgKvsq3b0eAT3PdcS2ry4VIQDsupYBFJMHOj3WHAsfO6b8JqWsQwDuLWQzOQSgkj31w+vm+em4WXb2xCCZVjHweZDrtngGn+k5iPdOF7aQh+zCdli3S14l5AqyH/67ympvSW2Ip4zAqrDoRdIZT/16Ga6u40zv4r93oDjyIglRm7A5OSit8r+uLqQ9osfL/ehnU29zek6E029XX2MsLsIV3i79PddVbpw6pgjhnyfGV0Sg0v0SyXMGzLIf+zAScS38CX73hfEf1B1GiVXT4sukaaoBeshvb8GtDBRh9OMi1lEeyPBotINGyyeRpoUI+0XyeuWm0bD+FYGh3Pvgwtz2YPNxNaFXB5HBuTxOuEuA5mYkAnN8xAReOFtAiPEaZOliVwVecKTRjI2u+aInOZEFuNjNNBjFKMq5BRe
+X-Rspam-User:
+X-Rspamd-Queue-Id: 0CE6B100013
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796741146-508245
+X-HE-Meta: U2FsdGVkX19EHfJa4A9OkjN3CkHoWmAR2hysAE0o1idQn0DESCQTXRuQqWssu/uZpAhQ1RRuXHr2773hbMxd5DY1cWTe7prGnkfVY4iCqNjSh28HsG5PnuV0+z3ggQieB7V/5dhFMonJaRpMReT1ZctEenM83mL85PKelrHvvWVXdfm7Nve7k56HD8j73LiTY93mXSCb6K8Mg+ExzRvluLWaBPWIR044UaKRqs7JYbMl9uGrBa4URN/IhcYWCucBmnbYVf1TF6UhrvLmO9ztawrznU1SB5nemyLypVasdQiIcuRvcdqBZIL+c2kpzjwyN1vYwnd2AZtuAP+rxiN/UHZGI7lBd7M3IuQYVbkJ9Fng0Ep1QFw7FcwFgbLJ0qhtGnIpPH2xSGaIyjDbzOt2X7twPLU8qGbCDdcu2Xo1P2Fb6FZIMOXep7LSLbsPeQt7ovyYzUopMRlOn6TkbxUvfk2LTRg3SekVWiU7CdMxeYLFjvUCTUhNnbpoOrNwvmZt14mLJzbkH8q6/Ff0AWiUCJwLYrrlwvc7+xBnpsmuprvFxgZmyob+7yr5NFlTTHL7NBlftTwyHH7OIaU9t2PqAr0SWK/9ZJKvsV8gWYsCwToGmINpz2KC2FegXLl8K/yjNHRymE/0vX+Hg7vFLeZdR8gf2R3q0PS+Xd/aXETyfSzENDXjQlTwTrNUqqT0QDp3D917aT5R+HDP8QQ45Ys1qN5WIZSZh3FsTHMAKMZbuSpfxZt4Dr6s58byRVVqKDMIM+Hoe8B7z/nxyByURtaBubYqdL9JLVm77HlSsEyLVeZ54jzJuqeSIt2akHuJO6biMo3laoi66eXZAZt2W4ZU5vkESnNZorPScF2sCSb6NuhswiaSWsBz3WWZVvecPGPa7vP05zUDXhhaoHkW9xe5U9iB3PLwQQ2QHTLlqEfnuTzqJBOmhysDSgRKfCVpCnSQxZ3Z6SLBw+pWrLZDPdp
+ hmvt5aST
+ K4RSOxMUXCK+eN9CHM6KS7j5MNsV2vSpC7Jja5E5+dv4D+9WeyC5dfvP8IDpX1t1XYBNcz5hi7wYWBZ8yJIs+h05T+RsqO+YusWswXdNpa3z1V1WUn4QTDNG+yPzC2OPU9FwZahTQdqVKCJRon4g7NN+8pOqoOSC4+VRH7eiTmspFLoPRbpSSx76tDKiHg9YRN4PVA/E2qa4QVh4z0boiLdG4Qa0StbMArjgbdu+QFDFuzcDR1RXb6XKAfndv+T1CMnNPdtQUx3vtZ2h1y/0U6K6yugYAeEf9+KOavFhk4we4/z9tb3jjzZGKygZKc2tW/xMbgbScHKD7yc2Q/8Ls80NfEvN5Rks5Mn7CXPUd/TZr6etOecJWF5XDyPQyD14GQK3evSaR0tDg5ycjgx3ZsVw9eSXPE3UvbNf+zQZK3qVwRhHeeO7rJDAojlhRJnUaKrnbSdueeYhIDeAyYKhKdqWsYsdsYQ26VPSoStf5sCRVGpPznrQwPbPfMzazEhMEaonAVa3OS1xp49oGir6k7kpRVycCUeEpDuuT0PwJ8de64uP4ugg5whSXXg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,105 +167,77 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When move_mount() is invoked with MOVE_MOUNT_CLONE, the source mount is
-recursively loopback-cloned from the caller's mount namespace into a
-target mount namespace file descriptor rather than moved or attached
-from a detached anonymous mount.
+userns_install() updates a credential's owning user namespace and
+rebinds its ucounts inline, which cannot be reused by fork paths that
+switch a newly allocated child credential into a target user namespace.
 
-Pass flags through aa_move_mount(), mediate MOVE_MOUNT_CLONE as
-MS_BIND | MS_REC while keeping from_path, reject detached or foreign
-MOVE_MOUNT_CLONE sources with -EINVAL. Keep existing chroot and
-disconnected-path policy for the destination.
+Factor this logic out into install_user_ns_cred() with a !CONFIG_USER_NS
+stub so callers outside kernel/user_namespace.c can install a target
+user namespace on a prepared struct cred.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/apparmor/include/mount.h |  2 +-
- security/apparmor/lsm.c           |  2 +-
- security/apparmor/mount.c         | 20 +++++++++++++-------
- 3 files changed, 15 insertions(+), 9 deletions(-)
+ include/linux/user_namespace.h |  7 +++++++
+ kernel/user_namespace.c        | 12 ++++++++----
+ 2 files changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/security/apparmor/include/mount.h b/security/apparmor/include/mount.h
-index 46834f828179..d771ee240d42 100644
---- a/security/apparmor/include/mount.h
-+++ b/security/apparmor/include/mount.h
-@@ -43,7 +43,7 @@ int aa_move_mount_old(const struct cred *subj_cred,
- 		      const char *old_name);
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path);
-+		  const struct path *to_path, unsigned int flags);
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 4b6c46b3db46..8c35f423f5ac 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -191,6 +191,7 @@ static inline struct user_namespace *get_user_ns(struct user_namespace *ns)
+ }
  
- int aa_new_mount(const struct cred *subj_cred,
- 		 struct aa_label *label, const char *dev_name,
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index aefa71bc1cd2..797944de8273 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -751,7 +751,7 @@ static int apparmor_move_mount(const struct path *from_path,
- 	label = __begin_current_label_crit_section(&needput);
- 	if (!unconfined(label))
- 		error = aa_move_mount(current_cred(), label, from_path,
--				      to_path);
-+				      to_path, flags);
- 	__end_current_label_crit_section(label, needput);
+ extern int create_user_ns(struct cred *new);
++int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns);
+ extern int unshare_userns(unsigned long unshare_flags, struct cred **new_cred);
+ extern void __put_user_ns(struct user_namespace *ns);
  
- 	return error;
-diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-index 4ed7b9136beb..d246491bf293 100644
---- a/security/apparmor/mount.c
-+++ b/security/apparmor/mount.c
-@@ -423,30 +423,36 @@ int aa_mount_change_type(const struct cred *subj_cred,
+@@ -235,6 +236,12 @@ static inline int create_user_ns(struct cred *new)
+ 	return -EINVAL;
+ }
  
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path)
-+		  const struct path *to_path, unsigned int flags)
- {
- 	struct aa_profile *profile;
- 	char *to_buffer = NULL, *from_buffer = NULL;
-+	unsigned long mnt_flags = (flags & MOVE_MOUNT_CLONE) ?
-+				  (MS_BIND | MS_REC) : MS_MOVE;
- 	int error;
- 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
--	ad.mnt.flags = MS_MOVE;
-+	ad.mnt.flags = mnt_flags;
- 
- 	AA_BUG(!label);
- 	AA_BUG(!from_path);
- 	AA_BUG(!to_path);
- 
-+	if (!our_mnt(from_path->mnt)) {
-+		if (flags & MOVE_MOUNT_CLONE)
-+			return -EINVAL;
-+		/* moving a mount detached from the namespace */
-+		from_path = NULL;
-+	}
++static inline int install_user_ns_cred(struct cred *cred,
++				       struct user_namespace *user_ns)
++{
++	return -EINVAL;
++}
 +
- 	to_buffer = aa_get_buffer(false);
- 	from_buffer = aa_get_buffer(false);
- 	error = -ENOMEM;
- 	if (!to_buffer || !from_buffer)
- 		goto out;
+ static inline int unshare_userns(unsigned long unshare_flags,
+ 				 struct cred **new_cred)
+ {
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index b15cc0c62dba..4935192789ba 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -1559,6 +1559,13 @@ static void userns_put(struct ns_common *ns)
+ 	put_user_ns(to_user_ns(ns));
+ }
  
--	if (!our_mnt(from_path->mnt))
--		/* moving a mount detached from the namespace */
--		from_path = NULL;
- 	error = fn_for_each(label, profile,
- 			match_mnt(profile, to_path, to_buffer, from_path,
--				  from_buffer, NULL, MS_MOVE, NULL, false,
-+				  from_buffer, NULL, mnt_flags, NULL, false,
- 				  &ad));
- out:
- 	aa_put_buffer(to_buffer);
-@@ -467,7 +473,7 @@ int aa_move_mount_old(const struct cred *subj_cred, struct aa_label *label,
- 	if (error)
- 		return error;
++int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns)
++{
++	put_user_ns(cred->user_ns);
++	set_cred_user_ns(cred, get_user_ns(user_ns));
++	return set_cred_ucounts(cred);
++}
++
+ static int userns_install(struct nsset *nsset, struct ns_common *ns)
+ {
+ 	struct user_namespace *user_ns = to_user_ns(ns);
+@@ -1593,10 +1600,7 @@ static int userns_install(struct nsset *nsset, struct ns_common *ns)
+ 	if (!cred)
+ 		return -EINVAL;
  
--	error = aa_move_mount(subj_cred, label, &old_path, path);
-+	error = aa_move_mount(subj_cred, label, &old_path, path, 0);
- 	path_put(&old_path);
+-	put_user_ns(cred->user_ns);
+-	set_cred_user_ns(cred, get_user_ns(user_ns));
+-
+-	if (set_cred_ucounts(cred) < 0)
++	if (install_user_ns_cred(cred, user_ns) < 0)
+ 		return -EINVAL;
  
- 	return error;
+ 	return 0;
 -- 
 2.47.3
 
