@@ -1,95 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08AC6606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 01:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 676DA606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 01:44:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNUMqr/8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf984Tve
 Received: by kanga.kvack.org (Postfix)
-	id CA7206B05B1; Mon,  7 Dec 2026 20:42:09 -0500 (EST)
+	id 559946B05B5; Mon,  7 Dec 2026 20:44:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C583F6B05B2; Mon,  7 Dec 2026 20:42:09 -0500 (EST)
+	id 50A126B05B7; Mon,  7 Dec 2026 20:44:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B6E386B05B5; Mon,  7 Dec 2026 20:42:09 -0500 (EST)
+	id 41FE76B05B8; Mon,  7 Dec 2026 20:44:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 924476B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:42:09 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 14BCB80B6E
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:42:09 +0000 (UTC)
-X-FDA: 85519115178.30.8E86A76
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 2270A6B05B5
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:44:57 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 90D01C0B62
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:44:56 +0000 (UTC)
+X-FDA: 85519122192.06.C988989
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 6DBF6C000C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:42:07 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="KNUMqr/8";
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	by imf04.hostedemail.com (Postfix) with ESMTP id DD29B40004
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:44:54 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mf984Tve;
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796694127;
-	b=r3jNXFRWCW+Upj9jlc2sypv8c1KFJDryywEWJjJmJSx6cQQ/UGq4U7bSm+H+npcvKpy5NB
-	o3ac/4W6140rGBRpyrznKbdBkHaQaBCs6E46jcCqCYOce7nKMg3Wz+jKz1AUkQO2kN0m1j
-	MpNg1YmOXo1nuxueXj5/+uqz4jZWM30=
+	t=1796694295;
+	b=kMt1V4BJ4NCBcjaeKb+5/1ryTu4kzFuWAfjbaTyVtj/cdU/Lf1Fezs4Qle7LYuAs0OSPJZ
+	5RLjrZ37OV1Vi9kF7noVn7edPJR3O1VL/6IzMStMLH9KiURCsSZf0zGuxjRQ8rX55l0NVy
+	njhNSE0rbgSdDzzF0oZijWRKdX8MZVY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796694127;
+	s=arc-20220608; t=1796694295;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fnGM8KsJ6mbpxwOaOArRr0FLPUcB2tzO5girsSgmXds=;
-	b=YFUFHA99OWj/YsOsumdGyZ4yHLzoxHZlvgU2Vlu2WXzABfLBPQgusJ8T1YFw4VUsLcygsn
-	v/bfF1wqXkBR3X8vJbMvZwMMQDUjGaVsjrlLRXh2kOyHSalKYtzHyLxXs3ySEQpHTdb1dS
-	08jXFVy+fSgjhLqjGCHxSZGxbGRo318=
+	bh=9Da4BpbyRCGZd6V/t7NwzELxq6Qu4y0oXujSZ15Njl4=;
+	b=XFOdKl1FfqzbaE1HZGQhFqpaD8B2AIAktKiED66wZ9MjeeH3/JS7DhPlqukOvGFaOIv/S8
+	IxkzZOS40c2KuW6zT6tCXgfwRgyCksnzrdfCJeXyoce4DABk0BvA1QIYsYkPyE+RGzMrWj
+	YDkSMSCMtJe0h+KFTbzrM0Obzp49YSo=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="KNUMqr/8";
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mf984Tve;
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C4EE860CC0;
-	Tue,  8 Dec 2026 01:42:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CF941F0092B;
-	Tue,  8 Dec 2026 01:42:06 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6682060210;
+	Tue,  8 Dec 2026 01:44:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E37F91F0092B;
+	Tue,  8 Dec 2026 01:44:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796694126;
-	bh=fnGM8KsJ6mbpxwOaOArRr0FLPUcB2tzO5girsSgmXds=;
+	s=k20260515; t=1796694294;
+	bh=9Da4BpbyRCGZd6V/t7NwzELxq6Qu4y0oXujSZ15Njl4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KNUMqr/8zMU1qDy+6X7qtj19fdtu1d/VGxBh004mDRiS06yV2mPMtxGz+QF2ZNWBl
-	 ftf0QrXcKxfEOzMSC+PmPf9TmzmvdSs3RgTQV7PSK+TxQ0CP6MHTDrFJ4iVtoCznKT
-	 QFfzRSHgtnUZL77iA1HyUm9rbRZj/YBBcpJBZdNbhJlk0oYcpd2O8DOzBZ8omZ7Tyy
-	 2NmjCK7DRwswhJS1NpgHNzjqc+HgAp2e83nm8T5lft+Q38AuQxhYD0zOqmbwFjBkbm
-	 wRVYWYuxfAqIdQ6wiKmozDOcvEOoWTr6H9s++vnlc0sp4jOl7PepshMt1sm4/MzTAd
-	 46s4+Bw1lJxeQ==
+	b=Mf984TveNSus4Tfb/IeP3GHScJ2UTRvBcJ+Vd7g4BjC1sYZRsKFBllSRW5vMVVydB
+	 vbn4zlzqUuTBv6Ab04BEu/Hl+R7jDg9Bd3VTaWCib8KbzkpR0zZ1DTPcqZEjlUA9u6
+	 3OwrL2va9vFfzyEWKlfTq+owS2WIxf4F7SR4v02tXqm5oYyKUOZimB7JO3v5dvTWmg
+	 y0sO122hukD6Lfd9rM3jTpLcVZeAaOaMHazEMgHAlsqr/sL2SWn4zkhmnUKJdaKe3P
+	 mbnwDjJQsZaw7wVyI6TX22RNL0eMgh8G+TpQukBXy4Z69VB5aMdaFt6jZ3LQbxMkPe
+	 Hh7m1J8bKcOtg==
 From: SJ Park <sj@kernel.org>
 To: sashiko-bot@kernel.org
 Cc: SJ Park <sj@kernel.org>,
 	"Andrew Morton" <akpm@linux-foundation.org>,
-	"Ravi Jonnalagadda" <ravis.opensrc@gmail.com>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: Re: [RFC PATCH mm-new v2 1/2] mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
-Date: Mon,  7 Dec 2026 17:41:47 -0800
-Message-ID: <20261208014149.94211-1-sj@kernel.org>
+Subject: Re: [RFC PATCH mm-new v2 2/2] mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
+Date: Mon,  7 Dec 2026 17:44:45 -0800
+Message-ID: <20261208014447.94379-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-254517@kernel.org>
+In-Reply-To: <sashiko-outbox-254554@kernel.org>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: DD29B40004
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6DBF6C000C
-X-Rspamd-Server: rspam03
-X-Stat-Signature: pzo1a9yazfokdkyi35gyusxzrhz14z7p
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: y7efk9khthot7gucexb5i6x1yki7g9fe
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796694127-146816
-X-HE-Meta: U2FsdGVkX18LYlMosrkpgEpelfdpVWFIf5PzBeZnedZ2GnCJ9d05JtJs0iLvjsOSn645Vg3L6M6JnHgY9IDMazLJ8oL5ZymUXf68mSqPVYqK4jTY4oQMbX25SNBccEg9YLiSTLCz7OxHEm424xca9rPYRBihnxJaer3IOW8sp83QT5qOrl4xUcl/xIiD3Z2L2YdhjgQj8bRSKRsgm4D9idNVa+WVho5UVy35QpyAycM6AEKXl56Sd0KpDxp1/C9TlYJgQ1OLN9jbPYAHkAQcgWHPz2sbw1cxMf36Aw2NDckhBDeyL1IJ9TRybl6OSe6QO1PzqeUI8mvewSwPdLOGGHw0KXAKeiqvpy2Lqy3kY6x2GZxr+Az7iGy2c80vK+KNQl964hpVcvdvC9BAd/dZL9DgyYSVkbbRabd48wDmGhkqbCkjTH+hV4csL9ZZNrLsvfDkGDOocC49hdB5UNNWVtj/5SbGA5ISGYp1GrfTjSTcBCwk4dzL2E4bA4wUGLACqOdKZ1fuOnPLuxRkouzjXeJc09eNrAq4UdSKRMXnrt4/rHJvAvnbVZ5cfWtsHv4qo2UjYssMsyw4by7KoIA4R1WN4SVHGoFP46n4CNipG+XeCG305Ox11UHGmPu/+1fb8C/7t1+w79ufuVIcLVHw6qlb4wzl64+lXosTucFiWBkiv35m/VMbFNfPHjngUOK28K4yt2oYxRJyWAfOfbAuiJ1xCAZ9vPueJuQdu5CcE/EhVHBrYbKHkmpazLdm0hGss64oOhneQcj/4Y/zlhaab9dYzq63n1/D7tEy0EmFDe8YXTrxxXpz7inaol9+nNXdB+6cSKmVzav9F5hUh7gn5eJr6VKYcUY+wUEsCbigCy8B0u46dXivTYZTnDQdFUIREwPZA3E3au7LnnDpwPlq8DWOhN69AUu+JqGiHqyJNYCa0VgK4L+tEXOpmJC8YUSr++oUfbcV7Ft3K5TkBMt
- x99TG4at
- k5w27Q9HDNskYweED8hb54XSEi76/j3/QsGM/KtOh5ahA4iqZHHjdBLyrI2ewFawrU0VQIJTQOOWYi+BbQ5IJ4fTwvCCcxmC/haDBNca5yJj/OqL0DSYiuva1mxzBZPYdiEGcwKQrg7dR/0pFTVfUI5bwJqJX7nx+89Kgl19jwBVRuNIqqiMnmlau8Xt7Ap4H9ETtiE+XEGY6ohEh/KPCWQcRsaKs45QPLqg5GEHPxsluaoYLox1ULKqKCGuODWaOrVmvW9pSEBEWgQkvVNFfgOGUzLXM50q0AnstVHz9kgh7/8MlrSKDC4w02HpgFNOpWf/Y0FxI5JiOpatlHOIT1Z/xoFXd9oWJISoE4qD7z22yeUC/idIC7BzEdS0vCI3DV1M6Ectu9hJeKyOaZC3AMxsGYBtBUvdmUkhDcIfV6tk9lcf/9tAErZvOGrewms182+VEVcxjTDIgQAtIIbtNaGG/xZWa+y7PT2WQjbEO+3sCNG4qHZEl3ftCm0vnRpy0Ok4iQoXfcksh/Dirpds0aWzuzkAHOJm8HN2D/l6jpvyW+dIbxrAVOHx0aXRFLB6FszgKmunyfyoJ4BNsrhtWpg2uR7ESshOpWUrTtxEg7xX+wpOPxr6TN+H8L2qg4tBqOHsrQsBZGTq6fiKMepPJGpypzDx8HLHfmXb3
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796694294-194895
+X-HE-Meta: U2FsdGVkX1/bmjErdtcxR9T1zfadrMsOwYXUPbuc9Il0R0ivBbwiJ2ezTTYL2R5RGKj+JP7FxcueBoxCdo7dKZXT4kB4Fpq+MoLpSo13XsmbifbNSdw4NymsubSd7X27V2ThXuGeromGflzcAYYRPopT/dpp8pxKCb/wIMebvqGEXB5njLbwyV9OwfGlucY7X0kEs40REh7nYTzRc3fK9QCxSmMjMoF2rBo8k4Crk+eyChrpRbMHMkHNbdHKO178aKsWmTaoSkXCOKIhA5/SuiDlTiga+GIXpYb+HtQc8Uu+dsqBwP17QaHwciPPGKBovoAtP3Uk3e1iR+oitnUcEkBlVQjOt0T1x/daREZQaW+E4koHK1fyAmLwTnitNuVyHofDGZunAgbtxLCQmhXflh1/T9P82TKjstZKa4bCvr7OUx+fe09ZWrbTXl483I5ypUEQ2yTDBGIxtPe9Q8xmLfS8vftBvMbBGcsyN86tnUclYQ5O/uLUXJumDZTaMZSI+98QkV0UylW+AP5oMpVgVN2azJaX1mqXOUfvfZFLsVYAUgZHux15QGGeVmZHWbbDA3P5h2TvxaBoJc3bE+AZtqCc9THvQF9V02UKxh+TwcQrpynAvk0xnhINIpIBO5Kofj9diqxYIBUQQRMO/bmP1W3A260D4SNp0zKdnTYfGHJwXpMU+Y6DgxwRWfBhUrFAqP1gEZvLBM9wUYtE1ajmR5QKAwACaJ5PfqVXcuevL34B3Tl0zUmU46qCHEPRHj5lXKZoaW1JhFfFX2Hfg6hvi25bVmVIPO1waSxLEBwh3w3IXeUoHqw/650Kni9ntBpWMFE4gNmU/Lg+xnw1kuiSD8EnGb9XerQcw9uZP3Z1cE6829pxO1mUI50c4LyFqOe4jED6jznabnVBoFz1s/vLrqlStW4gCPR56kU6Hr75ANojtBZaF6ADzlwgujdrwRagcQgDLsD/OestqtW/xjy
+ pbmWiy01
+ dmUSOHG1v6q71jwV9xO116emmLo6v2RqevKEl+Jt3dpX6LjwgE2hEJ0XWPf1jB+d95yBOOyZiNey+XBNcz3iJoD0tvBmIulR3FtrDGFHquGyJSL2ihBV0svA9ftmt40/1w9X2EPZ7Y3O655DQQh9IwS21IeWFouiOpq2iHqfMtgOvzlJs3Kkt7DYz2vqLFO3V6INJ+q5ZYhydGQvcq4Om8eoD7pzpH16opt6lfs7soipO4KD4hXg9HWnakppe1gpHezQokKH7H07/+VhQKsRKEpQkw/Vz/Wg3QV5DDSwLGx8XmHfwuC0tWhjxx/jH4luQOQTAmxYlXLbzF79RukmmbolEjEIgPOYktnxHqIlfTjU5SNPJswtgswI22q4k66LWUAPzB6nrZrVNP2ocoT4MqfpCpPYUbDvbWxMhtfIr3mxauEiTsrf1tYEIcG21YM48cKdOMsBVuFwBGWvK6oxlbzfJQaRX25Ur7bUwDuDBNbM/t409zahSxdnTJv31x/+l9GO2TxYPUGXxcKsRNvsl1ruIQMb/o0KMGKDoAzsruIC+IWRLBwpTjLKeyzGYLGV7LPQqjs2R6cHu1rh0NcMMe2BxOw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,37 +97,140 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026 16:50:56 +0000 sashiko-bot@kernel.org wrote:
+On Mon, 07 Dec 2026 17:10:42 +0000 sashiko-bot@kernel.org wrote:
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm/damon: commit message misnames
->   DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] mm/damon/paddr: unused memblock.h include and stray
+>   paddr-kunit.h edits
+> - [Low] mm/damon/paddr: damon_pa_phys_addr() duplicates
+>   damon_phys_addr() in core.c
+> - [Low] mm/damon: incomplete Fixes trailer omits commit 1613ac9edf38
 > --
 > 
-> commit 45340bbd7001d5e0eb11da5242161ae5fa7fb988
+> commit 6631e0a70e1804eccdb8b79dcad1822c84cf5559
 > Author: SJ Park <sj@kernel.org>
 > 
-> mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
-> 
-> This commit caps the physical addresses converted in
-> damos_calc_eligible_bytes() to the maximum range representable by an
-> unsigned long PFN, avoiding an infinite loop when phys_addr_t is wider
-> than unsigned long.
-> 
-> > For DAMOS_ELIGIBLE_MEM_BP DAMOS quota goal type,
-> > damos_calc_eligible_bytes() walks folios of each region.
+> > mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
+> >
+> > DAMOS action handling functions for the physical address space, such as
+> > damon_pa_pageout(), walks folios of the given region.  The walk start
+> > and end addresses are calculated entirely in the phys_addr_t.  To
+> > retrieve the folio in the loop, it converts the current walking address
+> > to pfn.  To advance to the next folio, the pfn is again converted to the
+> > physical address.
+> >
+> > In some systems, phys_addr_t and pfn may have different types.  For
+> > example, in 32bit systems having Physical Address Extension, phys_addr_t
+> > is 64 bits while pfns use 32bits (unsigned long).  In such systems,
+> > converting a high physical address to pfn may lose some information. The
+> > physical address that is converted back from the information-loss pfn
+> > could be lower than the original address.
+> >
+> > As a result, the walk loop can continue infinitely.  The user impact is
+> > bad.  From the user's perspective, DAMON stops doing the expected work.
+> > The kdamond fully consumes the assigned CPU.  The kdamond does not
+> > respond to any user request.  Users cannot stop the infinite loop, until
+> > the system is rebooted.  The issue is not likely to happen on real
+> > usages. The real users would not set such extremely high address
+> > regions, and test their setup before deploying to the production.
+> >
+> > Fix the issue by setting an upper limit of the physical addresses.  The
+> > limit is set to the highest address that pfn-based conversion can be
+> > done without the information loss.
+> >
+> > Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
+> > Fixes: ac733f921d4f ("mm/damon/paddr: respect folio end for DAMOS_STAT")
+> > Cc: <stable@vger.kernel.org> # 7.4.x
+> > Signed-off-by: SJ Park <sj@kernel.org>
 > 
 > [Severity: Low]
-> Should this be DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP instead of
-> DAMOS_ELIGIBLE_MEM_BP?  The enum value in include/linux/damon.h is
-> DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP.
+> Commit ac733f921d4f ("mm/damon/paddr: respect folio end for DAMOS_STAT")
+> only changed damon_pa_stat().  The same PFN-based address advancement in
+> damon_pa_pageout(), damon_pa_de_activate(), and damon_pa_migrate() was
+> introduced by commit 1613ac9edf38 ("mm/damon/paddr: respect folio end for
+> DAMOS actions except STAT").  Should this also include:
+> 
+>   Fixes: 1613ac9edf38 ("mm/damon/paddr: respect folio end for DAMOS actions except STAT")
 
-Good catch, I will fix in the next spin.
+I was thinking having earliest one is enough.  But, good point.  I will add the
+second Fixes: to the next version.
+
+> 
+> > diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
+> > index 4104b8eb76f63..26d29b6c82071 100644
+> > --- a/mm/damon/paddr.c
+> > +++ b/mm/damon/paddr.c
+> > @@ -5,6 +5,7 @@
+> >  
+> >  #define pr_fmt(fmt) "damon-pa: " fmt
+> >  
+> > +#include <linux/memblock.h>
+> >  #include <linux/mmu_notifier.h>
+> >  #include <linux/page_idle.h>
+> >  #include <linux/pagemap.h>
+> > @@ -19,7 +20,12 @@
+> >  static phys_addr_t damon_pa_phys_addr(
+> >  		unsigned long addr, unsigned long addr_unit)
+> >  {
+> > -	return (phys_addr_t)addr * addr_unit;
+> > +	phys_addr_t pa;
+> > +
+> > +	pa = (phys_addr_t)addr * addr_unit;
+> > +	if (sizeof(phys_addr_t) != sizeof(unsigned long))
+> > +		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
+> > +	return pa;
+> >  }
+> 
+> [Severity: Low]
+> This isn't a bug, but damon_pa_phys_addr() now duplicates damon_phys_addr()
+> added in mm/damon/core.c by commit "mm/damon/core: use pfns covered physical
+> addresses for eligible_mem_bp".
+> 
+> Both files already include mm/damon/ops-common.h.  Could a single shared
+> helper live there instead of keeping two copies, unless they are kept
+> separate for independent stable backports?
+
+Yes, this is for stable backports.  I will do the dedup as a followup.
+
+> 
+> > diff --git a/mm/damon/tests/paddr-kunit.h b/mm/damon/tests/paddr-kunit.h
+> > index 547e1b3c989fb..4ebb896608546 100644
+> > --- a/mm/damon/tests/paddr-kunit.h
+> > +++ b/mm/damon/tests/paddr-kunit.h
+> > @@ -13,7 +13,7 @@
+> >  static void damon_test_pa_phys_addr(struct kunit *test)
+> >  {
+> >  	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(0x1000, 1), 0x1000);
+> > -	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(0x40000, 0x1000), 0x40000000);
+> > +	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(0x40000, 0x100), 0x4000000);
+> >  }
+> >  
+> >  static void damon_test_pa_core_addr(struct kunit *test)
+> > @@ -33,6 +33,7 @@ static void damon_test_pa_addr_over_4g(struct kunit *test)
+> >  
+> >  	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(addr, addr_unit), pa);
+> >  	KUNIT_EXPECT_EQ(test, damon_pa_core_addr(pa, addr_unit), addr);
+> > +
+> >  #else
+> >  	kunit_skip(test, "phys_addr_t is 32-bit");
+> >  #endif
+> 
+> [Severity: Low]
+> Are the #include <linux/memblock.h> addition in mm/damon/paddr.c and these
+> mm/damon/tests/paddr-kunit.h edits unintended leftovers?
+> 
+> Neither file references any memblock symbol.  In damon_test_pa_phys_addr(),
+> changing 0x40000 * 0x1000 to 0x40000 * 0x100 shrinks the test expectation
+> without explanation, and damon_test_pa_addr_over_4g() only adds a stray
+> blank line without adding a test case for the new upper-bound clamp.
+
+Good catches.  Indeed unintended leftovers.  I will clean those up in the next
+spin.
 
 > 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261207153830.92070-1-sj@kernel.org?part=1
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261207153830.92070-1-sj@kernel.org?part=2
 > 
 > 
 
