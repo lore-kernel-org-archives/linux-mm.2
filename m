@@ -1,103 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C832760A2618
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:25:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3821606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:26:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQhF9S2s
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qaz6vETw
 Received: by kanga.kvack.org (Postfix)
-	id 017D16B05B2; Tue,  8 Dec 2026 14:25:44 -0500 (EST)
+	id 10A3E6B05B5; Tue,  8 Dec 2026 14:25:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F31296B05B5; Tue,  8 Dec 2026 14:25:43 -0500 (EST)
+	id 0DA556B05B9; Tue,  8 Dec 2026 14:25:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DD2186B05B7; Tue,  8 Dec 2026 14:25:43 -0500 (EST)
+	id E473B6B05B8; Tue,  8 Dec 2026 14:25:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id DE5AB6B05B3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:25:42 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6B5321A01C9
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A49196B05B2
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:25:43 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E5EEF801FB
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:42 +0000 (UTC)
-X-FDA: 85521795324.13.3974581
+X-FDA: 85521795324.03.ED0DD29
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 3D71E1C0002
+	by imf02.hostedemail.com (Postfix) with ESMTP id CF04C80017
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:40 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BQhF9S2s;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf20.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qaz6vETw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796757940;
-	b=t/7Hwhu1noNvxz9HtxX/8XFZizoJW7anOUIp3rRvCCUYkf0iwWoFSvBgXPEKLA2LaZHxdE
-	VjeCLPZotDZP+M3vCcrgqKG9DPkj8QBHFlJkfWL57cNyDev0mMaACcZavUkfZOgGsglglD
-	5m9+Yc1nLwGRWM/vhyRX/CasDns57GQ=
+	t=1796757941;
+	b=qJMZ4yuKdgCKdISpy3KrGxvMJQTqANnT7p++Ac5d/5FVSHFHO+HR5FsgQIwLKWJIg31RMa
+	PolGHl3sqjSOUFVmBxfMhtZ00ij7hTJKoI8aLMDG7IjFbYQu8jBiBZUJbSunyot8FauvqO
+	+AosGcvkuRdM7zT3POuD4XwavWNhYCE=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796757940;
+	s=arc-20220608; t=1796757941;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fdui6zRmAJWO3vaidImFq0u+HZYuFU7/rlDgm1kFZ+U=;
-	b=Jo8N9upNRKuPF03V3In67gufQPLHZ2e60n4Kd0Gx/+XcqyZq7vVwG4BI695oeRINq58t5P
-	WPV4HJOnOLosa2s4La6xQ36yqZHES5FR5AqtbKy4gGOOBsk7qTrlUiP/aoxF/7NWawF5Z1
-	/DW0PQtCL8URburpSGd9xkB0QYfnEKQ=
+	bh=7TJMYQpbcGmDl+4G1wywDSRIZLFVtYMwLpVAa9+8OUc=;
+	b=iaUKXdWgzYiPduFdWcEupvjK5ymfnl3qAWafrsBkQvtxOMBh+reJ/oOXc0KqwnlesqQHmy
+	L9DA5DIiCWZ7FH1yz36844L8wDYWQWEVMlpr+axxK7lGWJoB4xCh4bbeQeW2q4R+JAOwEt
+	QVaEwDndsV2jkU7J/mCq4dkM8EMC1/4=
 ARC-Authentication-Results: i=2;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BQhF9S2s;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf20.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qaz6vETw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 78FF941A50;
+	by sea.source.kernel.org (Postfix) with ESMTP id BA58C449E4;
 	Tue,  8 Dec 2026 19:25:39 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796757939;
-	b=Ei6jxdhDmQYzJF2w0C/94mE0mfSmZxBYye2JAzJTwh9Isd8cs8V8cOCcwLBuhLVWgN4q
-	 ZvNPf6vzjPLfzCpXaqkxbhbmJxTIjZNEDGFIfqiEwxDeQZGlp4EMlYsmyh6CMGz18B0lF
-	 QoSIYcKLPQhBRlzefB/5pOeranPQygu4Ct4wUUFLPqD3JDWuaPU7tNjrSwrWdX590TJBC
-	 4steH4dm1lgGqw3alZZwoRLhrNtDiGLV5RTFmIHhgTNx9qbcx3YKPZlTFh9zFlV+MjuYZ
-	 x8C4UCX71qC2rlu6d6hbDyf3mTRW6jyqmTIJS262kLpV0xOdr48FDzwjmU7MtV74fng==
+	b=1aDSnJf04aQuetPOQ76Hb6MUz+/liAHtk3+azngAo6crAa6Lcyrdqt+39cFy4uvM0IvD
+	 Sf5zxKxdZIWjAe1oOi/282Aa9905edg6mag6ABVaOElc+wutUD08OvTPeu/wkU7GQy/Ua
+	 zlnfWmwlLYzOxVzElLdzJaXkh4S/ADJrI2ZA7WFedwJdqW64C5mn6OhMTy0CwKm1pHEEk
+	 sRDqxH1uftOwN/Yuh7mTyd9TDAQFkKjEsEKcHs0+F7nQfy9E12FrIm/ZwmTRJRWtUxrWT
+	 glB5L9z79cNiotg93TDile0X13UwWL1BQ4MHLOs5RT3nAMrsNrPS+N9yZEYvH8tPmhw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796757939;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fdui6zRmAJWO3vaidImFq0u+HZYuFU7/rlDgm1kFZ+U=;
-	b=xF/ZoSWzPa9l6uOLvyTM2F2OlN2ebTXfptbdxRWvC36zXW50nHyefUSLmK86IANFIuUO
-	 Q0ZGV9dIC+4+UYDXjbPvJ0AeuCXMSom3kL242dpEM7ZdvZXqLx9gYcxYZUHqDnndFPh04
-	 FnEaYymABQgPJfKKhPmosOsCbxbRi7ou9zpY4qxLOQtzPMiUY3+MpVfSdYvriZFUrR8f5
-	 jiovv1UZDwholTwvME3bf6jihbISEw7p/MXHM0aVfxsU2W0r4JA/t4fKu+8vWXXucMAml
-	 uQpmzoKSzriRdjvJV/NoV4pF+HH+1uCEdUU1mypyM4C6UDtMyN7S3tYzNPFsqKRqvzQ==
+	bh=7TJMYQpbcGmDl+4G1wywDSRIZLFVtYMwLpVAa9+8OUc=;
+	b=eyqpz+02TGhxafAf74kLAWE3tZWHIrOTMMA7BkeY2xdzXVuQ4ENoIr/l3pguQzeRDx67
+	 hPkxD1fU/fCghxAREZX47sIidIF3arMpQh4PGMc6rCLgFPk6dFBjsybfMB5Rki28bEw37
+	 kmEgkC6OhJ+sL5Bp6rcKJ/MjguXp3tjoqOpfF9ZHJ9fTw/9GI/9QRJ06SwKS5qTJylcqw
+	 oXn2HaWxvlVIsUe7Jlg/Q+7QKhLVSD18QV8CPDlS7FI0fiaoBO7hmtyLcxZvYq8HUqt8h
+	 rS7d4C6cTekGyJczR0y0tYWhq1rhMZ7i59+rc5/4Hzxfa76g2TcbhtKgg9mzTD3mujw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 270AB1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7E7A31F00A06;
 	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796757939;
-	bh=fdui6zRmAJWO3vaidImFq0u+HZYuFU7/rlDgm1kFZ+U=;
+	bh=7TJMYQpbcGmDl+4G1wywDSRIZLFVtYMwLpVAa9+8OUc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BQhF9S2sRoxLitZiaaJHyRxUTH04a+M2vhp3YWZ6uJhvPiLyw9xExAIwQa9kzx1Yf
-	 0iPGcekPOj0H2Y4b8SZcIqI5g6wqLjsQrve9CwXjD3F43J64DXpARDfW/xLFVoDaVF
-	 DgKpF+HBvaA8jkKNSqur1bIKAMydSF21buIPTCOA+FjQrjL1V8N63Kf0mxvVpqRYyE
-	 85KTB2i0oeAVy/a08m7w41MnBaBkmjN1+4nHOGqTxy4oLGtg+sNYuv6XrtdQ9XfPV6
-	 bnp2gC4+WGX8FKHq+a4wquXUp8+Gub1VhBsaHM4WjZ7QrgDwPZKh/uxYYhtY13sQw1
-	 EN2NwSwNI5SEQ==
+	b=Qaz6vETwy9SroCIy2EwmET41SMpC+AonaEFHoycUnqYCPTEPm6BYMotSsC4q69sMN
+	 xPBcu//HukmGgWxTHGfvNeNV1jlFSrczDnHgvLqudJwT63TbDbncSsGwAGZ0JAlPxZ
+	 M4frCYa59qTbHKX/k/Mn49lgwyLnWT0blxwN+3G2Fk4drAXu+wwl44WYvQWOCoNFpk
+	 yRXu2sy5rooWUqBHqaB4NvW4Cub3e8+bOvtPToeGKlWCNv3Rvihf9rMNzoiNOyQEoQ
+	 T+reTG1Is0bFa5vUpk6PMEZxxsBKZsGMPuLoPM7n7D/PXsUI47/ZE3wh9ZRcr7z138
+	 eT6CwnDj658KA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A8270514F9;
-	Tue,  8 Dec 2026 19:25:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0B08251501;
+	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 03:25:18 +0800
-Subject: [PATCH RFC 1/9] mm/memcontrol: introduce objcg map
+Date: Wed, 09 Dec 2026 03:25:20 +0800
+Subject: [PATCH RFC 3/9] lib/xarray: track per-slot objcg owners
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-objcg-map-v1-1-a896dc7ca970@tencent.com>
+Message-Id: <20261209-b4-objcg-map-v1-3-a896dc7ca970@tencent.com>
 References: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 In-Reply-To: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
@@ -117,11 +117,11 @@ Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
  linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
  Michal Hocko <mhocko@suse.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=25069;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=9321;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=CCa3+f5wx1GpJYK9dw9Yv+c6d7W5IApcN11pp/akAA0=;
- b=TvO9Zbf8zUmbwwMiCf9qdYGbK+lIzkF0Jq5gYnn8FtUtgp/AynGdIeCT6viNuqAVXq9jqgRkR
- 2/W8HKpVEalCLIbDWyZbiFQ0aStcV4Efv13dUpdFOLap7a0a9vJ46FN
+ bh=zGX9DGUInmGpJDVrEFdnFXlwaczq7MS+o2exeRibcBs=;
+ b=a8z8buU+oW0HCZNdvj1jyCYdY574CIbD+afa1P4Qb7CZsPxXC/oHZDidbIinA+Em4N0ClwcMf
+ BVS7eOIKkrwBWs8CAfD+5rRdLjsG6sfQFDjZrrkP02H0L37KcfNkLi9
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -129,19 +129,18 @@ X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
 X-Original-From: Kairui Song <kasong@tencent.com>
 Reply-To: kasong@tencent.com
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: hb3n8abca9qzf8ymd7drf8aecugs4n8j
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-24.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 3D71E1C0002
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796757940-437823
-X-HE-Meta: U2FsdGVkX18PrWdUiNNbBf2qG6bNXFCEfb0Zk0GrsIAQWyeZcNK0r9N6K7ypbz0MO04Xa1w2amJsE5dAOAKqako7aLdJhW4OaHKDAKoTDnYX5hOWcUgDr2Qv22PLEM9fk688QNdpafSHyzJFj0T4RIRFQqET+eaaBqrTg4U/Jtnli4ljarIuQ1RRwpzGCSHD5Pbzi+8uJhTOSYFHHxJceb6PbQ3UodE0eoaWZQ9quoosOBAZal+9RWCapeND22DT2A0vyAUkmjIM10PyqLsCDDxNMQbPKHLcE8WzU0U/5mMEmzZRvDjcMXJlNLibwxef3L76UJhK8JL8VBvB/OezNe1vb9frvsLClBv6Pe81k+iA4W68/7RULQXLzmp8tQfHejDRqVHlgucI6bnvj/4raBHWQSZ5RV+O3bAjCVDsnEPSazYjUYN4nxerbjkH4Sle1AUdvX6m1ceP0XT2MlAfrThc8e5NZxpRnUn3cEiaLL3JCLtd/gOpXFijaUBDnDq16M1pywcA4HIhbvnGZvTub7B9FptMS+SmDJk8qIhkL5d62vk/07AeS866wL8FAhuEx6WVLSlU7DIXGpS9kaXv1D+TcHpQ4m0tUjkVraW5QWyb863+2R7oIiik/xbz4UTcyH5IDl+ZaeWeSHPlntwCxGe81VNSJ9IOPVZhpefZsrdMzHb+e7SL0L5us5m6EDM5+B5odvlzigsZX8LSbQH5ii6NuD+XWoSFJK/cCup2Md99s7/Z9cnAZWfMsQN/hY75m1iM5osaky2NMN8E81CIG3kWkj6dBdCsgg7RIzMu4Qybhp4dPz8h/VevHQRxo8FW28Ic5UurIbReyD03IGfrM9JxCXFwpxfYgMtrLL0qCl+CPP5p4Pb+Ud+AcwhpqldwWuJCb7NzVzVblWoASBrV9ob0e+44nZrQoKnLJZw8WnlPyOHe6BYndaxSfw2r1S8IQeuAbRsGlxT8JXuSBfi
- ErzdRAOB
- p/J3by0gx8kLzqukK7J+YnAmWGLiVTscpSdw7NctCPK55ErKvrD333tgjZcw3MLS93UGdtaKJo1/OgYKMmRVql+PGQp8sOOfWnHsHFKlZaNfK1XTlS2CoA3qBDosXST3boi/8gUiGUbas0fjo+CINdakluk3F8xLcYFYPpYr4X3j75WUwGirA34vtj/Fe6wwzmj/fG44lJ3vEJOHUTcmnHodMt5HUqYbCjtrDvUa+PGvWHEmtxuOFULb+nmGTwxwwl5x0HbhJIPvV42pcQTQRKiBcA2/3SCnyu/4InWR3shUaGv8DEx/eqvlkWPaNrviDj2UDYTC/iLlWDB/D+jmzjenvhx1SylWKU63IGQEeqgdD2FBHGX7Yvpn9e9FS99rpPt9kK8VBIafLCL42b61w+mrCosC0hYpbUOxeJK3UQmytDGm7elkaI/buAPQKw+UP2mHXm+fE/M+Fjrz84OYrzZ0Kr/VwQHnjZITgFSaYSFr3rNVOgubXuWCcPkXFG/0SLOwlTkXtHXE5KRimAFYbYQjCNi5QZtRYv8v4ljtoLcwjoG6/y06aY/cSqtMAHPfDa52kmHVroUsWkkBa+bW9lWBw9vEHzPZKSSO6ctF9csc1HQCKVijYdo+sg4f1XQwdYvipN1n8gVNAkNBnERGgyw0BEq13myoz51kzTUXhdIFMfuF4v/c4Lbj8tESk5Rom9bXknHfYuhmkAGeGdd1ImocRhaGW9wHwd491Df4QDRYsb+SHo8TCHDUbwgP/llbtZEBOPX8BwRx60u+V/2S2a+vZfrYFWBQmsWns8vsiIYPUWzcTHrxc3to+dg==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: wm6o5s3b6188tjdom1bgbqxfxu6sitm6
+X-Rspamd-Queue-Id: CF04C80017
+X-HE-Tag: 1796757940-980792
+X-HE-Meta: U2FsdGVkX1+gvCxkVrg0jizjMFh3Umww7zzaUxMOw78nagCxbrYpKDNxG7f4Nh9KFj9nvkoTGg/bueOSChOdI3ifVUKEFi8T06wY7W9cnt8Jt1Qu6VJO0mSbki0jFDAt9hVh8sK1IEf68VdJrDuuJ/y+FW9VsInWMvm5vjEB8UJ/WfNBFsw5G5hBPZeXxu0T/yVKH04h8rwGG60bSvOH7s9KOjzxKpTdZPjwVKzGcNzkZt3YbD83hNO+/TMdew0ANRFa/DrBj9Qdm7YnVSd0yS+FYSGLojJIVTHHqKcZ0prM4gy1nmlYD6fwyrpDxAO+ZnoHuF3v/KAqvZrvfK/9NFTNJh6tgi9hUtfIqWwl8uhs+LeRFRDpzESdnsX78r+Yd/CYUZidaSm+CFsUUJX7HzLFBJZsOvk39mBu3/tKIjtJqHxJeZdc3rhEfc1DBF4q+J5pNpvt8jHsN1z/BPBnFmtOCqFFsezn5ye8HXU/Tw7RpwTuGC/7mgoH3NeTjqkiSxNHQVNYcYcJRBRHHILavL0LSKev7FhpT9OZ9Bo+pKoGCpLlCgXJU1ZvRiQci5pMrGJOGmqBjI7124acm9Bk82Y0hFv212VltaCXb9Gh0qMaMgQs2mgos9xjI+k8N2DKW69TDF+Qe38JZhK+wrqfslcE02hRXi3kPEcnNbrHZOu4RLP4R+GnyUYyFg6Ucz5GcczLyIpxl3NE1HA23Kms8yTCA5CmK3IoFTeBSoschx+LYR8gVX6Z8gXSmPAPFZ1jK4hdUFXnuXQTvK6RhQ2a/AYZ1QAe9wOF0mDZPLNNQ3pOGzAJ3QX6oUvR7od22g51wbnBACwOme4KIS2KfFB+1y6JeLwasqSgcnHz8S458ivj/+4XyuvoiNSsVl0SRHsfSnEYIJ+K+F0lECUmokQdEcQbP9hqrrsTVfd79ys4f2x/TkPT0Z+7nAkTWUtu/DygImz53wFBh/dDjEqkM++
+ nxo68aVW
+ uOQolgWQ1E+3Tt8hGCRAD0LRSzEerVSFR+Bqeb8ax9zjGnIFH5GBLY7MH/jbIKHyAreWoVZ1OTZXzXRg72jI9XDQ2A1qA/JGXpvpCDF5y1eIrzeQYdjzj5bx+qiOYl7ZN5Ir3/qBQ8Rd8H9NxmTKiQniiKqCBcpEhpJ4PKZeBSO+tpW8JaNT8wUPXt3qSM3JtE5hV6cWqQKpjWgvFu0EBdXn4AT2BJs/5mYX795F7M5ujMUhWAD8oatQCz69zNVSjGQIka76M80xHxhu4cpavygzQ11KvaYlCsBysqusiXs1yd5jSBB/WrFITUuSfY0KGDuIUEgdg0aVFEs9seSjEUaA5klCMFLbkS4rCYkWlNW98V1avG0shIXeSiQhoaKTQ4Yp9GAnsJmSiv3Uy2TMRARNJtouNyMAAgdBugLmzbDY9r0/FqYinBsJfedZhkG1eIaj1lHJImI+b/K4coUPcHO+1CDrJk+m3RFnmjAPsb7WVm2CHVDVZrm2ssrZpoha7EewvKSU8EWZOBRClslzFznKTelmE8ctFvJdpDqMXBSnPY8CsscAo+zkWvPZ95OeEja/d/M4E+gIMc9OvAqV5nVXqJ8tiGO+LFCw44dBXl5InNoL+LPJ/7wNvgOIN5TKBHiSKUfz5DYAoxb52JjF1KUq4rRTKrpdMAUPYsHWvj9BmF3IAqYycgh3qYnEy7OwHT7my
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,726 +151,247 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Kairui Song <kasong@tencent.com>
 
-Introduce a compact per-container ownership map (struct objcg_map) for
-fixed-size slot containers (64-slot XArray nodes and 512-slot swap
-clusters) to associate each slot with a pinned struct obj_cgroup without
-packing a private memcg ID into every slot.
+In preparation for dropping memcg and node IDs from page cache shadow
+entries, embed struct objcg_map in struct xa_node (576 to 584 bytes under
+CONFIG_MEMCG), with the following routines:
 
-A container embeds a zero-initialized tagged __rcu pointer forming a
-chain. Each entry is in one of four states:
+- xas_set_objcg() sets or clears the owner across the cursor range
+  (using caller-supplied gfp flags and returning -ENOMEM on allocation
+  failure so callers decide how to handle OOM), and xas_get_objcg() reads
+  the owner under xa_lock or RCU. Root entries without an xa_node
+  currently always stay unowned.
+- xa_node_clear_objcg() clears the node's objcg map (needed to drop an
+  inline default owner once a node no longer holds value entries, e.g.
+  mapping->i_pages via xa_update).
+- xas_store() clears overwritten non-node slots after publishing the new
+  entry, xas_split()/xas_try_split() propagate owners to child nodes and
+  clear replaced parent ranges, xas_shrink() retains a node whose lone
+  slot 0 entry still has a non-empty objcg_map, and xa_node_free()
+  destroys the map on teardown.
 
-- Empty (NULL): no records, zero allocation. Can only appear as an empty
-  map or the tail terminator of a chain.
-- Default node: an inline tagged obj_cgroup pointer covering all unset
-  slots with zero allocation. Can only sit at the tail of a chain, and
-  clearing all overrides collapses the map back to it automatically.
-- Chain node: a bitmap node holding one obj_cgroup reference and a
-  per-slot bitmap (fitting in kmalloc-96 for 512-slot swap clusters) for
-  each owning memcg. Empty nodes are detached and RCU-freed on clear.
-- Array: can only sit alone at the head, replacing the entire chain. When
-  too many memcgs share a container (max(8, nbits / 32) chain nodes),
-  convert the chain into a flat pointer array on a best-effort basis
-  without tapping memory reserves to avoid O(N) lookups and memory bloat,
-  keeping any default owner tagged in arr->next and falling back to a
-  chain node on allocation failure. Auto-freed when its last override is
-  cleared, collapsing back to the default or NULL.
+Tools headers are also adjusted due to build dependencies.
 
-The tail terminator naturally supports two usage modes:
-
-- Sparse mode (NULL tail, no objcg_map_set_default() call): only set
-  slots have an owner, unset slots return NULL, and objcg_map_clear()
-  returns the previous owner once and NULL thereafter (e.g. swap
-  clusters, which need per-slot presence).
-- Default-owner mode (seeded via objcg_map_set_default()): unset slots
-  inherit the default with zero allocation, only differing slots allocate
-  overrides, and objcg_map_clear() returns NULL for default slots (e.g.
-  XArray nodes, which track occupancy externally and call
-  objcg_map_destroy() once empty).
-
-We rely on callers to clear any previous owner before recording a new one,
-so setting or clearing a contiguous slot range stays simple and fast
-without resolving cross-node conflicts. And this convention fits very
-well with all current planned users.
-
-Writers hold the container spinlock, and readers run under the container
-spinlock or RCU. objcg_map_clear() and lockless RCU lookups return an
-unpinned pointer valid only for inspection under RCU.
+No behaviour change yet. Users are converted in the following patches.
 
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- MAINTAINERS                |   2 +
- include/linux/memcontrol.h |  10 +-
- include/linux/objcg_map.h  | 238 +++++++++++++++++++++++++++++
- mm/Makefile                |   2 +-
- mm/objcg_map.c             | 362 +++++++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 611 insertions(+), 3 deletions(-)
+ MAINTAINERS                            |  1 +
+ include/linux/xarray.h                 | 66 ++++++++++++++++++++++++++++++++++
+ lib/xarray.c                           | 31 ++++++++++++++++
+ tools/testing/shared/linux/objcg_map.h |  2 ++
+ tools/testing/shared/shared.mk         |  1 +
+ 5 files changed, 101 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 87fd8c40cad4..9bdd35494ada 100644
+index 9bdd35494ada..2f68046b7a98 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -6874,11 +6874,13 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git
- S:	Maintained
- F:	Documentation/admin-guide/cgroup-v1/memory.rst
- F:	include/linux/memcontrol.h
-+F:	include/linux/objcg_map.h
- F:	include/linux/page_counter.h
- F:	include/trace/events/memcg.h
- F:	mm/memcontrol-v1.c
- F:	mm/memcontrol-v1.h
- F:	mm/memcontrol.c
-+F:	mm/objcg_map.c
- F:	mm/page_counter.c
- F:	samples/cgroup/*
- F:	tools/testing/selftests/cgroup/memcg_protection.m
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 72a2a385b357..506a8b0174f9 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -814,10 +814,16 @@ static inline void obj_cgroup_get(struct obj_cgroup *objcg)
- 	obj_cgroup_get_many(objcg, 1);
- }
+@@ -6887,6 +6887,7 @@ F:	tools/testing/selftests/cgroup/memcg_protection.m
+ F:	tools/testing/selftests/cgroup/test_hugetlb_memcg.c
+ F:	tools/testing/selftests/cgroup/test_kmem.c
+ F:	tools/testing/selftests/cgroup/test_memcontrol.c
++F:	tools/testing/shared/linux/objcg_map.h
  
--static inline void obj_cgroup_put(struct obj_cgroup *objcg)
-+static inline void obj_cgroup_put_many(struct obj_cgroup *objcg,
-+				       unsigned long nr)
- {
- 	if (objcg && !obj_cgroup_is_root(objcg))
--		percpu_ref_put(&objcg->refcnt);
-+		percpu_ref_put_many(&objcg->refcnt, nr);
-+}
-+
-+static inline void obj_cgroup_put(struct obj_cgroup *objcg)
-+{
-+	obj_cgroup_put_many(objcg, 1);
- }
+ COREBOOT CFR FIRMWARE ATTRIBUTES DRIVER
+ M:	Sean Rhodes <sean@starlabs.systems>
+diff --git a/include/linux/xarray.h b/include/linux/xarray.h
+index be850174e802..96800c128afa 100644
+--- a/include/linux/xarray.h
++++ b/include/linux/xarray.h
+@@ -17,6 +17,7 @@
+ #include <linux/kconfig.h>
+ #include <linux/limits.h>
+ #include <linux/lockdep.h>
++#include <linux/objcg_map.h>
+ #include <linux/rcupdate.h>
+ #include <linux/sched/mm.h>
+ #include <linux/spinlock.h>
+@@ -1181,6 +1182,7 @@ struct xa_node {
+ 		unsigned long	tags[XA_MAX_MARKS][XA_MARK_LONGS];
+ 		unsigned long	marks[XA_MAX_MARKS][XA_MARK_LONGS];
+ 	};
++	struct objcg_map	objcg_map;	/* Slot owners */
+ };
  
- static inline bool mem_cgroup_tryget(struct mem_cgroup *memcg)
-diff --git a/include/linux/objcg_map.h b/include/linux/objcg_map.h
-new file mode 100644
-index 000000000000..3612564d7660
---- /dev/null
-+++ b/include/linux/objcg_map.h
-@@ -0,0 +1,238 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _LINUX_OBJCG_MAP_H
-+#define _LINUX_OBJCG_MAP_H
-+
-+#include <linux/gfp_types.h>
-+#include <linux/rcupdate.h>
-+#include <linux/types.h>
-+
-+struct obj_cgroup;
-+
-+/*
-+ * Per-container object cgroup ownership map (struct objcg_map).
-+ *
-+ * Maps each slot [0, nbits) of a fixed-size container (64-slot xa_node or
-+ * 512-slot swap cluster) to a pinned struct obj_cgroup using a single pointer
-+ * embedded in the container. The low two pointer bits distinguish four states:
-+ *
-+ *   1) Empty (map->head == NULL):
-+ *        map->head = NULL
-+ *
-+ *   2) Inline default node (bit 0 set, __OBJCG_MAP_DEFAULT):
-+ *        map->head = (struct obj_cgroup *) | 1    (stored inline, no alloc)
-+ *        No wrapper struct is allocated: the struct obj_cgroup pointer itself
-+ *        is tagged inline inside map->head (or in the tail node->next or
-+ *        arr->next). Unset slots fall back to this objcg. Prepending an
-+ *        override chain node moves this tagged pointer into node->next as the
-+ *        tail of (3), and clearing all overrides collapses the chain back to
-+ *        (2) automatically.
-+ *
-+ *   3) Bitmap chain (low bits 00, struct objcg_map_node):
-+ *        map->head --> [ node: B | bitmap ]
-+ *                           | next
-+ *                           v
-+ *                      [ node: C | bitmap ] --> NULL or inline default (2)
-+ *        Each chain node holds one objcg reference and a bitmap of its slots
-+ *        (fitting in kmalloc-96 for 512-slot swap clusters). An empty chain
-+ *        node is removed and RCU-freed on clear while leaving node->next
-+ *        intact for lockless readers.
-+ *
-+ *   4) Flat pointer array (bit 1 set, __OBJCG_MAP_ARRAY):
-+ *        map->head --> [ array | slots[0..nbits-1] ] --> NULL or default (2)
-+ *        Best-effort O(1) fallback promoted once a chain reaches
-+ *        max(8, nbits / 32) chain nodes (8 for xa_node, 16 for swap),
-+ *        allocated opportunistically without tapping memory reserves and
-+ *        falling back to prepending a chain node on failure. Any default
-+ *        owner stays tagged inline in arr->next (unset slots fall back to it),
-+ *        and clearing the last override RCU-frees the array and collapses back
-+ *        to (2) or NULL automatically.
-+ *
-+ * Two usage modes are supported depending on the tail terminator:
-+ *
-+ *   - Sparse mode (tail is NULL, no objcg_map_set_default() call): only
-+ *     explicitly set slots have an owner. Unset slots read back as NULL, and
-+ *     objcg_map_clear() returns the previous owner once and NULL thereafter.
-+ *     Used when the caller needs per-slot presence (e.g. swap cluster maps).
-+ *   - Default-owner mode (tail is (2), seeded via objcg_map_set_default()):
-+ *     unset slots inherit the default owner with zero allocation, only
-+ *     differing slots allocate override entries, and objcg_map_clear() returns
-+ *     NULL for default slots. Used when the caller tracks slot occupancy
-+ *     externally and calls objcg_map_destroy() once empty (e.g. xa_node).
-+ *
-+ * Embedded maps must be zero-initialized before use. Callers must clear any
-+ * previous owner of a slot before recording a new one. Writers hold the
-+ * container spinlock, and readers run under the container spinlock or
-+ * locklessly under rcu_read_lock().
-+ */
-+#ifdef CONFIG_MEMCG
-+
-+/*
-+ * Tagged node pointers stored in map->head, node->next, and arr->next.
-+ * Low two bits (free on slab-aligned pointers) encode the node kind:
-+ *   00 - NULL (empty/tail) or struct objcg_map_node * (bitmap chain node)
-+ *   01 - inline default node (struct obj_cgroup * | 1, no wrapper struct)
-+ *   10 - struct objcg_map_array * | 2 (flat pointer array, head only)
-+ */
-+#define __OBJCG_MAP_DEFAULT	0x1UL
-+#define __OBJCG_MAP_ARRAY	0x2UL
-+#define __OBJCG_MAP_TAG_MASK	(__OBJCG_MAP_DEFAULT | __OBJCG_MAP_ARRAY)
-+
-+struct objcg_map {
-+	void __rcu *head;
-+};
-+
-+int __objcg_map_set(struct objcg_map *map, unsigned int start,
-+		    unsigned int nr, struct obj_cgroup *objcg,
-+		    unsigned int nbits, gfp_t gfp);
-+struct obj_cgroup *__objcg_map_clear(struct objcg_map *map, unsigned int start,
-+				     unsigned int nr, unsigned int nbits);
-+struct obj_cgroup *__objcg_map_get(void *head, unsigned int bit);
-+void __objcg_map_destroy(struct objcg_map *map, unsigned int nbits);
+ void xa_dump(const struct xarray *);
+@@ -1541,6 +1543,70 @@ static inline bool xas_retry(struct xa_state *xas, const void *entry)
+ 
+ void *xas_load(struct xa_state *);
+ void *xas_store(struct xa_state *, void *entry);
 +
 +/**
-+ * objcg_map_set_default() - Set an inline default owner on an empty map.
-+ * @map: Empty ownership map (container spinlock held).
-+ * @objcg: Default object cgroup (non-NULL, a reference is taken).
-+ *
-+ * Opts @map into default-owner mode: @objcg is tagged inline inside map->head
-+ * with no node allocation, unset slots inherit @objcg, and objcg_map_clear()
-+ * returns NULL for default slots. Callers must track slot occupancy externally
-+ * and release @objcg via objcg_map_destroy() once no tracked slots remain.
-+ */
-+void objcg_map_set_default(struct objcg_map *map, struct obj_cgroup *objcg);
-+
-+static inline bool __objcg_map_node_is_default(const void *node)
-+{
-+	return (unsigned long)node & __OBJCG_MAP_DEFAULT;
-+}
-+
-+/* Also accepts NULL, returning NULL. */
-+static inline struct obj_cgroup *__objcg_map_node_as_default(void *node)
-+{
-+	return (struct obj_cgroup *)((unsigned long)node & ~__OBJCG_MAP_DEFAULT);
-+}
-+
-+static inline void *__objcg_map_node_mk_default(struct obj_cgroup *objcg)
-+{
-+	return (void *)((unsigned long)objcg | __OBJCG_MAP_DEFAULT);
-+}
-+
-+static inline bool objcg_map_empty(const struct objcg_map *map)
-+{
-+	return !rcu_access_pointer(map->head);
-+}
-+
-+/**
-+ * objcg_map_set() - Record an owner across a contiguous slot range.
-+ * @map: Ownership map (container spinlock held).
-+ * @start: First slot index.
-+ * @nr: Number of contiguous slots.
-+ * @objcg: Owning object cgroup to record (non-NULL).
-+ * @nbits: Total slot capacity of the container.
++ * xas_set_objcg() - Set the objcg owning the slot at @xas.
++ * @xas: XArray operation state (positioned at the target slot).
++ * @objcg: Owning object cgroup, or NULL to clear.
 + * @gfp: Allocation flags if a chain node must be allocated.
 + *
-+ * Caller must clear any previous owner of [@start, @start + @nr) first, as
-+ * objcg_map_set() does not resolve conflicting bits across chain nodes.
++ * May store @objcg as an inline node-wide default, which callers tracking
++ * value entries clear via xa_node_clear_objcg() once nr_values hits zero.
++ * A root entry without an xa_node stays unowned.
 + *
-+ * Return: 0 on success, or -ENOMEM on allocation failure (@map unchanged).
++ * Context: Caller must hold the xa_lock.
++ * Return: 0 on success, or -ENOMEM on allocation failure.
 + */
-+static inline int objcg_map_set(struct objcg_map *map, unsigned int start,
-+				unsigned int nr, struct obj_cgroup *objcg,
-+				unsigned int nbits, gfp_t gfp)
++static inline int xas_set_objcg(const struct xa_state *xas,
++				struct obj_cgroup *objcg, gfp_t gfp)
 +{
-+	void *head = rcu_access_pointer(map->head);
++	struct xa_node *node = xas->xa_node;
++	struct objcg_map *map;
++	unsigned int nr;
 +
-+	if (head != __objcg_map_node_mk_default(objcg))
-+		return __objcg_map_set(map, start, nr, objcg, nbits, gfp);
-+	return 0;
-+}
-+
-+/**
-+ * objcg_map_clear() - Clear ownership across a contiguous slot range.
-+ * @map: Ownership map (container spinlock held).
-+ * @start: First slot index.
-+ * @nr: Number of contiguous slots.
-+ * @nbits: Total slot capacity of the container.
-+ *
-+ * All slots in [@start, @start + @nr) must share the same recorded owner
-+ * (or all have no non-default owner recorded).
-+ *
-+ * Return: Previous non-default owner, or NULL. The returned pointer is
-+ * unpinned (the map may have dropped the last reference and queued it for
-+ * RCU freeing), so callers must only inspect it under RCU and must not
-+ * take or drop a reference on it.
-+ */
-+static inline struct obj_cgroup *objcg_map_clear(struct objcg_map *map,
-+						 unsigned int start,
-+						 unsigned int nr,
-+						 unsigned int nbits)
-+{
-+	void *head = rcu_access_pointer(map->head);
-+
-+	if (head && !__objcg_map_node_is_default(head))
-+		return __objcg_map_clear(map, start, nr, nbits);
-+	return NULL;
-+}
-+
-+/**
-+ * objcg_map_destroy() - Tear down a map and release all references.
-+ * @map: Ownership map (container spinlock held or exclusively owned).
-+ * @nbits: Total slot capacity of the container.
-+ */
-+static inline void objcg_map_destroy(struct objcg_map *map, unsigned int nbits)
-+{
-+	if (!objcg_map_empty(map))
-+		__objcg_map_destroy(map, nbits);
-+}
-+
-+/**
-+ * objcg_map_get() - Look up the object cgroup owning a slot.
-+ * @map: Ownership map (container spinlock or rcu_read_lock() held).
-+ * @bit: Slot index.
-+ *
-+ * Return: Owning object cgroup, or NULL if unrecorded. Callers must not
-+ * drop a reference on it, and lockless RCU readers must not take one either
-+ * as a concurrent clear may already have dropped the last reference.
-+ */
-+static inline struct obj_cgroup *objcg_map_get(const struct objcg_map *map, unsigned int bit)
-+{
-+	void *head = rcu_dereference_all(map->head);
-+
-+	if (__objcg_map_node_is_default(head))
-+		return __objcg_map_node_as_default(head);
-+	if (head)
-+		return __objcg_map_get(head, bit);
-+	return NULL;
-+}
-+
-+#else /* !CONFIG_MEMCG */
-+
-+struct objcg_map {};
-+
-+static inline void objcg_map_set_default(struct objcg_map *map, struct obj_cgroup *objcg) {}
-+static inline bool objcg_map_empty(const struct objcg_map *map) { return true; }
-+static inline void objcg_map_destroy(struct objcg_map *map, unsigned int nbits) {}
-+
-+static inline int objcg_map_set(struct objcg_map *map, unsigned int start,
-+				unsigned int nr, struct obj_cgroup *objcg,
-+				unsigned int nbits, gfp_t gfp)
-+{
-+	return 0;
-+}
-+
-+static inline struct obj_cgroup *objcg_map_clear(struct objcg_map *map,
-+						 unsigned int start,
-+						 unsigned int nr,
-+						 unsigned int nbits)
-+{
-+	return NULL;
-+}
-+
-+static inline struct obj_cgroup *objcg_map_get(const struct objcg_map *map, unsigned int bit)
-+{
-+	return NULL;
-+}
-+
-+#endif /* CONFIG_MEMCG */
-+
-+#endif /* _LINUX_OBJCG_MAP_H */
-diff --git a/mm/Makefile b/mm/Makefile
-index f49994e61b03..47426749953c 100644
---- a/mm/Makefile
-+++ b/mm/Makefile
-@@ -104,7 +104,7 @@ obj-$(CONFIG_TRANSPARENT_HUGEPAGE) += huge_memory.o khugepaged.o
- obj-$(CONFIG_PAGE_COUNTER) += page_counter.o
- obj-$(CONFIG_LIVEUPDATE_MEMFD) += memfd_luo.o
- obj-$(CONFIG_MEMCG_V1) += memcontrol-v1.o
--obj-$(CONFIG_MEMCG) += memcontrol.o vmpressure.o
-+obj-$(CONFIG_MEMCG) += memcontrol.o vmpressure.o objcg_map.o
- ifdef CONFIG_BPF_SYSCALL
- obj-$(CONFIG_MEMCG) += bpf_memcontrol.o
- endif
-diff --git a/mm/objcg_map.c b/mm/objcg_map.c
-new file mode 100644
-index 000000000000..dd0eed0509c6
---- /dev/null
-+++ b/mm/objcg_map.c
-@@ -0,0 +1,362 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Object cgroup ownership maps (see include/linux/objcg_map.h).
-+ */
-+#include <linux/bitmap.h>
-+#include <linux/gfp.h>
-+#include <linux/memcontrol.h>
-+#include <linux/mmdebug.h>
-+#include <linux/objcg_map.h>
-+#include <linux/rcupdate.h>
-+#include <linux/slab.h>
-+
-+/* Bitmap chain node (low tag bits 00). */
-+struct objcg_map_node {
-+	struct obj_cgroup *objcg;
-+	void __rcu *next;	/* Next bitmap node, inline default, or NULL */
-+	struct rcu_head rcu;
-+	unsigned long bitmap[];
-+};
-+
-+/* Flat pointer array node (low tag bits 10, head only). */
-+struct objcg_map_array {
-+	void *next;		/* Tail: NULL or inline default node (immutable) */
-+	unsigned int nr_used;
-+	struct rcu_head rcu;
-+	struct obj_cgroup *slots[];
-+};
-+
-+static inline bool __objcg_map_node_is_array(const void *node)
-+{
-+	return (unsigned long)node & __OBJCG_MAP_ARRAY;
-+}
-+
-+static inline struct objcg_map_array *__objcg_map_node_as_array(void *node)
-+{
-+	return (struct objcg_map_array *)((unsigned long)node & ~__OBJCG_MAP_ARRAY);
-+}
-+
-+static inline void *__objcg_map_node_mk_array(struct objcg_map_array *arr)
-+{
-+	return (void *)((unsigned long)arr | __OBJCG_MAP_ARRAY);
-+}
-+
-+/* Check the modified word first, scanning the full bitmap only when it hits 0. */
-+static inline bool objcg_map_node_is_empty(const struct objcg_map_node *node,
-+					   unsigned int hint_bit,
-+					   unsigned int nbits)
-+{
-+	if (node->bitmap[BIT_WORD(hint_bit)])
-+		return false;
-+	if (nbits <= BITS_PER_LONG)
-+		return true;
-+	return bitmap_empty(node->bitmap, nbits);
-+}
-+
-+static inline unsigned int objcg_map_array_threshold(unsigned int nbits)
-+{
-+	return max(8U, nbits / 32);
-+}
-+
-+static void objcg_map_node_free(struct objcg_map_node *node)
-+{
-+	obj_cgroup_put(node->objcg);
-+	kfree_rcu(node, rcu);
-+}
-+
-+/* Detach @node without clearing @node->next so lockless readers can finish. */
-+static void objcg_map_node_remove(struct objcg_map *map,
-+				  struct objcg_map_node *prev,
-+				  struct objcg_map_node *node, void *next)
-+{
-+	if (prev)
-+		rcu_assign_pointer(prev->next, next);
-+	else
-+		rcu_assign_pointer(map->head, next);
-+	objcg_map_node_free(node);
-+}
-+
-+/* May run during unlocked exclusive teardown (e.g. container free). */
-+static void objcg_map_chain_free(void *head)
-+{
-+	void *cur = head;
-+
-+	while (cur && !__objcg_map_node_is_default(cur)) {
-+		struct objcg_map_node *node = cur;
-+
-+		cur = rcu_dereference_raw(node->next);
-+		objcg_map_node_free(node);
-+	}
-+	if (__objcg_map_node_is_default(cur))
-+		obj_cgroup_put(__objcg_map_node_as_default(cur));
-+}
-+
-+static struct objcg_map_array *objcg_map_to_array(struct objcg_map *map,
-+						  unsigned int nbits, gfp_t gfp)
-+{
-+	struct objcg_map_array *arr;
-+	void *old_head, *cur;
-+
-+	gfp = GFP_NOWAIT | __GFP_NORETRY | __GFP_NOMEMALLOC | (gfp & __GFP_ACCOUNT);
-+	arr = kzalloc(struct_size(arr, slots, nbits), gfp);
-+	if (!arr)
-+		return NULL;
-+
-+	old_head = rcu_dereference_all(map->head);
-+	cur = old_head;
-+	while (cur && !__objcg_map_node_is_default(cur)) {
-+		struct objcg_map_node *node = cur;
-+		unsigned int weight = 0;
-+		unsigned long b;
-+
-+		for_each_set_bit(b, node->bitmap, nbits) {
-+			VM_WARN_ON_ONCE(arr->slots[b]);
-+			arr->slots[b] = node->objcg;
-+			weight++;
-+		}
-+		VM_WARN_ON_ONCE(!weight);
-+		if (weight) {
-+			obj_cgroup_get_many(node->objcg, weight);
-+			arr->nr_used += weight;
-+		}
-+		cur = rcu_dereference_all(node->next);
-+	}
-+
-+	if (__objcg_map_node_is_default(cur))
-+		obj_cgroup_get(__objcg_map_node_as_default(cur));
-+	arr->next = cur;
-+
-+	rcu_assign_pointer(map->head, __objcg_map_node_mk_array(arr));
-+	objcg_map_chain_free(old_head);
-+	return arr;
-+}
-+
-+void objcg_map_set_default(struct objcg_map *map, struct obj_cgroup *objcg)
-+{
-+	VM_WARN_ON_ONCE(!objcg_map_empty(map) || !objcg ||
-+			((unsigned long)objcg & __OBJCG_MAP_TAG_MASK));
-+	obj_cgroup_get(objcg);
-+	rcu_assign_pointer(map->head, __objcg_map_node_mk_default(objcg));
-+}
-+
-+/* Verify range is empty on set, or uniformly owned on clear. */
-+static inline void objcg_map_debug_check_range(void *head, unsigned int start,
-+					       unsigned int nr,
-+					       bool allow_owner)
-+{
-+	unsigned int i, end = start + nr;
-+	void *cur = head;
-+	bool seen = false;
-+
-+	if (!IS_ENABLED(CONFIG_DEBUG_VM))
-+		return;
-+
-+	if (__objcg_map_node_is_array(cur)) {
-+		struct objcg_map_array *arr = __objcg_map_node_as_array(cur);
-+		struct obj_cgroup *first = allow_owner ? arr->slots[start] : NULL;
-+
-+		for (i = start; i < end; i++)
-+			VM_WARN_ON_ONCE(arr->slots[i] != first);
-+		return;
-+	}
-+
-+	while (cur && !__objcg_map_node_is_default(cur)) {
-+		struct objcg_map_node *node = cur;
-+
-+		if (find_next_bit(node->bitmap, end, start) < end) {
-+			VM_WARN_ON_ONCE(!allow_owner || seen ||
-+					find_next_zero_bit(node->bitmap, end, start) < end);
-+			seen = true;
-+		}
-+		cur = rcu_dereference_all(node->next);
-+	}
-+}
-+
-+static int objcg_map_prepend_node(struct objcg_map *map, unsigned int start,
-+				  unsigned int nr, struct obj_cgroup *objcg,
-+				  unsigned int nbits, gfp_t gfp)
-+{
-+	struct objcg_map_node *node;
-+
-+	node = kzalloc(struct_size(node, bitmap, BITS_TO_LONGS(nbits)), gfp);
-+	if (!node)
-+		return -ENOMEM;
-+
-+	/* Publish with range set so lockless readers never miss it. */
-+	obj_cgroup_get(objcg);
-+	node->objcg = objcg;
-+	bitmap_set(node->bitmap, start, nr);
-+	RCU_INIT_POINTER(node->next, rcu_access_pointer(map->head));
-+	rcu_assign_pointer(map->head, node);
-+	return 0;
-+}
-+
-+static int objcg_map_set_array(struct objcg_map_array *arr,
-+			       unsigned int start, unsigned int nr,
-+			       struct obj_cgroup *objcg)
-+{
-+	unsigned int i;
-+
-+	if (arr->next == __objcg_map_node_mk_default(objcg))
++	if (!IS_ENABLED(CONFIG_MEMCG) || !xas_is_node(xas))
 +		return 0;
 +
-+	obj_cgroup_get_many(objcg, nr);
-+	for (i = start; i < start + nr; i++)
-+		WRITE_ONCE(arr->slots[i], objcg);
-+	arr->nr_used += nr;
-+	return 0;
-+}
-+
-+int __objcg_map_set(struct objcg_map *map, unsigned int start,
-+		    unsigned int nr, struct obj_cgroup *objcg,
-+		    unsigned int nbits, gfp_t gfp)
-+{
-+	void *cur = rcu_dereference_all(map->head);
-+	unsigned int nr_nodes = 0;
-+
-+	VM_WARN_ON_ONCE(!nr || start >= nbits || nr > nbits - start || !objcg);
-+	objcg_map_debug_check_range(cur, start, nr, false);
-+
-+	if (__objcg_map_node_is_array(cur))
-+		return objcg_map_set_array(__objcg_map_node_as_array(cur), start, nr, objcg);
-+
-+	while (cur && !__objcg_map_node_is_default(cur)) {
-+		struct objcg_map_node *node = cur;
-+
-+		if (node->objcg == objcg) {
-+			bitmap_set(node->bitmap, start, nr);
-+			return 0;
-+		}
-+		nr_nodes++;
-+		cur = rcu_dereference_all(node->next);
-+	}
-+
-+	if (cur == __objcg_map_node_mk_default(objcg))
++	map = &node->objcg_map;
++	nr = xas->xa_sibs + 1;
++	if (objcg && objcg_map_empty(map) && node->nr_values == nr &&
++	    xa_is_value(xa_entry_locked(xas->xa, node, xas->xa_offset))) {
++		objcg_map_set_default(map, objcg);
 +		return 0;
-+
-+	if (nr_nodes >= objcg_map_array_threshold(nbits)) {
-+		struct objcg_map_array *arr = objcg_map_to_array(map, nbits, gfp);
-+
-+		if (arr)
-+			return objcg_map_set_array(arr, start, nr, objcg);
 +	}
-+
-+	return objcg_map_prepend_node(map, start, nr, objcg, nbits, gfp);
-+}
-+
-+static struct obj_cgroup *objcg_map_clear_array(struct objcg_map *map,
-+						struct objcg_map_array *arr,
-+						unsigned int start,
-+						unsigned int nr)
-+{
-+	struct obj_cgroup *objcg = arr->slots[start];
-+	unsigned int i;
-+
++	objcg_map_clear(map, xas->xa_offset, nr, XA_CHUNK_SIZE);
 +	if (!objcg)
-+		return NULL;
-+
-+	for (i = start; i < start + nr; i++)
-+		WRITE_ONCE(arr->slots[i], NULL);
-+	obj_cgroup_put_many(objcg, nr);
-+	VM_WARN_ON_ONCE(arr->nr_used < nr);
-+	arr->nr_used -= nr;
-+	if (!arr->nr_used) {
-+		rcu_assign_pointer(map->head, arr->next);
-+		kfree_rcu(arr, rcu);
-+	}
-+	return objcg;
++		return 0;
++	return objcg_map_set(map, xas->xa_offset, nr, objcg, XA_CHUNK_SIZE, gfp);
 +}
 +
-+struct obj_cgroup *__objcg_map_clear(struct objcg_map *map, unsigned int start,
-+				     unsigned int nr, unsigned int nbits)
++/**
++ * xa_node_clear_objcg() - Destroy the objcg map on an xa_node.
++ * @node: XArray node.
++ *
++ * Context: Caller must hold the xa_lock.
++ */
++static inline void xa_node_clear_objcg(struct xa_node *node)
 +{
-+	void *cur = rcu_dereference_all(map->head);
-+	struct objcg_map_node *prev = NULL;
++	objcg_map_destroy(&node->objcg_map, XA_CHUNK_SIZE);
++}
 +
-+	VM_WARN_ON_ONCE(!nr || start >= nbits || nr > nbits - start);
-+	objcg_map_debug_check_range(cur, start, nr, true);
-+
-+	if (__objcg_map_node_is_array(cur))
-+		return objcg_map_clear_array(map, __objcg_map_node_as_array(cur), start, nr);
-+
-+	while (cur && !__objcg_map_node_is_default(cur)) {
-+		struct objcg_map_node *node = cur;
-+		void *next = rcu_dereference_all(node->next);
-+
-+		if (test_bit(start, node->bitmap)) {
-+			struct obj_cgroup *objcg = node->objcg;
-+
-+			bitmap_clear(node->bitmap, start, nr);
-+			if (unlikely(objcg_map_node_is_empty(node, start, nbits)))
-+				objcg_map_node_remove(map, prev, node, next);
-+			return objcg;
-+		}
-+		prev = node;
-+		cur = next;
-+	}
-+
++/**
++ * xas_get_objcg() - Get the cgroup owning the slot at the current cursor.
++ * @xas: XArray operation state.
++ *
++ * Context: Any context. The caller must hold xa_lock or rcu_read_lock(),
++ * and the returned pointer is valid only while that lock is held.
++ * Return: The owning object cgroup, or NULL if none is recorded. If a
++ * default owner is set on the node, unset slots return that default.
++ */
++static inline struct obj_cgroup *xas_get_objcg(const struct xa_state *xas)
++{
++	if (IS_ENABLED(CONFIG_MEMCG) && xas_is_node(xas))
++		return objcg_map_get(&xas->xa_node->objcg_map, xas->xa_offset);
 +	return NULL;
 +}
 +
-+void __objcg_map_destroy(struct objcg_map *map, unsigned int nbits)
+ void *xas_find(struct xa_state *, unsigned long max);
+ void *xas_find_conflict(struct xa_state *);
+ 
+diff --git a/lib/xarray.c b/lib/xarray.c
+index 8c09f6c6cd8f..58a1a4d32b89 100644
+--- a/lib/xarray.c
++++ b/lib/xarray.c
+@@ -253,9 +253,20 @@ EXPORT_SYMBOL_GPL(xas_load);
+ 
+ #define XA_RCU_FREE	((struct xarray *)1)
+ 
++/* Populate a split child node's objcg_map with the parent slot's owner. */
++static inline void node_copy_objcg(struct xa_node *node, unsigned int offset,
++				   struct xa_node *child)
 +{
-+	/* Exclusive teardown needs no lock or RCU read lock. */
-+	void *head = rcu_dereference_raw(map->head);
++	struct obj_cgroup *objcg = objcg_map_get(&node->objcg_map, offset);
 +
-+	RCU_INIT_POINTER(map->head, NULL);
-+
-+	if (__objcg_map_node_is_array(head)) {
-+		struct objcg_map_array *arr = __objcg_map_node_as_array(head);
-+		struct obj_cgroup *batch = NULL;
-+		unsigned int i, nr = 0, used = 0;
-+
-+		for (i = 0; i < nbits; i++) {
-+			struct obj_cgroup *objcg = arr->slots[i];
-+
-+			if (objcg)
-+				used++;
-+			if (objcg == batch) {
-+				nr++;
-+				continue;
-+			}
-+			if (batch)
-+				obj_cgroup_put_many(batch, nr);
-+			batch = objcg;
-+			nr = 1;
-+		}
-+		if (batch)
-+			obj_cgroup_put_many(batch, nr);
-+		VM_WARN_ON_ONCE(used != arr->nr_used);
-+		obj_cgroup_put(__objcg_map_node_as_default(arr->next));
-+		kfree_rcu(arr, rcu);
-+		return;
-+	}
-+
-+	objcg_map_chain_free(head);
++	if (objcg)
++		objcg_map_set_default(&child->objcg_map, objcg);
 +}
 +
-+/* Caller already ensured @head is non-NULL and not an inline default node. */
-+struct obj_cgroup *__objcg_map_get(void *head, unsigned int bit)
-+{
-+	void *cur = head;
-+
-+	VM_WARN_ON_ONCE(!cur || __objcg_map_node_is_default(cur));
-+
-+	if (__objcg_map_node_is_array(cur)) {
-+		struct objcg_map_array *arr = __objcg_map_node_as_array(cur);
-+
-+		return READ_ONCE(arr->slots[bit]) ?: __objcg_map_node_as_default(arr->next);
-+	}
-+
-+	do {
-+		struct objcg_map_node *node = cur;
-+
-+		if (test_bit(bit, node->bitmap))
-+			return node->objcg;
-+		cur = rcu_dereference_all(node->next);
-+		if (__objcg_map_node_is_default(cur))
-+			return __objcg_map_node_as_default(cur);
-+	} while (cur);
-+
-+	return NULL;
-+}
+ static void xa_node_free(struct xa_node *node)
+ {
+ 	XA_NODE_BUG_ON(node, !list_empty(&node->private_list));
++	objcg_map_destroy(&node->objcg_map, XA_CHUNK_SIZE);
+ 	node->array = XA_RCU_FREE;
+ 	call_rcu(&node->rcu_head, radix_tree_node_rcu_free);
+ }
+@@ -460,6 +471,9 @@ static void xas_shrink(struct xa_state *xas)
+ 			break;
+ 		if (!xa_is_node(entry) && node->shift)
+ 			break;
++		/* Keep the node so slot 0 does not lose its owner. */
++		if (!xa_is_node(entry) && !objcg_map_empty(&node->objcg_map))
++			break;
+ 		if (xa_zero_busy(xa))
+ 			entry = xa_zero_to_null(entry);
+ 		xas->xa_node = XAS_BOUNDS;
+@@ -835,6 +849,9 @@ void *xas_store(struct xa_state *xas, void *entry)
+ 			xas_free_nodes(xas, xa_to_node(next));
+ 		if (!node)
+ 			break;
++		/* Clear ownership of replaced entry and its siblings. */
++		if (first && !xa_is_node(first))
++			objcg_map_clear(&node->objcg_map, offset, 1, XA_CHUNK_SIZE);
+ 		count += !next - !entry;
+ 		values += !xa_is_value(first) - !value;
+ 		if (entry) {
+@@ -1120,6 +1137,9 @@ void xas_split(struct xa_state *xas, void *entry, unsigned int order)
+ 			RCU_INIT_POINTER(child->parent, node);
+ 			node_set_marks(node, offset, child, xas->xa_sibs,
+ 					marks);
++			/* Inherit parent owner before publishing child. */
++			if (curr && entry)
++				node_copy_objcg(node, offset, child);
+ 			rcu_assign_pointer(node->slots[offset],
+ 					xa_mk_node(child));
+ 			if (xa_is_value(curr))
+@@ -1139,6 +1159,10 @@ void xas_split(struct xa_state *xas, void *entry, unsigned int order)
+ 	} while (offset-- > xas->xa_offset);
+ 
+ 	node->nr_values += values;
++	/* Drop parent owners moved to child nodes or cleared to NULL. */
++	if (curr && (xas->xa_shift < node->shift || !entry))
++		objcg_map_clear(&node->objcg_map, xas->xa_offset, sibs + 1,
++				XA_CHUNK_SIZE);
+ 	xas_update(xas, node);
+ }
+ EXPORT_SYMBOL_GPL(xas_split);
+@@ -1240,6 +1264,9 @@ void xas_try_split(struct xa_state *xas, void *entry, unsigned int order)
+ 		RCU_INIT_POINTER(child->parent, node);
+ 		node_set_marks(node, offset, child, xas->xa_sibs,
+ 				marks);
++		/* Inherit parent owner before publishing child. */
++		if (curr && entry)
++			node_copy_objcg(node, offset, child);
+ 		rcu_assign_pointer(node->slots[offset],
+ 				xa_mk_node(child));
+ 		if (xa_is_value(curr))
+@@ -1261,6 +1288,10 @@ void xas_try_split(struct xa_state *xas, void *entry, unsigned int order)
+ 	}
+ 
+ 	node->nr_values += values;
++	/* Drop parent owners moved to child nodes or cleared to NULL. */
++	if (curr && (xas->xa_shift < node->shift || !entry))
++		objcg_map_clear(&node->objcg_map, xas->xa_offset, sibs + 1,
++				XA_CHUNK_SIZE);
+ 	xas_update(xas, node);
+ }
+ EXPORT_SYMBOL_GPL(xas_try_split);
+diff --git a/tools/testing/shared/linux/objcg_map.h b/tools/testing/shared/linux/objcg_map.h
+new file mode 100644
+index 000000000000..9c3c9c8d7451
+--- /dev/null
++++ b/tools/testing/shared/linux/objcg_map.h
+@@ -0,0 +1,2 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#include "../../../../include/linux/objcg_map.h"
+diff --git a/tools/testing/shared/shared.mk b/tools/testing/shared/shared.mk
+index 5bcdf26c8a9d..9f76d9bbc217 100644
+--- a/tools/testing/shared/shared.mk
++++ b/tools/testing/shared/shared.mk
+@@ -15,6 +15,7 @@ SHARED_DEPS = Makefile ../shared/shared.mk ../shared/*.h generated/map-shift.h \
+ 	../../include/linux/*.h \
+ 	../../include/asm/*.h \
+ 	../../arch/$(SRCARCH)/include/asm/*.h \
++	../../../include/linux/objcg_map.h \
+ 	../../../include/linux/xarray.h \
+ 	../../../include/linux/maple_tree.h \
+ 	../../../include/linux/radix-tree.h \
 
 -- 
 2.56.1
