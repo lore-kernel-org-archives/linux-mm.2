@@ -1,152 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CAE00606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 16:51:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D0B9606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 16:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bb6yRfWm
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QxFhptNf
 Received: by kanga.kvack.org (Postfix)
-	id CE5F86B05B1; Tue,  8 Dec 2026 11:51:11 -0500 (EST)
+	id A7E7D6B05B3; Tue,  8 Dec 2026 11:55:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C6E7A6B05B2; Tue,  8 Dec 2026 11:51:11 -0500 (EST)
+	id A2EBF6B05B4; Tue,  8 Dec 2026 11:55:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B12756B05B3; Tue,  8 Dec 2026 11:51:11 -0500 (EST)
+	id 91D756B05B5; Tue,  8 Dec 2026 11:55:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7E5216B05B1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:51:11 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1484440151
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:51:11 +0000 (UTC)
-X-FDA: 85521405942.11.E0A315E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 4BDEC180010
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:51:09 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bb6yRfWm;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 960956B05B3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:55:26 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 10583A6DD1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:55:26 +0000 (UTC)
+X-FDA: 85521416652.25.FD18E09
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 98113100017
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:55:23 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=QxFhptNf;
+	dmarc=pass (policy=none) header.from=ibm.com;
+	spf=pass (imf14.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796748669;
-	b=MYkFWUkN20tKIrBqqSZUAtIZ2MFwfZwDUOveuTFhQU8S08uL4oMjA+9JbTxP5BVeR6x+Ej
-	EPuP1crwaaOnMRpQdA/R8pV6jGGg5diePwl9tXkvAjM3sWcpnWKZHOre/vX/sdDnFcQiw/
-	dkQ9DJjrfwvGC3Z47zT1M+0uRRsnyss=
+	t=1796748923;
+	b=x5uoBikdtgalrv/VVCB089lgWNnqiA3kQ0wXo2tq/5DE1hZQrreNTP19mlojk5SObOZR43
+	weMNrxw+dRcnU+34afGjn3ZxXVikbyQZ1CG3OyWUlTzdFT7Qn5SZLGllwlAAT6IzPouu0I
+	OELqD55L4GF4hUOqy7tMQyHBB0GFzoU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796748669;
+	s=arc-20220608; t=1796748923;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rs1Yf3/fm1GBKaG6y68TV/iE/pa56UAHfXwvX8gE5IE=;
-	b=PMAm+35bEw4F1tf59BEPvezG57VyhVG9uKh+xIInDpgqS6TRWiWVbauLi59Z4Q7yN6W2db
-	rec05ywlClG/ZHPdds6zza9Ft2+KGwP5YXMGXf+mQpopQXXZ/zVW7/sd2GQXUXEX2tSNby
-	hKCHhTNAAadbsen/cmP1RGlfoSAsQgM=
+	bh=vW86pZyTJfjOZuFfXyjlsrMoQ/i82C1mmB5LRKGk5nY=;
+	b=vLR1wI/XFrULcPH/TYRGe1FNEt1vfF8IUvwbkGUIdzspco6J17dvo7nPHgj+PWpIYMZvxR
+	MdyApQwBHqR4bzpPWL+2OWwTp9+fALhOKeWoji1ACdNoDc+0q4OCGa9wmSwkjS//JTfVzN
+	RPMmR5PkqEmR1BEqPKNYW1OrolMn86k=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bb6yRfWm;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B4187626D2;
-	Tue,  8 Dec 2026 16:51:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 490F71F0092B;
-	Tue,  8 Dec 2026 16:51:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748668;
-	bh=rs1Yf3/fm1GBKaG6y68TV/iE/pa56UAHfXwvX8gE5IE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bb6yRfWmMoPL2vUMGYSrf7K9yMbU0ygkMrxOG9S914bq60J1cJWfq+OmfwbC3TvCN
-	 latpS8gJ2vRRyFgOnBmNrk5cbmtK8HyKrlu4/sAO66iagfqk0R+PMEazUYn7+OSkmC
-	 QocVe2PXRx9wTpq4h1mbnuUt0a4REawCIZ+98yM4pqmY1Xc5K6eFSoEOTOmgIQlbSC
-	 nG+EZNs1Lo2KP621Q4wXkCX2V5EiCzOJaXetxiXe4eDJMo9NJ77cZn4AmJ/9qoLDuD
-	 svgivC2AaKA4UL0ICrqCZDrDQJNr1K4RmgCP1qyY0LaOW/8bWfXtTbplOjb0mkBj8C
-	 NuJ8jkGHjKA5Q==
-Message-ID: <f8c7c99d-6454-43b5-bc58-95863bf9168d@kernel.org>
-Date: Tue, 8 Dec 2026 17:50:56 +0100
+	imf14.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=QxFhptNf;
+	dmarc=pass (policy=none) header.from=ibm.com;
+	spf=pass (imf14.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8F0Fel1154866;
+	Tue, 8 Dec 2026 16:55:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=vW86pZyTJfjOZuFfXyjlsrMoQ/i82C
+	1mmB5LRKGk5nY=; b=QxFhptNf5dR1qdTGOTzsLRFITTH32KxsKY/NPnhXFbHC1G
+	beRYo57O9Jic1j2zB8KEmXekYNdwxwM8v/GGJKp1VUpoged/J81mFaCN7VluopyY
+	DdSIoIqqx2cnABn5qJL8yIFrzmx1iB81WPnkMcaI4ZyylU6mLJ1v7+tKuaAfPzSH
+	4dyfE3FSDFMaaB/+6ntzdckebmqs+xzbm465U/9ezXgzRCh3Zc4vWjixWTEdfUie
+	WCLu5E63HXLcJrD3oLGxbGwv9ieBY9cfHLeShPM2LqkMFWKuFmxwKnG6qDaOKORR
+	T6BmONBVewpf4y1WmbGVmBFdgek6dbuRH31RVojw==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78ubd28-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 16:55:18 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnNEr113443;
+	Tue, 8 Dec 2026 16:55:18 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6h3ub-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 16:55:18 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8GtHPi32309914
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 16:55:17 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EEF1C58062;
+	Tue,  8 Dec 2026 16:55:16 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AE9055805A;
+	Tue,  8 Dec 2026 16:55:14 +0000 (GMT)
+Received: from osiris (unknown [9.111.59.197])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  8 Dec 2026 16:55:14 +0000 (GMT)
+Date: Tue, 8 Dec 2026 17:55:12 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+        Muhammad Usama Anjum <usama.anjum@arm.com>, linux-s390@vger.kernel.org,
+        linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+        kasan-dev@googlegroups.com
+Subject: Re: [PATCH v8 13/15] s390/mm: Batch PTE updates in lazy MMU mode
+Message-ID: <20261208165512.150579Ae5-hca@linux.ibm.com>
+References: <cover.1791365932.git.agordeev@linux.ibm.com>
+ <277e24d315e55592c367ac0c347d44cac5e429f4.1791365932.git.agordeev@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
- objcg
-To: Zi Yan <ziy@nvidia.com>, daejun7.park@samsung.com,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Wilcox <willy@infradead.org>, Kiryl Shutsemau <kas@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- Harry Yoo <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Suren Baghdasaryan <surenb@google.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
- <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 4BDEC180010
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <277e24d315e55592c367ac0c347d44cac5e429f4.1791365932.git.agordeev@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1OCBTYWx0ZWRfX5bIobbiuM/tc
+ DRjqr/8CpoOEN5GGsTxIpte3618ptsOBLu13pmFetU+AsgPQK7QgG+LsD+1pwXPKyc1PZ3xcdnQ
+ tse729ODd2dyJOlJmZZUUnFHgr4TRWt76twL2rF8AbvFg608lJcm6ahMMrg1PLVriEmM8VgwGOy
+ FJ5v5LRzFQkMar7JKNkstyr3HnYVyaiVXlloAA4rRSdsxpNmqu7/OZpMsJE2N6sdoptFJiAWE63
+ vrifv4iYefgGK2MysLO4O6gsNMJqcXVPueFY2AxmGo53bdmdRkZwDvPdJAmcGgEyBI1eMuVUlvV
+ 21aYcfTwqDsmR11f8216Y1QsqxosRzqTJZn9sMH3rc1J6Udmfvzw7Ky4jI7GYb6VXGjiyqY45I0
+ vUYaDBIb2/20ix2hwJ8V8mWrEYmyTm+5JJe4DceY9STU3tV0ERczFML51h6/yphXwWHtVoYTwZF
+ 9PgGtVqBzXix4QFBQFA==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b183677 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=1fE-6PpTYtrCv-zK7hUA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: e890XoyfA3M60lJUewDidGWdp8u3EDjV
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1OCBTYWx0ZWRfX5OHPxoy5mkqC
+ xA7tfJdFYtKrELM4RWfqsiQY/KRBL/GgmZ1q9amRqLu4optP3Qfvcg95exxX4tRuUitGQuZZLmJ
+ cyzhqto9SixSZK0BxvykybFXPlrRMGo=
+X-Proofpoint-ORIG-GUID: NrYC87xiuIeGUDmyvIkdu8b6hiuACifm
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080058
+X-Rspamd-Queue-Id: 98113100017
+X-Stat-Signature: w8onpcndkq4qepuoq3cnnjaon7k6m359
 X-Rspam-User:
-X-Stat-Signature: wf5fggrttgmts7r89xyb6bmh8xueq7ow
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796748669-208659
-X-HE-Meta: U2FsdGVkX18DYNyXT/j0VPmkbrbWVE0e/wfJ9k9CvBH1m/crIeJaMcmp1LQwWEAO5/KdAeBsI0uUyseUqqZ4GovYAJz8d8LYT9ATbZivEjyEdfffL2GnChd8qLWhn2VXz3E27b4CqJimw4bC5uC5TkT0lTk09oHXzRN9aKtLJtrjY7uuztdeKOQyAUETM/TrAp4lEzCagIIThWye8UNFTbpZFeJsoEJcmDDqmieYFrB/us8UbwOY/JV4jgOHIvgE4+tO9M5mS7kk2RSM+OM4bEQpm5wCUY4GnO27CzqGx7faISAwPbPLh+5PGmEQBQE4oLaapaBGVfkEEJg88psqKI7+f2+gsoLfFZuFrLzuc2SqmPq/b+KEmGDVtxkV3MVYGmFSLtd3bAGCr8wHuhENYPRWmXeGVOHS9zYIfNu35cqiphiHhfOqQ7GO22qmdTPfdJ0EDFwDEKAaZIfCQ9KmOi+m5iotdgoF6gIeudWJ+17MyJKYXUc8fE+X1hSlrGqtnavcMAV/mEOUOXHuy/2Jo0JG4tOgaB75D0EL+Jq05XiZ81yjUK2wKsvbID6xvPeUTMqNJ8YnP/4UIZGtRkfndY/sE4w6FMHg2qb5S8q3tX6twSpvXjobNnmFJ/BKe5wNc6T5i9+WvFGJwtI8a0uHwWf/kKM9tRxh0Kp7aUanCeA0+HNExPHEPrI4JnXtYrRS64Q/xA5iX1kShYTjm2QiQfk0EVE5lsc3H0EVobnzPSh/Mzki4hJc3hoKiouLoki9gYpWOEroMqopuEtV+3JkKQlkEdKJ4arCYHfO4aAwoB1IQ23HvCJUTCjwI+mSwi47KTJAnP4YqbW6Jt8JYYfVrl+Z5HIn0JBsU9YuaPPiGmyvG9qFifapFlf/KvNM3BjZjMLPk1bDSp++uwWemGGm7G9/FNNUUGz5vOFeMCNboORfkL6J7Ftiq1HSGBZllg3eq54BL7VGw17fCQw1QYx
- 77CS85nc
- qX+dvqBvQIiR/v4DuATtwH583fTzNkNrck2YQBPD+3lOimdsK6XfzjymMkhb+O3cyEVDLPrPW1Xs90oEDUyabXXMrC1FhvXiAhuppaCc/VGFiyGeWlQEG+LA7anmrr9LcPhjDyTb87hnMDtpT5xvwHE/zTcAATOjZ32ZAo9tUA5oupW0D+whi7pxpgRI1RfnyEGPs/ZuMfXNmtyNmqWPI4e26KvbjP/3qlrD5Wa+Gv0pXxwNhqcTTMoX2mtMBUY0MLKKgI93Qu+2XWCjwIO4dMcOIQwPaU1fmM0BPiPbwpl0yLOuyq9zI2KaIZ4NaLfdWHadRsy7nxV+i4CAh078+Oes/yVSrXxcvnWvJ1iHAriEiqA1cehgjgFMzNq3My8v3fNwS4gM3VA3+E8eHl4QUWLPyKrJVFXJH6T0JcszCYW1oihwub86QcZXTp7bR09A7dJ9CBJSaOOzg5FzdECstiEnrwypQsCbTsNmOGJrJlevT+nFp5mv4GDIo4qq5lRm/sFcvgnA3O3IpgO0WwiMVe/lfrcEkPltJXD0v0+OyAwT8NCHiJVZSIPSkQNqmuI4y0PrbuzO2c/PRJOkFw6qbaWUFH7M4WUsUtBHyZFws2G7yDcE=
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796748923-800580
+X-HE-Meta: U2FsdGVkX19t32vbKm1CjCFQ/a7TipO6h0JKcvT/SgF3Xe98/guY3ZK/LZQGJ8hySP0aoMJ0AMLjaut1x4t+maODsc4YgO7w0uFfWlu99KgIQbyTECfqQJd8jZE/25Dg0WDF2TmIIUWmBZ0OuL+2f13vM/v5v9B+Y+hmhEckLTbQNrw7SyjKH+zRX3ReZd23Ai8bjFeNfG55dm7Es0N1n+ILcznND6de6wyW75pV1a0XgUP6ynU/YNghrUMK6f/d3RZRIlC4A3zurNsej0yNUOjl3naaT8diyJF2YgnHv9VLe9d3Hz2PP3poAzFdl7E/TxpaGSyqcarYJWQKhJ3ytGZOynY2j4jtAx+SXxnzhLB1rSLVWXXLGf1StyvJSWoWVRLfLA+ElU5n2/GLcKqhJM+60PCzjuBvRprnt0Up6VZOs1t1XED9KdkpVGh7cn7e4GMyJWvr6kJdtHUvpNSW4RdVGpdJAFk3Qz7+xn/a1AKWnfQHuPboxdBwDMaMS4TlYc05nMGot5I8pzSQhdsm2p8Yx9vCMyN3rs8QFPYjByoGO+IWk7b2zrAoahppg5mPp7FX2QVYV43zRw9iXvXo/BHUHg3dI6NW9LajSvioYqCceT24/UP4usdmcq9VbDIRcy2okRzoyZ0yR8EkZLa+Lrj8tAID392fPKfXIXTNId7k5vTMycg1lqjrBxPV99NHPBe+7MxCu3mRb5A36FYkACjt2a6JMJTB+kFnOnQLcdp4U6qEY55NpYFadHajhp6QwlDSebJNcBGs2zcZDBG+QJdGweXFuAqAo7cSQOzLMcxBA9tJTPnFauLkBKvvvhATiUnXUZwzn/vHIzzjDbIK38AGvI6eqjaEbEy0n18uH7ete0czpEDDgxjbEt7dwGiF1g2pIMPvCKCVN3cJcXgmfCwGnVNz4taVFLVg4sKAddwEC0gGp/qx/RWwkrCqgJ9FN7ylnZ6cLckdV+atTVK
+ D42GFb4P
+ iOgAfLX3rQI4FEOl/0tg+o3n8gGfVl7Ux20SDfQWjCiEY0RWK6nIrkpSCu50LQpK0jbKLioUarFbH+IkyDc0bpn0FaK1dBYrRfQX+G6I0fOGxNDS6RjjwR4RX5+6toY0F/hwLR/bbJ2ZbK/1r5Suy76XrbMtbk0r7O/OP6rlKkGlBVKu/n2T06EULsY/CsF19GfV8PG88DgfTfoTCnVyWG7uOv54ez8ZkAGrQv1aDRR1kXAZ0S8CpIrcKidj3yq87twFHckNanPA1gtHFd0ZZ/AuRzUsWJBWGRNIGFcj6h3U5AyN0UYbI40yfCXecE6ArUrS0Z9BYIl0/vdyeD8vKF7IvCyWX9lCZDRopBC4GHL2P/U1x5EfnpBT0rSBwH76bgWCfL4MgPwbH2vXBAFk6i1RhRybEy5ti34Zi01L5+R6tiGeiNnV5tcnCQKPT0yIIBGrkARApEvFNK/uCbkMmYx98ZVMy3AVM+ScW7wRBxa4E4y028g0qJeArIcRqGbKD+gPVWk+oRUNDYmBQaEywG5WYwYCkbGAKpqh/hEXqyEuu7y1D6PD14aRMfP8J5060wVuG4aoDXtIZeDgmeDeQw/4GJHxg9PrP/oTSh29NsLylRzeo0k153DlSEZCy+2mTUYyP
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,34 +149,120 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 04:53, Zi Yan wrote:
-> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
->> From: Daejun Park <daejun7.park@samsung.com>
->>
->> page_cgroup_ino() can see a free page as a folio and then load its
->> memcg_data after prep_compound_page() made it a first tail page. There
->> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
->> objcg pointer. Reading /proc/kpagecgroup as root then oopses.
->> print_page_owner_memcg() can oops the same way.
->>
->> A PageTail() recheck after the load misses a folio that is freed
->> again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
->> instead, so the reader gets no memcg. Make _nr_pages an unsigned long
->> to keep the bit in bit 0 of memcg_data on 64-bit big endian.
->> page_owner tests the same bit to print "Slab cache page", so also
->> check PageSlab() there.
-> 
-> Alternatively, can we limit the changes at reader side? 
+On Wed, Oct 07, 2026 at 01:41:56PM +0200, Alexander Gordeev wrote:
+> Make use of the IPTE instruction's "Additional Entries" field to
+> invalidate multiple PTEs in one go while in lazy MMU mode. This
+> is the mode in which many memory-management system calls (like
+> mremap(), mprotect(), etc.) update memory attributes.
+...
+> Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+> ---
+>  arch/s390/Kconfig               |   1 +
+>  arch/s390/include/asm/lowcore.h |   3 +-
+>  arch/s390/include/asm/pgtable.h | 163 ++++++++++--
+>  arch/s390/mm/Makefile           |   2 +-
+>  arch/s390/mm/lazy_mmu.c         | 430 ++++++++++++++++++++++++++++++++
+>  arch/s390/mm/pgtable.c          |   8 +-
+>  6 files changed, 583 insertions(+), 24 deletions(-)
+>  create mode 100644 arch/s390/mm/lazy_mmu.c
 
-Yes please. I replied to v2 (that had its name changed and still does something
-similar).
+...
 
-https://lore.kernel.org/r/adc09181-d09c-4235-ad35-0d65780f4a7e@kernel.org
+> +static void __ipte_range_set_pte(struct ipte_range *range, hw_pte_t *ptep, pte_t pte)
+> +{
+> +	unsigned int idx = ptep - range->base_pte;
+> +
+> +	lockdep_assert_preemption_disabled();
+> +	range->cache[idx] = pte;
 
-We don't want debug features to affect core-mm operations like that.
+This should probably also do the clearing of _PAGE_UNUSED, like
+__set_pte() is doing. The more i run into this, the more I think we
+should remove this conditional clearing from set_pte() again.
 
--- 
-Cheers,
+> +static int __init lazy_mmu_init(void)
+> +{
+> +	if (!test_facility(13))
+> +		return 0;
+> +
+> +	return cpuhp_setup_state(CPUHP_BP_PREPARE_DYN, "s390/lazy_mmu:online",
+> +				 lazy_mmu_cpu_online, lazy_mmu_cpu_offline);
+> +}
 
-David
+This should probably only return negative errnos, and translate a
+positive number (registered hotplug number) into zero, like it is done
+elsewhere too.
+
+FWIW, I think you can get rid of the local_bh_disable() /
+local_bh_enable() pairs with _something_ like this:
+
+diff --git a/arch/s390/mm/lazy_mmu.c b/arch/s390/mm/lazy_mmu.c
+index 8c1a62f23736..97a0014f163e 100644
+--- a/arch/s390/mm/lazy_mmu.c
++++ b/arch/s390/mm/lazy_mmu.c
+@@ -89,9 +89,7 @@ static void enter_ipte_norange(void)
+ 		return;
+ 
+ 	range = get_cpu_var(ipte_range);
+-	local_bh_disable();
+ 	get_lowcore()->lazy_mmu_count++;
+-	local_bh_enable();
+ }
+ 
+ static void enter_ipte_range(struct mm_struct *mm,
+@@ -103,11 +101,9 @@ static void enter_ipte_range(struct mm_struct *mm,
+ 		return;
+ 
+ 	range = get_cpu_var(ipte_range);
+-	local_bh_disable();
+-	get_lowcore()->lazy_mmu_count++;
+ 
+ 	if (mm_is_protected(mm)) {
+-		local_bh_enable();
++		get_lowcore()->lazy_mmu_count++;
+ 		return;
+ 	}
+ 
+@@ -116,7 +112,12 @@ static void enter_ipte_range(struct mm_struct *mm,
+ 	range->base_end = end;
+ 	range->base_pte = pte;
+ 
+-	local_bh_enable();
++	/*
++	 * Interrupts may access PTEs while in lazy mmu mode.
++	 * Fully initialize range before lazy_mmu_count makes it visible.
++	 */
++	barrier();
++	get_lowcore()->lazy_mmu_count++;
+ }
+ 
+ static void leave_ipte_range(void)
+@@ -132,7 +133,6 @@ static void leave_ipte_range(void)
+ 
+ 	lockdep_assert_preemption_disabled();
+ 	range = this_cpu_read(ipte_range);
+-	local_bh_disable();
+ 
+ 	if (!range->mm)
+ 		goto norange;
+@@ -163,15 +163,18 @@ static void leave_ipte_range(void)
+ 	range->end_pte = NULL;
+ 
+ done:
++	/* Make range invisible before invalidating, see enter_ipte_range(). */
++	get_lowcore()->lazy_mmu_count--;
++	barrier();
+ 	range->mm = NULL;
+ 	range->base_addr = 0;
+ 	range->base_end = 0;
+ 	range->base_pte = NULL;
++	goto out;
+ 
+ norange:
+ 	get_lowcore()->lazy_mmu_count--;
+-	local_bh_enable();
+-
++out:
+ 	put_cpu_var(ipte_range);
+ }
+ 
 
