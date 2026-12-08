@@ -1,105 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBC8E606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D37F9606A335
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fPN4KY16
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xGNRII15
 Received: by kanga.kvack.org (Postfix)
-	id D23056B00EF; Mon,  7 Dec 2026 22:30:25 -0500 (EST)
+	id BA7176B05B0; Mon,  7 Dec 2026 22:35:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CFADA6B05B0; Mon,  7 Dec 2026 22:30:25 -0500 (EST)
+	id B30F36B05B1; Mon,  7 Dec 2026 22:35:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C37486B05B1; Mon,  7 Dec 2026 22:30:25 -0500 (EST)
+	id 9D3176B05B2; Mon,  7 Dec 2026 22:35:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9B4C36B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:30:25 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 53CCF140A7C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:30:24 +0000 (UTC)
-X-FDA: 85519387968.07.1A76EC2
-Received: from mta1.migadu.com (out-107.mta1.migadu.com [95.215.58.107])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 1D3D440009
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:30:21 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fPN4KY16;
-	spf=pass (imf11.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.107 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 5297B6B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:35:47 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id AB8881C3AC7
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:35:45 +0000 (UTC)
+X-FDA: 85519401450.22.BD0B3A9
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 590874000C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:35:41 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=xGNRII15;
+	spf=pass (imf07.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.113 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796700622;
-	b=l3OCBDtTfQ140v/vDvkA0wi+erzGCzOU9AfqXH/GnmPJPER5corRsX+g+e+iuUKClLGQfl
-	7nzkJ4HzBaUkGnwRI6w/SAnuwVko4+xE2JnObW6hNSDo/OwkcBv/3wphmNhm7iHGBoqSla
-	tKN1MkYXkdqcAb5U8Ob1/qndZahrHK0=
+	t=1796700944;
+	b=WOErkh0I2XvenP1N0YMcZudIFyY7VcASGQ4zQQWx5bkmUGrES06WZnaFjTGHfXAHRa73yZ
+	mtuilKhhA+cYiJk9zeuC1oB9YabjGrdpd900zcKXv5UGE+4TMf7vuXDgZQBUtKz2EmiMnM
+	PgqavdlfIZtwIcs8TlXg5bK++lOkv38=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796700622;
+	s=arc-20220608; t=1796700944;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RJPNuwfhqtk24L2yYDJgnzgfIjPAI/C74XT9sNxgq4U=;
-	b=z6h2TDVlA6b35PC5muVoEvm/M+QdB+amOgLmtX8ie9iwX/CoZjWXWz8H5Qz4Z3P9D499iQ
-	Jxnw7QYCviuUcgh4e4l4QclWoDCnw0IHHZ0GthreJb4kcru6iYkjBWxSHUJfvQ8P0oXZKL
-	de+2BXhjwDivBD5ewl3D6BnN/Am0NGU=
+	bh=Pe021QohI+hrenM7n5s9KGP1iWdgCoVEDrjPIKVseAE=;
+	b=TMd4faYP/mpZ/IGiTMxBGxim2/vKPeQHHRySJNd5lGv3+giLEGvT8bf4sXFVYKaVXkmN9n
+	qleUo4qGB74k6BEFT9KgRxSX3pVIDxQ1gLx+Zbt1BF4wZG5IPGfhygMJh/emkzza3mhJhM
+	U0I8c4r2sP26MU/6QKFFbmEQQpIcMqg=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fPN4KY16;
-	spf=pass (imf11.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.107 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=lJWhuWfZdXyS2LntJrdG2MoMTuSFsZW51unq2EII8YE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796700618; v=1; x=1797305418;
- b=fPN4KY16gYW/DkmXXK8qXq479YmIqtgB8fwKN2qnrdP/WE4qXAdVpt4IuGvDjBfx4YAa9LKp
- RcjHJIGt6qU5noArT7ttQ21sprDPFW+Ss/mmocIuZRwvFAd20Ntsh7PFdT6ReGOWE4Ol/H/G3CB
- mPMILt8ZYDPvCrghjkQnRZYk=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta10.migadu.com with ESMTPS id 4559a0b577066583;
-	Tue, 08 Dec 2026 03:30:15 +0000
-X-Mizu-Trace-ID: 4559a0b577066583
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 11:30:10 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com,
-	linux-mm@kvack.org, cgroups@vger.kernel.org, stable@vger.kernel.org,
-	Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-ID: <axd5whJEXqlgQ2B9@fedora>
-References: <axdh31IhAVHrPvkS@fedora>
- <94305B24-3670-4AA0-868E-6124A27B9B75@linux.dev>
+	imf07.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=xGNRII15;
+	spf=pass (imf07.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.113 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796700938; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Pe021QohI+hrenM7n5s9KGP1iWdgCoVEDrjPIKVseAE=;
+	b=xGNRII15g7RuqHUC96kJTkkxGiJWlm70NhPnIq/DGiqUoInNbCaBCsqRONgK8VaKaXMoNHRTLi5KR9D8pOdBjGfJuU7rM4T8uF6mEip02XIkjmZCxc3UVIcjCJ5k9z5lCX48iFQPzOmnK2iJuWxRxGPqsmfExB7iu8rUKch0Vhs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R631e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGejJso_1796700936;
+Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGejJso_1796700936 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 11:35:37 +0800
+Message-ID: <f28b1f73-c0ed-4f13-a4df-af705ac3535d@linux.alibaba.com>
+Date: Tue, 8 Dec 2026 11:35:36 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <94305B24-3670-4AA0-868E-6124A27B9B75@linux.dev>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/mincore: use correct swap entry for large swapped out
+ shmem folios
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
+ <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+ stable@vger.kernel.org
+References: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 1D3D440009
-X-Stat-Signature: wai5qcd7m7bongh7zuswtc7dbtzj35b5
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 590874000C
+X-Stat-Signature: exxhuxoak31mshnmzor88ia8yojp4cme
+X-Spam-Status: No, score=-25.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796700621-592354
-X-HE-Meta: U2FsdGVkX1+kSZCyEaF1z8gADcEgbfKUQ8eAsimegN5b1IpiANe+Ez/f2NNnC6+umsonFGy4nZrm6Zj3n6GEy9N/cDFTmkhQuvx9AXEWxL3tzy0XQZ2efg9yKZZ5M6T2jBp0stzEd33LbIvGyIiOcCuhgwealBD7Gz4Wf29oDmXJ24YSh4Nro1slxgxVesK5uS5Z8Vl3gbK4v2q0EODSxaIP80va7Eh+KyJI5Li7ZdBZ8sdrGtIYr6yJeRHGFREd2YSDPZd+2ULuYrAx2W/UtyJvO4fZGMVO8Kn5/RW09iEbRUab73qZNF/PVeMbP+ZLRKSnWcQ84dVab0DnjsndLpcUb3o2i1XtRttsJEHGgPEVqUteAHugNWN2EsQ2EeXTntaGbzLjvBRRpadcJDHgTZALlo6Bue6zj94HKw3eMg1Hw+chcV7jz0w8hKcA4un0fHvvkmXhpYF3NSRlYNljPLOQXqiodq3AB5KBqY/IDTOCNX8tGEhCHXIvCAUyAOODxn0Gfy56hnTqSAUOqkq+UEsvRkACqXbXnzEUTfwQKPL0KBaqZYlhX+oXKBEbjYPa0H+CjJgx3BmvP5a707LJp5NPr5XvTrz0FINXw2Ckj/vrXPGqcQxSor5rOtJt2hZxPsinqCgmyiziWazum+bO1WdpOLJKWbTCjENgpkGMqVvb2a/VSfw41frNAF/Ej9ke4cF+FsEO9liwsTaJmvY0MMZ7wYQ1339CRaennjQGdXLc/RW8MNFCfeX648wkEbyOEfZyAZkmMNACVBLLaENcauvAmwoBga0OvOM7qc/EHI2vSIQV8ffQtRsbojI6++LJfUPRO4ojsEJRg1jiQRE6MIMaqFeqWr4XNEulRogbYuqHuTZi8P+0F3fjuqm1Ji0EWYc3144t276HdOircHglWyV1YmI0S+iUWOgr7t/lEYltJI5LTD97Pv/vvrXJc1Xq2visPDdXNHhcvdjbpZ/
- By7kR/AB
- qrix4EuN/u8NsAh/M2jN4sqWlXw0SaPwuwtaHwCIVAt8UuxBGWuj2qF3iJzNoF2FOAD/39dZLI10QWcHo6CfkKTEVAdSND+Inn9axeH0A5TD4ZsDgWEzY9HXRh8777U4oyyhFOaoVG1MoawBvG3hxauTpculX/Mrt883h0wXC0ufNNLE9MZL24o6hPEbHNh2626Qn3M3VzgjHKJyugyBEb9SZpAVJTCZ9X2euvNy9f829LhTYD+H+1ml2SCY6RquvyYrzV2gHnwMi9FgLU5x7LFzw8PuidFKbKVrQIhZ/lOv/4PPHGK7TDZ3Y7YEhL16eIiNcdd8R4/hBHEHzwvOlsc08voUKivyarzT6hVpIUzdIB6RmsaNavClqg3pAIn6ZaHBoJufKP+MWEu05FuBYOpRNg+DjzIkc1Hx00IIENGNOuTKN0RPRVDf3FVQ+LF8M0otZdTSTEEoOQpkXT9oThx1Qij0dmJERQi7l4Tkk0tDoc5tiU8kjtqkRD+eCMMSIloGq/EkY9IWVY0x2LLNffBegkJ5i/tkXHoRpmLcVY2g7IyZ5TjvAJuZcidmDETZHUEWhkjyaoLgR6T5/jrZtEAJxxEK5CiF1GEZflrpzg1NYSYURP4UggbvBGYZjMOkkVLpdexQHLjzinZBk2U+cEl+9pQ1F9g5CxT3b2WH5uu/Bsf0nqZYM9nWLjA==
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796700941-516454
+X-HE-Meta: U2FsdGVkX18sJQQ+OovC5lRyehuVrnZ5OiyAT9Qxe4WeEKDaP7gx8Lbf/+lM6WBBFm6nZdRE+iS3qRGCEAGCWqjoq8v211rQIP5ZcMpkSnK8ThJxvkQURH8Iekx8xCMFlr5/DQTRqT4GP2USq8gDQe/CClmqIth334nWxuAl8EhxgE7F0vGztZGgYYFBKx2pf02Qr14lNwNd3ToXTdbi2X8pBjsooCDS+3mUsPcTR1B/Cac9YbEmJY/2FabbCBKVZUWI34siwhw0WXJH8YRYuiv3wpSErOZbY2cp4+AOG6imLYyVn7+FIR3ymPLj2Ua4KJw8SezoL245nqm8D4tUHe4Yci1SdUtGzcbZY6IgOHdoO12zqmv97eUUkWDLMr2iUD8k+VnqTMknIcoBSnlO7zGDnnue+Yza3atZlhpcksm8xTdbYU05Lu5d01JKhhaYMNPxq0sqbP2SofQ1bhvYR1DG63p1XqHKsTo/QJFOwAVyO2mDn+vzf19QtuV1sirtvtG0Flh8+MC8RehUId3tVk8Fnp7t1pVCiRlEv9n14oX2AyTjtDcJzA07NP9H/5J2CmZPSnCXxoLa4vq2iuk2EWqYdMlOVQTY6KPXH8AXfVghRW7dcH34wSUOMQr9TXI4DM6z0a88RoNULhPdIaLXx0Ydd188zFnT7Xv9eAIXPt7tVno27b6HNa93fRr+EdFIExzjYcokBtUJq5BIRPFtncw+2siTMIS4NfS7d4C5NmD+AUTYHrrqgNThl8CdEX64TPGaSR/gcdSbvcF+RXlx0+1LyYQMb7QBjx3heiEAV3ZjSKsKlWLTXbQ9Bx6XEE45EvLA2Bl0hOBbQsCH+BlWcuNAe6oABf7UPqR52tVcS5d506HE9N6YiPxtPLUI8CW+SsTltdJRhLRgZTskq2FL3RbLH2WSlLP6SfqFCO8TStmuA9I95pcPV+GbX+drJHa8eq5gqytsA5ExHWCABOJ
+ QCP9SKql
+ TlofLN9oKetu4Ygk3Tme4pckLPNQW3hcY409ZfR5B+2Gpz0XDhpFiHmY5jvAULd+Eoayt0r3HpPo4X8MekBAt0+7TPq+eBjZXeS9S3zIFvbtBkdwe0OWVjLaSEr/MVnyg1D+/0Tc5MN8m+JzGFUm0joVo25X/XqOhL3v4SIOvdvS+V+rLw70GfSGUo90FjyoQwl2/AfNBbadcnq2KNObsCt9XvUBdZC+GhPUITE7gSLgeQWTMjgYWwp3g1jvxHjXGe7QaLrmbbOdgG4Losj6z+2phYgUXhArxsWN+4PwVA+yyGi6z4keTO5LonlarSwTPAZ0grR4jCUNLJBduFF9n2LNAE0mBREFVR24W0fp4KndSo0qMNVugq1sbRNaOelyXNh097rE1inNlJwCLMARjXAEFvSmiraGpbriV01xasThfZ+ERd1d3p+OCF1M+kunFTMdydCoE7KklngZBfQIRI7u0FkgTIZwymiMB/Qs2xon+8oPvhZAKf6zefvBhguNaeMQAORMtOy9WKSEw6j09WOf82QcjWTj9OBsJpGL7C8JHZPUJKQSN9LbSRStALf2oyfx8TRKs9TwWNL0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,162 +96,137 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/07/26 at 06:48pm, Roman Gushchin wrote:
-> 
-> > On Dec 7, 2026, at 5:48 PM, Baoquan He <baoquan.he@linux.dev> wrote:
-> > 
-> > ﻿On 12/07/26 at 10:12pm, Harry Yoo wrote:
-> >>> On Mon, Dec 07, 2026 at 09:07:25PM +0000, Harry Yoo (Meta) wrote:
-> >>> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
-> >>> updates after memcg reparenting") made the MGLRU page table walker apply
-> >>> its deltas to the first non-dying memcg to make sure they are not lost
-> >>> on a child memcg whose memory might have been reparented already.
-> >>> 
-> >>> This implies that the parent of a dying memcg may have inconsistent
-> >>> lrugen->nr_pages[] until the child is reparented. The deltas are applied
-> >>> to the parent first, and then the child's folios and nr_pages[] are
-> >>> moved to the parent at memcg offlining, so the stats become consistent
-> >>> again.
-> >>> 
-> >>> However, if either 1) MGLRU is turned off or 2) all memory of a zone is
-> >>> offlined while the child memcg waits for offlining with its deltas
-> >>> already applied to the parent, nr_pages[] stay inconsistent and will
-> >>> never recover. This also leads to inconsistent Active/Inactive LRU stats.
-> >>> 
-> >>> This shows up as a warning in lru_gen_exit_memcg() when freeing the
-> >>> child (it triggers even when MGLRU is off) due to a non-zero value
-> >>> in lrugen->nr_pages[]:
-> >>> 
-> >>>  WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
-> >>>  Workqueue: cgroup_free css_free_rwork_fn
-> >>>  RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
-> >>>  Call Trace:
-> >>>   <TASK>
-> >>>   mem_cgroup_css_free+0xc0/0x190
-> >>>   css_free_rwork_fn+0x121/0xfa0
-> >>>   process_one_work+0x98b/0x18b0
-> >>>   worker_thread+0x4e6/0xdb0
-> >>>   kthread+0x314/0x3f0
-> >>>   ret_from_fork+0x5dc/0x770
-> >>> 
-> >>> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
-> >>> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
-> >>> the sizes. Move nr_pages[] during reparenting even when MGLRU is turned
-> >>> off at runtime.
-> >>> 
-> >>> As pointed out by Sashiko [1], walk all zones (not just managed ones)
-> >>> during reparenting. This means __lru_gen_reparent_folios() will now go
-> >>> through all zones, but the reparenting path should not be frequent
-> >>> enough for that to matter in practice.
-> >>> 
-> >>> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
-> >>> Cc: stable@vger.kernel.org
-> >>> Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
-> >>> Reviewed-by: Chris Down <chris@chrisdown.name>
-> >>> Tested-by: Chris Down <chris@chrisdown.name>
-> >>> Acked-by: Kairui Song <kasong@tencent.com>
-> >>> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> >>> ---
-> >>> This was found while testing Kairui's MGLRU-FG v8 series. The series did
-> >>> not introduce the problem but patch 7 made it much easier to reproduce
-> >>> the problem as it exposes a new path (folio_mark_accessed()) to the race.
-> >>> ---
-> >>> 
-> >>> Changes in v2:
-> >>> - Skip gens with zero nr_pages in __lru_gen_reparent_size() (Qi Zheng)
-> >>> - Walk all zones instead of managed ones only when moving nr_pages[] (Sashiko)
-> >>>  - I was able to reproduce the issue (quite artificially by inserting
-> >>>    delays) without disabling MGLRU and confirmed it's fixed by this patch.
-> >>> - Collect tags (Chris Down, Kairui Song)
-> >>> - Link to v1: https://patch.msgid.link/20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org
-> >> 
-> >> Now Sashiko looks happy, good.
-> >> 
-> >> I'm bit less happy because I feel like I'm overcomplicating the fix to
-> >> optimize things prematurely.
-> > 
-> > After fighting with Sashiko for a while, I personally feel that we should
-> > not follow Sashiko's threats and suggestions completely. We need to find a
-> > balance between maintainability, readability, and closing every gap to make
-> > the code bulletproof in theory. Sometimes, when a scenario is very unlikely
-> > to happen in practice but closing it would greatly increase code complexity,
-> > we should have the courage to say no to Sashiko. Personal opinion.
-> 
-> Absolutely agree!
-> 
-> Also I periodically tune sashiko on feedback from maintainers. If nobody objecting,
-> there is no signal to improve on. Obviously there is no way *everybody* will be ever
-> happy with sashiko, because humans disagree on so many things.
-> 
-> I generally think that critical/high deserve at least a comment, while low can be ignored
-> if irrelevant/low value/not a priority.
 
-Totally agree.
 
-And by the way, I relly love the sashiko report summary replied to
-cover letter in kexec mailing list. Thanks a lot for you and your
-team's effort, contribtion to community. Salute to you all.
-
-Thanks
-Baoquan
-
+On 12/8/26 4:16 AM, Lorenzo Stoakes (ARM) wrote:
+> A swapped out large shmem folio is stored in the page cache as a single
+> multi-index entry, which however contains the swap entry of its first page
+> only.
 > 
-> Thanks
+> mincore_page() as a result incorrectly looks up this entry for every page
+> in the folio's range and checks the swap cache for the first entry only,
+> thus misreporting residency.
 > 
-> > 
-> >> 
-> >> This should do the job.
-> >> Or did I finally lose my mind?
-> >> 
-> >> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> >> index ec5acc3f8303..5f067a8e7e42 100644
-> >> --- a/mm/memcontrol.c
-> >> +++ b/mm/memcontrol.c
-> >> @@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
-> >>            lru_gen_reparent_memcg(memcg, parent, nid);
-> >>        } else {
-> >>            lru_reparent_memcg(memcg, parent, nid);
-> >> +            /* MGLRU may have left nr_pages[] behind */
-> >> +            lru_gen_reparent_memcg(memcg, parent, nid);
-> >>        }
-> >> 
-> >>        objcg = __memcg_reparent_objcgs(memcg, parent, nid);
-> >> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> >> index a44cdbb30569..26f05db685c9 100644
-> >> --- a/mm/vmscan.c
-> >> +++ b/mm/vmscan.c
-> >> @@ -4772,13 +4772,18 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
-> >> 
-> >>    for (gen = 0; gen < MAX_NR_GENS; gen++) {
-> >>        long nr_pages = child_lrugen->nr_pages[gen][type][zone];
-> >> -        int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
-> >> -        int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-> >> +        int child_lru_active, parent_lru_active;
-> >> 
-> >>        /* Assuming that child pages are colder than parent pages */
-> >>        list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
-> >>                      &parent_lrugen->folios[gen][type][zone]);
-> >> 
-> >> +        if (!nr_pages)
-> >> +            continue;
-> >> +
-> >> +        child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
-> >> +        parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-> >> +
-> >>        WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
-> >>        WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
-> >>               parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-> >> @@ -4800,7 +4805,7 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
-> >>    child_lruvec = get_lruvec(memcg, nid);
-> >>    parent_lruvec = get_lruvec(parent, nid);
-> >> 
-> >> -    for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
-> >> +    for (zid = 0; zid < MAX_NR_ZONES; zid++)
-> >>        for (type = 0; type < ANON_AND_FILE; type++)
-> >>            __lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
-> >> 
-> >> 
-> >> --
-> >> Cheers,
-> >> Harry / Hyeonggon
+> This is an issue as the swap cache may contain only some of the folio's
+> pages if it is partially swapped in.
+> 
+> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+> of a folio, after which mincore() reports the entire range as resident.
+> 
+> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
+> 
+> This function looks up the entry and its order under the i_pages lock and
+> offsets the swap entry to that of the page at the specified index.
+> 
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+
+Thanks for taking over this fix. I also think the shmem-related logic 
+should be moved into the shmem.c file.
+
+>   include/linux/shmem_fs.h |  1 +
+>   mm/mincore.c             |  5 ++++-
+>   mm/shmem.c               | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+>   3 files changed, 53 insertions(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+> index f89b4b151133..fecdc466a614 100644
+> --- a/include/linux/shmem_fs.h
+> +++ b/include/linux/shmem_fs.h
+> @@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
+>   #endif
+>   extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+>   						pgoff_t start, pgoff_t end);
+> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
+>   
+>   /* Flag allocation requirements to shmem_get_folio */
+>   enum sgp_type {
+> diff --git a/mm/mincore.c b/mm/mincore.c
+> index 0fe50f8a7e62..1e4e8ab3bc57 100644
+> --- a/mm/mincore.c
+> +++ b/mm/mincore.c
+> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
+>   		return 0;
+>   
+>   	if (xa_is_value(folio)) {
+> +		softleaf_t entry;
+> +
+>   		if (!shmem_mapping(mapping))
+>   			return 0;
+> -		return mincore_swap(radix_to_swp_entry(folio), true);
+> +		entry = shmem_swap_entry(mapping, index);
+> +		return mincore_swap(entry, true);
+>   	}
+>   	present = folio_test_uptodate(folio);
+>   	folio_put(folio);
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index a5713109c843..cf2ac194df49 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -1238,6 +1238,54 @@ static bool shmem_free_swap(struct address_space *mapping,
+>   	return nr_pages;
+>   }
+>   
+> +/* Get raw softleaf entry at specified index, and the order of the entry. */
+> +static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
+> +		pgoff_t index, int *order)
+> +{
+> +	softleaf_t softleaf = softleaf_mk_none();
+> +	XA_STATE(xas, &mapping->i_pages, index);
+> +	void *entry;
+> +
+> +	*order = 0;
+> +
+> +	xas_lock_irq(&xas);
+> +	entry = xas_load(&xas);
+> +	if (xa_is_value(entry)) {
+> +		softleaf = radix_to_swp_entry(entry);
+> +		*order = xas_get_order(&xas);
+> +	}
+> +	xas_unlock_irq(&xas);
+> +
+> +	return softleaf;
+> +}
+
+shmem already has a similar function: shmem_confirm_swap(). Could we 
+reuse it?
+
+> +/**
+> + * shmem_swap_entry() - Look up the softleaf entry backing a page of a
+> + * swapped out shmem mapping.
+> + * @mapping: The shmem mapping.
+> + * @index: The page offset within @mapping.
+> + *
+> + * Large swapped-out folios comprise single entries in the mapping spanning the
+> + * folio's range, so account for this by offsetting into the entry as necessary.
+> + *
+> + * Return: The swap entry of the page at @index, a swapin-error marker if one is
+> + * present there, or an empty entry if it is not swapped out.
+> + */
+> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
+> +{
+> +	int order;
+> +	const softleaf_t entry = __shmem_softleaf_entry(mapping, index, &order);
+> +	const unsigned long nr_pages = 1UL << order;
+> +	pgoff_t offset;
+> +
+> +	if (!softleaf_is_swap(entry))
+> +		return entry;
+> +
+> +	/* The entry is that of the first page in the range, so offset it. */
+> +	offset = swp_offset(entry) + index - ALIGN_DOWN(index, nr_pages);
+> +	return swp_entry(swp_type(entry), offset);
+
+Logic is correct. But shmem_swapin_folio() has similar logic. Seems we 
+can factor out a small helper.
+
+/* index may point to the middle of a large entry, get the sub entry */
+if (order) {
+	offset = index - round_down(index, 1 << order);
+	swap = swp_entry(swp_type(swap), swp_offset(swap) + offset);
+}
 
