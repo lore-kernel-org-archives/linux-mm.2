@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76B34606A339
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:47:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99354606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTR1gGTz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhYOggba
 Received: by kanga.kvack.org (Postfix)
-	id D52BC6B05E2; Tue,  8 Dec 2026 09:46:43 -0500 (EST)
+	id 4EE1A6B05E3; Tue,  8 Dec 2026 09:46:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D29CB6B05E3; Tue,  8 Dec 2026 09:46:43 -0500 (EST)
+	id 4C59F6B05E4; Tue,  8 Dec 2026 09:46:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BA29D6B05E4; Tue,  8 Dec 2026 09:46:43 -0500 (EST)
+	id 38D816B05E5; Tue,  8 Dec 2026 09:46:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 872B46B05E2
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:46:43 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id F0BC6C0C82
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:46:42 +0000 (UTC)
-X-FDA: 85521092244.14.0D3BCF1
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 34D1714000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:46:41 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mTR1gGTz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 04FD46B05E3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:46:46 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6EAEC40CC8
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:46:46 +0000 (UTC)
+X-FDA: 85521092412.07.A4DB1DC
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id C0160C0002
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:46:44 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mhYOggba;
+	spf=pass (imf28.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741201;
-	b=06NpbP9lMuZEdzkGxPmQxiRqQ2t7uwmsJXi4FZTzGbIm8En760it4vOv7OY5Rzkp4TAysj
-	hcIuLaQzXliWPED1hWyw1ubFECEknArkh5pFzTSN9mCBWdBnoe4DLC9zfpOGmBVRJo9b4W
-	zjbF2zM58suyYinKQzdGV9IAEQA2X/g=
+	t=1796741204;
+	b=duU02EqJWCXNSTpW8SiFlQOc+udS4YoPgPl2+UpEUcfnW0DbmIXaeHd7swuCiKejw8jj1V
+	3oEjVcB+Wo9x4WI0/Hvlycqt1ay6sMiE4NiIreLRt33NlqRla79gkO4wIG7Cx+H88jtACq
+	j9rxC5vkc6PWHduDm+gvGm8B4740vp0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741201;
+	s=arc-20220608; t=1796741204;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Z4gv3FNJSimBeRWJ7ThOHV/0Hph7JI8WPRNU3tVPlrg=;
-	b=xVGQ1J/CPI2YfscF/bXkDnCIwYptzcn4UQ3zri3RDq8rnYlzbbDvHvlhk5BH+LcsyapT3S
-	sWqdPYrAamDEz1rW4bZ4Ks3Q7ARuVSV7Q+QAR4EgZsTJE3XwIHYyhD6bvhdur26uh6wWQd
-	1WsVrxKSds9kzwGDts6RmvXtbRxco8Y=
+	bh=GhwB83BHbycFae3HiRuscdfNpZ6l9RV19o2ax5fEZXQ=;
+	b=5K4xz5O3DRqxxQamaBngRFHlFh0iec9jfmd0ssWglCuN8tC72Z1eE77X5W4rfWvuXg2gvK
+	E33oWqVHAL1i58UNoPD8rXT9CSJO+Y3ZmQn5U1JtChecjfBNuLcmU9skcyTR2tWHLkShup
+	1Vd4OeOdB3ipvpfKmZMcTH6HR8ortyg=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mTR1gGTz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mhYOggba;
+	spf=pass (imf28.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 6D22741487;
-	Tue,  8 Dec 2026 14:46:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9E2571F00A14;
-	Tue,  8 Dec 2026 14:46:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 6BF436260F;
+	Tue,  8 Dec 2026 14:46:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6BB0A1F00A12;
+	Tue,  8 Dec 2026 14:46:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741200;
-	bh=Z4gv3FNJSimBeRWJ7ThOHV/0Hph7JI8WPRNU3tVPlrg=;
+	s=k20260515; t=1796741204;
+	bh=GhwB83BHbycFae3HiRuscdfNpZ6l9RV19o2ax5fEZXQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mTR1gGTzR+dddCh6hZ7pjaBPWepYTFhZVuGHUf3uAHgNzMiEgVLvhjbcZZPAMI6yY
-	 /qhUUkkMoGdgY6R7gEbnLhwM9+SXJSzP/vlbt8gTkcmNBuXJP13nIP+KWb8sdZ6IaJ
-	 WgIdLnMDLOs7cof+itAldd+uFz4srIyNt59CDP4Y7DBVNA9h7Hq03dpHSibPM26YYg
-	 WKkTdgnlTurk66BsAJ75fWRmcAEuMVB0Zu+x7/hOyNbV0Ftyx/1JIp0Igwm9Vrknd/
-	 ys9wJOVIBYpiMkJA4UQeat1JMcF5CBxu4rw9HcjrS0Brw+aMSoEhuejGrsj3vqGgob
-	 Lp08xQOOGE3uQ==
+	b=mhYOggbac2ylkvcnVkVzO+/tbjSuBFNlIjayMTxaXAbwe8ms3hpmVp3UGRk4VT7vD
+	 8bAO9SS0IAgabl5T1+KR00KDWxVmbXEdDY3gwHAnPEagCu98rvz2KxEx3/bFhZglDP
+	 8fHRUQ6xRRmD0EhpheaSwDOWzElP9qMR5RCjZuoInIUoOH3zTFm1wcQ/pRe0FsUPWf
+	 4PqyCjOcV8Fr1ylQ4nh4qmvczFwDYTG21yFxtJAuPxE/y1Ro5SNRXimsm+P4DWOIg2
+	 pxDQET3k+NhjzUTq1Ht6i5g7vWyMeDSm1idqAfrC2ziVA+jB4bGJZ79DGwrkldRSv4
+	 Bvcs5C1K+AhAg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 23/30] proc: Implement ->set_ns() fs_context operation
-Date: Tue,  8 Dec 2026 16:44:53 +0200
-Message-ID: <20261208144501.1176622-24-jarkko@kernel.org>
+Subject: [RFC PATCH v12 24/30] ipc/mqueue: Implement ->set_ns() fs_context operation
+Date: Tue,  8 Dec 2026 16:44:54 +0200
+Message-ID: <20261208144501.1176622-25-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: mh8kc3h7d48r1bzqutoczdu6qo7y68cu
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: C0160C0002
+X-Rspam-User:
+X-Stat-Signature: c1nqfshshwzjczpp8yroc6pojsgpzzoe
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 34D1714000F
-X-HE-Tag: 1796741201-552403
-X-HE-Meta: U2FsdGVkX1/7fYtBUyIGMdL6tthq3/KuG5/sB/IRJmXPsWqBaD4efkToQjSZlzIq8f3HYcxtapZxE7U2YL0lPpce6fzKD1jgMfRHMTlpyrikVrkhF9B9QpZCeNof4dLUzVZEpsI+F0DNrH0nuxZ2nHjqCSSTEPbZpiWz+XcHZ8Gy44FXkjSdn0eTQmkOd+YIzv6PaGP70phF6A7I4GvCjl/8SlU7zYpLzeFtAx8T7dRrVd2wt1O1ujU3XjIEAjFPGg7mRWBt+F35Bbq0n0GuFLYKhJBj32gPzGURFghJ2ZdWM4GQe+Qz6YTyEXubpiO1kDEJ3MPldQgFZKRlbuVHsQs2p7Ip64CHFJKiTapP8zMGkGn7HGuzSkdwkshbMVMfprATQxZn4scaxEYVCmL6lEbco9HL7WflsFAtjmXmkRlMPpGC9CNRU0j8xTNetX9mDNuKQ0xJGDnPTnokr/+rmFBWpKx7Er7WbYcBhWXnvQG8M9MErcYAaL22+0Ma+5aq9a9BHUfBZQhsQTaJMsvhVSI74HzDFc5zuo0gtIW0nCO6yqra6QpTzwVJmHyyjSFkm1FlLOpLvvMWAz2d3tYGH9V2spXpXO/2QsrVAd/jitWOYe5mLbwtcxQwcOIDjTnEScpR/cYu0pWv6LKrHclRi8bBTJgP4DsaLPim8R7P+C3LkVEoqtOdoe9ArIfQnmwBsOAQQIrA7hmJmHBNrko3ozxqhOrjz6rUgWnTFKBHNwx/gL+B9hHYSI20AfKQP5zj8OezyWaPL4OhgKokNZ9Yk6n2LIGDzEibOENRVZOVLIJ1PCSrJdajrTsa7Ny0uA2JzXMpq6d3V7s7SsPVF7RQ+ZnEir88axNO3EzOG+4r9+9gC7vuICJpvuLLc6rFlfuYXGjE0/GD+QLylLxzwK5VsUjeRwdxA9S9nmRIg+upuq4FFIU/syM1+4OZ8dU/I0sRUrJFIJg0kTBqFTDC0OX
- HU/rDPxG
- 6Xzl5G0Tqn3/mvYHgtn1m1F3dQuxNMkT1PQ12+xkut4Sr9I3D5++29oy5X8CV4SYyicL32paBENRmKKhNhC3eLRMAQNidi4UENOvWr49wq+2oxx1huhtLGperr19zpM32JQ7zo5lsKOAFUpdeBU//1mrzDaJxICY8yLOldURfPos2MhcasXMvbuHsWfKwJni+aRoCC+BK3vK3pc+nwzqOJTuJbYqYFNtUW+jabjqv1JADc3yNgTUoikMLf3Yn/SQf52S0jbWeGwGRIuwsEaHYQKKGtW/gitrRx4xnc0FETpzwTMDmAyWzs/YVj8N9UDlTZ3ZyU6OFhJCnE9mLxZeTXugll46pS37RPkSlxGVmx63RvzbbE/Qd8TQNf//nGBmhIE4ZQh6XoymXQ08adI9p8NRh61lm+G9+1omvyy+Wr7tbmDQdbDGdi3A4TqFz9K7WNh7KAk9WYdCAd5rfFbx11ogPIeX7XYvK3ebO55W6u/J9gGAukvp1GL6l3t8bG9kA09n0p36lbMb9ZSCL1jEYVPHvmnuvv8vfThGaN6nJvppMbPXb9h4Q9+KUxQ==
+X-HE-Tag: 1796741204-635605
+X-HE-Meta: U2FsdGVkX1/uZS/HviaG6VleVszs4Q7znasqBg+Njpc8BRV9EvjHt/fylMXoFvZAlLsMtyWDhA7zfyu+dTycYMJ6fkgGOnlL9zVXKEcAN+3s1FzFVtavTtppUmR/zj5Wz8cV1W5WYWSjhtl/70ynn99OlFIGkLmDm8BPj5XU0UY2LdAxI2eDv0D6tJOzxbrosGy47oL+a42JTrflKhhOFUf97IwKrGFRtYuV2LcJPbBVSi+xeXPP6fMIJlvrMiHxQZMHF33/4dtj58dw6MfYew7NSgxvD2NGoLFvSlDS1s5F4Zw3gXLbpWE1y74y7twR0Eqyv7CV0IeafZhAZer5jSMfnTC0lA/2Uk5BECPWHPXtEZDGxOCx33oKBJHfJMMeKzoNfouGWrGBm1BlEEbsnn76eE9mY1NxOetbDPdVruoxBGJWBw8HECnHZWyy21HmUIKoEDlG72y2zhc7dU8gQnkvkY1ABebRHhft96k3J1Q8w3kvPXiiGQFsp7IYXz6c9YE+ZKY9eP48qGh+AmSjAVQPFmzRVwY1kCYbyUuD3lAoprp1JlZu7b0y18LjS9R+izplLG5LVbwgOoZ4lxloa9hkrmG2fNBiQQ17zNUM5iEFQzWznRV6wAa27lRnfDaIe678JU4hoXDozkafWd//PeFyvCJoSDL5gH7Re6ijU0TVxVOr5lpRbK43vd/n9AcmV13EV0vnKP7TO9ts0RbuKYNvBqkiHhouNWgnh8jtTeVjfPJthyXEO9T1M4jz7speEKxAFS0KQo1G1vDdRVd1pji3YxQ3mZKSTd52MpUXH7j8YJFtM4NIAt90382QZMCgSV0fnqxAGRQpSrU4ZO/8zW5Z90gNeDnMqlNSKEB1j1dQtLcCdPP6vre0dR9I6SJ2jmThjCsfmEBgQFhphKB1af/k27EK8BCr6xHLtIQ/X5Y7dZwJXdSpe7hIffqCg+SXeNsLRyPGdH0RliSansU
+ WmgrrOBN
+ 0BULHBSnOy+pnORIWwAjmUY+l6a4czQ2gUqXOq/gJ6myzeEVJHOlFJrJJYfAZcG0qNmyrrKfWBGMkwqnllUKjCC8T43x1kub6llOL7N61ApEUrK8Q20yV1x7uf27b/8X4DH7rfR9Op0CSLcMs75puUuxzSso0tb6AMOLHB0lFyC34RUWHukrDpAIfjeMOhWbfZbKDelRti454/wraCfoqCwXlcSX+GjQi/go5X2cxMVweRG9qn34Lcm1kENWFskkIuVqGftnrC1iPYqA7krR8afbzlENV5fcYjpN3zrtyrwu/8DRoWtsHnheM1ozcFtr+IEhG/GgPEQ0Lv9lR/CWXdCH5AuFsn2/Dydajke9wPEpKx07Pn5aLXvuzfNCL1YBHvCCC5r/EaruIbRCZv4EXycqLwWZSFWiVV4xwODQeMajfFggdCX4E5Gn9t4ZAEqT1qQJtGLMFysEm6gOPpoNWEFMUEUWguSxkeVXARHIw3LTWqyXOgM98ZD0hmPZQyaUlIh6kT+udTL4UUQ+E85BEN1I9/GnobFX6jznjuPEXeHwlyzfrL0EQ6XkQew==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,140 +167,98 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-proc_init_fs_context() binds ctx->pid_ns to task_active_pid_ns(current)
-and resets fc->user_ns to ctx->pid_ns->user_ns, overriding the user
-namespace delegated by FSCONFIG_SET_RUNFD and leaving the context
-attached to the caller's PID namespace.
+mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
+fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
+delegated by FSCONFIG_SET_RUNFD and leaving the context bound to the
+caller's IPC namespace.
 
-Wire up proc_set_ns() to verify that the target run's PID namespace is a
-descendant of the caller's active PID namespace and rebind ctx->pid_ns
-and fc->user_ns accordingly, and mark proc with FS_RUNFD_MOUNT. Reject
-pidns= on a run-bound context so it cannot override the delegated PID
-namespace. Preserve the existing PID and user namespaces when
-reconfiguring procfs. Leave gid= translation unchanged: resolve it in
-the caller's user namespace when applying a mount or remount.
-Set s_fs_info before applying options so the superblock teardown owns
-the cleanup on failure.
+Wire up mqueue_set_ns() to switch ctx->ipc_ns to the target
+run's IPC namespace, update fc->user_ns to match, and mark mqueue
+with FS_RUNFD_MOUNT.
+
+During reconfiguration, keep the superblock's user namespace and
+leave ctx->ipc_ns unset: no new mount is created.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/proc/root.c | 45 +++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 39 insertions(+), 6 deletions(-)
+ ipc/mqueue.c | 34 ++++++++++++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 4 deletions(-)
 
-diff --git a/fs/proc/root.c b/fs/proc/root.c
-index 7fbbe92bf73a..15f7bdbedfe7 100644
---- a/fs/proc/root.c
-+++ b/fs/proc/root.c
-@@ -15,6 +15,7 @@
- #include <linux/sched/stat.h>
- #include <linux/module.h>
- #include <linux/bitops.h>
-+#include <linux/nsproxy.h>
+diff --git a/ipc/mqueue.c b/ipc/mqueue.c
+index 322c3dd98c44..c82079968701 100644
+--- a/ipc/mqueue.c
++++ b/ipc/mqueue.c
+@@ -35,6 +35,7 @@
+ #include <linux/ipc_namespace.h>
  #include <linux/user_namespace.h>
- #include <linux/fs_context.h>
- #include <linux/mount.h>
-@@ -23,6 +24,7 @@
- #include <linux/cred.h>
- #include <linux/magic.h>
  #include <linux/slab.h>
 +#include <linux/security.h>
- 
- #include "internal.h"
- 
-@@ -206,6 +208,10 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 			errorfc(fc, "cannot reconfigure pidns for existing procfs");
- 			return -EBUSY;
- 		}
-+		if (fc->run_bound) {
-+			errorfc(fc, "cannot override pidns on run-bound procfs");
-+			return -EBUSY;
-+		}
- 		err = proc_parse_pidns_param(fc, param, &result);
- 		if (err)
- 			return err;
-@@ -261,6 +267,7 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 
- 	fs_info->pid_ns = get_pid_ns(ctx->pid_ns);
- 	fs_info->mounter_cred = get_cred(fc->cred);
-+	s->s_fs_info = fs_info;
- 	ret = proc_apply_options(fs_info, fc, current_user_ns());
- 	if (ret)
- 		return ret;
-@@ -273,8 +280,6 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 	s->s_magic = PROC_SUPER_MAGIC;
- 	s->s_op = &proc_sops;
- 	s->s_time_gran = 1;
--	s->s_fs_info = fs_info;
--
- 	if (fs_info->pidonly == PROC_PIDONLY_ON)
- 		s->s_iflags |= SB_I_RESTRICTED_VARIANT;
- 
-@@ -323,6 +328,27 @@ static int proc_get_tree(struct fs_context *fc)
- 	return get_tree_nodev(fc, proc_fill_super);
+ #include <linux/sched/wake_q.h>
+ #include <linux/sched/signal.h>
+ #include <linux/sched/user.h>
+@@ -400,6 +401,24 @@ static struct inode *mqueue_get_inode(struct super_block *sb,
+ 	return ERR_PTR(ret);
  }
  
-+static int proc_set_ns(struct fs_context *fc, struct nsproxy *ns)
++static int mqueue_set_ns(struct fs_context *fc, struct nsproxy *ns)
 +{
-+	struct proc_fs_context *ctx = fc->fs_private;
-+	struct pid_namespace *target = ns->pid_ns_for_children;
++	struct mqueue_fs_context *ctx = fc->fs_private;
 +
-+	if (!pidns_is_ancestor(target, task_active_pid_ns(current)))
-+		return invalfc(fc, "cannot set pidns to non-descendant pidns");
-+	if (target != task_active_pid_ns(current)) {
-+		int ret = security_namespace_use(&target->ns);
++	if (ns->ipc_ns != current->nsproxy->ipc_ns) {
++		int ret = security_namespace_use(&ns->ipc_ns->ns);
 +
 +		if (ret)
 +			return ret;
 +	}
 +
-+	put_pid_ns(ctx->pid_ns);
-+	ctx->pid_ns = get_pid_ns(target);
++	put_ipc_ns(ctx->ipc_ns);
++	ctx->ipc_ns = get_ipc_ns(ns->ipc_ns);
 +	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
++	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
 +	return 0;
 +}
 +
- static void proc_fs_context_free(struct fs_context *fc)
+ static int mqueue_fill_super(struct super_block *sb, struct fs_context *fc)
  {
- 	struct proc_fs_context *ctx = fc->fs_private;
-@@ -334,6 +360,7 @@ static void proc_fs_context_free(struct fs_context *fc)
- static const struct fs_context_operations proc_fs_context_ops = {
- 	.free		= proc_fs_context_free,
- 	.parse_param	= proc_parse_param,
-+	.set_ns		= proc_set_ns,
- 	.get_tree	= proc_get_tree,
- 	.reconfigure	= proc_reconfigure,
- };
-@@ -346,9 +373,13 @@ static int proc_init_fs_context(struct fs_context *fc)
+ 	struct inode *inode;
+@@ -453,9 +472,15 @@ static int mqueue_init_fs_context(struct fs_context *fc)
  	if (!ctx)
  		return -ENOMEM;
  
--	ctx->pid_ns = get_pid_ns(task_active_pid_ns(current));
+-	ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
 -	put_user_ns(fc->user_ns);
--	fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
-+	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
-+		ctx->pid_ns = get_pid_ns(proc_sb_info(fc->root->d_sb)->pid_ns);
-+	} else {
-+		ctx->pid_ns = get_pid_ns(task_active_pid_ns(current));
+-	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
++	/*
++	 * Reconfiguration creates no superblock, so it needs no IPC namespace
++	 * and keeps the user namespace of the existing superblock.
++	 */
++	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE) {
++		ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
 +		put_user_ns(fc->user_ns);
-+		fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
++		fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
 +	}
  	fc->fs_private = ctx;
- 	fc->ops = &proc_fs_context_ops;
+ 	fc->ops = &mqueue_fs_context_ops;
  	return 0;
-@@ -371,7 +402,9 @@ static struct file_system_type proc_fs_type = {
- 	.init_fs_context	= proc_init_fs_context,
- 	.parameters		= proc_fs_parameters,
- 	.kill_sb		= proc_kill_sb,
--	.fs_flags		= FS_USERNS_MOUNT | FS_USERNS_MOUNT_RESTRICTED | FS_DISALLOW_NOTIFY_PERM,
-+	.fs_flags		= FS_USERNS_MOUNT | FS_RUNFD_MOUNT |
-+				  FS_USERNS_MOUNT_RESTRICTED |
-+				  FS_DISALLOW_NOTIFY_PERM,
+@@ -1613,6 +1638,7 @@ static const struct super_operations mqueue_super_ops = {
+ 
+ static const struct fs_context_operations mqueue_fs_context_ops = {
+ 	.free		= mqueue_fs_context_free,
++	.set_ns		= mqueue_set_ns,
+ 	.get_tree	= mqueue_get_tree,
  };
  
- void __init proc_root_init(void)
+@@ -1620,7 +1646,7 @@ static struct file_system_type mqueue_fs_type = {
+ 	.name			= "mqueue",
+ 	.init_fs_context	= mqueue_init_fs_context,
+ 	.kill_sb		= kill_anon_super,
+-	.fs_flags		= FS_USERNS_MOUNT,
++	.fs_flags		= FS_USERNS_MOUNT | FS_RUNFD_MOUNT,
+ };
+ 
+ int mq_init_ns(struct ipc_namespace *ns)
 -- 
 2.47.3
 
