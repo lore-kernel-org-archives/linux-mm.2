@@ -1,176 +1,148 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1E0B606A335
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B14F606A330
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=vWgNs/E5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S90cbrn3
 Received: by kanga.kvack.org (Postfix)
-	id CA9926B05BD; Mon,  7 Dec 2026 22:46:19 -0500 (EST)
+	id D46656B05BE; Mon,  7 Dec 2026 22:46:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C81666B05BE; Mon,  7 Dec 2026 22:46:19 -0500 (EST)
+	id D1E9D6B05BF; Mon,  7 Dec 2026 22:46:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B706C6B05BF; Mon,  7 Dec 2026 22:46:19 -0500 (EST)
+	id C33C26B05C0; Mon,  7 Dec 2026 22:46:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2E1536B05BD
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:46:19 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id A5A5A160B63
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:46:18 +0000 (UTC)
-X-FDA: 85519428036.29.CEAFE30
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	by imf15.hostedemail.com (Postfix) with ESMTP id B5F8EA0007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:46:16 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="vWgNs/E5";
-	spf=pass (imf15.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.52 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796701576;
-	b=HkYkZIPi4KnomMy9boBOEkLdFJW4IYJtto5k3x7em9tMjlT8YYSFDwXsqYW8YJSYJWdPWP
-	w6wOiWRydnE2NVMg5SxIjALivq6BQIYiDvdSAO72SD4yfknNC0HSBqOh4htr931WgNOtBB
-	Q3a2Ugwoz6fgGtHk6kOa+bEfbQUks0s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796701576;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 2B32C6B05BE
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:46:29 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 03637A8843
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:46:27 +0000 (UTC)
+X-FDA: 85519428456.17.AC85AAC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id D3E271C0004
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:46:25 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S90cbrn3;
+	spf=pass (imf20.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796701586;
+	b=qGB83jpdIM1eOzIvyWTP9z5JigZMYm3ZRIDxSSFYWE40UwQU1+lMCoJPaUdiCRVHjy7Zy4
+	RylXRLGd2RphnekrL/rKCkT0KQxQvvpGSx22oGDonWhksL7Qu4yVMyIEAO87Gej4M28wGj
+	qf54RnS1/P2qvwGSamFYqG37ek3LQNs=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796701586;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-	b=zg0ih8vTpShY9W+Nqc+BkUAj+c8mLqLGx/X22sRhWThBeK07h/pr6tlJ0HByxj/sArmDyp
-	IBF2JaGG1obwT7xdnPbckSTFeFCbIA7VKZ0W+a6n38wHIX0nRBzjbxhfpbGAatxzYcsQDL
-	rfDM5s+OCBUpAPPIbOv6xpNSFjEw0KM=
-ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="vWgNs/E5";
-	spf=pass (imf15.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.52 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1727062f8f.2
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 19:46:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796701575; x=1797306375; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=vWgNs/E5p7K5l03OvqPwDaYJt6hb/PIFXXDLuXxaQAR5dnq/532fiwjhtUZDZSLXay
-         XZNApfze5QYznEgcU43pcbGr+rNZ0/e0PWP/Da91jNndg0IoEbR1E8aMxyL9wd2Higu4
-         ehgiuQpStwzPey7QVU2wDLay1dfzsa8YbLhpo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701575; x=1797306375;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=i7ZRHPIQfYw5D+iWzYySFwL62mry2VkFE0APcnGq0QCXnRMVUnkc3M4LH23ay1QkbM
-         mtFcIcMFib7ZQq2JhnuePcqZ9re23cBE0HBN/jIsdZ5+MMaW2lofN8UrsymKgaD4hCxT
-         MNROTQkVNRHtDcE5f9f6ZkRA5CdGAILB71JpUSp5HNjeuCV+XKquau3c8H1v9iEan5wU
-         NIg6TM8hF/dtnJWaCpM4OBWKI8S29rzKKs2q+fnn6sbKpiPb/wSzaQhGzEIVWIPcaaDK
-         V6fXK0MTesbNrxCGUCyE1VuDWHDqyXYnn3h+mHztDpGcyB9lr4BPBSkNuRsM27qqT6zC
-         guug==
-X-Forwarded-Encrypted: i=1; AL+hErHVSWFH/KVKxfgPCZ8g+/8dRTBQvgS5MdDOLMe+vg5yiwRZySf/+wMxD8PyMINwlOx1zO1ssbMlRA==@kvack.org
-X-Gm-Message-State: AB4q+uGmd6XJXHwO7KWuDNqhOUfsWWyMqD0mFlh11LgRtvAZMlYGE5Co
-	5mREbUsqoQ1ktQjz9cBf+hcY+4PRjqZNvOfQSd1NnXs6AP/HBNGTqUYi20NgcctIUe8=
-X-Gm-Gg: AZFdTZf8jIa/LJ8QvMryOuJxowTyxtx/MoG1cv+Kbf2aqpg6UfKQom7kW0cPGM7isub
-	QsNGIi0ofbimk4mrzReIC0pudySP9bbUKqgB2r95u6sDmxkhLrxGYbnoX9MtKnGLBk8WRGZqKTe
-	kS9r5ksYWh5rn9Eu9N4M6xrefS1laWjdujRlhOt65LeJ4T45I305/CDz656R8b4cDqcSzNg/eca
-	UcUes/pBTtKm9K0juEyFh/sPDb9u6hOOjeHPlRm4Nbv7q/P760D6sda2jde5pLPKAqRkrmtxw/l
-	kvbT3nd0huoBNxq7/mV8O1O/eAyLY8tZ5T92/hUTKG//g25QbtXuTCwdj/0c1SYYi6Nc8d4/muH
-	bzTleHKjwCYqq59QQePMxhsoIjQQNdqrdZP6w6Icxj3zWRm/AprGFR8quX7jxnBD0uMsDrXPrIs
-	rcTEwbNGV3SiyMkuCSeTDgeaFExjQ9NvM3VLP0gWuHjjbcrFMN2bJPvAMsoXZcH4GVgT06Jsxgi
-	ArO1nQxOgglGOVS3LNOcx/dzjIWKdkWIgc+Xz56+vTfsrKR7fR0Cm8/kT6cXEcgHeH+lKKWYLOn
-	grJtDzm97aKE0BqDJVrygP6TKoHwuZ3oCqVW4MtqEIX+ewf7JnOBFs4LLuGCMBVRgtf8bAer9u8
-	YXCfC6FtaD9Xy2vyNG1hHOtIuThzNqHd4b6WocizuO380sbL3+UnVZ1TVRnI5Er4ECITqLapiCS
-	cRoq7+2RoLO3ZQIm2gOxjpnwmvEu9PJEdDvKBLKNtBQny1oyN6BlclTIbTQ84X
-X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr24127695f8f.9.1796701575279;
-        Mon, 07 Dec 2026 19:46:15 -0800 (PST)
-Received: from [172.18.0.2] ([37.120.207.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc422sm4900297f8f.37.2026.12.07.19.46.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:46:13 -0800 (PST)
-Date: Mon, 07 Dec 2026 19:46:02 -0800
-Message-ID: <fc20abc860f63154161465bcb7b0185ec90e1f59.1796692823.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796692823.git.chris@chrisdown.name>
-References: <cover.1796692823.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
-To: Andrew Morton <akpm@linux-foundation.org>,
-    "Liam R. Howlett" <liam@infradead.org>,
-    Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jeff Xu <jeffxu@google.com>,
-    David Hildenbrand <david@kernel.org>,
-    Vlastimil Babka <vbabka@kernel.org>,
-    Jann Horn <jannh@google.com>,
-    Pedro Falcato <pfalcato@suse.de>,
-    Mike Rapoport <rppt@kernel.org>,
-    Suren Baghdasaryan <surenb@google.com>,
-    Michal Hocko <mhocko@suse.com>,
-    Kees Cook <kees@kernel.org>,
-    Andrey Vagin <avagin@gmail.com>,
-    Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-    Shuah Khan <shuah@kernel.org>,
-    Oleg Nesterov <oleg@redhat.com>,
-    Masami Hiramatsu <mhiramat@kernel.org>,
-    Peter Zijlstra <peterz@infradead.org>,
-    Jiri Olsa <jolsa@kernel.org>,
-    Thomas Gleixner <tglx@kernel.org>,
-    Ingo Molnar <mingo@redhat.com>,
-    Borislav Petkov <bp@alien8.de>,
-    Dave Hansen <dave.hansen@linux.intel.com>,
-    "H. Peter Anvin" <hpa@zytor.com>,
-    Andy Lutomirski <luto@kernel.org>,
-    Catalin Marinas <catalin.marinas@arm.com>,
-    Will Deacon <will@kernel.org>,
-    Mark Rutland <mark.rutland@arm.com>,
-    Huacai Chen <chenhuacai@kernel.org>,
-    WANG Xuerui <kernel@xen0n.name>,
-    Paul Walmsley <pjw@kernel.org>,
-    Palmer Dabbelt <palmer@dabbelt.com>,
-    Albert Ou <aou@eecs.berkeley.edu>,
-    Alexandre Ghiti <alex@ghiti.fr>,
-    Heiko Carstens <hca@linux.ibm.com>,
-    Vasily Gorbik <gor@linux.ibm.com>,
-    Alexander Gordeev <agordeev@linux.ibm.com>,
-    Christian Borntraeger <borntraeger@linux.ibm.com>,
-    Sven Schnelle <svens@linux.ibm.com>,
-    Vincenzo Frascino <vincenzo.frascino@arm.com>,
-    Paul Moore <paul@paul-moore.com>,
-    James Morris <jmorris@namei.org>,
-    "Serge E. Hallyn" <serge@hallyn.com>,
-    Jonathan Corbet <corbet@lwn.net>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    linux-mm@kvack.org,
-    linux-hardening@vger.kernel.org,
-    linux-kselftest@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    linux-security-module@vger.kernel.org,
-    linux-trace-kernel@vger.kernel.org,
-    x86@kernel.org,
-    linux-arm-kernel@lists.infradead.org,
-    loongarch@lists.linux.dev,
-    linux-riscv@lists.infradead.org,
-    linux-s390@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=MZVnu/SQNiQiIqbNqAU3spQVPQjjK4gsRwXCinCfeqQ=;
+	b=7xhKkhgCQ/uJu2G5xS1A1y2ybX1hB9trFMLS+BiqznqNRqm39HNumklMvqgOF5IrBC9csz
+	jQBvTYJshHxn3q52MLUTVRAIEt2EF5xJjUI1uFCI3WkD5j43CHnIEGyIoYA3lDaUfiTgTg
+	098aej7y4RB8UDi1mdSZHm1LXXNXdTk=
+ARC-Authentication-Results: i=2;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S90cbrn3;
+	spf=pass (imf20.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D596D4568C;
+	Tue,  8 Dec 2026 03:46:24 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796701584;
+	b=Z8D4rVkSShI15gKgzAM4HpppfdUFMoWVvFcDYjreF/FrMNZimmrQZCcxkk03EPrpNQLh
+	 f5tsdYMQIhyBpbNUHcqZShJ5UAPIBE/HIwLeUpbMKrT2m9ncCoaAKGJQmd23+8t6S2Xrm
+	 OOAj7r8V8mX70nG2JN7Joi4b8c/o95VvImFyWBuqEUv46KQOjKbcIvax0oLmmT2KDrK6z
+	 cvWJ7qYsK/XArVPLF5l3f7KyARpXjrfCkSeDb6fan9F6iuxne4sSIl1f0Am9ga4DlKLV8
+	 pShYur659MLlzC00/pLTB6LTbQiwBRUsyMHZ3g77HEXdjeaCBk1JohLhIcJ/7GZf2Mg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796701584;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=MZVnu/SQNiQiIqbNqAU3spQVPQjjK4gsRwXCinCfeqQ=;
+	b=YTH3cpgmDPGqdnrglBrAkSX3xdjbkpuLOpYMRiQPufYOyLhzdKLVV6IokjO9o0+K8gAp
+	 0M0QG1s4i61i/wF6gBnSceT6pWuTByaa2DlTWyW0fkKSNXQtJlN4XMWQWBffOpbNaF1Su
+	 wGqAJvcgr4oEZgxpFYohssgimCh0falOxLjMdtuDrTVoiBm1O6G91Pfk4odeNw5FbF6ec
+	 zBvtS5Yb296mCgqaODhYyn81N9ie5zB+k+QtGqElNe7Ax/MAHK/yLR5L4RAl492hZOnPU
+	 NSoD9PogaaT+n1DoH8EubrZaZwW8fTBJSDQ4pTWaSCX2h3/gCbiqvafs9UVpQ4zEl5g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1CC791F0092B;
+	Tue,  8 Dec 2026 03:46:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796701584;
+	bh=MZVnu/SQNiQiIqbNqAU3spQVPQjjK4gsRwXCinCfeqQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=S90cbrn3Dsb5kLvSDJt3buClArcFl9S21ws8wDXnFYfQXiOylAXJwska7+Vm8d4Uh
+	 l9RFBjEm34svBLLo5kokmcBW51nRBxChnpHGi/9eE9uyhh+eUBGrRaUpx23+hteUZh
+	 P4gyX1ttMTYvOWo6C3biDCZMYt/zUdkT+NHos+TwDz7vPyN5uCFkytiSdTbschh/mc
+	 h/lDfybNW77pRiqKah72QCUDsJ9Bv2hS+m7Bi86NiMpfnWkK/+ZT08VvvYNIa0oIVD
+	 TKSlGknkRL8jCLRUdeKrqY+InR220OmCU41KBwXB+kzqoUgxzj/aYHpLVQGh/Ba8T7
+	 T4j7EjGcGAHUw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 88AE451103;
+	Tue,  8 Dec 2026 03:46:23 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Tue, 08 Dec 2026 12:46:24 +0900
+Subject: [PATCH v2] mm: fix /proc/kpagecgroup oops during large folio
+ allocation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-kpagecgroup-alloc-v2-1-06a9ba0f700b@samsung.com>
+X-B4-Tracking: v=1; b=H4sIAI99F2sC/32NQQrDIBRErxL+upYoxEhXvUfJwnx/jDTRoI20B
+ O9emwMUZvMG5s0BiaKjBLfmgEjZJRd8BXFpAGftLTFnKoNoheSiVey5aUtoY9g3ppclIKPOjHL
+ sUEwKoe62SJN7n87HUHl26RXi57zI/Nf+s2XOOFPE+xqpeoP3pNe0e3vFsMJQSvkCj5SixLQAA
+ AA=
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ Matthew Wilcox <willy@infradead.org>, Zi Yan <ziy@nvidia.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+ Harry Yoo <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796701583; l=6289;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=SL7IMzbTeNZJdEE1UZRbSPP5BHs0jgkcwmvcYe43VXg=;
+ b=jb0BfLiAP62dCjbE+xCL1FlfFdWNsDiNdFX7zr6izKG8L8eDsJ6zz0b6fX5S2nlZ40jlPZMoz
+ rRDsW6Xo9nAB6SZeJ/wdByGG7yRtp+ATPXu/kLqpXZJCWxQSGgUe2/v
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: B5F8EA0007
+X-Rspamd-Queue-Id: D3E271C0004
 X-Rspam-User:
-X-Stat-Signature: fnzd1k3do5k9exuytgf75win4j88sa6f
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: m76i3kdc4uy9fzymrmscjeox63yzfb1y
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796701576-76809
-X-HE-Meta: U2FsdGVkX1+DtP4I/YvozWzReZaUFopl0zvoh3JRUIzgoJAHj8vStEJp148R8o0ITkOGzHXWordp3U9cyaJtUyCknyiTCED9Rj1FOYWd8UY9CS5Q3unkf2JxSDsGEr2gB3iAnk6q0eBu7s6KrX/bpZrIA24bI3q5Om61m9/ZMV8KnLMcj7j7mPG+1tukhRcU+yNJycxc5ameJVhtz9HKFdCv6ReGvIUudh7D/wlKv1+ej1R0x69qQkyD1ynZDE3RVU5LyHFEMFdOggHOR0bvCTH1NpzM8NNg06uKmMeTVMfW+aCObwBoh2SeSDzePDuHboD0lFM2o1v5pgHUbmCn8wiUTMIzWgzynY2fn8zmvk+HUgEkzDGw6ojP5bjc3ZnaYMzJAapoLDcB1JZu9BUOC95xCuOcflxDz+YZ+zJgiybKNM//Mm6rNGc5aI3fYn9PlgKzW2DuPVq6v3IEoTTena3iupilceK4Att+9h/R5REypfNW+3yIU8AH5FvTOdPGP1qqE3eMiyVbhTbfLCoMiOVlXOxz6ucsUQ+5XWjtkGrInFhACh5geaYthO1rK1fWd2tnStaN8kkxpq2aHsX8kg0FpPzjSnM+rZlNTTht2VB6QFd2PCmovKfmSQWBS1W4uB3/52cWc0weMJQNo73zSihhcYatn0c9vIQMrY3eVjyax45UWgdLjKxz+SsnKKCE/ec+LXdrE9zzBSz49+diOCDAAyurb4+6QC3/EZY19D9Ym0ByuI916PPItXDH6JRK7U0EaZH0ShzZg99jB+1lnarlQ3HqafEDiu1Q92TH9/9cuamVD8CprzyHCytsi8Q7Y0g9GwNgMscxx6Jb55zOd8JoQh6zmIE5Ql1nWHNYPj4VYr7bahwY0Uv69YnK+8Eki5roRbuisY9Hd43dE7nveATdC1aaYhywaIvqzFmkluGvUzJ2nwSxhVgTq9JK9TzDrjEOGbwGVL0XOJEwhRy
- goG/xxcl
- oA6EQdaqs2Tj25T4v0CxXuekUMUMXHJi5tTi0ZqV73a2U18NpB2XnTInjBNA3yFEqrG1UozPfgmjb7BPJu+mU9wfl8pDFdTuZTnzj6WkJfCG3Ft9S/H4sd9VmmbHo/BGzCYtjePnfQmG5do2Ok5EFKcPy3tm2C+yOHYr3J/D5QdvQbOZplnhDK+Xe34rSYGxVt5oQi/HXJ+m7+oDTjc9AamFlS3gDrctEeyHqDLjjdY6USr14J8Bg8IAb5gmMJ0s9IoVemR2+Ex72WlRxlK4LPSKH+iPtyQXhwz/4b0bxJupv6sRbqxciQ+Ac67SZw0yrWBmOzT1WZ8IwYVS5UONaITDRlh0SLXn8zGeElOEFD9H8+hDF8LVJZqe2CwHbMiRZ6m1m2boll7yJn2ytk8Cliug5I0xDB2FnPa0hTb7ZR4rycDhaG1CdwnGDOhDZmU2dXlunWXw09MmY2pqvzwPmCcSPz8LFw1mWi0oawvTm/RmRXJClR9wITm9jQBS9ohuHQVSS5UqvWlbB0+2UNTc5iAwJ9CZtc3zKkgP3Xz4aIYaC/AHlu/UFjWK67VdAfEQTS1MDxJ8tVkwA8/0n50ixPXOdc04FyrmByUtJGWtAQi90DYMFd1KluCZ6wby7WtgFKERJY/tCTl5q/fGJB3/UD9AZjkjsvzUFxpnTfuHEQH2opMC4dUkFpNT3yiqdoFtAm5TFzjhlx0dAKMiKG3LQ+OG6xgPBS3bLi7doakF24Ga5eoiAOBrZLvd1luOiIRkinrvmSCQgA6DsMQisl38v/reV0J+7HTX4xrmWdmu9wkOpbTShOfrTQfKQNlIHcQEOs/1ByRMatV+yfjmwkoYDwLPheLkhG1Ol6expz2iGc4Z64T6Y2LZqntc220DDjl28uBiwYAhZsGaQRLClEwvmUywie772vZAX+e+naduxIO/PtlM9nPI3iZ81VgyDQ3hNANuH
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796701585-735962
+X-HE-Meta: U2FsdGVkX18aKL8oZHNTL+4GioSB6mFwnKS1GwPUVIvGBD5TKP5EwxJJBKVsLUC/N2GYmhc1d9IhkczHJm79zEcRwnbT8N3l2xVIXK/LIHl1rZnuiAAzFJXDnH8WtlDHKHFq/MD8AqEs+2379eBcYrbcgHNnUsLYXLxIPh5VyTN6z670pDbO1czFfa1T4PNRGVO+H+PyYKfG+yj2i4xUDAhMnRdUTC2Tcv6fZnJK7vcwp1Cn05tiSypVIsYXG/JAZ3eJ/RvA0ZKVG15nnMcx+rpNZg5CWys5CTLauANpGb2Kg0LJqQTMS19Xlz3jyzm5i+TyTT0EfU2xmws8aXqLbSeJkwkFAF08PKLVDF3V4C03JrrQWleqHDVDDwFXgP4jGLfGoSYwUUt+TVNTi3APKF4x9cZptldkyisWmd3QIgbLm03mZx3W41I8/HZQUmOZoV5sjsL8sqLxI9+J8H/6xgiAt+LVPylKM5iRz6B/3EPBoVSReOzmALHRcQzBjP6I4z6TChswqMsC9tx5G6fxs7wAMDNe5VjWhECTroAR5AZjS+qLHLnkhEkZF1W30YZQ9rdqe/on3G5xqbGYDCPJmcIKX0k6tODwUObvwg/8xXh9ZfSY2Z7jjcoMKQOOOLLojNDSjF3gA7c0QjN7aebyNboFNPkZGwz+d8DfIyVP1RNA2veFd9EBagp7j4cY5tIfFcwCrCE6VDUzcUWue6OXiIrHRcND0v1m3BKWsUEhVrY7AhULhDXYimHbBxK5e/Iotjh1htIhFgmXDsTZBFPwwJw75UKgH8GypeMBDINor6m8v/731r+q2HayyJy9kGHmqJ+KyQ2kBebst7knb2aOima6YwAgNFdFMV0Qs2LcqxyzGv8KDIGw17XRJL+zpqhMTcx+D1CJwJ2W4FlJHiIrYdN8QXJhFe4rKpq1+hvVEJYUatSpdNAsFWXGLSr+b2sk2nGMEwCuxXFbPcaqv2Y
+ inNfZ0dd
+ IUM6N+e6cvzk7KJXQDyMlHmWGoDJAdLmveh3ikSMhYJ/x8yVIYeCWDPgc43B/OlFyY7Vx/pjJPlO8PkPAU4ufBlY6HklLKQa5XVJyfl5WJ3cnc9DEorFwY1bNigrgJpt+QgWNqIWOkmp6rB4sr6rG2jeEQaMD/tKJ9KxDvmtDBo3lkvOQbK6Ma9CkN6q26/QAIMBT8wCxJhwHIaKRz3+RI/H6Urlo1dXnqgST3zQQKtlnfTp1jajzHLBLS6/bJrn3ivnuMamlY9Rv4eXqIbwTI7/mqaMJQHR1ZnrRcc7xf+SraMPyvkiDZdhKr2KZCS8RXdJuZrdNAFDDuVnRJPuHhV8SrG6tdAyiO+USZdaML3gQaAot4nKekpWjzKEOc2TDS7tgfGWrgHsxwCn3eAEG0mKxfWY64cLsGqlouCFkm4FI1OBn8GWc7IiS3JJb4N3Y67/o710MVdCnt9MzZ2HYaXewqxC52MTSpjdx2c6QYEwCPNYu4kigHyLb8v73dy0yozdP4sK4dKD6pwca69/5NPx5wosqkY5UJIjrRpKpVNngqfRpCriPwDw+gF+DWC4UMtfFVgY9zjzC5tI98xXIKfP0atcf3mgkOlGAK+xG92X2VXiNp3yJZCzuGxdo6dyKgpZf3HEJ9tKwJuMppnX0SxcAJ1w7LCv9C9ztukyFgG1wmjgNzRoLnjK77Mpsd2qm40faJNvd9XWxsZ1IANjUA7SuAUFH/si06BkmHaKqZa0h/MU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -179,172 +151,166 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
-as the vDSO, when they are created. These are read-only or execute-only
-mappings which every process trusts, so sealing them means that a memory
-corruption bug which can pass a bad pointer to mprotect(), mremap() or
-munmap() can't be used to make them writable, or to move or replace
-them.
+From: Daejun Park <daejun7.park@samsung.com>
 
-However, sealing can only be chosen at build time, and it breaks
-software which moves or modifies these mappings. This is not ideal,
-since hosts which want sealing and hosts which run such software then
-can't share a kernel.
+Reading /proc/kpagecgroup can oops when a large folio is allocated at
+the same time. Reading the page_owner debugfs file can oops in the
+same way. Both need root.
 
-For example, at Meta, we build sealing into the kernel for our VM hosts,
-and we'd like it on as much of the rest of the fleet as possible. The
-problem is that the rest of the fleet also runs things which it breaks.
-As one example among many, Reverie (which our deterministic execution
-tool, Hermit, is built on) patches the vDSO of the processes it traces
-by injecting an mprotect() [0]. So right now the hosts which want
-sealing need their own kernel image, and this option is one of the
-things which forces that.
+page_cgroup_ino() can see a free page as a folio and then load its
+memcg_data after prep_compound_page() made it a first tail page. There
+memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+objcg pointer.
 
-So, to improve this, let's add no_mseal_sys_mappings. That way one
-kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=y, keep sealing on
-by default, and turn it off only on the hosts which need it. Kernels
-built without the option are unchanged.
+A PageTail() recheck after the load misses a folio that is freed
+again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
+instead, so the reader gets no memcg. Make _nr_pages an unsigned long
+to keep the bit in bit 0 of memcg_data on 64-bit big endian.
+page_owner tests the same bit to print "Slab cache page", so also
+check PageSlab() there.
 
-Since sealing can now be turned off at boot, MSEAL_SYSTEM_MAPPINGS also
-no longer needs to depend on !CHECKPOINT_RESTORE. The option is off by
-default and already documents that it breaks CRIU, so let's drop the
-dependency. For the same reason, the documentation no longer needs to
-say that it can't be enabled universally.
-
-Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html # [0]
-Reviewed-by: Jeff Xu <jeffxu@google.com>
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Fixes: 4996fc547f5b ("mm: let _folio_nr_pages overlay memcg_data in first tail page")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/f53ea242-be39-4031-b860-f7c4f7b1c11c@kernel.org/
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
- Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
- Documentation/userspace-api/mseal.rst           |  9 +++++----
- mm/mseal.c                                      | 12 ++++++++++++
- mm/vma.h                                        |  5 ++++-
- security/Kconfig                                | 12 ++++++++----
- 5 files changed, 36 insertions(+), 9 deletions(-)
+Tested on x86_64 with KASAN (mm-new) in an 8-vCPU QEMU guest: six
+threads read /proc/kpagecgroup at head + 1 of PFNs where another
+thread keeps faulting THPs in and unmapping them. Base oopsed in 4 of
+4 runs of 300 s, this patch in none. With a test-only udelay(200)
+before the memcg_data load, base oopsed after 0.23 s and this patch
+ran 300 s without one. Not tested on big endian.
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae98..3d01876de9d9 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4606,6 +4606,13 @@ Kernel parameters
+The huge_memory.c hunk updates a comment from "mm/huge_memory: set
+memcg_data before a split page leaves the folio". With this patch,
+that patch and "mm/page_owner: also check PageTail before reading
+memcg_data" only make a split report the memcg (by code reading).
+
+Changes in v2:
+- Subject and opening paragraph as Andrew suggested; drop Cc: stable.
+---
+ include/linux/memcontrol.h |  6 +++++-
+ include/linux/mm.h         |  2 +-
+ include/linux/mm_types.h   | 14 +++++++++++++-
+ mm/huge_memory.c           |  2 +-
+ mm/internal.h              |  2 +-
+ mm/page_owner.c            |  6 ++++--
+ 6 files changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 72a2a385b35..2ac07098ab4 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -365,7 +365,11 @@ struct mem_cgroup {
+ extern struct mem_cgroup *root_mem_cgroup;
  
- 	nomodule	Disable module load
- 
-+	no_mseal_sys_mappings
-+			[KNL,EARLY] With CONFIG_MSEAL_SYSTEM_MAPPINGS, don't
-+			seal system mappings such as the vDSO. Sealing them
-+			breaks software which moves, unmaps or modifies them,
-+			such as CHECKPOINT_RESTORE (CRIU), UML, gVisor and rr.
-+			See Documentation/userspace-api/mseal.rst.
-+
- 	nonmi_ipi	[X86] Disable using NMI IPIs during panic/reboot to
- 			shutdown the other cpus.  Instead use the REBOOT_VECTOR
- 			irq.
-diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
-index 060c9829306b..0efdc5469085 100644
---- a/Documentation/userspace-api/mseal.rst
-+++ b/Documentation/userspace-api/mseal.rst
-@@ -143,12 +143,13 @@ Use cases
- 
-   If supported by an architecture (CONFIG_ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS),
-   the CONFIG_MSEAL_SYSTEM_MAPPINGS seals all system mappings of this
--  architecture.
-+  architecture. The ``no_mseal_sys_mappings`` kernel command line parameter
-+  turns this off.
- 
-   WARNING: This feature breaks programs which rely on relocating
--  or unmapping system mappings. Known broken software at the time
--  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--  this config can't be enabled universally.
-+  or unmapping system mappings. Software known to break with it
-+  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+  and rr.
- 
- When not to use mseal
- =====================
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..271b44e628c5 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -7,6 +7,7 @@
-  *  Author: Jeff Xu <jeffxu@chromium.org>
-  */
- 
-+#include <linux/init.h>
- #include <linux/mempolicy.h>
- #include <linux/minmax.h>
- #include <linux/mman.h>
-@@ -16,6 +17,17 @@
- #include <linux/sched.h>
- #include "internal.h"
- 
-+#ifdef CONFIG_MSEAL_SYSTEM_MAPPINGS
-+bool mseal_system_mappings_disabled __ro_after_init;
-+
-+static int __init early_no_mseal_sys_mappings(char *buf)
-+{
-+	mseal_system_mappings_disabled = true;
-+	return 0;
-+}
-+early_param("no_mseal_sys_mappings", early_no_mseal_sys_mappings);
+ enum page_memcg_data_flags {
+-	/* page->memcg_data is a pointer to an slabobj_ext vector */
++	/*
++	 * page->memcg_data is a pointer to an slabobj_ext vector. The first
++	 * tail page of a large folio also has this bit set, in _nr_pages,
++	 * and holds no pointer.
++	 */
+ 	MEMCG_DATA_OBJEXTS = (1UL << 0),
+ 	/* page has been accounted as a non-slab kernel page */
+ 	MEMCG_DATA_KMEM = (1UL << 1),
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index abd427c1364..7f03468a11b 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -1913,7 +1913,7 @@ static inline unsigned int folio_large_order(const struct folio *folio)
+ #ifdef NR_PAGES_IN_LARGE_FOLIO
+ static inline unsigned long folio_large_nr_pages(const struct folio *folio)
+ {
+-	return folio->_nr_pages;
++	return folio->_nr_pages & ~1UL;
+ }
+ #else
+ static inline unsigned long folio_large_nr_pages(const struct folio *folio)
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index 4c576e24ce4..026f8de2b72 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -462,7 +462,14 @@ struct folio {
+ 			atomic_t _refcount_1;
+ 	/* public: */
+ #ifdef NR_PAGES_IN_LARGE_FOLIO
+-			unsigned int _nr_pages;
++			/*
++			 * Overlays memcg_data, which lockless PFN walkers
++			 * read when they see this page as a folio.
++			 * folio_set_order() sets bit 0, MEMCG_DATA_OBJEXTS,
++			 * so they find no objcg pointer. unsigned long keeps
++			 * it in bit 0 of memcg_data on big endian too.
++			 */
++			unsigned long _nr_pages;
+ #endif /* NR_PAGES_IN_LARGE_FOLIO */
+ 	/* private: the union with struct page is transitional */
+ 		};
+@@ -524,6 +531,11 @@ FOLIO_MATCH(flags, _flags_1);
+ FOLIO_MATCH(compound_info, _head_1);
+ FOLIO_MATCH(_mapcount, _mapcount_1);
+ FOLIO_MATCH(_refcount, _refcount_1);
++#ifdef CONFIG_MEMCG
++FOLIO_MATCH(memcg_data, _nr_pages);
++static_assert(sizeof_field(struct folio, _nr_pages) ==
++	      sizeof_field(struct page, memcg_data));
 +#endif
-+
- static bool range_contains_unmapped(unsigned long start, unsigned long end)
- {
- 	VMA_ITERATOR(vmi, current->mm, start);
-diff --git a/mm/vma.h b/mm/vma.h
-index f519d13e119b..82245fbdf250 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -799,9 +799,12 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
- }
+ #undef FOLIO_MATCH
+ #define FOLIO_MATCH(pg, fl)						\
+ 	static_assert(offsetof(struct folio, fl) ==			\
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 15acb509d3e..2b19b56080b 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3860,7 +3860,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+ 		 * clear_compound_head() makes new_folio visible as a folio to
+ 		 * lockless, reference-free PFN walkers. In the first tail page,
+ 		 * memcg_data overlays folio->_nr_pages. Set it before clearing
+-		 * compound_head so readers cannot mistake _nr_pages for an objcg.
++		 * compound_head so readers get the folio's memcg, not none.
+ 		 */
+ 		new_folio->memcg_data = folio->memcg_data;
  #endif
+diff --git a/mm/internal.h b/mm/internal.h
+index 8942e57744a..df0a04e9207 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -785,7 +785,7 @@ static inline void folio_set_order(struct folio *folio, unsigned int order)
  
-+extern bool mseal_system_mappings_disabled;
-+
- static inline bool mseal_system_mappings(void)
- {
--	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
-+	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS) &&
-+	       !mseal_system_mappings_disabled;
+ 	folio->_flags_1 = (folio->_flags_1 & ~0xffUL) | order;
+ #ifdef NR_PAGES_IN_LARGE_FOLIO
+-	folio->_nr_pages = 1U << order;
++	folio->_nr_pages = (1UL << order) | 1;
+ #endif
  }
  
- #if defined(CONFIG_STACK_GROWSUP)
-diff --git a/security/Kconfig b/security/Kconfig
-index a773985726a3..3af1b94665fb 100644
---- a/security/Kconfig
-+++ b/security/Kconfig
-@@ -53,7 +53,6 @@ config MSEAL_SYSTEM_MAPPINGS
- 	bool "mseal system mappings"
- 	depends on 64BIT
- 	depends on ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
--	depends on !CHECKPOINT_RESTORE
- 	help
- 	  Apply mseal on system mappings.
- 	  The system mappings includes vdso, vvar, vvar_vclock,
-@@ -64,13 +63,18 @@ config MSEAL_SYSTEM_MAPPINGS
- 	  No specific hardware features from the CPU are needed.
+diff --git a/mm/page_owner.c b/mm/page_owner.c
+index 4c040a06f31..d249c2fc4c8 100644
+--- a/mm/page_owner.c
++++ b/mm/page_owner.c
+@@ -575,9 +575,11 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
+ 	if (!memcg_data || PageTail(page))
+ 		goto out_unlock;
  
- 	  WARNING: This feature breaks programs which rely on relocating
--	  or unmapping system mappings. Known broken software at the time
--	  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--	  this config can't be enabled universally.
-+	  or unmapping system mappings. Software known to break with it
-+	  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+	  and rr.
-+
-+	  With this configuration option set, the feature can be disabled
-+	  with the no_mseal_sys_mappings boot parameter.
++	/* MEMCG_DATA_OBJEXTS is also set in a first tail page's _nr_pages */
+ 	if (memcg_data & MEMCG_DATA_OBJEXTS) {
+-		ret += scnprintf(kbuf + ret, count - ret,
+-				"Slab cache page\n");
++		if (PageSlab(page))
++			ret += scnprintf(kbuf + ret, count - ret,
++					"Slab cache page\n");
+ 		goto out_unlock;
+ 	}
  
- 	  For complete descriptions of memory sealing, please see
- 	  Documentation/userspace-api/mseal.rst
- 
-+	  If unsure, say N.
-+
- config SECURITY
- 	bool "Enable different security models"
- 	depends on SYSFS
+
+---
+base-commit: 322dd7b72d346339df1dbcb3fd48a9842b8fa2a0
+change-id: 20261208-kpagecgroup-alloc-e5db6b5c2f8c
+
+Best regards,
 -- 
-2.56.1
+Daejun Park <daejun7.park@samsung.com>
+
 
 
