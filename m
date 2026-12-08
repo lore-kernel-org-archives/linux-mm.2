@@ -1,93 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B60DB606A330
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 377C1606A33A
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:15:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcnDqYKB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwaJ0BbP
 Received: by kanga.kvack.org (Postfix)
-	id D1F906B05BD; Tue,  8 Dec 2026 10:15:27 -0500 (EST)
+	id 5A6936B05B9; Tue,  8 Dec 2026 10:15:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CF78A6B05DC; Tue,  8 Dec 2026 10:15:27 -0500 (EST)
+	id 557356B05DC; Tue,  8 Dec 2026 10:15:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C345F6B05E4; Tue,  8 Dec 2026 10:15:27 -0500 (EST)
+	id 494016B05E0; Tue,  8 Dec 2026 10:15:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A214B6B05BD
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:15:27 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id EC86A1C2152
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:15:25 +0000 (UTC)
-X-FDA: 85521164610.01.AA14F95
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 552842000B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:15:24 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YcnDqYKB;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 290796B05DC
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:15:45 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B68CF80C9D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:15:44 +0000 (UTC)
+X-FDA: 85521165408.23.93123BD
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 00E3540007
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:15:42 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dwaJ0BbP;
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796742924;
-	b=mNQ/VGStw6JM3bJ58WRBFItBRG97+DuywiwJjKRaHMUxbRODG62276GEH+63dNX2iw2myJ
-	REjj5tl26QzNHrXkIaFQm8OBnfqkyUfrXc0WD1NtrNOdPqkl1De0kjpY8npsfBULWKXdzB
-	8sYtfq4DDF7DFwAZPmXWAWTNJaroQc0=
+	t=1796742943;
+	b=g2hqs8PDrHo7csTX5Xd6VaCQf78K6H4sIYIVYSKKXlRY+cj5y0xxXimDv+bTYHta/rtNDA
+	MKml+ok5K9irm485zLocx+TbpGrYDpCX3q2lkRBQScg82GuCPnDZRd3z/6nc5rLT92DTa2
+	qk+XK1E6hLfHnGDfJpcJ6fjiEioqqXs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796742924;
+	s=arc-20220608; t=1796742943;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ROaoghjXROVVhtyaePAWQEhWsB3JNzAlXDQMH9iuP1U=;
-	b=hsxYQVXKkaSOnkBfEINOq6NRF2p2d9m5Dsobkc4ILYJuCZzZx65/gm53b0KvJnw3R3GB++
-	Mg1y7GAQ3q676zblq73LetmPJCgOQ52qJ80HqntrOyKBZkg0vBUe4/6jzbKy87yCznKDQJ
-	Pgn+Ry6CGbvCUf3raAjiivBWpEJUlps=
+	bh=nF9Tj0uJ8nSszreyU1u91AicH5GSxFJvkZGZvbN6i0M=;
+	b=kJ7AF4RfU+lq+YF6uvWIdXtMcNS60pjHEO8wmvWDq4nq3wNW6sqWSnJWOlMN1T5d7BqnIq
+	C4TasE7Y1H8NsX/gl2nXrNzYVR7wMF6hH4hw5xMTqHz1u95BmMVZWirpfjnVK6S1YNh3yb
+	+Vy3PHCgzTCuPElJnJBBuUBDCTzQE4o=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YcnDqYKB;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dwaJ0BbP;
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9986161EBA;
-	Tue,  8 Dec 2026 15:15:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF551F0092B;
-	Tue,  8 Dec 2026 15:15:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 27F2B407D1;
+	Tue,  8 Dec 2026 15:15:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A581F0092B;
+	Tue,  8 Dec 2026 15:15:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742923;
-	bh=ROaoghjXROVVhtyaePAWQEhWsB3JNzAlXDQMH9iuP1U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YcnDqYKB9e65058+eQwKsSY2KOEZmn6ib+F+p/xSo7V7ajoqIm5Da4S6Lq4r7SpdD
-	 czLY48+zizkHaxpRNY0yPYGMP5AS/GATsQ5VN3/EjiuHkomMu432dPiI4R09q/tKGm
-	 tXxQQH2LtAAwlaLamYJwP13XTC+y+gB3EBcmeZ1FeEMHocxzYvNdLd6rXMUItduxGe
-	 f/BaZ7nLfNvTYm8pTtNsPU0GowJZbgnC/IEQ+hBcOqp4xm35H2UNh56RBExkOjxfnE
-	 H3w9iuvuFu0QnkfxPGZVUQJKDITU+VTOTASa4VHvSBSE+G209GZNaaXWAzrdXlqqoV
-	 jCwgaiDGK8FtA==
-Date: Tue, 8 Dec 2026 15:15:21 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Kanishka Solanki <kanishkasolanki456s@gmail.com>
+	s=k20260515; t=1796742942;
+	bh=nF9Tj0uJ8nSszreyU1u91AicH5GSxFJvkZGZvbN6i0M=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=dwaJ0BbPjLRTT4O+3p5Z7zw1+qBtpApYHyCe1UF5KQwp2Y0CaL8OxgPHmzi9+ewyo
+	 BpB2nU59DPJJjEYZJVTowS8IizskiUZOx5ym91KmTGbyY3N5Z51xnB1yM0xAhgyrwk
+	 zwMga8ccsQ5NE9SNNkC7PaBNlAeobUR1L8z0N++0zvJH0VAOhGokI1b/uETDtAyJ/5
+	 oZkxHuA6lXv4YgEQipN88qqWfv6zO5drzjPwb5afO052OOoaCz0COVg2iILcssAYBs
+	 8ns3sVWX71CyFQ+mLoKiHiQORoWzQ/0jovxM1dQcCXHIFmLV/vidUG0ObqhBXoavbt
+	 quIrIoKpJUcqw==
+From: David Hildenbrand <david@kernel.org>
+To: David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>
 Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/page_owner: use per-CPU buffer for saving stack traces
-Message-ID: <axgcEs7KZ0QZhwve@thinkstation>
-References: <20261207175806.82385-1-kanishkasolanki456s@gmail.com>
+ Matthew Wilcox <willy@infradead.org>, Chris Mason <mason@kernel.org>, 
+ Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, stable@vger.kernel.org
+In-Reply-To: <20261207230805.3005925-1-kas@kernel.org>
+References: <20261207230805.3005925-1-kas@kernel.org>
+Subject: Re: [PATCH] mm/shmem: skip fault-around during hole punch
+Message-Id: <179674293823.4179.16777093799961741150.b4-ty@b4>
+Date: Tue, 08 Dec 2026 16:15:38 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207175806.82385-1-kanishkasolanki456s@gmail.com>
-X-Stat-Signature: dzacfnb63xnuhjcshc3p8w3ufdro96t1
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 00E3540007
 X-Rspam-User:
-X-Rspamd-Queue-Id: 552842000B
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796742924-473033
-X-HE-Meta: U2FsdGVkX18IdoT7jalLaRnU8gFgOz8QmYh6DWteqPdwdBJ4rhucGe6SE3AWHYUMkmMleczmpA6EK97N8gmm/0VLweGNqClSZgjhCjdiDw8HtFlyUV2aSyBN/gQc8Ll1s/EPrbYVnEfrmDlhZLo0waRRgc2ATJbKxhU/NsuXdMOPw0q5ro6306T3h+pL1nJscVta/Ql6Sa7+W/Qz/1Wx8mDQF13e6Mynti/apGTXRBtK00+Erutv7l+n8vi/6qURyHNGmixh+MwSo7mvwb+vMqV3OTVZrNeQOQ55fEt8CvNLKmh2vHJPQdkrIPLG0/jH/oi+6fC6AYCdJTMbQDyRggcdlXnA7sLgzh8eHs/Td8AlL2pnhYNDugx1laDdmUyxgN354xmCXjsmVg3VsM6X4wUlSsImZFcYgkolHBqyjnjkl4g1G4FWstDO0Duc5TCAcKGEZ2IBDPq3CBGgiaKnIXpyv57wJBB64I6lJzL17jxPSMJn4do1qglepvR+FucHuO/GxqcJlv5DuQ1jN6C8TmQ3SbUbg+x6RQuOcuRGri1xR38tFWk1bDhc77D329xkchgJH2agXgfDxjzy9TI1D22T3DQT9VG8JqM3YNtad28WGVn1oNJDGdqAO6gDPVCUbGv/I7K3281LykuTtpZNOUfNNyjob0fD2ccYwyaZlcN0TTctmPtYcF5FBB91PxOxQWaKupQ1vevvJg9YVGfGL4+CcLhWLFxsns5x/l+ilavC/ydLDcgeIY0F6PAElfWNa2fxOBpoJRYiZn71G/bFHMmVsJN1nULf11Xdc7iWqzFKG7jndtVfDixMS8OS5Ae+fZZWsIx298bYSukdkkH0VPoj9DHQgrSZclmbyndpdgpj1oVNlSHCMzFH2MvdX0bWtOfzxTlJRrzut9vufbZbHX7OzZXK0evq/KRSKrnBtCHWtzOPNn1KKt00F0g+wQG6YnZhvxBljxA7qOGzp1v
- dES231SP
- /2NyPm0ZpJ1IsQPoLjZko4ViO+JCJKNjJpu/GplNC7bNZzPK58dxGKFNQD5HVWG9VGDm56l1P/nRXjr7j/+wNr/Gl7QuH56f6RP4TKnbcWWciZiF3qGkq2kpbfTcH7a3jr4831lDKgDsMnDfpG4GW24jTLSuj44J3EVzpk3ewztyw96bDiw8wmb2Y5+8rtMIyIEDMm44iIfYhqcXFUQPxA30aSu6XvfMywO264PNjRzhIp0o1a8A0KY3SNR9JDUoFEB6omS3eTiAdLKACCx5RuBXtttNgtTHYPXRG3qs0eG2ZQym0TuFGEfCzA07UNlRdZE+LHbbKQYlLU5Vku7eeTNz2yZQLFQUfSefvmnor4lY5hcnF7OddjuWoCBcqMhXG41WGLsXa54QQP8vUVx7LCckc9sM0BLCbPZ185q2oIYvGybQdMZ2yeU3l/vEqa3kwv6SDlyHFMR64/DNfT9BrFsfpZ4fITMTVjZhQZNIOXaTPxR4j/UmPHVznCfEb8nPjiaVj5oMOv1Ou/FIbvYgoU91QySlACIss9TgEFId8/mJ6mV3KNz1HE1f4MV/GefjKwRbn
+X-Stat-Signature: t8pcy3u3qoabdtb1p1wfi1x5ow3z3bqe
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796742942-770382
+X-HE-Meta: U2FsdGVkX19iJ6abQJqUBbwrkmHw9zX1pt4oXwkyOrkEGATdlGUxnxynAU+DobF9AZHmQf/+eNDJxJVutLRzdIaGgyN3if206F3htTVSxjfK/E1tW3aeWjsRvGv6D3keSGKtgpZ8BLIogUpWstMMmm82Zz2HIo1HhnACcKtWdy3bAm7yU/3AzTagJCTvlITb+/cVC1aPttpCXvu52XxGnSGeMtMbvoh70HXLg1NNVK3ukxrRAtoXAV7Wt+qmfWVukD/qp/SVZNHB1IZBrgqivA0WDKzWRZI7u3qHXNKGmUSDEqlkVEIe1plFqMXg94+xEQ91rxyg9PeFg2Ngt5kKVRm0b4RspcQErgnW/F9sMZ07OH7ma4A+BNTQRIgT/uWKCb1wAFQc6Jjp8zoKnj839/rI86aNLWgLuls5eUNr6NU1rwGXFSwFAdTnv/VD/VnNvipgn5NPPtm15uC3IJBWMem4ONluK1qiWl8dJa8LTWffQSrsQ+27+STF5FZ42bglvqg42eJUteS+VEmbEP0xqs19O6pIaRWt+7iJW97nN3uc5O17ZGAHksI+HRzd89VwTemxXM/T5qBSUCqjXU1qXeUsYYqBuDaDrGkXXEfOQjRH4QhaKXwD9KP/yVCeX8TC3J85QZUVfX0t1vbnN61Az7FcR4v9ELv3kbwID3p4B/MpNoNHAoDZ1fLNWYcVQjCyK/F3kZ+uwGIXBPcaWYnNZqPx81qoWS+9qx9Ft/qQt3wElczfVSe7bMbcsM3z/nRZ5zBHGKnN9gWFRNTrUXOmXbFrZ+WBbWtGjaCRcrJRP7vAbQYRU0h3guBJqBIDrMtGLXK2WspMD/Hk8n47NNGxiL7IDWFUaoT3Nckh0tejmP5gMIbHHuLfna8Ac2HrYjXzG/Xv/szs6hJV7GTBYyvoFBbn8DpmeG2Qrs0Oe7p9ceVrQ7aIKvJM4gSIHZJrJZ+jMJ0Q9aUsJQslMgofom4
+ Tx4y8Fj3
+ rOo/XUzyvm3QpiH8iA+zvp1M0f912uHrTcnGnCH4pLj6xPV31KpNauMD90dEVaocaYkdCr1SjKcJD1kDdaahaUjnFjSlnKuXT1q47vwXC9BgPXK4y0EXpVd3OinwaqSs7XcQPUqv4rCKmQ3wJuu/60voznVh0X4d4KcfEarHBxvq+hxbVm7lchFv4t5HKbpYmx3uBTMx0FsneD0NRdzNSN2z045skfnTJ8sXbAhS5lZxg0qRfM367AxXSoSIxMr5YqitnNILiNo/ZKum11mADz8UvVHIgeL4o3ybzw4QIrZByB/bTgmNaWCI9Wj/VJ12lkFg/hzMJ4YAb+PDn4jVWG2jQVXK5aw7Z3EUOU0jHJVtj9dqxWIE63rTvDWXpk5Fdy9cYzsqEQ7/nOFfMOhR5hjMI7vr0lPi/4ZX3VKKJBDseL8SyylFydao3WfNnUpySNykgqQ/ecfNkVfPzWKA0jA6Y9A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,29 +99,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 11:28:06PM +0530, Kanishka Solanki wrote:
-> Currently, save_stack() allocates an entries[PAGE_OWNER_STACK_DEPTH]
-> array (128 bytes) on the kernel stack on every page allocation and
-> free when page_owner is enabled, increasing stack pressure in deep
-> allocation paths.
-
-I'm not sure it's worth the complexity.
-
-with the fallback it doesn't reduce stack usage in the worst case
-anyway?
-
-> Allocate a per-CPU struct page_owner_stack buffer via alloc_percpu()
-> during init_page_owner() and synchronize access with an atomic in_use
-> flag. When page_owner_stack is not yet initialized or the current
-> CPU's buffer is already in use (such as when a task holding it was
-> preempted), fall back to a stack-allocated array via
-> save_stack_fallback() and adjust skipnr so captured stack frames
-> remain aligned.
+On Mon, 07 Dec 2026 15:08:03 -0800, Kiryl Shutsemau (Meta) wrote:
+> While punching a shmem/tmpfs hole, page faults in the range wait in
+> shmem_fault() for the hole punch to finish. Read faults try fault-around
+> first, though: filemap_map_pages() maps the faulting page and the pages
+> around it while they are still in the page cache, and shmem_fault() is
+> never called.
 > 
-> Signed-off-by: Kanishka Solanki  <kanishkasolanki456s@gmail.com>
-> ---
+> A reader that keeps faulting ahead of the hole punch remaps the pages
+> before shmem_undo_range() gets to them. The hole punch must then walk the
+> file's VMAs to unmap each of these pages, while holding i_rwsem.
+> 
+> [...]
+
+Applied, thanks!
+
+tree: mm/core.git
+branch: shmem-7.5.misc
+
+Applied patches will appear soon in mm-next, followed by linux-next.
+
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[1/1] mm/shmem: skip fault-around during hole punch
+      https://git.kernel.org/mm/core/c/f44c0023
 
 -- 
 Cheers,
-Harry / Hyeonggon
+
+David
+
 
