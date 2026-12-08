@@ -1,93 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D37F9606A335
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:35:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED5D3606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:44:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xGNRII15
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=d/fptEpu
 Received: by kanga.kvack.org (Postfix)
-	id BA7176B05B0; Mon,  7 Dec 2026 22:35:47 -0500 (EST)
+	id C30D36B00EF; Mon,  7 Dec 2026 22:44:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B30F36B05B1; Mon,  7 Dec 2026 22:35:47 -0500 (EST)
+	id C08586B05B0; Mon,  7 Dec 2026 22:44:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9D3176B05B2; Mon,  7 Dec 2026 22:35:47 -0500 (EST)
+	id AF77E6B05B1; Mon,  7 Dec 2026 22:44:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5297B6B05B0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:35:47 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id AB8881C3AC7
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:35:45 +0000 (UTC)
-X-FDA: 85519401450.22.BD0B3A9
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 590874000C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:35:41 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=xGNRII15;
-	spf=pass (imf07.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.113 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 1EC716B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:44:51 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 06D53120B67
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:44:49 +0000 (UTC)
+X-FDA: 85519424298.29.D1EE0E0
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 2EE028000C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:44:45 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b="d/fptEpu";
+	spf=pass (imf02.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.210.171 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796700944;
-	b=WOErkh0I2XvenP1N0YMcZudIFyY7VcASGQ4zQQWx5bkmUGrES06WZnaFjTGHfXAHRa73yZ
-	mtuilKhhA+cYiJk9zeuC1oB9YabjGrdpd900zcKXv5UGE+4TMf7vuXDgZQBUtKz2EmiMnM
-	PgqavdlfIZtwIcs8TlXg5bK++lOkv38=
+	t=1796701487;
+	b=G4QkNfR4GMSpbWSbeNT25c2wVRIPVJiMmHQDVW8tUubNJN8nYIPi11qHSDiyYgG9oXsv7t
+	vEXhhJmn6zbrPPUM7wRCMX3KxxD61+T9abWguAvLem1Sa8uJmbTxv0Haq3Pav+uiRVKpAJ
+	N9GzbRsiVPOv0Nl6UD1vwFgTJB6peJI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796700944;
+	s=arc-20220608; t=1796701487;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Pe021QohI+hrenM7n5s9KGP1iWdgCoVEDrjPIKVseAE=;
-	b=TMd4faYP/mpZ/IGiTMxBGxim2/vKPeQHHRySJNd5lGv3+giLEGvT8bf4sXFVYKaVXkmN9n
-	qleUo4qGB74k6BEFT9KgRxSX3pVIDxQ1gLx+Zbt1BF4wZG5IPGfhygMJh/emkzza3mhJhM
-	U0I8c4r2sP26MU/6QKFFbmEQQpIcMqg=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=xIOY1Vj5NNlLv+7E5+6FKq7wUc2wrqeXcxSk2wbPR/Y=;
+	b=sEsDiK4wTUpb0q6mQBD1TJi62NtDM1ViOhrNxqIMLCN2of+FmARmkMCftdMFSbbGd1awcM
+	rLdL/Uq/E5BFrNpExCgeHXPl4S74djgVntratA9A8cLbIHhfgB8Vz1kOur+gpxrAUAbECx
+	4VzqCJSKLJtsrGeysr12TgD/Dd6Xl4s=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=xGNRII15;
-	spf=pass (imf07.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.113 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796700938; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Pe021QohI+hrenM7n5s9KGP1iWdgCoVEDrjPIKVseAE=;
-	b=xGNRII15g7RuqHUC96kJTkkxGiJWlm70NhPnIq/DGiqUoInNbCaBCsqRONgK8VaKaXMoNHRTLi5KR9D8pOdBjGfJuU7rM4T8uF6mEip02XIkjmZCxc3UVIcjCJ5k9z5lCX48iFQPzOmnK2iJuWxRxGPqsmfExB7iu8rUKch0Vhs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R631e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGejJso_1796700936;
-Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGejJso_1796700936 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 11:35:37 +0800
-Message-ID: <f28b1f73-c0ed-4f13-a4df-af705ac3535d@linux.alibaba.com>
-Date: Tue, 8 Dec 2026 11:35:36 +0800
+	imf02.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b="d/fptEpu";
+	spf=pass (imf02.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.210.171 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso1083388b3a.2
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 19:44:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796701484; x=1797306284; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xIOY1Vj5NNlLv+7E5+6FKq7wUc2wrqeXcxSk2wbPR/Y=;
+        b=d/fptEpuuX+PodMiLk/L4PVp6hveTzLx4+FkFLFLo+2BWo95eY6yNxt3FDhc4kAGHF
+         v+j/hcCH03IxPNW9zFuRFVvuNAdUNzwOt1i2TfaRPD6U6MPpvKf3/tekUryGWi3W8xbh
+         mwgVX9YPXVmH2aBxtHYrvsOIU7uWbHWhhFVYyOZYHztE5PzWzd04NaILAz5GBIY82nOe
+         XQzHmEcANa3DmyikxAEHOtPQsAvG52JK7Vn22u9tK12rnqeETl8B08AT8HtDEfjexjAV
+         lVi6B9BcG5nAlsfpSmBAY8wDeS/3JVsFmXxS+igams+aa/QYR0ucDhMINrIxBHSjmoM5
+         eSVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796701484; x=1797306284;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xIOY1Vj5NNlLv+7E5+6FKq7wUc2wrqeXcxSk2wbPR/Y=;
+        b=E1r28/MYvr7McUn12IuNbnBA00FAF6SOhcSVAhFe1gxWat+NeBPtoKbqT60YkMm37w
+         EosMpqtMC26iGq5cnYHndonV/6ODhB4a9kpQLxYTi39428gJqnf1eC3/slwC0c/Fgef5
+         mdDZO+F1qcvMzbyRuKD44w7xEhILIYj03kaK/KB74Ngr0EaXWz7I9EHY2PDRHl6OxkTg
+         QSc965dizLALuobtKvWj6PbGxovX6Wzqy5JknUxsKpJBfyaqWT+YY4pMhRcCtFvUZYdK
+         Vc23EkzpZESn1mdKcT8bwo6kPCoVwTTi95bqlpXmm9MEgAjPEsDdxquuTodUSpoHGxOP
+         KP8A==
+X-Forwarded-Encrypted: i=1; AL+hErGYykuITdMpoyPNmT1Ix2NxKsPMwRq/FELMpWyrMgljx29Jx/RbSwHqReXSa7md7Rn/0XH425pWkg==@kvack.org
+X-Gm-Message-State: AB4q+uF4tw2iE9a8Vb/XdOlUS7ZHD0N4Hr+MPEXQ9M4PoJSG2v/aFF0G
+	3XU4gMBZtctHRTrjxX4UKFr7VoBaN2CuWc2RKmstpdDGHYJ9d/+JEgKwDsDr7YjCinc=
+X-Gm-Gg: AZFdTZeYHuXmciR+v6smjcLpqPx8UKMQdTMvIJpWzRN44R+d9nRztKAzYO8V2uaY4yH
+	WsmGVVcTOhonPU+LZjSt4ESKbVwc17/6LFWb9EEzfxgaJwBHxxfNg47PWvyc95giDls3yMPfd3B
+	r5FbDKz/WKgMTd13Z0iosvcysesOtfFFkAg0v531IULpDu+LZe3fuLJOVp7f8JAkdBh2ObrxZ3p
+	Qm9zLeg/44mJFSIvEFP0yIblfyp4gVhG/prluSnQ2bYhE6d43P2yyfJ1FOK8DrYq6C9LOwRzt03
+	1arD/pMYHCyJpCOmwYrI2gqaCS/FtFoffAghFvbtgzm8lgfodmLpdXcjKmhQTK2VkoUmYElMIho
+	ygzooPYVi0zmHubkTAEvjIvl+04wFTQ59gjn/tAqN+bOffeH8rlLlurFImKlCVuVlYUTvFShn6w
+	95a7QPX1Ok1VmnkCNeUrsvhozyzHaCb1MYsuQNcoCzRCnniI9YNZbEgZIJ+Smwm74MOyhv52Rss
+	ccXiJowdtBiwGGznyzX0qI6oomJrA+B084I9h+lMsaNoEF6gObWiXAkE4DNAM32YdtRJyBdPbOG
+	xNSVYPsOUE00MJ60KNqj0RC7xvux2HIjXXrY6MKzMLO/0WFU9vyz3Ja8b1RzxkVhIINp9qPo
+X-Received: by 2002:a17:90b:590f:b0:3b3:b6c3:ff5b with SMTP id 98e67ed59e1d1-3b5e067ebfamr11483246a91.36.1796701483679;
+        Mon, 07 Dec 2026 19:44:43 -0800 (PST)
+Received: from n232-176-004.byted.org ([36.110.163.100])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bcfca72sm1925646a91.4.2026.12.07.19.44.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:44:43 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	linux-mm@kvack.org,
+	Muchun Song <songmuchun@bytedance.com>,
+	Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	xen-devel@lists.xenproject.org
+Subject: [PATCH v4 0/4] mm: Track vmemmap optimization state in shared backing pages
+Date: Tue,  8 Dec 2026 11:44:27 +0800
+Message-ID: <20261208034431.2106799-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mincore: use correct swap entry for large swapped out
- shmem folios
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
- <hughd@google.com>, David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
- stable@vger.kernel.org
-References: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 2EE028000C
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 590874000C
-X-Stat-Signature: exxhuxoak31mshnmzor88ia8yojp4cme
-X-Spam-Status: No, score=-25.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796700941-516454
-X-HE-Meta: U2FsdGVkX18sJQQ+OovC5lRyehuVrnZ5OiyAT9Qxe4WeEKDaP7gx8Lbf/+lM6WBBFm6nZdRE+iS3qRGCEAGCWqjoq8v211rQIP5ZcMpkSnK8ThJxvkQURH8Iekx8xCMFlr5/DQTRqT4GP2USq8gDQe/CClmqIth334nWxuAl8EhxgE7F0vGztZGgYYFBKx2pf02Qr14lNwNd3ToXTdbi2X8pBjsooCDS+3mUsPcTR1B/Cac9YbEmJY/2FabbCBKVZUWI34siwhw0WXJH8YRYuiv3wpSErOZbY2cp4+AOG6imLYyVn7+FIR3ymPLj2Ua4KJw8SezoL245nqm8D4tUHe4Yci1SdUtGzcbZY6IgOHdoO12zqmv97eUUkWDLMr2iUD8k+VnqTMknIcoBSnlO7zGDnnue+Yza3atZlhpcksm8xTdbYU05Lu5d01JKhhaYMNPxq0sqbP2SofQ1bhvYR1DG63p1XqHKsTo/QJFOwAVyO2mDn+vzf19QtuV1sirtvtG0Flh8+MC8RehUId3tVk8Fnp7t1pVCiRlEv9n14oX2AyTjtDcJzA07NP9H/5J2CmZPSnCXxoLa4vq2iuk2EWqYdMlOVQTY6KPXH8AXfVghRW7dcH34wSUOMQr9TXI4DM6z0a88RoNULhPdIaLXx0Ydd188zFnT7Xv9eAIXPt7tVno27b6HNa93fRr+EdFIExzjYcokBtUJq5BIRPFtncw+2siTMIS4NfS7d4C5NmD+AUTYHrrqgNThl8CdEX64TPGaSR/gcdSbvcF+RXlx0+1LyYQMb7QBjx3heiEAV3ZjSKsKlWLTXbQ9Bx6XEE45EvLA2Bl0hOBbQsCH+BlWcuNAe6oABf7UPqR52tVcS5d506HE9N6YiPxtPLUI8CW+SsTltdJRhLRgZTskq2FL3RbLH2WSlLP6SfqFCO8TStmuA9I95pcPV+GbX+drJHa8eq5gqytsA5ExHWCABOJ
- QCP9SKql
- TlofLN9oKetu4Ygk3Tme4pckLPNQW3hcY409ZfR5B+2Gpz0XDhpFiHmY5jvAULd+Eoayt0r3HpPo4X8MekBAt0+7TPq+eBjZXeS9S3zIFvbtBkdwe0OWVjLaSEr/MVnyg1D+/0Tc5MN8m+JzGFUm0joVo25X/XqOhL3v4SIOvdvS+V+rLw70GfSGUo90FjyoQwl2/AfNBbadcnq2KNObsCt9XvUBdZC+GhPUITE7gSLgeQWTMjgYWwp3g1jvxHjXGe7QaLrmbbOdgG4Losj6z+2phYgUXhArxsWN+4PwVA+yyGi6z4keTO5LonlarSwTPAZ0grR4jCUNLJBduFF9n2LNAE0mBREFVR24W0fp4KndSo0qMNVugq1sbRNaOelyXNh097rE1inNlJwCLMARjXAEFvSmiraGpbriV01xasThfZ+ERd1d3p+OCF1M+kunFTMdydCoE7KklngZBfQIRI7u0FkgTIZwymiMB/Qs2xon+8oPvhZAKf6zefvBhguNaeMQAORMtOy9WKSEw6j09WOf82QcjWTj9OBsJpGL7C8JHZPUJKQSN9LbSRStALf2oyfx8TRKs9TwWNL0=
+X-Stat-Signature: ouxurzfqzpahe4tnktddyr9ip5tixkqs
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796701485-618967
+X-HE-Meta: U2FsdGVkX1+bv9UH0VIgLmzY3g9WDzIxabV06Ijlw2OfA4rJK9VzeG6bOeY32ZiisGpnqbog0dBND8co6xQ6bcDgoOyHM0vgFDpaot8u8k4ZMjh+OeQ4wKNVipMbtGjnwGRhDSFPrYSGLi7XMDW7B+jIX0bIvopYTubmTKk/LWtKeunTkPyVdxSHdO0J3gSW4pl+b3HfyC453IEwhvknJ+eEeacy6UKar8z6PJh1NzJXGqwOVqSKKeRKuJKyCwWWLRVMm07OvQz/a/ndO1mrDnxRAncQJe+lRCfG1N976hWKypZlfv4Sy5RZhGzj/e2JbdTRB4zL5BGFkrV34/Riwp5pKpUdzlEdnST/aNS/m4jRIq0XUPpDwvjQyUfbjcPR8u6dsurK38PPEhFdVTQuTS+t1YH3WhmbC8KgUdDE8hrfBYwaJNJhN5IZuoI12MGuCnPmPl3cOfRfQV7pqIlm68SET21aoWzg3zhmOzKQK/viKz/EyemRQoZwfwNJO07RpKrXShvR2CGvXOE4DvZGyzDg+GRr5l86gCS9n6tQR/AoQLnxKkDyGzUgDRh7Vjd40FxUXpj9lCfX7NYs4KRlnmOzL5bXUa+2jmCUUryCV6vAyumis/cTYmuw8GUsQtnfv19TF6Z2SvKIgOy1jYtvXI++nNS/ZbfPRFrfIsN1FWrLKlArHyJpiUzTunTjJXWUI0juyzCfkmUd4ISmct1vMe/7skCruqo6xR3roNv4XcC4c9dfk6Gwz1o0IbQxQmsysg+rpkABzBjbcRUyPJdb9z/wDNekla1IFS/QkPbhhDWufyfEONeEWDBbmEZSKh6Gs5ci14Mw8y7KzEi6Mr06lD47+xVF0nULDJH9YfbgVwgl9JeFbSaHFYYRWEuzB4YEdlC8q+FJygxrWuVL5NDmCi/96oIj5kxGu1PbGqq9qERMRMCFGL+HV0TQNh/bnpzytVCEPMwYzGUKZbWuhsx
+ TeDNke4Z
+ RYCkUab1zCBXCZEIysu+CE93ondO0n4D5HI0QuV9XS/zRh6J2MJ4/fwPqjsn7ksjLZwrAui3eBnmxPSExZcWXYM/aj8fzojRE2d1vebfjnRZTMBzpUSMPyL1HRXtt+/v10VNdZWSTW+2Ke1J3zL8uIKsfGd3j0byzgxcXVR8aGLz91szEwgr6PvJx/vxm2l4MVAU+myCnB+mibHRONeqjBSmkBhjKGZPBz+tXEtrNW1bkvDr5vlPJrc27qu785lUAy3UMfJX436LyE+8ZHKABZVF4PACZdhiSbCmuySWjSrUbXv/KDKgSKuPm/FzQIcGAOTjsghavFLoEsLVhc4UVjHT7/NpipyhW5a+CldrRE1HRcoqVkSvH4GA/6pNA8YGt36JT1CMOxBXcc7nxGYepsnSptPd6NsLIYpRZOD2ln3Vzl1zVK+6FA7tRtWZDKLl+tXdIw822gYxUG5idpbKADoC1qTE7jJ86K2Wo2mwEb/hx/mu0hcTFz/CpSt3DfyK2Hfa5e46Xvoqn58y4hGZNBf1jwYHh+2xyti42JfeAyjgdxIofWVP7qhsUJA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,137 +132,89 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Folio-based vmemmap optimization currently requires HugeTLB to maintain
+HPG_vmemmap_optimized separately from the vmemmap mapping.  The runtime
+update is counterintuitive: when TLB flushing is deferred, the flag must
+be set before remapping so that it is copied to the replacement head
+page, then cleared if optimization fails.  Boot-time HugeTLB setup also
+needs an explicit transfer from section metadata into the flag.
+
+The same representation is useful to future shared-vmemmap users [1].
+The FS-DAX prototype currently determines whether a metadata page still
+uses shared backing by looking up its vmemmap PTE and comparing the mapped
+backing page with the shared template.  A future revision can instead
+test the common flag directly through the vmemmap address, avoiding
+page-table identity as the state representation for shared metadata.
+
+Reuse PG_owner_priv_1 in the first struct page slot of each shared
+backing page to record the optimization state, and provide
+folio_test_vmemmap_optimized() as the common query.  This lets consumers
+determine the state from the folio's vmemmap instead of maintaining and
+transferring a separate copy.
+
+Patch 1 moves MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h, which lets
+vmemmap-optimization.h include linux/mm.h.  Patch 2 makes
+xen_page_foreign() reject compound pages, a prerequisite for reusing
+PG_owner_priv_1.  Patch 3 introduces the generic state representation and
+query.  Patch 4 switches HugeTLB to it and removes the private flag and
+its explicit state updates.
+
+[1] https://lore.kernel.org/20260903122128.12264-4-songmuchun@bytedance.com/
+[2] https://lore.kernel.org/20261205121205.83068-1-songmuchun@bytedance.com/
+
+v4:
+- Patch 1: Collect Acked-by from David Hildenbrand
+- Patch 2 is new.  It makes xen_page_foreign() reject compound pages,
+  since PG_foreign aliases PG_owner_priv_1 (reported by sashiko-bot)
+- Patch 3: Add the deferred TLB flush note to vmemmap_restore_folio()
+  kernel-doc (suggested by sashiko-bot)
+
+v3: https://lore.kernel.org/20261207060713.11094-1-songmuchun@bytedance.com/
+- Patch 1: Drop the unused RISC-V vmemmap-optimization.h include and
+  update the description (suggested by sashiko-bot)
+- Patch 2: Replace PAGEFLAG() with page-only accessors to avoid exposing
+  invalid folio accessors (suggested by sashiko-bot)
+- Patch 2: Rename the common query to folio_test_vmemmap_optimized()
+- Patch 3: Use the renamed folio_test_vmemmap_optimized() query
+
+v2: https://lore.kernel.org/20261206081324.8274-1-songmuchun@bytedance.com/
+- Patch 1 is new.  It moves MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h and
+  drops the LoongArch include of vmemmap-optimization.h, fixing the
+  circular include that broke the LoongArch build (reported by
+  sashiko-bot and kernel test robot)
+- Patch 2: Move PG_vmemmap_optimized to PG_owner_priv_1, since
+  PG_owner_2 aliases PG_anon_exclusive on THP tail pages (reported by
+  sashiko-bot)
+- Patch 2: Document that folio_vmemmap_optimized() returns true only
+  after the TLB flush has completed (suggested by sashiko-bot)
+- Patch 3: No change.  The race between folio_vmemmap_optimized() and
+  vmemmap_restore_folio() reported by sashiko-bot is fixed by [2].
+
+v1: https://lore.kernel.org/20261204065009.1392156-1-songmuchun@bytedance.com/
+
+Muchun Song (4):
+  mm: move MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h
+  xen/grant-table: reject compound pages in xen_page_foreign
+  mm/vmemmap-optimization: track optimization state in shared vmemmap
+    pages
+  mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
+
+ arch/loongarch/include/asm/pgtable.h |  1 -
+ arch/riscv/mm/init.c                 |  1 -
+ include/linux/hugetlb.h              |  3 --
+ include/linux/mmzone.h               |  2 +
+ include/linux/page-flags.h           |  3 ++
+ include/linux/vmemmap-optimization.h | 21 ++++++-----
+ include/xen/grant_table.h            |  2 +-
+ mm/hugetlb.c                         | 15 +++-----
+ mm/hugetlb_vmemmap.c                 | 55 +++++++++-------------------
+ mm/memory-failure.c                  |  4 +-
+ mm/sparse-vmemmap.c                  |  6 +++
+ 11 files changed, 48 insertions(+), 65 deletions(-)
 
 
-On 12/8/26 4:16 AM, Lorenzo Stoakes (ARM) wrote:
-> A swapped out large shmem folio is stored in the page cache as a single
-> multi-index entry, which however contains the swap entry of its first page
-> only.
-> 
-> mincore_page() as a result incorrectly looks up this entry for every page
-> in the folio's range and checks the swap cache for the first entry only,
-> thus misreporting residency.
-> 
-> This is an issue as the swap cache may contain only some of the folio's
-> pages if it is partially swapped in.
-> 
-> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
-> of a folio, after which mincore() reports the entire range as resident.
-> 
-> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
-> 
-> This function looks up the entry and its order under the i_pages lock and
-> offsets the swap entry to that of the page at the specified index.
-> 
-> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
+base-commit: 322dd7b72d346339df1dbcb3fd48a9842b8fa2a0
+-- 
+2.54.0
 
-Thanks for taking over this fix. I also think the shmem-related logic 
-should be moved into the shmem.c file.
-
->   include/linux/shmem_fs.h |  1 +
->   mm/mincore.c             |  5 ++++-
->   mm/shmem.c               | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
->   3 files changed, 53 insertions(+), 1 deletion(-)
-> 
-> diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
-> index f89b4b151133..fecdc466a614 100644
-> --- a/include/linux/shmem_fs.h
-> +++ b/include/linux/shmem_fs.h
-> @@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
->   #endif
->   extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
->   						pgoff_t start, pgoff_t end);
-> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
->   
->   /* Flag allocation requirements to shmem_get_folio */
->   enum sgp_type {
-> diff --git a/mm/mincore.c b/mm/mincore.c
-> index 0fe50f8a7e62..1e4e8ab3bc57 100644
-> --- a/mm/mincore.c
-> +++ b/mm/mincore.c
-> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
->   		return 0;
->   
->   	if (xa_is_value(folio)) {
-> +		softleaf_t entry;
-> +
->   		if (!shmem_mapping(mapping))
->   			return 0;
-> -		return mincore_swap(radix_to_swp_entry(folio), true);
-> +		entry = shmem_swap_entry(mapping, index);
-> +		return mincore_swap(entry, true);
->   	}
->   	present = folio_test_uptodate(folio);
->   	folio_put(folio);
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index a5713109c843..cf2ac194df49 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-> @@ -1238,6 +1238,54 @@ static bool shmem_free_swap(struct address_space *mapping,
->   	return nr_pages;
->   }
->   
-> +/* Get raw softleaf entry at specified index, and the order of the entry. */
-> +static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
-> +		pgoff_t index, int *order)
-> +{
-> +	softleaf_t softleaf = softleaf_mk_none();
-> +	XA_STATE(xas, &mapping->i_pages, index);
-> +	void *entry;
-> +
-> +	*order = 0;
-> +
-> +	xas_lock_irq(&xas);
-> +	entry = xas_load(&xas);
-> +	if (xa_is_value(entry)) {
-> +		softleaf = radix_to_swp_entry(entry);
-> +		*order = xas_get_order(&xas);
-> +	}
-> +	xas_unlock_irq(&xas);
-> +
-> +	return softleaf;
-> +}
-
-shmem already has a similar function: shmem_confirm_swap(). Could we 
-reuse it?
-
-> +/**
-> + * shmem_swap_entry() - Look up the softleaf entry backing a page of a
-> + * swapped out shmem mapping.
-> + * @mapping: The shmem mapping.
-> + * @index: The page offset within @mapping.
-> + *
-> + * Large swapped-out folios comprise single entries in the mapping spanning the
-> + * folio's range, so account for this by offsetting into the entry as necessary.
-> + *
-> + * Return: The swap entry of the page at @index, a swapin-error marker if one is
-> + * present there, or an empty entry if it is not swapped out.
-> + */
-> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
-> +{
-> +	int order;
-> +	const softleaf_t entry = __shmem_softleaf_entry(mapping, index, &order);
-> +	const unsigned long nr_pages = 1UL << order;
-> +	pgoff_t offset;
-> +
-> +	if (!softleaf_is_swap(entry))
-> +		return entry;
-> +
-> +	/* The entry is that of the first page in the range, so offset it. */
-> +	offset = swp_offset(entry) + index - ALIGN_DOWN(index, nr_pages);
-> +	return swp_entry(swp_type(entry), offset);
-
-Logic is correct. But shmem_swapin_folio() has similar logic. Seems we 
-can factor out a small helper.
-
-/* index may point to the middle of a large entry, get the sub entry */
-if (order) {
-	offset = index - round_down(index, 1 << order);
-	swap = swp_entry(swp_type(swap), swp_offset(swap) + offset);
-}
 
