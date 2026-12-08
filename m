@@ -1,168 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFB15606A338
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 16:27:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A993B606A69B
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 16:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ud/HVMtS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARG712Y3
 Received: by kanga.kvack.org (Postfix)
-	id ED2C06B05B0; Tue,  8 Dec 2026 11:27:24 -0500 (EST)
+	id 76C566B00EF; Tue,  8 Dec 2026 11:35:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E5D046B05B1; Tue,  8 Dec 2026 11:27:24 -0500 (EST)
+	id 71C296B05B2; Tue,  8 Dec 2026 11:35:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CFCF16B05B2; Tue,  8 Dec 2026 11:27:24 -0500 (EST)
+	id 60A836B05B3; Tue,  8 Dec 2026 11:35:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 9D3596B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:27:24 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2D49A40135
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:27:24 +0000 (UTC)
-X-FDA: 85521346008.05.D194229
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 4D72D40003
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:27:22 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="Ud/HVMtS";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.222.52 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 15E6C6B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:35:50 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1ECCC40144
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:35:49 +0000 (UTC)
+X-FDA: 85521367218.25.E43FB75
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 198A91C0011
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:35:46 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ARG712Y3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796747242;
-	b=baiit5NM12/HhVH3v+guBo1DmjFmc9PsrQm4TfMJ2lz1OEHG9M6tpXk0NkvQQdveQTMZoj
-	YkCh2JwETDe7NiSjzb4e4ChRN9L93zeU0TWFkYDRlAHC77/CuqfuEh9/1N3vNApaC2bxZG
-	pWYMwwGCBTfrf14ZTWzR5znM8DGlQNQ=
+	t=1796747747;
+	b=4zamPjk8WeCpwuhNEcHYQ+nyjyJNYd/p+e8zNU8xkc2PTznalpthb8yeMVVTAWRZYNNEf7
+	parxN0xOlL+STZd65OLTeUr7JbRJg8BtPBJdZ9IQNe99ufuHiUU5BlQsChO7lmvfqfd+7o
+	v2uaYhO71f1G+EoMeXXrw5efeLp90u8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796747242;
+	s=arc-20220608; t=1796747747;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
-	b=KCDpznMcmad9C0PYD5adVxe0cvltbEG4psQfSYFMgpz5dHicIBgjKo1jT5ClmOVWTfNSUB
-	dfU80XVZaTLhKTjpR4ByzEUA91IjfL7ujzz24LgmJiRyV1ogQvCoeq24zVnwQCWKttPFXS
-	1LYKZab+723IhiagH3abfPxpYQ2tDnU=
+	bh=sjzAx/MWfhtmOfjoLp+8pTXpW4NNkN6Yox176oySovQ=;
+	b=jvB17ReytwgZ1k5816q0btW3KDzCuJX4U2p3+JlPZF3P86l29U9BpAxknVN2WFN9KPiUQ0
+	cweWk7d4RPcDtdRSyMtfb5gSbyPYoBmoo5eOM7WDEyPRZzmvDvDVJ7SGZrZGRgQG10WNXd
+	eUFJG8M8h5AuoRrgMIgSnpPneHpwUIk=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="Ud/HVMtS";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.222.52 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-99ac154431bso801698241.0
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 08:27:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747241; x=1797352041; darn=kvack.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
-        b=Ud/HVMtSobwNC+5y4H3U7dK1F0QXNamhno4btATr/x1EuRfD7mZbWz0W6QfBwLQt25
-         OyUlg46gdI2KlbS8D+7kDcefDeKNLgtSv2l40nSD2nQOBFy9Ddd+HmLX9wBjrG467ydd
-         j9ymO2pnC69kvm1VJ4u2+CYeqQjcaC/W0dxbjllADzIccEFLKp/rpjnTfaOTcIi8K7cG
-         sw2mOtBvi42tFV2TuFBnrS+NhWdOxP9be2IQlIHqM/OHJkCbNNaLgAzvVZicuDcGdvt7
-         m0ujMD0oXx9GxzCWJg3AJHg45M8CkEQ2VtKTOjmWOLBqjBsHctMpYkwokg0XXZtggLLV
-         R8qA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747241; x=1797352041;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
-        b=s6yycztUi7COg66nJb/j4AAZoOFJMjoo2V4s/2aAxQQZCEgO9XTsdRgCECEiX7CEng
-         RrGu+XNkyXTCDtyo9RKFI9Ke/gioNuvfX0MtAi6pURiFlqjjP2FlDSY5Nr6cpMq9hcxC
-         BV3Xrcv32HjUOgoplaWLQJMkdLT2cVpO/m+mRQ+EJwlB50kZkl29WlN6g9Ic/dOcaHTN
-         hiT+zy0QVjHJCw5zQ1FjAn3yhz4vgc8oB3PbjBErXn277dLaztI57qZWQykCqHLcuJPV
-         V2Y/ldysR4WqhUjxJpmth8XosTnZvC/71yQ1D4VWxA92YbC52aGfCHosPqK8QCSJ9Q+L
-         WedQ==
-X-Forwarded-Encrypted: i=1; AL+hErE84iZD8W8RN1wakd/2bZqLLPWJ4TP2pOpAtPRNH8OftLx+NF43ydbt79dgVUZBZjXiDqVpoZYFyA==@kvack.org
-X-Gm-Message-State: AB4q+uHDRjAOijbhqyLmy+pdT3l1vwZXHGDDGdsOpcJ2k2CXrrYzEmFS
-	Bx4zAy9pYYGM2EYg6gLP8Pba1kDRfbg2lm+QT+HTjzTvV7TljOLMtZAV
-X-Gm-Gg: AZFdTZf9q3pZrt8HLJpSeVOzbTXvEunPJJ5UIb4y0uT0KfbjFoUrHufSBQjTJfIBZTu
-	dVqEmThE7WukZKdEr59gijmzfhAD1uyRmx2/aG3uVKwdpfE6nbV9XMIHTb8kkAQ3C6Mu9ggprlD
-	N4wORU1WpwCX3VmDtcYz6yeNtF6tymH1cf+82aHx//tgBYvFlmEMOJPPAioHDS+iog4bgTMnmIK
-	k5WPqhip+YIKT5JFSKXGMf8mFzUbRTm92lKJEAtFnZuvp4CG2R5YsCV21o4tmCzLdIUvE9MsE+2
-	+hd1BsuAh9xeuIJyi0ZsfQ/KZPUxOYTcGponjWHOZ5v+dJhkKh4MZc9tJoWmYEeelub+UrAmlg7
-	DZB71Vd0+V84N0kN/O1ABOAwXJh0vbF7/l/y6bFTCkXOV9c4aL8xDLbS4u8ZnisZ76dOMZy7SuX
-	voLHKz6xpNHkH32lHeaCuVQlcaJTJopbmh/o2IDLaM6s3j2C5UxEF9x0cYkcT3hgGu4z4VTgyFr
-	9fxV/da/LjiCuErobSWO1SSpyU7Qq1Tvk+Jil41fMCUCTftKBsSflfW85c49LQdA8LPcHkZBtdU
-	+J9mDZxVjw6+ElWaJRBUKXBvu9HwEQEc5ZxrOzXycBAxyU1dhFmtmVcKCU2vVG0/jJ14lH3pfJ8
-	62xh56Mq5U9Ec8tDhxhtTPCwP9gTpBFOFn1ftDi1xsNtxsk4+hzD8KFK7tA==
-X-Received: by 2002:a05:6122:6b08:b0:5f0:3994:62e9 with SMTP id 71dfb90a1353d-5f03994665bmr6469933e0c.11.1796747240863;
-        Tue, 08 Dec 2026 08:27:20 -0800 (PST)
-Received: from [127.0.0.1] (251.204.73.34.bc.googleusercontent.com. [34.73.204.251])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22dbbf48sm6655979241.8.2026.12.08.08.27.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:27:20 -0800 (PST)
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ARG712Y3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8528E626E0;
+	Tue,  8 Dec 2026 16:35:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F88C1F00936;
+	Tue,  8 Dec 2026 16:35:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796747746;
+	bh=sjzAx/MWfhtmOfjoLp+8pTXpW4NNkN6Yox176oySovQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ARG712Y3kFpECcEq78u8Ia0hZAGzYEhkmSK7XO5gDpleOJYpMQFQKovEbvwx4IsW+
+	 HyKbq3DkLOGTKEkidURF9uZiEOuzz/pWXClpWBfXSqh/bzaVjJw+U7doPr6Pvj/DSx
+	 7LfGgbI0l+LZT+N7RkFkFBxzPewuNZOYUm0gXEXnl/8ty97sthC/37LZZWDKNRuXNF
+	 e8uMbztpDf481TSGR9aukBMcjtud6Xn/R5mcr6pXShBMpgzfzBV39R8bvoJVMUt9Y3
+	 NlDecH+SHq0TTIBKGWGDr8mRhVmXG37M4aNfkLfBntAZ4xXBkiDs9EzgE0ENJJdSRi
+	 WjxOSDfyWUdzw==
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfauth.ams.internal (Postfix) with ESMTP id DC473198003A;
+	Tue,  8 Dec 2026 11:35:39 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 08 Dec 2026 11:35:42 -0500
+X-ME-Sender: <xms:2zEYa6s9IU81R7tI4_GiOMJJdSqrthBGkp9pjdXynIMTmagXhYyLxw>
+    <xme:2zEYa60CctBKKMFWpSdakljTUGaV8aPHBOnZd3Gb6JaLHqQop1eWiODEq06fSiVQu
+    GA_4q5zNumTdFeHfoXNG-2JkpaDggixryZril9qCghI25UlCEh9Dzft>
+X-ME-Received: <xmr:2zEYa_KXH9mZpGAKmZfO96doGKs8h0VKfX7VjaEKrfNxMOgaF4SrsOuU6XI>
+X-ME-Proxy-Cause: dmFkZTGn14oXAA7kN6P26oGVZeXtV02CWCTW0A8s3A0Uks/AJ6hIAx4vpJZHSOmAbfOrzv
+    iX89cfb6PCFqW3fgnkoOO0oH1IcalmDE+QkTbJtL8ls5uRJ6XMWFxmKfUhhIikSwTAfEvO
+    qa4PyF1YotgzFC3hkZI4uA51Y3UiwhaGD9O0laVwDzbcoEK6SzbpyD5eUtGtHtC4+DdmEZ
+    Mo1jJDIoUMK1C7nVupl/t7M3VmxcHom2rQIH7byikIbMAmwMUpKbM/tJPB1JVC96YARJW+
+    9ibB6NB2OjGN8QCK6Ai12YAKDWlhdtK9cgccAWqjeBRV7aSl+E/jq7fGPG6GrnMHzbDGNJ
+    6oKDxUnUtqh9ZG3xO2QK4/5gm6El22AoRPTa5Yi5RQT+5byuDqF9FEOiGsvYknefLoXEz9
+    B1V8HEb4yrfTKPsCev4MMTFAUJ4jcGxM5zHnYQyDfZtpdewwycRIj5am8CLL+tkQhNoA12
+    6AOvqmPgPY2/ePVZfZhQ1LMRRrGCsZN+1E3gONoiTaPeTec8CXfQ0fTYOtJRgGKwzGdgpY
+    2ZkyyatgG3nF9TKZMoi7jS4cF57NCAmx90z4+v5eTbXO+v6hWADvRkjhd8ohHAHg16d0Oi
+    NgyuF7AF8GOTFMIq9P2Ou1u137/ACGshvBgTRGJXuNB6asDBQWc340Devrfw
+X-ME-Proxy: <xmx:2zEYa89lejcNQhxlU3h6joxp8hghX2qOUVRUy733fQluoczYfAzRlQ>
+    <xmx:2zEYa2g-EvkzW1XZmhLHoC8qr01C6Ny-24ngMcYLohP9l6c-Wbj0wg>
+    <xmx:2zEYazwsG8eJBMqzXyRdfLItjZsO-YnuDrTKHEe2DRfKtK3_ug5QGg>
+    <xmx:2zEYa9qHwcfFxiNSocDB2ts58XH-Kni5UlvJw5fvKFpiFo-yBXxW4A>
+    <xmx:2zEYa34O0QnXN7seiWJpMOqEK22zufH5Ho0bj3_mBHzXFe2IMDuGP23w>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 11:35:38 -0500 (EST)
+Date: Tue, 8 Dec 2026 08:35:37 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Dev Jain <dev.jain@arm.com>, Rik van Riel <riel@surriel.com>, 
+	Qi Wu <shijing.wuqi@linux.alibaba.com>, Harry Yoo <harry@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Mel Gorman <mgorman@techsingularity.net>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com
+Subject: Re: [PATCH 2/4] mm: page_alloc: make compaction_capture() honour
+ ALLOC_NOFRAGMENT
+Message-ID: <axgwtyQINYREl4M1@shutemov.name>
+References: <20261207182441.2810512-1-kas@kernel.org>
+ <20261207182441.2810512-3-kas@kernel.org>
+ <561A9649-888E-4DF9-956D-817010DD0FC8@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 08:27:18 -0800
-Message-Id: <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, "Jarkko Sakkinen"
- <jarkko@kernel.org>, <fsdevel@vger.kernel.org>
-Cc: <bpf@vger.kernel.org>, <containers@lists.linux.dev>,
- <linux-api@vger.kernel.org>, <linux-arch@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <linux-integrity@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-security-module@vger.kernel.org>, "Aleksa Sarai"
- <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov"
- <ast@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Andy Lutomirski" <luto@amacapital.net>,
- "Arnd Bergmann" <arnd@arndb.de>, "Baolin Wang"
- <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>,
- "Christian Brauner" <brauner@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>,
- "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "Georgia Garcia"
- <georgia.garcia@canonical.com>, "Giuseppe Scrivano"
- <giuseppe@scrivano.org>, =?utf-8?q?G=C3=BCnther_Noack?=
- <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James Morris"
- <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe"
- <jgg@nvidia.com>, "Jeff Layton" <jlayton@kernel.org>, "Jiri Olsa"
- <jolsa@kernel.org>, "John Johansen" <john.johansen@canonical.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josef Bacik" <josef@toxicpanda.com>,
- "Juri Lelli" <juri.lelli@redhat.com>, "Kees Cook" <kees@kernel.org>, "K
- Prateek Nayak" <kprateek.nayak@amd.com>, "KP Singh" <kpsingh@kernel.org>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart Poettering"
- <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Matt Bobrowski" <matt@bobrowski.net>, "Mel Gorman"
- <mgorman@suse.de>, "Michal Hocko" <mhocko@suse.com>,
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, "Mike Rapoport"
- <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov"
- <oleg@redhat.com>, "Paul Moore" <paul@paul-moore.com>, "Pavel Tikhomirov"
- <ptikhomirov@virtuozzo.com>, "Peter Zijlstra" <peterz@infradead.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, "Serge E. Hallyn"
- <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt"
- <rostedt@goodmis.org>, "Valentin Schneider" <vschneid@redhat.com>, "Vincent
- Guittot" <vincent.guittot@linaro.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Zygmunt Krynicki"
- <zygmunt.krynicki@canonical.com>
-X-Mailer: aerc 0.22.0
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
-In-Reply-To: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
-X-Rspamd-Server: rspam04
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <561A9649-888E-4DF9-956D-817010DD0FC8@nvidia.com>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4D72D40003
-X-Stat-Signature: du7ywrt8xq8dw55qt49ccp44yxj8ankd
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796747242-939290
-X-HE-Meta: U2FsdGVkX18GVOwOAR2UtPu2kk8b2KU1XcSN5Jn8U2AXxiA9KagK+tUiaHrrx9dm+T7OGuEhghS6QgFCUJAfxPCEafze3fxJm5dU0FJr9YHdODKy35AFU01+L1rlcRL8cXi7PLmBvgZhiJUc5r0i2LqEMVNmVnK5IErA5h1WJSiJESr3EGggDHG15fUDzsaLxZpmcrUDfNpVZMHYHK67xymGG8xTBnIFbfrVWvVyknU8aT3lqmL5y4LVHwtpSl5+tg46SU5kIPzmBhhU19apPc+ux4Jd5N7oxAbrO1IFj9aNGXgZuKy9CV55jkkQJnEArT03dx0OpgMSu4n8AF/1C91Snu0AP5bMSfumVAlGkRBkhx/uRrn9SKGkE83robyVGvkdHT3ykydBp13kgacIROQkuKrdYnl9OBzfUP1hG6FMz/K+xBjstseI0/haTMPY1NsKq4sue1HVsRbkC9IMOC817CJ6SpLkmhFeMDIIrDrY4fPSD9wIVa3fmA2dCo2oQ90zApFlgtsz17mYwLUuY3Tu7bL/LKSyH9zbypfO/BcblHsHw11dRCjjv9WfMFUf2Jl5zBm6HBzeW6ADVlFBRzEhCDQURKhut0Xr+mIZoWzHn5a0mO24Dp1yOsTVCMRitf0XTEzl/l1P1MjGivn794/yqlTY4EN7isCz8btzOBa+9g6J6WrFPJFRnea4m3WoKsJ+/ueG1gxL26ARBU3ISFAVPZYmXgz0w+tDx2eAaXOUBqEy0Ca6n5wEYZm6yuVWGP+098uVTZ6pyeEu8pgb9D2P1rK24tZYbCCPOo3vpWc5qymCeqVn6DbUDpWzOp/O/vC54ZYMW8xueCebXt5TOygplNQCTYdqtvShyWfFc7igH1f1jurqntbFtf5bUj7Eyw/Y67jZH0vZYh4EsmLZjO9dAyP5yNyqxcwZRYbAOR5IiceC+udpjN06SK53fLEfUEEI+3QNQ42fP7Vd/+J
- az2Q0S5Q
- HZnOyupQWMUlX+I2wjaOdHHZ6tsgRIuA0MdmdLvubo6DOMEQyoFWjxVkULzwhjDpzyWECwfubj5B/VQlxWNsaxvbIYj0zvmZqNFisYG3Fnq2EwhMDEntERtKVa/9LSovGxFPF2o5o3knbScYyOTs8MUQZJtpgKu4v67hBaneQxogZwpeb1vk15geHR7VH6gLYBXzSYncuO7XGWnE4yxcEOrhtPYDfSDs8Sh8ZTEY9CKRCUwepc0ZCs/u3qSOyuU1yK8TBb19wbEuZOLPCWRFZUwFDOvp3HmYbmuDVefH5E62NQJ2pKofUuK/seI1xbdItoN9yazW8lLHJcstpV2VkCw97iiuQ+FqbYs//fWwCGhdAGlMqCMOJxr89aoUEw2UrsIS1RgjjVuK7Cy6OvRCQVjupNFDTUvePk4DHVgTrd2Imxssj126uuvhZwoEjvX8DBib/yqMlp41AwsSAr4TfyXJ6GszPNBHBsYV3hRqOsxMYoehVtnBqc26FgEq24iQCl3GaJHXhHzxBrlsvzSq8YW9S4ZslTVcX2/fE3IU5mPdp00iLfC2L6Xp4bmsFK/kAS/84sEBRhhkxKe2BRCTNYtC53xczvvtC55OT3yQRTCt16NWjj/W12zRnOLPxypzYzkr4+64hXQgCor5kV6GJLsvIXB70xY/X2Y7xCG75EiT7EgiteRwQRJEh7K4JwOVzepfAEV5Ha6VpPyawEHqo9mfHafh+mfr1vWphsyTUGiEE7uu9lpAJhoBtBYxoFk2eObPDQk8KQETLvsM=
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: sypdcciu3oxbo1oyy7kgikb5ya8e6s1i
+X-Rspamd-Queue-Id: 198A91C0011
+X-HE-Tag: 1796747746-210538
+X-HE-Meta: U2FsdGVkX1+QP/4W06MUqM+mU52E0xcu8lbQOxE2IgciS6FIlPrrvRLvhqDIcC/UzWbDDpmyomHMjr5tI9tm4bpLCR1quOA4Q4lS6WstK1yfdqcL35OzvhHOk0xFoRGrZiQTAR4gw8HiqfBQoNks97vIs34cDWTZPDkWNTu0h/UrxVQ1U5c1NkkxdYFv/4uadbVTqHlwWDJj91Z72zseE+ff+suVodB1mJRv5AunNx7uoJcxAOBVtgt47yZMjBXpVaM0U8grrEx4hw7BwdFNlG+pl6CCifiAPOYtZaK6Zs/FcEcHrSav5jNNKTNx7kiXBqxVLvnmDmu0GNpVdtgDwO84xWmGv885AabCJJoTmAzgt15w8MKiJ5FF3tY8XbStIVAGr5dmpY+1dnLVwncFYqV5LluXSiYWheidfeeg41tfAg1abSxEsgSEsN7clMIPssBL+hIWo7NU7hbgdrJml/1tjOSx/6oyj2q8+YRjIB2IIpog/ndYnY0+cLcOEPyNiLiA0eyLuqH6PuK9d2OXxCyT+j3AHk9l/ZAw+iXq5mMxwbu0EXEFiHGkqw/hP6IK13Rvvd8CDv6MGqXLmZEgI+3KYm3ryZXZPwMFN3/DRJdJfy+SCQeBF9pbypjH8qC5nto/4319W/wdx5dBzcn0+JIUy8MfOEDBuI1lg6MbieCGNWP1elIG+QWxXAhfEw2B+fPtMePYm+THDPYJxMiiFF1SNgYxmcqItixOOCk18osbmsxijHrDmUQS3pa4t85W1x9sONo2KR46YEuQmu3Tl9p6fsLmiFr9zFgKy8DQZ/LKQkO3rXmPjTVMVUXy5g4TRqR1zbEIXbNkFq6FfRLTkbGas2rAjzqRmkzCbveEeF9gYfI/Ab2iQTOi8bY/3csdpNALF/jgvdBpcQjbqzneDwAr+TRqEFYo/Pjl3fO3BxLrUl6HLgLII8DjaYWbAEbspMxm2B+/9djz6ga5Yvc
+ 69Rg6XXf
+ QE6p40YYvvycGNDHq/uJ4evPhF+udri77UFTs3RAiExcxvwTS42WocR88o0bv9X4MJONDk5VNjxw7C9l2e9HyBawWIVNLjkiY3icd72+uDMSOe1gB3jLcX/Mrn94cK4u3TA8L8nLMEPbQIoSASi79jvQ6V8wDlUwNmtPErvfw/LdOAdFMpfXKpb3qA+zCtU8luAfmdbgg3Q1kXyyjHp2neztpU7XDFxzk/chvNYE8AsPmJ9P5/kuiZlOxdPLZviqqDwFIVuy+mK5f2xgq3rQduOCYMZ2b67O4YjH2C8uXdP/z9z0WzA8s6RZJLWBQY8t+dr1p+qyHIDL0SvWKojYYJ9yg5IFPG4zbsf1Of2cW6l+WpGlCEUEmD54CFnwGkle1branhQ35c1aBxzj/W+HkpbsHjnm+M9Jeh8P/dZGiZ+VjWRfY2tleS6yjCigTZotcrbMUYowgYy2oXgOsUk16tBxEPWUpx24/XbmscHoX5JRrN1QqvirypM7zBBDAy26dMOtiEC0c3OLC0at4YmpLLdZV+z/ClM56poQ8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -171,35 +130,115 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue Dec 8, 2026 at 6:57 AM PST, David Hildenbrand (Arm) wrote:
-> On 12/8/26 15:44, Jarkko Sakkinen wrote:
->> This is an outcome of my own analysis, which I'm quite happy about after
->> all this, as I could understand the role of Cells finaly, and harmonize
->> the architecture accordingly. My personal take is that the sum is better
->> than its parts.
->>=20
->> This is a pretty good ending for this season. I think, despite the mayhe=
-m,
->> it was good that I took this to the end up to this point. I would never
->> have been able to understand Cells as well as I do now, and get is
->> value, if I had not gone through the rabbit hole. I'll just leave it
->> there.
->>=20
->> Hope this provides some insight, regardless of standing point on this
->> matter. The definition of Cells can be freely corrected as I just wrote
->> down my informal understanding of it.
->>=20
->> Thank you.
->
-> I think you now sent 5 revisions since a human last replied.
->
-> Please stop sending new revisions until you received some proper feedback=
- on the
-> approach from relevant maintainers.
+On Mon, Dec 07, 2026 at 04:49:41PM -0500, Zi Yan wrote:
+> > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> > index 0d637b993df0..0bc2c81fe8f8 100644
+> > --- a/mm/page_alloc.c
+> > +++ b/mm/page_alloc.c
+> > @@ -739,6 +739,15 @@ compaction_capture(struct capture_control *capc, struct page *page,
+> >  	if (migratetype == MIGRATE_HIGHATOMIC)
+> >  		return false;
+> >
+> > +	/*
+> > +	 * Under ALLOC_NOFRAGMENT the freelists give a request below
+> > +	 * pageblock_order only its own migratetype, or a whole block to
+> > +	 * claim. Do not hand out what they would refuse.
+> > +	 */
+> > +	if ((capc->alloc_flags & ALLOC_NOFRAGMENT) &&
+> > +	    order < pageblock_order && migratetype != capc->migratetype)
+> > +		return false;
+> 
+> (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order is used
+> in multiple places across page_alloc.c and compaction.c. Does it make
+> sense to add a helper? No strong opinion about it.
 
-+1
+I tried, but I struggle to find a sensible name for it.
 
-Jarkko,
-pls stop cc-ing me or bpf mailing list for all future reposts.
-None of it is relevant to bpf.
+own_migratetype_only() is the best I have so far. Other options I
+considered: fallback_too_small() and whole_block_only().
+
+Any better ideas?
+
+Something like this:
+
+diff --git a/mm/compaction.c b/mm/compaction.c
+--- a/mm/compaction.c
++++ b/mm/compaction.c
+@@ -2378,8 +2378,7 @@ static enum compact_result __compact_finished(struct compact_control *cc)
+ 			return COMPACT_SUCCESS;
+ #endif
+ 		/* An ALLOC_NOFRAGMENT request may only claim a whole block */
+-		if ((cc->alloc_flags & ALLOC_NOFRAGMENT) &&
+-		    order < pageblock_order)
++		if (own_migratetype_only(cc->alloc_flags, order))
+ 			continue;
+ 
+ 		/*
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -755,8 +755,8 @@ compaction_capture(struct capture_control *capc, struct page *page,
+ 	 * pageblock_order only its own migratetype, or a whole block to
+ 	 * claim. Do not hand out what they would refuse.
+ 	 */
+-	if ((capc->alloc_flags & ALLOC_NOFRAGMENT) &&
+-	    order < pageblock_order && migratetype != capc->migratetype)
++	if (migratetype != capc->migratetype &&
++	    own_migratetype_only(capc->alloc_flags, order))
+ 		return false;
+ 
+ 	/*
+@@ -2413,7 +2413,7 @@ __rmqueue_claim(struct zone *zone, int order, int start_migratetype,
+ 	 * i.e. orders < pageblock_order. If there are no local zones free,
+ 	 * the zonelists will be reiterated without ALLOC_NOFRAGMENT.
+ 	 */
+-	if (order < pageblock_order && alloc_flags & ALLOC_NOFRAGMENT)
++	if (own_migratetype_only(alloc_flags, order))
+ 		min_order = pageblock_order;
+ 
+ 	/*
+@@ -3692,8 +3692,8 @@ bool __zone_watermark_ok_mt(struct zone *z, unsigned int order,
+ 			continue;
+ 
+ 		for (mt = 0; mt < MIGRATE_PCPTYPES; mt++) {
+-			if ((alloc_flags & ALLOC_NOFRAGMENT) &&
+-			    mt != migratetype && o < pageblock_order)
++			if (mt != migratetype &&
++			    own_migratetype_only(alloc_flags, o))
+ 				continue;
+ 			if (!free_area_empty(area, mt))
+ 				return true;
+@@ -3724,8 +3724,7 @@ bool __zone_watermark_ok(struct zone *z, unsigned int order, unsigned long mark,
+ 			 long free_pages)
+ {
+ 	/* Serving an ALLOC_NOFRAGMENT request needs __zone_watermark_ok_mt() */
+-	VM_WARN_ON_ONCE(order && order < pageblock_order &&
+-			(alloc_flags & ALLOC_NOFRAGMENT));
++	VM_WARN_ON_ONCE(order && own_migratetype_only(alloc_flags, order));
+ 	return __zone_watermark_ok_mt(z, order, mark, highest_zoneidx,
+ 				      alloc_flags & ~ALLOC_NOFRAGMENT,
+ 				      free_pages, MIGRATE_MOVABLE);
+diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+--- a/mm/page_alloc.h
++++ b/mm/page_alloc.h
+@@ -64,6 +64,17 @@
+ /* Flags that mean GFP_ATOMIC */
+ #define ALLOC_MASK_ATOMIC (ALLOC_NON_BLOCK|ALLOC_MIN_RESERVE)
+ 
++/*
++ * Under ALLOC_NOFRAGMENT, a free page below pageblock_order may serve only a
++ * request of its own migratetype.  Taking it for another would mix types in
++ * its block; another migratetype's page can be taken only as a whole block.
++ */
++static inline bool own_migratetype_only(unsigned int alloc_flags,
++					unsigned int order)
++{
++	return (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order;
++}
++
+ /*
+  * Structure for holding the mostly immutable allocation parameters passed
+  * between functions involved in allocations, including the alloc_pages*
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
 
