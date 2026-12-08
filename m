@@ -1,143 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8CD41606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 11:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1517C606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 11:47:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwVVEQgk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLqQKXbP
 Received: by kanga.kvack.org (Postfix)
-	id B16A16B05B7; Tue,  8 Dec 2026 06:40:05 -0500 (EST)
+	id 3FA866B05B0; Tue,  8 Dec 2026 06:47:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AEF4A6B05B8; Tue,  8 Dec 2026 06:40:05 -0500 (EST)
+	id 3ABD26B05B1; Tue,  8 Dec 2026 06:47:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A03916B05B9; Tue,  8 Dec 2026 06:40:05 -0500 (EST)
+	id 29A966B05B2; Tue,  8 Dec 2026 06:47:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2AA236B05B7
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:40:05 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 25DE680BD3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:40:04 +0000 (UTC)
-X-FDA: 85520621928.07.A1F7D98
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 526BBC0008
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:40:02 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 0A7EB6B05B0
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:47:39 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id A2E671A0B34
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:47:38 +0000 (UTC)
+X-FDA: 85520640996.28.0A950FA
+Received: from mail-oi1-f174.google.com (mail-oi1-f174.google.com [209.85.167.174])
+	by imf22.hostedemail.com (Postfix) with ESMTP id CE5F2C0009
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:47:36 +0000 (UTC)
 Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mwVVEQgk;
-	spf=pass (imf22.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=JLqQKXbP;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf22.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.167.174 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796730002;
-	b=0m1I9kLztkj/HoVQkIj36iaQrR69nWrmpqURApQWJdipUo/t2m37DoFgjYfe1J+6+v3TcJ
-	ZLBTIeTIxZNDWMZrrDPT8H2AHyYYBo2bFtm1wtBiTy6oPijYA65jVcUQVgDkKZ0ZioFa6S
-	jDa51VsUB1IjD9dQ7ZNchtC8gMx0TVo=
+	t=1796730456;
+	b=Hh0NfuIzx2QyH3Usy3RQ8Yk+p1xNRMoSKmI8eUozEQR56DEHyu721kzPdEMMs1PFrISjgg
+	FLhb1AmUSqoS87zlyHuTQfTdZ+7uPc9K+oF31PyjmJALZ3yhfdW1quKocGdsiuX9uZhYfn
+	3+vAcYJkSPWqKwRPKO+8QUXgpXZJlCw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796730002;
+	s=arc-20220608; t=1796730456;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nDbEgdo9dolVlp+7k+dWC8ijDgENMnZX4FmI8Mlq1BQ=;
-	b=WATn/UCpq9UfvUJR7iVLe3g1bK6HkN3UZ+NJgbOJcuDeQSTOsxfZF0K9usgEIU/whyehHB
-	IlKpcmvr4ROYJsRAtcRV0Ba9VCBJOr2kkQ4sMzLm8CzvPD/1b1XLiOqfBlX0mVstseXis2
-	TvUDbgIFdDxVIMHzHApUYz5duEIvpKk=
+	bh=aACPP5zGIiuFpwM7vUnY1PoezaDMTg4KRYbHPS5qHuA=;
+	b=0ENfTRE6p12raSTN0ohIloXE2YsJNhK4vMT9bayCpTKxLbzKpjMeFvxfnc07HkCfqFyaWB
+	tavuXlyswGs5HshS/jNlkcaHfhXvOFNbwiz5SnRLEpKf0+EDoDW9q+NNCy4dCVLY9JOLvp
+	RMTk3h2oJIxkMtfASF5RufENccEXMto=
 ARC-Authentication-Results: i=1;
 	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mwVVEQgk;
-	spf=pass (imf22.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BCBB641700;
-	Tue,  8 Dec 2026 11:40:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DF941F0092B;
-	Tue,  8 Dec 2026 11:39:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796730000;
-	bh=nDbEgdo9dolVlp+7k+dWC8ijDgENMnZX4FmI8Mlq1BQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mwVVEQgkfevQutLZkq7H+MaRwthE1eC9j9J6GiHlQn0qJf19t2XcGYuKzoOjV6raS
-	 mNpZnlHmK8+veUuBDZ5HFvNnZDqUU8rWpA2Sg/kBIImvNZWgDG+dzq5LTGnJ9TLD9/
-	 Q8pzMiYARLhAWy2LZvH+gZJDNyzy2yUCAQXV0LesKygs1Ax0rpvGZ1vNPCq3QnE4Fd
-	 KsNFyq9dgayi9X0YaCfAQGDS3fT6CSjJgMZ9/G9Oxw6H52bdQbt5+1oU5zO70meB7q
-	 a0ukDdkDCbKnIq/jNZ/2R4nURp9T+KfP32PBUrS7KEcgng+vLQn8chdU43WdrA++bD
-	 Eopfte5p8nc6Q==
-Message-ID: <82af9195-8c6b-4839-acfc-956a3d784fd5@kernel.org>
-Date: Tue, 8 Dec 2026 12:39:55 +0100
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=JLqQKXbP;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf22.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.167.174 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: by mail-oi1-f174.google.com with SMTP id 5614622812f47-4f14642adb4so2596913b6e.1
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 03:47:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796730456; x=1797335256; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aACPP5zGIiuFpwM7vUnY1PoezaDMTg4KRYbHPS5qHuA=;
+        b=JLqQKXbPnO/kK2ph44KtN1u3WOQpWV6qE97MQwkljSmAdQZyPBRFgAB/TO3N4Cb8m4
+         1c+dTWSGbzy2OaYuq3WrXX4lpHM0obbW6IpmWHppup1/aP4O5mXDM7cgcMI2cMEAmhps
+         Ehk48HOuWFtkzJgay2GXt0vxNJ3rxT8buwoQ9gH1sKILss42hjpuONm2nTD+PLwQq6ry
+         4OsXBIVn2wy/y6vaHVH2eXL9vX1V4dNy33SIUnQc6im11pCgUJRdVWeYOUoGEAPjs3sk
+         DhA7GGM8+qBXUZGB4XBHU07lxNM8CP7d6moVSdfftYThAaTdlUWPewnjBvcrG1BxQyZ8
+         770Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796730456; x=1797335256;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aACPP5zGIiuFpwM7vUnY1PoezaDMTg4KRYbHPS5qHuA=;
+        b=G1pYaR6SSPXwyD3/hpcGXiMG5Gn/H3IPxt0RyXnMKGZm0P7Xz5pL3Kn3hVlY9Q+/yR
+         IBE+X8E7zCvxHG/5XaeDeQXTPrqw/6ZOTwoAyB255H9dE+RCF/hY6Ke/DmDWmWwUgvKq
+         C5f3vIlMQd+opKWfhVsP9vWlpR/i4IpUe/9EogrjQbHElweZtkJr2uAl9BTipHv8UqeZ
+         LrRIe/ZyTNuVtDS1prMj0s64PC1Sx77hM2KWpLVWRnWJBOMX7Tal1gr5NMpKHfdIwHlB
+         KkdXVMfsq1RlKsPcvYv0qDf3zhINysKL2csvDrkdJ9SPxsVfo9zSlFuVfd7LK9VqBgyn
+         oNbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGb0yxV4emU3qfGD21nThW/Q2vBhAFdcN1ncdVmB3c2zNzmeX078AXCyduFHUdhVSL4C+5p/z1+sA==@kvack.org
+X-Gm-Message-State: AB4q+uEgFMsP4UsW4QNIzp03jRl925y/Ianz87CIOz6BIgNJmSyDIYcx
+	wKaPUwPENHkWcENeUxrXlRKAM+Xmd5gZncMgSkoCitfvAWuIPI8e76r3
+X-Gm-Gg: AZFdTZeval/zXCTi/UhG8G9xQvoXDjUWz2f+Of83fNavAoHSBx9J8nbfB8LDQIqTMWi
+	yR+MYTkyigo5sjRBOwdm8BIP8emnA4u6Tth4smu60q885JE562Fevmm3Dtayrm7ra1+dA0fwrnV
+	Q7+/yU7thTfY5/kYxHr1etqP0p8+1jknORHaPwJ19xaS2fn/tosFugE5+TmGLH6x/SHW2+hKYmW
+	XAJMXaNeAS8HP8vLJ6okr75sTMMComS9DMjL1MZYzWdsheWib2o9m3NFQrZ1hH7fD0yDDWCWoZB
+	/nPic5hsP56e/p1Evr0ozfP91s9RMbzTEzIbOC3Q+ZX7Wq20hIxzl89WF3Ysrb45KGGQWw/oND1
+	oEeuVi5nSlFZhtaN452BYen5Br9zOlPIaSOUtdjgfTv8swa007ZVHXtwYRnL0WCeIq6bCHhdMUN
+	bDxJWrBfTdnl4XKF3e1xEAJfmzQhGT9d4zSDx3iVUw4qjy7mdoYAaxfsdk3A8MlB404LJ6a9wEs
+	pfhX0tkRulBRpCdOKDyyLo373WkXEEKbORwloL9gf126b8wL1Hpuv1WCzObrmSD8vvzl6KVNM/n
+	G/S/6Wa2kbzd2ZPZVrjx+rft81j9M2DF/Qy6abOC1V1bkwCtMwaEhGHqTg==
+X-Received: by 2002:a05:6808:5389:b0:576:b73b:f273 with SMTP id 5614622812f47-57f205a7fe0mr12693833b6e.21.1796730455724;
+        Tue, 08 Dec 2026 03:47:35 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:3::])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f750ed2sm10012040b6e.15.2026.12.08.03.47.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:47:35 -0800 (PST)
+Date: Tue, 8 Dec 2026 03:47:34 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Johannes Weiner <hannes@cmpxchg.org>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, 
+	kernel-team@meta.com
+Subject: Re: [PATCH v2] mm/vmscan: don't demote in memcg limit reclaim while
+ the node has room
+Message-ID: <20261208111848.3155944-3-joshua.hahnjy@gmail.com>
+References: <20261207085435.4189472-1-joshua.hahnjy@gmail.com>
+ <sashiko-outbox-256026@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] mm: page_alloc: convert a whole block taken by
- compaction_capture()
-To: sashiko-reviews@lists.linux.dev, "Kiryl Shutsemau (Meta)"
- <kas@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Zi Yan <ziy@nvidia.com>, Dev Jain <dev.jain@arm.com>,
- Rik van Riel <riel@surriel.com>, Qi Wu <shijing.wuqi@linux.alibaba.com>,
- Harry Yoo <harry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Mel Gorman <mgorman@techsingularity.net>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
- linux-mm@kvack.org, kernel-team@meta.com
-References: <20261207182441.2810512-1-kas@kernel.org>
- <20261207182441.2810512-5-kas@kernel.org> <sashiko-outbox-256263@kernel.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <sashiko-outbox-256263@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-256026@kernel.org>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 526BBC0008
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 5gbmzh31upf95hkbi6kktns8jfiz8rug
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796730002-535187
-X-HE-Meta: U2FsdGVkX1855NhFoPW38x30p3fxvdyKoMi+kzmuRTt/+suH4DJEkverYM+1UPAAOI+RUpLjxIstKBQ+a/7aA5bLrZSTcNwFQ60UNQGXLDGZa3Wg+qlLgi4YGcdTdJjT463pwOwIS9PDS/BVOhx4u0PmLM0utO3jUyywbgV4qKSnJIdWOhGeJ1w+BDVfD8D6ntULnnLjIaduuw5ECjjlZ+TcEoz3kRLZrt/zEa/xbHw1Hjg627KCA4GMz+Qx7PQ5p02pJorRccpu0vEZvbDkaKnPqE8WaRkji6TjnBTU3RBf943BidazntOr/RglNgxH2f/2uqwf2Idt/OCNcddKTzje8uxcddlSP+bfydOyT3a4tyagr9yst1WwLgs945jlMCe/H89EzPCwLTXIjG+bNvEN2NAxmOVOm5wM3eiT9lVmrjk4/4hgu/QYuODbqbjuK4GUTshZM3DXVqrKPmlScRP8B5LAkyhG6t7dA9bWuxUGNde7ag2NqjRdkw5bz0K0Xg5AHR13Lpr5hZUtOiAVwPk1rG4HW3OQxErJwA0JZr6/WhjGH+NIa6QpcP0YAi1DPF9f6kAdCze0QXH9FRvH7hHfV7SdRsValbd3LH6M4NfEftep0rPQKVyYjU2CxULDm1Xq6v6fXRQEb3DUUFuBWc5mD4TEH3QQoqprP9yA5TxGssH+F1UTV72Iy2wig+FiOKxboKMGiiBKXZ1MC7INr0r9PeO8XFl3cyQZmeQCyPR9XZrU7m0gnd1JGsFG2enM16sDrAnUhUJ41e28CKWsrNdBgttLotlFEV4mLWoW24Z2qCkm2qx5mRak3+ggffkRtynu1ljhMar7rIbzXLgCQxKIA0pqLs0ULepKL0RsyiBVP39vz/fSuuzTzFBoWIGNnXug5bX3dbehRkwOb+sZq28HTwbgMa52wRYeTnvLfZgXyvjVI1pS1F0h7nWTxJnMIfir0N8OnM+/QcPVlHG
- uMUKJtRc
- fBXpzDcdbhBJya6Ip4aVqBZaMZrFiKZxN0HeK5OQG2O+1nKYM5aWrEc+VpuidJn94pj4T8h43mACVu2WY7xKIsshS2Rzqz37tFMstOoAupY3D87hJXaQyC2cEWasv6D6yXHXY4an4yHVEeX9iL743A/Gz8UtEnHTVlmewz7im30/d8C+vVn+DeV3wWpiyyhr8rLh7M5ITnWQfn4gJaz2kikyQnaSc2S6arLnbri92/qGOMNGjzt8GHVtCciWVMUoPuZ7yHe+sF1DOWiGvOQE1mIWzWyy/W6oj2MPP7D5FdW7kysAFL90+DzNoEf4Vo8DqtOGYbYUe4ZkVpny9kQ0+lJ2IGgA+vbmt+jp/FD/JQQ2xdq8ovKRE9+6ARSR0IHoxepDge4g4S3gpfA8Q3KO+POp3HCBN8GqV+OigaLr22y3wyK3SvsX9KZlEY5Narcp1us8gn+zjHMivcGIYrF6G+KYbTgJB4BcIYhovdp7ZC4p2acTNM5fHK0UfiPQT2Vqtny4yDaLnTi41Hm3lL3Ujyc7ZAwhYbiElYI3/Jxuq8CCJYirzIVU/d2H8Yw==
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: zrybwfh4kkcttspcfipd3a1ju5siq7tk
+X-Rspamd-Queue-Id: CE5F2C0009
+X-HE-Tag: 1796730456-760503
+X-HE-Meta: U2FsdGVkX1/RodOK0z4vj0RQEcld40v3mFyewp7VN0eBK3Bt+il+/ISIgK7vfEcklfJb/NqmyP9HlZpA94JihEDfmBtPWKQKX99DLhx+udT4wXhhjkaiEiOPde5uzJD7T0kkjEfjQqOTGAYg/w8pws/X7UNSDnclBJtdfhS1NuB+3eCFo4SFgotSGhP6FiXwyDB+xkYErf4MyHaDeM/8p1O5lFFTcyA9z58U6gh5UFTZS/GVzu0dNMEuSiBHl2jK8CyU6AnR+/VMt+4VqxLhXbWCF4mil1Sj/54B+dRh3KsT80bEpExagrr4R61xOZHH9n0X1iMfb2VIw6h8OaNSXesy9acp8cdMX3xD+s3EZUlyHY+MPjYDJlSuOOeLkrOjpyOwtrNcRupfapMuZb3fSru6XG6N+qxD7nkBQvi7yuY7jWfKVVo7s7gMOjh6CZv3GRnM6n2hvYXuscQ7qp/CrGBEwxr1RkOpPUs+BGXB2oUpIJxViLLfMHIjcPo+XtNKuHPSR1z7ckb2O3/nZ3HoXsxN2DF3oLoTSp8PW24j01oL4e9r2oDzm4v9MpWLR5VYvEk2F/wbHGpRf+N+Di6gW/Hrh26nVBfBWquJTekWQsiy3L5+UuPf3IWxRECTxo8FnYn/caW3hPxHgbBCJ3H4rnWG8nVyxrVdYY4cUyIwTPx+Aeu2qDENaXPFBPufOGjVuUNMt+B727uPei2VlhlqTD3rdYQsSZl+bN+1Xy2WZFSrvCF963jjxF7eiGkrUm+QMhkbM4KJsdkIhm9ZFhdl7Xd4J8JMrEh2of7JIMt83gjLfUOXisu2hoblSkgC/uihC4LLdgIEhOSU5wC1IbC4SLs/JvJTRWFGi9cF+C+twyJqS3pk1Vym38uEYqb92L93/WATL9zOrcY9Jl2GpnKFGB2p7Mk5HSEEVn9rVYeOXG/y+1lH0cPvn3LgmSU+UT9mQLsiUUkLDvVsdPGqEXD
+ vfTIUhHN
+ tbiioL9YNDs6HM8nRA+chca6WmcGMbWk19rLt1smn9N8G3pqEq6DFni6ApDGdRuzd9FFeJ6WQh/eOGLZuOE3bLg6POgE3AKUOCZSiOLGvJUjpnQnu8Mv8SJ0aUSkMOmeyFjWUE3drPMbVmQv7+WfQpcC0w5DFbh045ywQDos5n9Bo/6ObyXUoZBGflJMpH0kozCIPC7UdTXlB7BGVyLckZU5jnrgK2hvKm/wXCeLETveU7lRvXVRzBFfMribrlcqECwkiyow4qgl0q4TUT2ZmBqTpTaZ+5+25nil3kvXmGDsb4dJkNkhxX+XdHHuvCEJRVYZCa2XzTDvE+xe9REz6QkoUogJcRGZNnWv8ZGjCzewiYtulkrbXQaZh6wggYliLkr+0RPWvyjk5LYOn7fHDo1zzmr3JJOol1dz4455heQQy+6U1pXPwXBDcPnvq2nFwB+/ApYro/4uMWHCDJ5AV28SFqif6z50tWlh5II+hEA8kzPW6NE0+rv/aO/VbVMpHIA/s+Tf+b4ZvdAL0m7GrzJOWyCEw8WpvPxQQ/11xW6AOIg+GgpCZR/YONFo78+vf65wYnChcvmqz+MKTMz9t7UxbgGQ2SGCNO0+WMD/vWGLu0tzDoDlTt+1lHZtjW2PoGfnSc97txEJ+R8wPkvzilAmHbjjWUgJRHGjvqMWQTeyhnQicjHKnu8ZchjUFW+35tfMixwmDcPAKx7fu0M4icNCeiTdeSJQdzuRYxi218scKdOBGlM5kfah2Z393Yq9vusXOyqrP4JwMpGCr2W7grtjrFl0ToWLF1RqPVDQ03RlAo1s=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,87 +132,133 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 12:21, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: compaction_capture() traces extfrag before converting
->   pageblock
-> --
+On Tue, Dec 08, 2026 at 08:54:48AM +0000, sashiko-bot@kernel.org wrote:
+> > v2 --> v1:
+> > ==========
+> > - Use a new iterator to check the limit against WMARK_PROMO + step,
+> >   rather than using pgdat_free_space_enough directly. Thank you
+> >   Ying for the suggestion!
+> > - Factored out the check into "prefer_swap_to_demotion()" to make it
+> >   easier to read.
 > 
-> commit 1c3a639e35903a88d2d63420768ecb832d505598
-> Author: Kiryl Shutsemau (Meta) <kas@kernel.org>
+> [Severity: Low]
+> This isn't a bug, but the patch revision changelog ("v2 --> v1:") is in
+> the commit message body rather than below the "---" separator, so git am
+> will keep it (and the reference to the non-existent
+> pgdat_free_space_enough) in the permanent commit history.
+
+:p That's a mistake on my part. Forgot this wasn't a cover letter.
+
+> > +				    struct mem_cgroup *memcg)
+> > +{
+> > +	struct zone *zone;
+> > +	int z;
+> > +
+> > +	if (!sc || !cgroup_reclaim(sc) || sc->proactive || !memcg)
+> > +		return false;
+> > +	if (mem_cgroup_get_nr_swap_pages(memcg) <= 0)
+> > +		return false;
+> > +
+> > +	for_each_managed_zone_pgdat(zone, pgdat, z, ZONE_MOVABLE) {
+> > +		unsigned long promo = promo_wmark_pages(zone);
+> > +		unsigned long mark = promo + (promo - high_wmark_pages(zone));
+> > +
+> > +		if (zone_watermark_ok(zone, 0, mark, ZONE_MOVABLE, 0))
+> > +			return true;
+> > +	}
 > 
-> mm: page_alloc: convert a whole block taken by compaction_capture()
+> [Severity: Low]
+> Can the lockless watermark subtraction underflow here?
 > 
-> This commit updates compaction_capture() to convert the migratetype of a
-> whole captured pageblock to capc->migratetype when it differs from the
-> freed page's migratetype, matching what try_to_claim_block() does for
-> freelist fallbacks.
+> promo_wmark_pages() and high_wmark_pages() read zone->_watermark[] and
+> zone->watermark_boost without zone->lock or READ_ONCE(), while
+> __setup_per_zone_wmarks() updates WMARK_HIGH before WMARK_PROMO:
 > 
->> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
->> index bcd984d4ef700..be4f1c07b5c22 100644
->> --- a/mm/page_alloc.c
->> +++ b/mm/page_alloc.c
->> @@ -774,6 +774,14 @@ compaction_capture(struct capture_control *capc, struct page *page,
->>  		trace_mm_page_alloc_extfrag(page, capc->order, order,
->>  					    capc->migratetype, migratetype);
->>  
->> +	/*
->> +	 * The freelists convert a whole block they hand to another
->> +	 * migratetype, see try_to_claim_block(). Do the same, so that
->> +	 * pages freed from it later go to the right freelist.
->> +	 */
->> +	if (order >= pageblock_order && migratetype != capc->migratetype)
->> +		change_pageblock_range(page, order, capc->migratetype);
+> CPU0                                CPU1
+> prefer_swap_to_demotion()           __setup_per_zone_wmarks()
+>   promo = promo_wmark_pages(zone)
+>                                       zone->_watermark[WMARK_HIGH] = ...
+>                                       zone->_watermark[WMARK_PROMO] = ...
+>   high = high_wmark_pages(zone)
+>   mark = promo + (promo - high)       <-- unsigned underflow
+>   zone_watermark_ok(..., mark, ...)   <-- negative min, returns true
+> 
+> If watermarks are raised (e.g. via vm.watermark_scale_factor) so the new
+> WMARK_HIGH exceeds twice the old WMARK_PROMO, mark wraps past LONG_MAX.
+> __zone_watermark_ok() assigns mark to a signed long min, so the check
+> passes even with zero free pages and forces swap on an exhausted zone.
+> 
+> Separately, if balance_pgdat() decrements zone->watermark_boost between
+> the two helper calls, the boost is double-counted in mark.  Reading
+> _watermark[WMARK_PROMO], _watermark[WMARK_HIGH], and watermark_boost once
+> with READ_ONCE() and clamping the step at zero avoids both races.
+
+Ah yeah, I guess that can happen. Shouldn't be too hard to fix:
+unsigned long promo = promo_wmark_pages(zone);
+unsigned long high = high_wmark_pages(zone);
+unsigned long mark = promo + (promo > high ? promo - high : 0);
+
+> > @@ -250,6 +279,9 @@ static bool can_demote(int nid, struct scan_control *sc,
+> >  	if (nodes_empty(allowed_mask))
+> >  		return false;
+> >  
+> > +	if (prefer_swap_to_demotion(pgdat, sc, memcg))
+> > +		return false;
 > 
 > [Severity: Medium]
-> Should change_pageblock_range() be called before
-> trace_mm_page_alloc_extfrag()?
+> Can disabling demotion here reintroduce cross-tier LRU aging inversion
+> when the memcg already holds colder pages on lower-tier nodes?
 > 
-> The mm_page_alloc_extfrag tracepoint derives change_ownership by reading
-> get_pageblock_migratetype(page) at trace time:
-> 
-> include/trace/events/kmem.h:mm_page_alloc_extfrag {
-> 	...
-> 		__entry->change_ownership	= (alloc_migratetype ==
-> 					get_pageblock_migratetype(page));
-> 	...
-> }
-> 
-> Because change_pageblock_range() runs after the tracepoint,
-> mm_page_alloc_extfrag always records change_ownership=0 for converted
-> whole-block captures, unlike __rmqueue_claim().
-> 
-> Calling change_pageblock_range() before trace_mm_page_alloc_extfrag()
-> inside a single migratetype != capc->migratetype block fixes the
-> tracepoint output.
-> 
+> prefer_swap_to_demotion() checks only the top-tier node's free watermarks
+> and the memcg's swap availability, without checking whether the memcg has
+> reclaimable pages on lower-tier nodes in allowed_mask.
 
-Addressed locally, the resulting patch:
+Yeah, this is on purpose. I mean, say there are reclaimable pages on
+the lower tier. This still doesn't change the fact that pages that
+should just get swapped out are spending extra time in the lower tier
+before getting swapped out. Also, for the case that I'm describing in
+this patch, the pages in the lower tier are only there because we are
+trying to manage a cross-node LRU when the entirety of the in-use memory
+fits in toptier.
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index c3e949053114..cd2c80343778 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -770,9 +770,18 @@ compaction_capture(struct capture_control *capc, struct page *page,
-            capc->migratetype != MIGRATE_MOVABLE)
-                return false;
- 
--       if (migratetype != capc->migratetype)
-+       if (migratetype != capc->migratetype) {
-+               /*
-+                * The freelists convert a whole block they hand to another
-+                * migratetype, see try_to_claim_block(). Do the same, so that
-+                * pages freed from it later go to the right freelist.
-+                */
-+               if (order >= pageblock_order)
-+                       change_pageblock_range(page, order, capc->migratetype);
-+
-                trace_mm_page_alloc_extfrag(page, capc->order, order,
-                                            capc->migratetype, migratetype);
-+       }
- 
-        capc->page = page;
-        return true;
+> When proactive reclaim or earlier kswapd pressure has already demoted
+> cold pages and top-tier DRAM later rises above WMARK_PROMO plus one step,
+> try_to_free_mem_cgroup_pages() still scans the local top-tier node first
+> and directly swaps out or evicts warmer top-tier folios.
 
+Yes, I think scanning toptier first is indeed a gap for this scenario.
+I do think that work to improve that (i.e. reverse that) is a good
+orthogonal effort.
+
+As for what matters here, I agree that swapping out from toptier before
+lower tier is generally not good, but I think the tradeoff we're making
+here is OK. When there's no memory pressure on the node and the workload
+fits, there's no need to push memory out and we would prefer to swap out
+from toptier. 
+
+I think it's also important to think about why there would be pages in
+the lower tier in this case. They are there either because of:
+1. proactive reclaim pushing them out
+2. previous pressure that left pages there, and they haven't been
+   promoted yet
+
+In either case, if the workload does fit in toptier, the hot ones
+should get promoted over time. The cold ones still get reclaimed when
+the lower tier is scanned, and limit reclaim stops adding new ones, so
+the inversion is limited to a leftover set that shrinks over time.
+Without this patch, demotion keeps going for as long as the memcg sits
+at its limit, and churns against promotion with tiering mode on.
+
+> Once top-tier reclaim reaches sc->nr_reclaimed >= sc->nr_to_reclaim,
+> shrink_node_memcgs() (and try_to_shrink_lruvec() under MGLRU) exits the
+> lower-tier walk early, leaving colder pages on the lower tier while
+> warmer pages are swapped out or evicted.
+
+For classic LRU, shrink_lruvec() counts reclaimed pages per lruvec, so
+the lower tier still ends up getting its share. But yeah, for MGLRU
+it does seem like the lower-tier scan is stopped after one batch. I'll
+add a sentence to the changelog in v3 (this time placed correctly :p)
+so this is more explicit.
+
+Thanks Sashiko!
 
