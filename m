@@ -1,93 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 146B1606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 23:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3128606A330
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 23:43:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gs2vZG6Q
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TDMuL8v5
 Received: by kanga.kvack.org (Postfix)
-	id A92C56B05B2; Tue,  8 Dec 2026 18:43:36 -0500 (EST)
+	id 86FEB6B05B3; Tue,  8 Dec 2026 18:43:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A430D6B05B3; Tue,  8 Dec 2026 18:43:36 -0500 (EST)
+	id 8478D6B05B4; Tue,  8 Dec 2026 18:43:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 97FDC6B05B4; Tue,  8 Dec 2026 18:43:36 -0500 (EST)
+	id 784E36B05B5; Tue,  8 Dec 2026 18:43:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2F8DA6B05B3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:43:36 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id F0DDD4024D
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C9D846B05B3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:43:38 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 25F111C32CE
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:43:33 +0000 (UTC)
-X-FDA: 85522445106.28.E47C9C2
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 32E65160006
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:43:32 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=gs2vZG6Q;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf08.hostedemail.com: domain of 3I5YYawYKCBIsDsy05y66y3w.u64305CF-442Dsu2.69y@flex--avagin.bounces.google.com designates 209.85.167.199 as permitted sender) smtp.mailfrom=3I5YYawYKCBIsDsy05y66y3w.u64305CF-442Dsu2.69y@flex--avagin.bounces.google.com
+X-FDA: 85522445106.29.30E5D86
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 656111C0013
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:43:31 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=TDMuL8v5;
+	spf=pass (imf18.hostedemail.com: domain of 3IpYYawYKCBErCrxz4x55x2v.t532z4BE-331Crt1.58x@flex--avagin.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=3IpYYawYKCBErCrxz4x55x2v.t532z4BE-331Crt1.58x@flex--avagin.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796773412;
-	b=f4IGdfZyK2T+ecNOR1Ee07MN1tORRjqNgKCazedEFeqMkFmC/VoQcVb+RDTkHIiX4NhKAz
-	feIcyDgdzM1/0RePkPwHL70ndDOzKjqedpmVLgFJWvChsBQ3pzS+ZOlmPPtvq2LoQQDtp/
-	Mzsydf4qbQwSqNlkq6kEQsS9GvO/WAk=
+	t=1796773411;
+	b=vNFweVYbKvb9r9q7wpd/yg+DxwtwmlJ0G0uRUpSmFpHrKGA7wKqMhEXRLWVNob9fK7tn24
+	E/EdFoLyXy1f1leokz8DSf+FmsLNbMa+wdu7i2c4kxqhunJFJmV9nsFzTdufsz/tILo4Pu
+	D+DEacaDCMIIeUNzP3EQWI7JsNIqplY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796773412;
+	s=arc-20220608; t=1796773411;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MKbK/NvD9RhoOlsml+yg03asG9OjZtaomjeQHdtgjtA=;
-	b=xWlVz0xY0dKWtGJkdIbIQ2GqrBnLnZAQpQLIFaTHck/sn49xG5fnJzDSET1t5Qi+2OkZ6Y
-	GXi2scDcDDcsntCeWZcOH2izBFfx1yLOzKysvtb6xdK5Gi6/gT07ZYE3j5NJR4/x7uB2j/
-	oRozVq7wIUpGNNMQa9mB2jArHQvFzAU=
+	bh=/FcE/wPFGf/F8M4Mgutrw6IRVkldrwz0zEoI2SrFt0A=;
+	b=w9YetmeRfrQv5A4UVYHWiyuBWEQ/bLyLoG62nawVarUJJL6gojx7YRXsZ+u9NmVtdqZBNd
+	n3ImRaN7k0maPGA0N1GvBnqtW+rPlb5bOhQDNeFu0DHJ6omMiDpWC6s12M/XfWfoaxWNuD
+	stnkEL+iZ94mZNz5Eyv8RUMIJ0Z+2K0=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=gs2vZG6Q;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf08.hostedemail.com: domain of 3I5YYawYKCBIsDsy05y66y3w.u64305CF-442Dsu2.69y@flex--avagin.bounces.google.com designates 209.85.167.199 as permitted sender) smtp.mailfrom=3I5YYawYKCBIsDsy05y66y3w.u64305CF-442Dsu2.69y@flex--avagin.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57e3f40cc16so203997b6e.3
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 15:43:32 -0800 (PST)
+	imf18.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=TDMuL8v5;
+	spf=pass (imf18.hostedemail.com: domain of 3IpYYawYKCBErCrxz4x55x2v.t532z4BE-331Crt1.58x@flex--avagin.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=3IpYYawYKCBErCrxz4x55x2v.t532z4BE-331Crt1.58x@flex--avagin.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57eb946e261so283224b6e.0
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 15:43:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796773411; x=1797378211; darn=kvack.org;
+        d=google.com; s=20260707; t=1796773410; x=1797378210; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MKbK/NvD9RhoOlsml+yg03asG9OjZtaomjeQHdtgjtA=;
-        b=gs2vZG6QWdT+8JSUC0CnLbcw5KHKItlfvNA6JHy0wuQhBjZNsKC++rKygHdOtuAea4
-         dUe7lHS2OcHKsh0n2O29TNSy0gneTJfyVOLFQu3Cw9b67em3Ytlxy6dTvGC/UbND9WY/
-         uqEvk4bUJ+0IegiFadirvclSE8NYekI7aXf3sH+/T73uN7TXwVyKpOoon/icp4g2JIuk
-         VyGLfaG2JLulf3sojzemEtgn0XURfCivFHQ84Xry2uXdWpSfEji0E+SC3eQ5QyQ3V1cA
-         WPPDhMwFRqNvbz1VfV8xtKTBvnKEjTC9f2nqvIjbizO7+QJ1D8Jntr44TJ8MnYpT5ZMd
-         qGaQ==
+        bh=/FcE/wPFGf/F8M4Mgutrw6IRVkldrwz0zEoI2SrFt0A=;
+        b=TDMuL8v5aF0uhMVi0RAafead/h+6sjEIVNAViwiQl+JVYmTLv52aO3W6dCYMPA3vsY
+         yDsuHjB7+rcUTdLR0ai8fud51wLrWulT8wbXajrHGKaLUsWUCKhB6vVvtQJFOnnP7Svv
+         DClO3atlrVpvnZQWYerYILlyZFWHfy4Ctf27zVSAqP5gD0XZWRuWVDI25rQr+IGqSb+X
+         tLbaKvzyHBUDHZRchxbBzcok/XzoalY946PtMo/yKNFU9AB5iieN1uCvm9kWF2Dr5SOX
+         m14QjLZLP42NDBw2WUG+Q3LDN17Gv3j9mvGZ3dHw4zKA7IYtHDg5lSaoK+jfzJrjLAkV
+         r9Sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773411; x=1797378211;
+        d=1e100.net; s=20260707; t=1796773410; x=1797378210;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MKbK/NvD9RhoOlsml+yg03asG9OjZtaomjeQHdtgjtA=;
-        b=U7r0Dt3zyDXRCju4xIg6sEYDED+o8BN70fO8hTjoFj6f4QzA7IR0Sj8FhDI6WiOfr6
-         yWnFV9aHuJIMwMP/3fW3CiyNFL/9zfZc9K3+O6gvUx9LS5o9CwT+L75c5fzcIvPOToD8
-         O3vMh1wHZSUJKmtqavmTOPGNC8ZIUJm42Pvdz7dN93zz0kPfmJJNMq6bBzFZv8R8Np1J
-         2WeLvBIjhNfgmqtj8QYBfrpFhUwJlXrBakclMJoghtOQGLHdxTT1nbzEozl41a44xzrW
-         utxhEaa428EdvwNrJn0I915KK0KWpCSgOOK1CgKRhlk6Cvut1mXoUG5qWgeKe7Z3pAG0
-         NIMQ==
-X-Forwarded-Encrypted: i=1; AL+hErGM2yl0xqhJtsySNiLOAvk8L39L7pY/cURzUJwtUyY0zIehd9Qp876jTrH+Z9x1wEaKukQ/J+umaA==@kvack.org
-X-Gm-Message-State: APuU4Z/znQkkY1Tk7dISlR1h6NM/qXVFgIIvpFFdrXdelyu0eDRU020l
-	DjzEATqrJvtBU3u/nxktudQDwXTATfRYNmjdSBNdRGaaDkuTELvc3Etp3sVjyFHyXyiVkp155bU
-	2AMkK8A==
-X-Received: from japr1.prod.google.com ([2002:a05:6638:441:b0:622:be23:dbe4])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1388:b0:4f9:6348:cd3b
- with SMTP id 5614622812f47-57f93dcd8afmr893149b6e.41.1796773411223; Tue, 08
- Dec 2026 15:43:31 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:43:21 +0000
+        bh=/FcE/wPFGf/F8M4Mgutrw6IRVkldrwz0zEoI2SrFt0A=;
+        b=Ye1wgpTybQ1e4w2mBhVBXZN5nHyHNl7knOtq4EYl5CfcjcLBA1CGivGzANZ2PU0cOh
+         iPiemqjSsuimgeTE4m3lBZdeSKqbze0fNi04Rm9U1l6gbZUyYHfU2uu9YUxgflE2FBPw
+         aKM6LeCNgaRBVccH881RZqOPTUxQsNA0XusDU0qpIzfTjkrSeWw5EsnVtE2azAzw/rsl
+         71B7y2BJrLY3ZtwNequbHPO4hUf+dcIo7st1I/jRW9LuL3GE6Iz/591wT7RTy/FjPnGa
+         /5nXxWEvFSOCaEYtiGpAHjZ403bru4AvDG/6eA0XguiDK6udG0ZCQslRt6/sQdVsN9GW
+         Zf0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGhbhRfmVt6PRx3J+r6aFuG4nct3YbgvqB8lN3IMW4pZ+nIJVDpwp3ewXxP9kkNx/mr6CxgsBxntw==@kvack.org
+X-Gm-Message-State: APuU4Z8tiRsSi4qdF0ZcWSFLkcEj024rHOEZLxLXwZkalHI875Q3UVhA
+	Wi1BnO9wBbkvpjisyDlw1K+LUAm8b+D2Y90EoPermL23TtuBrSD6cFLTF0btI8OQHTSX3GkJVRJ
+	VOgtw/g==
+X-Received: from jabiw35.prod.google.com ([2002:a05:6638:8723:b0:620:5afe:8b1b])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:16a4:b0:572:d0fb:ae57
+ with SMTP id 5614622812f47-57f93d9ec38mr798287b6e.28.1796773410269; Tue, 08
+ Dec 2026 15:43:30 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:43:20 +0000
 In-Reply-To: <20261208234322.886919-1-avagin@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261208234322.886919-1-avagin@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208234322.886919-3-avagin@google.com>
-Subject: [PATCH 2/3] selftests/mm: include linux/mman.h in map_fixed_noreplace
- and mremap_test
+Message-ID: <20261208234322.886919-2-avagin@google.com>
+Subject: [PATCH 1/3] selftests/mm: prevent VMA merge in softdirty_supported()
 From: Andrei Vagin <avagin@google.com>
 To: Shuah Khan <shuah@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-kernel@vger.kernel.org, Andrei Vagin <avagin@google.com>, 
@@ -95,19 +94,19 @@ Cc: linux-kernel@vger.kernel.org, Andrei Vagin <avagin@google.com>,
 	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
 	linux-mm@kvack.org, linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Queue-Id: 32E65160006
-X-Stat-Signature: dwsku57rcodkyz55gudjqm9sbjzneeqz
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 656111C0013
 X-Rspam-User:
+X-Stat-Signature: ggqffgjug6jg9af91qn9ea16d5xuwtwd
 X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796773412-232895
-X-HE-Meta: U2FsdGVkX1/+kTz0JLNTCQoB/9wd7tVZBl161bazx/yVWBZZRFoSGt1dUPn7qrpDVNAwjLTkTuMnz10GR12SBpseK5U6iXXUypt5ilfdZXv+0hn+xtaVEa2jsdz529QPsJ/clTrh6zAHoE+cvOasvqzvVuPWerc8Mne26WlhTBS46GsiYlPl+PQbq3cziqy4yoOPCvJT9LwODRGQCOatMu+0BJ4YE9svClCpldkIH4jb4Y9C7NifLvMdQ3q/UbGPWPAPSV69J5CggwyXL26mEW++z1wYNPINjVFgTPUbcRdGvcROBEETnvQ/pKBBkfUv7Oj96sifzQ5Wj3PBuoBBwdzzUlcYT6aNTS8n44SALovTFk2nP7P6FNyvpx8LQEUjl0VjmdSOCT5ArtNM6UMKHmf+437bTCH38UvCAggToLs6sqJGFN1gUbwJdb+h4YVxDShxiekblYRket8rBXBAsKi/dOakv+zKYxvYHryQGQ7kwyOKN/jGMS13RQr1XRtYqZHOefgAiYodqbkwXna/zY58ONMfkbRN8+uA+zfoWBZlRnbLk+A1917uPJvKHUiC5pznJzjT3rg3OLAg+xZOTXsOASwbtks8UZ2PcaClFc0QYJCUoc7kAfzIjPv86qWgCs3WrjnVUOyT7G2aKvGFGNqWM0Tq89/4iKzeXRjBnaiZkqwB05oBx3Vc2rhEb9mRCooMjgY1Ze8sy8jzRtQPdG1ubEwck27d7vrornJBUdWbvSjtvAXSG2rs0keKyF+yTS+6GbHHGceA+U4/9fbwqbUkJjRBNEvwuenMDqtLeTujtjfc9VF3y29EnI6ck74MfjZ2mcioM+7W5yGMXk/OSdKcHMXhLdXJZNMWCHvEebaqa0Z6N81wAL8ePWS3XyEaEgvgP7dK+LfMIh3Ieyhswe635CSQAbYwDzryPUteXh9n8Pv3d7lly7/NEN0eFD0/BNUAz0C/s383ISaGZvS
- 02DLVGlf
- 6M0sxB9mLBdjgmKo/uyfEti7B+/BntArfYCAXfEdcM2ZqHnZWtrpoDijlqxFqV45SimPM21JyFOQ37m6d0L18sOa7YOlPdSDMSWQIJ/lLtgfKqe3U/2fH8BzdP4G7DeekGW5+vhb7O+2cGTA6+E/eVOTg8bLcA4U2YA1XUrlXk4GMdpogrDx8I43EWleY4skEIzpXBOg/WM0vesAozxVvRnkH3HCPjjnnRL8pcS+fpCJz70tq+deRoNe40E4Ia/h/5KM3H9brvotzvcFCwKclvJd796VaRoEEELsuAIwD/oCMVa4bv9On57U5KEgNwv/TPzhhqy0J61TO9T8qQigsXKutFaRsUGC8W1jrfQTXwuxW0UsIVTSFiH0MCKx7R67BAKDCuZfRWNQJqIWLTl6lzsD2ggj16EvN93KaTcth2qht+z7hnUGr/md+1yeKtnNGqAH0ATRsGRBiNJuCyHT2v/OPHJNFoYBuxh+APhzVGqH2qeYuMdbQ099cJtMgKiHIy7KjmYmEguBziSN5GbGFCsUFaUU1oFD7AYNH4qk5ZS67n7L1doiRW5Msrame4GOaevnp7XHAntdgTcoXgcbUkaJcPBOJs6ohq1uxvjvjfOwJ/Lqg//IxjgITK4Ajc7rtmcoElrH6xavwAwV8xGJ7wp55zeYi6Lbr1MJuFDhFqKHlhXH9qezgmmAeuuPttAAqsyBwsTE+LHdkxmBFBiSlVH/q3OWwZAihZmF5E7AjF1XdMx9G0X0DbpmIp1b9aIKJJ+mCy0WNwgo7M+0Q3FqQZgAo5uMHAO+pFvITkbJKDOhgOS3ZQNzRJml3L2/KeuoRpC0jydZHCWRIH3t8SkaXJq2qySvr++lJOnSe
+X-HE-Tag: 1796773411-695361
+X-HE-Meta: U2FsdGVkX1/1lnwVm1QX5vNGNjTHsEcA6OrVWv7KDIZupw2JTQTZbZSuyGP/spm1E6m2tXBpncpl7O2ZgOR2YZ9c494DZxROqHROa19mmbJPPIu+DwrlcYJVcozQzJKF2KUUT01uq3QF9YLU6fodh+zuqF6WfXODFgyu6yXAvCumXZ8IqZVJzbfEGLac2LusoZ47XuKUGAfSpGcE8Zh2wlzpkAotkBgzjzzMBKXM32MGjDHIrEuGbl45dwzZXPI/fAM3cqoFRIEiqchvObDBsS4IQnEj8jEeHznrUl0Ym6fXvIAZJINhViqy+JBWb6yIGhbC4qUKHTwcseSyeKHZpDRzZcFjEll2NSOVkMjFVc4UB8FbQAsOSt4eG5pLF1rLkRjDThRI758hXYPLkZ8KS/8zlshGDPsTKIlmaxJizv9pCr2rWOhl/phBQihDGsxcT5h6qkyW4IFn+Y77UzqwiYbr9DXBlUMPrp49tboYRt+hdhVxNhAInNfi7EMvsmDg9bPatc44ff8TJZTEteDPDlUVq130BbJ6Go7nzSJ0f1sRObqZAIcMtQMFKgKLFLbDUPRFF+5ELuHzlo+MCe9e87p+EnKUK7tdxqhFJ2rrGx6rpNU8Tvmh8SvNzHn0mg3p3nip5dmcS3xjo93ZQcaW25kNBEHYhjf2q1qRNykfueMTmhmNfqao/qevcH4Q/glNaBa8PwjCWN009/S0w0p3PbmAdNFlLi5XnPTtVn8n9K8axD89t1TuLxQgeNi2xfZjScXKqRAYoCjtKTOgl0EpcbX/feBgPbl7y1H4RBpE7OSMfEBFY3cLNkqCO0PKUwyFPBFvfRkZb56q5YhQmuLl5UUwp3KZ1ogyUR1njojWiX6bZuJ9WT+49wHALa3kDLX/g8lT1T4t8G8D1ZVxzdti88NA1SDkfqC0eBlUIVMIu7JofE7Ed5+GDWNzD8OWwdDAuw1+SxZwbmHvSxjS1mz
+ 8qqxcykn
+ 0BpVpwoW7y7F1E4521PKgeV13bGbp25S7gG2705sqF6n7W8zwGtFL4ciNDf4unT3Ozg+u2562M+s5TeYO23joNKGFs6FCGoE4SFQKXMQosxmUg5O20R4vHTbTciK3Hi1YaukzA3SBBYNzjcCxlbMjG7UsPuzecbOLcEwmBnl5B/vwrnyWYu7UjAjbuRGXR/EYVlsJLf+QUogL+QZ3dHlClNSEcLBA/ft4DaKzqfDBX6SYk72cndnNdooeIXhMHVyDo3+PWpvoGImQ8ens26V1Mr5KB3j7Ot13FxqRom12I/jr2TCjY8m34pPE6TwsKgCSPIwbFUYOl3yCxM2C4VVoQ0630rwBVgNoREtZtTBZxdPZjS8nm8xoB6Z3oYPRppFWOXqwCh7rbjy4HWOd+/vCFdYIxIYL1yclCGUT0uniSWN1Kp8KDLXZE7lXor+JipzTpcvKFbT1GU/fbjXTMr06l7uwDGk3/iFTQdjtteWJ0iB2DxWkWFthFlJCZYZREQNUnMo46vpBRJtQXUujqJJWOd+sBjo1Vz5i7YpzXC59zYirw2/iA0znZl4o9y8MTRYQWDsA/PsdZGmhkssbb3N7BQkq7wXz1viswJzkrCLbV3OvYYpvswWfXlGbjU/KbnT9OLqnU7yrSmZSCHs4Ht87OgVlo+1kfD74pwjGj5XJbYruuY3UJTvbMewzz+dE+/bkD6TUZkiFo5S1D7hIMGJZC4VoRvrVovzrGePG6NOegsqNNd6hluNcoGyQRGMfxySfIxTOH4em4yU4XNXZqm+hSW+ZUM7Qkv9VlLurxQCH7vtS50rM4BMje5hBag==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,43 +115,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-map_fixed_noreplace.c and mremap_test.c use MAP_FIXED_NOREPLACE and
-MREMAP_DONTUNMAP, which aren't defined by glibc's <sys/mman.h> before
-versions 2.28 and 2.32, respectively. The tests fail to build with older
-glibc.
+softdirty_supported() maps a test page and looks up its VmFlags in
+/proc/self/smaps.
 
-Include <linux/mman.h>, as other mm selftests already do.
+The test page can be merged with an adjacent compatible VMA.
+get_smap_entry() only matches VMAs that start at the given address, so
+it fails to find the entry for a merged VMA and the test aborts with
+"No VmFlags for ADDR".
 
+Map the test page between two PROT_NONE pages, so that it can't be
+merged.
+
+Fixes: 0389c305ef56 ("selftests/mm: skip soft-dirty tests when CONFIG_MEM_SOFT_DIRTY is disabled")
 Signed-off-by: Andrei Vagin <avagin@google.com>
 ---
- tools/testing/selftests/mm/map_fixed_noreplace.c | 1 +
- tools/testing/selftests/mm/mremap_test.c         | 1 +
- 2 files changed, 2 insertions(+)
+ tools/testing/selftests/mm/vm_util.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/mm/map_fixed_noreplace.c b/tools/testing/selftests/mm/map_fixed_noreplace.c
-index 11241edde7fe..899ae8202e26 100644
---- a/tools/testing/selftests/mm/map_fixed_noreplace.c
-+++ b/tools/testing/selftests/mm/map_fixed_noreplace.c
-@@ -8,6 +8,7 @@
-  */
+diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
+index 515031b8283d..b15c4fb51129 100644
+--- a/tools/testing/selftests/mm/vm_util.c
++++ b/tools/testing/selftests/mm/vm_util.c
+@@ -759,18 +759,27 @@ bool check_vmflag_guard(void *addr)
  
- #include <sys/mman.h>
-+#include <linux/mman.h>
- #include <errno.h>
- #include <stdio.h>
- #include <stdlib.h>
-diff --git a/tools/testing/selftests/mm/mremap_test.c b/tools/testing/selftests/mm/mremap_test.c
-index 31b484517bda..aeb6170d8e36 100644
---- a/tools/testing/selftests/mm/mremap_test.c
-+++ b/tools/testing/selftests/mm/mremap_test.c
-@@ -12,6 +12,7 @@
- #include <string.h>
- #include <sys/ioctl.h>
- #include <sys/mman.h>
-+#include <linux/mman.h>
- #include <syscall.h>
- #include <time.h>
- #include <stdbool.h>
+ bool softdirty_supported(void)
+ {
+-	char *addr;
++	char *area, *addr;
+ 	bool supported = false;
+ 	const size_t pagesize = getpagesize();
+ 
++	/*
++	 * Reserve 3 pages with PROT_NONE and map the middle page, so that it
++	 * can't be merged with an adjacent VMA.
++	 */
++	area = mmap(NULL, 3 * pagesize, PROT_NONE,
++		    MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
++	if (area == MAP_FAILED)
++		ksft_exit_fail_msg("mmap failed\n");
++
+ 	/* New mappings are expected to be marked with VM_SOFTDIRTY (sd). */
+-	addr = mmap(0, pagesize, PROT_READ | PROT_WRITE,
+-		    MAP_ANONYMOUS | MAP_PRIVATE, 0, 0);
++	addr = mmap(area + pagesize, pagesize, PROT_READ | PROT_WRITE,
++		    MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0);
+ 	if (addr == MAP_FAILED)
+ 		ksft_exit_fail_msg("mmap failed\n");
+ 
+ 	supported = check_vmflag(addr, "sd");
+-	munmap(addr, pagesize);
++	munmap(area, 3 * pagesize);
+ 	return supported;
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
