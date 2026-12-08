@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C1805606A330
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:37:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B231B606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hBRqOgU3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDDiwAI7
 Received: by kanga.kvack.org (Postfix)
-	id 2EF276B05BB; Tue,  8 Dec 2026 01:37:26 -0500 (EST)
+	id 2057E6B05BE; Tue,  8 Dec 2026 01:37:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2C7066B05BC; Tue,  8 Dec 2026 01:37:26 -0500 (EST)
+	id 18ECE6B05BF; Tue,  8 Dec 2026 01:37:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1B4E76B05BD; Tue,  8 Dec 2026 01:37:26 -0500 (EST)
+	id 0CBCF6B05C0; Tue,  8 Dec 2026 01:37:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E2DCF6B05BB
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:37:25 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 5DFFBA89BC
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:37:25 +0000 (UTC)
-X-FDA: 85519859250.20.D331517
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 9363C8000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:37:23 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hBRqOgU3;
-	spf=pass (imf02.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 74.125.82.47 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id CCD586B05BE
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:37:30 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C93D5C0BAA
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:37:29 +0000 (UTC)
+X-FDA: 85519859418.23.4D1ECD3
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 04AE840006
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:37:27 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=YDDiwAI7;
+	spf=pass (imf27.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 74.125.82.182 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796711843;
-	b=a3saAHPO735vwX8ziY/Fdg6kOyWV0qnAYnnx/41BcnWtxDEStf70Tl0xQch0HYoC6JNJum
-	K/63yPGa4VoOGvp9/R+4kSdYOAYb+RIM7lFHkT/CVE54/H72SA2X9D2sWwbwwmNrNEymhl
-	bv6MNGY8ps6NjNpFmtus1icsgtAGuVU=
+	t=1796711848;
+	b=t0SrI/rgRRPN4qGhMbKWtmcCzsjStfAiRTAagssGIM4EeLZA2JLq3+EtHPQmWyvjtoMvKi
+	XLZCh3DwCbiH5k211oPjdimA32JvM9a2lLsvNkMRnFw4hhPkfXIXUlyBSezW0vO5fZZsSG
+	s7XM1Y+p0iaaAlU8c3BCWn0SguhYY8I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796711843;
+	s=arc-20220608; t=1796711848;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=utdVWrZ7wDvsHiY5NKnbSY5PtnmQf+otNqNinuRgHkM=;
-	b=S8PV3DQwcmJSAmTqtCYdwzP+IrtVETrZ8PTE8c1tsi4JAgORwx1T0OO3Rr40KzIuPtrYh4
-	BZ+7BYJdFa4BeMuBVbYQvjV2q/TluKeeD5B0dzcErM4JhCW2mOh1hmkghAvt6UZqqBceEW
-	a0+ERX/7dZmeurTD/VR5XMqlds7MziQ=
+	bh=SEvSI68Ny3iA/dxJXgBhvc7+5A/N5q/RD403PDXdpDg=;
+	b=Sz80FEJkJt3NxnS/EzEZqO+TgjQpmmyqVSmz+hdkWrX8DX3YZZn/+rr4kPbg/PF+vsQj0g
+	F0rO4oER81PbwdfSogoIm4oZlmg3RCMXlxiG9V1B5g2NtOgIW5Gc9zZ/tDRTEPzGS6w5cw
+	9Y8Y58BK/HBkIkabborl0cMhP1UUXgQ=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hBRqOgU3;
-	spf=pass (imf02.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 74.125.82.47 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=YDDiwAI7;
+	spf=pass (imf27.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 74.125.82.182 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f9938cso4945380c88.1
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 22:37:23 -0800 (PST)
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso7474020eec.0
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 22:37:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711842; x=1797316642; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796711847; x=1797316647; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=utdVWrZ7wDvsHiY5NKnbSY5PtnmQf+otNqNinuRgHkM=;
-        b=hBRqOgU35b8qtvHDno4iGycjehQ0Uqdb+jByL0RIhrzjPk9QIZafVd4e8LteOYKcMS
-         qeeZ//eVVU6H5utfNSBPvrPr6p0q1saxV2EKSy3N+vHvgEGFjAVpbvRTQI0lvavcvMWb
-         qc9OLRfWd2XRI3rMonjszd6Zx/w59j6cSgQT0DHX8KAxg68FhCyTrStpc6uoW0yeHkax
-         S85FpI+E8AJW4Ev7Ayofd5HuQ34Hzt3Kc5nMKRWIOXLr1iPhqOSsKLjtL370zyZbqT2y
-         PFuVGPKe5gR9j/yn6RwTwJb5kyhcIVCLZXUlEXl9Y1GpglTL1jLzd9Q9WPSlKr0xVp8T
-         pFlg==
+        bh=SEvSI68Ny3iA/dxJXgBhvc7+5A/N5q/RD403PDXdpDg=;
+        b=YDDiwAI7dfix8W8KPOLENNoPPNUxARJRUouiFhtgamVwZqTvWm0rW3CCUQJowdtEG2
+         6LR/6IOfLIH+uth+VH9ErNmAefbPZSGz/ui5021HEJnfm/uspbJw81agO7hZbqbOH8hf
+         cJ/z7n/qkDSp7QCrbXWA0rK6dqSDy6VSUp2bfJy1Tu4K2hOhkAI+VzqAjYI4N5Cn2C8U
+         ySQoh0s54Z9MNC0wDCWJZ4G7HsuSBLTK5KKnqma/FqnXEOHNN3f7IUM3QECrjuPTO0Ih
+         m7jEhgYDyUYcwuscBi0bxvNMYV2AUSku7ZegD6fs+6eJXeXbLaYVlFymbLmJb6d1v2Im
+         EUjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711842; x=1797316642;
+        d=1e100.net; s=20260707; t=1796711847; x=1797316647;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=utdVWrZ7wDvsHiY5NKnbSY5PtnmQf+otNqNinuRgHkM=;
-        b=VJTbq38O0Cy1WJIVRyMgyQvh9Y9Uz9NnakKRD8aNjDkrA98RnfVyBVBEJ0dObInC0A
-         /ko/RB7BZdrrqUvYd4Bjjle/otWDXAI9zWEpN1SKNIgYDyTTBqubyhtnttfGsPryqHjy
-         JwoZmR4335dbDWtKR+Ht5FrszCNcpPfKdJxK7iJjwUOKR8W+w6r9claK9j+O0oOBc+lN
-         9Un+dD9+lCXZ0oz5vMqJQXlboDRHL/oo16o0yRS/WpkLsNV8JmsQiTpU3YXua0KolL5N
-         OG7mBms/Ho0tVxAQ5dg8O2amHfZXkVJ3klyHJZ3/kMmFbOo1SayTvZ/tfOx4kjcu+1jz
-         8cjg==
-X-Forwarded-Encrypted: i=1; AL+hErH54NtwTDQ6TPVOIVUSzz0NkjX8ax7K+9jsTByzZ3wdW4oQe/Ges9KUUvziIIpMhW0/cQd/RQs/Zw==@kvack.org
-X-Gm-Message-State: AB4q+uFTx5ClC2dsRp34kO02E3Vou8jmAwdRg2qWsgNlWT/wGoohqEVb
-	XnEkU9gP/8Eag0uy/EnA9CHD4i2grpAhp2eHyFG4iig9F8yhPDpIOyA1
-X-Gm-Gg: AZFdTZeBA5ebv4vmc88eg6k+Hfo49KX9uhv/VOOSCnJeKlTx9/lOPd/mxqNY2olFueP
-	9V0ddlnI0PCfwWZd0Jz7BkYwOUKeoBZukW1WmklXSOulydUeeYkeW3d7kYPOdR4o5EjQ7kUO5py
-	Q/kei2aWFo+6882w/Sc6tIM9JBa+BZPl+UMk7ZNkAfWvsWU8uCzevMNUk7e+OLg2sEZzvmejo/o
-	xSPuNbGb43QKQNxPu9LwABQW7diVxr3cEoUGi36NWDm3szCrZeIX3sBOLuZb3++skNNCNW3Qkce
-	ZbzSuIzwvYMFEzlkNsINo3Qzb+FNJ6wPkDnQ4Td8htG0v17EojHBauOBMv3ft4R31zsllPg0k52
-	lS9luqIVay1KyhzqMexJJ4vxw3vmtsjaN+eWszMgyCFlX1ZZfIOx3mpsw1kHunadCLYCjzxwpWM
-	AHozyq8xNxYc2KnluUNe1Y0ROlLIwTPOVsl8NJsjuJVKiymhgnmPz88TN61HNcKkNT0RoJoV09W
-	Mi57KhvRUz/cQT809MVG5ez+y8eR6D/rQG7gDTRT7gYMvXm3D53EWjDumRva30s5ui9OAFljJnx
-	NEtZ0TVoNLzzvSyswdL1E2e4unFrhRFNv10m90gWeg==
-X-Received: by 2002:a05:7300:599f:b0:368:7c2d:a612 with SMTP id 5a478bee46e88-387521552e5mr12183482eec.10.1796711842319;
-        Mon, 07 Dec 2026 22:37:22 -0800 (PST)
+        bh=SEvSI68Ny3iA/dxJXgBhvc7+5A/N5q/RD403PDXdpDg=;
+        b=n1um3LjORlROsLo8caJqVbcT1FWYWFvcGst/qWfyMclFkpg8JGBdyCoO+KgKXAPShK
+         i5hqlc3j+bJRjhyjkOXkP+tB29CR5qVj+3aa4qYMOeBDALWO9KMDnVqZ4YNO4Nhy8fJS
+         B8NVsy4KYZaJeCMdt8BAiozYLI/SMUWUODJvJqGPjwR1XOc0rc3vxCrRoSo0RB1aId7/
+         J0Fwl4rUlQ/abmRZ7xjylYPtU1amp3pMUbWeMTeipuJmTSix7ht9bSUNwo4UpECGLJHw
+         KxFRZ94HIqag9WFCp0aP6pbYFo3VLgg2YxWvC1PS56K2a40s5tnrHDojvMJsq0M5Fd0C
+         pMMw==
+X-Forwarded-Encrypted: i=1; AL+hErGAkr4xoenE0+GK1QLa3TEfE4Wg/B0DIwApdO/Yi5iK4YGk+sHNHCTWKxIahQWHRTBMEfRTinRjKA==@kvack.org
+X-Gm-Message-State: AB4q+uGKelFQSV1aXesCL1hIJ1g5cSNIprDMRP/c5g+qkoZibibay/sq
+	6E2vM6ZaP8Rn/VZBiFlocAqRIPAQiY1xTl2puiN6j7e+ktVH4busckao
+X-Gm-Gg: AZFdTZdeIcKemgzI5VUgsR3Slki4ImXS/6x2/5zkJdu/mMDyw2d6tPvqH/64WaDv8T1
+	Geffd4A0yTxT0S552F01QJxJsMJyYdmimkLATVLbWm1temLW+eaoPcSZWSg5fkQscBE+SeipieK
+	5yHVI16EeD3xoFil/Ql7QR7eP2iEV4vXaiRQBFjFmQOhvmx1mi3z376cFgYFiiIPpFFP85L1lB2
+	ZmDuBV/kqXW2X/mu2LeEPHU6OYjNcuYhrCPLtYoVgelNU52G6OP4JNR4fmDBI0JG2WIcEbdKvq9
+	UhEp7wXChmxIHGFhFXuQpCs0HjExVBQSQ63BQrB7vqcbl0B4If6wWif3bltZHgKqtfmJXTpI25U
+	sx0wsmY3huMBUKshaL9vjCC8x6kiHymnp6TO8fGVjb7QMW11RuFkyhuItIkmSoB68PNG7WY3K3o
+	6s2AW4ar70NEvUgrXS9M0MOQ5HMpcWaFFQ0jNCYNfnS60SU8uOKODVkmAvZ5VhoFhrX2/Jj9oed
+	UBTOz0E/lFOxNKDWLfZLF6lsmsbEoGKGYAY/Jbu6uNwpbCO2Fy7MxQtLbcnZ3C6oKHnhwMHxM5w
+	uqHt83wfznpfe/m72rjBM20BPjqf5pceBz066yLgkmEpvas7Bugv8FMiHAPDmoA=
+X-Received: by 2002:a05:7301:4712:b0:386:b351:d5eb with SMTP id 5a478bee46e88-387521608d7mr13370288eec.7.1796711846549;
+        Mon, 07 Dec 2026 22:37:26 -0800 (PST)
 Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389ad8c132fsm5068867eec.10.2026.12.07.22.37.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389ad8c132fsm5068867eec.10.2026.12.07.22.37.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:37:21 -0800 (PST)
+        Mon, 07 Dec 2026 22:37:26 -0800 (PST)
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 To: hannes@cmpxchg.org,
 	yosry@kernel.org,
@@ -104,9 +104,9 @@ To: hannes@cmpxchg.org,
 Cc: rientjes@google.com,
 	willy@infradead.org,
 	senozhatsky@chromium.org
-Subject: [PATCH v6 2/8] crypto: acomp - Add bit to indicate segmentation support
-Date: Mon,  7 Dec 2026 22:37:08 -0800
-Message-Id: <20261208063714.20814-3-kanchanapsridhar2026@gmail.com>
+Subject: [PATCH v6 5/8] mm: zswap: Store the folio's node id in the zswap_entry
+Date: Mon,  7 Dec 2026 22:37:11 -0800
+Message-Id: <20261208063714.20814-6-kanchanapsridhar2026@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261208063714.20814-1-kanchanapsridhar2026@gmail.com>
 References: <20261208063714.20814-1-kanchanapsridhar2026@gmail.com>
@@ -114,18 +114,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9363C8000F
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 6bcyzx3roufonu1wk39cirze4ncngsbn
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 04AE840006
+X-Stat-Signature: z9ic1besdancycftp9kayo6kaqyzawq8
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796711843-183371
-X-HE-Meta: U2FsdGVkX18UDZDUEDB3Nk3xZ4770Gm+sKnGL7wTAu5Ub/bLqahmOPr9Tb17VcAgS2mhXdOcQWeSkmVHymbUzKhNnJgR1c1nHfs686/PM+TMSHTcP5lvMOqE5yvxzwiTEaF135hItEzPZy9mz4iwQvHX/HmiuBFHJIkBJetNm2x2PmdS8c020tPydiLJL27BVd4SClycGDWLz3k2kwtQWzbRO5SGKVt515pc5vTetGExJBPwko5nERjCkbH72N3VqbBCALe/u5ocS9F1a1R5W7V661FNuPWH/DOWhDX+QavuS/fk4V7iFXYDMHRSbxFnAyaQyeQp/UzSgcOO7N242lRMXkSzT8/o+diXHKL6E/hOgjIeg3XltuHZmQj7DUPWYfaEGzqNvg5/cZe6QJShILnRWE/k97eG5iub6C5SAR9rvz7inIrRkb2BwakHP6T+AjmT9ggQePZDHZ+wq47UvmSY7XBPI6NFJutzhms3sRqJ2ZFRwQs2bn/X9I85lDH9uZKCEu+UUQs97pv1kJjfoWktUjD6Zlx+ZE/jpbw3J4FN8/YMR8ijRkPTrjnJL3iLSLCZJ1gDsu+swMt/ANB3wXyWyKTfKhzAYYdjRPjgurOWlAbjLEnlJq9Oza+8B8ZnX2g7z0dRlOIx540r4ltv4v439QuhlzYpAOJy69lLDlFB426GoUUm45mZU25f5U7scBJAuMsRJVSk0s7oG/6JPrvHstkpvBJwbsJQOw+RtHcoBAjGpcsmlEdbq2Mc2dhqB6elzD2d9PiG9B5vyfOK31zPQlrufx6DLLPWTmARwlrzq9PP/NPlhBhQBJmTfoNBouCNr7lV7YZIYyrFaLuNP0RbGhVQxCOj8x3kpFs9WYoY36+UUC0RkbiUzbeNxq/o8du/IanJSDpFXCmaqQa+djZKLgESe0pK/0IGXzJPAwL8GV7LjEfIPQslSer6QXCQtwMXHyESlc1TGlboHtX
- ZOBZe57c
- r2G0PFoGX8efxwfgUD1KNdTKNKm6TX/3BfJmrhbP2qEjl0pbibikHktm4veMDx0WAYwMQ9Bc4ksj2i9SeQjpejV8ZQsTlnEU4Hi7+zo45qShLAR94oCMGdChRBeNfzW7L83h7yyMq4h6I8ehph121PDXYvVnEzlfK3+G9H+9GZ2rL4Q2xaBwyJbykSfvXGfx5VP4VQ4rJdMiLCK6xpaGGcDPybkCMQXRHiFhjcb8j4YmVKOt/zkxcwDkFChczfwYZX978uOofKetbP6OaLGBKWVXpVKPNJW0P2wAHpuZpLqsCpom6TTJFF55r/fq4E4eYsa1y2nCTjAVmSr9egS97TDNmd6byKtv1P9aO1XQY3873RR5/Y+nQkVJ8ohb1bpufHYjStK3r3QPRi10YYT9+DsTanQbpzVrT1VK1FHJz7r+0noQallp75M1IZQPJQNvMeuLxNLvti1+zSq6sGQrEKrVY3XkgFtLaQgBftLTAmNmAf2YIiVDaKGxeNLVQst2MoS0FTZUl6EFvS9FqUKv+mcKAB0c5aIUl0bJ/hyzsyElavhE01KKV1qmsb8814loCBAnskOJB0Ey9QlCOH+YgAygoCYTvmUYZtacU46lUOvqMn2GfXFsqNLXNTdxfphWjEQOQi79TlTDlPB2VASTbDWFBhzX7Bqjyerd/68D9C4H1BKItOwDQEV2k9bt5nb7wcpwDCv7PdCmmAs4=
+X-HE-Tag: 1796711847-538298
+X-HE-Meta: U2FsdGVkX1/uiP34Xp7TbcnXF5gTA1TeWK4j6WzivZDx0YZoJL7cxPc0NO4m+x55eOUv2AjRVnshiQyoRW9l05QV0KMVIhBF+r4NKYippIp2wg3BDJ1UOn+D2ur3ZOLzIoC3fkSzhDGLlPYYKdmAeVjIldJAffjdtIXXZCmJZAAcqSJl6MVBl3CfATn6bO9Vyh6B8b8XFEVnLN/3eClA0e0aa9qTF5Z3HgifYdddIVO9/UOxk/LSg5FJPG2hM9lf0iUddq2vMbH2CiKtUBSYMCAz3qW8b0gyomL8yVUfhn3BVKs0i8eJmRKl+yO6dphM1Icbi4YcK3FlBlsXBSFGtCCADLDDm/w/3PB1v+y0ZU0F8usCW5ZttQrxELIYDQHzQf+LGe1l+oczrupiukofnxbnm4Yyl3dSYn9q0lsbjtHHBgJEs4UB9MBXfHLzucoXEHMbaZ/Fl4U58tOTp4BZN7WWtBVWoGoGgUsG4Wl/xivQ5wWI9os4vV0jq0TkbROFWHiG4eYGVoEPwKbY45WdzTOWwVlLrwWJHGWiEaDxEOpYA/jwWw2rGEaQ/liBoyS/Q8xq9Y9mWS9kYD20UMzYcg3Pfq/2n/ruLAqRu2uRo9m0sBhdB59pEvc0yFI/rJfc4+WPHlhJ8w/70R9xNum70QdQutyCNjd0turPUL//18ifMeJJ5v5I8O49aaIQP5vb+MK+NqJZNA9vLWdhHyaiQ+alQEpssBOtT3RmR9+QD2LTwr4qhmNRA2RRYYetGR2V3kpP8nvmAOetJsRMr1h/Cnj3rEgoWDeDXCTmcnB9Zstc0ipT2G52xOMG4l8qKHZAP2+PO5sej/pZhkLvd2OpHX9LEQS4G3wSo3lHYzfYhMxgtSMsi/UN8X9idwMcdUP0Y2ukTcPUPkMtHC8AAb4tHf1PeKEMHtmROIzQleA7ItVEOdKfaKht4bVO+UhZDUj0uAsv/6+xrliLLMI/cLN
+ UjWSSHD1
+ i/+Pq7eeUzh08F9/URlAR+QdupddfmWWEcSRNF0679/GVi0XOdsHG0BFxeRgVEBHCuTeCm2eu/E0+hOB3F4eAvlKVbfWKQinkz47rOJ8Av9HNLU+jyZ34LJ0nZ7zqvH2lPTYXcUd1abZ02mmQFprmkVkPXZy0nH++VQ4hw3S5GaPFESCf01JiZ5vgbhWxX+N0QTTPKd9W4H75PHs/UbuWYdgiDTLrLhxWeedxB4Ya/ccVKV7k7Y//7ABgoFu1vimNrFhlSMocrOELaLTCiCQrvFEFaa+bNHIbgZyXtW0ESO7gcTts8MJGGMnK/WZQDerWBLTfNGNTO1CryVjg1igyItrmEl/jKtmZ8Q7ZQho2VlTJdfv2ZYjDGWrmzGsB7Qti7VQc7ksQJQLZTqveFmUkCDL8NxqeDyafFd4SFGe+0FheH/tjAmHQgof+RJoi876qK4DMOPI5zJb/jdla+vFkSA7jbtLO2Ji168ALS4BE1brhlQAl/Tt5mrQPRhhrCwtM3TkozwMbrbwjnpqc1kGAvosDqIyDdcLMfNF+tgqXFd2i+Q+YP+Q1hduaqUQs+GL8Owm6fMu9IS765uRaxuF2Zsd0cl2G76ymHwZrAzDQV+/BapPLu25CMcaZ2yeYa3xZ4U1vJDr5quyHduru6P03F3NuQh3BhFibA2/XDzswklT3Ah7HUNaWZOn+3heUGfDwyfHOqAd6793uYf8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,68 +134,140 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch adds segmentation support for compression.
+When storing a folio in zswap, save the folio's node id in the zswap
+entry instead of relying on the zswap_entry being allocated on the same
+node. This enables optimizations such as batch allocation of zswap
+entries for large folios using kmem_cache_alloc_bulk() that does not
+support specifying a node id.
 
-Add a bit to the crypto_alg flags to indicate support for segmentation.
-Also add a helper for acomp to test whether a given tfm supports
-segmentation.
+Accordingly, replace the SLUB allocation in zswap_entry_cache_alloc() to
+be node-agnostic.
 
-Co-developed-by: Herbert Xu <herbert@gondor.apana.org.au>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+The size of the zswap_entry remains unchanged as 'referenced' is lumped
+in with the 'length' (as it doesn't need a full unsigned int anyway).
+A build time assertion checks for the zswap_entry's 'length' bitfield
+being <= 23 bytes to ensure the correctness of struct zswap_entry's
+bitfield packing.
+
+Suggested-by: Nhat Pham <nphamcs@gmail.com>
+Suggested-by: Yosry Ahmed <yosry.ahmed@linux.dev>
 Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
 Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+Acked-by: Nhat Pham <nphamcs@gmail.com>
 ---
- include/crypto/algapi.h             | 5 +++++
- include/crypto/internal/acompress.h | 5 +++++
- include/linux/crypto.h              | 3 +++
- 3 files changed, 13 insertions(+)
+ mm/zswap.c | 29 +++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/include/crypto/algapi.h b/include/crypto/algapi.h
-index 05deea9dac5e..7d406cfe5751 100644
---- a/include/crypto/algapi.h
-+++ b/include/crypto/algapi.h
-@@ -280,6 +280,11 @@ static inline bool crypto_tfm_req_virt(struct crypto_tfm *tfm)
- 	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_VIRT;
- }
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 1def7fdcd800..d8f65a1da60b 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -181,6 +181,7 @@ struct zswap_pool {
+  */
+ #define ZSWAP_FIRST_POOL_ID 1
+ #define ZSWAP_MAX_POOL_ID U8_MAX
++#define ZSWAP_COMPRESSED_LENGTH_BITS (PAGE_SHIFT + 1)
+ static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_BH);
+ static struct zswap_pool __rcu *zswap_current_pool;
  
-+static inline bool crypto_tfm_req_seg(struct crypto_tfm *tfm)
-+{
-+	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_SEG;
-+}
+@@ -207,20 +208,24 @@ static struct shrinker *zswap_shrinker;
+  *              logic if referenced is unset. See comments in the shrinker
+  *              section for context.
+  * pool_idx - id of the zswap_pool that the entry's data is in.
++ * nid - NUMA node id of the original page of this zswap entry.
+  * handle - zsmalloc allocation handle that stores the compressed page data
+  * objcg - the obj_cgroup that the compressed memory is charged to
+  * lru - handle to the pool's lru used to evict pages.
+  */
+ struct zswap_entry {
+ 	swp_entry_t swpentry;
+-	unsigned int length;
+-	bool referenced;
++	unsigned int length:ZSWAP_COMPRESSED_LENGTH_BITS;
++	bool referenced:1;
+ 	u8 pool_idx;
++	int nid;
+ 	struct zs_handle handle;
+ 	struct obj_cgroup *objcg;
+ 	struct list_head lru;
+ };
+ 
++static_assert(ZSWAP_COMPRESSED_LENGTH_BITS <= 23);
 +
- static inline u32 crypto_request_flags(struct crypto_async_request *req)
- {
- 	return req->flags & ~CRYPTO_TFM_REQ_ON_STACK;
-diff --git a/include/crypto/internal/acompress.h b/include/crypto/internal/acompress.h
-index 9cd37df32dc4..93ae59623f13 100644
---- a/include/crypto/internal/acompress.h
-+++ b/include/crypto/internal/acompress.h
-@@ -189,6 +189,11 @@ static inline bool crypto_acomp_req_virt(struct crypto_acomp *tfm)
- 	return crypto_tfm_req_virt(&tfm->base);
- }
- 
-+static inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
-+{
-+	return crypto_tfm_req_seg(&tfm->base);
-+}
-+
- void crypto_acomp_free_streams(struct crypto_acomp_streams *s);
- int crypto_acomp_alloc_streams(struct crypto_acomp_streams *s);
- 
-diff --git a/include/linux/crypto.h b/include/linux/crypto.h
-index b7c97f1c47c9..78c699ac3f82 100644
---- a/include/linux/crypto.h
-+++ b/include/linux/crypto.h
-@@ -139,6 +139,9 @@
- /* Set if the algorithm cannot have a fallback (e.g., phmac). */
- #define CRYPTO_ALG_NO_FALLBACK		0x00080000
- 
-+/* Set if the algorithm supports segmentation. */
-+#define CRYPTO_ALG_REQ_SEG		0x00100000
-+
- /* The high bits 0xff000000 are reserved for type-specific flags. */
- 
  /*
+  * No RCU section is needed around the returned pointer: a stored entry pins
+  * its pool via percpu_ref (taken in zswap_store_page()), so the id cannot be
+@@ -680,14 +685,8 @@ static int zswap_enabled_param_set(const char *val,
+ * lru functions
+ **********************************/
+ 
+-static inline int entry_to_nid(struct zswap_entry *entry)
+-{
+-	return page_to_nid(virt_to_page(entry));
+-}
+-
+ static void zswap_lru_add(struct zswap_entry *entry)
+ {
+-	int nid = entry_to_nid(entry);
+ 	struct mem_cgroup *memcg;
+ 
+ 	/*
+@@ -704,19 +703,18 @@ static void zswap_lru_add(struct zswap_entry *entry)
+ 	rcu_read_lock();
+ 	memcg = obj_cgroup_memcg(entry->objcg);
+ 	/* will always succeed */
+-	list_lru_add(&zswap_list_lru, &entry->lru, nid, memcg);
++	list_lru_add(&zswap_list_lru, &entry->lru, entry->nid, memcg);
+ 	rcu_read_unlock();
+ }
+ 
+ static void zswap_lru_del(struct zswap_entry *entry)
+ {
+-	int nid = entry_to_nid(entry);
+ 	struct mem_cgroup *memcg;
+ 
+ 	rcu_read_lock();
+ 	memcg = obj_cgroup_memcg(entry->objcg);
+ 	/* will always succeed */
+-	list_lru_del(&zswap_list_lru, &entry->lru, nid, memcg);
++	list_lru_del(&zswap_list_lru, &entry->lru, entry->nid, memcg);
+ 	rcu_read_unlock();
+ }
+ 
+@@ -764,10 +762,11 @@ void zswap_memcg_offline_cleanup(struct mem_cgroup *memcg)
+ **********************************/
+ static struct kmem_cache *zswap_entry_cache;
+ 
+-static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp, int nid)
++static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp)
+ {
+ 	struct zswap_entry *entry;
+-	entry = kmem_cache_alloc_node(zswap_entry_cache, gfp, nid);
++
++	entry = kmem_cache_alloc(zswap_entry_cache, gfp);
+ 	if (!entry)
+ 		return NULL;
+ 	zs_handle_init(&entry->handle);
+@@ -1537,9 +1536,10 @@ static bool zswap_store_page(struct folio *folio, long index,
+ {
+ 	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
+ 	struct zswap_entry *entry, *old;
++	int nid = folio_nid(folio);
+ 
+ 	/* allocate entry */
+-	entry = zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
++	entry = zswap_entry_cache_alloc(GFP_KERNEL);
+ 	if (!entry) {
+ 		zswap_reject_kmemcache_fail++;
+ 		return false;
+@@ -1554,6 +1554,7 @@ static bool zswap_store_page(struct folio *folio, long index,
+ 	 * to an unrelated live pool.
+ 	 */
+ 	entry->pool_idx = pool->idx;
++	entry->nid = nid;
+ 
+ 	old = xa_store(swap_zswap_tree(page_swpentry),
+ 		       swp_offset(page_swpentry),
 -- 
 2.39.5
 
