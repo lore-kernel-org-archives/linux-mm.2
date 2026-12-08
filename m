@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26E35606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC834606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:55:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USy9ows4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTEREhFf
 Received: by kanga.kvack.org (Postfix)
-	id D18E76B0600; Tue,  8 Dec 2026 09:55:37 -0500 (EST)
+	id DB5666B0619; Tue,  8 Dec 2026 09:55:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CF0726B0618; Tue,  8 Dec 2026 09:55:37 -0500 (EST)
+	id D8DA26B061A; Tue,  8 Dec 2026 09:55:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BDF8A6B0619; Tue,  8 Dec 2026 09:55:37 -0500 (EST)
+	id CA3356B061B; Tue,  8 Dec 2026 09:55:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9C7CD6B0600
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:55:37 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E7141140B3F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:55:36 +0000 (UTC)
-X-FDA: 85521114672.16.C406520
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A6C006B0619
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:55:51 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3F284160C2E
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:55:51 +0000 (UTC)
+X-FDA: 85521115302.05.3AC0C8E
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 3376F1C0004
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:55:35 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=USy9ows4;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf14.hostedemail.com (Postfix) with ESMTP id 7313F100014
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:55:49 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XTEREhFf;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741735;
-	b=KpdXR7CJaIruclnxP8ortanxWnpTfxWf52+/3ym9DgA2sFbfkNtsUMB/FlOClMdU/c8Z1Y
-	F9KL2VE1kOg6cNHPmwCzVmfCQfDz6NzeLCt2SazkemYCogQyZWuXNkZMKThMxZ6KArieCB
-	eyRMKM2pU8GxHcIX5Fc/bbmVJq7zw+M=
+	t=1796741749;
+	b=qTAhJK7ulpUGIlUbCyKrKGWHsYhBCD9UUSQOcVMgA9hG/gQHSCeDifx09jkajBurIBKzoa
+	oOGAov8w8uKvXdYjV773pk8psX3y3A8moMbU+JICrlA0dc5ReZ/h1McGMNbbpsYOJPkjpV
+	qE3slEjG1fyXq19ZibdMB8U1cU+HtlA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741735;
+	s=arc-20220608; t=1796741749;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JylZp2sjfmghxA4LBT2hm6UHJIYZ0lsFGVmJU0YOhso=;
-	b=cH7xl1tFqldYSHNdJvtF//Gi0R/rm560Ibdv/2mfbVu1e6eKWHyd4JcNhD0GvejmX/tXzj
-	09hBSLBQVY50dTORdznDj9dSnIHaORGqFALQ/QeKEmHbMF/IUd9F2UIzdojZ19B74zcX+V
-	c+IbYouaGV+VV3haQwrRxTDh16AZjfI=
+	bh=8YcIU3xTc6iNTUsNBzZJhwiH+5R6kvCt130BWZRUiMY=;
+	b=t8TK8lq+F9jxjJOASExhJPot2vic7wnqMB93n0jUAErJG8lUHhNevsnNjONTIJ0haaLtnz
+	6TfkTpuhYUTis92QjuPYP4myYT3PTpS13U9Do6K9KpiNWtVK/WvMOgS5Pj82r5OgYeGfIV
+	J9hZ5fZgh9e5Tb290HzgVeeso9PD3v4=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=USy9ows4;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XTEREhFf;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A391062639;
+	by tor.source.kernel.org (Postfix) with ESMTP id 0F5B762643;
+	Tue,  8 Dec 2026 14:55:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06A61F00936;
 	Tue,  8 Dec 2026 14:55:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B26E1F0092B;
-	Tue,  8 Dec 2026 14:55:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741734;
-	bh=JylZp2sjfmghxA4LBT2hm6UHJIYZ0lsFGVmJU0YOhso=;
+	s=k20260515; t=1796741748;
+	bh=8YcIU3xTc6iNTUsNBzZJhwiH+5R6kvCt130BWZRUiMY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=USy9ows4S/fMEFY4N3PwcZXwqtDS6Q3RxDv0I01/BBjnXecYEilIA7czvzxtVgspf
-	 X12+wvRtVNdcvCsrqy0kKtIdkmpLDtdT63tzEPfn91mYm3gG5sEs1++bGxRAt2s3de
-	 jfBpTlb33w2jYaHQbOA/MiO/838I9hEEWaS+YJ28iez5utX8KkuQW0/5x41LTYPi5S
-	 S+SXrnfnRDfdWBpHNbF7w87zSh+Kc5De19EB5nZmEw+6mK9EGwuPHivq1Knt+sRqJ0
-	 NOjeGERI6AuY/jhAAyOXzPadS1X85LHxwOfV/cEJ78za00ksZTTCoP6UUCIFiuHYj/
-	 3xBj677ztF4AA==
+	b=XTEREhFfseF1Pbo3ULSNT6Ys7X3HJtRqI9x59ocTOJKVNcLJ+xAeZ/pU2dKRnTXAj
+	 v5QQLyq1uaU1cLtlg/2hvprWmMa+OxS/sfKWWhoLnBdba0BnkSeEXHDQYoEX3QxpDW
+	 fNWSjt/J4ULGEPcAiSyPQJ8aLwR0koa7chVkHnZtouqCx3xDoTJeWh3a074fanddH1
+	 p42yImFi51/zBR1nTjjeCot7ClC51VNiORKpKBYieuHoGL6WFpBLws2ZWE1LSnHS3L
+	 G/hdmLRbh8uXAxQjA3iMf8YfB2CQ/CfolcyycVpa4QY2Z4DW90PhOOfA+CPr6i2EWq
+	 xDUWH+kVsLBwA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:13 +0100
-Subject: [PATCH v3 21/33] hugetlbfs: seal SHM_HUGETLB files against growth
+Date: Tue, 08 Dec 2026 15:50:14 +0100
+Subject: [PATCH v3 22/33] hugetlbfs: zero all hugetlbfs-specific fields of
+ new inodes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-21-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-22-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -109,29 +110,30 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ Sashiko <sashiko-bot@kernel.org>, 
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2243; i=david@kernel.org;
- h=from:subject:message-id; bh=2vdGzHJQxcXFfh4+lHs8Fk79mkRTGrn1m6undbugdow=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCWdtHU4lyXsrcz4+uL6Rummjgcq9d03NwkvjzBee
- XHRy0PHO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZiIySuG32xm/wzWnm33N103
- 3eO04UsZKe6Upgt7GCpq9/5sCmC+HsTwi2n/R/bdieoVHiva9/rs+bxO580+u9oVFxd9c/Y83Fi
- uzAkA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2107; i=david@kernel.org;
+ h=from:subject:message-id; bh=6RuAFvG2rZ33uwsbaiG3O9/NkQWAC222CCsp/VJaUHM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCVzWx677uxmf6posKRO9au5yJe9ZxlaXwf0KJ9lv
+ LxI6TBrRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABPZdpaRoUFSwuef0YIMh6aV
+ sikmjqnzRJYlNRtN+F2lXqDoWZwym5Hhau+1hEi20Cs1kbMYttlOmVKo78vs0qLOeNdmQUS/ZgQ
+ LAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspam-User:
-X-Rspamd-Queue-Id: 3376F1C0004
-X-Rspamd-Server: rspam03
-X-Stat-Signature: uycgsyyjidd15myyqid3eptgkeq9nmc1
+X-Stat-Signature: bbcf8ybpbc9ebp9rpk3fsw44u9j67rm5
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796741735-945417
-X-HE-Meta: U2FsdGVkX1+mzJy17ge2T+2/wdcALGA1IA0M5sfRxw3lkzUBPdsUbal1dJDmMjij79s9i+Lc4qHvpR55AKh+HNV1qyraeE6u5kVHfKlivPZfKEQTTaDHsfQuuR9lD52VPTReNMmG0zCbFKaarG8fbVIKcQGBf9H3OrI77XQJB8WZgswq32zjl7kqohD55m21wHdYv9HD52//zv5GQ3prN0MqY+kYa1d8XWxdOwQdNqy9CsGeAjJAYj3NDUdppLAqhyG6bcsxx6/12Ilo9DKnha3hdF3nE59u5f+J7docC9BWoWHqN7z/ZDy0rAxz9SpzHm5NB8TUlA1KCJ9OUdSDMfOlvElL+s/HclfAw4Ja9IxP2l42lr8/x+l+c0vjQ1UBci4wcY9rkQ1o2XQm3LhEUzP9MpbPw1+le63tM/jR0BC4OL5XPJ9HIAVoH8HagXkkZvKE7eOuYRCn35lEwBhF94qPNDHGY/+PU3Z8092grXGMoaLZiDsL+Kj5lhtN3b4Sa1mspTaqVfwVz925LC8xALpI6kQifSk7tN601E9v8OEDEA4S0fPPJXwIB2oalSUqCiSSX60ZitIqRNUmywLuWR6pP5tB3IOb7I/eRE0EfWIpJoEz/5rDFXxeinh19UzJay1fq5/3HdoqAszyUMaQ3HfCo6XI516qNMUeeuuYdj8dAYzS4CB4i4iXOaZquJ8sK9Ttb0mOKDImiuAjXIkqOL5MRXLCYhLFZvZCsk6P+l+rpH45nFzhxtST6kRNzRzkJIFDeqP5I2v9/pRhesUP6VENbuMSSgIDXCHqoaHoA0VQKeVdKdfU8cNwm2T1IPJRcv7yvP2l+7zFHuc3sYc8C8x8JVEA1aUEup86Ss48ecZO3lCp8g2KOCp47jN7rzyzGhoIoc8NEJBn0sciRkUr/rhvyy5LYxFBxz/AVFM5fKUipv2HWuN8hKhaiQ4yK0KVbsuwmRrKqQjRGmbQ92v
- /FqYKuXC
- XSKWJEljNNejwyXk0XyK6ORfhn0++rABeQhbWPQWWCkSWUbPHVq00IXCAEs5LgKf1v4WyJJWAYGeVYIMpl6WQ2FNlDUi3RPZhpNiOc1GlpwyX/CR3YCHvqKbkxMQ75GhSmuYSOy+Cz7mPJBNARnDNwWri+VHWiC1B3JZFrSIvaCjmBta93IoQL+iLEqXQoU0o2UKpoiMenlCfvUjIW6rjk4DSxWUHMUrx1zMOfEC+aR0mRjqTbFozvnBgvtdftFxXyGh0LPbclY8giGzfOUmDCMlJpMV8ec0e9tFrlhdjK78TkdqPH4cojbzMAvixWnuOI1lJS3leEMuoOl2k4jWgW0m8vz1LirCyi2SOzMdexBFQeHPIFxY84GLp29CgjqFMqmTXlKgocaWP9Tb3irPTjZi12Wt5jsZ31oTxTqMF48mwmKwLf8ebSI8fHeFfldUpGUz94xTgi3B8ha8yL66+hmSH2OU5sD4GJuNggnVX7PPRcJ4NlFOW+l+W9YYIJQ1keJvGXOfdXmpOgAOiYtJ4lzrHLZNAU3seiV8uZy0T9dUkqklj9MewH97c29IR7IM1pC1uQScT7Gqgh3jgtCT/cdzW5P1pImPtwPE0t6UCssvgSo0=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 7313F100014
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796741749-183345
+X-HE-Meta: U2FsdGVkX18zZVuwlMsTNGKVXcLo6tqJl3lbkyrKcORtb13DZcyt7Ctp40HPJ4pModwS4mdE3EjCQ9wJhFCpXLn1OGFPPmDAU1D1X5R+Tv+81gs2xSNoxeN3pF5QOMYLLJqkFAYhQ7UuUyN2OPc1mDmUZbjXmUcQxHPqQepwG7T8btKbX4UcbciCEGKPJ8EE6lbDtbtwC95eOSVXh7448fzXZibx1enmRJf0cTM+ywJPjP4zo6brwSYCoG8EwqexrxRz3OCztYI2eQZKEOz21FIb5tf0tZPHUbvL0QVamR1HLc5XFnziwCMXD3frVOkQv4Aq4gFVr8GmyuLVUKm9gBc2BioFMyJyKozYEnzaLc5JfjWymwqDUq8PRFGexdxL6Z7isY2HeNYEH/frqipQxyVYYUP9tFYR9c4/OVypFmQr684mCb2JSMzZmBIx4iydwi68mvIPfDH7AoLTVMUQ0eB+9czNUJvLXw49pbNIGISxbDkMQHsggupGO9K8svyx4pxCTIhJym2ZzhXJpnb8o84p4zlmVAjpUdff0t5m55gi8qMB8PUmx1vbAS29B1Vc+CESlG0ErAtyxO73q8GkwgWE6cxQmKUht1OBPcLLo5h/XA4W20REbBWjd8MHfrU0Jv8cduazxXJvjRDHPQ3YLT5t96IpS7F0fkrI9mN7db80Mf4KxjywKnA7ilIykGUkuBcxLUcDNypYLs3UYFeApBmlVhCMtis/BdYJYZceMaUeTgTgHAopvIacYK+wvHSj8Nl+Qp3jg+PO32WBdpmh/foBXWf0Oi/PH5WVhhe9jJkei2GucywaJmf9arMvB5v3ocQnwxg6bqbEvfQEqIkQCqILi6Lep1XP/q+gCf3xUcagt2RX2F8NIqP0flgkun3eTy0rA1lM/C7l2P5G0AGyTvHg3qI4y1LMWKoQ9bi0vfgBGS/ptcWhCYKfO+7gkD3rDU9BPOz9ZRt6HWGhVc6
+ 6zOY+TQe
+ xgDSA5oB2Y4h2ztmP38vnu/tLLbvLnCmR/JydmM81bWfVJmhXGJ5o8PLUtueJcLwBvKMtnI+7VGuQq8Ja0j26EVkbq9eZ7gLr9GhOpo/rReeugyfty219FGL8hy4F5iRjC1KdJcEwQbci0VuWpSlZBu46j3ZYizMOCvBvSBH2Bb3nWw11tuxLk9FdNMgzM3n83i5ukF6nJ8NqAI/fDxvKNXAwcmnND9YgOGnMSa7iygqt/ZQ3auIZvhYD5AAJohCd99iTpQwgQ+rA5HC6pfkR6zZR09IWa8Z/ZMYIDyknS/qkngmySMFzcvKr53pEBQjBl5cyWqvhps/ZMIBQVoxyPCC75OPNuJ2VenA+owOVQ/O4fFa1mFsiKxphsKZm9lJOmIpxF5PNLrygt4fQhRH7JsaQbBT6gN8Um3+fu893zg7yiQhdMt7UOWqrvdAOwM79H6GduczxYQHoENv9wMt42FB8dzslfne3Ygbwf0QAkYxMiJuVZtx8qSsiVaQLZCqAR3j/uzcIYGM1TbUEg8grsL83bIpkzKdLckfTNOg+VEabGfmzq67jETEkmw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,64 +142,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+hugetlbfs_get_inode() initializes the seals of new hugetlbfs inodes, and
+the hugetlbfs inode tracepoints record them.
 
-The size of a SysV shared memory segment is fixed at shmget(), and
-do_shmat() relies on that by mapping i_size bytes of the backing file.
+However, we don't initialize the seals in two cases:
 
-However, with SHM_HUGETLB, the hugetlbfs file can be grown through an
-fd obtained from /proc/<pid>/map_files with ftruncate() or fallocate().
-Also, remap_file_pages() with a pgoff beyond the segment can grow it,
-because hugetlbfs_file_mmap() grows the file to the end of a writable
-mapping:
+ (1) For the root inode through hugetlbfs_get_root()
 
-    shmget(key, 4M, SHM_HUGETLB)            i_size = 4M
-    addr = shmat(id, NULL, 0)
-    remap_file_pages(addr, 2M, 0, 6M >> PAGE_SHIFT, 0)
-                                            i_size = 8M
-    shmat(id, NULL, 0)                      maps 8M
+ (2) For an inode that alloc_inode() destroys right away because
+     inode_init_always() failed.
 
-Later calls to shmat() will map the bigger size.
+Consequently, when such an inode is evicted or destroyed with the
+tracepoints enabled, we record stale seals, and KMSAN reports an
+uninit-value.
 
-Using /proc/<pid>/map_files requires CAP_CHECKPOINT_RESTORE, but
-remap_file_pages() does not require any privileges, so we focus on the
-latter.
+Reproduced by closing a hugetlb memfd with seals, and mounting and
+unmounting hugetlbfs with the hugetlbfs_evict_inode tracepoint enabled:
+the root inode reports the seals of the memfd.
 
-Let's fix it by setting F_SEAL_GROW on the inode when creating it for a
-segment. remap_file_pages() beyond the segment still succeeds, like for
-shmem segments, but accessing pages there now correctly results in
-SIGBUS.
+Let's fix it by zeroing all hugetlbfs-specific inode fields when
+allocating the inode in hugetlbfs_alloc_inode().
 
-This has low urgency, and likely nobody ever ran into this in practice.
-Let's not CC stable.
+We can now drop the manual initialization of resv_map in
+hugetlbfs_get_root().
 
-Fixes: c8d78c1823f4 ("mm: replace remap_file_pages() syscall with emulation")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust description ]
+This has low urgency, as it only affects the tracepoints. No need to CC
+stable.
+
+Fixes: 318580ad7f28 ("hugetlbfs: support tracepoint")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/hugetlbfs/inode.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ fs/hugetlbfs/inode.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index dc91c1b2a73bc..a63697bb43068 100644
+index a63697bb43068..6cc41f77d45b8 100644
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -1559,8 +1559,11 @@ struct file *hugetlb_file_setup(const char *name, size_t size,
- 				    S_IFREG | S_IRWXUGO, 0);
- 	if (!inode)
- 		goto out;
--	if (creat_flags == HUGETLB_SHMFS_INODE)
-+	if (creat_flags == HUGETLB_SHMFS_INODE) {
- 		inode->i_flags |= S_PRIVATE;
-+		/* The size of a segment is fixed at shmget(). */
-+		HUGETLBFS_I(inode)->seals |= F_SEAL_GROW;
-+	}
+@@ -903,7 +903,6 @@ static struct inode *hugetlbfs_get_root(struct super_block *sb,
+ 		simple_inode_init_ts(inode);
+ 		inode->i_op = &hugetlbfs_dir_inode_operations;
+ 		inode->i_fop = &simple_dir_operations;
+-		HUGETLBFS_I(inode)->resv_map = NULL;
+ 		/* directory inodes start off with i_nlink == 2 (for "." entry) */
+ 		inc_nlink(inode);
+ 		lockdep_annotate_inode_mutex_key(inode);
+@@ -1205,6 +1204,7 @@ static struct inode *hugetlbfs_alloc_inode(struct super_block *sb)
+ 		hugetlbfs_inc_free_inodes(sbinfo);
+ 		return NULL;
+ 	}
++	memset_after(p, 0, vfs_inode);
+ 	return &p->vfs_inode;
+ }
  
- 	inode->i_size = size;
- 	clear_nlink(inode);
 
 -- 
 2.56.1
