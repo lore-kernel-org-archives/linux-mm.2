@@ -1,135 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D5EB2606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 08:51:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F3BC606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 08:54:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hQb8OIhP
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OCokr3+E
 Received: by kanga.kvack.org (Postfix)
-	id 494086B05B1; Tue,  8 Dec 2026 03:51:33 -0500 (EST)
+	id 277A96B05B3; Tue,  8 Dec 2026 03:54:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 41DF96B05B2; Tue,  8 Dec 2026 03:51:33 -0500 (EST)
+	id 201586B05B4; Tue,  8 Dec 2026 03:54:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 30C806B05B3; Tue,  8 Dec 2026 03:51:33 -0500 (EST)
+	id 0C9076B05B5; Tue,  8 Dec 2026 03:54:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 03A9C6B05B1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:51:32 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 795651A0AED
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:51:32 +0000 (UTC)
-X-FDA: 85520197224.14.846BB80
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 7F62816000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:51:30 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hQb8OIhP;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.50 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 7DC636B05B3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:54:12 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C134BC0A94
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:54:11 +0000 (UTC)
+X-FDA: 85520203902.17.6DE49C2
+Received: from mta1.migadu.com (out-211.mta1.migadu.com [95.215.58.211])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 710AA40004
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:54:09 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=OCokr3+E;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf04.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.211 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796719890;
-	b=NcFTx4eakpa/WNHfZGEUqWc1NmFNtGS6nMeB24BeIwMi2XKP7Fne4LDh9thKiLwXi98jcs
-	gD2Hx0Cnb6xmJYV5Jzz6WM0hJyBrKIPrjloWabiyBeV7a/5DDu8YJ6vE4QDNu2Ce8KLWIe
-	kSr+Thw/9hn8LS5VfsFWq7tLIjX3zo0=
+	t=1796720050;
+	b=EmSzHLLV1fTx955e7YMajsqmUbKKLanIHs9nBsIbFjwyE/hMBtSUhZ49Wj6+NcxwxgsqTo
+	U35WmP5NqfLYuEuAFQ+Wk4SlbRw2DTHTKvISfx+eMRZPsah6whc9VPdOXK9f2+evd2pME1
+	2BTTJeH6yTCAMgYr2tzhju1p8tY9YcM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796719890;
+	s=arc-20220608; t=1796720050;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xg4cm14Widn3npsPC/KD6bKbV2hQborBI1+rCfyGFy0=;
-	b=GgnzyRGmOHswUOQ/bg29h+Rzf3o8tB7ZA17QLGL/Zq7Q/jBiCeo7A5yKGaPiypZ/c7BVSS
-	8Bdtqa56KCD9ydQP2R5+nmYIyg/PWR4+g7/IlM0x5WhZAqJf6xRbt1hGC3kMCgl1C3xTaM
-	4J+lUl0UEoAUQP49gJe9GN+qVT1PLso=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=0QcOV2Ps0/BzVqtBJ1GYK+xvn0Q272cSGpji0SGJ/q8=;
+	b=XlIoZQ23h2oKxVlAqAm5vU1bxGNN81+VMgEgEN83xXOaQfAIOWS2rYGABzuJ350EAEWMzp
+	3ibUKkHiQSwQ6rUDBtMNPEt9SP8DNh+SS+xwQXrea2xhzyK/oHBJxvmPBEs2c49yZeru9f
+	I7UE/Ita3Ubb8MvdkumO3wo3u6HRUO0=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hQb8OIhP;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.50 as permitted sender) smtp.mailfrom=azpijr@gmail.com
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso3478553f8f.3
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 00:51:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796719889; x=1797324689; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xg4cm14Widn3npsPC/KD6bKbV2hQborBI1+rCfyGFy0=;
-        b=hQb8OIhPVhgNIR7F20mXxoeE49y4ZpkqcDhIrSm3L49kjFzVf+fSgxNbX1IhWRkR1v
-         2Xkcmq4sfa9pnhf+1BDQZ3ewsr7/WKdbwXUSY7K/CqAUjYmFqOlCscBmHcD4yTaoY88F
-         voO93OZEeoszWz8WvIfVdnImxx2R+cY8Id4pob9laWTx+kpcBeczlNg2jPAvpVFgtCTG
-         X+vgwOFepYfZxD2geKyV/i2H9SEYU+um01PR5fR/x1dV2SkaVhPrH5VknXevtECCKJup
-         N3d9aQjXTHO3WETjPvlmB/NSCMCIeAkMuxjAEFpRya1pVgX1v0LC6UIhX7Mnf5bp6e+e
-         Ao5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796719889; x=1797324689;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xg4cm14Widn3npsPC/KD6bKbV2hQborBI1+rCfyGFy0=;
-        b=Syiv0wlDWJRk9vEPXgR5pcKajz9l2/3gP1R2e1BwsWqscvuMilcHcJV+X/SFZ4y6Y6
-         tPmfT4Szan/K7uK9/N1HzMw/Z1SSAubVXiulhP4eS74YKp0CQ/yUb8zpOGQwos9a39U3
-         fA0oRc6GZ0ZRWCi+CJxIy7vfMvolLd+DTz0YIxAx1L+bYW6s902JS27prwSSutqP/Fop
-         Y7zjD/GbGlZHm+H9IW7wIiIHzHMXicb4FYHGNWqpjw54JQl1SdDCmAhyshMJ0GSclLH1
-         dD4ANuGwlh1q6AfQk+V4o0lOvn3hX4QiH74X22QDeJhdp4J2Pxnyj2JJG4rQHl40z+Sg
-         QJ7w==
-X-Forwarded-Encrypted: i=1; AL+hErE7kppLsLURwhtpKeaJ+q4xzs8k1nBhZdPYWJkf4rRXRM7iJiLp0uoHyxeESGwUKv3nAFz2721Uig==@kvack.org
-X-Gm-Message-State: AB4q+uGtkatUMlOEwWlGetnhz5uDNPj24dSCTT7TKfSwXmjmqXHWeB1G
-	WGcGL/IeQbKw+197IEoFliT9wtyO9GyT0U9XLEFizuLcjHuudJK89QPZF2Cuoyeq
-X-Gm-Gg: AZFdTZdSdjheb3BkiwLtBc6Sb9voVoAOXeV5YQ1CId+zrR40xNgygZQ9NzafcDHJeax
-	fMJZmtNCM6p0mBvwKVyQoJ8rCGqWtoyeF/eidZb4cmcdPDVGXcaFLySWyumTlyD4jTaCHxStW8n
-	Fnmq8n08c3Q6MaBkbgabGPqAyizoyiFAqLctcbdiyZcpJNkFtdzpc0guP3P5sDtPgdDLoO7zMYO
-	Xlo38mLG+m7Hdyj/RS3tQPIou1n4IdV9it8sS61pKx/9acVK8sPGsaf+FsI7Y3tgm02u6sE9aK8
-	AmXfajGxXzeCAa74PvY6xEjE57AIDibpCbviEXGdbVjoO4Y6HIouWJ9FI0bY5Rk0DjjeD/KY07p
-	s8jT5WJ9gvMh+rpRPoTNImdAzvk5H3u8iBOshYzEpGtngQXzFfUZKkx90mkUyEId7PDoYbuZYXr
-	fdF0UVakWJLcUeCS/Etfxf3DS4Rqqi0Th/laNPUxu7luHA3fN5juBd2KqhpTicJpQtV487+2Ms6
-	7kTv8fnjuE7Q1AcoY3JhdsFYvHx+Lz7yjIkBUgsE0dBEBlYt5Exv5pEoHDl+sePVZrWXeZg27ky
-	2q6pM8y8DRCw4yCLS8MaXfeu9NToONghdTc563PvDyyKi/QjZzUetuo=
-X-Received: by 2002:adf:f348:0:b0:4a7:1fca:e548 with SMTP id ffacd0b85a97d-4d1ead4fa67mr21658993f8f.39.1796719889181;
-        Tue, 08 Dec 2026 00:51:29 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4def4e64ad8sm1177454f8f.4.2026.12.08.00.51.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 00:51:28 -0800 (PST)
-Message-ID: <ca7af38f-6c0c-40c2-80cd-3f44fb8a239b@gmail.com>
-Date: Tue, 8 Dec 2026 09:51:27 +0100
+	imf04.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=OCokr3+E;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf04.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.211 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=KXnrJ0PL/TRioiq4LGsbHy5upTEb1RTh8DD4O2Vb6n4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796720047; v=1; x=1797324847;
+ b=OCokr3+EKCXOtb7qNzZ5TusjTYcFcTfC5PMQ/QhwlMKNqkB7kexrwDoK8Kgd4id7dGGPMM8f
+ xxiD8Lj61fQA3mDpvnQM66ZvWOKozV4p/OfHPplVWmSUDa2+GJlh5cfm9IlIVFPVaxU8JIl/GFT
+ pGOazo1fPIkjKF50eRb8MQoo=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 520e1b6be4fc0e63;
+	Tue, 08 Dec 2026 08:54:07 +0000
+X-Mizu-Trace-ID: 520e1b6be4fc0e63
+X-Migadu-Flow: FLOW_OUT
+From: Hongfu Li <hongfu.li@linux.dev>
+Date: Tue, 08 Dec 2026 16:53:54 +0800
+Subject: [PATCH] hugetlbfs: report MF_DELAYED from
+ hugetlbfs_error_remove_folio()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] mm/vmemmap-optimization: track optimization state
- in shared vmemmap pages
-To: Muchun Song <songmuchun@bytedance.com>, Oscar Salvador
- <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>, "Liam R . Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Lance Yang <lance.yang@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org,
- Juergen Gross <jgross@suse.com>, Stefano Stabellini
- <sstabellini@kernel.org>,
- Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
- xen-devel@lists.xenproject.org
-References: <20261208034431.2106799-1-songmuchun@bytedance.com>
- <20261208034431.2106799-4-songmuchun@bytedance.com>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261208034431.2106799-4-songmuchun@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 7F62816000F
-X-Stat-Signature: 8d5xnrd9zripwgm9oxgyu4oybk4xk3gs
+Message-Id: <20261208-for-truncate_error-v1-1-c9325c3cd376@kylinos.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrBtIshDpVURKMk50ukjKJJaCe
+ PeOuvx4vH+HSsJU4dntIPTlyiUr3KMDXENeyPCsBm9977wdTCpimmwZQ6MXiShj1NVhsjj0oMe
+ PUOLfFR2n23WLb8J2luA4/jcAj9N2AAAA
+X-Change-ID: 20261208-for-truncate_error-bb2021cf0c86
+To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ David Hildenbrand <david@kernel.org>, 
+ James Houghton <jthoughton@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Yang Shi <shy828301@gmail.com>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ Mike Kravetz <mike.kravetz@oracle.com>
+Cc: hongfu.li@linux.dev, linux-mm@kvack.org, 
+ Hongfu Li <lihongfu@kylinos.cn>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796720041; l=2522;
+ i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
+ bh=ahmi9HCxV59EFIofZwNSHzFD+AgbZLKyVQN+wzafX3U=;
+ b=a3zCrCltHg1tFKw+nzRvaOZZg560AtTWe+hJrGOPsk4HUSrqZkXpV5yfNuUScvdrFJ4GgAVBe
+ bRyoUanzo84DWIwbflyHpsB60ubttvxg4c5a8ms4Q8EvmZlqjPN7wr0
+X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
+ pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
+X-Rspamd-Queue-Id: 710AA40004
+X-Stat-Signature: xyizz8zdx3quhpzc5r58ke8tokbksddq
 X-Rspam-User:
-X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1796719890-880462
-X-HE-Meta: U2FsdGVkX19mueW8jUydeDm42a1iDgeJwOnFkiy2fR0uySQNU7nj3xDw9Zz/1xGZ8bDKHEHE3noQSPCzQQWFsochXypld95oYqWMWH2rE5y7/YbTRGz/q54SRXNsSabmwVc/IHhj+NCIj5dy7gVRYc5no/gfM2N7KSK8iqzNpCQ2G5TcVaDvPHr0yNWUGlDnrJg++QJzNS734c2iJWpmmetlUqS9o+5YGJbww9RuzstYrGiNWuUGTMuOTwBWUFEnC8GWurdUgSiWyPS+BFXuQqCUg5zaLuAMltyHwuQTtbcJU/dZkjhrdKBOV6EYjlnUpaPvMA8GPpofBvvwAaHkbqvGW2m9w7d/VZAtr0xYlZkm1lfKIkofYfWrhDuAZ/AUyyo2AQK5uKSzmupKpibiogu7YBACQRzOiB86F4/IomMzGAAaFB1E1uPcmROgAfvHqlF3zwQBZiXGR5wFsl5nB208pPkm3GraZrMkVIxQGSJZUdSbg3MUkZHbs/wIBCQjthg/DaqS1CMndt2pDKLyXuVT3LDmjbEOMK4d4tpbOE8QCuXuAUV+6lLEAtmIV9BxZHYUa0SL/w87FA+pPB5uxHbZ6zYv0puG7nRJ3R0Umo65HW/aA9s65KKheY1vqDj8N6Sah54coUXOj4SHEd5tZyb8uYAVbbxVmMlgT3iZsczaiynOWVOEqvHKaWN+zoBdGFXD0tz7GvYJWHc+hJD+oR6GSgOkFF6F1o6yxNItetT0ca9hfmNovONWH6prRXVtkwWYNiWAyj0o3v0/pL6jJUXRnnLPHjr6EUKbqYvdeg6YZMZtP6sxlCGQNhHB8DTT1g2Y6bGZdKIUO92xq6uJuioicqtacQGYYPS8UmWmU31dhvzdUliPFovRdJXoVMpjHe4+9Lr+xpJDoElDR7RXfTw+2g48BYKWfzTCCgcYjXROe2iAUQLJUNdxRHNPd3mrApK/NYHniNvhs7TIk2T
- utZlo2mb
- 5/65T3S+l3jzZccUaR6po4jdQh5EHJmg7gk8Qj/tqJGuVQVPGll8i6Qim0nmRYnvcRHp7x2u3r2boxBDmGlMphykc6TA08tEwJruIDskp6NblE3CGD+L/G7lYWJx5x4iPWOCEZkXEtzKP3HLAnfu8q9WN9qvV2mz2RnCVoC4MfyLC2qvLy5B0RlQGV5AWRC4aMizhJP2lBUK7y31D051Scq/DftX2BtGl1hC90ba/9Evlq+xtPx1+15cpNnAX3fkprrkjGlhKDPIIPGqfZJ7OR9iOPBv3TVoWi+62hvQSqNQqxe4In4af/QVGWS4jr6dcD5jALBJegAvwQdImXoqzMZZLp9MVImaW4+dXvrY1NFD211wujn5R6+DG2cwNsKLrQdyv1JrozXN/NLaNCZbQ0ic+4TY11f8rty8ulkz//r0wSMPyjvmkorPRbk0k4tKOuzqzHfVd5KpFEevn6w387PkZ19KfA3Z3sRWlgE/L/dx3Gybwb6OQI8V4b8qoupT540iidCARKmfwczl98Hea73AaVTsHZ2wJFC0gDf0M4RFNiwju7DPuR9C9adPR41g/cGJAZJNsJalU8S2G21+tMo3amDJeK4C5qMeUe9mpGpsfOf1NweoL5hVyRHwmhnWs2laoeldtf6N0zM5hAHk/TWXVFWcafLaUUBmo7MP3ip+MOaw/Z8CbMkPikuQTjQXkwzRi6mUOilbXPGc=
+X-HE-Tag: 1796720049-973329
+X-HE-Meta: U2FsdGVkX1+TxcWbJUh68yzUdXfVo/gYwXV/4j414enkIZlDMvcSM51+kJoA1e/KFauIfSW/80cLbjczHgYWqJVqsjtBhsUy9NHrbALcrg7UUzNQGwnRSsgBJubEEiHsIy9SM9lP4bMZ9Li4ABUzNdqfcRKmX4UBoq+nk/55PKtzixe+0G8eeYSA4qG+v4DIRh87cPVHabAhAnVNeFI9S01mcyPcRoW1NxnERIqWOaq3ujxP05twsNnf+BWmm2xSfzq6XssSWbAX6qtRYxKSCMXIW9dsixjjijTP73IPmhfIYYAD2qD+GBVpPF0CX4c/+WT5N9sr82sPP8ol9enC+t2JyQPQursCa6EBoxM6K53rs2HeR200sNEIL11DCggHx3HJ+Uxn/2W0kWEt0MnN22gVwZwcjeTA45AsY1NSqhuwjamhZpfYFoBy++bzMhUiIbms5tlRJeG3+DVAolf+zASeCursRQxwpBrkKZuiLdgMhhEGy9sHcX1AVsrIBxQmSvaOkqi+MxxTsVhRUM3ZiQXsZ3Qksskta8y94Qu7ZiCmFOkqybylDfobHP1g9Vq4yJE6aoKzPO6DB4TZc7pdJN1MMTA+Xw/nnVcbnZ4ITWaHvI9teLg+aezAK+5SmCss7zEN5ESWGbJaoAJpMurKC+n7k3FSQxEVv5jx11lrx5fQFSO5SprhlOAdZ6pdDri8v3GVUvocz8dcbK1qNscXHUNh1ULvtT4m3uJ1WkxLtCnFw4xwJHCqGkUnMqBgdfYqL3l4IQQrTMbY/box/NZ1Hou0fjVCN6XZBiho+3oMRoPWJT/nj5dDMJVqge5gPH6LdJkb6L9H49rpha9cN1UhPFETa/6N/jZnYdWWPoGvbhvIThNHaco8aomD3nOTvGl4Toj/aunvt+c4Lv77DtpZ1WyjfnzIJvjdgiC8L58OU3kwPMj2G3h5w3LtSyV5nv9OGeMxEoTzk+nAXXiPyA9
+ TnyOe7+8
+ uzzkCyndHOO9TpFaMBjJVFklyG/W3izEa43nbnJj9tnogLQHQFT85PBiCbORZLhT8OdQ/uVkOiW4sk8M4dH7XiSobKXdVfyJtKzU/fhVphxhmERCCsPCfLR41BVXogWzd9K7s/RKapCxtQR8Wq3q2VZqJWc6x1HXItCZGPfPzajlWS4Bz5PuuQC9GR9BLlP/2h+l/e2/sk8kcpUfIt37khU7Py4LgBmDmiK68Jq/KhUnJwQYf1LpVumvyl8qEW0FwUYfU4jQZg2oPsGKE83MKr+30X/lcshGNjgpuiiIa7RMci3hf1eG1jsRSSduDIaU2uaSs50S9FSG4kf1/i0jys2eqVqA1e4WtKY20vAQI/zBs+QNACjM+vauCaH1hmxIpZfmO0CATBp0qp1mUw2Ta4eaL78+/gGUrkSf2y2iXEQMsrlLQpBAB8CkH5D6+76dhq43WteOPKcygmFBmimbG/OQdO2/z3Sas9JmnFpHOf7nVnhXXv/H7jf2EJyMBeay9G/jioZMJt+b52HEgjaCzs60gVA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,33 +107,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 4:44 AM, Muchun Song wrote:
-> Updating HPG_vmemmap_optimized in __hugetlb_vmemmap_optimize_folio()
-> is subtle and counterintuitive.  The flag cannot simply be set after
-> optimization succeeds.  When TLB flushing is deferred, accesses can
-> continue using the old head page after remapping.  The flag must
-> therefore be set before remapping so that it is copied to the
-> replacement head page, then cleared if optimization fails.  This
-> couples the flag update to vmemmap remapping and TLB behavior.
-> 
-> A separate state transfer is required in gather_bootmem_prealloc_node(),
-> which derives the optimization state from section metadata and copies it
-> into HPG_vmemmap_optimized before the section state is cleared.  This
-> extra action is needed only to keep the two representations synchronized.
-> 
-> Reuse PG_owner_priv_1 in the first struct page slot of each shared
-> backing page to record the optimization state, and provide
-> folio_test_vmemmap_optimized() as the common query.  This lets consumers
-> determine the state from the folio's vmemmap instead of maintaining and
-> transferring a separate copy.
-> 
-> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+From: Hongfu Li <lihongfu@kylinos.cn>
 
-LGTM:
+hugetlbfs_error_remove_folio() unconditionally returns 0 while the
+truncation of a hugetlbfs folio is actually deferred: me_huge_page()
+keeps the folio in the page cache and sets extra_pins unconditionally.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Returning 0 makes truncate_error_folio() believe the folio was removed.
+It then calls filemap_release_folio(), which for hugetlb has nothing to
+release and returns success, so it reports MF_RECOVERED. The memory
+failure is therefore accounted, in the per-node statistics and the
+kernel log, as immediately and completely recovered even though the
+corrupted huge page is still around.
 
--- 
-cheers,
-jose a. p-a
+The "return 0" is a leftover from commit 8625147cafaa ("hugetlbfs:
+don't delete error page from pagecache"), which stopped removing the
+poisoned folio from the page cache: keeping it there is what makes a
+later read() fail with -EIO and a later fault deliver SIGBUS, rather
+than silently allocating a fresh folio and hiding the corruption.
+
+hugetlbfs_error_remove_folio() should therefore return MF_DELAYED.
+truncate_error_folio() already has a code path handling this value:
+since commit 9d442b019b0f ("mm: memory_failure: Allow
+truncate_error_folio to return MF_DELAYED"), it checks the callback's
+return value for MF_DELAYED and passes it up unchanged instead of
+treating it as an error. me_huge_page() is written for exactly this
+situation, keeping the folio in the page cache and accounting for its
+extra pin.
+
+shmem and guest_memfd already report MF_DELAYED from their
+error_remove_folio handlers; hugetlbfs is the remaining one that keeps
+the folio but reports success.
+
+Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
+Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+---
+ fs/hugetlbfs/inode.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index 6d31af57b74e..cc633adcda8c 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -1078,7 +1078,11 @@ static int hugetlbfs_migrate_folio(struct address_space *mapping,
+ static int hugetlbfs_error_remove_folio(struct address_space *mapping,
+ 				struct folio *folio)
+ {
+-	return 0;
++	/*
++	 * The huge page is kept in the page cache and cannot be released
++	 * here; the cleanup is deferred, so report MF_DELAYED.
++	 */
++	return MF_DELAYED;
+ }
+ 
+ /*
+
+---
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+change-id: 20261208-for-truncate_error-bb2021cf0c86
+
+Best regards,
+--  
+Hongfu Li <lihongfu@kylinos.cn>
+
 
