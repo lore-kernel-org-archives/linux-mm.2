@@ -1,146 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65CCE606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 344A3606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:07:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C8pfPps5
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=do/AJalg
 Received: by kanga.kvack.org (Postfix)
-	id E8F446B05BC; Tue,  8 Dec 2026 01:07:00 -0500 (EST)
+	id 458F46B05BE; Tue,  8 Dec 2026 01:07:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E401E6B05BD; Tue,  8 Dec 2026 01:07:00 -0500 (EST)
+	id 408586B05BF; Tue,  8 Dec 2026 01:07:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D2EBD6B05BE; Tue,  8 Dec 2026 01:07:00 -0500 (EST)
+	id 3460A6B05C0; Tue,  8 Dec 2026 01:07:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id AF5BF6B05BC
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:07:00 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3DDBEC0B97
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:07:00 +0000 (UTC)
-X-FDA: 85519782600.20.8E2BEDB
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 48DBC80007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:06:58 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=C8pfPps5;
-	spf=pass (imf02.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.48 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796710018;
-	b=jH1KH7iSkPMzBhyAizZnw3zuNJuZ2wACwlQzvoDpLy79CKL3Ay82eW+VAKWGWj48lpTtvJ
-	b9FWS5/7YUn7dwhdcDrkyqFQVnbQ2fhYdtWxTROwmuiT2lT+2bYgwYV7QREVUGIlvLSwIy
-	M2zVBzEwsZtcKzq/YlwehU0XhbDcA9w=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796710018;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C92AC6B05BE
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:07:25 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id E54FC1A0707
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:07:24 +0000 (UTC)
+X-FDA: 85519783608.26.82952EB
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 2298C100005
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:07:22 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b="do/AJalg";
+	spf=pass (imf14.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796710043;
+	b=EB5al84WgcLatrnJi7+T9fIrlqRDqNMDp6fNyIjCss425G8Uq+d7sELx6xN0+Y+qak+07k
+	zyUdBvLyvR/mZIMPLT91K7FP80EmMReu46s94p76vSqOWNJUNtOGDPbPhEWD2RmnJyM2SE
+	s4/29gxLqHBMhfCq2yhYRK4wApym02U=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796710043;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hlrQJOZgrNuqmqJyY+lynq44jCFKBb7TqcjPendq4lA=;
-	b=s/w3MM/6xs6zAh6tguSa3dPtdMH3vo3N38/mOgIpk0LikB7iKA6DRv9PmYKMVKHX/Hk9OK
-	wdO/3E/DC7voZVLXgO6WPCzfBZ8r0/d5Ss2zvYkXpeq7VPgeDqvep6CiaAikIUvIUWLlrp
-	WdSBttNEICsyTTPJw1ysNTSymTgLnF4=
-ARC-Authentication-Results: i=2;
-	imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=C8pfPps5;
-	spf=pass (imf02.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.48 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5bfbc67991cso379096e87.0
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 22:06:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796710016; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kL07Sbbo7Ubp4nQVZxexxyj4pxw+jQbPfkzT8cRRzEMO9gL5r4lt4LesEpEMrPLpl8
-         qMolQqzZTSw/VFgqkA3gyyyNFyLsFIuh+wp8v6AqM4u5Krkn6KaATLMNWFO8VkmU2RuL
-         /YJR69/ANLXQdPrahQomF9gV4lBMfmv4heJzBx+ye2NiyGXeb0kUkq+/t9usI05gk2to
-         zFkXUdW6z+YDeMoQJZjHE9MQK4xuolM7muLvnwKwe4hNAftT4KHOVc//lkymCqOoZCSq
-         bEPKkAcOQUMOH9kdau6r87vsnGQFv+M+3yh8lkSxi4eIDv0bt2pgD/G9MmKDtOexXq0J
-         PeHw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hlrQJOZgrNuqmqJyY+lynq44jCFKBb7TqcjPendq4lA=;
-        fh=H0T5j4vRyfQoG5fRW/c/kTzkqXWskjGTPIdGaWYWwcI=;
-        b=AAIA3X4Epjog6q6ZJXZS1kWpRJKiyR34LPjU7uUdagBQMbdrd4timw7iJrPW5X0sAQ
-         jsig6mkImsbTqFe+wffBnPvkXYwlwfXNy/IrefU2qOgkzj8/GvK77hJ+AMGkKt+5xkjw
-         i+Jak6qbofYcYwEAwS4SErf8kDquoqT8i51IoaFn2kFh51mYlgUR2jJB4+RnyQFL2dqJ
-         sZ41mXI5Bgg5UPCUjns31iTrWoOGH/tY9LpKcIeNrx6ssvJDlPPdmWcYjIBLEvqjsTGw
-         CVsB5o5r46gvt4/33u76Wm9vTaDT+z5mzfgPivYp6Jm/wLvb0RhARmalAVW32v0NUiWU
-         kWIw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	bh=ssPubzJbGqQOnECvfHJGyonehJSH/JmMJqpGiyoDrBY=;
+	b=uXS9VF6oQpQBGK/yrp/TSFmZHzbbl5VqDmY47AzLNPS19IbgRBdS35KiW3+St3RFdwAOKl
+	KDXv3i7poX4OHX6rUrOmbMkk7dpbBIaRz8R2e47BDCdO96t1x1uoc4s5Fcx5Y4m1MEf6Mj
+	4yjHSEpY1Lh/C8WcPC28rLB2QrmK9fo=
+ARC-Authentication-Results: i=1;
+	imf14.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b="do/AJalg";
+	spf=pass (imf14.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9B09A60A82;
+	Tue,  8 Dec 2026 06:07:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E5C41F0092B;
+	Tue,  8 Dec 2026 06:07:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796710016; x=1797314816; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hlrQJOZgrNuqmqJyY+lynq44jCFKBb7TqcjPendq4lA=;
-        b=C8pfPps5P+q8waM/9TrZrzfo3MHDAM8qegKwEJWNskX7j+/9PIrVnu7Jo5rhqCMbn+
-         vzUq77ESQ2FT85jFHdSW16qFvAkaxHxbM5BZyL1yefLiMmM6BbtQF8TSP5uhhwtQkBfZ
-         BZvCOfNYC/17oKNyEkUlFK+hmDyCUD5zfAk62OFPkwYBcovH6sxP6q/jk8L3kWHv+ybl
-         ECW/nV8ABOahJiCMsK9IVPienZ/0BXB1ElimswVCAj4gvBtyjPJqf5FddhYZtTk5Cs06
-         wgu8Zz278f9VlitliJOv8fnQBw+SEFgAKmfr8CVCVE/acpeOOM6Z96thm30CndY2fJlK
-         7Ysg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796710016; x=1797314816;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hlrQJOZgrNuqmqJyY+lynq44jCFKBb7TqcjPendq4lA=;
-        b=u/aFdv94eNM+FgYu7H/kIckD3z+SE4+xvy/SvEcUvMG8536MTDlskm+8G1m1HPVmAf
-         I/Y1aCfxHxm+pTnjTCw7KRiY5gyy+iGtxR4A7wP8PGwoYjt3XOtRwm7dCzegIxq/rKn4
-         qJBBY1bkuDhEfOpgUoXzm8g7Y/xumaBXUrkl0VCQRovmgeBc6CxiH6/NQ+D/PCdBekEL
-         g4IltjB61jqeL45s3K718nordmQKfGhujVC00E6AozqLb1YCzctL2RNIy4jKDWlmrr2B
-         RQCiC1ccEA5VduzSkkkaD97Z1bdFjH+/ne8HOm/lEsdzByhXNUfp7Z3czColZ5xu1gfR
-         XhiA==
-X-Forwarded-Encrypted: i=1; AL+hErFtIeMW5qB2bm4aA6Pj0qK0WDNP9yyH/+90Xd5b3lQQryoq/YbADz8gFy/VI0Cj4UO4is8dbp0z3Q==@kvack.org
-X-Gm-Message-State: AB4q+uF0HNRgBtSamEVmhu4VihtqIAZeRS29rypJxm0lMst1eJogdgjZ
-	xsexJOeP3yMuuJUJA5k5nKnCCfesifWdNp1IwR7Tgw3cwB6/oh+cwwPZZBH2cTVQUm0SOnrjhuX
-	SQT6bL3LYVokZKoa2/iPEnCNijFvmlJ4=
-X-Gm-Gg: AZFdTZfBPX5yDhxEgjBxufeCcNjWpeE/r7/3V5kvl7PqGaCSgBhQK2bM4v7rr5D8Fav
-	vjKPkc25WT0QDB4zF9Bk0V9w/UlM6UfpNMa4qaXHiIZZmEwgjGfY25m7l3SDsv0F+Ka9409J4AB
-	0AYbF/1VlVgJGVmdCtDjPxJW04kc+HN27zA/e57qbGrH61rCD6T83+czbgSEkXtNmBoht/SpOXM
-	L5tAdNxUzcPjbVtnlSXJxZeLvwZqqWD3aIQk9+CtjGhpQNmPFW7wQ2w73Auxq12/PX4LgEXESWB
-	oqyWqNq30Vp17XomDEbQJZ0lzmZ+3Eo+MQeLvh11Wnw9h8QI26Y+XyKoFtY2x+5Zy4VfY/kaSbI
-	h/aNCm6DJR0O87Q6VSdRZqszr2/hKzLw7cu3c
-X-Received: by 2002:a05:6512:33d6:b0:5c3:3b2f:dc6c with SMTP id
- 2adb3069b0e04-5c38616c239mr3288047e87.16.1796710016394; Mon, 07 Dec 2026
- 22:06:56 -0800 (PST)
+	d=linux-foundation.org; s=korg; t=1796710042;
+	bh=ssPubzJbGqQOnECvfHJGyonehJSH/JmMJqpGiyoDrBY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=do/AJalgNa0kx7oZ0SvOJpjLUgil4do+BKX2HBB1D7arOYIZwb7HGLDQvEBE4EflU
+	 QY19OhjntX5q/KIwPfC35TiLuLjfg12UZfZz1k4T6Sod3rlORqF8k/6vlDZxSwSk2k
+	 gpZJgqIFMQaas9OZmmKc6mTkYLdFHBgwx3fc13fU=
+Date: Mon, 7 Dec 2026 22:07:21 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Barry Song <baohua@kernel.org>
+Cc: "Harry Yoo (Meta)" <harry@kernel.org>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Axel
+ Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei
+ Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
+ <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, Meta
+ kernel team <kernel-team@meta.com>, Linux-MM <linux-mm@kvack.org>,
+ "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
+ <cgroups@vger.kernel.org>, stable@vger.kernel.org, Chris Down
+ <chris@chrisdown.name>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-Id: <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
+In-Reply-To: <CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+	<CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
- <20261201053711.8090-6-kanchanapsridhar2026@gmail.com> <axb6gMP7W6ZCgrXS@google.com>
-In-Reply-To: <axb6gMP7W6ZCgrXS@google.com>
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Mon, 7 Dec 2026 22:06:43 -0800
-X-Gm-Features: Aa3M54rLc4NggX74rDi7F4eRLHEOLZoNPxlLHdNWxQV_YT2mbVphxA58KEUAG3A
-Message-ID: <CACpmpoeP1kHDPEr01hPBSsHXxgMeuRPcpEBV85-U4dyd9h8fVA@mail.gmail.com>
-Subject: Re: [PATCH v5 5/9] mm: zswap: Store the folio's node id in the zswap_entry.
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
-	senozhatsky@chromium.org, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: cdcwn3fi3xktm795gnmb8mikmajmtgz1
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 2298C100005
 X-Rspam-User:
-X-Rspamd-Queue-Id: 48DBC80007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: j8ctuwz3u4rb9xz6ydo1sb8aubnutmi3
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796710018-426439
-X-HE-Meta: U2FsdGVkX19Xp7zJ4iw6naRYmmqYU4lPk9cfyDIVHT8QSUNgcM3GPugG/+skCXa6edMx7XIX+YaOJagAf6yWt4dUwW6ABAIth987+2LHxGHiWbMI1fRZ/gGBGTXZWGsQgLU44Knr9xBqpUf6+bByrCHGMuCbUR155bYl+cPW3ziNrto6Nb5PDdD5uKxrwpwpdC2KoIIoLVTtamjcUB6XDq+8e9KqpILlOUu7X+L9GD1JF+2MCz0WvMKDr0IKftLy0Jfnr85FcEnwxBIKmGsmTS4ZTM21yhRN8JKE6ubxmTlZE6tVBjErMe8nyPefRZt7EssOAq7vHHEZQKfMzsVfwz5Nwvah7fTvdpELTf34A22u0NyW8avRb/9uK6NJ0lMZJDHQ/q828ZwlSuvtyvF7iKpaZtsJx7koLacGSGTqbJ7195x6Sld1hDVjSU8zfBMupTYbbTq4CLYDrIKADiPJ64EDvtbDkQOsr7yqa2XJUl+aN+7o3HcbtVQOEjjw0oAxi7v0awqH0suteTPrQjX0s7Hw0yuX9AhZrXwU0XjV/yB3QSV0+fGc7yZLJl9MweiDlnP0OssxWCnA5Sr2nBK/iALl6nFrN54jVVL5ABBzMQzkQthD29d6ri6ULRTxKhE37e21iB9n5DHEoD8W2oJtkW36n2ssM8Tn9lcwniEJoDaUV8FcBSj595C4Aabr+ZrU+RstY5K1GUU4+7/RLFD0cNbGKDGqP2VYlpOLOWjRFK/AOm1jS1+AsDozaAN1hWiwkNVCvr/dYZa7I83rsDRe2f8PfAZtdoFmIjWN4ELch8T+Ly4ZWg5lCdyAxREpdIe4qj2e1FUdGCGRFZyrQvvdFecClgIIyprZASOQRxtnyGf6EFSRrB2g8bMdRinVKpABwiK77PaCas40e7GxJRLQ8yW3tSQnzRILYTWyiCGu7yMuLiAab1c0Z7ALZFei2hKsDGRqN6Gdq6+8Vn1APAZ
- V1aT/ys6
- mzVDxNZ47cJOYkN+QyO2tyXaYtDtxZFLs/v9NdLW3B6VouUEeLgabIAMsGLEjR2vNByr+O6L2OQpPKzkkztvpsYR0PHWuYcqXCFrWwFMHUlZTzCCWDisPxkwnXmGu0qvaJc5n0R40UrCbRKp5Lxb3yWgovSIqqEdeLA0v3tfzY7HqdBloD/vt6VGwO5ckwgN+EPhnTc/KmcglWhG3rbwrT9niCzmFfK4DMeSRANAdwmUAHZ8moAorUKjAcwyCa/ClVpu6TX1/4UCDjgIU3CEmZOQdRckUvgsWBdJvSiQE7FEeqUTq6XYb6u0TQjZrf8qpPuWto6Ho+GBqrAY5hyBJgq3I6w1e7wDLd5LcA/DGHwyEFKQJ351tW24irU7q1hk6HZ0EKelBFw0T27CGRFJ4jcIdWCdSeW2DZPCpMg2jzFpHVoKiXbG/lBKUQINUPQX5gPT2BVzL0XLzM4OUYNJVHpRHu30VHdhN5zLDCMwZPZsda4x5V8CfNEmNQFGUZh6bvGQwiBlBmHhOlOiBruT0PXeKp9ZIrhDLqIem1pCnqldBMa0iXeVmZAR6YMg/FG0jbtEVuyyfgjrKvu7GeKbFFz9q0RCFEjuOKlCysXcnDPGsHngMfkIzIZUUyqlAtLbl2Pef9JMlop4wUPCsmxOFQbNT3GmlZZmEx3v0C+ZkfErxfFhuN0K5vYIUqepsteNzphcHrZnPEmaUCXadWbXbI5XXn99bOB7tUAu/On5RwQsbHrg=
+X-HE-Tag: 1796710042-408821
+X-HE-Meta: U2FsdGVkX1+WU+TuJDLhiTgUVDvaKl8GF/8TK9wGTKDgX8MiRYDKTPl+b8twv796mhG9dhZQiwrwHaLK/pjX3oQ3lMjnGKjdkjrjuhf0+lNrVji9g/ESlBp10mkgGEdj3ZZtPPXPhW3XKKeSdPoQ3pyRSsIFQP+IAMjpAWjbgzUkfQ4T2/5xx/IOAlIwOZwgeFMYSTtvdRM5GezSCHNVsQKCfnFpcfXDczh0rJY6uiM3TwVRuBAvQE/V4t20S8kqsnQvFyFcLJ/JYNhLjMGXiO5bNIFAIISXY8rzVyPQut80Khw5Ht3SrzHAZtrd7s6rvsYBbFfCST93bmDL5mD/buz9z8S/ZerksNU3qBpWDmaLjMkrHjHqtR4d0o8GTHQ7h/Z/3SjD8haMFA2SuWQfA3NOUmn1HAi6Anv8k6ts2TqVboKKHpN2MuQCP1HGb2vs4IpDSO4aYOspriUhO+toCzwZNFjkocVdMS9Ti6ac1h2sdc2NfHTPoWnh8AAAiyGLV5dz0dwfL9kv9zGDChTXC8TRQiG/BFWhUAxISFo4KrLePSid2Nw8pVlnFmp9ShLPzg1InhmFF8T2u3z+yJmAdyQdFxdHQZCIA8OF354g4eEVSehY4R2Q7xEyk6+0Qrv900bxHFwtUiQIcCeNxCL7AsDOnGA1aJmkZjx2eLox3cNeHS8+x2s7iHjudYUwMy7f8JeBdh84S9432jU2gXzkiy26rpJrJtHpGL5LBbhBWR+XBVi3AaH7fPhKmClxTzJsXBwY0daxzf3iTqMYJuuu81jkFlr2sn2TUpftb1QySnpiZ2itW8i02R0QKWoH2Dil9G0VlwmrN51ReMADo8dXat6clvJYf5JCJoWekXtrt95FF09TuH4LF+Zl0HZ/0k6/QEA3eYe2kJQ10Ky4Atqdmb40dDPN9pYi1oHxSbvMVEwt65+2uymPXBD2oJnXXHVxncR0donskgGmo+vsCsY
+ RJaVY7GB
+ 7gak2DT/7juZdTLPxLi7Vl+RcM4T6mtSp/XbT/rrd4KirOO6rZY1HR7X1sotjgBgnL2pg0ve7QGER+VGDpkx/MnG1pyGTK7kA6R4UIF2qNIfPzdHRUYoNeKt9fMzL2SpYyBWCJb/kYwNGkazVZT3OONOtlHsRUNuW6w2qYwI0KnROynmH8BaRJ8rInJAbhzXIaaXcjTIzG6jfNOBQ1EOYrlVPhvLT7kDOaA3X45qmLr0AuSs2j9GHP+X6zVfIXLFRguSw/MAUSaM22JMwiwZqJXOAXt90ROML89nwO2jJgBJaGFPiHdqQrl+vRkxwcCylwMhcBPOngs4zlW1VCIRYRbLLlmxt4Owxs786qwLOFM1Kn4ej31MA0RIpmU/EkSL147iyprqbgkAJAa8OGrEgsJRxcRaK1euTOxtCUFQqGdp/okCL7n2NltL/6ANgGOP9xZiCFOgNKLUURRu4b6TdzDEBTgbGWtCK8g8hTQ0C6tNJTuj77oLaIFY3sznRDL2xET49X05zhykQwDEg+JtHHIjE2yWZDeKW0yJdexfQfd7k4t5hii7WxHbHY7S8QjHH2Tkx9/F9K+Bagkc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,196 +105,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 7, 2026 at 10:29=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
-e:
->
-> On Mon, Nov 30, 2026 at 09:37:07PM -0800, Kanchana P. Sridhar wrote:
->
-> Please drop the '.' at the end of the subject.
+On Tue, 8 Dec 2026 16:22:28 +1300 Barry Song <baohua@kernel.org> wrote:
 
-Done.
-
->
-> > When storing a folio in zswap, save the folio's node id in the zswap
-> > entry instead of relying on the zswap_entry being allocated on the same
-> > node. This enables optimizations such as batch allocation of zswap
-> > entries for large folios using kmem_cache_alloc_bulk() that does not
-> > support specifying a node id.
-> >
-> > Accordingly, replace the SLUB allocation in zswap_entry_cache_alloc() t=
-o
-> > be node-agnostic.
-> >
-> > The size of the zswap_entry remains unchanged as 'referenced' is lumped
-> > in with the 'length' (as it doesn't need a full unsigned int anyway).
-> > A build time assertion checks for the zswap_entry's 'length' bitfield
-> > being large enough to represent PAGE_SIZE, which can be 256KB on some
-> > architectures.
-> >
-> > Suggested-by: Nhat Pham <nphamcs@gmail.com>
-> > Suggested-by: Yosry Ahmed <yosry.ahmed@linux.dev>
-> > Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
-> > Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 > > ---
-> >  mm/zswap.c | 33 ++++++++++++++++++---------------
-> >  1 file changed, 18 insertions(+), 15 deletions(-)
 > >
-> > diff --git a/mm/zswap.c b/mm/zswap.c
-> > index 9ee20b576eff..cdca497ef8db 100644
-> > --- a/mm/zswap.c
-> > +++ b/mm/zswap.c
-> > @@ -181,6 +181,7 @@ struct zswap_pool {
-> >   */
-> >  #define ZSWAP_FIRST_POOL_ID 1
-> >  #define ZSWAP_MAX_POOL_ID U8_MAX
-> > +#define ZSWAP_MAX_COMPR_LENGTH_SHIFT 19U
->
-> Why SHIFT? I think BITS is clearer? ZSWAP_COMPRESSED_LENGTH_BITS?
+> >
+> 
+> Hi Harry,
+> Out of curiosity, in what scenarios do we actually need to switch between
+> MGLRU and CLRU dynamically at runtime?
+> This has turned into quite a monster, with tons of corner cases.
 
-Changed this in v6, as follows:
+Very good question.  Claude:
 
-#define ZSWAP_COMPRESSED_LENGTH_BITS (PAGE_SHIFT + 1)
+: You asked this in March [1] and so did Michal [2], in the thread for
+: a6a8c087dce0 ("mm/mglru: fix cgroup OOM during MGLRU state switching").
+: What I can find:
+: 
+: - Server fleets which can't reboot to change it.  Yafang said they are
+:   enabling MGLRU on Kubernetes production servers that way, and want to
+:   turn it off again where a workload gets worse [3][4].  Kairui said
+:   they keep a fix for the switch downstream, as a fallback in case
+:   MGLRU doesn't work well.
+: 
+: - Android.  init.rc writes /sys/kernel/mm/lru_gen/enabled whenever the
+:   persist.device_config.mglru_native.lru_gen_config property changes
+:   [5].  That is an experiment flag, so it happens on a running device.
+: 
+: - Distros which build MGLRU but leave it off.  openSUSE has
+:   CONFIG_LRU_GEN=y and CONFIG_LRU_GEN_ENABLED unset, so its users opt
+:   in through sysfs.  There is no boot parameter, so even "turn it on at
+:   boot" is a write to that file after the LRUs have pages on them.
+: 
+: - What it was added for: a kill switch for when MGLRU misbehaves,
+:   354ed5974429 ("mm: multi-gen LRU: kill switch").
+: 
+: So I don't think we can take it away.  A boot parameter would get the
+: distro users off the live switch, but not the first two.
+: 
+: What we didn't settle in March is how good the switch has to be.
+: "Works if the machine is quiet" is a lot less code than "hitless under
+: memory pressure", and we have been moving toward the second one bug at
+: a time.
+: 
+: [1] https://lore.kernel.org/CAGsJ_4xA3tApXCs2S-sZh2qA9RK_1masQ7nb1NYyCHXwnP9FAQ@mail.gmail.com
+: [2] https://lore.kernel.org/aaW6UwI1JuXIgz59@tiehlicka
+: [3] https://lore.kernel.org/CALOAHbBRBot0EXmzPNb2zpgC2GV5NfnzAZuosTb-iygjaw3U=w@mail.gmail.com
+: [4] https://lore.kernel.org/CALOAHbC0XbvG4OCy94j+ZUyTZt65QB0Y=p1UwKvGcsgcWKy7mg@mail.gmail.com
+: [5] https://android.googlesource.com/platform/system/core/+/refs/heads/main/rootdir/init.rc
 
-along with a static_assert to ensure the bitfield length effectively
-does the packing.
+But this patch isn't only about the switch - it's also about a zone
+losing all its memory before the child is reparented.
 
->
-> >  static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOC=
-K_BH);
-> >  static struct zswap_pool __rcu *zswap_current_pool;
-> >
-> > @@ -207,15 +208,19 @@ static struct shrinker *zswap_shrinker;
-> >   *              logic if referenced is unset. See comments in the shri=
-nker
-> >   *              section for context.
-> >   * pool_idx - id of the zswap_pool that the entry's data is in.
-> > + * nid - NUMA node id of the original page of this zswap entry.
-> >   * handle - zsmalloc allocation handle that stores the compressed page=
- data
-> >   * objcg - the obj_cgroup that the compressed memory is charged to
-> >   * lru - handle to the pool's lru used to evict pages.
-> >   */
-> >  struct zswap_entry {
-> >       swp_entry_t swpentry;
-> > -     unsigned int length;
-> > -     bool referenced;
-> > -     u8 pool_idx;
-> > +     struct {
-> > +             unsigned int length:ZSWAP_MAX_COMPR_LENGTH_SHIFT;
-> > +             bool referenced:1U;
-> > +             u8 pool_idx;
-> > +     };
->
-> Why do we need an anonymous struct here?
-
-It was as per a prior code review comment (I think). Anyway, I have deleted=
- it.
-
->
-> > +     int nid;
-> >       struct zs_handle handle;
-> >       struct obj_cgroup *objcg;
-> >       struct list_head lru;
-> > @@ -680,14 +685,8 @@ static int zswap_enabled_param_set(const char *val=
-,
-> >  * lru functions
-> >  **********************************/
-> >
-> > -static inline int entry_to_nid(struct zswap_entry *entry)
-> > -{
-> > -     return page_to_nid(virt_to_page(entry));
-> > -}
-> > -
-> >  static void zswap_lru_add(struct zswap_entry *entry)
-> >  {
-> > -     int nid =3D entry_to_nid(entry);
-> >       struct mem_cgroup *memcg;
-> >
-> >       /*
-> > @@ -704,19 +703,18 @@ static void zswap_lru_add(struct zswap_entry *ent=
-ry)
-> >       rcu_read_lock();
-> >       memcg =3D obj_cgroup_memcg(entry->objcg);
-> >       /* will always succeed */
-> > -     list_lru_add(&zswap_list_lru, &entry->lru, nid, memcg);
-> > +     list_lru_add(&zswap_list_lru, &entry->lru, entry->nid, memcg);
-> >       rcu_read_unlock();
-> >  }
-> >
-> >  static void zswap_lru_del(struct zswap_entry *entry)
-> >  {
-> > -     int nid =3D entry_to_nid(entry);
-> >       struct mem_cgroup *memcg;
-> >
-> >       rcu_read_lock();
-> >       memcg =3D obj_cgroup_memcg(entry->objcg);
-> >       /* will always succeed */
-> > -     list_lru_del(&zswap_list_lru, &entry->lru, nid, memcg);
-> > +     list_lru_del(&zswap_list_lru, &entry->lru, entry->nid, memcg);
-> >       rcu_read_unlock();
-> >  }
-> >
-> > @@ -764,10 +762,11 @@ void zswap_memcg_offline_cleanup(struct mem_cgrou=
-p *memcg)
-> >  **********************************/
-> >  static struct kmem_cache *zswap_entry_cache;
-> >
-> > -static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp, int nid)
-> > +static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp)
-> >  {
-> >       struct zswap_entry *entry;
-> > -     entry =3D kmem_cache_alloc_node(zswap_entry_cache, gfp, nid);
-> > +
-> > +     entry =3D kmem_cache_alloc(zswap_entry_cache, gfp);
-> >       if (!entry)
-> >               return NULL;
-> >       zs_handle_init(&entry->handle);
-> > @@ -1537,9 +1536,10 @@ static bool zswap_store_page(struct folio *folio=
-, long index,
-> >  {
-> >       swp_entry_t page_swpentry =3D folio_swap_entry(folio, index);
-> >       struct zswap_entry *entry, *old;
-> > +     int nid =3D folio_nid(folio);
-> >
-> >       /* allocate entry */
-> > -     entry =3D zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
-> > +     entry =3D zswap_entry_cache_alloc(GFP_KERNEL);
-> >       if (!entry) {
-> >               zswap_reject_kmemcache_fail++;
-> >               return false;
-> > @@ -1554,6 +1554,7 @@ static bool zswap_store_page(struct folio *folio,=
- long index,
-> >        * to an unrelated live pool.
-> >        */
-> >       entry->pool_idx =3D pool->idx;
-> > +     entry->nid =3D nid;
->
-> nid is only used here AFAICT, so just call folio_nid() here.
-
-I would like to avoid calling folio_nid() for every batch, to minimize comp=
-utes.
-
->
-> >
-> >       old =3D xa_store(swap_zswap_tree(page_swpentry),
-> >                      swp_offset(page_swpentry),
-> > @@ -1928,6 +1929,8 @@ static int zswap_setup(void)
-> >       struct zswap_pool *pool;
-> >       int ret;
-> >
-> > +     BUILD_BUG_ON(ZSWAP_MAX_COMPR_LENGTH_SHIFT <=3D PAGE_SHIFT);
->
-> It's probably clearer if we put this where the entry length is assigned?
-> Or use a static assert right after the zswap_entry definition?
-
-Resolved.
-
->
-> > +
-> >       zswap_entry_cache =3D KMEM_CACHE(zswap_entry, 0);
-> >       if (!zswap_entry_cache) {
-> >               pr_err("entry cache creation failed\n");
-> > --
-> > 2.39.5
-> >
+That being said, the patch is quite a pain for my merging and
+scheduling plans and it seems to be churning around a bit so I'd like
+to pull it out of 7.4-rcX hotfixes and into the upcoming 7.5-rc1 merge
+window.
 
