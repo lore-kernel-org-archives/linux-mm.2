@@ -1,93 +1,138 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4B64606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:41:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7EC2E606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhjEjKUQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8Sjoy/b
 Received: by kanga.kvack.org (Postfix)
-	id 057316B05BD; Mon,  7 Dec 2026 21:41:44 -0500 (EST)
+	id 9346B6B05BF; Mon,  7 Dec 2026 21:42:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F23EC6B05BE; Mon,  7 Dec 2026 21:41:43 -0500 (EST)
+	id 8E2BF6B05C0; Mon,  7 Dec 2026 21:42:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E12056B05BF; Mon,  7 Dec 2026 21:41:43 -0500 (EST)
+	id 7D19A6B05C1; Mon,  7 Dec 2026 21:42:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id B4C486B05BD
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:41:43 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 24855C0B5C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:41:43 +0000 (UTC)
-X-FDA: 85519265286.19.6B07950
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 47F3A6B05BF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:42:11 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id CF1F2120B5D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:42:10 +0000 (UTC)
+X-FDA: 85519266420.16.0B7A4FA
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 57B9540007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:41:41 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mhjEjKUQ;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796697701;
-	b=vIrSPUmPnEt71bhoA1QwL2adhP4rO9GF+b+ZeqDXr0+eibZN4onbskRJaykTvUjos7iyLu
-	OCsy7ZF0KMId1phxV8ybqK6QcbynmNolaHhrzoTJ2kcbNRTsCpQwccvTJcxI6PYwdqV0HR
-	SnxlE/CVcC1mGqU+qL6Pnr1n8w9eXL0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796697701;
+	by imf19.hostedemail.com (Postfix) with ESMTP id A95E41A000D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:42:08 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="L8Sjoy/b";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of devnull+akafelixab.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+akafelixab.gmail.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796697728;
+	b=3vlf8o6o8w3xCORL5rwey9cN1biG9VOYuTL9cZoiABMei/726GCnl5eZFwuv1LP9vGAcTU
+	Llvc+Q/wO6IBEJqsdujtlQx+6sj9YgnO82PNizFDHS4sMLdrFX/koaJlXyV6Tlz7Q9IZt+
+	8K0wcCwD4tGytzJx0txfuL4jzNM9I+c=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796697728;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=twNfndoPF7NEZyfBQ+5aGZQ4uuaUoX8nTgsb120iMws=;
-	b=YOuXRv7d/BeGvDWhT5LoITVWYPqqc6pyWpQHB11KG4U7mhnWFBuMq+cETY7F7J2hD5EaCg
-	ZqewpCrdwQFQD1FAMslbLn16v5iZUtAkq7VTQ2djL44nDX42Jfe9QoU3ynS+Q8hNXKZAE5
-	o4NT3NbSPVeeVkFk9+hwkKGFfl5/YC4=
-ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mhjEjKUQ;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=E4I/DN3sNl1njqQbuIqXc17V7gJK/rkbc0JPmnTwOE0=;
+	b=XrUeDee7pVQCS+uKuCTrG53yxUQrksvbzmyrFaqjgL2Ks3WbPV9E0gUU6tvtd0Gzrbvgbz
+	ZLJ2Vzm6Bt4vWh3l+miTul2YErp1k5pAlJ/WOr+B6ypGWaDi7XHv00Uz+oGcF88ekOA8Jn
+	nIJm8uXVU4ycW0V75nos6KEzm0ZUpkM=
+ARC-Authentication-Results: i=2;
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="L8Sjoy/b";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of devnull+akafelixab.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+akafelixab.gmail.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8182C4066D;
-	Tue,  8 Dec 2026 02:41:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338121F0092B;
-	Tue,  8 Dec 2026 02:41:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 02DCD418FD;
+	Tue,  8 Dec 2026 02:42:08 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796697727;
+	b=3FNaRdn3CAXSxVyNIYr5Z0vZTW+5P5dMX7kWgAL/K8RJ8aDVaETHvYchOaVEVhMdy2+P
+	 M0POTDN9Qe4qv9Vvm2spBdqs7yoYtVe7hZbDhceWHfqQ2LeIOm3jCXs75iM9BLA+RjWMJ
+	 dxwOG/4Qz/+BwMKvl/sGM3HhZ1tmHl3OTVwFp1gwRsyOcvuR+zotrf/P9t47cVN/XEDL+
+	 5WQRLxS/UaZdW0lcCYvRvObNDAdqBljN0OWjjjK1ddGHUHIZff1KNkjqKkhBLnL6+YBg3
+	 ZZ1cHfoaYDAIyDUFAlAx6MKtUgzwgxhAekpwb95cicb+RlVQ6XnS5f0g9GibbjPZS9Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796697727;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=E4I/DN3sNl1njqQbuIqXc17V7gJK/rkbc0JPmnTwOE0=;
+	b=suZvyBtEk2Ik/zykclzf97Af27MHT1j3WPmkSRWhL7tj31bNaE3Ky39pLfdBw1xcqfWU
+	 6x3R37qQ2b6vsdw/kacsnc5QoSpm6WG0aG/ObMs2tBM/bRBbZQcy7xBHNiy6gTJTFHdQc
+	 F6HChjZgSc8O6lVey9gM8wk1vflFdeHd4vR7/KGzIwq722rhNtc+vao2HehMAirD3Wugy
+	 epkXNxlYv9EX/lZfpAnGbnOVYejwPGM1hgScMCQEOQHoxEdqYKqEhdcCwUQoRQEE6UAAz
+	 gE3FtQF7vgueVp8HC7nZ6b8ktWZcaIjsnbrZlTfUxvRBUehjJxtMZkdnKNwTmekBNUw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 592FD1F00936;
+	Tue,  8 Dec 2026 02:42:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697700;
-	bh=twNfndoPF7NEZyfBQ+5aGZQ4uuaUoX8nTgsb120iMws=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mhjEjKUQbPQ/ndtCbvA0V7iVuOUOxQYHjYmlkSXz9E2maVUx7QM8ogt5bfvUiN4ua
-	 qtdPM5ueI/yqzdZUhGx2jzVcmKieTpFOYwcVe64sT5EZWYKuChIvwHWtjqt5ejIHVE
-	 HqXTpOW4sCK21iAhEske3BniNOvnCkAIbjq2jsWzpb1qE/5srZwoZKPK3o5k8unUFm
-	 xNnTkoMXMU3uHzQ/uQyS7ucgdX/nlS1B7BQ9mUBEH6hVigYHYl+8dpUWdQEVCZtUM+
-	 3TQD60uw9D53IDWPHTIbsi6gJ91B0HlkgJStkUZwz5P2+B/clBVKYHd9Z8q2DiVkoI
-	 mnUd/jg5Cd6zQ==
-Message-ID: <sashiko-outbox-255652@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] selftests/damon/wss_estimation: handle early
- access_memory exit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Enze Li" <lienze@kylinos.cn>, sj@kernel.org, shuah@kernel.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261208022729.135613-2-lienze@kylinos.cn>
-References: <20261208022729.135613-1-lienze@kylinos.cn>
- <20261208022729.135613-2-lienze@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796697727;
+	bh=E4I/DN3sNl1njqQbuIqXc17V7gJK/rkbc0JPmnTwOE0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=L8Sjoy/b8pQ18LkRHJI1ugJi45kFEEnGe/XXPUz2N5AoWhyiuL01Ai0Hps7MnW6nF
+	 aNlxJDxIJTumJEVz0/HYWpWZB762esWaGcGj0jW5efynh4UnvLUBFIcX4njpl0/RPv
+	 FqQWoZyTH2MPL/Ols4SZpAhnTE2oxeC9E6tJOE1EiCRhU1k1Jy8GUqtvcZqwHpFOA5
+	 iXP+H4amokjdsu2GsL1Yi7cOCm7xfd2MgkjBxzDlZL7WiStUByebcajIKiQuEeRkU+
+	 nPnUik6UPa9uS7XPiGZ8yHsns9OLKfFXQ/a4mC82AwlZLXfmUL12fXnXcdBJEbAbnB
+	 keKd+tdjfDocQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AEBDB510D0;
+	Tue,  8 Dec 2026 02:42:06 +0000 (UTC)
+From: Felix Huang via B4 Relay <devnull+akafelixab.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 02:42:05 +0000
+Subject: [PATCH] ocfs2: use kmemdup() for inode block snapshot
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:41:38 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 57B9540007
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-ocfs2-kmemdup-v1-1-fc7319de03f7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHxuF2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwML3fzktGIj3ezc1NyU0gJdA8NEi8QUc0sTo8REJaCegqLUtMwKsHn
+ RsbW1ACFxTuBfAAAA
+X-Change-ID: 20261208-ocfs2-kmemdup-01a8ad7942aa
+To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
+ Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>
+Cc: ocfs2-devel@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>, 
+ linux-mm@kvack.org, kernel test robot <lkp@intel.com>, 
+ Felix Huang <akafelixab@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796697726; l=1710;
+ i=akafelixab@gmail.com; h=from:subject:message-id;
+ bh=fQffZDMJmXvdaytFZr+FeEZPh1u5abAjmL7A2hEibaM=;
+ b=TqdUJfarsofA+dOItWF9K1pqDteksSsmjO5zy1kEjrXjhojhfXH+QjP66PnhtwXEi8O1Dp8PR
+ XvMv80ipEUzCwCyPObCX6nuc+GnYnL3dwYgq+itmrMg+js7ksTtnOEH
+X-Developer-Key: i=akafelixab@gmail.com; a=ed25519;
+ pk=6MoLrBqDKJkot4/sEt5Pr+LeVaA+/rrfU9vhtrwkj1A=
+X-Endpoint-Received: by B4 Relay for akafelixab@gmail.com/default with
+ auth_id=1725
+X-Original-From: Felix Huang <akafelixab@gmail.com>
+Reply-To: akafelixab@gmail.com
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: 9y376ec3xjjomdftkx1adb4rnaspouk3
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796697701-100274
-X-HE-Meta: U2FsdGVkX1+7pnB086/hX+n7pbF6aStmNV9NIRnt1nguSVNos9QLc7truu31V7dh518YJaTtUVJ7tvt3o82dhJ6sTbCWi7e0ChT9fM3+21mRuopa011xtInjtN9ADnA543Kr5HebwW9tfsCDrW8VM/0aCFJOvDMM2aH57KonC1S72JLM8HfK2Sn1JHr6Rk7XFZajTtz7XRAXeFrBNlYLtUw8XrnblKmYC0Fq+LmdcfHv7j1G8+QkA5yWSUZKXZzYdEptRqsyHv461U6inhkO7GCsvKiAH/Qv2U2HMQ+ANDbMcQ0gvypJWYskHgct7QgGpdYSOGv2xN5QqwmFmgC6mmhN8dXB3z84G175aloRLUinf629HcLZMh9H7rbOOPn6YRQIZ4l6uehDmL9vw0ooy+b5BzLMxjXxQHeCx4zwjhTfPC7bpMok3Zqn+KUtYVk8JJSUuMlgv4ich1ZPxKfqXgj0JtK0FgRl5+/nBhhl7LpF/gtUiz8/wR29ZpQ2dUtS7KWM0gWiAam5RRLvbCA6g5AUWzWFIKbMoODYfXycXhNSl7gHUaAjWPxEctT6yQ3AFdAir+ajPejTAkvt+4Q3vygUjbB/39777UUMlfnqc7/k8RYPr0ysQMrEl9HxfQ5sZ8a+rs9EIyubJLQncSLIRTGpJTuSBJ8cCCfHgpPc6r4bql5RzTP2h+w7XaPNjrHV8QdvUEwVEic077Gkzjt0mHU17kXiwT1RJW0HxM8r3SoDTmvvMKpjbxDUPhd3cJ8OF/boOD7t3Pb9EPHQE+b46m5QgmNhpNZB5elNvmp+1AikhL2uZ1umPm1yZxXhl9D+j6i8f9OHTOxJRM5TlCfIvs0FcRtwBJMc1NRNagFPnyLjB50HKxWmuoNnrKWGeL/JmX8uVC7MTFyoPAWDkNbo5RoZ187NO/vO9EgkTHoNuPWo7PgIn7cfT18ja3tYdAyleJhvzxmN9Pdb13rsZTZ
- f768QBqn
- ONWdT5myi/bRCxSVQX0dSbJZphXtpaF/hwYjJL7zw46nEThFou+fAGmwf1A+MPZ72bIdHIHwcwHLUjUStBzXtgzhgr070lQ6pUX1084sNXM6XEwCLXp8ASi0ooVbysQ9QZYZ9LGFXCkDS5cAixOh/jXSOi/44Y2l2fJlaODF5Qbcljkv9lEN30F6S+LpbL1qla5myUfLj/kjCFYHLZUkahhD0Xw28g00+HMehiJ0cvDBdDupgyhr/Ruiclv0oi8U2eZIYuYiib9S/ZVCNQiWQIt3n2miKP/GvzUz6/w3hz4jpOFQx0o7sz7OP0UDvqA5vx7cGtMgxy0ZQvF9gZD7s3LZny0YogvXlGUC3bqeZi/S4JX6QJkF4TaeijNeeBhabVJbS0cjxYB0N+eSWhzrko95hSLdk5ZLVeIL0KcyVGtF7aNoTFdkpsHYsV00TnQNdMYZP5dXdSBI0xDYZqGhy/pFTABF8RMdhN9O30cmCezIr9moNKJ38gY85CmvepQVcT+JpbvNUQroJNCvuaO6u3zsF3vL9YSj57iJ31AW0i0//haA0MRV+IvRQpfr10EI6Ez+G+oPebRjCdcYBJo8KjRUYsytuxhAM+92tnRspB9c7CPN55uzJg5THkadQGfzAY6BcW3o3haW8pVsVCiaieLeTc3uPcprJKhdDIp7iAkUK/xHik7ZPIZqup1j0tX3zM2zL06VHPNaURhW5cf1XcyAI2J9qudEHKpUCc8t5CpDiH7QBjAutPlaftnLzZ2GwK1rog1rK1/Az2karJc1VtBlMfXO8kRq0T7LLGBgziYF/qanJ/PMGYKPaM2G/eVDdhJKQ
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: tzuc964zuyi1erqp4b1o16ykqi8ysj8h
+X-Rspamd-Queue-Id: A95E41A000D
+X-HE-Tag: 1796697728-750768
+X-HE-Meta: U2FsdGVkX180uzFqli6yY8IjijlItXDD1I/UHwGDBFvh9T8tMdBp9rBKA0uZs+0GiTTaAkjMKmKWfNPqU2nzQ5Y8ye72ZN13QPwZs79/ej17rnNGwBm5fBBWNOjVHJPnQUQBZBrIrk29mF1iYSXVzu3OSaIx9Qq1ogzs6de1M6f1WuEcV61EUsJEMk3n6WKXqszqOTzCEn/rX8Nk0/yB2xjpkxUOa+r8WxILo39RPN5yPS/sc0C82Z55u1DmLcOtCDIy09aciK82AGJ7ZnxXoBZQ0l4y+PRp22I7FYYpdXTPaCSa6HyNRuc1k3tpu0JeXOMI8bliEfD7Qjg2ltpvw7xhnVBhV6xzvbksyAhaNtgZggWOkxj+kOfoLx9KIQu9+9vWPTIPP6WwdBf+EHZGiG0BUZuKoG6tHTxVKBMpi+mmfzn6qVNHidmnO6OKjKJQWKFCKhz9jWEwtFKwilyt256wY+X3hcAVvf2Y0XJuk6B6y/OHCoFLMT+I3AsVtoLyKoYas9iYQzXuWW0CEA7BwtFHoANThOacbfnFN8dVYlcvxLXY5RVExp8TnDO69ij6mcXJwo3A0w534yy+fbV4nkgVXQjg/KjFdzsxSPS9OwcEUcf+J1/21tBJp0HgHofLvey6fHmrrfP8PZQlvuAb/rm9+FfU8EGWo5yGyyHZHGwnMQ+0olOxIar6kYFnm403BCSb55fOCGWNOUXlwi19Hx07bEwuDMc3PWDwiTiDaL7UF/Z3qQR2YexCB5T5S4JkHIyvx7XlL0I+cqZGVcsIheWKH4DJgmtjvALQDSkmMr6SxJkQmmugparPSEuAukarsahN8omU/fOKVzSOUxo6IZslS+286ZxM7XLTUrqsSiernMe6TXVALH4LqP53+9WLW/5lGX/fmwQvMvC/0PKUqDbQ2/ixkct5IPrs/x0nZpRbSbCk7oStWwL2Z9ClmBayH8INawbmbZHoCl/qgdy
+ NRAOfI8x
+ 6NEWQ9Wn00uwgn9zvME+z/V9qzkT7CGfNmpsuVNMmgieqOr69/CCKeX8rPDE+WEVz5w/fddeO6vy7NFBuFY6oqIKwmddeG2b+y4hcVQjBspLrjenVv1jvTuHMHIWdAGybSnDgIPU/ix/nBCZXkZxCOsWN0NBxTBOIKQhZCc7pWAs5/xRlPmx0GGb2GLu9/o/IA6+hG8JXbnx/GB3djc6zCWGdkpRkgLbpuiksLFPwMpieXobNru7+OWbm2NTg6Zc9l3vuHLBOwUKp2cusJzNjB35Fi7pnnzXbhWjoJwS8Ac0BbVMEpriC4p+vmwh6jrNCHZj1EyMNthYjF/CtQwiXomE8fZx+nM//0U4rSJXb01xLdodf/hP55h01+IWbt4CBV0cXmjMtiEmVZ3etYKyB1dzOTaUxhV/0+e1a/1tiH4bF8mJUwh0+Uhpun0TeMYTuMvPDI+D0ZxvRUovtleFbkE0c25BvbLsVIi6Uhp4OpELezzoLYNfuMvmk+hrlbY4ktg55gTCvDshxU9Dx4g1l8vJJEeaHrmSopjNhhQFAMAYOU63hWJnr3pbrU1iRcDZT7Z/BaWvG7pMqXczHRIKx/6QJlS6/dIVSbhvJsKxrIoUshc5fDiOEs6DQF3bTdKCtha7PCddczWIMva8PXY+Y0WfBATF9MSV6ii+fC553DVYi+4ERhnt8IdvZbqq+9WNd4PATrr3k7u040G1JRk1bJUx7Rat3EY/VVp93lolAocuY0IuEJdequNhHXMZXYgsCHvFBv5BF9IPc4YgptMp8F5JTJmKKeBVpMcrmtRDn7uy4Vn3og422OzNy/6CUHp+9w7GsM5s1NRrzCIIxBeVZrKjXvt5uT119hv0VmcgO2x9zPBhBKc0/P8nwUOcn+QkrTCgxdiM06ewPuBGFOLOQYtjaI+TiulzZqMbbbswG9Xm8RoZXflmGyw4P424L74Muq3p/KjTSpcX+q87rNUKb0C57d4hX
+ F7Jjz+wy
+ DT+FH+rUlEMAhphgX11cQj25Efk1VWjS2g+DB52TWs3aY2ZbB+ECaQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,95 +141,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] selftests/damon: pass_wss_estimation() masks crashes and
-  prior fails as skip
-- [Low] selftests/damon: pass_wss_estimation() swallows kdamonds.stop()
-  failure
-- [Low] selftests/damon: 40-snapshot skip check breaks stable backport
-  to b5906f5f7359
---
+From: Felix Huang <akafelixab@gmail.com>
 
-commit 83a8bffc35b013a1dc65ef49f7bb4d78889de981
-Author: Enze Li <lienze@kylinos.cn>
+Replace kmalloc() followed by memcpy() with kmemdup() when snapshotting
+the inode block before filecheck repair.  This simplifies the code
+without changing the allocation flags, copy size, error handling, or
+snapshot lifetime.
 
-> selftests/damon/wss_estimation: handle early access_memory exit
->
-> If access_memory exits immediately, wss_collected is empty and the
-> percentile check at the end crashes with:
->
->     IndexError: list index out of range
->
-> Skip instead of fail when fewer than 40 snapshots were collected.  The
-> target might have exited after enough snapshots were already collected.
->
-> Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_trie=
-d_regions sysfs command")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
+No functional changes intended.
 
-[Severity: Low]
-Will backporting this to stable trees without 57525e596bdb
-("selftests/damon/wss_estimation: ensure number of collected wss") cause
-passing test runs to skip unconditionally?
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261207111358.DjlJKfBq-lkp@intel.com/
+Signed-off-by: Felix Huang <akafelixab@gmail.com>
+---
+Cleanup for a Coccinelle warning reported by the kernel test robot
+against akpm-mm mm-nonmm-unstable (the commit id in the report,
+6a1a4080bd91, no longer exists after a rebase).  This patch is based on
+the branch as of d69357a7d8dc.
 
-In b5906f5f7359 ("selftests/damon: add a test for
-update_schemes_tried_regions sysfs command"), access_memory ran for a
-fixed 4 seconds without repeat mode and normal passing runs routinely
-collected fewer than 40 snapshots.  The 40-snapshot invariant and repeat
-mode were introduced later in 57525e596bdb, so this change should either
-target 57525e596bdb (or note the dependency for stable) or only guard
-the empty-list case.
+Build tested with CONFIG_OCFS2_FS=m and =y.
+---
+ fs/ocfs2/inode.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-> diff --git a/tools/testing/selftests/damon/sysfs_update_schemes_tried_reg=
-ions_wss_estimation.py b/tools/testing/selftests/damon/sysfs_update_schemes=
-_tried_regions_wss_estimation.py
-> index 36e7ae5f826d8..ac57028503197 100755
-> --- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_ws=
-s_estimation.py
-> +++ b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_ws=
-s_estimation.py
-> @@ -39,6 +39,14 @@ def pass_wss_estimation(sz_region):
-> =20
->          wss_collected.append(
->                  kdamonds.kdamonds[0].contexts[0].schemes[0].tried_bytes)
-> +
-> +    if len(wss_collected) < 40:
-> +        print('not enough tried_bytes snapshots collected; skipping')
-> +        err =3D kdamonds.stop()
-> +        if err is not None:
-> +            print('kdamond stop failed: %s' % err)
-> +        exit(_damon_sysfs.ksft_skip)
+diff --git a/fs/ocfs2/inode.c b/fs/ocfs2/inode.c
+index bf3b30da86d22638721f8cb9db15be57352e367b..e42e0a06e8840e26916388f6409c6ddc5d924175 100644
+--- a/fs/ocfs2/inode.c
++++ b/fs/ocfs2/inode.c
+@@ -2291,10 +2291,9 @@ static int ocfs2_filecheck_repair_inode_block(struct super_block *sb,
+ 	 * taken afterwards would record that stray flip rather than what was
+ 	 * read from disk.  A field by field undo would not restore it either.
+ 	 */
+-	orig = kmalloc(sb->s_blocksize, GFP_NOFS);
++	orig = kmemdup(bh->b_data, sb->s_blocksize, GFP_NOFS);
+ 	if (!orig)
+ 		return -OCFS2_FILECHECK_ERR_FAILED;
+-	memcpy(orig, bh->b_data, sb->s_blocksize);
+ 
+ 	rc = ocfs2_filecheck_validate_inode_block(sb, bh);
+ 	if (!rc)
 
-[Severity: Medium]
-Should an early exit from repeat-mode access_memory fail the test rather
-than skip it?
+---
+base-commit: d69357a7d8dcf4c815773d1f8c2f300b5dd19c82
+change-id: 20261208-ocfs2-kmemdup-01a8ad7942aa
 
-In repeat mode, access_memory loops forever and never exits normally, so
-collecting fewer than 40 snapshots only happens on abnormal termination
-(such as an out-of-memory kill or a crash) rather than a missing
-prerequisite.  Exiting with ksft_skip here also masks earlier failures
-in main(): if estimation fails for 10 through 80 MiB and access_memory
-dies at 160 MiB, the whole test is reported as skipped instead of
-failed.
+Best regards,
+-- 
+Felix Huang <akafelixab@gmail.com>
 
-> +
->      proc.terminate()
->      err =3D kdamonds.stop()
->      if err is not None:
 
-[Severity: Low]
-Does the early-exit path swallow a kdamonds.stop() failure by still
-exiting with ksft_skip?
-
-Stopping an already-stopped kdamond succeeds in
-damon_sysfs_turn_damon_off(), so a non-None error from kdamonds.stop()
-indicates a real failure.  Moving the len(wss_collected) < 40 check
-below proc.terminate() and the existing kdamonds.stop() check avoids
-both hiding stop errors and duplicating the cleanup code.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208022729.1356=
-13-1-lienze@kylinos.cn?part=3D1
 
