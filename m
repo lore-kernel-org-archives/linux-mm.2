@@ -1,99 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C2CA606A336
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 17:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9AE53606CFCC
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 17:46:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WBX7tBqP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APtUFop2
 Received: by kanga.kvack.org (Postfix)
-	id 8076F6B00EF; Tue,  8 Dec 2026 12:44:50 -0500 (EST)
+	id B8D4B6B05B5; Tue,  8 Dec 2026 12:46:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 791036B05B5; Tue,  8 Dec 2026 12:44:50 -0500 (EST)
+	id B3E7C6B05B7; Tue,  8 Dec 2026 12:46:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 658C16B05B7; Tue,  8 Dec 2026 12:44:50 -0500 (EST)
+	id A55256B05B8; Tue,  8 Dec 2026 12:46:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 436E26B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:44:50 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id AF0F84012D
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:44:49 +0000 (UTC)
-X-FDA: 85521541098.12.CB4D2F8
-Received: from relay.hostedemail.com (unirelay06 [10.200.18.69])
-	by imf27.hostedemail.com (Postfix) with ESMTP id DB5F64000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:44:47 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	none
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 7C1D86B05B5
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:46:24 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0657FC012F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:46:24 +0000 (UTC)
+X-FDA: 85521545088.21.A6B27FE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 4CF74C0015
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:46:22 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=APtUFop2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796751888;
-	b=kGhVNaByZsXOKEK92DE5dW8VWAEmCabE9VkaZzFrorZu+f8sQL7llcu4yLhoqNs5x+P8q1
-	WYhoHaxqQMviv6dKjxFs3hfQ3GKZ07M4uuXzhon1g+C88O6kT2ya8Z9RLGeIeplFlMtVcE
-	Ej3gj1VqTUcG7ZHaOavxd5S7j+aiA2o=
+	t=1796751982;
+	b=dgVB9h9obZLZ5AmCaJT9TWTzyWnV1Dt0Hb3G7rqEHIAYcS5V6jejYuX5GQEY6H2mY5sJHM
+	ggSYuuQkZ2hoqsRnv0LfrfYutVTq2uXKVNBpqoNM/NTl+Ufd+syJSu1otpuoPajdBi3Mdc
+	thvnMTNZIqSXTybrNAoOI7LzStGRKyw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796751888;
+	s=arc-20220608; t=1796751982;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4pNRSZxbEFpi2Q9UUBQYichENyN8k45OnFrIKY4uZqw=;
-	b=Mfnr3SR2Mz0EoYMjOvf8ds1hqzEqTOUjB2e9K1LojHjP5fJ6hkSbvLI+o/ywPlDXGIDrV8
-	8Uv0Kbp8u8AsXBp9gj1hrJIWOdDLbVQhOxIFCjuMo7Frpn9Xkv9LVjmFtuALBVmOVYn6WB
-	3fTJ7YS7dq9ZIozqMP25bnOcs4sZQdM=
+	bh=xOVh8BebMV8aaIKYluSONLW8wyZix34KoSycGDqisAo=;
+	b=wkBBhXsjUYEqMniFCZbKT6UvtpGeN6fTCL34iwmCnntMBUqkpKJKKXV+xtTQYNIe2Zgg2s
+	jOym/q0kcLqWKU789XBMLU275lhTA8+mby+72uC/+WpcuXKuAf1MqbMcXH4+RVJZh5ytYC
+	6zDe546/X+6Q53F5pPI4fZwA/6xOq2A=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	none
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8464CA7232;
-	Tue,  8 Dec 2026 17:44:44 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 3178B80013;
-	Tue,  8 Dec 2026 17:44:39 +0000 (UTC)
-Date: Tue, 8 Dec 2026 12:44:38 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Nam Cao <namcao@linutronix.de>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
- <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
- <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
- linux-perf-users@vger.kernel.org, David Hildenbrand <david@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- linux-mm@kvack.org, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
- <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>, Justinien Bouron
- <jbouron@amazon.com>
-Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
-Message-ID: <20261208124438.1827522c@gandalf.local.home>
-In-Reply-To: <87o6avj02k.fsf@yellow.woof>
-References: <cover.1796634200.git.namcao@linutronix.de>
-	<456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-	<20261207110400.1032794d@gandalf.local.home>
-	<87o6avj02k.fsf@yellow.woof>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=APtUFop2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8BE14441B4;
+	Tue,  8 Dec 2026 17:46:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8F81F00A06;
+	Tue,  8 Dec 2026 17:46:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796751981;
+	bh=xOVh8BebMV8aaIKYluSONLW8wyZix34KoSycGDqisAo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=APtUFop2QBZBiuURYnYGwS5WU9Kzlm3fiR/AePRUNfrSMTHF5DXR1+9UJiJ9235V5
+	 ShjoUOVmmW/8T4ZWEVUB0UdRRhCo2eexed7TyY8jtCferGW7Nej/Rvw8Q8NAxye/g5
+	 Fi1rAzQo3qaT2C3ppvRGXxyzJgfkEOvjlQFizQURJaYov9pFZVj7RlWx6M0C7SdKRg
+	 K900B3Z+rnqX0Fxsn5L/3EN51yrQozBkKvyic0XYnwXiBNBKb4jcuVALSP+/lX3nPw
+	 rZd1eX22uvcSPMWhqaepmkHMO5KZT8786XnxriSpPJ4K5ck4PGDOyohptzOfuXgpNX
+	 RFUWr/E9aaByQ==
+Date: Tue, 8 Dec 2026 19:46:14 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, Peter Xu <peterx@redhat.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2 4/4] selftests/mm: free the test context when
+ uffd_test_ctx_init() fails
+Message-ID: <w70kCZ1GO7HQGFn@kernel.org>
+References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
+ <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+ <20261205090949.5bae6070d8a30e7da4617535@linux-foundation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18wCgzq9uHLiRefszk/4wisSD97jpVsHAE=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=4pNRSZxbEFpi2Q9UUBQYichENyN8k45OnFrIKY4uZqw=; b=WBX7tBqPfJX6KsmgzPMNspa2Wzxj/Uqz0tL0XzzH4qwTdLReIJ8sPcn2ktQj8nHOFZ28uTFmgeOwTZ9OGQb8By61s6u3udXd3llKnKT8rymUNMHmpLqCKphtm1qSPcXAcMxAY1gs1A+8vIOZeGj4WNB29JuCyRzFFuiF4PCPftc=
-X-HE-Meta: U2FsdGVkX19ujZnn9jfsdsipfeaegdoM42imtNcMs8CD6Dvy7rE2IR033EkxHybgmgiEdWfYnTfMOmTJdMnxCQ/+DDEKePc/F8sUCIsPwxu5w7r3iCJE5m21QWM4MftrPMxETozjbakIYDipov7os8LXx8/pM+wcLDVgeJv6umWlu88Phgf3GcLlRn0ai/+Oh9RitxBVa8qnauslq3UxrztkiqnKaHFHgZ+TM4bZzyFwhk73NVB01zIwjYJLQwQAXLIhA7GuqL3PjgatpJ0DI3y7f35fswSLrJy4ivMFVypW4bMzdhKWSMt7Zjiu/Npif5fLOfExdwsbnIwJ3WvBVTIwi5nGt41k9P/qJSfqBLaV+oMN20wx/SpVstzoBJBbjnMeDl1UQvBg1+zXvFqG7w==
-X-Rspamd-Queue-Id: DB5F64000F
-X-Stat-Signature: jwzmx1s5k7ib1msrrwynxtbpxmha331n
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205090949.5bae6070d8a30e7da4617535@linux-foundation.org>
+X-TUID: e1YFVg2xW1OM
+X-Rspamd-Queue-Id: 4CF74C0015
+X-Stat-Signature: 9haozmmpdb7kgjnkjnpg37mz69y8jbea
 X-Rspam-User:
-X-HE-Tag-Orig: 1796751879-830636
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1796751887-798220
-X-HE-Meta: U2FsdGVkX19ctgIbXMMRbTmR6DpNAN6GNyUfSJy9aLKgpIKXQJ6Y+QT4Wz9ouonteJJ+UpWOXsglppqgP0FIwjE2HxtbCX5Pk4I1UpqDmjB9FKifZGmzMvdlN/WYwXhhayPouEK1UkjbDzOcqL8h6rOTTfFvjI/gOdjHQI2n7Ti4oz4LBZAaknCbVzIJIPHYgRDOoSR9hvzzJBOh4VjPAYOjIePWwrFTMQRbioN6u3oUptmmTf8tWytd2hFp7kLrJjq1deEk6K/kQ7ZouRVAVndctv9Y8kfmO2Uup0k71TSIrdEHA9OfmeF4tzHcRjsnzhai5lMSkq6JIlGXwdW/VPDKwlj46JNU60NeGwjwhdi3c3Zz/spCGR4EYKVtVBJLuMm5b+nctJDVAYfnWtincixWWwbhd6LbU+9gj65bj66BL77uUyv5PNud1MiKcqV2Dfm60/nbE9drhIMwsn6U/9G0/AgXtk99zwAlz4CCxmyZurHoEWkEBVomtUvEVDZXhakHtByPdTSj4XcyEZfHX/VUb56DYRFJ41RtI2jebfmV7xZHr5y7Ke4VfIqBqweemoPNr6qunKC//7zR2IdA+60FbSYUMTtz5ocKHx1Wn9wmVIoYxUBMVt/5aJ4AqbzKdE8yRgZQEfI9ErJtazE9qOyFwQRA/+RA7reRLo4LhzPtwCXNLy0IC9MHTQhUF38y6ydvizov/YLZ/sWRyBWZC5s974BPbD8f8FIsnzGkxqYldPEK5SKDa5BxvVkKWW/X0auzyiohU51afJLjY9USOXO0SQPsbwxDTGaXCKL4XsjbFRs1AWb4qjAKvVThHzmiE4FIfmVgIjLv3JvXkknGxKS5uVGubDmwjk7IU5bG1hZSiLnYwPGOYPP3moaVuUmdctrSEVXUv3Kk3sPrhL/T5+kLmHdx4oz8y4QHxWSA3gwkhPd2Y1fOrQCDkTzAW4Ke5S0HwaiPrmRS07Lt7Ma
- HynizKtP
- dOlL+UD5cLcPeFWPf18CAArw6syAnUnXvAyMX9dJu8evliYYMVMgoIG3c8ZnFxA495EUH1oi2gNbUXAkJiB6ObXWHv7hr6gXKPcUr7TjBwqDKXci32IK+n3uZIeSXvoIiGXVChtZGCfyRfGa/7+mE8cH3iyJy1uwzMSPF
+X-HE-Tag: 1796751982-782433
+X-HE-Meta: U2FsdGVkX18q6DLSNrfnfYscwG0EXw8w3wtFbmTDD206GXgxbUrTA/aYksyTqfAC7HYqfAi39/wG3kdpB1loPEAoOhjuvw/vF0+NRAJ61KCmXRWnvFpd0q8f0P5zVtM3Kcnu0TCR7cuA1/x0ZEdUvcCyty/g20lIZ5YVQGrXYh2gbP8B7DzHHhCX/YtOzeLqToj6mog+gMwwjnHignKekltok270S22RKIhaA5uedSi4aWJO5Wu4YBP5iz64HTtlw3ttqdqtRejKhOFDkp7qravymPUlPqj57Q+YZr1t5YY1tWvChn61qP/Uywshxf0P0WUCmFEELDDek/5UGKtj1NcJZHupQ5YjmyvixLNwvJEb5waQnyVwdhukgYs9JkOVxSTy2zRIVtRm9nla2mZVmgeUbHEpm9XX9nJWi2K2KKN2Xu/uBPWJG1WabECiYKlrQDQ+9kVcyRH6q2cGa/YFVZWlMdhJpL7ES3X/Wyv3NSS7ZOQReLWKXatAhiJXYNd/roaA0r8sOtqfB6gYDpqjKAdJm+lDIKTh5/X+lSJlEsBC87HVFX9ljrKGg1D1Oh+ETC5SXOazIj4G+OlgFN2YU2NGrfdD4LGhlmYpmPEbnUmZ1cGy4M3c/DmyaBATZFXy+eXo+oIAhQhBHNFxAKmkE+edBwZO5AjC+MDm1r6Wx7ghkqq+tOcU94d9sOZnrJBjudovjW3FnxLna/dfHurr7a64MpPzYw7LoIVz1cSjS+3JlHrOMWKf6KHihOudVEPBI0ZJxvb7iGa7j/OA9Rxom1EdkJPvqmK909jM8ifKCgxBLbXuYOrZ6WoudK7vILz2bz35UqxsV4b4ykwIp6SX0c6MwEqnnqHQHi80pCOOuJ0OxYftI3bs2t6neoMvxa8/jnaKzIegCJwOyk0Dy5FZQx+a4V2xMEFB9RjHZ8PmbVKaUXLRveMdyfdiYSwBj4v0W1CJqwtyaeHUvKGtTeg
+ CJv9Exc0
+ 2Etdy+slCxJwkVdyEs1i0AtcycNpJfyiQdqEEeAX+nOtv5L2UoetG1Y+yZCxxu14du9ufQaSH0OeyxaIEwS+YiDeJytzx/k/cr+B1chwhDITvtNr+Kiv7oRNKKq9V5JUHNjYmAwtZiwB8lMQN2v+Mwrv0JCi3a7UMTps9ge9VfDgJocrAzSpDHdxh+fHNzO5FQsk1xA86+kp58y+4K6qs0iSdgIgM35E9FFszpJtZ/U5VEg35cdtFRKMU1mgB4hudn1238PyvtiCiI5CrqMweKjuOPLUlq1Iwyi8rkNeRkWMP3q/pZG0as56n30xbnDTowGjW4uaB+8iURRAkxAUt23s72XuqjTkQyy3kwsWV+3qGEwwxt3wd3pFtGxcmlgaaYDG1N2a+KVV7qM/nESJ3RnEa9EfbXOaMcKe3mn50tM65NKxkcLXlqiu6bX0WLmtWn9ivCDFxtrMFeGyz4JvaV/eoTKmNHbI6ygat7dtWQay1pbLNF8VxwNY1ZWeMXojQ6Cb59kwmwt48VJWbDgz0GGSz2BK+bIHCxzzo1vkm++h6TC8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,25 +99,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 15:53:23 +0100
-Nam Cao <namcao@linutronix.de> wrote:
-
-> Steven Rostedt <rostedt@goodmis.org> writes:
-> > BTW, there's been sever requests to me about timing the costs of page
-> > faults. I currently do it with hacks with kprobes and function tracing but
-> > it would be really useful if we could have a page fault entry and exit
-> > tracepoint for timing purposes.  
+On Sat, Dec 05, 2026 at 09:09:49AM -0800, Andrew Morton wrote:
+> On Thu, 03 Dec 2026 19:15:24 +0200 "Mike Rapoport (Microsoft)" <rppt@kernel.org> wrote:
 > 
-> I think the best places for those tracepoints would be
-> kernel/entry/common.c so that we can avoid the work for every single
-> archs. We can create irqentry_exception_[enter|exit]() which would be
-> wrappers around irqentry_[enter|exit]() with the tracepoints.
+> > uffd_test_ctx_init() returns on errors without unmapping the test areas
+> > it has already allocated, and userfaultfd_open() leaves the userfaultfd
+> > open when UFFDIO_API fails.
 > 
-> That would be more involved, I don't think I want to include that in
-> this series.
+> testbot hit a leak after fault-injecting an mmap failure.  How does
+> this -fix look?
+
+> --- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix
+> +++ a/tools/testing/selftests/mm/uffd-common.c
+> @@ -90,21 +90,29 @@ static int hugetlb_allocate_area(uffd_gl
+>         void *area_alias = NULL;
+>         char **alloc_area_alias;
+>         int mem_fd = uffd_mem_fd_create(size * 2, true);
+> +       int ret;
 > 
+>         *alloc_area = mmap(NULL, size, PROT_READ | PROT_WRITE,
+>                            (gopts->map_shared ? MAP_SHARED : MAP_PRIVATE) |
+>                            (is_src ? 0 : MAP_NORESERVE),
+>                            mem_fd, offset);
+>         if (*alloc_area == MAP_FAILED) {
+> +               ret = -errno;
+>                 *alloc_area = NULL;
+> -               return -errno;
+> +               close(mem_fd);
+> +               return ret;
+>         }
+> 
+>         if (gopts->map_shared) {
+>                 area_alias = mmap(NULL, size, PROT_READ | PROT_WRITE,
+>                                   MAP_SHARED, mem_fd, offset);
+> -               if (area_alias == MAP_FAILED)
+> -                       return -errno;
+> +               if (area_alias == MAP_FAILED) {
+> +                       ret = -errno;
+> +                       munmap(*alloc_area, size);
+> +                       *alloc_area = NULL;
+> +                       close(mem_fd);
+> +                       return ret;
+> +               }
+>         }
 
-No, but it would be a great second series ;-)
+I'd prefer goto err_<cleanup> rather than cleaning up inside if (err):
 
--- Steve
+diff --git a/tools/testing/selftests/mm/uffd-common.c b/tools/testing/selftests/mm/uffd-common.c
+index 82af2b2964b23..6b4db5a1c588e 100644
+--- a/tools/testing/selftests/mm/uffd-common.c
++++ b/tools/testing/selftests/mm/uffd-common.c
+@@ -90,21 +90,24 @@ static int hugetlb_allocate_area(uffd_global_test_opts_t *gopts, void **alloc_ar
+ 	void *area_alias = NULL;
+ 	char **alloc_area_alias;
+ 	int mem_fd = uffd_mem_fd_create(size * 2, true);
++	int ret;
+ 
+ 	*alloc_area = mmap(NULL, size, PROT_READ | PROT_WRITE,
+ 			   (gopts->map_shared ? MAP_SHARED : MAP_PRIVATE) |
+ 			   (is_src ? 0 : MAP_NORESERVE),
+ 			   mem_fd, offset);
+ 	if (*alloc_area == MAP_FAILED) {
+-		*alloc_area = NULL;
+-		return -errno;
++		ret = -errno;
++		goto err_close;
+ 	}
+ 
+ 	if (gopts->map_shared) {
+ 		area_alias = mmap(NULL, size, PROT_READ | PROT_WRITE,
+ 				  MAP_SHARED, mem_fd, offset);
+-		if (area_alias == MAP_FAILED)
+-			return -errno;
++		if (area_alias == MAP_FAILED) {
++			ret = -errno;
++			goto err_unmap;
++		}
+ 	}
+ 
+ 	if (is_src) {
+@@ -117,6 +120,13 @@ static int hugetlb_allocate_area(uffd_global_test_opts_t *gopts, void **alloc_ar
+ 
+ 	close(mem_fd);
+ 	return 0;
++
++err_unmap:
++	munmap(*alloc_area, size);
++err_close:
++	*alloc_area = NULL;
++	close(mem_fd);
++	return ret;
+ }
+ 
+ static void hugetlb_alias_mapping(uffd_global_test_opts_t *gopts, __u64 *start,
+@@ -341,7 +351,7 @@ int uffd_test_ctx_init(uffd_global_test_opts_t *gopts, uint64_t features, const
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "memory allocation failed";
+-		return ret;
++		goto err_unmap_src;
+ 	}
+ 
+ 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
+
+-- 
+Sincerely yours,
+Mike.
 
