@@ -1,93 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 983AE606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 01:56:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HevE59q8
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C6B2606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:10:32 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id A05306B05B0; Mon,  7 Dec 2026 20:56:19 -0500 (EST)
+	id 912526B00EF; Mon,  7 Dec 2026 21:10:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B64B6B05B1; Mon,  7 Dec 2026 20:56:19 -0500 (EST)
+	id 8C2636B05B0; Mon,  7 Dec 2026 21:10:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8CCBB6B05B2; Mon,  7 Dec 2026 20:56:19 -0500 (EST)
+	id 7B1576B05B1; Mon,  7 Dec 2026 21:10:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 647E36B05B0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:56:19 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E1666120B3D
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:56:18 +0000 (UTC)
-X-FDA: 85519150836.30.4195912
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	by imf10.hostedemail.com (Postfix) with ESMTP id C1613C000C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:56:14 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=HevE59q8;
-	spf=pass (imf10.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 5CDE66B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:10:31 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 75DDDA0AB8
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:10:30 +0000 (UTC)
+X-FDA: 85519186620.22.6912D93
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 4B76E14000A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:10:26 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=none;
+	spf=pass (imf09.hostedemail.com: domain of qiuzhiteng@hygon.cn designates 101.204.27.37 as permitted sender) smtp.mailfrom=qiuzhiteng@hygon.cn;
+	dmarc=pass (policy=none) header.from=hygon.cn
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796694977;
-	b=Xli00m7mZzuIm9AhAmKi6CTEcLSWO86CgA6CTJD4tOM1ubEPOyv6kalsWkewakt4bAkJ3L
-	zoiebV755IsosUEwhphcNlj0c2r8IFCS1uFi3ujKZSQ+/it2INhzynyvHwvZPGAQfnKp2Z
-	TzQ6Ma9Dh5x+uIbjpKIHFVgw9JO3F7k=
+	t=1796695828;
+	b=eLkeFitl5qrf03YgsguYBdrtfj1XUKWx60bdvw3W4je4SsBU47/rFf2UZogEOYshpZHeoJ
+	4wJMD/A2DS2WpqyZJ589Uq4pByCjTKM6BCBm2pVRsuDVaC9U+nZGd2LKvLkZ4T5fWm9yJT
+	U8IsZpUC0uOShVg6hebWVEWWpHQU+3s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796694977;
+	s=arc-20220608; t=1796695828;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gbsodTQ8YGqDbzbDPZ447UnSNCtuUzVE30S6VPJFiI4=;
-	b=FldIgA/7bhLeLrSwSOfNPIPo4jdfXl65PpvLtE1YnwcwyeGoVcIuGXs0xoVJum5XGqH8y7
-	8jzdQtkMI03XPgK3IgayXEvzSN3er9JckGHEe3UKn5PcjSBdydEroppiwYKl1EDAQV3dNr
-	AllT2PaBc38hK41IHojl1h1lQMI5lT8=
+	 in-reply-to:in-reply-to:references:references;
+	bh=Fw2cEvWdAmsW9of+W5XHAN8cmbHxJlpnVnztMge9OuE=;
+	b=Mj2sLGoS/sCuCzlr4v3ky0YDY+yIYHI1gliG3EQ7a4kfcCQ9+5GRAIaCbH6Tcx6Y66eKUb
+	fdvDwCPQ15P8ZHXioU43Zpysa9jQsRtK7B4rwnRj8vhFnc1Vhixqq3zNZ14KsflRcyZFG/
+	AawNDL09TNFxuzhLT9mgSOYmh8LAzVs=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=HevE59q8;
-	spf=pass (imf10.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796694971; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=gbsodTQ8YGqDbzbDPZ447UnSNCtuUzVE30S6VPJFiI4=;
-	b=HevE59q8SYgsfeGGlbBT7TivHPSAg5FRQdNuDEmGEBO1wexdVUAwqGQpwjtXXiUn43ZbsIBwC8ht4Zl5xSWFR15c3sH0cn2qt9pRuFJ7d1WCt2+bRh5kTpd0rJLsozeQkeLsYJZfZOSVa+4LjK836eH1RlnRqaPoB77frzvySsE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XGeG8M5_1796694969;
-Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGeG8M5_1796694969 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 09:56:09 +0800
-Message-ID: <d0414210-26e6-4643-aa19-91a7e909a4d5@linux.alibaba.com>
-Date: Tue, 8 Dec 2026 09:56:08 +0800
+	imf09.hostedemail.com;
+	dkim=none;
+	spf=pass (imf09.hostedemail.com: domain of qiuzhiteng@hygon.cn designates 101.204.27.37 as permitted sender) smtp.mailfrom=qiuzhiteng@hygon.cn;
+	dmarc=pass (policy=none) header.from=hygon.cn
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jk2Vd3jKKzv9WT;
+	Tue,  8 Dec 2026 10:10:17 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jk2Vc5S2Szv9WT;
+	Tue,  8 Dec 2026 10:10:16 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 79884300D1E7;
+	Tue,  8 Dec 2026 10:08:42 +0800 (CST)
+Received: from [127.0.1.1] (172.25.64.90) by cncheex04.Hygon.cn
+ (172.23.18.114) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Tue, 8 Dec
+ 2026 10:10:17 +0800
+From: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+CC: Andrew Morton <akpm@linux-foundation.org>, Ying Huang
+	<ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost
+	<matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul
+ Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, Alistair Popple
+	<apopple@nvidia.com>, Xin Hao <xhao@linux.alibaba.com>, Dave Hansen
+	<dave.hansen@linux.intel.com>, Yuan Zhong <zhongyuan@hygon.cn>, Shifei Ge
+	<geshifei@hygon.cn>, Jianyong Wu <wujianyong@hygon.cn>, Shijie Huang
+	<huangsj@hygon.cn>, Yibin Liu <liuyibin@hygon.cn>, Fengyu Wang
+	<wangfengyu@hygon.cn>, <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v7] mm/migrate: don't batch the TLB flush when there is
+ nothing to batch
+In-Reply-To: <67d6514f-13c0-4dab-82b2-58fb2c04d71e@kernel.org>
+References: <20261205103115.2552729-1-qiuzhiteng@hygon.cn>
+    <67d6514f-13c0-4dab-82b2-58fb2c04d71e@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/shmem: don't allocate the replacement folio with
- the folio locked
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
- "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins
- <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org
-References: <20261205165318.114891-1-azpijr@gmail.com>
- <af628b36-422e-4c06-b5af-cc96fb827556@kernel.org>
- <f6ff9bfd-2653-424e-909a-183dc7fa1464@gmail.com>
- <6bfd39b1-83cb-4806-8933-59e619af4f35@linux.alibaba.com>
- <ba1e2772-661c-474d-8db4-f7047b0316ae@gmail.com>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <ba1e2772-661c-474d-8db4-f7047b0316ae@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: C1613C000C
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Date: Tue, 8 Dec 2026 10:10:10 +0800
+Message-ID: <179669581073.2828982.9745832182930029527@hygon.cn>
+X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
+ (172.23.18.114)
 X-Rspam-User:
-X-Stat-Signature: tsiz96pwi3xkwdzw1qwr99z1frs6mw8x
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796694974-344462
-X-HE-Meta: U2FsdGVkX19ECE/dddO/1TGxbWlfzDVD29Nsi2/j4jSMkBcmD0KJA92v04LDNEaTIe2ZG0KnBhSCkB2FzaB+csIYwQcLcqm6Y2FdWxKTvEyK28bk6idvsE9sWBZJjn+XGMArAZUHDKbIVDOtAY+MKxRmZcTLokVSNQmbcofGo2cOAV5ddKp60xEvCwvA7b4a7hbyZ6uWBsKapw90zpqTlc5BNhlVjRVhFb9jHoSPajU7yoDHKwmHmn4UjN5cRYm3tolKJthfe+fFoPCx1YB53GwmMhdMYXzWsjyx+IaJHkHErxbtY7VoZg9G0SG+TFPf4lQb60g3jcrIKg+X6JsBUYatm4+A9AQt5GtI5E7mtZ1rQEgsud2NPWi9CcxUBjAQMaEOUdDVDAd8oOL5e8gUnzgQA+NECydYD0O/39MqT0OUmW/y3iy0c7qHlrRdUCUlB8uy+A0GxOo4035Utjw0LNji2hA/Bu6SN51zjICyv5eTsqZ4qjmpvJSIIf7IsVm9FJ9CztYU+2Q6S6WIc9Ni6luHMBBk0Yue/J8CFKGlBEf2gvH9WMT/HIa/6lcO5yrKz66eTSL1FesNA4WrlCr82fCjegNbtLkhE8DM84lxymt6FRlnhrFCI2ZoDnBaa8dcLv09oP1WvCFH+J+X8290qyB2DbKG2uc9BHFW46KJlV01ItFhrk3osd+tsUVSXsuZaThqhenT3EtN92C2c65M/3LcvaqnN/CNkWsrj8/5swnKCVBZmZqKl4b+AvOAb6Kvp9ec4w5im6Rr4hIpqXQH6JupxTDUJXdWDcR9awxFoG+UxI7MQg3kT+igEG5WXkFGmtggYUAfXka08gjYGThf2g/15fvnE/fw8H0Ag/p9tFNwi5bd028QNtBBIFBzHd0Ad+ACvzgGHe9BgapryLrIFCgr3iLyxczDULFHpfa+MB3y4YgxFqRW111RZMtUtVtANRW7y9E3KTkvYLpsfvg
- 2g5/X5nJ
- z9v0CRpvpj37ckEJxrfPnirgNAd5PefC7gihstKSBxRsqYEkqrhDmemcl2mijgt+57e44sBH6WnWezdOp329K2qU6pbUAjhiGjU5TDtCkhpxT1RXdm3gskR9hXvyDw6y1FrTFB/LnwRcMYsi7gopXQHipgoLcmpOCZPi794jMNiufi6umi9FohhO6ejF3R/iFw49sYWEbvyfsfnAPUJT9GBHgLkgG015RyNO5jbYWp79C2b7GSFMC2tdZ0r7Mv4WXiJSJNZRWeJOX9ilqwcoYNAJdhcX0kyOsFQKjtHWejp91KZOpeDt4FMru9WiklmTCtYsg8XIWoW2+g0xrHA9gzIQIEi8nQ0hVmi1HB73Zy+vPz5K+a7yJxFJcIKtBCGdDIDPstTQvRePOOSsAHJGLhpAVhBres2EeQvNhyRIkmrXY0tUZ/U/p0d/deI2qDqBjX7PuhtIkLnOcfA3oi4QTAkIXVOLjvP6Po2XwPTXA1wv+eojY2ZTeVwtZROnSKNovSZn+PQ3prxqz4sOQP7J/nlvQgg==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 4B76E14000A
+X-Stat-Signature: xgn9ppn61mz6ig9tuficiytw5yy53b16
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796695826-169034
+X-HE-Meta: U2FsdGVkX1+fSUrQEM9lEf6OuWKcmM+C5A3OsHFCvSGsno0+nAcMVjk/F8ADw15SvAbjhDVUdW1xCuO+FIWit5ZfjJGgW2gL39O0K0UmIednVzgdIq47l1vOgzbQyiZCKgyynfDXwjFvF7Sn7qSQnscqPxIWfh/CHUQDMBRMiVvl6DV0X7ePDLBPxw1u4n6vmaczWQgLJ/uSEXhHj3MW0uZrLQw6xBlDz4B4wAV5T0xSnv0NO4sLvnuF1POFi7UOgs0YP/JKZeVv4eXVPYaEn5t78zCcg/Ig6NZXHNlvbP1CP90Gv1OeUeBECRnBjjkla4vHUvylbsrO7bSOm862zO/EscHCx1LmIcoyxO5EWM6k9M5NpHJY8ht6REN8sc1GLWy7Jaevma+7QnnMj6FFWMWPCA2iVnBXiVDCch9X5KTSQEbbL4iUEb6l51tW7CkC+8sAy9dAHw0fidDAjiCVsz94dZZz71ams79YHgV8agM0Z5bVhUYA1aPlxF98vdI8ZfPObMnY65A1kCeyC9e9NXK71XVuF0dDoTThD0C5jCB/+lqCUq3HbJdgDPh8SgZXUcWRXoMMeOorTry8D9tJhRZVjxqLQ6LcD21KxNxOwRxsVGx6x3ShCs7378iIOpPAjFHxFqAw4Gn+coFZnxUPYNdrlYh86jfGCulSwuj2Rvaz1gBFYwbJ8rDEfYws4j/l+41kysebjGIHGDWTFo+to4PaFwhxbuTleMYpi3S99sQPiwcCMWWLO48zUkqkUl5vVQhA1qkYdmtTN/u+AWcbGe//dy5TrdBrmW2z6/zMKJ66D5auTE1+EHcw0/f94ney5msbZihFevQZ+/dSIx1ulNETRhkJQkHctHe4jtX7Ao3NopJRfi8Yd5K2+Q0ydkjhOQGo1e2OyeVuQ/LjliztOytqrXULtVEqPCkWS5TzCuRylL3uoJzBVxQD5/CkvtuYKAspHc1QJi2KFpCSb1T
+ CExqun55
+ zxbMsoYZjFBAi13NJVnqnklWuBvGYNfNh2obdwvNVl/JEeud1gMxa2pvOyKONmBzSbuXLVxxj5HDZlzdEirZQgdkVijk8K5sCP0OJYuPkmydrzCTjSszmDcXQUhohvIgK1DkM7FoEFIk3Zlm+2pfispn1hvh1P/hOiehaztzsCMDrVwYCxmclRM/WSR+MoSMuXMKIK4HXYBQ/QnA65Vc/NI8ULguiT7b8ucG15VPV7OuP2PLp/2OV9Tk12Dioeyg+QiVReln/kfMvxTgKYXauMaGcoiZmu7wJ9ih71+UXHAWk1/xxQd4KdxDJw3dV0W3arxgdQrIxE+thxfl9opHaAV2V6Gd5ALsRej4anXu7omnW66E=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,76 +100,12 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+> We'll soon have try_to_unmap_flush_pending():
 
+Thanks, David. Once the helper is in the tree I rebase onto, I'll use
+it in folio_migrate_ttu_flags() and drop the local #ifdef.
 
-On 12/7/26 5:57 PM, Jose A. Perez de Azpillaga wrote:
-> On 12/7/26 4:18 AM, Baolin Wang wrote:
->>
->>
->> On 12/6/26 5:07 PM, Jose A. Perez de Azpillaga wrote:
->>> On 12/5/26 6:42 PM, David Hildenbrand (Arm) wrote:
->>>> On 12/5/26 17:53, Jose A. Perez de Azpillaga wrote:
->>>>> shmem_swapin_folio() allocates the replacement for a swapcache folio in
->>>>> the wrong zone while holding the folio lock, usually with __GFP_FS.
->>>>>
->>>>> The zone check doesn't need the lock, so allocate the replacement
->>>>> before
->>>>> locking the folio. The folio can't be split in the meantime, since we
->>>>> hold a reference to it.
->>>>>
->>>>> If the allocation fails, shmem_swapin_folio() still returns -ENOMEM
->>>>> after the swap entry checks.
->>>>>
->>>>> Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
->>>>> Link: https://lore.kernel.org/
->>>>> c45c8b8c-0ccc-4e0e-898f-039f84fe1e56@kernel.org
->>>>> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
->>>>
->>>> Thanks, this looks pretty good :)
->>>>
->>>
->>> Thanks! :)
->>>
->>>>
->>>>> +
->>>>> +static void shmem_replace_folio(struct folio **foliop, struct folio
->>>>> *new)
->>>>> +{
->>>>> +    struct swap_cluster_info *ci;
->>>>> +    struct folio *old = *foliop;
->>>>> +    swp_entry_t entry = old->swap;
->>>>> +    int nr_pages = folio_nr_pages(old);
->>>>
->>>> I assume this could be const.
->>>>
->>>
->>> sure, will do.
->>>
->>> [snip]
->>>
->>>>> +    replace = shmem_should_replace_folio(folio, gfp);
->>>>
->>>> Could we calculate this above and make it const?
->>>>
->>>
->>> the folio is only known after the lookup, so maybe just declare it const
->>> right there?
->>>
->>>> I'll wait for Baolin's review before applying :)
->>>
->>> okay, I'll send v4 after his review then.
->>
->> As Sashiko suggested, we should add the Fixes tag:
->>
->> Fixes: bde05d1ccd51 ("shmem: replace page if mapping excludes its zone")
->>
-> 
-> IMO, I would left it out since I couldn't find a deadlock chain.
-> 
-> if you know of a case I missed, I'll add it and describe in the
-> changelog. otherwise, maybe David can add it when applying, if you still
-> want it?
+Thanks,
+Zhiteng
 
-I haven't hit this potential case either. Anyway, no strong opinion, up 
-to you.
 
