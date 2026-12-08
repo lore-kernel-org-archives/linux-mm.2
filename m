@@ -1,93 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B826606A33F
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:35:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 553E2606A687
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeEeIZmF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzDr++jh
 Received: by kanga.kvack.org (Postfix)
-	id 8D5D66B00EF; Tue,  8 Dec 2026 16:35:27 -0500 (EST)
+	id 0CA4D6B00EF; Tue,  8 Dec 2026 16:39:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8869F6B05B4; Tue,  8 Dec 2026 16:35:27 -0500 (EST)
+	id 053836B05B0; Tue,  8 Dec 2026 16:39:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 79C6B6B05C1; Tue,  8 Dec 2026 16:35:27 -0500 (EST)
+	id E5EE36B05B2; Tue,  8 Dec 2026 16:39:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5341C6B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:35:27 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id D5C381C2BD0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:35:26 +0000 (UTC)
-X-FDA: 85522122252.18.3F83D7E
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 593786B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:39:42 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id D25E78024B
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:39:41 +0000 (UTC)
+X-FDA: 85522132962.26.3E28680
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 27563160006
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:35:25 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IeEeIZmF;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf30.hostedemail.com (Postfix) with ESMTP id 1FE018000C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:39:39 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VzDr++jh;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796765725;
-	b=3lQJY746uooXo2oPPl6Dv63t3W6ZVw/DW/VNbNKBVEuKwYq4xog3jG0MqKuftkqRbIr0Fp
-	lIOdBF/zdZ/sylaialhz+En/DvWUBaw80Tt0E5EQEEnkZup8MwG7e5PJDUge7DFqJwXHUh
-	OB1KIjN2sZMxwuLdNjScR0D7YxNSuus=
+	t=1796765980;
+	b=6n40Hm/gmEe67H0x2c1uJ5PytJnlv/oTFrQEcA+5AEWzInmJGvpPkkol85scGxaHHR+tyR
+	7lgJ+AgJB0bSjS7LcYbvzYRqcEXou96plHyzfDLn04UuLYPg7aurSQmehdAsV6r5hDTYPs
+	cP5XVo//0fAyZ/swk1Lj0c+PKF+wTqk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796765725;
+	s=arc-20220608; t=1796765980;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Sedl1oTzla/yFOPo0CUyfkLfJPhOa/aKeKJKqC/pcrc=;
-	b=fcSf5KnJzar/db4er5X0I6zQfplkxX0JjiDVQZabIei00AnQVsJyV0U+USGLkHS+Hry4N4
-	W6bVuSX64KXLPb7Ya1nVrFqtOzV67S15WZpFhc6ggNV5tB/kWXD65XFlFRwJqBIMdQkUqN
-	GWaiRE5J0IaNfhO4FGYYwVVYsiTS54I=
+	bh=q/HHYxlD5b3+h4zcHEHEVfA9VWqqWR03U6UbpTCr0dE=;
+	b=BsFJQa5KYyZgg8mIsFh5Pqt62kAv+m17MaEs98kstYrzvyHAmK2oJWdOMeaAmy2gM+9ppo
+	ThH6nNKjpRyYgpPTAma76Jgp1RLAUojFzdKOhgqxfACLNORR4T2vazPq7iOb6cIsVpc2Qx
+	38DJzQsDiIRHJOFWV1v1HZvwOCgLf9s=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IeEeIZmF;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VzDr++jh;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 61C41448BC;
-	Tue,  8 Dec 2026 21:35:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED80B1F0092B;
-	Tue,  8 Dec 2026 21:35:23 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5C4084161A;
+	Tue,  8 Dec 2026 21:39:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 545BB1F0092B;
+	Tue,  8 Dec 2026 21:39:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765724;
-	bh=Sedl1oTzla/yFOPo0CUyfkLfJPhOa/aKeKJKqC/pcrc=;
+	s=k20260515; t=1796765979;
+	bh=q/HHYxlD5b3+h4zcHEHEVfA9VWqqWR03U6UbpTCr0dE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IeEeIZmFYSOLj/k+EkIw3u3zpFHEoiAKkGdHTIMzvBQ5FiCcDxPfzuQfwIYI31f+l
-	 YSWRsdOHyyCqb5OjaMgpfe5I3lSNf6U5pDeviIud0HlSyx1DSHcI7VsbEfcOaf8yVe
-	 cvNsePpR5pRFAOOy+jynYTzJrQsw576aBXl/DcKPV0nIKbQHJS1Vqy+6qNIltTe56J
-	 8sZqfcGcGVRcGfT7/RkWMqEE0uswt/esO4HNhNYgBTYh1qhD6cz1iP1HR7Bns23hrH
-	 6Cj8Twddvp4E/8iUkT05i+KKBbCyTKDZGdLX7lR5TXXVaN3pLgSxUzOwW0Re4jTKm0
-	 GvRxciqn86sNg==
-Message-ID: <sashiko-outbox-257521@kernel.org>
+	b=VzDr++jhDT9Xel62OFQLzZNiR84jgooYFqZRCK4xXj2b9+Sz5elU1yw1TA4I8LRuv
+	 QGUzJyI39kHkNnAN9BHYqMspTta5sQEKFjPvJarFXvTOWtxZKEBM9pQDts1DZs0IXB
+	 BxQtAszKkIVUbNNoKY4y/CwIH+lduks2zLiQCbEkyGfBGpmjQZAYeaOJMefkbwYT5y
+	 xPzI5gxJFgAN3p9IlhsUDn398avLfpOHoF12AStrvtmBzzC/rJ3Y/O53ZqZTxSD8dy
+	 cwrLP2i7QWRMb3kVfotYmVciORAGrZvQIZ2JU+aGQzfl9gKH3JSVk20CspC070N5Lk
+	 5Subl2b94vPOA==
+Message-ID: <sashiko-outbox-257535@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] printk: Convert /dev/kmsg read to read_iter
+Subject: Re: [PATCH v3 09/10] userfaultfd: avoid transient none PMDs during
+ UFFDIO_MOVE
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Axboe" <axboe@kernel.dk>, "Petr Mladek" <pmladek@suse.com>, "John
- Ogness" <john.ogness@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Sergey
- Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261207-nowait-printk-v1-1-c1a082a7bd98@kernel.dk>
-References: <20261207-nowait-printk-v1-1-c1a082a7bd98@kernel.dk>
+To: "Zi Yan" <ziy@nvidia.com>, "David Hildenbrand" <david@kernel.org>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico
+ Pache" <nico.pache@linux.dev>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
+ Jain" <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Rik van Riel" <riel@surriel.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>, "Kyle
+ Zeng" <kylebot@openai.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, "Andrea Arcangeli" <aarcange@redhat.com>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Peter Xu" <peterx@redhat.com>
+In-Reply-To: <20261207-anon_vma_uaf_fix-v3-9-1f2bc85c5583@nvidia.com>
+References: <20261207-anon_vma_uaf_fix-v3-0-1f2bc85c5583@nvidia.com>
+ <20261207-anon_vma_uaf_fix-v3-9-1f2bc85c5583@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:35:23 +0000
+Date: Tue, 08 Dec 2026 21:39:37 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 1FE018000C
 X-Rspam-User:
-X-Rspamd-Queue-Id: 27563160006
-X-Rspamd-Server: rspam03
-X-Stat-Signature: knxt4zz9d9yqtz4eto1rfi1xw1cjimdf
+X-Stat-Signature: 8p1x5crgthiemmasnubprc4cs4gbomrp
 X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796765725-938080
-X-HE-Meta: U2FsdGVkX18V2ZUGdRZOVCtsihyiRSHvuwbvf5WGYuL6RdPdAalXCvcNwOI2NoLAVw5xpfJdsaeebgIuYDZCfu0W4L7HCJ+PtMmSqyVsUSDkAs/6yxTPcESLnm8B19p+AZLxMRAaEdisoLcaAKQJzd3+y+QJT3hxVQY3/Y3Y3EKhsD5HRdcgSlYqKn6zYr6cNkxWMGMppG4uQx1WHPf0Y6zYG6cQM38AjbSGTjAqrJWrXmhrv08DUnpHd9OwSERGL2o+Df+gqWrGJ4QnLqnKpqF4vbpvfoUHMTL73ScU4c38CV/AkXowzFTgdCWc+I2sh0oPHpA2A409pt9G/te4Fyv1uPDch/SmSniHueKWmknSVhrd0/8G6aUJ2XWTgRBBujvQGLaidwt+cnhRx76jCBvwp8TexoXIrGAoXC6JzVekP02BSEIXnGakiWnO04Cjm6sYvA0u636OQ5XKAcWmbwnopadZjMXhEHVu9wHnBxFl1XqcRVwG3aJvpA9DAEd3+fwhv0i1s7rCC1J0IChaL/bunktEjr0u1i+3IWLRBqTrN6HRRN6od6FA4Bt3RW6VnWcy5IVTfBx90xB6yUClfrnEu59SnvO2LFku76M+NKeeLHk8bLm+NUo4x8m0/RDpPpJ6K7/cpKtvyd6EV+toYKf5Iy0A8iuQw2EmY135HtVMqYdrL/lVnG/jRikC1fq19qgfaVzYoTHDyzw7+WmbfaAq0wyq6QP6djtjn9RsUH9Ay2jSCtsQNblDpAbbw3lfV2IDRinlCItJbY9ntceudgaORycJWZFNllwyDiqoYAx9BNBqw9ZBLRY/DkTJtuBR/NkUjN6UoRTEe7VLFusYuk9QiE1B4v/Uq1bTZKCyk+HwirIxk5mP0/2S1Rwkxem1qNBnH+WcdUqyxiMDmEloOjzjRSIv9bfEbjZq7VwtmLKluYYG7CLo4jlCZZkEBR0bXht9qKnGdwB6fidGSJl
- gib6K7LC
- lbFOEn+hfy22ECEh8lA3yKVycUkrAuCdjGRNG6C0d1hTgVhie5k5k6inU4wiztq+62FR86uTVTRM4A6UZ0opsJ9bTS6YMz9YdyQlCB8xwcPkXXjMwDIBH5CDkzyHiBaibDtgztZv7/U+ryFjzXKWiegmmkOSb2WxM3IJehC6CT8xjCdgz36NO8cyX6U5GvlqkSSTEdQqn4T64ZHf4p0OFp/9iC88HgWyCMXVkhcP78/+pn8Sfb61Sl89l/NTm4LM7HM1kdd6G9einZR8aDwPWSbxUGrnIWbk3YrTCJiKl3HyzsBtDvMjIzfQsyfeAe+tlzGpmJb3XTriWBjRIiosAsdfZEdnP9nwOy+K/MfRbXu/3tCvRbrBOmqAt1fTlEqqvlnQsnWptX/R6sTCSKB+kUcN1OiSZVb5Z2+f3Fxc38cp6r/OCxDRR9DQ1vYhnrL2qPse0YtnBswrGzx2DFcigvNCPzukNLM+uC5O19W1cz830iNia4Lz1MMya4kxeVdvkgjsHAnxoTK5BFvuvDqI+jMGdUTp5jzqF3k+lf1uIQAuEIG28kOK7OufjXrhA67Ueebuvd18RpdMKqFVnnn5PFO3Sso++slj2vBZ+VlVDtlrmJRoclmhYNe3/49WJO+tKoeiWyFNr99EHAhBqK0jOKXY9WGNj8Eo+xkKOMOie6g0qEVyv4tKLZ4lxTUv/YFo9VWAuj27z9RDoZrHJ3P/WE007kjPbt2fQNJDkmaj+bwN0XLxs6SHDJrGqLSrF2SJrRhr8CoJjCkS0InASZxA0naJvXf6uFJaLjOJy
+X-HE-Tag: 1796765979-934085
+X-HE-Meta: U2FsdGVkX1+b4BUglTsUZL511dXbY2mFrkqqllAcU4pABQlrnw5sgkGot3WUmVh+z5BWW0Xha2Q3v6ZE8PEBNC2c1Ti7CLN6RLMjoSDZ3G1cqtaTgy0Bup+UVDxt1OuRC7sQ5pokrBXRBZZdpoWt/GvIETSj6VgINgH1aKA7mR0rf1F5osYZF5iE8P71iqGjcn9eY34YN0Ylt1rvAADi4OthiWj1yORfPaeMng1C4FZXSMbf6fduaUoNXBgr71E0c/4fKJQySlpPnd0v56+1mmt4A4j0qB5OOBWg39emRZl7C8V7upUqQA1ha0hRTd0h7EEH+SGDRaVzwASQYR4fR8IU9Rb5SPSd0BiZUKX4xP+qWO5GgBmQ818M64/AKZqpenBcB8fJg9HvqOFjU2/uV6uXyHToAInPNxJIjJQzTSyxJQfof3S9pcZLB2bmsTxUmGgfwh6XkWdQIIvNZQO3y9TGiuyQRSvPkPIN7mFhUcGnFAjUp/RsMK4jhzP03VLZZfPNTk8B1yONgMjX9hGxL72FhJbMFQFTrTBGqT4U9mi9CaaF3xdfj9X4l+jox0NAJHnpuAX47Pbc7fOc6nMWVS4jj1S3x4Flw7emxgKaczj4Vaj7qR+wKpt0unpXgknXwYdlY9NWyal48V404eZUXs4ISDeMyWIkoof94Cdhj2j7ufSEBlC/9UZVF6tELDgUSxVoFIWgw/GfjkkO9nrmAtcMuWI0s+7EDplzFNjsaoR5aSsJglko0mQWNB6AOuPk7Wb0uvBpZy9gzstiSrEKIlTl05T9SoOarSWJ3CvHLemOJK3YXVTCWPvasHBh1G+r822rLYGB8MwndfvRJHxOx5/6mkarzt6zjaBjVEfW5DFjiYkhv4XNAfijCU+RM2L8JZqIDamyAnKHK2Ys0VwJSyy6CMToqvBUYm8dyi0YX5mH+S9sZtko8u30s+GE4RjtgvonEh5mYq0//JTsgU7
+ MAWZjn7R
+ CK3uAOPzyFgZYm9JmKHj0Jy9MxVqnR/zc9twG5NDvnuEUhPdMLJmjhNUZiVUU6S8iE/vpj7IwHZg/OGekO4iT1Tpz4ZhwTtFAwFmqxEAKvgt5wEm9xor2eNIthaMMmgtn0E+U+6zB0piWpa0z8iHmjB3cJm6U/4inptF/QC1CNjk6ItH4lO6p8oW8N/UQs/41nE7EQeWnIPlRYl22TzvWscHaTopikXWczWzhwX71+srqQrVPk4pFtXlnQmelBfWcT/Ew3Mpt6LQMB7PUb6XSyFLz1fh5jMN2NjIpXXRVg+17CCrkZSGmXg71o3h0W4QzTqSBTYQLcIJq1uyUGltv8yuKDfTvDjY737D/avamjCPFcsKVmNJy17diRr81/SZOR37ctoypPKW0M+duymDcjVo+JyHMfYqLBZlDOCmuMIcNTMbv/cJuMGmEk9GJB8kvBYGN0zDRV8pBORH7jpTW/JmW0Fuoz+lLuiecaf288CcvbToavw1Am1Y2Yux3ot0KAaDjDhDfbFriHOONGSHMuyXGAu7+ALdm0ydM7w+fJasaaJMdnrwkmyj+mjWct+KJsTQsTeTfU3b9rr3sR6OtnhcHY8xNjmwuNJyjVuST06BInuRlIIU/D33V/FItqFeJn6gIYXBye8/xaY72wcz2+LqiQf1lOw1hChq3ptmprCgF+TrXotRoLmA81cy9AAZauBE7PFvuzlId8plMHiVv0Jn4ma00YrdDEgFfut0MjXGBGe/gNYN6c+jbD6fSjak6h+vWVz6xZvI/gEfcBlwcSbS9rHe0xp5f7/RrhWk3yKhT9tyuY/AkUynwRHtq/gJWzYJy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,97 +104,130 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] printk: devkmsg_read() mutex_trylock() mismatches lockless
-  devkmsg_poll()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] mm: move_pages_huge_pmd() lets 32-bit MIPS GUP-fast pin
+  invalidated PMDs
+- [Medium] mm: double HPTE/TLB flush in move_pages_huge_pmd() on powerpc
+  hash MMU
+- [Medium] mm: redundant sparc64 TSB and TLB IPI shootdowns in
+  move_pages_huge_pmd()
 --
 
-commit e028f6c41d127c36ee9573f2c8ac37075d70f31a
-Author: Jens Axboe <axboe@kernel.dk>
+commit d2593ab46fcaf5b6e37510000c808db3fa7d3817
+Author: Zi Yan <ziy@nvidia.com>
 
-printk: Convert /dev/kmsg read to read_iter
+userfaultfd: avoid transient none PMDs during UFFDIO_MOVE
 
-This commit converts /dev/kmsg reads from ->read to ->read_iter, sets
-FMODE_NOWAIT on /dev/kmsg, and uses mutex_trylock() on user->lock for
-O_NONBLOCK and IOCB_NOWAIT reads.
+This commit replaces pmdp_huge_clear_flush() in move_pages_huge_pmd() with
+pmdp_invalidate() and an smp_mb(), clearing the source PMD with
+pmdp_huge_get_and_clear() only after the DMA-pin check succeeds.
 
-> diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-> index 5dbcf8a9909bb..280273d45a78a 100644
-> --- a/kernel/printk/printk.c
-> +++ b/kernel/printk/printk.c
-> @@ -798,22 +798,30 @@ static ssize_t devkmsg_write(struct kiocb *iocb, st=
-ruct iov_iter *from)
->  	return ret;
->  }
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index a4d4ac74ddee1..da406bc8c40ed 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -2993,7 +2993,21 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_=
+t *dst_pmd, pmd_t *src_pmd, pm
+>  			goto unlock_ptls;
+>  		}
 > =20
-> -static ssize_t devkmsg_read(struct file *file, char __user *buf,
-> -			    size_t count, loff_t *ppos)
-> +static ssize_t devkmsg_read(struct kiocb *iocb, struct iov_iter *to)
->  {
-> +	struct file *file =3D iocb->ki_filp;
->  	struct devkmsg_user *user =3D file->private_data;
->  	char *outbuf =3D &user->pbufs.outbuf[0];
->  	struct printk_message pmsg =3D {
->  		.pbufs =3D &user->pbufs,
->  	};
-> +	bool nonblock =3D file->f_flags & O_NONBLOCK ||
-> +			iocb->ki_flags & IOCB_NOWAIT;
->  	ssize_t ret;
+> -		src_pmdval =3D pmdp_huge_clear_flush(src_vma, src_addr, src_pmd);
+> +		/*
+> +		 * A concurrent zap skips none entries without taking the PTL,
+> +		 * so invalidate rather than clear. The zap then blocks on the
+> +		 * PTL until the move has either completed or been aborted and
+> +		 * the entry restored.
+> +		 */
+> +		src_pmdval =3D pmdp_invalidate(src_vma, src_addr, src_pmd);
+> +		/*
+> +		 * Syncing against concurrent GUP-fast, paired with
+> +		 * try_grab_folio_fast():
+> +		 * - invalidate PMD; barrier; read pincount
+> +		 * - inc pincount; barrier; read PMD
+> +		 */
+> +		smp_mb();
+
+[Severity: High]
+Can a concurrent GUP-fast on 32-bit MIPS still pin src_folio through the
+invalidated src_pmd?
+
+On 32-bit MIPS with THP enabled, pmd_mkinvalid() clears _PAGE_PRESENT,
+_PAGE_VALID, and _PAGE_DIRTY while keeping _PAGE_HUGE and _PAGE_WRITE set.
+Unlike 64-bit MIPS, pmd_present() in arch/mips/include/asm/pgtable-32.h only
+checks against invalid_pte_table, so an invalidated huge PMD stays present.
+
+Because MIPS uses the generic pmd_access_permitted(), gup_fast_pmd_leaf()
+passes all checks on the invalidated entry:
+
+CPU0                                CPU1
+move_pages_huge_pmd()
+  pmdp_invalidate(..., src_pmd)
+  smp_mb()
+  folio_maybe_dma_pinned(src_folio)
+    -> false
+                                    pin_user_pages_fast()
+                                      ...
+                                      gup_fast_pmd_leaf()
+                                        pmd_access_permitted() -> true
+                                        try_grab_folio_fast() <-- pins folio
+                                        pmdp_get_lockless() unchanged
+  folio_move_anon_rmap(...)
+  pmdp_huge_get_and_clear(...)
+
+UFFDIO_MOVE then moves src_folio to dst_vma while DMA holds a pin acquired
+from src_addr, breaking DMA-pin exclusion and risking silent memory
+corruption.  Checking _PAGE_PRESENT for _PAGE_HUGE entries in 32-bit MIPS
+pmd_present(), matching arch/mips/include/asm/pgtable-64.h, would close it.
+
+> +
+>  		/* Folio got pinned from under us. Put it back and fail the move. */
+>  		if (folio_maybe_dma_pinned(src_folio)) {
+>  			set_pmd_at(mm, src_addr, src_pmd, src_pmdval);
+> @@ -3004,6 +3018,7 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t=
+ *dst_pmd, pmd_t *src_pmd, pm
+>  		folio_move_anon_rmap(src_folio, dst_vma);
+>  		src_folio->index =3D linear_anon_page_index(dst_vma, dst_addr);
 > =20
-> -	ret =3D mutex_lock_interruptible(&user->lock);
-> -	if (ret)
-> -		return ret;
-> +	/* a blocking reader holds the lock while waiting for a record */
-> +	if (nonblock) {
-> +		if (!mutex_trylock(&user->lock))
-> +			return -EAGAIN;
-> +	} else {
-> +		ret =3D mutex_lock_interruptible(&user->lock);
-> +		if (ret)
-> +			return ret;
-> +	}
+> +		pmdp_huge_get_and_clear(mm, src_addr, src_pmd);
 
 [Severity: Medium]
-Can returning -EAGAIN on mutex_trylock(&user->lock) cause lost wakeups
-when devkmsg_poll() still reports EPOLLIN?
+Does calling pmdp_huge_get_and_clear() after pmdp_invalidate() cause a
+double HPTE/TLB flush on PowerPC Book3S64 Hash MMU?
 
-devkmsg_poll() checks prb_read_valid_info() on user->seq without
-inspecting user->lock, and mutex_unlock(&user->lock) never wakes
-log_wait.  When two readers share an open /dev/kmsg file description and
-unread records remain, a concurrent io_uring IORING_OP_READ_MULTISHOT or
-O_NONBLOCK EPOLLET reader can stall:
+pmdp_invalidate() calls hash__pmd_hugepage_update() to clear _PAGE_PRESENT
+and set _PAGE_INVALID, running hpte_do_hugepage_flush() while leaving
+H_PAGE_HASHPTE and the hpte_slot_array valid bits intact.
 
-CPU0                              CPU1
-devkmsg_read()
-  mutex_lock_interruptible(...)
-  printk_get_next_message()
-  copy_to_iter()
-                                  devkmsg_read()
-                                    mutex_trylock(&user->lock)
-                                    return -EAGAIN
-                                  /* parks on log_wait */
-  mutex_unlock(&user->lock)
-                                  <-- stalls until next printk()
+Because pmd_present() tests _PAGE_PRESENT | _PAGE_INVALID,
+pmdp_huge_get_and_clear() still routes into hash__pmdp_huge_get_and_clear()
+and runs a second full hpte_do_hugepage_flush() pass before zeroing
+hpte_slot_array.
 
-In io_uring, io_read_mshot() turns that -EAGAIN into IOU_RETRY and
-io_poll_check_events() leaves the request parked on log_wait, so
-buffered records sit unread until an unrelated future printk().
+This regression doubles tlbie() broadcasts on bare metal and batched
+hypercalls on pSeries LPARs for every accessed huge PMD moved by
+UFFDIO_MOVE.  Skipping hpte_do_hugepage_flush() when _PAGE_INVALID is
+already set would avoid the duplicate flush.
 
-For level-triggered poll or epoll with O_NONBLOCK, devkmsg_poll() keeps
-reporting EPOLLIN while devkmsg_read() returns -EAGAIN, busy-looping
-until user->lock is released (or until the next printk() if
-devkmsg_llseek(SEEK_SET) rewinds user->seq during a blocking read).
+[Severity: Medium]
+Will pmdp_huge_get_and_clear() and the rollback set_pmd_at() also trigger
+redundant TSB flushes and cross-CPU TLB shootdowns on sparc64?
 
-For oneshot io_uring IORING_OP_READ, that same mismatch makes
-__io_arm_poll_handler() spin through poll add/remove cycles on log_wait
-until APOLL_MAX_RETRY is exhausted and the request falls back to io-wq.
+On sparc64, pmdp_invalidate() clears _PAGE_VALID while preserving
+_PAGE_PMD_HUGE and calls __set_pmd_acct(), which immediately issues two TSB
+flushes and SMP TLB shootdown IPIs since lazy mmu mode is inactive here.
 
-Dropping user->lock around wait_event_interruptible() (like
-syslog_print() does) or waking log_wait on unlock when unread records
-remain would keep devkmsg_read() and devkmsg_poll() in agreement.
+Both pmdp_huge_get_and_clear() and the DMA-pinned rollback set_pmd_at() then
+invoke __set_pmd_acct() on that invalidated entry.  Since pmd_trans_huge()
+only tests _PAGE_PMD_HUGE and not _PAGE_VALID, __set_pmd_acct() calls
+tlb_batch_add_one() twice again.
+
+This doubles synchronous TSB flushes and cross-CPU TLB shootdown IPIs from
+2 to 4 per moved huge PMD on sparc64 SMP systems.  Checking _PAGE_VALID in
+__set_pmd_acct() before calling tlb_batch_add_one() would prevent the extra
+shootdowns.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nowait-pri=
-ntk-v1-1-c1a082a7bd98@kernel.dk?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-anon_vma_u=
+af_fix-v3-0-1f2bc85c5583@nvidia.com?part=3D9
 
