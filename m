@@ -1,97 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41935606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 01:31:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 310A1606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 01:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hciCPRUP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AXawghXp
 Received: by kanga.kvack.org (Postfix)
-	id 53DA66B05B1; Mon,  7 Dec 2026 20:31:54 -0500 (EST)
+	id 047F76B00EF; Mon,  7 Dec 2026 20:39:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4EE396B05B2; Mon,  7 Dec 2026 20:31:54 -0500 (EST)
+	id 0201B6B05B0; Mon,  7 Dec 2026 20:39:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 403A26B05B3; Mon,  7 Dec 2026 20:31:54 -0500 (EST)
+	id E753B6B05B3; Mon,  7 Dec 2026 20:39:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 1A48E6B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:31:54 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7C285120B50
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:31:53 +0000 (UTC)
-X-FDA: 85519089306.26.BAACECB
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id DD1D5140006
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:31:51 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hciCPRUP;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id C0F2F6B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:39:53 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 19D7F120B3D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:39:53 +0000 (UTC)
+X-FDA: 85519109466.10.EEA967E
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 45C04C0010
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:39:51 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AXawghXp;
+	spf=pass (imf10.hostedemail.com: domain of pdaejun@gmail.com designates 209.85.215.176 as permitted sender) smtp.mailfrom=pdaejun@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796693512;
-	b=c4E9Kfgw12EwbRjOxiT+5x7DjWal85dSqvfGoAWsxeScxGKtvWcdQacIlqWBerm3eM0nXo
-	4OVzkZ4zecMAxuvgE7x+81BT433hSpaflhtF8CmytRQ3FjIMNFhHjYX3g+jSC7vZwpbd1n
-	nLbY5oIT0IzXnkvHcZGuQ/a7k5GvPvs=
+	t=1796693991;
+	b=ocjVdUs9D9kIhmcOganCnKVlaFbsSodjo+3rKWUQqup4wgqSrEbJonk5z1lFV4XzPCfYiR
+	dS5sniKz5C7qguuzeNECouWf7FZ4f02Hp+n6s6UzO6Bjunlyiox6jBEvCe6YeoSoXlryAp
+	EEV9Wh/BlHMZcGvuslUlB74CGnhRT2c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796693512;
+	s=arc-20220608; t=1796693991;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+Ryahh6qkR2JHURUN4QMndxTK59Y2fNbiPHSJNpz8Vg=;
-	b=PqbIcODfjLvhNUeCP5iBfhstQNUvjspwtCKzx2FkjKbPSF1pjdzLaK9bnZoranyeiueKwZ
-	dqrdSgWrJ+XhVhecjRsAFrlUIaTzbufRQYjrofrwIxS2OGqCa193xU+80/t3ycix67jse5
-	OtFlWKHRrIJ3+wown3qFmD6CFFK013E=
+	bh=24KCI6r7ccZMhEZzv2lCaAbVQIZLD9g/74mUUTsZh18=;
+	b=WBQ+0biXRoB4TT72x5IGZtG8rj6xnKKPKTgCOBYzrjKCZMPK/5AuR0ck6s99/K3+pzZNSw
+	A9q/xRKfdiVCmE8WfuPGbU+TzwOEiLyrisqqhUeekjRC+43g4RVdfbt2zliospZikBkSWh
+	5PeQoB2myO+bsWql0qUCGYfNcTag9vk=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hciCPRUP;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0EB8E43C40;
-	Tue,  8 Dec 2026 01:31:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B0B51F0092B;
-	Tue,  8 Dec 2026 01:31:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693510;
-	bh=+Ryahh6qkR2JHURUN4QMndxTK59Y2fNbiPHSJNpz8Vg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hciCPRUPSmXCv7oxJpUk3OFZ+4FFPJ9zBcgTQiE5ZM5JrLdwLPLcokXrWxl5QlJUJ
-	 m39r2PS/s3Q0GoVdR3DEOqzODgZhqQ6IytbzzCRBV7CmeVapfDQ4K7qXrGkWY40dDG
-	 jbgP7nI5OuBu1J9i2UrzTfOGH3DclXSrwzfdmTXky7nyJnY29mP25nikT4GEwI5XmU
-	 olVhPmBlOUWHkcRvfhLXCB4+kBOFJD76I7SosxODaD6WovP8+g+4We4G0HZUb/Di9N
-	 c/3HZEXD/oL1zBVHG3vVhuq+TJDosgJqpSaxw4D3Em4WEkFBnp0QvxB5AD0E2IwXoe
-	 AYTGp2NL7TYBw==
-From: SJ Park <sj@kernel.org>
-To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Cc: SJ Park <sj@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AXawghXp;
+	spf=pass (imf10.hostedemail.com: domain of pdaejun@gmail.com designates 209.85.215.176 as permitted sender) smtp.mailfrom=pdaejun@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdb2893531bso2095018a12.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 17:39:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796693990; x=1797298790; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=24KCI6r7ccZMhEZzv2lCaAbVQIZLD9g/74mUUTsZh18=;
+        b=AXawghXpy8hwfaObS2FN9hFwFEwriENzgFrS5sjopVtCTQ7BU5mJVpf1g6rBq6YEkf
+         66PyCoztD+op7d3JI4BZRNZLwsixvvUvunJcXlBjVQ+Z/ghx8zCdWWYEZAQ/0Xc+T395
+         xvJ048niJlQg487yEYKpAoFBZwCgLidP1KuKUhARPgGTbZpb6TpyPZD6tPf4SEwnfvXd
+         kOnMBcYaIfYkonNHUQLFnht+CQSGMlxgz+FofnF+V9PULen+oqOoYSr5+tIu8lONqNHA
+         PdNmG1Ps/+l1h+ROOB2kxTeqkPZSQssqdYP/pRr/9n3y9YcrCCzbvWqThDnDFE+gMQzt
+         8l8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796693990; x=1797298790;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=24KCI6r7ccZMhEZzv2lCaAbVQIZLD9g/74mUUTsZh18=;
+        b=lx0s6h63j7dUHMT/hNkcki2+bDq/r90pgoX5J0F2FYmGigtoNKcQjB9SMIU6P1Hacw
+         09U5ATSKdQH/FSs1IuB/HZDe4dhN3snN+TeQVNdFpQFQFN6GuPmMissZYTBuSl9uZOnu
+         jJs0WxoxyGb9EM6loPx3+uEIOPQZyNsFQdcfv7wjYAS07KKjSbE5Xikp7A+jARxLPB6E
+         nd0MRWrtShqaQzNE8m7J0/3/yOUTxvkGY9mWHLJti2hah5ryLjrhvC7nV1nqgnyRF+sW
+         TDzezfyMYevKJWKJmD5xkorEcjaFMKo0OpJ6uoy0h3YjM5d/Z7M0P+YZ3Osx2442qjVZ
+         AbCA==
+X-Forwarded-Encrypted: i=1; AL+hErHSigOGncpRoGSA4jYHRCQHFMANsp/TyNWQhdg0NPHu+0RjNcGmOSlty/4GrHyhuC1Sfpl1SMnsHA==@kvack.org
+X-Gm-Message-State: AB4q+uHbscDGpbFpLq+wIZzYS6+F2AHRBJ9Of7I80s8UIygEoQ+zmdRJ
+	XkcFsulE7w6uhVNdsw9V0X5Hp2MN3qpiJnROGEoqIurZizYeTOY6BzQz
+X-Gm-Gg: AZFdTZcGW3wOJNN2bv/UoEWrvodGKf+P6H5nFeGEUGTEUuIneqZRsDDaWufykyZjaVQ
+	40MB0hIkdmrJXD6l3niTkKiteU4CXquYRd0JUz5EBAzN+EheTK6ZP8O7pjtm4ZX7bBPM2kiOt0o
+	C84e0gfGgJmhVUtAQcykxjdvBNIpzXWAF9XNe60Gp5akUNO4P8KQuXVvX0GvkwdOazZGVFceUcV
+	C95FUpP/8x/0PydtyeQvZ8DAlRH3izPcT49LzGb984tu6LImUy9Y7zplImLQi0FJI436NnG4LMo
+	ZOGp7p+HgYSHA+UAtt5R4rATmJEUTenzBWH7W2Hr5wpGIlKkVcz2UA3UkEE9K/iJAqtMnuRf6gK
+	r2noeHOZat1WwnGN/PQAoxe1u8tNTTO8zM9WTj+EerRx1U8//DaLmwPKn/xd5dYSa7gKBs+ePFE
+	WCC0S8epbrrWn0Hu2eGSrbFZux1hlsFrxgsuxoAtAt/YCZxVsCsIZuSj5YlMD9pACkh6MdNSCtU
+	Sockl3umng5VI/Y4o1yOgOYhqODZrUs9IsV5oERY1J+jqVn3byWNdGz+WRI5dPRjj8Pev3tEjvy
+	1VvtjroXygXsUEzXNz5ZK+1Iz/xm06uRQjSLNLyGMnubHk1D+pEq7pm4VHhL
+X-Received: by 2002:a17:90b:3912:b0:3ab:884b:65a8 with SMTP id 98e67ed59e1d1-3b5e06628a3mr10569322a91.26.1796693989994;
+        Mon, 07 Dec 2026 17:39:49 -0800 (PST)
+Received: from DaejunLaptop.vivo.xyz ([98.98.232.248])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd8c9a0sm1489528a91.3.2026.12.07.17.39.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 17:39:49 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: daejun7.park@samsung.com,
 	Andrew Morton <akpm@linux-foundation.org>,
+	Tao Yi <escape@deepseek.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
 	linux-mm@kvack.org,
-	kernel-dev@igalia.com
-Subject: Re: [PATCH] mm: drop oom label in do_anonymous_page
-Date: Mon,  7 Dec 2026 17:31:43 -0800
-Message-ID: <20261208013143.93808-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207-do_anonymous_page_oom_label-v1-1-de9bb3db3815@igalia.com>
-References: 
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] mm/huge_memory: set memcg_data before a split page leaves the folio
+Date: Tue,  8 Dec 2026 10:39:33 +0900
+Message-ID: <20261208013933.5-1-pdaejun@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <f53ea242-be39-4031-b860-f7c4f7b1c11c@kernel.org>
+References: <20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com> <f53ea242-be39-4031-b860-f7c4f7b1c11c@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: uxzje14imqcdjgtr6ui65i9cr894e4pk
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 45C04C0010
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: DD1D5140006
-X-HE-Tag: 1796693511-379987
-X-HE-Meta: U2FsdGVkX19LvNDCM8bLpX6ejJKmyidXFsj7wW9ar7AN7pcU2zlbWY5FzQmCMxcpav4xwWHNbN9OzKUEltpBEn2cwd9IR0TVLdfWpqmurs39yif0ixzQbQaSWAuQchQUy+Vtb9KOWYLfYW+9M25ouJJ54UY5s0ZqCAqxwtUwr2GUIZUgMFIlkRCg7t5witQz4XQjU493PpZznUYEXLwDMOs5hGx3k84xVwngmcQV9g+YxvqjnhY5snfPnZPvckHbb47cm/oApLknnWppaOgAcws4zc5gGeCAsc+/kiDnFwdI+BWIGjbmA3qh2eIXXowfl38oh9oEgu+9nDeN8C1z5INzSMnB/TKh4rNJdznSz+0MpnojLsTGicZyhuGaVPzKU74/aCV2LbqAL+GO7MYzJ3nP3Wyp8P7dh6/L2tR+EkrXHXBJNXgmD5jmexmDSbKSIyAdCzF8JdyJhUUieZtCIuHAGz4yO7PPOjPf2ZM4HuELUr68GdAJ5mk2zQZnkatMz7er2HAy/J4vILZChqN6qJkUm5+RbnfNIQx46uvpSyz6nqVHPjtO3/dyKCP8qPUnZ/QBJsH9xW62gypFt0WEPghq7q0pnMbS9mQdfcBlzKsYeVm74X8rltwG33aiA263c6oWs6y35g9bY8gu0GTItsAY9EvXioOYlXCaVDORcwLOOvLgGKknl7cnspeNPN1sx4YDcUh1m4jUVgikrKLUPeacNhEf8McQjLxvHvj++KdsEtd6OoH48f7/Apo9QucFBvtsVfhaKXES5lBdnia6aphfxbRYAN8YrdSA5ZYTl3U8+fIdshWopNhpx1WlNe02wRJ1DitqGraqOjkrGG3BRt6EVbT0qfZXxplwO3+Z11WWrz1wLQU4mWlD3Ham1rWxvPbWLptjrtgIaY4kEO/ausbmeMNYPNlqqDAGr8y0Pgf+jELbcCGI6vtkuNJK4r53Xv+2eeQt+mE1rmfgrVS
- QDwmoKf1
- fiQoNaDGgi9ruZsqCsTzphrSrI3aFqbilHXQM1nF0zpSOhbGXWxwJUSqN+2wB8UuRYYsOeT7QcYcZwUaNMkzoxT7upjw023Zck5ZiXisxSoCJBZvAy5issoAC6v9kG51Pj9TCoUG8ZEd2h8ele013LwqZvzgTAP0UQzPjDK1ccSR7lS8ghHjZumgdv78uMYTzDsy+MqRLAHHVNx34txFNnevHaiB2ALAfAP6wCz6IN0sDr8V/fVvruNTQnpOqfRglX6gNfuw43URW1sdOvj/rqIXneYbX5YahO+Au8kPItmUlm0uOiUcm2k7EG+Buo+0Tf7lT8zx/ke8ApKVFXAnKuVxVjTtdAmmk2eZEUJOM9B8vnuCciQKr0KvfVJJrxKVru/GkQ+ZAYWotTNIClt1fD7F+eKXwKJYiSzLA9tVpV6v9MEEgCxANKLdIQOXYYyWMgbcG+wk6GV63bIoZ2RXTto1G/eSKeeJFR9A506CvkvQodqWhDSwALejfWNI1KlHdPtihWQfe/lq7hm2U2x9X8zyYkvyxlF18CtYMSKgPEywCa+1NQdyAGbrKbQ==
+X-Stat-Signature: koqitpmxwbiwdfxg8adqmkedgjk6ysdi
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796693991-519160
+X-HE-Meta: U2FsdGVkX1/pQe16pU9wxY+jtOZ7kc2nxZYETTjqqcFuYsBMIv3W7/CUeEWFAKT8n6AXARk1wdEuRVMcJob2wCvOQcQ+f9Pvko7EpC3Wmc6EVlV3wKMAtRVEs+ZZ5zmq6vNL60QOGTmvCSM4+kISl50M4fiLbtoYbEq/TNQacTtOU+vOaSpgf2Dox5H2KJRNbO7vF++pYnfPy33RXoGui734SWvGaW0V7+LiwBbd7kRoEyfEYcemGc3SQBc9K++18KrRb7lxjo+UusTFO6R+n3UDFH6pyuWlfwZ5B3KmVH2CPveHjPs+uPJ9RLb5cgM2/qJSX59qtTt4a2vQ5xrBwCHSmkWHg6UYe/O1J16Q8yHgK3cV8PYUzcXoZY1dC5j5Nwv1lq3AY7PHCVCjNKusQMK9vGI1+0kZ1BtuNWNWeEY3+IaAvuw5qVtIDUqjJdUESqHgBtxFC+TeprYqc0/bdHC4+MOXvrAidvYEb+rHuLZoU8Dubnj5/iaszmnUGL8RIZcR8h+lBfvtBIyvstOJFVzp/YNd0bl1hOfobP57q1yJHCEkaOnKEp2ph0tt5IV9169xj3aNt+58VfyH3eNQLPi+5CFGTGpWNeRoDZAJDVbUXPWF/N9mQxaPEczDCwoZBm4feTmFE/j0+9lb2dfXYp6djDRZsBCWTMklGkAzjakdT+lAYDEBf5XIQsRJ+HNErdgMZ520XK2EioWNEAuY/sd9QFzbQHENSE9PFN4r6EfhhwaTHbWyZ70l2VczV+TxX9m80rdW71yS7WlAkw9i/uotRJO1G/8iJKF3CT1aoXKtMub5qY3+FPzC03MHrmZUmTFlrdqnQ9ddkOnZApxKN+HSUOp5Rz9yvCoYAyV1rm+pX3ECorQ1MdOpvoSRaQ3l2uN5f6OV2Bl82Xt73WfBN81YoHPSMU1I+pKA6a14BAxDITbtj7Lmf3ZlsZKnbD3i3RUFTMQfihTHiqzHaGu
+ jAIUqpFz
+ w6lA0Rily0u4vxYJHSn1ctYKmR1lI1/kfTALJwFuPeZuQyvI8Cq+RND0fd8FARiGhTVdZebDP9bvjtqdyPezZzY7KAAZFbL7TpAhoJixmDwaA3nV+0GdDg9upHmFYPNBVuSlQmbS3fFqYt02ID99Epo5gXwCcMK5vEGLmvcjBJ2JIkvdwfwhUP3uHd+qSs+7qX7FepF4ZXp7L1zEjHUAoi0lPPhO6WoOeUuicomTB+dNy9FIbN2+d/cHnPB+vjZDKn9wtFg3qniKMm9sZAq7jHi3UTMEi7TYL01ZtEaCXLdu54GbTXXuSFUHCDxXcaLpMl1oeGuvNpF7w/SYn6ZxakbzWGNV3BLO3mJpBjkZoWgGjtyESBAMriW16TCV3L+jpH7YubLZ+StbgnnNCNWUVgQnGQnFGiPLqBOPH3kn/as4wJ0Q3lf1fUXgoUGqNffAaH+utkIcAwDHdXW02V38+O6zDltQZphoAF6RYS/95jqLWp2WlYMQ11FjZF3swpzEWdTyLiXqQ54kAouOvMVuSbZU+HIlZOnQakdz5f9V4lu2v5vaQbc9B0k/hc3GKliRmwmzzFJ9BxSpkxDkhCImEvnzqs0gOKFELmzAn02IYlbDBHqqyZghP1C7pUeVxGL/z9d78lH6leBXyUgEXU7hRPc+afEyRnoOhNxZHYwo6jiCyay1ic/ZGuPw1Jg4nxdjKlAxFctoH52F6niQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,30 +146,16 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026 07:31:57 -0300 Thadeu Lima de Souza Cascardo <cascardo@igalia.com> wrote:
+On Tue, Dec 01, 2026 at 07:03:13PM +0100, David Hildenbrand (Arm) wrote:
+> Daejun,can you take care of this as well?
 
-> Commit 085ff35e7636 ("mm: memory: move mem_cgroup_charge() into
-> alloc_anon_folio()") dropped the preceding oom_free_page label, so there
-> is nothing that continues into the oom label anymore.
-> 
-> Commit a373baed5a9d ("mm: delay the check for a NULL anon_vma") dropped
-> the other user of the oom label.
-> 
-> So simply return VM_FAULT_OOM directly, instead of jumping to a label to
-> do it.
-> 
-> No functional change intended, disassembled code is the same.
+Sure, I sent a fix:
 
-Looks correct to me.
+https://lore.kernel.org/all/20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com/
 
-> 
-> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+It sets bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages, so page_cgroup_ino()
+and page_owner find no memcg there. It applies on top of this series.
 
-Reviewed-by: SJ Park <sj@kernel.org>
-
-
-Thanks,
-SJ
-
-[...]
+Best regards,
+Daejun
 
