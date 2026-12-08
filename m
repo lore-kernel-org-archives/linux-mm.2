@@ -1,131 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15751606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D15C606A330
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=V75Fsu48
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TJ3Q42oT
 Received: by kanga.kvack.org (Postfix)
-	id 22B706B05B0; Mon,  7 Dec 2026 22:14:39 -0500 (EST)
+	id D341E6B05B2; Mon,  7 Dec 2026 22:20:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 201D46B05B4; Mon,  7 Dec 2026 22:14:39 -0500 (EST)
+	id D0BA36B05B3; Mon,  7 Dec 2026 22:20:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 118306B05BA; Mon,  7 Dec 2026 22:14:39 -0500 (EST)
+	id C21D76B05B7; Mon,  7 Dec 2026 22:20:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D2BEE6B05B0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:14:38 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6CD291A0A7B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:14:38 +0000 (UTC)
-X-FDA: 85519348236.24.3ECF92E
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 7E17640009
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:14:36 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=V75Fsu48;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf12.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.41 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796699676;
-	b=yf8fVd0jBjIiOpFxlQ5wB1uWTwiMot4FXSp/+RCl8znsE1SAWZ11SBMN/LyWAuYDWY/L58
-	MoMEjRbJ9enxfyROdMdZ3/N6fnFIZ4lZL0viLMdvZhSorXjyIMukxkVS1nXaxgKXQ8F54C
-	2LC9QqH0yEp9rjty3OHB9lNGzTxq710=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796699676;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 8CC736B05B2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:20:25 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9B7C9160B59
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:20:24 +0000 (UTC)
+X-FDA: 85519362768.30.75F3FAD
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	by imf15.hostedemail.com (Postfix) with ESMTP id A2B98A0012
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:20:22 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=TJ3Q42oT;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf15.hostedemail.com: domain of surenb@google.com designates 209.85.160.182 as permitted sender) smtp.mailfrom=surenb@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796700022;
+	b=7iYzu/Rt36fdlWamHqDXN3xN3M/c9xXNy1KsAGpDzLkCzzrfNU/lt/bIeLJzMUc8TBLSqQ
+	/FHnadDFhI0aDsZIJMpzMOjz4FiYZPJmBE6Kku63WzrsRddUz8++BeabvS600f5qcKWAoB
+	Lu4ESOPvQzMoX0mZMkgW29vVViYBItU=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796700022;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AdBQ3g4wkY+5oAXRUJLt4J8E4etFQsCL+6nOypE/nSw=;
-	b=tj3jSPE2lSy+FdT+7789Dh30UGEBBpX76Zb4P1IenJSJVE2scDiFuhvSsWtYG9mXw9rX/g
-	xguRwdCBDzgQpqZ3XLaVjDIEFZtnjpMKrrW33WxMbuu6AbLX9phFCMOXF3CP2Yn4tL+Ri7
-	XcxLmJBfiVO38Vvtrw+MPPznzb3yt7A=
-ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=V75Fsu48;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf12.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.41 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so2707256f8f.3
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 19:14:36 -0800 (PST)
+	bh=uZDeMuCysnxWfK/9VKgV8Xc/nxCojuXKT+D5G1vVju0=;
+	b=ICCuG602kSI37nQv3gCp++AzDJoJp1jXwku7lf7LYYXMHPm2950AmvCvDfNGjhyNhbo3cZ
+	LIm8sI9Z9FYQqoOcE8wEtFXpSsqx8kqZCB7XVfu7+NCqTn6JrTJ/BcForSL07CUNl9jFFZ
+	0+daJ/coxqHNtosiWq73Mmvmx7yoGgM=
+ARC-Authentication-Results: i=2;
+	imf15.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=TJ3Q42oT;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf15.hostedemail.com: domain of surenb@google.com designates 209.85.160.182 as permitted sender) smtp.mailfrom=surenb@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55be673e029so103421cf.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 19:20:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796700022; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nojVOYEj2t8kARTsDxWxSkQ9dPbaORcO2BtNkNd8ktsuyAfoPNre/+1iV5+WzVUSk8
+         XgcwtvV+gjAZFZpR+njnYQtA6ZEp61WZ4K0t+eTkPPzo/2I0+qz50hs+Luby4LQBtjO0
+         mrJUvLiN5EU2e5sVZNGPKcJ2on7DVHAZs2fp4WFSafTHrPsjDwUTWXAaWolMNS3hP4HO
+         9NPgn6jtG0HEB/Ou0HNDR1GRsarI5ogxfzB/Ld8oGNvCKX0/GQjnVWdpvj7axhHmEue0
+         +naZmLozDfh/wcbmeX3aNck/Y4un5sgiaFBIV2LnHWdH2PPuq4bUkL+kpdd3lefYD9Hn
+         3QpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uZDeMuCysnxWfK/9VKgV8Xc/nxCojuXKT+D5G1vVju0=;
+        fh=jCd0Vt0iIK/n2PCY8fcaYfwWc6CpMdZX0X9RCMwiUb0=;
+        b=EpCRfAeu5p5cWveRkfmlex0Kt1fP8qEYqSzyqB6K9lFxypUkGxcm4GLOQxuapfTM4J
+         pctXzM28nM89m4CnGgxDfoC47oJKmX6x+1rIjxZZYUcIzf2RRtwbQTUTnG9NgX0CqGhi
+         EwCrSq7pBpUXr7MqFGSIFzxQPKU/SXTL/KchcptBZRIugxh5jsYOG9aP181VPjcfWkeU
+         8qlDKTEPu6LodAhh23U+wVyaCwkibaXZccxqN1xPh5Dul7hfpF0vntNEanE0VCBGwwzU
+         CPxP3nSyZw+QCvrTOe/czOf5uAswZR0/5YG0VUB2xvdo+jVKxrsYLwbmCTLr5XrHDHwE
+         Hs0A==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796699675; x=1797304475; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1796700022; x=1797304822; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=AdBQ3g4wkY+5oAXRUJLt4J8E4etFQsCL+6nOypE/nSw=;
-        b=V75Fsu48AHyKvXpWTfifUMCJgiyt1z2+qhaGc0uQaB8xw2FoHbNglAb3Y4z5Zyxgd7
-         M3hrw3hjQNf6LKQFAOQ/F1UjriWViAF1C/iCtgyW6kTj/tQ8/LRHZpHOBIUDjze4R2YM
-         l8QE2Xp8i++sTG20uNy/P13FbpjDy2k7utAew=
+        bh=uZDeMuCysnxWfK/9VKgV8Xc/nxCojuXKT+D5G1vVju0=;
+        b=TJ3Q42oTc7xPJggO1LwopnuUmEcV6F4QpxRpU1gSzh6/fP5jPyJBhhjUQuGoKr+iaU
+         Ji1q6LT/r/lKOjkrCj2awxN9j5+wAhmdsrPPkhj016vbfln5Ta7g/dTrB85MYUxMD1PA
+         QzBZmoJoRGKc9iOmk1swnKcI8E7WsUfSZAvUwG3CcbIh/GVMMx3r0L9PEKLrOjd99TSw
+         a5zZi/55f51VATFCLhFqCMGnk9wE/gRTYspNz7tUuIiwBnP9NoZt7CuNXUjIOyQ70dfg
+         JzoqcmiB1G6qY+jzIC6of65Iak5pSnp5vd6DFwgzBul890bK/TM2bDcYVzq+lo5+82ga
+         qO8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796699675; x=1797304475;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796700022; x=1797304822;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AdBQ3g4wkY+5oAXRUJLt4J8E4etFQsCL+6nOypE/nSw=;
-        b=Axt5yj4efELIN2anFUaDrPg+5msWeMrCs3VnxYz+KxQMt6qm0Q1Wj6uBMo+W4Ytqdv
-         YElhLhIDL1yf/e1ZcwtWFpBC1kf0N0/H2KNGcp25JI7AwUlIhv17haAiFMeM3eKKEb4T
-         5a61Qdu9M9dmLePKQPUhqPChIjhMc/RwNmCL/qrALXisY0ckHkOdWV9FZ7jPl0f3KtC5
-         RzDwGJgzDitB0fdu8RcoIew8udPKbMvxg6+vAoxc6BEwszutDTRqFiF++oc1sYu35Hkj
-         sEgc2AuZlpI9NXzP1nAPwzfyB2tqGrILhb/HhvaUs7+79Xg8m+CYNG6QX+B7aXQj9MxE
-         AGcQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2JGPWDKhvEgtjUjpTf8+vtyLrsB+IbKKcCZ5JQENZrirOUSzUUNSdrEOjAjv8rXx4xaM4R2YKSA==@kvack.org
-X-Gm-Message-State: AB4q+uHV5fY/gpuPsJV6g9ktHjcKArOyWbwk9OLC28l3bUUzg2Zg9E1S
-	Kj3VIeuo8wfyvaYToKr5lpcFugmUvHAXNe5AKLYer4RdCMnvuAcZC6wkJT0ImsxjOLs=
-X-Gm-Gg: AZFdTZc9eBrBPkSPvGt1YpfzEPqGd7DkuPygbbYVZq8VKi65UfQoEAB+QKwOSPeLlw9
-	7m+FihEYrRNeKmU5yA74evCU9upQI8y3j6PNVk1sVdgwIUTUqK5QfSrUGoz0T23ONxWgv3APHYF
-	jMzpfIhuhKH3SI26rVl/GCXQQfUl4j0JoCzamNKQxEmPsJzGiVmuqZA4PeHiS3pZIUBP0mnZCnb
-	L7VS0A6Am0Nyxg93zHhz9dPoZXAKFeTPc0RXFfdOCqKuba+pluvsqeivwUDinUKLCKKNEciWxFj
-	G/0peRF0fnREVSfkw9BUYN0XK0qa4ZORrWzXWqoNsfip4SLTSCi/D3r3Zrp9josMPr1asGb9AQN
-	TOEMY66uR6Wy/KHw84bp5gm66ayqMrtrs4lAX569A2lFWvgvxb3Z0XNT+IIsA3QGgT/SyN2VcnU
-	WvWtBNN2pra5J0z5sPuWoZggAJtOnUOQlIeEYeUL/qepufGm3dV/P1NwL3X4mm/bf5Q2g8EtYz2
-	oxCLhZEm/uPNFXpyBaH+eiM2wjN46nywkHFezeKBLNnvdDA/dr5woEXBlXWicnHm6dhcwMkgvpU
-	xWvGXQ5+SZDTNRpVDcPJz5S2Np7VIFTMQw3gelNh/j7obTucBGEs9+N4vFAkvuP/lroiwcSFAiX
-	DdkY84uJRjnCKf8EO+UNmM86K7ZAP8PpvqzR/7WkOVkl8Elh7zPaGUIhNLThiTzAA8ZX963QxFb
-	Ax23c4/al6JVfmMjxwaBOKmeR9C7dwp+TL9DS2Ae82OPAx5l2pANyScPbbyg0I
-X-Received: by 2002:a05:6000:2003:b0:4a4:6f81:ca15 with SMTP id ffacd0b85a97d-4d1e9b20846mr24371442f8f.15.1796699674872;
-        Mon, 07 Dec 2026 19:14:34 -0800 (PST)
-Received: from [172.18.0.2] ([37.120.207.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435daf3sm27679015f8f.49.2026.12.07.19.14.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:14:34 -0800 (PST)
-Date: Mon, 07 Dec 2026 19:14:28 -0800
-From: Chris Down <chris@chrisdown.name>
-To: sashiko-reviews@lists.linux.dev
-Cc: Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org, Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
-	kexec@lists.infradead.org, Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>, Frank van der Linden <fvdl@google.com>,
-	Tarun Sahu <tarunsahu@google.com>, Samiullah Khawaja <skhawaja@google.com>,
-	Suseendran Bhaskaran <suseendranb@google.com>,
-	Changyuan Lyu <changyuanl@google.com>, kernel-team@meta.com
-Subject: Re: [RFC PATCH 2/3] memblock: add memblock_phys_alloc_hugetlb()
-In-Reply-To: <sashiko-outbox-255195@kernel.org>
-References: <cover.1796592593.git.chris@chrisdown.name>
-	<34cde057de08e05f40a6b0e52e859d33e35f4595.1796592593.git.chris@chrisdown.name>
-	<sashiko-outbox-255195@kernel.org>
-Message-ID: <axd2FNBrnj0e2zS3@chrisdown.name>
+        bh=uZDeMuCysnxWfK/9VKgV8Xc/nxCojuXKT+D5G1vVju0=;
+        b=MRP74/jTse4Dzu2coZ4rqh7DZ24bhlqncJrmqZsxzg+eEO3F9odaDFXH+J0BXUE3To
+         6jlpPaI28tAC0hktzX2RlYYdNk+8arJIVY9RYLCHdgyBwC2itNSKU1/q7k8OxZtsEuGN
+         sv8PqjcU7/ST9PQnMeBvN68qz8R3W4eISAVcwICiPahsnmlRWOpkciYKP0Ll8rIh/Q/1
+         DV/FphnQdpwkCUGDjfRYZI5/SW7eQir/85FYP7IRS3UI8aVcCss549Gz/epO4jwG18At
+         UGlQRb/Sfx09eHXwlWczp4MDOY1tw0hGNJKhROYDpq6alisEEUsj3eDbcqhdi6RjIiTf
+         lAsg==
+X-Forwarded-Encrypted: i=1; AL+hErHdVmJY/TVT87nu8wQ/4Sh8WKThndLJFEVFbVK3UDsjpzuKVcX1omlKMhcg/+iP/yExMc2QuDyeww==@kvack.org
+X-Gm-Message-State: APuU4Z+Zp28IMUyKH9w3Uz8LfeYpyShRWaTLISfw4ysfvZ5gPctzEeUc
+	+/1GP0hZ3j3pnRSHnNvw5F6Sp5Mh+FZf6N3X7nGHtzGiMOymum+5bP3VFKUuau4V2yPMGd8PECq
+	0E2Du2pUcQ6cEn2YJAdtc9VHJK6fyXznkyW11y+AZ
+X-Gm-Gg: AZFdTZdfDtMyc0bnf3hyH8/fuMAWbySxKc1nxjwtkg1KxileMIHQhkXYOGdmNTFBXwt
+	4IE00IEDXCXnhEsdhQ0vkcWyHoojoMLBeGVY0sonmRjSt4kuV6ALRUfZJ4kIUvEoaDdj6Z/q1It
+	QkF23xZeZ+4l3CAj53GONZvjEqUrX+Zh0Jd100/Kkrs6I8KzIGkRiOUu0DYepDHyEhNEFKrqiU6
+	RG4xrvxdrhWcg1zFYTISGgTU5+scn7+e6TrGNopLybWl8ZEjZqGXcXBTT7+SSpXJqasBDsW3Y+X
+	4txlLkjZ0TwxXZgTuC9SslFOx0XtFSKanZkubB4Hk1p+95wWwD4y7FmCkrPBwHEMkw/wL6KbfhR
+	nVOCVY3SxjPKTYqmR9AobPBco4SlhiJlZiTN1g7rOpIm5TJLD0LLfdqG00V7u24q6HlQZRt5R5W
+	Wennq7OsA2iFGfXE7k
+X-Received: by 2002:ac8:7606:0:b0:55e:6ee6:d0da with SMTP id
+ d75a77b69052e-55e6ee6dbf0mr442991cf.20.1796700021149; Mon, 07 Dec 2026
+ 19:20:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Rspamd-Server: rspam04
+References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+In-Reply-To: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+From: Suren Baghdasaryan <surenb@google.com>
+Date: Mon, 7 Dec 2026 19:20:09 -0800
+X-Gm-Features: Aa3M54p0JbLqtbuMnfGHzn_r4qdd98eUbfzRG9xaJ32hXhxmpIbkCOVLujt5gGc
+Message-ID: <CAJuCfpFJszXAKgoHiAVRGrfC5A1Gi3f-OqgqSdepgpArX3vqJw@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm: add try_lock_next_vma() and use it in the BPF
+ task_vma iterator
+To: Chuanhua Han <hanchuanhua802@gmail.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Chuanhua Han <hanchuanhua@xiaomi.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Barry Song <baohua@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: 639o9zo3gyonqbc8omosjk9jwnxgax3z
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7E17640009
-X-Stat-Signature: re6ecgqap6udt5xxmgtg4x7yqtfpmwfq
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796699676-171160
-X-HE-Meta: U2FsdGVkX18h9FPa1z8Rpr0YOy3KvPjI1Dr5ue6ibovvLpcSuUaejV/3fxYU0l8QOl4Bhkt3+0ErjTGQ2+ubxgddbl0tdTApJpKqHDGjeUIHhBTalOYCdIOAC+1Dise+dYgnLsEnnsdESPotAO79Hba5esjMJGj4Zx8ZTpf53p2GbB37zAERekPlciCjNdpmfcCY777xdjxG9jByNLHs6gsxnTPXslbP7VVOo9IKMGKYpdJaSd3JlHizYPH+UOoJ+lvIsC89LUFOGwk8LGmwPEkgV0OFAzsdvpMkPM5M5BmUyqWtwfu4RNuWVF/XM341aKbwn1BqILCCKEjLZkhy9tvH7XCS0tleX0dmehc0ITf2PfRimbNtl+xJx7j8iKxNxTXSArHY3QHdCObx4YzM1hveoTV4eLmHfiZKzpn5tLjcx1JrNOtyZSy4/6dSIPczlUSXV72eu6FmFWH1yWBoxFVuxfj/ScjEf/Y8InPMTjLafjyeQqgbP4DDzC5cMHzW2d3FEZvvNQlReM7ECF8/7khNwxZfa9zL0ukxHsjOxg6QkVSGrZEZoig6hwS1AmHsYGjENwXugCwI1ZdAuA0t2asrnv3KXugj+1JudXNn3F+V0UMzLv2gnOM9wGvt0kNgXSqY30WUVqtOTZFCJFKg21bbn20rsaTdBU5jInKWMI12Zj55+6pGn8qOWzWufmkacu8dLvS75o3Bk1PslgWrRRQF0kpgjt71UL6Cums3wcDz8YBeChEXlqEz1KqCZQT3PqIPofh46jRv/EWlJO7jUcZQRLnc1kmx3VpGlwEDzoGanKmgaBowNqqZw0REcSHvhjbCslu8GfthumMULD59J2/f26l+TyqZp15e6zChx0aDVwKLxqzanc6izuBKwv7Gk205gBT0ehN1Lfjq0OZjBP0khX4BwwAvK2DUibxG5S6ENiWru19JWMVCSntbCeWbJiPr3BB7T9qemVfkfKc
- wObQq8T1
- skWRaEHoVZxDtwpXEdy7bmJDwsudK5AhL3gPkiGDd1u2k4ZLBTFwd5O5KcGccXiJ/INXoTpmnjSx9h+XA4wsoGufhdeGXDK/L+GSuSGfEEXJvD9FZyz/M2FESOXPj9NgZqW3FNnvmYYpwh3iNnKyRAMGY7PGSosBC4ciA1j0KF1tvVxL7fdNFk/v7jAnjdaR+/m9JzhXmSlTa+f679wJyLqhKjr6kjWhr/gG0W+IIXkm2b2JVkDTfnsvEkgt+W5wkABmQ2zdmgYhYZlQGktmfQaAFVjKi/4bQ7nhVKYPdmUhvZCAVWI3dBfzGwSNsle4CO7XvPFH1AguSEdLnl4W6cE2Up5PX5EtuAS2s7vmHxcA03GAWqxNwbfjjkyWtAFlxAF3CDhk0WYg62H4/32dAdrTmRzpIjKNIOhRv2qW0yAqxCeB23xHXm8N34BfVxfmHMoJ1jaUJApMr6yqSGID11K20vAbbJvs6Xau51oeDiV8+/f4d2qPaVKkLjv1oex26POmZnhSP57CBHq0l17QknsWILWwpPT+R1fwH5FOxIYkWNZZnaYuEKJj3ooLkJB5lh7xVm5OzhOl8u1GwC5j032CsQUCD8Wezw25CT1WE8z+36Y3NfZAuY42PDfclSmsTrEV51E++lJ1TCASf6HH2VQxQwKfN2mKf4/s5iI3dglFQ+BVh7bNZMawTBAIvt3dHb/iAr3UEjnlwSIkS/jArhJ58P7AvHJDoZHVIPG9QwazC+gX1Tap4SWM1tPkYldOG/6fwiD9qsj6dZ1w0mhS2wzcwlbtetT7tZwk7FbfBbRUG+z2Wssiu5R5f8FavGNsXC8kvOOndPhcdoWV2SlZZzmWdX1C57GyiHTnZAftSHkuSau/kn6pI+IYzhA==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: A2B98A0012
+X-HE-Tag: 1796700022-456813
+X-HE-Meta: U2FsdGVkX19GisE0Mxt2HW3M2kIw+tdDuIlIaEUgqhQ5c2Wwf5QFk9ftrXdXtdFZ/aVy+OgUAsl4q9uldU4CBPDRI9oHER9C8Fj6zF5vbyjRmy76z03OwfQWGhRCaZL95kX0Vc/nDqmdm/vLprBy9sJiYiS9LMTc733HMj7ws0kHIVZ8DvRSS9Nm3A9ZSwLEPRUn6wW9yeVybTK74ac7b1inxcXKhreS3NpDBOm5h5/kuwaPavIoLVFVOjzWL6Vpzum9LSSnJ7d7bsb7NUjQK69PYO8SIiALSB0AKVi39gncC9XNrCcqlyrLWFTlnqhtzTPr0o6Mmse87h/3Dt8fPB0z2cMfGOw9VsnGJpkfFPGIu9AwYu8sK8NlzXgRhjhcstl+p74PfMXHt8RsNAfWmPjP8ddOpZC2ghUA4kVSvffoNI60lF+7oadNhKkJNbTaHPTjIijtUb8jAcCOzoRS9jsNRvFK7QYM7yC3uK77mCvh8EiL1DVrOckRpxaKuY5TT4PE1ogLaozQZJGDnufYw9+1WikB6c0/JeK4/wKMssjCWscsKUmd/YsbVtpwGz0XpjNmdQdAMg3SJnBsoltWExlGo9rC5mts42PxbavgRVwgBAom7eEEdp8x3x2OKCMWvuEFTLpW1+wHNaHv3AbnmivE+94J4p2BYISH4yp8uluxDtPRGLjhCp5SVPm3aQvXD/IPwiDv2+EBTJmkD7p0Z/zpR3D15qtQ1gxAxMt2V30WYsar14MOnhDEWjtxopJW5QYxMlM1ip8/iNhFe42tc3mF+6gAM9zeT9k/YYfYYzx8ywa6lB4cpx60qNNer/Nkvb01+i8RGD2B1amqVteJaNPrNKwPWGbB8pW1UW8wTmWmPGb71bJXAfCDXAGv03G9nnMucNCmIZu47XCiMNDDjulmauo6f61ShzdncFC9KRWX0s9v+6Hhj5dMth3oNuLm2yqrbQplgzbJ2x7aRAx
+ aqv33Jnt
+ 0/Ft2OIOHtFIoaoOf9qwNfXo7tISZES8t72OLB5u9zpCfBvw18Yvg5VgbkHwEni4OKmV1fNWWjZtFn8/JQ+W+T3zrq39MkLxeLLJpU6aOChY6FeQ3mvTkXSrD2hiWEfHkW7P+bVf2EnG65kG0OXVYklvfVgvMzitbgyQLUf5lgihZtPtFex8wlfsY9WuJjM04xOUrWblbYE5ThEY6fBJnR1KXlbj6wlHAp4dGL8wm6ukxRsYY2T4rNVgGeea8uR60/9lJ1SwY4tIkFEzO7JM9L9Y9Jm1Vg53SLvRt2Ox3XY33Hj/BqyIFpBf2zB2g4Vd0gKRd9u4LoJ4rCeSqHt/2XYr1qge7XtCuRHmBWnQLuflr9rUoAtIHsYmIiQ2dwiLzwmSjZK0VngpDWq3VveaXm5D5RjNwkRrD/3EPcW4EpWm5/iEDNP142NNAOe8fAsOqgKNp2XcpSqDgmnreH71jNZEP9T7pF7CBhvxKIwInKdZu3x+iUzFQoi7cHFACtweeqRfLhVgsoHInwnWCPjPRfBByr0cLPyOMT1C+VWpt1w1adz7LTbgVGPm8SEVyjkbpNqDsViM+xH38JA0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,22 +154,102 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sashiko-bot@kernel.org writes:
->For hugetlb_cma, cma_alloc_mem() searches bottom-up from SZ_4G with size
->covering the whole per-node CMA area (tens to hundreds of GiB) and align
->as small as 32 MiB on arm64 4K without PUD section support, which can
->result in over ten thousand full memblock rescans per node at boot.
+On Fri, Dec 4, 2026 at 7:40=E2=80=AFPM Chuanhua Han <hanchuanhua802@gmail.c=
+om> wrote:
+>
+> From: Chuanhua Han <hanchuanhua@xiaomi.com>
+>
+> This series adds try_lock_next_vma(), a variant of lock_next_vma()
+> that never falls back to mmap_lock and skips a VMA it cannot lock, and
+> converts the BPF task_vma iterator to it.
+>
+> In the discussion of the RFC "mm/mglru: walk page tables under per-VMA
+> locks" [1], Suren suggested a lock_next_vma() variant that does not fall
+> back to mmap_lock [2], and Lorenzo suggested modelling it on the BPF
+> task_vma iterator and naming it try_lock_next_vma() [3]. This replaces
+> the vma_start_read_rcu() helper from that RFC. Suren asked for these two
+> patches on their own [4], to see whether they fit his planned cleanup of
+> the VMA locking APIs. I'm happy to rework or drop them in favour of that
+> work.
+>
+> try_lock_next_vma() takes the caller's vma_iterator and an end address,
+> is called under rcu_read_lock() and never drops it, so the iterator
+> stays valid across calls. It locks the VMA the iterator found with
+> vma_start_read() instead of looking it up again from the root. Since
+> vma_start_read() leaves RCU on failure, it takes a nested
+> rcu_read_lock() around it. This relies on commit 44926897b6c2
+> ("mm/vma: drop mm asynchronously in vma_start_read()"), which is in
+> mm-hotfixes-unstable, so this series is based on mm-unstable with that
+> commit applied.
+>
+> Once locked, the VMA is checked again. If it was detached, or no longer
+> covers the lowest address of interest, that range is looked up again.
+> If only its end moved, the iterator is moved to the new end. So only a
+> VMA that cannot be locked, or one mapped into a range already searched,
+> is missed. The BPF iterator already skips a VMA it cannot lock, so it
+> keeps that behaviour.
 
-Unless I'm misunderstanding, that doesn't sound right. arm64 with 4K pages
-always has PUD sections, and on both architectures that support KHO the
-gigantic page size that hugetlb_cma aligns to is at least 1 GiB. So it's
-about one retry per GiB of the area and the bootmem it overlaps, which I
-don't think is worth changing kho_bootmem_overlap() to return the area it
-found. Or what am I missing?
+Hi Chuanhua,
+This is very much in line with my planned refactoring but there are a
+couple of changes I want to get in first, which I think should make
+these later changes cleaner. I started the refactoring over the
+weekend and I think they've come out quite nicely. Let me clean them
+up this week and I'll post the first version either late this week or
+early next week. It will include try_lock_next_vma() function which I
+think you will be able to use as is.
+Thanks,
+Suren.
 
->Also, both the comment above and the commit message state that retries
->scale with the overlap or bootmem size divided by align, whereas they
->actually scale with (size + bootmem_size) / align.
-
-This one is right though.
+>
+> Patch 2 has the numbers. In short, a debugfs microbenchmark of only the
+> lookup and locking, over one-page VMAs (the worst case) on an
+> i7-14700, goes from 68 to 39 ns per VMA at 5023 VMAs (-43%), and
+> -38% to -45% across all sizes, with turbo on or off. Under KVM, a BPF
+> program that walks all VMAs of a task with bpf_for_each(task_vma) gets
+> about 37% faster at 5037 VMAs (504 -> 316 us per pass).
+>
+> Testing:
+>  - Performance: the microbenchmark in patch 2 was run on bare metal
+>    (i7-14700), and the end-to-end BPF benchmark under KVM on x86_64.
+>    Both only cover the uncontended case.
+>  - Functional, on x86_64 under KVM: the BPF selftests iters/task_vma,
+>    bpf_iter/task_vma, task_vma_dead_task and find_vma pass with
+>    PROVE_LOCKING and PROVE_RCU, with no splats.
+>  - Stress, on x86_64 under KVM: a BPF program walks all VMAs of a task
+>    in a loop while 2 or 4 threads split and merge random VMAs with
+>    mprotect(). No splats, also with PROVE_LOCKING and PROVE_RCU. The
+>    iterator resumes at the end of the VMA it returned last, so if that
+>    VMA is merged with a neighbour in between, the next VMA returned
+>    overlaps it or even starts before it. This happens without the series
+>    too, at a similar rate: with 2000 VMAs and 2 writers, without
+>    lockdep, about 1 in 10000 passes with the series and 2 in 10000
+>    without it.
+>
+> I used an LLM (Claude Opus 5.5) as an assistant throughout this
+> series. I have reviewed all of it, double checked the results, and take
+> full responsibility for it.
+>
+> [1] https://lore.kernel.org/linux-mm/20261201131135.2914944-1-hanchuanhua=
+@xiaomi.com/
+> [2] https://lore.kernel.org/linux-mm/CAJuCfpFP_Zno2pN9GkUGJFKpjbe1=3DYRF8=
+Qk5tWLck3uadgKFWA@mail.gmail.com/
+> [3] https://lore.kernel.org/linux-mm/aw_fpcuaRgHvMhpW@gremlin/
+> [4] https://lore.kernel.org/linux-mm/CAJuCfpEWYUfVOYKGzvRJoEsb9ny1SczEg7z=
+kgFRMwHw=3DcEc26w@mail.gmail.com/
+>
+> Chuanhua Han (2):
+>   mm/mmap_lock: add try_lock_next_vma()
+>   bpf: use try_lock_next_vma() in the task_vma iterator
+>
+>  include/linux/mmap_lock.h |  4 +++
+>  kernel/bpf/task_iter.c    | 44 +++------------------------
+>  mm/mmap_lock.c            | 62 +++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 70 insertions(+), 40 deletions(-)
+>
+>
+> base-commit: 7d1a16abe4cc5dccd21e3d6262e44433a5885d27
+> prerequisite-patch-id: 5dff458c923da4b2ce990cf4e1f009e7043d88bf
+> --
+> 2.34.1
+>
 
