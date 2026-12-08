@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6ECE606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:43:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC554606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iO0bwvel
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WY9PcqMs
 Received: by kanga.kvack.org (Postfix)
-	id 3866F6B05B5; Tue,  8 Dec 2026 09:43:33 -0500 (EST)
+	id 9058B6B05B7; Tue,  8 Dec 2026 09:43:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3101A6B05B7; Tue,  8 Dec 2026 09:43:33 -0500 (EST)
+	id 88E246B05B8; Tue,  8 Dec 2026 09:43:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 18A546B05B8; Tue,  8 Dec 2026 09:43:33 -0500 (EST)
+	id 72F1F6B05B9; Tue,  8 Dec 2026 09:43:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 977166B05B5
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:43:32 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2C3A680C80
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:43:32 +0000 (UTC)
-X-FDA: 85521084264.07.8CA810B
+	by kanga.kvack.org (Postfix) with ESMTP id 560D46B05B7
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:43:35 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id E2999A8B49
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:43:34 +0000 (UTC)
+X-FDA: 85521084348.29.869773F
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 658D540006
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:43:30 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iO0bwvel;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf25.hostedemail.com (Postfix) with ESMTP id 33DBFA0012
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:43:33 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WY9PcqMs;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741010;
-	b=gRqLhx39V+8eE1C3eV+QRnvs2aeDUz/d7igSBSkW4f8WoWNpHXQVA9lgCqKAi5sTMtRHZJ
-	QLeR+BWpXt9hGPJDxPOT87PIAPObMHbPmDsbN+qfCLfPP/kkhl1Iayg2KI4yH57osr1w8H
-	vFfd+p8eho1L1VEiLH+1Hdl3IAPA30c=
+	t=1796741013;
+	b=2rR3utqpmpCky9GDpB0Lb/hFHTzOQ0qrQUi0+9hlrMEF6kZeELCZRGt+a+5Hm70hQHiq8V
+	fz8P3jlfa5/iayeMdGev2t88Oc4+J82gXfNvMEu8045HyfTH+ebN4jGlpqu/u59l3NQWVo
+	yGT7+kYYD2r1yfiE+dvUp2Z10mMWDFE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741010;
+	s=arc-20220608; t=1796741013;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fUcnrP8sLXBFL74z5tNort1vqkV1Sso9HNbunjRg49Q=;
-	b=UB6rCHwmDhNTbS2NObnPZ+K/9TrrrXxYvVanZTlOCl0akxF+uMxAOsB7yAHYQPyx/fk5AX
-	nw4Hg/OwLN+gA/fWHFUGUfssHsBqmmyqX1uy6g0hIrTTDUogAWyJDXf0G8rXyZnRcVrnop
-	iPlHp0spj3n0n4bUUTm28ycZDbJvhHM=
+	bh=/Kq9kRXJ5qUy4/1TAeT+oeK+c+hJT/idTqHsV4/k+iY=;
+	b=R8MF9YIxde233x0jK2hTVTmbvx4AeMkVLQiwpQRZldIMmJICcT0V+cVPWMSzyNXnZh4io7
+	Jx1wOlTLAEZemZ7ElBLkLQ9tFCn/6zwRZuFILe3tMJm2/4r9L+BWxX6hQoqy5V6dvod2go
+	aUkm7Yb1dr9NOGomXCGPMQdWuhNbC/Y=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iO0bwvel;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WY9PcqMs;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B14F145739;
-	Tue,  8 Dec 2026 14:43:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B966B1F0092B;
-	Tue,  8 Dec 2026 14:43:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7B61E406D1;
+	Tue,  8 Dec 2026 14:43:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149CA1F00936;
+	Tue,  8 Dec 2026 14:43:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741009;
-	bh=fUcnrP8sLXBFL74z5tNort1vqkV1Sso9HNbunjRg49Q=;
+	s=k20260515; t=1796741012;
+	bh=/Kq9kRXJ5qUy4/1TAeT+oeK+c+hJT/idTqHsV4/k+iY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iO0bwvelEkUv7vH2yQ4P1KFUXEExpp3aHPXGJh///eWQB4cBhzwG0fbuuurKPxSyr
-	 wBCCrljxadJrgT02q4Ge1F73TKXAFR2H7BmaQTNAUQ2tFALE3LmijEUoRXQLqXNscX
-	 dQe/YpEwjFFT/7q4LnZVgXlPim+u2FwKY9bjUhzKXEecypdPEBt8K1J9dLpuGodGef
-	 qjZitqIaEmWzSCPW58ew4Zq1dn3hM5xsFPqU9FKfMoeS0L6EwLHPxN2twnn34VjGaK
-	 Ic6ZLkOqyq3eAmsVBP3zAYmdMNdZpuAZNiTpdCIJjv+0Ofc/WfI2yxh+v2wPpAqjz+
-	 yPRPqiLREZPRA==
-Message-ID: <sashiko-outbox-256783@kernel.org>
+	b=WY9PcqMst4mOcDoJs/45289vLTA9f/++3k0WzfQD4Z56Yh4jZybtv6d95neTOIgmd
+	 JIOT9oDfTVZkS7XtXxME+fIoEemsAdXjaOeFfIurPLgBI04jB0BOqSHGImpD2pE5CB
+	 oCm1yW7+BX9v96nb10+N+OXhGq0oAC1ie0SNplisaquXPtfb6W3aCRjhaKYvOlXahI
+	 5wr5dho5oPhIT5BCSTb6qMFt/iiTl+nSL1OBOtv2FpSZI0Kad3Ei5vuhfcC5eVOOJ9
+	 IDIot3xQumdvYtfsMz0wCjh2ePwUzBMp/jukm92qWFgohBRe5vozCwSkeHAhE0pq0u
+	 HA2UmQYcANAkw==
+Message-ID: <sashiko-outbox-256784@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/10] rust: alloc: sheaf: allow use of C initialized
- static caches
+Subject: Re: [PATCH v7 08/10] xarray, radix-tree: enable sheaf support for
+ kmem_cache
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kernel.org>, "Miguel
  Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
@@ -79,26 +79,26 @@ To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kerne
  Rientjes" <rientjes@google.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Uladzislau
  Rezki" <urezki@gmail.com>
 Cc: linux-mm@kvack.org
-In-Reply-To: <20261207-xarray-entry-send-v7-7-a49dd24aa827@kernel.org>
+In-Reply-To: <20261207-xarray-entry-send-v7-8-a49dd24aa827@kernel.org>
 References: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
- <20261207-xarray-entry-send-v7-7-a49dd24aa827@kernel.org>
+ <20261207-xarray-entry-send-v7-8-a49dd24aa827@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:43:27 +0000
-X-Stat-Signature: 9g93q399zarktih9945f7qkqpkjxp9ip
+Date: Tue, 08 Dec 2026 14:43:29 +0000
+X-Stat-Signature: pwbj7i3uc8kha1gj6p9hwdemgrh4m3uc
+X-Rspam-User:
+X-Rspamd-Queue-Id: 33DBFA0012
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 658D540006
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796741010-603824
-X-HE-Meta: U2FsdGVkX1+YKGIxTXcdY1uO8eDEzQqb1jkj6EQxfqwCMXVGxLBm/kDejfAiYQrgJorEv+xo2yOmHh7eLO2W3sE8YNC11P7kSmaeVg5GnCs2jcId0fRv4o0w4Ij9LD+psiVGRzRz6Qy3RknqFyHsWN1xslbM/9B1dCZhw3kw9dZkFlyKaC6MgFj6yw7XPM7Jbv1oGCCjZHMfiZPpGQ2d+HUqDUZ0ikFz7bVn8kFceV2di3S3G30+N2bXMcq7Nxuv9M+KugDcG/t8oYuotlYW8uLa15JiS7wNDoQXFmHF8l0RXyUcyxrfOsDcdA6LBY/5FiQ91HmPeCE4Pn/vPsMzNXZQSLBZg4UIeoUNhnZF2jeHmY7ym8g4/qWiQuCviNwZRaNG0gxnGPduqS156MpK3fpuFzRoCwCGWKAQnn36gTlmD0cXE/rM2UgUZfB2FTeBmGQphSWfx9bjfE7kQkp26PdGgQlOEFUSJkS84dMupv/1WesyQcqeU5S8pQX2vujiZG/1IQNR9HP9uGHHOWAYa9qjRe8zp21n2G8Vkch7V79h4HZBST1xYRGYaaYyDs5xx525KF/HDezAY1cf0No2a47Y63jGnH3xLezVP0OZEUJ7/7pCGpmSYE7YVc7Q1ZIKJp2mwW4jsuzRteTSQWNIanEKATkXXz1BIzeJcUSdbhGLKZBVW+22+xmfXWZd1kJX2EhTAPQkOzmHbdbdWHYsVIM4MBPyhydNQOEFiCNE0hxXn6LlEjIYLi6XeFkVgGplsdhZ5wL2ZF0k7LphKLMSibn4kRNkSvpY/auywVqudydJMDVHG7xRmcnOa3MRL3dXo7BQXOjjp7W+vWWHPA9TMhS7kIESOm6h+45SW9e3l7aS0cexcKdOgI9z4E/qNF/L8yYI8EJbn+p0rhlGJJE2RIjkS0HAjr06ZVVLStTFLRnK100qsL5k37Y8dxZPSNXxisaOxLbh7giuaZxz57Q
- cSKKIB1B
- SN3lIctzP87A8vxRv8kYhxQs2WzEmyO1Z1tXC6IKmDrb1ZcQpLBFRFkNTDZVjmbuO+1+fYQ+eA565+x2Ym777+2oKUxFsVTW5M9cZ3uojAzECeW9HfL3dTbqJJ57p8peKFSjtv44RJs8PmVl5KuYrNkzcpWPDrpNfY7z7NScX+/dSd4kp7H3NxG9Im9ORvlvUBJVYFEo1IADHXpUAPFWy4fT6M4hlbYnU9/LmMA1FzESQC9e7Blx4onTlDV8iBwiEz8WMtjdkYB07vmQ/Wnrh1YFW4vUY5twwLF1stKW0zW+GCrVvN4MLojmhibznpcXkSrlG12pEE+jetKs7chy4AUOuBa+ix3lSVdhyygoIHWzTAc1fcjrjWQ6uGwIYMXqqvGBXz+FlfK031pmLkbQM9vSrpMyCqD40lIXGdryq/YPHy8lPRXZYValSeCV0EIr4shhg4/9zTea0+CKJPduRApfJ/Pvp6LeTj8iVWJQkBmoQ+yGhYaegQLmjvRdhcFIdiemoZtncMna4Ckrrnh7Zj0lP2HFBRcBFvEZNmwKqZBvJPMFucy5DWwB1/pfO4fXhnA/3S9vzRWDt9AYBxVZHcWPGmv+FlXtVeqoC5FbYWKrkhc3xyXVv/GSpUl2bFPZuUWN/Xl1e87sliCl5CEgF1h6mDvuV9HaXKMTkrV2GFtgUPJhJZ/E095e/m2dZHQx8jaE4JLO5wTqu0UNmtz30PZX+xcQq+XGgaMnWo7efc9rHJwT2ShNPWk17ALoXnp89lmy9iPUljERQSv9pZPRUKTlEKA==
+X-HE-Tag: 1796741013-727186
+X-HE-Meta: U2FsdGVkX19vg+n68U/334VD2OY9/se8a/BJ2pwv7r9qNvDofBVBe5M+MUg8uHErJyWG2g5XJ0c4Hdg8eY7ep8poIhidvpvyQP8o6UVtlkFlAfcxsxQ0YdZdnx0+3nEs3JYsY2BaVMWksWr0zxXir+VSbAUqRvro5MW4kfkyHcwA5zQRKtZstUOrmUtUvnRXvcevwnTV/ZcWUDaVj5lpykafSfR7sTgjFFGIld6kKOITX/TN2E+csK6UgO9aumHjrnoErPqLO/AGYwft8RhCAeMafotLdIsTdjWH6I/DDwr/p1hPewiqOt4Od2UGiomumeh3IrF12PDlkPkPbcPT/r/DxLE8ts/FTG8pKkWNeQYCwTM/49D4/3RVGx+F+iAix3GDEE8Mf2lIsu3sx9GOKrucLG4eGLaBcXyCbDRI4uhORAZcbWa4QiDW22Tkav2DEgZ2G3cN2dKDKQF32Szz6N1GzDxqSb2HZlOvX8T1h+5/K0KWkCujLcH1CisPZPBjq9v/i/BcwVfXc1TohhBMCQRPIfI09f4zf9MP72r6AlfEWUAfLWhkKaj4ga0dKvZ/AvnhRatiyAPdXSjmU2W6DizpjxC/P/K9PO6+eZ0oLLjUMBlpoKTUdgvBiVLa1Ng3EpOZ/2Bdn97JFqBTr0vGUOVLFh71Bx/zgUT3SUp5+gUNk+PE+z2CE5hSnWS2v3RCe2ZQPjOv8zz5rT16mTStwqbWEFKYgyXTZ4XvKmy3HCUlHpLgoqUblFufKN8F2cRdi/g813bsE4WmvqNXyu4h8q/wU1M3yNAcuuC5mAG/uK0PLMarUKNbkRx2B/Gr7LDxjLfK1k8r7uwL0Xr6hX8NC6p93YkYjEwpn1oIW32r+RT9GWwbC4wMHCCCtkb8+Jfcyuq3TRLJkj+s442CtP3Ww9zzwuohRKtJ2IgwImoqCKy9n0SJxENDR9PngYT1y6gG7xMmvnvq0Scf49T/CkF
+ pgoSnl0Y
+ BXRntb4vY8h+pSNQEAg39D2mzwghjf5lHmzh9Yhczc+FHAxXMI337kwf3VVslbhEonpskmoEjbrqfe4aBk+0AtXKiR1HFfAN86c905Jsjgm2WoJm1STTw0rPclGENdy/ri9o9Igi0gOyDljGR4Tdo/VQyEo4qyKCNEdhr+Iuas0EAHN9GplLmMDzz4qFPnFZdNVRpJ+bMNJunkk57YQYBLC0I0IIx3MP7gp51/zFBt7cecXxlnuwx+WMeibt8vsSlsnomqBXYHUT0yvtquWZR/UDzt3bQxgbX75G8Zluok0U0nQcw/Gysh/hg79OhgG29U8O/GaGAeyRTxs0b+zSlLTK4zxb1vSWdm14noRAmWuoh5btA6Nf9xtRkmAvNJFkKq3nWaP3f/kcPy4RW9moisyrme/44OuaPC6okv6xIm8MzvN7TEkdKmWaHNp9sFVlyUDFgHezaxX9PsN2fLBd4ENzT9OEYDVi62OSBBWEta80CBlQqJUnTN7rWStVaCDrTws4Kl64KNQw0RHud32sbairGc5wnNY4neTfY6T9LDAsDrIqhdNh2SFu/ow/QHWnFlzawUOf+t9HkTBYGm9YZNsXhWMkVQMfE9XB33TEfoo93PVX3P86Ia34f7ZFV0rlbhCcGM7h/ylIIZDsoVpkjypuVAGqVZPaAiII/jXmJRI10fvDnMW6tWyGY39rgEboAsJHDxr92NpF/mNn29bs5bRoFJbOGtawHVNQ8Bg4EyTuIVkeJyC8pCsdZCoCHf+17PBBzZCNYZlzn4A9B8SqNvgJJBnjeTUCyW/VaEOCzG/IcN9em1ryTX+TDeSy9SdpymPv/
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,251 +107,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] rust: alloc: sheaf: KMemCache::from_raw() omits ctor and RCU
-  safety rules
-- [Medium] rust: alloc: sheaf: runtime CacheRef enum bloats SBox and
-  Sheaf fast paths
-- [Medium] rust: alloc: sheaf: missing size validation in
-  KMemCacheHandle::new()
-- [Medium] mm/slub: local_lock in sheaf APIs violates Sheaf non-sleeping
-  guarantee
-- [Low] rust: alloc: sheaf: SBox::into_ptr() shadows T and breaks naming
-  conventions
-- [Low] rust: alloc: sheaf: StaticSheaf carries redundant lifetime
-  parameter
-- [Low] rust: alloc: sheaf: Sheaf::refill() reverses size and flags
-  argument order
-- [Low] rust: alloc: sheaf: commit message omits Sheaf lifetime
-  rationale
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] xarray: unnecessary sheaf_capacity=3D64 in radix_tree_init()
+  wastes memory
 --
 
-commit 3c17147c013f0d8898da53b45d0746f46b3bfd60
+commit b4d33c4fef159c0bcd28b6c16e700128aff3ad82
 Author: Andreas Hindborg <a.hindborg@kernel.org>
 
-rust: alloc: sheaf: allow use of C initialized static caches
+xarray, radix-tree: enable sheaf support for kmem_cache
 
-This commit extends the Rust slab sheaf abstraction to support static
-C-initialized kmem_cache instances alongside dynamically created
-reference-counted caches, adds Sheaf::refill() and SBox raw-pointer
-conversion helpers, and exports the underlying SLUB sheaf functions.
+This commit switches radix_tree_node_cachep creation to kmem_cache_args
+and sets sheaf_capacity to 64.
 
-> The `Sheaf` type now carries lifetime and allocation mode type parameters.
-
-[Severity: Low]
-Could the commit message explain why Sheaf gained a lifetime parameter?
-Tying DynamicSheaf to ArcBorrow's lifetime prevents a sheaf from outliving
-its handle so dropping a sheaf never sleeps in kmem_cache_destroy(), and
-that lifecycle trade-off is worth recording in the changelog.
-
-> diff --git a/rust/kernel/alloc/sheaf.rs b/rust/kernel/alloc/sheaf.rs
-> index 2d8aa237a90a1..f2ce4f2072161 100644
-> --- a/rust/kernel/alloc/sheaf.rs
-> +++ b/rust/kernel/alloc/sheaf.rs
-
-[ ... ]
-
-> +    /// Creates a reference to a [`KMemCache`] from a raw pointer.
-> +    ///
-> +    /// This is useful for wrapping a C-initialized static `kmem_cache`,=
- such as
-> +    /// the global `radix_tree_node_cachep` used by XArrays.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// - `ptr` must be a valid pointer to a `kmem_cache` that was creat=
-ed for
-> +    ///   objects of type `T`.
-> +    /// - The cache must remain valid for the lifetime `'a`.
-> +    /// - The caller must ensure that the cache was configured appropria=
-tely for
-> +    ///   the type `T`, including proper size and alignment.
-> +    #[inline]
-> +    pub unsafe fn from_raw<'a>(ptr: *mut bindings::kmem_cache) -> &'a Se=
-lf {
-
-[Severity: High]
-Are the safety preconditions of KMemCache::from_raw() sufficient for
-constructor-backed caches like radix_tree_node_cachep or for
-SLAB_TYPESAFE_BY_RCU caches?
-
-radix_tree_node_cachep is created with radix_tree_node_ctor(), which zeroes
-each node and runs INIT_LIST_HEAD(&node->private_list).  SLUB only runs the
-constructor on fresh slab pages, so C callers expect freed objects to keep
-those invariants intact and xas_alloc() asserts
-XA_NODE_BUG_ON(node, !list_empty(&node->private_list)).
-
-Because SBox unconditionally implements DerefMut exposing unpinned &mut T,
-safe Rust code can call core::mem::swap() on two SBox values and move
-self-referential fields like private_list to the wrong address, and
-SBox::drop() then calls drop_in_place() followed directly by
-kmem_cache_free().  Without T's Drop restoring constructor invariants, that
-returns corrupted nodes into radix_tree_node_cachep.
-
-Separately, wrapping a SLAB_TYPESAFE_BY_RCU cache allows concurrent C RCU
-readers to race with Sheaf::alloc() initializing the object and SBox::drop()
-running drop_in_place().  from_raw() should either forbid constructor-backed
-and SLAB_TYPESAFE_BY_RCU caches or spell out the constructor-restoration and
-RCU requirements in its safety contract.
-
-[ ... ]
-
-> @@ -185,8 +310,7 @@ pub fn new(name: &CStr, sheaf_capacity: u32) -> Resul=
-t<Arc<Self>>
->          // `kmem_cache_destroy` is called in `Drop`.
->          Ok(Arc::new(
->              Self {
-> -                cache: NonNull::new(ptr).ok_or(ENOMEM)?,
-> -                _p: PhantomData,
-> +                cache: NonNull::new(ptr.cast()).ok_or(ENOMEM)?,
->              },
->              GFP_KERNEL,
->          )?)
+> diff --git a/lib/radix-tree.c b/lib/radix-tree.c
+> index 976b9bd02a1b5..1cf0012b15ade 100644
+> --- a/lib/radix-tree.c
+> +++ b/lib/radix-tree.c
+> @@ -1598,10 +1598,16 @@ void __init radix_tree_init(void)
+>  	BUILD_BUG_ON(RADIX_TREE_MAX_TAGS + __GFP_BITS_SHIFT > 32);
+>  	BUILD_BUG_ON(ROOT_IS_IDR & ~GFP_ZONEMASK);
+>  	BUILD_BUG_ON(XA_CHUNK_SIZE > 255);
+> -	radix_tree_node_cachep =3D kmem_cache_create("radix_tree_node",
+> -			sizeof(struct radix_tree_node), 0,
+> -			SLAB_PANIC | SLAB_RECLAIM_ACCOUNT,
+> -			radix_tree_node_ctor);
+> +
+> +	struct kmem_cache_args args =3D {
+> +		.ctor =3D radix_tree_node_ctor,
+> +		.sheaf_capacity =3D 64,
+> +	};
+> +
+> +	radix_tree_node_cachep =3D kmem_cache_create(
+> +		"radix_tree_node", sizeof(struct radix_tree_node), &args,
+> +		SLAB_PANIC | SLAB_RECLAIM_ACCOUNT);
 
 [Severity: Medium]
-Can KMemCacheHandle::new() panic or create an undersized cache when T is
-zero-sized or near u32::MAX bytes?
+Does radix_tree_node_cachep need an explicit sheaf_capacity of 64 to
+enable sheaves?
 
-KMemCacheHandle::new() is a safe generic constructor that passes
-size_of::<T>().try_into()? directly to __kmem_cache_create_args().  When
-CONFIG_DEBUG_VM is disabled, kmem_cache_sanity_check() is a stub returning =
-0,
-so neither !size nor size > KMALLOC_MAX_SIZE is rejected.
+calculate_sheaf_capacity() already enables sheaves by default on
+non-kmalloc caches, giving radix_tree_node_cachep a capacity of 28 on
+64-bit (kmalloc-256) and 27 on 32-bit (kmalloc-128).  That exceeds
+RADIX_TREE_PRELOAD_SIZE (21 on 64-bit), so prefilling already works.
 
-For a zero-sized T, calculate_sizes() in mm/slub.c leaves size at 0 and
-calls reciprocal_value(0), triggering a divide-by-zero panic.  On 64-bit, a
-type with size in 0xffff_fff9..=3D0xffff_ffff wraps ALIGN(size, sizeof(void=
- *))
-to 0 in 32-bit arithmetic, causing either the same panic or (if slab debug
-or KASAN metadata is added after the wrap) a tiny slab slot that overflows
-the heap when Sheaf::alloc() initializes T.  Rejecting size_of::<T>() =3D=
-=3D 0
-and size_of::<T>() > KMALLOC_MAX_SIZE in KMemCacheHandle::new() would close
-both cases.
+Overriding capacity to 64 also bypasses kmalloc bucket alignment because
+calculate_sheaf_capacity() applies args->sheaf_capacity after rounding:
 
-[ ... ]
+mm/slub.c:calculate_sheaf_capacity() {
+    ...
+	size =3D struct_size_t(struct slab_sheaf, objects, capacity);
+	size =3D kmalloc_size_roundup(size);
+	capacity =3D (size - struct_size_t(struct slab_sheaf, objects, 0)) / sizeo=
+f(void *);
+    ...
+	return max(capacity, args->sheaf_capacity);
+}
 
-> +/// A sheaf from a static cache.
-> +///
-> +/// This is a [`Sheaf`] backed by a `&'static KMemCache<T>`.
-> +pub type StaticSheaf<'a, T> =3D Sheaf<'a, T, Static>;
+With a 32-byte struct slab_sheaf header on 64-bit, 64 objects require
+544 bytes, spilling past kmalloc-512 into kmalloc-1k and wasting 480
+bytes per sheaf (4x the default 256-byte allocation).  Even if a larger
+sheaf were needed, 60 objects would fit kmalloc-512 without waste.
 
-[Severity: Low]
-Does StaticSheaf need the 'a lifetime parameter?  KMemCache::sheaf() always
-returns Sheaf<'static, T, Static>, so defining
-StaticSheaf<T> =3D Sheaf<'static, T, Static> avoids forcing callers to carr=
-y a
-redundant lifetime.
+Raising capacity from 28 to 64 also more than doubles cached xa_node
+memory per CPU (up to 128 nodes vs 56) and per NUMA node barn (up to 704
+nodes vs 308) across all systems.
 
-[ ... ]
-
-> +/// A sheaf created from a [`KMemCacheHandle`] holds a reference to the
-> +/// handle. Dropping the sheaf never drops the last reference to the han=
-dle,
-> +/// and thus never destroys the cache: [`KMemCacheHandle::sheaf`] ties t=
-he
-> +/// lifetime `'a` of the sheaf to the [`ArcBorrow`] it is called on, so =
-the
-> +/// reference the [`ArcBorrow`] was created from outlives the sheaf. A s=
-heaf
-> +/// can therefore be dropped in a context where sleeping is not allowed.=
- Note
-> +/// that this does not extend to [`SBox`] instances allocated from the s=
-heaf.
-
-[Severity: Medium]
-Is it actually safe to drop a Sheaf (or create one with GFP_NOWAIT) in any
-non-sleeping context?
-
-Both kmem_cache_return_sheaf() and kmem_cache_prefill_sheaf() in mm/slub.c
-acquire s->cpu_sheaves->lock (a local_trylock_t) with local_lock() rather
-than local_trylock().  On !CONFIG_PREEMPT_RT, local_lock() only disables
-preemption, so a hardirq or softirq on the same CPU can nest into the lock:
-
-kmem_cache_prefill_sheaf()
-  local_lock(&s->cpu_sheaves->lock)
-  <hardirq / softirq>
-    Sheaf::drop()
-      kmem_cache_return_sheaf()
-        local_lock(&s->cpu_sheaves->lock)  <-- re-enters lock
-
-This trips lockdep_assert(__tl->acquired =3D=3D 0) in __local_lock_acquire(=
-), or
-silently races on pcs->spare without lockdep.  On CONFIG_PREEMPT_RT,
-local_lock() takes a sleeping rt_mutex (and barn->lock / n->list_lock are
-spinlock_t), so calling these functions from hardirq, NMI, preempt_disable(=
-),
-or under a raw_spinlock_t sleeps in atomic context and violates raw lock
-nesting.
-
-kmem_cache_prefill_sheaf() and kmem_cache_return_sheaf() would need
-local_trylock() with a fallback path to support interrupt contexts, and the
-Sheaf documentation should state the actual context restrictions.
-
-[ ... ]
-
-> +    #[inline]
-> +    pub fn refill(&mut self, flags: kernel::alloc::Flags, size: usize) -=
-> Result {
-
-[Severity: Low]
-Should refill() take (size, flags) instead of (flags, size)?  Both
-KMemCache::sheaf() and KMemCacheHandle::sheaf(), as well as kernel::alloc
-APIs such as Vec::with_capacity(), place the allocation flags last.
-
-[ ... ]
-
-> +enum CacheRef<T: KMemCacheInit<T>> {
-> +    /// A reference-counted handle to a dynamically created cache.
-> +    Arc(Arc<KMemCacheHandle<T>>),
-> +    /// A pointer to a static lifetime cache.
-> +    Static(NonNull<KMemCache<T>>),
-> +}
-
-[Severity: Medium]
-Can the cache reference be encoded via the compile-time mode parameter A
-instead of a runtime CacheRef enum?
-
-Because both variants hold an 8-byte NonNull pointer, CacheRef<T> is 16 byt=
-es
-on 64-bit, growing SBox<T, A> (and Option<SBox<T, A>>) from 16 to 24 bytes
-and Sheaf<'a, T, A> from 24 to 32 bytes.  It also leaves runtime discrimina=
-nt
-branches and Arc clone/drop glue on the Sheaf::alloc() and SBox::drop() fast
-paths even for Static sheaves across non-inlined boundaries.
-
-In addition, KMemCacheHandle::sheaf() still clones an owned Arc via
-self.into() even though DynamicSheaf is now lifetime-bound to
-ArcBorrow<'a, Self>, adding an unnecessary atomic refcount inc/dec per shea=
-f.
-Using a sealed mode trait with an associated cache-reference type
-(&'static KMemCache<T> for Static; ArcBorrow<'a, KMemCacheHandle<T>> for
-Sheaf and Arc<KMemCacheHandle<T>> for SBox in Dynamic mode) would keep SBox
-at 16 bytes, eliminate the runtime branches and extra refcounting, and
-enforce the Static invariant in the type system.
-
-[ ... ]
-
-> +    #[inline]
-> +    pub fn into_ptr(self) -> *mut T {
-
-[ ... ]
-
-> +    #[inline]
-> +    pub unsafe fn static_from_ptr(cache: &'static KMemCache<T>, value: *=
-mut T) -> Self {
-
-[Severity: Low]
-Does SBox::into_ptr(self) shadow any inherent into_ptr() method on T?
-
-SBox implements Deref and DerefMut, so ownership-transferring conversions
-should be associated functions without a self receiver, following
-Box::into_raw(b: Self) and ARef::into_raw(me: Self).  Naming the pair
-into_raw / from_raw would also match Box, Arc, and KMemCache::from_raw() and
-drop the redundant static_ prefix inside impl SBox<T, Static>.
+In xas_alloc(), GFP_NOWAIT refills under xa_lock now allocate and
+construct 64 nodes per burst in refill_sheaf() instead of 28, increasing
+lock hold time and making partial refill failure under memory pressure
+more likely.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-xarray-ent=
-ry-send-v7-0-a49dd24aa827@kernel.org?part=3D7
+ry-send-v7-0-a49dd24aa827@kernel.org?part=3D8
 
