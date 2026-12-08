@@ -1,147 +1,176 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97251606A32F
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E185C606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZPaOmKk
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=MDLMCZXr
 Received: by kanga.kvack.org (Postfix)
-	id 2146F6B05BB; Tue,  8 Dec 2026 14:25:46 -0500 (EST)
+	id E4C166B05C5; Tue,  8 Dec 2026 14:27:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1E8EE6B05BC; Tue,  8 Dec 2026 14:25:46 -0500 (EST)
+	id DFC9A6B05C6; Tue,  8 Dec 2026 14:27:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0643D6B05BD; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
+	id CC4466B05C7; Tue,  8 Dec 2026 14:27:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id CDA8A6B05BB
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4470FC01DC
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:45 +0000 (UTC)
-X-FDA: 85521795450.08.D7A9D8B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 143F51C000A
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:42 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jZPaOmKk;
-	spf=pass (imf20.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796757943;
-	b=phklc+M8SshQW11b9XFtymRGdBKcOFxk1HBz+ZK5bJN35GM7Y6oMVvDyQVPeNdAjjAylqN
-	s24PZhHT5UQq2KplNYpte0ok2GPyKIs2ui7/OWRrQmluDvUDYnI77ZQgB5najr1Z4W7KED
-	b6ShzkDmIzeHQCQj/+P5fA6x7UIVbng=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796757943;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 8A7596B05C5
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:27:12 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 287771C26BF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:27:12 +0000 (UTC)
+X-FDA: 85521799104.05.666C79B
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 369C240004
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:27:10 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=MDLMCZXr;
+	spf=pass (imf04.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.181 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796758030;
+	b=I8tK3bUhAvR6speE5C7rgnbY4WXQ0wqV9/NOOzFhuDd0Nsrs1aMiZzED1/H9xn2fiqE+E5
+	9nH2rC7VIo3wTzG00O0Im87DNIP0jnb1/9k6u/mmOmA8BjRc1kKO+Xq7Poa9f9tvZ72BPb
+	QKS1+mQADbh7rvSl7gR0nfPpJCEb6bY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796758030;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
-	b=DAZBmV2uXCNxT+O3jbkxoiSBtRPT9z+4oNDDmkZztE5ADn4gg/tQJdbbMk1jcSv1hdS4z+
-	K6Z9BxTqhagRc2hKIOCwH5wGc5Q6aJgzc087MyDtyuQHhuKcq4Asj0Ztw2Zy/5Nx6S1ybI
-	UDU042JWfiak1zhVjwb0HBTGqx/GgDw=
-ARC-Authentication-Results: i=2;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jZPaOmKk;
-	spf=pass (imf20.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4FB6A432DC;
-	Tue,  8 Dec 2026 19:25:41 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796757941;
-	b=TtoKEfddt2DHIcImU6n/zSU5cyLNrc1xKp7cTAYfzOu1q9qXW8GKif4dIKPKAbCDscce
-	 XZuIgM5BKqE+fpVwu8ms36pBv56bzaaGzuRmUJBROLK3X2sVgVw+qq1voI9jnMKARKVVI
-	 xR/WdGNvwMJRnmhay/b/S14uQoaG8UbY/+TjtuDq0/S4xzrSXhcNDNVt8ty0YiqCNOOPH
-	 PUfA2oBLvWGTFkPqYfniU06B+z9YKxMPTgJQtU4PXaZyWkdO3IQu9pCI7Q2FeOXIgQfUy
-	 1bjmNJrJDEpNFw9/nfT5arhUzZl5iWxnAyXhlMv+avObufdJ2vPNOfskrIXInSpPsJw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796757941;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
-	b=zuFrmiKMevVBfU1TXNNeHWLyQA6inmAUjZxIJuSl1xW3yiY1OXm+xtjmf4ZEYR3f3eO2
-	 4QBTXS5R1gbfV1rBNZ2RiUgiiM0d8yo6jmMTtghvg0c0tSbO54O/g338uFQ8iYbsoBrk1
-	 +sQE18ECUh0I5Cy1d0FlK80iroktybzx2I/ctGRutJYTjs1PZn6mtrnXN7qnNj6nkTo5l
-	 p4v4KMAp/FhL9KhekG7nqxjJpZxulOMr73THLV1F27oDn8JbHyoN5F7d/GBA9irvONYYw
-	 46jm45DHouNzh0+WTu31uMVIOak1IV8cjImkJgeFlRQfcyrDJ+JD1T1rHWkBv3yWe1Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 18B5F1F00A1A;
-	Tue,  8 Dec 2026 19:25:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757941;
-	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jZPaOmKkI3am8ZcYLMbNBNu3twdTgF4UF9agaAuqpgkq4fZ0xvKU0YJmHRaVNLuxT
-	 4V4YGnm1W2nEzGPF4EX7Ba2LEylfE9OdwKv/MlVswQTePaFNIQCpKMno37AFevNFTm
-	 La4aULYm5Vr8UPo2+inFCttSmSf4kTkmQi87kf8jaRUBGJ79T/EM5N80nG2VBrenyd
-	 Scq+qUcgnbbCzpUJ3S9SN59AzD5Zb+rGEre+pcmNtSW80/u/vFj2c8itsmSpg14Z5w
-	 oYaoC175ewW8Px6W3RkUwXydNbAMrso98uyC8G09C/enT+rHk/m5CsDmHkLu6b4AK6
-	 Jt3y4/15ONXmQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F093551515;
-	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
-From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 03:25:25 +0800
-Subject: [PATCH RFC 8/9] mm/workingset: drop the memcg ID and node ID from
- shadow entries
+	bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
+	b=xpsEaUDlaoY2dByG9RgXaWIeQmzAoO58vgKZgxUtasZq64kaP9FAYEt6y6QeFMMeNG4DSQ
+	dGbBUGCHhKlvnH/QttWpCaYhrMHpvWGHoNd1jt3zK3xSToMRnZM4K2sktSdj+EgDMDm/iI
+	+fSqxZmpTnEOBBh1KaflMsUN3Dn7ioM=
+ARC-Authentication-Results: i=1;
+	imf04.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=MDLMCZXr;
+	spf=pass (imf04.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.181 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-949680e6d83so20430485a.3
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 11:27:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796758029; x=1797362829; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
+        b=MDLMCZXrHl1/VZAAM0A8g9wysftxi2OPNZG0o1POFM5z3m/kU/ON6zEU9OduUeXHQF
+         bWUP4eutuPpL6ZFGJTHSSzWezDX5AsvQ0xc+uUNG19n8KMNt8YGKYPLHUH9x+Sbre0Bs
+         xpppQ3JU8zpeSaylzLnFdlsstQ7x0ZYIj5areAPCIxc8xTq8vomCtc4Jsb99E+PYIC0B
+         qMMIuhnl21EjxrwMKC3ZT6QyimYAQiiLbKIpbWSS7Mm9T5frTuV+IjQm3DGmiEdUzd/1
+         3Xip07rOdSCQd2bu6+jCzoNg3+ScvLRyHF3FlxvKwhFmUkYX0io7Y86UfxDZDtcMsm0P
+         /hEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796758029; x=1797362829;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
+        b=WB+6HkD9T3CoFNYC8iEekVOxlf4TVyz5PmKiGAnYzBUXpQ54aZN732+on/tiyN7eYR
+         YlBaIKvdc5jglZtPCGUrTF3ZG0ovxNihzbKwAbUL5Ex5REZRqgbwqzhdbFhxsZA+s/Lh
+         6Jjq2twEbHGl6hSjbkYlADsRYbbjoPhJHb4YQfhZDm5DgOMDimRzHDpaoAVQWRyJBi2I
+         hkDKN3fJdUeZy5iRE6xnTge99vjAbJoOfFheEz/L6mLgxaPU6RwxGWSqSdB4RaqNIVEt
+         3fclELlHY8eWMi4rzIkGoSEyVSxQloYxyb73USuisomO2jvbnkFHr0qi5uOMuBbGetWX
+         vT3Q==
+X-Forwarded-Encrypted: i=1; AL+hErGIzwmDu8kJ6m5x3xD24leiDY8uYFNzu0qyO+IE3nNNVG0qyXvIxWdwNtDxFymrunaShIl6PO21YA==@kvack.org
+X-Gm-Message-State: APuU4Z/YZth//qFrUUmpkCxBRJY3ZiCtK43sHr5fy/quVrnRctVKgQgl
+	x6yWUpl5Sz7/f/ShBZ5K+fLegSIzIC92FzKeiwdZjCG240VzMLDgkk0+wFmZqtCLhWc=
+X-Gm-Gg: AZFdTZc3O8Pkd32CXCYEN9BaGB60X8bSzScyzWmMCvoxlm6/ZSfijos2HJ86ry9QtoR
+	cxJWziQP8zI8/qW5hdJj++xTVa6Qdmo3epX79KG2LfvCuXppIrZeFSvbU02AsBJmPHJVLIsHehu
+	IVh+/MqViHk+kuBZS6AAHwGkbTEel2js4xkAh9bj1JaVCOrfa2ojOZH6zm3iqqiCz59dK6CD+1A
+	JFC9WcHJhu/TInOp5l7x1sFPfSwNUWo8Zyiv9EEPtSDjRj6uFru6Io+VX+DKr1mUFX5xzuwaXoT
+	EqONfWSqGSRw2FbkBs/zNyHR3Xvz1Nav3pzxghdbbI8g8h5xjzfCTEhCMRNsTI7VWtNr86oMmDA
+	V8aPJ2DDNL/RAw9bWKQZg5YgduwwhVU/ApZl9cQomHspXyzRFyTDYlBUnSa7Y7Iuw9Y0C73H8Ts
+	MGj0sGylLQbQiRs6ztCmS6Rx61OnmL7nRNuGiWRFTV6VYgx+Kqp3oeB4MJD6oZ0R8l0+ZoZGHwu
+	nczIS7DOymQNCtH/0hg+XCK7sgBOEtIB9UtKhvqTri+Xc3xMppxI9Gue5l17GHBcTp0l1EhaTvZ
+	2SIw8lx8s4RKMZvKdBgvqjCow7YtOZjP474tVBlOGctTjFdLaGm4RB5F+E7dy8EM1JL4kbIUELW
+	NEFL4FVw=
+X-Received: by 2002:a05:620a:2954:b0:94a:9a6f:a9d2 with SMTP id af79cd13be357-94ac2f44cb0mr94230185a.46.1796758029197;
+        Tue, 08 Dec 2026 11:27:09 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f82c7sm236885a.11.2026.12.08.11.27.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 11:27:08 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-objcg-map-v1-8-a896dc7ca970@tencent.com>
-References: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
-In-Reply-To: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
-To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
- Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
- Matthew Wilcox <willy@infradead.org>, Chris Li <chrisl@kernel.org>, 
- Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
- Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
- Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
- Jan Kara <jack@suse.cz>, David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
- linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
- Michal Hocko <mhocko@suse.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=22817;
- i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=K3HSWX1Gj0W81djsm3I7vWn8Sak1cM6SKzDzj/qT5So=;
- b=chsB4pCgR5tctpqselS89DIgDu47XZ6LnU6R7Psj1/6zVqUB86HNmAO/S75XF3WB7tG7G5nzs
- BG/m3RiiSYyCnuh1lWLnwlescttNxGmLPP2Aq+lgYSMCYXjA2hIA9AM
-X-Developer-Key: i=kasong@tencent.com; a=ed25519;
- pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
-X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
- with auth_id=562
-X-Original-From: Kairui Song <kasong@tencent.com>
-Reply-To: kasong@tencent.com
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: sw3qauwtqrko3o7zgf4mjm6a15633inq
+Subject: Re: [PATCH 18/60] mm/khugepaged: base the recommended
+ min_free_kbytes on common memory
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: gourry@gourry.net, Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <awMbTMt2M876rTy9@yury>
+References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
+ <20261120-private_nodes_v6-v1-18-74f5f9a115c2@gourry.net>
+ <awMbTMt2M876rTy9@yury>
+Date: Tue, 08 Dec 2026 14:27:03 -0500
+Message-Id: <179675802355.2841792.17344328811543103384.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Stat-Signature: sp97mecnecb8bsij7wtxyxwhrgpcsi39
 X-Rspam-User:
-X-Rspamd-Queue-Id: 143F51C000A
+X-Rspamd-Queue-Id: 369C240004
 X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796757942-865479
-X-HE-Meta: U2FsdGVkX19JzqXXaCSfdqOimC0wIoAkQfft2ayKaLpxrKNtTZlBv6JVIGixzJDeuiciIupW8cB7iZwA4YA+RxgxYO/8MZotaxE9/FNxMfLHWRhz8DlEj+aYuI2Pq0uWjv9i+OYLM9g4TLaplV+Ii5jqZHgVdRpRW+KSQsB9E+IBfJVORrZwj7wJZmDl1X8ahzoJ+3AQVK9lp1QBCC+/gblTqkGDVEyykjZhJygCiaVQDw8FbA41EWb9MfDHxaGWpd2mxkRXmb0+yqgd4iszksC++yG3H3x0ZkxoQ/dx2/PybHvEoOPx9C+vDmeJirgVpqqhASR09dsSj++fPcdogcdE4wp2wCqIFQWIcVNUSf0a7wEcJ5VtKjz9c1SdJlIPpfBA09m1Z6s5ncZoNRsJuKlipFm/LhxMtM2LM7wrAwETg1XyVvKtYakgVGeXGmtPFJHJNor9KZ6pEyaeMiFKDoXw2vMtHVQ11YvZ1IN6ymds1kH3brdCUTtEwwRSXWtpS4/sf8RbsrR7/RbQRUu/j3k6094WO6hjVp/mJM668/zNH2TgMwB4MkY3RvjiEKCY25Nym3KUCpIQl52NLoOabYR5wyyjbnZ+GcfWZhk19XFN7acH9aWd1kppBoFtGVA8KC4JTS3kDHDQOOvRIEbQoPFKtVN1hMQfJvWyvd6qnsHou9PpZyavWbGxRYeTZn+aDghI4fNczj0wtO0Pc+xWF2vSvK0piwlhLNvsoqfs+FQZlwWX4pOr3iN5AtzfNB/kItI8wrVnlkgCa+d0+nG3EWGizB5PjJSYSi/rz76BaepZpoV3rZ/2g7OFoRVOHReyRYUOcx/L9ueeGpVdEOJ/rmo54OTIb2eIp5XgAPePJ3kD9fWGDlEkny7C//cjYUNiE3tQV+ok81GfEU3iBPUw7Y1YDUrkgakBQsGw/Eq2jcZ2fcLsYDM970HQot4WMJkbksp7HrRCp4k7G1jGBwB
- idNPianl
- 9FZ5VUmY6pIGdUdNnGZeeAuvrErwdgTXEGQxOBRWWyBXqddu/IzHwKg5gTaInpqpG118Q3UFwAsOrkwesz/dHAyjZgk/z4I9Vx4nHxPRNQRJqOVdXk/cyPn+/b6VE1pDFp+ULXvdch5EN9szlHBuyHCjc+mVs6azdavTQ5pmbBSm6S5FDUID/nRbEbcOY86fFIvD5eSnbIwUTVdOTfo1EpH7vFH+c1DmLGsnX9RyW+ZLciTE0+naAC5KRH+luSL328+AlDlcu2Z0lG+Ge5xHzZwnxPVbLvv2o8v9KXZsc/aVyK/72+DtNGZvkNlyAxXMp4+q0xoeOQVme9bQ7Xj52QQ1UGU0PvAFVq3RVp3JTTgIgwUcxlw5osd86V6oHIfqGJToXNg/G+3+XI5/AUAJuagk6t+bGthMfTcnKlG+yFhHlxwom0SvW8Ndr1YI94UPV/BWvLTZX3t3/DoYzM80hgrmwlDI/i37Owlx0DHVczSvyddxlYdKPk5AWqKq2KD6dOTq5qNgbdkLpYCTxkkd7YncP2NP13SQAHnrBGt7jYojbv81Q9ATHW/M+/oSl6bQfmJb2pfzRoxCXQwsVecSRpOHDESgGHFX9qxv/xHlFF4zXeAruaYjA3JSVJzCQmntaFXvWEcZQmkNW1xY5VG6S2K6RoChnYraIYnQ2zN/ntgm8nvqefRB5kjnReFC76Eu7CsWwmS4gINH0Tsazk2u2mEmOI4i0A9V68f2E4dS+eJ9Rj/xpK4WdkZgkuA==
+X-HE-Tag: 1796758030-659367
+X-HE-Meta: U2FsdGVkX1/zNUWJrfRsx0PIXIlDfCd43eq2jdiu7kTdr2h6+sBHvOD606Far+fPBy7SHI/on6JL3t2omQJt47MX5iLtKjAiDqjr9QZe58XOihBnqFyDXhuDwr2JaYF+YX62Q956rsLITwQVEFtyBefsonO6Kg7fHZLG7P8DAlAFMdU7AeWwQAOkdtgMt3oY7n8XJJNRXiTG1Y3slyYwx1GdN6bRfpibFco2ECKvRvh5kgnc5PPSAiaTLsDZoTe6WJRORdk5EgLJpd3Jsmy7cZWP30I1NcEdWhMrtar1tD9YtZh2TPeXH9tHVk1foQWMBAson3WuRNcN8BA8kXQWsEEHmRuvVjd2icCQFSFJiIxYOuYopp7fI3QbcgDYySpHYCVeLLnfYT6zlBFIAoP+QIeFcL7p2ysNJ+hI+YGEf/z0cHRVXpLt6NbwarE6LEnOAAVTB/I9slSd8iQtFyl0H0COKHTWdoyZckM37+9Q0xvrILpKOI9Q168zlnd0obror69jmsYqndc/HnohBFT6OrN7louIqFBF5H3KUpzCjs3D4AdfIR+3Vi9H42PHfZj91os3OG4e0qMsqGCACYLcKfNXiYyyeI85JGx1w7/ZI8mhL+iWAHaAySHc8Zk5Bd53gKWfSK4wRi3khRXUQV2kPecgJdN5J/AqbvyChB0uoxAyETU0r25Tc8XWC5sRjcxwkm/H94d8FDjk89k41Opc2SPhTvMcW8Jj3pilveJxpRBaH1sCbvZlXz26MbzGggpCdw28tg6UTWYOr0mJ+SdMkmV88ypaqkpQVfqsYvGuXDCQsbm8zEaucpPU0IkxqyMr6WQJPfLI5UTWuymoHeyICCJLCdBkXe9scSYpCLQ+dP54BFJ/S84wUVXVk9Omer0m/C9son52pA8hgK3xcexFlY13aJ6zpG0cyLP/Pt7Z6Sa4UbYrnCRUzGHS/M2Gk/t671DAUKRlTzUaCoVFDpS
+ 3mA7iTb9
+ dEyrPt0umtjpUoJvuTY3BMTflgNnp+Ki4T0WxUFp/KoHP2ot+tKOyTKcV68FjbxsPIsvbUekXBGvOSCHobLkA4z8FlOl0FGRGSRqfWzvGbMAoITm02gjwMffLZNAeecRhrcUPgYInZS7muAvBRfPgqCgL2Ntih52553kDUeNO+s9a189yzsAZSw1sWjVZLA+DVqbnK7mIKHDU2tEzJHXPmtjraqqYbTPdMnIXwSjvY7B0Ylxipr53IcBLgO2mCuwL4ux8ltAnOcNuiPSfoyhbCmJmGzjPa4nmboQm+PgI9pCAKjAjl5CY7oseT9BcNbmfAmQ+gtYwTcIJ+v4l/n+yyr46UvNtJmtGd+vDyD39kyBHqTu3BJV2yTOOAic7stF468vmzzNCPMufz+GwpCx2X5YdOf3+XQSmot+F6h0GbqI2mQsVbDpj4Vgy98GBlMEH3AebBfao5VV1DXacrXROklgUBOhnzZcFPkzrDr2XHc3qKZT2L3YkFkk+Z6ObM1GOCgpYlGH3OdoXK4Dr/dsc9dl1Sp4I+3h5bgxGaXQLOlq5wrS+XYcOZnqAGGHJD00ONC7uiQZgR41DI50C7EWu86oQBDoj64BoiABETVcA4MCtGN8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,607 +179,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Kairui Song <kasong@tencent.com>
+On 2026-11-22 11:41 -0500, Yury Norov wrote:
+> On Fri, Nov 20, 2026 at 01:09:09PM -0500, Gregory Price via B4 Relay wrote:
+> > From: "Gregory Price (Meta)" <gourry@gourry.net>
+> > 
+> > set_recommended_min_free_kbytes() reserves two pageblocks per populated
+> > zone to help THP allocations avoid fragmentation. The reserve serves
+> > ordinary allocations, which use only common memory, so count only the
+> > zones on N_MEMORY_COMMON nodes.
+> > 
+> > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+> > ---
+> >  mm/khugepaged.c | 3 +++
+> >  1 file changed, 3 insertions(+)
+> > 
+> > diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+> > index 2dc4245814df..a930d99f89da 100644
+> > --- a/mm/khugepaged.c
+> > +++ b/mm/khugepaged.c
+> > @@ -3151,6 +3151,9 @@ void set_recommended_min_free_kbytes(void)
+> >  	}
+> >  
+> >  	for_each_populated_zone(zone) {
+> > +		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
+> > +			continue;
+> 
+> This is the 2nd time you add this check. Maybe fold it into the
+> for_each()? Assuming, you keep N_MEMORY meaning unchanged, that would
+> look like:
+> 
+>  #define for_each_populated_zone_state(zone, state)            \
+>          for (zone = (first_online_pgdat())->node_zones;       \
+>               zone;                                            \
+>               zone = next_zone(zone))                          \
+>                  if (!populated_zone(zone) ||                  \
+>                      !node_state(zone_to_nid(zone), state))    \
+>                          ; /* do nothing */                    \
+>                  else 
+>  
+>  #define for_each_populated_n_memory_zone(zone)                \
+>             for_each_populated_zone_state(zone, N_MEMORY)
+> 
+> 
 
-The xa_node objcg_map and the cluster owner_map/shadow_map now record the
-eviction obj_cgroup, so the packed memcg ID and node ID are redundant.
-Resolve the lruvec with obj_cgroup_lruvec() and pass struct
-workingset_shadow around instead of a bare value.
+After taking another look, we only seem to use this check 2 or 3 times,
+it may not be worth the additional generalization.
 
-Reserve one always-set value bit so a packed shadow can never equal
-xa_mk_value(0), which the swap table reserves for an empty placeholder.
-Timestamps widen to 61 bits (file) and 56 bits (anon) on 64-bit with
-memcg enabled, so bucket_order coarsening goes away; without memcg only
-NODES_SHIFT is packed.  A shadow stored directly in xa_head has no node to
-hold an owner and stays unattributable for now.
-
-Signed-off-by: Kairui Song <kasong@tencent.com>
----
- include/linux/pagemap.h |   2 +-
- mm/filemap.c            |  44 ++++++++----
- mm/internal.h           |  19 ++++-
- mm/swap_state.c         |   2 +-
- mm/swap_table.h         |  12 +++-
- mm/workingset.c         | 188 +++++++++++++++++++++++-------------------------
- 6 files changed, 146 insertions(+), 121 deletions(-)
-
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index 6d790558cb01..a949cb86b03a 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -1355,7 +1355,7 @@ loff_t mapping_seek_hole_data(struct address_space *, loff_t start, loff_t end,
- 
- /* Must be non-static for BPF error injection */
- int __filemap_add_folio(struct address_space *mapping, struct folio *folio,
--		pgoff_t index, gfp_t gfp, void **shadowp);
-+		pgoff_t index, gfp_t gfp, struct workingset_shadow *shadowp);
- 
- bool filemap_range_has_writeback(struct address_space *mapping,
- 				 loff_t start_byte, loff_t end_byte);
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 1e12e8f8064a..5cb0b270e330 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -851,7 +851,7 @@ void replace_page_cache_folio(struct folio *old, struct folio *new)
- EXPORT_SYMBOL_GPL(replace_page_cache_folio);
- 
- noinline int __filemap_add_folio(struct address_space *mapping,
--		struct folio *folio, pgoff_t index, gfp_t gfp, void **shadowp)
-+		struct folio *folio, pgoff_t index, gfp_t gfp, struct workingset_shadow *shadowp)
- {
- 	XA_STATE_ORDER(xas, &mapping->i_pages, index, folio_order(folio));
- 	bool huge;
-@@ -876,10 +876,10 @@ noinline int __filemap_add_folio(struct address_space *mapping,
- 	for (;;) {
- 		int order = -1;
- 		void *entry, *old = NULL;
-+		struct obj_cgroup *objcg = NULL;
- 
- 		xas_lock_irq(&xas);
- 		xas_for_each_conflict(&xas, entry) {
--			old = entry;
- 			if (!xa_is_value(entry)) {
- 				xas_set_err(&xas, -EEXIST);
- 				goto unlock;
-@@ -888,8 +888,12 @@ noinline int __filemap_add_folio(struct address_space *mapping,
- 			 * If a larger entry exists,
- 			 * it will be the first and only entry iterated.
- 			 */
--			if (order == -1)
-+			if (!old) {
-+				old = entry;
- 				order = xas_get_order(&xas);
-+				if (shadowp)
-+					objcg = xas_get_objcg(&xas);
-+			}
- 		}
- 
- 		if (old) {
-@@ -913,13 +917,20 @@ noinline int __filemap_add_folio(struct address_space *mapping,
- 				}
- 				xas_reset(&xas);
- 			}
--			if (shadowp)
--				*shadowp = old;
- 		}
- 
-+		/*
-+		 * Pin the shadow's objcg before xas_store() clears its map bit
-+		 * and potentially drops the last reference.
-+		 */
-+		if (shadowp && old)
-+			workingset_shadow_init(shadowp, old, objcg);
-+
- 		xas_store(&xas, folio);
--		if (xas_error(&xas))
-+		if (xas_error(&xas)) {
-+			workingset_shadow_release(shadowp);
- 			goto unlock;
-+		}
- 
- 		mapping->nrpages += nr;
- 
-@@ -959,7 +970,7 @@ ALLOW_ERROR_INJECTION(__filemap_add_folio, ERRNO);
- int filemap_add_folio(struct address_space *mapping, struct folio *folio,
- 				pgoff_t index, gfp_t gfp)
- {
--	void *shadow = NULL;
-+	struct workingset_shadow shadow = {};
- 	int ret;
- 	struct mem_cgroup *tmp;
- 	bool kernel_file = test_bit(AS_KERNEL_FILE, &mapping->flags);
-@@ -988,14 +999,15 @@ int filemap_add_folio(struct address_space *mapping, struct folio *folio,
- 		 * get overwritten with something else, is a waste of memory.
- 		 */
- 		WARN_ON_ONCE(folio_test_active(folio));
--		if (shadow)
--			workingset_refault(folio, shadow);
-+		if (shadow.val)
-+			workingset_refault(folio, &shadow);
- 		folio_add_lru(folio);
- 		if (kernel_file)
- 			mod_node_page_state(folio_pgdat(folio),
- 					    NR_KERNEL_FILE_PAGES,
- 					    folio_nr_pages(folio));
- 	}
-+	workingset_shadow_release(&shadow);
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(filemap_add_folio);
-@@ -4733,7 +4745,7 @@ static void filemap_cachestat(struct address_space *mapping,
- 
- 		if (xa_is_value(folio)) {
- 			/* page is evicted */
--			void *shadow = (void *)folio;
-+			struct workingset_shadow shadow;
- 			bool workingset; /* not used */
- 
- 			cs->nr_evicted += nr_pages;
-@@ -4742,7 +4754,6 @@ static void filemap_cachestat(struct address_space *mapping,
- 			if (shmem_mapping(mapping)) {
- 				/* shmem file - in swap cache */
- 				swp_entry_t swp = radix_to_swp_entry(folio);
--				struct workingset_shadow swp_shadow;
- 
- 				/* swapin error results in poisoned entry */
- 				if (!softleaf_is_swap(swp))
-@@ -4758,12 +4769,15 @@ static void filemap_cachestat(struct address_space *mapping,
- 				 * invalidation, so there might not be
- 				 * a shadow in the swapcache (yet).
- 				 */
--				if (!swap_cache_get_shadow(swp, &swp_shadow))
-+				if (!swap_cache_get_shadow(swp, &shadow))
- 					goto resched;
--				shadow = swp_shadow.val;
--			}
-+			} else
- #endif
--			if (workingset_test_recent(shadow, true, &workingset, false))
-+			{
-+				shadow.val = (void *)folio;
-+				shadow.objcg = xas_get_objcg(&xas);
-+			}
-+			if (workingset_test_recent(&shadow, true, &workingset, false))
- 				cs->nr_recently_evicted += nr_pages;
- 
- 			goto resched;
-diff --git a/mm/internal.h b/mm/internal.h
-index 375a0b378013..f055b1276ad2 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -50,6 +50,19 @@ static inline struct obj_cgroup *workingset_shadow_objcg(const struct workingset
- 	return IS_ENABLED(CONFIG_MEMCG) && shadow ? shadow->objcg : NULL;
- }
- 
-+/*
-+ * Initialize an owned shadow, taking a reference on @objcg. Must be paired
-+ * with workingset_shadow_release().
-+ */
-+static inline void workingset_shadow_init(struct workingset_shadow *shadow,
-+					  void *val, struct obj_cgroup *objcg)
-+{
-+	if (objcg)
-+		obj_cgroup_get(objcg);
-+	shadow->val = val;
-+	shadow->objcg = objcg;
-+}
-+
- static inline void workingset_shadow_release(struct workingset_shadow *shadow)
- {
- 	if (!shadow)
-@@ -59,12 +72,12 @@ static inline void workingset_shadow_release(struct workingset_shadow *shadow)
- 	shadow->objcg = NULL;
- }
- 
--bool workingset_test_recent(void *shadow, bool file, bool *workingset,
--			    bool flush);
-+bool workingset_test_recent(const struct workingset_shadow *shadow,
-+			    bool file, bool *workingset, bool flush);
- void workingset_age_nonresident(struct lruvec *lruvec, unsigned long nr_pages);
- void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
- 			 struct workingset_shadow *shadow);
--void workingset_refault(struct folio *folio, void *shadow);
-+void workingset_refault(struct folio *folio, const struct workingset_shadow *shadow);
- void workingset_activation(struct folio *folio);
- 
- /* mm/folio.c */
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index 50a4412fe2fd..ef938ecc78ad 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -535,7 +535,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 
- 	/* Run before memcg1_swapin() clears ci->owner_map (which pins shadow.objcg). */
- 	if (shadow.val)
--		workingset_refault(folio, shadow.val);
-+		workingset_refault(folio, &shadow);
- 	/* memsw uncharges swap when folio is added to swap cache */
- 	memcg1_swapin(folio);
- 
-diff --git a/mm/swap_table.h b/mm/swap_table.h
-index d333a7c2dad0..d6c424386390 100644
---- a/mm/swap_table.h
-+++ b/mm/swap_table.h
-@@ -143,6 +143,7 @@ static inline unsigned long shadow_to_swp_tb(void *shadow, unsigned char flags)
- 	BUILD_BUG_ON((unsigned long)xa_mk_value(0) != SWP_TB_SHADOW_MARK);
- 
- 	VM_WARN_ON_ONCE(shadow && !xa_is_value(shadow));
-+	VM_WARN_ON_ONCE(shadow == (void *)SWP_TB_SHADOW_MARK);
- 	VM_WARN_ON_ONCE(shadow && ((unsigned long)shadow & SWP_TB_FLAGS_MASK));
- 
- 	return (unsigned long)shadow | SWP_TB_SHADOW_MARK | __flags_to_swp_tb(flags);
-@@ -193,9 +194,16 @@ static inline struct folio *swp_tb_to_folio(unsigned long swp_tb)
- 
- static inline void *swp_tb_to_shadow(unsigned long swp_tb)
- {
-+	unsigned long shadow;
-+
- 	VM_WARN_ON(!swp_tb_is_shadow(swp_tb));
--	/* No shift needed, xa_value is stored as it is in the lower bits. */
--	return (void *)(swp_tb & ~SWP_TB_FLAGS_MASK);
-+	/*
-+	 * No shift needed, xa_value is stored as it is in the lower bits.
-+	 * SWP_TB_SHADOW_MARK alone (xa_mk_value(0)) represents an empty
-+	 * placeholder with no shadow recorded.
-+	 */
-+	shadow = swp_tb & ~SWP_TB_FLAGS_MASK;
-+	return shadow == SWP_TB_SHADOW_MARK ? NULL : (void *)shadow;
- }
- 
- static inline unsigned char __swp_tb_get_count(unsigned long swp_tb)
-diff --git a/mm/workingset.c b/mm/workingset.c
-index c6f62c1b1341..cadc97aea670 100644
---- a/mm/workingset.c
-+++ b/mm/workingset.c
-@@ -181,10 +181,15 @@
-  * refault distance will immediately activate the refaulting page.
-  */
- 
--#define WORKINGSET_SHIFT 1
-+/*
-+ * Reserve a non-zero valid bit above the xa_value marker so a packed shadow
-+ * can never equal xa_mk_value(0), which the swap table reserves for an empty
-+ * placeholder slot with no shadow recorded.
-+ */
-+#define SHADOW_VALID_SHIFT	1
-+#define WORKINGSET_SHIFT	1
- #define EVICTION_SHIFT	((BITS_PER_LONG - BITS_PER_XA_VALUE) +	\
--			 WORKINGSET_SHIFT + NODES_SHIFT + \
--			 MEM_CGROUP_ID_SHIFT)
-+			 SHADOW_VALID_SHIFT + WORKINGSET_SHIFT)
- #define EVICTION_SHIFT_ANON	(EVICTION_SHIFT + SWAP_COUNT_SHIFT)
- #define EVICTION_MASK	(~0UL >> EVICTION_SHIFT)
- #define EVICTION_MASK_ANON	(~0UL >> EVICTION_SHIFT_ANON)
-@@ -196,44 +201,63 @@
- #define LRU_REFS_BITS ((LRU_REFS_WIDTH + 2) - 1)
- 
- /*
-- * Eviction timestamps need to be able to cover the full range of
-- * actionable refaults. However, bits are tight in the xarray
-- * entry, and after storing the identifier for the lruvec there might
-- * not be enough left to represent every single actionable refault. In
-- * that case, we have to sacrifice granularity for distance, and group
-- * evictions into coarser buckets by shaving off lower timestamp bits.
-+ * When memcg is disabled, no objcg exists so we pack only the NUMA node
-+ * ID into the shadow value. And anon shadow reserves some bits for swap
-+ * counting.
-  */
--static unsigned int bucket_order[ANON_AND_FILE] __read_mostly;
-+static inline unsigned long shadow_eviction_mask(bool file)
-+{
-+	unsigned long mask = file ? EVICTION_MASK : EVICTION_MASK_ANON;
- 
--static void *pack_shadow(int memcgid, pg_data_t *pgdat, unsigned long eviction,
-+	if (mem_cgroup_disabled())
-+		mask >>= NODES_SHIFT;
-+	return mask;
-+}
-+
-+static void *pack_shadow(pg_data_t *pgdat, unsigned long eviction,
- 			 bool workingset, bool file)
- {
--	eviction &= file ? EVICTION_MASK : EVICTION_MASK_ANON;
--	eviction = (eviction << MEM_CGROUP_ID_SHIFT) | memcgid;
--	eviction = (eviction << NODES_SHIFT) | pgdat->node_id;
-+	eviction &= shadow_eviction_mask(file);
-+	if (mem_cgroup_disabled())
-+		eviction = (eviction << NODES_SHIFT) | pgdat->node_id;
- 	eviction = (eviction << WORKINGSET_SHIFT) | workingset;
-+	eviction = (eviction << SHADOW_VALID_SHIFT) | 1;
- 
- 	return xa_mk_value(eviction);
- }
- 
--static void unpack_shadow(void *shadow, int *memcgidp, pg_data_t **pgdat,
-+static void unpack_shadow(void *shadow, pg_data_t **pgdatp,
- 			  unsigned long *evictionp, bool *workingsetp)
- {
- 	unsigned long entry = xa_to_value(shadow);
--	int memcgid, nid;
--	bool workingset;
- 
--	workingset = entry & ((1UL << WORKINGSET_SHIFT) - 1);
-+	entry >>= SHADOW_VALID_SHIFT;
-+	*workingsetp = entry & ((1UL << WORKINGSET_SHIFT) - 1);
- 	entry >>= WORKINGSET_SHIFT;
--	nid = entry & ((1UL << NODES_SHIFT) - 1);
--	entry >>= NODES_SHIFT;
--	memcgid = entry & ((1UL << MEM_CGROUP_ID_SHIFT) - 1);
--	entry >>= MEM_CGROUP_ID_SHIFT;
-+	if (mem_cgroup_disabled()) {
-+		int nid = entry & ((1UL << NODES_SHIFT) - 1);
- 
--	*memcgidp = memcgid;
--	*pgdat = NODE_DATA(nid);
-+		entry >>= NODES_SHIFT;
-+		*pgdatp = NODE_DATA(nid);
-+	} else {
-+		*pgdatp = NULL;
-+	}
- 	*evictionp = entry;
--	*workingsetp = workingset;
-+}
-+
-+/*
-+ * Resolve a shadow to the lruvec whose eviction clock produced it.
-+ * Caller must hold rcu_read_lock().
-+ */
-+static struct lruvec *shadow_lruvec(const struct workingset_shadow *shadow, pg_data_t *pgdat)
-+{
-+	struct obj_cgroup *objcg = workingset_shadow_objcg(shadow);
-+
-+	if (objcg)
-+		return obj_cgroup_lruvec(objcg);
-+	if (mem_cgroup_disabled())
-+		return mem_cgroup_lruvec(NULL, pgdat);
-+	return NULL;
- }
- 
- #ifdef CONFIG_LRU_GEN
-@@ -253,9 +277,8 @@ static void lru_gen_eviction(struct folio *folio,
- 	struct mem_cgroup *memcg;
- 	struct pglist_data *pgdat = folio_pgdat(folio);
- 	struct obj_cgroup *objcg;
--	unsigned short memcg_id;
- 
--	BUILD_BUG_ON(LRU_GEN_WIDTH + LRU_REFS_BITS >
-+	BUILD_BUG_ON(LRU_GEN_WIDTH + LRU_REFS_BITS + NODES_SHIFT >
- 		     BITS_PER_LONG - max(EVICTION_SHIFT, EVICTION_SHIFT_ANON));
- 
- 	rcu_read_lock();
-@@ -272,10 +295,9 @@ static void lru_gen_eviction(struct folio *folio,
- 
- 	hist = lru_hist_from_seq(min_seq);
- 	atomic_long_add(delta, &lrugen->evicted[hist][type][tier]);
--	memcg_id = mem_cgroup_private_id(memcg);
- 	rcu_read_unlock();
- 
--	shadow->val = pack_shadow(memcg_id, pgdat, token, refs & 1, type);
-+	shadow->val = pack_shadow(pgdat, token, refs & 1, type);
- 	shadow->objcg = objcg;
- }
- 
-@@ -283,26 +305,25 @@ static void lru_gen_eviction(struct folio *folio,
-  * Tests if the shadow entry is for a folio that was recently evicted.
-  * Fills in @lruvec, @token, @workingset with the values unpacked from shadow.
-  */
--static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
--				unsigned long *token, bool *workingset, bool file)
-+static bool lru_gen_test_recent(const struct workingset_shadow *shadow,
-+				struct lruvec **lruvec, unsigned long *token,
-+				bool *workingset, bool file)
- {
--	int memcg_id;
-+	pg_data_t *pgdat;
- 	unsigned long max_seq;
--	struct mem_cgroup *memcg;
--	struct pglist_data *pgdat;
--
--	unpack_shadow(shadow, &memcg_id, &pgdat, token, workingset);
- 
--	memcg = mem_cgroup_from_private_id(memcg_id);
--	*lruvec = mem_cgroup_lruvec(memcg, pgdat);
-+	unpack_shadow(shadow->val, &pgdat, token, workingset);
-+	*lruvec = shadow_lruvec(shadow, pgdat);
-+	if (!*lruvec)
-+		return false;
- 
- 	max_seq = READ_ONCE((*lruvec)->lrugen.max_seq);
--	max_seq &= (file ? EVICTION_MASK : EVICTION_MASK_ANON) >> LRU_REFS_BITS;
-+	max_seq &= shadow_eviction_mask(file) >> LRU_REFS_BITS;
- 
- 	return abs_diff(max_seq, *token >> LRU_REFS_BITS) < MAX_NR_GENS;
- }
- 
--static void lru_gen_refault(struct folio *folio, void *shadow)
-+static void lru_gen_refault(struct folio *folio, const struct workingset_shadow *shadow)
- {
- 	bool recent;
- 	int hist, tier, refs;
-@@ -355,13 +376,14 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 
- static void lru_gen_eviction(struct folio *folio, struct workingset_shadow *shadow) {}
- 
--static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
--				unsigned long *token, bool *workingset, bool file)
-+static bool lru_gen_test_recent(const struct workingset_shadow *shadow,
-+				struct lruvec **lruvec, unsigned long *token,
-+				bool *workingset, bool file)
- {
- 	return false;
- }
- 
--static void lru_gen_refault(struct folio *folio, void *shadow)
-+static void lru_gen_refault(struct folio *folio, const struct workingset_shadow *shadow)
- {
- }
- 
-@@ -409,7 +431,6 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
- 	struct obj_cgroup *objcg;
- 	unsigned long eviction;
- 	struct lruvec *lruvec;
--	int memcgid;
- 
- 	/* Folio is fully exclusive and pins folio's memory cgroup pointer */
- 	VM_BUG_ON_FOLIO(folio_test_lru(folio), folio);
-@@ -425,12 +446,9 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
- 	objcg = lruvec_tryget_objcg(lruvec);
- 	if (!mem_cgroup_disabled() && !objcg)
- 		return;
--	/* XXX: target_memcg can be NULL, go through lruvec */
--	memcgid = mem_cgroup_private_id(lruvec_memcg(lruvec));
- 	eviction = atomic_long_read(&lruvec->nonresident_age);
--	eviction >>= bucket_order[file];
- 	workingset_age_nonresident(lruvec, folio_nr_pages(folio));
--	shadow->val = pack_shadow(memcgid, pgdat, eviction,
-+	shadow->val = pack_shadow(pgdat, eviction,
- 				  folio_test_workingset(folio), file);
- 	shadow->objcg = objcg;
- }
-@@ -439,7 +457,7 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
-  * workingset_test_recent - tests if the shadow entry is for a folio that was
-  * recently evicted. Also fills in @workingset with the value unpacked from
-  * shadow.
-- * @shadow: the shadow entry to be tested.
-+ * @shadow: the shadow entry and its recorded eviction cgroup.
-  * @file: whether the corresponding folio is from the file lru.
-  * @workingset: where the workingset value unpacked from shadow should
-  * be stored.
-@@ -447,54 +465,44 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
-  *
-  * Return: true if the shadow is for a recently evicted folio; false otherwise.
-  */
--bool workingset_test_recent(void *shadow, bool file, bool *workingset,
--				bool flush)
-+bool workingset_test_recent(const struct workingset_shadow *shadow,
-+			    bool file, bool *workingset, bool flush)
- {
--	struct mem_cgroup *eviction_memcg;
-+	struct mem_cgroup *eviction_memcg = NULL;
- 	struct lruvec *eviction_lruvec;
-+	pg_data_t *pgdat;
- 	unsigned long refault_distance;
- 	unsigned long workingset_size;
- 	unsigned long refault;
--	int memcgid;
--	struct pglist_data *pgdat;
- 	unsigned long eviction;
- 
- 	if (lru_gen_enabled()) {
- 		bool recent;
- 
- 		rcu_read_lock();
--		recent = lru_gen_test_recent(shadow, &eviction_lruvec, &eviction,
--					     workingset, file);
-+		recent = lru_gen_test_recent(shadow, &eviction_lruvec,
-+					     &eviction, workingset, file);
- 		rcu_read_unlock();
- 		return recent;
- 	}
- 
- 	rcu_read_lock();
--	unpack_shadow(shadow, &memcgid, &pgdat, &eviction, workingset);
--	eviction <<= bucket_order[file];
-+	unpack_shadow(shadow->val, &pgdat, &eviction, workingset);
- 
- 	/*
--	 * Look up the memcg associated with the stored ID. It might
--	 * have been deleted since the folio's eviction.
--	 *
--	 * Note that in rare events the ID could have been recycled
--	 * for a new cgroup that refaults a shared folio. This is
--	 * impossible to tell from the available data. However, this
--	 * should be a rare and limited disturbance, and activations
--	 * are always speculative anyway. Ultimately, it's the aging
--	 * algorithm's job to shake out the minimum access frequency
--	 * for the active cache.
--	 *
--	 * XXX: On !CONFIG_MEMCG, this will always return NULL; it
--	 * would be better if the root_mem_cgroup existed in all
--	 * configurations instead.
-+	 * The per-node objcg identifies both memcg and node without recycling
-+	 * IDs. A NULL objcg means memcg is disabled (node ID is packed in the
-+	 * shadow) or the owner was not recorded (treat as not recent).
- 	 */
--	eviction_memcg = mem_cgroup_from_private_id(memcgid);
--	if (eviction_memcg && !mem_cgroup_tryget(eviction_memcg))
--		eviction_memcg = NULL;
-+	eviction_lruvec = shadow_lruvec(shadow, pgdat);
-+	if (eviction_lruvec) {
-+		eviction_memcg = lruvec_memcg(eviction_lruvec);
-+		if (eviction_memcg && !mem_cgroup_tryget(eviction_memcg))
-+			eviction_lruvec = NULL;
-+	}
- 	rcu_read_unlock();
- 
--	if (!mem_cgroup_disabled() && !eviction_memcg)
-+	if (!eviction_lruvec)
- 		return false;
- 	/*
- 	 * Flush stats (and potentially sleep) outside the RCU read section.
-@@ -509,7 +517,6 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
- 	if (flush)
- 		mem_cgroup_flush_stats_ratelimited(eviction_memcg);
- 
--	eviction_lruvec = mem_cgroup_lruvec(eviction_memcg, pgdat);
- 	refault = atomic_long_read(&eviction_lruvec->nonresident_age);
- 
- 	/*
-@@ -528,8 +535,7 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
- 	 * longest time, so the occasional inappropriate activation
- 	 * leading to pressure on the active list is not a problem.
- 	 */
--	refault_distance = ((refault - eviction) &
--			    (file ? EVICTION_MASK : EVICTION_MASK_ANON));
-+	refault_distance = (refault - eviction) & shadow_eviction_mask(file);
- 
- 	/*
- 	 * Compare the distance to the existing workingset size. We
-@@ -565,7 +571,7 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
-  * evicted folio in the context of the node and the memcg whose memory
-  * pressure caused the eviction.
-  */
--void workingset_refault(struct folio *folio, void *shadow)
-+void workingset_refault(struct folio *folio, const struct workingset_shadow *shadow)
- {
- 	bool file = folio_is_file_lru(folio);
- 	struct mem_cgroup *memcg;
-@@ -827,29 +833,13 @@ static struct lock_class_key shadow_nodes_key;
- 
- static int __init workingset_init(void)
- {
--	unsigned int timestamp_bits, timestamp_bits_anon;
- 	struct shrinker *workingset_shadow_shrinker;
--	unsigned int max_order;
- 	int ret = -ENOMEM;
- 
- 	BUILD_BUG_ON(BITS_PER_LONG < EVICTION_SHIFT);
--	/*
--	 * Calculate the eviction bucket size to cover the longest
--	 * actionable refault distance, which is currently half of
--	 * memory (totalram_pages/2). However, memory hotplug may add
--	 * some more pages at runtime, so keep working with up to
--	 * double the initial memory by using totalram_pages as-is.
--	 */
--	timestamp_bits = BITS_PER_LONG - EVICTION_SHIFT;
--	timestamp_bits_anon = BITS_PER_LONG - EVICTION_SHIFT_ANON;
--	max_order = fls_long(totalram_pages() - 1);
--	if (max_order > (BITS_PER_LONG - EVICTION_SHIFT))
--		bucket_order[WORKINGSET_FILE] = max_order - timestamp_bits;
--	if (max_order > timestamp_bits_anon)
--		bucket_order[WORKINGSET_ANON] = max_order - timestamp_bits_anon;
--	pr_info("workingset: timestamp_bits=%d (anon: %d) max_order=%d bucket_order=%u (anon: %d)\n",
--		timestamp_bits, timestamp_bits_anon, max_order,
--		bucket_order[WORKINGSET_FILE], bucket_order[WORKINGSET_ANON]);
-+	pr_info("workingset: timestamp_bits=%u (anon: %u)\n",
-+		fls_long(shadow_eviction_mask(true)),
-+		fls_long(shadow_eviction_mask(false)));
- 
- 	workingset_shadow_shrinker = shrinker_alloc(SHRINKER_NUMA_AWARE |
- 						    SHRINKER_MEMCG_AWARE,
+I think i'm going to leave it for now, and if we decide the pattern is
+likely to repeat, we can add this cleanup on top - for now it's not
+much of a reduction.  Once things settle the patterns should be much
+clearer.
 
 -- 
-2.56.1
-
+~Gregory
 
 
