@@ -1,102 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEA86606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 085DB606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=PU99XKES
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=EMjqBFs7
 Received: by kanga.kvack.org (Postfix)
-	id 8038B6B05B2; Tue,  8 Dec 2026 16:10:56 -0500 (EST)
+	id F30296B05B3; Tue,  8 Dec 2026 16:10:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7B43A6B05B3; Tue,  8 Dec 2026 16:10:56 -0500 (EST)
+	id F075F6B05B4; Tue,  8 Dec 2026 16:10:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6C9A96B05B4; Tue,  8 Dec 2026 16:10:56 -0500 (EST)
+	id DF56F6B05B5; Tue,  8 Dec 2026 16:10:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 47EA56B05B2
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 99CA46B05B3
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:10:56 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 01F3B12020E
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0DDBBA77EB
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:10:56 +0000 (UTC)
+X-FDA: 85522060512.13.18A7637
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 2C41C140006
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:10:54 +0000 (UTC)
-X-FDA: 85522060470.26.A393D76
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	by imf26.hostedemail.com (Postfix) with ESMTP id E699114000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:10:52 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=PU99XKES;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.52 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=EMjqBFs7;
+	spf=pass (imf23.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.169 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796764253;
-	b=GA7p9oOiAxq+EfAcnv4vJ/D5XSJwgNDTCII8s2o99rUd5O69DsaEwzrbwgtKiLUQOjzlnv
-	LSn/Xh2o62vaZeN8ag2+Go6BdKW/W79jQiYBLkxIzSIfrrDH+0gubRuS3n292G/MZwMb1h
-	VKoKsK0rPzQtTh943KQ4NFgL8vSGye4=
+	t=1796764254;
+	b=cxTdomN4TqNzyyGw0eMbg43sJ6SZUhcXWGmtu67IExmLFV7KymDv95RLQVdQZOQ9qISaBs
+	72v2ERVtW9NXF4M4N70WZFYkdhFRGIZnB++rHNeDjRGdwiBsZbfUm+YAHb6/z/4hGBWUfI
+	zP3riSMoM7w6xJWUUNAmS/H47Qz4rDs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796764253;
+	s=arc-20220608; t=1796764254;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9Vq3mafGfQ7GKoachq+W65p/Heqg7rnvHNaHdkto5mA=;
-	b=Dmd2KM5u0w1bNH0vzifU9185sa711QndGrqw0hFUYP4msFP1eEFBUR00A2IS5D+i8DWzVm
-	TaChfA8H3EpOMTKTHdDQLKZ8P35PKZ2d/nMyWDp+SFJ58rpy9z3Kht1h6Y/uGzpCTczbAo
-	3yUAIe0Qon/4fBPRBnElGo63Z2NwIHo=
+	bh=FbG5Nj0t4gETPREFja67b5GZBx5hfjFZwb5XmutvOqQ=;
+	b=CaEn/qT0Ssw8tdAffH07SfHkFx0xyF+hAkioMFA2JnAOF5mY2wHg6XR0no99mD6jUNsfpS
+	rBcsbIbIrP0XgGIYIHHYqhYxjhi/hOtjENjwk0CFahl5UDNNRhA+W7BNzTRDUUQ12k1cia
+	oJubvyjBeJteq2PgUkRFz2xa0TlIots=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=PU99XKES;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.52 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-677bc4704cbso74443d50.0
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 13:10:52 -0800 (PST)
+	imf23.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=EMjqBFs7;
+	spf=pass (imf23.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.169 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4e04eda5aso2520127b3.1
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 13:10:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796764252; x=1797369052; darn=kvack.org;
+        d=chrisdown.name; s=google; t=1796764253; x=1797369053; darn=kvack.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=9Vq3mafGfQ7GKoachq+W65p/Heqg7rnvHNaHdkto5mA=;
-        b=PU99XKESv9MDBZPAopR0BIAl8AQFFUrHq5pDXRUGghI+KJT1PZGVREcEdG6mrlxUMJ
-         TKG9Kw58NLz0ZYn4nT6gJizzA7awibmGWTtSdRycr8gYVUgkjyZI5wniI0vQf+zVFzcu
-         PhhPi7ZePSGwwdN2hAY/Lbind6jx1w7nu3DbU=
+        bh=FbG5Nj0t4gETPREFja67b5GZBx5hfjFZwb5XmutvOqQ=;
+        b=EMjqBFs7A4awwnQdaMKF7EPvoNQXSpHPNfrqnyrEce2o0EJ3estMWZQii5Wd7Q02O5
+         tEPqIKX1rTABVj2sFORQxZo0uRy92WNSZY9NYX6Ap0/M2GY0PT3wXos65yvJknKZyMhj
+         dVG8StVlQdm080EqH3m+a3Omjex6SQ9uMc8Jk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796764252; x=1797369052;
+        d=1e100.net; s=20260707; t=1796764253; x=1797369053;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9Vq3mafGfQ7GKoachq+W65p/Heqg7rnvHNaHdkto5mA=;
-        b=crjR1OxSFWyNdDgzJvy34yk08jgqZ0cVnhjaCO78mTng1AzM0tmS7awOJr6Tr/63qT
-         ipLRgZHxpFSoHhqsYmmLnuXHgXJSIQ8GCFUZG6kB09rO44VSeXLVT7oNbnUqpfQlWJEl
-         3NkeWYIM/H/32HgZQMMdeIsXrEhWzZ/wTxy5yOQWQMCaggG2kIQ1qmpf/bmPXtvQbz7c
-         2cT1bANUxuTe8HeFVXUIXOKE5f4nWhPqhhU0S1TdOiNSEt90RCR9q5GfsPZmP6IUZHjI
-         UuUPxikDSYDMu5F2SrusihKqZXwmOBFn8kF9Gzc/iuh44LDL7KUkb/4g1kS0UkR9nIZk
-         FdyA==
-X-Forwarded-Encrypted: i=1; AL+hErE1niCmlUkYhUk+iuv5Gr0BcCZcfuJaqf4jxSplmNatCaCKnpT75jofINaDGN2Y4fEZzSpBYYZOCQ==@kvack.org
-X-Gm-Message-State: AB4q+uGWpNOE8aMVJogDdfc8CgBqBp929U3hdKpiyyDkFUk7x/dB/LYS
-	TylcyiQYj/1/DNTYWV+PPSZxU33acL7SmBb+/inprQbAGtk5KbtRqRIhQl6kxU3udO8=
-X-Gm-Gg: AZFdTZeGYV3v9wc8m3KV5WgICHYsodbdVeFMsSH1v6rQfeTa7lUtD9rbJTmGPhj5GR4
-	3XxXyUcgYrsxiBWSr9abVq2yrvJfwnDPQcIRstFY6xZrBnxrWiuw4ywOThB2OySPBqyp2NDm+/k
-	ldSh0FvgTVtfvd9gN3qrUwDziAI5aJba2RcxzXWbA10adElbzn8+991qBCOvm56mkjf+ULK/Y3u
-	fVV0WlP61/WGQsByC68b8tV5AFBSnUkHHSGZHdo09r4Wd+yV09SegII1JhsumaGZSPFS9X/l4la
-	j3bl2iQz3+evYxi1LXBYb73o6nWngy7mDiXEVPr2r3htoVM3PzFHw7kQb19aA1Oyx/sYDbAB2b9
-	908aCgFQ8Dw7sMRtIJQdgDrFmkCgEbUEIq+f2cobn1iY84Qo15nujD7++SKSGmf5NOzcFzafF/n
-	2EtsgbEb/eEQ/aSpceclBLgtNwzd3JSzlWvrvKc8/guB6y+d2EOmdc0OmzfrS10Yn+Eja4oB3Yj
-	3E4S9o2Un9r/DiPOrGQMhtLg+vz1iYA74U5WqrAZFt690/YSlI4Py1yLsgApwZMCkrs++tqG9c2
-	YcqjpwoBcUDw4tjDaWlYS1Eo3diVN7fN1vPJnzxvnUyBhzQTBaJJA0FIZl4zG2oNwAPFPxBXanD
-	oPb/j/dB5YK3UrhI/IGSwcw79qEEY9oDPE+JzoCcTbPKUo1TOu5nzk7tqwX/+paoEuvthDl+zLW
-	/WJSTE+Xne6NbDou4JYcJC4EXTQi6mQpUUC5LDyOxCAMPa+tY9vQkfeLp4nk1GfOT7PlnTR1w5X
-	I8rMXiIeYtJikD9wh4=
-X-Received: by 2002:a05:690e:190d:b0:67c:11e0:564d with SMTP id 956f58d0204a3-6802d973edemr160303d50.14.1796764251866;
-        Tue, 08 Dec 2026 13:10:51 -0800 (PST)
+        bh=FbG5Nj0t4gETPREFja67b5GZBx5hfjFZwb5XmutvOqQ=;
+        b=yiVBFajNWar15ICS0CWHTuMqRrulUJ9uoLpSVSUr+06bgaU+LZl12XKGNjrYmRf2JH
+         BW/ddwBF4XC8iPXtV21KD0rt7s87Y5vi3fGuaGvJxmd7g1MpG5nvCgsfLOg33FycQf3x
+         I67QnASNM2wPc0O59TKcR3xki2hjK544fyFaoZ4Zlbwye3sXaga1Kf47tmd1UACf1Sh7
+         SZS7fFdEoIJ2Dx8o7jBhD0udQsExa24oWgurh9yX4jtKgHxlWz/MSSHIjP6P7j+dQSFi
+         IHYgOvSWTUMISF+7tY7K78SStCPy1Ue30VA73g0A/5r0HOWXmJ4C44Max7nSRWiYyJ+O
+         trHg==
+X-Forwarded-Encrypted: i=1; AL+hErFpENPJMpiAUEn9Z+kiNA2KOErCGbQlH3/CGH++/gtE+W+F/5CHufHr8LAw4/fv4eowIMaLZH/FPw==@kvack.org
+X-Gm-Message-State: AB4q+uFCWFRQxGYTIjSh4KG+qWXhPPAaEH+caTBy8rweDKSpLXZWDhYe
+	uHoBXZJArYEKvmek2T4IsK3CldwXfd+BKiWpv/6qOrTWrjxrIqN1yGHcNg1yY9LQ4Qs=
+X-Gm-Gg: AZFdTZdEScFFDzEWLIAglIL14UhWh3JygiN5nSIkqEGfmZV4/C7Q+OVxVDZyffliiE4
+	1wmYNOiRXB/lnVGCGf7Lb40LWHTMSGPDOq0Ax8x9XGQPgWBtLB8CrmSBovch/REMNqhnJijFToW
+	1/rYJW757Qni1OZDLC/HGzeumESU96cbbTN6v99bhHMwPJagf2QbZGY0pc7904j9x48TtfTz54B
+	0gJ8wW/HrZyCxD7pLKr6cCNwtV4EpqtIzz15PJQi96s2LG1l89Snf3D/nytnCsCRU8U0xrQJlwR
+	5Ryx30IJtNaXNYnP0sZQj8bG7HohjNYwB9u6/mHMsz3MT12SZM2xutnEv30JfY2smuO4v9dXKzQ
+	9btBUkYfbC0KNfZN7+Q+bqEOwhs/I4PsnG0zuCdAuRjLcNcmKa9jjVc7qp4U49gYCaUi1vpoRe3
+	LA2a7w742VO0C5m2M/3hdzk9Lu6i+JW3RwDr5dAoPQD7+3mYobKuJaLrT6tiOAsKaWd34YGB9j/
+	0yzd57QN40u08YD1mIu81xzghn0gXvAtDuMGoFHYI/AwfyjeO1unBVAoIGd3JgYWVlIAcb2Ejkj
+	kTxx9H6ku4NW69SgP9q4o8jDIyuXNcQkal2GfRj6zCKndenkNvOTp8xjO7y4vcAze9EUmH/nl0A
+	Y3e1qjoHstnV1EudSZmmDPdWJ/2aEczDqiIbMMGUa2R2f05bHktU/3LMwrZxC+R5nlIyCblzm27
+	prddWVJutmrPV3t8VMRx1BoZ5GbaHGHo83qSR0JiGW1FmXb/nkgXPUYxJ3cwmb3jXJrmxnioLSN
+	Vca3KAMaOeLbv6mnXcwo+xO5/H/wXakn1GpdIMDOQ==
+X-Received: by 2002:a05:690c:12:b0:8b4:d621:8849 with SMTP id 00721157ae682-8b7359e56cbmr3263937b3.15.1796764253309;
+        Tue, 08 Dec 2026 13:10:53 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366aeadasm1227917b3.26.2026.12.08.13.10.50
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364ea303sm1426767b3.4.2026.12.08.13.10.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:10:51 -0800 (PST)
-Date: Tue, 08 Dec 2026 16:10:48 -0500
-Message-ID: <214637e4acde19c22a6e26139f0bda7265650f69.1796764025.git.chris@chrisdown.name>
+        Tue, 08 Dec 2026 13:10:52 -0800 (PST)
+Date: Tue, 08 Dec 2026 16:10:50 -0500
+Message-ID: <3e9cb7667b68535a6cdf6c7dad733537a7fa6277.1796764025.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796764025.git.chris@chrisdown.name>
 References: <cover.1796764025.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [RFC PATCH v2 1/3] mm/cma: honour memblock flags in multi-range
- search
+Subject: [RFC PATCH v2 2/3] memblock: add memblock_phys_alloc_hugetlb()
 To: Mike Rapoport <rppt@kernel.org>,
     Andrew Morton <akpm@linux-foundation.org>
 Cc: David Hildenbrand <david@kernel.org>,
@@ -123,19 +122,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: wim51of7ti4at36193obsc31yf81tjhm
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 2C41C140006
+X-Stat-Signature: gwfhetuc19mwc94tid1za7g3og4wkaxd
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-Rspamd-Queue-Id: E699114000F
-X-HE-Tag: 1796764252-60490
-X-HE-Meta: U2FsdGVkX1/oZRR3VBOwu/cwDD2oeeFHZ+oTGrHqVyp04X1+tTnbX+06lZhYepSSviVnVpUXo/eoTOrz215ewBOLpzxjyEYtQSl08Ya4cw37DRsZtnY1fgurSzI2zwTbc5I19fesZEYdWrzlx7ehx2xf+d/O7s73wDeCrWhb1olN02RhHJByXmSe9tg54QR4TmzQVMzjuPh6cW0tQRywrkiqGnbYkXIlAxRZ4z29iFKXlFRiPy2SgfgEGhUWXiYE0lokw20l8lmSBSXzydCC4BCrkj7qUoXhTF9KtJl8DMyI/zh0T6NICR9zWLKIFxKtUyPpLmuRUKbk3h++c/IP5zBV0XY7HpHxuSuiLKojAhD3FFzryi/jbS+qKjJhExG0Q1scHji7hmMZTzk5XlwQFDplB636Z028HVB4qWoaVM9QQG2OPz2foy9/8Iec7vROzWfd0aiPDb4LNay4lJ1su/Qh4uH+MGm/THQrdBbeM90Lb15gyE9u213253hckNM8FXtqbqiAqupOtJ/SD8XaLs6dubTTxQFPkMM1i2Gr1DNJ+IDnc4BTPuYPPJd7iSyf2cSlv0axueENTCtDiZg2TOqBm9LdoPBMAPNidYVPh5t+wmkxvHzsDCFCVKV0vI+4FMbMudv+csC2w1suGhyU+7/BFa+JmSXaL415l5dwq5T2c76kSVp1HdEG4iZAA2A+Qql0R1XOLO6RaHrUbYfP23zBctoYkcnf/spW5c8ZHDmNYGI36w0eDmwW/cnTY19dVlccj4p7sG4W9RqxxzQxS0HZU2G2yb7sELmbBs23JZB93RxnFP8hEvg4qeByM1cyrkgsTGiNhQ4GYTASgkLaIgWun6ysCR3BuwyGUunlgh3+0OUFVO20iOOxkzxO/7GQdIa+8HGW0Vd/pA2UgE0sNJTmBPUpe0lPkruYr30qURUYccI30iptiLt1eCJnRLeeiktKcN1iEUCEyKsylem
- mEN1eSYP
- YXkCXv/enl4JGATfjlDGcwDkZpL7VM1Hb0s6z4ohB1cW1rIoD0diO2/nrZDc8qRCHY45/hDPu9A0cob55HH39PVzxDkZvaX33az8/hH6LllC4ks8Eyaa6MT8EBBUeWb/N21jkNRRiygYBXpitq/zPY1pIkr+FBqLYrIa4CTUKz1qyuzsE6nI5reD4U52uW4jF2QB3MlNyOTTGAh59Uypq8KE6GmhwPmqvHBW2SdksqkT5gHrgDi9gQpLFmlYFeOYzuxXm123wNcpugOIMgr2JN79R022b/LHztRzmwcJB6bdbxrgiZN+zF+jzb7CoVhXsetEaq2tVvLHVEaTsSpKpJzVyY9d4zm0ytz4MOkQnYgLAQ9wKRKxzc0407s7LeRT79B5aBev67SwVHpPHRDEcyRR3x6MRvWEvce8zfak4YYNF6ip/pnf3Ie7FYn2inG0Tj1Qc923owUP2uunr0UrFyvyvdjMhwzMZLPpzr/54UrNWG/n167QtovsQZOzmLzXfJQF167FAd4hUt1MHJeM9EVdXXXrN0L9LGaYaYhdfxp4t0P7kAQjCSjhpMK8AkpfOK6sQ8HqTVer01m2ZzG3ZLdza0DV7CZLUzGnkqoAEEK04xCBQdGiyXFfVMKgfn5+YDh51QCG3gG8rYe/UbeWHA8IsBFWCmZG24rJAm6LVWd+LmGAklmV5ffiuIUUcotDxsLRxP9/Dl8qKDug=
+X-HE-Tag: 1796764254-476633
+X-HE-Meta: U2FsdGVkX1+sEf/e+Vjj2PaxAnVJ27tmEcG1dFkTJC9Neur5CePSUzf9YUR2uCKfwdmT8JmEqDag0SLjRryNZro72cxOkMWpZ6nuVYR3NRESBVg3GdNXu6+1Z4dyYxhUagJ0YyqhHqYCPSrK0m1UYCdWW0FvcjRpoXZf/cPeBDsM3MY6A9ZlHmkmUxivcIjVzBXS/LxBkRlEl/3wria4Cl/h5YpBv48J2ue1lC4XEX3cYnyI8k0tfblWvRgcAFgyT1gKqwDLuUYgiY/lgpMmPy/6R85lisi3PGDRVNFAIABLMZhefjPljYIQJ6+qf+nk0/AVzhcxGpFs5iqlld5+QAtMTeV+vSHMfjAnFEagTX01userw+k4FxQ6reGdJDy9bG3BhWoZLGswoA7qABS/gmwsKbrk4eGxR/HCqviR1nhxlRGIE3B6vqRwK7IBFIpLgcMNYlQxcXuHwQSSaycRUaf8IDH3h1QUrEKK6BvlLb62DW/qHmyEle+gruLZ7Nobn/8x66WcwTBjGPaDrcdAUDwtGACZsso4jci1BfVRVvzH7cfjiiQOZv93Ff6YPZdQxiQYXZKCFXQJyPhFY3tl+JzCEf24Z60Dm/v9CpGrkxR90IXK3ToTP5lp+w2aDIrC+hzPj7OWlU/zz5d9Jpi7JfDuGvZpgrtqjR0jxu0gLxjdBHC/4TgaeJk/oRrctTN5lZ/FnNOYe0i1dJHfcohj/zjXmh7ROvGohfrva/++YA/ZLIkhx83QAHQMbWUS9AfLRSUO3PR3tC+EsSVxR555Jp8nTw8ijonZVHzshbcLhgMMif7DJ435984gsc07KdwxuCfyrsNz9cCFONg7ToyP3JbtUF28aflfCDFBF4//su/7sTYUt9FS7aLsyZhmWgrhf301597S+EsyBGAsNyYvTFPf+AvNKpk/17IOdq568B+UgnSjX7Ted6c9x0PSmGlarJ6bHPttSYGo/YeijW8
+ TlK5H6+X
+ 57y2XJmM80uXb2Txyrwjv7fNc33dPaOAJ1JjAoZsvdWkNQGhKROlKJ6DkgV+MMeKREYwlg4KgX5gt+MK2p4jNjc1aHh1OVKucT3YQIEUEjzRiyGaPedKpr/J2nKAxujLD7ql/klQ3vgTcjibgSRICcz9B0rGJpxDddqiiXOaa2gI3CS+mVp0U8VAnRQa/sDo8Hd5pNuvMqlbAnLc1mypEP2OyheTcrj3OUv2LR9/RjiiSgctOV+32W6yMbkLHTx1HhMLK70wcTQrp1ck2J5aKXHtYyD5zuIRPNzItXhfbpcOPupT+f4/HJ5oIAUAogt1igxbOkpq9EUuaQmldVYeKg7cbqa23xkD0h7Pfv+nqC/pN19eg3qqvI/Bh/yzltC0oeq/dapuYHGMhV/C95xwrgnouQLmwuUwSJy1gjnXcIQSzQ9OCndFaUoG9ZVy43hLwrjtFh02ebWGP/ynr0ADyCHxBlscthPkNH9G0na+Re99ls6bULG1FpogAsXQGCeOuzqfj7s2uhk/84FG0HbODrQi3ApgUMGuoPLHge/2/9K9AkHS0QOMrJ8buPLI5+TzKhcBn/mIlqH+mUGt955ysq85inCOyOJx+iqY2QNesz7iEi+xCAW3lEUxW214ka6UddAZWNg+W8saiFYhd1f+hmPhQq3oN+Xz+rq/N+KD2PWKYLcSbIYhCZRvt8TUt0f8tR4kFOZSnSSQUngQY8kRnXILsAAMtQpN954zqLpdmOu6AHyM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,93 +143,177 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Suseendran Bhaskaran <suseendranb@google.com>
+memblock_alloc_hugetlb() allocates boot memory for HugeTLB pages.
+Importantly it is excluded when sizing bootmem.
 
-When single-range CMA allocation fails with -ENOMEM (for example, across
-a memory hole) and falls back to cma_find_free_range(), the search
-passes MEMBLOCK_NONE to for_each_free_mem_range() instead of
-choose_memblock_flags(). On KHO boots, hugetlb_cma_reserve() runs in
-mm_core_init_early() while kho_noprsrv_only is active and before
-kho_memory_init() reserves preserved pages in memblock.reserved, so
-ignoring choose_memblock_flags() can place multi-range CMA areas
-directly over KHO preserved memory.
+hugetlb_cma areas need the same treatment, but CMA can't use
+memblock_alloc_hugetlb() for it. CMA needs an alignment that isn't the
+size, a minimum and a maximum address (for example 4G and the limit),
+and a physical address rather than a virtual one. So let's move the
+allocation into memblock_phys_alloc_hugetlb(), which takes those and
+returns a physical address, and make memblock_alloc_hugetlb() a wrapper
+around it.
 
-To fix this, honour the active memblock allocation flags so KHO
-preserved memory is skipped, excluding mirror-only filtering since
-free-range iteration does not fall back to non-mirrored RAM.
+When a candidate overlaps bootmem, the retry now steps to the next
+aligned candidate, which is @align away, instead of past the whole
+candidate. With @align smaller than @size, stepping by @size would skip
+candidates that start inside the range just rejected, and some of those
+may not overlap bootmem. memblock_alloc_hugetlb() passes @align equal to
+@size, so its retry is the same as before.
 
-Found by code inspection.
+Getting past a bootmem area now takes up to (@size + the area's size) /
+@align retries. For hugetlb_cma, @align is the gigantic page size, which
+is at least 1 GiB on the architectures that support KHO, so that is
+about one retry for each GiB of the area and of the bootmem it overlaps.
+Each retry is a memblock search at boot, so the extra cost is boot time.
 
-Fixes: d59f43b57480 ("memblock: add support for scratch memory")
-Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
-[cdown: update changelog for pared down patch and reduce to flags]
+There is no intended change in behaviour for memblock_alloc_hugetlb().
+We are going to use memblock_phys_alloc_hugetlb() in the next commit.
+
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- mm/cma.c      | 12 +++++++++++-
- mm/memblock.c |  2 +-
- mm/mm_init.h  |  2 ++
- 3 files changed, 14 insertions(+), 2 deletions(-)
+ include/linux/memblock.h |  4 +++
+ mm/memblock.c            | 70 +++++++++++++++++++++++++++++-----------
+ 2 files changed, 56 insertions(+), 18 deletions(-)
 
-diff --git a/mm/cma.c b/mm/cma.c
-index de35cfc02340..3e5f69f315db 100644
---- a/mm/cma.c
-+++ b/mm/cma.c
-@@ -508,11 +508,21 @@ static int __init __cma_declare_contiguous_nid(phys_addr_t *basep,
- static phys_addr_t __init cma_find_free_range(phys_addr_t align,
- 		phys_addr_t size_align, int nid, phys_addr_t *basep)
- {
-+	enum memblock_flags flags = choose_memblock_flags();
- 	phys_addr_t start, end, size;
- 	phys_addr_t max = 0;
- 	u64 i;
+diff --git a/include/linux/memblock.h b/include/linux/memblock.h
+index 40e6e0aa2f8d..32257bbdf2d8 100644
+--- a/include/linux/memblock.h
++++ b/include/linux/memblock.h
+@@ -418,6 +418,10 @@ void *memblock_alloc_try_nid_raw(phys_addr_t size, phys_addr_t align,
+ void *memblock_alloc_try_nid(phys_addr_t size, phys_addr_t align,
+ 			     phys_addr_t min_addr, phys_addr_t max_addr,
+ 			     int nid);
++phys_addr_t memblock_phys_alloc_hugetlb(phys_addr_t size, phys_addr_t align,
++					phys_addr_t min_addr,
++					phys_addr_t max_addr, int nid,
++					bool exact_nid);
+ void *memblock_alloc_hugetlb(phys_addr_t size, int nid, bool exact_nid);
  
--	for_each_free_mem_range(i, nid, MEMBLOCK_NONE, &start, &end, NULL) {
-+	/*
-+	 * Only use memory that memblock itself can allocate from. After a KHO
-+	 * kexec, the rest may hold memory that the previous kernel preserved,
-+	 * and that memory is not reserved in memblock yet. Mirrored memory is
-+	 * only a preference for memblock allocations, so don't limit the search
-+	 * to it.
-+	 */
-+	flags &= ~MEMBLOCK_MIRROR;
-+
-+	for_each_free_mem_range(i, nid, flags, &start, &end, NULL) {
- 		if (start < SZ_4G)
- 			start = SZ_4G;
- 
+ static __always_inline void *memblock_alloc(phys_addr_t size, phys_addr_t align)
 diff --git a/mm/memblock.c b/mm/memblock.c
-index a450092a80fb..d81f2074e16e 100644
+index d81f2074e16e..9a04627d1db5 100644
 --- a/mm/memblock.c
 +++ b/mm/memblock.c
-@@ -172,7 +172,7 @@ bool __init_memblock memblock_has_mirror(void)
- 	return system_has_some_mirror;
+@@ -1745,32 +1745,41 @@ void * __init memblock_alloc_try_nid_raw(
  }
  
--static enum memblock_flags __init_memblock choose_memblock_flags(void)
-+enum memblock_flags __init_memblock choose_memblock_flags(void)
+ /**
+- * memblock_alloc_hugetlb - allocate boot memory for HugeTLB pages
++ * memblock_phys_alloc_hugetlb - allocate boot memory for HugeTLB
+  * @size:      size of the memory to be allocated in bytes
++ * @align:     alignment of the memory
++ * @min_addr:  the lower bound of the memory region to allocate (phys address)
++ * @max_addr:  the upper bound of the memory region to allocate (phys address),
++ *             or %MEMBLOCK_ALLOC_ACCESSIBLE to allocate only from memory
++ *             limited by memblock.current_limit value
+  * @nid:       nid of the free memory to find, %NUMA_NO_NODE for any node
+  * @exact_nid: only allocate from the specified nid. If %false, the specified
+  *             nid is tried first, and then all nodes are tried as fallback.
+  *
+- * HugeTLB pages are always aligned by their size, so the alignment matches
+- * @size. Since the memory is for userspace, mirrored memory is not used. The
+- * memory is not zeroed. Does not panic if request cannot be satisfied.
++ * Since the memory is for userspace, mirrored memory is not used. HugeTLB pages
++ * can be preserved with KHO, so KHO bootmem is not used either. The memory is
++ * not zeroed. Does not panic if request cannot be satisfied.
+  *
+  * Return:
+- * Virtual address of allocated memory block on success, %NULL on failure.
++ * Physical address of allocated memory block on success, %0 on failure.
+  */
+-void * __init memblock_alloc_hugetlb(phys_addr_t size, int nid, bool exact_nid)
++phys_addr_t __init memblock_phys_alloc_hugetlb(phys_addr_t size,
++					       phys_addr_t align,
++					       phys_addr_t min_addr,
++					       phys_addr_t max_addr, int nid,
++					       bool exact_nid)
  {
- 	/* only use KHO_NOPRSRV memory for kho early boot allocations */
- 	if (kho_noprsrv_only)
-diff --git a/mm/mm_init.h b/mm/mm_init.h
-index 9ee9bcb8e672..245baa769add 100644
---- a/mm/mm_init.h
-+++ b/mm/mm_init.h
-@@ -10,6 +10,7 @@
+ 	enum memblock_flags flags = choose_memblock_flags();
+-	phys_addr_t addr, start = 0, end = MEMBLOCK_ALLOC_ACCESSIBLE;
++	phys_addr_t addr, start = min_addr, end = max_addr;
  
- #include <linux/types.h>
- #include <linux/init.h>
-+#include <linux/memblock.h>
- #include <linux/mmzone.h>
- #include <linux/jump_label.h>
- #include <linux/printk.h>
-@@ -99,6 +100,7 @@ static inline void mminit_verify_zonelist(void)
+-	memblock_dbg("%s: %llu bytes, nid=%d, exact_nid=%d %pS\n", __func__,
+-		     (u64)size, nid, exact_nid, (void *)_RET_IP_);
++	memblock_dbg("%s: %llu bytes align=0x%llx nid=%d exact_nid=%d from=%pa max_addr=%pa %pS\n",
++		     __func__, (u64)size, (u64)align, nid, exact_nid, &min_addr,
++		     &max_addr, (void *)_RET_IP_);
  
- extern bool mirrored_kernelcore;
- bool memblock_has_mirror(void);
-+enum memblock_flags choose_memblock_flags(void);
- void memblock_free_all(void);
+ 	/* Don't waste mirrored memory on HugeTLB pages. */
+ 	flags &= ~MEMBLOCK_MIRROR;
+ retry:
+-	/* HugeTLB pages are always aligned by their size. */
+-	addr = memblock_find_in_range_node(size, size, start, end, nid, flags);
++	addr = memblock_find_in_range_node(size, align, start, end, nid, flags);
+ 	if (addr)
+ 		goto found;
  
- void memmap_init_page(struct page *page, enum zone_type zone, int nid);
+@@ -1782,14 +1791,14 @@ retry:
+ 		 * update start or end. Now that the search is opening to all
+ 		 * nodes, reset them.
+ 		 */
+-		start = 0;
+-		end = MEMBLOCK_ALLOC_ACCESSIBLE;
++		start = min_addr;
++		end = max_addr;
+ 
+ 		goto retry;
+ 	}
+ 
+ 	/* Found nothing... :-( */
+-	return NULL;
++	return 0;
+ 
+ found:
+ 	/*
+@@ -1801,18 +1810,43 @@ found:
+ 	 */
+ 	if (kho_bootmem_overlap(addr, size)) {
+ 		if (memblock_bottom_up())
+-			start = addr + size;
++			start = addr + align;
+ 		else
+-			end = addr;
++			end = addr + size - align;
+ 
+ 		goto retry;
+ 	}
+ 
+ 	if (__memblock_reserve(addr, size, nid, MEMBLOCK_RSRV_KERN | MEMBLOCK_RSRV_HUGETLB))
+-		return NULL;
++		return 0;
+ 
+ 	memblock_prep_allocation(addr, size, true);
+-	return phys_to_virt(addr);
++	return addr;
++}
++
++/**
++ * memblock_alloc_hugetlb - allocate boot memory for HugeTLB pages
++ * @size:      size of the memory to be allocated in bytes
++ * @nid:       nid of the free memory to find, %NUMA_NO_NODE for any node
++ * @exact_nid: only allocate from the specified nid. If %false, the specified
++ *             nid is tried first, and then all nodes are tried as fallback.
++ *
++ * HugeTLB pages are always aligned by their size, so the alignment matches
++ * @size. Since the memory is for userspace, mirrored memory is not used. The
++ * memory is not zeroed. Does not panic if request cannot be satisfied.
++ *
++ * Return:
++ * Virtual address of allocated memory block on success, %NULL on failure.
++ */
++void * __init memblock_alloc_hugetlb(phys_addr_t size, int nid, bool exact_nid)
++{
++	phys_addr_t addr;
++
++	addr = memblock_phys_alloc_hugetlb(size, size, 0,
++					   MEMBLOCK_ALLOC_ACCESSIBLE, nid,
++					   exact_nid);
++
++	return addr ? phys_to_virt(addr) : NULL;
+ }
+ 
+ /**
 -- 
 2.56.1
 
