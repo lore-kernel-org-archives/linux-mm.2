@@ -1,106 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 638B6606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:30:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 311B0606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fTRMMJbz
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mhYpEmkw
 Received: by kanga.kvack.org (Postfix)
-	id 8A4566B05B2; Mon,  7 Dec 2026 21:30:51 -0500 (EST)
+	id C26796B05B4; Mon,  7 Dec 2026 21:31:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 87B656B05B3; Mon,  7 Dec 2026 21:30:51 -0500 (EST)
+	id BD71F6B05B5; Mon,  7 Dec 2026 21:31:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7931D6B05B4; Mon,  7 Dec 2026 21:30:51 -0500 (EST)
+	id AEDC36B05B7; Mon,  7 Dec 2026 21:31:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 5C5706B05B2
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:30:51 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id EA4FBC0B6D
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:30:50 +0000 (UTC)
-X-FDA: 85519237860.14.505BC17
-Received: from mta0.migadu.com (out-236.mta0.migadu.com [91.218.175.236])
-	by imf13.hostedemail.com (Postfix) with ESMTP id C1CD320004
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:30:48 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fTRMMJbz;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 83D426B05B4
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:31:22 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 157D6A8736
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:31:22 +0000 (UTC)
+X-FDA: 85519239204.08.0A63F8D
+Received: from mta0.migadu.com (out-244.mta0.migadu.com [91.218.175.244])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 1863310000A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:31:19 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=mhYpEmkw;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf13.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.236 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
+	spf=pass (imf05.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.244 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796697049;
-	b=tch0y2PAX5VefRyRZ3WQs8OasUNW3OsN7IKUpz25J3W3QwKrl6OBuNm06zbglxddY1dn34
-	zlp2qk3Rn57kfTsRIVmzIAmED2rBkPPMcMfQ7n9rwYt1xCPY4WssCKr++91xXy+9AqmQh2
-	/ndtxmOBl0ybFycPENHBsVvqln4J1AM=
+	t=1796697080;
+	b=XCoNf2a13xYOI90yl6BQpoS71Gti332HJH7FLBWApcxSIIWTm1Lx6VBzlXW8A7QAzR9kTb
+	jbsSRglGGPiCRUQok/XBV+SHn/4phhZhT5LEru8PuxvXsfIesZ2phjpktVOD1H6q/jK6/f
+	NV0autKaWuY2+GAI4zPXCfsWSOfoZD4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796697049;
+	s=arc-20220608; t=1796697080;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nYNp0Porsux7HsgIWSpL2U32V3/H5TlKXCpD+SGjmms=;
-	b=4TNVgMlJ4qon4k2Pz4hWxwSJXdWKbMg7gKW/Id2kU6j5efvu/A3eWcZMEPGYqEN2qio+Ta
-	7RF9PCHqSmjpJWdV+t1DFLB37pMm3o+8eIaPKyQEOV2d/VpOaCHS9HCHVUCH+LLdxx3o13
-	9vTsZoQ/wrEYtIjCseAbwU7+Y0Ea9KA=
+	bh=fyRXwL3IQf+YeIYarkHHAUm22b09rl+YW0GRObxxuHc=;
+	b=JdPanhedk4kiXxfD8/DLFSZ9aWchj7aicGpmi7j1xw7zoCLmV9u5iiahJzZLueiOXIvTcL
+	Ln+XUMvuKg6ydCWGxV92kTeqxGI0Oq/EiGhCzHb2wfMvSnck7480o/V0tmE+v3TSI6Kqdb
+	hQ7x5Zir1nduQ8JfQaq12cDa+5kUqcU=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fTRMMJbz;
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=mhYpEmkw;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf13.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.236 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
+	spf=pass (imf05.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.244 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=X5j+WIjR5LPuMfnlJwpiUHlUweWZ8S+wL4bxw582bpM=;
+DKIM-Signature: a=rsa-sha256; bh=JzZ0upLDLFOAVvApkb7nYgk6pAwm0CGIQ29pFcZRmRs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796697046; v=1; x=1797301846;
- b=fTRMMJbz7renL8NFbTPR1tbT63ypgBqKloAB8zutk4Hn6Xi6qdIY4HM4LE3tJvHY4ZVfLA6q
- xAV5bx9CldC8R0pkR6BXlSyFjJGQax6Cb3v6piv1iiA/Ml1lbwThVVTIKun73zIJzMRprrc1J85
- tn5HKPQW+fzPCiY2fw8EUSGg=
+ t=1796697078; v=1; x=1797301878;
+ b=mhYpEmkwDsPWiz6Bp44/768pGT/ww7SlIml0bYQ7/pdXUYKGIiMqc+wTO34jomwR5e74R7dq
+ TEq17Y+qLnLx4LrCf6X2a30l+OClHDK/lHGDLL9jkCPlHDMFGGwpXkJG4cX38yRTiAr3zMezlcw
+ uC3U34P1AtZpWHema2nQssB8=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 1cce0eecd0494507;
-	Tue, 08 Dec 2026 02:30:39 +0000
-X-Mizu-Trace-ID: 1cce0eecd0494507
+Received: by smtp.migadu.com with ESMTPS id 7dc21864f9e5f396;
+	Tue, 08 Dec 2026 02:31:18 +0000
+X-Mizu-Trace-ID: 7dc21864f9e5f396
 X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Zi Yan <ziy@nvidia.com>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Mel Gorman <mgorman@suse.de>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Kefeng Wang <wangkefeng.wang@huawei.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/8] sched/numa: Placement signal for memory that NUMA balancing cannot migrate
-Date: Mon,  7 Dec 2026 21:30:29 -0500
-Message-ID: <20261208023029.3779574-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CE04EB11-F03F-4C45-A5BC-F6950AD2B9C0@nvidia.com>
-References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev> <314B1CAB-97D6-4783-87A4-2069EC03A0D3@nvidia.com> <179666043235.2841792.13416252302668729373.b4-reply@b4> <CE04EB11-F03F-4C45-A5BC-F6950AD2B9C0@nvidia.com>
+Message-ID: <d7a4c877-5040-4d87-95db-eae9e95746ca@linux.dev>
+Date: Tue, 8 Dec 2026 10:31:06 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+To: Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org,
+ stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+ <axctWWujs0DKWQF4@thinkstation>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <axctWWujs0DKWQF4@thinkstation>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 1863310000A
+X-Stat-Signature: ue4t7bbfzqya5557mjqhjawq4sseao4k
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: 1wy3sju49towwibefqom7734xrfjuiun
-X-Rspamd-Queue-Id: C1CD320004
-X-HE-Tag: 1796697048-880563
-X-HE-Meta: U2FsdGVkX188fIbqLKoQjyRrNVgXkEfbEfOTf+t54TGVpyC7YolgrcB4yD2tNH6D+q3HvwFRcDWvDwpKSv4p7jrvtBDaHeJlcNedRKXlCz2xK30ylxptgFkbfx3WaUCyiVU287Y/oGUTgZYgNOVQSEa8WqyEGDHpGVcZP6u7DppsAqQ37/0AgiGkYSmSvgS/o7GAyBw8/ZHbYuLAY48tpwc5mG0w5bMGCSl5T+CFR0vZTSg1DP+GM2k9poJX+qJ7IkWedfux7TP6drQLXDRvS48V49VIdiSJt7YUZFTFwdzRryveHx1epezVCMjGy5he+hPNuQcPgbo0G2P5+rLyfZvuwFu4yXNmtbWtqQmQvIH9NcUPCqkoCt8d+Zcp6wC3DFTCe7AxZxzMaPOmHtGtYQt8O+nuunjSnupNzYad2w2Zvhbfs9Nu6LzcdZSsDcqH+4A3y6FFfbflHH5SDYp7UOMQ6npm3WUNStpz37d2pXelGbnfddxhG3RRLdpirYcZ2HbwkFG5dqCizCr1UwMOnXsLn6WqDN+Ncd5cdKeMNcjKqtDPm+xy+qM2nl+JtZVSWFLLgM6L6/ZrVhqeSdzT4xX5zqBYi8G7VYLN78hYG+0TQgMNVSzdWNSRCtB6Nx5w7z3YXxkPwDgOX7A1TVKw3LQAK/Bhh00Oylhi9uyO9Cef55fOyODNjL0A3UfOJslbe9OmUsGCsSXVHl7p0cTR0eTY6goaffhYGJVD6NuOf1uc+4Bky9XV6ts4QWBLW8dq9NaUvblgh3zLoGyn7rtUdZWVFFIh0B0//fWdT26cZzqEKG3YtC5iGauLViZfuYgLXfMvBB32fG11pIKM8uoBbml4me4odFouLPtI6DuEPjouz7rlGZeL2ERdaCkmzSfgHuXI1itsKh6jJ83SH4YOn/A6owMzWO31/zUA3oGdUPHaBlNeamc/nCmjZVpA3JOxmH2NiqUH6p62S7FzECm
- SMjWAq4F
- S1dN+VSPTIL9LLGByKBQt1Wp5KH2aPsu7KOYTXG2JpANTlSeLRjzOl/z6yFkgppxiGYbI6JwhRnOjUsMoVO7T+FnKdTal/j0TXZLC8Mjt3Zx3Dh2X1e5gA7uGun/EOQ2+P4ZiU6nYT3LyBi+ucCS5xRHuXwKpEH5lS8/CKUSJQR8LaW3V0ea6EbwojRKYuRaSvH4Q0oHJMEBDkBxJboceLAbDoEG03TDBt3HhxKDWEp15iXM74+2qCS/G0o5zLA+LB2UaasW8/GtufzHR1LNIa+KzIbCVZaguOfVwnaz6E6eHgFtUkPXJoQXPjtJmfoYnpgXyTftgvdS+nkCzqti6IeDIoBeplzwNWOxBy6tK89asQLHqtrioqVCjRW7qLECeAG4k2igZ7mykdOs2e/JypTE7DwJQdkBOfddda7dP1vrRZ6Xo2xaOYhKFhDFpmayY6H68EvElSIetETSkhEV31eXDlSuDppV94z4/
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796697079-22084
+X-HE-Meta: U2FsdGVkX1+ZIafgefyAeteZEacjvVjSB2lFKgT25co52Nf1MD6CzlrZluErbj/f6IJcCXrJmDznBwqgB9Z/ifCYbJaqJQFJ9LHZu/fhb0JCrGaxK1clPhq8TsXsVhTrKALry2MFEywFwGDukURwR6WMr1QeBkpy/z6HZJ+fiR+1JFQuUEpsDAwqVT7skA68XuR0NEcoqIMz+ZPdt9jiBPwi7lU2ZdPjb3p2QMpnUdwU+HW9WAeR9Ksbj79ArAa+xVuP/xyBaoQ9rFDCdE2njOvXj8kBUtGVCMusIHa34L+OyPxmVWMOctxY1UNKocZmvy4rpHjpEgwoaGZC/ZQEiGpJzz68J+f2FQdm3qreqm3euODPmkfFI+wmfdVRmgFikFakeajo63ToYRGOz4EsJws1/QzL6sLOyG3E4jLWVHbdWza7lm/kUdN3ZQtTRNVo5lT4yYm82Kfo42zapb+Pqfh/LvB8lv7jS0fPpog3cvPjDDZ4m3lYw7AmMgKkzQKwU8ErLmI3c8ubvI1HPy8rB7d6PvNWQIDRlEHp8Usm2Xqc3//6ICM4zcYiDqqzvtTyIcjLlJZmMambToaCSOTmP/zO6bB2Um1ZRlNoh0zC+7FC5Es2q8iEBzXOSGGimN1/SuqXPQ7hUO7tX4AHDbwRbGOlOdkL8QjKCkrD/K3+Go3ufvl65PWpQdyrpPE/hidATAburtsT+eHxX8fwh8lv09VG/EmZ5zc5v9SsKegTi0tb/5P1t6BcxxsuTqsyz7WgMABKbx9qrchQT9tw95votE9g4iMOPOY3nEGlzfKZtjQm1nViJhFSyO84WkSMNMkuk+K0kl+gdMye+Z+xU47LNZC7O772aiDzc+FjaES8WxMmdyjoMP5PClXYt+yLu0jh8kSwjr76Iudxny96taLeBtoZQGwkPPdXuPXUgMJmTU7InN4ZRqMmtAlk7e29nfFfYRU9EsTP7g0U02X01oM
+ O6XKq68o
+ 4sTq4igfibHdhstQ4MSPde3RzbXAlCVawogF+sNuGxt0mhC81mOLkXrmwt5xbk6Ajx28UxvBoJ39cjBgYJ+545Z7Kh7WcZUFJnlMuXf3lFdlsoVHrV343BdT6sT3GC3bQU9D33+s7rq2jHtijXbZPzWpIicT+a3Ank1gK6ZIdJSZ7iGFxoqtKVrUc4Ngy0lubW3ayeG0GO3vfEpjdA/B3L30TmP0+SJe9UMIId9ZFGSOhLWLYA49PfE4i6fcgf1sMoQOiseOJh5gZGy8/dE45HdqpkhHxZzjt5r9lz6oGCtqQyz25ZIGo/GoGp8MvUWzAtC+WvfkaJTJCoNiKfH+JV+hiwkwk8Crt56MUYT+IGvypH/6rTH44erJG66buvT420h959Xq8gUczAs2s6WLCy8FmwmlUJF0K/mpOvOSHl5QWI7EA1HPHfqFqQruCgTWSVHMsDpSWbFUFU59jayf/zmhbBcsHNSynhcUgWfzWoGihqVT43ivzanR0pseN+xlRbJ9LlzsQZwYPj7ovw2MDaHpTbvRkayns0jk7NkF211eKPjK1UNxw/L0bvVQ4yXUka+XZxQNEpaHFxKFtZ5TqQzEj0BieO70Mmm+ApAWW+KhlIN4oiZNT90eB8/h0FkpmKMITbsyu3VULinzRv/UVDpRwpHycstq77uvkoH9Yawtd1QAhRqjG6L7nbtAp5nTtvISS
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,64 +107,142 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 12:34:14PM -0500, Zi Yan wrote:
-> On 7 Dec 2026, at 11:20, Gregory Price (Meta) wrote:
->> On 2026-12-07 10:13 -0500, Zi Yan wrote:
->>> It is unclear to me how these “counted as faults” accesses can guide NUMA
->>> placement. It sounds to me that these accesses are used to identify
->>> tasks for your NUMA placement policy. Basically, you are trying to
->>> 1) identify which tasks are accessing DMA pinned memory, and
->>> 2) place these tasks based on their preferred node. Am I getting it right?
+Hi Harry,
+
+On 12/8/26 6:12 AM, Harry Yoo wrote:
+> On Mon, Dec 07, 2026 at 09:07:25PM +0000, Harry Yoo (Meta) wrote:
+>> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+>> updates after memcg reparenting") made the MGLRU page table walker apply
+>> its deltas to the first non-dying memcg to make sure they are not lost
+>> on a child memcg whose memory might have been reparented already.
 >>
->> My read of this is that since these pages are ignored, the preferred
->> node becomes the default placement for the task.  If these pages had
->> incurred faults, it would have migrated the tasks because the accesses
->> are highly concentrated there.
->
-> OK, it matches my understanding.
+>> This implies that the parent of a dying memcg may have inconsistent
+>> lrugen->nr_pages[] until the child is reparented. The deltas are applied
+>> to the parent first, and then the child's folios and nr_pages[] are
+>> moved to the parent at memcg offlining, so the stats become consistent
+>> again.
+>>
+>> However, if either 1) MGLRU is turned off or 2) all memory of a zone is
+>> offlined while the child memcg waits for offlining with its deltas
+>> already applied to the parent, nr_pages[] stay inconsistent and will
+>> never recover. This also leads to inconsistent Active/Inactive LRU stats.
+>>
+>> This shows up as a warning in lru_gen_exit_memcg() when freeing the
+>> child (it triggers even when MGLRU is off) due to a non-zero value
+>> in lrugen->nr_pages[]:
+>>
+>>    WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+>>    Workqueue: cgroup_free css_free_rwork_fn
+>>    RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+>>    Call Trace:
+>>     <TASK>
+>>     mem_cgroup_css_free+0xc0/0x190
+>>     css_free_rwork_fn+0x121/0xfa0
+>>     process_one_work+0x98b/0x18b0
+>>     worker_thread+0x4e6/0xdb0
+>>     kthread+0x314/0x3f0
+>>     ret_from_fork+0x5dc/0x770
+>>
+>> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
+>> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
+>> the sizes. Move nr_pages[] during reparenting even when MGLRU is turned
+>> off at runtime.
+>>
+>> As pointed out by Sashiko [1], walk all zones (not just managed ones)
+>> during reparenting. This means __lru_gen_reparent_folios() will now go
+>> through all zones, but the reparenting path should not be frequent
+>> enough for that to matter in practice.
+>>
+>> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+>> Cc: stable@vger.kernel.org
+>> Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
+>> Reviewed-by: Chris Down <chris@chrisdown.name>
+>> Tested-by: Chris Down <chris@chrisdown.name>
+>> Acked-by: Kairui Song <kasong@tencent.com>
+>> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+>> ---
+>> This was found while testing Kairui's MGLRU-FG v8 series. The series did
+>> not introduce the problem but patch 7 made it much easier to reproduce
+>> the problem as it exposes a new path (folio_mark_accessed()) to the race.
+>> ---
+>>
+>> Changes in v2:
+>> - Skip gens with zero nr_pages in __lru_gen_reparent_size() (Qi Zheng)
+>> - Walk all zones instead of managed ones only when moving nr_pages[] (Sashiko)
+>>    - I was able to reproduce the issue (quite artificially by inserting
+>>      delays) without disabling MGLRU and confirmed it's fixed by this patch.
+>> - Collect tags (Chris Down, Kairui Song)
+>> - Link to v1: https://patch.msgid.link/20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org
+> 
+> Now Sashiko looks happy, good.
+> 
+> I'm bit less happy because I feel like I'm overcomplicating the fix to
+> optimize things prematurely.
+> 
+> This should do the job.
+> Or did I finally lose my mind?
+> 
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index ec5acc3f8303..5f067a8e7e42 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+>   			lru_gen_reparent_memcg(memcg, parent, nid);
+>   		} else {
+>   			lru_reparent_memcg(memcg, parent, nid);
+> +			/* MGLRU may have left nr_pages[] behind */
+> +			lru_gen_reparent_memcg(memcg, parent, nid);
+>   		}
+>   
+>   		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index a44cdbb30569..26f05db685c9 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4772,13 +4772,18 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
+>   
+>   	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+>   		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+> -		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+> -		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
+> +		int child_lru_active, parent_lru_active;
+>   
+>   		/* Assuming that child pages are colder than parent pages */
+>   		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
+>   				      &parent_lrugen->folios[gen][type][zone]);
+>   
+> +		if (!nr_pages)
+> +			continue;
+> +
+> +		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+> +		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
+> +
+>   		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
+>   		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
+>   			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
+> @@ -4800,7 +4805,7 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+>   	child_lruvec = get_lruvec(memcg, nid);
+>   	parent_lruvec = get_lruvec(parent, nid);
+>   
+> -	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
+> +	for (zid = 0; zid < MAX_NR_ZONES; zid++)
+>   		for (type = 0; type < ANON_AND_FILE; type++)
+>   			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
 
-Yes, it is about CPU placement only; nothing is migrated.
+This version works for me, and it's indeed simpler.
 
-The samples do both of your steps. Counted into numa_faults[] like
-hinting faults, they make task_numa_placement() pick the node of the
-pinned, hugetlb or DAX memory as the preferred node, and the existing
-preferred-node migration and numa_group code use it unchanged; that is
-the reason for counting them as faults. Patches 5-7 then mark the tasks
-whose samples mostly hit such memory, and keep NUMA placement and load
-balancing from moving them out of the lowest NUMA domain around that
-node, since their memory cannot follow.
+The commit message needs a corresponding update — for instance, it would
+be good to explain why the !nr_pages check is placed after
+list_splice_tail_init()?
 
->> this seems... reasonable.  Though a lot of the sashiko feedback is
->> essentially "this is a highly inefficient way of doing this", which
->> a brief look at the code seems to reinforce.
+With that:
 
-Agreed, the sampling walk does more per PTE than it needs to, the
-mmu_notifier_test_young() call under the PTL in patch 4 above all.
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
 
-> Maybe we can relax commit 03aa8e4f2732 to still allow faults on these
-> DMA pinned memory and use the faults only for task placement.
+Thanks,
+Qi
 
-For pinned anonymous memory that works in principle: drop the
-folio_maybe_dma_pinned() check in folio_can_map_prot_numa() and skip
-the migration attempt in do_numa_page(). That avoids the wasted
-migration cycles 03aa8e4f2732 is about, but every scan period the task
-still takes a hinting fault on each scanned page of memory that will
-never move. Testing the accessed bits from task_numa_work() gives the
-same per-node counts without changing the PTEs or faulting. I have not
-measured the fault variant.
+> 
+> 
 
-It does not extend to the other two cases:
-
-- hugetlb: task_numa_work() skips hugetlb VMAs, and there is no
-  prot_numa path for hugetlb, so hugetlb_change_protection() and
-  hugetlb_fault() would both need NUMA hinting support.
-
-- DAX: vma_migratable() rejects DAX on purpose, "DAX device mappings
-  require predictable access latency, so avoid incurring periodic
-  faults."
-
-That is the regression Gregory is worried about as well.
-
--- 
-Qiliang Yuan
 
