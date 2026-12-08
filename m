@@ -1,93 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92CBF606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 05:44:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11C1D606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 05:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1IMmY+J
+	dkim=pass (1024-bit key) header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=ihLVI7B3
 Received: by kanga.kvack.org (Postfix)
-	id 8DE646B05B5; Tue,  8 Dec 2026 00:44:29 -0500 (EST)
+	id 2F54E6B00EF; Tue,  8 Dec 2026 00:48:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 88EEF6B05B7; Tue,  8 Dec 2026 00:44:29 -0500 (EST)
+	id 27E9C6B05B0; Tue,  8 Dec 2026 00:48:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7A4D16B05B8; Tue,  8 Dec 2026 00:44:29 -0500 (EST)
+	id 16D4C6B05B1; Tue,  8 Dec 2026 00:48:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 532576B05B5
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 00:44:29 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C2E2C160B6C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:44:27 +0000 (UTC)
-X-FDA: 85519725774.11.73F9392
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 135224000E
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:44:25 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j1IMmY+J;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id EA3736B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 00:48:45 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id EB7CCC08E0
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:48:44 +0000 (UTC)
+X-FDA: 85519736568.15.C9465FE
+Received: from s1-ba86.socketlabs.email-od.com (s1-ba86.socketlabs.email-od.com [142.0.186.134])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 023B920008
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:48:42 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=email-od.com header.s=dkim header.b=ihLVI7B3;
+	spf=pass (imf13.hostedemail.com: domain of 4504.82.61b040000be9032.f3f0ba853c327a68865d9a74fe2c3ba4@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.61b040000be9032.f3f0ba853c327a68865d9a74fe2c3ba4@email-od.com;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796708666;
-	b=Zr0se8KwX4dfdIeHAzaU/DFuEYR+hzZeRiCIHAU4KH2PN+i0b3heIQyhNZu1RooHqTCqZp
-	HFDWpGcLK5G05QKTtPGkeXzKbzHR9DF6XZRWf/9HSzBVQ+j2i5mx0Xf0pDYm32oIuHD1sf
-	cUOCmvtH72mNc4olgR5hmGklJr4wTZM=
+	t=1796708923;
+	b=cwTUVLevYaOO567KNcyh0hThsqqF8P3ixvuaL5gogTMR+SN+Rr3aPiAv+/bdf99LDfnUzb
+	SDhu81yboxtKTVG84SDRWuIRpIG9Nne4wlViXuRAvtynH4Xj1lNWnUMM80pPEnkMla5f+H
+	N9q8mK3tnah6GC6MNi47CVNCUDZN/kA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796708666;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796708923;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xnBgXby9EdL9N8RcEzj70ofeKfpgcDXpcj8xi8Dt2PU=;
-	b=TrRaKcmRIUq3b37v0f4sILMvz7J4/fBKtKrC9GuMHFKHKUp1W/dh9cn/P7wuvtcdPKxm7/
-	QJLmkEj5EDzlllOE220tm94m7Ah0GjKt1f0kwwSmwIiUXQNpKU89Y3xYh/w48q30dQGFCn
-	UEJ+g2JMqY8GrZRFfj7K22MD/xY8Rgo=
+	bh=ohMmi907JYugWjOy157q6ya0ZYbDspq2f/+TL0c8zpA=;
+	b=F/sI1mB+ZobLWLIGBYIYSNQaoKuEmcXUnG8HXWUyfChLLP//QfGhSHN4Iqmb0JcrTxyMKg
+	ayjtmlTaTHlxCEfFjuuc+DOKD6T8XZBhUotCoyAA+VvKU+DC0gTJv+RvzP2VuffN78L6Yn
+	tkE+wdblx/hR19DG4BqqYFsUNq8A5QM=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j1IMmY+J;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9E9EA61CDB;
-	Tue,  8 Dec 2026 05:44:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D066B1F0092B;
-	Tue,  8 Dec 2026 05:44:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796708665;
-	bh=xnBgXby9EdL9N8RcEzj70ofeKfpgcDXpcj8xi8Dt2PU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j1IMmY+JanUI3ryC4nR+LPjcDYQX5ThJX4BE7aYlIgwBEBmQYq89sFhkDMLFbDEcB
-	 T85/mT0wlsdURdhgyQVY8CLCE/iR0bkQ+7Trs1wsDUKD8bZJWxKF0m7XEASF/O4JV3
-	 ehuWEpSQYFMdOP2RZcF4Dj/Dfynrp2oOOmRGpJ1zBygy/0vKBDvxYvyR6eoN2wB47p
-	 mnRHpwKCKnG3iGVd3QqTmHKJep1ahhVeZ6aQA6pCmM0uiagIUduVHfrsdh0msQxclW
-	 am14ETfHqB0OBnp/fpnuQbpUlJBdaBWnH00EE4v2Lq1Elfkf0zF3PackGUmK+uBAYZ
-	 DGGRWO/0zYwKw==
-Message-ID: <sashiko-outbox-255824@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v0 4/4] mm: Switch NUMA tiering balancing to use
- async promotion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bharata B Rao" <bharata@amd.com>, linux-mm@kvack.org
-Cc: jic23@kernel.org, gourry@gourry.net, rientjes@google.com, weixugc@google.com, ying.huang@linux.alibaba.com, dave@stgolabs.net, yiannis@zptcorp.com, kinseyho@google.com, joshua.hahnjy@gmail.com, yuanchu@google.com, linyongting@bytedance.com
-In-Reply-To: <20261207054318.416224-5-bharata@amd.com>
-References: <20261207054318.416224-1-bharata@amd.com>
- <20261207054318.416224-5-bharata@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf13.hostedemail.com;
+	dkim=pass header.d=email-od.com header.s=dkim header.b=ihLVI7B3;
+	spf=pass (imf13.hostedemail.com: domain of 4504.82.61b040000be9032.f3f0ba853c327a68865d9a74fe2c3ba4@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.61b040000be9032.f3f0ba853c327a68865d9a74fe2c3ba4@email-od.com;
+	dmarc=none
+DKIM-Signature: v=1; a=rsa-sha256; d=email-od.com;i=@email-od.com;s=dkim;
+	c=relaxed/relaxed; q=dns/txt; t=1796708923; x=1799300923;
+	h=content-transfer-encoding:content-type:in-reply-to:content-language:references:cc:to:subject:from:mime-version:date:message-id:x-thread-info:subject:to:from:cc:reply-to;
+	bh=ohMmi907JYugWjOy157q6ya0ZYbDspq2f/+TL0c8zpA=;
+	b=ihLVI7B3nmM9dKYw0kgWfYRedEbIxpDeUsSdWUD6N0aweSR5TG13OidU0JiaXc6s+yHAo10esKGLho4gX3akoq2G13ETbUJNPWKFIr89RpANrq5p5fOfvXqcW3eH/Y13humXMDnIgq2k+zkidihvKDEFiCWj8XZdGPF1iao9mlw=
+X-Thread-Info: NDUwNC4xMi42MWIwNDAwMDBiZTkwMzIubGludXgtbW09a3ZhY2sub3Jn
+x-xsSpam: eyJTY29yZSI6MCwiRGV0YWlscyI6bnVsbH0=
+Received: from [192.168.0.216] (unknown [67.149.241.172])
+	by nalramli.com (Postfix) with ESMTPSA id 9D9932CE0477;
+	Tue,  8 Dec 2026 00:48:35 -0500 (EST)
+Message-ID: <5c8bc905-601a-4deb-9d75-cd67b58a7b98@nalramli.com>
+Date: Tue, 8 Dec 2026 00:48:35 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 05:44:24 +0000
+User-Agent: Mozilla Thunderbird
+From: "Nabil S. Alramli" <dev@nalramli.com>
+Subject: Re: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN /
+ POSIX_FADV_UNPIN
+To: "David Hildenbrand (Arm)" <david@kernel.org>, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
+ kees@kernel.org, akpm@linux-foundation.org, acme@kernel.org,
+ namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, james.clark@linaro.org, shuah@kernel.org,
+ oleg@redhat.com, elver@google.com, brauner@kernel.org, tglx@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261207025825.1253994-1-dev@nalramli.com>
+ <2feb1e8b-792c-4696-9321-b4b1ec9ebf0a@kernel.org>
+Content-Language: en-US
+In-Reply-To: <2feb1e8b-792c-4696-9321-b4b1ec9ebf0a@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 135224000E
-X-Rspamd-Server: rspam03
-X-Stat-Signature: c6iypfdongawyaq5mak6eed3wdepkfyy
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796708665-552284
-X-HE-Meta: U2FsdGVkX1/a9V1uBEze2b9PkAiR3F+saCXVlx7SuDxb22uqdY9GgWyJASrRqKqHT7LIJ9OawPNsm+pme66yf/VKA1eX4C0EdgiVmCT1D4LS0fLZVcUK1U9O8yzffjJsKkTSLRr7x6x92DovJX+/LZzr3T6P5Ne1ib6hmb8ll8Temw/6voHGjoDyWWGCZLXtKdmIOP0KTWdzMJ9bDh5Il+SpY07WEff1mPS+PObcuZvyc3KCVX+5AAQMj0n7f7lYpbGWUdYZNOkk25MyYR2ZQ1NJQOnj+kAEeI4iqWeLvqsyTjfe1xUWGuIS9XhTyoaeQ2TSu9oXIgffXLJu/9/SK2D4irErogDHbbXkTqgnb56lGfdE73cyU3Y2IHnGwFQLfHaSd1AYRq05t9k+Biqqep1PO3XGTPFaWgNTtXOfAYu3SbBlXMHey6hHq3PpHxrxH68w93ElbKQd4Vrfn9wMZG/S8AFpBFd1V9FKIrltPUkQ/jOTpMsqLaMww0K6Cp2bSs+Z38Gqb7pOqZk3JfraO/xuH7favaMunN1rZZwvO0ThL81igZSJbJmr23I5MqEY3jJKJgPnvQoW0KYS2GMIYpS3MRpHfJGsn7PhK6secdtCn9Zf3swyxEc+Z0nl5w8AGo17RG1wgNH+iywMYc0XixWZ9KWS5a6ULxwsuveg8KXTB0bnDSIYHB/02d0ivaVXpJco/o0fFQlZa+CsnVO2YlaeQBnA8uzhlhhPoRAFu9MpwN34f6tFpjCXngrpjDRtpH3YdmDOMEiZPeqMvPuWriixyYgjr1xUhC16Nfd+hDE3m7ildY0j3UspZWu2G7W7UUdNNAdw8G4l2Tyez/KhsvQC9V8iJfc5nU02xCepuYbHJF50sWI7D17tB1/ITITu4L6FMQ+pcCYCszftALNc0XTRFX0dnjSwigtS0QWZ9WMLUu8Asd5fcZTZt/b5hN38AybJZxUkvzcfNUAzHnO
- CiZjL5ZB
- Ko6uXnluadD2qlYIKofGCu1XzE5FJtd7381irNqz0mOS6aMu51XFDJUuW8srxaCbZWwtibQHR+2veFFVi+CrYUdsR5jQaSzbYhscEU5X7g2RgapZyXE2puObPjLnplANYGunWEfaGKj+mgpZHO1dAUQHftbmyIR7zExO7X9fS9CD9CyuIiknRVjplaXDr2KyCx8IalyHpKbvNt67Zk8sh118l+q0iXhQXKnI1jOrqODfxFlmYg+IWDiDTlSvOH0zqQOqnAQZd05u3voC+y5KeZKYEV8Dr5jWBrOYc93rZl489HYlLH326R5n47kzpyd8ojCS1LjEbulJ0fzbJ761px9yCFVU4TxvMPI0aoVdOffkTBl2czcUtLaUt5QoPE1Csusa+QXSMTjq7IY/iWBOWH86KMKf2yD9pt38gjmMhIx8cvBJfJ2Jg/j+IsNRMtNTI0CVAdt1r1DgUqMuR99DG9DL2rzXVOTSVRPxkEwQUKcMlMKcV5AoLz8Zvsrd7O5Uy99VouWPlAdMdcpWVKFmusJSBJ99AfaY46NBN899jy4T0PKNsaGRtHoxmSqiXeBsfzoO9KmEcNaZPdE1ISRzZHcAclHRPLB6JBFn3vXlXWpbj5xJ+WRidyRGhu4WWNiIoO/atnrLZF89rR6pfiBEN6oJ/FkJUXW8PVHE4tJOmAy6BdGh0WoJgUsjqB8YrL69kOAdGaVfB3hm36otXZK40oDB6wo2OUsEBaV3RSXGLwsFiP7HDPOqDjNHCHhgZ6LA+LOrSvB1GgFKT5wCdHzs6kZ+Xsh6Dlj2FCB43qKZWUBRhmSiS1Ut+CcegYcxEGnSc6eG0T4E84HXm3U++djO7TW+BXw==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 023B920008
+X-Stat-Signature: whkq7n3es76ouka4ixxay8heyt4971wy
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796708922-404280
+X-HE-Meta: U2FsdGVkX1/aP3gPUzD4wzDNd9exoaXFneaMBHfigf/sAcGMpSI93ZUen4v7bSOTkLk5H3meFk9hcDSGy8fTabEI3MtG4E02/6zkvzkSn0DrdNXlCxECNPAvg83zrFuacwGyys5riaetmc/ch1irZqlfZ9lZu1F89p+/yk6nrxDVG32rSoZraCXBsZ0CbJypsNxwUIp4I6cSkdou8phoVMytScsx0IQNAAj1n3WPGGazUXysNgZLpfjF+YRqAPTR4KTiYFbGLMJKA5dkbrF/ry9jb+tdaMFCQXrZZUXCAVC7ZSZi0uK84yR9qIbAHC3iQkPxip/IyqKk21zO6HyqfCzU6B5ya5xK2frWxu8/pEeXInJck98G3CZs5Hhh7caYPu6RdE0H6HekA6IM9guufNuTTwqfS8FQ+QWDpGPJ2v75UU5PLLBuBv+PD6526BekpSFJq1dIn6jLEaVmukhYT8RJVRCzShi7MwVKipdEVFzMpV1wpsawxizOpAj5TKThILfLt92dD2AktrC9hn53IVzgwuLhoWfIAzRefNXCUJb25XKtYLbz6FOdQ0cRUMu+EF35xEcWKDcIgT6Jl46Sko4VZ5NPzJVoXUKFlal8PQAloPP+UcSlar5mwSRNZlS1mkIZSPegUWVgC2kBYTRGZcY+9BgkhrX3wlPl7NWw6/J8w7D1mi7iBYgGB4bxETsunVpyo//hcyRR5C4U4Uhfuz8rJsstwODonNGews+9AWGmcBUJRdxqw0LjdzdbZuoq5hdiFDQsrJwJ1iIvJktOdNA8SRJN+cvJOSD88S60L6QN3nw9y10NRsVcKsQVIjBUv/basuwEyX3H66azaOhh2EdRGSajPobQRUjbdjQe6eUXcpiRxIy5BIao6NaeWqL/JH9GMjFakm0WdMtMMMAxQ7LUk083ZD0TDsQuJpdkjMFofK3khr4ieEnRL3+q9RnoFGapFqwg6UntqL1m6Iu
+ h1VMRas0
+ SCAEVwKPHXBxcCSPGUoAIpzyrfAzLwikhsRhAgwdFBiNeuZ/YDO8bwgdcgP+4Y/9Y6v7se9BwR0uFWYmuHaGT2JN1Iw4KtEOlE/i5TadPN9QrEzBIS2mxFBrY98ryb1EteooYT4D68O9eClJPkKlRRSEkj1zSFgSTDSo1U/G7QDuIJ7pGJ7Y38gp2+1p+aTkYh0NLYeFMp/bErmjPoLlerPTkIGp+7LN1u0PoYpgbdzCyqbRGIUQDtoqP0hntB3/Mt2BTO7a3MITBQz9+EoF2xArtz480bcDHVRRiBrIOPI4HHBQxRRFoiuwfZVkXKjzB8shDZcgR1TT1v6R66ncL422z1nauYeWxIflqx8gcRy272chKFZAOU/THIpG686fmSoet7Y1mHHndcTeR2uaozBK3z6SIwh1MnT2tnIih+7nKNXnVR9qkZ6dbPgHslvaK58KNYIpjAn518W17ek4X2Ya9+PLIZrXaSNYpO0rXmFI4vcXZZoZ6R+wlrWshMfbazK5F3q69pCpvvNOFye2V5ra8O7w9cYTUE30D9fMWkXAGEb7qTJFEe2CwelzDx8LpPMg/T+LpUs/53+ODXa//XQViGKh+I4LT/HbuVjnMAIVwYBQ12I3p01m9WRCMUcN4g8OTwyPrk+toUIJKOKV67Trphsb47Na1TPa6n+0HIwCyv5Vi+Q0jBU/GIAXquj01ESKKR3OUrPdKxQMW2XQ1j+XpvWfb55FCO4pl/f0VsaEACEjJOGC46Fnt6kWd6mC+i702xjkwdyEfSqTk3Ojjk/04d/Q0zkKvLdJLPH1M50EElTU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,199 +102,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] mm: async promotion via kmigrated bypasses faulting task
-  cpuset.mems
-- [Medium] mm: unpinned PFN handoff to pghot allows PFN reuse to violate
-  mempolicy
-- [Medium] mm: racy batch->memcg key and RCU-only memcg check in async
-  promotion
-- [Medium] mm: async promotion delays kswapd wakeup and drops hot
-  batches near high_wmark
-- [Medium] mm: kmigrated_walk_pfns() pins all cold subsection pages
-  before checking phi[]
-- [Medium] mm: single polling kmigrated thread serializes NUMA tiering
-  promotion
---
+On 12/7/26 04:23, David Hildenbrand (Arm) wrote:
 
-commit 5f498b7cbcf80cd10bd269396ffb01169305fe26
-Author: Bharata B Rao <bharata@amd.com>
+>> This is a request for comment on a patch that adds two new advices for
+>> fadvise to allow a userspace application to pin certain pages in the cache.
+> Isn't this something that cache_ext would solve?
+>
+> https://lpc.events/event/19/contributions/2165/
 
-mm: Switch NUMA tiering balancing to use async promotion
+Hi David,
 
-This commit changes do_huge_pmd_numa_page() and do_numa_page() to hand off
-lower-tier NUMA hinting faults to pghot_request_promotion() for
-asynchronous promotion by kmigrated instead of migrating synchronously in
-fault context.
+Thank you for your feedback. I was not aware of cache_ext, so I reviewed
+the paper and I am reading up on it more.
 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 75e8641bf9ff9..e7d141ba051fe 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
+The cache_ext paper mentions fadvise hints not working as expected as a
+motivation for their approach. By Utilizing the new fadvise hints in the
+patch, we eliminate the frustration of the older hints not working.
 
-[ ... ]
+The cache_ext API is bpf, so in order to set the policy the applications
+would have to run a bpf program, directly manage folios, maintain their
+state information, and make eviction decisions. That is not needed with
+this patch. Since userspace programs natively interact with file offsets
+and sizes, rather than folios, the kernel patch approach might be more
+intuitive for the simple use case of keeping pages pinned in the cache.
 
-> @@ -2385,6 +2388,13 @@ vm_fault_t do_huge_pmd_numa_page(struct vm_fault *=
-vmf)
->  					&last_cpupid);
->  	if (target_nid =3D=3D NUMA_NO_NODE)
->  		goto out_map;
-> +
-> +	if (folio_use_access_time(folio)) {
-> +		pfn =3D folio_pfn(folio);
-> +		promote =3D true;
-> +		goto out_map;
-> +	}
-> +
->  	if (migrate_misplaced_folio_prepare(folio, vma, target_nid)) {
->  		flags |=3D TNF_MIGRATE_FAIL;
->  		goto out_map;
+Furthermore, cache_ext is more of a callback model, where the kernel
+notifies bpf of events such as pages being added or needing to be
+evicted. On the other hand, this patch allows the application to inform
+the kernel proactively of pages to load and unload. This would remove
+the need to execute the bpf eviction logic under memory pressure, the
+kernel can make the decisions immediately.
 
-[Severity: High]
-Can deferring promotion to kmigrated bypass the faulting task's cpuset.mems
-confinement (here and in do_numa_page())?
+In your opinion, could there be room for cache_ext and this patch to co-
+exist? For simple use cases, an application can use the fadvise hints
+directly, and for more complex scenarios they can go with the bpf route?
 
-When a task's cpuset.mems has two or more nodes (for example, nodes 0 and 2
-while excluding top-tier node 1), task_numa_work() still scans it, and
-numa_migrate_check() can return node 1 as target_nid without checking
-cpuset_current_mems_allowed.  Previously, synchronous migration ran
-alloc_misplaced_dst_folio() -> prepare_alloc_pages() in the faulting task's
-context, which constrained the allocation to cpuset_current_mems_allowed.
-
-Because kmigrated runs in the root cpuset with all online nodes allowed,
-promote_misplaced_memcg_folios() will now allocate on target_nid and promote
-the confined task's pages onto a disallowed top-tier node.  Checking
-node_isset(target_nid, cpuset_current_mems_allowed) before setting promote
-would preserve cpuset.mems enforcement.
-
-[Severity: Medium]
-Does skipping migrate_misplaced_folio_prepare() here (and in do_numa_page())
-delay kswapd wakeup and cause hot promotion bursts to be dropped when
-top-tier memory is near high_wmark?
-
-Previously, migrate_misplaced_folio_prepare() called wakeup_kswapd()
-immediately on a hinting fault when migrate_balanced_pgdat() failed, so
-demotion started right away.  Now kswapd stays asleep for up to
-kmigrated_sleep_ms until kmigrated_walk_pfns() runs, where
-pghot_claim_promotion() clears PGHOT_MIGRATE_READY before
-migrate_misplaced_folio_prepare() wakes kswapd and returns -EAGAIN,
-discarding the entire queued burst while kswapd is still starting.
-
-In addition, when top-tier free memory is just above high_wmark,
-kmigrated_walk_pfns() checks migrate_balanced_pgdat() one folio at a time
-while isolating up to kmigrated_batch_nr folios (up to 128 MB to 1 GB for
-2 MB THPs), so alloc_misplaced_dst_folio() fails without reclaim and drops
-the remaining batch.  Dirty file folios also now get marked in hot_map and
-scanned before being rejected in migrate_misplaced_folio_prepare().
-
-[Severity: Medium]
-Will unconditionally diverting all lower-tier promotions into pghot create a
-single-core throughput bottleneck and an idle-to-active polling delay?
-
-kmigrated_run() creates only one kmigrated thread per lower-tier node, so
-all scanning, isolation, unmapping, TLB invalidation, and page copying for
-a lower-tier node are serialized onto one CPU instead of scaling across
-faulting CPUs, and kmigrated_walk_pfns() flushes batches whenever target
-nid or memcg changes.
-
-Moreover, pghot_request_promotion() sets PGDAT_KMIGRATED_ACTIVATE without
-calling wake_up(&pgdat->kmigrated_wait) (there is no wake_up caller for
-kmigrated_wait), so an idle kmigrated always waits out the remainder of
-kmigrated_sleep_ms before starting promotion and wakes periodically even
-while idle.
-
-[ ... ]
-
-> @@ -2416,6 +2426,19 @@ vm_fault_t do_huge_pmd_numa_page(struct vm_fault *=
-vmf)
->  	update_mmu_cache_pmd(vma, vmf->address, vmf->pmd);
->  	spin_unlock(vmf->ptl);
-> =20
-> +	/*
-> +	 * Account the fault on the top-tier target only if pghot accepted the
-> +	 * request. Otherwise nid stays on the lower-tier source node, which
-> +	 * task_numa_fault() ignores in tiering mode.
-> +	 */
-> +	if (promote && !pghot_request_promotion(pfn, target_nid))
-> +		nid =3D target_nid;
-
-[Severity: Medium]
-Can passing an unpinned raw PFN to pghot_request_promotion() after dropping
-vmf->ptl allow PFN reuse or a concurrent mbind() to violate MPOL_BIND or
-single-node cpuset.mems placement (here and in do_numa_page())?
-
-pghot_request_promotion() records the target nid in hot_map->phi[] by PFN
-and drops its temporary folio reference, and page freeing does not clear
-pending hot_map->phi[] entries:
-
-CPU0 (Task A)                    CPU1 (Task B)        kmigrated
-do_numa_page()
-  pfn =3D folio_pfn(folio)
-  pte_unmap_unlock()
-  pghot_request_promotion(pfn,
-                          nid)
-munmap() -> frees pfn
-                                 allocates pfn under
-                                 MPOL_BIND (low tier)
-                                                      kmigrated_walk_pfns()
-                                                        claims stale pfn
-                                                        migrates to nid
-                                                          <-- policy bypass
-
-Because kmigrated_walk_pfns() passes vma =3D=3D NULL to
-migrate_misplaced_folio_prepare() without revalidating folio identity or
-mempolicy, Task B's folio is promoted onto the stale target_nid in
-violation of its NUMA binding.
-
-[Severity: Medium]
-Does feeding hinting faults into pghot expose two memcg reparenting races
-in kmigrated_walk_pfns() and promote_misplaced_memcg_folios()?
-
-First, kmigrated_walk_pfns() caches an uncounted struct mem_cgroup pointer
-in batch->memcg across rcu_read_unlock() and cond_resched().  If that
-cgroup is offlined while its folio sits in batch->folios, ABA slab reuse
-can mix unrelated live memcgs into one batch:
-
-kmigrated                        cgroup offline / alloc
-kmigrated_walk_pfns()
-  memcg =3D folio_memcg(folio1)    /* cgroup C */
-  batch->memcg =3D memcg
-  list_add(&folio1->lru, ...)
-  cond_resched()
-                                 __memcg_reparent_objcgs()
-                                   WRITE_ONCE(objcg->memcg, parent)
-                                 C freed after RCU grace period
-                                 new cgroup C2 reuses C's address
-  memcg =3D folio_memcg(folio2)    /* C2 =3D=3D batch->memcg */
-  list_add(&folio2->lru, ...)      <-- mixes parent and C2 in batch
-
-Second, promote_misplaced_memcg_folios() checks
-VM_WARN_ON_ONCE(folio_memcg(f) !=3D folio_memcg(first)) under rcu_read_lock=
-()
-alone, without cgroup_mutex or lruvec->lru_lock.  Concurrent
-__memcg_reparent_objcgs() updates iter->memcg one entry at a time, which
-can fire spurious warnings (and panic under panic_on_warn) even without ABA
-reuse, while ABA-mixed batches also misattribute NUMA_PAGE_MIGRATE and
-PGPROMOTE_SUCCESS stats to the wrong cgroup.
-
-[Severity: Medium]
-Does activating kmigrated_walk_pfns() via pghot_request_promotion() pin
-every cold page in a hot 2 MB subsection before checking hot_map->phi[]?
-
-For each PFN in a hot subsection, kmigrated_walk_pfns() calls
-folio_try_get() and folio_put() before pghot_claim_promotion() checks
-PGHOT_MIGRATE_READY.  On sparse 4 KB workloads this adds up to 512x atomic
-refcount round-trips per hot page and transiently elevates _refcount on
-cold neighbors, which can cause speculative refcount-check failures in
-concurrent COW, folio splitting, compaction, or reclaim.
-
-Similarly, kmigrated_do_work() runs an unconditional atomic
-test_and_clear_bit(PGHOT_SECTION_HOT_BIT, &hot_map->flags) on every cold
-128 MB section on each pass instead of pre-checking with test_bit(),
-dirtying every section's hot_map cacheline.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207054318.4162=
-24-1-bharata@amd.com?part=3D4
 
