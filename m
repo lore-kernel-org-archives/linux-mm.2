@@ -1,103 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF47F606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 10:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08A06606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 10:05:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/paSBWD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dhg9COdN
 Received: by kanga.kvack.org (Postfix)
-	id D22D66B05B2; Tue,  8 Dec 2026 05:01:35 -0500 (EST)
+	id 1DF7F6B00EF; Tue,  8 Dec 2026 05:05:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CD3D96B05B3; Tue,  8 Dec 2026 05:01:35 -0500 (EST)
+	id 191736B05B7; Tue,  8 Dec 2026 05:05:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C10786B05B4; Tue,  8 Dec 2026 05:01:35 -0500 (EST)
+	id 07F436B05B8; Tue,  8 Dec 2026 05:05:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A307B6B05B2
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:01:35 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3ECF5160AC9
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:01:35 +0000 (UTC)
-X-FDA: 85520373750.30.1D6A346
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 8C24910000C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:01:32 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="B/paSBWD";
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796724092;
-	b=lykftrVSvQoPD2LgLGR7tuyZcaIA7Fz0JtOGc5bXqLWN1u6AQtwciQQI+3hC694O7qQyw5
-	C2EUbRtvJLJu6juGdDgtKxVvn0N720oMDViuEPIUPQd62qlU8Vcira0pJDwfEi17uwfBBm
-	gmGiUyMJFd9TmRhuDUe6kEASYgpcq6M=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796724092;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D1BF46B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:04:59 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 65D8A1A05F7
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:04:59 +0000 (UTC)
+X-FDA: 85520382318.19.90333B9
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 703E1C001D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:04:57 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Dhg9COdN;
+	spf=pass (imf10.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.208.170 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796724297;
+	b=vkTUSmDdTIZiENGWRPnV6j9g8sff7tCyLW+pvQdZLT471H7k3BNny/1QrN384sKeJgFS2t
+	EF12WjFk+VaPo2tVb8CfZZNy45/8prF7bWJxvcwWOMC8K7ucKFLOI0dG84xwQl2jQlDTA0
+	XuGIxUeGuecVYye3zs+Y0RN6dFh83fc=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796724297;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZCeez9FaE08u92DlL0utyg7oWygYh5aJefwmUG7wodo=;
-	b=pbPeHxCgAF1i3jh8HdtQXh1hmuUcJLQEbJB/HhloexENqyIY8uamZvPBd6eA4vkPaG+BFs
-	7+wa6AlZRAkkssHiKT6Rj6/mz9uP1g4z1+sQXXz9EBumSDAouDpkncVNZ4qZJb6VN0dfwj
-	UTTzZdP4W5ESGumj3KK2Wla5W9TkHFc=
-ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="B/paSBWD";
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A00AF60233;
-	Tue,  8 Dec 2026 10:01:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36EE71F00A04;
-	Tue,  8 Dec 2026 10:01:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796724091;
-	bh=ZCeez9FaE08u92DlL0utyg7oWygYh5aJefwmUG7wodo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B/paSBWDOp9kyOuBZywPznZ4rjE0IW89fq5c6g9Abr607HUXs5CHWFrux1xT1UfCh
-	 /+CfObtisfFrBZ0/2jIrjsZvKZsJN5iAY6AUfSwTHzHJoB153feZDCRf2KTIZNkvRr
-	 Y40fdaZYWhAVXbOw48qxVRC7/gDO+6mte7qlKPagPrCqq87ArrTW5BIp8CqpvT9rLf
-	 lRDP95cSt7B78IZybXXqgfFYSe4P829FNYsBIcVXNhRXA5VaALOKSG8/RAd6GD2tbx
-	 qwHLq4Z4Q7M4fbBJPXfpL04HuOIRoXDbHxQYA7CxK3okpxdkfhjVrX7T1wAfB6epFm
-	 hsHTLhxxtQYcQ==
-Message-ID: <sashiko-outbox-256131@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nam Cao" <namcao@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, "Peter
- Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, "Alexander Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri
- Olsa" <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter" <adrian.hunter@intel.com>, "James
- Clark" <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, "David
- Hildenbrand" <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Balbir
- Singh" <balbirs@nvidia.com>, "Justinien Bouron" <jbouron@amazon.com>, "Peter
- Xu" <peterx@redhat.com>
-In-Reply-To: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
-References: <cover.1796634200.git.namcao@linutronix.de>
- <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=eqdrAvppcjRAYOByfzdWROrKDA36oidk46VgqLobbc4=;
+	b=Zg9LraMAexzhX5j+E1a3wKqcdw71H+0TqRqF3KjJ1nWoUe/YWVBMCXxKcqUTMj2S/1BsOu
+	eKju3eYihDia26bhYLeIsereOoglJg5VvQoJha2FAxKIrDj2QaOTdetLSdPaJjNrxujsiq
+	9zeETTC4FE7+cgjWW4VzElyalGKQoLs=
+ARC-Authentication-Results: i=2;
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Dhg9COdN;
+	spf=pass (imf10.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.208.170 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so34650091fa.0
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 02:04:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796724296; cv=none;
+        d=google.com; s=arc-20260327;
+        b=b2LBlB+9Ha6auNXYmLGV6aOSulL/vuLL5/Yxry5vQBn0pbtyFLKipSrWCv+TSYXLmf
+         2dIARy/4lsf5Cx6E4G066mXIq6x4QNY9WhXAu4EyFFO0wXyg6qov55MKStFvp/jtNgrW
+         sVCGPRuIhV9/SvRRNo8glNbZBd1BwZG9ePDOluip3MDXI7gh5DjRzkUEJnEqxmvDiSqv
+         pDDTK2mTf15FTx63pZGsbc5c8IaPAcVWUkyA1cpmJEtOfzYIcJ+mhECsn0wu4UWyiXb/
+         hEedofpzYEXPvcOk21Vu4fHAydiEXNmt6CQOwC7FKdgtF+U4o6ZbZVlRyNeXhhYcHxVy
+         gyeA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=eqdrAvppcjRAYOByfzdWROrKDA36oidk46VgqLobbc4=;
+        fh=+LXFy4Yj7o3AM+4sxUUgnFrqyLuK3iGP/43elzzXkbo=;
+        b=cSjbCypgs+WrW3pkWzp+rEmD8jyViFMOkyXaZWBdHlCfXDWJZi+Eyii/eYwDu2sqN8
+         TPV0v4ng4WZz+kb15ITStARUJa02ZBpoD9DTsQp6VCqO+IZ4ZoMGKVVc65D1sKxKqh1R
+         MlPjFtpUHLrPV1+bIZW7A7MKFWoKMij5v+wY37z5dKicIgUH819RAc7nFYawGy7ADFVC
+         z+Bcha/Ho9SB7qC7A6yepMFH7ru376t7UMWSdDZizYLFfD+c6g+v0siezSk3GxArKcw3
+         sneUG1o0K9ndMZfSvOILSwO9RVhSyxMdhsi6MRCyGC7TjqjVP6n2r7z9xj1NA1VOKA4E
+         0yCA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796724296; x=1797329096; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eqdrAvppcjRAYOByfzdWROrKDA36oidk46VgqLobbc4=;
+        b=Dhg9COdNTuzixfemWgOzz/lsOgG6y/KD0d/GjNfgva9oAptv42ByOOw87UVP9IrYJq
+         SZrh5pRfxMjkdD2W0Qw6Ep+s3ohArvk3ORKyBaotFaMoqBONOc6dtyactpu83r60fd9s
+         HByRjgBPfk6378S6HN3F7dFKqymsJOUSpppLdu4t6iC6PYGJp7mhjTjwbSql2NVDAZac
+         4sfs2GkzuGpaCNzXq52DI3V9wtNmeBeOhFLg2xcPeuUAQ3DR6BXCoYs4u3Dbnwh9QpiF
+         hio+drC8v0GGUUQ2lyH185ITaJeUZ34XWaFYx+Y2OJIogE/9zTjFby4EDHJoG4xtPV2D
+         C9YA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796724296; x=1797329096;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eqdrAvppcjRAYOByfzdWROrKDA36oidk46VgqLobbc4=;
+        b=WOdwr31sbGv3pJhLmN0KHG+anlRSpMxWiOFvw4CYEQPp29wYkGzI6r6vDxN4jYSdrO
+         sHQVmAv74mawI8j2MQADquE3Lq5MlVWuSXxFs4Vzw1WFIkmknE7qVBZpV3ll9gFv1gdu
+         EiNgMpgZzsTmHeX1/4i7PBrj3mr94SEqAjIooR4viGtlW2gpsAaukCb1e1+fewj6LoBY
+         UFO1nbMGveXZVZE0PcpIV+uA7lyn+/y5Beihbs4pzEJKeDRGURT7a1qDEepKOJx9HbQv
+         /XX8L/EYZ8U7JxTYvZC2+9DDtlVPP4V7bFBYlQlZu3A4XImBkVwwq33vXfllfMe227mU
+         VD+A==
+X-Forwarded-Encrypted: i=1; AL+hErFiActqfGYNEoNbayqIbzbcao8T1B0xByDygaanEa0HBkXnpboJX6EKNjLj33Btwb/piI4YAgmklw==@kvack.org
+X-Gm-Message-State: AB4q+uGALReamiLmKgSRz/K/anUngfdlqg1j3uBuDiQYnIrTtu4+nY7a
+	G7RDYHL1176DL9KNweZdUSBOzbwb7Se52RFJEGdM/qiBWGOwmGQa+xKooLRdW2yYVHzxusqwDrI
+	lbeh53QNgdow63DwYLdvCKBm0ohirw2w=
+X-Gm-Gg: AZFdTZf1TZu7K7MzR3y49wMLmBn7ZtEHmm4CfR2j26RViOBML2AYhq06JXKjlLaLwsj
+	3uloFE7MBpiHSGNX6s9Bqzl9ygiALg7l/tluzzR7MJWnZ196DMncWS6Bqkvo98+NiGLsHlTPjn4
+	rTlj0iAzgRB1fVQeuC8UEvILtf0vRtl+APwWcJzsKv7FsVWihFyfyFRrbitK1LD/LdcLTrEPewJ
+	ci5LEiGoI0DhwhSnFKK89kk/9CLx2feAg2UtVjfeNtbAvJTkmuCeJcU3UfvB+UyRfDY8NfRwxUO
+	3/9bszQE8o63sIX92gKzQd6eRKPYKDyDO/fGrYfYnt5VsE6VEvbnAfymBkIfIjao4PfiwMLOYPi
+	GcmTJJ98Pt0Cd9lfEQ+7IMYhP7JA3p/yOeyfuYIOcytcNL+QLMwvb/e/arZ1UbaR1XzxPzSYN7w
+	voshnTbRXPiFhjkpYqqMU11YvWftNp9sMV91568JW28o/RlS/6XR9RfIA=
+X-Received: by 2002:a05:6512:a96:b0:5c3:a60f:3632 with SMTP id
+ 2adb3069b0e04-5c3a60f383amr878731e87.51.1796724295335; Tue, 08 Dec 2026
+ 02:04:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 10:01:29 +0000
-X-Stat-Signature: s7o88pzn7c55gsaxnqc1pgz1bwfdgt38
+References: <20261207210723.703678-1-usama.arif@linux.dev>
+In-Reply-To: <20261207210723.703678-1-usama.arif@linux.dev>
+From: Nhat Pham <nphamcs@gmail.com>
+Date: Tue, 8 Dec 2026 17:04:43 +0700
+X-Gm-Features: Aa3M54qKTQdPsBveqxLzmlY-cBT0Jl_Ve7H1bPhLINDH1AwLUn4fZOqrBCoY9BY
+Message-ID: <CAKEwX=MWn_tE+mCkedWfr6wcaiT97supip5PV_YKsZ7GzvH4sA@mail.gmail.com>
+Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, kasong@tencent.com, 
+	shikemeng@huaweicloud.com, baoquan.he@linux.dev, baohua@kernel.org, 
+	youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, yosry@kernel.org, 
+	chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 703E1C001D
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8C24910000C
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: e1hq5e33gut37ccaqo3mkaopc6eczjjp
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796724092-255814
-X-HE-Meta: U2FsdGVkX18zR9D3z3hS8CevT4AVMdjMvvl1uUY21CrkAGbvEZAjTyHZ/cUOKOnIDm1wYh/g69xlYTtpQBGesBY2vOPGMyM2wXu7JiOqAVhyGbKp3ip9KDfc4J19q7Zmtk4IFzmt5CukNDHXR/voIXrmxMFQbKbVnu0ocL1roHd/e4d/njyrlLfHNnPZOecL8uzi0R0/0keOtocuYhqBWed4+770G5Eqp7+njQiBCnnLRydKW1G3c/AtLaGmQc/sqxahfUxFmSSSfCsKP42eVO5C9CMvcb7eFcwn2vAMO0LXMV/m90kjtVth+Q5K76pLhV4wSqCq+3Qj/j7mJ03zl+rbR2w8/K3Ds3bvtsz/Gl9ROm7WoOEch53NdV8C7FDgEv/N0hMIQyHfVeK8Em5nYiHuHx7RSY3RmS6BYC9Yosjox8IULbhYLFSoJ+Rfa+B0vVgwmajGKXajRQoNk+Z6wKzRzmdCpAerHD0FdlXfw0gP3q4QxfW6vWzKU+AHNV/BcI0iwa1cVeX6fLKWrZh6i0JalOLvtX/FPuMEFH4g6VUZ9li+HRxAewmGBfCXYF80RHjIMsBh7bIBMbjjniWtHVSOzc1914dHMgiEWdAf9omSOW8/fb0LumuVaOsj0ucb7C5dvNKQe6dS/GusFU7DvDDFWqBpr03M0CrEpBRnbbRv/VtHmcRnH0fCMtmqF9W4xQCrCy+oVheawLlWagiI0XQKZe4ls9eF+grYR0tqu2LANJmdAF0txfmjwEP+BxyAkP0f7BmvzT6NT0sh82d1O5HbLjwQSrbal6Fe3T09317YZKcZ2wmwsRZSBJ1kkxId8R6DIB1X04bpXq4lY8Rn4g98w/1lpAKXpMPMZRwNsub5/Ax8QbVXteNQkdTidfI4/m6shgVwV2BDuRtV6prEf5e8uWSb0a2nmrsaW8OCa6uLq41QcGXbm4nIfR83MWGEiUv6xl59D/s2+rpfCZ7
- ZJol2vP+
- KWXHAsfJ6SkRrTKeZAPDWKviINEbBJ4iMujrG5H9QZv56n12aZOUMuaqo3Y5bGZrZ4jrilMlKZyhyLjFA7y7RDh6JNjnx8QJDCh71sG9f6qr1oG/1gIa7afAgEOpYtevKngXRBlgpsKg6V9sXr8opwyFeWMfIWWNbg+Q1JQtZYfBLAkMNd7K1Xx9ApHjirJgpBSFgxTCd8x344IsDTeTTs0F0K6RjZoB0EnXgNwOfNB8ajY5zFAmVvx1wH0KdFVG45x5zZq+dmrK/YSggQ19hc3mHbnDw0lC9m5TrkWWiFFbDXBM0VjD2KS+IvD4Um13IopBMq47ZzLjtjFabAT5I05gNoRUc6sKkBJxCwcA2rA9XbpzOZwRIV41m/0ynLGF1hK89UNVIGNEiSUVg3YBBtxE5D7jXwYUSppZDaOOnmXjCiSRNwuuXK0ZVbdd+oTtjxXDY+bUdP5tXNnR95dnEEpX+PvcDyYj9XpG7je+5TqwsJO086N04UQaoMp02n+QAWpYG7d6p2IEvEezLDSaB8jEMEI8tQVIxmnhXNv5xA+J7XbRjw+vQpWL/RTepyGBLiDp1R2BEpT3cGALVIOK39pZor6J7Ecrb6YDGdtR8rwIaaK8sxiHrO0CcNNI+W1L8RMxJpnqtqS5zVLrY1xck5gdScNACDLbQXA9S9y8xHYH5wpQgiSUqCY4EHQvXWE/ezKkpAiVgfnMz+KTdqLAHq3pmybqJMyIHKZDMQKA6oyiduPl6757vCxQRr07SCM9gcj0k9EFhwwKlJ1Ug2c+weeVxVFCMeC6wewg2RWuSbvthRhl4IfCv372txI32K8ayZjcLi5NuAUUvQi7nXsdp27u4sA==
+X-HE-Tag: 1796724297-421814
+X-HE-Meta: U2FsdGVkX1/JE1h2NZyvst+J2AmLRGBn+V5JCuBfcnXQIc+CIVsnktOn1v6XWhxo55xHThQUZZW64kmCBzSavDUIlwOdVXXr6hE7ab1nbtPJ23Ds6CMo0LfcDwYaGGCEg1Afdoe9ZvT1VuxYTCx1GbYPIdLV8AqfoC7BQVlg31B/5isTk+qAaCgmhhUs9FomGSc5dRj7pu7LdrP4wuHt7RFMMH6uuLsqJ8pDDOn+e2hPd9UCI59geQhcq/Jci0q/F7xEeiMMc4VB9DgftXHedY5tsM0C0m0++6vjNxOYJP7YKkKFIeJ4Sy9LZhcSKhpbrwGxsZQMEndkR4DzdYR5lrXfDnFLwfpkjGoH1T8VOIhHPOhc44VXeL0O2G78pYcu8/P7uUQYdrh4aHcLQEqqQ/VpD6RcSybn5hpfyZcPBKnngDzirTPg7FBk/TNc6a4FjSyh32tfyxb0mjO4ZvOwjK0k8rnsuv00xi8nXN1DWIDhgxdqjLbcYO1egzJeH6J+Eqad+c1Xn++0fF18jwmfgV+hGwXfl+O0ulz0V/IbLvTHCZDVdBpY7bcSRiyDtmo5nboIxoHs8FU0flt0Mql3OJQE7pRGJIlx71SgXlfaMGqQCSsON4iNq8gHuD//75tWSwFaSE60s6Ym+3wsBZtnjN2zvH4SMqPOKfu6Qwgd00bUnf+fYs21M0ATgE7ZKYyLSbAiXidDn2hhUDen+H9syG7vX7BzGlmUg+ALK87tgmSERVBgrnFzW0fDDN7iAzVasKvyv/8AqAl7WTU3tIIczFrCBBVrjqeNMAlAXbMy0jtF6XZVPl1Edr84qydIF1DAueBK35kXI7g2r43FFhzdYAMkOaLQSDi9yBWT2iNxoukINRW+qdwAX9z0uBeanQB4iG5dj2HUS3JpEhv3wR77Hp2yTSncw/gCNDEiLKgcmjlkndM9NcC+bxrWa9NJnvxKKjXx2u6y90wLbl/AJWI
+ 7lL+io/8
+ e7u0L6MfG/07UThe5Qs+X1pbuiiqXDKO5PuR5KxRCxWIgTW3b3mEvcDpISd5OmikK3jIJeNSd824IcvA1NWDNmZXf3V9KDpcRbgbughpGRUOJluIu4ACQT6vALFknUDmKdhA0XpIrPGiK8F+bs0372OFrKIbDcbtoZ/gSSeOrDtA6PS2mjB5KKc472i0kv5VSBSVTGI1Br6ipzAqnWOnzGjWMvzXaSGeWOguUhmCsPU0Tc0K4TCQbu3nNMJYiP68bZRgFGL5PnnRXOCBk4o4XrnYixBbmjZJbcaXhRE0J2RcTwmNA4o9426Hl3grPozz0NGKVT2ByHxKmrQ4H0xpmN0H9SC8vC8fiCtAx04vMewvs/uzYCFsgQeBw+gXLBWfGkay5WUQyTqZ5thyzTQlHUe/MeGMJ6mRRyQhGEmR6E+fcjxmx05e6XYQpzzGZ3ew6uBMxvFjRNaGKMH1+aM+tTS30acSlxVozGnSuxyFSE7uk6vjsX6vbuWe5Bbm/fwxMLuKfkT9f5tM0+JKigzM99v5CF1rqHgPTeMfMVPgku8ld/UAIqnfBsejiBevxI9vgNow0jgFQmbQbFnP3I5uQ1LhWYFJJ/9oTTljLFGHPw2dfOXJF/CyZlGQzZOyY982+I32LSDZYmvGKjH2UbryUoAoCkIwbRImSA7Ox/rlL4T38LmM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,130 +147,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm: do_page_fault() masks addr on mmap_lock path for perf
-  faults
-- [Medium] mm: moving PERF_COUNT_SW_PAGE_FAULTS to mm_account_fault()
-  changes UAPI
-- [Low] mm: mm_account_fault() kernel-doc omits
-  PERF_COUNT_SW_PAGE_FAULTS
---
+On Tue, Dec 8, 2026 at 4:07=E2=80=AFAM Usama Arif <usama.arif@linux.dev> wr=
+ote:
+>
+> Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
+> synchronous devices") made the allocator take free clusters before
+> nonfull ones on non-synchronous devices, so that the slots of a reclaim
+> batch are contiguous and their writes can be merged.
+>
+> With zswap, swapout normally doesn't write to the device, so there is
+> nothing to merge. But slots still pin metadata: a cluster keeps its
+> swap and memcg tables until all 512 of its slots are free, and the
+> zswap xarray needs a node for every 64-slot range with an entry.
+> Preferring free clusters spreads long-lived entries across the device,
+> so the metadata grows with the device size rather than with the amount
+> of swapped memory.
+>
+> On a Meta production host with a 256G swapfile behind zswap, replaying
+> two hours of swap slot allocations and frees with free-first populates
+> more than twice as many clusters as nonfull-first, ~180M of extra
+> metadata, and it is still taking fresh clusters at the end. Left
+> running, it would populate the whole swapfile, for 640M of swap tables
+> alone.
+>
+> Let's treat zswap like a synchronous device and fill nonfull clusters
+> first when it is enabled. Discard devices keep spreading their writes.
+> The cost is that pages zswap still sends to the device, on a rejected
+> store or on writeback, may merge less well.
 
-commit bd1b4e471302ad875f3f720211fa19a580005da7
-Author: Nam Cao <namcao@linutronix.de>
+Guess who predicted we would need this? ;)
 
-mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+https://lore.kernel.org/all/CAKEwX=3DML2oK4+8aaz89GFNgq=3DAwmEdXusG_EtkDNY8=
+cbLbGtAw@mail.gmail.com/
 
-This commit removes the per-architecture PERF_COUNT_SW_PAGE_FAULTS perf
-event calls from arch/*/mm/fault.c and emits the event centrally in
-mm_account_fault().
+>
+> In a VM with a 768M swapfile and a mix of short- and long-lived swap
+> entries, free-first ends up with all 384 clusters populated; with this
+> patch, 129 are, against the 122 needed.
+>
+> zswap_is_enabled() can change at runtime, so evaluate the policy once
+> per allocation attempt. Otherwise, a toggle between the two checks in
+> cluster_alloc_swap_entry() could skip the free list entirely.
+> ---
+>  mm/swapfile.c | 21 +++++++++++++++------
+>  1 file changed, 15 insertions(+), 6 deletions(-)
 
-Link: https://lore.kernel.org/lkml/20200707225021.200906-1-peterx@redhat.co=
-m/
-
-[ ... ]
-
-> diff --git a/arch/arm/mm/fault.c b/arch/arm/mm/fault.c
-> index 0a09d4ff77185..a177aff4d0d5b 100644
-> --- a/arch/arm/mm/fault.c
-> +++ b/arch/arm/mm/fault.c
-
-[ ... ]
-
-> @@ -382,8 +381,6 @@ do_page_fault(unsigned long addr, unsigned int fsr, s=
-truct pt_regs *regs)
->  					 mm, addr, fsr, regs);
->  	}
-> =20
-> -	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, addr);
-> -
->  	/*
->  	 * Privileged access aborts with CONFIG_CPU_TTBR0_PAN enabled are
->  	 * routed via the translation fault mechanism. Check whether uaccess
-
-[Severity: Medium]
-Does removing this call cause 32-bit ARM to lose the sub-page offset in
-PERF_SAMPLE_ADDR on the mmap_lock path?
-
-Later in do_page_fault(), the per-VMA lock path passes the unmasked addr to
-handle_mm_fault(), while the mmap_lock fallback masks it:
-
-arch/arm/mm/fault.c:do_page_fault() {
-	...
-	fault =3D handle_mm_fault(vma, addr & PAGE_MASK, flags, regs);
-	...
-}
-
-With PERF_COUNT_SW_PAGE_FAULTS now emitted from mm_account_fault(), faults
-that fall back to mmap_lock (such as kernel uaccess faults or VMA-lock
-misses) report a page-aligned address instead of the exact faulting address.
-
-Since __handle_mm_fault() already masks vmf.address internally while keeping
-vmf.real_address unmasked, passing unmasked addr to handle_mm_fault() here
-would avoid the regression.
-
-[ ... ]
-
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 124b816b066c6..f9dd5b084880e 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -6866,8 +6866,7 @@ static vm_fault_t __handle_mm_fault(struct vm_area_=
-struct *vma,
->   *
->   * This will take care of most of the page fault accounting.  Meanwhile,=
- it
->   * will also include the PERF_COUNT_SW_PAGE_FAULTS_[MAJ|MIN] perf counter
-> - * updates.  However, note that the handling of PERF_COUNT_SW_PAGE_FAULT=
-S should
-> - * still be in per-arch page fault handlers at the entry of page fault.
-> + * updates.
->   */
->  static inline void mm_account_fault(struct mm_struct *mm, struct pt_regs=
- *regs,
->  				    unsigned long address, unsigned int flags,
-
-[Severity: Low]
-This comment still says mm_account_fault() only updates
-PERF_COUNT_SW_PAGE_FAULTS_[MAJ|MIN], omitting PERF_COUNT_SW_PAGE_FAULTS
-itself.  Should it be updated to something like
-PERF_COUNT_SW_PAGE_FAULTS[_MAJ|_MIN]?
-
-[ ... ]
-
-> @@ -6916,6 +6915,8 @@ static inline void mm_account_fault(struct mm_struc=
-t *mm, struct pt_regs *regs,
->  	if (!regs)
->  		return;
-> =20
-> +	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
-> +
->  	if (major)
->  		perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS_MAJ, 1, regs, address);
->  	else
-
-[Severity: Medium]
-Can moving PERF_COUNT_SW_PAGE_FAULTS into mm_account_fault() break userspace
-that relies on counting faults not resolved in handle_mm_fault()?
-
-Since commit bce617edecad ("mm: do page fault accounting in
-handle_mm_fault"), PERF_COUNT_SW_PAGE_FAULTS has been emitted at fault entry
-across architectures so it covers all faults, not only resolved ones.
-
-Because mm_account_fault() runs at the end of handle_mm_fault() and skips
-VM_FAULT_RETRY and VM_FAULT_ERROR, this drops intentional userspace-handled
-faults such as PROT_NONE write barriers and UFFD_FEATURE_SIGBUS faults.
-
-Making PERF_COUNT_SW_PAGE_FAULTS identical to MAJ + MIN removes the only
-perf software event that can observe permission-denied or failed faults.
-
-Emitting the event at fault completion also shifts PERF_SAMPLE_TIME past
-mmap_lock contention or blocking waits, can record samples on a different
-CPU after task migration, and changes kernel callchains from fault entry to
-mm_account_fault().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796634200.gi=
-t.namcao@linutronix.de?part=3D1
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
 
