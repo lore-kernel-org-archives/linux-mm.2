@@ -1,146 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2CE49606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 17:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77ADF606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 17:29:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrG8j86/
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onVgYyRm
 Received: by kanga.kvack.org (Postfix)
-	id 49CB46B05B2; Tue,  8 Dec 2026 12:20:39 -0500 (EST)
+	id 4FD316B00EF; Tue,  8 Dec 2026 12:29:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4740C6B05B3; Tue,  8 Dec 2026 12:20:39 -0500 (EST)
+	id 4AE256B05B0; Tue,  8 Dec 2026 12:29:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 389D56B05B4; Tue,  8 Dec 2026 12:20:39 -0500 (EST)
+	id 378A56B05B1; Tue,  8 Dec 2026 12:29:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B7CB16B05B2
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:20:38 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5751840182
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:20:38 +0000 (UTC)
-X-FDA: 85521480156.10.6EF5541
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 7C23B14000C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:20:36 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="BrG8j86/";
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796750436;
-	b=Lii56oOxAkCH6AvGqr4aBq3zRi7sv1i/p4MXB3q5W8qzugBmBIlGsUGSpVQUKLj+cD5z+c
-	FIt8f2tbINCwb/u0etgtYjf+UpglMqeUtEgl74Isy+fAdqJ/pgF9r9Yz6oNsasYnxMdpmk
-	9ZzoWsq+Fk4CYWp+EoRolTT6hYWuWQw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796750436;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 0CB196B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:29:15 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 86DD080162
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:29:14 +0000 (UTC)
+X-FDA: 85521501828.28.B52B799
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 8796918000F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:29:12 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=onVgYyRm;
+	spf=pass (imf06.hostedemail.com: domain of ndesaulniers@google.com designates 209.85.221.46 as permitted sender) smtp.mailfrom=ndesaulniers@google.com;
+	dmarc=pass (policy=reject) header.from=google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796750952;
+	b=lgM0bW55f3Cz9/VWOflFtijYRj9bunDMrMEJNXVIxMgzYfgWcAn4IllYkkWpemRW13k3Lq
+	7aLlwujmn6kt/KXPA6s+k5rK/1JAzaM/kQV7Z4svo58DTtY7R+Ge8AnyGZLtNgheHrWHRM
+	DvXexGB/FZyWyYT9VIUgDAgYgifsF3Y=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796750952;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cOskwa0Mi1drQEs7KWgUAkUWtmy/3CD9OAN1yI82hzw=;
-	b=AcfDiq68ho1QqTKmb7yi9H71P/9scgdwHcRfAWxMNfuUDuk0LKyFjfya0hCGp/crHojEN5
-	gGoRpR/Yjybj5CFDn5VzwWS2kxpIW521zCeYfalFB+EToUPaYVGYL8OpeaM1ORXiAnfV5H
-	vkBry3CMsPWNHT4sMwq/XnjGghZt4XU=
-ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="BrG8j86/";
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6517C41AFD;
-	Tue,  8 Dec 2026 17:20:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B085B1F0092B;
-	Tue,  8 Dec 2026 17:20:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796750435;
-	bh=cOskwa0Mi1drQEs7KWgUAkUWtmy/3CD9OAN1yI82hzw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=BrG8j86/80Zd0y68ucze7OnOu+733rDa3QKINUo8/29BaoyhgqgGJGWVMQ2wt/3cb
-	 K6WDHoEk34NkMPg/krItMIYnSXHGosNZXmk1Q925oVHUdaJlpJRwZrH5gnIZ/4kHlg
-	 IAEEHGGE89TNqjKUHLkqxN4Z6WFbnjH+GdOH/WM8Pd4mjKgfBhjxWFQWwu75Uc+45y
-	 75s1Ofta/49yd9tZ7FDZuMuGrh/6R2y+wePZbHfqqojyvRCzrJ71BjGxRTK4JLnZqa
-	 LIWz6X3bT3DiCBJGOhlq7Uz0w13QTRjt+v0iAOZOEaTbl0Eg+/+jqA1BhdcDm+dWP7
-	 PVeQPwGK61hZg==
-Message-ID: <f277085d-30b1-4e72-8ed4-6c6a59c74249@kernel.org>
-Date: Tue, 8 Dec 2026 18:20:27 +0100
+	bh=fHveuojb8pdr5UjYLyjMijkdrQ5WsH8z/pcb83fF3qo=;
+	b=Z/h7vF69oz4vGf4Ov4Kw3WAjncwKcl363+Lq36wG3/VcDdcYuKJrWGWvPs9vk6BCs4G0Gw
+	EAF732wZYoCJxEYcj65tFcwFH6N6rorOwez3pp5Aik66Xxo1xyGhRmfQaZAsrZ3IUESCrs
+	X8tqHQVVwClcSw7UxrLg7gTsZs1cvLU=
+ARC-Authentication-Results: i=2;
+	imf06.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=onVgYyRm;
+	spf=pass (imf06.hostedemail.com: domain of ndesaulniers@google.com designates 209.85.221.46 as permitted sender) smtp.mailfrom=ndesaulniers@google.com;
+	dmarc=pass (policy=reject) header.from=google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso115691f8f.0
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 09:29:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796750951; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ef1UjM4FVB+dfRQ01rbyuVvKOvCUQK6AKIva/v7ph4udal5xLWh1EUmYngvpCoRhRz
+         ZR2aCqdKgYXdaoBX8hjeOolUi2EEmbbNDbFxpU7RvoNlv7UxNvwISqQSlv4XybyJO+pV
+         Y2kuRiREgntrCwVRGqK9YDVihZANgItjUbD4aeXptVV7n+poX5wVSUWrz8r7CywT1SMN
+         cfZkEbcYZATMTJ46KlMcVva/tGSvRtibZn6wCHcKlUWUwvSdYMhk9D25R7T9zy88nu5w
+         C2ylJOxz4xoG6VeDvmr3smA2B9fy2JUkpQ5mAtlkOqfh7Inw/ZwEXxTYQlTKKTzqJCMs
+         Pthg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=fHveuojb8pdr5UjYLyjMijkdrQ5WsH8z/pcb83fF3qo=;
+        fh=F4LnZIXRrV9y1ebNSLhYpRQlXPITVguoqOQXWHdDlPQ=;
+        b=c9/IjaGrXSz6/P7zQT6PIFZuh08SUyz+lJxKaNtvU/sEBHRpb97Xkoq9ODugpJLf3l
+         2ZmIh8kwg4pafYMFTFSLiDs108BvIc2+rc6iwL255G8LZRYj/ORK0DU9GaWV/sjqhZhJ
+         6j4+pUE5GEYXkOeuPzX2F9H7f5ozR26NMjRr7OmdvHI8NYgMmT06lZ7QUd/UgQt1Z5Fd
+         +cF6lIMyQvKZp+Of2BKYkdc+2XkAajRA6HzhDHgJYWEWMg5QchqCy7deekbUTPfb2r1k
+         zr04XGwJ01OPBpZtHLeQP5bfLoTyXsDzXP+PuXJQYLvt3PQq5gIur7PVz5o9nPA6et0j
+         6g3A==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796750951; x=1797355751; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fHveuojb8pdr5UjYLyjMijkdrQ5WsH8z/pcb83fF3qo=;
+        b=onVgYyRm2CEgr9lmDS+TQvnVK/ji7PPNq/vNlTMFxEH23BXyaoNHcai/Gyh2u8eC8/
+         CerF/2o4xhYeknPHqYpZsiSk26kekC2U7AQftUhmd7aBwNbhFmijKr8aJ46uJSZ4eTU7
+         zBOYdVfpSMjOmYLVRZnqxCGkYoDu6TceXCdo0NpwfN38iOrV0w8Az7jBHX9ztbYwibQD
+         Ma5SmloT+NYF3iTyGS3MrhKDW/KOpgDlNEMwFeUXQQQMC317sjRiFTMw8fawnxVGhuAe
+         vDTtlA16aEOlap473uZNTDDkklGkLOLmCDG4D3ECaudW5/7zkLkJ9FUIPMpQbXPXTf/4
+         Mglw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796750951; x=1797355751;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fHveuojb8pdr5UjYLyjMijkdrQ5WsH8z/pcb83fF3qo=;
+        b=YvJNazt2veSvLkxli4nCdp26pIqvOqLQOtAIIynPzEqRNzS3HHIA1AO9uz6+nPeuyF
+         r9d50HasjXikUXRS8z4a3LZD8l8QYBWGtEo/fZDI4iiLqigJU+/9ApDiqnXaB/UMuehB
+         vdVDJhVv4WF/qV3MgbBeEtZaEVtHGrYQnTnouyPlRvAZmAuCJ+jbtwzuOn0r3CWduci5
+         gz54EhFt7qUO/+7nQJWR4C2LpDUC8FR71o/NChtyJm4Wsg4tZS4RcyDiESvgTm97VrhL
+         r/q6DUSoNPUh5lej3gtEujO8/H2yPBfLu6Z9oMv2zeF6yWtbS623QDEg/XoCS+LE3SJg
+         QNaA==
+X-Forwarded-Encrypted: i=1; AL+hErFB4pO+Mp53V69Hv0WVjsWgPdmnW6XeiZ6Xuqr+6beuoO0teFobU7oSZRgGqRepKKXIxBXCnvhKFA==@kvack.org
+X-Gm-Message-State: APuU4Z9GpK3RC2TGaEpapxuZzLxe6m+VFnwWDQCgWnoQl3Tw5xBE1nd+
+	KtSNbzWqMpXaq/61ur4ireECCN8fOwgwjVN6hlZan2bxPgjyNAAahHh7A1a3gY/HxIww0mNee6v
+	lS7C/XvGt0deTOVMX7NDI6WD48OVRkn7yTK60hs8M
+X-Gm-Gg: AZFdTZc9cDrlXmtJyORMWVWWqgiTjfVDPA+o5NtEVhEoTfLz8tS1hD6jZe3SX5R0bLo
+	rDeN4k4YH1KRz2JvKUQAq7vSnfhse3UFRD7tG9TMCghwMgZcj4B4Gsup+rs2xlPSDMIqv7wu8iO
+	nZoHDPPpUbqm4rlz0V+iYXApbxJeBTUZl02r4cwK8Sq6XXPkj2XZ9/3nnrNQUNFq9xVZZDBBora
+	hgNdGPBRfqd6Jmu8Q8a2M7cJSvh9DE4xYEcSvEvagPB+RdL/nMnEpsFATyUFzg9ZLgu7EGr6xEX
+	6ECgHFMhgLLZGsrLge7LiotuecDURJvPLwsqZyX3Xi/8zUYRAx3PXE6U+D9SB1XmyitcfQQF7xy
+	Se5n4OCCnPfgRw1YQXJsPfhz11ioqMfykOfMtCTH/O61dTiGa4sErIzF8tAy0GCg7XUk5hptsTr
+	lXqv6ZTBpkC2yVbu8+K1w4yUI/ILMdQpaIWqall1/+EdPId281KCZdKa2Vhk/u43Eo3isIstVLV
+	E7BIFoQW1QJP5xrMNHDDFW2fpzY+GM=
+X-Received: by 2002:a05:600c:4e55:b0:4b8:4af2:88b3 with SMTP id
+ 5b1f17b1804b1-4bc0ed3d200mr111185e9.22.1796750950412; Tue, 08 Dec 2026
+ 09:29:10 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8] mm/migrate: don't batch the TLB flush when there is
- nothing to batch
-To: Zhiteng Qiu <qiuzhiteng@hygon.cn>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>,
- Xin Hao <xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>,
- Yuan Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>,
- Jianyong Wu <wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>,
- Yibin Liu <liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261208034810.2845727-1-qiuzhiteng@hygon.cn>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261208034810.2845727-1-qiuzhiteng@hygon.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: xdx8m14k5ydj5ytz4xp7woqzqp1hwkb5
+References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
+ <20261207-fix-gcc-vma-flags-folding-v1-1-fe21254695c2@kernel.org>
+ <CAKwvOd=4jkM46z+=xG2g8XRjq+au3eUuyX-__2hvRsqBOK5bXw@mail.gmail.com> <axfPeEoRWCmwMRpN@gremlin>
+In-Reply-To: <axfPeEoRWCmwMRpN@gremlin>
+From: Nick Desaulniers <ndesaulniers@google.com>
+Date: Tue, 8 Dec 2026 09:28:59 -0800
+X-Gm-Features: Aa3M54qySu48ZnN6hYKKIrs8JogmOiKRpvSh8xyVrKBmnV71RVNY91YGRjHgMD8
+Message-ID: <CAKwvOdnSdkdMS9+V3h8KVoe-9XeUWiuo2Kii6x_tPxu2Z+xJ0g@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm/vma: fix mk_vma_flags() failing to constant-fold
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
+	llvm@lists.linux.dev, Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 8796918000F
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7C23B14000C
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: o5ktbj6u9bywybnzrinsr5isj6o5qp9f
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796750436-266939
-X-HE-Meta: U2FsdGVkX1+Sh7M3Q9LRnqSXmNxDzPUJLgTJmRHygmD5RYI2Fl4YhcGTw/ViAz7UN5Ggu/3LVsXgFnqzsa8jOrRl13yRUnWdJIFtKu5jTtos1ci96Tdv8HXCyOGRAcalD91PRFWKpQST9m8A6rzh2F7mG5xhdKF8gNJk2PG6TEWccvovZ7eKaAa9m6h5oWCaocLcBkglOKuSzqf8hCbFSSICPE1N3ZbFDMC7VBK14Hi3V1v3bSXljmhyunUQEwbvdpAI9VNEmLhJt/hlV7A/byviOJDxrCy/RTbAo69GjR44lkSZp1zUWOYXI++tWVsDQRB/v92zwX3FmY8VI5HjKWL+xyR80L8IKI/qrVJlDIQOipbUQzthn2snHkUifK19D9pkwNudgoRXX50zrau9mfNW9qrF63o/nm42plEwWInX5BlPr/60bcg3SXROj4bu6ZeQicMgL8E7offy/gkw+1mRBMmfPF/8wpOXrIBovNFIw12yvV7sFT4Vf1AwKFMwqHZONZYd3AuHbOvgVofvl/s5+qvC1ZXhf+nNdI7XvKndcVfcVSuFW7mFU90Piozm6hrqm9x6abv9hJTLploDsbv4KiJi6at+1vtFZMLLQSnwbBUx34M6uxrcltozR2nInJ3b7FU1aFREqX2YXxzXhpNAurXq3O7ypheixL28kGPojVlz+joBRVUHFOLsIveXYv9wF2WK7PfQ5IdiM9YW3xU/O3PG+D6gTebR96qAurF12LhKTqAVWBIlEmmAGwflQJpuEfNgh6YL5Uv7cXFRvIhj6jMrTe6p6sqUyZw5rJGegH8rjTCxakFSfG+hvP6KrEeOGylOH4FOmi1mnVdUgL9wh/q4h7b7qOJHCqDS4sbKHkGF6lqfRl8uTyKJ/pNFn3jkCIBjF+OMwRLD6X8BWDVCgmzNZ8Qhz+8mU3xvqkmDUtyneUPOQg8oxQf5tN/J0odRAirDvV66wXntYWX
- 5+RFhX6e
- FwjAVqSK7vN3Ot6l8hcL6KY+LEzP+S50yo3L1J3cW0s+79qYJeNh2kOTYYRmWlbbzmJBZx+I3typpnpHcN4lHW5iFJntKJ0pejxg1Mjnvr0LUEGa2tRUH3KHiLbXU0S1F+yV5DYpsFXHcK4HwLnQxbQD/0UosOiuZVzWPU/6mkskvd6+J6NyvW5y8x07XbjR1r6GaErvbxuYEkNaHVbf66ZnZMQbJwHNLAaFpZlbebroXK/8b0y+10A2MK406ZR5eRf8XZnpZecgAkcYz4jYi5rvOlz4N59ljmg5ZnqqIdTAJX4EJ6SuIF+IpoO9wLNgBeOaw02OWbzWpScYz6HVQ7CP4t+lGdE0cnUTWlrs/OnOYisu0yxPYJbGE4BMoscPjz7DHVZYt+h2T8rKPGPSkRQj9fYIVe3JR+4kv9U3V7et5WlDp9caK/s70J/KBTzkH22rLsLQXOx5g1nCOrrpChJAoPu6+f4r2vr1ULWnZGJQGk9fCQ3fd2dXxTptZKXw2v6qbEDtyui6DXjU73YeL0V+BHVErO/uobzVGSOx1SEkEf78Eo7KE2fgOtlBrQoiKj0wPLLPaaYie/fE=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796750952-467979
+X-HE-Meta: U2FsdGVkX1+aqprACTrIbWrmWnRdxC6a6+X2cTgU8Ydi1QONmrsiVuiwfG6NqOldCRzEuS4YAir11U3v02CMonbZBYp+nau2rFoB/zglPvmOseB12aVL8v25ARGedJN3NrlIlRl8fHAy+V5XmiYHL0t+VHnGUgtRBGxSVOctah6GQuRTK8D3pgWGtoHW0hJoQKYRj/e+L0OB7J1c+ubCyGEABxwJZKy60/D49Be+rQk/XqgbacX8o5UauX2fM6RT29JBjDfMvze/1e+WF0IvMZeQ5S9C/bZbS4PpOntQmgocOZcXUSD7uOj2qbRtwNyR6TsJRj243uGKRWVL/c6I7Aw852hhwPLG1+8MEAifNzWv8GQTaFpFy1y5Rnem+JXSzTozUK0Stjl29QjMFkyphBXAD42igjpa6LmQO/gQGsdoOEGIjKipgk4HJEeQYKL/GZNTm4Ew+yEatfrhhs1LRwUIJ2dzDSkaUW2vhiapqG8OB3SqYJl4PVFcqHQedfWZNJL52GbIuM68Re8mWT8uhLfYgQxfVxaGLJu1YtlYC4W32LuWKQPI6LylEKJ5dxHMTeYPG7PqLH1nHvezun6btOlTs6r0/DqW0hbiuSLDWM4Fpzn+a3QRs4N5UIzz8dZ7ERE9jlvjDtnBUARITX5AVLHlK23MHdLL2kO+Gq/YUzWPsxV/VbytQcLka8QfK5WHUiRXAiV9Cg5UsKNNQ00KAoCJMmFEMq5GKyQlwlJwWA7eBfj/mD/NhiaLQFNlb1Zp0wTtXntjhSGQ4GLeS2HKK7Guh3VCxjHqfB5awMy9wV+DX0yo4APa77/pNzHyI42KGlw7ATFyFn2Acvu0ldF686pOY60oGQFpnN768xM0djNP6B0aTXk0y/TemGunuE5KOPNh+ZzZ6assD3k4JVYKn5wmDpsV3A3q1rIwR/5NP6xnDfGZ1WV0Ju2MkJ9G45cmi/J62A/PUZwFHfKA/QL
+ uNgX1JyA
+ LJ2yz19E6eeXafZcjL6GN4QUtb6Gmn83JGT2xLIuZrg6eMmO/GGXzCu/zwgo7ksq3CGdMfVyYNWQAbedGfX0rxvYgtxqZf90FHNzm96GPjPEdTr/xLqaD2/QPLzqWmZ9fO3hmQR4SQfPAlohR8h7fHTEVSUOEpcBFrm2T6LxrnDAMc6TWosCbfGfba2bIuw+0iKv3vNSjmpfD9cnLfQfcPe7exSjEuvwkmGYq3P//kDuIF409dYiVBVoMsJ+gac4GXJkx/jdNFoFAtHLjige3EdrMvV7OYL4zp0M5Srx4jPA8Pn2BPiDqyXD6OmRwSl4wQeXtC1/AdkjzyBHhL9K5sJoXBJaALbhvoifVyuculrObNNCAus4SGEK62ANsF+pdp9UIaUC8L9jtcIxMwl5+UQxBZihCKk/i/X+4Q5URcvRkPsd5i7BPoijCYzMXTMc/w6BdJWZG6KbXFSA6RYpj3UtwKwBvK0gA5n3fY4RrGedH/aVkCEKWLV5QhAa8rDBBjZigIDV+T15NDNOL0kYspuZ7o6hXSs9E+NsxAXa+DJuUkYLidSTm27DzzcyL+/POHBRM772k+EW5sp5V2HSzP7cnnk9OGlrYujFx6ZaADHsK6F+RHM6lma1lhKKUeDH3i/Gt2/xj5rfhP4E=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,88 +154,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 04:48, Zhiteng Qiu wrote:
-> NUMA balancing migrates one folio at a time. Since commit 7e12beb8ca2a
-> ("migrate_pages: batch flushing TLB"), asynchronous migration has used
-> TTU_BATCH_FLUSH even for these single-folio migrations. Deferring the
-> flush can leave the mm with a pending batched unmap. The next
-> change_pte_range() call in the NUMA scanner can then flush the whole mm
-> through flush_tlb_batched_pending(). Concurrent migrations can set the
-> pending state again as the scanner walks the page tables.
-> 
-> Repeated full-mm flushes can prolong the scan, leaving
-> mm->tlb_flush_pending raised for longer. On x86, pte_accessible() then
-> treats PROT_NONE PTEs as accessible, so migration must flush those PTEs
-> too. On the test system, which lacks INVLPGB, arch_tlbbatch_flush() does
-> a full TLB flush.
-> 
-> Choose the unmap flags in migrate_pages_batch(). For asynchronous
-> migration, retain TTU_BATCH_FLUSH if the current task already has a
-> batch to flush, even if it covers another mm. Query that state with
-> try_to_unmap_flush_pending(). If no flush is pending and only one small
-> folio remains, omit TTU_BATCH_FLUSH when folio_maybe_mapped_shared()
-> is false. This lets try_to_migrate_one() flush a present PTE directly.
-> Keep batching when more than one folio remains or the folio is large
-> or possibly shared.
-> 
-> The bare-metal results below compare the baseline with v5 on a two-socket
-> Hygon 7447V (384 logical CPUs, 12 NUMA nodes).  Both kernels used the
-> same v7.4-rc4-based mm-unstable tree and the same two Hygon die and LLC
-> topology fixes.  The benchmark combined pointer chasing and allocations
-> across 384 threads on a 120 GiB anonymous working set backed by 4 KiB
-> pages.  For each seed, both kernels ran for 180 seconds with NUMA
-> balancing on and 180 seconds with it off.
-> 
->              Throughput (million operations/s)       TLB IRQs/migrated page
->              balancing on       balancing off           balancing on
->   seed       base        v5      base        v5          base        v5
->   1013      17.41     27.88     26.85     26.98         207.5      29.8
->   1019      18.46     29.12     26.60     27.08         199.7      26.1
->   1021      25.57     28.33     27.08     26.85         181.0      29.1
-> 
-> With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
-> across the three seeds.  With balancing off, the changes were +0.5%,
-> +1.8% and -0.8%.  The last two columns divide the system-wide increase
-> in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
-> in numa_pages_migrated in /proc/vmstat over the same run.
-> 
-> Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
-> Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
-> ---
-> Changes in v8:
-> - Rebase onto mm/core for-next-fixes at 23762a6174f7. As David
->   suggested, use try_to_unmap_flush_pending() in place of reading
->   current->tlb_ubc.flush_required directly. The helper provides the
->   disabled-config stub, so drop the local #ifdef.
-> 
-> Built the x86-64 kernel and modules with batched unmap flushing enabled,
-> and eight UML objects, including mm/migrate.o and mm/rmap.o, with it
-> disabled. In a two-node KVM guest, the uninstrumented kernel migrated
-> a single page to node 1 with its contents intact. Traces from the same
-> guest configuration showed:
-> 
-> - Writeback: in the initial async batch, the first folio returned -EBUSY
->   without queuing a flush. The second page's PTE was flushed directly.
->   The page reached node 1 intact and no flush was pending at batch end.
->   The verdict uses the initial batch because move_pages() can retry
->   the first folio synchronously.
-> - Eight-page batch: an earlier folio queued a flush. The eighth page's
->   PTE flush was deferred, and the pending state cleared at batch end.
->   All eight pages reached node 1 with their contents intact.
-> 
-> In a separate 192-vCPU KVM benchmark with a 60 GiB working set, v5
-> throughput with NUMA balancing enabled changed by -6.6%, -0.1% and
-> +5.5% across the same three seeds.
-> 
-> David's review: https://lore.kernel.org/r/67d6514f-13c0-4dab-82b2-58fb2c04d71e@kernel.org
-> v7: https://lore.kernel.org/r/20261205103115.2552729-1-qiuzhiteng@hygon.cn
-> v2-v6 changelog: https://lore.kernel.org/r/20261205062847.2517357-1-qiuzhiteng@hygon.cn
-> 
+On Tue, Dec 8, 2026 at 1:42=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.or=
+g> wrote:
+>
+> On Mon, Dec 07, 2026 at 01:42:18PM -0800, Nick Desaulniers wrote:
+> > On Mon, Dec 7, 2026 at 12:14=E2=80=AFPM Lorenzo Stoakes (ARM) <ljs@kern=
+el.org> wrote:
+> > > diff --git a/include/linux/mm.h b/include/linux/mm.h
+> > > index 3826e51b1bc5..d0b304e69bc3 100644
+> > > --- a/include/linux/mm.h
+> > > +++ b/include/linux/mm.h
+> > > @@ -39,6 +39,7 @@
+> > >  #include <linux/iommu-debug-pagealloc.h>
+> > >  #include <linux/kcsan-checks.h>
+> > >  #include <linux/vmemmap-optimization.h>
+> > > +#include <linux/unroll.h>
+> > >
+> > >  struct mempolicy;
+> > >  struct anon_vma;
+> > > @@ -1034,7 +1035,8 @@ static __always_inline void vma_flags_set_flag(=
+vma_flags_t *flags,
+> > >  {
+> > >         unsigned long *bitmap =3D flags->__vma_flags;
+> > >
+> > > -       __set_bit((__force int)bit, bitmap);
+> > > +       /* x86 arch___set_bit() is inline asm, preventing constant-fo=
+lding. */
+> >
+> > ^ it's perhaps worth fixing that. We've had issues in the past where
+> > kernel devs thought "I need to go fast, inline asm is the right tool!"
+> > then pessimized constant folding at compile time (LOL).  We've had
+> > fixes for that in the past (they usually involve __builtin_constant_p.
+> > Something like
+> >
+> > void foo (int bar):
+> >   if __builtin_constant_p(bar):
+> >     // straightforward c code
+> >   else:
+> >     // inline asm
+>
+> This does fix that, and I don't think it's really worth adding additional
+> complexity here just to optimise an unusual runtime edge case.
 
-I'll likely pick this after the next merge window.
+I'm talking about x86 arch___set_bit().  If there a further callers of
+that, likely their constant folding is getting pessimized.
 
--- 
-Cheers,
+>
+> What we actually care about is constant-folding, and using generic__set_b=
+it()
+> resolves the issue.
+>
+> --
+> Cheers, Lorenzo
 
-David
+
+
+--=20
+Thanks,
+~Nick Desaulniers
 
