@@ -1,96 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 377C1606A33A
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4B2A606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:16:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwaJ0BbP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CT66Ux8x
 Received: by kanga.kvack.org (Postfix)
-	id 5A6936B05B9; Tue,  8 Dec 2026 10:15:45 -0500 (EST)
+	id E33E36B05DE; Tue,  8 Dec 2026 10:16:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 557356B05DC; Tue,  8 Dec 2026 10:15:45 -0500 (EST)
+	id DE3EA6B05E4; Tue,  8 Dec 2026 10:16:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 494016B05E0; Tue,  8 Dec 2026 10:15:45 -0500 (EST)
+	id CFA736B05E8; Tue,  8 Dec 2026 10:16:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 290796B05DC
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:15:45 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id B68CF80C9D
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:15:44 +0000 (UTC)
-X-FDA: 85521165408.23.93123BD
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 00E3540007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:15:42 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dwaJ0BbP;
-	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 767CE6B05DE
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:16:10 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 09067120C9B
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:16:10 +0000 (UTC)
+X-FDA: 85521166500.25.5B48E13
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 79E0B140016
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:16:08 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CT66Ux8x;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796742943;
-	b=g2hqs8PDrHo7csTX5Xd6VaCQf78K6H4sIYIVYSKKXlRY+cj5y0xxXimDv+bTYHta/rtNDA
-	MKml+ok5K9irm485zLocx+TbpGrYDpCX3q2lkRBQScg82GuCPnDZRd3z/6nc5rLT92DTa2
-	qk+XK1E6hLfHnGDfJpcJ6fjiEioqqXs=
+	t=1796742968;
+	b=HvH//6Yqq32UCENw8O8iJdfcTNTahF3RRss9xpdZp2Q3IofJ2MsKRoOqlBL0T4z3xIC9X1
+	mqeE6g/heH42mE1hm3FgKJ8Croya6BnUjOBeTiDloFJWqOGV3JDvlzkjBV+aaLa42nDldw
+	m2semsm2tepZ35zYXbO/c64WH8z+ZfM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796742943;
+	s=arc-20220608; t=1796742968;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nF9Tj0uJ8nSszreyU1u91AicH5GSxFJvkZGZvbN6i0M=;
-	b=kJ7AF4RfU+lq+YF6uvWIdXtMcNS60pjHEO8wmvWDq4nq3wNW6sqWSnJWOlMN1T5d7BqnIq
-	C4TasE7Y1H8NsX/gl2nXrNzYVR7wMF6hH4hw5xMTqHz1u95BmMVZWirpfjnVK6S1YNh3yb
-	+Vy3PHCgzTCuPElJnJBBuUBDCTzQE4o=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=qDjKzmUDakkYTAVINIXqP58A8hLpCtffoc0IsgI0y7o=;
+	b=40nNRWCwn1Qm4BzI2nk32UBrjdE6Itfq2DjqMxnesdghXfUi5q1/yPjf314IHU6+BrWYyc
+	16ca44qOw/1s9a+yKtISIGLvfwNgPJy4r7P037lWqnsgUlPgN0507UlolI6S8dUqV6UBwE
+	iuhQ/NgpszyMexjbaEidf2mTtTN77IU=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dwaJ0BbP;
-	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CT66Ux8x;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 27F2B407D1;
-	Tue,  8 Dec 2026 15:15:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A581F0092B;
-	Tue,  8 Dec 2026 15:15:38 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 21F7E625F5;
+	Tue,  8 Dec 2026 15:16:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B4D1F00936;
+	Tue,  8 Dec 2026 15:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742942;
-	bh=nF9Tj0uJ8nSszreyU1u91AicH5GSxFJvkZGZvbN6i0M=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dwaJ0BbPjLRTT4O+3p5Z7zw1+qBtpApYHyCe1UF5KQwp2Y0CaL8OxgPHmzi9+ewyo
-	 BpB2nU59DPJJjEYZJVTowS8IizskiUZOx5ym91KmTGbyY3N5Z51xnB1yM0xAhgyrwk
-	 zwMga8ccsQ5NE9SNNkC7PaBNlAeobUR1L8z0N++0zvJH0VAOhGokI1b/uETDtAyJ/5
-	 oZkxHuA6lXv4YgEQipN88qqWfv6zO5drzjPwb5afO052OOoaCz0COVg2iILcssAYBs
-	 8ns3sVWX71CyFQ+mLoKiHiQORoWzQ/0jovxM1dQcCXHIFmLV/vidUG0ObqhBXoavbt
-	 quIrIoKpJUcqw==
-From: David Hildenbrand <david@kernel.org>
-To: David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Matthew Wilcox <willy@infradead.org>, Chris Mason <mason@kernel.org>, 
- Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, kernel-team@meta.com, stable@vger.kernel.org
-In-Reply-To: <20261207230805.3005925-1-kas@kernel.org>
-References: <20261207230805.3005925-1-kas@kernel.org>
-Subject: Re: [PATCH] mm/shmem: skip fault-around during hole punch
-Message-Id: <179674293823.4179.16777093799961741150.b4-ty@b4>
-Date: Tue, 08 Dec 2026 16:15:38 +0100
+	s=k20260515; t=1796742967;
+	bh=qDjKzmUDakkYTAVINIXqP58A8hLpCtffoc0IsgI0y7o=;
+	h=From:To:Cc:Subject:Date;
+	b=CT66Ux8xiK9PGEfUvsTe7yst//eRxMt13fIjR3g4Ps8Yee1flmW2qCXrJr69mBYSv
+	 LccLyDnqcJhl4AYEi90n0yjDdl0oZaXWfpOHaFCOShWstzw4GAfww6rh4V5fsbJOSU
+	 NLHc58b6aajdbmug3VbmeC+/efcYDbAmJuADKD9kasvq18YFtDlYbzl3+REhepn/ev
+	 z+Yh1jNGtIPvaigQj4R8ZDe+98fT0C5/eLpQ4IRROSlVu5NuhaxY0KhGJkWOIlPHsb
+	 y5tkmWmKHPA/zYDWGgJ7CtGwOHzJVf82PWv5aTbiIlV3CUOD21pKbYyr2iFCHF5c16
+	 4Oyx9OyNtNVPQ==
+From: SJ Park <sj@kernel.org>
+To: 
+Cc: SJ Park <sj@kernel.org>,
+	stable@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: [RFC PATCH mm-hotfixes-unstable v3 0/2] mm/damon: fix infinite folio walk loops from PHYS_PFN() info loss
+Date: Tue,  8 Dec 2026 07:15:50 -0800
+Message-ID: <20261208151554.96430-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 00E3540007
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: t8pcy3u3qoabdtb1p1wfi1x5ow3z3bqe
+X-Rspamd-Queue-Id: 79E0B140016
+X-Stat-Signature: qy4gnao949otb3dpi657yfrh9b4h6bcd
 X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796742942-770382
-X-HE-Meta: U2FsdGVkX19iJ6abQJqUBbwrkmHw9zX1pt4oXwkyOrkEGATdlGUxnxynAU+DobF9AZHmQf/+eNDJxJVutLRzdIaGgyN3if206F3htTVSxjfK/E1tW3aeWjsRvGv6D3keSGKtgpZ8BLIogUpWstMMmm82Zz2HIo1HhnACcKtWdy3bAm7yU/3AzTagJCTvlITb+/cVC1aPttpCXvu52XxGnSGeMtMbvoh70HXLg1NNVK3ukxrRAtoXAV7Wt+qmfWVukD/qp/SVZNHB1IZBrgqivA0WDKzWRZI7u3qHXNKGmUSDEqlkVEIe1plFqMXg94+xEQ91rxyg9PeFg2Ngt5kKVRm0b4RspcQErgnW/F9sMZ07OH7ma4A+BNTQRIgT/uWKCb1wAFQc6Jjp8zoKnj839/rI86aNLWgLuls5eUNr6NU1rwGXFSwFAdTnv/VD/VnNvipgn5NPPtm15uC3IJBWMem4ONluK1qiWl8dJa8LTWffQSrsQ+27+STF5FZ42bglvqg42eJUteS+VEmbEP0xqs19O6pIaRWt+7iJW97nN3uc5O17ZGAHksI+HRzd89VwTemxXM/T5qBSUCqjXU1qXeUsYYqBuDaDrGkXXEfOQjRH4QhaKXwD9KP/yVCeX8TC3J85QZUVfX0t1vbnN61Az7FcR4v9ELv3kbwID3p4B/MpNoNHAoDZ1fLNWYcVQjCyK/F3kZ+uwGIXBPcaWYnNZqPx81qoWS+9qx9Ft/qQt3wElczfVSe7bMbcsM3z/nRZ5zBHGKnN9gWFRNTrUXOmXbFrZ+WBbWtGjaCRcrJRP7vAbQYRU0h3guBJqBIDrMtGLXK2WspMD/Hk8n47NNGxiL7IDWFUaoT3Nckh0tejmP5gMIbHHuLfna8Ac2HrYjXzG/Xv/szs6hJV7GTBYyvoFBbn8DpmeG2Qrs0Oe7p9ceVrQ7aIKvJM4gSIHZJrJZ+jMJ0Q9aUsJQslMgofom4
- Tx4y8Fj3
- rOo/XUzyvm3QpiH8iA+zvp1M0f912uHrTcnGnCH4pLj6xPV31KpNauMD90dEVaocaYkdCr1SjKcJD1kDdaahaUjnFjSlnKuXT1q47vwXC9BgPXK4y0EXpVd3OinwaqSs7XcQPUqv4rCKmQ3wJuu/60voznVh0X4d4KcfEarHBxvq+hxbVm7lchFv4t5HKbpYmx3uBTMx0FsneD0NRdzNSN2z045skfnTJ8sXbAhS5lZxg0qRfM367AxXSoSIxMr5YqitnNILiNo/ZKum11mADz8UvVHIgeL4o3ybzw4QIrZByB/bTgmNaWCI9Wj/VJ12lkFg/hzMJ4YAb+PDn4jVWG2jQVXK5aw7Z3EUOU0jHJVtj9dqxWIE63rTvDWXpk5Fdy9cYzsqEQ7/nOFfMOhR5hjMI7vr0lPi/4ZX3VKKJBDseL8SyylFydao3WfNnUpySNykgqQ/ecfNkVfPzWKA0jA6Y9A==
+X-HE-Tag: 1796742968-368580
+X-HE-Meta: U2FsdGVkX19DxcuHl2dUcrBsc83RHRAY32FCeG2wvIDYPdZT43nbLjoDWPgeLcvoQyiAdB3jnu+gQZII5zL3udMZegjd8xoXovGNpH/Bp2C9s0ky4Pr+qKa3e54uhepolYLmD4mQRFgedfCN/bekiJE3PM6Y21n8DDNr2th4vOQSPtyvqW3mwikGZJ2rS9M4R8Dc7H8z1n4lkrozIlccJqAAVEqxWzzrYHXUQA5jgXT0vkFoTFMwuhoqfDCY5vUNGsBCbFXGAbOmgpLZ32eO9TPIF+o6c7lsG6AY1LBZgE8rsNIn7UHcOWfTbf1Qzd9Kg3ydmGWcyh9XGepRwGJRwVoVk4oNDnleX7bixLlblYlT2Sa+OFoyhZRbqlZpTeQngeme5r5m+8dWick4tXSoXimeYGTbtjxI928AIKoOXJxdP9XvR026vCFtXobrfCunX6wH/s+2KilpoxCM61jaElcwnVCVrS/TfOnxvaVph4VaSlwV1uyuHwFnan4h8d5iLG6R79yTWU6uuzVxslT5lnLbDcQ73GU2OWy9bJBsQvCBhMeIrJJV+Z/QyYOvXITXJzzQ1zLk3R4uAbRCvSmlUxkB8+N/0398INVPtDIjtX7sp7PILI0F8a3K84i+trklp3QMZSKL19oB5CYqFLOyHgz1nOxMur0XIN8VitfOBga4Hw7tZHLuUuyx4uyZio/I7ZBMJSwXjjYfJy/ALZ19ybY42ZTRqal1bMzcgSnw721PISmVTmdRel78BfcnQIgyVeYGk0yLU9fjj+JO00w8hnMAVJi9LdK/Y6VzuAP50Ep2lDLh/O/nHFLmasFGZ0f3ts25yVuivg4vRMQklUzu/1QFROYSzxQLjTOXraoH/nWz/rTJ050gmN1T8qIfBMQHcN4vMDF6PGWUOtVhrPZhFVX+YABgnVxvC93WHZG6rWzUhUaTPvnTyDrxvHoMEggznHr9BXOR49yo7knSa9e
+ q48cGADE
+ Ym6ZhSXGPXl0beR4JTRW/QtLQSyb++63rcPxd+AqHC+k/aNWuoxLb81ztTXkfNuCdF+nVlDhvLSjWcGIYfphm604f2udGEytfA9jKoFW0I2b0JOzMowemQbHMU0ocEIz7czewExFiSu8s/VPSN2BJfAmKuV+PfXcy7vUhYzbu7Ko6sk0aNcww568K26bBHMDEXnMpvouKbRXBFQ9JH9R/9y8cW7o9AdGqEeY+wsataP475YlfiPbb5LO/NCuSNf9UMLYVP3JmuEsraVI1MwtBfQKpwvy7a3XiTYgYFxkcUiuR2mpFFibSubNloMIF6b8fTuDEUVLDOl0SfUMOnCtJlwLcOvA/BNmOL5z2Dm4GKN+61bizGIGTkVvPt0WYLYi4wnmVN2RbElK0Ba1sI9qIeZQCKwVIg6NxIUOBk6wJnSOhNCmnWCEyK7F/+gDlzquu1gqEGxK69Ai5oITSwUsoL50Lm1/IwGj2Z04c74xg0zm64SiNyVGyOaloCsolkzfefLA5XIxTd0eWgs5YbXTsWP3T81nld0T/gDQ8P1mNchdxTSj2pZtNPVOK3tVAOW9woJQGqxLLCsQvtkk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,43 +95,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026 15:08:03 -0800, Kiryl Shutsemau (Meta) wrote:
-> While punching a shmem/tmpfs hole, page faults in the range wait in
-> shmem_fault() for the hole punch to finish. Read faults try fault-around
-> first, though: filemap_map_pages() maps the faulting page and the pages
-> around it while they are still in the page cache, and shmem_fault() is
-> never called.
-> 
-> A reader that keeps faulting ahead of the hole punch remaps the pages
-> before shmem_undo_range() gets to them. The hole punch must then walk the
-> file's VMAs to unmap each of these pages, while holding i_rwsem.
-> 
-> [...]
+The DAMON physical address space operation set and the core layer could
+have infinite loops under certain theoretical setups.  It requires the
+system to have different types for physical addresses and pfns.  For
+example, Physical Address Extension enabled 32-bit systems. Users should
+also use DAMON with regions that have very high addresses that cannot be
+covered by pfns.
 
-Applied, thanks!
+The issue should be only rare as sane users ain't set such DAMON
+regions.  But the consequences, infinite loops, are bad.  Fix the
+problem by limiting DAMON code to use only pfns-covered addresses.
 
-tree: mm/core.git
-branch: shmem-7.5.misc
+Fix the issue in the core layer and the physical address space operation
+set, via patches 1 and 2, respectively.
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+Changes from RFC v2
+- RFC v2: https://lore.kernel.org/20261207153830.92070-1-sj@kernel.org
+- Fix wrong node_eligible_mem_bp type name in commit message.
+- Add one more Fixes: for paddr fix.
+- Remove unintended memblock.h inclusion and kunit change.
+- Rebase to the latest mm-new.
+Changes from RFC
+- RFC: https://lore.kernel.org/20261206214519.85869-1-sj@kernel.org
+- Increase the limit to any pfns-covered address, instead of max_pfn.
+- Fix the issue in the core layer eligible_mem handling.
+- Fix wrong Fixes:.
+- Wordsmith commit messages.
+- Rebase to the latest mm-new.
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
+SJ Park (2):
+  mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
+  mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
+ mm/damon/core.c  | 15 +++++++++++++--
+ mm/damon/paddr.c |  7 ++++++-
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
 
-[1/1] mm/shmem: skip fault-around during hole punch
-      https://git.kernel.org/mm/core/c/f44c0023
-
+base-commit: e5c9999bfe5331f468ac88b01dc7519575b46d05
 -- 
-Cheers,
-
-David
-
+2.47.3
 
