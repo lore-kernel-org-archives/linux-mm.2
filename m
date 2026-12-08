@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC834606A330
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 04:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DF14606A330
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 04:06:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2fgdVDa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrSUf6Jf
 Received: by kanga.kvack.org (Postfix)
-	id 6BCB66B05B1; Mon,  7 Dec 2026 23:05:58 -0500 (EST)
+	id C3B246B05B3; Mon,  7 Dec 2026 23:05:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 693966B05B3; Mon,  7 Dec 2026 23:05:58 -0500 (EST)
+	id C12106B05B5; Mon,  7 Dec 2026 23:05:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 583346B05B9; Mon,  7 Dec 2026 23:05:58 -0500 (EST)
+	id B27346B05B9; Mon,  7 Dec 2026 23:05:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 29A6D6B05B1
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 8C3B16B05B3
 	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:05:58 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id BEAE340B19
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5C79A120B25
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:05:57 +0000 (UTC)
+X-FDA: 85519477554.12.099456E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf22.hostedemail.com (Postfix) with ESMTP id C237CC000B
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:05:55 +0000 (UTC)
-X-FDA: 85519477470.22.6D28D07
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 25C65C0008
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:05:54 +0000 (UTC)
 Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O2fgdVDa;
-	spf=pass (imf22.hostedemail.com: domain of snitzer@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=snitzer@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HrSUf6Jf;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of snitzer@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=snitzer@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796702754;
-	b=gAC5th5h2si8NVTiy9aAJff0YaETP0MVP3gHBUg3eodsclPotbcc43vI5R1ZDJeGBIoXqV
-	OcEwns5QXlUyG9iCU4YMp/0iC/Ckqwv2k9qxDooRKYg/Kzcpu+RphVPL4GLF2cPMyHEQnt
-	3kqb2Q1aVMYxLMnVmI9h0kHylEYgDPo=
+	t=1796702755;
+	b=EGzd/vxyQpGyTr0TwWptATqjVd4ARL9R63irPa4NmKKnoFLUl+/UAbpE1K+/pTtS6SkcF0
+	+H6BZLSmCj8/jgdzuborxV6vDikAtApot0AHo9fJRwlNCDeh9p2JQ5hi1uX05BuPBWnMv9
+	xveM3aIwF0N+Ev4fegKPoq/5JiK0fdE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796702754;
+	s=arc-20220608; t=1796702755;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=vJZ+1gTlGc9xt+ecihTzYZrGe/y3YNRrPFXPKOnyrso=;
-	b=APFni2ejhRTGbPWiOSSvphGueB3NXjEzRHbqiFbpVkmtJL5szaTWiV9zYEg0Grb5aM29eQ
-	AoTJwxKs3Ju0/vSdhudMV6T2j183X9rF0cAywmwISLwS8h5189Pqk6T25vDECUjxvkH87o
-	tr5GRsxKUkpTGIZygwt75V1pZZvkdN8=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=AYQJjWCvWC6JNJSnBUiGKR1xZAFfKuBaeApaPtdxrBQ=;
+	b=K4mh23Ai5BVvzIbk1qFOBeVgz6A9YchY7QtHf4HrDW4wBsKS/7RMwIVGrxR09qoNAReq3w
+	4j/Oy7g3gyn5LbNJjNqCPlHLagWKIrNJyFzLDwzPRs0UpBsJQ1oJ9L30Ld6FI+r3DzHx7q
+	vihxojTJnbc1ouriFrAMAXRlLbQPeec=
 ARC-Authentication-Results: i=1;
 	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O2fgdVDa;
-	spf=pass (imf22.hostedemail.com: domain of snitzer@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=snitzer@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HrSUf6Jf;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of snitzer@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=snitzer@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1EF7D41225;
+	by tor.source.kernel.org (Postfix) with ESMTP id 7898A61252;
+	Tue,  8 Dec 2026 04:05:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029F11F0092B;
 	Tue,  8 Dec 2026 04:05:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C80E51F0092B;
-	Tue,  8 Dec 2026 04:05:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796702753;
-	bh=vJZ+1gTlGc9xt+ecihTzYZrGe/y3YNRrPFXPKOnyrso=;
-	h=From:To:Cc:Subject:Date;
-	b=O2fgdVDaqnMt0my5ug9UoQnusvnJceIv6R/B3Lo4CXDf+G4bjg3NISBiYHGbpUTU5
-	 gD/QrTfDu5cGRPh1bZ/vu9hPy7sC1rHtCOly5GqGJfQvClLXOVo8+GA0tezo6pga/j
-	 hp2KNJ+rHGoQWBP1MBuSmROzbQ8iJP7D1GqRPhdef9uG3hX4KphQ71MTggClzNs4mj
-	 lm+EK/rSmMjGU4P2bS++D0RuE3FTEYMv3ov9+BFoWMbr6HpYdYtasx4R23AissuD3r
-	 VwXjv9rwzxGbJvczZAkoqJyBwQrbFqUEYJXabPxG590PaTmoORTGfSQetiNpI445wd
-	 4OTaEjpVJe3+w==
+	s=k20260515; t=1796702754;
+	bh=AYQJjWCvWC6JNJSnBUiGKR1xZAFfKuBaeApaPtdxrBQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HrSUf6JfR4LMVZiOUleg7Z2i0IvOvhvG6DuJWZIIXTgdTLn36gRQ37n/b1WgfTaLg
+	 GbFnhk5nl9UdU3buHm+HKvqnn5pHEWbDCj6n4JXYoYnVgqT3D61he6DLnEP1tfNQhV
+	 zwRlR9imw3w3ij4nt6tbPZS+fHKlTyl/QR8pi10y2O9TBbaxKUNXqQs33rWuDde5Yj
+	 ktewa85n61+Nfn/RG77uL/LNldqcWreRhqJbbR69j6NK3Fjtzw6+fg3j5vw76R0KTv
+	 q8iap/yVLqvzTATI9Tr1VOErxoxUgKpkCLFfv7e1AtfZ31EMVOrt7vWzcJGcLnxubz
+	 9emSBuAmxJ1xQ==
 From: Mike Snitzer <snitzer@kernel.org>
 To: Matthew Wilcox <willy@infradead.org>,
 	Jan Kara <jack@suse.cz>,
@@ -70,25 +70,27 @@ Cc: Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>,
 	Christoph Hellwig <hch@lst.de>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH 0/5] mm, NFSD: fix WB_DONTCACHE_DIRTY drift, skip redundant DONTCACHE kicks
-Date: Mon,  7 Dec 2026 23:05:41 -0500
-Message-ID: <20261208040551.94273-1-snitzer@kernel.org>
+Subject: [PATCH 1/5] mm: move clearing the dropbehind flag of a found folio into a helper
+Date: Mon,  7 Dec 2026 23:05:42 -0500
+Message-ID: <20261208040551.94273-2-snitzer@kernel.org>
 X-Mailer: git-send-email 2.44.0
+In-Reply-To: <20261208040551.94273-1-snitzer@kernel.org>
+References: <20261208040551.94273-1-snitzer@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Queue-Id: 25C65C0008
-X-Rspamd-Server: rspam03
-X-Stat-Signature: tz7fsxneuko6cm6pgq3pfygd4u37z9pw
+X-Stat-Signature: 9j8n94ftrijbmywgfmsq513bgq98i9im
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796702754-326957
-X-HE-Meta: U2FsdGVkX19Et6vI8+n4GEv4/X0cbkwyfXCPepiELWcj3XAUuqsUKPbPv5fqDcGYT2mcfv4JRFh+sWRGnL/KFks0LpsQCQX+mJ/gYgA417orUQBRelFAe/dK7hAdO1ArvIl2jwizdg40EUeGk/5wll0+hZ3epOboF+cDqxaMA4EiS6+tTWACBWrECoVU4zTJdBGYNKXtdB0XkUnMWmDQrl/NKsEtsO3hbY1kd8fLr6H2pj9XpjhLUAgBcw2bBQjUMkY9rYDP2rfiDbCYYhkbXwTO2w52RjV0pP72ahrNtkG6pMRFp1zAOn+xQoGUdSl3LwDgM9M/ueqzhGudTKM2teI7dN+Obb5K6V48e7AlURF3kADEiw8C6mxohmy0qTB5rywYTDzkjYfRU1S5pydrDCJqiKOPMwTrvgqCOhgN4WXQlhpxGVxPPbc9YMO6HAaw2nNACv2Ua3cwnWuP+gtayyYRzHcry+LMhZrDxSan2Ut1GwHrJMJ7+4F4dIhUXuEYkH9ntN+HtTgbd5x8sLNng/qiv1+EJRxVu1A9CbgnwuPdHWIL+zC14DLOkr6BTkis7jOdEJttZD5Db3BPu8LqU0XeA2/5PtqpmI2xr3O5ZRpqlfoEst/eoOxt4nO8GRem60pPz3anwHmfzu/MkQr+HAst4Tt7HCDrEz1LgSr/C0aW9UFlVm17HIhFD8Sh/zsNnj+I4o6Zx9O/p84x9vkSg/UsxeCTEgt/pRNaY9BQE1zzDklDPXzMj0ly+Sy19LnPQLgE3A+/O3E0B5+++g/+vFgUOv+KD9ynBt6mCTXqXdOT2PcgPBJjRQFiSY1C2N5NEjySeEWxPBFSDGkkonfxA1m3GqwHIXsxu8Vb2OD1QQTyrfBQtbjpE6KlahALxTg5oWgWpyOm2vnRyvCypYm0Xp6t7DGz6VjBouHKIyW7zs4g/3e5/OilJZ4gLlxCnRxa3uG1C6mcmNHCAvxD5Ov
- PhLtqte6
- poxHhowhbccwSzuGH/nPyOcSbQu6pBxmIz/s59tiTVqXeixK1GD+rQzh7S/fiIYbPsN33QD0Vn2cfYE5AGDm9u2SiSPI6y91BPnFFkYfq+zhqUXDJ3fH7SUzPo310cNJ3DGMIxesK3h8N4dtuq919ho1l4h8DN/dpqtqsOypPLgZ+G42koStpomd1nJyQw8pWrR+8D7D6tA8Z3nTqf3XRYpcGDe2IwhjFbTnl8UrRrQlzpq+NXrzTKYkcFKdW2o5C7/xs6eBaVANow9NEDoI4EyESnlPLXZiEOspyfxGSzscjK1SBtQkbiNWcUh7CBFAjTQwDGY62oMMkh6tRlBMeheCEatxLGEMtUrZ79D9Tb3RDONLtkZNN/SBQi+EFALVoHCyTQzq2YNP5tAc38emzDFdAW7V5tb9UyOkBeuiBXybq3TnQUqeNtB846d8P783eVeMV3iNdcXiI8owt65mYOuGNUeh9QN14PnBDwEIhAvl2MbbiEPuVOhQ59goLagVrwnjl
+X-Rspam-User:
+X-Rspamd-Queue-Id: C237CC000B
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796702755-371016
+X-HE-Meta: U2FsdGVkX19SUaA4ylb7MOuXOHLSEcTU4ZlAeKjly96ERQgGCDQXrUDTogZHmRm0yYe4jHAGKYTmLVUe/daTc5opka4L71TMB/V1Uj6+Zbe7OJsW6rpJHScd/jIW7eS+6jYRY310pviL66+AS/Gx3dOe9RMY2G/e020QZqmn5+BolnO5dgZRUp0+57qG6JbrokmKBljEvLHTxebJiOaC3eBa5E/yDitbMrBzAqcrGG/nGq8dZMkmemBlXs9JBNWUtE5Vq2fPaabOB5uNUBwxSCj6zEBOtZ4wNtLcTjdbesrdcArJu2etuazOom1j+I6aMdnwaBemSJjUPTI1kL1wlPe6AFriWgkppDLWqelUaY0PCQEvWeIh5/zIpQUfIUlQw0VZQG/D0ZivLWup2mFZhorcEU3xaWoKkGWo6m6hdTHhbL+KQKtMq2OpGTEtGMsVx0255m5p1/YSihSoOoY6r/wK0VKoj1MBF2fv615XKOmDN+AxLIrroTq7E+Lb5NxDEMVPScZ6i4N+Na8W1LUXGzIkSsRZH95I42aKcqL24ucl13IVGQn6zF2vNUq6rpGk+Nty6kF9UtvwuGna9TSxW4pPLjGlAAD+MdQkZCqG2LGXJfup2FREfkRcssK1L8sq/IKdNzL9xLU4V5yr22pC3dEQ/KiOVPUK0LYzHVEznFpuLgbvjNm3kJS41AnlXcrqV1ucw4qNwt6G4KXk4sJTQ5//nHyKbzdZlLC2Sv27GDckENjAWQLpPtFBRRqfHGT2lItE3TZ2G9SJ7Hq+HavQX/wttrZ3nyRi9KtIBfIPB5R9wV0ouov0HTk596hphfqce/xWv6Y3D8sVbS7Hkd2RSGsZNoEZMlGAqd9yUvqlzOrwEslhJhNBDL28r91xUi9uqhLu9MUsqO+XtTMdHFbqx5D2nmMAQaLBRDasubj/7kLKKmYF/3Il0zywpYJ+6vF28TJg6IJ7+PTsW/oKKJk
+ zZTFjGYK
+ kQbzjiW8lWtqmgJEEUbVzHoA1qvsz+8FRoRnUfdE94jKcQpf0w8Bguuc+PDXocOYig9cZfwhrRiQGVaPm4l4qbNMy+J9JAjva9kjw9yjWn0PZerOzyW3eKFQs01EpZyYIMiV+I4fq3uXc0M4SxferES4o9rXf6fVeBT/bhTSjV/Xa9y5BW0SIMajHP3U+QF7Mc6ekrKa4QZaTbN2ecQfbIU2TZZITL30QBeIP2vjgXzF3hYL9GVnJBLex/tuZWi9FbiW8FT4g/08eeuTHuEnAC9a3Pe/QQk5jogaXspqUca0GPZDOexX8gE6x6+qFuM9TG3u65obtMn4O2J5H5HYicTQMNgErE8hD9A+LFjLmiCcSOrqzv0n/SWR8QU0xb2nlgIbzXygmOwZwyMI0YfFu+ssngbOk8tvRZVA/i/ZspVFxeArRniT83vxolfduMQ8DpW3Pja2R0VMzrSDUlNhqffdXv0feB6TT5J49M/jZ64WonCo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,79 +99,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Move the code in __filemap_get_folio_mpol() that clears PG_dropbehind
+on a folio found by a cached lookup, and takes the folio off
+WB_DONTCACHE_DIRTY, into filemap_clear_dropbehind().  No functional
+change.  The next patch changes the helper.
 
-These five patches are the fixes from the DONTCACHE series: v13 1/7,
-2/7, 3/7, 6/7 and 7/7.  They stand alone.  The rest of the series, which
-keeps partially written folios for subsequent writes, is held back for
-more work.
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+---
+ mm/filemap.c | 33 ++++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-- 1/5 moves code into a helper, with no functional change.
-- 2/5 fixes 88d6f128d06d ("mm: track DONTCACHE dirty pages per
-  bdi_writeback"), in v7.3.  A cached lookup could subtract a folio
-  that WB_DONTCACHE_DIRTY never counted, or subtract it twice.  Once
-  the counter is negative, the DONTCACHE writeback kick writes nothing.
-- 3/5 reports WB_DONTCACHE_DIRTY in the bdi debugfs stats.
-- 4/5 adds IOCB_DONTCACHE_NOKICK: a writer that syncs the range itself
-  does not kick DONTCACHE writeback.
-- 5/5 makes NFSD set it for a split FILE_SYNC or DATA_SYNC WRITE.  NFSD
-  takes IOCB_DSYNC off each segment and syncs the whole WRITE once.  So
-  each buffered segment kicked writeback for folios that NFSD's own sync
-  was about to write.
-
-Merging: 1/5 to 4/5 apply cleanly to each of these mm branches:
-
-  mm-unstable  22fab53b81ff ("percpu: skip sidelined slot in pcpu_balance_populated()")
-  mm-new       6855c02e7d65 ("mm/memory-failure: don't leave a filtered HugeTLB page poisoned")
-  mm-stable    6cce17ffe54a ("Merge tag 'staging-7.4-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging")
-
-5/5 needs the NFSD direct-mode changes that are in cel/nfsd-testing.
-The five patches apply to cel/nfsd-testing at 02b8b9287718 ("NFSD:
-Raise the DRC's maximum cached reply size to 512 bytes").  Each patch
-builds there with W=1 with no warnings.
-
-Changes since v13:
-- Only the fixes; v13 4/7 and 5/7 are held back.
-- The NOKICK pair, v13 6/7 and 7/7, is now 4/5 and 5/5.
-- 3/5 drops its Fixes: tag: it adds observability, it fixes nothing
-  (sashiko, https://lore.kernel.org/r/sashiko-outbox-251237@kernel.org).
-- 5/5 sets IOCB_DONTCACHE_NOKICK only with IOCB_DONTCACHE (sashiko,
-  https://lore.kernel.org/r/sashiko-outbox-251241@kernel.org).
-- The messages of 4/5 and 5/5 are shorter.
-
-A narrow window remains in 2/5 (sashiko,
-https://lore.kernel.org/r/sashiko-outbox-251236@kernel.org).  Some
-dirtiers do not take the folio lock: mark_buffer_dirty(), or the zap of
-a page table entry.  Such a dirtier sets PG_dirty before it counts the
-folio.  If writeback cleans the folio in that window, it keeps the dirty
-tag.  A cached lookup then finds PG_dirty and the tag, and subtracts a
-folio that is not counted.  v7.3 subtracts on PG_dirty alone, without
-the folio lock, so 2/5 still removes most of the drift.  Closing the
-window needs a different rule, such as clearing dropbehind only on a
-clean folio.  That changes what a cached lookup does to a dirty
-DONTCACHE folio, so it can follow separately.
-
-v13: https://lore.kernel.org/linux-nfs/cover.1796367526.git.snitzer@kernel.org/
-
-Thanks,
-Mike
-
-Mike Snitzer (5):
-  mm: move clearing the dropbehind flag of a found folio into a helper
-  mm: take a folio off WB_DONTCACHE_DIRTY only if it was counted there
-  mm: expose WB_DONTCACHE_DIRTY in bdi debugfs stats
-  fs: let a DONTCACHE writer that syncs the range itself skip the kick
-  NFSD: do not kick DONTCACHE writeback for a WRITE that NFSD syncs
-
- .../filesystems/nfs/nfsd-io-modes.rst         |  3 ++
- fs/nfsd/vfs.c                                 |  5 +-
- include/linux/fs.h                            |  8 +++-
- mm/backing-dev.c                              |  6 +++
- mm/filemap.c                                  | 47 ++++++++++++++-----
- 5 files changed, 53 insertions(+), 16 deletions(-)
-
-
-base-commit: 02b8b9287718caa4586b0919d8b95ad86e17fb21
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 5895c9a7bd4ca..26f776e679ab5 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -1956,6 +1956,24 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
+ 	return folio;
+ }
+ 
++/* Clear the dropbehind flag of a folio that a cached lookup found. */
++static void filemap_clear_dropbehind(struct address_space *mapping,
++				     struct folio *folio)
++{
++	if (!folio_test_clear_dropbehind(folio))
++		return;
++	if (folio_test_dirty(folio) && mapping_can_writeback(mapping)) {
++		struct inode *inode = mapping->host;
++		struct bdi_writeback *wb;
++		struct wb_lock_cookie cookie = {};
++		long nr = folio_nr_pages(folio);
++
++		wb = unlocked_inode_to_wb_begin(inode, &cookie);
++		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
++		unlocked_inode_to_wb_end(inode, &cookie);
++	}
++}
++
+ /**
+  * __filemap_get_folio_mpol - Find and get a reference to a folio.
+  * @mapping: The address_space to search.
+@@ -2087,19 +2105,8 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
+ 	if (!folio)
+ 		return ERR_PTR(-ENOENT);
+ 	/* not an uncached lookup, clear uncached if set */
+-	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio)) {
+-		if (folio_test_dirty(folio) &&
+-		    mapping_can_writeback(mapping)) {
+-			struct inode *inode = mapping->host;
+-			struct bdi_writeback *wb;
+-			struct wb_lock_cookie cookie = {};
+-			long nr = folio_nr_pages(folio);
+-
+-			wb = unlocked_inode_to_wb_begin(inode, &cookie);
+-			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
+-			unlocked_inode_to_wb_end(inode, &cookie);
+-		}
+-	}
++	if (!(fgp_flags & FGP_DONTCACHE))
++		filemap_clear_dropbehind(mapping, folio);
+ 	return folio;
+ }
+ EXPORT_SYMBOL(__filemap_get_folio_mpol);
 -- 
 2.52.0
 
