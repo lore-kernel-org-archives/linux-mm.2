@@ -1,140 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 282B8606A339
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 13:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4479606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 13:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itHLOZf9
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dUL+hfjc
 Received: by kanga.kvack.org (Postfix)
-	id 466A66B05B3; Tue,  8 Dec 2026 08:09:39 -0500 (EST)
+	id C2E476B05B8; Tue,  8 Dec 2026 08:09:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 43DB26B05B7; Tue,  8 Dec 2026 08:09:39 -0500 (EST)
+	id C061B6B05B9; Tue,  8 Dec 2026 08:09:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 354946B05B8; Tue,  8 Dec 2026 08:09:39 -0500 (EST)
+	id B43406B05BA; Tue,  8 Dec 2026 08:09:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AE9816B05B3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:09:38 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 92AF66B05B8
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:09:45 -0500 (EST)
 Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3F59580C1D
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:09:38 +0000 (UTC)
-X-FDA: 85520847636.03.432F254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 677C118001B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:09:36 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=itHLOZf9;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9012B1202F7
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:09:44 +0000 (UTC)
+X-FDA: 85520847888.03.5005009
+Received: from mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 5E4A714000C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:09:42 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=dUL+hfjc;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf09.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.175 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796735376;
-	b=W185iq8JfqYTHVy86phRPFN/+sw4ALljQ+cd6yuUDCzmWcubHeShOAebAdlsqeXxEfUi+B
-	IlxDwWyuvvZePjS5Jbv1fRN7256E82eYE/iV9lAORTWU/JzvoS5umihnEPuaTrZMyG9JyX
-	1BWy2jmmGFqZAF/yIzijtkwS87awSzc=
+	t=1796735382;
+	b=VgVSvCa4YxLljBIUGoqsAtYAys0y/Lo4F0E9Hwu1EBQ9kmgGZ68/OfLxTKls1w4YhbyWlB
+	rXeK5r+8EVa9YBRzL3ChLFjV4Uoi9goitV5EzTzuKLO7C36TH1Z/XI6XvK190c3he/l7/f
+	r58KmGzyTmzAkgmBKxjrh/X7APV99lI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796735376;
+	s=arc-20220608; t=1796735382;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=p9TTmvJuKvWrQH6pnV1JRdO7guMltmkGwwF5lGbV+f8=;
-	b=pyqXeocKIra8leSN1mXBciqetQHImXRbRkvlRCi+Tbpph6ET6QmTV7TN4H4F7VgvbOAjp4
-	y7TH2YLRoubrGbqnMD2KHR9n700o5tBaByT2C5IhFNhSN7Y31gcFq+MBOrHSzkHaRK1xg9
-	0A4xh5yCT+rJFerYs8DHLvbqyw2fEOE=
+	bh=4Y5y+hkMTJUPyYytrWsERPM+WqDlwt/4II9Sg23RDgY=;
+	b=lc1exdSL+T8dIhSPbo3XEpsWNK1CxefwpBQlXwz5W3qBLoRCjLlciKJv1k9IucbBh9a6/G
+	hjTTy3ku02gdIxeOB6s7Lm+rjRpEgUPWA/LgMBrgZ/el+R++/LuMnUBLNqnvuNcCom+Ms3
+	wjT+8BDmau5nba9wwec3VVvEpmw6AVM=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=itHLOZf9;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DA55F61891;
-	Tue,  8 Dec 2026 13:09:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB531F00936;
-	Tue,  8 Dec 2026 13:09:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796735375;
-	bh=p9TTmvJuKvWrQH6pnV1JRdO7guMltmkGwwF5lGbV+f8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=itHLOZf9+64wxinwBmFlgWTyP91OOlqXbWul4H/KaMvRk4ZIH7z9oskc7kbOPZUUz
-	 cchZZSQxLeHe7HgYYsZFSww4NNJlGFBn8f0XQu36EVgZ4jphC5pUgPGG0dUjBWhhUi
-	 SNDM2ZOzccY1IUPiS8yUVStiGtGsix3RNjVthw6BORcVKsnRnGtapZE/j9rdtXO45B
-	 yf9fwFlqX6IFKrlgujuSRoSYs/q7C3y88vWtFVlRYKe0xp9LtLYqOkfXGdCsQvCPjm
-	 ES1/lU0dzgUeJ/0v0k/mDkmYjYOR+M+F5I6eCCFcBHuVVv4i91Kj4R0zaxbn2MJFiu
-	 Lp7Whf8SEOAMQ==
-Message-ID: <cb58bcad-ba56-443a-8f1c-1c7542230661@kernel.org>
-Date: Tue, 8 Dec 2026 14:09:29 +0100
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=dUL+hfjc;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf09.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.175 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=YI3Sjd9aY6Hrq/i2r/dXWFrf6/TK0UlvD2G3obEztIQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796735380; v=1; x=1797340180;
+ b=dUL+hfjcamMjXANYS3i5juvL1HtskhGSInMbE3b3Q5rIzvWtmXZuIxy5Ipc/9tBOVj8lKJLn
+ 2slCf5g+8VSTcAd5LSlm9SAH7V1cMbcNBs51uGISts5gAHI3U+kvxNOr7qBGWUgoFxvCizeA0sH
+ UvlPDMrGxRyFNVMzJ/PJWL0o=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id d0c1ab26e4f75b21;
+	Tue, 08 Dec 2026 13:09:40 +0000
+X-Mizu-Trace-ID: d0c1ab26e4f75b21
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ad84020b-eb2c-4707-ad3f-264e1fe1d27c@linux.dev>
+Date: Tue, 8 Dec 2026 21:09:34 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] mm: page_alloc: compaction_capture() fixes
-Content-Language: en-US
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
- Dev Jain <dev.jain@arm.com>, Rik van Riel <riel@surriel.com>,
- Qi Wu <shijing.wuqi@linux.alibaba.com>, Harry Yoo <harry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Mel Gorman <mgorman@techsingularity.net>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
-References: <20261207182441.2810512-1-kas@kernel.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261207182441.2810512-1-kas@kernel.org>
+Cc: cui.tao@linux.dev, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ Bobby Eshleman <bobbyeshleman@meta.com>, virtualization@lists.linux.dev,
+ kvm@vger.kernel.org, linux-mm@kvack.org, cuitao@kylinos.cn
+Subject: Re: [PATCH v4] vhost: account the per-device kernel allocations to
+ memcg
+To: Mike Christie <michael.christie@oracle.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>
+References: <20261203120106.2607381-1-cui.tao@linux.dev>
+ <20261203124505.2613641-1-cui.tao@linux.dev>
+ <d5046f1c-6a04-45dd-b46d-47e21cefd6d3@oracle.com>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <d5046f1c-6a04-45dd-b46d-47e21cefd6d3@oracle.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: orzkaojsxwoert5ji3gt5d943qti9iki
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: xk76wiz1prq1gbkozt9k7ihkxytg5p8e
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 677C118001B
-X-HE-Tag: 1796735376-121762
-X-HE-Meta: U2FsdGVkX18iiwqtLMUh9DQjP8+vsy4YDGnTb/yypykY8ON9KePsa0i6HqMtnBsbGlqf2EL6Fl/IJKGchjGkbPLzHb5vo7h6qQRwhuxvSDf0IK7CjSlZBSe2iJxDFiXhJ0doMfGoy0nyJaape3ysr3fYmfYBHzZ1aEjse7BZn5ZGn5lfZ9mlgqHAVm+aW2MJBIK0+k4HEq2vTGz+5M1vwvRmxJaMAK7dc5iXh0ANUvrm5uMOERAW+14NaWx0xQ4Fl6eK1zyj7ql4N8HieWwL2uk26lg9tXtvBcq4b5mL+qsZcBOO2ojKOC1tMHP0VJ/cgDRc0H75Yux1o+iLQ8v54msAB25Gy0uIM7Gcb/L3ZBHtbbAkdBqEut7TJrYHnYrsxQ5CjjdStkP1XmdohV3fi6RtcspBiO3iQCDCqR4MXZLLhNU5Vsct13hRaT3swMoxGdLJp4cknA/0b46ZvrKV8jvnX7kG4f5jmNhyLCa9LmspW7AMF+ACazDFwRyo5E/CX7cfKCRpX9tE0biAZPXOkuLdtjDDvD0tDqv5aJkmDfMIhtiNpkvDqA2Y1Vb+AVdCezAFW2euSyMEtQJKbKInhYAKI9o+RaiIRwAbgpZjvQruan+8DweW93bm0AHVaxiJrYUEPcdNenT3OOF+SHJtjVWQ9aIu6Rcgm2wxd3GkySHUnEkj3sd5jiFlencg9zPvDMaQbRBOhiqLPX1UeiPYDzrHmfvftd6sD4KCbfEr/OhS6fEs6KN6+9B11oY3GP1o1dT3z9bUHOqn6LNlKEoNVW8UCG+kB/FfatZb9vySo+6fuwB7GhQ0IM6kycqhltWELKzsmRFUpk/exHpFRkaofsK3+yzKrb0Kwc/NkbI5z30wiTd7PJO7PqTdT4v8PiVwxJMPUzQLDnB/r6Re1nBEvJkRcQfvGtaZ7T8sCDLLNiEZrzhrge183Vx9R4F9fmGYvi8VRW9VLhO96OD9D/0
- WzAhHe6P
- icFDKIOyen/tFG2p9b+VEpqQfH0H3wkEl1JxzKVm1UzNHgQ79TqbB8IYmqw5x4BXPTTFiEQC+3NM+tcsLViPcSwAyGrHEl8wWsZouR9ynhnyPOqidCrNvdpy9JFWnJ1j8jQUVZgWQ0G6oapBqyQX5JBYHIDwwpmQ4RGDsFIUO2JhijZYfBGAiRyNLuhYeJLlSV5liWddb47LBOQx9NZBws4IExlnRMAk5MgGRPB2iutTX+lCbe9ruZHFgnRdiooBKjqKvD8xGAuHEZRp9vKZ5VOD1a3xoyFAsDELBTwGe/Jsop21PPwsaju7LQEuYK5FEW0Kl3JG+QgWdzUDgEwtgAtJnOIlzSfxQbiAme3RmgaJQPTp8Z4QvFNlP02bAmAA5KHSUTkQy75IYhOf5J6+tKtIhMjAb50wAUVx0ZtM0t5s4NQENlfeB9ggK5MJo8jq7QTj83dsOzJO03NyAo9TuUof+wZC1Lhfwf8evcGqIkcr2B43PRX/1mVeXcjnu2htzrZAdzs+OK8/VLKM39zUPL7j169PhSgkQ7daC3H8CT+z41NT74hWuJt6dBUNFpS/3aLzD7rY7pCCCf5NouRpckHfMm3xwfaQnjAtO8hHyp0ZxMn9ZsZ3DfC/n+pvEtzh/ywpY
+X-Rspamd-Queue-Id: 5E4A714000C
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796735382-398726
+X-HE-Meta: U2FsdGVkX1+0vPXK6g8z1D0GkppUK7KeEQPtdBF8qd697LNmqJlAHBrijzZ8u0xdwHBrlN0GvqA6kHUNe0PKyNEBjOX3y4vNQiQfCOBadLhy+l4oT3IsrM9mcJn2ipAEc7hz5YD8oGKQ+g9jow0ROPVLLuXPn6JHKE+WHKCxTFwW++JTr+NI+8vftF7En7+ZK8YW2cuYQesHTbS76WjwC9p+6Zq68jrUTwhOkFkNni0rYxlVRVx/cVgBH5FeyhE0y4k3EhhFntNFGq983iDQm+Ic+p4JiRuwdsRzNAzRGQTanNgSzeXki8ynQYn5AsiQlBrDh6/REr4vLUIZEyIcheim5oTml2EZrxZRnXIH39MlkR2q0PcYCK0hvb/Z4zj2s8/u7BeAtzpH8WQR9qN9jMJEVGuL8BsI2i8yeoUF6u79wKzVYrb+86jgHX/jUOPklvH3XAz4o0o8ODQ4T3ETZPVahtjqvTEZB2UPu1Y+WpaZhiF/+4nnTjDdjXwzd5Ci5NeHtmuVKHLHQHXdCJuqkaVU+CqiZISlLTbt8AsqCtrDsTgFq1iyJjldYlABZSzuknNLd1KzHHu7OnltvKYMNAJ7tmL+1FTSMEvCnswlM3sbFYz68frO3TJUtjisY33mfdT8/FzR1t/ue8HMBPmhqfZ6XzC7vh8wvWBCmklV69hrUiCX+OvfE2ZiXDazAfS2kcpOxlw7EbmO2IB1KJeskS5EpMUsWG7Vjd+FJVXzBDv+B54Xscb9xPLtSMnV7JLA1+x8ja7OBQ9OvqgGeSqY0STKDyOKxAZgbeaiCj+E29IfvnYTtq4f8aiuHLdad73GpEJmj5h2bMZNK/mi8EVFmjjKz+/uhZS8X6k0LFXgtL9YpaF3xOrPboy1HukNFZzeAcVIurwovUswKrOc5ZVbs8glsgc9U1nIdyswL+92e6z2+KXGW/zJXJsRJxncaQox6Gi3Jn+0+zEgFRyvb/Y
+ mzSjHcjH
+ IwkCFme3G1VYp6OG0EWakzlKIyAuEF+Z2uSk8RD5FRHW9gSt/ZPjhfT6LOGojdEm6gPU6+srtzY/JWi7uKMEPALxR4THly/Hy/OvLBKbJbYhP5dUiZ0cJAtX6+gtPPt9hRdG/rCJI/IY4+p8dQH7jj3PYedhKrFYJjbZSirQA+cT4X71K95dxwwuq/b5xiWRIjmSRhkh4fiUNuWrGi6T+Az7httB9MX18Y0QQMJTWj67neo1SzEiDMeF8ljGIiYl+BlwPXRQuAxdEYoJ7BRTwWuJlA9Srpw0ny++rFw3H19XtMP+2dtyekJf5E+nuiDlM/aDgclMvU06hRdnsOY0Vhyf/aHOp9vhFzqROCxyPcu/TRMeaO+ZkjXvpn3Q2xSTJAkRNOjZlCNnn248JlTG8drFoKlxwdypP0TMR4NhkipDwirtf78D0eX693qjvDrBseo1PZH9tI8tFT6J2fXvDpAAC7uscq29h2+Tt3k6eSk8c2P079LkQ31O3IQ1RQ+CjUfe7X+g1aNjzODI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,46 +101,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 19:24, Kiryl Shutsemau (Meta) wrote:
-> compaction_capture() gives a page that compaction frees straight to the
-> compacting task.  It skips some of the rules the freelists apply to the
-> same request:
-> 
->   1. It hands out HIGHATOMIC pages.  This is Qi Wu's patch as posted [1],
->      with Dev's Reviewed-by and Qi's reproduction in the changelog.
->   2. Under defrag_mode it ignores ALLOC_NOFRAGMENT, and gives an unmovable
->      request a page from a reclaimable block and the other way around.
->   3. Move change_pageblock_range() up, no functional change.
->   4. It does not convert a whole block it gives to another migratetype,
->      as try_to_claim_block() does.
-> 
-> Patch 1 stands on its own and carries Cc: stable.  Patch 4 depends on it:
-> without it, a HIGHATOMIC block would be converted.
-> 
-> Rik, patch 4 also covers what your RFC 5/5 [2] does: a non-movable
-> request taking a whole movable block.
-> 
-> Based on page_alloc/for-next (3a3f1990c9a4).
-> 
-> [1] https://lore.kernel.org/all/20261129142350.123923-1-shijing.wuqi@linux.alibaba.com/
-> [2] https://lore.kernel.org/all/20261007021250.1665929-6-riel@surriel.com/
-> 
-> Kiryl Shutsemau (Meta) (3):
->   mm: page_alloc: make compaction_capture() honour ALLOC_NOFRAGMENT
->   mm: page_alloc: move change_pageblock_range() up
->   mm: page_alloc: convert a whole block taken by compaction_capture()
-> 
-> Qi Wu (1):
->   mm: page_alloc: do not capture HIGHATOMIC pages
-> 
->  mm/internal.h   |  1 +
->  mm/page_alloc.c | 44 +++++++++++++++++++++++++++++++++-----------
->  2 files changed, 34 insertions(+), 11 deletions(-)
-> 
-> 
-> base-commit: 3a3f1990c9a48692390417564353039996709381
+Hello, Mike,
 
-Merged to page_alloc/for-7.5/defrag_mode, thanks!
+在 2026/12/4 06:11, Mike Christie 写道:
+> On 12/3/26 6:45 AM, Tao Cui wrote:
+>> From: Tao Cui <cuitao@kylinos.cn>
+>>
+>> Everything except the worker struct is allocated with plain GFP:
+>> the per-vq iovec and log arrays at VHOST_SET_OWNER, the memory table
+>> at VHOST_SET_MEM_TABLE whose size follows the user supplied region
+>> count, the pending message nodes, the vhost_net/vhost_vsock device
+>> structs with their fallback to vmalloc, the vhost-scsi device struct
+>> and its vq arrays at open, the per-vq tag bitmap and command pools
+>> sized by max_cmds and inline_sg_cnt, the target array at
+>> VHOST_SCSI_SET_ENDPOINT, the vhost-vdpa device struct and vq array,
+>> the per-asid allocations, the mapping file, and the GET_CONFIG buffer
+>> sized by config.len.  The worker has been accounted since the
+>> vhost_task conversion.
+>>
+>> A container that can open /dev/vhost-net, /dev/vhost-vsock,
+>> /dev/vhost-scsi or /dev/vhost-vdpa, which device plugins hand out
+>> with passthrough, holds roughly 150KB of resident kernel memory per
+>> device after SET_OWNER, and a vhost-scsi device holds a few hundred
+>> KB more once its per-vq command pools are built.  Charge the rest the
+>> same way the worker already is.  Per-command allocations in the
+>> request path, the per-entry IOTLB map nodes, and vhost_iotlb_alloc(),
+>> which drivers/vdpa also calls, stay uncharged.
+>>
+> Why aren't some of the IO path allocations changed? For example for
+> vhost-scsi vhost_scsi_copy_iov_to_sgl()'s alloc_page? If that uses
+> GFP_KERNEL_ACCOUNT will it be charged to the cgroup the vhost task
+> thread is in?
 
-The cleanup suggested for 2/4 can be separate.
+Yes, I think the vhost task is created by the device owner at SET_OWNER and inherits their cgroup, so an ACCOUNT charge from the worker would land in the opener's memcg.
+
+The I/O path allocations I left out on purpose: the copy_iov_to_sgl() bounce pages are transient (freed when the command completes) and they only hold a kernel copy of data that is already accounted on the user side, so charging them would roughly double-count a command's footprint while it is in flight. This patch was really about the buffers that stay behind per device.
+
+Please correct me if I got the reasoning wrong. And if you'd rather see the payload side accounted too, a small follow-up is easy enough.
+
+Thanks,
+Tao
+
 
