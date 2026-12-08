@@ -1,79 +1,79 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85358606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 12:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12E67606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 12:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU6CwtR8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koQgwJ5l
 Received: by kanga.kvack.org (Postfix)
-	id A309A6B05B9; Tue,  8 Dec 2026 07:16:30 -0500 (EST)
+	id 9BC916B05BB; Tue,  8 Dec 2026 07:17:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A074A6B05BA; Tue,  8 Dec 2026 07:16:30 -0500 (EST)
+	id 9944D6B05BC; Tue,  8 Dec 2026 07:17:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8F6C06B05BB; Tue,  8 Dec 2026 07:16:30 -0500 (EST)
+	id 8AA4E6B05BD; Tue,  8 Dec 2026 07:17:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 71B276B05B9
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 07:16:30 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id EF4FD160BCD
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:16:29 +0000 (UTC)
-X-FDA: 85520713698.26.033E2DB
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 2540E6B05BB
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 07:17:28 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id AAD57140B0A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:17:27 +0000 (UTC)
+X-FDA: 85520716134.25.0A4CFAF
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 380F414000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:16:28 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hU6CwtR8;
-	spf=pass (imf26.hostedemail.com: domain of jlayton@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jlayton@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf29.hostedemail.com (Postfix) with ESMTP id E389A12000E
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 12:17:25 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=koQgwJ5l;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of jlayton@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jlayton@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796732188;
-	b=m4p4KUa/Dl5mzeX6+lcQLwMGd8J1cIlV7En0dl1XH/jX6d3Badkbp0aI8binSk+cy5iJG2
-	amJ2pHSLfUBYx9bXPap6sm9o/tO6GQUOXrWRL041sMqp9PBW48qdnjPoObSOmMwzWPSxIQ
-	KYVoWujSQHD6G6n9jfZc7xYdzMuMCb8=
+	t=1796732246;
+	b=vBs5ZZHF0KflFyU+06Pcx7dqZr3gwEaDEl6+EiN/P0iZ4Nvh/jgFYcqtiSFSGwSj8IACOI
+	nCxLT38tIuou7ASWEw7J+WEc39uqWszFNlT4WQNjgugEqq4NRKMagt/CxNz1NNPmHTZua/
+	Ut0qVWhEfjYiFglS9tFMIyMRv/FGQ8Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796732188;
+	s=arc-20220608; t=1796732246;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RF+5eQVs+3O6VM38P6Ug1no5t1aFjSz7TYlw4S/maBg=;
-	b=jwHK4hVZYLSCqi/kRSpcOsJc3DFkwxAhrQdMse2Bvp6r8s/Eb4PXasG4hJ2v8XQvbsuhZw
-	yU9K2M+5gbdZtOIgPwySuzJNf4NibkRDzfmY5FXpoCGsGxHdgyNZLzgO8kmuJ6LYZR8nsX
-	P6wc3h+hgocGi1w8ifwFgUGurnXXYak=
+	bh=KBPFgreXvndidE/WK4t+ZIe6l7lYxK0hw0AtaB+PCYQ=;
+	b=b3Da8FSTVHOrcXe0BY0llc80i1AQTRLfYTWKyxYcV9quGuYPiCQvwfBeTwUOM6ie4WWMgT
+	DaRjx2yzYbTRV1SNBn/0wiKWDZX6LnYTy1mReUi4YvVhUcDiYt/A4Qoq+gTU+oaCrxe25t
+	WRT1raUW0Lv3MRJFAeeiJ3vOWy20BuM=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hU6CwtR8;
-	spf=pass (imf26.hostedemail.com: domain of jlayton@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jlayton@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=koQgwJ5l;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of jlayton@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jlayton@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5FDC343D73;
-	Tue,  8 Dec 2026 12:16:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8386B1F00A04;
-	Tue,  8 Dec 2026 12:16:26 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 29E12405DD;
+	Tue,  8 Dec 2026 12:17:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0F91F00936;
+	Tue,  8 Dec 2026 12:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732187;
-	bh=RF+5eQVs+3O6VM38P6Ug1no5t1aFjSz7TYlw4S/maBg=;
+	s=k20260515; t=1796732245;
+	bh=KBPFgreXvndidE/WK4t+ZIe6l7lYxK0hw0AtaB+PCYQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hU6CwtR8YyaxI+3eH6jxTYKBf3rAotuJPDpG74cAmCzDZYnRpR9M81I7cb8XhToV2
-	 fQ+rJxowwNoU4S1a1nv2GCQAeHa/C5G20v/PS2IpRDYJWg4HjdQAcauzCl3i4TT4ES
-	 NAEZZ0GUC9j+Jro2kRj4jl0R5WstlPbv7w4FjdI6CpBkr1Aov3C0qrzadZtTgldTQY
-	 VxSDpx84ofBSAvTdSypZGrj/EiALmg3QtXmNM2urRsCfISlY9J2LrVsbJX0McKBhEd
-	 tFYhvqs1vlQLsGNZzDJqaw3LJ2pntabaHrJtp5ETQOgeStFqQ5Hps/KQ64Uqvb+Nke
-	 186SCk5Cbj2PQ==
-Message-ID: <cbfe901f98e03e6d9168926afdc159a0242e5cde.camel@kernel.org>
-Subject: Re: [PATCH 4/5] fs: let a DONTCACHE writer that syncs the range
- itself skip the kick
+	b=koQgwJ5lr4yOiPOpbZP2g350bDOwjmzhQ3j2wd5OYUTmtkIzkiwvW7SVLv3oHgTuE
+	 8XFLzrzVeGm6R6ShAbG3oYQpeHEE6bEM4Enhr/AydPAEszKtQPDkpb9rpsEOy6FYp1
+	 a7Kk0AchSiDf4G/aKj/9LQK0eWD0jCtVl3vjYQtTZvntvp+esfCjvpxaAl8YoZTpl3
+	 1m3rO1+8sPbwR76qqcNsq++1jtaEG11zbDZtETCiKt9v8gP+5F6HYjGeSn2WQERmEB
+	 YX/WCGNfKDO54bL6W4ch0J8CcOzS/NCUv3RpJpUtVbZ4I67fG5ZlRr0ugX46JDpKyq
+	 e23QVn9B0Ilvw==
+Message-ID: <fc618e4d054a8c9ccdccc966ab58d42662eff870.camel@kernel.org>
+Subject: Re: [PATCH 5/5] NFSD: do not kick DONTCACHE writeback for a WRITE
+ that NFSD syncs
 From: Jeff Layton <jlayton@kernel.org>
 To: Mike Snitzer <snitzer@kernel.org>, Matthew Wilcox <willy@infradead.org>,
   Jan Kara <jack@suse.cz>, linux-mm@kvack.org, Christian Brauner
  <brauner@kernel.org>, 	linux-fsdevel@vger.kernel.org
 Cc: Chuck Lever <cel@kernel.org>, Christoph Hellwig <hch@lst.de>, 
 	linux-nfs@vger.kernel.org
-Date: Tue, 08 Dec 2026 07:16:20 -0500
-In-Reply-To: <20261208040551.94273-5-snitzer@kernel.org>
+Date: Tue, 08 Dec 2026 07:17:22 -0500
+In-Reply-To: <20261208040551.94273-6-snitzer@kernel.org>
 References: <20261208040551.94273-1-snitzer@kernel.org>
-	 <20261208040551.94273-5-snitzer@kernel.org>
+	 <20261208040551.94273-6-snitzer@kernel.org>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -153,18 +153,18 @@ Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspam-User:
-X-Rspamd-Queue-Id: 380F414000F
-X-Rspamd-Server: rspam03
-X-Stat-Signature: pst1spdu6qgxapjhed3r6xsgwfesmh3q
+X-Stat-Signature: qowjkrogqqesr357pjhu5o44ga1g75yc
 X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796732188-217263
-X-HE-Meta: U2FsdGVkX19MMNwGLIZ/KXR/fT/HXWZoPszLR5MHbR8DViUr00yzbmq3Vy5HO9mu+Ozzx2HeAtFdhARPI45tMFV3eU8GI6Ncx7euOrgWpDrR6l/35ifSSxiv8TBL0Ull2V378giml93wqsss0l1LGpBc53XMQagDFyAaXc5dDorGrCTN6+KW6oPHmC4gK2ZYsNMI7Kow2UMH5EUi23+rtdGamAAOszlHQk1E3DkYOCrPGWvz9ZcZGLyAoC69qOJgF3LE60m9fjBztRmFX/4zFvp11TJn0g1ov31yQXFfH/kI1FNGGIKKUxSM7IY5tMNsTZUjF2dwwb4/z5Hw/JbGk5A4vFs9DfGrEwDaJhktjzgl720G8LhLLZuUHJSQEUsGnKxvoPVXrRrr+eFATgNpFlDmURPdnQQ0PVavglP5t3FIQLsOmwGYBWA3HDhVPQRnMYUPk87iQmDtDS4NOITsy/YJNqT4Pni7cR39qVlrG6jNZHtRp3sBveTFzs3OGIinvgBthmhZOCdIrtfRRx4EPL2aAWhTWwNA1G4KPkU8hpk9dNE9XABd3OXNCo3IsmRdWwD3snDA0IOuPLnAULlJPXlIkAgXxXb7XHB8wQd1fGCoUoEmhgApiMyRhmYpGg9cQ5Vz6GwydaJdeIJKBaBS6WpYsGX52dHD+jsh59cKndMXAvd72dxWj18OBCU29efxa79nkHK+YR1KDCeDE4BEA4CiNeC2oJb9QrR8WZwRIGecbIp8QhxM1iooBBG0ElNilV24lhaUr5/beKcUfpKujGZRGJZWDuaBJmAMtU3m43bEcLQMy7bC1KsCFVdAQziKW/3ZSpG6C8ZLZQzVg25TcV0sIN3O4/xZmWoHb8kVzKNlfA0J6BUZuu0lyXm0QCdxSTZY+sm8B401oOxoUaM6sf3MJnFQJVpQaJEOSyMIf0lDfPE2lExA2gr5X++xhcgav9EO3WGLZ5EW0YNwtcW
- EJfS/S1f
- W12VpWB560tkvG/err59UUk5lF7DQAen09Gy0KVQnoXuC63GUm/oXlao+bKHibVW1e5YRvyW+de9mkDem6MqmdzT61SoZbZFzv+M5+Cx1O0FOJzDRXG/mvEXiyV4JBIFP9KUMURYT6Y72VJ4YyJRtZ9pc/jcvHxk1TjWu26vPrqF4Pa4MEAARGLUt6qbbJ2v1N9kBL4uEv30VtzlYfXf5hZ+STJx9Mj1WAzprx9FDliahtKG58b5LzWrylZi0FzCGimHvWhEbjKRJq+FtjtqQmyGttqsbZLA/tETB9rARqhbcbxy1okdDKO/+9TufXonBKWLj20Q5Bj4IQC1kstwBYQzmRPWX7tzgeKr48W3HFbQSljEnNJldLqydDbu+LediFK75m1Kg5Cb5LUrx95dhUeWcSgVe/7nJV6X7DjcjJ+QNbtca/rfHjE76L1hpzdQZ/wG7p5pJj1e5m/tEPSSke19IYTI8TY/VQFqY0MNZFPvrdclEoEKIEP5pGQ==
+X-Rspam-User:
+X-Rspamd-Queue-Id: E389A12000E
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796732245-256498
+X-HE-Meta: U2FsdGVkX198pq4zggaARDPN0BbY/3Fb/wyWDaapd2FEEK6wXYvWP1RbAty8blIC8PVvRvYS0sJ1ONClqviwa7t/TLK5UlQYFm9vGZ+SCSgK8+3TvN9O9Jc9V09NuiyKA2oCsjKNGjQDGVvNsceSXCj3v4m7vmJHGMcoBVaWTKavKN83Hymp5xZWwVVtlbqG25cSMaVCafE4xC9FEOflNrp6f55Tf5JYLIE11Je1fXIRA4PhFJpaYM7YECzM6GzL9wiqz3hS835AVvuZjOoGZ+XLDx/6onGxc4EBRDtZP/k/cvmyhNB7jxGepuoaWpwcc/5Ms80hZju0CmfBvrdZHjrWfxgz+MJRpU2MiZAfw+8nHm2BY09RD9/07DQjF+MBId9+QiVm9R34bL6dbQzUvjAlP2ezra10qeKthFYjL9GL3KYyNC7SQFwwgI2SwlO2Ddms57YS2rVySgqyc1QrLcPUEKmn6YzZ/DsNanJhvX7VbbYNH0Fsqgp5hCKC1VRKSB+f6a++hLjcxkUlp/AAmZHQVggAGusw9kyySCtWHzXo0M7GI5E54rCiG7sBDs16h2glpIhvxE2jG804hKSUyJM7CHr/7VPoLx1VdO+BY8KzX8Tl2JsR4e6zExX4Wsndfq2sIRiK9Lzh55k6wc5g5yi2t84L7GTkVEagjH2p7CpBfUxzWK6xwrOwUOdiTsgmp03rtyIzFD58sHicv1dE0ot1K69QU/hCHy26yFjVZTxFj/geGJz5fDpALcxR/88y0wMZBP386ycIHb9AySXhXuX6JI3x/XcYLR1nKo+45Fsak/R9Eifwto+b9o1650KqD8V17vNeUIjplZR4/oz+t/XBpWYXN6XplSyr0/14OOMU1qp6+TvDW7yZQklwqeK+t/WBNPCobfbayckNFgmKvdsBNUPKT1niM7awD2P/I7+d+7y1STQmzSj8u+oMDWRiwso1gYmyrZgv0lYeULs
+ ugbsBfHb
+ jjpMaHxLGQgRpLSv2Uka9dQZJFZkrjjl3eZCoCizjYlmfNUECBWezAWfOUCTnmiORwRt5i9BMTGJAJKWdMWmY2q5DRPFVAC+EkfIpG7/iTSI6pEADUMMT8KgXa2v0ILa9tkckiJMF1kRZ/JjAmcVJGjc26V3yb5y6cJ1Gq72lXO9qkxSaZjxeNFcT7hGG52mJ5kNTT/UjbS0t7QXivujTt0zVH4l5SsFQnOAq3K0GVGebMEM8VqmH12feoiqL1Sx23D2jjmCsVmHqft46178owW37r/AZC1iw6aAkin7BPc8DPkdlhGTq4ZYpXuQ9nWKXYQE2WC3R0QTeo02q91CYrmu2WTpB3L8Jgh4milFTm0dfpxUV0oGn9BUwpLFOfL4NN9n9nyHg/Y8yxzpAmfEi9ueP0b8h5TgrGISKOuMhD51IsDro7pZycAv18gpr0/fF3/eKIDr/fA1C5Gno9wybpHb8CE3vpJftbf3h5cNpPfpAdtJFX4wWCjBWiA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -174,67 +174,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Mon, 2026-12-07 at 23:05 -0500, Mike Snitzer wrote:
-> generic_write_sync() kicks DONTCACHE writeback after every
-> IOCB_DONTCACHE write that is not IOCB_DSYNC.  Some callers sync once,
-> after writing several segments.  NFSD does this for a WRITE that the
-> client sends as FILE_SYNC or DATA_SYNC.  NFSD splits such a WRITE into a
-> direct middle and buffered DONTCACHE start and end segments.  It takes
-> IOCB_DSYNC off each segment and runs one vfs_fsync_range() over the
-> whole WRITE.  Each buffered segment then kicks writeback for folios that
-> the caller's own sync is about to write.
->=20
-> Add IOCB_DONTCACHE_NOKICK.  The caller sets it with IOCB_DONTCACHE when
-> it writes the range back itself.  generic_write_sync() then does not
-> kick DONTCACHE writeback for that write.  Nothing else changes: the
-> folios are marked as before, and the caller's sync drops them.  NFSD
-> sets it in a later commit.
+> NFSD splits a misaligned direct-mode WRITE into a direct middle and
+> buffered DONTCACHE start and end segments.  For a split WRITE that the
+> client sends as FILE_SYNC or DATA_SYNC, NFSD takes IOCB_DSYNC off each
+> segment.  It runs one vfs_fsync_range() over the whole WRITE.  Without
+> IOCB_DSYNC, each buffered segment kicks DONTCACHE writeback, for folios
+> that NFSD's own sync is about to write.  Set IOCB_DONTCACHE_NOKICK on
+> the DONTCACHE segments of such a WRITE.
 >=20
 > Signed-off-by: Mike Snitzer <snitzer@kernel.org>
 > ---
->  include/linux/fs.h | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
+>  Documentation/filesystems/nfs/nfsd-io-modes.rst | 3 +++
+>  fs/nfsd/vfs.c                                   | 5 ++++-
+>  2 files changed, 7 insertions(+), 1 deletion(-)
 >=20
-> diff --git a/include/linux/fs.h b/include/linux/fs.h
-> index 016eeea5da5bf..62a1a9859c2a1 100644
-> --- a/include/linux/fs.h
-> +++ b/include/linux/fs.h
-> @@ -358,6 +358,8 @@ struct readahead_control;
->  /* kiocb is a read or write operation submitted by fs/aio.c. */
->  #define IOCB_AIO_RW		(1 << 22)
->  #define IOCB_HAS_METADATA	(1 << 23)
-> +/* With IOCB_DONTCACHE: the caller writes the range back itself, no kick=
- */
-> +#define IOCB_DONTCACHE_NOKICK	(1 << 24)
+> diff --git a/Documentation/filesystems/nfs/nfsd-io-modes.rst b/Documentat=
+ion/filesystems/nfs/nfsd-io-modes.rst
+> index 28235eceb0c7d..3f96524c686a0 100644
+> --- a/Documentation/filesystems/nfs/nfsd-io-modes.rst
+> +++ b/Documentation/filesystems/nfs/nfsd-io-modes.rst
+> @@ -197,6 +197,9 @@ Misaligned WRITE:
+>      above. Set it to N for a workload that reads back or rewrites what
+>      it just wrote.
 > =20
->  /* for use in trace events */
->  #define TRACE_IOCB_STRINGS \
-> @@ -375,7 +377,8 @@ struct readahead_control;
->  	{ IOCB_NOIO,		"NOIO" }, \
->  	{ IOCB_ALLOC_CACHE,	"ALLOC_CACHE" }, \
->  	{ IOCB_AIO_RW,		"AIO_RW" }, \
-> -	{ IOCB_HAS_METADATA,	"AIO_HAS_METADATA" }
-> +	{ IOCB_HAS_METADATA,	"AIO_HAS_METADATA" }, \
-> +	{ IOCB_DONTCACHE_NOKICK, "DONTCACHE_NOKICK" }
-> =20
->  struct kiocb {
->  	struct file		*ki_filp;
-> @@ -2702,7 +2705,8 @@ static inline ssize_t generic_write_sync(struct kio=
-cb *iocb, ssize_t count)
->  				(iocb->ki_flags & IOCB_SYNC) ? 0 : 1);
->  		if (ret)
->  			return ret;
-> -	} else if (iocb->ki_flags & IOCB_DONTCACHE) {
-> +	} else if ((iocb->ki_flags & (IOCB_DONTCACHE | IOCB_DONTCACHE_NOKICK)) =
-=3D=3D
-> +		   IOCB_DONTCACHE) {
->  		filemap_dontcache_kick_writeback(iocb->ki_filp->f_mapping);
->  	}
-> =20
-
-
-In hindsight, I really wish we had split the DONTCACHE flag into two: a
-DROPBEHIND flag and a KICK_ME flag. They're really separate things and
-it'd be nice to be able to specify them separately. Oh well.
+> +    A split FILE_SYNC or DATA_SYNC WRITE does not kick DONTCACHE
+> +    writeback: its own sync writes the segments back.
+> +
+>  Tracing:
+>      The nfsd_read_direct trace event marks a READ that NFSD issues as
+>      O_DIRECT. It records the offset and length the client requested.
+> diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
+> index a990c76dce0fc..fb1e83ec4cdfd 100644
+> --- a/fs/nfsd/vfs.c
+> +++ b/fs/nfsd/vfs.c
+> @@ -1556,7 +1556,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct sv=
+c_fh *fhp,
+>  	 * Sync a split WRITE once, after its last segment, instead of after
+>  	 * each segment that carries IOCB_DSYNC. A single segment keeps the
+>  	 * flag so a direct overwrite can complete with FUA instead of a cache
+> -	 * flush.
+> +	 * flush. The sync writes back the buffered DONTCACHE segments, so
+> +	 * they do not kick DONTCACHE writeback.
+>  	 */
+>  	sync_flags =3D kiocb->ki_flags & (IOCB_DSYNC | IOCB_SYNC);
+>  	if (nsegs =3D=3D 1)
+> @@ -1565,6 +1566,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct sv=
+c_fh *fhp,
+>  	*cnt =3D 0;
+>  	for (i =3D 0; i < nsegs; i++) {
+>  		kiocb->ki_flags =3D segments[i].flags & ~sync_flags;
+> +		if (sync_flags && (kiocb->ki_flags & IOCB_DONTCACHE))
+> +			kiocb->ki_flags |=3D IOCB_DONTCACHE_NOKICK;
+>  		trace_nfsd_write_direct(rqstp, fhp, kiocb->ki_pos,
+>  					segments[i].iter.count,
+>  					kiocb->ki_flags);
 
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
 
