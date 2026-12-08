@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63F3F60A2634
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:46:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04710606A68E
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:46:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzyt6kEM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fg7yTYSA
 Received: by kanga.kvack.org (Postfix)
-	id 365596B05D0; Tue,  8 Dec 2026 09:45:58 -0500 (EST)
+	id 6C0766B05CF; Tue,  8 Dec 2026 09:45:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 315BB6B05D1; Tue,  8 Dec 2026 09:45:58 -0500 (EST)
+	id 697D36B05D2; Tue,  8 Dec 2026 09:45:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1DFAC6B05D2; Tue,  8 Dec 2026 09:45:58 -0500 (EST)
+	id 55D3C6B05CF; Tue,  8 Dec 2026 09:45:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id DE9A06B05D0
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D631E6B05CF
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:45:57 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 8DD14C0C5E
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:45:56 +0000 (UTC)
-X-FDA: 85521090312.27.967506F
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 70D9D40CBF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:45:52 +0000 (UTC)
+X-FDA: 85521090144.03.4961864
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id EB8692001A
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:45:54 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lzyt6kEM;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	by imf11.hostedemail.com (Postfix) with ESMTP id C57F74000F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:45:50 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fg7yTYSA;
+	spf=pass (imf11.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741155;
-	b=CVbdI7GEfl5TvZ+2r8lihtU/vRYb9A411JJrbyo5bi7V3Zs5Jf3NPqB4MC73RliAj8vtG+
-	mGc9zlBOvzvEhm+GMwSVfPmZGEXgGOW+NavPRN9Xb0r+KhxML8vUxS39s+UhTz9PfhogwQ
-	WySn0lRhbvbDDStyx7AA9DgVmhCmH08=
+	t=1796741150;
+	b=xmxbGu1AMtsxSXaxhjoG9W7q0TAqiffhD8KAhK5xm+sm8YJytUAQ7eII84TZmSC6goR1kC
+	qS2LWNbo4KGS0cWx9t73iNy0Qct7crRoOIwTFMTgNoPkzXtsla/ihYQRyg9KEPSPfrLW6/
+	Pa3p83ITD1zND9hCE1IDU5ynRpiDQH4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741155;
+	s=arc-20220608; t=1796741150;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EQI5DJDVoM8q7VIzjz0Lf2Km73pYlePVofotCKu786Y=;
-	b=RKjWF9trOtf8xuRCRI1ewDpghtb1Vn5eNXuqOm8A03rnR4n0jfGhO7dlJndHmL/wITShEE
-	CdpMdwiA8AbYlbnLPC4yZ1PCGMyoYmj4BLGUR5xonvv7cmaUJ8aMME9mYGfd8QpmAEcYxy
-	6niexExUpvHhW0zgPfyD74A5C874XnM=
+	bh=uNlpzyaPdhF2e3HcyWU3cx3+15DyHnklsTKUxKZVQfA=;
+	b=veBJpkDp2O4Iid4uKPCC1+pgaQXF8Y8+rvvnCwTDoHzhEsV2G6ArkvgndtOlloCJYhcm5r
+	BRQLwRDKaKuH5/dH2n/ShUbwJZd9wzfg88e7HDrrrcH9LBECkmun+tSI6gGQ66CrXSFpm1
+	aPsGuTytEapOylf2Pc+7uXxJXrGH9KQ=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lzyt6kEM;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fg7yTYSA;
+	spf=pass (imf11.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 2F7976260E;
-	Tue,  8 Dec 2026 14:45:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2FC3A1F00A11;
-	Tue,  8 Dec 2026 14:45:53 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 4DAB562609;
+	Tue,  8 Dec 2026 14:45:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4EAD11F00A14;
+	Tue,  8 Dec 2026 14:45:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741153;
-	bh=EQI5DJDVoM8q7VIzjz0Lf2Km73pYlePVofotCKu786Y=;
+	s=k20260515; t=1796741150;
+	bh=uNlpzyaPdhF2e3HcyWU3cx3+15DyHnklsTKUxKZVQfA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lzyt6kEMzlMlubQQpRE0dNSGG0U2XbVv1pR0e6ZyokKa6LHt1+ofC6CpsoJD/kZGV
-	 uYODnBPGeJfLcP9JBRLGxXMpGrAAdrbVo0V6TOyPWzLkvIi6iAaow6iDhCzzkWbPVn
-	 p+/CiZ9q4xEVQ/qAn1Ihb0HDn9DkYPvNI3YW3L66AsWpDDd9JW1ee+QvNy6QNcw9KZ
-	 w6jZzbKVapKf0KUHVGNyZ1n+XT+TX1039A/8OeEGYDrkbWiR/hy8zJmxLJ5vOUdJld
-	 pdgrve4ZocmO/JtrtHNk5kfSdri84NxKDBG2V3lX134dfu+iCCuAWkVBjBSjqyuY54
-	 1gS7EzOpiywcg==
+	b=Fg7yTYSA5AuHUoqB1uXKE2wRXWSmFJbjB+fAApfkmOFunsaoRdcFCqXw77KBi5LWA
+	 WPHkXZTswmbJG5FtvCUy/Kvo3Y6wIE/EW7vbWw31aQPJW/hESFhndAn+TprcNsquKp
+	 a6FgWvJnMGTNQt6If9LBSV1z46VjsFIvphsowkt5MTHAJ2+hrin5S87dig+cKsSPTS
+	 NUHTNbQnbY9rWnWqMC7IkaQxi9C3F8QdTeQVidAmWGWO2FKa2gJV4uwhP+l0h5hb/f
+	 W81fD43FtaaYOXfm4i1QqogHczHGC0Qsuzcv6EfOsH4shva+oU4nyOIl5Dx9ZVJ9kV
+	 LWpJd8h9+NF3w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 11/30] security: Add namespace_use hook
-Date: Tue,  8 Dec 2026 16:44:41 +0200
-Message-ID: <20261208144501.1176622-12-jarkko@kernel.org>
+Subject: [RFC PATCH v12 10/30] nsproxy: Expose create_new_namespaces()
+Date: Tue,  8 Dec 2026 16:44:40 +0200
+Message-ID: <20261208144501.1176622-11-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: EB8692001A
-X-Stat-Signature: 7fay7pp5yeujcq71y7crhryajugzieen
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: C57F74000F
 X-Rspam-User:
+X-Stat-Signature: dpowbauiuo3zwy3xfyj41kesucm3p3s5
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796741154-429080
-X-HE-Meta: U2FsdGVkX19u0NSLyHju/heK8aK+UjC3mtXSAB8dIQ04+28mpGz6tCAOVytrKdlLS16P3ZxBezjjiil5BXE0BXPHoQIIm0Tuk0MWqknN8m6wE9EouoYbGlzFdIRLGvGGWf8WZXmdvMAwj83hLD9FcOtXj0XwETy3NE0cIaO4RIP8i5X05NQltWbnka3aEXpYdRXvcFrP3eXN+AbZIMRAiF/f1jkwVRBCP+VBXw6WMysZ5rRSjAufm/sS68KKsmHUEa/ZRhM/0XFWKt63hIgDGCVNGjpWiffgr/EHhfzoqS1tSdqJ7fYjfxCZ7wo2ZhZSJAIcBFxsVZG9H9RmBJYEvfiXAKZOdgCbXGSPphdDEQ/MEFYpFAWUn5HeVodAqyU7/9XuFx5flh5JAHucv2noU3zX6ut1Ig7MGP05J6wUuAua3Qah/0pG9LuS5OEYURO5q17qTE6T2RLzd0FwaTIoEc3V4itnIMoK3j2pMhn6Us00gYDZLPBYp73Fz6AMILzF7WymsFwQFjgiVOAHdkesxaxQOxO0ZiQyiC6NkBCpJSEo7AaX7fgGnPxwQHBks9Mrukh/P+9A4UEm8BRmUvzGf3Ylbvsp4+z+v7UWMDQqJS5eT1ujTMxZo/lH9jFWeqhFuCLncECXCFe4Vue+5/yOflIq7noDsQQwNHJFj1pLd9mCpRQOaBXxLkcPtTjNv4WUXxTvbCpRGySeS/GrvX/GSGXAozAeh7JBaiPeyxWeC+9Hne4nfpiwwm8Ax+HerqKFKudNBmIlpI+aHDg+iH3xiTaSV3CbyYMyRn2v3ciXiLFF8GxVaf7yh1jmRHFr+jLQXrQcxYicFe9KIZmMUQw1v7Xp2dRWPieFWBczINKM6ZMibG7/9OnCFK6pjSLk1TWql2SnILCReqsgnfuOAzsmStfaLa7UE3Eyar28caKyWXwAwzQp0Jkg5d3D1nH9WNFQE7M9tUppHFfORrc7nXM
- I2IIBokn
- euBlNFzCh6/QrHq6yHOevryt/a35UZGG4cskfUnq7tnMX6jBOQqNB9yPpkJgTK0f6sbjr+X0gKyXkhmGJw6eAHjf+uyQgLJ5LvHyeFnBV8ycQeLzhiKyJlU8YSqSn+J3FroskPlYqztGvxf055OijZy4XuukZOPiixafbjfuc5tUSDq86V02VIcipm5h6yAmZVPFV4pg4PXpVH9GzWV1cWsn7uBUC3oRoV0tGTZX2hH55FfDoDne65yvggjv0LjFGvCAX+0WHYD6cjToYMhK6VsRNBfUVkPniszNk7posqLcV0N9mkyrbO76VVuVzB9o6GMwKsqOlAIbS0K+4G43jE0zy2Qunh0rqTvYQ/CjS80SewosvgvcSy9WpbcvAYfH4CcIYL7gxO5EpqqycuRqdQ6v/284l3m/0MmvyGvYRAXIHgWfd/4DKaussPGH/Viu/dgWi96hJcqjHeytk/QsqSJHnv+/N3bqTfmdKZiqKdSVwxwGb6eV5uwnEj0D7fjyZnZ3hOk9XEE4S72d3foRGkxv42wZK/ANXV7dg
+X-HE-Tag: 1796741150-435272
+X-HE-Meta: U2FsdGVkX19qqycZpm3sEM8BNZz6fDlWYr3jv4Bx5s3ilb/rM/+ThzVTI+84XNzm93/aK8iv+LmuVvQKejfX9HfIBfkavrwquYVMuHJKklBoawT6j5O4J7Uu4+xlDK2WL2GhrKW0NntSZr6p3Ifya9b/S3Z1BvX32nf0nyQKBVZxjyO61VoNoR59Dwzjpmia+qT+XvXKxUiTqU3mEC0GV1sdr/17ZvL5ToN49tmWnCK4u4aibL/yJhjqXkabCNLRSoOv49nj1pAATYI+wXY+kAQVWyPsrY7g3+5LNQGQDswycvZCRpLXRyZosiaTnIGa/Wg6Q+5aFdhEq3l6seCT/623ROnLIbme3MoehY1lv8JTZLQWNc2xFblxXv+HU8E1jaIAg5hIwKx1uvkjXl/fInbLh7OaY1QVmxH+55nnhywpydoN//5jDt6brjTPd0MlfdS8hG6G0SxzEw0K8KazwBV6Po0qik/juZITtHYvMO0flV0n4JTR6CBsfdwS+LIQ25wjpG92tWH5kWTXiIydkxpSMWmn/pceRSD2tK+ZOetsa9eL07EEIg4JX0+jJpLyW1ulmO6Y88TVmCeHAH/YtpKr4+57STDE+zKPQkzaCO4tof1diSlQ2IpcpleMYiF1PEdUPKDjcgrqnuMZLYsHU6iRVBmd+4Qrch6RFDqQPoqELMHeBfKTdy64zbyLJTTF9oP7YdITYIX0yfr+MIQH9Dv0g/PzBvUUeQrQzHFhEwq4HLrbWCj6T6L8SXCWMxHxMbs35IQN9GLZI7uvxLo5kWT4/rGUXYQaliYMhdIVNv0DhnfJsaqZDCVoRGGKbrfq3iBesLMekwu3R/Kuc1Ewj0lwRnsTliq7tDXV2rzRqUWbYKcv88wwm+RcN4oykDapXxmze8saYcqXQF8iSDCeRScD0NWOYl4fi1Heg+uXMwMsn+euI45HGHeUzp7hEI71pTiCVyJsFKqo7NU7TBl
+ qwmaTvPY
+ Uhvn011V0ITxKa7nLlIvJAJ7QSMGPaxC+tRj7nmtU7Nk3Xn6J94kuZNgeX4qotM191MnVa/MrqzFi6WfbpjHnzgpU6//3hpoG/uhVpSp6nS1A9fUbvMsVrFgPE3DkQYO7vBquckYlqrabjBR1qOWJPmJtGNAgV7y7LgHsmTdUiv9Ssc6wuFlA4SbJUalzPH0SLRjsvNnVj+5kamqWqKjihgNtRuzaTDn+Zl4SpT9KrzxsWG6jS8EKSroHxIAi8uSUvViZGYLyi7gZ/qZVqCWeRuS4CjjyeVjLEaPQsQ3P1sqVbgH33xeyr76Z+ZJqwXv6pJKMDZ8DtrDhLPWOK80iqVzpCklt7p7by7vdpbwbDPG0+PHUszMMLR5DMM/142qfA89Uy1pfu/GMfl4E3514GkNEg05/mP0Brz5LXsYOs6NQ59Ip84thZpk0JdpJuGIRM+lt//UUXI1oHylnRKuDSRJebzhVi1wtMusvZQlUTVqfNoIlOEm/gyRTP/m+ZXxOcClP85gy/tRj4iI2ztbTusXpVJrdknNO0YlyvuRD3OKqEX/frqrcN9cbHg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,125 +167,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-namespace_install is called only from setns() and receives the nsset
-being configured, so policies cannot use it to mediate other ways of
-using an existing namespace that do not go through setns().
+create_new_namespaces() is currently static to kernel/nsproxy.c,
+preventing callers outside kernel/nsproxy.c from constructing a child
+nsproxy without mutating a task.
 
-Add a namespace_use hook that takes only the namespace, call it from
-security_namespace_install() before namespace_install, and mark it
-sleepable for BPF LSM programs.
+Expose create_new_namespaces() in <linux/nsproxy.h> so runfd()
+can allocate a detached namespace set from current.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/namespace.c                |  5 +++++
- include/linux/lsm_hook_defs.h |  1 +
- include/linux/security.h      |  6 ++++++
- kernel/bpf/bpf_lsm.c          |  1 +
- security/security.c           | 20 ++++++++++++++++++++
- 5 files changed, 33 insertions(+)
+ include/linux/nsproxy.h |  4 ++++
+ kernel/nsproxy.c        | 24 +++++++++++++++++-------
+ 2 files changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 8ec9d82547f5..58fdbd88f6e3 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4987,6 +4987,11 @@ static int move_mount_mntns(int from_dfd, const char __user *from_pathname,
- 		return -EPERM;
- 	if (current_chrooted() && !ns_capable(current_user_ns(), CAP_SYS_CHROOT))
- 		return -EPERM;
-+	if (target_mnt_ns != current->nsproxy->mnt_ns) {
-+		ret = security_namespace_use(ns);
-+		if (ret)
-+			return ret;
-+	}
+diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
+index dc2447f5f092..d611c40cb4ce 100644
+--- a/include/linux/nsproxy.h
++++ b/include/linux/nsproxy.h
+@@ -12,6 +12,7 @@ struct ipc_namespace;
+ struct pid_namespace;
+ struct cgroup_namespace;
+ struct fs_struct;
++struct user_namespace;
  
- 	is_root = to_name->name[0] == '/' && to_name->name[1] == '\0';
- 	if (is_root) {
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 005a350681c3..8ab37fead906 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -269,6 +269,7 @@ LSM_HOOK(int, 0, userns_create, const struct cred *cred)
- LSM_HOOK(int, 0, namespace_init, struct ns_common *ns)
- LSM_HOOK(void, LSM_RET_VOID, namespace_free, struct ns_common *ns)
- LSM_HOOK(int, 0, namespace_install, const struct nsset *nsset, struct ns_common *ns)
-+LSM_HOOK(int, 0, namespace_use, struct ns_common *ns)
- LSM_HOOK(int, 0, ipc_permission, struct kern_ipc_perm *ipcp, short flag)
- LSM_HOOK(void, LSM_RET_VOID, ipc_getlsmprop, struct kern_ipc_perm *ipcp,
- 	 struct lsm_prop *prop)
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 9c8f8da83251..bcfc6806413a 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -550,6 +550,7 @@ int security_create_user_ns(const struct cred *cred);
- int security_namespace_init(struct ns_common *ns);
- void security_namespace_free(struct ns_common *ns);
- int security_namespace_install(const struct nsset *nsset, struct ns_common *ns);
-+int security_namespace_use(struct ns_common *ns);
- int security_ipc_permission(struct kern_ipc_perm *ipcp, short flag);
- void security_ipc_getlsmprop(struct kern_ipc_perm *ipcp, struct lsm_prop *prop);
- int security_msg_msg_alloc(struct msg_msg *msg);
-@@ -1457,6 +1458,11 @@ static inline void security_namespace_free(struct ns_common *ns)
- {
- }
- 
-+static inline int security_namespace_use(struct ns_common *ns)
-+{
-+	return 0;
-+}
-+
- static inline int security_namespace_install(const struct nsset *nsset,
- 					     struct ns_common *ns)
- {
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index ae23511fd811..d24fa8952c79 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -404,6 +404,7 @@ BTF_ID(func, bpf_lsm_task_setscheduler)
- BTF_ID(func, bpf_lsm_userns_create)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_setintegrity)
-+BTF_ID(func, bpf_lsm_namespace_use)
- BTF_SET_END(sleepable_lsm_hooks)
- 
- BTF_SET_START(untrusted_lsm_hooks)
-diff --git a/security/security.c b/security/security.c
-index c93c94103d2e..edef3bb3b939 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -3431,6 +3431,20 @@ void security_namespace_free(struct ns_common *ns)
- 	ns->ns_security = NULL;
- }
- 
-+/**
-+ * security_namespace_use() - Check permission to use an existing namespace
-+ * @ns: the namespace being used
-+ *
-+ * Check permission before allowing an existing namespace to be used, such as
-+ * by installing it via setns(2).
-+ *
-+ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
-+ */
-+int security_namespace_use(struct ns_common *ns)
-+{
-+	return call_int_hook(namespace_use, ns);
-+}
-+
- /**
-  * security_namespace_install() - Check permission to install a namespace
-  * @nsset: the target nsset being configured
-@@ -3443,6 +3457,12 @@ void security_namespace_free(struct ns_common *ns)
+ /*
+  * A structure to contain pointers to all per-process
+@@ -92,6 +93,9 @@ static inline struct cred *nsset_cred(struct nsset *set)
+  *
   */
- int security_namespace_install(const struct nsset *nsset, struct ns_common *ns)
- {
-+	int ret;
-+
-+	ret = security_namespace_use(ns);
-+	if (ret)
-+		return ret;
-+
- 	return call_int_hook(namespace_install, nsset, ns);
+ 
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs);
+ int copy_namespaces(u64 flags, struct task_struct *tsk);
+ void switch_cred_namespaces(const struct cred *old, const struct cred *new);
+ void exit_nsproxy_namespaces(struct task_struct *tsk);
+diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+index 2dcf105e8ee2..8e6f08f85050 100644
+--- a/kernel/nsproxy.c
++++ b/kernel/nsproxy.c
+@@ -80,14 +80,24 @@ void deactivate_nsproxy(struct nsproxy *ns)
+ 	nsproxy_free(ns);
  }
  
+-/*
+- * Create new nsproxy and all of its the associated namespaces.
+- * Return the newly created nsproxy.  Do not attach this to the task,
+- * leave it to the caller to do proper locking and attach it to task.
++/**
++ * create_new_namespaces - create a detached namespace proxy
++ * @flags: 64-bit clone flags selecting which namespaces to create
++ * @tsk: current or an unpublished child being created by current
++ * @user_ns: owning user namespace for newly created namespaces
++ * @new_fs: private filesystem state to update for a new mount namespace,
++ *          or NULL to skip the update
++ *
++ * The caller validates the clone flags and checks permission to create the
++ * requested namespaces. The returned proxy is not attached to @tsk and holds
++ * passive namespace references. Release it with nsproxy_free() unless it has
++ * been activated, after which put_nsproxy() releases it.
++ *
++ * Return: The new namespace proxy or an ERR_PTR() on failure.
+  */
+-static struct nsproxy *create_new_namespaces(u64 flags,
+-	struct task_struct *tsk, struct user_namespace *user_ns,
+-	struct fs_struct *new_fs)
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs)
+ {
+ 	struct nsproxy *new_nsp;
+ 	int err;
 -- 
 2.47.3
 
