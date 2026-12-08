@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6CFF606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E177606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:51:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SFaS8fG0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UN+DKr7Y
 Received: by kanga.kvack.org (Postfix)
-	id B1AAB6B05C7; Mon,  7 Dec 2026 21:51:12 -0500 (EST)
+	id 771AD6B05C9; Mon,  7 Dec 2026 21:51:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AF2376B05C8; Mon,  7 Dec 2026 21:51:12 -0500 (EST)
+	id 749766B05CA; Mon,  7 Dec 2026 21:51:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A08B76B05C9; Mon,  7 Dec 2026 21:51:12 -0500 (EST)
+	id 639456B05CB; Mon,  7 Dec 2026 21:51:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 680846B05C7
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:51:12 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4FD06809F3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:51:11 +0000 (UTC)
-X-FDA: 85519289142.08.06D76CE
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 769AE4000B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:51:09 +0000 (UTC)
+	by kanga.kvack.org (Postfix) with ESMTP id 2B4FA6B05C9
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:51:25 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B75C080B3A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:51:23 +0000 (UTC)
+X-FDA: 85519289646.04.3236E0E
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	by imf01.hostedemail.com (Postfix) with ESMTP id E765C40003
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:51:21 +0000 (UTC)
 Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=SFaS8fG0;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.131 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=UN+DKr7Y;
+	spf=pass (imf01.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.139 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796698269;
-	b=HWpe59vtpkxXMjo6JApzeWSbTUTtT882Wh9sYj1+bhoXuIq4v1VJdIvW/Te9hqb4bYTjrc
-	7n17yvMTTKpKZle8LTys+/u5WQVI3eYP5Fk5jRj3LPBaDml7O0fcTFoScFMxqay2xkUHbz
-	dIXoIzPpnzrDUzzhE0ihy7GC1zlwRpU=
+	t=1796698282;
+	b=cqcHe8PPXCXRKsnYnXWkDqjwnBILWdzvSUicIoCsUvcorxkRYYWiI0VFXviOBWBANBO5Q5
+	IGTbhOyJN+uqt5qzT4dQDBO6nQtTvwV6jL6kP/lgkY4GDm9UqI+u5eo+AqFQ+xxu1EiG6y
+	ar90r4augktkRnqtEuJ9vhmLin7v0nE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796698269;
+	s=arc-20220608; t=1796698282;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dYWYab/i6KswA9jBoR7n0gUVHNmGP1kEM/igKErB1/4=;
-	b=NOVeQSwn25VqrXhRPctE96Cjv4cLH/6YVVrlw4AYSG2ueOFn8tlR9qjQ+TutZXtywrQAZ/
-	VRQHKSGC99UeKt7mHGrw7Ggl/bJjZU9CCdVg8WrUWeyBxSzaulFiLL+d7ihwETkKo1e0T3
-	us2erk3WU72NXN8XUyss4LiTN5QTN1o=
+	bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
+	b=7swOSiswnd8S3iCOudiQ4KXHp6I7U14mJBYTXS8P/F2hdUBYyTQEDgl7/yXFUK2xGFSJ1X
+	6PSasxkXW/RgUEvpjHfpgfhB7IVYmuc5ERe5v8fYxRovErRY4mek8noPGzGTXSwuQbQvB3
+	csxFxpO6qyp2sQUF8+UfqpbMGJiKVTc=
 ARC-Authentication-Results: i=1;
 	imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=SFaS8fG0;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.131 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com
-Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b532dd0fb2so689317a91.0
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 18:51:09 -0800 (PST)
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=UN+DKr7Y;
+	spf=pass (imf01.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.139 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b468d0dbf2so647619a91.0
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 18:51:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796698268; x=1797303068; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796698281; x=1797303081; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dYWYab/i6KswA9jBoR7n0gUVHNmGP1kEM/igKErB1/4=;
-        b=SFaS8fG0H9ymeWD4gH1TcNJY2WQZIpP1PEexHPcEjOm4gNSH0by9C33z4gwKygZGgz
-         AkMqXPkBJjs7cHxTD48cCMjDWZOtrV2HnpFEVGIhFqiu7MgJjLRGhSIS/6a9wk4WAE6C
-         8B2SQkVrVvl0ahGNZZnnb9oXLL9fVRQhs6CTgqVfeeKr++we9PDo78xf7s4IhG+bdgUr
-         BAcHUBRIdoeVPdvUUiV5YnbGpLKNTrzisb90xsvzqRoimKsBQP5/QeihyZLJ56PzPadC
-         vewqr18IwjHxwZ1RQVCNBWrtCbkd1w3OnxkB9p3ZxwJDfzKZGBD4rdkXkfrf00gPYxNB
-         g1+g==
+        bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
+        b=UN+DKr7YfiBvNdNErBCZuXOOCwHT628Lqr5e8S1Grgmi+itgFbcPuwCTbQcYRadlYa
+         jYEofa4N52F7uOrayJjo4FAKSJo8P5dKN3DAlOLIpLhVzJ6xMxnq5hbbRPgSaIOfN12N
+         6tRZa+tkQigxOA1fZOgOQgwiaa0so7QuAe8O1CheOLBLx6qLKS+YF7jDvygldvK6iFUT
+         2+6QWqc9Z2VYLujBhtzYX2RFZNujJAgQuSbyiEamlIkkG3JwODdMsxTLBWFpb+80d/ys
+         maxBpXK3hgN/Tk3HnGRIblXWVN7io8FWPw1f3cxsOQc+PnV5okcFcurRKD8vdW7bvfoB
+         2tgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796698268; x=1797303068;
+        d=1e100.net; s=20260707; t=1796698281; x=1797303081;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dYWYab/i6KswA9jBoR7n0gUVHNmGP1kEM/igKErB1/4=;
-        b=JSD9XMlstwJHpNr03BmTjtEQtAMYeJbeM9s7HqH1Uipxc0WVuvgeWzK+WMyDm0Nv6k
-         tw9ZX+QQnQVo86y9T22AAZJZznDvg33fIdd1HsXNb8FIcxBm+s3qyC2r18RqIiciJr+X
-         mk6xUUaU1AZNI9fT4oal/HG3bHbpknWwdOlm3xv2LhRmhALsZfJZPzN1wALjt9Vzu6TH
-         OLjQ8mnRIB1NlqK4DI2Pwj1UC0bXkHrcKu70nHNdN1N9ZAWln7LF/Qse/4V6OQiUbn3X
-         4AsYcmnvY7Cvv9/h+wqcQqLeonP4ikAXR5RYMTy3HMDZMk6s+MqXhb2l2YYzKzU9zDrA
-         Ow8A==
-X-Forwarded-Encrypted: i=1; AL+hErHA1eFI5+sEVgvd01tF3NwEkMa1hEvSjf914wA8FrtQTXKnEx6LQ8fXgppbdp86kPT6oywRl4zaHg==@kvack.org
-X-Gm-Message-State: AB4q+uFSpQBFaQREcw5xbhZJs9dm2LnRW4IZuSQeF0CD9965uijIkotd
-	8TZLaoB9EEwGhZPFvEEguh8Dm2wc4zeYSeN7fcZaWd5fCDm3Du85i1cQ
-X-Gm-Gg: AZFdTZeryedhgsqjo9u9fmnFbtdbLZO+0JHyThnaokowLL6ksoOg1lKzDE7sMiVvNuT
-	8rMUqL2gB4pwaz0OnS0FNScBjshit6NQk70LOaiPUVFRLq8zLkVrdteAGFeY6S9lK6t6B8qEZUQ
-	AxGnTZdmzFDs1En1AGSlZETy4iisrG7XA4g/S8hjNFlX6r2BwzC8fzINV55e/1QDdWM/5io07Mu
-	9TTTfXKlHfmgABZ6dX2TuBv6wOCROASdGYc0hbVJFaezwYz0dRmSWxZfefmR+Q7l8INwNReKr3k
-	shuaoeKB19mZdLJV4MO81uK/4ibEyspAPYiBai2z5yXo2bNSwF8Tjcluk2aynB5LD+1fwfwae6Y
-	xVxhxYz9PB9nuEO5SiMCVB29IrJGiZiP0FQPminwfGOXvekkgC5+HbBeec5nX0lSs/1AjssdKTv
-	uYdTvu/YmavSK/w03r08VbmzMdbzCwsJChDCeQebHjloENv6ho0iLYyVJHM2xqIKPSCQuZNqMsB
-	tkUJBXjc15zjwZ7kLpw9U/ZJWt4TzCWJl1a/Yl3WD7jJCvd2JxbK7KbfRZCliGIiqGzQNzwp8+3
-	znqRKZQmYEacvqyip1tRnrfWRUmUUQoJl7vCPTQ80A==
-X-Received: by 2002:a17:90a:da83:b0:3b4:a63:d581 with SMTP id 98e67ed59e1d1-3b5e054c1d3mr10564285a91.7.1796698268356;
-        Mon, 07 Dec 2026 18:51:08 -0800 (PST)
+        bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
+        b=Et8p/qtRwOpf1zcmKzHItShbjBaj6YYcgSBldnK0qwixNDOS9NekDQDPpbXwAiqhBX
+         7DXa/unodBmPISplgFdlJT4ChEh7ipNlpP5JcZPM2kU86AToW6mhowfY5mldSXL5xV/Z
+         nF/IRxfuaP3l3c0ZwFoQUwoo5StOXqwMwB4SQg28Cv8HSqWHnPMHfrw7TIDhCiNCIonE
+         g6w8G1oIxkrXkwgwLjW9ybqiGThxtcfMoeKhLP9EDR25LE66k8uR2sgyT5GKotTKJVbg
+         FFiD4yHGkXyXOnr3ZLkeKFDzJ5EUiDLFBKKwZEFd7Ay5nEhf8c8SSFUiCB/1dXR+of5V
+         dWqA==
+X-Forwarded-Encrypted: i=1; AL+hErGLLgi2rNQm3ujqU3BGbMIQMI28pdzeg5mwyXzWVA49zdOPyVaHbVTp1eyrYRbeNllcwOguImFXGQ==@kvack.org
+X-Gm-Message-State: AB4q+uGvvTrVwMGK3CxQr+xxN1PXCnD0CDbFK3fuM6rnVabM1IclqRMQ
+	bDqiq+oEec5urQ87ZsieHljGiH4FUgZnYhHxefSHbFCJpx47naaq+Hrt
+X-Gm-Gg: AZFdTZc4nO4j5D2xgN9rHNzHPTLrSUFZrxF3IngUWCh561y7ZBz65MhmnR+T6Z5tKt+
+	ToHrxyViGYyo7X2BhOUg5c7idvLO7LPAgHiDcjMODawqkCGCl1YpTJblTqdYtpfvYCzxHLO91M+
+	QKu7br2+vy2ZJsDbuByOHox/U4q/SBt3g7tMSZ5edqFFmtkunvFOnPRiqEQr1pEbKvo+Bf18nUy
+	whPxy2m+VImaXvSdwFQ2e0/BidOr18sdiJceKAy7wak8Wl6e5cbyn6+KDJ1WoIL2GvCdjb/D+On
+	8LSBlomAt3NjG8S5E4j6mugF7QfWsY+UuupflfSZeTfMaddc6UCVhsWrfmg/h2uPnYimTfhHsfG
+	rERpETpSpKFIc47OvQx4urg2qyc6/YxcSoplZWYVZwkrP8Ulpoor+xbeZOE2R3PUthMzfvgvuc8
+	eRlh5GBy6uJ3T7o1WsGVy8CGuBhzo9fKdWRCqBXNDejxuJtfyQj/gAajAqv2ZJ321VCCpRyqmM9
+	Uvup0+lRT2MW4O+G8Ns5pld49OtQDbt8O1HauS0/qBCMODzZFtXlvnvOj6fLL4J4Q4vID/HMarU
+	MmVg2O/i48ho1/GNo6i/kYo4QTy4NefefO+7+UL3HA==
+X-Received: by 2002:a17:90b:578e:b0:3a0:516d:9f88 with SMTP id 98e67ed59e1d1-3b5e064cb37mr10708366a91.26.1796698280785;
+        Mon, 07 Dec 2026 18:51:20 -0800 (PST)
 Received: from intel.company.local ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.50.55
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.51.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 18:51:07 -0800 (PST)
+        Mon, 07 Dec 2026 18:51:20 -0800 (PST)
 From: Wandun Chen <chenwandun1@gmail.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -124,28 +124,28 @@ Cc: catalin.marinas@arm.com,
 	kexec@lists.infradead.org,
 	linux-mm@kvack.org,
 	iommu@lists.linux.dev
-Subject: [PATCH v11 6/8] of: reserved_mem: add dumpable flag to opt-in vmcore
-Date: Tue,  8 Dec 2026 10:49:30 +0800
-Message-ID: <20261208024932.2843062-7-chenwandun1@gmail.com>
+Subject: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
+Date: Tue,  8 Dec 2026 10:49:31 +0800
+Message-ID: <20261208024932.2843062-8-chenwandun1@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208024932.2843062-1-chenwandun1@gmail.com>
 References: <20261208024932.2843062-1-chenwandun1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ok6mejrisrg3ifg8s5xq89q3rqxkiitj
+X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: E765C40003
+X-Stat-Signature: 7ib3faxt4mb7zywb7gz4g5kg86h9aw4f
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 769AE4000B
-X-HE-Tag: 1796698269-273068
-X-HE-Meta: U2FsdGVkX18RZ24MDYqSw2iDaxHobIuFFFrsqyzNqM1U10uipjYAZ65va9enWnQg2UsJoJ8tr4s9sn/irrju9KDoGuBsEjgcc8GKfzgLNFAR8LVXN1zkDHDm3Hby29Fv9SSJZlnCcbCpJHKZ6zzRIaT/9tqPnP4TGUfDss5YgqT+uvTwhSiTvlTs3EWSyfFQhOTqzF5tj5Q0pezAsUch3B6ScQ1bStL6tR/lTjb/i/v2mTFXk0AAS69I0X2vJvOSIzE9LI0F7aNuMNAgdLz5wRhUHSQIOfBlfeR4Xy5x02wZXdOOfmxYhOwOJJKoJjRNHCOaI9C32/DbIlBcCSOTjQnfAyFPfpwIxj/aWGpV/M0tLW0QDTZ0IWdb3AJoRIhV9nKdfPWU8PviZh+/K1AHrFm0ViHGdC3Fvtk3NzSav3kx5/Q0BlDq8uP7R/uHcNr31yVyANGfO7oJzroDmkosXi23jtl4R0Z8WIJuR2bRe0zDajrQkggJ2q2/JyesVz0L8QhCuxdTHYFZGBY8Yk5eff80Ax1oMJkgEk0vjlgMBUYONU6H2kHtjaomk+cSxyVO564gU4IY+ESTImuLrVVx4NWTT/vqOF83wQahqxgpuzgCURYgz9lyGDjwskjgiT1ehrXi58TTT/i7OIIrZ/Ti5sWDAnGPXNeiW7yng8y+TBpGIctOljQxBShR2M1GXVgIAim0jEDQJaQAfmmOcdsqD4hxADWkGGHfOUEnpL7Gb4Y7wlHLVV5oBmHE+TpRjL5Ef5R9X8y+6pk1EUE7QzioTTYKqLw/nIiVJYHM5uHUVfEvKtnlJzz/WG+27AOpHj4ui6DUpEngWzaqHPXHmWPoO3cyV6blU8DYV0IuGjKKUn9sOneoeKETtiT7CdF6J3Ukak2j4uDRYbI0+pd/doyYiUUzEyXDWLf+EYD+ivsKgVKq+Z/kWwdyl+I3bFOM4ZeadfpiRLpuv5ir55rE5nG
- mH781359
- sIswAUp/q/gT9L7FzRfMUWCv/aucq7dZHfkA1K8qxkcDXqujN6SW0GCupQkA8lYi9uAgjMb8ntTOCB8MwvxJRtc5cHrLoVDto3Yrco62mba01pEjmKjt6R+UfdzqZtVG5H+Cn7AVszoekyEmhpAxFSjYXS8vlx7LTUJ+yic8QV/RWCtSdoiBn8APbVT/DVfpWpsIO2kSBYMEZmFzRfPAFJoR9wxBQlD1djhnCGb1x56O2Fn0kTBExLSPcSnshS03Zr4A+9LsnEux998NOcXScjORawxYomwLYpvIiVJsuMtN857/6TnpADWOwfDO3yTYYM9SS7k1ZlPeSYWMWXbf0y6qOMollWVgmzKcR7oubEsm9c/yMju0+sPjd+CRIXyCMHabyZa+YT6BSF1WYlS2qs+wQA6vO4/SaR7SY1ADxClAlTR1Lk24w2HJADTnoDoD3d0651a6N1KtJk/+kE0pc+xPwd1N+HsvG+HKhyi+U/xGuOOcSkWzN0ESXWeZifroGcm8cr8hOc/iBpg1wp+o+X+0/Zq/NGUa4P56bcctR3i/PNIxzJuCCjqaSjmIFoe+OdKzUGCEHWls9hhgAJGma9nxvS44jFgJ0EazhoTgjQu6c7Msx/iaj/vkCXRWGQQ1MllUahpxgo7dlDN0Zf7CaB9fz+CpmzireyXCzQUPgIjlFghynT9BMTswzNzyTeRBDvD5fn/4B29gztjGw9XLyOXYdcjII3hhfwnyBCFieUk+86gV7YdhwY/TgDzFtpHDyCib7KJjn6R3EIyfEQbCfbhBYTvMhEDWrlRZCDsIhQh6nHNm82Ct4xuaEcKJgnstv2IIScl85mWtGICa2cohtiTBcH0//y9ZDS8fJte7h+QEoB3eMI5sUiaRA0k/s69SyBo/jJKC0lGLMdQ2Fx6pgJ920pGdihooQnLtzl3J72b/4HwQ=
+X-HE-Tag: 1796698281-906727
+X-HE-Meta: U2FsdGVkX1//kCHg7gGJWeHkTx71jtkKo4toJNjD1VSTy0X8w7oVms01K/eGAOiVEDqAiOg4bJeZF/xb8s1RU28PbTC9PraKepKeKt9dUlYWEdwntDw78hbLIbXJrE7OUrJR8/N8b90WeyxfXcJ5Onwn2BFCTy4b9o7g0qDjDeVeeXirNvdFYZqcHe3j9sjdPb66MWVciBtTchgju0znCCQNuoc6EoSG/+bTOR1Swq9O+fz7gWcKY+d/jVWhtxLSjdGdykMj1yg0bivWptbUzjo4tGkmjaPgF3C73e3k4lFr4ipkHr5m6I7q+oKd6/adVAJn42AdwLQDssA6On0IliM1TOy1MmpTwLvkzw5pOcaMcleCPjr5Xcyvxt4FG63gn8DCT3dyBmigTJU3ne1Ty0FUSrsjM0QZKiPkNez5jjYpxGoSssO06jbmZFP7ILEzN53HaawgnIsWTV06SEZBlDSz3acBZ3kUAer3wgxbLa9GaCzKVV5LbQ6GE3sMnCl1SMjznpaGwo4r89T0AUZqHfGsTaVNQg1JIDBZfd6z5H/MNUMzsurBfLvWCV4X4C0XNIOmAjF6nLfEtq2ynRays+kAeoxwLPjAaZ7cg7vYq410YfhVNO5JHcD+2hvpoQAeCyGekyI5u/VmQt1yJfW2e2ixdTPXlRvtxScLThcMIM5WW9OXe/DsuT0FS142+ovy/LPyDuu0tIKlX5hHRlyn6SElerC3wT21LaRlAgxurvcfdhluOMfhTZt9ZTvucGzXerutIXv2WjkVsEZF9BenfGEiy7kjwJtVs+TT4ghva5w9pAf2ermSliKjY03lQutlDBFghnp0RCBOW3pwrWwNtZYVK3tbhQ5uYrpjkfRF2+lQxBzqEprwoJL/1K7Jq4N2xpWFC2GwkUwQCzHkbX0cIrUecUMnt76KVa9CR9rRhhKO+Mg1Ug2HNlXj5ASYZlZGepLhSWDgjWPEHpUAq32
+ XnHkWp47
+ 4m8eSJN1fA6natzswXXK9WSiaxXIG6jdyRrAr+p38aqm5tTGsp/i3aILVLbxNYOpdBjWK6GS+7Ut9SQPotDWWCCtdQBUnsnrZ16jPdI3KQwrKPqCemtH5u+pddoazbiQsop69lIDPw0YS9LR84rfGDPvn6CcFuRv0kx1UHvtHG1JwTFVR4AHXgRon6qga46RYwBZouMqCwZyirXJ3FXOPjbXG4bRh8rsUbpjYjwii6WUCi7CGU2YiIFuMRY+l82qa9ZuIJVtcHhpFlJv+iNvkKgusbk/balmYQfaszQxrHOO20xSqGDszEKrLdJ+nN75AYd8cOs4IBE7r4L0bXSa2REWxqm7EtDnLdZyrD7Jjnh5LUeRPa6sGfDdNbCDb5NkXChwxOXxT470teVsY7vi/jwGnFX+62C3YpmflYjUR4hNCVfaAD+8oAlUz7mUuwQUxUBFLSWFiqIDuEA76Y4T1HL1eR0IuxlMZxAMnVyBkjswxg1AdfRPPm26oT7XleGYprGU+ihn5yM3gIQw2Kr2AU22SycZ3VSJYUlYCZ+gUbj+F6FuUlWIO5nMgmf1cBwqw1M1xupcdAfGdTD3R6iU7u8km1dATke927+Lke4DTtPvLHPYHFADsH0Z+an981IaRiulgjeLlTlnd+nwFRZatGXhC4G2W0Yv1jafJWSwoEQ47i8gAq+WJSe9YAgsFGWBfoAHAO0EaGbRaPMBvCpTGvRguWsMGGJV+J9b4vB1EPOhkWDjJ4sZdI+orpoOZ5PxTENTS2VSRbvxgjV55ygyStjJT8147+1n5NXr5g42oN4LF8w8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -156,51 +156,70 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Wandun Chen <chenwandun@lixiang.com>
 
-Add a 'dumpable' flag to struct reserved_mem to decide whether a
-reserved area should be included in the kdump vmcore. Non-dumpable
-regions are later marked MEMBLOCK_NODUMP; the filtering itself happens
-in memblock, keeping the arch kdump code independent of the DT API.
+Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
+kdump can omit them from the vmcore.
 
-Most reserved regions are owned by devices and do not contain data
-useful for kernel crash analysis, so dumpable default to false.
-Reusable CMA regions are different: their pages are handed back to the
-buddy allocator and may contain key data for crash analysis, so set
-dumpable to true in rmem_cma_setup().
+The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
+or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
+ELF headers do not pay the cost of splitting memblock.memory entries
+at NODUMP boundaries.
 
-Suggested-by: Rob Herring <robh@kernel.org>
+Mark the regions from an early initcall, after iomem resource
+registration, KASAN initialization, and arm64 pKVM setup have
+completed. This addresses the boot-time issues reported in [1].
+
+The main reason to use early_initcall() instead of any other initcalls
+is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
+to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
+which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
+as early as possible in the initcall sequence.
+
+Link: https://sashiko.dev/#/message/sashiko-outbox-238578%40kernel.org [1]
 Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
-Tested-by: Meijing Zhao <zhaomeijing@lixiang.com>
-Acked-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- include/linux/of_reserved_mem.h | 1 +
- kernel/dma/contiguous.c         | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/of/of_reserved_mem.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/include/linux/of_reserved_mem.h b/include/linux/of_reserved_mem.h
-index 7a940d1815b6..caac366bcb66 100644
---- a/include/linux/of_reserved_mem.h
-+++ b/include/linux/of_reserved_mem.h
-@@ -15,6 +15,7 @@ struct reserved_mem {
- 	phys_addr_t			base;
- 	phys_addr_t			size;
- 	void				*priv;
-+	bool				dumpable;
- };
+diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
+index a5cd8c2fffc3..4c1ae270814e 100644
+--- a/drivers/of/of_reserved_mem.c
++++ b/drivers/of/of_reserved_mem.c
+@@ -610,6 +610,35 @@ static void __init fdt_init_reserved_mem_node(unsigned long node, const char *un
+ 	reserved_mem_count++;
+ }
  
- struct reserved_mem_ops {
-diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
-index 865d7cd2f0e1..ff92dfb09649 100644
---- a/kernel/dma/contiguous.c
-+++ b/kernel/dma/contiguous.c
-@@ -555,6 +555,7 @@ static int __init rmem_cma_setup(unsigned long node, struct reserved_mem *rmem)
- 		dma_contiguous_default_area = cma;
- 
- 	rmem->priv = cma;
-+	rmem->dumpable = true;
- 
- 	pr_info("Reserved memory: created CMA memory pool at %pa, size %ld MiB\n",
- 		&rmem->base, (unsigned long)rmem->size / SZ_1M);
++static int __init fdt_mark_reserve_mem_nodump(void)
++{
++	struct reserved_mem *rmem;
++	int i;
++
++	if (!IS_ENABLED(CONFIG_CRASH_DUMP))
++		return 0;
++
++	if (!IS_ENABLED(CONFIG_KEXEC_FILE) && !IS_ENABLED(CONFIG_CRASH_HOTPLUG))
++		return 0;
++
++	if (reserved_mem_reserve_failed)
++		return 0;
++
++	for (i = 0; i < reserved_mem_count; i++) {
++		rmem = &reserved_mem[i];
++		if (!rmem->size || rmem->dumpable)
++			continue;
++
++		if (PFN_UP(rmem->base) >= PFN_DOWN(rmem->base + rmem->size))
++			continue;
++
++		memblock_mark_nodump(rmem->base, rmem->size);
++	}
++
++	return 0;
++}
++early_initcall(fdt_mark_reserve_mem_nodump);
++
+ struct rmem_assigned_device {
+ 	struct device *dev;
+ 	struct reserved_mem *rmem;
 -- 
 2.43.0
 
