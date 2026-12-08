@@ -1,123 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 55F27606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 588A1606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4+IM17J
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=khjKQ0Do
 Received: by kanga.kvack.org (Postfix)
-	id 7633F6B05B2; Tue,  8 Dec 2026 10:39:27 -0500 (EST)
+	id CF8316B05B1; Tue,  8 Dec 2026 10:49:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 73B196B05B4; Tue,  8 Dec 2026 10:39:27 -0500 (EST)
+	id CD04A6B05B2; Tue,  8 Dec 2026 10:49:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 650506B05B5; Tue,  8 Dec 2026 10:39:27 -0500 (EST)
+	id C0D456B05B3; Tue,  8 Dec 2026 10:49:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 436056B05B2
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:39:27 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2D00E120C94
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:39:26 +0000 (UTC)
-X-FDA: 85521225132.19.E3A4FC6
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 236E510001A
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:39:23 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B4+IM17J;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of cel@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=cel@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 8587A6B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:49:55 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id C7B7FA0BEF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:49:54 +0000 (UTC)
+X-FDA: 85521251508.26.6D19A40
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 19C6740005
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:49:52 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=khjKQ0Do;
+	spf=pass (imf27.hostedemail.com: domain of 3HycYawYKCC4UeXSieQYYQVO.MYWVSXeh-WWUfKMU.YbQ@flex--kuniyu.bounces.google.com designates 209.85.216.69 as permitted sender) smtp.mailfrom=3HycYawYKCC4UeXSieQYYQVO.MYWVSXeh-WWUfKMU.YbQ@flex--kuniyu.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796744364;
-	b=BofMuz9TxwK0WqVxw7EfNK8+Ra0UdmbGp37nlLMcNPlrVonhrmGQS5QnF5Oxc1BHKU8Dn9
-	a20gTbJ7EtMcKSbkz9kMWdg25a8pKwAxReWMQaDWdXhznyVll/nyVDGd/U2d81BakEWw3b
-	LtFDnDnOVkWJf/kFuSQrSVhp0t9djn0=
+	t=1796744993;
+	b=HRBQdSM/h2Egtth3hy6YeIGvmw9COogiOlsMWlzCZP9mBA4P0KBsay116yWFnMD6sjTYAR
+	OUZp9r5xUkvaS+R0Gw+x0Skrj4wIgDOHbFAu0mVT/lQDYrgsorXM7k2Vug5M6/UgI0Zncu
+	shApcfC+gnGrIhzxvJpE2fcBuv9c6EM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796744364;
+	s=arc-20220608; t=1796744993;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=p9fDficuZdqCRnRQKYt4SVT5GJ3RSGVHGcFlrC2KwPk=;
-	b=p29LU1jlqAeO+FwheWhVkDKqIaNnUE5hMx+HOELU22VympiXj96iaLEC27RD5zWGjYbVKd
-	44x552NKi3MSxbyvKdY79s7KT3BW5ckGvSOlRy92RunAWuWaxrUOiccBqq/KkbI/IMlrBo
-	Uds7tim0+iQcqAzD3MAw+fnZ3PGSbvM=
+	bh=UsCiwNitViQp3d0vwplxlVvOs29qOwTyvdlLWNOZWZI=;
+	b=ZKIwyv0LGlVulw7fgvTyCjGg/XKWphkIXgnD4/xffFReToB+x6WTaACSPtN+I/D0Sm+Qk5
+	RsA82sZBHDeOyNzmx6Ypjf6JzMfDtszHZIwhYl215pSL8Ba7UupLJh+ARdrDDZtCxUQiLi
+	nB37jKX6qDdxdqZmcha6nGTNQkpnzUY=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B4+IM17J;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of cel@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=cel@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 915246210C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:39:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B17F1F00A04;
-	Tue,  8 Dec 2026 15:39:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744363;
-	bh=p9fDficuZdqCRnRQKYt4SVT5GJ3RSGVHGcFlrC2KwPk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=B4+IM17JLAsaXmqnoXCZPukdBqgOADaQcTb372GPx/m1ZM+n64cHy0qeh/u6p6a+v
-	 RknUZr4Hmx2rVSI6T2+fkD40SjzO8SFQXTkWv/TOKZQkbeqvep8VElspUfD2sG5dO8
-	 T2Yp4Cg+gVLdivkdfjMY8+xWOTJRY3f3aeyrNCuiSAW/8nMYKUp71shxQnYI0Gr7Kl
-	 Xk9RSbqcNEQ2jTyDeCU7YtxLWfYCU6KSZRp9AeEf9U9fNfUJB43OMHRkw43Z+Dkncd
-	 +0i6frSy8pj9MDIR40FpqeHYtpx/jGSMfyucXiq283kWb03XQvmgLdq4C6cDd297H2
-	 bNto3qPiL1vpg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 358C1F40066;
-	Tue,  8 Dec 2026 10:39:22 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Tue, 08 Dec 2026 10:39:22 -0500
-X-ME-Sender: <xms:qiQYaznTwR2Zg2HzMizY_m-3ts-lLz_jDJglvU3F_bgSvbbortyHZg>
-    <xme:qiQYaxr5ZtGiTDpdyH1pKaVGWkqo3xuGoITNSWntSWYh5j7BeLAVsgiNfIT-hodhi
-    OZ-EyP60unROyOoFRtCBMnNz3NfJWAMVCUV67YuErms-fkhBNmsL4HU>
-X-ME-Proxy-Cause: dmFkZTFDcznxYD/kEe2O/omXf9kwnzZTu10B5YTDdNl4yHnNjS4vbVf24y+HgOhLxG+Sz8
-    senBXoxR9KpHeHgi+KdQjQjfdYWofk4BwlS3c28T8s8dyUyX1bbO6DdSmlXOc9PdpdA8zV
-    +uWl4Ft6e4CjpNG6hAFl6Cgv09DPGPu+8jhSmOu5Bh2RQSkpsnP3bTrEhla8YhUIBMlEEe
-    UobK34AWgGdW2GvnwqXS2FruMR7ww9UZqvcBOVbRLtwzTmR3gAVazwJIHl+ncBAjBbP8C3
-    s1Dm7CwYkd48+bs6NXDlmdhjDiXjYKx6w3+hfJwe/MVcNQqWwiKWRV39Hk+0zEhaEWjQjB
-    kpnn3CC0ClWTEWiCFkD0oJnFeIT2rRh1VY0JISsAcN1zZaRkHrbycAa9dmBMlaKzd77ngx
-    SwSsylzhNUgkUFnwB5y/u7hK+YznPy6abX8wnEHbBurrQt3ZFeoLxP1+g/G4bMpGiI6f9d
-    KQ4eTLhng00BwkZ8SJSg9EGDvAPURPGN4E88W9gbnYJUXegphaCfLZGQIFoWXgiBWRgdog
-    K57APkL5pkXxVBwZWEfUVsbaEfkGsuLswSTD7Hpd0UhwcZTHf/q1WivCpWbkpe0/M3g6+D
-    0cOUc6VmZs6SDkw/4ftKksoNJ92uGCenuuqFD6tmmIaK3T6kKGHd4zBFJU5A
-X-ME-Proxy: <xmx:qiQYa725U40dndxSsyuHtC9A3WPMJTVRBqGwLz5Mt-0UXSRnJj10iA>
-    <xmx:qiQYa6iZY5d2WMXRm8nkg1gVUU8S1yWFpJaK5v6BkBdPdVS8Kfv_Wg>
-    <xmx:qiQYa8lYXBG16LH4h1OfRvSoBL1xj-MmwNb2dSCNxe4_iVO_4s2bfg>
-    <xmx:qiQYa4ZKLvt3bMSPzHDhSMqRk0B8WgjH4_FmQuu_MENX-uIGbE97GQ>
-    <xmx:qiQYa_FX2ORQEyEdcaXoVdsPWesfdUjh0KmAeZLufgg-qrmUxG26_D0s>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 18755780070; Tue,  8 Dec 2026 10:39:22 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	imf27.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=khjKQ0Do;
+	spf=pass (imf27.hostedemail.com: domain of 3HycYawYKCC4UeXSieQYYQVO.MYWVSXeh-WWUfKMU.YbQ@flex--kuniyu.bounces.google.com designates 209.85.216.69 as permitted sender) smtp.mailfrom=3HycYawYKCC4UeXSieQYYQVO.MYWVSXeh-WWUfKMU.YbQ@flex--kuniyu.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b60de2726bso5127188a91.3
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 07:49:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796744992; x=1797349792; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UsCiwNitViQp3d0vwplxlVvOs29qOwTyvdlLWNOZWZI=;
+        b=khjKQ0DoFeK3yfKDQs5yR+felVbkko8SfsKgLeOCXTYQuH5eferMcq6RpiFPQpHH5l
+         SRmNo4XwN4szLkFcI5HB7RTFWUb9YvmBRJ9lW5x9ItxGmcfb5fwSfxTXnFY4ijVTXy7W
+         6No5L9/Be/IE+jTFW9OkX6i4mz9G4Y7tQKxAmFYo9c7TUzaUOXvlX4DLvHYcAzpHfvIz
+         QeV9czXiuxj79Jkeons9Os67djPj0BDg7W6qkybes+o4Zb/bBCpy0+oOLn1E/qs/5iLv
+         bBcNAaTLV/MxxXfNuTFvXYzvcJzmq5TAEpDktf0dVP/3Hczq/85tTP6mdnTgNhE578mw
+         p5ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796744992; x=1797349792;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UsCiwNitViQp3d0vwplxlVvOs29qOwTyvdlLWNOZWZI=;
+        b=O8gDzwIi/3YmjwQkF266H/f2EzWbLWIgU6QFyAEwIeM61phqV3DEjTA2KpIOMilZNo
+         d4gpf8VecTC7jNvV8TFqawkS3nFYcwWlcG9tCscdRJBuCer2tNzVSLO+yjjJjUt5U2ad
+         iEUFA6u0QKlH0WaprDp7CSkCTodqsOZjzcKh6T/fbhJarKgSupdO2z1xpWhudWbdUQlV
+         Px9iQms1BzjbhodYXdCvMG01YaAswXqqbMJgPXZTxgQPSd4a3GI4N/9+6WBp1/f0CXuo
+         2q3fOK4mQukfUKXc6oluAxpWajeblsavBsaersUeID6BNckLWAvqV77Wz5R+pp3J/h5O
+         iSeg==
+X-Forwarded-Encrypted: i=1; AL+hErHggy6xA2KAF9Wr8DFT8Wo0vL+JpZ6KKGs62gRMJZKDA3fisBiofnM6F4JxPQ96PjiFxsz3icZX+A==@kvack.org
+X-Gm-Message-State: AB4q+uHFpo/eolXP/vBYaTU3GrR6H99XxIjkWyqhjfUHx5vHM0ZWRmb5
+	cDKMOoIUytoGpQPHHw/KkgANOP8LorL5tw2/ZCuILpPzIz0Y8V63YkK+xdzvlPRdPonk8kp0NqT
+	fQspVZA==
+X-Received: from pjoj16.prod.google.com ([2002:a17:90a:9090:b0:3b3:b733:4d9])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:570c:b0:3ac:ffb8:183b
+ with SMTP id 98e67ed59e1d1-3b5e06a2a1fmr12890070a91.51.1796744991680; Tue, 08
+ Dec 2026 07:49:51 -0800 (PST)
+Date: Wed, 9 Dec 2026 00:49:51 +0900
+In-Reply-To: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-ThreadId: AarnUgkMEl8J
-Date: Tue, 08 Dec 2026 10:39:01 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Mike Snitzer" <snitzer@kernel.org>
-Cc: "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>,
- linux-mm@kvack.org, "Christian Brauner" <brauner@kernel.org>,
- linux-fsdevel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
- "Christoph Hellwig" <hch@lst.de>, linux-nfs@vger.kernel.org
-Message-Id: <4fb19a99-fd82-498b-adf1-233bf4c6462d@slotpi15m67>
-In-Reply-To: <20261208040551.94273-6-snitzer@kernel.org>
-References: <20261208040551.94273-1-snitzer@kernel.org>
- <20261208040551.94273-6-snitzer@kernel.org>
-Subject: Re: [PATCH 5/5] NFSD: do not kick DONTCACHE writeback for a WRITE that NFSD
- syncs
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: fy64ae7d5k5peszdxw13pn6qxwochm1c
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+References: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
+Message-ID: <axgm1QpGXowaqNaY@google.com>
+Subject: Re: [PATCH net v2] tcp: avoid table_perturb overflow on single node hosts
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: me@amir.fyi
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Muchun Song <muchun.song@linux.dev>, Mike Rapoport <rppt@kernel.org>, netdev@vger.kernel.org, 
+	linux-mm@kvack.org
+Content-Type: text/plain; charset="us-ascii"
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 236E510001A
-X-HE-Tag: 1796744363-521417
-X-HE-Meta: U2FsdGVkX19RuundP10RL2JPnrHD437RoaP0nhIAu79F5egMeWd78wqPswoG9GBrnZ8uFrJVvqgPoKVgpCtrM3ZcDFG2XD4gIjJbhE1aa9In+J+NAQop3BYP3D3AC03MNy0M9RVOfxoGEPDb2mZcB1fuXEv/gJkZjOy0eIfUZgDkIT2xWpQKteBCqNGFl/7uRM7gfO/WplUYa3d5ocON30Qob+YiQbNDRjvbxKO9KSNB9CDOK/BqyIVAQaz0U0YSbzUQ9br3gy9YFueScXzigWcaX5HbYMpC5KKKC4mK9/rfFt8j/9YOKLC7LHs2AEC8oL7+FF7+DRSAjKQXUx6dYVc1vs95n+07sWvEVZzWfhWgem3IFmgWMJWANqG5rH/3jCtTnL0oBFlMZQ+MGGK0BM8cLvscpY/eiymtAsJmVqzG0le4QEiCllirOxPzCBbvyJjK9Odjq1FWA7vlPrNop5CeDfuPIh44c/UpF6zzq+s+MiU7El49tNtIK6mYMB6dat1dhDYm5Kdcs8htjSCE/kub7at5PKD0Xd3D4WvKjVbMXZgF0EMkxKXhnHyCbNDr5Yk/ewr5Ub8/7hiAEvGgaFKXpRfXK+FNzynOWXh3Fd5quleROOCjdbRUmX2cu+Af6lxvvJdCAjOL4H7d/gvHhPMLMOEBZnjRp9baL6waTXyd3LCTYVRV8sUD/UVB3KsQem0QiFeVZflnzqe2gxkB7VdCRF80V8EKv1PKU7jcvLcIp9I0vsqbyBSU8R2pS+vLeuSyaXu31CaXohXKG00qakYMaOZJ7oWI/2PKWXl8pwaQvdlBUJE00twVNgkwTKPqiwlXn1YCTBKVOVaMqiKUuLHU+8nVMaDOSJZIT0HfhLcpAPAXbIMehkAAFbZNnl+mVBaEQSEFvfgX59U7W2wxpaDXNfEmMnMwesvDPIyu08c2CGQpsUbrTtyiDekcWFUHf430Eo87/dYES/z8E8g
- Q3nqap9a
- kRnXf3fIJC5LnE7IZq8og63Lpz5d9R11yyn70CyHgCxap0kVWM7KhBFRx8yR9DWG7Xfagq5/BX7N95RhSubwYo2y7NEQ1kzBlH5cVfE99Ac+jrH3L+PkJcJQy/gkb4DPIGGCkNMjLDf8Q6yE9lUuiGvSP2eJPdISnJ/hhELS6yABA721FRCs3YpipdV5l4kiAjtL2k+/tFpBxxkZ6lZ/LQLss+zA1kkkeXnqbM0VOTwZFx4p1b7kGsYSNIkhyBG424qiSipprPM9ieEl0xi+KQSKc6NUQGLJGBvE0pFfYWWulPGE3e5Mj8GmVCwvFnmaxzb8w8Xrzw0M7PTvV6VAB/ldqzx9mIS3gvG2a00Ma3l00o//vPZwDxujrWFYaUvVSTuYp3DSMYb3/+6k9Fc5N879+aZCWN7kL0d3gMFRipO1NP2P3HaTrIUUEHf9SLC9zDgPQmXtHCMA0Oi6dRQh5KAsqrf/NYu0TcbyH62MtRLT72sOmHoyZfc7I+FQwBlif2fCmgKDz8x5b+5jf/anvmYC6ryWNzk+foRqK/6Ns7B5fXzg=
+X-Rspamd-Queue-Id: 19C6740005
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 69rsskt3e7jzertihnmggoa835bbcz1g
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796744992-331292
+X-HE-Meta: U2FsdGVkX19brq/LAKXmXuJoSxIPwqKgrrKME4vrf9TAIsc6PEqTVbwc0mqMqvXypPg1xelZS0RxIxvlNJtcxRoqLtnCjCK/Mb9rk1GwEbLGNYt7VSNV2WD0p41MelPVvB9+ss9FabdfAOAh6eTEcrnqbM2LNN/kSttPDM1hj9kkJWFIUKTQe7EXmDYS1MY5PmXNHEjcMXtysLq/U9cFSY9mOEHxwhY6CJqWC84pIGg2x8vjmK4I13iymy3zALMmG5yHtPq8GQZj2AB890hbiYFEUrz3pqV8D8HWu/6sEu2f6ojV+9mDXAoa/S0zqLe9XpUjYJwNPjpL5wN6YzsTvetuPyW+TN/Q5V4xtmv32TsMyUAqvg2qGJgMJpd1yYwr7VgS9RGSLJdeHltUD2dOPSaIZ9St2Xgsml1brJ+jDt/Ky7VQ6mYfF0tOk5ewWPLa773KWLivbp5U/PC3/KwsC5Llq6nbjezhgW6UsO2/4OkozOBNjanJhp0FW+9ixqvkK5/OIF5BkF9mDZinDSG+VF23dQpYReF3E1xtzGUkmo/9YdP29Oe4htGCgchW14nwxczLjZuPRj7GoftJH65IXVPDsR5sG/7N2iT3BeNRkO6iMyheOA8wpWokRzZ5Cg8PNsKShirWQhOlW4RzxP/lkHdBQ57r00zk7Z4sVUaRcXcuMWO87xR1DfJDWQKZck/5xeTK99tjBRcRO8Gafn/PS+fqOXJg7/yk98FjpQQ2Fniwm1c8O3JjG4ISbYpBgfWMZcDEeACN+X6iZu36xQnkYwDf1VceEogLGnWGH67pSbqHyHAblUGBsjAHTFh7qGr4/5M0B3j90hBgu9GnYF6GC5j5vhdq9nygIid03PeqD0dS3rXmDtgUpCX8kB2hPccmDA4r99WMQjLAVxmFIzO8M9NIhDUD98As8XMyhQ+Q5eEPKPHCHr/e/MjDfwJnWaP3wjG25IfZQWwIi6CRNGi
+ 755OQKd1
+ vTcXSxzBCZr1OKBcVEew2USM/rDWnKXqOt3R9iA/OLuN+HbPw9Q8CKeulp4rF6lsr4xBTobwQZt60R075R4pQQQrMnQxNf7pbuNLiwz0IdsQw6dB/fCUber04IkSlEzC9IK6qFBXYSLaydkXcOVRd7jmMmiOgGWj6uk+a0DiLCYb5yd1N+a4416XMrTrDD4PMEfvRSZLKU+vWjlH/SVFALpTzvgvo49mv8RPBE/jIFiQPOTQk2qnU6mujSwwWo9f/BNWGj/DiZWCEpgBmhptsEHuZezBfgymeFvHVgFfOaLAE2zhSLJ/FamltrdDE5I6SbkczPrIFLuoUBbVoI1tudGWrHOmAqN6pi7pQNgAjMkExE8CNamOm/MQJmiYoZPEJzwJHgOMuIhUitg2oEaBkoH5OnUAx3q7wWKJ04D67YmgmwBRcehcYhytFjkexYaqkbQIsM3Y0mDrE7HbccOtqBPXMmGAeBJTLyqpt7SZf4AUevI1eGDjwYgF6qjN4nSCyA2eW+fLaf6/JSi1pNVgnzDim0GeEDjIjrA0pB2D+NQvz9X3JmzjaI7aGR6SJpa9bvkPGU4KC6MbM8xyN11jTp+dYpxfyXWMwi7LD3wbajLe1+2oKK8/21cGu5nNTIHb9nDoQH7GHvc51tZsofIG/OHEY5KgPXvPPqctFEyoHpHE/lXhYZjkf6f8PwPGqYL4CKJC/Zb667/GYZKhSRSYeIV7zWaivx7Hi2mc74WXTnT9/vrn1avwJxWDVyrPVJjqYEeRblHeMSYSe0dqgLg2yyYm0SvzAC8COz/9bIAZtE1/MVeZWufkc4x6V8TG9BHXthh8CYcYNPH0vaSFHZkwlvfocNNkZ+ylz/8Q7T32TmRtviWLpZyPNJb7+9Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,34 +114,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Mike Snitzer wrote:
-> @@ -1565,6 +1566,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
->  	*cnt = 0;
->  	for (i = 0; i < nsegs; i++) {
->  		kiocb->ki_flags = segments[i].flags & ~sync_flags;
-> +		if (sync_flags && (kiocb->ki_flags & IOCB_DONTCACHE))
-> +			kiocb->ki_flags |= IOCB_DONTCACHE_NOKICK;
+On Wed, 02 Dec 2026 19:35:03 +0000, Amir Hosseini via B4 Relay wrote:
+> From: Amir Hosseini <me@amir.fyi>
+> 
+> Since commit e67b72b90b7e ("tcp: use alloc_large_system_hash() to
+> allocate table_perturb"), table_perturb comes from
+> alloc_large_system_hash(). On 64-bit hosts with more than one node with
+> memory, hashdist is set and the table comes from vmalloc_huge().
+> Everywhere else it needs one contiguous 256KB block.
+> 
+> When that block isn't there, for example after many HugeTLB pages were
+> reserved at boot, alloc_large_system_hash() retries with smaller sizes
+> and ignores low_limit. The caller is never told. __inet_hash_connect()
+> still uses all INET_TABLE_PERTURB_SIZE entries, so the first connect()
+> writes past the end of the table.
+> 
+> I hit this on a single node QEMU guest with KASAN, using fail_page_alloc
+> to fail just this allocation. The table was halved to 32768 entries and
+> the kernel crashed on the first connect().
+> 
+> Switch to kvmalloc_array(). If a contiguous block is free, the table
+> comes from the linear map. If not, kvmalloc_array() falls back to
+> vmalloc(). Either way the table keeps its full size.
+> 
+> kvmalloc_array() was also proposed in 2022, but
+> alloc_large_system_hash() was picked because it spread the table across
+> NUMA nodes. That changed with commit a06157804399 ("mm/vmalloc: request
+> large order pages from buddy allocator"). Now vmalloc() takes the whole
+> table as one block from one node when it can, and only spreads the
+> pages when there is no such block. That is the same case where
+> kvmalloc_array() falls back to vmalloc(), so NUMA hosts lose nothing.
+> 
+> Fixes: e67b72b90b7e ("tcp: use alloc_large_system_hash() to allocate table_perturb")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Mike Rapoport <rppt@kernel.org>
+> Link: https://lore.kernel.org/all/aw7fxwCeHX5jFYW1@kernel.org/
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Amir Hosseini <me@amir.fyi>
 
-NOKICK depends on the vfs_fsync_range() after the loop, but an error
-from a later segment returns before that sync runs:
-
-		host_err = vfs_iocb_iter_write(file, kiocb, &segments[i].iter);
-		if (host_err < 0)
-			return host_err;
-
-Suppose a FILE_SYNC WRITE splits into a buffered prefix, a direct
-middle, and a buffered suffix. The prefix completes with NOKICK set,
-then the direct middle fails with -EIO or -ENOSPC. The prefix folios
-stay dirty and counted in WB_DONTCACHE_DIRTY, and nothing schedules
-their writeback until periodic background writeback finds them.
-Before this patch, generic_write_sync() kicked writeback for that
-prefix.
-
-The client sees the error either way, so data integrity is not at
-stake. But those DONTCACHE folios linger in the page cache. Should
-we care?
-
-
--- 
-Chuck Lever
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
 
