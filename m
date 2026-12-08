@@ -1,102 +1,139 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4132B606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:20:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4F5CF606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:36:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUG5BRd2
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Gt7ppJE8;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/fSmiaIC;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=hlWuXWw+;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DBibBBSY
 Received: by kanga.kvack.org (Postfix)
-	id 9BB2B6B05B2; Tue,  8 Dec 2026 09:20:13 -0500 (EST)
+	id 2B28E6B00EF; Tue,  8 Dec 2026 09:36:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9926E6B05B5; Tue,  8 Dec 2026 09:20:13 -0500 (EST)
+	id 23B886B05B0; Tue,  8 Dec 2026 09:36:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 830BA6B05B2; Tue,  8 Dec 2026 09:20:13 -0500 (EST)
+	id 0DC346B05B1; Tue,  8 Dec 2026 09:36:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1DD406B05B2
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:20:13 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 027591A0AFC
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:20:11 +0000 (UTC)
-X-FDA: 85521025464.29.DC4003B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 4AB714000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:20:10 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cUG5BRd2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id DE6C36B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:36:00 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 75EFFA8B53
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:36:00 +0000 (UTC)
+X-FDA: 85521065280.07.ABD7CF0
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 1DC90A000B
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:35:57 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=Gt7ppJE8;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="/fSmiaIC";
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=hlWuXWw+;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=DBibBBSY;
+	spf=pass (imf25.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796739610;
-	b=5TmIQsp3VwZ4sNJLdhE7AxdoL0Z9jPEI8nFpdVcuav0y9mVWFrVRipM+0adMqz1w3rmXCi
-	Hja4WvTTNyXiKDSNnTQqn+Y37SFLMA7e3XyB7+hOw1rIgoTcER42rlJzV9XsJMeqrwfZSQ
-	aA0lV1vMVQxiIU0SRp6JiPgqCK+7K7M=
+	t=1796740558;
+	b=bXYamRxjq93KaCdD8jwZLDS76MzMDETpDu0hMkF+QeBG/1I1QevPZ+a8IYDX+DVzf37fIL
+	fBPJPZU03vDO8XdLl68J0PLM01ocVay20ObYDcObOjTfDPrD6jgWOYsZ8gyRtjYPI8iCua
+	giMEJckbsVKhEGnlgVUY1rCdhOrLI00=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796739610;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796740558;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZcttawugGEOlHzn9qZnTTK1DGJk1DyuUZYWlrVfDcU0=;
-	b=z/uHAOQKDdXhmY7q4zSwAcWaWqu+nFPvS9Qa9zlUdO5bU3Zcm17CaBRh6i5K8b+ON65DNZ
-	PAzuRfWbqJRGk7BJC1tU5P+tSAQXhAjVm29zl8tfAuBKGcKiV4r2SeOyP9w0RrQYrOfe2l
-	F9TmwJXzATW03WKeetHIHDVLdFhgta8=
+	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
+	b=f5OUZSZdNf1rIy8rSoCbVpy2diorJ0mRUCpISiCCXNT+AfsSLe8sjGVWSt/caUmgcQ4JEP
+	npfjQf0ENjEl0SDGZoQJVjdhIsN4FEZo3clyU5Lhim9/aeOn6fJDVlZsSn/0haKF92yQah
+	Qcl/Owr/+z/OBDaBBAEEeipkkRvFQqA=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cUG5BRd2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 829FB416AC;
-	Tue,  8 Dec 2026 14:20:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 550C61F0092B;
-	Tue,  8 Dec 2026 14:20:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739609;
-	bh=ZcttawugGEOlHzn9qZnTTK1DGJk1DyuUZYWlrVfDcU0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cUG5BRd2OP1G1RBipTWMFh86hfkqgNtb0Tzdwvvk0Paxc/xXtfUD2szIfkprJumRS
-	 2Jk5G+ZYaflXPWd7nO3IvY4Ib4EyTsvR3H9ix07TqBNcGnVIFClKWzig5PldjB2e0P
-	 4y0bydXc+1lD6AC6BaEhFHF3YzEtKYsKAL8RWq8+az4y6ODqeNWbpXQ5+YRh2724Qq
-	 aZBEghQGJ/88quj8oSfq5GZU6RQyCHGd1FkAEo5rSWUGvSlq1giquTavsU/YSKYFDa
-	 TV054L3R5hIgotMDYBG1i2qodQbQaTXA0FwB/r3VHzxTBM5q6xs2IXzjAEF95JDC0N
-	 th5v4ZXgJwxyA==
-Message-ID: <sashiko-outbox-256731@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 RESEND 7/7] mm/memcontrol: restrict memory stock to
- leaf cgroups on v2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Michal Hocko" <mhocko@kernel.org>,
- =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>
-Cc: "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Kuniyuki Iwashima" <kuniyu@google.com>, "Harry
- Yoo" <harry@kernel.org>, "David Hildenbrand" <david@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Maarten Lankhorst" <dev@lankhorst.se>, "Maxime
- Ripard" <mripard@kernel.org>, "Natalie Vock" <nat@pixelcluster.dev>, "Tejun
- Heo" <tj@kernel.org>, "Oscar Salvador" <osalvador@suse.de>, "Balbir Singh" <balbirs@nvidia.com>, linux-mm@kvack.org, kernel-team@meta.com
-In-Reply-To: <20261207141943.3506310-8-joshua.hahnjy@gmail.com>
-References: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
- <20261207141943.3506310-8-joshua.hahnjy@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf25.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=Gt7ppJE8;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="/fSmiaIC";
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=hlWuXWw+;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=DBibBBSY;
+	spf=pass (imf25.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz;
+	dmarc=none
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 139022248E;
+	Tue,  8 Dec 2026 14:35:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796740556; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
+	b=Gt7ppJE8Xw3bgBfY2kjwd/fqX9VorwqZFuVw7a2D5ntHIK9x92kcqGkmn4iutfukbpSvbT
+	tL/BzXgjNsFrJQ3UxnSuekGu4CYv+/4NXvLAW7iDp4GpyJucjz/4oc1n5qkSRug09lA4Kc
+	0M1KpcTM4dJHfOglcOdEFtUWL33/Z9c=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796740556;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
+	b=/fSmiaIClvhTl6np4Z4HHm/CRQ8UwRRmHA2ymhGyguNg4a/Rd0q7R1H8c/naHWLNSp70ct
+	BOFhm6DtxkkQuWBQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796740555; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
+	b=hlWuXWw+Z3X7eRSy0CFrWFheZQPKzaC4Zx2eeJ19Wwn4Mk5x1kpFQaNDjQtvZ4C6waWFrM
+	EedtnpDgwzmwXo/IlBCLuoEJ76oqjxuX0NVj1d55fDX5AcpmHz74VZYC/tWvX19QiHrHEw
+	i5tXH9KEaQ2o1yOpgu1m6+HEUAbcm98=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796740555;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
+	b=DBibBBSY6ZvDCbuSUNfB9Cm6LBanib4IDZnf+tC50lud//fCYGHXIsEard4waovp7mUd+b
+	UbOrsIzOVRCkVGAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DC5C3134C6;
+	Tue,  8 Dec 2026 14:35:54 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id OKueLcoVGGtdKwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 08 Dec 2026 14:35:54 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 6D2E1C9E1E; Tue, 08 Dec 2026 15:35:54 +0100 (CET)
+Date: Tue, 8 Dec 2026 15:35:54 +0100
+From: Jan Kara <jack@suse.cz>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>, 
+	Matthew Wilcox <willy@infradead.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/page-writeback: avoid 32-bit truncation of
+ balanced_dirty_ratelimit
+Message-ID: <tzy6bzuqdqrlfri7zl5lpfw23angd2tdofujkqmma5b4gerpga@5cik7qzwb5rn>
+References: <tencent_8B77365D820A03A16DF87AB48716BB531C07@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:20:07 +0000
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_8B77365D820A03A16DF87AB48716BB531C07@qq.com>
+X-Spam-Level: 
+X-Rspamd-Action: no action
+X-Spam-Score: -13.01
 X-Rspam-User:
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: bikcycsdh8n51ywrjmwu1foxwpfpj3id
-X-Rspamd-Queue-Id: 4AB714000F
-X-HE-Tag: 1796739610-919367
-X-HE-Meta: U2FsdGVkX1/QVwkEp314QGAkserZCW38Ud0nuvzcXe381kqrfapVdFE49TPFk3EgPX5zUdkGVupSOnTWZq4biygHxmEPwfihVXBNSqJ2dAhkE4/6zO3CFnX3OoE7iWUndQjUnqnIwiZDfGZrdGIoo1etue+lsnwq/snYRR8gM/tG54idQd4d3GhGFGpnc/MivI113Uy6nsuuj4YmwgKjhpj+F+plaYVI/4MbFaIlD5EbHkMeHBWG/FNElU6fc2VFZaQEoGRoZuPjW0Lou6/ldAfs2A1t1n/HehOnxtc/sq9EHXuyO/2X8k/DjyqWCweiLIaI1rRep+YerM+Yq4G3tMP/2TOE6KnLkRSnLKqiXEnqDiFk0FsPgmrOWzhSIXjqV94TV7n9pxu8FcGhNg27IunTEfhSfEBgcAxQ7H+LROh0SEIgE73ibUkT7y1VnacRVpVZqI7SnDwkJ8CEY7Vy5HU8BGN8zOpblzjxED4/WZGy97HFdT3T2AsFabyiLoq5pdlaJ0DSo/zfJqF8w8Lgjs5T+4kSzYnbgfIiBTy/61Xayy+yTr6M42fqBIPBAQPY28fP70/6cznfduF3UjgyHWV9X0uij4HMdzyEch47MblIlYEK3hBywO2xTcaqsgJzfYICwz6tiZsAb+4qfZKYkGyV0qSlU5hiBZ7c7OmEAZnwGg0lenW1D/W4HXgRq1SYbvLaC+TGfZr/Iut0x5L4qpsMXcKyXUeTYGVbqzWfEg1lQJmbvZMxP86UXXIRLjy85iE/OpvdDJbeciI9q1hJyg26+9FG4+KMPE+vWN1iLfON1MSBNEV4U5LTon/b4Zzlx5g4rFowyZ55jNyiGIY1Tt4IPoKiL8yeaOmy8VxBPma0+X5sP596pN/OTvqtyG2JYhaQGD5X8dq1KKKDqOHH9ywZ7NQiCyDls3hgSU+2dVIpjvnFj6H33waYxT6QF+CCoP6TecvvZXdmkjBTKZS
- ecz87bTV
- ByMuqV5A/NXb0R/IRxGujasxhtp3QQip7oxkK5QzSxbBMaIlpvZcTQjqFIakX0XPfQ26QE3UEB7kb80/B2+HxiJTTJUCsZBYEyZziXcVOkJhRTtJf3fwBVlBTj5LDppCypyRMjVVjXBCecLZx9iloRMSD6rglpLP7xsor9XAa4s803LqZ0UIH20Vq2AfFTzX3VzEnNiS5hJ0BH3e4e8FwnuZ4rmipQ5LKS/YpUuDGGJ8ISrUvK1KA+MZLkfyAtbpQWoKKwfhZWnmDG2qhcrk2l5fnnqyv0MsJE9uTyb55/acvWcT7HSUhzR/Jhrq9zbZd/vN0uSIrnFm+aPy8pAhmirs4VN1q+xyTL/MCQ5v/UD7MCbSL87+B6oRoSocaVp7KnEo2bVAP+KZOJlLzoctrd1HKP9ymikxhhPDXDB3tjMB1dUvRn4MMamxgvb8E9wR/Z2s6y6qTseHJSZ5fYEEGeo3v2zMT57tgB3921DfmNwlyFmnyR7Qhbr4PP5iKGOAnSxGoPrvni7V1bw1OHJvfUANcJkOK0HC0teQ6DGvnQTcmhzDRLCN2gLQ/JJfg8Gz1KkX8EhYmItVX5dWWfQOVdSz74e4Zc9fIOGJno8QujVHPw4J4u2nbIBtlzloiHAa389i83L3qazSjXAMak69obYXlEuXsc3otJIWOU3XJkHkwY2Nz4Tzf1ZILdfUu5MMwUpA/06YX1CnJqDoj3shaMgcIsOLtInB8uv3e1+cKpn0NeACxeLkKm+zFp/txzNV07udW3xW99mPuT7fM3cJguThUmdFsZN/PiAT17j11VuAINl4279IPk81Se81QtTUsfpJtVuThnm04WiNLPqY4uCLWAxe8vLCywu8B
+X-Rspamd-Queue-Id: 1DC90A000B
+X-Rspamd-Server: rspam03
+X-Stat-Signature: pjwdsrf5ezjeqn71qgkfnyaiym8mx3s8
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796740557-275203
+X-HE-Meta: U2FsdGVkX1/zmBBzBoPwYmFp1TYlmSdigwp16SoEQsTU8eTQALxhxro2yUthv9hkDXOphup9/M+a11bVtRVRYiXYtCwi4X2oWphcMHMTGG1SxU7a/0l27tBXUyXdB/n3x6Ie3JuhkumQHH0beHWm5RzQmqalaOAMxuGV1ARgf0ks9Gzz1B8iT5Q72bXGZ9pSFwiJ7JFm1l4Gro4rk92QkM2ULQ3PrwHfjbH+2rrTmkqKmGG7msh/WpzCDxhxaupvCbL+oF96yca53Wr0Ohgpv67zFVoYZyswRvUz1t5lzB90WQF00fxRaU2kMKtZxHlj/PP2emsdBUYXJnVdMSyUD/XySpOt9M6cSzy1aGE7WrN+wjYCQE2o/goEH9y+/fj75eg6704erjqYa6KTgOFnI39ftfN8/EaT5dDS4R1RcoCuREeZnsFF7wVXRnQk6PwiwMYlvWl4Gg+i1xoLpLFiZ34Kf1s1RfshaxLtCz10BcbdIdcXMTI0QwjbNbEaHioX+rKN6oQrE6oAurdXww8rES6RHLFD8lTluo4OA/VgfC/n3VN2zv7H/SZwR1/otSeboGBGDMqDYcQsXV2i17GPmVSr0zDsQ5kKdwLLwfkn1J3NZnbpyO63ylDIvCiFF7cKa4tqb22hLZNgn2XQG1ejFLRzdobw4crTkLq9pssR/8A8OHNfRuR/1ica2Af33SvaAh8xoQ7k95YF6J68qOweKUxO+brq0oVb2fMOW2H9jIGbwNFcd6TJ4rYbSbJSKBl1OPKzaR1NgE232Jw1ncOdSfe1GAcdc60tKXWGOuIKszdclV/Tep/N2QdMzB464p7DfRF2uqamWQVWCcLk0u+iTieKH2ZEO3P3J+jqBjzM22NI0zTaYd/EVgXhGUPeTUSloOTjF6IU0qlCg+2UijrZle23EDvWx4iIu9xKXFLYjSu0HT1NJkTfOEf9p/Q9KpGGeq2dwqi2gNS4kkSOusc
+ aeu/2TLa
+ 6McYzeI8dxU1Lwb8xtQ7ZpyfmfY7veS9Yrxg8SF4AXM9RQPNpKze+srR0eT2ybxKwihRntltN69kYPuzGOd4LzdICd6YeHxZeCAsDyKnJbT2f9H+9S6RF9BFi6aN/156Ms46gVWjhWPyzsSyKDACVEFhjo35XOxao0Q03xV6sZLVn+5JWOmOdhwKnI4rRuLe8Qfn8uq/YbV3Wi46bBTQFaqQQCOwGrZS6+GGZA8E88wQtWc52vOOm0YvV0CJ4pgheYdzh7pR7QK0QJZmow8n1PdfHSOyZ8sJFNPema4Fjbt/T+APEd1a7WxJl1UeCXSLYWA/fGTX/RqvykoMRubu5tiT8DFkaR8NNa1VubhqfMxyqzY8bRjnXLFrkQiOojE1IhLfmssR2tXfxNthFyEXU/nF8ih1PZltwzeIfgOYMM3us5lmx6IyCi13HU1gsVdmpFQxW8Z4xXdrnzEdkmV1X8ViNzp3F9SoFi4V37xCFkQkSzh53zJmt2O09vXJX7icHlUKHqiLKWz15k0zB/g3TIp8iQYdKAQF/FAkR
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,133 +142,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm/memcontrol: unconditional xchg() dirties read-mostly
-  page_counter line
-- [Medium] mm: mem_cgroup_disable_stock() scans CPUs and drains stock
-  filled in alloc
-- [Low] mm/memcontrol: mem_cgroup_css_offline() inspects internal
-  css.online_cnt
---
+On Sun 06-12-26 19:38:00, Jingyi Sun wrote:
+> In wb_update_dirty_ratelimit(), balanced_dirty_ratelimit is computed with
+> div_u64() and then clamped to write_bw:
+> 
+> 	balanced_dirty_ratelimit = div_u64((u64)task_ratelimit * write_bw,
+> 					   dirty_rate | 1);
+> 	if (unlikely(balanced_dirty_ratelimit > write_bw))
+> 		balanced_dirty_ratelimit = write_bw;
+> 
+> Because balanced_dirty_ratelimit is unsigned long, on 32-bit architectures
+> the 64-bit quotient is silently truncated to 32 bits before the comparison
+> against write_bw.
+> 
+> When write bandwidth is moderately high and dirty_rate is small during an
+> estimation interval (e.g. dirty_rate == 0, making the divisor 1),
+> (u64)task_ratelimit * write_bw can exceed 2^32 (starting around 181 MiB/s
+> with pos_ratio == 2.0 or 256 MiB/s with pos_ratio == 1.0 on 4 KiB pages).
+> If the truncated 32-bit result wraps below write_bw, it bypasses the clamp
+> and stores an erroneously small value (or zero) in
+> wb->balanced_dirty_ratelimit, distorting wb->dirty_ratelimit updates.
+> 
+> This was verified on QEMU ARM32 (virt, cortex-a15): with
+> write_bw = 131072 pages/s (512 MiB/s), task_ratelimit = 131072, and
+> dirty_rate = 0, balanced_dirty_ratelimit wrapped to 0 instead of being
+> clamped to 131072; with write_bw = 200000 and task_ratelimit = 21475, it
+> wrapped to 32704 instead of 200000.
+> 
+> Clamp the u64 quotient against write_bw with min_t(u64, ...) before
+> assigning it to balanced_dirty_ratelimit.
+> 
+> Fixes: bdaac4902a82 ("writeback: balanced_rate cannot exceed write bandwidth")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
 
-commit 863fa94553f6ebebea9015c313b75c575fb4770e
-Author: Joshua Hahn <joshua.hahnjy@gmail.com>
+The patch looks good and thanks Andrew for the improvements! Feel free to
+add:
 
-mm/memcontrol: restrict memory stock to leaf cgroups on v2
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-This commit disables memory page_counter stock on cgroup v2 parents when
-a child cgroup is onlined, scheduling per-CPU stock drains for the parent,
-and re-enables stock when the parent's last child is offlined.
+								Honza
 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index a9f32e31369d5..ac7f67b535446 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -2229,6 +2229,22 @@ static void schedule_stock_drain(struct page_count=
-er_stock_pcp __percpu *stock,
->  		clear_bit(FLUSHING_CACHED_CHARGE, &pcp_stock->flags);
->  }
-> =20
-> +static void mem_cgroup_disable_stock(struct mem_cgroup *memcg)
-> +{
-> +	struct page_counter_stock_pcp __percpu *stock;
-> +	int cpu, curcpu;
-> +
-> +	stock =3D xchg(&memcg->memory.stock, NULL);
-> +	if (!stock)
-> +		return;
-
-[Severity: Medium]
-Does this unconditional xchg() dirty the read-mostly cacheline of
-struct page_counter even when stock is already NULL?
-
-In struct page_counter, stock shares the read-mostly cacheline with max,
-parent, min, low, and high.  mem_cgroup_css_online() calls this on
-root_mem_cgroup and already-disabled parents, causing cross-CPU cacheline
-invalidations on hot page_counter_try_charge() hierarchy walks.
-
-Since mem_cgroup_css_online() and mem_cgroup_css_offline() are serialized
-by cgroup_mutex, checking READ_ONCE(memcg->memory.stock) before clearing
-it (and skipping root_mem_cgroup in mem_cgroup_css_online()) would avoid
-dirtying that cacheline.
-
-> +
-> +	migrate_disable();
-> +	curcpu =3D smp_processor_id();
-> +	for_each_online_cpu(cpu)
-> +		schedule_stock_drain(stock, &memcg->css, cpu, curcpu);
-> +	migrate_enable();
-> +}
-
-[ ... ]
-
-> @@ -4341,6 +4357,9 @@ static int mem_cgroup_css_online(struct cgroup_subs=
-ys_state *css)
+> ---
+>  mm/page-writeback.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/mm/page-writeback.c b/mm/page-writeback.c
+> index 0694ec4098f6..e43418af3c49 100644
+> --- a/mm/page-writeback.c
+> +++ b/mm/page-writeback.c
+> @@ -1379,13 +1379,13 @@ static void wb_update_dirty_ratelimit(struct dirty_throttle_control *dtc,
+>  	 * the dirty count meet the setpoint, but also where the slope of
+>  	 * pos_ratio is most flat and hence task_ratelimit is least fluctuated.
 >  	 */
->  	xa_store(&mem_cgroup_private_ids, memcg->private_id, memcg->private_id_=
-objcg, GFP_KERNEL);
-> =20
-> +	if (cgroup_subsys_on_dfl(memory_cgrp_subsys) && css->parent)
-> +		mem_cgroup_disable_stock(parent_mem_cgroup(memcg));
-
-[Severity: Medium]
-Is disabling parent's stock here in mem_cgroup_css_online() too late,
-causing a self-inflicted local drain and an all-CPU scan under
-cgroup_mutex?
-
-Earlier in css_create(), mem_cgroup_css_alloc() sets active_memcg to
-parent and allocates the child's GFP_KERNEL_ACCOUNT metadata while
-parent->memory.stock is still enabled, batch-charging 64 pages and
-inserting parent->memory into this CPU's memory_stock.
-
-mem_cgroup_disable_stock() then scans every online CPU's memory_stock
-cacheline under cgroup_mutex via page_counter_stock_flush_required() and
-hits the slot just populated in alloc, invoking drain_local_stock() to
-flush all 7 local slots including unrelated active workloads.
-
-Because mem_cgroup_css_offline() re-enables stock when a parent drops
-back to zero children, this repeats on every single-child restart cycle.
-Disabling stock before mem_cgroup_alloc() and skipping the cross-CPU scan
-when parent->memory usage is zero would avoid both.
-
-[ ... ]
-
-> @@ -4393,6 +4412,20 @@ static void mem_cgroup_css_offline(struct cgroup_s=
-ubsys_state *css)
->  	drain_all_stock(memcg);
-> =20
->  	mem_cgroup_private_id_kill(memcg);
-> +
-> +	if (cgroup_subsys_on_dfl(memory_cgrp_subsys)) {
-> +		struct mem_cgroup *parent =3D parent_mem_cgroup(memcg);
-> +
-> +		/*
-> +		 * The parent's online_cnt counts itself and its children.
-> +		 * Once the current css is offlined, a parent with an online_cnt
-> +		 * of 2 will become a leaf again.
-> +		 */
-> +		if (parent && !css_is_dying(&parent->css) &&
-> +		    atomic_read(&parent->css.online_cnt) =3D=3D 2 &&
-> +		    !mem_cgroup_is_root(parent))
-> +			WRITE_ONCE(parent->memory.stock, &memory_stock);
-> +	}
->  }
-
-[Severity: Low]
-Should mem_cgroup_css_offline() reach into cgroup core's private
-parent->css.online_cnt field and compare against the magic constant 2?
-
-online_cnt is an internal cgroup-core counter not read by any other
-controller.  Hardcoding =3D=3D 2 couples memcg to css_killed_work_fn()
-running offline_css() before decrementing parent->online_cnt; if that
-changes, leaf stock re-enabling will silently break.
-
-Since mem_cgroup_css_online() and mem_cgroup_css_offline() are serialized
-by cgroup_mutex, a cgroup-core helper or an online child counter in
-struct mem_cgroup would avoid this coupling.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207141943.3506=
-310-1-joshua.hahnjy@gmail.com?part=3D7
+> -	balanced_dirty_ratelimit = div_u64((u64)task_ratelimit * write_bw,
+> -					   dirty_rate | 1);
+>  	/*
+>  	 * balanced_dirty_ratelimit ~= (write_bw / N) <= write_bw
+>  	 */
+> -	if (unlikely(balanced_dirty_ratelimit > write_bw))
+> -		balanced_dirty_ratelimit = write_bw;
+> +	balanced_dirty_ratelimit = min_t(u64,
+> +					 div_u64((u64)task_ratelimit * write_bw,
+> +						 dirty_rate | 1),
+> +					 write_bw);
+>  
+>  	/*
+>  	 * We could safely do this and return immediately:
+> 
+> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+> -- 
+> 2.43.0
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
 
