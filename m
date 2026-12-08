@@ -1,36 +1,36 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 116AE606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:26:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1CF32606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4QVqX1d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nfl1uYfq
 Received: by kanga.kvack.org (Postfix)
-	id 1500F6B05B9; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
+	id 484356B05B8; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1011C6B05BA; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
+	id 434BC6B05BA; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F30F56B05BB; Tue,  8 Dec 2026 14:25:44 -0500 (EST)
+	id 2D5876B05BB; Tue,  8 Dec 2026 14:25:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 76F3F6B05B9
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E1D396B05B8
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:25:44 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0DF89A761A
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 740E61C2496
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:44 +0000 (UTC)
-X-FDA: 85521795408.30.1BBBDEB
+X-FDA: 85521795408.14.0ECDFBD
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id E2ACD14000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:41 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S4QVqX1d;
+	by imf08.hostedemail.com (Postfix) with ESMTP id 4C524160016
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:25:42 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Nfl1uYfq;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf26.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
 	t=1796757942;
-	b=R8WbtP9Q96N4/TijIDjcCPhgFYuHHoRjyqi+tVPE+7/oFPEQAFIBqXNXAgES5AAmbKlm+O
-	qIPztex7liizcfA23tTvo/BZuLvaDSnjbpXukIqWEP/TqGdObz66Lr1JpxqgTf9aOTJ/PO
-	7drXMnLYroQFtKgLT0qVRqr1GR26VwM=
+	b=sS4DU/qAio7K7WzdEfRNUhdJIPa8Y4ilfRu13Lqw3nbthsg7qWAPsbhsVx0TJ2CqR7Sagf
+	IJLkr2llKiwnSJU5YbVMUHlojqmI7ofK4C++xtlbLrIne2EnNqDrT211TSq7eayEVzQEPP
+	fe025PuBkvioLJjfaawRx808cJ/ZVdE=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796757942;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
@@ -38,67 +38,66 @@ ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=U9M5L+TYOH3dOOGqonHtsRU7D1vL3MOQDpW81332IOY=;
-	b=RysuGXxNcjvmRG2mIoxFfoHAvO5iUM0pnzCjfJ08RNmwHgFvKMNl6hMy+8DKbhg3VywHHY
-	TufAS0C8LGQgVHrw3dRlKsZiHxE2On+F1s5qZIouc9lR2LO5g6piuPk/NMqfUtWVqnEwxk
-	QMUCQymCuSvNBFERgMHygq5Ifq33YGQ=
+	bh=ITElnhvWwx+NaoM7mOUIvgn8fSNX7WVPoFkPnzbRyys=;
+	b=5yTI2UHAuYJSCp5s5wc1xpKde87hZE30IPQeHTQEDxnaBwiFhUlCj52aUaMHrIEqxGdPdp
+	Fe+utiZKKSB4jeYSTUaZR5I5eTdiy02Y/UqgcUFLomcPXrSg+Y+KoKJphU92Jt8g9l+Ff6
+	H84YBg2fjWAXRD1MgC5FCI2coYS7MjU=
 ARC-Authentication-Results: i=2;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S4QVqX1d;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Nfl1uYfq;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf26.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 08C3242E09;
+	by sea.source.kernel.org (Postfix) with ESMTP id 21B37458C1;
 	Tue,  8 Dec 2026 19:25:41 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796757940;
-	b=g7rnIPJzDVD+LXPpUQCznpBw89ziwxa/rz/SrQTzy+azm2hPTdWFq5GrZ+c9UR6REJQ6
-	 7K1E1Ev29yWSQ+1Ert0lN6de+IjeEbbHuRrWivCM0cunz7m3dYFgqTi+6x5l2On3kv8u3
-	 Fi0RPiKK1+ZU8FSI35U/5Pb/KCgSQhHTWQ6sH84mW0c84bQvb61sftd2VLmrUP357BO4o
-	 +JNU/FKi3Ckb1VhZ8awmPR1IUxEatymI4XV4q5GsQSrhJ04iVnZtillqkx2TQOKdDBUYD
-	 u4HpFVZME3dGFqeANwg1HCKx+09XyFvyQJBD/MjeZu3lcRzMgI5JcfH0oFOAAIlYEWw==
+	t=1796757941;
+	b=1EsU+AwfdkD3spwy/NDWQjj4ly7S5MmDY9E7OCNfISaYgq6ArUCrgKMiipnzrDNUr/xI
+	 vdmdPpIS4xq/Y8kRZXkBRp2fxBfBiTh6+rodt7Qtr3ErwFstMs6gr5dwWVc6S9f9FitNs
+	 rZAAUVsID9Xbi854Yimdyxd0dlttp2furIciRA/u8UIDIfM2H24sWIjCXN2u0y+r5vTav
+	 fbIfSIAl9KfOgtBwQyhOHdTz0i36mr9jk4Ky1WBVNs7Zhhn96guS9PFQQHwjtoA/PduCe
+	 xtOvKNaJLx5hds/Tmd+BGal2iVnU9nph245cGVOPhSI6b7bde7npvThoSqSjlICCZMw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796757940;
+	c=relaxed/relaxed; t=1796757941;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=U9M5L+TYOH3dOOGqonHtsRU7D1vL3MOQDpW81332IOY=;
-	b=HzaM1R+sEQyq1KA46UNY81TVaQ7aZ9zrQGpcW3MjRenfNKAHSAEEqIB9REXv1v3O8y3B
-	 OXTH+XG/cC5oMdRgaBF8zTBVFuA33GIlaPnqM+35+nreLaULwU8moU6oJFUvz0WgBQA3E
-	 xLKgF8COT+Utp3UJIsD0FZqkEQXIeVk+sE8PRykSiooG5//PGmDzuCftPXS91jcv/6Ogr
-	 Vlqt0Agdi4WhZqz3cSiEFLz1tU5gGRuJvd5OPSxjbfQ3K/CkOUiJq68ROF5X8cZOrWXLK
-	 UJQbcYfs/rbNHtdW+0mDNO5Lq4SxZLgCls3k0H3/fno+84jkdXgYqXQNDbFEyJXiFUQ==
+	bh=ITElnhvWwx+NaoM7mOUIvgn8fSNX7WVPoFkPnzbRyys=;
+	b=0P0KNpU1yeuOLxcq7vxRYFRQOiTHyf410gnSDU39CTsFSkscYoFwRwcq/J0zJXJTRtlG
+	 iYTIEivkQJUGOVj4klVcsC3cV4mYu1S+7ZEkSpYNhNbeTEz/Ois55kdy1bZTgR3B+WkpN
+	 Cfpg1xs9m7TSRXZhhR4VemSyXefluZBFqSQN2N4jIvq916DMnHQkaEYS4NtMxm2zO5Wly
+	 0UJobX+KZz0FFMU8vAvVCnzjcZ5Rwz/I8855SQY3OIqNWUBD45emLeGcbldDs+yRY3BVD
+	 jvLbEQL8cTtk17Zl24uYppkebrsT7Lmvg/XtdF2Zipz4kWUGQ/lBezUMbIYpDyZpWTg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AD2931F00A07;
-	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E722A1F00A06;
+	Tue,  8 Dec 2026 19:25:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757940;
-	bh=U9M5L+TYOH3dOOGqonHtsRU7D1vL3MOQDpW81332IOY=;
+	s=k20260515; t=1796757941;
+	bh=ITElnhvWwx+NaoM7mOUIvgn8fSNX7WVPoFkPnzbRyys=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=S4QVqX1dinTuKrEsJUqLpgeZSKb9nAeRxKpensmnsFmFrcPVcOaL7W79z/GSYR2lG
-	 XolIwqjzy/Hlw9xi27s3Zn8/cQ8dDI8WeocFk1+6gqpdCLB6xHYXs0aC3qqwUfn3Hq
-	 63+Nwj4z27bxdhodpMB1+kkcyS+/hyhAiTfv/X7zlj7b8gAWSMwYXAsvkf0if04dlU
-	 L90PyyFqK4r5DRm5imj1Vr7ozg5MOj7MPlq1eIGaT62Y3BcvjLQ1q7gPCPYGaNedEC
-	 JTHeKpfc+iiBLobHVohTpNkJP+kWcKojN4qP0uNlp9Ric4S7rpqQ4LI1lbNenVw+nn
-	 e7D50uty6Odog==
+	b=Nfl1uYfqx3gU8SDIiwJ/Vq5NGLpY7f7J0sgjuXaFLSTO6w/RrCBsBinzDemIHkDSw
+	 BKbZJWgDjuxGh5Y9s51yT2RM7RLGIxgIUre3npJJGh0KBfqu3YmZBVlMHm+xzZVu+J
+	 XknXyeasxTu2IsX0JahS6oCKz0+DnDfwGaq9Ni10uDROb2O0qZrxM7UF/y8GIvhKLU
+	 7MrChR3i87jN2AJKGI/53neUXvB+37pVu3LLzSaFrUGY4osUzxc6DZnOS0uMa+2Bki
+	 RkFgjUpHzdiyGp/7dhsGnGkt0gS1R4y863Aj7qkifOYNokXcApATnvLD8ibwcWV9vM
+	 2sMo4hPDY3hwA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3895251505;
-	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2B7BD51518;
+	Tue,  8 Dec 2026 19:25:37 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 03:25:21 +0800
-Subject: [PATCH RFC 4/9] mm/swap: replace the per-cluster memcg id table
- with objcg_map
+Date: Wed, 09 Dec 2026 03:25:26 +0800
+Subject: [PATCH RFC 9/9] mm/memcontrol: remove the private memcg ID space
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-objcg-map-v1-4-a896dc7ca970@tencent.com>
+Message-Id: <20261209-b4-objcg-map-v1-9-a896dc7ca970@tencent.com>
 References: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 In-Reply-To: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
@@ -118,11 +117,11 @@ Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
  linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
  Michal Hocko <mhocko@suse.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=21356;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=10831;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=fRdp8vbOpZnvv23fvS2qPSu9K2gHdebX7qgwa2MhpUo=;
- b=ZhPfN8qociaqrgD79Dwd9aAUwze8NqtZ+gLqSJ7mCP/04FbFBpBpW3dP59EEpPzTB65eTWu3n
- a9N82ewCB+BC6y3wU6HZnUjmSqo5AssinZUO+Xf0W7/1WxsZLKCHyXf
+ bh=yTIn5OeYxbXFhjyogddDecvGQ5cKgXu7zd004Ouw1LY=;
+ b=xsH73eWG9qd8iws7XdwWeeLW1/EKvV11kIiUGiXmMFgGBvRkD4+SYepx5YY/pNvxczGOvQ9nz
+ kDKs487Am57DqsatTotsLqxHYCV1b/19dsQbdHdyUai9kt+dw9wOLxS
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -130,18 +129,18 @@ X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
 X-Original-From: Kairui Song <kasong@tencent.com>
 Reply-To: kasong@tencent.com
 Content-Transfer-Encoding: 7bit
-X-Rspam-User:
-X-Rspamd-Queue-Id: E2ACD14000F
-X-Rspamd-Server: rspam03
-X-Stat-Signature: oyo54g1grajjwoi7yj9fk1k8p16nhtwz
+X-Stat-Signature: jk13giqcwnya5n8o6gsyzgqzbx5ojsem
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796757941-293924
-X-HE-Meta: U2FsdGVkX1/jy8X8VvwEjiASnxjttUuL87NDZ8HfvXfeFaXGYVzd8BcPAjGilH6FGvZiZ47PhLFkNZi4yCoZtfVL2BzhhzhlWTeFt+RaDmbuwM2NW8Ac8kk1Xgf9xfqBR7ZedE4dSa8VML/+oyyG+bABgP9Jv7U7KtAzbheWToWHtpP3l2X7SxnxGCvGtWNmNedCj7QqBGO/xzZ1kQxQ4RUJmo/Uk8H5aQjVLpsMSS8iH41j1Aftj4gsTQhFAPyqZPQEZjwTG2ZCJT9AGi+fFFBpe7ASjwtvqpRgXCtEVqw9eOafTg6tsc0r5IPUrCc/vL1dZxWGqglko3LqJ+1zn11044wQe6Tm46lJ7O4oEDUWNbYqtWyh1tQSUovP19vy/ANycmL5GUN24C2uS81oL41NlcCTACjgkyv8St84LoUkocbkS5oihO8dqxX2O96Gj+K+qeFc4Z2PMaEUm02NOQOXp2w2KBWDpROEWVJ1U7WRZJFHrWT+qUzZmWdAB1yRsGUlFDfthnXbG1CXqDXBfpH1KTqsLFtoy/EdXJWilBvkRYo5UJpn+zHL65T6zbGwAT/J2twfi6Yh7pMED493G9LNXJnbyD4ZzEuUSXiiS17DJZylpC4W9pARfRk9pNfbBTII9uv9pEs0rJZrj8vsw10Y/WsBYbqkkTaHcVwWCp400gmFm6cXYTAAWjGJwIYnxqGBxDiRYV/eeGDvRr1lpvBWXYvZX3oha9WLbkOraa/RjwR9YdlghYNaNmX8JXi1vtHOQeDMThcA4iTLC+ALVgdwPxAwhpJt3NUGw4PMns+7XVGh1tIA6gpf/bjf86LQyUj3Q5LI1sTjyc05sILduw53qShO2L/oIGBRYiF6vnrdQ1H1HHkiGu60U6PHmVMNyW0KhOFgsc5Mvy+dDeVY4jvbtMMN6VIv8Vw3+R2uOAJZCfJMsPgjv++gCDPNIqO72RTr1hgqeYghu+XRJqY
- k1I9+T0J
- UuKiG6t7j2C94b9lbm9cgtpKf1yRLVrLtg/UcxsgZt2mPWfYtaIVFoVmns9REhxKKiqn7VWEt2vqAHt9h0r+3BSqn8dpZOofr5TFgY5xRuvTrLUKvNjI4Guhi9p0wRSwffS+Pxq7osgZ6ON1T0ildCLCPfoN1goBgoDzZ8U8wNtSdrDDCMWu2PCpBji2g7YDZeVYTrcp/UQMqZfC1RWrucAbQIsJX3R8648rmqm9WS//IBZ5YVjD/X0ssk/O3ehVce4wQBNVqy5bimFkE3GLAq8zTGk55WxZO+gXAuG3xo1s8MljzOWJ7sHKWs8Le+RGkPYkWVBxoYtX/wVSVn3egsrOrxdpNN7VsDgcmYaVTGae4V/50ZmiUEgaM3tqdgaPt8bS2gjKnI6AVgCuiDnnVMHPj9MbRdRThuaw83ncB1oGP1RFkLpZSQ+K1ei8wO6GesnwXJVu47kJjdyh3C08EXX2tcAZNVMQNHvD2JAqpXpKe++Yb1gDPciYY6wDsk4oiHaMOaNmyDTyfG1/xr9BN82slL74c3r+Vkni51fvFUmVvMJrseMAY+TqWVqRc4s9Lhh4KJoSILgg7S+2nTJpt053iTpbehPOGf9H5JGoQl0TB/61t48O6TIjbI7nXW9HurWcJOr7NuhqBWuZztE1Ti/uXSxvR0nY5PWTW6a27d4IVgKNWSHJ/E2aw0IYdwtndsfM60pfVa4waRn+m8jhFI4M/CuO3mzG79SYLkda50+/lS9pj7B4pzdpg7KDi5G0dqJnv99eZ9KvOCuvMO5ezN/kYO4CHXHDgleLXuTHrI3dDfKE=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 4C524160016
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796757942-102611
+X-HE-Meta: U2FsdGVkX19NcHwgBwHt54KOi3KxtLqXs5zXob+6lUKwYutXJFXdpBr+W0KSoSjtQ0144Z1HWSW7BppHgR+TsIc8FTeV782x8YgVCn2Yztts0a6ymwrVQp5ifPr/zek5+gSYn0nyL/Og7sHFTRxIvzzIx5PD9+DKII7EAv7/6PxPNBFO5iw8nc/UEKU0msEyEtoXvpM/GCZrx/Bi95ujOEgKdjUEUGZc+Xdr6nGGG8R1FB5kdRKWOzJFLMJGkGx3U4AR0Y1A9pZTMSqWGH8x8yN/aDIs8glFAECdDNbgrTdu1OsJBWHF5gYXQMKILgCU/7dy0gOqOilUIyGb90gcuPP6Kptr6/nQ0ptqZgrOd3JCjT2QaO6QtAYU0PkHnXPMgy43Gx0XUTPEvtxDwVWaPRhsrC8q5WOIG+lT13FGe7YL5Jfl3Nc1ew2IdGYXndINzpLqawZHD0j1BTrC9aSBRSD95IpAIPZQKtaPdziDLLmvSvDtbTVV+89X4bw1b6OoprUZRmPpxvkllZWm/ZCJutZewRaCnurwwNilKAkCvHVwkr1rxmzAEFculce94XtQ7XSyNk5PPX+nUYWS5OHaY4CD3SAEa7tQXEX8rseBWcuL/gsr84pmTaMvt1wloQTSH4ei8AbrMI/wwk8kfB+FJM77dcLG8olL3TflZuUdPszdd/greypESmxuuswEQPFEjAvVMTLgW7ucITdzCGSyv0rlqCJG+UWjB6uEH9yr+p3VdLuKKLkExEYrDvFzTe+9bgZseg9hYIpyLfD26XbqHdtmDM2pOwu92Wz9xenzaJ9ubfJeLe/CXq33yLVteI09eORR3qkxR7nrXoV+DORrgeFfrnAlWDHB0vyRTTuX+aGnafA/jTeeyj6dcuA8m1Jlh3K2pbWXoNPxfx+i1Q0guKbnyVYhNDvzDG3JgPzLx1rtOnKlFkfAso2106rgkLvsuY/0JLj5NXLR9ancxRK
+ oT8oiZ6v
+ KdBKsMlaB81vQv1/PQmRxV6uqiVW/VZD0G4uOo0d2J9dLR9Y6+lB49CutTP/liBrySrZB+/yRbfS7xUw8PoFuDTht96k+FKhfSljFPC4MH+JG08tyQ3EvK4p/VZqNa63eBDabBSmWcevk0hBfbdKxHon5Lntg16uFPDC76tNeCQkOD7yRZNuAfNN0eXBzWAzd261c1vNaG1TBAg05z4/yseI+XAFRcR2S6Ixr5RjjVRqc8dnidsaVQLIM56LhPybhyafa3UwHY2ZpQHB7/RJ/a2EASUuc/XHGYQrtBMwr6Vz1HcS+NHGWBOMS6pJRY3lHqwEoisN0jkv7RenESL7Z0eOo5DcQV4H979clTf6WJrKs/LO0CZYT2nTPQPDjqUg4t6WW9Ryd/bYav2fi1b9lmgEI9c9rq8A+hDHM7vJBT262RfYiYh+gA073uKrWoVTq/gCC3NVka6Cz1gzQd9Tjd4dlnAJB+m3mXYzr8WzDdyFloB5ZAKp466aDcRa8vlKU9AOi2ubh59W9cZGWXlAN0905zj59YjpGrJlz6HhEY4X5JPGNIFUn4YIs9+F9S0nJQsYE7HZ2wgiorrP4GKl3T3VqYvybd0kLbF29uG9ttGIDKyVrkdnD2ZR0+aFW+zE8aBE8U/3bKaklix+Nt4CjPfq/Fq31/E2QbaYgY1afuCAM5c/gL0cKtmzNx1+295Stj0BD
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,598 +151,345 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Kairui Song <kasong@tencent.com>
 
-Each swap cluster currently allocates a 1 KiB array of 16-bit private
-memcg IDs alongside its swap table, taking a private-ID reference per
-charged slot to allow uncharging after offlining.
-
-Replace it with struct objcg_map owner_map embedded in ci: one 96-byte
-chain node per owning cgroup, promoting on a best-effort basis to a
-flat pointer array if many cgroups share a cluster. The chain node's objcg
-reference keeps the cgroup chargeable after offlining.
-
-Holding an objcg reference instead of a recycled ID means slots of an
-offlined cgroup now uncharge and charge swapin to the reparented ancestor.
-Shadow entries still carry memcg and node IDs until the following patches.
-
-This does change the OOM / split behavior a little bit, but should be very
-unlikely to trigger.
+With swap cgroup tracking and workingset shadows moved to objcg_map,
+nothing uses the private 16-bit memcg ID space anymore: list_lru already
+keys lru->xa on the memory CSS ID and resolves the owner with
+css_from_id(). So remove it.
 
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- include/linux/memcontrol.h |  4 +--
- include/linux/swap.h       |  8 +++---
- mm/memcontrol-v1.c         | 28 +++++++++-----------
- mm/memcontrol.c            | 32 ++++++++++++-----------
- mm/swap.h                  |  6 ++---
- mm/swap_state.c            | 28 +++++++++++---------
- mm/swap_table.h            | 65 +++++++---------------------------------------
- mm/swapfile.c              | 49 ++++++++++++----------------------
- 8 files changed, 78 insertions(+), 142 deletions(-)
+ include/linux/memcontrol.h |  32 ---------
+ mm/memcontrol-v1.h         |   7 --
+ mm/memcontrol.c            | 165 +--------------------------------------------
+ 3 files changed, 1 insertion(+), 203 deletions(-)
 
 diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 7b5a336f536e..65e7a49b24f6 100644
+index 6e5ea678c55e..e879cd536f18 100644
 --- a/include/linux/memcontrol.h
 +++ b/include/linux/memcontrol.h
-@@ -711,7 +711,7 @@ static inline int mem_cgroup_charge(struct folio *folio, struct mm_struct *mm,
- int mem_cgroup_charge_hugetlb(struct folio *folio, struct mm_struct *mm,
- 			      gfp_t gfp);
+@@ -65,8 +65,6 @@ struct mem_cgroup_reclaim_cookie {
  
--int mem_cgroup_swapin_charge_folio(struct folio *folio, unsigned short id,
-+int mem_cgroup_swapin_charge_folio(struct folio *folio, struct obj_cgroup *objcg,
- 				   struct mm_struct *mm, gfp_t gfp);
+ #ifdef CONFIG_MEMCG
  
- void __mem_cgroup_uncharge(struct folio *folio);
-@@ -1216,7 +1216,7 @@ static inline int mem_cgroup_charge_hugetlb(struct folio *folio,
- }
- 
- static inline int mem_cgroup_swapin_charge_folio(struct folio *folio,
--		 unsigned short id, struct mm_struct *mm, gfp_t gfp)
-+		 struct obj_cgroup *objcg, struct mm_struct *mm, gfp_t gfp)
- {
- 	return 0;
- }
-diff --git a/include/linux/swap.h b/include/linux/swap.h
-index a3a98dc474c3..1eb893354284 100644
---- a/include/linux/swap.h
-+++ b/include/linux/swap.h
-@@ -527,12 +527,12 @@ static inline int mem_cgroup_try_charge_swap(struct folio *folio)
- 	return __mem_cgroup_try_charge_swap(folio);
- }
- 
--extern void __mem_cgroup_uncharge_swap(unsigned short id, unsigned int nr_pages);
--static inline void mem_cgroup_uncharge_swap(unsigned short id, unsigned int nr_pages)
-+extern void __mem_cgroup_uncharge_swap(struct obj_cgroup *objcg, unsigned int nr_pages);
-+static inline void mem_cgroup_uncharge_swap(struct obj_cgroup *objcg, unsigned int nr_pages)
- {
- 	if (mem_cgroup_disabled())
- 		return;
--	__mem_cgroup_uncharge_swap(id, nr_pages);
-+	__mem_cgroup_uncharge_swap(objcg, nr_pages);
- }
- 
- long mem_cgroup_get_folio_swap_margin(const struct folio *folio);
-@@ -544,7 +544,7 @@ static inline int mem_cgroup_try_charge_swap(struct folio *folio)
- 	return 0;
- }
- 
--static inline void mem_cgroup_uncharge_swap(unsigned short id,
-+static inline void mem_cgroup_uncharge_swap(struct obj_cgroup *objcg,
- 					    unsigned int nr_pages)
- {
- }
-diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-index b7f286888507..b8c2f01207c6 100644
---- a/mm/memcontrol-v1.c
-+++ b/mm/memcontrol-v1.c
-@@ -271,7 +271,7 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- 	struct mem_cgroup *memcg;
- 	struct obj_cgroup *objcg;
- 	unsigned int nr_entries;
--	unsigned short private_id;
-+	int err;
- 
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-@@ -291,27 +291,21 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- 
- 	rcu_read_lock();
- 	memcg = obj_cgroup_memcg(objcg);
--	/*
--	 * In case the memcg owning these pages has been offlined and doesn't
--	 * have an ID allocated to it anymore, charge the closest online
--	 * ancestor for the swap instead and cancel the memory+swap charge
--	 * if the ID refers to the root memcg.
--	 */
- 	nr_entries = folio_nr_pages(folio);
--	private_id = mem_cgroup_private_id_get(memcg, nr_entries);
--	mod_memcg_state(memcg, MEMCG_SWAP, nr_entries);
- 
--	__swap_cgroup_set(ci, swp_cluster_offset(folio->swap), nr_entries, private_id);
-+	err = __swap_cgroup_set(ci, swp_cluster_offset(folio->swap), nr_entries, objcg);
- 
- 	folio_unqueue_deferred_split(folio);
- 	folio->memcg_data = 0;
- 
- 	if (!obj_cgroup_is_root(objcg)) {
- 		page_counter_uncharge(&memcg->memory, nr_entries);
+-#define MEM_CGROUP_ID_SHIFT	16
 -
--		if (mem_cgroup_private_id_is_root(private_id))
-+		/* Drop memsw now if the slot has no cgroup record to uncharge later. */
-+		if (unlikely(err))
- 			page_counter_uncharge(&memcg->memsw, nr_entries);
- 	}
-+	if (likely(!err))
-+		mod_memcg_state(memcg, MEMCG_SWAP, nr_entries);
- 
- 	/*
- 	 * The caller must hold the swap cluster lock with IRQ off. It is
-@@ -340,8 +334,8 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- void memcg1_swapin(struct folio *folio)
- {
- 	struct swap_cluster_info *ci;
-+	struct obj_cgroup *objcg;
- 	unsigned long nr_pages;
--	unsigned short id;
- 
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-@@ -367,11 +361,13 @@ void memcg1_swapin(struct folio *folio)
- 	 * memory+swap charge, drop the swap entry duplicate.
- 	 */
- 	nr_pages = folio_nr_pages(folio);
-+	rcu_read_lock();
- 	ci = swap_cluster_get_and_lock(folio);
--	id = __swap_cgroup_clear(ci, swp_cluster_offset(folio->swap),
--				 nr_pages);
-+	objcg = __swap_cgroup_clear(ci, swp_cluster_offset(folio->swap), nr_pages);
- 	swap_cluster_unlock(ci);
--	mem_cgroup_uncharge_swap(id, nr_pages);
-+	if (objcg)
-+		mem_cgroup_uncharge_swap(objcg, nr_pages);
-+	rcu_read_unlock();
- }
+ struct memcg_vmstats_percpu;
+ struct memcg1_events_percpu;
+ struct memcg_vmstats;
+@@ -187,7 +185,6 @@ struct obj_cgroup {
+ 	struct percpu_ref refcnt;
+ 	struct mem_cgroup *memcg;
+ 	atomic_t nr_charged_bytes;
+-	refcount_t private_id_ref;
+ 	s16 nid;
+ 	bool is_root;
+ 	union {
+@@ -332,12 +329,6 @@ struct mem_cgroup {
+ 	unsigned long zswap_max;
  #endif
+ 
+-	/* The objcg holding private memcg ID. */
+-	struct obj_cgroup *private_id_objcg;
+-
+-	/* Private memcg ID. Used to ID objects that outlive the cgroup */
+-	int private_id;
+-
+ 	/*
+ 	 * Should the OOM killer kill all belonging tasks, had it kill one?
+ 	 */
+@@ -873,15 +864,6 @@ void mem_cgroup_iter_break(struct mem_cgroup *, struct mem_cgroup *);
+ void mem_cgroup_scan_tasks(struct mem_cgroup *memcg,
+ 			   int (*)(struct task_struct *, void *), void *arg);
+ 
+-static inline unsigned short mem_cgroup_private_id(const struct mem_cgroup *memcg)
+-{
+-	if (mem_cgroup_disabled())
+-		return 0;
+-
+-	return memcg->private_id;
+-}
+-struct mem_cgroup *mem_cgroup_from_private_id(unsigned short id);
+-
+ static inline u64 mem_cgroup_id(const struct mem_cgroup *memcg)
+ {
+ 	return memcg ? cgroup_id(memcg->css.cgroup) : 0;
+@@ -1120,8 +1102,6 @@ static inline struct mem_cgroup *obj_cgroup_memcg(const struct obj_cgroup *objcg
+ 	return NULL;
+ }
+ 
+-#define MEM_CGROUP_ID_SHIFT	0
+-
+ #define root_mem_cgroup		(NULL)
+ 
+ static inline struct mem_cgroup *folio_memcg(const struct folio *folio)
+@@ -1367,18 +1347,6 @@ static inline void mem_cgroup_scan_tasks(struct mem_cgroup *memcg,
+ {
+ }
+ 
+-static inline unsigned short mem_cgroup_private_id(const struct mem_cgroup *memcg)
+-{
+-	return 0;
+-}
+-
+-static inline struct mem_cgroup *mem_cgroup_from_private_id(unsigned short id)
+-{
+-	WARN_ON_ONCE(id);
+-	/* XXX: This should always return root_mem_cgroup */
+-	return NULL;
+-}
+-
+ static inline u64 mem_cgroup_id(const struct mem_cgroup *memcg)
+ {
+ 	return 0;
+diff --git a/mm/memcontrol-v1.h b/mm/memcontrol-v1.h
+index 820139657184..62ce9a677870 100644
+--- a/mm/memcontrol-v1.h
++++ b/mm/memcontrol-v1.h
+@@ -22,13 +22,6 @@ void drain_all_stock(struct mem_cgroup *root_memcg);
+ 
+ int memory_stat_show(struct seq_file *m, void *v);
+ 
+-static inline bool mem_cgroup_private_id_is_root(unsigned short id)
+-{
+-	return id == mem_cgroup_private_id(root_mem_cgroup);
+-}
+-
+-unsigned short mem_cgroup_private_id_get(struct mem_cgroup *memcg, unsigned int n);
+-
+ void reparent_memcg_lruvec_state_local(struct mem_cgroup *memcg,
+ 				       struct mem_cgroup *parent, int idx);
  
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index b1fe07513e5e..402d8161455c 100644
+index 402d8161455c..6e265f4d9ab3 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -5497,7 +5497,7 @@ int mem_cgroup_charge_hugetlb(struct folio *folio, struct mm_struct *mm,
- /**
-  * mem_cgroup_swapin_charge_folio - Charge a newly allocated folio for swapin.
-  * @folio: the folio to charge
-- * @id: memory cgroup id
-+ * @objcg: object cgroup previously charged for the swap slot, or NULL
-  * @mm: mm context of the victim
-  * @gfp: reclaim mode
-  *
-@@ -5506,7 +5506,7 @@ int mem_cgroup_charge_hugetlb(struct folio *folio, struct mm_struct *mm,
-  *
-  * Returns 0 on success. Otherwise, an error code is returned.
-  */
--int mem_cgroup_swapin_charge_folio(struct folio *folio, unsigned short id,
-+int mem_cgroup_swapin_charge_folio(struct folio *folio, struct obj_cgroup *objcg,
- 				   struct mm_struct *mm, gfp_t gfp)
- {
- 	struct mem_cgroup *memcg;
-@@ -5516,7 +5516,7 @@ int mem_cgroup_swapin_charge_folio(struct folio *folio, unsigned short id,
- 		return 0;
+@@ -4102,127 +4102,6 @@ static void memcg_wb_domain_size_changed(struct mem_cgroup *memcg)
  
- 	rcu_read_lock();
--	memcg = mem_cgroup_from_private_id(id);
-+	memcg = obj_cgroup_memcg(objcg);
- 	if (!memcg || !css_tryget_online(&memcg->css))
- 		memcg = get_mem_cgroup_from_mm(mm);
- 	rcu_read_unlock();
-@@ -6070,7 +6070,7 @@ int __mem_cgroup_try_charge_swap(struct folio *folio)
- 	struct page_counter *counter;
- 	struct mem_cgroup *memcg;
- 	struct obj_cgroup *objcg;
--	unsigned short private_id;
-+	int err;
+ #endif	/* CONFIG_CGROUP_WRITEBACK */
  
- 	if (do_memsw_account())
- 		return 0;
-@@ -6087,47 +6087,49 @@ int __mem_cgroup_try_charge_swap(struct folio *folio)
- 			return 0;
- 		}
- 
--		private_id = mem_cgroup_private_id_get(memcg, nr_pages);
+-/*
+- * Private memory cgroup IDR
+- *
+- * Swap-out records and page cache shadow entries need to store memcg
+- * references in constrained space, so we maintain an ID space that is
+- * limited to 16 bit (MEM_CGROUP_ID_MAX), limiting the total number of
+- * memory-controlled cgroups to 64k.
+- *
+- * However, there usually are many references to the offline CSS after
+- * the cgroup has been destroyed, such as page cache or reclaimable
+- * slab objects, that don't need to hang on to the ID. We want to keep
+- * those dead CSS from occupying IDs, or we might quickly exhaust the
+- * relatively small ID space and prevent the creation of new cgroups
+- * even when there are much fewer than 64k cgroups - possibly none.
+- *
+- * Maintain a private 16-bit ID space for memcg, and allow the ID to
+- * be freed and recycled when it's no longer needed, which is usually
+- * when the CSS is offlined.
+- *
+- * The only exception to that are records of swapped out tmpfs/shmem
+- * pages that need to be attributed to live ancestors on swapin. But
+- * those references are manageable from userspace.
+- */
 -
--		if (!mem_cgroup_private_id_is_root(private_id) &&
-+		if (!obj_cgroup_is_root(objcg) &&
- 		    !page_counter_try_charge(&memcg->swap, nr_pages, &counter)) {
- 			memcg_memory_event(memcg, MEMCG_SWAP_MAX);
- 			memcg_memory_event(memcg, MEMCG_SWAP_FAIL);
--			mem_cgroup_private_id_put(private_id, nr_pages);
- 			return -ENOMEM;
- 		}
- 		mod_memcg_state(memcg, MEMCG_SWAP, nr_pages);
- 	}
- 
- 	ci = swap_cluster_get_and_lock(folio);
--	__swap_cgroup_set(ci, swp_cluster_offset(folio->swap), nr_pages, private_id);
-+	err = __swap_cgroup_set(ci, swp_cluster_offset(folio->swap), nr_pages, objcg);
- 	swap_cluster_unlock(ci);
-+	if (unlikely(err)) {
-+		/* The slot has no cgroup record, undo the charge now. */
-+		mem_cgroup_uncharge_swap(objcg, nr_pages);
-+		return -ENOMEM;
-+	}
- 
- 	return 0;
- }
- 
- /**
-  * __mem_cgroup_uncharge_swap - uncharge swap space
-- * @id: cgroup id to uncharge
-+ * @objcg: the cgroup the swap slots were charged to
-  * @nr_pages: the amount of swap space to uncharge
-+ *
-+ * The caller must either hold a reference on @objcg or be in an RCU read-side
-+ * critical section (obj_cgroup itself is freed via kfree_rcu()).
-  */
--void __mem_cgroup_uncharge_swap(unsigned short id, unsigned int nr_pages)
-+void __mem_cgroup_uncharge_swap(struct obj_cgroup *objcg, unsigned int nr_pages)
- {
--	struct obj_cgroup *objcg;
- 	struct mem_cgroup *memcg;
- 
- 	rcu_read_lock();
--	objcg = obj_cgroup_from_private_id(id);
- 	memcg = obj_cgroup_memcg(objcg);
- 	if (memcg) {
--		if (!mem_cgroup_private_id_is_root(id)) {
-+		if (!obj_cgroup_is_root(objcg)) {
- 			if (do_memsw_account())
- 				page_counter_uncharge(&memcg->memsw, nr_pages);
- 			else
- 				page_counter_uncharge(&memcg->swap, nr_pages);
- 		}
- 		mod_memcg_state(memcg, MEMCG_SWAP, -nr_pages);
--		__mem_cgroup_private_id_put(objcg, id, nr_pages);
- 	}
- 	rcu_read_unlock();
- }
-diff --git a/mm/swap.h b/mm/swap.h
-index d488a69c2809..fe290efd78d4 100644
---- a/mm/swap.h
-+++ b/mm/swap.h
-@@ -5,11 +5,11 @@
- #include <linux/atomic.h> /* for atomic_long_t */
- #include <linux/mm.h> /* for PAGE_SHIFT */
- #include <linux/memcontrol.h> /* for mem_cgroup_swappiness() */
-+#include <linux/objcg_map.h>
- #include <linux/swap.h> /* for MAX_SWAPFILES_SHIFT, struct swap_info_struct */
- 
- struct mempolicy;
- struct swap_iocb;
--struct swap_memcg_table;
- struct swap_io_ctx;
- 
- #if defined(MAX_POSSIBLE_PHYSMEM_BITS)
-@@ -58,9 +58,7 @@ struct swap_cluster_info {
- 	u8 order;
- 	atomic_long_t __rcu *table;	/* Swap table entries, see mm/swap_table.h */
- 	unsigned int *extend_table;	/* For large swap count, protected by ci->lock */
--#ifdef CONFIG_MEMCG
--	struct swap_memcg_table *memcg_table;	/* Swap table entries' cgroup record */
--#endif
-+	struct objcg_map owner_map;	/* Swap table entries' cgroup record */
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	unsigned long *zero_bitmap;
- #endif
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index da65d75ceead..2175edf6873f 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -159,12 +159,12 @@ void *swap_cache_get_shadow(swp_entry_t entry)
-  * @targ_entry: The target swap entry to check, will be rounded down by @nr
-  * @nr: Number of slots to check, must be a power of 2
-  * @shadowp: Returns the shadow value if one exists in the range
-- * @memcg_id: Returns the memory cgroup id, NULL to ignore cgroup check
-+ * @objcgp: Returns the charged cgroup, NULL to ignore cgroup check
-  *
-  * Check if all slots covered by given range have a swap count >= 1.
-- * Retrieves the shadow if there is one. If @memcg_id is not NULL, also
-- * checks if all slots belong to the same cgroup and return the cgroup
-- * private id.
-+ * Retrieves the shadow if there is one. If @objcgp is not NULL, also
-+ * checks if all slots belong to the same cgroup and returns that objcg
-+ * (kept alive by ci->owner_map once the caller installs the locked folio).
-  *
-  * Context: Caller must lock the cluster.
-  * Return: 0 if success, error code if failed.
-@@ -172,9 +172,10 @@ void *swap_cache_get_shadow(swp_entry_t entry)
- static int __swap_cache_add_check(struct swap_cluster_info *ci,
- 				  swp_entry_t targ_entry,
- 				  unsigned long nr, void **shadowp,
--				  unsigned short *memcg_id)
-+				  struct obj_cgroup **objcgp)
- {
- 	unsigned int ci_off, ci_end;
-+	struct obj_cgroup *objcg = NULL;
- 	unsigned long old_tb;
- 	bool is_zero;
- 
-@@ -200,11 +201,11 @@ static int __swap_cache_add_check(struct swap_cluster_info *ci,
- 		return -ENOENT;
- 	if (shadowp)
- 		*shadowp = swp_tb_to_shadow(old_tb);
--	if (memcg_id)
--		*memcg_id = __swap_cgroup_get(ci, ci_off);
-+	if (objcgp)
-+		objcg = objcg_map_get(&ci->owner_map, ci_off);
- 
- 	if (nr == 1)
--		return 0;
-+		goto out;
- 
- 	is_zero = __swap_table_test_zero(ci, ci_off);
- 	ci_off = round_down(ci_off, nr);
-@@ -214,10 +215,13 @@ static int __swap_cache_add_check(struct swap_cluster_info *ci,
- 		if (unlikely(!swp_tb_is_shadow(old_tb) ||
- 			     !__swp_tb_get_count(old_tb) ||
- 			     is_zero != __swap_table_test_zero(ci, ci_off) ||
--			     (memcg_id && *memcg_id != __swap_cgroup_get(ci, ci_off))))
-+			     (objcgp && objcg != objcg_map_get(&ci->owner_map, ci_off))))
- 			return -EBUSY;
- 	} while (++ci_off < ci_end);
- 
-+out:
-+	if (objcgp)
-+		*objcgp = objcg;
- 	return 0;
- }
- 
-@@ -438,7 +442,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 	swp_entry_t entry;
- 	struct folio *folio;
- 	void *shadow = NULL;
--	unsigned short memcg_id;
-+	struct obj_cgroup *objcg = NULL;
- 	unsigned long address, nr_pages = 1UL << order;
- 	struct vm_area_struct *vma = vmf ? vmf->vma : NULL;
- 
-@@ -470,7 +474,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 
- 	/* Double check the range is still not in conflict */
- 	spin_lock(&ci->lock);
--	err = __swap_cache_add_check(ci, targ_entry, nr_pages, &shadow, &memcg_id);
-+	err = __swap_cache_add_check(ci, targ_entry, nr_pages, &shadow, &objcg);
- 	if (unlikely(err)) {
- 		spin_unlock(&ci->lock);
- 		folio_put(folio);
-@@ -482,7 +486,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 	__swap_cache_do_add_folio(ci, folio, entry);
- 	spin_unlock(&ci->lock);
- 
--	if (mem_cgroup_swapin_charge_folio(folio, memcg_id,
-+	if (mem_cgroup_swapin_charge_folio(folio, objcg,
- 					   vmf ? vmf->vma->vm_mm : NULL, gfp)) {
- 		spin_lock(&ci->lock);
- 		__swap_cache_do_del_folio(ci, folio, entry, shadow);
-diff --git a/mm/swap_table.h b/mm/swap_table.h
-index 072625d60d54..76fd7f30d1f5 100644
---- a/mm/swap_table.h
-+++ b/mm/swap_table.h
-@@ -11,11 +11,6 @@ struct swap_table {
- 	atomic_long_t entries[SWAPFILE_CLUSTER];
- };
- 
--/* For storing memcg private id */
--struct swap_memcg_table {
--	unsigned short id[SWAPFILE_CLUSTER];
--};
+-#define MEM_CGROUP_ID_MAX	((1UL << MEM_CGROUP_ID_SHIFT) - 1)
+-static DEFINE_XARRAY_ALLOC1(mem_cgroup_private_ids);
 -
- #define SWP_TABLE_USE_PAGE (sizeof(struct swap_table) == PAGE_SIZE)
- 
- /*
-@@ -45,7 +40,7 @@ struct swap_memcg_table {
-  *   part might be all 0 if the working shadow info is absent. In such a case,
-  *   we still want to keep the shadow format as a placeholder.
-  *
-- *   Memcg ID is embedded in SHADOW_VAL.
-+ *   The slot's charged owner is recorded in the cluster's owner_map.
-  *
-  * - PFN: Swap slot is in use, and cached. Memcg info is recorded on the page
-  *   struct.
-@@ -322,62 +317,20 @@ static inline void __swap_table_clear_zero(struct swap_cluster_info *ci,
- #endif
- }
- 
--#ifdef CONFIG_MEMCG
--static inline void __swap_cgroup_set(struct swap_cluster_info *ci,
--		unsigned int ci_off, unsigned long nr, unsigned short id)
-+static inline int __swap_cgroup_set(struct swap_cluster_info *ci,
-+		unsigned int ci_off, unsigned long nr, struct obj_cgroup *objcg)
- {
- 	lockdep_assert_held(&ci->lock);
--	VM_WARN_ON_ONCE(ci_off >= SWAPFILE_CLUSTER);
--	if (WARN_ON_ONCE(!ci->memcg_table))
--		return;
--	do {
--		ci->memcg_table->id[ci_off++] = id;
--	} while (--nr);
-+	return objcg_map_set(&ci->owner_map, ci_off, nr, objcg,
-+			     SWAPFILE_CLUSTER, GFP_ATOMIC);
- }
- 
--static inline unsigned short __swap_cgroup_get(struct swap_cluster_info *ci,
--					       unsigned int ci_off)
-+static inline struct obj_cgroup *__swap_cgroup_clear(struct swap_cluster_info *ci,
-+						     unsigned int ci_off,
-+						     unsigned long nr)
- {
- 	lockdep_assert_held(&ci->lock);
--	VM_WARN_ON_ONCE(ci_off >= SWAPFILE_CLUSTER);
--	if (unlikely(!ci->memcg_table))
--		return 0;
--	return ci->memcg_table->id[ci_off];
+-static inline struct obj_cgroup *obj_cgroup_from_private_id(unsigned short id)
+-{
+-	lockdep_assert_once(rcu_read_lock_held());
+-
+-	return xa_load(&mem_cgroup_private_ids, id);
 -}
 -
--static inline unsigned short __swap_cgroup_clear(struct swap_cluster_info *ci,
--						 unsigned int ci_off,
--						 unsigned long nr)
+-static void mem_cgroup_private_id_remove(struct mem_cgroup *memcg)
 -{
--	unsigned short old = __swap_cgroup_get(ci, ci_off);
--
--	if (!old)
--		return 0;
--	do {
--		VM_WARN_ON_ONCE(ci->memcg_table->id[ci_off] != old);
--		ci->memcg_table->id[ci_off++] = 0;
--	} while (--nr);
--
--	return old;
--}
--#else
--static inline void __swap_cgroup_set(struct swap_cluster_info *ci,
--		unsigned int ci_off, unsigned long nr, unsigned short id)
--{
-+	return objcg_map_clear(&ci->owner_map, ci_off, nr, SWAPFILE_CLUSTER);
- }
- 
--static inline unsigned short __swap_cgroup_get(struct swap_cluster_info *ci,
--					       unsigned int ci_off)
--{
--	return 0;
--}
--
--static inline unsigned short __swap_cgroup_clear(struct swap_cluster_info *ci,
--						 unsigned int ci_off,
--						 unsigned long nr)
--{
--	return 0;
--}
--#endif
--
- #endif
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index bad1e45878cc..456a7111c536 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -431,10 +431,7 @@ static void swap_cluster_free_table(struct swap_cluster_info *ci)
- {
- 	struct swap_table *table;
- 
--#ifdef CONFIG_MEMCG
--	kfree(ci->memcg_table);
--	ci->memcg_table = NULL;
--#endif
-+	objcg_map_destroy(&ci->owner_map, SWAPFILE_CLUSTER);
- 
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	kfree(ci->zero_bitmap);
-@@ -458,9 +455,6 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
- 				    gfp_t gfp, bool locked)
- {
- 	struct swap_table *table = NULL;
--#ifdef CONFIG_MEMCG
--	struct swap_memcg_table *memcg_table = NULL;
--#endif
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	unsigned long *zero_bitmap = NULL;
- #endif
-@@ -477,14 +471,6 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
- 	if (!table)
- 		goto lock;
- 
--#ifdef CONFIG_MEMCG
--	if (!mem_cgroup_disabled()) {
--		memcg_table = kzalloc_obj(*ci->memcg_table, gfp);
--		if (!memcg_table)
--			goto lock;
+-	if (memcg->private_id > 0) {
+-		xa_erase(&mem_cgroup_private_ids, memcg->private_id);
+-		memcg->private_id = 0;
 -	}
--#endif
+-}
 -
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	zero_bitmap = bitmap_zalloc(SWAPFILE_CLUSTER, gfp);
- 	if (!zero_bitmap)
-@@ -511,10 +497,7 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
+-static void __mem_cgroup_private_id_put(struct obj_cgroup *objcg,
+-		unsigned short id, unsigned int n)
+-{
+-	struct obj_cgroup *objcg_free;
+-
+-	if (refcount_sub_and_test(n, &objcg->private_id_ref)) {
+-		objcg_free = xa_erase(&mem_cgroup_private_ids, id);
+-		VM_WARN_ON(objcg_free != objcg);
+-
+-		/* Memcg ID pins the objcg */
+-		obj_cgroup_put(objcg);
+-	}
+-}
+-
+-static inline void mem_cgroup_private_id_put(unsigned short id, unsigned int n)
+-{
+-	struct obj_cgroup *objcg;
+-
+-	lockdep_assert_in_rcu_read_lock();
+-
+-	objcg = obj_cgroup_from_private_id(id);
+-	__mem_cgroup_private_id_put(objcg, id, n);
+-}
+-
+-static void mem_cgroup_private_id_kill(struct mem_cgroup *memcg)
+-{
+-	__mem_cgroup_private_id_put(memcg->private_id_objcg, memcg->private_id, 1);
+-}
+-
+-unsigned short mem_cgroup_private_id_get(struct mem_cgroup *memcg, unsigned int n)
+-{
+-	struct obj_cgroup *objcg;
+-
+-	lockdep_assert_once(rcu_read_lock_held());
+-
+-	objcg = memcg->private_id_objcg;
+-
+-	while (!refcount_add_not_zero(n, &objcg->private_id_ref)) {
+-		/*
+-		 * The root cgroup cannot be destroyed, so it's refcount must
+-		 * always be >= 1.
+-		 */
+-		if (WARN_ON_ONCE(mem_cgroup_is_root(memcg))) {
+-			VM_BUG_ON(1);
+-			break;
+-		}
+-		memcg = parent_mem_cgroup(memcg);
+-		objcg = memcg->private_id_objcg;
+-	}
+-
+-	return mem_cgroup_private_id(memcg);
+-}
+-
+-/**
+- * mem_cgroup_from_private_id - look up a memcg from a memcg id
+- * @id: the memcg id to look up
+- *
+- * Caller must hold rcu_read_lock().
+- *
+- * @return: the memcg, or NULL if the memcg referred to is already dead.
+- */
+-struct mem_cgroup *mem_cgroup_from_private_id(unsigned short id)
+-{
+-	struct obj_cgroup *objcg;
+-	struct mem_cgroup *memcg;
+-
+-	WARN_ON_ONCE(!rcu_read_lock_held());
+-
+-	objcg = obj_cgroup_from_private_id(id);
+-	if (!objcg)
+-		return NULL;
+-
+-	memcg = obj_cgroup_memcg(objcg);
+-	if (mem_cgroup_private_id(memcg) != id)
+-		return NULL;
+-
+-	return memcg;
+-}
+-
+ struct mem_cgroup *mem_cgroup_get_from_id(u64 id)
+ {
+ 	struct cgroup *cgrp;
+@@ -4315,22 +4194,11 @@ static struct mem_cgroup *mem_cgroup_alloc(struct mem_cgroup *parent)
+ 	struct mem_cgroup *memcg;
+ 	int node, cpu;
+ 	int __maybe_unused i;
+-	long error;
  
- 	/* The cluster must be empty and not on any list during allocation. */
- 	VM_WARN_ON_ONCE(!cluster_is_empty(ci));
--#ifdef CONFIG_MEMCG
--	VM_WARN_ON_ONCE(ci->memcg_table);
--	ci->memcg_table = memcg_table;
--#endif
-+	VM_WARN_ON_ONCE(!objcg_map_empty(&ci->owner_map));
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	VM_WARN_ON_ONCE(ci->zero_bitmap);
- 	ci->zero_bitmap = zero_bitmap;
-@@ -528,9 +511,6 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
- 	return 0;
+ 	memcg = kmem_cache_zalloc(memcg_cachep, GFP_KERNEL);
+ 	if (!memcg)
+ 		return ERR_PTR(-ENOMEM);
  
- free:
--#ifdef CONFIG_MEMCG
--	kfree(memcg_table);
--#endif
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	bitmap_free(zero_bitmap);
- #endif
-@@ -561,11 +541,12 @@ static void swap_cluster_assert_empty(struct swap_cluster_info *ci,
- 			bad_slots++;
- 		else
- 			WARN_ON_ONCE(!swp_tb_is_null(swp_tb));
--		WARN_ON_ONCE(__swap_cgroup_get(ci, ci_off));
-+		WARN_ON_ONCE(objcg_map_get(&ci->owner_map, ci_off));
- 	} while (++ci_off < ci_end);
- 
- 	WARN_ON_ONCE(bad_slots != (swapoff ? ci->count : 0));
- 	WARN_ON_ONCE(nr == SWAPFILE_CLUSTER && ci->extend_table);
-+	WARN_ON_ONCE(nr == SWAPFILE_CLUSTER && !objcg_map_empty(&ci->owner_map));
+-	error = xa_alloc(&mem_cgroup_private_ids, &memcg->private_id, NULL,
+-			 XA_LIMIT(1, MEM_CGROUP_ID_MAX), GFP_KERNEL);
+-	if (error) {
+-		if (error == -EBUSY)
+-			pr_warn_ratelimited("memcg: all %lu memory cgroup IDs are in use, cannot create a new memory cgroup\n",
+-					    MEM_CGROUP_ID_MAX);
+-		goto fail;
+-	}
+-	error = -ENOMEM;
+-
+ 	memcg->vmstats = kzalloc_obj(struct memcg_vmstats, GFP_KERNEL_ACCOUNT);
+ 	if (!memcg->vmstats)
+ 		goto fail;
+@@ -4377,9 +4245,8 @@ static struct mem_cgroup *mem_cgroup_alloc(struct mem_cgroup *parent)
+ 	lru_gen_init_memcg(memcg);
+ 	return memcg;
+ fail:
+-	mem_cgroup_private_id_remove(memcg);
+ 	__mem_cgroup_free(memcg);
+-	return ERR_PTR(error);
++	return ERR_PTR(-ENOMEM);
  }
  
- /*
-@@ -1998,7 +1979,7 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
- 				 unsigned int ci_start, unsigned int nr_pages)
- {
- 	unsigned long old_tb;
--	unsigned short batch_id = 0, id_cur;
-+	struct obj_cgroup *batch_objcg = NULL, *objcg_cur;
- 	unsigned int ci_off = ci_start, ci_end = ci_start + nr_pages;
- 	unsigned long ci_head = cluster_offset(si, ci);
- 	unsigned int batch_off = ci_off;
-@@ -2006,6 +1987,7 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
- 	VM_WARN_ON(ci->count < nr_pages);
+ static struct cgroup_subsys_state * __ref
+@@ -4473,23 +4340,6 @@ static int mem_cgroup_css_online(struct cgroup_subsys_state *css)
+ 				   FLUSH_TIME);
+ 	lru_gen_online_memcg(memcg);
  
- 	ci->count -= nr_pages;
-+	rcu_read_lock();
- 	do {
- 		old_tb = __swap_table_get(ci, ci_off);
- 		/*
-@@ -2022,20 +2004,21 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
- 			__swap_table_clear_zero(ci, ci_off);
+-	/* CSS pins memcg ID, memcg ID pins obj cgroup */
+-	memcg->private_id_objcg = objcg;
+-	refcount_set(&memcg->private_id_objcg->private_id_ref, 1);
+-	obj_cgroup_get(memcg->private_id_objcg);
+-
+-	/*
+-	 * Ensure mem_cgroup_from_private_id() works once we're fully online.
+-	 *
+-	 * We could do this earlier and require callers to filter with
+-	 * css_tryget_online(). But right now there are no users that
+-	 * need earlier access, and the workingset code relies on the
+-	 * cgroup tree linkage (mem_cgroup_get_nr_swap_pages()). So
+-	 * publish it here at the end of onlining. This matches the
+-	 * regular ID destruction during offlining.
+-	 */
+-	xa_store(&mem_cgroup_private_ids, memcg->private_id, memcg->private_id_objcg, GFP_KERNEL);
+-
+ 	return 0;
+ free_objcg:
+ 	for_each_node(nid) {
+@@ -4512,7 +4362,6 @@ static int mem_cgroup_css_online(struct cgroup_subsys_state *css)
+ 	free_shrinker_info(memcg);
+ reparent_lrus:
+ 	memcg_reparent_list_lrus(memcg, parent_mem_cgroup(memcg));
+-	mem_cgroup_private_id_remove(memcg);
+ 	return -ENOMEM;
+ }
  
- 		/*
--		 * Uncharge swap slots by memcg in batches. Consecutive
--		 * slots with the same cgroup id are uncharged together.
-+		 * Uncharge swap slots by memcg in batches. Consecutive slots
-+		 * with the same cgroup are uncharged together.
- 		 */
--		id_cur = __swap_cgroup_clear(ci, ci_off, 1);
--		if (batch_id != id_cur) {
--			if (batch_id)
--				mem_cgroup_uncharge_swap(batch_id, ci_off - batch_off);
--			batch_id = id_cur;
-+		objcg_cur = __swap_cgroup_clear(ci, ci_off, 1);
-+		if (batch_objcg != objcg_cur) {
-+			if (batch_objcg)
-+				mem_cgroup_uncharge_swap(batch_objcg, ci_off - batch_off);
-+			batch_objcg = objcg_cur;
- 			batch_off = ci_off;
- 		}
- 	} while (++ci_off < ci_end);
+@@ -4540,8 +4389,6 @@ static void mem_cgroup_css_offline(struct cgroup_subsys_state *css)
+ 	wb_memcg_offline(memcg);
  
--	if (batch_id)
--		mem_cgroup_uncharge_swap(batch_id, ci_off - batch_off);
-+	if (batch_objcg)
-+		mem_cgroup_uncharge_swap(batch_objcg, ci_off - batch_off);
-+	rcu_read_unlock();
+ 	drain_all_stock(memcg);
+-
+-	mem_cgroup_private_id_kill(memcg);
+ }
  
- 	swap_range_free(si, ci_head + ci_start, nr_pages);
- 	swap_cluster_assert_empty(ci, ci_start, nr_pages, false);
+ static void mem_cgroup_css_released(struct cgroup_subsys_state *css)
+@@ -4575,12 +4422,6 @@ static void mem_cgroup_css_free(struct cgroup_subsys_state *css)
+ 	cancel_work_sync(&memcg->high_work);
+ 	free_shrinker_info(memcg);
+ 
+-	/*
+-	 * The css_create() error path bypasses normal CSS release, leaving
+-	 * CSS_RELEASED clear. Drop any private ID that is still reserved.
+-	 */
+-	if (!css_is_released(css))
+-		mem_cgroup_private_id_remove(memcg);
+ 	mem_cgroup_free(memcg);
+ }
+ 
+@@ -5976,10 +5817,6 @@ static void __init memcg_struct_check(void)
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_read_mostly,
+ 				      zswap_writeback);
+ #endif
+-	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_read_mostly,
+-				      private_id_objcg);
+-	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_read_mostly,
+-				      private_id);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_read_mostly,
+ 				      oom_group);
+ 
 
 -- 
 2.56.1
