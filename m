@@ -1,119 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99074606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 01:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 887A9606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 01:52:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OONIjNr+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdSS3Nj6
 Received: by kanga.kvack.org (Postfix)
-	id AE2776B05B8; Mon,  7 Dec 2026 20:49:10 -0500 (EST)
+	id 9155B6B00EF; Mon,  7 Dec 2026 20:52:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A92836B05B9; Mon,  7 Dec 2026 20:49:10 -0500 (EST)
+	id 8C4BF6B05B0; Mon,  7 Dec 2026 20:52:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 981536B05BA; Mon,  7 Dec 2026 20:49:10 -0500 (EST)
+	id 7DAF46B05B3; Mon,  7 Dec 2026 20:52:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 657406B05B8
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:49:10 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 460F0120A77
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:49:09 +0000 (UTC)
-X-FDA: 85519132818.24.E586A1C
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 170ED40007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:49:05 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=OONIjNr+;
-	spf=pass (imf07.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4D4E66B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:52:57 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id BB65680B6F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:52:56 +0000 (UTC)
+X-FDA: 85519142352.04.05A923F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 1532020007
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:52:54 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZdSS3Nj6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796694547;
-	b=e9AZRq288xielQT4MIxZ2j79N/cTwaJ0f3NgSmt3N+CAspnamBVZTaVCp4lgrKGGYE6hHT
-	lmkAJm+UJ4+a9yYpW8FGoW7+eKXLyq1plHjHGD6A9VHDGbPeXdDobwhqCEt6wNpWxM4g5H
-	l0pIJJZzigQdsoda4Ea7H7xUqWa2Ssg=
+	t=1796694775;
+	b=KeKdHnJQwSowWS3jT4dcF2P/8key0rxkGGGwlQlSUtCuSmAqnG/O4vSNNFWgzum0dHhUVZ
+	wIubEFzMzgQuhyOS57+khkRQWff2lTtZCAQvCmByQor4mlBkMEHS8e/g28iz8W94bR1B2g
+	wphh9qytbDtny02qy2zbJUauF+t8n/c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796694547;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796694775;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FUrvd67B70NFP8/+7Qb1CIO2G2YfFIq5W8HqUprb1+Y=;
-	b=T16iFXcAoKfUbGI5RpWFnjeKBjrI2/MVII7h107fc0xtTM0K+RXuFcrH9Fwg/gZDIxSI7/
-	FJamiqFfmtnIOm2r2ehlWfS7IVqkzZRVoh20XB91xYU+pfchWZaAA4shYq03TGHfDOdv4i
-	GftypYkoHvcsXuEDef2873so9Qj5miM=
+	bh=ZbO2gswYERTEiIMiCREuYFdUvBSK53sh/wAzAopLOZ0=;
+	b=p9jU3r11RW/a0/WODg1r37yQvsBWBmdcy1NwvVlhr9MqFrywmF/pefa+9wWMp1EMjZL4S0
+	Zp0312QGX1lICZcRUHXiySKr2imfo0rsWBEIBPBl/ujRpOGi02z56QxRShin4doa4uzvLR
+	cW6svD+n872D78R7bXjk4kHY7MTKJCQ=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=OONIjNr+;
-	spf=pass (imf07.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796694542; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=FUrvd67B70NFP8/+7Qb1CIO2G2YfFIq5W8HqUprb1+Y=;
-	b=OONIjNr+f2z7UR7MM+lQ+7sRtr/eJDO63tk8wUKg1YNseSZHo+xjdEUFZy/qsw/TePIZnKlQG6wKBV6RNsIj/8w1xa9qBREGUY1dvSTK/X9xzj/H2UgsFhKbFKWiH7sp9CvjeFIEFWQF6gBd2Ly7KepOEC3kp0fA/XRWDPavsiw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=42;SR=0;TI=SMTPD_---0XGe-0Kn_1796694535;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGe-0Kn_1796694535 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 09:48:57 +0800
-Date: Tue, 8 Dec 2026 09:48:55 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Cenk Yilmaz <cenk@deepfinresearch.com>,
-	Zhang Peng <zippermonkey@icloud.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
-	Sasha Levin <sasha.levin@oracle.com>,
-	Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>,
-	Hugh Dickins <hughd@google.com>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] mm/rmap: don't defer TLB flushes when unmapping
- lazyfree folios
-Message-ID: <axdiBzPmIHfhV2bb@U-V2QX163P-2032.local>
-References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
- <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
- <axYoKCwjbuCTFRfP@U-V2QX163P-2032.local>
- <9a405012-8bd5-40b8-9c89-db0d2decaf5f@kernel.org>
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZdSS3Nj6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0981A601C5;
+	Tue,  8 Dec 2026 01:52:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37F981F00936;
+	Tue,  8 Dec 2026 01:52:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796694773;
+	bh=ZbO2gswYERTEiIMiCREuYFdUvBSK53sh/wAzAopLOZ0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZdSS3Nj6/qGRKqbjKDS43zHmdY0829VA/zq8uLOJmRwDlv8MZlAUsBOnGChua4rtc
+	 tLcysVKmkCxYiFf9f54irqpnu3NQ5byxjX9jrX6Q7LTHhv2HNi/O+dhSkRVx6Fr6JQ
+	 7okwttO+XdjsNeiPBNDhAPbk4YO3f+15CixWIJMcvhvXiPOTH5LTE7SZIVFlBF2ntF
+	 +7nEmtORCrqoMHTb2gTaMYu6ZKI1sm5W9Br4pgMEseDU8pDjhIzHateHxU8bbRQjvQ
+	 1ZBJbn1C9NDL3EJrmA2TnPys7mCjdT3Cs7J7z3NEt0l8zzTSLF1ttmXMj4bE54zKFY
+	 5t7iYrJKm6/sA==
+Message-ID: <sashiko-outbox-255569@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 21/21] selftests/exec: test when a vfork() parent
+ is woken up
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-21-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-21-74de97910ece@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9a405012-8bd5-40b8-9c89-db0d2decaf5f@kernel.org>
-X-Stat-Signature: s6a7xjr5pehj8jt96jeo7asu7xnbxxix
+Date: Tue, 08 Dec 2026 01:52:52 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 170ED40007
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796694545-113950
-X-HE-Meta: U2FsdGVkX1/NtOm1fv2zD0tZmRYZz0MaiYBfFQCmCcW5E4+ykzk5CzldAwke12VMYHd144Bwy0E/JFas1XnZF27qjpEbsm9aEV+10UeJKhOT1pUwBZlZYxKyX1soMK0nYy1boxmkQPaZ6ZFaJlLWsdBOPWR8Dlv/kXa/1mhqsO21NK/2lr10qXrm23i9ZCTvj14oroNbvGs7Jspg2uxWnOyfDjiLZYpDdwwJ0p8SSCTNhjPMxEjwZuNascBm0vtMry5Ane3qn1YjKh9iJWtD/500+DHqmvS7AW3ClgmNt1Inwj/k+8DBkW4HoJellhYYf+g3Iymss5ngVwraNR1YaabSQtLByCyF1Z0iqeP/mmII4guWGhzlPhOohMozWAmJogWU8yBKXO5bl5erhuFWntiN3CLopHqyTRjC3eJrVDcPD93o0+j75qmlW4nmEXwE9mdxDldF9XrmPIag3hb26NTlsiqZsKKJ9zzqNXNKQS4b46pYy7K5Ke6ZosYT4cSwK0ayQQj1a8ENSrkxd0MGi6ZG2bYo4RljW8ekhiChDKsnZb6r8q2T2tjAqhwjc2UCTf5TBnlPFeMykyLYsHTSHnN0dimtilB9tH+AAZvHIAOqf/DHZqmlMBi0ZmIR0HbYxkX0a+eYG0/aFre7qzZlb8ymXfZeErey11z21o2igF+ppjudwRqfPj2wf4QJpl5PPC0tTCA64SLHVIao24yOM8O7d9k7sQl0BZnbwxSP/8hdrxrcMv+k40jiVdu19G+sBZWIoE/EO7qaygYdAOUAXbQSD1KgOvi/mttnFJ7nA6WLwLpVPasS39/U/kpZ8iQGK+O1h959r8nPdz57KvmPn/Ii0iB2YfoJrX1Xzd81DArTS0aD0K/WQzTid+QqVWyBoTv4ecWaZS1aWrx68YWdUzdQlKsSqZP99nXNno8hCBnWmnCKm62+qL8ZJH38xI2rRuJuA+FxMZ6e5A42H6V
- 4eMh1B+V
- jrZI0oxlYmWhqIUg7xvBHI0KUH/uXme49IBAf7jQheyySiOfDg0CtANnvkE0hRdcgtiwR8U4ebkLZgzSyJaMJPvSGJAzc+N20kbUYH1amA0Y4NOLH381E3FFoXCOTnCSQs7+LH66LJvOyAVGJG/ijO/bslbyTGVKNJJg2QydYGMvpqurcP+a0j92wV1qNIPcLbE/EdW4jllMpZDrQedMOiNiu8JMbowvvVNeCSb+XxYKK7FCXisoBR9nWL6kvjiAq6TWZzZ8QclfF1jST94sUaGnpmpauee9EZHHd7JEipYFMCh02pnXbIp5zxDcrW1UjHD4HXjxWGd5496yHjSC5GtVraVGZhH54Qbl1cPip5+ITZbGuROaRAr3ifjToSPtWjfK8IM0nSsdiI8yy0Qc8nABYjCj9eglGgSKGaPR8J9wzoxIX/ur3m+CDeoUjhjRs/6wv5CgjClUBDGNQOOjt2q4x4vjKdF4bsuS+nLqzGVBeE3MdFQvx05ewPMuXxmh2K/LhkQpA1pWX9lGJH/SHfWv7zf598LxkrnZAYNZk3lVPY0eEb+EnD1M3NsXH6zCIxJvxdabfg8r6FLU=
+X-Stat-Signature: o56o8iyk58jki7oepwwrsxckkgbm7mm9
+X-Rspamd-Queue-Id: 1532020007
+X-HE-Tag: 1796694774-876645
+X-HE-Meta: U2FsdGVkX1/Jwp/7tKwI1BVABy0GdQLofyK83mXbBwy+zyu44EM/jIxnyf5mEwI1qy1QCNudb3oRf1ylSlkApxvla5Md4Q2E0vbPtQkQHhR0nCjMK/6zGlNrXbqYnialKAE0kWDknxnJ1dwGilASxdYwy6m4BBHITt+YiFNU/LuRa/QHkSu/mok0iIEH1sEofzqP4wls7XCdL1B//rKVlGVEUZAuT1hD4QvnsR4z+GnvpP3WyEqcSiaiUeuPdGm3dIR0L8WfvOdAkqk+s7/O/xoHcrviEUZYKYoBoGnUaFywhLs9wlijCqLJaRF6WccqyPT+3XoigfPowz+hJ2v11QHm7hYpWKe784eAFz6khK8ocJFCFMMv0l2jGYqN9v14mvBVam/HrlnhIBBzZ3ThVo2uHRdgP1YqDR9OU4TENOOajueUVvPnRpf1K4JqR/XGuvr1ldgzzOcHdmt5KlS7hAyEx8oBSDb2sfDrdORZitEBlOU/Ba+aJe1SAdg+On1H4Afct2UXmvKjK9ovlZWxEr5ZlTddd6g0iDz37TacIoypDdhBiC6sg/uZ7NSB5HLYiPBq9JvwD2ro23urVtnj1SaacuyL6//gaSszbp/bcu30tOhLGPheAIcUu/Nc3LIHIT6ZEw8eX1vHNm4dQrIXyjn2a2HFuQTpKKVtotCPO5xIk65Nrw++4E4I2OSELnLdQL5yClkh0o4xsa0BvJjZ0v9V+L3Q2bQEt0w4MzbWKh6iaTUysuKI82OlH/yYCBkobWEbmT15hj5bRb53CWruIo6AwWb8H6a+HSSjoi6G7PRDlDKhCzgHDixolVq13G4s/1cKX+eSTrbMSOuB/adJK/qpde6EMYfEL5WMUzqwEqOOn8NxLfa9szbd6M1Sf2cd80FRMKciQCeZuT//l7h45coDngRXglHJ6zO4Fbze/OE51Rdic2eqdS9X5l1xRm0i8TK42OyzRNMju83BDNh
+ cBowdlBB
+ gLiD9c7VpvxEuP6mHqbDuBGpbmYRzruuvpqo4xEPY4hFp85U+RfZC5FTxevuXDsvDIZ14LQi6nu4o8eypn1X3mG1r00wolWi7YkIPnhE/AJFXtIkJoX+sQuQ7PapBVgNUZTfyJwL2ceJA2G1BhjYTWDeOeQQ6t5a1MYqFNNwUE15IZjwBf/crS4K305F0lla6efFEl3Hna5BGzhWM2MeH6TBAHwW7ksvJaP3HatrY/T3aU7/6F1VocyRVQfVWx5F7xBUzBaGdC9zud1dihgckEtymMzXHOsNfykS31MSj4mZSxHWNfg7B1fjK0mobd7l6vwyQs0wPlZdG2fCuHNw8hAXbZQ69Nqxd9urMVaqNlbSmh1Fv6NgRmCB8YJ4EWfTQBAQbCQkX18ReMiBMHDk50CzNeygQ88LkOtu/J6G0Ml6DHSYjmcTF0hXByino877SZ7e1GwixEmThgom2KMHN+YgKGGiCUXc1Ljmt8Lcx7AS+Z3phxOQgSnzm6g7O9c/EhMCpBKngWT9xeGiVw1ejUsgxq5z8oEQtSfzeW7AUsa5N/WnwSDYiVNRtuzWB7EDa60g8KqhRfUYqUw6fVYx8ACgmCOs21LbkdRSpmAfCb2rR7w/JQFyxh8orlEV0WUr6S+tDBoH8g2jaIEFQfPQuEBto4ojV8mONXyQUeESBh8ynUdbgKggy39SXIDimp+88jDOtOJcK1I1P518kyPbxsPRLe9Uvv3a/DskfsXrFHnG5yT4O7QTbPoOGu+Fa78yKf2WWCKyiXaQeSXA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,124 +99,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 10:11:45AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/7/26 04:29, YinFengwei wrote:
-> > On Tue, Dec 01, 2026 at 05:25:05PM +0100, David Hildenbrand (Arm) wrote:
-> >> When reclaim discards a lazyfree folio, it clears the PTE but delays the
-> >> TLB flush. Until flushed, mapping a new folio into the now-none PTE
-> >> can leave some CPUs still reading from the old folio while others
-> >> already write to the new folio.
-> >>
-> >> This is hard to trigger in practice and would mostly look like a weird
-> >> use-after-free bug in an allocator that uses MADV_FREE, but it can be
-> >> reproduced reliably with three threads pinned to different CPUs:
-> >>
-> >> (1) Thread A populates the pages, MADV_FREE's them and then
-> >>     MADV_PAGEOUT's them.
-> >> (2) Thread B reads all pages to keep TLB entries cached and verifies the
-> >>     content of pages published by thread C.
-> >> (3) Thread C waits until mincore() indicates that a page is no longer
-> >>     present, writes a new value to it, and publishes it to thread B.
-> >>
-> >> Thread B can then read the old value after the new folio was mapped and
-> >> the content updated.
-> >>
-> >> One way to handle it would be adding conditional flushes to
-> >> do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY and
-> >> UFFDIO_MOVE ... essentially anywhere we install new anonymous folios,
-> >> which would mean that these places flush quite frequently on concurrent
-> >> reclaim.
-> >>
-> >> To perform targeted flushes, we'd have to keep some PTE markers behind,
-> >> which is also rather nasty and not an easy fix.
-> >>
-> >> So let's not defer the TLB flush for lazyfree folios, which includes
-> >> folios in VM_DROPPABLE mappings.
-> >>
-> >> To avoid flushing if the folio was redirtied or has additional
-> >> references, perform all non-deferred TLB flushes only once we know that
-> >> we won't restore the PTEs, right before removing the rmap.
-> >>
-> >> The downside is that we no longer batch TLB flushes when discarding
-> >> lazyfree folios, which harms performance, but is the right thing to do
-> >> for now.
-> >>
-> >> Fixes: 854e9ed09ded ("mm: support madvise(MADV_FREE)")
-> >> Cc: stable@vger.kernel.org
-> >> Acked-by: Zi Yan <ziy@nvidia.com>
-> >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> >> ---
-> >>  mm/rmap.c | 14 ++++++++++++--
-> >>  1 file changed, 12 insertions(+), 2 deletions(-)
-> >>
-> >> diff --git a/mm/rmap.c b/mm/rmap.c
-> >> index 038435994b99a..7459722d22d9f 100644
-> >> --- a/mm/rmap.c
-> >> +++ b/mm/rmap.c
-> >> @@ -2218,6 +2218,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
-> >>  	struct mmu_notifier_range range;
-> >>  	enum ttu_flags flags = (enum ttu_flags)(long)arg;
-> >>  	unsigned long nr_pages = 1, end_addr;
-> >> +	bool flush;
-> >>  	unsigned long pfn;
-> >>  	int ptes = 0;
-> >>  
-> >> @@ -2243,6 +2244,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
-> >>  
-> >>  	while (page_vma_mapped_walk(&pvmw)) {
-> >>  		nr_pages = 1;
-> >> +		flush = false;
-> >>  
-> >>  		/*
-> >>  		 * If the folio is in an mlock()d vma, we must not swap it out.
-> >> @@ -2329,11 +2331,17 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
-> >>  			 * architecture must guarantee that a clear->dirty
-> >>  			 * transition on a cached TLB entry is written through
-> >>  			 * and traps if the PTE is unmapped.
-> >> +			 *
-> >> +			 * If we don't defer the flush, we flush only once we
-> >> +			 * know that we won't restore the PTEs below. We never
-> >> +			 * defer the flush for lazyfree folios: if we discard
-> >> +			 * them, the PTE will be none, and a page fault could
-> >> +			 * map a new folio while stale TLB entries still exist.
-> >>  			 */
-> >> -			if (should_defer_flush(mm, flags))
-> >> +			if (!folio_test_lazyfree(folio) && should_defer_flush(mm, flags))
-> >>  				set_tlb_ubc_flush_pending(mm, pteval, address, end_addr);
-> >>  			else
-> >> -				flush_tlb_range(vma, address, end_addr);
-> >> +				flush = true;
-> >>  			if (pte_dirty(pteval))
-> >>  				folio_mark_dirty(folio);
-> > Dumb question:
-> > For the arch which doesn't support ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH, coud
-> > we delay tlb flush after the pte_dirty() check?
-> > 
-> > My understanding is that the ditry state of folio could be lost if other CPU
-> > ditry the clean folio through stale TLB entry after the pte_ditry() check but
-> > before the TLB flush.
-> 
-> Note that pte_dirty() operates on the pteval we already obtained through
-> get_and_clear_ptes().
-> 
-> So the order doesn't matter.
-> 
-> The important part is that get_and_clear_ptes() makes sure that that dirty bit
-> cannot get lost and that we flush before folio_remove_rmap_ptes() while holding
-> the PTL.
-Yes. Before folio_remove_rmap_ptes with PTL is key. Thanks a lot for
-detail explaination.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] selftests/exec: unclosed ready pipe write end deadlocks killer()
+  on error
+- [Low] selftests/exec: PID use-after-reap race between waitpid() and
+  killer()
+--
 
-Regards
-Yin, Fengwei
+commit 23767f2ac391c642d402bc0610b057c743b9ac75
+Author: Christian Brauner <brauner@kernel.org>
 
-> 
-> As long as we flush before the folio_remove_rmap_ptes() under page table lock,
-> writeback code will spot the folio is mapped and try walking the page tables to
-> rw-protect.
-> 
-> -- 
-> Cheers,
-> 
-> David
+selftests/exec: test when a vfork() parent is woken up
+
+This commit adds a vfork-mm selftest under tools/testing/selftests/exec/ to
+verify that a vfork() parent only resumes after its child has left the shar=
+ed
+mm on exec, exit, or being killed mid-exec.
+
+> diff --git a/tools/testing/selftests/exec/vfork-mm.c b/tools/testing/self=
+tests/exec/vfork-mm.c
+> new file mode 100644
+> index 0000000000000..43cdae8e1e7b3
+> --- /dev/null
+> +++ b/tools/testing/selftests/exec/vfork-mm.c
+> @@ -0,0 +1,363 @@
+
+[ ... ]
+
+> +	if (read(tell, &pid, sizeof(pid)) !=3D sizeof(pid) ||
+> +	    pipe2(ready, O_CLOEXEC))
+> +		_exit(EXIT_FAILURE);
+> +
+> +	for (i =3D 0; i < READERS; i++) {
+> +		pid_t reader =3D fork();
+> +
+> +		if (reader < 0)
+> +			_exit(EXIT_FAILURE);
+> +		if (reader =3D=3D 0) {
+> +			prctl(PR_SET_PDEATHSIG, SIGKILL);
+> +			if (getppid() !=3D helper)
+> +				_exit(EXIT_FAILURE);
+> +			stat_reader(pid, ready[1]);
+> +		}
+> +	}
+> +	for (i =3D 0; i < READERS; i++) {
+> +		if (read(ready[0], &c, 1) !=3D 1)
+> +			_exit(EXIT_FAILURE);
+> +	}
+
+[Severity: Low]
+Can this read() loop deadlock if a stat_reader() child fails before writing
+its readiness byte?
+
+Neither killer() nor the surviving stat_reader() children close ready[1], so
+read(ready[0], &c, 1) never sees EOF when a reader exits early.  Because
+go[1] is never written or closed, the vfork() child stays blocked in
+read(go, &c, 1) and the parent hangs in vfork() until the harness times out.
+
+Closing ready[1] in killer() after the fork loop and in stat_reader() right
+after write(ready, "", 1) lets read() see EOF and fail cleanly.
+
+[ ... ]
+
+> +		pid =3D vfork_exec_tid(tell[1], go[0], self->tid);
+> +		/* Look before anything else. */
+> +		size =3D mm_size(pid);
+> +		ASSERT_GT(pid, 0);
+> +		kill(pid, SIGKILL);
+> +		ASSERT_EQ(waitpid(pid, &status, 0), pid);
+> +		kill(helper, SIGKILL);
+> +		ASSERT_EQ(waitpid(helper, NULL, 0), helper);
+
+[Severity: Low]
+Could reaping pid before stopping helper allow killer() to send SIGKILL to a
+recycled PID?
+
+If the child finishes exec and wakes the parent before helper issues
+kill(pid, SIGKILL), the parent can reap pid while helper is still running:
+
+parent                              helper
+vfork_exec_tid() returns pid
+mm_size(pid)
+kill(pid, SIGKILL)
+waitpid(pid, &status, 0)
+(pid is reaped and recycled)
+                                    FUTEX_WAIT returns
+                                    kill(pid, SIGKILL)  <-- wrong process
+kill(helper, SIGKILL)
+
+Killing and reaping helper before calling waitpid(pid, &status, 0) keeps pid
+pinned until helper has exited.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D21
 
