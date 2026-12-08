@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC12A606A334
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 18:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 29D94606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 18:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3G2ObIp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnNGMBFT
 Received: by kanga.kvack.org (Postfix)
-	id BF0806B05B0; Tue,  8 Dec 2026 13:12:24 -0500 (EST)
+	id 450996B05B3; Tue,  8 Dec 2026 13:12:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BA1756B05B3; Tue,  8 Dec 2026 13:12:24 -0500 (EST)
+	id 38B5A6B05B5; Tue,  8 Dec 2026 13:12:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A42196B05B4; Tue,  8 Dec 2026 13:12:24 -0500 (EST)
+	id 204B66B05B7; Tue,  8 Dec 2026 13:12:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 813016B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:12:24 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 16F84A6413
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:12:24 +0000 (UTC)
-X-FDA: 85521610608.27.9AA3335
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A04686B05B3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:12:28 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 24AA4A01BE
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:12:28 +0000 (UTC)
+X-FDA: 85521610776.23.4751D37
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 52B574000C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:12:22 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g3G2ObIp;
-	spf=pass (imf11.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	by imf26.hostedemail.com (Postfix) with ESMTP id 79AC6140017
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:12:26 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lnNGMBFT;
+	spf=pass (imf26.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796753542;
-	b=ixN1hIFTevT5Lc6GPFQnWZ2abgVXxwkyU52QsxV1TUt7LVYT36Zni+pzqCvgy2nkrcMkDs
-	r/QLOos2ZHcTiJJ6KlYtk0X+QDAJzGFEq9WbXVNzFdUgXKRNctSTjx+R8/SUtWFfQLxoT9
-	1ysfScR8Z01jd4RNPaR8GFWU5FEpnwA=
+	t=1796753546;
+	b=KMhMZyzSB1rPoBRmBWOcUKQM00cZ0zfSJATPh144ncOhi9YS7VsFqFVmK1zUAoDiRzi0us
+	5WOmvwXp+NLGulug42h67z9HR8qqVzkOzl7e9U/CbZnr2HdBjVk+JLJjomadY/YrX0lrts
+	2O5pWegw+s7dSxFKSUbNeOH6nKay3Wg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796753542;
+	s=arc-20220608; t=1796753546;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bmDshwDZtYt50JkCHqxIgc1CFTkoZxXx+sv2pjumRKM=;
-	b=nNoxXN7XkKvxKQaSzfUaEc2TZLtKL3fQPq0df/tSLgRt1WzPagxChGsqXQcBS5ROMG5AvO
-	K10XqED7NCjPjc795xYVIJUGpXKiFWT+j/uEDvZvqZ+ijmOloHoGfREGv7goEQOSvq2CHN
-	ZreE6MynBAbbaWQW6TTRMe9U5fmr37E=
+	bh=vIYjSQHUNRfkgPhsC4guc1HpBBRviedMEXU9VuYuftc=;
+	b=0ytw7Lq/p7bgcbE/Y5FIMxVNR/7e7/lI2uZjwywimvSf8Q7ejiLyEZt00NvjHXqZQ7kXkV
+	YcMJLkBr7X9HJ5Z67kknhci7xuAtJXFcyivZuqcBv8kAVNB0e4EhJS9l3JIE/Zqalo6W7D
+	eqGPQTi3De21fCKW6wc33Pc/8uWbKRI=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g3G2ObIp;
-	spf=pass (imf11.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lnNGMBFT;
+	spf=pass (imf26.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D1CDF618C9;
+	by tor.source.kernel.org (Postfix) with ESMTP id 0258160E7C;
+	Tue,  8 Dec 2026 18:12:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02B151F0092B;
 	Tue,  8 Dec 2026 18:12:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3C321F0092B;
-	Tue,  8 Dec 2026 18:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753541;
-	bh=bmDshwDZtYt50JkCHqxIgc1CFTkoZxXx+sv2pjumRKM=;
+	s=k20260515; t=1796753545;
+	bh=vIYjSQHUNRfkgPhsC4guc1HpBBRviedMEXU9VuYuftc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=g3G2ObIphW2qK8FgRUwwYFaQpO1/eWYDzlZDwLtWNCOyyCqqySHiZJB87KDxTWi5E
-	 +n+PVkG1kCpaABg2sdoUEiMYeERBvVyXUAAjnCl4GW0Yjy/qpZewgnhz68UPn1i+V7
-	 hEC4fgFdZpoVR3hd4EDgPpPXbTLl5o7/4hmYI8UvtHu5sYbpap35eTMUMLM4TudWR9
-	 x8r56hrwgGuQ3IVjndm10nq2VW0rjZ0BTc87CcHRZXHSzyyIsSaB+8IyuZXrA9ZhAx
-	 VUomM+AgMdA+q43fo9AYyWE1ofwvOsZ4US59jU4iOZaoNjbR1i3FAvMzoiSekYdp4S
-	 4/cdn49zlvB9Q==
+	b=lnNGMBFTDng2gzMO00qqAVriDiyJ0z8dFTznMUQnyU1nHrjbhZnfnxcqRSsLOLQvu
+	 HYK5eOjN3ZURHavFt/FAuQY4zH2xpxrhRMe1xE1qSsraFgNHlh43ahugOGMw/+fzYt
+	 UlwWfQ48ncGvEjQV4B8Fi5JZGQdft7/XN6ei2YjD0/FgVltPgiRCjVuK+RwBNb1HsA
+	 yQlbipKIuaEdGi+pqAHCb7J9u4jt8EsiE5HmVwQQ+HCKSzMj/ADOVHJn4qpHsnC26u
+	 p7xnR7fmpd8ZgQ19lCOkvjKEas88sjtZpknbJeXWIDJpT7R6TnnqdDrHvxTz4f/lxw
+	 FY6X2VOoFg+GQ==
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Tue, 08 Dec 2026 19:12:01 +0100
-Subject: [PATCH 1/4] mm, page_alloc: use ac.highest_zoneidx in bulk alloc
- watermark check
+Date: Tue, 08 Dec 2026 19:12:02 +0100
+Subject: [PATCH 2/4] mm, page_alloc: honour defrag_mode in the bulk
+ allocation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-page_alloc-sashiko-fixes-v1-1-ee7f3bb197d4@kernel.org>
+Message-Id: <20261208-page_alloc-sashiko-fixes-v1-2-ee7f3bb197d4@kernel.org>
 References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
 In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
 To: Alexander Lobakin <alobakin@pm.me>, 
@@ -88,18 +88,18 @@ Cc: "Harry Yoo (Meta)" <harry@kernel.org>,
  "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
  Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.0
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 52B574000C
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 79AC6140017
 X-Rspam-User:
-X-Stat-Signature: nmu1k4qtsmywgtgapig9dyurii5gqfbo
+X-Stat-Signature: xersskqz6f9wig5w4hsp48gscmroxygy
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796753542-112179
-X-HE-Meta: U2FsdGVkX18lH49yu+8woUjsOwfOOdIvm8VuIyvTKqgtUfGYXCLK3TLXIxxZtZG0vW6Qm6qGcxT4FLU/iv8GpcucKv+9KRmZlA1703Nuogxanzdn3qtSmt516QCxvhK1uV/fEEbdotjTLs/gv4nLlxxbopq06XQs3ZAPTsQo2RK9Ig5yNYZdv/foSG+xdnGV+qkCHbPa24ruckxOhIlIrscl1JwWGYbfFjBSJZIWtfJuetmEFZyooLx4IsiNg55YY7AecXTV8PVSqa+50abY4V/MgXHNFN4FdWBX+SDWwXmio28C2nAi2FG3D9j1/kDXCaYq6liwO20b66tDshq1IcrHuYXRPOELMRt32UH6/iwXasrwRztMjA3IZFcbK8C25lJjd09p/JEWoAYbp3qnlP8/IwD+IskI5umLJGuWu/a1T61Db6U1w5XbLxriIC8hyTK9W3qHMVoWL1L3KuZqLI6zFAMuoGiF8DR/k+DEy2+Q1DOniP1l8FneXx44MEa9z7/fbE+e+01CXNBMx7etH2hpYC+DqUINge/Z4qAC3e0zRop8cW/8BC5PI8y+mReTRF3kYQH0eNGjY4yYrtWfA0Bse2RkuhpZ1NLkew5uF3ex5wzLLoAoOEzXz1sN+WhzweFwx/PGVGtvxkVxooA/DMpxG8yELLFp4R+B6XC3cplfYFPHdlaKs9PV91nRsedQ5KRZUUljOV54VWJhVYs9jadUPPbwjnOsJnrkv/SUK6R+y/oOu//tfkH6PCXhwzRp2xjJj9HASXFJuBZRD1qIi2zJiVNi6BaOH9/cZ7NvvSaJy0FwZ7TmdvHhbFfrx0GzTIytkX6EP8Ye6aVfAhQn1HdKq41vuzQA/oz7RFw0UjD39C0zIXbbFvd2u7qKRLDEuJmki8+6KWDFIP51k4uF9ULQCrUsXza4DaglIiYqLop6M3tq4avutjmGGj+rRSYrjCDwTrZ3YHTpG8JASHM
- N989KLqh
- d1DLzmKK15uj9HKrfEa9mzlsbFAVlGOqOHrIJDeykpP/VJVs/zyD6mmaev62OKIjnL8GTjiI9WciycdMpHLE5mjJdevX+IPj+w+3y+2G92BovAFDZ+3VJESVW/TF4JsGtp5LgHQx/x3QhA6ZQWM/EhV3ex0e8SnTv3iVbgof4qF5hhT999gJIZiGmpF8eKmHV98ABpwaJ1+SPoQBk1vjvi3gRvndn99XqJqKjlaOsYZ1KfGuUn1tgxuFZENPGkZuB9hHrCPvu1vyFRjsLbp8CulkI7qKAgjnn8PdRFpfhoOOtJHGieL5+O7qUcPh2cz2OsXm6m4FKba6F2mZPxp2wYCOTcSscX48WQC2zRk29BXfBPtajFdHRzIjvCX6cUi0URRvXnZUKqLI0BwXmf5Nc5g0BMN7HZ9d6jNB0z4ZByEfI76R1uQKwy3ePO1NtADNr3GS11biZhMhOyALaQDPAnCN/ilMYgLDciakKyBt9WdfRBFB3wA95xsnhr+G2gsxL5qmVOH5iqMVXb6GCVHln9Unvf4JNlhfMh8Vri1zcXVRiqt9uRibsfAMx3ICb8VXQD/Pgc4Y+cln8Pis=
+X-HE-Tag: 1796753546-591675
+X-HE-Meta: U2FsdGVkX19YWTc+i5LC6mWbXBvQPOMq8tqREpNvgSs69fYyE5HiJYY8w5Tx2Iro8d7n7QYiw3T49EYuOMRd10133z2ASpnpVNj3IxTNQIpXzd7Yf0BbLI7tqQ1p5xxeISCHkUhH+DLhxmr74mLeXvpafkH7xTgXkG/yjk7t1EYwymo/cnjOQf0UmEkIuCUiH11sD/NIeF675vh+I6QEgafxEB9mYYEGSGeyI0YUz+OnCJT6kg4z7cqWby4N3YzrVx4txoiYyyhvY9nLd1fePMZSHVRvymu/rx/zUDTvGkp/DtofUY9Keu/+QTaXGnyPyq4FirG2+a/XN0CpJ12RJ9Tbwq/4e/DO1qUUKeGPWWY4A1/yMGYrqz83W1A0EyMQ1IUFwstfMzpfB7MfrAKSIsRfugMKqmpay33wm6qE33yI+eV1MUnT8mBawqYCa/TiIUvfUODWBlsaS5loLwwtAAuVdZ2EFNYcWq6k8p80CUXCFwAfDKpqFBhAgHvUjrR78IJvnlmTYiisiQDg5Rs0xPaEfUzLPxqDK3NNlFIL/4jSGK2fpmbJYqkHQ+xG+FxRk3jXSy83lTUW13BtDh18l2yUh+ST/MVCULOsD+4LU4idhAcfnFNC5inyOdhJ21csEAJEQXfe54jchTd/j8ySFWF57gbyBc3UjxV3OetLrdfy1THANqvgVtXeT7F0vI0a5kc5gFl0ePfGlR5OMZqi7P+FJegxeGKCzWRYxPFkG1vfE/uxQ///ICWqlA39if/ofi/EMpbG8Flv0UyOtu7pAXRG6bff4dpWX8VQvPI3FvxZntsP3s9qve0yEvzb0R6omsdywIfNSQL2Lb3Sa4KXnNEWvlqmTquzQggOijMzrDAS+yZO2NdBUX9uRX0Dsi70HnhSEd1UmRjZV8bbCt++rgZOdpNYvjZERqJeasBYQWOX28Wv8MouqSLJI2kTDt7EHugcfYhgS2cAe4VtqFE
+ YQq/cexa
+ EEwzcCFk+o9tnir3kBxCHOIVUOnwqRf3KyB75z+XFFDWMz/faetj+DiCLqMqG7OJ8ArbP/0RwU2FLVg+I540mmHxe3idy5yPPdEWjGMMtZwbL87AjolXCuA5Np6grEnJv7M7lHT1oiJQzWFSmASTIJRGzHuJnNrBRxjjWN3pwmccEzsYRyYid6aVGh/dqawp144KjeD+/wt8rT/tcEIDtCovOTZtPgo9T1daib4mDj7la59bPcEN1nXMZDpSaJ6RWCPsQYyIFauklIOdfVsVG/m1bbO5ZsRC817RANEpRPM4/lNaE1pbt1DpDGg1uFVmsIc76ptoluELz6veYzAjn4prHrLblAx2DfDK+aB60zdJ9GPt/lPisyjbyRgo/co3tRqUMlGk9giBaYX5HbmRIFJupZn06jDDJkeUgTc7GGkQhrsntmXL4+NjNUxuHX2+FkjoObR2EO6WwUx4grugZ69Mhap3ZVa2g7L1Wz3LMLhQMSysYrL9/MCO3+m+lxk7ED/QjNYu2hb7V1uCY/8U79AFqPDbr82RpncIjQMdHP8wqoDGbJU2GK09ZUi3Ie0s9wTgzCcfrdEvOwqk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,41 +108,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The watermark check in alloc_pages_bulk_noprof() uses preferred zone
-idx, which might be different from the requested zone idx. Sashiko
-claimed this defeats the lowmem_reserve protection. That claim is wrong
-because we don't actually iterate over nodes, and for the node we check
-the preferred and highest idx will yield the same lowmem_reserve value,
-as there are no populated zones between them.
+Sashiko reports that alloc_pages_bulk_noprof() does not ever set
+ALLOC_NOFRAGMENT despite the comment saying that it can be set.
+The biggest impact of this omission is for the defrag_mode, but it can
+also lead to unintended ZONE_NORMAL fragmentation where the regular
+allocation would fall back to ZONE_DMA32 instead.
 
-It was the non-bulk page allocation which had this problem and which
-was fixed by 3334a45eb9e2 ("mm/page_alloc: use ac->high_zoneidx for
-classzone_idx").
+Thus add an alloc_flags_nofragment() call as in the non-bulk allocation.
+The downside might be worse performance of bulk allocations once
+pcplists are exhausted, but that's the intended tradeoff of
+fragmentation protection, especially with defrag_mode.
 
-Change it thus only for consistency, a bit simpler code and to prevent
-future issues in case we decide to visit all nodes one day.
+As a side-effect, ALLOC_KSWAPD will also be added, which may result in
+try_to_claim_block() setting ZONE_BOOSTED_WATERMARK. It's not wrong to
+do that.
 
+Fixes: 387ba26fb1cb ("mm/page_alloc: add a bulk page allocator")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-d5d47ae9-75c8-4360-b07f-3f3b3e0d53bc
+Closes: https://sashiko.dev/#/bug/linux-fefe4798-e704-4f54-a5f3-bfa0da952689
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 ---
- mm/page_alloc.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ mm/page_alloc.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index a5480f49c69c..aa905f8e4889 100644
+index aa905f8e4889..79c236636ca7 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -5251,8 +5251,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 		cond_accept_memory(zone, 0, alloc_flags);
- retry_this_zone:
- 		mark = wmark_pages(zone, alloc_flags & ALLOC_WMARK_MASK) + nr_pages - nr_populated;
--		if (zone_watermark_fast(zone, 0,  mark,
--				zonelist_zone_idx(ac.preferred_zoneref),
-+		if (zone_watermark_fast(zone, 0,  mark, ac.highest_zoneidx,
- 				alloc_flags, gfp)) {
- 			break;
- 		}
+@@ -5227,12 +5227,14 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 		goto failed;
+ #endif
+ 
+-	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
+ 	gfp &= gfp_allowed_mask;
+ 	gfp = current_gfp_context(gfp);
+ 	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
+ 		goto out;
+ 
++	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
++	alloc_flags |= alloc_flags_nofragment(zonelist_zone(ac.preferred_zoneref), gfp);
++
+ 	/* Find an allowed local zone that meets the low watermark. */
+ 	z = ac.preferred_zoneref;
+ 	for_next_zone_zonelist_nodemask(zone, z, ac.highest_zoneidx, ac.nodemask) {
 
 -- 
 2.56.1
