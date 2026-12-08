@@ -1,95 +1,171 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3330A606A33E
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:48:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86831606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:50:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=BetkuFGA
 Received: by kanga.kvack.org (Postfix)
-	id 1E0486B05C0; Mon,  7 Dec 2026 22:48:31 -0500 (EST)
+	id B2CA56B05C2; Mon,  7 Dec 2026 22:50:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 18A856B05C1; Mon,  7 Dec 2026 22:48:31 -0500 (EST)
+	id ADDBD6B05C3; Mon,  7 Dec 2026 22:50:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0A3A46B05C2; Mon,  7 Dec 2026 22:48:31 -0500 (EST)
+	id 97EF66B05C4; Mon,  7 Dec 2026 22:50:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id BBA4E6B05C0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:48:30 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2B5121C4682
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:48:30 +0000 (UTC)
-X-FDA: 85519433580.02.E025799
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by imf28.hostedemail.com (Postfix) with ESMTP id CF847C000B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:48:26 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=none;
-	spf=pass (imf28.hostedemail.com: domain of qiuzhiteng@hygon.cn designates 101.204.27.37 as permitted sender) smtp.mailfrom=qiuzhiteng@hygon.cn;
-	dmarc=pass (policy=none) header.from=hygon.cn
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 709996B05C2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:50:41 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D0A80A89B5
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:50:40 +0000 (UTC)
+X-FDA: 85519439040.09.B3EE4EF
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	by imf19.hostedemail.com (Postfix) with ESMTP id E5ADF1A0012
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:50:38 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=BetkuFGA;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf19.hostedemail.com: domain of cuiyunhui@bytedance.com designates 209.85.210.175 as permitted sender) smtp.mailfrom=cuiyunhui@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796701708;
-	b=4HGg7uGWstEydaz1jFJV7f36dg8wxOaJYbaSMR4pBcT9YjediJI2LrbaQpXFmCj21F1a+U
-	uvCvyHECqGvO1i4M1r8Cprqdh4YovZCJaKw3/X3mkipNzqhtNJBtIzUlUMBPqsQcs8MDIi
-	EMO7OHQIoZKmv66p7NyX73dUYmfI1rE=
+	t=1796701839;
+	b=5hcBrGLIOL0bHknBEihadOy65RUWdEv9B2M6Fub/CE+wrqDP/JaEMGm84ddpNXSOxQKN0B
+	v6K8b4skY00Ee9RgjkBAn1HeRZn4YMx62pGzLLCg+o1ZCbp/TxpkbwfPzmV1y74IN+CfxD
+	B186AVBuyuIIbGZX3DEzKnLVScrXVdE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796701708;
+	s=arc-20220608; t=1796701839;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references; bh=zPtZ0IkCsGAfqEoU5f7iWsHiENtFZUlSTppz5r8pfgk=;
-	b=2D+ETrqzli3A0YKoOXH0sfO/kovCRBYA627sbkgTWXCXBQzWBaKHVS4qA1SszJhOTswOO/
-	GSFgd/C0vUF+l227qPKcKy7kBOQrFJU1BIViIeGxv2nd6NyEKD0qRcjkby7jo2GK2zhUW5
-	6T/NGNGRp6UP9rNs+tLogXGBjO7FYhA=
+	 message-id:message-id:to:to:cc:mime-version:mime-version:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=YXxrfdsKWWlHQLiXccyRlH21PEk6yMnLSp7D/mVdSc4=;
+	b=bsQJtp/r+NWrlDSBehyhu1ZSc/boG5bLg6quwW5ZAm8Va82DNC8kN4bmoFonxEAVU39r39
+	Hmj41qqK+065+VbKjsqAHFCzRjUHLrI42QC3cWKyJq1RI58kkq+oClyTGxcb5J67+O/Nd4
+	C8u5dupq8uD/zi8LJCMTw298cQ87jvw=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=none;
-	spf=pass (imf28.hostedemail.com: domain of qiuzhiteng@hygon.cn designates 101.204.27.37 as permitted sender) smtp.mailfrom=qiuzhiteng@hygon.cn;
-	dmarc=pass (policy=none) header.from=hygon.cn
-Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jk4gl0PVJz3tLX;
-	Tue,  8 Dec 2026 11:48:19 +0800 (CST)
-Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jk4gh6fLzz3tLX;
-	Tue,  8 Dec 2026 11:48:16 +0800 (CST)
-Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id F0CED10724;
-	Tue,  8 Dec 2026 11:48:11 +0800 (CST)
-Received: from qiuzhiteng-2U-Workstation.hygon.cn (172.25.64.90) by
- cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Tue, 8 Dec 2026 11:48:16 +0800
-From: Zhiteng Qiu <qiuzhiteng@hygon.cn>
-To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>
-CC: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn
-	<joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory Price
-	<gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>, Xin Hao
-	<xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, Yuan
- Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>, Jianyong Wu
-	<wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>, Yibin Liu
-	<liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, <linux-mm@kvack.org>,
-	<linux-kernel@vger.kernel.org>, Zhiteng Qiu <qiuzhiteng@hygon.cn>
-Subject: [PATCH v8] mm/migrate: don't batch the TLB flush when there is nothing to batch
-Date: Tue, 8 Dec 2026 11:48:10 +0800
-Message-ID: <20261208034810.2845727-1-qiuzhiteng@hygon.cn>
-X-Mailer: git-send-email 2.51.0
+	imf19.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=BetkuFGA;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf19.hostedemail.com: domain of cuiyunhui@bytedance.com designates 209.85.210.175 as permitted sender) smtp.mailfrom=cuiyunhui@bytedance.com
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso1085971b3a.2
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 19:50:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796701838; x=1797306638; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YXxrfdsKWWlHQLiXccyRlH21PEk6yMnLSp7D/mVdSc4=;
+        b=BetkuFGAG8kY3FUfZ5He/NP29UK+rMZmQT+Tqjhm4eDc/udUSXAOslOcjMxHvEeGAa
+         yaHWzsXwfJOsGt/csJ/AKgC5dq4QS/uXvEpPbzpK39feejPI2Kjk4zBap05sprUhvj+c
+         6FGiKouZbc6RTarlX/DQyc9p3cYUaZudrwPVknvpM610jCr3wDW3gFQtJU8o5riSCsOk
+         8YHDR9avfLKDmfgJfaogJUK7ZnIS+b+yjM+S69blmUMImO9l6mj7be+q0DWiEW3qOoNq
+         Ktwd20ERRbk5hK77nai5lVYPZd16Jyag39b7pXfIcMGKqeXaQlywY+nkBcCpQbxq7kHm
+         XD5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796701838; x=1797306638;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=YXxrfdsKWWlHQLiXccyRlH21PEk6yMnLSp7D/mVdSc4=;
+        b=Cl8jc2Lzy+yzg1yMVguJubh7JO+SnrSqlNq3Xi0fdA6baqLsngZSf8J74rBEv25asZ
+         N2KmTIvYly8G/GwDow3x9qGK4OR6eEcXrVX5PgVlAUg6YCjRN0cKVedc92RCEVTZCvZI
+         X1bCTeuo6yPop3tNQZBZWSPrA1fdHX1cJxGWDShJitP2urdjCDqtqg+VZPFPF3yRyw2J
+         8krv2AikVyg/UmBfWZZVZPCCbQAHvO69KLmvjdHTw5zrJ13ViRx+FBZmhkTLBw3uC0/X
+         D7jvQzoTrh4aeTK71UGsvVdFzwy4q3ODxuumLX8+szfFkYKyB/MoL1qz9GlQXwEKHR9a
+         Woiw==
+X-Forwarded-Encrypted: i=1; AL+hErHXdtYknEVaewsOcy3g5FIbtevk0f/XSkT0q8mOOaqZgtWieYLmYQr9jb+nwv1295YahakJH2OyFw==@kvack.org
+X-Gm-Message-State: APuU4Z+T5bwq4cyc4bQ9lh9g39JwIS5bF+XDHxNnVQcfeLetnpz312g1
+	emCOvjxJ510YA3hJbHscrga/3KT4XzUgWZfDGKul5RROkD+PRmWgJEwJtESb9mKjMOU=
+X-Gm-Gg: AZFdTZcvu4t/eWs9QfDgfgL9sC7cYcNMSIvOCzjy5pgWtCBXXnmi0vQG8u8NJlkzVbz
+	8TJHcOzfECO5UBmsHRi9ZC9aKnlveO6x3YnBqx2RJUYu4FOfq15G7T7sa1zBoIRLEnqGgqm+Fbs
+	5hDDWwMdbvAvVs/mtvKrEz6hpkAWWKobsCkaaO0UHmsme1rEY9Ih6bpZ9eV2mmm9OzUM6rmNVmm
+	2PkVjuTbblaAqeVXYQ2pAQS40b0hzRPmtjyQJwFtGvA+ZB8LrcP4d968Nnda5qLnHjGH9pvQrLh
+	UwCCr/euaRMgPIecP29i1j3wYD0Zgsl9sXXxh+8YxhteL+ZAYDlwsXjT8RmCFT6eZPFXMdhkaVT
+	HeDr3fPDTylc6kg07Wr8hVkjZkaKSObkQhjrGiOVnzc+YF6EXoGQYWVyBcxA4VOJ1mRJyzLYLww
+	dorru2xH4ydriPNnI+Wg6MltaU66RSWeHSSTSvUPVFjo1CmjkNKy+3PP892JfplJ/kRf7M7X1Sj
+	xJ7MGRgdEOCDqhPoBq7ZDF0UIpnF491a94jZNLGIfORimX38rv6GgUcmB67H09OmLDFa0NEuGJB
+	5GhMMPXQeTpMbpTep5RURqvAh4R7hjW/eMgF/ebqnLf5C48POlEvSA4R1HKLJJYWI9k=
+X-Received: by 2002:a05:6a00:2e97:b0:887:1bcc:3c25 with SMTP id d2e1a72fcca58-8de2e5cdf66mr11771881b3a.51.1796701837583;
+        Mon, 07 Dec 2026 19:50:37 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.242])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fee00sm7043838b3a.18.2026.12.07.19.50.22
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 19:50:37 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	dennis@kernel.org,
+	tj@kernel.org,
+	cl@gentwo.org,
+	oleg@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	bjorn@kernel.org,
+	pulehui@huawei.com,
+	puranjay@kernel.org,
+	broonie@kernel.org,
+	cuiyunhui@bytedance.com,
+	dave@stgolabs.net,
+	david.laight.linux@gmail.com,
+	jszhang@kernel.org,
+	tglx@kernel.org,
+	conor.dooley@microchip.com,
+	thuth@redhat.com,
+	ajones@ventanamicro.com,
+	ben.dooks@codethink.co.uk,
+	rkrcmar@ventanamicro.com,
+	samuel.holland@sifive.com,
+	zong.li@sifive.com,
+	debug@rivosinc.com,
+	seanwascoding@gmail.com,
+	andybnac@gmail.com,
+	menglong8.dong@gmail.com,
+	cyrilbur@tenstorrent.com,
+	wangruikang@iscas.ac.cn,
+	atishp@rivosinc.com,
+	apatel@ventanamicro.com,
+	arnd@arndb.de,
+	nathan@kernel.org,
+	nick.desaulniers+lkml@gmail.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	qingfang.deng@siflower.com.cn,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: [PATCH] riscv: clean up AMOCAS handling in this_cpu cmpxchg
+Date: Tue,  8 Dec 2026 11:49:23 +0800
+Message-Id: <20261208034923.62248-1-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261207023553.4591-9-cuiyunhui@bytedance.com>
+References: <20261207023553.4591-9-cuiyunhui@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: cncheex05.Hygon.cn (172.23.18.115) To cncheex04.Hygon.cn
- (172.23.18.114)
-X-Rspamd-Queue-Id: CF847C000B
-X-Stat-Signature: ajae89yz6rmq7nx758efmgowr7688q59
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796701706-653156
-X-HE-Meta: U2FsdGVkX19kozvMGvroUYk6/XpW4gl2g/eSURYhGlXRgVJMfkAC5hNEYf0zaPxyeRfIKbQuq/MK2YAKuyBdDhxHrXwW/TLoU4/VdYjUzhtdNWKhTDUGuvSINTHRN8NWOvKcvOw7G3NAbZVR2+jcPOqmKJxbKTq1UHiqeqdz+VU8e5RK5O+1G2/G00uFVyoZjqnuWRdxPoG1p7l0NjPe0w7JmpHHc9gqqvehZXG/wNVHpzoGhNXydp6gSNk9VddGbgIKrrOTvVHmpCdpN4pAQ69m5g2PumfU2Xb7VUZCPk7PiWVdgASeYwrS7fwqf52C8YhnLVTfvxykkRBBdiaISaeG1SqAhqpTP8XFIOjjfyMSSbaEljZxyzTKtjFGeWdQFggrPIfJ/8jghzXLm5fbGV3r1JWkiTsUE2/DkVU0HgR3aWpXIptExHba599Ht0t9TuJnn6r88uXSpCO7EBArX3T6291lzg+VhH9oL+Ix5Eul9PcHXzuT00k8iwAwGpEVirzVbRGoG4/dv1LH1u1MOwgQgjMZl7PYO5bddBdhB3+6NhdxL09WmhcluiOUb+PvjWZhvO61YWhvAgnrQjOjjCVbdSXZfVf3LwNi8IcDlF7k2+D0FGn4LpnhAiTnEKTsKfjOOhb9yjN46H/H3iJpcN12DFu2AD9eFlOnyALiUSGqWr1S1fOSqFFrUX9XnnIsUP0H0rSfiWimW5YDgZTaAyWVzWOk/hdYDEH6rLeqeOnvBVoyPuvlWe4F/FDXGZ6rFKB5iXrWOsuEg1XPbQYqs1mbsUA5uD3qZQQia7EDlkl138R6vBsTPeZ1ZudNnKNBJIfUxM8W9emGJLIa1Dkl3Vy4FqP5tY/C2/JQB56Kb5iiy4bkpBIZZPYudI1YXjHqN2mV0kP87r3x28W/t+MRHZP2VQGu8fEzsHnQYVnxuXcGdBFoMR8XGwVDg5T5fqRqDfUpQfx6oNr6XJbhwEY
- IwNQUEzl
- ubDmv87bqpD1ateQPBmhhThYGjCdAFoWPAf2763ybDOWVkFhTyKHsvkKNGKWPqn3tz90VuSmdeQpR/XQY7jvj+eB/ufuO5/V1fDOlqz7i0P4Npu6O9jqVwA/kqAktiVEuIIuiOGNvL0eZmPEeSj15faU0/HvZF8t5HOYFLxBj4E9maJKfjugI2SyEBCa1OiL30gxU6rfD4GuRlufnyBLbBi/N8NfMWTcUGArOxfXD5433MB4SVtTv/djz34EpyWhOBNauQrxIgdOKP4gFeeR0NLS75+IoXaoHRpctrzX+xCUhZ3ZLTWPfRgQTh+yr5IByHQ3P/fwqOEstmI8Udhy1mOkFuOIORkl7IVDF
+X-Stat-Signature: 9srz6yw11y8huc6dyzdfm5ixme15f769
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: E5ADF1A0012
+X-HE-Tag: 1796701838-105165
+X-HE-Meta: U2FsdGVkX19o6jsuYqO5Tv/HgHifcvCtX0nLSNIU2FDnWmSXvBgUdQ2xH4NvrG8ufVSN0b6euRxn6OfiFa6p+LMQleNpzKhcjb/Iw6PdhZQJiQRkVSBJIZiv77Fi5vMeOm69Mtg/IPlkooqo4/AraDOJ2pgJSxGhkDZeK60ib7WEBaLS3xken+tbHNNuoL4pBi8WF4GAGMy1cNTV6eL8gd/cl777oNQIjefqjlyswVvK7ud+UVS/71Yuu9dZlRMwyDKpBgVz5olqUV59QHTPie8d9szwm0/gK1meYYV2dhAGX5KqM8llpPs7y9SyBe1nlgCP/axXjvTw/3CDggd0IoaEIazstHETIZ8mjTc/KWEwGVOALtOi1oMXo26tqF9y4Q7CEJfbjqESkjc2lfr/+ET3ZLKoK2f2LyJm4S0uAMB+2xJ/zUQWlXEMgHgpLFq2l7SGcGPgPtHidGf/06eRiDtk4O1f2TGN0zJWtxn+Ziji4Bc3VJXKl6nNf+v9JbQEtXDgausJ3q1bEvb1NBXQRkq+KFLy65Lr2v5rcnNsMu2+GTVO/5tjMEdORfL7rzkrrAFIV1LuQekOnukfjJHFdmbWT5/MmB0ShYIhS4EiD8rvjvamG2i5P5GNz6VBRZJtmP9080q9t4zjMr8jitTomwLHN9Tw+xlZvO2WB1h77BUwhXS9Kt/ecswHxpE6SMNns/gWu0yVEIAZy0yRQQZQE480poBd3PFGMBQWYI0DGj3RmFPM4/oiz0wAgYnV8ozMIkFwWFdAlybSCrwO5gO6KkzBcgdewhLnKyUiE9Cv5btJmnzCOTKUDGC6gdGvHtK/XsPuLVFxV1xvcWEyUi8uqd5KH2x4kMXUzYVDVJGwjOrB4WsFDjfwzvGp2BX12FkKWrAKr4TJpYtiCfmxRHl9HfZaAttbVpl4VckID+qgLwhrN0v87f88sKnk9T9IPjWoZcMNDSJ+d7697BJnnWK
+ 3BJq5xj6
+ ydqI/uOSOA1/7gZFBZm91K2GL6grrQO7Ic1YoQK+Zvnd6Kb0JWkotaZBsPq+PtrjEeq9MXsZ3myYG3xmcM1V9F16cTdGKzG+JYEdP/9SVg2B96sO3lDQnk28bYmLxV2iyiUoHE5hBItgwbq4GVMCgp2jKTScX2obEZiX+EMJbiBEUrcXHYvMUHGQoWa7R5NjwAPgNnu+A2vgjDgpz+QcAMa0tzBgy2IYRwbyuqXlcljjc7To+vcLiXoWZKBxAPGSagZmR2hhXRF+iEj0LoJZ6K5cvCaA1Pe9dynNFXg2BizoB2+EQfgLdnDdxLy7KgtHiDgdqhp8FBYmrXgrAzoGoBZkk9QlSNSdTiXJSgIb3DFdL4Ph3iXIfWmvoHih8bST6/p7L0+7DaKiG/y5uy8oFWE251C3lRCPIh9N2W4hjXEkAwzcmPXg4PGXSfrTWuVdcpCbs5M5iWv1M+JpFbdIB9LWctHCs5i8JtDhyQ/WJjIrfGdwolToz+7GiO5Q490eNeyMGp2oJQzhEf0hdGfWDcxip8bcWN/4Wly4ZVrns2utWL5y3s2XTz1syWngaJP4UMMNDARwfgy2bsBi6L9UriklzJ/l/63fmGuY1JST2E2q/sUATPkDc5e4wKCtMlYJQihwwISoPf/8phL1k3Xb9L6uJ3pocF+e6zJYWb/60JoHvREo9wAjbwpIQrIL3umQ7CkI5DzAZ3U5bwmMUg2bzju3PGoDUgyLyaBzR7pebMmLxwm3wxitC5RUcYA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,160 +174,112 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-NUMA balancing migrates one folio at a time. Since commit 7e12beb8ca2a
-("migrate_pages: batch flushing TLB"), asynchronous migration has used
-TTU_BATCH_FLUSH even for these single-folio migrations. Deferring the
-flush can leave the mm with a pending batched unmap. The next
-change_pte_range() call in the NUMA scanner can then flush the whole mm
-through flush_tlb_batched_pending(). Concurrent migrations can set the
-pending state again as the scanner walks the page tables.
+The native-width and subword AMOCAS paths duplicate the per-CPU address
+handling and operand constraints. This is a cleanup suggested in review,
+with no functional change.
 
-Repeated full-mm flushes can prolong the scan, leaving
-mm->tlb_flush_pending raised for longer. On x86, pte_accessible() then
-treats PROT_NONE PTEs as accessible, so migration must flush those PTEs
-too. On the test system, which lacks INVLPGB, arch_tlbbatch_flush() does
-a full TLB flush.
+Factor out the shared assembly while preserving the expected-value
+input/output constraint and helper interfaces.
 
-Choose the unmap flags in migrate_pages_batch(). For asynchronous
-migration, retain TTU_BATCH_FLUSH if the current task already has a
-batch to flush, even if it covers another mm. Query that state with
-try_to_unmap_flush_pending(). If no flush is pending and only one small
-folio remains, omit TTU_BATCH_FLUSH when folio_maybe_mapped_shared()
-is false. This lets try_to_migrate_one() flush a present PTE directly.
-Keep batching when more than one folio remains or the folio is large
-or possibly shared.
-
-The bare-metal results below compare the baseline with v5 on a two-socket
-Hygon 7447V (384 logical CPUs, 12 NUMA nodes).  Both kernels used the
-same v7.4-rc4-based mm-unstable tree and the same two Hygon die and LLC
-topology fixes.  The benchmark combined pointer chasing and allocations
-across 384 threads on a 120 GiB anonymous working set backed by 4 KiB
-pages.  For each seed, both kernels ran for 180 seconds with NUMA
-balancing on and 180 seconds with it off.
-
-             Throughput (million operations/s)       TLB IRQs/migrated page
-             balancing on       balancing off           balancing on
-  seed       base        v5      base        v5          base        v5
-  1013      17.41     27.88     26.85     26.98         207.5      29.8
-  1019      18.46     29.12     26.60     27.08         199.7      26.1
-  1021      25.57     28.33     27.08     26.85         181.0      29.1
-
-With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
-across the three seeds.  With balancing off, the changes were +0.5%,
-+1.8% and -0.8%.  The last two columns divide the system-wide increase
-in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
-in numa_pages_migrated in /proc/vmstat over the same run.
-
-Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
-Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+Link: https://sashiko.dev/#/patchset/20261207023553.4591-1-cuiyunhui%40bytedance.com?part=8
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
-Changes in v8:
-- Rebase onto mm/core for-next-fixes at 23762a6174f7. As David
-  suggested, use try_to_unmap_flush_pending() in place of reading
-  current->tlb_ubc.flush_required directly. The helper provides the
-  disabled-config stub, so drop the local #ifdef.
+Please fold this cleanup into [PATCH v13 8/10] "riscv: implement
+preemptible this_cpu cmpxchg operations".
 
-Built the x86-64 kernel and modules with batched unmap flushing enabled,
-and eight UML objects, including mm/migrate.o and mm/rmap.o, with it
-disabled. In a two-node KVM guest, the uninstrumented kernel migrated
-a single page to node 1 with its contents intact. Traces from the same
-guest configuration showed:
+ arch/riscv/include/asm/percpu.h | 51 ++++++++++++++++-----------------
+ 1 file changed, 24 insertions(+), 27 deletions(-)
 
-- Writeback: in the initial async batch, the first folio returned -EBUSY
-  without queuing a flush. The second page's PTE was flushed directly.
-  The page reached node 1 intact and no flush was pending at batch end.
-  The verdict uses the initial batch because move_pages() can retry
-  the first folio synchronously.
-- Eight-page batch: an earlier folio queued a flush. The eighth page's
-  PTE flush was deferred, and the pending state cleared at batch end.
-  All eight pages reached node 1 with their contents intact.
-
-In a separate 192-vCPU KVM benchmark with a 60 GiB working set, v5
-throughput with NUMA balancing enabled changed by -6.6%, -0.1% and
-+5.5% across the same three seeds.
-
-David's review: https://lore.kernel.org/r/67d6514f-13c0-4dab-82b2-58fb2c04d71e@kernel.org
-v7: https://lore.kernel.org/r/20261205103115.2552729-1-qiuzhiteng@hygon.cn
-v2-v6 changelog: https://lore.kernel.org/r/20261205062847.2517357-1-qiuzhiteng@hygon.cn
-
- mm/migrate.c |   40 +++++++++++++++++++++++++++++++++++++---
- 1 file changed, 37 insertions(+), 3 deletions(-)
-
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 7841968dd1f528e519d6eeeb4cc45229b06f2777..3f10c2fe8353b5db4d7c4f480f41ef4e7c1e484e 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -1229,9 +1229,39 @@ static void migrate_folio_done(struct folio *src,
- 		folio_put(src);
- }
+diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
+index 275abdd1c5a76..1bb2d7e5d992d 100644
+--- a/arch/riscv/include/asm/percpu.h
++++ b/arch/riscv/include/asm/percpu.h
+@@ -290,30 +290,38 @@ __percpu_xchg_case_##sz(void __percpu *pcp, unsigned long val)		\
+ __PERCPU_8_16_XCHG_CASE(8, .b)
+ __PERCPU_8_16_XCHG_CASE(16, .h)
  
-+static enum ttu_flags folio_migrate_ttu_flags(struct folio *folio,
-+		enum migrate_mode mode,
-+		struct list_head *new_folios)
-+{
-+	if (mode != MIGRATE_ASYNC)
-+		return 0;
++#define __PERCPU_AMOCAS(sfx, isa, ret_arg, pcp_arg, new_arg)		\
++do {									\
++	__PCPU_OP_CONTEXT();						\
++									\
++	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr,		\
++					pcpu_offset)			\
++		".option push\n"					\
++		".option arch, +" isa "\n"				\
++		"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"		\
++		".option pop\n"						\
++		__PCPU_GPRS_END(gprs)					\
++		: [gprs] "=m" (__ti->pcpu_gprs),			\
++		  [off] "=&r" (__off), [addr] "=&r" (__addr),		\
++		  [ret] "+&r" (ret_arg)					\
++		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
++		  [pcp] "r" (pcp_arg), [new] "r" (new_arg)		\
++		: "memory");						\
++} while (0)
 +
-+	/*
-+	 * Keep batching the tail if the current task already has a batched
-+	 * unmap flush to complete, possibly for another mm.
-+	 */
-+	if (try_to_unmap_flush_pending())
-+		return TTU_BATCH_FLUSH;
-+
-+	/* A batch with multiple folios can benefit from a batched flush. */
-+	if (!list_is_singular(new_folios))
-+		return TTU_BATCH_FLUSH;
-+
-+	/* Keep the existing flush behavior for large folios. */
-+	if (folio_test_large(folio))
-+		return TTU_BATCH_FLUSH;
-+
-+	/* A shared mapping can have more than one PTE to flush. */
-+	if (folio_maybe_mapped_shared(folio))
-+		return TTU_BATCH_FLUSH;
-+
-+	return 0;
-+}
-+
- /* Obtain the lock on page, remove all ptes. */
- static int migrate_folio_unmap(struct folio *src, struct folio *dst,
--		enum migrate_mode mode, struct list_head *ret)
-+		enum migrate_mode mode, enum ttu_flags ttu,
-+		struct list_head *ret)
- {
- 	int rc = -EAGAIN;
- 	int old_folio_state = 0;
-@@ -1345,7 +1375,7 @@ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
- 		/* Establish migration ptes */
- 		VM_BUG_ON_FOLIO(folio_test_anon(src) &&
- 			       !folio_test_ksm(src) && !anon_vma, src);
--		try_to_migrate(src, mode == MIGRATE_ASYNC ? TTU_BATCH_FLUSH : 0);
-+		try_to_migrate(src, ttu);
- 		old_folio_state |= FOLIO_WAS_MAPPED;
- 	}
- 
-@@ -1858,6 +1888,7 @@ static int migrate_pages_batch(struct list_head *from,
- 	LIST_HEAD(unmap_folios);
- 	LIST_HEAD(dst_folios);
- 	bool nosplit = (reason == MR_NUMA_MISPLACED);
-+	enum ttu_flags ttu;
- 
- 	VM_WARN_ON_ONCE(mode != MIGRATE_ASYNC &&
- 			!list_empty(from) && !list_is_singular(from));
-@@ -2020,7 +2051,10 @@ static int migrate_pages_batch(struct list_head *from,
- 
- 			cond_resched_tasks_rcu_qs();
- 
--			rc = migrate_folio_unmap(folio, dst, mode, ret_folios);
-+			ttu = folio_migrate_ttu_flags(folio, mode,
-+						      &new_folios);
-+			rc = migrate_folio_unmap(folio, dst, mode, ttu,
-+						 ret_folios);
- 			/*
- 			 * The rules are:
- 			 *	0: folio will be put on unmap_folios list,
+ #define __PERCPU_CMPXCHG_CASE(sz, sfx)					\
+ static __always_inline unsigned long					\
+ __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
+ 			   unsigned long new)				\
+ {									\
+-	__PCPU_OP_CONTEXT();						\
+ 	u##sz ret = (u##sz)old;						\
+ 									\
+ 	if (IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
+ 	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
+ 	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
+-		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
+-			".option push\n"				\
+-			".option arch, +zacas\n"			\
+-			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
+-			".option pop\n"					\
+-			__PCPU_GPRS_END(gprs)				\
+-			: [gprs] "=m" (__ti->pcpu_gprs),		\
+-			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
+-			  [ret] "+&r" (ret)				\
+-			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
+-			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
+-			: "memory");					\
++		__PERCPU_AMOCAS(sfx, "zacas", ret, pcp, (u##sz)new);	\
+ 	} else {							\
++		__PCPU_OP_CONTEXT();					\
+ 		const long cmp = (long)(s##sz)(u##sz)old;		\
+ 		unsigned long rc;					\
+ 									\
+@@ -357,20 +365,8 @@ __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
+ 	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
+ 	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA) &&	\
+ 	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
+-		__PCPU_OP_CONTEXT();					\
+-									\
+-		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
+-			".option push\n"				\
+-			".option arch, +zacas, +zabha\n"		\
+-			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
+-			".option pop\n"					\
+-			__PCPU_GPRS_END(gprs)				\
+-			: [gprs] "=m" (__ti->pcpu_gprs),		\
+-			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
+-			  [ret] "+&r" (ret)				\
+-			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
+-			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
+-			: "memory");					\
++		__PERCPU_AMOCAS(sfx, "zacas, +zabha", ret, pcp,		\
++				(u##sz)new);				\
+ 	} else {							\
+ 		__PCPU_8_16_LRSC_CONTEXT(sz, pcp, unsigned long);	\
+ 		const unsigned long old_field =				\
+@@ -532,6 +528,7 @@ __percpu_cmpxchg128_case(void __percpu *pcp, u128 old, u128 new)
+ #undef __PERCPU_8_16_OP_CASE
+ #undef __PERCPU_XCHG_AMO_CASE
+ #undef __PERCPU_8_16_XCHG_CASE
++#undef __PERCPU_AMOCAS
+ #undef __PERCPU_CMPXCHG_CASE
+ #undef __PERCPU_8_16_CMPXCHG_CASE
+ #undef __PCPU_8_16_LRSC_CONTEXT
 
-base-commit: 23762a6174f7c187362a51e959693a73970c43b3
+base-commit: 3e9715c757358569d1fadd1231c04667139d0055
+-- 
+2.39.5
 
 
