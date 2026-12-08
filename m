@@ -1,101 +1,133 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 72646606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 22:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD93F606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 22:28:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlUwCi5H
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d2StH+bj
 Received: by kanga.kvack.org (Postfix)
-	id 37C3D6B05B3; Tue,  8 Dec 2026 17:26:07 -0500 (EST)
+	id 444B86B05B1; Tue,  8 Dec 2026 17:28:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 353626B05B4; Tue,  8 Dec 2026 17:26:07 -0500 (EST)
+	id 3F5CF6B05B7; Tue,  8 Dec 2026 17:28:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 291136B05B5; Tue,  8 Dec 2026 17:26:07 -0500 (EST)
+	id 30B3E6B05B8; Tue,  8 Dec 2026 17:28:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id F11906B05B3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:26:06 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 70512120244
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:26:06 +0000 (UTC)
-X-FDA: 85522249932.10.5748BB3
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id C0B0DC001B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:26:04 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JlUwCi5H;
-	spf=pass (imf10.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 0FE9D6B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:28:35 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 96B4340221
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:28:34 +0000 (UTC)
+X-FDA: 85522256148.21.B13CF5A
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	by imf02.hostedemail.com (Postfix) with ESMTP id B078A80007
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:28:32 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=d2StH+bj;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf02.hostedemail.com: domain of ptosi@google.com designates 209.85.218.50 as permitted sender) smtp.mailfrom=ptosi@google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796768764;
-	b=lzI++YQyBtyd4oGytTBipGeZuq/0OaQOc2LK4PZoFkwP7ktYEyiLyDnyc95ClYqIXgspJy
-	ql8hSiakKaTQ/dDDH3gK//y9PiAkEoog/uG69g2zt+SH5d90cWcItbVpVH+UMPuTyjyLHc
-	Z/Ckdjw+pxlUS+LvWeCUsbN3WnSMtJY=
+	t=1796768912;
+	b=yBYyeJqK1FDAkcXUF1AkojP2uYcEV4UgOMxLXlytJx+8ZcK8s4nI3mz52dDPoB7JE7L7He
+	RIxT9+Lf/mM9NSTUkgED4ZnZuacbvVX5LCzr4s1Hg1oM6f2Qmtb4PmPaSW+sMy5bYcLhRP
+	MysIYCtFo1UHQHEpWM/CtLiHPpdyt84=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796768764;
+	s=arc-20220608; t=1796768912;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4XEKHZgawJKoXVJNRTUcZJ2b9LEJKKjfdCS4p9DZOKQ=;
-	b=humWBr1jWtg4PUqFRCG3/7uGC8GnQGW/QIH+XqLiVNJXu9qObuQ9erDm2YJ2PFNTmJvSnS
-	/KLa2AqQiA9xHW1WHlkDwrGjaR7baGx0X15dVk3AEO1yWKxJ0bZJaJNAn3gCDaqIAzX+Cg
-	Amljg5kifOPLsFt/8PPy5gHf6ExqrLY=
+	bh=y+klesjqG6C4/xzun9qXFrJAdLsPcQ8FYR2RHhyAZSA=;
+	b=8O953LNLLBnl6p3MB8bOG0PQnMEoWNnDlLYfKPmjN5E39VerrxqDZhLQgr5EW1cVIbf+sQ
+	uOMbc6TvoRJR6ajcbeUIR+YMkeZvLCK7pq+6xiM5rcSnus40cT9Es3DNzzlqwXnhowGjmQ
+	HltRWGuZ2G/NkMTb55gl6Mv6/Q78+yE=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JlUwCi5H;
-	spf=pass (imf10.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EB412611FA;
-	Tue,  8 Dec 2026 22:26:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206B21F00936;
-	Tue,  8 Dec 2026 22:26:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768762;
-	bh=4XEKHZgawJKoXVJNRTUcZJ2b9LEJKKjfdCS4p9DZOKQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JlUwCi5H7/z+r73S8vT6g1s3MgL4HXdRgRzJgMPFKQ7gGXHWBxIZES7hEvhohZT4w
-	 fkHcoY/Wzt/J1LgzEPfMWVI866XuacYSxl+eN13djnNiVf+KOxFpbFfGIm1PUvnHdO
-	 IUdHfk9zyJDjZeGQwVX991h/2bEs21WLKrMtjA7GZ9UxqoPrfzRm33L1RYba5snxyG
-	 4m0+XtWiUry71Ox/f0iLP11YnFMQDYGnNgGtZE1Qhtmf41sI1at0+UMypDN3eH9dxz
-	 WV+1+gNJ78CqYZvrJ4ic5CAgfpmmlaibYr+TPJCwOg6COpu3+VNog7kx/rQVElJXDu
-	 sUSsGKAtRbzKw==
-From: Yosry Ahmed <yosry@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Harry Yoo <harry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH 2/2] mm: zswap: Add folio_memcg_zswap_writeback_enabled()
-Date: Tue,  8 Dec 2026 22:25:54 +0000
-Message-ID: <20261208222554.1468689-2-yosry@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208222554.1468689-1-yosry@kernel.org>
-References: <20261208222554.1468689-1-yosry@kernel.org>
+	imf02.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=d2StH+bj;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf02.hostedemail.com: domain of ptosi@google.com designates 209.85.218.50 as permitted sender) smtp.mailfrom=ptosi@google.com
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5552e47aa3so33200466b.3
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 14:28:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796768911; x=1797373711; darn=kvack.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y+klesjqG6C4/xzun9qXFrJAdLsPcQ8FYR2RHhyAZSA=;
+        b=d2StH+bjMz4JD//znqVwPd6Jx0RRGaSQsuX7/fSvhZCAqyR3d/mZ0BtmssRqyOZUQc
+         fVckj8Krb3gyKyXkuTsjQru0G9nolHxFb7odNlV8Xa9Nvb4YlzQXKn+Bh4bH78pD8xhB
+         sLRUqgeVbXzb1eLYBv+JOmrRfF9TeZmJFRRRVoI6PBoD4wy0BBLbT2UPgwuMr6i8Aw4Q
+         qd4pLWbX6gud4EjwHSwUYHP7whL4ueNYtROyghjAi9BdBZhZwBWRuuK3i31wJuwbrk2R
+         0ulNXYx2+DAXv+63ljoiKWLyVDf0+Ukjk3xynqd8fwzH54G2XXoTfQnVCokAm6guhNvs
+         zv4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796768911; x=1797373711;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=y+klesjqG6C4/xzun9qXFrJAdLsPcQ8FYR2RHhyAZSA=;
+        b=2nQd0Z8N+eWUtOEoKQqP6rBWe222CejomKsEMBPmOgFLXdPAsIzHkcurBBHR2UnMq8
+         bEWFpux5kCWTuhEtD21v4X2VHsn9thHc2ghJKJ71zmtrVNVid0EJZi6Pc5+mN4AUL+9j
+         auTFOS3R5tsbVTPb7r+pcSRqkNzglhaqNV6UFcJ+42aXXYfo2NxCLx/BxuQiN4zzzHoo
+         nYgv90DzWPojB1V+VDKEL6dqVJb2icy+P5z7Zup0ce3i25UbkTQtw0CG+271n+R5Q1ty
+         m0RjYxQxJSiCHCYn1i/BFt0UdengvaxbYBs8t0m43DWXKrNYhprrx4KzRmstpEU3bPQw
+         /UtA==
+X-Forwarded-Encrypted: i=1; AL+hErHWK47Ij3wavjcH9r4Z2WteoJ0Mir5fS0kaMmXIH8RYvwzUX4p6PltFSKklpM/hnqs1YbfE5mJWyg==@kvack.org
+X-Gm-Message-State: AB4q+uFVWStCF5krVPNBhquhIqn7FtluXhL2GOQg0uL1RSLn7GVPHNXH
+	fGChB8a2fD3/iJ9IjCG/MghlrCKp59mbEGAI+IKGVJvh/lwruqm3pJwsnGTrTMHXwg==
+X-Gm-Gg: AZFdTZf7jQaO1Hxffp3NuM+dQLzp6Xc7D9xJ2a7sycPvCFfNpweyscwPx8QaJDWbw8w
+	KiuTZP7IrqGco9RdVeUhh9EPDmj6bQApwi7nVoJZ3u3pr4kwAN1RwfIi/0Zt0xwkZugWJ/V1B7/
+	8Wfd3dtN5fuala7xHH5kmAuDvZjcSUYkNGjo6Gy/zxXw8CmBi45FmqB9MD36QVSrZupgbAC5bqB
+	Gd51IBpcJTmWA9Pj1KFSX0sL+boIGUELx+T5zRls87+1XrtxR8q3gu1OsqELroQQtd4xmwLJUIr
+	d3UtE8+rcLJvpDlhWbYgNJHYcgbdnMr+gcTV1E4bsc9t+ZqXwF5+2KcC0GlzPOO6S2efbiYx0pd
+	79ii3mVq6k43QPQvc5AGAF8miiTC5MEP1KTnJx8/xBb+K1Hndlmm51F8tTapJmhgug2CAJG4pWy
+	5T2RV5bl1AnYCWcvi/SP68zCMunn0BEPsM3rt3L/MaELmkdqchREUCwmb8CALgoterYzsPu5OeE
+	asEUDb34um5RcvVAO2Ab6qoAnZqKbj+r28uiiJOWO/QSn3P5hXDvpyMGIWPKlQ0koZrw3zgNFFu
+	THc3tFg4VKsHvlTsBNzhtCJ0w3zAYQbMBYoS0S8CrrPHLNsWK39+i8DVAUxw//WF2MryWJTjLXv
+	3dAqq4mjF
+X-Received: by 2002:a17:907:7917:b0:c55:66c3:72 with SMTP id a640c23a62f3a-c5596236af8mr67897866b.11.1796768910732;
+        Tue, 08 Dec 2026 14:28:30 -0800 (PST)
+Received: from google.com (202.70.147.34.bc.googleusercontent.com. [34.147.70.202])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c98646sm17510066b.79.2026.12.08.14.28.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 14:28:30 -0800 (PST)
+Date: Tue, 8 Dec 2026 23:28:26 +0100
+From: =?utf-8?Q?Pierre-Cl=C3=A9ment?= Tosi <ptosi@google.com>
+To: Andrey Konovalov <andreyknvl@gmail.com>
+Cc: Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	Alexander Potapenko <glider@google.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Jeff Xu <jeffxu@chromium.org>, kasan-dev@googlegroups.com, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org
+Subject: Re: [PATCH 4/4] kasan: unpoison vmalloc with page-granularity
+Message-ID: <axhwxRrbALCq1Zto@google.com>
+References: <20261201-kasan-poison-pages-v1-0-6b262a1e4c2f@google.com>
+ <20261201-kasan-poison-pages-v1-4-6b262a1e4c2f@google.com>
+ <CA+fCnZenGVUkpvcn6PigumRk=aAG3CnZTRZnFHuFj2bXsOn8Cg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: C0B0DC001B
+In-Reply-To: <CA+fCnZenGVUkpvcn6PigumRk=aAG3CnZTRZnFHuFj2bXsOn8Cg@mail.gmail.com>
+X-Stat-Signature: maynu7pa4hcsqgeuagsam19jc7snf9qf
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: kz3gweq4koy1poinai1z4bazyxfswbys
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796768764-516826
-X-HE-Meta: U2FsdGVkX19lVAllMTM6lnZqTjT1z25KqWE0T2+QVEyb3NTVPGtWuMgxN511PTwoafBe11/8EVx7uTeXr0VGH1hi94512FKySPp+j6shIPt4pUtsY8TEk72pfd29cHUEWvQzJQeT9lS2xWpftQp60iG1GEg2K0LbLObUz2rI17YcV4a9jofTehTt/HgYFl08jPQz1TGhB8JEOG+uTM/85JcezSMynkRWyFGueXV4Wx+k5hsT8+/fguYqHM00JR6AoungaVaC+h3w7oMEk+YDcRBEd6npIdaU0q4W/th9NU2fqH1INKPjhdrGKBuPC1cTnW32Ys0LKFu2rNqrcilIiUCRR0URH/19iS69/Au+Df9Awrf5Ea75Ex0dJY7mSSDYE7jaF3qBld6ttgcbbdcQVvyOTCC/oHnw9oLcpuMjOsew3G9ofvNYH9KXy1zR9aIDAp23dkB7ScWTbeMdJf05uD1dwOL0DypuZyLVWd0U/lOTMgB1JB0rg+Z9wuQ2Fj2368LiS0AZuK6pW+kq6CDW2wtCAH/POejjGExgfyv94Pl2SnkT5MNDwTtEJzN+3ViMsO7v7aH2A4B6YgbnUdTqS7bnhktFc5Q10btUezKC3uAbnm5MagKubZ57rVI8tJrP9tqSb/V/chPcaN+nMzYN1bKMQzGaO45yRpYsIvw9R/T+UhLBHiXfcy9fZDdcfdhZZ6CsVjY69YyAjZjOZrBLH7R3YCmxOj6+VRTK7m9XhQAZx+jJU9+uYx46ONwmKC3Nq2l5/QeDMg+fh7jQiySHPI/5db8OFoLiF7ZUxIcSelJYAQDwAaM2/UdCJHi5QMnxKBcwLtaUcZcRqo7mA0Uo97YcaTr4dca6WgNTr4gbCaK59P099ieNaxpneWF9z4M2ukxmjyCsdNhtRyJpcu1waVVIIZaiN0zDR7dRBnDLGNRcSTGooEX6jnwbWe3GQYfyxh4+uSCd7JYRpeUgMfG
- PgUNDpAF
- Esv6gSc4fZxpcgGQPpBKfdl/Ac2LTAFF0z42bx8s9M3NEVyfQoFNHSpHhjpVUUhf06LHkESw10v4WlEPoh6fVr3afE+aVZGr4udJhkxNQ0XhkstHfpZnIWZQry/aAyFkrtqWUP6aw69rho6N2Q5NsJ78udN64Rumnb5on2EVlaINF1t2KYB1aYQKVpDhlcReprBimdE8+CL3JpJHG4bzGDBUCeO8aDHsjAnsmsPCwhgKIJLoXtOilX+fa+o52v0bLrOSnpu5czY9CSKedKrr1ZxRKq7F+HJ6s0uigyMgrkJ8BEZDbam+ZQXihIlxzYynrYv03YAhpPBUvK0ChIbWnbSsw5lQXPeVEgdkuJ/KxOyFjTqjSBr9VdTEZIzmtaSd0k6OiUWoERPKMxmjZjicJ9NanG/d+xHUQ2UOQiWnTRqeTa3OiPit31HWjxPgiDAQb+OLezMouHkdFOLu0xKSvOWBGQ+46ghow1s00JvLI00dAAIUmJ366pRmINE6mEDncH0qf
+X-Rspamd-Queue-Id: B078A80007
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796768912-664759
+X-HE-Meta: U2FsdGVkX18kVL+pntybson7sjxkvcOOsJkCYcMue/6BAw3VE3aUOHGPHLI2irdljDVYujBtVKpwtB7CAJrYVfI/1qlJWNPu0/Zc8DZFuJm3S9qUuZ0G69V3faDxPzLxSPC/TXWQtofCCUUmj573tV6QwrpcUogVrYACi132NBrh8sVurzfoHEJd0dVOY3HgNCFWraBm29C6VbDsu4fhkIU22+vFNcktuFroRbsd8EwpRAAU+VPaPWnqBZ6fryWU5SF9DcPUseG2jcRe95aoy4WMNA28xzVWPCJVljTHHx7k5DCrNRb6u5JI6cimC7DgWU95C76cR9w24pFekZOAehfPKo3C2wHUojXRl3P0+r97pJIEZadjiNrrEJGP9BOEnP8nrBr5r30q3vTgswcVEhNsHRP2KCSEu1zx6RublpvCKKqWbBTiO7vdnlnfxE4+5i/E6YmEsaOX22bmN2+CE1yHX1JkzdGn1sAnlXmQpOQEYcHKhp+j0v+S8Q+i/fmJh1PX7OoZ1ck8s7HIhchZrfII0DJE4+9CFkRpMvBqfHaSZZOXfh7hz0sU1npj/3cUt3kxrRQr7KDkjDYr4iHpL8Vijwez087FwqCR8GlmQA9MlQuRus3I9E0sf8G04g20K0Q0O44/ztmeFbDP0DxLoS0Zdjq8LNh9JRUYguuSriT3ZBp3h3KNNZgheLvnkqUUdBiyDnCc+LMH+02nO7meE1DeQ4ATsh9dqmt41LZQ/Eaw3HmV1dbruT+a5Pz52u4U0U08gWc+pSMoC1/Te7QdMaM9rQ4ZB8AQuRY5EH/iq+QC7p/xLszKSudqgl2Lcmylczc74gqktNxUWPj7SIXn0pQmvW1PyFQKdqRTuVH/ZtD6T2ytru5PoQAR+tng79GWBy/fVDNv/lFLcPATEG1qBtfoX9oyYTt7aGxs0XFS8zNwQ4ftBEc998O5Edc9fjpRJEWd+7THmCK+Siw9ggz
+ MhBsJskk
+ WNizoPS5MPfPDBg8MYYyLXVzk+Ok4C4oSm5w9ealB05H/xnk8wbWgniX0L+IqvwhaBCNwCLvWV2+eakP6VkUjBnZJRXfSYmj6CZgFZVBoZwskTnEunspq/vHwU4tfN7/FrCNJmDmxrbMcdAq3kuOUnbD6jbWS9KXJnDVMMR3tY7KPbKv1Sx5FiVzqww7zHndoz57t96zokqUcX4zQYVIyfIUbGXZJuaU8738Z4kwkulz8NngSlZVzbzxpuXRROCVKtgVH/CCaMT6rAC96vzXmc6KY4/6oUzrRhw7KtnlPBYtk0GQs6qaaalJZ8pmsbZZ7M6mqTCGEZ8Q6c388C/6/6BAn1rwfWsS2uB4gBBLYmrIS/zidsG/nKwdAYhS8IXwWxGELFpDEEhs46qEdsEiNFFTNkcqc8CvC1lqu2PsQZMfrgQIqw7iEgIpgaStTxwJ/YrIFvD19VTLoUIoc2T2Lms4CSPEVzGMxenk4lpy9uz4wdkhVdTZ671XhABVxzdie8jaogWF7eeXMYH70KhhVYtifgYJFKA69s+Sc0VUYAJ0b6FR/XGWSKFK8kbgWrlqQsR2O87Tho+Kn2G5yAJOGIHbFcId2iUPHiEQfntHfk+sL0qPMdAAHh5R5+F847n8QVXW9QwSnl4GUwk/5mKxvBIVg7982dZm0Arf3OiJBthBZ+aDZ361chRVxx6kQKQRBmF1F
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,90 +136,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A couple of callers of memcg_zswap_writeback_enabled() hold the RCU read
-lock only across the call just to pass in folio_memcg() safely, which
-leads to annoying to read error paths.
+Hi Andrey,
 
-Add a folio_*() helper that takes in a folio and takes care of holding
-the RCU read lock.
+On Tue, Dec 08, 2026 at 08:50:38PM +0100, Andrey Konovalov wrote:
+> On Tue, Dec 1, 2026 at 5:00 PM Pierre-Clément Tosi <ptosi@google.com> wrote:
+> >
+> > [...]
+> >
+> > diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
+> > index 8efe6b1f88a7..c25268b76569 100644
+> > --- a/mm/kasan/hw_tags.c
+> > +++ b/mm/kasan/hw_tags.c
+> > @@ -331,6 +331,7 @@ void *__kasan_unpoison_vmalloc(const void *start, unsigned long size,
+> >                                 kasan_vmalloc_flags_t flags)
+> >  {
+> > [...]
+> > +       if (PAGE_ALIGNED(pos)) {
+> 
+> Do any callers pass unaligned start? If not, shall we WARN_ON() on
+> unaligned start and then always do kasan_unpoison_pages() for the head
+> part?
 
-No functional change intended.
+Yes, unfortunately there is one corner case: __kasan_vrealloc() on growing
+reallocations, which calls __kasan_unpoison_vmalloc(addr + old_size, ...) so
+that it skips the older allocation while unpoisoning the remainder.
 
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
----
- include/linux/memcontrol.h | 11 +++++++++++
- mm/page_io.c               |  5 +----
- mm/zswap.c                 |  7 ++-----
- 3 files changed, 14 insertions(+), 9 deletions(-)
+I like your idea and this motivated me to look deeper into __kasan_vrealloc().
 
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index fe2381f858348..c0833d853da1d 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -1955,6 +1955,12 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
- void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
- void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
- bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
-+
-+static inline bool folio_memcg_zswap_writeback_enabled(const struct folio *folio)
-+{
-+	guard(rcu)();
-+	return memcg_zswap_writeback_enabled(folio_memcg(folio));
-+}
- #else
- static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
- {
-@@ -1973,6 +1979,11 @@ static inline bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
- 	/* if zswap is disabled, do not block pages going to the swapping device */
- 	return true;
- }
-+
-+static inline bool folio_memcg_zswap_writeback_enabled(const struct folio *folio)
-+{
-+	return true;
-+}
- #endif
- 
- 
-diff --git a/mm/page_io.c b/mm/page_io.c
-index 0d2bc0037b96a..065043fc48b2f 100644
---- a/mm/page_io.c
-+++ b/mm/page_io.c
-@@ -251,13 +251,10 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
- 		goto out_unlock;
- 	}
- 
--	rcu_read_lock();
--	if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
--		rcu_read_unlock();
-+	if (!folio_memcg_zswap_writeback_enabled(folio)) {
- 		folio_mark_dirty(folio);
- 		return AOP_WRITEPAGE_ACTIVATE;
- 	}
--	rcu_read_unlock();
- 
- 	__swap_writeout(ctx, folio);
- 	return 0;
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 19aea0d90fd2f..7e580cd9c812d 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -937,12 +937,9 @@ static bool zswap_compress(struct folio *folio, long index,
- 	 * to the active LRU list in the case.
- 	 */
- 	if (comp_ret) {
--		rcu_read_lock();
--		if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
--			rcu_read_unlock();
-+		if (!folio_memcg_zswap_writeback_enabled(folio))
- 			goto unlock;
--		}
--		rcu_read_unlock();
-+
- 		comp_ret = 0;
- 		dlen = PAGE_SIZE;
- 		dst = kmap_local_folio(folio, index * PAGE_SIZE);
+Specifically focusing on HW_TAGS, I note that
+
+- its call to __kasan_unpoison_vmalloc() really only needs the kasan_unpoison()
+  call guarded by kasan_vmalloc_enabled(). The poison_[page_]redzone() and
+  unpoison_vmalloc_pages() that follow are wasted effort because the first alloc
+  already poisoned the redzone and marked the vmalloc pages as tagged.
+- the shrink case calls __kasan_poison_vmalloc() but hw_tags.c makes it a no-op!
+  As a result, I think that OOBs could be missed (TBD if that's reachable)
+- the grow case uses round_down() instead of round_up(), I'm assuming because of
+  the lack of a kasan_unpoison_last_granule(), but that makes HW_TAGS re-tag
+  what used to be the last granule twice
+
+I was about to suggest that we replace the common __kasan_vrealloc() with
+"specialized" variants, like we already do with __kasan_[un]poison_vmalloc().
+But I'll first address the above issues in a separate series before introducing
+the variants, and then rebase v2 of this series on top, so that we can drop the
+PAGE_ALIGNED(pos), if that works for you.
+
+> 
+> If unaligned start is possible, we can still use the optimization for
+> the middle page-aligned part, right?
+> 
+> 
+> 
+> > +               unsigned long nr_pages;
+> > +
+> > +               size = round_up(size, KASAN_GRANULE_SIZE);
+> > +               nr_pages = size >> PAGE_SHIFT;
+> > +               kasan_unpoison_pages(pos, nr_pages, init);
+> > +               pos += nr_pages << PAGE_SHIFT;
+> > +               size &= ~PAGE_MASK;
+> > +       }
+> > +       kasan_unpoison(pos, size, init);
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Pierre
 
