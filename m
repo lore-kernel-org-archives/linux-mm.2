@@ -1,104 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02FB2606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 04:43:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5FFD606A336
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 04:46:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Oj6LGiIW
+	dkim=pass (1024-bit key) header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=BLzhz83I
 Received: by kanga.kvack.org (Postfix)
-	id 05A886B05B1; Mon,  7 Dec 2026 23:43:49 -0500 (EST)
+	id B35E66B00EF; Mon,  7 Dec 2026 23:46:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 010A76B05B2; Mon,  7 Dec 2026 23:43:48 -0500 (EST)
+	id AE6E36B05B3; Mon,  7 Dec 2026 23:46:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E652F6B05B3; Mon,  7 Dec 2026 23:43:48 -0500 (EST)
+	id 9D5B96B05B4; Mon,  7 Dec 2026 23:46:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C5BCC6B05B1
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:43:48 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id B9E6C1A0A91
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:43:46 +0000 (UTC)
-X-FDA: 85519572852.12.E264E31
-Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 78E3FC000C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:43:44 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Oj6LGiIW;
-	spf=pass (imf10.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 7C5336B00EF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:46:56 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2C13F1A0A91
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:46:55 +0000 (UTC)
+X-FDA: 85519580790.15.CC74966
+Received: from s1-ba86.socketlabs.email-od.com (s1-ba86.socketlabs.email-od.com [142.0.186.134])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 2A89B40006
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:46:53 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=email-od.com header.s=dkim header.b=BLzhz83I;
+	dmarc=none;
+	spf=pass (imf27.hostedemail.com: domain of 4504.82.1b02ef00004eac95.7a189058f49bd72f7a3295360e667a69@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.1b02ef00004eac95.7a189058f49bd72f7a3295360e667a69@email-od.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796705025;
-	b=SYYVh4Mp55qOcmvRKoUCMpYvBcRMLlcwxDG6sg7IaLBVgYOF4bQ+/4k2jBcKDQReVjWUNP
-	8oogsQgpZLq63gDIsOJRMKNHEHSijaHrOKusAqKUjIqjuAtshG/D6SuC2T1scoXkg4CpzC
-	0XyWzjFo2/EbjYmJh8fL2z9J2T73G9o=
+	t=1796705213;
+	b=TpSnW3Ix42YwQK1pekZD0ISf0ZsJq6sGtR5qahwI0pQmlxt+ZdkEtUoRXKrk2r40DDBSG4
+	x01P1wksZXpOkIxkWDdAhhjCpIj8cFOPPTyOKSmYWmoHsEuBH4vRZVJL88oy63uLnVVuZc
+	PB9W7V4ZEkAF2DTHBK7oXFrrPl9KI2c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796705025;
+	s=arc-20220608; t=1796705213;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=ZLOkXu2Lqy1wHYPPif8EXI6LcUITT0Em+eTymT/9ztw=;
-	b=DTnbPTfWeNk2FNXqhDciV6f7FEphcEHyQi9BKFhE720HCr0ddpsCNGffCy4kY1UaOrY97g
-	5XtiB14DDAoKk2XOZUTEu6REydzZGEk/Z8IDnLhT+PdmJHeU1p52mP/piOCr/Mj/DXHJUc
-	rUWfXAoHWOXY8hNRGQ/xnr0Vx8m1Zeo=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=92n1ez+t7jC4+sqIL6OLKpQbjRJggeni54Z7BxW95EE=;
+	b=HsaF0DPKS2R+5L1QbaGl7On8tD9VmPhx7RLfE+LGOVcfjGuUO+ZcwQRlaUMBMXdrs+uc+V
+	V63QXxiPUkf1xiA8+yKqNyOFugYnkHwNV0ujP28nH4NKCQzbbKxLCmFN5cW6AvQ3S8cSGn
+	1887jQ9kjNDVVzovdtmaeb9GGzT9uSw=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Oj6LGiIW;
-	spf=pass (imf10.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=eI7lmJB2wky9K7owq/y8PcNqEmGKiRB+l8ho2JKxXgI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796705022; v=1; x=1797309822;
- b=Oj6LGiIW3DEataNjprdYKfau3pk4q7BFp1irZPb5azz0Ro0oS1dPYR5RJQGVX/p9+xE0EKjb
- 0E7v+mYvjByNyPRAEZrkfg68vlilYzBMTSkZ+7G6vXElajs+E3nQCDuMPXz49foP9mKVaG2sP+g
- tiNUGOhR/0hKcAdzVXnSjA9A=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id ce3f16722970af87;
-	Tue, 08 Dec 2026 04:43:42 +0000
-X-Mizu-Trace-ID: ce3f16722970af87
-X-Migadu-Flow: FLOW_OUT
-From: Hongfu Li <hongfu.li@linux.dev>
-Date: Tue, 08 Dec 2026 12:43:05 +0800
-Subject: [PATCH] hugetlbfs: don't update i_size and ctime when fallocate()
- is interrupted
+	imf27.hostedemail.com;
+	dkim=pass header.d=email-od.com header.s=dkim header.b=BLzhz83I;
+	dmarc=none;
+	spf=pass (imf27.hostedemail.com: domain of 4504.82.1b02ef00004eac95.7a189058f49bd72f7a3295360e667a69@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.1b02ef00004eac95.7a189058f49bd72f7a3295360e667a69@email-od.com
+DKIM-Signature: v=1; a=rsa-sha256; d=email-od.com;i=@email-od.com;s=dkim;
+	c=relaxed/relaxed; q=dns/txt; t=1796705213; x=1799297213;
+	h=content-transfer-encoding:content-type:in-reply-to:content-language:references:cc:to:subject:from:mime-version:date:message-id:x-thread-info:subject:to:from:cc:reply-to;
+	bh=92n1ez+t7jC4+sqIL6OLKpQbjRJggeni54Z7BxW95EE=;
+	b=BLzhz83IkCTXVYwHVhe/m8cbUIFKSPRSyb2r3rtQycWTuYAnOykyq2XfK0iMtUy1zv/63/LOVYJg7mwqmOsRM/udrSfb5E9ERrxl54M4xBiHiO/DR03A94gOYDS89I9A5hprpCCWcGI354D9GgDECNM3zdtakZ7NLfMvQXrtImM=
+X-Thread-Info: NDUwNC4xMi4xYjAyZWYwMDAwNGVhYzk1LmxpbnV4LW1tPWt2YWNrLm9yZw==
+x-xsSpam: eyJTY29yZSI6MCwiRGV0YWlscyI6bnVsbH0=
+Received: from [192.168.0.216] (unknown [67.149.241.172])
+	by nalramli.com (Postfix) with ESMTPSA id 4C3482CE05C1;
+	Mon,  7 Dec 2026 23:46:44 -0500 (EST)
+Message-ID: <6cbc9ef9-925f-4e23-9888-9381f7c5d50e@nalramli.com>
+Date: Mon, 7 Dec 2026 23:46:43 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+From: "Nabil S. Alramli" <dev@nalramli.com>
+Subject: Re: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN /
+ POSIX_FADV_UNPIN
+To: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, david@kernel.org, liam@infradead.org,
+ vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, kees@kernel.org,
+ akpm@linux-foundation.org, acme@kernel.org, namhyung@kernel.org,
+ mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org,
+ irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org,
+ shuah@kernel.org, oleg@redhat.com, elver@google.com, brauner@kernel.org,
+ tglx@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261207025825.1253994-1-dev@nalramli.com>
+Content-Language: en-US
+In-Reply-To: <20261207025825.1253994-1-dev@nalramli.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBBA0avErBPMoLSrRAu1sSYiQyuC6O5ZL
- d/i/wsiBsIITXZBwIMi+SWhyDOwo14GZNQng+CiKgSXzPnAnJ5nb/WGrFZOYCmV4aaH1KwBHZ3
- fr+1+x91MaLd3Avf9AFzvGaVxAAAA
-X-Change-ID: 20261208-for-fallocate-79f2e389b0bd
-To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- David Hildenbrand <david@kernel.org>, 
- Mike Kravetz <mike.kravetz@oracle.com>, 
- Hillf Danton <hillf.zj@alibaba-inc.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: hongfu.li@linux.dev, linux-mm@kvack.org, 
- Hongfu Li <lihongfu@kylinos.cn>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796705018; l=1295;
- i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=vNvjJvUKsc2TCWtWFsSW93UofJw118icPh/kYhpNGSc=;
- b=6hOGw5ScnS51F+tDksnZO4JqihTEBEr1mPKOxCaQSXjaFRLh69Fg8kBKhUnCfS90UevP8DwXz
- lPXAPlX6TmWCZXyvi1NchGPdG53WPrtL1prMdudjgDN3eNLuVguXspX
-X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
- pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
+X-Stat-Signature: an9sur89nmqjigrp5xa79kipff1tqp4q
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 78E3FC000C
-X-Stat-Signature: a6cj3e6gnyeqqbzhxnt8r73kuwbc4jq1
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796705024-835193
-X-HE-Meta: U2FsdGVkX18k801nqjv1895ddky+k9YHurveMxPzHpbQh5d2UPFuz+AkU1I++dMhpEonkNDWhLtSVyB6b/NrYMougkzIBnErw21i0+hgHNlcDavFmBJT5/VwhFaJ82/hefO4CLIjuydACP8DGa6ag3cNnmD0ZiCKNJuaxyYBAmwLzi5QNqgStWV03i5xxZ82MJe9mPp2/Q8DmqR0o2OnoOucaNFanQcH9DWbOJc9GFkl8vpXCqNWD+pTX0/wTTMwbzM3r1RoGr04PLBgLEbS6ZIhP5thvTSkZ8BVfAneRB2/YLDnBAxaWcaPTo6iR2XZHWz/0aOgnrjlAy5TQMfBLaRCQyPJ5+i/KPhIgUuKqoq3Q6rJ06iEafEb4eExrQwtSILAvW0osGdG+U+XGidf5ay4fkQhYzetUO8dViJiUhHHJSXKdUGVIecjej31KjwfGkf+9T/eH6evmmwDhRRIomXlAdidI0QYrlhKo6FriP4LAPqIwhlkpmiYqztn+/cV0qth7AklsUc7QXfBoj/qPQ56oRmnXd9nhKCX2SgYHRArxPgO0O5qxs+b0nDTMg1jOCavIoZp7WjCFdNxcvSKHN2WU16aR+FUihLE6BrHR7WiytgHZDZOwkAithsXqKav3jDTethPiyq9i6iLDo3BQZxhxxSQuLOHgYzNhyx405evfKOTqdNtz0s0iQK351R2iyQoQtmCwS8+R2DKIZn59yI6e2gBMEmdG4sGumnEDEL609b/NWEhsoIXAw3B3mAJM/igtBpm2jDGoB9pbk1pAyfxD+7nPy1q2Ny7q476baRNmjuk5uqSfJzpv6vIaBcnkfI7MsaVa31nYtL3mCHTPlHKlowVh/zQXlxy63w5XfhS8wYGCh+WrT+mWCYaGFQ5A3DhmU10u3dm0UKIHVGGJEfWtOWMDixgGFAM+j1jTvDh7W5w+6SUeLiNS+zyJR8gin1ARhvfneejHB3sBsm
- 2vzj+69k
- Atw2QDIzX32bKaG3rzqdO656HrOAR3Sn3EY03Hse7U+YIeh8VkW5mgCiIGIHwXBTJD/Ru+gplkGOegU9Gd3BBXBW6uGqnVCdL0e/OVqyQzR5jlEplCD4HCXZ/w8Fs/qwyMN/EqQhUG7erEf+7HKFXli2sn4ckAKDAcOQTqwTxqoVRoFSrQ9Afc+B/utWpFppnVZm7+YgeMCnBQXVwvN59ONgFZ2we6RjXDtug3L4nsO2M8M6YcgObQANKkGoLkcVDpDFE4FE2uFb9W3DrAekVOHFDAxWpDX0Tdb27BnxrLpM2iD7Z/6i7bws4E0qCBJD1t1IB3wV/O/oJoHP49ohlrkzIxHIl1LYD2x1cjiISL9mzmfULRMAC4WfA8Q07aaQ5tPBD5BsLSM2iSNRqXzkN5zU9/aR6Vdj/7Q093ZvFGhQU6e0XXWOXa7MZz2OUlnUbWLRZGx5FOOUQquZuVcbtZ4P0GlvPt4bHoHSQ2RL+yf7IUftoOZhhVJzc+GgCbTNHWE+DQ8K1yQfkI+9cQbP+wusXVPJF9jUli9H+NaQVKkU/IzU=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 2A89B40006
+X-HE-Tag: 1796705212-152960
+X-HE-Meta: U2FsdGVkX19th4bMoy44WTSODakQ5vAMH3aLdwrpBv53KqdJujXdW4j2ZBcHHLckPhKqwwUo0w6ApuLHG0mjtY/7nuBc00E6Jzey2yATnpKbIU324TlGOzj7iUlROex2CqPTE18sQ1G8a8NsiAdk3BNg3kIjki7sgtM6a/0zgJaCa/czteGwddsmzJ8cowBHxgUfrykcD5+64KlmRGFfEl0Kn/z03ND3wwh1GqcdLQREzJXtEQFrP0D6Fu1G8pbJx7EiJWhgswnzhbwLsXpPk5/RD22ryXq/rge7j4hebOwbz0GNFT9iaGO16VuIEIXAggDDgUFtKFJeHRgzE27gUp8f+brmHsl4CpSU4nrA3HpJ/hyU/V5jnFISifJeidc2ZTJwdszLZy7dVzSPFlh6HFeQDDfsP2gSicY1HUcg22PcAkxCzdMJ8Rd4MkE2QVzwGK4jyI7O2ESbEztLx4gPt+3XN6YGZgvX4pbSUp5fcIQB05mQ1ta4u90r3k+MI0qQftTELf/GojialXeqP1yR4FD9gBoXFm9z5cyr2s8tModDUkp9TCeQi/58fBCrMgyLb/ysqI5SlAmmD81JhcE3H+qOD3nfbkU7M+kTQ8vNUi4S8yWghXhUhKSmtzch/gQgbX68BGJu4MbsyS9rjlUWHMY5dYBVX8PrkURcbp0UyhIKulH1yEI/5RlaAhpxJmsYw/s/LP/ledfUWdaiAGB5geLCaB6Mmd/LQPWh9TwOqyqyfQVIM3lunqFDd9Mt9M1GNjWA1vA/81PYmL2TmGquL25pWvKHKHiSoNDT0RQ6RM449TgT47IgWudC8W2RgQ2ZNZDDHnUGF72lsfEBK4okEMaPjMB9EHpx09BxKJRtG5pkaxlrA8WOCMZWclwdq1QzdxvpBlKqy/GTsbqKwVUzBL6dFIFEL5cgiOgKFXM8OWH6dPBRUGL0M+C0BDqXgeZkiAN9gsRcZ9skg0PfDss
+ nFUmJpsK
+ FudbX16Cu13NVAOOF868SIGW28UOWmWHFTQcrtS6BSSF6/x4Cn6BjM70flFFJhbmeMAqg2OJETirLAylmr1bZ3DU1DLrTbjrVjnvmbphw7d4hlD3PJrcewzNduDwJjZTeLjvFfP1XMu7NMAVJKLZhs+Z+rQCyZOygBXD4yVBELv+fwqgFYA1KIx2jQ25EFgjU5lww+T43vKVViUDK39GkrQZkIYwapRaWHRhw99LbeHt+hHWoK+7OwodSasvUSoU7waQSELzE6dngDQqlv2EaOu36eUy/IQIzW8ucX+dvZvUvl3dk2ZMtvH1+e7T4bAm2zEctSs/KeLGbkMW3fI0qqdXoH6bB0QROwnJL27clNTzVIiOHnKI0OctLY/1qFIITgJ522MF4udaRyEghuI+SordBIy54xYV8yjVbAyFL7pl/SfQAMmL+Hb7q0AjmYFgf2x/DZm7XQvSPUEjD6Dy7iIB1R+FB1UawZhTmN3nD0ZKHk6dbFOM84cLjuwbg2utqz0EkFqxl/F21mRzYMGoT78jqAxnc53Xp8kyfPkzyeOkRsfQXvEnDU8hHHAUUyEHBeqwTP4mq75S9VUn1zD0VZXIMfY0YqZ92oaW8PRGUx+aI8IIzhyeCU5qIvO1lQRdNU5ApHVFrV6PYZYaa2BElZ1RKrorZfb0ucJ4ZZQdwX/4VQ1Fq5BgUKyizvdt0o3Bpy9haD9a+8VHS15j9k4pv5/uveg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,45 +101,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hongfu Li <lihongfu@kylinos.cn>
+> However, once we introduce memory pressure, by using a larger buffer size
+> for example, then we will find that the pinned set significantly
+> outperforms the non-pinned set:
+>
+>
+> ```
+> $ ./fadvise_pin \
+>   --num-threads ${NUM_CPUS} \
+>   --io-buffer-size $((4*1024*128)) \
+>   --timeout_s 10 \
+>   --writer-init-disable \
+>   --writer-disable \
+>   --consume $(( (1024 - 256 - ${NUM_CPUS}*2*4) * 1024*1024 ))
+>
+> ...
+>  INFO 2026-12-07 01:48:44.759    fadvise_pin.c:961  - regular  \
+>    writer_ops=           0 reader_ops=     1447001 
+>  INFO 2026-12-07 01:48:44.759    fadvise_pin.c:963  - fadv     \
+>    writer_ops=           0 reader_ops=     3283220 
+> ```
 
-hugetlbfs_fallocate() returns -EINTR when a signal arrives, but it only
-breaks out of the allocation loop: the post-loop metadata update still
-runs, so i_size is grown to offset + len and ctime is bumped even though
-that part of the range was never allocated. Faulting in the unbacked
-range afterwards can fail with SIGBUS under memory pressure while the
-file claims to be allocated.
+Correction:
 
-Take the error path instead, leaving the metadata update to the case
-where the loop ran to completion.
-
-Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
----
- fs/hugetlbfs/inode.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index 6d31af57b74e..90e5c304e542 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -788,7 +788,7 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
- 		 */
- 		if (signal_pending(current)) {
- 			error = -EINTR;
--			break;
-+			goto out;
- 		}
- 
- 		pseudo_vma.vm_pgoff = index << huge_page_order(h);
-
----
-base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
-change-id: 20261208-for-fallocate-79f2e389b0bd
-
-Best regards,
---  
-Hongfu Li <lihongfu@kylinos.cn>
+  --io-buffer-size $((4*1024*1024)) \
 
 
