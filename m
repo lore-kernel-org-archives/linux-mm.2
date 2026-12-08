@@ -1,114 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C049E606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:35:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 138CC606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kY6339Ts
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jDQfvErg
 Received: by kanga.kvack.org (Postfix)
-	id 9C0946B05B0; Mon,  7 Dec 2026 21:35:40 -0500 (EST)
+	id A0F7A6B05B7; Mon,  7 Dec 2026 21:36:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 996EF6B05B7; Mon,  7 Dec 2026 21:35:40 -0500 (EST)
+	id 9E70E6B05B8; Mon,  7 Dec 2026 21:36:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8D4536B05B8; Mon,  7 Dec 2026 21:35:40 -0500 (EST)
+	id 8FDE86B05B9; Mon,  7 Dec 2026 21:36:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5DE7F6B05B0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:35:40 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id DACCA1C466B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:35:39 +0000 (UTC)
-X-FDA: 85519249998.28.8505F12
-Received: from mta1.migadu.com (out-196.mta1.migadu.com [95.215.58.196])
-	by imf20.hostedemail.com (Postfix) with ESMTP id AB64C1C0004
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:35:37 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=kY6339Ts;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 5C2D76B05B7
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:36:30 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id C009EA0AF5
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:36:29 +0000 (UTC)
+X-FDA: 85519252098.10.F0309DA
+Received: from mta0.migadu.com (out-35.mta0.migadu.com [91.218.175.35])
+	by imf25.hostedemail.com (Postfix) with ESMTP id CE00FA000E
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:36:27 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=jDQfvErg;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf20.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.196 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+	spf=pass (imf25.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.35 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796697338;
-	b=7RQWsRqvDtkIUfrY6a3KpuN3ddMdCwvbpfOlTLgYItJQrcxjLWeIM2t2X1DsdAZaFnxBvg
-	4ZItdFEmWzhN5f3Yfa8o7A2joQ0BzSWZ+StpwCXykScOK5LhIjBeQus62oiS7LrdKeyUsO
-	1e7l4RCo+OBJ+JkUY4eH0NTekUvR/TE=
+	t=1796697388;
+	b=hSTQWGPrT4YMP9fLVtpeg2/tD7SEC7iyfc+0KhEKPli+aRXfim9dGlIWqAAiOSLXJGjRva
+	B9jcrkvZjCP9YhObsUJ4voLiu6Zhel2P/xd7ayPWAS3gYnz2GW9JfBmUFz2nDFb45wMned
+	euMJ8Z1gxjmWNhS0FHQpb3kTziZ4qTA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796697338;
+	s=arc-20220608; t=1796697388;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tbDdJ3CAcVBeqktBYgAWVyI2S8Ys9PI5wXqEPXCQESE=;
-	b=uDXX6sp2j/IrVmTleQKWyfRQ91GYAtyhhHjgByJs/InB4SuZQgDQzB9pC7DtjGF4ggM7uo
-	JV5wCjYgsYs9WogxiVmBkfGDIoPdiWd2BYbmplyPK+rlf5sbBZBxptxNuvGxHRJFVm2cKG
-	VSeELQer0AjMwLp8PkGl+hU3yxyWM0w=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=af+PYif8rCzLP75t8dmgfPNe6Q/UzNQms2lXbxie7Nw=;
+	b=RVQ/Hj7wwDSYQeCdLtBaKuTzJnoSH6eImiS02zLaPj4XB0c+u48FkZp6pMh07hROQNicGw
+	8d0M7G6v6O/E5r8SW+06F43oNWc333SNz2h7NUfP77bZYRX7mcLex+sSpJYqXnGcUZIES1
+	9aseejW8LF+Q4uEMcSUb6W49nCMNZzo=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=kY6339Ts;
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=jDQfvErg;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf20.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.196 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+	spf=pass (imf25.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.35 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=vnRs9grqSJ2GpPujbmv7Be0gngqB140yuUu8b90jJhM=;
+DKIM-Signature: a=rsa-sha256; bh=FjHdwhlnKaEZnYMau2h7Xy65/v3580ZEGNJGpfwAwXY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796697336; v=1; x=1797302136;
- b=kY6339TsboxvOBdjcfTTIVvbnaiccU3BiGKf/zZfmJzwgYFEfjdVxVy6N4lSYnM/111DK5BM
- +ZQxwymhdVxaOtmahndbBdxKiS0evcG1xXyWr1aW37urych7uY7u5HWva5hymwnieRq221uhYnm
- T0H9Fm/vYcS7hbq9frqp6BX8=
+ t=1796697386; v=1; x=1797302186;
+ b=jDQfvErg+RqFgUcNt07XyNPG5TNhXwA1rEl86a36ILGWtZXD38AAWixKOeVw5psg4r6+nMaf
+ lp1f1r0Mck/aMtjN4leL6wQMPrCK4zIzN62v+rHKPAEXL9uVEkrl04ZLATutjI0vmfs2Y8w8JfK
+ s6CFVH6EP0+sZpM5ZElI5S8c=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id e1b6060bfc3b4a1d;
-	Tue, 08 Dec 2026 02:35:28 +0000
-X-Mizu-Trace-ID: e1b6060bfc3b4a1d
+Received: by smtp.migadu.com with ESMTPS id 62396d4743527cb4;
+	Tue, 08 Dec 2026 02:36:26 +0000
+X-Mizu-Trace-ID: 62396d4743527cb4
 X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 07 Dec 2026 21:36:18 -0500
+Subject: [PATCH v2] selftests/mm: allocate the charge_reserved_hugetlb pool
+ on node 0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <axdh31IhAVHrPvkS@fedora>
-Date: Tue, 8 Dec 2026 10:35:09 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Harry Yoo <harry@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- kernel-team@meta.com,
- linux-mm@kvack.org,
- cgroups@vger.kernel.org,
- stable@vger.kernel.org,
- Chris Down <chris@chrisdown.name>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <7F23A447-9C76-496C-8982-E14AB2A6F3CB@linux.dev>
-References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
- <axctWWujs0DKWQF4@thinkstation> <axdh31IhAVHrPvkS@fedora>
-To: Baoquan He <baoquan.he@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Rspamd-Server: rspam02
-X-Rspam-User:
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-fix-selftests-mm-hugetlb-rsvd-node0-v2-1-5f7f9fd2c12a@linux.dev>
+X-B4-Tracking: v=1; b=H4sIACFtF2sC/5WNQQ6CMBBFr0K6dkxnAoiuvIdhAXSAJlBMpzQYw
+ t2t3MDl+8l/b1fC3rKoR7Yrz9GKXVwCumSqGxs3MFiTWJGmEkmX0NsNhKc+sASBeYZxHThMLXi
+ JBtxiWAPe8zavOn0rCFUyvT2n21l51YlHK2HxnzMa8bf+548ICH1BTdtwxRXSc7Ju3a6Go6qP4
+ /gCx3DKLdYAAAA=
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Kurt Lin <lylin1023@gmail.com>, Mina Almasry <almasrymina@google.com>, 
+ linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
+X-Stat-Signature: zre1ssfkpgkgt41mt3y75prbb8f1bbbs
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: fty3fjznbt3r6pp4gppgs8xn43uqkh5t
-X-Rspamd-Queue-Id: AB64C1C0004
-X-HE-Tag: 1796697337-525839
-X-HE-Meta: U2FsdGVkX18hP+omx2Iwfo+WJi9Xg8hlWg9FVoxAA7D5xtfd/RBJ44z5g0o4PSJWIAYMdtaiotD2zPN8y8hkQ9fZtr5ZeT/G6mV5Wy542O/2vcmXsbon6sF8UbiVUH/X+Y5MoEDsXIrJCFerHjBKnXOQgBniF7fw4ghAx+8dq4yQVQxxz85vQZz9JM2sSWRa7W95eq1KZCreERP+1IP3FLfZNoZiDmKgNIFg1QLOncg4yEWctRf+VNf/+OWkcnwdTzFmFRwXJYOZnl2Lq2nOg/G7aqsL07dRGOrtQypVsiXiuLIuxNTE1YQwUFoG7MtwKu37WB6A9RG5Nr++Ly/vupOn0CQfHGSsCH/nWLWq27SHdfiOvMzEa8NGjJAh+5rqKy3v57NRRcnI38RkVSu6F5Onz9OKNYStHLq8c0+cQSGOZjhEUsHoyhBGwb//rTLjpjzdEbNviO/JIiwnaNKkmP/cvHYJvPE6r9+adc4MJombODNcBZN29NtQOh/Y35As5le/sEuNPWl0YtGXpoAq8VgdAmGZX0EBAARGq9M8Bj6cNxuH4B4x1kI+kSaJF8nEI5JYmjZO7jd9++hKKT9MKIkd95PiORLSqw6bDEvV7lPpkaPQuZzq6xXd1nWAAuIIlnba31hCIVms9rIS0x+ZKfrAQ+ooSpT0Q1JrjHBKZijFSKc1HCyV6k61kEJmDyD9u0YWAOPE6RFV7xYCAPWTXByPUsF56MCCl1XhMQrrU04zbvU8ISMsc2U52RYLmFYIdTL10ikURDFMe+mzbxhXhUrToZ6Gjshms3CSLCaC6JMbXPWkkUfAAK0+hYRIBxNZKPIpTKx5sJ2VU+4VBOG6sKwI32jm/T1d5FlsnclQzmhxKSHIr3rgFIzAB5Kx8nBKI9VtWen5Kpdg4vKMV2ERI7QHdrtOdamTYDZEevrYYQ0aO19wy6bam50O7h/mKzu+9rJBDbF4axsMfLge5nc
- XYD3Ihmc
- VfVbXP+euJgMLiazRE3p8+u9tgv5kGGCfaK05ncKu1KjdC4Zb+ql/45af/gBUVNStx0zjKmPfoepnqUwwSEk0AHmwj3apVjLaAtDqX+yNLK/TqYr4F8k1bNguoi//phBzqW9kLGFpzYmGjxPPkqjexYwOCxFrziFFm0GPGoINiGt8FdBT2JsQvtgt+LyJ+Xz0qcHz8WLCwkjRLwl6j+KB1onIeMpmN1m+TKXgg7s6rnY1DcLQ3ryQAtbc1WDxzXkqU5Ptb48QfU7NRtJ2T9ARiwFqd6yyzkZ3UQieMHAN2ColAShMEy+SpSYZGZQfkA3UykUOvVBgMUfXnprm18u3PoJ7jW/E4quZhB5YUcLfJET5Ko8dzvy2yFQO1U0AtnFEMi6DEy5ThjY8/7VaSBsM986lY/jN/bvVnLvJxqRccEnNHN1J98H8/PX84iAKwmbbDOGyLT7YKlngrZbfjfwvgey9xkSuucee3R7XaWns/Tko/cftalkal5gtBu7M7qD9KfWOo5iaBPi5VbVXysXKFKxqqCphQOnS5hqmFdX0zTvPYz+WFXAFsoYaJ5slSqnGxQ0SOihFMBCTv7tniYe1+C5Bkh1PDgUKKtUpcDUACHHwgaTyNi6YwtOXln0uBkd7cn+utzDLpupekMLFd2Sv0HPLoQ==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: CE00FA000E
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796697387-11144
+X-HE-Meta: U2FsdGVkX19P3cQclmfP0DCy4G1JdBafIwajJW0cp5o1/6QH/am/Lsmgp8VHm/QSNcJVZShQ6gbIDSX/N1O9PbuwlcH0EaGfzwc70yKX7KH2HIAACmndR32ETMmXSMi2onsXGicNmoIcw1/7982bEVS7g4cfqvUjXSuRw2rLL/ajmTySLD8eVM/982zgML1KEp1L4cw3iDykZPiV5jrLvVwbCvcgX/L50VFqilbmQwM9ZaHDNZMFXnXXyis9oLmhydbdD0I3Zhq/8mUozkI9U3BIaZamAgupooCnxm41Of5qESqC2htV9LdHce1ZiLVKLJbdE9psBFvHXQXlK8Nc0q0t+Iz9Q5JcAp1REsBdc4S/xVvkAhU5Zz/JWJajVrJCJ8B/E4TjCTm7H+uQmiMEBfTMYTXkCn0nHXaId3CP/7GiM6ZkF8k5+7YyBTax5g6n7JD41DKv43/6xmNMEL4acGsKHngxfHJGRw6qiqOpcPLRsloXJrWIUR4x6A5ylprrfYjdEDz3V1K9CKwdvU/ye4V/l/7ST7gQ+/yCo8yKwUxzf2Cksafo6HKFw+oNjDNUxLUmdJVAqmIh9VmdoBbOi3rxRzNLxb9mrposO0TUHi20aj4DljVuZuf9b885JhkAhNs3g+0CyrLg5k8WJUnggzpbmv9uzQTdwWXjZuNhLEXhckmccpuBlSJmHbQJ0yq3w5I0H6hnpvEy+8ADaXkwbH59IFIM3OacH6MloH7/nKn1OvmSUGpa2+E13TeYxGpQiy/8fBypIcrZyIYnuOchVOzpQ8/I4fiFo/XfQS34KGyYApx5z26rhzJyLnZ6FYHo0wtKo/NQmK6SnDmq6XhreIiMRYWrthl6HQt/h/Y9VNR5rvOSK7aM9ki1j5XCN1Qcb8dx8tspm7h7Nd+P8owHKEmkipHI/eIy1k8ZZ2rjskFLREFw1aZwRu1RLPaKMXNL+lRHXoVQJwGjh7LQ0eh
+ /bL437iG
+ l0frv+MrrjqMMCyr1zu0WTwvqB6V4o4vrk8H9bKFizJoh6WhXmpBo6L1v0RN0SKPUUz1hF+P9xgnhyAVNNT+ZnyVv3wUcYE1nOE50ko0gdjjIsITiaYKeFKp1bg9DRCqaRp018XFAT8351jkqf83Fbr/JxQr/Qd/5GLRuSN1p63Q1UcWHKJ3rUpqLsfqSkqRXygczpis+cjCW+cQr5zb45Vew8lY+5wKlYRSD9tTac4vh7SGEKRQgGoYLJFqCfXig1frZKMvhxi4vt44eJkpP8tn0zvYx1Kb1IVg+R/CsmwoguApsSY9MFHwI0+VDNpMf6IJ8PruAN4ntbP5Mdzm//mWCuLfznykCHrCwLA82QhCGIAW+pVUcgPBh6yL8GP6PLyqEm1e9+kNlAXAWkM1+6hfRijEWVfii6Pa60lVtc+keVsBahln66JDkf4c4ChG1IFKjBgUNUeiHk+O/CArNih55js3W6EYRJFHiWxC4LefLJYqFHE6fWGTUolJAgADmWb02iewPOWmP3yM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,122 +99,97 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+setup_cgroup() restricts each test cgroup to CPU 0 and memory node 0
+when the cpuset controller is enabled in the parent cgroup, while
+run_test() and run_multiple_cgroup_test() size the pool through
+/proc/sys/vm/nr_hugepages.
 
+The global count spreads the pages over all nodes, and a reservation
+made from a task confined to node 0 can only count the free pages there.
+With 8 nodes, the 10 pages of the first case end up 1 or 2 per node, so
+the 5 page reservation fails and the test stops:
 
-> On Dec 8, 2026, at 09:48, Baoquan He <baoquan.he@linux.dev> wrote:
->=20
-> On 12/07/26 at 10:12pm, Harry Yoo wrote:
->> On Mon, Dec 07, 2026 at 09:07:25PM +0000, Harry Yoo (Meta) wrote:
->>> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale =
-batch
->>> updates after memcg reparenting") made the MGLRU page table walker =
-apply
->>> its deltas to the first non-dying memcg to make sure they are not =
-lost
->>> on a child memcg whose memory might have been reparented already.
->>>=20
->>> This implies that the parent of a dying memcg may have inconsistent
->>> lrugen->nr_pages[] until the child is reparented. The deltas are =
-applied
->>> to the parent first, and then the child's folios and nr_pages[] are
->>> moved to the parent at memcg offlining, so the stats become =
-consistent
->>> again.
->>>=20
->>> However, if either 1) MGLRU is turned off or 2) all memory of a zone =
-is
->>> offlined while the child memcg waits for offlining with its deltas
->>> already applied to the parent, nr_pages[] stay inconsistent and will
->>> never recover. This also leads to inconsistent Active/Inactive LRU =
-stats.
->>>=20
->>> This shows up as a warning in lru_gen_exit_memcg() when freeing the
->>> child (it triggers even when MGLRU is off) due to a non-zero value
->>> in lrugen->nr_pages[]:
->>>=20
->>>  WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: =
-kworker/2:0/32
->>>  Workqueue: cgroup_free css_free_rwork_fn
->>>  RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
->>>  Call Trace:
->>>   <TASK>
->>>   mem_cgroup_css_free+0xc0/0x190
->>>   css_free_rwork_fn+0x121/0xfa0
->>>   process_one_work+0x98b/0x18b0
->>>   worker_thread+0x4e6/0xdb0
->>>   kthread+0x314/0x3f0
->>>   ret_from_fork+0x5dc/0x770
->>>=20
->>> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() =
-and
->>> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move =
-only
->>> the sizes. Move nr_pages[] during reparenting even when MGLRU is =
-turned
->>> off at runtime.
->>>=20
->>> As pointed out by Sashiko [1], walk all zones (not just managed =
-ones)
->>> during reparenting. This means __lru_gen_reparent_folios() will now =
-go
->>> through all zones, but the reparenting path should not be frequent
->>> enough for that to matter in practice.
->>>=20
->>> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg =
-reparenting")
->>> Cc: stable@vger.kernel.org
->>> Link: =
-https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
->>> Reviewed-by: Chris Down <chris@chrisdown.name>
->>> Tested-by: Chris Down <chris@chrisdown.name>
->>> Acked-by: Kairui Song <kasong@tencent.com>
->>> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
->>> ---
->>> This was found while testing Kairui's MGLRU-FG v8 series. The series =
-did
->>> not introduce the problem but patch 7 made it much easier to =
-reproduce
->>> the problem as it exposes a new path (folio_mark_accessed()) to the =
-race.
->>> ---
->>>=20
->>> Changes in v2:
->>> - Skip gens with zero nr_pages in __lru_gen_reparent_size() (Qi =
-Zheng)
->>> - Walk all zones instead of managed ones only when moving nr_pages[] =
-(Sashiko)
->>>  - I was able to reproduce the issue (quite artificially by =
-inserting
->>>    delays) without disabling MGLRU and confirmed it's fixed by this =
-patch.
->>> - Collect tags (Chris Down, Kairui Song)
->>> - Link to v1: =
-https://patch.msgid.link/20261207-mglru-reparent-fix-v1-1-b089a00a960b@ker=
-nel.org
->>=20
->> Now Sashiko looks happy, good.
->>=20
->> I'm bit less happy because I feel like I'm overcomplicating the fix =
-to
->> optimize things prematurely.
->=20
-> After fighting with Sashiko for a while, I personally feel that we =
-should
-> not follow Sashiko's threats and suggestions completely. We need to =
-find a
-> balance between maintainability, readability, and closing every gap to =
-make
-> the code bulletproof in theory. Sometimes, when a scenario is very =
-unlikely
-> to happen in practice but closing it would greatly increase code =
-complexity,
-> we should have the courage to say no to Sashiko. Personal opinion.
+  # write_to_hugetlbfs: Error mapping the file: Cannot allocate memory
+  # ERROR: timeout waiting for /sys/fs/cgroup/hugetlb_cgroup_test/hugetlb.2MB.rsvd.current to become '10485760'
+  # expected (10485760) != actual (0): Reserved memory not charged to reservation usage.
+  not ok 9 charge_reserved_hugetlb.sh -cgroup-v2 # exit=1
 
-My personal view is that if this is a frequent path, we should do =
-everything
-we can to resolve all the race. If it is an uncommon path, I think we =
-can loosen
-the rules.
+Size the pool through the node 0 sysfs file when the test cgroups get a
+cpuset, and save and restore that same file on exit so the pages on the
+other nodes stay as they were.
 
-Thanks.=
+Fixes: 29750f71a9b4 ("hugetlb_cgroup: add hugetlb_cgroup reservation tests")
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V1 -> V2:
+- Use node 0 only when the test cgroups get a cpuset (Sashiko review)
+- Save and restore the pool through the file that sizes it (Sashiko review)
+
+v1: https://lore.kernel.org/r/20261206-fix-selftests-mm-hugetlb-rsvd-node0-v1-1-f52abae8e812@linux.dev
+---
+ .../testing/selftests/mm/charge_reserved_hugetlb.sh | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+index 65065b1377b24..546f97193e53f 100755
+--- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
++++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+@@ -16,9 +16,6 @@ if ! command -v killall >/dev/null 2>&1; then
+   exit $ksft_skip
+ fi
+ 
+-nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
+-trap 'echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages' EXIT INT TERM
+-
+ fault_limit_file=limit_in_bytes
+ reservation_limit_file=rsvd.limit_in_bytes
+ fault_usage_file=usage_in_bytes
+@@ -112,6 +109,20 @@ else
+         MB_DISPLAY=$MB
+ fi
+ 
++# setup_cgroup() confines the test cgroups to node 0 when they have cpuset,
++# so size the pool there: the global count spreads it over all nodes.
++nr_hugepages_file=/proc/sys/vm/nr_hugepages
++node0_file=/sys/devices/system/node/node0/hugepages
++node0_file+=/hugepages-$((MB * 1024))kB/nr_hugepages
++if [[ -w $node0_file ]] &&
++   { grep -qsw cpuset $cgroup_path/cgroup.subtree_control ||
++     [[ -e $cgroup_path/cpuset.mems ]]; }; then
++  nr_hugepages_file=$node0_file
++fi
++
++nr_hugepgs=$(cat $nr_hugepages_file)
++trap 'echo "$nr_hugepgs" > $nr_hugepages_file' EXIT INT TERM
++
+ function setup_cgroup() {
+   local name="$1"
+   local cgroup_limit="$2"
+@@ -317,7 +328,7 @@ function run_test() {
+   oom_killed=0
+ 
+   echo nr hugepages = "$nr_hugepages"
+-  echo "$nr_hugepages" >/proc/sys/vm/nr_hugepages
++  echo "$nr_hugepages" >$nr_hugepages_file
+ 
+   setup_cgroup "hugetlb_cgroup_test" "$cgroup_limit" "$reservation_limit"
+ 
+@@ -372,7 +383,7 @@ function run_multiple_cgroup_test() {
+   oom_killed2=0
+ 
+   echo nr hugepages = "$nr_hugepages"
+-  echo "$nr_hugepages" >/proc/sys/vm/nr_hugepages
++  echo "$nr_hugepages" >$nr_hugepages_file
+ 
+   setup_cgroup "hugetlb_cgroup_test1" "$cgroup_limit1" "$reservation_limit1"
+   setup_cgroup "hugetlb_cgroup_test2" "$cgroup_limit2" "$reservation_limit2"
+
+---
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+change-id: 20261206-fix-selftests-mm-hugetlb-rsvd-node0-194b48c07521
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
 
