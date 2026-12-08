@@ -1,123 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6FEE6606A334
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:50:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E94A8606A336
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gCNzXvg6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKFkeCfU
 Received: by kanga.kvack.org (Postfix)
-	id 0C3EA6B05B1; Tue,  8 Dec 2026 14:50:54 -0500 (EST)
+	id 04E546B05B2; Tue,  8 Dec 2026 14:50:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 09BAC6B05B2; Tue,  8 Dec 2026 14:50:54 -0500 (EST)
+	id 026446B05B3; Tue,  8 Dec 2026 14:50:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF3D46B05B3; Tue,  8 Dec 2026 14:50:53 -0500 (EST)
+	id E7F256B05B4; Tue,  8 Dec 2026 14:50:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C5BE76B05B1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:50:53 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 45F58A01F1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:50:53 +0000 (UTC)
-X-FDA: 85521858786.10.A9DFD82
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 4A67140007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:50:51 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=gCNzXvg6;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id AA6D46B05B2
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:50:56 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 42805A762C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:50:56 +0000 (UTC)
+X-FDA: 85521858912.11.55617F3
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 37A7B1A0017
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:50:54 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=GKFkeCfU;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of andreyknvl@gmail.com designates 209.85.167.52 as permitted sender) smtp.mailfrom=andreyknvl@gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of andreyknvl@gmail.com designates 209.85.167.43 as permitted sender) smtp.mailfrom=andreyknvl@gmail.com;
 	arc=pass ("google.com:s=arc-20260327:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796759451;
-	b=QYvUyC36PZwqRJ/zGXvFJeyqhKvajzqQllNVfyLMgr+fgcPPVTd21iIh0Rpz1vAgdK5/HB
-	eyeBLLQtMA/kS/JB9TjddavrP0mRxMgSf7h8YYxV31LIHH/flTbhs7/LoHgZqTFcCLO85G
-	NPk4blulN1DLt7pCB2zJ6m9b3S2a6V0=
+	t=1796759454;
+	b=cFIr9k7mn6uOjQpLIfBfXrQccZf7pxHR4ANkaxRjMJ1ZbW4Ffc+amUMRxZbruolOAAXgdP
+	mcu4e6uY/DWZctVdk85KhJznorS8HfmQY9/v02Aee8SyXWcLwYoLaruBiRCl30nIii5TRD
+	GbdsZU3Ht/Ziv/19Mc0vlVRUCn3SR9I=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796759451;
+	s=arc-20220608; t=1796759454;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=z0H0ZF3AP7OObidziN1WC2oSEOh3lUes33VMaPfOE64=;
-	b=ziW5qP+0A/X2QEdXo3xw8UF8KW/m+231+P+rGPeHpM2jGbIbgXm9g7uiRcbBhFtPx8eAGa
-	ZvQ7FQhIdCzM6HTaWgjj7N0IZEbVdncs4O9tDKsT4tOBOInBtjJNLX4uAZ330im7Rktfdh
-	p3bsomkpj0r10w54D9VOcGKESx1rI+Q=
+	bh=NWtxY2pXDHeEeaYHilMaO8QDkI54dJy2R4w7kraOdXY=;
+	b=wZxdlMRzhBn+k/UeM3ioIGb9juSEV1pghx3tqHSyZqvtCwZDIqB3iQz/XN91cV7D0P3v2w
+	2bdmBqe+2JABPUHa/EkqkPnmfZ4PB0KKx+Ldsa4TLLVUj67BDkfcu3d81mbr3rz02tell/
+	ctAZtH3haJ9cwXxDslBViegxa40FQHI=
 ARC-Authentication-Results: i=2;
-	imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=gCNzXvg6;
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=GKFkeCfU;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of andreyknvl@gmail.com designates 209.85.167.52 as permitted sender) smtp.mailfrom=andreyknvl@gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of andreyknvl@gmail.com designates 209.85.167.43 as permitted sender) smtp.mailfrom=andreyknvl@gmail.com;
 	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a5476ed9so103676e87.1
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 11:50:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796759449; cv=none;
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso118311e87.0
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 11:50:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796759453; cv=none;
         d=google.com; s=arc-20260327;
-        b=Dzgm7A+lKejn3guy+Wt7VWQ8pvH+PonMiGqnt2yJRLVHco5R4DWIV88Vez4XtvNeTP
-         Afm5om+UcFqNgrXSCKxsjF/3++syhN/+HDQEFK7nDKroJrwyBL0LWI417OYKiBlsMd5r
-         uZSXXQw+0vmp9YOZkVCR3Mloo3uK8q4RKGfXDLl1ryXZUNI600Bex7Qh23kNNu2pG94e
-         efUWLxrsZ/vd/uyTwJ+1dUtu6a6ENGGyAhaJn9K+8Gqd9jK8eeUzYjxhKLco//fSE+zJ
-         ztyZczrO8F/g60Bvohx6TE76lAZWKXrCSJZS6exEqhgI/ZJ+krIWp9l8EfpKuup1Mkf5
-         uqkw==
+        b=H08ZXezyaOjQoaOSsJu+MastuKwVO/kwyAvDLKW3C1hXCEzhmzu6ln43INCdKqrSkb
+         4llRInHcHsGYnXr8/fEo6FjNWwG9sikKU1Z0N/MzEu73N0+yFY3P7BD7HQJGIEHmrkOd
+         /v/tT8RxbGVNqC4QLT/lDxYtr02532BUddzDQ0YNuAksAaAOuHKq/7hMNdl9BwqKW5/Q
+         Njw+swtkA4UscSIcEz3YVbZIWrQqveYaKJZF3ATFbWpM5jLk4Kuei5+JraAn6K9gaimY
+         1vwBEihg6FjziRKWuRq/sEDFd8j3z0+lN65Zxxy+WmghTGcNjuuXD8f9J2yq9DkRwllL
+         ZvmA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=z0H0ZF3AP7OObidziN1WC2oSEOh3lUes33VMaPfOE64=;
-        fh=lBs+oonPiegpteOv3u90hFG4H3PS0nDSw3ttq++sCEM=;
-        b=GmG9feVWucVid7Y/29N3evt1yb9+zTvdPgJ47QRhlgCN/MyR9alOwK7oA71IJFHCd8
-         rmSXlUj7gl+IgS3SorZXw3QMlaEcYc/a0nTBqnjGiHfrscgcnygahcCdNC7jvDMaZ4Sr
-         D8cRS82iSQwqOvEsV4SyOHkLxLy1s/vXp0zo0UhmmCvjkK4m02vD1dikwOU3M24YAC37
-         wsTbtMSmYQ7hbayObjHu6hizy65WglCPVZN5TKywF0XeaNBoPu/xhRSHx7rcc0lwE1rr
-         dttbYOIZvVGM6U5d/lf6Dz5kApx6UtMegMASWg8Q6v0CQvyfotRMOQZiwtpoDyv+NSeN
-         yX0w==;
+        bh=NWtxY2pXDHeEeaYHilMaO8QDkI54dJy2R4w7kraOdXY=;
+        fh=9heh6B0XT1xl10wNrcqWPGCpSnJhAZ9oVIQeLE+Ngjs=;
+        b=X1YBgJFk8sXkLqh9sDEEOCgwBnOjxqwOyf70n+hsdAzIYri++W7MjuD80hp7wdj8sx
+         DNEHr6ouGZ2t3miu18yUyL8plQFT1iLRuZGkJDXIomR77+hocWVb5ohJWCBqmjj7gYvl
+         QANVQaxANGyE7Bgts1lZ/QnJ+NX4cX8wVd2+IMgDgo0VG5yTAhsax+P0XxpWLPVdpmGq
+         mTW0nD/jUeC4irY13dSbqKRi4/c3/spoPBEhyEcaM252R1qfnbo4QekBd7rkYZYsMWXC
+         QJAqGEO4sS62gAMsDRYIoe1OgCZPQP8BzP80h3gBzyTUWvef8Wk8YHlQnJ+mliAQPYI/
+         evng==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759449; x=1797364249; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796759453; x=1797364253; darn=kvack.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=z0H0ZF3AP7OObidziN1WC2oSEOh3lUes33VMaPfOE64=;
-        b=gCNzXvg6RWeK49qyPsk3uIwI6uXIAT90rgqPZuLbOK2a6KLQUsuQL9bWXzCcaOLW5C
-         LrBTbysXBu3ji+Af9t4stCP7m5bIx8XUg8Umnsl/eKoJjEyCvMbGn2RVDso0BS8Xj4bT
-         P1jGrjLJ4sa1C89jYoAj8TXq2bIIj0vjA9v9pR70LVAE3NyIwIh90NzBF9rDTg1MvrQo
-         s0sv+TCJZkSfma1BT0LwRuAfxN+gGxhwQGVVFBgjXtG7Y5er3o644bTNFA3HR19iob6F
-         Y9eKjpPgk2HpEGYjZO+uHaSzBNb2VH6PCsnUfwArrlPOb3V0/DlVDeue2vGqSagEiOAW
-         h7KA==
+        bh=NWtxY2pXDHeEeaYHilMaO8QDkI54dJy2R4w7kraOdXY=;
+        b=GKFkeCfU1HAobfjYQ2WDJTpLuxpwEwaWgfidL16NPMicBkELqS00TuSk5yQk/6BNPf
+         OEn4D1+Yo5WvqMbOcluRXQqugOkSrq0Mc+oislRlepf09P6HFyl/jIAG4+Vk+Di7aO/h
+         cS9kFfpDogudQRZHEnvcIUX18jYHwt84FZyf9nTIoTuxWyzTTxoOU9Q/X+EATN+s+HpE
+         J7N1GM1IR6aDEGy+GV8dN5188dGl9A76R076RYpQ3neymlNQ3QWDtAIgzf08T6T2FWff
+         W91YcIRlL+vFmhN5XLp0beAIsdORH9RgIrUsvXNdZw+NUnD6DjcRlf4y/5YUnyxXNyld
+         MKPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759449; x=1797364249;
+        d=1e100.net; s=20260707; t=1796759453; x=1797364253;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=z0H0ZF3AP7OObidziN1WC2oSEOh3lUes33VMaPfOE64=;
-        b=P9rUD/7SHrJshUj//oLFxQrt7OEzDqo0jVfjukvQAon+GWzlaZVvSQ0tdw9aZEToU+
-         gp+u1DFNCwkyl325M8/cuuSDvRjqQQ0k+exxI/FuKLm9czyDl7dTu0WLLN+yENKiZh/O
-         jqGyyERAr8jf+DyixWPzqlvB7qNhaHL9IzJXVv9VclqJdAoy/MboXBX5NUrosqigJY5Z
-         smKtLgxrYqZTXrR5K+vAuX6tgUkrx6p8VM0ucA8AHePJz4FvcRkkgmcmC8nWsMCruNtZ
-         NRXER5ImFxwY4NMLFp7mg+Ob0bsG18cfERW3up7W+v+FCmNkf7p4LmZaGWOqmL1NMeNI
-         SQQw==
-X-Forwarded-Encrypted: i=1; AL+hErEWH0GqL6Mhj8Rc/yjisxe+ezbOJAFCTeZvwz+/CGmA0N/+uAD5a7ajnEwOD+Bb010mkk8f8igeJg==@kvack.org
-X-Gm-Message-State: AB4q+uHWSqjd1rFz99mGnYNWawCGsOtwDqo5/CSQucdbpQ4act/K+SLX
-	7/cGrV/Fqu6VOBaSPUNz+1kk9nmgude17Dh055qF5ufMkR7uJ2bWe+7JhZ9VXh3H3uWLesk4PVM
-	ZFKh+/jzpzRlMCyVpAulqou1rZLl+sXs=
-X-Gm-Gg: AZFdTZftXuphg1DHbJuxbMkAIc81uOkNw4RuBDatDsaRybyL5aiuHXtB3I5lkXDm37R
-	HMzq4qqyg6TRGfJ2Yd/2hgSrIMfV6LaNdvPOqMEKqRuURPKrjktgYy3V5Nm8pUER2ZmpQXUlmvV
-	QsidmcS6Eut0QYTDIUt+SYOMW0NEEs8c/qtx9oL9NrmEPTANOuGDxWaHIqVykS5g6HeVyd3Pr0+
-	vI4UwNKg5W6CaQvjjCorb4ixhhRAFgfhd1AAMJOaPa5p72NcpGij0iSdUbbKP61b1O7Rvnpp8st
-	7BE1aegyroAq68WeyVmUOjozfkaoK+hcD9g6xrkT9chFlStFLy5dKswYLIbhUeUM6oR5zBC1UCj
-	xYqrveG8OOaDdrH5qQB1Hxj5vbhgQ6x9hQpRLPHiP8oH3MsLVMuD0JZFMj+q6ozChCj7R
-X-Received: by 2002:a05:6512:3988:b0:5c1:4f8a:8f5 with SMTP id
- 2adb3069b0e04-5c3b4bbc6b2mr90149e87.25.1796759449218; Tue, 08 Dec 2026
- 11:50:49 -0800 (PST)
+        bh=NWtxY2pXDHeEeaYHilMaO8QDkI54dJy2R4w7kraOdXY=;
+        b=erHSP80vh88NrB6hzP8xI8ahfS+SBSp3kvvB0Ao6zRfIxPSy69uVqlQynBoo4psONl
+         kyuZD1mSBBrB9Ef79IJqb2UKvPOHFKJw9YMIHyT0ijpsd9ZA1HvrZr+aQYSN2rxV2WEt
+         XyvxcqIpVX/fMILOZIBR5TMZcZM3QSbAa27nNbkXjY9RCb0ROc4k9r1Hs/oDgH+hybJn
+         A4CC1kZEiUKtIzGFLCN87TGFqf0jfogxZkBhUAHaYN+dklgJ4dlP231dEKMNft+LIoDf
+         JvXhZhDPK1kjFFwVmyCWktQS+iWJdXQ1h4bJ0q81mnspsBaOyDZicBJ+ooEXRkJ4M/9X
+         wN/A==
+X-Forwarded-Encrypted: i=1; AL+hErGd2nAzRQyidDNRutS+TCf0om+dPhpAmXUkNph9z/zTlr1uWP7i1ATYGDk26tmAFi4yBQx8Cd8l4Q==@kvack.org
+X-Gm-Message-State: AB4q+uGPy5rO33c6I41aK6hJGj6W3Q9zoSYlkrSKRU+uRWmYYCB6Emly
+	p70XBfsMn63OUBwB06u0kGl0RgbGenkBCcN8ZQxTAwUQapsYvTFIoTeY5eqvs7d1IAUU/4S3php
+	9Qb+hhyL8YHV5JdzptKFsdMd5X7E3xnY=
+X-Gm-Gg: AZFdTZdZ1rXLNnpK7JTHfSQuwaeladR+jPXdUKWA5A7pHXC+IsQ9EEyKoKkAgY2bXz9
+	9YOYaCnqRMp6bzGA9/8IGK5fNSRCOp5UpvvDSimiHfmjTZRtomAAyFFc4UW2exaCROzfV+GmOs4
+	JaXdtJZ9G6PrXRzcCjLlf9XexEEyJddttEYIrFl44Qop3xLSkwmjSSFupfFmpW8A7Jo0IbTeYzr
+	T5HXNr1aCSxUuP/r5AjLo2kFkkP0g5gErtcElvcW+5ktj7lsjvNTJV8zolQQXf0SGwoA02GD9wW
+	HYgAEVU5WPJ04oa+CJJ9CU3AOPQpTXQL0ZoLK4jAr6ZjevFTJQq3t1Ts0cbBwbsyGmiVtxjhNf+
+	F21C8wS1347fL1P5XOvqDEB5mqb05ZeJdrQIG2Y07ztcPHcHX0N5V9Ko7I7MXA0IS/FnQ
+X-Received: by 2002:a05:6512:3994:b0:5bf:b7d8:dc0c with SMTP id
+ 2adb3069b0e04-5c3b4b7d0femr86625e87.56.1796759452472; Tue, 08 Dec 2026
+ 11:50:52 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201-kasan-poison-pages-v1-0-6b262a1e4c2f@google.com> <20261201-kasan-poison-pages-v1-3-6b262a1e4c2f@google.com>
-In-Reply-To: <20261201-kasan-poison-pages-v1-3-6b262a1e4c2f@google.com>
+References: <20261201-kasan-poison-pages-v1-0-6b262a1e4c2f@google.com> <20261201-kasan-poison-pages-v1-4-6b262a1e4c2f@google.com>
+In-Reply-To: <20261201-kasan-poison-pages-v1-4-6b262a1e4c2f@google.com>
 From: Andrey Konovalov <andreyknvl@gmail.com>
-Date: Tue, 8 Dec 2026 20:50:35 +0100
-X-Gm-Features: Aa3M54r8n2etk-8UDM_eXCVBawweWJ1fyJhVkFxhzsaDtF35NUXt4GZPrhSH5bw
-Message-ID: <CA+fCnZfuFwJbn9ZBNewDLH1UiuF_hyGLAuHi8RT7VbhRS=-1Pg@mail.gmail.com>
-Subject: Re: [PATCH 3/4] kasan: factor out __kasan_unpoison_vmalloc redzone
+Date: Tue, 8 Dec 2026 20:50:38 +0100
+X-Gm-Features: Aa3M54qi2lPFHz-B9aTdHROKvrwhHeaouDUU4ksdmYuJxDutk7A1h7H-wFGinyM
+Message-ID: <CA+fCnZenGVUkpvcn6PigumRk=aAG3CnZTRZnFHuFj2bXsOn8Cg@mail.gmail.com>
+Subject: Re: [PATCH 4/4] kasan: unpoison vmalloc with page-granularity
 To: =?UTF-8?Q?Pierre=2DCl=C3=A9ment_Tosi?= <ptosi@google.com>
 Cc: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
 	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
@@ -131,17 +131,17 @@ Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: d689qrymy3byepdhuoipdpi1e6ry8ix4
+X-Stat-Signature: qwffpf3w8e8qa8bcm8yda9x7enun8utr
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4A67140007
-X-HE-Tag: 1796759451-947871
-X-HE-Meta: U2FsdGVkX198ZHbwcM3dS0szEItp2sm5za7fIW/kx6MC3EG54pbVtpA1FJpr+0zqKAvaQkikcmAZ6E0pVDhtam16f2sA4g/DYELPfqrJlhCRoxspPX0MiXUEPPV4EUy1n8hL7G7lh8bPGC6vsAzjkIob3qvwjogZI4i/77TlVj7e95U0qd/xE+FEAo/vkQk6V11w0GOsUQRPeaScve0w1hNx0dnP1ZyoiI+zPHR7kDWLxibmT+jVEUGMLbBbsrifwKmpP4VzGE72s8Fkl2HvBagHNg6tmADyZT930ewxgShnn0TB6lz3MJbCBnWhQjQxV1rjgrYlMDKt52qP3X5E1ordtv/7s/alLPqGDTc3uGm89MZncSnb6OqVa0913Rv76Tufd8XyNi69R7C6fD2xbil0u5jNT/fQNGvTKlclWqoGlvJAUA2SWu6CU/W/0detPjIB17uUJ8j5Wj0VU+Jj9lT+GS2hkgbZVMZgnW5lhjZZLHvDq6lTUZerj2bkNWFg78yKjlbj2Hda2aF2KpFXzNWP9KVJg5r4sovHpq0z5u5V3KDjlItwNANkNls9mY6kXTz+DkHUsNviXXSz9dhDu5UuxBP1lbxQzCl6lSwqIZnpIUL/iqmzdGGB3jIRuAhx4bokMJLoLo1+yVRO9+VlLgXAG0iUXxF/+8mtz6IYo+MwLB82SU4tGwtAbgqBJu/Tp2+oHjN9d/IiwI8xu8+lA8yKDesK+gr9UG0pDqLO/sz2O3kKA0h7B6PUXQr4c/4zZc47ylS2OPzYVp7RtMmcuAFqVS+I9jIy0t1sWPS6x6mA4+SeN1SQuFjLsJWHqEWeARp3mor4SNk0Ii/d9ydyTqMA1tzGeDWFiTB+UB6MDT+icxZaxPVdjCd75VtQ84RuTohH0i0EX+K33gCGET5NboG8Ort1b/tGSQ44ttLonP2dPvYCIvLZDq0900G6oh0ODI5/Tb21Y7qSbR8IgAV
- rGawRl2P
- ejabTI+BD+KApTLicGQS4i8gVzDuKHG7ylSSbqtbl4rv9awjF8KDBgVX0HKwy6FOOyw0DDHY0yEcEnFzVsgoPa97bYD0zWN6KqpD0Um8/JRDUXfhXFkG++rIV3lc2n+Se9XylCibmxwbaefyI2fDCN/vChO/vP7UBT2d4aHpDd9s13Ydd4aWQqh+mkPO4F+Gx03+8vEaxfani9kChmAygqOMbclRzN88J2NBZdRy0uq6/Aj7xk7tw8iGMDiXexxhr2xFND4E0t9fhT4CBiiLISoaNLt7Bwt4mC0pHoxh6FKKQqyIcxVN9YNO18APa3E6HuNJR3thCzdYbcBFQjO7XJPV27o2c/RR6vetYm5+y1fEwUWyz2OkJj5KNAM/gQK3GNvm3UGGU7B48l5AKYokAKBrhWzmgZEFBMGejNB9X72fT42pEKgFs1DfiB1Bcs8gTzQcaFlJ3peP144AWGj8rfJb5qjdLKAZzU0OWpR5SSRtTDm/t+2USiqdsLD1ARyKAXwNeF1av6w7DVSSXJc7bnYbr8Pvfr8fV0DzFtoHVln+V8j52hF0ciOavJJObdI2igdtZXYfUuUiiYwNBXpjpEHAA1skNUR+qif9PRt+POU0pzxNTeDDT7aB8BuX3GEJ1pfUR237YBDkUzefFzuKheCgrITI4qc8Oti/nwcYllgrI4fH1jrEo+XOdl6W8LBsHZYsydT6MrOzKHt1xNOM6QtfN3TZG38mSuulOEGPUc5BBcF3vofOM6QTv9hPvEn2v69DQOcf4T1ASc4NzRrqRgUIdoSQPvlXI3hmPk2sVcP85WKQ=
+X-Rspamd-Queue-Id: 37A7B1A0017
+X-HE-Tag: 1796759454-971185
+X-HE-Meta: U2FsdGVkX1+zt+86tUjG1FyBjg/0GCAo6zGrkNM2aQRrXP43ery8KFUk/pGO77Vj2mid4ianDAmNN89h0GKgyBPim6vnHYBpOWYek5457Iz0tADGMUBkc5visH5TqKINc1aUTCn0M8JSM50aiJhwraLvqPwxErJaX5ca4zGD3vxJu7fb3Fb2djxAvYazJS8Gdi+cbjpHTVvqVHKPRKFa0s308NCRmRt20gUHCuQL0Pe628vTA3VxxIrbh5aGODogyJ4kM88nRhzhyv3aBmJIXORApIa7MwUSaKglLNerB6npDQc5oK326hYWTQrkWs5zqQ7sPcDuIVejFC5I4HTlozY0N8p8QOYa5s+oSxgsTYP3t/QSHlDybJbUcPYtDS2OIUFKdU8uzbBA8FONR5uYFY5eJ2oveUupx+FmGs8sm7omGo75PXOo2NmoqqTvTDGEpRxA3ogud6q3b09xW6TAju7+w4Htc7zSYlAowH9n0kc6VL4+XDfNqJAdw5CrL0/irOGLjyGp48yUmaKO1rxWF66FIl2Am3aPlK6RIcERCpFhNGn0li4NkspRjm8YF/yvNQoRZd2fzfrZYP+MeMGVyk3r1yXSpHYAKLlffjWK+VvM/rjt+QuC5PcDIoqCOw4DAdknob6olITqD9hmi3kJx26olqSJ9gVO6duZdcdKPMWGUUQbHMaNq01K/XIGPf93Rh10wh0oKJ7gxvB+zriOsyWb5/+x2aZiumUB4/jjX3fer1MSlS6t+MM8jaDluTeO/KNHNshGunhJgmngw/8uKnNA3e43mqASycjHUvSPw2NN4JT86m0BmDSTSaIfrRiACFImgllJ/3PVQ9Qt3xq3NqshUd4ytkrEz9eBsalgj+HRjnJbnqwSIss10WEATOXV/4pVcR38qGStHTkHhn3xAtdFp+rkA1u1lCAzxgk6e4w60GZemh8KJnGdzbYZaSCjBap6svv3tprFE5pTTdc
+ 6bcNnf0s
+ FKY9C1ygg736D4VoOIMwH4VWEVFN5pXj+o8z8w8h/2wh89MgVJXgxAQWqLz/dVkOe5rQtbgcJaVU86at6YRIzpC1psFwHFvkEBonEeImmHxXtDpEpzzqV1sEpDOCaGGQPkHmrO5qMSFaVCG7o3xfP/DFvyPsUo6iqVbUsIeOgvGmOBMJNWy/TiALnLDv1lP/aQWMOal5vjRo+31L0MLa5mc1ma4clqctnhVC3Xw7azFnzNMQwqoR+l7GBcMEdLJOOSgZIHESLRxoaYCPKLSmQzw3+IojZPdGrNf2gjQfBS1TK1AxrREm+SZ4QnrqV48xxv+8yRD6Gvv9HoGHMByoYTB4fJIQVZKXz5/ioTDNGQqa+9BTgJG5s/DWMW8hRAaVOg9fLGfsH6FY80mlN6wZ/bE/c+sMI/Z9sdmNBo6kPV9XQ4I1GHqDt0GiSSCDRt1nq1/GoUWv7d4TyTQG4EPmRT2XNT5JvwEeI+t8/Nu45eiFEvvcsLDkkpNlFkoe6QkIq2Cca/bR/GRPQuhpcyirTJj1bs3Z/6CP3154e6sSHezmGkVFinNMk8ByrnHWg5bA9MybvQMovj67HaUaOSpGcuty+V/hulsYfXfK9r8/VXqiv4Fz8arttiXYcbs6cNfXZBuZDNPxfwf9jC1MFt/rcx8ItOPCHkP4zJIIGUAQT9k0W7TKeXY7IT84f6D6UpS6KfZGtsFentnwzlQPb5msMaNii1w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,92 +153,57 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On Tue, Dec 1, 2026 at 5:00=E2=80=AFPM Pierre-Cl=C3=A9ment Tosi <ptosi@goog=
 le.com> wrote:
 >
-> Add a dedicated function for tagging up to the next page boundary.
->
-> Dedupe flag accesses with a more concise local 'init' variable.
->
-> This prepares for a change to __kasan_unpoison_vmalloc, to improve
-> both reviewability of that patch and readability of the final code.
+> Use kasan_unpoison_pages() on the leading whole page(s) of ranges that
+> are page-aligned, which is very common with vmalloc() allocations.
 >
 > Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 > ---
->  mm/kasan/hw_tags.c | 27 +++++++++++++++++----------
->  1 file changed, 17 insertions(+), 10 deletions(-)
+>  mm/kasan/hw_tags.c | 15 +++++++++++++--
+>  1 file changed, 13 insertions(+), 2 deletions(-)
 >
 > diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
-> index a848eb2f9910..8efe6b1f88a7 100644
+> index 8efe6b1f88a7..c25268b76569 100644
 > --- a/mm/kasan/hw_tags.c
 > +++ b/mm/kasan/hw_tags.c
-> @@ -9,6 +9,7 @@
->  #define pr_fmt(fmt) "kasan: " fmt
->
->  #include <kunit/visibility.h>
-> +#include <linux/align.h>
->  #include <linux/init.h>
->  #include <linux/kasan.h>
->  #include <linux/kernel.h>
-> @@ -316,14 +317,24 @@ static void init_vmalloc_pages(const void *start, u=
-nsigned long size)
->         }
->  }
->
-> +static void poison_redzone(const void *start, bool init)
-
-Let's name this function as poison_vmalloc_redzone (or
-poison_page_redzone?) to align the name with the other
-poison_*_redzone() functions we have.
-
-
-> +{
-> +       size_t size;
-> +
-> +       start =3D PTR_ALIGN(start, KASAN_GRANULE_SIZE);
-> +       size =3D (size_t)(PTR_ALIGN(start, PAGE_SIZE) - start);
-> +
-> +       kasan_poison(start, size, KASAN_TAG_INVALID, init);
-> +}
-> +
->  void *__kasan_unpoison_vmalloc(const void *start, unsigned long size,
+> @@ -331,6 +331,7 @@ void *__kasan_unpoison_vmalloc(const void *start, uns=
+igned long size,
 >                                 kasan_vmalloc_flags_t flags)
 >  {
-> +       bool init =3D flags & KASAN_VMALLOC_INIT;
+>         bool init =3D flags & KASAN_VMALLOC_INIT;
+> +       const void *pos;
 >         u8 tag;
-> -       unsigned long redzone_start, redzone_size;
 >
 >         if (!kasan_vmalloc_enabled()) {
-> -               if (flags & KASAN_VMALLOC_INIT)
-> +               if (init)
->                         init_vmalloc_pages(start, size);
->                 return (void *)start;
->         }
-> @@ -348,7 +359,7 @@ void *__kasan_unpoison_vmalloc(const void *start, uns=
-igned long size,
->          * For non-VM_ALLOC allocations, page_alloc memory is tagged as u=
-sual.
->          */
->         if (!(flags & KASAN_VMALLOC_VM_ALLOC)) {
-> -               WARN_ON(flags & KASAN_VMALLOC_INIT);
-> +               WARN_ON(init);
->                 return (void *)start;
->         }
->
-> @@ -357,7 +368,7 @@ void *__kasan_unpoison_vmalloc(const void *start, uns=
-igned long size,
->          * The kernel doesn't tolerate having the PC register tagged.
->          */
->         if (!(flags & KASAN_VMALLOC_PROT_NORMAL)) {
-> -               WARN_ON(flags & KASAN_VMALLOC_INIT);
-> +               WARN_ON(init);
->                 return (void *)start;
->         }
->
-> @@ -365,18 +376,14 @@ void *__kasan_unpoison_vmalloc(const void *start, u=
+> @@ -374,16 +375,26 @@ void *__kasan_unpoison_vmalloc(const void *start, u=
 nsigned long size,
+>
+>         tag =3D (flags & KASAN_VMALLOC_KEEP_TAG) ? get_tag(start) : kasan=
+_random_tag();
 >         start =3D set_tag(start, tag);
+> +       pos =3D start;
 >
 >         /* Unpoison and initialize memory up to size. */
-> -       kasan_unpoison(start, size, flags & KASAN_VMALLOC_INIT);
-> +       kasan_unpoison(start, size, init);
+> -       kasan_unpoison(start, size, init);
+> +       if (PAGE_ALIGNED(pos)) {
+
+Do any callers pass unaligned start? If not, shall we WARN_ON() on
+unaligned start and then always do kasan_unpoison_pages() for the head
+part?
+
+If unaligned start is possible, we can still use the optimization for
+the middle page-aligned part, right?
+
+
+
+> +               unsigned long nr_pages;
+> +
+> +               size =3D round_up(size, KASAN_GRANULE_SIZE);
+> +               nr_pages =3D size >> PAGE_SHIFT;
+> +               kasan_unpoison_pages(pos, nr_pages, init);
+> +               pos +=3D nr_pages << PAGE_SHIFT;
+> +               size &=3D ~PAGE_MASK;
+> +       }
+> +       kasan_unpoison(pos, size, init);
 >
 >         /*
 >          * Explicitly poison and initialize the in-page vmalloc() redzone=
@@ -246,14 +211,8 @@ nsigned long size,
 >          * Unlike software KASAN modes, hardware tag-based KASAN doesn't
 >          * unpoison memory when populating shadow for vmalloc() space.
 >          */
-> -       redzone_start =3D round_up((unsigned long)start + size,
-> -                                KASAN_GRANULE_SIZE);
-> -       redzone_size =3D round_up(redzone_start, PAGE_SIZE) - redzone_sta=
-rt;
-> -       kasan_poison((void *)redzone_start, redzone_size, KASAN_TAG_INVAL=
-ID,
-> -                    flags & KASAN_VMALLOC_INIT);
-> +       poison_redzone(start + size, init);
+> -       poison_redzone(start + size, init);
+> +       poison_redzone(pos + size, init);
 >
 >         /*
 >          * Set per-page tag flags to allow accessing physical memory for =
