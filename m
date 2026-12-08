@@ -1,155 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF146606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 04:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02FB2606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 04:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQVXoA5j
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Oj6LGiIW
 Received: by kanga.kvack.org (Postfix)
-	id 9B9806B00EF; Mon,  7 Dec 2026 23:33:55 -0500 (EST)
+	id 05A886B05B1; Mon,  7 Dec 2026 23:43:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 96A556B05B0; Mon,  7 Dec 2026 23:33:55 -0500 (EST)
+	id 010A76B05B2; Mon,  7 Dec 2026 23:43:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 80B256B05BA; Mon,  7 Dec 2026 23:33:55 -0500 (EST)
+	id E652F6B05B3; Mon,  7 Dec 2026 23:43:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id EB23F6B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:33:54 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 04EE9160B5F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:33:53 +0000 (UTC)
-X-FDA: 85519547988.16.0780EC3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 3331E180006
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:33:52 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BQVXoA5j;
-	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C5BCC6B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 23:43:48 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B9E6C1A0A91
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:43:46 +0000 (UTC)
+X-FDA: 85519572852.12.E264E31
+Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 78E3FC000C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:43:44 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Oj6LGiIW;
+	spf=pass (imf10.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796704432;
-	b=sMXHqoT9A0cbatn60NZx275Q8iFpZO0C4DM41V6iPBeIKUxVXq2lBW09DkRxGfKbaDGYAf
-	GR5GyEFNPYY5qFN9u5IJTorvPeHPj5JgFdlKmQNvhIussXomlfXnk48gnVHX3TFuJXMCfT
-	lm8jjRacY0i+65zLOJZGm5zfQBDNvGQ=
+	t=1796705025;
+	b=SYYVh4Mp55qOcmvRKoUCMpYvBcRMLlcwxDG6sg7IaLBVgYOF4bQ+/4k2jBcKDQReVjWUNP
+	8oogsQgpZLq63gDIsOJRMKNHEHSijaHrOKusAqKUjIqjuAtshG/D6SuC2T1scoXkg4CpzC
+	0XyWzjFo2/EbjYmJh8fL2z9J2T73G9o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796704432;
+	s=arc-20220608; t=1796705025;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FUA98oWrP0oljmgn9qI1Inwb+T/8BqgWtukI4fhrpy4=;
-	b=DyrJyLMoAS+9FSlSmlfEm0K7SZ974Bij20HKE1SFjPRjmK9ErD1ZOFAZyxs/7Mwl7AHYIH
-	jH96Hn3QYDqX/mCq8sPcdnnz4j+IqTdy6mZEdjGNX+UzNVmNM0YcKZE4uULnemYJsnxH50
-	fPhimaG+oeJRgdz/2KYxLY3HDbz2s/g=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=ZLOkXu2Lqy1wHYPPif8EXI6LcUITT0Em+eTymT/9ztw=;
+	b=DTnbPTfWeNk2FNXqhDciV6f7FEphcEHyQi9BKFhE720HCr0ddpsCNGffCy4kY1UaOrY97g
+	5XtiB14DDAoKk2XOZUTEu6REydzZGEk/Z8IDnLhT+PdmJHeU1p52mP/piOCr/Mj/DXHJUc
+	rUWfXAoHWOXY8hNRGQ/xnr0Vx8m1Zeo=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BQVXoA5j;
-	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 302E8401CA;
-	Tue,  8 Dec 2026 04:33:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 540D41F0092B;
-	Tue,  8 Dec 2026 04:33:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796704431;
-	bh=FUA98oWrP0oljmgn9qI1Inwb+T/8BqgWtukI4fhrpy4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BQVXoA5jrEhHFFhwkp3/7qMuLkC1fDU3cEX2DhUdtVd4EUWEx0tqvC/g2oftpj10w
-	 RCYQmb7YsJcDVIMF+MJpdJW/Q1yupmAb3yxQo3vBWtEbqvL3qqlmFkRvmUzyE0P6I9
-	 /Lj+8YrV1p1VhTKcb5E2pHXokHsY/Vgu+U/WgCDULe2EhKFzfPHzkFAElMiGQlF43k
-	 aEpb7AgThhhCC6Pb7dquKFSar60a+qZdNZ9V0OzEPky+iFHzfVu/8pxr00yDiyMqkS
-	 J98x+9/sdgrMnAY9kWowLJdyEEN+JRWvTZfsSWNwM4t5skxFMPV1p+qyWBOT/Jfmiq
-	 aI8iIjG302soA==
-Date: Tue, 8 Dec 2026 06:33:46 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axeIqsTHv6AAanbp@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
- <axcSYFV-Cjia8tPy@kernel.org>
- <axcTRvhNbcwpRFoN@kernel.org>
- <axdC6M8UwEnO5HLN@kernel.org>
- <axdGSc8zaKpiUYSB@kernel.org>
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Oj6LGiIW;
+	spf=pass (imf10.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=eI7lmJB2wky9K7owq/y8PcNqEmGKiRB+l8ho2JKxXgI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796705022; v=1; x=1797309822;
+ b=Oj6LGiIW3DEataNjprdYKfau3pk4q7BFp1irZPb5azz0Ro0oS1dPYR5RJQGVX/p9+xE0EKjb
+ 0E7v+mYvjByNyPRAEZrkfg68vlilYzBMTSkZ+7G6vXElajs+E3nQCDuMPXz49foP9mKVaG2sP+g
+ tiNUGOhR/0hKcAdzVXnSjA9A=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id ce3f16722970af87;
+	Tue, 08 Dec 2026 04:43:42 +0000
+X-Mizu-Trace-ID: ce3f16722970af87
+X-Migadu-Flow: FLOW_OUT
+From: Hongfu Li <hongfu.li@linux.dev>
+Date: Tue, 08 Dec 2026 12:43:05 +0800
+Subject: [PATCH] hugetlbfs: don't update i_size and ctime when fallocate()
+ is interrupted
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axdGSc8zaKpiUYSB@kernel.org>
-X-Stat-Signature: 6m8767fbi8b4brcrjio5jw9jrohj45pd
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBBA0avErBPMoLSrRAu1sSYiQyuC6O5ZL
+ d/i/wsiBsIITXZBwIMi+SWhyDOwo14GZNQng+CiKgSXzPnAnJ5nb/WGrFZOYCmV4aaH1KwBHZ3
+ fr+1+x91MaLd3Avf9AFzvGaVxAAAA
+X-Change-ID: 20261208-for-fallocate-79f2e389b0bd
+To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ David Hildenbrand <david@kernel.org>, 
+ Mike Kravetz <mike.kravetz@oracle.com>, 
+ Hillf Danton <hillf.zj@alibaba-inc.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: hongfu.li@linux.dev, linux-mm@kvack.org, 
+ Hongfu Li <lihongfu@kylinos.cn>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796705018; l=1295;
+ i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
+ bh=vNvjJvUKsc2TCWtWFsSW93UofJw118icPh/kYhpNGSc=;
+ b=6hOGw5ScnS51F+tDksnZO4JqihTEBEr1mPKOxCaQSXjaFRLh69Fg8kBKhUnCfS90UevP8DwXz
+ lPXAPlX6TmWCZXyvi1NchGPdG53WPrtL1prMdudjgDN3eNLuVguXspX
+X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
+ pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
 X-Rspam-User:
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 3331E180006
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796704432-636258
-X-HE-Meta: U2FsdGVkX18Occi1p0+G8hS8KkNlvSjyfPqfFxA7nw5i51/gHtM6oMrNdgm9aBojRkt5qYxV8olTsKuPvbP12MuhT4PA48JPQWFmgSLR1vBmYslpJmlWWdx0wHS06Ngt8qCq9wGufZbgsd/o5eA9HKEnUbQ1kRhz+vGhstyQrj1BcdX6h8BFNId26/q0IzG05NTft5h5SGwfswu65H7kqKMKf0+7cYzUJGBuBzMz8UfiY87Q+qdM/Czs34lZug6LX8uxr7R8oHeMgyk/nW1Tx9NTJbcUfrMwudt30JetPYIPdQaMk8yB2K9Vg+J2DSCsByTWzyguRxI5yGBhr0BR01NW7Ikkvu5vdEPPtjrJur5kJWPoyj0rW7mYFOm6iEnkso/+EVRslxKBKRUcfcadn7LxmGio6g+7+lAL0aS6b4FdaClb02UnLnyu6PVUPA2qQ8WWRMUy0E2Rn9CyfJOBCjDra/HHes7BpHQiJ5F7k5OQ/s41+odLnBsislpGgaSamHB9EuzGa1Bk1cuAW07POzpnaCbJVEtnxuLGVQ8+tS+OlWACkbj5CGVtI88MY8qECNhOHatiruTd2OaMA/vAfNi6ltI7fDDvImJr9ULGZ2v/O38u75Bck3KbcgQr0XB8kRF0QH0YQpnZozT1twtYNdOwpZhGfVBRMVdj/BoD8YmdTCEy9qcfGHiHWlGvG/zRcZtGTmZIy7gRv5HpZmIWajPDl5QywN0es0RdQxvcrsrGzZnIMhtOYPqVomlHtvowOj4oOQDCJRK0sOSBEOql4n9btNwgjW4seKw+KLFPDdvvLofWuhBdQ2+VufR/3/vDihHGNUb4JINR2QPEf3yLqt570PANbMfEjD5LW95WY9MbTNC4GxDExL3nQK/RC7GxkUYAomT6zrNGXt8L8EYeoD1NqNwGSap1qbLCWzFjvipMXctYlnc9Kvi7pQ+bFdsb42Jkrg1HtOSOgM5A4cb
- /HfuDdo5
- NnEm2YpOONy0bYDk2e4VZpF/QvNxbeEo0/xIvK1Paxh3nN5GikN5Bx9GYoDAGTR8lsP9lKDfDZEtKdANqLIhlKVh5vf2ypjaiA8gYn9/GAxAMmEIBcTDItGX7JHGMldHAyC0FovngRShtd2ih9bNQMKY3g59v5wcr+D9MO8qJfw5ijAzlSdcnvht1Z+fq16W/LPcdJ5p8pw2N8IfRlzsVaS3UfLbuV17bdX3YXqDeQ6j0+Y12u1nljbUpDSnuv/bW+/M2Oqfop7icD/Vz2rGT0rloQ5YuJ3bz+VOfylxOmk5DpVpxWJIIUjbvLU9dVyfoA+k6CsQwS4Tta34dXtNFnkwyA9THtn3aLcPPnQlHQ9e7Ri+s9w3wseWHtp/YV1Q0S09HX4AMGo7OgFkfEi9d0BSrICsnVrBJQrjvCd0LiWhDGkETmASThMJvWUEy5dWQhL+TBiWEQlmG9t/7bOk+6v+Pa7cD+MAsIw8FUNQUP0aH4t8RwwLKfDAXO7GO7FCpKUZm5tMMuSXk4mHo5lNar2Tzk/jNr+DSuVFpkMONpdbS7V7UX8tadx6k6XlLnCE1fK/P8117ChAA/lszQKHznaMMaUaiRCz5wCdWVsvWA/6+maA=
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 78E3FC000C
+X-Stat-Signature: a6cj3e6gnyeqqbzhxnt8r73kuwbc4jq1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796705024-835193
+X-HE-Meta: U2FsdGVkX18k801nqjv1895ddky+k9YHurveMxPzHpbQh5d2UPFuz+AkU1I++dMhpEonkNDWhLtSVyB6b/NrYMougkzIBnErw21i0+hgHNlcDavFmBJT5/VwhFaJ82/hefO4CLIjuydACP8DGa6ag3cNnmD0ZiCKNJuaxyYBAmwLzi5QNqgStWV03i5xxZ82MJe9mPp2/Q8DmqR0o2OnoOucaNFanQcH9DWbOJc9GFkl8vpXCqNWD+pTX0/wTTMwbzM3r1RoGr04PLBgLEbS6ZIhP5thvTSkZ8BVfAneRB2/YLDnBAxaWcaPTo6iR2XZHWz/0aOgnrjlAy5TQMfBLaRCQyPJ5+i/KPhIgUuKqoq3Q6rJ06iEafEb4eExrQwtSILAvW0osGdG+U+XGidf5ay4fkQhYzetUO8dViJiUhHHJSXKdUGVIecjej31KjwfGkf+9T/eH6evmmwDhRRIomXlAdidI0QYrlhKo6FriP4LAPqIwhlkpmiYqztn+/cV0qth7AklsUc7QXfBoj/qPQ56oRmnXd9nhKCX2SgYHRArxPgO0O5qxs+b0nDTMg1jOCavIoZp7WjCFdNxcvSKHN2WU16aR+FUihLE6BrHR7WiytgHZDZOwkAithsXqKav3jDTethPiyq9i6iLDo3BQZxhxxSQuLOHgYzNhyx405evfKOTqdNtz0s0iQK351R2iyQoQtmCwS8+R2DKIZn59yI6e2gBMEmdG4sGumnEDEL609b/NWEhsoIXAw3B3mAJM/igtBpm2jDGoB9pbk1pAyfxD+7nPy1q2Ny7q476baRNmjuk5uqSfJzpv6vIaBcnkfI7MsaVa31nYtL3mCHTPlHKlowVh/zQXlxy63w5XfhS8wYGCh+WrT+mWCYaGFQ5A3DhmU10u3dm0UKIHVGGJEfWtOWMDixgGFAM+j1jTvDh7W5w+6SUeLiNS+zyJR8gin1ARhvfneejHB3sBsm
+ 2vzj+69k
+ Atw2QDIzX32bKaG3rzqdO656HrOAR3Sn3EY03Hse7U+YIeh8VkW5mgCiIGIHwXBTJD/Ru+gplkGOegU9Gd3BBXBW6uGqnVCdL0e/OVqyQzR5jlEplCD4HCXZ/w8Fs/qwyMN/EqQhUG7erEf+7HKFXli2sn4ckAKDAcOQTqwTxqoVRoFSrQ9Afc+B/utWpFppnVZm7+YgeMCnBQXVwvN59ONgFZ2we6RjXDtug3L4nsO2M8M6YcgObQANKkGoLkcVDpDFE4FE2uFb9W3DrAekVOHFDAxWpDX0Tdb27BnxrLpM2iD7Z/6i7bws4E0qCBJD1t1IB3wV/O/oJoHP49ohlrkzIxHIl1LYD2x1cjiISL9mzmfULRMAC4WfA8Q07aaQ5tPBD5BsLSM2iSNRqXzkN5zU9/aR6Vdj/7Q093ZvFGhQU6e0XXWOXa7MZz2OUlnUbWLRZGx5FOOUQquZuVcbtZ4P0GlvPt4bHoHSQ2RL+yf7IUftoOZhhVJzc+GgCbTNHWE+DQ8K1yQfkI+9cQbP+wusXVPJF9jUli9H+NaQVKkU/IzU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -158,150 +107,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 01:50:38AM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 08, 2026 at 01:36:12AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Dec 07, 2026 at 10:12:59PM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
-> > > > On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> > > > > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> > > > > safely mutate process-wide filesystem state in place before spawning a
-> > > > > child into a target namespace set.
-> > > > > 
-> > > > > Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> > > > > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> > > > > whose root mount has been installed. Transition the run from
-> > > > > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> > > > > process so it becomes PID 1, serialize concurrent entrants on waitq
-> > > > > until bootstrap resolves, and admit subsequent callers into the running
-> > > > > PID namespace until teardown begins.
-> > > > > 
-> > > > > Derive child credentials from current, require CAP_SYS_ADMIN and
-> > > > > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> > > > > namespace, preserve caller umask, reset dumpability when exec_state
-> > > > > originates outside the target user namespace, commit time namespace vvar
-> > > > > mappings after copy_process() succeeds, and look up the live mount
-> > > > > namespace root. Call security_namespace_use() for each namespace of
-> > > > > the run that current is not a member of. Restrict companion flags to
-> > > > > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> > > > > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
-> > > > > 
-> > > > > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> > > > > teardown scan between PID allocation and publication can miss the
-> > > > > child. For forks that cross into a different PID namespace, also
-> > > > > check the ancestors because the caller may not be visible to the scan.
-> > > > > For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> > > > > teardown as before. Reuse the ancestor check in runfd.
-> > > > > 
-> > > > > Co-developed-by: David Howells <dhowells@redhat.com>
-> > > > > Signed-off-by: David Howells <dhowells@redhat.com>
-> > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > 
-> > > > My current standing with clone3() is that it depends:
-> > > > 
-> > > > 1. If a container is a task_struct with extra jingles attached, clone3()
-> > > >    is actually by force majeure way to go. In the case runfd(), there
-> > > >    is nothing but task_struct's. Some of them are pinned with runs
-> > > >    but they are still task_structs.
-> > > > 2. If a container is an object that is not a transmutation of a
-> > > >    task_struct i.e. but instead a parallel entity, using clone3()
-> > > >    is by force majeure forbidden. Then it absolutely makes sense
-> > > >    to have something PIDNS_EMPTY.
-> > > > 
-> > > > What is quite interesting neutral observation about Cells and runfd()
-> > > > and somehow intriguing is that they are completely disjoint. I.e.  you
-> > > > can have both features in the same kernel image without them fighting
-> > > > with each other (tested with few minor tweaks). It's just fascinating
-> > > > how you can end up from so completely different angles to two different
-> > > > features aiming the similar goals with no much at all intersection.
-> > > > 
-> > > > Considering just how complex both are, I just think what are the odds
-> > > > of this happening but that's how it is. There goes my lottery...
-> > > > Anyway, for what it is worth you could have them as independent
-> > > > defence layers too.
-> > > > 
-> > > > That proves at least the claim I originally had i.e., that I'm not
-> > > > doing the same thing as Cells BUT without weighting over another.
-> > > > This is actually really favoring property for both patch sets.
-> > > > 
-> > > > I.e., just formally speaking, I've not formally stepped over anyone's
-> > > > toes ;-) I've done zero lines of code of that. Weird.
-> > > 
-> > > And for this reason I can also say that I'm eagerly waiting for new
-> > > Cells series and can help on making it better because these are not
-> > > formally competing features.
-> > > 
-> > > It's benefical to pursue these orthogonal ideas further.
-> > 
-> > I think I got one model think of this now.
-> > 
-> > runfd() is an isolated layer and after more deeply studying Cells,
-> > it is a migratable envelope.
-> > 
-> > The problems where Cells hits the wall are:
-> > 
-> > 1. It's a mixed bag. With a better scope everybody would get it,
-> >    and then it would makes sense.
-> > 2. Because Cells tries to solve all container problems in a
-> >    single feature it is hard to migrate into, and will not fix
-> >    the threat scenarios associated with coding agents at scale.
-> > 
-> > By taking "isolation" and "migration" into disjoint pieces the
-> > role of Cells becomes quite obvious.
-> > 
-> > Here's an imaginary example:
-> > 
-> > 	int cellfd = cell_create(-1, 0);
-> > 	cell_configure(cellfd, CELL_SET_FD, "budget", cg_dfd, 0);
-> > 
-> > 	int run_app = runfd(0);
-> > 	ioctl(userns_fd, NS_SET_IDMAP, &idmap);
-> > 
-> > 	int run_sidecar = runfd(0);
-> > 	ioctl(run_sidecar, RUNFD_SHARE_NSFD, netns_fd);
-> > 
-> > 	cell_configure(cellfd, CELL_ADD_RUNFD, "app", run_app, 0);
-> > 	cell_configure(cellfd, CELL_ADD_RUNFD, "sidecar", run_sidecar, 0);
-> > 	cell_configure(cellfd, CELL_CMD_SEAL, NULL, 0, 0);
-> > 
-> > 	struct clone_args args = {
-> > 	    .flags  = CLONE_INTO_RUN | CLONE_CLEAR_SIGHAND,
-> > 	    .run_fd = run_app,
-> > 	};
-> > 	pid_t init_pid = clone3(&args, sizeof(args));
-> > 
-> > Please don't nitpick, I think it demonstrates the high-level idea
-> > reasonably well.
-> > 
-> > This way we can (A) patch the Internet, and (B) by pratical means
-> > get everything that everybody wants in much more stable overall
-> > construction.
-> > 
-> > I thought I was insane booting up kernel with with Cells + runfd()
-> > but this is what that experiment unpurged. I think this is progress.
-> 
-> Correcting myself: I was wrong about "asymmetric advantage" because it
-> would be formally impossible. I also quantitatively now see why Cells
-> makes sense, and why it is useful.
-> 
-> I don't know. There's been noise yes but for the overall good getting
-> so obsessed with this brought more good than harm. Do I regret
-> embarrasing myself: yes. Would I change the course of event if I
-> could: absolutely not.
-> 
-> The isolation problem has been on my lips for so long so that I couldn't
-> help it, and this is the outcome of opening the gates I suppose.
-> Sometimes crazy is good too...
+From: Hongfu Li <lihongfu@kylinos.cn>
 
-I'll write a new Cells storyline to the cover letter based on this.
+hugetlbfs_fallocate() returns -EINTR when a signal arrives, but it only
+breaks out of the allocation loop: the post-loop metadata update still
+runs, so i_size is grown to offset + len and ctime is bumped even though
+that part of the range was never allocated. Faulting in the unbacked
+range afterwards can fail with SIGBUS under memory pressure while the
+file claims to be allocated.
 
-It is quite cool that Cells can technically do whatever, and I mean
-really whatever, given the success of my combined image ad-hoc test.
-They are harmonic features in that way.
+Take the error path instead, leaving the metadata update to the case
+where the loop ran to completion.
 
-fdrun() is really a task_struct serving entity and it exactly does a
-well-defined PID 1 launch. It is and should be a separate and isolated
-focus, and low interaction in both directions. This is also a useful
-security property.
+Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+---
+ fs/hugetlbfs/inode.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Br, Jarkko
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index 6d31af57b74e..90e5c304e542 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -788,7 +788,7 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
+ 		 */
+ 		if (signal_pending(current)) {
+ 			error = -EINTR;
+-			break;
++			goto out;
+ 		}
+ 
+ 		pseudo_vma.vm_pgoff = index << huge_page_order(h);
+
+---
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+change-id: 20261208-for-fallocate-79f2e389b0bd
+
+Best regards,
+--  
+Hongfu Li <lihongfu@kylinos.cn>
+
 
