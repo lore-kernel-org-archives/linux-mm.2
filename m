@@ -1,97 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C6B2606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:10:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8880F606A33A
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:16:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jqH04QTZ
 Received: by kanga.kvack.org (Postfix)
-	id 912526B00EF; Mon,  7 Dec 2026 21:10:31 -0500 (EST)
+	id 8F8006B05B1; Mon,  7 Dec 2026 21:16:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8C2636B05B0; Mon,  7 Dec 2026 21:10:31 -0500 (EST)
+	id 881FE6B05B2; Mon,  7 Dec 2026 21:16:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7B1576B05B1; Mon,  7 Dec 2026 21:10:31 -0500 (EST)
+	id 770166B05B3; Mon,  7 Dec 2026 21:16:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 5CDE66B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:10:31 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 75DDDA0AB8
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:10:30 +0000 (UTC)
-X-FDA: 85519186620.22.6912D93
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 4B76E14000A
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:10:26 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=none;
-	spf=pass (imf09.hostedemail.com: domain of qiuzhiteng@hygon.cn designates 101.204.27.37 as permitted sender) smtp.mailfrom=qiuzhiteng@hygon.cn;
-	dmarc=pass (policy=none) header.from=hygon.cn
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3C5C16B05B1
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:16:00 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1CAEE80B77
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:15:59 +0000 (UTC)
+X-FDA: 85519200438.15.7ADAF9B
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 56B6D160006
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:15:57 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="jqH04Q T";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf08.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796695828;
-	b=eLkeFitl5qrf03YgsguYBdrtfj1XUKWx60bdvw3W4je4SsBU47/rFf2UZogEOYshpZHeoJ
-	4wJMD/A2DS2WpqyZJ589Uq4pByCjTKM6BCBm2pVRsuDVaC9U+nZGd2LKvLkZ4T5fWm9yJT
-	U8IsZpUC0uOShVg6hebWVEWWpHQU+3s=
+	t=1796696157;
+	b=IqK1pC2u922SYSRvXWPQIzsbmnb3VbKKH2chKdlVnFuZBGWK5G8cmGNp/Nx+JsGhAnyUmD
+	OZMCpLkW8Uopd906gRnr0DhmnWfFRA9ppjzPupX63npWxsclZVEOVpMAD7ZJDlq5yd+j4m
+	xJLdcnsjMoYNRRAu0rPpsdfG/f0yXfQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796695828;
+	s=arc-20220608; t=1796696157;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Fw2cEvWdAmsW9of+W5XHAN8cmbHxJlpnVnztMge9OuE=;
-	b=Mj2sLGoS/sCuCzlr4v3ky0YDY+yIYHI1gliG3EQ7a4kfcCQ9+5GRAIaCbH6Tcx6Y66eKUb
-	fdvDwCPQ15P8ZHXioU43Zpysa9jQsRtK7B4rwnRj8vhFnc1Vhixqq3zNZ14KsflRcyZFG/
-	AawNDL09TNFxuzhLT9mgSOYmh8LAzVs=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=;
+	b=yi3m8Z9sh6NzqX+Y1Ot0n2lkHt9mB5FP2+Al4xD0E34bhU5yYgfy5TZL8aPbEPdWZShyR3
+	WI38mYtggdzpCjH++5Skgf2cfnXBjwIKd/S0vEmyedPl/NW1t7nP1FpdSdTbKrC0UOY+b2
+	Dc2U2DRQr3T4rnIDLMaXxt8TBU2o7Cs=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=none;
-	spf=pass (imf09.hostedemail.com: domain of qiuzhiteng@hygon.cn designates 101.204.27.37 as permitted sender) smtp.mailfrom=qiuzhiteng@hygon.cn;
-	dmarc=pass (policy=none) header.from=hygon.cn
-Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jk2Vd3jKKzv9WT;
-	Tue,  8 Dec 2026 10:10:17 +0800 (CST)
-Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jk2Vc5S2Szv9WT;
-	Tue,  8 Dec 2026 10:10:16 +0800 (CST)
-Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp2.hygon.cn (Postfix) with ESMTPS id 79884300D1E7;
-	Tue,  8 Dec 2026 10:08:42 +0800 (CST)
-Received: from [127.0.1.1] (172.25.64.90) by cncheex04.Hygon.cn
- (172.23.18.114) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Tue, 8 Dec
- 2026 10:10:17 +0800
-From: Zhiteng Qiu <qiuzhiteng@hygon.cn>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-CC: Andrew Morton <akpm@linux-foundation.org>, Ying Huang
-	<ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost
-	<matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul
- Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, Alistair Popple
-	<apopple@nvidia.com>, Xin Hao <xhao@linux.alibaba.com>, Dave Hansen
-	<dave.hansen@linux.intel.com>, Yuan Zhong <zhongyuan@hygon.cn>, Shifei Ge
-	<geshifei@hygon.cn>, Jianyong Wu <wujianyong@hygon.cn>, Shijie Huang
-	<huangsj@hygon.cn>, Yibin Liu <liuyibin@hygon.cn>, Fengyu Wang
-	<wangfengyu@hygon.cn>, <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v7] mm/migrate: don't batch the TLB flush when there is
- nothing to batch
-In-Reply-To: <67d6514f-13c0-4dab-82b2-58fb2c04d71e@kernel.org>
-References: <20261205103115.2552729-1-qiuzhiteng@hygon.cn>
-    <67d6514f-13c0-4dab-82b2-58fb2c04d71e@kernel.org>
+	imf08.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="jqH04Q T";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf08.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=; b=jqH04Q
+	TZdlQRl4x02MO4llUfHozhoqlTr8hTmOwWEI7jag8wOdK3k9M/d3S+k2nYoeXtqx/X49ZAVMWiwsk
+	nFcCW4ohjkrMHnrJrunJaNqIfIIVX/eE52wlNfjeA/33VqU5KFB8k3/5v14aiXkVaHx0v2TX+WBfp
+	99PsgfD1P6i6kxTF4KRC7xuu3s/oKJ8Wd1U9cEZlTstbiqKlM6/1FycA5PGRsVHYgwXMYIHQ8cZBg
+	peOPYc6mGhWayDJjhBjV1OZzk1rLz+38iOQ+sC6CZnZeXUy7cW6sK3Cqi0Szi39PB0UOSzIRZhq+B
+	eNEQ84nukOki0TuksIASAwTbAewg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xakj8-00000003FL2-2AHE;
+	Tue, 08 Dec 2026 02:14:46 +0000
+Message-ID: <f0cc18ff64a00c5fd305cefcde463811d9f82555.camel@surriel.com>
+Subject: Re: [PATCH v3 1/7] bpf: don't let the task iterator reach freed
+ tasks
+From: Rik van Riel <riel@surriel.com>
+To: Chris Mason <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Cc: Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, 
+	akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, 	tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
+ memxor@gmail.com, 	yonghong.song@linux.dev, martin.lau@linux.dev,
+ song@kernel.org, jolsa@kernel.org, 	emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jason.wessel@windriver.com, 	danielt@kernel.org,
+ dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
+	sched-ext@lists.linux.dev, linux-mm@kvack.org
+Date: Mon, 07 Dec 2026 21:14:43 -0500
+In-Reply-To: <20261207195925.14861-2-mason@kernel.org>
+References: <20261207195925.14861-1-mason@kernel.org>
+	 <20261207195925.14861-2-mason@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-Date: Tue, 8 Dec 2026 10:10:10 +0800
-Message-ID: <179669581073.2828982.9745832182930029527@hygon.cn>
-X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
- (172.23.18.114)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 4B76E14000A
-X-Stat-Signature: xgn9ppn61mz6ig9tuficiytw5yy53b16
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796695826-169034
-X-HE-Meta: U2FsdGVkX1+fSUrQEM9lEf6OuWKcmM+C5A3OsHFCvSGsno0+nAcMVjk/F8ADw15SvAbjhDVUdW1xCuO+FIWit5ZfjJGgW2gL39O0K0UmIednVzgdIq47l1vOgzbQyiZCKgyynfDXwjFvF7Sn7qSQnscqPxIWfh/CHUQDMBRMiVvl6DV0X7ePDLBPxw1u4n6vmaczWQgLJ/uSEXhHj3MW0uZrLQw6xBlDz4B4wAV5T0xSnv0NO4sLvnuF1POFi7UOgs0YP/JKZeVv4eXVPYaEn5t78zCcg/Ig6NZXHNlvbP1CP90Gv1OeUeBECRnBjjkla4vHUvylbsrO7bSOm862zO/EscHCx1LmIcoyxO5EWM6k9M5NpHJY8ht6REN8sc1GLWy7Jaevma+7QnnMj6FFWMWPCA2iVnBXiVDCch9X5KTSQEbbL4iUEb6l51tW7CkC+8sAy9dAHw0fidDAjiCVsz94dZZz71ams79YHgV8agM0Z5bVhUYA1aPlxF98vdI8ZfPObMnY65A1kCeyC9e9NXK71XVuF0dDoTThD0C5jCB/+lqCUq3HbJdgDPh8SgZXUcWRXoMMeOorTry8D9tJhRZVjxqLQ6LcD21KxNxOwRxsVGx6x3ShCs7378iIOpPAjFHxFqAw4Gn+coFZnxUPYNdrlYh86jfGCulSwuj2Rvaz1gBFYwbJ8rDEfYws4j/l+41kysebjGIHGDWTFo+to4PaFwhxbuTleMYpi3S99sQPiwcCMWWLO48zUkqkUl5vVQhA1qkYdmtTN/u+AWcbGe//dy5TrdBrmW2z6/zMKJ66D5auTE1+EHcw0/f94ney5msbZihFevQZ+/dSIx1ulNETRhkJQkHctHe4jtX7Ao3NopJRfi8Yd5K2+Q0ydkjhOQGo1e2OyeVuQ/LjliztOytqrXULtVEqPCkWS5TzCuRylL3uoJzBVxQD5/CkvtuYKAspHc1QJi2KFpCSb1T
- CExqun55
- zxbMsoYZjFBAi13NJVnqnklWuBvGYNfNh2obdwvNVl/JEeud1gMxa2pvOyKONmBzSbuXLVxxj5HDZlzdEirZQgdkVijk8K5sCP0OJYuPkmydrzCTjSszmDcXQUhohvIgK1DkM7FoEFIk3Zlm+2pfispn1hvh1P/hOiehaztzsCMDrVwYCxmclRM/WSR+MoSMuXMKIK4HXYBQ/QnA65Vc/NI8ULguiT7b8ucG15VPV7OuP2PLp/2OV9Tk12Dioeyg+QiVReln/kfMvxTgKYXauMaGcoiZmu7wJ9ih71+UXHAWk1/xxQd4KdxDJw3dV0W3arxgdQrIxE+thxfl9opHaAV2V6Gd5ALsRej4anXu7omnW66E=
+X-Stat-Signature: g3qjakhof1yuhhs9xyxm8r1wsx6nhybs
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 56B6D160006
+X-HE-Tag: 1796696157-119134
+X-HE-Meta: U2FsdGVkX1/0AjbOOJsYIPi9XthWzQFv4WA+59YTqSDqkwimijkFpGTrS72zU7QNWqvmMLRM92cjuOs6PgvlF/C8iGQb2ugHvfSd83ROOyomieWvLwbJHp0mkl5lmJp5HfI8IlkJwH31H3ePLh2o4UKsqpHiVlRyBdiZZa//WW4PTjF+TN6q+oC6i5lZP2Tg4UgeUdKf9ad+RSsddEG52emlxy+Sobhl4IPWtilEczHrHfeaceTCv/oqLA20d6cWVPayp6KFSdkEKw30U++LKitzxwUiCh9zJ3v5aCb11ntVMeuRd6KwXVGXWm+RgUU4qw+1DIdG5fIwNq6A1K/fRQ7hyq+2kvDUYcnN6ocf2Pvw7+xCj7HTNvxgJHkqzim6pwbndsDa8k2QoTOSM8K5OZAUk7CQkknUwHaLkphskoJ14oQEMCfQs0t2rB5uVCXgVEaq90JZEmTQG53nFCYEc0rilOMtRHyvnPB/1H+DLtNU2RwD+BhaZum0hLUmGLckqGoCeu+UE/JECADp+00MCcbB+uahq8xJe1wJE8NpIrENBfgGSz1Re8hV4lTrDN7M03Z01onbsMElTGhUVVd81wJtHvqmsdLqoY58E+2cjTVylC6kPhi93HL3aJJMsuppHPXVMWV1mDrRYQERP8LFTV/XyoT4+0/gRVlOc3caICYZfjf5SMBxrqtYYYzkZWam/tWYwje4lEShJCxXj7ndPGwPvV/+d8uspTfB0OlV1j2Y7WOweIO3M8bsnoU6UxuOeT+x0lZ7LqJM8Hsb/kpJfAhOBowuOgrLv4xL92DlztcnZBBXbtVhukTo0mLZEjj58u/7zN4gDeKuGgvVt33UXLpzivHhUsNxGj8IqznCEVnGOrq18Ns77UIW2rvu7GHotYiznMNSvUHNiNe/VFjC0fPAORWYvPUUQZ0x6ob+ZG3sOCsBY3yQi9fbFW/EwDAT+oN9+HI0BsF9Nee9KVA
+ 7xEXInJv
+ REWDdYpJR0E0C8wMc/z+vYVfZSW0KlUkURWq5cXoUaDb6b3J+TF9RyFvZiwh8lH+TrN9YrlHyWXj6fmfeQMkg5AnbuemX+oB9j9cRqhrU2GrVJqHulehe2S932itw0HCCHrPLkKfEILa/sqGM+Moz4T+QcKAnfcCjx/9kitiKG3AX46hhH60XcwjKVWmX4UTxhBW9wXnJkqFKGKmS6waMrSk2RI+kwdqkyfxdWa6+Uhif4jTNXs1FM9Haz7+a/OFDpDLhdRvMgCtA5Fp+9qP7M1N9GMxtdpXbpEUE6es6wayj6OwPpL3FVCrCU41YTNkI8xkFBbpToddzI7b73FBa2rtDQ9/pHJNwe4mvgdz+X4a1Fbdqbpc5FG9TQaGJ+ssvES+C1Z/WQiFR6hagnOi+xY0+uKAR1kCrjNn/RnSz+j8OXzX/U+YUyi8i+ATgnkDXBQxBIcappWIp0Uc3Gb5UCLdaswndYbZjo0AjG/3MX1Zsl4ZeWzf0IKhXot1OAsjNvqRp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,12 +130,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> We'll soon have try_to_unmap_flush_pending():
+On Mon, 2026-12-07 at 16:46 -0500, Chris Mason wrote:
+> BPF's open-coded task iterator causes a use-after-free if it starts
+> at a
+> task that has been reaped.
+>=20
+> bpf_iter_task_next() follows that task's thread_node. But nobody
+> updates
+> it once the task is off the thread list, so the next thread may have
+> been freed. The same goes for a new task that isn't on the list yet:
+> its
+> thread_node is a copy of the forking thread's.
+>=20
+> The fix used here is to return only the threads that the process
+> still
+> has, or only the task itself if it is still being forked.
+>=20
+> Fixes: c68a78ffe2cb ("bpf: Introduce task open coded iterator
+> kfuncs")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-Thanks, David. Once the helper is in the tree I rebase onto, I'll use
-it in folio_migrate_ttu_flags() and drop the local #ifdef.
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-Thanks,
-Zhiteng
-
+--=20
+All Rights Reversed.
 
