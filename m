@@ -1,97 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCC28606A333
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C6DF606A33E
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mprVmFPK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnDz7ixZ
 Received: by kanga.kvack.org (Postfix)
-	id BD4816B05B9; Tue,  8 Dec 2026 16:28:33 -0500 (EST)
+	id 594276B05BC; Tue,  8 Dec 2026 16:28:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BABB96B05BA; Tue,  8 Dec 2026 16:28:33 -0500 (EST)
+	id 56B606B05BD; Tue,  8 Dec 2026 16:28:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A73C36B05BB; Tue,  8 Dec 2026 16:28:33 -0500 (EST)
+	id 481A16B05BE; Tue,  8 Dec 2026 16:28:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7AE476B05B9
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:28:33 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D7F9580171
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:28:32 +0000 (UTC)
-X-FDA: 85522104864.22.5C20C8C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id A764340005
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:28:30 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mprVmFPK;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D2A706B05BC
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:28:52 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5DDDF40219
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:28:52 +0000 (UTC)
+X-FDA: 85522105704.06.248CA74
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 4E64380005
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:28:50 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DnDz7ixZ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796765310;
-	b=b9NmB6q9lTcS1QIfkVMEJx0TBDWF75vRuw15K3P6OTqn+23jjCq7subNyMzYu/a9LnoUfs
-	WmvxkMt3MO7kJQsPEdJ4LBctMINKOwSICjssV+vDYkCE3TQfdKB3BZYqzEMuhEC2tPvW+x
-	wj6RCaLPE7oY1GdM0CFsJft8unq6NFc=
+	t=1796765330;
+	b=WhNmTj9Eqo5JVCLgQss2+S26rDn04gvkjBreQ23HlRzzZHJG7ASpZgDLKzvbh0uhECu/G/
+	OjIrRR2JdM6/y9F2lpgg7BeUBtPiqhNiv40aJOxMYu5bk7eEHklPEfpVXooTf+rkRJKl02
+	b+eO66KBxBIkSqpM+ZFsHqBeBeaDGdM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796765310;
+	s=arc-20220608; t=1796765330;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tnIa20wDSuzO5C6ExBReFixA+xnq4C0j6BJvYY3Oflk=;
-	b=oaD/MHnjfI1pTop17/9xvdswAjJl9SCsjavR8aggSXsDpL6/FBJhA+gZqL4gZqiCSPC9iN
-	mi2ngZHgKkesNbdAuk7gE3X7KBgNMnun8d0vdvizmvbE/6F1xuOUk14ay5CkN2kF+xvGdo
-	WR7G2XIGZ0JnOj4dnvG1bU/+qgauCnU=
+	bh=4E+yOT7olVtqIgXQDXMtz4rcKzwKUdkYnZ1SvjarslA=;
+	b=IlPsPCqqYd9XXy/hkYa0JShUcxR/u3I4S/DaOaZEyN1HG0vTIRdCOx60Jupd9Um06YZtJ6
+	qFNOXEwF16TUFcB+Zin5QdCifoxy4fpxPJQ3euOia/NaMbAjQy1dPTbiqushDlc5VHD0nY
+	lcNc1K8rZuHYCSE8ggra8EJE4/sLMQ0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mprVmFPK;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DnDz7ixZ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 52E456022B;
-	Tue,  8 Dec 2026 21:28:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0E561F00936;
-	Tue,  8 Dec 2026 21:28:29 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8E17E41253;
+	Tue,  8 Dec 2026 21:28:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBD01F00A14;
+	Tue,  8 Dec 2026 21:28:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765310;
-	bh=tnIa20wDSuzO5C6ExBReFixA+xnq4C0j6BJvYY3Oflk=;
+	s=k20260515; t=1796765329;
+	bh=4E+yOT7olVtqIgXQDXMtz4rcKzwKUdkYnZ1SvjarslA=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=mprVmFPKaFr9oi2awaLkK8+g2JleUV8hMcceeQfg4RJI6ep0qboc01w6spVIIHamY
-	 j/c2D50OadXnEt9g/u2WmeOcWHU7KJoq9+vUlSsTBpuZtU+Ui5KN64Xv2EuX3DzjfK
-	 urq7Rnj4gltgKZlZDI6wofG22cvlb4Ou5fG7r4F0ouEiYWVeF6DpTUCU/P0ev1++yM
-	 shwtuFez4h3kEsotit8N9W4ZkkLrEn5kAQ3ZFwVAkZp5zENBMjFzX4gIDBDpWsrmpv
-	 mGCR58og14z0kBOeZdIAceWo28Q9+sq/xv2FuKYX8u/hmh1qwExzkzpqhm4mdAkoGT
-	 1o6NfCmWEPLDg==
+	b=DnDz7ixZ8vR5aFTD3mNR+pC3vCrVb8lv/U7WnhG9kilLLh9GG3LKHv4Z4Sgo3tdgS
+	 AupLWJrr56aYqIMVAUwFjvep28NXHFU8s+j+xjdnWSdZn5E9pvyT8eJ7QrDERRS4eu
+	 AJA9eYYgy65MKHiHEZbGsm+J61N/a3aacy93XfGh71S92QjoDy3BpggwjzmMcpq+To
+	 9lVKvyPKXSy16YggQ4hvwJygfKyIIC74dZqj1yIob0yTq7NEiNrHgc7XejnhGLTNir
+	 +gtBqli1fR4TrSHJm2alGRyvO/FzWzC9Cnj2VAN+mkGkbv4vf/2aY/GU2NPxi5fwWz
+	 NLoBwpOVcKXzQ==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 28E12780043;
-	Tue,  8 Dec 2026 16:28:29 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id 6CEEC780043;
+	Tue,  8 Dec 2026 16:28:48 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:29 -0500
-X-ME-Sender: <xms:fHYYa_3UPs08Fbq4W7W-KjbcN3j8lrOu6qAdNVxBxq7h0s_WLEV4Mg>
-    <xme:fHYYa47R5nHcqv81k6rbzjqMTZe86mEwLzGm_lY0DOgZCeR9DP4FCHfiRRn7Gb_ax
-    wjgTup7ej-PoY-K21rKkYf4NnPqGmtdjXh96CCwQlKS63ofR5Uyelc>
-X-ME-Proxy-Cause: dmFkZTF9VP4PPz/tYZOpnSRrn1RPwwCeklsJ8zUq1c7LxnEiliLM40EPxT4RUXpUaqSGQz
-    4adNt0PFEipy5bTyR5HtzX3xY+SLNIy17pKYedO13tEeDo5nwTyxfS/eDm/8dx74ez6tGq
-    5lHkVKG1r5eS3sEkh3XoVaFjYUNO2bbOytdiYx+/C3+QrF4kk0fLXKfcrPBHjD7KZq4ntW
-    HMsPQgrdGcenfoVsh85xXhbHYaUx7XRxbEcM78g2RtoN0F8+t2CTwufKX+FU/TcQNLAmXJ
-    lvRNIS8A2DJZ52QWWuT5iFjHEOUuR/QKYJSXIXBeTYG15AqnOou1Ou57uIh6iMNSW0yOll
-    RvVNvDHp+fXY86RdtjE6Mepuy8YWqIRXZ7LZ7OHFyG1n5kdUIgRICWHq/J6SvMmhiAe6Yn
-    bPaZIbodp1qjB9k+vCule52rcDL0c5AbhSryksgY4T7xdNrb6kqxv/V6ReGPgR5clNyx+y
-    c+xAj9CuMUt6sjqsiZB+3nzQfB6AoiQURvVjV75i3+P9HWPBiLnecC4dLGBMHnRU7EvLUh
-    TY3YyMaPUueILslUhujWgWJIyLcucfGZU1a0gv7+F7rtuUsiGpM9klfmB5HyHL0Pd+0knO
-    Z+clsGPmOD540NGZXrsT/+ZDe2Q6dUZQNgr8bfq8QgdNXM20cs0OcbFXOX7w
-X-ME-Proxy: <xmx:fXYYa2AdcNTlbNGvLzli5_pZDepi2Bo7Qpg0tDHwhgfKrST3z32mVA>
-    <xmx:fXYYaxTLE8SEQzkICAVPlD7bWii5Ab5jgcSGtC8tqVYlSwZ-11X6Zw>
-    <xmx:fXYYayefFgHJknB5pUcgVReyNSjiJNsXHJJ60z2mgmW2OtP8BOvB0w>
-    <xmx:fXYYa8pjMZnqkh0Hpr_aws6gH50ZO0KBinh82I5N_qaB_QYu8jzO0A>
-    <xmx:fXYYa6Y7uZ5YFgHFz0ayyj7pIg-sHZXLM0bDHDmn_qbfj1Iogeqe-kwD>
+  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:48 -0500
+X-ME-Sender: <xms:kHYYa3HkFhTu3G2v-2Dj9hIwHNn06IqOUMzxqU3rjemO9cpSZ0RDmQ>
+    <xme:kHYYa_Kdt5DQ4wsnl8By5L07gVrBNC9tBopF0JTlcVi2ymJ-FIRUIu8e2ATKlEz9D
+    qK_IDmKKeRgHq8FUnVAfcYI61Fx4hrsZNJ3nqhafMzWtp7hvlM2pMU>
+X-ME-Proxy-Cause: dmFkZTGTGvKXT5llskpu9+++uWaRiaHMh0+hzOKgs917Ia7xhr2i0cWJEcZ3ZJr/Bpjh6P
+    u9teW/TBwxGGNeixBK4h/zMf+mFHfVqEQa6MW8Vt2yaeD40xjE06QFQULRwKKMB/SAHLw1
+    7iM3WL1UPMuMZMfZbDqaE77V9Bpg4RcANN0MYkcBvokMVaacCafAM+mwV37DAg0JuRijsC
+    mMMVcxLfc3WXyMWHTS5aFcNu6pdWSWZvewzR54tELNd8g7CrfnO2UkFx8QbKEGgSMnwHHh
+    e2A1wcnjbeQFFKldj0/F8j+o/85psKRwObH0PHeAkuHPPAvEN+ZH8evOzv6Jq+8asH4tUc
+    ujgxi3tS23jgTlHD007hKu/tuE7o65ME9KgL2XqYyVIIkCje0IueyMZkO8wKfWdZ+vflgY
+    9/qV3awLVRQab5okng+DyUoCSYRWtw3uOm4MfCmYrSIw3n8KaaGZ16omBQ/bvAs4FZGo81
+    H92MmJVDCbyExgZR7RNdCtTt2nPK6jkksUl8fW+EClTsm8SyCaVHzBAUZwFT1j8fXTo0IG
+    xWHpMwRDt/UaBMfqGhWZlVDZElJ848/LssuzY110I532OOmSGCrlRTCDsnVAmQG7WFrwan
+    qrrEd/oeUhhertKIU+SmorpjOvsdPaqC3YKzoAd3i/8QELSu5FsrQI+FgecA
+X-ME-Proxy: <xmx:kHYYa9Tor4OLxz9V2MxdPfdZSIZvNak-4r9Pn7COyjJS3ShEzMzjbw>
+    <xmx:kHYYa3ij99k0ZmXu_e1REvNdM635Bd9AgkVOyuRyo1CKT5BTqN0JAg>
+    <xmx:kHYYa7uZszuo1QM7gJAIuVolpenJ6VsWRqYWtQJCitnZ78h1Q3njjw>
+    <xmx:kHYYa84Mme_c-BF8D0Yi9kldLqn8od2OKUqcqwqRGCbTNLVh9fQdEA>
+    <xmx:kHYYa1rKZdJEcb0jo52PjAlF6NrE99ufMdNpP1JmKPbaT5o4UqAD4mMn>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id CA22FF60088; Tue,  8 Dec 2026 16:28:28 -0500 (EST)
+	id 1A6E6F60088; Tue,  8 Dec 2026 16:28:48 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-ThreadId: A62GmMU3vmcs
-Date: Tue, 08 Dec 2026 16:28:07 -0500
+Date: Tue, 08 Dec 2026 16:28:27 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
@@ -104,24 +104,24 @@ Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
  ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
  dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
  sched-ext@lists.linux.dev, linux-mm@kvack.org
-Message-Id: <20261208195337.14861-4-mason@kernel.org>
+Message-Id: <20261208195337.14861-5-mason@kernel.org>
 In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
 References: <20261208195337.14861-1-mason@kernel.org>
-Subject: [PATCH bpf-next v4 3/7] tsacct: don't read the leader of a reaped thread
+Subject: [PATCH bpf-next v4 4/7] drm/amdkfd: fix exit races in kfd_create_process()
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: A764340005
-X-Stat-Signature: g6txkjexe7q141jgrnzmfbimrmoae95o
+X-Rspamd-Queue-Id: 4E64380005
+X-Stat-Signature: uqeqbo9atu5erhqhhi6fdqjgcz9u31w7
 X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796765310-588284
-X-HE-Meta: U2FsdGVkX1+2mCyURRWzCDmXPkYBU09huM4qqH3j6urd6MUPdr/ltAhlB1pHKH+0fbZw5vfUfHTeVISoyyF+dHAeSw+5vNtkHaiydf4dUNCHyDb7qUg84G6FuXIUYP9jf/S0DOBeW5TgqhGMZdTYycdCEIeaJS4nuomEqE+OqoMnwZNvwnoTHj5aJgdJGA3Cyc0d2rkia4WqFekpgZzZ5XhkLXtTBup0o/rihDQNV9l8AMlHNj5TkwVMzsOJjPpOJPw1DrP3O5/3ekSLWoD0u/+vQ/JpXSRCBi7pIueJVWWlKouJ8w2gvUFxchPfO5kySPqP0wKz97xGn1RRvfEIuOSaOyN+K0AYMYLEHs2wYyxt46ehGanMj1HkQ3kPyrREFsEBWw8frhCg65flh2hQkt3f0xoC0PDJhzevJu58EE6gCrdHrBH7EdXa6ks6gVTsmIa5EJS8v9XnHvSTmhZPCEn5m79X5M+k3OaAVYgenpemj76g+t+iV5F0DeVPp69Wh4ieIrQZ5WTemvPQnSPe46SUZAw7AJ1uBEjDghxeJXO83bhp0ERgNH/yuaDe0wpxqkHnMTKORbGJXHyyX9vs0gFxgH8GwtT4aRg0O/zOtUbs/90u7FS74Y6lMvNJOPmytyJ1M/u6QPeQBXYI3Yqqo/WU6K3eKg5JA1k82x4Dg1athETX04xJtIF8xYVjF4TPp+nw4qqzwcDiEUwLardMSY9IhWpOqoFb9gC5eDItN4g3YC9wwPHyB5GXwzCYGPa/o6y0I/gCjubzD0WaCFx9nC775H8BA2wZ8vpjcwUV5Nm3XBdXDpS8P1dqBy2smTdCQr+WFkfXIL9lCnJ46Jq3wrcq5soDHnpRGbVIuMxy2/vOZTAgqr18ECrZcUjt298hz9y7LWG3cKdrNiC1jyUM2p5o1HshHCUi47Cgw3ly8aDQFRgokzcDGi4TjGRnWSXyVj83SsqFzACZu4q0IqC
- fIMEdNye
- KtB5yapFYSBzfBfycEDTFz5s0WitoPmEcjyn0ke8lc28nDTm7k0H1AZql8MY1gS2K7sDEPbcZCOa96HrvSeUNLHW3NJbKNppOQ6xud+NNqXpTFWIANYVr9/e/JBQKmEttLHlN4sOLUoJ3N+wcFtklpb9utyH8nnk3wj76aoVc3FSi2Yj8kGyAOjSoiO6Pl20yEL+Oi05+fDQQ70cCZhdqVzL/5/j7o7cOQ60+7YWAeHxGpA7GEzEozS5qQU4uTtBPVqBNY7zyU/91/7Kbg6mpO3S5D71IfMgXoM5aiGyMZmcY32gG4YiAibQ70jfsU+ezQ4jVMvYUhPDVtt6dYx0yyQUgpBMpW1ZGVI+BQzWzX/KQl0XPsScmB3tkWXsiAnMR32nA1i6Am+yhNAPlZWFTdFg9aZHT+YjLFuLfJI0W8TsI3bXVIBTooA2KS+biTODYZ9tcn3w+mFkpigNHsPlX+soItdSU/pirSEkgIQmrrQUTjDQ=
+X-HE-Tag: 1796765330-702117
+X-HE-Meta: U2FsdGVkX1+io7g6Xt7r8K+XVhSYCvJshsgIPIlIL5mYrLXdisJd37HC5Y0jnASlSPtWwPQ+4LDLaw7CAHRW008WXTY0Kvav88yrhh+x9HItiV2a0QpWaVWz9RnaI0kcPZiVLboHUIzZSMsR1Kwtc8qF9TgYJvlrEwI4O15tGPOLmLS98TxhIP1jWA2DiwZv/CbeSpVLVicwFhn/NkDbfbleis3yu1FM6OIibEIYMJP79sjyN3wKw9ivr60GhyYadAp3MZfDFShspTwrfgPeIlvTDyyx2aiT31JF3bdiu5GB0CmssHl3sHbwAQc4NlNeW9ul23uaA+RRTTdVZk+qPFq28+pt5LXRH56e0hcgUL0R4IYzcJBf70XFY/WRjK/LaiPGnNKkModJ5AHg+8bHIebkb08ufaiYhBVvmzdFZnshZdL9+PZM2XFOMw5X7HWr9g8LoVQ33Mnqw0a+Ief/LAXFRZsDs/7v5cB0AMGsTg98W4GM4ZxXnS3bpkfnZi6vQpnniEErCQHjp/Ki5wQKMhB7wYR0ygX1RbSbSa60KclPbkL7ci25+yJVk+6sr75f1+mdlgbfBqjfVpGREhp0WODj1WeH64X/xxl7s+eZpAdGHDnoLOeCWo7YwR4v3HuLfgHFqATVXQuZogSFAPcqilRn14ODoqPcfmoYwO6vKG+/8/wQEuaSGpT0ZbU3FrHoQmhMjH2X5g22eYJPQGx54OBwhh8Jddkn1yOqLBbvADwgIstEUtLHf049SaCe/MLqjuw1T9phqkJ5v5/5pzY0YwedYv4ptaACLy5+HfKUKGfkjYQ4JjAYObmX14wlQ4WDOz/tWX77L/VvUuqWkoVT6Q8VNaDLsHU+G7ObosxvJ4JC7Nt/brgP59i43z41dn28aj4AqY3X2ak+nsY4zwYekLjUtJ1+Sibbc5aMQHzm5chQSWnHgS7rLj5HXY2Ei8ZIKEVAQr9L5gHu71ePDh/
+ mO5+c93k
+ 39fm6kS9PXxaysEhBfZd87xVKO4toR+/Vl8rwaIRlCCYZWrnZ9AcxqMdvzS4mZU6APqI6LidAe4V4NueHWOJNxnHc4zJoBDTYU0avNgu71rrJWlDAS1UQkLJdXuEXDnHXvOH1IeA+8PVSKmn+LcO0Em2cXZkgvSdvI9dfUk1yuxgxMpsW5irN78WP4m1W3L9FvE7Nrjfc+zK/luF4Lbyoa4Tams91KBFdyL6Qx61Jcc0vk4NlzyjUtfrv8RToA7lVYZGaES/93p0WWB56puNJVqyrNxwBopKQM3CX1nTuv6fa/mqHr0lrPJFoMPIfdMWAf9dDZ/J5jN9AdfhbQfhiOZae6cAy+NGBTyhw1p676KMI1NCgfGVhdTUA2GZb5Eyl99g3Bh6RROKLaJAThCMl/7LzqrSzoB3fme9MRWkQv2WcH/twEgsDL3mRPgIgawVKnj8a0mH9G3j36joQcUoWlwSNIET0Vf76tLuHX+TJxVjWRMBDFnw+kMr1cojez8loq8RPRZmObSQxX9ARwJu9pisTefi9zKVNmkM48MCWM/zwauVGGlpxzrrBLaJQPxdYVGoWANCoIJwA88o=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,39 +130,149 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-taskstats causes a use-after-free if a process exits while the stats of
-one of its threads are being read.
+KFD_IOC_DBG_TRAP_ENABLE causes a use-after-free or an oops if the
+debugged process exits at the same time.
 
-bacct_add_tsk() reads the start time of the thread's group leader. But
-taskstats only holds a reference on the thread itself, so the leader can
-be reaped and freed in the meantime.
+create_process() takes a reference on the debugged thread's group
+leader. But nothing keeps the leader once that thread has been reaped,
+so it may already have been freed. kfd_create_process() also reads the
+thread's mm several times, although an exiting thread sets it to NULL.
 
-The fix used here is to read the leader under RCU, and only if the
-thread hasn't been reaped. A race with exec can still give the wrong
-time, as before, but it can't read freed memory.
+The fix used here is to read the leader and the mm only once, and to
+take a reference before they can go away.
 
-Fixes: 0e0af57e0e91 ("taskstats: version 12 with thread group and exe info")
+Fixes: 0ab2d7532b05 ("drm/amdkfd: prepare per-process debug enable and disable")
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- kernel/tsacct.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  3 ++-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 33 +++++++++++++++---------
+ 3 files changed, 24 insertions(+), 14 deletions(-)
 
-diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-index 48320684c7c01..d8e941674fb13 100644
---- a/kernel/tsacct.c
-+++ b/kernel/tsacct.c
-@@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+index 3984b2c3bf45d..a46a4e498ac51 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -3363,7 +3363,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
+ 		return -EINVAL;
+ 	}
  
- 	/* calculate task elapsed time in nsec */
- 	now_ns = ktime_get_ns();
--	/* store whole group time first */
--	delta = now_ns - tsk->group_leader->start_time;
-+	/* store whole group time first, or tsk's own if it's been released */
+-	process = create_process(current, false);
++	process = create_process(current, current->mm, false);
+ 	if (IS_ERR(process)) {
+ 		mutex_unlock(&kfd_processes_mutex);
+ 		return PTR_ERR(process);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+index 70d67f9d8cd75..e70d47ec8617d 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -1113,7 +1113,8 @@ struct amdkfd_ioctl_desc {
+ };
+ bool kfd_dev_is_large_bar(struct kfd_node *dev);
+ 
+-struct kfd_process *create_process(const struct task_struct *thread, bool primary);
++struct kfd_process *create_process(const struct task_struct *thread,
++				   struct mm_struct *mm, bool primary);
+ int kfd_process_create_wq(void);
+ void kfd_process_destroy_wq(void);
+ void kfd_cleanup_processes(void);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+index 336c66d9c5a73..6d35dd7db4c6f 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+@@ -66,8 +66,6 @@ static struct workqueue_struct *kfd_process_wq;
+  */
+ static struct workqueue_struct *kfd_restore_wq;
+ 
+-static struct kfd_process *find_process(const struct task_struct *thread,
+-					bool ref);
+ static void kfd_process_ref_release(struct kref *ref);
+ 
+ static void evict_process_worker(struct work_struct *work);
+@@ -966,9 +964,11 @@ static void kfd_process_free_id(struct kfd_process *process)
+ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ {
+ 	struct kfd_process *process;
++	struct mm_struct *mm;
+ 	int ret;
+ 
+-	if (!(thread->mm && mmget_not_zero(thread->mm)))
++	mm = get_task_mm(thread);
++	if (!mm)
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	/* If the process just called exec(3), it is possible that the
+@@ -999,13 +999,13 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ 	}
+ 
+ 	/* A prior open of /dev/kfd could have already created the process.
+-	 * find_process will increase process kref in this case
++	 * kfd_lookup_process_by_mm will increase process kref in this case
+ 	 */
+-	process = find_process(thread, true);
++	process = kfd_lookup_process_by_mm(mm);
+ 	if (process) {
+ 		pr_debug("Process already found\n");
+ 	} else {
+-		process = create_process(thread, true);
++		process = create_process(thread, mm, true);
+ 		if (IS_ERR(process))
+ 			goto out;
+ 
+@@ -1025,7 +1025,7 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ 	}
+ out:
+ 	mutex_unlock(&kfd_processes_mutex);
+-	mmput(thread->mm);
++	mmput(mm);
+ 
+ 	return process;
+ }
+@@ -1680,7 +1680,8 @@ void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
+  * On return the kfd_process is fully operational and will be freed when the
+  * mm is released
+  */
+-struct kfd_process *create_process(const struct task_struct *thread, bool primary)
++struct kfd_process *create_process(const struct task_struct *thread,
++				   struct mm_struct *mm, bool primary)
+ {
+ 	struct kfd_process *process;
+ 	struct mmu_notifier *mn;
+@@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ 
+ 	kref_init(&process->ref);
+ 	mutex_init(&process->mutex);
+-	process->mm = thread->mm;
+-	process->lead_thread = thread->group_leader;
++	process->mm = mm;
+ 	/*
+ 	 * Take the reference on the lead thread before the process can be
+ 	 * released through kfd_process_wq_release(), which drops it again.
++	 * A process that's being debugged can exit meanwhile.
+ 	 */
+-	get_task_struct(process->lead_thread);
 +	rcu_read_lock();
-+	delta = now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_time;
++	if (pid_alive(thread))
++		process->lead_thread = get_task_struct(READ_ONCE(thread->group_leader));
 +	rcu_read_unlock();
- 	/* Convert to micro seconds */
- 	do_div(delta, NSEC_PER_USEC);
- 	stats->ac_tgetime = delta;
++	if (!process->lead_thread) {
++		err = -ESRCH;
++		goto err_lead_thread;
++	}
+ 	process->n_pdds = 0;
+ 	process->queues_paused = false;
+ 
+@@ -1816,8 +1824,9 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ err_process_pqm_init:
+ 	kfd_event_free_process(process);
+ err_event_init:
+-	mutex_destroy(&process->mutex);
+ 	put_task_struct(process->lead_thread);
++err_lead_thread:
++	mutex_destroy(&process->mutex);
+ 	kfree(process);
+ err_alloc_process:
+ 	return ERR_PTR(err);
 
 
