@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0852C606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:56:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B733A606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:57:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBPio8c3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cuvHpbIy
 Received: by kanga.kvack.org (Postfix)
-	id 26DD86B0622; Tue,  8 Dec 2026 09:56:53 -0500 (EST)
+	id CF5756B0624; Tue,  8 Dec 2026 09:57:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 245176B0623; Tue,  8 Dec 2026 09:56:53 -0500 (EST)
+	id CCCA76B0625; Tue,  8 Dec 2026 09:57:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 15AB46B0624; Tue,  8 Dec 2026 09:56:53 -0500 (EST)
+	id BE2E46B0626; Tue,  8 Dec 2026 09:57:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E5F1E6B0622
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:56:52 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 8D5016B0624
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:57:07 -0500 (EST)
 Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 427BE80C5B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:56:52 +0000 (UTC)
-X-FDA: 85521117864.25.5B71675
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A3CF01C47A9
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:57:06 +0000 (UTC)
+X-FDA: 85521118452.25.BE11DB7
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 69BAC180011
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:56:50 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aBPio8c3;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf10.hostedemail.com (Postfix) with ESMTP id A8857C001D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:57:04 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cuvHpbIy;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741810;
-	b=vuqmX/UfOzdCRkKPNUj/3vUI5aq6rkD0QTu+F361JyitYbru2oeGerbdtIAfEcKO0Ch+Uy
-	mo32R0UqkJEpDD1xVJOqo/IYTvtqQlbg5okGNU9+KikKfFwu0uEW9fOwLrp+Kc/QRSIKL4
-	2USwWPw2ey69OHVEEFwaH5z3tCRd3BA=
+	t=1796741824;
+	b=hmyu295wD1cgz0gOSAWHSkQBnIcTFiPlvyTu36wFObTlFPDGtpAwB4QXHr/Jq/WLisE1Jo
+	Zz+67F7cjzCC35J6M44hiX9ybx0rfpUX6/IilIge0BaQ6KxIJmtxv870nbZVZcdCGgSAo9
+	SgX3bC4FjZUzniJw9HHgVkCdYTXlO2E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741810;
+	s=arc-20220608; t=1796741824;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NrmKniGWDJ/vwDONbPBJJOKyJLjvhF0E79jhQWqpQkM=;
-	b=GVSFBSONJcbG9zvkx8mScEHb3woFwczR8dohKWu3qizwttLZ61qmpzdqt4yoOtaTcQT0fO
-	/1By4+Fx05pgq1z3RkCEQjT5tx28xgCNdZMMl2aNt5xX07O30ZkH7m481PdfWb98AOBcLe
-	d0Re76ezJ7jnq1B6eJA3c3dpw4SRrPc=
+	bh=J0MgTaP509DYwv3q1/QQDEJyDZ1V3VuHX5ITgsPQEvo=;
+	b=DmW3Xuq9kwd8a7tF4ox9KL0NbBjhKiyy/A6yWIPs/pDACZ0caA8Tva38B3y+0rRXiaLnQk
+	l1tyGM1e6wdcGC6ZmXJ/H7eOoyw8gWAEyOVtn3qTeVsAO5FuZgdkWTbsJSqhHfHZtKgoA0
+	48WhjfaAjtaLW3GGiFLDSyBaw85vZP0=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aBPio8c3;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cuvHpbIy;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B043141643;
+	by sea.source.kernel.org (Postfix) with ESMTP id E375542D7C;
+	Tue,  8 Dec 2026 14:57:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134F61F0092B;
 	Tue,  8 Dec 2026 14:56:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CEE1F00A12;
-	Tue,  8 Dec 2026 14:56:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741809;
-	bh=NrmKniGWDJ/vwDONbPBJJOKyJLjvhF0E79jhQWqpQkM=;
+	s=k20260515; t=1796741823;
+	bh=J0MgTaP509DYwv3q1/QQDEJyDZ1V3VuHX5ITgsPQEvo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=aBPio8c39sbpWekU/zSWdTMjXE0vy7sHCcBG6EvABANj5XxctRjgdVl3l6ocu5DxP
-	 XZevTqTboeAtGloYNLZG+z8r79HTWSgxYUEs8VJT6qqS2F6HOYfGGa9vM2ukWUO05T
-	 VboOk2xu7K5XNLXmIFmv1r9Ffiaz1pETsC1kmFVomEDX8olh5CuiW0Y9BxJkENnVMn
-	 lw9Lkd7IvEJWo39CEY+qi1aDLd5cb7dgL886VKaokGw/qAwKw59U78P2d1caQDEsfG
-	 toQS6i5U7sdHIBQALzqBOWAmgfAjh7uP1rQa53T573LFN4tqKade3o5JNAyOr64CCb
-	 mR3SgFn/7J4Qw==
+	b=cuvHpbIytDfHaonGK0dAnG6y6TJhw0bhzRb5IkXZByBWAfNP7lKoGxXN7zy2xeU43
+	 0tdkqygGfgc0FirEiv7ARkJyZVpRfx+4VedmjLUZGAQW0VnF4MHai25nmYEB9V7u56
+	 fsdssimaNKPrF6FzOl4fArNzwD8/dhAcOSd+6zKvwOVHsb+K5HmLwm1bHNo0+O+k/h
+	 LQUhu1f0dhLQIIw7OzanB2cEoueke7OdXp6LgoxgfQPBGi3VAuqiUI9t1AwCCGPPjt
+	 ZgmOhrSHufySf2IbCuQW8DswTOOp1VrA8QrNVOOdeVH/N0Mt6xkqqCz5hrpVSc8aJa
+	 sUXHWDSnEWB1Q==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:18 +0100
-Subject: [PATCH v3 26/33] mm/hugetlb: don't share page tables of a VMA
- during mprotect()
+Date: Tue, 08 Dec 2026 15:50:19 +0100
+Subject: [PATCH v3 27/33] mm/hugetlb: don't unshare PMDs without PMD table
+ sharing
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-26-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -110,29 +110,29 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3223; i=david@kernel.org;
- h=from:subject:message-id; bh=rrlzbCUGz++Pd04YgMGB+8P8h8z5463iV+oDk0zPUBw=;
- b=kA0DAAgWx+nLGEVVu3kByyZiAGsYGRqgu9B+z3w7uVNox8K+N44E7kCyg9pmp8FfVdaY1/f4v
- Ih1BAAWCAAdFiEEUlPfMOnprn17Rg4Dx+nLGEVVu3kFAmsYGRoACgkQx+nLGEVVu3kxPgEA3XA8
- Pl+XE6CNXKjVlYtEDIRlaewUOXzytqSP60raVX4A/R6dQ3LPQ8elI1MCJibO4vlRgv2AHyejFFp
- JuYXzmxwE
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2011; i=david@kernel.org;
+ h=from:subject:message-id; bh=f0mYkmIkqJJaDgyZ3tJbFGU6LDM+K2iMPpgw2heAUOE=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJKXc1oQaN7o1r3l8YdGq6RcP8GSf2/XRIn/5i8gjc
+ 1eUVdfrd5SyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRNw8YGeaWvnI5clX3WuW2
+ kMUsitnbI4rfzLjO9Nr23YezHx1+Ctxl+MNfJmQRmcwjZb8kpfNtWJvUjcgLE+3VLbg63wRXLMy
+ LYgEA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Stat-Signature: 4fw44p8wdgzuwg494opz1e975w1pmquf
-X-Rspam-User:
-X-Rspamd-Queue-Id: 69BAC180011
-X-Rspamd-Server: rspam09
+X-Stat-Signature: axo9gdapycy488apzkbd6ptk6n1ofdk5
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796741810-147173
-X-HE-Meta: U2FsdGVkX1+0YxTwgJrFrB4fzYtFSK9Azwo6RgLzkvOWSvZRq70XhIOItTPd/rDT8mOh3E3Xd2WSUm+w5aVQG+9xTw2Qw+7hiURn6pm/5tot5PIbOpwMxfZfn2f198I8GNO6+Do967ZtMGjwbDsXCMjKKvnS2f+moVZP4JYP3Ss/rfAcbTB+ZhicB7uoTdaOQibeAM9EtWFsFGtBjs6vExMIz3boagAfVYaduguT6podl3J9br4UmKpE7aG9CvRzP7Ynkd7xPBhxdHwXbIT7yA541rj0BfNx6MoEdUFxEiPseqFM5wVLGSMB9ttlMuwKHyKSPSBFtCXV+NFnKf3zrRLLqZpY9ICY8P7tlpyG582LR/WfisPIGv8bITDzBE39iRsFAlj2GgnIYhW0pMCZvNUM4UIEkRfrBS2r5D03ImdTqVNs/iuIxDR9uLzTKdutKLeIJuVg/FNbs/BUTloybFXNi47cEGN6sCk+8n+xFopS+Rfggj5obuQQBbua/dSpJqkBkW5hqwHY/aS8jXIKUfXmRrZn46yxCIO9Vsn6LYvlWVMup3AZec0DL9TZsrS7vjm6VBjoY20UhqdzJTivcaJF+tTY/YvCSd6mGFHnCMcUUzsu8FGEO95xvnUy7WRMR9el8fo2JbVxjjcDQRj75cIYpo9hSpCjxsBMF+92Myc/UMop6RLqnm2QppdGhXmQjN+cadtX4NFy68PSqnL32TdB969KPpjOCD1+DBU/Lth1fjShDuFcMJ92KWxigw5zWD1/nPItEhEaOX6ahd490dGWBLbmu8RecsF2PXYggEweRzBQy1/xQ50vt55Bs+wgIfzJNTwNFjrKb3NtiNDKPvVxqR1U+jvedarBAyegfZMqEko+z1W42/DAmJLAdKMBy9re0XtkOOhxkMJDH2hGIITyBa1pNnJ0lthr4WMZ52h8SXmKEfSoSpHxFc/mvHBBmrJScmPBpfZPE11suP8
- u9rsnQL5
- EjSL4RwBIX+vEUHM7Tu9hZP5PkJ0UIBnJ5Twu88wO5hM2jVQCgmZWqGEgZLZcyQay7B7qjPv84CStB93LhLiShpIVtt40oJhcSM8aRDFODSRQM+n0TklmZy2zB4EBp1rLyC5aHfIYKTjDwzMNaUQfqo7nHj8kdjR1eIvY5A3zkIfJvIXOGZB330SF/03tpJ8DAEGF6RTU7GTP8F4FfzGIpExyq86JFWkigh3uqMZXQIcmw9lv/vMflUAkWyglEf46E/t+Uq/EY+ov1QeskPVXRIpALfyBndqNposjaKvNrCjSPGAnmyiSXj2AqH2vuzebcEjOuWz/oM/ihEcFcCMOaJm7+dVIGq69m2DT/2/tQgOgUoDYP4dXU1UY8AIexslJp1OQJxMglitLNVJMLU8URkJnie9svwtXrK4BNbiP+q1/Bh4yMSw90QVPgHxlTVr9sUlvqrfGDq2PMsm6v/4V29R1UYk67fbH8N+7abL//07N1Dy9FVFOfBPdPXsajTWee9IUe6OVeJaSsadOYu/2ran2K+uL6KiG8m/GKbYzCqT0QjM2RyB2Nll42pI2NNh32r8k
+X-Rspam-User:
+X-Rspamd-Queue-Id: A8857C001D
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796741824-179734
+X-HE-Meta: U2FsdGVkX1/50iiqui/6lhAkx7WXwYmoosgbHEkQeDu96a2BOoIGk0wrjwiFasPjdGSaE+id4nawFdUxWqnf1iQxG4zg6fHXInTfQ7mPElfT381dZGW8alFc72cdG8PQvm+Y5vGukzxV500FcxBJlZPcW1EN/ZiadqU6u59VMIa//B1eAw6BMg6mQTpBrV4v9wGnp1qTG+Zy+Zksbx7VYtgAss5lGON31Hx9KKxTFk72qHaIlAib5j8jCEQAZXlbCzpYt1H74zSQAPPozv0mkjZx6B2s9Qmi+y+nWmSCl/5WwwKqeKtVDVGX901+TzCby0SrGl38482aWHWrdGRscE3eh7xqaCuL1rlhhiOtShHMvGg/9ZRCR+UdLQ0ecENvUVn08E1oc4L3kNQ1QkBZk4V1sH5pdA6OLZdLupWJRijE1b7GJr0PnalP9i8ZpYgFsAhq2j1NFORYi61pRdDYsxhTh7QXWwEq5g+ii30TdeJ8umSY0UEqJZbRkLkh8KFRNtSTTlinnOls5zetyzqcKadZs7rz9FOTTuZEKlyZfdanBPAqsa2j4B5ZhQ41cnStycJ9pGO6LzkcDcX7rWTtFwad5kp67b/gifjYlEyVt6Q9FDScSaIpnhmQJ6+XGC4J6u68oUtzrMmsh6IBIKmmU6RfTP5+npy79dymZqiU8pr17cksNy0JiQ8VSETyyWphOMBAfTWkGAn1agFMgwYIIv/cR0uQHCmVyY1wXDhn/0ChqRyNxTf5AsIf960e9cnfDqrABe0aHrcZWNvMdBKAyi7y5VQ3ycDycPEOh3o11mmi6EH445gYurF6tRsxhFONp77fT2qARvXmH+XpPNbQXiNUZ0+umwOMhf8ZQOgkuZL+WO8woiumR0i3SUq8WF/cz7kxfJcx12Yfeh8yutRmTprw65vf1YHG3cuKZX196DSUayIk6mq2tR6pvV/Mh9nW1WGHR6GDHZKzUlJvoXe
+ 0mUNHAEh
+ poMRrf2csM2SKdudlH1rS0iLaEeWPsz3L2FtXN6x0JObg+hiyLdSeXiQLPs8b/p9o0Q1HEPnkFd60vv2mJ88hiSL728xZBreJtmVl8iTmVB/GPLZIvyqm0AOMw3/umMVbDD9RaG3Idg06a0pyhOUQvMcQ85PwMPbhLzU4MGAR88nGV6M02Ruo6oouNriJOhoUX9HGZnmoNCfX2oPcysdIWS0c60jNg36Pir6RhWI3Wt0MUUl9UdLPJneRCCGKLvATOUgZopWtRlkQcZt9ktmuth/hSK9MZJlfAAzfaZPDhhv8jYP5q13bXadHQGwE0F9dNCfOLlljjwiIdClA0hokVGAoEhFGWbUo1WBNJAVkxsYLmDWxbGNVpRKOACeXZ+QwDjrNDwHQ6T/L/w0ij1z7EedKr2PyKIKPrkLHy0+LP06hrE6dS7vyXP8UoD0jukI9sYM7zTSSV8AGCh6GEuV52Ee6Ea6F4dffOEsPHLG3EN2Y6FzSWnkobvGfttP4F7rqWxTbCQYV2+qxUs6186TGZkSoE7tKF825Sjc5ljsNvuhgrGI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,92 +141,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When mprotect() of a shared hugetlb mapping races with a hugetlb fault
-in another process that can share the same PMD table, we can end up with
-page table entries that don't match the VMA flags, such as writable ones
-in a PROT_READ mapping or PROT_NONE ones in accessible VMAs.
+When we split a hugetlb VMA, __split_vma() calls hugetlb_split()
+between vma_prepare() and vma_complete(), and hugetlb_split() unshares
+PMD tables in the PUD_SIZE interval surrounding the split address. When
+we register a hugetlb VMA with userfaultfd, hugetlb_unshare_all_pmds()
+unshares PMD tables in all PUD_SIZE intervals that the VMA fully covers.
 
-huge_pmd_share() takes i_mmap_rwsem and shares a PMD table if the flags
-of the two VMAs match, so while that lock is held the entries in a
-table have to match the flags of its VMA.
+However, on ARM and PA-RISC, vma_prepare() takes flush_dcache_mmap_lock(),
+which is xa_lock_irq(), and hugetlb_unshare_pmds() calls
+mmu_notifier_invalidate_range_start(), which might sleep. On s390, user
+space can make ALIGN(vma->vm_start, PUD_SIZE) in hugetlb_unshare_all_pmds()
+overflow to 0.
 
-However, mprotect_fixup() stores the new flags without i_mmap_rwsem, and
-only hugetlb_change_protection() takes it. A fault in between shares a
-table that still has the old entries, and the walk then unshares the
-table instead of changing them:
+None of these architectures supports PMD table sharing, so there is
+nothing to unshare in the first place.
 
-    process A                        process C
-    VMA is RW, entries are RW        VMA is R, PUD is empty
-    =========================        ======================
-    mprotect_fixup()
-      VMA flags = R
-                                     huge_pmd_share()
-                                       i_mmap_lock_read()
-                                       flags match, take A's table
-                                       i_mmap_unlock_read()
-      hugetlb_change_protection()
-        i_mmap_lock_write()
-        huge_pmd_unshare()
-          clear A's PUD, return 1
-        skip the entries
-                                     VMA is R, entries are RW
+Consequently, splitting a large shared hugetlb VMA on ARM or PA-RISC
+might sleep in atomic context, and registering a hugetlb VMA in the
+topmost PUD_SIZE interval with userfaultfd on s390x stalls for a long
+time with locks held. It doesn't make any sense to try unsharing.
 
-mprotect() changes both the flags and the entries while holding the
-mmap lock in write mode.
+Let's fix it by returning early from hugetlb_unshare_pmds() if PMD table
+sharing is not supported.
 
-Let's fix it by only sharing the page tables of another VMA if we can
-try-read-lock the mmap lock of its mm. If the trylock fails, we simply
-try the next VMA, or allocate our own page table.
+This has medium urgency, as unprivileged user space can stall the system
+for a long time on s390x.
 
-A trylock is fine, as we hold i_mmap_rwsem, which is usually taken under
-the mmap lock.
-
-This has medium urgency, as it can result in endless page fault loops if
-mprotect() races with PMD table sharing and we end up with PROT_NONE
-entries in accessible VMAs. If the kernel accesses such memory, for
-example in copy_to_user(), the loop happens in the kernel and the task
-cannot be killed.
-
-Fixes: 39dde65c9940 ("[PATCH] shared page table for hugetlb page")
+Fixes: 081056dc00a2 ("mm/hugetlb: unshare page tables during VMA split, not before")
+Fixes: 809cbe72ace8 ("mm/hugetlb: disable PMD sharing for UFFD missing mode")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ mm/hugetlb.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 827b480894ee3..67b33d732e136 100644
+index 67b33d732e136..71916cb21a75f 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -7300,15 +7300,23 @@ pte_t *huge_pmd_share(struct mm_struct *mm, struct vm_area_struct *vma,
- 		if (svma == vma)
- 			continue;
+@@ -7719,6 +7719,9 @@ static void hugetlb_unshare_pmds(struct vm_area_struct *vma,
+ 	spinlock_t *ptl;
+ 	pte_t *ptep;
  
-+		/*
-+		 * Stabilize the svma flags, as mprotect() changes flags
-+		 * before adjusting page tables.
-+		 */
-+		if (!mmap_read_trylock(svma->vm_mm))
-+			continue;
++	if (!IS_ENABLED(CONFIG_HUGETLB_PMD_PAGE_TABLE_SHARING))
++		return;
 +
- 		saddr = page_table_shareable(svma, vma, addr, idx);
- 		if (saddr) {
- 			spte = hugetlb_walk(svma, saddr,
- 					    vma_mmu_pagesize(svma));
--			if (spte) {
-+			if (spte)
- 				ptdesc_pmd_pts_inc(virt_to_ptdesc(spte));
--				break;
--			}
- 		}
-+		mmap_read_unlock(svma->vm_mm);
-+		if (spte)
-+			break;
- 	}
+ 	if (!(vma->vm_flags & VM_MAYSHARE))
+ 		return;
  
- 	if (!spte)
 
 -- 
 2.56.1
