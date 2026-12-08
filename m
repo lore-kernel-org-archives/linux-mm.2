@@ -1,95 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05BC5606A685
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 22:55:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0089C606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cJNaIobf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBnt9MKk
 Received: by kanga.kvack.org (Postfix)
-	id E1D426B00EF; Tue,  8 Dec 2026 17:55:27 -0500 (EST)
+	id 930E96B00EF; Tue,  8 Dec 2026 18:08:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DCE2C6B05B0; Tue,  8 Dec 2026 17:55:27 -0500 (EST)
+	id 8E2736B05B0; Tue,  8 Dec 2026 18:08:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CE3D76B05B2; Tue,  8 Dec 2026 17:55:27 -0500 (EST)
+	id 7F8146B05B1; Tue,  8 Dec 2026 18:08:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 571BF6B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:55:27 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id D08DE1A0259
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:55:26 +0000 (UTC)
-X-FDA: 85522323852.09.9546062
-Received: from mta1.migadu.com (out-22.mta1.migadu.com [95.215.58.22])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 9720E8000F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:55:24 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=cJNaIobf;
-	spf=pass (imf02.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.22 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 58F326B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:08:24 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E37BEA0258
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:08:23 +0000 (UTC)
+X-FDA: 85522356486.12.5259F39
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 40B454000E
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:08:22 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QBnt9MKk;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796770525;
-	b=sUekuzOGFRMce4wcrYJDGimA4GUR32j3snMNKTrMaZbb4fHkMDenrEne4ibD8HO8G3TRWj
-	JhbjN7rkZIDRV64Kp3F+vGdNpaVVZyijyqiFltFZQbAyOiPE28pnpYz+Yx/Tpsvljpf9NO
-	+m5pCFW+I8NBNtt4PLPYO5HBT9wwqow=
+	t=1796771302;
+	b=2EJYsq0hU1rXrJVd/uUwK3g6IPS/lQueG2/wMhOf1yrO3A1mqeHNfrwqU6+p4lzwEQk/de
+	k99CA/wE0XDHc+f4Gc+mdRq9Gpx6ljpWLSASLk1Jd0BA983eGFgXlnfgyl/E5QY2DEgJ2R
+	Khqna2bxgkPda3CCUmEgFHduLpS4qLY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796770525;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796771302;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=edvaJ5Xlot/PkIiIz5UlR/dMKqDuW3MF0YcH/fsivTo=;
-	b=yyFTTRFMMHBX+u4KhDF0iCZp0vKOxAf9oRUxjvXtV/YUKMlsBMGYpPtieELFW5JNnr2qYg
-	CkiI013hJ3LMg00nVQz76kTgCZkbEWlMqKoOkMLDbdN7g2/604hxaGAbOkHk/7ShjrFtHj
-	jVHQP6xH6PXqZvx3u2yVaHQnHxGkUz0=
+	bh=NWHivZTtGWsUD7Utv6MXJEcv/tSz75ZSLlnN3TnsnJA=;
+	b=vfh4JHyZE9vPJhOLCwpU5d8InAMOZbRdZL+O/WdFUdJYLMsUunZX3fwPgZJQU8E6poI1Y0
+	2htQLLOLx472btGu2rq2PUYXFiu76bD06kLksodEUOEoXzfZWD+phlUTzNYR1ZHm6C51bQ
+	CliVPNvUKTNpiVkmSC0yHuF9Q1EKHQk=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=cJNaIobf;
-	spf=pass (imf02.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.22 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=AGNqMy0mieLdJj+EAbWrVryE33A8waKt7h5Ab85ZaSQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796770523; v=1; x=1797375323;
- b=cJNaIobfeiTWReTtwNK0K8TaeHqwffvuLD5LWbwRf9nTowPC7f6/1ikKBKxQTFosVFaI0qAm
- 01CY1/C5qqCnG9vYENoI65OM2xHL9dX8tkcxdydZEmtxkFPWuoBiC1J61Pk4XeOllWM2Q+GeV+l
- iJqDxEFzjRI+zWmZUr1cMQas=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id d5ef48cb7ce7d5ea;
-	Tue, 08 Dec 2026 22:55:20 +0000
-X-Mizu-Trace-ID: d5ef48cb7ce7d5ea
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <4028ff94-14a4-4952-a579-d4e146fd239c@linux.dev>
-Date: Tue, 8 Dec 2026 22:55:20 +0000
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QBnt9MKk;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7190360A6C;
+	Tue,  8 Dec 2026 23:08:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6B551F0092B;
+	Tue,  8 Dec 2026 23:08:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796771301;
+	bh=NWHivZTtGWsUD7Utv6MXJEcv/tSz75ZSLlnN3TnsnJA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QBnt9MKkeHMZ4fxdZGRb+B17nnny21CFc/g6DEzzuMRtGgT0ggHTFyhibWrdZb8QT
+	 AHjJGcE+Ixzk7BpSTGQAOaEhZGsXGmkuKgd8Guh7CJGOtOj4wxrrS1bFPV7vHgsFlF
+	 yjsL+ycESGC3c48HlevASQ/mLMjfJWrFUdmdblijhCSR10WiKjdVPJoxuD1k9dytWu
+	 gpg/IWjd3XPvzqxyDiHUtkqg0VNFFEn1RtOcs2OGsnF5t5wNBIMjHXSmKy1o1ip6YT
+	 Ns8PH9uwocP82MGTqwtDY9WWvuQUzdybX0yAaZQtUfJsAOiZIsuaraWBoEn2JFa0P7
+	 8oGioseSkJdiA==
+Message-ID: <sashiko-outbox-257649@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/shmem: skip fault-around during hole punch
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?S2lyeWwgU2h1dHNlbWF1IChNZXRhKQ==?= <kas@kernel.org>, "David
+ Hildenbrand" <david@kernel.org>, "Hugh Dickins" <hughd@google.com>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Matthew Wilcox" <willy@infradead.org>, "Chris
+ Mason" <mason@kernel.org>, "Gregory Price" <gourry@gourry.net>, linux-mm@kvack.org, kernel-team@meta.com
+In-Reply-To: <20261207230805.3005925-1-kas@kernel.org>
+References: <20261207230805.3005925-1-kas@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org,
- kasong@tencent.com, shikemeng@huaweicloud.com, nphamcs@gmail.com,
- baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
- alex@ghiti.fr, hannes@cmpxchg.org, chengming.zhou@linux.dev,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261208214248.2212252-1-usama.arif@linux.dev>
- <CAO9r8zOAnMyTrCjTEv-b8S54GE7p6OFUJKHzAcV-P9hFMLT3VQ@mail.gmail.com>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <CAO9r8zOAnMyTrCjTEv-b8S54GE7p6OFUJKHzAcV-P9hFMLT3VQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 23:08:20 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 40B454000E
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 9720E8000F
-X-Stat-Signature: zryoy1we3nawugcezkj8bfienoffz8mz
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796770524-935419
-X-HE-Meta: U2FsdGVkX187tWDYBhhVgC3t0S+p0VyX/Dtk//MSePEliB6a8mVlqtRCB9G21h/kY626ntLJWSyypzzFARrBlnZXUF5I0vmiiM0LHEwm4yUDed99PoVFvoBxKhLg1eIOFgKrxBv8rf0ihF1RzEmIC/P5+hTsfsjDfVceniEFvphsv/+Rxoq3F76uxlgRz6sXwtdGCji41Gz3RscI82UBarognC72DlwjMuj5x/iofsw05I7GRAUQ8IPe1cRmMAcu4+4/yAtuAJaTiHLH4Q38DWI+M/wui4+tBagX1zwu9jN88IOsKgQ0w0m89ugB5DI8YIWInuW3tPBmO7rVfbFrh1ixueb5OujCF9KRl1FL7gnOOQeukhZarEIVt0KDr0ktjrlhy3cIuvRqDaCqYkmrlZ8I5QdK7ol/7pOTrQqbs1gFT+fCombslRHC0hGCsxhe3WMBbUHdBu/MqQ1YwI5a2oMVWjALKNnbyZYaWKm3eq+fYuwXw2YgRuZ3qhyKbfZAdTLc3n9sByQIMLyB8iisz9n4XGxCbzlwcRTGy3kI/zPzWUXzB/OhWmu4BUkt6r5TBO7n9zMRYQy0IvH1lf8OhMxLkzuVWT4hepeCcxLphpZ+bvXSVAN30ItmOOtyj0M/8jF8syBuDsl5sZuwdQ2cLjbqDSk9rlpRz8Y658mCiz2FJ/1gHOVHgcgpjG7Vf/qzH1UYb01Ndg/qwHmV0U/LrbnN473v30hdzuoBjOGmNtFNF5IGifqE513mgbH2TNmgM85owEUXeuYov3HKMdlNjqPTwzDOlRmQp5k7rMiliDXROAZy9tiMuj9twVB8RPzq/pBKqgOm3F14FeCtbQNUa9Xrkc4zuFyeVZrgnvwBWHyxqRfyPT/php6bzdM/cljDNVabA+AaIsshaauMjMw3kYkU5WqCSHATGK/0usNu2QLYvj4bm42ZlbsRf+pxaNm0B6v/AU9vHdJHFP2i23W
- tPTg98tZ
- TULVH+UAQ0WK58iqMWtvCnS/0r1pKYyjpKEdWGy4dsptO4wIAGeYTN8G2Pj6/OQ2DlUd1X94A9ldc8zBtExuXkXTXCxj1u+/EYlHargWb4hCQ2PSnBt4Cxrrd/ImjJX+NS1JvMl5XpgOaUHbHiawR7WuU/gh1bwpsZoHrmm7kr66Gdq3R8npJsdmufdf1Pn22YPIKzPGkWFIhpGa7+1LT6NUXNYctjnyrHKB+w1uh0et0toWFvNeOr7Ia6IPcIy3ayV3Ehk7MjV/XM0eqIdNwGhO2tV7GgEYnnxBNzoCQpgn3GD/s3h3F0605jGwEGuOayLB0xSFeF1XmeuTWXBnE/HNx85Q9gigzjCIf7LQjyBBoMHmx9C3dfCi09pzhLBuOJnHcyY3upASbufySnvypuEUHgYI0QUwdjx8WX7Jll9gJWu26hh8HQcwg1TgyPmvoEZWdjwc1KDyf0NKU66ra14TDkrPqhMrqcyPcU9BWSZPnXgk=
+X-Stat-Signature: pdowpztpowmoei7ehjh6huywffd78pni
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796771302-264778
+X-HE-Meta: U2FsdGVkX1+bXqA/7doH0mfxhMdBHmAmtRaABR4aA7vVChJ1Ewneo76x70x6OR2Z0DH+sGv3ks02rVJ5ADqnR40oGReslNTDvOpTyDINhcLJB3qS9Q1HUkiVTw61+prnOpzn1uiTfgHgk+De++UG7AU+e4GMBGYkTY7psczjkg1WJ/p94E2ip/hxstjp1CsYchUpZCx7lrl80MeIR72mtDLqRjgutUGaYN1EuCZPPa+2uI7wz/d5o2O+VVflaGCuyRSnYu9078sRBauj0yDld4x5WVFRnJaJPawVOsYMWlilkw2BWfzzpGJc5Pc+u1/ph3SxLpr3b9DzpSNE7QY/vDcTy/ur1rTY5uFzUzf6V/Y22vRF/6TOyayHZx3WVU7sdQDsVPNNFf5iPv01zM5Jf40/ML/TB1TJ+mxNOSUP9L393ITJ9dqaElMmEAdAhawcWTAMF2eJ5dqA4jQXg26/rshFqLlnAfRlCx6FqxK0g0yCMYnZbwyVpAzewbq0kKixhrQOIEwRPUE8DdxIs/TB5h1K4ERtQTzwaUnU9F/XGGnNpBkQfbJeMYWQX5Ixl6HQ8KzvHgcu9OxJ/USnOErAtn2lF5ajHo+4qpjHWFqph4rq0zDM+Xj25GcFduW9IEEGdS95y8pqr2ztO/tYj4vlx3zcs6FQ2punVLLP4Vi0PmiprY2PVgO2eXvrcQz4s1vMbBgmZBiY5ujG8uahja8OPHIWVlNqEeTHZVwgQlf8aq5ILm3hVQRUNEd5RoRaAE2p1vI2xEbL9cOJRuK8z0sEf1Dl2q3BFvaAN0RfIB5P704e4fddVV3ybuozbhe2xGuVroRvTlKU5Ev8GA1kq+POgGiM+0GiCb2cV9FHQHNHL/igCyVfpL5p1Ygnlbg2StH1q+fR8nCLiz+T4OkxOyiALWyatfK6IoFD6jQ3YiLIqCFEl2TXny79XRnVghmaAsO7g1fjs/KGoQlt5A4U+iC
+ 3oD0yOin
+ GDCTX/+dy5Buc3/5acMQS7EXyUOBunHfHdCldO0FZqh3+LTdcj61dGVPGdQr1URD6tM5ZIewZ/Ksaa+51qqrUilJMQM1ySxNDZWVtb7PEScn/VrDB2EgxDqgdFCOEyLtxrFKYEk6vFMrFTF12Dxajv0FhplvHXnmDxzf/rvUtLOVLGw4z4WIwi5WXcwg8l39i/HbgwBWvXs+Koi8ynF64g7nIAorwwojIooL2QFFV8wdM53XgV/LWVq468YEzl0x3EcacXpjYzbo/bZ3GBp0KadaiMgZ+jbTuahkAKjtEJ4Ey8B8cvDuR/dJ1L64j1UDvN6Ta6aBF0FVrZ/i/pejekFp+rUsXjXtuAqnusG+AW9MI1EkJoEdivo+rGVi4THumNI7qzAb/Y5x/bxQ86MgkIJo+QO0HDZ6+GrEbkGVLt7ix2LT16AWrSUbcFk+apryXsJowYW7u7O6KMqOXy/DgRscBp3kdx9ilBbqIrWlQ2x3r65Br0veLi+ItI8YSkt2laOo3I2WtocEuj4smsAbZQNIOLfcftmAlBsvsCy7x4eym9y0TPpimgBL3JE4/+Q7r5CgBSB22KY2pMJ13YpUSTLKjQdquBx70P6rjOkc9GIGnMw2IsgU9PSqcxTmnk5ueMieBG9vg6jiOyQdZ7I5kokbneO2h3JGoBJLyM/49bCCL5Juw8KrWrNSwnKAtRrsu3KosUEfgHMDb+5dwSque6qSy3uMdPQphsCS5CNwBK27wCEx/D7QCBM3WXO8ynauWNfc0nbdi7A+XgPTWZ3L2lEVkNSJpisXyQ+eTzzUqRnV8kdzz+0DY7zWxgXxsh9xZlZPnVcD6Gmq6k60=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,80 +97,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm/shmem: shmem_map_pages() acquires inode->i_lock during any
+  fallocate()
+- [Low] mm/shmem: false-positive overlap in __shmem_faults_blocked() on
+  empty punch
+--
 
+commit f7e33a6def7a21e990625cef072194f161d8a11f
+Author: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-On 08/12/2026 14:00, Yosry Ahmed wrote:
->> +/**
->> + * mem_cgroup_zswap_max_is_zero - check whether memory.zswap.max disables zswap
->> + * @memcg: memcg to check, or NULL
->> + *
->> + * Unlike obj_cgroup_may_zswap(), this ignores current usage.
->> + *
->> + * Context: RCU or a reference must keep @memcg alive.
->> + * Return: true if memory.zswap.max is 0 for @memcg or one of its ancestors.
->> + */
->> +bool mem_cgroup_zswap_max_is_zero(const struct mem_cgroup *memcg)
-> 
-> mem_cgroup_zswap_enabled() (with reverse polarity)?
-> 
+mm/shmem: skip fault-around during hole punch
 
-Sure, will rename it in v3.
+This commit adds a shmem_map_pages() callback for shmem VMAs that skips
+filemap_map_pages() when the fault-around range overlaps an active hole
+punch, falling back to shmem_fault().
 
->> +{
->> +       for (; memcg && !mem_cgroup_is_root(memcg);
->> +            memcg = parent_mem_cgroup(memcg))
->> +               if (!READ_ONCE(memcg->zswap_max))
->> +                       return true;
->> +
->> +       return false;
->> +}
->> +
-> [..]
->> +/**
->> + * zswap_folio_skips_device - check whether a folio will stay off the device
->> + * @folio: folio about to be swapped out
->> + *
->> + * This is a hint: zswap_store() can still reject the folio for other reasons.
->> + *
->> + * Context: @folio must be locked. Does not sleep.
->> + * Return: true if zswap is enabled and either writeback is disabled for the
->> + * folio's cgroup, or the zswap pool isn't full and memory.zswap.max isn't 0
->> + * for the cgroup or an ancestor.
->> + */
->> +bool zswap_folio_skips_device(const struct folio *folio)
-> 
-> I don't like the name tbh. I want it to be clear that this is a hint.
-> Have 'likely or 'unlikely' in the name. I am also not sure if 'device'
-> is the correct terminology, maybe 'writeback'?
-> 
-> I can't put together a good name though :/
-> 
-> folio_swap_writeback_likely()?
-> folio_swap_to_device_likely()?
-> 
-> Better suggestions are welcome :)
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index 72f5dd2986a37..5717e0c2180ae 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -2983,13 +2983,28 @@ static int synchronous_wake_function(wait_queue_e=
+ntry_t *wait,
+>  	return ret;
+>  }
+> =20
+> -static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
+> +static bool __shmem_faults_blocked(struct inode *inode, pgoff_t start,
+> +				   pgoff_t end)
+>  {
+>  	struct shmem_falloc *falloc =3D inode->i_private;
+> =20
+>  	lockdep_assert_held(&inode->i_lock);
+>  	return falloc && falloc->waitq &&
+> -	       pgoff >=3D falloc->start && pgoff < falloc->next;
+> +	       end >=3D falloc->start && start < falloc->next;
+> +}
 
-Agreed that the name should say it's a hint. I wouldd go with
-folio_swap_to_device_likely(), returning true when swapout will
-likely write the folio to the swap device. I would rather avoid
-"writeback" here: to avoid confusion with zswap writeback as
-here it is about where the folio goes at swapout.
+[Severity: Low]
+Can __shmem_faults_blocked() return a false positive when a sub-page hole
+punch leaves [falloc->start, falloc->next) empty?
 
-> 
->> +{
->> +       struct mem_cgroup *memcg;
->> +       bool ret;
->> +
->> +       if (!zswap_enabled)
->> +               return false;
->> +
->> +       rcu_read_lock();
->> +       memcg = folio_memcg(folio);
->> +       ret = (!READ_ONCE(zswap_pool_reached_full) &&
->> +              !mem_cgroup_zswap_max_is_zero(memcg)) ||
->> +             !mem_cgroup_zswap_writeback_enabled(memcg);
->> +       rcu_read_unlock();
->> +       return ret;
->> +}
+For a sub-page FALLOC_FL_PUNCH_HOLE (for example, offset =3D PAGE_SIZE,
+len =3D 100), shmem_fallocate() still publishes shmem_falloc on
+inode->i_private with falloc->waitq set and falloc->start >=3D falloc->next.
 
+A multi-page fault-around range [start, end] spanning those offsets then
+satisfies end >=3D falloc->start && start < falloc->next, causing
+shmem_map_pages() to skip fault-around and fall back to shmem_fault()
+unnecessarily.  Adding falloc->start < falloc->next would avoid this.
+
+> +
+> +static bool shmem_faults_blocked(struct inode *inode, pgoff_t start,
+> +				 pgoff_t end)
+> +{
+> +	bool blocked;
+> +
+> +	if (likely(!READ_ONCE(inode->i_private)))
+> +		return false;
+> +
+> +	spin_lock(&inode->i_lock);
+> +	blocked =3D __shmem_faults_blocked(inode, start, end);
+> +	spin_unlock(&inode->i_lock);
+> +	return blocked;
+>  }
+
+[ ... ]
+
+> @@ -3077,6 +3092,18 @@ static vm_fault_t shmem_fault(struct vm_fault *vmf)
+>  	return ret;
+>  }
+> =20
+> +static vm_fault_t shmem_map_pages(struct vm_fault *vmf, pgoff_t start_pg=
+off,
+> +				  pgoff_t end_pgoff)
+> +{
+> +	struct inode *inode =3D file_inode(vmf->vma->vm_file);
+> +
+> +	/* Leave the hole being punched to shmem_fault(), which waits */
+> +	if (shmem_faults_blocked(inode, start_pgoff, end_pgoff))
+> +		return 0;
+> +
+> +	return filemap_map_pages(vmf, start_pgoff, end_pgoff);
+> +}
+
+[Severity: Medium]
+Does calling shmem_faults_blocked() in shmem_map_pages() introduce
+inode->i_lock contention on cached read faults during any fallocate()?
+
+Previously, read fault-around went straight to filemap_map_pages() without
+taking inode->i_lock.  Since shmem_fallocate() publishes inode->i_private
+during preallocating fallocate() with waitq =3D=3D NULL, every concurrent r=
+ead
+fault-around now takes inode->i_lock only to return false.
+
+During FALLOC_FL_PUNCH_HOLE, shmem_undo_range() also holds inode->i_lock
+across XArray batch deletion in delete_from_page_cache_batch(), serializing
+concurrent read faults on disjoint offsets against the hole punch and each
+other.  Cold read faults falling back to shmem_fault() take it twice.
+
+Distinguishing active hole punches from preallocation in the lockless fast
+path (for example, with a flag bit in SHMEM_I(inode)->flags) would avoid
+taking inode->i_lock during preallocating fallocate().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207230805.3005=
+925-1-kas@kernel.org?part=3D1
 
