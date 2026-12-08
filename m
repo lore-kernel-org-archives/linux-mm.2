@@ -1,103 +1,120 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BA8C606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 13:58:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C26A9606A330
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:03:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G10Uv22O
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1PVFg0k
 Received: by kanga.kvack.org (Postfix)
-	id BD62E6B00EF; Tue,  8 Dec 2026 08:58:09 -0500 (EST)
+	id AF5656B05B1; Tue,  8 Dec 2026 09:03:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BACD56B05B0; Tue,  8 Dec 2026 08:58:09 -0500 (EST)
+	id ACD116B05B2; Tue,  8 Dec 2026 09:03:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AE9D76B05B3; Tue,  8 Dec 2026 08:58:09 -0500 (EST)
+	id 9BCD76B05B3; Tue,  8 Dec 2026 09:03:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8AF256B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:58:09 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1DD0180960
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:58:09 +0000 (UTC)
-X-FDA: 85520969898.15.C60EF97
-Received: from mta1.migadu.com (out-37.mta1.migadu.com [95.215.58.37])
-	by imf17.hostedemail.com (Postfix) with ESMTP id DA76840007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:58:06 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=G10Uv22O;
-	spf=pass (imf17.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.37 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 3C1796B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:03:08 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D08D21C4774
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:03:07 +0000 (UTC)
+X-FDA: 85520982414.10.8E9403A
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 14830A0024
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:03:05 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=s1PVFg0k;
+	spf=pass (imf25.hostedemail.com: domain of zirajs7@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=zirajs7@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796738287;
-	b=umEspRbiFpFL/4AXdgdqTAIY71VLTUH08gu0TMI1zder4yr4rGEaXi8HzZsew47LAbv+91
-	xUpp2aV6EJKwqzWnxccEK8qFWGdgfKSscpSSH4wo+CSrg7EQV9Ig+Kx7j3x0jdkGnpz26e
-	Sx0c3szyRT78DwNOiqihPPacCf1flzw=
+	t=1796738586;
+	b=1jZU9unkfEcEufy+wsd2+C/RV27qAPCkk3uvEgUFmyvNaoruHEZmODVuBQNdvwWOpTj7sA
+	w6P9x6jIeD979agq72sjeHzmmsUBU9hB3Yz300nCODE/qnlWXmM4cI4anI5UR24Uy2jzt2
+	FJH68cqY3refS2xUacWk74SAidHujgg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796738287;
+	s=arc-20220608; t=1796738586;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+EOmxOdLUkfoeWIer6A23VNKjk9KIfuM6vr655cW8m8=;
-	b=MLpgjdpW7m/sWgjz/TVG0sW+ut83y0mqhpbCjUlc74UVYvRvj3prOpAY29oKMeDmGcEM07
-	HGQu2J+T0X7zUO6yRVKXLnlFId7uq0Tg82vtVeHH+BtzN0vsRgrhjaJhlpgT2bvl5uTf1O
-	XRznlk2Ro7xyU82C1CWbx5BCPmU9AIo=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=NkAA8UQpID4J1711As0l5QgYJlaX+0Ut/8yFku18hEA=;
+	b=mQldO8X6YTaMTbrybnP9tZ8F0Ggliu+PZla48h8XGHtPOhyTvSMJGpuQmwAXX3tiDZo1/G
+	Vw4Jo1le3TeHssPinZXiaPYzUa8gB7b1+9DgMg2w0c2qUiEJZpvzbzVX7vkMu/OslRZQQ6
+	DhAg9eRaYywDXZIdrMpi7MdvKOUXPFw=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=G10Uv22O;
-	spf=pass (imf17.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.37 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=UQble36XNi2lP2VcUFfibtQyWUr/BHXtIgPzDdm9H2Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796738285; v=1; x=1797343085;
- b=G10Uv22OdOsrjNgTsG460ywD5jlX/PFKfjUMMxpzASJip5a2m6gGcVwFv5CzfF0y0/uf8ck/
- lMew/S5c8kyK1SYe1IDZtXj36IAdqpOsfWCQUzTAMS8b+CsfNqMPFgs1fK/DVmogf8Z4WZgtuoz
- G39K6mnEcVFJESUMITNC/WYI=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 015fc34c4ed00886;
-	Tue, 08 Dec 2026 13:58:05 +0000
-X-Mizu-Trace-ID: 015fc34c4ed00886
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9e7a0735-3ffb-4b5c-ab07-8f1030458f19@linux.dev>
-Date: Tue, 8 Dec 2026 13:58:04 +0000
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=s1PVFg0k;
+	spf=pass (imf25.hostedemail.com: domain of zirajs7@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=zirajs7@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f1d18fbb98so29690245ad.3
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 06:03:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796738585; x=1797343385; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NkAA8UQpID4J1711As0l5QgYJlaX+0Ut/8yFku18hEA=;
+        b=s1PVFg0k3ublQ9zUAyg/0axolPojHJVVoo0Pd8E/dyLTvaLZjkftLLMoITlFg0m2Db
+         LRteCeE/5Kk+kaOcJYYYhpyaHVI1zoeAfLPNXjg+UTr2IqDL/K5HAFsjoTzBjkv+Kkq2
+         GWqBiPd/41wcOxvX3v2ek9f3glL5BlsKXHMbZ+8hXdre/t+SR0AuogthVYA5b66GOklq
+         0wFYn0zo4VuNh103j8JbYQJ9HjH0VaqVNd/O5eq/ySxelYGmXYBc4dKSVfyf5JCgD+68
+         d4An1r4mY6XWqy19GbjbrnurBe0B8pcAww9EAlyh0UtLnuRDIY2JAYKJdcqyyCN01QVy
+         ICIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796738585; x=1797343385;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NkAA8UQpID4J1711As0l5QgYJlaX+0Ut/8yFku18hEA=;
+        b=vOITWe4SQTsTYzGWcPu5obajIO3yzuez2WcYSCDxWlqRYzsXEK07OzHI+GJg/ASiK7
+         Ua2N1YiDfr2wg1wocTyVxoU5T1KTbgn/h5/Y2kbaepEIWaEv23ROdniSSvu4CZJhtEu+
+         zscklsXdyLlx7JzZ9CRTHnlO6vZOy6QkZb3PmdV0MqyFrpfyiJzsceR2cxtS455ELO0x
+         BrCCAOKFfm20/M+l5eyo5D786hXIdzBQ6CR/QMh8cy3NuvzzQvsjDMcPKMBPVfZhnwtV
+         ekBIy0A39fy3RS6nrT+A4hXrTrDtoIa4glPU9IZUFoUho1QZYOVCGPa3doQHgDZg7rb4
+         bhEg==
+X-Forwarded-Encrypted: i=1; AL+hErEKLGQAVaDm9l8RULkrzzu8cOw4EzqlY0ip6LA6aAY+PVx/MRl8Q46LIldS85nQo9JfaLdDvd/NFA==@kvack.org
+X-Gm-Message-State: AB4q+uEhazHvyZHZsXS8eh/ADCGjVvzKsu72GvPlKXZroa4lEFzSzdlb
+	+etYrk6Cu8M8B7pyrnKtOUtDEmndiF/bD/S/xSjc3+LPkGxdWetHTwGa
+X-Gm-Gg: AZFdTZcOoCP8xcPiytiWRLW4H+/HeZJ0EdViFY5mdqksVMruGGES1/Nu2r54BWvxczL
+	zcNPSF10b1ut6EU6kEZyYMF8+PE9PzMtULLB3jz9eaM3tHOxO6JOklbbN4vKYazcni8vqCSDsGy
+	Je/Ne4ZWqQkSg482YFhbNCsUhCa7i5EakDB3elBZo9lpckqTKcuG+SO4EPsKUnubFBOaNnFX5vq
+	FRgyT5F9glbRSMXeutmgFIyNIMOOigZDSsqiDYc/25TIhNMo7eqY/vt4cklg6d1o+lMZA359mDL
+	M4L1IhGfo8qCffTzJck81f1e4R29l7gYLPfKyPoWfWYLjXU1sjFgwEMXwFj6oIpuhwYDox+BV4Y
+	NLLhi+8Ak8RhUQNX5bD/POI/6gNsTCouvPZeFR4wfAoy9rOTkO6b8YWMPqnNqdBm7eccj5w/cjR
+	gxvkDOmP+7gF/y1QfYSbuERE/kg2umiN7UGtHOJVZwwY8/mU2z0Ml4gFU2cpq+KeI3AMa7WJtaz
+	bvg+mL09o70tDtYSnB7fZcCAdTfJEBjV/Q3pzLoFPXBYSojj/amZWX8F/opI5nOTCCvQENNqOnC
+	iRyrsPoaypmvcMkkIbvptxxSYQg=
+X-Received: by 2002:a17:903:11c9:b0:2ed:1b02:f6f2 with SMTP id d9443c01a7336-2f1b9eab88fmr145493175ad.6.1796738584390;
+        Tue, 08 Dec 2026 06:03:04 -0800 (PST)
+Received: from srsys-zirajs ([147.46.174.210])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e40sm67794025ad.23.2026.12.08.06.03.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 06:03:03 -0800 (PST)
+From: Junseo Lim <zirajs7@gmail.com>
+To: Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
+	Hao Li <hao.li@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mm/slub: cap the number of sheaves in each barn
+Date: Tue,  8 Dec 2026 23:02:54 +0900
+Message-ID: <20261208140254.6380-1-zirajs7@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] mm/filemap: clear PG_dropbehind only on clean
- folios
-To: Matthew Wilcox <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, jack@suse.cz,
- david@kernel.org, axboe@kernel.dk, Christoph Hellwig <hch@lst.de>,
- hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org,
- tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com,
- ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org,
- vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com,
- byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com,
- matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org,
- rostedt@goodmis.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
-References: <20261207195856.2262491-1-usama.arif@linux.dev>
- <20261207195856.2262491-2-usama.arif@linux.dev>
- <axcXMjumrwrtxKOv@casper.infradead.org>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <axcXMjumrwrtxKOv@casper.infradead.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: tnen7jr9qxgjkgepo46u7djpu6r6trof
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: cs5pistcn1rby1msj5d68a7udzf9h3yq
 X-Rspam-User:
-X-Rspamd-Queue-Id: DA76840007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796738286-65229
-X-HE-Meta: U2FsdGVkX1/5c4cJvy5IlD0mFKtahhOhlYhO96fruKTk+ln6mkyUUWsx6A8PD+Sx3hZiP2FwYOwR8+6BB+GxCg352QTjmNvrEgzn6S38i18ueSZbjziLDxVdZuc7GKcyKeBqehA4yPoW4avtVjNreaCIXhWZkZ6loBcLFgD1a4iZjeLoAaGtYiQInEj8OiG8NVEXIo6MNAJF64lldLm4ORFK3v5aAfeh7kVQ81JPQqMVmWJSTJN7090t2pdDcbD49jQnOiOgJP4Pw7ZX1ldXlbTLjM9RNL8mzXyjRc8tNz3F/JoB9dw5+ZQMoncxDWc1W2R8i13N/ibrEfW+FpNJjig9CLP4iliMPiX6tabMxrTVMRT0gY7RNTTl7D8N0Q/LKe1GJ8yaM7SJERkediFzyys9mZmCb8gsHh55PBAqfhUemyHMnpT9uw4EAr4lvLZViXXnF3CJdiQAB1Ss23hji2FKjhRM3F54nzi9mUAf1LwtcYbhTzWMnw9EWxAbfGRdYtMalf3D0GxmgKJ9qZQ9RqCiB2/9MgOO64bBIlDB/pQcU0lQDHvR5EVzd3CAmv5dnA+jqujCy8TEf00wX703Bw4dqcjwvfREhMx7UiPklFEY5acKKSUmMhCCmiR2fV4zmdLW0rid8fKrDU1TYEsFuOtQ7rIW1jzPpN+/6e/Ip2s6mAB9iuUp8dWt/ewIAmLsBCs+xP3upxVY01+yEigYquNWNAjoXy4dsxirDNR88C1WG4+kMGvML3XyNSJZzjzpIcm3XUrrU2RW8FC5szNgK5sREJEQgxa20x2mswsV0G+aAs/iPTqzsBaxHybrjqHuvZMDBuE5tbZY2VjJIBoFkqaA6HfMPOAkOfhbAceLq870aL4HAzFsvtlX1S/QWqMJEC/8R0/riVtjpMgSIKoCMT27xbkZikGIMmjXKf9Sc9t8YijeFowWxG6CYeCY+9f3ar8uaVDWHQ2mNK2P/rY
- sJD7ZFWl
- kxvGeJhh1k3zb5qBFl7yzGfgIZ5dB8g6PTO3UARmxpkcGOEbEP3Dgy7k/7DR5hA+Pq9P0DGJOpRG7PuoFkZtG5kL+yVYjHTOm6XvbbD0TG9O+zIMjJO46U7myEH/IFECUhBq8wveGlNoOhiJ1a/Tnh9kzI87w5V72iq914CIDnXL6DWmyYEAbJvzUgEtt5qN7uJ60vdAXzdc91JM4kl98xDG1k0VsiHCBvbpujzgcdRjECagXaYCgY5OKyQfz2v32ke8vZSBiyCFWOzlkLbsoFmMaASkbfe1FTq/Tf8bRRQahVoxsyPsHWZEvT3+pws2ABi1ukazl9g7klyOb9QRlPpEPKcEm/8pariZNtJheWcY45VM319lDKuqS1GwOC9OLGxfnL2QijBmuIomAMRS7B9bOQfc14tOe1jvYPh1AeXzYcEqMypI1B6lYd53RLaxkRgMxYmpdNi8XvoONNaqVHZunBQ+yd6wB/mMpQ1guimMvI07XxdkJxvaUBieuxt8DJlIhGEg3RZtOnZ1tnoy3WJt3q+ZJFfwufGBL5E8/JGPKsm2ZOTXL1hHZoNUB2TzYed6j55zLAp2kX/copjImF/ew1rT9wnah9eav76NZgfLRrOE=
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 14830A0024
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796738585-219307
+X-HE-Meta: U2FsdGVkX1+E44L4AULHUdsZKLZJiOEfsFcrbFl8/z2ASEfwrLaQ23rq9kLiJk23AzFH7VgZUKluhwb1dkL+zdabJ5CO6V5yTI8lS5btDMptrmfdLcJW3KWHUP1WBqjCEJxVoR64V2qwMl7aqBpoMovzEP8CJ3BywBiF+qs9OUcAk+POoKwK8RZqs4gZDsER804uXHWJmSZ0hNs543GabgeTvyzdrfsJOhQxtdB2s1/E8GO4Do65Q1TejPTBaudix8C2pxigLEvlmsqMPFntHjIEKqCvfxh3+a4ipmojn8R/3V3AJPbz4C9ecCyZo9Lnmebo/SHcdMFYdWDRebwfqoKqPGpITaNMi6j2IcM7H9CcHIY3zjNg39+ZxI/Y0b96HH6FpPeDk1/1mGa3vlXCwaddqt4T713mEykt6tB8SVzZW9odqnrifTREbyHFKLZoLpUNJuxiYe1BFTmLugNr5FKR2rMrIZ4nvUwB8AVcN+23PfIDZ7zRLlnkOQ86b3OrhO23SX/rmef/TBRJfP7UQdg6M5k4RrTbFtq4QnURGI9OKGXqI3bWr/y5/W0oJOTDlcUwAncP3D34zhADpEwE3wY3lLQKOHQi3YyxHjenhfCVnY+PvRcjGLbtHwncwoLWR6YQopfUgjQChZB36RTHGInqShyBKkIAB1K1m8mtm0E+pmyT8C1W/BuZaV6CdR7XijLUl7ToCFL1R58l7MaGx+yP52yvegHglqpKg0kw+/kuBTkTtOGStK3RHlx6XjabRrVrk7vv4kLyGrpiZ+K9omLc3taqY1Vd7o886AmRHQWIOVFefKmg+vtEzAuiBp/RO9tVWZ/l+7+/aDoNh8CCS2tnoPccSgrxjX1A2LoyN3hYJ/ddCWfUY2AKPq2n2ukiS3PR5XXUHL2ZhdtffMhD4qhIdXBW+tzFLD6Vt13YaN7kFmzP6awnVP3Mftl/R/Wss4MD5NG3qWsWirz4TPf
+ 4fYKYPnZ
+ B+RLf+wBYk7zA4c/M7YrjXWy8aeQoqb3WCCbTCbZ7KF1rXzLCfolXOdoty1X/MRizVqDuwyxYo+nWVK7c0DDo7mHTP5dmhrqR2v/bGsC4LYPQ1u3TjEUR+8ruabdXzb1g9R9c2Q9Rb+Q7V1TbIxxGAJOM7D07sa0bgzkhduJoCTHhHpdK0iRhaP7HgrLYFxsuu9joQKjad2XQCAYdFJRQD0+jj58Yl1lvwhclaTQ5yo6UktWeEv0NG/PVroBpdeuKLx295c0LO6rQVnDlFwnO9vPWrhSapd5s1tkq5lme4LA4rd7EzLONaSQ8oBwkqBLNlJoY6eT/pan2D3UVsV6htFHOU7W2LO5TY4shu6Z2ZKwNArbfd9LX9j4pLNbqi6mB4wc39AT/xYpzB4M+23+/t3ofc3XK9AwykeQc6Kj0yoNnZb+eGVZgFTHG6Ao4CB7i8+YyObK1LLJj74NZqR5ROTUA6Rr7Xy9ZuamPH3h8W7uCBLpZ4nmAVY/amJx4rEkid1ccO65GYF/Q2LPi8iTAKbCGRFN7ykqVfST1OaaVNw6JEySVLinmjVuXvpJmAZDbQ9Ka9Nr911iAaDyrI4ateujM06q2M8HSoYjQlbKM6tXwuJt7fQMeli+Ih6O+QHya5TBd
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,75 +123,239 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+During __pcs_replace_empty_main(), the per-CPU sheaf lock is released
+while an empty sheaf is refilled. Other tasks can enter the same path
+and obtain or allocate more sheaves before the first task returns. The
+recovery paths then put those sheaves into the barn without enforcing an
+overall limit. Although this recovery path is uncommon, a userspace
+workload can trigger it repeatedly, causing the barn to grow well beyond
+its intended limits.
 
+Limit each barn to 20 sheaves, counting its full, empty, and partial
+sheaves. When the barn is full, a newly returned full sheaf replaces an
+empty one if available; otherwise it is flushed and freed.
 
-On 07/12/2026 12:29, Matthew Wilcox wrote:
-> On Mon, Dec 07, 2026 at 11:58:05AM -0800, Usama Arif wrote:
->> +/*
->> + * PG_dropbehind may only change on a locked folio that is clean under the
->> + * i_pages lock. Dirtiers set PG_dirty before taking that lock to count the
->> + * folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be counted yet.
-> 
-> Don't leak so much of the underlying implementation into comments.  It's
-> cnfusing bcause there's no mentin of PG_dropbehind in the function.
-> Say instead:
-> 
->  * The dropbehind flag may only change on a locked folio that is clean
->  * under the i_pages lock.  The dirty flag is set before taking that lock
->  * to count the folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be
->  * counted yet.
-> 
-> Except this is miserably bad writing.  Instead:
-> 
->  * Both the i_pages lock and the folio lock must be held to change the
->  * dropbehind flag.
-> 
-> I'm confused why you mention WB_DONTCACHE_DIRTY here.  Maybe because you
-> used to adjust it in a previous version of this patch, but does it still
-> make sense to mention it now that this function doesn't adjust it?
-> 
+Fixes: 2d517aa09bbc ("slab: add opt-in caching layer of percpu sheaves")
+Signed-off-by: Junseo Lim <zirajs7@gmail.com>
+---
+Tested in slab/for-next-fixes (0983f88e2d6d734dc35cd9ba4f4c3b4082555024)
 
+Before the patch, an adversarial userspace workload caused the total
+number of sheaves in the barn to reach 60-90. With the patch applied,
+the number of sheaves remained below 20 under the same workload.
 
-Yes, v1 still decremented it when a lookup cleared the flag on a dirty
-folio, as the code before this patch does. I kept it to explain why the
-folio has to be clean, but the changelog covers that, so I'll drop it.
+I ran hackbench -T -g 16 -l 30000 on x86_64 defconfig-based kernels with
+CONFIG_SLUB_STATS=y. After one warm-up run, I measured 15 runs per
+kernel:
 
-I'll use your sentence (Thanks!), but keep the part about the folio being clean.
-A folio is counted when it is dirtied and uncounted when it is cleaned,
-both only if the flag is set, so the flag must not change while the
-folio is dirty:
+                         mean (s)   stddev (s)
+  unpatched                6.2067       0.0242
+  patched (capped 20)      6.1962       0.0140
 
- * Both the i_pages lock and the folio lock must be held to change the
- * dropbehind flag, and the folio must be clean.
+I did not observe a slowdown in this workload.
 
+I chose a total limit of 20 rather than 10. With a limit of 10, full
+sheaves can occupy every slot, leaving no room to retain empty sheaves.
+In the 10-sheaf experiment, this coincided with substantial allocation
+and free churn. For example, the counter deltas for the merged 704-byte
+cache (:0000704) over the measured runs were:
 
->> +static bool filemap_clear_dropbehind(struct address_space *mapping,
->> +				     struct folio *folio)
->> +{
->> +	unsigned long flags;
->> +	bool cleared = false;
->> +
->> +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
->> +
->> +	xa_lock_irqsave(&mapping->i_pages, flags);
->> +	if (!folio_test_dirty(folio))
->> +		cleared = folio_test_clear_dropbehind(folio);
->> +	xa_unlock_irqrestore(&mapping->i_pages, flags);
->> +	return cleared;
->> +}
-> 
-> The function itself is fine.
-> 
->> +/* A lookup without FGP_DONTCACHE keeps a clean folio cached */
->> +static void filemap_lookup_clear_dropbehind(struct address_space *mapping,
->> +					    struct folio *folio, fgf_t fgp_flags)
-> 
-> Indenting to match the opening paren is a mistake.  It forces a
-> reindentation when function names or return types change which obscures
-> the mening of the change.  Just use two tabs.
+                         sheaf_alloc   sheaf_free
+  unpatched                         0            0
+  cap=10                    1,431,768    1,431,768
+  cap=20 (this patch)               2            0
 
-Will do, here and in patch 3.
+ mm/slub.c | 96 +++++++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 68 insertions(+), 28 deletions(-)
 
-Thanks for the review!
-Usama
+diff --git a/mm/slub.c b/mm/slub.c
+index 45e077c7526c..20cd32d5981c 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -448,6 +448,7 @@ void stat_add(const struct kmem_cache *s, enum stat_item si, int v)
+ 
+ #define MAX_FULL_SHEAVES	10
+ #define MAX_EMPTY_SHEAVES	10
++#define MAX_BARN_SHEAVES	(MAX_FULL_SHEAVES + MAX_EMPTY_SHEAVES)
+ 
+ struct node_barn {
+ 	spinlock_t lock;
+@@ -3198,8 +3199,8 @@ static struct slab_sheaf *barn_get_empty_sheaf(struct node_barn *barn,
+ 
+ /*
+  * The following two functions are used mainly in cases where we have to undo an
+- * intended action due to a race or cpu migration. Thus they do not check the
+- * empty or full sheaf limits for simplicity.
++ * intended action due to a race or cpu migration. The put helpers limit
++ * the total number of sheaves in the barn.
+  */
+ 
+ static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
+@@ -3208,22 +3209,53 @@ static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *shea
+ 
+ 	spin_lock_irqsave(&barn->lock, flags);
+ 
+-	list_add(&sheaf->barn_list, &barn->sheaves_empty);
+-	barn->nr_empty++;
++	if (barn->nr_empty + barn->nr_full +
++	    !!barn->sheaf_partial < MAX_BARN_SHEAVES) {
++		list_add(&sheaf->barn_list, &barn->sheaves_empty);
++		barn->nr_empty++;
++		spin_unlock_irqrestore(&barn->lock, flags);
++		return;
++	}
+ 
+ 	spin_unlock_irqrestore(&barn->lock, flags);
++	free_empty_sheaf(sheaf->cache, sheaf);
+ }
+ 
+-static void barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
++static bool barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
+ {
++	struct slab_sheaf *evicted = NULL;
+ 	unsigned long flags;
++	bool stored = false;
+ 
+ 	spin_lock_irqsave(&barn->lock, flags);
+ 
++	if (barn->nr_empty + barn->nr_full +
++	    !!barn->sheaf_partial >= MAX_BARN_SHEAVES) {
++		if (!barn->nr_empty)
++			goto out_unlock;
++
++		evicted = list_first_entry(&barn->sheaves_empty,
++					   struct slab_sheaf, barn_list);
++		list_del(&evicted->barn_list);
++		barn->nr_empty--;
++	}
++
+ 	list_add(&sheaf->barn_list, &barn->sheaves_full);
+ 	barn->nr_full++;
++	stored = true;
+ 
++out_unlock:
+ 	spin_unlock_irqrestore(&barn->lock, flags);
++
++	if (evicted)
++		free_empty_sheaf(evicted->cache, evicted);
++
++	if (!stored) {
++		sheaf_flush_unused(sheaf->cache, sheaf);
++		free_empty_sheaf(sheaf->cache, sheaf);
++	}
++
++	return stored;
+ }
+ 
+ static struct slab_sheaf *barn_get_full_or_empty_sheaf(struct node_barn *barn)
+@@ -4828,17 +4860,17 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+ 
+ 	/*
+ 	 * If we put any empty or full sheaf to the barn below, it's due to
+-	 * racing or being migrated to a different cpu. Breaching the barn's
+-	 * sheaf limits should be thus rare enough so just ignore them to
+-	 * simplify the recovery.
++	 * racing or being migrated to a different cpu. The put helpers
++	 * discard excess sheaves to keep the barn within its total limit.
+ 	 */
+ 
+ 	if (pcs->main->size == 0) {
++		empty = pcs->main;
++		pcs->main = full;
+ 		if (!pcs->spare)
+-			pcs->spare = pcs->main;
++			pcs->spare = empty;
+ 		else
+-			barn_put_empty_sheaf(barn, pcs->main);
+-		pcs->main = full;
++			barn_put_empty_sheaf(barn, empty);
+ 		return pcs;
+ 	}
+ 
+@@ -4854,8 +4886,10 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+ 	}
+ 
+ barn_put:
+-	barn_put_full_sheaf(barn, full);
+-	stat(s, BARN_PUT);
++	if (barn_put_full_sheaf(barn, full))
++		stat(s, BARN_PUT);
++	else
++		stat(s, BARN_PUT_FAIL);
+ 
+ 	return pcs;
+ }
+@@ -5344,8 +5378,10 @@ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
+ 		return;
+ 	}
+ 
+-	barn_put_full_sheaf(barn, sheaf);
+-	stat(s, BARN_PUT);
++	if (barn_put_full_sheaf(barn, sheaf))
++		stat(s, BARN_PUT);
++	else
++		stat(s, BARN_PUT_FAIL);
+ }
+ 
+ /*
+@@ -5953,14 +5989,14 @@ static void __slab_free(struct kmem_cache *s, struct slab *slab,
+  * the empty sheaf, we need to handle some unlikely but possible cases.
+  *
+  * If we put any sheaf to barn here, it's because we were interrupted or have
+- * been migrated to a different cpu, which should be rare enough so just ignore
+- * the barn's limits to simplify the handling.
++ * been migrated to a different cpu. The put helpers discard excess sheaves
++ * to keep the barn within its total limit.
+  *
+  * An alternative scenario that gets us here is when we fail
+  * barn_replace_full_sheaf(), because there's no empty sheaf available in the
+- * barn, so we had to allocate it by alloc_empty_sheaf(). But because we saw the
+- * limit on full sheaves was not exceeded, we assume it didn't change and just
+- * put the full sheaf there.
++ * barn, so we had to allocate it by alloc_empty_sheaf(). If the barn is full
++ * when we return the displaced full sheaf, barn_put_full_sheaf() either
++ * replaces an empty sheaf or flushes and frees the full sheaf.
+  */
+ static void __pcs_install_empty_sheaf(struct kmem_cache *s,
+ 		struct slub_percpu_sheaves *pcs, struct slab_sheaf *empty,
+@@ -5995,9 +6031,11 @@ static void __pcs_install_empty_sheaf(struct kmem_cache *s,
+ 	 * We probably failed barn_replace_full_sheaf() due to no empty sheaf
+ 	 * available there, but we allocated one, so finish the job.
+ 	 */
+-	barn_put_full_sheaf(barn, pcs->main);
+-	stat(s, BARN_PUT);
+-	pcs->main = empty;
++	swap(pcs->main, empty);
++	if (barn_put_full_sheaf(barn, empty))
++		stat(s, BARN_PUT);
++	else
++		stat(s, BARN_PUT_FAIL);
+ }
+ 
+ /*
+@@ -6191,14 +6229,16 @@ static void rcu_free_sheaf(struct rcu_head *head)
+ 		goto empty;
+ 
+ 	/*
+-	 * Checking nr_full/nr_empty outside lock avoids contention in case the
+-	 * barn is at the respective limit. Due to the race we might go over the
+-	 * limit but that should be rare and harmless.
++	 * Checking nr_full outside the lock avoids contention when the full
++	 * list is at its limit. The put helper enforces the total limit
++	 * under the lock.
+ 	 */
+ 
+ 	if (data_race(barn->nr_full) < MAX_FULL_SHEAVES) {
+-		stat(s, BARN_PUT);
+-		barn_put_full_sheaf(barn, sheaf);
++		if (barn_put_full_sheaf(barn, sheaf))
++			stat(s, BARN_PUT);
++		else
++			stat(s, BARN_PUT_FAIL);
+ 		return;
+ 	}
+ 
+-- 
+2.56.1
+
 
