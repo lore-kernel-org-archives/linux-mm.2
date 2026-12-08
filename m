@@ -1,114 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6917E606A336
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 11:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 391C7606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 11:59:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6cRnKCb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAwSMqU8
 Received: by kanga.kvack.org (Postfix)
-	id 7FC306B00EF; Tue,  8 Dec 2026 06:52:12 -0500 (EST)
+	id 612C86B05B0; Tue,  8 Dec 2026 06:59:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7ADB56B05B1; Tue,  8 Dec 2026 06:52:12 -0500 (EST)
+	id 5C2356B05B2; Tue,  8 Dec 2026 06:59:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6C36D6B05B2; Tue,  8 Dec 2026 06:52:12 -0500 (EST)
+	id 4B8336B05B4; Tue,  8 Dec 2026 06:59:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E1D286B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:52:11 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id C3D026B05B0
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:59:34 -0500 (EST)
 Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7E7F41C470B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:52:11 +0000 (UTC)
-X-FDA: 85520652462.08.56F88C4
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	by imf18.hostedemail.com (Postfix) with ESMTP id C8B411C0009
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:52:09 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=x6cRnKCb;
-	spf=pass (imf18.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 452DC160BE5
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:59:34 +0000 (UTC)
+X-FDA: 85520671068.08.1D45691
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 903B7A000F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:59:32 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IAwSMqU8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796730729;
-	b=z0OjMxN/OsFku5gpQUDtU6rT1eK8kq1whXpzuY+62hXUczHETxzT+cyDwrhDhjdYhA0wKN
-	iA4E9Y5SI3tP+2z+AUh+AC3OKORJOOSY9v8hhnT/kZOTuHYE9cLFnjH1zmrGw/ndJZZn4Y
-	/lB/LrmFgaHK+ZdQfgw4P4jIwxC321Y=
+	t=1796731172;
+	b=InV6W+1o0F9Zzp6R3xitcGwwNZTHwmH0tLFNbS6fH1x+c/eirL7m7oBXiL3z8o9Avmains
+	RauGuMGsGmFZ294BJEZKjDJZTmou+hLQ1sPOYf08P2JUexi82OxupvxSXQ42uqwYosYi+y
+	puG2pUOrpfMAKfzKZP7QCYENUjbDGzE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796730729;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:in-reply-to:
-	 references:references:dkim-signature;
-	bh=nlQnQuztAzVfvGX5p1+lGl72+SFI7++aaSZPM/IRdX4=;
-	b=VrycG53jCp/Cbb/ucHEvin5YDWi41k3nH0F270JAMubJZWKo/3rlZQxZGnP5spu2mBteYd
-	yKpYTf7KaHyCv+2eSbsyn4zTQYty9IngsLfQJP6sLgXOXafSeM6fCX6MbiH4PQqFEV50QG
-	V3Tp4cEiqhT42+N35batiFyb2Ox15GY=
+	s=arc-20220608; t=1796731172;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=LruD/SPEk3ucgCrczmQv+m8UuEaUKjGgEKn2gvh21UI=;
+	b=C7ttHbOR1UhEv6/r3Y7YHIGSQGJIBcy0BbcvSq/4LoRGsovXHpMi2TtcIUafC3VJMLyx8H
+	gcT8qdvjkBdcDT+WnFLD2RYfnDMlXKxLVkbLVBbZVIy74HHmCRjd8TCKzsl7Shme8OcZgG
+	tut0dLn/HNzECjwe0ApqRO3nBmTyDq0=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=x6cRnKCb;
-	spf=pass (imf18.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so4980135c88.1
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 03:52:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796730728; x=1797335528; darn=kvack.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=nlQnQuztAzVfvGX5p1+lGl72+SFI7++aaSZPM/IRdX4=;
-        b=x6cRnKCbWkBcYCg5V0R7OudtE2yALkdbZHnxronpyN9PmBZn2Y+DPlyHK1k+Ihj+gK
-         Ep75szhM7qp6GN/0aCI88mbuL45zCbTXzbwwB0U9XioJSK+dYZGChNWr9nVFCOAMHqou
-         69jvlHHT55HiBwA5qDoOFrcrfxIlRMMQaRuMTlJG508fwDCWeKj5ubFFXgKzQuOjTGDT
-         1A0pYQCnRdnVhbMivRMMjNxa5IQW+vXXBjSrLkPkFGee/Z2SZKdOpGnc0gbKFEtwjqZE
-         J8J9KtGewjbr42PSdC8or7/utWJ5gihu6Rr+WppEuOE5zHTx2mj6JTP6kQ9U/yG6CWyR
-         OY7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796730728; x=1797335528;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nlQnQuztAzVfvGX5p1+lGl72+SFI7++aaSZPM/IRdX4=;
-        b=kCX+IcI7AuHemk8lFJVHh9L0aLKbtdxcg5nh8CxkMib3fwIEFDPTnp8WcbZpHkUu0a
-         oZX58f6vAepuY6/sOC6qRobU7WG+Jq2omlC7d9FwdswVzHWCH4B84xtjzJ5ljUVcZLXU
-         UYV9E+3zKrbmkEUfmpvowLUXU93+UnJxHmkHvWqKCqlhoNzYeLOvPxfhxeZ+lOEnJ/0x
-         NPSM85xxxCqNZLeq+6UXVFuGd0g8xBhGnD731cxtRrKUgbo+drgLt7/rjLeP4HjkXn8J
-         0T8W1y48gr8H/diyXkxI7NG/Zv2zM5gzaWEFt+2qCzQabPUSQoaJVz6KZHg8/pAi6HQg
-         MnRw==
-X-Forwarded-Encrypted: i=1; AL+hErHW0yl6wV+WHnU7knn4p+cR3A9ebnUgD0gBxQyktJ+ZRBIUiQIUtUnXlDkPI6a6fjYqa0yBJZYgXw==@kvack.org
-X-Gm-Message-State: APuU4Z84B7xadNAe/qkHLh4uUl/v2XPs9IcHnXBeVAW1j5lKcGoUl0d4
-	Tn+vKWI8k4jXKg0DWMrEuJqwajw+SdNVQJ3IgO8+6+sEqnhd3MSj8Klu
-X-Gm-Gg: AZFdTZdFSzhD7yYjyY+YDZZdQItm0fOuLEuTPUPezFJxS8iPxDKKO91yMhVct/jkYZr
-	P0HHLyD8RvxAeWgweiiPNydu0WsDZGWStSxxNkzX8FqVweEGqpTsZMKLPbo0Lf6PyDelZXnaff6
-	hMcb2euwiMfNWe+nB0s8GXGeE97yMEksne27S87X7xLyXw49IRjKMxtUxPsvZvV31NAfJy/91/N
-	Zvl99Ca1SQtQ68yrd9HJH7R1XZ5XkygcBw7GBWIfJO2NCVdiuYH7o1kSxzMlD3DgvdmqFKQtj20
-	TgHCAOcYk8vyUMcnxWkQ9v7S3zUaoxypVBFxdxKIPH0Oz4FqTuWNmO0VjR43ZTMPb4vGiOhPtRO
-	SwEXW+D7isoS64PH3k/Z69oRs5k2BUhNNfdyYtILYh7UAULIFKb/aOa8Tb3w8yV1EiL0OTqSsiJ
-	FVvg9QvERoqc0Sveajz0HUcva9GxzwcjOf+wFpyGxLYH5PJ6CikXz6GR2yqrTGvSfAbSac+ytZ9
-	SNlKFtVzuD0maI25lY/mbSwcJpUxOZS16ZkXmJpM4aaT3v/HJy0AGDhvkTvAJyDIabAm3zXbLXj
-	sa3/5Z0rjjVY7h9NWc9g/cWScnY=
-X-Received: by 2002:a05:7022:ea55:10b0:192:74cf:1db2 with SMTP id a92af1059eb24-1b5ed0cb45emr5530205c88.11.1796730728236;
-        Tue, 08 Dec 2026 03:52:08 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm44779157c88.6.2026.12.08.03.52.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:52:07 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Venkat Rao Bagalkote <venkat88@linux.ibm.com>, linux-kernel@vger.kernel.org, chleroy@kernel.org, Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, kvm@vger.kernel.org
-Subject: Re: [PATCH 2/2] KVM: PPC: BOOK3S HV: Use ksm_disable() for secure guests
-In-Reply-To: <aw7bdETexi6sYIdb@gremlin>
-Date: Tue, 08 Dec 2026 12:17:12 +0530
-Message-ID: <ld60uv4f.ritesh.list@gmail.com>
-References: <7510ddb55a34e8a669eb7c2624d652264701bfba.1794537345.git.ritesh.list@gmail.com> <0500fbfbb98776091c89584155368610095b4dd5.1794537345.git.ritesh.list@gmail.com> <aw7bdETexi6sYIdb@gremlin>
-X-Stat-Signature: x1wyn4d7dcpsfhx9r9kf6i8ubdngczsz
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IAwSMqU8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 23E8D62552;
+	Tue,  8 Dec 2026 11:59:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47C211F0092B;
+	Tue,  8 Dec 2026 11:59:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731171;
+	bh=LruD/SPEk3ucgCrczmQv+m8UuEaUKjGgEKn2gvh21UI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IAwSMqU85iiDDrXdOsn+t6Hd/ipS3jASBGHnwKYjwi4+7npC4CvRC4q6O8j12ruOI
+	 XZN+IxP1A5XidyA2yCDbiN7llbRJXdQlAyy3lNQuK47A214S6rEvUW9sSzQLQnturI
+	 7RKL6tZLo8wm4wMWDnO+LW3X8ZNknBFV+gH1CPu51RMaBHuljuGtzd8y/ER16tBrqE
+	 A2Rcq7Ttb3BR5KIK6F3hQZ6OakEvGkLZka7PLKIFgzqrVc/tLnpaErPPkKigxqtZcc
+	 u9RX7SZDfEA83RR7kxnTcCDn4FT1S4xOEwJKoz4cQqJSau6WEcbWoMXFZiXQyXXyF8
+	 WFfQm8qIWw9bw==
+Message-ID: <sashiko-outbox-256376@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v3 5/5] zsmalloc: back off deferred compaction on
+ no-op runs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Yosry
+ Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Barry Song" <baohua@kernel.org>
+Cc: "Brian Geffon" <bgeffon@google.com>, "Minchan Kim" <minchan@kernel.org>, "Richard
+ Chang" <richardycc@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Xueyuan Chen" <xueyuan.chen21@gmail.com>, "Xueyuan
+ Chen" <xueyuan.chen@vivo.com>, "Nanzhe Zhao" <nzzhao@126.com>, linux-mm@kvack.org
+In-Reply-To: <20261207115852.49249-6-senozhatsky@chromium.org>
+References: <20261207115852.49249-1-senozhatsky@chromium.org>
+ <20261207115852.49249-6-senozhatsky@chromium.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Tue, 08 Dec 2026 11:59:30 +0000
+X-Rspamd-Queue-Id: 903B7A000F
+X-Stat-Signature: 3pei14iup7dzay96ipaikuqkexbhjyph
 X-Rspam-User:
-X-Rspamd-Queue-Id: C8B411C0009
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1796730729-7292
-X-HE-Meta: U2FsdGVkX181/dolH3hP7+2WluKv0W6+5XdvojqdTqyG1uO2q0IDXgXgfir/yi9PDziYTrvO2NO7F6W9Cvt1MM52Z4TTp7B6bayFb/tQ71SbxJn5pEnRGV4YcLMdPKSi2GNXilAWU26LpXlsBXDxiB/DtCVhV+fK2jWlyXPlXYePVp7xTzD4K+f/61ro4jolk3nQRDTvBQ4QDgMU3JJtTbG/dKO2iHoDJLjWze9/9DKWRz+xV78HdpC8bKQ58QftCuN7WfqmDFypWCAKQZroq+zj0MR90kEASD1qWAPHGNlvxNzm5EGwoh1A3vRuZbIHos2QBL+uHRJzbtnyzTQ8NFLLDfUKxg48u+UceDjKTJKxn5ItmHLqDCb3qLV9nhcnSHBANbOdV7/tyhU7ahxAcap2FvMzMz3E9Ri+W5PhPtOR5qBzqHmfHVbSmmI674u05SQ3680dj8FrEna8aB0xN3rlAqb4LglrQJJwXZIgLcqNcKb95xd24kkkjRn4+EmZ559NTDjRakwrSky1tJlbqy7jRDhBXuxzVAmDjBP7E1rTrjR1SxhfZvoatw3Q8/YWhCUfClugQh91DWkXR5hGXb6PD8KsX4zVbmPXWjiDxG5UyoldGod1pc3eLkXA9pi6+fG4DyzOECIc6sYXrib3MGfcT1g9Tya5M8MOlHMxiKoTVwHS8Ki5TWDudRsgu2UocstGu1eR6IV+7FLk/XCv4OKNesrKwPL+SWT0QjxbDotz+rZfIwLzI6djXdobx7WTdzfzicrSIoRUCCbF3+Ai35wHELrfijM+20tF/mL1QzK3IJuAIkjKNMvuL7wPKJQWdwGnZ6FmXNbmciJ9QRJRuMN/NA9sPyLQ6bEUEvidSqyMNhZUUiis0MfJkR8rsxTpyyiHcaVxdmFHJPtIP06d0Q8lxboeD1i7OxqB8rnLZQNN3kELRIVzGMAdORQoYXrQLA9ftrVst+ZNe35m9pp
- Zor7AIep
- 6IBl54Z8lp3/q96KfSzoCk3+/f9MLU87gYTY3Pc4wJt35cXrwv34eyhjSfGJUJJ4G5/PG1ZHl+id4AGCwCWUhg52Hax2TYpVyop3s41IKI5JnZReQ52NcqBI54HpeKf2F677ahrmXsnQtrHlGpTQyU5QB5IFjroHS0HLraStWUWlgFSHEA7vAAs6oovTiz7rSlBc0/q/XXS343zai8gd6auSIQze85CiC51MS8RXeAhFXHb+qfyo8yVGNvzQCXH5h8tlEiKL+2HuXGQopEoDilqRo4/VjCL5iOWIEkhmAe5lGAAGT3yGA7XdNut4wzcP5W8Vj2r5JDTE9oNFPB4B9OVE5GdksvmXbrgTWguAgwCndXZn0sW0m9x+H0WiNvAFM9wH+trkTKG/kt4fFx7WdVlu5csCHXOVQToIDbaGgl3sa3hWFYi9ta29njtKqBU1tFJtDaL9gLBLNb695WuUydGjcZIMdXm6K53MazH1G/7aOowRdydLCwWjoIUAL4SufI1AmyNrh/1tfRljU3EN9iJXrrnptHgvJvBnhSyNCuo2Cs1CJI8Q1++avx0lcBGeQjYsWCCBQte5w951Co/Eu8CpXUBSf7bVG0+3XQ6i0QvpIWLW8gp+wo+7sC4xZVCv6R0d4W5PXFrqV8FNm6dllKON/MGDMnPiq60pB4yEUqxVQOBr4X8cthvG+RDo/TCzTtM674TI7+lwO0w66iJF/MspnULWfJn4STTd9ZpbTbXIzoZyVkREcrMLfbquAyw9PQntONJFewssoCEg=
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796731172-136479
+X-HE-Meta: U2FsdGVkX1+GXlNrj4GODHC1pJ4k6be7o0h6u9Eq6ku+AmWIL2Kgg2jufh0TXX+Lc5KF9IuRMpj50VTP4wMjMewzoSMwc5qiWp5G0nuomo6MN7izcobQaTdQ/W9ZNRqE5bc/hFbAvxiMZsiygoNZLD5GMNsyhXDnKQaOHuYj6u0OM3nqHLQDc+3jzIT6Nx+3IkDpA0zEtKoktmOXWt9n7/PrqdRf1+nh8oQu2WC4IlYwN8pjo3eDuB4TaKXa6dfEhYzOAFRky9P6wWt4s56sMdKldNjWLtRijfKJK+OieXdVORUoDH7nmC2uokmhiYrh5kz4qGFGf3qafSUcaPWKButayPUJcDhUokeOK06rmjQjQkb9pegfw8aMN7K4k/DORL2Fj0Nhe2esmp7GA2zKp5JZ9ei0i5XCAb/5l6L6R6eDn/Y7EGPWbGCRn+NaxZCn8Ie9MnhqALZljv5LDG67Zjsv/W36yeKK7TmK777syLrnVjQyg3XNBqKNH5reMI2tazOsOrU7VhmzHdQadFnIvsZSi5FeKhi565gjcR7fcVJ5oiJNe0BPQGdbGMfM782t5wyyP5Oh4W9EvC665+2rgCL2/unOUgFgnVVF+jjG5qPHeqAY9xTfmEPuxzfOuUVaXXr7Qfmj8rZr4Bn0xB5cesjB1b8i8JY2FbS/oyvOQmXkk/wB32edqHY9MkHk5YW5n+HPsUW+RNRk+nVCFmdNu+V9+wDbRirELlxCBXgveqfVjomtCtzHtR3fgYtj3koHLpdLI47klf5N0Ntx3g/KUYqQd5RNIQ/x49ayh0TEKgOExaCb8uE62OGPvVInA8HQI6oIRtBOBad51PnElW/di2M2neq5Sm2PyvuOrspTM3ou4y/pRQH5SKYHzMskvW2mIovWeOoXND+6A4Rl+m9h7PrrvNEc/rjNEjcLEip40qtxXx9OrR7/uen6EKRrzgKzmXjxTJCDgMyxdjP+r2V
+ 3pkFj+j6
+ 7cF2W+BIllLv7Tb++RQsewwgAmtS5PjO4WGWPpVBEKMYJf337RiX2uScRAzc8vsVLGAFS2kJacNcOmyFXgtzpEY2RgJyRFV+HuRpx+igFntLsT1uQoIzTL5UlXS/FcMlW0dVpDkuPh85bZ4AGzr7sNKxBh1O2ojjYA102DYkqxfagExCdQ6X7Ybf+kMJ0q/rza+ovaePlPSrq/obqfGANVPU8ke/sAny1f7ZZaZ3E59sLLkvlv0yzsY8DVmg/CikTA4DZfUFgEyOPywOcnPb7i2E9U+aQsZTPdCbb14tjNvOhjafIdOed8iFan6UNIHJpmZkxiTDsepaSF8Z0MP6ibZvXVWl49psNhT96MoH+isOK2RqnelOZg4EVqsEorvs4DXBL/FPny2TZGFu0OF5CTnT3XjO0l1hp4kaqoTQTRl5s+5Ef7bTBfhZ//bad9FzwC1WJL/CudxVF0Iup7INSFjeHLGF0d4THsGqt+hriURt+2pXD4OsbYRzR+VgE4hDdgk2fAIUhefeIiulGUqV2hmNU8BhvB26Yq2E+ZH5oga9dSrLHS9CM2iRgKHWK6bAys3fX7Zdq+KQ5iP8/dfgO4fAbS9y9k90ivvGBetVX30LwmjWNIuL2p68yGZ3B+OijI3/eN/mVZZufeFg72zx0CifT/qheTgPilsf88SvMdVnYcyAiU/CwpGcjLZKTWIoBCCzgRkReYFFFMSSV6UBB8yXofNBQAYV8MXWaoQyd1t1Dhyk0RGVNLiUTK0Cq1WLQjSaaw3rFfXiz1nVltrL+OF6rssTqFVkbH0HO0i8i5RA0iJjTOKBnwrRM6CdvPjmsiQGIVihMbU7AGLMudyrDNp/Xjw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,74 +99,165 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: zsmalloc: async_compact_pool() drops concurrent timers on
+  no-op runs
+- [Low] zsmalloc: TOCTOU in maybe_schedule_compact() arms stale
+  compact_work
+--
 
-Hi Lorenzo,
+commit 75a39571d7465369345f18dea3abc700ff365552
+Author: Sergey Senozhatsky <senozhatsky@chromium.org>
 
-"Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
+zsmalloc: back off deferred compaction on no-op runs
 
-> On Fri, Nov 13, 2026 at 08:21:14AM +0530, Ritesh Harjani (IBM) wrote:
->> Pages of a secure guest are moved to device private memory with
->> migrate_vma_*(), which can't be done for a KSM page. So, when a guest
->> wants to switch to secure mode, kvmppc_memslot_page_merge(), walks the
->> VMAs backing each memslot and calls for ksm_madvise(MADV_UNMERGEABLE) on
->> them. It does the reverse if the H_SVM_INIT_START fails or when the
->> memslot is getting deleted.
->>
->> Instead of using ksm_madvise(), one can use ksm_disable() on the mm.
->> IIUC, ksm_disable() was introduced for this purpose itself in commit
->>   2c281f54f556e ("mm/ksm: move disabling KSM from s390/gmap code to KSM code").
->>
->> Also, it seems there are other existing issues in current code.
->> For e.g. The current code can turn KSM on for the memory the VMM never
->> marked mergeable. This can happen say for a guest whose H_SVM_INIT_START
->> fails and therefore the cleanup routine ends up setting VM_MERGEABLE on
->> it's memory.
->>
->> Note: This was spotted and reported in one of the series which was
->> converting legacy vm_flags_t to vma_flags_t, showing concern around why
->> powerpc has to call into an mm internal functions. Besides, this is the
->> only remaining user of ksm_madvise(), outside of mm.
->>
->> Let's fix the existing issues and also address the reported concern.
->>
->> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
->> Closes: https://lore.kernel.org/linuxppc-dev/1c0b1368-a381-4b25-bba9-7a4f8e92b764@kernel.org/
->> Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
->
-> Thanks, PPC guys should take a look
+This commit adds exponential backoff to zsmalloc's deferred compaction
+worker when a run does not free any pages, resetting the backoff when
+compaction makes progress, the pool empties, or the threshold changes.
 
-I also work on Linux on PowerPC (other than filesystems/ext4 area) :)
-But yes, will get an Ack from Maddy on this.
+> diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+> index b093d72d9ef3f..9e020a7518529 100644
+> --- a/mm/zsmalloc.c
+> +++ b/mm/zsmalloc.c
 
-I was thinking that these two patches should go via PPC tree, however, I
-guess your patch vm_flags_t -> vma_flags_t conversion is not merged in
-upstream yet, which can cause a merge conflict with this patch.
+[ ... ]
 
-I can wait till -rc1 release and then rebase this to be queued in
-for -rc2.
+> @@ -2162,6 +2164,8 @@ static void async_compact_pool(struct work_struct *=
+work)
+>  	struct zs_pool *pool =3D container_of(work, struct zs_pool,
+>  					    compact_work.work);
+>  	unsigned int threshold =3D READ_ONCE(pool->compact_threshold);
+> +	unsigned int shift =3D READ_ONCE(pool->compact_defer_shift);
+> +	unsigned int next_shift =3D min(shift + 1, ZS_COMPACT_MAX_DEFER_SHIFT);
+>  	unsigned long total_pages;
+>  	unsigned long pages_to_free;
+> =20
+> @@ -2169,21 +2173,30 @@ static void async_compact_pool(struct work_struct=
+ *work)
+>  		return;
+> =20
+>  	total_pages =3D zs_get_total_pages(pool);
+> -	if (!total_pages)
+> -		return;
+> +	if (!total_pages) {
+> +		next_shift =3D 0;
+> +		goto out;
+> +	}
+> =20
+>  	pages_to_free =3D zs_pool_can_compact(pool);
+>  	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
+> -		return;
+> +		goto out;
+> =20
+> -	zs_compact(pool);
+> -	/* Drop any timer armed by concurrent zs_free() while compacting */
+> +	if (zs_compact(pool))
+> +		next_shift =3D 0;
+> +
+> +out:
+> +	if (next_shift !=3D shift)
+> +		WRITE_ONCE(pool->compact_defer_shift, next_shift);
+> +	/* Drop any timer armed by concurrent zs_free() with a stale shift */
+>  	cancel_delayed_work(&pool->compact_work);
+>  }
 
+[Severity: Medium]
+Can routing the non-compacting paths to the out label drop a deferred
+compaction wakeup for a concurrent zs_free() burst?
 
-> but I love us un-exporting ksm_madvise() lovely :) So:
->
-> Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org> # mm bit
->
+Before invoking async_compact_pool(), process_one_work() clears
+WORK_STRUCT_PENDING_BIT, so a concurrent zs_free() can arm
+pool->compact_work while async_compact_pool() is scanning size classes:
 
-Thanks for the review!
+CPU0                              CPU1
+process_one_work()
+  clear pending bit
+  async_compact_pool()
+    zs_pool_can_compact()
+      (below threshold)
+                                  zs_free() burst
+                                    maybe_schedule_compact()
+                                      delayed_work_pending() -> false
+                                      queue_delayed_work(...)
+                                    (further frees see pending)
+    cancel_delayed_work(...)  <-- drops wakeup for the whole burst
 
-Sorry about the delay in responding - was on travel last week due to
-other work priorities. Cleaning up the backlog of patch reviews this
-week.
+Because subsequent frees in the burst return early once
+delayed_work_pending() is true, cancelling pool->compact_work at out
+leaves the newly fragmented pool uncompacted until an unrelated future
+zs_free() hits a compactable class.  The same loss occurs on the
+!total_pages path and when a contended zs_compact() returns 0.
 
--ritesh
+On non-compacting paths, leaving a concurrently armed timer intact (or
+re-arming it with the updated delay when cancel_delayed_work() returns
+true and compact_threshold is non-zero) would avoid dropping the wakeup.
 
+> =20
+>  static void maybe_schedule_compact(struct zs_pool *pool,
+>  				   struct size_class *class)
+>  {
+> +	unsigned long delay;
+> +
+>  	if (!READ_ONCE(pool->compact_threshold))
+>  		return;
+>  	if (delayed_work_pending(&pool->compact_work))
+> @@ -2191,8 +2204,8 @@ static void maybe_schedule_compact(struct zs_pool *=
+pool,
+>  	if (!zs_class_can_compact(class))
+>  		return;
+> =20
+> -	queue_delayed_work(system_dfl_long_wq, &pool->compact_work,
+> -			   ZS_COMPACT_DELAY);
+> +	delay =3D ZS_COMPACT_DELAY << READ_ONCE(pool->compact_defer_shift);
+> +	queue_delayed_work(system_dfl_long_wq, &pool->compact_work, delay);
+>  }
 
->> ---
->>  arch/powerpc/include/asm/kvm_book3s_uvmem.h |  1 +
->>  arch/powerpc/kvm/book3s_hv_builtin.c        | 26 ++++++++
->>  arch/powerpc/kvm/book3s_hv_uvmem.c          | 69 ++++-----------------
->>  mm/ksm.c                                    |  1 -
->>  4 files changed, 40 insertions(+), 57 deletions(-)
->>
+[ ... ]
+
+> @@ -2218,7 +2231,9 @@ void zs_set_compact_threshold(struct zs_pool *pool,=
+ unsigned int threshold)
+>  		return;
+> =20
+>  	WRITE_ONCE(pool->compact_threshold, threshold);
+> -	cancel_delayed_work_sync(&pool->compact_work);
+> +	disable_delayed_work_sync(&pool->compact_work);
+> +	WRITE_ONCE(pool->compact_defer_shift, 0);
+> +	enable_delayed_work(&pool->compact_work);
+>  }
+>  EXPORT_SYMBOL_GPL(zs_set_compact_threshold);
+
+[Severity: Low]
+Can maybe_schedule_compact() still arm pool->compact_work with stale
+parameters after zs_set_compact_threshold() returns?
+
+zs_free() calls maybe_schedule_compact() locklessly and preemptibly,
+while zs_set_compact_threshold() unconditionally calls
+enable_delayed_work(&pool->compact_work) even when threshold is 0:
+
+CPU0                              CPU1
+zs_free()
+  maybe_schedule_compact()
+    READ_ONCE(compact_threshold) -> non-zero
+    delay =3D 5s << READ_ONCE(compact_defer_shift)
+                                  zs_set_compact_threshold(pool, 0)
+                                    WRITE_ONCE(compact_threshold, 0)
+                                    disable_delayed_work_sync(...)
+                                    WRITE_ONCE(compact_defer_shift, 0)
+                                    enable_delayed_work(...)
+    queue_delayed_work(..., delay)  <-- arms work after disable
+
+This leaves pool->compact_work armed for up to 80 seconds after
+zs_set_compact_threshold(pool, 0) returns, violating its documented
+guarantee that pending work is cancelled and causing a stray wakeup.
+
+Under the same interleaving with a non-zero threshold update or with
+async_compact_pool() resetting compact_defer_shift to 0, CPU0 can queue
+pool->compact_work with the stale 80-second delay, blocking rescheduling
+at the 5-second delay until the stale timer fires.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115852.4924=
+9-1-senozhatsky@chromium.org?part=3D5
 
