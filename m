@@ -1,101 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD14D606A333
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFC7A606A333
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 03:00:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=umN1dSEB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RvepX8AR
 Received: by kanga.kvack.org (Postfix)
-	id E8BED6B05C0; Mon,  7 Dec 2026 21:59:56 -0500 (EST)
+	id D04B86B05CF; Mon,  7 Dec 2026 22:00:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E3B746B05C1; Mon,  7 Dec 2026 21:59:56 -0500 (EST)
+	id CDBCB6B05D0; Mon,  7 Dec 2026 22:00:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D793C6B05CF; Mon,  7 Dec 2026 21:59:56 -0500 (EST)
+	id BF2B66B05D1; Mon,  7 Dec 2026 22:00:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AD6956B05C0
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:59:56 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 5F760A896F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:59:55 +0000 (UTC)
-X-FDA: 85519311150.28.7198151
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id AD355C0009
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:59:53 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=umN1dSEB;
-	dmarc=none;
-	spf=pass (imf28.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 741FE6B05CF
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 22:00:03 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id A53D2120B5D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:00:02 +0000 (UTC)
+X-FDA: 85519311444.22.617BD9A
+Received: from mail-ua1-f54.google.com (mail-ua1-f54.google.com [209.85.222.54])
+	by imf13.hostedemail.com (Postfix) with ESMTP id C313020004
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 03:00:00 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=RvepX8AR;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf13.hostedemail.com: domain of akafelixab@gmail.com designates 209.85.222.54 as permitted sender) smtp.mailfrom=akafelixab@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796698793;
-	b=12Ey/Z9qEmuxFjrxmIHx7sVSN3lJqZvaq4IktovE8USxcQAmR+33BxixkLmqRf3vPtcdAL
-	TZaOXTxrlEYuVv3XegoKgASBq6b0nJQJyS2n6ocuagaDh2jep34WpWtlyR2td2Y1md1YM1
-	yVAPWzJq3+XF32NqgrO9qiTEgTYKR2Q=
+	t=1796698800;
+	b=ZoYdZnbq/xmol9PSKTOhtjiq4X9Rt1Uzg79xuRE6IkxFXm48Mszne41MaEoLnu5XqJ/ivP
+	BGDf3CKHe+xiIM0ViTOGT9GB9qWwuuhfJMpGSO9ZOp4ETf7xtFz7vd1IGeaTnIYJ9tnCku
+	rBLv4qzblDGQf3/A+i1coSk6fR4SL3I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796698793;
+	s=arc-20220608; t=1796698800;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3p/nsu5QKaLV9493dgL02zUC+6V4T2jkxJ2rKOJijwc=;
-	b=8fUjKOR2mjZPApwo32WMhOmq0jViNX6xyXZQQQBeyLPKU3VGAd/Z/s10BCwoojHWUZ/Jy4
-	du+3wyxRril6BfHg0NxPDTOSr5yF/rBMSZnjF7or+md4K2rBTcobCHEuAk45Tp2SjiyoxR
-	8if9ZWV7k8I+QT6tRY7i5pU4I5w5dTQ=
+	bh=5CfiKsLGVYqNf+TwQKc1eeGFcKZHLWRsTAePxpb/iss=;
+	b=htQ8TZ3Ya2TPBwd29T/3gV/HjWr7mfYz2FOrxN4km62jyn8GqV37TbMUw7Xk35Uo4rIu+f
+	jzT8fhLpbpZPXr8aGkoYtK+wUcSQUsTihWoo+PG8FFCwwiD19EStLVhLNLtypOUArgF24P
+	1hafWwLlfKHRylQqfdQi186ce5g+J1w=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=umN1dSEB;
-	dmarc=none;
-	spf=pass (imf28.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A942840A64;
-	Tue,  8 Dec 2026 02:59:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E641F00936;
-	Tue,  8 Dec 2026 02:59:51 +0000 (UTC)
+	imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=RvepX8AR;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf13.hostedemail.com: domain of akafelixab@gmail.com designates 209.85.222.54 as permitted sender) smtp.mailfrom=akafelixab@gmail.com
+Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-99c042cee7dso2255153241.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 19:00:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796698792;
-	bh=3p/nsu5QKaLV9493dgL02zUC+6V4T2jkxJ2rKOJijwc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=umN1dSEBjKC5CNDy0V3xUu5qoN9s8u7ejT2MQUkg8bpis1XEzZ8q0TvBowm8YZ9jj
-	 TsP/pgXm55qkc/+3SY+JK/ZGOH/etP/pZ3Sqmi8vISeGQTcSWmAgxRDMkYo9PksWZu
-	 4aTIB+PGATCvHTJN9JdSIKBMDZW54llT8yNDcqWc=
-Date: Mon, 7 Dec 2026 18:59:51 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: Harry Yoo <harry@kernel.org>, Kairui Song <kasong@tencent.com>, Barry
- Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt
- <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org,
- stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-Id: <20261207185951.a0ed404bf5ae3510967811c8@linux-foundation.org>
-In-Reply-To: <axdh31IhAVHrPvkS@fedora>
-References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
-	<axctWWujs0DKWQF4@thinkstation>
-	<axdh31IhAVHrPvkS@fedora>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796698800; x=1797303600; darn=kvack.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5CfiKsLGVYqNf+TwQKc1eeGFcKZHLWRsTAePxpb/iss=;
+        b=RvepX8ARSKs7ZxbdV39gUBU55J7kHIZ0CU5xTcOiJoyz5XQP5+2krsb/XN69uGjhEw
+         p62ydHUDEyxehuhi4/W5gQ4ubjjX9ZiTtomDPOBcbrdsfoZlVBHTczjcH3KVBHukpFBB
+         57Vkabt4kfHIh85ylIxD9rtWTsudOj7g3AW8BjWrHU3Gbt/eMXpIGOf4TaZ6uFRBUwfG
+         pDRJEnPOWGsogAaoIODqMx+BDKxBLOVSduxQ7qhfz04w0T+I6QhX5dhZBKchco3hRyjw
+         izjzPKpKUUwogJ3+nzH4YSbbbBLkwqOURldMocOSZRHq49dQ9fg6D3L53WUNGC7V/bff
+         Bftw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796698800; x=1797303600;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5CfiKsLGVYqNf+TwQKc1eeGFcKZHLWRsTAePxpb/iss=;
+        b=EcU5ksT5ZsNtBqMHVm6byZNW0D6eMTZu6A9y+He7GTj4GWOkqKqLyrFCgs6pj0J4jE
+         i1bqP3PdnY+xzVFVG8YydAXFVWihApSPAjsX1djel/opkKcOKi2lS4LfVdSskz+gYljg
+         JEhVeb587wdh9/qsN0klVh5l+tXD3mR6ATFFdCGIiJ+n7IzXLF/URhLx1BvCCguQyomD
+         +Eier8uUbb2kY/BmK4LbVP/6X+c4I6L+HH96QK6Ztrfl4mxYB4Ew+tjdDtrs9g0dCheV
+         /Tlh37qjrxWNGCQ0PHQCS9rdR4APiJ4zms2X/jCSgoGV3dRcoVkBdy+Zkgxv3y1gzFpM
+         Pl5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHBAOcL3vNQlN2YRZnxP6fGSoebdsT8IL3wkmZn1kuHfnE2iwDdMGHy5k+DuQaIcn9CLJPJJp2uwQ==@kvack.org
+X-Gm-Message-State: AB4q+uHZKCmVgKW9Wdf81+qNxDk9+HBjxQiYDTjGqkZJrnaJC7U+/9IS
+	NmMGzLVZJTtYy4SHrARn5NVK5gDUX5wozWbGNQNDIRvdjacwC4WObNrQ
+X-Gm-Gg: AZFdTZf5BuEnLmE9M8yl3COaiTADTdqhbjovIsbQFQNrn2lpKHQ9VrLKJtLYw6KniKD
+	xhBsmfCwASG1V8ivL0DjeIBz2et65RS9JBp3mDEBA2LnNHqyfJZzzHKiAJSXTxmlk/51cSph+FW
+	/ABFKTTl9SYpdi2YeeZ0Eona7dZ7g/iboMMomGmHaXsMELGJUDrjb7i1k72EF93hY23cfgzHM1y
+	A8hP3m0rGWTwmB5FVM+JjskgZKzozMunvKQEfjXw0lssqGBeBlhdlf9lgwlQ7C6fLyhastrETJb
+	Hav+bGr7zvKRX5K6EB8wHmlxdRox2SSXH8Ged2M7f/yYAq/e+gf0cKUHvHOAEsyUNQnmVQJPWrn
+	FRDvXZjdbtM/2qXK+YA9Csa1xq0fAID9D7Yp3TtSYLaE7JQ5slqs1+N2JVkawLr/dVbPBcs8QpU
+	7xe5z5LxTkt4vuCKRN4KIKzw7YYhi3FKVgskigPv9OmWMBu9DVXhYR11I+KZxVLF2XEdQTqD54K
+	U9GUKokHU5vb4oCFXwrrANM59eXUZ//VBWvWPTSAKIe+u2hKgUoZ2UMrzZs8x/PWv5RyrSVhnM+
+	0w3z5jewMLURGAxA8ndbiSg12pl08bxnhX/ymFF5tTU1WJy/09zPFbnxoq1UH6Ooinsetg+3EI7
+	KIjTo
+X-Received: by 2002:a67:e706:0:b0:7cc:2f04:a078 with SMTP id ada2fe7eead31-7daec8ac7e2mr11298761137.37.1796698799642;
+        Mon, 07 Dec 2026 18:59:59 -0800 (PST)
+Received: from smtpclient.apple ([72.53.202.194])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae96977ecsm6902481137.4.2026.12.07.18.59.57
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 07 Dec 2026 18:59:58 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: her1ddks6nf4x33brhaeubksoetgog9i
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] ocfs2: use kmemdup() for inode block snapshot
+From: Felix Huang <akafelixab@gmail.com>
+In-Reply-To: <2fb0400e-0b33-4d6c-b117-b8e77574ef59@linux.alibaba.com>
+Date: Mon, 7 Dec 2026 21:59:44 -0500
+Cc: Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>,
+ ocfs2-devel@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org,
+ kernel test robot <lkp@intel.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <366FA8D5-DD5A-4257-B2B6-F31820379D45@gmail.com>
+References: <20261208-ocfs2-kmemdup-v1-1-fc7319de03f7@gmail.com>
+ <2fb0400e-0b33-4d6c-b117-b8e77574ef59@linux.alibaba.com>
+To: Joseph Qi <joseph.qi@linux.alibaba.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: AD355C0009
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796698793-471968
-X-HE-Meta: U2FsdGVkX19tNzsM1baKB2NwCmXjx3jUUfmsUpVxr7MAJritdSaEgMhgPczVqrAWKqL+Pwhg4tT6E4QwrHKimEY8nTWBABlskQ2Hn7cB1apttsjO71OAWZrOH019JQ4m6C8C6od5SlMH8MM/pBXtGw/Cstghf3W2D72VPID9Qjs7L+sGS+TEJzsI/Wnw4/PkK2yj9wa6uJvIvDDG4L6eaAQDeB04IKyvpdK+z9d5DyHvqZVcD8KoY9PoBZuSjbZj9MFcgzA18u11w6cZz73w80DIEGnRBauMUPE8yIVtGvYDi1xPWE69uRA1W0gjIjzwyo5wZV6Fc3rss46XD0IJnJKV3k8IeEUVlkR/kHWGgI7K9kARfb1V7voWhOpyH7wqH0iacTQEK1BM63YOeX6ABhdWKHCvNJfpn2BWFF+Gnj4IO9bEs6ZchoBEF8PblxXs70EI/UGAd9idSp5613bziRZh3Brnt9uy7jyBHTJKseoepUDYx+lh9adi2SCAgld1XGa84+RMJjWI5ZQsXJQkvHm1I13nfIU37SVvYfGVxcaQ3cHbl7097MSsKQCIc9FBnAmTwNru2TmaHVo+jxboeNHEkEKw3vlgtJWyZ4NzHQYOY+ZyHay7kldPFSuZokUX/rxXu3eadNnGhZS4xQlZzaoqg3fvyBGkaoOmBlfSGnKn+AwpNGIyA8TbZyMDtIXYatWFO3QpqK909yb6cOCuPdyajfIAkVOF0MOnPRzsdlCMg4uYA7xJYbRRpZU+WFuhE2Ct9yW/HRPJHEV9x7ond99k3I7iHDI0hQKAU/zerDM98ae02ib7SoJhxzOnpPEHANolkpGl+Qpny1LY/0RckFx/0YfOBHC7Ke8EH+KKKfl56Y5B5tYxgGhj7/teJDTqBJ3DSo42wua89LlRQAmAObpJnATL2WJ5NEk3WiFVAD8nc0FAv6ejOjqw0hz0M4/T76as3VuCnvN5TIDXAgD
- BnUs2WA2
- pqn7TEM2A50bvaloyRDC7gBSiBpo2aaRjMnxRLJ3ov5vdr4koXBK/VpveC0BM6e/Jof6XpBXIPsEODR+WxoP/eCAfOxsS1mpNddvGk4CbdH4zKHpBLd+FB8Ni6kB5pwZYg+72S8/0oc4KyHT+ypAeik2jkKstfJ6+VasYe+iHuOlPnARL5Safkl+erTtDuryUy6sfpyvqxLqNyWpd0nR8eK+l54gM9XDP/y0SBkeRiAwwXtSf7ct4a+S1aV9SY9oArGAcVxOxBFuseSIn/HamHuUNiTjOzPrXYcbE6B8itfDhqfj0PBm4T84WdjfrbJV+2vbZt62jbBldnLRbl+lvCf86It9jZy5+kFoU/wh2Y+T63ryuFrGzP5IHHoBXvbs3n3f4AGRJnARlbMM2DMXw2XaG9xRGSA8KQTgVv5pk0gKHpAv+wYSJS+F0NwXdVenfkcBd2itUkROxOUBMbrNdws2+mHAXhpiXhw/hQglf8vJzgPc=
+X-Stat-Signature: 6c4t7tcd6d741ad5s1frg1zx947huiy4
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: C313020004
+X-HE-Tag: 1796698800-999675
+X-HE-Meta: U2FsdGVkX18pHgtq1cj6OurE88daoaAPyEF3c7xVIs1vBrxmXacnTNVoHNPn+zGHb40lpFPDfxQ2v66D3KKLFKyMRkmcOJ2zXnJibBnsoW+7MNKpeAmSkxS8fTMHbXd8yzgh7gDKJZSuvSHgakwf2c20QMikndRoCl04d5123Pez3GOZC0b+nDuNmx7gTs+X8PB4v7sC414OqPv4mHII5151+3+dZQDRG09u8KfJrSq5qJvKCBjIsgwOHyPzVDXLg2Wzp09auziqhzKHj9qDZgrrGJxDR4Fcz55GzUpZRxfsUG9Pe0igYPdMjCIXJDjasYhEZiNbEckSr5NWwX8W5VbopuqWEp/0NxsT2POoT837VYoYALF+N4suSFp36V3q04xFiwIhPT9nArSPsPp017lyvx9Gjn859Et9wdHrfj7AEABFNXc6RFXfyYTbcyPSULgRuTRgN+goBTKRYIKVAHvCHbd5sAvt5YTJ32Y3v1KO+HZjgUbq0iWxOt+1JkxMvKvxmaY+rDDwPjD3S80U11eW2Vxyddjyd3AqaMLFtSgP/LBAb+N9vbLPuIzD0YtYaEA+uf+xjL1zcN/ZGwtzI4MqQJ1X+S2RL0fj7lw4/OzVfynM5kh2iZpXTvmGpiz/+EBDS/57u08v0IGHMxQTmyekm3Gi8GcFuEX9S3JXt3MnDi9N+txF1Xj3IIsAS5QPD1NecFCeNopkPSw1GNZKoH6vkEN99NXl3W42Ozr/kVjOlHpEIgexYKJGSVYZb6m+BxfrjSR5XpgiThySd+FpyquK9+RgMfA9IzakY3xgzpLbH+ScUYhcEAuuVeMKlyGSf9vvK+64Ayp7LC61U/C3F/d5xiHubb08w+PkYpMXUDrLFcC890Rd/kpHO7SIDEHg7Q/g0HlCCxJzjfW8SXX6azjdYsc+LY4esRY0L+kW8SPyisIyghrfHEy3/Ne0Z3hkuXO5UcrJC++Ep/RHexZ
+ FxcCjXVS
+ KnbsVoJ3iCqW1ONcpP/uZY3f05wscvzAateYgWYHq+6mUVq0nUrhZyn4HZIXtkH6aDU578P+n3g2IOxbArpyAgVIBe5ee2yDY6X+w9dXSsk28Fbg/stG02H1FHGw5aHJvspwpXyj7ClP2Y5eyGXUaAxF/j2sH9G/yIuyp1Cfx/7CHO+KXrkxkrazXzqU8F/A92/LqiC+awEVWnu1+4F8aQsOBn2uV2noqrJBPhhZ/9wmq/YzpM9rj7jA0Ud1wOWGdnD97C7LKGH8tmLpO5Ezuid0YNv8cDOxmICtKB/qUPWYZR1xpbF4t2FjEfPvJDtGZQ/OMqkKu2z4KVGFxJ+48r0yXwj1DZg0fiB5sAi7qgoOAoTajhDu8LhQyVcJsb4tE3R0vWGAlUtqmWpPMDwmmSVjqDHMky5RStGAkoLghM+F+WL0XHH3nWeObJil/9wELSC2RedsI244HdVyYvnY5csBWF13eSchTS1S7uE/ijcRIVR57mjXbflNy7bxeKsNiHt8ewMEYGQIxwMOFlKvoNjNic07QmVtA319n7bTMchJD0UmTOSYP8lMbnhhgzQnsaahfLK+gNbFtSm29/Uf1L9CBgpafMQXm5MpF3C8vQLWF+QI0Y6Red2BiFFBZCr2k0BbyjQVP5DnhH/UZ6A9cJKfWWJBbxZViDOvSR3gntXjffBCJ+9bUKPW8bQtweDG2GvTAuESgYARTjU9osQrO0hdeuJQ3awR23LIqjhS0MSm1Mz/B/wJxGw/Kfg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,27 +134,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 8 Dec 2026 09:48:15 +0800 Baoquan He <baoquan.he@linux.dev> wrote:
+Thanks for the pointer. I=E2=80=99ll drop my patch.
 
-> > Now Sashiko looks happy, good.
-> > 
-> > I'm bit less happy because I feel like I'm overcomplicating the fix to
-> > optimize things prematurely.
-> 
-> After fighting with Sashiko for a while, I personally feel that we should
-> not follow Sashiko's threats and suggestions completely. We need to find a
-> balance between maintainability, readability, and closing every gap to make
-> the code bulletproof in theory.
+Felix
 
-Please yes, it's advisory - don't make undesirable changes just to shut
-it up.
+> On Dec 7, 2026, at 9:54=E2=80=AFPM, Joseph Qi =
+<joseph.qi@linux.alibaba.com> wrote:
+>=20
+> This has already been addressed in:
+> =
+https://lore.kernel.org/ocfs2-devel/20261207110417.733837-1-joseph.qi@linu=
+x.alibaba.com/T/#u
+>=20
+> Thanks,
+> Joseph
+>=20
+> On 12/8/26 10:42 AM, Felix Huang via B4 Relay wrote:
+>> From: Felix Huang <akafelixab@gmail.com>
+>>=20
+>> Replace kmalloc() followed by memcpy() with kmemdup() when =
+snapshotting
+>> the inode block before filecheck repair.  This simplifies the code
+>> without changing the allocation flags, copy size, error handling, or
+>> snapshot lifetime.
+>>=20
+>> No functional changes intended.
+>>=20
+>> Reported-by: kernel test robot <lkp@intel.com>
+>> Closes: =
+https://lore.kernel.org/oe-kbuild-all/20261207111358.DjlJKfBq-lkp@intel.co=
+m/
+>> Signed-off-by: Felix Huang <akafelixab@gmail.com>
+>> ---
+>> Cleanup for a Coccinelle warning reported by the kernel test robot
+>> against akpm-mm mm-nonmm-unstable (the commit id in the report,
+>> 6a1a4080bd91, no longer exists after a rebase).  This patch is based =
+on
+>> the branch as of d69357a7d8dc.
+>>=20
+>> Build tested with CONFIG_OCFS2_FS=3Dm and =3Dy.
+>> ---
+>> fs/ocfs2/inode.c | 3 +--
+>> 1 file changed, 1 insertion(+), 2 deletions(-)
+>>=20
+>> diff --git a/fs/ocfs2/inode.c b/fs/ocfs2/inode.c
+>> index =
+bf3b30da86d22638721f8cb9db15be57352e367b..e42e0a06e8840e26916388f6409c6ddc=
+5d924175 100644
+>> --- a/fs/ocfs2/inode.c
+>> +++ b/fs/ocfs2/inode.c
+>> @@ -2291,10 +2291,9 @@ static int =
+ocfs2_filecheck_repair_inode_block(struct super_block *sb,
+>> 	 * taken afterwards would record that stray flip rather than =
+what was
+>> 	 * read from disk.  A field by field undo would not restore it =
+either.
+>> 	 */
+>> -	orig =3D kmalloc(sb->s_blocksize, GFP_NOFS);
+>> +	orig =3D kmemdup(bh->b_data, sb->s_blocksize, GFP_NOFS);
+>> 	if (!orig)
+>> 		return -OCFS2_FILECHECK_ERR_FAILED;
+>> -	memcpy(orig, bh->b_data, sb->s_blocksize);
+>>=20
+>> 	rc =3D ocfs2_filecheck_validate_inode_block(sb, bh);
+>> 	if (!rc)
+>>=20
+>> ---
+>> base-commit: d69357a7d8dcf4c815773d1f8c2f300b5dd19c82
+>> change-id: 20261208-ocfs2-kmemdup-01a8ad7942aa
+>>=20
+>> Best regards,
+>=20
 
-> Sometimes, when a scenario is very unlikely
-> to happen in practice but closing it would greatly increase code complexity,
-> we should have the courage to say no to Sashiko. Personal opinion.
-
-Well.  "unlikely to happen in practice" isn't the threshold nowadays. 
-Another question is whether LLM-using bad actors who are using
-LLM-crafted code with 16 CPUs for an hour can hit it and cause trouble
-when they do so.
 
