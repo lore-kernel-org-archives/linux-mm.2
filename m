@@ -1,104 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF9FE606A334
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 18:12:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB403606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 18:14:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9rPsfyT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9UNvg46
 Received: by kanga.kvack.org (Postfix)
-	id 49E456B05B7; Tue,  8 Dec 2026 13:12:37 -0500 (EST)
+	id 90E9B6B05BA; Tue,  8 Dec 2026 13:14:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 44E856B05B8; Tue,  8 Dec 2026 13:12:37 -0500 (EST)
+	id 8BF856B05BB; Tue,  8 Dec 2026 13:14:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3171A6B05B9; Tue,  8 Dec 2026 13:12:37 -0500 (EST)
+	id 7FD306B05BC; Tue,  8 Dec 2026 13:14:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 09FE66B05B7
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:12:37 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 53C18A4ECE
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:12:36 +0000 (UTC)
-X-FDA: 85521611112.17.1E8D0C6
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 63CEA6B05BA
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:14:07 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 07C1412019F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:14:07 +0000 (UTC)
+X-FDA: 85521614934.06.B52EFA3
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id B2AF1140014
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:12:34 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D9rPsfyT;
+	by imf11.hostedemail.com (Postfix) with ESMTP id 55EE440009
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 18:14:05 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J9UNvg46;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796753554;
-	b=nTxzfgmBqGPrAdpLVkHfFOCQcE4x7DsHUQx9vXP2+xfPz4J0wugOO0actZ10IcMJS+h63u
-	dOaodHBjf5g+gwBwkq02u9krOdkzkElSnvHs/Y8Ha7YjAy/XXOpDCWeE2ymlSA35Q3FXRx
-	qjxPhZOkIZnjEYmR4MploJzXE8veRXY=
+	t=1796753645;
+	b=teU8V5GH6ottX9Zk0G7TVB1+4xXgerdY249hEcCZQ68lpRWKaJHp8mZ5uggbtHuv+TbH7E
+	tXiyEDE1E0d0tDnKB9jqL8gp2l36O4LqZufNqu/wX870J7WlGACLwAqxaCG+xwhfeT5UeJ
+	TkXY09+Sf/Sak32Ve7raxXuKo4SQFsE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796753554;
+	s=arc-20220608; t=1796753645;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ChO2MuHbVwMwZXVidD9Oa9K3wwRq3CSLmepy45Ne7v8=;
-	b=vegmPjyB8CwcSg4qs+WMmSA+jTcFn2/rExvbNoT7WnTTySONDtBzD34Qg9NzPli0urAxYA
-	hEZhcaeVXLvMjLtDY8SzSrha/dYD9+jlhz8FQQCVYnnzZ96hbMTbJg+GC6dIJUcbpDiiWv
-	HQZqzXyxVpgx26CVURUSIXt5zizsFu8=
+	bh=uDDPoSwWpTaZqNn24gH2ckJNjdb+BjWF6hzjQVry7iY=;
+	b=SqxHpKAqZCbMRGz+t3xgMk8XL+KDF4kZ90cwwncpzrp7+tY+kMk1qkuK8pMylrExbFJSMd
+	ymOX0ub/s01Oqa0lhOVS6QD6uZP74A3bJSPl+koShLmF5T2XVe88Eo0ITFSHmx2z1L2FVK
+	ARImm5MqgcS1OT3olPCnY1l9hv0tZtU=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D9rPsfyT;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J9UNvg46;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4867B62728;
-	Tue,  8 Dec 2026 18:12:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 777171F00A04;
-	Tue,  8 Dec 2026 18:12:30 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D828E609E8;
+	Tue,  8 Dec 2026 18:14:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66E181F0092B;
+	Tue,  8 Dec 2026 18:14:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753554;
-	bh=ChO2MuHbVwMwZXVidD9Oa9K3wwRq3CSLmepy45Ne7v8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=D9rPsfyTKTe/+Ug3OkeXwEZQ5qHwlizkUOaLs46ezRAOOj4WsY3W8PdyprQuhqvIi
-	 ITfFll+xjhL+MucKM5EwHrfNi44Qpba17dWSk7t4+h3JF3D++LSRNOIETr4ksPM+j9
-	 7QHlTA7iZKqmu19U8xGy5boBwEp/KMtHpuxq6u+j3BWfNeoUogNATXhIlTU6ZGIsfi
-	 HX4pbOou0X8QbhWg3hx3+ConvU+maAM17woEmi1vhOpIJDsnQkJ28iNUkGpy8HhZN3
-	 A1BAERwZeu1i3HYX+Ttd7Zh7Qk5KNOc0JIu5Ng1xrvG7irLyMkwqB1FWA5Abf6/Hja
-	 b4xiXqOtwL0jQ==
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Tue, 08 Dec 2026 19:12:04 +0100
-Subject: [PATCH RFC 4/4] mm, hugetlb: prevent allocating hugetlb_cma folio
- when pinning
+	s=k20260515; t=1796753644;
+	bh=uDDPoSwWpTaZqNn24gH2ckJNjdb+BjWF6hzjQVry7iY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=J9UNvg46gKFHEDxPL+874j8ufSnlQv00pepeqHQs5w6fSMiQSFxiHd5zyI8D8p2tn
+	 Liw1JXL5skZnnhhnSRBFGXZmsiC3DN0W0aY6hUWGLJKvn+ppgCv6M9rV0ijGa1vFeI
+	 vTmV+zVzeXA4mH+mw52mDC/l4UjexZlgTcTIo/JghtSNMMmIYKeJ5IVyuooUB1DEhN
+	 MbfJlUGloXnPHdpi2zHTOJoGjMb7cGVv51yK5t8jVQi0wPJ/lJpezBHM4dO4trEgxA
+	 g9xYecj2lVxnDabAHlAaua5BB6PfypHRsaKfoaSeCjiNYxDP98wWzTB6EdMRj+woc0
+	 KVk8xQV8UsmGg==
+Date: Tue, 08 Dec 2026 08:14:03 -1000
+Message-ID: <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for cgroup.kill
+In-Reply-To: <20261204184041.1489976-12-shakeel.butt@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-12-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-page_alloc-sashiko-fixes-v1-4-ee7f3bb197d4@kernel.org>
-References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
-In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
-To: Alexander Lobakin <alobakin@pm.me>, 
- Mel Gorman <mgorman@techsingularity.net>, 
- "David Hildenbrand (Red Hat)" <david@kernel.org>, 
- David Rientjes <rientjes@google.com>, Gregory Price <gourry@gourry.net>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Usama Arif <usamaarif642@gmail.com>
-Cc: "Harry Yoo (Meta)" <harry@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, 
- Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-X-Mailer: b4 0.16.0
-X-Stat-Signature: 7en57mrd9inm7io75zm7459xmfjzs6gq
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 55EE440009
+X-Stat-Signature: d8t8mgp1j7f8qi7yek9ie7f8oiyc7w4u
 X-Rspam-User:
-X-Rspamd-Queue-Id: B2AF1140014
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796753554-46599
-X-HE-Meta: U2FsdGVkX18WxZE+a+zG4+2j2Kp28x+6H3eA65teM3q1LQGdU96CGBEQ2dJsx8rXCF+OZDSWrJVgo0VTBPUK339wGlH3Xz7WHrJTB5ISNoUVe7i7flAPNbjPFagw8RLKR2u4pfYPGCFPG+0vo4GzxWDG9FYeJpgXkS0ALn4eYooAtk1lfIU6oXBIUlu0yWtEAi1FiQ0bwrCSTLd5f3Kcq0EzKYUSeyo4WGYIHA5+5xuzr4V2aKplF30k7DdYdOtF2l9wDl686RUfJXFDehsinm0yJhuzT5nPA7v2IuNOOZGzx77LF8Xi5MmUggl+xNix884bH/gRC5msJ5sL+IJiy5KQt1YcEbL2PaUY6P8wPLuFQfxG/CbBPY4ceRieNvcoKMLl9QhIQZ9v+GdgZdxKuJBUmgHhC27RzcnN0VE1b1pnpzklwHxTEn8RYbJ7r+jROwHkdVgSiVSmdnhZk7UeVFCrGfBfHxMMhmHx+sLNpDvt+nirnFwHhyeU7QU6SQVhx/l6WT94SpG7fiQrSyfpBS+esipk1uBmyIMASzmnNpcOxqUkLOvHHIqYvJIRvKAp3eplUyHI3Q0fRMEO+RTl0LCBX3Ovg1J7osEh4nAWsE1vRwAyf72ETbytzKJ9Ole9vUbs+5RmelZIsWflYegLrF7gMkJNuXMuuX5VciCMOYNEv8mzP4sTyyBq/d4H81F5Or7HUc80WZ/5LsKQJBN6LgG/6yJqegsqYcST75uxTVtBRhrWG7lLoHjga2srGYkytpoFkHVMwunfyP2u1nq32vBrfWZpwT3n3v5UY6Q35CK8dMZhozqKdrjzDVAAMt7I0NozUlDRZzcLH+6ySFRkqyHus+8m6sz2cIGOqOcmN9SHPGAGo3KUIkXVioo2KmlKn47VkOj/MK6PDVqJFoTqN3uhU7sYcyQcu217WKZzbvArcx4BW0lK3Cr5jsTD5rhe/IyRQJxrwBAIFzRJS+j
- +ZHShkej
- w3gkYgU3QxTBYvNz3/r0q616ybwZYupPo/I2yRPG10YHcZXSWsTwRhC56I1zdBqDD+FdvEsIDRDhG3MGxxajJkkfjx+SaQUvhuq9t8QjEMU9A0UCmxwuywSMuIx04IEFEu4VeHBW6HcCIkVF3EYOZkG8k9DBWzu/7QU0rudmpOrw8QE/CBC6cCdVLQ0ngNbfvlQOZSqZ/9efFDxEtHMsRFIdSoHUfQQexI6hJv207vXekaTdFl80+wkt7kyLYT/j4606SnTL8LKkkmQrXBFRtgOH4VbgP+hSYOqG7+cqeWenfStoFcY+3F2+/lnDMeYqCoFe3yzSjfq3ZSLOWEo7qtASbBFLlwkQxTgB+h4ZMeOIvNOFROAu33XQBdEdEnvFgoEOCLpt0Dan6484MFRxS5tqyjZyqmSbxrN3Sr21g+in8/Ko6Mj0dcCEr+uBKiU4qN5K8tpGS0un8bwixtCLsjx1a5V3v1Zt4fthuDdHI6KDpN+HaVs1OWDcEsvMS0T8XW1Se79vvyMfgZfJzzpYPx7UQmwDXTFufe83BvcwjfRRK8ibtnbJuZwxPIyHmq4db9xEc3+bgtUY2ROQ=
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796753645-600445
+X-HE-Meta: U2FsdGVkX1/vnV7mBm/N8QWjkV9N6J/72ZtBSJyunbcDpkULnJrjDJc7j9rQ3ldgghVeUo5dWlipyCvmfHZTxo14+oxxuTCXCrCQDItxbfV4wjWprTsnlLoJUXqEhkYzLFc8ssHY9h+CZlN5csYdEqv4qj0w6FsNdrlsjrbZPibViYXmaWMOpoxyvo2xIwtij3j5hRqZ0l8fOf13lAI+fdU4bXHgjmcFjFkS6EoJ5RVg+46SjBcPFXW56wEJcXO8Z1ZxHV8V9xiDN1qtBr1/GPi+rzlp3y32ksdsluUhDYStagS0Sz0hMEBGgZiWEWZP8I980Dw/gYgDciGFiSZN7dODCRhxR9rw0rYoiUfU/yA0G0GSDAdv+6dfVdIgyF3NZHEK9Sjvv/GOI0YcG9h8XGv30Ja5jh7YwmZ949t7RyTOtnwPZgzUqxdG8iWMHijd5JOWiNbK3SBqucLAWgJz5bJV0mMo3IIC39b+DeIflcTSq0yTjfbAif8rg7Srrw+BbuJxIzlKZzGKvPGgYpQvp2fVo6nJxo7HWMlHGuasCHCzeDpDvCgexntW8jNWbwWvvGh1CzwTIFNnPLS5Ve6MxkQctJVHYDmOXDYubdhqXOn6Cb/+7OhuY/0dJ3AYePyiAXvBaiy6KES0jRGBZ7/UaMp/J+DqqGCny4vYxImB5A7v6NbKQGUnCoDNURUFRkQLy91ePoW4XT+QPKnWFNwwsEricq5Li4rzSXrj5zuao8KaPNObVUcdOrwtNH/7Q+Vz92MLD5rhyxXqQSKXfWe+eFUDCVZKrDyGsPpGIIW/3mP2YYjh51MIF5o8xXbqHs/EO0pT+fE4E2+tsLClSLCElUlYgRWg2G/WzkfvdujWQ7QC9ENqv8t9F62NAlGZTt6coHdqm16Baoa1PUuTYatIMBQsbCYkLwMI/gKzEAFY030D4lMGlN5WeJ/YIIEQWHC5263LfWwhEZ15tgCKDsv
+ 5S29kg3m
+ fJlGKkfa+RA6KeMkGSAh2Rs1Fdk90WTPUwv74mewHwl+5gKlFoCtNtxEG2pd9Vdgn32oanRQk0LuhRAvqpEh3mvPlPst7J0DoWNIzi6RQPECMhGKHHcMcaq8Qs9ErunA1m2mkvEXjZ0du3QR96BynRSufkFLFEO+rOQV6zi0e/z9wN0HxXXEocAAEj8s2ExInThugYOFBsoQH6Tbfn9yatzJvB29PcXnJ3jHadboxYgOfsQOyrz46WaZ9S8s6TY4lhLqs4qs4DalX1UsPM9U0jD+p4alzmrwQJEeaFsD9MjxfQyA7AXztO1oAIe5RrstJ5b8O+F1gPoZ1Br4C56ZW2FmOUsATBI/dvc/fFzxitgxhVr/lewUgA7BiXrbAiDnhHWEMVjY9BJJlmSL5hkU1c0LuHFUs1oBHPJlg/UZAuYCMY1mv5n3544Y7byd0NHhGPncTGfPHZgYeGR3C4bYCCMgwH1wVUwP6lFRKsx9ZuH5vZa76Hijn29gnDlRYs5KlKnh2jV5HqE1pc1QmlBZVR5gzpw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,61 +93,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A local LLM review of the fix for [1] flagged that with hugetlb_cma we
-can also allocate a folio using hugetlb_cma_alloc_frozen_folio() when
-pinning, but these folios are not pinnable.
+Hello,
 
-Fix this by checking PF_MEMALLOC_PIN. If the fallback to non-CMA range
-succeeds, the pin also succeeds instead of a previous -ENOMEM.
+On Fri, Dec 04, 2026 at 10:40:40AM -0800, Shakeel Butt wrote:
+> cgroup_mutex kept the cgroup and its subtree stable, and blocked
+> migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
+> kill. Replace it:
 
-This however doesn't address the case when the folio was already mapped,
-so the pin will still fail in these cases.
+I don't think we need to replace most of these. They were extra semantics
+that we got out of holding cgroup_mutex. The only guarantee we need is that
+every task which is in the subtree at the time of the kill gets killed.
+When a task moving into or out of the subtree, whether through migration
+or CLONE_INTO_CGROUP, races a kill, the order between the two can't be
+strictly defined and either outcome is fine.
 
-There is also a user visible effect where pins can now fail with
--EFAULT instead of -ENOMEM, when a non-CMA range can't be allocated or
-hugetlb_cma_only is set.
+The same goes for a switch to threaded during a kill. A thread which joins
+the cgroup afterwards is a task moving into the subtree, and it's fine if
+its process gets killed. Refusing cgroup.kill on a cgroup which is already
+threaded or below one is enough.
 
-Furthermore, in hugetlb_wp(), when the owner of a MAP_PRIVATE mapping
-fails to allocate for COW, it calls unmap_ref_private() to unmap the
-folio from child processes and then retries. The comment there notes
-that a child may be killed if it later faults.
+So, the races that need covering are forks and migrations within the
+subtree. For migrations, can't we do something similar to what we do for
+forks: detect any migration within the subtree and walk again if there was
+one? Migration is a cold path after all. Something like:
 
-Before the patch, a pin-triggered COW in the owner allocated a CMA
-folio, so that path was not taken. With the patch, when the allocation
-fails, the children lose their mapping and the owner reuses the
-original folio. The pin then succeeds only if that folio is itself
-pinnable.
+	/*
+	 * In struct cgroup. Changes whenever a task moves between two
+	 * css_sets which are both in the subtree.
+	 */
+	seqcount_spinlock_t subtree_migrate_seq;
 
-[1] https://sashiko.dev/#/bug/linux-f06466c2-0ceb-47c6-8d67-87e94eb01b8b
+	/*
+	 * In cgroup_migrate_execute() and, for CLONE_INTO_CGROUP,
+	 * cgroup_post_fork(), under css_set_lock.
+	 */
+	for (i = 1; i <= min(src->level, dst->level); i++) {
+		if (src->ancestors[i] != dst->ancestors[i])
+			break;
+		write_seqcount_invalidate(&src->ancestors[i]->subtree_migrate_seq);
+	}
 
-Fixes: eb02f14c4a2b ("mm/hugetlb: allow overcommitting gigantic hugepages")
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
----
- mm/hugetlb.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+	/* cgroup_kill() */
+	do {
+		seq = read_seqcount_begin(&cgrp->subtree_migrate_seq);
+		/* walk the subtree */
+	} while (read_seqcount_retry(&cgrp->subtree_migrate_seq, seq));
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index da5d04edf7c1..664bacc41d59 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -1364,9 +1364,12 @@ static struct folio *alloc_gigantic_frozen_folio(int order, gfp_t gfp_mask,
- {
- 	struct folio *folio;
- 
--	folio = hugetlb_cma_alloc_frozen_folio(order, gfp_mask, nid, nodemask);
--	if (folio)
--		return folio;
-+	/* CMA folios are not longterm pinnable */
-+	if (!(current->flags & PF_MEMALLOC_PIN)) {
-+		folio = hugetlb_cma_alloc_frozen_folio(order, gfp_mask, nid, nodemask);
-+		if (folio)
-+			return folio;
-+	}
- 
- 	if (hugetlb_cma_exclusive_alloc())
- 		return NULL;
+All the signals then come from the writer, so cgroup_kills, the writer pid
+and the forced SIGKILL decisions wouldn't be needed, and neither would the
+EBUSY on the switch to threaded and CGRP_THREADED.
 
--- 
-2.56.1
+For forks, kill_seq had a single writer because of cgroup_mutex. Maybe add
+a per-cgroup mutex which __cgroup_kill() holds while walking the cgroup's
+tasks? Then, kill_seq can be the seqcount from the 02/12 thread and
+nr_killing isn't needed.
 
+AFAICS, cgroup_post_fork() then only needs to test the kill_seq of the
+parent's cgroup, for CLONE_INTO_CGROUP too. If the parent's cgroup was
+walked before the fork sampled kill_seq, the fork fails on the pending
+SIGKILL. If it's walked between the sample and the child being linked,
+kill_seq changes. If it's walked after that, the kill is still running and
+sees the link in subtree_migrate_seq. That would take out subtree_kill_seq
+and nr_subtree_kills too.
+
+Thanks.
+
+--
+tejun
 
