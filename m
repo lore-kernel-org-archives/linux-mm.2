@@ -1,36 +1,36 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C257606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 20:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D45B606A334
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 20:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5yNNeHz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxvBanbU
 Received: by kanga.kvack.org (Postfix)
-	id 30A706B05C0; Tue,  8 Dec 2026 15:24:56 -0500 (EST)
+	id 4BA286B05C2; Tue,  8 Dec 2026 15:24:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 293DF6B05C2; Tue,  8 Dec 2026 15:24:56 -0500 (EST)
+	id 3F3A86B05C5; Tue,  8 Dec 2026 15:24:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0BFCC6B05C4; Tue,  8 Dec 2026 15:24:56 -0500 (EST)
+	id 182B16B05C3; Tue,  8 Dec 2026 15:24:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C55F66B05C2
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C2F6A6B05C0
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:24:55 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 50E6DA01F1
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4AD821201D3
 	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:24:55 +0000 (UTC)
-X-FDA: 85521944550.14.FC9B682
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 3B882180013
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:24:53 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G5yNNeHz;
+X-FDA: 85521944550.11.684411C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 24A534000E
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:24:52 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZxvBanbU;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf06.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
 	t=1796761493;
-	b=Z3L6imhYvwc61o8v5H7mCrSMYk/heTqfXn2RffeBi4yaxPc8gzHxJYFp+BrVCqhFHXMFur
-	6KFoc+CuqL1W2tFrN5KJpYZSPeqFnd75fvTlxnTH56BJWbsbCnzUY0iGmACgmOeDiTL+Bz
-	2HfarE1B70K/tBYFUKh2me1nHjVlzSM=
+	b=iRKs2RBoDa7u6z4EQI2l5HpFSr7+NcCaCfzi0L5tErSR0ajGMYtnRMTOj2jmU/sW/uIwYu
+	WtcNm9vpCWAigVhoKUWAcXc8UhkLk4a5jfPox47I54yiP7FbEsqJJYrgwXj/EhvKlNqlUC
+	CGCRcWxTjBAyDAsa7VnWx7HDq+YzJa8=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796761493;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
@@ -38,66 +38,67 @@ ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7tp25EKAzHKKQh9nknx4pI4858qQ7pKtVOBbH4TsIEs=;
-	b=jwQ4vs1GNZEDzCG3HBUdK9lvtkDyvA/stTYT5tueur9f8MOH7CIUu9i8/7RmI5F0B+8OFB
-	UQrt9FpDCAB8pzs/dafdn4LAUGohMBwKs779AQ3VBpfcmkg9UFZZCtKAPpTp5KQl1uOVOa
-	YTMkgfTuVocQf6v7E7KdSqC98DZb1T8=
+	bh=jecVieOH05KFkIvaDmlmsPj1fSmKcNXE3ukimx4w6LQ=;
+	b=4BVNbQFv2+JwvIIPfYwMGI6TY5yMcD6vE4nI9UsTKv9/9NqKRzeA9yc/S1JvZBasklj6le
+	Ep+t2w7XH9miuGVDwH5B+3SAP7Roh1UUYGcawegE14enh3mUyhVX6RNVOZ58AjMCDlSZhX
+	GRejZuXVWW3n23PXp+Ttl/mUlwGjEY4=
 ARC-Authentication-Results: i=2;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G5yNNeHz;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZxvBanbU;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf06.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0A50F627A2;
-	Tue,  8 Dec 2026 20:24:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6A13A40FE9;
+	Tue,  8 Dec 2026 20:24:52 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796761492;
-	b=glTptc2TxAT/gVnKgkwe85nhvYnn1+8j0n7NTMtoN7HZxhgAdJTuHXyAvZzwvLtPl2VD
-	 uiKa52Nf+5FO8wO/KSPUCMkOtfmBJ0d386wl0wiGwai0qS66nDSCuPUVrMQ4CY37YaRKC
-	 xWm6PcYh91upCa0g5QdLu7LH1PaMdjORdULB/ai2RU7jSE5Qe/efVfuF5vgRD55DW0vR/
-	 LCYAhN2d7y6coICUTwk1clOeBRamVuCycKQ/V/heiZNZvkWuEWWH1RzdRycftVt8BuMQv
-	 fZ0OHT51clWTmN08ZqqIz5TkCIkPPJir3Ru0W+Ze9JMcq4TmYTySfip4heuanYMYPSQ==
+	b=BQSbCsb8Sv4Z8htW/pMgI2qqUTJ8+KyLeDeeIJci0i++GL3YYtsTmqI6KDJnvnUXP0au
+	 fniocNv1dSYMfgaO1Kc7jtQALzuLDzuijL0z049rYQqxzqiSCWmzHXEng/1ABWEsDlHU3
+	 yKDUHB6rYM8wvemX1qG1vIFx+BR//k8rhaEYClsTUUP/qHD1374z19ck3MlaGuvK0fIgs
+	 qroHH7aQMps3o3UdplHP1zK5Fznc/NkCu3JFKpymODwvH+dHhG10AbM8CdK3yfu4AoReV
+	 rmiz0eKBgqGnmhxp41OkdduSiFoeAr11w2aAfVAnUXCLL3xO35l2UpOgAIxHzfAo5mQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796761492;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7tp25EKAzHKKQh9nknx4pI4858qQ7pKtVOBbH4TsIEs=;
-	b=hFumoT2Jva43OLztbgHipVIH/bA3osSky7fnwO595CYIA/KY3YO7uURu+iZhC4KT/eXB
-	 c6Z1FqJro5jT6fiGLx/6wk1KryGAG3JLy+bQzCTb5ZcUMJpDQVMRiEyKa2UyDx+wnOfSo
-	 nLewkRRYIkuP/ww+hk95LhqbyF3+XmjwNPz6VdVHly8fsAUerXPGjTxX786U1Eyiv0awJ
-	 HkJmaJOk4M08KwWqTwlsLL2q9/LV4E/YWLoyeCOeCvdZaO5tF97xBhaEbGe5CeY0fgAOj
-	 42Cu6ld0o9Xi0X0tOeiVya8K/vJEDcNEyXsXSFGeQXAsTMhx0C6RgneInVt1mvUTpww==
+	bh=jecVieOH05KFkIvaDmlmsPj1fSmKcNXE3ukimx4w6LQ=;
+	b=3X6t3ZM17TjBioyApRccIKAlCyEdX3Ccts2Qm5/sA0xOu9JG5NhE62SSCuffaS0oEAfp
+	 O99+vyNOrm7HnUyVexPC5S3cDEVLQfDLKBaJGl1MfmEYR1MJ1CHOzDix5GIgP5I42b0C/
+	 JMt3dFBEIkgx7LvpnHcAuMwQKev3RsZgCwtp4rFpOdHZn52clC8XOMiL2f+gtaaonnNoP
+	 BqFsPHF0DZYM1oUL4ojLCpbhK5H3UAelG+gLAkdo7Q7mpn2xNBy96uJ5uqM6h7BwOz0U/
+	 0kMn7hUNuCaRhK0Y573jpq/yz8Yo1qo1knISxxqqHj9w57cD3e3lXPXmUzuEhF0PbOA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 018EF1F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id BFCE81F00AD8;
 	Tue,  8 Dec 2026 20:24:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796761492;
-	bh=7tp25EKAzHKKQh9nknx4pI4858qQ7pKtVOBbH4TsIEs=;
+	bh=jecVieOH05KFkIvaDmlmsPj1fSmKcNXE3ukimx4w6LQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=G5yNNeHz1P0LHZ8Zf7gHrBA0FEnaAmdtW0JevS7HXKXO81OYQ8vokWrIfzxiQg9BE
-	 6OFuJGqrE/m+I3zPb1k2d0aNDWjnjLhINWYDxo8b4meuWcLV16sZGlf4qCl1CaWwkf
-	 Ux/tE9mcp0cNJurbyHXaL4TtWZQbffqF2x0j4QEQQdVQt4UCneoo/SRZGSnBUWbtnX
-	 kgRFegbhXoJhhArF5HpkNKNbnag93PeNrJy7mY78l2WxqACZfhJSvfBNDD37rgxxl2
-	 pengI40dySk4CTkFjVLFgENC2JoxfL7MaR0tC+TsqkOas8XDImCGp9+cH9aLDhr2nY
-	 gVtZEpQSj3zsg==
+	b=ZxvBanbUSKeIqPzJNV7qiFqLsuCi8UWLezPJ/PJ/L7VaUt81MXftkNPmFAIDZDURP
+	 Pg2bu4qwdPUuvVXEPJ/eC88GglTtCFcKSMBc3m9S/eJcpoLl1nGxRQm8z7rYywibK7
+	 NPPqZ+egdwsmQvZ2icGG2J4js8rMuDwhnKELk1pEWPjRWN5cD89pmU0tQyX6/1c93R
+	 iZnkrJY8S00tcrrfXrFtwDkHr+xSeLN1xMPldcYL7/JLCFYnH3ZR1a6TGdLJzLz8Hx
+	 7J5r31nxhi7LwkEeH2ymHTIINkYwsGWolQhbwqpK1X9Yz81CwBLH1FlrRQ9qc6KmVb
+	 XvqbGin5P047Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05C0651582;
+	by lkml.kernel.org (Postfix) with ESMTP id 32ED751586;
 	Tue,  8 Dec 2026 20:24:41 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 04:24:45 +0800
-Subject: [PATCH v9 15/19] mm: factor out folio_mark_accessed_vma()
+Date: Wed, 09 Dec 2026 04:24:46 +0800
+Subject: [PATCH v9 16/19] mm/huge_memory: mark folio as accessed more
+ accurately on split
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mglru-fg-v9-15-9a20fce0c70d@tencent.com>
+Message-Id: <20261209-mglru-fg-v9-16-9a20fce0c70d@tencent.com>
 References: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 In-Reply-To: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 To: linux-mm@kvack.org
@@ -131,11 +132,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
  Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=2672;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=2344;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=PUrjVo1htCMLxdIAz2Y0t1IO9U9QoX2Is4xdeFrrmWM=;
- b=GjuKEB79XbLKmHQWZFARNEai7NuJtbFGkS502cydf5o7dxcS1Jlvj3Xx23BAvL35vq5VKrtLW
- zcvA36nAn0tDGqyshNFv+qSUsmpmykJJB9H02iugdXsB2GqaEdH09YP
+ bh=O3VTrEJseifLWLTvL10VQeMlG5mRRK+CZD6rKh20cHs=;
+ b=nEUEv0YzUJKyhzS567hziGlfuTE1K88sEtkb2Yt5sm9Zi7SFAJRTznSxIy5HAzDBMpb4S1Ut0
+ nTX9KtovU1jChCrMVSPZNSczruTFFo3pSyZ0x39r1zEmSZk/gZz4Erf
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -143,18 +144,18 @@ X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
 X-Original-From: Kairui Song <kasong@tencent.com>
 Reply-To: kasong@tencent.com
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 3B882180013
 X-Rspam-User:
-X-Stat-Signature: yq9zeqqftq5cpta1fgtb8usaypft85u3
+X-Rspamd-Queue-Id: 24A534000E
+X-Rspamd-Server: rspam03
+X-Stat-Signature: etsi1tayeujp7ueetgjwb619wkq7y7oh
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796761493-457632
-X-HE-Meta: U2FsdGVkX19vHB5Ag3ZGRonqIz5sEafE9MJ/EmKyz6Vo0nEl3XliI8ICKbHnQz/Dcqvyzr3i1DRP6t4cplTp2iAwn/jh0JDW9ohk8cgn49uvIoYRb8g2q/Em2Okof4KmXSxKyaDXJthtc4nmYtZukMEQtnvirqkj0a9lquBgpKsWEB+YpEkboreRcWlKx2CbHJZcjFVZ6AowbWAosm/chp37BuD93Hb9lsK5ruhNIYZjjG6xKMXic+xOTv3HbxqobrXVRPVv0TKzZXk2m0R/uEGjhZj1Wnn+nTnGez+cx/iyWZNeNMmIGvGoeEqnJT3FYtPHI4IPJLXfqHgEa63TJpt7j/N21VybvDnUFnJcmL+r1h+HNa9ZnVnLrRfMOy/rm+SfpQ9ilP8yqdXIkWus5ryDbcGKWSYZ8IrtprJaP1i6mevtF2FI2wjSzai0JuPPjF3JN4oBpyzit2DbfpAuKdK5wNTgeTEm0fDn44qpadGD/l+waTnzEWhv4O9NZhbP75CJtNO2M8MszIWPif7x5C3zVnMaxjxpRhrk4xcEJyY/8B0n24CGnGfvi2TNMJcei5Bho8iN4oM0DS95knlYVh8dw17jf9MBgEVGIKpHGLCfa70DTTd0HzcYriEK9hpMYh/6CPbSDPq+q0a+rsaYuANe8R+IWmSZ/qUr5w2SQovGklL75D5O68qHi6IvcI6XECQbLQWAExW8u63E5m+5ZOG+26AYrjZgyM4F7LkLuCvqiC2Zp+3A/T8ooZP3Lfx/GUAmqSn+XXm2IiC/QWbrDUJQV0nXCNc9uDfuQ7Hj4wEHXCTAHbwFWu1PnyNfNfDFueOoqEu4j5kBn1t1rHCBIfkcJmH0Kez6T0LOuUCOyetcK47wthdqcg9SiiZEUBhdoNX02pV3+tVXO84DR/O8chFgeIL3rloe0XhBXrrkfdyZRnPkkCptDZprp8vTp2Xr9QIqGLPUeIY6dyjw8AW
- xHOPG7VW
- 9p8vD6QzREiohMy0wZYRuMKWrvk2ikEbuRwWnuvZS/OpicOLlh6HMeOUTt2VLl2T3skIkz0Qpkz3tPlwILAFT9F6PCH/T6mKmAedNWReXmG1jY9lJEDq8XW/R5pRMdVGaNwibVtUT/nNINpFrHuWD7wenaVMfjvoR+qXRgY81qkLZF5A+PN7x2g4cUD1LfMpSk0tExOHxhJ0NOu2uiCP5tmb5MdQjIx9enggvybJQw0cP02H4jHGX1iKJVU5039FjjneaxlDIK96POQQ1XqPGwlLK6bj2WILKxzUxdSJxQNCIheCfCyvWhLpFZBuIpfx3Ot9GqwkOPgwV5wsgaH/YwShkOdap6kvhbfDqEPzsal8LHxH+PSTRX6zenAvX9POnZo+mKapbTcmyckRNiRI1uq0hH4f8cT313zKqqlQxWpLHD6oyxa2Z7WMRYDwOFuYjbZT8MVs3rB8rWutM7QfZ1knDBit8nFTjWQRdhibC+0ryQ+cqQ4DpxGD+EVzZQSrRqixtB8CndXFyzh1ZiBY8PmYHGlkuRbx1WEeEyD9LeoVFtkoQ1z5ULJzdByQHQf5AXbzleGRQPocjg+lcrciJ8fatS0oqBZcfUraUDY/42xXzmP9pn8ckD1V1hxPHOvC4T114OGqB/XgdL68GWzn2p54NrDa8BtZufbOV51UVTGUsL515rprWotJu9PQ49vKwiqWlXxNX319xS+jjjTlWFHgbw+xyj4U1BT34pkw3vCeGZhW9HvbHXAecOqO+mF0turDR19U16JnmPBqVNqoyrmSyWNXmmijiAip4ZJwsZTpkIPqQIivHRUYt6A==
+X-HE-Tag: 1796761492-516849
+X-HE-Meta: U2FsdGVkX1/yRZEBYg3fEEUWr4w9Fx5iKSArW2cIkHF/hZcgKLvMu/tgSjpqv56jDkbeCWQXDem8eEL5Clpo154+dK7Ifk4aH8c7MhH1sf8CJh8lIjG0/rslco7EUg36WXvnEB/qoQ8nYvM+dqZlWCiVpaidJP88zCHn3TK2f2/Zy288+U01HxjfIh4fI/V7daxhb3D8bbE5M4isorZ1mGz5B7RxmW2BU3BmUbXURXtUjF5MsHNtB0zNxBgaezdelopRgZVjBPCIWLx4U93qh95nzvSroUUHwfNZG8R4/J77wtlSJEm97JBt1IiRYTYBc8HlpLOlK9qWE1zpG1sdcpSJM89dKVutC1qWT3ONktKKoiWqO3dJmbTSNz76MVq9zpuYYVe67dAKQpyMJPjmIaNtwOc6CtIyjuO3BTgJWnwaknuBHkMomSQI6pu3AuzC+6IAyCH9AUsan3dAUL3btc7wtoMp0ipuZT5oqI05k21Q+L7GXCjyUVsgQOdzyWXfdjuBvEsatp1us0vKz1KNoQbtYwpYQYP/wijXiihz2JyC/9ZEC6xnxQp0biKgGoP4widp3HLnX3gk6sRHO8J8oBzO+ZT7EVhC5ucr5Ix9o6vyi+ShOI2KvYPDueH69Vt2gtlBnih4YYlMsjgQHX1ngx4TaDL2qz1wQZTqASpQ/U/kc2zlFsWUPjRZown4DL2OyVz55cuPTH6GCRg4QtZRMu7kyh3ALu+omLg2LZ/Sf6zO6I6YXApX0+ErZluZjrOoqgi9MOkDlWpHoBCh3koWP5TtOPVJsNq2u8QUl6LjXINV9EHOu9Hf+OIWQ97fVWRI67IEAAfsQBSMC8KqR/NJbwj74TtogIl82N3rAIe3roPxT7nrIr5enYtaziTFq/C3NCIlBJwQT11BOc05yJOIwE2dhmEnJtGl5rWx4cC9Fm3cOj/BUuerdV3IlTBp2nnRY/A5D9ou9advT0V/8Wc
+ L68A42eR
+ BRu9RCzdQILqHRBEcOGY3H6M5Udae/QrWXVhCmfurdpXddwR0f6/UZYirUcPNF9azpjkWEAnNq512BPSvn8PTlugZVnhzOhne9PBwixswDkmu+edCcxRivrqw/IepGdRpjVqkf30oBARjG/KSWBm4eFEQRV9HP+WKf2foAE79CnT/5ZX/Z1fKtZrl6cRdsDATWPei4UrQmKR5lnNo0rF4A3xdvR7dKEuiFZvinkTzaxgwAwSSZywfWURDskczKeS3uiNHQsoam8YK7hOoOsOojq96PvCO3Pd0lwiahj0ULlkeAEnPjhT5wYk+NpaO1j1XylhmKPqPNvpuAi26wk+9ZWwyqSVfOnL6LgXC5uaxJFcvONLpf2Wd/nrkqaNwrxlkLrksnzwhlBgblmmB6evfXoDcg444Iuh/xtnvbSTPTL6ojhdsra4z7n4FGRKefRb5I01H2hgB+4GJ224v5iiVvZOZMmS9FoBlt0y8lKYQ7YSMEebn+jSP5VKEKKZYXFItlOB/ls1F8T911PJcHTsGbZ5HfGJZlHfP9cTJGptbMSfiYemcatUF/VySt7B/LFZjnPT22mwdjAwfTzKpr6fzjK4a/Pbsckhgbcy7GlitTreABZMGHhQt72asyBAOZ+6/GVkVmkIuIWoqNkYXVOFsHUjz2yXrlr8pUSrCpgmUYxugsvOiXVdDkA1bGUMc79gi97v8OQWBD3Stk2vNwGABxjkoQNJjMZjG1aaBmA43iI9YuGAW2W+0u1cxK+eL/pl8grcFvTLpBFYebGzrHm6kIN0C4LCPP2xnQYmiI/YTxxRhvvyaVfYGV1QHOfxlKTj5yDa0L8ZvMFY4cSJeEpVsMEC1HESqfdWNmKrZfwp4AOntnn3AYfFgxIW+Y+N3jPAoOAfrhuGYCcXx6g91oR5UXOnjhYGqhM2KiNlTN7hEeUkX+dRDZvwdE0w+70pVrbQM57BV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -165,79 +166,58 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Kairui Song <kasong@tencent.com>
 
-The zap paths translate a young page table entry into folio hotness with
-folio_mark_accessed(), but only for a VMA with recency: vma_has_recency()
-is false for VM_SEQ_READ, VM_RAND_READ and FMODE_NOREUSE areas, where an
-access carries no recency info by definition. [1]
+The behavior of updating the folio's access info isn't consistent for
+huge mapping splitting or ordinary unmapping. The page table's young
+flag has to be translated into folio's access info.
 
-Factor that rule out into folio_mark_accessed_vma(), so it lives in one
-place instead of in every page table walk that feeds the LRU, and convert
-the two zap paths. The huge mapping split paths will follow.
+Right now it only checks and sets the folio's referenced flag, which isn't
+enough since folio flag updates on access have their own rules. Ordinary
+unmapping (zapping) calls folio_mark_accessed(), but only for a VMA with
+recency: vma_has_recency() is false for VM_SEQ_READ, VM_RAND_READ and
+FMODE_NOREUSE areas, where an access carries no recency info by
+definition, so a split must not promote such a folio either.
 
-No functional change.
+So use folio_mark_accessed_vma() here too, like the zapping paths. Keep
+accounting the young PTE as a cache access, sticking to the current
+behavior.
 
-Link: https://lore.kernel.org/linux-mm/awXABa3dYhEN0YEt@KASONG-MC4/ [1]
+Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+Tested-by: Tianyi Chen <hi@tychen.cc>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- include/linux/mm_inline.h | 12 ++++++++++++
- mm/huge_memory.c          |  5 ++---
- mm/memory.c               |  4 ++--
- 3 files changed, 16 insertions(+), 5 deletions(-)
+ mm/huge_memory.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index f63999662f77..2d1c5b7df21c 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -792,6 +792,18 @@ static inline bool vma_has_recency(const struct vm_area_struct *vma)
- 
- 	return true;
- }
-+
-+/*
-+ * Mark a folio accessed if the VMA has recency: accesses to a VM_SEQ_READ,
-+ * VM_RAND_READ or FMODE_NOREUSE mapping do not predict reuse, so bumping
-+ * the folio's LRU refs for them may even hurt the performance.
-+ */
-+static inline void folio_mark_accessed_vma(struct folio *folio,
-+					   const struct vm_area_struct *vma)
-+{
-+	if (likely(vma_has_recency(vma)))
-+		folio_mark_accessed(folio);
-+}
- #endif
- 
- /**
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 0a2aa6c69abb..3ecd9cf4b666 100644
+index 3ecd9cf4b666..975e04121ea2 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -2526,9 +2526,8 @@ static void zap_huge_pmd_folio(struct mmu_gather *tlb, struct vm_area_struct *vm
- 			    mapping_can_writeback(vma->vm_file->f_mapping))
- 				delay_rmap = tlb_can_delay_rmap();
- 		}
--		if (is_present && pmd_young(pmdval) &&
--		    likely(vma_has_recency(vma)))
--			folio_mark_accessed(folio);
-+		if (is_present && pmd_young(pmdval))
-+			folio_mark_accessed_vma(folio, vma);
- 	}
+@@ -3109,8 +3109,8 @@ static void __split_huge_pud_locked(struct vm_area_struct *vma, pud_t *pud,
  
- 	if (!is_present && !is_device_private)
-diff --git a/mm/memory.c b/mm/memory.c
-index 90fc7c395124..94b0b1921f54 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -1762,8 +1762,8 @@ static __always_inline void zap_present_folio_ptes(struct mmu_gather *tlb,
- 				*force_flush = true;
- 			}
- 		}
--		if (pte_young(ptent) && likely(vma_has_recency(vma)))
--			folio_mark_accessed(folio);
-+		if (pte_young(ptent))
-+			folio_mark_accessed_vma(folio, vma);
- 		rss[mm_counter(folio)] -= nr;
- 	} else {
- 		/* We don't need up-to-date accessed/dirty bits. */
+ 	if (!folio_test_dirty(folio) && pud_dirty(old_pud))
+ 		folio_mark_dirty(folio);
+-	if (!folio_test_referenced(folio) && pud_young(old_pud))
+-		folio_set_referenced(folio);
++	if (pud_young(old_pud))
++		folio_mark_accessed_vma(folio, vma);
+ 	folio_remove_rmap_pud(folio, page, vma);
+ 	add_mm_counter(vma->vm_mm, mm_counter_file(folio),
+ 		-HPAGE_PUD_NR);
+@@ -3232,8 +3232,8 @@ static void __split_huge_pmd_locked(struct vm_area_struct *vma, pmd_t *pmd,
+ 			folio = page_folio(page);
+ 			if (!folio_test_dirty(folio) && pmd_dirty(old_pmd))
+ 				folio_mark_dirty(folio);
+-			if (!folio_test_referenced(folio) && pmd_young(old_pmd))
+-				folio_set_referenced(folio);
++			if (pmd_young(old_pmd))
++				folio_mark_accessed_vma(folio, vma);
+ 			folio_remove_rmap_pmd(folio, page, vma);
+ 			add_mm_counter(mm, mm_counter_file(folio), -HPAGE_PMD_NR);
+ 			folio_put(folio);
 
 -- 
 2.56.1
