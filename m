@@ -1,106 +1,118 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 687E9606A33B
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:39:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D0DD606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:41:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hBXlogdW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0G/ol7B
 Received: by kanga.kvack.org (Postfix)
-	id 8998D6B05CC; Tue,  8 Dec 2026 01:39:34 -0500 (EST)
+	id 541E96B05CD; Tue,  8 Dec 2026 01:40:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 849A06B05CD; Tue,  8 Dec 2026 01:39:34 -0500 (EST)
+	id 4F21E6B05CE; Tue,  8 Dec 2026 01:40:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7385A6B05CE; Tue,  8 Dec 2026 01:39:34 -0500 (EST)
+	id 3B9F46B05CF; Tue,  8 Dec 2026 01:40:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0CA856B05CC
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:39:34 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A4BFC1C469C
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:39:33 +0000 (UTC)
-X-FDA: 85519864626.30.E07FA54
-Received: from mta0.migadu.com (out-247.mta0.migadu.com [91.218.175.247])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 7EC6520007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:39:31 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=hBXlogdW;
-	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.247 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 0974C6B05CD
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:40:52 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4238180B9E
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:40:52 +0000 (UTC)
+X-FDA: 85519867944.01.45A4435
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 7B92B4000B
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:40:50 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="j0G/ol7B";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of chleroy@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chleroy@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796711971;
-	b=3up1xfZAvhhb1dHB4th3bmA87PF53vEnXblHo8fDWeQVN+i9XiQlsT8TLtb1zxBKNU1Doc
-	EgzYLmAjq7qduFMezo1cJzrJWlvahsx+mSU66Uzc9dclolS94161Zmr4/GwSCv0hUyv2VH
-	8Xl3lZs4jhMT4GNYLAUU290LW2mLWXw=
+	t=1796712050;
+	b=YYaLxrJCmkXm5o2876xgJopY9m1A197S1vgQl4jR6vZ1y3WAPwOhAWdfJwZ2rJEV+fbMsf
+	iFrf9aRTSHo2NL2QuoYqusuAffMWyrD8xu6OaeWZBamSdusjRQYytAVP917+8yXaU1UOXN
+	OYVV5LGA5b0VX36YALqkQHL83CP18yE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796711971;
+	s=arc-20220608; t=1796712050;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FqgNXjgadKg3obO2ZO9GHJNB8AyeiwHtaFQDatp55FU=;
-	b=WkuptprExyMWKj/1TYd6bh3HbTrmUeWDGbH2iP03A1Ci/IlIjbQPKB1affv1vhiPl6+Ffa
-	mnqxM9w8xpDQL3Z8TiCa+3QovJrI7SNnckA+x2LRGJKuPyNhFdgweGpgYZj6i9f9rpz4Dj
-	cIxqUnYQDogCR0u+lT+e+rMpAAX/2JI=
+	bh=Y8ItjsHL4DMShyA8sHD6lby4wBnXWFz+K03I2fan3aU=;
+	b=SYyI1pmVmDGdSNBoM8ix1lv0H3GOQrLGCMg53dCOLcFk/oLgOFbI3B/L6Txel9AuKteNNu
+	MofyEvX2HfX6YCh5K/8gMp62H/OF9IUqn0EyHSiXnwo10EEO5q4oJGdggpH2RORu2OubsS
+	5yA9i/GCiRFV8vnBdBlYManRCGpIX2c=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=hBXlogdW;
-	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.247 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=Pl4R4DY0QNSDSWC18sDt9L4nehF9TJlZjSAh27XAaFY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796711970; v=1; x=1797316770;
- b=hBXlogdWJLcMkn0vSM1qdfaAHp7n5CN3rvUzKBGuGXyYAJedZWENPgJZqSdp3boB0UHWDRYQ
- tBW39/gK5XY1LKb6YuGmvcfUpzTIr5iaCi6sUKqWOBq/tKtjVrTT683VFZIYBiRZn0GZl/RPoeJ
- EuGZ/5b589VtfVyxE5B6U2GA=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id ab9768c454431626;
-	Tue, 08 Dec 2026 06:39:29 +0000
-X-Mizu-Trace-ID: ab9768c454431626
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 14:39:20 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Barry Song <baohua@kernel.org>, "Harry Yoo (Meta)" <harry@kernel.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	Linux-MM <linux-mm@kvack.org>,
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>,
-	stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-ID: <axemGIlNOCLXtIkA@fedora>
-References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
- <CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
- <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="j0G/ol7B";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of chleroy@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chleroy@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9AE0A4161F;
+	Tue,  8 Dec 2026 06:40:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CF621F0092B;
+	Tue,  8 Dec 2026 06:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796712049;
+	bh=Y8ItjsHL4DMShyA8sHD6lby4wBnXWFz+K03I2fan3aU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j0G/ol7BPobwclH3/Lz5Z5KNI4bh7LyS1p6j/Js4vTFbNnbkFh9lG8ZwLdnRiB52x
+	 mlC8c11fO8SkNZip+O8AT+WJn/n+xaEq0lglHFM3grn+V3SZ2VxZ06RWKZDZNqWt0F
+	 slSoDkZE1kPY5NQONp3qMsQjTv2fziTmCnWSQDdBuDhT80KnekD8Sf5YqseznwEpVj
+	 Zr4LDjrv0hvzFzODgzFFjbzvS1uQe0BRBj0IrKpWJ40Qa+mZQj1eY7KMyiAPoTt+ZE
+	 /3V6esQlOgXBKH4b4BLDeumk7VbSGgix34xkLpUqzuZI10ESdpCKa2wtOSzZ8Kmjyh
+	 I7pB8kchjKdKQ==
+Message-ID: <eefbe298-44f4-4be9-a866-8ca61df206df@kernel.org>
+Date: Tue, 8 Dec 2026 07:40:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
+ =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
+ <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ David Hildenbrand <david@kernel.org>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
+ <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+ <axasUJOknSdOWZfc@kernel.org>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axasUJOknSdOWZfc@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 7EC6520007
-X-Stat-Signature: uoh16x3spubgciansqn3wn7m163gxeqm
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796711971-972804
-X-HE-Meta: U2FsdGVkX1+jemmej9DBt171oIi0GZVrlNGrWheqsPhhFJ3IcKATKnrzMU29gj6zwJsAjoXXuQzfQkgxXnjtyQ1XdlDK9cvjCXLFazXXL0+QVDb31WNvoHob0jRgPgWQ+zuFBbBy3/3lMUpwREjkEXOOLxHx44zfRlIxawf6SA8/0EU2EPTfxRBYOFZiK9aeP8noEt6PaZgC5dYCwj56po24szdYONgPMY+tZTZv52PnaqPMMB9Vk33CWO1aJYvENOR8OLFCrFWUdvgMiRZ3Q3vtBOkwzdpf3og0J85Q7Gupeo9bb6luhYp3D0pn8A/KG+AobGPeVZmhkrY2fUcDdsSa55kLLTbwkVFVeblO2J1yTrcBoGOq/IJToyLXsPWGpA8KjFNj0trbrWwbCk+ijbSW+7qFhh5YaRlOs5w3GnHN+ciAaQaAgaJXbCMAVcwZS3dmn5setwzyhRZYrYEQ/Ia5VmYkTnu7WkFtWtN97sDxdfnKBnxsC0pmloOoNMohknRNbF6i+r/c1z0sjvcL3ptpC3Togic6RnEbI/YNKbZ2H7wKlov7IDeOeYAmyB5tMEghD7tQ7NS+fzGbpN6i2pERA2TpVHufkRc8Vao8vc3H5zXPFgiecPsUAM/xaayiNehUwRMQtRx+myykf3t0R9ksfNoTfucJv/eU/wvXJph1n81lQTD+fCmA4vpZSgb/9mxeC+YGx5oKn4ZkNYzImm/1ucyLrYFumJeN+O2de7vlqh4ANpE4n6Xmyt46MAA+9HasPXtAlZKlHbTKmq74YWdEUeWErEvb197EQ9xkPm4UFAUMszsNJf6+URKu1UPKyFdl1jtczpH367458zOeKKNnXkVBiCq/alcScuv2dYlCi2H8THvor7Pm1xt75wPGI7r0Jx6548FII75mRsLnsn7eKukspCboawp6XnaiBeP6wsQVXjVusqeK+cBIFLsxrm6qX0s2Modkf32vM/e
- XVqOhpjN
- PEjnZ2eDhxu3GKYnXk+133Cm0/+tV/iQ3qgjmGMTRuzDHFCUl7Hqd9QBu5ARLiR6LoRRuywtoJH4a/uyQnF1vqGcjSkxcPTukr0dyP3CA48jdo+hCejRjdlQUZPtUT7Y2D4bmlw3zZ+nE3cAWonL2ek1LRTZbBIF7keyqLfYuQhasOWoEinWo8iTL1hbH8VVXnc+ENfRLTRjLbpEybDSNyvvpz27936MbFc/h/s5/VkSr1zE59hxyfmbZvi897rml0kyQP6EXLxEwG+/sesEwLhwak0oqlvSvCW09FkofYMqVKiA9xGhZ43pZhh36Pnj7c52UheG4Jz5f/3VHZ02zS2nI2uN5tfDOunIJLxSSO/ofiEirI88+DwE1uGmUODs7TBzMlHdhBFMBrg1YGSUUHEpakLJkHQ0E5HSfTGRweGWsvIYzpgX3F/HmjnAGoTsI4dmuhZm4CUivQZhDKiqlzNuvaPF2zji1GiG8UYu3OTnquCWWEh/kxRiwNInXu/qf38ELuRFd58UR5mf5C2SeYNYnZKFXQ2Ww8QyTMY7aidh5eVfPU32ojAp1+RWJEB0Ypcok9IbkiJ9rGClgpf3nfKXzTV4Rn4hwHNUsKfUAmqAyo1HrCdaTOrwD2ZYB9B88Z40C
+X-Rspamd-Queue-Id: 7B92B4000B
+X-Stat-Signature: 3uses77xb9ff6idu7ckbnjxwj1ptscwe
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796712050-881761
+X-HE-Meta: U2FsdGVkX18k7ZQc9P2ZQkw3NcNlz+v+UhI6h2rs2spQFffJ+BI3/mEd04lyM3304m76jS4nJ2DBF124/kCJ7czAyJmRYhzG8oBp04ZhlT/6QPpldvqLhcWQ+aPspR9Ks0IMDb8XDidGJWmbSYwJups/sCUKf53RkJtoAOQp7nom3MytWr5wc/QpFawvWpJEzNHiyLL0LjHBHCbFUewKGa/Wxa+fZNfEtm1Vlh2enmThbcfNFajsroOpLhOzvhQwz4chWBUnukegjj4LM8ZMuDP95VhwbUJIw4Xs7OCzj6h9NQS/hggVdOV/T8COAQlthjzVY4JQC35pJ34rftkkIYxPNhmESbAYCzUdeatVaSussSZHs+afqJ4TBauI3OIjQsRM0uII1LJ6K78psOVTr12skZNbka99fLKmcrnbd5H1Nvq/Fvt7lDsoBK5+QlirUoX10DcKVvZU6QmFv3CBosXWOUJxkgh1yG77i165Naldpk9kpjqlM+qdLKafTZJ/G17b7wRVy0maNSYjlfdPFtY5ytLVcv7kpJOah/20KGkyQxPsf4k4ayAZeboMjKGaYkxg8O6Kd5HGRYtW1lJIMGGSyDKLZft0VI4TGziythR9LJDbTmPSeCRL/9FYHwIgkRKMmp227DhPnaKeDBO3+hOJik8+gy7Y5726HG9qQw4M5Amvy7Yj+V+Oixgm6QTvhSsyrm0hUqlwa6h+Wt34ccOPM6CUluhrOu00boEpcDvKSRv7nAKWqpgKqhYDAYvL8xFON+Ct5eJtqRehgpvfZurs7pwMKcRh5u15xqEVVMIyc0gHVAv4oYeyHzSZwKFp4v501gWKoluXIwtT1LDlnILCpLWrS4iNv2jX5rZv1E6pzcZlREW6C8k/RGMRlGyawcD1CEobZcwdxIeXEHHrwiCjF8BiyO7DGPY/rr/Pet7CxI2VyZMKT6sLJhjbTfjqd4CZ6AFLRmYsOfnnadJ
+ 517nyh90
+ l3NO2UII98fWddpZowm+iTPB+eW+bbsOP2luCdPZ0vDPx3pSEtyW3uLQqkQpsH1PV5MeFrWWAq+68fJzFlmGcgSEVCIIntCwCVauoUDZ5c8B+k5dta7ijj5aeOn2o7VfpAqVJSjGowKpDfEEeaAAenwpAZ0EBh/OZA57sc3uUmgczJDWdcPkTSDP/k3am6r1NAAJjDW1LFtVa6Uz9OgjsIHS2dEhJTvm6v90vg+fjpKOFOdV6+b5JCH94kOmpJwN7NogNNjvxe+Zljrun4gM40Su4ES1mZqJ+uXo6H2IHyuACM3mP6ygsjVpPW8BsueILuW8j0DYbXFjdy4cydk/4IE3IYCx4LG6Ec/uW2NTsEis6A8nY8sgmXUx0kgGxdpnlTU1HSSt2MPQtr0uaiDJEBzjBAsC65NQvfVtlwiChx0dtRQjMsgjVIjy/iN29WBjeG6CcQJi56MqHvyCRYELzO7w+jEZhS8ibBnlPZ1+7XZMOQqu7ca2TsJeXr2xy0S7vgoTnPdikYqh73jXXCT0UC0qp41OmU7YIP36L25LX4oBFEE64UEb38x9u78gBR+jUT59QBb/tXKAtjTM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,67 +121,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/07/26 at 10:07pm, Andrew Morton wrote:
-> On Tue, 8 Dec 2026 16:22:28 +1300 Barry Song <baohua@kernel.org> wrote:
-> 
-> > > ---
-> > >
-> > >
-> > 
-> > Hi Harry,
-> > Out of curiosity, in what scenarios do we actually need to switch between
-> > MGLRU and CLRU dynamically at runtime?
-> > This has turned into quite a monster, with tons of corner cases.
-> 
-> Very good question.  Claude:
-> 
-> : You asked this in March [1] and so did Michal [2], in the thread for
-> : a6a8c087dce0 ("mm/mglru: fix cgroup OOM during MGLRU state switching").
-> : What I can find:
-> : 
-> : - Server fleets which can't reboot to change it.  Yafang said they are
-> :   enabling MGLRU on Kubernetes production servers that way, and want to
-> :   turn it off again where a workload gets worse [3][4].  Kairui said
-> :   they keep a fix for the switch downstream, as a fallback in case
-> :   MGLRU doesn't work well.
-> : 
-> : - Android.  init.rc writes /sys/kernel/mm/lru_gen/enabled whenever the
-> :   persist.device_config.mglru_native.lru_gen_config property changes
-> :   [5].  That is an experiment flag, so it happens on a running device.
-> : 
-> : - Distros which build MGLRU but leave it off.  openSUSE has
-> :   CONFIG_LRU_GEN=y and CONFIG_LRU_GEN_ENABLED unset, so its users opt
-> :   in through sysfs.  There is no boot parameter, so even "turn it on at
-> :   boot" is a write to that file after the LRUs have pages on them.
-> : 
-> : - What it was added for: a kill switch for when MGLRU misbehaves,
-> :   354ed5974429 ("mm: multi-gen LRU: kill switch").
-> : 
-> : So I don't think we can take it away.  A boot parameter would get the
-> : distro users off the live switch, but not the first two.
 
-Then add boot knobs like lru_gen=on/off for distros users, keep
-/sys/kernel/mm/lru_gen/enabled for system which can't be rebooted to
-switch. Like this runtime switch will become corner case, we can
-better evaluate it when tuning or fixing.
 
-> : 
-> : What we didn't settle in March is how good the switch has to be.
-> : "Works if the machine is quiet" is a lot less code than "hitless under
-> : memory pressure", and we have been moving toward the second one bug at
-> : a time.
-> : 
-> : [1] https://lore.kernel.org/CAGsJ_4xA3tApXCs2S-sZh2qA9RK_1masQ7nb1NYyCHXwnP9FAQ@mail.gmail.com
-> : [2] https://lore.kernel.org/aaW6UwI1JuXIgz59@tiehlicka
-> : [3] https://lore.kernel.org/CALOAHbBRBot0EXmzPNb2zpgC2GV5NfnzAZuosTb-iygjaw3U=w@mail.gmail.com
-> : [4] https://lore.kernel.org/CALOAHbC0XbvG4OCy94j+ZUyTZt65QB0Y=p1UwKvGcsgcWKy7mg@mail.gmail.com
-> : [5] https://android.googlesource.com/platform/system/core/+/refs/heads/main/rootdir/init.rc
+Le 07/12/2026 à 13:53, Mike Rapoport a écrit :
+> On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
+>>
+>>
+>> Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
+>>> On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+>>>> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+>>>>> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+>>>>> inittext section writable").
+>>>>>
+>>>>> Remove it.
+>>>>>
+>>>>> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>>>>> ---
+>>>>>    arch/s390/include/asm/set_memory.h | 1 -
+>>>>>    1 file changed, 1 deletion(-)
+>>>>
+>>>> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+>>>> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+>>>> set_memory_rwnx().
+>>>>
+>>>> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+>>>> architectures). Collapsing calls doesn't seem to be the worst idea.
+>>>
+>>> I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+>>> added on x86 and maybe others as well.
+>>>
+>>> Since the rework is going to be slow, I can take it from here and post
+>>> a more general patch that updates other architectures too.
+>>
+>> RISCV names it set_memory_rw_nx() not set_memory_rwnx().
 > 
-> But this patch isn't only about the switch - it's also about a zone
-> losing all its memory before the child is reparented.
+> True, but the essence is the same :)
+> And I like RISCV name better.
+>   
+>>>> Something like the below maybe?
+>>
+>> Yes would be nice to just do like for set_memory_rox(), with a fallback in
+>> include/linux/set_memory.h
 > 
-> That being said, the patch is quite a pain for my merging and
-> scheduling plans and it seems to be churning around a bit so I'd like
-> to pull it out of 7.4-rcX hotfixes and into the upcoming 7.5-rc1 merge
-> window.
+> I'm rather thinking that all architectures that support set_memory should
+> have one-step set_memory_rox() and set_memory_rw_nx() and the stub in
+> include/linux/set_memory.h will be empty.
+
+For powerpc I'm fine adding set_memory_rw_nx() , it already has 
+set_memory_rox() anyway. Make failure handling easier, avoiding partial 
+changes.
+
+Christophe
+
 
