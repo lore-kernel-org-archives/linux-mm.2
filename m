@@ -1,100 +1,118 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D47A606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 11:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 250DD606A330
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 11:29:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBtuYbC7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbtWe9dj
 Received: by kanga.kvack.org (Postfix)
-	id 0168D6B05B1; Tue,  8 Dec 2026 06:21:11 -0500 (EST)
+	id 24CB26B05B1; Tue,  8 Dec 2026 06:29:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F098C6B05B2; Tue,  8 Dec 2026 06:21:10 -0500 (EST)
+	id 1FD8C6B05B2; Tue,  8 Dec 2026 06:29:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E1FE56B05B3; Tue,  8 Dec 2026 06:21:10 -0500 (EST)
+	id 0EC6C6B05B3; Tue,  8 Dec 2026 06:29:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C2E496B05B1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:21:10 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5330C1A0AF3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:21:10 +0000 (UTC)
-X-FDA: 85520574300.21.7ECF9E1
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E2A596B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:29:43 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7A066A8A13
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:29:43 +0000 (UTC)
+X-FDA: 85520595846.29.C65BB94
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id B4AF8C0007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:21:08 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OBtuYbC7;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf17.hostedemail.com (Postfix) with ESMTP id D3A2E40014
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 11:29:41 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MbtWe9dj;
+	spf=pass (imf17.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796728868;
-	b=yBO5Q7W9xoyV778CeELvQ7qWevLWEF7XiBkP++7MISZfDuW5AwYQ/fACsKCnBPriXIPbC5
-	l2EhM65TbD0FyWtkeKwRyZR5dvyx6QTIvZabB7dpz+xb3dgZAUsPUyoeOXOqveYachnGrl
-	uVhsUDBaD3lMDf9PA5t6EBt4q0MWPLY=
+	t=1796729381;
+	b=P8ufmmhssVEvNbSXtO18AST9PaZQfOY1cRx9R1CZn37iDaCGKkunj8KATFQGh3/5UoTVcU
+	arGR8MGv91Ku1X+dHBfSwqZvGDsn1HknkQuJZtWZaK+OHineomlT402/pZQi6fQlCNwXKB
+	SO9bA2v9bzYyEAxXGP4VyjACn7qtSKo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796728868;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796729381;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SJdX4fq98nM4b1USsD40o9ucGeZxH71c3DW+6aI1vBk=;
-	b=Qavf8W9zMzs5MgH8Wk26mZLL8b1cVfKUpvuVRZzsnvlIrm2CPQunygfA1T+ENHPFOqNUDs
-	Cjsjh/Nbrk2IChmRLtX95JSIahxxnUbUWeL+Rlo2Ng3Txns0DWL9e4MxMINY6ufluTATR0
-	vImtP4fmXC3AmTKhSAWDTJ43Hed+pEE=
+	bh=0s4S9pAodDfvSA88bwkRXevvXjF20UgERMXFdpcbyHY=;
+	b=QWpBst6mB11t9VBmsGCTVCgCAn5x3dwn2z9FoSME0zyY/uqy9EReLEPi6xlFpzygZxfVx2
+	7xIMmpBNPHCGz+VktNHiO7SpyKS1v1r2jMw7AdCK0STHvIr9X8++g9eUy2nw2Q2JHiEila
+	Xkyx52YgHgq8N02sWOlrFKru9RPIlo4=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OBtuYbC7;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MbtWe9dj;
+	spf=pass (imf17.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 624BF6254A;
-	Tue,  8 Dec 2026 11:21:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 506431F0092B;
-	Tue,  8 Dec 2026 11:21:06 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 42F33615A7;
+	Tue,  8 Dec 2026 11:29:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BA781F0092B;
+	Tue,  8 Dec 2026 11:29:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796728867;
-	bh=SJdX4fq98nM4b1USsD40o9ucGeZxH71c3DW+6aI1vBk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OBtuYbC71l3Sefmc7cS1diYITZ7WY4nj8+js0sM+3lOXzQS4sVnea7b8Ed/3O2OKW
-	 FSRV9xg//KbONE2dgF2Js0Tctn2Gq8346lz6e5noa5TlNSuWVVDYi9Arex+ehRDZdK
-	 k8Y8gVLFPYtqFTg4oHUt8CJrX1zQoG61nG+QAfRB76EBMwZPq4Iub3Bs31NBBdg7yQ
-	 FEy8V1UNIjvBNNq2ZG2Wilod0mu/5eJun9b0qJbhzds7BQMAwbWZJTB07eGZVkCGf0
-	 SJh1gAuA9CMXOUS02QpQL/p70VcJrHe/s6Yvq9ksQgqZnVguhr23Nedn5tm2CesATG
-	 xaQI5h9ejRaeg==
-Message-ID: <sashiko-outbox-256263@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] mm: page_alloc: convert a whole block taken by
- compaction_capture()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?S2lyeWwgU2h1dHNlbWF1IChNZXRhKQ==?= <kas@kernel.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Zi Yan" <ziy@nvidia.com>, "Dev
- Jain" <dev.jain@arm.com>, "Rik van Riel" <riel@surriel.com>, "Qi Wu" <shijing.wuqi@linux.alibaba.com>, "Harry
- Yoo" <harry@kernel.org>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Mel
- Gorman" <mgorman@techsingularity.net>, "David Hildenbrand" <david@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Mike
- Rapoport" <rppt@kernel.org>, linux-mm@kvack.org, kernel-team@meta.com
-In-Reply-To: <20261207182441.2810512-5-kas@kernel.org>
-References: <20261207182441.2810512-1-kas@kernel.org>
- <20261207182441.2810512-5-kas@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796729381;
+	bh=0s4S9pAodDfvSA88bwkRXevvXjF20UgERMXFdpcbyHY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MbtWe9djmAR+qwZOZWJ7EUldSEE9iPvp95fPwOyxC9xsaY21bv9Qjbx5/iSWcT4Rl
+	 KX/SqnHTMBWcuxOT1DkZbrvrreaDAqWX/BN/mHLXmo3OI2grsSO0vWmELLFtnxeeaf
+	 BQz9lD7RWE7TnuXehgBR7Ip0bR9H/shLD20h+tTq82kxsjoB5qKq5nETEFAX13E34S
+	 hAV2D6l6kHlEIx6wyCVaKsI9OgTPw0uYgE2m19OhDijm89zaC9DfaqEUC4FWAzJB0P
+	 h+AeWzSUH2qGxgOZUmGEelKMOH8L9OkBk8uXS8XLxDdYhzbb7azke6Xhrxn7JPTmav
+	 BvBd6y+Bo31mA==
+Date: Tue, 8 Dec 2026 11:29:38 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Roman Gushchin <roman@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
+Message-ID: <axfoBFCJ4CNhkxSP@thinkstation>
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+ <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
+ <axHNXbFRzigP0e5I@linux.dev>
+ <axcDUOjhaLGK3-0c@gremlin>
+ <7ia4cxrcizu4.fsf@castle.c.googlers.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:21:05 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7ia4cxrcizu4.fsf@castle.c.googlers.com>
+X-Stat-Signature: w4jath5wx3t47rb44r6tm3j5usjtq9bw
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: B4AF8C0007
-X-Stat-Signature: m5dgdhynax7ddrd3r1cchqp6nxabzcm9
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796728868-385694
-X-HE-Meta: U2FsdGVkX1/kDpW/WYuQle/kZSBuX2MrT8aabyxa12CkWLE0MowCWm4QlZl4YQmjsz/SSyIGUp+xku2UF0XFIHvcuWp3eL0jjx03jSnjDVt7jcTyT9D/oXvOGYbwKB+kTVt4hF08uLRIM9vbqaE1Bj50vKnPytNw41C44rRGvlgOo5QAEpwV61nKwaIgc+o0zZv+phwDsSSg98ovMpxaDXA7n8rfNqCm8KNPQ4a1PhR0Dx1yOL1xm92x5PQX/ZALvOspKaOdTdSwmSDPvliIaG3gsvW9dqnP08HcjjfySHnOm7RM8q09RFnGrd2YvCS2uNjqe9BeOPITLQnUQSuB2fT2M4oZdTdM4rA3iwEIs5Jog7I3NdKF+WHk/Tu+6lhbZpRHTl93tf+MNASLGl9I9rg1HEKhk0V/2Vt6T9yaYJS6asaxH5GnnoOoII4TnQveOj0bxGEDiLShtEmxED3QBQD+GcThaALJ41LW7PNly99E1lBY2vwr+L6VbumFl/xOqCMx4y50D3ZXkEYS6ovZHx4GBxNqhIqFgb2KRv2eHhfZA8dLl9LAWgz6apVCcShWSLjGC/Samb23YSL/uwUY/XQBiNdrUQj4u4hcUmjd+mmx3RBysogp4vA77AkPJsyAOObPej0/IAiyMSN0vpltADP3vXBHDDMjJ2lVUXbt0Y8aFSo2fH+apXL2fTPFVJgBfN5cnddniY9BOg4Od5I0kDa5DsJRoq3Gaw97kmRxJXxX/7OpYfTzy3Gjvwo+G+8w+U3XTfYudOeHg4i0iXvTS40qcOTBPnxgsmZIWcMrh9fNF7f5f2+f+qb7l0z/CAZxyEgp+AvJHLDomWvZdoajco5XcNYNzpVX8yDoFCnJKPAleBZHq8S4xqYXOloGtPz5zqFfAL+qY+dqWLFuixvg4vnHDWsnZ7cbsyNP9YsbDnKVZew6wVYGjRP0H7oLVqu4v6uaZQoqVK3LYo3LxHo
- mw1jszbl
- uF9h9TlGMiliWrmjP6x/yhhBvAV9VUcPuNR0aS+G8N/4kRY3HmUuH855vGl1kxl2KBl5F328bUNrf1U93P2/xI+A3e55lpyBFQq7BvBBSF+VjkRuk8SF6boNbuZSrBNLJhE42QOj8JOSPW+oqh2GfakvMzE4UmwXOBc9ouHgel7e+/X+gbAIcpG/RF+s3WWGC1gqK8Jpw/1XvcSEi9Val8BU22qszc7J2/dWSS9N/Fuc19YLFb7NSZCH4KIC97liGQ9xduOyoFQcdm6IDEXYeJYEiHilIW8Rg/l+5ElrhsgZrogPyw5LVApvl/0cjF4q6EtGuIwj0Lvm/rWG7TFCBuvKoiAdHbheismupstFZGoDVonY4lsHZb8Ae1RD15FGvgxo6RqO5iX3bqL68ruHN/+0KWlvjWSe8w9zHqhrjFQ+i0OPze0fDfk53YsZzqeRrktKHKIVkYz9SgZSnIP6g+zKLUlH1fLZaQUm0RcWXC5xRwHIbvk+tqsRzUZBq63HiGFdmGoEAU2p6U66MNJoUxFuTzik+1T8Xdbn3llLo3DNLwe8SJzrPdrOaPyByl1qhq2a59CC2OJV2jPbxVsAGR64haQaLz5VGwKf2O2rpxKQPs/oYHMJvHBJf6mJCRI7mH7ylDbVPXhh/dnVAN/GGTX8ER6vp6XLJImdzaIePvS/KK66ExcyG5n5jBJ4iF6HlPzq5f3DIRval/vWTov6A050coZ95b0nxjYJhoojiV0t3EidOaGfNaQlmy+fuWuvMUOitggBOhtDdHUn2V8PA5xAMaQhR6ss1kRCpUMI1B0RHwPpD6HJQr8FEjM7/MniZ4r/j5SSU5e7OVTPmfKodv9rgFa/ayxztZQnN
+X-Rspamd-Queue-Id: D3A2E40014
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796729381-28138
+X-HE-Meta: U2FsdGVkX18BqpiBkpxV9V5Tp9q7wuyNHiY2M5fVoXn6WLmcI7z9KKrAcZ++rzH3ItA8rg/Drrjd/WwwRSld8f/CQQlVbHMMOmMgDd0oLgJ5KNMOiCqIzyDs0Rp79CUCEE75mCDzJ51YHHwBmB5P5roCFipJwAzuCT0yB2v0brSLUmGoGKcD0Dmqg2VoLpD6V5QHFAxggi6B+Qj3AJ8d0cONyfDed0z2+5smmm+OQnB5m6exnxhyjohiSN4AitUoJQwciTrjTbFeFfInQpOZ1Q7yrqsYWKLRE4+o0VufubSbNCwxdhyYJRNmYFHSXUU6MNVOXyqsjsaLV3/MOm/gRFzBs2y9wrgh96G39T8Pdsk8Q90LAlDJ13ee+K03vapBvo7/VqcUwyc8a3lSN6wqu3BzhonWZwHou++uDbHGHA+FNOZNtIQo4w19V6L1Q8RyVMYaK9mDr4iBuq5vkfeIGKGm6j+labW0hH7L7zEn0l/3x0vFxoxuRbxiM7+C8jrc+mnMoI/vKUaiTRLG2s0MxZgHRCfxL8lSD8tIP6gy3hSzd4fNEKAToQIoj/RyaGaplPbcrGWed5TL27u9mFZ4QKg/Kl1vGJxQkSjFz+WmFZXdHz3h957nvUh9gKZQ5AbasNZpdWy0okRgKJzuFWCVSHa95neQ6jJqJkBtQtgYPWOu4lWhnwx6TweP0+lr6NUxMGcMR8tJ7An0QuuLBEdYIk8iN+8QlI0P1XR9b0ZWyGJkog+sW/Nv3fo/18878G6d4dh26KSrnJr1iieLHfTZhpghuXobMyRVAunL6WQyCjp7hgsQYoQzP64RwYVw7hS4D3JQxgnD65/AnnyLQe7ozKFeNGUp3AxdqOAiX+KSjigvIw3AFt8CG2vrN8+xSfwGHUxEG8fdED4D0FvdNPRplh5eAikL55sDS1FKSDXJAL5XJaG+LqEDVyOg0ltbRB7Z57puiTyx0oULmIXnDSL
+ b5T71Q4T
+ 3nTb5hBYnMjFwijY4XhtDCsXUuYgaXp+9nEf6xwnz5/U+0HKIsHeRg5ulQlIDmWHnwOHBEFYxKzxDLOHwhyF2I+acgPgLRx6MUMWU44VGEmPD+paHsrmMXrqUVDcbfDnw0ZfmlxY0YI3pNrOorVW41na5euTYGP40lQlkuGk3WFzV4U86wgXlSGiGqov5CBSten+TQFANoQsNjroO/GJvDztUhr1dIKgITzxhTxb49gTjquTcAUVXBatZ4G7ZYNkNQLZmG56/GmAojyvf2XpFYYFn7jUbNhMKD/SHrE7AHQvPvNpxaPcTmWeNMKg4R9l9bSFCkiZu2F6qqcFBDEbI2E9r5ij/XCT/wUPpY+rvY3hRq7AqVJo2Wef3uaNu35RhFk21+68sLKM1RZSbBz5AwCsIWg/OnDBygQJyiwRs8Ab4hjHub0vHeD+ilsI1D1XskujMOAiBV5Hqg5Q+VMxuG/vdgiOBLGkFYEjJCv4oFNUCHjKpxCZtOti0fFSCZUf1wsSySjieF6IXjbWEiAK6jI4VwP8q8ZWJ0ljvlCHCFTBGlMAqvXa4Q0ws0f650UyM0x3O
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,62 +121,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: compaction_capture() traces extfrag before converting
-  pageblock
---
+On Mon, Dec 07, 2026 at 08:46:11PM +0000, Roman Gushchin wrote:
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
+> 
+> > On Thu, Dec 03, 2026 at 12:14:12PM -0800, Shakeel Butt wrote:
+> >> Please drop this patch as Roman will continue to help in maintaining memcg.
+> >
+> > Hi Shakeel, sorry for taking so long to get back to you on this.
+> >
+> > As per other responses, this is really only about bandwidth.
+> >
+> > 16 responses over the year and 4 over the past 6 months, for a component
+> > this busy, suggests the bandwidth isn't there at the moment.
+> >
+> > As David said ([0]) there's no shame whatsoever in this, we're just trying
+> > to ensure MAINTAINERS reflects those with the time available to do the
+> > work:
+> >
+> > 	"A maintainer that is unable to keep up with the responsibilities, for whatever
+> > 	reason, is in fact no longer maintaining that code.
+> >
+> > 	...
+> >
+> > 	It happens to the best of us and there is nothing shameful about that.
+> >
+> > 	But that person will be listed in the file and contributors will have the
+> > 	expectation that people listed as M will actually take ownership of their entry
+> > 	for code submissions, reported fixes, high level guidance, conflict resolution,
+> > 	community work ...
+> >
+> > 	This gets even more important as we delegate more responsibility to MM component
+> > 	maintainers."
+> >
+> > So I think it's a question of whether this is likely to change - Roman, do
+> > you expect to have more bandwidth for memcg maintainership moving forwards?
+> > If not, would an R: entry be a better reflection of things?
+> 
+> I hope so, but obviously it's hard to predict anything now. This year
+> was really busy with Sashiko. So if you/David feel strongly about it,
+> feel free to drop me. R makes not much sense to me.
 
-commit 1c3a639e35903a88d2d63420768ecb832d505598
-Author: Kiryl Shutsemau (Meta) <kas@kernel.org>
+I'd vote for keeping Roman Gushchin as M: in MEMCG for now.
 
-mm: page_alloc: convert a whole block taken by compaction_capture()
+He's been involved in memcg consistently for years albeit with less
+capacity recently to raise Sashiko.
 
-This commit updates compaction_capture() to convert the migratetype of a
-whole captured pageblock to capc->migratetype when it differs from the
-freed page's migratetype, matching what try_to_claim_block() does for
-freelist fallbacks.
+I also recall when we discussed the dying cgroup problem at LPC last
+year Roman got actively involved in the discussion and provided
+valuable insights.
 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index bcd984d4ef700..be4f1c07b5c22 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -774,6 +774,14 @@ compaction_capture(struct capture_control *capc, str=
-uct page *page,
->  		trace_mm_page_alloc_extfrag(page, capc->order, order,
->  					    capc->migratetype, migratetype);
-> =20
-> +	/*
-> +	 * The freelists convert a whole block they hand to another
-> +	 * migratetype, see try_to_claim_block(). Do the same, so that
-> +	 * pages freed from it later go to the right freelist.
-> +	 */
-> +	if (order >=3D pageblock_order && migratetype !=3D capc->migratetype)
-> +		change_pageblock_range(page, order, capc->migratetype);
+We could revisit this and drop him when he actually disappears.
 
-[Severity: Medium]
-Should change_pageblock_range() be called before
-trace_mm_page_alloc_extfrag()?
+(I've seen a couple of maintainers completely disappear in slab, but
+ Roman is nowhere close to that :D maybe I have high tolerance for
+ this as I work on slab, dunno)
 
-The mm_page_alloc_extfrag tracepoint derives change_ownership by reading
-get_pageblock_migratetype(page) at trace time:
+> Thanks
 
-include/trace/events/kmem.h:mm_page_alloc_extfrag {
-	...
-		__entry->change_ownership	=3D (alloc_migratetype =3D=3D
-					get_pageblock_migratetype(page));
-	...
-}
-
-Because change_pageblock_range() runs after the tracepoint,
-mm_page_alloc_extfrag always records change_ownership=3D0 for converted
-whole-block captures, unlike __rmqueue_claim().
-
-Calling change_pageblock_range() before trace_mm_page_alloc_extfrag()
-inside a single migratetype !=3D capc->migratetype block fixes the
-tracepoint output.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207182441.2810=
-512-1-kas@kernel.org?part=3D4
+-- 
+Cheers,
+Harry / Hyeonggon
 
