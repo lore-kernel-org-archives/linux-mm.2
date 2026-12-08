@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A7E4606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:47:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A741606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoHc/5hF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4qwfKG7
 Received: by kanga.kvack.org (Postfix)
-	id B7DF46B05E6; Tue,  8 Dec 2026 09:46:58 -0500 (EST)
+	id 144F86B05EA; Tue,  8 Dec 2026 09:47:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B55E76B05E7; Tue,  8 Dec 2026 09:46:58 -0500 (EST)
+	id 11CD66B05EC; Tue,  8 Dec 2026 09:47:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9D0176B05E8; Tue,  8 Dec 2026 09:46:58 -0500 (EST)
+	id ED9926B05EB; Tue,  8 Dec 2026 09:47:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 73F306B05E6
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:46:58 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E69361209EA
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:46:57 +0000 (UTC)
-X-FDA: 85521092874.15.6ABB55D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 5BDDE40016
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:46:56 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="JoHc/5hF";
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id AF3BE6B05E9
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:47:06 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 320631A0BAB
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:47:06 +0000 (UTC)
+X-FDA: 85521093252.27.766E312
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 716DA80011
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:47:04 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k4qwfKG7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741216;
-	b=X7kzxxp6dvUMCfnkLz9isvDhv2gxnbuA2z9ej1zw3CFhyKmv8nnYmMZMasSsvQ0Q0tfcys
-	V5EfvqYeDQFq5fxiQ9c3+LcKpGUunLuMxG12OXhB0QtBjRbz1QhUvGxAx+gHL71+BjnEwv
-	MXFqKlY5tteDxAQUaR3M9Yg4PFJ6AmA=
+	t=1796741224;
+	b=y8N3pzXZMSbZodGre/s2Y6jwNxVPCTpt1EMhmyqayt+WwLYVjCkWEH1Gwpw4aLea72lb75
+	JYO9OWOVF1gNTMFbNox9OYJ9Wv5HC9LfI9BmC0GnzjnbvzdxTdST9en21xeiZhfYJdtgsq
+	W6QnW0S6bbWVPx6ykOe43h+DcNGNi4g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741216;
+	s=arc-20220608; t=1796741224;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eG02IIawsQv/qvH/ypCrxtzgr4L8iug+5m+SKGUdq54=;
-	b=wqnc/QkqpCK6Pea6ZiojdEa3uDR93rpqz8//023ls2Sg5QFIwCBJBHJeQh71f1c8PQ8SVM
-	12JrLO+NyqGX+/6eCQAcWflSF3Kq284kP+1oQNu2hdXcdMd4opzTirA/pnKe7SCYac3A0N
-	Af4HMt3xDpldhmHYtcGg3LKdKP/a+ns=
+	bh=bMPa9ncBddczY08hr5uVh2zZ0ydkLWlsLdM5QBSl+zk=;
+	b=h6lAGfFt4Gm56P6xEB6CW0hK+8IkU55OLmp/RG2X6iyyPuStw7n0ILI+b51PgFOTL6kRY1
+	U2hbdwLxfXLmy4tgmZnpzQf3zEWHBxQ/ihxpp0PT63a0u4wOASUslhgGDlN+YIkfwCNzX+
+	4rnyFarkoDSuImn8ORQxtMlqPgmyJfI=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="JoHc/5hF";
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k4qwfKG7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id DBD3662616;
-	Tue,  8 Dec 2026 14:46:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 06DC81F00A25;
-	Tue,  8 Dec 2026 14:46:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id B2297412B0;
+	Tue,  8 Dec 2026 14:47:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DC0071F00A07;
+	Tue,  8 Dec 2026 14:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741215;
-	bh=eG02IIawsQv/qvH/ypCrxtzgr4L8iug+5m+SKGUdq54=;
+	s=k20260515; t=1796741223;
+	bh=bMPa9ncBddczY08hr5uVh2zZ0ydkLWlsLdM5QBSl+zk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JoHc/5hFvhBwseE2xSufkT8wYGwD6nKcwDssjEXeDHQwEEL7IAqTQ15pW6H0ErL2p
-	 07ig/CZMv3w1zrzP1b4OkYE/fJ6xCvEGb2aYFDlR5i7TcbMvCWXUnciTC3iVIBaH69
-	 uoQ0V3InFzHF6IBpY+dmPU5yXrdx2nrd+3deozy72lJMxUVr5veAX7SECyVPiW9SGG
-	 X/Fyt9kEqXP5rLmeMZxz6ZCcE7X3fOfuw8y0oq+QIMoIQCShgG86b82KPGuslKu+OC
-	 SnIw7yUVMf8JD9LPqToW7QQoem0qBPOBWZXXLHzqDAxCsLvpVQRxc/ENUfHAauUV08
-	 ImePTWOolFScA==
+	b=k4qwfKG7KxFZBdn6kPh0ePEbHG5v+8cxg7WozJsXhnc4xQKcS3HuLIICVa1YzkOTB
+	 xiTuYYXgAUTVOWy8B24fWSPZ8gP8k5T3ejO33lZdFQ9hZdEh90vopF4VuH2z3IYbOb
+	 JS+e6udbvzgwxo3vO5l7U5r3nXi8vtAX4rKG20A5QsvimPo568iWqG7CNpV0pDGmV8
+	 KqSQi2MlQ6yWmmRX6Oa3H6mx9jLFLZGkEApCr0FDxUF1yqQcdHAIAVSzuUOrOmkGC9
+	 VY2HUYeZsyRpUZfjKR/4ETzMkkOSLCtbfufkh0muGQ91qhElk1RdxTjBKt4Iu9rGyK
+	 fhYLC7LSl6BUg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 27/30] ioctl: Register the runfd ioctl range
-Date: Tue,  8 Dec 2026 16:44:57 +0200
-Message-ID: <20261208144501.1176622-28-jarkko@kernel.org>
+Subject: [RFC PATCH v12 29/30] docs: Include runfd kernel-doc in the userspace API manual
+Date: Tue,  8 Dec 2026 16:44:59 +0200
+Message-ID: <20261208144501.1176622-30-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 5BDDE40016
-X-Stat-Signature: 9hnjn73bn8sxzszzockts594w31ziqqp
-X-Rspam-User:
+X-Stat-Signature: 75pqqea5kpy9bnaakjxsbskomw8377i6
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796741216-956320
-X-HE-Meta: U2FsdGVkX19WOnjTZgpFddTkGma6tuwuHRplDxX4aJOqlrEb4z4MSVF140v5xwLLSI60WBtIK/sV9W8Jl+JFa2mn6j9XSMXtWCG3fwqPe4HYyOBMmazQB3yYPXlbJF7pBK27QakpYYhaHmXzsuVtpc/9URhtrM+q5jSberuUbv+K1QUZBz+FJTo1JKN3mSEGtWace6uieV1KH4ifb3ebLsSHWHsnBQQ5Im3hm+85ouJ9S3UDIhrpJ9ETHtYcSE77S0wQmhr4SDlGs0vsLZ9MH5Ddn6OZRn6/1qLnwbwcnoS+EJT+Mhi6z6jgLtWJzW0ZBnSq4iY2wXqj1KsFQDNXQ2a4VmguxgRgtxT4crnuKMWsyz8nCObLL/u9EpA6nl/MUORZNci3I13QZtYlwbCCSRKNIfKhZycq2DMAxHpJvm43MNQAfMrX72GVzjbi5nTXlVxFThXwVU+jw6VpdWDzMz34Mvq1Y8oiqjUKPbGlczwmbhGZHH7g0qOw9G1sFDDaV5FhDX55SDL6QsxPAXBMKs57BTcwm2BvpaJXKIHX3WCbUfppdiW3tD1gXhuMK3NGA9fOca7EEiEQRAynrltsQXV1D0jx7nrxYkeLtchqIyexTV8RBLqvkqA/G6Wz+1eH1JF3m7CkJQTnmHHEQM48RwjAQllGW99++JkJSNwFKGWOmBe3JwZetB/JFFlfDu3Cl1QK1PNzqsHnkD7RIeJ3GEit6KWlb0nGr62Eoeu2jnCTZjQ11iBFob1A7sVwP3Ug7SW8RYAqUEbHT/HlRajmPIS6arhUk5xODcZlPYhWIgGjyIweuttFyXD19P0uC6tLVPPQW40D+JzqAlyqSKb0g4usmSTVHmoDDtDazXplzZ0qpRC/6Rn94zTypaUUB8+V3EsCPOkl4eD0UEEoz0rDXAKak7EmyHaZmBHm6wUS9Hl7YXsAjEJaSlz6m/YlIZUpaTk/byAanYhVR3jdnsT
- kf/C9WRN
- bYE+/POGmg0Mbt3epzMvy2EF5Jdxjx1BydGhLfVFrwIHx9aHfvGBvykVbhyyg0gd14kuj+lMfo7GnVU5xAEUutRnklxkAHRl7HAuBq6e2jJ6p4iLWx9nfy9SQ36xqOhzwJigcvSLILR+ipkvn/cYEYuTBqtCuLVA2LDH2nAqY2Y+Hf+TrQVe1h4h1+HXAcuWV4ZJaN+2p93VXIfvczLJTYKt2eweBb5+GO+bCpOtWIqAjDnsDYMxHDaRoJ2GzQI+V2CTOAJiTO2cOS5ONzQNuIsPRDrGJnCxBtz4GKaf5Q9vWw5HX/Hyv/0ZXjfSSJRguuIY/l7g0ELU8fteysSRrci8aKZR1W2xiF0xafnpF3Ae2qp67Xck1uMeqfgrlS5f/ZmagP2AWVmx7YT6/2gjVEoZIUwMr16r7cMiBmTP8UGZLSq0KjFArmosAnroZKns5hPNFPgMHUiP7/loqHqFvV8tRI6WyWFz8LLjSMoDNIM5MLVQ71n5u+Wol89m9/nDeXbIB9pgbZdakXlr5kBjSfqKczlIyOftZMopnek3uWYwPbHo=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 716DA80011
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796741224-362145
+X-HE-Meta: U2FsdGVkX1+os/cegTrYwRVKsZgpdYpyNZ3eF0t6WWHQ17FtunQJ0mdGTdJu1vM4/eAMILlRZqVoy5BbnyYrYunX1+99NlmLztc19zanUjym+xg+6kGR3ehMfxH5aiE9P19H7mKa56+CTF3ZOL7Jge6Z8M5xHd7CtbmhHveh2t3VlADn/0rLQgoQU1VyjiGZ5rra96SxtaginzbLmUjiTNjd7maUPdOR+opm3sI+N41F01mBTeBK5E4q26nOIt1hsPJhfLkuLmdE6jktniXp0LDyO7XeO+bGkS+3GAPC7IiAqeuCrvlKnRx89/zKYVFUf1/AWxtUeDBxAM8qwYUEdHU6wR9edZe5Ga97KnW5mou/SYEADnt+MW5rgG9BHpfv9XTevJDaq+2sPLOddw916VN/9/jOgAAjFCN+8tTOP3vv5WXXR80hNp4S26SOgLml7namSCmJzf5+kK1rDvPs6RTFKlfz6KRshK8kqmFfRiEhMWU8lcdvnvZn7Vb0qiLIrt/jJf0rkx64gCjIMwGXmfOlxLECRfFJLQn6f51V2rrFszbtQTSJlRXiL8mSWw2F6VkSFFKcWfXef+qoulSNs2jBPIpePZsOVhR6dy6ySbffCve1Ue6K88DcbmwqA01D8gWrtgyIrrNOxrjlOYNtY7Q+VkIntnDpag6BlQh8l+fy6UKV3l5CXxBAgMqvDYNL1eEzDe6SPzcOBaXdF9lhV2zXpB23llR3rSmcEaT43p/nC2s9wvWrbZzULy5yJT6DyPO65Ri2Pqw7HeTyweKLx7LsJ6Ts4HIaM3gDYTn7XlX0vPEsgRpDVXm8XocE9JkLzGrWCWkAqFSSzeEJC595CyIwSpONUB4XgUpN05aPrMJWqPuti6ipyL1BdVPCLGcDoT4s0tCrOtk00S1Ub8tGv1ytwHIHVn5y78seJ8UhJrKRv5qN0eML+W4u9Y5a/g0KMNejUGd5Yn+caMQTmCR
+ f2UvuXxh
+ XlrHdmOV2DvO9XVjJ5HLTpOFGKSi3DXVyC/og8BNkWZDBQ74p7cOWfSgt/mPez+FqXa/MrG7hsTPBjkJhxTFie1oKCb6/z1H1jq5J/fwvhhA+xX3lNUoMKJ+OR/9FWczAMk1aoFnnqYV/L1FVrpWc2WcLbwQoKWhXuHXN4r4LxKC8BXT5R4eTQVuqznh+ZuknGSu2js3Qrtknd9jO2CnVjaTPznbXETMW/LXHB0MX1pFetG7CprJX+pgjY+TPK0SNQSXMEjcBb5Ggk2mYv8FULstBiuE/6AHqj6jK7wHuT6ODMoz9q0bZDnSOuS9L/OMzC/HJ1oFQvlxN9YETCe1XN3pNTeemADFwbp24FWxODRV9809nNnay77cLG40xuMb1dCxdFrUSFvngiu8waMlS3T8OqOYmD78d1ttIrnJlm0qr+Lx+YYPOVmvtiBJZpRoqqf9FhRl20mwf1FykmYnQfXWtoMz9yVkAQzjxN/jxkNLmOP+0VMMckjwaMAdGUwKXM+hLGnhisyTaL7hHoQu3fj4V5VYzlMaC0fSL5Yj/JSKQxK4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,26 +167,523 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
-runfd.
+Add a page that pulls in the existing runfd kernel-doc, describes how
+NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
+up a run, and link it from the userspace API index.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/userspace-api/ioctl/ioctl-number.rst | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/userspace-api/index.rst       |   1 +
+ Documentation/userspace-api/runfd-example.c | 127 +++++++
+ Documentation/userspace-api/runfd.rst       | 353 ++++++++++++++++++++
+ 3 files changed, 481 insertions(+)
+ create mode 100644 Documentation/userspace-api/runfd-example.c
+ create mode 100644 Documentation/userspace-api/runfd.rst
 
-diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
-index dbe462040999..c82674453d79 100644
---- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
- 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
- 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
-                                                                        <mailto:linux-hyperv@vger.kernel.org>
-+0xB9  00-0F  uapi/linux/runfd.h                                        runfd uAPI
- 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
-                                                                        <mailto:pasha.tatashin@soleen.com>
- 0xC0  00-0F  linux/usb/iowarrior.h
+diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
+index a68b1bea57a8..01972f764ffc 100644
+--- a/Documentation/userspace-api/index.rst
++++ b/Documentation/userspace-api/index.rst
+@@ -17,6 +17,7 @@ System calls
+    :maxdepth: 1
+ 
+    unshare
++   runfd
+    futex2
+    ebpf/index
+    ioctl/index
+diff --git a/Documentation/userspace-api/runfd-example.c b/Documentation/userspace-api/runfd-example.c
+new file mode 100644
+index 000000000000..313306ea48bf
+--- /dev/null
++++ b/Documentation/userspace-api/runfd-example.c
+@@ -0,0 +1,127 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#define _GNU_SOURCE
++#include <errno.h>
++#include <fcntl.h>
++#include <linux/mount.h>
++#include <linux/nsfs.h>
++#include <linux/runfd.h>
++#include <linux/sched.h>
++#include <poll.h>
++#include <signal.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/sendfile.h>
++#include <sys/syscall.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++static long check(long ret, const char *what)
++{
++	if (ret < 0) {
++		perror(what);
++		exit(EXIT_FAILURE);
++	}
++	return ret;
++}
++
++static void install_init(int root_fd)
++{
++	int src = check(open("/proc/self/exe", O_RDONLY | O_CLOEXEC), "open self");
++	int dst = check(openat(root_fd, "init", O_WRONLY | O_CREAT | O_EXCL |
++			     O_CLOEXEC, 0755), "create /init");
++	ssize_t n;
++
++	do {
++		n = sendfile(dst, src, NULL, 1 << 20);
++	} while (n > 0 || (n < 0 && errno == EINTR));
++	check(n, "copy /init");
++	check(close(dst), "close /init");
++	check(close(src), "close self");
++}
++
++int main(int argc, char **argv)
++{
++	struct userns_idmap_extent uid = {
++		.lower_first = geteuid(),
++		.count = 1,
++	};
++	struct userns_idmap_extent gid = {
++		.lower_first = getegid(),
++		.count = 1,
++	};
++	struct userns_idmap ids = {
++		.nr_uid_extents = 1,
++		.nr_gid_extents = 1,
++		.uid_extents = (uintptr_t)&uid,
++		.gid_extents = (uintptr_t)&gid,
++	};
++	struct clone_args args = {
++		.flags = CLONE_INTO_RUNFD,
++		.exit_signal = SIGCHLD,
++	};
++	int run_fd, user_fd, mnt_fd, fs_fd, root_fd;
++	struct pollfd pfd;
++	__u32 exit_status;
++	int status;
++	pid_t pid;
++	long ret;
++
++	if (argc == 2 && !strcmp(argv[1], "--init")) {
++		if (getpid() != 1)
++			return EXIT_FAILURE;
++		puts("Hello from PID 1");
++		return EXIT_SUCCESS;
++	}
++
++	run_fd = check(syscall(__NR_runfd, RUNFD_AUTOKILL), "runfd");
++	user_fd = check(ioctl(run_fd, RUNFD_GET_NSFD, CLONE_NEWUSER), "user ns");
++	check(ioctl(user_fd, NS_SET_IDMAP, &ids), "NS_SET_IDMAP");
++	check(close(user_fd), "close user ns");
++
++	fs_fd = check(syscall(__NR_fsopen, "tmpfs", FSOPEN_CLOEXEC), "fsopen");
++	check(syscall(__NR_fsconfig, fs_fd, FSCONFIG_SET_RUNFD, NULL, NULL,
++		      run_fd), "FSCONFIG_SET_RUNFD");
++	check(syscall(__NR_fsconfig, fs_fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0),
++	      "FSCONFIG_CMD_CREATE");
++	root_fd = check(syscall(__NR_fsmount, fs_fd, FSMOUNT_CLOEXEC, 0),
++			"fsmount");
++	check(close(fs_fd), "close fs context");
++	install_init(root_fd);
++	mnt_fd = check(ioctl(run_fd, RUNFD_GET_NSFD, CLONE_NEWNS), "mount ns");
++	check(syscall(__NR_move_mount, root_fd, "", mnt_fd, "/",
++		      MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS), "move_mount");
++	check(close(root_fd), "close root mount");
++	check(close(mnt_fd), "close mount ns");
++
++	args.runfd = run_fd;
++	pid = check(syscall(__NR_clone3, &args, sizeof(args)), "clone3");
++	if (!pid) {
++		execl("/init", "init", "--init", (char *)NULL);
++		perror("exec /init");
++		_exit(127);
++	}
++
++	pfd = (struct pollfd) { .fd = run_fd };
++	do {
++		ret = poll(&pfd, 1, -1);
++	} while (ret < 0 && errno == EINTR);
++	check(ret, "poll runfd");
++	check(ioctl(run_fd, RUNFD_GET_EXIT_STATUS, &exit_status),
++	      "RUNFD_GET_EXIT_STATUS");
++	do {
++		ret = waitpid(pid, &status, 0);
++	} while (ret < 0 && errno == EINTR);
++	check(ret, "reap init");
++	check(close(run_fd), "close runfd");
++
++	if (!WIFEXITED(status) || exit_status != (__u32)status) {
++		fputs("Unexpected init status\n", stderr);
++		return EXIT_FAILURE;
++	}
++	printf("Run exited with status %d; init reaped\n", WEXITSTATUS(status));
++	return WEXITSTATUS(status);
++}
+diff --git a/Documentation/userspace-api/runfd.rst b/Documentation/userspace-api/runfd.rst
+new file mode 100644
+index 000000000000..c947b6ebe091
+--- /dev/null
++++ b/Documentation/userspace-api/runfd.rst
+@@ -0,0 +1,353 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++===========
++runfd uAPI
++===========
++
++Overview
++========
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: Overview
++
++The manager sets up the run from the outside. Its own credentials, root
++directory and namespaces never change, so a multi-threaded manager can drive
++the whole setup without helper processes. The architecture must support
++clone3(2) to start processes in the run.
++
++Pass zero or ``RUNFD_AUTOKILL`` to runfd(2). Any other flag bit fails with
++``-EINVAL``. The returned descriptor is close-on-exec.
++A run has the following namespaces:
++
++=========  ============================================  ===========
++Namespace  Initial state                                 Replaceable
++=========  ============================================  ===========
++user       owned by the caller, no ID mappings           no
++mount      empty                                         no
++PID        new, no processes                             no
++UTS        new                                           yes
++IPC        new                                           yes
++network    new                                           yes
++cgroup     new                                           yes
++time       new if ``CONFIG_TIME_NS`` is enabled          yes
++=========  ============================================  ===========
++
++Replaceable namespaces can be swapped for existing ones with
++``RUNFD_SHARE_NSFD`` before the run starts. ``runfd()`` still allocates the
++fresh namespaces first, so namespace quotas and creation policy apply even
++if the manager intends to replace them.
++
++Explicit sharing is subject to the namespace use policy, even for the caller's
++own namespace. The ioctl fails with ``-EBUSY`` while ``FSCONFIG_SET_RUNFD``
++is binding a filesystem context to the run.
++
++Lifecycle
++=========
++
++A run moves through four states:
++
++==================  =====================================================
++State               Meaning
++==================  =====================================================
++``RUNFD_NEW``       Being set up. No process has entered the run.
++``RUNFD_STARTING``  The first clone3(2) is creating init.
++``RUNFD_RUNNING``   Init is running. Other processes can join.
++``RUNFD_DEAD``      Init has exited and the PID namespace has been reaped.
++==================  =====================================================
++
++A run returns from ``RUNFD_STARTING`` to ``RUNFD_NEW`` only if creating init
++fails. The operations on a run depend on its state:
++
++============================  ===========  ========  ========  ============
++Operation                     NEW          STARTING  RUNNING   DEAD
++============================  ===========  ========  ========  ============
++``RUNFD_SHARE_NSFD``          yes          -EBUSY    -EBUSY    -EBUSY
++``RUNFD_GET_NSFD``, PID       -ESRCH       -ESRCH    yes       -ESRCH
++``RUNFD_GET_NSFD``, others    yes          yes       yes       yes
++``clone3(CLONE_INTO_RUNFD)``  starts init  waits     joins     -ESRCH
++``pidfd_send_signal()``       -ESRCH       -ESRCH    yes       -ESRCH
++``RUNFD_GET_EXIT_STATUS``     -EAGAIN      -EAGAIN   -EAGAIN   exit status
++``poll()``                    none         none      none      ``POLLHUP``
++============================  ===========  ========  ========  ============
++
++Setting up a run
++================
++
++A run is set up and started in the following steps:
++
++1. Create the run with runfd(2).
++2. Optionally, replace namespaces with ``RUNFD_SHARE_NSFD``.
++3. Install ID mappings with ``NS_SET_IDMAP``.
++4. Create filesystems with ``FSCONFIG_SET_RUNFD`` and fsmount(2).
++5. Install the root mount and other mounts with ``MOVE_MOUNT_T_MNTNS``.
++6. Start init with ``clone3(CLONE_INTO_RUNFD)``.
++
++ID mappings
++-----------
++
++The user namespace of a new run has no ID mappings. Instead of writing
++``/proc/<pid>/uid_map`` and ``/proc/<pid>/gid_map`` of a helper task, the
++manager installs them on the user namespace descriptor::
++
++    run_fd = runfd(RUNFD_AUTOKILL);
++    userns_fd = ioctl(run_fd, RUNFD_GET_NSFD, CLONE_NEWUSER);
++
++    struct userns_idmap_extent ext = {
++            .first = 0,
++            .lower_first = 1000,
++            .count = 1,
++    };
++    struct userns_idmap map = {
++            .nr_uid_extents = 1,
++            .nr_gid_extents = 1,
++            .uid_extents = (__u64)(uintptr_t)&ext,
++            .gid_extents = (__u64)(uintptr_t)&ext,
++    };
++
++    ioctl(userns_fd, NS_SET_IDMAP, &map);
++
++``NS_SET_IDMAP`` works as follows:
++
++- All requested UID, GID and project ID mappings are validated before any
++  changes are made. If any mapping fails, no mapping or setgroups policy
++  changes. Each type of mapping can be set only once; omitted types are
++  left unchanged. Each map is published separately; a concurrent reader
++  need not see the UID and GID maps become available at the same time.
++- Installing a GID mapping denies setgroups(2) unless the request includes
++  ``USERNS_SETGROUPS_ALLOWED`` and setgroups(2) has not already been denied.
++- The caller must be in the run's user namespace or its parent, and must have
++  ``CAP_SYS_ADMIN`` in the run's user namespace. The normal user namespace
++  mapping restrictions, including authorization of the parent IDs, apply.
++
++An unprivileged manager can therefore pass ``userns_fd`` over ``SCM_RIGHTS``
++to a privileged helper in the parent user namespace, which installs mappings
++the manager is not allowed to install itself.
++
++Filesystems
++-----------
++
++A filesystem context is bound to a run with ``FSCONFIG_SET_RUNFD``. The
++superblock is then created for the run, even though the manager has not
++entered it::
++
++    fs_fd = fsopen("tmpfs", FSOPEN_CLOEXEC);
++    fsconfig(fs_fd, FSCONFIG_SET_RUNFD, NULL, NULL, run_fd);
++    fsconfig(fs_fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
++    root_fd = fsmount(fs_fd, FSMOUNT_CLOEXEC, 0);
++
++A bound context uses the user and network namespaces of the run. The
++following filesystems can be bound:
++
++==========  ==========================================================
++Filesystem  Notes
++==========  ==========================================================
++tmpfs       Defaults to the run's mapped root IDs unless overridden.
++ramfs       Uses the run's root IDs if mapped.
++devpts      Cannot use host-reserved ptys. ``ptmx`` is owned by root of
++            the run, if mapped. ``uid=`` and ``gid=`` must be mapped in
++            the run.
++proc        Uses the run's PID namespace, which must be a descendant of
++            the caller's PID namespace. ``pidns=`` is rejected.
++mqueue      Uses the run's IPC namespace.
++==========  ==========================================================
++
++For proc and mqueue, the user namespace owning the PID or IPC namespace
++becomes the user namespace of the context, and the caller must also have
++``CAP_SYS_ADMIN`` in it.
++
++The caller also needs ``CAP_SYS_ADMIN`` in the user namespace owning the
++run's network namespace if the network namespace differs from the caller's.
++Access to foreign namespaces is subject to the namespace use policy.
++
++A caller with ``CAP_SYS_ADMIN`` in its own mount namespace can also bind
++filesystems that support being mounted into a user namespace from outside
++it, such as nfs.
++
++``FSCONFIG_SET_RUNFD`` is only accepted on a fresh fsopen(2) context. Pass
++``NULL`` for both key and value, and the run fd as the last argument. Once
++parameter parsing has begun, even if the filesystem rejected the parameter,
++or the context has left the creation phase, it is too late to bind it.
++A successful bind also prevents rebinding.
++
++===============  ==========================================================
++Error            Cause
++===============  ==========================================================
++``-EBADF``       Either nonnegative fd is not open.
++``-EBUSY``       The context is no longer in a phase that allows binding.
++``-EINVAL``      Invalid arguments or descriptor types, or a proc PID
++                 namespace outside the caller's PID namespace subtree.
++``-EPERM``       No ``CAP_SYS_ADMIN`` in a required user namespace, or a
++                 namespace use policy denied access.
++``-EOPNOTSUPP``  The kernel or filesystem does not support binding to a run,
++                 or the filesystem cannot be rebound to the run.
++===============  ==========================================================
++
++If validation fails before the kernel resets the context, the context is
++unchanged. If filesystem initialization or namespace selection fails after
++that reset, discard the context and start again with fsopen(2).
++
++A caller without ``CAP_SYS_ADMIN`` in its own mount namespace is restricted:
++
++- fsopen(2) succeeds only for filesystems in the table above and does not
++  load filesystem modules.
++- The context rejects every command other than ``FSCONFIG_SET_RUNFD`` with
++  ``-EPERM`` until the context is bound.
++
++fsmount(2) on a bound context works as follows:
++
++- The caller must have ``CAP_SYS_ADMIN`` in the user namespace of the
++  context.
++- ``FSMOUNT_NAMESPACE`` is not supported. With that flag, a caller lacking
++  ``CAP_SYS_ADMIN`` in its own user namespace gets ``-EPERM``. Otherwise a
++  valid run-bound context is rejected with ``-EINVAL``.
++- The detached mount is owned by the user namespace of the context and
++  records the run's mount namespace as its origin. Ordinary move_mount(2)
++  can attach it in the caller's current mount namespace, even outside the
++  run, subject to the usual mount permission checks. With
++  ``MOVE_MOUNT_T_MNTNS``, the origin must match either the destination
++  or the caller's current mount namespace. The caller must have
++  ``CAP_SYS_ADMIN`` in the user namespace owning the destination mount
++  namespace.
++
++Mounts
++------
++
++The mount namespace of a new run is empty. move_mount(2) with
++``MOVE_MOUNT_T_MNTNS`` takes the mount namespace descriptor as ``to_dfd`` and
++populates it without entering it::
++
++    mntns_fd = ioctl(run_fd, RUNFD_GET_NSFD, CLONE_NEWNS);
++
++    move_mount(root_fd, "", mntns_fd, "/",
++               MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS);
++    move_mount(AT_FDCWD, "/usr", mntns_fd, "usr",
++               MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE);
++
++``to_pathname`` selects where the mount is attached:
++
++=================  =========================================================
++``to_pathname``    Effect
++=================  =========================================================
++``"/"``            Installs the root mount of the run. Fails with ``-EBUSY``
++                   while a mount covers the internal root, and with
++                   ``-EINVAL`` together with ``MOVE_MOUNT_BENEATH``.
++relative path      Resolved beneath the root mount of the run. Fails with
++                   ``-ENOENT`` until the root mount is installed.
++absolute path      Fails with ``-EINVAL``.
++=================  =========================================================
++
++``MOVE_MOUNT_CLONE`` selects the source:
++
++- Without it, the source must be a detached mount tree, such as one returned
++  by fsmount(2) or by open_tree(2) with ``OPEN_TREE_CLONE``.
++- With it, the source is a path in the caller's mount namespace. The tree is
++  cloned recursively into the run, without requiring ``CAP_SYS_ADMIN`` in the
++  caller's mount namespace.
++  The resolved source must not be a symbolic link, and the destination must
++  be a different mount namespace.
++
++``MOVE_MOUNT_CLONE`` is valid only together with ``MOVE_MOUNT_T_MNTNS``.
++
++Further rules:
++
++- The caller must have ``CAP_SYS_ADMIN`` in the user namespace of the run.
++  A chrooted caller also needs ``CAP_SYS_CHROOT`` in its own user namespace.
++- ``MOVE_MOUNT_T_EMPTY_PATH`` and ``MOVE_MOUNT_SET_GROUP`` are rejected with
++  ``-EINVAL``.
++- A source mount namespace owned by an ancestor or unrelated user namespace
++  is treated as foreign. The attached tree's mount flags are locked as in a
++  less privileged mount namespace. Individual locked mounts cannot be
++  unmounted inside the run. With ``MOVE_MOUNT_CLONE``, clones of shared
++  mounts in a foreign source tree become slaves of their source.
++- ``MOVE_MOUNT_T_MNTNS`` remains available after the run has started, so
++  mounts can be added to a running run.
++
++Starting and supervising a run
++==============================
++
++Once the root mount is installed, ``clone3(CLONE_INTO_RUNFD)`` starts init as
++PID 1 of the run. Before that, it fails with ``-ENOENT``. Later calls create
++additional processes in the running run.
++
++The following example uses itself as a static init program. It copies the
++executable from ``/proc/self/exe`` into a detached tmpfs, installs that mount
++as the run's root, then starts and reaps init. With procfs mounted on the host,
++build it against the headers from this kernel and run it::
++
++    make headers_install INSTALL_HDR_PATH=/tmp/runfd-uapi
++    cc -static -Wall -Wextra -I/tmp/runfd-uapi/include \
++        Documentation/userspace-api/runfd-example.c -o /tmp/runfd-example
++    /tmp/runfd-example
++
++.. literalinclude:: runfd-example.c
++   :language: c
++
++Use poll(2) to wait for ``POLLHUP``, then ``RUNFD_GET_EXIT_STATUS`` to read
++init's exit status. To reap init, its parent must still wait for the child
++separately. For any later children started from outside the run, their
++parents must reap them without waiting for poll hangup first: PID namespace
++teardown waits for them to be reaped. Use ``CLONE_AUTOREAP`` for those
++children if their individual exit status is not needed.
++
++A blocking poll(2) keeps the run file alive. Do not rely on closing the
++same file descriptor from a different thread to interrupt a poll or trigger
++``RUNFD_AUTOKILL`` while the poll is pending. To stop the run and still
++observe its exit status, signal it while retaining the run fd.
++
++The run fd supports the following operations:
++
++==============================  ============================================
++Operation                       Effect
++==============================  ============================================
++``clone3(CLONE_INTO_RUNFD)``    Starts init, or creates a process in the
++                                running run.
++``RUNFD_GET_EXIT_STATUS``       Reports the exit status of init without
++                                consuming it.
++``pidfd_send_signal()``         Attempts delivery once per thread group.
++                                Success may mean only partial delivery.
++``poll()``                      Reports ``POLLHUP`` once the run is dead.
++``close()``                     Drops a reference to the run file. With
++                                ``RUNFD_AUTOKILL``, final release kills init.
++==============================  ============================================
++
++API reference
++=============
++
++runfd()
++-------
++
++.. kernel-doc:: kernel/runfd.c
++   :identifiers: sys_runfd
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :identifiers: runfd_flags
++
++RUNFD_GET_NSFD
++--------------
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :doc: RUNFD_GET_NSFD
++
++RUNFD_SHARE_NSFD
++----------------
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :doc: RUNFD_SHARE_NSFD
++
++CLONE_INTO_RUNFD
++----------------
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: CLONE_INTO_RUNFD
++
++RUNFD_GET_EXIT_STATUS
++---------------------
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :doc: RUNFD_GET_EXIT_STATUS
++
++pidfd_send_signal()
++-------------------
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: pidfd_send_signal
 -- 
 2.47.3
 
