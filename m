@@ -1,93 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7B2D606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF376606A336
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/1yvqWq
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a/WMBjtR
 Received: by kanga.kvack.org (Postfix)
-	id B7B9E6B05B1; Tue,  8 Dec 2026 16:41:27 -0500 (EST)
+	id C1B086B05B5; Tue,  8 Dec 2026 16:42:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B2BD26B05B3; Tue,  8 Dec 2026 16:41:27 -0500 (EST)
+	id BCB6D6B05B7; Tue,  8 Dec 2026 16:42:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A1B666B05B4; Tue,  8 Dec 2026 16:41:27 -0500 (EST)
+	id ABACB6B05B8; Tue,  8 Dec 2026 16:42:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8268A6B05B1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:41:27 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 17CC74021A
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:41:27 +0000 (UTC)
-X-FDA: 85522137414.11.7D18C58
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 6324A4000E
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:41:25 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="J/1yvqWq";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 7A61C6B05B5
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:42:56 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0B871C0260
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:42:56 +0000 (UTC)
+X-FDA: 85522141152.03.FB44E04
+Received: from mta0.migadu.com (out-227.mta0.migadu.com [91.218.175.227])
+	by imf01.hostedemail.com (Postfix) with ESMTP id D67674000F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:42:53 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="a/WMBjtR";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.227 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796766085;
-	b=Hoc3MiHwV7bSm0aL0oo9golsrQu4L1nszCqHPJ9lmK83KUcXC0KwiwYBdNkjmsxlZV4+LS
-	pbt9uFHu2hCzMWzVwtR1GaPDbtBDWdgoMiHd2EOlQEWNJMhKRxDnQ5quUsOGYTUiFpHfgg
-	kq5NGCzp9tnLGdATZN0Dum090P7wE6I=
+	t=1796766174;
+	b=Ldp8KQANS5PD4XhkxH/zLjVPrxfQ+bvvJHAVSQAiALNqzMXdPk5gSY9FjtrtubhhROiOMT
+	oAwdCF8+Ugb1KiDBmOVavgmLR6IQKWBg63QQAWI4c3/K3NaWQip4kZ9Q6JjhAD7dtd3uqM
+	+mskufrcsRV+J5eFiWfw1FdKFWxRUlM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796766085;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796766174;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cwBDpLT0agowKb6z1Eqnm3JtiGvnEQeTGkLxycEGKtU=;
-	b=Na1Zne9ewFdNNHk/luAgHzrOXG2qlzWSXYGRG01ZzpYQb84ZeqerEsqQDIcbsh8fy5mjNA
-	e1G9xk5MOEdJ18Ylhj3AU743vMLXjRf5Zm1YAEIXYlLJ/AnJyAMiIkv7MJ01RM3Wfs4xKs
-	bPwB/bap8mOFwEaWCGzJdLA+0EXOCGA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=3kYVhBZ+N4JT6SDtKS4NfqdjRn7Z4Mt5/QJIXEWj4vM=;
+	b=Y8GSdtRwD6hFQob+wGg6ZnW5gh+MmfNxgoj1gq0UQIynHGAJcJePkesHaUSxmVsUrJBfue
+	yFnU5hhaTjgXjWUPIKqQZJugNDyUGXlE8Y2C88JzBAxVlTL9Zxx3B4wtzEbRQo7bKYF1gY
+	V3LQMi/eIM6R70zs5d06/g/DzVXRC5U=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="J/1yvqWq";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8D31645285;
-	Tue,  8 Dec 2026 21:41:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DA71F0092B;
-	Tue,  8 Dec 2026 21:41:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766084;
-	bh=cwBDpLT0agowKb6z1Eqnm3JtiGvnEQeTGkLxycEGKtU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J/1yvqWqoOXPs24MstFyHZBnQcXqv2O5t3k2kwtEWoyszMLjmPzOp+xfay9C03TGq
-	 Z2FlyVw9BDRnPctH9a0esFPvCVIzkb+a0a2lo+VXtKShkuJBjxhbkA2OymnSZ5nYEH
-	 VWwlXOZNlymNwFky5tXK9Bl9ZqcpYggrdNqLXWtc5fMYn2KNLmuVThTZRXy3Kfl6cJ
-	 7CdB70Sryrf61E7VdpcPNasKF6jYAt6gXhfpU7iZntW9Q2Whq2eQh1J6fPsVJfgtHR
-	 sn0LivpTY9ksVpC2BEsRaFtD2BJHO2HZNfo6GYDvGGGMAZhLSZ7eq47ZPqnOVDKouS
-	 S5JL+zphnQSnw==
-Message-ID: <sashiko-outbox-257540@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 3/7] tsacct: don't read the leader of a
- reaped thread
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, "Rik van Riel" <riel@surriel.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org, dianders@chromium.org, sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261208195337.14861-4-mason@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
- <20261208195337.14861-4-mason@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="a/WMBjtR";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.227 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=OCuRKrEWe9I7JWWtkLBhijPMb9P/OAHF5UNZVYV2JtQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796766172; v=1; x=1797370972;
+ b=a/WMBjtROa/d/vC6ajKS9upHQfGDOqhhA02LpDiyKTWDEpyiXUbrKxhSocUUvUCWm34v9hKa
+ HTzLipdybLvSe/0itCl+R17yh4/OUn5KElCxAM4xzF8bS90DD4AnCRhLTAN9ylUOS2tX9zTbMgc
+ PVpZefkG/ET6SMT4bwFFVZ3k=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta12.migadu.com with ESMTPS id 542a2c32f37bf861;
+	Tue, 08 Dec 2026 21:42:51 +0000
+X-Mizu-Trace-ID: 542a2c32f37bf861
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	chrisl@kernel.org,
+	kasong@tencent.com,
+	shikemeng@huaweicloud.com,
+	nphamcs@gmail.com,
+	baoquan.he@linux.dev,
+	baohua@kernel.org,
+	youngjun.park@lge.com,
+	alex@ghiti.fr,
+	hannes@cmpxchg.org,
+	yosry@kernel.org,
+	chengming.zhou@linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
+Date: Tue,  8 Dec 2026 13:42:48 -0800
+Message-ID: <20261208214248.2212252-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:41:22 +0000
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 8smokxmhn4u8mn41z7oep461wuzudw8p
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: eybjkpn1na8pjbhod9j4hs5z63qfwio1
-X-Rspamd-Queue-Id: 6324A4000E
-X-HE-Tag: 1796766085-621127
-X-HE-Meta: U2FsdGVkX18ves2o4wzo0GbffPPYEl4ViyEVbvE2QXwM//w6y22IvYTFQxjB8lQKjcqjrCBn5NG7mInj9aU8VuL9KbAcrhaW4Hh8ouMWDBwESWtP7Ai9ylxlk+14dmkM6jT4O26viEJLwxlm0cYnDjfh3+hMUMpKHbQ2XiuXtMmVY1SPCRvD93Dl6g0hVkguU3R3jkzTfSYknzz5Da3lX+DzVgbGGY6gcBIf4BQAZUjyzsoFKUITUQ1fkiNo3GUjEiiox51Tsabb3V5WQnxZ6lJkbKLiMI/wJLcI324CRiGRoM1spCTRlpuXTdhSyT2bfxK0/j/sWb8KiawYkb0TF6mplzMXYJumzm8pfmBKY6ALjLr1fn/il12XW4QHa4FcMbBwbbt2mplv9vy5zNJYvTE9j799ClVdci73J5Gvc0kwiBcuvvhsUjsr+q0bX4xalVkXkJxzH7FnLpyF4tG29dN2jVIt7eg6j71YXOiKcLmMddOEE5vK6EgHVrTZ0tTN/Ye72sKZnx2WrUAjw1hImudrhltL637LDRY5AvKjzvHoVoLI72eUXZeatbL4TgUSPLxBHvnrva1zC3cPu/nwfIaNLQxfw4VlXo6WZfHUEF7YAJjgHsirzvKrzBLbtYTnDzc/80rCVLyIVcToPNP0sRh3ybGzysH2ObxY94aW0UkqJGsbhfvk6zL0hvmAZImcvPYPbJppfUQBIId2F0ltztqrq/gvsYiNwH/+7xlH54EjOoW9lesagxRdf2VipL/OmBTmjBfn7Rhi9STnxgjcg5JyKXHfreHJR1AHIsPgwpiSYuMME/fXIWnfQ1L0Wj9HneJcSW3C4XvJ+NJ9pIOT4X3C5BOjdNdXpr07XbZU0RaqkrNpOxtoE5reEDfN+yZedw3/LmQTjz+//4vcP0NwdLxNLEOL5fHlT2MQjDZOfYpo61h4CaQLq6BbofSW68H5HsScySEl1mquc7icLSu
- lIBQne39
- Aypk19/aKKzvtSSpaqtPWTtRIwyfI+AcSitnvi6IeGEMGArDIoZpeg5CkY3CbAEUTiYdxmhjJLXcNM3h00N30k06DpoxRuAGOhbCFRu9vIsNyaU0PJYVzmUv/bABpR5IMOtvxVIFcuRuG5/ImQpdNIIBtXVMBXsVGqKa1ab31/9nk0R8A5/FDmYx2Ugx0a0Qf+nBg/4AVLW4alJjRFkLJuZRTuH429Z2QBAZavFVH9Bj6Jfb+Evd43uT2qoqlVHVv5v0fte6CjLPzhMIgeZlsEFcU7MHwYPx9jXvlsZ/qXia6dseR7j5eT4P311Cc/f6tDI6bUTdOv00RJXwLKkPfycgtMhT+doeBlaLXhkbn29gKZMxr+Fspjn+0PXV5KBL75LbnGtK2iN10gfpUD70AEI7+n6ETEjZbdyyJrJn+PdhQv6EGK4ZVN631hXqai9hNK9/ddZOWdqFnsyVona14v/IBKjsd+HM3oozxWKugYh8sfe5zC30hcIK8Dl78/rCVJrbTh+B4zIIG4GE0mL7ud+DWANqw7EDeeiu73AmNM9V9rfCaIGzm64krwCx3cS2pJpO+E4j7tW5kybfiFhb9GaGiatC+y1eLHzr2OjJaDMU7Z6cCerHPi6lvBbs+jTEJ7S9kULc4d2fIF8MuRfo3c1Q66alc5u+CaL34nsyb6lQO9/DfOPpevprhDCcv4FNbjj/EwurmhyR28OBJe2W7i0XajQ3S4rGhXqcffrXYgchE4r9gWwRAuKusxF8KNMEgJzLGEDSWyT/TkbGLoGdx5B0rTQ==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: D67674000F
+X-HE-Tag: 1796766173-195014
+X-HE-Meta: U2FsdGVkX19gS1TRuqEwRX/HGiVI9w/2j3KeKhjiT5ekKVUlidoNYmAuwB9TuG/tK2oq1FMi3q1QdoQUm16qs1cuhiz833SRMHYT4uGxuKXbMaaWHpOyH0m0Rkx6tA6o30o1XDHH4JpZb8mRzJYkD3aXumesOyXvlH+6jeLJez+F5L5fuHL7jueqFqPY87kj5liZXTQPCai3lHaOrpdekxAA/sKAHvf5wSVQVLX5DYUc50Mb/q1028cc2uQgWj8NxHgYgVmLy7n6RpPlRrs6O6UjKPi/u0KzcB0DzU0juuONfoY4iejkFYL/xLtcVZXuY1LdonQ/AZreefWsb6ajs/Mq0qlwTALMJFoc3S169w02wwcbOS/AhrJ2C22Y7QCiyBLKRos17cX6KJ3BvG/C8BkPXWXo90Mul1ykyQALGtU0jpkE66OXZJIGmNIdS4eAnQpPZMR47nAXibJsGWEsNkaoW9qe/HsuqChrawItgUAiHIlwLtQummW0xoC+/beoFDhd9r5oreShXyMcPSmLmzNChsBcH1+BOMfKhKGoxTMxQp3DSt8oo2BAfuK5BR8ccPMUTzaRCvXK0gJAHH6k1bwmfKqRffvKOr7h+JVzMYSLVKXZbTHRqgrkdyypeROtOYiD28czlajYkcKHiE95Lgy9ez+FSqDiDokk8/d4ad7EdTx9umtb86R8KYDq7Jh05Lq9RIX58KzivLa9d+jr7gSXIa2qi4iSQiMMVdni8Z8TlQmj+5Wpn6m1V9/VjQywaxOxqDDmtioFVxKfiwCDX46RK/R1bpWYUtlrxgZHGGnwElHskvG6d48yjeaQFHSRrx66C51L6K19x3lF74LBeFnOHaPpUa7rtLq5APh7EgSVHtY2tC5fK+V2sDxOGX5wCs27cZFXSKq6tMQfl+QELsXx2Wh8Avp+9PFMZx18MbvcxarL2Gqs/QxKTycjXpmJy8xJ6aQN8d24pdbiG9s
+ D6pTNU8b
+ M+wFcZMuJsySJGYWcje0I2r6bXhY/z9wXiScLq0WJevm+DOyKZMYW7ebEBhiYaRIzQOdL6Ri99ZG5ndgkB/uQJBlekgt99af3VFbXnDzeEvuc5sEGlUk3fOmwNZxEmPeQCERaQB0pikEMkGHqceTJQWHtSyDk/Kyi1JYkq7mIZGinayrb0V9oYIuFmQFE5wb1damNXpq6+Hsa1WgoADd9/Re1TI8yu3QUCoAg+YgtYUJaEg+nrJD7uX086X5730Eh6pGju6jbTAsl32T0Z3rKwz49W0VMDP6gEVDG750r9fCuxRO7//8sudO9FqrEhJTEbV+AQuW51SiJVbN3W/D4fPLHPz89O2iyxi6uN3C+NOIW4Ry24YdzYL893y3v3VYA+XUuP2Y3YjUQQWnz+S9x3j2bML4VnahKFtDDk2uX2l0PvFjICkjVsvZXNa7utAbLYxdfj8am/QzFi1P179ZAPdRW1/II0FxZ5yBtfoq08n0izTM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,63 +101,238 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] tsacct: unmarked RCU read of group_leader in bacct_add_tsk()
---
+Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
+synchronous devices") made the allocator take free clusters before
+nonfull ones on non-synchronous devices, so that the slots of a reclaim
+batch are contiguous and their writes can be merged.
 
-commit 7d8cdb7c70009185e79e5895fd1ae1fe7e2d8ee5
-Author: Chris Mason <mason@kernel.org>
+With zswap, swapout normally doesn't write to the device, so there is
+nothing to merge. But slots still pin metadata: a cluster keeps its
+swap and memcg tables until all of its slots are free, and the zswap
+xarray needs a node for every 64-slot range with an entry. Preferring
+free clusters spreads long-lived entries across the device, so the
+metadata grows with the device size rather than with the amount of
+swapped memory.
 
-tsacct: don't read the leader of a reaped thread
+On a Meta production host with a 256G swapfile behind zswap, replaying
+two hours of swap slot allocations and frees with free-first populates
+more than twice as many clusters as nonfull-first, ~180M of extra
+metadata, and it is still taking fresh clusters at the end. Left
+running, it would populate the whole swapfile, for 640M of swap and
+memcg tables alone.
 
-This commit wraps reading tsk->group_leader->start_time in bacct_add_tsk()
-with rcu_read_lock() and falls back to tsk->start_time when pid_alive(tsk)
-is false.
+Let's fill nonfull clusters first for folios that swapout is unlikely
+to write to the device: zswap is enabled and either writeback is
+disabled for the folio's cgroup, or the zswap pool isn't full and
+memory.zswap.max isn't 0 for the cgroup or an ancestor. Checking
+writeback alone would miss the host above, whose workload has writeback
+enabled but writes nothing to the device. Everything else keeps
+free-first, including cgroups that swap to the device with
+memory.zswap.max=0, and hibernation, which has no folio. Discard
+devices keep spreading their writes. Pages that zswap rejects for other
+reasons, or writes back later, may merge less well.
 
-> diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-> index 48320684c7c01..d8e941674fb13 100644
-> --- a/kernel/tsacct.c
-> +++ b/kernel/tsacct.c
-> @@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
-> =20
->  	/* calculate task elapsed time in nsec */
->  	now_ns =3D ktime_get_ns();
-> -	/* store whole group time first */
-> -	delta =3D now_ns - tsk->group_leader->start_time;
-> +	/* store whole group time first, or tsk's own if it's been released */
-> +	rcu_read_lock();
-> +	delta =3D now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_ti=
-me;
-> +	rcu_read_unlock();
+This is best effort: the current cluster is shared by all folios
+swapped out on that CPU, or on the device for rotational disks, so the
+check only decides where the next cluster comes from.
 
-[Severity: Medium]
-Can this unmarked load of tsk->group_leader race with de_thread()?
+zswap's state and the cgroup settings can change at runtime, so
+evaluate the policy once per allocation attempt. Otherwise, a change
+between the two checks in cluster_alloc_swap_entry() could skip the
+free list entirely.
 
-fill_stats_for_pid() calls bacct_add_tsk() without tasklist_lock.
-Concurrently, when a non-leader thread calls execve(), de_thread() updates
-tsk->group_leader and leader->group_leader with plain stores under
-write_lock_irq(&tasklist_lock) while pid_alive() is still true for both:
+Suggested-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+---
+v1 -> v2: https://lore.kernel.org/all/20261207210723.703678-1-usama.arif@linux.dev/
+- Keep free-first for folios that will likely be written to the device:
+  cgroups with memory.zswap.max=0 and swapout while the zswap pool is
+  full, unless the cgroup has writeback disabled (Nhat)
+- Restore free-first for hibernation, which has no folio
+- Drop Nhat's Reviewed-by, since the patch changed enough (hope
+  thats ok Nhat and you are ok to put Reviewed-by again if it
+  looks good to you).
+---
+ include/linux/memcontrol.h |  5 +++++
+ include/linux/zswap.h      |  6 ++++++
+ mm/memcontrol.c            | 19 +++++++++++++++++++
+ mm/swapfile.c              | 22 ++++++++++++++++------
+ mm/zswap.c                 | 28 ++++++++++++++++++++++++++++
+ 5 files changed, 74 insertions(+), 6 deletions(-)
 
-CPU0                                CPU1
-fill_stats_for_pid()                de_thread()
-  ...                                 write_lock_irq(&tasklist_lock)
-  bacct_add_tsk()                     ...
-    rcu_read_lock()
-    pid_alive(tsk) /* true */
-    tsk->group_leader->start_time     tsk->group_leader =3D tsk <-- data ra=
-ce
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index c683b1a15ae5a2..aaed2c5232e182 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -1971,6 +1971,7 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
+ void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
+ void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
+ bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg);
++bool mem_cgroup_zswap_max_is_zero(const struct mem_cgroup *memcg);
+ #else
+ static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
+ {
+@@ -1989,6 +1990,10 @@ static inline bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *m
+ 	/* if zswap is disabled, do not block pages going to the swapping device */
+ 	return true;
+ }
++static inline bool mem_cgroup_zswap_max_is_zero(const struct mem_cgroup *memcg)
++{
++	return false;
++}
+ #endif
+ 
+ 
+diff --git a/include/linux/zswap.h b/include/linux/zswap.h
+index 94746fb71bb65c..2b2962f42334ac 100644
+--- a/include/linux/zswap.h
++++ b/include/linux/zswap.h
+@@ -34,6 +34,7 @@ void zswap_memcg_offline_cleanup(struct mem_cgroup *memcg);
+ void zswap_lruvec_state_init(struct lruvec *lruvec);
+ void zswap_folio_swapin(struct folio *folio);
+ bool zswap_is_enabled(void);
++bool zswap_folio_skips_device(const struct folio *folio);
+ bool zswap_never_enabled(void);
+ bool zswap_is_present(swp_entry_t entry, unsigned int nr);
+ #else
+@@ -69,6 +70,11 @@ static inline bool zswap_is_enabled(void)
+ 	return false;
+ }
+ 
++static inline bool zswap_folio_skips_device(const struct folio *folio)
++{
++	return false;
++}
++
+ static inline bool zswap_never_enabled(void)
+ {
+ 	return true;
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index b75a61ddeded58..5891ec6d242b9e 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -6462,6 +6462,25 @@ bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
+ 	return true;
+ }
+ 
++/**
++ * mem_cgroup_zswap_max_is_zero - check whether memory.zswap.max disables zswap
++ * @memcg: memcg to check, or NULL
++ *
++ * Unlike obj_cgroup_may_zswap(), this ignores current usage.
++ *
++ * Context: RCU or a reference must keep @memcg alive.
++ * Return: true if memory.zswap.max is 0 for @memcg or one of its ancestors.
++ */
++bool mem_cgroup_zswap_max_is_zero(const struct mem_cgroup *memcg)
++{
++	for (; memcg && !mem_cgroup_is_root(memcg);
++	     memcg = parent_mem_cgroup(memcg))
++		if (!READ_ONCE(memcg->zswap_max))
++			return true;
++
++	return false;
++}
++
+ static u64 zswap_current_read(struct cgroup_subsys_state *css,
+ 			      struct cftype *cft)
+ {
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index d59fa82208620a..dc0a60c7894686 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -1025,12 +1025,20 @@ static bool __swap_cluster_alloc_entries(struct swap_info_struct *si,
+ /*
+  * Prefer a new cluster over a nonfull one if the device needs discard, to
+  * spread out the writes, or if it is not synchronous, to keep the slots
+- * of a swapout batch contiguous so that its writes can be merged.
++ * of a swapout batch contiguous so that its writes can be merged. Folios
++ * that zswap keeps off the device don't need that, so fill nonfull
++ * clusters first for them to keep the swap metadata compact.
+  */
+-static bool swap_prefer_free_cluster(struct swap_info_struct *si)
++static bool swap_prefer_free_cluster(struct swap_info_struct *si,
++				     struct folio *folio)
+ {
+-	return (si->flags & SWP_PAGE_DISCARD) ||
+-	       !(si->flags & SWP_SYNCHRONOUS_IO);
++	if (si->flags & SWP_PAGE_DISCARD)
++		return true;
++	if (si->flags & SWP_SYNCHRONOUS_IO)
++		return false;
++	if (folio && zswap_folio_skips_device(folio))
++		return false;
++	return true;
+ }
+ 
+ /* Try use a new cluster for current CPU and allocate from it. */
+@@ -1174,6 +1182,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 	struct swap_cluster_info *ci;
+ 	unsigned int order = likely(folio) ? folio_order(folio) : 0;
+ 	unsigned int offset = SWAP_ENTRY_INVALID, found = SWAP_ENTRY_INVALID;
++	bool prefer_free;
+ 
+ 	/*
+ 	 * Swapfile is not block device so unable
+@@ -1203,7 +1212,8 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 	}
+ 
+ new_cluster:
+-	if (swap_prefer_free_cluster(si)) {
++	prefer_free = swap_prefer_free_cluster(si, folio);
++	if (prefer_free) {
+ 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+ 		if (found)
+ 			goto done;
+@@ -1215,7 +1225,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 			goto done;
+ 	}
+ 
+-	if (!swap_prefer_free_cluster(si)) {
++	if (!prefer_free) {
+ 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+ 		if (found)
+ 			goto done;
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 6a66b898ab4706..70a0504203f439 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -129,6 +129,34 @@ bool zswap_is_enabled(void)
+ 	return zswap_enabled;
+ }
+ 
++/**
++ * zswap_folio_skips_device - check whether a folio will stay off the device
++ * @folio: folio about to be swapped out
++ *
++ * This is a hint: zswap_store() can still reject the folio for other reasons.
++ *
++ * Context: @folio must be locked. Does not sleep.
++ * Return: true if zswap is enabled and either writeback is disabled for the
++ * folio's cgroup, or the zswap pool isn't full and memory.zswap.max isn't 0
++ * for the cgroup or an ancestor.
++ */
++bool zswap_folio_skips_device(const struct folio *folio)
++{
++	struct mem_cgroup *memcg;
++	bool ret;
++
++	if (!zswap_enabled)
++		return false;
++
++	rcu_read_lock();
++	memcg = folio_memcg(folio);
++	ret = (!READ_ONCE(zswap_pool_reached_full) &&
++	       !mem_cgroup_zswap_max_is_zero(memcg)) ||
++	      !mem_cgroup_zswap_writeback_enabled(memcg);
++	rcu_read_unlock();
++	return ret;
++}
++
+ bool zswap_never_enabled(void)
+ {
+ 	return !static_branch_maybe(CONFIG_ZSWAP_DEFAULT_ON, &zswap_ever_enabled);
+-- 
+2.53.1-Meta
 
-write_lock_irq(&tasklist_lock) does not exclude rcu_read_lock() readers, so
-this is a data race on a dereferenced pointer.  Without marked accesses, the
-compiler can tear or refetch the pointer before reading ->start_time, and
-weakly ordered architectures lack address-dependency ordering.
-
-Reading tsk->group_leader with READ_ONCE() paired with WRITE_ONCE() in
-de_thread() (or annotating group_leader with __rcu like real_parent) would
-close the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208195337.1486=
-1-1-mason@kernel.org?part=3D3
 
