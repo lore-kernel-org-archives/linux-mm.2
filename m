@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22032606A338
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:10:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 576EA606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:11:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZktwyXu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyAMhvsY
 Received: by kanga.kvack.org (Postfix)
-	id 3C68B6B05BE; Tue,  8 Dec 2026 10:10:37 -0500 (EST)
+	id 7BEAE6B05E9; Tue,  8 Dec 2026 10:11:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 377706B05E2; Tue,  8 Dec 2026 10:10:37 -0500 (EST)
+	id 7973E6B05F0; Tue,  8 Dec 2026 10:11:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 28CF96B05E9; Tue,  8 Dec 2026 10:10:37 -0500 (EST)
+	id 6857C6B05F6; Tue,  8 Dec 2026 10:11:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B30AC6B05BE
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:10:36 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4962340D08
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:10:36 +0000 (UTC)
-X-FDA: 85521152472.30.BDFEB3F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 8543340017
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:10:34 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CZktwyXu;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id E0D886B05E9
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:11:11 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6EBFE40CEE
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:11:11 +0000 (UTC)
+X-FDA: 85521153942.05.ACCCAEA
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id A6701C000F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:11:09 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kyAMhvsY;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796742634;
-	b=iYRzLllOz5xZ4Plqg/+oG5XSdANxeKpmou3IS0RN6IWqNTIrC9jldAfj1laLFMSjOPEMY0
-	J3OxQ3jySd/Am+wr4+4s/JE1fAcAJquEA89CC/OyDWOr2iVopqzIZF1/WnwyW1AS98wu0/
-	fNn5/DXyeHQzA+MfyIW3TDM3ea+F5vk=
+	t=1796742669;
+	b=pQP+hhqPx7lNA1Y57jrMiMdYBGpl6u4abTcikqANCIzykQxYAqH6TKcaxp4Y7Rwl0MuksC
+	k3LzLVgJY+DUpnNt+EXGqmGoo+Z42AEIzCzYy6BGuOtwPNb/7lS+B8kQR/Zpx27lHHuWBc
+	ymjYGyGnESHL/s53vnBNIcLGlqdF4HE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796742634;
+	s=arc-20220608; t=1796742669;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YYzkd0o8msxtkcnZWBAx9TcG682fd1bsSirJs4o7xTg=;
-	b=o2UWAlfak6vT1PZ3x49zOdY5AvLfu55SNZ+gLY41dWe8V8I1zmi0nNnbLwn6L0NbdYmSXL
-	bT3pkwa36O9HPTv9/9e/fIwJZVhMEk1ASXX6vtEKZenn21/BtK0MkwQRRw3XTWSvbiSJj9
-	D4+26DsXAkqeXIHehj00W11Ww8wx49s=
+	bh=cF1kZGi2159unFbyU3wtvZwo9u6Nv4UGprEF748Lj9M=;
+	b=ulyQVH8rW7zqneXxlpV1tQGzRVjjiL+dKletTI0D5s+3BCb5X2R0pixQnTBjDzzPXa3pVS
+	stSmaIUDAbZhkF7koocLitGHOp2CazrZi3ZDhZfrnKsd8puDV45Xbl1m+KsrnDkeADdjEq
+	gKUU6TWrwNrkqIv4sRN90OqNbR7MLrI=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CZktwyXu;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kyAMhvsY;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F1ACF614AA;
-	Tue,  8 Dec 2026 15:10:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2CCC1F0092B;
-	Tue,  8 Dec 2026 15:10:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BF798450F3;
+	Tue,  8 Dec 2026 15:11:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7B941F0092B;
+	Tue,  8 Dec 2026 15:11:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742633;
-	bh=YYzkd0o8msxtkcnZWBAx9TcG682fd1bsSirJs4o7xTg=;
+	s=k20260515; t=1796742668;
+	bh=cF1kZGi2159unFbyU3wtvZwo9u6Nv4UGprEF748Lj9M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CZktwyXuF7/sBDnak32o5nsLzVzU2aLGYZ4ZpdjtRXCh07TdP032/1Ri7PqzAGfp2
-	 uBOiOqrQnvdduTkTfKqrb7aA6cYE6m6/zirftHARlKZyFPFdy+NEtcq8EfOrlSZqZZ
-	 67LPEewhOQdI52s01bXWCamejhzjBur1X3cj4LVAXKIbLOugKNKYngW7eT/o51AuOR
-	 EWHjnyj7It2LLrB9JFyqj5UTDK7LE/4z4EW99Eoyzy4CvVyuVAEgo5Pi/Zh4a56Ie3
-	 HgmIxqcPpIFx9Vqrge2z2a7UPSq+81KFroV94Y4J1yLwAvkTPHsAmkOW5dkt7JntUD
-	 nLKveHA4DpCHA==
-Message-ID: <sashiko-outbox-256849@kernel.org>
+	b=kyAMhvsYPS1Uqd4cIaLaWc5o4APEVAWIR9v3qS8FYd0TSItZ/d9SnyNdCMro2Tyje
+	 lRzUmxu2J6KmmBK+/NzxbYfF9DEF/tLIjR59riEkrZBACi/2SqeP8MU+awO+GF4jCw
+	 HebClj2VCIINpP5q9bznBwcV3TrpuHoQYon25PiYTaVjLUbgRHg9ExK4obMnvZlCpu
+	 kkIXY/XhwLsHZeg+0kMwJ6lUv9lg0V6bAiAoi1QT5v1zC5k1No8lc+K7AUSlHD29Lt
+	 Og9joGrdOqklbp0iDmQyQspvjqVNsv3SeSDfVgKiQFNAbOj0T4uWQt1r4DACMSh8k4
+	 H9lAljGmzdsIw==
+Message-ID: <sashiko-outbox-256850@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v12 07/30] mount: Support MOVE_MOUNT_CLONE with
- MOVE_MOUNT_T_MNTNS
+Subject: Re: [RFC PATCH v12 04/30] mount: Enforce mount_too_revealing() for
+ foreign mntns
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -99,26 +99,26 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261208144501.1176622-8-jarkko@kernel.org>
+In-Reply-To: <20261208144501.1176622-5-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-8-jarkko@kernel.org>
+ <20261208144501.1176622-5-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:10:30 +0000
-X-Rspamd-Server: rspam11
+Date: Tue, 08 Dec 2026 15:11:05 +0000
+X-Stat-Signature: 435dfwfzwt7ixaftw33fjyiyrhqmqimk
 X-Rspam-User:
-X-Stat-Signature: bn94gyzfu5nj1ipc9j1i4cew8h3kskf3
+X-Rspamd-Queue-Id: A6701C000F
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8543340017
-X-HE-Tag: 1796742634-499826
-X-HE-Meta: U2FsdGVkX1+zzXnrB24Ba99f9T+PWZHcjjksYMnlMmXfjM0O/n1dl3a8xRxWH2AwJgVaiQbux4X07JvtQdz5jS0zGAfE+Qy+mlGGIMzv56QdOEGOaa6Ub3sKQ/4UostlfMPKAEFJ3xW8aBzKQq7VP84I8uf9T7GlzERCQPwpUtVMzT+TjcC0SjwVSj3XFh4Dy+aMpb1TrnXRZIUBikumoJs4ZhnNmKIXhyvk6CxWKtbDL+4SmCMJwVCKenES93w+xbXjXLJ8PCFijBIH9Vv4jEL9w69hz37WTtS0gyobNCSCt9V9EKvu4hqmJa2QD6/5JMUcWekNP9gsleX4jRDEeyyXmNVgq3qzApahhMRoUzTrTjtrhsIu5LGoCD79BU6DX3pYyZwnQpHEEzrvDvIF7Ic9RxFcGAtSzc9nQzdzKexJakmqWwyHZRiSB2+3TUPOkx2hnovve0xf0xusGIAwLLsYAyd/aVRnwcpj5VXGk76KQcBHNTHnHEiZwDl2kfaIapSGO3pDQguRWtGUiT2lpKrsDZ40H2jYpn0FiY2UsI5qx8M3eZZ/+/fQYmfufo4yuoeMghz2YOgpkPnS1Ez+Qznj8Icwzz6e7Wwn6wZ6Jaj25SNc0TvCRM0DUR86WNsotH0dM3VOmFTByPuQhzC1lYi3jMkJGZtBeWwX1Ob46jFk0j/X1UlYkbheRpFqHrvrrpsjgozCB6uvhHoFAAUZSDIBrjlTvJhDp8hAdrne/0jvfpQw9yyi557rWlyvcn4Pkfo2nCy3UfloLpq5O2lj3gir0cENvehCzLdJIAskO60wGB7qTYU9QDz2/t5GjvhqvERPvHHsLyZP6ZHcI/s11W7ZlRiYFZyEii5KeWRTuuVBcjd/lgO0YW+pNJlkTT23QnqEv1lQOVgEBn0akAS3KpY58DdwuKOO4Cw3o389Nb6hGUAlREOW5lH+vDpWXc8IuRRE8qPTUyBBSoXp7wi
- Tuma7aDf
- D/0PnC91TkKKZ47z/IqUAWxPUZdGGFh22uIiycLsDInKsVwHYGRzkGVnn6ylOMSGo73aG4GFFLvMf1N75V/T1Z0RsXdJCa/bLhoSwFYp5TxlmvIAOclxeZj5WvfcPejJUa7UQFbM13q8bIB1MlextLy7LquE3RvJarpy99h9k8HtJTyPjlGW/uuVPGqDba41vovPui/YqSm/7HFEs4kxtEN5MpD9RBOEVkxo6FFJeRxTNV0YWKPaXPj4Og0yjYaiYTuVNkbVq/TwW2tphbAHrEuzuBUJAGtj0kyxgryldAK5VZ3t9YBuUa86HE5MruIuHTn0sZ0Wez18ZV9MjXwji/kurlm4/AQBYH224Gi+qogiWvQSMAGUyA5Toksu/AcpGYkiEVtQTYVRlPo8nsZ/ylBwnO2uix2alYb4A8dUbqztReuVtYQURKveSPjUzHgrPzWQ4vkNjm71Fp3aaxcOoEpJAZhSlVvIl/UHBArqBSLCjexx3G1is/8j+rLBxh3X1a/lJwJEkIGT+jNTn1B3x9bzB8VEBr/fL3LFXYvqvancAcmiWV3ypE7nU2vfJhdec4PuySC2EkNTOsaBV0sZ2HHnofc+Gtr9grzloJ+5PgqbrHjGWETOdGwbLvTg6O6yZfcfilC7WLTT2ukYUzbuiCrwSyA1zQ+9z5WiiIekApem75IiSMHKbuuK204TW5VFjEtMiJJq4biPIibNrgVfVvEqFc9QVJfwCsudjoE4muLooWFSNKlATS2biPY+U0IjjWOW6a7sFWD12Rgyc/Wd7plJiTpn8yXtsyWIrsWgvT+F6jYWW2vBzr01r6d/gyde99VMvPhpH/kvBaVpMO9YbQjiaZiyQU6qPUdVRKzjZWtbwQ1wYnz7nTHB9Sz4puHoIG+1w41awobZC6YM=
+X-HE-Tag: 1796742669-201359
+X-HE-Meta: U2FsdGVkX1/Qyb89iGQBZLrw1Zm9QhWbl7Ul39cXpH6MqGJY9NSeIl8dyHrlc+ZP8yaOq4Ym9zcD7ywrakB8RkVMdC5L4X+s2oRDCeoq8hsAKMGkRy6cFkRJMz2uwNtbFqfDPUm0mtXRWc9VlFJvITYqp24hYH11VCIiBIdiprEwIdEKXX0MxgAwF3iPleIfGw4Tpn+MVs4TF+HbabkGCepWqoEHxeFTQsnmCuytfw6XfudHTBc37TvOa/7k/o3ccA1RRBmZ0kux6CQYY/zTRO1aCzoI3zXBTCsqYrg6FJEe/+Kjqnx017E9HFAAqp6t73YepobjKVH8fvdhUr9PRLAKc8eX1rt/aI1QMoAbdw8JKeFIbTvXX6loxJjzd+Ww35c1DuB6hlC6iQQwscVdz8Ri6dntRdBUjKTZo5BF8Zl7kR2oLO1lkCOePZi49eqbSV/FTdpV/QUHQG/aqdU+2FvRCG6hxbz1fpHOL4WmRRJf3yGIOXbfoofX24vsHfw1CIX3xP7S6pXwQxgSv08toEbmadWLB5y26P1GljzXD1xRWqPu2QeX/ufIROuOGYcZPc355OGaCDRf9MAz1iYnkEa88Teq5nWMbFGsdbkmcZVH0SPjFLUCkAtp3X4Nnnxpcjwuj/39w8E8bCuy5tFyyQLPC7Dy/GuuDcPHhgqJrgvWi63uxvXrHfgTvcisw+7tA0ZlRQE6kX2oUGxl06fGCQuCP9Jquy2VCO/Qd8rmRP7L1aETMqmdGJSaXbO568jcq1wv6/jM8SQWDDrs7D+NMtkzfZszMEQmvspRUCI0tiqjFWWCS+ADENeO6WdSm17tR++EX1M6eSXWSiKMYjse2HjQQho5keQVW1cNhq/ilJyjZJwqMGMuXnciBJSBm0wnPQaGC14h+UA28aPQaue59r9C7sX3vUo5QQqtdTvYJFg5I6icET5jky3Gw5FqzEtDd4AnQ2U+clYNbF6uP2y
+ UDQCnknt
+ VYnpCF/ffOwuDPGjFf/mT5g0Nks46SiZxfry2THpK5ealXaui49BctSLLP8Nb6QOqT/bgI+GHnJ0Yti4Gy/rzXN5WsRLFd/YxIDeMdG/SROfYjIpzoiwd7IoekgDzX39cLizI6iTUUebmMx+O44kRw3WBJw0E2fimuF1Wr5UcSeiQMo/jHvA9IGaTTrciC3qTUxI/JQNrt8iN1Bsd+Rb/pY26NYbHv4dyUYZQNEdxeg0npLk9lUlXNVZk9yLs/BH3+fo5PNACs1DT7nDICUZ95m0zNqT+pEe65CFPKSdrdQkXAnHhXygP+Y+s6MqUxCizKJnjg1d72uFSE/ERvFQemJxe5qMlWJDagOKWZEdSX/H3dI/qWCxyk82R8H5oVCjtTzQShsHXNkIyJ6MyBUO2e6TOLGLq0hoFfnpeRwC/JjAOdXiOSQqQv+LjvvIWXjrw6UXc+Tbdo0f6P0K65EkopUe9QR2bCITX5TL/c40YQv0qF/BbOjGwkZpmjcxZIx6s5oa1uMKL3RarswH7usUEpiohA4+McfkUVlIphnccOVmesLCnYm2we1jSu3IQGntZg+c88LePaK7f6TYoeR6eYGoMLWN3CliLpyW9LsWTxwyS/v2q44DmGSiV+N7aCK5Fo1B/zsQO8fEmnCgUH/wb+sRK8pUch83QZ1TwHUQ3nvmcUHTjtt5Pz6zB1G/NsTbQXdY7zS8Eg0gH07aKAd9afzP62NBZs5aOWuvIrmRWZ+Ft0GZQ/9DsxfgnGI06JkX6ZV5PHGN+fsifd7f14+rgivzVVvY7MVeWX7XrMA91v4ewuMuxmcpOpo/tnjtrUM0dcdhldkQUQ+DUxA+nDzo1o0EUc3Q41PT4NxVVNU2iemtGiFKQy+84klA3o59KtcJxyklf+bofXfgPgu4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,149 +127,142 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] mount: missing MNT_LOCKED on propagated peers in
-  attach_recursive_mnt()
-- [Medium] mount: TOCTOU race in do_move_mount() allows unbindable mount
-  on shared dest
-- [Low] mount: inconsistent -EINVAL vs -ELOOP for nsfs loops in
-  do_move_mount()
+- [Medium] mount: TOCTOU between current_chrooted() and
+  mnt_already_visible()
+- [Medium] mount: O(N) global mount_lock spinlock cycling in
+  mnt_already_visible()
 --
 
-commit 4a3419e190aa2e446ec1e2e59eb418dd008a5c64
+commit 7fcf1bd815b051491b046f9c52ada0a46b5e1c12
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
+mount: Enforce mount_too_revealing() for foreign mntns
 
-This commit adds the MOVE_MOUNT_CLONE flag for move_mount() with
-MOVE_MOUNT_T_MNTNS so callers can recursively clone a source path from
-their current mount namespace directly into a target mount namespace file
-descriptor.
+This commit updates mount_too_revealing() to require CAP_SYS_ADMIN in
+init_user_ns before bypassing visibility checks for init_mnt_ns, reject
+chrooted callers in a foreign mount namespace, and treat existing mounts
+and child overmounts as locked while scanning ns->mnt_visible_mounts under
+mount_lock.
 
 > diff --git a/fs/namespace.c b/fs/namespace.c
-> index b1de3a7eda399..8ec9d82547f5e 100644
+> index a8692ee2724be..394feef98260f 100644
 > --- a/fs/namespace.c
 > +++ b/fs/namespace.c
 
 [ ... ]
 
-> @@ -3841,31 +3852,31 @@ static int do_move_mount(const struct path *old_p=
-ath,
-
-[ ... ]
-
->  	if (d_is_dir(new_path->dentry) !=3D d_is_dir(old_path->dentry))
->  		return -EINVAL;
+> @@ -6650,12 +6650,18 @@ static bool mnt_already_visible(struct mnt_namesp=
+ace *ns,
+>  		if (sb_visible->s_iflags & SB_I_RESTRICTED_VARIANT)
+>  			continue;
 > =20
-> +	if (clone &&
-> +	    (d_is_symlink(old_path->dentry) ||
-> +	     mnt_ns_loop_target(old_path->dentry, target_mnt_ns)))
-> +		return -EINVAL;
-
-[Severity: Low]
-Should mnt_ns_loop_target(old_path->dentry, target_mnt_ns) return -ELOOP
-here rather than -EINVAL?
-
-Later in do_move_mount(), check_for_nsfs_mounts() returns -ELOOP for the
-same mnt_ns_loop_target() condition on cloned submounts and on non-clone
-move_mount() calls.  Handling it separately keeps mount namespace loop
-errors consistent between top-level and nested nsfs mounts.
-
-[ ... ]
-
-> @@ -3915,25 +3948,47 @@ static int do_move_mount(const struct path *old_p=
-ath,
-
-[ ... ]
-
-> -	/*
-> -	 * Don't move a mount tree containing unbindable mounts to a destination
-> -	 * mount which is shared.
-> -	 */
-> -	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
-> +	/* A shared destination cannot receive an unbindable mount. */
-> +	if (IS_MNT_SHARED(mp.parent) &&
-> +	    (!clone || (copy_flags & CL_COPY_UNBINDABLE)) &&
-> +	    tree_contains_unbindable(old, old_path->dentry, clone))
->  		return -EINVAL;
-> +
-> +	if (clone) {
-> +		cloned =3D __do_loopback(old_path, true, copy_flags);
-> +		if (IS_ERR(cloned))
-> +			return PTR_ERR(cloned);
-> +		old =3D cloned;
-> +		if (beneath && old->overmount) {
-> +			err =3D -EINVAL;
-> +			goto out_cloned;
+> -		/* A local view of the mount flags */
+> -		mnt_flags =3D mnt->mnt.mnt_flags;
+> -
+> -		/* Don't miss readonly hidden in the superblock flags */
+> -		if (sb_rdonly(mnt->mnt.mnt_sb))
+> -			mnt_flags |=3D MNT_LOCK_READONLY;
+> +		/* Mount flags can change without changing the mount topology. */
+> +		scoped_guard(mount_locked_reader) {
+> +			mnt_flags =3D mnt->mnt.mnt_flags;
+> +			/* Don't miss readonly hidden in the superblock flags. */
+> +			if (sb_rdonly(sb_visible))
+> +				mnt_flags |=3D MNT_LOCK_READONLY;
 > +		}
-> +	}
 
 [Severity: Medium]
-Can a concurrent rename() slip an MS_UNBINDABLE submount past
-tree_contains_unbindable() and onto a shared destination?
+Can taking mount_locked_reader inside the ns->mnt_visible_mounts loop cause
+global mount_lock contention and cacheline bouncing?
 
-LOCK_MOUNT_MAYBE_BENEATH() holds namespace_sem, but vfs_rename() on the
-source filesystem does not take namespace_sem and allows renaming an
-ancestor directory that contains a mountpoint.  When crossing user
-namespaces (CL_COPY_UNBINDABLE is set), tree_contains_unbindable() checks
-is_subdir() on the live source tree before __do_loopback() runs, and
-copy_tree() re-evaluates is_subdir() afterwards:
+mount_locked_reader expands to read_seqlock_excl(&mount_lock), which takes
+mount_lock.lock on every matching entry.  Because mount_lock.lock shares a
+cacheline with mount_lock.seqcount, each iteration dirties the cacheline
+read by RCU pathwalks on all CPUs and serializes against mount_lock writers.
 
-CPU0                                CPU1
-do_move_mount()
-  tree_contains_unbindable()
-    is_subdir(mp, root) -> false
-                                    vfs_rename()
-                                      moves ancestor of unbindable
-                                      mount under old_path->dentry
-  __do_loopback() -> copy_tree()
-    is_subdir(mp, dentry) -> true
-    clones unbindable submount
-  attach_recursive_mnt()
-    set_mnt_shared(p)               <-- clears T_UNBINDABLE
+An unprivileged user can add up to sysctl_mount_max read-only procfs or
+sysfs bind mounts and loop fsmount() on a reused fs_fd across threads, since
+mount_too_revealing() runs before fc->phase is consumed.
 
-Because tree_contains_unbindable() is not re-checked on the detached
-cloned tree, attach_recursive_mnt() runs set_mnt_shared() on every mount
-in the clone, clearing T_UNBINDABLE and converting an MS_UNBINDABLE
-submount into a shared, bindable mount.  Re-checking
-tree_contains_unbindable() on cloned after __do_loopback() and jumping to
-out_cloned closes the window.
+Using a lockless-first seqlock reader such as scoped_seqlock_read(&mount_lo=
+ck,
+ss_lock) with READ_ONCE() (as in path_overmounted()) would avoid dirtying
+mount_lock.lock in the uncontended case.
 
 [ ... ]
 
-> -	return attach_recursive_mnt(old, &mp, src_user_ns);
-> +	err =3D attach_recursive_mnt(old, &mp, src_user_ns);
+> @@ -6694,14 +6701,19 @@ static bool mount_too_revealing(const struct supe=
+r_block *sb, int *new_mnt_flags
+>  	const unsigned long required_iflags =3D SB_I_NOEXEC | SB_I_NODEV;
+>  	struct mnt_namespace *ns =3D current->nsproxy->mnt_ns;
+>  	unsigned long s_iflags;
+> -
+> -	if (ns->user_ns =3D=3D &init_user_ns)
+> -		return false;
+> +	bool foreign_ns;
+> =20
+>  	/* Can this filesystem be too revealing? */
+>  	if (!(sb->s_type->fs_flags & FS_USERNS_MOUNT_RESTRICTED))
+>  		return false;
+> =20
+> +	foreign_ns =3D !ns_capable_noaudit(ns->user_ns, CAP_SYS_ADMIN);
+> +	if (ns->user_ns =3D=3D &init_user_ns && !foreign_ns)
+> +		return false;
+> +
+> +	if (foreign_ns && current_chrooted())
+> +		return true;
+> +
+>  	s_iflags =3D sb->s_iflags;
+>  	if ((s_iflags & required_iflags) !=3D required_iflags) {
+>  		WARN_ONCE(1, "Expected s_iflags to contain 0x%lx\n",
+> @@ -6716,7 +6728,7 @@ static bool mount_too_revealing(const struct super_=
+block *sb, int *new_mnt_flags
+>  	if (s_iflags & SB_I_RESTRICTED_VARIANT)
+>  		return false;
+> =20
+> -	return !mnt_already_visible(ns, sb, new_mnt_flags);
+> +	return !mnt_already_visible(ns, sb, new_mnt_flags, foreign_ns);
+>  }
 
-[Severity: High]
-Does attach_recursive_mnt() leave propagated peer copies unlocked when
-attaching a cross-user-namespace mount onto a shared destination?
+[Severity: Medium]
+Can a concurrent overmount of / race between current_chrooted() and
+mnt_already_visible() to bypass mount_too_revealing()?
 
-fs/namespace.c:attach_recursive_mnt() {
-    ...
-		if (child_user_ns !=3D user_ns || cross_child_src) {
-			lock_mnt_tree(child);
-			if (child =3D=3D source_mnt && cross_child_src &&
-			    list_empty(&child->mnt_expire))
-				child->mnt.mnt_flags |=3D MNT_LOCKED;
-		}
-    ...
-}
+current_chrooted() only holds mount_locked_reader and releases it before
+mnt_already_visible() acquires namespace_shared.  If an administrator in ns
+overmounts / (R1) with a new tree R2 containing sysfs or procfs while an
+unprivileged caller in a foreign mount namespace calls fsmount():
 
-lock_mnt_tree() only sets MNT_LOCKED on proper descendants (p !=3D mnt),
-and clone_mnt() strips MNT_LOCKED from propagated copies.  Because the
-root lock above is restricted to child =3D=3D source_mnt, a peer copy
-propagated into another mount namespace owned by the same target user
-namespace is left without MNT_LOCKED.
+CPU0                                 CPU1
+----                                 ----
+                                     move_mount() over / (R1 -> R2 + R2/sys)
+                                       namespace_lock()
+fsmount(..., FSMOUNT_NAMESPACE, ...)
+  mount_too_revealing()
+    current_chrooted()
+      mount_locked_reader
+      fs_root =3D=3D topmost(R1) -> false
+    mnt_already_visible()
+      namespace_shared (blocks)
+                                       commit_tree(R2)
+                                         mnt_add_to_ns(R2/sys)
+                                         R1->overmount =3D R2
+                                       namespace_unlock()
+      namespace_shared (acquired)
+      matches R2/sys -> true  <-- visibility check bypassed
 
-An unprivileged process in that peer mount namespace can unmount the
-unlocked peer copy, which calls propagate_mount_unlock() and clears
-MNT_LOCKED on source_mnt in target_mnt_ns, letting propagate_umount()
-unmount it and bypassing the cross-user-namespace lock.  Setting
-MNT_LOCKED for all tree_list entries with cross_child_src &&
-list_empty(&child->mnt_expire) closes this bypass.
+Unlike path_pivot_root(), move_mount() over / does not call
+chroot_fs_refs(), so CPU0's fs->root stays pinned on the covered root R1
+and can never reach R2/sys.  Still, mnt_already_visible() matches R2/sys
+and allows a full unmasked mount in the new mount namespace.
+
+Snapshotting current->fs->root before acquiring namespace_shared (so
+path_put() still runs after namespace_sem is dropped) and validating it
+against topmost_overmount(ns->root) under mount_locked_reader inside the
+same namespace_shared critical section would close this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208144501.1176=
-622-1-jarkko@kernel.org?part=3D7
+622-1-jarkko@kernel.org?part=3D4
 
