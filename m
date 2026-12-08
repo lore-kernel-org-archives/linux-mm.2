@@ -1,96 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D52D606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 10:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20C82606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 10:30:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ideco.ru header.i=@ideco.ru header.a=rsa-sha256 header.s=ics header.b=CQ9j86eh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtSLkoG1
 Received: by kanga.kvack.org (Postfix)
-	id BDB7B6B05B1; Tue,  8 Dec 2026 05:30:22 -0500 (EST)
+	id 489BF6B05B5; Tue,  8 Dec 2026 05:30:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B8C716B05B3; Tue,  8 Dec 2026 05:30:22 -0500 (EST)
+	id 461676B05B7; Tue,  8 Dec 2026 05:30:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AA21A6B05B5; Tue,  8 Dec 2026 05:30:22 -0500 (EST)
+	id 377766B05B8; Tue,  8 Dec 2026 05:30:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 15F9E6B05B1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:30:22 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 17081A8A41
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:30:21 +0000 (UTC)
-X-FDA: 85520446242.11.A0A8748
-Received: from smtp.ideco.ru (smtp.ideco.ru [51.250.56.165])
-	by imf09.hostedemail.com (Postfix) with ESMTP id ED530140008
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:30:18 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=ideco.ru header.s=ics header.b=CQ9j86eh;
-	spf=pass (imf09.hostedemail.com: domain of a.mokrushin@ideco.ru designates 51.250.56.165 as permitted sender) smtp.mailfrom=a.mokrushin@ideco.ru;
-	dmarc=pass (policy=reject) header.from=ideco.ru
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 10BEB6B05B5
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:30:44 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A1D1A160BBF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:30:43 +0000 (UTC)
+X-FDA: 85520447166.01.3DF54BF
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id B0780A000A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:30:41 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KtSLkoG1;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796725819;
-	b=ShCTXAvGYQfoxYR+gyuLQQjZwWAGRlaV4vtSV4R/ed6n2tTfrbY+v8ITaJJTn1LnR38oUv
-	32ElEesSkzA1oLYe2/ToVzzp97PpH0fC3k7jQj6mwuHEEye3u825G3EuYqO4q+lZFDu7QQ
-	m6YUdujqJlfyOhJWXZ6SYN4lekEXiag=
+	t=1796725841;
+	b=rkoV8maylkoi2fDIkslt/IMtGexcHGFmogwxVQofOr5DViwJMyQvnlplUxiOuWMQmYsywp
+	KJK0Ou0RUujFuJH3dedO9IrgseG67v0yeBxXih02f/42ql1ihsLIljAmV0sAD9AKp1vr7l
+	sWgg8qLbsdonP+qBYYBdNRSRiiwp85k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796725819;
+	s=arc-20220608; t=1796725841;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=rgM6W8Fy3qs6ipGo1d/0sWOvScvNp7mmi2kQTUbVRH4=;
-	b=HksEsb2Y68R5BsYpzvwMdH3rvZQTEPUq0BQXqrbeoGAY04DZGVsiDb3iUmZCKycCp/1sL4
-	jrV1L/mPb7VjLkbPfVfkf3753paXyVGBGXM8gHnH0LM7gEXKMYvYqEx/CB9UrWYCErq06f
-	AM0bsH88iwugn2uWbiXtfAQ173T/XYI=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=P6LXc+/TX83753QSM6xlPt5x8/cuB6iCRK1AZRzuL0g=;
+	b=IfZiJ/g2rEKQIHHsl7IUCa6U6dJbvqGpckd5v8KqsiIG1n7ZI6N6C+XkbD1p/He3/aQlZQ
+	l74kEhLrgVF2ZYh436C/hBjxFXaR6X31veQnr8hNsh5K/fskD0VfXY2x/HHFKO0Dz7sMzq
+	dCBebU8p2wTW+XMMICLVPEbVSUH+OkA=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=ideco.ru header.s=ics header.b=CQ9j86eh;
-	spf=pass (imf09.hostedemail.com: domain of a.mokrushin@ideco.ru designates 51.250.56.165 as permitted sender) smtp.mailfrom=a.mokrushin@ideco.ru;
-	dmarc=pass (policy=reject) header.from=ideco.ru
-Received: from [169.254.254.254] (localhost [127.0.0.1])
-	by smtp.ideco.ru (Postfix) with ESMTP id 1DCD920261E4;
-	Tue, 08 Dec 2026 15:30:17 +0500 (+05)
-Received: from home.mcr.net (unknown [5.165.224.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.ideco.ru (Postfix) with ESMTPSA id D163220261E2;
-	Tue, 08 Dec 2026 15:30:15 +0500 (+05)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.ideco.ru D163220261E2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ideco.ru; s=ics;
-	t=1796725816; bh=rgM6W8Fy3qs6ipGo1d/0sWOvScvNp7mmi2kQTUbVRH4=;
-	h=From:To:Cc:Subject:Date;
-	b=CQ9j86ehG7/jnHQAv5Uny3r819kZ8sNyd5RNh8AbssToR779Y6Gic1LBDw5OF9r3F
-	 /8gMQnHMmL41u0sil2SVFBwiQ8F7OlIqTImLNmSZNQ8gRTnSd0MdLU36zIDY8pCJpx
-	 nm61JlK5RvOf5FXBj5BStukCsEFlC9juyyC3q3u4ZCTAe8U1ZtxwfOA/gMcGSsbULK
-	 U/Me0YGTuCjZhsuTAb4pRKnqNe/WpTsIsnbPhCL1VFYl/qS0gYLkTM+O9oPlNHQZzx
-	 mCMA8iSPrcEcCcj91oK/d3yrMvQDsFxIvBLyGYNXq/mONOfR8sdXUB0VTckX34O4Gi
-	 udq2rC11O1sEA==
-From: Andrey Mokrushin <a.mokrushin@ideco.ru>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Alistair Popple <apopple@nvidia.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org
-Subject: [PATCH v2] lib/test_hmm: don't allocate device memory chunks under mmap_lock
-Date: Tue,  8 Dec 2026 15:30:12 +0500
-Message-ID: <20261208103012.368377-1-a.mokrushin@ideco.ru>
-X-Mailer: git-send-email 2.56.1
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KtSLkoG1;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id DE80D405BB;
+	Tue,  8 Dec 2026 10:30:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9D31F0092B;
+	Tue,  8 Dec 2026 10:30:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796725840;
+	bh=P6LXc+/TX83753QSM6xlPt5x8/cuB6iCRK1AZRzuL0g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=KtSLkoG1ajjp5uFjK914n6tlay8RUhjAF0ibeSEMspYlhWOYw8+PArKVGbupA5YtG
+	 dV3IBRG7myD5P7fMcF/H82612DeKdaWER03pW4vo2EVc9aEbsI+0JyJENpJsQitUfx
+	 fekrTOGcu6wC17QlKHhlOegm9j03sj7Bb/LOgtnzzgXDEcuR6sDzXp8PNb3UffmdSE
+	 rmlUU3NjD4Z+8hwXdWgrFm2K5uwk7tGar9JP4PqAJGAYT/GrxZiiGejIXup/qmQLIG
+	 plCvuT8ZSO1zxVDZXk9pVawktqzQEPEVGdbv1erTlmelxDP6Np8hT7ncEIU/OWYoBb
+	 ALsShOKc7kdrQ==
+Message-ID: <7ec52db4-20b6-4994-b2d9-b6cf1480f590@kernel.org>
+Date: Tue, 8 Dec 2026 11:30:36 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 65qa8b4fxgonxk4skz9bi4exy8gdoez5
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mm/shmem: don't allocate the replacement folio with
+ the folio locked
+To: Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org
+References: <20261205165318.114891-1-azpijr@gmail.com>
+ <af628b36-422e-4c06-b5af-cc96fb827556@kernel.org>
+ <f6ff9bfd-2653-424e-909a-183dc7fa1464@gmail.com>
+ <6bfd39b1-83cb-4806-8933-59e619af4f35@linux.alibaba.com>
+ <ba1e2772-661c-474d-8db4-f7047b0316ae@gmail.com>
+ <d0414210-26e6-4643-aa19-91a7e909a4d5@linux.alibaba.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <d0414210-26e6-4643-aa19-91a7e909a4d5@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: mt6qt18t5afj7758ffkxnym5rg7p3we5
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: ED530140008
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796725818-46758
-X-HE-Meta: U2FsdGVkX19RKygykq2mxmDs8oFS8uOVniACDaDbj+GMkBNk5OA8jzzhdVZC84lx8x4tr7S3q8IEAticceBoxcCAoawrASb7qficSqiAz/jzs4IvYV4yY9rDG5Bo5Lp+HEfWl7RdAlVg3ZUqp8qsIeJPmuwveCndhPiqhTiGZK/5Lz0aTvQt3zDIBqQFuxYfuxsRcYCRFJB+KIe8EfwWUWVlO4hYgnUtN/elZtnTihCA0c8/XE4Cha2YrpJUsnIDq6lucVHBUykCA92CcA8lg3KI8YNxZEMoGQaumRz7ThNbjFDpudPazZr94h2u6VceM8b7RxAdELp0k8hjDGvs3yOMlpv//09VOwjYy5eGCcb7xbhSNN1RWWbens3QdeIQeuGRiRIKcTx6vix2y0zbuXVFRPgkIvAvJBhHhJIwHR2RRvYzdTcJi/qF24zUcsMe1y+I9nXGEGNy1D0pvjNshgA+e9JqzhuA/Jj9/7/ujU4gO3yM8E1HvViVknTUhqGulks7uFrSaGjtZDrlZDPQZA0VT4Y2ihhRrz9ujF0Eaxyeop0kdI37wHr0DdK52+6hHruoKMMIiZV4J8If2jhJ2M0gXFtPieZ6tOEQNemvcC/XAqzesRb3H4lFrKRxjnyoq1w0hXvT4eImonZ+8vYf5i3E1lu9Vouqx+0fUjhvk1jnXIJUbTfp7NT8uFBVQR09M6H47A/6ZXOUzjfxwDBrUBdCFpAdOtiTV4g6ByxcNDFRjpB88z9sWHPdvns1wkHOr4aAzsyOHvqLPz/52k4YXA1IYip5wPxXjDWCK/Iqh9tS4KwgDEYGmTcol0bOzCPFYZLWmhPVEBo+d0aa+YVkCzH1XzR3mcLwvU/DVXX1/ksSi04htqzFUYkyBkefc5WtD1Kv6XQ3WgivT3FWnsWVhNq7Ss/CswsAOYWhbCUEsCVTIgD9OuLvtVP9xr6p54NcmYHfDbNWo8dLk5IMBdn
- zGcioNfN
- d4s2gbeFo5s87ZODZsSiCL4HVE6BFuYMqjDqsQm6KWCDuGulBdDZ6k/WbR1tXhxChFFNOJD2dc+d05yKvKIVquS9wwJWMKziNWhacI7kfrs7P+1BgUKCnsUaWTSb4Rrwn8XG0m/vt/d/eofy1rIdUohzd15mhFjNOA/wx+7JkixSvMELBCSPA7ZI0J8X+HimVefxPAWtGCeh3ygMeTF6tFW4P1+addjXtCO7nADYPtFeTEJvsk6i7B1GnKfqFQSmQqny5DY+PjJjjyKN6vpVPx0ef5BiNfOAnXQOpWFag2xyZ6akF4MO0UC5x6QqetgcpMNyXZ6/y10pEwKZNNKtWzUxCou5PTYH/AdkRw1vGupwetBbduz2vW/GVeDEHXE6h4ORiu7kewEk7u/NzX8q92LfUWNzWnFqSNktkADiZ3NQOiF2paaJWZBcDOU3rT/zxxYEq6H2l5Zvv836oz87NpVgSNi/z1rW5KJBRWVP+ERMbXTbZ/vnVhNahRkviQlCNNz7pdlpz0sdNgE/KTL0NNRPFD3H2mB2m8BRtmTlRGx0+CPQl1C/tqOrtVKjoA2l9LnNBWZHsuVtPos96aolZmk0mnrRXM5aAOqFRuOAEcPiajxbjfOKQsavi2Q==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: B0780A000A
+X-HE-Tag: 1796725841-795671
+X-HE-Meta: U2FsdGVkX198e/tuaHkGbz+q+inMNq0PlTkqgOJBqpjq3JKtZcAQ4kWO9LmSELGffXKgQCbLHRtLdPiERFa1xFdfCHeUBvyXk1eeWKICkcLYIVxcvnhdhubd6gUkxKKXzWjzk1FIFMQfa++C6492ErreKyuMuhdwfb2TS86+aPOmoUT1P3epnLDd1brg2l5vqQ3M+f1/1QZ1gKhz7KdF5t6qrUKrR9CCWg2FHhOd5cInUsAit1qbllEdadUvZQq/Xx67Z0dldu23uSkGrH0O9QbaGn2d6Toybp5c4uALwtDUXvfs+jnXVKyg1QeoRcRlvhYxESXajTkOX/TxPjGwwDk4UKrJZh9e2SY5MPYX4/Imd9qEDKdgw+8LWfTHx1Qm/ikm8dwg7NGKeoiLtHbTh2/dGW3oFUlyg+w7fq0oRgt0FElw4IXT/Qt0zDF9ub6ACcZ8qp+52jfexCs2Lr+Fgvfp26PCzpCf/jE5TdWLkn9jjPufW+WBOvsEcbwcOeNiaf9qCrlb7ZCJcJ5DkQ8rZQ6sjLQ4ds4V98HlkyDi5GAJUToSTkDenlY1za1Qq25l3b/80JqJCSpnmb/ThkgvmcVP6/fqA06tbT7dbx6j7B6a0CZgUrlv5A4ue7lAwbHiO2Eqvf6hnhObKWGPoPd2LXqiKiDNSEdq1ypWsamDC5R+4Ikvm4IJaDhFpZPlYN2g6LFc3XrITl9U+RowiCJR69ahzR2piDQ2WrQ5vfTo5nxHYB/2Rh7v2ZDQR/QdEe7fDwt5t2I8yH+6S5BjhyXptAU8XYEncaj2xGJWikAkZSzzudBVEJY6/gcDb3Y0FHzeu2ASw7+IawPxElfxGubVwg+F++oNN6UHeXwlWh1GRFJrh14cbD0X3OiXiDNrrPK7PIKkG8qoFcGG0KRajpXho6d2OP3lsxYfHYkmeA/cdoXWoByXJmBALEFymgCgmM+iNNYrX3YHR+bgvSXVOie
+ cpzA3RJL
+ h1AbwD93nY+hWNbYIEdjRiuLjJQ9QKHulWY3lzdDG3IH9Bm9hxw+vjrwYnIyRui3UzlrJibMaRseAgjUI+NftTuQ7pySz3GlFU6AymQEO/eX8U9rbUT94TtXocITD+pPTINBJpxp0++GL5fQfG+r3bsHK+gUP2I8ipCSxe9L5sqhg1gZImPgdXqsAfIEgfjBnyZEcbSarPSwiNeOC0APFtWoCsfhIQy2LyE90q66AYzJyBtzx08rgLdQBNIR81m2Ubep7UYr5nOof2hrwD8Whr0FHK0oBxoGatsiy56/O3+lAA9CIGxR7ooBkC4btRGsJDwDkd3pei9B8lBtY7oGnQng/MtYIbqtSQNNzoL7o/RLZJdjPMO432nFn6NA6ogcVxrBfKLkhQ3j7M49ft56FHq3OQ0yYp3bfXJTWU1IaBVl/FVqD0eiJ8uFUohbwcGxfitUmj0VxjkhH9mEMvU0+DLXMBG9mzEx64zqjKtnJS0bmSv4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,378 +147,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dmirror_migrate_to_device() holds mmap_read_lock() of the mirrored mm
-and, when the device runs out of free pages, dmirror_devmem_alloc_page()
-allocates a new chunk with memremap_pages(), which takes
-cpu_hotplug_lock via mem_hotplug_begin(). This nests cpu_hotplug_lock
-inside mmap_lock, while cpuset nests mmap_lock inside cpu_hotplug_lock
-and cpuset_mutex (cgroup_attach_lock() -> cpuset_attach() ->
-mpol_rebind_mm(), also cpuset_handle_hotplug() -> mpol_rebind_mm()).
-Lockdep reports it while running hmm-tests after a task has been moved
-into a cpuset with a different set of memory nodes:
+On 12/8/26 02:56, Baolin Wang wrote:
+> 
+> 
+> On 12/7/26 5:57 PM, Jose A. Perez de Azpillaga wrote:
+>> On 12/7/26 4:18 AM, Baolin Wang wrote:
+>>>
+>>>
+>>>
+>>> As Sashiko suggested, we should add the Fixes tag:
+>>>
+>>> Fixes: bde05d1ccd51 ("shmem: replace page if mapping excludes its zone")
+>>>
+>>
+>> IMO, I would left it out since I couldn't find a deadlock chain.
+>>
+>> if you know of a case I missed, I'll add it and describe in the
+>> changelog. otherwise, maybe David can add it when applying, if you still
+>> want it?
+> 
+> I haven't hit this potential case either. Anyway, no strong opinion, up 
+> to you.
 
-  WARNING: possible circular locking dependency detected
-  hmm-tests is trying to acquire lock:
-   (&mdevice->devmem_lock), at: dmirror_allocate_chunk+0xc7/0x520 [test_hmm]
-  but task is already holding lock:
-   (&mm->mmap_lock), at: mmap_read_lock+0x36/0xc0 [test_hmm]
+Maybe Sashiko is wrong (it happens :) ), so let's just leave it out.
 
-  Chain exists of:
-    &mdevice->devmem_lock --> cpuset_mutex --> &mm->mmap_lock
+Jose, you'll send a v4, right?
 
-The deadlock is real if a CPU hotplug writer is waiting on
-cpu_hotplug_lock at the same time.
-
-Don't allocate chunks from dmirror_devmem_alloc_page(). Report an empty
-free list to dmirror_migrate_to_device() instead, which allocates the
-missing chunk after dropping mmap_lock and retries the current range.
-Pages that were already migrated are skipped on the retry, as they are
-no longer system memory.
-
-A new chunk may bring no free huge pages: HPAGE_PMD_SIZE may be larger
-than DEVMEM_CHUNK_SIZE, and a DEVICE_COHERENT device has a single fixed
-range that is already in use. Then split huge pages into base pages on
-the retry, as the old code did when allocating a huge page failed. Take
-the base pages for a split all at once under the device lock, so the
-split is never left half done.
-
-Found by Linux Verification Center (linuxtesting.org).
-
-Fixes: b2ef9f5a5cb3 ("mm/hmm/test: add selftest driver for HMM")
-Signed-off-by: Andrey Mokrushin <a.mokrushin@ideco.ru>
----
-Changes in v2:
-- When a new chunk brings no free huge pages, split huge pages into base
-  pages on the retry, instead of retrying forever (HPAGE_PMD_SIZE larger
-  than DEVMEM_CHUNK_SIZE) or leaving them unmigrated (DEVICE_COHERENT).
-- Take the base pages for a split all at once under the device lock.
-  v1 checked for free pages and took them later, so it could race with
-  another user of the device and leave a split half done.
-  Both reported by Sashiko.
-- Link to v1: https://lore.kernel.org/r/20261202061535.38176-1-a.mokrushin@ideco.ru
-
-The analysis of the lockdep report, the fix and the changelog were drafted
-with an AI coding assistant (Claude Code); it was also used to run the
-tests below. I reviewed the change, checked the results and take
-responsibility for the patch.
-
-Tested on mm-unstable 6e088131615 in QEMU with 2 NUMA nodes and lockdep:
-cpuset.mems of a cgroup holding a task is changed, then hmm-tests is run.
-  without the patch: the circular locking report above, 2 of 2 runs;
-  with the patch: no lockdep reports, 2 of 2 runs; hmm-tests 39 passed,
-  0 failed, 39 skipped (no DEVICE_COHERENT).
-DEVICE_COHERENT, with two 256M ranges reserved by memmap= and passed as
-spm_addr_dev0/1: with the patch 69 passed and 9 failed (snapshot,
-hmm_gup_test, hmm_cow_in_device, migrate_multiple and others), with no
-oops and no lockdep reports. Without the patch the same 9 fail plus
-migrate_mixed, and the kernel hits a NULL pointer dereference in
-dmirror_migrate_to_device(). v1 (on mm-unstable 890dc639d8a) failed 8
-more than the base (migrate, migrate_fault, migrate_release,
-anon_write_child and migrate_anon_huge_*).
-Not tested with HPAGE_PMD_SIZE larger than DEVMEM_CHUNK_SIZE.
-
- lib/test_hmm.c | 200 +++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 168 insertions(+), 32 deletions(-)
-
-diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-index 8ab6b3ea0e5..15c4659825a 100644
---- a/lib/test_hmm.c
-+++ b/lib/test_hmm.c
-@@ -664,7 +664,7 @@ static int dmirror_write(struct dmirror *dmirror, struct hmm_dmirror_cmd *cmd)
- }
- 
- static int dmirror_allocate_chunk(struct dmirror_device *mdevice,
--				  struct page **ppage, bool is_large)
-+				  bool is_large)
- {
- 	struct dmirror_chunk *devmem;
- 	struct resource *res = NULL;
-@@ -760,29 +760,9 @@ static int dmirror_allocate_chunk(struct dmirror_device *mdevice,
- 		pfn++;
- 	}
- 
--	ret = 0;
--	if (ppage) {
--		if (is_large) {
--			if (!mdevice->free_folios) {
--				ret = -ENOMEM;
--				goto err_unlock;
--			}
--			*ppage = folio_page(mdevice->free_folios, 0);
--			mdevice->free_folios = (*ppage)->zone_device_data;
--			mdevice->calloc += HPAGE_PMD_NR;
--		} else if (mdevice->free_pages) {
--			*ppage = mdevice->free_pages;
--			mdevice->free_pages = (*ppage)->zone_device_data;
--			mdevice->calloc++;
--		} else {
--			ret = -ENOMEM;
--			goto err_unlock;
--		}
--	}
--err_unlock:
- 	spin_unlock(&mdevice->lock);
- 
--	return ret;
-+	return 0;
- 
- err_release:
- 	mutex_unlock(&mdevice->devmem_lock);
-@@ -795,8 +775,50 @@ static int dmirror_allocate_chunk(struct dmirror_device *mdevice,
- 	return ret;
- }
- 
-+#define DMIRROR_NEED_PAGES	BIT(0)
-+#define DMIRROR_NEED_FOLIOS	BIT(1)
-+
-+/*
-+ * Allocate the device memory that dmirror_migrate_alloc_and_copy() ran out of,
-+ * without holding mmap_lock. Returns true if the range should be retried.
-+ *
-+ * A chunk may bring no free huge pages: HPAGE_PMD_SIZE may be larger than
-+ * DEVMEM_CHUNK_SIZE, and a DEVICE_COHERENT device has a single fixed range
-+ * that is already in use. Then *no_large is set and huge pages are split into
-+ * base pages on the retry. It is set at most once, and every other retry
-+ * follows a successful chunk allocation, so the retries are bounded.
-+ */
-+static bool dmirror_add_chunks(struct dmirror_device *mdevice,
-+			       unsigned int need, bool *no_large)
-+{
-+	bool retry = false;
-+
-+	if (need & DMIRROR_NEED_FOLIOS) {
-+		bool have_folios = false;
-+
-+		if (!dmirror_allocate_chunk(mdevice, true)) {
-+			spin_lock(&mdevice->lock);
-+			have_folios = mdevice->free_folios;
-+			spin_unlock(&mdevice->lock);
-+		}
-+		if (!have_folios)
-+			*no_large = true;
-+		retry = true;
-+	}
-+	if ((need & DMIRROR_NEED_PAGES) && !dmirror_allocate_chunk(mdevice, false))
-+		retry = true;
-+	return retry;
-+}
-+
-+/*
-+ * Called with the mmap_lock of the mirrored mm held, so it must not allocate
-+ * a new chunk: memremap_pages() takes cpu_hotplug_lock, which nests outside
-+ * of mmap_lock (e.g. cpuset_attach() -> mpol_rebind_mm()). If the free list
-+ * is empty, *empty is set and the caller allocates a chunk after dropping
-+ * mmap_lock.
-+ */
- static struct page *dmirror_devmem_alloc_page(struct dmirror *dmirror,
--					      bool is_large)
-+					      bool is_large, bool *empty)
- {
- 	struct page *dpage = NULL;
- 	struct page *rpage = NULL;
-@@ -828,8 +850,8 @@ static struct page *dmirror_devmem_alloc_page(struct dmirror *dmirror,
- 		spin_unlock(&mdevice->lock);
- 	} else {
- 		spin_unlock(&mdevice->lock);
--		if (dmirror_allocate_chunk(mdevice, &dpage, is_large))
--			goto error;
-+		*empty = true;
-+		goto error;
- 	}
- 
- 	if (rpage && order)
-@@ -847,8 +869,75 @@ static struct page *dmirror_devmem_alloc_page(struct dmirror *dmirror,
- 	return NULL;
- }
- 
-+/*
-+ * Take @nr free device pages to split a huge page into, all or none: a partial
-+ * split would leave some subpages of a compound entry without a destination.
-+ * The pages are linked through BACKING_PAGE(page)->zone_device_data, which the
-+ * caller overwrites as it walks the list. Returns NULL if there are not enough
-+ * free device pages and ERR_PTR(-ENOMEM) if the backing pages can't be
-+ * allocated. Like dmirror_devmem_alloc_page(), never allocates a chunk.
-+ */
-+static struct page *dmirror_devmem_alloc_pages(struct dmirror *dmirror,
-+					       unsigned long nr)
-+{
-+	struct dmirror_device *mdevice = dmirror->mdevice;
-+	struct page *first, *last = NULL, *dpage, *rpage, *next;
-+	LIST_HEAD(rpages);
-+	unsigned long i;
-+
-+	if (dmirror_is_private_zone(mdevice)) {
-+		for (i = 0; i < nr; i++) {
-+			rpage = alloc_page(GFP_HIGHUSER);
-+			if (!rpage) {
-+				first = ERR_PTR(-ENOMEM);
-+				goto free_rpages;
-+			}
-+			list_add(&rpage->lru, &rpages);
-+		}
-+	}
-+
-+	spin_lock(&mdevice->lock);
-+	first = mdevice->free_pages;
-+	for (i = 0, dpage = first; i < nr && dpage; i++) {
-+		last = dpage;
-+		dpage = dpage->zone_device_data;
-+	}
-+	if (i < nr) {
-+		spin_unlock(&mdevice->lock);
-+		first = NULL;
-+		goto free_rpages;
-+	}
-+	mdevice->free_pages = dpage;
-+	mdevice->calloc += nr;
-+	spin_unlock(&mdevice->lock);
-+	last->zone_device_data = NULL;
-+
-+	for (dpage = first; dpage; dpage = next) {
-+		next = dpage->zone_device_data;
-+		zone_device_folio_init(page_folio(dpage), page_pgmap(dpage), 0);
-+		rpage = list_first_entry_or_null(&rpages, struct page, lru);
-+		if (rpage) {
-+			list_del(&rpage->lru);
-+			dpage->zone_device_data = rpage;
-+		} else {
-+			rpage = dpage;
-+		}
-+		/* rpage is BACKING_PAGE(dpage) */
-+		rpage->zone_device_data = next;
-+	}
-+	return first;
-+
-+free_rpages:
-+	list_for_each_entry_safe(rpage, next, &rpages, lru) {
-+		list_del(&rpage->lru);
-+		__free_page(rpage);
-+	}
-+	return first;
-+}
-+
- static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
--					   struct dmirror *dmirror)
-+					   struct dmirror *dmirror, bool no_large,
-+					   unsigned int *need_chunk)
- {
- 	const unsigned long *src = args->src;
- 	unsigned long *dst = args->dst;
-@@ -861,6 +950,7 @@ static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
- 		bool is_large = *src & MIGRATE_PFN_COMPOUND;
- 		int write = (*src & MIGRATE_PFN_WRITE) ? MIGRATE_PFN_WRITE : 0;
- 		unsigned long nr = 1;
-+		bool fail_alloc = false;
- 
- 		if (!(*src & MIGRATE_PFN_MIGRATE))
- 			goto next;
-@@ -877,9 +967,22 @@ static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
- 
- 		if (dmirror->flags & HMM_DMIRROR_FLAG_FAIL_ALLOC) {
- 			dmirror->flags &= ~HMM_DMIRROR_FLAG_FAIL_ALLOC;
-+			fail_alloc = true;
- 			dpage = NULL;
--		} else
--			dpage = dmirror_devmem_alloc_page(dmirror, is_large);
-+		} else if (is_large && no_large) {
-+			dpage = NULL;
-+		} else {
-+			bool empty = false;
-+
-+			dpage = dmirror_devmem_alloc_page(dmirror, is_large,
-+							  &empty);
-+			if (empty) {
-+				/* Retried after a new chunk is allocated */
-+				*need_chunk |= is_large ? DMIRROR_NEED_FOLIOS :
-+							  DMIRROR_NEED_PAGES;
-+				goto next;
-+			}
-+		}
- 
- 		if (!dpage) {
- 			struct folio *folio;
-@@ -897,9 +1000,22 @@ static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
- 				nr = folio_nr_pages(folio);
- 			}
- 
--			for (i = 0; i < nr && addr < args->end; i++) {
--				dpage = dmirror_devmem_alloc_page(dmirror, false);
-+			nr = min(nr, (args->end - addr) >> PAGE_SHIFT);
-+			dpage = dmirror_devmem_alloc_pages(dmirror, nr);
-+			if (IS_ERR_OR_NULL(dpage)) {
-+				/* Retried after a new chunk is allocated */
-+				if (!dpage)
-+					*need_chunk |= DMIRROR_NEED_PAGES;
-+				if (fail_alloc)
-+					dmirror->flags |= HMM_DMIRROR_FLAG_FAIL_ALLOC;
-+				goto next;
-+			}
-+
-+			for (i = 0; i < nr; i++) {
-+				struct page *next_dpage;
-+
- 				rpage = BACKING_PAGE(dpage);
-+				next_dpage = rpage->zone_device_data;
- 				rpage->zone_device_data = dmirror;
- 
- 				*dst = migrate_pfn(page_to_pfn(dpage)) | write;
-@@ -909,6 +1025,7 @@ static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
- 					copy_highpage(rpage, src_page);
- 				else
- 					clear_highpage(rpage);
-+				dpage = next_dpage;
- 				src++;
- 				dst++;
- 				addr += PAGE_SIZE;
-@@ -1310,6 +1427,8 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 	int ret;
- 	unsigned long *src_pfns = NULL;
- 	unsigned long *dst_pfns = NULL;
-+	unsigned int need_chunk;
-+	bool no_large = false;
- 
- 	start = cmd->addr;
- 	end = start + size;
-@@ -1350,10 +1469,27 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 			goto out;
- 
- 		pr_debug("Migrating from sys mem to device mem\n");
--		dmirror_migrate_alloc_and_copy(&args, dmirror);
-+		need_chunk = 0;
-+		dmirror_migrate_alloc_and_copy(&args, dmirror, no_large,
-+					       &need_chunk);
- 		migrate_vma_pages(&args);
- 		dmirror_migrate_finalize_and_map(&args, dmirror);
- 		migrate_vma_finalize(&args);
-+
-+		/*
-+		 * Out of free device pages: allocate a chunk without holding
-+		 * mmap_lock and retry the rest of this range.
-+		 */
-+		if (need_chunk) {
-+			bool retry;
-+
-+			mmap_read_unlock(mm);
-+			retry = dmirror_add_chunks(dmirror->mdevice, need_chunk,
-+						   &no_large);
-+			mmap_read_lock(mm);
-+			if (retry)
-+				next = addr;
-+		}
- 	}
- 	mmap_read_unlock(mm);
- 	mmput(mm);
-@@ -1899,7 +2035,7 @@ static int dmirror_device_init(struct dmirror_device *mdevice, int id)
- 		goto put_device;
- 
- 	/* Build a list of free ZONE_DEVICE struct pages */
--	ret = dmirror_allocate_chunk(mdevice, NULL, false);
-+	ret = dmirror_allocate_chunk(mdevice, false);
- 	if (ret)
- 		goto put_device;
- 
 -- 
-2.43.0
+Cheers,
 
-
+David
 
