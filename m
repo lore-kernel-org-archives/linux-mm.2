@@ -1,96 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4739B606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BE92606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 21:44:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DbHlQUPr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5Z7W2ea
 Received: by kanga.kvack.org (Postfix)
-	id 985956B05B8; Tue,  8 Dec 2026 16:43:35 -0500 (EST)
+	id 5407C6B05BA; Tue,  8 Dec 2026 16:44:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 936296B05BA; Tue,  8 Dec 2026 16:43:35 -0500 (EST)
+	id 4F0B46B05BB; Tue,  8 Dec 2026 16:44:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7FCD76B05BB; Tue,  8 Dec 2026 16:43:35 -0500 (EST)
+	id 3DF4A6B05BC; Tue,  8 Dec 2026 16:44:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4E1766B05B8
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:43:35 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id C73F540214
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:43:34 +0000 (UTC)
-X-FDA: 85522142748.11.4E35155
-Received: from mta1.migadu.com (out-205.mta1.migadu.com [95.215.58.205])
-	by imf17.hostedemail.com (Postfix) with ESMTP id C63DE4000B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:43:32 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=DbHlQUPr;
-	spf=pass (imf17.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.205 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 95E096B05BA
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 16:44:05 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E5B868024E
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:44:04 +0000 (UTC)
+X-FDA: 85522144008.03.ECCD4BD
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf22.hostedemail.com (Postfix) with ESMTP id E07B9C000F
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:44:02 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a5Z7W2ea;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796766213;
-	b=cA37bvg7OUt5gEYyOYGg8TJfClRs9GZvjJrp+sLWGCItBaUUWPJK/uGy7G9/ALqU+0nw+h
-	62sIia3GHxCRllXiDTxq0w/a0BqYkf6xFPIZyzZWNqY4QwjPiCcabOiZFz2zAVLIcEojSR
-	TMEZTiv85yIjC4bQHc8XkXbcPNxE+fA=
+	t=1796766243;
+	b=HGuoaUO08qvSF+sJei63Av3oYF9yhPJSGB1pFwVbx/CNO+FeH9zMW3Z+puX/ebBwtR0Bl2
+	onRLEtgiLJB4dQaK27vunluBzJsntbZ+TeUT2w42tbWLQ5+bPxzTr5bJveS9777w0tkCFp
+	fYb2k0K7/FMC+AEbSJDP0TvZ5dPjQUE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796766213;
+	s=arc-20220608; t=1796766243;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=30ee55VJLSNMfs1cZ8X6PRTFBHIdbPXsofAuOiycLOM=;
-	b=xikKNBBCQgIn3ltZ0S5eurDkCXt9VIdwA2lxPC4ywKTqS8tU+UyXwsHuZoWQ9FBoWVwj9M
-	IVb600/m3Cg4So4xSDOYbYwRR5r64nUMI3xsvsliadxnqSmvpm4lpvE5/Q6puDmyaTLgrl
-	zymcmPkrIRexksNNcRGwYm8D/UjE+Bc=
+	bh=OvwRJTR80gLb/jr4Lf+iHlRtDfZr73gTKNvsF+Z8BFU=;
+	b=uyjMIxdyP+2X/8Jn63V8w74A14QJCe7QkKgUTkiSVXYx5ER+hzmgET92Hopiff0PDr/CCY
+	OAvyTsPwy4AnwzTivY64TlXtW7mzRJTnU2sS+Ko9zGu75DP56j3DKfArFbhvm2LQf/G/eC
+	qgYc/cYe23d0hf3Mv/6UCl5D7qJWmn8=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=DbHlQUPr;
-	spf=pass (imf17.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.205 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=EWwZ/YrEg6DooP8R1za+SSYhv4xzzihiqWRNF574S14=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796766211; v=1; x=1797371011;
- b=DbHlQUPr2p+WesPqeunA4yV0/tf01PhGoaBSXpMn/+q54xpDiKfUpMT9h0j2uzT4QRCfbw6h
- WcqCdPfnmOvHBDZb0FZQ/sFOfbtWtGP4zD053U9AJs7UPaVE3o6PefDHEVYVpXmf0RKQe6QtUM2
- fJsFT1wN7TjWweuVm4SnAdG4=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 39c9c5e70c31326f;
-	Tue, 08 Dec 2026 21:43:31 +0000
-X-Mizu-Trace-ID: 39c9c5e70c31326f
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 13:43:29 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
-	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for cgroup.kill
-Message-ID: <axh5roIsqZNBvXkO@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
- <20261204184041.1489976-12-shakeel.butt@linux.dev>
- <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a5Z7W2ea;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 340FA611F8
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:44:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C6BD1F00936
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:44:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796766240;
+	bh=OvwRJTR80gLb/jr4Lf+iHlRtDfZr73gTKNvsF+Z8BFU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a5Z7W2ea/lFq8LcKvGaqITAtqONF3p5VnyOl4KX/ZbzJQ3Kx3nJeC869qxcayG9z8
+	 iw8hqhFwtfBVrBYTWs9IITqiv3eYuGCF5M1Ze8Teg8Di0mmuINJprNbJJP0fur6Fz2
+	 MdiEfJUKuYypwEN1m7o6tEklGRr1+gBwRRfM/x9L7+bcf7PEdXbPRY+Zv5akM1yt56
+	 yyJaWjVXxb/IGb7UbqC/DAWOkvecXOa8XVkm+Jx2DYDH2lkFcuCkuON2yde9pmABzI
+	 ABY84HDFl8MqHezRmxH90sArvYMAHq2CaRxf09GEFkNkIrCr9vf2R1uumTg9I/UFPO
+	 gNrVL7ptwA9mQ==
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 47B1D198004A;
+	Tue,  8 Dec 2026 16:43:55 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Tue, 08 Dec 2026 16:43:58 -0500
+X-ME-Sender: <xms:GnoYa5hh8JlBy5V5ROK8KG6YDLG2VV9jpW2s9xyD_vv3rPimMe_DLw>
+    <xme:GnoYawFh_Jp0rjVYKOa_xO3NL7TYCCNByfaxrSz6hvqUjAAX4SwNY0qXyyC8adUn8
+    8ZIqikAPoIhosPDBbChWWXUSIsGo5TSg4HXiT6Wbks_EuHYptxy-Hl5gQ>
+X-ME-Received: <xmr:GnoYa3M5XYBvxldayz1OYFqgd3TSrP8GO8QhpH5VV44F_B2RhHTAoQmmA1s>
+X-ME-Proxy-Cause: dmFkZTE9SCD45s1J/A1ovFZQ/6KExZi2+/ELhzLA+OuzXh8GGhaRZ89xm51wi08kJ3QAg+
+    XAe+uxeZPwybirzpeCw9TgTPOYHaqvCVzUxfyv3soMSi+/P0Qk0w48C7ASK//nrRpyFEmu
+    jk1WrA/sZqM6tHzW3aBs2mZGRU/w3FJ7BQ3lNBH0iM7j5U1oAU2sQT6meNvVTDpFEdacLz
+    jVqy46kp7ckTQn+zWbNaD/wPhoRGJIpCrHGZ8rTCp4cdH1bPXvDNL4UwPMUmj2P8xbIwVY
+    FCDGZbYanqP/qM4n/qmKiLkfHV7+i2owHJGQZ6PXDiN3eFgy3v8X5W6JVUBuTdRPrxkKHx
+    f93ONsBjy0TFVmeDks3IswZOLrfOn+1QXWY8rwJCbEn6fT/wVxXSU8ng0+tJhCR/nnbRlF
+    P36YgFOieXSiW51Ozys0zFqg9pFi2J6791yAtq3YduANAd8ccMKGWoI3xWcKUFWjzkjo9x
+    xXf796D5SLifJYaNZ+WcSZ4R0K3/Ghh0xoR6l9QQrMCg19voa7gFj3yX/NJTetWxyrKAEe
+    gTYFWSSqgxHA4bWOP9QBlrOAujYvwatHMaUkkQ1M+J59BvR4Gzxg9ADo8UI7D3lJijTqU5
+    nSjeu6cuAKrRSD54IvJv7U8oMuwt0+vm7CB583JG/zKtccdCPJNuoFSqzZDA
+X-ME-Proxy: <xmx:GnoYazM8KMX86Zy3eisl50heYdfpPrY2qR2DkU3L89BO6838GwPHfA>
+    <xmx:GnoYazXRTWxa1Y83PqIrN0LVDu5JnosbmyR9RJaaz3UNaXJh_LDGVQ>
+    <xmx:GnoYa-uzF60DHXzTdEPDzCmXbuEnj3THWXI9hTS4XafOzSwdw4XDdw>
+    <xmx:GnoYa81OocnAkzK4Lb9H5xveJUXLZopBYZxTESa3hmM33NpqilQcUQ>
+    <xmx:GnoYay46mUDmaHiS3GDAG9AIKqAsGCyGIsVJ0ielY8jGmHscQ5LqGCMn>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 16:43:53 -0500 (EST)
+Date: Tue, 8 Dec 2026 13:43:52 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Rik van Riel <riel@surriel.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, Dev Jain <dev.jain@arm.com>, 
+	Qi Wu <shijing.wuqi@linux.alibaba.com>, Harry Yoo <harry@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Mel Gorman <mgorman@techsingularity.net>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, Dmitry Ilvokhin <d@ilvokhin.com>
+Subject: Re: [PATCH 0/4] mm: page_alloc: compaction_capture() fixes
+Message-ID: <axh5MrOuj5xRJfvX@shutemov.name>
+References: <20261207182441.2810512-1-kas@kernel.org>
+ <23dbfa903f133a435079f09f213644486dd7678c.camel@surriel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/mixed; boundary="i4yqahi43e5jjpgz"
 Content-Disposition: inline
-In-Reply-To: <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: C63DE4000B
+In-Reply-To: <23dbfa903f133a435079f09f213644486dd7678c.camel@surriel.com>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: znk5o4dbem1a1g9pbupmk13s6jtjnyig
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796766212-253600
-X-HE-Meta: U2FsdGVkX1/LiIfan2cajRv+M7dKiVL0EjQnH5bLTVjRx7GMQqkTsJwUI85nSzBX5WCIbB1NWbnR5h44dCDVqfwK3mtGijIMI9h2X9n/WLgAxFXSi8EuYEnoeTwf5HHglT+r96QP0un65ddJwR3UkJRrfYKDbrDbLSFfC5eNOTlZVpjj9UkqBM0QLjfQw5Lf2XQ+RW7ZKOySbcpOO07WhxzQvEn0XCprViR7R+rPM3p4pZnf0Y4umgyFhkDvYx35Xc3nlN0wiLPcm4AoEnTMhNmBhEM/csoll6xjjjOQ/LR30KE21lZ32ZRx7CyKPcfbnEaY8rRL6cQDnR+c8BmQLmOW9ClKu9FI3k+b8/Uv0GPQ13xBawMG0nD+j42ag981f8kTSynvUhtJkE49TMetGpRlqIM8Zoa89u+ZpIFmJzgPKhS8gZH4OLDDdshLd8DcPYzcHNc5L65t6EJ2b2mFojvbcRDiyPhT7Az7ygMx8IAGZ6NcFXWIMzEqpimtNnz3ZoYH7SBfn4K3apcNjbJ5n2sSQuoitZsxxk1BNlEJ+YtmtPUFgpDwCdHjWw6YaGnwVrX3bw+2AI0NkZx6OjOoORUtmdB51EtUGJbJkkpVyZkmar4wL1dGw19heuf4MiEoXFyJEcnJFJKow98E7HJQx/SMK/Bp1bm7oCxCIspFiyrGJYxbsLVGYd6J39/EVZoFvwQbH0NcKV4SmdfWC7YboJgU4p2asC2BWS75oRdC4N2s1SDBZtef02mByZYZx9XbY26gCPRt1NRm9n9tjbKnohPBhAU9GPtgdmoyOH/ThNWFIXPq3fH0fnT3JzVUC4qdIAhYszgVPZMwyeHb68g1MN4RxBHouqeDs2jzbNP4LDBQdXZZDc5hqWSFQ21CElDOxcD8wZWEZdjb0GED76Jminwr/TsOfShK2cHMeFp6lC/J4c5eXzrduO7Ucuy2B1AUV97YcmdIV2JnVI0MnQM
- w7qcLDeF
- T9MckiwslQptspzIYO2EoFrqqrIp+kfHgKr0dV8y5P+AlJRcMS/wVDqogkRnR1FCMMoFiQkQVdNghS/PFD8LN6j/ihQSq9J4VBfm2Dr9E7sUWg6gTYEzeyMr6PfvsHjMFg6a4MrALp1qud5YE4C46NRPjtk6HsAQ71z8VQAP5idGCA12+f/hpLusyLe9rIc6lbs6uoK1AxAC3InY9ia1CI/aWd6YGuChPb6nY9CZt9Nv/7Tu4U+AzoXtN6NZteHZPSDmyyoFEjjIpjz5W/xI7y9gYFD0DK9XKgZbx1K+Vt1hFlfKtDZytkfKKUHOCSf/UDSoBHgAvA3UmuXy7hmYkP5r94xu2x5OUrBFD5dyFUm6pySGwGxWBxiMIqR+vjQPran1UvjVyaFMVBWwSl+lNkecyXppAtMVONWaVZMxXugLzFgXBqldogyMvG1txhSUvzX+bPDfNYiu9HpN80NuwUmjirRnYV+mMrsGVf+ImZs2po4PPBwcW8tXqBQgyifGGYXV7DuJZmokbF7QhgO3BbgSJCQ==
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: z5e9scw5mpsgurc13ahbqbu4kbru73mi
+X-Rspamd-Queue-Id: E07B9C000F
+X-HE-Tag: 1796766242-930619
+X-HE-Meta: U2FsdGVkX18wIkXHMr5eueJj/gyxcUlf1yvM6QvLkDXvGn6l7g/AhCxt507Y2U00IBIMNHWHhgb0UFT5XqNjC3e1gO4rcku6rWFfF52rhjZF9MjPw9nWDtQ2p1s2X0T117po5/QlPP4eO3CLgiQmF7h5hOSBqGoNP25Ps9v0SZhXGzCU2zlyGXMKcXX141w0x5mNrXA8KXoU8WIuT3XSsQIXOO9L+tKQkR2A5xhvhi9IUXhEbs9P6jW0PPa+50JY5AgPObeKIT67Qy7mz4X8CeUV/+Hq/USG+Rqn/tEjpjzkPzVv4457ZHqe1lQBUof5pFYPY826zApmROOZXEibwLMKeQHelZS9I/WNXq4VXDsHyYnFdvMlUqqtA4F9bjI0ZcElEhnQ8r+u9uuDCEafI88hklKM3q3+fFadklmWkTteKn8pKipUuPEi08aaSomF7rAd7lI39+Yuwket5Bc1V/K39iEH7SMI/5SkhZQFfXTbvZPlf4wz+F2hL144hifYEfcnpW/RuKCa+HRyewvidr2EXu10OHX9kywIkdwX+IrptELma2HhyPtI7jU7PFmJPhJYNTPZ5jSRKd12+UbaLvJYVZuM967Moxc+WS9nF0/GxQGfZe2vOprBanqcFdn+qdyLA51QRcHlwcmXVIeCwmwViOsHK2cvl1ymJh0QczS5//K7uh5fEDrl2qd4SK9TkN3pGRCiS5Kig2/zbFiezn+XFAY3iqkaQavQJvJz7+qucK8cKsjnC95Fsk2N02lkoV2Jfmb7T/lZgIqg9QhzbxTRu2tMDyCpjdp0cQS7lmH3yrfy/tf+Pi7zpOUuHp2oo6y3P7Vr3ReIeetBq3q1J0xMfBIgJCsGX/yIx9z4zSY8wwHcJMiIjXs9HRdW5LqnH2bJqYObKG3fof+7mcKGei4+sd5iZv7hch3xJ+OJAcymEc5K2m7i0GoLQrtLCmRMtCEnksVrZJys9379bYR
+ t+aqg7KC
+ RJsCQXlYViEkUBXKshNy51vKKhvoygqgnVdCbTjo1QViK7x397HldDO9EONvbwBG9DRCUiZl1QS13GhUfmvFcXvShCrC2pOjAKUTkj+XWIsYIRnMpt+xJLnT+KonGwqLvfMROqaVkiOm+sws/4644s7WeUkD0CslCoTchq4KrggOEIPUYdrNFYMo8Q2VxjuPxdoc8sNuDixASx7yl6WRMvHujjNcXWfT21bo1MKH5YDXlc0/p3/Q/3GHlxg2UOTFS9bWp/9cduXtDkJxSU9gpqvaVBilUWtUvv6lFlONSJjODYxyxWx4GfNFSVP01tjtPsRUSVIEFWfJhUsk4sLN2fWLC9efVNXT++zze83jBeDbL833708oKSa+dYNikTzbrpiSHN3xCY0q19fen+bJxwFkZbqxycXIj6UVii0hygocz4YW4VnSJNJI+dTwMROrIk3nfj573GFc3hJoy83P6CoFKrmhBn6JsqeuGiiVRaXnUaHk5HP39zBfKIxie36lC39hK4uTRjGNmVKgT7uJeZALpmsmOfQx2xtw7hfQyUDF89WiO55pmteyNxJl685VCpqLQciew2SpqzBJWoTiCyQSB9ulW/jlUQfV1mjSfFOzhekbzmkbSykN3Vh1CQcIDsevvQZ6XzrNSGEO6qH/k8VUAzM9r4akhImrDOlgEv6IyN2gZyYHgc6nkPKJAjlveBseJ423DFrmFP5A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,78 +129,197 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-Thanks a lot Tejun for really awesome suggestions. One point below:
+--i4yqahi43e5jjpgz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Tue, Dec 08, 2026 at 08:14:03AM -1000, Tejun Heo wrote:
-> Hello,
+On Tue, Dec 08, 2026 at 12:21:11AM -0500, Rik van Riel wrote:
+> On Mon, 2026-12-07 at 10:24 -0800, Kiryl Shutsemau (Meta) wrote:
+> > 
+> > Rik, patch 4 also covers what your RFC 5/5 [2] does: a non-movable
+> > request taking a whole movable block.
+> > 
+> There's some fun stuff in that area.
 > 
-> On Fri, Dec 04, 2026 at 10:40:40AM -0800, Shakeel Butt wrote:
-> > cgroup_mutex kept the cgroup and its subtree stable, and blocked
-> > migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
-> > kill. Replace it:
+> Running a web server benchmark with defrag_mode=1, I
+> see an average 25 unmovable/reclaimable allocations
+> in movable page blocks, every second!
 > 
-> I don't think we need to replace most of these. They were extra semantics
-> that we got out of holding cgroup_mutex. The only guarantee we need is that
-> every task which is in the subtree at the time of the kill gets killed.
-> When a task moving into or out of the subtree, whether through migration
-> or CLONE_INTO_CGROUP, races a kill, the order between the two can't be
-> strictly defined and either outcome is fine.
-> 
-> The same goes for a switch to threaded during a kill. A thread which joins
-> the cgroup afterwards is a task moving into the subtree, and it's fine if
-> its process gets killed. Refusing cgroup.kill on a cgroup which is already
-> threaded or below one is enough.
-> 
-> So, the races that need covering are forks and migrations within the
-> subtree. For migrations, can't we do something similar to what we do for
-> forks: detect any migration within the subtree and walk again if there was
-> one? Migration is a cold path after all. Something like:
-> 
-> 	/*
-> 	 * In struct cgroup. Changes whenever a task moves between two
-> 	 * css_sets which are both in the subtree.
-> 	 */
-> 	seqcount_spinlock_t subtree_migrate_seq;
-> 
-> 	/*
-> 	 * In cgroup_migrate_execute() and, for CLONE_INTO_CGROUP,
-> 	 * cgroup_post_fork(), under css_set_lock.
-> 	 */
-> 	for (i = 1; i <= min(src->level, dst->level); i++) {
-> 		if (src->ancestors[i] != dst->ancestors[i])
-> 			break;
-> 		write_seqcount_invalidate(&src->ancestors[i]->subtree_migrate_seq);
-> 	}
-> 
-> 	/* cgroup_kill() */
-> 	do {
-> 		seq = read_seqcount_begin(&cgrp->subtree_migrate_seq);
-> 		/* walk the subtree */
-> 	} while (read_seqcount_retry(&cgrp->subtree_migrate_seq, seq));
-> 
-> All the signals then come from the writer, so cgroup_kills, the writer pid
-> and the forced SIGKILL decisions wouldn't be needed, and neither would the
-> EBUSY on the switch to threaded and CGRP_THREADED.
-> 
-> For forks, kill_seq had a single writer because of cgroup_mutex. Maybe add
-> a per-cgroup mutex which __cgroup_kill() holds while walking the cgroup's
-> tasks? Then, kill_seq can be the seqcount from the 02/12 thread and
-> nr_killing isn't needed.
+> I know a lot of those are freed pretty quickly, but
+> over time this just ends up spreading unmovable and
+> reclaimable memory all over the place.
 
-I want to avoid any mutex in this code path as I plan to expose this to BPF
-based oom-killer. I will see what I can do here.
+I tried to reproduce it.
 
-> 
-> AFAICS, cgroup_post_fork() then only needs to test the kill_seq of the
-> parent's cgroup, for CLONE_INTO_CGROUP too. If the parent's cgroup was
-> walked before the fork sampled kill_seq, the fork fails on the pending
-> SIGKILL. If it's walked between the sample and the child being linked,
-> kill_seq changes. If it's walked after that, the kill is still running and
-> sees the link in subtree_migrate_seq. That would take out subtree_kill_seq
-> and nr_subtree_kills too.
-> 
-> Thanks.
-> 
-> --
-> tejun
+On a 16G VM with memory filled and fragmented, and tmpfs create/unlink
+churn on top, I see the same. Most of them are requests that cannot direct
+reclaim: defrag_mode drops ALLOC_NOFRAGMENT for them right away since
+4c0ed883e051 ("mm/page_alloc: fix defrag_mode for non-reclaimable
+allocations"). Here that is GFP_NOWAIT mmu_gather batch pages on munmap,
+GFP_NOWAIT maple tree nodes and GFP_ATOMIC ext4 extent status entries. The
+rest fall back after reclaim and compaction fail.
+
+4c0ed883e051 was about GFP_ATOMIC, but its check also lets GFP_NOWAIT
+fall back, and GFP_NOWAIT callers have their own fallback: the maple
+tree drops the lock and retries with GFP_KERNEL, mmu_gather flushes
+early.
+
+Limiting the drop to __GFP_HIGH (diff below) cut the fallbacks by about
+90% in my runs where compaction could still make blocks. What is left is
+GFP_ATOMIC, and GFP_KERNEL requests after reclaim fails.
+
+Do you know which gfp flags your fallbacks carry? If it is mostly
+GFP_ATOMIC networking, this will not help much.
+
+For the ones that fall back after reclaim and compaction fail, the
+question is why compaction could not free a block.
+
+Johannes and I discussed a defrag_mode=2 that never drops ALLOC_NOFRAGMENT
+below pageblock_order: a request that cannot reclaim fails, the rest
+reclaim, compact and then OOM. That makes the problem easier to pin down:
+instead of a fallback you get an OOM right where it happens, and the
+report shows the caller, the gfp flags and the free lists.
+
+I hacked it up, the patch is attached. It does take these fallbacks to
+zero in my runs.
+
+The __GFP_HIGH change:
+
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5002,6 +5002,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 		 */
+ 		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
+ 		    !(gfp_mask & __GFP_NORETRY) &&
++		    (gfp_mask & __GFP_HIGH) &&
+ 		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+ 			alloc_flags &= ~ALLOC_NOFRAGMENT;
+ 			goto retry;
+
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
+
+--i4yqahi43e5jjpgz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: attachment;
+	filename=0001-mm-page_alloc-add-defrag_mode-2.patch
+
+From 03fc9664a2a78dd4acf28864f2f9f62472d1f4eb Mon Sep 17 00:00:00 2001
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Date: Tue, 8 Dec 2026 13:33:40 -0800
+Subject: [PATCH] mm: page_alloc: add defrag_mode=2
+
+defrag_mode=1 still lets a request below pageblock_order take a page
+from another migratetype's pageblock:
+
+- a request that cannot direct reclaim, unless it is __GFP_NORETRY or
+  does not wake kswapd;
+- one that can reclaim, once its reclaim and compaction retries run out
+  without making a block of its own type;
+- what never carries ALLOC_NOFRAGMENT: alloc_pages_bulk(),
+  alloc_pages_nolock(), the reserve attempts of PF_MEMALLOC tasks and
+  OOM victims, the last attempt before the OOM killer and the
+  __GFP_NOFAIL retries.
+
+Each of them leaves a mixed block behind, and nothing reports it.
+Finding the callers, and why compaction could not make a block for them,
+takes tracing.
+
+Add defrag_mode=2, which keeps ALLOC_NOFRAGMENT below pageblock_order on
+all of them. A request that would have fallen back fails instead, or
+goes on to the OOM killer like any other request that reclaim cannot
+satisfy. The OOM report then shows the caller, its gfp flags and the
+free lists. Claiming a whole free block of another migratetype is still
+allowed.
+
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+---
+ Documentation/admin-guide/sysctl/vm.rst |  8 ++++++++
+ mm/page_alloc.c                         | 18 +++++++++++++++---
+ 2 files changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
+index 3cb0138e850c..c315cb20516b 100644
+--- a/Documentation/admin-guide/sysctl/vm.rst
++++ b/Documentation/admin-guide/sysctl/vm.rst
+@@ -156,6 +156,14 @@ defrag_mode
+ 
+ When set to 1, the page allocator tries harder to avoid fragmentation
+ and maintain the ability to produce huge pages / higher-order pages.
++An allocation still falls back to another migratetype's pageblock when
++reclaim and compaction cannot make a block of its own type, or when it
++cannot reclaim at all.
++
++When set to 2, an allocation never takes a page from another migratetype's
++pageblock below pageblock size.  If reclaim and compaction cannot make a
++block of its own type, it invokes the OOM killer; an allocation that cannot
++reclaim fails.
+ 
+ It is recommended to enable this right after boot, as fragmentation,
+ once it occurred, can be long-lasting or even permanent.
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index cd2c80343778..8cca7700c0bc 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5000,7 +5000,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 		 * Not for __GFP_NORETRY: those have a cheap lower order
+ 		 * fallback, so failing beats fragmenting.
+ 		 */
+-		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
++		if (defrag_mode == 1 && (alloc_flags & ALLOC_NOFRAGMENT) &&
+ 		    !(gfp_mask & __GFP_NORETRY) &&
+ 		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+ 			alloc_flags &= ~ALLOC_NOFRAGMENT;
+@@ -5111,7 +5111,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 		goto retry;
+ 
+ 	/* Reclaim/compaction failed to prevent the fallback */
+-	if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT)) {
++	if (defrag_mode == 1 && (alloc_flags & ALLOC_NOFRAGMENT)) {
+ 		alloc_flags &= ~ALLOC_NOFRAGMENT;
+ 		/* Retries went into making blocks, start the fallback afresh */
+ 		if (order_defrag_promoted(order, ac)) {
+@@ -5296,6 +5296,9 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	if (unlikely(nr_pages - nr_populated == 0))
+ 		goto out;
+ 
++	if (defrag_mode == 2)
++		alloc_flags |= ALLOC_NOFRAGMENT;
++
+ 	/* Bulk allocator does not support memcg accounting. */
+ 	if (memcg_kmem_online() && (gfp & __GFP_ACCOUNT))
+ 		goto failed;
+@@ -5522,6 +5525,15 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
+ 	if (!alloc_order_allowed(gfp, order, alloc_flags))
+ 		return NULL;
+ 
++	/*
++	 * With defrag_mode=2 no allocation takes another migratetype's page
++	 * below pageblock_order, not even from the reserves or before OOM.
++	 */
++	if (defrag_mode == 2) {
++		ac.alloc_flags |= ALLOC_NOFRAGMENT;
++		fastpath_alloc_flags |= ALLOC_NOFRAGMENT;
++	}
++
+ 	if (alloc_flags & ALLOC_NOLOCK) {
+ 		/* Certain other flags could be supported later if needed. */
+ 		VM_WARN_ON_ONCE(gfp & ~(__GFP_ACCOUNT | gfp_nolock));
+@@ -7087,7 +7099,7 @@ static const struct ctl_table page_alloc_sysctl_table[] = {
+ 		.mode		= 0644,
+ 		.proc_handler	= proc_dointvec_minmax,
+ 		.extra1		= SYSCTL_ZERO,
+-		.extra2		= SYSCTL_ONE,
++		.extra2		= SYSCTL_TWO,
+ 	},
+ 	{
+ 		.procname	= "percpu_pagelist_high_fraction",
+
+base-commit: ec6c8a0ab68ef39ba62c8965c25571f34380797a
+-- 
+2.54.0
+
+
+--i4yqahi43e5jjpgz--
 
