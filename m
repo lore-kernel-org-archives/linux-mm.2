@@ -1,75 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DEFA606A338
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A1F53606A689
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lddo/RdL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnMpVsu9
 Received: by kanga.kvack.org (Postfix)
-	id AAC7A6B062A; Tue,  8 Dec 2026 09:57:49 -0500 (EST)
+	id B49B66B062C; Tue,  8 Dec 2026 09:58:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A84036B062B; Tue,  8 Dec 2026 09:57:49 -0500 (EST)
+	id B21DC6B062D; Tue,  8 Dec 2026 09:58:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 99AA36B062C; Tue,  8 Dec 2026 09:57:49 -0500 (EST)
+	id A10946B062E; Tue,  8 Dec 2026 09:58:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9258B6B062A
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:57:48 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 322C31C47A5
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:57:48 +0000 (UTC)
-X-FDA: 85521120216.13.D83962B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 7A5A51C0004
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:57:46 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Lddo/RdL";
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 78DA66B062C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:58:02 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 139B2A0BCA
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:58:02 +0000 (UTC)
+X-FDA: 85521120804.14.3148617
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 42B181A000D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:58:00 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nnMpVsu9;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741866;
-	b=e3pPePnqJiMBE4P3VoGmYA27Yyykr/0Zgup7Y1dEOhm3gkdE/tLNJkILPx5HAW1Pvu5USV
-	wafb2fLBRE0RFCQ0p14E8MR1xo2w/zvWZH2fF0cPM1pCtOdqfXnymuHMYNnR5d63ojyr9W
-	hEVZ/Bdp773y5N+xEpeQfAVs8vKD7V4=
+	t=1796741880;
+	b=PfG+oL6OmDx7K99HlMYX5jGpEPrNXMmmkQgzi38XL7tdKuMJgydqwAlHUu4keji5ZUiDOJ
+	qfwvkhur/e+RTmVLqVCzwtY5EF70+Ptmh+n+DK85aghoU9oeY9KbWo7iw92OcK7W0jrhXS
+	ze1LBq3sU5uSCD+q/0AJ7FVsjMibObg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741866;
+	s=arc-20220608; t=1796741880;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=h6LRbYqNp/e2cU/MhR/9lLysyy5MR/s6d51otWb5eUc=;
-	b=U4a0/ZItykOU7S7qiYwryMQteLa5kYr81wBjEy8oDuM8KaDZ2GqxeZbSgi9aDrxGzOludo
-	70Bs7CZJnQQeQ0mSsNm+/xnTq9XI71TlA+zIW/lH/96Ztd0OqtAjHz9M46tCNvH65XYc9N
-	fFLJJI7wJrSEH6SP9HoB8o0fUNr0p6s=
+	bh=jwCTxS6b7J5ZnQpRa8NK03gxSiePGGMK3fEGouNnmmg=;
+	b=l1dPEg4KvI5ZPyHoSYya813WyzxGrp8aUXrpzN7SMN4b84XXE4q3gW0+ikY9KwB+Ok3jlM
+	e/+lO47Rq4Ke51MZerEmO42DL2CaK7GFO8WQCGfzHNGR84xmGmAeSUcDzDrICCwkVb7wWV
+	1n+UYdZPcNl+YdFEINQKq743FC1D/eM=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Lddo/RdL";
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nnMpVsu9;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DF65F61D82;
+	by sea.source.kernel.org (Postfix) with ESMTP id 6D3CD4582C;
+	Tue,  8 Dec 2026 14:57:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1258E1F0092B;
 	Tue,  8 Dec 2026 14:57:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41FAC1F0092B;
-	Tue,  8 Dec 2026 14:57:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741865;
-	bh=h6LRbYqNp/e2cU/MhR/9lLysyy5MR/s6d51otWb5eUc=;
+	s=k20260515; t=1796741879;
+	bh=jwCTxS6b7J5ZnQpRa8NK03gxSiePGGMK3fEGouNnmmg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Lddo/RdL82e/OFlMczTBBFHnsE/O5z5lVQiNKo89l7bJku1nDmteD2QuW2UTFyosN
-	 Ohck7wxdVIiMaXr1nilDc0ZbclPMppbYP75O0SGOguryWe4R1RdHRjaJ6fx3Z0Gf6s
-	 IW0mQDTBXavycz1LM9uy0LXFIgW7ZZ3BMTgjQQ1Tmme/ZBrSqhuD5EdgRUv1wEmL75
-	 EBItPSknIdP88FjQJ830X2xuh2SR1vqufRfInQ+FdARrWx7PdwlgugdeB3ivii230n
-	 pOAF+VVSFEHrUvkn+UWsJ5SVcuXLeJ/miOapq3dNE59kuJq0l55fi5Kc3kFWBxgG5d
-	 FymuILGDdpkVQ==
+	b=nnMpVsu9jC56pWAKReoUOHhQoXqmXaGfrCwX9wEdiJNxayVu2lxNx8EPDORWXpKnH
+	 vsxdGTM9L49kOWOUEnLeTu5dEK06RiQyJnemIwQmE5si2S80Tm/bEIehXAU2JZCgxK
+	 uW3JEHWTZNjk3f7veNmXBop0HJ7maa/J60RgdPAl9AcaikjiMaRD9082dJNWxoEpdY
+	 YkQYVcSsXCxrduoi/jQTE4thyoDT27kpcVc8BNH1sPUJj/3+ZMllhKxSVMXB+qhLxF
+	 SwrB+MSCHnO1IPpfbBCiqLLQsORMjUP8X41MjbMKuoVKMD3OsrSFdHuh0k1ZQFl8iH
+	 k13QbBtoFCicQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:22 +0100
-Subject: [PATCH v3 30/33] mm/hugetlb: stop accounting HugetlbPages once PMD
- tables were shared
+Date: Tue, 08 Dec 2026 15:50:23 +0100
+Subject: [PATCH v3 31/33] mm/hugetlb_cgroup: track in-use folios per cgroup
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-30-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-31-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -113,26 +112,26 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3230; i=david@kernel.org;
- h=from:subject:message-id; bh=DwV6T254BuOQmhDkjlexBFgOWAMoiVN/z8EeCLW2x30=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJKWYN+3h/X+0eePNBAf/HUE2i/ff/nK28qNi1XoB7
- e2mK440d5SyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjAR57mMDKfaZ8evsr4a6LbN
- YZnFRxbOnF9yU8p57CXnG0p72p9NV2RkeHhkwsK1y/KWcK+7oWDJMDel0OOmxA3XsC+yp5W41Rc
- JMwAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7085; i=david@kernel.org;
+ h=from:subject:message-id; bh=xuiSoWuaP7qqPBDxfzksW2Qv5BB2DjVyBMOZR0v8WLA=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJKX0LPcJxa2OW9vGHJRzNUFw06sn4vo9jjanjtb/S
+ ONTZN7VUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwEQWT2RkaI5ffdkgd2Pa4VnM
+ 8q8tT3utem7bIxb08vmjjK0v3Wv2n2P4p9a9K1/UyuDVVYcWda1dSUXia2W4ZzZ5K9ToV/+f+vA
+ CEwA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 7A5A51C0004
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: ijof315wxw9j4i84n1hq3hrb9s1su4cg
+X-Rspamd-Queue-Id: 42B181A000D
+X-Stat-Signature: nyydcj8egm338bbptb6cjfewdyga95h8
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796741866-141262
-X-HE-Meta: U2FsdGVkX1/0edKY+xKy/qFqFsJepd1rKvEMT1anZpVUCimB5Nh/biu9ysJVJAPSwpVaFs9mohNgShGfVwv/Yzg+L/tQHmnGfvSw+nsxGe2lW0wRvEjGhBoXkMz+9YGVuwssSKr8SBd1YTxmzTOpuRUGdcoMwi2FRi2CyLHvn123Wb6RZtWwt9To2pEaq2cbyaFuaVkmaGxp6+jWZbCIxLkPGnhlWGDL9m33rf1QXA24tda4Ol2++Hh6MteJPWf1G6/bRxk2kpGGU7WhVmExrzpzqP9a7x/wfViuuQF0hbJBd+h1yDsFFlOk8P2nH+XGXrr4y0vCeQWX/Wfyoel3dUGNUz/6DS1WEjEz9C7/h5my7t6Zh5TS/5SrqGyuk2MuJX8oTXVQsOAWpVVOyQbCy/dW5f3thB3jRAAEgWUAUE4y54nwPbruTEvglbRVns6h9zW5m6BXsIFP4Vmz2sptYBD8JN8sQtcBo68hIvVJIQbns8T3146/kk1B+6VmHQTv+gK27VPfxMdM4UY+U1d0t3UOKmMULAmuXcYsJCEmjZWiiuqNfcq+xdWOh3gz1GtOFgK5zoT6EropGsUvhgzCkXyUvBtFZUNSOOXkQCDGyVr48dfaPBxYBdWhz8PeKV5tLAQ3XFIsyGo0F2eRwBn7D+0Ct5LxGMLJTREQPX+frhFkFSQF3gbRrEsHH7jzJ0zMbeOmFhPgg0Saoy+abikNOHHwE4f+mf3oGcihFiWv1Bk56T6QIY8owB96LYM/fJT5Hr5pDmk4zvNVnkGZnnrDDkqleOv9dFzOXKw51fReQPwEpdr/HTMWMiCpXil3O1Vi5emGFsictHmW7RZV/a7bHRQF4qLP+lFc1fg12Pq0irebRAiPGnG9oJIaCUlXmr0KkISNP/Ufs89zRBuVMc9m3SkK8PX5OqQAAeIo2h1mMTRXlCglGWte/u2wfeUjP4aJpsF8Gy2zBFjf5YKGAXM
- pb9aoMRV
- Zc/hScgUeENYRZePQTnbxbIp2s+BbSN0oDFqU42Ge5A0CDdzIanaKcsJz1T0+YB7RUPTuPYmBVmX0c/pXoG8ubYCc3FS8iX+94UMm9DyoF+ju4Zd+n3Re/sg+0KO1ghz6aaDdTTPpKt7FAajTUMWLoFm70xouHigTcL420rYagfU2dt/57RU/oi0w+l9cbCYbtzh9rDGwjn+ttnkcgb3tajSdaw/dpUAt1fTJ7NG5Q1EFTMoccDETKxr/Fhrr1fKZKC5n8pmmOs2CuPnq2sj84nfNbhsjSfJU9tr64/5aFI/s4CaGasKseQEpIHJKpvZjN4q3HgzrMfbBgbAkQUm9x+pKVFqfRsLPGy6sDXdp6yoQUGVSoN/En7u9Y6yWhr+7hJcC6ZqxvW0WYUdxpLnV2g7+aCFypJwwf/bwE44ozPNxrKybgSdpWL55/O3pEQgk5tjdiqL8QQaozU1O/0fxVi3hhJyHY57QNmWcAWdbTK66flautvkNQSxVtMguX9AbRCX3e4V6/9V20femuuWShwI+H2RZKvxexZWqTTnFp6eFkPztLEqBy7zUsUhrgR94zMGz
+X-HE-Tag: 1796741880-219339
+X-HE-Meta: U2FsdGVkX194BdWZcmTtjv6h6pk+0M3av4dmMHUXuW3lsQl/QSt9L6saLUBp0XWBiM5BCcWHusLyUgFlPvX03l6tbD85+2a5Q1GV/njjFS2wNFnXL8ZsZeiOLdXId+49CbaqYLxphL6cvpNOu8jNzxDNFeGxSrFdHpuPBq0yCH6l3r8OVpaeWEkkbWwPgkmnPEBqferNTlTisGqOLt5nyzCHVfBLgZB4Mf1bpEy6fLH9bHE5nRLih7gHEAa8iaFMtB+j96y1AJYqIrZvCbUNTRkgBolpWV2InnW9wRz9HP3CpvRe+tSWql6S7Bp8rVN4LXB+kGgWFHLQcfGHreK+zu+m9F01UI6EEG2z/kCdj0CpSOyQCWGhdgaeaCDxzJxJ4XzTplcc2AX9ZM0QLN7iBqT8OCVHRxu55cM0S5C2oPJkmlANA9bKdo3RRCgcR5bNe/Mb1/BDWP4Fd0zAxqUVZ+m0qQbNKwXdl8l4lfDymV3yUZshM7oG2wZANCcq8gEuj5wEoikby1VuCiyoJnoLGSdYuvpqLlQa/xHjddAvuRifPO3ZIzFUepWQ/lDOsRpRJ62NFT9HAbO5ptVniq1xjR3238yNdnA9nq6jePUMnb5ik/wXTWByiF9ddG+ZJkYiAT2cjWbqmzrk0H6X5o/vB9Di26BC+R7YNyIMemLOsjLrrvJvxdnl5TcTBNVGUye/LRvwKUL5Ejl2uPqtIflToLzIxYJwAoLmbedbGIlENrT7K3Baf7BkoNVi2mq+utzuDdyeLBPMzbgmjD8/ok7VsbeHZ4t6NewcXM/qYcZ++N+86m7ibwbu318UgYO4Zqn3Zudz1jXTIEYk02/Addp8GreDAKQVlKRylt2xPWmBWoFWpacw/EjOtwvY2poslzjFWF+Gnyf9sycT5gbqit0M91v35lM9Dh9IAbtu4K78MRpLxjhxwQkr4QzK2I6l+l1kNuRIMEzJ2MtlViU6KAo
+ 6YK/5WCS
+ 67ehnSN7Q1Iz4+qtQFLjeC3hK/bm9uHPoTaqayHYFvnfCuQFksYDOKg1xJ0/3GMKWoSE+VEl6RdBx5HOHJTRyNs/dNTg5x+qATt1vhHzBBmpc0+RWdPR/u/t45kgYyRSoB/ipxoOtGqWz9hkHPdud5aXqbuEqTPt3GJZOypuq1U73lRL2JFfWB3VGN7C9bgk68xO8rEaI4+wyuhzZDoz5yV9n6l0DdmmKn1Ksq332C0dIRsBWz4zGA0m4t2gpomC6Zt1SkH6aLuEulZAnh8twy20DePbuGj39wj1nmoT5jafPczFTQo3ak2QHxNT+zpAqCItrulqYk696J2WQo3YU/t5kaSCdslPGpVafa5SMES+Pl1Wo72clJJqjXvQkgqzXNbq8TkCNRokoE5/AnTZ1VQ0m2i3+p+/PuIZjXs/1ygkzoAHxsuo+E8knpFbkXHQlFh+W3tm+5BgB8ls5wwoRORzL1T5gCREYbS2OWoSSHPXfClnMY5kZovCQONqcAx5ois0YOCH2UuWM9OZ8aZ6793UXzKps4YwccCnLEiiC2L2CweBg7JD6y+yS0l6RTeOYBFcXNgkx98dN2pF98bHYn+Gd+2Hfmh1ThFz21ZLWzjmQj34=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,75 +140,207 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sharing hugetlb PMD tables can leave HugetlbPages in /proc/<pid>/status
-too low or too high, or make it underflow: when (un)mapping a folio in a
-shared PMD table, we only adjust mm->hugetlb_usage of the MM we process,
-not of the other sharers.
+From: Chris Mason <mason@kernel.org>
 
-Accounting this precisely is not worth it for a statistic, so let's just
-give up: once an MM shares a PMD table, set mm->hugetlb_usage of both
-MMs to LONG_MIN / 2, and report negative values as 0. Later updates
-cannot realistically make it positive again, as PMD table sharing is
-64-bit only.
+When offlining a hugetlb cgroup, hugetlb_cgroup_css_offline() walks the
+list of all in-use hugetlb folios of each hstate with hugetlb_lock held
+and interrupts disabled, to reparent the folios charged to the dying
+cgroup. With many in-use hugetlb folios, that can keep interrupts
+disabled for a long time on every hugetlb cgroup removal, even for
+cgroups that never charged any hugetlb folios.
 
-Document that HugetlbPages is 0 once a process shared hugetlb PMD page
-tables.
+Let's fix it by keeping in-use folios that are charged to a hugetlb
+cgroup on per-cgroup lists, so offlining only has to walk the folios of
+the dying cgroup.
 
-This has low urgency, as it only affects a statistic. Let's not CC
-stable.
+Process in batches to not keep interrupts disabled for too long when a
+single cgroup has many folios. Use batches of 32, like reclaim does with
+SWAP_CLUSTER_MAX.
 
-Fixes: 5d317b2b6536 ("mm: hugetlb: proc: add HugetlbPages field to /proc/PID/status")
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+This has low urgency, as it only matters with a lot of hugetlb folios;
+let's not CC stable.
+
+[ david: add lock checks, add HUGETLB_CGROUP_OFFLINE_BATCH, simplify
+  comments and description ]
+
+Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- Documentation/filesystems/proc.rst | 3 ++-
- mm/hugetlb.c                       | 9 ++++++++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ include/linux/hugetlb_cgroup.h | 20 ++++++++++++++++++++
+ mm/hugetlb.c                   |  4 ++--
+ mm/hugetlb_cgroup.c            | 34 ++++++++++++++++------------------
+ 3 files changed, 38 insertions(+), 20 deletions(-)
 
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index bcbcb41814d96..8696359b06498 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -268,7 +268,8 @@ It's slow but very precise.
-  VmPTE                       size of page table entries
-  VmSwap                      amount of swap used by anonymous private data
-                              (shmem swap usage is not included)
-- HugetlbPages                size of hugetlb memory portions
-+ HugetlbPages                size of hugetlb memory portions (0 once the
-+                             process shared hugetlb PMD page tables)
-  CoreDumping                 process's memory is currently being dumped
-                              (killing the process may lead to a corrupted core)
-  THP_enabled                 process is allowed to use THP (returns 0 when
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 670f98cb95846..38e081f60a691 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -4768,8 +4768,9 @@ void hugetlb_show_meminfo_node(int nid)
+diff --git a/include/linux/hugetlb_cgroup.h b/include/linux/hugetlb_cgroup.h
+index b4e0958eabf3b..1c437eb2e1c30 100644
+--- a/include/linux/hugetlb_cgroup.h
++++ b/include/linux/hugetlb_cgroup.h
+@@ -54,6 +54,9 @@ struct hugetlb_cgroup {
+ 	/* Handle for "hugetlb.events.local" */
+ 	struct cgroup_file events_local_file[HUGE_MAX_HSTATE];
  
- void hugetlb_report_usage(struct seq_file *m, struct mm_struct *mm)
- {
-+	/* Negative once the MM shared PMD tables, see huge_pmd_share(). */
- 	seq_printf(m, "HugetlbPages:\t%8lu kB\n",
--		   K(atomic_long_read(&mm->hugetlb_usage)));
-+		   K(max(atomic_long_read(&mm->hugetlb_usage), 0L)));
++	/* In-use folios whose usage is charged here, under hugetlb_lock. */
++	struct list_head activelist[HUGE_MAX_HSTATE];
++
+ 	struct hugetlb_cgroup_per_node *nodeinfo[];
+ };
+ 
+@@ -100,6 +103,17 @@ static inline void set_hugetlb_cgroup_rsvd(struct folio *folio,
+ 	__set_hugetlb_cgroup(folio, h_cg, true);
  }
  
- /* Return the number pages of memory we physically have, in PAGE_SIZE units. */
-@@ -7346,6 +7347,12 @@ pte_t *huge_pmd_share(struct mm_struct *mm, struct vm_area_struct *vma,
- 				(pmd_t *)((unsigned long)spte & PAGE_MASK));
- 		hugetlbfs_pmd_sharing_inc(file_inode(vma->vm_file));
- 		mm_inc_nr_pmds(mm);
-+		/*
-+		 * (Un)mapping folios with shared PMD tables would require
-+		 * updating statistics of all MMs. Instead, give up accounting.
-+		 */
-+		atomic_long_set(&mm->hugetlb_usage, LONG_MIN / 2);
-+		atomic_long_set(&svma->vm_mm->hugetlb_usage, LONG_MIN / 2);
- 	} else {
- 		ptdesc_pmd_pts_dec(virt_to_ptdesc(spte));
++static inline struct list_head *hugetlb_folio_activelist(struct folio *folio)
++{
++	struct hugetlb_cgroup *h_cg = hugetlb_cgroup_from_folio(folio);
++	struct hstate *h = folio_hstate(folio);
++
++	lockdep_assert_held(&hugetlb_lock);
++	if (!h_cg)
++		return &h->hugepage_activelist;
++	return &h_cg->activelist[hstate_index(h)];
++}
++
+ static inline bool hugetlb_cgroup_disabled(void)
+ {
+ 	return !cgroup_subsys_enabled(hugetlb_cgrp_subsys);
+@@ -185,6 +199,12 @@ static inline void set_hugetlb_cgroup_rsvd(struct folio *folio,
+ {
+ }
+ 
++static inline struct list_head *hugetlb_folio_activelist(struct folio *folio)
++{
++	lockdep_assert_held(&hugetlb_lock);
++	return &folio_hstate(folio)->hugepage_activelist;
++}
++
+ static inline bool hugetlb_cgroup_disabled(void)
+ {
+ 	return true;
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 38e081f60a691..9e0d9262e5e80 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -7644,7 +7644,7 @@ void folio_putback_hugetlb(struct folio *folio)
+ {
+ 	spin_lock_irq(&hugetlb_lock);
+ 	folio_set_hugetlb_migratable(folio);
+-	list_move_tail(&folio->lru, &(folio_hstate(folio))->hugepage_activelist);
++	list_move_tail(&folio->lru, hugetlb_folio_activelist(folio));
+ 	spin_unlock_irq(&hugetlb_lock);
+ 	folio_put(folio);
+ }
+@@ -7720,7 +7720,7 @@ void move_hugetlb_state(struct folio *old_folio, struct folio *new_folio,
+ 	 */
+ 	spin_lock_irq(&hugetlb_lock);
+ 	folio_set_hugetlb_migratable(new_folio);
+-	list_move_tail(&new_folio->lru, &(folio_hstate(new_folio))->hugepage_activelist);
++	list_move_tail(&new_folio->lru, hugetlb_folio_activelist(new_folio));
+ 	spin_unlock_irq(&hugetlb_lock);
+ }
+ 
+diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
+index 6921b18572666..6ee771334a3bd 100644
+--- a/mm/hugetlb_cgroup.c
++++ b/mm/hugetlb_cgroup.c
+@@ -28,6 +28,8 @@
+ #define DFL_TMPL_SIZE		ARRAY_SIZE(hugetlb_dfl_tmpl)
+ #define LEGACY_TMPL_SIZE	ARRAY_SIZE(hugetlb_legacy_tmpl)
+ 
++#define HUGETLB_CGROUP_OFFLINE_BATCH	32
++
+ static struct hugetlb_cgroup *root_h_cgroup __read_mostly;
+ static struct cftype *dfl_files;
+ static struct cftype *legacy_files;
+@@ -123,6 +125,8 @@ static void hugetlb_cgroup_init(struct hugetlb_cgroup *h_cgroup,
+ 		VM_WARN_ON_ONCE(ret);
+ 		ret = page_counter_set_max(rsvd, limit);
+ 		VM_WARN_ON_ONCE(ret);
++
++		INIT_LIST_HEAD(&h_cgroup->activelist[idx]);
  	}
+ }
+ 
+@@ -219,18 +223,8 @@ static void hugetlb_cgroup_move_parent(int idx, struct hugetlb_cgroup *h_cg,
+ {
+ 	unsigned int nr_pages;
+ 	struct page_counter *counter;
+-	struct hugetlb_cgroup *hcg;
+ 	struct hugetlb_cgroup *parent = parent_hugetlb_cgroup(h_cg);
+ 
+-	hcg = hugetlb_cgroup_from_folio(folio);
+-	/*
+-	 * We can have pages in active list without any cgroup
+-	 * ie, hugepage with less than 3 pages. We can safely
+-	 * ignore those pages.
+-	 */
+-	if (!hcg || hcg != h_cg)
+-		goto out;
+-
+ 	nr_pages = folio_nr_pages(folio);
+ 	if (!parent) {
+ 		parent = root_h_cgroup;
+@@ -244,8 +238,7 @@ static void hugetlb_cgroup_move_parent(int idx, struct hugetlb_cgroup *h_cg,
+ 	hugetlb_cgroup_move_usage(h_cg, parent, folio, folio);
+ 
+ 	set_hugetlb_cgroup(folio, parent);
+-out:
+-	return;
++	list_move(&folio->lru, hugetlb_folio_activelist(folio));
+ }
+ 
+ /*
+@@ -255,15 +248,20 @@ static void hugetlb_cgroup_move_parent(int idx, struct hugetlb_cgroup *h_cg,
+ static void hugetlb_cgroup_css_offline(struct cgroup_subsys_state *css)
+ {
+ 	struct hugetlb_cgroup *h_cg = hugetlb_cgroup_from_css(css);
++	struct folio *folio, *next;
+ 	struct hstate *h;
+-	struct folio *folio;
+ 
+ 	do {
+ 		for_each_hstate(h) {
+-			spin_lock_irq(&hugetlb_lock);
+-			list_for_each_entry(folio, &h->hugepage_activelist, lru)
+-				hugetlb_cgroup_move_parent(hstate_index(h), h_cg, folio);
++			int idx = hstate_index(h);
++			unsigned int nr = 0;
+ 
++			spin_lock_irq(&hugetlb_lock);
++			list_for_each_entry_safe(folio, next, &h_cg->activelist[idx], lru) {
++				hugetlb_cgroup_move_parent(idx, h_cg, folio);
++				if (++nr == HUGETLB_CGROUP_OFFLINE_BATCH)
++					break;
++			}
+ 			spin_unlock_irq(&hugetlb_lock);
+ 		}
+ 		cond_resched();
+@@ -367,6 +365,7 @@ static void __hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
+ 		 */
+ 		WRITE_ONCE(h_cg->nodeinfo[folio_nid(folio)]->usage[idx],
+ 			   usage + nr_pages);
++		list_move(&folio->lru, hugetlb_folio_activelist(folio));
+ 	}
+ out:
+ 	if (!rsvd && charged_h_cg)
+@@ -940,7 +939,6 @@ void hugetlb_cgroup_migrate(struct folio *old_folio, struct folio *new_folio)
+ {
+ 	struct hugetlb_cgroup *h_cg;
+ 	struct hugetlb_cgroup *h_cg_rsvd;
+-	struct hstate *h = folio_hstate(old_folio);
+ 
+ 	if (hugetlb_cgroup_disabled())
+ 		return;
+@@ -957,7 +955,7 @@ void hugetlb_cgroup_migrate(struct folio *old_folio, struct folio *new_folio)
+ 
+ 	hugetlb_cgroup_move_usage(h_cg, h_cg, old_folio, new_folio);
+ 
+-	list_move(&new_folio->lru, &h->hugepage_activelist);
++	list_move(&new_folio->lru, hugetlb_folio_activelist(new_folio));
+ 	spin_unlock_irq(&hugetlb_lock);
+ }
+ 
 
 -- 
 2.56.1
