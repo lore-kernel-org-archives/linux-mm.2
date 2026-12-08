@@ -1,134 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80324606A338
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 20:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8190C606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 20:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jvykrFUB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxYQrNb+
 Received: by kanga.kvack.org (Postfix)
-	id A8C7A6B00EF; Tue,  8 Dec 2026 15:10:46 -0500 (EST)
+	id A01F36B05B3; Tue,  8 Dec 2026 15:19:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A64646B05B2; Tue,  8 Dec 2026 15:10:46 -0500 (EST)
+	id 9B30E6B05B4; Tue,  8 Dec 2026 15:19:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 97A616B05B3; Tue,  8 Dec 2026 15:10:46 -0500 (EST)
+	id 8C8A06B05B5; Tue,  8 Dec 2026 15:19:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 77D8B6B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:10:46 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 0C7D01401F5
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:10:46 +0000 (UTC)
-X-FDA: 85521908892.09.24BB8B3
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 46746160006
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:10:44 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=jvykrFUB;
-	spf=pass (imf08.hostedemail.com: domain of efeataguljob@gmail.com designates 74.125.224.49 as permitted sender) smtp.mailfrom=efeataguljob@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796760644;
-	b=UCkcWkPzmsugfdior/nYcgRFVvDn2xsQw1GKsoJgeOHUeQtcHX0eH30U7gpPDwaK3nMMlT
-	NALFdpyoUFuTxbnq7XHZrJJM9fx0WmvWg49sI5VJqgouNiXfn8sqOpzanRcLASYIIhdxcX
-	oBV33tKQK/OpNqfh26h5PCMYx0k1KJw=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796760644;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D9EA6B05B3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:19:00 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id EAA49401EE
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:18:59 +0000 (UTC)
+X-FDA: 85521929598.24.2437477
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 0D20F14000C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:18:57 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IxYQrNb+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796761138;
+	b=O1TQtaFaA5f1THlVjZJ+wi6ZUkMMWhXiSMJ3gXKjLz+9oUBDi/q+1eS3pv9lER39yGXxG2
+	aHax/lC7xwwR/2Z4BeBpnRzr5SQYQmnnhQsO0f9a+E8WCQqi5FFOOsmAQZH+34ichvPumn
+	SXvTqxDuZzMW+gZ6Xn+HN/WGG9eHn+I=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796761138;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=KLRKyY1AiAPXnJvi+/QlrjvGD4HzqMH4inZr7ty7tvA=;
-	b=YzADNCk6ldt2CnZzVWvJJ77XBq4yCrBfYe4mkMR1aManlq/wBFqa5S2JFzVE3FqgyiVxik
-	0m/aHLMLIKuz/MkSM0Hp1eA4Cqh/Eu1SPDCXzkjBBK0vkeE/UZQ6B/9/e15Q0AWyZXLWwx
-	TFx21qLDSn6J5GagSjKTpah5DCXXpWk=
-ARC-Authentication-Results: i=2;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=jvykrFUB;
-	spf=pass (imf08.hostedemail.com: domain of efeataguljob@gmail.com designates 74.125.224.49 as permitted sender) smtp.mailfrom=efeataguljob@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso252367d50.2
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 12:10:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796760643; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dAlrnk+xRvSjpgb6xZ4Mps8sRSEI3mDk1NQOnM/HIfAXHyj5Ygk8vKmHoznEpFs9hu
-         T7G2rNXMqMU0jhVtxinKcMmfRcK7dooMTU2AN1wEk4/IsRZ8GAdM03uVFw9T1SSrC4a3
-         EQJoX0y+7cY5S9BrJ2pjj5TodqhEt89oXQx1rMA1j4xSOE/bSnnuzi0J20Bvi9P8ioE3
-         KW1G/MvHYPTCeaiBBoU325/xCKWsRB+NlpGlodrvrO9PNfoCFf6zcPtqlaDtvsRly4QR
-         c+LYDSUhGcQWD877jJ9rlrq1HKSyVNTnqogWifHH8YC4sG6Cx3ryn+TFuzlzc+D7obEr
-         vJDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=KLRKyY1AiAPXnJvi+/QlrjvGD4HzqMH4inZr7ty7tvA=;
-        fh=/YSo4zPMimQljTCmFsXUdk65baWGjuXHirN64BmYG3Y=;
-        b=H/kx1cFQWfB1ZHTe43FyDArFlloLJqiT1CBr7JqnOPeGaBJa0qyLieNTzxCTndcbSD
-         RWq1ktuoaHLa6YJSx7zr6TF6ZgmxVWavQH6CAiocPnuUqnJkGdnwZTJpyu/JTlsupqE9
-         eAN1FFCIuXpHaMHYlHwbnnpxV8fa1OQ/+N1CZBY9pzAspc6gkRlvqMKbg2u1ejo/Sl8r
-         EojjfY3aFgR6eKikn4flW8Al05KRGxwXkRLCkgkbGCvylhEjC2NNVUcaDSlyz6CDl4Tr
-         n7BNBXsg8OCTFB0/uF1yMz97zA6ucoZRIQrDl3vkf5HzXJfya5xYOso7cnO8hP9ip7Dr
-         1c2g==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796760643; x=1797365443; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KLRKyY1AiAPXnJvi+/QlrjvGD4HzqMH4inZr7ty7tvA=;
-        b=jvykrFUBaggZ5dzWwpR9TR6G3vTZze1eWWUkiWAsRfbgBLpyKoCiHv8AWHR/0SAlqV
-         56d0OSUJy3tMvjolib2EDHUy3WBqL0usVv6+HnMB2T3k9b1KskeYNwOkt8HPvBrf0rAj
-         35E+Sjjhe6OmnWrrzQKYo5fVOXHVVusj859xA2vHAOvpuMSmRDm8+6kwFHdimDqdAcSz
-         tHwpu6pmFTvDmVlXnEQzVKLdZCrEOhop+yNPNNnuh0yv7KKf87jndp1K0rcBEGb+TWmn
-         jX/iL9mK/sJhPwh0zuaJQvwEcKyFgxgrrB2g0XXa+bQtCyPb73g03GGRDNyKX9gvc0gP
-         iM4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796760643; x=1797365443;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=KLRKyY1AiAPXnJvi+/QlrjvGD4HzqMH4inZr7ty7tvA=;
-        b=jLIflGrPS2bGSLpWBJPULahrMbNHY5n8AOSE3pWx+KOBgtwroT+lhtL+70gQjGWjLB
-         Xz07cKx5d04mQSva9rzM9BIzTDJrWUXFohNI3nE1D30OePHU+BXOQwN0JnYMYTt2qAi+
-         YNw+THBhEAqnD/+ecGnSYSPqmqsL0ESrlnFS/OyVtcg3PAH2Fr6k5yMSgRwQG1y35fHj
-         m3EHdKqdOjeOI4xLjhTnA5mSA3v1nT3iaecfyNwKeJZ2AFghex31lo0lbdJ7+EPEnzeE
-         u5QpkscAyVkRxkIhnZi18ejP7pS1YP1o/3oxmin2p1T9xNM7JnO9Xj5RwysfdVOIfEjU
-         4dcg==
-X-Forwarded-Encrypted: i=1; AL+hErH3Ce6sEqZDjYkUxz3X4okI3kzatDJZ5IS+EDyLE+kjGtyZXy7zmeHWtNiRYgzmW/k//CTBsr4ESQ==@kvack.org
-X-Gm-Message-State: AB4q+uE6Jeqh7xNWjsK9qCeVpHQd2FldSwWceUb/eCzo/T0SidY/hqxO
-	KcMk9S9gQ/y8Dw3UMHrwbrP1iCP87LWlHQd5q5Dr/bZqKtXLTAnf61xEZterlRJTATG+b9ZusEM
-	HIA8RhGtxBtLi13NmXxjwqu64UGRiZmI=
-X-Gm-Gg: AZFdTZefwjkxZTttOTr/UlJl7CEhlSlhMOn/m+P6IORrd/ksTVbuA6iAzdbbUZGuv4t
-	d1l0CZw5TmHynJxkWnixCdKpmmz7tQaIq0aS/HpvUF64ZlzI4VREp5hXpQeT7C0/tQJe6s++E8k
-	i1jExmLZlte4UI/zmQ9+jRTtdVFW8eW3fFDpiZqULyJLPLxlXwHbgcmAZQIs8lUSa1itdzVtSGw
-	eP4jWgYXXUs0YzBuHNKf4Yka6l6qhCC7uXHYtyYtt/Q82NfaE1E8zTYqmTsHtmUFxStzNckAOM6
-	Ms5rSfAUA9EhFJzO6iy/Nit70coFIm+ff6oGxLrfx1t16H59pkXKBTHWBQtv9TlfN3bXqLbxV2o
-	9Z2HqrKOyKexHx9s4WFTvxwTMEQBp3NSF1lvLkGfuew2DePIosdXWC4LGzMw=
-X-Received: by 2002:a05:690e:80b:20b0:67e:4603:e7c9 with SMTP id
- 956f58d0204a3-6802db2e7ccmr40982d50.74.1796760643435; Tue, 08 Dec 2026
- 12:10:43 -0800 (PST)
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=R3a4dqHu1tRUWPZ3Ca0rNUALWypiFkaWdsjnyseC6OE=;
+	b=NlPGduVvEEJsT2u5jjBOLoyLJxsoVoem492P6gcdgnjpdNrsiYVla5/0yykELo2uL1S2Do
+	gnlJkmiM/8Cwl8Inm2DWavfJc5eZEjhU8kosVbUKWYl4GDRj8m6VGXDFSObh0vvxoldEEX
+	dQivMjqX9TXqimkpuH3WAKZtsIkdjKE=
+ARC-Authentication-Results: i=1;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IxYQrNb+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8606E614A7
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:18:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1511F00A06
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:18:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761137;
+	bh=R3a4dqHu1tRUWPZ3Ca0rNUALWypiFkaWdsjnyseC6OE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=IxYQrNb+NpVT5jeEykzdAVmtXLlPQ3+0GEjFtnO6HEIa4qbxDZA7kI+hZb4Z8TAdp
+	 QW7CMeWvYpGEqQbf/88a/Tox8p4QnD9b9EXzBtR1vzkPYjcIe/kxgZWBOlevWw3jVq
+	 6b+rpgpQSTztdu3Cr0e30XLSUZbtwMQzjNi7cm0V6wYYv2H/Xc4j0UFsv7f3nJAsvt
+	 KA9OMlSp6Cxk8EiC40uhqq4UOq487uFc7UQpo7FVMqYamq5sB5m1x+ith7qDaqJ+wY
+	 JxOiDEX/KNePpa77qDQZaj2wbRWnc5YytKkoyNik3vYPfFvbDYKhgYwLt5yC65BGg4
+	 RwxQw0tabpOtA==
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-921d556c05dso16232606d6.0
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 12:18:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHwxhRl9iui9QgHmuPKYAj41+4O1xaet3P+UBFXeKZE0ZcfRQ03e/Sm758wi/DG0OOGl0r+khd2WQ==@kvack.org
+X-Gm-Message-State: AB4q+uF41iRdGVUZk982m4br80kH2iN7XLGt1yAeiasq7gyxzGyPEDT5
+	dIQchReCP1qsY2m+uBJIVczJOyoEPNrLVlrhgrsKmV5ZuLSLuiVKrCfV4Uz3T7KSczIH2JJcRa6
+	NKstVyffWefTQKb28sujX6eb4mLcECgc=
+X-Received: by 2002:a05:6214:1c46:b0:921:7c97:3f9d with SMTP id
+ 6a1803df08f44-923b48b5099mr55138476d6.15.1796761136532; Tue, 08 Dec 2026
+ 12:18:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: =?UTF-8?B?RWZlIGF0YSBHw7xs?= <efeataguljob@gmail.com>
-Date: Tue, 8 Dec 2026 23:10:30 +0300
-X-Gm-Features: Aa3M54p6PhKdanBuUZ9sJiw9G4uhqrak6yT0hakMhVvd8aTYyPPDVM9omC2dlk4
-Message-ID: <CAN6aPnzv5aWtwwczjnOYEGuoCXLkZ1y89Pz9Saqh5bbowz=iGg@mail.gmail.com>
-Subject: Re: [BUG] KHO handover hangs when memmap reserves PMEM
-To: chris.bainbridge@canonical.com
-Cc: rppt@kernel.org, pasha.tatashin@soleen.com, jasonmiu@google.com, 
-	pratyush@kernel.org, graf@amazon.com, ran.xiaokai@zte.com.cn, 
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	kexec@lists.infradead.org, linux-mm@kvack.org
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+ <CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
+ <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org> <axezbfycwzxsFa87@KASONG-MC4>
+In-Reply-To: <axezbfycwzxsFa87@KASONG-MC4>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 9 Dec 2026 04:18:44 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4wRL6JH8RAr8Fd=Vp825LBO5FarHNu-E3cfsVRPor0ZDw@mail.gmail.com>
+X-Gm-Features: Aa3M54ri8nYDtYWb6IVNNEgigiFLwLUibu8gmhla4E9N5FPyRv07x0iiqKwlsik
+Message-ID: <CAGsJ_4wRL6JH8RAr8Fd=Vp825LBO5FarHNu-E3cfsVRPor0ZDw@mail.gmail.com>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, "Harry Yoo (Meta)" <harry@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Meta kernel team <kernel-team@meta.com>, 
+	Linux-MM <linux-mm@kvack.org>, 
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, stable@vger.kernel.org, 
+	Chris Down <chris@chrisdown.name>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 46746160006
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 4h3qbf9p4zno91w8rjj6qxy9u3kodxun
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796760644-451158
-X-HE-Meta: U2FsdGVkX18MrnrbJ07yy2W2GgFx/oIqb5BI+dp2YrfsDG9/bSaoMh3D4aQaAwiTNDm1jce2McAce/jOgifjej/LAwWwxb+dmoZp1XBQQokpPd6Uu/HCc/pCVjmjvw+ob/3/WFsDor2ujb1XGNKw4WXssRYqneYUVl8zxtnwj6KD+f9eG3mKYuHEVLj6IgJ3LEdsrlQOj9gFvLUhE5JDFNIu4u+iOIpy8wGDsXTB7dQLYyjS3HzVxAetjMQ9I8KD90mOd9Xz2/raYYSCkx7IRxsKFa1FESM6laeWjTNWNT/ai82Y2gvETv+YneH02/Chgfi1wMN5Lkt8HnsZtmBsq5S5eJSEdmIH414xKYdSvZ8uNLOY680aAaVSyuu/PrVMBKgyKbgEky1HYWH4CcB/iM0Wnxi41UeVW3iSHh8l1h/nGgz1kzrG3+afG14JzUV2VJSVFWKHfwXmYdZhx0+6LlDuZb37aETs4EWeTmKX1ayrmsI2zbMxiMjG/oEjcnJMlQc3mfg4EPZMfpbkYZzjSdpyxzCiV0CCaXZK++/3MVsiykWQFc9Jnhq23wWewPZLlKFnPvtSQ9y510T6kGrx0ocejvhwLAIqbY9Iw5qyPhw/Xh64VgAnORShE+YXB+pbeXHv4kn/5vj4Z+uT5QcKAHq1v5dKCikrGXxxRy60d70Mx3cNCSB/Ua6etumo53I9fyQVHpEp8f2wwkhWsaaOft9wPUYKk+3WEM7DUYKtICq1g+bdH+T34Y+17FV+S/4iHdnOXOh5rjELoErmwZ8nl0vQpSFzFxe84ddYpkCl6AiJ3KEqjQbaoRAObYgsePIZ0Kv77hG5sY+4SPB+sMSGwFwAA2SsqztIEizwj8NSod1eFo6vHP+BLcG/23tObvR/XIawwroz2BRzaPEWyb9lEIJissFnfLyXw4ciUeX0hUuVUety7cjSpSwBTrdh1CkItnTd+sKlxlLvqvuCOkZ
- /kwI2BKU
- 1HWN8yZ4zEFK/iiq+Qpp7XeAJZthcJ8hfA+UUKMTjQYLndzsMCTJXmiweXb9+p0BdyIdKbc8y1v92P21ka1XZ3+XsD8iUnntNFqccUclwEfRHMlqwPrEHyt6qOoKzrWNKZiH70kmjUlWSAJwmwmiJIlXGpkZNXJDSZpMlBzUNuzUPRBofMGbNFRXaciPsnvt9v5KOiJU3EAVF3KWkNHAVPY5djQo/iHnH4XuyqRKmqegKNUHzw/80b+550N9xZf6DwGLDC3/x17MtKTfdBJQ8da1xGrvFils3gYamzGGh8EqRciIQJkj6nVa8EZ545bCMT9G9acM3/6XaEsTOISbw4KFBwJMW9wt4CsaWRrRIoIPG2Q1/tvLCnVbUpKQqYGCwlH8XQsuSv1EstbHvq3v82814EYUeeFKx58AeGnpm4yBDdVueA7wH04uLG19XoFo8nI2sWmugruj0ttsZ76HV/B7r+qEf11js+76Tkn1IcVjd2iNSdyOyPb/di7veZPCQZ5E3Jdjw4r5EzF1zPJLdjT//lT1OHJXGj5V7AOhaEN9CeLe8g0TAKIoGhWsw+HY+Jp9CcO9bCj1cFNpk3zJxc3VrxEkj0a6K1qpmO7w6wrmFENxLPWyD26nLPBndbRXP5eADciObElz2hfwmWIq6AuR0PRsUOhhDwD5haQOXsTdILSU=
+X-Rspamd-Queue-Id: 0D20F14000C
+X-Stat-Signature: ew7gwph5di1n673781dps93ukbhhwd88
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796761137-453299
+X-HE-Meta: U2FsdGVkX18iXg5AlXmEE02+RXIS5Iqwpss87JOzW1R0OKUTDlL5ebImvQsaOh9Lv2l50dYR/YWwX8Nr7+HJHDga3qtVHlv5frOXaMBxFMZgKEtW1H/MymFgaeP/ehRbxzNt6gMI/WIxrqnO8a2ica2E6BRPVa3+84nGRt0pDDvhevw6mi5H5glo1NvU/pEHmWahuWCUt2sqF+ose+WhSwjK71B8Xt69em2jOTXMKErZnbesG6VHjlM4tfWtWM6JBH02ok0JoGLH9OAsM6Wnrx1ukL/kEoqf/UxAhPqjfnuLpzk3ylTuPfA4hfDE347SI5M6Yu+NkAgvuOczChXh998+mOYYFICrTQFUuzDjUiPDEm/iBzOl0mo+d5D+kenns6aSBqjATlLWEgrRh5+HjWfz9AmPffmMafs8FOcvQ7OQDHTeewb1Vji4H27elON6UN8QkV1rJW39KpHdBGJQ7Fy58n81Fj0hS87elKDwqNqoTIb0UHXsxKrptAUm6L3RCFnkR/xfGJdIqfPbd0MA5x045+Mud9LpQIzVIUXZZ0lZdqh8jRJr17Ga6fr7ZfKIkOTRsqp6Bn4XkmOlogsfzKzcGgaAtuXsTS+2S2HYH25or+CtlRJWZAwWbzXK8X7ThdJgx7Dpv3OWn0p3/v1/5GNGt6uTGvtAhvCIim5Nxhh3gxInbmthX4NfDIETjBCD3fQipbQDAcgl517rq+rfh9UvWbiSshaeTlJkNplww7aMu6gUC1DtxfO62Egr6YFWwdDShYsXFSzit9CKHPIMggNy8yZsbxq7sjyNRxNvT+98BDDTpP1/6FVVYKygmkjQmyEH4yPpe91XbIPTDTZeqyvHycphO3WC2zFBJnLf2HKPLbSLL73YvC+xmg6UIr3g6VuOkS5yxNrguYdWw+xVuPphrg/UdcevBEc+exyi2Kc4lHolvU44EC1jVSlmA1UTHHBW0rRkcHF1wF5XV9e
+ 43hy3/rp
+ jx2MStsf8hDE8TIQ+6SIZXDvQqix2iTUj8UAFB8cpHFpu/0/Sxf4VfV/nIBvGw8OIhZELXq/aiOlZxcv3kpElxZdm34JC2IkkpVtra57ymOAvluMzEOyvupFC4S3BzX/USkehCoZhwbjQiTcQr9078NZoxsp8P4DNQfl9j3weJ0TkX7pSOByHBcV8dnTrzLt/gj3YdcXXd7Jg4JZ2DSvZlxo8CVWNFzFqfaIJLetTCJQl9z+PChJOgJ9rFV50XH+a0prQEcBTIXtcB2FwSZDgyX4JBi+VCBQ4Da9NAZNfGhFTqf6jDImaOtKZ/vjw+bckZyYbXaDcS0NKVNano0AnjUfLvxq0XAdhRhAMusiMZMsUJ8rLcZsaWbmIdJrtweYg86uD1akQGLkx98Eq6pk4RpqufsVK8C7A/4lOdwp8pnvWBaZswwavrJUsewJN5XqqWDV1xdM4oRoFP51zK70bgTr9m4XKuIu4OgV9NniOV8hJGre3WLUaEgN9kF3f8oNi9QjgEDC8TZa/ok3OP9ZRlVU8mvP6x+h7wr0vYxr5YMfI2iIcxWP/hRvXVMCfSwzSS4L9c91dyMzcSpbCuCu41iAZvSI6lAramj4xwg+5YTp9SFQo+PNDjIlsRBLsZykYdLA9d3RTjIPo1U8mNDKGaqaXGapUn83kllbodh0E+pkyhCmglCzNY6NQMw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,13 +118,90 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
+On Wed, Dec 9, 2026 at 2:09=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrote=
+:
+>
+> On Mon, Dec 07, 2026 at 10:07:21PM +0800, Andrew Morton wrote:
+> > On Tue, 8 Dec 2026 16:22:28 +1300 Barry Song <baohua@kernel.org> wrote:
+> >
+> > > > ---
+> > > >
+> > > >
+> > >
+> > > Hi Harry,
+> > > Out of curiosity, in what scenarios do we actually need to switch bet=
+ween
+> > > MGLRU and CLRU dynamically at runtime?
+> > > This has turned into quite a monster, with tons of corner cases.
+> >
+> > Very good question.  Claude:
+> >
+> > : You asked this in March [1] and so did Michal [2], in the thread for
+> > : a6a8c087dce0 ("mm/mglru: fix cgroup OOM during MGLRU state switching"=
+).
+> > : What I can find:
+> > :
+> > : - Server fleets which can't reboot to change it.  Yafang said they ar=
+e
+> > :   enabling MGLRU on Kubernetes production servers that way, and want =
+to
+> > :   turn it off again where a workload gets worse [3][4].  Kairui said
+> > :   they keep a fix for the switch downstream, as a fallback in case
+> > :   MGLRU doesn't work well.
+>
+> Honest, at least for Kubernetes, using MGLRU is just a terrible idea
+> until the FG series lands. We have disabled all MGLRU deployment for
+> public k8s services last year due to the workingset issue:
+>
+> See some report from other third parts:
+> https://github.com/GoogleCloudPlatform/cluster-toolkit/pull/4255
+> https://github.com/kubernetes/kubernetes/issues/127844
+>
+> Which I also described how FG fixes these issue in the cover letter.
+>
+> Switching the LRU at runtime is usually a even worse idea... Basically
+> it shuffles the metrics and leave almost *every* folio and shadow in
+> a wrong hotness status or with malformed info.
+>
+> So I hope we can patch it to a actually usable status and make it
+> usable by default before others :/
+>
+> > :
+> > : - Android.  init.rc writes /sys/kernel/mm/lru_gen/enabled whenever th=
+e
+> > :   persist.device_config.mglru_native.lru_gen_config property changes
+> > :   [5].  That is an experiment flag, so it happens on a running device=
+.
+>
+> And android don't switch it at runtime, right? I think Barry know more
+> about this.
 
-I saw that Ubuntu 26.10 disabled KHO by default as a workaround.
-Has the upstream handover hang with memmap= been fixed, or is anyone
-working on it? I'd like to check whether it still occurs on current
-mainline.
+Right. Android doesn't switch between CLRU and MGLRU at runtime.
+It uses device properties to configure certain settings at boot
+time, but those settings typically remain unchanged at runtime.
+
+There are still some phones on the market using CLRU, mainly for
+two reasons:
+
+1. Some older products are running older kernels and have already
+   been tuned around CLRU.
+
+2. Some relatively newer products have encountered issues with
+   MGLRU, such as insufficient anonymous memory reclaim, as Zicheng
+   pointed out at LSF/MM 2025[1]. However, this issue should largely
+   be addressed by the swappiness fix series.
+
+Also, CLRU doesn't work particularly well with the per-PID memcg
+model that Android is moving towards. Unlike MGLRU, CLRU lacks
+an LRU of memcg LRUs and the associated rotation mechanism.
+With several hundred memcgs, reclaim can become quite inefficient
+under CLRU.
+
+So I expect almost all Android phones to eventually move to MGLRU.
+
+[1] https://docs.google.com/presentation/d/1hUogz6InyLn13c8CjHuvEIzE4rT7saV=
+RUV6xpWZoNfQ/edit?slide=3Did.g3ddb7916804_2_27#slide=3Did.g3ddb7916804_2_27
 
 Thanks,
-Efe
+Barry
 
