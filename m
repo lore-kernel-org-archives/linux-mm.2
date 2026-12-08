@@ -1,94 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5584C606A32F
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:11:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A95E606A333
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 15:13:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfU0v0gw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gw3rvuKY
 Received: by kanga.kvack.org (Postfix)
-	id 74A7B6B05F0; Tue,  8 Dec 2026 10:11:30 -0500 (EST)
+	id 4DDDE6B05EF; Tue,  8 Dec 2026 10:13:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7218D6B05F6; Tue,  8 Dec 2026 10:11:30 -0500 (EST)
+	id 4B45D6B05F1; Tue,  8 Dec 2026 10:13:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 65EFB6B05F8; Tue,  8 Dec 2026 10:11:30 -0500 (EST)
+	id 3A36B6B05F2; Tue,  8 Dec 2026 10:13:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 460C26B05F0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:11:30 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D3CF8120C72
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:11:29 +0000 (UTC)
-X-FDA: 85521154698.25.5A9015D
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 182E96B05EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 10:13:03 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8436440CCA
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:13:02 +0000 (UTC)
+X-FDA: 85521158604.18.3BAD9B3
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 3BA99140012
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:11:28 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lfU0v0gw;
-	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf17.hostedemail.com (Postfix) with ESMTP id A3CB14001A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:13:00 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gw3rvuKY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796742688;
-	b=ew55HTCed0ruXWyrtk/f/mXgpRZF7x12nHWDDk2jyPn9S1rIOG19IdT+X8qD6mzfa/+hCH
-	7xy4eng7zlxyjKnb+9GbtO0CbcDPxkMRGeqTEzDPeL1Q+dn44dqJOPw6/vX1G0llCjoTz7
-	guCn3tnBIknWXNRkv2uZ1zysglbRCPk=
+	t=1796742780;
+	b=4UK93mOMKgYSqeQ7Pz/8sasx5aCdxzG9yV/2FX1HhEPfYUfg+0BHSNYBNYLsLHWlABoFE0
+	jIGofZsHM4aRixlO58qHzW4pAfxIwi0/gj6kztSWeHnYQ7Q5ia2612UPWd00QPOIcovyKI
+	AdnpbG9+Mz3UbYS7UCPyswxtpjb4rrk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796742688;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796742780;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=I5WX7tlctTFYzu+G2OhtVdxAKFkn2C9p1J07r79XVFM=;
-	b=NUdD/Zl7XFA8+ZMZAmGI/ft/bjDnBNHJi8y2Q5Vpidw9p+yW4vyrh5nR5aCKu9ATdv9DZl
-	SSaF0rOAC4v/BE0dz5a+zkaEDuMxuM55VytTeVUTb96f7iIZujDw0mkP/D4LGIJvXt8JN+
-	72EjQsq+yp/gEey3Uwz7CkR1a1yWVQo=
+	bh=DevD/+XUwOm6mifIzpXb7M9mNBwe8dDEbVQseLk/nWw=;
+	b=ZYwTIgz52DiSdfKgdL6T+Xvc90o3IM8Rswo/7ASZz/CVWOJiE2Tjcz6Ib0gmEN52oHCngk
+	h1j3/1qpq3Wy32PUJZFuMh0kBf03/UN8hdqBatVtA66puAFODDUMl2Z59e3NB86nNY+qwb
+	2VrNTrAf5YWsSCIcyEgI8woloTBO0ns=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lfU0v0gw;
-	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gw3rvuKY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A19A360D83;
-	Tue,  8 Dec 2026 15:11:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234A01F0092B;
-	Tue,  8 Dec 2026 15:11:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 19E8C6210C;
+	Tue,  8 Dec 2026 15:13:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DFA1F0092B;
+	Tue,  8 Dec 2026 15:12:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742687;
-	bh=I5WX7tlctTFYzu+G2OhtVdxAKFkn2C9p1J07r79XVFM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lfU0v0gw9D7tqRw2G14lYbrR5CtFJpmNqBclFODX240C2yCKUeJLLobHvxxi5QHak
-	 ZDVDoWoSNpuhY52/c/VuTGCX5YYMJi2kMIMFJGj2wB1Qn9dPsmGT+Hd8HwIcm2aic3
-	 Go8KEVW8FAc3PHg1qUe57yhwIANTySvPTVvToJbZEZE6yvTHyCyBlsLYPY13wU+To9
-	 EECXyofu8iSOTrDzHfrw24BcpwWDXWF6//V4Q5rRcKuP5w+nqB6JC/1VhBB1Etl24E
-	 uAigv86U6MEH05e42pdOvTiBHetoZFzw9vbt2O1KOxqcvEH2bJFJWIjGACdyToWEF2
-	 1hVbA6gfDOxlA==
-From: SJ Park <sj@kernel.org>
-To: Enze Li <lienze@kylinos.cn>
-Cc: SJ Park <sj@kernel.org>,
-	shuah@kernel.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] selftests/damon/damos_apply_interval: handle early access_memory exit
-Date: Tue,  8 Dec 2026 07:11:00 -0800
-Message-ID: <20261208151100.95247-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208022729.135613-3-lienze@kylinos.cn>
-References: 
+	s=k20260515; t=1796742779;
+	bh=DevD/+XUwOm6mifIzpXb7M9mNBwe8dDEbVQseLk/nWw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gw3rvuKY5zmNS9PBLIsb2TfQDFyoGAXU5qc/1JrZYOVaNoI1Rnebwon2SGbN7eDqY
+	 bUV4y3TAY2vnBn9FbEhD5v/7Sg8fBuQPw9EhqaBXVYKeyxIw34GdgUPx5/eHqCQZKN
+	 69eDJBPwQ7K1abF7JdPld7sSO/wzOBRfSoIqn9vbopjF5huxabHE0dZ7rPxEdR+dg4
+	 hhwDEbFgLPLs0y2BtipyVVVikWjKEHAUSj8SI0PJNkeALZV3qW/UtP8V+S+vNg12N4
+	 lwwmJICkF/ZMGc2+dbpaVjLLnwyirwK5rKoj+uv1/+hk2mekotXDZg/YVTWkL80PRj
+	 cUXjyp4qzxqZA==
+Message-ID: <sashiko-outbox-256852@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v12 11/30] security: Add namespace_use hook
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
+ Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
+ Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
+ Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
+ Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
+ Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
+ Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
+ =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
+ Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
+ Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
+ Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
+ Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
+ Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
+ Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
+ Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
+ Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
+ Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
+ Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
+ Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
+In-Reply-To: <20261208144501.1176622-12-jarkko@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <20261208144501.1176622-12-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 15:12:56 +0000
+X-Rspamd-Queue-Id: A3CB14001A
+X-Stat-Signature: o8zfpgxkaqgbqc6yakxwhfr66todejks
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 3BA99140012
-X-Stat-Signature: 57j8y9bbo6d1bmgfhajd3ufok9am55d3
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796742688-48369
-X-HE-Meta: U2FsdGVkX18M868jWQCLmp8R5XZQcSJGSOOHXuzCIO6+kL1mUg9fKvC07TitMp6LOuRIs5uPJm8JYyscoXyFml3HmrQ0XIKHvzHKKNYO4tHpU+xSQFWuMIcarw7dBB+r3tO3q+WDRF1jrSAZLWCipmo1Rytyvnl4N3y0237VVos19aQLQmZLi1kZ0K8ZnSns5yn3mAUupAFfrIHxvxbeXCvNj+QSd06YcHynEmnT3yhHDMsgs8hXiuusSbnio8jhBX8IdVoUoGIPMn1iyIsGlW0lNi1wNSo5bqz9+4atFUdmXH80ma4Bs2SEqstWlCXvmXJTXsM5QQzWLcmRENQvUdr+uJ3+KS6OT/9C99XSZ0WJNnpH3SAv9KlU8+dtlognbp8S5R0iNa1Xo4q0+le4FakIlT3YwyNzLTjdRt/9BGT9gWHaPk45AhHzjMX6/fPTH8hAtxWMX4Wpen1GECcAKkpcaAwrs47KckzPz809/cqu41tFH/6Z9LY8rfVKDMqTdFL5T7dtvU6K3tEk+/eLMkD1tmmbqyTo+Ln9bcrPZSUb2EY19Gn5MOgeRS8XlpxeoQ1rHCO/80bnREs2Trg6/43GOXbHfilErZJDvdgsyI2zKUjLfSP441YRyaYWi9p9oYt/mg3EW/HOFipSY68eLugk7/jMfJnY0oLkm6vRx00qBdrnQniIyfVODTN5PuIApmdGB+COx6DwRjOi/DcW9tI0rgbfdXL4UNyA3ce8iLsR+v2hrTzU6VdpHic7UOybrRj8OEGklxTVtyUrD6y48kcsjO9TwEuSYojEctup9YUbvOHEOhTjn/xyat86Ka/vuA1j39IEDMX9rvI75jspu7PH2LTR/xkUgDsLSLoiApVlARQTOi+ckJ9PvL0dKD5WAq5OIxUN1SIiO+k7cpqAC3hGKtOpG/D6382Qbdtpdjrtv8no+W6nvKEOCkvL8J4SxaqqRkZXDu/F30TumDK
- Vz3YWyqd
- oIrATulLqJYrPZdSv9ZLlvKmClExElQCBcQehDd4nvUCyV/PSEipxNe5NqIOiWvHfcHM29X+jp+vtPjSCk8ROlNLNjNwNb9BZ0MoV18csioEhQ2pYi52r4/fIgvJCHY7LD7JQtKVPmkfr/lnmKeHvU0/DjXBuWLYAPll3REOa3tHH3jbIz5ibM8SEQYdcXffT4USeobY4UXNVRw1jY5Ao7Hn1yT6SdNzutdFVKHln4Fwf8Zu3EhN0C65yMH9azscSOlm37KYJBChcZPigQTTmpoCwbLG3X02XlEFcXw0fS9Uzg64lz3TlUNfKzDUPyMvYl1R4dCfh2mS9+IB6Jq9Iil9weVUKVKHNloJ/8aSAqzsvdqjwT8kSGJuXFpPLMSJQ4GLvAD0gxD03lPuHt52Z3PtzMluiorScIXbYIiqu2hkTpMmdSWrZCCNCl8Jg3ikeQNz87ioc1MnEZwpVTRcNWO9Xm7qfXd/FEHLktFfk2Yldn1Pk1hzi5X5gjFyuV39KhdEQ
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796742780-136245
+X-HE-Meta: U2FsdGVkX18ytjkmqKmGqOemgTTDatcygz7hoQpjVethQgl/09MHoLw047PnjE5FC6Aqmw7WHGr3pjy4CHDAQ4/cF8Nrm33U9C81W23aLhbeyAqA39MO80w48VRPW5eOCbTImbLrscpmZ5KhNZFMPYYyYR1IN2iVGKtiUOlq8qsAt+VP1Ps39O4Ds/xg7sbFUyMYHN7dRzDwbbzo8iE7kC9egmz1P/0jmgANT2DhWnGYiVtzxKIIIBIiG+W8dfk0XyYDEiQ2fYVkfv8asn0tQf0tl3jioT5yvz7z5yTU4p3IXepecxXD4MJCYOzprVuaF06nukAZUP4jn4e2jDc2MRVcLsuTR71QYFhFP2PgsgV+kJM92dOCJZiNMnuMv6LRfk4DSI5FhdlOIzLR8VQsZPO9RQHQu6BB6yq5zMn+JWB9yU8gphVAP7YF6x7SHpaJGS486ZDJVeCqakRS+ZflXG+07ROiyYJxjK5/MsDNsGZFt4tgcejBS6CLkd69wJikxFEdm4WTyOat/EFg5iLy2ZN0Lv39aEn7JdwD1HYz/vZCAXhzk9Eb7XyJfnZC0Kq7rmLiwwBkNdUs81f6Zx3fEBy+fC3p8hZ4ww2C5YO/0606Y/nU7L2MTyLburxkrYCGUEzJ0Dyy+vc2CEHq89HffnP+/OpmW+jxv44zVYuF+XqJurUMVzmJ2PZq20vOkGLLFCUFM5NSxlZVZiicNn+LS1iWRPiC8VJQaoqhQWuVFuYVQw9qpYC9wjCU+spQsV6EiI9y1LLIqfOdSf9bdaXhI5mPdj+ZdnnxX9FkNg1pPCX6KsYTExapVOn8d5IwgidgXx224rZLFj1PlnnTg3D3JHwe9mpgcj2gq7QZVfiQXtuigJiWnmMZ1fsshfT/5f6w22hOY/6+2ilwGCj6xYNGhCIsDwl0m1oL4PG6xExyIej3yr9pWqD6nm5kWWviW8IezwaQ+WjDffXoF6nFCP+
+ 85eRUqrd
+ HdD/wJDkOfUiJIMq8qnpcOT1AGxyGNRLIi2QgP1DOSra1wZdl9J5/5akNkWTUQ9NTrweMvybtwebtkMcwqihH8BzH0kt7AmIgotjBeUkSeDv72Cg2BUXmR5B/de68FwI/Z7O72FBu/LcT55t55fmd6rMj51OQrSRhN/DEUkv4crzs93qo7gkfb805+WAZ8q+uEKIEVt4djA4myO4abU/KW+71wfX5SC/+3Nf7BIiorwqKey4j58+N9ci9idHry2JctvtcbB69FYO0nDuuvMQyx4jB+36/+50JH1eA28TwniMApmc1Z2ySnkfmn4Xqt9w0PVgNqQ379KnfxoO/8XZ3qMwON4Njp/zsxMthUzNgTMAprYWPXfc6wSde9wW+vG3i79lF0k3aVg8nF8ebNS3dzbfOetuctRJSVtBFoDgBCd9zfmfnx0PNuEexv7Fz55pSvlPvxAJQCLOHtn1AromzcmJzrY2stJDhF41q+8Fdrm2Ic8WjX5uRhTzlsdJ2PPonvTy7weYHSdLUMXNxuOdwOnGhZKz+RO/tJEXN4+EBdLzT7KFiuPPZWB5sm64KqI106ngV2VKx2q27YXBIDvFJMHKr/UJ1tXNHDNnzW//mjNHg7zGH0Zm9I1qUQ9JFm73YOay7KfGwlWQcxyXjgyC6x9R+7WYASpqxGTeZOCOnrUNpQLl81v7279pHmC9T8XTpt/Q+ENsgllkb5ksYlND2J5H8TIy6UBSUdokFQWc55J1GB6ar5o6D4UtvVHwfrSPOZmvEuRpTHHd1DQYqb9x5L1BeaqhzFhCAEdEKocGJEfkPr6GXfdDjKNAIiN3oQg/6MgEonF8fLkYhJtbj5xCqgaXpO9RW91TL+XpwaofbPaqc8x1kecz1w3E3EqWGDGQxaAh5Zuq/5RKP0HE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,46 +126,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Enze,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] security: namespace_use omits proc_parse_pidns_param() and
+  userns_set_idmap()
+- [Low] security: commit message omits move_mount_mntns() hook call
+--
 
-On Tue,  8 Dec 2026 10:27:29 +0800 Enze Li <lienze@kylinos.cn> wrote:
+commit 89dbd7d7f29e35958236d801da869002cee0a199
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-> If access_memory exits before the first update_schemes_stats(), the
-> schemes' stats stay None and reading nr_tried at the end crashes with:
-> 
->     AttributeError: 'NoneType' object has no attribute 'nr_tried'
-> 
-> Skip instead of fail when any scheme has no stats collected.  An early
-> exit of the target does not mean DAMON is broken.
-> 
-> Fixes: ce7a2834659f ("selftests/damon: add a test for DAMOS apply intervals")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
-> ---
->  tools/testing/selftests/damon/damos_apply_interval.py | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
-> index 0ad110be0fb9..0c8b4b7f9b1e 100755
-> --- a/tools/testing/selftests/damon/damos_apply_interval.py
-> +++ b/tools/testing/selftests/damon/damos_apply_interval.py
-> @@ -49,6 +49,9 @@ def main():
->              print('stats update failed: %s' % err)
->              exit(1)
->      schemes = kdamonds.kdamonds[0].contexts[0].schemes
-> +    if any(s.stats is None for s in schemes):
-> +        print('scheme stats are not collected; skipping')
-> +        exit(_damon_sysfs.ksft_skip)
+> security: Add namespace_use hook
+>
+> namespace_install is called only from setns() and receives the nsset
+> being configured, so policies cannot use it to mediate other ways of
+> using an existing namespace that do not go through setns().
+>
+> Add a namespace_use hook that takes only the namespace, call it from
+> security_namespace_install() before namespace_install, and mark it
+> sleepable for BPF LSM programs.
+>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-I'm not a big fan of 'any'.  Could we make this more stupid and C-like, e.g.,
+[Severity: Low]
+Should the commit message mention the new security_namespace_use() call
+in move_mount_mntns()?  The diff adds this check in fs/namespace.c when
+target_mnt_ns !=3D current->nsproxy->mnt_ns, introducing a new denial
+point and a same-namespace exemption that are omitted from the log.
 
-    for s in schemes:
-        if s.stats is None:
-            ...
+[ ... ]
 
+> diff --git a/security/security.c b/security/security.c
+> index c93c94103d2e5..edef3bb3b9399 100644
+> --- a/security/security.c
+> +++ b/security/security.c
+> @@ -3431,6 +3431,20 @@ void security_namespace_free(struct ns_common *ns)
+>  	ns->ns_security =3D NULL;
+>  }
+> =20
+> +/**
+> + * security_namespace_use() - Check permission to use an existing namesp=
+ace
+> + * @ns: the namespace being used
+> + *
+> + * Check permission before allowing an existing namespace to be used, su=
+ch as
+> + * by installing it via setns(2).
+> + *
+> + * Return: Returns 0 if permission is granted, otherwise < 0 error code.
+> + */
+> +int security_namespace_use(struct ns_common *ns)
+> +{
+> +	return call_int_hook(namespace_use, ns);
+> +}
 
-Thanks,
-SJ
+[Severity: Medium]
+Should security_namespace_use() also be called in
+proc_parse_pidns_param() and userns_set_idmap()?
 
-[...]
+In fs/proc/root.c, proc_parse_pidns_param() handles pidns=3D as shorthand
+for pidns_install(), binding ctx->pid_ns and fc->user_ns to a foreign
+PID namespace and its user namespace.  A caller blocked from setns() by
+a namespace_use policy can still mount procfs for that foreign pidns.
+
+In kernel/user_namespace.c, userns_set_idmap() handles NS_SET_IDMAP on
+a userns nsfs fd.  When current_user_ns() =3D=3D ns->parent, a caller can
+mutate that foreign child user namespace's ID mappings and setgroups
+policy without triggering security_namespace_use(&ns->ns).
+
+Both paths run in sleepable process context, so adding
+security_namespace_use() checks when the target namespace differs from
+the caller's current namespace would close these policy bypasses.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208144501.1176=
+622-1-jarkko@kernel.org?part=3D11
 
