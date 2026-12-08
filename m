@@ -1,96 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 887A9606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 01:52:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 983AE606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 01:56:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdSS3Nj6
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HevE59q8
 Received: by kanga.kvack.org (Postfix)
-	id 9155B6B00EF; Mon,  7 Dec 2026 20:52:57 -0500 (EST)
+	id A05306B05B0; Mon,  7 Dec 2026 20:56:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8C4BF6B05B0; Mon,  7 Dec 2026 20:52:57 -0500 (EST)
+	id 9B64B6B05B1; Mon,  7 Dec 2026 20:56:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7DAF46B05B3; Mon,  7 Dec 2026 20:52:57 -0500 (EST)
+	id 8CCBB6B05B2; Mon,  7 Dec 2026 20:56:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4D4E66B00EF
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:52:57 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id BB65680B6F
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:52:56 +0000 (UTC)
-X-FDA: 85519142352.04.05A923F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 1532020007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:52:54 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZdSS3Nj6;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 647E36B05B0
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 20:56:19 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E1666120B3D
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:56:18 +0000 (UTC)
+X-FDA: 85519150836.30.4195912
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	by imf10.hostedemail.com (Postfix) with ESMTP id C1613C000C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:56:14 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=HevE59q8;
+	spf=pass (imf10.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796694775;
-	b=KeKdHnJQwSowWS3jT4dcF2P/8key0rxkGGGwlQlSUtCuSmAqnG/O4vSNNFWgzum0dHhUVZ
-	wIubEFzMzgQuhyOS57+khkRQWff2lTtZCAQvCmByQor4mlBkMEHS8e/g28iz8W94bR1B2g
-	wphh9qytbDtny02qy2zbJUauF+t8n/c=
+	t=1796694977;
+	b=Xli00m7mZzuIm9AhAmKi6CTEcLSWO86CgA6CTJD4tOM1ubEPOyv6kalsWkewakt4bAkJ3L
+	zoiebV755IsosUEwhphcNlj0c2r8IFCS1uFi3ujKZSQ+/it2INhzynyvHwvZPGAQfnKp2Z
+	TzQ6Ma9Dh5x+uIbjpKIHFVgw9JO3F7k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796694775;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796694977;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZbO2gswYERTEiIMiCREuYFdUvBSK53sh/wAzAopLOZ0=;
-	b=p9jU3r11RW/a0/WODg1r37yQvsBWBmdcy1NwvVlhr9MqFrywmF/pefa+9wWMp1EMjZL4S0
-	Zp0312QGX1lICZcRUHXiySKr2imfo0rsWBEIBPBl/ujRpOGi02z56QxRShin4doa4uzvLR
-	cW6svD+n872D78R7bXjk4kHY7MTKJCQ=
+	bh=gbsodTQ8YGqDbzbDPZ447UnSNCtuUzVE30S6VPJFiI4=;
+	b=FldIgA/7bhLeLrSwSOfNPIPo4jdfXl65PpvLtE1YnwcwyeGoVcIuGXs0xoVJum5XGqH8y7
+	8jzdQtkMI03XPgK3IgayXEvzSN3er9JckGHEe3UKn5PcjSBdydEroppiwYKl1EDAQV3dNr
+	AllT2PaBc38hK41IHojl1h1lQMI5lT8=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZdSS3Nj6;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0981A601C5;
-	Tue,  8 Dec 2026 01:52:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37F981F00936;
-	Tue,  8 Dec 2026 01:52:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796694773;
-	bh=ZbO2gswYERTEiIMiCREuYFdUvBSK53sh/wAzAopLOZ0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZdSS3Nj6/qGRKqbjKDS43zHmdY0829VA/zq8uLOJmRwDlv8MZlAUsBOnGChua4rtc
-	 tLcysVKmkCxYiFf9f54irqpnu3NQ5byxjX9jrX6Q7LTHhv2HNi/O+dhSkRVx6Fr6JQ
-	 7okwttO+XdjsNeiPBNDhAPbk4YO3f+15CixWIJMcvhvXiPOTH5LTE7SZIVFlBF2ntF
-	 +7nEmtORCrqoMHTb2gTaMYu6ZKI1sm5W9Br4pgMEseDU8pDjhIzHateHxU8bbRQjvQ
-	 1ZBJbn1C9NDL3EJrmA2TnPys7mCjdT3Cs7J7z3NEt0l8zzTSLF1ttmXMj4bE54zKFY
-	 5t7iYrJKm6/sA==
-Message-ID: <sashiko-outbox-255569@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 21/21] selftests/exec: test when a vfork() parent
- is woken up
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-21-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-21-74de97910ece@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=HevE59q8;
+	spf=pass (imf10.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796694971; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=gbsodTQ8YGqDbzbDPZ447UnSNCtuUzVE30S6VPJFiI4=;
+	b=HevE59q8SYgsfeGGlbBT7TivHPSAg5FRQdNuDEmGEBO1wexdVUAwqGQpwjtXXiUn43ZbsIBwC8ht4Zl5xSWFR15c3sH0cn2qt9pRuFJ7d1WCt2+bRh5kTpd0rJLsozeQkeLsYJZfZOSVa+4LjK836eH1RlnRqaPoB77frzvySsE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XGeG8M5_1796694969;
+Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGeG8M5_1796694969 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 09:56:09 +0800
+Message-ID: <d0414210-26e6-4643-aa19-91a7e909a4d5@linux.alibaba.com>
+Date: Tue, 8 Dec 2026 09:56:08 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 01:52:52 +0000
-X-Rspamd-Server: rspam02
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mm/shmem: don't allocate the replacement folio with
+ the folio locked
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins
+ <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org
+References: <20261205165318.114891-1-azpijr@gmail.com>
+ <af628b36-422e-4c06-b5af-cc96fb827556@kernel.org>
+ <f6ff9bfd-2653-424e-909a-183dc7fa1464@gmail.com>
+ <6bfd39b1-83cb-4806-8933-59e619af4f35@linux.alibaba.com>
+ <ba1e2772-661c-474d-8db4-f7047b0316ae@gmail.com>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <ba1e2772-661c-474d-8db4-f7047b0316ae@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: C1613C000C
 X-Rspam-User:
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: tsiz96pwi3xkwdzw1qwr99z1frs6mw8x
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: o56o8iyk58jki7oepwwrsxckkgbm7mm9
-X-Rspamd-Queue-Id: 1532020007
-X-HE-Tag: 1796694774-876645
-X-HE-Meta: U2FsdGVkX1/Jwp/7tKwI1BVABy0GdQLofyK83mXbBwy+zyu44EM/jIxnyf5mEwI1qy1QCNudb3oRf1ylSlkApxvla5Md4Q2E0vbPtQkQHhR0nCjMK/6zGlNrXbqYnialKAE0kWDknxnJ1dwGilASxdYwy6m4BBHITt+YiFNU/LuRa/QHkSu/mok0iIEH1sEofzqP4wls7XCdL1B//rKVlGVEUZAuT1hD4QvnsR4z+GnvpP3WyEqcSiaiUeuPdGm3dIR0L8WfvOdAkqk+s7/O/xoHcrviEUZYKYoBoGnUaFywhLs9wlijCqLJaRF6WccqyPT+3XoigfPowz+hJ2v11QHm7hYpWKe784eAFz6khK8ocJFCFMMv0l2jGYqN9v14mvBVam/HrlnhIBBzZ3ThVo2uHRdgP1YqDR9OU4TENOOajueUVvPnRpf1K4JqR/XGuvr1ldgzzOcHdmt5KlS7hAyEx8oBSDb2sfDrdORZitEBlOU/Ba+aJe1SAdg+On1H4Afct2UXmvKjK9ovlZWxEr5ZlTddd6g0iDz37TacIoypDdhBiC6sg/uZ7NSB5HLYiPBq9JvwD2ro23urVtnj1SaacuyL6//gaSszbp/bcu30tOhLGPheAIcUu/Nc3LIHIT6ZEw8eX1vHNm4dQrIXyjn2a2HFuQTpKKVtotCPO5xIk65Nrw++4E4I2OSELnLdQL5yClkh0o4xsa0BvJjZ0v9V+L3Q2bQEt0w4MzbWKh6iaTUysuKI82OlH/yYCBkobWEbmT15hj5bRb53CWruIo6AwWb8H6a+HSSjoi6G7PRDlDKhCzgHDixolVq13G4s/1cKX+eSTrbMSOuB/adJK/qpde6EMYfEL5WMUzqwEqOOn8NxLfa9szbd6M1Sf2cd80FRMKciQCeZuT//l7h45coDngRXglHJ6zO4Fbze/OE51Rdic2eqdS9X5l1xRm0i8TK42OyzRNMju83BDNh
- cBowdlBB
- gLiD9c7VpvxEuP6mHqbDuBGpbmYRzruuvpqo4xEPY4hFp85U+RfZC5FTxevuXDsvDIZ14LQi6nu4o8eypn1X3mG1r00wolWi7YkIPnhE/AJFXtIkJoX+sQuQ7PapBVgNUZTfyJwL2ceJA2G1BhjYTWDeOeQQ6t5a1MYqFNNwUE15IZjwBf/crS4K305F0lla6efFEl3Hna5BGzhWM2MeH6TBAHwW7ksvJaP3HatrY/T3aU7/6F1VocyRVQfVWx5F7xBUzBaGdC9zud1dihgckEtymMzXHOsNfykS31MSj4mZSxHWNfg7B1fjK0mobd7l6vwyQs0wPlZdG2fCuHNw8hAXbZQ69Nqxd9urMVaqNlbSmh1Fv6NgRmCB8YJ4EWfTQBAQbCQkX18ReMiBMHDk50CzNeygQ88LkOtu/J6G0Ml6DHSYjmcTF0hXByino877SZ7e1GwixEmThgom2KMHN+YgKGGiCUXc1Ljmt8Lcx7AS+Z3phxOQgSnzm6g7O9c/EhMCpBKngWT9xeGiVw1ejUsgxq5z8oEQtSfzeW7AUsa5N/WnwSDYiVNRtuzWB7EDa60g8KqhRfUYqUw6fVYx8ACgmCOs21LbkdRSpmAfCb2rR7w/JQFyxh8orlEV0WUr6S+tDBoH8g2jaIEFQfPQuEBto4ojV8mONXyQUeESBh8ynUdbgKggy39SXIDimp+88jDOtOJcK1I1P518kyPbxsPRLe9Uvv3a/DskfsXrFHnG5yT4O7QTbPoOGu+Fa78yKf2WWCKyiXaQeSXA=
+X-HE-Tag: 1796694974-344462
+X-HE-Meta: U2FsdGVkX19ECE/dddO/1TGxbWlfzDVD29Nsi2/j4jSMkBcmD0KJA92v04LDNEaTIe2ZG0KnBhSCkB2FzaB+csIYwQcLcqm6Y2FdWxKTvEyK28bk6idvsE9sWBZJjn+XGMArAZUHDKbIVDOtAY+MKxRmZcTLokVSNQmbcofGo2cOAV5ddKp60xEvCwvA7b4a7hbyZ6uWBsKapw90zpqTlc5BNhlVjRVhFb9jHoSPajU7yoDHKwmHmn4UjN5cRYm3tolKJthfe+fFoPCx1YB53GwmMhdMYXzWsjyx+IaJHkHErxbtY7VoZg9G0SG+TFPf4lQb60g3jcrIKg+X6JsBUYatm4+A9AQt5GtI5E7mtZ1rQEgsud2NPWi9CcxUBjAQMaEOUdDVDAd8oOL5e8gUnzgQA+NECydYD0O/39MqT0OUmW/y3iy0c7qHlrRdUCUlB8uy+A0GxOo4035Utjw0LNji2hA/Bu6SN51zjICyv5eTsqZ4qjmpvJSIIf7IsVm9FJ9CztYU+2Q6S6WIc9Ni6luHMBBk0Yue/J8CFKGlBEf2gvH9WMT/HIa/6lcO5yrKz66eTSL1FesNA4WrlCr82fCjegNbtLkhE8DM84lxymt6FRlnhrFCI2ZoDnBaa8dcLv09oP1WvCFH+J+X8290qyB2DbKG2uc9BHFW46KJlV01ItFhrk3osd+tsUVSXsuZaThqhenT3EtN92C2c65M/3LcvaqnN/CNkWsrj8/5swnKCVBZmZqKl4b+AvOAb6Kvp9ec4w5im6Rr4hIpqXQH6JupxTDUJXdWDcR9awxFoG+UxI7MQg3kT+igEG5WXkFGmtggYUAfXka08gjYGThf2g/15fvnE/fw8H0Ag/p9tFNwi5bd028QNtBBIFBzHd0Ad+ACvzgGHe9BgapryLrIFCgr3iLyxczDULFHpfa+MB3y4YgxFqRW111RZMtUtVtANRW7y9E3KTkvYLpsfvg
+ 2g5/X5nJ
+ z9v0CRpvpj37ckEJxrfPnirgNAd5PefC7gihstKSBxRsqYEkqrhDmemcl2mijgt+57e44sBH6WnWezdOp329K2qU6pbUAjhiGjU5TDtCkhpxT1RXdm3gskR9hXvyDw6y1FrTFB/LnwRcMYsi7gopXQHipgoLcmpOCZPi794jMNiufi6umi9FohhO6ejF3R/iFw49sYWEbvyfsfnAPUJT9GBHgLkgG015RyNO5jbYWp79C2b7GSFMC2tdZ0r7Mv4WXiJSJNZRWeJOX9ilqwcoYNAJdhcX0kyOsFQKjtHWejp91KZOpeDt4FMru9WiklmTCtYsg8XIWoW2+g0xrHA9gzIQIEi8nQ0hVmi1HB73Zy+vPz5K+a7yJxFJcIKtBCGdDIDPstTQvRePOOSsAHJGLhpAVhBres2EeQvNhyRIkmrXY0tUZ/U/p0d/deI2qDqBjX7PuhtIkLnOcfA3oi4QTAkIXVOLjvP6Po2XwPTXA1wv+eojY2ZTeVwtZROnSKNovSZn+PQ3prxqz4sOQP7J/nlvQgg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,99 +96,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests/exec: unclosed ready pipe write end deadlocks killer()
-  on error
-- [Low] selftests/exec: PID use-after-reap race between waitpid() and
-  killer()
---
 
-commit 23767f2ac391c642d402bc0610b057c743b9ac75
-Author: Christian Brauner <brauner@kernel.org>
 
-selftests/exec: test when a vfork() parent is woken up
+On 12/7/26 5:57 PM, Jose A. Perez de Azpillaga wrote:
+> On 12/7/26 4:18 AM, Baolin Wang wrote:
+>>
+>>
+>> On 12/6/26 5:07 PM, Jose A. Perez de Azpillaga wrote:
+>>> On 12/5/26 6:42 PM, David Hildenbrand (Arm) wrote:
+>>>> On 12/5/26 17:53, Jose A. Perez de Azpillaga wrote:
+>>>>> shmem_swapin_folio() allocates the replacement for a swapcache folio in
+>>>>> the wrong zone while holding the folio lock, usually with __GFP_FS.
+>>>>>
+>>>>> The zone check doesn't need the lock, so allocate the replacement
+>>>>> before
+>>>>> locking the folio. The folio can't be split in the meantime, since we
+>>>>> hold a reference to it.
+>>>>>
+>>>>> If the allocation fails, shmem_swapin_folio() still returns -ENOMEM
+>>>>> after the swap entry checks.
+>>>>>
+>>>>> Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+>>>>> Link: https://lore.kernel.org/
+>>>>> c45c8b8c-0ccc-4e0e-898f-039f84fe1e56@kernel.org
+>>>>> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+>>>>
+>>>> Thanks, this looks pretty good :)
+>>>>
+>>>
+>>> Thanks! :)
+>>>
+>>>>
+>>>>> +
+>>>>> +static void shmem_replace_folio(struct folio **foliop, struct folio
+>>>>> *new)
+>>>>> +{
+>>>>> +    struct swap_cluster_info *ci;
+>>>>> +    struct folio *old = *foliop;
+>>>>> +    swp_entry_t entry = old->swap;
+>>>>> +    int nr_pages = folio_nr_pages(old);
+>>>>
+>>>> I assume this could be const.
+>>>>
+>>>
+>>> sure, will do.
+>>>
+>>> [snip]
+>>>
+>>>>> +    replace = shmem_should_replace_folio(folio, gfp);
+>>>>
+>>>> Could we calculate this above and make it const?
+>>>>
+>>>
+>>> the folio is only known after the lookup, so maybe just declare it const
+>>> right there?
+>>>
+>>>> I'll wait for Baolin's review before applying :)
+>>>
+>>> okay, I'll send v4 after his review then.
+>>
+>> As Sashiko suggested, we should add the Fixes tag:
+>>
+>> Fixes: bde05d1ccd51 ("shmem: replace page if mapping excludes its zone")
+>>
+> 
+> IMO, I would left it out since I couldn't find a deadlock chain.
+> 
+> if you know of a case I missed, I'll add it and describe in the
+> changelog. otherwise, maybe David can add it when applying, if you still
+> want it?
 
-This commit adds a vfork-mm selftest under tools/testing/selftests/exec/ to
-verify that a vfork() parent only resumes after its child has left the shar=
-ed
-mm on exec, exit, or being killed mid-exec.
-
-> diff --git a/tools/testing/selftests/exec/vfork-mm.c b/tools/testing/self=
-tests/exec/vfork-mm.c
-> new file mode 100644
-> index 0000000000000..43cdae8e1e7b3
-> --- /dev/null
-> +++ b/tools/testing/selftests/exec/vfork-mm.c
-> @@ -0,0 +1,363 @@
-
-[ ... ]
-
-> +	if (read(tell, &pid, sizeof(pid)) !=3D sizeof(pid) ||
-> +	    pipe2(ready, O_CLOEXEC))
-> +		_exit(EXIT_FAILURE);
-> +
-> +	for (i =3D 0; i < READERS; i++) {
-> +		pid_t reader =3D fork();
-> +
-> +		if (reader < 0)
-> +			_exit(EXIT_FAILURE);
-> +		if (reader =3D=3D 0) {
-> +			prctl(PR_SET_PDEATHSIG, SIGKILL);
-> +			if (getppid() !=3D helper)
-> +				_exit(EXIT_FAILURE);
-> +			stat_reader(pid, ready[1]);
-> +		}
-> +	}
-> +	for (i =3D 0; i < READERS; i++) {
-> +		if (read(ready[0], &c, 1) !=3D 1)
-> +			_exit(EXIT_FAILURE);
-> +	}
-
-[Severity: Low]
-Can this read() loop deadlock if a stat_reader() child fails before writing
-its readiness byte?
-
-Neither killer() nor the surviving stat_reader() children close ready[1], so
-read(ready[0], &c, 1) never sees EOF when a reader exits early.  Because
-go[1] is never written or closed, the vfork() child stays blocked in
-read(go, &c, 1) and the parent hangs in vfork() until the harness times out.
-
-Closing ready[1] in killer() after the fork loop and in stat_reader() right
-after write(ready, "", 1) lets read() see EOF and fail cleanly.
-
-[ ... ]
-
-> +		pid =3D vfork_exec_tid(tell[1], go[0], self->tid);
-> +		/* Look before anything else. */
-> +		size =3D mm_size(pid);
-> +		ASSERT_GT(pid, 0);
-> +		kill(pid, SIGKILL);
-> +		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-> +		kill(helper, SIGKILL);
-> +		ASSERT_EQ(waitpid(helper, NULL, 0), helper);
-
-[Severity: Low]
-Could reaping pid before stopping helper allow killer() to send SIGKILL to a
-recycled PID?
-
-If the child finishes exec and wakes the parent before helper issues
-kill(pid, SIGKILL), the parent can reap pid while helper is still running:
-
-parent                              helper
-vfork_exec_tid() returns pid
-mm_size(pid)
-kill(pid, SIGKILL)
-waitpid(pid, &status, 0)
-(pid is reaped and recycled)
-                                    FUTEX_WAIT returns
-                                    kill(pid, SIGKILL)  <-- wrong process
-kill(helper, SIGKILL)
-
-Killing and reaping helper before calling waitpid(pid, &status, 0) keeps pid
-pinned until helper has exited.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D21
+I haven't hit this potential case either. Anyway, no strong opinion, up 
+to you.
 
