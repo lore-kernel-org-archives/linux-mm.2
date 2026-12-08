@@ -1,139 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92FFB606A330
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFADD606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pz2hXuKZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBqnLCw9
 Received: by kanga.kvack.org (Postfix)
-	id 593946B05F7; Tue,  8 Dec 2026 09:50:53 -0500 (EST)
+	id DD0E16B05F8; Tue,  8 Dec 2026 09:50:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 56B096B05F8; Tue,  8 Dec 2026 09:50:53 -0500 (EST)
+	id D81DF6B05F9; Tue,  8 Dec 2026 09:50:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 459F76B05F9; Tue,  8 Dec 2026 09:50:53 -0500 (EST)
+	id C974C6B05FA; Tue,  8 Dec 2026 09:50:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
-	by kanga.kvack.org (Postfix) with ESMTP id 188896B05F7
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:50:53 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7349C160B56
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:50:52 +0000 (UTC)
-X-FDA: 85521102744.07.7B80DE8
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A9A7D6B05F8
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:50:59 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 2D9C4160C2A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:50:59 +0000 (UTC)
+X-FDA: 85521103038.24.49DA374
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 98A45180005
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:50:50 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Pz2hXuKZ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf26.hostedemail.com (Postfix) with ESMTP id 70C20140014
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:50:57 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZBqnLCw9;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741450;
-	b=iIJJktmSIUjopHP9q8jt3IHfr1U4s76wp3UJYOwA7jSTjVEuKb0BJZEg+XeomREZw4TnLG
-	UzaKUcWAMQuP0qfvv0IUaNhuUyaIEzeCwOrVte5olwavKHsIB+JCmrLxF4L2OSEx7PqjRL
-	CN0qaBvuwWiXGWal+vNXY5eeEpHNqCw=
+	t=1796741457;
+	b=Ph9rUrY7pJma44H3ptqjM3kV45iLRQa4VPWK2AD/FUe1ASFPd65+WOTE6MTDCZHlWq8XSZ
+	lsYbYNalSoHvVxJQvjNMrKzugwO0n5SxPhuLRIYT9kg/KAhXr5+DsQ5pxp9CP0O0bXKtS8
+	k/vc6JwRYY+lcKzmQtb0ASqtas1nPCc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741450;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796741457;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9RiW2GCn1Qu6e3FdgeLepTXBc2ezcRTL22pJkQHcXJo=;
-	b=LqKB2cl+8hhZ3U2sxEyxO2WrskZCui6EwX6n0VLDaFJ4D/2vn8XEw8SMsPNTnUy5rjOJ6P
-	CPsZ3J9QKUJyEN4ijvFJmYzaiO4iRC0XRlxh5a7zq+1sskujDc0Eo6f0HWLIovuWigILRA
-	cvm7yfWAxPbLBRlZK7EoVPhDH3LtYbY=
+	bh=nzXn74XjXvMBP/Ifd2liDR2tGfBmd/MhnVxHb97YSyQ=;
+	b=KBSgAoyneAofN55LBT/GoF/f9zjnhCz6Ls46jamxikhGUyivc503YxP5sdgIr7sA4dt0W/
+	TeNdO3XDvCVW1mOhOMBiNJo2LTxVs7U6ZsKGI7AUotpCTQOKR1JB8gjyr12vXsttKyDPmz
+	MwyONLtCqI8Kr4zemXCSQgURVgXfa24=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Pz2hXuKZ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZBqnLCw9;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DA27140828;
-	Tue,  8 Dec 2026 14:50:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1D9B1F0092B;
-	Tue,  8 Dec 2026 14:50:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BB29245385;
+	Tue,  8 Dec 2026 14:50:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2057D1F00A04;
+	Tue,  8 Dec 2026 14:50:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741449;
-	bh=9RiW2GCn1Qu6e3FdgeLepTXBc2ezcRTL22pJkQHcXJo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Pz2hXuKZMV/Hd/uIY07z0NKr+DNoZKlh9LTLQDd4rB1HMVEWkGEMlTlnKF+7Ma21J
-	 iL3/4MrFPvtqUQkaLCzIbf0G0byiAN70JNWbV6OJ2+ag+YO5a7SHYG42rH/elhhWeF
-	 F29GnRbZ4LWDF3aellvQdv86OkenRLcHzSlHyPrk7CguOk0ARUKaeckMb+1ENfL2FD
-	 SsYLB8kq+TindEeHfS2npkFIz2h102irmrcDty9LuIobKQXt1Y+FKPbcJXBNz3FL5/
-	 +PHwhKogn6bXsx1hW+Jvbbm9NNvDKOzoU/Hk2eFbqrLf3kwyaUSHzTSIoC4hQWRVuw
-	 UN4zodEAzz/CQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:49:54 +0100
-Subject: [PATCH v3 02/33] mm/hugetlb: restore the reservation if
- vma_needs_reservation() fails
+	s=k20260515; t=1796741456;
+	bh=nzXn74XjXvMBP/Ifd2liDR2tGfBmd/MhnVxHb97YSyQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZBqnLCw9cP+OGU67pDCJ9tSmPQCRWhvc0Dh+g3XS6JB/dm0tJyDOmtp0lIbTiKtzo
+	 ws+u6tWdvxBODGspfRG3zpTNgE39ZSMW2BhAMFrw/t2JRZbFE8zSTwjsAlIfJ7WF80
+	 Jz08qo0LEJO747TAswJRPDddXawAfjh3PTJwJDqLXg46YbQw4oCEZxhKj0DcMDuof8
+	 L8sQdkbOAgxsW6GVhhWN1z94Ton/zHOrlASnhbK1CvTrpECGYuoX9fGD4nH3FInWR9
+	 lRe5/zfOS7BVv8eQxuT3w5ffBOgb6il9QgqZGtzo0q0CneRkNhpwNLGgN2vuYIGBBZ
+	 RbS+hwTIHIE4g==
+Message-ID: <sashiko-outbox-256800@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] mm: shmem: poison the full folio range on swapin
+ error
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Baolin Wang" <baolin.wang@linux.alibaba.com>, akpm@linux-foundation.org, david@kernel.org, hughd@google.com
+Cc: chrisl@kernel.org, kasong@tencent.com, nphamcs@gmail.com, baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com, linux-mm@kvack.org
+In-Reply-To: <5f47be772b4dda51863ead86bf4f331fd4075b17.1796703590.git.baolin.wang@linux.alibaba.com>
+References: <cover.1796703590.git.baolin.wang@linux.alibaba.com>
+ <5f47be772b4dda51863ead86bf4f331fd4075b17.1796703590.git.baolin.wang@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-2-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4310; i=david@kernel.org;
- h=from:subject:message-id; bh=hLnUVbGypYRam3eb/XnqvpM227ngVD5Tp2iuXjvV8dA=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJMVjM7Zeev4s6mdq05detb27rZNWZ0+NXxjp3+7pv
- Mxs56yMjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACZiVcHI8M0xy7fmz9FAI0V/
- Y3H2+8lqq8v+xm08eeTx30gbpey4Zob/TqqPjc6cvtPeaNvrFVAy8Zb67Adeq8T1zmrNbXlU3KP
- NDgA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam11
+Date: Tue, 08 Dec 2026 14:50:55 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 70C20140014
 X-Rspam-User:
-X-Stat-Signature: 831f9jmewk5quff5d7k3scneok9itpjb
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 3xcnftn3icyu3zac81iss9sr577xqsrw
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 98A45180005
-X-HE-Tag: 1796741450-409185
-X-HE-Meta: U2FsdGVkX18rfZ4esdumAs1kp8UBY3cDbPBRgn6iJkTDM/tD8NXx29x3CCVSPKx2OLcphEg7ZHgyCMsgOLV1otfpHPJ8p4MrRs39gq1hQbZfa1iBbnO07wOR6IwRg/LAQK8xXmWHiwITggs53C+0BCiWfarDQCFOv0/F7mfwvAGu81eyhO/j1rbP9ov2K3rhNxIpbG3QNprPdwdGFqSLZclWfCVfey0hGXum3oxRGRvh5aSKlH1u+S2iBFupIqgsqhWIh3bgxg1p++9qnICXN+NKDBpxKjcaYEhpZIZ9WaCgV0FXl+JbV8XpQL1+iaJfUTwj7iT3chy+zW3jrRo+oUl+WyXf3yH8tCtiraivKSxtlJ1Ymz5e1ySD9vik/41P/2HE1X+iJ4fAMk4+nEmufkSp8K6PUB8HTY17OtrOH8k2pU3rrRJvYOBLn9Sn1ai9bz+ZWQarFGkRBcBNEBGAT+ebhJaPmz16ndJ0xUF6aA3GIxQCjGlUiJv4NOusTsdYMtwHF8rEz+ATpOmea9yHAaKECbbsqGJEAaIv1rT2g0xmtZLW8TK1VTN+Cwm5sWGvnoLFk6Ja3cXMViPp6YN8gBVTaC2H8KWPEC78dG6+6dvvwnXALW3IL5RIL75F9w/w4HziTvONpQc+lplvuJrnObMSf7pT9X+W36KELL99XhV2KHbGBy96/o8yf6Mag9FIey6tAmZvFu4bWXnkldCe8BhTmouhugdj1Z47hgZykcGxZlscVKmx3nJ0rqGI2Hk4XM6EYcszUE9VxEdVAyFH82Z+kD7ZFvRIJIZggwUA+OE4SL5RMJXAVMUtC5ZwjcaVdDlsLhf/uKtuSTORRprtK+KzYadmDy+T/ug6qPQquczzqgwPhnZtSez1n7YOhZcn17PAIU/FNUUHfKC3G/olPtaBWzoBBvHX9ASWLNX58eqpiysaQ+MFEkjJgiSWbX5mModrP6VOvN/wNeIt/ae
- +eFB50KY
- F9XWZnPJ8+6fqMSvs30vzbg4+l1T6HNbS/xafpwKhxgZZ/IjHkpBbr3FyirUEcekNqnr7UfMR32ZhkEbALwnR3isDmsaJ0iiGe5A0Vj+vlEtwzlMW6nltTPl3kmsUKw/A03b8h9ZOeP7yYvL1eLt04k4PvqnNYSITMdDmOiw70hh/P38vdLqfRySSFyrS072VD9ndr9lqlEr2p0PCJ/Q2M52nygTt+UhJ5c3I537Ls5mfXJL9XOzaaRz/NrsFxlfvciWO3QqN5XCYcIfXjM6/HNDf29F1IIcTnZAya3C7IWP7ScgcW3KGEFwY72EdhYUEeofLAB9ixqM0i0sLiINpWgBtjjMllG/x204FosPN0HWRQbXIEUxSNOHlxVj8p32j7S7JijsjO9DiNOJyE6zcUvCZxD1kiidz+USLY+cXK5+HFgMZMjEQpLBZmihaoEJ6gjHUekI2UNMzIQfRv2jWo7MPOqnUtD90424ifNvKNyX4EMt9xdPL91Avdl0WRYZhi5+h0uEEmpgEG+T/jkalej6K8S13FtSF6fd2po40qsnucUwebrMmy3vZ8RJ84fWNPr/L8JOtEdETThuhghfdZC9/rzQC+E4J5qmVmlaqbsBlGus=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796741457-615798
+X-HE-Meta: U2FsdGVkX1+wrRFaXNMsg11ELXfts17QlXqpZ/vMVdD4lEZ/ZwguFhkGHm1at/klEL8njmcb88fKjksoIc838wW2zlISXOB9y5k2wjptsON0zH57fyMl5qu1UyqQMzLDCk7KdSRUzOsBNY3U9Z6Vw5UBvXpZIcny0+wu1SLiYHwWuEUULScGp9FE6PMrggQr2pQHqxGwtb6k6uCP0Ya9qPKKef7bIofTrp6qdIDpGIES3gg9p/BkoWETPQtqdZDP+aPL8Uw1MjWRAVJir3NOQJsrcq1DJpsDUOTzsyN7KmUT53TdhwJZ6RHbkRrKiBd1I9mRC8PhrqXeT9LSEsmSSOlNYvmXxQI4B4/Bjg+/8WNdEviTD+XyVhf08reoKXFOhp2FPY6xIhLgz7hrjssGVBURy6tUyKcMeLjXQRz4SHwXL4CsqOAt8eMA27v24GrDUpylXSS79MDPC0c2B/S8xQ5EZ+HiKlD4E0iopeiPATHbymnzEvJ4Nr63MVPz8wAjasW0UXR+3AFcYPe/ls4I7WWB5/bHfSQRmsqncl8IgzFb0ZYgUOUu9nTs9lifPxuicqnrPmzDxpoqGgxKTsYkuZlGfVvPOWlM3Q9li1HU+JsKLvHELRMaYtj3rQlgfEDwwcp2xBD23q+qT5Zv7zdtcPEIVpROawkqChjXQ4hzwgw2CYQMBW16EX4pQEWhgo0lsdsoirDWBWXi/L7Ft+fzY7v44AWAdIdUDe2xDY+YGU+mznwGr4JS0rDRpfOOlaZKruW6Nt0/2RlwXLTeAG89IEPJdRqnjwRH9sX5kP+So1PnxUbdLR5u9dLghx7pZsdHd4qz46RCRtjunGl6FWT3RctbinO1r+8btv00vil2YXtUXZoZB7wJ1VexwKFs+bxPN6FRWIyH+kezox4PcdYqVLZQn9+BHAWmdDbf5x9U9LL5RcFl+5SlSSmNUcGclCAtcUg6MRYvN/d1YNYS44w
+ zo0PZt1Z
+ QSv5gn59cUnYTYl9DllY/1IkoH9pDJYV3Ng1fvxrILAUQUaqycsj1T3D6xgkbzdRGJRPWwKqNZaSFN2bhHWOYwaaU088EcU0cIqsf3LceyOdmQbC9qw5Imeg/UfEp/NIqGkUo1+oM07i0BksqGBpLtNgHS18JevEcS+pK03s6LYbSTabeJTfzWuXuuS/jLpE046XCJT5KGs8fiISEBkKJcJpvjmMhHgvcD33Xi1w7K2sd5aCYhlFUhMlt1pmuUjAr7L3jxF9x5LIH7B7va3vBWcGnMoTq3hM/0UqgBb5T1geHTOzKLnW6Gryszzq2VsfGyL9az6Lhaf6UFlY4xUn/EOHrs7gmoUknunjgQ5GBZaSNE+wkyQCjp93JAUwOeYsIEzoWlpOXFMHXzpb/ZW4i+nSXGIAxIbmolLAw97UR07ejl+Jp+upqD9zRdeMeGuAENm8TVo30+9zE2ZhqU3xEm1bbw1fLcQJndDeYicePf0vGTkQa5dJkqbVgZyObW7Ceyo9zIz7Ym8GurYO++ptzm0cFlr3A5O7Kix95nvDu0PLElWLjWR1jHnJ+kgva7eNLMkT/mJ45S3stIDJOwxjWQkJho0nDlGFm4Ms5GhJnSN1oFx90LeaJOd1gkna9bg+hHUikk0eldvzRHGV9iw/kFmens+l5MQ81WpQaypCGbDwm4d2sO8a7xILylZ4pe0wvRKV/GI5I3nS4sKckwM5BW+UPOezp+La2JIEyPNwVM0Zr++bHXze9Vj/gy2777Kz13SDfohARFDqz88w=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,117 +96,118 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When we fault in a folio in a shared hugetlb mapping at an index that is
-not reserved yet, for example because the mapping was created with
-MAP_NORESERVE, alloc_hugetlb_folio() is responsible for performing the
-hugetlb reservation for the folio's index in the reserve map.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: shmem: shmem_set_folio_swapin_error() drops -EEXIST,
+  wedging swap cache
+- [Medium] mm: shmem: missing xas_nomem() retry in
+  shmem_set_folio_swapin_error()
+--
 
-If something goes wrong before adding the folio to the page cache,
-restore_reserve_on_error() will call vma_needs_reservation(), which can
-fail to allocate a file_region in corner cases.
+commit f42f8697e3a2fa5c012f37aeba5bbaeb4d2007fd
+Author: Baolin Wang <baolin.wang@linux.alibaba.com>
 
-In that case, we will leave the reserve map unchanged and free the folio
-without HPG_restore_reserve. Consequently, nothing backs the reservation.
-The same happens on a min_size= mount if alloc_hugetlb_folio() took the
-reservation from the subpool minimum: the folio then has
-HPG_restore_reserve, but we clear it when vma_needs_reservation() fails.
+mm: shmem: poison the full folio range on swapin error
 
-When we later try again to allocate+populate the page cache, we will
-consume the reservation for that index in the reserve map, although we
-never accounted for a reservation. This will underflow resv_huge_pages
-and the subpool usage.
+This commit updates shmem_set_folio_swapin_error() to validate and poison
+the entire folio range under the xarray lock before releasing swap
+references and updating accounting.
 
-Reproduced both cases with fault-injection, failing the file_region
-allocation in restore_reserve_on_error() when the first UFFDIO_COPY
-attempt into a MAP_SHARED|MAP_NORESERVE mapping fails:
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index c9392312d6ad5..ba0a990656216 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -2474,18 +2474,34 @@ static void shmem_set_folio_swapin_error(struct i=
+node *inode, pgoff_t index,
+>  					 struct folio *folio, swp_entry_t swap)
+>  {
+>  	struct address_space *mapping =3D inode->i_mapping;
+> -	swp_entry_t swapin_error;
+> -	void *old;
+> -	int nr_pages;
+> -
+> -	swapin_error =3D make_poisoned_swp_entry();
+> -	old =3D xa_cmpxchg_irq(&mapping->i_pages, index,
+> -			     swp_to_radix_entry(swap),
+> -			     swp_to_radix_entry(swapin_error), 0);
+> -	if (old !=3D swp_to_radix_entry(swap))
+> +	XA_STATE_ORDER(xas, &mapping->i_pages, index, folio_order(folio));
+> +	swp_entry_t swapin_error =3D make_poisoned_swp_entry();
+> +	const unsigned long nr_pages =3D folio_nr_pages(folio);
+> +	swp_entry_t iter =3D swap;
+> +	void *entry;
+> +
+> +	xas_lock_irq(&xas);
+> +	xas_for_each_conflict(&xas, entry) {
+> +		if (entry !=3D swp_to_radix_entry(iter)) {
+> +			xas_set_err(&xas, -EEXIST);
+> +			goto unlock;
+> +		}
+> +
+> +		iter.val +=3D 1UL << xas_get_order(&xas);
+> +	}
+> +
+> +	/* Require complete coverage by the expected swap entries. */
+> +	if (iter.val - nr_pages !=3D swap.val) {
+> +		xas_set_err(&xas, -EEXIST);
+> +		goto unlock;
+> +	}
+> +
+> +	xas_store(&xas, swp_to_radix_entry(swapin_error));
 
-(1) memfd, after the retry:
+[Severity: Medium]
+Can xas_store() fail with -ENOMEM here when replacing split swap entries
+with a multi-index poisoned entry?
 
-	HugePages_Rsvd: 0 -> 18446744073709551615
+If an order-XA_CHUNK_SHIFT swap entry at index 0 is split into order-0
+entries and higher entries are deleted, xas_shrink() collapses the root to
+the shift-0 node.  xas_for_each_conflict() then leaves xas.xa_node =3D=3D N=
+ULL,
+so xas_store() -> xas_expand() allocates a new node with GFP_NOWAIT.
 
-(2) hugetlbfs mount with min_size=, after unmounting:
+Under memory or memcg pressure that allocation fails and the function
+returns early without poisoning the range, releasing swap references, or
+evicting the !uptodate folio.  Wrapping the scan and store in a xas_nomem()
+loop (resetting iter =3D swap) like shmem_add_to_page_cache() avoids this.
 
-	HugePages_Rsvd: 0 -> 18446744073709551615
+> +unlock:
+> +	xas_unlock_irq(&xas);
+> +	if (xas_error(&xas))
+>  		return;
 
-Let's fix it by setting or keeping HPG_restore_reserve for folios in
-shared mappings in this unlikely error case, such that free_huge_folio()
-will restore the reservation.
+[Severity: Medium]
+Should shmem_set_folio_swapin_error() return the xas error instead of
+discarding -EEXIST?
 
-Restructure the code to make it at least a little bit easier to
-understand.
+If a split large swap entry still has its head slot at index while a tail
+slot is concurrently punched or reused, shmem_confirm_swap() in
+shmem_swapin_folio() only checks index and leaves error as -EIO:
 
-This has low urgency, as the file_region allocation is very unlikely to
-fail.
+mm/shmem.c:shmem_swapin_folio() {
+	...
+failed:
+	if (shmem_confirm_swap(mapping, index, swap) < 0)
+		error =3D -EEXIST;
+	if (error =3D=3D -EIO)
+		shmem_set_folio_swapin_error(inode, index, folio, swap);
+	...
+	if (error =3D=3D -EEXIST && folio && folio_test_large(folio) &&
+	    !folio_test_anon(folio) && !folio_test_writeback(folio) &&
+	    !folio_test_dirty(folio))
+		swap_cache_del_folio(folio);
+	...
+}
 
-Fixes: 846be08578ed ("mm/hugetlb: expand restore_reserve_on_error functionality")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: stable@vger.kernel.org
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/hugetlb.c | 39 ++++++++++++++++++++-------------------
- 1 file changed, 20 insertions(+), 19 deletions(-)
+Because the -EEXIST from the tail mismatch is dropped, error stays -EIO
+and swap_cache_del_folio() is skipped.  The !uptodate large folio remains
+stuck in the swap cache, causing later accesses to surviving sub-pages to
+keep failing with -EIO and swapoff to spin forever in shmem_unuse_inode().
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index f46c85fc0cd0b..bf2265bc6eb71 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -2730,21 +2730,27 @@ void restore_reserve_on_error(struct hstate *h, struct vm_area_struct *vma,
- {
- 	long rc = vma_needs_reservation(h, vma, address);
- 
--	if (folio_test_hugetlb_restore_reserve(folio)) {
--		if (unlikely(rc < 0))
--			/*
--			 * Rare out of memory condition in reserve map
--			 * manipulation.  Clear hugetlb_restore_reserve so
--			 * that global reserve count will not be incremented
--			 * by free_huge_folio.  This will make it appear
--			 * as though the reservation for this folio was
--			 * consumed.  This may prevent the task from
--			 * faulting in the folio at a later time.  This
--			 * is better than inconsistent global huge page
--			 * accounting of reserve counts.
--			 */
-+	if (unlikely(rc < 0)) {
-+		/*
-+		 * Rare out of memory condition in reserve map manipulation.
-+		 *
-+		 * In shared mappings, the reserve map has the reservation for
-+		 * this index, so let folio freeing code restore it.
-+		 *
-+		 * Otherwise, don't restore the reservation, making it appear
-+		 * as though it was consumed. This may prevent the task from
-+		 * faulting in the folio at a later time, but is better than
-+		 * inconsistent global huge page accounting of reserve counts.
-+		 */
-+		if (vma->vm_flags & VM_MAYSHARE)
-+			folio_set_hugetlb_restore_reserve(folio);
-+		else
- 			folio_clear_hugetlb_restore_reserve(folio);
--		else if (rc)
-+		return;
-+	}
-+
-+	if (folio_test_hugetlb_restore_reserve(folio)) {
-+		if (rc)
- 			(void)vma_add_reservation(h, vma, address);
- 		else
- 			vma_end_reservation(h, vma, address);
-@@ -2769,11 +2775,6 @@ void restore_reserve_on_error(struct hstate *h, struct vm_area_struct *vma,
- 				 * on a subsequent allocation.
- 				 */
- 				folio_set_hugetlb_restore_reserve(folio);
--		} else if (rc < 0) {
--			/*
--			 * Region cache allocation can fail even if an entry exists.
--			 * Leave the flag and reserve map unchanged.
--			 */
- 		} else {
- 			/*
- 			 * No reservation present, do nothing
+Propagating the non-zero return value from shmem_set_folio_swapin_error()
+into error in shmem_swapin_folio() allows the error =3D=3D -EEXIST path to
+evict the mismatched folio and retry.
 
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796703590.gi=
+t.baolin.wang@linux.alibaba.com?part=3D2
 
