@@ -1,124 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A020606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 22:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44421606A336
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 22:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaDwmr2B
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVR1qAz/
 Received: by kanga.kvack.org (Postfix)
-	id DD33C6B00EF; Tue,  8 Dec 2026 17:21:38 -0500 (EST)
+	id 1352B6B05B2; Tue,  8 Dec 2026 17:26:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D82A96B05B0; Tue,  8 Dec 2026 17:21:38 -0500 (EST)
+	id 10AF16B05B3; Tue,  8 Dec 2026 17:26:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C98B46B05B2; Tue,  8 Dec 2026 17:21:38 -0500 (EST)
+	id 049A06B05B4; Tue,  8 Dec 2026 17:26:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 976B46B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:21:38 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D8E236B05B2
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 17:26:04 -0500 (EST)
 Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3B9E41A0237
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:21:37 +0000 (UTC)
-X-FDA: 85522238634.13.E6668C2
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 5E2C980117
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:26:04 +0000 (UTC)
+X-FDA: 85522249848.13.CA93F31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 56EAF120005
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:21:35 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EaDwmr2B;
-	spf=pass (imf29.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org;
+	by imf07.hostedemail.com (Postfix) with ESMTP id CF38E40007
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:26:02 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="KVR1qAz/";
+	spf=pass (imf07.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796768495;
-	b=PGSa0xi5yyCFWKOlk9JxxnFpHjM0omXZXn7Rcw3ON2aiVIFX8XIqipgEdv2zpsubHPVnAC
-	powYSpinBNvk+ta1C7u2jAp2z1Ysh6pjE9zDgmoe7G4DtJlpbYY8hddL/n6JjnnWwUMJDr
-	n60Y+bS2hqttKwyORtwZ2OhxC2SGKHU=
+	t=1796768763;
+	b=lD27mN8LU9IpfVnOwzOxXjQR/4OK67AcKFhkUERHygJKRMWdwkphzTKr8Ou0Gi4dTcHUy+
+	C4KY+tkKg7R5016MJKVRdYNnOomg8APELNXgFvZ9Gg+zaKRA0mvZyIHSIsCSBYBeYQiJej
+	wG5RMf1Ae8wg5NyU4TbttQJ5xA5u20I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796768495;
+	s=arc-20220608; t=1796768763;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:references:dkim-signature;
-	bh=JlaqZ30Y8g4RwuMYlAwBjJQCUPpXrMYXj1n2SEuQNQ8=;
-	b=1U/rYXYk1hHQZSZOp3y5Rx3sFDXT6IlyjGv2hTjCDtqdcAvU8ozKVkxyBlcLXJkX4QHzFr
-	cn3PuicQ2xe7aGDQCaJ9ozAME5EuzRDBhD97S4wWXBRavjZcWWTXeMXOQSq8AAi99GGrYP
-	zoJnsWZm0JMqps4MKtLHkVbmqmN6aRY=
+	bh=hQSdqcZhlqScz8ABDXQa4Z08geWUp3eS4Q/NDocHmjg=;
+	b=qPR0HRbLodQqTjgxGIUFl48LcWtox4JXMlCY5iN4knjmpLAh+wTX4N23o5Nz7s3n8OQ9B0
+	Gk7F/L4F2diRUgf271YVslZMdmCiREnx0kV8jCWhAvy+bKBRcXanHdAaHxHq9Dka+bAat0
+	uAq6jnbuibrJ7i6NNMVKeXQknTDwCg0=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EaDwmr2B;
-	spf=pass (imf29.hostedemail.com: domain of kas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kas@kernel.org;
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="KVR1qAz/";
+	spf=pass (imf07.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8412F41A55
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:21:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA7571F00A12;
-	Tue,  8 Dec 2026 22:21:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 14F5E449B9;
+	Tue,  8 Dec 2026 22:26:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6576D1F0092B;
+	Tue,  8 Dec 2026 22:26:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768494;
-	bh=JlaqZ30Y8g4RwuMYlAwBjJQCUPpXrMYXj1n2SEuQNQ8=;
+	s=k20260515; t=1796768762;
+	bh=hQSdqcZhlqScz8ABDXQa4Z08geWUp3eS4Q/NDocHmjg=;
 	h=From:To:Cc:Subject:Date;
-	b=EaDwmr2BzmA3ZMi5gtmj0U0twhlArcigFF5yzRfnXDrKLu78pQ+JsF7al+BFY7DWX
-	 IpRmcnAgGBCUGb29I6Bj4FZ9xFfzz+SDDJcTqH2aftaKvE5i/bMYNImYVRDFUjH6Kz
-	 NwpzoznPXNO9jtBpz2HeJ4aHKo04tWUBenrlQvHJpxt55OY1MORY1rEh4IJ1WoRL3F
-	 DYKrCDFCz48SBi4DS8JkJeRHgP1nfw62kUyDOilCDzhV3ez06ej8TwayH6gftH7Xsh
-	 YizQ17dKtduhOtEPN8hW07lwbyJOCcxXEIQGpr8j/TB9kj/jKjYvJrf1kahy6mxXrK
-	 Tuffu/3SvF/Xw==
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 3EF8C198004A;
-	Tue,  8 Dec 2026 17:21:31 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Tue, 08 Dec 2026 17:21:32 -0500
-X-ME-Sender: <xms:6oIYa5z8vwtJqh2n5qVtuz_ufjD7vTa17Y0sZXyBZSH_U2WeXOUApg>
-    <xme:6oIYa1EhtGJQkNXTtc90ut8AGJH7gdMWSLIl1iNHksYbDQG2wWcdWKisfoSs_O1kr
-    12TOUXZKLb80FsbVVEjuWayQM7UgZAZVud2VYsCg4nYSRImPalQBLs>
-X-ME-Received: <xmr:6oIYa-sunpnA_o3KO9mFNh7Yeai_RICLYdgkR7yHoVH-4CH-987AsY4uCgo>
-X-ME-Proxy-Cause: dmFkZTF5iNIAzOw8NsU6UZ6mLVXEU97g7+RKunyrbRvmj6gv1+qNzpC5rQoKyPImPAL45E
-    /qt2O/kPjcs+WcwGHHHK62/j7dreYwbJQPAXyDYFJi3voZAaFEPZzRf/+e3F0ZwNIdVzBn
-    Q4L+cgWPfhZjGZgB0fxbbxJn0dW4Y27fxvdKznjsHsreoarRY6fuTrBZvCl9NdOcxchebB
-    h2vprrFH6pfK9Mf6MZIVG93wUuNXJmML1pHt4r+iqzutDadKVSBJT9xaSQnWnBlvK4d/f7
-    xA7eyqEkmxbBJHQJmf5rV7+MxTlmFHTBl+HMwZ0t2cSPpXDED4H2KMB0Y/gSuCyFWHJKjj
-    JvpIOxx5JGFhBE4MAwkJefAIZ5DZtEt7QCsxbvxBLq7vczD04YgRTjXCCcLqSi/BZqbZXB
-    AlPbyMcI6KJNn03D6N2Law82KZuqTejkoxhGP+piOApz/eGt6jxsAutf48epQjSpSH7Md4
-    017CGuFhFnqRfASe4DVp/I2M4WiXfr8JzIesiZt0lXuyKSVrsaqrxHwqsU1kmfaDpDLinG
-    2NKnYkiCbn9tla7KoDmGqblrKJbHATas3Jz8tOvFUZNPxI3aGsO6WsGO0VkaGAQI5zKl4s
-    tCoQN/0uLi/ZGF4V6q+syCao+SBQVqpFlRyu6Xlfo+ctlX+xfaAZFeNKPRMw
-X-ME-Proxy: <xmx:6oIYa1BZ08MZeWJKY6IfWqM53SedGKkKtGHEalqRsi4zXo0bnY9DcA>
-    <xmx:6oIYa5B9hT-8INsFDccwXpwVhfIDj0Ws09o5dDsjg0MSmAKJhX311w>
-    <xmx:6oIYa_qnZMbLygb2xn7klI4_wwPjakAwW35EFUlUoIRftOaLerXnag>
-    <xmx:6oIYa0Ev11d6sLYpRPZuXEF6u2vZPL0F5vedT3GZNwepBLtxKGakXg>
-    <xmx:6oIYazsDavsP-IhfvwtGWgJiloSAWMctxmF3eCrYggkdwCYsi34cBaUx>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 17:21:30 -0500 (EST)
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Zi Yan <ziy@nvidia.com>
-Cc: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Dev Jain <dev.jain@arm.com>,
+	b=KVR1qAz/f+sMfUC64cyEiao8qWzkVFma3UN4fip5jco5Lo2xxdqFX7O1EMQ8VDe52
+	 loTWzUSVvnkZLTQQUmtgEuaZZ90BjM7JtCe6qOyFUgvd7VjzXTwXFU+dtGWM0x6OPM
+	 DMyE5aoTWykgsXL0cfTJBaKqB572IpkwHBQRRJ1/VTNDBFecOL8KyIuaYrc3H0Vk4d
+	 C7o1YJdwYX50D0hYysquJSsuCb/fKlw3rWKsm/jLQ/yTRMviPKo5WtjYN9n5oLkHGW
+	 UXMmRB0AJ0e3qVB+WBwFWm+6z5jKEje1t0IHXyA+EkwjbGwMA5LQjQOHEcDN70zpYC
+	 jKqw/lpPbV8hw==
+From: Yosry Ahmed <yosry@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Harry Yoo <harry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com
-Subject: [PATCH] mm: page_alloc: add no_partial_pageblock_steal()
-Date: Tue,  8 Dec 2026 14:21:25 -0800
-Message-ID: <20261208222127.3297234-1-kas@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH 1/2] mm: zswap: Rename mem_cgroup_zswap_writeback_enabled()
+Date: Tue,  8 Dec 2026 22:25:53 +0000
+Message-ID: <20261208222554.1468689-1-yosry@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: zae4336ha9zm6hwn7xmwczszy7aoccai
 X-Rspam-User:
-X-Rspamd-Queue-Id: 56EAF120005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: u8pxgj5nt3hsehrdx3m3ib4a5kyict7y
+X-Rspamd-Queue-Id: CF38E40007
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796768495-919182
-X-HE-Meta: U2FsdGVkX18K21irXcEbPeKkxcIE2DVQ4X8oCQURKdzehtcGgGjREX78OzdIT8UUVVE3jlG/TR7Xxttr7dwbFtYETjqzrMr8PqEudwjp4CVdNRcfAO8LlZPL2Rm+E5RVfHf8tygUNiSrvYH/KchQkxrkiXynMco79NrQPZyyqefiPFhFMS+ACROQdFBM7uVtq9PTNZb+cqsjUJwrN8Jbl/d/QfRYugHvvsMgIVpXV7fGVZU4wyC/iYxBi+o1YHnVh09QB7+piDYiNzHxKMTGjoHuz/EZAyKxy2buWSokvq8MzMHNgXHb2dG/pvhPTSy0r3U325sj/yNgItOY5Q6fgMWAYlQjE7XAXwgrO3wLCx9bDMCsRn324G5cBScOM70sMoJIQKQ1YqP8AsNiquWwFxLNtL8uaJ6VDadaqJfQHZ8leXoJjm+1E2XF0q5wmcbgN+brr2Jd48PJd978fZMSYB5MytW0xsj09OImXPsfarYOXRq5VcqYd4c9A7kr9NAqvBMp1Y6/vzbH4m61FEHqPzHUDOkPzY7YTKgwdIXabyTPmGoF9BrNDPFIr8MxDu1TqWfK5Q7OrWs7p7TFZJqBKYkl9OEdzugkn2BZu7AkzzSbJ1Ce3O7i0sVymUJQALYdN1PEmMblbMG9qrvgMDIBLR0Hslr3nNk/138PfZnmwRTGJZMi0Px4tk+XypG2E7rwxmr8GQUfVKQdaUkPgocY4DuXDVAN4EaWVqirWza4KDcpYeE3VkPRYw5jxGaby4LB9o9ZSWkQjuT/GbMZsBBk3kIz7ZthB7NZk1tnIv9k21ViWymEr0UWEyXnsVGwaItbRLqXbvEWsfiIDi2Hr46mPj/Kz71G+oiNUJec6yLvt3zh1oBDo1KZW2eJk9Wkflwx7NBUc4BqdLevq1r528tPlVeDXyVMjRTPiJLQP+r53cfWQbp9BdiKeYhfFejwV1N92G2YLm9q6liJ58d8q4s
- 3ddg83TR
- 3sIMkvQaj7mqnEF9TjvniB/BbtWoxfIW42GJokV3o1X/TaQyVfAIeK2W8WksiVyBIxC1nP3UZ8C3COC5wVQzF0qpSo/AyWYjKN/LXXEYQHnbVk4fsxvBKxCnbRCckKDZvU0BMNiS2hWczxEBswHrEl5H2JttMYuOkInzhJKCCOGnBaWAoSbw6Mgjj+PKFGMt6FVe6JpnpKg055A3sosEd97+PoZjGeM6QAACGgcc1JuaZIWMqoQ3JNq7QWJWDVkVDUneeTcSc+6XYcYJPKQSWKyZJPMEZ4xrQGs5L4D9Fn5ZNFjI2imfskH2qxfCg5IPFNB/w1nbH636NXG+POvy42tEHyZ2rTW2wWm7NI7YdKF8cZKMeOyeA0S5LUfGT4ivx0L8h7YXbHU2OkLfnY04cdwss3PyCuU7y3/fXZiQfqxJ7G/eKDwBg/pHSXmE/FX5QVtbMr6sWJPo6HABrMUazZUpjqLjg53r9mfJnu5sgjyhtY7BAS5JeRmoBORdLlRnD2xqL3xcE9CYrVr5g7v4ofFrFIkTxcN0Th/NMy7dTWaaAFuBodJzz4joQI8IIkVOPd3IS33T5ecG4EPqeQdFsWXAzN/4qYYBUWFOol8EEWkGaQMOpQ1dEEch3Yg==
+X-HE-Tag: 1796768762-590609
+X-HE-Meta: U2FsdGVkX19bkFdJHHeqbm8hCQdU0TgfiJBBf6M7xZGh5ZJZMUJpodcBjDmMUz7mku1Zu6UE+pnrsRWoH+HdhYFhCb3vx20NbkFbM4e9nNoay4bFQ2KkTt3Ug0SZflhIgbigeBfKP9qkS1azbBSbXbmxr7uskNMv8eBBo0KOPowaxGPpv+CQfhYjE7on43czOhG3eZbbPpIGtw+tkN+Mh5SLLIOBFWr89A7JJ7U2U/aLFWl7wqRfRyfZg6vRqlqqzv/64XegLBB3MdEe1t5V/wsE5qWPbbTT8pIi9SSIWYPpxNrDrAOKy56tORCfAFqNQjhPzpKA2KkSqUTsOXBsqD8+h6ibaNSH0BQOH6ewxcSx16AVvq+h7eQ/gZDF7Ag5J6zvwZI6l7uHF+2lYrC7PwjAxu9dXNddKsJQp9bm78wSXSEfIC703qaQ3s7FGTl3oQ92kAtsn3j8vZoGjROU+d9PvdW7Q0Sb57r5mhCl4lYLtr5JGVhQ/vw1C3esVdcFGjlC9j0ocRAunNEx1weJZc3AHCI03MEhCCmc4IXrcaDVDpvSyjM+MjGKWJLJ2bFeuRxi+H+lntq9nIHuyq4VimWgm0J3qKF5XQyvr2wj3XuxC9uy/rgslbj2jMvEwHwqvqE4U2840R83BhriyROHhlWEGK8Ww69kcMXPGTV7O0jewkZDcqzKiAN5ZEvqC9OvdeDprCbYbg+8PCGfKwvW4b+kwX1rGebJixIv5+scgEHWfSLltRw/hEr7vxVI/UdvWJemgmJn9WEt5THg73QKuQUV/I/Ev30Ee5AxZ3QtkSRHGfpVYcXyBqNSbjiP0+7Uv1VaqHyvt4QQB0OGDzkP/UxlNhyQkwu0knMQzZeZHNn5tK3M2EWUusiHl6GZbMZUmt2ZxHF3obV5/tyqSvG4OQBRK/aS9a+DjG1FyTqmb6FrpI9FY7VZOo+GDQv9i8j0tN/CJUIIkJvwB40Sa6I
+ /4XJeDV6
+ LKNOZLz293WEgndrqR/ZpqU7RICe3teXK7AQomFmVBFzv5eAtcJ3lDg5qinKeRdjgVFTZv+aCtnf8T6po6xbFMEdH4UpIkcSqnhI5tabBuyrovB/Kc3BR91u2pM7ML+Qoqrd8F/Ts+rjGM2ixhvKlapr7sproPPrkRxzWp9ezKpH65H6Jkp3NCkfq5cEyMK7rPb2JfZ53R9DBBWGQaY/MZ9GKYc1GvsXEJQ1fQLcBhjhFJW84qYueqOwiq2RL7h4dvw4bmyOkw/3UfP0utomWpYHquajPZ8fO5yXPklCLD5qr//2O9XqkQ4XIIaRgYpp7C0Xmlq+ct5qSmhq1xOEOql/9ivzeyeQaMi6Ksqd4Swsat5eGBZSzjyfOl3Wbx3LwjVTIGoDQFn5lMbEMDov7U5Y3x8W9lTIfdEOBfrqFza3wqffn2hJ4NRZ5UR1eQ9ppCVwNA/hLak9LzN6cvexzPAoSx0LHFiDAZMrb3fMZZFOkH926R8ELIFun02IYt8o6WxKG
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,117 +102,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__rmqueue_claim(), compaction_capture(), __compact_finished() and the
-two watermark checks all open-code the same test:
+In preparation for adding a folio_*() variant, shorten the already long
+name by replacing the mem_cgroup_*() prefix with memcg_*().
 
-    (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order
+No functional change intended.
 
-It is one rule: under ALLOC_NOFRAGMENT, a request may not take part of
-another migratetype's pageblock.  Give it a name and document it in one
-place.
-
-No functional change.
-
-Suggested-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
-Zi suggested the helper and its name in the review of [1]; Vlastimil
-asked for it as a separate patch.
+ include/linux/memcontrol.h | 4 ++--
+ mm/memcontrol.c            | 2 +-
+ mm/page_io.c               | 2 +-
+ mm/zswap.c                 | 8 ++++----
+ 4 files changed, 8 insertions(+), 8 deletions(-)
 
-[1] https://lore.kernel.org/all/20261207182441.2810512-3-kas@kernel.org/
-
- mm/compaction.c |  3 +--
- mm/page_alloc.c | 14 +++++++-------
- mm/page_alloc.h | 12 ++++++++++++
- 3 files changed, 20 insertions(+), 9 deletions(-)
-
-diff --git a/mm/compaction.c b/mm/compaction.c
-index 7312f7515c53..aba9f274d847 100644
---- a/mm/compaction.c
-+++ b/mm/compaction.c
-@@ -2366,8 +2366,7 @@ static enum compact_result __compact_finished(struct compact_control *cc)
- 			return COMPACT_SUCCESS;
- #endif
- 		/* An ALLOC_NOFRAGMENT request may only claim a whole block */
--		if ((cc->alloc_flags & ALLOC_NOFRAGMENT) &&
--		    order < pageblock_order)
-+		if (no_partial_pageblock_steal(cc->alloc_flags, order))
- 			continue;
- 
- 		/*
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index cd2c80343778..0598f66cfc22 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -755,8 +755,8 @@ compaction_capture(struct capture_control *capc, struct page *page,
- 	 * pageblock_order only its own migratetype, or a whole block to
- 	 * claim. Do not hand out what they would refuse.
- 	 */
--	if ((capc->alloc_flags & ALLOC_NOFRAGMENT) &&
--	    order < pageblock_order && migratetype != capc->migratetype)
-+	if (migratetype != capc->migratetype &&
-+	    no_partial_pageblock_steal(capc->alloc_flags, order))
- 		return false;
- 
- 	/*
-@@ -2415,7 +2415,7 @@ __rmqueue_claim(struct zone *zone, int order, int start_migratetype,
- 	 * i.e. orders < pageblock_order. If there are no local zones free,
- 	 * the zonelists will be reiterated without ALLOC_NOFRAGMENT.
- 	 */
--	if (order < pageblock_order && alloc_flags & ALLOC_NOFRAGMENT)
-+	if (no_partial_pageblock_steal(alloc_flags, order))
- 		min_order = pageblock_order;
- 
- 	/*
-@@ -3694,8 +3694,8 @@ bool __zone_watermark_ok_mt(struct zone *z, unsigned int order,
- 			continue;
- 
- 		for (mt = 0; mt < MIGRATE_PCPTYPES; mt++) {
--			if ((alloc_flags & ALLOC_NOFRAGMENT) &&
--			    mt != migratetype && o < pageblock_order)
-+			if (mt != migratetype &&
-+			    no_partial_pageblock_steal(alloc_flags, o))
- 				continue;
- 			if (!free_area_empty(area, mt))
- 				return true;
-@@ -3726,8 +3726,8 @@ bool __zone_watermark_ok(struct zone *z, unsigned int order, unsigned long mark,
- 			 long free_pages)
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 72a2a385b3570..fe2381f858348 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -1954,7 +1954,7 @@ static inline void mem_cgroup_calculate_protection_path(struct mem_cgroup *root,
+ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
+ void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
+ void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
+-bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg);
++bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
+ #else
+ static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
  {
- 	/* Serving an ALLOC_NOFRAGMENT request needs __zone_watermark_ok_mt() */
--	VM_WARN_ON_ONCE(order && order < pageblock_order &&
--			(alloc_flags & ALLOC_NOFRAGMENT));
-+	VM_WARN_ON_ONCE(order &&
-+			no_partial_pageblock_steal(alloc_flags, order));
- 	return __zone_watermark_ok_mt(z, order, mark, highest_zoneidx,
- 				      alloc_flags & ~ALLOC_NOFRAGMENT,
- 				      free_pages, MIGRATE_MOVABLE);
-diff --git a/mm/page_alloc.h b/mm/page_alloc.h
-index 58386512ea03..3ea75a1225c6 100644
---- a/mm/page_alloc.h
-+++ b/mm/page_alloc.h
-@@ -63,6 +63,18 @@
- /* Flags that mean GFP_ATOMIC */
- #define ALLOC_MASK_ATOMIC (ALLOC_NON_BLOCK|ALLOC_MIN_RESERVE)
+@@ -1968,7 +1968,7 @@ static inline void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg,
+ 					     size_t size)
+ {
+ }
+-static inline bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
++static inline bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
+ {
+ 	/* if zswap is disabled, do not block pages going to the swapping device */
+ 	return true;
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 3d040fea074ac..17b33f8a14465 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -6431,7 +6431,7 @@ void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size)
+ 	rcu_read_unlock();
+ }
  
-+/*
-+ * Under ALLOC_NOFRAGMENT, a request may not take part of another
-+ * migratetype's pageblock: that would mix types in the block.  It may
-+ * take another migratetype's free page only by claiming a whole free
-+ * block, i.e. at pageblock_order or above.
-+ */
-+static inline bool no_partial_pageblock_steal(unsigned int alloc_flags,
-+					      unsigned int order)
-+{
-+	return (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order;
-+}
-+
- /*
-  * Structure for holding the mostly immutable allocation parameters passed
-  * between functions involved in allocations, including the alloc_pages*
+-bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
++bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
+ {
+ 	/* if zswap is disabled, do not block pages going to the swapping device */
+ 	if (!zswap_is_enabled())
+diff --git a/mm/page_io.c b/mm/page_io.c
+index 12deab296718d..0d2bc0037b96a 100644
+--- a/mm/page_io.c
++++ b/mm/page_io.c
+@@ -252,7 +252,7 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
+ 	}
+ 
+ 	rcu_read_lock();
+-	if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
++	if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
+ 		rcu_read_unlock();
+ 		folio_mark_dirty(folio);
+ 		return AOP_WRITEPAGE_ACTIVATE;
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 811e240d71c8e..19aea0d90fd2f 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -938,7 +938,7 @@ static bool zswap_compress(struct folio *folio, long index,
+ 	 */
+ 	if (comp_ret) {
+ 		rcu_read_lock();
+-		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
++		if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
+ 			rcu_read_unlock();
+ 			goto unlock;
+ 		}
+@@ -1285,7 +1285,7 @@ static unsigned long zswap_shrinker_scan(struct shrinker *shrinker,
+ 	struct blk_plug plug;
+ 
+ 	if (!zswap_shrinker_enabled ||
+-			!mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
++			!memcg_zswap_writeback_enabled(sc->memcg)) {
+ 		sc->nr_scanned = 0;
+ 		return SHRINK_STOP;
+ 	}
+@@ -1313,7 +1313,7 @@ static unsigned long zswap_shrinker_count(struct shrinker *shrinker,
+ 	unsigned long nr_backing, nr_stored, nr_freeable, nr_disk_swapins_cur,
+ 		nr_remain;
+ 
+-	if (!zswap_shrinker_enabled || !mem_cgroup_zswap_writeback_enabled(memcg))
++	if (!zswap_shrinker_enabled || !memcg_zswap_writeback_enabled(memcg))
+ 		return 0;
+ 
+ 	/*
+@@ -1405,7 +1405,7 @@ static int shrink_memcg(struct mem_cgroup *memcg)
+ 	int nid, shrunk = 0, scanned = 0;
+ 	struct blk_plug plug;
+ 
+-	if (!mem_cgroup_zswap_writeback_enabled(memcg))
++	if (!memcg_zswap_writeback_enabled(memcg))
+ 		return -ENOENT;
+ 
+ 	/*
 
-base-commit: ec6c8a0ab68ef39ba62c8965c25571f34380797a
+base-commit: fb7215802075673f30f2aefe28ccf4e0dfcf94d4
 -- 
-2.54.0
+2.56.1.987.g2ec0ab4260-goog
 
 
