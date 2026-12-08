@@ -1,147 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36F15606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 687E9606A33B
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:39:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=h3XCBmjY;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=h3XCBmjY
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hBXlogdW
 Received: by kanga.kvack.org (Postfix)
-	id 191036B05CA; Tue,  8 Dec 2026 01:38:19 -0500 (EST)
+	id 8998D6B05CC; Tue,  8 Dec 2026 01:39:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 142916B05CB; Tue,  8 Dec 2026 01:38:19 -0500 (EST)
+	id 849A06B05CD; Tue,  8 Dec 2026 01:39:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0307E6B05CC; Tue,  8 Dec 2026 01:38:18 -0500 (EST)
+	id 7385A6B05CE; Tue,  8 Dec 2026 01:39:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id CAF7A6B05CA
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:38:18 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5F374A0B23
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:38:18 +0000 (UTC)
-X-FDA: 85519861476.16.C4B7DC0
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	by imf01.hostedemail.com (Postfix) with ESMTP id E651A40008
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:38:15 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=h3XCBmjY;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=h3XCBmjY;
-	spf=pass (imf01.hostedemail.com: domain of jgross@suse.com designates 195.135.223.131 as permitted sender) smtp.mailfrom=jgross@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 0CA856B05CC
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:39:34 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A4BFC1C469C
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:39:33 +0000 (UTC)
+X-FDA: 85519864626.30.E07FA54
+Received: from mta0.migadu.com (out-247.mta0.migadu.com [91.218.175.247])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 7EC6520007
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:39:31 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hBXlogdW;
+	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.247 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796711896;
-	b=TICD3qx8Ih0GCHv2Mcuk2A073WLpA2a4uD4rpIamo7TMBkyAJZSPQJ4zTyZKnGa5oirWmz
-	nuuEI3B+gbvgEMYVKDLT5NXyb8QRxJjGJTdWdBEDRa/TOct1PZlyaJGEBHBUZ60eWPIdsa
-	aDI1e8uvZRW9z5jg9UbpdLRY1Xiqwhw=
+	t=1796711971;
+	b=3up1xfZAvhhb1dHB4th3bmA87PF53vEnXblHo8fDWeQVN+i9XiQlsT8TLtb1zxBKNU1Doc
+	EgzYLmAjq7qduFMezo1cJzrJWlvahsx+mSU66Uzc9dclolS94161Zmr4/GwSCv0hUyv2VH
+	8Xl3lZs4jhMT4GNYLAUU290LW2mLWXw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796711896;
+	s=arc-20220608; t=1796711971;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FFEfjPgSSssYKHJW8bD/Giwj2kjJRNVpAj3dqwEdXgI=;
-	b=sUpwupXnfefPJmX6IJMsHRB0PAS3CM47ZNzGNkT4M/HndiE8pZEZHF/mpkK2QmkOvf9rlD
-	Kme+8bWml6n1NYbzZ6CFRv4bdzbrGetBSHZQjErDQN9VTswzGUZstE2klbEkAB8zYJ8kzU
-	GPksk6lxNKV8YKYS2WKjADTQkpef2JA=
+	bh=FqgNXjgadKg3obO2ZO9GHJNB8AyeiwHtaFQDatp55FU=;
+	b=WkuptprExyMWKj/1TYd6bh3HbTrmUeWDGbH2iP03A1Ci/IlIjbQPKB1affv1vhiPl6+Ffa
+	mnqxM9w8xpDQL3Z8TiCa+3QovJrI7SNnckA+x2LRGJKuPyNhFdgweGpgYZj6i9f9rpz4Dj
+	cIxqUnYQDogCR0u+lT+e+rMpAAX/2JI=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=h3XCBmjY;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=h3XCBmjY;
-	spf=pass (imf01.hostedemail.com: domain of jgross@suse.com designates 195.135.223.131 as permitted sender) smtp.mailfrom=jgross@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 66B8A203C4;
-	Tue,  8 Dec 2026 06:38:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796711894; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=FFEfjPgSSssYKHJW8bD/Giwj2kjJRNVpAj3dqwEdXgI=;
-	b=h3XCBmjYBHUF+O9k9oV0FO7OMeGqv+nTCxRH3haaOwO4MGMoMV5ifvfXwEOlASpRbRg3cr
-	/RWDLdj8F2cBh4luJ4i3X/nfxZ/5mHdCVedS3WaLlB3w5plewKDfYjX4slz/bb/TVY317J
-	obCbcNjZyworcnpDxIZ6TSzdnhobaE4=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796711894; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=FFEfjPgSSssYKHJW8bD/Giwj2kjJRNVpAj3dqwEdXgI=;
-	b=h3XCBmjYBHUF+O9k9oV0FO7OMeGqv+nTCxRH3haaOwO4MGMoMV5ifvfXwEOlASpRbRg3cr
-	/RWDLdj8F2cBh4luJ4i3X/nfxZ/5mHdCVedS3WaLlB3w5plewKDfYjX4slz/bb/TVY317J
-	obCbcNjZyworcnpDxIZ6TSzdnhobaE4=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AEC7B134C6;
-	Tue,  8 Dec 2026 06:38:13 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id UFEKINWlF2ubMQAAD6G6ig
-	(envelope-from <jgross@suse.com>); Tue, 08 Dec 2026 06:38:13 +0000
-Message-ID: <18791d80-5c1c-484e-a5c4-cc8e761cdc92@suse.com>
-Date: Tue, 8 Dec 2026 07:38:13 +0100
+	imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hBXlogdW;
+	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.247 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=Pl4R4DY0QNSDSWC18sDt9L4nehF9TJlZjSAh27XAaFY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796711970; v=1; x=1797316770;
+ b=hBXlogdWJLcMkn0vSM1qdfaAHp7n5CN3rvUzKBGuGXyYAJedZWENPgJZqSdp3boB0UHWDRYQ
+ tBW39/gK5XY1LKb6YuGmvcfUpzTIr5iaCi6sUKqWOBq/tKtjVrTT683VFZIYBiRZn0GZl/RPoeJ
+ EuGZ/5b589VtfVyxE5B6U2GA=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta12.migadu.com with ESMTPS id ab9768c454431626;
+	Tue, 08 Dec 2026 06:39:29 +0000
+X-Mizu-Trace-ID: ab9768c454431626
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 14:39:20 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Barry Song <baohua@kernel.org>, "Harry Yoo (Meta)" <harry@kernel.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>,
+	Linux-MM <linux-mm@kvack.org>,
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>,
+	stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-ID: <axemGIlNOCLXtIkA@fedora>
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+ <CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
+ <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/4] xen/grant-table: reject compound pages in
- xen_page_foreign
-To: Muchun Song <songmuchun@bytedance.com>, Oscar Salvador
- <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>, "Liam R . Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Lance Yang <lance.yang@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org,
- Stefano Stabellini <sstabellini@kernel.org>,
- Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
- xen-devel@lists.xenproject.org
-References: <20261208034431.2106799-1-songmuchun@bytedance.com>
- <20261208034431.2106799-3-songmuchun@bytedance.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261208034431.2106799-3-songmuchun@bytedance.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------qrPR9eQC0CnrNu4ZKppe3fv9"
-X-Spam-Score: -9.79
-X-Spam-Level: 
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: E651A40008
-X-Stat-Signature: sigpn9sgscxo4m433gyy8f4r3shyorm8
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 7EC6520007
+X-Stat-Signature: uoh16x3spubgciansqn3wn7m163gxeqm
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796711895-527140
-X-HE-Meta: U2FsdGVkX1/aR1/NgYeFzERih3cW8yqUZU7iYqVPV4bEOBwAyt7b5ZDksz8ISqzeRggXhHX+Cbrc5Tzw4rN5e0PYO0zCNqpGeWY9bh5cq14zVUFrXfceDFo2AeA7EmcTgrdn7A5wNYDiq+L5/lleFB0sdQx4KSGRnfryvn58V25WUsJEV0x/C82c5J8md+JmNCmtxiXb6XfKk43yitXE+6suqMCjI11O+GT1cjC3gXy2DtAPko9MCrGbCNE/16qDreQbyd1em2ik9YzHRbJc5Y4BVqFJTKZ0pn3fhtcucl8QeLIawLwaY2lyWB9OVAkLZcx6gYP3TFR0/Hh7Q3MxqIdLotuOjvZZ00O/d2fjeaqvoQ0Uc+zdrN3Y9Wnn3IEBsdBiYlDFHaMeVbbg6aXuWs87wW1ytPWJtmIcZWHv6vPSQacKqF6o9Uc3itViwlkCt5Jvw/ZVUOuy6Uy/C+EcqI8fxdZ76wbw3r4oclLMq6qDYd8URng1R2TlqnviGkQh56f5ELlkcJD5KXVC9J7gwGWcdTo3KH8Qec3ttNtPTg8RBfdRfjgJ0Qo3+ZLvBEL5B+xtugopAADxl3yYW9cALvo7aZy0Rc9DRo+p4XMkgOJPHgC/3UG2Tz97QzVnyUg0A/I9GfnemT7bafO+Je/iyPRd99WGPLRrT4hLMvLGJx9/XplCY5LJl7iM4e/zaL34FBX0U1BOXaSUnphs8WxcR8x3mD+WtbzNunMVqNm5xdGtJGkRcYbvxkbptZ3drFgqW+MTrU13F4RSkxWQUOEMjNxzQ/Y3wsjRFzqAHOXOm7wfzPJg9hvq+TeoeH2Bo7ZPPOvOUWvtXeFLTjfAh7Z3J8mmJObVLVTpyXnr1howT8/W/Au4h5ITneKX2Fjc5B4RZgypHP/zoAFkg+vhoM9f74I2y9btJl9oLP/QcmA/JDjjbMnFfFTkhQwTrWjYy8szp03hrAoyGf+9owl9rZF
- sSMM/yPj
- mPM4RhBxB+JEwGuxDECvll59rotqnZtPpLaM/OAcY1WujBa258JskptoRMMUBFmeuM5UZSKtoVNY29WcZ+NkGP6qCMYUU4mYoU49ahVSRYplUdZ2p1fduYtM5ozQLpMpSxJx46BTBjwD66l00HezpZwkEtRrDS6MMhBhx3DlhOHFFqqpajXNAlgc3lbCHrmnwuAJ88u3Lumt4bf+QsEwkTL5HxBtUnmn+Ebt0uWxDsSP/TfwxHv1HqpM1z4oyuJT0Zg/d3twWearedH9b1k0FPg/PMpNgLctbCHBLdnnY4tmsg1RxLjbD9OvnafaVX/vu+FkZHIyhYg8IXthly+pjcQvWKnAEiTEhjnYwIjTll2gqbPH6/8I8/SUj9VU7pu78ExYyGfYTzfNR6QNX5EhumUGaN7bIHD0mMrpsxC03n0cAAPuurfFGioZK9aOIB6n8vVRxw+3zIhUBXY8R+QUi/cS2YAHEDnk1FhmB0YMEmpfbLdjsDjrIKn4nPcr3sCI6EM5jkwTmlPWbX6uyLHIY9JKXCYRWemrrcz56DI4ZW/8fWwKPgH5BD7uQZXNI+oLfekrMC6cj3FT7e9k/QKVtSrlA0dD3RTnw4ywQrwp8+AJ4gc0HFw5nfTKQXn2TmppgxTXQsh7rufPussbgIj6kdU5Ji9Niz7IhDPSSuYS7v+Y756wPl5ORSrUs/tHrKaQ7O15pr8n+7qn73XwGAu8cXpg/RgH1xO/wcTot+42AHZls256sGCudn/yrLpwuh6S/l9WMsi6UoZAKsRHtLMEZ8sCEBUHUPKOjzXFxstHf0DgYcoR2ehW0BacU4FO32x9DSIfY5X1jiSIlp5letmkBTEsdcQ==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796711971-972804
+X-HE-Meta: U2FsdGVkX1+jemmej9DBt171oIi0GZVrlNGrWheqsPhhFJ3IcKATKnrzMU29gj6zwJsAjoXXuQzfQkgxXnjtyQ1XdlDK9cvjCXLFazXXL0+QVDb31WNvoHob0jRgPgWQ+zuFBbBy3/3lMUpwREjkEXOOLxHx44zfRlIxawf6SA8/0EU2EPTfxRBYOFZiK9aeP8noEt6PaZgC5dYCwj56po24szdYONgPMY+tZTZv52PnaqPMMB9Vk33CWO1aJYvENOR8OLFCrFWUdvgMiRZ3Q3vtBOkwzdpf3og0J85Q7Gupeo9bb6luhYp3D0pn8A/KG+AobGPeVZmhkrY2fUcDdsSa55kLLTbwkVFVeblO2J1yTrcBoGOq/IJToyLXsPWGpA8KjFNj0trbrWwbCk+ijbSW+7qFhh5YaRlOs5w3GnHN+ciAaQaAgaJXbCMAVcwZS3dmn5setwzyhRZYrYEQ/Ia5VmYkTnu7WkFtWtN97sDxdfnKBnxsC0pmloOoNMohknRNbF6i+r/c1z0sjvcL3ptpC3Togic6RnEbI/YNKbZ2H7wKlov7IDeOeYAmyB5tMEghD7tQ7NS+fzGbpN6i2pERA2TpVHufkRc8Vao8vc3H5zXPFgiecPsUAM/xaayiNehUwRMQtRx+myykf3t0R9ksfNoTfucJv/eU/wvXJph1n81lQTD+fCmA4vpZSgb/9mxeC+YGx5oKn4ZkNYzImm/1ucyLrYFumJeN+O2de7vlqh4ANpE4n6Xmyt46MAA+9HasPXtAlZKlHbTKmq74YWdEUeWErEvb197EQ9xkPm4UFAUMszsNJf6+URKu1UPKyFdl1jtczpH367458zOeKKNnXkVBiCq/alcScuv2dYlCi2H8THvor7Pm1xt75wPGI7r0Jx6548FII75mRsLnsn7eKukspCboawp6XnaiBeP6wsQVXjVusqeK+cBIFLsxrm6qX0s2Modkf32vM/e
+ XVqOhpjN
+ PEjnZ2eDhxu3GKYnXk+133Cm0/+tV/iQ3qgjmGMTRuzDHFCUl7Hqd9QBu5ARLiR6LoRRuywtoJH4a/uyQnF1vqGcjSkxcPTukr0dyP3CA48jdo+hCejRjdlQUZPtUT7Y2D4bmlw3zZ+nE3cAWonL2ek1LRTZbBIF7keyqLfYuQhasOWoEinWo8iTL1hbH8VVXnc+ENfRLTRjLbpEybDSNyvvpz27936MbFc/h/s5/VkSr1zE59hxyfmbZvi897rml0kyQP6EXLxEwG+/sesEwLhwak0oqlvSvCW09FkofYMqVKiA9xGhZ43pZhh36Pnj7c52UheG4Jz5f/3VHZ02zS2nI2uN5tfDOunIJLxSSO/ofiEirI88+DwE1uGmUODs7TBzMlHdhBFMBrg1YGSUUHEpakLJkHQ0E5HSfTGRweGWsvIYzpgX3F/HmjnAGoTsI4dmuhZm4CUivQZhDKiqlzNuvaPF2zji1GiG8UYu3OTnquCWWEh/kxRiwNInXu/qf38ELuRFd58UR5mf5C2SeYNYnZKFXQ2Ww8QyTMY7aidh5eVfPU32ojAp1+RWJEB0Ypcok9IbkiJ9rGClgpf3nfKXzTV4Rn4hwHNUsKfUAmqAyo1HrCdaTOrwD2ZYB9B88Z40C
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,88 +109,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------qrPR9eQC0CnrNu4ZKppe3fv9
-Content-Type: multipart/mixed; boundary="------------B1zqFPYRInR0vUyedQyXeLRa";
- protected-headers="v1"; hp="clear"
-Message-ID: <18791d80-5c1c-484e-a5c4-cc8e761cdc92@suse.com>
-Date: Tue, 8 Dec 2026 07:38:13 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/4] xen/grant-table: reject compound pages in
- xen_page_foreign
-To: Muchun Song <songmuchun@bytedance.com>, Oscar Salvador
- <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>, "Liam R . Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Lance Yang <lance.yang@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org,
- Stefano Stabellini <sstabellini@kernel.org>,
- Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
- xen-devel@lists.xenproject.org
-References: <20261208034431.2106799-1-songmuchun@bytedance.com>
- <20261208034431.2106799-3-songmuchun@bytedance.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261208034431.2106799-3-songmuchun@bytedance.com>
+On 12/07/26 at 10:07pm, Andrew Morton wrote:
+> On Tue, 8 Dec 2026 16:22:28 +1300 Barry Song <baohua@kernel.org> wrote:
+> 
+> > > ---
+> > >
+> > >
+> > 
+> > Hi Harry,
+> > Out of curiosity, in what scenarios do we actually need to switch between
+> > MGLRU and CLRU dynamically at runtime?
+> > This has turned into quite a monster, with tons of corner cases.
+> 
+> Very good question.  Claude:
+> 
+> : You asked this in March [1] and so did Michal [2], in the thread for
+> : a6a8c087dce0 ("mm/mglru: fix cgroup OOM during MGLRU state switching").
+> : What I can find:
+> : 
+> : - Server fleets which can't reboot to change it.  Yafang said they are
+> :   enabling MGLRU on Kubernetes production servers that way, and want to
+> :   turn it off again where a workload gets worse [3][4].  Kairui said
+> :   they keep a fix for the switch downstream, as a fallback in case
+> :   MGLRU doesn't work well.
+> : 
+> : - Android.  init.rc writes /sys/kernel/mm/lru_gen/enabled whenever the
+> :   persist.device_config.mglru_native.lru_gen_config property changes
+> :   [5].  That is an experiment flag, so it happens on a running device.
+> : 
+> : - Distros which build MGLRU but leave it off.  openSUSE has
+> :   CONFIG_LRU_GEN=y and CONFIG_LRU_GEN_ENABLED unset, so its users opt
+> :   in through sysfs.  There is no boot parameter, so even "turn it on at
+> :   boot" is a write to that file after the LRUs have pages on them.
+> : 
+> : - What it was added for: a kill switch for when MGLRU misbehaves,
+> :   354ed5974429 ("mm: multi-gen LRU: kill switch").
+> : 
+> : So I don't think we can take it away.  A boot parameter would get the
+> : distro users off the live switch, but not the first two.
 
---------------B1zqFPYRInR0vUyedQyXeLRa
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Then add boot knobs like lru_gen=on/off for distros users, keep
+/sys/kernel/mm/lru_gen/enabled for system which can't be rebooted to
+switch. Like this runtime switch will become corner case, we can
+better evaluate it when tuning or fixing.
 
-T24gMDguMTIuMjYgMDQ6NDQsIE11Y2h1biBTb25nIHdyb3RlOg0KPiBQR19mb3JlaWduIGlz
-IG9ubHkgbWVhbmluZ2Z1bCBmb3Igbm9uLWNvbXBvdW5kIHBhZ2VzLCBidXQgaXRzIHRlc3QN
-Cj4gYWNjZXNzb3IgcmVhZHMgdGhlIGFsaWFzZWQgb3duZXIgYml0IHdpdGhvdXQgZW5mb3Jj
-aW5nIHRoYXQgY29uc3RyYWludC4NCj4gDQo+IE1ha2UgeGVuX3BhZ2VfZm9yZWlnbigpIHJl
-amVjdCBjb21wb3VuZCBwYWdlcyBiZWZvcmUgaW50ZXJwcmV0aW5nDQo+IHBhZ2UtPnByaXZh
-dGUgYXMgZ3JhbnQgbWV0YWRhdGEuIEdlbnVpbmUgZ3JhbnQtbWFwcGVkIGZvcmVpZ24gcGFn
-ZXMgYXJlDQo+IGJhc2UgcGFnZXMsIHNvIHRoaXMgcHJlc2VydmVzIHZhbGlkIHVzZXMgYW5k
-IGFsbG93cyBQR19vd25lcl9wcml2XzEgdG8gYmUNCj4gcmV1c2VkIHNhZmVseSBmb3IgY29t
-cG91bmQtcGFnZSBzdGF0ZS4NCj4gDQo+IFNpZ25lZC1vZmYtYnk6IE11Y2h1biBTb25nIDxz
-b25nbXVjaHVuQGJ5dGVkYW5jZS5jb20+DQpBY2tlZC1ieTogSnVlcmdlbiBHcm9zcyA8amdy
-b3NzQHN1c2UuY29tPg0KDQoNCkp1ZXJnZW4NCg==
-
---------------B1zqFPYRInR0vUyedQyXeLRa--
-
---------------qrPR9eQC0CnrNu4ZKppe3fv9
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsXpdUFAwAAAAAACgkQsN6d1ii/Ey+L
-kwf+N2DDlJCKluqMNRXOc5/VNS1WvcrDC8XhwGURSq5/7dOpyzLugCZYDe2OP9DIv4rVV1WGK6qI
-noGq7WbwPb9NE0pScoXvn7roo/6jqxiidsnFWo59Ppl4VUbVN+Khlk3B5HwYdvdqvYK5wjIW7TXa
-kPnmCsJfpmrdLvtO6bjT6zsoWK17PXh5uQV2lzQV/mNDtpIHNO1QBwwM0eHfwTDZ+H7Xu+NVR12V
-dKw3eHJ6f2M1EugFD0Eg2+oQ+/uKLoaoHtci9ATJz1huk9R3+6Fav66oM1NzZuB/X0k6q8B9DiN7
-aLmBySQeuB89iTXfs3+yCoGxIUZSRpjJmzYYIFOqsA==
-=tbWz
------END PGP SIGNATURE-----
-
---------------qrPR9eQC0CnrNu4ZKppe3fv9--
+> : 
+> : What we didn't settle in March is how good the switch has to be.
+> : "Works if the machine is quiet" is a lot less code than "hitless under
+> : memory pressure", and we have been moving toward the second one bug at
+> : a time.
+> : 
+> : [1] https://lore.kernel.org/CAGsJ_4xA3tApXCs2S-sZh2qA9RK_1masQ7nb1NYyCHXwnP9FAQ@mail.gmail.com
+> : [2] https://lore.kernel.org/aaW6UwI1JuXIgz59@tiehlicka
+> : [3] https://lore.kernel.org/CALOAHbBRBot0EXmzPNb2zpgC2GV5NfnzAZuosTb-iygjaw3U=w@mail.gmail.com
+> : [4] https://lore.kernel.org/CALOAHbC0XbvG4OCy94j+ZUyTZt65QB0Y=p1UwKvGcsgcWKy7mg@mail.gmail.com
+> : [5] https://android.googlesource.com/platform/system/core/+/refs/heads/main/rootdir/init.rc
+> 
+> But this patch isn't only about the switch - it's also about a zone
+> losing all its memory before the child is reparented.
+> 
+> That being said, the patch is quite a pain for my merging and
+> scheduling plans and it seems to be churning around a bit so I'd like
+> to pull it out of 7.4-rcX hotfixes and into the upcoming 7.5-rc1 merge
+> window.
 
