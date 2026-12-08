@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E148606A33C
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:46:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FFC260A3804
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:46:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWenxe3v
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g34Gi/Fu
 Received: by kanga.kvack.org (Postfix)
-	id BF1306B05D2; Tue,  8 Dec 2026 09:46:05 -0500 (EST)
+	id 4C57E6B05D4; Tue,  8 Dec 2026 09:46:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BC8556B05D4; Tue,  8 Dec 2026 09:46:05 -0500 (EST)
+	id 475466B05D6; Tue,  8 Dec 2026 09:46:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AB6FA6B05D5; Tue,  8 Dec 2026 09:46:05 -0500 (EST)
+	id 2F0366B05D7; Tue,  8 Dec 2026 09:46:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 35EA56B05D2
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:46:05 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3B4C2140B70
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:46:00 +0000 (UTC)
-X-FDA: 85521090480.12.5DA8887
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 849C340015
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:45:58 +0000 (UTC)
+	by kanga.kvack.org (Postfix) with ESMTP id A04796B05D4
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:46:08 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2E14A140B5A
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:46:08 +0000 (UTC)
+X-FDA: 85521090816.30.AB2E196
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 65B5440016
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:46:06 +0000 (UTC)
 Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fWenxe3v;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="g34Gi/Fu";
+	spf=pass (imf27.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741158;
-	b=yD/qZzm4G7arSC4MAHnkd5aNEZbLYjkb5T415W+kbZO/Rpj8RS0wfc2rqo+koT/qD9D+QL
-	F+J5olCbCPHfIwe+yicMkbfKDueEnj+0p+cH04DmtniXX5zzf1t+JkHxJRCIdws7WR9hCJ
-	yoJbVsTSH2TNUHDNO3oktugU5cLRKNQ=
+	t=1796741166;
+	b=TL6YaqyLxAxmbm+JGC0SEth1YXgQXHQqA7vcQtwADGGOvH4BXlGDNvkw7alFuKWeAWtZud
+	e82m3nA2+7+YDOqCYeV0PQwLMCOQMCe6BSpDo0qNS6PuyEax8TiTaLFsDiLleyUOSEQGA/
+	y+aQBkSGTEirbOP0y4QCn7iyYxN+q/k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741158;
+	s=arc-20220608; t=1796741166;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aQawgbP1d7+5UN6XzYk+1VNCjWDpMH8ru9DwslprICo=;
-	b=CG6pu0zh7g6mTVc0ChbWiCd/MdU6xRBXNDrEWuYeuVFTHFxihGLkNk9TAR9CP9JQH0npI5
-	s3oOR4LQk/9PKoz6YOvtTT2sgN68UCf9kNDvREHIJdE8bSAfm5AKbdxyv8SbWXQzdNIjP5
-	8xRNMEDat1WR1QNwwmoCuVgyLrXNCkk=
+	bh=GuVKyjxIA0g+raATemWaHVsork/FHdM4JcRrvuG9BhY=;
+	b=3k7LDn/Hx3WJ6+PN7rXIBJFUUMINq7dO7+VAk0Q3OFQtANnZ9XQ9rgu2DX35PpkqXz0tNm
+	gVbGXod8Qs0ZSE26oq95awQCIhQikJ9TJlMpaXb4QwcixsLECm3QSBU56TxL+97c7whHPA
+	5R3TFZoLzGRh71YbA7WK0rNCHX34Y/g=
 ARC-Authentication-Results: i=1;
 	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fWenxe3v;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="g34Gi/Fu";
+	spf=pass (imf27.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 217606260D;
-	Tue,  8 Dec 2026 14:45:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1C4DB1F0092B;
-	Tue,  8 Dec 2026 14:45:57 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id AB0174112D;
+	Tue,  8 Dec 2026 14:46:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D2EB31F0092B;
+	Tue,  8 Dec 2026 14:46:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741157;
-	bh=aQawgbP1d7+5UN6XzYk+1VNCjWDpMH8ru9DwslprICo=;
+	s=k20260515; t=1796741165;
+	bh=GuVKyjxIA0g+raATemWaHVsork/FHdM4JcRrvuG9BhY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fWenxe3vWp+x2s12kBZesI6exCNeVjlAccmZa/xi9X3MIRhkWytnJsl1pVCmilO3s
-	 bDYEWXw1fLAchVB3tLu3gL0BaTwSwBigXzFMqLkNFjjo0GPyyAhQ3ulm6msCPTYKxp
-	 Thp7a8m1vL1qhSXQeQ1qPRzFS37uFdNwPMl0KLKDw0CpCSrkmSDh1Okd/2LwiPSAv1
-	 ejF4KUNvVyErZMuK2gFndBEaa0n3/uaZcRmKFMpFTpEmI/nHssGB4hsiyzXsS9jx84
-	 jvzHqpQV5gtmekENfh8mCxPz0e+2rlLZL01ozYQrchsoax+wqITMyTCCLjRf1H1WXg
-	 2MyVQoWsfH9eQ==
+	b=g34Gi/FuEDY53cs14YZpxQKMWGEv7gBFqoeblMdtEkbAOIBcsjWASCLr9eGTmCY73
+	 w0GDRtPQ1wGeS5T4lwP1wuKtsgX9YJnZrAAZvkpclQelWEE5+c21MLsMdjW05dMpKK
+	 L5aox05qOusR0JxTiKxBOWW/XLmvvAVn6l1zG805CCykICSFlBFeI5lj5Kw7R+tWOD
+	 aZT86MqPP+nQf+CXTHAl99r8omH7HRLMe4WhpVEiYPDrSj0yHd7YxoqXqRO1H2QVTn
+	 WlxjLHLY83TBTV7jPFy7hU6xjEl08WFD8llld6rP0G+QtSuLgfQ/5GCwvvHMFCBHS6
+	 xmJvyT9jFKlCA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 12/30] landlock: Use the common namespace use hook
-Date: Tue,  8 Dec 2026 16:44:42 +0200
-Message-ID: <20261208144501.1176622-13-jarkko@kernel.org>
+Subject: [RFC PATCH v12 14/30] runfd: Add core infrastructure
+Date: Tue,  8 Dec 2026 16:44:44 +0200
+Message-ID: <20261208144501.1176622-15-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
 X-Rspam-User:
+X-Rspamd-Queue-Id: 65B5440016
+X-Rspamd-Server: rspam03
+X-Stat-Signature: m96fpcot51pshqjccwtq131f6f66ukyo
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: rzhemz6fzp1y1dgae4dk3trnqkmchh9n
-X-Rspamd-Queue-Id: 849C340015
-X-HE-Tag: 1796741158-382812
-X-HE-Meta: U2FsdGVkX18LgGm55HBtO3hzHsCkwHClvSWm2SQogkKmQAG1n84rRuF+7IcSpgrqzZAOpi98n8vTIEr54oxlYHQqkab39okIF8uar0sPymuBCcdLzvqBbLuKh4H+4NpkDZcVrJrgKxX2NUi3X4iTrsQ9R+8KnHChi69Wk9bxFGgPCse9C72eLE9SdO4xoaRQXnB/+al581DuyO8YqnH2PTK00JtttSzAeICChineR/9keXWrSfEdB1cEZuLRS7qFUKc/UOYv4htK8qFGQpFSppzgFrlCrHuXMqRdzF7ANc/Y+dXt1/nwMi+pMTKo9ZtZC/7mgDUXP1WVcnGvatDPclpspVj2uNOTZ6jvn3qkmAuTLoHJ/inpEq/PXT7ncIiFPaZdjI7hknuQSyhwPYnA6USpnxsvUYSH3h+uENHgTCRs9x6ux2oxzUfdGdL5rBnBfMpFioOg2EbN4cOIb8RbnKVkqHFZgd5ck0/Seo93OSVPERDsDQ0jStNwoUFLOmn7XVz6x3GzCGW0nnjHz8Wdmw+byl5yEJLzuRS56BDGMPm1wteIhzc1S6lWEmMdarTrId/o1Q/kS8HqWn6+C/AUIkASErRq3b8faCcX9CFBx3/3OtY75a1X7F6F7/d/DKS3Ks5TU9hbQBvwNTs1CCl5xfeRJ11hZj3AU6PxiGn5N15VjNqC1go4+pcBiuz0QLZWPRcq7U7u6IZrz/4YdbPEmIT/9r5j3uLctifmrnxPQcHAi3sQu6sLxMoGNyNPGEXyvxi3ISXrnzqQJrAIwUzGaz4K70AeLe8PtVyB1z9kSJ5iiRstq4fZ/T8JiLXgANxQDJsNwRP+Gt7XftpNU20M3Dl5SB0c6A1AmkalfQUWyf+9HVOuostPWSBAx8k5/k2F7umGWWE96ScI2zJRkjPyWgtDJ4wHzA7pktXUPBvwGKvqvg1bOazlq5B1MC629IXD2YEc90vqy6Sp/jnKaHD
- yTIsf2eP
- hAMmB29ha9bJUlfup4UeScwaqxD3iGGTv0FRlwhMtcYZKwgwLANZmUOFr5ExRqxfMzklLW04RSLjhvyD8heComJEaniyWVO9QJ7ldwNeKJI/KqMcpthBX05/4OjEwTDjJ90FWSRYh4WtI6uqI8EmfZo7obzufEHpDT5sV4+DqQ2yXAIsIvh4C7ktyClJrbndZiO9r6euHVSxGZDBJ6WFLZrgUCHcvJxAcWKlrxwkhKD/Gr64xLMkfqSNzDyhX7N03KW5ICWLUV4bWImiSMmTYrBPB6zAezJuUUygVDKqswGKhky+VVClu8vc1EhsEb2Tlm9SENWPhk4gsi2/mzuXwU/2QkI26YG/sDX9JUq/Y7yCSW4cHaGb3Ec8CTjy6dHitvIjvoGDX6/QDQSFaSNOM9zwGK+dCEC6o1jKtVeIShQcJWa1IiASN1jk5LZbDfgAvEU2CVtpUDbxB/Aq6DXIT6lFOs7l7PaNq4Jax5XGXImP1i/Eb1ByxG0k21w==
+X-HE-Tag: 1796741166-895905
+X-HE-Meta: U2FsdGVkX1/S6H0jiHUY2Fx0giJwIJWdcJr/U5slSV9HbUtQbugxir1GwThoycSHSp5iU6O/8JDdP2F+5sZbm4tVB5zIKUXpgh+nBCTuJKxy2Z5wErI3jvNAa0UWXafZrZSzDO52CBYGc8kqeAvyCzowhTx4dbPFc0oPeShEntzLzprDXTK84KFPDiKayDpFn71mSOQgo6Uazdm354a5h3zNZ/q4r6hMw2Wbap02RNpi4Zf87zO4ZNpUmQY7UZfeGJ829Ke4WOA3iPfoZFCS78EdGQrEgURyislpMuA2O08kFN9DF+oOCOcUEK1pxBuz3H13QcdxK1BEyvtbNkjR6ADJCv+AindMQXq8lzDJvx8u8OgBifAccr6r2kK8a3M+mVN5uil8+JUYv6Oq9EkA9kD2kZlAhgNq4MLuMrykS8G8uT5sSyB0qUnspOgZLd0WZrOgZAqGSvqQ+1OjRdcKmPPWLbquM1eo+jfEQGtpB7XBHVYCjsM+FSMlbY7uumo9zy35faF+Y7ZEJnpxUeWxlLyNiKYh+d0QBuE3i1FKoOkrdtmaLzzJiFDKtqCD9HWqM7jlZaQSMUEg+DxYrQHk8bGXffjSOe6k4VcclDr0fPf8w23Z5OH0hKfaEkQkRZ2IIaI78t+UOwOP6NoHA6WJBycgGFQxIyOsjFVQ2rW7zn+XcFaMp9TVI2oF1RyR9G9yX6ppJuNbemrLhhfHWGjYe+jr11MAYSJhWTpmDFJrOe2QvlWUel+zLKxPIXGfUtzXHy28bOh6ZpqPEkvmJ2VaVjPbd0udLi5Zd78wjrQuu0P8TZAsVVQ/1Hh+n8FuO5pg1EFRNl75j0DsrC1Vf7XnRDaUaTYasSqpknurci5DpsWftRt4d1VHUj63AeRL+I9uvsQfJ1cJLHXHb4ETygveKRfQxQa4MuMhJC0nP98EaCFXhlgjxz9P5rpTus6D2OVXVhPDvt9C/V8nFvRTpwu
+ 12KuCDlc
+ UprfZb8/FjTQ/f75VfsXwtYitiqUkbESNFqa+IpCdeAeMwn35Jt60t+GpSx4Fv8++FrKG3tb8yEDylbwien+aJD00XoFL0VaeAgXnrqJKbcdf1wJjO5OGSQY5NME5Sj/CC/YPz4xjnVtfi9ifo+HbZZ2xlpuA+Nn6/kweFe7ZYZDHbmfEH/mxbnIuEZnunvMh1G3EE02QQdRbLKN3o49bYp3U997wcLvNOc+LbMgUd6E9hXcrS9TZW4THNCclyBuC55T/8IBrzBY70yBQF3hjYeQO2HuJU/5+F0Y0045sFfWmMGEIj+u6yyVMK9FXxHTR6ZWQosDeyqVAobIvpxRAC/MMwKOOtu2YhZM/zw7fAQp1wXpp7f7mYW740jhqG9h85qKrR0FsNL6Rddvqg+ZYBNP3FF/zWwUq8kYAGAbf5MBfuBUolimolRck1ra2m0y9MX16mSyAhNq+E65je2r5JzajAU4bdY3S//vMBUXANHBWlrRVjE8fGmbkOtrU1kzgc9qkQTfOdux8PrFhzdYv0Yw6wNAW8jeWPkQ/
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,124 +167,363 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Landlock checks namespace use in namespace_install, which covers only
-setns(). Move the check to namespace_use so it covers every path that
-uses an existing namespace.
+Linux namespaces can be created and entered individually, but userspace
+orchestrators lack a single control object that binds a full detached
+namespace set and an init process lifecycle behind a pollable file
+descriptor. Because this object manages process lifecycle, wait and
+signal delivery, VFS mount delegation, and LSM state rather than
+representing an nsfs namespace entity, model it as a distinct run
+abstraction.
 
+Add struct run, its lifecycle states, reference counting, uAPI
+flags, and anonymous inode file operations under CONFIG_RUNFD. Drop
+active and passive namespace references on final release, send SIGKILL
+to the run init thread group on final file release when
+RUNFD_AUTOKILL is set, and report POLLHUP from poll() once the run reaches
+RUNFD_DEAD.
+
+Make the existing clone3() architecture opt-out visible to Kconfig.
+Do not offer RUNFD on architectures that cannot start its init.
+
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/admin-guide/LSM/landlock.rst |  3 ++-
- Documentation/trace/events-landlock.rst    |  5 +++--
- security/landlock/ns.c                     | 16 ++++++----------
- tools/testing/selftests/landlock/ns_test.c |  9 ++++-----
- 4 files changed, 15 insertions(+), 18 deletions(-)
+ arch/Kconfig                      |   5 ++
+ arch/hexagon/Kconfig              |   1 +
+ arch/hexagon/include/asm/unistd.h |   2 -
+ arch/sh/Kconfig                   |   1 +
+ arch/sh/include/asm/unistd.h      |   2 -
+ include/linux/runfd.h             |  25 ++++++
+ include/uapi/linux/runfd.h        |  23 +++++
+ init/Kconfig                      |  11 +++
+ kernel/Makefile                   |   2 +
+ kernel/fork.c                     |   2 +-
+ kernel/runfd.c                    | 143 ++++++++++++++++++++++++++++++
+ 11 files changed, 212 insertions(+), 5 deletions(-)
+ create mode 100644 include/linux/runfd.h
+ create mode 100644 include/uapi/linux/runfd.h
+ create mode 100644 kernel/runfd.c
 
-diff --git a/Documentation/admin-guide/LSM/landlock.rst b/Documentation/admin-guide/LSM/landlock.rst
-index a79912e8a684..12d1564cf82b 100644
---- a/Documentation/admin-guide/LSM/landlock.rst
-+++ b/Documentation/admin-guide/LSM/landlock.rst
-@@ -73,7 +73,8 @@ AUDIT_LANDLOCK_ACCESS
-           :manpage:`open_tree(2)`, or :manpage:`fsmount(2)`, or joining via
-           :manpage:`setns(2)`);
-           ``namespace_op`` is ``create`` for construction or ``enter`` for
--          :manpage:`setns(2)`.  These values describe semantic namespace hooks,
-+          use of an existing namespace, for example through :manpage:`setns(2)`.
-+          These values describe semantic namespace hooks,
-           not exact system calls.  ``namespace_type`` indicates the type (hex
-           ``CLONE_NEW*`` bitmask), and ``namespace_id`` identifies the namespace
-           object.  For a denied creation, the new namespace never becomes
-diff --git a/Documentation/trace/events-landlock.rst b/Documentation/trace/events-landlock.rst
-index 0647a87677a1..c04678717c31 100644
---- a/Documentation/trace/events-landlock.rst
-+++ b/Documentation/trace/events-landlock.rst
-@@ -189,8 +189,9 @@ a member already present still emits an event.
- ``landlock_deny_permission_namespace`` reports ``namespace_op`` as ``create``
- for namespace construction, for example through :manpage:`clone(2)`,
- :manpage:`clone3(2)`, :manpage:`unshare(2)`, :manpage:`open_tree(2)`, or
--:manpage:`fsmount(2)`, and ``enter`` for :manpage:`setns(2)`.  These values
--describe the semantic namespace hook, not the exact system call.
-+:manpage:`fsmount(2)`, and ``enter`` for use of an existing namespace, for
-+example through :manpage:`setns(2)`. These values describe the semantic
-+namespace hook, not the exact system call.
- ``namespace_type`` is the denied raw ``CLONE_NEW*`` value.  For a denied
- creation, ``namespace_id`` is allocated for the new namespace, which never
- becomes reachable, so its ID is not directly visible from user space.  For a
-diff --git a/security/landlock/ns.c b/security/landlock/ns.c
-index 3d443599b16f..92b94376757b 100644
---- a/security/landlock/ns.c
-+++ b/security/landlock/ns.c
-@@ -11,7 +11,6 @@
- #include <linux/lsm_hooks.h>
- #include <linux/ns/ns_common_types.h>
- #include <linux/ns_common.h>
--#include <linux/nsproxy.h>
- #include <uapi/linux/landlock.h>
+diff --git a/arch/Kconfig b/arch/Kconfig
+index 1163736de1f9..196d5a4e972d 100644
+--- a/arch/Kconfig
++++ b/arch/Kconfig
+@@ -1457,6 +1457,11 @@ config CLONE_BACKWARDS3
+ 	  Architecture has tls passed as the 3rd argument of clone(2),
+ 	  not the 5th one.
  
- #include "cred.h"
-@@ -89,14 +88,12 @@ static const struct access_masks ns_permission = {
- /**
-  * check_ns_type - Check namespace use permission
-  *
-- * @ns: The namespace being allocated or installed.
-+ * @ns: The namespace being created or used.
-  * @request_type: Namespace operation reported on denial.
-  *
-- * Shared check for namespace_init (creation via clone(2), unshare(2),
-- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
-- * when the namespace type is not in the domain's allowed set.  At allocation
-- * time @ns->ns_id is already set even though the namespace is not reachable
-- * from user space yet.
-+ * Shared check for namespace creation and use. Denies when the namespace
-+ * type is outside the domain's allowed set. At allocation time @ns->ns_id
-+ * is already set even though the namespace is unreachable from user space.
-  *
-  * Return: 0 if allowed, -EPERM if denied.
-  */
-@@ -135,15 +132,14 @@ static int hook_namespace_init(struct ns_common *const ns)
- 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_CREATE);
- }
++config ARCH_BROKEN_SYS_CLONE3
++	bool
++	help
++	  Select if the architecture lacks a working clone3() entry point.
++
+ config ODD_RT_SIGACTION
+ 	bool
+ 	help
+diff --git a/arch/hexagon/Kconfig b/arch/hexagon/Kconfig
+index b48491140013..adb9058837c7 100644
+--- a/arch/hexagon/Kconfig
++++ b/arch/hexagon/Kconfig
+@@ -5,6 +5,7 @@ comment "Linux Kernel Configuration for Hexagon"
+ config HEXAGON
+ 	def_bool y
+ 	select ARCH_32BIT_OFF_T
++	select ARCH_BROKEN_SYS_CLONE3
+ 	select ARCH_HAS_DELAY_TIMER
+ 	select ARCH_HAS_SYNC_DMA_FOR_DEVICE
+ 	select ARCH_NO_PREEMPT
+diff --git a/arch/hexagon/include/asm/unistd.h b/arch/hexagon/include/asm/unistd.h
+index 1f462bade75c..f3db057adef3 100644
+--- a/arch/hexagon/include/asm/unistd.h
++++ b/arch/hexagon/include/asm/unistd.h
+@@ -5,6 +5,4 @@
+ #define __ARCH_WANT_SYS_VFORK
+ #define __ARCH_WANT_SYS_FORK
  
--static int hook_namespace_install(const struct nsset *const nsset,
--				  struct ns_common *const ns)
-+static int hook_namespace_use(struct ns_common *const ns)
- {
- 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
- }
+-#define __ARCH_BROKEN_SYS_CLONE3
+-
+ #include <uapi/asm/unistd.h>
+diff --git a/arch/sh/Kconfig b/arch/sh/Kconfig
+index 5512f446eed1..1970dde154c0 100644
+--- a/arch/sh/Kconfig
++++ b/arch/sh/Kconfig
+@@ -2,6 +2,7 @@
+ config SUPERH
+ 	def_bool y
+ 	select ARCH_32BIT_OFF_T
++	select ARCH_BROKEN_SYS_CLONE3
+ 	select ARCH_HAS_CPU_CACHE_ALIASING
+ 	select ARCH_HAVE_NMI_SAFE_CMPXCHG if (GUSA_RB || CPU_SH4A)
+ 	select ARCH_HAS_BINFMT_FLAT if !MMU
+diff --git a/arch/sh/include/asm/unistd.h b/arch/sh/include/asm/unistd.h
+index 3d7f35650a13..d6e126250136 100644
+--- a/arch/sh/include/asm/unistd.h
++++ b/arch/sh/include/asm/unistd.h
+@@ -28,6 +28,4 @@
+ # define __ARCH_WANT_SYS_VFORK
+ # define __ARCH_WANT_SYS_CLONE
  
- static struct security_hook_list landlock_hooks[] __ro_after_init = {
- 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
--	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
-+	LSM_HOOK_INIT(namespace_use, hook_namespace_use),
- };
+-#define __ARCH_BROKEN_SYS_CLONE3
+-
+ #include <uapi/asm/unistd.h>
+diff --git a/include/linux/runfd.h b/include/linux/runfd.h
+new file mode 100644
+index 000000000000..57fe336b2cb8
+--- /dev/null
++++ b/include/linux/runfd.h
+@@ -0,0 +1,25 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2026 Opinsys Oy
++ */
++
++#ifndef _LINUX_RUNFD_H
++#define _LINUX_RUNFD_H
++
++#include <linux/types.h>
++
++struct file;
++struct nsproxy;
++struct pid;
++
++#ifdef CONFIG_RUNFD
++bool runfd_is_file(struct file *file);
++#else
++static inline bool runfd_is_file(struct file *file)
++{
++	return false;
++}
++#endif /* CONFIG_RUNFD */
++
++#endif /* _LINUX_RUNFD_H */
+diff --git a/include/uapi/linux/runfd.h b/include/uapi/linux/runfd.h
+new file mode 100644
+index 000000000000..b453569f4cba
+--- /dev/null
++++ b/include/uapi/linux/runfd.h
+@@ -0,0 +1,23 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++/*
++ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2026 Opinsys Oy
++ */
++
++#ifndef _UAPI_LINUX_RUNFD_H
++#define _UAPI_LINUX_RUNFD_H
++
++/**
++ * enum runfd_flags - Flags for runfd()
++ * @RUNFD_AUTOKILL:	Send %SIGKILL to run init on final run file release.
++ *
++ * Always create user, mount and PID namespaces. Pass %CLONE_NEWCGROUP,
++ * %CLONE_NEWIPC, %CLONE_NEWNET, %CLONE_NEWTIME or %CLONE_NEWUTS to create
++ * the corresponding optional namespace instead of inheriting the caller's.
++ * The returned control file descriptor has %O_CLOEXEC set.
++ */
++enum runfd_flags {
++	RUNFD_AUTOKILL	= 0x00000001,
++};
++
++#endif /* _UAPI_LINUX_RUNFD_H */
+diff --git a/init/Kconfig b/init/Kconfig
+index c8a7cfa60a6e..6245d1bb8631 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -1281,6 +1281,17 @@ config NET_NS
+ 	  Allow user space to create what appear to be multiple instances
+ 	  of the network stack.
  
- __init void landlock_add_ns_hooks(void)
-diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
-index 52206ad94eca..6431116c73a0 100644
---- a/tools/testing/selftests/landlock/ns_test.c
-+++ b/tools/testing/selftests/landlock/ns_test.c
-@@ -768,10 +768,9 @@ TEST_F(ns_create, clone3)
- }
++config RUNFD
++	bool "Container run descriptors"
++	depends on USER_NS && PID_NS && UTS_NS && IPC_NS && NET_NS && CGROUPS
++	depends on !ARCH_BROKEN_SYS_CLONE3
++	help
++	  Allow user space to open and manage isolated runs and their init
++	  process lifecycle through an anonymous-inode control file descriptor
++	  via runfd(), poll(), pidfd_send_signal(), RUNFD_GET_EXIT_STATUS,
++	  RUNFD_GET_NSFD, RUNFD_SHARE_NSFD, FSCONFIG_SET_RUNFD, and clone3()
++	  with CLONE_INTO_RUNFD.
++
+ endif # NAMESPACES
  
- /*
-- * setns exercises the namespace install path: validate_ns() ->
-- * security_namespace_install() -> hook_namespace_install().  This is a
-- * different LSM hook than creation, so it must be tested separately for each
-- * type.
-+ * setns exercises the common namespace use hook via
-+ * security_namespace_install().  This is a different LSM hook than creation,
-+ * so it must be tested separately for each type.
-  *
-  * Mount namespace setns requires both CAP_SYS_ADMIN and CAP_SYS_CHROOT (checked
-  * by mntns_install), so the allowed variant sets both.
-@@ -1358,7 +1357,7 @@ FIXTURE_TEARDOWN(setns_cross_process)
-  * LANDLOCK_PERMISSION_NAMESPACE_USE denying UTS, the rule-based check applies
-  * regardless of which process created the namespace.  This fixture exercises
-  * only CLONE_NEWUTS; the same enforcement applies to every namespace type (see
-- * hook_namespace_install() in security/landlock/ns.c), so per-type variants
-+ * hook_namespace_use() in security/landlock/ns.c), so per-type variants
-  * would not exercise different code paths.
-  */
- TEST_F(setns_cross_process, setns)
+ config CHECKPOINT_RESTORE
+diff --git a/kernel/Makefile b/kernel/Makefile
+index 4ff92e24680c..eb39bd150903 100644
+--- a/kernel/Makefile
++++ b/kernel/Makefile
+@@ -152,6 +152,8 @@ KCOV_INSTRUMENT_kstack_erase.o := n
+ 
+ obj-$(CONFIG_SCF_TORTURE_TEST) += scftorture.o
+ 
++obj-$(CONFIG_RUNFD) += runfd.o
++
+ $(obj)/configs.o: $(obj)/config_data.gz
+ 
+ # .config is small, so it is compressed with gzip rather than the image compressor.
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 6d7ca36f2611..487408d6db36 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -3087,7 +3087,7 @@ SYSCALL_DEFINE2(clone3, struct clone_args __user *, uargs, size_t, size)
+ 	struct kernel_clone_args kargs;
+ 	pid_t set_tid[MAX_PID_NS_LEVEL];
+ 
+-#ifdef __ARCH_BROKEN_SYS_CLONE3
++#ifdef CONFIG_ARCH_BROKEN_SYS_CLONE3
+ #warning clone3() entry point is missing, please fix
+ 	return -ENOSYS;
+ #endif
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+new file mode 100644
+index 000000000000..30e8f0592929
+--- /dev/null
++++ b/kernel/runfd.c
+@@ -0,0 +1,143 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2026 Opinsys Oy
++ */
++
++/**
++ * DOC: Overview
++ *
++ * A run is one instance of a container, from setup through init exit.
++ * ``runfd()`` creates a run and returns its control file descriptor before
++ * any process starts. Namespaces can be configured through file descriptors
++ * before ``clone3()`` starts init.
++ */
++
++#include <linux/poll.h>
++#include <linux/refcount.h>
++#include <linux/spinlock.h>
++#include <linux/wait.h>
++#include <linux/file.h>
++#include <linux/fs.h>
++#include <linux/anon_inodes.h>
++#include <linux/runfd.h>
++#include <linux/sched/signal.h>
++#include <linux/sched/task.h>
++#include <linux/slab.h>
++#include <linux/syscalls.h>
++#include <linux/uaccess.h>
++#include <linux/mnt_namespace.h>
++#include <linux/nsproxy.h>
++#include <linux/ns_common.h>
++#include <linux/nsfs.h>
++#include <linux/pid.h>
++#include <linux/pid_namespace.h>
++#include <linux/time_namespace.h>
++#include <linux/user_namespace.h>
++#include <linux/idr.h>
++#include <uapi/linux/runfd.h>
++
++#define RUNFD_ALL_FLAGS	RUNFD_AUTOKILL
++
++/**
++ * enum runfd_state - run lifecycle states
++ * @RUNFD_NEW:	Build phase after ``runfd()`` before any
++ *			process has entered. ``RUNFD_SHARE_NSFD`` is
++ *			permitted, and ``"/"`` must be mounted in the mount
++ *			namespace before entry.
++ * @RUNFD_STARTING:	Bootstrap phase while the first
++ *			``clone3(CLONE_INTO_RUNFD)`` call creates PID 1.
++ *			Concurrent callers wait killably; reverts to
++ *			%RUNFD_NEW if ``copy_process()`` fails, or advances
++ *			to %RUNFD_RUNNING once PID 1 is attached.
++ * @RUNFD_RUNNING:	Live phase while PID 1 is attached. Subsequent
++ *			``clone3(CLONE_INTO_RUNFD)`` calls join the PID
++ *			namespace until teardown begins,
++ *			``RUNFD_GET_NSFD(CLONE_NEWPID)`` and
++ *			``pidfd_send_signal()`` are enabled, and
++ *			``RUNFD_SHARE_NSFD`` returns ``-EBUSY``.
++ * @RUNFD_DEAD:	Terminal phase entered after PID 1 exits and the PID
++ *			namespace has killed and reaped all member processes.
++ *			``poll()`` reports ``POLLHUP``.
++ *
++ * State transitions advance from %RUNFD_NEW through %RUNFD_STARTING and
++ * %RUNFD_RUNNING to %RUNFD_DEAD, reverting from %RUNFD_STARTING to
++ * %RUNFD_NEW only if the initial bootstrap fork fails.
++ */
++enum runfd_state {
++	RUNFD_NEW	= 0,
++	RUNFD_STARTING	= 1,
++	RUNFD_RUNNING	= 2,
++	RUNFD_DEAD	= 3,
++};
++
++struct run {
++	refcount_t		usage;
++	int			exit_code;
++	struct user_namespace	*user_ns;
++	struct nsproxy		*ns;
++	struct pid		*init_pid;
++	spinlock_t		lock;		/* Guards run lifecycle state */
++	wait_queue_head_t	waitq;
++	unsigned int		flags;
++	enum runfd_state	state;
++};
++
++static void runfd_put(struct run *c)
++{
++	if (!c || !refcount_dec_and_test(&c->usage))
++		return;
++
++	if (c->ns)
++		put_nsproxy(c->ns);
++	if (c->init_pid)
++		put_pid(c->init_pid);
++	if (c->user_ns) {
++		ns_ref_active_put(c->user_ns);
++		put_user_ns(c->user_ns);
++	}
++	kfree(c);
++}
++
++static __poll_t runfd_poll(struct file *file, poll_table *wait)
++{
++	struct run *run = file->private_data;
++	__poll_t mask = 0;
++
++	poll_wait(file, &run->waitq, wait);
++
++	if (READ_ONCE(run->state) == RUNFD_DEAD)
++		mask |= EPOLLHUP;
++
++	return mask;
++}
++
++static int runfd_release(struct inode *inode, struct file *file)
++{
++	struct run *run = file->private_data;
++
++	if (run->flags & RUNFD_AUTOKILL) {
++		struct pid *pid = NULL;
++
++		scoped_guard(spinlock, &run->lock) {
++			if (run->state == RUNFD_RUNNING)
++				pid = get_pid(run->init_pid);
++		}
++		if (pid) {
++			kill_pid(pid, SIGKILL, true);
++			put_pid(pid);
++		}
++	}
++	runfd_put(run);
++	return 0;
++}
++
++static const struct file_operations runfd_fops = {
++	.poll		= runfd_poll,
++	.release	= runfd_release,
++};
++
++bool runfd_is_file(struct file *file)
++{
++	return file->f_op == &runfd_fops;
++}
 -- 
 2.47.3
 
