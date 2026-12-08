@@ -1,94 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7363F606A339
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 19:59:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89782606A31D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 20:05:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xk+hEsbE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOwBB2jd
 Received: by kanga.kvack.org (Postfix)
-	id 828026B05B0; Tue,  8 Dec 2026 14:59:28 -0500 (EST)
+	id AA7DA6B00EF; Tue,  8 Dec 2026 15:05:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7B0B66B05B1; Tue,  8 Dec 2026 14:59:28 -0500 (EST)
+	id A7E8A6B05B0; Tue,  8 Dec 2026 15:05:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5DEA06B05B3; Tue,  8 Dec 2026 14:59:28 -0500 (EST)
+	id 9BBBF6B05B1; Tue,  8 Dec 2026 15:05:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 236416B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:59:28 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 732381401EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:59:27 +0000 (UTC)
-X-FDA: 85521880374.11.D414FC1
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id B8D2B1C0003
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:59:25 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Xk+hEsbE;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 66B676B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 15:05:06 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id A7DEEA01F5
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:05:05 +0000 (UTC)
+X-FDA: 85521894570.10.533E51D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 9CA8B40002
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:05:03 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nOwBB2jd;
+	spf=pass (imf11.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796759965;
-	b=fm9rRcDwFtmHECCQtoU0w8PXDRJDD7j27Z4iIYCRNGvsyn0vT0E3M8wY5AvEg1jEOpV9LG
-	GNnAmG/h2U2X4wyYWg/FKfqjq8fZwA7kmfLJMWMOeGIi0SLmoOTg75U7KAhP41cidnKQCt
-	qPfIMNkoFMjFO4cfxazN/FMR48A1iJ4=
+	t=1796760303;
+	b=qFI56DZhURXGvQ651vrc0tt4/reXk43wOfB2scl6udgNLJH5GX8do5vByJ/dE91otSJREp
+	C2QmUJ0Lml4/2T77t5S8GC+2TTh/IIUPVPDyUcckQQB9IrmWJXZKU7I03OPZNWNWRYXxsh
+	i5RFYSoWF8q+7n8qVV1N3z59DIgZd+w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796759965;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796760303;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mNqRB4MmDtQ1Cvzp7mSNF3Y0Va8nNO/1yBFftKxC28Y=;
-	b=E+QVeY6OhCP7vOAG1h33xusBsv1daZGAiAZFVGcxasF19iFmqBQT008IMsJ+NhDUJlPa7U
-	rwTRHU7cN4wxMPCA83xrRDJVOjJGZtKnPfgpbsBgiBUu5wTPDbLWJ1+ex/z2DLM8I1To8V
-	PkZjdpysN/eVvej5rsKah/rpK1Ohssk=
+	bh=qOcfcgEVEDHCUDVrQaehrTWFRHOYiWBiybIq8RA1Fow=;
+	b=yT1GZ8hzZ+wcSKPBLHbSLr7j5ad9Hv0GBoUJ/qbSzByRi1ragWeQeUd9zP+O89PIitU152
+	+qxoVn3cLmYoV7Td87pWFv7kR4Q0NlsHw4eaio6c4S+5O7F84H5HB5CXngksKs2MTZnaEs
+	4QSN0T6xmehuUfKtSS9/F42rZeXKVns=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Xk+hEsbE;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nOwBB2jd;
+	spf=pass (imf11.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5AAC061DB5;
-	Tue,  8 Dec 2026 19:59:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3FF1F0092B;
-	Tue,  8 Dec 2026 19:59:23 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A76CA452D4
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:05:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3EA1F00A04
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:05:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759965;
-	bh=mNqRB4MmDtQ1Cvzp7mSNF3Y0Va8nNO/1yBFftKxC28Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xk+hEsbEokzOtGRtj0lD3sfjLRqcNgphOv2cFUlksZjW+RH6QQhv6UW1Se9OILVjC
-	 kbFAEav8OQG9j9Tzg2/l5o5SagnwqdRclW/5BIBmh7dTM+jA1fm9uv3kRDH/RtOspX
-	 w0QcmA6YVDwiWXXl/KwoVU2ahBil8zmbY2zmMJ/w8SMZnvBNrD1B+jtxECACNFUqVW
-	 V8KhRK7lB+DFj/LrDs5+fY4aWw1xWj9CzRuKUmxM9zqa1IrtE/EbbtUQmeecSbacKc
-	 RdHdSPmb/68BWq7m5rw8u8KreX/c1WKHg/Xm21cRS3jEqQkBGFCMj7QMRJpJTeK9TN
-	 RFHM3IakNIoeA==
-Message-ID: <sashiko-outbox-257372@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] mm/fadvise: drop folios under writeback on
- POSIX_FADV_DONTNEED
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Usama Arif" <usama.arif@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, willy@infradead.org, jack@suse.cz, david@kernel.org, axboe@kernel.dk, "Christoph
- Hellwig" <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com
-Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261207195856.2262491-4-usama.arif@linux.dev>
-References: <20261207195856.2262491-1-usama.arif@linux.dev>
- <20261207195856.2262491-4-usama.arif@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796760302;
+	bh=qOcfcgEVEDHCUDVrQaehrTWFRHOYiWBiybIq8RA1Fow=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=nOwBB2jd1jPayOjucml92yD9Fun0as5DSDPCmX089x8tL+dAKa4BgEC5WSUT9d9Jd
+	 PtMmjd33Vnf241cagaJQ4fwO3TYTVRbCF+dQeFj4c9TTdoENwJsWDBcDbBsQLzlNbp
+	 TmpD+GkbuwpKzaeU2K2OIYxgnrIuQsbXjUVWK+SoirUST1NLEQ/38TKtHbt1brgxR7
+	 W48UWCXDt0ALUolL5IAregNSwA47iUTaDM4GnQ1XGupTVuSHpSm9LvFXuWRNcHCIDM
+	 9XWugoawNwfC5aFVpVaLY/L93x/UZiOvnAglk2d/xS1yCgq34zc5staRHX4v6VGXkS
+	 tR95CZX/PIQwQ==
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-9495d543b91so17515085a.0
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 12:05:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHlfk876wrdCwVo8bh4hguRe18EQZ93YpOIbx/TzNo19v3NS1eZ5VKVDze9MsPo4RyhPtF0iMrUag==@kvack.org
+X-Gm-Message-State: APuU4Z9JRdduKUz+F7tF+TDWEa4iCWdmFjZDz+g8amH4qqavjhyuGDaV
+	Bwuqf4nGarXh/0sNDu2r2Ttrhc+DmsFHjYmUGfWLGgG/DC1SoFZRhzm3KxBGDgeH8aVQ0JivWwJ
+	QVo+adqjcEdnXRjIuyFJx8+m7WqxV5rA=
+X-Received: by 2002:a05:620a:44c9:b0:947:920d:3408 with SMTP id
+ af79cd13be357-94ac2f1715bmr110528285a.46.1796760301617; Tue, 08 Dec 2026
+ 12:05:01 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:59:23 +0000
-X-Rspamd-Queue-Id: B8D2B1C0003
-X-Stat-Signature: 34ycz6hb1xu9danz6qtfo5gea1pb5rzy
+References: <20261202084826.2131931-1-youngjun.park@lge.com>
+ <20261202084826.2131931-2-youngjun.park@lge.com> <CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com>
+ <axgOwnOPFp1GHCCB@gmail.com>
+In-Reply-To: <axgOwnOPFp1GHCCB@gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 9 Dec 2026 04:04:50 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4x5R-og8ietbytY2zSi5QMy6sfqqeX-T-Krqpwo8+QZPw@mail.gmail.com>
+X-Gm-Features: Aa3M54r9elTuq-PsAkttmRhomEqCy1tVJQHbhmue8ZaJCZb84_n_x_vmaB-AHiw
+Message-ID: <CAGsJ_4x5R-og8ietbytY2zSi5QMy6sfqqeX-T-Krqpwo8+QZPw@mail.gmail.com>
+Subject: Re: [PATCH v12 1/3] mm: swap: introduce the swap tier as a swap priority
+To: Youngjun Park <her0gyugyu@gmail.com>
+Cc: Youngjun Park <youngjun.park@lge.com>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 9CA8B40002
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 5nwngtog3u5brfyu3jr7ix18jjhz6si7
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796759965-482350
-X-HE-Meta: U2FsdGVkX1/jBZK31SZL/3KD+sJIsxw2HZoc6ztNW037oDHhPMmDtADyY4Lv5IbUbj/JYlNUnEItBhIbhR209+lxosPAIMkojM97cCufRLcJSPBozvVfZutAJGoNrOBbMdVsYqf4hnfj8VsrrPZ4EFWmykNYK+q5HYlLYkF7NI7znbCj6kLcWne9fcW2vZI+3SrnhTQXF3oxzovypuuPH3apOWajZbOGAvWjs6+rxQcK6FSN4Q2i1tdI1XhWm8tVsWEHDs16N6lEBC+pCO65Xms56AGPscmyIhEvt/kK3amrWpI5NaDRdRQxRspWJ7DVu1MkzW+cwlRiUJQESKRDjQFTIP6HDo4NIh5/0dOyolpBQFYKQf303tQEDFyz/MF1zV9zD2KuXcmTzM2olojlUS4f0ywMeWRaOAJigrw0x/7qzh6txAasVT9sdFEp7Kaeln8pDdZD1RqY/ft/4liE3EnatOVt9TGkjdChSkC7Bpg+qlApypAVdrutun7OOAGxfXjL47k+jteQSn4b2UIz1hsJbhZy4m71vCf++FHBnf/5klcwohpX7kCktixSBjwR9ich1ug8/Uwlb4nOXBhsrUoIFPu7DZ6DrwG6sapcLRPfHFGxPE8y0fUnPNtvavzkp3zpB7El1SpOlW69R25BhsY10X2eefK55O5uRVnGLpxZrsQZmVKaZG2V/EsEod0Zky4OxXv4O/WPe+yzxVpYYd5CxlHNdrnpkX2re0t6BDfZj4Sct2ONh4qVuE+d7rn4McNon/ksFt+CvwGj6zBkWN8+f3mrSxkUX0pZl90iMX6HcxtLwsNs368f5cM4bszXjSm8nz9GvBAFrI10BfqErUZdtcplWq3qY2kZxzC8Fkc6wdrcelqwVxTkQBuv5i8Pdebo4W9BJp7Xc67PFCX/8gJIvtzmEo7oTysrpLc4RKo9aqf4umUo6O9aPJydqbKuyWSPo09Kq7PZxr9djSe
- iQPJJ0tb
- zs7Vwgla4j/dmVdJjCcy87xLf6Gc6UaZD/Y3AZAwUqrFPxfoh1UpZUP0jdkG8MyxNl8geS1xhCDnZn15xSTxdyodnHGsZFDjl4xf8XwtXBOW7G3XDQqBKqOd2nKmBAxrdxNkaR/4u/hSO+AWBi9KseIiTrUBw6ItMJrpHe4Iz26ND7ir1Ns8sSS5FkrzgQHt6Y4p5+k593ctI1yryZzvINIrcVQ/xkWg/nRQMTg+aSlrKjv34GSR9eE/FhHINhbPdxbRPm156GMzfcytZIfuPzelgbekoQ2cmFSZwNUKvnFLjAgVLOyVFS+l3rZ/Atxo4K3rabOnFVesoGnQo+yx05ANkQogph3zsM1b2spCdz+Rl72L+9jpRVJs2jzSQxwA6kg3pgAhG+IJ7jjXVZBphZcQVos7kaIuvUFFEsVSO3bDW75Dx9cphIcDnLAywHeWT/TBiKmPVQ7ksskmWUHeMm2C9EgCaBXvvfCKJ66pwbCRD3td6rrGWu8s4Gq7TxCGpXn2Y/avbqNCsPpTIr1JSmJdbu3pDjoxnVatLGJ7JfWgxFsd53VzmBz91V5nHwzqIfum+DlaVBXSG9d1yE00eQ5eRM+S0Kv79LWbHflNlQyRjvbz8Fz2TlrPBZS3xLi/y3gVUYh7yXww95SWmt9wWiRSBw3EzPNGz0+AQijOTtix5rgQAJDl0NYDJDsjPcG5RC6ZQk7sGfxXzcGdnKCORlC6X10K8Gp1QkVddq4mGYKvW38OC8Spo5cVjbkzQEkf7HpIPGxiX/lpTjt65dF5exb0iWPJO/zxUajZHkkKnfY3U8X05FYQpdHeN3sieaa/O66QQ+zeIsx2kR//lorua2uToTw7dMUv1pqEMXKi7zDNbdqE=
+X-HE-Tag: 1796760303-755419
+X-HE-Meta: U2FsdGVkX19QEeN5U9wZr7W5JEm4mNCvqqOWIi0CGgObtNAxXpZmF6LJLzjB5vcjNrxth3DfyzE43ShNDf6dp7UAJZ9KM5vKYjoUmBToHHMpKuPrEqkM2/a5S2m9PMNtH2PNbtHCw8qjDUcdCRT6nnc9CNIAXmOwBJXHeLKCI8SXslEx4kEgSznPupzoisHbzt6Tjh2p4/mB5a7GCMkvvspc5a9IxGU3uHC0JCnBmRbuYaMSr5r/zb4uQv6AcWjXK79ln2EhWBt7AEci0tOqULNtDIaqxIeTLMCSMoBs84j9p+e48Qv2GwatAQxUhL10V5D67imfym3OwEJk8IzeL7fxj9expYcHJtBo7PORV8UAzI8wvBFkUUCzkn26XoMRDYJFMha6BckghQIkJQAS/fLEXseAu7Tp2nb6aWieMmo2xnP31MGJ3jzBl8FHE9s3k4D/F0goti7Hg5jR9Uq+GpNSjJYh0OQpGNRFC2CutXYzVAisgjg7cLwwfxkGOwQYWGPR631InLuw5Xf1SUDc6oqNTyTiOHecIbFGVxLbt/K4gIbpkDu+kKq8dox3n8bpdFkPmwdFSdVvdWmChxa59dtB1b/eNwOA59NOrXdCxuh7NBTOmtqSFYOPABUEY1AEwh6WpiNHrTzqh0T9nJKgBzdErfAP4obsOouxBbixtFBMNEZ93KWhvrmmSAXHEUdUWySCIb4VI66ebc+ABLQwH55sPdjFGFr5CHk4cwFmnQMj0G/7h2lXX8fFOF6gYOscdP2CV76hYSpaZiWfjPcvKIqmy1bDK7kat7bQkKWgypydOwFdpD1jI7KYYEmaFCQAtuSJqT8ih4aYgSzHG37Ah/zlaKgDHcG3ylVCKSKsbnTN0Bvi9+IjPP7+OvPaYu2Ciu3JcD/Z19f9WPMG0Ce4GZ5gVpAlWTAyMxopnmsiEu0Vda/FodjPAOonqtlIsn+oH5I/gFIVSuTCB6bkjoV
+ UKix0t3I
+ w2kiKdDDgEq4omCflXWIa9f5bRXlJoKC6q/UhfSyLlTZBNYO5Jb6yl5uBvmTKH4YZN3egk8kr1o0hD1LzDFbRyl1Zg7OQerA96cowqyreGaJUkfJYVVU7KQrXaKsVuwp/EffgS+QYd4bNK/5+RS7k5FmyZT3YG68ogev3xUXMstd3EgiSRCDZZvxcDki40Lb3SX2ax2QFUdcNd3dALv3sE4ki5qo9xcaHHUyNHPJAH5zv9HUtHdjc0+yRhwMXJ639Lwqrp0wcz6SlAe12g/Qo0sVVB8Zwpt5anmmzbbWOJ2DGjUG1Px/l7s846nS7xjM2dfBhwx4FIeFG1Csgn4urSMxk7ZPBL+vQXLBbD38K29ETjB0XSwcNuq85HNCv48r0aWeGVWfMNA7oP6Qn76eEkiPY1aBCacyuz03KQJrTVTvwS44zLIWRrl0bYTGhaxIhspMtBJn5dPNfdcWj1TyBPIv/3qF2JF/68YlcF9XX8iHGNvv5sar7IjhuTIdLzE3ZocOlw8m5AIl722aDCb3u2NX8vbME8MpwM1aVb+kuqazOQ0mYeNqFlD4J2Vcy5vS9z5MX6uz/AbeSltbIDNkGJidrO6spMo2IdRBngRsET99uhuq0qW2zoqdux/+GhoGTWDut
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,146 +111,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] mm/fadvise: dropbehind invalidation can evict unmapped
-  DMA-pinned folios
-- [Medium] mm/fadvise: stranded PG_dropbehind demotes later mmap
-  overwrite bios
-- [Medium] mm: 32-bit index wraparound busy-loop in
-  fadvise_mark_dropbehind()
-- [Low] mm/fadvise: signed shift overflow in folio_next_pos() EOF check
---
+On Tue, Dec 8, 2026 at 10:06=E2=80=AFPM Youngjun Park <her0gyugyu@gmail.com=
+> wrote:
+>
+> On Tue, Dec 08, 2026 at 04:25:48PM +0800, Barry Song wrote:
+> > On Wed, Dec 2, 2026 at 4:48 PM Youngjun Park <youngjun.park@lge.com> wr=
+ote:
+> [...]
+> > > +static inline short swap_tier(struct swap_info_struct *si)
+> > > +{
+> > > +       return si->prio;
+> > > +}
+> >
+> > I'm having a hard time understanding why a priority is a tier and
+> > a tier is a priority. Treating the two as interchangeable seems
+> > rather counterintuitive to me.
+> >
+>
+> Hi Barry! Thanks for the review.
+>
+> Up to v10, a tier was defined through a sysfs interface. Here the
+> helper simply says that a tier is the set of swap devices with the
+> same priority.
+>
+> As I have defined it, a tier is one group of swap devices with the
+> same service speed. Devices in a tier are used round-robin(possibly chang=
+ed when we introduce interface)
+> , and ordering exists only between tiers. A swap priority already works
+> this way, so each priority is a tier.
+>
+> If it still feels counterintuitive, could you point me to which part?
 
-commit e817ec20bfed3410084e19d2c892f7c1f5f4ee92
-Author: Usama Arif <usama.arif@linux.dev>
+My understanding of tiers is something like tier 1, tier 2, tier 3,
+etc. Typically, tier 1 is faster, smaller, and more expensive, while
+tier 2 is slower, larger, and cheaper.
 
-mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
+Also, with tiers, we usually have some notion of promotion and
+demotion. For example, if I wanted to enjoy life a bit more, I
+might choose to demote myself from a tier 1 city to a tier 2 or
+tier 3 city. :-)
 
-This commit marks clean, unmapped regular-file folios under writeback as
-PG_dropbehind during POSIX_FADV_DONTNEED on FOP_DONTCACHE filesystems so
-that writeback completion drops them from the page cache.
+I find it rather counterintuitive that tier 100 (priority 100) is
+supposed to be faster than tier 50 (priority 50). And why would we
+even have such large tier numbers in the first place?
 
-> diff --git a/mm/fadvise.c b/mm/fadvise.c
-> index b63fe21416ff2..3cc85731233d1 100644
-> --- a/mm/fadvise.c
-> +++ b/mm/fadvise.c
+>
+> > Would it be possible to drop the tier abstraction entirely from
+> > the code for now? We could simply have something like:
+> [...]
+> > This would make the code more intuitive. We can always introduce
+> > a proper tier abstraction later when there is a concrete need for
+> > one.
+>
+> After working on the swap tier concept through v10, I settled on
+> defining a tier by the priority itself. I think this also lines up
+> with the per-priority allocation queue from Kairui and Lian.
+>
+> My use case would still work without the tier abstraction. But I have
+> been proposing it as a use case of swap tiers all along, and I think
+> the current proposal fits it well.
+>
+> What do you think?
 
-[ ... ]
+Your use case makes perfect sense to me, and I'm perfectly fine
+with using the tier concept in the cover letter and changelogs.
 
-> @@ -28,6 +29,42 @@
->   * deactivate the pages and clear PG_Referenced.
->   */
-> =20
-> +/*
-> + * Folios under writeback cannot be invalidated. Mark the unmapped ones
-> + * dropbehind so that writeback completion drops them, as for RWF_DONTCA=
-CHE.
-> + */
-> +static void fadvise_mark_dropbehind(struct address_space *mapping,
-> +				    pgoff_t start, pgoff_t end)
-> +{
-> +	loff_t isize =3D i_size_read(mapping->host);
-> +	struct folio_batch fbatch;
-> +	pgoff_t index =3D start;
-> +	unsigned int i;
-> +
-> +	folio_batch_init(&fbatch);
-> +	while (filemap_get_folios_tag(mapping, &index, end,
-> +				      PAGECACHE_TAG_WRITEBACK, &fbatch)) {
-> +		for (i =3D 0; i < folio_batch_count(&fbatch); i++) {
-> +			struct folio *folio =3D fbatch.folios[i];
+However, if the current implementation doesn't fit the conventional
+notion of tiers, I think we'd be better off keeping the code as
+simple as possible for now. We can introduce a proper tier
+abstraction later when there is a concrete need for one and when
+the concept makes sense in both the design and the code.
 
-[Severity: Medium]
-Can this loop busy-spin on 32-bit kernels until writeback completes?
+For now, I find that it just makes the code harder to read and
+rather confusing.
 
-On 32-bit kernels with CONFIG_TRANSPARENT_HUGEPAGE and a large-block-size
-XFS or ext4 mount, a multi-page folio near MAX_LFS_FILESIZE can span
-ULONG_MAX.  With end =3D=3D (pgoff_t)-1, filemap_get_folios_tag() returns it
-and clamps index to (pgoff_t)-1 (or wraps to 0 if fbatch fills on it).
-
-On the next iteration, xas_find_marked() resolves the sibling entry at
-(pgoff_t)-1 back to the folio head, which still has
-PAGECACHE_TAG_WRITEBACK set.  Since this loop never clears that tag, it
-spins until writeback finishes.
-
-For that folio, folio_next_pos() also wraps to 0 on 32-bit, bypassing the
-EOF guard below.  Stopping once index wraps or the last folio covers end
-would avoid the spin.
-
-> +
-> +			/* Don't mark the EOF folio, appenders write it again */
-> +			if (folio->index < start ||
-> +			    folio_next_index(folio) - 1 > end ||
-> +			    folio_next_pos(folio) > isize)
-> +				continue;
-
-[Severity: Low]
-Does folio_next_pos(folio) overflow signed loff_t for a folio at the end
-of a 64-bit file?
-
-On 64-bit XFS and NFS (s_maxbytes =3D=3D LLONG_MAX), a folio in the final
-page before 2^63 has folio_next_index(folio) =3D=3D 1UL << (63 - PAGE_SHIFT=
-).
-folio_next_pos() shifts that left into signed loff_t, triggering a UBSAN
-shift overflow and wrapping to LLONG_MIN.
-
-LLONG_MIN > isize then evaluates false, bypassing the EOF guard and
-marking the EOF folio PG_dropbehind.  Comparing
-(u64)folio_next_index(folio) << PAGE_SHIFT > (u64)isize avoids the signed
-overflow.
-
-> +			if (folio_test_dropbehind(folio) ||
-> +			    !folio_trylock(folio))
-> +				continue;
-> +			if (folio->mapping =3D=3D mapping && !folio_mapped(folio) &&
-> +			    folio_test_writeback(folio))
-> +				filemap_mark_dropbehind(mapping, folio);
-
-[Severity: High]
-Can setting PG_dropbehind here evict an unmapped DMA-pinned folio and
-silently lose DMA writes?
-
-A folio pinned with FOLL_PIN | FOLL_WRITE (such as an io_uring registered
-buffer on a MAP_SHARED file) can be munmap()ed while pinned and under
-writeback.  Unlike mapping_evict_folio(), this path does not check
-folio_maybe_dma_pinned() or folio_ref_count().
-
-When writeback completes in task context, filemap_end_dropbehind() calls
-folio_unmap_invalidate(), which ignores pincount, drops private metadata,
-and removes the folio from the page cache.
-
-When DMA finishes, unpin_user_pages_dirty_lock() -> folio_mark_dirty()
-then sees folio_mapping(folio) =3D=3D NULL, falls through to
-noop_dirty_folio(), and silently loses the DMA-written data.
-
-[ ... ]
-
-> @@ -143,6 +180,11 @@ int generic_fadvise(struct file *file, loff_t offset=
-, loff_t len, int advice)
->  		if (end_index >=3D start_index) {
->  			unsigned long nr_failed =3D 0;
-> =20
-> +			if (S_ISREG(inode->i_mode) &&
-> +			    (file->f_op->fop_flags & FOP_DONTCACHE))
-> +				fadvise_mark_dropbehind(mapping, start_index,
-> +							end_index);
-
-[Severity: Medium]
-Does calling fadvise_mark_dropbehind() after filemap_flush_range() leave
-PG_dropbehind stranded on cached folios after overwrite writeback?
-
-For overwrites of allocated blocks on XFS and ext4, filemap_flush_range()
-submits bios before PG_dropbehind is set, so BIO_COMPLETE_IN_TASK is not
-set and completion runs in interrupt context.  folio_end_dropbehind()
-then skips both invalidation and clearing PG_dropbehind.
-
-When a later MAP_SHARED fault maps that folio via filemap_map_pages(),
-PG_dropbehind is never cleared.  Subsequent normal mapped writes are
-misaccounted in WB_DONTCACHE_DIRTY, demoted to BIO_COMPLETE_IN_TASK
-workqueue completion, and dropped on completion if unmapped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207195856.2262=
-491-1-usama.arif@linux.dev?part=3D3
+Thanks,
+Barry
 
