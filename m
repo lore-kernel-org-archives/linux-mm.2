@@ -1,103 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62097606A330
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 09:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB9BC606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 09:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpAzVSqR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoDJZ2hR
 Received: by kanga.kvack.org (Postfix)
-	id 24ADB6B00EF; Tue,  8 Dec 2026 04:42:40 -0500 (EST)
+	id 047BA6B00EF; Tue,  8 Dec 2026 04:57:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1FB5C6B05B0; Tue,  8 Dec 2026 04:42:40 -0500 (EST)
+	id F3AC96B05B0; Tue,  8 Dec 2026 04:57:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0EA4C6B05B1; Tue,  8 Dec 2026 04:42:40 -0500 (EST)
+	id E50576B05B1; Tue,  8 Dec 2026 04:57:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id AC34D6B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:42:39 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4C6501A0AC5
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:42:39 +0000 (UTC)
-X-FDA: 85520326038.23.222669B
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C115C6B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 04:57:06 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4E4A2120BD1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:57:05 +0000 (UTC)
+X-FDA: 85520362410.02.382137E
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id A6C3E40007
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:42:37 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EpAzVSqR;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	by imf07.hostedemail.com (Postfix) with ESMTP id BBCD440010
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:57:03 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DoDJZ2hR;
+	spf=pass (imf07.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796722957;
-	b=G0IqBCDSSFd3GUqJfaqUKLunpwK6TbdLagsZnPZY8E28/MQWtTacWoNgHEOBqVJVw8EmD4
-	P62i5BUst/X91QTUkRw3i1RfRX6CYedn/sjWiZEovJ8WTPa5V984Sd/RHKlf+c88zfQrdK
-	vVvaovp9Z8qgnZFJNU2VYIREQK8+i4M=
+	t=1796723823;
+	b=5Y29raUxgFIzmfP6lkBiZSIb378MzZIE5KDBGpW2yhqbaAAkr4I1TUj6fCG6EBf1zNwBC/
+	kExR87lUqgsyA0eLoQpT7wfILadqQUWLgmtpasyMkALNuCiBjIqlu7ecUskEIlaw4RPc/q
+	2lpsbdL0Pn1uWS3qwP7WcauSF8po82o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796722957;
+	s=arc-20220608; t=1796723823;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qaMXVJF5L4QSdmHICzu+N5aoYomGNbNyGxYSVuQkJWc=;
-	b=UxAhE7TiRPvpI5yfoUcbtMrP4iX4Rom/SZ6yszLLVOxgqzBT/mHxijfZN9zAxMB42qGLKU
-	iOOMs1a/UjodD6nLmUzngiOXv4w0MrietRMSSAGDQCGMvBpLAVEgW2MhUyTia96WxPY100
-	7Oq/m2fOWWh/lGF+B/jkT3s6NotJsB0=
+	bh=aHD05UNEmy+r0S4xVyYOLaJU5+I/gKxbzN4WX45P4gk=;
+	b=YhRFJ7iqLHbQVaBvlORfgpRc+cWt4mZ71z5eEryjlABoYJX9/NJyemewvXRK1Q4yzIqLun
+	CTEl9S/fwDdok11k6gcT0+IgemavQ9xYeCls4LGVvB3HqO0CLQ7KEiYBsPuu5KdUiZVJUe
+	kSEiYUQ28/mPPbIfCmdar7CMOSl7guI=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EpAzVSqR;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DoDJZ2hR;
+	spf=pass (imf07.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 26EA760D65;
-	Tue,  8 Dec 2026 09:42:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 505B91F00A06;
-	Tue,  8 Dec 2026 09:42:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4B270608F7;
+	Tue,  8 Dec 2026 09:57:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6571F0092B;
+	Tue,  8 Dec 2026 09:56:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796722956;
-	bh=qaMXVJF5L4QSdmHICzu+N5aoYomGNbNyGxYSVuQkJWc=;
+	s=k20260515; t=1796723823;
+	bh=aHD05UNEmy+r0S4xVyYOLaJU5+I/gKxbzN4WX45P4gk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EpAzVSqRHRi/KA9UrvnIlG7v0Xu9+yRduCgxWHoEH7Kc/H6P8iVNBxCMNI3Q5UNhh
-	 YH6eossIV1zUSBe9HViqcrtUygAQB/PUJZg3rNBa3WoO76IGda9A5c+uhrw1ab/WKW
-	 sBCXvVGybfsfaDRyDLWC/nDfex8MbaWuFPPJBQAnOw6WxlaUi5+29dbRG0voIxE9tt
-	 qtTwWUmBUdvLcJgsjFXMh7/OmLtPLhIxO2TAStDIfJ6mEc+3jfROkTmRo7sSrXuBpg
-	 t/R/GRGalnWB2V+tJHMWI7LYg6RwKdkRsA4kgPRwa93YsGfzTopf47rdW9XPDa0VFG
-	 LIHFHBECLwPrA==
-Date: Tue, 8 Dec 2026 09:42:28 +0000
+	b=DoDJZ2hRIh0fOXUdkcp+W+Y/pUCmVmE7d+iU2OC1V0SA+FwMyJM0y3eW1OBrKXdCT
+	 pSmLOZzbDZON2Ii1Kf0j80JYJMNFL3j99LgQhgVJwlUZT6VlJuGqexrhwpQoqxj3Wm
+	 jkF5YwCvEkeUL0HZPIx2cj/vgnUBkqmDaDONSO+8tBJ4TL1zcYrqUmzxeWwrnCanvn
+	 7PyRq7IdDGDnHmTa17FhJiPQTg5U6qp1pKkGZN16S2ZU6cQLuS8zOj4pQfuJs5MUn7
+	 9pNEnmdTOLSOvqLQLa9A9EI3qJFgkrktqfaDqDiDYoI0q6YuQB1spwVRlcDHyXeQwT
+	 GZh8sKvgSbcBw==
+Date: Tue, 8 Dec 2026 09:56:53 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Nick Desaulniers <ndesaulniers@google.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Nathan Chancellor <nathan@kernel.org>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, 
-	linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
-	Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Subject: Re: [PATCH 1/2] mm/vma: fix mk_vma_flags() failing to constant-fold
-Message-ID: <axfPeEoRWCmwMRpN@gremlin>
-References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
- <20261207-fix-gcc-vma-flags-folding-v1-1-fe21254695c2@kernel.org>
- <CAKwvOd=4jkM46z+=xG2g8XRjq+au3eUuyX-__2hvRsqBOK5bXw@mail.gmail.com>
+To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
+	oleg@redhat.com, peterz@infradead.org, mhiramat@kernel.org, jolsa@kernel.org, 
+	akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, david@kernel.org, 
+	vbabka@kernel.org, jannh@google.com, hughd@google.com, kees@kernel.org, 
+	mingo@redhat.com, tglx@kernel.org, x86@kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Martin Kelly <martin.kelly@crowdstrike.com>, 
+	Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
+Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
+ is busy
+Message-ID: <axfUOhvGOyDMDWlW@gremlin>
+References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
+ <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
+ <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
+ <71356bbd-62fa-4bb5-a8ae-9f311f92317b@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKwvOd=4jkM46z+=xG2g8XRjq+au3eUuyX-__2hvRsqBOK5bXw@mail.gmail.com>
-X-Stat-Signature: dfb1j1waqdttrc61rfzchi89w954eoqr
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+In-Reply-To: <71356bbd-62fa-4bb5-a8ae-9f311f92317b@linux.dev>
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: A6C3E40007
-X-HE-Tag: 1796722957-91883
-X-HE-Meta: U2FsdGVkX19MAmSv/IBOJ+EZ+4IbtWx825KehUrn8sR9auzv99nc7rO4pWTWsPjRVclXX4rbSAcO7mrxHiga3rL9iGotto+OxjCZxU9hC1B08KfTWSTQgN9JPFXHO7faW8GGb/ThFEtV2mLtB0WDxkzt0YZx5+f1LdVI/+TAW4dZ7OAWWC6gsCyZObRZhl8iZe5kCCKmUILrtiPgVMx9FAr7J/wCDbRTCO+5KCc17a7T5nl5zPmkaJejvfEhduC08nReIwguZ+fj+vKzG2tjaTWjqemkmWe708WBVmFW9D+0MX1KsxipoA8qFD/x0e4uNlZWrBjA2X+/crgLA0HVmnj7VLqjU/B5U88GJcSBFgM8kmjVtTl5hLmsSqa/oF1u37EFsjv1OgK9OTpq2ShBcT1+hyUnWRZ41QnuZpFbQWNw8bhKMkGshEkBEGub5AUkmeFEGvFxlYGt9NPFCJA8J1/WCVsBeFQMNPXV4ywqFi7GrBTRRAx6Rz3YvaDfhOBYek8C0Bja1Uv1+TYAEsMkFWTBbxAWsQbdRm0/RZIi4U2qUevQ9qLC/bl05+Sz46t0MnF+iRtskngrXCTTXS4+sqpr3gc3KK9wvmDuaHsoIjILRBgWsmfvvs7flWZFfz0cPz1sm9LXf/neGTmDfCjCJD/ynBfFCD0/d3Z8IhgMyvWHhizz4Wgdk7s4HVwAxk3Y/rnqF4zhjwcAGQNcaKsx9rSaC+HDMh6w3EtO59b0zcmOeIhuopAqmxap8kOexjRgh9IBIOIsKTwwQA3njxFdRmP2k1oiS3/PB+9IANT5yl9xissvbcclhMR2HExukb3PlePu3c2WI529Y3FWAG5ESuD45rdgMhpENMUpHMksj/ii4G9uGEuNrbh0VDxmUtYmOEu78pH5Ba6lXrQtCVbOVHDZytjNqwg0fNeT6KTHf5imAKiVkLVZ7Q01IVYDB263heAL0eZ0DpPvsjOjstj
- ESaNwrlg
- zZsdZV+DR5EU8SZeTAVRK2IYO861EgliXyDGlDvjpdMmnwkpfNNRMwve214cGciGjFkBiF4T9MMhHdCLUV19fCXYSCJAzczSFopcS52SK9tRYd+aSaN2i4dSTXkMVA/bKheT0Nxh9mWT518iBiyHf76CopLF8SeTM/oSZ18QwccXUH+MXKSfZO8Mu6d37dpsz/OYStP6ukg2BuResNbk3SGV9+x6niOljDyLnPhgwZ3pUUgmj/WKo1k2TBDntSdTEJvojKjL4vSz+Y9C8lQRnv8dimQcnokK1zmBfrEs5wW+kIv3Ai3O60JjVHT3JiZeLJgh1ANo/0us+P6ZzGLWxKl2x2pnRVF0n/1YohU7o4deCtBCuh3owVTYt8gUBo93mVAJfkOyC8dzju20y6zs/5nN35rIEz4bgBwJsKDEHYbSSpL9zUBmT43+orjrLURI4ZUjsoelu0MDFMUDEBQ5ihZEFOlSnpM4hXOEjqFzJcpq0t5o17zb3pra3GSgYV1EyZrNdRmDrZIi8GGAzWeFsCv15H4caLi+vlbR2RkisaoXeMfVc4yM3qr0JFgKdTNqQRzCGbleHJk+U7ZjXpedJMrVC+7x/sh3IYUl7r7yu5lTsyctAG0RjIq4ZCABbxmwvPZwZyftUXaU/Ij5rRPzcmU+4My8I5uQ3OzFfN5wO9KKtT19qcexRdrW9Ug==
+X-Rspamd-Queue-Id: BBCD440010
+X-Rspamd-Server: rspam03
+X-Stat-Signature: fnzgfzjn4ziqchztouednw5y1utgsnk3
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796723823-270000
+X-HE-Meta: U2FsdGVkX1+u+cRgnXNmDqxsU2VEgHimSbm6kYZ6fyKNHV8KGJjU71oyVlflx0LXOZO2g9jRSQWphelsUxxdyl++XWlrvWjWWT46zQd2ao0bXMM9XoWvtpv0oyr4XHOIOnAImxM/a0RD0tWrp5KtlYvd77PCi4/5EcBkxD4okMIRaCwuOz6ZIQ+9sj2RfS4zKwf5c/eqFDw3wLQPl+obEEbDppZpc0OaUIPM+bUjlGxrkofbR5wkUpGOrYyOwfdUvaY03/MCvLf5fZLALFbnGw6z6PdWRtTcF6UlZT1jq/sYycvvRrAcxbHN6azqpUP3LJAw2cOcn5HMMloDzYCNBBH2J26vFz4mWI8jaJ3elxyZsiWr0hBGgYO3WaTo/YgltdPj7v6wkOJHzd//r0Lr73Yw+oR7OoCr7hhsqp51DueQayVg+UVZLYg3bGE4Ei6HCMKYaeOieCED15IJzq/qIjK6z5S4JbMAjK8r8oDp0WuX//IZ73pjMMgUtyxMUVXUbZa2im+lyxns1KaxHefcYk7FJALYvmjFHOFs0OEA2pAu8Y1kZ/wLVFFos4oEfsFGz0zHDp6iiYchWW1odMKqZGJy2e2NT4JMInA/UCHWuUqIirCKcvGa16AmU0JT97oEYNytM2CdBPoQ/MY1/BdSHMj67/JfuF8MCFrlmJZGGHk/3FD9KwGwiAW9/RA0JqXygN7W0whiNrouLkpQiFocwbPxKDIfkC5bAKF4Kwb41TMuxqJv0GoLyFqeuywpUVwaj3vR7KOl4xAiq12xATJMtDjiBQTJ30e5QIyBzpCjRV061YqQ2d6NVbM8Rhr2Oq8qcx/irhxmCMdXBtJn0chl+R/DE4xfZE5vDe7m3aXygLNrV9Jpi3wWpiHpYal7kpjTrcgYKForO21kbt/lHpH8Rcd0+8S9V/YQWq0FDzaoeCDu1ikKdem8AeuI4bR7yarSJ4antYw+aGiD6QDGZOH
+ 5wVZ/lAa
+ 9MA+qp93PU1H3NbYmqnr7USxXkbhMzPuvVx3iaE6nirvXCjLq9t5A4Ce2R0SOGlceltzbbMTpyE9HndJf/f+qh5dv8cbNF1fXJnB58vLEpkWl+2BX18y5wes7jlZrTLOd3WYUPKXDxmMd8kGipQL4hpA56Ab6ClVe6/bvonoCl47y/NAHxwMIRC6oDgMQAHHr/h/4JtYT4k9LLIU76v9KzSL3ImfPdhISUvotu2PM8IH7k0o3njTIryp6RbvEbPhAacXI3A0y3nT7TdfsTYMzNDuDsuq8Kbqc5xYdSG1LaG5vKHzP7dKQ5F/JgyeP75qKCCDu8iAr61XO1kzS1ma6mXRpebo05D7vSaGC0zVyXHrZWburPJR0zuOlOAzdia7xQSdkN5We6dde3ID9ucZYPWNjX84qdmV3SXrwnemWtrLYeOs58oPkbQK5NYwosoVLjNOqTK2pAQpCd53S9jnkf/3jv8PJ5Y+kzmS8aDdrLsNZjiLOkokquY9YArTPgmehKyELJnT/rLj4FXnn9eFiU0dWPCN6zWTI3aTPzGZIS2Soz3zZMqWbcJ2B9s/gR/AJ++aicZ5Rp2W/FIdCHBfCs4bf6hPx5rDMeFYB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,44 +104,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 01:42:18PM -0800, Nick Desaulniers wrote:
-> On Mon, Dec 7, 2026 at 12:14 PM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> > diff --git a/include/linux/mm.h b/include/linux/mm.h
-> > index 3826e51b1bc5..d0b304e69bc3 100644
-> > --- a/include/linux/mm.h
-> > +++ b/include/linux/mm.h
-> > @@ -39,6 +39,7 @@
-> >  #include <linux/iommu-debug-pagealloc.h>
-> >  #include <linux/kcsan-checks.h>
-> >  #include <linux/vmemmap-optimization.h>
-> > +#include <linux/unroll.h>
-> >
-> >  struct mempolicy;
-> >  struct anon_vma;
-> > @@ -1034,7 +1035,8 @@ static __always_inline void vma_flags_set_flag(vma_flags_t *flags,
-> >  {
-> >         unsigned long *bitmap = flags->__vma_flags;
-> >
-> > -       __set_bit((__force int)bit, bitmap);
-> > +       /* x86 arch___set_bit() is inline asm, preventing constant-folding. */
->
-> ^ it's perhaps worth fixing that. We've had issues in the past where
-> kernel devs thought "I need to go fast, inline asm is the right tool!"
-> then pessimized constant folding at compile time (LOL).  We've had
-> fixes for that in the past (they usually involve __builtin_constant_p.
-> Something like
->
-> void foo (int bar):
->   if __builtin_constant_p(bar):
->     // straightforward c code
->   else:
->     // inline asm
+On Mon, Dec 07, 2026 at 10:34:31PM -0800, JP Kobryn (CrowdStrike) wrote:
+> Sounds good. I'll pick this up.
 
-This does fix that, and I don't think it's really worth adding additional
-complexity here just to optimise an unusual runtime edge case.
+Please make sure to address the unaddressed feedback from mm people when you do
+though, thanks.
 
-What we actually care about is constant-folding, and using generic__set_bit()
-resolves the issue.
+In general the mm bits don't look to be the right approach for this problem.
 
 --
 Cheers, Lorenzo
