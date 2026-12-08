@@ -1,95 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B159A606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 13:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA059606A681
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 13:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W19qNSKw
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oj3auSje
 Received: by kanga.kvack.org (Postfix)
-	id AFA546B05BA; Tue,  8 Dec 2026 08:47:14 -0500 (EST)
+	id B57436B05B1; Tue,  8 Dec 2026 08:54:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AAABC6B05BB; Tue,  8 Dec 2026 08:47:14 -0500 (EST)
+	id B08256B05B2; Tue,  8 Dec 2026 08:54:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9E7116B05BC; Tue,  8 Dec 2026 08:47:14 -0500 (EST)
+	id A1DCB6B05B3; Tue,  8 Dec 2026 08:54:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 7368B6B05BA
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:47:14 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 801E56B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 08:54:24 -0500 (EST)
 Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id DEA50A0BA8
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:47:13 +0000 (UTC)
-X-FDA: 85520942346.07.2863DAB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 50C884000B
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:47:12 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W19qNSKw;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 18C651A0B8B
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:54:24 +0000 (UTC)
+X-FDA: 85520960448.07.3330FFE
+Received: from mta0.migadu.com (out-82.mta0.migadu.com [91.218.175.82])
+	by imf09.hostedemail.com (Postfix) with ESMTP id BF607140005
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 13:54:21 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=oj3auSje;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf09.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.82 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796737632;
-	b=rJGfhb+wiyPYXFj4mynCSz9D9F3/ZwNbA1Aas52ke11uYWuOGUpMbUgN9dxMAxp2gTwrYm
-	DJKdGLUSxzCBu7J/k8avyHOTrMxkzV4oJqo3g0+mjnPCIaf+H1UAMjNnVBJpt4cEyQC5+7
-	ZkPozalF9GJK8PGJQmLFB4dZBg1P9DY=
+	t=1796738062;
+	b=AzF7XC5M/b3ugW+EiGbhPCI2TYCRY/uzEP/karlKQVVJAfHu5lFgxvmI1ZodAb6DB8Uypc
+	rxcxVb1t2lLzUNOCCtJfupaIy5W0gShI3+nFZfZ5yVi/YOdZoboRgrcR3D/JCKG6+4CwZm
+	4qURLP9vwtElTerJJuJBZ08dacnlDuE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796737632;
+	s=arc-20220608; t=1796738062;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3Xu+bP+80Zts3WY/8cxgKEx12f6TAFF6PNSnv09YBsA=;
-	b=v4qXVW1kw5l7RfI46jgzAtUyCZT372hBYsL3tcV7EHVDXloeIfMiNZwB9skOErulj+L0+M
-	5JGYjLfH6FYTZ4d/QGW7RoGs9AEVSLmJf/QJdFIlpaQsQkV48oYAlGh3vuE5xDYv4Dzchb
-	3egieIuaqmS6A9+i0we1TT066SdX18A=
+	bh=vY0qbRRgKf5FOgJKdTfld5E+cOmeVkO1AVYObLjMrLY=;
+	b=v+7cfLkz9Dg9ggwPlTV6B+9SWWl0s82aiIwDaQ/zfoDRQxBPn036J7mcN+m9XAd5R7/ttN
+	amumHHnA7DImiR0HL9TSXca+wNKTXpisRBW0XjBw9XecTKgWLZo9b6hepY7fgtx/b4Q2FZ
+	duwjjUpBw/U3mY1H/rvm3nV5SEzOeqM=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W19qNSKw;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BACC96020A;
-	Tue,  8 Dec 2026 13:47:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081C41F00936;
-	Tue,  8 Dec 2026 13:47:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796737631;
-	bh=3Xu+bP+80Zts3WY/8cxgKEx12f6TAFF6PNSnv09YBsA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=W19qNSKwO7bmFuibr8eWr31j9exbLxhOCz0t+tb4SC4HZ/PM41uRKJd3fIh2OY8ZO
-	 dlvTyDHH44+Ty8bCG7aov7j2cwczA4UZWZfUR1lM3mxiMfy4WSq5JIGxJcgNZ3kiPX
-	 me51f/yn6Tkc5kQ1w7Gp/SzcTlZO375caa7fh4vdtz2aHCtypEoYXiV1WTiqdgsyVD
-	 W9SD9hb4Gcx1rituF8g8ahFkv2tV63Eu+OlWfC8vKhfnPPz/yBjw1dRjn68M+gOH7/
-	 gAGFW4YyigM47WYkZ7ybbGHgWzsOOoQDYBsJOv567izv/MAjIjs/lozm5DbyGm0urC
-	 972ZWxTR8TPCQ==
-Date: Tue, 8 Dec 2026 13:47:09 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Chris Mason <mason@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Dave Chinner <david@fromorbit.com>, 
-	Kairui Song <kasong@tencent.com>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>
-Subject: Re: [PATCH 1/2] mm: list_lru: fix XArray node leak at destroy
-Message-ID: <axgIAe6elnjZmeoH@thinkstation>
-References: <20261204173929.2355221-1-hannes@cmpxchg.org>
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=oj3auSje;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf09.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.82 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=xsNAoFg6l3Pc5GuUz81hPZLDhQScghTVCze4Hy4Zoes=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796738060; v=1; x=1797342860;
+ b=oj3auSjeRqc4RcpP0bTCrXGaMDWuMhk0WIXb3Zf2ww/yq+hRWwls5TmF+aRvnKxuva2VNw/u
+ 2Fs7VgBUB9iCbK2T2p0rZgzj+U40SU1Bs0aRt1kEH13LbTvGRRg6RyCPO4DCrG4Jfifv7X14Pe3
+ Lw0bZ7cUhMbnezJ4p+6tO0ag=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 881f54fa9cf711a0;
+	Tue, 08 Dec 2026 13:54:19 +0000
+X-Mizu-Trace-ID: 881f54fa9cf711a0
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8b5fedbe-1c38-45ed-acc4-255b5c7f68ca@linux.dev>
+Date: Tue, 8 Dec 2026 13:54:15 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204173929.2355221-1-hannes@cmpxchg.org>
-X-Stat-Signature: md4rshyoxsqanbgct9d7ffbtmsxac8mg
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org,
+ kasong@tencent.com, shikemeng@huaweicloud.com, baoquan.he@linux.dev,
+ baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org,
+ yosry@kernel.org, chengming.zhou@linux.dev, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261207210723.703678-1-usama.arif@linux.dev>
+ <CAKEwX=MWn_tE+mCkedWfr6wcaiT97supip5PV_YKsZ7GzvH4sA@mail.gmail.com>
+ <CAKEwX=P+TKOw8nm2BY7zR-uEfa3AWkUNmg8EpjDk_Uper=_5UQ@mail.gmail.com>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <CAKEwX=P+TKOw8nm2BY7zR-uEfa3AWkUNmg8EpjDk_Uper=_5UQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: BF607140005
+X-Stat-Signature: fr36hcyh77gkgoqk7rb58g8pii4z8yqp
 X-Rspam-User:
-X-Rspamd-Queue-Id: 50C884000B
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796737632-120649
-X-HE-Meta: U2FsdGVkX1+17JM/YKvmUZEEHdDfCC2/9BYO3Y2ukarIvHFJMAHQjg1U3upS5m1vgRicTf1PPU1fTlBb7UB1sMX3Qk0xMGefnRJoDojBnsYzMR3i4VsZtu/JrtK2I+pcZBRo1pbXYNnsxLCe0gMjF1wkBR0Mwvx0DUqsXI71O+BbREHADr2RIAmq5Lt7Wr8aUslx/9AsavIMhOSsDIuZTY5vMkvqWOPX5ZXJ9TReZoqfCdQ3Z34GhY99olFUOFLJqG2adrBrHgDbmpfDmpOpZZgQgnDggpoi4ItLoDqosPHOnNIiAthoN8j4fbvWX4E1EVYyg4QyQVmZosrJcF3zdpCzMRLv99CBJd3fHhpHe/1oDn/fqvSK0c6pUd6CPZDMjH5yKAljmao0cByqYUigcYqk9dRJDWa97fZcDoQeSQKQSyBTyJ8TDqqpeWXjRz6zOWhqvidou1QiAZzQ1c6d5vs1UZWG3tHt/rx1UFE85ckPebbtTAVe6U7gCkbfj/rnc5raBIL+PyHu2W1kgmXFXs8COw3Vcc3quHIRxRD18AKLYJRivStl5VIHJ6wy+/TJhhBsYfDyuoL73d9nsY7Jb9LcKg4L+aBnJ+ipWG8AuWGuKckPJ76OJsnxddhrSVxf/UIa43FbDZmKObbfFXev37q001xMj+u2guM8AjhA3E+MnlQcOl5FPw8gbs9NO0h1f8s/aL8av4C6loWCAaG/yK1/kx/OzfgisXHcwLZh9djDY/CH6kHULIZDgMzL7LtJaNPo4nJIxmx3aQPIoU6ck8SiGvvdx0537nzqClQt+Lvmc72iNzRmVl0Wc7mX7Xo+g8w/c8Y5kWOvNHccvDeIcBFkf7WHL9JugE9DBTZS6aannPDXhuRlan51VE0pdetBOj08FovtvVof7HEvXyoRs4o0cV7fj5TrealBI+egUE/0TKGFgB7PsFSucEoNIQoLnkCKjpundZHZokI6JLI
- kX2vfG4C
- fuJHvRHVTjxqtVq7sUMqA3Z1zpsoyv12djPqSCHy+J99iR8DDrOPLvL42iv/NBdC9v3by5Cfj9f9keXyEXvm9Iq5nLq4Xc6XC0STaHbMjBxEK78mn2epyqBTNjyAxS3C1h8DBTz7SOZ89P2EMqKQbudUj3pNGDHzLwzbr+4hxWG/nFuAnoJJy02VUbqW4aAW4RjrRYtBnuwlFG/Os0FJ26kZn1hXjiwCrQV/18zr12jWedw9r8imeB6mOr4ax1pCb8V7QYr4mvn6hXKr4/0cdoEax+6BmXT+Ymxz1os1qyX0cnNwBlcY+yeYKuEJ9a6CnFeFXX+EfmWIxGGWoGyQ0LlF4owq3Hc0NenoTU+sWZQsA5jJUkN6SVXmaTD3t0Dr4jJ8M6cSX3z/pvhsbDbHcvUJk9wcPpWiUWJ7Z7Ns+9yNq3+Qp7H6JGM3W91FKTvEXhNq53ClndtybuXSbQ57j+7cLgScGVZtOX/NhKOBRPkYOexWaKx8pz/PzD3xK6OnAlJCnca6xXiEaEvCkHeCgxbwecVGaJozscDOY7zrnJPYp/3WJ60iTKDPSs092YDc2EMzLhURhUOvxHC0aLhR3HcP2ibZk83cHW3y/gX0Hl0xsPj3j3t5gAx32gsweJ2nVY2DpSZ+4g9mS8VlLveGljQqvs9Dq573nSOB6LpchDMTwoBNvDK94JMS3ew==
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796738061-873347
+X-HE-Meta: U2FsdGVkX1/VKI8vulvM+uoA/hFRyDAJiFG7uwCyJXexsA68SqzxScHtcQM8e6YFFV9BqKuA0Dac8ZnjGV9vOE7t9OjrKmqLMlgGpcu/b4fG+qTKkmdYlcmqD2V8AEq/YRpvLgNFHxGRb3uLAbnSrNj5jIY8qbWxI3phjz37mxOFSYrNpKP7f/Vb3RV7p1IoH4e9Uc5QleCADQkJM3d9ezTj5r54bxL5c0o/DqkfYAuJS5fkbZ0JA+xZGKklZiLgwdTK7mlwGoHKnplgNHjUJtidB+OXyNopofosrWJVP34WqqJ16qOFpAV2OdP9gcFq5WWqUjFZGVXIhSm8pzeupJleoo1zgZKH3YUkGnXqaCSCS1Ze7OiUqTNiGjR/reksAdmdRl1e8iQFFNdBtoffdkmtcma/V5RGlSfEKOyjFd4BebOjeB4mcaI27q3tXRvtDyFK2e9G3C0bhWC8HtSP4AGXsjAwTsH9XGK8zkldMBmnhoAphgTv6+/+uMhee4NSByHpCSxnGX4TKoUDe0pZuptSGZg+DLRkcyjRf9ahByCP9abFr5ZOa2M4bIjlKmcwCJVH/UxVEsAbWPOnzUXQ84VL+O0K5irwJUMock+kg27brGpoQkicoF34sOlP2K1ThNMhjOMfoIlKAiapY5AlRFO+w89CbEQY3fljIBUFNKu2fFnNXd1cX/3IpC8EtFnNY8eAh7aeqt4C1n1qRMfPFsRpVA4YI5ktSzN7fOOOkwKQvIjiQr5kzZJVOZbpocKBx2vQOEAGDCdutshd4S1BYQAecG6Sky3O6ktO+kK3GKHBSsqZsbIgvTWc8CLmGX8Fg9nDrbXFDKErxNkhE7jW3E87IvgQF/kS/iqTjPd34tiytfYThAmX0+5TWkfHC+sUGkzIVjco67lhEyilrsn1lTp4xOebudnYlmLmZZmB8NVnMNyt558F+a1DpR9L8rvxDDgEeg34vocT/bK4w9V
+ bJ3MblJY
+ m0UayBDjGc/FwW5+xrUWV6XR38fCKmlRYlMIP/W2l+ED3bIfc2WN4LGZfY2GGUAFJ56bZQ7AFuZ+s1iaDtlbKGxlm/ek64nyZ1zKR5PgvBwwTGnzW+JNTSHaXP6HEg1ftwq1y6c/qw2zx5xVKKd1a+Wml/48RCej/Mko7Ft+tLulNQNQpXkTvu8vxj2jTrtYnu5rSuvOiF7lSoUxXSWohQRitdVwGhuJEOzYOWaAbyNO9Iyqr89mhVi4djni40L5Konb4g4XQOk7BgMWJYOfhp5tC8JeBUJloRhehcBiEQvaYcuSyFhBGp7QDC1haXCQdHThHF55SxPL6c9VTZZO2oEKPjvH5CgiKoDqjkoH0bJdOHADM46+iPSdGwwn5hiujGY9c52tw1Ga7jFOpuh+XV7X7kwOlHWvDGa7Vjn2DRMRP0ud3rCo2CYLNrP/HaHwEeEOYZJDas5/9X9yAW6RZoFYyUl2r1/5mWqRo7z5+4NRb1fsLMl4ROa+/5QtMVaURKFQTmpWW8Lm9J8yLvCK8bCAsU85hdAHYjVl1Co2wMtWOxA4wzg3Te44lvg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,48 +100,90 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 12:39:28PM -0500, Johannes Weiner wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
-> and relies on the XArray to free each node once its last entry is
-> gone. That is not how an XArray is torn down. A node can exist
-> without entries, and nothing frees that one; it also keeps the count
-> of its parent up, so the parent and everything above it stay
-> allocated as well. The API has xa_destroy() for this: free the
-> entries, then call it to free the nodes.
-> 
-> Empty nodes come from a store that gave up partway. xas_create()
-> builds the path to a new index one level at a time, and links each
-> node into the tree before it allocates the next. If that allocation
-> fails, the linked node stays. This is by design: once xas_nomem()
-> has refilled the cache, the retry descends into the node and
-> completes the path, and later stores reuse it too. But if the retry
-> cannot allocate either, the store returns -ENOMEM and the node stays
-> empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
-> page cache allocates a node under memory pressure.
-> 
-> The leak is small, a few nodes per list_lru, and shows at umount.
-> 
-> Fix it by calling xa_destroy() once the entries are freed.
-> 
-> Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
-> Cc: Dave Chinner <david@fromorbit.com>
-> Cc: Kairui Song <kasong@tencent.com>
-> Cc: Michal Hocko <mhocko@kernel.org>
-> Cc: Muchun Song <muchun.song@linux.dev>
-> Cc: Qi Zheng <qi.zheng@linux.dev>
-> Cc: Roman Gushchin <roman.gushchin@linux.dev>
-> Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
-> ---
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
--- 
-Cheers,
-Harry / Hyeonggon
+On 08/12/2026 02:13, Nhat Pham wrote:
+> On Tue, Dec 8, 2026 at 5:04 PM Nhat Pham <nphamcs@gmail.com> wrote:
+>>
+>> On Tue, Dec 8, 2026 at 4:07 AM Usama Arif <usama.arif@linux.dev> wrote:
+>>>
+>>> Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
+>>> synchronous devices") made the allocator take free clusters before
+>>> nonfull ones on non-synchronous devices, so that the slots of a reclaim
+>>> batch are contiguous and their writes can be merged.
+>>>
+>>> With zswap, swapout normally doesn't write to the device, so there is
+>>> nothing to merge. But slots still pin metadata: a cluster keeps its
+>>> swap and memcg tables until all 512 of its slots are free, and the
+>>> zswap xarray needs a node for every 64-slot range with an entry.
+>>> Preferring free clusters spreads long-lived entries across the device,
+>>> so the metadata grows with the device size rather than with the amount
+>>> of swapped memory.
+>>>
+>>> On a Meta production host with a 256G swapfile behind zswap, replaying
+>>> two hours of swap slot allocations and frees with free-first populates
+>>> more than twice as many clusters as nonfull-first, ~180M of extra
+>>> metadata, and it is still taking fresh clusters at the end. Left
+>>> running, it would populate the whole swapfile, for 640M of swap tables
+>>> alone.
+>>>
+>>> Let's treat zswap like a synchronous device and fill nonfull clusters
+>>> first when it is enabled. Discard devices keep spreading their writes.
+>>> The cost is that pages zswap still sends to the device, on a rejected
+>>> store or on writeback, may merge less well.
+>>
+>> Guess who predicted we would need this? ;)
+>>
+>> https://lore.kernel.org/all/CAKEwX=ML2oK4+8aaz89GFNgq=AwmEdXusG_EtkDNY8cbLbGtAw@mail.gmail.com/
+>>
+>>>
+>>> In a VM with a 768M swapfile and a mix of short- and long-lived swap
+>>> entries, free-first ends up with all 384 clusters populated; with this
+>>> patch, 129 are, against the 122 needed.
+>>>
+>>> zswap_is_enabled() can change at runtime, so evaluate the policy once
+>>> per allocation attempt. Otherwise, a toggle between the two checks in
+>>> cluster_alloc_swap_entry() could skip the free list entirely.
+>>> ---
+>>>  mm/swapfile.c | 21 +++++++++++++++------
+>>>  1 file changed, 15 insertions(+), 6 deletions(-)
+>>
+>> Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+> 
+> Aaaactuallly, on second thought.
+> 
+> Say we have a system where some tenants use disk swap and some tenants
+> use zswap, relying on cgroup control to select the backend (so
+> zswap_is_enabled() == true).
+> 
+> Would we disable Alex's optimization for the disk swap tenants? Do we want that?
+
+
+They would lose it, yes. I looked at a per-cgroup check, but I don't
+think it buys the disk tenants much.
+
+The policy only matters when a CPU picks its next cluster, and that
+cluster is then shared by every cgroup reclaiming on that CPU. With
+both kinds of tenants active, a disk tenant's batch still lands in
+whatever cluster the last zswap tenant picked, holes and all, and the
+zswap tenants' long-lived entries still strand the free clusters the
+disk tenants took. A folio-based check makes the outcome depend on who
+happened to need the next cluster, and adds a memcg hierarchy walk to
+the allocator for that which I have seen to be costly in other places.
+
+The disk tenants also don't end up worse off than before: from
+9a42aed48421 until Alex's fix, every device without discard was
+nonfull-first, so on these systems this keeps what 6.18-7.3 did.
+
+> 
+> I wonder if it's worth it to do a per-cgroup check here? We already
+> passed the folio to cluster_alloc_swap_entry(), so we might be able to
+> do some best-effort check here?
+> 
+> (This is indeed getting really annoying to fix without vswap lol).
+
+The mixed case is what vswap fixes properly, since zswap entries would
+no longer take physical slots at all. It is the proper fix for this
+problem and I feel something we really need for swap overall.
+
 
