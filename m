@@ -1,99 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11C1D606A31D
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 05:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18B23606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 06:02:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=ihLVI7B3
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oLBgXzfi
 Received: by kanga.kvack.org (Postfix)
-	id 2F54E6B00EF; Tue,  8 Dec 2026 00:48:46 -0500 (EST)
+	id 29E1E6B00EF; Tue,  8 Dec 2026 01:02:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 27E9C6B05B0; Tue,  8 Dec 2026 00:48:46 -0500 (EST)
+	id 24FF96B05B0; Tue,  8 Dec 2026 01:02:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 16D4C6B05B1; Tue,  8 Dec 2026 00:48:46 -0500 (EST)
+	id 13EA26B05B1; Tue,  8 Dec 2026 01:02:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id EA3736B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 00:48:45 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id EB7CCC08E0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:48:44 +0000 (UTC)
-X-FDA: 85519736568.15.C9465FE
-Received: from s1-ba86.socketlabs.email-od.com (s1-ba86.socketlabs.email-od.com [142.0.186.134])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 023B920008
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 05:48:42 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=email-od.com header.s=dkim header.b=ihLVI7B3;
-	spf=pass (imf13.hostedemail.com: domain of 4504.82.61b040000be9032.f3f0ba853c327a68865d9a74fe2c3ba4@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.61b040000be9032.f3f0ba853c327a68865d9a74fe2c3ba4@email-od.com;
-	dmarc=none
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796708923;
-	b=cwTUVLevYaOO567KNcyh0hThsqqF8P3ixvuaL5gogTMR+SN+Rr3aPiAv+/bdf99LDfnUzb
-	SDhu81yboxtKTVG84SDRWuIRpIG9Nne4wlViXuRAvtynH4Xj1lNWnUMM80pPEnkMla5f+H
-	N9q8mK3tnah6GC6MNi47CVNCUDZN/kA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796708923;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D50B36B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 01:02:28 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id CA9E31608A7
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:02:27 +0000 (UTC)
+X-FDA: 85519771134.18.0BD3448
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	by imf19.hostedemail.com (Postfix) with ESMTP id D9F991A000B
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 06:02:25 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=oLBgXzfi;
+	spf=pass (imf19.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.179 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796709746;
+	b=hZgGWzavrlJFEP6yOyD058xkvEprPbdr5engDRtc3+t+lbyEgKrkw6QZ7Zw43JkbtPU/Jq
+	qzmRJSs2gDQIOhLOq30YXXTwKuV/0+wyrphbdNoKV5W5Bbvyha2JqM4cTtgqNCqYSKumD7
+	jHk1uoT55O9538FreEnGXSi9Y2U10cI=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796709746;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ohMmi907JYugWjOy157q6ya0ZYbDspq2f/+TL0c8zpA=;
-	b=F/sI1mB+ZobLWLIGBYIYSNQaoKuEmcXUnG8HXWUyfChLLP//QfGhSHN4Iqmb0JcrTxyMKg
-	ayjtmlTaTHlxCEfFjuuc+DOKD6T8XZBhUotCoyAA+VvKU+DC0gTJv+RvzP2VuffN78L6Yn
-	tkE+wdblx/hR19DG4BqqYFsUNq8A5QM=
-ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=email-od.com header.s=dkim header.b=ihLVI7B3;
-	spf=pass (imf13.hostedemail.com: domain of 4504.82.61b040000be9032.f3f0ba853c327a68865d9a74fe2c3ba4@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.61b040000be9032.f3f0ba853c327a68865d9a74fe2c3ba4@email-od.com;
-	dmarc=none
-DKIM-Signature: v=1; a=rsa-sha256; d=email-od.com;i=@email-od.com;s=dkim;
-	c=relaxed/relaxed; q=dns/txt; t=1796708923; x=1799300923;
-	h=content-transfer-encoding:content-type:in-reply-to:content-language:references:cc:to:subject:from:mime-version:date:message-id:x-thread-info:subject:to:from:cc:reply-to;
-	bh=ohMmi907JYugWjOy157q6ya0ZYbDspq2f/+TL0c8zpA=;
-	b=ihLVI7B3nmM9dKYw0kgWfYRedEbIxpDeUsSdWUD6N0aweSR5TG13OidU0JiaXc6s+yHAo10esKGLho4gX3akoq2G13ETbUJNPWKFIr89RpANrq5p5fOfvXqcW3eH/Y13humXMDnIgq2k+zkidihvKDEFiCWj8XZdGPF1iao9mlw=
-X-Thread-Info: NDUwNC4xMi42MWIwNDAwMDBiZTkwMzIubGludXgtbW09a3ZhY2sub3Jn
-x-xsSpam: eyJTY29yZSI6MCwiRGV0YWlscyI6bnVsbH0=
-Received: from [192.168.0.216] (unknown [67.149.241.172])
-	by nalramli.com (Postfix) with ESMTPSA id 9D9932CE0477;
-	Tue,  8 Dec 2026 00:48:35 -0500 (EST)
-Message-ID: <5c8bc905-601a-4deb-9d75-cd67b58a7b98@nalramli.com>
-Date: Tue, 8 Dec 2026 00:48:35 -0500
+	bh=Gqw8/HOemVBS9GomXrl7iAj7k3riBdy0sCH5nfAv+Fw=;
+	b=nhzOAW1i+gLibHENAygN82yRHX05KTVv3PaogvFxX2TgCIIqOK9TvWspaginUvnYVKwh+R
+	fVZbSwukULhktL2cnjXrX2uv+zmhmBRV5joiMaCBZJ+aVg5p+xKgdEvBdjnKyiGAzeUPml
+	OsKiQp/agqzcGVzWCMx3UQRYrJlJWxs=
+ARC-Authentication-Results: i=2;
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=oLBgXzfi;
+	spf=pass (imf19.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.179 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b01deb6c53so5160831fa.0
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 22:02:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796709744; cv=none;
+        d=google.com; s=arc-20260327;
+        b=C42/a1Rs6McC6yASgBJ1EGpJMa1+qsWumagJyhWsUDV3hfDVt+6WQssyVnETVvulXl
+         svo52QSVSrK8/9lG3cL7wzfzLUfbpINM2CdzagCrJguz6UVxzKpwRgw+BuHJzGGo874H
+         4pmv0F2gKGhqtIYhJFEOfzXb+eKpjUKOCsbt6ouqb/u6Bej/ur6ldoa0C46asNdP+4hT
+         YqYMhQRa/yVePaOTJdynfSpt9Hyj9x4s4g8OMKDraD+d4kWFDfnH1SdtnAk18695Mv7v
+         ppeotG3Apfy69bJts6KWk81NExFamQbvwiWJFnyNxOV6nRXfKQMhMBmmoR6xOlS0IKpO
+         rXbA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gqw8/HOemVBS9GomXrl7iAj7k3riBdy0sCH5nfAv+Fw=;
+        fh=tyPL/a6t4h+BmpLMFphooxqlpQB+YoaZ6R4LxdcphNk=;
+        b=fxxxatNrNGP3Uf+l9FENaMO/tpCbD1JGxtc3Q8Rmmy8E/ZjV3ENHv7qoPSFRNItbIG
+         vwCzEUJaGL3xQCExv6UKOIrTpTMrBgTJCPfQzd0oJ+1DcOxXTTznLitP6Q3WRz4tWUO3
+         Q4bFF17BDScbYFBPoeEqUxAHG6w5ef1RolQLFzj5YlmArwhjHNvKp3H0/8O14MpHQEzh
+         M+jzl+1eivu2ML1P9STrYBQQ9nsSBdSl7LIfRrPGjRImFmhkmq1ZgTph1R5DKZ0uzCfr
+         HuwAT3hU78ox2oBIeejBIvQHxe9Dy460NHx3TjKbjAztes38O+/RReI71Shh/8ANReoS
+         2jXw==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796709744; x=1797314544; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gqw8/HOemVBS9GomXrl7iAj7k3riBdy0sCH5nfAv+Fw=;
+        b=oLBgXzfi7OJ0z7Ik667efH6kvXTVhCVzPCiialzZz7OiUFjYpDdaQGXcJKECha1Guw
+         QvW8J64dWOryNXIQTES46yS93g5q+EJgqLAZ1/YOmed3nmT+XgZu6fM1HVkamRZ7Ro4V
+         TjxGFNNB/cahsbdbks9wTYX+t10Gvm6Xs2S5bZ007y2KQdATaFnMZ0QxBEZE3XrFOJZ/
+         mieEuQlPuus8KquPt4tpZBXOmMAdLH5f94yIYI6xVU9fJkQjytotzr5a0MPdcYwIeo+/
+         nuaZUVJTEnbaStbO4vjEe8tjWhjyHCC0Ds6f5yndScKFNKX5OXm6ez/IoHYIQowgpzsR
+         HTEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796709744; x=1797314544;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gqw8/HOemVBS9GomXrl7iAj7k3riBdy0sCH5nfAv+Fw=;
+        b=eqMXETPqMeciZNt9SjFS4I4zKPtIx5eA3jvVhtk+6ZhNpuQz9xZdV5/N/VAq8hFRYc
+         Tfva+3V3BCyq6dkb13Xm1ut28WlCUV7YC5kZVH8fw2rGQtZ6jQS0WB+10l4RkSMefcgm
+         qjEOTTLUe7O2D591OmdPhu6h26bmQ191kdT2E0mR29Xodb0sUMMMMfuYO9eM3PdXAQ6e
+         45lV2tZeG6F9r2JVhRIwphoooCBy20QO3K+FNDo0HLvgzrTJZlNsre3Ikx4LfCDHGuvm
+         Ke2mXQMWa3TTsGaCDgls80ety+kSeMYb5GZt/+Ody0rK92sAq4JMeHiEENsPcd6ME32p
+         wT1w==
+X-Forwarded-Encrypted: i=1; AL+hErGSTjXhnZSED70spqiqX1m0o/e1hMS/AZEdArNex634lLJz/Qb6/iVCqS+9z3OnnVd78Zfzhs9JFQ==@kvack.org
+X-Gm-Message-State: AB4q+uFvB6K/rH2PEH3JojgUzeROlM3yIJ5ooCYdbXDzJ55GBvYfuItA
+	7n7gX4TDl1CtpqtE2v+neg7xE8ooJ7E9v9AyM24rLuwJw6IY9zH1L6kRDkpDBoGAv4z3UubPMmk
+	p03NghFNM5QxvymX9/MC4+A7f8B8f7zA=
+X-Gm-Gg: AZFdTZebMEv3m0BM7W5y0x/9nPJXiIpdeyYpWWxWD+EejG/qD9rWzixmrJBjhcZMC6u
+	a+eRgS4NaL7rigppCwbGbGUWGL3RbLIugxdzvsAFCvTIuQMZlE7ajbrTFClrJtcNXLuWYmHfK2x
+	+2heUXtBk0K3LlOJHCLzk2Vm+XI6vWe11krgxX2OG9KX7PwlypL+813/iKgp/IAY8NKBhJah3oZ
+	15zXCIfIOY/TWUSbGapXvQ2IJfRmSI/Pyc2D/Hj7yo9VSfEMc4m+eDdV+Wr6XgWwqnWtAG7YQgZ
+	MAzA7IOEaulm1hr63hoyxIi6OTwo1wQPf4PgksKQ1kqiNgTdv6/a3wdHUzqDWuE8NZZOE7qen6O
+	BOO2wM+6xtw4aGpazVxK6ki2NaFE8Mu89fcYO
+X-Received: by 2002:a05:6512:1587:b0:5c3:9c32:696a with SMTP id
+ 2adb3069b0e04-5c3a9000fe7mr307945e87.32.1796709743740; Mon, 07 Dec 2026
+ 22:02:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: "Nabil S. Alramli" <dev@nalramli.com>
-Subject: Re: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN /
- POSIX_FADV_UNPIN
-To: "David Hildenbrand (Arm)" <david@kernel.org>, mingo@redhat.com,
- peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
- kees@kernel.org, akpm@linux-foundation.org, acme@kernel.org,
- namhyung@kernel.org, mark.rutland@arm.com,
- alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
- adrian.hunter@intel.com, james.clark@linaro.org, shuah@kernel.org,
- oleg@redhat.com, elver@google.com, brauner@kernel.org, tglx@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261207025825.1253994-1-dev@nalramli.com>
- <2feb1e8b-792c-4696-9321-b4b1ec9ebf0a@kernel.org>
-Content-Language: en-US
-In-Reply-To: <2feb1e8b-792c-4696-9321-b4b1ec9ebf0a@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-7-kanchanapsridhar2026@gmail.com> <sashiko-outbox-244914@kernel.org>
+In-Reply-To: <sashiko-outbox-244914@kernel.org>
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Date: Mon, 7 Dec 2026 22:02:11 -0800
+X-Gm-Features: Aa3M54rSQINrK_PQeDS1c7CgphRHnr-mT-XS5AfeIpY0j0sP2z25d_-gLvDE4gU
+Message-ID: <CACpmpofMgYc6_ziwUM_iccVPYyK+Ubf98Kd3qVXX=By=FqBY1A@mail.gmail.com>
+Subject: Re: [PATCH v5 6/9] mm: zswap: Obtain folio's wb_enabled status once
+ in zswap_store().
+To: sashiko-reviews@lists.linux.dev
+Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 023B920008
-X-Stat-Signature: whkq7n3es76ouka4ixxay8heyt4971wy
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796708922-404280
-X-HE-Meta: U2FsdGVkX1/aP3gPUzD4wzDNd9exoaXFneaMBHfigf/sAcGMpSI93ZUen4v7bSOTkLk5H3meFk9hcDSGy8fTabEI3MtG4E02/6zkvzkSn0DrdNXlCxECNPAvg83zrFuacwGyys5riaetmc/ch1irZqlfZ9lZu1F89p+/yk6nrxDVG32rSoZraCXBsZ0CbJypsNxwUIp4I6cSkdou8phoVMytScsx0IQNAAj1n3WPGGazUXysNgZLpfjF+YRqAPTR4KTiYFbGLMJKA5dkbrF/ry9jb+tdaMFCQXrZZUXCAVC7ZSZi0uK84yR9qIbAHC3iQkPxip/IyqKk21zO6HyqfCzU6B5ya5xK2frWxu8/pEeXInJck98G3CZs5Hhh7caYPu6RdE0H6HekA6IM9guufNuTTwqfS8FQ+QWDpGPJ2v75UU5PLLBuBv+PD6526BekpSFJq1dIn6jLEaVmukhYT8RJVRCzShi7MwVKipdEVFzMpV1wpsawxizOpAj5TKThILfLt92dD2AktrC9hn53IVzgwuLhoWfIAzRefNXCUJb25XKtYLbz6FOdQ0cRUMu+EF35xEcWKDcIgT6Jl46Sko4VZ5NPzJVoXUKFlal8PQAloPP+UcSlar5mwSRNZlS1mkIZSPegUWVgC2kBYTRGZcY+9BgkhrX3wlPl7NWw6/J8w7D1mi7iBYgGB4bxETsunVpyo//hcyRR5C4U4Uhfuz8rJsstwODonNGews+9AWGmcBUJRdxqw0LjdzdbZuoq5hdiFDQsrJwJ1iIvJktOdNA8SRJN+cvJOSD88S60L6QN3nw9y10NRsVcKsQVIjBUv/basuwEyX3H66azaOhh2EdRGSajPobQRUjbdjQe6eUXcpiRxIy5BIao6NaeWqL/JH9GMjFakm0WdMtMMMAxQ7LUk083ZD0TDsQuJpdkjMFofK3khr4ieEnRL3+q9RnoFGapFqwg6UntqL1m6Iu
- h1VMRas0
- SCAEVwKPHXBxcCSPGUoAIpzyrfAzLwikhsRhAgwdFBiNeuZ/YDO8bwgdcgP+4Y/9Y6v7se9BwR0uFWYmuHaGT2JN1Iw4KtEOlE/i5TadPN9QrEzBIS2mxFBrY98ryb1EteooYT4D68O9eClJPkKlRRSEkj1zSFgSTDSo1U/G7QDuIJ7pGJ7Y38gp2+1p+aTkYh0NLYeFMp/bErmjPoLlerPTkIGp+7LN1u0PoYpgbdzCyqbRGIUQDtoqP0hntB3/Mt2BTO7a3MITBQz9+EoF2xArtz480bcDHVRRiBrIOPI4HHBQxRRFoiuwfZVkXKjzB8shDZcgR1TT1v6R66ncL422z1nauYeWxIflqx8gcRy272chKFZAOU/THIpG686fmSoet7Y1mHHndcTeR2uaozBK3z6SIwh1MnT2tnIih+7nKNXnVR9qkZ6dbPgHslvaK58KNYIpjAn518W17ek4X2Ya9+PLIZrXaSNYpO0rXmFI4vcXZZoZ6R+wlrWshMfbazK5F3q69pCpvvNOFye2V5ra8O7w9cYTUE30D9fMWkXAGEb7qTJFEe2CwelzDx8LpPMg/T+LpUs/53+ODXa//XQViGKh+I4LT/HbuVjnMAIVwYBQ12I3p01m9WRCMUcN4g8OTwyPrk+toUIJKOKV67Trphsb47Na1TPa6n+0HIwCyv5Vi+Q0jBU/GIAXquj01ESKKR3OUrPdKxQMW2XQ1j+XpvWfb55FCO4pl/f0VsaEACEjJOGC46Fnt6kWd6mC+i702xjkwdyEfSqTk3Ojjk/04d/Q0zkKvLdJLPH1M50EElTU=
+X-Rspamd-Queue-Id: D9F991A000B
+X-Stat-Signature: koekyc7wqyq1cmh9y7md9zpu4nm639sz
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796709745-119511
+X-HE-Meta: U2FsdGVkX1/G+2oYUJvl+yahX6Xezu24ZBI2yV2W37eHTiol8qNZ9VLUOqyjS/sZ+b9Qgozn5sVIHHRQ8fZYtasXFSTRj2JVKdEgq/Yw1anS1aicP1uvXfdsrx5IHtkXl6DoLHeNfBpRL/cRwJ+Zx06+bA3Zp6Y78Xau5O8wjCBvceoATyChroYZd5j+KFcOSUqciQyYxwTZuIAffWPKy7izOM9coXuceHIQqPlqbS5b8T/waMC3qEXC0nRXZTZjQA7HcXdEHjG2IroCa092+PUXSu7LGrK/j0W0nORKli5AxqCUJ3oFhF7tQknZV71UtFVf3tR5FEiO5G8Vq3kMsutvY816cILQ9uYxKkyEObYH//BEbmO0lksiFn2VJeN2vBADcMLs/yJLyyhiOS35dzzsfqPFE1HzRljdQJPRxCrhbJrYlIvRE78sJUVWwzKHpKKNXnMvR1PKgiK1tS4YKgHC6fCL83fu/KeuUgMaNlcSthUsb/pyECVVB9nh0NvwWwBIXnpH6X/Mv3rzF34x+NGT+vRVp25uuBJhMG1yzsxn4Aio+sV9ehBrbkP2skUHsaoNjdYwjRsUCL+IUmZiHxqayPH4+Q4bOmacQicMITxnBj78qScsMGu3+ovDiw+w3MPp19uZ3X4qgdP6vibl3lLCgr9q6zpfPuCx4WIqqOD5WvGyioWjDPk36VCJFOZrmzi+0BBPzzKupUsnTVkLOHkvYpR87Th93clG06jBmU3VWb+XC09r9IGvreGlQPKLewkAIA956+U1+y4o2xWLlapxVe0/QZa7EfpVteL+TaK6w1IcKKRBM3Ik4dg5Ut6G5LSfQwFXQsn3Uu17jTrMzVZml7WgBqlQn64CIu80Q+b4Li8fVf4OAPSvvZyoK2zzTdt9waN3opVeAV6HqoHWMXpLjn5zEWj85emEEFAerW/X822/nkxL1wSybcQuArM7U20PR1oMsHS0g2nl6Bz
+ 7cWl8sZT
+ E4hImOIcQECwm1MHi3jBi8VZbyInEDI7z1pvyzlxTcPxrN+nrv0ncaohHIyY/8rQFAaO5jeUyEuVVE5UIIyB1RvmntD73qhCeIfubgbzZjnPOjSM0fbCvlV72i7jxtZaChS/nKkfEYy80+YWFtAmkvACzSNzf6Cw5Ue2wXhwEZqBIP+oJaX0vUO0YJHGpoEUe0vPFnWQ17pVTOi+fRX6NJBh3Zlfnv7fIXkqGRerKEQdNmZC7VWY5oqM/oH3GVjtSYnc8+boP3dw/yLtqc/jc/mMSgk3XRpOjjxg/BZwADZvF2lwitWM4D6FbVYK4jNqopKyUzxEznqkBAiMLD7xmGgXvLfnw6NhtkvxFevqEfcPjwGQixRsvY2WpkEeKV/TIVvERJAcEanQtbw6Bd5ArB7Uajfy8hbtutB4EHZCGB9n5H7JrykulhSPCZF5H9VkxOpxG/coyCBID4uuwoz+hykU5GgcGX0DYMogerd+Q8caNVmnKjMUS6LDC+niEPpNZW97udQc/4iaqjsH+d2lNClthBgCrh9y1wgUabf1tTytl9oAHUthjxgp8w/XvtJoMLey8Dmo8QNoTD/5wMmxWycKw1YMqdGKLNJM16+bd7NVuMGfP7ad+/rhrYiCACytAlhNXGIGydw5BVHiv8hkRSXYIxp9ngQmTDWxjE/CIp6PEoC1NGUVgdQXbypIu4HRRG8MEgVePka2Uho7ndrH04pyEjbrikUxoJxa3qFbbYdlJO1S/wTOmyo+/mUG2qStwi+PQWuFH6idRze4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,39 +149,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 04:23, David Hildenbrand (Arm) wrote:
-
->> This is a request for comment on a patch that adds two new advices for
->> fadvise to allow a userspace application to pin certain pages in the cache.
-> Isn't this something that cache_ext would solve?
+On Tue, Dec 1, 2026 at 9:38=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> https://lpc.events/event/19/contributions/2165/
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: zswap: unconditional memcg walk in zswap_store() on
+>   compressible folios
+> --
+>
+> commit b0a698a16636e6d780852601de469cf0d0c4e0bf
+> Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+>
+> mm: zswap: Obtain folio's wb_enabled status once in zswap_store().
+>
+> This commit queries mem_cgroup_zswap_writeback_enabled() once in
+> zswap_store() and passes the result down through zswap_store_page() to
+> zswap_compress().
+>
+> > diff --git a/mm/zswap.c b/mm/zswap.c
+> > index cdca497ef8dbb..c0c00696599b1 100644
+> > --- a/mm/zswap.c
+> > +++ b/mm/zswap.c
+>
+> [ ... ]
+>
+> > @@ -942,12 +943,8 @@ static bool zswap_compress(struct folio *folio, lo=
+ng index,
+> >        * to the active LRU list in the case.
+> >        */
+> >       if (comp_ret) {
+> > -             rcu_read_lock();
+> > -             if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio=
+))) {
+> > -                     rcu_read_unlock();
+> > +             if (!wb_enabled)
+> >                       goto unlock;
+> > -             }
+> > -             rcu_read_unlock();
+> >               comp_ret =3D 0;
+> >               dlen =3D PAGE_SIZE;
+> >               dst =3D kmap_local_folio(folio, index * PAGE_SIZE);
+>
+> [ ... ]
+>
+> > @@ -1658,8 +1657,12 @@ bool zswap_store(struct folio *folio)
+> >               mem_cgroup_put(memcg);
+> >       }
+> >
+> > +     rcu_read_lock();
+> > +     wb_enabled =3D mem_cgroup_zswap_writeback_enabled(folio_memcg(fol=
+io));
+> > +     rcu_read_unlock();
+> > +
+> >       for (index =3D 0; index < nr_pages; ++index) {
+> > -             if (!zswap_store_page(folio, index, objcg, pool))
+> > +             if (!zswap_store_page(folio, index, objcg, pool, wb_enabl=
+ed))
+> >                       goto put_pool;
+> >       }
+>
+> [Severity: Medium]
+> Does hoisting mem_cgroup_zswap_writeback_enabled() into zswap_store()
+> add an unconditional cgroup hierarchy walk on the hot swap-out path for
+> compressible folios?
+>
+> In zswap_compress(), wb_enabled is only checked inside the if (comp_ret)
+> fallback when a page fails to compress below PAGE_SIZE.  On the common
+> fast path where all pages in the folio compress normally (comp_ret =3D=3D=
+ 0),
+> mem_cgroup_zswap_writeback_enabled() was previously not called at all,
+> whereas zswap_store() now walks parent_mem_cgroup(memcg) up to the root
+> memcg on every folio store even when wb_enabled is never used.
 
-Hi David,
+Thanks for this suggestion; I have incorporated it in v6.
 
-Thank you for your feedback. I was not aware of cache_ext, so I reviewed
-the paper and I am reading up on it more.
 
-The cache_ext paper mentions fadvise hints not working as expected as a
-motivation for their approach. By Utilizing the new fadvise hints in the
-patch, we eliminate the frustration of the older hints not working.
-
-The cache_ext API is bpf, so in order to set the policy the applications
-would have to run a bpf program, directly manage folios, maintain their
-state information, and make eviction decisions. That is not needed with
-this patch. Since userspace programs natively interact with file offsets
-and sizes, rather than folios, the kernel patch approach might be more
-intuitive for the simple use case of keeping pages pinned in the cache.
-
-Furthermore, cache_ext is more of a callback model, where the kernel
-notifies bpf of events such as pages being added or needing to be
-evicted. On the other hand, this patch allows the application to inform
-the kernel proactively of pages to load and unload. This would remove
-the need to execute the bpf eviction logic under memory pressure, the
-kernel can make the decisions immediately.
-
-In your opinion, could there be room for cache_ext and this patch to co-
-exist? For simple use cases, an application can use the fadvise hints
-directly, and for more complex scenarios they can go with the bpf route?
-
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201053711.80=
+90-1-kanchanapsridhar2026@gmail.com?part=3D6
 
