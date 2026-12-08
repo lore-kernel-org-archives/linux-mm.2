@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D368E606A69E
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8157E606A69F
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 02:50:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SowGa+/t
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYO1/CiZ
 Received: by kanga.kvack.org (Postfix)
-	id DD8276B05B9; Mon,  7 Dec 2026 21:50:06 -0500 (EST)
+	id A2F756B05C2; Mon,  7 Dec 2026 21:50:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D88FC6B05C1; Mon,  7 Dec 2026 21:50:06 -0500 (EST)
+	id A06ED6B05C3; Mon,  7 Dec 2026 21:50:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C78FF6B05C2; Mon,  7 Dec 2026 21:50:06 -0500 (EST)
+	id 8F53E6B05C4; Mon,  7 Dec 2026 21:50:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9D0076B05B9
-	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:50:06 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2458D1C4616
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:50:06 +0000 (UTC)
-X-FDA: 85519286412.11.7D1C718
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 557D81C0008
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:50:04 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="SowGa+/t";
-	spf=pass (imf20.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.133 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 686806B05C2
+	for <linux-mm@kvack.org>; Mon,  7 Dec 2026 21:50:20 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6968B160B49
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:50:19 +0000 (UTC)
+X-FDA: 85519286958.18.A0C945D
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 917A220003
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 02:50:17 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="lYO1/CiZ";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf03.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.135 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796698204;
-	b=pb5+pmcBgGqLiXE/ABQyc70q1XbF3WYIhaW0YSIPOWZsl3eIO/H1jdjaTAHTkQbOhRKCer
-	IdBh+YpntzhXxZQXnn84n6SVw+3rRzYMPfaOknp2AGrMFbZeA7LZbHrjHxXreZpN5KjBm4
-	7vjPwI0S44MpPQdk6hppx9V/QqnBTos=
+	t=1796698217;
+	b=IkaTGRBhlki9wgWMmBsz22CanFlkWrbE0iPBjnSQ4Gsi95qQOg9y5vVLT77jfba3XF0KeA
+	/H6smWCwtZ/9hcHpL6n9Crw0oBBy1aTNT0L6GXeuPf2FsBvi0EaGa8VuLOVsYK/dh9KG8W
+	Kf6vIpt3uHwLdoagqarugpYolt0JeT0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796698204;
+	s=arc-20220608; t=1796698217;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9RO6ulZccdCD4qI7hpPsuYaXnXTrKMewdjnu0JHqK4g=;
-	b=PO/dECky9pWa/xdq1dNZzAR9da4zXItJIZyhFX6f7hb0EF+sBXtZ3x8dv+aGq6yyIqqWAh
-	80HT//ffKL5Y3pvHKfbMF/0TtdIepLQ0ckiJpdsKJpeAqCaTFZNyEd1jflCN/MV6amBQkt
-	qf0yivY3BEMK/k8tAbx1dYryuTbkLSY=
+	bh=rsgagqZ48Fp56btvuhIXw4Jxwlw6ssXYkTMNzBv7coA=;
+	b=TtNnjP3TZ6gpkC9kkOWeXNL0cdnsljvUB56nmJXfFOoYta/FfEKwXuGuIMeS2bVB5Hz6qH
+	qHwHLLMxg3KGHBQI7xBa9BWQuVH7LRNDgOTzrsBTesbhmPZYqWhRpYUx3+aavyqfAiZYhe
+	X5FmZrZ7R+SCreFXsc+MWxZ5SPqgfq0=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="SowGa+/t";
-	spf=pass (imf20.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.133 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3b41c8d9767so1843363a91.1
-        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 18:50:04 -0800 (PST)
+	imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="lYO1/CiZ";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf03.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.135 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso1910249a91.1
+        for <linux-mm@kvack.org>; Mon, 07 Dec 2026 18:50:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796698203; x=1797303003; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796698216; x=1797303016; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9RO6ulZccdCD4qI7hpPsuYaXnXTrKMewdjnu0JHqK4g=;
-        b=SowGa+/tWlUky7hs+1lWg2ao1trI2fj0lTdZal9brZoXinEsje0lwzopa9CKGNsWfC
-         GGr8hJa3pGh6Kim1pABL8tSbwzdHmZff+Jl/o60Y3ZeiUxdbOAlFDkzVW7rCYiEVNStp
-         KL8vfpGBOgjbUR+7nrOdlMwff8cX3eKqrZAYWnP2wEVvrF03FCjd+VbGsuhy0ETY94TE
-         J/x5jpR663skDJTsP4P6HRDkPbSBqEdJ3RuG39MQvZ1zQeELE5Td9Fl4iITe26Op/f7P
-         qnIOCRi3SlFpaSk3g3kfJP3xgJb8dxN04DT5JtVJg8XLrZSPq92xv+IH4BkObSOWsI70
-         nN+g==
+        bh=rsgagqZ48Fp56btvuhIXw4Jxwlw6ssXYkTMNzBv7coA=;
+        b=lYO1/CiZQjfJKqPyqdPx8rOia3A2TudgGJ9SXFef/zwYBy7sZnbDUvUvcUAQV1ih/9
+         lXKfIxfzs4zn2Qc73uRkZHev8iFD2XvhR4X6TwQelDm8ykeIzn85RpfRsgbzTUMsOSIA
+         JePShbwMX1OKa8bNvpOya0/zc1s969SQ1YJNcqu4GznonT4XLjqh41RvsuxrCjjn3nhF
+         4uax/VCC5pt8Kym8NXmgEyQoDMNRxVA8ebMfL/Prk82pux0PYbny5lFWDqzRZ55uHY9J
+         8fwIbq4htiQU4fZ2YY5CLRHBPaya4dietEJ1VoFibnK6+mm0yDeYA1JU6WRo6Op6FI5B
+         7QUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796698203; x=1797303003;
+        d=1e100.net; s=20260707; t=1796698216; x=1797303016;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9RO6ulZccdCD4qI7hpPsuYaXnXTrKMewdjnu0JHqK4g=;
-        b=AdarDsfReh9lSF2vZpeoOpwU/FYdvtwnCwV//uB8H3pUPD/TPQ99dM9kQ09wPI+R9f
-         1b26DLnn00/PnI7ny71ycCon/mRVsYYWWey1c2iaVACSus9vBQXHC7+F4VJ+WFyiFeLc
-         sUAh+R1TVIGbStOZavZZFc7pHBCVXQicXDlc06vA5CCyZFfClmIRIwRFJ5JqTelTP3Ca
-         J4K7o/+iCNTdPmKfYS7n5vKeqyI5lQqCA0nJ4LKE1UpHMOlSrENK6kTz0/rQoU6vfLgJ
-         a0W8SZInGPpbf30VuWd93/kyXlVGyct/FKcOryt6ZOm4y7HzdXM6zUZFoTfvPmYn9ZD2
-         XHlg==
-X-Forwarded-Encrypted: i=1; AL+hErHkuQWoJbUjt37DFo4YThz+24TeaVcmi1QKDMsBvTV7l91KNuePArhj4hiWgS2W7EZtAtyLMc0Iig==@kvack.org
-X-Gm-Message-State: AB4q+uE/Cojku9kraz1hEMwLnOTyRZRhiQX5mf4FVPQj8LJfgvd4OEL6
-	KwcjnkeEGWN6jCyKVv0dZryV9+0TBJG2IJ/pvCINBMDL8BGzy75lv1lp
-X-Gm-Gg: AZFdTZfPzobj0QKAAjRX6vSYXjMWBXykVDV4hH04Q7QWykDxnbAOyfCTtK5iNNdclMW
-	hzNCZCdHTn2aYwebHiaLN728nsW68bxTCxCQ83fsnn3KV5nkPVxhRiWjDKENC29owTM9WzoyvXU
-	fOK9KiGR2ER5jpVEOE/9CwV1yritkaVDABTcwGLn/OjnU09xLUccnC5sgA/9zb/YFUdVsfW2XV4
-	IsVjbSL6/akralyHMapYCAcwFNSDUooKrQ7WDpgzLt9o5ibGHLXhadYdB4EfZNZgg/tFCkKqdCE
-	v3XWjAX9wYfUWNG284SOa9F5sj7za3OQmOZ2RiqmfiNcMSpohpMLCTRqO1j1zWD5dV6eXrTt4Dz
-	KOkyZWAlHrO50foIC8sZCNlZgZGqHiiZdX1ORDHX7DY9bqpPxYnIY9jTGVYZij0Rogu/TDZZU61
-	5iz5zxRD/0EK3m3DewVc5O30j3v3DC08SdW64lSe9N+lRixeFKMJuPWwW7O4u04vNQuTNTq6TNC
-	VjzLGFeYVRXLDe8F1yTtfYutLJKuCBMcsYbz13+JxaXpz0sTEZEXeyoGWi1lTZ540+w+N7Gjxyu
-	Yw3KgEDeFkFdkVG1jcjxVIJSY5UsUQCVCwhziW4RyA==
-X-Received: by 2002:a17:90b:56c6:b0:3ad:6090:a190 with SMTP id 98e67ed59e1d1-3b5e0694527mr11928192a91.41.1796698203227;
-        Mon, 07 Dec 2026 18:50:03 -0800 (PST)
+        bh=rsgagqZ48Fp56btvuhIXw4Jxwlw6ssXYkTMNzBv7coA=;
+        b=um/mrfVoyepyUEcWKTi0D87m/r/aegSQKGcYbCxR00dk1KrSdzQg02KRXr4WgQKGlU
+         FS6sgtbGDPIik1FMAAS9cRST/daCtcahIJ8lLPxGmgmOac8yFBQJ3rVkRihfwh9eQ4Bz
+         Hx5k8j5PuvoRrgDyhInoKke/NeFd4LQ8bAytSMh/JHE1WHf3EkEMmKFQsVzzPCsYb+Hb
+         Ixof/EUWHUmyTstbU1nx4dUZPUpHbz7KoQzSVqAIpAhpIsFAdQjIDXrpUCqFOzcXHPnc
+         3SSq/7OkAbcAH+Bpy0d3slMvqzhKCP8oNxOQQkNOT3ksdpZkOQ3io2rhcOlYbbzxpaY6
+         hfHA==
+X-Forwarded-Encrypted: i=1; AL+hErHGNTOajKx99jDx3gyZ2kWnurGUlCPf/RKZeJ3x+DUXDs4/WnCo3G0wvregEPG3sLVgppsYyXl4+Q==@kvack.org
+X-Gm-Message-State: AB4q+uEsaeaNPpTUneakueD6pnL24owM41iIdzdoTVxEDQC8dU63jXSC
+	pRL3ebk9Tl/ErYbn6oIKzfw2/u+VCT6peWX8wrfscogIxCkqprvTDTRB
+X-Gm-Gg: AZFdTZd0BOEZRCkcB7ALuAKg/qGFbLEz+noyXIQTMx35TRJKZ7anL7Ragd7LZlqGguP
+	pLIOAm+BuNM8C7+Iuuu3aZ52DCaZh/7EwtUhfmdAd3qAR3VEhtIrp5p8dfe+ZJWZ1epTd+ouzom
+	RzJiwoqD6RLiFmrs2RLP2auXiIzueW9znWrsDmHK7R3qk7Wif6DCQVL7TnRj42+6AqFgRD+K9Qn
+	tTD9MKbt8zhxuMxMfQJs8DndSDLgY5yl+GR4Zmmfnr38v2bwvHaEml1iALDQwMPEvuZv9IuNhFC
+	Y+OgAkZdLLP2oICeDU6Vj+RSwvOTQy3/GDJBcFAfaKfzJ1THsINER9TBpFLXBkgKlg0S4VCzW5Y
+	PAxEiNHcAm2zlWCzHN2Uc8wLdMlrAvNpovkvu/b9t3ndKOzn63StXSXMkvfvzawFKkmtp3JnzgG
+	TS4cp9Th4Yeq6fPs3F/yD8xesygx7Nw4wAzlO1ZInGYFrsbRxYoeC822i+UhSBYlzh/XTqfrXpC
+	QjjPaIxMcvXC5vebVHMlZPF6NDfQzKLtfis31sSKKW4lR2oPsH7RPYg1KZqe67OjD82hVa7P57J
+	HDhqjJB4aQ7J7rcgJ+hhQL+tHvsLIgXHvBl3BkF4kyk=
+X-Received: by 2002:a17:90b:1a84:b0:3aa:6b5d:a00a with SMTP id 98e67ed59e1d1-3b5e069989bmr12086305a91.53.1796698216372;
+        Mon, 07 Dec 2026 18:50:16 -0800 (PST)
 Received: from intel.company.local ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.49.50
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.50.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 18:50:02 -0800 (PST)
+        Mon, 07 Dec 2026 18:50:15 -0800 (PST)
 From: Wandun Chen <chenwandun1@gmail.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -124,28 +124,28 @@ Cc: catalin.marinas@arm.com,
 	kexec@lists.infradead.org,
 	linux-mm@kvack.org,
 	iommu@lists.linux.dev
-Subject: [PATCH v11 1/8] riscv: build crash_mem ranges from memblock instead of resource tree
-Date: Tue,  8 Dec 2026 10:49:25 +0800
-Message-ID: <20261208024932.2843062-2-chenwandun1@gmail.com>
+Subject: [PATCH v11 2/8] crash_core: fold duplicated memblock arch hooks into the weak default
+Date: Tue,  8 Dec 2026 10:49:26 +0800
+Message-ID: <20261208024932.2843062-3-chenwandun1@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208024932.2843062-1-chenwandun1@gmail.com>
 References: <20261208024932.2843062-1-chenwandun1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 557D81C0008
-X-Rspam-User:
-X-Stat-Signature: w84hs1kihx9xktf3z65x6hpnfuq91ahn
+X-Stat-Signature: kzsfkhd8ke6ofdqgr8ydoz8t9hnry7q3
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796698204-968338
-X-HE-Meta: U2FsdGVkX19puKmIpar/yQWnHEm3Ni+9xak6fDDJhdvuGQzlozZrBPtbiBrXD134+X/Uo9z77cwsa3EZNO1zI3E+mi4Khvl0tfbJBNBYFb46yLj3CdhzzoPSJQ+vESGs+UQTx1sAD5xzdclOsSNlpm33SgCCj/ZucgGZ8FR3QdghYAfefG/JZv38cakWncoOkdMHFf/lJF0dNONvilZ2jQeUsQoUu4a7HPCbfEs1BZyVzxDtahILussKN8AJHoWyS2C3v6hgiGZrf3+wnDc4tD1Tkcpc67QYgkEF8yzq86aOOQPO7xCYjzPn0m5l8bzYAwhOEDbV4q3vdWP1h+fEYtreEliHdjgdHPb4lufsAZ0ykacGiPa7TFw1FbSXU1mpY0oEuTZld3DsWO+cnRKgBQszE4IaneZfhEz32da9GDIq4zj7n0cxtK+1cbgJtS/1JZZeto7yZwqLNXFHBXZxJ91zzupSUO+u6qEDQls11ku+Fdvz7U3Knq3nuzk2HT8xUIw1Rk2kfg9X0qZUYAmKXjUUlsJ0PtrpQBpbb+yG0uO2PD6TJZ4yrOf9Wy2upnV6k+aunTl2ey/NVRq8/qVpRPOx98QcpKrKs2zEzu4qZ/+f8jVY4bvatcHxOO1HoXHD3mv1jbTBMQryBTRkpQTJ924ZFJeU2jnuiNZOxONbECYAu8Opm+WxoTfuUqpkklTWJBu9qKazwtXU7pPZj8gHmgPlLCLMtLciE1lF2yY/QVtFhLV/3nTmlUC6UUJYnQkc7rzegrznnu2+2uNvRoXfgeAu1kyuoFRtvENwvYxhrnO6kou1xP3YbhCfj0lBAJnyJqpbeZNfB9R/AeSvjp+wlI9N+8aAw6v9fkHpTHsShoxZMNr1l+ljv305xSs6O1iFVMerk8SebTLZrOuo50tkxUeUZ5s5rJ2gFJaiQ12l8QglO9ZJvtkVHgWyQn/cqw1b38n9Lnf/hHslzSnrQqZ
- S15ctS6A
- h8+0FW4zGXpeTtFYjtUmaR5Rp6cq696jY6sqJgaDB84RmmVXz656PDSqZZSoQreC97eHI3AtQroIMZ6da+l9Sw1bctmotPp7oQfH3ez0O98QZN9DsN5Y0GltJmh4KZSJ3tKxJhXMEtizZ43oeFVBa4VdxQRLjy3t+FHC8RieWTM9/fHaWJdxjZ0U3ZlkVOpeBG9a4BpKnx3G7QeIEBpZhrVNZYpCfBRnjZBb/qrKm5GjBiILBggJ7fRpJ587wKMHVrU4dye9oeH8vefnwjcHP2v7Wdt/FI/ZIlKKv6dGdv7TwU5iTezXZn896PL40vLbd/2b0UUiz1DW3YFEnpcpui/4rW4NgesG98pCcdYcNnZqxWEeI0hzEVx3dJYyn4L3HvPE7ZVt6rmwquEk4BxuX45mNHcDUs3Rm0fykpjfLMRYQJJvWliNkuM4/DHWSKLO1nXKKZbxbqS+qLSb/524bx5b02nnhQ/zVmCqB6PM02VSPizL44+M5t+KQfn1JYiikf2PB4wyC3anFnhbtRvMiL0UAgyAfstjv8cQwYVzxytvnBTn1Sk9iGyz1r/Z9+c4gQU1m7kq7i6RCVS2J8W+7xcHOWRXY0J6z6q2xJPQqOSbKE+JeICwkSGik2x8uMa3XNnuCqEinZvDCc65o/cWPyH5he1nHxq/MTBcNF9XYGArtJYik+/ehI+4JWIFfq6PIz7n7/4qCzGgYjTcpQ75lsHuwLbLOUyHGrtkuGTZrnF8+Trg=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 917A220003
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796698217-248629
+X-HE-Meta: U2FsdGVkX1+S5eFsMw2gzsYIkjFITX2fWbFdyXGQBKE+qQ0uBLd8uGPgqGAGNYtxiGmc07QO0UMwL7eodc+HjTCx1+X/0bXbaZ2SpxjfwukV7I+QjDIZ/Ww6VgvNiFEBRf3VLtvzUpdrh2G3zkiMIVcb6XOjAHyNpLY5/7hjZHNKML6YACVqfmpSBhD9z1CXtafKEQlqgAZbSnXqaUxOQW/HOjPN0QSX802v97OdSbTMsT5Mcg6HXK5OraIMFWfSDf2SFLSICGjz36Ya72v19YwyVh6JybkPwpY3tYqNfYc1oEs2BhX4cPh7t5xYZUpxrIU0sjz5KlecU9BJjTU9MCzS0QLKXWP+n6wIW4Xr0iOjSQV2Gr4C00bv87kvU6QgC+SGG+GGQKgCdv1+ciaKQVKX1iOqO5mk+brceD5KpMrXd2bnAVbI+nC2IGKrSt5eily69NBqnzzewp03DfGuqITs2IHdDo92wM9Q3EFzN6rhppeuunuWBLZerJKzZtE5T3ivYue6DNPraSvadH4vefy+Xvb92Rv/IsnQTN0HGCk8iYDxIRUx+24NbTCK7k6eG3nDyOpzeZArmmoYtHI80uQCHUcW7JOIY690pHcXaRVOc79SbXZBXsEibUubWNvtJ+oPbKwmLIgVuA0rzwwgMHmSjbfnDXA/o/KemVUb6iwuw4JVTnrFg/03FI6Em/pWV+Ctw3UndZEvgqeZHs/Qo6bohIJkdBIqqaTDW01ZV2oppI8YQIk1mYEsNPzJT3X071JDEORDS87JLMUOkreUZgmctqfERrZDvPN2FwnP+g4lL8v0ooGH0Crwp0eqebgxrrUbJhCW+CsYIpyHJcv0G/2n4FK5Sovb7Fs4jDAiAzsaH3KDOJaI5wTDwmAlu11bIyrjhkrj4Z845/kDbgeyQFaGhm6XjLyf4mYGsZYGhr4WOrorVe1bPV7KeSdutAm5amj/PYZlGhdGU+S1evJ
+ 36hj4IOo
+ FCRc2S5J9fk9NoFcZ6AK+H7q8zkOkRekynXMxaUJK2Iwmbmz7eW5fH8w7Eilj5vqLWxs/IiZjvL6+wcFCZwMShhLep6IWIrWNr0fgYkRVBMZy/wEpHBElvdcUEwcDR026vUlPvBaGzSXr298th4s8/5jSke8+ZVrMmJata5eFaccyxnPnZs9GrrNsUzWF3rGbykurmkqohDylxlIGk4jaZoeYwJPrKWAToIcgzQEK3aim5xfErSWiepQNf1qQxcvbAimkITFYvaLeRcMH8GPJlVaGldFu40jQSl4JdRj59wqpLeBQ7HGEJDyH/DTFjl05ukOCkaM021Rz6jNLiUANxstrBqxhmDjyTOP0SB1anblnEx2w+jwFSjqmkrPHBFqB8T571Mzk/uruuU5LSaWwcK3wr95YSRtkZ1T94M1YXn9JN396SSsnFnO0llq7TiMiLued6dRScKIIstiIP4KYcNic5v2qa4OyJ8H/eK5+Ybl4wnYadGu9s/zSZtV5oWywF9Agp1BJ8uKp7TkycvHnRZf4fTaSyDZw/7LO8B6D201/YFdrMivn9nx+f5KjkITgpUI09DX6RixqSHr6v8NOz6DQkz8zo9WXXzIDjLW39g/JXlpxr0dMUa/uWOce1Db3unykNYFPvGXRy7r40tReRymOTCOuC8UKSUNm39duiq97TZO2YVXRV7xk53rnk1GTTteaSEgMAMHBARH/BIJb0Jq7232S9SwlGcfctBdYLq/6alY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -156,95 +156,197 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Wandun Chen <chenwandun@lixiang.com>
 
-Replace walk_system_ram_res() with for_each_mem_range(). A later patch
-introduces MEMBLOCK_NODUMP in memblock, the reserved-memory regions
-marked with MEMBLOCK_NODUMP can be excluded from the vmcore by walking
-memblock.
+arm64, loongarch and riscv open-code the same memblock walk in
+arch_get_system_nr_ranges() and arch_crash_populate_cmem(). Move it into
+the __weak defaults in kernel/crash_core.c and delete the arch copies.
 
-for_each_mem_range() iterates memblock.memory, which is freed after
-init unless ARCH_KEEP_MEMBLOCK is selected. riscv needs ARCH_KEEP_MEMBLOCK
-to filter reserved memory from the vmcore, so extend its condition
-(ACPI || KEXEC) with CRASH_DUMP. arm64 and loongarch already select
-ARCH_KEEP_MEMBLOCK unconditionally.
+x86 is not affected as it overrides both hooks with its own
+resource-tree based implementation. nr_ranges is unchanged on loongarch
+too: its copy started from 2 without crashk_cma_cnt, and crashk_cma_cnt
+is always 0 there since loongarch has no crashkernel CMA reservation.
+
+No functional change.
 
 Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
 Tested-by: Meijing Zhao <zhaomeijing@lixiang.com>
 Acked-by: Baoquan He <baoquan.he@linux.dev>
 Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/riscv/Kconfig                     |  2 +-
- arch/riscv/kernel/machine_kexec_file.c | 31 ++++++++++----------------
- 2 files changed, 13 insertions(+), 20 deletions(-)
+ arch/arm64/kernel/machine_kexec_file.c     | 29 ----------------------
+ arch/loongarch/kernel/machine_kexec_file.c | 27 --------------------
+ arch/riscv/kernel/machine_kexec_file.c     | 26 -------------------
+ kernel/crash_core.c                        | 27 ++++++++++++++++++++
+ 4 files changed, 27 insertions(+), 82 deletions(-)
 
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index 5d1bab5ff331..bd4e18b48083 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -60,7 +60,7 @@ config RISCV
- 	select ARCH_HAS_UBSAN
- 	select ARCH_HAS_VDSO_ARCH_DATA
- 	select ARCH_HAVE_NMI_SAFE_CMPXCHG
--	select ARCH_KEEP_MEMBLOCK if ACPI || KEXEC
-+	select ARCH_KEEP_MEMBLOCK if ACPI || KEXEC || CRASH_DUMP
- 	select ARCH_MHP_MEMMAP_ON_MEMORY_ENABLE	if 64BIT && MMU
- 	select ARCH_OPTIONAL_KERNEL_RWX if ARCH_HAS_STRICT_KERNEL_RWX
- 	select ARCH_OPTIONAL_KERNEL_RWX_DEFAULT
-diff --git a/arch/riscv/kernel/machine_kexec_file.c b/arch/riscv/kernel/machine_kexec_file.c
-index 26cd2a8bd0cd..dad7f02365d3 100644
---- a/arch/riscv/kernel/machine_kexec_file.c
-+++ b/arch/riscv/kernel/machine_kexec_file.c
-@@ -37,39 +37,32 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image)
+diff --git a/arch/arm64/kernel/machine_kexec_file.c b/arch/arm64/kernel/machine_kexec_file.c
+index 14f453dd0946..18695f01043c 100644
+--- a/arch/arm64/kernel/machine_kexec_file.c
++++ b/arch/arm64/kernel/machine_kexec_file.c
+@@ -14,7 +14,6 @@
+ #include <linux/kernel.h>
+ #include <linux/kexec.h>
+ #include <linux/libfdt.h>
+-#include <linux/memblock.h>
+ #include <linux/of.h>
+ #include <linux/of_fdt.h>
+ #include <linux/slab.h>
+@@ -39,34 +38,6 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image)
+ 	return kexec_image_post_load_cleanup_default(image);
+ }
+ 
+-#ifdef CONFIG_CRASH_DUMP
+-unsigned int arch_get_system_nr_ranges(void)
+-{
+-	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* for exclusion of crashkernel region */
+-	phys_addr_t start, end;
+-	u64 i;
+-
+-	for_each_mem_range(i, &start, &end)
+-		nr_ranges++;
+-
+-	return nr_ranges;
+-}
+-
+-int arch_crash_populate_cmem(struct crash_mem *cmem)
+-{
+-	phys_addr_t start, end;
+-	u64 i;
+-
+-	for_each_mem_range(i, &start, &end) {
+-		cmem->ranges[cmem->nr_ranges].start = start;
+-		cmem->ranges[cmem->nr_ranges].end = end - 1;
+-		cmem->nr_ranges++;
+-	}
+-
+-	return 0;
+-}
+-#endif
+-
+ /*
+  * Tries to add the initrd and DTB to the image. If it is not possible to find
+  * valid locations, this function will undo changes to the image and return non
+diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarch/kernel/machine_kexec_file.c
+index 0fe60907b97f..bef459287683 100644
+--- a/arch/loongarch/kernel/machine_kexec_file.c
++++ b/arch/loongarch/kernel/machine_kexec_file.c
+@@ -13,7 +13,6 @@
+ #include <linux/ioport.h>
+ #include <linux/kernel.h>
+ #include <linux/kexec.h>
+-#include <linux/memblock.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/types.h>
+@@ -56,32 +55,6 @@ static void cmdline_add_initrd(struct kimage *image, unsigned long *cmdline_tmpl
  }
  
  #ifdef CONFIG_CRASH_DUMP
--static int get_nr_ram_ranges_callback(struct resource *res, void *arg)
+-unsigned int arch_get_system_nr_ranges(void)
 -{
--	unsigned int *nr_ranges = arg;
+-	int nr_ranges = 2; /* for exclusion of crashkernel region */
+-	phys_addr_t start, end;
+-	uint64_t i;
 -
--	(*nr_ranges)++;
+-	for_each_mem_range(i, &start, &end)
+-		nr_ranges++;
+-
+-	return nr_ranges;
+-}
+-
+-int arch_crash_populate_cmem(struct crash_mem *cmem)
+-{
+-	phys_addr_t start, end;
+-	uint64_t i;
+-
+-	for_each_mem_range(i, &start, &end) {
+-		cmem->ranges[cmem->nr_ranges].start = start;
+-		cmem->ranges[cmem->nr_ranges].end = end - 1;
+-		cmem->nr_ranges++;
+-	}
+-
 -	return 0;
 -}
 -
- unsigned int arch_get_system_nr_ranges(void)
- {
- 	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* For exclusion of crashkernel region */
-+	phys_addr_t start, end;
-+	u64 i;
- 
--	walk_system_ram_res(0, -1, &nr_ranges, get_nr_ram_ranges_callback);
-+	for_each_mem_range(i, &start, &end)
-+		nr_ranges++;
- 
- 	return nr_ranges;
+ /*
+  * Add the "mem=size@start" command line parameter to command line, indicating the
+  * memory region the new kernel can use to boot into.
+diff --git a/arch/riscv/kernel/machine_kexec_file.c b/arch/riscv/kernel/machine_kexec_file.c
+index dad7f02365d3..fdc6695e8588 100644
+--- a/arch/riscv/kernel/machine_kexec_file.c
++++ b/arch/riscv/kernel/machine_kexec_file.c
+@@ -37,32 +37,6 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image)
  }
  
--static int prepare_elf64_ram_headers_callback(struct resource *res, void *arg)
-+int arch_crash_populate_cmem(struct crash_mem *cmem)
- {
--	struct crash_mem *cmem = arg;
-+	phys_addr_t start, end;
-+	u64 i;
- 
--	cmem->ranges[cmem->nr_ranges].start = res->start;
--	cmem->ranges[cmem->nr_ranges].end = res->end;
--	cmem->nr_ranges++;
-+	for_each_mem_range(i, &start, &end) {
-+		cmem->ranges[cmem->nr_ranges].start = start;
-+		cmem->ranges[cmem->nr_ranges].end = end - 1;
-+		cmem->nr_ranges++;
-+	}
- 
- 	return 0;
- }
- 
+ #ifdef CONFIG_CRASH_DUMP
+-unsigned int arch_get_system_nr_ranges(void)
+-{
+-	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* For exclusion of crashkernel region */
+-	phys_addr_t start, end;
+-	u64 i;
+-
+-	for_each_mem_range(i, &start, &end)
+-		nr_ranges++;
+-
+-	return nr_ranges;
+-}
+-
 -int arch_crash_populate_cmem(struct crash_mem *cmem)
 -{
--	return walk_system_ram_res(0, -1, cmem, prepare_elf64_ram_headers_callback);
+-	phys_addr_t start, end;
+-	u64 i;
+-
+-	for_each_mem_range(i, &start, &end) {
+-		cmem->ranges[cmem->nr_ranges].start = start;
+-		cmem->ranges[cmem->nr_ranges].end = end - 1;
+-		cmem->nr_ranges++;
+-	}
+-
+-	return 0;
 -}
 -
  static char *setup_kdump_cmdline(struct kimage *image, char *cmdline,
  				 unsigned long cmdline_len)
  {
+diff --git a/kernel/crash_core.c b/kernel/crash_core.c
+index d0bd2d0cf899..faa0f22dbb41 100644
+--- a/kernel/crash_core.c
++++ b/kernel/crash_core.c
+@@ -281,8 +281,35 @@ static struct crash_mem *alloc_cmem(unsigned int nr_ranges)
+ 	return cmem;
+ }
+ 
++#ifdef CONFIG_ARCH_KEEP_MEMBLOCK
++unsigned int __weak arch_get_system_nr_ranges(void)
++{
++	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* crashk_res + crashk_low_res, +CMA splits */
++	phys_addr_t start, end;
++	u64 i;
++
++	for_each_mem_range(i, &start, &end)
++		nr_ranges++;
++	return nr_ranges;
++}
++
++int __weak arch_crash_populate_cmem(struct crash_mem *cmem)
++{
++	phys_addr_t start, end;
++	u64 i;
++
++	for_each_mem_range(i, &start, &end) {
++		cmem->ranges[cmem->nr_ranges].start = start;
++		cmem->ranges[cmem->nr_ranges].end = end - 1;
++		cmem->nr_ranges++;
++	}
++	return 0;
++}
++#else
+ unsigned int __weak arch_get_system_nr_ranges(void) { return 0; }
+ int __weak arch_crash_populate_cmem(struct crash_mem *cmem) { return -1; }
++#endif
++
+ int __weak arch_crash_exclude_ranges(struct crash_mem *cmem) { return 0; }
+ 
+ int __weak arch_crash_exclude_mem_range(struct crash_mem **mem,
 -- 
 2.43.0
 
