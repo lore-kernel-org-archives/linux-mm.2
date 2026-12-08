@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F888606A32F
-	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB876606A686
+	for <linux-mm@archiver.kernel.org>; Tue,  8 Dec 2026 14:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC0NARsD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKIft6kx
 Received: by kanga.kvack.org (Postfix)
-	id 38F146B05E8; Tue,  8 Dec 2026 09:47:07 -0500 (EST)
+	id B7ED16B05E9; Tue,  8 Dec 2026 09:47:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 341A46B05EB; Tue,  8 Dec 2026 09:47:07 -0500 (EST)
+	id B56996B05EB; Tue,  8 Dec 2026 09:47:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 143386B05E8; Tue,  8 Dec 2026 09:47:07 -0500 (EST)
+	id 9F6936B05EC; Tue,  8 Dec 2026 09:47:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9BEA26B05E8
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:47:06 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 875AD806B2
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:47:02 +0000 (UTC)
-X-FDA: 85521093084.17.A151E2F
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 77B0A6B05E9
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 09:47:10 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0913540CB6
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:47:10 +0000 (UTC)
+X-FDA: 85521093420.26.9BE8848
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 9E80E160006
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:47:00 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VC0NARsD;
-	spf=pass (imf08.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	by imf10.hostedemail.com (Postfix) with ESMTP id 52503C0019
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 14:47:08 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XKIft6kx;
+	spf=pass (imf10.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796741220;
-	b=UvTe88GaXthHbqlXoXfGvjNsadR5AKzLS5waq3kTAmZ8zQk734yOA8QR1DgqxA2CdrQtXU
-	px8zYSLTByJEdd2BkxuKRqdAXLnUIgzr7ajFdgsrERj5ClIKHjlgPDWt/lbf03+IxiIyXQ
-	oRvD2tfpbQ2EdspqXU50sm8wb/ZGDxw=
+	t=1796741228;
+	b=fDINeOZQxyURNQRQYQLJTsTXjn3qWd8PzyI6hiMt/JMie9b4VS23WHIOhmKJrlcBXccTNi
+	e8eyrnUcGHoWYLRCg/VI5hnViuS4NJVxd8Yn+Y/Wce9rV6tX/GC8MqFg/tLR85ejWEPW7H
+	UPFOCElEGNVA3f0b3FdbWWtaSyYOXfs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796741220;
+	s=arc-20220608; t=1796741228;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HgJknNVhN77wx/naZmrJrEmIyiR5V2M/uSsaNJnYBqM=;
-	b=MVh5a0nK8zCYH15vHv8K2FG9Wq/B8ECLqvq02Z02/jVPlMC6FTuiXFOmDirLoAYZrSnaTB
-	wbELdM1hzgWTMQ6miVGSCPCrkFCRrCd+57RdSXyVcJaGBz4W26liVUMTmcqds5Ue3o6fZJ
-	9J+tBeZs3xjOZhkj5l4DBW4hGfCkTR4=
+	bh=XmISujqQxyHYx7/cobP9/65F0KDqkELPV7B9XSqGDFM=;
+	b=MgkYj/rnyE3pdJpqPkMKpCJAtAiPPILaT91PL1NuJxD6/fF81zV4lVW0ZIe1omx87mRwyx
+	1ynuxQoi5iKmNa0I4d5Qf80V7S0gDzajMI/3fNwHOtrjv5UGGk/KGDCuylrXJS2cY/oZLK
+	XHC7QCVfJREKlfV0wux5HuigfsxuQdY=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VC0NARsD;
-	spf=pass (imf08.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XKIft6kx;
+	spf=pass (imf10.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id D8E8A42AF9;
-	Tue,  8 Dec 2026 14:46:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D30671F0092B;
-	Tue,  8 Dec 2026 14:46:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id A2000403F6;
+	Tue,  8 Dec 2026 14:47:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BDF291F00936;
+	Tue,  8 Dec 2026 14:47:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741219;
-	bh=HgJknNVhN77wx/naZmrJrEmIyiR5V2M/uSsaNJnYBqM=;
+	s=k20260515; t=1796741227;
+	bh=XmISujqQxyHYx7/cobP9/65F0KDqkELPV7B9XSqGDFM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VC0NARsDS/2Nmh2S77P4PZrQFSGRWvzrM6U3YsXCQpHrVX/OphDnNI32Bfpu3vhCi
-	 D61fXJGavFpvxFmf2syvfGzAN3/439R8VA/cg2nX0BI06WvyMhUisXBPAYflxNNw5i
-	 AL8NodWjj+7ftzX832cjKi1AWCekz82LISlEMBPvZMjwqcLTivyakUEa+vJWg7y3m5
-	 4BtnyiuDLpVy3SvSl1fiTs3WuFcdLZH426aSKp/Xg/ggkS0fp3px68o6xGiwRt0tNf
-	 Y5jzUzI3b/LUGeSuDH96fvU2TnzBsXTXnxUm8NDw7fuRLRU/szQjxNPlUNxEHIutdI
-	 2BvrAJ6mBDa9w==
+	b=XKIft6kxzJdLBiCFZs37uBUDPNToHMGzoOGKwB1YvkKKrogqU5LBLnvi4kc4k+6mB
+	 ltwZBA6ZWMgnQdrT7iRrDaKlhuzvnHliSwvnXYNe6x3tZzopChhcBwGVNT8l+z9mOf
+	 YFpEmadPaxUqf+tCHYezMeB9AhsB2CiBVnRVJpuWxQGHuYG++bd3BheFD07Uhyy6/8
+	 xIFmagtnWUT5MNrc7OLfn2FMfdNCky2NfLsKYdZEIsebdNER6V6SakUo0kAd+LoeSQ
+	 ssBNFTSxj6YNln85XoQ6CeAHxWVsAvj/w2qz8aPgkYHvmbkkyGikRJjyAgYjXprhs0
+	 ygwQKoR54z0WQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 28/30] selftests/runfd: A model-based kselftest
-Date: Tue,  8 Dec 2026 16:44:58 +0200
-Message-ID: <20261208144501.1176622-29-jarkko@kernel.org>
+Subject: [RFC PATCH v12 30/30] MAINTAINERS: Add entry for RUNFD
+Date: Tue,  8 Dec 2026 16:45:00 +0200
+Message-ID: <20261208144501.1176622-31-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 3ikdkbzw985dsgtg45hcca7qwxog54d1
 X-Rspam-User:
+X-Rspamd-Queue-Id: 52503C0019
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 41p9t4ccebp6ns3d6nr1ctmoq3kwsihe
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9E80E160006
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796741220-201070
-X-HE-Meta: U2FsdGVkX18LEvau2ITYYIz75Iw3YvGKba0Qyqq0rtmLkOVcdRZxqdnskFLlp0jM+JU0RQcRi7LiToRKsY2YMFZdvFWRDs09Q+ItXMLKjrVn201ogGyoiW971pNFeoG2HbKaHgKrxF+i4OZJmurvZ7vM+oWPtpeULvnVSRWzwjIXl0yhZ/kq4DQCcTBw5GbbIuCd3tSCx59VlI9Rn6ac79HeZSFO3CVv/LfUn7/zCyo7BfLBUpIDwNIyqHTKJWGWNGOw7TdRBjFHslYANR6euFcDjItpgnMW9dawGYYXuz89HE20jmlsOcGGA2V9STS0KtasEipIDb2jzzrILSCFDljb6hQ8DRf4fHbspS+EFo87sE53B4NB80uypEK23yjCIi3r0w5ERn+Z5cJvgSuFtEGHzbW0naSgw5i27tdbZupoZTgheHZQ9eljlFIYoImtPqo/WPp0O/vmOwMpmoSSsi3H2p4XMTnin0eSCxhahJ9OicxHzbNIn6hjwc1bFrCIXYG9AtOFVQAPGEXq2FuGMIOqu2t8kEHgx0EEe0uPjb4JCPLpeGqAlupVQrMQ7/CF78ZxWqKPn89kfsaT6/8q2vjtcSzYYYEpNbghAjKWalzWVkd7d5V2pufFKqkN6addKzh0e02YY2AwsasFndCKWdVgtwHLrgBWQ4askyJsAB3SeeVdflAndbJU17sptdI2LDPPROOAs87dKjbDK3ehXscqKDiqnDc2baLBk7+BDmPElS3vqhCY5ChGQy3Dxu1F3mIxhnOeObuN3HoPo34yZTJJn80Uc2wCVTC/v7Hz1yYRNFjmlGzB/5UyUbWJB4R/ZjvgTwlRjwGbZ8N5PymH4ZpFVA5lKz9vGjMgMYBBgNkkRRW9H0H6PAk/lwcnwtAqo31ywJIiPEHx+cNQo+TJN1gdoxfmrTuozsPqJWwjsGRlkRclhkzsBsHvS1P2ezwcbxFa8TLrNvBoYbKubVP
- 9wUgS3Kc
- sdZpt+KH3LPL3dkE68d3jYEWOV6SHJVo1ptt2t5RHEuqbtqJjYdinB7HnyzjifglTxN0GvaIpCsANdFoReNc1a7iRysB2tm8sxxCABwm8XWhmv2bHZn5C2lzqjMeolGBc/0eS9OzGQihqcV7T7UsdjFm7jVH0Tioi9+McrLrV+mO+JIHGwXR8L0zMjWSNeNinNEsYHlZZJsLRKstGLgRiLAvArN/Cre0n+ZrLID9m2R3vaq+z60Xu9gZjvZVip+orfIyb0KrRfZFbBKz0g7o2G7tYj3sSTSEmZ2bSJNAAGlYBWxqKRUtfxjJw6e6l5TnNi2+xlYAsnrx5Lzquav1FbiYJpKiQzihqJFVR6LFYq3B6priXE4/uVa02Ta/yruV09fJ74ATi5so6Bra8sWwfnrPaNUtd/kBGS4Lt5SMK3Wcsj5XSXgGiDrc/gFL92NI8U2RRrWQFKXzL8h1u8hmyyNwwis8UfgK9acX8FX7EAryLyU8HVpP9EOMGRNzeZKdgLTqevL10pXUOEr/0XE7rUefdTRZeyO17xnp96LCxfoJH1xQ=
+X-HE-Tag: 1796741228-882401
+X-HE-Meta: U2FsdGVkX18papY8eOoY7vrcL9AybQakc5RzDO6/OIWARLwsDN0dXzHV3xYSNZe007NEyGAQvjKvXjAcdnQ0EAgerZD4yAabWVWqywTsX35hXdYC86ZAYbEbGAc//fuvAn4334slJ1HTIL7dfTXh7OQodRmlB3IwrFehZAb45hJfmVu5wrStZLxWEXdn8XAaCsHTljmD3ihYsOwiaTP82R1SE2znRonYyV0/PW6hUVJ85F2MkQkyZZzc+5PHanIF6JDKg3ShWTj6WzObxWaYLWXcQZjw1ZFj7xXVYvFdmwDXGgCXWhF8xv/k0eHbozpbtqK22Z8G41nbw+f6NmuaRr6h9LFzGCw3sMyLwBuYZOzWIiloehNFVOHnpYf/+gf8yp2//s66VdjcakMBlG/1dmNc3Y3igTHDdqwG9xeJDUne7r0siyf9SKyO2RL9vmoOAdtNFkhLW7lkpxolV4IcTyr4L8G7H89QwDL7PIx0xUvcUSeXwbLPrGgLPnkAmCP9bGa5fo7fca+WXZINB0+bve2paPnbg3psSiytKp3vYCQjCmpoal3cs7UdWhVQA6+P0KGsOSFh37v1Py21xb1UMUoBkO9usrzAboLrg8VjKnUj2LL/dLZ7DBLTYcNl39yQ4LASwy1MlFHu+OB6sjG9zd5Ssf0Bb+Ya6CJyyM1/V2+EsMxT8kBrV25of37oGKHZQvhovtDe2nziv4GbTzBvdriIU1wxaNLbPBxIFb1KOBTFiJbWZNB1ufAZep0ceFtpV5QvLN9fRsz83NwCJwFKHr3r7Lc382LebRvVYdTGGiG9QF9nq/sM19KLQGsBgGoanxSwkDJV+FystlpybbsUjnOqNoXYZuwUzXlKmXNsDwZqadJZoTCxNCNGIL1LlZxK8UVJt0mnm+MbSurzNrzMb2rtMH+E0EJ5H6DHoLtAgdI8myaAgmWy6UKy5DKlG8ubmSswcAM9xwblqpIhFuK
+ kcubq+7K
+ Tzf5RSNh4linyfToLCS4flPpvkTAZENx/Bt+uc8yPgTvNWnNDfaokVV3BzrlxrATG/pjYy4eXID1ikQk7QnjjO9LtdQyVbI8QG9FiePimMnujkmap4rG0eGEgK8W3aRuiS7msOMq2uRWU7059Rfanlwe4+D+cR3qTnepObUpi0QCZzYQCGM6GSbdrxytGRcgdpYPu0LFq3S0O4SzxXZscLui7/3FfxQ90sIVnb2ol9q41+e9lIsM7ierLrAvFCS6+dyT5PGkI6nyWM17tTtlfq+eVQfN+LX9bNoTySzNfNHiz5UAHU2TJpciSsHKzCPf3j/1fclxxuaF/DtELc1xrXkOJmw1v9ywLrXeb9b3iu7A1SsYDBURCgYG5bT7UbGTPsp4X7SgHNEpaYq3qytYHaZTryX6vVUJxRNuh7wOnptsT0QCp2NDnnRbNct81bHHW5NDpxnQfdQMg/Bp7Zopxum1C41RRbndE5AEFPDG8c2namUYDYeRQwdGl1eynYJjZrYEe17V3BYue0xh5SkJ/t75VC5OLxSeN5GsIDKVvBDcD6WrB8wBedOApLwG/d96BJldTrwGjiGobqaXODVYPVRvJ2mTsJeCJYU1u
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,843 +167,35 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The selftest is a seeded test executing artificial container runs. The test
-makes indeterministic choices on each step taken, and executes total 32
-runs.
-
-The ideal is to keep this in par with runfd.rst, which is done with best
-effort i.e., improved over time.
+Record maintainership and mailing list routing for runs across
+their uAPI headers, core implementation, and documentation.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- tools/testing/selftests/Makefile           |   1 +
- tools/testing/selftests/runfd/Makefile     |   5 +
- tools/testing/selftests/runfd/config       |  15 +
- tools/testing/selftests/runfd/runfd_test.c | 769 +++++++++++++++++++++
- 4 files changed, 790 insertions(+)
- create mode 100644 tools/testing/selftests/runfd/Makefile
- create mode 100644 tools/testing/selftests/runfd/config
- create mode 100644 tools/testing/selftests/runfd/runfd_test.c
+ MAINTAINERS | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
-index 07c3719f8b04..732d3832aab2 100644
---- a/tools/testing/selftests/Makefile
-+++ b/tools/testing/selftests/Makefile
-@@ -119,6 +119,7 @@ TARGETS += riscv
- TARGETS += rlimits
- TARGETS += rseq
- TARGETS += rtc
-+TARGETS += runfd
- TARGETS += rust
- TARGETS += sched_ext
- TARGETS += seccomp
-diff --git a/tools/testing/selftests/runfd/Makefile b/tools/testing/selftests/runfd/Makefile
-new file mode 100644
-index 000000000000..391811fe5285
---- /dev/null
-+++ b/tools/testing/selftests/runfd/Makefile
-@@ -0,0 +1,5 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+CFLAGS += -Wall -Wextra $(KHDR_INCLUDES)
-+TEST_GEN_PROGS := runfd_test
-+
-+include ../lib.mk
-diff --git a/tools/testing/selftests/runfd/config b/tools/testing/selftests/runfd/config
-new file mode 100644
-index 000000000000..9a4784945c3e
---- /dev/null
-+++ b/tools/testing/selftests/runfd/config
-@@ -0,0 +1,15 @@
-+CONFIG_CGROUPS=y
-+CONFIG_IPC_NS=y
-+CONFIG_MULTIUSER=y
-+CONFIG_NAMESPACES=y
-+CONFIG_NET=y
-+CONFIG_NET_NS=y
-+CONFIG_PID_NS=y
-+CONFIG_PROC_FS=y
-+CONFIG_RUNFD=y
-+CONFIG_SHMEM=y
-+CONFIG_SYSVIPC=y
-+CONFIG_TMPFS=y
-+CONFIG_UNIX=y
-+CONFIG_USER_NS=y
-+CONFIG_UTS_NS=y
-diff --git a/tools/testing/selftests/runfd/runfd_test.c b/tools/testing/selftests/runfd/runfd_test.c
-new file mode 100644
-index 000000000000..786bfce78408
---- /dev/null
-+++ b/tools/testing/selftests/runfd/runfd_test.c
-@@ -0,0 +1,769 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <linux/mount.h>
-+#include <linux/nsfs.h>
-+#include <linux/runfd.h>
-+#include <linux/sched.h>
-+#include <poll.h>
-+#include <signal.h>
-+#include <stdint.h>
-+#include <sys/ioctl.h>
-+#include <sys/random.h>
-+#include <sys/socket.h>
-+#include <sys/stat.h>
-+#include <sys/syscall.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+#include "../kselftest.h"
-+
-+#if !defined(__NR_runfd) || !defined(__NR_clone3)
-+int main(void)
-+{
-+	ksft_print_header();
-+	ksft_exit_skip("runfd() and clone3() are required\n");
-+}
-+#else
-+#define TIMEOUT_MS 5000
-+#define INIT_EXIT_STATUS 42
-+
-+struct member {
-+	pid_t pid;
-+	int pidfd;
-+	int socket;
-+};
-+
-+struct member_view {
-+	pid_t pid;
-+	uid_t uid;
-+	gid_t gid;
-+	int marker_error;
-+};
-+
-+static int member_main(int socket, bool init)
-+{
-+	struct member_view view = { .pid = getpid(), .uid = geteuid(), .gid = getegid() };
-+	char byte;
-+	ssize_t n;
-+
-+	if (access("/mnt/marker", F_OK) < 0)
-+		view.marker_error = errno;
-+	if (send(socket, &view, sizeof(view), MSG_NOSIGNAL) != sizeof(view))
-+		return EXIT_FAILURE;
-+	if (!init)
-+		return EXIT_SUCCESS;
-+	do {
-+		n = recv(socket, &byte, sizeof(byte), 0);
-+	} while (n < 0 && errno == EINTR);
-+	return n == 0 ? INIT_EXIT_STATUS : EXIT_FAILURE;
-+}
-+
-+static int member_check(const struct member *m, bool init, bool mounted)
-+{
-+	struct pollfd pfd = { .fd = m->socket, .events = POLLIN };
-+	struct member_view view;
-+	ssize_t n;
-+	int ret;
-+
-+	ret = poll(&pfd, 1, TIMEOUT_MS);
-+	if (ret <= 0)
-+		return ret < 0 ? -errno : -ETIMEDOUT;
-+	n = recv(m->socket, &view, sizeof(view), MSG_DONTWAIT);
-+	if (n < 0)
-+		return -errno;
-+	if (n != sizeof(view))
-+		return -EPROTO;
-+	if ((init ? view.pid != 1 : view.pid <= 1) || view.uid || view.gid ||
-+	    view.marker_error != (mounted ? 0 : ENOENT)) {
-+		ksft_print_msg("%s in run: pid=%d uid=%u gid=%u /mnt/marker: %s\n",
-+			       init ? "init" : "joined child", view.pid, view.uid,
-+			       view.gid, strerror(view.marker_error));
-+		return -EPROTO;
-+	}
-+	return 0;
-+}
-+
-+static int member_reap(struct member *m, int *status)
-+{
-+	struct pollfd pfd = { .fd = m->pidfd, .events = POLLIN };
-+	int ret;
-+
-+	do {
-+		ret = poll(&pfd, 1, TIMEOUT_MS);
-+	} while (ret < 0 && errno == EINTR);
-+	if (ret <= 0)
-+		return ret < 0 ? -errno : -ETIMEDOUT;
-+	if (!(pfd.revents & POLLIN))
-+		return -EPROTO;
-+	do {
-+		ret = waitpid(m->pid, status, WNOHANG);
-+	} while (ret < 0 && errno == EINTR);
-+	if (ret < 0)
-+		return -errno;
-+	if (!ret)
-+		return -EPROTO;
-+	m->pid = 0;
-+	return 0;
-+}
-+
-+static int member_destroy(struct member *m)
-+{
-+	int ret = 0;
-+	int status;
-+	int err;
-+
-+	if (m->socket >= 0) {
-+		close(m->socket);
-+		m->socket = -1;
-+	}
-+	if (m->pid) {
-+		if (syscall(__NR_pidfd_send_signal, m->pidfd, SIGKILL, NULL, 0) < 0 &&
-+		    errno != ESRCH)
-+			ret = -errno;
-+		err = member_reap(m, &status);
-+		if (!ret)
-+			ret = err;
-+	}
-+	if (m->pidfd >= 0) {
-+		close(m->pidfd);
-+		m->pidfd = -1;
-+	}
-+	return ret;
-+}
-+
-+struct run {
-+	int fd;
-+	int uts;
-+	struct member init;
-+	struct member child;
-+};
-+
-+static int run_create(struct run *r, unsigned int run_flags)
-+{
-+	int fd, flags;
-+	*r = (struct run) {
-+		.fd = -1,
-+		.uts = -1,
-+		.init = { .pidfd = -1, .socket = -1 },
-+		.child = { .pidfd = -1, .socket = -1 },
-+	};
-+	r->fd = syscall(__NR_runfd, run_flags);
-+	if (r->fd < 0)
-+		return -errno;
-+	flags = fcntl(r->fd, F_GETFD);
-+	if (flags < 0)
-+		return -errno;
-+	if (!(flags & FD_CLOEXEC))
-+		return -EPROTO;
-+
-+	fd = syscall(__NR_runfd, CLONE_NEWUTS);
-+	if (fd < 0)
-+		return errno == EINVAL ? 0 : -errno;
-+	close(fd);
-+	return -EPROTO;
-+}
-+
-+static int run_destroy(struct run *r)
-+{
-+	int child;
-+	int init;
-+
-+	if (r->fd >= 0) {
-+		close(r->fd);
-+		r->fd = -1;
-+	}
-+	if (r->uts >= 0) {
-+		close(r->uts);
-+		r->uts = -1;
-+	}
-+	child = member_destroy(&r->child);
-+	init = member_destroy(&r->init);
-+	return child ? child : init;
-+}
-+
-+static int run_map_ids(const struct run *r)
-+{
-+	struct userns_idmap_extent uid = { .lower_first = geteuid(), .count = 1 };
-+	struct userns_idmap_extent gid = { .lower_first = getegid() };
-+	struct userns_idmap ids = {
-+		.nr_uid_extents = 1,
-+		.nr_gid_extents = 1,
-+		.uid_extents = (uintptr_t)&uid,
-+		.gid_extents = (uintptr_t)&gid,
-+	};
-+	int ret = -EPROTO;
-+	int fd;
-+
-+	fd = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWUSER);
-+	if (fd < 0)
-+		return -errno;
-+	if (ioctl(fd, NS_SET_IDMAP, &ids) != -1 || errno != EINVAL) {
-+		ksft_print_msg("NS_SET_IDMAP accepted a bad extent or did not return EINVAL\n");
-+		goto out;
-+	}
-+	gid.count = 1;
-+	if (ioctl(fd, NS_SET_IDMAP, &ids) < 0) {
-+		ret = -errno;
-+		ksft_print_msg("NS_SET_IDMAP retry: %s\n", strerror(-ret));
-+		goto out;
-+	}
-+	if (ioctl(fd, NS_SET_IDMAP, &ids) == -1 && errno == EPERM)
-+		ret = 0;
-+	else
-+		ksft_print_msg("NS_SET_IDMAP on an installed map did not return EPERM\n");
-+out:
-+	close(fd);
-+	return ret;
-+}
-+
-+static int run_check_uts(const struct run *r, bool shared)
-+{
-+	struct stat target;
-+	struct stat host;
-+	int ret = 0;
-+	int fd;
-+
-+	fd = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWUTS);
-+	if (fd < 0)
-+		return -errno;
-+	if (fstat(r->uts, &host) < 0 || fstat(fd, &target) < 0)
-+		ret = -errno;
-+	else if (shared != (host.st_dev == target.st_dev &&
-+			    host.st_ino == target.st_ino))
-+		ret = -EPROTO;
-+	close(fd);
-+	return ret;
-+}
-+
-+static int run_setup(struct run *r)
-+{
-+	int ret = run_map_ids(r);
-+
-+	if (ret)
-+		return ret;
-+	r->uts = open("/proc/self/ns/uts", O_RDONLY | O_CLOEXEC);
-+	if (r->uts < 0)
-+		return -errno;
-+	ret = run_check_uts(r, false);
-+	if (ret)
-+		return ret;
-+	if (ioctl(r->fd, RUNFD_SHARE_NSFD, r->uts) < 0)
-+		return -errno;
-+	return run_check_uts(r, true);
-+}
-+
-+static int run_spawn(struct run *r, struct member *m, int *error)
-+{
-+	struct clone_args args = {
-+		.flags = CLONE_INTO_RUNFD | CLONE_PIDFD,
-+		.pidfd = (uintptr_t)&m->pidfd,
-+		.exit_signal = SIGCHLD,
-+		.runfd = r->fd,
-+	};
-+	int sockets[2];
-+	int ret;
-+
-+	if (socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, sockets) < 0)
-+		return -errno;
-+	ret = syscall(__NR_clone3, &args, sizeof(args));
-+	if (!ret) {
-+		close(sockets[0]);
-+		if (r->init.socket >= 0)
-+			close(r->init.socket);
-+		if (r->init.pidfd >= 0)
-+			close(r->init.pidfd);
-+		close(r->uts);
-+		close(r->fd);
-+		_exit(member_main(sockets[1], m == &r->init));
-+	}
-+	if (ret > 0) {
-+		m->pid = ret;
-+		m->socket = sockets[0];
-+	} else {
-+		*error = errno;
-+		m->pidfd = -1;
-+		close(sockets[0]);
-+	}
-+	close(sockets[1]);
-+	return 0;
-+}
-+
-+static int run_tmpfs(const struct run *r)
-+{
-+	int tree;
-+	int fs;
-+
-+	fs = syscall(__NR_fsopen, "tmpfs", FSOPEN_CLOEXEC);
-+	if (fs < 0)
-+		return -errno;
-+	if (syscall(__NR_fsconfig, fs, FSCONFIG_SET_RUNFD, NULL, NULL, r->fd) < 0 ||
-+	    syscall(__NR_fsconfig, fs, FSCONFIG_CMD_CREATE, NULL, NULL, 0) < 0) {
-+		tree = -errno;
-+	} else {
-+		tree = syscall(__NR_fsmount, fs, FSMOUNT_CLOEXEC, 0);
-+		if (tree < 0)
-+			tree = -errno;
-+	}
-+	close(fs);
-+	return tree;
-+}
-+
-+static int run_mount(const struct run *r, bool root, int *error)
-+{
-+	unsigned int flags = MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS;
-+	const char *target = root ? "/" : "mnt";
-+	int ret = 0;
-+	int marker;
-+	int tree;
-+	int ns;
-+
-+	tree = run_tmpfs(r);
-+	if (tree < 0)
-+		return tree;
-+	if (root) {
-+		if (mkdirat(tree, "mnt", 0755) < 0)
-+			ret = -errno;
-+	} else {
-+		marker = openat(tree, "marker", O_CREAT | O_EXCL | O_WRONLY, 0644);
-+		if (marker < 0)
-+			ret = -errno;
-+		else
-+			close(marker);
-+	}
-+	if (ret)
-+		goto out;
-+	ns = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWNS);
-+	if (ns < 0) {
-+		ret = -errno;
-+		goto out;
-+	}
-+	if (syscall(__NR_move_mount, tree, "", ns, target, flags) < 0)
-+		*error = errno;
-+	close(ns);
-+out:
-+	close(tree);
-+	return ret;
-+}
-+
-+static int run_stop(struct run *r, bool force)
-+{
-+	struct pollfd pfd = { .fd = r->fd };
-+	int ret;
-+
-+	if (force) {
-+		if (syscall(__NR_pidfd_send_signal, r->fd, SIGKILL, NULL, 0) < 0)
-+			return -errno;
-+	} else {
-+		ret = close(r->init.socket);
-+		r->init.socket = -1;
-+		if (ret < 0)
-+			return -errno;
-+	}
-+	ret = poll(&pfd, 1, TIMEOUT_MS);
-+	if (ret <= 0)
-+		return ret < 0 ? -errno : -ETIMEDOUT;
-+	return pfd.revents & POLLHUP ? 0 : -EPROTO;
-+}
-+
-+static int run_check_autokill(void)
-+{
-+	struct run r;
-+	int cleanup, dupfd, error = 0, ret, status;
-+
-+	ret = run_create(&r, RUNFD_AUTOKILL);
-+	if (!ret)
-+		ret = run_setup(&r);
-+	if (!ret)
-+		ret = run_mount(&r, true, &error);
-+	if (!ret && !error)
-+		ret = run_spawn(&r, &r.init, &error);
-+	if (!ret && error)
-+		ret = -error;
-+	if (ret)
-+		goto out;
-+	ret = member_check(&r.init, true, false);
-+	if (ret)
-+		goto out;
-+
-+	dupfd = dup(r.fd);
-+	if (dupfd < 0) {
-+		ret = -errno;
-+		goto out;
-+	}
-+	close(r.fd);
-+	r.fd = dupfd;
-+	if (syscall(__NR_pidfd_send_signal, r.fd, 0, NULL, 0) < 0) {
-+		ret = -errno;
-+		goto out;
-+	}
-+	close(r.fd);
-+	r.fd = -1;
-+	ret = member_reap(&r.init, &status);
-+	if (!ret && (!WIFSIGNALED(status) || WTERMSIG(status) != SIGKILL))
-+		ret = -EPROTO;
-+out:
-+	cleanup = run_destroy(&r);
-+	return ret ? ret : cleanup;
-+}
-+
-+enum phase {
-+	NO_ROOT, ROOT_READY, ROOT_WITH_CHILD_MOUNT, LIVE, LIVE_WITH_CHILD_MOUNT,
-+	EXITED, KILLED,
-+};
-+
-+enum action {
-+	INSTALL_ROOT, MOUNT_CHILD, CLONE, SHARE_UTS, JOIN, EXIT_INIT, KILL_INIT,
-+};
-+
-+struct transition {
-+	enum phase from;
-+	enum phase to;
-+	enum action action;
-+	int error;
-+};
-+
-+static const struct transition lifecycle[] = {
-+	{ NO_ROOT, NO_ROOT, CLONE, ENOENT },
-+	{ NO_ROOT, NO_ROOT, MOUNT_CHILD, ENOENT },
-+	{ NO_ROOT, ROOT_READY, INSTALL_ROOT, 0 },
-+	{ ROOT_READY, ROOT_READY, INSTALL_ROOT, EBUSY },
-+	{ ROOT_READY, ROOT_WITH_CHILD_MOUNT, MOUNT_CHILD, 0 },
-+	{ ROOT_READY, LIVE, CLONE, 0 },
-+	{ ROOT_WITH_CHILD_MOUNT, LIVE_WITH_CHILD_MOUNT, CLONE, 0 },
-+	{ LIVE, LIVE, SHARE_UTS, EBUSY },
-+	{ LIVE, LIVE, JOIN, 0 },
-+	{ LIVE, LIVE_WITH_CHILD_MOUNT, MOUNT_CHILD, 0 },
-+	{ LIVE_WITH_CHILD_MOUNT, LIVE_WITH_CHILD_MOUNT, SHARE_UTS, EBUSY },
-+	{ LIVE_WITH_CHILD_MOUNT, LIVE_WITH_CHILD_MOUNT, JOIN, 0 },
-+	{ LIVE_WITH_CHILD_MOUNT, EXITED, EXIT_INIT, 0 },
-+	{ LIVE_WITH_CHILD_MOUNT, KILLED, KILL_INIT, 0 },
-+	{ EXITED, EXITED, CLONE, ESRCH },
-+	{ EXITED, EXITED, SHARE_UTS, EBUSY },
-+	{ KILLED, KILLED, CLONE, ESRCH },
-+	{ KILLED, KILLED, SHARE_UTS, EBUSY },
-+};
-+
-+static const char * const phase_name[] = {
-+	[NO_ROOT] = "no root",
-+	[ROOT_READY] = "root ready",
-+	[ROOT_WITH_CHILD_MOUNT] = "root and child mount ready",
-+	[LIVE] = "init live",
-+	[LIVE_WITH_CHILD_MOUNT] = "init live with child mount",
-+	[EXITED] = "init exited",
-+	[KILLED] = "init killed",
-+};
-+
-+static const char * const action_name[] = {
-+	[INSTALL_ROOT] = "mount(/)",
-+	[MOUNT_CHILD] = "mount(/mnt)",
-+	[CLONE] = "clone3(CLONE_INTO_RUNFD)",
-+	[SHARE_UTS] = "share_ns(UTS)",
-+	[JOIN] = "join",
-+	[EXIT_INIT] = "exit(init)",
-+	[KILL_INIT] = "signal(SIGKILL)",
-+};
-+
-+struct run_view {
-+	int pidns_error;
-+	int signal_error;
-+	int status_error;
-+	short events;
-+	uint32_t status;
-+};
-+
-+static int run_observe(const struct run *r, struct run_view *view)
-+{
-+	struct pollfd pfd = { .fd = r->fd, .events = POLLIN };
-+	int ns;
-+
-+	*view = (struct run_view) {};
-+	ns = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWPID);
-+	if (ns < 0)
-+		view->pidns_error = errno;
-+	else
-+		close(ns);
-+	if (syscall(__NR_pidfd_send_signal, r->fd, 0, NULL, 0) < 0)
-+		view->signal_error = errno;
-+	if (ioctl(r->fd, RUNFD_GET_EXIT_STATUS, &view->status) < 0)
-+		view->status_error = errno;
-+	if (poll(&pfd, 1, 0) < 0)
-+		return -errno;
-+	view->events = pfd.revents;
-+	return 0;
-+}
-+
-+static int run_check(const struct run *r, enum phase phase)
-+{
-+	uint32_t status = phase == KILLED ? SIGKILL : INIT_EXIT_STATUS << 8;
-+	bool live = phase == LIVE || phase == LIVE_WITH_CHILD_MOUNT;
-+	bool dead = phase == EXITED || phase == KILLED;
-+	int status_error = dead ? 0 : EAGAIN;
-+	int ns_error = live ? 0 : ESRCH;
-+	struct run_view view;
-+	int ret;
-+
-+	ret = run_check_uts(r, true);
-+	if (ret) {
-+		ksft_print_msg("%s: shared UTS lookup: %s\n",
-+			       phase_name[phase], strerror(-ret));
-+		return ret;
-+	}
-+	ret = run_observe(r, &view);
-+	if (ret)
-+		return ret;
-+	if (view.pidns_error != ns_error || view.signal_error != ns_error ||
-+	    view.status_error != status_error || view.events != (dead ? POLLHUP : 0) ||
-+	    (dead && view.status != status)) {
-+		ksft_print_msg("%s: pidns=%s signal(0)=%s poll=%#x status=%s (%#x)\n",
-+			       phase_name[phase], strerror(view.pidns_error),
-+			       strerror(view.signal_error), view.events,
-+			       strerror(view.status_error), view.status);
-+		return -EPROTO;
-+	}
-+	return 0;
-+}
-+
-+static int run_join(struct run *r, bool mounted)
-+{
-+	int error = 0;
-+	int status;
-+	int ret;
-+
-+	ret = run_spawn(r, &r->child, &error);
-+	if (ret || error)
-+		return ret ? ret : -error;
-+	ret = member_check(&r->child, false, mounted);
-+	if (ret)
-+		return ret;
-+	ret = member_reap(&r->child, &status);
-+	if (ret)
-+		return ret;
-+	if (!WIFEXITED(status) || WEXITSTATUS(status))
-+		return -EPROTO;
-+	return member_destroy(&r->child);
-+}
-+
-+/* Keep fixture errors separate from the syscall result the edge checks. */
-+static int run_apply(struct run *r, const struct transition *edge, int *error)
-+{
-+	switch (edge->action) {
-+	case INSTALL_ROOT:
-+	case MOUNT_CHILD:
-+		return run_mount(r, edge->action == INSTALL_ROOT, error);
-+	case CLONE:
-+		return run_spawn(r, r->init.pid ? &r->child : &r->init, error);
-+	case SHARE_UTS:
-+		if (ioctl(r->fd, RUNFD_SHARE_NSFD, r->uts) < 0)
-+			*error = errno;
-+		return 0;
-+	case JOIN:
-+		return run_join(r, edge->from == LIVE_WITH_CHILD_MOUNT);
-+	case EXIT_INIT:
-+	case KILL_INIT:
-+		return run_stop(r, edge->action == KILL_INIT);
-+	}
-+	return -EINVAL;
-+}
-+
-+struct model {
-+	enum phase phase;
-+	unsigned int seed;
-+	const struct transition *trace[ARRAY_SIZE(lifecycle)];
-+	unsigned int count;
-+};
-+
-+static int model_step(struct model *m, struct run *r, const struct transition *edge)
-+{
-+	bool mounted = edge->to == LIVE_WITH_CHILD_MOUNT;
-+	int error = 0;
-+	int ret;
-+
-+	if (m->count == ARRAY_SIZE(m->trace))
-+		return -ELOOP;
-+	m->trace[m->count++] = edge;
-+	ret = run_apply(r, edge, &error);
-+	if (ret) {
-+		ksft_print_msg("%s: %s\n", action_name[edge->action], strerror(-ret));
-+		return ret;
-+	}
-+	if (error != edge->error) {
-+		ksft_print_msg("%s: expected %s, got %s\n", action_name[edge->action],
-+			       strerror(edge->error), strerror(error));
-+		return error ? -error : -EPROTO;
-+	}
-+	ret = run_check(r, edge->to);
-+	if (ret || edge->error)
-+		return ret;
-+	if (edge->action == CLONE) {
-+		ret = member_check(&r->init, true, mounted);
-+		if (ret) {
-+			ksft_print_msg("read init report: %s\n", strerror(-ret));
-+			return ret;
-+		}
-+	}
-+	m->phase = edge->to;
-+	return 0;
-+}
-+
-+static int model_walk(struct model *m, struct run *r)
-+{
-+	unsigned int loop_seed = m->seed;
-+	int ret;
-+
-+	ret = run_check(r, m->phase);
-+	while (!ret) {
-+		const struct transition *loops[ARRAY_SIZE(lifecycle)];
-+		const struct transition *next[ARRAY_SIZE(lifecycle)];
-+		unsigned int nr_loops = 0;
-+		unsigned int nr_next = 0;
-+		unsigned int i;
-+
-+		for (i = 0; i < ARRAY_SIZE(lifecycle); i++) {
-+			const struct transition *edge = &lifecycle[i];
-+
-+			if (edge->from != m->phase)
-+				continue;
-+			if (edge->from == edge->to)
-+				loops[nr_loops++] = edge;
-+			else
-+				next[nr_next++] = edge;
-+		}
-+
-+		/* Exercise every self-loop in random order before advancing. */
-+		while (nr_loops) {
-+			i = nr_loops > 1 ? rand_r(&loop_seed) % nr_loops : 0;
-+			ret = model_step(m, r, loops[i]);
-+			if (ret)
-+				return ret;
-+			loops[i] = loops[--nr_loops];
-+		}
-+		if (!nr_next)
-+			break;
-+		ret = model_step(m, r, next[rand_r(&m->seed) % nr_next]);
-+	}
-+	return ret;
-+}
-+
-+static int model_run(struct model *m, struct run *r)
-+{
-+	uint32_t observed;
-+	int status;
-+	int ret;
-+
-+	ret = model_walk(m, r);
-+	if (!ret) {
-+		if (m->phase != EXITED && m->phase != KILLED)
-+			ret = -EPROTO;
-+		else
-+			ret = member_reap(&r->init, &status);
-+		if (!ret && m->phase == EXITED &&
-+		    (!WIFEXITED(status) || WEXITSTATUS(status) != INIT_EXIT_STATUS))
-+			ret = -EPROTO;
-+		if (!ret && m->phase == KILLED &&
-+		    (!WIFSIGNALED(status) || WTERMSIG(status) != SIGKILL))
-+			ret = -EPROTO;
-+		if (!ret && ioctl(r->fd, RUNFD_GET_EXIT_STATUS, &observed) < 0)
-+			ret = -errno;
-+		if (!ret && observed != (uint32_t)status)
-+			ret = -EPROTO;
-+		if (ret)
-+			ksft_print_msg("reap init: %s\n", strerror(-ret));
-+	}
-+	return ret;
-+}
-+
-+static void model_print_trace(const struct model *m, unsigned int seed)
-+{
-+	unsigned int i;
-+
-+	if (!m->count)
-+		return;
-+	ksft_print_msg("seed %u: ", seed);
-+	for (i = 0; i < m->count; i++) {
-+		const struct transition *edge = m->trace[i];
-+
-+		printf("%s%s", i ? ", " : "", action_name[edge->action]);
-+		if (edge->action == JOIN)
-+			printf("(marker=%s)", edge->from == LIVE_WITH_CHILD_MOUNT ?
-+			       "present" : "absent");
-+		if (edge->error)
-+			printf(" [expect %s]", strerror(edge->error));
-+	}
-+	putchar('\n');
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	unsigned int seeds[32] = { 0, 4 };
-+	unsigned int count;
-+	unsigned int i;
-+	int autokill;
-+
-+	ksft_print_header();
-+	if (argc > 2) {
-+		ksft_print_msg("usage: %s [seed]\n", argv[0]);
-+		return KSFT_FAIL;
-+	}
-+
-+	if (argc == 2) {
-+		unsigned long seed;
-+		char *end;
-+
-+		errno = 0;
-+		seed = strtoul(argv[1], &end, 0);
-+		if (errno || end == argv[1] || *end || argv[1][0] == '-' || seed > UINT_MAX) {
-+			ksft_print_msg("invalid seed: %s\n", argv[1]);
-+			return KSFT_FAIL;
-+		}
-+		seeds[0] = seed;
-+		count = 1;
-+	} else {
-+		ssize_t bytes = sizeof(seeds) - 2 * sizeof(*seeds);
-+
-+		if (getrandom(&seeds[2], bytes, 0) != bytes) {
-+			ksft_print_msg("could not read random seeds\n");
-+			return KSFT_FAIL;
-+		}
-+		count = ARRAY_SIZE(seeds);
-+	}
-+
-+	for (i = 0; i < count; i++) {
-+		struct model model = { .phase = NO_ROOT, .seed = seeds[i] };
-+		struct run run;
-+		int cleanup;
-+		int ret;
-+
-+		ret = run_create(&run, 0);
-+		if (!i && ret == -ENOSYS)
-+			ksft_exit_skip("runfd is not available\n");
-+		if (!i)
-+			ksft_set_plan(count + 1);
-+		ksft_print_msg("seed %u\n", seeds[i]);
-+		fflush(stdout);
-+		if (!ret) {
-+			ret = run_setup(&run);
-+			if (ret)
-+				ksft_print_msg("set up IDs and UTS: %s\n", strerror(-ret));
-+		}
-+		if (!ret)
-+			ret = model_run(&model, &run);
-+		cleanup = run_destroy(&run);
-+		model_print_trace(&model, seeds[i]);
-+		if (ret)
-+			ksft_print_msg("run failed: %s\n", strerror(-ret));
-+		if (cleanup)
-+			ksft_print_msg("cleanup failed: %s\n", strerror(-cleanup));
-+		ksft_test_result(!ret && !cleanup, "runfd seed %u\n", seeds[i]);
-+		if (cleanup)
-+			break;
-+	}
-+	if (i == count) {
-+		autokill = run_check_autokill();
-+		ksft_test_result(!autokill, "RUNFD_AUTOKILL final close: %s\n",
-+				 strerror(-autokill));
-+	}
-+	ksft_finished();
-+}
-+#endif
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..e131bf20dea4 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24597,6 +24597,16 @@ L:	linux-rdma@vger.kernel.org
+ S:	Maintained
+ F:	drivers/infiniband/ulp/rtrs/
+ 
++RUNFD INIT
++M:	David Howells <dhowells@redhat.com>
++M:	Jarkko Sakkinen <jarkko@kernel.org>
++L:	linux-fsdevel@vger.kernel.org
++S:	Maintained
++F:	Documentation/userspace-api/runfd*
++F:	include/linux/runfd.h
++F:	include/uapi/linux/runfd.h
++F:	kernel/runfd.c
++
+ RUNTIME VERIFICATION (RV)
+ M:	Steven Rostedt <rostedt@goodmis.org>
+ M:	Gabriele Monaco <gmonaco@redhat.com>
 -- 
 2.47.3
 
