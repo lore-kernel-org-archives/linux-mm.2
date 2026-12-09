@@ -1,94 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDD8C606A687
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E647606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b98SEFzI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2G2+7p5
 Received: by kanga.kvack.org (Postfix)
-	id 253866B05B4; Wed,  9 Dec 2026 12:40:15 -0500 (EST)
+	id 122C56B05B1; Wed,  9 Dec 2026 12:43:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 22B846B05B5; Wed,  9 Dec 2026 12:40:15 -0500 (EST)
+	id 0D4346B05B5; Wed,  9 Dec 2026 12:43:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1686C6B05B7; Wed,  9 Dec 2026 12:40:15 -0500 (EST)
+	id F2B3B6B05B6; Wed,  9 Dec 2026 12:43:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id E2C756B05B4
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:40:14 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 649FA120460
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:40:14 +0000 (UTC)
-X-FDA: 85525158348.30.2ABBE9E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id ABDE780007
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:40:12 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b98SEFzI;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id C209A6B05B1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:43:36 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5A0CBA0486
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:43:36 +0000 (UTC)
+X-FDA: 85525166832.02.CC8E638
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 99290140010
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:43:34 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g2G2+7p5;
+	spf=pass (imf09.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796838012;
-	b=JY8fsVtD6kJJysr+vGB6LupNmXMm1ztZ5c84PfTw4OUZEVPcYNCR6+7VEMyP/tR6jUp4Ip
-	mhqDwIpV+SU5gBuzEu7CYXAwAo1QIBo9fGxef7wn0J9XtvrrhVeZRTsvHkzAsA4tsBohCK
-	arkAB7omnLjjwjxnbJjI+DLi2XiDvGQ=
+	t=1796838214;
+	b=fBUASJoBcsthTtxVsXVX9ARENoEftlN0MH1IkFx3O4MZR04wvrRKgPhhn2O3qe8e8UM4Ma
+	AAOKzPgZXnOzw5gF4esFwoOCzbw/3ua9tHNf159Qfd81qZsoCmpgqyfhjQ4aqH1gqNmztH
+	h2+zeQCKoBZdjuHjRGq1sBAlapqkuJo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796838012;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796838214;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=utO9Hh3TF/AXbvYi5jxdpUYuxvSAd8dlBjKPmyT4vd0=;
-	b=48Tfzvc3IANSSLLk5n7SAI72ozQdxLFS05RIsRF3zKVWRRgDJwMhHuIEMzEarpfHstEgke
-	pVQcdIIp4qtmrJBMDVankVQSzSoweG3NE85bOzodKVpZkxnpu+2hDHV4JowcKEornkzvyP
-	Z97G5LnDOlswCB5rsl1Cvuh3M1rrxMs=
+	bh=6qAsWim50/6HtiTw0M3bycgmUAQ/WqkDKKFlKLCcNxE=;
+	b=l+3V+r5o4HBekGGgL0UIXRHJyJaQCJ0AXJpaPmdtMaWVJRg6kLTPKYgSz/jprMepUTdDC5
+	vCKYYEj/4PPWJ900t9zed8a8ocCv1hV/oHzzquH0yaqIYB7apyNt+7I8ytDQssiVMDAGQe
+	iW8bFjuUUgH+krzKCrbuEZnnGskAkhk=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b98SEFzI;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g2G2+7p5;
+	spf=pass (imf09.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 20ED261195;
-	Wed,  9 Dec 2026 17:40:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61CDD1F0092B;
-	Wed,  9 Dec 2026 17:40:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7500540562;
+	Wed,  9 Dec 2026 17:43:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAD0E1F0092B;
+	Wed,  9 Dec 2026 17:43:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796838011;
-	bh=utO9Hh3TF/AXbvYi5jxdpUYuxvSAd8dlBjKPmyT4vd0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b98SEFzIRTF+BTUXUab9FU3SsuMbNWzz1OZF54WAcKHYpAgYq6RMG7FQYgsBb5EmS
-	 k9bmFZU4OiwsF6STzzFU7L9yndOg9Sctj92NRK1swYTWGy563XkzfyCTHMcLKgKOVU
-	 A761dswSAdXys3ATpgUP3iewtMpO4a5nkrC0XOvlEFkwEzEHn4gG2D3Vy5WLcTjmDK
-	 /mzZZ/YfKinF4mzzXnEb4MuBTBUvY79GBrlgEZYjQaKMl6AniH2iFzj1f8GV38JO+s
-	 JGWm9JC66HbJHli07LTAcfNeHr2Sgfv55ITStwaKCnZpHaYZZphW6+A1X54WVYB2WY
-	 sK3wnIcqz2ZAQ==
-Message-ID: <sashiko-outbox-259304@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] selftests/mm: don't hardcode /mnt/huge in hugetlb
- cgroup tests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guilherme Pinto Barros" <bxrrosbusiness@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Muchun Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "David
- Hildenbrand" <david@kernel.org>, liam@infradead.org, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Shuah Khan" <shuah@kernel.org>, linux-mm@kvack.org
-In-Reply-To: <20261208173952.565813-1-bxrrosbusiness@gmail.com>
-References: <20261208173952.565813-1-bxrrosbusiness@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796838213;
+	bh=6qAsWim50/6HtiTw0M3bycgmUAQ/WqkDKKFlKLCcNxE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=g2G2+7p5J/IHiKGWeZLWM1E6TQq+4fbVtcIOzmw89LS6tCPdPpSte8Kb9Byl9Y3S8
+	 kEcbr/21gR+28w4uv6fbsWx5Lwe7oS9LxQXS9HzjHi0TsfnS1o+6yJDOOsWX/N3WnG
+	 NoqFmNJ1nBcUasIFOWOXpHz0YO+Gos4wY75oOzUfvNkeLtu7ragHxBFpsOHS++Rk8x
+	 apV1LpXgkb2JM57i6WeqvNcNqD30IDsMswQ3861docQNsmnlWVHlYXyUx1SgNYm79P
+	 bfKyqz7bPtx6hgguQDKabusqmyX9QUXxAnc3OE9Pocqv5RWQilUUWGYLA8cDvd7ZZs
+	 Aw6/LwYfAXHxA==
+Date: Wed, 9 Dec 2026 17:43:26 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: david@kernel.org, hughd@google.com, ziy@nvidia.com, liam@infradead.org, 
+	nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, 
+	lance.yang@linux.dev, usama.arif@linux.dev, kas@kernel.org, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the
+ kernel command line
+Message-ID: <axmNiIUpdt0W8bao@gremlin>
+References: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:40:10 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: ABDE780007
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
+X-Stat-Signature: dt9zpemyy4r364kimp4g7y4nsu83m6q6
 X-Rspam-User:
-X-Stat-Signature: 7ya5cx38uydr84c1ujwmox1ewf34nwce
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796838012-387369
-X-HE-Meta: U2FsdGVkX1/vhYUSrXAbt51XHgGeHIyzmSneSS/fXdeBbGFjiopKGu8X37CDRnJ9JMxPEcKZhuCuFIU4wBHkRcdSey+GHDQGS8FlzbaKgw8eUp62HMS1Js99rX+QSQAe9G1wYDxr3osb55En/7elETbSjRrQY3TquyMYkO2XWMsvB22O9OudnqZs1ezaLoUfKzuyY/zPSylaPpCzThxoLwrsIKVnbM6f0sba7xRl7JMWm9XfhTgdGT0AH9AAwGgKvWXZLjaexzlWtg9rso8RM+zcOQJxkJlaZCrs8RovGm69MFN3zhejX4yI9owpUUl/FL98h8RMuyEutTnd8IZ1N2OZRxXsbd4r8AW5RJ/6KBUyYunYk2aDje1OzF4CLuaknozK6DddbJ1u9HJJoAyv0SdWbvl5iusBhnOSEmxklr91RNobdHHvX/1+DRdyNmHuxWrVq43EWbT0xKIOvw8XOSK6wr7usq2nOPHuMOxREIJsq0s+I17yQ/k9C/tlzTAIpTc8I1bt3oEmfKD+LVyjJiEuLwB7QTqGqumx9SBfdN5FQNC5zB5icCRNBMnrrj50HysV7vfvJSrgl1sBNLNPs0+W/5wqW+4tZonAxfXHq314nrDLP46VmER4lf93V+ETMBz07q3ckj/hUMHZEnAEe40nDGtjN7KcNP+cYZB4XsCI2iMAXaRp4WnFG3SabE5tWLcTTUP+2mBcaxAIi9exnGDGN834rTV/0Nw1ZTGXjh18UiffuaE9QuERuJI76O5ofeLKMY4e2CrUURd4v4B4zLOUEoDp9I7Qo3AXXwG9yJ7fu3TF03Tjnwk3UMznLgyCssXf5owys5uos9j3nMr+4kBfv66W5gvMYd6AY/n5UEK50fHYsNU6Zg0UJ5g5oGFxgACAz2KFIzIsFBq2fkrGOgEfiaooFLnmZKDH5RdAEw0fjEr6jALHA3w+0emhd8QID5rBwewkODFpz5O4TOa
- JTdonJTH
- kfMJzvfywlozVl1fvb9TepqJrH75yzb3esH1AdEFx12kNXkxi7u/uwuOHJ16+/gfuTeCy9B1D/lsFAZhZNgmPgTVqE9PfRifhC4K3dpUUQiOJbG/qsextWPMKn2uBOX1VURGMBTCDFZfK6i3sHONk33Sde7zetfc68u7Eyvq2iL9/T6NKiuNpd5+jhD/+HSbhB0XsT0QWecmU8sk5znBSyjsOuvIPuTxKeE1ejvtW/jjpTeo7zPnf1dMKk6NaENcDfFtQ4bnzCbqBS11lZ/filJEva7Bqh1GHmRJdKOklYzwU3RqGAgmNRUmEyJFJum2NUgKABlh+5QmEdCDJIVwm8ukgTcVD3krhZdhcLDA7dAenvr3VAfNBXfrvC9ExqCIgmBDmvFqwTFMx7xyEu1zumZ8m2Eqq3chkNTYXtX5FqWf0WTm01ipzQbyJUxHKIlgks7zecAjeyxYUa7GGXcZ/3hDo2+TkJiJ79i5PmuJO3ddv/jUv4UyFO7UTZMvZeXGYCCOP6BHwFPmFQJobqvOAuFwxN16u1zEekA2K+tBJCs6xkWYp22SiE6YZ2ba3YwvsqM085PiUlkBKhPcJg6VJTWxfahroCobleyKXn+S9ACbe5vSJo0DaHA2dT4MOBIHw+bAqFNDkZm9AhVBTtEAIP2hp/QnnRIbP1uwdQtbTG+ihcPvWNId4oS7TZavTnQIIJAYKH4DKOpRWUOmQGAZWJcX4c1L4QNJwWIewXnQ0qH0HSQ7+1KNXA0At2lat+EHTFaxSFDx02+VSR/0=
+X-Rspamd-Queue-Id: 99290140010
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796838214-555140
+X-HE-Meta: U2FsdGVkX1+QpqGdxh/j42UA+wa1TCVqnCK1sG2fTfxHJ0lRreKF6VNRtk52DZuXQ2olQDqQ6xr4YPfQv4445YS9LNcyj7+FcyWP1B1YlNPPMOPj2uMNqiHdszyD87bvVYKV81BbRDjN61+mX7TbRIsOjNSoW6YLLNgyZb1Yx7IGVaPt/jBDCQRvWFl62m/flgo23FGF9gPj1EbQ7F4BLEbAEVwByP02GxJnO3AzM63xyYvD1p6fyiE7ZK/NqDGAPS6fpzaewtTW9sMFO2KMrbtpteoBnuw8FkBR6AlhCgawB+LNHLI8EfK7vHVuaP8ix8oBLhfEZRmCgJ16L7N62k3Fae1lUyDRbVIKtXDC2zeXFHck2mG3mfnAWWXeu/LBDs4uSSa6H1ZlB3o9SRB3J6a1XFjGK3PmdS0rOtAMYaemThPDUBKRvK7uPRd/rJvj6QLz52VIT7FJhazxP0fU8hTur6sbMyhgS9sSjCe+0tFH/UtVErMBDl0dNS/C/g20dLfqqeU6JG/btLFaftzC3tIxqyKn7XRcOyDMsqWJOHMo2O8waHUQXhUK/+eDA2gtUqe7j1JIJaFECJ12Dn3oOZyK+vpLRPTIEFX7nihNsTh/jLZyn9ojlfufwPRxa1m4k27BktHZ4f8AcrrT6++bbFhCC8E9+3rX3eAMpg8RPrYJn/rYfjNcEaXmtPiKPVCfecjExpze6u3rQWb05gdlEMTW5l+YVe8eK7fWhY2hAzEe4ca+v1Ah7t3Rh9KacvAPbTndW9DaUzGVUDaTQ0+x9s2DsCRHIP6CIkm+tPbYA8nZkSNQe1F9OlUIBELQr0u3skCF6+yjDmxVmYoPxWmAQx5kv2rCph4d7Ie/twswOgbY/NAASh7ZVLrtN+/mv+T+WkOpppkcV2yRsgUxtgbZoD1chSo7fc8qRtiF1cSnPnR50kKE++K8ndXlJz+Hov6AD6yP0sUjKMUqYubYTD6
+ 1yfwWFlN
+ T66Anx6SCyNDXSjnZboD4XzLyTocfPiasM/N/QL/2tXhOcfhxN5veM/xyuuSN6vIMpg5jSEwky+uLhM6TkUcUe4XITh9DxiQvssHzsjL8o1tf80KUybhpnxmc8+WM0MavHhbSXlLlcXfDmfWG9OjvkPg0mcsmAFeC76mp0HGDQEMnYd1YkDH6JOvI/sMRxGuMmjtPAQ32H4t2ExLT8G5upXBJQq0zTBBFKEjWXdd7nPqSGXFYJEQYiKQ56xVMLw/rcqXFk5qyVlmf9h8vE/6E+KtcaFQjHWoAEERa1iFLCo8f4kVs6KsYJwHIfKGmK6+RnI5jR2uSyCD5mvNrufcHY1Zdvwfon3XAVJYXME84EErac8xJwO1nUNUa4bkSRqHGoz3Lj9bBJ14nwZlnwQLQ6whezGmUWyQiPQ2oCCB/IjNi5sfNGC5LrMd8edelD31tOqZA8/vEiyUdvZdu6lUju7HYkiWxozoz4h6XE+nyTZgVY8x7c0O1RBlZ9nQS6PHYWyiaqXaVnVHz3CXbilpysElQQQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,139 +96,142 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] selftests/mm: mid-run rmdir and mkdir -p reuse of mktemp -d
-  directory
-- [Low] selftests/mm: unquoted huge_mnt expansions in
-  charge_reserved_hugetlb.sh
-- [Low] selftests/mm: missing Fixes trailer for hardcoded /mnt/huge bug
-  fix
-- [Low] selftests/mm: exit_cleanup() trap uses MNT before initialization
+On Wed, Dec 09, 2026 at 05:42:41PM +0800, Baolin Wang wrote:
+> Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
+> options are testing-only configurations and shouldn't be exposed via the
+> shmem kernel command line. Instead, they can only be configured through
+> the top-level 'shmem_enabled' interface now.
+>
+> So drop these debug options from the shmem kernel command line and update
+> the documentation to make this clear.
+>
+> [1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
+> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+
+Thanks :)
+
+The clanker points out that this was already all totally broken anyway. So if
+somebody sets transparent_hugepage_shmem=deny that's parsed in:
+
+start_kernel()
+  -> parse_args()
+    -> __setup()
+
+Which happens before:
+
+vfs_caches_init()
+  -> mnt_init()
+    -> shmem_init()
+
+Which does:
+
+	if (has_transparent_hugepage() && shmem_huge > SHMEM_HUGE_DENY)
+		SHMEM_SB(shm_mnt->mnt_sb)->huge = shmem_huge;
+	else
+		shmem_huge = SHMEM_HUGE_NEVER; /* just in case it was patched */
+
+So transparent_hugepage_shmem=deny would just end up as never before. Which is fun :)
+
+For force shmem_parse_huge() does:
+
+	if (huge == SHMEM_HUGE_FORCE &&
+		huge_shmem_orders_inherit != BIT(HPAGE_PMD_ORDER))
+		return -EINVAL;
+
+And huge_shmem_orders_inherit is still zero there unless thp_shmem= set it
+somewhere previously.
+
+I think probably worth mentioning that this was already totally broken here?
+
+But now we have an issue in that transparent_hugepage_shmem=deny previously
+would set shmem to never, but now it sets it to SHMEM_HUGE_DEFAULT, which could
+be set to e.g. always if CONFIG_TRANSPARENT_HUGEPAGE_SHMEM_HUGE_ALWAYS is set.
+
+I wonder in general whether it's worth having a shmem_parse_huge() failure
+fallback to 'never' rather than to the default?
+
+> ---
+> Note that this patch was split from a previous patchset [1], and renames
+> the parameter per Barry's suggestion.
+>
+> [1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.alibaba.com/
+> ---
+>  Documentation/admin-guide/mm/transhuge.rst |  4 ++--
+>  mm/shmem.c                                 | 12 ++++++------
+>  2 files changed, 8 insertions(+), 8 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
+> index b187d618452f..0a8265d1cb55 100644
+> --- a/Documentation/admin-guide/mm/transhuge.rst
+> +++ b/Documentation/admin-guide/mm/transhuge.rst
+> @@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its policy will default to
+>  Similarly to ``transparent_hugepage``, you can control the hugepage
+>  allocation policy for the internal shmem mount by using the kernel parameter
+>  ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
+> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
+> -``never``, ``deny``, and ``force``).
+> +four valid policies for shmem (``always``, ``within_size``, ``advise``,
+> +``never``).
+>
+>  Similarly to ``transparent_hugepage_shmem``, you can control the default
+>  hugepage allocation policy for the tmpfs mount by using the kernel parameter
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index b40ab9dd3671..a233b18ab38d 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -675,7 +675,7 @@ static unsigned int shmem_huge_global_enabled(struct inode *inode, pgoff_t index
+>  	}
+>  }
+>
+> -static int shmem_parse_huge(const char *str)
+> +static int shmem_parse_huge(const char *str, bool allow_deny_force)
+>  {
+>  	int huge;
+>
+> @@ -690,9 +690,9 @@ static int shmem_parse_huge(const char *str)
+>  		huge = SHMEM_HUGE_WITHIN_SIZE;
+>  	else if (!strcmp(str, "advise"))
+>  		huge = SHMEM_HUGE_ADVISE;
+> -	else if (!strcmp(str, "deny"))
+> +	else if (!strcmp(str, "deny") && allow_deny_force)
+>  		huge = SHMEM_HUGE_DENY;
+> -	else if (!strcmp(str, "force"))
+> +	else if (!strcmp(str, "force") && allow_deny_force)
+>  		huge = SHMEM_HUGE_FORCE;
+>  	else
+>  		return -EINVAL;
+> @@ -5920,7 +5920,7 @@ static ssize_t shmem_enabled_store(struct kobject *kobj,
+>  	if (count && tmp[count - 1] == '\n')
+>  		tmp[count - 1] = '\0';
+>
+> -	huge = shmem_parse_huge(tmp);
+> +	huge = shmem_parse_huge(tmp, /*allow_deny_force=*/true);
+>  	if (huge == -EINVAL)
+>  		return huge;
+>
+> @@ -6047,7 +6047,7 @@ static int __init setup_transparent_hugepage_shmem(char *str)
+>  {
+>  	int huge;
+>
+> -	huge = shmem_parse_huge(str);
+> +	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+>  	if (huge == -EINVAL) {
+>  		pr_warn("transparent_hugepage_shmem= cannot parse, ignored\n");
+>  		return huge;
+> @@ -6062,7 +6062,7 @@ static int __init setup_transparent_hugepage_tmpfs(char *str)
+>  {
+>  	int huge;
+>
+> -	huge = shmem_parse_huge(str);
+> +	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+>  	if (huge < 0) {
+>  		pr_warn("transparent_hugepage_tmpfs= cannot parse, ignored\n");
+>  		return huge;
+> --
+> 2.47.3
+>
+
 --
-
-commit 90cf8b6c98426c1cfdfe37ab3c49c0f7bef13f35
-Author: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-
-> selftests/mm: don't hardcode /mnt/huge in hugetlb cgroup tests
->
-> charge_reserved_hugetlb.sh and hugetlb_reparenting_test.sh mount
-> hugetlbfs on /mnt/huge, which they create first. When / is read-only,
-> as in a virtme-ng guest, mkdir fails and the tests fail:
->
->   mkdir: cannot create directory '/mnt/huge': Read-only file system
->
-> Use a directory created with mktemp -d instead, as both scripts already
-> do for the cgroup mount point, and remove it on exit from the existing
-> trap, now moved into a function. Its commands can fail when nothing is
-> mounted, so ignore their errors, as charge_reserved_hugetlb.sh has
-> set -e enabled by then. Also use the variable in the one place of
-> hugetlb_reparenting_test.sh that still had /mnt/huge written out.
->
-> In charge_reserved_hugetlb.sh, only unmount when the directory is a
-> mount point, since it now exists before the first mount.
->
-> Signed-off-by: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-
-[Severity: Low]
-This fixes test failures on read-only root filesystems and the remaining
-hardcoded /mnt/huge path in hugetlb_reparenting_test.sh.  Should this
-include:
-
-  Fixes: 29750f71a9b4 ("hugetlb_cgroup: add hugetlb_cgroup reservation test=
-s")
-
-> diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tool=
-s/testing/selftests/mm/charge_reserved_hugetlb.sh
-> index ca84c353e28fe..600125605871d 100755
-> --- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-> +++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-
-[ ... ]
-
-> @@ -65,10 +71,10 @@ function cleanup() {
->      echo $$ >$cgroup_path/tasks
->    fi
->=20
-> -  if [[ -e /mnt/huge ]]; then
-> -    rm -rf /mnt/huge/*
-> -    umount /mnt/huge || echo error
-> -    rmdir /mnt/huge
-> +  if mountpoint -q "$huge_mnt"; then
-> +    rm -rf "${huge_mnt:?}"/*
-> +    umount $huge_mnt || echo error
-> +    rmdir $huge_mnt
->    fi
-
-[Severity: Medium]
-Does removing the mktemp -d directory mid-run introduce a /tmp symlink race
-in both scripts?
-
-Previously /mnt/huge lived under root-owned /mnt, whereas mktemp -d creates
-a private directory in world-writable /tmp.  Removing it in cleanup() and
-cleanup_hugetlb_memory() (and in hugetlb_reparenting_test.sh's cleanup(),
-before setup() sleeps for 1 second) releases ownership of that path while
-later setup calls recreate and mount on the same path with mkdir -p.
-
-With the default fs.protected_symlinks=3D0, an unprivileged local user can
-plant a symlink at the freed path so subsequent root mount, umount, or
-rm -rf calls operate on an arbitrary target directory.  Keeping the mktemp
-directory intact until exit_cleanup() removes it, and dropping the mid-run
-rmdir and mkdir -p calls, would avoid the race.
-
-[ ... ]
-
-> @@ -326,11 +332,11 @@ function run_test() {
->=20
->    setup_cgroup "hugetlb_cgroup_test" "$cgroup_limit" "$reservation_limit"
->=20
-> -  mkdir -p /mnt/huge
-> -  mount -t hugetlbfs -o pagesize=3D${MB}M none /mnt/huge
-> +  mkdir -p $huge_mnt
-> +  mount -t hugetlbfs -o pagesize=3D${MB}M none $huge_mnt
-
-[Severity: Low]
-Should $huge_mnt be quoted here and in cleanup(), cleanup_hugetlb_memory(),
-and run_multiple_cgroup_test()?  mktemp -d honors TMPDIR, so unquoted
-expansions undergo word splitting and globbing if TMPDIR contains spaces or
-metacharacters.
-
-> diff --git a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh b/too=
-ls/testing/selftests/mm/hugetlb_reparenting_test.sh
-> index 811912ae7d975..39891e17b9d4e 100755
-> --- a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
-> +++ b/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
-> @@ -12,7 +12,12 @@ if [[ $(id -u) -ne 0 ]]; then
->  fi
->=20
->  nr_hugepgs=3D$(cat /proc/sys/vm/nr_hugepages)
-> -trap 'echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages' EXIT INT TERM
-> +function exit_cleanup() {
-> +  umount "$MNT" 2>/dev/null || true
-> +  rmdir "$MNT" 2>/dev/null || true
-> +  echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
-> +}
-> +trap exit_cleanup EXIT INT TERM
-
-[ ... ]
-
-> @@ -48,7 +53,7 @@ else
->      do_umount=3D1
->    fi
->  fi
-> -MNT=3D'/mnt/huge'
-> +MNT=3D$(mktemp -d) || exit 1
-
-[Severity: Low]
-Can exit_cleanup() unmount and remove an unrelated directory if MNT is
-already set in the environment?
-
-The trap is registered before MNT is assigned, and the cgroup checks in
-between can exit early (for example via exit $ksft_skip when a required
-controller is unavailable).  Creating MNT before installing the trap, as
-charge_reserved_hugetlb.sh does, avoids acting on an inherited MNT value.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208173952.5658=
-13-1-bxrrosbusiness@gmail.com?part=3D1
+Cheers, Lorenzo
 
