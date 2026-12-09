@@ -1,91 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 932D2606A335
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:41:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4378F606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:43:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AAyfPR2n
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=lRqwgi0P
 Received: by kanga.kvack.org (Postfix)
-	id 65C596B05BE; Wed,  9 Dec 2026 04:41:04 -0500 (EST)
+	id 59E1C6B05BC; Wed,  9 Dec 2026 04:43:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 60DEB6B05CF; Wed,  9 Dec 2026 04:41:04 -0500 (EST)
+	id 575736B05C2; Wed,  9 Dec 2026 04:43:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 523426B05D0; Wed,  9 Dec 2026 04:41:04 -0500 (EST)
+	id 4B2BD6B05CE; Wed,  9 Dec 2026 04:43:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 2C34D6B05BE
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:41:04 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 782C1A035C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:41:03 +0000 (UTC)
-X-FDA: 85523950806.26.16C9925
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 9EF2AC000B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:41:00 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=AAyfPR2n;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf28.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.4 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 2832E6B05BC
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:43:10 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 10DD5A7D59
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:43:09 +0000 (UTC)
+X-FDA: 85523956098.13.D74A006
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 8C746A000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:43:04 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=lRqwgi0P;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf25.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.118 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796809261;
-	b=VEwZp5fpJqYlbwQ2UQO9jMkGmwL/HFC+fWwJlFK+8xQKIZDhsO6fNwtoRvBXToYXGom0mG
-	rCRGQFPn8rQGNhNE0zBunFfj+leJ2OCnFDI02IRPY3T8gfXcEGJTbLWBzTvs34n0ts/D1i
-	1NOZQT7DlQe4oUCuNVR8kNrX6AWg9Ck=
+	t=1796809387;
+	b=QLWX0L7Y5pr46Y8UPjvSjVESrniWLReYoWLMBQhHGPR92Ln08X4m/QccWRpuE/rD/JyLI0
+	nnMBYzty7olT48rljuXi5pLk/N4TM2ZdWYpqCU472E6/0mXx9yv8gKG5bqpnlHI4fPxMig
+	7izl0iFOeNvdAeYNFZeC9K7Xgxs+/fQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796809261;
+	s=arc-20220608; t=1796809387;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=5f4unJmf3BJoMd9k07bYWZcRfYawj0f+OVGECuhS3dc=;
-	b=Pi+Cojf/mpPynBXEYUDRlnkDQA9at4A0JwcOeRkmycsx60/VDj62thHOuY86XfH5RGgT6y
-	WImJ+pCmr7UC3gnfVViZN5aWOQB7gv8B6cPJPd7DBHTTJlL3m+aKsDOsFHF2YeDpZKlED/
-	ab3MKCCzsTTpqADa8Js+GS8vbKRfX2U=
+	 in-reply-to:references:dkim-signature;
+	bh=UEakQmvokAQK7D7tfn30ObvvruxFjlCVMk1EEUp2ZXo=;
+	b=zDa09Ezl8tZO0bDlfof8o3DOVajzhaU5emXbwKtlU2bh3HLQoQeLFdOZX1IM3CCvTh7HVT
+	yLigTW2s6FOwMbPQeMSv5v5ewWbAg8UCGvgirHsgOM8yzUEd4vs8/pcsKGPxTE+X7Nxqtd
+	fBvclUwKEnEJk3HhUplYQGc2b/wrqFY=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=AAyfPR2n;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf28.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.4 as permitted sender) smtp.mailfrom=liujinlong176@163.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=5f
-	4unJmf3BJoMd9k07bYWZcRfYawj0f+OVGECuhS3dc=; b=AAyfPR2nFaaklYBCn+
-	KXEB53JdX9sc4kJYmm/uo0d+aH41NEJiuc9CgxB97C9RiYH9VmSzbRFLfZzIqJnp
-	7ZmJJT2toe6kSsOCw8spyz05MxmqYpdWxrhIbYrhjt3Ns5J3KlmPdL10HPVcIlHB
-	PYIETdttpb1NWGXHbjWJeuLDE=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnb1IfIhlrCwZ7OQ--.210S2;
-	Wed, 09 Dec 2026 17:40:48 +0800 (CST)
-From: liujinlong176@163.com
-To: sj@kernel.org
-Cc: akpm@linux-foundation.org,
-	damon@lists.linux.dev,
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=lRqwgi0P;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf25.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.118 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796809381; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UEakQmvokAQK7D7tfn30ObvvruxFjlCVMk1EEUp2ZXo=;
+	b=lRqwgi0P4DskEE/t8OHwDlYaiGU6x2zwkHQS83K73lunDHbNW+Dqh1sRc0LDgZkVYfzGRGwmktvCjEEE0oK/siBzxvZZrSZqHH21KlhhzbNGb2WJhOXB81mrgtfptrQR2O82Mvcv7AjDr0bAg8ZhLi4QUc8yOyv0EJPdT9UjfNw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGtMf9G_1796809376;
+Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGtMf9G_1796809376 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 17:42:59 +0800
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+To: david@kernel.org,
+	hughd@google.com,
+	ziy@nvidia.com
+Cc: liam@infradead.org,
+	nico.pache@linux.dev,
+	ryan.roberts@arm.com,
+	dev.jain@arm.com,
+	baohua@kernel.org,
+	lance.yang@linux.dev,
+	usama.arif@linux.dev,
+	kas@kernel.org,
+	ljs@kernel.org,
+	baolin.wang@linux.alibaba.com,
 	linux-mm@kvack.org,
-	liujinlong <liujinlong176@163.com>
-Subject: Re: [PATCH] damon/lru_sort: fix div-by-zero from invalid active_mem_bp
-Date: Wed,  9 Dec 2026 17:40:46 +0800
-Message-Id: <20261209094046.878014-1-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261209091543.846766-1-liujinlong176@163.com>
-References: <20261209091543.846766-1-liujinlong176@163.com>
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the kernel command line
+Date: Wed,  9 Dec 2026 17:42:41 +0800
+Message-ID: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnb1IfIhlrCwZ7OQ--.210S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTREFAlUUUUU
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5wCxxGsZIiDmuQAA39
-X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 8C746A000B
+X-Stat-Signature: 38et5iqgpwphhe97sbrie7y49hm73yqw
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: bkj9euey78ajtuzg6mf1dc4g9xy4dibr
-X-Rspamd-Queue-Id: 9EF2AC000B
-X-HE-Tag: 1796809260-619958
-X-HE-Meta: U2FsdGVkX19q2jZL5m9d4eyrkW6mwxDZ3athjM9YMqATKM15g+hILMg4lbSiBy5+9zJ0m5qeK9yesngmvQCe1El6t0R3vrgnh7m7d0AbR5UCQooPp2jA+JNyddsuA4/Tvh5gHypk0L8Kp82G6ReuYSAU5I2qKEVhxloXDHlt+AZH5BrQhB2LY96cIiSyswSzgfluN2YQ9jDQ/+Hx6VkvI4cZ4hFGBJqZIYhEoZ+oJwg79/6qjgPXKL3hnRf9Q1s8IxCvIBivXrL5BTXqdlS3c6paRXiCvEqB+n5nLNkC+zQ/OFgMQ9GNJk+qkfY2KZwQ837z5vF5+puFrRr1/FzKLy2PMU5Kz+aO/PdQbTH2G2PHwObA0+8+gS+TUQBXk074K1tEIMYUiYmSM0FPV2yqIz0Jt/VikwezPPhQj5kkJunqdid+MtYFxsg79e/uJ20mvAKbdf170CFTv/R/y20WI8vzek640e1kZvCHmesVGX6WiuVrrOMqRk5G+rBbKdeBcpDmCYM0Q9gHPz7JQDbHzwo1g/mQr2bwnw6rz9pnhtaZ8SHG0sTiDlgkDZPYIsvHy4J7WJx7FKyyBu9KCiy8eEz5KQcezPxwgfVuu8VgJND6v9ySHk3et15O24fKwNfdqLHiAJKUVCH1ZVsQrymDDRN4QgeDXIrZ9uo/t3st0u6pxJpPWOrHepB+F3cthb4PWOdm4PsFrcwFd6B7Nrd4IatEUVvNxGV8F8XrvFh1ADxJo4giKOeuHgs4ig4ScmTuVsqDUk6KSkfysrw2KUE4kNGGr295omA7cgGEHlnJ58sp6u26s54dZ97UlpGRFiV53M1QjHXYZ3MO1IZfN7uB1kW4HRdiE4eE+0eRR1r5jct2B4sqg/qQZuXJg3X87UREj7Z59qr0YL3tDo+dBwzTlx1gzBgE5VyFe5zLY2VPeQqp2ZD6xJIxzAnYwhK4IWCw25fTlIt7DMLRC338kVb
- EYC7aJNZ
- emnUfNRi4PP5xPgSef0g+tblz05hdw6avNWxeV06+EWfR83iIMTma1XnuEOn/psOQLe/fK9+3GZRhA1D4cPFgGbGG5tBI1Ys/aHkokQxCqd4F/psazKccALkvWP/3aFRigthP8Fn2LP/rFJdKqQ/9kVFxQ16ZbYnAucZwIdVh3CtwZgjIY1Tz+c0jeouht7mBGnIIoh+MQ8gIZCNKtGNtyI21LR3gevFvVJph3FMyUGNZgpKC8fiR5B381c9/owawCsowEmuadXMp5q1/E0oSxuc5UN7VDYtodkPs0L/JHDJIjjIFAAT7Xv+UggGx23u2P4F/VF/pjj09vZbtIgaCMWAtQvD7wx0cgPaX1zWfVpqGdDywcg6/qxK4bTFHAtynpS5prFoQomnjsaexASrh2S10brLoXaoDNx3P5mO/wuCaHyFB5WAPBm8RVSws4YEQOW9IN28eraVqUPE/M/y4BWAHW6AOEIZTfxF3qAe+bja+MLqe9rh0XjEXt6mpel6Pr5v+306lwW/W6nuYLRKG6xsQyw==
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796809384-374195
+X-HE-Meta: U2FsdGVkX1+hl80tlBMvNsy9fWCuIYJcxn6o+C+yU2QT22YSURcJjSbAPVYGs7ZYJt2/bwGbcVfYUlH2bR6zzEhi+0bcEvkYNWik1F/LxvcStmZdb/R4fkwGzV+D6hQvFVY+7tSLDPQeYrkNGjEaaH85+t8Ca0G6o+Gu7v0NXAf8qvw3XNE/P09PBZfYNjwkBrMmIoMmp16sUb9ADZsU70BNCQH3xWbg2jh7ZSu4pppNnZ2ZZKWA59O2/uVyitXIEQ8z4QNwqY6ZhXU1s2kEpbM7al9JjhtGFrKQg/XCfl8Uf+Hv0Bbct3y0S7aT/CKVA4MnBLtwz9huPCr6PNPpTVx5J29IB9bqAYxpL1rMGEDqrMvSTEjxcgzenJDwRnc1vbIxrYOeqvpsxYQtDYoOPYv9z4SReIfGeXu63+ZmkmPi5NVWDUDp+BldqEODzeGVoHPQZcylXtms1+HQEXxh7m5PD+Dq6o5sgxQPpspDswG1Z7qlHzFFTxToOSIN2hkbQTTti7GTmqijjdDCP+l/ki8JGQWgtjaT09PSImMpr2yBg4EEjpAK3ESm84h9KE3BXblSHFVWzPbogbZSg9qR8dClqGRiy1yIBDzSFlrxsapSSTQZPHgExPRsP1m8aqVYPib10gHDb600AsKlyXOGVjwJe5ZMzZhAI8CvSrV82rCc5YsDqvh8gWsFLBfYtii6VNFfGTXiMMEV1FGLyOIooFgVIyo8KUL8EP1l8MlfB6wo42Sd9OEAWvMxCljTnte3NVt3wiGtsaMF7EJO6aA4RYEI0xAI0vT4hZJSyCKF2ID/s3aU4IAtbFTZHFLyKWHYseKTBTM/62nJu5IuuKb1BtC1wDTPwbwRq7UC39emHy2vgnQ9B6NLZgKQHstLLCBLTF6S39SQ9UjETrOvH2NuhSHOiwvPZcCl6yf/vzKZBRobNNoHto8WBXY5xPR5IwDAXEsbKXZF5wPGroip0u+
+ 6tsUs+84
+ AWdAiJHrzQdSAEPqVkmwnu/WUfS72Z+ojhCXTU+woA/3MT7n/DjujyNis/ZtXlOnKC/uclZ9yLL/9366MI3f5G/wCMnI1cWlhu2mtClLhxjXj1CJGtCScc8Z6w98Emv10lc3Tl2m43AJz1fC5ylx0On+f8qG9ny4xa/Y9Lp/hQBYALdGUdhrvTnUq6Z0LiT6SIM9Gu8O3BlJgQaMXWq1SSffIZLepJqc1Jg96UnaSvgGHom5YJVcjFFuNw3PgIBalbOkObMa2LNZQ5NOhjoERIbPq5ByY2lKavNUcrXx3OaL1bmDa2/qngF9q+qxBFXqA8EVgEZKjOJkNLuQDaqbGyQl6RxTWHIQfaXKFJSiiKQ6x28nT5u5wMC9nPT8G8MMp0/h9R2GE+5DnrySFo/kXZMaVw5lAzByIr8Aq7FcIJYmUatE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,20 +99,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: liujinlong <liujinlong176@163.com>
+Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
+options are testing-only configurations and shouldn't be exposed via the
+shmem kernel command line. Instead, they can only be configured through
+the top-level 'shmem_enabled' interface now.
 
-Please drop this patch.
+So drop these debug options from the shmem kernel command line and update
+the documentation to make this clear.
 
-The div-by-zero panic described in the commit message cannot
-actually occur.  Commit 610c4438fb66 ("mm/damon/core: error
-damos_commit_quota_goal() for zero target_value") added a
-zero-target_value check in the core layer, which catches the
-wrapped value before it reaches damos_quota_score().
+[1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
+Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+---
+Note that this patch was split from a previous patchset [1], and renames
+the parameter per Barry's suggestion.
 
-The exact same check in lru_sort.c was also intentionally reverted
-by SJ Park in dd07497616f2 ("Revert "mm/damon/lru_sort: error out
-for >10000 active_mem_bp"") after the core check was added.
+[1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.alibaba.com/
+---
+ Documentation/admin-guide/mm/transhuge.rst |  4 ++--
+ mm/shmem.c                                 | 12 ++++++------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-I apologize for the noise.
+diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
+index b187d618452f..0a8265d1cb55 100644
+--- a/Documentation/admin-guide/mm/transhuge.rst
++++ b/Documentation/admin-guide/mm/transhuge.rst
+@@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its policy will default to
+ Similarly to ``transparent_hugepage``, you can control the hugepage
+ allocation policy for the internal shmem mount by using the kernel parameter
+ ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
+-seven valid policies for shmem (``always``, ``within_size``, ``advise``,
+-``never``, ``deny``, and ``force``).
++four valid policies for shmem (``always``, ``within_size``, ``advise``,
++``never``).
+ 
+ Similarly to ``transparent_hugepage_shmem``, you can control the default
+ hugepage allocation policy for the tmpfs mount by using the kernel parameter
+diff --git a/mm/shmem.c b/mm/shmem.c
+index b40ab9dd3671..a233b18ab38d 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -675,7 +675,7 @@ static unsigned int shmem_huge_global_enabled(struct inode *inode, pgoff_t index
+ 	}
+ }
+ 
+-static int shmem_parse_huge(const char *str)
++static int shmem_parse_huge(const char *str, bool allow_deny_force)
+ {
+ 	int huge;
+ 
+@@ -690,9 +690,9 @@ static int shmem_parse_huge(const char *str)
+ 		huge = SHMEM_HUGE_WITHIN_SIZE;
+ 	else if (!strcmp(str, "advise"))
+ 		huge = SHMEM_HUGE_ADVISE;
+-	else if (!strcmp(str, "deny"))
++	else if (!strcmp(str, "deny") && allow_deny_force)
+ 		huge = SHMEM_HUGE_DENY;
+-	else if (!strcmp(str, "force"))
++	else if (!strcmp(str, "force") && allow_deny_force)
+ 		huge = SHMEM_HUGE_FORCE;
+ 	else
+ 		return -EINVAL;
+@@ -5920,7 +5920,7 @@ static ssize_t shmem_enabled_store(struct kobject *kobj,
+ 	if (count && tmp[count - 1] == '\n')
+ 		tmp[count - 1] = '\0';
+ 
+-	huge = shmem_parse_huge(tmp);
++	huge = shmem_parse_huge(tmp, /*allow_deny_force=*/true);
+ 	if (huge == -EINVAL)
+ 		return huge;
+ 
+@@ -6047,7 +6047,7 @@ static int __init setup_transparent_hugepage_shmem(char *str)
+ {
+ 	int huge;
+ 
+-	huge = shmem_parse_huge(str);
++	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+ 	if (huge == -EINVAL) {
+ 		pr_warn("transparent_hugepage_shmem= cannot parse, ignored\n");
+ 		return huge;
+@@ -6062,7 +6062,7 @@ static int __init setup_transparent_hugepage_tmpfs(char *str)
+ {
+ 	int huge;
+ 
+-	huge = shmem_parse_huge(str);
++	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+ 	if (huge < 0) {
+ 		pr_warn("transparent_hugepage_tmpfs= cannot parse, ignored\n");
+ 		return huge;
+-- 
+2.47.3
 
 
