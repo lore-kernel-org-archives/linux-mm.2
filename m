@@ -1,92 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE44E606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20E39606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:15:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBTuiboN
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BSql7hxp
 Received: by kanga.kvack.org (Postfix)
-	id A2F0B6B05B0; Wed,  9 Dec 2026 01:15:08 -0500 (EST)
+	id 241AE6B05B5; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9DFCA6B05B3; Wed,  9 Dec 2026 01:15:08 -0500 (EST)
+	id 219446B05B7; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8F5936B05B4; Wed,  9 Dec 2026 01:15:08 -0500 (EST)
+	id 12EAB6B05B6; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A7A346B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:15:07 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 006C31A02F1
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:15:06 +0000 (UTC)
-X-FDA: 85523431854.28.5444E7C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 5A88E1C000F
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:15:05 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cBTuiboN;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D3B686B05B4
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:15:31 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 1B54414030C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:15:31 +0000 (UTC)
+X-FDA: 85523432862.23.A7893B6
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 450982000C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:15:27 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=BSql7hxp;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf03.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796796905;
-	b=MM1HR8t06GGYqb35upwPncM4ua/iuJlWPR7DWOBZx0o4/HleZY0QmA/hkdfNa/n/bpfyWg
-	U9jizRKRY56RbG/hKqRbCTZ7HExstQEOHsk5pPM4N9pacgJIkfkXoqMvw6jmOHGVALaVuq
-	EpwyFMRd6L0Q7yScQwchq/JrEK7fG4Q=
+	t=1796796929;
+	b=REmXAlANELQS1IhOPiFWVJUlMV3vIKufejXvarrOT2wjGaZWC56MKAhvn99HRBConEzAjP
+	BB1Ofba82sod+B7W0EkhNjI26D3TJCn04PCLNSDe0gfSrffW0FmF4cSUiwZsgI23Q14qZY
+	8RA6ylBKFsrOfnN/wMb0lceYqF40UNo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796796905;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796796929;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kvDb3u6Q4inJtR8tCAXxnD6x6wClZQ85tqzHZDaCXbw=;
-	b=MIrwQ6M5mEQOjXeyshTPVqGC2QoNmfVaUgFGGcPK/Iqf8bwW8RovnELJ1QMiUjHsqD86mX
-	J4Ff3aONUuVO086Ti+tA6G4qxiBhW9g9M9jhKoYILNQBrgScxFlGq/x9RY855V7MQNIPuF
-	T3Ltb4xEObm5/p/WLVI9ZmQyKNuo5wE=
+	bh=W1MPpDqPYQiiC/J+nl1y3BU1hMQYg1mrznvFWAMelsk=;
+	b=ZF9FPkaDYCI+to1YMmXzm+OoKmVdUUw4c+UlTt3XHRy8+Y6OBQ3WDp0dh4NDLvBGQCAQzb
+	IRUauU6of0NsfYM3bvfDzcdC7mPU6qPKEHD/TGsTfFGdV/hfB65aWjh4qiYzxKpTc1YrIk
+	vZ908CLrulv6vumXI+eojDOHPGzlZFI=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cBTuiboN;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CA24660DB3;
-	Wed,  9 Dec 2026 06:15:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2767C1F0092B;
-	Wed,  9 Dec 2026 06:15:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796796904;
-	bh=kvDb3u6Q4inJtR8tCAXxnD6x6wClZQ85tqzHZDaCXbw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cBTuiboNWDMHd9vwbl41mrDHAcvRNydMw2pML45BkjXYe9GEfAZKTeHTjKS7BFCDX
-	 YHlDupo2W71ucGkJ/HMx8c575DCGGqQuTWsnYiXS2J+T+sjnUm8qPXz/dLPPe++QGM
-	 cSCpcLpYD+jJUugVqEFofMe/XZObacZlnVIWIS+miNGiyjEhPR86UFTGcS45HdxBUZ
-	 x90MSQfChR36p4CvNC6HYCtpFEkvajCysiNf3nrOXcgN0i4jWMnz8NNMLCBwDZblZz
-	 8EP921DGROe3NRpPiebWOpYQrUjBz8YkpeyiEX/ezEAdL8wyYE1mMf7d/lk1WCUQQn
-	 q0mZSA19adEJA==
-Message-ID: <sashiko-outbox-258099@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] selftests/mm: check mprotect return values in
- soft-dirty test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Warren Xiong" <warren.xiong@ugreen.com>, akpm@linux-foundation.org, david@kernel.org
-Cc: liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, shuah@kernel.org, linux-mm@kvack.org
-In-Reply-To: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
-References: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf03.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=BSql7hxp;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf03.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=W1
+	MPpDqPYQiiC/J+nl1y3BU1hMQYg1mrznvFWAMelsk=; b=BSql7hxpkW7HmC077I
+	u5wxhakISBfetAvAXX4dLSypJbza1KwUNA+M7UBsTH4kqPLCliQvZp6djZr44d25
+	z0yHlX87SvmadBAlnxQ91O9qTmLvA36/icHyMEYwk2RkZHaqJZWTA4NcP09ZN6TZ
+	grJ29EI/H0g92C87k8pQqSAKE=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wC3vxjk8RhrsvB7Mg--.15698S3;
+	Wed, 09 Dec 2026 14:15:02 +0800 (CST)
+From: liujinlong176@163.com
+To: aliceryhl@google.com
+Cc: liam@infradead.org,
+	linux-mm@kvack.org,
+	rust-for-linux@vger.kernel.org,
+	liujinlong <liujinlong@kylinos.cn>
+Subject: [PATCH v3 2/2] rust: mm: refactor zap_vma_range() to use contains_range()
+Date: Wed,  9 Dec 2026 14:14:59 +0800
+Message-Id: <20261209061459.361239-2-liujinlong176@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261209061459.361239-1-liujinlong176@163.com>
+References: <20261209061459.361239-1-liujinlong176@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:15:03 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 5A88E1C000F
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wC3vxjk8RhrsvB7Mg--.15698S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar1xWF4rKFy3CFyxArWfAFb_yoW8Gw1Dpr
+	WDGa15Krs8uF1DCwsFvF18Xa45Cws8XF4rJF4DAw45CF15Ar17urWDKF1F9r1vvr4Iq3ya
+	9FyDZw4ayw18uFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbHUgUUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5waWqWsY8eY5ngAA3d
+X-Rspamd-Queue-Id: 450982000C
+X-Stat-Signature: p8ezpxoufjouhnyhktwbidu9sff64fyj
 X-Rspam-User:
-X-Stat-Signature: 3epoar67ejdq9xa49f7kg8tpqazoc9bg
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796796905-44405
-X-HE-Meta: U2FsdGVkX19qhnes3ngKnXpiYL4v74vvuTXGzn5B7QqLPnwa4pJPtVfEGswRGV38Jpa6x5c+UwekgiDdn2AHWv1KkEasZXEC7iJe9w94hAO8wVDTesa2HMG7nbBwbNuSsJbYN9MND3axOsjY4LM46geY5DBOXM+pfsFr26O5iKn310bNLvbkTHI4xfB8N+LT/i50ydVJsc7kGwFrB/968a5nAzRB+8qa5L+x9nfH822myGHKwfwkteRoS0IkC4X2v7gkgZuEu1CTWW+CoEItbIp6ExbT7hPxp7aHAh5DatpAmiiYiK8dT8L+EeY7s83kPYIBRiLCkvzOyIBkotM26HNDSQB5O+mxo9Rg0J0+IslXous/DtY8bDkxun9383TBmsycuHsEX8Q5lqpExZMT24uyRzDQ6S7EQtkihvKn1GhFoWMSVq8Dry3bKD0VezvBZDUBn3ng8LC2eUDJg9uke9IqgTHd2fT6/qdIhtsn+SatkfH5KqN+dUp1wLiE/BzUqh8ycD/iC7OknCAFNsMGmp6Ept4Iny/vKPkYpXDqMLT6Y8++bwSEscBwnG+sWDzOfMNYIdLW7cQ4ue5IAPQS19lHO+FR27DNlO56NfvQbodSr5tBOOUap8s/r/G0X4z4ztheBCDDmAALQ0TQrfKhOA/Fyf8mquLRsRWNXckdxF9BPFvft1sk8ezcoGo4Z2Xg3FzX6x7pAvyJLfHV/yGK4GNrlWOCPAnY32b/iCu7y466mWcqwYM7HraE2EYvhoyJgcyD/DqlCTlGDknX9h5lYkqH3yunICHt2g2Pv/lVtMpmKqcazeMxXj9oifz1WSxGYJt8nLPxNrvgfWy8jw7kUoK52g2OXTQ8MMZRgvHMJmCt6wz2rIjrj+hy/QlsGISsVW0zQcqPxyzKAr96COaz1rX4IZt3AyIVc+1ub96U6VNzVcEt0Qps+MqJxaTvFRnUXjnhtfniyOQ0sRCE3gm
- TQ+f4aOl
- ttKW1JpF8gbIVklBMeRf3l0tdhn1YvDFjBmlv4R6VTGlA9n5FOm0+ZWMnenqnMJPT792/PG6iAceNXCZ480tluesuFYXtdRPVenSvCJtU80KgBBmQEoHrHodOPh86Nud+n1rCmug/ZCC3OKLqfN7YHKw6eQo+MiDQSdRmJXKuKGS4UzbWjx2Rwat/LJ3S4BJzEKrS/L1334zYLvvvd76x7ME0VcDKWz9iA5CeCo2E1F6lbNLjuU17xdY71i2eYtcqrnSrVux9pPj1Cefw2VcKsTqr0okNvtIKYtVf3y5MBagq4oP6HXaot4NTzqXGUP6vhjzBG12SiKcRYw9HtlVzIh6jvTdgamI2StrKfdUZxQ03eZcHcgHJn7E68Vyk+JkggTK4te3hZedTPd7lJGiAof5EKzn0ZoF1KrhjyqKAwCpEPZQbT8k/UqMa/dEc6/qODtcSCFKOob3XTvSg0w6RJUqKyCRRnmJv6LBNeju/ErD7rfSSKQAvmRtAL2Zpz/jtU4IzbRW06F8U/DBp1g49xRJ2Om0xvOUqDYIovPJjjUsy0PJy0+s5UGJCYvJCCG2AIlqYjiElmoYIsr6WjUQ2rfPwO8+rz/oJPZXIchVJmMcdXBWzSOQANEkgW7IHdhVbKh8b3u/zLg/K789Umc4iuD45coUzTnfdzCadgzCaBaq7Zz3kXnOJJdL18X6Tb2gWRKk2HfaVYeG0yXQtZiKv18WdccrDM4EF/BchR3ruGuBvLoQo/xDew84hRSWQzgcUNb0Sq/i2xO6fEvXobBno9pGczbLrqRwndWYXL4tk7x15E6k=
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796796927-827954
+X-HE-Meta: U2FsdGVkX1/FBq3YZwLoUqX+v9RoGzaUz4puMb6hCm22wwu0J9BmQLNDd8BYEAWkGNwKKcvksg4dHn21Q//wJYLtIArppgvzgRgK1ZxLRoEaj8MXs+JlL7IU+W+ry20TFGIYWR6kVhKvlB9B77mFaCjFhQpTetQdhMrp7kH+KyY3tN9nNTwfSP8YicpsVccj2fZ0T8pzbOd7kckAVrRE4dQTOUyYEjZjA4zuI7rswjEUX86ZcmImZVIXf1hdZyCS76D/IIrFCIe2D+xXrw9SwohSc34Fw1EFCo5hGGCUZisUPMTuDEvWyvXkBHJfUH+t+y2v5usdsYgxxmg/k1UeZ0w9YEsAVSfN15wb9U3CBhR8/6WItm8y6Zsyl0OWtVbYaqplmpbk21GPYMQbpat60jqcy9/POFPZEe7Pcb2SnjEjpFxxinnNCk/jQDG91V0qUqRa1N+jYxX7aNDl2pqI1s2q5B6w+Ot7q+XAieJ/iH+KtdEE5o65ycZGCScH3ByAUP9hn1eyBmHXp85CBVdz0IL6EkJuB4Foqt/jYACH00ZKzoWhEDPMMj/dcH97L7wn5o+2TXhINa5SvND8bPWInc3ygpY0xBOJ2qgwZ218hI1tAJf0HrdxeunlFCAPXDtclCaMHTZ758UPSJCjK+Y8RuHTVXMr1SMB7uXeSPjSAYdmR9XJ9NIQMLA/7+8Rt3H72SZaLFMJr/6Xd8HxoU9MkBCT3fHQ2eUYWHZ/IKC7PsDXILiLl2ra1uwp7+Ffkl5VeOQo+0mtF1EBwGPgyaCY1Wn93acy5xoldj7WWUf7KXVXddfmUDPqcBefgjTcQ8mCSOyrmo8AHywJynm1v/l6aVescgor6dINWII2J4MKBlmcEf1OjQHv7ysmJwLWNSuqBln9DFpWq5l7tpMPyfxQb5sQRVwyUeEyE7WZ+Uub2mdHG2eY3kYP0yrjwTHJJabVjSHPirJRcPs9HeBsPod
+ nZ8DY3tw
+ pF+MSmHOtlIygDuP7owGtL7JaomYi/4waMGEntjpPEbpPeQbkOstkkoI9A7ty0tGijofe3MVvxGe8IAJBT1cIa07t8Mv9lNKPOdbz9dnurQJ5FvFhU0Bym+a7ePy4t2Sy/qlXOlLEpkEOP7Ma5Y3QPuwkiZanOnP3MQm/X4BsKz7m4AiaNR1Ih/JQtOnvym+6S2JlI86m7sF1RPlvUN9bMeHZYsoTt1s91p2Qxx8sk2aSgLL+9M0x5C74vlUc0Nfatc5LYDcEue3AwCL+8OA4rqGPdEO4r7/xUuMnzScUjJ0VZ5zn6kwvnb1bdBCLe1U+4Q9qU4xd/oiP+1+2IH0DWuNR9YJ7bIt87h5oktoYi2rynMNbdi2rC/0JJTPT6ohtj5+0Ax8518q3zoszllY1omKZ9MM/DrQO5ZueO3ms/C8xemEBmhtwoqRziimIlXD+n+fwqNQp9ZFFApei+0Lqn7Dm0YfBr71Q5zzXp456d8WW9J2m+Q1fkhOv1g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,44 +96,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/mm: missing Fixes trailer for test_mprotect() bug fix
---
+From: liujinlong <liujinlong@kylinos.cn>
 
-commit 5c623bfa1a5df1c5c8c55dce25e99089d3c431d8
-Author: Warren Xiong <warren.xiong@ugreen.com>
+Open-code the overflow and range check in zap_vma_range() with the
+contains_range() helper added in the previous patch.  Drop two local
+variables and three lines of hand-rolled arithmetic in the process.
 
-> selftests/mm: check mprotect return values in soft-dirty test
->
-> test_mprotect() does not check the return values of mprotect()
-> when changing a mapping to read-only and back to read-write.
->
-> If the first mprotect() fails, the mapping remains writable
-> and the subsequent soft-dirty checks can still pass without
-> exercising the intended protection change.
->
-> Check both return values and abort the test if either call fails,
-> matching the existing error handling in test_merge().
->
-> Tested on x86-64 with Linux 7.0.0-44-generic. All 19 tests pass.
-> Temporarily passing an unaligned address to the first mprotect()
-> call makes the original test pass while the updated test exits
-> with failure.
->
-> ChatGPT was used to identify the unchecked return values, draft
-> the fix and changelog, and design the fault injection test.
-> The submitter reviewed, built and tested the patch.
->
-> Signed-off-by: Warren Xiong <warren.xiong@ugreen.com>
+No functional change.
 
-[Severity: Low]
-This fixes a bug in test_mprotect() where both unchecked mprotect() calls
-were originally introduced.  Should this include:
+Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+---
+ rust/kernel/mm/virt.rs | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-  Fixes: c942f5bd17b3 ("selftests: soft-dirty: add test for mprotect")
+diff --git a/rust/kernel/mm/virt.rs b/rust/kernel/mm/virt.rs
+index c11fb4c089bd..32749039f7c4 100644
+--- a/rust/kernel/mm/virt.rs
++++ b/rust/kernel/mm/virt.rs
+@@ -144,15 +144,14 @@ pub fn is_page_aligned_range(addr: usize, size: usize) -> bool {
+     /// we must only assume that the leaf level is cleared.
+     #[inline]
+     pub fn zap_vma_range(&self, address: usize, size: usize) {
+-        let (end, did_overflow) = address.overflowing_add(size);
+-        if did_overflow || address < self.start() || self.end() < end {
++        if !self.contains_range(address, size) {
+             // TODO: call WARN_ONCE once Rust version of it is added
+             return;
+         }
+ 
+         // SAFETY: By the type invariants, the caller has read access to this VMA, which is
+         // sufficient for this method call. This method has no requirements on the vma flags. The
+-        // address range is checked to be within the vma.
++        // address range is checked to be within the vma via `contains_range`.
+         unsafe { bindings::zap_vma_range(self.as_ptr(), address, size) };
+     }
+ 
+-- 
+2.25.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/28A603EA0DDD56D6+20=
-261208061340.3146-1-warren.xiong@ugreen.com?part=3D1
 
