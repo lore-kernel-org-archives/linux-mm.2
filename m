@@ -1,95 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 935C2606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 638AE606A320
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Zc3p9R+3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRnkRAnH
 Received: by kanga.kvack.org (Postfix)
-	id A258A6B05B0; Wed,  9 Dec 2026 01:28:02 -0500 (EST)
+	id 6A3AA6B05B3; Wed,  9 Dec 2026 01:28:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9AF5B6B05B3; Wed,  9 Dec 2026 01:28:02 -0500 (EST)
+	id 653806B05B4; Wed,  9 Dec 2026 01:28:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 875746B05B4; Wed,  9 Dec 2026 01:28:02 -0500 (EST)
+	id 543416B05B7; Wed,  9 Dec 2026 01:28:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 18AF06B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:28:02 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A0A2F1A0305
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:28:01 +0000 (UTC)
-X-FDA: 85523464362.25.4F29FD3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id CAAFCC0010
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:27:59 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Zc3p9R+3;
-	spf=pass (imf10.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 2C94E6B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:28:21 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id A5197A7B65
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:28:20 +0000 (UTC)
+X-FDA: 85523465160.24.05A509F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 1A5FD1A0012
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:28:18 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FRnkRAnH;
+	spf=pass (imf19.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796797680;
-	b=ahaB85cs4jnei+NNVLuxaVH5myldXE0Yzmjh9tHTd7WtGUOOInOpjIBAicPhe9U1wAnHyr
-	7xFiAaJVpLQPoL2Klpw64Q0V4vKnI2umsWVXQrcadlq4rb+E0c6WoBtKjqQwjOYlWH0XMI
-	nsAtqHUorDtBvxDNMYCgEYBNZqzOUxg=
+	t=1796797699;
+	b=APYQB77GqHntnhTZcIPu+hvcS/hokDb5dA2s6HG45OvdgI+boes7pekZQysAW+0vJcaWVx
+	U0Tgp0cOvM0x22TYh+ZVUUdQte9Rgq++bP1DLQlJplhE1JolZWmo0yCrMT117X7Y4uzehy
+	e5fqJX2kMrdhDxOpCgaHwYsENIUMUAQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796797680;
+	s=arc-20220608; t=1796797699;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=p8P5h7RuTgvKdn5htjFA5I0xmXktcNqxNV9jUYY7lts=;
-	b=v6xYKDeZMrb5bATbIDhIWjXJHi4KE+zsM0NDQ1adwexOJ/pt0u212MJ+Y6C0/qd3K/kf7Q
-	olZWojzSaWNyEAcXJYJ4h4j5S2n5A0wtjLWvpyxP8zrNfvxypZeJAdqrPj7tcUU65PmrIW
-	jvILO80Kkv350zdmE/DSEhxqIcJpkDQ=
+	bh=6W7GIvT4YPw6fTa3YYh90lURv3teONnLKUPcMkaJrxo=;
+	b=xjkfFxt+FPyIjftWGsfLG6IJ6UjI+5LP/a5Ebwq6vn3mI6vexrr+Reu4s45a+VXFShFytD
+	3Cg1q1/gZBv9bj5yh+muXkUWTSHX+zJGvzSOlE+yzXQSIx0Q0DOjmQ1W/g+aAfxpL6AL4l
+	cS8OBWX6OSsGBB45DWaOhaq4YSxrxxg=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Zc3p9R+3;
-	spf=pass (imf10.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FRnkRAnH;
+	spf=pass (imf19.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E1B70451F0;
-	Wed,  9 Dec 2026 06:27:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0FE1F00A07;
-	Wed,  9 Dec 2026 06:27:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796797678;
-	bh=p8P5h7RuTgvKdn5htjFA5I0xmXktcNqxNV9jUYY7lts=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Zc3p9R+3mUhvMtSqgleW8scMTeijVL5DhbMYiga2PBv+n1cifWd7RssTlYtEotoSU
-	 teYuLp7PFamUFG6miMHI78KpVNswbyOTzZOKEUkB4Z6vYr7nYDwRbqDjZAA+sYxZHf
-	 c+epZXq+1fw1VCmu2wWIER68a+fZh4fBJFby1fbc=
-Date: Tue, 8 Dec 2026 22:27:58 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org, "Andrei Vagin" <avagin@google.com>, "Shuah Khan"
- <shuah@kernel.org>, "David Hildenbrand" <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, "Vlastimil Babka"
- <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal Hocko"
- <mhocko@suse.com>, linux-mm@kvack.org
-Subject: Re: [PATCH 2/3] selftests/mm: include linux/mman.h in
- map_fixed_noreplace and mremap_test
-Message-Id: <20261208222758.aeeea8afec676723701006b1@linux-foundation.org>
-In-Reply-To: <sashiko-outbox-258110@kernel.org>
-References: <20261208234322.886919-1-avagin@google.com>
-	<20261208234322.886919-3-avagin@google.com>
-	<sashiko-outbox-258110@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9117661170;
+	Wed,  9 Dec 2026 06:28:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94AED1F00936;
+	Wed,  9 Dec 2026 06:28:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796797698;
+	bh=6W7GIvT4YPw6fTa3YYh90lURv3teONnLKUPcMkaJrxo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FRnkRAnHtpd1kZfgs2xcFDVBQqgnBdRHKEf/qDmuuLuKgnpCpqIlJEDa6yak9vIgJ
+	 PDod6YwWd24CBiEv7VZZvPX4Yt26XQh7sNMXznbSKOiMFcCkjIwUdOON1DYSgnfwro
+	 jXZPtNgtiVVnvDeZntveT60Tzrg09J2121F05oy1p0/jfXmdPMnFB6duO+RxbbJEfm
+	 fMaYbWrMfcj9Gc6WEUyfyftEE7WtcWWhikxydlz12QSahoSHTe3TWJuUCH8huI/0MM
+	 czQ9kbf5BVF96njJSSA67zW8Zk45fP5JkZZ2nB2uh2FlburykIgG15AquBf6p2CoaV
+	 4UNJ9wbWJsU2w==
+From: SJ Park <sj@kernel.org>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Kunwu Chan <kunwu.chan@gmail.com>,
+	Fan Ni <nifan.cxl@gmail.com>,
+	Frank van der Linden <fvdl@google.com>,
+	Gregory Price <gourry@gourry.net>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Raghavendra K T <rkodsara@amd.com>,
+	Bharata B Rao <bharata@amd.com>,
+	Wei Xu <weixugc@google.com>,
+	Xuezheng Chu <xuezhengchu@huawei.com>,
+	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Lian Wang <lianux.mm@gmail.com>,
+	linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	damon@lists.linux.dev
+Subject: Re: [Linux Memory Hotness and Promotion] Notes from December 3, 2026
+Date: Tue,  8 Dec 2026 22:28:04 -0800
+Message-ID: <20261209062805.92250-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209054944.88433-1-ravis.opensrc@gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 9mibchdibatntraraoe93w3bx3rbjh55
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: CAAFCC0010
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796797679-525277
-X-HE-Meta: U2FsdGVkX18f9eDIOvafMK9TGmq/jZ3t9gLDsD+ovMBWERpQa/fWeSw6KX+lvZdUA8Q9aVqW5wXQr9qrTpKzhwD38/cWL7GjaCSiRO+68SKgr1dXEPIarH9JO+IG9+SPnf5PJN4IZvQI42Yxb0fhnh6xA0FS6f1O3QRZDS/0E9vCAJG+I61cYkKEAsEAthN0/jIdzSaT2QU8CylIZza7j0sx5unmLAdE51S4Wl4io0Yj8Fgt+CUKDe6IM+o8ViyodeqhS99aN7VRCW45Q4Iho58jIsML7hH+SS50UtWfmOpG5G1/kPgcQXNCAYakTOSol+koC4z1vQRgQZ1HmKcE0/mDBBqKvDSb/a17kYUw7LTDfqBD9EhsRgugzpzPBFzj4DIpSjmY97dTanlDBa2WTkEItrwDVIFCTHulSqefeSkEpWL0zxFgwaYyLoDsD76n0GTA9DHMWj4Dxra8EuqrGiszPbcI/YyPgWeu6bu7B1DXys48T9MQQpZPPVDERbQ/k5NeQXgEI1nh3MsjDC7fY1D8tWf6JMrSDcTdjP3tD1g4IW7lNT1jF5RcQQyiz9Y/IYaRubR8aD05ztKEaEfcS1cu3Ee5EqPl1WhrGFpSAQuVkiKJB242TTYxJPFph5Q/ajKjHONYIfAfVvEIu5ckG/o+nsElmWbhbU3+0XvzU2c7/t2bxL5BazYjp1xnyJ5gh4bitLgzz0xgfW6PZMJ2pPSk72tPwDpjfUX72c/ycDddvzo9Y/5jXrFaWoKlTMyJEiijrytApb8f/8brEHiNMeCrIj04bInhxfCftGG3DZOu04g4jKdvxqn/TVxEGdfEbZJVR+Q0anTsMHvZ6OpTjvc2R5WR0ow3xpdE0w3Jor7bPr9FgUSEUT5qT4p1gli6KLTSpAwwTU5bNB1e9EWGTCYgnDTSax1K1CD9TGxBXA0ST8bdBsROk2V+SvqrCdn3IzoGucL9ArV2OODCw0J
- ta9BUh95
- 0fAUlfWZCtvIFUaq61wcsgL2hmAhul/YAtYA5JbUANkwmAecBTW+4QKI7sVjzBIbvVixSJlbShyny0GPrEw25kZaxEKzC6LX6pISIcZlrn1dqcB03adlvNOs960KltuA8cIQIcNZmcMeCR8YCKwmWRuOxzWWTsZx15wEd0+YhRaYaMhPoPt5ZF3Ah7hvEk39PZjMxhvHwh/vWd1hGJNCuM2gsoiKEAZf9V36k7N1CUUuYhbZJssXFBR7nhH8PUO108ZpL1/vj0xCxJ07aHlx4idsDZ8kM5yKBa+MLsfRUOKKbzrtVhj1ATKM4mjmgBC9xIC2YLeFDMzXhj7Ry6fEVB1zgedOFyET+RcowDe0j9s0JtrxZYGLQ8+UtZra4jIEIe03yrrImfnwkVP3Sn28OOt51+udL4DGLxU776wt2wf8G2KwzREqO7rSkXZUrHJAeQlFTv9OpA2+A3r41axNF502ISYB82BUIJBhITNPZZqaDlIaWZ9CA4zqWPoq7gRaoJcTyzVYaurRAFj42lpAlFpiRCw==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 1A5FD1A0012
+X-Stat-Signature: 51cw4a6fnxco9upddp9owrakdw4ws1ru
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796797698-785048
+X-HE-Meta: U2FsdGVkX1+u275fOt+mlKc5szFiyxzNK3N/U+RpG6cbDwJM3NA2cYYsYkjexkRMc0lNVAlEoySd+xOpXdEdSPxZvgy590xQjLApzeKet/4lQTpSojWSKim/tc3ad7eejWvZ6dsXAmgflDoksJ8DyN7Mm6HC8z2IIu+2M/KLC+ArVmwdawl0QPA4B9P4UdqPNktcOVl+1QtV+wzhNuhFM5XjjNh4u6DQDeq3xPDJVSCtxFK06lPVjRm73xMM0wq+LJjOZGD2jdSwW4XcTbhkrbYwksDRUUZU2ZyyNxryPTonL1gaM5x77eXfapw/bTZkbS30lg2RoDhvttyh3j0KffmTFiUJZmu839xLbGQtEfEsEzMoC8DGDbV2f2mndCCedarU5cD6QsWdwueebirzhDzE72FZGiA8Di6vFvG1vM4f9rVwNENoPCzkABJZpb88b4agSXu7IyrIPrv6MU/Af1Idlec3r1snrU9xJIiBiPHUeyfklIBZbi9KWmapuKAzsdFINMlXI+N293kSrBwFRIHNC8CbAig0q+eq0fvUrDwlLNOllXVK5oImbCRteJONfpbkNd2QAod9FlxoYih80CtJakyanYuD6S9sAaakUsWI9WI2i8fejGNAIvOiGapMBWL5lUL3rgcRgiHeGIuY3fcvgIbv7dKCu6U5GXWaHD/kGwr0Qao+r0BBzC/+JMQ2uYqDLCoQLr/ypIxs/nJIdHtlyeLc9XXJBfrpLhT09eP2Fmh7j1TI7GBeVRuOguSa/xX05xmUilcVpny7SdNKbJQCBlfpCUFrHRZV959hjOMOCs/OKxZHvjVzOoEv+jsQGT/q0DskA351Tz0h1b85KQd+00FyTXvdf/odw+HzSVg5XI2W+ivQSh8qU8qWeLqBsy58X9DDH+euIMoNnP4OOxsMWIjtX9KQNGGdQMZFbYuTzJ278qOip3xqNTZOQk7umhmhcMlxifeSRP1TUh4
+ eSabIjFi
+ a4po3HGpWyBOfoxNzSTYgPkl8z5W11SHdg8kiw7DERWXEYusKrM2Km7DckLm+7ScH7FMulJ+AbqUM1AqDb9YXXKuc9OnCnMsQ0Ebx+9zb5xOv93jUC5QCjSJVTKjjgl7eqigAeuMvXjizFx+V7EFjs44Afp0bklAo03XMeONJ05xZbfoP5ZyI/g0ffWJqlbarDk37aWfpYx8+C7u4evOeKAzUWWI9KXam+A5yVVqXCR3WMLO3molIG9mCgVb/IrRPVHqYwZaGotYXJAVNkB6VvCYwW16hbToViOBY8sPkv3uYEUnH+9ZcShKkQHvRJkVyBs/CBiDxbhp8W2eksmAX6/yuu2D1XrWSse8vdnR5P8qHYBXANalStLgWi0Yova8qYzprpFoCPi8+mmgmC8qy/T1qjW0pZlXmED/7SVBOvQUGvul2aDGwjpL7gk/G8SVd6684K/rTqHSqqW0WEgPvPEZlWLR9sgIZv2xKoywPfIJNUj5tU/4TlxtJ15UwSGBWnqWGF7MutiwpMAzARzVEH0pDQMRJd0zrpByvTugxHQhZH/+1AXIh++Fmzkt28iP7anCL6/NfAnaq+Ayhc5VmHhb6OLwBQnxP0Ugu
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,40 +111,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026 06:21:56 +0000 sashiko-bot@kernel.org wrote:
+Hi Ravi,
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] selftests/mm: missing Fixes trailers for glibc build-fix commit
-> --
+On Tue,  8 Dec 2026 21:49:44 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+
+[...]
+> - SJ: your plan leaves AMD IBS, Intel PEBS and ARM SPE to milestone
+>   3 [5]. The user-report series [7] has now landed in mm-unstable.
+>   Your guidance would help us plan: should the hardware sampler
+>   work (CHMU, IBS, PEBS and SPE) wait for milestone 1 to land, or
+>   continue in parallel?
+
+Thank you for giving me a chance to clarify this, Ravi.
+
+For people who might not familiar with the ongoing roadmap, let me briefly
+summarize the roadmap plan and the status first.  We plan to extend DAMON for
+primitives other than page table Accessed-bits, such as AMD IBS, with three
+milestones.
+
+The first two milestones are for developing an infrastructure that we can
+commonly use for non Accessed-bit features based extension.  In addition to the
+infrastructure, it will also provide an example of non-accessed bit based
+extension.  I'm working on the implementation of the first two milestones.  The
+community is providing feedback and reviews of the patches.
+
+We already completed the milestone 1, and I'm currently working on the
+milestone 2 implementation.  User-report series that Ravi has mentioned above
+is a part of milestone 2.  I'd call it milestone 1.5.  As also Ravi mentioned,
+it is already in mm.git, so I consider milestone 1.5 is nearly done.  I'm
+doing the remaining milestone 2 implementation.  Once it is done (ETA:
+LSFMMBPF'27), we can start milestone 3.
+
+Milestone 3 is for continued and parallel work for the extensions.  We put it
+after the milestone 2 because we believe the milestone 2 will deliver a common
+infrastructure for the extensions, with an example of its usage.
+
+So I'd suggest you to continue prototyping and RFC implementations of the
+extensions for you, without waiting for milestone 2, as needed.  Nonetheless
+I'd suggest to develope non-RFC versions after milestone 2, on top of the
+infrastructure that will be delivered by the milestone 2.
+
+Of course plans and schedules can always be adapted as needed.
+
+Please feel free to ask questions and add comments.
+
 > 
-> commit 7a506c5b667375056dbd14abcad6fc1191593f9d
-> Author: Andrei Vagin <avagin@google.com>
+> Thanks,
+> Ravi
 > 
-> > selftests/mm: include linux/mman.h in map_fixed_noreplace and mremap_test
-> >
-> > map_fixed_noreplace.c and mremap_test.c use MAP_FIXED_NOREPLACE and
-> > MREMAP_DONTUNMAP, which aren't defined by glibc's <sys/mman.h> before
-> > versions 2.28 and 2.32, respectively. The tests fail to build with older
-> > glibc.
-> >
-> > Include <linux/mman.h>, as other mm selftests already do.
-> >
-> > Signed-off-by: Andrei Vagin <avagin@google.com>
-> 
-> [Severity: Low]
-> This fixes build failures on older glibc.  Should this include Fixes
-> trailers for the commits that removed the fallback define in
-> map_fixed_noreplace.c and introduced the uses in mremap_test.c?
+> [1] https://lore.kernel.org/linux-cxl/20241121101845.1815660-1-Jonathan.Cameron@huawei.com/
+> [2] https://lore.kernel.org/20261005-damon-perf-rfc-v3-send-2026-10-03-v4-0-b03452e137f3@gmail.com/
+> [3] https://lore.kernel.org/linux-perf-users/20261009160010.1829642-1-kunwu.chan@gmail.com/
+> [4] https://github.com/ravis-opensrc/CXL-CHMU
+> [5] https://lore.kernel.org/20261115205305.99823-1-sj@kernel.org/
+> [6] https://lore.kernel.org/damon/20260816142222.689624-1-kunwu.chan@linux.dev/
+> [7] https://lore.kernel.org/20261124153636.91854-1-sj@kernel.org/
 
-In theory, yes.  We do want -stable kernels selftests to work well, for
-the kernel with which they were shipped.
 
->   Fixes: 0183d777c29a ("selftests: mm: remove duplicate unneeded defines")
->   Fixes: a9cc9c345655 ("selftest/mremap_test: avoid crash with static build")
->   Fixes: 7062387ed690 ("tools/testing/selftests: test MREMAP_DONTUNMAP on multiple VMA move")
-
-In practice, no.  glibc-2.32 was released in 2020 and our oldest LTS
-kernel is based on linux-6.1, released in 2022.
-
+Thanks,
+SJ
 
