@@ -1,143 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8134A606A325
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:10:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D983606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJqwcpYm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsVfTzlU
 Received: by kanga.kvack.org (Postfix)
-	id 7D9C86B05B3; Wed,  9 Dec 2026 14:10:37 -0500 (EST)
+	id 3B2FD6B05B0; Wed,  9 Dec 2026 14:24:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7B0D46B05B4; Wed,  9 Dec 2026 14:10:37 -0500 (EST)
+	id 3649D6B05B1; Wed,  9 Dec 2026 14:24:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 69FD86B05B5; Wed,  9 Dec 2026 14:10:37 -0500 (EST)
+	id 252BA6B05B2; Wed,  9 Dec 2026 14:24:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3A9256B05B3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:10:37 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id E7FB36B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:24:53 -0500 (EST)
 Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3FA90A807C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:10:36 +0000 (UTC)
-X-FDA: 85525386072.18.B5E4E35
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 6A7B114000A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:10:34 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OJqwcpYm;
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6E19480512
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:24:53 +0000 (UTC)
+X-FDA: 85525422066.18.1AAC2F2
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 6DD34A000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:24:51 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OsVfTzlU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of song@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=song@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796843434;
-	b=wF2JWX48qQ6GisHFLNOvY76ka+FfvOjgMRKBCbk8oeftn2jvVuzBeJXCghPk8Hvz2ilbUq
-	2Yy0IrdT02k42ffpJ+U4179ExuygfQpp1MDOfoBq+0LA+TK4FxZRpo2xCJL++jO44XVXYi
-	b6aLEYHxQE8GMckjG0Jwzlv3atBk3fo=
+	t=1796844291;
+	b=rBqPvhowTctIjG6HIBI7tf942khfGxrenswIWCRqLluGei/nOZn/IYTn04oJAvowstcdG8
+	paCbgm70kw0zMsV5Axy4Rr/wNLZcfu/RHXhT98fhGu/TYQTLCXha4+Pmwdhu/f+TZcK+vX
+	pxQ5f8I8KSA7olNu53QcgxVDfhKJGlU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796843434;
+	s=arc-20220608; t=1796844291;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UC9cHh+ZiW1z+tpk7njYnvfq2PbPazuKFtZ5GX9l6yI=;
-	b=VMLVEkhqga+OnlbYg08OUgq/SAGj8DUPgeOaZlbzD1R1wj6kvTACHeBXt6anXThcwmCT+Q
-	V0mCSQVNMZS+rCPHVUyJHhMmyf0lm/RDG+NvvB0jA0GiXKFodn8mMW0wJBKLZKNhTFSqYN
-	+nD4ZPr2Nx2HF70NsS955qQSue9MEsQ=
+	bh=EIfMKZycAkwU+7jaP+yb1DcvkzXj7IaRHwgAHoaNlKM=;
+	b=mHzFOipkh3wInZbbuiHvQ3UexAUyl+m0/5WkcSu1xHWfal2LsKBQZ9v/0LfhGDult1YENR
+	yZgXiRFSR8fRWhdBT4vdIr3FQKClTc/TEgqY5aOForVbZ2LqFlUzPeVoA8FpLn1yFS6UNc
+	kB/S8SE3l6FUG3mdWkYzaPdA3X+8d2I=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OJqwcpYm;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OsVfTzlU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of song@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=song@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 01C0562361;
-	Wed,  9 Dec 2026 19:10:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96E9F1F00A07;
-	Wed,  9 Dec 2026 19:10:29 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DE707453EA
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:24:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC4B51F00936
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:24:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843433;
-	bh=UC9cHh+ZiW1z+tpk7njYnvfq2PbPazuKFtZ5GX9l6yI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OJqwcpYmCSqDKE63Vey5k8UYTDsLCN+1+NTFFKpuWeuuNQTjiYrk0gBQHcSRS9AQy
-	 3BH2wDEyUIo4myjH4AaHAqFESKWQh7IQvxan32jkVukqffbqeabUeKg5BbDyqTqsbZ
-	 QbiDLg94Cv9/KnXBA2uoZRWC2ng4U9mkj+54YDilgi1CZN9Vbgjcrl0q81y+22B+i5
-	 DCqO4+OjGE8kCfXfbqxBDT8DF50LWVdPtd6z2/ME9zCA2yZpGEKfg5KI1E/z2XKREf
-	 EeW0D8mRMnjsNsRniAodCEFFMvJwSwtOtuYAL+iCR3NrFquPNxujw3CMtiriQ3MfqA
-	 52Q+RgEbUfFNQ==
-Message-ID: <0b6577eb-f9cd-4494-8168-07252ad24c21@kernel.org>
-Date: Wed, 9 Dec 2026 20:10:28 +0100
+	s=k20260515; t=1796844289;
+	bh=EIfMKZycAkwU+7jaP+yb1DcvkzXj7IaRHwgAHoaNlKM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OsVfTzlUrgRJVYNIYsn7vCzkbV+/u+XY9STNmb1r/exjapjxdWjuBL3Wsh1rVvoFS
+	 qHmDV+WbML7+xpdUFnG88fjliSBYlUQlILIcKqQc77YQ1jUt8FkJ0xzxWaMWrHL7PX
+	 gc2f/22vaGZfIuc6HcfnA7hLIJUnSCt2mHzZ+wgq3og1ztle7HjwUGdVO6VgmKl5OQ
+	 8sIf09KGTLrh4cTdugOH/Yd63ZuprSxwFUFegL3gW29h/AgNETBfvs032PKHUYwopk
+	 +hx0KeuH2dG4VR8OmqidAAKVx6bOv6RjtLQeptLXyXwpuZPiXcPZG4AC/kfBGpb/5w
+	 40npj7WfdwnlQ==
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-949680e6d82so107725685a.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 11:24:49 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGOH1hRaZBAzwPQQgufqEhRldjmNZ7zlffNGdLqS5niF2wfiT1xXczm9XfUYv0avbwDpH1ql6jP1w==@kvack.org
+X-Gm-Message-State: APuU4Z8MEGQvCHVvwpcWAfHK1vq01cl6V8Hu5aetgXN2+IfejzI07Jxi
+	ZNDEZIJqIT0L1CRYGMmHhtafKh+KkvnhCg/8R2URdyUgkSququtMybv0eTSY+KnCwHgJODM0o+X
+	o1z3bXv58nw5OAWpB8KAc2Az9hkGiuGA=
+X-Received: by 2002:a05:620a:7008:b0:93e:90e0:d2f2 with SMTP id
+ af79cd13be357-94ac2e74561mr678290085a.41.1796844288148; Wed, 09 Dec 2026
+ 11:24:48 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] tools/mm: add a drgn script to show HugeTLB
- reservations
-Content-Language: en-US
-To: Aveline Noir <jm5905938@gmail.com>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Usama Arif <usama.arif@linux.dev>,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Ackerley Tng <ackerleytng@google.com>, Zhao Li <enderaoelyther@gmail.com>,
- Jinmeng Zhou <zhoujinmeng@bytedance.com>, linux-mm@kvack.org,
- "Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-kernel@vger.kernel.org,
- Omar Sandoval <osandov@osandov.com>, ye.liu@linux.dev,
- linux-debuggers@vger.kernel.org, sashiko-bot@kernel.org,
- sashiko-reviews@lists.linux.dev
-References: <20261210-hugetlb-resv-drgn-v3-1-01d0c5d08766@gmail.com>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261210-hugetlb-resv-drgn-v3-1-01d0c5d08766@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: spnearan96fbphxu4yhu9x5fp1dgw9qt
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+References: <20261208212023.2149318-1-song@kernel.org>
+In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
+From: Song Liu <song@kernel.org>
+Date: Wed, 9 Dec 2026 11:24:36 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+X-Gm-Features: Aa3M54q4cXno9lV6NRFgzmT99Ciu_fRP4DicL3iEyyWhoNZtQzEaGS1eGNx0wBM
+Message-ID: <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, rostedt@goodmis.org
+Cc: mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, 
+	david.laight.linux@gmail.com, kernel-team@meta.com, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
+	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
+	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
+	Michal Simek <monstr@monstr.eu>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
+	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6A7B114000A
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796843434-352371
-X-HE-Meta: U2FsdGVkX1/iJyUSQPmgRNWHx3FJcgWVV4uSdxYIKThumn3h5SnDyXThMDq9CBpNJpw6Rd9oHelfDp1W5ufNyY8FUAPxk2YTk5bE6SmclBfsBp7laT1DED+SGx7tHaXC4Yih4y08/EetzOw4fbEgbnbabtA91rLz0ovwfjy8mjY+HsUcsHzd1bdjeJu7db3/aVMfNjGepYs2lCa7whxx/cRb/7+z4xw01hZIvG3vo84Rajf9tUGlhobFFNOqhITw1fDPbXkWsvaS4Bt56Crl9/LI0BrQB2NyVeCrrdMQ4eCkWzV+IEeMEd0xhSEIvAv+fCh9qErTIgcR53AIMF0OuMHlV387GnoSS9EWGDlTKZ/quTwE9m6QeGBi6gbyQIR4w5pWiWzZbEYKzqJRyl/UNDzKnG8WHxZIJubnSmQoIagyRcwxDLYpAp2l7A+3zNfUrSmyF3gAp2EMekhEkzQwX7T6RLH3ZDT4gK4oN6qmrOLNKYSVGYXEo+PC8qiBenYgQWUzXPOVmWBezPJJfPBumwAyT/tqeF0A1lzqW6EyfMcOC2WfxTvZFlkUSHsVa0THa+gkWLJz480Nka3v4XzvmhhwyjdCbIJFkvzAb0+Rq4HNXKzxFSxE+nAiRwzBlC5wLvB38OZ6o+w4vesiO0Ls4hnlcu0Bnpo+PWycXC5kMGmGg5ry0xe19OkOdc1/mJF/LaL9yKGMwoNI38yrRvlS/UwcfZFm+tBFmGBRiC7J1kIPuLYCdzK8RmShbSVh3+g/LPwLQ+bZd/u7RlGETiObtz16vv3M5AXGqB5RZ7oBQcGr9DBlQ0Ld1G4KC46MH/aV4MQd1uSCrzt4TpY795jp+Kbzh50qF6ukCw8YJn4yTnbDUXEHAAstBaWq5wz6jqOGvFAWtiK5QGQKpdlKQXoFbOomHnBljucBiLzRUJ76v3wgEMuWkzLvAlo2oO9M0xMcuJBSBVqWGxIcSb9UmLI
- xLRdAohi
- Q7gYIGKeYe4+CjTvQ6+r59jIBOAolPBo78sb3MuK1QttJ+LsdXQy6GqyMCXcWDOQcvOHRXiUduhz4/w8cbrPDr1tJOGSqwQHs6To9vQuNA8hBdsclbwKGxh5KkTaUCTy6LU7r8HOh8iJtdaJyDqFKoOBk6UHRVjn/sGrN8TG1iFSxYOiajGRVn8tZBrJqRWJryXFNo1WYvdxuODtFCk4fNjGmTZBXoSwbtNfpIyqzOz83wTY703jkg1J7SEwBTcAhhEvkhuP7RnCKJRVZYmU6i4pCltTFJVV+PzDBWVUZ6mi3xJkb5j/XyBZEDVWuJCNxk8MAqYWcgT/eSaZnF1NHIZx2wGqhRQJeo3GKZMUmz+cNduoM9lwZYJFrSMG/Emg2Rr9gjmzKKshYu/+GBgtU2ax0UcONmBgIypNyKmymHESHCXogD7IuZ22vj4lpXSSiMjis6tdHuq8Ilo5AZII8MefB4DilEVXlILmYBivzILmKqJwRxOZpJizOLTdddUUh5btEh26Q9aCkOddlwQeg1RSrCCDkgk8tRY4Hmq3gUYEtTVQtsHhQwANngM006CIVuF7I7ChV9zvpcbGrbyWUGq3PWJ4duXHOCQxx
+X-Stat-Signature: qyj4pjfwd65rjierjetq7667556ffc8o
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 6DD34A000B
+X-HE-Tag: 1796844291-181551
+X-HE-Meta: U2FsdGVkX1+7d1nOVlvMIUwQvMhHHoftoWD3bhB5jXQguQaexunoP02EdT/HBeKx8j7sh0yfZU2BB1Yp/4BgiAiQgx0QATcaZxyBEvKG4QNRd0OsXLQReIpZVO4ZLXNvZ4l/MawQIEE62Kaq9XI9iNpwXQQVrtmaHTvGsiucniN8VobCDUn1BkfNmCnKtAMZwOno/ciGRjxqbZ3GGOORTmqRaDoL1CewPfMgD0lYJMW+NSMKZkGc/DRv4QJSqJNA2qIsHomJIw+fFkVFyWlCPvmgk2uNGCDcrb5H0a7eb+4ynCZht6ACSAMtJIzrSQS+Qh0ldyzm4o6sjdHkfdG/mSgO12chjNCS1h8I3BfHi8/xhoQ0ZfXCizJibO8HwQMSeOdZaycbuEwhTQg1qt8ugpNxfvu836rLlxrq/kAqkN7DdmzlpTfSIQH/IaPdfwQHoUQdOYyvIFMAQqA22rNySwo0EdL3MU2VsVw+beYKSSXIPxOPUO+9eMOwYshax7Z8fRPUrmSwLZt6uHo3gCIGJ3xmHie2fJ/JV8pXlX7VjoQ4odiEckCvGny0/YSq2wDkdoEztnCSBAp60OXEj3HVV290Mdb/vSBbXCw3z43coM+/HkRrGMDKk8xUGWjExCujcbkg0XfNOe8DozmVpQnZBKGG2p5nVJVwru81RgwYdMFnMbI0TJtyCdIWPeV7ewCzjKEpoqzvn2e53NBC6XDdPFgWPD5Fzo0PIy1r19OHz5IO2/r2V6jAc9xOOINqL3vFZZNQiXqmce3a3tsCD0rWmhtDJ7U9zLpOAUU8QwvJrnYLJVL3i8cR9z/VXJjIkwpC/jhfwZUavcbjzCjZYp9E7EeWCOJnRzI8efeMXGQ7W9nNwaAO/eKBxjkgYB9Dfy/KdGAyH7hFZSyCHWrYankIfYNf2eNRQga9E0mbqIgcDKCe+rWvFS0TWxqNawu/SNI1AUq9wthSX4Z6lRSDpec
+ cpi9C04N
+ numxsHIIBz51zuN6jbrCjtH7Hh7voQ+dz5/EXhTwYKcpcWcgBdwZNcc6dbIXhlbjPKQsqYhBkUpMWGkmMPoqiRyeqsa48F3L3TW/xkn+I4RXedCeL8MRiNCk5rLyH+spMAF1X80wnV/AA6ZrM6W6iVNK1b/kckFRXQD38wygZ4TlLN/1J+7g0qa9CQcnXK/BBpGyH9P32UWR9gPqb/VEaEMlQIvvhrCWBkMv3aCUdApDBj/XLSWSqUt6gDIUHwWER6V8eduyOs0BqZC5ehMqrZeOc7jhOmha/og3KnmuJhiJDVE9UIGLBLNixd0xNGcJV7saBhGgdXtKfE+JL/kofZpmfGi5gHPn7fz4a8mwxENwr/Q9EAP+a9gLky3YPAscY2sxU0j0vT9Hyua+8P03uHDH0Enu+V/5L2pZuGhjJoNJTWEaZGNCweO9yEkJILIZsJmHSAyt/wUXdQJQL+VQ4kDcJuIkv2WCs+/m+p6q7jMMdLOyh8VkLjazS9apoelPkhhmuvqMZOWbBD61V9Z+wcvtW6tTvK42Klw1HwrE8JMFXOi/oSNz8F5uGX5bNHbvJ6cx9x8zCrg0aovwKICMR3viID/9gO+dntJPoVKZzn7S3tQ6uVC06hHb/b8g/HNPu3+wbBDxyW3gR1vCNXT7NGHYv82+5XxwKOtl3uqRFkly4JOt0lR7V+ZlypX7wHuofVCU6M2HNj3ikNb0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,96 +130,275 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 18:46, Aveline Noir wrote:
-> Add a drgn script, show_hugetlb_resv.py, to show where HugeTLB
-> reservations are held in a live kernel or vmcore.
-> 
-> HugePages_Rsvd in /proc/meminfo only reports the global reservation
-> count for the default huge page size. It cannot show which files,
-> private mappings or hugetlbfs mounts hold those reservations, or whether
-> a subpool is below its minimum.
+Hi Masami,
 
-The "below its minimum" part was a kernel bug, not a normal state, right?
+Could you please review this version?
 
-> The script walks those objects per huge page size, compares their
-> reservations with resv_huge_pages, and checks subpool minima separately.
-> It reads internal hugetlb and hugetlbfs structures, so keeping it in
-> tools/mm/ lets it be updated alongside them.
-> 
-> Find private mappings through the hugetlbfs inode's i_mmap tree so the
-> scan skips unrelated VMAs. Probe the target kernel layout for dentry
-> aliases, VMA flag bits, reservation maps and subpool pointers so the
-> same script can read older vmcores.
-> 
-> Usage:
-> 
->   drgn -c vmcore -s vmlinux tools/mm/show_hugetlb_resv.py [--json]
->   drgn -k tools/mm/show_hugetlb_resv.py [--json]
-> 
-> Output from a vmcore taken before commit e4949a80f3b0 ("mm/hugetlb: fix
-> subpool minimum reservation rollback"). All three reserved pages are
-> attributed, but the mount is one page below its four-page minimum:
-> 
->   source=dump status=mismatch (counts in huge pages)
-> 
->   2048 KiB: nr_huge_pages=4 free_huge_pages=4 resv_huge_pages=3
->     inode_resv=3 private_resv=0 mounted_resv=0
->     attributed=3 unattributed=+0 resv_floor=4 floor_shortfall=1
->     sb=0xff11000004000000 path='/huge' min_hpages=4 rsv_hpages=0
->       min_shortfall=1 used_hpages=3
->       ino=191 name='a' resv_map_pages=3 instantiated=0 outstanding=3
-> 
-> With the fix applied, the same test leaves rsv_hpages=1 and no
-> min_shortfall.
+Hi Steven,
 
-Will it be still useful in practice now that the bug has been fixed?
+How should we proceed from here? We are already at 7.4-rc6. Shall
+we add this to linux-next soon?
 
-> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
-> ---
+Thanks,
+Song
 
-From v2:
-
-> v2 follows Vlastimil's suggestion and detects the target kernel layout
-> from the available struct fields and constants. On older kernels, it
-> falls back to the legacy VMA flag masks, reads the reservation map from
-> the inode mapping, and reads the subpool pointer from the tail page.
-Which I'd say makes it a better fit for drng contrib directory, as we
-discussed on v1?
-
-> As suggested by Sashiko, v3 finds private reservation owners by walking
-> each hugetlbfs inode's i_mmap tree and reads file names through
-> d_u.d_alias on older kernels.
-> 
-> Tested with drgn 0.3.0 on x86-64 QEMU vmcores from 5.14 through
-> 7.4-rc1+ and live (-k) on a 7.4-rc1+ guest. GPT-6.2 Astra assisted
-> with the testing.
-> 
-> Looking forward to your comments.
-> 
-> Previous version
-> https://lore.kernel.org/r/20261205-hugetlb-resv-drgn-v2-1-a003280b7e1a@gmail.com
-> ---
->  MAINTAINERS                   |   5 +
->  tools/mm/show_hugetlb_resv.py | 513 ++++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 518 insertions(+)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 5c06967640fd..ca997da3210c 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -12353,6 +12353,11 @@ F:	drivers/power/supply/huawei-gaokun-battery.c
->  F:	drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
->  F:	include/linux/platform_data/huawei-gaokun-ec.h
->  
-> +HUGETLB RESERVATION DEBUG SCRIPT
-> +M:	Aveline Noir <jm5905938@gmail.com>
-> +S:	Maintained
-> +F:	tools/mm/show_hugetlb_resv.py
-
-Yeah I don't think we add maintainers for single tool/ entries, sorry.
-
-> +
->  HUGETLB SUBSYSTEM
->  M:	Muchun Song <muchun.song@linux.dev>
->  M:	Oscar Salvador <osalvador@suse.de>
+On Tue, Dec 8, 2026 at 1:20=E2=80=AFPM Song Liu <song@kernel.org> wrote:
+>
+> Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
+> functions"), every function marked inline is also notrace. When the
+> compiler does not inline such a function, the out-of-line copy cannot
+> be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
+> be livepatched. This series moves notrace from inline to
+> __always_inline, so these copies become traceable. __always_inline
+> functions, which are mostly low-level helpers, stay untraced.
+>
+> In v3, patches 1-21 added notrace to the inline helpers that must stay
+> untraced. Peter pointed out that nothing checks these annotations, and
+> Steven suggested making the helpers __always_inline instead, since they
+> are on hot paths anyway. v4 does that: patches 1-30 make the helpers
+> __always_inline, which implies notrace, so they are inlined into their
+> callers and no traceable copy can appear when the compiler changes its
+> inlining decisions. An out-of-line copy of an __always_inline function
+> exists only when its address is taken (for example by pv_ops) or when
+> it has external linkage, and it stays untraced because notrace stays on
+> __always_inline, as Masami and Steven agreed. Only __do_trace_##name(),
+> the slow path of a tracepoint, gets notrace instead, because always
+> inlining it would copy the SRCU read-side section and the probe call
+> into every tracepoint call site.
+>
+>  - 1-2: x86 paravirt native helpers, and the helpers used by resume and
+>    kexec.
+>  - 3-6: helpers used by bpf_spin_lock, the BPF trampoline and
+>    bpf_mem_alloc, where an fentry program on one of them could
+>    deadlock, recurse without bound or corrupt the free lists.
+>  - 7-10 (new): the per-CPU, atomic and local_t helpers that these BPF
+>    paths and the NMI-safe SRCU readers use on arm64, powerpc,
+>    loongarch, arm, mips and sh.
+>  - 11-12: tracepoint and SRCU helpers used by tracing.
+>  - 13-17: helpers used by ftrace recursion protection: the accessors
+>    behind preempt_count() and current on arm64, powerpc, csky, mips, sh
+>    and microblaze, the Tiny RCU rcu_is_watching(), and the
+>    tracing_gen_ctx helpers.
+>  - 18-21 (new): the arch irqflags helpers, function_graph_enter() and
+>    related helpers, the powerpc NMI ftrace state helpers, and the
+>    livepatch instruction pointer setters on powerpc and loongarch.
+>  - 22-24: helpers called by notrace code in the trace clocks,
+>    core_kernel_text() and the nofault accessors.
+>  - 25-30: helpers that noinstr code calls while RCU is not watching or
+>    before NMI entry: exception_enter(), the thread flag helpers, and
+>    helpers on arm64, powerpc and riscv, including the arm64 stack
+>    unwinder helpers.
+>  - 31: move notrace from inline to __always_inline.
+>
+> To find these helpers, I compared builds with and without patch 31, and
+> listed the functions that become traceable and are called from code
+> without an fentry call (notrace, noinstr, cpuidle, or built without
+> -pg). I did this on x86_64 (gcc), and arm64, powerpc, riscv and s390
+> (clang), both with normal builds and with -fno-inline, so the list also
+> covers helpers that the compiler happens to inline today. For
+> architectures I cannot build here (loongarch, arm, mips, sh, csky,
+> microblaze, parisc, xtensa), I followed the calls from the generic
+> ftrace recursion paths and the arch notrace functions in the source.
+> The remaining untraced callers are noinstr code that calls the helpers
+> while RCU is watching or inside instrumentation_begin()/end(),
+> __schedule(), the TRACE_EVENT() output functions, and code built
+> without -pg.
+>
+> Making the helpers __always_inline changes code generation. vmlinux
+> function bytes change by -2027 (x86_64 gcc, CONFIG_PARAVIRT_XXL), -1176
+> (x86_64 gcc defconfig), -697 (x86_64 clang), +464 (arm64), -714
+> (riscv), +5108 (ppc64le) and -312 (s390). With the whole series, 740,
+> 1467, 1432, 1156 and 1669 more functions are traceable on x86_64
+> (CONFIG_PARAVIRT_XXL, gcc 11.5), arm64, powerpc, riscv and s390
+> defconfigs (clang 22). The compiler now fully inlines a few static
+> functions that it did not inline before, e.g. get_cpuid_mode() on
+> x86_64, so they are no longer traceable, and patch 28 makes the arm64
+> unwind_find_stack() __always_inline.
+>
+> In QEMU, on x86_64 with CONFIG_PARAVIRT_XXL (gcc 11.5) and the whole
+> series, S3 suspend/resume, CPU hotplug and the hibernation snapshot
+> path (there is no swap, so the image is not written) pass with ftrace
+> on all native_* functions; kexec repeated 144 times in 200 seconds
+> passes with ftrace on all functions; and the function and
+> function_graph tracers on the newly traceable functions and on all
+> functions show no warnings. The series builds without warnings for
+> x86_64 (gcc and clang), i386, arm64, riscv, powerpc and s390, and
+> ppc32 compiles. I could not build loongarch, arm, mips, sh, csky,
+> microblaze, parisc or xtensa.
+>
+> Changes v3 =3D> v4:
+>  - Make the helpers __always_inline instead of adding notrace (Peter
+>    Zijlstra, Steven Rostedt). Only __do_trace_##name() is marked
+>    notrace.
+>  - Cover inline helpers in non-tracing headers that ftrace callbacks
+>    call before recursion protection (Masami Hiramatsu): the arch
+>    irqflags helpers, microblaze current_thread_info(), and
+>    in_gate_area_no_mm(). Also function_graph_enter(),
+>    ftrace_graph_is_dead() and arch_ftrace_get_regs() in
+>    <linux/ftrace.h> (Steven Rostedt).
+>  - Add the per-CPU, atomic and local_t helpers used by the BPF paths
+>    and the NMI-safe SRCU readers on arm64, powerpc, loongarch, arm,
+>    mips and sh, the seqcount write helpers used by u64_stats, Tiny
+>    SRCU, the powerpc NMI ftrace state helpers, and the livepatch
+>    instruction pointer setters on powerpc and loongarch.
+>  - Keep <linux/compiler_attributes.h> standalone: define
+>    __always_inline in <linux/compiler_types.h> after notrace, and
+>    define it again for the powerpc boot wrapper (Miguel Ojeda, kernel
+>    test robot).
+>  - Update Documentation/trace/ftrace.rst in patch 31.
+>  - Replace __inline__ on the changed lines (Christophe Leroy).
+>  - Add Reviewed-by from Paul E. McKenney to patch 16. The patch now
+>    uses __always_inline instead of notrace, with the same effect on
+>    this one-line stub.
+>
+> v3: https://lore.kernel.org/all/20261201042201.3199928-1-song@kernel.org/
+> v2: https://lore.kernel.org/all/20261023011049.1164625-1-song@kernel.org/
+> v1: https://lore.kernel.org/all/20261021222255.3124940-1-song@kernel.org/
+>
+> Song Liu (31):
+>   x86/paravirt: Make the native pv_ops helpers __always_inline
+>   x86: Make the CPU state helpers used by resume and kexec
+>     __always_inline
+>   bpf: Make bpf_spin_lock helpers __always_inline
+>   bpf: Make the BPF trampoline helpers __always_inline
+>   bpf: Make the bpf_mem_alloc fast path helpers __always_inline
+>   u64_stats: Make the update helpers used by BPF __always_inline
+>   arm64: Make the percpu and cmpxchg helpers __always_inline
+>   powerpc: Make the atomic and local_t helpers __always_inline
+>   loongarch: Make the atomic and local_t helpers __always_inline
+>   arm, mips, sh: Make the atomic helpers __always_inline
+>   tracepoint: Mark __do_trace_##name() notrace
+>   srcu: Make the fast notrace read-side helpers __always_inline
+>   arm64: Make the preempt count helpers __always_inline
+>   powerpc, csky, mips, sh: Make the current accessors __always_inline
+>   microblaze: Make current_thread_info() __always_inline
+>   rcu: Make the Tiny RCU rcu_is_watching() __always_inline
+>   tracing: Make the tracing_gen_ctx helpers __always_inline
+>   irqflags: Make the arch irqflags helpers __always_inline
+>   ftrace: Make function_graph_enter() and related helpers
+>     __always_inline
+>   powerpc: Make the NMI ftrace state helpers __always_inline
+>   powerpc, loongarch: Make the livepatch IP setters __always_inline
+>   ktime: Make ktime_to_ns() __always_inline
+>   kallsyms: Make the kernel text address checks __always_inline
+>   uaccess: Make pagefault_disable() and pagefault_enable()
+>     __always_inline
+>   context_tracking: Make exception_enter() and exception_exit()
+>     __always_inline
+>   thread_info: Make the thread flag helpers __always_inline
+>   arm64: Make helpers called from noinstr code __always_inline
+>   arm64: Make the stack unwinder helpers __always_inline
+>   powerpc: Make helpers called from noinstr code __always_inline
+>   riscv: Make helpers called from noinstr code __always_inline
+>   compiler_types: Move notrace from inline to __always_inline
+>
+>  Documentation/trace/ftrace.rst             |  6 +-
+>  arch/arm/include/asm/atomic.h              | 43 +++++++-------
+>  arch/arm/include/asm/irqflags.h            | 18 +++---
+>  arch/arm/include/asm/processor.h           |  2 +-
+>  arch/arm64/include/asm/arch_gicv3.h        |  2 +-
+>  arch/arm64/include/asm/cmpxchg.h           | 18 +++---
+>  arch/arm64/include/asm/cpufeature.h        |  6 +-
+>  arch/arm64/include/asm/memory.h            |  2 +-
+>  arch/arm64/include/asm/mmu.h               |  2 +-
+>  arch/arm64/include/asm/percpu.h            | 17 +++---
+>  arch/arm64/include/asm/preempt.h           | 12 ++--
+>  arch/arm64/include/asm/ptrace.h            |  2 +-
+>  arch/arm64/include/asm/stacktrace.h        | 18 +++---
+>  arch/arm64/include/asm/stacktrace/common.h | 24 ++++----
+>  arch/arm64/include/asm/vdso/processor.h    |  2 +-
+>  arch/arm64/include/asm/virt.h              |  4 +-
+>  arch/csky/include/asm/irqflags.h           | 12 ++--
+>  arch/csky/include/asm/thread_info.h        |  2 +-
+>  arch/loongarch/include/asm/atomic-amo.h    | 16 +++--
+>  arch/loongarch/include/asm/atomic-llsc.h   |  8 ++-
+>  arch/loongarch/include/asm/atomic.h        |  8 +--
+>  arch/loongarch/include/asm/irqflags.h      | 14 ++---
+>  arch/loongarch/include/asm/local.h         | 14 ++---
+>  arch/loongarch/include/asm/ptrace.h        |  2 +-
+>  arch/microblaze/include/asm/thread_info.h  |  2 +-
+>  arch/mips/include/asm/atomic.h             |  8 +--
+>  arch/mips/include/asm/irqflags.h           | 14 ++---
+>  arch/mips/include/asm/smp.h                |  2 +-
+>  arch/mips/include/asm/thread_info.h        |  2 +-
+>  arch/parisc/include/asm/irqflags.h         | 14 ++---
+>  arch/powerpc/boot/decompress.c             |  1 +
+>  arch/powerpc/include/asm/atomic.h          | 40 +++++++------
+>  arch/powerpc/include/asm/bitops.h          | 39 +++++++------
+>  arch/powerpc/include/asm/cmpxchg.h         |  5 +-
+>  arch/powerpc/include/asm/current.h         |  2 +-
+>  arch/powerpc/include/asm/entry-common.h    | 38 ++++++------
+>  arch/powerpc/include/asm/ftrace.h          |  8 +--
+>  arch/powerpc/include/asm/hw_irq.h          | 68 +++++++++++-----------
+>  arch/powerpc/include/asm/interrupt.h       |  2 +-
+>  arch/powerpc/include/asm/io.h              | 32 ++++++----
+>  arch/powerpc/include/asm/local.h           | 16 ++---
+>  arch/powerpc/include/asm/plpar_wrappers.h  |  2 +-
+>  arch/powerpc/include/asm/ptrace.h          | 22 +++----
+>  arch/powerpc/include/asm/reg.h             |  4 +-
+>  arch/powerpc/include/asm/rtas.h            | 10 ++--
+>  arch/powerpc/include/asm/synch.h           |  6 +-
+>  arch/powerpc/include/asm/thread_info.h     |  4 +-
+>  arch/riscv/include/asm/cpuidle.h           |  2 +-
+>  arch/riscv/include/asm/irqflags.h          | 14 ++---
+>  arch/riscv/include/asm/processor.h         |  2 +-
+>  arch/riscv/include/asm/vdso/processor.h    |  2 +-
+>  arch/riscv/include/asm/vector.h            |  8 +--
+>  arch/sh/include/asm/atomic-grb.h           |  7 ++-
+>  arch/sh/include/asm/atomic-irq.h           |  7 ++-
+>  arch/sh/include/asm/atomic-llsc.h          |  7 ++-
+>  arch/sh/include/asm/cmpxchg-cas.h          |  2 +-
+>  arch/sh/include/asm/cmpxchg.h              |  2 +-
+>  arch/sh/include/asm/thread_info.h          |  2 +-
+>  arch/x86/include/asm/cpuid/api.h           |  4 +-
+>  arch/x86/include/asm/desc.h                | 21 +++----
+>  arch/x86/include/asm/gsseg.h               |  4 +-
+>  arch/x86/include/asm/io.h                  |  2 +-
+>  arch/x86/include/asm/io_bitmap.h           |  2 +-
+>  arch/x86/include/asm/local.h               |  8 +--
+>  arch/x86/include/asm/msr.h                 |  8 +--
+>  arch/x86/include/asm/paravirt-spinlock.h   |  2 +-
+>  arch/x86/include/asm/paravirt.h            | 20 +++----
+>  arch/x86/include/asm/pgalloc.h             |  2 +-
+>  arch/x86/include/asm/pgtable_64.h          | 10 ++--
+>  arch/x86/include/asm/processor.h           |  2 +-
+>  arch/x86/include/asm/segment.h             |  4 +-
+>  arch/x86/include/asm/special_insns.h       |  8 +--
+>  arch/xtensa/include/asm/irqflags.h         | 14 ++---
+>  drivers/cpuidle/cpuidle-riscv-sbi.c        |  4 +-
+>  include/asm-generic/atomic.h               | 16 +++--
+>  include/asm-generic/irqflags.h             | 10 ++--
+>  include/asm-generic/mmiowb.h               |  2 +-
+>  include/asm-generic/sections.h             |  4 +-
+>  include/linux/bpf.h                        |  8 +--
+>  include/linux/compiler_attributes.h        | 11 ----
+>  include/linux/compiler_types.h             | 18 +++++-
+>  include/linux/context_tracking.h           |  8 +--
+>  include/linux/ftrace.h                     |  8 +--
+>  include/linux/kallsyms.h                   |  2 +-
+>  include/linux/ktime.h                      |  2 +-
+>  include/linux/llist.h                      | 16 ++---
+>  include/linux/mm.h                         |  2 +-
+>  include/linux/percpu-refcount.h            | 12 ++--
+>  include/linux/rcupdate.h                   | 14 ++---
+>  include/linux/rcupdate_trace.h             |  4 +-
+>  include/linux/rcutiny.h                    |  2 +-
+>  include/linux/sched.h                      |  8 +--
+>  include/linux/seqlock.h                    | 16 ++---
+>  include/linux/srcu.h                       | 10 ++--
+>  include/linux/srcutiny.h                   | 12 ++--
+>  include/linux/srcutree.h                   |  2 +-
+>  include/linux/thread_info.h                | 14 ++---
+>  include/linux/trace_events.h               |  6 +-
+>  include/linux/tracepoint.h                 |  4 +-
+>  include/linux/u64_stats_sync.h             | 30 +++++-----
+>  include/linux/uaccess.h                    |  4 +-
+>  kernel/bpf/helpers.c                       | 12 ++--
+>  102 files changed, 532 insertions(+), 490 deletions(-)
+>
+>
+> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+> --
+> 2.53.1-Meta
+>
 
