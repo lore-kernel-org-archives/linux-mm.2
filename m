@@ -1,58 +1,58 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20E39606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1B8E606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BSql7hxp
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bNCLrzMe
 Received: by kanga.kvack.org (Postfix)
-	id 241AE6B05B5; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
+	id 4D8906B05B4; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 219446B05B7; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
+	id 4B0EE6B05B6; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 12EAB6B05B6; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
+	id 3ECB56B05B7; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D3B686B05B4
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:15:31 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 1B54414030C
+	by kanga.kvack.org (Postfix) with ESMTP id 13D6F6B05B4
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8E9888031D
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:15:31 +0000 (UTC)
-X-FDA: 85523432862.23.A7893B6
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 450982000C
+X-FDA: 85523432862.09.9D6C9EF
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	by imf30.hostedemail.com (Postfix) with ESMTP id D886680002
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:15:27 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=BSql7hxp;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf03.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=bNCLrzMe;
+	spf=pass (imf30.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
+	dmarc=pass (policy=none) header.from=163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796796929;
-	b=REmXAlANELQS1IhOPiFWVJUlMV3vIKufejXvarrOT2wjGaZWC56MKAhvn99HRBConEzAjP
-	BB1Ofba82sod+B7W0EkhNjI26D3TJCn04PCLNSDe0gfSrffW0FmF4cSUiwZsgI23Q14qZY
-	8RA6ylBKFsrOfnN/wMb0lceYqF40UNo=
+	t=1796796930;
+	b=mGKf0cc3is7ub5jgwTJ+mR9BPKKk6jk2Lo9XUaFcST+o9guOI0LrEz5gUm414YTlB6AQ9V
+	UXMHkKC6u5kECo4mXe0PUr3QPqcRAegL3k+SxSfQjqmEX1E8QItxAV32yBAY52SurUy3lr
+	3e+nQioO+ohXJP21JHAw+musrAw9KJg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796796929;
+	s=arc-20220608; t=1796796930;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=W1MPpDqPYQiiC/J+nl1y3BU1hMQYg1mrznvFWAMelsk=;
-	b=ZF9FPkaDYCI+to1YMmXzm+OoKmVdUUw4c+UlTt3XHRy8+Y6OBQ3WDp0dh4NDLvBGQCAQzb
-	IRUauU6of0NsfYM3bvfDzcdC7mPU6qPKEHD/TGsTfFGdV/hfB65aWjh4qiYzxKpTc1YrIk
-	vZ908CLrulv6vumXI+eojDOHPGzlZFI=
+	 in-reply-to:references:dkim-signature;
+	bh=aTA7HpBAnfT2U8agQ3rgXZlL7nqNP8MehXKAw5gCRPQ=;
+	b=Hwm95FjU6wOzqDLqv8ai7DUFECmVvUpb8HA8AxtHaTtIaUjHMovVcKmD2eEpl6Sit2HPWR
+	ZT88BaiVfrEka3ZCfR/eM87sD3GU02JAdUSID3mwnOtQDrSmzV0eDojORo/7dE70VjJcWR
+	Ry2lnEHfzdFM9akhUKycBY2i+BQQM0g=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=BSql7hxp;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf03.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+	imf30.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=bNCLrzMe;
+	spf=pass (imf30.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
+	dmarc=pass (policy=none) header.from=163.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=W1
-	MPpDqPYQiiC/J+nl1y3BU1hMQYg1mrznvFWAMelsk=; b=BSql7hxpkW7HmC077I
-	u5wxhakISBfetAvAXX4dLSypJbza1KwUNA+M7UBsTH4kqPLCliQvZp6djZr44d25
-	z0yHlX87SvmadBAlnxQ91O9qTmLvA36/icHyMEYwk2RkZHaqJZWTA4NcP09ZN6TZ
-	grJ29EI/H0g92C87k8pQqSAKE=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=aT
+	A7HpBAnfT2U8agQ3rgXZlL7nqNP8MehXKAw5gCRPQ=; b=bNCLrzMeDdHJXExMdB
+	MluVE6SFjRIV1GI/mDoweiq2K6og212azM3Ioxr0a5G6w4U9NvTfrZjl3RVY+Mu8
+	VnAA9HSqHNqoSApNg5oS1WXBy14fq5lF9M4bxtYv7MrGXcA0y4XcQS9wgxEQbDRO
+	Qy/st7DzxJU+Ms3jNjaAobF50=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wC3vxjk8RhrsvB7Mg--.15698S3;
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wC3vxjk8RhrsvB7Mg--.15698S2;
 	Wed, 09 Dec 2026 14:15:02 +0800 (CST)
 From: liujinlong176@163.com
 To: aliceryhl@google.com
@@ -60,34 +60,32 @@ Cc: liam@infradead.org,
 	linux-mm@kvack.org,
 	rust-for-linux@vger.kernel.org,
 	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH v3 2/2] rust: mm: refactor zap_vma_range() to use contains_range()
-Date: Wed,  9 Dec 2026 14:14:59 +0800
-Message-Id: <20261209061459.361239-2-liujinlong176@163.com>
+Subject: [PATCH v3 1/2] rust: mm: add VmaRef range query helpers
+Date: Wed,  9 Dec 2026 14:14:58 +0800
+Message-Id: <20261209061459.361239-1-liujinlong176@163.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261209061459.361239-1-liujinlong176@163.com>
-References: <20261209061459.361239-1-liujinlong176@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3vxjk8RhrsvB7Mg--.15698S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar1xWF4rKFy3CFyxArWfAFb_yoW8Gw1Dpr
-	WDGa15Krs8uF1DCwsFvF18Xa45Cws8XF4rJF4DAw45CF15Ar17urWDKF1F9r1vvr4Iq3ya
-	9FyDZw4ayw18uFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbHUgUUUUU=
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5waWqWsY8eY5ngAA3d
-X-Rspamd-Queue-Id: 450982000C
-X-Stat-Signature: p8ezpxoufjouhnyhktwbidu9sff64fyj
+X-CM-TRANSID:_____wC3vxjk8RhrsvB7Mg--.15698S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tF1fJFy8GF1ftw18trW5KFg_yoW5JFW3pr
+	WUGw1YqrsxZ34fAa1S9r9xA345u3s3XF48XFW7JwsY9F13JF1jkFy8Kry5uayvyr4DX3y3
+	tF42vF4rC34UZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jozuXUUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5waWqWsY8eY5jgAA3N
+X-Stat-Signature: opfrgfhojogouwwb9zgy4zywcnojugrz
 X-Rspam-User:
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796796927-827954
-X-HE-Meta: U2FsdGVkX1/FBq3YZwLoUqX+v9RoGzaUz4puMb6hCm22wwu0J9BmQLNDd8BYEAWkGNwKKcvksg4dHn21Q//wJYLtIArppgvzgRgK1ZxLRoEaj8MXs+JlL7IU+W+ry20TFGIYWR6kVhKvlB9B77mFaCjFhQpTetQdhMrp7kH+KyY3tN9nNTwfSP8YicpsVccj2fZ0T8pzbOd7kckAVrRE4dQTOUyYEjZjA4zuI7rswjEUX86ZcmImZVIXf1hdZyCS76D/IIrFCIe2D+xXrw9SwohSc34Fw1EFCo5hGGCUZisUPMTuDEvWyvXkBHJfUH+t+y2v5usdsYgxxmg/k1UeZ0w9YEsAVSfN15wb9U3CBhR8/6WItm8y6Zsyl0OWtVbYaqplmpbk21GPYMQbpat60jqcy9/POFPZEe7Pcb2SnjEjpFxxinnNCk/jQDG91V0qUqRa1N+jYxX7aNDl2pqI1s2q5B6w+Ot7q+XAieJ/iH+KtdEE5o65ycZGCScH3ByAUP9hn1eyBmHXp85CBVdz0IL6EkJuB4Foqt/jYACH00ZKzoWhEDPMMj/dcH97L7wn5o+2TXhINa5SvND8bPWInc3ygpY0xBOJ2qgwZ218hI1tAJf0HrdxeunlFCAPXDtclCaMHTZ758UPSJCjK+Y8RuHTVXMr1SMB7uXeSPjSAYdmR9XJ9NIQMLA/7+8Rt3H72SZaLFMJr/6Xd8HxoU9MkBCT3fHQ2eUYWHZ/IKC7PsDXILiLl2ra1uwp7+Ffkl5VeOQo+0mtF1EBwGPgyaCY1Wn93acy5xoldj7WWUf7KXVXddfmUDPqcBefgjTcQ8mCSOyrmo8AHywJynm1v/l6aVescgor6dINWII2J4MKBlmcEf1OjQHv7ysmJwLWNSuqBln9DFpWq5l7tpMPyfxQb5sQRVwyUeEyE7WZ+Uub2mdHG2eY3kYP0yrjwTHJJabVjSHPirJRcPs9HeBsPod
- nZ8DY3tw
- pF+MSmHOtlIygDuP7owGtL7JaomYi/4waMGEntjpPEbpPeQbkOstkkoI9A7ty0tGijofe3MVvxGe8IAJBT1cIa07t8Mv9lNKPOdbz9dnurQJ5FvFhU0Bym+a7ePy4t2Sy/qlXOlLEpkEOP7Ma5Y3QPuwkiZanOnP3MQm/X4BsKz7m4AiaNR1Ih/JQtOnvym+6S2JlI86m7sF1RPlvUN9bMeHZYsoTt1s91p2Qxx8sk2aSgLL+9M0x5C74vlUc0Nfatc5LYDcEue3AwCL+8OA4rqGPdEO4r7/xUuMnzScUjJ0VZ5zn6kwvnb1bdBCLe1U+4Q9qU4xd/oiP+1+2IH0DWuNR9YJ7bIt87h5oktoYi2rynMNbdi2rC/0JJTPT6ohtj5+0Ax8518q3zoszllY1omKZ9MM/DrQO5ZueO3ms/C8xemEBmhtwoqRziimIlXD+n+fwqNQp9ZFFApei+0Lqn7Dm0YfBr71Q5zzXp456d8WW9J2m+Q1fkhOv1g==
+X-Rspamd-Queue-Id: D886680002
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796796927-461365
+X-HE-Meta: U2FsdGVkX1+tChd5oYnvUTQKchBtfmeIZhqFIdqbGyrS/xKxE25mKQaxo1/Bx8YYBCaLAjUO2nrChHrlOv7ksdtm3DtxdSV53uGZbfZme/nJHrqtZx31ro6loLNK5PwSAfTe5YUkXoSDrcfnN0GkQT/R5PKKcE2/yIBnjf/iWyhfmuQgTZDspXbnORN4BW9CYooliUHMqW2xfI83MkQJz+QnN3bJCKVlY1M81C6KH6lMyFgG5G+aoQVIAxSDHi7NvKDSeM6W4jnViA61YwARVWR/qNi5NWgorwkt+OkdzhW9VlJRT+CJy3tuRfF+xZWL1RhXiI8WpYmLaYzmZED8H7vtIKffkNrLEwfovMVkNTC6zIHXpMYtjRMi6FFVob/KUCeIzfu+1DL8XIF4I2F/VnVJ7DMgkEB+3spP6x4Tefyfdn/E+7ltzwVPrJe9/wrGewjxKMUeA9uBmzCuI4YRkMvmAvTl3IVG+Zfya++SDW65aCI5yAYUWMujrmaKzOZcAjgUu4qaZTPhQd+gDlD6JEYVQKEwGxrDhbiil01CCUWrdmFZbYn+K+qX30LHLaiMLgjIZnnK9NnRAJFnWWArg46SCz/IbH9YuoRvoKvztPY5YuF5cXxys5i2LNwXXMqSbGvhYfw3BKVQo9Uo9DueZQgQCB4vBVRhLLNpGYPXzIZiw1j1i54xRG/z7DAuRGDWzesvuy/pCBrduhJLa0O0Pa2xi6NXDhfnWALmlcXU6SWIisfvbk8/FrrJ0kLcURai0otwm7N7KA7lCZglVEY5Lm0/0B44DMVsTjpdxtlJEc6Z1iDB2Dkti3Tq6x4Hq1xkaKrqP2uvzMfFVbAaGfAJQLhrnAb/AYrXBIdmzD3vJQoZGYnLSKIN23wm3rw4DLM6gkrlUgNL6/ngFAuFQvg0Ei5whNpKAUNW3n4BuXOpsyas4cE1u/TqfM6072c2jFx2NMgSEn4BP9Ky60YlZ15
+ OpA3dpFU
+ tNELoc7szvySYIGLFgzQzRrGEb1bLqsu191SKX/gVPfmaD3DIHDiHLAsfCCZ2FCmWOT9exgVJ9q27Ehqh+GfptaMD5NWnJoB3QcPXx94oTYgzZ2CG4HqxST/Yu30eP9jPEbD76FfiDuWvUC3/vSpyvYh/SKTgmttc9Ew6KadXND7nfQn/+zk6iDK8OeUb5hvlKYkrm2dyLXXNVeWJJLStAy+tlJO/9eenOWXp5L773d1SElbxxw2G9JoZDreVQly7N1R7GNooSfFmu0FWnQfRZ8TtnvycmAYU83DQIdgi48VYQt7tKIzqeznX9bGS8sIIgVa0xjqE+ToGQWPeucnoVq482tff9+IjWMDh2r6o+lkxciMTFH9U971tX8L9rqfIdxfEKkqOFGcYfUs6dvcKHKLYelR9hb3puXtBRu1h9H6T/Q9q3/JqwtIu/TFNU4DItOI8CrfFWhRTEXA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,39 +96,79 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: liujinlong <liujinlong@kylinos.cn>
 
-Open-code the overflow and range check in zap_vma_range() with the
-contains_range() helper added in the previous patch.  Drop two local
-variables and three lines of hand-rolled arithmetic in the process.
+Add helpers on VmaRef to query the virtual address span and test
+address membership:
 
-No functional change.
+  range()               - returns core::ops::Range<usize> covering
+                          [vm_start, vm_end), giving callers access
+                          to all standard Range methods (len(),
+                          contains(), iteration, etc.)
+  contains_range()      - sub-range membership, returns false
+                          on overflow
+  is_page_aligned()     - PAGE_SIZE alignment for one address
+  is_page_aligned_range() - PAGE_SIZE alignment for addr and size
+
+is_page_aligned() and is_page_aligned_range() are associated
+functions rather than methods, since they do not reference any VMA
+state.  They live here instead of a separate utility module to
+keep the page-alignment helpers close to the range-checking code
+that often uses them.
 
 Signed-off-by: liujinlong <liujinlong@kylinos.cn>
 ---
- rust/kernel/mm/virt.rs | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ rust/kernel/mm/virt.rs | 32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
 diff --git a/rust/kernel/mm/virt.rs b/rust/kernel/mm/virt.rs
-index c11fb4c089bd..32749039f7c4 100644
+index 63eb730b0b05..c11fb4c089bd 100644
 --- a/rust/kernel/mm/virt.rs
 +++ b/rust/kernel/mm/virt.rs
-@@ -144,15 +144,14 @@ pub fn is_page_aligned_range(addr: usize, size: usize) -> bool {
-     /// we must only assume that the leaf level is cleared.
-     #[inline]
-     pub fn zap_vma_range(&self, address: usize, size: usize) {
--        let (end, did_overflow) = address.overflowing_add(size);
--        if did_overflow || address < self.start() || self.end() < end {
-+        if !self.contains_range(address, size) {
-             // TODO: call WARN_ONCE once Rust version of it is added
-             return;
-         }
+@@ -18,7 +18,7 @@
+     bindings,
+     error::{code::EINVAL, to_result, Result},
+     mm::MmWithUser,
+-    page::Page,
++    page::{Page, PAGE_SIZE},
+     types::Opaque,
+ };
  
-         // SAFETY: By the type invariants, the caller has read access to this VMA, which is
-         // sufficient for this method call. This method has no requirements on the vma flags. The
--        // address range is checked to be within the vma.
-+        // address range is checked to be within the vma via `contains_range`.
-         unsafe { bindings::zap_vma_range(self.as_ptr(), address, size) };
+@@ -92,6 +92,36 @@ pub fn end(&self) -> usize {
+         unsafe { (*self.as_ptr()).__bindgen_anon_1.__bindgen_anon_1.vm_end }
      }
  
++    /// Return the virtual address range `[vm_start, vm_end)` of this
++    /// VMA as a [`Range<usize>`], giving callers access to all the
++    /// standard range methods (`len()`, `contains()`, iteration, etc.).
++    #[inline]
++    pub fn range(&self) -> core::ops::Range<usize> {
++        self.start()..self.end()
++    }
++
++    /// True if `[addr, addr + size)` lies in `[vm_start, vm_end)`;
++    /// returns false on overflow.
++    #[inline]
++    pub fn contains_range(&self, addr: usize, size: usize) -> bool {
++        let Some(end) = addr.checked_add(size) else {
++            return false;
++        };
++        self.start() <= addr && end <= self.end()
++    }
++
++    /// True if `addr` is `PAGE_SIZE`-aligned.
++    #[inline]
++    pub fn is_page_aligned(addr: usize) -> bool {
++        addr % PAGE_SIZE == 0
++    }
++
++    /// True if `addr` and `size` are both page-aligned.
++    #[inline]
++    pub fn is_page_aligned_range(addr: usize, size: usize) -> bool {
++        Self::is_page_aligned(addr) && Self::is_page_aligned(size)
++    }
++
+     /// Zap pages in the given page range.
+     ///
+     /// This clears page table mappings for the range at the leaf level, leaving all other page
 -- 
 2.25.1
 
