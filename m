@@ -1,97 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C200606A320
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 04:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 084B7606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 04:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a/jD0O+y
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gHl/qilm
 Received: by kanga.kvack.org (Postfix)
-	id 216126B05BA; Tue,  8 Dec 2026 23:47:38 -0500 (EST)
+	id 12C986B05BB; Tue,  8 Dec 2026 23:47:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 152526B05BB; Tue,  8 Dec 2026 23:47:38 -0500 (EST)
+	id 103E66B05BC; Tue,  8 Dec 2026 23:47:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F350C6B05BC; Tue,  8 Dec 2026 23:47:37 -0500 (EST)
+	id EE6E86B05BD; Tue,  8 Dec 2026 23:47:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D29C96B05BA
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:47:37 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6B8D7802F6
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:47:37 +0000 (UTC)
-X-FDA: 85523211354.06.38C3223
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 98035180005
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:47:35 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="a/jD0O+y";
+	by kanga.kvack.org (Postfix) with ESMTP id BA4176B05BB
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:47:42 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4FA661401DB
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:47:42 +0000 (UTC)
+X-FDA: 85523211564.24.EDF3570
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 78867C000E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:47:40 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="gHl/qilm";
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf16.hostedemail.com: domain of 3Zt0YawgKCOMXYJaJSXILTTLQJ.HTRQNSZc-RRPaFHP.TWL@flex--stevensd.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=3Zt0YawgKCOMXYJaJSXILTTLQJ.HTRQNSZc-RRPaFHP.TWL@flex--stevensd.bounces.google.com
+	spf=pass (imf22.hostedemail.com: domain of 3at0YawgKCOcbcNeNWbMPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--stevensd.bounces.google.com designates 74.125.82.72 as permitted sender) smtp.mailfrom=3at0YawgKCOcbcNeNWbMPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--stevensd.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796791655;
-	b=CN42DqptpLKSrQHDo7mm2Grqe4TqfgYCrjjjqtOFkoBQDR+6mVLymE4Js+ApVmt67fMb2G
-	ypi1ZlWcmEvYl8Pz7WVIIYvrEfpStpFDdf6v3m9h5rCuNthKx2NSeNXtkhdPBpFnyncvwO
-	8a3gOwF+09NwpxmGh/D0zO80QBWOYzw=
+	t=1796791660;
+	b=zyZAwFeLhqcRQWZr6JG+Z0htl0bOps/mfE0UdsywmuMFDOtEbpP61nnUda6WxzfrpPApsO
+	KwuRwyYTmgXD8AylOPfBb6qZaY0V4PwfjbWrT8XUTbSHhlFyF5zIRhBD6AOQC5eN38DN/R
+	PkrF7ZyrYbT33dHTqgpT8RmWorSlTJE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796791655;
+	s=arc-20220608; t=1796791660;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gnZ1Heo9tS4ZcRDYdTBWWo0Zd7Uxng6KBI7aBjfV9rI=;
-	b=Y6ep0jpr6F1vDzQlTsfQ/Q2v0FRx3As8HPqhZVumZ2nuILafD0ERZ1JQAhPYG4cGCDg+rx
-	sdTYrAgXDvlrnhBcly171Vr7DnKf4WZtkW9oO0WoWCbTJCHw5Fy0AUKvqBPVj2RM/p6Sgz
-	h0WiwEQBZnXxcGtDWWQg83sXUHaH30A=
+	bh=J98dSCa7ZKY+lyT6V1Ys9DwA8jbu4Rqt7WP59uVvOD0=;
+	b=zeKh/M/uFl6tD27AahA5umOg2GtB5JEKUYMuDyhyosQLZrqGE9Bnl/glTG4FTYiGFuMPMf
+	zcEvZvGKPNPzgTqtPep30WrSmlJFFm6eVFkeESUQ65aYfXlkYK5cYeQpWZqoFhg6qN69yM
+	vTwdV/n+Di7MOXZ3rTYoA69odfRdz5U=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="a/jD0O+y";
+	imf22.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="gHl/qilm";
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf16.hostedemail.com: domain of 3Zt0YawgKCOMXYJaJSXILTTLQJ.HTRQNSZc-RRPaFHP.TWL@flex--stevensd.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=3Zt0YawgKCOMXYJaJSXILTTLQJ.HTRQNSZc-RRPaFHP.TWL@flex--stevensd.bounces.google.com
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71ad06319caso448510eaf.3
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 20:47:35 -0800 (PST)
+	spf=pass (imf22.hostedemail.com: domain of 3at0YawgKCOcbcNeNWbMPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--stevensd.bounces.google.com designates 74.125.82.72 as permitted sender) smtp.mailfrom=3at0YawgKCOcbcNeNWbMPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--stevensd.bounces.google.com
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5fdc87a66so1200454c88.1
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 20:47:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796791654; x=1797396454; darn=kvack.org;
+        d=google.com; s=20260707; t=1796791659; x=1797396459; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gnZ1Heo9tS4ZcRDYdTBWWo0Zd7Uxng6KBI7aBjfV9rI=;
-        b=a/jD0O+yZkkUzU7vZ00tv5jBu5GaYbdNDEVhZdY9cFGFQk9B8LSyqhnGzZGfcBNvrv
-         pzx+hi5MJ6jaclq6sFxM3lS/LfBVcDvMf8RxBDW1xrVulIAb5RChYrXqSHu2oo/ID/FS
-         2oC1NbSdJa5gIl7rTPTsapq/rS62FyiOPG9m2MF26REazM/znSFTdvX0/9wVU5/9gKSv
-         3f1SuR4ZZS4IUUoCNnW5NhfwZaCOZtqFdG0DYByy6xzEtUziG6k98PDgdai1N8GvPl0N
-         wwUNh3Pys0DDTl1O/40v3hyyO9v0HfTeUIp5BSSSZqcMJsMbjQ4uUwtuKJ9iMU1jMO1r
-         ZxUg==
+        bh=J98dSCa7ZKY+lyT6V1Ys9DwA8jbu4Rqt7WP59uVvOD0=;
+        b=gHl/qilmjGa8HYmN9bx7qGD4M5iffjdt1gJ9TguzAvurpW1O3+fpkQdJTwZJVkBIdw
+         f8UnJY1eF/H8tymqIJ6epBAsT0KG8x6qDmSa63WeckAvh7cfoUjA2TpF1mKsnaGmpWrK
+         gsBhCvitrJV3jxfkKI3RLtR/pcGj9VcaQMNsOHTQ8EaDGgJebRHtL/S3eL04X3R22cI+
+         Sqsb2tZxdAuqPctIIbY0sHfATILjnIeK89tJqvBQ9k9Z8TioH9n+JSNI4PG15TlrZU4I
+         DO3lzQr9UL+cOz9m02dJElGpf+S4cBEFCDZq0naYHX6Z8NgkRQXtasIqSY5HQ7W03eJC
+         1XyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796791654; x=1797396454;
+        d=1e100.net; s=20260707; t=1796791659; x=1797396459;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gnZ1Heo9tS4ZcRDYdTBWWo0Zd7Uxng6KBI7aBjfV9rI=;
-        b=w8qDqGH59nuW3UJKYhhXhrSglVZ78nWZvC2C36xkgicXhxfILcA1WHQce1zO7I2o+S
-         SxcUzXPydMbT8O9/5LLVF5w+vg9jABpqwSxtpGXMpiy/oGFx954mEdLlCH3APHQkq0Lg
-         dFVrfNLyQrz4MOHAIkrY0lnDCTpHEk8V3BnQb7krdndDnnojEogOyJvjQZp5JB8dLPRh
-         r1/7fN+UeyBMbmqxeeJHECmFl8GKHZpGHcgjZSh8orjDLVMvLooRz/1OpmFGhz2VesbM
-         uOwKiTDPIhxTHw/rdHMBoBoz+im5lYPGAJa56N2RkLZnjUSHtmP8p2MIsDN5mNwK99RU
-         LRSA==
-X-Forwarded-Encrypted: i=1; AL+hErG0fJOCQIqPBVvFoYLJJejwVHM6tky1gERE+iLxzwGC0IbCgVLDbJtUKWoAqetgvfcMEDguqnDblA==@kvack.org
-X-Gm-Message-State: AB4q+uHnmXfC4m08ojmIC68quUA+RD7TZ8RFYNgn3xrO66Jzu95oa7fj
-	kUWX0PyuWdpIlFmCBogpbI8PAI1PS30+1miFLlbEvcfbgFwOZv9zuzJLFg9WEU8D9ozMjHU+Vuk
-	RTZrIRKHIEdT5qw==
-X-Received: from oapx7-n1.prod.google.com ([2002:a05:6870:42c7:10b0:4b3:fd31:20f9])
+        bh=J98dSCa7ZKY+lyT6V1Ys9DwA8jbu4Rqt7WP59uVvOD0=;
+        b=WOpYsKgJ3vpw4ufcodGpP5z05PVPq+KJfW3Ph+V00aCqMCbrL/l2Rkxnz+1WmKRuRt
+         x3CVkLfVcdu3WAKiGDAI+2WROmPkw1XQb2wkwC00dIw+5Y3ZNFvwdW+6v1hjGGOjMiP+
+         7Ob0bzQ+r6EkVNSKzpvJiV0CAlcbgdepk7G2U9xfqgqWWU29gzIh6nNiZvNzlIglXNs6
+         oa3kcECsbsIF6KMdGpHgtsspc9kxCpc8UFrZVyQsKAfmh3BTztdyEchQlkGbGC+bezVx
+         7BkZFJGvUheQdb3ejNrpl5dP+mLkuIRqUIZs/eeHz4Wv+sQCNwKivN4T1+W98oIuKyiN
+         4DwA==
+X-Forwarded-Encrypted: i=1; AL+hErHJjI3/tPaL+A3cgGwdaH1zPmXpB5JE4Dz57rDKU+lkidw8DvesQw/+PMP9QjIGrJTN6JA5pqWwog==@kvack.org
+X-Gm-Message-State: APuU4Z/lLvZRhvUGoWJR6smpMVPkpQaXXX2b+ZXseZz1QAb+0cQnkIIv
+	7gQtX9SEp5P8P19UzYopOKtfhGZq51p8MF7IsI2wSTK2VgLUXEjYhizJMNA5fpAwUVwD8hTwwAo
+	cThvN8ax8EphUbg==
+X-Received: from dlbps10.prod.google.com ([2002:a05:7023:88a:b0:1a4:c892:b166])
  (user=stevensd job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6871:147:b0:4ad:9731:ba9b with SMTP id 586e51a60fabf-4f50cb7ac1bmr839457fac.6.1796791654275;
- Tue, 08 Dec 2026 20:47:34 -0800 (PST)
-Date: Tue, 08 Dec 2026 20:47:11 -0800
+ 2002:a05:701a:cc90:10b0:196:e254:db24 with SMTP id a92af1059eb24-1b5fe85bdfcmr1174545c88.21.1796791658920;
+ Tue, 08 Dec 2026 20:47:38 -0800 (PST)
+Date: Tue, 08 Dec 2026 20:47:12 -0800
 In-Reply-To: <20261208-mglru-aging-fixes-v1-0-7005cc8d3f9f@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261208-mglru-aging-fixes-v1-0-7005cc8d3f9f@google.com>
 X-Developer-Key: i=stevensd@google.com; a=ed25519; pk=a6x5WAonWPYzUFEOtRWCtq5iW7ebZCyVY1OVYcdJ9K8=
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796791644; l=1161;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796791644; l=2836;
  i=stevensd@google.com; s=20261208; h=from:subject:message-id;
- bh=AOBf0MIaDKx48P8lINhREeB4f5dAl28eqAzdXeVTnLw=; b=kE86BSNVBjeobGgl5ozsFVMR21ZNuLatAsfMHypvtQZ3PqiVJvS7BbJ82eU1OED2NFM8II6o9
- PbFrA+HKFyIA1Yk3p23oC9YcWVtn5I6ebNQEEt0opMLoAEEstduBvfM
+ bh=8OQE5HyKJIuZr92A3InrpfAv1cU474zGalNBE3/7gOo=; b=V1d9ZZORi0KSknHUTmKhr8o8viy+xH1lk8/PBkKGCQIDhfahgYVjjFFD43Rv4NeRR2o+eRJGL
+ iKEgcuWFKPiAZ22mYyiUj/WnpXz2tptwaHHITCPNWch/KA6+J4frMQV
 X-Mailer: b4 0.14.3
-Message-ID: <20261208-mglru-aging-fixes-v1-2-7005cc8d3f9f@google.com>
-Subject: [PATCH 2/3] mm/vmscan: don't let protection increase the scan target
+Message-ID: <20261208-mglru-aging-fixes-v1-3-7005cc8d3f9f@google.com>
+Subject: [PATCH 3/3] mm/mglru: apply protection in lruvec_is_sizable()
 From: David Stevens <stevensd@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, 
 	Barry Song <baohua@kernel.org>, linux-mm@kvack.org
@@ -102,19 +102,19 @@ Cc: Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
 	Michal Hocko <mhocko@kernel.org>, "T.J. Mercier" <tjmercier@google.com>, 
 	David Stevens <stevensd@google.com>
 Content-Type: text/plain; charset="utf-8"
-X-Stat-Signature: g8gkx5t68e8x1j19ojiffbizngf1qwh5
+X-Rspamd-Server: rspam02
+X-Rspam-User:
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 98035180005
-X-HE-Tag: 1796791655-826279
-X-HE-Meta: U2FsdGVkX1/fwdqrlbqa1Wym9h4LD27DRQX/IA5l7bu0VNchGd58L3RB8M0ijVPxsbuyNKQuWFyhHiwyF4oLvdlmV2w9bsZQ93v+Dy2k6RK5qCYFCHpooG1cP9ysQcO+mqUNp//Yb9+5SAYY501qew7p/V/YSIdILF/BQILcsyJ4ZCfuK6Or2mGI1hnhU1BSfWmGOL8RSF9ayxoJMfQ36raWZP0MBmbMD2goyYExyrI6PzLhD6QN2LvSpb845c1NLnNTFPlpQkP7xjDVWdY5qX5xuvAlZIql16HPw8r20ASTlRSOsccLcwjzPpWjHgMhJCvRE1qTGTuqw3J2eHQqKKYg4Nlocn9wEUDvPEM96H4PhQ7jyBkGu42+X6ESJcuCPXZTp2KjX3SizOWFRb3mmrcWAURhQuk6clhgpyZ5BaXCL0hrdWZfIE/4hov1LvlmO7fPtTOTRSUNTxlX1SDn819E09tGFfCa6jeYx/JYfXD7Tx/1KFZ8V4X51/NpL3n7R7ACCF8R7c18LWPjNdHU4K6PqoISESFVp6kzN3cqtR0UBeh8yrRl25iQixyWpnPZm1TjGdpljL52ZNI7Ys1Sz8Rh68ZhUDRwsjh4Jx1npU/NPIkbJG+R9E68Pj6NcbT2oEL9ryQbkL7bK7DfAuNFh9AQ7qJv93xSMItkXpSiz4oEmaAiussCXhPfWqFd9g3iP43hr51Pmi+Aj32lipLArO43OfZdp20/I9m2qOHe1ahl6PLVU2doMqKGDb2OitkLF8pIyvOKO9BezftC+enbgRmcmvdxiF2NeRHNFOrzFcbg0BwyM6hDW76xyxX07pUo4oRbw6LPak8cESibTohw46/tSPJ2kC7kmdRwKLAB1je48sashCYZm2QDQTo5q5DGYyFvzamK+H6F0KcPDWFgV2P4LZ10Ca3xb+aaCOa+qjGTFwKwEQ4Nwgvd1TJRoAQb0N2EaprUZ9BSkSptqzp
- 5RAi+WgS
- P+FEn9MA55KP5HjuRhxdGwW/BzNXkK3pkJLgr0LPl4Bu8UD9UFrP/Mm7dRcHVaTvYN49aQULOV76u3ipEypV3Rx1A9t084NzVdGkcrccKFhkzw36bSDeASBN9a1AvRrh+pwWK4A1AVUUazOmkLuIplrsImrfLO7Juxbv6cXQbzOqqKpytApND35zpSMdpmC8K7f6qzsDR8rCjInk+XPuWo0ejTaeSlY94UO/B6bHG64uIhK8ItqKkf0Tk/asMnsBLgipAlDcZOu2OsJeWb6H7Js69gpyG8d1Zmp3md/AU0ECQlAe7m/RDPq0o9QzENuvpibOdgiPCphulNhpygDj0ruejg9dAHBYXV730Y+FZElmzhyzhOfbC96cSOob4zY+R5cpbUrJZC3PRSJQsN9Ekm3soOz/XRbn+GiM6CWuCPwh43VdGrMV6qDRz6GrGYIhfSGam3j2ayI2QAh/Ag+Q5xmFYcxdfq0AihmPVFwG3LNF+4bSjw8958rcan/EETROf1SmbEdpBso39j6N/E3v2mQZbIgeuxEFblVBdydtZmkK1vJBMhg7gZn6nmQWj4WpgFOkrlUXng0PmpfE5UfS8ECv81BnV2UXUkMG6JRAIkM4Ac2ae1al7ZtWKxw3goER9Vf/jJNlybibZlJKRT3Gu3i6BDt26IvWIw52JgtX91M9WnP3HNQUWGkwWf4libq9j7fMU+7xfj3SX4jEMvSCApjlY4EPm1F/itp8GvTTUKx4sX0IOmeWIZ+HUv1YpvKR9UEjf3lNiR66ViPZOu2p7wlBXklXQMj1sBRR5
+X-Stat-Signature: iq8i4c63irj37qt6i5deyb4i98gbgrut
+X-Rspamd-Queue-Id: 78867C000E
+X-HE-Tag: 1796791660-506170
+X-HE-Meta: U2FsdGVkX1/1g6g8jUW5oujYmFWHUvPw8Au0CIpJok7mMGoJ4yyg7vijHgUR7OOncZ84KYiswCt/8z7NMW6QdVkKhIwWzD+FrFhPxuTZASASV+J5P3SMUZuu64lmmlmfJvfZbq6fdFas2LGF7YIYtwY7m8HtQjdmF3YBQh5ALVjQ4YFZTeMe8zk+QHfWU1U+TPeDKxHaJ4Kv/YXQs2ESuBmz11UJ836JJj75IwGqC+xAps4wb8oqkQGdgK4+UW0UnVN57kKSSpWciv5sqY5dVGtxOqBbxqq/6PK0liG/171T3YMwwBqBAWVVNxrHhol1RdqdiJ44yqMAF855lXxPXuSlcb691XbbKr8/8LLgrrKB1aobnnLdy8ixBjnMC3ygZeR6/8JCdBRioywypmWjoKZbWs2ITk+P0rL4vpKnD8naEox3Qmym7H01X4z7z0RP8iCSmuVh6t3c1ERAp6nZko/iPNlejURXVd1StqJrKMw+VCfjWCnk360Cw8oQrQKVfoNKRUg7kKSc9s0Mjmk2Sz1+O7Kg0ECfVJa20HRVreRycBHUkSMkD1vK8zXp9Bosrd92Z+JO4J6yFiz8iV1XR+olXbaph87EKF7EprJIMpSt6Vtu8N1ffToc0j/US2TScZKBgcHhSrLP1G7dnk4HhiJlqM93HUhWkGHn1C6xk77sqx3vqQar7M9XHHjHN0RpVGakADTKR83RmtBh1di1G+oHRXCVgIH2rCbU0MyRLzcy2qJ6wzUIMhvNKjyBSw4wtGsw+37BO+NA9Zu851DZtdk9D/ZsK6LZ21zYqHdndOCwSSjIC+g52A6H2WjP0SUZBcLTWMpUF6DCh3o6uA46vER9zz//J4Lra+R5it0lO9I0XoClvxfUBM5IGgMfZ3QmcXBqpruomfMZpQbR8HxvsrJITeiVoegO/U8Wcl7bQCUpU5MgVINMwzG5TEQwQWupS33X9R6OCAt6zsUo8Ji
+ J8oDH2Oc
+ GXIthXDbl46DanaMkZVTWRVAe5MmgoKzjzJKvSQ2y0kYT1+rFhQImdGVtofFNlXm+lSrjZUjAQLtIHfptGgOFIVHDX3f7gDdEjRoWOXJfncTb+Ki1K/1cgdwzam8UuXaQUO3qo9B8g6n0ikIYoafNPzkvgWTkOX1rgUQjUH/fUp3EWc3J/4yTlpZWSqvMqYHoKGyvkn61GZQx62CFHdxH4T97rcTvDERD9qXql/STzedV4Utjii70NhwD80eqAWcQdAD/6u5HGPf3bQIYWoo3yzD7X8L5s1ZIUx10n+U7eZLo1bG/SCT5pyMnprBlr2YN3lA4rCEbD76gehMOE7sM+ea45rcWPkk+/+DV6Fc/tXSdxngmNuoruPwwZZBHUq8sDzua/Q37iQ7LCxVJ2E4TM4Gg5QP41Hu04jRQFTfgSNrcFdaF0Ovsc3/tt9J3XX1sbDSv3jF4uyoFpd3nJglh0SH8qyaftzq3K8MQufqLx5lc1kG9A3RHltjnT48cPC6dU7WJ5PaxpLg8DIn4nV0Zr4m+ZpPV4AuJ2ffHoQKLZQ1IvEYm3X+Gi/sITurEPhAUf+PT/oFKfxwinoC4Z+fR7zS1BXopKhyFkain6TJ90SjokkRXf2GG+mSryGWM+Rl3AfturcC90KNj/5mpOTfWxr0GqOcblkeNSS67hTvFWxlTtlxVtz4uEsMdv5BVYw64x/tOju0rNyUq+pj3BbiT5lYQIKBxmt5hzp57ZyXnbcCjN5m6W7ZQGZA/khdSXIPaweHDKFV8bdq2K2KFb/CznsJK9JZdFLeuSzzrM9XazMJ+EixxZeSCPYWg4RNk2w9Bzt8sJoiDrOFyXik=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,37 +123,73 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In apply_proportional_protection(), don't clamp the scan target up to
-SWAP_CLUSTER_MAX if that value is larger than the pre-protection scan
-target.
+Make lruvec_is_sizable() in shrink_one() apply proportional protection.
+Memcgs made !sizable by protection will rotate to tail after the first
+scan and young after the second scan. This is skipped inside of
+lruvec_is_reclaimable() to avoid premature min_ttl OOMs.
+
+Without this, supposedly sizable memcgs can end up with 0 pages to scan
+in lru_gen_prepare_scan(), leaving them stalled at the end of a memcg
+LRU generation until shrink_node() fails enough times for priority to
+rise enough to overcome the protection. Even at high priorities, if the
+memcg only slightly exceeds memory.min, then the number of pages scanned
+per iteration can still be very small, resulting in shrink_many() still
+being unable to reclaim enough pages. This stall state would continue
+until either the memcgs get drained down to memory.min or until aging
+gets triggered.
+
+This brings the behavior of memory.min closer to the traditional LRU,
+where protection from scanning is not purely a binary line.
+Additionally, it avoids hammering memcg aware shrinkers of protected
+memcgs while they are stalled at the end of a memcg LRU generation.
 
 Signed-off-by: David Stevens <stevensd@google.com>
 ---
- mm/vmscan.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/vmscan.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index a2b267f0c4a4..e0fd66818804 100644
+index e0fd66818804..8848d47c17bc 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -2806,7 +2806,7 @@ static inline void calculate_pressure_balance(struct scan_control *sc,
- static unsigned long apply_proportional_protection(struct mem_cgroup *memcg,
- 		struct scan_control *sc, unsigned long scan)
- {
--	unsigned long min, low, usage;
-+	unsigned long min, low, usage, orig_scan = scan;
- 
- 	mem_cgroup_protection(sc->target_mem_cgroup, memcg, &min, &low, &usage);
- 
-@@ -2860,7 +2860,7 @@ static unsigned long apply_proportional_protection(struct mem_cgroup *memcg,
- 		 * reclaim moving forwards, avoiding decrementing
- 		 * sc->priority further than desirable.
- 		 */
--		scan = max(scan, SWAP_CLUSTER_MAX);
-+		scan = max(scan, min(orig_scan, SWAP_CLUSTER_MAX));
- 	}
- 	return scan;
+@@ -4512,14 +4512,18 @@ static void lruvec_evictable_size(struct lruvec *lruvec, struct scan_control *sc
  }
+ 
+ static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
+-		int max_zone)
++		int max_zone, bool apply_protection)
+ {
+ 	unsigned long total, sizes[ANON_AND_FILE];
+ 	int swappiness = get_swappiness(lruvec, sc);
++	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+ 
+ 	lruvec_evictable_size(lruvec, sc, swappiness, sizes, max_zone);
+ 	total = sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
+ 
++	if (apply_protection)
++		total = apply_proportional_protection(memcg, sc, total);
++
+ 	/* whether the size is big enough to be helpful */
+ 	return total >> sc->priority;
+ }
+@@ -4537,7 +4541,7 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
+ 		return false;
+ 
+ 	/* counting all zones to avoid premature OOM */
+-	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES))
++	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES, false))
+ 		return false;
+ 
+ 	gen = lru_gen_from_seq(evictable_min_seq(min_seq, swappiness));
+@@ -5669,7 +5673,7 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
+ 	if (need_rotate)
+ 		return MEMCG_LRU_YOUNG;
+ 
+-	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1))
++	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1, true))
+ 		return 0;
+ 
+ 	/* one retry if too small */
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
