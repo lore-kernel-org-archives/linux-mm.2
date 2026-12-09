@@ -1,99 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 626C9606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8BE0606A327
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:44:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=YnxlxqNH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gr3hp3Dm
 Received: by kanga.kvack.org (Postfix)
-	id 52F7D6B05C5; Wed,  9 Dec 2026 14:37:53 -0500 (EST)
+	id BF5BE6B05B4; Wed,  9 Dec 2026 14:44:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4DFF46B05C6; Wed,  9 Dec 2026 14:37:53 -0500 (EST)
+	id B803F6B05B5; Wed,  9 Dec 2026 14:44:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 41D356B05C7; Wed,  9 Dec 2026 14:37:53 -0500 (EST)
+	id A6EDB6B05B6; Wed,  9 Dec 2026 14:44:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 062046B05C5
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:37:52 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3C1218051F
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:37:52 +0000 (UTC)
-X-FDA: 85525454784.06.97F3A31
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 5BC09180014
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:37:50 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=YnxlxqNH;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf16.hostedemail.com: domain of cascardo@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=cascardo@igalia.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 7C43C6B05B4
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:44:56 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0F4F11C3D5F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:44:56 +0000 (UTC)
+X-FDA: 85525472592.08.32D5B5B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 62EDE4000A
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:44:54 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gr3hp3Dm;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796845070;
-	b=IxwvkpxQKi53JKU0hRz7+0nNPVw7Jy14/qMHfeQGhAJNo/qLZLMrJ1LkNBps1/N2HSzLLv
-	rZsEAy9Lv0+Csf0XmUHhVsJNypfjpunre0WiYZDxPvSCe4FHAHYnbfyYJwA8Ydq5p1unLA
-	JPZljHt4HAirZmaluP3H9bKT02SvNk8=
+	t=1796845494;
+	b=EZx3zrwnOu+tcAPf/YqEV1Olv+SNUiZfchCyb4YIV31AWWcINRKlUdqnMkNRF+byYeQaQU
+	31MW/jU+6A/klC/7MdF7tZ/Q2Ihxz6q4Nt51nwtHEgGSkuutmbH7Bz42Rwhk7XoyNFeaiN
+	FUV/Cs7nWkRPQSLOGGyi8FwpND0RUnQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796845070;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796845494;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zTPaaIFPgSCW6gf7kv3LP2+oL3pESNuDCB0VewoYSfg=;
-	b=Qh+uj5IF0pWHp7mnNeOguFQoFhi++gPu/2brxwO9uf8TVytV4z2AoBSF4ozbnMRIx7RNoO
-	02Yz+AVifu2dtC4CbOF2/s6wR9+nISQaK80HdLOu8iq1r8C8CDi3wbjfrbzGAaIxvPMBvS
-	1WqxD+G5iDHNpC+eX9j0idrzeeoZF9o=
+	bh=VCQW9jQadInh6hGuZqVZcGDk8b8FOP0sQ1QN42CzfA8=;
+	b=NpKXjJW7qcF0vRVElfwQqpyYTpsbDHvc9zB+6Jj1/lXBkP7JEyApGZhVZm4QUBE6b0nTD1
+	4u5pbJr6y6rFhB7jlAodnfDRR215Dt5ZzOOHSQHW91qjzu260o2SjBBwtooZ4lFQEIwXKA
+	CCF32Rdy7IiI7yaYRjAdsTjMVig9V0E=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=YnxlxqNH;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf16.hostedemail.com: domain of cascardo@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=cascardo@igalia.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=zTPaaIFPgSCW6gf7kv3LP2+oL3pESNuDCB0VewoYSfg=; t=1796845070; x=2112205070; 
-	b=YnxlxqNH+qjoKbIP4zcxpSus7GCbkT465VikPPjcTesLNiMS0EGfglzvM4EEtIFwDr1EdEDHoZg
-	m2rpnQkh3zVzAgLJ4YsLeON9XiTe1PC9M3WUbwZ3HjzmQm18X91Xx2cSqNnV5CySYtLy6KfgAeRpq
-	QVQ0Aduzi6x7SdO81ht4X/Zy3P8Y5Nvuy2yusJ3dSlab3SeHLAE8v7XLyccstg+KpcLF4QCE3VNRm
-	BEae70+7bBBFIr3WW1blxpfwEcNaAlG0z8UDSUVuD3FR1lNRM8h2JTQJYf1t+GQFYksXuMRTC3fb1
-	TJUMrngrPII/w5uLWYxNDx6USI15mjIfMPug==;
-Received: from 179-125-72-1-dinamico.pombonet.net.br ([179.125.72.1] helo=[127.0.0.1])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <cascardo@igalia.com>)
-	id 1xbNU4-000000045Q8-2VDe;
-	Wed, 09 Dec 2026 20:37:48 +0100
-From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Date: Wed, 09 Dec 2026 16:36:26 -0300
-Subject: [PATCH 2/2] mm: swap: try lower orders at __swap_cache_alloc_folio
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gr3hp3Dm;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7185560CBA;
+	Wed,  9 Dec 2026 19:44:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68A8E1F0092B;
+	Wed,  9 Dec 2026 19:44:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796845493;
+	bh=VCQW9jQadInh6hGuZqVZcGDk8b8FOP0sQ1QN42CzfA8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gr3hp3DmdWMukYB0ZKe/YSmbMrelgRPLLbbp+TvEzoEjuUraWxG+AYZj9B3ttQy/R
+	 LIjtcc/XSjbhNOFq8r5DmWuEgsh8zf9S6mQU2jSnlKwQk3qvAbAdTa/UIxg5JVN6hZ
+	 eJ+h/s+mz/AmUPDkFqj371oZkwUYAJa/j3CI/dzMu+WTrhA33tYLPx4Q5wRJ/21PsQ
+	 hoTyqKQIt1G4tp/RMQZh0a2wNXQ/LtaecfcYqrMB0r0oaG8QCsSRl3c24p0jMFd6P6
+	 xRuQQYz9qRdMgGcKnOYLkCVsdxzPhQuKjckMc2tuR326USFF3uwMTmKaqXTi9peb7N
+	 T8nfYJO1CWvQA==
+Message-ID: <sashiko-outbox-259533@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] printk: Convert /dev/kmsg read to read_iter
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jens Axboe" <axboe@kernel.dk>, "Petr Mladek" <pmladek@suse.com>, "John
+ Ogness" <john.ogness@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Sergey
+ Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org
+In-Reply-To: <20261209-nowait-printk-v2-1-8b1c2ed4c4c5@kernel.dk>
+References: <20261209-nowait-printk-v2-1-8b1c2ed4c4c5@kernel.dk>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-mthp_orders_below_swapfile_cluster-v1-2-09af9127b2fd@igalia.com>
-References: <20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com>
-In-Reply-To: <20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
- Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
- Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
- Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Chuanhua Han <hanchuanhua@oppo.com>
-Cc: linux-mm@kvack.org, Thadeu Lima de Souza Cascardo <cascardo@igalia.com>, 
- kernel-dev@igalia.com
-X-Mailer: b4 0.17-dev-04696
-X-Stat-Signature: jdnc61b45neyxc6tresz1wxz1bouczh3
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Date: Wed, 09 Dec 2026 19:44:47 +0000
+X-Stat-Signature: zid3ee8z4x1p9mqo8no8dz13f54pfqji
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5BC09180014
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796845070-874675
-X-HE-Meta: U2FsdGVkX1+j2sLCX2BChDFP055dbOfWq3/ILiv92v/a8dQYqxrSHcDCfChqgCa83EmB4HmyBQdBKCb1DrkuRUBiFKDjyzo60paGqtzeu60TDXsR/XLrJC3LP9gC1tjiYZSEHBJNOMmGsk3KTtjJEi1dv3V5ozbthp/vtZz3Tfuv/ULL+bSX2KF7bixDk0peK6bDlrdomHmoR84J7/4BfUa1fz4RnBzKxNyEU0f9goiYKTYWn6ecSQ2BZ75kEH330KLzXMOBxMYCp5SxG7i45TMVaFbEgImJ3RmSm5jgsziJK9SCQiHRYb9H1GP3BWWydmcp3pAO16SUxbbYlc/9v6JZAne3W3UgNDcvPu2Ag47WnPvhaE9iU0M1R11MvnY8V0o30DhDCVqP80geGvZ7nHhdiWE5DdcgHPk+PWkDn+dHFofOMDt39JaeLGE2oLN1WOT4SOhhpDd2wQIZdtaN5EzLY4so6di1dsXuMdjVrFfkougVhnVDhGtS9gxoX7qpFt7dZYMVpwMyO+uLGjyhGc+t/WGIK9IK5z+/z9ahHvj4n4tqosnpMp941nK0VOSe28H9dkCCxxbmGKCpoXIS3V/s74E53UPqwJ8ej17CrsGsag0o2dhx33x4An9aW0FdxJa6KU3PLhvOekcq+ano0qMalQfYcDmOHCuvtWg5nnbyMhgNLBzrlKQOZGCAj3e5NT4iRH9rsKn0Ku+5Pe6xKy5ihW4BAVBpRAox+CDeLE9jVPWa5/gk+Q4wBHWgvgrAU2JH+WEXpdj+6zGfBwkgNq1cRDtjzM8z3+RuXiJ7w68B1c+xVJYabFBYIRc0+eMk8S7JK9kubjcursWfP+QkkLWMA8CbveGjSoYv5NSwJFrNo5POYMjJge5PZk6fYclMGLZOE2zK/vJ9WVC25qLVjvBM486Kq9ZOTCSuCMTLaoyMOO1L7ih43u9gtJyYCeGWguYEgYQ7bpVDG5Gs2UQ
- 7KqTXB22
- mCs5eoGsCGR+FXEK5Hv5aaoxqfMjHPOis7cp0zqbIphi7G3IXfM3SFK6HFpFrRkYwk+QwQrrBzX2aSiDsdko0ExrCZAv++2Z94YWyvY3QO1xwXX92/pcAiNzWJQkEj2RW9BS8mifSCvx2azpJOTUyKO6qJmlpAxM6sfRHNNHtmdU6eEoSAxiTBv85R6JxZ09i/KbH9gnI5qChrVBpSIs+F69gGX+2iivnBSXlMun6dleXH74/oFYKpvICh8swqvfkx7FW7O9kcRrM3UyvGFjO9cWtdRht/AtenWIUL1HK4/Rqx6k+/sD6x9NxYC2LxrcgIFgZ8o+73zRrGIvm6V0mvCqSvvGEMoZkFOaYxdjPnoQxhOLwHTy33KJ6rsQ7F0LzkycjJXflj2TJ3D2NFGgBK0dKB4fEunajJ2kThyA2MpJbXxtrA27r5XT41wLvTRmcrhH+3DhDY/ntxXdtumlTtcs8PYdttuaKdt+F
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 62EDE4000A
+X-HE-Tag: 1796845494-926849
+X-HE-Meta: U2FsdGVkX1+sG/dUDdplUXESN3gb59QBwMbSEd1CqAeGpZI31lJYfu5jjcf/Njw0YBGMTks0Or8oVZpjFgk09qq9uJEGTVdYPybjGO4Z2FhKSTzTB19piOF2lj3buxbCCj2YBFmnW1vf5o1/v21wEiDo9x3CK7jL4VVIAj7OF9gGzkCcAIhh30xCBfKSderWJcosmdCCE8ig8D5fTezP1WE03Zi/v0pjfdIgpzthwhp/PeB21foL8b8SvAaZiR1tMcGAtzPZ7tvj0bEdzKM8IZDZqGPMGmwywjR4J/8lYZsREXphjbStT0olZnRvMCbkznhMA9ebI8TqOnzfrCX4H+3NY2CbNZMKcAbiWkaF2xBo+Npn8uY/PIcfaqtu+/FPo0jzNOGeMbmu1FMRrnjEGpSdKu67Mwsk9Mxs908de/J6+8ytR+T1CqKqGeTOMOyewBZim3IhKBNNfb2cmp9uBtW9YHIpANflkY7DouOFkrd0y430oYJec21T+ZYc2rca1EgJCAQoZmzYF0upNB8FO+IgPX8wwnKwnaQ/dalGOjyADMIMUTvKHwgu9WyUfcaLens4uASPzZcgtSZeSx0ONoxnYfYYmT6h2eycEWEhRHmNbdqZKilhuSDKltOdKSYzceUHmDFINjxx/jcZUnZg7wLS0noK941202W+FEKBm1oaInomGIcoaNYY+AfdGb0gK7U7fUao6jhDDO6RkqH/VuDNZdzv+1A+ZxBQgk53+jT5DtLpfycq7N+/QIzierkoSjz7XbfiEMylq8uGM0cmNlon7AtshTYlbKiLLy2CKqwFYUbQXv0uv7gj5YzNaTqj2Q+VYYdFjm3PHlAcibF5dh3xGNPt+mzFvJDAr3mIRRSbqloU7G+jjs26x1TLZ3/Gju3nAg738kr/ssQywg6aCUf7vzEHaGR1mqqVp/lR48Byn2K6WWDR+pTEHGAs9kta/Dnfa769+/qKPMneCc7
+ lE7nvHfp
+ FNehWun1QySh/pr3b7cGSbXFPlCQw//ACWYGcvHTo+wN++83ooroasUE7mc4iIT5HVYwXG6wk7iLXZZNTazhTNoz1c7drj6KEdDSoNSB+hd+LbJvlZjb5+BIlViwXPNGtNZnutcxv9Oq+mJoc2h7IOzFc92RWLEwYy4wqfQcsemiiUJ6TI7E9IxS/vSTIYaXKBVzf8wTJ46vZzky8bb4NwOLF8OvTH0+94qVZAq9C5KFbGhJ4xVss08s8J7tuSv6CsDwxZlE6LI0t1LJ1eI4g0h1hOxeJwbwWh1atObIcnzxF3pzDsJrFbo0JPxb0cZzHJtoW0dcYK3UuLIyAhUPOuKrvMHREpMa/j5fSuCEWRj4nBx8EB/ReqpVGQUo14m1Hj5SpzyNgtTVt7BaYXrqz+A+ct2Oz1OtKj2Y8uznpt7kbiuYDdPT9MdFnwPlvEciDhNuuwiY98kFKjXSKsfQMcR6bFNCY3jyGtC+wWdnjjEz4r1SP5/PzlpPr1hgAWYkKs1rTC/zkm/G9C/mMlHrQTQ76XMReZn+vV8bs6MLDKLyxBVlZCpfL7sDqfA+1BlbfScsXgRH5dgTXhJlr4N17XZZaxFhylQCD2a9FawkRDQp18OzcDMfiySPibS+rTDAT8RZP8Hjn9CgMEADMJOQkhricmK0QrcLuiL8rUGJIgAohyWJ0aapRD9Z7aEtMFdEdfIFcXaM8hN3ZGO8dTcWiiAo6KYFif+wVY7y3NEeN00B0EOP9AY2q2fxenlyOyrDPUceAvJ04KhdenLBdkGJNNaMXoDy8SVaRAY+o
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,72 +96,182 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a folio allocation on swap_cache with order higher than
-SWAPFILE_CLUSTER is attempted, it will WARN and return EINVAL, which
-might lead to potential other issues.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] printk: global log_wait wakeup storm in devkmsg_unlock()
+- [Medium] printk: devkmsg_unlock() uses exclusive wakeup on shared
+  log_wait
+- [Medium] printk: devkmsg_poll() ignores user->lock causing EAGAIN spin
+  loops
+- [Medium] printk: FMODE_NOWAIT lets devkmsg_write() flush legacy
+  consoles inline
+- [Medium] printk: devkmsg_unlock() uses wake_up_interruptible() on
+  shared log_wait
+--
 
-Keep the warning to catch any such requests, but attempt lower orders
-before returning EINVAL. With that, we still see the WARNING, but the
-folio allocation might succeed.
+commit c1be39c5368b7d8815b39bf65a8a8da379a095a3
+Author: Jens Axboe <axboe@kernel.dk>
 
-[   51.828467] ------------[ cut here ]------------
-[   51.828467] !orders || (1UL << order) > SWAPFILE_CLUSTER
-[   51.828467] WARNING: mm/swap_state.c:551 at __swap_cache_alloc_folio+0x88/0x5c0, CPU#0: swap/49
-[   51.828467] CPU: 0 UID: 0 PID: 49 Comm: swap Not tainted 7.4.0-rc6 #239 PREEMPTLAZY
-[   51.828467] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[   51.828467] EIP: __swap_cache_alloc_folio+0x88/0x5c0
-[   51.828467] Code: e8 b8 ff ff ff ff 0f bd cf 0f 44 c8 85 ff 74 1a 83 f9 1f 8b 76 2c 0f 87 60 53 de ff b8 01 00 00 00 d3 e0 3d 00 01 00 00 76 50 <0f> 0b be 01 00 00 00 bf ff ff ff ff eb 18 2e 8d b4 26 00 00 000
-[   51.832762] EAX: 00000200 EBX: 00001200 ECX: 00000009 EDX: dfad4850
-[   51.832762] ESI: c2744000 EDI: 00000301 EBP: c254de30 ESP: c254ddf8
-[   51.832762] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010206
-[   51.832762] CR0: 80050033 CR2: b7200000 CR3: 02572000 CR4: 00000690
-[   51.832762] Call Trace:
-[   51.832762]  ? swap_cache_get_folio+0x35/0x1f0
-[   51.832762]  swapin_sync+0x5b/0xc0
-[   51.832762]  do_swap_page+0x223/0x12f0
-[   51.832762]  ? madvise_do_behavior+0x190/0x4f0
-[   51.832762]  ? folio_add_lru_vma+0x2d/0x70
-[   51.832762]  handle_mm_fault+0x790/0x16c0
-[   51.832762]  exc_page_fault+0x35d/0x7b0
-[   51.832762]  ? __do_fast_syscall_32+0xa8/0x3c0
-[   51.832762]  ? __common_interrupt+0x44/0xd0
-[   51.832762]  ? doublefault_shim+0x160/0x160
-[   51.832762]  handle_exception+0x12f/0x12f
-[   51.832762] EIP: 0x4f2278
-[   51.832762] Code: 72 a2 90 90 c9 c3 55 89 e5 56 53 83 ec 10 e8 7f fe ff ff 81 c3 93 2d 00 00 c7 45 f4 00 00 00 00 eb 5d 8b 55 f4 8b 45 08 01 d0 <0f> b6 00 0f be f0 83 7d 10 00 75 33 b9 00 10 00 00 8b 45 f4 997
-[   51.836781] EAX: b7200000 EBX: 004f4ff4 ECX: 000004c2 EDX: 004c3000
-[   51.836781] ESI: 0000004c EDI: b7fa5b80 EBP: bff8d558 ESP: bff8d540
-[   51.836781] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00010286
-[   51.836781]  ? doublefault_shim+0x160/0x160
-[   51.836781] ---[ end trace 0000000000000000 ]---
+printk: Convert /dev/kmsg read to read_iter
 
-Fixes: e1e6750df3b4 ("mm, swap: add support for stable large allocation in swap cache directly")
-Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
----
- mm/swap_state.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+This commit converts /dev/kmsg reads to ->read_iter, drops user->lock
+while waiting for new records, uses mutex_trylock() with a contended
+flag for IOCB_NOWAIT reads, and sets FMODE_NOWAIT on /dev/kmsg.
 
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index 886b58bea86b..af87707d3cc4 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -548,8 +548,12 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
- 	order = highest_order(orders);
- 
- 	/* orders must be non-zero, and must not exceed cluster size. */
--	if (WARN_ON_ONCE(!orders || (1UL << order) > SWAPFILE_CLUSTER))
--		return ERR_PTR(-EINVAL);
-+	if (WARN_ON_ONCE(!orders || (1UL << order) > SWAPFILE_CLUSTER)) {
-+		orders = orders & SWAPFILE_CLUSTER_ORDERS_MASK;
-+		if (!orders)
-+			return ERR_PTR(-EINVAL);
-+		order = highest_order(orders);
-+	}
- 
- 	do {
- 		ret = __swap_cache_alloc(ci, targ_entry, gfp, order,
+> diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+> index 5dbcf8a9909bb..8b0e373e8bf64 100644
+> --- a/kernel/printk/printk.c
+> +++ b/kernel/printk/printk.c
 
--- 
-2.47.3
+[ ... ]
 
+> @@ -798,9 +799,17 @@ static ssize_t devkmsg_write(struct kiocb *iocb, str=
+uct iov_iter *from)
+>  	return ret;
+>  }
+> =20
+> -static ssize_t devkmsg_read(struct file *file, char __user *buf,
+> -			    size_t count, loff_t *ppos)
+> +static void devkmsg_unlock(struct devkmsg_user *user)
+>  {
+> +	mutex_unlock(&user->lock);
+> +	/* an IOCB_NOWAIT read failed on the lock, have it retry */
+> +	if (atomic_xchg(&user->contended, 0))
+> +		wake_up_interruptible(&log_wait);
+> +}
+
+[Severity: High]
+Can calling wake_up_interruptible(&log_wait) synchronously from
+devkmsg_unlock() allow a local user to trigger a global wakeup storm on
+log_wait?
+
+log_wait is shared by every /dev/kmsg, /proc/kmsg, and syslog consumer
+system-wide, as well as IRQ-context pending_wake_fn().  When
+dmesg_restrict is 0, /dev/kmsg is world-readable (0644), so two
+unprivileged threads sharing one fd can loop on read() and
+preadv2(..., RWF_NOWAIT) while holding many epoll watches on /dev/kmsg.
+
+Each contended unlock acquires log_wait.lock with IRQs disabled and
+walks every waiter, causing thundering-herd wakeups of logging daemons
+and IRQ-off spinlock starvation that can block pending_wake_fn() and
+risk softlockups or hardlockups.  Also, if the retry mutex_trylock() in
+devkmsg_read() succeeds, user->contended stays set to 1 and triggers a
+spurious global wakeup on unlock.
+
+[Severity: Medium]
+Could wake_up_interruptible(&log_wait) lose a wakeup for an
+edge-triggered EPOLLEXCLUSIVE waiter on /dev/kmsg?
+
+wake_up_interruptible() passes nr_exclusive =3D 1 and key =3D NULL to
+__wake_up_common().  If an unrelated /dev/kmsg or /proc/kmsg fd has an
+EPOLLEXCLUSIVE epoll waiter ahead of the contended fd on log_wait,
+ep_poll_callback() returns 1 for pollflags =3D=3D 0, which sets poll_woken
+and skips all remaining WQ_FLAG_POLL_EXCLUSIVE waiters.
+
+Because devkmsg_unlock() already cleared user->contended to 0, the
+contended fd's edge-triggered waiter is never woken even while unread
+records remain.  Using wake_up_interruptible_all(&log_wait) passes
+nr_exclusive =3D 0 and prevents an unrelated exclusive waiter from
+consuming the wakeup.
+
+[Severity: Medium]
+Can an unrelated IORING_OP_POLL_ADD watcher with EPOLLEXCLUSIVE steal
+this wakeup in the same way?
+
+Both epoll and IORING_OP_POLL_ADD insert WQ_FLAG_POLL_EXCLUSIVE entries
+at the head of log_wait in LIFO order via add_wait_queue().  When
+devkmsg_unlock() wakes log_wait with key =3D NULL, io_poll_wake() skips
+event filtering for mask =3D=3D 0 and returns 1:
+
+CPU0 (fd2 lock holder)            CPU1 (fd2 NOWAIT reader)
+devkmsg_read(fd2)
+  mutex_lock(&user2->lock)
+                                  devkmsg_read(fd2, IOCB_NOWAIT)
+                                    atomic_xchg(&user2->contended, 1)
+                                    return -EAGAIN
+                                  /* waits via EPOLLEXCLUSIVE on log_wait,
+                                     behind unrelated fd1 exclusive poll */
+devkmsg_unlock(user2)
+  atomic_xchg(&user2->contended, 0)
+  wake_up_interruptible(&log_wait)
+    io_poll_wake(fd1) -> returns 1
+    poll_woken =3D true
+    /* skips fd2's waiter */      <-- lost wakeup
+
+fd1 wakes spuriously with no new records and stays ahead of fd2 on
+log_wait, while fd2's watcher hangs indefinitely with unread records
+still in the ring buffer.
+
+[ ... ]
+
+> +again:
+> +	if (iocb->ki_flags & IOCB_NOWAIT) {
+> +		if (!mutex_trylock(&user->lock)) {
+> +			/*
+> +			 * Tell the lock holder to wake log_wait when it's
+> +			 * done, as poll doesn't know about the lock. Recheck,
+> +			 * the holder may have unlocked before seeing this.
+> +			 */
+> +			atomic_xchg(&user->contended, 1);
+> +			if (!mutex_trylock(&user->lock))
+> +				return -EAGAIN;
+> +		}
+> +	} else {
+
+[Severity: Medium]
+Will devkmsg_poll() ignoring user->lock cause retry storms and busy
+loops while user->lock is held?
+
+When another reader holds user->lock (for example, stalled on a page
+fault in copy_to_iter()) and unread records remain in prb,
+devkmsg_read() with IOCB_NOWAIT returns -EAGAIN while devkmsg_poll()
+still immediately returns EPOLLIN | EPOLLRDNORM.
+
+For single-shot io_uring reads, __io_arm_poll_handler() sees EPOLLIN,
+immediately unlinks from log_wait, and returns IO_APOLL_READY, spinning
+through 127 task_work retries (254 log_wait.lock acquisitions per SQE)
+before exhausting APOLL_MAX_RETRY and punting to io-wq.  Level-triggered
+poll()/epoll_wait() callers using preadv2(..., RWF_NOWAIT) spin at 100%
+CPU until user->lock is released.  Checking mutex_is_locked(&user->lock)
+in devkmsg_poll() (while setting user->contended) would let waiters
+sleep until devkmsg_unlock().
+
+[ ... ]
+
+> diff --git a/mm/char-mem.c b/mm/char-mem.c
+> index 53ce0034a4c13..f761470939e5e 100644
+> --- a/mm/char-mem.c
+> +++ b/mm/char-mem.c
+> @@ -701,7 +701,7 @@ static const struct memdev {
+>  	[8] =3D { "random", &random_fops, FMODE_NOWAIT, 0666 },
+>  	[9] =3D { "urandom", &urandom_fops, FMODE_NOWAIT, 0666 },
+>  #ifdef CONFIG_PRINTK
+> -	[11] =3D { "kmsg", &kmsg_fops, 0, 0644 },
+> +	[11] =3D { "kmsg", &kmsg_fops, FMODE_NOWAIT, 0644 },
+>  #endif
+>  };
+
+[Severity: Medium]
+Does setting FMODE_NOWAIT unconditionally here allow IOCB_NOWAIT writes
+to flush legacy consoles inline?
+
+Setting FMODE_NOWAIT in devlist[] applies to O_WRONLY and O_RDWR opens
+too, so pwritev2(..., RWF_NOWAIT) and io_uring io_write() will invoke
+devkmsg_write() inline with IOCB_NOWAIT.  devkmsg_write() ignores
+IOCB_NOWAIT and calls devkmsg_emit() -> vprintk_emit().
+
+On non-PREEMPT_RT kernels with a legacy (!CON_NBCON) console such as
+vt/tty0, vprintk_emit() busy-waits in console_trylock_spinning() and
+synchronously flushes all pending printk records to console hardware in
+console_unlock() under preempt_disable() (and mdelay()s if
+kernel.printk_delay is set).  This can stall an io_uring submitter or
+SQPOLL thread for tens to hundreds of milliseconds.  Deferring legacy
+console output for IOCB_NOWAIT writes (rather than returning
+-EOPNOTSUPP, which io_write() would turn into an EPOLLOUT poll that
+devkmsg_poll() never signals) or only setting FMODE_NOWAIT on read-only
+opens would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-nowait-pri=
+ntk-v2-1-8b1c2ed4c4c5@kernel.dk?part=3D1
 
