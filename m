@@ -1,93 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ECC0D606A688
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBC1460A2616
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jc8XL9jz
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GYAdkOLH
 Received: by kanga.kvack.org (Postfix)
-	id EFC456B05B8; Wed,  9 Dec 2026 13:33:05 -0500 (EST)
+	id A8FD36B05B9; Wed,  9 Dec 2026 13:33:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E86D46B05B9; Wed,  9 Dec 2026 13:33:05 -0500 (EST)
+	id A67546B05BA; Wed,  9 Dec 2026 13:33:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D756D6B05BA; Wed,  9 Dec 2026 13:33:05 -0500 (EST)
+	id 9571C6B05BB; Wed,  9 Dec 2026 13:33:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A33226B05B8
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:33:05 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D794E1204A7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:04 +0000 (UTC)
-X-FDA: 85525291488.09.2AD5557
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 180604000F
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:02 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Jc8XL9jz;
-	spf=pass (imf04.hostedemail.com: domain of 33Z4ZawcKCOADICTFQPIQQING.EQONKPWZ-OOMXCEM.QTI@flex--bgardon.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=33Z4ZawcKCOADICTFQPIQQING.EQONKPWZ-OOMXCEM.QTI@flex--bgardon.bounces.google.com;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 716126B05B9
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:33:06 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id EDE3C1604D9
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:05 +0000 (UTC)
+X-FDA: 85525291530.23.858CB3A
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 187482000E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:03 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=GYAdkOLH;
+	spf=pass (imf03.hostedemail.com: domain of 33p4ZawcKCOEEJDUGRQJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--bgardon.bounces.google.com designates 209.85.167.199 as permitted sender) smtp.mailfrom=33p4ZawcKCOEEJDUGRQJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--bgardon.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796841183;
-	b=g78ag4l8zFpLg3hFR0AU4KS1YLE+mU+lSuGsdYSbqD4w2Dbw1DYQ4WxYhaSVtVXA6i2yO1
-	1DWmUkRC4IhnxjBW/Hxg0ukfy6yTjlUIaxYTUIjqoEVuwKF2skygbIOrvv+cGvnbvttcez
-	U4AZVswc3vGwoYINUvHCwD8UOA5wXq0=
+	t=1796841184;
+	b=YSdayM1wbU/30D4kx1zhF/b/2b6kbmuBY+RxzGBJXyO8Phsj7++OAnn2AXknuQhNs3jYb/
+	kC9G21me2ui1ZmlW/jA4JMZhhzj2OgpH37WPejJDMeT2G74+ps64krWFwPQ0fRrBaMPzm1
+	EV/iChWkH4/v+r+ccFaJzp9KnCqPfiA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796841183;
+	s=arc-20220608; t=1796841184;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/4q4j3k7ASbN/mQ+pfolvBJr+QnmS/AOTF2GJqPpFQQ=;
-	b=moc9rmRNyiPPJahgdrJjiUe0nV38SsrdbY5LWhNqMAZcVuFDe4gCq55v7xtFd+DBFio1RE
-	rWNp9uP0MChv4+Eg6N1JXbCGLCGQmeCjAId2UOp8UBYowr24NoHH2FPbn7+9O9/mzf45q6
-	T00ZqXZfkEbnMVXp3wFjDO8vUSSCYjM=
+	bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
+	b=4JKxVXEi3m6NSnQ6mE7J1xlV3O9u97haZfEst/Z+F73tHDG8XV7QqbhwdGYgHsHbNYwOUQ
+	+Ms0caMb5BPT0gf/48vFrNm9v/YL+tSTHeTi8EbXGwN/D90MmsjdbvF11l3mvCMqojLO+K
+	qkRP8rrm6zY72e1m9Wz6HievelE799Y=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Jc8XL9jz;
-	spf=pass (imf04.hostedemail.com: domain of 33Z4ZawcKCOADICTFQPIQQING.EQONKPWZ-OOMXCEM.QTI@flex--bgardon.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=33Z4ZawcKCOADICTFQPIQQING.EQONKPWZ-OOMXCEM.QTI@flex--bgardon.bounces.google.com;
+	imf03.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=GYAdkOLH;
+	spf=pass (imf03.hostedemail.com: domain of 33p4ZawcKCOEEJDUGRQJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--bgardon.bounces.google.com designates 209.85.167.199 as permitted sender) smtp.mailfrom=33p4ZawcKCOEEJDUGRQJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--bgardon.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8615cc92488so1216303a34.2
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 10:33:02 -0800 (PST)
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4fb73e868aaso1420853b6e.0
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 10:33:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796841182; x=1797445982; darn=kvack.org;
+        d=google.com; s=20260707; t=1796841183; x=1797445983; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/4q4j3k7ASbN/mQ+pfolvBJr+QnmS/AOTF2GJqPpFQQ=;
-        b=Jc8XL9jzdQ9IziMY3mbjf289mHd6+5e7N/8551ReVR2uqcDYTNKHmsjG+FQYhV04tg
-         MsgG+8J+cj8rhmsrNQy1SkUssguU0upPoVQw0Nak6SFPOqTvFXwYsDiT7nWge2gvQwRZ
-         cJIl/uY2ExXk/7xikcnCZL/bPetnC2RjiFC7wXjwfLUn4Mh3jnTQQ5zBMhoJgP8L+CAw
-         lrEszjYNp8sE2uA35wDRqPBKY4jle0KiM8MjEMbRCFFtd9oMNjP5WCmKE0Se2vfi5rD3
-         UPs1gA/3aH5Xv+XIJqnawEUjcfA1Nfi4u5p0h9yuf0XaxpiiFmhpM5FpFUX17w/A496X
-         FiUw==
+        bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
+        b=GYAdkOLHd8wHSDIhh+tJwTPLWyTaEQmC8ywYkP6ZkVKD6Nm8ZW0wFfYrRpVxE7OetF
+         E8YZxaOb7Yyi1qq99bxS0kohI7IxXh8BIBBxLb4TIo3LYi3ak+F0qwyb7PNRkcsZsx3W
+         hsBt7u+QooBI+Bff8s5NUnzJcQ289OBwuBHzXtw09sF8MtOAx2p/tYyDWw3Ups6ng9x1
+         2OnXeVQ6+lURE5JZ4q1YOAp/iVIXbjQTnCPCRbJu4oOsZUrXeEXxMuF855mnRLi/2hWS
+         LSppjwCtllNO9QKL0Af2zUekCgNvIjrMFedhyeMbBADFHVqLuG93qI9wn1Yir30xwXfe
+         sIlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841182; x=1797445982;
+        d=1e100.net; s=20260707; t=1796841183; x=1797445983;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/4q4j3k7ASbN/mQ+pfolvBJr+QnmS/AOTF2GJqPpFQQ=;
-        b=nCkCVne68c1aY9g+2DFDVPi3iRogt3adcGxUG9qubNqnIiQVwMmXfC4N/PM3WalpBj
-         IyDNH3xenvsPBj+ur0Z7AFcLvLQLwA9qY1dVWLW8VQWGxFUBaKEChfnUgXqiuOjkKEkT
-         k6wyFmEaKI2ERs30VQM/SpKxw+C46Xr+sl6Y6PAj5rGumOMNfPk8sPv3jtiZGH7Wfhhb
-         KTJ5Dd7Fz8EMBNoNsV4eXv2IKkFAIy1mYFM6BqfhUHLkEyig/F2lK2+zAoqoQQ2clroA
-         bzssoPjWhyrD9gIU89Fe6YR3Z8VQOr+5nOd5ets4iJFqRWZ6o7lMCW4rDFXP+6CfDc5V
-         N9Uw==
-X-Forwarded-Encrypted: i=1; AL+hErGiA7qoFR6iDIRxiociUHoSrbowLqQmK20NB4preEhmrnH+3mscGf0iz3t5i3UyReSoJCZaJsRqBA==@kvack.org
-X-Gm-Message-State: APuU4Z+mRSm2VqoT0RtH8oYMN5rpIHoY76yoZKBst/rQFSSiD5vRTzzq
-	/TqJ0A52IVwM68ZcETcLgTthmVPKp9HXmK37swhwxWeyUhhdG4pRi9kdjtQtuDD3ywiuRqBzBVe
-	ld+9CNwPXcQ==
-X-Received: from ilbep2-n2.prod.google.com ([2002:a05:6e02:2a02:20b0:524:772:9afe])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1819:b0:57e:c959:7910
- with SMTP id 5614622812f47-57f93d61343mr2874508b6e.13.1796841181730; Wed, 09
- Dec 2026 10:33:01 -0800 (PST)
-Date: Wed,  9 Dec 2026 10:32:21 -0800
+        bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
+        b=pGQdZBb6gfN93DWROFwgXeywwiB+Qs0Z9CTJ0Wfp6O38ApqAkSd8uqMW1DsY8st5OD
+         xOkxYQO/EkxZ7n2Kp8MDMdzGup9I1xF3rzCPeK9Nyrnsq1yo4ZXx40B9y7ZuKmaDMhR2
+         5fT1zzhGnFspQ6bic1rUyZ0T/rVk7igtq2N7PJLFHMd/gN1MM/i9qB7N+3BFtKozUZve
+         FH2KbABT2sVw4/OTs4Mhn8if8XY8O4tO+nKkrDNlj7AhRoTNfFat4wdJuD5/ePYFJwe/
+         5fWv6b/UDJNzPj0fv7PBbK/f2EX+dv0rDYCmo7ExjzzgaS30eyE06cE1Tm1eXimHtQVH
+         +DxA==
+X-Forwarded-Encrypted: i=1; AL+hErGEXuV61hMkxd21LVHBN+y1q3CBD2SnySDy7wx4xsganCQZyqy/iUOfLOPO0frEKwEO+FeG1/0NwA==@kvack.org
+X-Gm-Message-State: AB4q+uH3+lGiMzd8cILMkviJOyNUEUbdU/xyEnjdv+u599NKa9/zBL0c
+	GqHpTX4hNzdONldestVAIgPM9YcGFJardH2Je8Hi6i95jLxf0i1bySHXKZA6gNbwnPeNcnMR5qE
+	Oo7e5BKL/OQ==
+X-Received: from ilbdx13-n2.prod.google.com ([2002:a05:6e02:420d:20b0:522:f1fe:e456])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:191e:b0:572:82c4:55b5
+ with SMTP id 5614622812f47-57f93e8ce86mr3021889b6e.33.1796841182875; Wed, 09
+ Dec 2026 10:33:02 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:22 -0800
 In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209183232.2129429-3-bgardon@google.com>
-Subject: [PATCH bpf-next v5 02/13] bpf: fix -Wunused-value warning in
- register_bpf_struct_ops() stub
+Message-ID: <20261209183232.2129429-4-bgardon@google.com>
+Subject: [PATCH bpf-next v5 03/13] bpf: add is_kfunc_allowed() hook to struct bpf_verifier_ops
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -102,22 +101,21 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
 	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
 	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>, 
-	kernel test robot <lkp@intel.com>
+	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 180604000F
+X-Stat-Signature: zjss6mnpc1i685b9m8qo7acobk3qstyx
 X-Rspam-User:
-X-Stat-Signature: cafiett3ysiqdz34rd1nf9xaazrmyuia
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796841182-515728
-X-HE-Meta: U2FsdGVkX19ONSlBHfDHIzX0f8UXPAYmus7nxk3giLFCTMvbfVkyoJZmFYVlc2P3iZ/SjczrdimJd7X4ZAsw2wtuljnh/dTzVELs6rZfza6AJqwcONm6C1WIZOnLi9Sa8LSvuJxF27Lvz9DmWj180o04fKi8rVtNygVr4Wi32YR0EaTSq3kWztC/sJYxQc/LFNova1I3XcIFRuekN8WzETfOIVVbRJ0jozhYLcGhHj4OWK7G8l+xdp+5j6w/ptJEqkYQ6ZFbtGsnn5adqQdkfDPtPHhVl7mbsFka8M9xXqM+D9YlcsvK3hxtTY++GDaYqyq4QuITV+yt5pYCLHxZMTG8EHnRTOknuIU9s8Nr973OEoniG2e8ngyOaCjH3+Puq/c5mRHc8L+15Jj7McEnShs8XqVjStAia2np7TeGVceJJbJyBUDrX3oa7xLHX3zDfb3HGh1YsqCFWUbUAXDkjNQxTOw5P9Qzvg48E6o5WztHxDEnYPjbtA1UkigQU2A0Pv+C3xrDRS69dkvczekI2w2YBFOWTagDAsRmshp3UpVUx9M19kWNUYtx0lHlTDlSc88BwsqaNCRaSaVPkPvDTB0GTBonYgT/TScp5aWFpU1LEOtKI7gUOiu8JdJ7ZRg9D79AnKemmkjkTEEPEMqVBH0kpk4KL0otfW9pump53nvfmlX/SHxsaqw169QszTacS/OW4Gw0YCLrWDktVKcP8vJm//FcSFuLrfCCuI2mIB+LwYZQ0BWHAApZrPLfW+UZ+TkYpmzmlXAC1Pqa4ztur6EqaRRk+hqWHdfHtqmu03MBYmJNfuzPgUJsLg6cZiepw1BhEihCOeDNUnwoIdI5M6RZlTKnB4gzAuLsflpnVs/tc2vwce/TH/NAl6476VoCaBkCyzu2EOSjwHmyaIvNDHH67mIfpOO8h203QhtY5gdVikd4kVEa9nNhCPAa21JVFyR9ZAJqpifeuXP69qQ
- 7HRrOJU4
- n2ST+2tiTnbaAVeUFy6sJye96RUBi5jP9s/Nk7GX1+Yh7GIEnyEt5kF7bcnMG5BVDU0QPFBZMdcKZt1QgoDi9ZVZdAMJxZZELQxDJK1hB4b56FzvWZwF/wrxporS0ze42oBDbg+LnqUS20M/NukSQeIPMxA5wSMT0VH3kcOP9gyYgPJRz4YWsmGuPNh1TebB3ulNd29WstJKARzAGYBdjPQD65g4ZnzMWpZohlZRiXdaz3OmkhWMEpQl2X5CUD2Ei9vQiYVEcC8azbB9MWQeNfmXdKJIXVI+G5qNWBMZx20+MD6Zg8lizYg72dSEzcQXm92sSi0HA6SLqxHZkv4FKXnuIg1EbHz5eFCnCw8sq/4ZJRI9lxMiBe5lZ531PnbOBh77SkqMMYU/SItt7Noa1PSda9DBbOzuhdQNTgS5AX+tXD5dy+xwkxNrzDrycTd3zwIwUl+gzmwVmgAq8qZeggNgaaYlgSD6GmwCJxxVdt2OfjdIrn3gh8axkVOo9OXJVxF0dPqsURPoeEwJbBIoMp6786t9VQ7qhdHTgvmKWxWJOtl0DT1fDBibVxS7tTRuSBumB6I7X7/ZS3SieGgCE8Zulb2C/jQq93Sc+EZ4iijEfSC7vCxClQOZcA0vT6o0OBx86+AUamMUrKkPZ4vxvoIYVyfcvMCnNDj8imszbhLoUa9xEO6YAGAwNEqRL02RfixDHBnCNpzLV3wg3z8r/d/uP0UXlUJzY/ks725J0xC7WLR5vt9RMcYrNzbU42boWc5lJXpKQux9gz6knrQNhIt7M70JHQA4PAmQGfk60MrA7tUJt6dUgFwoXKm3ZMklYJuKYlrdV1UjUlc9co+3qn3nyQIjUqTRjmz+DomnJk3b+Vyyy5Vxg3mLBL5Wnf2QkF0rjUCAz+QGw22PMPnUOAiNaqtMfltNUdeHv8sjdzRRS4FcoU3NguWDJvw==
+X-Rspamd-Queue-Id: 187482000E
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796841183-826260
+X-HE-Meta: U2FsdGVkX1+omXTKWBD207UbI2wiPdq3lou7iXB7e3D5X1bKABIZwB1t96aJ8OIzs1RQAqgJttV2w9HS/S4jOF7LsUSxUYnXFH+w9trmkBcmBN/+1m3lFwg6VvuiZ983mEyNUSdYUhX/mwwTT131jb7rGHYsC9Q92iyTVf36cbxw2M8LTMuYUlf/TQ7CXczzCsvdZ8UIVyhcXsVKWlfpYRQwwlYzn6PJnl2idcWSiVJcIIrAV2mAvGEGp9de7RWZVpXkUy/GAY9/lGD7I99WYD/K+Yxt7qQroEki8IIKYu0rMshuhZHjxXM+i7mpRPCalWsnVaQtY24duaKlN2KM/C/QYsvJwl3ks9ZJRLE+GcavYEwNRtlfGCxNw1//oG+t0Wd6a8f0yqpu78fpp2HgbkQ1+PWAGDkDyXFVesoR3vUP2vIZMKmQj0ntV96S7kFgSYMUviNjc86XcO3NZkw1QlIfN2e72N1rtEZdbDUkc9wGmzdtFljOzZd+mz5IUpvn5oxV/EukGUN2PS1Xxpx7qxByxgV/r0LWWm41nhQiHKTXo9hyf4/XPqtn1Gh5KsGOuMEEBGbcmnmTdqROm7JSZ1K1UDZyekgRQpEZPGKWQYTOcaG2r2XTii7DS2C4dYm9sqP74g6uo43MalV8+C1+p878buugrf3S5CBdpLdbZMRATACX2Ou5DdfRE2wse0Lfp4A2sPaYVLUC/s08dicH0HjSiP2RZzSDm+vKd3hgkI7kvcbjOrPH0xDFN281EXXlryh7pLsPwGJ1brhSUpV9PutZGUoZicybzi9ygHhj/j0t9m3QOYmPXKeflnHHOZlEm+ILruo8iAyU5mjzTQRs3fN/TxkSSCfb1AcJIum0CIA1pIpsQK64FCa4r+d0h4PklNWBfaCoIeymuDf0zpQKyz6aeAzYANoyqfEQNPcPj6+jYXB4U4D90pRChdp6yL/OFUPfd5E/ugm5j7b3Vo+
+ GCR99Pff
+ jGhSshZOB9JnVgD7uQlzn1YLLuvAjTlX5Y3vshnRpW4F9Otzr2C6sz1dbKj2nT4BCVF4sCCMnL9RuWOWzRoVYaP1sbqY185I+khE8kWIsIJ4rvOlD99f1HPNAgLUFcqU3EQLqHyygacHm/y74wekIUs1mvmQ9xfVkx8TJnpUDOhupUXLSGb9qYxog/ghxLXqe5lDoAie82/8Z0MNcFrnrb+wGgL92OxpsU+t3MZarY7JNt1qGg9UXt3cbOMBZkTI5U8bowuv31rb0i7iRe3WiIw+Fm4FfylWSGezQAEYOyRQj02BojCz2+xA/TmG7OTnBChb1wKX3Ubei2m/wb9tP5sAkeD6o4ahnS0iVWCPhjqSukj8ddoy69B0U1/EqwlsvYkSTrJAXr7hdfztv2dJlEVlI2pec65eIVDAukPgEsufhlRv1Czd6FZ8V85Frpmfm0YUY32Sj8Ls2djxQ7qmrhGycA2/e2HZw9kWWQ2tuBU4TUz/HhOSHEMAUt2oBgcyntjm/VIQWCOq4ZDgHdfPOzT0uZHNtpcHKEVy7pN6JA1FxlzslBhKLB+mVrvA/hHAoU090hkyk9Vs9V9pL2079+N6d5GXEaopEq/hAhCUFeKhxnOBISvQbqaADzUnfykOZF1XDm8jkJMEtbGGMmer9+BemNJGGsDEsmAsvR+n6oaK5Ih2p941xi8D4dU7uWnRTdT9oGIEcepFFJaPA1jbTNAuwxs1s6K3Sx5r5UxCswtwaZ7n86GaOJoXHa23+NO5JKCfYBISI/wjvoRCDaNhI/nsif4aAdEfmsJAJ9NNO8nZ3nRz/dqvbpP2LJclHJjlOUCN0dZf6Z2OC5ILzIqLs7fiw5gI6sGDpwCFGOFP3rAtDK4EtD6IF5Y0PT0huJkKwQ31HYgVNjQiNPk4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,38 +124,81 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When CONFIG_BPF_JIT is disabled, the register_bpf_struct_ops() stub
-macro casts st_ops to (void *) instead of (void), causing GCC to emit
--Wunused-value ("statement with no effect") under W=1 when a built-in
-caller invokes register_bpf_struct_ops() on a !CONFIG_BPF_JIT config
-(such as nios2-allmodconfig).
+Add an optional is_kfunc_allowed() callback to struct bpf_verifier_ops
+and invoke it from bpf_fetch_kfunc_arg_meta() after standard BTF kfunc
+checks pass.
 
-Cast to (void) to silence the warning.
+For sleepable programs, mark dual-mode sleepable kfuncs
+(bpf_dynptr_from_file, bpf_arena_alloc_pages, bpf_arena_free_pages)
+with KF_SLEEPABLE in the flags passed to the callback so verifier ops
+implementations restricting sleepable kfuncs cannot be bypassed by
+dual-mode kfuncs.
 
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261203132803.GZKi3lWU-lkp@intel.com/
+This lets struct_ops program types with restrictive locking contexts
+(such as bpf_oom_ops running under oom_lock with page faults disabled)
+enforce an explicit sleepable kfunc allowlist.
+
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
-v4 -> v5:
-- New prep patch fixing W=1 -Wunused-value warning on !CONFIG_BPF_JIT
-  configs such as nios2-allmodconfig (kernel test robot).
----
- include/linux/bpf.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/bpf.h   |  3 +++
+ kernel/bpf/verifier.c | 23 +++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
 diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 96e249bd00fb..b0efd2d4b3ea 100644
+index b0efd2d4b3ea..496cdf356c53 100644
 --- a/include/linux/bpf.h
 +++ b/include/linux/bpf.h
-@@ -2493,7 +2493,7 @@ int bpf_struct_ops_desc_init(struct bpf_struct_ops_desc *st_ops_desc,
- void bpf_map_struct_ops_info_fill(struct bpf_map_info *info, struct bpf_map *map);
- void bpf_struct_ops_desc_release(struct bpf_struct_ops_desc *st_ops_desc);
- #else
--#define register_bpf_struct_ops(st_ops, type) ({ (void *)(st_ops); 0; })
-+#define register_bpf_struct_ops(st_ops, type) ({ (void)(st_ops); 0; })
- static inline bool bpf_try_module_get(const void *data, struct module *owner)
- {
- 	return try_module_get(owner);
+@@ -1255,6 +1255,9 @@ struct bpf_verifier_ops {
+ 	int (*btf_struct_access)(struct bpf_verifier_log *log,
+ 				 const struct bpf_reg_state *reg,
+ 				 int off, int size);
++	bool (*is_kfunc_allowed)(const struct bpf_prog *prog,
++				 const struct btf *btf, u32 kfunc_id,
++				 u32 kfunc_flags);
+ };
+ 
+ struct bpf_prog_offload_ops {
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 6e7c5a7b2018..7632f017573f 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -15929,6 +15929,16 @@ static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
+ 	}
+ }
+ 
++static bool is_kfunc_dual_mode_sleepable(const struct btf *btf, u32 kfunc_id)
++{
++	if (btf_is_module(btf))
++		return false;
++
++	return kfunc_id == special_kfunc_list[KF_bpf_dynptr_from_file] ||
++	       kfunc_id == special_kfunc_list[KF_bpf_arena_alloc_pages] ||
++	       kfunc_id == special_kfunc_list[KF_bpf_arena_free_pages];
++}
++
+ int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_env *env,
+ 			     s32 func_id,
+ 			     s16 offset,
+@@ -15951,6 +15961,19 @@ int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_env *env,
+ 	if (!kfunc.flags || !btf_kfunc_is_allowed(kfunc.btf, kfunc.id, env->prog))
+ 		return -EACCES;
+ 
++	if (env->ops->is_kfunc_allowed) {
++		u32 flags = *kfunc.flags;
++
++		if ((env->prog->sleepable ||
++		     (env->cur_state && in_sleepable(env))) &&
++		    is_kfunc_dual_mode_sleepable(kfunc.btf, kfunc.id))
++			flags |= KF_SLEEPABLE;
++
++		if (!env->ops->is_kfunc_allowed(env->prog, kfunc.btf, kfunc.id,
++						flags))
++			return -EACCES;
++	}
++
+ 	meta->kfunc_flags = *kfunc.flags;
+ 
+ 	/* Only support release referenced argument passed by register */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
