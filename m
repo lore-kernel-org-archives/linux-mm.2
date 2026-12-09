@@ -1,127 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30CCC606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36ACE606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:10:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHTll8XW
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR8TJ5j8
 Received: by kanga.kvack.org (Postfix)
-	id 321BA6B05B0; Wed,  9 Dec 2026 13:02:24 -0500 (EST)
+	id 5CA786B05B2; Wed,  9 Dec 2026 13:10:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2D24E6B05B1; Wed,  9 Dec 2026 13:02:24 -0500 (EST)
+	id 52D096B05B3; Wed,  9 Dec 2026 13:10:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1C08F6B05B2; Wed,  9 Dec 2026 13:02:24 -0500 (EST)
+	id 41C276B05B4; Wed,  9 Dec 2026 13:10:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8F5E66B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:02:23 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1064F1A04BC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:02:23 +0000 (UTC)
-X-FDA: 85525214166.11.81CD762
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 0E4761C001C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:02:20 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=EHTll8XW;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.54 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 218CD6B05B2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:10:34 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B52411A02DA
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:10:33 +0000 (UTC)
+X-FDA: 85525234746.29.26BFA2E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 194151C000C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:10:31 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WR8TJ5j8;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796839341;
-	b=fpWOBXaNU/lHcnFFW4KCIIxirFuTkdHyFeE70Y8l0pMd2Xwcny6jsvlpKnuUReo1MP/LX+
-	IhR8PkWIshZtKi6FB0hqMFVrkIwoT43AbkJHcGifUy0ZPQONyjWMURyk15g0CaMgI3gH7N
-	drdFYZBYLkx3w8TU50hXKqPwXva2/HM=
+	t=1796839832;
+	b=natfZbAGwfUMCCbkSVTLrH8DRYQYTasYAzMO2O+KnriZsryUaIHX+fnq/X3T8j5pyXqB1O
+	Ju/z6YKoS26SnSGLEFY+IlhuzwqzT6j7/t1cS0d9iw8FP4l5paTiX6xT7A4lC8f1AkCjWA
+	L628vyejPSD68jdM+koKx0M+bKsLb+8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796839341;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796839832;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=j3wBIeghO47KGk4xf/Sjhk8hOyfHnLh3WDH8mnxy+fM=;
-	b=eHnBV0ZeTbeY/ucOCYj8/DcB4qDDhs0Qh+JNY15TGV27nT/hg+tuUR1/yUitATgzIZs9LC
-	ZAh15WBPEoiXiV3VI9iCOqOIXYm6+8mYBhRMuLczorU10xR0KYzUFs16gIjyVIsu3Jxi4r
-	WBIeFYPLbhv5ixPfv+Hs/GqSO/F3/GY=
+	bh=+fIYlMUdQdmJCkNELPsk7PigcyYjcInCB3mOOM1MlzA=;
+	b=Eh+cupGb5HF6h2UBZT/zDIx0c3J7aBAu72JRemPF/Ul8KUFYD2/iUq9zyDNZBesnTGvBRa
+	6qxa5xCTGl9/h1OGy9q0a08v9sQ/qL2ClAK6ZzbKTuI/WLwXdq04YuuAukxTX+NU+QLdhi
+	l1OpqCqvytTWbQDLI84j52LGQb2ER6I=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=EHTll8XW;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.54 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-8629ef8613aso472658a34.3
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 10:02:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796839340; x=1797444140; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=j3wBIeghO47KGk4xf/Sjhk8hOyfHnLh3WDH8mnxy+fM=;
-        b=EHTll8XWuRGIIjSinIrrrN3qPnDxXI5kbLNRsaqIl3opGDaq1FCyDquh/wjD0vBy6v
-         E24RrSufSreeWewutgkmxeFSRluOYmKVH4hSzqCSy7CX6Czu/yqkQDzNeCvfnR5S+xgx
-         MmLrI+RYNBirsuVtdY7s3+oAkWMm7KwGiD7oqvHZ7GjdzegGUo6rGgR0JTngQWLwdjXA
-         WWNgp/jY3cKlyxbFeLPffJwHmYZdOnK49TofwGeT9yd/pM4EwuxgV1QQECUQvuc68kch
-         1zPoL0h9k+boh5aPM4xUb/nazpYJfu8xdDf/WTqnaP1q/UE15aHRlUBANCqY+DBx+BeS
-         1lJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796839340; x=1797444140;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j3wBIeghO47KGk4xf/Sjhk8hOyfHnLh3WDH8mnxy+fM=;
-        b=111ok1WjRU84MX70wmRGvsgybQybN+60K3KrPLIu737C0Y1tzThSU8kdjcxbZ69MWx
-         6uxG4GOCrlRD1Eu7UsmKgH8uhQtLyuL6+cv853dTBiaOMfXuTa229sLyMDqpgFA4SN73
-         tpj5PUoBG7osltZOjoEmfZglMGbhrU8Xpmc5anD5ehtZ6rkPb8OWhsEWgbx9lHvMe7CY
-         f3iFN40ybADt1Q/1Ltd0qU7URPn6H1eTY/e9OMP9u1m0UrSaa/oSXZodyxZLEDfHhtKJ
-         4Oam9Ultr9g65zM+8ievj3oVL8dqszv4Y0CBIqtWm1ACgpvOqKzxmlMsIwLVingqy9ix
-         yRLg==
-X-Forwarded-Encrypted: i=1; AL+hErEyYJJ9rMFtyqKTr5Cw++tUIW71ZqjQp28mWu9IeO2uLua8RhK2yrt5PueA70o935lnE+gAJ+kFlQ==@kvack.org
-X-Gm-Message-State: APuU4Z9VxxL8oYW9Ms9gzJFLxJ3E09MSM4o+/jFmh8glDbcRwkuTeS7l
-	f2pm98kPmxJ/Wcd+VlOw+bXI2wvcpooeXTkMz1PKWphAmbhKpsYFdOOo
-X-Gm-Gg: AZFdTZdA41j9xg9LWkYdwkrHg3fcGNMIQtsAtU2iGLOrx62EEkjV71QwfSq4RbmDSvQ
-	EWL1mICQjNKWtSfBz9k99IpUh3mG5LmIPKGy6FOOTTQ4ai+q0iU7eyGo+BtCGLlRovO3wiN97gk
-	IKj4ymkG3oV/05Ks1XWDW8MyfeVFxa1lMnTMOnjdRCTgoWHym94thu6d3nMLHd61tn18suo1URZ
-	I5FB/0yaP9b3VhP+7VV8au3J99p9YtEQZP8bgcVixgm3BCwZsMK3xcKtxm834OFYSRrruCrkNCD
-	4E1PjkAwfaArgR3xYDbSoNCxnipHMLtejcxP+qh96U4nFPcgaqWTqqMFJgFjRaeajBcmIHDPtJU
-	JXxUFnHcvSdsABcenMs4KShAP2wL2Rw0muUKqKupnmiCdXF+Fitr/+ldztQW7VvSJpYXX3m6cpx
-	HFGPmbOjWes65lUTv9+LJ4WKddTycEybALRmxr+XogyDPpyY8S5XfoKRSOwq1HcNEE8uh9p+py7
-	bcaqIDD0nW9kd1j9O7p++l3T0pEimduUJA/hXWqD4Z8O7J6dnOechHAWRIGFwuVUobnqpN/BqOH
-	wY7WdH0ZAMAJx/Sid7RSF+jkCBpM8PGdphFmPsQ3E2wBtIETtfvC1Xd240FcrCGZoci6i+Xa6P5
-	sz1ce5w==
-X-Received: by 2002:a05:6830:4c03:b0:861:69b7:9a2e with SMTP id 46e09a7af769-8643c32de9dmr2797132a34.10.1796839339575;
-        Wed, 09 Dec 2026 10:02:19 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:49::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d937992sm2915855a34.7.2026.12.09.10.02.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:02:19 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:02:18 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Evangelos Petrongonas <epetron@amazon.de>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Huang Ying <ying.huang@linux.alibaba.com>, Harry Yoo <harry@kernel.org>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, nh-open-source@amazon.com, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Michal Hocko <mhocko@suse.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org
-Subject: Re: [PATCH] mm/page_alloc: only take the pcp lock when
- PCPF_FREE_HIGH_BATCH changes
-Message-ID: <20261209175947.3155944-10-joshua.hahnjy@gmail.com>
-References: <20261209140603.75745-1-epetron@amazon.de>
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WR8TJ5j8;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B72F560DB6;
+	Wed,  9 Dec 2026 18:10:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A2251F00A04;
+	Wed,  9 Dec 2026 18:10:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796839830;
+	bh=+fIYlMUdQdmJCkNELPsk7PigcyYjcInCB3mOOM1MlzA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WR8TJ5j8wQBg/BZGCej+BDf2ALcUN1mQTgbjpxL+F0co62IgpHJwt7rpWzXYf1YIQ
+	 gWE18ZyqA1mqSa2GsJ3J28h+Q25jaotvx4eQl4O9W2Nj1nUjhzuYPtOCLL2rYfOJWF
+	 aUTCFWtJMRFrzl6iduVWJne4CAak/xsM3/yBO2MxS49DRooeIHDMO3cXkXUuJHxtU1
+	 POIAWiUp0p2QGAo7RedGcSDZOc9UjyAJW4hQqoU7VDiA4jH14/2CnLNxXsgIMWzOWs
+	 yZXIkhBlIivCpKk7tOAI8lKO9O9TJCY84su2M+bJr0rOOxTCNyq5ZCW0Fz09YUuOF7
+	 d1lSCUh3J5ZeA==
+Message-ID: <sashiko-outbox-259330@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] mm: page_alloc: support __GFP_ACCOUNT in the bulk
+ allocator
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chris Down" <chris@chrisdown.name>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>
+Cc: "Muchun Song" <muchun.song@linux.dev>, "Harry Yoo" <harry@kernel.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Michal Hocko" <mhocko@suse.com>, "Brendan
+ Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, linux-mm@kvack.org, axboe@kernel.dk, urezki@gmail.com, willy@infradead.org, kernel-team@meta.com, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <90c77ebc66d42ed2f9a1a4991409db84bf27f838.1796837105.git.chris@chrisdown.name>
+References: <90c77ebc66d42ed2f9a1a4991409db84bf27f838.1796837105.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209140603.75745-1-epetron@amazon.de>
-X-Stat-Signature: 8tpxgyok3gkya69o6hnsna5r1w5j4bqg
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Date: Wed, 09 Dec 2026 18:10:27 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0E4761C001C
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796839340-18814
-X-HE-Meta: U2FsdGVkX19MkBzJTm6QJaFiybqK5PCt/mlf2HhQzbBqMfc/dOqW+wPUd/skijcbX0r6+I3YRTmdQFmE02O8HDehmIgUaAk8sFLilOSdCC0yC0HyO8up2P+IUW12CfRV5JwE/tNZm6lF3Yf6aJ7HlpjbnCpb7G5IlGV4p8Vs2MCEyGySz1mxzWOQwEtrM3hFcxCYLaDIrNgkzvbCm0WtZqogsnneZeNzvK4oPxkTzrzk0GpQwxPiT+NKiMc7cq4/NivD7pbLk3E7IZnyiT4+uu38CTVFxkb0P43y337yT04c4tbQoTaSi8aeOZmJnukY3iYkI/r6aPqOd5ZQcfi+k3JfCcVJcGqrr98pWsA4kF6bTE1KwNV9IDaBmVr1Da2syw0pIBwtEwn7N+6e1xpqqPkE1d5yoNlO+3U+Iy99ZU1T6rmt3TBm7rPZSQ03QmDAs2PcQCU04DwudFEcXoLVt6VTWkxDW2shQAYjyYPX+WXCyXnaVCTRdtbCKOCBrqMgAD5Q1OqKKcgBhAikzPREZ3sv4s5rZZGBFZn1Zg48hFlB2qGG8EH0NaTZRRaLh6pgayeZ2MHnsM2heMW+3Ii8euf/Lco7DhYAI5uFTnpRzqOZIlj8o/kHAOgoVRsXB6X+zOSHvHSDjEvlUsy5Pq/AhG0h5cxjg/h5ChhlPlTMFEPlSI9EP97vm4A8PKt6zHU+NhjDK2Q+tuKriImVxA6VyMbqqyf/7vFVXQq5vNGgQvBQ1VeKRGCuZd2QXgDrtpR9XCJEwuulMX4tUI/Vjo0dL1ujaITEnpcWcACm5ElOosZv5+tRo9k4l++qoTNVddrsUMkIB0HZSxynK7B445+1gyBMUKaCv1KKIpY5MjugRN6x0NC/ka8NkCgSev/fa3wzOHAfLXrx2iVdheeEfXrgVMinG7gZf9ymUn2hVhvX05cyWqLAaWvgdf+AHSeagXm3Br2haKEesHOMmQRn9Vc
- zGoMmOHf
- 09x9AFXPaxXFMjMvjiGcx6N5GgHfKEKAV7aZP+kiei4gXR0oj123U0joqjmVbbQSKKjp7YGBic4pq8+lWFHuvV7wyr0bL4VYNGMBgs5f4f9RQioTOOCyWEsbztFswW7L1+B0N3N95hmVN6T9V7wLdAWoVRsimQbV2MFMSbB/iJ9evqbZj5qyU8sPVAocP4Gi7Yhp01CMJRQwoZ1slvlijj7BTMOB5eQKJdNS2DHwldo/19M+kHo26///bPT910jzlv3neCIxRmE4bydfSXtV2msvpaHA/Gk1n9aK8qHbpQAl4a51wlraGOayM1tWm+x5e2YlOECZuqrSIYb7/AcVCf/fCN0OhDsnIB8B9ufvSuXTJJKeToer/NSB6QhggXKDke5bEdn2z701UQYUzEXlbxFV9zd++LEOLTDFWgx4Llz6UEPfGN9X5E06Yryd6QyUhrCVIyYlMWt8TWrkInpY3lCyiTauNuSOe2kZrGFP1UiFg0P8yDuiS+v9Gecrrm97XjFXcItHIJKmQDPYVyeUG6SMyJLFlt1UuQyPtXR74PbomNWEivRSkyzEUOb35+V2tcPd3yIldMIPyGOfeLh94W9IFZYshoZLzos9fI51yj7vmi5ZI3yz7d3jKSo5N2QVKAM0iFHeV28aCDapzDQAb1Wz2vL3uofDurnAvxzbPvqYxun927dB/U1a5EWImHlg0sYLPOSRBcvAa2hjger7qAWEwJxY4OSLU2sRex78S0gGY1mu9BPE+W4+Q4xGckIWiZt9ndYlYnaeqkl4CFuhTv39+VhJ9SK769lmaMP8oAUuaHmhP3k3p8oxUZwWz22X7tRYrUCk5v18tRQ8=
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 194151C000C
+X-Stat-Signature: ihw1r87fcrgwd534kw3fc8tpi871aqcz
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796839831-12251
+X-HE-Meta: U2FsdGVkX1/39AmG/12ylOr+9u2uBEK4dtzdFBIWye6i/72Qs6LN5kTKMr4PHec1p680/Hvwvpt0YOSZNAvCRtbcfZv5VOHBjbBN7yGqWDeSXiukZ92MQb9O0kCBkwzC3Mx9tpaDXvSUIsXpmJSLDS8QFqZJX0o5kBz3oqNH2kMXZhkrArk9rAunYPh9EsZS6Vt8L3pVfsosNTzHubBBIgyHledyLm+XJTpXc9+nDCtWDtYto7lgTJZCUbBIl8IIm/TjkFOzGlc5GiZfHxTVRIXT7Vz35SZNiqTcaKRBp1p8QtGtakeEKk7NQwkdjmMOiqxuuH/n7guoxNQA0y37TCMa9prU+c3u7nU5dSavKNZFFYjhUX5DfwFSqUu1PjIP49QyXeabiaGI/iHlf+klzTIh6M55CmQ4TO36eZjg0jytF9Tt8LeqAP0Iu/FS1ut+xJPKYMnpC94wW+jM511CcUedQDdVIxfBDSwfA5XsCyhpIHZwTLoCZPnC+6N4+6deznFmS8LUFU+aDzJTuIDUyIsPQY1l0TigP+cHDbo3BeKfbNr3pBpAQZJzS0iyTqwQHqAV+eQyZh/aOlafPcWSKKMPDKLdyhzengmlR2pI3YG5HgofU5FtDHXcoFjLsvBpt5YWhSx62vDa67/2V4foiCm05q+jysqTHauLQLBpF8ffIvjsz7x8AnN7tLssCbOyzUWe3dPsEovFcos0ucOF1DmDRiAbTyE+/eszCeC9WRAcSiTnvlMPKacONCyo44qBMmk7iirEr/CefV+txAoTqfRjySI0dp2/psw11sP6OrMdy1ITTnxJf1PnkBL3gx83he3Db9v9ekpLcMGRKZiGlncr4l6dGvWHsqIEy3tn/kta1N3ReN5LbOgaTIvryh9yN9hfO1ovSA7Loriuj6qv5H0fWvnyeIsVo23lb8r4z6TvRHULYSqiAPPthiCdjrDCePtuhL1HjlMPOhUM2K+
+ MX1BNlgF
+ O7gu9aewKCzSo2aPndqxDqOo+a2cDSbd42DTAtDiXy5aYzrlDSjTP2xvvZwVw1NkzbIC0HWR3FEo4Bi8CrfOrjo9J/l1aKFpU+7R/v99luqVW0vneGmfiKhdQ8QS1Epl0I4kDkE+oSluKZ7M+D8gsnJeqwZWL8dU1uWGTVAMa0GT6jPwMRx+KjcmzPHH80WzZ1sagyvxnnOJmq6d4zbws9/RqE/0k71qvxdE7t+cQ1N7c3hb2jzi+E+AGt4vY21AjExcelBqJgMapqAnSsEG31jHotoBxPUPEiyhAu2dUbRdf2ySue+jj6M82k7Wknu4ng4GreMRxZNA1Kd+/qP05EC0SmtBLnYwpcTtVMi9K6aBlIXvz+U1NsqhTApaGtBTeQB6hud5NjgXbu0HdFGZmexHLD5L7HLnl1GVjvUBvoWfCDalS4X5xSZMlV3lLx5G9/qOGi4wiZZ1qseiJgnN+HC3U2DmTexLZ6ls2Jtc76EpXfodDq/a6Vfxu+7GRZ9dfzWWUIDUrpof8UHQCu+LqoTuWx3eV+mVuyRAPR8FB3LO6l1xzdi0MAXajxEn8DQ8rSIYzu0/JcQQO75p1xxLNm1Igan/cLEO4vk8oH1ZSMPYWahlj/zaZrV/BKReJDH7PWKjmWO+1J/BYEpJ3ZgtAHiJykLtxgNSIh5om6jI0fAsO8blD6AWk600Yjx6LhwqRPeAkBsDfZkyFGmohMWgVh9tkPB89Ophg4ZktbiTS8QQdR7eSpSpo5v0cAJv+AjoihB/Gz3NJgo7Y6y7mSh5BsH2UXwCphy2jfLbl
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,95 +100,176 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 02:06:00PM +0000, Evangelos Petrongonas wrote:
-> When a CPU comes online, cacheinfo recomputes the data cache slice of
-> every CPU sharing its last level cache and calls setup_pcp_cacheinfo()
-> for each of them. That takes the pcp lock of every populated zone of
-> every sibling, mostly to set PCPF_FREE_HIGH_BATCH to the value it
-> already has. With Z populated zones, onlining the W CPUs of one last
-> level cache one by one takes these locks Z * W * (W + 1) / 2 times.
-> 
-> Commit 5cec4eb7fad6 ("mm and cache_info: remove unnecessary CPU cache
-> info update") limited the walk to the siblings. To avoid the locks as
-> well, compute the flag first and take the lock only when the flag has
-> to change.
-> 
-> zone_pcp_update_cacheinfo() is the only writer of the flag after
-> pageset setup. Its callers never run concurrently: CPU up and down hold
-> the CPU hotplug lock for write, and the state setup holds it for read
-> plus cpuhp_state_mutex. The free path changes only
-> PCPF_PREV_FREE_HIGH_ORDER, under the pcp lock, so the flag can be
-> tested without it. pcp->batch is not written under that lock, so
-> reading it first changes nothing.
-> 
-> Also add a lockdep assertion for the CPU hotplug lock.
-> 
-> Signed-off-by: Evangelos Petrongonas <epetron@amazon.de>
-> ---
-> On two 193-CPU arm64 hosts, each onlining 192 CPUs one by one after
-> boot, cacheinfo_cpu_online() goes from 36 us to 31 us per CPU (median).
-> That is 6.9 ms to 5.9 ms per pass of 192 CPUs, based on the cpuhp
-> tracepoint times.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] mm: memcg: use-after-free on borrowed objcg in
+  __memcg_kmem_charge_bulk()
+- [Medium] mm: __memcg_kmem_charge_bulk() bypasses per-CPU stocks for
+  50+ page batches
+- [Medium] mm: BULK_ACCOUNT_MAX_PAGES < 100 breaks MPOL_PREFERRED_MANY
+  and vmalloc
+--
 
-Hi Evangelos,
+commit 7c65899780e891f73d69b04f97da20bff922c712
+Author: Chris Down <chris@chrisdown.name>
 
-Thanks for the patch! Just out of curiosity, I was wondering how you
-discovered this optimization opportunity / if there was a concrete
-usecase where this would be super impactful.
+mm: page_alloc: support __GFP_ACCOUNT in the bulk allocator
 
-It seems like we shave 5us per CPU onlining, and in your analysis for
-192 CPUs that's 1ms saved per boot, which could be saving...
+This patch enables __GFP_ACCOUNT support in alloc_pages_bulk_noprof() by
+capping accounted batches at 2 MiB and charging the allocated pages through
+a new __memcg_kmem_charge_bulk() helper.
 
-[... snip ...]
-
-> +	free_high_batch = (cci->per_cpu_data_slice_size >> PAGE_SHIFT) >
-> +			  3 * READ_ONCE(pcp->batch);
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 5b6e9138c2e69..e37e317c59956 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -3385,6 +3385,47 @@ void __memcg_kmem_uncharge_page(struct page *page,=
+ int order)
+[ ... ]
+> +unsigned int __memcg_kmem_charge_bulk(struct page **pages,
+> +				      unsigned int nr_pages, gfp_t gfp)
+> +{
+> +	gfp_t batch_gfp =3D (gfp & ~(__GFP_NOFAIL | __GFP_HIGH)) | __GFP_NORETR=
+Y;
+> +	struct obj_cgroup *objcg;
+> +	unsigned int i;
 > +
-> +	/*
-> +	 * After pageset setup only this function changes PCPF_FREE_HIGH_BATCH,
-> +	 * and CPU hotplug serialises its callers. The free path keeps this bit
-> +	 * when it rewrites pcp->flags, so test it without pcp->lock.
-> +	 */
-> +	if (!!(READ_ONCE(pcp->flags) & PCPF_FREE_HIGH_BATCH) == free_high_batch)
+> +	objcg =3D current_obj_cgroup();
+> +	if (!objcg || obj_cgroup_is_root(objcg))
+> +		return nr_pages;
+> +
+> +	/* The objcg stock takes the number of bytes as an unsigned int */
+> +	if (nr_pages <=3D UINT_MAX >> PAGE_SHIFT &&
+> +	    !obj_cgroup_charge(objcg, batch_gfp, nr_pages << PAGE_SHIFT)) {
 
-But we do have to weight it against the complexity that we add. For
-instance, it looks like we introduce a lockless read for pcp->flags
-which then breaks the convention that is outlined in mmzone.h:
+[Severity: Medium]
+Will this single all-or-nothing obj_cgroup_charge() bypass both per-CPU
+charge stocks for batches of 50 or more pages?
 
-struct per_cpu_pages {
-...
-	u8 flags;		/* protected by pcp->lock */
-...
+__consume_obj_stock() does not consume partially, so obj_stock always misses
+above OBJ_STOCK_PAGES_HIGH (32).  In try_charge_memcg(), consume_stock()
+rejects nr_pages > MEMCG_CHARGE_BATCH (64) outright, which hits callers like
+vm_area_alloc_pages() requesting up to 100 pages.
+
+For 50 to 64 page batches, freeing pages individually via __refill_obj_stoc=
+k()
+flushes 17-page chunks into refill_stock().  Overflowing 64 resets memcg_st=
+ock
+to MEMCG_STOCK_LOW (32), leaving it at 32 or 49 in steady state so
+consume_stock() also always misses.
+
+Every alloc/free cycle of 50 or more pages then hits global page_counter
+atomics across ancestor cgroups, regressing multi-CPU scalability while
+stranding cached pages in the stocks.  Consuming from per-CPU stocks first,
+or charging in stock-sized chunks, would preserve stock caching.
+
+> +		obj_cgroup_get_many(objcg, nr_pages);
+> +		for (i =3D 0; i < nr_pages; i++)
+> +			page_set_objcg(pages[i], objcg);
+> +		return nr_pages;
+> +	}
+
+[Severity: High]
+Can objcg be freed while obj_cgroup_charge() is blocking, leading to a NULL
+pointer dereference or use-after-free in obj_cgroup_get_many()?
+
+current_obj_cgroup() returns a borrowed pointer kept alive only by
+current->objcg when active_memcg is NULL.  If current is migrated and its o=
+ld
+cgroup removed while obj_cgroup_charge() blocks in reclaim, a nested accoun=
+ted
+allocation (e.g. shmem_writeout() -> split_folio_to_list()) drops that ref:
+
+CPU0                                   CPU1
+__memcg_kmem_charge_bulk()
+  objcg =3D current_obj_cgroup()
+                                       mem_cgroup_kmem_attach()
+                                         /* flags task->objcg for update */
+                                       mem_cgroup_css_offline()
+                                         percpu_ref_kill(&objcg->refcnt)
+  obj_cgroup_charge(objcg, ...)
+    ... (blocking reclaim) ...
+      current_obj_cgroup()
+        current_objcg_update()
+          obj_cgroup_put(old)
+            obj_cgroup_release()
+              percpu_ref_exit(ref)
+              kfree_rcu(objcg, rcu)
+  obj_cgroup_get_many(objcg, ...)      <-- NULL deref / use-after-free
+
+percpu_ref_exit() sets ref->data to NULL and frees it, so
+obj_cgroup_get_many() dereferences NULL ref->data->count (or freed objcg if
+an RCU grace period elapsed), and page_set_objcg() installs a dead pointer
+into every page in the batch.
+
+Pinning objcg with get_obj_cgroup_from_current() before obj_cgroup_charge()
+and dropping it on failure (or taking nr_pages - 1 more on success) avoids
+this.
+
+[ ... ]
+
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index aa1ed599c7c6b..1009dc4c502b5 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -5187,6 +5187,12 @@ static inline bool prepare_alloc_pages(gfp_t gfp_m=
+ask, unsigned int order,
+>  	return true;
+>  }
+> =20
+> +/*
+> + * A __GFP_ACCOUNT batch is allocated under the pcp lock and only charge=
+d once
+> + * it is complete, so it can't be arbitrarily large.
+> + */
+> +#define BULK_ACCOUNT_MAX_PAGES	(SZ_2M >> PAGE_SHIFT)
+> +
+[ ... ]
+> @@ -5261,6 +5264,10 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, i=
+nt preferred_nid,
+>  	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
+>  	gfp &=3D gfp_allowed_mask;
+>  	gfp =3D current_gfp_context(gfp);
+> +	charge =3D memcg_kmem_online() && (gfp & __GFP_ACCOUNT);
+> +	if (charge)
+> +		nr_pages =3D nr_populated + min(nr_pages - nr_populated,
+> +					      BULK_ACCOUNT_MAX_PAGES);
+
+[Severity: Medium]
+Does capping nr_pages at BULK_ACCOUNT_MAX_PAGES break MPOL_PREFERRED_MANY a=
+nd
+vmalloc bulk allocation on 64 KiB and 256 KiB base-page kernels?
+
+On 64 KiB kernels, SZ_2M >> PAGE_SHIFT is 32 pages (and 8 on 256 KiB kernel=
+s),
+which is smaller than the 100-page batches vm_area_alloc_pages() requests.
+Under MPOL_PREFERRED_MANY, alloc_pages_bulk_preferred_many() treats a short
+return from preferred nodes as exhaustion and falls back to the local node:
+
+mm/mempolicy.c:alloc_pages_bulk_preferred_many() {
+	...
+	nr_allocated  =3D alloc_pages_bulk_noprof(preferred_gfp, nid, &pol->nodes,
+					   nr_pages, page_array);
+
+	if (nr_allocated < nr_pages)
+		nr_allocated +=3D alloc_pages_bulk_noprof(gfp, numa_node_id(), NULL,
+				nr_pages - nr_allocated,
+				page_array + nr_allocated);
+	...
 }
 
-So we have to ask ourselves the question of whether the 1ms save per
-boot is worth adding the complexity to allow pcp->flags to be read
-locklessly among other things. FWIW, the change itself looks correct.
+When local numa_node_id() is outside pol->nodes and an order-0 accounted
+vmalloc exceeds 2 MiB, up to 2 MiB (32 pages on 64 KiB kernels) is silently
+placed on the non-preferred local node even when preferred nodes have plenty
+of free memory, up from a 1-page spill previously.
 
-What do you think?
+In addition, vm_area_alloc_pages() exits its bulk loop whenever nr !=3D
+nr_pages_request, falling back to single-page allocation after the first 2 =
+MiB
+batch, and alloc_pages_bulk_weighted_interleave() skews node weight ratios
+whenever a node's share exceeds 32 pages.
 
-Thanks again for the patch. I hope you have a great day!
-Joshua
-
-> +		return;
-> +
->  	pcp_spin_lock_nopin(pcp);
-> -	if ((cci->per_cpu_data_slice_size >> PAGE_SHIFT) > 3 * pcp->batch)
-> +	if (free_high_batch)
->  		pcp->flags |= PCPF_FREE_HIGH_BATCH;
->  	else
->  		pcp->flags &= ~PCPF_FREE_HIGH_BATCH;
-> @@ -6505,6 +6517,8 @@ void setup_pcp_cacheinfo(unsigned int cpu)
->  {
->  	struct zone *zone;
->  
-> +	lockdep_assert_cpus_held();
-> +
->  	for_each_populated_zone(zone)
->  		zone_pcp_update_cacheinfo(zone, cpu);
->  }
-> -- 
-> 2.53.0
-> 
-> 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/90c77ebc66d42ed2f9a=
+1a4991409db84bf27f838.1796837105.git.chris@chrisdown.name?part=3D1
 
