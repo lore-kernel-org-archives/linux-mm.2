@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8167C606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:52:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C4D7606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUH9PAMt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLV0CaNo
 Received: by kanga.kvack.org (Postfix)
-	id 5F2826B05B3; Tue,  8 Dec 2026 21:52:18 -0500 (EST)
+	id 15E8A6B05B5; Tue,  8 Dec 2026 21:52:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5CA096B05B4; Tue,  8 Dec 2026 21:52:18 -0500 (EST)
+	id 137CF6B05B7; Tue,  8 Dec 2026 21:52:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 506F96B05B5; Tue,  8 Dec 2026 21:52:18 -0500 (EST)
+	id F193B6B05B8; Tue,  8 Dec 2026 21:52:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 2124F6B05B3
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:52:18 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7ED891202A6
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:52:12 +0000 (UTC)
-X-FDA: 85522920504.23.C1D97D7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id D06951A000B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:52:10 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IUH9PAMt;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 665306B05B5
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:52:22 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id D7732402B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:52:16 +0000 (UTC)
+X-FDA: 85522920672.27.18F1356
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 441724000A
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:52:15 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MLV0CaNo;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796784731;
-	b=R79Mol8qT9YMStuJ/Y9UwFhQg9ADAshpgp0KgehNlUpC9jepFiyD6xatbO6pvDKHMfCh9s
-	SgcFB9/qobQzDMhRg/PqvOUy53WXrx1FzJ9mW8HFGJgnFdvDdb6bMcBEGv9jvxbs8mOPT7
-	jtXXoE7nH94Y25vglLqZYXh9iUopX+A=
+	t=1796784735;
+	b=Fg3vpaxoP98TwzhAmOSMG9QwsGcKhwMrpV9cg8Hi+Y5WTtOjgi/ceZOeer5+RHeW0bNd8w
+	FqSPiavXruGc+dFJpFlwh/emKSyoGANkdVO1FNlVDD1wA8zQo47e8QEDr7yI/8VFCeVnuu
+	F9CdymZ0XX3ODVXdwjsxFWJyD1/9ZDw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796784731;
+	s=arc-20220608; t=1796784735;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=O06eKJgDZjTVcJzW4bkbapCBsf9wFvD5um78HNOQ0lQ=;
-	b=bdgm/ymc4wAGfoGVZrDRkQp9vCyJnL2AECdnRH2s5htm7r7evVMSm9jkVJBX26AN8uwhgz
-	jQR8M3sS9IceblY+G+CWJ8+LncD5wHGmy/QXuvymqmy6U0RF+Q69l/hsO2/bRz2ameVWEA
-	Qy++KhQ7oD2Dsom2wMpOWVKq4/xzWxU=
+	bh=VaH9KfD/h95izB7XSgxvpEs7uyRgzWj8JK8+wOOwc1Y=;
+	b=oH4gr6lVOnIQLFhOAyTcKvAcGwWKV+k5HKcVr3xCKjVvzvJyByrQiPKD/VzBiJ9N0yCMQd
+	fOU9UE8MhNO5GG9rrXfW+/5rBeS1HaErrSIRuSVDphGGZKrjIVJN15fdmluAHr9UN9g8I6
+	wMewvYYxmBYAzzJgc9U3LZ7N6j27hjU=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IUH9PAMt;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MLV0CaNo;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2E8A640DDB;
+	by tor.source.kernel.org (Postfix) with ESMTP id D2C22618ED;
+	Wed,  9 Dec 2026 02:52:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87D3E1F00A13;
 	Wed,  9 Dec 2026 02:52:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD5311F0092B;
-	Wed,  9 Dec 2026 02:52:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796784730;
-	bh=O06eKJgDZjTVcJzW4bkbapCBsf9wFvD5um78HNOQ0lQ=;
+	s=k20260515; t=1796784734;
+	bh=VaH9KfD/h95izB7XSgxvpEs7uyRgzWj8JK8+wOOwc1Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IUH9PAMtvjcLVwI5WfCffxtICDFrh3NuIRv5Gok47bb65N+Ekp5bYuI6Xi0X7zpmu
-	 xOZ6PIgSzXcfKlrKDZuywLmuafKWyEkbO+4VsVi5d8DcaNindqYHIi1yUgplQv7tCC
-	 m9JK2+kWCYb1Ks9655LE3//VXRyWIiXOrNnOwr1t/RKl1xdfCpoi9LoqPW8uWjCWiO
-	 R46QqGoFdxkimNjALYz4QRj+8+Eozwk2g/9lnk1fySsRZcZHYnVmxzb8cf0HlOPC6f
-	 2+V6X55IqT2TyiasM2rYHrwjW97dkXSpVjBVAms4YeZxuWFNYZ8pBU0eI79etjLQBW
-	 icEY4QJ0XRsdQ==
-Message-ID: <sashiko-outbox-257916@kernel.org>
+	b=MLV0CaNojHkB3pqsOpN7tLJCwJr0q5nlhNRvujmUqAgMQYhmmTf/AlitJxNLYZY+T
+	 yhkM1NmZBsxiVsPliqkEGdQCj+DSjON6s8K6QGMm+VqlIaXo2OduQ15cQsgwTDbrAE
+	 i4EFwpq1aLodtlmBHEktC69FGpE/E4xXkCxwPb4XaKcBRBoqlpMi2siU9uap9kJV8e
+	 GV9tfoJqxysTsKFtVEqQnWOhwpv5X2njKLmLW2pAR1EK+na1YVRZ4c3n7lxsfuTxKQ
+	 6mPKUGHMbxnaBiH01ZHK/PVfPnzx2monzoCM7LEv2fMuQFD9LdQJ20JJCH0Bo+PyC9
+	 vE/+TgDRCHYJA==
+Message-ID: <sashiko-outbox-257917@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 3/8] crash_core: serialize crash header preparation
- against hotplug
+Subject: Re: [PATCH v11 4/8] crash_core: replace for_each_mem_range() with
+ for_each_mem_region()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wandun Chen" <chenwandun1@gmail.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, robh@kernel.org, baoquan.he@linux.dev, rppt@kernel.org, m.szyprowski@samsung.com
 Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com, pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com, ruanjinjie@huawei.com, devicetree@vger.kernel.org, kexec@lists.infradead.org, linux-mm@kvack.org, conor+dt@kernel.org
-In-Reply-To: <20261208024932.2843062-4-chenwandun1@gmail.com>
+In-Reply-To: <20261208024932.2843062-5-chenwandun1@gmail.com>
 References: <20261208024932.2843062-1-chenwandun1@gmail.com>
- <20261208024932.2843062-4-chenwandun1@gmail.com>
+ <20261208024932.2843062-5-chenwandun1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 02:52:08 +0000
-X-Stat-Signature: ikrckwo7i78i9thbkh4u76w3kqqitumy
+Date: Wed, 09 Dec 2026 02:52:10 +0000
+X-Stat-Signature: 49i7k4gj7wcqdretqfrow1q78d1obiif
+X-Rspam-User:
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: D06951A000B
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796784730-726127
-X-HE-Meta: U2FsdGVkX19IyFLTWMct0UM7TP9F5RqnIXXJLApgfLWHKoRj0bqvY8gNRC9G+NccwAOACccQAst5hWR4LxWLruP4OmZ1T9V9sqyNmSZHW6n4e1KbWd7zGxz10nemzEEVVgOz40xAOk+qpl9QPvKhnG++RTASXtuDc2BF0SYYILrtMZQYgFnx22DRWx8LjneLLv5AZGPnFLp+kopzSCV3NcW+E+HUvtGp+Wu46uNlryriL0KoU0WVfPKMbCCN9BrtDySQ23Hf0ejdMt0358mdyg0/FbR1ZUqjDZvHqeCRc6u3x8rOyeLTQVzgHbJVtt6XpRucNlk1spISJut9QeA8cgqd11PaWDk+dNh20EpYgD4rZR+Z841krdTr6PW61eQrg+RTh+ZwAxlLzwpPCm0k3M18KItBvoS372tiY0hPt4OuaRUyF/7f/E1jZmIzTzUhNFwhoswbBmLmq8gEC/7K96L4vzcISwfh+bHb7a+gvOIxDymHzKdrVayrYxS3VjpSVi77e4HBkA+uMC2R/uybExKMjA0ImqgwimxgWm/OBqbqMXI5n0CqpdODrJ6Xq33MCDtsZJZkHkV2uDGGW2QWj+CIcMt/fg/lLYK2t9sV3N+VFJdo9aRxPn5CL50tkdfi/k2tPYVqqtxOl/N5eB3nSYzZL3tn6iMrfWjTHIzFWa/h8+DTku3ixH0caob5R88hc04OmCp4P4HRhLrUMO4FqcLgXcSWPsph8y+bMl8pu4sCZ/lHTxWCxhIX8q5U+sYBEo8Q1/7kKPoZE19LRKevxMpe5HYIF+KzsFF5kUqSHqXGSYdaRngqVGartuURzUb/cMe4d/jhWi6Qgew4MgjHvifV2sVe5LkTA8G+qMHPeivMhciJLkvLUGKolq2cKJ8fs6l909wQSToBNtThAecYnPH2Xl4GzO7Ows4qvluLGpv/avSKe+4uhjFGICnAVKagcNKGk7hteHPiNgjZn7+
- 52pxRkl5
- oHGH9MOlVP4T0Y7RAZtOsWDsww9xcBWbetLrp7UyLc9K0JmqXbC4KggYad+vrUl8bbWMQXyTXd3FIVFpJ8cUPHuqBeyEo0akrRdJdy6iPLWNnR61WyRoVYGSWFaur/yBBJazLU6os0tg8VNZ/yh3oU8Ab/HQVORTluesJ7A8LCRn65Ae+CSmfeI49/XA9RB2CAJlvQfpdqMeThSihlMjPlWAGWP7EoJUgDf6pEJ01ZiuEHTm6L2F/amv901BVNgWymeBoheLABO9ZBXIThSA+8ADUYJREmxPeoQAbN4uBxjWnrwphthx0zPCRPeS5DiBcD8+ws7WDBuUMtDZHzDp9vGECO88xh0zgiA2TK8HWa0bKu7Sowq9SDjTeiw3taS7xXXdbBm4XOAGg4YU3S/RI+NE6eX0DPLGJvt8ZAnZhw0ABuWv96sOdfZsd9gYhyxnYpPq0eSdj5Mf47naAK5VDa/6O7H7Ybgcf01OZJl0wqaAuIeQ+ELgCJdYSebcSjGmLoGmIPp9hrpFlEyJopYf++xD7WRnB6zBPB23QaHyyI2gn/wqGeyYvm8y06Zm6+InlntAxAyN+1Hzg8BH3nEYGpYZXsN6OTbOLy56Zwba+U2i+8Rd7XdinlCBO/0hiTSLBMg6hsuyurnopCdN87GhKvXqUYuXPHs4IdY9uZtpISGxGutK5/vyTLAMXzNXJdSuIuiLoBVlU/ricSaldVvQOQn1oSRQzMbvv+lcQSPnl2AfhDzuRrjJgG8dhx9XH9jb9Vhbn8scUtPP74YSoprkeDRam0QxJ9sV06fETjRU469EMRztNWzeZoipeyeB04rstaD16Rc3CmkWiF7NOhoranQR4di968rjAoDt1WS1JhhutMxo3bNp47VTSMf+Qe0ef+LFodLhRRfrBpHV0vNxfQ+q+Sa0ao+BlHQlJazXCSRYtly82Y6tU1tk5DGcPGdcETFaF54UCQ+q+c2sclHr9MyhnI7M4
- ioUJIRFE
- WDxUaLkn2L2QGUpQu8P0dPqQKPsm9pGD
+X-Rspamd-Queue-Id: 441724000A
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796784735-886948
+X-HE-Meta: U2FsdGVkX1/wWbH+th60qMtm8NlcsnFILdV9BC3wIfRjkANHme96+ZI2rq1KfKRYoELSxIzjNpYmOCcNvjuikWIaV8amzFABEyeJEXIwAXeMiWYrdy7KW9YyXaQieluqH0aS7xc6db1crb1roMYwJI9EL6VIxgNB7cDxrgJsWPdqnOtrYQVQMiWDCjmBUC32Ha6iMBi/Eg422dkqcTMHvszkAP6BrPKgfroD+ArnNqBwgaSGKm5Mg0mnB7cedkjfkMBSsl71Zo5OcIj4RtFZGrrpoxT5ookkm4CYVOXG8yJbjXMF5MjmoeS30Tvp6HUQLPfshVjC4TwxmJQyCC5xT3Ra7wieEEagIhmoE0vwNtbgJxHR3iFU8I1sM5HLY26N52VetbFqp0lBIzNeP1afY+9YREmnbRdZcbLhQ5j8OwQpNQmu5Vd5Xo7i8VF4id5ldtZhAEzA6B38cheTv6calZYQEser3gZQV4yhvKvPZoKD2F5e+1Tty4bEMq42Kf+zYSj9VxWWkd5TK57QL6EWlSoaeAGdXBUQ+ZzfCGZS/gVqxvOQlrqMaJD40WqX3L50gUf7iC4arOgkudaa+HaGgUjscfOKCqcDPn2Lroc9A1aDkID2zqS7MoVeaEvdFwM7msGd0veqJdI4sSYBtD7NHBWaz1MpKA+cAq4rvcbJNFc1jnnjwibVwWNaNjRyxNUvvbRZ5GKFqLgtxShCyzkSrq2bN03qigLT1GWiJRffbUJHTwONMgdLKI9m6/co5EVTEwADtcxNFORQZjRQtVVh9v1OISKJkqiWaDuoWsQ7pAL6fB797F90j0rXEKZkhRbEQR81wCDm+RKIX4KEFLGfVX9FAMjidaibusuFgzFhy0FvetT6zJJwFSEiMy5/Vq3pVyzGnquEXIvTQan7btn/1dkiV5CK4m5wsraqK4Im0vM3Wzu+3nBxE/dOl7yaaif6Fty3a9Ex2+qKTo8S3p/
+ kraToEAW
+ wVSvbu+jDcg4NOvLk8j6Qxu8yLLkjP9COG7LSPDBweUp8FeuFD5avbTrl1HGRmJD4zmnEBmv4K6cHc3Foga+Kody4s34PN7iXYJ5oBtYAYMoL0zobQrVtanb8YS0eqgwrNDBgtbJZfK5bwgfqJdqrf90rmdZz/MiGKcRZDVGgee7sag4pnrX0guqv7fAql7QIiXxummJiIODfJKQpkayJlBHjSrIolQRTdXc7thXYBGk18EMzx8urjVVg3drAyMo/LA7GJABXWeG4Wo6C/p8aoKLHGEaIXrtV9l3I8d65t75f3hWD3a1S1dOcd9zsIFKaexL+2lHqtKD7Q2V5tc/7uI0YkWllcMLADlnK0ucWadHpkzm5KDc80pfM20YoINDLCH3pQIUk4iICzIuEjFkf6kWTO5+I+x1rnBJnLinZxDHrZ64aErpmPGNx7q+MQPkrkNSKfT2kYnV9ivcdrbPfzUNvGmawzNqjkvu8lqQHoI983ckPiEtQvit91zHBYu3sPklkoufM7WWd4HfF2lBVmHbPicaKE4k1bArN47Wd/ae5o1iXlCgSw1ZlUqS/VgGPRsCAzPjJ+xeTUw/rfFAizpzxcqn3YfiGjZQA04znfQDEnTAwyrIz8cd9tNJOp9Bs4w1wQILmuGA4JgJOITU9F2bOyLmHs62UKi/XD70RAuTJR1tihKZahLTtd02eqZSS/TKBl+kJIinFVoanY1fN0LPNbpoeg1TT+cIbXKFoGXrbjcNM+OMfWy3/r4PFvzuz56L1IUvNQ9tc58coZrYY8uHN7LNO17ImgSmb3FMV3OBhqmyBfk6Fl8rPNOALza0dahgD1UcfraVCw61+0Wunu+qUWtB9QIpv3QvojumajulaIeKB0au6ImmvDcM+P9DuiHfXkt3zW4ffSSxOVbw0WZIwwrNCfRiFcp7PzapDvsBRN25UPD1HPiNgrZxdKQwtPj6k3NoUzOed7nCJatXs6G7XSyGp
+ JbeUsE8D
+ 8jf1xYGHYnM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,117 +98,112 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] crash_core: __crash_prepare_headers() called without
-  device_hotplug_lock
-- [Low] crash_core: __crash_prepare_headers() lacks locking and free
-  documentation
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] crash_core: for_each_mem_region() races with memremap_pages()
+  on arm64
 --
 
-commit ed0eac22aec96c9a6eef872304b9b2f3ae097ec2
+commit 77135aa827e198c9d8b990d5e2a0243d1477756a
 Author: Wandun Chen <chenwandun@lixiang.com>
 
-crash_core: serialize crash header preparation against hotplug
+crash_core: replace for_each_mem_range() with for_each_mem_region()
 
-This commit splits crash_prepare_headers() into a locked wrapper taking
-device_hotplug_lock and an unlocked __crash_prepare_headers() helper, and
-updates the x86 and RISC-V hotplug handlers to call __crash_prepare_headers=
-().
-
-Link: https://sashiko.dev/#/message/20260806101002.1F84E1F000E9@smtp.kernel=
-.org
-
-[ ... ]
-
-> diff --git a/arch/x86/kernel/crash.c b/arch/x86/kernel/crash.c
-> index e6f23933a6df2..bef008a0cb226 100644
-> --- a/arch/x86/kernel/crash.c
-> +++ b/arch/x86/kernel/crash.c
-> @@ -465,7 +465,7 @@ void arch_crash_handle_hotplug_event(struct kimage *i=
-mage, void *arg)
->  	 * Create the new elfcorehdr reflecting the changes to CPU and/or
->  	 * memory resources.
->  	 */
-> -	if (crash_prepare_headers(IS_ENABLED(CONFIG_X86_64), &elfbuf, &elfsz, N=
-ULL)) {
-> +	if (__crash_prepare_headers(IS_ENABLED(CONFIG_X86_64), &elfbuf, &elfsz,=
- NULL)) {
->  		pr_err("unable to create new elfcorehdr");
->  		goto out;
->  	}
-
-[Severity: Medium]
-Can arch_crash_handle_hotplug_event() reach __crash_prepare_headers() witho=
-ut
-holding device_hotplug_lock?
-
-On the first CPU hotplug event after a legacy kexec_load() crash kernel load
-(image->file_mode =3D=3D 0 and image->elfcorehdr_updated =3D=3D false),
-crash_cpuhp_online() and crash_cpuhp_offline() call
-arch_crash_handle_hotplug_event().
-
-Not all CPU hotplug callers hold device_hotplug_lock.  For example, loading
-processor.ko runs acpi_processor_driver_init() ->
-acpi_idle_rescan_dead_smt_siblings() -> arch_cpu_rescan_dead_smt_siblings()=
- ->
-cpuhp_smt_enable() without it:
-
-CPU0                                CPU1
-acpi_processor_driver_init()        add_memory()
-  ...                                 lock_device_hotplug()
-  _cpu_up()                           __add_memory()
-    crash_cpuhp_online()                register_memory_resource()
-      arch_crash_handle_hotplug_event()
-        __crash_prepare_headers()  <-- no device_hotplug_lock
-          walk_system_ram_res()
-                                        add_memory_resource()  (fails)
-                                        release_memory_resource()
-
-cpus_write_lock() in _cpu_up() does not prevent this race because
-__add_memory() calls register_memory_resource() before mem_hotplug_begin()
-(cpus_read_lock()) and release_memory_resource() after mem_hotplug_done(),
-relying only on device_hotplug_lock.
-
-As a result, a half-added or rolled-back System RAM resource can be baked i=
-nto
-the crash kernel elfcorehdr with no later MEM_OFFLINE event to remove it,
-causing the kdump kernel to read unbacked physical memory from /proc/vmcore.
-
-[ ... ]
+This commit replaces for_each_mem_range() with for_each_mem_region() in
+the weak arch_get_system_nr_ranges() and arch_crash_populate_cmem()
+defaults and filters MEMBLOCK_NOMAP regions explicitly through a new
+crash_should_skip_region() helper.
 
 > diff --git a/kernel/crash_core.c b/kernel/crash_core.c
-> index faa0f22dbb41d..43c0bb0ddc8f9 100644
+> index 43c0bb0ddc8f9..394a0bbcd01e8 100644
 > --- a/kernel/crash_core.c
 > +++ b/kernel/crash_core.c
-
-[ ... ]
-
-> @@ -344,8 +345,8 @@ int crash_exclude_core_ranges(struct crash_mem **cmem)
->  	return 0;
+> @@ -283,25 +283,34 @@ static struct crash_mem *alloc_cmem(unsigned int nr=
+_ranges)
 >  }
 > =20
-> -int crash_prepare_headers(int need_kernel_map, void **addr, unsigned lon=
-g *sz,
-> -			  unsigned long *nr_mem_ranges)
-> +int __crash_prepare_headers(int need_kernel_map, void **addr, unsigned l=
-ong *sz,
-> +			    unsigned long *nr_mem_ranges)
+>  #ifdef CONFIG_ARCH_KEEP_MEMBLOCK
+> +/* Exclude NOMAP regions from the vmcore. */
+> +static bool crash_should_skip_region(struct memblock_region *reg)
+> +{
+> +	return memblock_is_nomap(reg);
+> +}
+> +
+>  unsigned int __weak arch_get_system_nr_ranges(void)
 >  {
->  	unsigned int max_nr_ranges;
->  	struct crash_mem *cmem;
+>  	unsigned int nr_ranges =3D 2 + crashk_cma_cnt; /* crashk_res + crashk_l=
+ow_res, +CMA splits */
+> -	phys_addr_t start, end;
+> -	u64 i;
+> +	struct memblock_region *reg;
+> =20
+> -	for_each_mem_range(i, &start, &end)
+> +	for_each_mem_region(reg) {
+> +		if (crash_should_skip_region(reg))
+> +			continue;
+>  		nr_ranges++;
+> +	}
+>  	return nr_ranges;
+>  }
+> =20
+>  int __weak arch_crash_populate_cmem(struct crash_mem *cmem)
+>  {
+> -	phys_addr_t start, end;
+> -	u64 i;
+> +	struct memblock_region *reg;
+> =20
+> -	for_each_mem_range(i, &start, &end) {
+> -		cmem->ranges[cmem->nr_ranges].start =3D start;
+> -		cmem->ranges[cmem->nr_ranges].end =3D end - 1;
+> +	for_each_mem_region(reg) {
+> +		if (crash_should_skip_region(reg))
+> +			continue;
+> +		cmem->ranges[cmem->nr_ranges].start =3D reg->base;
+> +		cmem->ranges[cmem->nr_ranges].end =3D reg->base + reg->size - 1;
+>  		cmem->nr_ranges++;
+>  	}
+>  	return 0;
 
-[Severity: Low]
-Should __crash_prepare_headers() document its locking and ownership contrac=
-t?
+[Severity: Medium]
+Can for_each_mem_region() race with memblock_double_array() here and
+dereference a freed memblock.memory.regions array or overflow
+cmem->ranges[]?
 
-Now that __crash_prepare_headers() is exposed in include/linux/crash_core.h,
-nothing documents that callers must hold device_hotplug_lock and free *addr
-with vfree().  Because device_hotplug_lock is static to drivers/base/core.c,
-__crash_prepare_headers() cannot enforce the lock with lockdep_assert_held(=
-).
+crash_prepare_headers() holds device_hotplug_lock, not mem_hotplug_lock.
+On arm64, pagemap_range() takes only mem_hotplug_begin() and calls
+arch_add_memory() -> memblock_clear_nomap() -> memblock_isolate_range(),
+which resizes memblock.memory.regions whenever cnt + 2 > max.
+
+CPU0                                CPU1
+crash_prepare_headers()
+  lock_device_hotplug()
+  arch_crash_populate_cmem()
+    reg =3D memblock.memory.regions
+                                    pagemap_range()
+                                      mem_hotplug_begin()
+                                      arch_add_memory()
+                                        memblock_clear_nomap()
+                                          memblock_double_array()
+                                            memblock.memory.regions =3D new
+                                            kfree(old)
+    reg < memblock.memory.regions + cnt  <-- cross-allocation compare
+    reg->base                            <-- use-after-free
+
+Unlike index-based for_each_mem_range(), for_each_mem_region() holds a
+raw pointer reg into the old array and checks it against the live
+memblock.memory.regions + memblock.memory.cnt each iteration.  Writes
+through cmem stop the compiler from hoisting memblock.memory.regions.
+
+After the swap, comparing reg against the new allocation either marches
+past the old array and overflows cmem->ranges[], or stops early and
+truncates the vmcore map.  When the old array was dynamically allocated,
+dereferencing reg is also a use-after-free.
+
+Acquiring get_online_mems()/put_online_mems() inside
+crash_prepare_headers() (nested inside lock_device_hotplug()) would
+serialize against pagemap_range().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208024932.2843=
-062-1-chenwandun1@gmail.com?part=3D3
+062-1-chenwandun1@gmail.com?part=3D4
 
