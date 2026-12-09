@@ -1,115 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2802C606A339
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 01:50:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F2D9606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 01:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=okL+9OeC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTBHoVaZ
 Received: by kanga.kvack.org (Postfix)
-	id 1E4D86B05B1; Tue,  8 Dec 2026 20:50:31 -0500 (EST)
+	id B17AB6B00EF; Tue,  8 Dec 2026 20:55:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 194EC6B05B2; Tue,  8 Dec 2026 20:50:31 -0500 (EST)
+	id AC96D6B05B0; Tue,  8 Dec 2026 20:55:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0AAFD6B05B3; Tue,  8 Dec 2026 20:50:31 -0500 (EST)
+	id 9DE9A6B05B2; Tue,  8 Dec 2026 20:55:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DBD436B05B1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:50:30 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 4EE3C160161
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:50:30 +0000 (UTC)
-X-FDA: 85522765020.19.7C21991
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
-	by imf17.hostedemail.com (Postfix) with ESMTP id E146D40007
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:50:26 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=uniontech.com header.s=onoh2408 header.b=okL+9OeC;
-	dmarc=pass (policy=none) header.from=uniontech.com;
-	spf=pass (imf17.hostedemail.com: domain of zhaozhengzhuo@uniontech.com designates 54.254.200.128 as permitted sender) smtp.mailfrom=zhaozhengzhuo@uniontech.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 317F06B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:55:54 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id B39F71402B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:55:53 +0000 (UTC)
+X-FDA: 85522778586.12.29C8017
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 1B6F7100005
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:55:51 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WTBHoVaZ;
+	spf=pass (imf14.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796781028;
-	b=XCBwUEzDmMsLqA/rhZtU5NCtydUZgmNfwStLcrJvcX1+f821YoffBAWRutT2oA1B898VEk
-	7THV63Wt9mVPatYC6ZE8yKOC9eAwFriqyD+iq1TxTTKocXjAjM9vOqhVkTOaluvf39lANo
-	pyStPwImJaYoB6E67I4USP/cLwFN+nA=
+	t=1796781352;
+	b=Eg1VYmz9XuATVnP8DS9ZqThXSsZNJUcvMAMPBkNGWJc7uuM2AuZlr+JJel/vkP70haOtOE
+	+IIJybckEP3LSGP9PXtqkNVkBA4IcNJCEy4NG6IwJGkRLMC3kbnXkcAKoFubVj3qh2MlIo
+	76f/M03mbmvRk2m8iByCJ/rcxviVSD8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796781028;
+	s=arc-20220608; t=1796781352;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=HWEkDhQ4QyxAHsUXjz9S4QyB6eZ4nRnfNeF48nR2l0M=;
-	b=o4d5/0D79d6s5TyJH0ImkKp8Q9yLZsYZjEhL5RzwjfPLOaoB9DIUQiW6dqZALfuHYQy+oy
-	ScxgykC/37Hewws3gi72PTAVQaU2wdaAyYVRDcFNt5zcZXELohu7pcbQTJvi2Lm4fCuH+B
-	X6cQCG76mOQ6a2UHHhfwHrvg1n3EjXI=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=T09wNcIM8IMDpAcYc1btzPFsCvNJDypz/pFzv/EG02Q=;
+	b=a29Z/tORzd7jAHe78kKKGmxZGxn1GeZTTGmfIy0pclpwVzqxJ3bf7K82A+/S0HyXPiO3VY
+	mZ5oZXLfu+MV/osnfrr9Jj1UjhXSg0rYeDk1WEwLuHrECqDoXm2tD8M4W+sBeF8ZTyooho
+	zofXxjRnuYABBi8mnRY0ULV1XmDbk3U=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=uniontech.com header.s=onoh2408 header.b=okL+9OeC;
-	dmarc=pass (policy=none) header.from=uniontech.com;
-	spf=pass (imf17.hostedemail.com: domain of zhaozhengzhuo@uniontech.com designates 54.254.200.128 as permitted sender) smtp.mailfrom=zhaozhengzhuo@uniontech.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796780977;
-	bh=HWEkDhQ4QyxAHsUXjz9S4QyB6eZ4nRnfNeF48nR2l0M=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=okL+9OeCPoeMTPAlzgDjEbdw7G7jlfO/sypRC6+hqEOdnv0/KfA0hTQ+wvkWy2RT7
-	 NeDeb/EjG78U7AuhgHKwofuKmra/0pBWKKMTSplqgNt0o4/yTBsokCQi2crrMDF5yC
-	 TBWUD43+zml2fjARSTJmubirx31u+a5mte2rIuxE=
-X-QQ-mid: zesmtpsz1t1796780960t43178562
-X-QQ-Originating-IP: kw2VlWoH8RPuUptc/qFPiMYB0k66dL10k9vFShJ2EvU=
-Received: from PECI3347 ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 09 Dec 2026 09:49:14 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 17596036031563781263
-EX-QQ-RecipientCnt: 8
-From: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-To: Alex Shi <alexs@kernel.org>,
-	Yanteng Si <si.yanteng@linux.dev>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Dongliang Mu <dzm91@hust.edu.cn>,
-	Weijie Yuan <wy@wyuan.org>,
-	linux-doc@vger.kernel.org,
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WTBHoVaZ;
+	spf=pass (imf14.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A549261357;
+	Wed,  9 Dec 2026 01:55:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1B91F0092B;
+	Wed,  9 Dec 2026 01:55:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796781350;
+	bh=T09wNcIM8IMDpAcYc1btzPFsCvNJDypz/pFzv/EG02Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WTBHoVaZg+XDZCtmbfwZ+r1xRQhbo6jqbGKV//q419jvQrDe8nPmjxVQrh2YbOSN0
+	 aJRHPNfspWeIep0k6M4C14tlrzEWjo7DWGbF92lFh3GWhnMZIMM86U34OTfajX6NHC
+	 qA6lk/6zzX6MCcMYVIWT3BTvDIwE0Hk3/b9qHbqns6ikHKIreXDJ0moj025NkTJjxV
+	 Q06e+1SBM5JEV1011RHW1VvOkxEDAT3Mp6rR6GZbbEB2Zqnz+z57WRFlIJD4SxtHTl
+	 Qy6pe9NfYaRhNpI3ulCCFzRLEZzsX6SXekHAkYdqodil1rEN88oOr204w2P9Exq3tp
+	 S3r7Rd5URtYNw==
+From: SJ Park <sj@kernel.org>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Harry Yoo <harry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-Subject: [PATCH v2] zh_CN/mm: fix a typo in memory-model.rst
-Date: Wed,  9 Dec 2026 09:49:12 +0800
-Message-ID: <78B5A9319679B446+20261209014913.1253574-1-zhaozhengzhuo@uniontech.com>
-X-Mailer: git-send-email 2.50.1
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] mm: zswap: Add folio_memcg_zswap_writeback_enabled()
+Date: Tue,  8 Dec 2026 17:55:36 -0800
+Message-ID: <20261209015537.101700-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CAO9r8zMrJtYBUqETHexegfWPub+QWGFdCCvDxA4K5Ro4JpHO4A@mail.gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-2
-X-QQ-XMAILINFO: MILDwNfFwYfBX/okIgyIr4TpgAQ7OYlSw/wdoUfBvMJIPNke4FXT5a6g
-	TJM5MCIfE80wdzOkKXc1DPMMSFAabFcY5EiiIuR2pV1sSN7BPZ+pBNfi4zr0tCWybFnrgMT
-	OEyLbeNvYmVojCaZ7Ml2WhWkkZY9cW7KRjP0izVYruZZKNHWEhm9U5UxxtdW6wUc/8BJKxc
-	7XpudAVPvabbf7mTeJndNyPqNNn6jBRNooB1R04tP8gEew9Y+FXl7Zlk9hiywa069rY+IQR
-	M3fzJYJj7zyfzTyJbXWX2JBxuTJEBqcvGaOtp2HFF2b14TYP/wPUORciNP6Qq6CVxUJ2OnM
-	aLmRZ6X2HB7mi6j4NS7xKf2ry3wAfB6yhl+le4BxSnkt0jagkjeDkZutkYH/2uzaLL1nvmw
-	alCu7cM8orhYxYTS37djMxvkK4AV/krObVmolxcxNRu6ahU7UAYl8Rvl3okCDPBEAfCJHJN
-	j05ufaKiP47owYA9M3mbxlnAXO5C9qjzHy01so85+VGwRhQ7s4LL0nWJBgpg7hSPCqPTSLO
-	O9vqi672wLjRHPlDf7O2nzfvenxQWhnoIsL7KSCYsIZ3EhGOWR09pdOwPC/MicaiK4LkawK
-	u4nVum61u+GMeOpMz1cf4pycCohBVeQnsEPePAzRj0UYFIQ42Sm3Tvo2ZOWq6lIvYDnakj4
-	ngZnB8BGUoIrsJpwiT/U0XgpuvjkFWaDcRoBH2isHv4JkH8b2WI4WkdTJA9QrlqhkwFopwd
-	esDC4shw5GEwqncZSkXxfMrMDV7qYbRlqCUBSO/CIPts+UmggjxBb+ZFv6/4dBhrpDMkn6X
-	ta3atq2zm8ne533JybmygF0xVFJBc1FkjDG9SVsJHbgfkxKwOnjvSCIFZRdGPfTC5UXw4ff
-	23/djM0ZNQK+hmYablzhnZP0723OGbOOstXNDPVpB9TiiUjqZUkAoDpSENn1WCBiRdm2Xv5
-	WFLXTByM5Wgy2Q7Xs7EJ68lkbqabuPJww5jSCX9vQSrTypoCpCFE+vdV4r/M5EC/nsz6F8g
-	SllcG33MKIdA94GZkIS7b6mppNuJ4LxgCUNn7nudHvhtr22m2y
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 1B6F7100005
 X-Rspam-User:
-X-Stat-Signature: peejpkffugfciuw8bxzix88xkibksm81
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E146D40007
-X-HE-Tag: 1796781026-676951
-X-HE-Meta: U2FsdGVkX1+Ko6X5hLh99WrUI8wez8DCDeUoK9aP794AsKwcVzrYN624ajYXS44G4dkOSQvNinvLs/3k2qkJAO6kUKA3Etame8dPCckWNP59NF4wJvzj2QM2QfG3Jo/BymI1DM6Kk9sByONlhDh0m+09Dy2msI8kGNfl+gM+1ztb7w98DXrdXcOH79toy1ZSxcJt+2NA38R5sTLdivlD1KeJrP73cWZgc3rLPhDA7gyixQjVYN3oFOH7Yf1mL9igViIcNfIwE3gq6OTynpsu7teGoqG96XGXAEL/nc7bPIs+L+72Ck3wcgXE8Sr66mgkimNmjvBljlWWo+vF0lhuFVSNBmPE+xp1qPKi3s0gxc3OSdo6OHzx95YS8x3Iggo+Ofdfn3YygPFZ6IvKVmwc7ukzNXwYSo1BMEwcpeMnt1N4zVwq5TlLExKWAahSDgCx9bk8J7y2ZMW4SpJGggYeA8kXQm06STcTVQtvbV/0RLX+PHOWHa//T7tMc9lRdeK2sgN8KUvh4mBE33OdeNey2eU6XwOMIQXy6uFso/19iyCqOrFGo1Aq4iw5kZd/ezouEX/zwTOrhNCZUPsE0ZJlR51AAebzbJlqq0xT2dK9GO8AijK6CxCGSFWrT7pM3WjiNd2xJaXR6ovvaWuOZCvW0K7Rk+zebm4rfGD1jc/bea3cnBfDd1WG+/V6BMLmwBQvIe0iLIG9OAdojp1BoTDhmZNio4sMfM1khca9cJ9fqXsX247QguqJFxh/hEB/iP2YAuC+/ESDC25G5yeIfGNcVNvZ9d81ugoC7F47lTSNLVqVgnApo+Ja+MykNTVW79xCYDhehT4JAKHJM/kNEk7B24BOof6Q14AlYE1tE2HBAcwnELhopHEcQFcjeJE0qTHTW5cajiJI4fe9QIGGQ9kE8r9d9aVHhTa5YRTOonJ0GsbHCC69XO07QEnydEsfyLxlqdsnLvzsQcB6EneiY40
- Zg5KEwJr
- yYrbHExYdC3h6WTqbhX1VAIiz+55eqPzF97vIPEFCDuoeVRK08k+atpzl80NzNH2kMF3GaSqhO55SZlUFRmPgG2C/wAJ6kCj3kCcteDNW/nPal6h8fTVV3fOMWFR9Tb0Fm4tBlwKANWTIDEi+vJ9m2+QY0oS/hW+CsBzLsy5ATI9DNIDGVKq3OFdBbU5EXdJIj8ZdKx9fIDwnpNxjYUSCsMPT1bVvI42xcQiafxFQRbhNHRzL2083YAnTn+gbkirEQ9nzP3K1Npbgh3fbZfEs4wC/xvyiuGjaota7DX46B8vmDvfOO0r5YxYuRz/g+nAbDbXRMr5B/LB9t3MESCG0Xf75MFXFa3Bu6f/9NXkKmq3TjmlqQdWgTWprFBl7wD8/VNOed/fWfRzd0UsaNnO2fV+rZZA5kc4qr1n0oGe/mLtHCL5e217EhysUC6lx9N3f2fmvh6uRSyIikFkCQeX49cyjwvBueDDxUlAfi8R6lMqkSPHvExSBOUbRKeTfrzdhqPlOEpLqYWRZGOTx6wUb5y1c1ymqieEp3eOtdeF9IPae3IIeuRFvzKksXELTW7Gn4jSn0GQQYp7iZEuNEEJQwKyODzXluibZT+mRutb9ufvaIoCOaACtvlbH4F20IRUv1QKFoQPZK2hH96MQiJ+YJixrww==
+X-Stat-Signature: bs1yr31c3zm1n94xhtaozpqe5jd15aej
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796781351-246331
+X-HE-Meta: U2FsdGVkX18Vg6xQd806EDppxbPwXlSkD4J76VUucOXxCFGCeysKlFLpBk8HniR1VZFwrglcZmf4qX+QhXc37Thuk/xs6zR132qgc1Pk3i2JetubB65JTlh6SbnBgXuz3wXBz2COG2dZulqWPar+SuFfpPuAg9m823osr9l28ZPZnCW1zETdBkpdAQg+TccHeNaknDmOLhcMoob77hTMD5gXz0p2/Wykd+EL0lgELauyvptVyU+dzJsJZKHkC2lFLzZXlSWvXc5GPdLMgxdl8LeOyGmj5ZvsCTn1YkGi146+HI3ak21yQ7WwJgrpQa8YFaq34FPzJHW7KTCGgOenhoOdEeyWJIcqTD5mvhGwhLiaSZSqtDnA5Yps6J/CVxSsXjRxDns9wCSCLL7wovCCBwrz2PqaXAmkTjuVDdFlTcd4Haamveg72oPzk4u/nh1tVFZ00jQQYcsig28DdiRS/+DLTVmUq6LPURy8n59yQfhHvgz/aLNODKVi1yBpfQ97HNG1hZGYUvaQpAN4A11CJO+qB/lR+UKBnpJqAemQZJuYci2lZxDuhe1NME1P/ExD1IIFh1FDK7R0+k6awZCv2mTI7icKZIRNaPQccR5sNZdW0UO4/+xke41cx8w8vc0FPL7j0Wu6lcJYOgPCx7EDdY/qrrFFIAHoheaRCkQuOXLzxyq/ZdmW7aUR8XcClQpg8hMkShZcpZz57sCmXVqqG+ZjjfDYztXmDhsei4Rmo4vATKqrVZyTDbUy3Vi20x7saGP1ybV3Z9yDucM/Az3VReMY3PbbKmC1UTmabM5kT8RmHSZfcPEnjvLrs6HtbFQsoaNLdO1TUSgshGNpWNVbRR8zk+OFMnZBQ9A8ziB1+UtxHlICDMFYL+U5ruddfsuc+JG+pT/5eoatvLqLpjElj0MUopcW9DyaQkT9VXVcEPqxtFq76KE5rAo2D/Ig6PlwtGBK+wIEwGroadYBqp5
+ 66YSnEpv
+ Ntm/ypsh38VebdPZghi6TDR+mIpUCgIr2uLL8+yx1pl5nBm0Jf2GV+A26FOr+a0l9KX7Fcjzf5nz22kr3kJXNNzmlBzldC1zyma3Fvf+G9ydwr80eRt4RbVkXyq5806N2ehNuwXx/3FKUd/9JboA4Zvh5iOP730fYcGJn++ggyEpYxCsPrVJSOwZeaK5ltzgN7uzVTGIY/Z8yTji4qqKAYGeGKfRC7W/ceJ7V1mXQC8pfJd4c7GpJYvp6t6p/x1z+KQ6Z+7Ck6OMrbeMMGB46UlNePfOQPJpcp8Aw6SRdbB6mnunCq/NfmH3jAhuBexoFuNYiHg+IAxIg+sHbKBT6R8JvvNvFy18klZ70kduboAOb/JjOL8epAHv17lHhPdo+ZvFKsNcEwz04QpgWN399D2BfhBZ6VkyUp/zj2+M2y9tYArs3Q0A1EUOlfWNYBGx9FLVGEwht94jpKr/sTKhT8/rP7fXa2PsqjjEIgVziJxzfFjGAbKkpdEYBtcBKDAVGeQy2IdgSOZPUInKZle5hH/+OCN3L0gSOArTO
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,33 +107,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The config symbol is CONFIG_SPARSEMEM_EXTREME.  The translation is
-missing "EM" from "SPARSEMEM", so it refers to a nonexistent symbol,
-while the same paragraph already uses the correct spelling below.
+On Tue, 8 Dec 2026 17:14:00 -0800 Yosry Ahmed <yosry@kernel.org> wrote:
 
-Signed-off-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
----
-Changes in v2:
-- Use the full name in From:/Signed-off-by: (Zhao Zhengzhuo).
-- Shorten the subject as suggested.
+> On Tue, Dec 8, 2026 at 5:13 PM SJ Park <sj@kernel.org> wrote:
+[...]
+> > I'm not yet a big fan of guard()
+> 
+> I am curious why that is?
 
- Documentation/translations/zh_CN/mm/memory-model.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Just because I was too layzy to learn the benefit of new things.  That's the
+only reason why I'm not "yet" a "big" fan ;)
 
-diff --git a/Documentation/translations/zh_CN/mm/memory-model.rst b/Documentation/translations/zh_CN/mm/memory-model.rst
-index c0c5d8ecd880..2f3627bc3dca 100644
---- a/Documentation/translations/zh_CN/mm/memory-model.rst
-+++ b/Documentation/translations/zh_CN/mm/memory-model.rst
-@@ -75,7 +75,7 @@ SPARSEMEM模型将物理内存显示为一个部分的集合。一个区段用me
-    NR\_MEM\_SECTIONS = 2 ^ {(MAX\_PHYSMEM\_BITS - SECTION\_SIZE\_BITS)}
- 
- `mem_section` 对象被安排在一个叫做 `mem_sections` 的二维数组中。这个数组的
--大小和位置取决于 `CONFIG_SPARSEM_EXTREME` 和可能的最大段数:
-+大小和位置取决于 `CONFIG_SPARSEMEM_EXTREME` 和可能的最大段数:
- 
- * 当 `CONFIG_SPARSEMEM_EXTREME` 被禁用时， `mem_sections` 数组是静态的，有
-   `NR_MEM_SECTIONS` 行。每一行持有一个 `mem_section` 对象。
--- 
-2.50.1
+> 
+> (Thanks for taking a look!)
 
+You're welcome!
+
+
+Thanks,
+SJ
+
+[...]
 
