@@ -1,96 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4378F606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84903606A32F
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=lRqwgi0P
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkkQYZf9
 Received: by kanga.kvack.org (Postfix)
-	id 59E1C6B05BC; Wed,  9 Dec 2026 04:43:10 -0500 (EST)
+	id 8AE0C6B05BB; Wed,  9 Dec 2026 04:44:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 575736B05C2; Wed,  9 Dec 2026 04:43:10 -0500 (EST)
+	id 885556B05BD; Wed,  9 Dec 2026 04:44:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4B2BD6B05CE; Wed,  9 Dec 2026 04:43:10 -0500 (EST)
+	id 79B296B05CE; Wed,  9 Dec 2026 04:44:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2832E6B05BC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:43:10 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 10DD5A7D59
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:43:09 +0000 (UTC)
-X-FDA: 85523956098.13.D74A006
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 8C746A000B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:43:04 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=lRqwgi0P;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf25.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.118 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 0A5416B05BB
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:44:21 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7CECE120344
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:44:20 +0000 (UTC)
+X-FDA: 85523959080.07.982E1D5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 984F214000F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:44:18 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dkkQYZf9;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796809387;
-	b=QLWX0L7Y5pr46Y8UPjvSjVESrniWLReYoWLMBQhHGPR92Ln08X4m/QccWRpuE/rD/JyLI0
-	nnMBYzty7olT48rljuXi5pLk/N4TM2ZdWYpqCU472E6/0mXx9yv8gKG5bqpnlHI4fPxMig
-	7izl0iFOeNvdAeYNFZeC9K7Xgxs+/fQ=
+	t=1796809458;
+	b=0dnaxo1Br870DJmbVBy5MOS6R7TWq5oQQ8cjxIQlen1byOi8UdF3UmSDrN0AE/ys7HvY1V
+	IJhoiIhds2fPUZi2OMMqkhXnIa8hBo9ciNqbbIGP1aGNQjcbaqGHG65dzV5v2OiJ5I/Juf
+	neutjzo8zaOzlZ+om/RavqkIGAgCTw0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796809387;
+	s=arc-20220608; t=1796809458;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=UEakQmvokAQK7D7tfn30ObvvruxFjlCVMk1EEUp2ZXo=;
-	b=zDa09Ezl8tZO0bDlfof8o3DOVajzhaU5emXbwKtlU2bh3HLQoQeLFdOZX1IM3CCvTh7HVT
-	yLigTW2s6FOwMbPQeMSv5v5ewWbAg8UCGvgirHsgOM8yzUEd4vs8/pcsKGPxTE+X7Nxqtd
-	fBvclUwKEnEJk3HhUplYQGc2b/wrqFY=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=QMWHjWNcI7AEIA9tUa2pnimCvH4RU9KYRRpz0GoYlcY=;
+	b=BFarIpsrCunzXOontVAf0Q5TeFXXOKsCvBgyXGgjkLLwFsOtJS3OLdVNfRjWQ/2LhSqflm
+	W8Art1BsLat43+vbymfljagmN1V6+XdfhsXjzbF7+jtxibY37FuVJvqcs4wmIeL8rSZp63
+	yIDLwXZm/RJ7jCdC8d06bGZop9nJnbc=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=lRqwgi0P;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf25.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.118 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796809381; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=UEakQmvokAQK7D7tfn30ObvvruxFjlCVMk1EEUp2ZXo=;
-	b=lRqwgi0P4DskEE/t8OHwDlYaiGU6x2zwkHQS83K73lunDHbNW+Dqh1sRc0LDgZkVYfzGRGwmktvCjEEE0oK/siBzxvZZrSZqHH21KlhhzbNGb2WJhOXB81mrgtfptrQR2O82Mvcv7AjDr0bAg8ZhLi4QUc8yOyv0EJPdT9UjfNw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGtMf9G_1796809376;
-Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGtMf9G_1796809376 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 17:42:59 +0800
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-To: david@kernel.org,
-	hughd@google.com,
-	ziy@nvidia.com
-Cc: liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	ljs@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the kernel command line
-Date: Wed,  9 Dec 2026 17:42:41 +0800
-Message-ID: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dkkQYZf9;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C2FE943A18;
+	Wed,  9 Dec 2026 09:44:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0043D1F0092B;
+	Wed,  9 Dec 2026 09:44:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796809457;
+	bh=QMWHjWNcI7AEIA9tUa2pnimCvH4RU9KYRRpz0GoYlcY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=dkkQYZf9KUzvhTeDK6pC/giqMoLQ2xB+2yWdPe5uBvevfeWZFf5rcksF26kzcR6Js
+	 IsNLOChLo9ytMxFoHA0IkgT5kue8smwxTGxD1uMWwczKJnQX1NFVebIFBIFnA7DgAs
+	 kqCAVFmYXn0HZUAW7ib27OEEigub1TMKp4zdGy3abpOIJTucDEuqr9qCUBsoAbl9Lo
+	 Zj67eX7bFxVi+eEBku+Rgzy/UKul3Grdn5+wPVpkT8IdhiQHxG8wnEFhV2eaPuB7sN
+	 3Wlp8r51YRsUqZdrloaAB6ki7LecsTG8pghfGsMx/ECWyMAbV0qgn1RtVO7RNCcmTD
+	 Ur3R1wtfBOntg==
+Message-ID: <7984693c-5cc6-4ca3-ac2e-4f271bede8a4@kernel.org>
+Date: Wed, 9 Dec 2026 10:44:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 8C746A000B
-X-Stat-Signature: 38et5iqgpwphhe97sbrie7y49hm73yqw
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 1/3] mm/cma: honour memblock flags in multi-range
+ search
+To: Chris Down <chris@chrisdown.name>, Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
+ kexec@lists.infradead.org, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Frank van der Linden <fvdl@google.com>,
+ Tarun Sahu <tarunsahu@google.com>, Samiullah Khawaja <skhawaja@google.com>,
+ Suseendran Bhaskaran <suseendranb@google.com>,
+ Changyuan Lyu <changyuanl@google.com>, kernel-team@meta.com,
+ sashiko-bot@kernel.org
+References: <cover.1796764025.git.chris@chrisdown.name>
+ <214637e4acde19c22a6e26139f0bda7265650f69.1796764025.git.chris@chrisdown.name>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <214637e4acde19c22a6e26139f0bda7265650f69.1796764025.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 984F214000F
 X-Rspam-User:
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: ydjgcdj9w93kat14qigaomiutssmjjc7
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796809384-374195
-X-HE-Meta: U2FsdGVkX1+hl80tlBMvNsy9fWCuIYJcxn6o+C+yU2QT22YSURcJjSbAPVYGs7ZYJt2/bwGbcVfYUlH2bR6zzEhi+0bcEvkYNWik1F/LxvcStmZdb/R4fkwGzV+D6hQvFVY+7tSLDPQeYrkNGjEaaH85+t8Ca0G6o+Gu7v0NXAf8qvw3XNE/P09PBZfYNjwkBrMmIoMmp16sUb9ADZsU70BNCQH3xWbg2jh7ZSu4pppNnZ2ZZKWA59O2/uVyitXIEQ8z4QNwqY6ZhXU1s2kEpbM7al9JjhtGFrKQg/XCfl8Uf+Hv0Bbct3y0S7aT/CKVA4MnBLtwz9huPCr6PNPpTVx5J29IB9bqAYxpL1rMGEDqrMvSTEjxcgzenJDwRnc1vbIxrYOeqvpsxYQtDYoOPYv9z4SReIfGeXu63+ZmkmPi5NVWDUDp+BldqEODzeGVoHPQZcylXtms1+HQEXxh7m5PD+Dq6o5sgxQPpspDswG1Z7qlHzFFTxToOSIN2hkbQTTti7GTmqijjdDCP+l/ki8JGQWgtjaT09PSImMpr2yBg4EEjpAK3ESm84h9KE3BXblSHFVWzPbogbZSg9qR8dClqGRiy1yIBDzSFlrxsapSSTQZPHgExPRsP1m8aqVYPib10gHDb600AsKlyXOGVjwJe5ZMzZhAI8CvSrV82rCc5YsDqvh8gWsFLBfYtii6VNFfGTXiMMEV1FGLyOIooFgVIyo8KUL8EP1l8MlfB6wo42Sd9OEAWvMxCljTnte3NVt3wiGtsaMF7EJO6aA4RYEI0xAI0vT4hZJSyCKF2ID/s3aU4IAtbFTZHFLyKWHYseKTBTM/62nJu5IuuKb1BtC1wDTPwbwRq7UC39emHy2vgnQ9B6NLZgKQHstLLCBLTF6S39SQ9UjETrOvH2NuhSHOiwvPZcCl6yf/vzKZBRobNNoHto8WBXY5xPR5IwDAXEsbKXZF5wPGroip0u+
- 6tsUs+84
- AWdAiJHrzQdSAEPqVkmwnu/WUfS72Z+ojhCXTU+woA/3MT7n/DjujyNis/ZtXlOnKC/uclZ9yLL/9366MI3f5G/wCMnI1cWlhu2mtClLhxjXj1CJGtCScc8Z6w98Emv10lc3Tl2m43AJz1fC5ylx0On+f8qG9ny4xa/Y9Lp/hQBYALdGUdhrvTnUq6Z0LiT6SIM9Gu8O3BlJgQaMXWq1SSffIZLepJqc1Jg96UnaSvgGHom5YJVcjFFuNw3PgIBalbOkObMa2LNZQ5NOhjoERIbPq5ByY2lKavNUcrXx3OaL1bmDa2/qngF9q+qxBFXqA8EVgEZKjOJkNLuQDaqbGyQl6RxTWHIQfaXKFJSiiKQ6x28nT5u5wMC9nPT8G8MMp0/h9R2GE+5DnrySFo/kXZMaVw5lAzByIr8Aq7FcIJYmUatE=
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796809458-748556
+X-HE-Meta: U2FsdGVkX1+iaVTDqB9ajxHf4ymkCYVDLo6i5U0nIbstBA7RF/IMpsyfifjHAMnqxgAqIpzwg/HvVYA4V2MzsA/Fqr6wJf+9EkVK8wjgQcvXfYmut9m++zo4htw4EmqrihokPsoSj3csYdw4qUflJeuHnLLkQjcSfiaN3JcH7/enQeH2Q/OGaT7u1tXYIdLCPjQ9p0LRKJzAseKJsf7q/029c5LS4TjO/N2f1sRO4sSl5rj+XK04f5CNYS603IHZvPkFtMt84LG+VT0W2zFpHMhODJH220EdYB0L4kFZsn2nQCBAWYl+zEeP2mrb/VuJg4yLyxDFbsyTyDdc3oimZayTy4rejy3ziem1WYZ7WoIR5muW0FkFvfr7XhsUiYcyho98hv81rBzyDdq1x/SFhmYAfFQJgBiHGFnlJKqImRsDE6dXt69xYrLJ18uurdT5kWyk0Qkg9R3iYRSuENwxWCDZi18S889vaU0XRuXcpbxb6/xPZbsvEbZetynzJUkaYHzvFZfDYN1otRa++RF2Tl5vlyP5diQmRLqmnGwOW7VnpNvsfYoGT61v7OJxTTCFlqYyXkYTxdJj6xgevwCDK7GUieqFjzHiPtKNXtWDgVyRgcsgkWFHhl3vwBlrjp+2KQIgSiKCgfhbIKYkOhtpGCfU0Lks5MADxNB6QT52qj3RUiGFhW/92kjZ6/umuuNvoUa94oCsdwsDYs5sO4IKM3wCXYR27XC+wKSA3vB49zrSx8PCL2fea8iaVpvWe/ZQuXXufS7omS7qR/C2LReEYjOS/hgKAxzoeabee9FvKP+eTz8Fq0EfGDSvZWL33CE+GVGSCykcEAR7cCnWhD1qlgP+4NlovyYw7gGZObMbVtlyJ9DKa4+/KXIepR8Zs8Gjr4D7vHnHzG/0MV6Vx2d4oKtMVMBPMdrjRiDf5qFrazdaEM4ji3QjN3vuK6VikkOkLumiBwaBfa3LJTeIMov
+ HE32He/A
+ Pcn/zrtrncqTxTxriqSWRGYm8iC0BYQRJOr+w/7UVjFkCPQmd3/03s0RG51GwNelkw9f02t9GVBs+bZGPIeZXDmrxLmF/uA2A3+6EjiV06VCUQeGD2sFO8nPVBt+S3aFOzVdnHr82fQucRy4hrFFzkRVfjwnOYx4u2JN3MmDvzNGeX3QRLLqqIGW5U5EkynyATeA5/rLQBnu0GuNAZSrhbkQwoO21aRNR1XahYgPoeh0RALZLeWledQMazLAP0XjkflGTc/uyIijM5vhMMMMyeGOEvc+UJmWSfZl9YzdDRYXR85cNSe0u2Q/CcgBBBCw6gH3HO+zhjFVPx4hbUgX9WR9apPPVpQtN2QC5jpyyUS5MqsjW9f1k89W4s60jXYjPRKq7mBZWKWaYi4kt3wAT3nTh7bVvpKY22k1MOy6iH/t0FfaePGaQba8HrV4d6VTizsJxXtTGGw8BYNzch6cq8+i/CvgKjyR+VoUWGmXL/hsVahyLzgNTuqGQYCbSTWBYzQ//
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,95 +153,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
-options are testing-only configurations and shouldn't be exposed via the
-shmem kernel command line. Instead, they can only be configured through
-the top-level 'shmem_enabled' interface now.
+On 12/8/26 22:10, Chris Down wrote:
+> From: Suseendran Bhaskaran <suseendranb@google.com>
+> 
+> When single-range CMA allocation fails with -ENOMEM (for example, across
+> a memory hole) and falls back to cma_find_free_range(), the search
+> passes MEMBLOCK_NONE to for_each_free_mem_range() instead of
+> choose_memblock_flags(). On KHO boots, hugetlb_cma_reserve() runs in
+> mm_core_init_early() while kho_noprsrv_only is active and before
+> kho_memory_init() reserves preserved pages in memblock.reserved, so
+> ignoring choose_memblock_flags() can place multi-range CMA areas
+> directly over KHO preserved memory.
+> 
+> To fix this, honour the active memblock allocation flags so KHO
+> preserved memory is skipped, excluding mirror-only filtering since
+> free-range iteration does not fall back to non-mirrored RAM.
+> 
+> Found by code inspection.
+> 
+> Fixes: d59f43b57480 ("memblock: add support for scratch memory")
+> Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
+> [cdown: update changelog for pared down patch and reduce to flags]
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  mm/cma.c      | 12 +++++++++++-
+>  mm/memblock.c |  2 +-
+>  mm/mm_init.h  |  2 ++
+>  3 files changed, 14 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/cma.c b/mm/cma.c
+> index de35cfc02340..3e5f69f315db 100644
+> --- a/mm/cma.c
+> +++ b/mm/cma.c
+> @@ -508,11 +508,21 @@ static int __init __cma_declare_contiguous_nid(phys_addr_t *basep,
+>  static phys_addr_t __init cma_find_free_range(phys_addr_t align,
+>  		phys_addr_t size_align, int nid, phys_addr_t *basep)
+>  {
+> +	enum memblock_flags flags = choose_memblock_flags();
+>  	phys_addr_t start, end, size;
+>  	phys_addr_t max = 0;
+>  	u64 i;
+>  
+> -	for_each_free_mem_range(i, nid, MEMBLOCK_NONE, &start, &end, NULL) {
+> +	/*
+> +	 * Only use memory that memblock itself can allocate from. After a KHO
+> +	 * kexec, the rest may hold memory that the previous kernel preserved,
+> +	 * and that memory is not reserved in memblock yet. Mirrored memory is
+> +	 * only a preference for memblock allocations, so don't limit the search
+> +	 * to it.
+> +	 */
 
-So drop these debug options from the shmem kernel command line and update
-the documentation to make this clear.
+It's absolutely disgusting to leak these KHO details all over the place.
 
-[1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
-Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
----
-Note that this patch was split from a previous patchset [1], and renames
-the parameter per Barry's suggestion.
+I hate it.
 
-[1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.alibaba.com/
----
- Documentation/admin-guide/mm/transhuge.rst |  4 ++--
- mm/shmem.c                                 | 12 ++++++------
- 2 files changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
-index b187d618452f..0a8265d1cb55 100644
---- a/Documentation/admin-guide/mm/transhuge.rst
-+++ b/Documentation/admin-guide/mm/transhuge.rst
-@@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its policy will default to
- Similarly to ``transparent_hugepage``, you can control the hugepage
- allocation policy for the internal shmem mount by using the kernel parameter
- ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
--seven valid policies for shmem (``always``, ``within_size``, ``advise``,
--``never``, ``deny``, and ``force``).
-+four valid policies for shmem (``always``, ``within_size``, ``advise``,
-+``never``).
- 
- Similarly to ``transparent_hugepage_shmem``, you can control the default
- hugepage allocation policy for the tmpfs mount by using the kernel parameter
-diff --git a/mm/shmem.c b/mm/shmem.c
-index b40ab9dd3671..a233b18ab38d 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -675,7 +675,7 @@ static unsigned int shmem_huge_global_enabled(struct inode *inode, pgoff_t index
- 	}
- }
- 
--static int shmem_parse_huge(const char *str)
-+static int shmem_parse_huge(const char *str, bool allow_deny_force)
- {
- 	int huge;
- 
-@@ -690,9 +690,9 @@ static int shmem_parse_huge(const char *str)
- 		huge = SHMEM_HUGE_WITHIN_SIZE;
- 	else if (!strcmp(str, "advise"))
- 		huge = SHMEM_HUGE_ADVISE;
--	else if (!strcmp(str, "deny"))
-+	else if (!strcmp(str, "deny") && allow_deny_force)
- 		huge = SHMEM_HUGE_DENY;
--	else if (!strcmp(str, "force"))
-+	else if (!strcmp(str, "force") && allow_deny_force)
- 		huge = SHMEM_HUGE_FORCE;
- 	else
- 		return -EINVAL;
-@@ -5920,7 +5920,7 @@ static ssize_t shmem_enabled_store(struct kobject *kobj,
- 	if (count && tmp[count - 1] == '\n')
- 		tmp[count - 1] = '\0';
- 
--	huge = shmem_parse_huge(tmp);
-+	huge = shmem_parse_huge(tmp, /*allow_deny_force=*/true);
- 	if (huge == -EINVAL)
- 		return huge;
- 
-@@ -6047,7 +6047,7 @@ static int __init setup_transparent_hugepage_shmem(char *str)
- {
- 	int huge;
- 
--	huge = shmem_parse_huge(str);
-+	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
- 	if (huge == -EINVAL) {
- 		pr_warn("transparent_hugepage_shmem= cannot parse, ignored\n");
- 		return huge;
-@@ -6062,7 +6062,7 @@ static int __init setup_transparent_hugepage_tmpfs(char *str)
- {
- 	int huge;
- 
--	huge = shmem_parse_huge(str);
-+	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
- 	if (huge < 0) {
- 		pr_warn("transparent_hugepage_tmpfs= cannot parse, ignored\n");
- 		return huge;
 -- 
-2.47.3
+Cheers,
 
+David
 
