@@ -1,132 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0794606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 08:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C100D606A680
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YESdE+LO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdgStuLw
 Received: by kanga.kvack.org (Postfix)
-	id 75B106B05B1; Wed,  9 Dec 2026 03:58:59 -0500 (EST)
+	id CC7036B05B0; Wed,  9 Dec 2026 04:07:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7324E6B05B2; Wed,  9 Dec 2026 03:58:59 -0500 (EST)
+	id C51C06B05B2; Wed,  9 Dec 2026 04:07:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6219C6B05B5; Wed,  9 Dec 2026 03:58:59 -0500 (EST)
+	id B18D36B05B3; Wed,  9 Dec 2026 04:07:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1C0F46B05B1
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 03:58:59 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5B67B1A034B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:58:58 +0000 (UTC)
-X-FDA: 85523844756.28.7307D38
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 7A25D80002
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:58:56 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=YESdE+LO;
-	spf=pass (imf30.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 7F3D96B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:07:51 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C2A271C378E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:07:48 +0000 (UTC)
+X-FDA: 85523867016.16.12FDD1A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 09C8014000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:07:46 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FdgStuLw;
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796806736;
-	b=Pq7pM5Di+fJz83P0OfdINKQ8iLGj5rci0Y05w3dGtEaE3NFXZh/8qDd+qZBRe4m4Qf6vzk
-	HB7AkdjUq4BMrb/8JsqyvqPTxiEHdVhIN0JF20HB7O4aT3J9hpPEUneefB8OyZ359gt+6G
-	D5Wh8NYVP6e9RrNnikJEdHRMq4SBTF8=
+	t=1796807267;
+	b=QgLunUz3Nhhy9yHuyjSoVoQHrgZ7q9tLxpcwHSKvoUnZ6wwRiqNoI+3Ck6Vx7tFiq3yRDa
+	AQHXh1ex/3Aa3tfZuEr9sF83T7Vh22Ffyc+EvSkuL9jnIvkHt7+9iW6A5J3KX6eUlZhr13
+	FnFwr+XKnh2cxuFP2Bkl+9JfDbhBkjc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796806736;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796807267;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=H2uJ1Y5xnQCEBghwvwX30VC19KuaiCdjINcpSXuscds=;
-	b=8AlI4de4YKJ9uzLzp1fZHgN1lrgUrIdEm7D3wdQG62M0MkOrnGDn3pH4SG3u3bECuMjE8m
-	pJruGvuJtBfa0Z6ajZwne5yR/13jSb0dWQ7fsa+F9xESRyWNo1ifG9Aqsh3UNKDsEebNE5
-	hdMf/jcmvH7NiA80nKHWNN/18Z4ul7M=
+	bh=Urnp8Vd4LVE5h9bM8pnnI9LfyTlyU+J7nsWE5zgRu1I=;
+	b=sf1O5J7B9pt2rxV86Soubd5pdqkCnzQJsJG9BPuelMOXsMt9NSialOFLfYTnCSz4tEOw4m
+	HxscYquKNHgVwWMdLYojFHGIPDYhj9aav//PqclMvv0ctVsCnYR8tHGAnDuD29AOYvmbuk
+	Rc9Bo/xvDwV9NA6Ps/KRsvctbro2w50=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=YESdE+LO;
-	spf=pass (imf30.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so4350455e9.0
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 00:58:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796806735; x=1797411535; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H2uJ1Y5xnQCEBghwvwX30VC19KuaiCdjINcpSXuscds=;
-        b=YESdE+LOS5W3dZsEpR8oqli+gt9+yxmaIEyncFwWDzVYPeZij0VbS1cjvtWfOrdoNj
-         Pj4f4JJA9cSjnvm71103TYAU1Nspo92xPPaV770GRsRHR7pPv7zvxR9oNDQ1Dq/zQzhD
-         V6JwxST1HPs0vvhQk+D2sitwC3Ok+BoneoljvNxSfoNKnTz8b9efCBZO5Lcsw3s9jcRd
-         Fo+UhLEkw1TJZZIbcEWNS7cSbx9CdekiI6WfYDn6jRyKN7EU7Vc62fT/3+pjS/xiq/KQ
-         wc+29deu6vOEZvIki5ObzOSsk8G6ghwr47JTeqv3CWadPrVyZS30cPjsjdSLVx2a12GJ
-         wkZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796806735; x=1797411535;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H2uJ1Y5xnQCEBghwvwX30VC19KuaiCdjINcpSXuscds=;
-        b=bnHaqDYMN9N/pyCGZq9buw5wfoWYjsxA2YVe9FSHSU/jdEXDuwd2EJO3i4Z6pEBO16
-         g9wUI2hoC2KmcGdXKGhV1HHNXrnWE5dgmlm6OJrcb5ZL2mvEHUeAB3NZ/QxEIjuCDRg+
-         LL1Yf7BwEw+u2asOUa4jfpM/K/OmGAYbhkYDcFkazOrHAdoXuntXF9Frem7uw/NynpFz
-         /9S6h1CTBhaSpzze5H5fq+4YWkEmzV12nRJmXnDkfG9k79R1NSaRMq9mJg+viPgfI7Fn
-         WaryTnhYTw5AUzbplJ58U0cmCuALj8oiK8FhTayENiaUBTkbyZjpSdYTv5NdN2MyK4de
-         rqiQ==
-X-Forwarded-Encrypted: i=1; AL+hErHP2DEbBXo+mEQUB8wC4UM9sdHzmMr1nSnXaAV3pc6Lg/XmRjWjAkmRD9mC+gi5yhlsyHZUaelIVA==@kvack.org
-X-Gm-Message-State: APuU4Z9I8hGG/w4ghSSGhVIJ0I81nQjB8RcWMiDw8zv6Y1UaaV13Kf9F
-	2epZxSGvnZMi4PFqm8cl7IZVOjhqcas0o5jo4BqCJERAO4vGBkcQ0vV6
-X-Gm-Gg: AZFdTZcz1rPNJyesHsuwQt3VS5Lkpas1w4aaQz1FzjhOiZ29LifMyDLPQ8F4wii5xVC
-	cyy5+IONZHSzNh7AUzGaiu1fu0k0rfFNyU1mYIBR6Za0jHy4ZM4Vvvao66RGm6fp+CoCQePERh6
-	ID5qo1lmCH2XLw8R098/P72KP7tn1XTJxn4Ew0htWfcGya/IPpVvzXN5KNECKwZGHbnX77IFbUI
-	R6MRfnxUEWESoW4EaBSHx2iyjR39r3QQ7J0N1J2X9M9SnlOzmhbGKST9kcIt8Dz7ju5Q3iu1X60
-	+ZyEYUgS8YmNaGcbI1UwMhhQ3rK5g7NtZrENKRcuhTRBmCpaFiFc2WDwpBqXNsYpzmNx/jTHIX1
-	2BnwMnvOBFxt7QJxCG+yXgHAno23PQBJr5hXc2LWlxa/4pQSXnJA2xjZx7z5FmASYCual45Tce8
-	uIHMBBR4Wij26yJrfBI90NnIQ3VX0MCfDfF0tP39urjFiSM9gg7fb+sGVlqASkf1KLDQYWDC0jS
-	BSbmNtIreNq7qfsarp1cBuWJxMQZaZuGSoiCSdN5IOdjYfIkPVG5FM4QFMaKGNWt2n54jkm654o
-	PzPBUUHeXa7BD1rvQs1I1MnKa23OW0wFlI/TpYR4qz4jLJJg/d2+P/NKwMbQj8cBxiMSFJ/1d/P
-	j
-X-Received: by 2002:a05:600c:8b28:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bc0ed11509mr37203885e9.18.1796806734857;
-        Wed, 09 Dec 2026 00:58:54 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11cda50asm23038865e9.5.2026.12.09.00.58.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 00:58:54 -0800 (PST)
-Message-ID: <58fc373a-a6e2-47ac-ad10-3249d86593df@gmail.com>
-Date: Wed, 9 Dec 2026 09:58:53 +0100
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FdgStuLw;
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3662041FFF;
+	Wed,  9 Dec 2026 09:07:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF0071F0092B;
+	Wed,  9 Dec 2026 09:07:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796807266;
+	bh=Urnp8Vd4LVE5h9bM8pnnI9LfyTlyU+J7nsWE5zgRu1I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FdgStuLwmzr97rgpFQq+Em4Dtbo9BtvaBBgQMjvWGfgIxkXJzzKiJaLWDjZEwjdxR
+	 1o7xr89rq75q+D/X+xp4bJ0DgiB3iIsQ9d2RmHKTSKKONAdAfBA5/o5vvsyXFJVZu6
+	 tFnWUFczUTvDfU/gGR4F08miFw71tUI1BwML0J2tN1xGRYCuEHFZEyNLzNMcCx3oBu
+	 JgBF77yWM1fyrUa9PdHot0dpQbPtFztkJQ1+7+ON5Osdo+XVwgquG3NPGG2BUPwteB
+	 OvTB8qOk2Kv6sRroii6/M9g8WuzbZgdiPeN9adptLv9lR6vpiz1HA1khdNUXiXKC44
+	 NcnAD4KLniO8Q==
+Message-ID: <sashiko-outbox-258345@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] mm: Don't over-/underflow lazy mmu mode counters
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Juergen Gross" <jgross@suse.com>, linux-mm@kvack.org
+Cc: m.v.b@runbox.com, "David Hildenbrand" <david@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>
+In-Reply-To: <20261208090342.2546852-3-jgross@suse.com>
+References: <20261208090342.2546852-1-jgross@suse.com>
+ <20261208090342.2546852-3-jgross@suse.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 4/4] lib/tests/slub_kunit: add a test case for
- kvrealloc()
-To: Sang-Heon Jeon <ekffu200098@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>, Harry Yoo <harry@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>,
- David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
-References: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
- <20261209-slub-calculate-sizes-dead-return-v2-4-cb6b2be5e5db@gmail.com>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261209-slub-calculate-sizes-dead-return-v2-4-cb6b2be5e5db@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: mstw7xu7en3ffnma9j7mpdfozeyma9m8
+Date: Wed, 09 Dec 2026 09:07:45 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 09C8014000B
 X-Rspam-User:
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Stat-Signature: g58pcf9o7o8uf9tnygpq85iic3p5zc6j
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 7A25D80002
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796806736-8644
-X-HE-Meta: U2FsdGVkX19l9E+RNn81bo+BhNObvf4LvchUqmpCRSPCrtCoC2pV6zcQStmNOO8iAdcES0FcgkYqx1pNqJPrj6FXfA5xbZAWEMyo5tqLZRDF6QVgN3JHaTGs4WBBpXscuyMfFpEhnOjzjVhHLIrkcMFKMx1+ck3yVzFYLzNt+0/TMjUERzGTf0i6pFK7D8LW4DfhUXDBlI+og2Ng+IcxrS5bKrNeV8dhZmuPMuGc2wjJVjeXBVIN7Cs0xD+6AAFrnmF0g2NygsCESG3b1MefAysnNsOHfLpngXDrd/pTLiC4Jm/aV9f1AdKp4pBnQ3w0TgUyz5j3ppdSzQNvPIAIH3hkAmubmyAf6Z13bN0DcyTjIkhLaWv65Vc7Im1ckfH1rdAdxBDnVw6e6Th9fggwFkODUIMcin1iIG+UJgeVtlGSI3RHpy/oYMiGFcVEOW06fPN/Aw0OewD68OGCKAYRLxt50YJcVEnSClPSfZ6KG1JB9d4KciZ6av7tWT7RccUbCkEgWPhH82uY/or508dvvCH06C/o4QiisdJ8YB96AqSszrp8pgK9FsHlEend2/KlaopNhX0Corc5KkywaW27zM42FbYr2vqakuYkmJmWYwczYlFs/B/55K5PQbMIMMA1Tqove8jggtxiOdh1WJMeA3ckbqFyWJXrFpL+mAKLKnQwWKIqxGL5OMe1o6FWwlif0ShCWOzkhB4rd3bUhehR+yhgX6Q1T28KtA4jDgqHPcD4Izy4E+SMjepWkJGOaXBInWwdd/EM6++g4kMbhvTmsnRpiyXCu4jsqRMV2RZQyBDMCCgksVEl8/76o3VY2qzYv4zenumI8JRE0eqP00g69Rs5VcsePfuTCKbWn5c+vX2tNEBj+RAEH8N0zQxT7dCLvZh19/wg41ecl4H1CTCz1hK5bS3yUIqI7SN96dfxW9amVAEQRMCR1og1m+VKmtWfPL/ydjX4vtdyHFfzpJF
- K6y0+msI
- UlOPzNX5xyigt2vu4etDBnhADkaEfVONwneYQis31X9xI8FaKlaFPq+YE5FR24lavkudX14m2HyQXMMyZV1fuOQYGpEsrDSQlKPOfgAdX6oxKGc4OpuuFoGcrXrAb4Yh0pQeNhr111yTVRk9hQpZYQA4mhHgwlY2Z1r40sOzHTzxKSIx+A1fWeA+ibrE6PrawgwLYHKPgAkG8DKl0Ltzqzn/lSpx67evCby2oj8KHSw5O3/UMkyCPuu4na4LNMSfdIfjj38qzWPNRlCMEq+KOmumeY/Sfbb5/JPKdM0R/mD6mRH1McPzhVOAgi5+5yxp8jvpvdguF7HsGmfiM1Z2QzS6lrQNyZLUhIXmfUOW/5S5UyG0jrWyJ9WKH7V/byP1u08JX+SS84cnBXC+6SBvTufdZlZLnntOXpqB/vfTItx7Cn1sZz7E8g+DV14ZkQVaqoMICkd9uSBeBdsDOM2eHuRxPIozrsIw4RoerqvL3Oy4Jt2nfzVLQPcO4xgP3cK8sMyLbBO0403WcdgNRuFjH9/vaZVCsHlizkWcKZComeuN3rUsEWZHKVbv0xoXry1UwHgLePB0DOAOQbBBsHudyF5f9esxYgMFjmgs36kzYmWH/xR3CKwjjslIQUCHF+rkBkx1DCCYF/4VQTIj8J30OC38iIxdhYG95A+jYe+K2att6b8zVkrInuviWsYRuoM/cFhOfRaIP6m35qR8f4PIMVlq0FLldO8JsxDk+B32zfXO2JECU6J/Hqmf+lYo5oX4UsQuI
+X-HE-Tag: 1796807266-87545
+X-HE-Meta: U2FsdGVkX1+mAKcj+EnWWYUs5/D7xAJWbZNfmIoJpwMlRHrNCxZq+isnEQf+U6tdw+zA2vJJTRVcK1TNvcWHzBYYTeVIG9w+plSAOthgkZ//jhMz+4Oe4++7Gl4rUeGzRMl/umS4/oDREsp45Clsmx89w1nvjd4lgkfF8PscoW8Jna+IWKBDOpexJUlFRspGN0fpLfffI0zjuh6KLho9f+5EtMEd3Ytt9SZCfH6DvaIIELbwmN8iXcOTFMroJZphClhSav7Wuhx4X42wot05/GzGwV0hweillr3P+IyTOqid0AuSbwxERwjH3SVgnZQPJrzTqo0MOgfnIhx/PJ6xQH8BRN52goo67QKSLty53Hapc/wX5Y7zf0opbr5pOYxAjEIFS+D71LvXn8D17GNWfJcvqTegCrOt8c3NQFqY2xbmryBgZ1G+1iM4nntpEgTcBfchyd0A320SSoUzSLOcAChNU/jS+Qebd72YJrskc95BtZCvilyw5IwOiIBbPh4ukVLM8XFRmHxlL7+jj/OQmuw6cguSab1z7oHx9wYPXwS+e2HBtwAYrIWriFUqATsxykA5yOeCKc4qEy4yK1XdVRsn5NmPSJafdikKalOp+br/K1rcYm8Plu0jWo6Q8SEfVRblsR7yx1JXiGkit8d1P26Gw9S17jorpcUc6ETeHcjevZ887USdNvuK9+CcoHbSk5WeoOowjexLa/bDKv0OEKtTXGZXutyLqxrBjwYQwtjY7ZZ2Mk0Qwx5Kc3LxeMeuIaFtyzBSwxTPxn62lfxHHII3oME5gztZ0no7KFhA/uqeyeV2p9CKNVWg898LL37QSeNBFe3VzhSmhpciencYQg5Rct81WAzdB2lWD0NWp08htO7ei8HEZXdJjgSX5JZKdYuw0mBpM/i1Hm2lR16p0Rf5PC1IwXopRz/VoM1VPWmQyJ49NlRRnqFBFVA+LIuMqywhZLMfT4xjAuuctis
+ PYybPXZQ
+ qk/2wbYXh2eHMD8gIYuSq9VUz8zoS2MRL8zjpKmSltGa/ymmseCV+ykWCDyjwaWpjvMja4fGf0WBSDwNyBlm2J9Aaj3hoJ7/70XK5xdichUvGm3zvcjNXSE93cDqqY6tyC5h7Tkj4OucvoR2kF9MgCszKxzAK5lYIRSXJG+OKMfVAOjdD8MPEh3fd8VkIsjqJ4f0TA6DX1kBrCd/RmM2x/GVFjwSl+jKcyADaUX8URT7JFMNh3oaaR2Om/wC/ffxCn2UCSjG42DwQvCe2Yi2BWWwNssT8FRd6Y/ghLlpxZbRVfstG9vfve7JsKCZmGxXKCLZ8uVq5Ep9L/o48/veUnozYfPKRocttrYtzlB3NpweUXmSLM/XEUdxHw5+SmYvCPD4t0iUpTvbXboaQgXP850qaNGJ2Szy6DwPOCY40tudH+DS6vQCiILSpX2/FpQhU2rO2cbTWH2TELBsxj0azGxfWXAL2kHVF/j57l1opFuRf3fLLy4MxDwg4M+bepRkEOrGZl4OAFNf91a8R3EKIQkpMYYUUI5Mg98ZdsZ/BOHlPkeA/VpxfZzMkt5DqssqG/JQWpGquQEpoE6NvvCEo61JDsoktl/snDOnLHj3+AWPclt9gKTJuHTIaD47VKCzK7BOY1CUDGqAZ+wiT+ELea9af9H4O1SBHhvrOf4yC4PFGUiNxkGPUlRTYfNsCfhFf/3GmlE7iep0E8y+DFCoeQ6Cp0gtqjhhrQIVgsDj7UJd4DhrmVkBTrPvW6atlSZbxheCb94zsaGAjlZMEtn9xGP4OymgNv5iPthCQwMN6fXe3hY30WXq6W2zWUw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,25 +97,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 5:58 PM, Sang-Heon Jeon wrote:
-> Add a test case that kvrealloc() zeroes the bytes beyond the requested
-> size when it falls back to kvmalloc() with __GFP_ZERO.
-> 
-> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: lazy_mmu_mode_disable() still flushes arch state when
+  enable_count is zero
+- [Medium] mm: unthrottled VM_WARN_ON(1) on saturated lazy_mmu counters
+--
 
-nit bellow but either way:
+commit 4d8f34ce0dd4794c01da8ab269cabd8469cfddf6
+Author: Juergen Gross <jgross@suse.com>
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+mm: Don't over-/underflow lazy mmu mode counters
 
-[snip]
+This commit prevents the lazy MMU mode enable_count and pause_count counters
+from overflowing past U8_MAX or underflowing below zero.
 
-> +	p = kvrealloc(p, KMALLOC_MAX_SIZE + 1, GFP_KERNEL | __GFP_ZERO);
-> +	for (i = 48; i < 64; i++)
-> +		KUNIT_EXPECT_EQ(test, p[i], 0);
+> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+> index 8c093c119e5a8..f6086cfd45a5d 100644
+> --- a/include/linux/pgtable.h
+> +++ b/include/linux/pgtable.h
+> @@ -265,9 +265,9 @@ static inline void lazy_mmu_mode_enable(void)
+>  	if (in_interrupt() || state->pause_count > 0)
+>  		return;
+> =20
+> -	VM_WARN_ON_ONCE(state->enable_count =3D=3D U8_MAX);
+> -
+> -	if (state->enable_count++ =3D=3D 0)
+> +	if (state->enable_count =3D=3D U8_MAX)
+> +		VM_WARN_ON(1);
+> +	else if (state->enable_count++ =3D=3D 0)
+>  		arch_enter_lazy_mmu_mode();
+>  }
 
-nit: maybe a KUNIT_ASSERT_NOT_NULL() before the loop?
+[Severity: Medium]
+Should this (and __task_lazy_mmu_mode_pause() below) use VM_WARN_ON_ONCE(1)
+instead of VM_WARN_ON(1)?
 
--- 
-cheers,
-jose a. p-a
+Because the counter now stays pinned at U8_MAX once saturated, every
+subsequent call emits a stack trace under CONFIG_DEBUG_VM.
+
+On x86 Xen PV, xen_start_context_switch() calls __task_lazy_mmu_mode_pause()
+on every context switch with preemption disabled and rq->lock held, which c=
+an
+flood the console and trigger soft lockups.
+
+> @@ -293,7 +293,7 @@ static inline void lazy_mmu_mode_disable(void)
+> =20
+>  	VM_WARN_ON_ONCE(state->enable_count =3D=3D 0);
+> =20
+> -	if (--state->enable_count =3D=3D 0)
+> +	if (state->enable_count && --state->enable_count =3D=3D 0)
+>  		arch_leave_lazy_mmu_mode();
+>  	else /* Exiting a nested section */
+>  		arch_flush_lazy_mmu_mode();
+
+[Severity: Medium]
+When state->enable_count is 0, does this fall into the else branch and call
+arch_flush_lazy_mmu_mode() while lazy MMU mode is inactive?
+
+On PowerPC64 hash MMU and SPARC64, arch_flush_lazy_mmu_mode() accesses the
+per-CPU TLB batch via this_cpu_ptr() and relies on preemption being disabled
+by arch_enter_lazy_mmu_mode().  Calling it from preemptible context triggers
+a CONFIG_DEBUG_PREEMPT warning and can race on the per-CPU batch if migrate=
+d.
+
+Returning early when state->enable_count is 0 would avoid calling any arch
+callback on underflow.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208090342.2546=
+852-1-jgross@suse.com?part=3D2
 
