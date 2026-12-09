@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C609606B51B
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:54:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFF17606A68D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:54:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBV3Eb6R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUjP1gk/
 Received: by kanga.kvack.org (Postfix)
-	id 5999B6B05CD; Wed,  9 Dec 2026 09:53:49 -0500 (EST)
+	id 328A56B05CE; Wed,  9 Dec 2026 09:53:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 522A06B05CE; Wed,  9 Dec 2026 09:53:49 -0500 (EST)
+	id 2B2256B05CF; Wed,  9 Dec 2026 09:53:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3C3436B05CF; Wed,  9 Dec 2026 09:53:49 -0500 (EST)
+	id 179656B05D0; Wed,  9 Dec 2026 09:53:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D44E66B05CD
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:53:48 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id ABF5D1C32EA
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:47 +0000 (UTC)
-X-FDA: 85524738894.18.F9F1194
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 01B922000A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:45 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id D66846B05CE
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:53:51 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4DCF41203EE
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:51 +0000 (UTC)
+X-FDA: 85524739062.23.ACE3EE3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 75EB02000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:49 +0000 (UTC)
 Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nBV3Eb6R;
-	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hUjP1gk/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796828026;
-	b=cu62j+VWCN8B55cmBO3sa7qi7FoTUUkoBIEwTYw0l0c8T4ZzosORZLXg2geqSbRPMeZtKR
-	wS2hMOaxzJZo34CaV4xMGMmgwsv/oAa++XKm/QgB+nstOGYcfeGEWeisbfkhqqEJ1Kn7r8
-	Zz4Ye0MxJ7UhiIZGuZaHi+jZJkhjx3g=
+	t=1796828029;
+	b=YPkQwo11/5/UUSUW6fjoRLkP/CMhT9ptuazHzw3J+uHW70uijXlT9wfvx5RRWYphWoSMBe
+	rpPkAxVtH3nQF+tcnPWG9nQk2jxfs98e9rEaCJBT9I2VCbAVGcv7A0Z4IcctM1111xUOPd
+	Wpz0uT+lb7CCDp6E7rH9Fe7s6raoKZk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796828026;
+	s=arc-20220608; t=1796828029;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6KVD0cMIWR92CkXbNEihDBwgybSrScUQoCTKRJfQChc=;
-	b=pjjgGHcddFe6qKpf2p8SAEpCRcor3DEZgbdtDlrGMT3m4NOIgfMmH5tu4D0GZRdFh3G4Of
-	Om5e4JTG7nuAGGPo3RjJqhFOmRCznNh+7HpaXyoLnP0ULWplzXV6bicK2nkDjCIbS0qc9L
-	cli99FxXkcJENsaHDanpEaDWShDPnCg=
+	bh=5Ob/Drt6D41I6B2RNO+RKZaNXp0JNQCsdmZo0YPjtOk=;
+	b=QHSoxXTRNaUU66n8DBG6H6sb5hBzIaStO7Wps9lVAJ7Uw8RI+3LyeFAjQ75FChr0K1TJew
+	ALEVDmgonie/vLiXT3EcZu/x2Mc0ZNv8TlPaV1ZT+i/RuXYWYUsU0HQiG3Z8ZIbwoih8mI
+	ZPYfVNgyle/h7+TdA6q4+ISRFzPWqQE=
 ARC-Authentication-Results: i=1;
 	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nBV3Eb6R;
-	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hUjP1gk/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AACDE624F8;
+	by sea.source.kernel.org (Postfix) with ESMTP id CA04B4145E;
+	Wed,  9 Dec 2026 14:53:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB3F31F00A13;
 	Wed,  9 Dec 2026 14:53:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E3BF1F00A10;
-	Wed,  9 Dec 2026 14:53:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828025;
-	bh=6KVD0cMIWR92CkXbNEihDBwgybSrScUQoCTKRJfQChc=;
+	s=k20260515; t=1796828028;
+	bh=5Ob/Drt6D41I6B2RNO+RKZaNXp0JNQCsdmZo0YPjtOk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=nBV3Eb6RIcRnh1AK0xsbozvbt1SnKoATQr3eeTDfiQLtzC94DO4z/PErihH31XYJo
-	 qTcGkKwEZUqT2H3vd/m5QBp5UGZrHOrt+K8UGit8EuR/F6pBU8gkwcPJwMApoPIGFj
-	 NR9lh4jt2ruupG4wZRS99TGc+cDuQkNBRwYrEKZnCdpqpnVD+qMCMuleZM97IbDvgz
-	 YAnA3Gs/lLeY10vePPcW4kg5yXS3l897cpmlvIR9q9ngWuJh4DXyWcXNBLLeBJAU0m
-	 CgC37ZiN0N3tUOiEi7zs9NOCPRTRcUhZekOD+cT+MSNk2lRP8nkQlw8JanJWv3YPwC
-	 htJZtHGpx4QDQ==
+	b=hUjP1gk/VMBklGw77tYJ3WAgYpNECHLilEdcpTULDsj/HdFub25xHrAiyIS6cEznu
+	 ZW//7X8xbXhBI9CiNa1qhUzYwVDplcQKiR7gvpu5/xHpnKH+SQRvo7t3gMbxjhcrd0
+	 iZKQAqe602V+Xi0V3BaQitrCs9nWGSXzdVbyz2F51DZYFZc1pdVNECQEK6SEqgtJ/r
+	 IM6n3FjJCEmqTqKpVgvojNUlvSwTV3JqbneXgcaUiAP8k/esW37qFciUmtUej69ohE
+	 JQmIlSTq8IykvFqjekdsVDbYIlsV0Z/lSM6rnRIgcn52mu0PglhP42z7svVkmX4mBT
+	 0Nxdf7rjJATUw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:58 +0100
-Subject: [PATCH RFC v3 15/26] tty: add no_tty_hangup() and no_tty_detach()
+Date: Wed, 09 Dec 2026 15:51:59 +0100
+Subject: [PATCH RFC v3 16/26] lsm: let bprm_committing_creds set
+ bprm->tty_detach
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-15-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-16-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -81,34 +82,34 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7211; i=brauner@kernel.org;
- h=from:subject:message-id; bh=NJqvXBqdMhmBMJVeBk1RGuapnB5yAS4aJb+4UUXhJ4w=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsrJNP3I78zRPBNyyqTVw8PNZCR6B7lUgi6Q
- vRVtQ8UPR2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrKwAKCRCOsFbVPuyx
- LfTPEACdDJPUrQ1cg/9eBG5imtPiF1FZ3YKiORyIHutSWUy3cBTxoj8wNfkR3ReOlYFZWBNsaOk
- lj42IkHyepRiuTyr8nvFlMg2Zlm8RpIScbEKCNuO0DCGzxKPTmUNr476H8BGFTsMQTsxSq0yJsI
- Xtdf65Zz/euDl9m0J8Ab+z0Kl1nvGkO/rEISKI7UZZ7GAGVnbVOdWsAIcWMEn9aeAo2t4tPJq8z
- HZNJLOFyooVtbjSYXdjad4SwDDw8vCFFtwhCuO/eeI5c6TEurbNCoxgAZzK5OdxANZZ75H+YMZx
- fnqBMoky+vF65+hhaOJ1cT1JgM5xOTpStsiAxMUtmLrA58u12SgrS5jgi8VlfQ1DP4WWn6lBK6V
- tBfOLJiW/2bnp3r0kEeM8lR6gHVcHLzeXZcwcKw/uEUbeO+YcvNUTbzhyQztJj5i28LwAmDnM+u
- vF5Jaew3P10dxTm32M1hvA98bMNBeTyCkKvMplb4c8llp8yhQ4OV1xcPgCkjUrDBtySd64njkOX
- 8V4IuK01FTTU25mTPoCLXxCvz9/aZxJVbCACx71zu1hyUfdDsakkqMgoHj+xDWm+3tXBF70ZX1g
- WYHMclqq5uliwxFYFDtjw9xdZAJvFtYtPwdc407VqWauiTbp6IaRPnEVukXAD7bgbO8eFoGGkOJ
- s6WVHKuXE/mDtJA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5350; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=rOoN12/RgSCBNaRvrbY2kFpZExOO9CPnEVTU4tSq+HA=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWstgd9MQ/kJ8R+aarc71Nn1LLuApyKl9+5eQ
+ eJ2sQc1Z86JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrLQAKCRCOsFbVPuyx
+ LXHSEACvVpUx+aOexTJw2yrPy7OVhoHNJ9cJLnhtcoPjZFJV6HOMi5jSmYzb2R78Wn8tQDswdre
+ P+JT+KsNjUZUmVA1Fq1lf9b5DL4CDWaHB9Rgu8irkCNqAMMub+yeY0XlrF/DWqt6Vjgu1Jd+RPY
+ Xq5i5pEJXKdOehagSDZOCl3X6ps8CNb5YXC5B0EqymMBHjVIfS9Yyveby5GPJ+Uy95OGLiD3PpP
+ 6jmu2BWiqLUiWC3w7z0xO2GF7irzta6TTZI8571o9H2KMkcWbOvw8dENcXTFIoHN4iH/D4SuxDV
+ B3bQF/RMClRrJYKDeiqcjogoPkeqdDZ6clKrdMb8P3A4voQvP2qFlStjXdTZXo/SKBw6pUXJgBt
+ +pRRXEwwBBvB/gvzd1EQevQGVct8dhdyLqHVOdkIip9Jx/DpqXal/21RPgi5z9/Ych4Qo8FjEoP
+ pcQW2CxsArYHPm+BjCQ5245S1zqm7F6BMBizOcRQ0uP7HpTLTDwfvKsHfcB3NtfaV1dkHfc9IPw
+ bepWuk6TqR/DPN5KSkEdLj8KNwCzgJXdVzAz94WpvCfO9fIQbW2Iht+/knc3Sr8cf2BKPsSKQOO
+ EhjZvA05Sc2jM20NQXysvc2++wHcNC2PlF01XPALZ1SXVt+2gApG4M09rcvFGyCSxOADGBA94jB
+ mja+ITY1i6NjSZA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 01B922000A
-X-Stat-Signature: wqqey8mhbqe7xi8pb7aoci1oc44396h1
+X-Stat-Signature: 1uw8pistbtj9sdxd3s98syi6c45bkiin
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796828025-269084
-X-HE-Meta: U2FsdGVkX19r5AvJAkfT7CP5RmwNQWTVeuAeG1xU7ToU3/lGIj+Cvsv4H4Nl0vJT76MhQmhiFsHImfj+4Huwj3haoNgb07bUczoJuXJqi0ZG3M4opndhyoIKBSzTG/c8L6/c45v1hOr/xIOO4W8ry2TujWlRl3JPB45CPXeMX2eGP2QGYwcrI6WhxryQpK0mRxFVVwW3frmFBm75IPD1jj4osdoonqOewq06Kb2cqwPhFgOLslM/1EZFegZY2mhnh82dd+AWx0M2Sh38FrUEV1sHJQbe2QjwnedzWGtFaRO4EJ/Kd1yAkvFRXjSdyG+XAD1lfIKT6PTd0hi8POAz4DWY8xlOvGS+FL3IrCOPCSOZen89M+YGbCp8GiCath9VC3jKHCo1I1ZbaSQkvUfAWhDet94FFkO1lZ+yidOG2A8Qx1FDjZwKDxSrD+YqQb5rP8DyZYPKh1iyj9G8KHAFGpFLitIDsdEEksbrOgCCXXEQghnIHMWxvW1qAFnFu5mPVH9Yzc97gNiU5ODj6F0GkaWoMl2qn3eW0/NfhmRvswlvfenNA/W8B6wBtuwA5t4GetE5g5FSWQ8EiC8K0olM+ns5SzvUsbMLIvuAQEfJ1X2HZdzXB6mX9zw0oxxvthNYfWZ7xDHeKVH+0AMs04Foq9sSZGQcEkyDBp760FAWCBpojVCEqNGeL524UMhYAegezfhlvM+pSDrLJGcbnDDdyz9rkPpxeg4IW7XHDq6xcFYAI4hjjwGgPtWYN8NJrjIqXt/zEg1bLWy4c4wm50HcqjGhPWFhO/W8uUsiRK+5H4CHHwy4M/8a3Fv6IfYvOBVURZKYL1r3HBdor2ohnwL4OnZiIul/amRM/XjgrSE0MQFHhQIrbilfrUWlkP0Pz734NsNkQ7lLHN8ijJf7S9tvzAGwAxNAxMC5ME9kxf5txHxtQhxSB0HSp8G+qVaXFGX3S7h+3K4/Wiyrx1XSE07
- t5psGKtP
- zozWL4B2OtB27xol0suHUE6kZa2QL+JDVT8Q051dy+JPecuDzIAbL6/K+3rX/hX3Sec6863d/ifhE0I1tJ+k0ohrGhLpit3fah1/lIkK9bYuh/Md6/2SpIWs516J7FnkwG0tY0KBSF/XT5oRG0VukQ3lYpcxOAliLSxjeR66bWPYjg8w+eUKgZ2yY4H5JyVI9dNI30qoYywVz1ooXum2aV/0vHdmlT4xkB8i3A1fe1FwazgYCHeAtISEughxLTFB8Xkkpm5DlPSezy2GW0tlrBTztx9BzKVdrFHllLhYBld1U6LP5hY9Qlz9/07xJyi7ct6MJrS2KMrXr0g5RS3mEeUiO3pnY72aIJCaenRrVa+ctAPK4vP4FMLtN52mkNy3v2QJD7KkInzRL/GBi/BRVwADrfGQ/mCJs+NHXLpms/mYjP82sElQt153c+5eSN5M0B7R6U/2db3GswsrYNjspE2LE0IdiKN9wE8wwm5K6bJdaGzCGF/jW+vZwHdGi2kbznFAWOrUuGsPNZCs=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 75EB02000B
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796828029-228225
+X-HE-Meta: U2FsdGVkX19MzgEDmu05PhwjROkVWtvTbBOUmzTiT8Rg7zFYC8zLRwco0K1L8IaeT0hE5u9q90458f9OtKc7NH6fT8bnGXKHUMRz/ZqkFIP0xx3IO3ZB4rXkXnuxiGnzQz4pbJ0VTADqqhvZrULA8fst/A5TkHDq6lGlegJ23YHwS062X+O5zYhm0/pzob0bz/VWJjWaCSXwtBeIWhRBULjj3X3sVWpEIyTINQuQUxJQV8hTkNUHKZ17TanPpJR8sEWWUrheqokwsUtKveaSPZm4cAhpNUJPxL2v1jN8KhmSbc/NBftPUW9MbqJTCZ7LxVWexWXclrW+boZTOJ1CA2C+ITaQbyabS2rmz6+HmT6d/mT4G28C0LDgcXXVa+PKNGu+vfD2ymrRDTAxxY+9k4h+pmywY8dU/1GJLSn6PZwCHKaQjUuce0q51/uBzOxBd1lY7h57g2e7opYQth2+prCM/71bD9W+sjIv/0X2y9q253iVKPGWNANbnIDblspRsq/iRxpmC4+iZiacOChas9+xPq01eKQnMExPjw0Ad+4VpA5xootROpxfxVyK04PyXIGUgmM5SKgO5DN4iBWn9fK3BVjsJc3yfogSg1EeZY4GKr5UGWjo1UmCY96R2AzpSB2UN8pZHi1tbI1GwbzuR0galCkkyHjyJjpI2/FmVuxqfWLHwAz+OwcmZzhVBn2avYQVvXaNpZQZ+PLTBFNJNO88jzi20OBD1iHig+duxlmyqA5W4jTpYVhZaNY7Km/qkjruwAKVoefB3Cd9Chu44ikno8lb4nbXLnRIRRAfIZ50s8DE1XKSl4JMN2sVTqqQhdQRRSSD73PFqiQs/cS/fIcXAPDvYGpvOPElTAiEUU0EWOw5OhKhai+wnFCQDWAjmyFvCvqxHb5ZZ72v4drsN7fbwmoRtXljazAA882JYomC48AvDOvfd+bF2fp0hDOER/HUurEz1jHYWAy5Ur+
+ Bs1ORIOm
+ ZmC0ICj5qqvlYGkBqxUQDKWyEmRO2kakFGTVPVOLHOh0IoowvIuz9lOf/9WqwAgxWfs3IXFtFhkoUAYaAkui6ker+cFs+PlIhR5G/4csKG2tHOAoSNAsVQ4NNqSdHyYRFSz75Fv5P7bAPc7XGE6vn2vJo+XgwRWT7b9Xxx0EdaTRXHjSfjesIh2Ill0vODXSYTDSI0QbFDsKOnuFU7/fHOgba2l7Iu5WtzsihxRwGMqjPTpbsJ5sBGo9DhZvLA228hafZ4wvS44XDCBU+Nn96dtxhB3VDMt10PTE6mIHNLyVcqFo7henDyQeqovoxlzIULH2x0RvPamxkfcR+Avfhgv1b3XmaZNQUG4ewkSULaPJvUZzUfvDeTIkX5U6/1tA0m2FZXbxHEmp4B1N7086YVDgEAcrW1qFtEgWrVXt0JCaCxdb6bvjyeM3vsjyvfQCWVMjCulTEmiXmA1emfVMfxF0M/tpCT71FHmixhHvjbab+j09jNwUDBcs9LIXA6UKtQ2igAbbdRP99kc0XIM7yLbJK4Uo5jmPxkAF2BSa32y8Muj4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,219 +119,119 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 SELinux and AppArmor take the controlling terminal away from a task
-that execs into a context that may not use it. They call no_tty() for
-that with exec_update_lock held. For a session leader no_tty() sends
-SIGHUP and SIGCONT to the foreground process group and then takes
-tty_lock() to detach the terminal from the session.
+that execs into a context that may not use it. They will do that in two
+steps: hang up in bprm_committing_creds and detach in
+bprm_committed_creds once exec_update_lock has been dropped. So they
+need to remember in between that the terminal still has to be detached.
 
-tty_lock() is a mutex that tty_release() holds across the close method
-of the driver. And tty_port_close_start() waits in there for the output
-to drain, for up to 30 seconds by default. So everyone who needs the
-exec_update_lock of that task waits for that as well.
+The bprm is the right place for that as it lives exactly as long as the
+exec. Add a tty_detach bit to it.
 
-The signals have to be sent where they are sent now. The task itself may
-be in the foreground process group and its SIGHUP has to meet the signal
-handlers that exec has just reset. But the terminal can be detached once
-exec_update_lock has been dropped.
-
-So allow to do no_tty() in two steps. no_tty_hangup() sends the signals
-and doesn't sleep. no_tty_detach() detaches the terminal. A task that
-isn't a session leader loses its terminal in the first step as that
-doesn't need tty_lock(). no_tty_hangup() returns whether the second step
-is needed.
-
-Split disassociate_ctty() into the two halves for that. No functional
-changes for the callers of no_tty() and disassociate_ctty().
+No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- drivers/tty/tty_jobctrl.c | 121 +++++++++++++++++++++++++++++++++++-----------
- include/linux/tty.h       |   6 +++
- 2 files changed, 99 insertions(+), 28 deletions(-)
+ include/linux/binfmts.h       | 8 +++++++-
+ include/linux/lsm_hook_defs.h | 2 +-
+ include/linux/security.h      | 4 ++--
+ security/apparmor/lsm.c       | 2 +-
+ security/security.c           | 2 +-
+ security/selinux/hooks.c      | 2 +-
+ 6 files changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/tty/tty_jobctrl.c b/drivers/tty/tty_jobctrl.c
-index 37929fb56174..642bfe02417b 100644
---- a/drivers/tty/tty_jobctrl.c
-+++ b/drivers/tty/tty_jobctrl.c
-@@ -238,37 +238,15 @@ int tty_signal_session_leader(struct tty_struct *tty, int exit_session)
- 	return refs;
- }
- 
--/**
-- *	disassociate_ctty	-	disconnect controlling tty
-- *	@on_exit: true if exiting so need to "hang up" the session
-- *
-- *	This function is typically called only by the session leader, when
-- *	it wants to disassociate itself from its controlling tty.
-- *
-- *	It performs the following functions:
-- *	(1)  Sends a SIGHUP and SIGCONT to the foreground process group
-- *	(2)  Clears the tty from being controlling the session
-- *	(3)  Clears the controlling tty for all processes in the
-- *		session group.
-- *
-- *	The argument on_exit is set to 1 if called when a process is
-- *	exiting; it is 0 if called by the ioctl TIOCNOTTY.
-- *
-- *	Locking:
-- *		BTM is taken for hysterical raisons, and held when
-- *		  called from no_tty().
-- *		  tty_mutex is taken to protect tty
-- *		  ->siglock is taken to protect ->signal/->sighand
-- *		  tasklist_lock is taken to walk process list for sessions
-- *		    ->siglock is taken to protect ->signal/->sighand
-+/*
-+ * The first half of disassociate_ctty(): hang up the foreground process
-+ * group of the controlling tty. Doesn't sleep unless @on_exit is set.
-+ * Returns false if there's nothing left to detach.
-  */
--void disassociate_ctty(int on_exit)
-+static bool ctty_hangup(int on_exit)
+diff --git a/include/linux/binfmts.h b/include/linux/binfmts.h
+index 2e87faf9a8c2..51ea279861a7 100644
+--- a/include/linux/binfmts.h
++++ b/include/linux/binfmts.h
+@@ -62,7 +62,13 @@ struct linux_binprm {
+ 		 * Set by user space to check executability according to the
+ 		 * caller's environment.
+ 		 */
+-		is_check:1;
++		is_check:1,
++		/*
++		 * Set by bprm_committing_creds hook when it hung up the
++		 * controlling terminal and bprm_committed_creds still has
++		 * to detach it.
++		 */
++		tty_detach:1;
+ 	struct file *executable; /* Executable to pass to the interpreter */
+ 	struct file *interpreter;
+ 	struct file *loader;
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index c1bb7501d530..9c33a7bb72e6 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -53,7 +53,7 @@ LSM_HOOK(int, 0, bprm_creds_for_exec, struct linux_binprm *bprm)
+ LSM_HOOK(int, 0, bprm_creds_from_file, struct linux_binprm *bprm, const struct file *file)
+ LSM_HOOK(int, 0, bprm_check_security, struct linux_binprm *bprm)
+ LSM_HOOK(void, LSM_RET_VOID, bprm_revalidate_files, const struct linux_binprm *bprm)
+-LSM_HOOK(void, LSM_RET_VOID, bprm_committing_creds, const struct linux_binprm *bprm)
++LSM_HOOK(void, LSM_RET_VOID, bprm_committing_creds, struct linux_binprm *bprm)
+ LSM_HOOK(void, LSM_RET_VOID, bprm_committed_creds, const struct linux_binprm *bprm)
+ LSM_HOOK(int, 0, fs_context_submount, struct fs_context *fc, struct super_block *reference)
+ LSM_HOOK(int, 0, fs_context_dup, struct fs_context *fc,
+diff --git a/include/linux/security.h b/include/linux/security.h
+index e1a85b2f7005..1694a1f08c8c 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -361,7 +361,7 @@ int security_bprm_creds_for_exec(struct linux_binprm *bprm);
+ int security_bprm_creds_from_file(struct linux_binprm *bprm, const struct file *file);
+ int security_bprm_check(struct linux_binprm *bprm);
+ void security_bprm_revalidate_files(const struct linux_binprm *bprm);
+-void security_bprm_committing_creds(const struct linux_binprm *bprm);
++void security_bprm_committing_creds(struct linux_binprm *bprm);
+ void security_bprm_committed_creds(const struct linux_binprm *bprm);
+ int security_fs_context_submount(struct fs_context *fc, struct super_block *reference);
+ int security_fs_context_dup(struct fs_context *fc, struct fs_context *src_fc);
+@@ -758,7 +758,7 @@ static inline void security_bprm_revalidate_files(const struct linux_binprm *bpr
  {
- 	struct tty_struct *tty;
- 
--	if (!current->signal->leader)
--		return;
--
- 	tty = get_current_tty();
- 	if (tty) {
- 		if (on_exit && tty->driver->type != TTY_DRIVER_TYPE_PTY) {
-@@ -297,9 +275,21 @@ void disassociate_ctty(int on_exit)
- 			kill_pgrp(old_pgrp, SIGCONT, on_exit);
- 			put_pid(old_pgrp);
- 		}
--		return;
-+		return false;
- 	}
- 
-+	return true;
-+}
-+
-+/*
-+ * The second half of disassociate_ctty(): the tty stops being the
-+ * controlling tty of the session and of its tasks. Takes tty_lock() and so
-+ * may sleep.
-+ */
-+static void ctty_detach(void)
-+{
-+	struct tty_struct *tty;
-+
- 	tty = get_current_tty();
- 	if (tty) {
- 		unsigned long flags;
-@@ -331,6 +321,39 @@ void disassociate_ctty(int on_exit)
- 	read_unlock(&tasklist_lock);
  }
  
-+/**
-+ *	disassociate_ctty	-	disconnect controlling tty
-+ *	@on_exit: true if exiting so need to "hang up" the session
-+ *
-+ *	This function is typically called only by the session leader, when
-+ *	it wants to disassociate itself from its controlling tty.
-+ *
-+ *	It performs the following functions:
-+ *	(1)  Sends a SIGHUP and SIGCONT to the foreground process group
-+ *	(2)  Clears the tty from being controlling the session
-+ *	(3)  Clears the controlling tty for all processes in the
-+ *		session group.
-+ *
-+ *	The argument on_exit is set to 1 if called when a process is
-+ *	exiting; it is 0 if called by the ioctl TIOCNOTTY.
-+ *
-+ *	Locking:
-+ *		BTM is taken for hysterical raisons, and held when
-+ *		  called from no_tty().
-+ *		  tty_mutex is taken to protect tty
-+ *		  ->siglock is taken to protect ->signal/->sighand
-+ *		  tasklist_lock is taken to walk process list for sessions
-+ *		    ->siglock is taken to protect ->signal/->sighand
-+ */
-+void disassociate_ctty(int on_exit)
-+{
-+	if (!current->signal->leader)
-+		return;
-+
-+	if (ctty_hangup(on_exit))
-+		ctty_detach();
-+}
-+
+-static inline void security_bprm_committing_creds(const struct linux_binprm *bprm)
++static inline void security_bprm_committing_creds(struct linux_binprm *bprm)
+ {
+ }
+ 
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index e3d047f18be2..95caf5646128 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -974,7 +974,7 @@ static void apparmor_bprm_revalidate_files(const struct linux_binprm *bprm)
+  * apparmor_bprm_committing_creds - do task cleanup on committing new creds
+  * @bprm: binprm for the exec  (NOT NULL)
+  */
+-static void apparmor_bprm_committing_creds(const struct linux_binprm *bprm)
++static void apparmor_bprm_committing_creds(struct linux_binprm *bprm)
+ {
+ 	struct aa_label *label = aa_current_raw_label();
+ 	struct aa_label *new_label = cred_label(bprm->cred);
+diff --git a/security/security.c b/security/security.c
+index 8fc135e6cf08..abaad5fe0b03 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -871,7 +871,7 @@ void security_bprm_revalidate_files(const struct linux_binprm *bprm)
+  * Use the bprm_revalidate_files hook for that.  This is called immediately
+  * before commit_creds().
+  */
+-void security_bprm_committing_creds(const struct linux_binprm *bprm)
++void security_bprm_committing_creds(struct linux_binprm *bprm)
+ {
+ 	call_void_hook(bprm_committing_creds, bprm);
+ }
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 5c964602b110..77af01716d51 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2554,7 +2554,7 @@ static void selinux_bprm_revalidate_files(const struct linux_binprm *bprm)
  /*
-  *
-  *	no_tty	- Ensure the current process does not have a controlling tty
-@@ -348,6 +371,48 @@ void no_tty(void)
- 	proc_clear_tty(tsk);
- }
- 
-+/**
-+ *	no_tty_hangup	-	first step of no_tty() for a caller that can't sleep
-+ *
-+ *	A task that isn't a session leader loses its controlling tty right
-+ *	away. A session leader only sends SIGHUP and SIGCONT to the foreground
-+ *	process group. The tty stays the controlling tty of the session until
-+ *	the caller calls no_tty_detach(). That has to happen before the task
-+ *	returns to userspace.
-+ *
-+ *	no_tty_hangup() followed by no_tty_detach() is no_tty().
-+ *
-+ *	Locking: doesn't sleep.
-+ *
-+ *	Return: true if no_tty_detach() has to be called.
-+ */
-+bool no_tty_hangup(void)
-+{
-+	struct task_struct *tsk = current;
-+
-+	if (!tsk->signal->leader) {
-+		proc_clear_tty(tsk);
-+		return false;
-+	}
-+
-+	ctty_hangup(0);
-+	return true;
-+}
-+
-+/**
-+ *	no_tty_detach	-	second step of no_tty()
-+ *
-+ *	Finish what no_tty_hangup() started for a session leader: the tty
-+ *	stops being the controlling tty of the session and of all its tasks.
-+ *
-+ *	Locking: takes tty_lock() and so may sleep.
-+ */
-+void no_tty_detach(void)
-+{
-+	ctty_detach();
-+	proc_clear_tty(current);
-+}
-+
- /**
-  *	tiocsctty	-	set controlling tty
-  *	@tty: tty structure
-diff --git a/include/linux/tty.h b/include/linux/tty.h
-index 833bb7b97ceb..6cb68185c0df 100644
---- a/include/linux/tty.h
-+++ b/include/linux/tty.h
-@@ -344,6 +344,8 @@ void disassociate_ctty(int priv);
- dev_t tty_devnum(struct tty_struct *tty);
- void proc_clear_tty(struct task_struct *p);
- struct tty_struct *get_current_tty(void);
-+bool no_tty_hangup(void);
-+void no_tty_detach(void);
- /* tty_io.c */
- int __init tty_init(void);
- const char *tty_name(const struct tty_struct *tty);
-@@ -366,6 +368,10 @@ static inline void proc_clear_tty(struct task_struct *p)
- { }
- static inline struct tty_struct *get_current_tty(void)
- { return NULL; }
-+static inline bool no_tty_hangup(void)
-+{ return false; }
-+static inline void no_tty_detach(void)
-+{ }
- /* tty_io.c */
- static inline int __init tty_init(void)
- { return 0; }
+  * Prepare a process for imminent new credential changes due to exec
+  */
+-static void selinux_bprm_committing_creds(const struct linux_binprm *bprm)
++static void selinux_bprm_committing_creds(struct linux_binprm *bprm)
+ {
+ 	struct cred_security_struct *new_crsec;
+ 	struct rlimit *rlim, *initrlim;
 
 -- 
 2.53.0
