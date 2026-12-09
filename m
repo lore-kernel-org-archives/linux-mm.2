@@ -1,131 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88D61606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C08A606A68A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=varPhsNK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+z2uxMg
 Received: by kanga.kvack.org (Postfix)
-	id 576B46B05B3; Wed,  9 Dec 2026 09:38:11 -0500 (EST)
+	id 1F9276B05B0; Wed,  9 Dec 2026 09:40:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5279F6B05B6; Wed,  9 Dec 2026 09:38:11 -0500 (EST)
+	id 1AA386B05B2; Wed,  9 Dec 2026 09:40:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4156E6B05BA; Wed,  9 Dec 2026 09:38:11 -0500 (EST)
+	id 0C0306B05B6; Wed,  9 Dec 2026 09:40:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 18DE36B05B3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:38:11 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 6C001A0415
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:38:10 +0000 (UTC)
-X-FDA: 85524699540.11.5825B6B
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 5FC66160006
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:38:08 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=varPhsNK;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of bxrrosbusiness@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=bxrrosbusiness@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id DA6466B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:40:27 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 465E81A0413
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:40:27 +0000 (UTC)
+X-FDA: 85524705294.01.C150634
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 86144180008
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:40:25 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X+z2uxMg;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796827088;
-	b=X4t6k+Xd9QD8xAZRewk1oDJrNFhP2ziXkOZafFTedNZjB8tVNqpAbjRHsaEd0cTRzh+27W
-	KICPjXTrU565C0s3xb5pT3ijvcCS6hNC005h4ZA6YVaJTZ7Ru2vLWrIsm6Y+NePdt0B72U
-	8QJQF6fxu3cibokeEu0uk+24VPj5FfU=
+	t=1796827225;
+	b=ZhdnqHqMXQXeKPJwe1DISgeDuouseRD0f5ezDKzCImURD8mdkN+9YWEMEo7IoRlc6f673p
+	7pSV16O1R2xMjPcGCgTRp83vIiSs+b4nx2bIOmlM8DENwK/S0b2Fg5TQxnQ7FFRfWAVbo3
+	sO3vJ3uv0XeD5RzYWxqw/jVyro6RmnU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796827088;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796827225;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=+V7csZKQeQwtIt8GZzDKeqIVLrTtVvy6W+T6O6yXzdY=;
-	b=PcN1NpcyWkev0Brh6Vi0mYrQlGH9GG9BIAfS5A4ZwSPQ8NRz/p9HfSGn3OjfbDq467LQJs
-	y7eIzDHlRbwBkQVkC+4Tdo1C1sSCdLurlKnB1uRysS6BHyxrCyhrdZDlxJJx/2iee93tkf
-	VD/s+HiBp+6bF8uTVwvIr7mlUIKYDag=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=eC9+exNWvIQs4apFO3YnDordvVCwOd0apRilGO6HFfQ=;
+	b=IkEiPLEm3oQ1L10sXuUPw2JWVQXiMRNaZyScOw0VjsYoAtOxP9SbGGtsGQ5vbrH7GKLUie
+	czVALYy4+WZD05bsQF0jjOgAj+8Hz8uqghviftXg+rZOf47n+e7QQ99j4tlg12VLH+YZUV
+	zU9r98X+H/y5KCBdS0myhji7GFUbi1I=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=varPhsNK;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of bxrrosbusiness@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=bxrrosbusiness@gmail.com
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so7577295e9.2
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 06:38:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796827087; x=1797431887; darn=kvack.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+V7csZKQeQwtIt8GZzDKeqIVLrTtVvy6W+T6O6yXzdY=;
-        b=varPhsNKuuNKZONUlqzeqn9/ppiKeX50ddWZafj5O17wLOQ+DAqJoI7wQr8NUV1e15
-         VunAUtzZgV8m04l8pXwDHZKhNVbbX5E9c2oSguSb2GHl4TgATvL4ScJgxj+lgPPB6rUH
-         OTCKwBdngoXnYyu0lAdRXbw7SgJt7KnZKVokgb1Ef/oKYHXzWd5jqp6vW67MPKZu7nJL
-         HgbMkHX2IN/cxsyUpu2Rk+l0vEgExJEn2S6WRfoo1PfWan711kOcS0w3/ITMVtHlhbpb
-         x8ftnxBkGFpxLidZeVZ6jngliNftpC3p8nIqtSFCSdKlq2dTArL00MR+VD4zKg/+/qbT
-         8mYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827087; x=1797431887;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=+V7csZKQeQwtIt8GZzDKeqIVLrTtVvy6W+T6O6yXzdY=;
-        b=GHsC6CAdIVX/OI3OhQbSI34pF/CXXtP5lM11bFrVmpnxAWECbDAshc4gF01L8COm/y
-         vKy8hzWMLw6hX7kRKSLF5zoOicmnAB7JxLErR8PtPp2FSm/7jli/mv06xSx9K5Z51gXl
-         d4I5I1/kUO5evx7csMporn62yYJSn6j4sjJvTBo4lhFJ8PbsOfN3oivb1FLfqlx7/5pw
-         EFw+Hg/+8kgc5tkejUsHegzAAx1c7CLCbIy7nhF+B6YN3nv9SpBEnQu7oqT08baDxQyg
-         wSG3C68ozcnzf7Offm+xbfRd9Z8SBN02KHGSE5+LQt09r7c96j7hA6aCi5LuN3aGgftD
-         nYrA==
-X-Forwarded-Encrypted: i=1; AL+hErHguOX/U7Gqyg2XjR50QG1ref5TokuvsTCajWxKT4SYTKu+63TMaB92xBpmaxJEySo5uCMQ74O1AA==@kvack.org
-X-Gm-Message-State: APuU4Z9j0BUpaqlZzrdl/hTg+I4WC0TwJtP2wUsqFC8T0G4eSul0fp/6
-	vB45kVhCIHCJdPanbX+Ic8Y+HuxlGwPjdFfKzi73ac50oLXdqOgx3s2l
-X-Gm-Gg: AZFdTZdkjuE67kRrwBJCRTcdXOiau4PlyXQ8qpX9UxxRhwJZIR6Vp5WVnyN2x0VJ1F0
-	/rXH+/3TAMmyvru6CKiw7Z0DgERyL4OBE6VmUTWX59xksOKk8WJbv2Rr1wnbb9T6FBGrgd6zt69
-	rjo2ADNGlYv291OZ8+7qaF2MkH/TB4TuDn/eQ9Oln6+ZIyg+V0ejID52cTtK+n7ImEM0giqRwSD
-	/SpWLP1+8avr99VdsUzBK15aAdcue/tQRlMIFQ3RygSiyTMpN7yRUhAuqLkHhvIclT/NLxz6oHc
-	b1n8NwlgTpOA1u1uRtXrOomBQiUCJ4UL/olvc9lp3ZfSUiRvRlru8WsDU219ynPtjrXyTmpcLmK
-	RrcEXtcqP6fu1EL/fPEn0SrEEJcjPznICGBDAJPiVZGYn7UmXRm+wnPv9Gc2c5xdFO9w0b5+Wx/
-	jWlYmMBLnD+qDw7nIM6ZUQmPNmUmHaAMUsSWum/2lVItAQyIo+kkTwUU1ZUvWFHBAxLGtNqvmQv
-	DBRFn08Ny89Ptr108I4sFlQ4YmcWYsoOTDIy+K85pSZCuD4e2MSD9yUGzIyIH5UEC4J4gJu/fQ4
-	JiQ54Cn6AhgjSvsigawvot4GIjEVhJOxaqaIXmelKpo=
-X-Received: by 2002:a05:600c:474e:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bc0ed0c5f6mr54983285e9.11.1796827086681;
-        Wed, 09 Dec 2026 06:38:06 -0800 (PST)
-Received: from [192.168.1.85] ([2001:818:ea89:7900:b672:72b5:959d:7309])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11cf9aa0sm42319675e9.9.2026.12.09.06.38.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:38:05 -0800 (PST)
-From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-Date: Wed, 09 Dec 2026 14:37:44 +0000
-Subject: [PATCH] mm/damon/core: fix typo and grammar in
- damos_apply_target() comment
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X+z2uxMg;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E7EAF401C8;
+	Wed,  9 Dec 2026 14:40:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A55161F00ACE;
+	Wed,  9 Dec 2026 14:40:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796827223;
+	bh=eC9+exNWvIQs4apFO3YnDordvVCwOd0apRilGO6HFfQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=X+z2uxMgwCgq2JPrzyZwW6WNmB0F3cY15fTmi4WFP2YjXYjqTZFWSZ0OF1jupS1Sq
+	 2tKKdeM3FChN9CQdsYvN7of2Kzhl/yFM0TGTorf6IWMF/4VwYijQlp3cctrqX0EvR/
+	 IF+o1IY0oFrhS0c2lWjA3Skz5x0ZSlJbfV66bbzPgAR+Z6W/6jYVx0CWvjNWttO/pf
+	 JBEVTTqs4XJbm/Vvddx5sBG053jcWuVFrTT8pVtUN6bkU7C3HjxGSaVOOaY+3T4CP5
+	 8o9034lt+FC3ChP07ziXysHMOTTtkf8a5zekzMpM92L3C/0As8LoijmlWoEa5HhcrX
+	 YxxP6wie0oxqA==
+Message-ID: <sashiko-outbox-258947@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mm-hotfixes-unstable 2/2] mm/damon/paddr: return pfns
+ covered address from damon_pa_phys_addr()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261209142639.87202-3-sj@kernel.org>
+References: <20261209142639.87202-1-sj@kernel.org>
+ <20261209142639.87202-3-sj@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-damon-typos-v1-1-af6579947c78@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNL3ZTE3Pw83ZLKgvxiXTNjU4vE1OSUFEsjcyWgjoKi1LTMCrBp0bE
- QfnFpUlZqcgnICKXaWgCvm+VfbwAAAA==
-X-Change-ID: 20261209-damon-typos-6358aecdd927
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
- linux-mm@kvack.org, Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796827085; l=1895;
- i=bxrrosbusiness@gmail.com; s=20261208; h=from:subject:message-id;
- bh=qlRsAG9FK/D8wT4ro5+uwJGnI5M6pVVVhHJFN5tNqXE=;
- b=l/1eW5gZQoix0vK6KVX/eMeOZtdfQ2BF5+RtZGV5bhmoeQDwYD9vvzzv5ByUDtVeGDnLzIWgb
- 666vs1M38HeAZ67ad8Z8hq9WFBJtJB8Oo+zTChpWxXp6R/T837yN/Nn
-X-Developer-Key: i=bxrrosbusiness@gmail.com; a=ed25519;
- pk=KM1QkBkYvA3nQnry8mB1NdkNa6LYq1rcCFck9zuD41M=
-X-Rspamd-Server: rspam11
+Date: Wed, 09 Dec 2026 14:40:23 +0000
+X-Rspamd-Queue-Id: 86144180008
+X-Stat-Signature: jk5ehiz5w4a6fz3a1swqmpjqzbkx9rzq
 X-Rspam-User:
-X-Stat-Signature: eq9zg183rwps4mdiimqsioimauqdy39c
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 5FC66160006
-X-HE-Tag: 1796827088-776780
-X-HE-Meta: U2FsdGVkX1+Ph/ZRVC1qr5KFF79L5vGIZaga7KUKAKhFujf0Pl6kwztOqkDsMHQbMkHbLqfqnKC1qE41PatlADKwIaELP5daNfNX2oBQam9fN0pfpoREWnkhM+lmIMz/9A/AgiSSYHPfkBFk4SMkVNIDFvZBkh/s1sQAcbNFVbdzJb2agfnqxIbtOxpKjgX6s6jDoDbiJB71g2yRo2sZfJ1JvCHigRl+y+AbfYl7GvvtMcGljS3aQR3JWaMobzkjfCZQqFVc8YW7bsG1GOqiX5ga7cqR9DSmtgMFoAxiuVdJXhvyLlXDGthhvw64H2kW+mHSEfzgQ3qHgSrJ57dtlmfO5aBjCzgvSynlxT98J2sNyr6jySC2yY9slEGBAGBRY4Mxwb068zqIKwOERfZPNKGSs0G912WJLxrwp+wg4hlpGfYAfSQcQcKdUenR3IvBndh6J3l3On5H/Ui411em3HH1qNzwVJEPVE4GDvAm2jvMgPg+uMun37slZwd6OkjsiOdGSgQ3NsGLgGYenbkVadXEGt1EFNlIDo96cJq2ND7931BWUzEpQ+N4KCGFVbWa8VjtqxyEX7JzSHtW1aBEGYGkM3c+FUeQxHOt5Q7yoSHJFD7QfaSneuV3tJxAjCtE59GI67JRziQgR5bRVh+UHbziUog87OfsuhTpFtRo0mlA0f0kJyQ9w9iMcmc9SnjQV7gO08AjwEe30f4XDoZFnibbhnAwOGX+kEF2wMYttXVyvy4JsBHljlVH6j2Xirs9/IDiQHSMSHZcMslzEmVCbj3KUg0EfvDiv3DJmeURkyvC0bfGPK0nsh2PeETvMifgJ/VucXAqAeiDPw2yHOCeqkouBTFbgiGa9sSALTz2dd3WfW6rMZM31yLl3yVncd3UpnJrGoxXvC5li8qVldcO2p6JNcXyk8yU6PXE4cHb6zA1Pp5iUYjssZN0RRN8VyB8pHQxZqLsLb1K1jaRI28
- p2/n9oSq
- lIGgI7wlmSXqP7YjchcFkFHb+v+CZmezaNhP7Lt7njlb2GflA0t+kHCtqigLRgPLPZq8wFfB0fEUvH6dR68X6SBs74fxfLXsg9Kjm+EkxbmaO1Zokq2OsyNfyj1yjZ4by67h6zJndhuiiMexsYL/ikjr1r/FHYrZl9rPzUltwXqQI3KqJGNnQTbxNHqs3dJMnWU+zJx4K+ULw9XJYg8Rb6Bz4e9DuewKdrRgYi5shrmswUgzSiI3fsv68tJghFgCxBB4bFUA2XtevgGgYmDGeNkEZT/UNAl0uFttFgfEePqXzzxFCEo7yWnCsm1pK8Wmhez7jpxD4tuNdZA11v5CALsewyMGF5LlrAcKcDqulW1Y2xb6BdzKJ0pUkHALZkBr9H3jzY6Tq42nrPmVMbT0EXIF4OTJ/Y6W3x4+7Hk2UyhogAJz5y5noJSoAQh3C+obyUFft/TERAh1WeE/Y6HiTLin4JFQ9RZ9aleG246IoiYBH60xPN4QxgnCVAXJrAdPomxIj5yFQLzR7Ar18Z0xkpPY+E9MQgUpHqzjUtG3Tsr4B+Qp7RAB6i5XYcFEsMOgv02o4VIf0C7celsu2JwWTzmWPGm3uqkhhgtUfQyJgSXG2jQoh2YmICnnwTNJE7v2Db/YeHT0o5VTufItDViHCmoV3EvraaCuxAvCR/XRHSG9ya6yn41+9hhym3mrI6idNUmq0UuLWaqx1eq0WGNnE6Ltoyw==
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796827225-132429
+X-HE-Meta: U2FsdGVkX1+ygJz0WgBfzoyziWae3ppYW2X1zJ7O+kpuGbnfb67uQUv1Lh+c5kCo46/EOtdGVq5v+ObPw3ZxqJ7Atb3Q7a6ViOTWImmENHjv8CTAP7KKftoJ1BifsqBcgBHe1kl/0sAfc9poBjs6Vvy/iN42eUMU0ToVy0g433xWbYLyZBodW6y+JsVOdP6gTBpC7CHQecnpjzDvBadIgArtApDJTCtRcKjybcslRpXyIu8EvjktaJsLzxXibliN8Z2Dr+srhidHemmreLC6U2o5nDx69cLLa1kPXW86ndxWosza8jRIm5vioE4d4XQdBXmOIUYTvw5L8C7EC5QvjoL3dz4SYDrmzqLfiA/Zd7lrXXkEkvq7MOYT80itPoPU/0IN9d5gDm8hcWmHuVfRtqNviEXp1ZzqeLsAPb4H1/2QgLA+55iSByxURfWPzk3zj4ifXQt4TQdBdnqBbFRy6LgdVA6pRgmn+7yc6qIMnr1QT2WGZvxIcIs3L1QlFoIwu6mE8B70Kv2cQ1Ekjq7t4Oxi2g4xtF0e+qRNI3o3585dZ2iyMilV06WHwAOiUU4kyF8hglh5dSUKmT8lBO8zk07OdFyOmLl0tSCK2mRk7jrC8N5pGf2HQzlIyKjW/8MCv5JhrgWuYGtpvORNlnBFfw/j3FRZ/aom4tC2wlxhG7Aqg3u2jr1PuB7OGClHxOaEg2mrFNq4NFQjhGE/NME/WMLMfkh9WROBj1OFj0e6ieUvrq2i1BwAAzxL0Zk2yee+2j3z71cUWx2q2tSBxdzqnFk9SETEd2edcyT1XcdIJB5930L/MvOXHZPZJ3Vg9+ethPTKi4t90LEtE3o3miWfwgFpOuXguPn7SMWkJ6/qtVeqyD9taODl60D2y/jdJDpxULvwlBuz99qypaQkwEPA115qokpMzXAP05gGrCOETtdvMG7cKsusbET7GEp6cTIprj2LTeGnihor2XojYWt
+ GgxmJE3n
+ Y4yMSIZ3VPIW0O8Aw/Pt7f/ppzR+5GZntse5/Yw7SYLDtZDLJUhK6ZUsyMnnzoNXO3r0pfWqbtEbkRa0GXqjlCNc1rBWS7SL1SwehUhjAscA0MJaTGmg/mOK5L8AaLlKE/MfFD+xf6vcSqSbgHh+gBBDslwuKgIgEmmTU2nbQ5Us/p166hmnmRYCdbZsOAt+0rtOxjW8dR9mTP5bq3U6yFJHUxMHv7M4YgPAwk+JRB6+lEsWIYo4CblAQsiXStDDYIKkGS6L8ogMcjgNXcfgnSGFaqLW54Q4I+Lli2zBLItmUuB55aTDOMLf+ewQ+H4lNhhoc9ABC0EJpLP1qKSv4ZCz/ngd546gogyxmiCIDNluAQoxtlw3poHVypHdebbTBzJcBJxqEdVrU2GITdS39jtqliZnz9D7cErjU5QuFe6+ZzRKXCHKZZfQKsuoAU74X3I49HCcPtAiZyHld/9RxZqZ3xWr/VLA2mxpZyanyoKiLElrUzoImZjj05kAoG4CGjYIjDwONGzzYwfIsrx3kv1pRTn+wPcpxm0AqHMjORcaOb1OscFHpIkOG0w0q5mDw/gpGPg70zNtCUJ1kaDQAc/cZJ3cE7C83hAjn2V+kYVnvJuzNwpBRztYPf1If5HZ4vwwE+kWzF/1BFRazyo2V//aCQeUMq5kENnxchaE+N3U5b+al0w575coB14Cbn5FOjM94iP9Gyp10FHxeN92c8Zg2rToR9OFNo5qq8Y0fo7io7LW0BKO+FH4fgN6E+804iSj3NcyM3bNzbdkGgubO1gGVsNyiWJ+YpgI5pnitd9Da/NrNlQeo2hw9v0/0UDPCNm8U
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,56 +96,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The comment in damos_apply_target() that follows the
-damon_do_apply_schemes() call misspells the function name as
-"damon_do_apply_scheems()". Fix the spelling.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/damon: Cc: stable # 7.4.x tag omits affected 6.18.x through
+  7.3.x trees
+--
 
-The same comment also reads "and not violating", which does not match
-the preceding "doesn't lose". Reword it to "and doesn't violate".
+commit 26b67469af11897a28702fe3171898c339b4eb01
+Author: SJ Park <sj@kernel.org>
 
-No functional change.
+> mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
+>
+> DAMOS action handling functions for the physical address space, such as
+> damon_pa_pageout(), walks folios of the given region.  The walk start
+> and end addresses are calculated entirely in the phys_addr_t.  To
+> retrieve the folio in the loop, it converts the current walking address
+> to pfn.  To advance to the next folio, the pfn is again converted to the
+> physical address.
+>
+> In some systems, phys_addr_t and pfn may have different types.  For
+> example, in 32bit systems having Physical Address Extension, phys_addr_t
+> is 64 bits while pfns use 32bits (unsigned long).  In such systems,
+> converting a high physical address to pfn may lose some information. The
+> physical address that is converted back from the information-loss pfn
+> could be lower than the original address.
+>
+> As a result, the walk loop can continue infinitely.  The user impact is
+> bad.  From the user's perspective, DAMON stops doing the expected work.
+> The kdamond fully consumes the assigned CPU.  The kdamond does not
+> respond to any user request.  Users cannot stop the infinite loop, until
+> the system is rebooted.  The issue is not likely to happen on real
+> usages. The real users would not set such extremely high address
+> regions, and test their setup before deploying to the production.
+>
+> Fix the issue by setting an upper limit of the physical addresses.  The
+> limit is set to the highest address that pfn-based conversion can be
+> done without the information loss.
+>
+> Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4=
+f5b
+> Fixes: ac733f921d4f ("mm/damon/paddr: respect folio end for DAMOS_STAT")
+> Fixes: 1613ac9edf38 ("mm/damon/paddr: respect folio end for DAMOS actions=
+ except STAT")
+> Cc: <stable@vger.kernel.org> # 7.4.x
+> Signed-off-by: SJ Park <sj@kernel.org>
 
-Signed-off-by: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
----
-This is a comment-only change, based on damon/for-next
-(1ae6517ac9f7).
+[Severity: Low]
+Should the stable tag specify # 6.18.x instead of # 7.4.x?
 
-The "scheems" typo in this comment was already pointed out by sashiko in
-its review of the RFC v5.1 of the original series, and SJ replied that
-it would be fixed in the next spin:
-https://lore.kernel.org/damon/20260411180333.79709-1-sj@kernel.org/
+The cited fixes ac733f921d4f ("mm/damon/paddr: respect folio end for
+DAMOS_STAT") and 1613ac9edf38 ("mm/damon/paddr: respect folio end for DAMOS
+actions except STAT") are tagged for stable backporting to 6.14.x and
+6.15.x.
 
-The merged commit 2423bb5fbe81 still has the typo, so I am sending the
-fix.  While reading the comment I also noticed the "and not violating"
-wording and fixed it in the same patch.
----
- mm/damon/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+damon_pa_phys_addr() and 64-bit phys_addr_t walks entered v6.18 in commit
+d8096848e73e ("mm/damon/paddr: support addr_unit for access monitoring").
+Tagging # 7.4.x restricts automatic backports to 7.4.x and later, leaving
+6.18.x through 7.3.x stable trees exposed to the kdamond infinite loop.
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 948029ec65cd..090f18cf9961 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2984,10 +2984,10 @@ static void damos_apply_target(struct damon_ctx *c, struct damon_target *t,
- 
- 		damon_do_apply_schemes(c, t, r);
- 		/*
--		 * damon_do_apply_scheems() could split the region for the
-+		 * damon_do_apply_schemes() could split the region for the
- 		 * quota.  Keeping the new slices is an overhead.  Merge back
- 		 * the slices into the previous region if it doesn't lose any
--		 * information and not violating the max_region_sz.
-+		 * information and doesn't violate the max_region_sz.
- 		 */
- 		if (damon_first_region(t) == r)
- 			continue;
-
----
-base-commit: 1ae6517ac9f77b72f0ba72ac4850a2f707c9e1c6
-change-id: 20261209-damon-typos-6358aecdd927
-
-Best regards,
---  
-Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209142639.8720=
+2-1-sj@kernel.org?part=3D2
 
