@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C81AD606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:12:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7AD3C606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llilRp3Y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6a00FRS
 Received: by kanga.kvack.org (Postfix)
-	id E23816B05BB; Wed,  9 Dec 2026 12:12:19 -0500 (EST)
+	id 8F55A6B05B0; Wed,  9 Dec 2026 12:13:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DD3D36B05BD; Wed,  9 Dec 2026 12:12:19 -0500 (EST)
+	id 8A5F86B05B1; Wed,  9 Dec 2026 12:13:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D10BB6B05BE; Wed,  9 Dec 2026 12:12:19 -0500 (EST)
+	id 7BC896B05B2; Wed,  9 Dec 2026 12:13:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 70C1C6B05BB
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:12:19 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9C7961C3C80
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:12:18 +0000 (UTC)
-X-FDA: 85525087956.21.A39AF50
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 121EB20013
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:12:16 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=llilRp3Y;
-	spf=pass (imf13.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5934B6B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:13:20 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7476B1A048E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:13:19 +0000 (UTC)
+X-FDA: 85525090518.30.53F2555
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id DEB63A000A
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:13:17 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E6a00FRS;
+	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796836337;
-	b=zg2yCO2M+XBmyFny4ipziLGDxKfh3MUV/RKVg5wFzkqi0gZzya1P+kRJPCUQkNEVeANoEv
-	nIoDFaQrr0aQ/1X6EX2KHUaHnYlMRYRWT93/XNdxRqjBLF/0FTZOqIiHkwn6JZmULpcF6+
-	SPT4NXBdSLsQQbd2ue64/hvMIS8HTPQ=
+	t=1796836398;
+	b=1A/2M7m1YVbWGL9HhhwxhSao4m88aBDqRnj2RZikj7W4m/tYXEvPUqpp0esTkejW2srvSf
+	33ds8YgOWFHb0w3oZLhgIMxZkwYMfbc9ajo6NV19cZ6mSYz0b13ulf7biGUUbPX9alulco
+	SUvHVDKVADBZfV4+bO+u1QDoYb1sTSE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796836337;
+	s=arc-20220608; t=1796836398;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4ggK5fK9rRUv6NVHfJI4YDqkmD67QLnkVjvzPvCpFww=;
-	b=3ZC+i7E3P09qPjfi3Rf9krj4Alka7wsXafpvUy4sBrg7wTRlNk7/mVa/ZmiIamWk0FG2zD
-	BZSlKq3uBQo75cbQrZ8ThQzc+cQNQyoIIzac6kGVlPjsgs58H0s9ZSeqGft6iHnnrbkQVr
-	JlHLTlr3HIK742AIeMUL6zq8YBtzPPA=
+	bh=3W17Zs7KC7d3bHv3STTDjStfSTL7T4L5DYdn1E/NJn8=;
+	b=VG2JUwfHGqc3oC7OPzK16bq2BujJ3T8vLtYz7rPmCVOx+3OKWuJE1L4Cm5CtCLuz6vq/Pt
+	ZQKClO08wDLLVbS9zgDrRDgofiDUkt9jjMmtQ7sD3SbmJx97yFWzM/HiT1NtBx/K4mGH+Q
+	N9lhmNTJ/zay+gsctU3FB4065ARgS44=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=llilRp3Y;
-	spf=pass (imf13.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E6a00FRS;
+	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 61F8044806;
-	Wed,  9 Dec 2026 17:12:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC721F00A04;
-	Wed,  9 Dec 2026 17:12:13 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6C02160A03;
+	Wed,  9 Dec 2026 17:13:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C1A91F0092B;
+	Wed,  9 Dec 2026 17:13:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836336;
-	bh=4ggK5fK9rRUv6NVHfJI4YDqkmD67QLnkVjvzPvCpFww=;
+	s=k20260515; t=1796836397;
+	bh=3W17Zs7KC7d3bHv3STTDjStfSTL7T4L5DYdn1E/NJn8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=llilRp3YusTqVvYumHBAfnr8w0Mh4PzEhHNKQgxcihF4gBVkeTTp6H39Aa92hMKYc
-	 jfVQJ7BZvM7IrHP1E+ApTjGvQWm0go9g/v/1auDeZOQLAGOxE2UojHudvEtbCr4/SI
-	 CAMjjDJAlW+lq0m9LXOWirzlY/Tpl6qOwBmzQ6wd2gT1RYJ3i4w4xeXsDdowpU4q/h
-	 Qs6fYqb5zuNv1RuTl3VWtq2BndXV357eAYuFgD5s35x1T7bcFh0rgsx9oEqbxmJFHi
-	 PtmugPC9UCK93sA1NSgRXwxihDHzpWSmrgBeqDiMFLcArTav9rSjWkHAmj0PmEvugS
-	 lcTLeEi21YncA==
-Date: Wed, 9 Dec 2026 18:12:11 +0100
+	b=E6a00FRSyygNOz2uVf5l0eWoBqVFrjOYB4NmMe3rpI+xn1fjC7y/nY+s20FECD2TH
+	 nYMIWshfSc5xTokTdsZOyFStwLQ+JeLO948Tg+JUNwdR4VB9hG1OQPLHK23+TFFoCQ
+	 vV1nKOhBbnjgWFrp6OAF6pDSss3qvXg766NjWha3ZtGhC+rKO3ZTDGaaruamvxjNEf
+	 aC6nYJEf0G/O9PiokP60fHIRRv9JlZA7mKr4UYrOvgMck3dRMB8dcYT0PpDi2jwxN3
+	 Ht2mvR7Cno116UfKMjVrjatkvgp6ItFTfzu1SbGrpA7CWCpl2trKx8Hokfc3FwjFRd
+	 WxydXDoPOQpDQ==
+Date: Wed, 9 Dec 2026 18:13:12 +0100
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Jann Horn <jannh@google.com>, 
@@ -69,28 +69,29 @@ Cc: Jann Horn <jannh@google.com>,
 	Kees Cook <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
 	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>, 
 	Peter Zijlstra <peterz@infradead.org>
-Subject: Re: [PATCH RFC v3 10/26] lsm: add security_bprm_revalidate_files()
-Message-ID: <20261209-ungelegen-umkurven-bonus-cb38a3a98f1f@brauner>
+Subject: Re: [PATCH RFC v3 12/26] selinux: revalidate inherited files before
+ taking exec_update_lock
+Message-ID: <20261209-lustgarten-pechvogel-festrede-d7e7bebd66ba@brauner>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-10-c581732d7247@kernel.org>
- <sashiko-outbox-259013@kernel.org>
+ <20261209-work-exec-update_lock-v3-12-c581732d7247@kernel.org>
+ <sashiko-outbox-259038@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-259013@kernel.org>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 121EB20013
+In-Reply-To: <sashiko-outbox-259038@kernel.org>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: DEB63A000A
 X-Rspam-User:
-X-Stat-Signature: ph5tfp8sgtrk9f5fww1xd5zttmfd1y1e
+X-Stat-Signature: ywk8t1q6brgckpphbayi8qrabjne9mwx
 X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796836336-677146
-X-HE-Meta: U2FsdGVkX1+xnq2J+cmOk4Jl+rFj1sqDSQHMNZqIGiTDLw1TDEuTngEx1X9j1XsKhrL+weMWV0gBD6L0TVHM/QUj85t9QW/KVuTBFhU/8DOrV8xZbTjLTpoXiOl8L/swiouB0rNJ+kYRWU2TyDlpTucY2I1UfJruShilfPyzJI9//W/KVZat9qztuvb2kq5CraRrmAd8Th9b1xvKZQvVe3SvnW99m9qFKEQ5LUuIiiP6S5p7QNuVIJ/Fst2ffvkKrFX9vk887iLrJOvKA05PiEcccXdcDREicYGD5cuvl83mZId7Emj9KLenEppdKTP7b6UdGRvfMZNLcZOxZeE26JH4f07Qa275Gn3lC7pUHE4Z/kth7l3UZNAddxxHkZpaDrDmq4DCyymshqrzHeVGoBsZUxeUtXVBKmiY52hz15gMeG/6E261sWqIK5HZVXTJ+IDXaXG/3XJtFLXRZrBhOuBYB6T5d/4xJdnbd6EHRMUcJQDcg8trk1EImUE4DjVavTxciW9JDWztOyZawsKmlbr+2wouQsA3L3APPadGqY9uuQorFoWBorF6xa0hfZ0xxIgqbAXKRE8rLVvOjohihkofk6+ykCTit7a6Cw3nmVmkPamelLZxNFx6+GXh3rqc+rrH2pJBLCEjwiCPux9DoWzbeR9Uk5ookDbjjKAdMpnFDMhLl619FYCBeONyhYQS+/2NEanAV0oD8mUKu5CI6FVlK799E44vdbij707hBW2sVb5VX2Y3xT/ePeSARCKkPKXy9c351weFq7yTPluCl3KNfSBxA1DVANV4kOFenaIpk68Adbk0RbB54sfT2mHjdc2RIfMjMmMlEzFYhbIlvjJ9u5tHxpoWSNAenlkEbLFmCoSNe39PhXs/iat+t05NibU8cwBXb/LBctQto/0kwiZo6VbdbDZR2u9wWDRN7CsoWbk21DUVF7jzeLJ0vJ8lwVaIhOscnCGd0Qw4q7x
- GDmCXMi+
- jxTcVAvi0rlTEbIcgwn+ATDaTHX4IZlRDnOCWyU/d7Lm22mOVdN75iAOL1HKfsGxBuYXt0Fqs4JhiRn1N444OhUVZk6LUC9rAEJ3rYfqJjycjW0JuTN39xO8hL5qMksrndtwB+fvbuz5NCy4Qb8rZjl/akDzwVbwUtqVRzl1mTGiCbUyanjCbkEohF/R9znBszxYo4Etef2Zt/UNUyruzgFcU0zQW4i8TX+cmO1P+0cmBnP0khi/D0gXgM45YYthiYZwdz5d3OXem462lBVsDSvEbxlWJHqHR8/L7H+Yeed0fbjpBUeC3PS7EKlULyfZIA4rT8s785xH7Q4/+8o2IVcgLFAnd4UZeCTVw0ibTA7lerbD2KxfJQyDPXdbCCmYogzuwXchqAGvs4mK4T9QKEL+jOv34vfDXPwHdF5mk34x1+/if7wJ0JpGsKJJ4enVrFYbZsWKhZ3+7RmKEwcy4ZHT1SuMrQwalA3ixWnxMOi2eYLGcNeMfx/KqkioGRn61teg/xdPd/eA2ALXZZyBo1YAbI36U+BZUm9AAVTkeYtaz2eVXkwfEtgCSrCgGAjOQ6F2d6q1gdycj6fQv0TnRXy3tQprabk0o7WdMSvSP7sPrT/CgvMgL8cmECw==
+X-HE-Tag: 1796836397-14400
+X-HE-Meta: U2FsdGVkX1/arKH+4n+68izRh7A3w6aVjGk1iwujNxroqj+HryaAJ1E+tUlfF9iu0dyv+EwtNwyGEHyO/+Bf/fIso5Sj+e2nBlVvn8TDRZm3rYzGN9IJyr7xylYpZVBknVIi1WDsecaCVlykEx2j2JoxuPJ3LX+x/BHaQnWYaLH4HBFanpGFe7O7PQMHWk1YvgwGPjEh0kWXA51EtWh5emVo+mIw5u0TaEgMAstoz77wO85ukfwjyGH+fPFyTNWUaXAXkX3A/wTCK4XnIBQORpI9ysu06uYU1q/rn5wmUHPv+lmmWXZQ3wsZI//32OIzAUaZwUFwQzm/qcmPJgAh6W6h3AxPjKOl7ddTaXd4FAoZQxi4ghnNgS855Ypv/FKcLp/EQuwaBkYwFy0l4qb/f+ZoES2xmah3+n+ou7p5W8bxQ5VZN8mSpoZGK6Q5P4id4kXNQ19ulqdJrCTYIaP3s/8JmoXTqHKCPU3Gyvci/ho22ZOCYLwa1pM2Ue7KFP3MlpJ3b+pswrwhULoIidOfNNRyxu8uXZ0+IBGnFHe2Zqp8akdYGscABjTrY0/DWWrWO/FQ4SFCe7bfmCObluFg2WQSmbBFL9PtSyyNgKPt7WKaenIS6k4PE25gxQHAtKRWdVJvuLH5oCbjy41qej2uhccEW+MYUv3jUswig3DEbG6p5fQrVlyQnigk+pyDFJooOKUV2wV5yBxqUlw0BOnf6snErUmxxX35Tz1A05aD98SGtHHNA0RlHCs4wqxDEfC5JqcPIZ+tsZUIXhm2UrPwiyqQrX2R1izqnm4UGc60pFE1PZi4p8kPHlEOSdS4qsnBNuCvWhOAeURX7cK3COrKRU8s1dnJ8AnjR6bGrqdrQmrLF/03LHux4OIBjYifwAvXI4ct6SsyMwLN6CB3oGiMZakcaD/S+Wy1hnvcMO5NE0COarrZMVA9guZfbXWnImASeuBVEnMDvbNl9IHxtwJ
+ Ixv7yNBv
+ ocW5yFcJd5ODNxTUsUcPgertYVcc9URz0gBs5F2KbMsVHrFCIf6C1Li6FXhooCQuCqh7OiAFQ9KTZp0rJOfB8KqW2FbX7Dd8PDbje92OlbUnawE+DWAheokbQlvd13aOQa1BRRNuuDleTRwtvSPUwmNQV0gWPkxMSiLUU0y96rxk//ud2QTUzNH+8ea4j/pOjqwE4PrvD4ZtA8OKiSsuIaINgF4UgLizOQn8gBlZMrt4zZTSHI7Qp339VmgVDi4UhMVCg5GJDsHqZumqaGapSfL31zurL3LxzIwkf8LrdGLfW3POCaFjg4tOzSzQCJOmB9U3graPRJnbR6VMAp6Ous8pn6H2LpjBeXKZHsSenH7LaDLXxEti3ExLokuI4roQD2lyu29lQcfnAGmhxml0mncNcYKb8AJBf7d5c4joyppK+QvC86hKJxvQHdsETzbtyd6/Ia1EqE3QTmnR8aYcetsTB/EGcT8n3+KO+z4V/2QB/zIgKGmTIwK/p+JNzFrbL+/Rt3jw/puHKDWIK137le1vL0NSwAgwyGkueHBNra1cbGUCMpTeWUiUmAtsc5PJcQgGOOSxUZlk2IdJROySGK/rmILYGkd+bAVW8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,10 +100,12 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 03:14:07PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Does the commit message contradict the contract of
-> security_bprm_revalidate_files() regarding the controlling terminal?
+On Wed, Dec 09, 2026 at 03:24:50PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can closing inherited files before flush_unauthorized_tty() let a concurrent
+> close bypass SELinux controlling-tty revocation?
 
-Fixed.
+This is mainline equivalent. A task that closes its fds to the terminal
+before the exec or opens /dev/tty last keeps the terminal on mainline
+today. No race needed.
 
