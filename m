@@ -1,130 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3BF54606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 22:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13229606A32E
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 22:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YdYMTVZ8
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HhbtLyxR
 Received: by kanga.kvack.org (Postfix)
-	id 584BF6B05B7; Wed,  9 Dec 2026 17:50:45 -0500 (EST)
+	id 3475C6B05B0; Wed,  9 Dec 2026 17:57:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 50D496B05B8; Wed,  9 Dec 2026 17:50:45 -0500 (EST)
+	id 2F8466B05B1; Wed,  9 Dec 2026 17:57:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3D46B6B05B9; Wed,  9 Dec 2026 17:50:45 -0500 (EST)
+	id 1E7CC6B05B2; Wed,  9 Dec 2026 17:57:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 16E6C6B05B7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:50:45 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8E058805C5
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:50:44 +0000 (UTC)
-X-FDA: 85525940808.03.D9C6668
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	by imf27.hostedemail.com (Postfix) with ESMTP id CA6F240005
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:50:42 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=YdYMTVZ8;
-	spf=pass (imf27.hostedemail.com: domain of studyjinhuang@gmail.com designates 74.125.82.175 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E5A2F6B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:57:14 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id D17B9120597
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:57:13 +0000 (UTC)
+X-FDA: 85525957146.26.78C9A50
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 018292000C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:57:11 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=HhbtLyxR;
+	spf=pass (imf03.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.178 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796856642;
-	b=y5TYB6RQmPJf4lbGV8akgzmi6NHU6frgQtSVX3ZKCS+DW/2JPJGV3TAiWust7t//SnXw8a
-	8kqW7XMvL44XrmUfOx51KwwYF5/yYzCRP1LKV3TX8ZpRIxFqELE56kIotZH0DIuwMyfruW
-	KwPHGxTsufZzb2kGZu3gwo4lk5+/hOk=
+	t=1796857032;
+	b=x7R0ObIFYArs0Jo7pP06i7igHkr35ec0+3WthmRGqOgUlMUPeg2koHRQbRVQYdDnq3oz0n
+	FfGFUidjmxuZA2EBrtC8lXH1zumXfAHeVmS4Y6kMyH7dfxQvze+nEyxctYgyh213L7oNRU
+	CKQxDkd6GroTZY4s08x8WjBZg3A9kqE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796856642;
+	s=arc-20220608; t=1796857032;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=oWfGA/aUI2IsXTQD7k6/qlp1SA6IzC6LyrQURqQz350=;
-	b=V7lMN3hdT59Zv1uiHh7YRQi22FGRH5KuJh+UhEWLJtvRTB4PwvtQDvrcMuxDv8dJmo6EUy
-	Fzx27GByVRe/XCFEnZMt3CbyIw5fwO3wI8R6VvGlTSfRl9HptX2yR85auoAObaVHe71RRp
-	HwXYCVKnea5UB+OpLpjRy593nPBTD94=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=wYxNsZTnhAVtcQ8nZFLD5IusNHAK4+C7vovhsz5Uatc=;
+	b=dsNnuhKJOmy4ZvQD9rvZA9NadOvg8JGRrGsr3cve9ICSNC7MhID1DYPEE16wTm9F82ZM0S
+	+r3tj0PK5Yk2TxPOT4PJ30kRu+pMtOx85Vz8HHJ2Y9uNJZymJntWjqmEgEezVd5wztKk4i
+	xzceABKQCibEuphzVPcgU693NkLI4GA=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=YdYMTVZ8;
-	spf=pass (imf27.hostedemail.com: domain of studyjinhuang@gmail.com designates 74.125.82.175 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386d1859e1cso311888eec.0
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 14:50:42 -0800 (PST)
+	imf03.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=HhbtLyxR;
+	spf=pass (imf03.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.178 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55d03bfd477so426401cf.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 14:57:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796856641; x=1797461441; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oWfGA/aUI2IsXTQD7k6/qlp1SA6IzC6LyrQURqQz350=;
-        b=YdYMTVZ8jN698COmPNet2cjL7TL2Mf6cSLkBTjz2V00BzT60Ga/g+rnj4bNWrm9UXq
-         fF0W8IlnfSw+vrcq4gBuW/EdP6Y8gHHK/rRaDQeAjiI7j0CHd+mM11pjnLy9FDVUIqg2
-         D7QUiQGh1nPoIEr2dMozNlnKNM/vK9hyxFG79txjLzaKg5jnC/tmUAOn6g9lNWVUcpW5
-         Nam+6/drROrz1XzS2DtSVY2db/jxdBSWl8s0zixyQuwcla8GYnssUrJP2GhQDOtu4Zba
-         SQ+7ZQE7mIS30P0duJvC7T//IzS7p6hKxszIeKaQNDoqQGkaMiHGoqQGZNokCN53TvEV
-         Z1MA==
+        d=gourry.net; s=google; t=1796857031; x=1797461831; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wYxNsZTnhAVtcQ8nZFLD5IusNHAK4+C7vovhsz5Uatc=;
+        b=HhbtLyxRidcKCzhL34w98fEvRas2fO7G2Vh/0CXwzjziX1O8CZ6DteWjrgqDB5QFYL
+         tOxyJXfKkDsKCVG4IlTgcSzGgtxdAnhoNngUYqhwU7AuU46QIkU0iaCzac9BOyTKRnrZ
+         tkhGTUG6NGe6mz668F9kXzBHkxzPA/IfdwtLoCyI+ZmhwmPRGGBpFs/6Hljyeir3YVwf
+         kewtguaJB/K1NnbJijuGDoUkVqw3H8C3uRRzS0sr0DWeVj3IfiOE3sfI97bde2zHVW3Z
+         QRs86QCcHz3EDD2BVvuyqgOJbv7jgjD+cmdGi6SQvJY3V2I1tTLBfyhHbnFPCLIa9HN1
+         zHFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856641; x=1797461441;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oWfGA/aUI2IsXTQD7k6/qlp1SA6IzC6LyrQURqQz350=;
-        b=xAqb6OnBu1QELOdT4TqZdQUa0Tf+KrgxBvjkSi+nH+GjaLTJ57dfwbriKD7tkqgWyZ
-         Z930wnGgxsIynfinw+paOP49T/mlg0fD+PQHROsCDqph4o1VOzsgCfKXv4CbWCwbMOlm
-         J9LfuFGBmemAEFGjF+8phLWjjDIJV7JYGJqZOmIlDAhYEJaiSsP5ZMH6NawGxUOtUXY7
-         2rwtlI+fn41ArsHxekcZSvGB7aKU4Sd4ZMYhLCEgx46HRWNaTIoOcV4C0CYlrdd03v9j
-         fA+HUp1rlx1D95wBY1EytWgB3iunIhFqkW+ktu4oU/1kluhe63DxcEZ1pB9iWDQGhVhP
-         MAHw==
-X-Forwarded-Encrypted: i=1; AL+hErHyp2PVcnP3JEZNYBxkVGZMh/WSzPyeCKn3qc0DgT8CutXJcYrJj9uGw8hysBceifTQG7oBAuL0pQ==@kvack.org
-X-Gm-Message-State: AB4q+uEl9cFcCHvcnRz7aMDlD0oCtSgRJZbwQY+mHzbpN0iNxMTJ7Xav
-	yvWryH/Z6ocLNdQ89nz/E3sHXLYQ+K2Kvgxa1oTxsie7hKOSgjD/aGyE
-X-Gm-Gg: AZFdTZdRL80vgVXwy9DtubUj8GZR3UwxVdCB2xeLy1D4Plm/9F3Pc3Ex8qUUw4s5a8H
-	GGMK0i5YEFDskB/wUCgtHFikKsM7yR/aFqPVNEpEKdeKzy2dF0CpiY+v8eXuTeYZ/AjT/9FZLQ8
-	vl1EVjTigUPMdXMEKt1csbPER9bhurbCKP4Hzlka8UGo4TpOGLT7rRJ+KuiUG+rLqA30OHwxppn
-	iD3i6wm/8j0HsB7AaoFaX/TInTpSRlQS7k1nx0j2rWFiaxX6OZdFpBOHPdoC6VRDxJfjmlM224C
-	Fg05RfLJy7t44F3p89eg8XKVFwfsdsrjViCXFABDX/v6Uw09cYa9s+7smKYzfvo6j+VTcXEvk4m
-	XfCpqaRAc/ExyGMEX5bIRG0Sns8VjqR8ra/YIha4KOIce7PkE7ky2fdkSJ5HcZjGdM02MuSqCAK
-	eI9U15bUA/KbnkgNAXgt1gaurSCJHXOidsJEkX1kOmS0jDYXAJWJHjluLnyOzQJ1lkdPz+rlzi4
-	xSk68Sa7Iglxdku81wldzjWIO756n/78nzTpip+yukFrpYqzeBvV4/e3o/5j8fgQXm2tI5b4Jrb
-	Af0tmz8dlYEmVAMjNZvzx92eYRyN2gOqMVlty0Gk3txa
-X-Received: by 2002:a05:7300:dc0d:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-389ccaae631mr1171988eec.3.1796856641345;
-        Wed, 09 Dec 2026 14:50:41 -0800 (PST)
-Received: from jin-INTEL.cs.utah.edu ([155.98.68.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm11062141eec.23.2026.12.09.14.50.40
+        d=1e100.net; s=20260707; t=1796857031; x=1797461831;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wYxNsZTnhAVtcQ8nZFLD5IusNHAK4+C7vovhsz5Uatc=;
+        b=KkO9KP9bxDOwwCDWk4xt0Tiq6rsfqdKbqd/nLf9ww/D7FMbnWP9Xk6urCHEjjDTvar
+         WARHPNcqU109vVQkFVReTv48q/zee6TiARlaoEbYFTXxlrFuqCF9J0eOWfAAI2/04Uua
+         HajI+SiHgtnvGr/TUYvNlHq52aEOp8kesgnbCnCSr2cXp5vl8qiW8U8CY7rc3xYer+vN
+         Q5VVQ2vRXsF9QxZwID4q9MZuQJXVTZ+fXME6AmDlAh1O7QydJoiQ5D/B2JAv2TBnhAhP
+         TiuqtoRID6+vL0Ss7LS1KbCmGo54dz+PMk1/i+H6Ymi0eqYrPXw2QIed9ZlHUzyWr8LH
+         UN8w==
+X-Forwarded-Encrypted: i=1; AL+hErFlia3sy5v55KrGei5psKeIKtvfdPwlQhdXmLQLXBrbkV5Sa/+w1rvX1Ncewe9NJp9ZHvEzcKZPfw==@kvack.org
+X-Gm-Message-State: APuU4Z8bxV2pMvQNl5GE6q6sND+gSP22PzYSG+iIFNcXKXE0BzfHVksx
+	r4MduY/CdnpUwIs0PVguGA+QZiy1VBgD6JeYWju30Rnb6vTvw/dBZOxYkFLU7RVY1p8=
+X-Gm-Gg: AZFdTZdkbjtn+0z/Zpevghkvqu6KD5v17xF/AZtcoqtl8K9U4xNYWQZmnUMJbwsmx6b
+	buZLy1q7aXyIKZxJKJn/TzLc0crofbh0QhrjAohXnFQH6QiXQAXATWn38H8uRwVL1L+bG9aC9KO
+	2TMp1B9sDW4Jl1nehhu4Tuz71HC97ypyl8JdQX7QxGt7cSKihtioVj//mBh6pXdY9YWl2gbj4CR
+	6dPwTsO5giitqN03exe96aZLcjsGPM06vX3EWHaIx/AIA0GE/FOjG92cUqYgrtsAW36pWydoEdQ
+	vFCMC/ZDl7Z3dcXeTQjjPoZL6XSkUJuBDD2zbW0MnD8qfizIPhxUBMN2rKJABVVNEZvzIdRJM7I
+	NtHljhtorwVCnf7vhQmufu7dqxLsrAzDqFLtuG091hpUCqspx5FWFhVaZJK2mN3pPX8j1OLMKuJ
+	WHVJ7Jcym6l9HyADgDPAOXwHCbNwQZan9jFZkZO7h0RW46IyvEutHxzxtHcdE3yM7ETt5lYt6d2
+	gmdAuW7TgyKfbDKgIfnoZ5Npew3jV1o3fsHzpRu+tOzlmB6KU0DfdbvHtmKppe+UgzEcPIZOpqG
+	zCy4Um6KYPUpP/hVsxIO98cYA5d1GNHi0okj2pHVe8SsB10ohYg7aFtXqQpXdkvGegPOCJZnnVs
+	0KNh1dSM=
+X-Received: by 2002:a05:622a:1f06:b0:55c:6d3d:b688 with SMTP id d75a77b69052e-55e7d6b85f2mr62414921cf.0.1796857031210;
+        Wed, 09 Dec 2026 14:57:11 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3170d56sm28497286d6.32.2026.12.09.14.57.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:50:40 -0800 (PST)
-From: codingjin <studyjinhuang@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	Konstantin Khorenko <khorenko@virtuozzo.com>,
-	Waiman Long <longman@redhat.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Jin Huang <studyjinhuang@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH] selftests: cgroup: fix unreaped tcp_server child in test_memcg_sock()
-Date: Wed,  9 Dec 2026 15:50:26 -0700
-Message-ID: <20261209225026.714127-1-studyjinhuang@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Wed, 09 Dec 2026 14:57:10 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: CA6F240005
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [RFC PATCH 1/2] mm/memory-tiers: move
+ pgdat_free_space_enough() out of the scheduler
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@kernel.org>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+ David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, kernel-team@meta.com
+In-Reply-To: <20261130215258.2202513-2-joshua.hahnjy@gmail.com>
+References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+ <20261130215258.2202513-2-joshua.hahnjy@gmail.com>
+Date: Wed, 09 Dec 2026 17:57:09 -0500
+Message-Id: <179685702971.3270528.10469465011601788209.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Stat-Signature: eb1pbep8xqja8yjsnasemrtod9soxn3a
 X-Rspam-User:
-X-Stat-Signature: rrh7useb4nhuy4b96eieibe91re4z3pu
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796856642-439822
-X-HE-Meta: U2FsdGVkX18GcSzGHXPPyc7O0JlTSCK6X1tQ9ZqxC9k5Ti+4irzcrJ79sXYqA8foWCxtqZpu+JFWzJr1Tt33rEi1uUqx+bNL279xpoeZhgfYmG0kR5PQanKyJwWjDFCJm9Ruu9fhX6uAyvaqDk+GLG4vHkNck8kOnAsa+7iSvLBNCexTjPHDA0Rr+1TnCBRjA3Ah3XEs23uvWF5AimBcae9FLU9dueRjJBPWdgopindVlX97w1rlGAd6AOFrYiFXVsyTnm1Y3X6cfYsbdE5LEabpsSlXkWoQI4DJZcXJmmzw+iTzm51OwCsp/lfQsqaU4BoyBXasnQGM2zNUNMedloMQIg0+Zt6BYqpDPNv0AHQBre/+/yTLcccIMgKb/EDWvDYUvy5YzxLQPjJCqfWncBLJ+MIDLOywTlkxy0hvzkV3eikKAfu5GRtceK1TqqXaEoeqZ8l1qI9WycyhOsGO2ZF6Bh4YkKsEMijRDcDyy3yDxFv81uwgt5apgkiGIs9nshdrU8ISDUSIHlt+kli4jiQ2Py0rON41i62E/dinMcSP0BeXsgGf+LXDYRCAODXp92h+7dj+lOI8NjSgBv8+e1CCqvy0Um9tBwiWPSYEn9l2EGrSPmP8FriaJDEXmyDsFpQ2nY5Mq/YoJ98q/q3Iw+70b1DmKzSb+XLvgFh5JfyY3xKTvF5tBGh809/T5ToHXWITjrnLuF3w29N+AmdF9q7NweXo+6YaDwqeVT/Qdbi9rJgv1UPt6tLkh3Tr8MTHDNqF9De6wWMBZ0pT8YxcIS05vw68j0r7Pd7fQMytjV7LoYIKwLu6vyHKBlIvj4Ex7l3ALP38saSPlg749BTB/nXND9hWqfAyso8I85kcWLZ9+S9MLnWePe23btM0JNw/ICtSPkDKAUjiugaBPFLad1GkojddD9xOsRT9RegydoceMNruIVdCddGBBL7QQR+x8Nk/w56D+DtmqtZAsSv
- M3PgJ6V1
- Unp6zUKiEkNXK2mP23hiTzxkqhbzzPh3MR5B3bvOoV7ow7jORWiM5yV/++XyK6IdtKD4tYZ1xe+HLmcPIeHL7rsAXpQ+SSxKURO53rmg3AyT2Yf0XvX00NtwTDt2PmLsPzDhBOoRxT4xTpXLU40wGwMC4jrLWlUZbfKbK41gobUNVydkKHrrpfEH93vBRantTwtFJfSGbOG1BgNpfiL9FpafN0S8kH/MvuYdzfXlAkk9AaMxGudmw474orwPSRVCTj33wSQ01jaPllc+jdEfFRIzIscIiZnoU51HCZdQn4vL1Hn3sXiE65uZx8gUO0Tfj47nrHl/dKoduVvGBCV8lpaBWxmVhPXFhGlYvfDP71D1Er8c7h8SfuOTczZm/JG9oWxT6lSydjslP7QK1wH712dTFb3Yt5BNKDCGqXih1vonJ2iFV24Krlq8dFRLQR0fPAr3O6ZDmO2tlnqwE3VfBhIvZm7M/haqoKg16bUzOLQEzQBrdPHHeEEI/UeWKElh2pe4Il94pg3T/kCwQJHeKL78csGv6sbFzPNlAIGnAUJ8pWqRUQw2hxy4OX33rxoVrR01guhZnr4FnuPMHwxV6GEZVnd0uYXOHtTzB0DKX2X+V70Pj6xX51IvWgLIqvpGB5gFAThaCc9HVFkjemKuUM6vxK4chpbPHj1N0ncbZfPoX8sDFwNjGkcWI6g4OfSrNyB5O9VXzCZN/vyjN1duDzA0ghYeFRzsfEI39EkAZfWbvijIvN8Hf2FNH1tF9C3L1ywyv
+X-Rspamd-Queue-Id: 018292000C
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796857031-763814
+X-HE-Meta: U2FsdGVkX19Cvop1795fdrJLtVeJG3ggOC481ujNtJtnT+odrwIXw9pHswskxC6P1+9B27XRIK8axZcjYyFCt190kt4bjJwJqichYl8Rym5JJ4XWDrsxlu4RXfTB4kwdZL9HNFAqrh5nT7j6A2FsgRCa5nmiGUiCOekI8i5KYsR6SzGcDOvEPS+adgA98H8T4xO7SOz0y1Tzj3Du/KSJhMYRz2k+3r7LbfbZAkP6ksxWgGEoe7wmNZZMhKHIkuls58V07d8xYJAM4eIEArq5bo39wgbAuwkXMAm7BZFtdOX2LcTdbSyoKrQTa52YKHhxfs089Sd04lsRYB+HrhJP5939AqCW7N84TPh5k5QjguSY0N5e5HmxMITCZfEzY4vkdjVHCsefIUCcWlRLYw1C3DhqZoR7z1j1qjXsrDlSLHAQuUqi55CqRVuo37ouW/M6eWyANfvjgYvxKh9ElP+YCxK2jw8Wmb2gba3J1NIYaXZ/fxVrQ9U6tgm4JIiaTbCc9doa0oxPyXG+dxbIwWlM8O5SuEqRT5odd1EgGayTWVpQaMoFKlWV38tV20eJNzV8rJhK7N9ucM9c2aBvaibPFZJosILDdSPa1yNq3xf8mfHqZpiiwj+0PlY/948oZlaHc1kwMqdmLR92UPCy7YOwC6ZyZTHJyNIys9l4ABpCTtnAjndlt+zCHgtbeq3VX9DFiq0D6u82gm9LTqGxAPG617kDiM7JgPv5LCW6wECVfI5qvF73mkuU3pzo+eNRnsZN+9lswJ1TG+4ba9kTvMPlLlO+8VOOd1WuGDy41ImhJf54a3TVPZIWsNhYgWhuNiEtpqaMWpkXxGGu/d+flsGBSImROlwLS3pCaqTefIZD94ZdcYhi0UOAziMMenpInkyL6UGGLYhPHIiC2CDQzvVjdCy3X9MNlvS+GepYvskFx12YHEzvRuOf3ajhcqkItv1lLIoglMf+wbFN1nvMlf2
+ u5AVygiL
+ PhCLjjWnBoZKUTYCgUMo5BkzYx/eMwTQItRlHIN70CrUyKttKuZ7Ov4Js1Whf+pDZWUBGDkmlj1/jmszdGKdI9RoaDIjwvf3u8VW6t5M9j+rmRddegiJtwmH+urii2jicZWIutZA9chg7IXagb7ISkuZFL0w+GAAqF9QJmyTSmbZLHoRao8/3MBHXZrHdobVYxK8p+xM33r4ZAi3xYY7i4Dk1Lv8L9Ywbqk0cIA3u1L6grzHa9BdvUQ6pz6unQjXiv/luYJIF+Acp8VRKXhzdkXLdbQQedNXbGeXDMIV0vaflhImFklBhmx8P4bSrPlNoimPQVSXH5i8/sUhT4r2QURaQ32b7Cs6mxD9xgWt2xYimUDPheQtMbOQm6BOr6Rxkd1ABaLzNGU/6AlWHv13aoWxaNSKnEtlPDjuWhblD2b3kS+1oh0xcqC/0QbSnVoWitBvMmbHOFDZg+ZjCNma5DUhXuP5l36FONMJAvrOxqzRzKn3V0hu+1AcwZqXMxBwK/FVMRKaoTk+5oyc/mwuBPUR2PQf1wd11eiNWNS/2GyWFB9uqFKGV/FggYvtYrEZpMEiIQvc5vVCS+/E=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,98 +138,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jin Huang <studyjinhuang@gmail.com>
+On 2026-11-30 13:52 -0800, Joshua Hahn wrote:
+> pgdat_free_space_enough() decides when a top tier node has enough free
+> memory that NUMA balancing promotes slow memory pages without applying
+> the hot threshold. It is a memory tiering policy, but it lives in
+> kernel/sched/fair.c as a static helper, so mm cannot use it.
+> 
+> Move it to mm/memory-tiers.c and declare it in <linux/memory-tiers.h>,
+> next to node_is_toptier(), with a stub that returns false when
+> !CONFIG_NUMA_MIGRATION. NUMA balancing depends on CONFIG_NUMA_MIGRATION,
+> so its caller always gets the real function.
+> 
+> The next patch uses it in reclaim, so that memcg limit reclaim and
+> promotion share one definition of a top tier node with room.
+> 
+> No functional changes intended.
+> 
+> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-test_memcg_sock() starts a tcp_server child with cg_run_nowait() but
-reaps it only when bind() fails with EADDRINUSE and after tcp_client()
-succeeds. The other exits taken after the child has started jump
-straight to cleanup: a short read from the ctl pipe, the EAFNOSUPPORT
-skip, any other socket() or bind() error, and a tcp_client() failure,
-where the server may still be blocked in accept().
 
-cg_destroy() kills what is left in the cgroup and removes it, so the
-cgroup itself is not leaked, but the child stays a zombie until
-test_memcontrol exits and keeps the removed memcg around as a dying
-cgroup until then.
+Debating whether we should just rename this to something like
 
-Kill and reap the child in the cleanup path if it has not been reaped
-yet. Reset pid after the existing waitpid() calls so that cleanup never
-signals a pid that has already been reaped and may have been reused.
+  node_above_promo_wmark()
 
-Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-68cf6348-7dde-41db-a48a-cef654f8cd98
-Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
----
+or something.  "free space enough" is not very descriptive
 
-Tested on x86_64 with a 7.0.0-43-generic kernel by forcing each exit of
-test_memcg_sock() with an LD_PRELOAD fault injector (tcp_client() connect()
-failure; tcp_server socket() EAFNOSUPPORT, bind() EACCES/EADDRINUSE and
-listen() failures; an EADDRINUSE retry followed by a pipe() failure):
-
-- before: the ctl read, EAFNOSUPPORT, bind error and tcp_client() paths each
-  leave the server behind as a zombie (the cgroup is still removed);
-- after: no path leaves a child behind, kill() is only sent to a child that
-  has not been reaped yet, and every path reports the same PASS/FAIL/SKIP
-  as before.
-
-test_memcontrol tests 1-14 pass with the patch (the inotify tests after them
-block on this host kernel independently of this change and were not run).
-
-The patch applies to mainline; on the cgroup for-next branch the first hunk
-needs "git am -3" because of 79922ba71c83 ("selftests/cgroup: convert
-cg_read_*long*() helpers to s64") changing a context line.
-
-Tool use: the analysis of the report, the fix, this changelog and the
-tests above were done with an AI coding assistant (Claude Opus 5.5 in
-Claude Code).
-
- tools/testing/selftests/cgroup/test_memcontrol.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index bb673012dcf0..471f081d1c55 100644
---- a/tools/testing/selftests/cgroup/test_memcontrol.c
-+++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -1419,7 +1419,7 @@ static bool memcg_sockets_disabled(void)
-  */
- static int test_memcg_sock(const char *root)
- {
--	int bind_retries = 5, ret = KSFT_FAIL, pid, err;
-+	int bind_retries = 5, ret = KSFT_FAIL, pid = -1, err;
- 	unsigned short port;
- 	char *memcg;
- 	long sock_post = -1;
-@@ -1464,6 +1464,7 @@ static int test_memcg_sock(const char *root)
- 			goto cleanup;
- 
- 		waitpid(pid, NULL, 0);
-+		pid = -1;
- 	}
- 
- 	if (err == EADDRINUSE) {
-@@ -1475,6 +1476,7 @@ static int test_memcg_sock(const char *root)
- 		goto cleanup;
- 
- 	waitpid(pid, &err, 0);
-+	pid = -1;
- 	if (WEXITSTATUS(err))
- 		goto cleanup;
- 
-@@ -1496,6 +1498,10 @@ static int test_memcg_sock(const char *root)
- 	ret = KSFT_PASS;
- 
- cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		waitpid(pid, NULL, 0);
-+	}
- 	cg_destroy(memcg);
- 	free(memcg);
- 
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-2.43.0
+~Gregory
 
 
