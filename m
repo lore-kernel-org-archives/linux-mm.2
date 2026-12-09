@@ -1,88 +1,128 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D0F9606A33F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 07:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19431606A68C
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 07:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=ZkMDC7bt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kR+YI+UM
 Received: by kanga.kvack.org (Postfix)
-	id 65B906B05B0; Wed,  9 Dec 2026 02:23:08 -0500 (EST)
+	id AFBC46B05B3; Wed,  9 Dec 2026 02:28:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5E4CF6B05B1; Wed,  9 Dec 2026 02:23:08 -0500 (EST)
+	id AAC886B05B5; Wed,  9 Dec 2026 02:28:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4D3BF6B05BC; Wed,  9 Dec 2026 02:23:08 -0500 (EST)
+	id 99B996B05B6; Wed,  9 Dec 2026 02:28:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2552D6B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:23:08 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9ADFF160292
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:23:07 +0000 (UTC)
-X-FDA: 85523603214.30.1748F37
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by imf09.hostedemail.com (Postfix) with SMTP id 50C9C140003
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:22:59 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=temperror ("DNS error when getting key") header.d=baidu.com header.s=selector1 header.b=ZkMDC7bt;
-	dmarc=pass (policy=quarantine) header.from=baidu.com;
-	spf=pass (imf09.hostedemail.com: domain of "prvs=md17972D7CCB=zhangyili01@baidu.com" designates 180.76.5.236 as permitted sender) smtp.mailfrom="prvs=md17972D7CCB=zhangyili01@baidu.com"
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 73AD96B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:28:54 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id F2EB3140323
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:28:53 +0000 (UTC)
+X-FDA: 85523617746.24.05222DE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 5729E180003
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:28:52 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kR+YI+UM;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796800986;
-	b=Wch3kyNwDAtZo4TydTgWgllNQAP8zQpu/ToRa8kEp+re3fowpohSwW+9WWa0Y7r6kubuhK
-	+aB1vizMiQ9JjArhRBoDCYZpoVofI5pUi6u7KaQfyO4luD3Ckri+v60lsvEfCp5s75E33f
-	MSB5uRK6YkyoUzP2bwA7uL1RQeIOiWI=
+	t=1796801332;
+	b=5R4CIwBEyqsNAq8dM0m5KT+DjK2onduPzhnbz8naQObsyad6Xyo6nXsC92xahsIOjv0MaZ
+	E3kiuv0izPPUGcLmRG72HercN0OlVmNcVfnQfQ4XhQeBmDhG6dyZme5f9jpwIojOpv5Bc/
+	LQqS4XnA3BTnOshKtcKbP3tFzEMgyAc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796800986;
+	s=arc-20220608; t=1796801332;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=0flEC5V6DLRW3OLqY2FwRpVmWofUKpQ2zzIHcAiILzw=;
-	b=HDoVhtdaokDcPbVs95u/ryJPWru9MElIPcI6gfS6KEfwHK8U4ODUFnQSyeQ5XBDNXof/ht
-	4eCcwJInIEidEJsMF1XGK4l8HtQCW1fv370wxyy8HYOH4Di0MfMLx39eVTMJQ5fImBJWcd
-	o37o53Ie+jp2Oaf3QYXiO8ad913EgvE=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=sU9yXQVdf0SI0tXX0NCoe5vmUK3MPO621I1VUsyeLCA=;
+	b=QNgHVG91mIxE3lK3N5RHr5SZ3pbSF9YbQrwlPhr5smNaOPMvH1519xdxlklLBugYGWEH9s
+	UMrC8PMQJtA8qJdizBBo0XNa/OHuy9SwvpwtWlClvEV/pWpCKyq0rxCMfCZCeQUm7CFzKl
+	8PRHdrcHMUtCaw5zv2gmbXNfdak+aSs=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=temperror ("DNS error when getting key") header.d=baidu.com header.s=selector1 header.b=ZkMDC7bt;
-	dmarc=pass (policy=quarantine) header.from=baidu.com;
-	spf=pass (imf09.hostedemail.com: domain of "prvs=md17972D7CCB=zhangyili01@baidu.com" designates 180.76.5.236 as permitted sender) smtp.mailfrom="prvs=md17972D7CCB=zhangyili01@baidu.com"
-X-MD-Sfrom: zhangyili01@baidu.com
-X-MD-SrcIP: 172.31.51.15
-From: Yili Zhang <zhangyili01@baidu.com>
-To: <muchun.song@linux.dev>, <osalvador@suse.de>
-CC: <david@kernel.org>, <linux-mm@kvack.org>, <linux-fsdevel@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Yili Zhang <zhangyili01@baidu.com>
-Subject: [PATCH] hugetlbfs: fix symlink creation always failing with -EINVAL
-Date: Wed, 9 Dec 2026 15:22:44 +0800
-Message-ID: <20261209072244.1614-1-zhangyili01@baidu.com>
-X-Mailer: git-send-email 2.55.0
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kR+YI+UM;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7425942A31;
+	Wed,  9 Dec 2026 07:28:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9059F1F0092B;
+	Wed,  9 Dec 2026 07:28:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796801331;
+	bh=sU9yXQVdf0SI0tXX0NCoe5vmUK3MPO621I1VUsyeLCA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=kR+YI+UMY0f7Fv+14MXrLvGSEX0Wi6vYyRd8yrkD3nyNzYDcgiE+1RfUxnse/oLbK
+	 ZJFWNhrxSZ2SPRURIHrjocF7mi64OcBPD8qZvbFJ1sjIze/9aTSDocXljzcmxERqXJ
+	 ushEbPp7XXqhHV6CqBNL7YOVCM0WuHUR7pYLb9XmpVlywGDKS4OxBDrUrBwNVZzRBg
+	 aSDcPM1eZ9glZMiflSWmBIdlUL0EegTjjySvykJqzTKJUsXgjyJ5GCH0u0Ug8D1+aw
+	 zqA/Mhjn7Yt6R3kfgk+uq11oOF9xZzVf1QUowNOuSKdOFtqgW5JlDztNn8jdB37C8w
+	 N4sKLJE+s08UQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+Date: Wed, 09 Dec 2026 12:58:32 +0530
+Message-ID: <yq5a1p7qud3z.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: bjhj-exc10.internal.baidu.com (172.31.3.20) To
- BJKJY-Exc19.internal.baidu.com (172.31.51.15)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1796800975;
-	bh=0flEC5V6DLRW3OLqY2FwRpVmWofUKpQ2zzIHcAiILzw=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=ZkMDC7btLZcjzJdetizbU8/LtF9HQ+l3W4EiYXMacN1H/2miQ2gwApg/fkevIFfBJ
-	 SheYToPwuELaNdcG/P8SloXNUTDv/wi9Jl7bkWXV5vsZlzcSuTD0BotV4Tpv7GBAyF
-	 f7JuLx8R9KqQkBX92wcTKNymUVgBsI2MExFR3GbEJfCLvklozvvhu3c1/bLIfP8Tp+
-	 MUMJKBkU9MO5gsL07+U8PQoq+6+4gns0ZYo2Wq/vXOu9zXQrQG8rw5YTlo6UxQkXxu
-	 0kictCYpHcWpoSa37N1SN1j0Iyq+Mq96mbSLhhUklKjeT5BW/OLvN3tfWbX+7Mgowl
-	 HMwCykKd2XWmg==
-X-Stat-Signature: 657eo71zjdhjufbf4ir7s6a8dphqfr8p
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 50C9C140003
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796800979-159593
-X-HE-Meta: U2FsdGVkX1/K66opb2kYPAB/+ntOsmpCzeUGMlgqffwvwtryC0rIbpEgt1uJXZOjAMGr5aZyCF5bilVBNuKsOm/t6bEG5YjXtOgfpP2miNOpUl8CI43QsrVCrTUhZPK0LYNxWzIRjHsPVqZ9JfOanXW3QaSNmU54v5DxZMsFBLv4TuvfxOTzMU6LKodTVDrIMyTjrFZzyV3T/vHovd06k3DGOJ4zrzaDKEhiWOibSmHdDkFBvSexjtWAdiDpb17hqjKA7ToZnQxbHN1crzl5zQzccqSDNCZ5oNuf6dcjhyNZxkUt1mwmE148Xeo9I9akiIVmmNTzB+2JfWyCzM7mHTua04BXZMSV6dGFZiCkPLi1eqxAL6JcAmzRMn7iHzs4dzjWI5V2Z9MS+B2qb4D2WpSs2jx+1sYTc4kp1ofWCofZjtiHuqOkqbjrS21N/SH7hXgyYklAiXcABt3TjpVFyIaLf+Up6m5djtywSehiqXZJg5mZzxHYEXdxxkO2UcBpQfcCKxT5SCLoVsv5knligHJDabGuwfN3+/GKug21l0Cw9i4RIA5OtDKqk7Opxa2HiZP1QMSHIzX5qRtG96WiGfCQ8C6DTdXQvpSNu1hg29dhepUI6nvAniUG7Rt6mjAKZ17ARgglwIXsGrt6p7qUEfFRN07A4tAhruAsoSdlNvdTFS/l/J0ldqfMcwa4rZBj0TID2j5gBd/jb0iQ3DVlbJBo9ZtZkmZtlJMzYn8k9Z3oH5W20/KhAJtRltCxkkFRU2giD48+YF8r49mNQcKDcpx2bbRSeepOKRiYYKslsRm1bZbZ3I4RPi6SujRjfJ95j34xgK/+HZr2gQMFZTIOYbHZftnOPfXqn/7F/a+7+3S+N795g46ml0nadwh8lzREcZSPOEbs4nAmFkfnXgbxEwhnWm7pF4AS9ajRzstX1PVixZiIzp5Q+4w8IkkfHQHQ3i+jZ1JLYcRqPCTXCth
- vxGENAqf
- MDv82lnCf+GC2XE9TL8obrSCy7Zwl/ZPNBBvvr++OnOL9LVPXzH94o+KwtBnCyURgRxg9bTwUFSgKe1x3x6TwFxfKkuSNhh7kAcS2Bh59NJKF59nfGzmUqy5jmFIB7suixEJnF31as+pkOa1SIAvmjqSdr794UQ3g/ykDwVXIF59o1C6fmGotRhMXQQCxv+2SCqWj2BBBQhPPB0WXqm7JhfYUyE8n0BZbkyRe2mF3Y8z1N5wvyVvRGOzW2yrWBKGn2wOuPQXnuH9R5AzdfCAx8nSkBCHnBG6xMcZk+ueX0cOwpHb33YeNJFuXFEk56f5K4kkVrI+jg8rtz6MZA+ayw780NrYzvhw/NrJ4ENVQMU99cu77pCAFtWFvwnLgz8SIAdsjtCfcB8Iu+urQIKhds/lufTe++UXUrEAlpmAyO0ZorI8vpc0m/20kZ60gI+pbnzEtiim+Ddt5U8w=
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: tssk5jom8oiu7uz3ryn8ts6w56kjswrn
+X-Rspamd-Queue-Id: 5729E180003
+X-HE-Tag: 1796801332-593013
+X-HE-Meta: U2FsdGVkX1+y2AL/70WMNys+pJLF9layU/87NPWkXzjjBN22zrinuQBOR+R6pnzFQ2cBcN83NFqpIWGivkT3Vh+BhcfNjZ2xg5T0SF6IBCERwcXvSDCZKf5DPas5pD0EyC2UGbVamAknoJx7sxYwlTqPpfyQZg3bsR03WzdwtPWSpwCwciakWH0OCoakOSeGOCWd4SlCiC3GQNQslBVkUmWYLp/3WSIv/bc2NL9OuTVAOwziOpylLdLhOT1nUXYr2VRdzAJSwLuA2FADbCP0yE/VH5XjuzKhoMahavrBLgZiVup90jtOyXDBkopCmSpNuMTKCIWIxJ5jCElM0wb8xt5LvyCadQymo/J9DsMcW0DUOanxLYVLt4V/F9Weth0Wgrlpb5By5Hqa32zEJE07BcLM8LA2hcml+Rt91/ipxH4bpsy3rcPvx19FfP0OSJusD8Hvcr4vIS4t9IkwIib9onI8fJBSqSz1jNVoZAhEuKuG8kJZBoiWhkMpiQLV675ISqlMMyCDs0uqHfnyKBfysoY/+XmLLAtkPFp627zcsOPk9J8rX/MWEV2A1KRKGRQ6BYgVK2e/qPjqN4qfUgn4xJHj1PwQMH2xkUSNsgi/YATf7Fmr8hJMfOcitAdXEf8B47KI+ngSK2aQuA+AbylwTKb2nl+I0EqEdqUtp4aJFtL8twxCAcvJi8C7u+Wtg5eo9CQaAg7fnJk39xDdpi58vwUcnqkqDotflW+kdM3WeDBfUYv7kH/Og26jzliBmAER/tntpCpnGDOt3On5UnqILCC6tnpTQpsvvTyrtUAXhhIvbFAvbsnGk8UqCB7FgVY1a4p5YPtiJmQJ63nfX0w7s/vgvY9iQ3amm2up4/JcBYIxgHIAhZWubasju3eLR1A5RhwLrVkIbPNDr1gBpal05rWSCmSV6OEvpSYanVhp6pD09u3Pt5S6bme4kkueg4k+jJICU0tEpY0CIIZ27tB
+ X5ot8Ex8
+ iAp4QEyG/BxQi3mqdAvzQqqXYAkrO0grIOd+iHrWbKo0wYwEFWr0nXb1PleUfoINQQh1zhoyXEN/si/u9chF/6SjG6lsEvkUT02pajWuOXSGjVt3s2/AOaLzwQ+H9iOqDnTo/PXSsGnOop89GdW8w0l+6eu6TUrdhVFFS4hFeBTVSBrmPeoHhHaxYRPcANSJ2xfBZEenDFBuklPgPlF1J7+kSNgpU6Z0a+vJnblebvgBVoxpDnSZ950UuaVQoYIt/twamTew1rWAKf8Ymdy0/vG9ClADK3Jz9luS0/Jucalk62XtxMGDr3pKG5BlxEkMmt1b+UAiGzWBhVPBb82tu78P1Qay62fFxHGDtI/zDsKQXSM8MQfyQg9ApOJ+MzsLzvclbyd+Z1uOSc1H6ycIe5oh0V3X8mAEh0OFU0v/swuW2gGcJflk5vkuSmQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,105 +131,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hugetlbfs_symlink() stores the target through page_symlink(), which
-calls a_ops->write_begin().  hugetlbfs has no write path, so its
-write_begin() returns -EINVAL unconditionally, and symlink(2) on
-hugetlbfs has never worked.
+Borislav Petkov <bp@alien8.de> writes:
 
-Store the target in a kmalloc'ed buffer attached to the inode instead,
-the way shmem implements fast symlinks.  symlink(2) limits the target
-to PATH_MAX bytes, so this is always a small allocation and no
-shmem-style folio fallback is needed.  This drops the resv_map
-allocation for S_IFLNK inodes as well: a symlink cannot be mapped,
-faulted, or truncated, so it has no use for a reservation.
+> On Wed, Dec 02, 2026 at 03:24:30PM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> Clear the final mapping after __set_memory_enc_dec() succeeds.
+>> Conversion may change the contents, so zeroing must follow the
+>> successful transition.
+>
+> Must? Why?
+>
 
-Signed-off-by: Yili Zhang <zhangyili01@baidu.com>
----
- fs/hugetlbfs/inode.c | 37 ++++++++++++++++++++++---------------
- 1 file changed, 22 insertions(+), 15 deletions(-)
+The "must" refers to the zeroed-memory requirement this series adds to
+set_memory_decrypted().
 
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index f83c85caf874..2dc5b62c1b52 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -608,7 +608,7 @@ static void hugetlbfs_evict_inode(struct inode *inode)
- 	remove_inode_hugepages(inode, 0, LLONG_MAX);
- 
- 	resv_map = HUGETLBFS_I(inode)->resv_map;
--	/* Only regular and link inodes have associated reserve maps */
-+	/* Only regular inodes have associated reserve maps */
- 	if (resv_map)
- 		resv_map_release(&resv_map->refs);
- 	clear_inode(inode);
-@@ -922,7 +922,7 @@ static struct inode *hugetlbfs_get_inode(struct super_block *sb,
- 	 * Reserve maps are only needed for inodes that can have associated
- 	 * page allocations.
- 	 */
--	if (S_ISREG(mode) || S_ISLNK(mode)) {
-+	if (S_ISREG(mode)) {
- 		resv_map = resv_map_alloc();
- 		if (!resv_map)
- 			return NULL;
-@@ -957,8 +957,7 @@ static struct inode *hugetlbfs_get_inode(struct super_block *sb,
- 			inc_nlink(inode);
- 			break;
- 		case S_IFLNK:
--			inode->i_op = &page_symlink_inode_operations;
--			inode_nohighmem(inode);
-+			inode->i_op = &simple_symlink_inode_operations;
- 			break;
- 		}
- 		lockdep_annotate_inode_mutex_key(inode);
-@@ -1022,22 +1021,28 @@ static int hugetlbfs_symlink(const struct mnt_idmap *idmap,
- 			     struct inode *dir, struct dentry *dentry,
- 			     const char *symname)
- {
--	const umode_t mode = S_IFLNK|S_IRWXUGO;
- 	struct inode *inode;
--	int error = -ENOSPC;
-+	char *link;
-+	int len;
- 
--	inode = hugetlbfs_get_inode(dir->i_sb, idmap, dir, mode, 0);
--	if (inode) {
--		int l = strlen(symname)+1;
--		error = page_symlink(inode, symname, l);
--		if (!error)
--			d_make_persistent(dentry, inode);
--		else
--			iput(inode);
-+	inode = hugetlbfs_get_inode(dir->i_sb, idmap, dir, S_IFLNK | 0777, 0);
-+	if (!inode)
-+		return -ENOSPC;
-+
-+	len = strlen(symname) + 1;
-+	link = kmemdup(symname, len, GFP_KERNEL);
-+	if (!link) {
-+		iput(inode);
-+		return -ENOMEM;
- 	}
-+
-+	inode->i_size = len - 1;
-+	inode_set_cached_link(inode, link, len - 1);
-+	d_make_persistent(dentry, inode);
-+
- 	inode_set_mtime_to_ts(dir, inode_set_ctime_current(dir));
- 
--	return error;
-+	return 0;
- }
- 
- #ifdef CONFIG_MIGRATION
-@@ -1199,6 +1204,8 @@ static struct inode *hugetlbfs_alloc_inode(struct super_block *sb)
- 
- static void hugetlbfs_free_inode(struct inode *inode)
- {
-+	if (S_ISLNK(inode->i_mode))
-+		kfree(inode->i_link);
- 	kmem_cache_free(hugetlbfs_inode_cachep, HUGETLBFS_I(inode));
- }
- 
--- 
-2.27.0
+Currently, callers such as the ITS table allocator allocate memory with
+__GFP_ZERO, call set_memory_decrypted(), then clear it again because the
+transition may change its contents.
 
+The series introduces alloc_cc_shared() and makes zeroing part of
+set_memory_decrypted(). The allocator clears __GFP_ZERO from the
+allocation flags and relies on the architecture's set_memory_* helper to
+return zeroed memory, avoiding the redundant memset.
+
+The architecture determines where that clear belongs. Some architectures
+must clear private contents before sharing to avoid exposing them to the
+host. Where conversion can change the contents, clearing must happen
+afterwards to guarantee zeroed memory.
+
+For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+final shared mapping contains zeros.
+
+-aneesh
+
+
+
+The series update the set_memory_encrypted interface to always return
+zerod memory. The reason being we currently does zeroing at multiple
+places. for example if we want to allocate a table like ITS which should
+be shared with the device/host, we allocate a GFP_ZERO memory then
+mark it depcrypted. Since decryption can scrub it, we do memset again.
+To avoid this the series introudce alloc_cc_shared, that make sure we
+clear GFP_ZERO during page allocation and do the memset later. Now based
+the architecture, the private to shared conversion can require that
+memset before sharing or after sharing to avoid leaking data to the
+unsecure host.
+
+-aneesh
 
