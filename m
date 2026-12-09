@@ -1,127 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CC49606A686
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:59:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=U5yXVVld
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDD7C606A320
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 03:03:57 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 678E36B05B0; Tue,  8 Dec 2026 21:59:51 -0500 (EST)
+	id C9D436B00EF; Tue,  8 Dec 2026 22:03:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6027A6B05B1; Tue,  8 Dec 2026 21:59:51 -0500 (EST)
+	id C4DB86B05B2; Tue,  8 Dec 2026 22:03:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4CA5C6B05B2; Tue,  8 Dec 2026 21:59:51 -0500 (EST)
+	id B63716B05B4; Tue,  8 Dec 2026 22:03:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1E9AA6B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:59:51 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 89FCC1601E0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:59:50 +0000 (UTC)
-X-FDA: 85522939740.12.2160E28
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	by imf30.hostedemail.com (Postfix) with ESMTP id B6C6B80007
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:59:48 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=U5yXVVld;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.45 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 37C246B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 22:03:56 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B3E94402B7
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 03:03:55 +0000 (UTC)
+X-FDA: 85522950030.05.443C11D
+Received: from lgeamrelo11.lge.com (lgeamrelo11.lge.com [156.147.23.51])
+	by imf04.hostedemail.com (Postfix) with ESMTP id B864440004
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 03:03:52 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=none;
+	spf=pass (imf04.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.23.51 as permitted sender) smtp.mailfrom=youngjun.park@lge.com;
+	dmarc=pass (policy=none) header.from=lge.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796785188;
-	b=wVsMHGG9QM0rlkCCpdW7mUYGW8YPkOvCTgIyF42dWpBDVxiu4iecknOe2k+RjwuJrbM0f0
-	MisYPyRI5RLst5pk7SZerICq6p/SuiakIz9/UXmNpK0XurThO2MxDDeDeTb6etkup0W+eH
-	1JW5ksZjoSpua2qnmpqWC5RwsvN4UX4=
+	t=1796785434;
+	b=azYApovAmNTgqpocd1clfQgqPRVeB0PdejjuKY7R4iNuB5NAD2ExtLWAKK6G+CRNIt9A+U
+	cUPjimNAFsA5WH8BzyF9GpvDw23V5EpIW9vRLcfSXPNnqLVlbFYOGJcFnVK64Wam+r6cZR
+	VlMDK9EwYzbVNgVWUQ2Oj7/cXUe2zDg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796785188;
+	s=arc-20220608; t=1796785434;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=SQYyGFXzCm7IwypWmUWoElA3I6944ee/CVOl38/qyDQ=;
-	b=c2Lp4Ps4FI8/6Slv0UAb2+pQmqKaJhEuSK32MfEiKBUnsbob8msZwRFy11oz5YeyT6Hdnm
-	BTW0AiX99hyQHqArbDxjrLRJrwR0g9imCBhCUEehkD/LH/joNa7ZuD7UT4ZOSqzpciCp5Z
-	E5lu+O9Ow3AhZilytkslUntHYfusnFk=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2IwAQbS+LwvjdMLPPOmAA1lZ/VVaa/uF+5EsteqjkhM=;
+	b=BEnbAw4cCeGJYKa/fluZR8zWpOtbtE3TxwmKRSFdGBNP3zpWxyIKZYxxMycbZXI61gJZDG
+	mzALToLNpun0T7Lq1Ibb8VnrNEiDVmDAoqpYxPSW6+lukZ4d8clBedYMbCZpBOzGOWOcXh
+	Qc9Q4T1eURPMtpVNc4bDWT2YrCpM0d4=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=U5yXVVld;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.45 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67db8985419so604632d50.1
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 18:59:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796785188; x=1797389988; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SQYyGFXzCm7IwypWmUWoElA3I6944ee/CVOl38/qyDQ=;
-        b=U5yXVVlduOTod3fSNlI9eTOMD+q7DTDu8cfMYrLR2/aJe1UUEHaAs6R8JQ83fWEl0Y
-         oHqBKXp0ibA2YHzNfiZ17B/9dYzApiONREHZ877mR3x9in84muTNqQfUZFipE8tX4HFv
-         8LvyhCapJl6QzSzGxUhIYz8S4QSW5KuNdAZfk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785188; x=1797389988;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SQYyGFXzCm7IwypWmUWoElA3I6944ee/CVOl38/qyDQ=;
-        b=nCkfBNqHiLUJ0EFd5E6sFwFi10s5Katk8d6KYp8MXRfoZt1gcZEmCldTRBadP8/XA5
-         byWit2rqFcBe8xdW1lzPM0XLIEl2fZ5bRu+i9vAnRRWSbK2V6ZiKajZdqwojUXRxi7e+
-         a6mCfdsuwl60zQQbD+Yl7ciU3G2nUSJqC8r/9XQQgptYLFrB6sdpTW07GWrgXN7D/uqA
-         y1eRB2hwZR52L7FS5vVMvlUjdJZH9n2o9E5gWZqSSc7LrOuhWunE+ZkIuo/wS/PCHG0l
-         UhZUupek1UtPY22bIkBzF+91VMlWeoJhYZkayhJoOdYLc3CqWz+PVMl5cQmRRiGugGeo
-         pXSw==
-X-Forwarded-Encrypted: i=1; AL+hErGOAcWZPgOajHPROdzE/+QHinNpnc+2yy2/O1q6C04/lf2kGdfxe/nNMwZgsMCyUGCSqmMaj7CBYQ==@kvack.org
-X-Gm-Message-State: AB4q+uFqoNo+Nvu2RMfSCxpkmknstBUQ++/Ek9R+CR4vrk7PvvXlyjRP
-	xqSUkc/7AVY5mbBixuawlRwIhHp2TgEo/k28N3gUxuVltXFRKuCpUF/45Y/fgRACCBw=
-X-Gm-Gg: AZFdTZchBJwN9St21aH+A8cCyBQsj0m6n3Hf7Vs/UWoFVLvl6d65Vzi6kf2NjPQP3eG
-	4Zwa1YT8t/0WPrR8/45bvj/46vGn7Z0K2UQougHprKsPUl0nSgwRyVGuy86BaRSAbTJpPQ2bi7z
-	ZNngVbzrgaS7brm/2uGgKyV/2Vfu10FPG9u5PJx1StMTl/RUyiyNMMlsKNrPo4Ck2VLTmVOFnDU
-	Zz/ixIQeQXk3MsdHzrKXZxTEClnGSIecyu57DI0lH8BID1lTcDMR3ToOwaYnwFZftLI7ywQ5Saa
-	tfMizL2l56Rxef13TQNF71XBqFd6tjW+HOpItPiqle1KAIKmYHfYped0uecP9szjohrr/P0sE49
-	mIVc582GgF15XhS3D2XqMkjwkzpmQEdi4p+2Yu3SXiyK7dp9K/A64fwzRglmhXrPbCOsmSpYfn4
-	O9eIW8m5oKLp6YNvooClwYVLyPllJLy+DVsKIMvs3rY315EkmEChiUSQadreyMMgciZ9KyECrwB
-	80pJQfWQq5b5ny2FV8eQo44w9G5o2ptnLYfKBOmAPmswajZkvPKQKz2Lc9JQXIseAVNR8E3EYMK
-	cFxqaOvN2uQKv7VfvwJixnzmqASKg2tbeH8cwFJNFaLGDj7AwOnyJU8FiOqZ5HzMLAVJyVSNVos
-	yoAPkmro6k5hTGZ4/leLwcavrGf7NtASUMWZ0yTAxALNfIPBxdR+gdmQZ6TqU1xnHkVUUEkMtg0
-	5mT9xfcudpaRbIL5oUkhsDBWCw4HsgN5S4l9YiR6QdoY5O1QkehdQuNjELI4VBFx+sVvaIefACP
-	oGp54XjkrpdP81Pu1M=
-X-Received: by 2002:a05:690e:1389:b0:67d:ae4c:1124 with SMTP id 956f58d0204a3-6802d929a2amr617983d50.7.1796785187665;
-        Tue, 08 Dec 2026 18:59:47 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802c369eb4sm745046d50.1.2026.12.08.18.59.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 18:59:46 -0800 (PST)
-Date: Tue, 08 Dec 2026 21:59:44 -0500
-Message-ID: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] mm/memtest: don't overwrite KHO preserved memory
-To: Jonathan Corbet <corbet@lwn.net>,
-    Mike Rapoport <rppt@kernel.org>,
-    Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    linux-doc@vger.kernel.org,
-    linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    Pratyush Yadav <pratyush@kernel.org>,
-    Pasha Tatashin <pasha.tatashin@soleen.com>,
-    kexec@lists.infradead.org,
-    kernel-team@meta.com
+	imf04.hostedemail.com;
+	dkim=none;
+	spf=pass (imf04.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.23.51 as permitted sender) smtp.mailfrom=youngjun.park@lge.com;
+	dmarc=pass (policy=none) header.from=lge.com
+Received: from unknown (HELO lgeamrelo04.lge.com) (156.147.1.127)
+	by 156.147.23.51 with ESMTP; 9 Dec 2026 12:03:48 +0900
+X-Original-SENDERIP: 156.147.1.127
+X-Original-MAILFROM: youngjun.park@lge.com
+Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
+	by 156.147.1.127 with ESMTP; 9 Dec 2026 12:03:48 +0900
+X-Original-SENDERIP: 10.177.112.156
+X-Original-MAILFROM: youngjun.park@lge.com
+Date: Wed, 9 Dec 2026 12:03:48 +0900
+From: Youngjun Park <youngjun.park@lge.com>
+To: Barry Song <baohua@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v12 0/3] mm/swap: swap tier phase 1: priority as tier,
+ per-cgroup via debugfs
+Message-ID: <axjFFOCkN0DaJ5ab@yjaykim-PowerEdge-T330>
+References: <20261202084826.2131931-1-youngjun.park@lge.com>
+ <CAGsJ_4wp5Eiz57WOx1kLKTV7ba=mn8Xp0KVpbaH20NooUH1Dxw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Stat-Signature: ygpzey34r4mq74x7d84m1d5w14ekxchi
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGsJ_4wp5Eiz57WOx1kLKTV7ba=mn8Xp0KVpbaH20NooUH1Dxw@mail.gmail.com>
 X-Rspam-User:
-X-Rspamd-Queue-Id: B6C6B80007
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796785188-148065
-X-HE-Meta: U2FsdGVkX18gnJnE3nreOkK00nWic6Y+MF7DYxbcNxBtPWrx41avDFahnxkYUvnNqZjDYVBnokmZMSp5yn2W8RTtgxvaSNEeQ1biMYoLU08IbrINJmm7ru5NLyHruJzL0yNPUp6WcZoIhUYMzUyXQXpuOCocquJdfzn8wCjXSZaLdLivMMwhalNTwzWS8U43a61OuKQP7X7Mwvl/LbNepmsSyZklDOa96H9J98iap86U+gWaAlXPiHG109OF9oXLPmIt7cIWvm5h4Cqzj2iSKxx04lzcDT3yG+HTx7D95oYg1waEXa/FZcL2g0C2OL5bmvmdbW9D+iuQRyfI0IVtgpqSqnACe76QbVfq7FcMF3oODexpTa8fHHSKkipGe4IoYXjIii677hlkiqAyrCT8fHL2tyuHmxEP+BpfBdm5BVIfx+XZMNjsxGp5x8dr3x8SaIgEKQq3f5CRxS/+ZNhc9J6GryFUyuQTsE+GeTVhUkxmYwVtRtXopu027V3ccy3KUu3awdczyZwXAEBS0wuHH6nd74FTiVO3+tHY/4Xk1AUbVr+wF86LbiWVj/0My3RnEXm9rgbrGXiAHgin0RXGXyopue4Uz6nsuEba1QHP9xpfRJfoIbVlQjDKF02D2K0lz7uJcN//1QRwKYhH7lEeF+YU+RMzIzW2prbzSBYV6el8TxvcPNuW9BA2y/+WvGpZFjn+j6CNxjKSAv1znk0ns5/UwIzXVynXF0OOJClnNytGf+P1o9zTavsJyC90Ommm5tXZ6XQbHdV0+3LPnUtLeUHTJNum82DPC2YFKP69L47sQDEmuOWE4H2+FhR96qBH3hAlvFVoOgmuJSzjd+RqrEu8CEIZwQBYzCOVK8K0046nkBNHIefefKKTAwpudKsrbeXISFzvCfSsm7K4mxq+SGEsFlP5Rwvg/G7Tm9/0P2PQ9J3akSiYCd0jfUst1dxWSJdBZOaWI4ky+l1YL4T
- kXeRpWjV
- lOBqiUPH0mVhrh3xptCDZTLuAnt/3J5l2JNj46uXyDEZIYMauJbtXV8H5OwFl3/3QAtGqmOhemxS00JR0chXJ6mvbr8PJMgcrRd9wEOPDpec9rrBR4WIxsoLpp9M8ke2uakR5QpiKhkV4kB8mPp/VqTQuQ12GLNUHqzUcI0vCfE2+VBpVZLabpKr6aw+NcIshB4iCJ2cGMR5O8+cvZwaNhn0HMcXBPnm8UuSyiz26R8GR3pabT2qWTYoMaHuGLjuFtAyTVBa/BMjrQFTsnCx3vLhmZ40XYiWG4M2EOOkRGfvSG8VL8SlONeafZbKjIEVV34b7KD+Rz5aSSf4M7sm3hdY5j3phHdXJNX3FUry4hpt71ST74EI0C9yWYyo9By1n6Jx28i9alqHouW4hHFQjKRSwzTlqejoPRpCGQw+jnjeLCoPg7pojBjWuRT9h71hEFwsttLI2gPivKwISrPoBiHUA3aie4dQLnZTRhj/I2T5QIJbyTU4H4jnYvTS58QaxQvNVB8cvgz9uit9hBDTePK45w6E3YTYmRw2jqesk/rLvB95IieskYmEi9iP8PVVMkEl9Rf8HmSfXiRiEJZSjNFdzRlenAtz969weuuArOlpFi9hqqBcVcHrQcarBqE5iaJWrn/c4GXk/G87h9ZiPdtd4xCVk0AqLfEXqn0sDGL7RjiJseMmCraHlwg==
+X-Rspamd-Queue-Id: B864440004
+X-Rspamd-Server: rspam03
+X-Stat-Signature: a8jx143498ju9yacybz76pyk9jbinhsb
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796785432-579135
+X-HE-Meta: U2FsdGVkX18LDAnaA5li+AWd2wE6VuWqJnwYpV9FNtVPNmweP9UU+t83FsWXUyHYv0IvLZcYpDZGFlD87wzBcLo7YE3NNYIG9j+xepxQircMdj49DCqzBKM60+g3HcCVEIzjKu6HxRHomepajTdmk7jxKUnA6yY8FVPfzNtZ7gOQQcTStJb5ihtqZZBrZ1GR6QI9Z8EQ7LoGfCrn4zmd19yVmiUHAeNWP9JIj7gf5d5V0oXpL4kTeYC/D1Ue5kera/K7qaFYOKRfs1NvKjPeR07gnttJxU6J4juPSKREPPRI6Ix/+VUAhuYbjqL53D+d3m3/QomU10UOrn5mNnh05Y1rDXM7fryxHC+BrdmVUsjDCvPn6C9ZMRQyRGJHrG/+ZjjSWNjfEtU2bBujD2HSrneBUn6ISgYBrF5G7UpX5i1SHFQNBKI9ETPSKmBuNyc7yPXTbhoV5gLRxvkeit7kEFXYLGYoOrjOPyU57cl8SD5iFiuApEuUgg8FuxuTNY1VeoDXlzIIDnn8bXXtR+baytcrN8OZ0x5puV4sQmvpakEtiSB2Jijg9+c4ZfDBJ757gKSNj6OgCrjCt2ODJ9OHyOoRF6ydG8/fF1N/doaO8Dr2uBV86FLtFe1uqXK9N5WUgi9q4b875VdszRQaryYCSEPFgvbPvThLqMqjKMeq+jn/t0PPPHAYEdpZ+8DoWuoGBIEPo/R/O8MPN7/eU5psZ6gi8AnNOdAa9pb73Kjrt1PkLETtytBOWi0jVKC6Gf+AqJFquyMns8evdRL6myJuORBB9Ruc1HzJ0nayLYT1Hd0Ux/GEpUHoO1S9+1aCG1nNnIxUlVSI7XtdYD0cAHaUPR+RnVRVsli2L/w5R6UO1ynH0AWq3GDQHZLLTCdULssVGWsEfc7odw0gSOXZpooFO+qYJ6EfjgN3F6ZkLM9WChpYyIPW1iNzTYguAsJD3cJl+VEYL9hKCnnJjWmL1e+
+ irvMReo0
+ xTmd6rSaIjct36xK6dNrOy7q5pTEMxynTRI1QBXF7l9V6e19JLBpcBRxvYXGX+RA/ksU7mv04ok9RzlcBhuD5FgDrsGEyjnxGYUD0yfZNCMxTR3LtucG701cne4OWOt7Mde77DaFonT4cDVOMt1KYUCPKtp1bkhcXgeS8ak/m73fRVHy3/6g4XIidXzvmljAEkWdrP4TfpD0hvulNppOjsDPfrudEtji/2uq+CAm3AVYbl2ccsThQp0NvOgtYQ6XyEP8m7fQv9lqJmWE0ewBfWISDQorji6QRqMaav43/RvhIDD5qtCBe9P0Z7OjwHA+zyGUX504qbJDFW59pfxhW5FP1lIeP7dmgmBw4+z4q6z/i2Ltjd1DUCABQPmdPfn6960W6E59kOq3N9+X83ZRsxlSheA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,85 +93,136 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-early_memtest() writes its patterns over the free ranges in memblock.
-After a KHO kexec that isn't safe, because the memory that the previous
-kernel preserved is not reserved in memblock until kho_memory_init(),
-and the architectures that support KHO call early_memtest() from
-setup_arch(), long before that. So with memtest= on the command line,
-the preserved memory is overwritten before KHO has read any of it.
+On Tue, Dec 08, 2026 at 02:35:09PM +0800, Barry Song wrote:
+> On Wed, Dec 2, 2026 at 4:48 PM Youngjun Park <youngjun.park@lge.com> wrote:
+> >
+> > This is v12 of the swap tier series [1], reworked after the v11
+> > discussion [2][3]. In this phase 1, a swap priority is the tier, and a
+> > per-cgroup maximum swap priority is set through debugfs.
+> >
+> > Motivation
+> > ==========
+> >
+> > After the v10 discussion [4][5], I would like to first land the parts
+> > that do not affect users, before anything touches memcg, with two goals
+> > in mind.
+> >
+> > - Make per-cgroup swap device selection possible.
+> > - Serve as a bridge that causes no trouble when the tier interface and
+> >   memcg support are introduced later.
+> >
+> > Swap priority already gives us a tier-like structure.
+> >
+> > - Devices with different priorities are used in priority order.
+> > - Devices with the same priority are used round-robin.
+> >
+> > So each distinct priority is one tier: a round-robin group, with
+> > ordering only between tiers. The existing plists are already sorted this
+> > way, so this series adds no tier list or new field. It only filters the
+> > existing allocation walk by priority for a given memory cgroup.
+> >
+> > This is phase 1. When tiers are extended later, the same view holds: a
+> > tier is simply named by (or replaces) its priority, and the debugfs
+> > limit becomes the memcg interface.
+> >
+> > The swap queue of the per-priority allocation series [6] is such a
+> > per-priority group. I think that concept could become the swap tier, if
+> > the discussion goes that way. Kairui, Chris, Lian, what do you think?
+> > Whichever lands first, I can rebase on the other.
+> >
+> > Use case
+> > ========
+> >
+> > Interactive groups should get the fast tiers, and batch groups should be
+> > kept off them. A top-down priority limit is all this needs.
+> 
+> Hi Youngjun,
 
-For example, on a 4G x86-64 guest, preserving a memfd through LUO and
-then kexecing with memtest=1 gives:
+Hi Barry.
 
-    KHO: found kexec handover data.
-    early_memtest: # of tests: 1
-      0x0000000000100000 - 0x00000000ad800000 pattern 0000000000000000
-      [...]
-      0x000000013b400000 - 0x0000000140000000 pattern 0000000000000000
-    KHO: failed to get preserved memory map
-    WARNING: kernel/liveupdate/kexec_handover.c:1927 at kho_memory_init_early+0x53/0x170, CPU#0: swapper/0
-    BUG: kernel NULL pointer dereference, address: 0000000000000000
-    RIP: 0010:kho_bootmem_overlap+0x27/0x60
-    Kernel panic - not syncing: Attempted to kill the idle task!
+> I'm also thinking about another use case. On Android, for example,
+> people use zram, which supports writing idle or incompressible pages
+> back to slower flash storage.
 
-One doesn't have to ask for a memory test across a live update to get
-here, since kexec --reuse-cmdline carries memtest= over from the running
-kernel.
+I agree. Once a backend transfer infrastructure exists, this use case
+becomes very valuable.
 
-To fix this, let's skip the test on a KHO boot.
+> If we view zram as a faster tier and flash storage as a slower tier,
+> this model essentially allows data to migrate from a faster tier
+> to a slower one.
+> I'm not saying that swap tiers necessarily need to support this model,
+> but it might be worth considering if we want a more generic
+> architecture that could also work with virtual swap.
 
-Fixes: d59f43b57480 ("memblock: add support for scratch memory")
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- Documentation/admin-guide/kernel-parameters.txt |  3 +++
- mm/memtest.c                                    | 10 ++++++++++
- 2 files changed, 13 insertions(+)
+My understanding is that with virtual swap, plus a tier abstraction,
+an interface(by use trigger) and a migration trigger point (by kernel trigger),
+ackend transfer should become straightforward, because a virtual swap entry can simply be
+repointed to a different physical entry easily.
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd9..7159a96b81ed 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4054,6 +4054,9 @@ Kernel parameters
- 			fills the memory with this pattern, validates
- 			memory contents and reserves bad memory
- 			regions that are detected.
-+			Memtest is skipped after a KHO kexec, because
-+			it would overwrite the memory that the previous
-+			kernel preserved.
- 
- 	mem_encrypt=	[X86-64] AMD Secure Memory Encryption (SME) control
- 			Valid arguments: on, off
-diff --git a/mm/memtest.c b/mm/memtest.c
-index 520d41534cfa..1bdee49451bb 100644
---- a/mm/memtest.c
-+++ b/mm/memtest.c
-@@ -2,6 +2,7 @@
- #include <linux/kernel.h>
- #include <linux/types.h>
- #include <linux/init.h>
-+#include <linux/kexec_handover.h>
- #include <linux/memblock.h>
- #include <linux/seq_file.h>
- 
-@@ -114,6 +115,15 @@ void __init early_memtest(phys_addr_t start, phys_addr_t end)
- 	if (!memtest_pattern)
- 		return;
- 
-+	/*
-+	 * Memory that the previous kernel preserved is not reserved in memblock
-+	 * until kho_memory_init(), so it is still in the free ranges here.
-+	 */
-+	if (is_kho_boot()) {
-+		pr_warn("early_memtest: skipped on a KHO boot\n");
-+		return;
-+	}
-+
- 	pr_info("early_memtest: # of tests: %u\n", memtest_pattern);
- 	for (i = memtest_pattern-1; i < UINT_MAX; --i) {
- 		idx = i % ARRAY_SIZE(patterns);
+With zram, I see two options at now.
 
-base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
--- 
-2.56.1
+- If virtual swap is applied globally, it should not be enabled on
+   top of zram, and the migration is handled inside zram itself.
+- Alternatively, virtual swap takes over the role of zram and keeps
+   a logical size. In that case we would need the interface and the
+   migration trigger mentioned above.
 
+Just sharing my thoughts here, not arguing for any particular direction :)
+
+> >
+> > Per-cgroup swap in debugfs
+> > ==========================
+> >
+> > Johannes suggested [2] trying swap priority as the tier. Based on that:
+> 
+> This looks quite clean to me. Sounds good.
+> 
+> Maybe I'm overthinking this, but I was envisioning a swap tier
+> architecture where data could migrate from faster tiers to slower
+> ones based on some idle tracking mechanism.
+> 
+> For example, in zram, slots that haven't been accessed for a while
+> can be marked as idle and subsequently written back to slower flash
+> storage.
+> 
+> >
+> > - Patch 1 introduces the swap tier as a swap priority.
+> > - Patch 2 skips tiers above a memcg limit in the allocation path.
+> > - Patch 3 sets the limit per cgroup through debugfs.
+> >
+> > The effective limit is the lowest one among the cgroup and its
+> > ancestors (parent 50, child 100 gives 50).
+> >
+> >   # swapon -p 100 /dev/nvme0n1p2
+> >   # swapon -p 50 /dev/sdb2
+> >   # echo "/batch 50" > /sys/kernel/debug/swap/memcg_tiers
+> >
+> > /batch now uses only sdb2. Writing "max" removes the limit. Limits are
+> > keyed by cgroup ID; a removed cgroup is shown as [removed:<id>] until
+> > deleted by ID.
+> 
+> I'm fine with using the cgroup path. In MGLRU, however, the current
+> debugfs interface uses the memcg ID, so I'm more accustomed to
+> using memcg IDs :-)
+> 
+> Users can write the following command to ``lru_gen`` to evict
+> generations less than or equal to ``min_gen_nr``.
+> 
+>     ``- memcg_id node_id min_gen_nr [swappiness [nr_to_reclaim]]``
+> 
+> 
+> Either is fine with me, but is there a particular reason why you
+> prefer the cgroup path over the memcg ID?
+
+No particular reason. I used the cgroup path during the patch
+iterations because it is easy to infer as a parameter of a memcg
+interface. Internally I deal with the memcg ID anyway, and MGLRU
+already uses it as a parameter, so I will consider taking the memcg
+ID directly in the next series.
+
+Thanks,
+Youngjun
+
+> Thanks,
+> Barry
 
