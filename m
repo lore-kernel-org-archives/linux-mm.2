@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DC6B60A6F4B
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:53:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4AC0A60A2634
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/lGEhXC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw23gUzM
 Received: by kanga.kvack.org (Postfix)
-	id AA0B36B05BB; Wed,  9 Dec 2026 09:53:07 -0500 (EST)
+	id 0DD2E6B05BD; Wed,  9 Dec 2026 09:53:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A2ACB6B05BC; Wed,  9 Dec 2026 09:53:07 -0500 (EST)
+	id 018AD6B05BF; Wed,  9 Dec 2026 09:53:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8F2916B05BD; Wed,  9 Dec 2026 09:53:07 -0500 (EST)
+	id DF8C86B05BD; Wed,  9 Dec 2026 09:53:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 1E2406B05BB
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:53:07 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id A19C7120401
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:06 +0000 (UTC)
-X-FDA: 85524737172.27.1E8491D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id DF11E14000C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:04 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="G/lGEhXC";
-	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id AE8CD6B05BD
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:53:10 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 45CE01202CF
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:10 +0000 (UTC)
+X-FDA: 85524737340.20.FC8EE41
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 6D7D7A001C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:08 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jw23gUzM;
+	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796827985;
-	b=NSGE8fXQIK85JNVJe6/KhkwBS3GD+eDphWFcrnczZG2744HkVv+gSYFlVFO6ysXqEMtSwf
-	X9lngj0Yk2JbSLN2QYMRCgv/EEpfWPZDDdf9c3Lwk+ck9LRtBulxdVpHqU1Q3BRtSdZfbk
-	zRuk8Z3K+BDjs7vu0nt3Lhe6klWLN5E=
+	t=1796827988;
+	b=Myn+jL37RpDmTLUFn5kYmWO9ZlvjBDRkcpwxul6UzMo/p3uBQePgX02qqyG3jczg88q01v
+	sH66eSApONZFw6+Vr18qNB02874MqrIeDVp7M3h3ovM6YymI9YAGkKUMRbMBb5vR5pPwBX
+	QbPNWgEUEWl+OJ/Si+1rZxfXh1kCFTY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796827985;
+	s=arc-20220608; t=1796827988;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6snUCaPvr4txoEWoQJJS8X/Kcgpa74EOiyjwbhCNkhc=;
-	b=Q+FTHEy/0t2oDLeGtPNgugnzXixqmJLfFvdMe0GmjspdHZNrLPtt/OTmwFYZMcHjJIUbJs
-	mY/mRBdHl4mtHIIjW3LxRSFWCemoc/QUE2vxb5KONygM4c9vLBuDYqYlEgeDsGF8JBqGxM
-	CtLS0ldnZzYik3oY5ll1PlApMRAfSOs=
+	bh=mEl1kMi+Eyj28Q4lzPi26Ax7ikgQPWPG+xySdtoBKe4=;
+	b=GRoLMuMOM1oSWOcIz9Rp9Qro4bo7PocSPy7mr9SO7JdtXurYWFSeP4jUE2GQZQXSnk2FJf
+	JgaIRtLak0BFDnIWRJEBwmB2yJ0tu4CAeB1a4Y8Rx6ONHM2rhHayAm1qU5wwAMGYzAqiFK
+	5G8mwbVlQcogPdjp6zKIwSeArgmBrmE=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="G/lGEhXC";
-	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jw23gUzM;
+	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 571F9624C8;
+	by sea.source.kernel.org (Postfix) with ESMTP id A704942A73;
+	Wed,  9 Dec 2026 14:53:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879ED1F00A20;
 	Wed,  9 Dec 2026 14:53:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0F961F00A10;
-	Wed,  9 Dec 2026 14:53:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827984;
-	bh=6snUCaPvr4txoEWoQJJS8X/Kcgpa74EOiyjwbhCNkhc=;
+	s=k20260515; t=1796827987;
+	bh=mEl1kMi+Eyj28Q4lzPi26Ax7ikgQPWPG+xySdtoBKe4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=G/lGEhXCrhfAXhlLYjFNw4mDsAd0ElTblNmrhtKBzm/yhi4iIL1LMVcNvZFoLqBmY
-	 xf9QOZjAGLAgyvAY9v2cmTjWfLp/ppXZk4Fhf0IXAjB6R0/ZyG5aFB5u+5jg0N1icu
-	 l3hacdxwvO/mOIrDVK7KFEPecmBxYMVWjtHZ8BZn+IOv6k5gMeVDO8yElHEI75Mfjm
-	 iANuuoZ8bWBUH/Hj9wsvAL9+zBQ+DbBrwxPbXFgeP0nUotrTlwcfHcQ6uGyQex/F+F
-	 i9vznnZXZdDoZHsdQ7agkHkaLjDFCDl2AMG8ajrm4c/Ue6sb1NJ8fNjuS+nOlKoiVL
-	 ALWrqPVSrTHHw==
+	b=jw23gUzMLs6I6D/sT5Q6PWgaQOaTim+8Dw6OwvqToDLiaLVPcVqRbdMfWnBPDjYwU
+	 XZ9tizJQpLl4ud8A3E2rZhFpSXF6J5Mw8FZFBAq169zYH70+X98z0qiADwqlu9tKkI
+	 pdpOah4lZn71sgjpTaJpghxJ9bo7a/xMgul+tnm1FiU6Tuk57XU5qXyfB3Yob80nQx
+	 EZuFhFDkJ2kAMKCYSVGZ29m1xOV+nQJbd2aQ//jhQhoK5bJObPh4dHnXzW3sr0U9GQ
+	 bHZZcxdOlQn1PeGajJhU2jJKso6JVU5pvRgzK28b//OzS+HIwXFSARHncXYEuOUX+4
+	 kR6ODvPoPMflw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:46 +0100
-Subject: [PATCH RFC v3 03/26] perf: copy counter values after dropping
- ctx->mutex
+Date: Wed, 09 Dec 2026 15:51:47 +0100
+Subject: [PATCH RFC v3 04/26] perf: look up address filter files without
+ ctx->mutex held
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-3-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-4-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -80,37 +80,36 @@ Cc: Jann Horn <jannh@google.com>,
  selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
  linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
- "Serge Hallyn (AMD)" <sergeh@kernel.org>
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6310; i=brauner@kernel.org;
- h=from:subject:message-id; bh=jCC9Ssmug/rdXrHvQ2/SkKHZciwuTr5yLbo6MUQaKDI=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsX2b9vwAutbuiyyxnc4ZQPtWZYoaqZS5tlz
- OkP25NK/haJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrFwAKCRCOsFbVPuyx
- LcA1EADAdwb0fZ9bBisdH4riY26ym3+NFFc/oHnRjENBwpk6xIT2qs7yO2MWTa+PyIbru6R/gH8
- EXF7j5+egXuKQ38OT+Zjemy2kVvY4xb/DhyC5mk3cmjNfbbT6JcPujfTXsrJmrEBfXiCrNx79v7
- 3VHJAvZvOIkgZG6xTctRmUBhkHmMzQTu7ppq2oO23JvmPcv00SU0ZnBv7RshRqDxyprIYR6o8J3
- mtF6JhReHUZS+V5JFJsifQTNtC4XnZVqYTKQny5iQuwJpqTmdYgFgqBbWLxlaNHrDeLP7DGSg2s
- kz7upMupNUWPp6f7M5rcif4n+N6q5j3l8LP7adzGjYituU4V6kACgmZei6RmVfgMP9LHyB5oUj2
- z723xEznrbzZLq/rykkooTxX28HFoRiZeiuP5q23t6iUdGkv9cFPsmLF4sfVQEkf6QOactpq2hD
- epvw6eUhromOa32qwhWIJj+TUpnLfP/usk+2pzpOrOsynCmjpJ65305JzBGAR6qkNrI3c09cWbw
- Icdqp+E7e1cc6VrAZYkEl0ILAFTTxpSMZF3pfkNJwuW/EmhGnTf7FZvGxPE1PRJ/tGz2AT1YOmo
- U5y6mEWsuIORs125rA+LntPRSR3Wt0/1GZTHsTLF343YMgwsyGdP2WN1ah7+S30ZFpz1yxJHm3+
- KsC+4nLqC2Hs+cA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13746; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=HfDkkTzOqq7DXl2CNJPAA9FBNGx25qI12KwHaY7csZ0=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsZp5A7KVDKnc3ZcOIZixPIKoBFUIw8TfmLk
+ afIJiD8bSOJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrGQAKCRCOsFbVPuyx
+ LTKJD/0Z0to/5JbN3THxDbEFrL5g328i9YtBs1mrOddpOHD9U/xXXTYjLiikR8NLs2F3SdRfqOn
+ 3I5sn3FG1Snpduhmz9fBGLwdjT96IXV7VLjxTo3u5a1HkPdb2js6jCmNB4PpnV0vOHDv0ae1fk/
+ jAf+nA7BHFipH56lErdoyow+eemHDQS/WFyiYbBXK0DffkAyjXoMVnN5druEOPpbgtr0AWmu/0J
+ GJpTV9V5KXb5QKjJM4pr5I0cInsx/rwrXhdJUd19inWEpk4rv6lZ5r2lk2ia2vktuxYIj4tETxv
+ ZdkI2LtRrq/cJEt6uPoUY865s8zYCVfGnmMBVZENEWqQW59BeT8rS8rIeYzek5bG3m32PpxS713
+ un7tHBQbO4Q4+abfqmsTlUVxmVCOlJI+ZIsx0lnTCFwcr1c2iB94PVTFYlt0aP20W7SUMUE1cPs
+ OfpE1F2g2NvFnSi8KnUiDm6uB+nPlCtxv1rpkzpZU495f4ena3VZnPzpr32UfGunhvLbb5FiNnc
+ lKO0BEAeZgXqN0vfnLtE4TaO1Tx+oqz9C/+nLnG3iHueS2yfJECoBQIK2Htvqa++7uLqliGcxGl
+ eaLdsKcahu1byK1lYzEvsc8LuWmz8yWsZNoDGf10hpsgXv/CNOtcgwKUnMG2RNh0T+bA7K69LUt
+ nX2SJ6OK76oKaAA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Stat-Signature: jehmrf8sq1tprm9b1h3qqjgwmyzgmc3n
+X-Stat-Signature: 6gen4gabqj9i8d8z74ta3euxug8fz96e
 X-Rspam-User:
-X-Rspamd-Queue-Id: DF11E14000C
+X-Rspamd-Queue-Id: 6D7D7A001C
 X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796827984-985460
-X-HE-Meta: U2FsdGVkX18UPzU9IFuzXS1LCiwxgpJC5rwpPWck43mDTxbfzJ2UyVGdHvxflUuwGy2tM49PMz/y0tCczxaOukzovpa/vmc9OXYwgeDbYV9Hjk49TtGaT2Qqyl91DI7x8fs2udsk7BhALnFSbR8UEVZUbkaRrKn7t26rm+HjHaauSQ6OLwgs3XOKXwzYSMQNSuuxrhsbRuP8NzjerNDskmJ1b0nbpVH9HOuevVF6l3ZccmcCjFN315ZJpBDL0e27sUyMFo/jG9QOPbQRFMPtVsi/nhT51gOZAqSOfHbQW3ZqvHSE5Ozis+UszgXgYCgr7QTcwm0qyECp3tK131qJcdx404jIduWiFCR4dHw0V19GBG7EFVeZQIKlgtQR+Q4XvcPr5esZuUTlRCLMyDGv+wEf0hnaGEO0D7eT19UbvZCP/25Akhc+wJZp9aq14KYKF28E6zeY2SrNobwMThM5mx181o3Pe+f6JYHAMlr/a7BtibytuOwWNc6mUZ3p4pQZxVqYw9emNte+z0h8026q/udBOXiqUiZgCOcHB2D14qpuapEdspt02fWsbKUPcGnm4icldst9G+6XuEFpBLng/zjqJ97yavA5ZV1VTZwKIY09BHH0PljkEyOQKpRYdNUWLWLwUdU/VtwwT1BbL7OOTMZ2fbpsJMvzPrmZfNfzqpTk9UwkSfAX94mYfejii5e0QXOiYsPv/CRyd6KoCPh6+z2fBGW9CIdd2/uaj4VUMqB0bf2qO1E2NDdmKKaEzA/TAaba4pEMIxp5xkweofNLnrpymoW7P0vnF2NjPjV6SGDk0M95XTmL9JwUZfcy+XCBXfHzEDpM+bXeZNUw98u6NccxbL4I70ygfrpsNB1exHLxZKOq9JGlQdBLtPhjc0V+okx1xPDn/cMuq45ahVJGMrsFxYQBuSn4RRHWWSeVSBUaElABwVXPZaymTY3iXbzJbECK0zpfiCaMk0DUpsw
- xYiuCzjA
- /O/pClRy/EiZJnUOtowoSb8LgUYLfDDMp0366aNMC1P10nFfcmF4aM+fkQ2rK+GEzPBs5nflmmFcadZRKqZfTmvhtwolTJRdZpuO4iuspJWwWmeNq11qFAR8OoQ2s0M/alZAqIz3A7LIhnP5NYfRhyEn+gnciaxf9cC6OV+Oe1dS+nYJa5FKncQ8n6IzN4njWAERbuBqazO5xaftqYkHJx8Aa/C0xQtwQ0Ffx++fiTpG6zrvCDy+4j9rLInAT/qytaZpbr6Ch6k9bF3dZVYwLxAINGm2Got7/EBX0vv9mW06u5WmYu6Eeas6n39vlw8WDqOyuXsAp2VstY5VZkquQOyb37dNjG+wKg4jItTXip/M3UVunP/wNSsHaGk6qzsp7wS55354T34pcrDdc9G0zeBgSf8k2AL+PTxXfvTXzz/YgyoLd/WocYH6Q2UCAzME9iPfKDb6oYBPILnCt5n2bqlpTHbh+2JolBsmHc1MfHNAjoKH/0sr3yHKUeg==
+X-HE-Tag: 1796827988-158757
+X-HE-Meta: U2FsdGVkX19W7BQ3QT38qzUHo/jKeRD2rU30lZx7iUrrF+Ypedz+Ij+Q7kbJEfuzI4hAJXds1n3bTK9DsgA2yPc5hb0fwNcHl8WwF3DklNSxlBJLWNhe4jC0jL+GEIrkPXo7POCDLZZEx/Q0ZBsulyR6tsErBoAGvM1NeVWhgWms+hbyi1RcCkOSKCb4BZo43T8LE7djYjDznB3wDW5sEO/RA5Vok2WaHUEWt5KDZGwccJ8lrWl08e8aG/Vk4IktRsS7MP246VMWJIVmHJpYQRgBst3rBFdbzHPy329fuNF6Kn6jIZVgZ6bHMDLhF6BkPAujh/+zD0Q1fjbIWqIHglovqCu1gGACMlCntRgxRO+yQCF9yXHTkGWUU3R3UGJ70St7qZq2gm/An881fPNvhzSfmhWVMvGK1Fyb5ZfoPU04msiZOZuqBSoPiit/cT7hBxQtpbot0+mbvvPakN2Or/K/U7JaxCXgCH2GCUsaXZJ5QMAzTaCAiiXh2CzzTw12GFcWCpCr9QSCidBYq9V9kVFzv8vhOinrX/ssUYuS8Jnh7J6VWXxfJavk6+f3lqs36fk6mMDE5Lhbr0UG94i7xpAbaqhcIEqEfGPIG992kvdSixss80i3Ue8LBL9aBGii72Mr7PlmocF1g9RrIZ63pFjyRY00o4ZNgyI69redYyHH9Nz10VKPyE3NHtxfOypaJGkVgLAz+A8nOt9ShJlKamy43T9JC+SrA0M+P7QmN9WyrEYA3BT2WWoCgSuQ+EdgypoN/KAxI+n67XQf1wNStvETMpR8c0Diez7rloPi6bW5S4NiUcKxGPtXIMq+heLv+C8I/DEy4xi52oHGqMIsmpBWB6Q22QHQPHzww7MJ4JkphjDmBQrrG15bX7IEp+r4ystXfstlQMymQ1ZcS17lNVwwvRyNWHBLsq/yxcIuHnnIGkhqPRHP+oHs87jQ+GH/1rSFjm0Fl12RJOGSGQe
+ YR1410+h
+ Nx84LzM7Lj82okLp9DZvUZLY3az8WzPxz1qvYRUrKMkp2d8/vryrVSkwG+LASk1lyVn6sqAfgKhpvH7PcTx1NhT/e0sr5VTdNiVBHZ8ka+0tIdCWqblqGHaFiqQIdOuER3CsnT0GbU6j4EgRJuJF9uIwbbiymWip4uKTeHiCwCC3naU94Qh1Ql9sY2fsV4kTNk0R7B00VQ2O9YVopb55pyTT26gB1x8VLQAgS52tmqZV/ns8j3+CCRsyxG0Ie2YbhjLhmxvMOOymStTdSXJrQxXU3k9CR8Xrw1RcfZrOJfH9IZ4TpdzSa1ahI0TE7iCzQov5caZc4xE64x0Z93K6bKd+yTbgGepKaJV7ZLWWKFXp07iwNFxgm0QECo5ZNKataUC2WRyrSgAuR+NCHBEGIWaUSZz3awut1Sk4D1Lt5po3XvihJNDsKPv7z8FZOLAzXU2HBC/TnsKJrfUdJ/b10qmQbRjOm/zwqBHCDGmmMCjKKgOVHK3teUkm+OSU+vbef7MnKRTYPkvZgtCn9uU69Fjt7cILQcXs53AnzxSUlZLOK8LaJHqKd4R9PehQDDg7Y+nBySEVyYXna6WSK3j5ixe4svbONzjv1Vfs2sJ/qdGudHlsE18RX+6VD9A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,186 +118,407 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-perf_read() copies the values to userspace with the mutex of the
-event's context held. If that faults the mutex is held for as long as
-the fault takes. With a buffer in a mapping of a file on a FUSE
-filesystem or in a range registered with userfaultfd it's the caller who
-decides how long that is:
+From: Peter Zijlstra <peterz@infradead.org>
 
-  locks held by perf-reader/212:
-   #0: (&ctx->mutex){+.+.}-{4:4}, at: perf_event_ctx_lock_nested+0x18f/0x360
+Christian Brauner <brauner@kernel.org> says:
 
-Since commit 2e498d0a74e5 ("perf: Add support for event removal on
-exec") perf_event_exec() takes that mutex whenever the task has a perf
-context. And begin_new_exec() calls it with exec_update_lock held. So an
+Peter posted this as a diff without a commit message (cf. [1]). So the
+commit message is mine. What I changed in his diff is listed at the end.
+
+PERF_EVENT_IOC_SET_FILTER parses the address filters with the mutex of
+the event's context held. A filter can name a file and the parser looks
+that file up with kern_path(). So the mutex is held for as long as the
+lookup takes and on a FUSE filesystem it's the caller who decides how
+long that is.
+
+perf_event_exec() takes that mutex with exec_update_lock held. So an
 exec of the task the event counts for hangs past the point of no return
-until the fault is resolved. It can't be killed either:
+until the lookup is done and can't be killed. And everyone who needs the
+exec_update_lock of the task waits with it.
 
-  locks held by exec-task/211:
-   #0: (&sig->cred_guard_mutex){+.+.}-{4:4}, at: bprm_execve+0xb7/0x1400
-   #1: (&sig->exec_update_lock){++++}-{4:4}, at: begin_new_exec+0xa4b/0x2df0
-   #2: (&ctx->mutex){+.+.}-{4:4}, at: perf_event_exec+0x17e/0xe40
+It gets worse. Since commit 6255da28d4bb ("proc: protect
+ptrace_may_access() with exec_update_lock (FD links)") looking up
+/proc/<pid>/exe takes the exec_update_lock of the task. So with such a
+file in a filter the ioctl takes the two locks the other way round:
 
-  task:exec-task       state:D pid:211
+  WARNING: possible circular locking dependency detected
+  ------------------------------------------------------
+  perf-addr-filte/113 is trying to acquire lock:
+  (&sig->exec_update_lock){++++}-{4:4}, at: call_proc_get_link+0x4f/0x110
+
+  but task is already holding lock:
+  (&ctx->mutex){+.+.}-{4:4}, at: perf_event_ctx_lock_nested+0xb2/0x200
+
+         CPU0                    CPU1
+         ----                    ----
+    lock(&ctx->mutex);
+                                 lock(&sig->exec_update_lock);
+                                 lock(&ctx->mutex);
+    rlock(&sig->exec_update_lock);
+
+and an exec of the task deadlocks with it:
+
+  task:exec-task       state:D pid:114
   Call Trace:
-   __schedule+0x1691/0x4b00
-   schedule+0xe0/0x2e0
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
    schedule_preempt_disabled+0x11/0x20
-   __mutex_lock+0x6d7/0x2700
-   perf_event_exec+0x17e/0xe40
-   begin_new_exec+0x1c1e/0x2df0
-   load_elf_binary+0x340/0x4af0
-   bprm_execve+0x772/0x1400
-   do_execveat_common.isra.0+0x3d9/0x540
-   __x64_sys_execve+0x8c/0xc0
+   __mutex_lock+0x7bf/0x11f0
+   perf_event_exec+0xb9/0x640
+   begin_new_exec+0x622/0xf90
+   load_elf_binary+0x12a/0x1990
+   bprm_execve+0x39d/0x870
+   do_execveat_common.isra.0+0x165/0x180
+   __x64_sys_execve+0x38/0x50
    do_syscall_64+0x110/0x600
    entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-And everyone who needs the exec_update_lock of the task waits with it.
-Since commit 6650527444da ("proc: protect ptrace_may_access() with
-exec_update_lock (part 1)") that includes a read of /proc/<pid>/stat:
-
-  task:stat-reader     state:D pid:214
+  task:paf-setter      state:D pid:116
   Call Trace:
-   __schedule+0x1691/0x4b00
-   schedule+0xe0/0x2e0
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
    schedule_preempt_disabled+0x11/0x20
-   rwsem_down_read_slowpath+0x5cc/0x10c0
-   down_read_killable+0xf1/0x5f0
-   do_task_stat+0x13b/0x2870
-   proc_single_show+0x110/0x1d0
-   seq_read_iter+0x2e4/0x1280
-   seq_read+0x29b/0x550
-   vfs_read+0x171/0xb20
-   ksys_read+0x111/0x250
+   rwsem_down_read_slowpath+0x186/0x5f0
+   down_read_killable+0x78/0x1b0
+   call_proc_get_link+0x4f/0x110
+   proc_pid_get_link+0x3c/0x70
+   pick_link+0x52b/0x640
+   step_into_slowpath+0x16a/0x3a0
+   path_lookupat+0x169/0x2e0
+   filename_lookup+0x124/0x230
+   kern_path+0x2c/0x50
+   _perf_ioctl+0xbd9/0xea0
+   perf_ioctl+0x50/0x90
+   __x64_sys_ioctl+0xb4/0x100
    do_syscall_64+0x110/0x600
    entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-The values are gathered in a kernel buffer anyway. So hand that buffer
-to perf_read() and copy it out after the mutex has been dropped. What a
-read returns goes into a struct on the stack of perf_read() that the
-helpers fill in.
+Note that the filter never contains a procfs file. kern_path() follows
+/proc/<pid>/exe to the binary and the parser wants a regular file. IOW,
+procfs is only walked through and exec_update_lock is taken in the
+middle of that walk.
 
-Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
+The parser doesn't need the mutex. So parse the filters in perf_ioctl()
+before the mutex is taken and only validate and install them with the
+mutex held. The filter of a tracepoint doesn't need the mutex either. So
+set it from there as well instead of dropping the mutex for it in the
+middle of the ioctl.
+
+The parser bumped the event's count of file based filters as it went
+along and looked at event->ctx->task. Count the file based filters when
+the new filters are installed and test PERF_ATTACH_TASK instead.
+
+This also makes the count exact. It was only ever reset when a set of
+filters was refused. So once an event had a file based filter every
+later set took the mmap lock of the task and for a task without an mm
+the new ranges were never written.
+
+I fixed five things in Peter's diff:
+
+- perf_event_set_filter() checks has_addr_filter() again before it
+  calls ->addr_filters_validate(). Only intel_pt and coresight have that
+  method so every other event ended up calling a NULL pointer.
+
+- perf_addr_filters_splice() uses list_splice_init(). perf_ioctl() frees
+  what is left on its list after the ioctl and with list_splice() that
+  was the filters that had just been installed.
+
+- perf_event_is_tracing() is only declared with CONFIG_EVENT_TRACING.
+
+- perf_ioctl() reads event->attach_state with READ_ONCE().
+  perf_event_itrace_started() updates it without ctx->mutex.
+
+- perf_ioctl() only parses the filters of an event that has address
+  filters. Every other event ended up with an error from the parser or
+  from the lookup instead of EINVAL.
+
+I also rebased it on top of commit 037a68742191 ("perf/core: Check
+perf_allow_kernel() in PERF_EVENT_IOC_SET_FILTER") and carried the check
+over to where the filter of a tracepoint is set now.
+
+[1]: https://lore.kernel.org/r/20261127091852.GD83911@noisy.programming.kicks-ass.net
+
+Fixes: 6255da28d4bb ("proc: protect ptrace_may_access() with exec_update_lock (FD links)")
 Cc: stable@vger.kernel.org
-Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+Suggested-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Co-developed-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- kernel/events/core.c | 43 +++++++++++++++++++++++++------------------
- 1 file changed, 25 insertions(+), 18 deletions(-)
+ kernel/events/core.c | 157 +++++++++++++++++++++++++++------------------------
+ 1 file changed, 83 insertions(+), 74 deletions(-)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 365fe0e38ae4..45b160eef6f6 100644
+index 45b160eef6f6..319bd0aed7d6 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -6196,8 +6196,15 @@ static int __perf_read_group_add(struct perf_event *leader,
- 	return ret;
- }
+@@ -6643,16 +6643,24 @@ static inline bool is_perf_file(struct fd f)
  
--static int perf_read_group(struct perf_event *event,
--				   u64 read_format, char __user *buf)
-+/* What a read of an event returns, filled in with ctx->mutex held. */
-+struct perf_read_buf {
-+	size_t	count;		/* room in the buffer of the reader */
-+	u64	values[5];	/* a single event */
-+	u64	*group_values;	/* PERF_FORMAT_GROUP, allocated */
+ static int perf_event_set_output(struct perf_event *event,
+ 				 struct perf_event *output_event);
+-static int perf_event_set_filter(struct perf_event *event, void __user *arg);
++static int perf_event_set_filter(struct perf_event *event, struct list_head *filters);
+ static int perf_copy_attr(struct perf_event_attr __user *uattr,
+ 			  struct perf_event_attr *attr);
+ static int __perf_event_set_bpf_prog(struct perf_event *event,
+ 				     struct bpf_prog *prog,
+ 				     u64 bpf_cookie);
+ 
+-static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned long arg)
++struct perf_ioctl_ctx {
++	unsigned int cmd;
++	unsigned long arg;
++	struct list_head filters;
 +};
 +
-+static int perf_read_group(struct perf_event *event, u64 read_format,
-+			   struct perf_read_buf *rb)
++static long _perf_ioctl(struct perf_event *event, struct perf_ioctl_ctx *ctx)
  {
- 	struct perf_event *leader = event->group_leader, *child;
- 	struct perf_event_context *ctx = leader->ctx;
-@@ -6226,23 +6233,20 @@ static int perf_read_group(struct perf_event *event,
+ 	void (*func)(struct perf_event *);
++	unsigned long arg = ctx->arg;
++	unsigned int cmd = ctx->cmd;
+ 	u32 flags = arg;
  
- 	mutex_unlock(&leader->child_mutex);
+ 	if (event->state <= PERF_EVENT_STATE_REVOKED)
+@@ -6703,7 +6711,7 @@ static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned lon
+ 	}
  
--	ret = event->read_size;
--	if (copy_to_user(buf, values, event->read_size))
--		ret = -EFAULT;
--	goto out;
-+	rb->group_values = values;
-+	return event->read_size;
+ 	case PERF_EVENT_IOC_SET_FILTER:
+-		return perf_event_set_filter(event, (void __user *)arg);
++		return perf_event_set_filter(event, &ctx->filters);
  
- unlock:
- 	mutex_unlock(&leader->child_mutex);
--out:
- 	kfree(values);
- 	return ret;
+ 	case PERF_EVENT_IOC_SET_BPF:
+ 	{
+@@ -6762,10 +6770,23 @@ static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned lon
+ 	return 0;
  }
  
--static int perf_read_one(struct perf_event *event,
--				 u64 read_format, char __user *buf)
-+static int perf_read_one(struct perf_event *event, u64 read_format,
-+			 struct perf_read_buf *rb)
- {
- 	u64 enabled, running;
--	u64 values[5];
-+	u64 *values = rb->values;
- 	int n = 0;
- 
- 	values[n++] = __perf_event_read_value(event, &enabled, &running);
-@@ -6255,9 +6259,6 @@ static int perf_read_one(struct perf_event *event,
- 	if (read_format & PERF_FORMAT_LOST)
- 		values[n++] = atomic64_read(&event->lost_samples);
- 
--	if (copy_to_user(buf, values, n * sizeof(u64)))
--		return -EFAULT;
--
- 	return n * sizeof(u64);
- }
- 
-@@ -6278,7 +6279,7 @@ static bool is_event_hup(struct perf_event *event)
-  * Read the performance event - simple non blocking version for now
-  */
- static ssize_t
--__perf_read(struct perf_event *event, char __user *buf, size_t count)
-+__perf_read(struct perf_event *event, struct perf_read_buf *rb)
- {
- 	u64 read_format = event->attr.read_format;
- 	int ret;
-@@ -6291,14 +6292,14 @@ __perf_read(struct perf_event *event, char __user *buf, size_t count)
- 	if (event->state == PERF_EVENT_STATE_ERROR)
- 		return 0;
- 
--	if (count < event->read_size)
-+	if (rb->count < event->read_size)
- 		return -ENOSPC;
- 
- 	WARN_ON_ONCE(event->ctx->parent_ctx);
- 	if (read_format & PERF_FORMAT_GROUP)
--		ret = perf_read_group(event, read_format, buf);
-+		ret = perf_read_group(event, read_format, rb);
- 	else
--		ret = perf_read_one(event, read_format, buf);
-+		ret = perf_read_one(event, read_format, rb);
- 
- 	return ret;
- }
-@@ -6307,6 +6308,7 @@ static ssize_t
- perf_read(struct file *file, char __user *buf, size_t count, loff_t *ppos)
++#ifdef CONFIG_EVENT_TRACING
++static inline bool perf_event_is_tracing(struct perf_event *event);
++#endif
++static void free_filters_list(struct list_head *filters);
++static int
++perf_event_parse_addr_filter(int event_node, bool event_task, char *fstr,
++			     struct list_head *filters);
++
+ static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
  {
  	struct perf_event *event = file->private_data;
-+	struct perf_read_buf rb = { .count = count };
  	struct perf_event_context *ctx;
- 	int ret;
++	struct perf_ioctl_ctx ic = {
++		.cmd = cmd,
++		.arg = arg,
++		.filters = LIST_HEAD_INIT(ic.filters),
++	};
+ 	long ret;
  
-@@ -6315,9 +6317,14 @@ perf_read(struct file *file, char __user *buf, size_t count, loff_t *ppos)
+ 	/* Treat ioctl like writes as it is likely a mutating operation. */
+@@ -6773,10 +6794,45 @@ static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 	if (ret)
  		return ret;
  
++	if (cmd == PERF_EVENT_IOC_SET_FILTER) {
++		int cpu = READ_ONCE(event->cpu);
++		int node = cpu == -1 ? NUMA_NO_NODE : cpu_to_node(cpu);
++		bool task = READ_ONCE(event->attach_state) & PERF_ATTACH_TASK;
++		char *filter_str __free(kfree) =
++			strndup_user((void __user *)arg, PAGE_SIZE);
++
++		if (IS_ERR(filter_str))
++			return PTR_ERR(filter_str);
++
++#ifdef CONFIG_EVENT_TRACING
++		if (perf_event_is_tracing(event)) {
++			ret = perf_allow_kernel();
++			if (ret)
++				return ret;
++
++			return ftrace_profile_set_filter(event, event->attr.config,
++							filter_str);
++		}
++#endif
++		/*
++		 * The ranges are allocated when the pmu has address filters
++		 * and stay until the event is freed.
++		 */
++		if (!event->addr_filter_ranges)
++			return -EINVAL;
++
++		ret = perf_event_parse_addr_filter(node, task, filter_str,
++						   &ic.filters);
++		if (ret)
++			return ret;
++	}
++
  	ctx = perf_event_ctx_lock(event);
--	ret = __perf_read(event, buf, count);
-+	ret = __perf_read(event, &rb);
+-	ret = _perf_ioctl(event, cmd, arg);
++	ret = _perf_ioctl(event, &ic);
  	perf_event_ctx_unlock(event, ctx);
  
-+	/* The copy can sleep in a page fault. Don't hold ctx->mutex for it. */
-+	if (ret > 0 && copy_to_user(buf, rb.group_values ?: rb.values, ret))
-+		ret = -EFAULT;
++	free_filters_list(&ic.filters);
 +
-+	kfree(rb.group_values);
  	return ret;
  }
  
+@@ -12008,9 +12064,8 @@ void perf_bp_event(struct perf_event *bp, void *data)
+  * Allocate a new address filter
+  */
+ static struct perf_addr_filter *
+-perf_addr_filter_new(struct perf_event *event, struct list_head *filters)
++perf_addr_filter_new(int node, struct list_head *filters)
+ {
+-	int node = cpu_to_node(event->cpu == -1 ? 0 : event->cpu);
+ 	struct perf_addr_filter *filter;
+ 
+ 	filter = kzalloc_node(sizeof(*filter), GFP_KERNEL, node);
+@@ -12053,8 +12108,17 @@ static void perf_addr_filters_splice(struct perf_event *event,
+ 	raw_spin_lock_irqsave(&event->addr_filters.lock, flags);
+ 
+ 	list_splice_init(&event->addr_filters.list, &list);
+-	if (head)
+-		list_splice(head, &event->addr_filters.list);
++	event->addr_filters.nr_file_filters = 0;
++
++	if (head) {
++		struct perf_addr_filter *filter;
++
++		list_splice_init(head, &event->addr_filters.list);
++		list_for_each_entry(filter, &event->addr_filters.list, entry) {
++			if (filter->path.dentry)
++				event->addr_filters.nr_file_filters++;
++		}
++	}
+ 
+ 	raw_spin_unlock_irqrestore(&event->addr_filters.lock, flags);
+ 
+@@ -12204,7 +12268,7 @@ static const match_table_t if_tokens = {
+  * Address filter string parser
+  */
+ static int
+-perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
++perf_event_parse_addr_filter(int event_node, bool event_task, char *fstr,
+ 			     struct list_head *filters)
+ {
+ 	struct perf_addr_filter *filter = NULL;
+@@ -12231,7 +12295,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ 
+ 		/* filter definition begins */
+ 		if (state == IF_STATE_ACTION) {
+-			filter = perf_addr_filter_new(event, filters);
++			filter = perf_addr_filter_new(event_node, filters);
+ 			if (!filter)
+ 				goto fail;
+ 		}
+@@ -12317,7 +12381,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ 				 * different processes.
+ 				 */
+ 				ret = -EOPNOTSUPP;
+-				if (!event->ctx->task)
++				if (!event_task)
+ 					goto fail;
+ 
+ 				/* look up the path and grab its inode */
+@@ -12328,11 +12392,8 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ 
+ 				ret = -EINVAL;
+ 				if (!filter->path.dentry ||
+-				    !S_ISREG(d_inode(filter->path.dentry)
+-					     ->i_mode))
++				    !S_ISREG(d_inode(filter->path.dentry)->i_mode))
+ 					goto fail;
+-
+-				event->addr_filters.nr_file_filters++;
+ 			}
+ 
+ 			/* ready to consume more filters */
+@@ -12361,9 +12422,8 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ }
+ 
+ static int
+-perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
++perf_event_set_filter(struct perf_event *event, struct list_head *filters)
+ {
+-	LIST_HEAD(filters);
+ 	int ret;
+ 
+ 	/*
+@@ -12375,71 +12435,20 @@ perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
+ 	if (WARN_ON_ONCE(event->parent))
+ 		return -EINVAL;
+ 
+-	ret = perf_event_parse_addr_filter(event, filter_str, &filters);
+-	if (ret)
+-		goto fail_clear_files;
++	if (!has_addr_filter(event))
++		return -EINVAL;
+ 
+-	ret = event->pmu->addr_filters_validate(&filters);
++	ret = event->pmu->addr_filters_validate(filters);
+ 	if (ret)
+-		goto fail_free_filters;
++		return ret;
+ 
+ 	/* remove existing filters, if any */
+-	perf_addr_filters_splice(event, &filters);
++	perf_addr_filters_splice(event, filters);
+ 
+ 	/* install new filters */
+ 	perf_event_for_each_child(event, perf_event_addr_filters_apply);
+ 
+-	return ret;
+-
+-fail_free_filters:
+-	free_filters_list(&filters);
+-
+-fail_clear_files:
+-	event->addr_filters.nr_file_filters = 0;
+-
+-	return ret;
+-}
+-
+-static int perf_event_set_filter(struct perf_event *event, void __user *arg)
+-{
+-	int ret = -EINVAL;
+-	char *filter_str;
+-
+-	filter_str = strndup_user(arg, PAGE_SIZE);
+-	if (IS_ERR(filter_str))
+-		return PTR_ERR(filter_str);
+-
+-#ifdef CONFIG_EVENT_TRACING
+-	if (perf_event_is_tracing(event)) {
+-		ret = perf_allow_kernel();
+-		if (!ret) {
+-			struct perf_event_context *ctx = event->ctx;
+-
+-			/*
+-			 * Beware, here be dragons!!
+-			 *
+-			 * the tracepoint muck will deadlock against ctx->mutex,
+-			 * but the tracepoint stuff does not actually need it.
+-			 * So temporarily drop ctx->mutex. As per
+-			 * perf_event_ctx_lock() we already have a reference on
+-			 * ctx.
+-			 *
+-			 * This can result in event getting moved to a different
+-			 * ctx, but that does not affect the tracepoint state.
+-			 */
+-			mutex_unlock(&ctx->mutex);
+-			ret = ftrace_profile_set_filter(event,
+-							event->attr.config,
+-							filter_str);
+-			mutex_lock(&ctx->mutex);
+-		}
+-	} else
+-#endif
+-	if (has_addr_filter(event))
+-		ret = perf_event_set_addr_filter(event, filter_str);
+-
+-	kfree(filter_str);
+-	return ret;
++	return 0;
+ }
+ 
+ /*
 
 -- 
 2.53.0
