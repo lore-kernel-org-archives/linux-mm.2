@@ -1,113 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DA0C60A261D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:50:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C000606A6A0
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fm8stwZd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrQSaJDV
 Received: by kanga.kvack.org (Postfix)
-	id 9603C6B05B1; Wed,  9 Dec 2026 11:50:39 -0500 (EST)
+	id 4594D6B05B4; Wed,  9 Dec 2026 11:51:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 936FA6B05B4; Wed,  9 Dec 2026 11:50:39 -0500 (EST)
+	id 430C36B05B5; Wed,  9 Dec 2026 11:51:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 826F76B05B5; Wed,  9 Dec 2026 11:50:39 -0500 (EST)
+	id 347936B05B6; Wed,  9 Dec 2026 11:51:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 58AB36B05B1
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:50:39 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id CF2CD1C36FC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:50:38 +0000 (UTC)
-X-FDA: 85525033356.10.004169E
+	by kanga.kvack.org (Postfix) with ESMTP id 030036B05B4
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:51:42 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7840216045F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:51:42 +0000 (UTC)
+X-FDA: 85525036044.09.FB504FA
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id E874F180010
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:50:36 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fm8stwZd;
-	spf=pass (imf16.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	by imf08.hostedemail.com (Postfix) with ESMTP id D1DB1160013
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:51:40 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UrQSaJDV;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796835037;
-	b=XrqTq/ayGux98Bzaa0RoAHqKmXp3LwqLHOrKvbtEMq46j9m0iYeuZmIJByBhGvxfzdd4wd
-	MYb3fejR8XexidHhdUdpT5sg58scN6spJnUnP/3AnomfeS4tRu+Y0zy0wd1HD4kMLtJWMn
-	gwlh2fdJY0CvjbIhpnBygC7AbW7ULTQ=
+	t=1796835100;
+	b=7op+DjXZkZaLfBSdTCrThv9gaUbrb3f9btHVUhqSPiAnikqHRpQlKfTAp2xl1pZ+VYe948
+	hAU8XIojXth9Z7dAJSbFtRg/Y0HxGn5IyLB8JUFYifU7tg1cxWOlPL7Wu7auQKbI/U4nLy
+	tnFkDX8+j9dc8sQC3xNjWljoNRTDZ0Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796835037;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796835100;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pP8XejYVfU4xPcSAr7NDR4m21/TReirMJ6McI5nDC5w=;
-	b=SuZgv1PJXJxCh1jSBHxg32WVvVd1G4ZeBefoWa/PDIq6wSRt3vfcbJt13ynnDZWwPOmmM4
-	/58pnO14zuaA14B3tCAOIixZtBDM325tn0uTlTFVqdar4FIi63KxqD25L1t1AxQzfDfKm6
-	Wt5byHok05y5DufNmM4ZIr5XvFStzHU=
+	bh=zX1Grpyh4Kz7ZTt0CsMUHNqDNM5rIJLuDqFoQGBPhX8=;
+	b=0V8UVaEWwCrhMIIrYQH9WmhIPUJG+jcKSGbQI6BmKnasdAQmMPhdy+gX2ph5KUdpYAOsy/
+	gFs++lQ+E4Z9kjpYfxPKMSXeY6yPZUxmaS4Aw6/StxnTI4XSGQJj/qVhePAjUlzvaRgdzF
+	QeqtLh0p8m8mGOVKk3rqaXkpsevEKLk=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fm8stwZd;
-	spf=pass (imf16.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UrQSaJDV;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 31DAC626C6
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:50:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDA7C1F00AC9
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:50:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5B336611D0;
+	Wed,  9 Dec 2026 16:51:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2931F00936;
+	Wed,  9 Dec 2026 16:51:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835035;
-	bh=pP8XejYVfU4xPcSAr7NDR4m21/TReirMJ6McI5nDC5w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Fm8stwZdC4k+7XnKJIK9mZxlrXvDY3Q0q3vcj99pgNaSLynYaabINebSTexvJ2k0d
-	 zanFLZkluxPmXY7UFUYxPSUJpKQ+ZpQjg9N32u3ZEND4QrvthmTRiOott44fyQM544
-	 0cNKDDeKaXVbm2NyZADkjqprUCayGxrWQU6I/NNiuXVQgMjsVuDA5yQTmSM2rG1CM+
-	 cdgK0w7HZYzDFrE0ZJ833g4LKDBSdcZ7Uil0H5Ii71P8CEYtCUnIexcNIur6F8kEUa
-	 3eFEWmzjQzStbhHeWRRhJxelTdOHzAr8gpu61gx6/wyazrHhW4nECAiC74Ccuy2gDn
-	 bEZJ7IB98/OKg==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5545be0390so161395566b.2
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 08:50:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHdzWd4uYzHXZmo/QRAYS5w7jg908TS/xfwnoxG/icPX6Y7HcSRBmw1kF2jhVqQDUzr4a59Mv8gfA==@kvack.org
-X-Gm-Message-State: AB4q+uGpztWr1Z9gggggEUHCxy/Fkk9afLtTYjCRkHO30jQsR13UA4WQ
-	kJ5p53Pn3A2Zq5Z981tBaYgSqqibeWLuYxuHiewCUI6Y+BLbIOdSh6kwnpAFvM8x+gUCjlAHK8U
-	THtA4Wp6bCVGUNUg7R7aI2pb+S3WS+Fo=
-X-Received: by 2002:a17:907:658f:b0:c52:51aa:46bf with SMTP id
- a640c23a62f3a-c55966b5797mr259536266b.36.1796835034793; Wed, 09 Dec 2026
- 08:50:34 -0800 (PST)
+	s=k20260515; t=1796835100;
+	bh=zX1Grpyh4Kz7ZTt0CsMUHNqDNM5rIJLuDqFoQGBPhX8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UrQSaJDVEcTCnyOw8G7ul7I0oA1vaTOP+mmGBJpceP8upitA/G4bTee+kAdjb7Ayg
+	 bqh7Vpp7gqauv3voYbga5LXHaPXjSVnG5Od4j4ipPgAZn/YwDBk06AatbxUoJ4jH+N
+	 61vx04YtCKmmxhtb78+C5YIL5OfjIG3F0McKho0tNmds2uigddOKbt+Dw3cnkR5EA3
+	 UzCsfpycDdcEBU8gF5+u3+xXVlLDez9UAgVPU4H8pDSbRX8XnpUWxfBc9lZm5tidYi
+	 atPV0OeZH8zDoCup0eLbDm7yCVqA5mbrnj2VoCakYNlK7BaDtp2Cm9LQB6fMAMj/nB
+	 PbfpjfR72RdIg==
+Message-ID: <sashiko-outbox-259194@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 6/9] uaccess: Fail user nofault helpers quietly when
+ current->mm is NULL
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Houghton" <jthoughton@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Arnd Bergmann" <arnd@arndb.de>
+Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Jim
+ Mattson" <jmattson@google.com>, "Jens Axboe" <axboe@kernel.dk>,
+ =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>, "David
+ Laight" <david.laight.linux@gmail.com>, "David Hildenbrand" <david@kernel.org>, "Chris
+ Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh
+ Nguyen" <dinguyen@kernel.org>, "Simon Schuster" <schuster.simon@siemens-energy.com>, "David
+ Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+In-Reply-To: <20261209163830.476066-7-jthoughton@google.com>
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-7-jthoughton@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209081416.1152860-1-alex@ghiti.fr>
-In-Reply-To: <20261209081416.1152860-1-alex@ghiti.fr>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 9 Dec 2026 08:50:21 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zN6T3U+tV8TStCf24_8Wge5aD8V3GtcW0Xc55SP3Ah2iw@mail.gmail.com>
-X-Gm-Features: Aa3M54rVTv5Wr9AnjnvHY22ZNK1pkFFNr87_vX_cMfR8hq4lu1KiBq4R4-i5xN4
-Message-ID: <CAO9r8zN6T3U+tV8TStCf24_8Wge5aD8V3GtcW0Xc55SP3Ah2iw@mail.gmail.com>
-Subject: Re: [PATCH v6] mm: zswap: don't evaluate a refault for the writeback folio
-To: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 16:51:38 +0000
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: E874F180010
-X-Stat-Signature: 75dpncjtdbuxckwbzc59b4979bpqk54g
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: D1DB1160013
+X-Stat-Signature: tio41qjazbe4oqk8purufnnjgiskfxqi
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796835036-36780
-X-HE-Meta: U2FsdGVkX19ZNxWK6VcGMkweR2sALpVr8pgy2UXTJvgkxNgIjH+gH46zHl2M8PSHAxnu5vmIu2fGMo1DWDnD6dZ6t5MGPsxCvHFE6pWMSGW8ojWD/LmtEv+xEjPe+4lAliNvqMvaJjOIQjt6YkBnu+RbnGP/KoUXH1TQGFU6puPk5SoowVFDYPF5Z0J1eDch+knMH3jxiuCOmY1mi2DFkeYaxg72ZhDAcIDNfZ2G+sAV/64Mr5Pe5Pa1jVxTf2tK+9MAsFoC222TDqnzhjpbLUfSvtTif88UhskFSQ8ONZL8go/1WTAuXf0dBY5LRTx7Y1dA3fIEAICtlZKpm7hIpIu6ii+nr3pbpQWZXq8puEnuXKfuGhbk2e7Rd5Tz+byZHHXX7zK5npHh6XEIasSXbiwN5hwKgSuEzT+6AdfrDX0wNPoJhb7BUHZmbKD6Y+3GMQWwa/n2zkPr55uvLZXSfHdeuu5cAQzlxoFm7CwCEM1Jz8LKiocLBq3h4Lvem1PB9PiG9q+UhhwXflZkpX2/MgcgsY7iVU4T8Dy5OhaMjklAMndN1/2TljaIADQqlXXTKDnYWlHr0kOqUKvWIDX0+1iZWdSaBEcs+hD+HexGZ/NgG+1mV350xxUBbKnecSieMJHYq8nglkQJW8GnvZtwc/3QSeOQY0UdQ/R3NIyjMIAFXcsfS3gngBfT3NpVaJzCCa8fe7NrhYNB9Vvuj2NxhCUhmDr9czuvnegSb8gvvkuwIcs1+70YL+8+7f0AVwLq0RcqMgYPDiK54fl/F/WDxLaTGvy6llR29P9KVFdvXq33EF188V+52Y7bfZanCZr/zQqWegWwbXFffjDhtd6kEbxADaju2TsevSx2r3grZPOQDu1OK6qeQX3Ysrsb2akFUJe5hELDjIawYtUkNC7KxiND6PEXR6YtwrRyH5JhFGWCwgU4PkvqJThud5ojhFC1eNzjSCIR6L+/V3jGyuD
- QzsohVrk
- JBB0/dPxpFxy/nQCO8R9N6F64ZdqoF9LbVfellQ3pen6EZu6mTxEymT1JiMCjZF4O4dLlj/g5Wxbau4CknRJpgpsjKfRxKtQi1IolUk4FTZ+qQULbJyyDHX3YAh1D18fr198PFfHgrQO1r9dNuLZSZToy4i/v/sCCNeu0GSwlsj+Aaz3SbioD4L5YOjtZbeXgWXT/yZTWlaSDBoCcETE2gkcgaKKvFMBqMARKCDqowg7KFinkTfVar/XfMbQ8zVqqBdGleu9kCz/m3nZCy88nv3QuuGOYKiVJy90cMfj4IZbOI0t0DyaGNX9a7MG2Q9OJw5uyvnYHGpfLeNqMydrECwDbGwkdUc3jbZ0QbVoUjZ2qXj33Uq0segR/vmDknpaJkTi6j65n1V8lQDZOmEludoLo9Qrovdy0ff/5AcJ0Zd7ra9NXhrXAvbDSK/oKyffLkNgI4FqvPM8o5kA17EWVNujTe12WXcrAu6BGpWLXn1tOQ6Cvu0BX34HadcA3GPVdIudpJ82MYrAZdZfVBjRaQRF4usN+Q5yQNGJ0XN4abR1Nvtc=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796835100-684928
+X-HE-Meta: U2FsdGVkX18EKv/ekiAuwCZ1eXEe0TjA/vW0LBlwgkdts5aSzD432TeCA8L43GhVBOWEAmUISXS8R2EECxOnHI2EihKb2104NsqmPP1yWPk9HGtGm+8hOtFOtV1ZRWmCUzvUes2mRXN+jjFfBTIDQQfUUMa9LjUCCQLMJ/CXJIL3lxkt1lND6IDqHOjfGSmZySNcFKiaYxihPgPL3MP45Eng7/uYpmRMhnkxrpsY2CHX+6aDPH67R0xn8rvpK6wdkdIBRiAmfDlXEl7jqYiH/GaUg90iAI0C6UAUf1TwSnVcFhJh5QkDc4GB0GzbZCnoDX9LliOT9S3LgxsOA3jy+0TInc7hX298NEV/ZWhfF8UbEVI7tUeQI5V/81istz2gVSlTyyNgVULVKbmgRG3NNaLDyyNtX5ZykCncG2Gnxc89M1z7slP4sFeUE7HsKLDKfvl8wjrjvNsisgxN1sqtYPLeu0d/kVPkY7oloCuCT2TSG65XN+xa1CdE41iNOQQfkMPkp4Eb8K4MadGCUEBpS02j566lwsDaCtxGty7ULZSwWsTrN/l01pPvIcuG5OX1Z6M+8SQWR4BO0mNsk1z1lkun5MO89dNsQfsbe/LO3kNU8dcjm0U6dTpbsiDBk2KSI80o06RF6+SXIz9zPOVBzw2xxFDCvGXuY18ytQXgJION0yJ7g/3/WdknlTe8Xgtn3qfU/4TNKTJ1jwrf9wPiNjXG3CnrcA6r0p6rj6lCw6mLobBl4J/FSfHDC/iIFQ6J1bbPk5610rkt9hLd96qVt2Bfu5CEu4ul4oixJjmsS08TW9Sx9u9f6hqhZwpXNjSeh2ULkIFu86sPHaASWucCTbczt2OOMSxTQCkykRe8oN2LpNQ+nnKMCjl4sWn3PGIGXWYDHcxs5q7PyxeLeEUOiYPaC5Lx8ABMLpEBmjCq3/r/hTkXFuXOL3zRi3foIlBp+C+ppxjPkEvWjLznZbG
+ Z7nEs9Xf
+ OZXfZh6KOkfVRbBFfLZGlTJylNcU8wVQ6X1DJaeFmJwSfiqQNK9f4eIB6RBiIz1mnURkLm3n2T631Ml5+TrFPNRsfVbHBqtoLdz4NNiZAAFKqrWoWoN8S2o/wt9Jhumu7c178/2xZs9cotQFLPyE3BqIDuOV5O/As+FtGux+pyFbJRYvdJCpIXvbl3ah4YdJnHRoEJs1kaZ/epEMmZE7lwv01WG/JMVhd+aQRIPAQONcS7ns5d/sTOmgiMnmE3r5YlKgNYyOWA3YDIpDS7VczZln7YgRUN3G4R8d0Rz+mupcy/MFM0iYL/jgoIncALekW02/oCCc+Ry/NKHlQpHEWf4e2Uf7OyRDjzyBhL4JvBHJlgCmn6Adsb1sP43mANIGOpS04QTjxi/QjCXo+1QDmdG+fNjf5hRDWdyfVuvYdU5/0hFvJP5e9xfO+L69Atqchmh0I60awB1k4XV4z2uIbJYrlB5txOgd0hB7P51lsxk0hEEAxzHwye6RJ5oRemSxeBz60e2Nud2nLo0Y6r8Vec8sbhRVK+ahJ92eJfPhsSc3LjFZcw8D2zSycWLAHaMO7atGTfWXJ5C16IAaN23bzP5d+WAXGzG+2IyIVoPZfTdTSOSIahJZMiL/JKB9wKUxmbnK1pZKyZ+M1uytRSmkUZnJOJyZjhZTys6PTV9jwiafBD45Yb5Pr0uLSpRM5dDUgQXblafJCFSScQp0q9fHNn/tk43Dmad0jOJ+orFXTbJPIzlKWdkdiNgPkfGsJSlT7kqIjdzT7s1f7PhqawjWmnAZTlxsKZhSQSuu76JubOmE/51lCIcGkDxgBz/D13uL02Xd7ctarSBr4+AO7SdULOJ/HckYKRpjr6lAjZyYsEQkkHddcNLNLagMZFrREWK3Zda37
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,119 +109,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 9, 2026 at 12:14=E2=80=AFAM Alexandre Ghiti <alex@ghiti.fr> wro=
-te:
->
-> The swap cache allocator evaluates the refault of every folio it
-> allocates. zswap writeback also allocates through it: the shrinker puts
-> a buffer folio in the swap cache to write the compressed data out, and
-> that allocation is then counted as an anon refault (and, if the eviction
-> looks recent, as an activation) even though nothing faulted the page
-> back in. On a workload that writes back continuously this inflates
-> workingset_refault_anon and workingset_activate_anon substantially.
->
-> Add __swap_cache_alloc_folio_norefault() for zswap writeback, which
-> allocates the folio without evaluating its refault, and keep the
-> evaluation in __swap_cache_alloc_folio() for swap-ins.
->
-> zswap writeback has cleared PG_active on its folio since commit
-> 4fce3f3c696d ("mm: zswap: drop cold writeback folios via swap dropbehind"=
-).
-> The refault evaluation could set it, and since the folio never reaches
-> the LRU, which would otherwise consume the flag, it was then freed with
-> PG_active still set, which bad_page() catches. Without the refault
-> evaluation nothing sets it anymore, so drop the clear.
->
-> MariaDB sysbench oltp_read_write (10 tables of 1M rows, 8 threads, 512M
-> buffer pool) in a 256M memcg, zswap with writeback to an NVMe swap
-> partition, classic LRU, 6 runs per kernel:
->
->                             base               patched
-> workingset_refault_anon     19.51M +- 0.19M    13.12M +- 0.08M   -32.8%
-> workingset_activate_anon     4.06M +- 0.11M     1.17M +- 0.02M   -71.1%
-> workingset_restore_anon      0.88M +- 0.06M     0.09M +- 0.01M   -89.8%
-> zswpwb                       6.41M +- 0.05M     6.42M +- 0.05M    +0.1%
-> transactions/s              868 +- 33          878 +- 18          +1.2%
->
-> Without the refault evaluation, the buffer no longer picks up the
-> workingset state of the slot's shadow, so the shadow minted when the
-> buffer is freed does not carry it anymore. Patch 3 of the previous
-> version [1] keeps the slot's original shadow across writeback, which
-> restores that state, so it is not fixed here.
->
-> Link: https://lore.kernel.org/linux-mm/20261201175729.790028-4-alex@ghiti=
-.fr/ [1]
-> Fixes: aae466b0052e ("mm/swap: implement workingset detection for anonymo=
-us LRU")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Yosry Ahmed <yosry@kernel.org>
-> Co-developed-by: Nhat Pham <nphamcs@gmail.com>
-> Signed-off-by: Nhat Pham <nphamcs@gmail.com>
-> Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
-> ---
-> v5 -> v6:
-> - Send this fix alone. Instead of moving the refault evaluation out of
->   the swap cache allocator into every swap-in caller, add a separate
->   allocation function for zswap writeback and leave the swap-in paths
->   untouched.
-> - Drop the folio_clear_active() this makes unnecessary (see changelog).
-> - Rebase on mm-new.
->
-> v5 also kept the slot's original shadow across writeback. That part is
-> postponed: today the shadow is replaced by a new one when the writeback
-> folio is freed, so the slot looks recently evicted and loses the
-> workingset bit of the original eviction.
->
-> v5: https://lore.kernel.org/linux-mm/20261201175729.790028-1-alex@ghiti.f=
-r/
->
->  mm/swap.h       |  3 +++
->  mm/swap_state.c | 43 ++++++++++++++++++++++++++++++++++++-------
->  mm/zswap.c      |  6 ++----
->  3 files changed, 41 insertions(+), 11 deletions(-)
->
-> diff --git a/mm/swap.h b/mm/swap.h
-> index d488a69c2809..778c0b2c10bf 100644
-> --- a/mm/swap.h
-> +++ b/mm/swap.h
-> @@ -316,6 +316,9 @@ void swap_cache_del_folio(struct folio *folio);
->  struct folio *__swap_cache_alloc_folio(swp_entry_t target_entry, gfp_t g=
-fp_mask,
->                                        unsigned long orders, struct vm_fa=
-ult *vmf,
->                                        struct mempolicy *mpol, pgoff_t il=
-x);
-> +struct folio *__swap_cache_alloc_folio_norefault(swp_entry_t entry, gfp_=
-t gfp,
-> +                                                struct mempolicy *mpol,
-> +                                                pgoff_t ilx);
->  /* Below helpers require the caller to lock and pass in the swap cluster=
-. */
->  void __swap_cache_add_folio(struct swap_cluster_info *ci,
->                             struct folio *folio, swp_entry_t entry);
-> diff --git a/mm/swap_state.c b/mm/swap_state.c
-> index da65d75ceead..5ccd93946132 100644
-> --- a/mm/swap_state.c
-> +++ b/mm/swap_state.c
-> @@ -432,7 +432,8 @@ void __swap_cache_replace_folio(struct swap_cluster_i=
-nfo *ci,
->  static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
->                                         swp_entry_t targ_entry, gfp_t gfp=
-,
->                                         unsigned int order, struct vm_fau=
-lt *vmf,
-> -                                       struct mempolicy *mpol, pgoff_t i=
-lx)
-> +                                       struct mempolicy *mpol, pgoff_t i=
-lx,
-> +                                       void **shadowp)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: missing Fixes trailers for lazy-TLB and RISC-V Supm NULL mm
+  bugs
+--
 
-I was going to suggest keying off vmf not being NULL instead of adding
-a new *_norefault variant, but I realized vmf is not always passed
-through in the swapin path. swap_cache_read_folio() always passes in
-NULL. Is that intentional? Seems like only the sync swapin path passes
-in a vmf.
+commit fa7ff4223ca7a6ec1a07e5858dd3a9dcb1700b5a
+Author: James Houghton <jthoughton@google.com>
 
-I honestly didn't look too closely to figure out if it's the right thing to=
- do.
+> uaccess: Fail user nofault helpers quietly when current->mm is NULL
+>
+> The user nofault helpers (copy_{from,to}_user_nofault(),
+> strncpy_from_user_nofault() and strnlen_user_nofault()) are meant to be
+> callable from any context, e.g. from BPF programs, probes, trace event
+> filters or perf, which may run on behalf of a kernel thread or of a task
+> that has already gone through exit_mm(). In such a context, there is no
+> user memory to access, and the right answer is simply to fail.
+>
+> The next patches make the uaccess helpers they use refuse, and warn
+> about, any user access from a task without an mm. Without this patch,
+> e.g. bpf_probe_read_user_str() from a BPF program attached to a
+> function called by a kernel thread would trip the new warning in
+> strncpy_from_user().
+>
+> Check for a NULL current->mm up front in these helpers, and fail without
+> warning and without attempting the access. Doing it here, rather than in
+> each caller that may run in any context, keeps the rule simple: the
+> nofault helpers are safe to call from any context.
+>
+> On x86, copy_from_user_nofault() was already refusing such accesses, as
+> nmi_uaccess_okay() returns false when current->mm is not the loaded mm.
+>
+> Some callers only use the nofault helpers because they can't take page
+> faults, and always run with an mm, so a NULL mm there would be a bug
+> that this now hides instead of warning about. They still can't access
+> another task's memory, and none of them can see a NULL mm in practice:
+>
+>  - btrfs's tree search ioctl, and vread_iter() through
+>    copy_page_to_iter_nofault(), run in process context.
+>  - KVM's steal time update already returns early when current->mm is
+>    not the VM's mm.
+>  - riscv's and powerpc's dumping of user instructions on faults, and the
+>    Freescale PCI machine check handler, only access user memory when
+>    the faulting context is in user mode.
+>  - The architectures' perf_callchain_user(), e.g. powerpc's, which is
+>    only called by get_perf_callchain(), and only for a user task with
+>    an mm.
+>
+> Signed-off-by: James Houghton <jthoughton@google.com>
+
+[Severity: Low]
+Even without the follow-up patches, this fixes pre-existing bugs when
+current->mm is NULL: lazy-TLB accesses to another process's memory, and
+a NULL pointer dereference in __untagged_addr_remote() on RISC-V with
+CONFIG_RISCV_ISA_SUPM via untagged_addr().
+
+Should this include Fixes tags for the commits that introduced these
+helpers?
+
+  Fixes: 3d7081822f7f ("uaccess: Add non-pagefault user-space read function=
+s")
+  Fixes: 1d1585ca0f48 ("uaccess: Add non-pagefault user-space write functio=
+n")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209163830.4760=
+66-1-jthoughton@google.com?part=3D6
 
