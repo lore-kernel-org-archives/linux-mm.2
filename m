@@ -1,101 +1,142 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35344606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:32:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34D93606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:32:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8pAxH7w
+	dkim=pass (2048-bit key) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=HX6Jvj73
 Received: by kanga.kvack.org (Postfix)
-	id E40C06B05B0; Wed,  9 Dec 2026 11:32:09 -0500 (EST)
+	id 4A5A76B05B3; Wed,  9 Dec 2026 11:32:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DF0936B05B2; Wed,  9 Dec 2026 11:32:09 -0500 (EST)
+	id 47C7B6B05B4; Wed,  9 Dec 2026 11:32:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CDF066B05B3; Wed,  9 Dec 2026 11:32:09 -0500 (EST)
+	id 3929D6B05B5; Wed,  9 Dec 2026 11:32:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id ACCA36B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:32:09 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 31F2A140468
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:32:09 +0000 (UTC)
-X-FDA: 85524986778.17.86702C2
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 929BC16000E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:32:07 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T8pAxH7w;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796833927;
-	b=WDEwr4eF/1UMqj1MrMzb8w6HZNJaC1hBwx7sSWhUway0Nfu8SYAJNuIo9fMzz9eVsVaIba
-	XsqsRYNLnMoh7xHUrPlQsOSKeMRBxUgaagVE1NPwaF62HhhG37dWLoSdW6gtaKb0g+jamF
-	mJp7KasclDMZ8rcv9ssc3GRJeTImUj0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796833927;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 18BBE6B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:32:56 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id D246F160455
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:32:54 +0000 (UTC)
+X-FDA: 85524988668.13.C00A772
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	by imf24.hostedemail.com (Postfix) with ESMTP id B3297180008
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:32:52 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=crusoe.ai header.s=google header.b=HX6Jvj73;
+	dmarc=pass (policy=quarantine) header.from=crusoe.ai;
+	spf=pass (imf24.hostedemail.com: domain of arijit.desai@crusoe.ai designates 209.85.167.45 as permitted sender) smtp.mailfrom=arijit.desai@crusoe.ai;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796833972;
+	b=kXdCbwGFBCnLjsz+i4OsTO4nZthDA/wn4Rto9INWB4Z1MSsoLebGYrY9xuD+tusgQQZQVY
+	YOvU7p8aMcgV3SpNH29Xabx2aN2JMBw74jD9XtoG3uokOfD1B02bKNqiHskqouqSHhAt5T
+	Xg5hhNJXhfPrt56NRMiJh4RDhU4obWg=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796833972;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=F4v7L7tm4syVpeXVpExDXujU5IeQt9mRROizP+VFfwo=;
-	b=oV59+EClli2u+qVXGoAKg08C7q8cikspx5Fr2VT8ThPA7Hr3KmOsWlWmpOYN6HouiH7VMV
-	19/fARCcwni9hPaV4CqvHaDXOmUHM4cstPJxM5EhsXZvC/dW04DsrTJHPfmBWAgpepG2rH
-	/3GF9OGf/ylMMbGaXFRaUwF4hA1KCKg=
-ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T8pAxH7w;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1453D612F8;
-	Wed,  9 Dec 2026 16:32:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534021F00936;
-	Wed,  9 Dec 2026 16:32:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833926;
-	bh=F4v7L7tm4syVpeXVpExDXujU5IeQt9mRROizP+VFfwo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T8pAxH7wYIbKB/xCsJHK3XMtMbLTnoEAFmrCOdpw0+Aq8wHUyvz5JW1Rh3CV8lsba
-	 8fTEV6gM2ndxGAqbCzQoC/IlOS3P9GGrCvba7QK+OhLS5TSxJcYl+X/Ya1qQ9hre8u
-	 oSVKePWoajNoHQxgWHSEI+L5yfmnj6zFywJClM1QwBheEVGKQbhySpZkbR16qLdKkJ
-	 8+uQPIZL63/DWNFmhqoQezKlW7tC/D6WCNrGd5ehcKK7ME7CGDNbmdfb2xSUv94t2I
-	 sT2QThnxy1/EfL97qHGN89X+/8hXD08kt6mmXaqoqQMhxeFG9xX8hhas6OI1UJZjZm
-	 Lno2emhGwS51w==
-Date: Wed, 9 Dec 2026 16:32:04 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, 
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
-	Dev Jain <dev.jain@arm.com>, Rik van Riel <riel@surriel.com>, 
-	Qi Wu <shijing.wuqi@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Mel Gorman <mgorman@techsingularity.net>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, 
-	kernel-team@meta.com
-Subject: Re: [PATCH 4/4] mm: page_alloc: convert a whole block taken by
- compaction_capture()
-Message-ID: <axmBnaCTfy-CISWs@thinkstation>
-References: <20261207182441.2810512-1-kas@kernel.org>
- <20261207182441.2810512-5-kas@kernel.org>
- <sashiko-outbox-256263@kernel.org>
- <82af9195-8c6b-4839-acfc-956a3d784fd5@kernel.org>
+	bh=y1/RfvtMVZzhqdUkAPnSNnyG7Dt2svUY0VSna2WJeos=;
+	b=T//9VgtP0KWkVDwUUMyZdVfZr9QzN2eObMcbjz59+2HiSQlKpb4HTZJ9lJS3e5QHSsj4AK
+	nWWo4ac8Gn8etTk/mK4KAB75hRZITHgRCgdzSvUw6tLiNJSa8K51W0YNpybOqaqE7e+4qW
+	U4sudZ3JTQQWTF1fMGzgLthfZ53Q5UM=
+ARC-Authentication-Results: i=2;
+	imf24.hostedemail.com;
+	dkim=pass header.d=crusoe.ai header.s=google header.b=HX6Jvj73;
+	dmarc=pass (policy=quarantine) header.from=crusoe.ai;
+	spf=pass (imf24.hostedemail.com: domain of arijit.desai@crusoe.ai designates 209.85.167.45 as permitted sender) smtp.mailfrom=arijit.desai@crusoe.ai;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39f9b64c2so22788e87.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 08:32:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796833971; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oJbIj9inOPiXAlhRMXVB5lLPSwB2YIUX0MLDNLC0ldDAqTbjH2HjBbB/IJduPoI1d+
+         YfuBmFRN28KzV0DxvwwGrWbInLVjuVXyyFU1H4l/K1p4pUEP1mX3FBr7PnLJZSUjCx3o
+         5dIQ/wSaZIGc7mDjvC93mku2sIJVaWCKrvMyME7BxnUbKA0W3ie34krhJzWzwuJAAt4U
+         BkWYnYhHXnauEjPRCNZj4lu0L0KJ78GyRmbrUo3TgzqFWLsNbA2D11v6hJX4ixBDRyfV
+         rigzpVtnWeaSp4cblWwtfDWdjddjD9H4Gm/4bQW58Kx7IoLDd6iOcJTrwsDD0gEmyX5G
+         nPhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=y1/RfvtMVZzhqdUkAPnSNnyG7Dt2svUY0VSna2WJeos=;
+        fh=ao+Iyh7CsfWgSouiyqoQ3WF2tSOsECuNDnlIiMCuT/0=;
+        b=kzDOG81clBh/ipGf+bg2Zhjm+l1MZ96kHARgK2ChA59iZnDXwIeVhIXzW3WkuB8lAG
+         +gCYUkY83deG5ApSV1B9w1qc5gydI33zox1x8YnvgeGYy8sBlpxtsDj4TT0k1Oi4GEmM
+         JN2NVGuFt7Ofg7RqegP+r5d9a+sVRXIQSuP3YOZ/ARbs1R9F7G+eWTM9+W8Le20WHhTg
+         40J8mtAvOFzWV+CxMekqgl9VaFSI2u0ZPi1YbeQK3XrUVxeI/wokp3JADNuUtVOzwSvD
+         mfl9uM8aOHo9w2YLInvuQuKTGLzkIbrgOa6uSUMWHcxclKtpmrTu8beB04g0qWgKBGg1
+         dHGg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=crusoe.ai; s=google; t=1796833971; x=1797438771; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y1/RfvtMVZzhqdUkAPnSNnyG7Dt2svUY0VSna2WJeos=;
+        b=HX6Jvj73HIddHuG/7XnnBflE0+wwJXSIQswlcf0Jd5vL2wsIBeoJkQYUxozbdfpVUV
+         38QXXX/nQNKZnPpVNGYq2t9nOjnIbJ1+QlsfYgTnfrQbrDBJgaZqXnDMz2V8VzFZqeWi
+         y379nDppZiwZyPolB87jxnxUIIzURX9LE3nOR+GwTj/QB8p8sJKPrn1nn/Xr6TBljSSm
+         h32kS4fTg9Fj71g9naHpTWcNNM62TKZRXua6LYD2rLV92ltoriA3WQ97CQtnorEecIZ8
+         mOiFXikk2U3e5d9o0MDObOWkpdODWXtGj5AHinHA0UEhUm4/pZS/vDrURFkxzRI0wCB9
+         3Ztg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796833971; x=1797438771;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y1/RfvtMVZzhqdUkAPnSNnyG7Dt2svUY0VSna2WJeos=;
+        b=bbUK4Djgi38BXefcvUyz7NZ6rOFoQzynyI5P9mwyJDPBaYVpiq4eJZldHHO8gjlZkL
+         CiUORQSIiY8kKEFyzLf67dX6LIpR8UeDE2lhx6sG1t0uQjEupMLCqvZNWduDfWJp+uGd
+         rQpZKGt4yAyL+3JYOLv1ybhuCQXV58u2CX8U/PDZK199/sJFWGAK1kEl7qV+2UQVHge7
+         2Z5CeSvCvfcvQ7p6+5L99PArxrQ3ujdUZbUMMa/XENZK5mFMa2M+BEHYMT0lJH37g+xT
+         nMpx91g+D2N7HxqmltttCEqvi7FFeJquKi0ry9Aw+eHrVyi4zaKoSGCi347CsMAAaf4A
+         v1uQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTuAXjUN8bOQu91JihRwkKyzLv5YnSCFhGvDS4W6qs25VfZTrH4tHhSMyByjkbfxVAMrebEQFKYQ==@kvack.org
+X-Gm-Message-State: AB4q+uEpXp21ikksClRzMk4GsA1T67NeXQAaZcrtGI+7KLjvIGN7aiKU
+	3+6uPDPs6mJvqRnlLUeaDJrsvWP1SCr+E184z0zy361lzZ6hgKGY7a30xuXe6KGzgdQmdPZbM1b
+	UJRldTuXKmvd+Uxv6ov7tDxURBKUU+5mgKj4V4jx+6Q==
+X-Gm-Gg: AZFdTZf53P03V3dj3+GA3Q8tfM31QxgS6fsLpcVF4cDwMZhnEfXq0nuzE4BazTl7xxq
+	8nlWM6/lT7IWJWZKBpgL1Vg6Ch3iYNBXMF9M8C+7DTgrmgyqasbs/vkZ9yunlJdbfqHvmNS5/de
+	RrARccLvX6xTK9FMZHtnGw7GIHdew1Wv22IBsyGMKpj8CiQDxtd/Z3bV/6lWeENAYj+5sghWS7p
+	EUskInTCN449Orx4UNFOCx/KpG2E3QlraKCsfW0ORnDiTZVfYRQSpAxdbvVIkyDLzx4BYyTWpqV
+	r3TrJjZ2pLUS6GCOyCKjzvcLPG9XACRyvo7NAOMgybmd+C5OVZYidlyPzP/1uV86EVDgVP39NsN
+	22TTGXsLYRN5Cubx6ce9NiYDCC06028SJIQ8rkboN1/gd5d9dj59QUb4I5SwMfffLha+MDLQ=
+X-Received: by 2002:a05:6512:234b:b0:5c3:6228:46a0 with SMTP id
+ 2adb3069b0e04-5c418eacc02mr5478e87.1.1796833970883; Wed, 09 Dec 2026 08:32:50
+ -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <82af9195-8c6b-4839-acfc-956a3d784fd5@kernel.org>
-X-Rspamd-Server: rspam11
+References: <CAFb32_CnxpWywxFYmhH5BZqxx1CoYZ9XmJtDWqyyCm5TsN6dUg@mail.gmail.com>
+ <179681450814.135692.1840946302951004101.b4-reply@b4> <179683307705.459353.15076767731974111661.b4-reply@b4>
+In-Reply-To: <179683307705.459353.15076767731974111661.b4-reply@b4>
+From: Arijit Desai <arijit.desai@crusoe.ai>
+Date: Wed, 9 Dec 2026 08:32:39 -0800
+X-Gm-Features: Aa3M54p7g_xyAaHVgUj5wIg8EYz_S_gjkd0wuRlwmOGXJe9100FflYYOw6i0jxc
+Message-ID: <CAFb32_DRLVQL-nfzvQjWfz+=5XSnvW2WmKM8LG4CKKVujUzAMw@mail.gmail.com>
+Subject: Re: MGLRU: memory PSI misses swap-ins of repeatedly paged-out memory
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: damon@lists.linux.dev, hannes@cmpxchg.org, 
+	Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, ryncsn@gmail.com, sj@kernel.org, 
+	yuzhao@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: tbcwhm35ouiw767kekzkiz1n9w4mqeg4
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 929BC16000E
-X-HE-Tag: 1796833927-840138
-X-HE-Meta: U2FsdGVkX1+4In2OuopxojPVmV44THmf3qIHXwsixQKW218haGgJW8XTUGJlEVyUZyga4gpP6VZ0+Le4wgf2DOQ5nZWlV46FMUMYP+BMd2M2d001DsqyN/HAjkBIzx5kpAlboEdvxXPWEngBWHR33pK11oKjtmDx/buxEhTmQ39jU7Ez1y2DFEjavRX5JmfKfNu9QCnfmLGyTL0GR1sze6rtOnK4nfhQurholwlVLVAvVvAMlvFITC6oF7vH/Xux5J4a8FyDICLo7GusZzvUjo7jnOm/BcReXNTKcICs+2apR1OcIy2olQm0iJcBGxKYOh0mM63+y4GP3dkTli4CP6x41E5DZptVfrSb3yCo8enoITniz5MBLN3TfWnt4knkFRJHNCmanD0mgObETC7fFV3R97zeRRvriSsA9HZiiwu/9xOKHmgk5LJPfw1uNSpy9ZVmDrF6NmkZhTo/KuyuxTjMfTAczV6S9MYiN4ogZNj98tmMqLyD1GJ06GPIRApbl0ZS7GU7lLqihoYg+RZ+67YU+TTvtBfId92mq7It/iP6Tl5vSRcV+AzeHCSTAgONZBqF9VnJ5doCfQo69sUpNCK/8OlgsVDh3VlV+OIzAn2JvlD9duq2HswzdAh2/nUknm2bIAYp/BnyNtAa8iFJ/9YG7csP7oJ/UCu8bSBVfZRSeMxA8q54jORrp2coZMN80uEGbdRA8MeC4fSJFsiwedZjeNCRDuIrnQOA8/ErMItwiZH/YRQSqqX2BwS43f8rrmcgkN5Yc5FJEzDTnJ6TYxccFwsrSv9n0tbDeTYTm1Z535v7MiQYWQEiO7tPZN3c6YOyPYtfZZ8Ehu8DOW/B8bKMhv5ouTUEJyRY2fMX82mTwqg046mp1F5U+1TzksgMqejTkZeOzcSuoifYC/gVH8w0YYhi6wtwLTiub+9YC1VLfet99GHzXphRKYgxJxYF9a2RI53cNk0Rm9vCpKc
- ET7YrhVE
- /Y+QmJab5yzcbIHwgOl9oSmfDKgMk+2zo6UyujYMjIyrjxOSbhC+3voGSJMleuJ0oVLZpR+Gy0snfrTnhYhr353q3vKolPyRUSKDyAEpLTW7NP2n/HTICbh4wjGuLYwAKjX6qAidabn0i9qNi0OYhZq5bePnyLca/M78JGc6OtDQ9cGp+nwk6cnzTIKRk8ONncdIBFeZo2mw71G8qjw7sA3oO7/eMcvwSYC7kM/uzOqQpqQbGcbGZ2IZHoYGYm8SdprGtRONLzIuHO4hyWSrsRlTIPpwiTji+gnEzGYglGbHkvmDnUnH0g9LkqRcPNxu8EyiNSLnofrW6hdnQVmdPjekMijt6ILZk8NwP/2TSHV46lfFL+2y30NHu/X8vA33CnMiMknENWCJE+OpkzYEfc6UsNf3UPrMN9rcvnYkgd4aGe8Rv7Ds7TSJEzhSid78vr/coY0FZpQLjZnYWiFeypcxlVT+yjN1T11pUzUZ3Iy7ZGWmIyHQO3xt+/onx5Rp3d++WsP4i/wjk1Ir5wOrqGQl1WnitgHZj21kGwYcClWCdoQk=
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: 85km4e9gnacsyipz6b7d5ujbf9qs13dz
+X-Rspamd-Queue-Id: B3297180008
+X-HE-Tag: 1796833972-255724
+X-HE-Meta: U2FsdGVkX19cQEp1q6pDHmOr1eqEyHho3ZxspbebR4RDFJh/C2+NaSjcoHT6CRClXtNhKGNFPj4fWrrGt7aN9cQWxsxjmNFtu966cGoZbN0Lpxcw1fCGzILmuY7M7es2pH2PoYg9Ce68iUKX2M1eIYRNZP/ttmKvWBWK2dcxiqopxHLzCxUPwVjfyBtbG5pPVdSLPvhvV9dFXwEWfRI7LovONMnpMlPk4ecTCrVdRgTPCSKf1/Nkj+vpTs/wWvMtznqD3wCxrfTw+ANCo3L9SOr1aCayAYJGmhaMRvBWa1f8q8Ey2TWpFbT6Zy5qTEyJClE/McOvuqZVvX3BaKIBWqjZl4+FuQ06Th7PKpSQhzmhcYUAKBqWhQwnOYj1iSaFlNYqBsRQg9kJRMmVBXNR08hl2PBAqEnCppleSjDphgo+Zbcd1TZyRrMdhG4tQqCxMWJ5IZXPDAo4xg2l068PSEklIEcUAUJB8vAhPZVLfv+z+Xe7dPr4/KWahgxRS7+g7UHdMEYvNbIKxmyZtWR4VUtc+9jn/i3xjy7vh1ksu9hBp/V/4CPfzEKedtqAHtgmiEN7BUeF+/B/n/zrmgKe1fGSay2fibUq5hpqoAPA8/R10gnWq+aFzgvAswGRD6ntfTDjVTd41dg2qyT1gVIs6kfn8plr2WgEo5LKdatUoRzTfNJBOXHl0KRHWtUZa1d8DT4jIDvLQegNRT2db8B0Sqc30MU7qn8/SsRae5DxL72BSjnpFXFkzi0PirEo6/u2rsgAHy7WPpTpRXS0z1kf40GyRTz3hcI9T88+cYa8VT+BC860gbYidoncUmglaWOrhR5xiM+XDupPtNCIriycjSQ/RKOESuOwnwdGAYOzqlZZCo0xIE3Kn3eEd0XJdwQgFQZdXC8absKhR+VRoZruzSeSStmy0oyJLJHoUhR9GSjzF+ZigMPevscVCGnIkIdyhYnJicsG6NEFOkew2L7
+ JgxsF6eg
+ bVrhE/g0nC+hoy7+uuVgHXqwFi5zd3svxJYXX8oukHBNk6tQdR3/WviqetXQXlUSQOuQUopff/rybQ2qydG3mba/BxssJWc+tjz/E5B8fZGgWh51q5aJYaWMAMjHji9h37Y7zsck4za4AiMXybxMCMdmWDnzv34CUzRlrKvjyRhqyuTAqeNYgJTAW9pAYtH3Z7zK4Q5wiB/tMROTi4eGSmE2x2UVHhSgsPB1QX1Ej8zoDLeFRU8gQ4gpnrEZLJXTo/fJtmSWL5cvD2NAEgV44NfrZ6bZQSVzuCZbUY9oTnDtB1JENIznKUdu/w7YI+7DISN+xQtxi7QIu5TfgVO9rOb/b/FCvK1ZIqalHUnubxAaz5krKziZfm0kITLDB5G6R0UPd9v6bZCLV1k6dLLeQCZGgaEuQkGl00BZIl0C+KK00FwQnQnV9bgDnArteZi91ZCcoOzX7HmHRRxLOrLp7sIaD1mVA3K7qWmT22FxJBdhoi4I=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,45 +145,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 12:39:55PM +0100, Vlastimil Babka (SUSE) wrote:
-> On 12/8/26 12:21, sashiko-bot@kernel.org wrote:
-> >> +	/*
-> >> +	 * The freelists convert a whole block they hand to another
-> >> +	 * migratetype, see try_to_claim_block(). Do the same, so that
-> >> +	 * pages freed from it later go to the right freelist.
-> >> +	 */
-> >> +	if (order >= pageblock_order && migratetype != capc->migratetype)
-> >> +		change_pageblock_range(page, order, capc->migratetype);
-> > 
-> > [Severity: Medium]
-> > Should change_pageblock_range() be called before
-> > trace_mm_page_alloc_extfrag()?
-> > 
-> > The mm_page_alloc_extfrag tracepoint derives change_ownership by reading
-> > get_pageblock_migratetype(page) at trace time:
-> > 
-> > include/trace/events/kmem.h:mm_page_alloc_extfrag {
-> > 	...
-> > 		__entry->change_ownership	= (alloc_migratetype ==
-> > 					get_pageblock_migratetype(page));
-> > 	...
-> > }
-> > 
-> > Because change_pageblock_range() runs after the tracepoint,
-> > mm_page_alloc_extfrag always records change_ownership=0 for converted
-> > whole-block captures, unlike __rmqueue_claim().
-> > 
-> > Calling change_pageblock_range() before trace_mm_page_alloc_extfrag()
-> > inside a single migratetype != capc->migratetype block fixes the
-> > tracepoint output.
-> > 
-> 
-> Addressed locally, the resulting patch:
+> 1) Count the next swap-in after one recent refault, like the classic
+>    LRU does. This also counts some read-once pages.
+> 2) Add a separate access check between the two pageouts.
+>
+> Which one would you prefer? Looking forward to your thoughts.
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Thanks Aveline, good to know the active filter breaks for the same
+reason as the PSI issue I hit.
 
--- 
-Cheers,
-Harry / Hyeonggon
+I tried something close to 1): on MGLRU, treat a folio as active if it
+is in one of the two youngest generations. A page read back from swap
+lands there, so the next pageout keeps the workingset mark. I used it
+at the two madvise sites and in damon_pa_pageout().
+
+On mm-new it made MGLRU count every round on all four paths. On Redis,
+swap-ins dropped from ~500k to ~20k and p99 from ~0.9 to ~0.4 ms.
+
+Ported to FG v8, MADV_PAGEOUT and DAMOS vaddr also count every round.
+DAMON_RECLAIM counts only about a third (one early run): folios it
+fails to reclaim seem to go back to the oldest generation, so the
+check misses them. I'll follow up with a table.
+
+So 1) seems to work for madvise, but it also counts round 1 and braked
+harder than the classic LRU on Redis. The failed-reclaim case makes me
+think 2) may be needed too.
+
+Happy to turn it into a patch, and to share the diff and test.
+
+Thanks,
+Arijit
+
+On Wed, Dec 9, 2026 at 8:23=E2=80=AFAM Aveline Noir <jm5905938@gmail.com> w=
+rote:
+>
+> Hi all,
+>
+> I looked into this a bit more.
+>
+> On Wed, 09 Dec 2026 22:08:28 +1100 Aveline Noir wrote:
+>
+> > That matches current mm-new (fb7215802075), which has the MGLRU-FG v8
+> > refs rework; PSI still stays at 0 there.
+>
+> This also happens without DAMON. On mainline and on mm-unstable with
+> FG v9, repeated MADV_PAGEOUT and process_madvise() on MGLRU leave PSI
+> at 0 on readback. memory.reclaim doesn't have this problem.
+>
+> > I've tried a few approaches, but this seems trickier than it looks...
+>
+> Without a scan between two pageouts, a page read back once and a page
+> used heavily after readback look the same to the kernel. So I see two
+> options:
+>
+> 1) Count the next swap-in after one recent refault, like the classic
+>    LRU does. This also counts some read-once pages.
+> 2) Add a separate access check between the two pageouts.
+>
+> Which one would you prefer? Looking forward to your thoughts.
+>
+> Thanks,
+> Aveline Noir
 
