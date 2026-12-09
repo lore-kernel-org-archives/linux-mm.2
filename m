@@ -1,96 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD238606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 15:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD5CE606A334
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 15:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/aR5ss0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJ/EMhyn
 Received: by kanga.kvack.org (Postfix)
-	id 8194A6B05B0; Wed,  9 Dec 2026 10:16:41 -0500 (EST)
+	id E68116B05B6; Wed,  9 Dec 2026 10:22:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7F0676B05B1; Wed,  9 Dec 2026 10:16:41 -0500 (EST)
+	id E17D16B05B7; Wed,  9 Dec 2026 10:22:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 72D826B05B7; Wed,  9 Dec 2026 10:16:41 -0500 (EST)
+	id D2D736B05B8; Wed,  9 Dec 2026 10:22:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 4ECB26B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:16:41 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id C678AC044B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:16:40 +0000 (UTC)
-X-FDA: 85524796560.27.DB919EC
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 57CD46B05B6
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:22:28 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id DA2CD8044D
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:22:27 +0000 (UTC)
+X-FDA: 85524811134.09.A087C2D
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 26AF2140016
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:16:36 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="O/aR5ss0";
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf05.hostedemail.com (Postfix) with ESMTP id 2FB61100004
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:22:26 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hJ/EMhyn";
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796829397;
-	b=Qxc1drIfpZ3+qnx4RTVz9pbWP8Y1q503f28WbPy3JCK1YXMqoPz2p4NlED9x7rcFXnUgbu
-	LLlwAs2bnjIfUdF52vlRa0LFP0+anlm/pTdnJ2ckKgLIv5zu5kTVqa+kObhNMZzFTKhvQU
-	KFVo/gUWEGxAML9SDsb5ocNtbGVmxQg=
+	t=1796829746;
+	b=cHH3ZYiTpnjVHvWLcORD4kcQ+t8TkZIBYz6ZCAFIwXVs2wzIa8rLfzCCKmtpqeavBNHL4T
+	/mkwGcKhGpvGEbLmuTeztWZZf2sasCEHXodOrGgPi8LyHxhQ43Ti/V0v2BOgsT9GCN5Xvi
+	ZCqFIflFxwLWIuzLV7c59PVVTcrA9pc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796829397;
+	s=arc-20220608; t=1796829746;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dqFvsVtSXpkIaArkTkdnZvVSsozb1njjIIBpng7iavg=;
-	b=MLKACTKnxTL+UGvMuV+xfOvmCT10C8TzKZSnzoCZQzJ/m4gyDx/lIKbPbfhRKpZfBONwS5
-	n+es0INqyt6Rm7pq6vDZU/VYEFdg/sVGf841F3pGYkk38ZX+Shx6CujIvSM2IizaqSpcuP
-	bTH8ozitg+Sa+twmi7qseMKUewlrAk8=
+	bh=wNAbelktbF/qfd60dMUwb7MOrFoPfOe7UYUF1z/8gSY=;
+	b=VmGxmwYSZY8OOz/SW4/xOnQm04xw+BO8R/R5JKBcVCWQxJG2C2FX3nsbQvjKoudBA0MO1d
+	1dtjOY5AL6DkL9Wf7Lms1LaURFl+FY2qIRhLpuPh1W5bDI9Yllbv4R5Kx+VeDebm3vksML
+	nUf2yomiYnO6aD5Z/wtAsdgTmXKfl7Y=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="O/aR5ss0";
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hJ/EMhyn";
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 541F541247;
-	Wed,  9 Dec 2026 15:16:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7A21F0092B;
-	Wed,  9 Dec 2026 15:16:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 65E80403A4;
+	Wed,  9 Dec 2026 15:22:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91E481F0092B;
+	Wed,  9 Dec 2026 15:22:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829396;
-	bh=dqFvsVtSXpkIaArkTkdnZvVSsozb1njjIIBpng7iavg=;
+	s=k20260515; t=1796829745;
+	bh=wNAbelktbF/qfd60dMUwb7MOrFoPfOe7UYUF1z/8gSY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O/aR5ss09rGVuZ8DFUslHByQtdh1dPLrc6dWZ+xEXJcQv+v6Lhro4lG5AvNwQaZfh
-	 TQrjnGDRgEHLQXGThB6hleH5dzst4rRXsjgUiFmRB+kSbnzThrLx7+TuT9mP+vukdk
-	 XFCyoXa2aru7z4dzj18ZOorq2Lkbc77MOYGGmOb0Wwc+Fg/iiM6DqTaaqCEEGj8Ies
-	 aGvvjjpG0JZStNK8aYf1hONUJUxnvOeH/xdAxSy+S83wSUJNr/hTGOaC5TgEi62ZRJ
-	 UTuTfXubJVf366/mcXp04intMjKf5hPCGuVBbhOjiwYb/EczjBK+oQRFkesBZxT/U7
-	 Yx3o0UUAV7tfQ==
-Message-ID: <sashiko-outbox-259019@kernel.org>
+	b=hJ/EMhynR5o5CBfr9rE8xmHQUWBK5DxkM4iF6UD22j1Fc6l4Uj2Yu2uPsNXCHXesD
+	 Wx/90zNxYPHdEq33UUpUb0aWU9OOXvT214dtF50U/0npe0OFyLP0g2zvmcXGmaksVX
+	 UkOZ5iSnwYlsCd3LmVdOQzkF8WHCTOM9PuC8WI4ZC5YxWzZB41WZNcBdbHhxsxLUDp
+	 BcthEAksvjjw55StJBd5P6YtKgMhMg2PvTAadkTt0B8hZ4o5PLvzJVVKdanFGv96h8
+	 j8U1zUc+C1PN3MOtsoipXX6zB5lHp8DTQdTuHefswq7geiS0rxadSOFj/DaVqaVJxD
+	 dDLK3INo3KOsQ==
+Message-ID: <sashiko-outbox-259034@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v3 04/26] perf: look up address filter files without
- ctx->mutex held
+Subject: Re: [PATCH RFC v3 17/26] selinux: detach the controlling terminal
+ without exec_update_lock held
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
  Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
  Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
  Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261209-work-exec-update_lock-v3-4-c581732d7247@kernel.org>
+In-Reply-To: <20261209-work-exec-update_lock-v3-17-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-4-c581732d7247@kernel.org>
+ <20261209-work-exec-update_lock-v3-17-c581732d7247@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:16:35 +0000
-X-Stat-Signature: d6sjzmsh4hgr5gj9zgphewunp53i41qk
+Date: Wed, 09 Dec 2026 15:22:21 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 26AF2140016
-X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 2FB61100004
+X-Rspamd-Server: rspam03
+X-Stat-Signature: bmzh3hz6rzznfzfygara4safbpia35ic
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796829396-693703
-X-HE-Meta: U2FsdGVkX1+abQQqp/j3pDsPsJZxTN88MRSa4kr0WNqUylQFjWeMJbAo8mciZsevSaZyZiKVNy+t1WieOKordBZViM4GhHLkRJFAbYLBCbKln4GtDUMn5paK1NYq79lB+roDyVaCXHdyGX8hV4/nugBhS3lkfvjNcUKNe18KED+oGNXKQ/tZ7aqzjPUzXlUtIQJVxDoisZu50Pbs9pKZFvll0NZvuVoBpt5Xfq0rU3DzFFatNLJc2h6dWJGE3Qfh7XkdXdsWRimWbP8LQc3LOMI4Q/ppyKST/iKdA/QofdvWoTZeprJhMapjETJzyNyoQ18hQMHzbzAzt0AMyaSkIodfy+EE39me/iEuXwIu4T3h0p5RZ9yx7jD9AjjCbWjcLEWXiWE/AO5P4o/wWb0gw+pS7QpD5b422ypJfLMJeECfkBiLJVV/PU2aXaIdIbfse1sEQPs+n69+2qqPhG6E0mDLCgz20eBhJSSHhbOzUmtb4rLqyhzoZQtgg3L4EUq1iycGt72g6RpCeQ0VcfTI6DZ3sZcLOJ+ALTPHkVbPda8ik+nIDjmY5NP/SMTV2Izksu4hKKfconHxHRvR7IZ2iYalLbS2fgWJ8rgyQaZufhhaWLUp+VsmFTPI9eNbAae3YH0kir5FawGm85c6Hh9XhIXeGwSvIJ+Y77MZ8rjGuQ1y5QoKQcObZqnMpNm1ctUx7bv6qSQ/xXpZZvnBvBOZMtaBvbWJiazPlbbH5nVOL9YUlgExlZMH1akCX2DMZqm/pUsd06kt3dJ1FP5VBVeaAPdvj5FaIaf3jDnnH0T9sMC26R1fJQYFj2hmnXeX2dLb0+5e9X6TbFskulB/WS/vWxUeK7GQhFzjZpkJBIR1IM5+Z0FM6HknFoJ+R1jpFLoR7JLfgc8hzqbYpGDZFOQ0cyd8MD4QKNjoY299K/yha7L8WbR2RK+4HQb3Lv9DqfLtrNomzE+TCUotpuJGtDT
- DcdJ+na+
- kj6kEftGcx9Kiqk2kkx2tpyhe693dvC4fi4xhXKq2Vht8j04rusZ2iHD+hWJt6SccxSxLE2QaTdcjBwhCKP5d9imGrkfBD+bsRt2zQFm2KzeZwFIJpEVe7d7jthIz+vs54h6hr9bko5Hj38bEfuJO0+x4h4n0D6C540vk5UZ4og1c/ciEoUkKbFn4wmgfSMnulnKJc086LOao1Oeq7fq7CPedyZKHQBdIxqtB/avccR7d2dzSmQtE9m7ZG6b6b/TR0cavPsOtHpasJVJ2ClCbtugMu/BVN6dJZRg6A2bUEYN6h1LP9JPxjkF7OEJDWsezwwMgrCxPfI3geXjHc/mplhThjRnDa8ycpH9malSC17AjLMbEIFGdOkyiPCqg8MOKUIAGjhNCrvdOXlQgWDLtfr3Zup5kMxPbf0vAkUH1oPaI6Zms0eKzxV0bNDauj594ThBwg1x+EkPpxCRYH8eerER4GGf4QJWfuZw6GxdAjNqvunofG+00q00gWfzQX7L2T8Vko16SW+ZJYjra/jBmpIroGcBLOBcReMqLMKSumX5VTnfuibUP3wTVOYI61UD0gjHYyFhL4ZVhy4q3rcEQTUQW3DMxb88dhg9lRo/BnwxcfvbZ5iqe/dEPmf8R/wJPiuexXPAlSHaAHcHqfgx2hcsO6phkZSNGZcU/y6qRZegk8qtljmUfu7ZOjH3IPzm00MhgxN6wkPK7XmSgrRRxTdkx7Rvuo0IGr7HPqVBTbeWEUdrBzoI9UMj7ytNX/oWibcsPSpocRM68yLXEhZw+Grskahmv4Xe1ST18Q4e00ETN63QmoR+rq1MpYNcei+WzFL0HQRBJzCv6Hy0=
+X-HE-Tag: 1796829746-985577
+X-HE-Meta: U2FsdGVkX18eRccHyiZwA3fCOFJ7sjzQY004aVXw+xYK5pltN07GcwY2leLQUypSEyu2132DmoKgchIFSx5GILDRogoJBZODB7TNdXLZ9Ob3923OmD1Bz+hYq68QHOPIdA7ttz5B9AeHz4oDZkcqI4NajDLy0IxLtXP4LagSe+VDxGLFqVP6NL7z2Ig6pcjvcM3T+KrYEGoNOQ8ODvDK8pTtMiOBe7KcEr0wDInA+MgvCYUhRSIY/Dvq3Mq9qKUsnIg21bFibByHPuR9ykIZdDcHLq9pGjr6ifT+PUE8clDxifAXVTrI8eazIn8tKnq4oehIGlm2AhB1s7ALwcRPpwjOBDJIOUT8hVxc8eNnqRngtIGNwG5dbdgCzvVAIf/tJF9GU3Il25fzorfTpcoX9RvutHDdPnrTbjy1fBljDQQpAzwWcQKcB4OKyf5eaY1HQqec0cnBr+yX8ZaPJrpB0O7P+IxMlOGBw6uHyUWcTshWnBPrjXTjz7NxfSBO7gobzvDvuS8lq/FL/As6hhDM9/ckYnPhalWJNaVIjgJnkI/7c9w3j/kCZpdnJfb1UDAI5uPvmyYyH9Pcopf9I1mU041jHklqD+bLLRooo3UHmdP/vQcX3EPPWTQ4ZhvL2wrn8+Xh/PoqCDsQOakaaAa7YV6S7LVU2zgvzJ5OvsG7OsH2RpsxFEcKmv7R9adyW6tXgV2YIsdY79ADvHC7VpHASjBfDN89xlUXvHTKzJG8GKOMYKf9nWJ6d4axGMHV//p0447DPk0L3PnN9v6oOfDSh/VkJygQtO2GQH5ck2kTQpi6cxx1kEg9N6RF0e4B48GX4ir7xQDtnkqTi6ujqfBBGfzmCQ0HSK1Wa164mscLRR/GOIkKjZuQVgM0CDX+kqXUq8FXGV6tU4e0Ea93SUbNKcpnS2tfmd6a1etz7j0DfDdhSm7tCSw6ZyRtDt1TgUpDQzsCQvNWRibkLCRC1t5
+ M7SJQxjy
+ kEEUPNprAU67dUwwm8R/Uvc/TFQPzrWAue+UD8nlEvHTlJSbyKAbcowxnzutlIJmw/x6Qxkdx07WCC3m+nsG7YMeLF6/aDYZUSyf6PnlqTOeKoh7gzKDeZ2UPE7YL3NG/xv+v3OQrUy/5NYUKiC6mMy+3YoTpHqjBYKBLcs0S7zzrhZddKg56J7AO9/JQi51LKJ7meiXBtlr2OzhCM3/ATE5ZOtjKVzI7/zzC5W+NmF74BJiXbO1woRXYK2M8psmxFWJy4ZzgtTBHSHx8ctoKX+gknxSpo3gpZ5J34VtCGtSzaGttRLhNsbYMxHFnw3mGIOhY5HmvGtdw0fDBvbcztY7ZkUi/xb4qoq9OQAllbSMD/HLJaqulZbOM12ITjjsA1AQdFjOdwYyNffvHFQDn1xjSyi4mB0S7mzFqcrnJcAgVufacFa58lx6MQ/EWu6Qt29CgReajbwODxdZ3yj0mmZ6pmm8FYSEhWHFw2fuF5eHYxMINqVqbAVhuvLiqTVYsSyh5pV9r8VgdxleDeTp665zpznrx3NXatr3yH6v2pM9dRudDL1X+llI5JDSt8VHCjiHyambr7PnBKx1kV6WDIjhfO1kmXu6fekI+3U9iGx7eaJqE38nyivP32Sjajff6C3dm1scr/d2z/PBy/Db7hZQ9VJ8XPLkWaPGKYrjULQVCZf9jycHPmnp0iIVVkFgtJ3QyilqIwGOfuZOu+IsmPqsPBBHeXQeUMY11gWh0c4170CIvVI++hLxa20gkpRO8Ft3VwfkHGK6WYoaODRHMNVE2MpI34NEOtwDkfAAwnLy38Pv9b8GujvMALm4l/qazB+Yx
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,117 +99,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] perf: perf_ioctl() skips revoked check before
-  PERF_EVENT_IOC_SET_FILTER
-- [Low] perf: unlocked event->pmu reads in perf_event_is_tracing() race
-  with detach
-- [Low] perf: unpaired READ_ONCE() on cpu and attach_state in
-  perf_ioctl()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] selinux: no_tty_detach() runs after PROCESS__SIGINH signal
+  flush
 --
 
-commit 1ff799d82a57861d235d7704ff1f4d4e9faaecc2
-Author: Peter Zijlstra <peterz@infradead.org>
+commit e968b5b13ac9134836988b0861b69d912665dcc3
+Author: Christian Brauner <brauner@kernel.org>
 
-perf: look up address filter files without ctx->mutex held
+selinux: detach the controlling terminal without exec_update_lock held
 
-This commit moves PERF_EVENT_IOC_SET_FILTER string copying, tracepoint
-filter setup, and address filter parsing into perf_ioctl() before
-acquiring ctx->mutex, avoiding lock inversion between ctx->mutex and
-exec_update_lock during kern_path().
+This commit splits controlling terminal teardown during SELinux SID
+transitions across selinux_bprm_committing_creds() and
+selinux_bprm_committed_creds(), calling no_tty_hangup() while
+exec_update_lock is held and deferring no_tty_detach() until after it is
+dropped.
 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 45b160eef6f62..319bd0aed7d6f 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 77af01716d515..e820695b6684d 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
 
 [ ... ]
 
-> @@ -6773,10 +6794,45 @@ static long perf_ioctl(struct file *file, unsigne=
-d int cmd, unsigned long arg)
->  	if (ret)
->  		return ret;
+> @@ -2644,6 +2650,10 @@ static void selinux_bprm_committed_creds(const str=
+uct linux_binprm *bprm)
+>  	read_lock(&tasklist_lock);
+>  	__wake_up_parent(current, unrcu_pointer(current->real_parent));
+>  	read_unlock(&tasklist_lock);
+> +
+> +	/* exec_update_lock isn't held anymore so this may take tty_lock(). */
+> +	if (bprm->tty_detach)
+> +		no_tty_detach();
+>  }
 > =20
-> +	if (cmd =3D=3D PERF_EVENT_IOC_SET_FILTER) {
-> +		int cpu =3D READ_ONCE(event->cpu);
-> +		int node =3D cpu =3D=3D -1 ? NUMA_NO_NODE : cpu_to_node(cpu);
-> +		bool task =3D READ_ONCE(event->attach_state) & PERF_ATTACH_TASK;
+>  /* superblock security operations */
 
-[Severity: Low]
-Can these READ_ONCE() calls trigger KCSAN data races with unmarked
-writers under ctx->mutex?
+[Severity: High]
+Can calling no_tty_detach() at the end of selinux_bprm_committed_creds()
+allow an unauthorized controlling tty to deliver signals that survive the
+PROCESS__SIGINH flush?
 
-event->attach_state is updated with plain read-modify-writes in
-list_del_event(), and event->cpu is written with a plain store in
-__perf_pmu_install_event() during perf_pmu_migrate_context().
+Before this commit, no_tty() cleared tty->ctrl.session and tty->ctrl.pgrp
+before selinux_bprm_committed_creds() ran.  Now, when PROCESS__SIGINH is
+denied, signals are flushed, reset to SIG_DFL, and unblocked while the
+tty is still attached:
 
-Pairing those stores with WRITE_ONCE() (or checking event->hw.target
-for the per-task test) avoids KCSAN warnings.
+CPU0 (execing session leader)     CPU1 (PTY master)
+selinux_bprm_committed_creds()
+  avc_has_perm(..., PROCESS__SIGINH) -> denied
+  flush_sigqueue() / flush_signal_handlers()
+  sigemptyset(&current->blocked)
+  no_tty_detach()
+    ctty_detach()
+      tty_lock(tty)  /* may sleep */
+                                  ioctl(TIOCSIG)
+                                    pty_signal()
+                                      tty_get_pgrp(tty->link)
+                                      kill_pgrp(pgrp, sig, 1)
+                                        <-- SEND_SIG_PRIV bypasses checks
+      tty->ctrl.session =3D NULL
+      tty->ctrl.pgrp =3D NULL
 
-> +		char *filter_str __free(kfree) =3D
-> +			strndup_user((void __user *)arg, PAGE_SIZE);
-> +
-> +		if (IS_ERR(filter_str))
-> +			return PTR_ERR(filter_str);
-> +
-> +#ifdef CONFIG_EVENT_TRACING
-> +		if (perf_event_is_tracing(event)) {
-> +			ret =3D perf_allow_kernel();
-> +			if (ret)
-> +				return ret;
-> +
-> +			return ftrace_profile_set_filter(event, event->attr.config,
-> +							filter_str);
-> +		}
-> +#endif
+Because pty_signal() sends the signal with SEND_SIG_PRIV,
+check_kill_permission() bypasses DAC and selinux_task_kill() checks via
+!si_fromuser(info).  An unprivileged PTY master holder can widen this
+window by contending on tty_lock() to terminate or stop the new process.
 
-[Severity: Low]
-Does calling perf_event_is_tracing() before perf_event_ctx_lock()
-introduce a data race on event->pmu?
-
-CPU0                              CPU1
-perf_ioctl()                      perf_pmu_unregister()
-  perf_event_is_tracing(event)      pmu_detach_event()
-    event->pmu =3D=3D &perf_tracepoint    __pmu_detach_event()
-                                        event->pmu =3D NULL;  <-- data race
-
-perf_event_is_tracing() performs up to three plain reads of event->pmu
-while __pmu_detach_event() clears it with a plain store under
-ctx->mutex.  This triggers KCSAN data-race warnings on removable PMUs;
-using READ_ONCE() and WRITE_ONCE() on event->pmu avoids the race.
-
-> +		/*
-> +		 * The ranges are allocated when the pmu has address filters
-> +		 * and stay until the event is freed.
-> +		 */
-> +		if (!event->addr_filter_ranges)
-> +			return -EINVAL;
-> +
-> +		ret =3D perf_event_parse_addr_filter(node, task, filter_str,
-> +						   &ic.filters);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Does skipping the PERF_EVENT_STATE_REVOKED check here regress the error
-behavior for revoked events?
-
-Previously _perf_ioctl() returned -ENODEV before copying or parsing the
-filter string.  Now a revoked event without address filters returns
--EINVAL at !event->addr_filter_ranges instead of -ENODEV.
-
-A revoked address-filter event (such as coresight-etm-perf after
-perf_pmu_unregister(), where addr_filter_ranges stays allocated until
-free_event_rcu()) still runs strndup_user() and kern_path(), returning
-parse or lookup errors instead of -ENODEV.
-
-Checking READ_ONCE(event->state) <=3D PERF_EVENT_STATE_REVOKED before
-strndup_user() preserves the -ENODEV behavior for already-revoked
-events.
+Calling no_tty_detach() at the start of selinux_bprm_committed_creds()
+(after the sid =3D=3D osid check), before the PROCESS__SIGINH flush, would
+still run without exec_update_lock held while detaching the tty before
+signals are flushed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-work-exec-=
-update_lock-v3-0-c581732d7247@kernel.org?part=3D4
+update_lock-v3-0-c581732d7247@kernel.org?part=3D17
 
