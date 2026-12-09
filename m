@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C42CA606A680
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A408606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:46:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=c912XsvM
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=oHf4fMCG
 Received: by kanga.kvack.org (Postfix)
-	id 5E14F6B05C0; Wed,  9 Dec 2026 01:46:25 -0500 (EST)
+	id 0D8166B05C2; Wed,  9 Dec 2026 01:46:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 542DD6B05C1; Wed,  9 Dec 2026 01:46:25 -0500 (EST)
+	id 0B0056B05C3; Wed,  9 Dec 2026 01:46:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 432276B05C2; Wed,  9 Dec 2026 01:46:25 -0500 (EST)
+	id EE0636B05C4; Wed,  9 Dec 2026 01:46:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 1C4D86B05C0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:46:25 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 8E282C02D7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:46:24 +0000 (UTC)
-X-FDA: 85523510688.08.5072711
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	by imf30.hostedemail.com (Postfix) with ESMTP id AEC8780007
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:46:22 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=c912XsvM;
-	spf=pass (imf30.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.214.178 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B38406B05C2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:46:28 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id CB3C41602EA
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:46:27 +0000 (UTC)
+X-FDA: 85523510814.27.469B5B8
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 0ED8740008
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:46:25 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=oHf4fMCG;
+	dmarc=pass (policy=none) header.from=chromium.org;
+	spf=pass (imf04.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.214.174 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796798782;
-	b=QlpJ9Z38M54xVs9RIkNjXHW1zUNaJW6muORG5SrnAjQLukhSy8AZfzqiYIUK7YhjDXGge3
-	8s4D0VaKiPbUVveLndV0iE1HB16E9vAeYo+x+u31JLJFLKvqHh7HQvNqQYBPdWxXtvz5tG
-	KtiSrVs5/kfI6IG2MOrwsieZAvbcfy4=
+	t=1796798786;
+	b=ZwTwnFPsXD4u0vflM3sH3fMo7RvFPFDrPs9F8t5wQL4GLcH5/wWIxDeC0dNMZxRsYAVj2n
+	1A1uH+6WadMRCP9dAMCxmdAncLJQaGOX52FGcedrR0NWphUd5z7NWqCpzTXpE9uNrhbrVj
+	2NAq4pQ3qTqBxb4fCW4VzL0YpxQ3Gqw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796798782;
+	s=arc-20220608; t=1796798786;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tXO3Qj5K+cdIKdqmqHEag8kTujLVP1faYkLeB24L6sM=;
-	b=omn4fN/ZvS7REtINFvBrGGU0Ka5eul1QxPEGDvMj160Sd/fQ8IQQX6nT4zdrA/4H9TZrd9
-	wKKvfSHqdX34NSJfvSywUHflUGo8SKkp+1ftVOwpKz7UIvgKkfBcN0z9lLrSKRvEDnlUkL
-	6Aush1+nlTMDMXA+Nob/qJltvkrttTQ=
+	bh=dfR5/hP85/iZk7gJENFv0GFY0keP8LlGnBeFlfPTyIE=;
+	b=KtXqn1Le/ab4MkUCJv33o9ucx8wuTm6JnIYAhOXUiG6FIKX0ULpGSbDeTBOdgQP/Np8fI+
+	zPO5uJjIzlfPwOG4z2hFnvu7GyRktsQDUJ75SvCr95mdGWrF5XayFunh8dIDZg1dQdzPRq
+	npZeZIO2TMUPDnmECheeTVplKmlHGrA=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=c912XsvM;
-	spf=pass (imf30.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.214.178 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f02f04a426so5876905ad.1
-        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 22:46:22 -0800 (PST)
+	imf04.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=oHf4fMCG;
+	dmarc=pass (policy=none) header.from=chromium.org;
+	spf=pass (imf04.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.214.174 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f066274caeso2722925ad.2
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 22:46:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796798781; x=1797403581; darn=kvack.org;
+        d=chromium.org; s=google; t=1796798785; x=1797403585; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tXO3Qj5K+cdIKdqmqHEag8kTujLVP1faYkLeB24L6sM=;
-        b=c912XsvMfyJSZUlrJby3mfR3/GtMzey11coue+cU4J6QKD40QkhnAZjY9nV9hw868f
-         8o+J+Kvpgx7PYdm6KuVh5vUG/0hiGDnGxoLeFMv9NNVOECbbNHxhQ1mZTpSfMp/O0ojn
-         iWIG5/ICR3TngFbOE9F+CfkWp78Ujy6H1xuKE=
+        bh=dfR5/hP85/iZk7gJENFv0GFY0keP8LlGnBeFlfPTyIE=;
+        b=oHf4fMCGf9j5lGB4+smLAd5d04+gu9V8ZWwZQQYQsWi6SjEzqFaCqe/RPCAD7bO3rQ
+         bfRcWuPavvPdy5mSjqcxJhK/N98zfqH3gZ8R2O2uWh4/hpK249JH9o1vMOkb9CT1Be/6
+         /37h6AC6KFj3aUgufRrjZQYHZHReBcs6LAW3M=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796798781; x=1797403581;
+        d=1e100.net; s=20260707; t=1796798785; x=1797403585;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tXO3Qj5K+cdIKdqmqHEag8kTujLVP1faYkLeB24L6sM=;
-        b=vyQRCmPc9yz2djPB8yYsiVhn78fXxfEujxtyEf5ZiiNQFjnKH7UTbUhBzyKSgkf2Qn
-         i5YcVmzVB6gBw5wZTLOaVqIGk5yemfyzYO/I4B78T6C+yvSgu4WpjPPul6lK3tiG7gHU
-         NE50oE5WHT8+WwqQ7VODehtZMY9YEGg7gCYUXGkEOoa8917qfo9VhWRNaeIKKu+61cg0
-         YbjH2RstPY40iXdu29SAxznht9lvpLzF3tvpp3NmR51VYXmT5vHioQ5eneROHBN7CK4q
-         Elof34Vt7TlzjALU+hVaIRQhs8tpULC0Tj/F1FGDMSwhy/AqhpQKCRVUDZ/FcFGLK+uS
-         vbfw==
-X-Forwarded-Encrypted: i=1; AL+hErHPfE/XlBCnoCDJoZfJohAxIfmVig0eSZk6gAyRnVoOXZm71uct/c79Aa7ZrO/J459uP10UrkTIgg==@kvack.org
-X-Gm-Message-State: APuU4Z/KH1rFbUXK8NjtUroDCMm90VcsxJl8mpalf/HO/xZnjSw4G8s4
-	bgQvfAML22Poi2ZzS8KwKTMggShsB+I3yjwIrwutsjvV/cPjg/FSlm780L6hiXZtXA==
-X-Gm-Gg: AZFdTZfW56dYCMKd81F90YD26rWuUZy1m2/7uktdW9Z92kQx2Tjtkw4a193MepqSnUk
-	Efd84ukz5UT4l9//CYrarQOjxwgW8XPrOaRACVmDQnugiKHuWRAuRMFv1GKF7sbVxEhTEM/0wyQ
-	HxdxSh9Zx6K+XUsy+QrybF19mYrqCiEmo+H4rtUPLc9lh2JffL806uGIOg857kYk8EIkX8RIYwz
-	H6raV9J+GLDCn1RNs7nzto7mdT6koMknJQRUrbYC3zopRtEYAHa5DgEvq1xnvyO6lmHGMKAzbUd
-	yv15zyytZZofvH1El3f9r51qOtbmXVsAZ0OWuZwoU4YYQ2HFGJCgfnUOEkJBVpn9x/K1CzykxQa
-	JkqZ1JhRrGEfDH2WsQmEstkgUDpVIWLh/BbKgFlwCvq8pv+UnxbJy1tVzc51PcxANsv7Au2ajXD
-	rw5wfJ549Euvrfxw37w8U3b7z6hSo+4/0DtChHKsKlCJhjqAOLoNhyuFwbN3ih/gF09ddrlevie
-	MaSPrcIoQlKIzqJ4FlD4VoFi8p7BZDaE1aphLCMeT7HTuOaZ25entFsq/AhEqO5E0/I70bAnBQz
-	JxNCOK1v/8FjsR7LAO9hkTTx/+5wot4pMuDC7LmWUTiJCGn83633QCOCoL4yQ0JtfaUo58e3ucX
-	nfhlUinIeJRP/Uqey
-X-Received: by 2002:a17:902:ce10:b0:2f0:41c7:9a3c with SMTP id d9443c01a7336-2f42c34a734mr20410975ad.8.1796798781562;
-        Tue, 08 Dec 2026 22:46:21 -0800 (PST)
+        bh=dfR5/hP85/iZk7gJENFv0GFY0keP8LlGnBeFlfPTyIE=;
+        b=jwRUjBmML3eMAEBvtP19jG0ciM9oKE+InkEarT/vo8Se3enkyJ70l7BpedSqCWYp77
+         8mNCFK/1zRNILxH1jWex3mxptV2k0nfwdWhp9XiSzm9IbI7ZadnOzSEC/zXEFSjizThn
+         dpcxAtwWFMdELe2n5iCH0pf7QsM9Q0dTCSEvZCEssuWWHw2V1DC2hh5a80icF1Tglhy1
+         OY4QlZk24glx2gvFvmi9QlfeFlUp3HK5Xy/E5kgcRYPob9X7Op7W2Ke1pqqwbjxedDIf
+         YZ9H1lEsBJTgsXzdYrXE91m7mikz2Nqgsz6jj67jxIa3uERiU4oWJxDIVeebI57KkWfj
+         P4pA==
+X-Forwarded-Encrypted: i=1; AL+hErEUjneRL/zIHUBaGFJettbAALAT9ov/3Dezs6NVMPKCo0JJCPHHEWZJxpGeY1M94/F78oU7mj0TLQ==@kvack.org
+X-Gm-Message-State: AB4q+uHiAaGvRpWUvkXdzRrxRuy3jtwXPyd5O9i0O1oKxJareFf6ZrdO
+	MfCNZBvhdeVT+XnHuZ5JKTJqym5z6sQNM3DdPmO0pMmfQNIc5uqOqLfbuvkHU81MJg==
+X-Gm-Gg: AZFdTZe2fbPG+25N9ohKxTGZhzeny0/ecIk+RmnrhMJDgbik57inR7snFS83N6MrGvc
+	O/bBkzXboGThwZnc4DhL7tFvW6tNGYOvYlte2rm9ED88cuGqqOzWpL7qMad6R/WinHuDKLysW8P
+	tz9ztCWKqdhPsUNq4vTLwGyJnzTrGg1QKPwYzNMFefrxOpsIhGz8bDNaZ/nNvPLfvUPItsqTqlH
+	YRJd+vW4+mKNxF75QgS0i8D5aHcERd0giN2UiPYWeLUH0PsNJUkQ2LlgC4Wlc8SSbz/r7bGeMhV
+	xD/j4FSanwcOFnQZkMapVkXTkimJIP1Ecfs29SEvEhTfUKQb2UVMOvTitadJmHIYpQgChbVEsjB
+	Wfhjkm9TToYjXPC9a66WeDMPWpV1pf0r5SzVv40ua5YYGk0YytId5pIvFpgARspXOXYoS+NPb2c
+	WceiBMFYYuzN+KzmpZY2b9YALF6THFSa5JFuKGEmk/RZv+ilqX5xrqvoKPbTMWGYIi1MYQ9Wqrh
+	XOYW4iiFMhjDUtHBSQdrVciOOw7B87YUp4u5tjIj4jqohm4xaU+zBfp7TVQ2YRFkGuLKHky3nsA
+	8Zl4lN2dB6KLndLtuu2C+por7zW74ZgeTTjaIY4Dn57I11P1cnSF9YfsdL2tBROcfyAcT7KAyN5
+	dtgqYhrTkpy7Zv0RY
+X-Received: by 2002:a17:903:1986:b0:2e8:4040:792b with SMTP id d9443c01a7336-2f42c57702fmr19454405ad.22.1796798784888;
+        Tue, 08 Dec 2026 22:46:24 -0800 (PST)
 Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:12cc:5172:e86:7603])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5cc0sm9035575ad.38.2026.12.08.22.46.18
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5cc0sm9035575ad.38.2026.12.08.22.46.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:46:21 -0800 (PST)
+        Tue, 08 Dec 2026 22:46:24 -0800 (PST)
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Yosry Ahmed <yosry@kernel.org>,
@@ -105,27 +105,27 @@ Cc: Brian Geffon <bgeffon@google.com>,
 	linux-block@vger.kernel.org,
 	linux-mm@kvack.org,
 	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: [RFC PATCH v4 3/5] zsmalloc: add deferred threshold compaction
-Date: Wed,  9 Dec 2026 15:45:40 +0900
-Message-ID: <20261209064551.1637354-4-senozhatsky@chromium.org>
+Subject: [RFC PATCH v4 4/5] zram: add compact_threshold sysfs attribute
+Date: Wed,  9 Dec 2026 15:45:41 +0900
+Message-ID: <20261209064551.1637354-5-senozhatsky@chromium.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261209064551.1637354-1-senozhatsky@chromium.org>
 References: <20261209064551.1637354-1-senozhatsky@chromium.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 8y9rchwbopc4ufowy8nqykftxguzitxh
-X-Rspam-User:
-X-Rspamd-Queue-Id: AEC8780007
-X-Rspamd-Server: rspam09
+X-Stat-Signature: 8kkhrgig7wcecx8cpohuw1sorg6cw7jh
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796798782-332009
-X-HE-Meta: U2FsdGVkX1+X6BZw49/IMB+tHqqj/W5L9ww/wDhWdbVYJXK145BPGmTehYMsKCZOL6GTlXL58o7q6Q1HFHmMPQ1vvma8V1PSDi0PJTpgcAqoG21t+j0mgDYN3VmdaGL6au6hAkW2ewayzTAj7a4danGzmy9p7zsHlzDZL1rB0MJ5BECUb7UwFLy2KrAyCOGaLRXZr3EGOq+BLEMpWPq2aJKkf4KTCZQUYdYS4TOukA6XkrKrNKKZeBnG/XhcKBCaBil4dq+jpIeYIxF9LJZYQVBaEN76NErJJEvm/wcAPdKXGn2JsFqQ/PQl/K8uZQllVfLL3Yd8RmqktToWBjZnhCDWC92M7IQ90IEQtduHhAcIgIqX9kSj6qNGwT0Pn5vh7FYDRSL/Iu3MtpZgayN88dhmaWm2QdgwqLVlk4Oogt5XR3QL+VF5bCooANvX3S6A8ZC3mwLLB7uiSFyIKzbvqglqgyFKgz5dy0WOEtJdCpXGVqMDHqtMAUGEcAlNFrGF0mqVkJH4JSRk7rJ6P7aJS2H2XWGmfqIYiTaAS1ZmBwB3DONbOqW5e9jmkaXqVjIrKwCq/1T/V7VwXuXfP/fkFtGXpWe0WE6P2vvYpf0wq/DWhKUnW3c7tRpdmt5jokuHNoTPs1BlB68BET6h5PcRWDNuxlTD/YW+CtBp8zsStGAVuIwOsDgoSOuIN1q2KpdW/WR1FrN4ylBDC8ldtiT14/NX5qDvgOiLLpU9VUaOlELnv40IAyteR7oXuMVNU8hnxf2lR3uzMudD16wiAg9lSggUxxoN28EZeNQrBEBrwt72WOgDPTh4OpiDUtt3mh+UXOorZm7td2bbkjIyATsBLTAAUsBLJEwFUnOCbCybZd4qAR9ralnhZ7qC8asKub1zbFRk1zz0rQmP2rMjQkUVVv1RgzPqnNY3lKcu9cDxkvX8SVQ6cb+mZ86Cj+yA2QEAkxMvAw1SLztEiizwONa
- nh3u4w2n
- yFAIjDo8Jl5TkNEi0fBAj+1WX1Y3ej3GrRi/eCa0VPk9B+jeN4IPthxQNlTWG8cgZcQGqazubeO+z2dZMZ3x/Y7Amw7bzqv47ZRu292MziSXYWh9gUzN5i82iOGlbOkA5mdE+35OYZGxiu9f8v260k/02kDxdVRrUW+gPO1iZH4hYCZtjzR8X5LIXMoKx/OlJ4O1vfvUQctsVWDhJR6A4DL49Pr9CJS7+vArccJwXl7nTNS3r6p7fbFsNlfR190NX8UKYQ8um8cGeh/mvZQnjvtcgd3DEiDN9MppPF0COxIGEYDBLXGtgbZ3JpDbKH3LBBCjRd1HUttLDnQa27J+G3nUDAO64NnUd+6lJWoFSUoXsRpv9vw3qTwShLr99moBsCYfkesBt3Vizy4BqkFaF0Dr+M9fGux3syuFGyNrEZgyYcMyQFU8z7/HSuqvoUV3vGSDGoUDMYZmmTemTKBt5X0p+OBwrmoihHRvzXhrxoCBERRyFOAF7bAJFaLP1efKYbA79j7M8SURTcrHS2bhJAD8zPm4Va8WnNgZfXgq5+1+6+UwflFS73Uzbus9VpTt0LxQcgDEgfW11LgIG+v3dWxWDSwI4Ra2Va2idyTgqMS8aOiuDX5vC20qtr9L3VN7oF2GFAsoBSdKPFFed2tWOwLtGEQ==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 0ED8740008
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796798785-826645
+X-HE-Meta: U2FsdGVkX1+GpsC49pIq0rYdvBJUH+1ODpL7oEWPihOX0xry4pnbBwiFVG80yMMNRE6Fihpqj2I9BJb75e+xkcoS2OjCIDpFWr1ipZqGZf7QMO4Sc3UYigThZG+mSC8ZfmpY31ZObfqyIy8fPdIDnt6yawq68SzKb7pSSAxqlIQpC4UCdva2zsiR0ybtiitpXmipC2ekA9U0pboQg6QVAeWDqVRqpV7+6lGk56SMMGxKo9NopVF4laVU5IXESNjxtqXmOjmFc3q6KUThWKkh/laFo1VT9mHGcEwM2xDOSX6T91odKurbUzpKUeFC8rmVP9w2HI/YgcT2GQ6oGECztAqGyYm25xDbjV3krF2EuVeGRPaIXMq5H2tEWhrw8CLk3YOYO1z5hf7ZwgAcwTaQJGdjfcaoDIPz7uW3TV6YEkJFYnzwd5nT3gfil1lTxcHVzzfs5i4gWoSI1nP47F4HNfbvkNYCGImYqtmG34AFrkSrAWlAU6X4YvaKfzyhsa7b2zX1AR4BwJJVAq3CywVYlgqiKBkaiwnkjipQeIoLpDffCn4ncJ7HtqoN1HV6V/b/dO5jtCTAqkUBiupl78UuO0aVG3P3yBvA7fqo72MC1plMK4AlItK7ZmXhbUzhuCPMi9jKGeg7EIhdYLIM/XNGmJnD1yN2ittzo0o3vjyffI5pMeiBP3jagz9QaKgzf0DTzAFjKRq5Bm5GrFeaBIQJaMV6ELmPXLeiKaTlbst19uzu1QqGWuX3o2L4PvsdhZQfnwVMLq+KoF/IC/OrgaZyekclk19Jr8imvh2VEJt8caJSsKk07Dz3fiFHhlBKy6zQtMEtcDHQfvv2UYfE4R0cXp/1Fz7cqJHbqtPZkB/nLbRth1z9U6runMHL8TmhNHt4pdkzLG4eOuPdOX0r4Eke1DD1KYPmX6+xUl7fbqfXW0kgpXIdxFQH+WM8/nv+awHuX6tUHsh1G0HbR0Zp10v
+ LUDcekD6
+ ebBe5edZBWQ8tkbSLpG33Oj5SCyYCnaXRnMoK4Q8bIeLLMi9X3ieSTkfmV6i64IC5sPwxM984hccvnmCpefU/JI97oztZSf7Qkwn6nDa3nL32fAvlS4nTc8LRryNy4d8QB9au9uzGBNtF+Wd0iFnm546HFoy8AEwdkrPYcBMjG/zv233P51arLSXIvSJdR/ruVqZkTAaOCSvpW2zZJADj8ImaUXy0GbYcrJ5slloDO3bQQqVrAeUGsUnll5XIzSoiAhRESDqT2f4fYwi+PT5R5amTmw1ZgIwmuJ7S2TLEfHVUlb9NS2yb+2wvx8Uwk1tcsdm+EKagVtypX+5HodZeE9VbHSGERXxJDZspbljEpEfNO6JfwpwWxgeZtDvtnLriG+qQXCOUiegnKLjb2dOitSSlwa7s/bENOx/OU3p8J9K0UWiwb/5g2WrExSptvNGy7vE8YhseKhw7VfcbwldNe+0gvdFcV13ilZniEU8epPSJu88m4h9gSkYfYwb1yXmHQleRQ5+6X0Kz4O5Dy/DD04uwpZB3ZVEa6KQkpkE11zaGHxGGmjD3GDhjUH3QaAQPdMzTNnG2Usng/Qpa4DX5PO0Ig6DZ+FVOJQAaAunynwReEdmShVlVR8jtxGel9AWuKz8Dn2hgCcX/XFCW3CfpuBqf2RCTe+x4xHIw3MihzQRPyWE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,235 +134,156 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Removing the shrinker stops mid-swap compaction stalls, but workloads
-that free objects (app exit, large swap-ins) can leave fragmented pools
-behind [1] if userspace does not trigger compaction, or when swap-out is
-proactive and never hits global memory pressure.
+Add a per-device sysfs attribute, compact_threshold, to configure
+zsmalloc's deferred compaction threshold percentage at runtime.  Also
+disable deferred compaction in zram_meta_free() before bulk-freeing
+slots so background compaction does not run during device teardown.
 
-Add a per-pool delayed work queued on system_dfl_long_wq with a 5s
-delay.  The 5s delay, counted from the first zs_free() that leaves a
-compactable hole, lets short zs_free() bursts (which are common) finish
-before compaction starts.  This replaces shrinker compaction, that
-triggers only under memory pressure and potentially overlaps compaction
-with heavy swap-out IO, with a proactive compaction that keeps pool
-fragmentation below requested margin (even on a system that is not under
-memory pressure).
-
-Pools default to ZS_DEFAULT_COMPACT_THRESHOLD (5%); callers can adjust
-or disable deferred compaction via zs_set_compact_threshold().
-
-x86_64 QEMU/KVM (LZ4 zram):
-
-Proactive swap (memory.reclaim, 16 x 20 MiB apps, kill half each round,
-4 rounds, 12s settle):
-                                    shrinker  removed  deferred (5%)
-  Post-settle overhead avg (MiB)        72.2     72.2            3.0
-  Post-settle overhead avg (%)        48.86%   48.86%          3.79%
-  Total pages_compacted                    0        0         17,886
-
-Without global memory pressure the shrinker never runs and 72 MiB of
-holes stay allocated, while deferred compaction frees 17,886 pages once
-after the delay and keeps overhead at ~3 MiB (3.8%).
-
-Active swap churn (4 vCPUs, 512M RAM, 4 x 140 MiB, 16s, 3 runs median):
-                                    shrinker  removed  deferred (5%)
-  Mid-swap mem_used (MiB)              136.1    140.9          140.5
-  Total pages_compacted              220,864        0              0
-  Access p99 latency (us)              13.89    13.93          13.81
-
-Under active swap churn incoming swap-outs refill holes on their own,
-so deferred compaction compacts 0 pages mid-swap, whereas the shrinker
-compacted ~221k pages for a ~4 MiB difference.
-
-Parallel munmap (8 vCPUs, 8 x 64 MiB swapped out, 10 rounds):
-  shrinker removed:           median 8.84 ms (mean 9.09 +/- 1.62 ms)
-  deferred (threshold=0):     median 8.59 ms (mean 9.03 +/- 2.13 ms)
-  deferred (threshold=5):     median 9.16 ms (mean 9.70 +/- 2.12 ms)
-
-All three are within noise, with no measurable zs_free() regression
-from fast zs_class_can_compact() check.
-
-Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com [1]
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 ---
- include/linux/zsmalloc.h |  3 ++
- mm/zsmalloc.c            | 93 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 96 insertions(+)
+ Documentation/ABI/testing/sysfs-block-zram  |  9 +++++
+ Documentation/admin-guide/blockdev/zram.rst |  2 ++
+ drivers/block/zram/zram_drv.c               | 39 +++++++++++++++++++++
+ drivers/block/zram/zram_drv.h               |  1 +
+ 4 files changed, 51 insertions(+)
 
-diff --git a/include/linux/zsmalloc.h b/include/linux/zsmalloc.h
-index 3232bc9c33b2..7c689135cdc5 100644
---- a/include/linux/zsmalloc.h
-+++ b/include/linux/zsmalloc.h
-@@ -12,6 +12,8 @@
- #include <linux/compiler.h>
- #include <linux/types.h>
+diff --git a/Documentation/ABI/testing/sysfs-block-zram b/Documentation/ABI/testing/sysfs-block-zram
+index 1ea9018a627f..9b3041d71407 100644
+--- a/Documentation/ABI/testing/sysfs-block-zram
++++ b/Documentation/ABI/testing/sysfs-block-zram
+@@ -57,6 +57,15 @@ Description:
+ 		allocator zrm uses. The allocator moves some objects so that
+ 		it could free fragment space.
  
-+#define ZS_DEFAULT_COMPACT_THRESHOLD	5
++What:		/sys/block/zram<id>/compact_threshold
++Date:		December 2026
++Contact:	Sergey Senozhatsky <senozhatsky@chromium.org>
++Description:
++		The compact_threshold file is read-write and specifies the
++		zsmalloc pool fragmentation percentage threshold for deferred
++		background compaction. Valid values are 0..99, where 0 disables
++		deferred compaction. Default is 5. Can be changed at runtime.
 +
- struct zs_pool_stats {
- 	/* How many pages were migrated (freed) */
- 	atomic_long_t pages_compacted;
-@@ -54,6 +56,7 @@ size_t zs_huge_class_size(struct zs_pool *pool);
+ What:		/sys/block/zram<id>/io_stat
+ Date:		August 2015
+ Contact:	Sergey Senozhatsky <sergey.senozhatsky@gmail.com>
+diff --git a/Documentation/admin-guide/blockdev/zram.rst b/Documentation/admin-guide/blockdev/zram.rst
+index db256c53b127..0c18b7fd144a 100644
+--- a/Documentation/admin-guide/blockdev/zram.rst
++++ b/Documentation/admin-guide/blockdev/zram.rst
+@@ -254,6 +254,8 @@ compressed_writeback	RW	show and set compressed writeback feature
+ comp_algorithm    	RW	show and change the compression algorithm
+ algorithm_params	WO	setup compression algorithm parameters
+ compact           	WO	trigger memory compaction
++compact_threshold	RW	show and set fragmentation threshold (%) for
++				deferred background compaction
+ debug_stat        	RO	this file is used for zram debugging purposes
+ backing_dev	  	RW	set up backend storage for zram to write out
+ idle		  	WO	mark allocated slot as idle
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index 0d585f01e7c2..87398c6bba90 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -1971,6 +1971,37 @@ static ssize_t compact_store(struct device *dev, struct device_attribute *attr,
+ 	return len;
+ }
  
- unsigned long zs_get_total_pages(struct zs_pool *pool);
- unsigned long zs_compact(struct zs_pool *pool);
-+void zs_set_compact_threshold(struct zs_pool *pool, unsigned int threshold);
- 
- unsigned int zs_lookup_class_index(struct zs_pool *pool, unsigned int size);
- 
-diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index 6e4caf264330..e9ab8438835f 100644
---- a/mm/zsmalloc.c
-+++ b/mm/zsmalloc.c
-@@ -32,6 +32,7 @@
- #include <linux/scatterlist.h>
- #include <linux/spinlock.h>
- #include <linux/sprintf.h>
-+#include <linux/jiffies.h>
- #include <linux/types.h>
- #include <linux/debugfs.h>
- #include <linux/zsmalloc.h>
-@@ -41,6 +42,7 @@
- #include "zpdesc.h"
- 
- #define ZSPAGE_MAGIC	0x58
-+#define ZS_COMPACT_DELAY	(5 * HZ)
- 
- /*
-  * This must be power of 2 and greater than or equal to sizeof(link_free).
-@@ -273,6 +275,8 @@ struct zs_pool {
- #ifdef CONFIG_COMPACTION
- 	struct work_struct free_work;
- #endif
-+	unsigned int compact_threshold;
-+	struct delayed_work compact_work;
- 	/* protect zspage migration/compaction */
- 	rwlock_t lock;
- 	atomic_t compaction_in_progress;
-@@ -426,6 +430,9 @@ static void init_deferred_free(struct zs_pool *pool) {}
- static void SetZsPageMovable(struct zs_pool *pool, struct zspage *zspage) {}
- #endif
- 
-+static void maybe_schedule_compact(struct zs_pool *pool,
-+				   struct size_class *class);
++static ssize_t compact_threshold_show(struct device *dev,
++				      struct device_attribute *attr,
++				      char *buf)
++{
++	struct zram *zram = dev_to_zram(dev);
++	u32 val;
 +
- static struct zspage *cache_alloc_zspage(gfp_t gfp)
++	guard(rwsem_read)(&zram->dev_lock);
++	val = zram->compact_threshold;
++
++	return sysfs_emit(buf, "%u\n", val);
++}
++
++static ssize_t compact_threshold_store(struct device *dev,
++				       struct device_attribute *attr,
++				       const char *buf, size_t len)
++{
++	struct zram *zram = dev_to_zram(dev);
++	u32 val;
++
++	if (kstrtou32(buf, 10, &val) || val >= 100)
++		return -EINVAL;
++
++	guard(rwsem_write)(&zram->dev_lock);
++	if (init_done(zram))
++		zs_set_compact_threshold(zram->mem_pool, val);
++	zram->compact_threshold = val;
++
++	return len;
++}
++
+ static ssize_t io_stat_show(struct device *dev, struct device_attribute *attr,
+ 			    char *buf)
  {
- 	gfp = gfp & ~(__GFP_HIGHMEM | __GFP_MOVABLE);
-@@ -1492,6 +1499,10 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
- 		__free_zspage_lockless(zspage_to_free);
- 		atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
+@@ -2046,6 +2077,9 @@ static void zram_meta_free(struct zram *zram, u64 disksize)
+ 	if (!zram->table)
+ 		return;
+ 
++	/* Stop deferred compaction before bulk-freeing all slots */
++	zs_set_compact_threshold(zram->mem_pool, 0);
++
+ 	/* Free all pages that are still in this zram device */
+ 	for (index = 0; index < num_pages; index++)
+ 		slot_free(zram, index);
+@@ -2071,6 +2105,7 @@ static bool zram_meta_alloc(struct zram *zram, u64 disksize)
+ 		zram->table = NULL;
+ 		return false;
  	}
-+
-+	/* Created a hole in a partial zspage, check if compaction is needed */
-+	if (fullness != ZS_INUSE_RATIO_0)
-+		maybe_schedule_compact(pool, class);
- }
- EXPORT_SYMBOL_GPL(zs_free);
++	zs_set_compact_threshold(zram->mem_pool, zram->compact_threshold);
  
-@@ -2123,6 +2134,86 @@ void zs_pool_stats(struct zs_pool *pool, struct zs_pool_stats *stats)
- }
- EXPORT_SYMBOL_GPL(zs_pool_stats);
+ 	if (!huge_class_size)
+ 		huge_class_size = zs_huge_class_size(zram->mem_pool);
+@@ -2907,6 +2942,7 @@ static void zram_reset_device(struct zram *zram)
+ 	guard(rwsem_write)(&zram->dev_lock);
  
-+static unsigned long zs_pool_can_compact(struct zs_pool *pool)
-+{
-+	int i;
-+	struct size_class *class;
-+	unsigned long pages_to_free = 0;
-+
-+	for (i = ZS_SIZE_CLASSES - 1; i >= 0; i--) {
-+		class = pool->size_class[i];
-+		if (class->index != i)
-+			continue;
-+
-+		pages_to_free += zs_can_compact(class);
-+	}
-+
-+	return pages_to_free;
-+}
-+
-+static void async_compact_pool(struct work_struct *work)
-+{
-+	struct zs_pool *pool = container_of(work, struct zs_pool,
-+					    compact_work.work);
-+	unsigned int threshold = READ_ONCE(pool->compact_threshold);
-+	unsigned long total_pages;
-+	unsigned long pages_to_free;
-+
-+	if (!threshold)
-+		return;
-+
-+	total_pages = zs_get_total_pages(pool);
-+	if (!total_pages)
-+		return;
-+
-+	pages_to_free = zs_pool_can_compact(pool);
-+	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
-+		return;
-+
-+	zs_compact(pool);
-+}
-+
-+static void maybe_schedule_compact(struct zs_pool *pool,
-+				   struct size_class *class)
-+{
-+	if (!READ_ONCE(pool->compact_threshold))
-+		return;
-+	if (delayed_work_pending(&pool->compact_work))
-+		return;
-+	if (!zs_class_can_compact(class))
-+		return;
-+
-+	queue_delayed_work(system_dfl_long_wq, &pool->compact_work,
-+			   ZS_COMPACT_DELAY);
-+}
-+
-+static void init_deferred_compact(struct zs_pool *pool)
-+{
-+	INIT_DELAYED_WORK(&pool->compact_work, async_compact_pool);
-+	pool->compact_threshold = ZS_DEFAULT_COMPACT_THRESHOLD;
-+}
-+
-+/**
-+ * zs_set_compact_threshold - Set deferred compaction threshold for a pool.
-+ * @pool: pool to configure
-+ * @threshold: fragmentation percentage (1..99), or 0 to disable
-+ *
-+ * Deferred compaction runs when reclaimable pages reach @threshold percent
-+ * of the pool's allocated pages. Setting @threshold to 0 disables deferred
-+ * compaction. Any pending compaction work is cancelled.
-+ *
-+ * Context: Process context. May sleep.
-+ */
-+void zs_set_compact_threshold(struct zs_pool *pool, unsigned int threshold)
-+{
-+	if (WARN_ON_ONCE(threshold >= 100))
-+		return;
-+
-+	WRITE_ONCE(pool->compact_threshold, threshold);
-+	cancel_delayed_work_sync(&pool->compact_work);
-+}
-+EXPORT_SYMBOL_GPL(zs_set_compact_threshold);
-+
- static int calculate_zspage_chain_size(int class_size)
- {
- 	int i, min_waste = INT_MAX;
-@@ -2165,6 +2256,7 @@ struct zs_pool *zs_create_pool(const char *name)
- 		return NULL;
+ 	zram->limit_pages = 0;
++	zram->compact_threshold = ZS_DEFAULT_COMPACT_THRESHOLD;
  
- 	init_deferred_free(pool);
-+	init_deferred_compact(pool);
- 	rwlock_init(&pool->lock);
- 	atomic_set(&pool->compaction_in_progress, 0);
+ 	set_capacity_and_notify(zram->disk, 0);
+ 	part_stat_set_all(zram->disk->part0, 0);
+@@ -3050,6 +3086,7 @@ static DEVICE_ATTR_RO(io_stat);
+ static DEVICE_ATTR_RO(mm_stat);
+ static DEVICE_ATTR_RO(debug_stat);
+ static DEVICE_ATTR_WO(compact);
++static DEVICE_ATTR_RW(compact_threshold);
+ static DEVICE_ATTR_RW(disksize);
+ static DEVICE_ATTR_RO(initstate);
+ static DEVICE_ATTR_WO(reset);
+@@ -3077,6 +3114,7 @@ static struct attribute *zram_disk_attrs[] = {
+ 	&dev_attr_initstate.attr,
+ 	&dev_attr_reset.attr,
+ 	&dev_attr_compact.attr,
++	&dev_attr_compact_threshold.attr,
+ 	&dev_attr_mem_limit.attr,
+ 	&dev_attr_mem_used_max.attr,
+ 	&dev_attr_idle.attr,
+@@ -3155,6 +3193,7 @@ static int zram_add(void)
+ 	device_id = ret;
  
-@@ -2257,6 +2349,7 @@ void zs_destroy_pool(struct zs_pool *pool)
- {
- 	int i;
+ 	init_rwsem(&zram->dev_lock);
++	zram->compact_threshold = ZS_DEFAULT_COMPACT_THRESHOLD;
+ #ifdef CONFIG_ZRAM_WRITEBACK
+ 	zram->wb_batch_size = 32;
+ 	zram->compressed_wb = false;
+diff --git a/drivers/block/zram/zram_drv.h b/drivers/block/zram/zram_drv.h
+index bcf4280940a9..3abb1fb1cad8 100644
+--- a/drivers/block/zram/zram_drv.h
++++ b/drivers/block/zram/zram_drv.h
+@@ -144,6 +144,7 @@ struct zram {
+ 	 * the number of pages zram can consume for storing compressed data
+ 	 */
+ 	unsigned long limit_pages;
++	u32 compact_threshold;
  
-+	cancel_delayed_work_sync(&pool->compact_work);
- 	zs_flush_migration(pool);
- 	zs_pool_stat_destroy(pool);
- 
+ 	struct zram_stats stats;
+ 	struct zram_pcpu_stats __percpu *pcpu_stats;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
