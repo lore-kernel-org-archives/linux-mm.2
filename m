@@ -1,100 +1,152 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37A40606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 01:26:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CFB2606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 01:43:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EffLA60s
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN
 Received: by kanga.kvack.org (Postfix)
-	id ECF946B05B1; Tue,  8 Dec 2026 20:26:19 -0500 (EST)
+	id 1FAFD6B00EF; Tue,  8 Dec 2026 20:43:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EA69C6B05B2; Tue,  8 Dec 2026 20:26:19 -0500 (EST)
+	id 184906B05B0; Tue,  8 Dec 2026 20:43:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DE7466B05BA; Tue,  8 Dec 2026 20:26:19 -0500 (EST)
+	id 0283E6B05B1; Tue,  8 Dec 2026 20:43:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C03846B05B1
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:26:19 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 5F5E4A79DE
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:26:19 +0000 (UTC)
-X-FDA: 85522704078.14.8A8315B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id C7C771C0004
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:26:17 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EffLA60s;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BFCD96B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:43:06 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 425281A01FB
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:43:06 +0000 (UTC)
+X-FDA: 85522746372.17.7E14933
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 98C7AC000D
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:43:04 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CgFRZ+TN;
+	spf=pass (imf10.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796779577;
-	b=1YVU6OqX4p8zSBScZ3dtSG6L4XDDYACih+hMV5xv9/Z8oSjOQAeJQJE6Wa0qXZr0OB9FQ8
-	Z/qCLaNamY4o3jIW4Ou3GISHIwh5QFoMVHc8S8IyTo81uM/I/Yyc7G97eCcld1DlSKiV7+
-	JJ1/b6F1T9qZrIeBaQwNJBrOvcgcwIQ=
+	t=1796780584;
+	b=b61ejwEV9TeUjc8cncoxVVuD6Eo5wcthi81P184JsLs85VtZi2Ou0ESwc/AIgwCZnVUytJ
+	hI+V7mzvDkSLRZq3HoNGKaMnQ82ThiX6bYuIBl93l+TOhimWbN/OA+jY+YC+XYNTmZRIFm
+	1ws24DxtLUZGGfD1QkagotO2nldBWok=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796779577;
+	s=arc-20220608; t=1796780584;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GAlWFqLqujVoreNawL4rePrniYy6zW7pRBAKzERIIY4=;
-	b=Foj9zo1fB1dSwziF5i7dO3fUFCLhZ/f8KR61zplynEMCOoC+W4VgzaV0HzyUCpd2g5c8u/
-	s9rUcVymfvIzsf/bWPjFZajmNIkvcqAl3k7xrJslQ3vITnaFJyJNbNKGMyySiuFH5Nutf/
-	l01r6iSF8Ll7Ht7ndv5OcG6FCktBJ/A=
+	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
+	b=ZL3hnB9AZ21rgc2oKJiGnrPg1mu+09k1/wGPYDpWsgt1LID6uOMf2opdVEIpz5AUR0DS4a
+	ZOkf7OFs04kSzukrVpmWlp1y+zyfJkNFidI54Jf8Vrsjw6bUOJ+4qTqiIHAIRFSFfyYAwH
+	owdLohs+ojIWipa65HVQNRnbKBDabGA=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EffLA60s;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CgFRZ+TN;
+	spf=pass (imf10.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 035AD432BC;
-	Wed,  9 Dec 2026 01:26:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717561F0092B;
-	Wed,  9 Dec 2026 01:26:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 1A4CF600BA;
+	Wed,  9 Dec 2026 01:43:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0ECBD1F0092B;
+	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796779576;
-	bh=GAlWFqLqujVoreNawL4rePrniYy6zW7pRBAKzERIIY4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EffLA60sSfCbcCpSJ05ewMe2sDh44x7fjdl9kRMDOYuTk6bZORS8diiAZgi9sTVdV
-	 f9V2McsON+UZ/dicVTVZFhTqU4xJoQnijLxfFu5xhRW2a8vSM9sWCcoTW/X5gv84vi
-	 4g5ayhUQAen8TZEk+DHG++fLmEIxD9SBxk46zoNI0ZuCSta/rIZe33gvmhYoQBHfDT
-	 ChAh/2U99apUq2EWlz9xGxLhGAvkN9V6TJ5IRATWY+p9kCjV4CAvfdQe3Av5z30cON
-	 KaMi/8xmUixIicswjApKwajZUcBK1toqn4ysmMNgoBgMfiBU6z8ZKVn96dx6dEYb6Y
-	 KapofeFLoXSZQ==
-From: SJ Park <sj@kernel.org>
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: SJ Park <sj@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Zi Yan <ziy@nvidia.com>,
+	s=k20260515; t=1796780583;
+	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CgFRZ+TN3hDJC7tiuPPzD7lb3tym/DWgZpe8EKqN03S2eWblpcG+ujOVOD1IUSCgr
+	 FYhWrU8lQOWJs7cbJ9ZA8eUNziC28QOxuf61tpnVDIQSvdDGv1hiTPxNb9FT7uukIX
+	 /qdjUy8uPAviTai76vpNtPL4SmiOo+Rd/6KkKIzkutG5kaVwdFCFlQodxFVgoWQatJ
+	 4TdC5wRdU/fpFQeKuFSs+1vUhUVtPhTMEXRBH57ALu8UrznGOYkorIsrvJcsYtU27F
+	 D+mAEgbK7hx7TXpFuK+cd7mcbh0EK0DUVzZBrKAB3JuLKfqIMuEMSSxH0LC42JPMWW
+	 94Hf7tTVkcz6A==
+Date: Wed, 9 Dec 2026 03:43:00 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Suren Baghdasaryan <surenb@google.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
 	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Dev Jain <dev.jain@arm.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com
-Subject: Re: [PATCH] mm: page_alloc: add no_partial_pageblock_steal()
-Date: Tue,  8 Dec 2026 17:26:04 -0800
-Message-ID: <20261209012604.101406-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208222127.3297234-1-kas@kernel.org>
-References: 
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axiyJGxQSObSNuj7@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <axirN3FwHMSZ1AYN@kernel.org>
+ <axit_jH7TaDSkzkE@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 5rmf1s1za84bzw41ci67ih6fi4rj8zss
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axit_jH7TaDSkzkE@kernel.org>
 X-Rspam-User:
-X-Rspamd-Queue-Id: C7C771C0004
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796779577-662265
-X-HE-Meta: U2FsdGVkX1/f9P4T7R9qxF3VPKI2hPg4zQV0GtFTHTfI4dZpg+/V6RD1QA/iL5N6uZtWSPASJ8hac9duhwOCssn4f6Sn4mHFmlYabs/wvjb6JBL6rFaZ3Je8Cb4Ut9K5Cg8vaO8lTk/rBD5cNrdboayKcuUN7RmrZZrI7lKYuqfaFAK5X0a1t+KfLdinMJP5qDgFj9AgmKzAVgEGhquMgXykxjnepBR2e8++/r+wNQYacwDdrNlYu2QjBk1oT/umqNs0lwUHz3ew5kfB1W7SAfYMyLG2bJVzmE1fWCn2HpcsiA90wqM/8GcaM3ZB+XyRMdQxXLEVazP7FhiO4zkXiqpu7HDPlX77Isit5a6GuoZZVXSxYwZ0Piz8LpeKQfDV+VDB0jD2uOBCmX/q2tlTBNZAV9YfUcmdFdXs157vHjke3drFf/pgX7Qb99cy7F4gUpVdf4ej7KLKuqxaGlG47bQ64Iuzfz5xQInr/I7c1hymVF8j2GLPGAHa17D3qWu2SkgfIFN0ypdcdCW0njE6gT1Rty903YYIgGquN7xRnI/OaKRtVcyD1S02APmt+LenovT0WNAXc1TohQ/zTD1/Jh6oxpSmY+jRYFnWsQvPrEPBxJF7WLSd6z7dOn7Kv5G1r7eYHOfBbl2ni/PmTe7V9b/J4qmpr0BbX8f0aK7HyPG9LYFE46VYLD6q7+utgqd/9qwE8oLGTwnBQAN1/5e7cUQze11BHIk+/dJcDzTdkGbIs+v4rMh6UDBY37niqfmfgt1jz49EH6VuL3G/ho2GUVnVoOYctWhCrPR4MmNL5vNbn3dzcXhsM89yRkyk++ofY3MKV02If6ck6E4+1LbpFMmoVIF7Ubf79H7zNoflLs5Lq93DXzCfkjMCCtb3ZOEcad04GGmhPb5yC26yDutnzWoE1+xriotydOJsSg8592tLcw3Hm+NDWDy0hXKsQuKGj+TMbqLZDrGalONk1hM
- 0AdSbw/Z
- Q4yL7Ridwg1eAS1OhftfGWlinX0Iw/nRswjwFR3U9lrHwwt70ScDKC5jibKCWJAGIoRvYfOKT3c8FxjGNCb546ZmIO1HmnrdKcCj0p/5RFq2UkjoZfzdA7v4v15ekY8SRnNjc78G3NTye7YPHz58yWIB9YB6ypNopbseiUCpuOoGrFf0IT3g9eCNe6rAmWsmb2QtPhmtGNzn05Fi6bOU8SZKT0SraX2iQW7n9EKtxt5WPncMbwJPuiXleUmLs73IGkoo7a4tEmkQk7qHbunNYkP04ZvDPXKRfI5Ma+slaZIB91F0VGd2LgcdUFccvOzJxWkRfvLJ6Dsub1YetxDbosFQYWAaphCylOH4mphu3uXWHE0evkx6L7W/TJncz3CyK8SXAlJZdqmN281FFZWOwgQh9+yjc6RyzaxmSS1Rj5sFt7s+tWHV4aqZkwYYzvLSncFQbAQKEEhI5oTtoK5LZWsHWMCrPJuA/9k24wnG4vh6aRHzcY7IotyLnp10h1F4z0YZMN1tLXmpcJiyr9Nwj3sEeDA==
+X-Rspamd-Queue-Id: 98C7AC000D
+X-Rspamd-Server: rspam03
+X-Stat-Signature: pxz3hw31gjhpw69gffp5o9r17pacddyi
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796780584-929159
+X-HE-Meta: U2FsdGVkX1+057hd6BoKkMaQ7s8HGjyqk1BgqUOKQWkW5JuZUNFhubKbjRviuJsJ+12yR9PYgVDQ9v19cDP9Dpl487i6xdB9caKJHf6LafoTuoJAdnvxsektphPkC6LNWyjbov3Xux/Z7fK7ZIoRNLytWnugBQxdsBVHoPCbp4O/xKp6kuy+KIvhNAVT04HbgG49F0llw1ageZBkcdxgwoTVD6F0/vqHm/BLNgt71fjehGBtrfb4JHN9MYWuW6Ia+dJW+vGEVShCPEpwtONNRnMu1zDwRk/PyqJ8ia/Z7Xqof8dL1BnkJn8zANPFvqPVccRrA1PjiAjC8EDrvK+0yYt2A/gtrPlowcbYoLTzX043+XCFx70vfgcvUs54JxA8B1lZBa0nGU005T3aeSPScM/0CFZL1pfQhVWocdmznW0oPBD5w7UoWabtfHsYq80gljKtRTzZh9Te3sMcTWILri5AZpP35hq++1seUOCxV8hJHMreQhnbn4v5ewQocNpfuu/ryR1e8ElxTLLTy9q5R6Ii/h7atvgM2Nda4EJ9MEA7PCySWSAsBSek0NIMZsjqw82HpsSv2teFCZeqKlbWSOQG8fl3F7r4p4CIzZPjwulRTuFXdTpXzI3lvoChloO40HvNoabYZAXP4jG90KFy1ryQwYXQw3hxq/5K5oEpoVHMO8lBZtS7yUln+j2uOmGoc8gWapM+pQJiYGg4dcjNJPakiWKxkYir0CbzQXvhZtl0kXvfpQ4t8vxw69mGN9FPU7Nd6G3xBX/hs1OJWFCNbmfQgvlgboIG+uWkR8on+eu5sYhUai7dNdBfp9LbqRTWkI8NF5ZsWmtpzJIynp5EHCs82ULQ/mHRdgzFia8mUmsINU/L4ZtueaBvouxiVqXLeHrQgNJXP3WVbxJlxU2unBlVyF6tOZ+7ewdNVMDPWMi5swlUtXQCqpWRqie28M0+ROnumLljnfzcW3jSQtN
+ OkJIHJiT
+ XJdrSr7Kn4+c/DFxr2DL9kLRSl0ifLp6Ca40PpTe2iZmMdddtQtmrAGjY0RZ9B4It1X/lhJU865uirt31LwWdjvfrP1T1rbw1qwjJqKKUhcA1avnXCuoM/XxNYnjDzu1TLBLoXmc1fLTDSrrN7bc23B2EDB/8c+EzYomyWJCVr8kuHQxnfHgEcC3S0u+NSCZ76afZ43jnOOWRZUGADK+Ho8oX2g5l52cxMvYQiSZ57JYxEvjaDjvfXlK3IeP6OA/QMFwBL6aevC3Tne1YnHLV00pgza0QZsJKsfZcAXMOjaj/0ytsjqh1qeG4G63X50RsIZUehWCzY2fqaBFZs7owT2vH7M4p4t4EFgCCJpnZ6mLqrpcrpsrwVSqJw0jI3/Lpznje9qqVP8X9FifJQ6JWOLZx88MTTxfOLQme2iUGVlI3WL081vxd315s8haJKT1G/924nMvgFZMjv1Qzqkp1joy5T47oa3mshsaXxUeZFbByGwCiSl6Z6vTvPnPtwk14uytZyNoa8rCh1O8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,31 +155,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue,  8 Dec 2026 14:21:25 -0800 "Kiryl Shutsemau (Meta)" <kas@kernel.org> wrote:
-
-> __rmqueue_claim(), compaction_capture(), __compact_finished() and the
-> two watermark checks all open-code the same test:
+On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
+> > On Tue, Dec 08, 2026 at 04:44:30PM +0200, Jarkko Sakkinen wrote:
+> > > This is an outcome of my own analysis, which I'm quite happy about after
+> > > all this, as I could understand the role of Cells finaly, and harmonize
+> > > the architecture accordingly. My personal take is that the sum is better
+> > > than its parts.
+> > > 
+> > > This is a pretty good ending for this season. I think, despite the mayhem,
+> > > it was good that I took this to the end up to this point. I would never
+> > > have been able to understand Cells as well as I do now, and get is
+> > > value, if I had not gone through the rabbit hole. I'll just leave it
+> > > there.
+> > > 
+> > > Hope this provides some insight, regardless of standing point on this
+> > > matter. The definition of Cells can be freely corrected as I just wrote
+> > > down my informal understanding of it.
+> > > 
+> > > Thank you.
+> > 
+> > I can promise to provide 8 month window for as critical issues as this.
+> > This was the max wait-window.
+> > 
+> > To have longer windows I would have to stop thinking or reading about
+> > anything. For me this was more like a frustrating itch than anything
+> > else.
+> > 
+> > I would assume that it is very common sense to think kernel having two
+> > tracks for process containment:
+> > 
+> > 1. A faster track to provide tools that are considered but do not
+> >    require anything massive for kernel that it already dos not have.
+> > 2. A slower track focused on making the management of containers better
+> >    and more secure. The faster track should aim not to cause any
+> >    bottelenecks over here.
+> > 
+> > Just with vim, patching Chromium sandbox took me 15 minutes, and last
+> > time I've looked Chromium's source code was 2011. Trace derived
+> > sequence diagrams for anything I put this on hard to not get in
+> > balance. They look boringly same.
+> > 
+> > This tells me that give it to bot and they can mass patch like hell.
 > 
->     (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order
-> 
-> It is one rule: under ALLOC_NOFRAGMENT, a request may not take part of
-> another migratetype's pageblock.  Give it a name and document it in one
-> place.
-> 
-> No functional change.
+> Try it with an agent harness. If you do use my tree over patch set for
+> up to date version, which is just bug fixes because uAPI is good.
 
-Looks correct to me.
+Cells is neither enforced to use this. My Cells example was to
+only so what is imaginable rather than what I think it should
+be.
 
-> 
-> Suggested-by: Zi Yan <ziy@nvidia.com>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+There are two possible futures here:
 
-Reviewed-by: SJ Park <sj@kernel.org>
+A. Cells would use runs.
+B. Calls would not use runs.
 
+In the future B, it would be quite likely that Cells ought to be
+for more data center centric use cases and fbrun() at the other
+end. Nothing wrong in that.
 
-Thanks,
-SJ
+Cells is not designed for what fbrun() is good at, and that goes
+in the both ways.
 
-[...]
+Br, Jarkko
 
