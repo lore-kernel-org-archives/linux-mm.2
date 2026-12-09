@@ -1,100 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 210C1606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 01:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4DF57606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:02:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tf0zeig0
 Received: by kanga.kvack.org (Postfix)
-	id 3A42C6B05B2; Tue,  8 Dec 2026 20:58:58 -0500 (EST)
+	id 189736B00EF; Tue,  8 Dec 2026 21:02:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 354F76B05B3; Tue,  8 Dec 2026 20:58:58 -0500 (EST)
+	id 161116B05B0; Tue,  8 Dec 2026 21:02:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 26AD56B05B4; Tue,  8 Dec 2026 20:58:58 -0500 (EST)
+	id 077286B05B3; Tue,  8 Dec 2026 21:02:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 08FDC6B05B2
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:58:58 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 823484021C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:58:57 +0000 (UTC)
-X-FDA: 85522786314.12.0810900
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 2F1954000A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:58:55 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=none;
-	spf=pass (imf01.hostedemail.com: domain of dzm91@hust.edu.cn designates 162.243.161.220 as permitted sender) smtp.mailfrom=dzm91@hust.edu.cn;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id D2A486B00EF
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:02:29 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3449A12028E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:02:29 +0000 (UTC)
+X-FDA: 85522795218.27.C5C03B0
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 7DA0F1A000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:02:27 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Tf0zeig0;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf19.hostedemail.com: domain of 3sLYYawYKCN8TVSFOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--surenb.bounces.google.com designates 74.125.82.197 as permitted sender) smtp.mailfrom=3sLYYawYKCN8TVSFOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--surenb.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796781535;
-	b=Wjz5NOsaC8KlSZvjlGXYJUk3ldiKwe7NJCheddSFwuI+7+IWxLWSnJXphksbCz5p1h1iXn
-	3bVwUFdqMtJb2LURAAVYBX0RzcXVgMCZxe0W1p8anpavQA04/MtzGC1GFLLSEmEBGk+taZ
-	0himvqnSMla/Pw9gkPV4QQDrriLW/T0=
+	t=1796781747;
+	b=JWa2AX/UNatEVVlt6Khi12wjh1c/TGadaigjiB5lVtAsfJoFERFJq15PMOp/3YPadjKwpg
+	fG4pfUSZD9qS4HLAZ9WIq82aAVGdOUAX/245gt4JaLAPJuKOCpwOTnXDx6iaUtDA8iV7G8
+	SttQUlok3gwWQPFPxA74P+O1WK9X318=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796781535;
+	s=arc-20220608; t=1796781747;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Fmj+leDTtgc2Me5IlSANRBF9QOvYkaj0NxoG7p/ZAis=;
-	b=kyRnBj6fIZBDv7NGv4bf0StaYp4FcB2PJti0hdzMzzl14PTtDouLYNs1n++fp2sOIOz801
-	y4Ji5mneEZdRbdIFAx1xkzTtm/aFclItIqVXY8FnkB2au0UUqlocbkKl9LErbM9ToSzhMR
-	T9sRY0oCI6TX0E84+CCgYf9UwiR+8tM=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=mX6gmMQ9lq3xnflWOzsyepkysNwX4VXKJuyShjJ5E1s=;
+	b=kHg8QuofU24dxnt8UkZosg/ON5+J2R09zj1EVZKgtD/XeOFlO+LA6MlXwZtgb0C4CivbIX
+	cItP00fyFAMn9t5z3REWZs0+RrFenYzr0RQf+/bgk+Bmdj8/Zek3tkVJ4EOKPJNm0w8+9n
+	492xRIkWPgoSmZPdqyJy5unmCojrcuY=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=none;
-	spf=pass (imf01.hostedemail.com: domain of dzm91@hust.edu.cn designates 162.243.161.220 as permitted sender) smtp.mailfrom=dzm91@hust.edu.cn;
-	dmarc=none
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMB2vM3btRhreUloAA--.64716S2;
-	Wed, 09 Dec 2026 09:58:51 +0800 (CST)
-Received: from [100.81.40.43] (unknown [10.12.191.55])
-	by gateway (Coremail) with SMTP id _____wBnDBbZtRhrcbhSAA--.53565S2;
-	Wed, 09 Dec 2026 09:58:50 +0800 (CST)
-Message-ID: <0ad9e67f-6d72-415a-9870-755bbc9a79a9@hust.edu.cn>
-Date: Wed, 9 Dec 2026 09:58:49 +0800
+	imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Tf0zeig0;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf19.hostedemail.com: domain of 3sLYYawYKCN8TVSFOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--surenb.bounces.google.com designates 74.125.82.197 as permitted sender) smtp.mailfrom=3sLYYawYKCN8TVSFOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--surenb.bounces.google.com
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so882047eec.0
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 18:02:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796781746; x=1797386546; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mX6gmMQ9lq3xnflWOzsyepkysNwX4VXKJuyShjJ5E1s=;
+        b=Tf0zeig0cc0SbKX3uYJDw8GaAS7A9yKx6PtUVBGHitntYlcW6X0G3ooA/wfcbqaHNX
+         nlt2YDHRw6fiogo/IQcTxc4fTYDG9/IpygqccnuBreyVvPjeOa4Q45cx2e8cTLgpmIl5
+         Gl5VkET7WJw0ajaQqockcEzZRBNMDnBbdcAhscg6verx54zW3brBpsFbnkg/+7w20VgZ
+         Q+kZE+IsFx20hXhWJe5HI6RL5TfdEOTDYIR8JN9WCmkMaFI9ZSoheLUeV7uah3DFTup7
+         1aa/C1SiQRqHVQ2HIs10biWKodxk3sObWymTjAY+89A08IwitWqgivDwTtaheNIX2N+A
+         aGlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796781746; x=1797386546;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mX6gmMQ9lq3xnflWOzsyepkysNwX4VXKJuyShjJ5E1s=;
+        b=NL/8OcfiLeLZ9tvLJp67s77awNK68Yz2oACcvKHdafcRM6J1pCvpWQpsUMkT9XQ/qV
+         4uKNYSi/phWNa4MxEUcisE77COK+6DX7h1xeDaobEffsOBvleUmoiA+plxfLntUJ59kf
+         qb/DBAW9zKdtiEhhmIwvIkoJexbmNqZQJsDmrSlEp0B5Vxil+8Spe+hRQ5S10qe7uSg1
+         9gEimdJ+tBH7+JNfL3TH2z4P/kFNV2YcNUTUKxMiMa+iN6AFp+bWQFrwwmhyeDpic+qz
+         cmqrKQajD5rITG9c1ccj4r0RZC+ncQZzTBTzpbmZVYZvxInq1T4e29SjlQRwlh8iGp6o
+         UCzQ==
+X-Forwarded-Encrypted: i=1; AL+hErEFzcSvxo0CDUI9rMfnuUUSQL/XI4xngd2b8xE3iNGpSIx9M7mICozvLGwOBYXgJyl3PygfyA7OqA==@kvack.org
+X-Gm-Message-State: AB4q+uErdexuKKGMQOThpNYxoU2rw2kelJExgG9pVLHGRxN+4JIUSGrr
+	9G1v+/shVekdmWICkm6c3dd0TM5Z7ikqAYHeImFiHKpw/VUAOpdQwmfE/hpRT2hxEgy0ybOtV6r
+	pf0GRHQ==
+X-Received: from dybqf8.prod.google.com ([2002:a05:7301:6488:b0:384:71f1:1227])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:b905:b0:384:3123:a0cb
+ with SMTP id 5a478bee46e88-389bc3af106mr1747898eec.27.1796781744807; Tue, 08
+ Dec 2026 18:02:24 -0800 (PST)
+Date: Tue,  8 Dec 2026 18:02:16 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] zh_CN/mm: fix a typo in memory-model.rst
-To: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Alex Shi
- <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>
-Cc: Jonathan Corbet <corbet@lwn.net>, Weijie Yuan <wy@wyuan.org>,
- linux-doc@vger.kernel.org, linux-mm@kvack.org
-References: <78B5A9319679B446+20261209014913.1253574-1-zhaozhengzhuo@uniontech.com>
-From: Dongliang Mu <dzm91@hust.edu.cn>
-In-Reply-To: <78B5A9319679B446+20261209014913.1253574-1-zhaozhengzhuo@uniontech.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMB2vM3btRhreUloAA--.64716S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uFy8ZrWDGw45Xw17tw18Krg_yoW8WF1UpF
-	WkK34xKayfKrn0grs3WF4DCF97K3WDGayUKFy2ywn3XwnxAF10yFsrKr9Iqa97Xry8ZFWU
-	Xr4rGrZYv340y3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBGb7Iv0xC_Cr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0EF7xvrVAajcxG14v26r4UJVWxJr1lYx0E74
-	AGY7Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26r4UJVWxJr1lOx8S6xCaFVCjc4AY
-	6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74
-	AGY7Cv6cx26r4fZr1UJr1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
-	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7V
-	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j
-	6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
-	IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j3WrAUUUUU=
-X-CM-SenderInfo: asqsiiirqrkko6kx23oohg3hdfq/
-X-Rspamd-Queue-Id: 2F1954000A
-X-Stat-Signature: cpi1kjhxkjyte5e1m3zbm15jsn3apk1b
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209020219.509452-1-surenb@google.com>
+Subject: [PATCH v2 0/3] alloc_tag: fixes for module tag area handling and the
+ show_mem() report
+From: Suren Baghdasaryan <surenb@google.com>
+To: akpm@linux-foundation.org
+Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, 
+	hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
+	pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, 
+	surenb@google.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: kgqsew46bsmbrdorg4x5rqy1hxtkbwdq
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796781535-694825
-X-HE-Meta: U2FsdGVkX1/Xfa0ztqjkZF7VpbdjkUIPz0OjSvWtVMxcqBBC1OTo6YU679qQSjWufFDWkITJctl0JkUzGU4tlGexBBGUDd9jthSXAXy3C5oVHSBUDPYkc4LTak6rU0C+Hu+8akrlDX8YCvmF5yM7RqjGUJxTQIqEfPXIYZyw/82NwEMlZ/5H50BWE2uM+l6sPm9VQI0lFpkDs7bd+YxxqusJ7VxVL90/ZbUPwNImq7sUDlMxjgeWkZehlNbq+elDTB0LlgvVpAG0Dtmq748vBMkXS3gzaTxWIQ3c3SasLam3dbgOIuFsAP4uOCjgPVv9BOTOKYqNAF3vXtle86bO+2GbnF2EKB31z3YlQohy3iQR0WfpEchOrsR3mxtZRhhy0VMzBBBSRzufO7r9pXW1h28iv2mDd1an+ETMqwxadQ4F4//sIf92fbDRt6p06IvLvj5LNCgs1015OPeFPVc8coa44G6+l5FnexyPDMW+2jfDk/1ZIu/M5Y0dw6d2EgIHyPsFsS4y911I4fbUS0FQySNsU35dbSA9H42HaTvi8IakP0M0ZEcVcuAuv4hihKzMVvkZUVl6GlYrcMd6KkaYaIpjkHtKBX/m5GZqCLctman7YIRcTZcAQ5U+02q79e2+GHk6ze5BbNPr0FfMmWKFS5dELuyHGJUNGPf3do3/Fw6Kg3A7jNSIWwmlUpOJGT9r8q3Winly5xA65oTIXPpYjJgclJqM1RsFTIUE+9qjEDe9kHlUcdev6G68ZuqrVGE9aJyx63QcVfLmPcynloQZ3twdqqUEFLsdDnC+7xW5lNu5hHGdHUmMvB+LDI1gEv1fghhJlNmN9JS4TKMBsEje1ova7k7R3sg7V7yQsq/E4x6irjXBHwUfTNYDdgTj1DzMSpyuxfoEAj1Mam68JcDayX8/c5END0gBmBfP0hPv3Qk5fy0ZzRwRGmk19lZ8fkOORrNVmUotJ4B4ab9Y8bM
- pO7lA1zG
- NfnBCN2c+dfkVVRtb/Bm2dQuFYuiYnwhbH4GgaT6bVTQH3fsafquy5F82WtkGfvrJ/kQ1wdofrZZYdoW9jc5DYcTqendTivXH/p3dttJYr+ayaD/YZPICjVNYqOs+3Puv5noLFNG+jVxtjsJR9kjUyLIv8tIQBMu5vtUGMbgAsAmKcbrmukO/6ZWy/ApQbJeQSUcjiK6EP+RJo6ZV0bN9SR0WY1UnMmF47KQNDSEPYRfgSPdGjnj0NdMPTmyvT2B22dryBuVJhOlD711tG5WibDJL+kOV7gBZAOFQlWZJ74DOp5OVgFU8fOQVIQ==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 7DA0F1A000B
+X-HE-Tag: 1796781747-958409
+X-HE-Meta: U2FsdGVkX19gHJjmz66Kf+E2CheNUvzDLQr+cT61bn8R1Zs9yA8ojaff0I7ovTKG63iHN+TlQ2zPfrFEZpqFt+VA/CYbCwo7gsPHfYcgv78Wof+8TzK6NI4K3R8r9cEqnatOw1xmss1e8YY0fUlcGzOMzC5DN6dgLmqyet5STihsK8GdjIE+AxYFXLcNJDxSGjE+JWukyFpZVI0XKzU5dsfM82xrvKiyTK2W8dPL1MKY9LtalZEHEQPptj4U+VF0thF1LR7TC2LFGY5bnw0QjAw/HKrUE2IOqJIxU5qBjGie7ckOC67iCHEdbvMscDZTRzyerZAElvzwp1Ee/jcRihMwKGMAoIr0Me54GRhs3xRwK9fvFop5iWkbIAQIhAFoYU57/Jslqg1aTWSBOBz1qEQmJw1Sf3iQCykyiIp2neAGxDd5zQLJ9AsgtgxqpKAzMXEpCIVrQstBgM5VuIeWeIm9Hc366lR2e6PrImLXJ5pWEok8XgtcJEBmlUPa8y667zuxjN29x0ENsl4wwCEvFBLVXRyne2pIBtzjhNf/7PHW7hA9fTFIVgbrzYwKVPVAJpNc/akWOfeoIwpzIGNy4Wk5SZF+RY8yaX0pHq9Xu6oJBcsThrk62fV7PaKtL/Ix6F72XNjFtaqhJiWOfNhtZGHI3i04NfHuDDJGVVWqpo2RPYWOXg0IeUJNSCIRlcAQzaJsIlXBMxR1MtdSM4yGumXZPqwrmOp+BzRZbY9WWAclQTzKzuu/r48TNXXGxf4rZ6aUd8Z9RZmxddlsqFjaVIEilkApONLZyeOMjhsYoQgsJAHzxPwLc/khcZBSmHnk6DFGuf4HS+pzGSrqaaIPX2Pj7meK/Sh9zNNP7VBTxebqAZlr/+itA9h8aw+C82+AwTvsxFjgVvytDpMgcqgftOYC/s20DXpro3jfi/pPpnfiMBryy3m095ui+4auuWKW1H7Vub2AmVqiNAengug
+ KGEZ3eYB
+ Vc6ZO/qN2s2CfbFYrv8VyNg0uSuj1L/pj8pXxdSlgTrfodwbu9VLvu5kH9cIxf8kr9hnieIT+OvTjxXxg0zahKvXjlhIuR+6KhGPWWk/tAsgJPMq3H2/ofD44S2ltF7dGw992xe7xFdb4I0jf/5UhfMmbh0TF8i1Xpbo/XhbvKviRZdDlnSYwuegwuFNNM73yCfPD2OvubIZT9qKLrTQZdcdrpyLG88E3F2XNnJ+sZ9dwIEebmPVwan+/l9Hwa6FzADGnQvLD3lFNd9kZVj0ijlnvlWf+9/ds0qJJHOd8adOQh2j9RhYT7ewPa97eUxtSFo0qZusajto545rECxfWK8O2r1UD7ZHJBX3MuieN9v0vCwZJfZxZ9qT/VdcL8jICtQtQ/72wYsFB7I/G7FSscFN2IpD5In/xibRBpeDInfaW2UgtLxyDuan1nd/75PEyfiMtyZxcot0tBKsk/BOGlgHKgIAoaShhB6ZQ3DoU5xvVPFsPcm3WE3oyJft4VpXxv0orqIPSBgrA8qDp4Qf/L2KbgxE0BqSFw3fGE+k6AcXkRDWQjfoStc5N0BLDt1Z9wyLkojgMTxD+PHiucHAFZhG4sjXaKiF7gVTxB1V2/ZQPKH7vnWmNGoYHF9fFYaeLskLlSzW7tloC28WhF0dVAbPhU0Jleo4/1HrVEdVPT5H/euKgeBZP1yZMbWAcqx2i3TucmTc9Yk+1oyKUDXUuNTC0JmCrxmayQ4nIqAUE7JTfj/uvNdLr/uLDFdtAN1kr4NcQjOGAHd+PHPck6dAKo5DX98y9IR6qifElJr15YdGxOQsdzAklC2f00o9Mx1HhtS7U1bplnMO1hOE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,34 +114,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series fixes three issues in memory allocation profiling which were
+reported by Sashiko.
 
-On 12/9/26 9:49 AM, Zhao Zhengzhuo wrote:
-> The config symbol is CONFIG_SPARSEMEM_EXTREME.  The translation is
-> missing "EM" from "SPARSEMEM", so it refers to a nonexistent symbol,
-> while the same paragraph already uses the correct spelling below.
->
-> Signed-off-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-Reviewed-by: Dongliang Mu <dzm91@hust.edu.cn>
-> ---
-> Changes in v2:
-> - Use the full name in From:/Signed-off-by: (Zhao Zhengzhuo).
-> - Shorten the subject as suggested.
->
->   Documentation/translations/zh_CN/mm/memory-model.rst | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/Documentation/translations/zh_CN/mm/memory-model.rst b/Documentation/translations/zh_CN/mm/memory-model.rst
-> index c0c5d8ecd880..2f3627bc3dca 100644
-> --- a/Documentation/translations/zh_CN/mm/memory-model.rst
-> +++ b/Documentation/translations/zh_CN/mm/memory-model.rst
-> @@ -75,7 +75,7 @@ SPARSEMEM模型将物理内存显示为一个部分的集合。一个区段用me
->      NR\_MEM\_SECTIONS = 2 ^ {(MAX\_PHYSMEM\_BITS - SECTION\_SIZE\_BITS)}
->   
->   `mem_section` 对象被安排在一个叫做 `mem_sections` 的二维数组中。这个数组的
-> -大小和位置取决于 `CONFIG_SPARSEM_EXTREME` 和可能的最大段数:
-> +大小和位置取决于 `CONFIG_SPARSEMEM_EXTREME` 和可能的最大段数:
->   
->   * 当 `CONFIG_SPARSEMEM_EXTREME` 被禁用时， `mem_sections` 数组是静态的，有
->     `NR_MEM_SECTIONS` 行。每一行持有一个 `mem_section` 对象。
+Patches 1 and 2 fix the error handling while operating on the maple tree
+which tracks the areas reserved for module allocation tags. Patch 3 fixes
+the locking used by the "Memory allocations" report in __show_mem(), which
+can be called from any context, including hardirq or NMI as well as on
+PREEMPT_RT.
+
+The series is based on mm-unstable.
+
+Changes since v1 [1]:
+- Added Reviewed-by, per Liam R. Howlett and Hao Ge
+- Replaced atomic_set() with atomic_set_release(), per Liam R. Howlett
+- CC'ed stable@vger.kernel.org
+
+[1] https://lore.kernel.org/all/20261204015630.4095988-1-surenb@google.com/
+
+Suren Baghdasaryan (3):
+  alloc_tag: preserve the error when reserving a module tag area fails
+  alloc_tag: do not leak module tag areas when removing them fails
+  mm/show_mem: avoid unsafe locking when reporting allocation profiling
+
+ mm/alloc_tag.c | 47 +++++++++++++++++++++++++++++++++++++++++++----
+ mm/show_mem.c  | 11 ++++++++---
+ 2 files changed, 51 insertions(+), 7 deletions(-)
+
+
+base-commit: 6e088131615932d9434d443b97ec29084b5e96c5
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
 
