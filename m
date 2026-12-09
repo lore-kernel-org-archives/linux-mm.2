@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3E25606D0A4
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63614606A687
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIfptwld
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khLSquFJ
 Received: by kanga.kvack.org (Postfix)
-	id 0B6216B05BF; Wed,  9 Dec 2026 09:53:18 -0500 (EST)
+	id 857BA6B05C1; Wed,  9 Dec 2026 09:53:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 03FAA6B05C0; Wed,  9 Dec 2026 09:53:17 -0500 (EST)
+	id 7BA2B6B05C2; Wed,  9 Dec 2026 09:53:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E494A6B05C1; Wed,  9 Dec 2026 09:53:17 -0500 (EST)
+	id 634356B05C3; Wed,  9 Dec 2026 09:53:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C24FA6B05BF
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:53:17 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4F6CC1A041D
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:17 +0000 (UTC)
-X-FDA: 85524737634.24.378987F
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3725A6B05C1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:53:21 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id BA5C9A7D9B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:20 +0000 (UTC)
+X-FDA: 85524737760.01.AF54BF7
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 84BCA180005
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:15 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IIfptwld;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	by imf19.hostedemail.com (Postfix) with ESMTP id 00FE51A000C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:53:18 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=khLSquFJ;
+	spf=pass (imf19.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796827995;
-	b=8Dys3TVnjipmzQq6XOMQ4wa5scB2/wAhV7zy02kyK43QfPr9bVtXTvUaFxow4NGdYa24WH
-	mWCb5emj4dZ02ODBmoaSl1vOF+9le8l8Hb+XK23CrSpa8Cc3jpKkeJiwRdgXUT+CwXg9p0
-	TbHoruWi/kV2VMJ/f5vSEz8A07vlD6s=
+	t=1796827999;
+	b=xAhFmR5hi6iPO1I6tTCapvxgWsWvjPy4DH1r7olkcw3zLbvEZYpL/86GEyMTZ9fulDdvxE
+	jOxDY8GFGJ1zTahyG/UwJH649WNxD2QWzTaZ7pMPaK/eO9Yj3S1e39DYqhLcymCvjFcxvP
+	0FY1W30RqFA1uqNRPurzUVA/RmkoGSE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796827995;
+	s=arc-20220608; t=1796827999;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ieGSt4A4SYT8kL4IR3gIAwfbbsk8LW30xZx8/OIRdRM=;
-	b=nUbl6uJD5o/DUSvKhYIk6edwOJ2QO/Gm3IT95AdpA7QZdUC/tcjh4w3+Qr6SlZ7g/GuBF1
-	jD7Rar8VfcClWgzQ1lcD1xm2G9t3Qcz7oZImJvzFa2PqkFDPOPI1T7xdGhfGS3RCwi704x
-	wSyij8pvWMKcxCI41/bbHLeXOJeYO5o=
+	bh=DMm8TAfXhgn+li/L8rikTWiI0lZOOOggXlEgb0n24T0=;
+	b=vpm6PPfdLlzCQNgDcy0cLgFLjUMBN8hvBKUeGjYYmRRcD2cGXo4peY7votRwMngSUlkoHK
+	hK25FjSBCQx2lCFSBPDr1xwiDZDylGy6jPJFWUzN23NPNmgdbhOJaqbWdGl1B/yNGuxNYa
+	YLsalNwQ/31JqOHoH8spyoHnskc8KJQ=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IIfptwld;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=khLSquFJ;
+	spf=pass (imf19.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D501C4142B;
-	Wed,  9 Dec 2026 14:53:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8905F1F00A06;
-	Wed,  9 Dec 2026 14:53:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5A93D419F9;
+	Wed,  9 Dec 2026 14:53:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB311F00A07;
+	Wed,  9 Dec 2026 14:53:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827994;
-	bh=ieGSt4A4SYT8kL4IR3gIAwfbbsk8LW30xZx8/OIRdRM=;
+	s=k20260515; t=1796827998;
+	bh=DMm8TAfXhgn+li/L8rikTWiI0lZOOOggXlEgb0n24T0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=IIfptwldWzM51pdx2Q+nppp435koh2Nz2J/VnYPXraqi0otNhC725PCzJzZWruIxw
-	 q8BCLA2nSN9Filn2q4BEjbL0pv1YaAbiPmEVxuXb8y8aHGgEvlxQtQaXBkqhf7TJpi
-	 T5eP4kRBJBNuAIXf1F2CtO4hzrrLkdGEA18+R9MkDhncQh9R3SOXbxzrZ8sYQpoeov
-	 4ClJ7b0pdNimqmcK0LCpXpu7PrFRHTxpF/ciRjFXcmtjASnsKzJ9oh27Wpb53UHUn4
-	 u0gk7Hf7dBW/WAPMdg77j1NGEBHdKZlT8B/7siv6oecNPNgb0ixtBOkwHaClvaldWw
-	 lYgl74zZe2G+w==
+	b=khLSquFJiVWr3w5jW9wEGJCg4zm3NPk2GrChI4vC9+PIwEXhgaJu/ukhPpSZrBXMt
+	 CR6/wJi9qscb6TrorGunnuOmlReW3GiWUU6lHcCNJlHVpdw25xqsS6Pgd2HEeY6apR
+	 B4t4rdx92FUaTbpZC1MJAru/9FWL1tLHWZ9bpFe1iQ085rI6nj/70EkuXgrXVFqdjL
+	 5eU1WytJGZDL26DO2iBd+o+c8NXxGQDoKqxebPJoaXQbWqbALR99VC2T3JypQpYG6d
+	 /iaeF0KhOy0riOluKvE7rjUwlgkBm+0+407rdpn5YaIlWKpvv49Dt8y138lWm7e03g
+	 eTlhWLAVwNb4g==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:49 +0100
-Subject: [PATCH RFC v3 06/26] selinux: close inherited files that can't be
- replaced
+Date: Wed, 09 Dec 2026 15:51:50 +0100
+Subject: [PATCH RFC v3 07/26] exec: move unshare_sighand() before
+ exec_mmap()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-6-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-7-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -80,37 +80,36 @@ Cc: Jann Horn <jannh@google.com>,
  selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
  linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
- "Serge Hallyn (AMD)" <sergeh@kernel.org>
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1934; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Ti7W5OTtHH6ud/ktLrd+rizsrYKY3OnDyDw6uy8LnL4=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWscm5qEBObsBrorqqxPwbfMF0Ocjv0bzxRVf
- pKbQapb3dSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrHAAKCRCOsFbVPuyx
- LT9cEACo8SK5msvXJXnY6Vf/YSbtscmxQl5Z/bmPTJbXfRsSKlW6YqbOZmi24iXDHB0H08pnIck
- hugRPZ9H3+vJVBG5xSvYEvMTmWFqhhhj1bcITrhxn1qtroerVuX5EwOQiFp9ee/xm7z8ycbaSvV
- zf2ILzAeZgKkkSlDHEK7xyDGRoFXSopB+bcgd38zJ/p0ocok+IrWuCeJHs6yF5vE/so9CK81pRN
- Rs5Z6XBu1dk8RLcg9rr1W4K+eN5Tp9694XwrddOYvXxmKrFW4y+or5NdU6jfvo6sAGLPsslxSQp
- ZQpwZzVT4x7ZAC1ON+BAq2f7YEhnx4nyTgLLGrlrJ/2e489MZIAWX9a7zG717LDGWE//1/xoOgs
- gsCqd6dmenXZ0iDkEcJ9rGE9y2DFRZ6NfTNqcQni2RQ7mE2rNAcH7ht/jbjJWHaCXM9Wz8tHnSG
- MmA0nJIcldCm4JjeaMWDBBn2jAH7d4fZER3hg96uXNUI3W5rzAqDGwvPKbsHYpef+vDxOtBAliq
- f5jdxEBwRq7WL0y6inVeEEHMQWFSLxQyC1wjxpW27rV7+muEX9ijTX2S7E90Jf40VWux44NdLaQ
- q7k0LHVSoW51/CyZabr+7dSEswecLvNNxg3Z8+6+vKLuXSzIIo2CKd9uk8VoTE9rjbDWUGW1IrP
- 43Qs3tHpWmWX63Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2204; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=pWVPxAwAMw0YvkeIRqynkrF5yt3eHd+5CejAQJ+duu8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWseajr/ypMmUTFfubYuIrngKkdgQ9VxXk8ll
+ naP5mWB+5qJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrHgAKCRCOsFbVPuyx
+ LSaiEACTxZQdJ5u6TyK0l+efIVTeOZUQYxA7VvU6ukXodMzwJb/qXMul37XGaSmgWOJgKNX2Kwn
+ 7HEFuA6/GgZS/qWf1WKypR/I7E2rzY7g3z7LUR+ynMIeEmM5fKEy1ZWba9LpDA8B28dTipxN4ga
+ r/5S9UCe5R4hryzpetY1Fzkn1bIYg14Zr1BQGeUMexQRXyxA3nNFsKcYMhHhfA0HBsvn2WOJ7yV
+ hk04MzX4Fdrq6lOFvrXCyubOyWaSB3DFD6Itb4CmNessChbtyGF6uv8BulEb0tH3M0WhimkF6yM
+ g8xyaZbIWHCb/RzsriF8EUKmKaAw7Co6MDxbH4V6vH3H+Q+Ml9XBBJuFtWjJptU8lTO3dzZqTZR
+ 1rW8OmY0mtT5PZ9DDoaXfPlZs7CpScCaQTSAtLkGTU8xdg/FJXNo9ehXV0UN/+M3NKb3SCLgUR8
+ XV2epRoghBiAZbmaSrTdOfJty2niw+CiDmOb43PSjM3D1qsSvAVYL0Jp5IrbjvcGWzYiujYK0EF
+ IcQ6uXuPtHF9SzVuY+pYzSDI2MtJoEsuRlVwIUbb8vyPUK4wuMwiWaTaGJkl4NJzuAKEtVXvP7o
+ YpsCgQZgICP7sMStKEAtITKJFIxhlRzUM3sgFkGF2OncuX3D67f50GzKU7LapMIYkxqCgB7YB02
+ Wc/fDD2VqB75wxg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Server: rspam04
+X-Stat-Signature: djm6apgtyuyj4i9xkt7jnbok9biwmgiy
 X-Rspam-User:
-X-Rspamd-Queue-Id: 84BCA180005
-X-Stat-Signature: od6yyrzc9bn7d978uyoxgcqgo4oog8k1
+X-Rspamd-Queue-Id: 00FE51A000C
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796827995-727577
-X-HE-Meta: U2FsdGVkX19jL3PjpUXIpPj4YSfox813KyuEkSG3G16zdrxPw/S/F1iRwDLEOFQGR6tCaPlh7yqmu9N3VV6CQYPn6JkW7NgyLmrbypEtSJ1UR+UXt8vT4jilZZDIQ+qZKeYONLJyhZdxqXFGU2PWsXatDvzxi+d58k77TMnydK+0zO/574RTlsvgs2voSV4TXHarblh5lHAJAQrhbRM3rv/eLA9wjPY3TAczpGeeJFRXmNDRKelu4/MZ3Yby+2xPj/M3KnupElNBKkLi3sITAq4B7d0XTRLjTaLtl23llS4rcT2XRDKy9YeKWAvzTg93TH3p+rh/CBMskm0k1v01f2513uUu5s7aSkjvmW4t7M2D0lyDJzcdSXV6g4ww5lIzbnTvFomjBl5ixSFdyM1CKXdgvwKkVBQUhb5kt52nXfkZdrCOq49PDYyaceWuCDX7d1jcG3XB7zJ6b0H8BHv+ch5aKkM2MQJuXY2EEfSVon7vtXFG3+3ltm3VQ74fj/ltwB0eUR5dKstyMEZGCGdjPIhzVAQInvN7CBzHEZwi21xVbCQp4Jt9az621OhyhhcezltoHlmLyRStTWO7F/dGgUJNFJn0cZ/5y3TdyY4z73E03wciGuerdZivTt78KRLSjAS31Q+GaucJ3hfdswLg4S4fRFO86eTDdT0kMCHbJYb2gMTSJPw0c4CFQh0rtQ0cuQ2lmqUgWUeYCekhEp9XsIfeFx4o/rleb/xgJu67uANJwcVFRV98GNBqj93lvfmzSOPm+hQakncDzSL2/iOGHPCrgMiNahQ99XOM/5ro8kBEfSd73BkjGwrfYRhKMxKn/S1oVBDKBggJWb8fCzTRj9sgXGAaiRxOba+ni7uBpYzDSrMqvOSNZzQRI1FrVyVLbS0AlSHEXHpVNR38mItCeK/rgpnJrj8HoQZ3uSqkijINbPky+cWpRtS95Xi6TT/+k/PaGyGOHdZRnlT078S
- Oj6RGLHg
- M+RuNRAeEYxLyom+G4qUDbL9anYe4FmJ+9KxllX3nrZpBkGwqVMV090n/HeTkgpF3l9c3Z+0eyPQWwZ7QO11MEOH+mJ9uYjj1VLg4uIEE1JUWBuOLo8ZoMJHNCS9ecJYiYc9cEnfVY3UubDZUzCyZ1It5yBTedwmmZFvGfYluUr5iuKDg2RUQJrlPBZmTQLzou9vYJlbctqsXW+CTKHBuMS8mz+PPdfGQ/zDL3akda34Wg9iXwEBAjqc63OOnFgDQXf2HOpOKAu7rfLRwe24wYiGLPjgAzpDZfQlnmuyrQQrpKCw1udFSiopRG2vkA6gK3g5YADPzZp2nFKS3v6zJzFvqdDhmyc6wu11GYnYrWJS6oNX6Ixj4wcxsn4z1IRJZg1ZmQ3+P/N5j9nIwnTLWltPsVb9Y3eTEpz+kVRKPWILYxXTEPj7NiSQHzrCfM2HKsR+4TgdwK9XGoQmos4TiirKNIUUBleiLwbbC
+X-HE-Tag: 1796827998-676105
+X-HE-Meta: U2FsdGVkX19kKYonT3UxZ5CWmh3U2t4y0WQZWx0qfSu4EO+3/YG5A38TgTkZPqjqdTU8Th6vf+lz575Y8DyoGOcvRle1Uq/T9KmmZLdAkeTtOlZCXJ302EMdT4wWfclscSUnO/sakVJjllKZtE4AhlOZjh/M04/CmoXv3ZGWx+YtQ0DMFlGQ5xib7cHzlYavX0kfkpvADEb+QR5pqCH8/qg2xXYiPYHli41QWAFJN5PoX4RIbgT6fvtTXZYTh86jpZ63QtPd00Hg2zg6ZVOY/C7hG03k2R+kh2ZkshInF3BMybItCIaEkYVD9rhxMJMiUH08gN1D8Dvm1hhCxBHihq9zFIoEKIcnIDVjuM8TtJlVL0C1F50LeqfrZaq/YfT6rstjeslhVZdxwDOaCAQFV96TflW6khMVMNlyo8u/veyedieeXZtwx3UirZ6ABzN754/kzBsQMf1nULmBVtvuFSepC7xfIFfg3VIe1rFullfSv48ooZKAjSRiOehQ0Wp6HUoy0YPWMeZZ6Vhs0PLvioskZ1s8Lc+nkec1keTlwSKj2K0sgiOT5G0Vw/qfcf15xWdnlB/TOPu/KvQOT74yzFT9bkOVTwb0iGD4WgDEyTVPfr3YhxyPhmH1idDnjqVUE5WNPbxxT8EAm1GXdHxGPOCqAE65m9gPmRPaQWPtjvBw+r6E6oLDg/RYKW74rRqLBjFN5JzSugkWiiD4bZOZXeMjJZw0LSq7ow2crbjKbmoCxSzVlkOcylRhpxxm20bpMIyNQNjjidR2QqXzlqVum4U01/t0EFf8Qf+kCeAzJiUyy5BE+TRWSAYvdmxX6w+LuM3RPpp0SQUh5f1lkHa1nLkiEgSlBL1tdOB9021OwLtZTXiWFzNX/hQj07jYv0QUa8ONFRrE2cH8SZHsxn1lFj05FIhstH7C5nHvUtJ0yCanNYR42///dJavvNfvkD9IaiU/3rnYfQHA7kFl0/t
+ ZLs9yB0O
+ nMqlK4hPj4edlnwobvvdQH3StdUNHK+9i5BAvGIsopNz5FCYtO1HwM3n1SIS9TkDBo3sb77xpVagxD5kcOaJSnsLTt3HhALImmysNBymiOoW2Zwy+Mp1tWH+ZQHSFt+hDce+zjtErzgalrsor9RxmhfPUc72GeErw8YrKvYt70r2n82WFsF4VAPehrtmFsH5Fydjl8tOnJ6cL05SyPg8bIN5yRrScrOJJJH3SEI2vn7Jhd3FO8M89pujpmi23vti08LObWigpVmvOqrdNYeJ81HNK9OonFUqLey3+gnGN2Krtdt59FWDTn+5eMN7M6e1YmliWbXyVNlBDbg0R6Tjw+n1fXLiXotvec8xCn8fsKiXHhhqu0PALRdwwmcVkk0OckE3NEnu/IQBcooM619bZPU64Gi85kahba9xzv2lbfVlcaC+FUZaUCJCdHRvHt+ZpK2ld2ks3e1FqgEMQWYGOuO204JmopMFtHQAtFXxOGvyK4NGMF8mb0eWkSz7W+lGHwjGQ1FjpT9oTVYSGzuzlsWm3ZH4DFBn/SJCw
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,53 +118,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When an exec transitions to a new SID flush_unauthorized_files()
-replaces the inherited files the new SID isn't allowed to use with the
-null device. It uses replace_fd() for that and ignores the return value.
+A task that called vfork() sleeps until the child has released the mm.
+During exec that happens in exec_mmap(). A child that was created with
+CLONE_SIGHAND shares its signal table with the parent and
+unshare_sighand() only gives it a private one after exec_mmap(). So the
+parent runs again while the child is still on the table they share. If
+the parent ignores a signal right after vfork() returned the new image
+can end up ignoring it as well.
 
-replace_fd() refuses a file descriptor at or above RLIMIT_NOFILE. And a
-task can lower its own soft limit as it likes. So a task that sets
-RLIMIT_NOFILE to the number of a file descriptor right before the exec
-keeps that file open in the new image:
+It used to be the other way around. Commit ccf0fa6be026 ("exec: Move
+exec_mmap right after de_thread in flush_old_exec") moved exec_mmap() in
+front of it for two reasons. bprm->mm was to tell whether exec is past
+the point of no return and everything that can wait for userspace
+indefinitely was to sit in front of the lock that became
+exec_update_lock.
 
-	fd = open(path, O_RDONLY);	/* 3 */
-	getrlimit(RLIMIT_NOFILE, &rl);
-	rl.rlim_cur = fd;
-	setrlimit(RLIMIT_NOFILE, &rl);
-	execve(...);
+Move it back to where it used to be, right after de_thread() and the
+posix timer cleanup. Nothing in between relies on the signal table still
+being shared. With that the table is private before the parent is woken
+up. And the new table isn't allocated with exec_update_lock held
+anymore.
 
-The new SID still can't read from the file as that is checked again on
-every use. But it holds on to the file and what isn't checked on use
-like lseek() works.
-
-Before commit ee97cd872d08 ("switch flush_unauthorized_files() to
-replace_fd()") the file was closed first and stayed closed if its file
-descriptor couldn't be allocated again. So close the file if it can't be
-replaced.
-
-Fixes: ee97cd872d08 ("switch flush_unauthorized_files() to replace_fd()")
+Fixes: ccf0fa6be026 ("exec: Move exec_mmap right after de_thread in flush_old_exec")
 Cc: stable@vger.kernel.org
-Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- security/selinux/hooks.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/exec.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 5f6a81868341..ebad9760038b 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -2523,7 +2523,9 @@ static inline void flush_unauthorized_files(const struct cred *cred,
- 		devnull = NULL;
- 	/* replace all the matching ones with this */
- 	do {
--		replace_fd(n - 1, devnull, 0);
-+		/* replace_fd() fails for an fd at or above RLIMIT_NOFILE. */
-+		if (replace_fd(n - 1, devnull, 0) < 0)
-+			close_fd(n - 1);
- 	} while ((n = iterate_fd(files, n, match_file, cred)) != 0);
- 	if (devnull)
- 		fput(devnull);
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..87b78fce609d 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1171,6 +1171,14 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	 */
+ 	posixtimer_exec();
+ 
++	/*
++	 * Make the signal table private before a vfork() parent that shares
++	 * it is woken up.
++	 */
++	retval = unshare_sighand(me);
++	if (retval)
++		goto out;
++
+ 	/* see the comment in check_unsafe_exec() */
+ 	current->fs->in_exec = 0;
+ 
+@@ -1223,13 +1231,6 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	if (retval)
+ 		goto out_unlock;
+ 
+-	/*
+-	 * Make the signal table private.
+-	 */
+-	retval = unshare_sighand(me);
+-	if (retval)
+-		goto out_unlock;
+-
+ 	me->flags &= ~(PF_RANDOMIZE | PF_FORKNOEXEC |
+ 					PF_NOFREEZE | PF_NO_SETAFFINITY);
+ 	flush_thread();
 
 -- 
 2.53.0
