@@ -1,102 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45B8A606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 22:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9F64606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 22:45:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=B5CACDez
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ZySA1/W5
 Received: by kanga.kvack.org (Postfix)
-	id 3C4016B05B1; Wed,  9 Dec 2026 17:42:45 -0500 (EST)
+	id E9FE56B05B0; Wed,  9 Dec 2026 17:45:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 374D66B05B2; Wed,  9 Dec 2026 17:42:45 -0500 (EST)
+	id E509F6B05B3; Wed,  9 Dec 2026 17:45:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 263AE6B05B3; Wed,  9 Dec 2026 17:42:45 -0500 (EST)
+	id D66E36B05B4; Wed,  9 Dec 2026 17:45:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 05AD86B05B1
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:42:44 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 88F931605AB
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:42:44 +0000 (UTC)
-X-FDA: 85525920648.17.D1494A6
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 74C324000E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:42:42 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=B5CACDez;
-	spf=pass (imf12.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.49 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id B60366B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:45:46 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 55DC1A05F0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:45:46 +0000 (UTC)
+X-FDA: 85525928292.10.27AD0C6
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 429141C0010
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:45:44 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b="ZySA1/W5";
+	spf=pass (imf21.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.176 as permitted sender) smtp.mailfrom=gourry@gourry.net;
 	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796856162;
-	b=f/uIovQaVB98eX98KTkf6G/0UJxIIhlKTM93ZoBrBm7d58VseG/0LxqWIgi99fecEgJ0Ua
-	uzdbZckio4aBZ9ZQHKdzpYIHV6UQ8Amnbl8U4HPBFPzqiK3GlGNJwB+UvABX1+OWBHc7ju
-	/EYixOSowHo6f1B49d+70ADnDVr0L0U=
+	t=1796856344;
+	b=LE+Zs8SAug9x8viXM3UbnIG9zLzO+rDYdKRY/zcnbBRadBlGFJiDBYdwD3Nc3JzLEjqgoD
+	117HVwt/CVlVOniF0ET6wK92FnuCk4rRp+Cx9hMAqBKJKCHoDzpBq8RwXSec5WgqUjqUuz
+	K8KQrhLmtYbe61k1bdxwQJPip1UPqPw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796856162;
+	s=arc-20220608; t=1796856344;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0V0oLwX/J5Qi7WvtkKW5XZqZupiaI3cHxUJRQt1ORMg=;
-	b=PaklP8OMYMACnklx5zlgjT7ls8ra/De+FJCTL9EApD2NotMiKQv8dfWTQN1LOmbUUdBMv6
-	1yXg4lWfJFCA04rK9rRLUFaL3HCJ0Y78aVtjLmZizIM+uNGQyUxeUMSxP4KaqCzDJwLFON
-	5f8QG+fO9MPd9hGcKAudZoa8WGY2rTw=
+	bh=ounY2iWxU8c8rD6R25UMkMnyDq8uEFyZLU4k6oZpOUg=;
+	b=phBfBIN/9swRRzXEStkoizNINzPfZJbWkkbyEvFarmw18KLL0umhD2kjX05uIrw71t6ZLj
+	AJuKLRoJty+EmGb/a4GhXDh4XS0+WumB8JCg70/cMSaPSEmvk+V6OSxLAvRjki2S5A4Sv5
+	Hlzof2ZBXRe5su1A22PaJX81iEzehRI=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=B5CACDez;
-	spf=pass (imf12.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.49 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	imf21.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b="ZySA1/W5";
+	spf=pass (imf21.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.176 as permitted sender) smtp.mailfrom=gourry@gourry.net;
 	dmarc=none
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-921e822b7f1so18881466d6.3
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 14:42:42 -0800 (PST)
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5361e313e63so13727661cf.3
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 14:45:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796856161; x=1797460961; darn=kvack.org;
+        d=gourry.net; s=google; t=1796856343; x=1797461143; darn=kvack.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=0V0oLwX/J5Qi7WvtkKW5XZqZupiaI3cHxUJRQt1ORMg=;
-        b=B5CACDezynATPVQIQINcUxs6GD8Q+vb/052t7x3BynymJzJFzFwCEUT2SL/q+QcPLk
-         TpiT0vHkNWetRX+hUI8vdEQ9Ri14px1VWP8L6smT0MGQ8sRTdh9kT81NDbzrZDZpIly6
-         eCqjw1XZVvRMLJJgRojwP4QshL2d0pIxkGCqdOia7YmLE1k1bjQNxwITXyCa0HFOa8Ht
-         HoRlq7MOHyhpdxQkKful7t3Jj2w6UXCIx7P45OCNEhV81fWr0IxP5nhhN8Evmoy3BqUl
-         MngjntOqBDwxpckZ3yqFvF40VOgYQyAZk8yKNm7/2kg8m+JRb2g6JQr0kiAUasW77XIG
-         A3vw==
+        bh=ounY2iWxU8c8rD6R25UMkMnyDq8uEFyZLU4k6oZpOUg=;
+        b=ZySA1/W5F6AtnOiRaw6ZwdaNhcQxDV/emlyVyXyUolq2o8ZLlPU7tt5dx0vkYHrCD9
+         aaASIzWaJiRBD0SCNBGCeTZfIZcKJa7PITyBcB54QG/zbYmzR8+YCo5bm72/53gjt1BF
+         kJSK8W5Xxjqc9abtFqHVZ71EfEA9OaJjTYO2VZhGx4ZZ1Mp3ahPJzDR7683OsRPCZgFK
+         RANJneRbKMTFSMAN26PpGO1PSzHblJJjoG6E+T4QG+yirfPpCcFrKyKHB4kwN6K26HFS
+         p7IEzXPQGvgEIW9jsih8BrKYulrJlYrZg/951rIzgfEoIGmY2Gm1uMp0oDkQYKvWxHq5
+         GkPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856161; x=1797460961;
+        d=1e100.net; s=20260707; t=1796856343; x=1797461143;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0V0oLwX/J5Qi7WvtkKW5XZqZupiaI3cHxUJRQt1ORMg=;
-        b=OaXn+ZQvuX1o+2sKezJZKHw1ppPvyzp7B073D0vpGqfFgnwWjUfHvZH5a3j+MPAGCB
-         QaW73HXOe8RFBqguvxN5HngzowlWIz/XPXoPrqbjq6HTwc/MtdbuDk+P7d84x+fksxOE
-         GGlxZRXm+8gpmZKnjLsbIj8RXAxhM4MjM3dqHv+IeC2gDPtlp8Ywiy0HbBPBZwJ/kzwv
-         S3v41HJJoW0M6HCuGMz85p8rq0SecDjggseDfpi7u44QKkr/br1dPtRG43gLlIaI2Q1l
-         SYaq4T/T0w/SczR5O7lfrZoZSVuBCrWnf2HxB5Tj9qMru+KhSVlIe4Zoz4gpPUGbyBkj
-         WCkg==
-X-Forwarded-Encrypted: i=1; AL+hErHqZSuH22ZMoQedR0BrFkjNM3dJMNvK6iYvyYY0DTJ1MTJhCPZS8jdbEw4SeAoszjypLwHeKqgWeg==@kvack.org
-X-Gm-Message-State: APuU4Z+RxtCudahocl6Za2LJ2tG9BHBOTH08K3onWKqBAyC6UG17YX+7
-	d8NN+WGNVoHm75zCJjB4Uh80+MydQAbmV9gzOZgObRIAU5RbHCafDNs0bQlcdzyKx1U=
-X-Gm-Gg: AZFdTZd2jCewjkgCHwKuMZGALO1fivdKuQ1PbMVuvJKr3wUtSoPiH+gn7GEccn6NPNT
-	ga0uWpeBWiO3P9KRaF4wFoWYPCRLuTjQDc1a07DcDvYSgAfg/8k1GzMUd+F9nvGXuxaHSuJuuFb
-	uLredr8hlfEPwojYtGith4AQlOu8nYqhSllcfLWLp+Ro6NYmMJuiBXsmcfPG7s9JBLAsFmbfnUz
-	ucnY+uBh7aSNRdsXNMfsid7fTY7KXPpd8PHuUy7aSmaZ6LoatXqRUqnyhnQH2EDbgxg4VANLTDw
-	vLw4xee94wzru0GY8X7rDUfjIwtF19i0vtg3osbSP4qJAX4Z8HnDM3Qqm9t/uV/FOWtYvrWtszM
-	aJbgMYz6EABr2nOKiD9EjTsZKAmclvjMZo3vwGkowRPX3Qzun2EH3P1BGsPZ+Xu8xxYvO1J9NgK
-	3V9vmBmbk5nEDeNC92txWnEL6DRlreEpVrxP5nvXi6TQ4aBFFFuhXc5Nyek5zYmwahk1pgfXrZF
-	QwTSced6qVRF69JL/1yKG/iEtAz4Ez4DipL7OeygrwVTrln/ishoUzOgTIhXwSh/i+nEuBt2dXM
-	LdeN1O8JGV+AekWe2rG9G1vLDCmf6dotZeuKpXPvj/Iafh/6JHt4eU6T0ao/AQJbllgqQJVY974
-	FL8aec/U=
-X-Received: by 2002:a05:622a:54c:b0:533:a4a:8826 with SMTP id d75a77b69052e-55e7d9bbb26mr65132281cf.19.1796856161296;
-        Wed, 09 Dec 2026 14:42:41 -0800 (PST)
+        bh=ounY2iWxU8c8rD6R25UMkMnyDq8uEFyZLU4k6oZpOUg=;
+        b=wqfhCtVcqcn/spRJSQRAQ83msntQ7UWRWykcM1LJmzgRfbnSsnHEbRNNUhf0wyuUnF
+         kKC6XYV5ySb1OEtxBilGG10342IJ186UKy2++lFU+/3iQr/X3D7dEZahhBuiAcoUuYYa
+         4aMdB2QaM9MCtzVq5Zrlp3tiIQwCUEemtLck2h435ZyI5O2+E56XW7zQOEfhCEsnYySV
+         5UWbGTiHny+KamxT+M6qT79T8PwF35CL7qaZLcFW+L0giz8oZXnkk5sP2YiftkEam57o
+         gshbSiYj+ykWeKy09FwA3Pf4OD4nIACw/3/sjc+GA3lCthsfbaf+5fuhknHXNYmjQ7Rs
+         vTSg==
+X-Forwarded-Encrypted: i=1; AL+hErGQGjrMgNKxtMtTHQ06vuGxOT3bLLp6Rj9i1zuaeND5Kkd6tATuJksq2R2bjkUtTpoDBxXh5CsZ6Q==@kvack.org
+X-Gm-Message-State: APuU4Z/Qk0DvapYmesngeyhg7GUjRaaHjvbpbG5mBZyLXnGTzOLMCAKA
+	NV4NLUY53SADnsvxf2donNB+Ic4AqRT16SQo57c/gyfujJLYZamu3g3henDNoyjV95k=
+X-Gm-Gg: AZFdTZd2Vs47k7lGTVFDh8s8ton/DSDUoj9z0ex+cycYve2k5YDvmVX9S8CXkohSJBu
+	eqJwFBFCMEmMhRul5C1I3Ukcxzyno+82SQjBC3S37aUKgc6VTWEa6wVRWeivfQyx5yR4ipsVEv7
+	QKvbuG2NjC7cLZm6U2pGxMVNPZ6gx7XlN9SpzCzsKJpO2pUwh0dNLQkwjOxWWxnRbLLL93ONthJ
+	dVxb60LTHnldz8ujVqJzLEQpwxrGo2q8Cb4isW7EjYIctV6ANqh0L1g7nLC5oll2G2wf6Gsy2d6
+	ACqu3vuRT6jJmQnVNdaxZmMWx5CnqiUAyu7/gmpeuuLHrMArToIcpDiK2wvFdDu48qHOVRI5CoJ
+	7CzLUFc+4qXYT7np8BgIECqv9sitonWUntKofdmRdhuzgQfCaXMHSPL8lWYBfTMyyBNEzR6+HPc
+	ubl5oyn5S2oupAeHs23ksBp1d6iZbkNGm1j+FwJKDLm/nB1jhbz/mc4j+waVvdQYSrOiCHt3xKR
+	R+d9XMJb1oib++16282Q800hZVTGBSjfq5DKd/M3is4X5q5Cw/5TJXEu/ALDalQ/J/XizeU3gz2
+	IOxTjOw5moUyXT42ElGyx/wwmeapLzRY8dKKoYu6ZyyXICFSr1eVKgcsAo3ACC7XyncxdC9fsa9
+	XqAyQTq4=
+X-Received: by 2002:a05:622a:2296:b0:536:5004:6347 with SMTP id d75a77b69052e-55e7da43065mr62012671cf.25.1796856343196;
+        Wed, 09 Dec 2026 14:45:43 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c43b6a0sm31774241cf.11.2026.12.09.14.42.40
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318bc62sm28111496d6.40.2026.12.09.14.45.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:42:41 -0800 (PST)
+        Wed, 09 Dec 2026 14:45:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/4] mm: use release semantics in set_page_refcounted()
+Subject: Re: [PATCH 2/4] mm/compaction: call set_page_refcounted() after
+ preparing the new page
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>, 
@@ -108,25 +109,26 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>,
  Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
  Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
+ linux-cxl@vger.kernel.org, Chris Mason <mason@kernel.org>, 
+ stable@vger.kernel.org
+In-Reply-To: <20261209-set_page_refcounted-v1-2-9608eebc4f7d@kernel.org>
 References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
- <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
-Date: Wed, 09 Dec 2026 17:42:40 -0500
-Message-Id: <179685616000.3270528.1659341105356365844.b4-reply@b4>
+ <20261209-set_page_refcounted-v1-2-9608eebc4f7d@kernel.org>
+Date: Wed, 09 Dec 2026 17:45:41 -0500
+Message-Id: <179685634185.3270528.1208161136593763430.b4-reply@b4>
 X-Mailer: b4 0.17-dev
-X-Stat-Signature: ae4rcqp1gwo3z4rpkbqfoebjnif87hke
 X-Rspam-User:
-X-Rspamd-Queue-Id: 74C324000E
-X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 429141C0010
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 6zfsddmeuj95txirgzopdnspj7mtzmyk
 X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796856162-971209
-X-HE-Meta: U2FsdGVkX1+O5AdJCcmk/yI8AEapqY8N/X4P4sSQf6aOj3WSvRZwAyoF4WaxgNDwDjG9lbPaMA0wyfueB9qsl1Mm0zz8thDkA/D/xuJPSSrtXR5cCYxCY7DsXT53aK00j+iTBYhQ96Y+/WM5R3DU4ERgFz30MPZipvq+Ei/HG5PD/HMe+x2cTcA/jEzQM7b+4v/toEHwZVK7TjVFEqHWN3BnLt2t9sL6DxXpna57hzA5iO4UKkfa/RDOZSIUCWgfqOBv02NJRaN0p+xUtXcZmjJqX4GeNK/j5ta243SWz9GRA6qDxwZOiLGgi95cOn5UDfuU1ZRHxOKARDK5BSj8x1WJd466+2ARch+TveObRbHJMhQ8Tt1cTVy+p1XL9Ac8Q0rU2Bjzg7p59utp3AfHNvVBPbb0EP8J660b7u95vKQCds3HhCYHPBTTiOc0OSaN6er/yjf5pXc7ZdAw50nD/bcC9ciY1JhzaZ/c7fjAoXPmHDRkMIb++sp5eLMS8xmvNxabrz6qte8SzGGnfSbZUkeYo/jMecWE7PVSbStQ16ZwRtmLVyB0MlcU9a/wt6DUnIPn9NYZe/p8dNddbAxT0z2dmgJzhu05ghPlErARrerF0aqFrtCRUyRT0+8EJ1sBV3bSAaDTEbjPrMC6Ons0PTsA3ps2Lwszxvqde1yaJuGJuFKkjPOUJWLlyPP9n48gg+W+hYpgZNjfv4L3ORHgFkejRRbVJtTE+fnckFzhDDqMb/2VLZKzP8d4HvhT7iKhHguCWtqWdmhGUCoYrysC08zmYhysUZoTvuGLSicAET0ViT44w3r14hb09zIYsaOwUiCQ26ierWiJuvYZLFRF+sE4OebpyRr9jY+emDzQL2Ma9/0OypX9LDS0ARHpQZBIRlo1mhZoXQmCLCdgaeGtY//527WZUQyOFOeSoXo4HUi3Xr2qQR33rWPHX4L/O5TMgs18otJVWm+6Ks58ow6
- bwO1dqEV
- PM2U7mRTDo2fG/tiUNKTim4zR9cMD9gtrGrAvpAatYUzAJKGq5m14Lbi4wRP5a74yV9DGWaYxjI+utFCGTjU0OJgdM2yhhbMXp5/9opFw6hPHz7yFDS/E1TdNTqyKPeOypIZeh1Rp1a8mC/HvBGGIxCVQfkKH1MHLhjixzbRUT9Jba4BnNncinxkdj2ncFixx05yIjnQVjpsCtk8/vqO+WpfwZPdsMiGboKaHw3XcQl0ShQtcPscLegOnsuNJvLToZvIrI2DQCvbOzpqzxaU6hpwQAZhZZEJu5XSp5Xmechp4IH0bhDJ1XGtufdv+m7av8dKhiFgFTGKNnwjhzpTlBcll3H5Nv7O/9hnbi5HMdVdj0V1Rxe7qDzrG4UdzxdM2nkr8PUtrP63KTqjGhlEVE7VEWLcFVsCWbdT5NwHNijCpN7bR8ZOLYKEX13ROzrBIQTcub/O+nNbhc3ZHhCKLVPMb0Hz393gj9vNiQ5AAAD/oNHoJKWFYcnBJehSRa3VLy4U38Mh4A/u3e+GxH9ghPSUPc4mcai+RdFuygYR4pOHdpdxlb7DwlA5a+LZhycKZ9Ssi
+X-HE-Tag: 1796856344-775831
+X-HE-Meta: U2FsdGVkX1+H59ovnKK/VOvCankcSpty2V2NNf/MmhhXkSiwU5FJx8J0iomia2isdgl7OF5CC5lroPIMcptaL5G+hNmvQ6pP3jJxjHf8aexlRJYG/rfojtZAYCdNbUBi/F96zAVPjEtRcfUFYaBp0U9znk/1ZlY4W+i+3SDYPQwxp+CkHBaPTJw6JG9OCBNBzWpJbBBfOx37vn/3gh/PUhg290vPN4OLetco8JiY9KQRonQZDgerFMjoZfdfxwht9DHgzGUihZWtFoxqyMTS99fzIlV6NhwL7HZUIz6KFx6B6kVKU/CEoufOpyjvYCANuvJBJspfmT3wzrPv0RusNAxHRsVW8gUwGVxJSuWQqT1SB0cLQ3C/Z60ozlGdYFCmb5UyukJxo2sQ4+1Z1SByi7usthTqJthyO4W+zU9zm3lslb6kn0D211krM4gTXzYXHrX5iZr5OLkO5VjM4PBFddKduy39qkMjcEOswSqQo+2BZ/McwDmbMClxIevpoII6q6j+bIkMk4xJN9v6lBeIwtobfBzTbKigUbtIF8lPzzCgS+g0WJzlWbJ6ZgpMNAbPlDMeU8KJMtNum/rRD6vUioWKqj8NETrQdT9rTuVmHFBb1LEQgSbpQhiA3joKApA9bYcbsyT4COf1RGDz9KHt58VbwmXfLOp3JKmpfTp14vksZwREb9Ikcj1yj4TJ3sI3Ya06NuI87VrjSgjQyykZORTXG7JyjXBxDU9L4lBzrppWgsUwndhUJfoKHhv4F4n3CLgrZiabHsU+eIoWmZo7ACTfG0E960tSjNBwHUxuffVY5bxPseZLL61yJjPf9h9ERCyDKxR+EsCYzr4eRhy5JcZlExpn4GcFyimY4g+n0TAtuexRlz4Rmn1kLPe43uC1Dk0Kdbh7F4mx3e++T4RwM45n87zAB9H3yrX9wLWBv0atzL91StT8lwg7BnxMrOqcStG49U5Vm5ffSMP7u/W
+ oapAnFSd
+ W4RYSxkfZdc2InbiiQ6xbuDSw7ivXBKq/eRtpkHAN/ZaxYxL9eGEVAPJGxxL1n7l13Vr0Q+iz7NKNNHoVzmzvcJH5dvTrs7KKaFcBRTjGPFVW5vOSeEjuG8ZWmBAGuRL2h1m/HuIulZ+2qd9ZGQh/zgtSEGrO24RRoEIU8EXLgiwFuZ0kIToRObSR/e1U6uswsL/B36x2iz9K5bnPcNk7rFVLra4hCKFmR8ENLAdxasaLWQl/hrz0fCr1aIuUR1baZdrQElRoZGM8vA/L0aMgwbztN6eXqm3bRiJuOKjNU9OdrurvKg1Ktf2qOuF/+ZGuWYZobsbtruRJSh3jZMqyI+AWQE1wPIDbCnYWRSx92ZlZMwjfVcjPnc9UOf3pArgsBlYzzLvmMBSeBtZkpQEoHaJ4TCjEDz5ynxHNrNzGoftajx9GCPgFvX2QaAfE0zFKzLn3fuM8KO1wMTW8i8hXb16so7mjdy2tpVnPupKLn35JgZyR0mZl2PrXy1CJlT5ju0tMDtlIHffUAo7OTxCmxziiCNW6iJZ4fXEUMiQSTPWDqabB9Y+eKSvE5G75kLsyXH8y
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,43 +138,34 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-12-09 21:20 +0100, David Hildenbrand (Arm) wrote:
-> When we hand out a refcounted page from the page allocator, we can get
-> speculative references as soon as we set the refcount to 1
-> ("unfrozen").
+> From: Chris Mason <mason@kernel.org>
 > 
-> Users like GUP-fast expect the page to be fully initialized at that
-> point. For example, they assume that a compound page is fully
-> set up (especially _pincount initialized and can be modified).
+> Speculative references, such as GUP-fast through a stale PTE, must not
+> succeed on a page that is not fully prepared yet. For this reason,
+> we changed the buddy to set the refcount to 1 (unfreeze) after
+> prep_compound_page().
 > 
-> However, set_page_refcounted() uses a plain atomic_set(). Consequently,
-> on weakly-ordered architectures, we can get a speculative reference on
-> a page before initialization finished; for example, GUP-fast can then
-> corrupt the _pincount, or leak references on large folios.
+> compaction_alloc_noprof() still sets the refcount before
+> prep_compound_page(). Consequently, GUP-fast can pin a large folio while
+> compaction is still preparing it, which can corrupt the _pincount and
+> leak folio references.
 > 
-> Let's fix it by using page_ref_unfreeze(), which uses atomic_set_release(),
-> just like we do when unfreezing frozen folios.
+> Let's fix it by similarly unfreezing the folio through
+> set_page_refcounted() after prep_compound_page().
 > 
-> We'll now trigger the page_ref_unfreeze tracepoint instead of the
-> page_ref_set tracepoint.
+> This has low urgency, as the race window is tiny. Still CC stable, as it
+> is rather unpleasant if hit.
 > 
-> The release is free on x86 and costs a store-release instead of a plain
-> store on arm64. Even when setting the refcount of many pages, for example,
-> in alloc_contig_range(), this should not be relevant. If it ever is, we
-> can optimize in set_pages_refcounted().
-> 
-> This has low urgency, as the race window is tiny. CC stable, as hitting
-> it is rather unpleasant.
-> 
-> Before commit ee66e9c34fd3a ("mm/page_alloc: move set_page_refcounted()
-> to callers of prep_new_page()"), the page allocator set the refcount even
-> before prep_compound_page(), so kernels without that commit require a
-> different fix.
-> 
-> Fixes: 47e29d32afba ("mm/gup: page->hpage_pinned_refcount: exact pin counts for huge pages")
+> Fixes: 733aea0b3a7b ("mm/compaction: add support for >0 order folio memory compaction.")
 > Cc: stable@vger.kernel.org # v6.14+
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Could not reproduce directly, but did confirm by inspection
+Reproduced with a bunch of concurrent allocation, free, and compaction
+with probe that explicitly does a bunch of speculative references.
+
+LGTM
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
