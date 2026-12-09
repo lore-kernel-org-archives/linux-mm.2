@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A041606A33F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91C6B606A330
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:15:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0IdbnZE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaV8RG8w
 Received: by kanga.kvack.org (Postfix)
-	id 5EB5C6B05B9; Wed,  9 Dec 2026 12:14:45 -0500 (EST)
+	id BDF886B05BD; Wed,  9 Dec 2026 12:15:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5C2B06B05BC; Wed,  9 Dec 2026 12:14:45 -0500 (EST)
+	id BB6A56B05BE; Wed,  9 Dec 2026 12:15:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4FF976B05BD; Wed,  9 Dec 2026 12:14:45 -0500 (EST)
+	id AF4936B05BF; Wed,  9 Dec 2026 12:15:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3005F6B05B9
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:14:45 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 4F2AF6B05BD
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:15:10 -0500 (EST)
 Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id BB7CD140323
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:14:44 +0000 (UTC)
-X-FDA: 85525094088.14.307D942
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 578081C000C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:14:40 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=o0IdbnZE;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id D17BA140481
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:15:09 +0000 (UTC)
+X-FDA: 85525095138.14.8A81D3D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 2ECF740010
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:15:08 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UaV8RG8w;
+	spf=pass (imf04.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796836480;
-	b=S9uig8T1qOes0J39vBYYzxCvqlm+nHVskdPkbKPe2XWdH+FU3uKYSb1oz07VzkglUhHsc2
-	iWBuVSB7I+bBOwXdMSxAqhbiS38orAa88NtNGtOFOab6WbmWWBfKugIJfnTyzeGqFRhx49
-	Am5ZI/F3VPdN1zEJ2fhKGdyamZsm5Ps=
+	t=1796836508;
+	b=VEskWiarOABM1Sib3gFESunmJ4pHB8dDu4E8E/sWSWJZWc8xLT4nex2qWvz9hXAChE7To8
+	6NchrpX/Z3zb7R4BA3pXl3q5iG24mGfXEOENx1EfxnKZvTNPH5pIJXTfgRbrqTE71QCLdc
+	UQHV4c8v2oHBI7FaoNd97Apw2iP7eZE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796836480;
+	s=arc-20220608; t=1796836508;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=c2gsO/6dEqc+IYw6WdNcVOMWf9lWAR3x1SCyuZDCPFo=;
-	b=xCqrMqp3y6HT4/optwzBLjMAbMe1Hboe4gJ3Y9KtskJM9a6seOB+bN9GFVEEdOexI2e78G
-	kjBmSO9er2u2899u/nCeasvnv3rFdqwvdCcoGUsOPwGD4+Pe9XWU688LnuQKSDZ5ppQJCT
-	xbAIn1k+pX4ldYW3SDNrliiQrzeLDFo=
+	bh=bMYV3olLvTHhHG7kts0rpEglH8vlBNHzl8KB0kF/ZIo=;
+	b=ZTjifatDQjIcdr87LoJhzA/WeUHMU2dEdEUtwIdq+dyuJc6Gl1Qieep/NenEmCa2Yk85nc
+	phWM1eB0UsgPYsqZ7KqK3WjmKQa0+ek/phjtWORtfJkXeto0Ap8bETdC4gTYmLJDzMLizk
+	hFQlpcv94gnR6nnhyhTAPN8yUQIN1d4=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=o0IdbnZE;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UaV8RG8w;
+	spf=pass (imf04.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A3A8142478;
-	Wed,  9 Dec 2026 17:14:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27A01F0092B;
-	Wed,  9 Dec 2026 17:14:36 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A3FB7626CF;
+	Wed,  9 Dec 2026 17:15:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84E421F0092B;
+	Wed,  9 Dec 2026 17:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836479;
-	bh=c2gsO/6dEqc+IYw6WdNcVOMWf9lWAR3x1SCyuZDCPFo=;
+	s=k20260515; t=1796836507;
+	bh=bMYV3olLvTHhHG7kts0rpEglH8vlBNHzl8KB0kF/ZIo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=o0IdbnZEs537smiTS0qNCV2fAR+wDjsy1HCRhGGmT26hOkAxHbTI0EFOn/3Yqczv3
-	 0DQ8iZan1pPenOH0SDAtozN8v+L0SkYDCnrvhDFNbNGfwXwk0+BjE06PmRbp4Y0WaE
-	 WDjWJCrrdHMzo31tQpoD65pL8LK/bBMkQr+4ABaZVQ3y58up2GT1DmY4guhbfTYaxC
-	 /j1hX87GqAOO+lL8A3QWT+I3mpL61uSNyqjUMPLjZMQaop4flICxL7n61D3AIQXL3i
-	 taw47nI8IM8B6gP4AlSxQEbGGyEqK2BoSmNkUE+wBPrvOZBDLN8vwipZWuy6udQOlR
-	 357/bOAXshR0w==
-Date: Wed, 9 Dec 2026 18:14:34 +0100
+	b=UaV8RG8wIgmdfLZLAsn1kJZpj6Ui7dZzb1CRc97xy+6nZY/w0xiMIjeUYL5XbUrrR
+	 kZF3XZnUmykECd5rCEAJ3UwV8eIqgRVso36UB7ZbCShfcI1+915VsEoc5LfQdOOEpF
+	 Mowo7UCdqHE2YTTV0m/D55spa917E2Hz2IYTdO+kbhE1BPauXbUhJ16qgnndHp5vo8
+	 svta4/Nm6iszdbS0lPshtTDaifahChXg1hdFp1viXgT2P3a9BMOQ/d1i+Jkn60SWtH
+	 8dB+Deo4JLIEAE+2tdnDBB57utdc+0O+vLAF1SQsAGM6dJht9erLh3M+ItWjz2N8+L
+	 HBwV1u6JE6viw==
+Date: Wed, 9 Dec 2026 18:15:02 +0100
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Jann Horn <jannh@google.com>, 
@@ -69,29 +69,29 @@ Cc: Jann Horn <jannh@google.com>,
 	Kees Cook <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
 	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>, 
 	Peter Zijlstra <peterz@infradead.org>
-Subject: Re: [PATCH RFC v3 14/26] exec: drop exec_update_lock after the
- credentials are committed
-Message-ID: <20261209-jetzt-anklagen-gesegelt-657067604465@brauner>
+Subject: Re: [PATCH RFC v3 17/26] selinux: detach the controlling terminal
+ without exec_update_lock held
+Message-ID: <20261209-seepferdchen-modular-villa-239058781bbb@brauner>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-14-c581732d7247@kernel.org>
- <sashiko-outbox-259049@kernel.org>
+ <20261209-work-exec-update_lock-v3-17-c581732d7247@kernel.org>
+ <sashiko-outbox-259034@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-259049@kernel.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 578081C000C
+In-Reply-To: <sashiko-outbox-259034@kernel.org>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 2ECF740010
 X-Rspam-User:
-X-Stat-Signature: dktgc5tguef81n9g8qgk3qbtmky9mcos
+X-Stat-Signature: 88qnu7y9up3iosasdy1ecf48i1pnep61
 X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796836480-971418
-X-HE-Meta: U2FsdGVkX19GY4fsOREolZ6rIfhx+S3W9xepwvqx2gVQnW5HmGDW9YeJsl44U3bDHxA1S6m47ShPIowVi2WrmKNB4WmY8MY+HYu3eilwqSBCANRmNUFZLyC6nEWZ6A7o3ra/GRibILY1cOTOvRiuMK7pwg2kEP3O/F9zVM49IpUN2NQXwBbfV/BcR6gZbJ4wYavWwUfkMPM16eX056gceS6kzd0HVQsytNh1fH4PjnynbAACUFyCrch6MiXSQac0Z2w0qSy5gsmM8qLGqDblUJV0i2UAtmOmwJA43T95VBXmcfXHVd4HruYwB5pqIeD9euJZJFocBeU6+cyl718/tkbs7j93OKaA7kqUL2z6C9y4A0trUDy13c9jR27rV5SwE+u0EW3yPXGljJ9dbbTSEmmy8EJGVsqOijhVLfjfbVf5k936qxlVEznP+vnOAQvMT+zVjHQ5BMtrk7bqdxR6DnDwQqS6TDx0dFEeivSrORTclxCcsXBIPaG4I02QnR689XemQ573ZhAbI/WWj0n8fd4R8AL+CBbltnEYe1MuCUxJ4WpPr1GwZLQPV/2Ub+12sIHIwfUPYZOSAgSd2sPo0q/5GGY7JxBD8JkTnveLnuKccHrszEKIhuM+LlVNDzBPSnM9SXSZ8GpvhH4hbmcr22gvcfSlWAvfl6X26Dpi2Mb7XMyvQV1woS2KQmPtFPKKajGrib6Kad8CcGq6ewQgae07sDZijkrV5GDetw66/s42Hs3vE6OodHpR+mPVyrR7oyansZA5VPz13jm75dFnXab36IOtmILgr+6e/wpwzJqU0PHp0JjQ7eAhX5ZaR6XLP+ptNkSUYSirq+KRfnAHnDNjZL7Pq78uCtlzD638CvkuRlZ9Fr5ZWm+9qvQRRHFOtvPviC2P6ORn5hDHCzjHw9pdk1mL0CPTf2s4jXCDNweE8UzsdVzhfmGQhgtT7oRpmYoj7tkLAsj/BceZGgp
- 8e2HFKhT
- V35tRPW1CuJrUsp4La3H4l/wNhc9y65fEKonpT3HReKi4tctadZo6Y8zftMO8Wrgpr1dMpbVuSGvj+TrPplyjwZIQ+T0kEoXYUlGLWkSDSi6w+ICDhle4rCmM8iMPOkPJn6qZKPy1ivICabw8Uupm254MuqgUTcrrgF0eHe2K8E2Yd715KbR8ai2bk84na1u8W8TM4k793Dght/CQif+rPl70YfGX99itr+cS55iTssOSImm1URTyVjME7Hk4FNnuwDrwHe6zkMEIHTJ+xQeHNhJEe+0DXA9rdy9aVRASUwcaUv7JluDeDCCMY5g1SKe6mFhzXseScv3ohckIAe11wUlPI7B37i8eZj7XjDmzgGhwkHsXNLpJ6HAbkFav6BKFOHn6KHh5hDffIggm8n+e4cpAkVnEyuGF7ZCRcbkP1slqvWnwcZE6GZ3V+ix/tucmoRTFwBLll8yDJYzSpqAd+awqNnSBogNpJMt51hD22WudijETdtcPHD4rrU/diPmwHHXuu3Z5oENHYaw2w2ttHI2IjEH2BwdSAnfIXXNpr5JUpi+wYadNFE+PD0D3oXAMw3RhjZPtELZlSJ2+7m3zbarSKuAIm0TWmnZ6
+X-HE-Tag: 1796836508-854017
+X-HE-Meta: U2FsdGVkX18JC53mFeFFmyogygVIc1xLH2+FQV5FHiwt1+ny5QbbrW/FO0wZ/Y81BBPsZ0Z53YCFmKDSMSSAET8d4zJVLC5pxltS4lduUfFTeIIdrST96ASZbdXfUGo9JnEvBX0hZuwKju2aWMNGeFncDqj2UITeat1muEEgiGD+oI/szMJM0gaO59rZiCnUIqXrrK9oHG0/QGbPgXr0a7WA0c3GlXGFBbWQ0CJa+kTucmBiBCORnunOdCOOlEFeMu2hrb9C6g1aDkPv+TXCUJMaAEmGDi4WeOCyfmqrVicU4ZBsVCf22Z0LYRx4qGoSijiX10kJnL3GvuSKAA1boGNMqb/NGpN4JyZs6yLtcb829owMboClL5aECnPgxI0l+U9kwYXQqItdL7fUi/+/SuzwOImDxw+FzL8a5xcB5biPv+dL9GzLZT6Kqxj5RZ9HcyM5YkWAxrZ1oJh+fsAWy83CDK3rNPqpJO+PhwDtD4jWNdHWdZCslEwRWKOUuY2OE4amAaJd3mZxRnq3AK0TxlcsGdADWeJzQzsaZFXF8Ei75PMwpeOc0plT1IbSuaKtn9uiYpND5esV/g4wKBvi7xusBI8u69W1RIOvNFSh8gXe4qXV8K3UTkbNEwwptZ4Wz9wneYWLepefZiww779g4CvNvzhPE/i6SDko2OBanlLDKRPNrdj8vspKX9P9B0FrItDJ6k+MJzYrLewtEM89gmptxTMP6ghRMg4J6tWf+tb9lK18Wa0VR6Vv4xaCCvHZAcYHKyHU1NSiot2rH4scAPnioCeknpRqVxMPkgq8j970OleRy47PPUKrt68S5PVtzXGviXydO7JrRoX72HVawrqijaIsanXnpvAUMVeQi9H9+ynmIrGq2NveiR8AIqjmQ+lBrqwB13QjQBqYjeqwxCrZR4H5xJX5wANUjLZyPTbZqZ+VmjGMGdTPWVFhK/7ApHh9RxuGPbZyO/fJC7G
+ oExl3AWF
+ 4L284qcpijs7HwhV27lN1vLPLVyBJ2wCtYbXSix4oxgKt9u1eOtB0bS562OgNHbVzm2y8EXyOZBBboTkclgvSx7b7hco8yHY7GcNBWIuo4oXoajW4ExG/QQNdcAwmti107o3lmcbQxyXVqv6/jGyzL8a8Q0PPwFXjhM/hCRifWfOugUwJcu5MTnbnJLmEGj6Bzu5qApH34OMThAjH0TwpR4Wa4PPHqatgTxBTT30ypv5mcOWwU8BF3RJuOHnDaaHP5cfH0KRfwjFNxLolI11blTFOECk63RDTcaGG1wd9eWINmFvLeYRrsAOFWzWJye+ZsfMZ9OIn/qlD6jvA8qjCSZsT9Pzo50glwkd8yHslRev7HVGyS5Uj5jZeTkbEI/lT9Xu65zLo6inQZbayGLgYJpmyIAYTqwGND03oN+FjnC5bCD/nzj9a4nv4v+rFYl5CoDaQi9WVTpoKMrn3lpENSMQe99mIyxheKVnzuxg9eCX8rXKqUL/Nf9FOHP+1Ef6WHmY2isgunX+IXow7DNxX5QMiummqPiYiI6fBcFAeKLtxvPkiOEi/4zPTmRT10CCxjIch+/6MSWZ6Z/BH47WekRtakaXe0StcoTWkxzRIXaZCZww8abrdxOSW+LfRKspin8pCEBtPWMZP8ZM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,16 +100,11 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 03:30:29PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Can dropping exec_update_lock before SET_PERSONALITY2() introduce an
-> unmarked data race on x86-64 mm->context.flags?
+On Wed, Dec 09, 2026 at 03:22:21PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can calling no_tty_detach() at the end of selinux_bprm_committed_creds()
+> allow an unauthorized controlling tty to deliver signals that survive the
+> PROCESS__SIGINH flush?
 
-That's a single bit.
-
-> [Severity: Low]
-> Does leaving me->mm->task_size = TASK_SIZE outside exec_update_lock
-> introduce an unmarked data race with pagemap_read()?
-
-Fixed.
+Moved up.
 
