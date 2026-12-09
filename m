@@ -1,99 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A49E606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 07:31:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E10DB606A335
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 07:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bt6ZI7Zp
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OmntTYWH
 Received: by kanga.kvack.org (Postfix)
-	id 81BBA6B05B6; Wed,  9 Dec 2026 02:31:16 -0500 (EST)
+	id 0B1876B05B2; Wed,  9 Dec 2026 02:37:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7F3D76B05B7; Wed,  9 Dec 2026 02:31:16 -0500 (EST)
+	id 089036B05B3; Wed,  9 Dec 2026 02:37:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 709366B05B8; Wed,  9 Dec 2026 02:31:16 -0500 (EST)
+	id F077B6B05B4; Wed,  9 Dec 2026 02:37:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 033006B05B6
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:31:15 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id EA47A1A0313
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:31:14 +0000 (UTC)
-X-FDA: 85523623668.01.BF0F9F3
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 5781720005
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:31:13 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bt6ZI7Zp;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 848206B05B2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:37:45 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1C10EC0344
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:37:45 +0000 (UTC)
+X-FDA: 85523640090.22.FB4A463
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 8B1AD20004
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:37:41 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=OmntTYWH;
+	spf=pass (imf13.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796801473;
-	b=eCSaPzf0y04czlZnh+K3vEeXbrrpqebUOTWGkWmu66xNX1CugaaDUg6qiTv/lPCWdUeEiY
-	sbl7dPZyT3RNAKAQ05wkzx/iPGCz/oOl6JQ7PYV2x75IQNq9AbYrrG4HF+mbi2E5y8dc/r
-	3L/NC20NP2iWeJsy3KXnk/pKqwFzgAo=
+	t=1796801863;
+	b=IJt5J66rQAi9NrrF2wG/5ukX+WGaRQCObxnmLYw7AIQbabaNAgPG+5n1wIi5Xfjwykq4Dk
+	gra1Eo31b3+rWK6yOn6ERukCjbUTpNyrfgJU2+a2Y1SrVXamx6AEFe4SKmDVAMtE8tKPt+
+	4MQV0rDpIbfRo2z6Zq+KsyTcfeLqpPw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796801473;
+	s=arc-20220608; t=1796801863;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GMKw6b/aWDTayR8KVHg1ViiS29fnlTvUata7fQn5wGw=;
-	b=PgfG/mZwt+P0ZetNbJW+MV06AN6QgHKZCqRgwPmvd1yJrXDwghit+yeFSMdC/bYI5pWHB0
-	0VumRzDNFUumoOyrh3LQEV7p4uTBGh4XdEyA1hP2qf4S/mCrrdcR9bvKAD+srwpCHy5Ll6
-	M1U7mvaqQwnwJI9ieqWXo2bCwTHVO+c=
+	bh=C5O/WHrIYrVpHNgY8dZAnNMVLHhYy0ge8YrmXrwn4MM=;
+	b=zyZSf+WPplRYvCCmC3z0zXbY/egMi3dlakIBSW+xv4Mit7Rpl2wdkdyASj5NkDaiU9XRdT
+	N7ey5Vs6qxVP9bhe9dt2zWRJa1J2ZD1XlWqLMnyzNr4sw1rCfPSj/ODDlOa76zO4SnQUcA
+	Qvgi8LmY8j/xrjGcvksaavfPn+RxE0k=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bt6ZI7Zp;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7B87861F4C;
-	Wed,  9 Dec 2026 07:31:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8EC61F0092B;
-	Wed,  9 Dec 2026 07:31:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796801472;
-	bh=GMKw6b/aWDTayR8KVHg1ViiS29fnlTvUata7fQn5wGw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bt6ZI7Zp67CALpONgwyqe+Z7vj+gadqpznD6sh67f2Uj/1048wl/tQ3aZjqAFZpxs
-	 QNhS2rH+ngn+WB8Y5h3izlc+KsKaYWa1FBG0jGRpYddwhLsMxzgQyzoIpP2uW8LnW5
-	 3adtLzESYQ3ZD5FzFmp8Yfn5ff0hVgxZWQW4v6ew4dkBr5prI8R5NtRaKNDpaoT8a8
-	 bkYlARG7r1h3Ryr1KEO6G3oHl5ipW1sA2H/Qtvr83Kwx4YL47yzZqYHyBDsoS1oI0y
-	 NhZJoETw7agsUQ+xIlg6rTDjs3NRm0LKOOMo/Ku3yoGSI/F/Qr3+bLhufLe5uvZ4PE
-	 Ge35GV8iU8cLQ==
-Date: Wed, 9 Dec 2026 07:31:10 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Alexander Lobakin <alobakin@pm.me>, 
-	Mel Gorman <mgorman@techsingularity.net>, "David Hildenbrand (Red Hat)" <david@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Gregory Price <gourry@gourry.net>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Usama Arif <usamaarif642@gmail.com>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH 1/4] mm, page_alloc: use ac.highest_zoneidx in bulk alloc
- watermark check
-Message-ID: <axkChMifee_HYE1J@thinkstation>
-References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
- <20261208-page_alloc-sashiko-fixes-v1-1-ee7f3bb197d4@kernel.org>
+	imf13.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=OmntTYWH;
+	spf=pass (imf13.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796801858; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=C5O/WHrIYrVpHNgY8dZAnNMVLHhYy0ge8YrmXrwn4MM=;
+	b=OmntTYWHJA/nCm8pw6AT1uATCUQLMtHNwSCbbapLjxIgkR9QrELG9WZYmXAFFp42LzmWlxZtgZtmrxMUXFABDE7zhAq7ky9vhdeDlJJrPYiWPuJ2gzEPVnZqAnqeV+bhbMQOYpM1rLEdTBEFFZTrs0SKr5dEmToswiBQT6i21R4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R231e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGsT6Pn_1796801854;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGsT6Pn_1796801854 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 15:37:35 +0800
+Date: Wed, 9 Dec 2026 15:37:33 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: Zi Yan <ziy@nvidia.com>
+Cc: daejun7.park@samsung.com, Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	cgroups@vger.kernel.org, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
+ objcg
+Message-ID: <axkFPXFc1YYA_nbR@U-V2QX163P-2032.local>
+References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
+ <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-1-ee7f3bb197d4@kernel.org>
-X-Stat-Signature: 9ugh58xao9hwggtau1pnoctyn4z7aay7
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+In-Reply-To: <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 5781720005
-X-HE-Tag: 1796801473-715807
-X-HE-Meta: U2FsdGVkX1/UPM2qa47ALE5n8tIX/ImVzNw/rNqxtJTuxUmAVvKMrlOtvokTKNRTK/Oeu4kX4Mbm9bPCU4sgPJ7ieOTUW+Y7sNCp/zLKZBNb1YYM79gcZaJbLyLpo2HKWfQYvzBVNTr25+cxVXnYnuig/CCl42j8LA379KE1H1axu2DvNa+lG+bp9v7TmxV7txFazzf1E4wftifdweXITyyJIcoVFqyd6G500sFKeBvCkYnpQ1tNTC9CpqsKJ7OPnMiNbqzJkjVCMnheVqZqLKdeEs9MruCThhOnzSiaiwctqjpGQcoRFsZufHgq+4iwx9aONlLfgxPvbtlg97XiXGF0rDdGIM6diiwFXAn36Mc+zbU04L5w9RBxmFVZQAf7PUZygExwFpcO49+loSNeoy1ketkMs8mzHz0F2APC1bkv/yY2oSj+EbRuC5uKOzr30+rzxmWGOPx/7afOMr4PSH8fmDbvNOtesrP8WRcHK4LRbp2Trz2+IsYv1c4C5QfD0NJE6vtHJsQJ0C0qIFCuXJhJO+UsXCJo67tzdHAKp089OwrqQGPpqjHfMRM3ePvLoXvTav8EC+tgEVGfU8jdatgLxKn5Kknr/r9wzsgUap3g34sNhmosmi386+umDQtYjcSW/hSuCKcSSHFYhjS+sqzsBziPv/iUbqf6pPWsZ/Rp/vYCx5R8X9lDlkk6YTEQzlthdj7WpuF5I1eUL8OiOw66juYnWRku6/1ehK976nlQ2SNGc/uJyXLskuBLaCo0wwHH7mSIvxy23xrQVy6nzuCEQwnOra5l0ZfZ9UYTpF8Op0dn3Fz3kSDbEpAislYlIQwJkWDIWJPejQbf0xLnGnLYOk8JZitTSweBSALBC5z84/C94mA7OocXiG0/Yk5nlFZ5cryuJu10dLWw7G3EZMvAfjm1bMBuFzWlKc7wnlVOrHUaEVulksPWPVwjWeDDVjExR9CAJxN7UhLN0+I
- HbO0DqyM
- s6Y8GAhCEphIE3PR/n0dWBsIxYQir+VzGP9ea9KXBLsEJyxppf192KeYUnK2LamItISX5q/Y9YiUvl/d49RpNU137axaGxzKob/aDMXt8Zm4RkgyI8psP4d0FYuUYV1BEDwz/FgmtO4DHZlNCeVIIQA2ZgZYhgj2lnGeLgGXVqqPYgtjsnlYxrfDa/HK2X00JLGfs5Q1gCxljo8z2knnuh6EqG+G+WsspF/GpISNqu8wM99kAeGWG7+aSnXBrJ+i/qUPFGMlqR2Gt1D+Cv13R2N0a2NMUxaIZGML001631uHlar7yrHuqURnG2iMcCzHe7HXBJRpuAcfw+eGmyK8PpUisT0DQF0xqD64GyjppAnpAVh/5W0PfO1bdkTvfp1JXfZe9F3tYyU9IVevxLk10kqtU8+MV09p4Xd/VuOxBYalmsh6uzxBq0Ton3UZ7LXPR6b0y3WPSd/v54zRIQKFLuPXHhLlvPRlh/tCXc3U8Ygh7TmfEmL0NejUs/qvkvKVXalPSmEY6uvyAUK5GiyRvwnEwQOXHY+ZAUfBZ3RqffmrbM3JmEJY/2TFAEmT2kbU6V5Leteixk5bpSLi9MqUGLN9YMYEU0i39lA5Gi5OBN4yetks=
+X-Rspamd-Queue-Id: 8B1AD20004
+X-Rspamd-Server: rspam03
+X-Stat-Signature: hwdxcg6mkx694pnxgb3cc37upgxqjy5b
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796801861-528983
+X-HE-Meta: U2FsdGVkX18h3JENd280oWry08YgTMgFUiKWQlXlMw15LPQSLZwSGG8QxNRkYDGRjaPQBaSj5YBCQ9JeXSOf8OgkIR99ZFFNbJivNjv0zJB+WTEdaY5omq4DKONFtiKgcTvHlabD+gUlbhcpq0QUfNIxBtY3l6t0OGyfXGLJXz3idnIVgL55CiHIC0GmhdQ70vfprE7rMzUFe8zis6H0ZKr6VhOxbgVxroRLgTEaqB4rjDDdGNXhUVdhvyTTBHjZDQt+LRSB+yvYQUX3NYlvGH5EnMH/70uJaAbn1cFC14EL5sR5WBOtpOybW5HvNiZIqhCRivC7o6jyjOYbeJmXJORSsTUeqsgX0isxrl57knHC9BdQNag6trPGN4vPzUiQX1YsJd7ZNz0wNQX4BDWYOdJ0YuXwsEHXLHWbqwVaJiyvbniaqDcSJkgOV0Mk8eWfMPBjBfRt5vOONHC0an2R1OPKbIpuLH89TlorOTEpGfn+CszQL8oVsGiZYnHnGa6QpKB9ceoaSMc42Xe/Ff+gchRkvM4mrr1BXi7lI/eqpvKbVuPQajXNZT9RMthYWCJhJ39vrL2uUjkWXCl5Ib0kG/AyMftO3BsXvyUhLc09U2A7AE0+fJwJHFb8vrFxbaJ17tIcqD4kDbm5nd98DgQHTse8NjFTK1LtRG7xRQSHR1aKCIf2uMSzDuDrk1Nk5W4tq+PfooFopAJqHl17L7Rq4DKDbWGy5Mc6lhiq3PVjYx7WRFJ4CPOd46Y3l3lKNyXAcYWnIDqgizhg2zcnayzOYX119FkiN64aCcc3T4CpLBNqApx+l9VQe9WZMD6Qj0PqQZn9/HtOMBN5g2xC8vnXwsOYHqU8ew3INnrrk50xiD7XEmt+IdU6rc9hnJYL298MHARhmrdTtSK72Fb2vsDoo1cs2/G8QEVjBeaRunYZuqSsEi9qZGmBxRAAul+43ENytn5rW/sVbBKRN0XufA/
+ bdlR3v/t
+ g977P66aLb08Zw8ki4OgeBH+b0HwpPn+kVXpsseYquBS4WlkxCNKS5VUqsyjBlVbNsyUGwKMCMlD0Tzq8TK7dofsjZWEej8fkADg7J3M8m6oXHZ9h8iC2VNxRH7qOVssEONffQyES0bWAmytfHbHLCU3LCa6T5zZ0ffr9Us/Dq9/IsvIHY2QcvcO/l6Ypd4hy6XA8abfaNAAFzQ1bQI8/qUORnbTrylbu6bJhBo8szUhy4vKTHKpUnz0SSI1iIxD2uNdxOeCrYZPMUBq2H9OTrj/aV77SeXDObSv2Y2pOuMpy+kBNvbi0MBSa+d8tAVNWazBrWzlvgMMqFGkRkxeqVsS2mSX2fHqZ9Da2+vpuPcHEBfg+MFeIIO9Cn3YR9nn9Fm/Vu586wcNssFCjrhEYtm90423A7nVii4BHcrllI3ve42KBt2hEOWCdczbMjhsveGnvUoV0Hf74+LkE4MZRHpcv7qTbQcJSu/5cyffnzPpMjA97NjoYzFOkQOGvigR0RT6NjaSzQf/4IzSQpKCR5+vwe7GTfMXq417c00zDGPBzRGqfVnj/TF7rTg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,30 +109,117 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 07:12:01PM +0100, Vlastimil Babka (SUSE) wrote:
-> The watermark check in alloc_pages_bulk_noprof() uses preferred zone
-> idx, which might be different from the requested zone idx. Sashiko
-> claimed this defeats the lowmem_reserve protection. That claim is wrong
-> because we don't actually iterate over nodes, and for the node we check
-> the preferred and highest idx will yield the same lowmem_reserve value,
-> as there are no populated zones between them.
+On Mon, Dec 07, 2026 at 10:53:16PM -0500, Zi Yan wrote:
+> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
+> > From: Daejun Park <daejun7.park@samsung.com>
+> >
+> > page_cgroup_ino() can see a free page as a folio and then load its
+> > memcg_data after prep_compound_page() made it a first tail page. There
+> > memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+> > objcg pointer. Reading /proc/kpagecgroup as root then oopses.
+> > print_page_owner_memcg() can oops the same way.
+> >
+> > A PageTail() recheck after the load misses a folio that is freed
+> > again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
+> > instead, so the reader gets no memcg. Make _nr_pages an unsigned long
+> > to keep the bit in bit 0 of memcg_data on 64-bit big endian.
+> > page_owner tests the same bit to print "Slab cache page", so also
+> > check PageSlab() there.
 > 
-> It was the non-bulk page allocation which had this problem and which
-> was fixed by 3334a45eb9e2 ("mm/page_alloc: use ac->high_zoneidx for
-> classzone_idx").
+> Alternatively, can we limit the changes at reader side? I am not sure we
+> want to make setting _nr_pages complicated because of reference-less and
+> lockless readers.
 > 
-> Change it thus only for consistency, a bit simpler code and to prevent
-> future issues in case we decide to visit all nodes one day.
+> I asked LLMs to come up with a reader-only fix. Since the overlaid
+> _nr_pages is always a power of two and no larger than
+> MAX_FOLIO_NR_PAGES:
 > 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://sashiko.dev/#/bug/linux-d5d47ae9-75c8-4360-b07f-3f3b3e0d53bc
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
+> 1. 1 << order on 64-bit little endian and 32-bit,
+> 2. (1 << order) << 32 on 64-bit big endian (the other half is 0, since
+>    memcg_data is 0 when a page enters the allocator).
+> 
+> the reader rejects memcg_data if it matches either value above. A false
+> positive is only possible on 64-bit big endian, for an objcg sitting
+> exactly at such a power of two, and then the folio just reads as
+> uncharged.
+> 
+> The patch is below (the comments need a cleanup). A test on arm64
+> similar to Daejun's has shown that oops is eliminated after the patch is
+> applied. Two udelay(200)s are used in two separate runs, one in
+> page_cgroup_ino() between page_folio() and the memcg_data load, the
+> other in __split_folio_to_order() right after clear_compound_head() of
+> head + 1.
+> 
+> 
+> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> index 80a24aad35de1..a85952c977824 100644
+> --- a/include/linux/memcontrol.h
+> +++ b/include/linux/memcontrol.h
+> @@ -15,6 +15,7 @@
+>  #include <linux/hardirq.h>
+>  #include <linux/jump_label.h>
+>  #include <linux/kernel.h>
+> +#include <linux/log2.h>
+>  #include <linux/page_counter.h>
+>  #include <linux/vmpressure.h>
+>  #include <linux/eventfd.h>
+> @@ -24,6 +25,7 @@
+>  #include <linux/page-flags.h>
+>  #include <linux/shrinker.h>
+>  #include <linux/irq_work_types.h>
+> +#include <asm/byteorder.h>
+>  
+>  struct mem_cgroup;
+>  struct obj_cgroup;
+> @@ -508,6 +510,50 @@ static inline struct mem_cgroup *folio_memcg_check(const struct folio *folio)
+>  	return obj_cgroup_memcg(objcg);
+>  }
+>  
+> +/* Where folio->_nr_pages sits in the memcg_data word it overlays */
+> +#if defined(CONFIG_64BIT) && defined(__BIG_ENDIAN)
+> +#define MEMCG_DATA_NR_PAGES_SHIFT	32
+> +#else
+> +#define MEMCG_DATA_NR_PAGES_SHIFT	0
+> +#endif
+> +
+> +/**
+> + * memcg_data_lockless_objcg - decode memcg_data loaded without a reference
+> + * @memcg_data: page->memcg_data, loaded with READ_ONCE()
+> + *
+> + * A PFN walker that holds no folio reference can take the first tail page
+> + * of a large folio for a folio, and that page's memcg_data overlays
+> + * folio->_nr_pages. Rechecking PageTail() or similar after the load does
+> + * not help: the page can become a tail and stop being one again before the
+> + * recheck, and a split makes it stop being a tail without any free.
+> + *
+> + * Decide from the loaded value instead. Read through memcg_data, _nr_pages
+> + * is a power of two no larger than MAX_FOLIO_NR_PAGES, shifted into the
+> + * upper half on 64-bit big endian. A real memcg_data is 0, has
+> + * MEMCG_DATA_OBJEXTS set, or holds an object cgroup pointer, which is a
+> + * kernel address and so lies above that range on 32-bit and 64-bit little
+> + * endian. Should a pointer ever fall into it, the folio is only reported
+> + * as uncharged. This needs nothing from the paths that allocate, free or
+> + * split folios.
+> + *
+> + * The caller must hold the RCU read lock until it is done with the result.
+> + *
+> + * Return: the object cgroup @memcg_data points to, or NULL.
+> + */
+> +static inline struct obj_cgroup *
+> +memcg_data_lockless_objcg(unsigned long memcg_data)
+> +{
+> +	if (memcg_data & MEMCG_DATA_OBJEXTS)
+> +		return NULL;
+> +
+> +	/* The overlaid folio->_nr_pages of a first tail page */
+> +	if (is_power_of_2(memcg_data) &&
+> +	    memcg_data <= MAX_FOLIO_NR_PAGES << MEMCG_DATA_NR_PAGES_SHIFT)
+> +		return NULL;
+I wonder whether we can use memcg_data < PAGE_OFFSET here without caring
+ENDIAN and 64/32 bit?
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
--- 
-Cheers,
-Harry / Hyeonggon
+Regards
+Yin, Fengwei
+
 
