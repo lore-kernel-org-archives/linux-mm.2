@@ -1,148 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C42C7606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:08:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32D31606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:14:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkbtCfGD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6RlGokQ
 Received: by kanga.kvack.org (Postfix)
-	id 6C6F26B05BA; Tue,  8 Dec 2026 21:08:30 -0500 (EST)
+	id BDCCD6B05B3; Tue,  8 Dec 2026 21:14:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 651636B05BB; Tue,  8 Dec 2026 21:08:30 -0500 (EST)
+	id BB4C76B05B4; Tue,  8 Dec 2026 21:14:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 519846B05BC; Tue,  8 Dec 2026 21:08:30 -0500 (EST)
+	id AF0E66B05B9; Tue,  8 Dec 2026 21:14:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C104E6B05BA
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:08:29 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 35CD31402BF
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:08:29 +0000 (UTC)
-X-FDA: 85522810338.10.C7C5622
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 1365AC000B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:08:26 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dkbtCfGD;
-	spf=pass (imf28.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 78D6B6B05B3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:14:24 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id B4ADF1C335F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:14:23 +0000 (UTC)
+X-FDA: 85522825206.03.0680A73
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 15013180009
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:14:21 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l6RlGokQ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796782107;
-	b=KSBWldmRD0CzmKjNmsC+yiJ8EGdFDuiudCdHCGqE2RP2DuU3Tg6LB1YyhQWEOp6Y1iIuhl
-	L5U1R2jaX8WaqHqMSY7YNYyMojXMnedf88uKNyiRX9g20+Oswg1eVbjEyjOJOMWNE+mp0L
-	3KEHZrVviino5xeO4liS8XcDTAeJy6k=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796782107;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796782462;
+	b=tFjAUHGzuqQKMzHxUEiVID+ONBPHoPU/7II+Sgho+h8kv5UCNRHB4l/EuQQmqz+iDrY8b7
+	qSi13X84p6UQ8PFinCiR61n4t06TQk269SN1NdhrDULM90n4Nf94DYccJ0xx8ExEWwWoe6
+	uXSKA+rG0B3lKL2mb7ozbxm9bu+KnLA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796782462;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=4P0gYzee1S6c9NVAuFS7NwESOsouMI3MUOe/CZMiHe4=;
-	b=gD7SA2Pc2hM0Z2NVBbIyhm7PZnEHlYx3MFEiLrJnO1Tr7L9nfNtynhcLbLWlM7mojvUhwr
-	pcbtN05U3lqBfmgix/9J0PNApdcISxYGXGNbfxKn8nEvBWRdC7n+j16huw5zqo2etV2QwO
-	K5fscbCuKNzSiTaY59UnFvU6OXLoU3Q=
-ARC-Authentication-Results: i=2;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dkbtCfGD;
-	spf=pass (imf28.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org;
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=s800ez49R90SPXPCN69P2NFuGDQv9AOOsYSsL3kAMiw=;
+	b=v9uLFJ5PoezVejrRwI5NWs+YfENHR/1jXM+KkwwzIQI6+QjE5zd6Mj8WmSESzb2neKXnEJ
+	mAb45G7c0V8B5380P+suFBVG08oXT5nWFeU989OonVUGRbnpeIbOm4vpDvAHghO3ETRrHF
+	NgnmNwRpXAIp5XKRye8hUb66PZLVt9w=
+ARC-Authentication-Results: i=1;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l6RlGokQ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 34EFC42A8D;
-	Wed,  9 Dec 2026 02:08:26 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796782106;
-	b=oYUoKw+ULFzfOQ2s54fFlbd2AZPIVdtJL4o2xc6ZabYkEF0BD9nKrVeyywV/sGV5eFgP
-	 OuQr+RKKFE587mVyVHZa+5EqRZjEwSwCGOoB4odxTGeUox2H01r/E+H4n3S3ul6YT4Th0
-	 tvzgUVebSmOx68Mrl7cGBPN7VOKCiVbw7hq1mbqzJAKqlPigkLycojkKKSDZ0qVe/tdpd
-	 b7drhEIzQkN/rHN6CV6pdUJPOsUPABxZz1aLXH6PXtCf8snctp68aNHHRDaUDDLHlHQQJ
-	 Yt7mreysbvncbmFWQNy5QpNvptUNoDoZI7m/W0PFVFmQIa/CRyWxfr6a+Me7XmQFNYw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796782106;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=4P0gYzee1S6c9NVAuFS7NwESOsouMI3MUOe/CZMiHe4=;
-	b=1eA70dSkdruavFNXxuLSsbE4VoII8+IGIai7Q5gr0ybpqqIGj9P7I3LIpufS0FgLw7+c
-	 KVfz7cmARd1hcGGewkcJb/9viJx4HFHHBpKKWfUJWoZre69hzm8r1hMqItkl85XkypQ3X
-	 iV8yN1gbKvBF9JjEgEmAKUt03fR1s8BRjEE47A1BA7PdTtUjUh6QzciwvCE+NC6lMmIna
-	 H+RMOJbzQkkaz6EFJqz5AGj1iLP19oP9eYE1jgSoE20iRVEW6WRUnrexj09Bh9shGcn50
-	 W9PZOpYZxIdbk8314YNPmkBbOBUXIWZLGsaPRlIRN716VzuUfsrSQgi89rOqoq5bWRA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3CFDB1F00936;
-	Wed,  9 Dec 2026 02:08:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A2FA9601F1;
+	Wed,  9 Dec 2026 02:14:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BE91F0092B;
+	Wed,  9 Dec 2026 02:14:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796782106;
-	bh=4P0gYzee1S6c9NVAuFS7NwESOsouMI3MUOe/CZMiHe4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dkbtCfGDXHrSx9+QdQmhMksVslpikar1/QQSDJq+g8SJwDZO0mDGadmS29kRfI9v9
-	 GOlYjXIv2dBui0GpOsqXGlWQ9ls5H+mJPSH3MIWVpwGf7OlZG3gnr9SEc/J2RiMDSw
-	 Hm3Vop6OlPAMMP4arGLRY+oCSqQ6HeHN4/h/VkO4b5+NqhFHrCe1TwDEQ1rAnxufsd
-	 woOpr4ulHWBA9mYGFwXond03hO2LAEImFxzIRWXqwQ8Ip5zxWqMCiJ+lfeZzwvxfEa
-	 /cRKvnR6K6LJNcH+zHBICkaIp6DMKTMfaT/rBzIJcWpsxfVF0dNgtHux97Y1YPmgec
-	 9lZG5beSqemDQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 88EB8516B2;
-	Wed,  9 Dec 2026 02:08:24 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Wed, 09 Dec 2026 11:08:23 +0900
-Subject: [PATCH v3] mm: fix /proc/kpagecgroup oops during large folio
- allocation
+	s=k20260515; t=1796782461;
+	bh=s800ez49R90SPXPCN69P2NFuGDQv9AOOsYSsL3kAMiw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l6RlGokQL18ONlSWTH6AmZ+509JjPyQWFWmTYWL9JqdFrCSyrybAHTa0lHvKxBYs3
+	 NZs3U8HdUQUady0CJIlFkMJnFPFrp7B/ST0MTGkhqSgFKUU12U16ZPG1k0b3CV9yu4
+	 +uJn/I5PDp8pnQ/2vZDp+94Z6xaho682tYE6Qz/bQqta5/wqDtlktebJR2LRMZhoPL
+	 D6J90wKzOcRc+rmBpN+zmnMuYE3Xb6uI0CJ5htG006tiej5+aQK5NDhwAGW58jG/zF
+	 yeL4Ywst936LvPexDWa3tFzaRweBb3BaQl3LOJ35vRQzgFV/25ppgOqiP18ksHKxF7
+	 cEhZ3VDua1zVQ==
+Message-ID: <sashiko-outbox-257840@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/4] memcg: cache whole pages in the per-CPU objcg
+ stock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chris Down" <chris@chrisdown.name>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "Tejun Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Muchun
+ Song" <muchun.song@linux.dev>, "Harry Yoo" <harry@kernel.org>, "Shuah Khan" <shuah@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, linux-mm@kvack.org, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, kernel-team@meta.com
+In-Reply-To: <070c84d893a085c73515f258fc8db1bad04be3b7.1796765404.git.chris@chrisdown.name>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <070c84d893a085c73515f258fc8db1bad04be3b7.1796765404.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-kpagecgroup-alloc-v3-1-980183a117c8@samsung.com>
-X-B4-Tracking: v=1; b=H4sIABa4GGsC/4XNwQ7CIAyA4VdZOIsBzBh68j2MB+g6RtwGAUc0y
- 95dtpsXTXr5m/TrQhJGh4lcqoVEzC45P5U4HSoCvZ4sUteWJoIJyQVT9BG0RbDRz4HqYfBAsW6
- NNDWITgEpdyFi5167ebuX7l16+vjeX2S+bX9pmVNOFfKmjFRNC9ekxzRP9gh+JJuXxV9DFINJf
- TaadQ1j5ttY1/UDgg8OmPgAAAA=
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- Matthew Wilcox <willy@infradead.org>, Zi Yan <ziy@nvidia.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
- Harry Yoo <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796782102; l=8128;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=rBUVCfbF/EFxgeZdR0MPjGxT3j1k6jlg0XzgptC+rro=;
- b=3qLiq3eZ27KhKw6I9AFjhxzM1oDuWSRTux3PS64ovXQtofLRZgFUZTeuvK2lbO8HB184kRBe7
- BUzEgQvJVTzA5Fq7TuysKas/B3/61Fu1+CKblx+JmK6R+WXz8hNLCqJ
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: wcwn6ayzc1x5qwaaid6qc3rgefqe4sdg
+Date: Wed, 09 Dec 2026 02:14:20 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1365AC000B
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 7fgfuikbfgbs6qyomd6g88kfp8e6e5dh
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796782106-939629
-X-HE-Meta: U2FsdGVkX18J0NPRlW2yErV27dnZ2R6FhVafs9Hqzl6LsotmWJ6lrzvYtMrGIqseTrg0j2zZAdx+0xB0i4nCzvJwc58XDly413/YYIeAXG9SBUO682/zgif5xrFz7kC7h3pckxPj6xSJwgS5gYwijSD4NpSSWeEWGXyW2TEQlWbceQxcd7IXU+bYE5ujJH3cIIy78OR3pEAcn0hYCpLEZfNo526II+8R1XRsNrh/RDFThrDXIfzU39L6aCHuVCATs7b0YRpazG8gE29gddliuSp92ekzO1H4iDTVcctCE/XmmTX/Oc65HSavjcpbyohJvmU2UrqRCbNnunTk/CQsTWKixsKRkWAl354reExOZHkAmVm9nj+ms0DF3XbNI0cKIiOc9PPIPpAjI95TjbaHuKtO2U4BC1ejpkgBMz/HMp0lSeC4IIEYaZRe3wL3EyWsKvFJZgl+NTTxWneBEw+LurtKqjo8rxOG/5Hi4b1sE7cZaO9xVLzmdc2KJdrsYHokjALPg2COCXXzVEWoz8ncGCBoYwwPeSMeNbazNDRGKHExGZ+MjDKQR3q1gzBFjNStxFNgh9d4418rbHlUhm1V8N4kfn6xmb64nKaEju+p2aA6AnuTpDxL9iqa2CGYGYtZNZasPwHcAdLXRInF42PoBcp7x3wzlOF2N2kIwhrZXPXHY0/lUqRzgCpH5bABYONdARspzcyFzaLidEWvN5XU7ye16jx0z99mllbuT6vG+wvxJ29aSeZijCTr8lg4w9yPff1Rz4Ptfbar8mYBgGT+9Zhik9f6xWEY7TwVi4EXeVx24GTdaJCTjO7uur24teFrCv9FyehNMLf0HbBZRDuOcjgp+GhBngr/JlmDnSABIhXEKoYXdzzL1E3Vb1CFdRdyQqIg+JaEsA72YdMIxSBrRbim9zA7VKuIIeKi0KmxskcoDf4Y4qb+XizJEYAk+qlOCexD+/l4ON/e99Lg5IP
- ZIzZPDVp
- FU/uyMLMFVniiCS85J05l3H2vgnppiRt8hq2/jiFkMdNbZe/7QTmnvDA3mQdD029rDjWWgXg8QRdmtppd4jZBxSsGdCKUYk2oloOBU6y66LuKqEcrprdWChF0sGtwVXYzuAZCg6CWbETcZ9dxAxXJ6N1gr03moUvB7CKrSDVHQkRII3klLes5XaydSwbP05hhy4FYKQ+gZNTevTlVTEFmeyUWMYOuuzEKtq2toIcDiLA+IcfDD3wwD/kZrWr2gxzcKsLsYdFhRaEPl244I1w2Mo/fROo9Eidscw8SSe5YvZL68NsAr7RjIE7/shbFIzFDI/Gj3qt4THUkh1b7awyWxuqcVLuifbTy8R7uLQHyQQGrE4IxmY4hz0O+2B++P5Yi8MAaBUNjmVR+pDEWxTbIZI0o3P6s4J3ZqjZAW9hNvJe417v2V1up16DKtGbl0l323p/Y0J4eJHnl95lky1UWIpUDcZ/B5NcB4GUN+4F3CnT0OFfV+yRcOUmpei3mhHH9txshoXldCdyjEnzfo8g67o9G6lwWlVOcAIntRJBH+ZmSm1yi0eZUz2R7UaaSPXhQUmDPPlAl/Pids0PgZ6TPgWs0h/BD/TkWVj+xzQWh4GrjZyefu/qUXLE/HQJOXCem3JVdNWNvX2fqjiphKvTLEaJKR3CGiPAIto8mJN+mzCXnEWFW9ryk+YmhwXBS00o5XIOE0scYyRCKkScU9rIErq5hst2P0U4TJfqFeEelwzyuIA6NJ0vs2QjTTOYNl3fxDblO
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 15013180009
+X-HE-Tag: 1796782461-131661
+X-HE-Meta: U2FsdGVkX19uiExmjj59CDIyB7ASTEdxLk+UuyEW3zFzwkLnvQpl1WQjMAYtCuKiy9XetGOrBpLsMvE5EYDmDhC9V6vr5DW0fJuRSg/rCqGG9Tf2ss9YszNTMuUy6sJovNKvyjF/u9sS3ivALBVkmuVDvGDPf4VumSmB74F1A8tm3sxOU/WDIWB4U5Dv8+B2ZgM6pYrqA8voSahvXpE1tnIkOULO4r+s9vIM7G78CpJzZ00u7OzH5SuXlF/u1jL5Z+U8OIVodc5iPoLsv0RW5LA1nSC5YcM3cqkwQ1cIx7ipj8Q762uAWpWzCyh8vhdqtgDUTnRcX7lhReoAt7U6Y0YpCUvmDBS8Zi+fUQ3ekgPYKk2Gd2SIooHo/bCsiMW1gV83FVUqWNLfx/ItXy2r/l21E46UwVsU/cK6DHX97/OBSOgPtwQ93dtp0A4kaj6UBFUvps+j2chplQSQ3m/XQGAP8BesAb6y6LbOjS2IG0DBrvmBTqvciae+RDljbe3MvrBbPD8gBCIGe3VUUjLJHZtZRhWf3NDetU7GYQfMp+keESVuzMRICZyPEwR0dnuTPwr4PEAiUR9nb28+tlzgHAJvYYkuWSW9MN8kYr/sZMo5DRuYoLw7DEe+3ZU0fpbQ9VJ8eOYiesbKExRZ98yP58rFGpNcsV3LKTqKEy8dbgEF3N0AxxMQAvLGMTJnyLIWKdPrCE8SCEEkmU6AbyjPW72xRttPdq6Xwzo5YT/1unU951M1495rt/b1+HqaT5NDy+9zYf0C/9cN6Qu+SKdZLRLuZlolR6/0KALHj4OyE+gZb4T6Y4G3sJREPn123imT6G3hf82XitR0zbUZJRCwuwo7mUbF3wYD75jL9Bo8azWpB3Zgjrwnn+AL8LYZyU0/BQn7Y/P2CDksp/K8GeuFLzKuVeCjBY7FsB31mbfQ3+N0tfhXr2pkXQkIICx+LzFpaNVt6uAQGPAyPyNuP4L
+ fxaEQDP4
+ 8P1dqaFOWBSHl7JPxuTBXDRNMsx0FmUPeYgdtlvBt4/mh3qvRotxGYLcsi5OodM2JZ0LDTYxt0+bwvCcQG0InXR5Cc2C54iQ3uAVHffwueR0pu1d/aLtCz5BkOCdiO+0+mVbkJPiUJfXj/KbBgzcA8gIIFCl4vlDrcrno/Tf7Ac9HMucy4dhakPeqLWysEKCQVh3YrfKjqICaIzyyNDVxh4jNGmJU7j7Tgw71CBvQ5n5Ctgivllp+BY12tY0ZILdJOSODAHQSKwteA7fNSZG29s1dj8zmdMlVAjM4DCiMocEjOLu+umTDdqdFYq0hVHrakJ8RdhlUxa8UujvGhCTwgxkl+EExONkFyvFIK5EkpyN2TtyldkauIuQKP3sPrYArKGxwq54dcY1inhW7Sh68QJK49SuDYldq/kCxdmuYJzEvoqIOYRqMXWc722ZJKtd8gqFXJ5Ylb0ddk0T16AWNfaHzHBmC8OgI7jtDSn5wC8y3lCoj/I0YStCzg/ab7rjJwoeTNLbetu3lrkMIim+9b7tSEe3vbyN1XuJdmNOBaTom/FslVLRq0RIrx0T8ti/2Qn4B+zONTnqJ7yc94Mo/ttgLVBP8qTEtkkEQWNIBPoUh3MzvYzx1EOz/RYWVRj7PdjLDMThFXyBtAX9bXXh2lBssIWoWuNG/qrZoBy+1ZGZBtPiPne/IhEzpSGqSQNpCAeEigJ45mDLwRd786ws3vXouW3sJH9vZEJjGNKWK1We6+XXd+UDGJOsNb6dexOukgtKceaLAPctxV8at/lJmwGDVvTggpH2vsqZ9D2lzXQqN4sjX9mUwZU47Tifclz8W6kYq
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -151,217 +101,126 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Daejun Park <daejun7.park@samsung.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: __refill_obj_stock() slot eviction bypasses memcg_stock
+  to page counters
+- [Low] mm: unsynchronized percpu_ref_is_dying() calls on objcg->refcnt
+--
 
-Reading /proc/kpagecgroup can oops when a large folio is allocated at
-the same time. Reading the page_owner debugfs file can oops in the
-same way. Both need root.
+commit f1eb0a2abc1a252719109066e2c7ff8a59482fc7
+Author: Chris Down <chris@chrisdown.name>
 
-page_cgroup_ino() can see a free page as a folio and then load its
-memcg_data after prep_compound_page() made it a first tail page. There
-memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
-objcg pointer.
+memcg: cache whole pages in the per-CPU objcg stock
 
-A PageTail() recheck after the load misses a page that becomes a tail
-and stops being one in between. Instead, decode the loaded value in both
-readers with memcg_data_lockless_objcg(). It returns NULL for every
-value _nr_pages can take. On 64-bit big endian it also returns NULL for
-an objcg at a power of two up to MAX_FOLIO_NR_PAGES << 32. Non-kmem
-folios charged to that objcg then read as uncharged.
+This commit adds a per-slot nr_pages[] array to struct obj_stock_pcp so
+the per-CPU objcg stock can retain up to 32 whole pages per slot instead
+of uncharging them immediately on free, and checks percpu_ref_is_dying()
+so offlined objcgs do not retain cached whole pages.
 
-Fixes: 4996fc547f5b ("mm: let _folio_nr_pages overlay memcg_data in first tail page")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/f53ea242-be39-4031-b860-f7c4f7b1c11c@kernel.org/
-Suggested-by: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
-Tested on x86_64 with KASAN (mm-new): six threads read
-/proc/kpagecgroup at head + 1 of THPs that are faulted in and
-unmapped. Base oopsed in 4 of 4 runs of 300 s, this patch in none
-of 4. With a test-only udelay(200) before the load, base oopsed
-after 0.28 s and this patch ran 300 s, rejecting _nr_pages (0x200)
-163,294 times. Compile-tested on s390 and i386, not run on big
-endian.
-page_owner and hwpoison injection with a memcg filter were checked
-by code reading only.
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index b2bbc1c0fef8c..770153e99a480 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
 
-The decode is from Zi's reply. He wrote it with an LLM and tested
-it on arm64.
+[ ... ]
 
-"mm/huge_memory: set memcg_data before a split page leaves the
-folio" and "mm/page_owner: also check PageTail before reading
-memcg_data" are still needed so that a split reports the memcg.
-This patch updates a comment the first one added.
+> @@ -3525,20 +3539,18 @@ static void drain_obj_stock_slot(struct obj_stock=
+_pcp *stock, int i)
+>  	if (!old)
+>  		return;
+> =20
+> -	if (stock->nr_bytes[i]) {
+> -		unsigned int nr_pages =3D stock->nr_bytes[i] >> PAGE_SHIFT;
+> -		unsigned int nr_bytes =3D stock->nr_bytes[i] & (PAGE_SIZE - 1);
+> -
+> -		if (nr_pages) {
+> -			struct mem_cgroup *memcg;
+> +	if (stock->nr_pages[i]) {
+> +		struct mem_cgroup *memcg;
+> =20
+> -			memcg =3D get_mem_cgroup_from_objcg(old);
+> +		memcg =3D get_mem_cgroup_from_objcg(old);
+> =20
+> -			memcg_uncharge_kmem(memcg, nr_pages);
+> +		memcg_uncharge_kmem(memcg, stock->nr_pages[i]);
+> =20
+> -			css_put(&memcg->css);
+> -		}
+> +		css_put(&memcg->css);
+> +		WRITE_ONCE(stock->nr_pages[i], 0);
+> +	}
 
-Before v7.1, memcg_data of an LRU folio holds a mem_cgroup pointer,
-so a backport to 6.15 through 7.0 needs a different decode.
+[Severity: Medium]
+When __refill_obj_stock() evicts a slot via drain_obj_stock_slot(),
+should those cached whole pages be demoted to memcg_stock via
+obj_cgroup_uncharge_pages() instead of uncharged directly through
+memcg_uncharge_kmem()?
 
-Changes in v3:
-- Decode memcg_data in the two readers instead of setting bit 0 of
-  _nr_pages, as Zi suggested.
+Previously, freeing paths pushed whole pages into per-CPU memcg_stock
+via obj_cgroup_uncharge_pages() -> refill_stock(), so evicted obj_stock
+slots rarely held whole pages.  Now slots retain up to 32 whole pages,
+so evictions routinely hit memcg_uncharge_kmem() under obj_stock.lock.
 
-Changes in v2:
-- Subject and opening paragraph as Andrew suggested; drop Cc: stable.
----
- include/linux/memcontrol.h | 42 ++++++++++++++++++++++++++++++++++++++++++
- include/linux/mm_types.h   | 10 ++++++++++
- mm/huge_memory.c           |  3 ++-
- mm/memcontrol.c            |  4 +++-
- mm/page_owner.c            |  2 +-
- 5 files changed, 58 insertions(+), 3 deletions(-)
+When a CPU touches more than NR_OBJ_STOCK (5) active objcgs (for example
+6-7 cgroups, or 1-2 cgroups spanning several NUMA nodes), each eviction
+causes cross-CPU atomic RMW contention on ancestor page counters and
+leaves memcg_stock empty so later allocations also miss consume_stock().
 
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 72a2a385b35..670be1515ce 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -15,6 +15,7 @@
- #include <linux/hardirq.h>
- #include <linux/jump_label.h>
- #include <linux/kernel.h>
-+#include <linux/log2.h>
- #include <linux/page_counter.h>
- #include <linux/vmpressure.h>
- #include <linux/eventfd.h>
-@@ -24,6 +25,7 @@
- #include <linux/page-flags.h>
- #include <linux/shrinker.h>
- #include <linux/irq_work_types.h>
-+#include <asm/byteorder.h>
- 
- struct mem_cgroup;
- struct obj_cgroup;
-@@ -506,6 +508,46 @@ static inline struct mem_cgroup *folio_memcg_check(const struct folio *folio)
- 	return obj_cgroup_memcg(objcg);
- }
- 
-+/* Where folio->_nr_pages sits in the memcg_data word that it overlays */
-+#if defined(CONFIG_64BIT) && defined(__BIG_ENDIAN)
-+#define MEMCG_DATA_NR_PAGES_SHIFT	32
-+#else
-+#define MEMCG_DATA_NR_PAGES_SHIFT	0
-+#endif
-+
-+/**
-+ * memcg_data_lockless_objcg - decode memcg_data read without a reference
-+ * @memcg_data: page->memcg_data, read with READ_ONCE()
-+ *
-+ * A PFN walker that holds no reference can take the first tail page of a
-+ * large folio for a folio. There memcg_data overlays folio->_nr_pages, a
-+ * power of two no larger than MAX_FOLIO_NR_PAGES, and the rest of the
-+ * word is zero. A recheck after the load does not help: the page can
-+ * become a tail page and stop being one again in between.
-+ *
-+ * So decide from the value: return NULL for such a page count. A real
-+ * memcg_data is 0, has MEMCG_DATA_OBJEXTS set, or holds an objcg address,
-+ * which lies above that range on 32-bit and 64-bit little endian. On
-+ * 64-bit big endian the count sits in the upper half, and an objcg at a
-+ * power of two up to MAX_FOLIO_NR_PAGES << 32 reads as uncharged.
-+ *
-+ * The caller must hold the RCU read lock while it uses the result.
-+ *
-+ * Return: the objcg that @memcg_data points to, or NULL.
-+ */
-+static inline struct obj_cgroup *
-+memcg_data_lockless_objcg(unsigned long memcg_data)
-+{
-+	if (memcg_data & MEMCG_DATA_OBJEXTS)
-+		return NULL;
-+
-+	if (is_power_of_2(memcg_data) &&
-+	    memcg_data <= MAX_FOLIO_NR_PAGES << MEMCG_DATA_NR_PAGES_SHIFT)
-+		return NULL;
-+
-+	return (struct obj_cgroup *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
-+}
-+
- static inline struct mem_cgroup *get_mem_cgroup_from_objcg(const struct obj_cgroup *objcg)
- {
- 	struct mem_cgroup *memcg;
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index 4c576e24ce4..f4b9abb514e 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -462,6 +462,13 @@ struct folio {
- 			atomic_t _refcount_1;
- 	/* public: */
- #ifdef NR_PAGES_IN_LARGE_FOLIO
-+			/*
-+			 * Overlays memcg_data, which PFN walkers that hold
-+			 * no reference may read. memcg_data_lockless_objcg()
-+			 * relies on this being 0 or a power of two no larger
-+			 * than MAX_FOLIO_NR_PAGES, and on the rest of that
-+			 * word staying zero.
-+			 */
- 			unsigned int _nr_pages;
- #endif /* NR_PAGES_IN_LARGE_FOLIO */
- 	/* private: the union with struct page is transitional */
-@@ -524,6 +531,9 @@ FOLIO_MATCH(flags, _flags_1);
- FOLIO_MATCH(compound_info, _head_1);
- FOLIO_MATCH(_mapcount, _mapcount_1);
- FOLIO_MATCH(_refcount, _refcount_1);
-+#ifdef CONFIG_MEMCG
-+FOLIO_MATCH(memcg_data, _nr_pages);
-+#endif
- #undef FOLIO_MATCH
- #define FOLIO_MATCH(pg, fl)						\
- 	static_assert(offsetof(struct folio, fl) ==			\
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 15acb509d3e..15737db4931 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3860,7 +3860,8 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- 		 * clear_compound_head() makes new_folio visible as a folio to
- 		 * lockless, reference-free PFN walkers. In the first tail page,
- 		 * memcg_data overlays folio->_nr_pages. Set it before clearing
--		 * compound_head so readers cannot mistake _nr_pages for an objcg.
-+		 * compound_head so readers see the folio's memcg rather
-+		 * than no memcg.
- 		 */
- 		new_folio->memcg_data = folio->memcg_data;
- #endif
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 3d040fea074..6a7dd9e11fd 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -375,6 +375,7 @@ struct cgroup_subsys_state *get_mem_cgroup_css_from_folio(const struct folio *fo
- ino_t page_cgroup_ino(const struct page *page)
- {
- 	const struct folio *folio;
-+	struct obj_cgroup *objcg;
- 	struct mem_cgroup *memcg;
- 	unsigned long ino = 0;
- 
-@@ -386,7 +387,8 @@ ino_t page_cgroup_ino(const struct page *page)
- 	 * page_folio(). Pairs with smp_wmb() in __split_folio_to_order().
- 	 */
- 	smp_rmb();
--	memcg = folio_memcg_check(folio);
-+	objcg = memcg_data_lockless_objcg(READ_ONCE(folio->memcg_data));
-+	memcg = obj_cgroup_memcg(objcg);
- 
- 	while (memcg && !css_is_online(&memcg->css))
- 		memcg = parent_mem_cgroup(memcg);
-diff --git a/mm/page_owner.c b/mm/page_owner.c
-index 4c040a06f31..f602691be37 100644
---- a/mm/page_owner.c
-+++ b/mm/page_owner.c
-@@ -581,7 +581,7 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
- 		goto out_unlock;
- 	}
- 
--	objcg = (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
-+	objcg = memcg_data_lockless_objcg(memcg_data);
- 	memcg = obj_cgroup_memcg(objcg);
- 	if (!memcg)
- 		goto out_unlock;
+Full-drain callers of drain_obj_stock() still need memcg_uncharge_kmem()
+because drain_all_stock() drains memcg_stock first, whereas hot-path
+eviction in __refill_obj_stock() can call obj_cgroup_uncharge_pages()
+under obj_stock.lock just as it already does when trimming above 32.
 
----
-base-commit: 322dd7b72d346339df1dbcb3fd48a9842b8fa2a0
-change-id: 20261208-kpagecgroup-alloc-e5db6b5c2f8c
+[ ... ]
 
-Best regards,
--- 
-Daejun Park <daejun7.park@samsung.com>
+> @@ -3582,6 +3594,15 @@ static bool obj_stock_flush_required(struct obj_st=
+ock_pcp *stock,
+>  		objcg =3D READ_ONCE(stock->cached[i]);
+>  		if (!objcg)
+>  			continue;
+> +		/*
+> +		 * Offlining reparents objcgs before draining, so the memcg
+> +		 * check below cannot find pages cached for a dying one.
+> +		 */
+> +		if (READ_ONCE(stock->nr_pages[i]) &&
+> +		    percpu_ref_is_dying(&objcg->refcnt)) {
+> +			flush =3D true;
+> +			break;
+> +		}
 
+[Severity: Low]
+Can percpu_ref_is_dying() here and in __refill_obj_stock() race with
+percpu_ref teardown and trigger KCSAN data-race reports?
 
+percpu_ref_is_dying() does an unmarked read of ref->percpu_count_ptr and
+requires caller synchronization between init and exit.  Because
+obj_stock_flush_required() holds only rcu_read_lock() with no objcg
+reference, the owning CPU can run percpu_ref_exit() concurrently:
+
+CPU0                              CPU1
+obj_stock_flush_required()
+  rcu_read_lock()
+  objcg =3D READ_ONCE(cached[i])
+                                  drain_obj_stock_slot()
+                                    obj_cgroup_put(old)
+                                      obj_cgroup_release()
+                                        percpu_ref_exit(ref)
+                                        kfree_rcu(objcg, rcu)
+  percpu_ref_is_dying(&objcg->refcnt)  <-- post-exit / data race
+
+Both sites also call percpu_ref_is_dying() concurrently with
+percpu_ref_kill() in memcg_reparent_objcgs() and __percpu_ref_exit() in
+percpu_ref_call_confirm_rcu(), whose plain write of
+__PERCPU_REF_ATOMIC_DEAD triggers KCSAN even with CONFIG_KCSAN_PERMISSIVE=
+=3Dy.
+
+Tracking the dying state via a READ_ONCE()/WRITE_ONCE() flag on struct
+obj_cgroup, or deferring percpu_ref_exit() to an RCU callback with
+marked accesses, would avoid both the KCSAN reports and the post-exit
+call.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796765403.gi=
+t.chris@chrisdown.name?part=3D3
 
