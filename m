@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBE69606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:33:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C037606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ohTOJxoB
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RByDa4L9
 Received: by kanga.kvack.org (Postfix)
-	id 4C4166B05BD; Wed,  9 Dec 2026 13:33:09 -0500 (EST)
+	id B7B106B05BE; Wed,  9 Dec 2026 13:33:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 49AEB6B05BE; Wed,  9 Dec 2026 13:33:09 -0500 (EST)
+	id B52A36B05BF; Wed,  9 Dec 2026 13:33:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 389F56B05BF; Wed,  9 Dec 2026 13:33:09 -0500 (EST)
+	id A68026B05C0; Wed,  9 Dec 2026 13:33:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 061986B05BD
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:33:08 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 76E9BA7F72
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:08 +0000 (UTC)
-X-FDA: 85525291656.07.BBDF7D5
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 770E26B05BE
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:33:11 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 01CBEC04F0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:10 +0000 (UTC)
+X-FDA: 85525291782.16.8661ED7
 Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	by imf05.hostedemail.com (Postfix) with ESMTP id AE6BD10000A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:06 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=ohTOJxoB;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf05.hostedemail.com: domain of 34Z4ZawcKCOQHMGXJUTMUUMRK.IUSROTad-SSQbGIQ.UXM@flex--bgardon.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=34Z4ZawcKCOQHMGXJUTMUUMRK.IUSROTad-SSQbGIQ.UXM@flex--bgardon.bounces.google.com
+	by imf08.hostedemail.com (Postfix) with ESMTP id 354A016000F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:09 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=RByDa4L9;
+	spf=pass (imf08.hostedemail.com: domain of 3454ZawcKCOYJOIZLWVOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--bgardon.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3454ZawcKCOYJOIZLWVOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--bgardon.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796841186;
-	b=uoanWnvFtAC8FFN7FT6pk91UQkFuIo33seJuaP1law50EjlqUO2i7qzG+jqIhOIo0GUtEl
-	VjvWbMiQRYhutT0Vi/HLES2Zuu2Y6K7eNHmBsE+PzOnv+qrX7DIOtNDoveFU1oKv4j0Xm/
-	J+0q1FaauTDTzsOTI/mxoLeA8o3MpgA=
+	t=1796841189;
+	b=8cEtmXL1nu94EPN8nmYJidVt7upv44w6ucowzSJWA5o1rvfqz5XqI7E7JJptJgJ+syp5Ib
+	V/B1vJGHJwtDyhP1VhrUBhFZlJUHynO+5bnKznPiocgIHShZsgjTDjgTpWOmZgQsiD6bQI
+	8FXCD7hHt3Fw3ltHwNyq6Zvl23NiMjs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796841186;
+	s=arc-20220608; t=1796841189;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xMlhkVnxkq6iwrjh3T2jnvogbe9npgKcGH46tu2xMus=;
-	b=ZStr+twdOR5z8Az8MMEPNpZeY7lumk6wq+mdPupDhA/3G5XYaFQ7rSDbKf9Sii4LnJq+5f
-	1meaIjp9sJitj1Ot6eoAye62LekWCQZBvprOKHWvpwcToGupcXAktbFmRZKlYR9w4gOr6U
-	ZOWuOG2PQaaG6wH48LXsPIjT6dOeE2c=
+	bh=rHREN12NdLu7y3M0B/zEedQOwnbaQd91CIexXxL9/Pc=;
+	b=CjpVpi83Z/+peoroIqxG5VNhpJQSbAppgyogG3x/v/PeyWMvGNdL5ioa2NfyfCqpeeuf9G
+	u3e9era9g8cI4e0NnhT47LkbELiDOMhHNNh/Rtym3D4kQbP2gfJq/s3dzFvH69IJ+8/SB5
+	2CKKNSk/WcybECJ1ZaIEHqvAmwL9a0k=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=ohTOJxoB;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf05.hostedemail.com: domain of 34Z4ZawcKCOQHMGXJUTMUUMRK.IUSROTad-SSQbGIQ.UXM@flex--bgardon.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=34Z4ZawcKCOQHMGXJUTMUUMRK.IUSROTad-SSQbGIQ.UXM@flex--bgardon.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4cbf700ddccso995843b6e.0
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 10:33:06 -0800 (PST)
+	imf08.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=RByDa4L9;
+	spf=pass (imf08.hostedemail.com: domain of 3454ZawcKCOYJOIZLWVOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--bgardon.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3454ZawcKCOYJOIZLWVOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--bgardon.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c467e19391so1728244b6e.3
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 10:33:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796841186; x=1797445986; darn=kvack.org;
+        d=google.com; s=20260707; t=1796841188; x=1797445988; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xMlhkVnxkq6iwrjh3T2jnvogbe9npgKcGH46tu2xMus=;
-        b=ohTOJxoB6pvu1ad2qDDdUVlWSnkCfKFHisEjwAWTs1ihkjLVuj2FKd8G1wiXxQeoxX
-         5mdpqMJkO+XLqp4Fff7r86026YuYlFkOZpjuaYiA2MDe+rqUW2YQWHCPBt8c77WBh4x4
-         TvjGSUyA6qiUBfPFZbmK922t6YG3qa9uTrlKMPPsmQ05IY9jEf0prlRHjuJpAJnmQiWO
-         rCYy434/PknRmZcXLW/KHyAcyG8y61geq1YLbnTq5cGPm83zZgrVy0FhL4f7LmeaAi80
-         oGzonH8sKKRxjKRD2bByPygeRsmJRg/NKV54PeIIz5R1a625wsUWVpeb8MMA80freR01
-         bdaA==
+        bh=rHREN12NdLu7y3M0B/zEedQOwnbaQd91CIexXxL9/Pc=;
+        b=RByDa4L9gNmJpSpwAxpOXn1aVpvGtDC6TCGdb9ufqDD/2rVTUDGhhmR6Qzk+t7kPA4
+         hpX7r7iTykcFnxmpU2DnYMqfd7awJiqjqqU9O9lPUbpuJit52SV8azBXtu1slTtaOPAw
+         IqoQqXRnkjN2NCxrEvi50co2UHghBy5E7oK9bGenUmYnJpJSqpdF0ME36xG5cqTJl9CS
+         XOMgeRUds+MF6EfIeciutPwLZyLF6xWDzKGj6TopkWiOe8ebEQ0TScmx7kGpf/nx3SBc
+         JS0M0KQ4/xu+hgILdgpOkn8ZJjr2V7WAET7VWUkJ+JTX1zhVPzgwb41isDVxNjODRiGc
+         Dgdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841186; x=1797445986;
+        d=1e100.net; s=20260707; t=1796841188; x=1797445988;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xMlhkVnxkq6iwrjh3T2jnvogbe9npgKcGH46tu2xMus=;
-        b=SSGnphXsB36TjTqj4weeAPepP+oRZhRKhjsL+CZ1+J2R7LVF6eeZ18eYFYuTsGSXim
-         xWFRw3r69igh4s0oYDU3MotdF6tDyYKQrq1DdPzVtOOs87zhdp+LNKkxFxGhFxW6osv5
-         lNR6Didv5gJZwLyrF1+s9KmPqn0Te9HxrIJaEeYjPsIfsI3WcFFM5lL1U2hycwk/mYZG
-         7SpWP551RYZOMtBQhEhniCvs44NL/ya7na/AugmQaGCpasZYVC7bnlIv7foVbMvUQauH
-         PppELoYiswu5kNao7rT5FabnXEhMZxpItEg/Wng1cZ5fhmaCf8LtOiD6qncmx05Xr9fv
-         Fzww==
-X-Forwarded-Encrypted: i=1; AL+hErE8RdHIaOubv3maUaDl7y2y9XdPE4XwPYKq+AcbpViyUEY1udbqRRRQl1oMlZhEvvG3skLeWM7u5A==@kvack.org
-X-Gm-Message-State: AB4q+uHHDMarCp+57XTdEl0qHTFh0+1m0f0xaq3SlMjUuGaBKz3pvMJi
-	eG82cUxoLyQHA8GR/6u6aweTpFeRziS/vuT2NPhtR8HanUCw42FJu8/87BAGqAw833FS6rx7FN6
-	svRUpp++iAQ==
-X-Received: from iofm6-n1.prod.google.com ([2002:a05:6602:83c6:10b0:9ea:45a0:994])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:bcd:b0:57f:870e:faf4
- with SMTP id 5614622812f47-57f93faad2dmr2909166b6e.64.1796841185485; Wed, 09
- Dec 2026 10:33:05 -0800 (PST)
-Date: Wed,  9 Dec 2026 10:32:24 -0800
+        bh=rHREN12NdLu7y3M0B/zEedQOwnbaQd91CIexXxL9/Pc=;
+        b=DxEe7+4wVet+0ZeEdLdJw06EbWx6ZPr/hrAS45sYgCLU3nv5MWUqaP0ZfNOivfYbIX
+         KJ6iNBUHX4XNLky+0ivPIiUYVIYNwKRDTb1uAn0dEmRATNzoCjAQpI7N2rNw8WdsN9t0
+         xSMzrPMyJJBZDK9U2518trKAlHrty1ixBq3+Y2EDrGAQey3XsszFa8IhMMd7OldHnJZf
+         Rlem5FgXKRsouoiXPI2FfQkoBZdASl70uia46A36/iYgboneRGKtTwev905zEuQbOIBG
+         aenlG87UyjgTbPhXEG8KTBtU1mg8AZBu8+nXtpb8rclzIIWANcwMyw2IhSA7QilamwxR
+         CgtA==
+X-Forwarded-Encrypted: i=1; AL+hErEqgNkdKfduVfAV2zpST5epufL+djR1SrA40kBUOF4PZXgu1Vi2USOdKXjSSdYnm3gX6D/Jop5qhQ==@kvack.org
+X-Gm-Message-State: APuU4Z/X8g9uC/CuVwTUCfgc+Lo0jZrO04v2ruYtSOWaWrzNxYafKI2L
+	k++DDAbmPCCPBR1+3Rj/gS7fasYIL9HtCJhenb8YfDpT/tLUB6766Y1ycSupY8wIdE2jFxD837P
+	QYWMLMLh7+w==
+X-Received: from iobgz1.prod.google.com ([2002:a05:6602:6701:b0:9ea:224b:fb62])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1984:b0:4c4:d8a0:2773
+ with SMTP id 5614622812f47-57f93de89d1mr3320765b6e.32.1796841187954; Wed, 09
+ Dec 2026 10:33:07 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:26 -0800
 In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209183232.2129429-6-bgardon@google.com>
-Subject: [PATCH bpf-next v5 05/13] mm, bpf: introduce bpf_oom_kill_process()
- BPF kfunc
+Message-ID: <20261209183232.2129429-8-bgardon@google.com>
+Subject: [PATCH bpf-next v5 07/13] selftests/bpf: Add verifier negative tests
+ for BPF OOM ops
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -104,19 +104,19 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Queue-Id: AE6BD10000A
-X-Stat-Signature: h3aoxe1wyc9fpycnz8mke3z6rqyyqbrs
+X-Stat-Signature: qj78csdqwy37oidoio1h8qcwhnoibshj
 X-Rspam-User:
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796841186-634063
-X-HE-Meta: U2FsdGVkX1+RV0GobRbDLKAyul+rslOK7YfLwU91FpHuZKhAKKxZpXlgrv8J6aw6xIjroMhbWLreI9MWwrFb3Pmx3ePlqC5mQXRxpa1tXP0IKGfQoS4AiMIyJ8vmoue4qaP/KJfmropjKc1sV9HqJr2eBDQOqFBEtvfo4sGv2UuCiRpxa5Xx4n0EX2B2Gtf6QClfwdWOfgjf3DrCUhJQiPOwwJc5jyF6fazXOlY0L+8iFdrVfBIjYQlue8jVQmTYRkcxdd4o9z12oXGTyCBFQahhZ4Q1Z5feUgC5tiZN6tCGlysaRdGaj+kviqdoDDIjMvVztpbYRZQQEXhmbMP2rnC175NGeeBbA5pX6BVGPDIdiM9mR58UUquud0F4cnwotIX5DrPJoITxcd4q+6aJa02i7z/HAmwead5Sv2nSo1UUkW+6WlPSEma0++756KSlR+xmP0DFdp47U0QUKboszOseqGFoFitLe+76cn6dgpO2rUtGFpHOsBRzxVIu0UsZPpDbfrGybQQHbsIkxqYwzMC/ed1W26r/9yuwvQI/Yrvvlj6rnX0iN/wNFpIZ5N4B2ItSr9QZB8Nx655/jhHQObijY6aDMdmWiHnjyJ9UvvYbpMzbuOU1G8clLmj50uJZNc5y56Fi3mhtC3SvcBz4b9qCwSIGO7Gs/pNu/is8rVjcxtIM88UKfpwPZcVC9l4xNkZIG+cs/xAAc9blnNwEMxLPzFGD+O3PWoBEqahgEKnlkVlFARksJFoEuSalpiwCkyjmGqocMT9sGPL3dgXHLX5C3oZdeqiSCUMXSWtyQ8myzfyXKbNurXQcbede/pxxmNHQdlsvl763LrIxT/v8nll7QNVuih0WxGjX5BbUB3SJH8iwZD+dBYSWNA40sr77dQSr0H9WGBSFYumftf5u94EDBnzrsQKRXQb3zVJQ5V6qR+XDmMy8rWCOtqaZoJSXyxmpDFDs1AFX44ZfdzA
- 4Y10JDAI
- xcmfY66tqoywzYrfL+b3ryKg6Kxkh8ty4qZA6Af+ZyQbmp/zuqJ3zo10VcT01REwf4ip42BCpnRLaYbE6+KgQ7iXosbs+wJpN1XYp2OjIsM+4s7F9At528uxrTbnKSOVyPwAVnjc9+G0TMkYU9yL01b5tzNJFldlLkch92VRZIdppPkJ862geMJcXgpbXFN6xRtDBOJt9RfljNfiUULcgT2GZR2SLon2t+wTeHLlA115rjZK3VNgnGs01RLp8Aixos2UMBmFoX1KjewXriVDRjFWu979rrowYgq24LacrF3/WJvtEyLEo3VjlGT3kwr1greQAuy4QiZ528XkoNN9FPv/6bo176LNAMx0ipE8zdTL2kaHDZxktyo0hIAim9yYoZ4D40Zakn+KdsR18OD+9DURC3lenxACbqpzmAFGMpaUKNgqLAkmKWoJrJFu7IWFePLGSQHyXozmq2PoMDZGKMdT2UFRGVo6NYgB3ckJ1Jl3SN10FSw2dRypjZyi6nhkS8pziR6eq+y9XvBT3E2D/H3k8EICEk+rHZHOW0xToZOL5gLO5mKUOxhjt0DQjeROfvy/0R0C4nufjnjUkMtBBqseal9O+IJaenu3WKDkqe03QKNxhTZUGfLFlRZxI0v028OwpGA5CcnTk6cPcbrWfm/KZF4bAAsPCgxgFXXzqOFVyGgS0ISVewt6Cr5T+g1uTlPGWOv4d+tJw9M5kcT4OCe0OVQwNLZFF+b8f9Hw9cDmFqHqvWLuzn5Gpwp5h98kK1hCHhJh17EERE9G8w0C+NMIPSnFQcPAko1u4SUtAoUfiaFXj2du1DEYmvQoS1LWIiIUYAm1YLsH9DyUccWr+Ne8PVgqybpwM+k8k0+V/lmOu5SLb5ewpGf6aESDhpysu3uvbXJnR5FUowbeCoC0TjBm8nFJEIu5JiFFR
+X-Rspamd-Queue-Id: 354A016000F
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796841189-391633
+X-HE-Meta: U2FsdGVkX19b0VZ2OI0sxaNjiMPdB6Qu4YIy75n0pUIweAKQaux3NDzR2S8967UE88i3wZL81BjXhw9/Zrh6InXNgoayPcnl/S8UnmtLU2p3Rv9YkChW1ex7krTrOmCGqqhUu2K7DcwptUF8S66wfCwusXYlSea0eLMvO/hgO1QaVZMqaU0fRrW2gkTL+UvxGhPdoHGVFAVSFBrREsiR4/9Mvywz9Kglv2mg0ufwJ7jAeSx7ero0JNnUloz0o8tutMg4S2f+1uwzIy2XTl40XnFAXmZBxKVXgR9oMQT4RyoNlpm2qT2b4ZiCLBDnhnxRq/nsUSPrQR6yUHP8Y1qYaYzTqaNohHflIjyv0jx/vNR4cC6T1wEjYI3QErXf2nywKszDIExvp2f5qY2Pqpu13GRObtwZ1bJKqLoQ/slbZO9CD5idBw35po6n+Z4rOZIxCwsFu511kQNCJBGAxSSWwyTyYu9WcqW7ODNcaPtqvBTElNn08/wHSUok3Xy95nGnfoHCa5Q8ESXNLSfYhxdgaYs+Z6gWCOy39eKuGX3A5rv9HTsaa8d61zR108dgMjAW3/eZT0Qf90XN40P3wD/B1wq7jkma4XiO6MkwKni3Yw8q1jhc5xJZQnDPaGC866pUhhTfHK0Do+xe5AAadL0Yu8zFjQBMDVJUUb2bJ24WIyRRp963ns1dpFm9xLZYxP6spWjpIrA2jWRMAs7xcVSvuOUM/Q4TrGhMlU75O4koZMJaDduI6/0JGNVj0ORYfR7VhejwVsYB6lEh8JldJ1Yqr9F5r50zTDwJuT0XmOZJIiA4WNKsRX0U8RuIgNCNC4FFweehWBQe+7zTxvIS/Gqnxs1chj11JB5OM2njQ7ioRX0p68qTZrPHEQtHhvROm/7S0l2pDxb6SKKymgx5q7S+NZfPBrZKyAL3eWB86+bkBn3M/uTlNDq/ww3GUvOVIsLIUfJkeLWWFZ7vPkQtSFk
+ yno3OiuX
+ 01+N6SrfMjRBqMAO8Cb3Wm3o+q1PFSt33kbgKa2G/hJw/iEQBVLRkMCC0kYyWQFifOIV4/wnovXOkZpPCP8PU2qzfEygc1CO9du0FmxeWkAJPoAitYI/ED+3EqM27vg7t8ai0I7f42pM1rTKt5vfxxxxiTcjZIHKXY0pT9oCxrqSmi5DKaoA5YXWb2954+lWaMIYf47dgYIL6arA2Gmu1p9+j+DVwFkUhf91A7PAN09NXEyAeMu4ZAmL/7pmYrdPNR6oUR9enq30OgQpq2eDDxaMx3UgUDtf1u6AMVs8KzexCd/lMY4NHDGK3UrjUQonXDTo0q99A/youQzzoiwB4bYHAG3GHYdOiC/42SRE+NqHNT2vANDncqTjuLQB9OHV5539sQTZ1tmfuVJEMYp2lv+iqZ4Tuy/5o9+CiO3q5RrTepOgly2r8440MbvC6Avt0rCzfrnHvi2RQ5uynOFveExz3ZM3TlKbhs8X5r3/+qAOazBRdNDgVgnkmDLEkUtWdBq0Bxqu5+tjECtVWoBzskemeY7NRqBPhr4cPG0o0/C7udI2CvV6T1BkLHPnrPo6Ck1Ne6LZno7VCIV6fpR8rembea7oZwMfqM+x082ERmqExVD4xTMQMOUKYj6WwI99wSY4yiMTXhVwL9ZoOtr68kZFobt+jj16V/4G1qo364NAK4Uq5/R7QdF9kgtxxgAsyW0Etye5NlTMfhKr1jMVlAwGugpXQhnTDBlFEXv9nkwyq6dJKUO6df7ZK+Wpx3dG44x8ESdFRwjX1TvPOVofEvi4DoprSctOJFS1iYAGnEh8VLWTFXxVl6/wnDhvHG8zGzMoDMMsTig+Ovv+SjwV+Sr/2BJa0IDCx4M2fqkxL6jh70D8AeQq8qwK3zOlNYUPfffDg
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,210 +125,122 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Roman Gushchin <roman.gushchin@linux.dev>
+Add verifier negative tests verifying BPF OOM safety boundaries:
+- bpf_oom_kill_process() is rejected from SEC("syscall"),
+- non-allowlisted sleepable kfuncs (bpf_copy_from_user_task_str()) and
+  dual-mode sleepable kfuncs (bpf_dynptr_from_file()) are rejected from
+  bpf_oom_ops handle_out_of_memory callbacks.
 
-Introduce bpf_oom_kill_process() for bpf_oom_ops programs to terminate a chosen
-process through oom_kill_process(), preserving the existing path used by the
-kernel OOM implementation.
-
-Init/kernel threads (unkillable), tasks protected with OOM_SCORE_ADJ_MIN, tasks
-with no live mm or MMF_OOM_SKIP set, and tasks outside oc->memcg's hierarchy
-during a memcg-scoped OOM are rejected in the kernel.
-
-Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
-Co-developed-by: Ben Gardon <bgardon@google.com>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
-v4 -> v5:
-- Add bpf_oom_kill_process to bpf_oom_sleepable_kfuncs.
-- Reject in_vfork(p) tasks under task_lock(p) with -EBUSY (matching
-  oom_badness()) so killing a vfork child cannot bypass a parent's
-  OOM_SCORE_ADJ_MIN protection.
+ .../selftests/bpf/prog_tests/test_oom_neg.c   | 12 ++++++++++
+ .../bpf/progs/test_oom_fail_ops_dual_mode.c   | 23 ++++++++++++++++++
+ .../bpf/progs/test_oom_fail_ops_sleepable.c   | 24 +++++++++++++++++++
+ .../bpf/progs/test_oom_fail_syscall.c         | 15 ++++++++++++
+ 4 files changed, 74 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
 
-v3 -> v4:
-- Guard BPF OOM kfunc block with CONFIG_CGROUP_BPF && CONFIG_MEMCG so
-  !CONFIG_MEMCG builds do not fail resolve_btfids.
-- Use find_lock_task_mm() and reject tasks with no live mm or
-  MMF_OOM_SKIP set (-ESRCH) in addition to oom_unkillable_task() and
-  OOM_SCORE_ADJ_MIN checks.
-- Add mem_cgroup_task_in_hierarchy() and reject tasks outside oc->memcg
-  with -EINVAL during memcg-scoped OOMs.
-- Fix bpf_oom_kfunc_filter() to check btf_id_set8_contains() and use
-  default-deny so BPF_PROG_TYPE_EXT (freplace) on non-OOM struct_ops
-  cannot bypass the filter.
-
-v3: https://lore.kernel.org/all/20260127024421.494929-9-roman.gushchin@linux.dev/
----
- include/linux/memcontrol.h |  20 +++++++
- mm/bpf_oom.c               |   1 +
- mm/oom_kill.c              | 107 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 128 insertions(+)
-
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 69e1bcc67c58..bc30d7baecd7 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -892,6 +892,20 @@ static inline bool mem_cgroup_is_descendant(const struct mem_cgroup *memcg,
- 	return cgroup_is_descendant(memcg->css.cgroup, root->css.cgroup);
- }
- 
-+static inline bool mem_cgroup_task_in_hierarchy(struct task_struct *task,
-+						const struct mem_cgroup *origin)
-+{
-+	struct mem_cgroup *memcg;
-+	bool ret = false;
+diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+new file mode 100644
+index 000000000000..779c4dd0aa4d
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+@@ -0,0 +1,12 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <test_progs.h>
++#include "test_oom_fail_syscall.skel.h"
++#include "test_oom_fail_ops_sleepable.skel.h"
++#include "test_oom_fail_ops_dual_mode.skel.h"
 +
-+	rcu_read_lock();
-+	memcg = mem_cgroup_from_task(task);
-+	if (memcg)
-+		ret = mem_cgroup_is_descendant(memcg, origin);
-+	rcu_read_unlock();
-+	return ret;
++void test_oom_neg(void)
++{
++	RUN_TESTS(test_oom_fail_syscall);
++	RUN_TESTS(test_oom_fail_ops_sleepable);
++	RUN_TESTS(test_oom_fail_ops_dual_mode);
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+new file mode 100644
+index 000000000000..8b927595f428
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+@@ -0,0 +1,23 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
++
++char _license[] SEC("license") = "GPL";
++
++SEC("struct_ops.s/handle_out_of_memory")
++__failure __msg("calling kernel function bpf_dynptr_from_file is not allowed")
++int BPF_PROG(ops_call_dynptr_from_file, struct oom_control *oc,
++	     struct cgroup *cgrp)
++{
++	struct bpf_dynptr ptr;
++
++	return bpf_dynptr_from_file(NULL, 0, &ptr);
 +}
 +
- static inline bool mm_match_cgroup(struct mm_struct *mm,
- 				   const struct mem_cgroup *memcg)
- {
-@@ -1513,6 +1527,12 @@ static inline u64 cgroup_id_from_mm(struct mm_struct *mm)
- 
- static inline void mem_cgroup_flush_workqueue(void) { }
- 
-+static inline bool mem_cgroup_task_in_hierarchy(struct task_struct *task,
-+						const struct mem_cgroup *origin)
-+{
-+	return true;
-+}
-+
- static inline int mem_cgroup_init(void) { return 0; }
- #endif /* CONFIG_MEMCG */
- 
-diff --git a/mm/bpf_oom.c b/mm/bpf_oom.c
-index 94601dedc7b2..b935e7b3aae9 100644
---- a/mm/bpf_oom.c
-+++ b/mm/bpf_oom.c
-@@ -127,6 +127,7 @@ static bool bpf_oom_ops_is_valid_access(int off, int size,
-  */
- BTF_SET_START(bpf_oom_sleepable_kfuncs)
- BTF_ID(func, bpf_mem_cgroup_flush_stats)
-+BTF_ID(func, bpf_oom_kill_process)
- BTF_SET_END(bpf_oom_sleepable_kfuncs)
- 
- static bool bpf_oom_is_kfunc_allowed(const struct bpf_prog *prog,
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index fa9088c965b6..3d1d11a690b1 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -1258,3 +1258,110 @@ SYSCALL_DEFINE2(process_mrelease, int, pidfd, unsigned int, flags)
- 	return -ENOSYS;
- #endif /* CONFIG_MMU */
- }
-+
-+#if defined(CONFIG_CGROUP_BPF) && defined(CONFIG_MEMCG)
-+
-+__bpf_kfunc_start_defs();
-+/**
-+ * bpf_oom_kill_process() - Terminate a process via the kernel OOM handler
-+ * @oc: pointer to oom_control structure describing the OOM context
-+ * @task: task to be terminated
-+ * @message__str: reason string logged in the OOM report
-+ *
-+ * Terminate @task using the kernel OOM machinery: emit the OOM report,
-+ * update memcg OOM events, trigger asynchronous OOM memory reclamation,
-+ * and honor memory.oom.group recursive behavior.
-+ *
-+ * Kernel-enforced safety constraints:
-+ * - Tasks exempt via oom_unkillable_task() (init and kernel threads) are
-+ *   rejected with -EPERM.
-+ * - Tasks with oom_score_adj == OOM_SCORE_ADJ_MIN (-1000), or tasks
-+ *   outside @oc->memcg's subtree during a memcg-scoped OOM, are rejected
-+ *   with -EINVAL.
-+ * - Tasks with no live mm or with MMF_OOM_SKIP set return -ESRCH.
-+ *
-+ * Return: 0 on success, or a negative errno on failure.
-+ */
-+__bpf_kfunc int bpf_oom_kill_process(struct oom_control *oc,
-+				     struct task_struct *task,
-+				     const char *message__str)
-+{
-+	struct task_struct *p;
-+
-+	if (oom_unkillable_task(task))
-+		return -EPERM;
-+
-+	if (oc->memcg && !mem_cgroup_task_in_hierarchy(task, oc->memcg))
-+		return -EINVAL;
-+
-+	p = find_lock_task_mm(task);
-+	if (!p)
-+		return -ESRCH;
-+
-+	if (p->signal->oom_score_adj == OOM_SCORE_ADJ_MIN) {
-+		task_unlock(p);
-+		return -EINVAL;
-+	}
-+
-+	if (mm_flags_test(MMF_OOM_SKIP, p->mm)) {
-+		task_unlock(p);
-+		return -ESRCH;
-+	}
-+
-+	if (in_vfork(p)) {
-+		task_unlock(p);
-+		return -EBUSY;
-+	}
-+
-+	/* paired with put_task_struct() in oom_kill_process() */
-+	get_task_struct(p);
-+	task_unlock(p);
-+
-+	oc->chosen = p;
-+	oom_kill_process(oc, message__str);
-+	oc->chosen = NULL;
-+
-+	return 0;
-+}
-+
-+__bpf_kfunc_end_defs();
-+
-+BTF_KFUNCS_START(bpf_oom_kfuncs)
-+BTF_ID_FLAGS(func, bpf_oom_kill_process, KF_SLEEPABLE)
-+BTF_KFUNCS_END(bpf_oom_kfuncs)
-+
-+BTF_ID_LIST_SINGLE(bpf_oom_ops_ids, struct, bpf_oom_ops)
-+
-+static int bpf_oom_kfunc_filter(const struct bpf_prog *prog, u32 kfunc_id)
-+{
-+	if (!btf_id_set8_contains(&bpf_oom_kfuncs, kfunc_id))
-+		return 0;
-+
-+	if (prog->type == BPF_PROG_TYPE_STRUCT_OPS &&
-+	    bpf_oom_ops_ids[0] &&
-+	    prog->aux->attach_btf_id == bpf_oom_ops_ids[0])
-+		return 0;
-+
-+	return -EACCES;
-+}
-+
-+static const struct btf_kfunc_id_set bpf_oom_kfunc_set = {
-+	.owner		= THIS_MODULE,
-+	.set		= &bpf_oom_kfuncs,
-+	.filter		= bpf_oom_kfunc_filter,
++SEC(".struct_ops.link")
++struct bpf_oom_ops fail_oom_ops_dual_mode = {
++	.name = "fail_ops_dual_mode",
++	.handle_out_of_memory = (void *)ops_call_dynptr_from_file,
 +};
+diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+new file mode 100644
+index 000000000000..e7bde123e01b
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+@@ -0,0 +1,24 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
 +
-+static int __init bpf_oom_init(void)
++char _license[] SEC("license") = "GPL";
++
++SEC("struct_ops.s/handle_out_of_memory")
++__failure __msg("calling kernel function bpf_copy_from_user_task_str is not allowed")
++int BPF_PROG(ops_call_copy_from_user_task_str, struct oom_control *oc,
++	     struct cgroup *cgrp)
 +{
-+	int err;
++	struct task_struct *task = bpf_get_current_task_btf();
++	char buf[16];
 +
-+	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_STRUCT_OPS,
-+					&bpf_oom_kfunc_set);
-+	if (err)
-+		pr_warn("error while registering bpf oom kfuncs: %d\n", err);
-+
-+	return err;
++	return bpf_copy_from_user_task_str(buf, sizeof(buf), NULL, task, 0);
 +}
-+late_initcall(bpf_oom_init);
 +
-+#endif /* CONFIG_CGROUP_BPF && CONFIG_MEMCG */
++SEC(".struct_ops.link")
++struct bpf_oom_ops fail_oom_ops = {
++	.name = "fail_ops_sleepable",
++	.handle_out_of_memory = (void *)ops_call_copy_from_user_task_str,
++};
+diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c b/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
+new file mode 100644
+index 000000000000..e6aa7017f500
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
+@@ -0,0 +1,15 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include "bpf_misc.h"
++
++char _license[] SEC("license") = "GPL";
++
++SEC("syscall")
++__failure __msg("calling kernel function bpf_oom_kill_process is not allowed")
++int syscall_call_oom_kill_process(void *ctx)
++{
++	struct task_struct *task = bpf_get_current_task_btf();
++
++	return bpf_oom_kill_process(NULL, task, "disallowed");
++}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
