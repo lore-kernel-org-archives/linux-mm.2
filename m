@@ -1,93 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E79E606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A4BE606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:40:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7smudx0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v2vdNZB4
 Received: by kanga.kvack.org (Postfix)
-	id 708B96B05B7; Wed,  9 Dec 2026 01:38:42 -0500 (EST)
+	id 363E76B05BB; Wed,  9 Dec 2026 01:40:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6E2A36B05B8; Wed,  9 Dec 2026 01:38:42 -0500 (EST)
+	id 313876B05BC; Wed,  9 Dec 2026 01:40:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5324D6B05B9; Wed,  9 Dec 2026 01:38:42 -0500 (EST)
+	id 229496B05BD; Wed,  9 Dec 2026 01:40:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 4C1BE6B05B7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:38:41 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id DE5DF6B05BB
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:40:31 -0500 (EST)
 Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 496B81602F5
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:38:40 +0000 (UTC)
-X-FDA: 85523491200.02.9DA5DF6
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 995AAC000C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:38:38 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O7smudx0;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 98D91C022F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:40:30 +0000 (UTC)
+X-FDA: 85523495820.02.9C453BB
+Received: from mta1.migadu.com (out-206.mta1.migadu.com [95.215.58.206])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 7A77A100011
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:40:28 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=v2vdNZB4;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf14.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.206 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796798318;
-	b=cNougEEmdWz/U8hk2lBOYWW0KZdejwFY5EIzblo6mssTQHc4SjbFpTW7NJ2OZrlb/8WmqZ
-	ga5o6crIqoUS53c/AAOyMhRYh0T220xJYjLDtG9vHs3jl/In9XlMpfhkENHBAf8YwtcF5k
-	71GbnYoOaa8+NEIHQaHsLLruIbMPEKY=
+	t=1796798429;
+	b=OW6Rdw4WeXOxA3ci1/TfRD3wxw6n8KVcVFkdHVsmtloLqMs7TKfcEaGCOBlN4F4zL3yMyU
+	V2Zu7ERAk2gKI5SIA/YsI1AKkJixUUzqO3WafalLb5/PjfVuRqJ4/0Ok2bUfMpMzmfdGXa
+	AaH0Pjqb2LD9FTqTA+SermlMteswJ/k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796798318;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796798429;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Fgx6/H83uJMES0Tt7FhnYcqvTfprP8DxSdzAeEArfMA=;
-	b=IsofdU5oebGNiHSNd5vBwMxHgNKGilqAoNdQVS0HLlWZsMUSVZdTofg9Q+QDtHIfWtNcFu
-	d8IgmmrmVtasswCKPnR7iUQMqRGHSnz0+rjSOHnj1Cb2zPvyiMUHemVO5rGkFzx//gtuel
-	ZVeleZq/bDaKxiJIIo9PMYJoh9YfmLQ=
+	bh=RZiZ52AdSlx0JgdAkXxBnTTMRALQ3Wggnti29sv1oXI=;
+	b=P0+JisjzEA8x/YucqkIqTmB21x8eOVt8WJOmtreUKIXA0MudA5TpbAJJYmoxJEdMTTBTpJ
+	XRXvHFzRKcBvuiEBrWdiJIwFJhir5C412aAnBBic3PtaieXD4UaiIN+nHB+jmcU+/xNxjz
+	k4rjFDeUHVwB1GjwuelqscVq2YvDR0w=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O7smudx0;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EB33E4524A;
-	Wed,  9 Dec 2026 06:38:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5554D1F0092B;
-	Wed,  9 Dec 2026 06:38:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798317;
-	bh=Fgx6/H83uJMES0Tt7FhnYcqvTfprP8DxSdzAeEArfMA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O7smudx07mGpAkXT1JIPNonlp+Vq60cLvdSpS9uwi1aiauwqZfV22pC5Svsz9dpkF
-	 HzjjojdFHOJsN+DsyAMmzHJlUv4+8rwO+gRJ61j1C5QvHzzhF+qctBZRV/cTuBL2QI
-	 kcO2P0HAAUL/lNZNHyAkr970i56ZWJGv0zoKSXq91iFG6bWBgKtwhUYWYZuNbMzYWq
-	 FgLZ7HNoZ/CcorV0xGTsZA3BRCa658XdyWLabpDGOEmpUllSNqOYC7mTkbhyZSzJ3H
-	 dS8K1V7yiH6gFjPKi9d1cPbmC83zq5BsAdEnYCHZdQHD482NyNA08cyDna5LYE9Iid
-	 H/T93EsyrGrEA==
-Message-ID: <sashiko-outbox-258145@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 8/8] mm: zswap: Batched zswap_compress() for storing
- large folios in batches
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
-Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-In-Reply-To: <20261208063714.20814-9-kanchanapsridhar2026@gmail.com>
-References: <20261208063714.20814-1-kanchanapsridhar2026@gmail.com>
- <20261208063714.20814-9-kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=v2vdNZB4;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf14.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.206 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=JN1UjwCJQndfG5PV0i2ex7iy0ZecjhLxsEGZI9aKuqI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796798426; v=1; x=1797403226;
+ b=v2vdNZB4y7uwG106ZE8CyYeJUyelAnn4kWn1RVIAuOgG5BV2kpaq0DWyLUeeyE/30c5UBLxb
+ p/yUj22N8A4PsLNky5t/6WJGqXdKsaNrAoFiHySZGcLVKZY8OT1K/mw7ZofWHZtnIWCh+gpL5o/
+ ijXbwB3SpRQovmzsm5X1ZuUw=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id ba1303b91c387ec7;
+	Wed, 09 Dec 2026 06:40:23 +0000
+X-Mizu-Trace-ID: ba1303b91c387ec7
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:38:37 +0000
-X-Stat-Signature: r5c96ef6pmz56buxra7xgodez3dp8pjw
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH RFC 4/4] mm, hugetlb: prevent allocating hugetlb_cma folio
+ when pinning
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-4-ee7f3bb197d4@kernel.org>
+Date: Wed, 9 Dec 2026 14:40:00 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Alexander Lobakin <alobakin@pm.me>,
+ Mel Gorman <mgorman@techsingularity.net>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ David Rientjes <rientjes@google.com>,
+ Gregory Price <gourry@gourry.net>,
+ Oscar Salvador <osalvador@suse.de>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>,
+ Usama Arif <usamaarif642@gmail.com>,
+ "Harry Yoo (Meta)" <harry@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Zi Yan <ziy@nvidia.com>,
+ linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <6B320ABE-A8E2-47EE-B8FF-5066ECB52BEC@linux.dev>
+References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
+ <20261208-page_alloc-sashiko-fixes-v1-4-ee7f3bb197d4@kernel.org>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 995AAC000C
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796798318-425221
-X-HE-Meta: U2FsdGVkX18QA8Jwg/ThR5FaWvYldxEXEJRRUNfTFWU9D58nhjGrOMtDxT3E9Fr+o44tWgw4N2io2eo8ULQ01SAJthJpBqKi4LEaDDM8sm4VqAWWYMKovJvdIovc4Rn0Oa8Ja970HTsPMq28yCDvTT85kMMdBviPRpHfvEFRNJDjb8iY/Bc/lYlNyaG0Zk5alZOIgdfhUurwiypMKkDaxr7IX+Y9bXWe89bO8uhlsMTuIiORqbvCfHwLPZ745oNebiE7V3qZJf1C8k4ZxuzsFsyNb6/s+wnLaDnL16iBaAjgIWxfaHZMIg3WcN3p0g5Xg//bet14MlAa0WzfhGAAhw9VXyr2z6tjOqLHz2YpSFTMQ6PFrnLiB/aMgBXILRT6W3T78J/8R20i9ml+a5UHd10R+cFa5Pqur6lbh90rLW+23urHT3l7IxbPFMT1BdX8LvGP02d1Eqiscx39rl8TQMUO31wmNR9L7P+zdzxeC50pbeoEFOXAejVaE/IOkFVAjTrnIEP3kGrGh+x6QST+CHXQgUNyGzpqlaEHESh2ZiQAo2hS1VMywQOiMrzOEk/goj0Q+fOhCeQZhZca+ZDt9IzzGqDkMzZYYs5sIgRsU86eEjoQZpXvZQZejGR8yg7XbkAK2NPGkhJ0DcP/nBWrhp5oNm9q+eaZo5BCIfhUXNgzDPua4pvVthCf4BeiZPVZSgxJqAImMcajOPuFvo3tqgZxh2kFXYtwChcA7V0CiYiCNWlcOIZ7G6d5fTmVh6yCfxOyLpbEg3iuR3HzYl8F76i7FmsRfr8g0opD1Bp0XEB9ODVCJVyy5tiAocJBOr/M5jq4BrqKsJUNsVTktj2KK6BA+xuvMZJSkQBlJxBplOBDnw0YzkQKk8BiB0d8RrcjveDd5w5CFLq8egnqvnJZxAyrsgbaF72Y0FoZgjG5d0hmrbXJzeo0M+G1viK2xiLTb5fEr1MXDcDMyHM48uk
- DbnzFPf/
- w21cwWBFeOXOwMP2urxbnPl8P/mh/Us9pstgvbSAvRRE92+8Me5KRQC4Co10tB7BZcxitjjTjuxxfUArjCKt/A8SEPeshhi2U+FaPGIktgcCicxCD5A7iGyKZ+YrA53chTE3nHBay8Hi0Bjcwaq4EbXyiSw0TP2ph/hTo94cAWcWNQOWchUc6HzRDmROPNi7pdcSe4XeAYxh5y+dQFCqsKETZltG9whdEGvmr1iDbiYoRzWPVmcl8tOjcONE2oJtF/0H/mRbueDNJZjIZsCICcz3DGSeuuVTISA8ki4Kg6TCllNxGH5Cadth9gqTVyo1YtSRpyyeRs17OHt6qdpjC/jhiAzsagGlCK4eMuw7CyrsMS4jH6b4bYLYrVtOy/YM2v3HsGmx+yoYrTo8Mz8RdRbLe5seSX1i4HkDJBOWpT7oagOZN1qG8dO+J9Vhg+wS/CSFn17IAJWDpam5iVIjTs/rXMmSvNpFYOqHUDTFUxa2U5P8ptPFYSYaQh5Zwt/rMlv2sKsYvCO//cl/Z5F4Q7Xw9dxatR9iyguWD/LU6aYi+s8548YPnZzJJUyF5RqeSO43OIWvOrXgYtlXNOYeG/wqY14Dw0fGGBHomnKRU+HSvpkvDIDFEceCK1UVGL3puP2EJsr324W7Mznh5eocihJO3r+g8KRMkvp9opGyRq8uoPycstrRNQHeYECcG9b/eE+M33OGthKGD6eJV1+1rXRov7d6kjwGBvFOGubMM3D/Q7Fvb3Vh3NFZLIDpDiqd9CGUehEz6caVTSBQslqyM/pxL98qQ/58zqEpKKNHEbPxB84k6gtK2AhCSeJkgt3oTeub4Xjs3bHY7iuIsz3jCupz1290dK4qpuJEuz1T3iEuQWh8=
+X-Stat-Signature: rgei4cgjgh3cqdk6bzq9oboztbj17dy3
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 7A77A100011
+X-HE-Tag: 1796798428-659749
+X-HE-Meta: U2FsdGVkX19Ug6d7jBBBaG8psi81D7pFTaVbRm3I/v5LArXZRdRU3PSuuoYPBSZNgVH7VC7U8E21amcsGpQxD88hmPbnkqUY/dW2p5Eo4uS2tPLgxr77s34EtDfln/6YetzuyFR0sbpKB0kG833EAfWhtUn3TENHENNjU6xCaNEy/BGESsXsLa7do5Kdttge1GyF8XHRc7KTPdjss9qB92OMbZEA+SKlBUS38G3OSw9Y6JaI4zS0CUH9eSzyLFw/B4ITZsX3WiviWtLxeZYeNzbJgTkEh7PMfx7a7rs1mpHRQRK91wX7+kw2fL+O8D6Vw20PjxnLZ0Gk4Os3jAfetcNxXohSU520HYFcQ++jiz3igu/WvK2XQM8g8aS40FCDn5NJbuJ+Km7nRaFURfCcd2hYOyfLb8M2JMFb+FFhP4Bq1AqWCSD8tz04i6B3/CwbNeAOeYoM/APVsYGNiqdRXjIj4DuAs3hkbCk4IR0b59RtowVJHAgmKMPlBqJnhi/iJTmOWGhqiyRmfch82gBVd4gaiFtwrUMtIijAA8490+wxrsMfsBx+RrWeP7MKavo+hfbdEJXhs87T8ub6CeNbCumXHDBKft5pREj6biX3yyDqSbqhuuDCJqZXeAo3btqTj8w5tzdOrkdhUKOmt55R3qmzXr6j1ZhPfuAJp8JJBBFOtrqtz4hSoOY8krnNMXP/PenpqkidNLM4sYttBJjJJtfbTA66IXuGp5mMKFno/vp9tb2j0e07Zw8/MbcEkL8rxJ83BVyVf7RMHf69c70aOsFojnUdF5tjUfXCucpcJWtHfc8xWHLdGdxtwNnw7zymN/TfwwhUTg3dyIZqRXqB5G0rUOXwYomsm3SzWrGcL3RFCU9Bqj4YvSWYR/U7w+1ZEHBQMI516R7breihl/qruNE/w2339sr+oq5bRZCCJmZ4mJ3E2JRJ0dc1FTS4su7SRUzN+JIjOTZNqf+xJUz
+ xZtTmpki
+ l6QIzj6ltWDmSxWgwoEqDuix011w/tjUQfrcZd+SKjs3vPL2K2SQOfe0FGP39vaaHkvW27dxXsM7eIIg9rOdMJtKsiyH4ptNajzrGkAGnSDtQ+/Nrl97rEhvP5QAuup+JUNjaDofBGn5WhQtESAdUVml8jEKPMU7Durs8dRAcpuiKAznIWIxDqaQO4MmQMcX8xyNQbLCxJzV3N4JOxzRzK5s7DPxEOG+Vho4JyMQzd8TYqqfHgnpD9y+ignEE7OtJ/WE1H59eVaXawZmMLbFngbjeftLFBQmiX0H+Og/E7NJqrbJL6z9kXeiT5wPBLXqbsfPy9h1cfthHqIWUNNjocj54Aqk8Dtvl13fGFFrR3Z63zuLrJmd21X2fUIENJ7LaTgAUbbL+WmRFrdeTzW8+wH2vGPkQgPidFP3mLfbXz0cRqa2+1I6fCEGe2VMIezOuAhUu3wq2y+/laf/wLCwe8+B0dtJsy1XeBaH0b42m5drIpfzjdJocQR8NSetyrtPPamNzM9VD2afzX2hT+/Q/7ehtUJcud48mr7RB4UpRvNSaUYaE7nESmnO9T7b4L3GbYTVJ/KFQa2C7vZ26r+oRbIklPwYaR88Uh+zU
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,103 +112,102 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] mm: zswap: missing linux/prefetch.h include for prefetchw()
-- [Medium] mm: zswap: remote-NUMA sg_table allocation in
-  zswap_cpu_comp_prepare()
-- [Low] mm: zswap: zswap_compress() omits requested folio
-  writeback-enabled helper
---
 
-commit 8af78480129b53be4ef74bc60da1544e43166b94
-Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 
-mm: zswap: Batched zswap_compress() for storing large folios in batches
+> On Dec 9, 2026, at 02:12, Vlastimil Babka (SUSE) <vbabka@kernel.org> =
+wrote:
+>=20
+> A local LLM review of the fix for [1] flagged that with hugetlb_cma we
+> can also allocate a folio using hugetlb_cma_alloc_frozen_folio() when
+> pinning, but these folios are not pinnable.
 
-This commit converts zswap_compress() to compress pages in batches using
-per-CPU scatterlists statically mapped to the destination buffers, and
-adds zswap_update_entries() to store the compressed batch into zsmalloc.
+Hi Vlastimil,
 
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index e6af4c483f3ec..d5824e10b0b58 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
+Actually, folios allocated from hugetlb_cma are pinnable, while those
+allocated from other cma regions (or MOVABLE zones) are not pinnable.
 
-[ ... ]
+>=20
+> Fix this by checking PF_MEMALLOC_PIN. If the fallback to non-CMA range
+> succeeds, the pin also succeeds instead of a previous -ENOMEM.
+>=20
+> This however doesn't address the case when the folio was already =
+mapped,
+> so the pin will still fail in these cases.
+>=20
+> There is also a user visible effect where pins can now fail with
+> -EFAULT instead of -ENOMEM, when a non-CMA range can't be allocated or
+> hugetlb_cma_only is set.
+>=20
+> Furthermore, in hugetlb_wp(), when the owner of a MAP_PRIVATE mapping
+> fails to allocate for COW, it calls unmap_ref_private() to unmap the
+> folio from child processes and then retries. The comment there notes
+> that a child may be killed if it later faults.
+>=20
+> Before the patch, a pin-triggered COW in the owner allocated a CMA
+> folio, so that path was not taken. With the patch, when the allocation
+> fails, the children lose their mapping and the owner reuses the
+> original folio. The pin then succeeds only if that folio is itself
+> pinnable.
+>=20
+> [1] =
+https://sashiko.dev/#/bug/linux-f06466c2-0ceb-47c6-8d67-87e94eb01b8b
+>=20
+> Fixes: eb02f14c4a2b ("mm/hugetlb: allow overcommitting gigantic =
+hugepages")
+> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> ---
+> mm/hugetlb.c | 9 ++++++---
+> 1 file changed, 6 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index da5d04edf7c1..664bacc41d59 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -1364,9 +1364,12 @@ static struct folio =
+*alloc_gigantic_frozen_folio(int order, gfp_t gfp_mask,
+> {
+> 	struct folio *folio;
+>=20
+> -	folio =3D hugetlb_cma_alloc_frozen_folio(order, gfp_mask, nid, =
+nodemask);
 
-> @@ -946,6 +975,26 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, =
-struct hlist_node *node)
->  		}
->  	}
-> =20
-> +	acomp_ctx->comp.sg_table =3D kmalloc(sizeof(*acomp_ctx->comp.sg_table),
-> +					   GFP_KERNEL);
-> +	if (!acomp_ctx->comp.sg_table) {
-> +		ret =3D -ENOMEM;
-> +		goto req_fail;
+So the problem is in alloc_contig_frozen_pages_noprof not =
+hugetlb_cma_alloc_frozen_folio.
+We should fix alloc_contig_frozen_pages_noprof. Something like:
+
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index aa1ed599c7c6..589ec20791a7 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -7614,6 +7614,8 @@ struct page =
+*alloc_contig_frozen_pages_noprof(unsigned long nr_pages,
+        bool skip_hugetlb =3D true;
+        bool skipped_hugetlb =3D false;
+
++       gfp_mask =3D current_gfp_context(gfp_mask);
++
+ retry:
+        zonelist =3D node_zonelist(nid, gfp_mask);
+        zonelist_cookie =3D zonelist_iter_begin();
+
+Muchun,
+Thanks.
+
+> -	if (folio)
+> -		return folio;
+> +	/* CMA folios are not longterm pinnable */
+> +	if (!(current->flags & PF_MEMALLOC_PIN)) {
+> +		folio =3D hugetlb_cma_alloc_frozen_folio(order, =
+gfp_mask, nid, nodemask);
+> +		if (folio)
+> +			return folio;
 > +	}
-> +
-> +	if (sg_alloc_table(acomp_ctx->comp.sg_table, ZSWAP_MAX_BATCH_SIZE,
-> +			   GFP_KERNEL)) {
-> +		ret =3D -ENOMEM;
-> +		goto req_fail;
-> +	}
+>=20
+> 	if (hugetlb_cma_exclusive_alloc())
+> 		return NULL;
+>=20
+> --=20
+> 2.56.1
+>=20
 
-[Severity: Medium]
-Should sg_table and its scatterlist array be allocated on nid rather than
-on the pool-creator's NUMA node?
-
-CPUHP_MM_ZSWP_POOL_PREPARE runs on the pool-creator CPU for every present
-CPU, and unlike kmalloc_node() right above, kmalloc() and sg_alloc_table()
-do not take nid.  CPUs on other NUMA nodes will therefore read and dirty
-remote memory in zswap_compress() and zswap_update_entries() on each batch.
-
-Back-to-back sg_alloc_table() calls can also place adjacent CPUs' 4-entry
-sgl arrays in the same cacheline (in kmalloc-96 on 64-bit architectures
-without CONFIG_NEED_SG_DMA_LENGTH, or kmalloc-128 on s390x), causing false
-sharing under concurrent compression.
-
-Embedding struct scatterlist sgl[ZSWAP_MAX_BATCH_SIZE] directly in per-CPU
-struct zswap_comp_ctx and initializing it with sg_init_table() would avoid
-the remote-NUMA allocations, false sharing, and extra pointer indirection.
-
-[ ... ]
-
-> +	/* Caller should ensure that each dst sg->length is > 0. */
-> +	for_each_sg(zc->comp_ctx->sg_table->sgl, sg, zc->nr_pages, batch_iter) {
-> +		entry =3D zc->entries[batch_iter];
-> +		dlen =3D sg->length;
-> +
-> +		prefetchw(entry);
-
-[Severity: High]
-Does mm/zswap.c need to include linux/prefetch.h for prefetchw() in
-zswap_update_entries()?
-
-Architectures that do not define prefetchw() in asm/processor.h, such as
-s390 (where defconfig enables CONFIG_ZSWAP=3Dy) and m68k, rely on the
-fallback in linux/prefetch.h, which is not pulled in by mm/zswap.c.
-Without it, the build fails with an implicit declaration of prefetchw().
-
-[ ... ]
-
-> +			if (dlen < 0) {
-> +				if (!zc->wb_enabled) {
-> +					rcu_read_lock();
-> +					zc->wb_enabled =3D mem_cgroup_zswap_writeback_enabled(folio_memcg(z=
-c->folio));
-> +					rcu_read_unlock();
-
-[Severity: Low]
-As reported by Yosry Ahmed on v5 [1], should this open-coded RCU read lock
-around mem_cgroup_zswap_writeback_enabled(folio_memcg(zc->folio)) use a
-folio-taking helper covering both zswap_compress() and swap_writeout() in
-mm/page_io.c?
-
-[1] https://lore.kernel.org/r/axb9yK62wSqItol1@google.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208063714.2081=
-4-1-kanchanapsridhar2026@gmail.com?part=3D8
 
