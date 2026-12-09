@@ -1,69 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0CF3C606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DFBDB606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:56:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/CEGIaQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgutsPup
 Received: by kanga.kvack.org (Postfix)
-	id 14C3C6B05B7; Wed,  9 Dec 2026 13:54:21 -0500 (EST)
+	id AEDF66B05BA; Wed,  9 Dec 2026 13:56:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0FBAE6B05B9; Wed,  9 Dec 2026 13:54:21 -0500 (EST)
+	id AC3FC6B05BB; Wed,  9 Dec 2026 13:56:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F2CB06B05BA; Wed,  9 Dec 2026 13:54:20 -0500 (EST)
+	id 9B4E86B05BC; Wed,  9 Dec 2026 13:56:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id BE1B76B05B7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:54:20 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 58EFB1C3C08
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:54:20 +0000 (UTC)
-X-FDA: 85525345080.25.3205EAC
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 6C9D86B05BA
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:56:18 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id AD806C051E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:56:17 +0000 (UTC)
+X-FDA: 85525349994.20.6A20DBC
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf05.hostedemail.com (Postfix) with ESMTP id B1CCF100008
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:54:18 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="l/CEGIaQ";
+	by imf27.hostedemail.com (Postfix) with ESMTP id 0B4884000E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:56:15 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lgutsPup;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796842458;
-	b=kZQYRNE/w/TymFJKTvv0JBneSsGUDaNaqBiKfSceEQtCTy5OFj+82mmZ7o5wGPhWXuJxL/
-	FLmYWSKAxl7Prcn7/SsuMA1CHDfFo/y7YzDlM9uxZo6DKX1Rw0kRrucn6+PoRGvd+A4iPj
-	p4J4vJhNNdcMKxVCPnMpZO8ihlOWcg8=
+	t=1796842576;
+	b=xqq1RIsZd/X3Wm6sj1rDyEldvi7XJFoRcjkkD8ZLdKsDEvS1ZbBLDOopQzozO72imiBrJh
+	h9RrcMHHuIxIdgKtPUdjZc/3jz0wDY6ZIO5UkQP0VcGEwf2CuXd1PAv8D+Fu49R8bYMBxP
+	jzYVOLviwhlfOHs2jFg1sWoMpKCsEis=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796842458;
+	s=arc-20220608; t=1796842576;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MuPDPoR3qnjuJo1LXTuti88SmNLPEcC3WFHqtLQPbOI=;
-	b=u5ClP6Gc5UcMwNaD/ysEvi6sIwckTDxaHK6CQqw/+sWOevNhC/8wFLLrgAId5nbaxzCDc3
-	tjH/xI2MWiq+CIzPFO0ZhbGHjDL/hXDmY3O6r3wMdPSq3qBgFYd1qk5ksb/Yw6wQY8xR3y
-	i2J9CsUx0UxSt1ILUqfUfZ6VW++/+ew=
+	bh=dbFEVpqT8pPELACbq7Bce+XowJT2rBMn8izJ+DOgkZo=;
+	b=gPufIPja28JO6HebnXmR+/pEYkH73SOo0ZVlyrPvJpKgQwvLVxPpPrIj4O10SMiUxxaqAH
+	HQWil5k+TKNln8+nfO9dbKu89yxaAIxeTFh/vYSjdToRbZvi6n1lGSDzj2NyYrJ+go+TcZ
+	Ql2KqX2HPKiuJL1H5yXalDCp4pWsyiE=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="l/CEGIaQ";
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lgutsPup;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 38B51611B4;
-	Wed,  9 Dec 2026 18:54:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79CF91F0092B;
-	Wed,  9 Dec 2026 18:54:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 905F961931;
+	Wed,  9 Dec 2026 18:56:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1581E1F0092B;
+	Wed,  9 Dec 2026 18:56:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842457;
-	bh=MuPDPoR3qnjuJo1LXTuti88SmNLPEcC3WFHqtLQPbOI=;
+	s=k20260515; t=1796842575;
+	bh=dbFEVpqT8pPELACbq7Bce+XowJT2rBMn8izJ+DOgkZo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l/CEGIaQq62QBQiYrh7rwc/h39PuS1VmBXcUbciQ+SW4BpbzxWbiUpVrn+qLT9+fL
-	 Kjq1lLqGAySCZ36ge508h5kOdddo766z24VyO0FYnvvSoXKqrRPFL+4Ne9wBqU8Hfu
-	 OOXZc+0J5bH5H8FLAwyHI04dSAoT1xxyZXydhHsTvmWQYZtMf8L51DRIAC1nodZXsB
-	 s2XVOZht2qDC5bBmRLlGX5G0gnAIlVnmnZPHGTolD6F/4xr9reMYTjZTzFoWgFzTji
-	 gl9F0d9u1RVgSGoCgoCKv+gmTjz642qR6WKK4H59Wg83f86hLSVYjE8jwkzc3/msMs
-	 aB+Hr0KzVrhcg==
-Message-ID: <sashiko-outbox-259394@kernel.org>
+	b=lgutsPupVKU8/bbZNORanE4hNqjOhmuMacgCF58ZyvIQSz8ecX1vMVZEhPLYi7Nh/
+	 EDN9lUvTzOuhk0/iuBElVqwXG3LrIcaAKRmcjLrWI6NmNDHVv3SQDeyLwaWpnggOew
+	 JOB72csoMNhyMIt09fzJJvgaKp1q4xRhbCv6GI04CeGXFgc9jhJ4snpiz0KzR0P8Y/
+	 x52dFEZGrqQzRa+APhepKrYzrcIZEs7BcJH7I9E3qNYK+hNsA60JqJZQ+APzG3EUD6
+	 3JEwpQwDiYo+qjBua6R1bylxjIbp98+8biLyJPhJtZWOcGRVubkd5iQenanTF7bgJR
+	 hhtJc0rzcHAwQ==
+Message-ID: <sashiko-outbox-259398@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v5 04/13] mm, bpf: introduce BPF OOM struct ops
+Subject: Re: [PATCH bpf-next v5 13/13] Documentation/bpf: Document BPF OOM
+ handling and kfuncs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -78,26 +79,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
  Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
  Shao" <laoar.shao@gmail.com>, "Lian Wang" <lianux.mm@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <20261209183232.2129429-5-bgardon@google.com>
+In-Reply-To: <20261209183232.2129429-14-bgardon@google.com>
 References: <20261209183232.2129429-1-bgardon@google.com>
- <20261209183232.2129429-5-bgardon@google.com>
+ <20261209183232.2129429-14-bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:54:16 +0000
-X-Stat-Signature: dkhqi5feqqtrpdh57fo38p4fzor1ce8e
+Date: Wed, 09 Dec 2026 18:56:13 +0000
+X-Stat-Signature: bqw8d7bkt78mwkyf14yfwthzqduwfrug
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: B1CCF100008
+X-Rspamd-Queue-Id: 0B4884000E
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1796842458-877726
-X-HE-Meta: U2FsdGVkX18ER1lqAsHdsrKU/Me1k45EXijT4vOdjTBV8yM4gCXRaQ8GkEqxodzeANKFgwzotSxtoCkgc8lnt5tAv9xjz5EwVK5YlXf6jwGlNJp0FVVRKzvcY8cXE64cEZCpsAtEHY+VbmeqC4JTXRoyqJeKS8MblN8GSptiRRpfOZ+CjHKDloZ6+gR1CSlaRz3bcwaBZVBcE1p5xkICGiuwuDIkkfpTcgL8K7X4WjjBIQ12AdPXqDgMhw7AVRMffv0E+4UJGXTaWsEJZU7MOZ1DLyHcCUympqglh/h3vWBXk/bm6GpcG4hmywhyUtd91uCp82lOtc3eOq1W+8fjf59NTAtKhOpFE1J/bso5IH2Lj3lgR5MsfGS5qD0/oU7O++mSzaUBFeYqbSeTLQX9+IZtrRqUShfHm66LYz38s4pA2gyQDMkUKU3VkKVnwcg06zAfTOrOQlNI5JhBUplO/lN5Ml+LzRVwmos3TPA8LuWb33zL/qQVdXyL8cWGds4BPaaqFjDynUREPlqcSCNDZ0x/+ocaefihTQ0dA9jGxfShTu+TV1DdYkZ33uEgLIeCFI8qvMTTqX4NQ/+fy3VlbSXEhRMAwOTTB+S3m7Oi2uKFb4Pm0F2SYPOX/mpCPOB7NJohOhvnAaiqdPdySMLFH+ZzepsI0zfjCvg+RbA6PNvn9foPqbeVZDYV+FWnC7Wq+38bXGEWS1orCwp913Xga4POHopQaF5yTWW67wmkjX3jypMV5W5fDHGMfGwxmSU3UIOkCNchO6Q0O/nrDH2RTEjSB5M+okPrQAiRpmnFHarxjaNdSeoF/DbYugz8MpUE5V7a0nkd1ghB8f9JhcByMFHydxe0vpawQNXc9YDKaPHkiNOB/+tGal2AZaw4HMfpG07TKt5EaEcxP+Du4MOh2cHsYhvGtKPEBfjSsHbOYK5UPyFmgg0YmpzG4aB/8ytnxKiW9ZI3azvqZnq6nKD
- 7GzWhNUm
- zr/d64hWVi6KXJ+u70mS9sDBHi5/s6RLqgMSOqNwor9xgO+X+TwonCPuz/n2i0S0W1SH7yP8pQTczX2PMNelHtS5bgliMOlsQxtSdsUxqKgOh0+BaXPCM422/RD9xn1Q8XJOZ40goAetQU+1WxXcJgxbr8GEEAWosD2cCcYn45xKeePMcLJ7RpPZWY6LejCCXQdrgxDksgil6hkee90Hst120dclleIdck/B6zsYOr8/9/EPSHoDqI4HvhwXU9qObVjDL/SwDV+LyjtYlygveeNRsnt8p+qBDnIEKEhY0YW47sLnmp0lsALgnx/qblgk+NlYQfwHTZnXI39E88o7LqfbngieASiWlxr0HNu2Q+7crgfKpsfx4aOvCglQPFFWME4gfjQKsX0DYxHs+ChyUeYxIx90GoRvqKWWkCeROGSQ0ZSN8hQ7hgOYEun8iB8ONvpqyHD/3K0tiJ2urS5ajBWSpWT+cSXUG7SGRrwxeRnZ3H4VJH8324UzzNqn1L0jk592y3Te3syKYnhdP7n4ri9FKSO8rGSV9pr13wlHMlIAxn0BcA/KW+0t4bfsXxXoRG7sJ0CZyKJkffNv5GwB/HKTSdHqdee9w5NJpnu0rF9A4857XozYfi+k6tttPEqVvoZXyJOpwtH+2LRC5xZlxvmdCewgwY9ue24yxTSglFB+gIBasigAvYxLU2mrBjENffc7NKAEkZXxw+PSHFnbrKOzhum+qycFtZujS0Tl9Fwv2vyKkVQJinWkapnsNfkEmcN8uXreBEytw14PkkysvUJbJG9aXFCqdaDQ6h8njv/tEJvz/CbXK0oK4PS44HBtUjbYnQUD1P8n5o4Fzxeb0acQ64A==
+X-HE-Tag: 1796842575-394729
+X-HE-Meta: U2FsdGVkX1/pv8HMi6sfIwLeqqfNj0YD08137GmWewlImwj/xnwARdlY6KBf0Hxb3pCfM4G/6F/lWE1UI5LHNKjxGtqZRLrzdTnyzRr2atyP3WVvUt0DnPxrFq7ILNJBbGVU8afumdk4YOLwjP7eYToALlNZ15eDD56N/JYYHTlk1yNYoAuYwJsQGtVLPY4JF1rtQ+86ohis0IwpegPr9ez+y6yC2PIEUaf7CM1dHCzLVes7V/plRhPRy+YrTnAEWSrFzkvK8YqD9rU+FKklfMeLIAvrQ/YTLCdagEJrrs+XCKfUPfyVWXtDs/V3qHNaTI/pl3ePlLKC8yPt1D8gwRRSDYARK3iGsJQTYKVxEoHrD8JUrPfL5DnxW+zJeGwUlkSUXbR/25SYbN2446rUfC/9le1eDvcmiGUNVFaAcJNYPZcC+Hf67guPig5yjkuah+3FjxGUwnv7sjqzQIkMtzFiIiEoEJAn8Gl7Sq/LtcxBy1BS+UxLZC8grg/utDHkQ+CS8G35wX/6GN5Unl8WoHZOe5j3CKxMYljW+RjPWAlYd29DlgZTjT7kv1Md5NH8FimjNPdgEEJ3tL0Epal67xyHC16V2v/o3D5osqPUDwnNba2f4ou8T7T5q3DzFyHC2lUFrhbkIqdENWNG1IzqlLTmzeTAdv15NLhxFTSmasENKE++4+vUOu4OqJLSPm+3TzvUSksLX0oLpevaKBlJ3sOoJhmqGQJrx+7FvM8TpXCaTd1DdtwXMNJkEqgSa+Hs07Dyf8+0MS1+vJRZCK31fTYbSu+sa+NWngGKLU038DyMfjhZuPEa8aa4NkBsSKpBS7Gn0GP3AmwPbOtnAsQ2VRYRxj6GPwyuQNutRU3iGJ1BfkPQ05/x3vw2PB7mUZxAPD1mJ5Y1ihT0mMVpHZA6v1BU7L9ybCAfyp+/Tcj13sVbO3URnobiSfP35fEm6fm+kdfXgoBhebtTev2bLtt
+ ZVtHAHPf
+ xD3aLUVnhK9JNHjdANh9SRWju/W5BrkkKKLAKwhKp4N2EQhnTrQVzExcgAlltGRnsxVDx03Qu+tTcxJNtESKPlt7G66jWpFk2GHmVaf+pZNlkiYu2YCdMhG6DFqqvREw9qxQjwqsgWffeFtlYOursML4neG4M94Ql3TjSP06t/eTVxqX6Q+Pvz6gogcscOVp+Pvs3gQ8qLi9WrijuJhNANFuJeyL03rv9NmxAj6Gd/v93IkQicqy0a++Zcdkx4ZGjeSsNxGzYehQZyyWDOyMwTIXluv7hHzdS5IBil83xld6GFSiDsHCV0k1T0sl5yIMV97az94TLD8Pu9ioVYvB63b/bE7FJcJnPqDXp4+kv4iyXX/KqPFSBhC0Z59hcX0gDAAgcoXCnAXyb1UIJTWa9s3AEDkQEKmIWpKcLQzkeQ0jqlfOxnYKLjVbL4XaQffAdkAicejlAMgSIr9qrcAEXYkq7RqrsYdp4Xlc4rwWRKGao5HNVPxOUT6BCTC6jZ9AqNZHySMGIvfM4lfSreMmKZhFrUN8dKq8aXzTZe2i+zdyKwH6oiAfcazKNcx4/GL5uS2ABYOKMcqPxuCXw4LfavSviQHwoOXDN4SDMdzVU8BQ+MvFQTSjr4pNGOLl9THF9osLc29dUlxxywc4GqHr4NoyMtcJChCQgSu9LxWee7E/Gh7mmlpIhWH+9/D4vf25fCaCsvnhYgbpRhH0phPQuPFEQipNMdWhxyzlrh4kTnrAbiYllQoB+wOFsnjICLMn4+yBNNi9ri8T0VRJ99mzQMEx5O/e/fUuoYEPK6ppUr78Pd00W07NNg05FO4ctN8wPVmDmtG36SDNC/+82WFYgU5vaUg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,145 +109,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mm, bpf: UAF of v1 cgroup_root in bpf_oom_cgroup() on global
-  OOM
-- [Low] mm, bpf: include/linux/bpf_oom.h missing linux/types.h for bool
-  and false
+- [Low] bpf: bpf_oom.rst omits MMF_OOM_SKIP check for exiting OOM
+  victims
+- [Low] bpf: bpf_oom.rst omits CONFIG_BPF_JIT and CONFIG_DEBUG_INFO_BTF
+  prerequisites
 --
 
-commit 65dc88b2443c6786f1af71fb08e3d020d40c81f1
-Author: Roman Gushchin <roman.gushchin@linux.dev>
+commit 500135de03a31e5e113d0a869bc9f1d51af63de7
+Author: Ben Gardon <bgardon@google.com>
 
-mm, bpf: introduce BPF OOM struct ops
+Documentation/bpf: Document BPF OOM handling and kfuncs
 
-This commit introduces the bpf_oom_ops cgroup struct_ops interface
-(CGROUP_OOM_OPS) for custom BPF-based OOM policies, invoked from
-out_of_memory() before the in-kernel OOM selector unless triggered by
-SysRq.
+This commit documents BPF OOM policy attachment, execution semantics,
+kfuncs, and the built-in CONFIG_BPF_PRELOAD_OOMD policy in
+Documentation/bpf/bpf_oom.rst, adds it to Documentation/bpf/index.rst,
+and lists it in MAINTAINERS.
 
-> diff --git a/include/linux/bpf_oom.h b/include/linux/bpf_oom.h
+> diff --git a/Documentation/bpf/bpf_oom.rst b/Documentation/bpf/bpf_oom.rst
 > new file mode 100644
-> index 0000000000000..23e3131a12be8
+> index 0000000000000..a4a5ac0f05ef1
 > --- /dev/null
-> +++ b/include/linux/bpf_oom.h
-> @@ -0,0 +1,44 @@
-> +/* SPDX-License-Identifier: GPL-2.0-or-later */
-> +
-> +#ifndef __BPF_OOM_H
-> +#define __BPF_OOM_H
-> +
-> +struct cgroup;
-> +struct oom_control;
+> +++ b/Documentation/bpf/bpf_oom.rst
+> @@ -0,0 +1,117 @@
 
 [ ... ]
 
-> +#if defined(CONFIG_CGROUP_BPF) && defined(CONFIG_MEMCG)
-> +bool bpf_handle_oom(struct oom_control *oc);
-> +#else
-> +static inline bool bpf_handle_oom(struct oom_control *oc)
-> +{
-> +	return false;
-> +}
-> +#endif
-> +
-> +#endif /* __BPF_OOM_H */
+> +BPF OOM handling requires ``CONFIG_CGROUP_BPF=3Dy`` and ``CONFIG_MEMCG=
+=3Dy``.
 
 [Severity: Low]
-Should this header include <linux/types.h> for bool and false?  Without
-it, standalone compilation via make HEADER_CHECK=3Dinclude/linux/bpf_oom.h
-headercheck (or including linux/bpf_oom.h before linux/types.h) fails
-with unknown type name bool.
+Should this also list CONFIG_BPF_JIT=3Dy and CONFIG_DEBUG_INFO_BTF=3Dy as
+required options?
+
+Without CONFIG_BPF_JIT=3Dy, register_bpf_struct_ops() is a no-op stub;
+without CONFIG_DEBUG_INFO_BTF=3Dy, __register_bpf_struct_ops() skips
+registration due to missing vmlinux BTF.  With only CONFIG_CGROUP_BPF=3Dy
+and CONFIG_MEMCG=3Dy, bpf_oom_ops is silently never registered.
 
 [ ... ]
 
-> diff --git a/mm/bpf_oom.c b/mm/bpf_oom.c
-> new file mode 100644
-> index 0000000000000..94601dedc7b20
-> --- /dev/null
-> +++ b/mm/bpf_oom.c
+> +To check whether a task is already exiting due to OOM, read
+> +``BPF_CORE_READ(task, signal, oom_mm) !=3D NULL`` directly via CO-RE.
 
-[ ... ]
+[Severity: Low]
+Is checking signal->oom_mm !=3D NULL sufficient without also checking that
+MMF_OOM_SKIP is clear?
 
-> +static struct cgroup *bpf_oom_cgroup(struct mem_cgroup *memcg)
-> +{
-> +	if (cgroup_subsys_on_dfl(memory_cgrp_subsys) && !mem_cgroup_disabled())=
- {
-> +		struct cgroup *cgrp;
-> +
-> +		memcg =3D memcg ?: root_mem_cgroup;
-> +		cgrp =3D READ_ONCE(memcg->css.cgroup);
-> +		if (cgrp->root =3D=3D &cgrp_dfl_root)
-> +			return cgrp;
-> +	}
-> +
-> +	/*
-> +	 * Fall back to the cgroup v2 root when memory cgroups are disabled or
-> +	 * mounted on cgroup v1 (cgroup BPF only attaches to the v2 hierarchy).
-> +	 */
-> +	return &cgrp_dfl_root.cgrp;
-> +}
-> +
-> +/**
-> + * bpf_handle_oom() - Invoke attached cgroup BPF OOM policies
-> + * @oc: OOM control structure describing the OOM event
-> + *
-> + * Return: true if a BPF policy handled the OOM, false to fall back to t=
-he
-> + * in-kernel OOM handler.
-> + */
-> +bool bpf_handle_oom(struct oom_control *oc)
-> +{
-> +	const struct bpf_prog_array_item *item;
-> +	struct bpf_oom_ops *bpf_oom_ops;
-> +	struct cgroup *cgrp;
-> +	int ret =3D 0;
-> +
-> +	lockdep_assert_held(&oom_lock);
-> +
-> +	if (!cgroup_bpf_enabled(CGROUP_OOM_OPS))
-> +		return false;
-> +
-> +	cgrp =3D bpf_oom_cgroup(oc->memcg);
-> +
-> +	bpf_cgroup_struct_ops_lock_sleepable();
+mark_oom_victim() binds task->signal->oom_mm to the lifetime of
+signal_struct, so it stays non-NULL even after oom_reap_task() finishes
+reaping or gives up on a stuck victim and sets MMF_OOM_SKIP.
 
-[Severity: Medium]
-Can bpf_oom_cgroup() dereference a freed v1 cgroup_root on a global OOM?
-
-bpf_handle_oom() calls bpf_oom_cgroup(oc->memcg) while holding only
-oom_lock, outside rcu_read_lock(), cgroup_mutex, and css_set_lock.  When
-oc->memcg is NULL, bpf_oom_cgroup() substitutes root_mem_cgroup, loads
-root_mem_cgroup->css.cgroup, and dereferences cgrp->root.
-
-When a cgroup v1 memory hierarchy is mounted, rebind_subsystems() points
-root_mem_cgroup->css.cgroup to the dynamically allocated v1 cgroup_root
-before disabling cgroup_subsys_on_dfl_key.  If that v1 hierarchy is then
-unmounted, cgroup_free_root() frees it with kfree_rcu(), which does not
-wait for bpf_oom_cgroup():
-
-CPU0                              CPU1
-bpf_handle_oom(oc) /* !oc->memcg */
-  bpf_oom_cgroup(NULL)
-    cgroup_subsys_on_dfl() -> true
-                                  mount cgroup v1 memory
-                                    rebind_subsystems()
-                                      css->cgroup =3D &v1_root->cgrp
-    cgrp =3D READ_ONCE(...)
-    <preempted>
-                                      static_branch_disable(...)
-                                  umount cgroup v1 memory
-                                    cgroup_destroy_root()
-                                      cgroup_free_root(v1_root)
-                                        kfree_rcu(v1_root, rcu)
-                                  <RCU grace period frees v1_root>
-    if (cgrp->root =3D=3D ...)  <-- use-after-free
-
-This causes a use-after-free read of cgrp->root on the freed v1
-cgroup_root.  When !memcg or mem_cgroup_is_root(memcg), returning
-&cgrp_dfl_root.cgrp directly avoids reading the mutable
-root_mem_cgroup->css.cgroup pointer altogether.
+A policy that backs off on signal->oom_mm !=3D NULL alone will livelock on a
+victim with MMF_OOM_SKIP set instead of killing another task.  Both
+oom_evaluate_task() and the built-in oom_mm_is_active() require
+MMF_OOM_SKIP to be clear before backing off.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183232.2129=
-429-1-bgardon@google.com?part=3D4
+429-1-bgardon@google.com?part=3D13
 
