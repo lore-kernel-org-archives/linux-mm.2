@@ -1,182 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 270F1606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:21:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D33CD606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:25:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Riik7rJB
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UvrCcYFk
 Received: by kanga.kvack.org (Postfix)
-	id E368C6B05B7; Tue,  8 Dec 2026 21:21:40 -0500 (EST)
+	id D09796B05B4; Tue,  8 Dec 2026 21:25:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E0ED96B05B8; Tue,  8 Dec 2026 21:21:40 -0500 (EST)
+	id CDCDE6B05B9; Tue,  8 Dec 2026 21:25:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD5606B05BA; Tue,  8 Dec 2026 21:21:40 -0500 (EST)
+	id C197D6B05BA; Tue,  8 Dec 2026 21:25:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9BFF16B05B7
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:21:40 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0CCDD1C3443
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:21:40 +0000 (UTC)
-X-FDA: 85522843560.06.F47C45C
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013030.outbound.protection.outlook.com [40.93.196.30])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 0850E4000E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:21:36 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=Riik7rJB;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf12.hostedemail.com: domain of ziy@nvidia.com designates 40.93.196.30 as permitted sender) smtp.mailfrom=ziy@nvidia.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796782897;
-	b=UrJLjZowaHHlvP4loJRtVN+Xt96BZ5n3fRV7StJnHSxmH55Ve06RN6rDLZH2tMgHENsr4s
-	bwctwt7okWfsr2MLFxjaVx1OvMw9LryXtOaf5m+bZ4w2X8ASWT/bLiT3CSsDkemG5V5QKF
-	PEeRsurgxsu/xpFTNjIJG3llY92BslA=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796782897;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9B6566B05B4
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:25:22 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 824911A02B6
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:25:20 +0000 (UTC)
+X-FDA: 85522852800.09.EB61F07
+Received: from mta0.migadu.com (out-233.mta0.migadu.com [91.218.175.233])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 7A838100007
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:25:18 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=UvrCcYFk;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf05.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.233 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796783118;
+	b=BiEALGKnG1SHxCur5UiXOoSepN9PMxhT8M4ek67CB1xLGA+kwPvjGMqi9OmXkm4JUIaQgT
+	lTPSx/9r4vwj9NZkNcogZxq6sf3X4KNx9s4cCkZgW+QIzC+IuEwy0scI+ZxTTHq9sdXGgz
+	vkqxyezPEtMh1uRA5flPFxI7H1a0tA8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796783118;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YG+5VMgYRircJ1WFlcqNgNLUo6R1ClD4bF4/TqlbEKI=;
-	b=AZCQmRjXhx1jldUWJsIwK6YIH24SU0gDobT5+nRXWcaC3cMcBQaYrMMWMwK6lf018jFzHb
-	kArWqU98gSuw9ICSxFduMyLXyYLefnTqr9pnP5MpZvi5fgN4WJunEmBiQtw0SSq9QCYBkM
-	prg1EdoZywMNkc6H+SyOPEsURpWUQnc=
-ARC-Authentication-Results: i=2;
-	imf12.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=Riik7rJB;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf12.hostedemail.com: domain of ziy@nvidia.com designates 40.93.196.30 as permitted sender) smtp.mailfrom=ziy@nvidia.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WmM2A++llGxZ0PWod0dVyp/aBOREb8qacMtYMRor5cdexE978abS5Ba17BVTu/m5l+IZsjfVZogetfn0hS0+APyWq/c8IL34RKeLlaxgQtXibOI8Oe/2aqcEw/ARGX1eCnoYk+dQJ6e2US/6hdcR67mIi1Xp8EVhnlSn9MmJcY62oyEnovDdbQMqaiBIyVTimLrjG98Jc3GAhMvgpyPRmgZ76WVJRURGkRxF3/vab9rswSIklCeg+thXFynvswaKACLkxrQBYHRYtJIr1OYblTMj183hUG7IUA9Y04KQal1i4NwPxU4EBXqQ696Z+Bnpz7LH6SlItIr25suWIO45Wg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YG+5VMgYRircJ1WFlcqNgNLUo6R1ClD4bF4/TqlbEKI=;
- b=YDkIzBOVQdC1/MwZU2WZM+tPt/Yy2jZMbsvKL3GzzoYKEb0WLriYfPCdWNCD9tRwj/T2u3976rV4U/xRyB94/KKQuv65lovzV5i+7fZMo1m1CSyftG04X2gRbvQ9rUka33Uk5EcmN4PAhW34yjIQLYjI+CWmS2JrS5axtDzQxlPnaR5zJCbR5ytbGpz+etuzIHNM7qu8w95JVDAaB9Of7S7qBAs6ZpXHGlGRxKbTpPw+tBn3dOAYeahH1vLzOA3DDgZ9KsDEFl+6QT9GbxzbEHGdUKKNGIyO8JUceC1YwDijzLQNHwoBKnqkSiO55sr0l7CBk2Uq7EoXD8x2fA6STg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YG+5VMgYRircJ1WFlcqNgNLUo6R1ClD4bF4/TqlbEKI=;
- b=Riik7rJB5cVEBD/kWfKJRCh9gtegUH9Yn8xofU6U8PbHBMEfSC3crMexWTSNS8FgaPQcWQJI3wTc5GReeB5S7nN6q6zMt1y/gIxbBU7jdpMpllWj1E4mEWDMwrubo7gadEEJ1nqlyEJRc1wHHTrllgjb9wYkF7PVJ4g8DDjrYDc0ugJ4bEz2gZIySLon5HCQQ8UZDTxOjAhroBprxlOESp4LCnUPn+Gl7ON/9unzVxdv21qPUEg+9y/IEWt2ah4uApasNWSNzfH7BGyYUp6vHvGE5Kz1u6z3CI46eaVSC05qZVlOIcfCKEwDneoKh3qYAQp7CeNXrpY/JuOxl2taEA==
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by LV2PR12MB6013.namprd12.prod.outlook.com (2603:10b6:408:171::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 02:21:32 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 02:21:31 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 21:21:29 -0500
-Message-Id: <DNFUDKCK6GBJ.1AENEB4X7YUWP@nvidia.com>
-From: "Zi Yan" <ziy@nvidia.com>
-Subject: Re: [PATCH v3] mm: fix /proc/kpagecgroup oops during large folio
- allocation
-Cc: "David Hildenbrand" <david@kernel.org>, "Matthew Wilcox"
- <willy@infradead.org>, "Kiryl Shutsemau" <kas@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt"
- <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "Harry
- Yoo" <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Nico Pache" <nico.pache@linux.dev>,
- "Ryan Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>,
- "Barry Song" <baohua@kernel.org>, "Lance Yang" <lance.yang@linux.dev>,
- "Usama Arif" <usama.arif@linux.dev>, "Suren Baghdasaryan"
- <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>,
- <cgroups@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-kernel@vger.kernel.org>, "Sashiko" <sashiko-bot@kernel.org>
-To: <daejun7.park@samsung.com>, "Andrew Morton" <akpm@linux-foundation.org>
-X-Mailer: aerc 0.22.0
-References: <20261209-kpagecgroup-alloc-v3-1-980183a117c8@samsung.com>
-In-Reply-To: <20261209-kpagecgroup-alloc-v3-1-980183a117c8@samsung.com>
-X-ClientProxiedBy: YQ1P288CA0014.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:c01:9e::15) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	bh=9O+QeWvr8x3E4uKYNVkRLuKp35yvITAWldzcFnxa/a8=;
+	b=cw4eW4VGfEftFoRofRIZJ35za/sT0tW5GMPQyyEXSSaPiswgVweTpwBVMV81dvPk+xgs3f
+	Tznom6o38wnDMfb9HxrlMB/iXO2qAberVad9IB/e47DnJ6L/3aOdcXd2c0v7fa6DgRcJDF
+	nSp2shE2BJxiUDwrIWYXqbXIf4hpVbY=
+ARC-Authentication-Results: i=1;
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=UvrCcYFk;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf05.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.233 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=sTBSu4ezkJtjMyaDcQeLo7rQRd0QA3WSWiZg/jqkPNE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796783117; v=1; x=1797387917;
+ b=UvrCcYFkVqR3SavJ0/FXTx+iE3JuEg6HIDAwINW6TL58moHPWlMMryKYaRoyoEQsPKOM9FcO
+ NCpRBIiuStb3KhzkpRJVSeyYYeNpj4xA2KtWOsR2t+85d0ST47NIN/kbfvIWtZGclDpBpPj0lOl
+ 4wbERJjMnRIafKmPw1KGOEnE=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 249bbf468ab6977d;
+	Wed, 09 Dec 2026 02:25:13 +0000
+X-Mizu-Trace-ID: 249bbf468ab6977d
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|LV2PR12MB6013:EE_
-X-MS-Office365-Filtering-Correlation-Id: 776260b8-627b-41a0-6196-08df559b23a3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|366016|376014|1800799024|23010399003|10067099003|261026140227099003|261102123227099003|261022105027099003|261021123027099003|261009223027099003|261021121427099003|261028144727099003|261026121527099003|56012099006|22082099003|18002099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	j6s8VASBM7feRWVOHAO0q7J6k4Ftkm2K0hP/e1ri1jEWrh3FjeqohONVHUnPwSUeb+GN5hZUV/SrozWkXhnzUGegQ5eFv2iZJzLG+3wQrBLIndQBGMSoeKYN8e6f/XvyHyPP2KABsf4rZjrLmfKTED35SgQ7dt1DGL0pd5PnrzVENSxp66fqK7BvobVStX/vjxEecoNmUGM7xMec8IsI2L3VOCaIaeBSl2YOsOX4jwbAEAKNsc3upsJuSdIlVrDAulx+XhEfnIcsyCs5JUTpM5gPKIBqt/kHAVC1m5BtBgKSlgljDXbjXh94+ExMx0Yudy+weoRu8z6lqcFYxG/dT+obTvjXi85sqp+iyv/WU+p0xWgDKELFa5d0H/g6b9/HVSmI3eWjv3s3z1Nlm/Q/vqXzkTE5LYgJbde+JuQNAnVwGzZesthksHM83htptyuj2JguAg/8E9uiQHYlSAVlDKW2W7SvfgVVcORFoLqAnYZMAutvrQr2VOPLwZd3Qlhzy/4l9sQEwopbhTjTQ2zk2JnKCuRPDw8MwtHOWtHnmgQKKaaCrj0M0SmJiooRPuk1N9PpJvgL9N9nR3Y+AxDi7t3uSKV0Isa/O+bSY1yG5xy1AtHIuTblXZJ78Zk5BLk1vYU4mR5DhAAPmZwcf7Yc50PMyY29dEHpm+LKu6qDsz0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(366016)(376014)(1800799024)(23010399003)(10067099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021123027099003)(261009223027099003)(261021121427099003)(261028144727099003)(261026121527099003)(56012099006)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VHRycTdWY3VSVW1rbVpNOEJjeTJ0eFkrTDlic2RUc1doVk1DUVhtc2FUbm8v?=
- =?utf-8?B?K0tOL0c4bkFTUjJVYzZsR0g4Q3BIZnN0YXpoNkUvRjRyUUdPUWFTU1NEd3pI?=
- =?utf-8?B?SEtHRStvdzVuK3J4ZFBoN3JmWExBb2RTRUVROW1mdVcySmRQOWlPdEUrVHhE?=
- =?utf-8?B?dmdQbGgza1R4OFNFa1F5dWkrTkhFNnV5UXlNNmFSVWNjTWV3WkhIUmkyT0pB?=
- =?utf-8?B?OTRNSTFHRFBHYzV6VWloVWlDQW9NWHBGckVmZGpGNjBIblg3TUxWVUNnbFdi?=
- =?utf-8?B?OFB2R2pwdFEzdnZGZXN1OCtjaUlVOUN0TEU4eWNVMmxhQXNoanhpaE1jY1do?=
- =?utf-8?B?TEtNZ0s1cXVLK2xhdGpwUExPSlBBUDNyeXVIL21aRndqTEl2ZHZULzJ6QkZT?=
- =?utf-8?B?dTFrekhIZVFRNTJscGtKdWhBR3dpYWdiUEt2YmNOSlplbWlvR1N0dyt2NlBJ?=
- =?utf-8?B?aEtyci9OU3FNNXBLaSs4U0R5NXVZelFzYjZiRTZxQnVkeGRHRFYwTE44amx0?=
- =?utf-8?B?MTFsdkxia3M5am0xOVVVMWlsdEg3YUZOb3VJMXliSzBzYWQ3L3o0YitQdTlw?=
- =?utf-8?B?TmFxNENwdzJkby9jTWFHS1YvQWQ1eFl3eXNpdU5KT1hXSklUMkxMVFNIWTZw?=
- =?utf-8?B?MVlLL0xtNWR5QXNhME5oQkdFR1VNSTNVOThRNjI1TXRnTmNzVTJxSEJ1dHBF?=
- =?utf-8?B?ZFh1ZmFKZ1hicUovcndmaWQ3bU5tenFpcFZ4L3lJaEt5dkdYMWh2dUdXbG9a?=
- =?utf-8?B?bXM0SFBaNENYcjgxYWNWN1JMY1MvQ3dER20zaXdaakw0RUlQaEllOTFRT2g3?=
- =?utf-8?B?ZWtZVE80TlphN2ZjaGE0dVJRV1pWZzZHMHZWaVFmTk93N2FUeUgvMUFIZjBE?=
- =?utf-8?B?ZnlxSFNmWUFvMm1vZTIxcEJQYndKMUhZZDA2cGVPWml3dnNYUU1SektEZHgy?=
- =?utf-8?B?aXhLckRNbW1GUTFnUEpKenRmVUNMZXpmNkZSUElkTGEyUXhpU2Y2RWsvdXdp?=
- =?utf-8?B?MlNKeHhjYjl6RFphZGFxdG9hRGJNZ2M4NVRXS2JyZ1QvbzNYUnhNZzdsbitM?=
- =?utf-8?B?VktFeThCdjlxYU0xUU1JTHNCNVBxRmJDWEVMWWlabTlNbnM0Ym15Ry9Qekto?=
- =?utf-8?B?S0pOdmVpOEt2aldtb1pVOE16MWJmQnRtL2VHNW9SWmJpZnBwYm9pT0NDNVVx?=
- =?utf-8?B?SS9Jd2J5ODlodGN4YWhRUGkyTlFXSkpyc2FabzMxVDYrUkFVVjdWa2YyRnVw?=
- =?utf-8?B?RFR3aDNVdjF2ZmorZDY0QWFtNU5aZHhFeWQwTjJpUDJ0YlI0aUhPVW15S3Fv?=
- =?utf-8?B?RThjcHc0UEV3TzNralFvRllpQ1NzK2J3eTFJQ25PakUvbCtaaFJJb2xXN1la?=
- =?utf-8?B?YzJyRjBzUXU2cUlzQXErTk5yK2NIMkIyRnhvcEFqUDArNWxQclBUWkxzNFdU?=
- =?utf-8?B?K1BwYTF6R3dRanN3SW5JenFUNlJLM1J1RU96UTBkREMzYlZOQ1dBU3pyTVlZ?=
- =?utf-8?B?R0tzZVRuTXNremkwaFh1YzhiMFFWc1dBUGVjQVFQNTN4Rk1xQ1pRenpsWmIx?=
- =?utf-8?B?Smxyek42eU5RMUd0dUVMdDI0OHkwRzd5NVNzalk5NUUwV3Arc21BUlM1S05Q?=
- =?utf-8?B?Mkt1bWtzU25SZCsySFloZGdNMXRtNjJPUE9UMHJxV0ozS1FhUjNyTWJkbHVP?=
- =?utf-8?B?QzVsVDVlZzNpT3lvU1R0Ym9Tck5tMjFpSWRiUWtRQ3VBRC9vTmpyWWJvL001?=
- =?utf-8?B?N0dkaFFzN1N5NlpTelBLYXFJdlRtUU9LWkpBNlEwSXRCaUc2TENLbXRMYkRL?=
- =?utf-8?B?M0Zrdm9uaGx6VDdaMDRwNUFLYzE2elpWVjZJcmFTTjgyZkNBRklDR0h3d1V5?=
- =?utf-8?B?OHhnMHEzSWtaamZzbTF4MEtvbExNUG1ndTRSc3F3bWFlRUFIYkdFYTd5enk3?=
- =?utf-8?B?TDZxR1I0YTdEZy9VUlhMNnIrOW1XNzFRNFFEdzJFQjB0QVM0SmtGMEsweGo4?=
- =?utf-8?B?THcyY3p1Lzg3MmlvaXZaSWM0bi9paVUydVFDeHBkajdHK2RSbzZlczNrcnZs?=
- =?utf-8?B?RmNPNVppalA2M2xxSW5yaVpRS1RZd3JKVXhLMXR3bGNaZjY4TnBEVmNldFdp?=
- =?utf-8?B?N0ZwZVZzVXljbGhHMkY3dnRXclFVbjgxR1Z6aVNvaTBleHlCN29Ec2V0UG51?=
- =?utf-8?B?cEdLajQ4RlRKKzBtVGw1Qk9tcUdIL2dHVElPL2ZsVW5OVHQrTXZ5dWZSbzND?=
- =?utf-8?B?aHprQUdvLzRGYm5COGFoZzR0N01TWUNMQVNtR04yRGVNelByb1huMnlDeUpV?=
- =?utf-8?Q?jQXVfTtEI5AuIT9Q1B?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 776260b8-627b-41a0-6196-08df559b23a3
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 02:21:31.7533
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: omikho5bokVEBa5kUW5rNSGsl8+jKTUKOM0ZjOYHoyh4UL63tzP93JkJCTzDlu3/
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB6013
-X-Rspamd-Queue-Id: 0850E4000E
-X-Stat-Signature: te8kupigakujd8s5xsgnfadet5ynp1az
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 2/4] memcg: uncharge kmem folios with
+ __memcg_kmem_uncharge_page()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <db531879c2454759ae52016d6fc2476c279fc2e4.1796765403.git.chris@chrisdown.name>
+Date: Wed, 9 Dec 2026 10:24:46 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Tejun Heo <tj@kernel.org>,
+ =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+ Harry Yoo <harry@kernel.org>,
+ Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ cgroups@vger.kernel.org,
+ linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ kernel-team@meta.com,
+ Sashiko <sashiko-bot@kernel.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <5E222167-E363-4846-9AB2-A5AE08A98987@linux.dev>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <db531879c2454759ae52016d6fc2476c279fc2e4.1796765403.git.chris@chrisdown.name>
+To: Chris Down <chris@chrisdown.name>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796782896-998202
-X-HE-Meta: U2FsdGVkX19cCn5j+OHzG71wY746cxUJY7f/WRMOCg8K0tLm2Umw5FccdW4Nkwszr8Bz112QGoCp0KccNdH1trK5Khyuum+WICKc1FugLnWfUdnjrHUABskytsJsg+AZrL+KzS2j+OE5f1Z7P0OPzRR31Z/yZid79i7R5I6wkHMcTUNqTINqfrP1bt0OVXH87b10r5KmdkfKNnJ2VZTuD+pwijjuh6OmWVCA73DDjoo7tsOP96RT3ysesAEtwIDmZQhAiyMHFDKFMomMWabWP4Exmn5uFZT9xk+jQiGz6/BT5hEQcq5of5IFfYFcjHJ7wfTnzPt/usctpW0XeJai5m7WYNPs79pCDv8T4sK2y3SCHcsAxrtK1DYkP4hJK7qnD3f36gpdxE1VYLPdWibzRBao6wph/QCVNArPXOjJdwZ+VZwEKmb3SOhiJuKWa/8lNs7ZZq4JWKx3TEd4Qv64qBmsZYwfVU+w16dXNX/aoxgUxX9+6JMP6IpFDJlfPZOWqY9TQ3ARbzyTu9gYnwhPD7ywaOG6qA2AdFXAlUnun/HXDWyHEdoPHeCtL6MS+2WWCmz3GsWQZfMACW3Zw93i/u5zwiZY0HRpDJa7+Rd9IU5eF4ufzpRNnh+U4n4vZHbRuvaK7e0HXDBVtqmFKteawZ0m5Ep4RxfXTe18MxesN2cRhL7e7cqIy9oxQHPDDge/3iQJQMoOpxA6sTlesjRfxSjTVOaB7GWAYo63lzqM7BOoqN766xTNshNMjr70G1X9rC4FpHUjx4sBvmr5k26Ne17LsH6Qp/uaCSFGxjIh5gCofWKtTMeQyhbhAk21JZDG3JB9YNCK/+GntBZ9KFynubjOZ0bCL4885gcRIttgs1+CqY3z7Pnin8GGJGi6JLranIgcRWM5zruHszBhkleM8U+m8AWND1+T5bR3b7Jyx3/Wjb1mwCgaBJXKBOVVGd+NLLKB4irbO/38sX8L/v2
- yF3WeRpe
- tPpoZPbp/Mn5ReU1GEHugmhTafCzK1zAbYxKixcMTRoQg9adkfOPNb15Y6tlHRHZGJgMVSHPAx55369VYjvpZ6ins1ogSLwmBwyj/lIA0C+aLLfQhCa7u9nbG85abhyAucr/ANZt3eVdy9U5EgjIY946uIMl1qV3QX1Ut/N8cqY4Y74vciUjR70v76zyj0ximBEdPUp49szmIKQD8KgDWpmREFv2+RGL8VCx7INjkYOFf28yq00R+PU5oDz+MiQwhOiTjcqf9Vp5393W6232JFuqeGjr6CZMcair6nmWP4y+P9XKlCm6rSODaqZtUxXD3C2ngp4fgAVTH/+WS6ZZKyXzuQSaUdegBDSJbL0QC89d0toqBM4RaaX+U7gm9bobg1vTCN6WlYlrYv7KrZB2CWbuJTbyzQlpENrgciNni0Ft1Qwxv8/NOTgqKjApF9oatIhAgDPVWzL6v4VFqqJiEVwzM24xykVhk78MDWDEnjdMvAayS3EyhCl5Fy56MRZLR7T+Rx79pdUbHP5mWgY2gruMQNCw4dZ/SSg48A2AvDRkR7xmJMuXNZgpXhucpJllhlu6uzveMZxh7P60f1ZOVMvO/Q1LOmK5Ix5+5ccb4RBtpOCuu5aJgW85CsUKU39W7RDb3ST7DKQsMRoMf1SNX9n1vg9RV03nxO69zP1U9Uj75Rhj5U+pv0mONoOTULLexSXnMi6M6JaWhSZRothyEqTM7zn0qkZU8u7DjcLztvAjmrVO9l7GWpXOzRuG9ztqz3GXk
+X-Stat-Signature: omea1xeb3ryyd5eh9zczj3yukk53eu45
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 7A838100007
+X-HE-Tag: 1796783118-284785
+X-HE-Meta: U2FsdGVkX19Ijv7Hy0hyrVid3XrtG7bIXpMr3VTJNgAT70qmbRH8e9XtJ1Ux54OXsCoiRyUGUH742Nd3Ffb/W3qFw0wUJSB/K/ASj6fyp3sYm8peeey/xuaM8FKVRUoYvGHJnvzzmaB4A8iPAzgSYFySuOEiAcZDVU9YOSiLOTZu6ARxODBunhN1ILRcqRCxcRWhN/hNODwDulQqc0GuC2mtx7ViYsB9amyYiJFWDpuQzW9teP93asQVJI58/RzQK/JXZ+GJM4hHljcgiojW6DQIFSctickDAL4sSom/NMHqmvPzNPZNBP6gObhsfM0zSGOzGnL6pbEylEj6aGVyNdnfr5i2exAidDJm/na/+HKhrKxZTxiKYWlg+ERwSUTEf6LW1k0Mcz8EbsQXHhTOHGA1RhMEaOxNxpnD6mR53KfRT6pXe10iRxWQb8jvSetS33StGqTLQKpplsZt7BAs34IZ/dEeQJDFYU/p1Eq4xG1ptDOfnl/bn9ImqovX0Tnn1F6JQJ3A6EIGjIWjkiGFuC6csYjfUcKtNBEuoJB4YcYTZyblbJmHTHgAQF2assN4/86pNuyF6jp69FDAy/lDfET4w8cZiVa1lLPpnonhsYGJaLppQOyXnR8cfk8O6rVYjy9jAUfVjAH6a4g99pDj+++oPtY8rDBR/fiuZxlelUW4Ahq14LJqyk9apkyglwwrI8HY9YcEHiq74orMsTOpsVahdF7idfo7elwVSm+j+4aCQgirEKqQux9Z8YNWeuKV2tkGI1px4AZIMeCHWrdX7+w/54258GuiC69olWlq4ukkFY7zSHJ8/KMFOfya81nbvhhNnsJ/78FY4XWCDdE5jkOhsvbSjfKTFJMh33u8RO6g17hZkoZ9UAX5cgttCA5EaVu+gIgzgtPLZvDYVSGLMHaaceh+F2MZi4/Q+9JTFsoLIhDiDWr26uCI+Y0Uj/1A8z+DgqNmeLs+3yLIFDo
+ Cz7HwuQS
+ KN/cl4auuQxHp+CSHaO8MYxa7/4isU4l9dkbqszYM+w9/jQ4UK9ZISjkwN6GKEhz4YzaUNAL1utOuamzc8s7eH47BBwBflNkjxTcfhaoYXrmxKZVpNy5Ae+0wiwXhlvbERNZtBOpHnKZfYSiA3s/pr5MWjArMDgujVxKqsnas93CSjJjX1hSXqiS8N1L/odioCkxbUees0raYO70g2MNNnyRp4zY447D3VIvjOFTomeNpkVtDMU/9VCOmOJwPkykb7GAS2SCy+LpZ8AX5XR6CIrBXc/7smKbZl7YMTQyMWCXo1BPJArbw3bAwSLeDLiZbalJ1eC6gCD0DznjOjPPxPpA3dhREORKtCp1qWxyeXq4U+hSCbzVjx7+rzud+NPAD8dweYkZlnr62kCvSjmL0fHaP/aoxaZsysxZb0cb/sSh52GUvMpeykBsRAUhTDdVAyjrxbgT32sDi2NBEs1AlFipT9EZwLMHjjwFdz8uTb1xz0OlJJCmgmExs/NcqemWQPExr91166xNCoI563TgPQ+6sRse5lx73JFFYkcik3oR6811MWmDW5SUw1cX6921/vBFOpJ0To6SyD21w01TE0WjOPl9FRjpCr77h5AtmExInvHNFH2EdpjrTF8LU6Zay9sLU0omcoKHWKd6kBargy8wsxw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -185,245 +113,48 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue Dec 8, 2026 at 9:08 PM EST, Daejun Park via B4 Relay wrote:
-> From: Daejun Park <daejun7.park@samsung.com>
->
-> Reading /proc/kpagecgroup can oops when a large folio is allocated at
-> the same time. Reading the page_owner debugfs file can oops in the
-> same way. Both need root.
->
-> page_cgroup_ino() can see a free page as a folio and then load its
-> memcg_data after prep_compound_page() made it a first tail page. There
-> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
-> objcg pointer.
->
-> A PageTail() recheck after the load misses a page that becomes a tail
-> and stops being one in between. Instead, decode the loaded value in both
-> readers with memcg_data_lockless_objcg(). It returns NULL for every
-> value _nr_pages can take. On 64-bit big endian it also returns NULL for
-> an objcg at a power of two up to MAX_FOLIO_NR_PAGES << 32. Non-kmem
-> folios charged to that objcg then read as uncharged.
->
-> Fixes: 4996fc547f5b ("mm: let _folio_nr_pages overlay memcg_data in first=
- tail page")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/f53ea242-be39-4031-b860-f7c4f7b1c11c@=
-kernel.org/
-> Suggested-by: Zi Yan <ziy@nvidia.com>
-> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-> ---
-> Tested on x86_64 with KASAN (mm-new): six threads read
-> /proc/kpagecgroup at head + 1 of THPs that are faulted in and
-> unmapped. Base oopsed in 4 of 4 runs of 300 s, this patch in none
-> of 4. With a test-only udelay(200) before the load, base oopsed
-> after 0.28 s and this patch ran 300 s, rejecting _nr_pages (0x200)
-> 163,294 times. Compile-tested on s390 and i386, not run on big
-> endian.
-> page_owner and hwpoison injection with a memcg filter were checked
-> by code reading only.
->
-> The decode is from Zi's reply. He wrote it with an LLM and tested
-> it on arm64.
->
-> "mm/huge_memory: set memcg_data before a split page leaves the
-> folio" and "mm/page_owner: also check PageTail before reading
-> memcg_data" are still needed so that a split reports the memcg.
-> This patch updates a comment the first one added.
->
-> Before v7.1, memcg_data of an LRU folio holds a mem_cgroup pointer,
-> so a backport to 6.15 through 7.0 needs a different decode.
->
-> Changes in v3:
-> - Decode memcg_data in the two readers instead of setting bit 0 of
->   _nr_pages, as Zi suggested.
->
-> Changes in v2:
-> - Subject and opening paragraph as Andrew suggested; drop Cc: stable.
-> ---
->  include/linux/memcontrol.h | 42 ++++++++++++++++++++++++++++++++++++++++=
-++
->  include/linux/mm_types.h   | 10 ++++++++++
->  mm/huge_memory.c           |  3 ++-
->  mm/memcontrol.c            |  4 +++-
->  mm/page_owner.c            |  2 +-
->  5 files changed, 58 insertions(+), 3 deletions(-)
-
-LGTM. Thanks.
-
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-
->
-> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-> index 72a2a385b35..670be1515ce 100644
-> --- a/include/linux/memcontrol.h
-> +++ b/include/linux/memcontrol.h
-> @@ -15,6 +15,7 @@
->  #include <linux/hardirq.h>
->  #include <linux/jump_label.h>
->  #include <linux/kernel.h>
-> +#include <linux/log2.h>
->  #include <linux/page_counter.h>
->  #include <linux/vmpressure.h>
->  #include <linux/eventfd.h>
-> @@ -24,6 +25,7 @@
->  #include <linux/page-flags.h>
->  #include <linux/shrinker.h>
->  #include <linux/irq_work_types.h>
-> +#include <asm/byteorder.h>
-> =20
->  struct mem_cgroup;
->  struct obj_cgroup;
-> @@ -506,6 +508,46 @@ static inline struct mem_cgroup *folio_memcg_check(c=
-onst struct folio *folio)
->  	return obj_cgroup_memcg(objcg);
->  }
-> =20
-> +/* Where folio->_nr_pages sits in the memcg_data word that it overlays *=
-/
-> +#if defined(CONFIG_64BIT) && defined(__BIG_ENDIAN)
-> +#define MEMCG_DATA_NR_PAGES_SHIFT	32
-> +#else
-> +#define MEMCG_DATA_NR_PAGES_SHIFT	0
-> +#endif
-> +
-> +/**
-> + * memcg_data_lockless_objcg - decode memcg_data read without a referenc=
-e
-> + * @memcg_data: page->memcg_data, read with READ_ONCE()
-> + *
-> + * A PFN walker that holds no reference can take the first tail page of =
-a
-> + * large folio for a folio. There memcg_data overlays folio->_nr_pages, =
-a
-> + * power of two no larger than MAX_FOLIO_NR_PAGES, and the rest of the
-> + * word is zero. A recheck after the load does not help: the page can
-> + * become a tail page and stop being one again in between.
-> + *
-> + * So decide from the value: return NULL for such a page count. A real
-> + * memcg_data is 0, has MEMCG_DATA_OBJEXTS set, or holds an objcg addres=
-s,
-> + * which lies above that range on 32-bit and 64-bit little endian. On
-> + * 64-bit big endian the count sits in the upper half, and an objcg at a
-> + * power of two up to MAX_FOLIO_NR_PAGES << 32 reads as uncharged.
-
-This is a lot of text, but contains the details on why the function
-checks memcg_data in this way. Hopefully others can tell if the details
-are necessary.
-
-> + *
-> + * The caller must hold the RCU read lock while it uses the result.
-> + *
-> + * Return: the objcg that @memcg_data points to, or NULL.
-> + */
-> +static inline struct obj_cgroup *
-> +memcg_data_lockless_objcg(unsigned long memcg_data)
-> +{
-> +	if (memcg_data & MEMCG_DATA_OBJEXTS)
-> +		return NULL;
-> +
-> +	if (is_power_of_2(memcg_data) &&
-> +	    memcg_data <=3D MAX_FOLIO_NR_PAGES << MEMCG_DATA_NR_PAGES_SHIFT)
-> +		return NULL;
-> +
-> +	return (struct obj_cgroup *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
-> +}
-> +
->  static inline struct mem_cgroup *get_mem_cgroup_from_objcg(const struct =
-obj_cgroup *objcg)
->  {
->  	struct mem_cgroup *memcg;
-> diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-> index 4c576e24ce4..f4b9abb514e 100644
-> --- a/include/linux/mm_types.h
-> +++ b/include/linux/mm_types.h
-> @@ -462,6 +462,13 @@ struct folio {
->  			atomic_t _refcount_1;
->  	/* public: */
->  #ifdef NR_PAGES_IN_LARGE_FOLIO
-> +			/*
-> +			 * Overlays memcg_data, which PFN walkers that hold
-> +			 * no reference may read. memcg_data_lockless_objcg()
-> +			 * relies on this being 0 or a power of two no larger
-> +			 * than MAX_FOLIO_NR_PAGES, and on the rest of that
-> +			 * word staying zero.
-> +			 */
->  			unsigned int _nr_pages;
->  #endif /* NR_PAGES_IN_LARGE_FOLIO */
->  	/* private: the union with struct page is transitional */
-> @@ -524,6 +531,9 @@ FOLIO_MATCH(flags, _flags_1);
->  FOLIO_MATCH(compound_info, _head_1);
->  FOLIO_MATCH(_mapcount, _mapcount_1);
->  FOLIO_MATCH(_refcount, _refcount_1);
-> +#ifdef CONFIG_MEMCG
-> +FOLIO_MATCH(memcg_data, _nr_pages);
-> +#endif
->  #undef FOLIO_MATCH
->  #define FOLIO_MATCH(pg, fl)						\
->  	static_assert(offsetof(struct folio, fl) =3D=3D			\
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 15acb509d3e..15737db4931 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -3860,7 +3860,8 @@ static void __split_folio_to_order(struct folio *fo=
-lio, int old_order,
->  		 * clear_compound_head() makes new_folio visible as a folio to
->  		 * lockless, reference-free PFN walkers. In the first tail page,
->  		 * memcg_data overlays folio->_nr_pages. Set it before clearing
-> -		 * compound_head so readers cannot mistake _nr_pages for an objcg.
-> +		 * compound_head so readers see the folio's memcg rather
-> +		 * than no memcg.
->  		 */
->  		new_folio->memcg_data =3D folio->memcg_data;
->  #endif
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index 3d040fea074..6a7dd9e11fd 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -375,6 +375,7 @@ struct cgroup_subsys_state *get_mem_cgroup_css_from_f=
-olio(const struct folio *fo
->  ino_t page_cgroup_ino(const struct page *page)
->  {
->  	const struct folio *folio;
-> +	struct obj_cgroup *objcg;
->  	struct mem_cgroup *memcg;
->  	unsigned long ino =3D 0;
-> =20
-> @@ -386,7 +387,8 @@ ino_t page_cgroup_ino(const struct page *page)
->  	 * page_folio(). Pairs with smp_wmb() in __split_folio_to_order().
->  	 */
->  	smp_rmb();
-> -	memcg =3D folio_memcg_check(folio);
-> +	objcg =3D memcg_data_lockless_objcg(READ_ONCE(folio->memcg_data));
-> +	memcg =3D obj_cgroup_memcg(objcg);
-> =20
->  	while (memcg && !css_is_online(&memcg->css))
->  		memcg =3D parent_mem_cgroup(memcg);
-> diff --git a/mm/page_owner.c b/mm/page_owner.c
-> index 4c040a06f31..f602691be37 100644
-> --- a/mm/page_owner.c
-> +++ b/mm/page_owner.c
-> @@ -581,7 +581,7 @@ static inline int print_page_owner_memcg(char *kbuf, =
-size_t count, int ret,
->  		goto out_unlock;
->  	}
-> =20
-> -	objcg =3D (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
-> +	objcg =3D memcg_data_lockless_objcg(memcg_data);
->  	memcg =3D obj_cgroup_memcg(objcg);
->  	if (!memcg)
->  		goto out_unlock;
->
-> ---
-> base-commit: 322dd7b72d346339df1dbcb3fd48a9842b8fa2a0
-> change-id: 20261208-kpagecgroup-alloc-e5db6b5c2f8c
->
-> Best regards,
 
 
+> On Dec 9, 2026, at 09:10, Chris Down <chris@chrisdown.name> wrote:
+> 
+> A kmem page that is freed with put_page(), such as a pipe buffer, is
+> uncharged by mem_cgroup_uncharge() in __folio_put().
+> 
+> uncharge_folio() has a branch of its own for such pages, and
+> uncharge_batch() then uncharges the page counters directly from the
+> current point to the root of the hierarchy, whereas other kmem pages are
+> uncharged through the (much more efficient) per-CPU charge stock. By
+> comparison in our case put_page() uncharges one folio at a time (so
+> there's nothing to batch), and tasks in the same cgroup unhelpfully
+> contend counters on each page being freed.
+> 
+> Let's improve this by handing kmem folios to
+> __memcg_kmem_uncharge_page() instead, as free_pages_prepare() does.
+> 
+> A couple of things worth noting:
+> 
+> 1. These pages no longer count as cgroup v1 page events or call
+>   memcg1_oom_recover() when they are uncharged. But that said, no other
+>   kmem or slab uncharge does that anyway, so...
+> 2. The root's counters are also no longer uncharged for a page whose
+>   objcg was reparented to the root, which is how every other kmem
+>   uncharge behaved previously anyway.
+> 
+> Here are numbers with gcc 16.2.1 on an i9-14900HX. In my tests I fill a
+> pipe with write() and emptying it with read() in a four level deep
+> cgroup (numbers in MiB/s):
+> 
+>                              before  after  root cgroup
+>    64K pipe, 1 task            8800   9526        11011
+>    1M pipe, 1 task             7052   7758         8527
+>    64K pipe, 4 tasks           5999   9597
+>    1M pipe, 4 tasks            4822   7426
+> 
+> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
---=20
-Best Regards,
-Yan, Zi
+Thanks.
 
 
