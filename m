@@ -1,68 +1,68 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C607B606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 08:48:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41657606A680
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 08:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAFWTWKx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQC761yc
 Received: by kanga.kvack.org (Postfix)
-	id E96806B05B5; Wed,  9 Dec 2026 03:48:18 -0500 (EST)
+	id 19E4F6B05B6; Wed,  9 Dec 2026 03:48:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E46E16B05B6; Wed,  9 Dec 2026 03:48:18 -0500 (EST)
+	id 1768D6B05B7; Wed,  9 Dec 2026 03:48:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D5D636B05B7; Wed,  9 Dec 2026 03:48:18 -0500 (EST)
+	id 064036B05B8; Wed,  9 Dec 2026 03:48:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 6AC696B05B5
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 03:48:18 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 10491A0356
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 83BC66B05B6
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 03:48:20 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 161F8402BF
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:48:20 +0000 (UTC)
+X-FDA: 85523817960.28.9DD3370
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 50E2E160006
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:48:18 +0000 (UTC)
-X-FDA: 85523817876.13.B8CAF9B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 6CD331C0010
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:48:16 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HAFWTWKx;
-	spf=pass (imf21.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TQC761yc;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796806096;
-	b=5oNa3rvoM7sODsp6JLnNcsbL/kkub+h2Gvs92NHqfLyRlNmCQi7CZLU5fQQoKU5caeLgfn
-	ykTIqh2mGMxLAu4e8r9cJLmM09tbH22LChzh7gmPQsxPeTv+MRJUGyzv6/OJP1ff8+7oM4
-	TTM+8CE3qno6qvQFnBKhiiW+rOMSC5U=
+	t=1796806098;
+	b=WcH/tTn4MCr0uG0GUuoU1xDwzLoVSuLzqSc/+PzdVlgpgFM/3Pq2F2OcP2lGk91AEUKJ9n
+	vDcffmluc18Jgxivo1jRbzkwARjRh64AOsi35TcgAsqpz4KJ9Qnm+bTxvqXBfnO3stq2qd
+	H/2tNdbav4Z/ZVV0ylMzNk1uxX6JTts=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796806096;
+	s=arc-20220608; t=1796806098;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Nm/axZ43SBs7+Be2SnR8xP66WNMSuRrkqFGlwoahWNQ=;
-	b=lkMHzEWNEiT0xG9iC5n87BKUM7J2tpoNzOIgAUpm+n/Alnt1LuUr80z021hta0jqKJOoOf
-	oJD/NjNose+yBfHTsCiKPqH3DSHr5n7YVKErYaznNk6/QF5lOOg0D7cQFOTfGw9ehK27R8
-	bwv/aVPKt910ZkOoy8L9you/VGEe3BU=
+	bh=Gy40uAtzJU1Iz7Ekhq4yvpCG9Gtyo5dVDr7pU0Al6rw=;
+	b=xaW4BnLMTFzthIZryvRfRJPXuEuPXM+6d4GzaiDCMb1QfbSu+jfV/A267kX6USvvF0+zLv
+	T1RDClG/mc9JWrvy5s3PU6wLOnORlWI0k34Funvw5j9MNJQvsAGY9dNEwH66YNLakWznvS
+	4H0Q5haMy94pMox9ikYGPJg4FrbO3o4=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HAFWTWKx;
-	spf=pass (imf21.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TQC761yc;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EB4A561267;
-	Wed,  9 Dec 2026 08:48:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E881F00A04;
-	Wed,  9 Dec 2026 08:48:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 50AEC45335;
+	Wed,  9 Dec 2026 08:48:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E3C41F00936;
+	Wed,  9 Dec 2026 08:48:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796806095;
-	bh=Nm/axZ43SBs7+Be2SnR8xP66WNMSuRrkqFGlwoahWNQ=;
+	s=k20260515; t=1796806097;
+	bh=Gy40uAtzJU1Iz7Ekhq4yvpCG9Gtyo5dVDr7pU0Al6rw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HAFWTWKx+BxFS0kXVdg+4BIzF/UrAwDpnLeSkukimW09pDQLw54IXzLIXSD8qY7Pp
-	 azjEyEK7TK16mui/wM5ELjlZeB8JDTfpqi1MZp4X9nu3uMY4X4TNhd8oBQGUsUoVTm
-	 Lng9cWbjOIIC1auTb9GfaHeKnuNCNVtWn5g2lOmO4rROQOxWVXmPypBZmz5b9jft7N
-	 pjCCEjDMudWKt2ccv89nu4lN7hACklWubw2ekPvrHdXhA9IknsRBSkX6IeUEb+846h
-	 7SjbtRVu0oyE+XFawCSmr2Qw1+Xkf7I66qW81AGqbyuJLTbv+fpdiLKoliVrGwqBQI
-	 Xqkyxs7yKW9Zw==
-Subject: Re: [PATCH net-next v2 1/3] net: multicast: keep source filter state
- when adding a source fails
+	b=TQC761ycS2DAEpYAsaN/yxELYHvHcZcSyn8XSBasGsYh8qN1Tw8NMutNb0LCT9Ff5
+	 OVsQt44kcdflDA45ei1NAs4ZmHxW3HuVHVvIWyYOmyFYoU40WuGVIYQSYXp5E8QGr5
+	 pAkpwfK842RDY2yYapPbfyEkrB4CgkdEguYjfJ/EkiakYeXgz0hH+Qx0/OC8570qse
+	 E8BqOe4qIELv5ylRAXGA2ZZW7om3trqQCZU6Ok2a5OCPmtvpmGLyIUAnGG0zPB2udY
+	 BMmxuaenQ3wPeDHMEKsLGekt9qLNMvn5LHnelgMpFOHdCv0CNvYHgpYqwyzlSrVJYI
+	 wI7d4t04BJZUg==
+Subject: Re: [PATCH net-next v2 3/3] net: multicast: account device records
+ created by sockets to memcg
 From: netdev-bot+sashiko@kernel.org
 To: x-professor@outlook.com
 Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
@@ -71,27 +71,27 @@ Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
  mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev,
  muchun.song@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 08:48:14 +0000
-Message-ID: <179680609401.3148.10932054759232148245@kernel.org>
-In-Reply-To: <20261205081907.2229988-1-x-professor@outlook.com>
-References: <20261205081907.2229988-1-x-professor@outlook.com>
-X-sashiko-severity: Low
+Date: Wed, 09 Dec 2026 08:48:15 +0000
+Message-ID: <179680609564.3148.8420190863626750271@kernel.org>
+In-Reply-To: <20261205081925.2230129-1-x-professor@outlook.com>
+References: <20261205081925.2230129-1-x-professor@outlook.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Stat-Signature: 9b454qes13tto439y9t6prex7d9ptfwf
+X-Rspamd-Queue-Id: 50E2E160006
+X-Stat-Signature: cr46rmghwjpaza4ut95pqxifuc1yhcro
 X-Rspam-User:
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 6CD331C0010
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796806096-380489
-X-HE-Meta: U2FsdGVkX1+1Hm0OycPoBXVVuUgMaQYukHHmKytrUwLJRGQDd/oNZmvNQuPp/ABMZNlcYsYYQ/1V0qLl+vyBrpM6J749eY/R68D3+/NRTmWXXSLPftxwgfkGVCPLtXGCf8aSCOsQnbFXDz/wV22Fp+Vi0jRXVkZxWzRWOqKXEMbcQcsYtqxIUunHGzvsBmrOBFl5x3Tkuwl8pmxjm7gwmhdnjzCFNpZbEn1zBipIKCTAr3IWAFQLYjUJ//zEiJmJ9KFNFZJJrqwmvkJjH6hAoMXWCe3VetbVjAudP4daJkefsdRLcMwB2ZgpAF2c4QfvF8SG5Q/sGxXNxDZzN5hAlFewCPyUXkNKfEB70+KHHsBmHR5VkgLkT5AAUhKqC5Nayx3eQQHQxj91rhKqaJWgfzmcQ2DBb640YD4cLB8cnV4CcUVPPJSHP+H6uDzBNrm2d6QAyQN/LSm/WVzk964BH2i2xcwQTbrOvFrCPEhcDOtHD7/uelsDTy8oCu4bkhi0439zp4NbnL+ULq3OT0aOf8DYvZuDW/L7S5sC6BMCmeK/BnbnxHyUZYrc4QMjG4aQhEWgmj3jvky7BQ84dNqUcs/GG/U2mUWKUj9z/5GBCjMMugFbWqWNg9r7kaZP7THWeNmqS5nUG14xZh4sO+W5zuEUjbburbe0+EGH7/Sx2GL+ZCUfC5aEuqC3cu5VbQs1eat/t1Bziehoq6X6FC5azHb2vM11Voi3DY8dmcxE5rm/vJLqoFI7SGq3eKJneVWxIDUH5ySfZsXvPdwcPws5DxvVLrh/Az/DcIm9aEY4l+vtUs4oVjoQrYitSH1VJebkCnsOtzDGMB2NK187rbRflYWcW9BUEaw2QJAOje8UV4r4wk57uwNU16cOFaTvvNrordKMWY1fUR2DFS8ZHp/jPUdK1uuRpChEqZ4TxBmOAhnbqCOR2uFRUJo1HnLNQYnF/su1ONaGlmb4DAyh3ul
- 67TMACS0
- y03Qckrs4GtPdiPp+yzKuY8dWyJNvik/DkgFmJSyBPoSfkn7/jBk/o3Aumwie8UHXjbw4TEGEZkWC2FoI18P2UYhxANx22EtIYaCxtzdaikDZp0gpTRc1w0W0yFbbxGWfPOwgLkqqry565v22J+ZOVoV8EBve6erDclqvo+iLOrXLS3rQZRjhAddSZ8fMbh0EjhcpZKax3mpvmiB77Q17ZpR5c4SNxCcp7yrCN29Vf4ij/NjPOtSAaMaSCQmHCcFmkeBmpuemg/lcHKtdOTKfZ5PNcjy6sGCoNgQiUnV7isutPavdjdHs+B/bvBNBtSZCbiIKrCeu/QpXBt1TUcK/pRvw9RE4I/AaG2AAWiS+k5S5k+Xje7mqgB/AohAS74/M2s1CNFb9VHMoggRFiJTyok++z38A93C/or2YUQIdyY/IJc2DH4sisvCDS1ZF03MzTwrhAaJPE5l82Razt432MIhQylv2UhhI2z2AkRcKvrCGaFqIVCRQKDuyV0rAZHf6dQnXnhRSsrGxZs2tOSmD47cbzhpV0BvQxJeC4iWmaVQTBsJApmlBg70T/7ZRx3guKs4Bg9nootlkkXDUFQ4vV8OFBqlMpFZrncs4x2OXWW0K1cOnVx3dHCmvgqguFUifrfqzwhhedHr6r30gDNZsoG3KTjJUHKaXdrB1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	TVD_PH_BODY_ACCOUNTS_PRE autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796806098-684043
+X-HE-Meta: U2FsdGVkX181Og96TcsexAioV6MUyWhJKNeW+brAhTKqfYTkR+AR1POkBqsz6hdKx0IsV/T2vMvHz3g0cXYAF2N7bHOMOsjPGYfwo5r5NrVjj4SbpPXFqBxTKwn1fQ7I/V7zjtX14jqTLFBaxuQY06LbgHs4lNWeHHtDOXwjkR17YYaWF7LytEgnQfHyjlSHSlIQpjQNJGppooRQftTVfxZ2bVWS9ZbMqMfBHsd6sL+oPboqHUGp8bQRt+r0VK8CrZdja9ck2EUT9y2paIZ51eBPqUIcQsc0qUrn16qXNxZzCRevL4rnHikZDXjP5hXDFf6VdiEGWj1bErofIcm33NVG1j8Yglzt0bI7F82DDLgAEJfl3pRgVqDAumaDFpSH6S7NUUWxtpXt4Rstr+nuO0ueBtFzxngI3zotoYgv1+dAl71cMXmp+SE+tYfvxwsE/jZLaV+E/bybtsqaV11qS01O5oofuMqen3pftNqDr2XQBPrmNpQl8oqExMx4iwatZP24NCYbkJyyeFHlpOZpcxwEYRVrs80GitRNGpUyYHFtZo2dn249aBLGRdvN5yaN6BeBHO3H2N8iosAp9gofgYU3J9BZuNgl3fA+73lp6WjD4C/gI2lff09PKD1GWwNHnnhQr3QenVpOLEtzLurm/Lg5ntyqgiaFtwRHIAO9KReuha/kCuElzttKI+hLh3sgUxM0V93BGly0FkLEzms7f4Mc6kMUsSqvxIiNbYZ8ZTylNOutltixbXkekYOA9jO8rswMTyivXwmMph6pMx3d0U4gFVEos5aR2dtpT5t7d4iHU4HpcZp0dWBFeNvFxkCI9wKozfGqskNV5mbmBzyCs8whbRNPPLh62YPeKZ90u9keirErYiH43lDPr/t1965tohFf/1mMZkeMJr2Xvm190LeuWtYsHsBSP8EgpkiLfbHicevtlw3Jcou8e0mHGgWqgmU7lzjaDc4iskAGn9b
+ kNOfzYij
+ Ptvtm0OvgJncnWfzT7taMe7Wt8Pfd2WWpI+Rn/dwt2rYdnxPdnfMKZId8RlSolRhAvbqUAQPKtAUxm1yZ41RoJiTcUGkxe6oCkP7Fpf3DEsphKLUfNsgyTW/XUIppok6xEeHMf8C2VSZtgP0M9jfKhaFmB4HeI+oO9j8JrS3scufocWvQI9mPSWYF4dAR62l9dd/vkTiaZj5fDnTQigOnKAelDsOCSYuIpN5qLL1Ya2luh41PFXBXKevPa81KFpQB6hCdLAY/bvu6WF7VuunkIuQmyym+m4TQ9vPi2lgt9xd+XwD/jVgRipp5kxsrrEAbGpuzhEJs6n8/1fECU3jRbfm0+YMmDMlrlle624jcGOA7l77d72PRWGl8Lqua7/iqsGuh5Dy8dkm1Dbr5KFhhsSj197IvuIC0osy4ZPI0HTjzFyIXLRVgUcNhwAryTWC0vCVjwlf+B54QvVpYKfiZ4BlsCBYyhP/sucxpt1j2KItireBZqGpbe/7rIWgLARV6PnyePX5dv/Kn5Vv/5rKYPvNE9HRC3J/ePiZX16BGqlf28ssl8u4emDdLPB2VRw/nGyCU04BW8CBD/BvKjHnj3cNqbk4YUaOSe/fEJKsV5dVBB+vNSKk0k+lPegvuaohy9QchJr8iEPp+AHYIy714hhOSKcN/+dR1mZi2
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,162 +100,231 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] The commit fixes a bug that users can see but has no Fixes: tag
-  (and no stable Cc).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [High] When gsr_interface is 0, ip6_mc_source() (net/ipv6/mcast.c) can
-  work on two different devices.
+- [Medium] IPv4 source-filter entries (ip_mc_add1_src()) and deleted-
+  source records (ip_mc_del1_src(), sf_setstate()) are now allocated…
+- [Low] The commit message says that on IPv6 "address configuration,
+  ndisc, the bridge and link events keep GFP_KERNEL", and it describes…
+- [Low] Socket leave and close now allocate the IGMPv3/MLDv2 deleted-
+  group records, and the IPv6 deleted-source records, with…
 
 --
 
-net: multicast: keep source filter state when adding a source fails
+net: multicast: account device records created by sockets to memcg
 
-This commit reorders ip_mc_source() and ip6_mc_source() so that the
-socket source list is allocated before any state changes. The new filter
-mode reference is taken in the same ip_mc_add_src()/ip6_mc_add_src() call
-that adds the first source, and device update errors other than -ESRCH
-are now returned. The setsockopt() callers also drop a membership they
-just created if adding the source fails.
+This patch charges IPv4 and IPv6 multicast device records to the memory
+cgroup when socket operations create them. That covers group records,
+source entries, and deleted group and source records.
+____ip_mc_inc_group() now returns an error, so an IPv4 join fails with
+ENOBUFS when the group record cannot be allocated. The IPv6 helpers now
+take gfp flags from their callers.
 
-> The device side of this was found with slab fault injection while
-> testing the next patches.
->
-> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
-
-[Severity: Low]
-Should this have a Fixes: tag? The user-visible bug is that an
-any-source membership can be left in INCLUDE {} and stop receiving the
-group.
-
-It comes from the empty-filter mode switch in ip_mc_source(), which runs
-before sock_kmalloc():
-
-	} else if (pmc->sfmode != omode) {
-		/* allow mode switches for empty-set filters */
-		ip_mc_add_src(in_dev, &mreqs->imr_multiaddr, omode, 0, NULL, 0);
-		ip_mc_del_src(in_dev, &mreqs->imr_multiaddr, pmc->sfmode, 0,
-			NULL, 0);
-		pmc->sfmode = omode;
-
-That code goes back to the initial git import. The IPv6 copy in
-ip6_mc_source() is just as old. A tag like this would let stable and the
-backport tooling pick the fix up:
-
-  Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-
-The following patches in the series make these allocations memcg
-charged, so these failures will become more likely.
-
-> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-> index 03138d1d850d2..da456f006f859 100644
-> --- a/net/ipv6/mcast.c
-> +++ b/net/ipv6/mcast.c
+> diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
+> index 1ed7192e7cd6f..eb48c940397a3 100644
+> --- a/net/ipv4/igmp.c
+> +++ b/net/ipv4/igmp.c
 
 [ ... ]
 
-> @@ -485,8 +478,21 @@ int ip6_mc_source(int add, int omode, struct sock *sk,
+> @@ -2162,7 +2163,7 @@ static int ip_mc_add1_src(struct ip_mc_list *pmc, int sfmode,
+>  		psf_prev = psf;
 >  	}
->  	newpsl->sl_addr[i - 1] = *source;
+>  	if (!psf) {
+> -		psf = kzalloc_obj(*psf, GFP_ATOMIC);
+> +		psf = kzalloc_obj(*psf, GFP_ATOMIC | __GFP_ACCOUNT);
+
+[Severity: Medium]
+GFP_ATOMIC includes __GFP_HIGH. Because of that, try_charge_memcg() never
+fails this charge at the limit. It jumps to force: instead:
+
+mm/memcontrol.c:try_charge_memcg() {
+    ...
+	if (!(gfp_mask & (__GFP_NOFAIL | __GFP_HIGH))) {
+		ret = -ENOMEM;
+		goto out;
+	}
+force:
+    ...
+	page_counter_charge(&memcg->memory, nr_pages);
+    ...
+}
+
+On this path, the only allocation that is checked against the limit is the
+socket filter list. It comes from sock_kmalloc(..., GFP_KERNEL_ACCOUNT) in
+ip_mc_msfilter() or ip_mc_source() and costs about 4 bytes per source.
+Each source then forces a charge for one struct ip_sf_list from kmalloc-64
+plus the objcg pointer, about 72 bytes:
+
+ip_mc_msfilter()
+  sock_kmalloc(struct_size(newpsl, sl_addr, numsrc), GFP_KERNEL_ACCOUNT)
+  ip_mc_add_src()
+    spin_lock_bh(&pmc->lock)
+    ip_mc_add1_src()  (once per source)
+      kzalloc_obj(*psf, GFP_ATOMIC | __GFP_ACCOUNT)
+
+In a user and network namespace, the owner can raise
+net.ipv4.igmp_max_msf and optmem_max. A single IP_MSFILTER call can then
+push memory.current above memory.max by a multiple of the remaining
+headroom. The excess stays while the socket is held.
+
+The commit message says the forced charges can leave memory.current above
+memory.max "for a while". Since this overshoot isn't bounded by a
+constant, does the bypass stay open for IPv4 source filters, only at a
+smaller scale?
+
+ip_mc_add_src() already rolls back when ip_mc_add1_src() returns -ENOBUFS.
+Would GFP_NOWAIT | __GFP_ACCOUNT here, which has no __GFP_HIGH, enforce the
+limit? Preallocating with GFP_KERNEL_ACCOUNT outside pmc->lock is another
+option. The same question applies to the dpsf allocations in
+ip_mc_del1_src() and sf_setstate().
+
+>  		if (!psf)
+>  			return -ENOBUFS;
+>  		psf->sf_inaddr = *psfsrc;
+
+[ ... ]
+
+> @@ -2392,13 +2394,17 @@ static int __ip_mc_join_group(struct sock *sk, struct ip_mreqn *imr,
+>  	if (!iml)
+>  		goto done;
 >  
-> -	/* update the interface list */
-> -	ip6_mc_add_src(idev, group, omode, 1, source, 1);
-> +	/* update the interface list; an empty filter takes the new mode
-> +	 * together with its first source
-> +	 */
-> +	err = ip6_mc_add_src(idev, group, omode, 1, source,
-> +			     pmc->sfmode == omode);
-> +	/* -ESRCH: no device entry for the group, update the socket only */
-> +	if (err && err != -ESRCH) {
-> +		sock_kfree_s(sk, newpsl,
-> +			     struct_size(newpsl, sl_addr, newpsl->sl_max));
+> +	err = ____ip_mc_inc_group(in_dev, addr, mode, GFP_KERNEL_ACCOUNT);
+> +	if (err) {
+> +		sock_kfree_s(sk, iml, sizeof(*iml));
 > +		goto done;
 > +	}
-> +	if (pmc->sfmode != omode) {
-> +		ip6_mc_del_src(idev, group, pmc->sfmode, 0, NULL, 0);
-> +		pmc->sfmode = omode;
-> +	}
+> +
 
-[Severity: High]
-This isn't a bug introduced by this patch, but when gsr_interface is 0,
-is idev guaranteed to be the device that holds pmc?
+[Severity: Low]
+Kernel-internal callers of ip_mc_join_group() reach this path too, not only
+user sockets. Is the commit message accurate when it says "address
+configuration, ndisc, the bridge and link events keep GFP_KERNEL"?
 
-In ip6_mc_source(), idev comes from a route lookup on the group:
+With this change, IFA_F_MCAUTOJOIN address configuration on IPv4 goes
+through here:
 
-	idev = ip6_mc_find_idev(net, group, pgsr->gsr_interface);
+inet_rtm_newaddr()
+  ip_mc_autojoin_config()
+    ip_mc_join_group()
+      __ip_mc_join_group()
+        ____ip_mc_inc_group(..., GFP_KERNEL_ACCOUNT)
 
-That goes through ip6_mc_find_idev()->ip6_mc_find_dev()->rt6_lookup()
-when ifindex is 0. The membership loop, however, skips the ifindex check
-in that case:
+On IPv6 it goes:
 
-	for_each_pmc_socklock(inet6, sk, pmc) {
-		if (pgsr->gsr_interface && pmc->ifindex != pgsr->gsr_interface)
-			continue;
-		if (ipv6_addr_equal(&pmc->addr, group))
-			break;
-	}
+ipv6_mc_config()
+  ipv6_sock_mc_join()
+    __ipv6_sock_mc_join()
+      __ipv6_dev_mc_inc(..., GFP_KERNEL_ACCOUNT)
 
-So pmc can be the socket's membership on device A while idev is device B.
+Other in-kernel users are:
 
-If B has no entry for the group, ip6_mc_add_src() returns -ESRCH. The new
-code accepts that, but it still switches pmc->sfmode and installs newpsl.
-Device A keeps this socket's old EXCLUDE reference and never gets the
-source.
+- vxlan_igmp_join() and vxlan_igmp_leave()
+- join_mcast_group() in net/netfilter/ipvs/ip_vs_sync.c
+- enable_mcast() in net/tipc/udp_media.c
 
-On leave, __ipv6_sock_mc_drop()->ip6_mc_leave_src() runs against A with
-the new mode:
+Their group records and deleted records are now charged to the task that
+configures the address, device, sync daemon or bearer.
 
-	err = ip6_mc_del_src(idev, &iml->addr, iml->sfmode,
-			     psl->sl_count, psl->sl_addr, 0);
+On IPv4 these callers can also get the new -ENOBUFS from
+____ip_mc_inc_group(). Before, the allocation failure was ignored and the
+join returned 0. Under a memcg limit, these can now fail:
 
-Wouldn't that either return -EINVAL from the !pmc->mca_sfcount[sfmode]
-check and leak A's EXCLUDE count, or decrement another socket's INCLUDE
-count on A?
+- inet_rtm_newaddr() with IFA_F_MCAUTOJOIN ("ipv4: Multicast auto join
+  failed")
+- vxlan_open()
+- starting the IPVS sync thread
+- enabling a TIPC bearer
 
-If another socket already created an entry for the group on B, then both
-ip6_mc_add_src() and ip6_mc_del_src() succeed on B.
+The behaviour itself seems reasonable. Could the commit message mention
+these callers and the new failure mode?
 
-For example, take an any-source membership on A and call
-MCAST_JOIN_SOURCE_GROUP with gsr_interface 0. The join returns
--EADDRINUSE, so drop_group stays false, and then this runs:
+>  	memcpy(&iml->multi, imr, sizeof(*imr));
+>  	iml->next_rcu = inet->mc_list;
+>  	iml->sflist = NULL;
+>  	iml->sfmode = mode;
+>  	rcu_assign_pointer(inet->mc_list, iml);
+> -	____ip_mc_inc_group(in_dev, addr, mode, GFP_KERNEL);
+> -	err = 0;
+>  done:
+>  	return err;
+>  }
+> @@ -2477,7 +2483,7 @@ int ip_mc_leave_group(struct sock *sk, struct ip_mreqn *imr)
+>  		*imlp = iml->next_rcu;
+>  
+>  		if (in_dev)
+> -			ip_mc_dec_group(in_dev, group);
+> +			__ip_mc_dec_group(in_dev, group, GFP_KERNEL_ACCOUNT);
+>  
+>  		/* decrease mem now to avoid the memleak warning */
+>  		atomic_sub(sizeof(*iml), &sk->sk_omem_alloc);
+> @@ -2923,7 +2929,9 @@ void ip_mc_drop_socket(struct sock *sk)
+>  		in_dev = inetdev_by_index(net, iml->multi.imr_ifindex);
+>  		(void) ip_mc_leave_src(sk, iml, in_dev);
+>  		if (in_dev)
+> -			ip_mc_dec_group(in_dev, iml->multi.imr_multiaddr.s_addr);
+> +			__ip_mc_dec_group(in_dev,
+> +					  iml->multi.imr_multiaddr.s_addr,
+> +					  GFP_KERNEL_ACCOUNT);
 
-	ip6_mc_add_src(B, group, MCAST_INCLUDE, 1, source, 0);
-	ip6_mc_del_src(B, group, MCAST_EXCLUDE, 0, NULL, 0);
+[Severity: Low]
+Can this charge fail when a socket is closed at task exit, so that the
+IGMPv3 leave report is never sent?
 
-That removes the other socket's EXCLUDE reference and moves B to
-INCLUDE {S}. MCAST_BLOCK_SOURCE with gsr_interface 0 likewise adds an
-EXCLUDE count for S on B.
+GFP_KERNEL_ACCOUNT has neither __GFP_HIGH nor __GFP_NOFAIL. Once a dying
+task has passed OOM, try_charge_memcg() returns -ENOMEM for it:
 
-ipv6_chk_mcast_addr() uses these device-level counts to decide local
-delivery:
+	if (passed_oom && task_is_dying())
+		goto nomem;
 
-	rv = READ_ONCE(psf->sf_count[MCAST_INCLUDE]) ||
-		READ_ONCE(psf->sf_count[MCAST_EXCLUDE]) !=
-		READ_ONCE(mc->mca_sfcount[MCAST_EXCLUDE]);
+task_is_dying() covers PF_EXITING and fatal_signal_pending(). An OOM
+victim with MMF_OOM_SKIP also fails the charge. In either case:
 
-Could an unprivileged socket use this to make another user's socket on B
-stop receiving the group, or the source S? The later leave goes to A, so
-nothing seems to undo the changes on B.
+ip_mc_drop_socket()
+  __ip_mc_dec_group(..., GFP_KERNEL_ACCOUNT)
+    __igmp_group_dropped()
+      igmpv3_add_delrec()
+        pmc = kzalloc_obj(*pmc, gfp);
+        if (!pmc)
+            return;
 
-IPv4 doesn't appear to be affected. ip_mc_find_dev() writes the resolved
-ifindex back into imr, and ip_mc_source() matches pmc against it.
+IPv6 behaves the same way in two places:
 
-The commit message describes the -ESRCH case like this:
+- __ipv6_sock_mc_drop()->__ipv6_dev_mc_dec()->igmp6_group_dropped()->
+  igmp6_leave_group()->mld_add_delrec()
+- ip6_mc_leave_src()->ip6_mc_del1_src() and sf_setstate(), for the
+  source tomb records
 
-  "Return an error from the device update except -ESRCH, which means that
-  the device has no entry for the group.  That happens for example when an
-  IPv6 request with gsr_interface 0 resolves to a different device than
-  the membership's, and such calls have always succeeded."
+Without the deleted record, no state change report is queued. Routers and
+snooping switches then keep forwarding the group until the membership
+timeout.
 
-In that case the membership's own device does have an entry. Is it
-intended that pmc->sfmode is switched on this path without moving the
-reference on the membership's device?
+Two cases would hit this. One is sockets closed in task_work during
+do_exit() of a task whose memcg is held at its limit by unreclaimable
+memory. The other is an IP_DROP_MEMBERSHIP caller that is picked as the
+OOM victim.
+
+Before this patch these were small, uncharged GFP_KERNEL allocations that
+in practice did not fail. The commit message says a deleted record that
+cannot be charged is not created "as already happens when its allocation
+fails". Isn't that path much easier to reach on the leave and close path
+now? Is this trade-off intended there, and could the commit message say
+so more directly?
+
+>  		/* decrease mem now to avoid the memleak warning */
+>  		atomic_sub(sizeof(*iml), &sk->sk_omem_alloc);
+>  		kfree_rcu(iml, rcu);
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205081856.2229881-1-x-professor%40outlook.com
