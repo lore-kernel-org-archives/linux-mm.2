@@ -1,149 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E223606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:59:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F574606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:02:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QTxttrhP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+XqEfAL
 Received: by kanga.kvack.org (Postfix)
-	id 6B4B66B05B4; Wed,  9 Dec 2026 11:59:49 -0500 (EST)
+	id 6E0DE6B05B3; Wed,  9 Dec 2026 12:02:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 68C1A6B05C3; Wed,  9 Dec 2026 11:59:49 -0500 (EST)
+	id 66AF56B05B7; Wed,  9 Dec 2026 12:02:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5A20E6B05C4; Wed,  9 Dec 2026 11:59:49 -0500 (EST)
+	id 55A666B05C2; Wed,  9 Dec 2026 12:02:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 336526B05B4
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:59:49 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 953D61C3C61
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:59:48 +0000 (UTC)
-X-FDA: 85525056456.25.35C2075
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 95056180011
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:59:46 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=QTxttrhP;
-	spf=pass (imf24.hostedemail.com: domain of glider@google.com designates 74.125.82.50 as permitted sender) smtp.mailfrom=glider@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=reject) header.from=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796835586;
-	b=sWk/7RY3V811h7hIrW7CKazd4Gl5Sy4AaitDntkD4a60Bvy291vzBiQxWuwsF6VLnQA1LC
-	JZZ3mEHm1I4Q+LiA0zkWb5dlw279oEm5XbCOPnUQP46ZVO7J1TeG2NUyNd/hUolAxq9kJH
-	7VkPCFbQaKwxp5v9GopglymGMfK+9k8=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796835586;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id DA8366B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:02:32 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 64E88404AC
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:02:32 +0000 (UTC)
+X-FDA: 85525063344.06.6719499
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id A7F8520011
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:02:30 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F+XqEfAL;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796835750;
+	b=wZOtHlLqUBymlKHiWnWGivJzGGdBn/wkEINGqu2WmmH3OObvTWG5IFS8NpVveX3re40flS
+	CKTybW9PQawaTAlaCTSP9UWkuoGCVC9b8pQ28PVn0UaxvXk3F5CRfLxDIQz589sAinNBvH
+	YKI9rWIR9MJvXvDfwJ0pOEkkKnhcS/Q=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796835750;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EVsufkOOHvliabjABADCe90c8a04A9BKfgXwQw2WtUQ=;
-	b=LIssDPFVK3bPILKnSdfZ8mYEIyRS60kf3LRd58eMQxV3w9YBsFDGOLw5fmuIcfm+T1zMph
-	pMcaMw/clZN0mIhj92VyfhNk5kG4Ub+hHMCS3ugEuZu6HqjpqBM77M67Kjko+DNevqJGk0
-	plXZCv9H/PnlGL8X8fAreN82NkqEwHk=
-ARC-Authentication-Results: i=2;
-	imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=QTxttrhP;
-	spf=pass (imf24.hostedemail.com: domain of glider@google.com designates 74.125.82.50 as permitted sender) smtp.mailfrom=glider@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-15ea896ddc8so1608875c88.0
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 08:59:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796835585; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EI+4dkZxjoLG52iAdyUCS0DieCPuDW7C/tGyfCYx1lJd7h6W71DTI6Nm9Z6+rjNpp2
-         l2u5tdFSKPf8+ghFw2YqwJC7deMHglED6HHTSkD6YWPxvlKZhFFqxoN6yA2cea2EzLVt
-         TwP9ztl19sQMw5KP8T7XzxUD35Oz5oYPerOk9NJrgfRq/kSlUOqMVWfzvc+NTMqSFjmp
-         Wzr8kjKofy8rGkgfXev4W8EP6J2DdOwdcRPTFcVr9Gq1buFO/LzRZ86oMvGSwAmnLatM
-         tS/yw81YPsnAy3Bd3UzEjf7GH22bBEHn5Sd3nZwfnVx6MFCs1Hi56yqWuKATZwCvzRz3
-         1KQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EVsufkOOHvliabjABADCe90c8a04A9BKfgXwQw2WtUQ=;
-        fh=mzC4LIrqJBSR7mdl1VEaqIugHBw88onwEVUHByyOmXU=;
-        b=l01ndTREowNCp1TRcrI2HDb/sMunlKDOYM7TRj7xGGgTszQrAzZF13ctrKCkg41OvS
-         VVepvcZ0X5CfqERfN9ltf0rXBx7+y6w90erXcUNQ+++FrpkLSIFxNywCjjwtL0lfKQRG
-         PoWnRtmZqQMEa4qxRK0N1lJK3XVJenTzpqojuKV02YNQcO6L09gh9h/jnsrpidfDQO3K
-         Ex9LX2x8BSfSd7RlUseOtGoCF0YCduALelxV/5CrRF2ljoGlS2ledqS0LqcPiCNnME4M
-         NqZWdUtaXeFwJj80j8jz9YxUWSTPiQdMRUCu4gzjX0mnk+djVI3c2XD0Gnu7DU5k5IbJ
-         YAuQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796835585; x=1797440385; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EVsufkOOHvliabjABADCe90c8a04A9BKfgXwQw2WtUQ=;
-        b=QTxttrhPpTLFqHK0MMzL0HzedHle8A5jav+5b7DlZR4K4N1R105sb0Byn6e7/tJmhO
-         QOMm16OjCFiAkkcD8uBFq7mYj2gXT8YJ/cbYG9z9ssIb/hWBFd9i1PL7cjClG0WrVane
-         DhHtdJ6+T14Lu686nszi7GgiSpiXP+u3Y0nAGiGjePa30OLArHL2AMOG7oCwCNJVQ/Eo
-         CPpRlNFRD/H23y38ge3uSPrmtMRCdmC41q3tCEwxNRciB6ld5bvd12mB0swFn8t88XWV
-         9iKyB3rwCbAFu3AD/Msu29/gMkd1JlTIBlMfp2hHcxdABKxfRsTQdNpoWnD2wAEyDHT1
-         neAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835585; x=1797440385;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EVsufkOOHvliabjABADCe90c8a04A9BKfgXwQw2WtUQ=;
-        b=BW1uIxbPOKkwwA3UVKZYmOylwySV+eHlFOCo9oG9D4O54//YtfNPMh1xJRM+V8a8Hw
-         0SuDs1xFwD8KYOfPg0gKkzgZ8ROFA0sKc58mCMsu3UxLHb3A42Om0+S5QKnaLD3rfHBu
-         UT39WRjUu7cQbRl9uEmy9AM1XRsWc8Xn96zt2jape0fgc85cXA+O8wn7oSnosvkeRH/4
-         3FNn5jWyBe8JagfAmbZ4RE4srTY1Iv5yjs58jhy31uXLFfPt+3yO/XkOhAfs6zNPTlQJ
-         fTQHXQ1RRoi7NFbmEyvDUXCM46QnfOIvJjE1+J/bYaUOm6OmuIPWynvLgRhibrk/PnsD
-         5deg==
-X-Forwarded-Encrypted: i=1; AL+hErG8RFCCcFAqAulIPKIlCUrdao2WGLLCqr6l5LJ7PXHk8Kdy3rU2Xl/6xG+1eI6lS4J8QfWPTdqdTg==@kvack.org
-X-Gm-Message-State: APuU4Z/H+r38E4Srbjnm9S3ROziuV7igorXiX7YepamNwC4EgHm3n16g
-	K4/TA4BdJzNoRAsuF02iuxjpmDqGVjGSrA7c9XTbvBwXNI8X87AlN1fVte/ThlSlIxx3ff8c8RR
-	XeiwLXMu3+KLZSYEIKR2o0hpKfQQ0nm9gVwS5n2IZ
-X-Gm-Gg: AZFdTZecWVfbsAWtpSZbIj9JJ8Dx/rm5u16GUWAUGFj6MqMVQGH0vOZ5ddXlSPRTRjB
-	MMkhxIQWZyUlIsIHCt73H1X5qXxozTWRaIOCMrEyszI+1GbP9lwiT8eHUCrsHtiGQMh9ud+8ArU
-	yrWPLX08bdhNl4ssIkiDGNjrDzkB5Y7ZFq6oRLfpW5PRiS4lX3HydcHVWh/0kcAv2BPQNqWeuDd
-	TrGdtaZSzbbTPuwjBlMzg7vUP23SyR7FKXrf2iqUXp852vjnxBlyPUWN62keGZ9/fEwzvSaMqT3
-	2dAK5a7wPZL/rcC0kK0r5dRXrUDnNyYbwPyVpCzGAoa2YO3AmM0FkGoTnOcB55jFK0LhZfyydJl
-	dXszF5j4zcccDFn+1+Rf4/DaN1wESvJ04BLj4zdYpeVUX+vT92YNQFI7u4aT1nJiMhGFlDhNVRi
-	ZN/0f8rzkvh46Cpt1cagESqVuubHqI6sHj6vn0
-X-Received: by 2002:a05:701a:ccd8:20b0:144:fa57:c617 with SMTP id
- a92af1059eb24-1b5fe888bc2mr2621244c88.34.1796835584307; Wed, 09 Dec 2026
- 08:59:44 -0800 (PST)
+	bh=cL6BVHC4kZ4Z5/r+xRwQyvu0lGktmGnaeMArjAiQyTM=;
+	b=y1+cJdMbB1ff3B2kq5huz8ETeP8/LSA2+uorLzKYU6QkKzBk2WsvTf4UIOZUt/hNlRYyIb
+	O8yJJmpOw2XirKsMuNtXvHhqwi9jo2Fg1QTkxQS+GFOKGOj7foDaVj/GEFS4UuX7AKiM5s
+	CLO4OeAhTZ9g1cUiLHi9V2WCIUanUPQ=
+ARC-Authentication-Results: i=1;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F+XqEfAL;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id DE88740452;
+	Wed,  9 Dec 2026 17:02:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C1711F0092B;
+	Wed,  9 Dec 2026 17:02:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796835749;
+	bh=cL6BVHC4kZ4Z5/r+xRwQyvu0lGktmGnaeMArjAiQyTM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F+XqEfALCwvMw82eEJjjiJ1bIRti7VPg/pTfddZ4gaSQFD5gnKo5WaPxWdZfGUSjS
+	 yXSxHZHA+Zwm5f7LSUx+LAevFm8gdSp0e6GLIJFFyxmLGUILjkP2+fUw8wUmn+anvL
+	 A3eProakOO003XzQitv5Pz+AejT2mRma/FuSIwYi66Nij/50o8byrNmY8PuvEcwdeo
+	 FC9Mz9jFwZDIXNJ4s61wNVoBgvCaVa4ZCh/aRh4RZiaRnCMtEdw55KiJ4FlqZfzL4T
+	 cu2agSyPuXlDKaWbONgMbUBv0UxgzMNRc4RGPAM8irD+yf+cKJHRw6aWMzQkWftGIi
+	 j3JDrPes+DEfw==
+Message-ID: <sashiko-outbox-259224@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND v2 3/4] mm/slub: copy only the requested size in
+ kvrealloc()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sang-Heon Jeon" <ekffu200098@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Harry
+ Yoo" <harry@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>
+Cc: "Christoph Lameter" <cl@gentwo.org>, "Danilo Krummrich" <dakr@kernel.org>, "David
+ Rientjes" <rientjes@google.com>, "Hao Li" <hao.li@linux.dev>, "Jose A.
+ Perez de Azpillaga" <azpijr@gmail.com>, linux-mm@kvack.org, "Michal Hocko" <mhocko@suse.com>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>
+In-Reply-To: <20261209-slub-calculate-sizes-dead-return-v2-3-cb6b2be5e5db@gmail.com>
+References: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
+ <20261209-slub-calculate-sizes-dead-return-v2-3-cb6b2be5e5db@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203092728.157806-1-hao.ge@linux.dev> <20261203092728.157806-3-hao.ge@linux.dev>
-In-Reply-To: <20261203092728.157806-3-hao.ge@linux.dev>
-From: Alexander Potapenko <glider@google.com>
-Date: Wed, 9 Dec 2026 17:59:07 +0100
-X-Gm-Features: Aa3M54rLiUkN3zoX596FJKm4Fq0ErjgtMKEP60HnUg8Fk5OCFHP_zCxq1VNK51g
-Message-ID: <CAG_fn=Xde25JscXTXTMjMAOKJySOtUFGYxeYJdhEtngq_Tax5g@mail.gmail.com>
-Subject: Re: [PATCH v6 02/10] mm/kmsan: undo the shadow mapping when the
- origin mapping fails
-To: Hao Ge <hao.ge@linux.dev>
-Cc: Suren Baghdasaryan <surenb@google.com>, Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
-	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>, 
-	Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org, 
-	kasan-dev@googlegroups.com, linux-mm@kvack.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 17:02:28 +0000
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 95056180011
-X-Stat-Signature: xrjefhrt7qxm1qu99tkd8gjxcx5jkjya
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Rspamd-Queue-Id: A7F8520011
+X-Rspamd-Server: rspam03
+X-Stat-Signature: yacfktx83zrcqdhp6ah5c8dkenk4c4jg
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796835586-19429
-X-HE-Meta: U2FsdGVkX1/YGKl5jalhLSkx4cUe6QTrrzB7VGtfh1M41FNT3rZc6JonylVmnDQbz4VwkSlkIpjKDrQFTIbKjbhUWgxyoPxWQGt6oG3fjrFtpvAk//YzALznz7loHTNGtZlbSo6T4WIFFC2QGDzgBpIpr8ReaPwufYcMsYysl73OSqv1SQuYWNCeetbySryf3BcL5VoxuswIVVaGBnNUOKpRRSTJXBww8MygGdOoBa3WT3+uPajhSvhSF5qxt1ft3IakPXoYMMiEGYPaVQCZwQ+iQ1jZ8mkih83YMzyiv5E/ZPsc5FccKGgA5NERnC56gGvXhjkQYGrb9P21dC0adjZuF+WvW3YO3x5DZRQUcKcnu0X6AC5nLr9T6ZhPW/7+EwGsoXkJ+HB0DtkQegaiAThw9FZaAIlc450zphOx3WaT44xz9amZHfzYwK+jBayFynvO9piszzX7sMMVT/aEj9RrYajR2aG/2NwwnQFaEv2aoxEwIzwEe2WyRT/LZkn7QCyhj5LwkpjLrpiRUoedfKvAoCiF1KBO/4QF6TOzn2iqvLV3ekZgkGnrV0afk4/gtGbT17GZ9jPxXqIJv8poaMEDbfzYpiawQkFMDPqyIOz7EuSfiT8cGTdZ6JR768UlXLEkAPVB4jnzkChLDMCicD0Ugd5dzY/pnrLEPo4TfhtZPcF9BSDtMkuYbMY3QNVfmQSSHfJ+1A32POrkvc0+4Va1Nv/Sq7ySv+UJkvYZedORba0xjn4BxYLUgqPE4ZFBCPKc4aN4rKlXnWmPFQWpQ7uvweeIyqsJMpvb6VMXsglvfxhMiBNKpGnXLJxExQPTCG0ZJd+iGLmInuP4ijgRcYG8mXmpZ7bZr09o8wWGK0q8mSmSGIV9JJ6Aqr3kYTgVLlsev708rgvbsNo3n0+JZdJb5Rdt6lONDDCM+2BgBPGyUAicljTBbano5LtAcVYnDSk7v71VBaixkaR2ak3
- dl9fRuny
- WiJig/s8nvFYFON/6rlMrr7uO2f4Y/b3BQEux+Itqm7vy4IfN525mTevI1Is14IQ0oVTaokZ6Tam4LsHll2FHzSN8mNce4JSaFCUHBaEjJCLpjJxL+ircM+O6Svix0RIuuYq7elxEnWCQGjeIQkon0ahZ1lLEkBAJvqEtqegFAY30j7p0ylBbglUmLL24YDvv96uVkbA4sALfJlgJ4SAY20gt0TdROsf907fwFvsaQCf7ZOiIG/AS2b8/0iAYx3m03sGtFjJu6qiSOLOhvgmo3uf//J0NDOhxBuE2aI5vhKStzmpnztAmGALcq1BM7rbFAzQ0uUQK3sGBrNqAIWS6hacSPJu/BZMUvmWT83BEa3zU2/4OFoyNnb7+egzWhkPaBuo5wAAfO4T/EE83MdMIkxH8uPzMa0V6MUkU9Qpi3rCugv4oy0ZW8CqNgU2IuFRVDlL1HnvPEVjZwtoNaRsFBYY5hxSc8rKQx4WinTfGfghEQ64BfhYLhm28d2C89UU3u3ckrgNiojrUExPttY30WriGwVXPJOWwXhZyrDOGbb6LX91FnhHpfd8rZbmE2WJHKNa/JcCMImPgeCM=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796835750-551547
+X-HE-Meta: U2FsdGVkX183ZP06tL/M87gxwdASw6n/twgh+9FPgSQGNZOBBLEcL94c6q6+qhWoVNplpl1Htw7Hfqrwv8HqmtVI/50UNkqiu1pRbmNQKA3MxjY9eZP/1ItoQ3W1V9eZKlSgBb+u62kS7h3bsUBl7OgZme/SB98c3poukMTxgftDjOcilKRFsUvQQo9MMhjxt8BM4Sq5gVn8BLrDAGkMSrDN6dREP0pifnwZaIn/sGXoa58mEuP1JVCkb7wus8pEPrSE+K4zBoDpfAEtBqeJ32tdNP+Zvhmh08wbm3TNPXxFQhtljk0EiGovnkCKnwNwlLCbAbeF5DnrnDQ17pnB2AAZ+gK/PxMIvX8fqhM3qXwhlqtyL3IZLdoHyhYuXv5vUEofNfarwzDAaeTfCfIWuOowl03bv7eiUWoLMSkXEnC4U0qiIHH2jm0KX1CkcM2hH6SqZROBIx8I601aj8ziF+Ljwwy+WLobzWqg40h/CUc8g+AgAfCx+ibN3x3YmS3Ida/oHezVpFS0j0XXJJdZ8ntSyYyiSif92ksI+oqMtlD+rGICfWM+U4dogUepxxjI0uy5AV89lhBPUWXk/+ZtpEhuj80ykFhm3BXs0ajLigFFZ2MZqudylFcieCYVpcf419xtk3pVC5S3Tb7GruvPeF8Nbk7TBO0DnvWKa3goYNQpHdtXRlvWse/2AfdnZjisSLbRyn3SbETtJpNw7flRvGfRcwYPDpwVXPU2Y0AVk+WbG3QzeZx6GVEjwgYKfypxRxe8eOVWiRIQbUFGh1pJWhZkE44kBB7PE2gEruJSOt17bkW+sQRHSpDxlm2RpYALcemfRH4LnSuZng89/oGku4LZ8qrIrYA7itHyByH62AAsP8gN8++tfdlw1hlbsfsHJmdJhuS0SsSkiVkqMQbM8T3EKbU6lfNQWykAst8LfcNn9XbJO2P/iBZkzxKo80Vf1gSoB/wLIx79cZ0abPK
+ 8u3iRgoR
+ pOMuDQMgXeXRDK2bEzqiTKCGGw/uPOtkwsevZZs9vqwspxPaqL0tWHJzVs/XaTOCCT+Xc6m3OhWX4jB+WzgyYn1I5v4cwNjiMIEodJg4G75eUqChj7QZcGzJ80HdrF5+W/lvoY1jBQ/TyhU/kHlyk+oIrj/DvK+wjrbOPI1Bcyyj+6Ul9azg2QopJchHPYiZH+Db465oxKzxm0jQJ26QT+RqG7suxbFGJLFgKLYnEsksbr3yhuD8aFLSVewVVtGHj+Kkpn5T5gp32/3RMTVuLA8GXem1Zt8qkf6AGZKpCYZuY0mu9icWlubmeDpRsge53bYEhhs+k0UeYqOavkcjHAjvsWIyPySI+oLAHONa2bXkQKn06ATFWucNEybGe/q+aE1nMbHq/UXSzIYPQPUXFZ8lGMo8jpRmF/OWPHTy9PDags+Q3v4lt3z2fiESk+d8xa7Q9QK53T3UnIkd/LA81MnnlCOzGm1IKqCkJCNO182X0dPd4zFKthDTcnRX10zOfS5v5EF9m6XLaxvOH54VhOy/zFGtyELFRv3BhO09yp5I5B4w1/wJrlYuxHUwaI6ATiIePJkzWIsLuQ0UIR2rqnyxroDRBKVtCM+7tIURhzYf6iIbkhfrl6PyFsftMraijrcJgCiGWx/e17Fjt3rW86nCIvsmxqRi5TIJo9oez7Av69IoTMnq6T2nPyE7MXtgjkrz7VPrLEOBI56frVxaQmT+YXyBiaJ1hpjFTC6Xf1ZaIGaETgJ302mHZeS31T4LLo+tQq/Fvx5Vxl77UzvoTzVt0Ow==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,43 +100,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026 at 10:27=E2=80=AFAM Hao Ge <hao.ge@linux.dev> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/slub: kvrealloc_node_align_noprof() drops
+  kasan_check_byte() guard
+--
 
-Hi Hao,
+commit 5f50febd27e53311ec4acf4542f11bb33db7b899
+Author: Sang-Heon Jeon <ekffu200098@gmail.com>
 
-To confirm Suren's reply on the v5 thread, skipping the metadata TLB
-flush in kmsan_vunmap_range_noflush() on the lazy-purge path is
-intentional. Vmalloc shadow/origin pages are permanent per-page
-metadata (we do carve them out), and kmsan_vmap_pages_range_noflush()
-flushes both metadata ranges at map time.
-(FWIW, kmsan_ioremap_page_range() is missing a matching post-map TLB
-flush when ioremap reuses a lazily freed vmalloc VA after a small
-INVLPG purge; feel free to send a separate follow-up patch for that if
-you'd like, no need to add it to this series.)
+mm/slub: copy only the requested size in kvrealloc()
 
-> kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
-> the origin pages. If the second mapping fails, the first one is left
-> mapped, and the callers do not roll it back. The next vmap of the
-> same metadata range hits the stale PTEs again and fails with a
-> WARN_ON() and -EBUSY in vmap_pages_pte_range().
->
-> Undo the shadow mapping on that error path and flush the cache and the
-> TLB for the shadow range.  The mapping may still be cached even though
-> nothing accessed it, and Documentation/core-api/cachetlb.rst requires
-> the cache flush to happen before the page table change and the TLB
-> flush after it.
->
-> Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_page=
-s_range_noflush()")
-> Cc: stable@vger.kernel.org
+This commit factors out realloc_orig_size() from __do_krealloc() and
+uses it in kvrealloc_node_align_noprof() so the fallback path copies
+only the requested size rather than ksize(p).
 
-We need to consistently CC stable on all the dependencies.
-I think it actually makes little sense for these patches, as KMSAN is
-a debugging tool, but feel free to keep the CC.
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 8e6e900fc39ba..187d43372d0c8 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
 
-> Suggested-by: Suren Baghdasaryan <surenb@google.com>
-> Signed-off-by: Hao Ge <hao.ge@linux.dev>
-With the stable tag sorted out:
+[ ... ]
 
-Acked-by: Alexander Potapenko <glider@google.com>
+> @@ -7272,10 +7284,10 @@ void *kvrealloc_node_align_noprof(const void *p, =
+DECL_TOKEN_PARAMS(size, token),
+>  		if (!n)
+>  			return NULL;
+> =20
+> -		if (p) {
+> +		if (!ZERO_OR_NULL_PTR(p)) {
+>  			/* We already know that `p` is not a vmalloc address. */
+>  			kasan_disable_current();
+> -			memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
+> +			memcpy(n, kasan_reset_tag(p), min(size, realloc_orig_size(p, NULL)));
+>  			kasan_enable_current();
+> =20
+>  			kfree(p);
+
+[Severity: Medium]
+Does replacing ksize(p) with realloc_orig_size(p, NULL) drop the
+kasan_check_byte(p) guard on this fallback path?
+
+When a caller passes a freed or invalid non-vmalloc pointer,
+__do_krealloc() rejects it via !kasan_check_byte(p) and returns NULL.
+kvrealloc_node_align_noprof() treats that as an allocation failure and
+falls back to __kvmalloc_node_noprof(), which can reach this memcpy().
+
+Previously, ksize(p) checked !kasan_check_byte(p) and returned 0 even
+under kasan_disable_current().  realloc_orig_size() omits that check,
+so it now reads page and slab metadata and lets memcpy() copy freed or
+out-of-bounds memory into n while KASAN checks are suppressed.
+
+Checking !ZERO_OR_NULL_PTR(p) && !kasan_check_byte(p) before falling
+back to __kvmalloc_node_noprof() would avoid both the unguarded copy
+and the fallback allocation and kfree(p).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-slub-calcu=
+late-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com?part=3D3
 
