@@ -1,99 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D36E606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 12:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77B49606A6BE
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 12:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAoOwNO+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M690FaBE
 Received: by kanga.kvack.org (Postfix)
-	id 486406B05B3; Wed,  9 Dec 2026 07:15:03 -0500 (EST)
+	id 888066B05B0; Wed,  9 Dec 2026 07:19:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 436936B05B4; Wed,  9 Dec 2026 07:15:03 -0500 (EST)
+	id 860416B05B5; Wed,  9 Dec 2026 07:19:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 325436B05B5; Wed,  9 Dec 2026 07:15:03 -0500 (EST)
+	id 79C0B6B05B6; Wed,  9 Dec 2026 07:19:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id AB3E26B05B3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:15:02 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 4830D1C39D3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:15:02 +0000 (UTC)
-X-FDA: 85524338844.25.9652A4F
+	by kanga.kvack.org (Postfix) with ESMTP id 549F06B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:19:50 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 511D21C3860
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:19:49 +0000 (UTC)
+X-FDA: 85524350898.26.88DD653
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 8A0C2120005
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:15:00 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kAoOwNO+;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf16.hostedemail.com (Postfix) with ESMTP id 7CC0A180015
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:19:47 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=M690FaBE;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796818500;
-	b=N/yxPWe7sUPYzrV8Z3anv8iXvDksJjGa/aFzIZ2Dj3ufArP+cJTe9ZhJlEHslugVesAYsL
-	94XUJ09AbFlmdokG63pgm+a8IF9scrV4JHYhhBDII2M4p8o1yaTTDJPUDab6su7ENLeIS+
-	w4XU9l4kJyVVYkWAzxYs2DiIMvXIGLE=
+	t=1796818787;
+	b=j19r9lxXm6f5W33WhkYu5SNJZ4+KEPmQI3/zQSupDlKIhFaC3Pw1FcuvApFyqprBQhFjM3
+	2EH2ADt8aHVics2WmTWrGkIUsloNh105pSPMrnWsBc7lv8pFGGZQl97sX8DmjZVxjbZHht
+	xhXXAvn2nVVDye0FIwRv00YmTUYw2eQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796818500;
+	s=arc-20220608; t=1796818787;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0Yn7gA8KA92X1F7BvBxrZFOqgYT9cuYi7mnQlgdhcAY=;
-	b=Ev1rG31x80KU+VVRVPies8YjQBX1YKQNDUyyGpXdtiiDklk7jUN25Zenz0gPtYjnco+RAU
-	mUl815w9fQBsSrNIsE2nEmQ25JOU+KKjsZ39AfRyL7pnvoor+XUYxfKTybbM0BYPDL7I3G
-	L45pPI8oMCN09acxggwvEeZAvwwEBYs=
+	bh=iBpNB+SlVHt7yIqIgrhF+4iKpwgkDVQLXZWPImuMPjA=;
+	b=ujg0qXmlMJgvQWTy0hQDsZlUgo8iXJ6rE7xdSjhcjicyMNCe5lXv0FQq+G0lhfLeTbO+rI
+	CJpidFxyyGHUADXcNw5aA51Fg0C5yBn48gZWf4gPAW52X2/cTBU+ei2RanKu8VR8udAQwT
+	fblmgKDZnEHvYSGzYOfNYPApnspkYYw=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kAoOwNO+;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=M690FaBE;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B12774016A;
-	Wed,  9 Dec 2026 12:14:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACA001F0092B;
-	Wed,  9 Dec 2026 12:14:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B751640DCB;
+	Wed,  9 Dec 2026 12:19:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EE8F1F00936;
+	Wed,  9 Dec 2026 12:19:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818499;
-	bh=0Yn7gA8KA92X1F7BvBxrZFOqgYT9cuYi7mnQlgdhcAY=;
+	s=k20260515; t=1796818786;
+	bh=iBpNB+SlVHt7yIqIgrhF+4iKpwgkDVQLXZWPImuMPjA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kAoOwNO+4IjUZo95aFF5n2rx+iT+oOa4hHohoSliZK/tXAediWYJCu6z8n5f0yCM3
-	 8S0mPKg8c3qFIxPFzG3IEkp5UQPMpJi4mGGvpHj9cfzuImfX+ZYb3zFf8c4TIaqkh6
-	 mDo3hhJuL93E6SBrENE6WTQfrUUGE8DvX6vBTSpsuAWek1sxNCPmqh//PcAaG8XZGf
-	 8vWEgUbtK4DOCc1kFY8YRDUukBJ9cS2e9c80xvsv61FcYE/uw9W1yXQca+i3zDSi4k
-	 uYFPLj+ArqpxgMw1B6yvvz1hYQZX8DUG2O+lI1oyk01saDyF06kNUmh8pbgFfQ9fbY
-	 2nOrteOxzyGmQ==
-Message-ID: <sashiko-outbox-258715@kernel.org>
+	b=M690FaBEq35c7EVnpbvBB96NG7m7/8P38GsXEwK+AuTbt5A1p4sjz+9SSsXfULJRJ
+	 i6J3MQut8SC2f9xi/2m1evM0dQcsYLTOPn5GbSTg3gfCtZEZWbVxvAXntkXmokYzcP
+	 fVyQSf1hhuCw0xQVL8cxJwPpvHrrFLUbbf4jG2+D+JcYksUlEKrcF/LzD1hptSWN4b
+	 WB3Rdp5bUdtQuWU1S4BKYVYJW46bVX02zUU+kPoe4KboVLqN/Owr1SwDtMMxqc+rqH
+	 5W3tUiwU+7c141IzGOMQOCW4TG7xUkEvcaE7mKK5UkJCP4lzu5s8kCXR/ALtW6Dyc5
+	 89DO97yWVIYpA==
+Message-ID: <sashiko-outbox-258726@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mm/vmscan: don't demote in memcg limit reclaim while
- the node has room
+Subject: Re: [PATCH] ipc/shm, hugetlbfs: fix size overflow in newseg() and
+ hugetlb_file_setup()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Ying
- Huang" <ying.huang@linux.alibaba.com>
-Cc: "Dave Hansen" <dave.hansen@linux.intel.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Qi
- Zheng" <qi.zheng@linux.dev>, "David Hildenbrand" <david@kernel.org>, "Gregory
- Price" <gourry@gourry.net>, "Zi Yan" <ziy@nvidia.com>, "Rakie Kim" <rakie.kim@sk.com>, "Kairui
- Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Axel
- Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
- Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, kernel-team@meta.com
-In-Reply-To: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
-References: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
+To: "Vernon Yang" <vernon2gm@gmail.com>, muchun.song@linux.dev, osalvador@suse.de, david@kernel.org, akpm@linux-foundation.org, manfred@colorfullife.com, dave@stgolabs.net, nao.horiguchi@gmail.com, hannes@cmpxchg.org
+Cc: linux-mm@kvack.org, "Vernon Yang" <yanglincheng@kylinos.cn>
+In-Reply-To: <20261208130536.291507-1-vernon2gm@gmail.com>
+References: <20261208130536.291507-1-vernon2gm@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 12:14:58 +0000
-X-Stat-Signature: jr9rdz4z9cqqmydydrs53571rayxznse
+Date: Wed, 09 Dec 2026 12:19:45 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8A0C2120005
-X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796818500-101555
-X-HE-Meta: U2FsdGVkX19hQ3rlqvTx39wClCRJ7bpPnPWtycPhy5LUMLiavqO5/pD3pBBpR52yfA1DeTlWLcTkCebUn1TFecKPKdZAAWdVYqOpP0JX78QwgkXcLTsDR/ng6Bk+Jej+lORpWli5Ty2FBm5eNpHrYvkyy/h5JR9oVWR8Pp/fTYeWIzweWiaqFfsd9PwO5mJa47Gx/RXq6kwy86kxibKQtCJ66IjuXx8T0GcFbZcC7PV9Sqs2HdfoGnil6AUIKDPa2rayT7JOczo4mnLXToEdpm43Vcupj+yJOkbVB/5aURw5WHu0vPxKESDUXFbIaobQjTG3UpKdhUqjKipIaDRTs0KysZYbbq0Dzhp22KfYPFfW6s4l2HQtKDIWEkZhM2YzOub4HEli5YwDmsV6JceMJCs9T/5zgYC04OqwpVDECzSuyp4kj8d9FCJO8UptwNiKXtd8EF8bBwtY6MU5CpMthLwQfyFVKScpLvIbC4G8qyJhLnUG35FRiRWdpCSkBGOYzaF42GvLK1E5FiyguZgFLOiSKOXspZUQEAeJeZcQImPfQAHVxYkFG5PHlZkcTSjFQ9aBd5VDVPuo2/NpfesvHGpn3YZpSbKzEvgA85f7D77+nTnB1MZCJlKoOFCRPgjEhQdzgU51W6gZIJlk8SoiMSDYx2NeD5XEgyFJ6QgPVMgSi9R2yvjyn3Ay0RoAj7kb29aGohIQuxwq3lDK3V9GTd/v7GKGqX4SeOJEdz1McpUCyiVdeeMJTsrPDJv6pcjiIoWnzJnXlDxd3klfRXA9sQHaU32/N1K2h9yFlYKZ8d8v+sbvsTPBrrPSNS1iSEgRfcCR1XEriH7tLM19H9AKTDr3YDpeJQmms527/cjj5Ssy0sTApQjzN3GVxzV/WXaQ4WaQiDE/roxU4EBdWV5yMZYfoqAd8MOfxe9uIlHgp0wz5Dg8AGkV02TssXtOLEnJEDmZIHZZFxpi4qkKLOL
- RFHj8vGH
- h4w746FIqkzYvM7oXXbfGENP43TY2QoDqFbgkwicFQ1q98HgR3dQRhWvXaEyLlCnPYacFvYkdP3xrDGdjyf7DPvUnf0YNqNHzCDijzDFuwEI7c52hVwW6lAjqRYowA2WzkU6ZkHINpHyK0sVGipOYT6na01OiUnBkgSk5GFIWCKBMqf3EFV1iMoZk/5yG4i0R+44xW8LCBcGyNS9OIohwpzLT90Ec4QJ4bMBzMop4TswHSYInL7lz1Ll7XmRJpQQEDmaExKu5ABPE5M3ZMtFYnRDAoKERGjY+gLytxu3Xb6A+L+SaojHSEMYP+07e1vnlX3vj7j0f0zLLetgfOgfiq4JsbxJHL3u6TelncaKbt/N9Kn5y9H5Vn9RIxw3CatBppGbrPUGFHF4xQC2kRWYE+qfNLlQv6fudIl5xNfYANOySAqU62TiCn3+UBl/7GR6k1ewVBKSseDwI2CE1Q2G6LfEGHfMGIiWL1GLS86JJypkfXXYkrbvF7nvhGtlRsBbAJpW/owyHHnVceA9lgWfZArXP+eLbDXkmM7pRo3hdmi2hyRMDxKGsInITZ/c3oL45BlAX4GjW+cVC6g06/KQ1rkAuDLFMUGtu3k073UulUh5WiIi40V8BSKaUjkgtsKLZOWNFXcDy23UCWOWafbh3HC+8q/qBBEWEWlzDlZ00+2RtW7jnjxseukCeqw4kzvhXH/6rtCmcrfZQnTbZBZY1AoZ5BAIIlXXyGyAFIWDD4GOXw/Dn7axRlW6SbxMWshNNMZpspWEjSteSrTtTN/v58eaeS5AC463/46a1VnwgbC6CA0jEzbDa1tzseEogalbabjP0EGt2Snchm/DYyxfrm8P/vKRWTe7z7oKA
+X-Stat-Signature: jfhami8zjkeyyxcnaehwycktsw74ma9k
+X-Rspamd-Queue-Id: 7CC0A180015
+X-HE-Tag: 1796818787-412437
+X-HE-Meta: U2FsdGVkX1+PEqglDQjbfsw4Q+DX0YLCFJ/K0xzSnr8rOIpa1oCcVufUEuIQWEnxk2Z2jBJL0+QFYT3lLShHj9qK+7OWfCfxQRMmK7O5fYbNIW+CKeoyT21lIli+GdcQH29yAosMI2slrsx6+NmXSFXVhwEwIFRIo2F7gp+kshBqatYpsDBju81dD94wgIz6634CMBAkOTIzTY1NGKs99VgeXUN9DzYaO5jTzk0cZRgKFQtnijUwaSQroMSkFzvNUqB4hTGgtpJeRgOPikGsyseEL7eYOUIDQok+wHf2B+WvPmMiz3fjnnQmq42//oiVh13lSDpaGjcb8Poa+2d4GkFKM5B6vRYrB8s7QN5iUFPhCvnUhgC84MzRNCcI5Lpystm3Ccm9xMGUhYVe1CkpjzJzGEOuknOSPdbCMWYalgzeZtdcoo31ddxChpC15vRyRSDXaRu4ykLQ/3w0PHdP+9wIHeysUoXo1j1d1lVRIt+7vW6ITTqveiwsQp/YAbD8y63GLoh5ISpGVaAhRZn6Ng/nKelxjtCwAV1wDUIdq2nN3yNxX6Vh1Zi0DSVnlad0XwLhFhaKKxRfzCiZ8DBa/IGyS6KaiBK2+f7bx/zqTe4fa7tXcpaVkM4xA1bDYzzu+TWLW0364grtQan60bldPQ8W99qXOP0S77Uanh+clXvOjcoPfVFKN60Ie6eNKxphMRuFpkIdQFr6a9y85AuutlHBdqvrgAbAmFo+b9Uf5o3YWbiJ30zNtk6yzLj1QtVlPD7OkwjT5XUjYDMAqrIS4FB1jfe4dSLag4zJmnXIqzTttBjCDEyOxP5iRrOcIZxPGV2iPm/CR3SfMmhXlR6GILuZhSZx4DhvxDX0pJV4o2HdRO/uK7QUNSQFYy4nUPCnkIijZFLh40XGqTN2c5pbXeTRQnmgBREfuASDm6Bk2YWcoWieb5NMINI+P5Cv/nFOFlMypqgd0WOtpuvwsSs
+ eodVjqhV
+ akVz8Rnfw8rKb0YuJXy56AD/qgh5hXLaAO22IvnhfVw5061Rf8ihd926eH5zsvHRr4c5O0gEkgkPsSz+2K5Ju0H8mmafdUWmVpFGcP6D2eyrlJ45RTpNGf+iURGC0GGfuc9wdW3DqXmwFbjW4Hl0/ZOtXCsLLcj20ATxX+4jsrzIEapOY0yNoSCdjzg7hxeQhjFYuWUyXF3KKto0yAGcNWUg9NY+KFVKJyveepebKxyQH5JGz1QfxKEll868oawtJfngkooNQ02D8CWImLCAE/qPPcg9pXQwFRsr6KPdi4sfcv9jnBOLflUHLHrEg6S91TRpCP0WoF0igECfF7L6oEaK5dwdsVKOxMHMyaSdfHrBTdXK7PIdy5abqbejykZV3YA7pmBpMFeLibLLezv3vHycqEX3Na5nQpzfZBMzqCHJqAw0KOVJHQJ92AvOqH66v+2LlaVqM7sCmOA7Ia9NMw9XPquwrWw/474EGAdVrxi2Jp5PDpvv+RKaq1luSrxu5OYrnIUlYElUCrYCs87iI63Ux16STukF2p1ipSQkIGm1q7W/WtgIiq4mDWqVgXJELDO1xiPdoHJSOY9jTZnIUBubPscasql7+kzGRcGfjbi6RplVTNUL9+OfTzD6OZcTd5fFuFcgM8g2CFlaAmgWWqMj9X4icodhViGXmm/QyTP+E/TOi07vk7/dlv+9VRZuP7Mmap3YbBFyuNiQiBoNTxMufJMJWGg16tXIL1408304IQ/CYHRZqGo0basEnC7Z2FubddyIkKyBX0Nrvv8xph2LBjYPs/Qgm+7ErkrebWlkw0OwkYKMY/Tk09tqz49KDZ/DKGs2atWv1DY+Q3is6OFIHbFmKyFyIZNy/eWuMI+Ly9qsB/j56PHrN3tZ6h2lumEgoDg9bcFzuVK4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,77 +95,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: swap-margin mismatch in prefer_swap_to_demotion() and
-  get_swappiness()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] hugetlbfs: hugetlb_file_setup() size check alters mmap() errno
+- [Low] hugetlbfs: tautological size_t compare on 32-bit in
+  hugetlb_file_setup()
 --
 
-commit 342369b54749f69e6b880ac45ce077ea64b4ede3
-Author: Joshua Hahn <joshua.hahnjy@gmail.com>
+commit e18ae33240f1c992fa6af7c8dfdb7ec8403db6be
+Author: Vernon Yang <yanglincheng@kylinos.cn>
 
-mm/vmscan: don't demote in memcg limit reclaim while the node has room
+ipc/shm, hugetlbfs: fix size overflow in newseg() and hugetlb_file_setup()
 
-This commit adds prefer_swap_to_demotion() to can_demote() so non-proactive
-memcg limit reclaim skips demotion in favor of swap when a toptier node has
-free pages above WMARK_PROMO plus one watermark step and the memcg has swap
-space available.
+This commit adds an ALIGN() wraparound check in newseg() and a
+MAX_LFS_FILESIZE check in hugetlb_file_setup() to prevent size overflows
+on the SHM_HUGETLB path.
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 3db55735b8628..ddaca0d4806f0 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -235,6 +235,37 @@ static void flush_reclaim_state(struct scan_control =
-*sc)
->  	}
->  }
+> diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+> index 90e5c304e542b..d75457217f1c5 100644
+> --- a/fs/hugetlbfs/inode.c
+> +++ b/fs/hugetlbfs/inode.c
+> @@ -1544,6 +1544,9 @@ struct file *hugetlb_file_setup(const char *name, s=
+ize_t size,
+>  	if (!mnt)
+>  		return ERR_PTR(-ENOENT);
 > =20
-> +/*
-> + * Demoted folios stay charged, so demotion for a memcg at its memory li=
-mit does
-> + * not reduce the memcg's usage. Prefer swap over demotions when the nod=
-e has
-> + * more free pages than the promotion watermark, plus one extra step. Th=
-e extra
-> + * step keeps a node that kswapd just balanced from counting as having r=
-oom.
-> + * Proactive reclaim and memcgs that cannot swap still demote.
-> + */
-> +static bool prefer_swap_to_demotion(pg_data_t *pgdat, struct scan_contro=
-l *sc,
-> +				    struct mem_cgroup *memcg)
-> +{
-> +	struct zone *zone;
-> +	int z;
+> +	if (size > MAX_LFS_FILESIZE)
+> +		return ERR_PTR(-EINVAL);
 > +
-> +	if (!sc || !cgroup_reclaim(sc) || sc->proactive || !memcg)
-> +		return false;
-> +	if (mem_cgroup_get_nr_swap_pages(memcg) <=3D 0)
-> +		return false;
 
-[Severity: Medium]
-Can this threshold mismatch with MGLRU's get_swappiness() leave a memcg
-unable to either swap or demote anonymous folios?
+[Severity: Low]
+Does this check unintentionally change the errno returned by mmap() for
+oversized MAP_ANONYMOUS | MAP_HUGETLB mappings?
 
-When a memcg approaching memory.swap.max has between 1 and MIN_LRU_BATCH - 1
-remaining swap pages on a node with room, prefer_swap_to_demotion() returns
-true and causes can_demote() to return false.  Under MGLRU, get_swappiness()
-then disables anonymous scanning:
+ksys_mmap_pgoff() calls hugetlb_file_setup() before vm_mmap_pgoff() ->
+do_mmap() -> __get_unmapped_area() checks len > TASK_SIZE.  On 64-bit
+kernels, an aligned length above LLONG_MAX (such as 1UL << 63) now returns
+-EINVAL instead of -ENOMEM.
 
-mm/vmscan.c:get_swappiness() {
-    ...
-	if (!can_demote(pgdat->node_id, sc, memcg) &&
-	    mem_cgroup_get_nr_swap_pages(memcg) < MIN_LRU_BATCH)
-		return 0;
-    ...
-}
+This is an undisclosed userspace-visible change in a stable-tagged patch,
+and makes MAP_ANONYMOUS | MAP_HUGETLB inconsistent with non-hugetlb
+MAP_ANONYMOUS and file-backed hugetlbfs mappings.
 
-With swappiness at 0, try_to_shrink_lruvec() skips LRU_GEN_ANON and forces
-all cgroup limit reclaim onto LRU_GEN_FILE, risking file cache thrashing on
-mixed workloads.  Because anonymous pages stop swapping out, those remaining
-swap pages are never consumed and demotion stays disabled.
+[Severity: Low]
+Will comparing size_t against MAX_LFS_FILESIZE trigger a
+-Wtautological-constant-out-of-range-compare warning on 32-bit Clang W=3D1
+builds?
+
+Unlike __shmem_file_setup(), hugetlb_file_setup() takes a size_t.  On
+32-bit architectures, MAX_LFS_FILESIZE is ((loff_t)ULONG_MAX << PAGE_SHIFT),
+which exceeds the range of size_t and breaks builds with CONFIG_WERROR=3Dy
+or W=3D1e.
+
+Casting size to u64 or loff_t before the comparison, or guarding the check
+for 64-bit, would avoid the warning.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208121446.2571=
-154-1-joshua.hahnjy@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208130536.2915=
+07-1-vernon2gm@gmail.com?part=3D1
 
