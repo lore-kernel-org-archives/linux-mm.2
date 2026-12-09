@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3D3A60A2628
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5BA6A606A69F
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:39:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LTXm8Gz8
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oxByANrg
 Received: by kanga.kvack.org (Postfix)
-	id 54DEF6B05BF; Wed,  9 Dec 2026 11:38:40 -0500 (EST)
+	id 7BF2B6B05C0; Wed,  9 Dec 2026 11:38:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4FF176B05C0; Wed,  9 Dec 2026 11:38:40 -0500 (EST)
+	id 748616B05C1; Wed,  9 Dec 2026 11:38:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 39F366B05C1; Wed,  9 Dec 2026 11:38:40 -0500 (EST)
+	id 5E8F66B05C2; Wed,  9 Dec 2026 11:38:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 083686B05BF
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:38:39 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 82A6814034F
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EF4D66B05C0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:38:41 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6B37616045B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:38:41 +0000 (UTC)
+X-FDA: 85525003242.27.513C019
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by imf19.hostedemail.com (Postfix) with ESMTP id A10581A0017
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:38:39 +0000 (UTC)
-X-FDA: 85525003158.19.C978139
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by imf11.hostedemail.com (Postfix) with ESMTP id BC8C340009
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:38:37 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LTXm8Gz8;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf11.hostedemail.com: domain of 3DIQZawoKCNkEOCJPBCOJIBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--jthoughton.bounces.google.com designates 209.85.214.198 as permitted sender) smtp.mailfrom=3DIQZawoKCNkEOCJPBCOJIBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--jthoughton.bounces.google.com
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=oxByANrg;
+	spf=pass (imf19.hostedemail.com: domain of 3DoQZawoKCNsGQELRDEQLKDLLDIB.9LJIFKRU-JJHS79H.LOD@flex--jthoughton.bounces.google.com designates 209.85.216.70 as permitted sender) smtp.mailfrom=3DoQZawoKCNsGQELRDEQLKDLLDIB.9LJIFKRU-JJHS79H.LOD@flex--jthoughton.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796834317;
-	b=A9yBL2IlVbeZXgRsT/kuIj+vdIKht6KSFmdJ3XwoZS2PUZ/lieIvMmAyt6nkrA/2sM6ceK
-	gdwJOvt1GPMZEss/gX2fi9Q5CFtRVj0CL700ekWLKLfH8cnh1rrYxfGkuCnwIqQD/fAGrh
-	uRdyFT1szHr6mKQG1Po0SEUqHfBgl3M=
+	t=1796834319;
+	b=MbbZ46DQbCWlZR3shihBRXO42Ii4Karqla6rMeGNC5gbJskUsIV6Iyn8rczCG0GySeyEbE
+	liOABQrQ1WFGZeGJGnkBK7A6S+U7MVbLdB9+l2O6sMZPrztmx6Z+0Z3zl8BwCFUpSgdavn
+	BlYIYlou41lkFDUCLVgFn7lZSsI7nD0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796834317;
+	s=arc-20220608; t=1796834319;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zL80qH7x42L8I11NFwxu+EgdjXiHVv0FPC5zY3YWJl0=;
-	b=T7gMYYFauIhiYhFfWmjEqhFlkBB8YR1SFyVzxghKOP6rqqjkNu2fUjKwq5MtxXFcBIWZ/F
-	HueYbiF5J0dx+4xo4Z4h6XTxPeWJuUPC+4ivrLRDY0XJT/DxxuCjOv3Q3gyAiv/zVzjs20
-	snCF0zk7r2ZwXcKvjq4a4Em7sTBYzUM=
+	bh=n1thK4Gy7BTfLDbBPv/OXqln1s9pjZLLAcE+x81kDi0=;
+	b=plyuKZgGpgP+gXAbNS8J2BzxiwS+vr5CACQ/L5BDz7zUGjNEJjUWa7lA44iIyyubs+EAG2
+	cgaEBDgOv3hdTS2BoECEuBBs/A6sYVEYa3L94KELUVBVl2S3dX8npw/NR1ncrjXxvc0ivR
+	tFXvdpd8FQfDK6r8E9x/1tfzHVvBaKA=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LTXm8Gz8;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf11.hostedemail.com: domain of 3DIQZawoKCNkEOCJPBCOJIBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--jthoughton.bounces.google.com designates 209.85.214.198 as permitted sender) smtp.mailfrom=3DIQZawoKCNkEOCJPBCOJIBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--jthoughton.bounces.google.com
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so16027075ad.0
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 08:38:37 -0800 (PST)
+	imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=oxByANrg;
+	spf=pass (imf19.hostedemail.com: domain of 3DoQZawoKCNsGQELRDEQLKDLLDIB.9LJIFKRU-JJHS79H.LOD@flex--jthoughton.bounces.google.com designates 209.85.216.70 as permitted sender) smtp.mailfrom=3DoQZawoKCNsGQELRDEQLKDLLDIB.9LJIFKRU-JJHS79H.LOD@flex--jthoughton.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so1646292a91.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 08:38:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796834317; x=1797439117; darn=kvack.org;
+        d=google.com; s=20260707; t=1796834318; x=1797439118; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zL80qH7x42L8I11NFwxu+EgdjXiHVv0FPC5zY3YWJl0=;
-        b=LTXm8Gz84sS9Gy1VZ3GdsGNlc0nkol1SMqVwdB5Zd6MkY9rn0ydcQ/Yok/p0QqMzWG
-         OBm3bbfkscNjGI8YypRT5j9Jtk/WCyBd/BghRYDeM89/4Vbk+gtWbgNY+iFmadeYOTL4
-         14LES/ADHHB7BPeoQFcwGjcKp2EYk/wflCKE0ePdxDUyrFGmlzVRRG63XLIuzEVARcGD
-         ToAzd120cMK30o42YDgptuqcI/IudtIKFl5U0nC7Pb/ZE9SrLXKpC3pH/e68HWtzsqB3
-         0IzDnqLfVAJeViS2c5Si6qcI/3luDFoGZ+RTEpKjPgiWDR7rPakFFdZf+fAxz4o9eoZv
-         iJ9A==
+        bh=n1thK4Gy7BTfLDbBPv/OXqln1s9pjZLLAcE+x81kDi0=;
+        b=oxByANrgBjdU3AN/FdecddeneKnVFlTegBi/OSYAheyyM7SdyL6GOg0axfIUM4rmsD
+         ZuMwZsiKhZjP6HHa1XVEmiDIVz6HlpAkN2+UUV1YpYHHSchdaso0J+4WAjZ9YVKUiWhO
+         6VVOHSYRSkUznb18D3zKarFT6Rjt4GX5bMAzEPw/E7zZ0AbOha95YgJENwGgkfDZeZab
+         A45R5XXjaajwkCE8TkIhj1YakY5c1eghb5/JQ+Z6OnKQSjqZfELt76JoL63XHyDQun+P
+         ImQ+j971wlS2Kw545+eWeShw4rn+zqEjiFlxBJGBrENWbBKKSAqvTm1J/kw2yoGJbFm/
+         kMdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834317; x=1797439117;
+        d=1e100.net; s=20260707; t=1796834318; x=1797439118;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zL80qH7x42L8I11NFwxu+EgdjXiHVv0FPC5zY3YWJl0=;
-        b=A/UcE+oObzHwtLDkSUf13gWW5DnBiAoCjsP2bE2g8z3nO4+941htZwZ/PPGkb3eskp
-         Z49vnNkF0gXeESHXuYkTTgq5z8EsKfer4Y+5A6mr3gYdqhzQwrMSIuMZ0gGpZFcVkE3w
-         ZKnabGlquRiCSW/f3BPR5QCZrEcbWqH0mD2rzJj7odtCQWZpG7hD+PPM1B8+IXVF3DML
-         cBK1jWS+5jhXnM7LeRx5jEiM16iMt29cmEVQu7IzpufX+yimrmlq9Fbtj+8Wam6lnZb+
-         ctl8edM/I/xCw7a/zTssCLI2yp4rxbCgYaHaoXD510HGazyDdgLRbJxrIHjg0sZLNrSk
-         BYOw==
-X-Forwarded-Encrypted: i=1; AL+hErEaQwAVRCbx864/XfxUwCqGbxNUFcmji+Q+LYnA6XFZeqteFYoWO4HKp+zXmlFtAPChFXcEMek6Qw==@kvack.org
-X-Gm-Message-State: AB4q+uFNUAeo2wg/FaMVU+kDQcZS81IIxV/Mgqw3GtecEJxKcrCSjsRm
-	qqNOoL6xeGNIAsZnYtBuUWlr6+B08/l7SlSyyWwVTBPxGsNsV7LMyql+ONYo/VqCy5XAvDZLcWF
-	DIpSllFj8n9mq91g6gTvsyA==
-X-Received: from plpp17.prod.google.com ([2002:a17:902:c711:b0:2f0:2f04:d740])
+        bh=n1thK4Gy7BTfLDbBPv/OXqln1s9pjZLLAcE+x81kDi0=;
+        b=LxVaF7eqBTBdohi4hrgujRhLUFcLgcc2xmEXLEx7AyvD9EvovEDHnaWjE47WjarknA
+         /x+7G1ZM/DSDM3EpaH1OcvZlkw873I9G8hNx1jCEJPD9TvH3iX2QSyi3tbMuMT+1C14e
+         UUVMobk53OXZjJYzprHYjmdwup0qXfBggyL01pvaZE4/EvJNMXVd7Ll2RilSJD+XM6ps
+         fz0Ilr+hO5fAQf5qkdsQBGnV4mlxxooMgHwPEjnw0qtS33zxT8Bjx6/UUjMhOIriAMaT
+         Fm/cRiN1tB9hXux4+Szg0OKxyWa/13IQ/bfn/S5AnsWu+HRhCE5CX3rHOMMWNyPeBlrN
+         yGDw==
+X-Forwarded-Encrypted: i=1; AL+hErFi/m8QktU5HXJO/YteLJq8l8Us+OwzVF0wr1WWlVloYyT9D0TMOD2onjV2WuaZW4ogDknJzSQQ3g==@kvack.org
+X-Gm-Message-State: AB4q+uFgk6cMH3vk3ZpGb+zKYHGWjXkaw/d18AsElFFjocveMDMfgWPx
+	k/Xvcv/SeR5aJMsbfSMbyG3qqFInVvdJJMYe0LWCpaIcQZpFLxx4bO/ZmPJkw02IkFD4BG2gTDN
+	LwH46ykEvrSLh0nXtKSUf/A==
+X-Received: from pjbbg17.prod.google.com ([2002:a17:90b:d91:b0:3b5:8012:67bd])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:c12:b0:2f0:d976:651d with SMTP id d9443c01a7336-2f42c42f50amr22729315ad.14.1796834316365;
- Wed, 09 Dec 2026 08:38:36 -0800 (PST)
-Date: Wed,  9 Dec 2026 16:38:22 +0000
+ 2002:a17:90b:1d43:b0:3b3:b5b8:1f43 with SMTP id 98e67ed59e1d1-3b86f57a0a3mr3593279a91.62.1796834318250;
+ Wed, 09 Dec 2026 08:38:38 -0800 (PST)
+Date: Wed,  9 Dec 2026 16:38:23 +0000
 In-Reply-To: <20261209163830.476066-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261209163830.476066-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209163830.476066-3-jthoughton@google.com>
-Subject: [PATCH v3 2/9] btrfs: Don't copy encoded read data to user memory
- when canceled
+Message-ID: <20261209163830.476066-4-jthoughton@google.com>
+Subject: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when current->mm
+ is NULL
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -108,19 +108,19 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
 	James Houghton <jthoughton@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: fzstmwipnrg3turf9wquayfudr66c4xr
+X-Rspam-User:
+X-Rspamd-Queue-Id: A10581A0017
+X-Rspamd-Server: rspam03
+X-Stat-Signature: fqsiupa3dth18g8w913axzrb99y9fmia
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: BC8C340009
-X-HE-Tag: 1796834317-920657
-X-HE-Meta: U2FsdGVkX19UFvisFQKXnp/ivbkxUVy4/Y0PiApYngup4jx3kq5vzf1oW3XNKFoi9A6F6OmV0qYEMjvR/poy5AQq1TzF4jnJ8H7xVVdrzVzRKC6AuZ/ehiDQvdkn0QpOO6C7TThPuHLJ/FpIPDPQOI/YoHgvTr0V+G2B0cmb7AbpRgTuvpJfsoiA+fSnzBSdbXjwBl7HjNqG1fqxMu0BgDvGxOAmtcvpk5nxzOR3S7Sz5xjZGXqV+zDphu04JYniKVMH8BXSe4hj6Y3EZ5W/uaFVM7K2/IJdZ0cpJIHNbVPdapn/t2xpZMBqe7IWd7lerJ6t3/bYMyJlRg5zz7lQGYlz4cCk24fFztTCjo1FrUg8jfcFmkc70Mx4pHkWq/Eu4OJWGHiCZoI8QDZVme1aRUa2EjEjFn5iRPku7xhyL3SH4lxk2O2Gq4tUkcDlrX61dQpYgZhFO0RmEGYQwSOMVkVyZa4w/svabbYh1VfZ86EHmPPVAt8xBaR96zu5fGLRm4TChdoYDoSVnm4XjBVVV4s1KAIgK9AHoYkoXKNCrTDO+cbEw2/W15xVu0Z0awv9hDWwigWq0Lqm+enK83uQTpIpLKAuowNt6J8pWBFtZz4Suw1h3rO8d9PqLiyhuz177fu8Jdvfrun2VpovItN1X/lLrMvYh8IhBPMjN1kBAeZiuB66bLajJoFjql2dZkTq2Wrtj38mMUMxwgCCuRuV1kH/c/N1zaV7qGTxnRk8dRa4g9FMjmUGf+tdkv+di4i5bD+wyjSD2PODQNcg5a8+XgxOBQk9svpyRdAaMj/9LAVhTxV5shAZzHNf0fpHyqEqSD0rMOAPoXyb2JkGqzS3oE1NsUP/1tKQi+38cuv/pl84/yT6V81TMwwngrTh6tQ07e0+oxKcLU9geQZ8cZROOBajsQ2roVlkKIWg2DoizZgjYqshJIdFeOPrvAdt1o2pq43cHW1yaddcMSWdYy0
- JsYWtsbv
- ekxA1uIFJPL6M/gDOraGTk2quzHAE4G0xBaO0OiWOH53NUBGwIUJUahiMAjQw2UUhK3hiVY5OEPT2zuGQzotBHLPffxsFebBtZ7oMRd4rKqfWt7+01MJr+pQwVtIpBiWZp/cXb5ODB5WwCZ37sGnygeuM7nbdIumjqzSZoTKOGzJ8X6UGHutGZPSsjdLe0VLwkmxHipBFIsqOtD7PkWHXXlH0URS8fBxXvX++myiP/E4TvH3vri9ofXnmV/rszr+7SPvYckz/qB7X/r8H3noLh1pH8FE4ZzdEimwK0Vf0cFQphDgifRQ3BFhS4BqhABvaAyF8imK8DHlq4QYS43cGxpwOd/GWByQh5K0cuJNyqsVAzKroamH/+TanohlL1HWgkhtIiJsnpht1koGVkpvMfAbAGJnZa0GcGt9U3LhnIqCC00vHFMg4lsNtNbH4E39nYsTlfVuXfOfypiOKVuJxn0tK7/qltMP4ksvIGrjtf+hHyvfDRylIJzwy1ceIt4OVLff/pQwDIXYgsB9dIigh5B7h1IqnL6b8bDvJcmNT8SIWnad1tkinggs1J5gsA/5b0gvQfeBNCfGO3sgkhm8nqdb/QvdebDQkAJHR41T51HJ2VhnAJlEB9KguC3mbTYFxpuyWnwluTrVaMBJsrE6OS+uF+5xm0/p7uy5RD1BXKK08DcqUpUGqRbmBCkQB91QiqGP2wJM/NP2shja6X22VGpQwHtIZn1YW0/J9/rTFixiiwiANyUaHi5DXaKXjmLbMTQiPnIMPpYazkdtaziaSkRx35ztJ+/Spl6kdRMuXTLJ7yiH2zeTPYtndR/JDZiWI1lLmDEORbSdpTBh1tt7MIzaj30Tpo/dxJC9IfrG78iTiqvq7Rb5JWF+yKdBdWSDI9NFnXyjhUC7/BhA=
+X-HE-Tag: 1796834319-342753
+X-HE-Meta: U2FsdGVkX18LhB96ve0+4Q75rdXQKSwX3uv34hYQ5m2DKICScaNMPvbZML78Tt4XKvDRJ79phEIH1bWdHbDs+WQNvM3jRUa/0WpfK3ISoBSPYZ6N7bqjUAO6AjtRATpWG8CuorvG1wgRf084N5zk39UraclnkZoRqvnhfgz1jXqOy+TD9s/bGAoA6h311lgs0KgczE+NBwRwPBwdthtp1e6t1tf4c3cQj9xSdVxT55wp0veL3UiR5K0upeDy/AVShsrY6071yOPBhoyE0sfacFOOuYNfIcTMykpfPPyLAWbXEG7OW/YFs5KPy/Mgf703tHmCfh6bNn6Dc5pGYbj/UWAki+F+uuGWmFGbKyZZpuRe1ibbSxHjPjFY2P/cYX+ePtnBFET7eOczSZfsL4nubGQHLIdS6OeNTkEiKhphFBkDx/uZtcR+NZDbArSEeBvQa4Pkzuo1sK+QvuqprsTzBGvP4qfkMmJ8OJTQ4ATclwqTmK7MZjyBNHPaAY2cA1DSS8TLC0c4+mI0HCLFmvymqKQX4/aQtmJ+EI7m9+Dd/Upv5U4UOM/4uYMMEQ7nNhqsR8w8aeJODv8E8zXHrNTH1RqpFdFdeiEAnYceOSZCY8KQzopXnfnmrLRBjEwH+FydXOXQLH/FEDOuxxiBWjDylP4R9uFxPftuwnQUOuc+fJePTonxmJr36cWD6iSxBUq5+rWpcCiI8np9CEVtjvwtcHTsqZUNkXJMY3W2JcM6q6HBYJ5vBDG5H0A0eKW8NTm/u2hi0ShxUtshbR8pPaXODYLMcz3M4tonbO2jlkoszze7D9rzfDC2UBnJfEwW84lDSAvWAPGI4HD+w55bNsKx8yhh4rkFpJFTZOK9toP1bBYEkxXZACwe5ztrwRlEEOcXRhxR4KVH7NrGrgLknFxW4HjucSML2l8ThldxVaUJvjneUEo02q4AOkuY7gEx8OVsVlSMY/rOa+u6Eb0BcYl
+ TbQq0Eui
+ EFBgmvOvTSJh1ZvK2Bugw2HTrSGV4r7DkZnmxxa9DK7Mo53ZG2Jxjybe2IgQ/+mJXPib2lHTCdS1TxH+L+qCUJzcqcAjyxcLaGZe2WiMxmlfOML1FSg64Uy5tP0qPq2l/OxQBdZ0OVQNGITme7S0g3FDBA3c0oCvwiiQNOWuyWYxCRX3xi8CoWOBO2IY38nXothtFRoE1worJfutk7blRJV415fYyrp6kZRJm91h74Tny6CpIqGECn7w4akaOeuSV1iJBe44fRXuxEGHSGdhDf7m7iydeNhGBhL+HJoHog2dU+bQ9KxLEXBZOpPPWg1gzcMRbUn3oeaLk6x9BPGlFtIizvewlFZvX+cq/TwiLIiRkX59+TVwJ1lVRssivXOXO2is7cGWYG5gNPRUCfnJ63hjxg/RmjgaYPBVS9chNP6hS3ZXDpsh4OsbzrXAOCU/CyQfALi91I9QXasbV5tykE0wx3SWqxVnXdith/C/aJE+mquHezxX/raf3dIZVUwLFPsIVrVC3/LaqKrVvTodcRdNco/Q2mQKRMkPbmOOATiISE1Tczl+8/WTc9w3QGdvVESMw8tXecHIUg8kgV9MStDs5ZhSV54cqMmtL0ym46TA3sOS5xd1nAJ7trb0sO7FXOG/PWz7pt3ATzG0cc9lp4WG7bHtHpvcv0HAQlKZLrHP9BdnQAkm1SJwW38LrKJIFAyiDzwNw3HDmiXkn71IHQ9FkykVuMu9OFxA1Jgis0YqwdiE2ApA6OBJ8A8dSnB6VEMBVHNf1QQuS/YCu/FmpC8cyOpKgbVjcU53p4sguAp4/ju9kOGhJOHKR9s6Ks/lZg47r1KlUNENn7fC0m5cJKYKikE+oDYTJ3JaMU2C0H6g43T0r3KIPLWYSiqcXlJuSwLX8CsafsSEC8ys=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,50 +129,98 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-btrfs_uring_read_finished() copies the data of an io_uring encoded read
-to the submitter's buffers with copy_page_to_iter(). It runs as io_uring
-task work, but io_uring may also run it with tw.cancel set from other
-contexts when the submitting task can't run it: from a kworker when the
-submitting task has exited (io_tctx_fallback_work()), or from
-io_cancel_local_task_work() when a DEFER_TASKRUN ring is torn down.
+Sleepable BPF programs can run on behalf of a kernel thread, or of a
+task that has already gone through exit_mm(). For example, bpf_wq
+callbacks always run from a kworker, bpf_task_work callbacks queued late
+enough run from exit_task_work(), lsm.s programs may be attached to
+hooks reached from kernel threads or from exit_task_work() (e.g.
+bpf_lsm_inode_free_security() when the final __fput() of an unlinked
+file runs from delayed_fput() or from exit_task_work(), or
+bpf_lsm_bprm_check_security() during a usermode helper's
+kernel_execve()), and fentry.s programs may be attached to
+error-injectable functions called from kernel threads (e.g.
+btrfs_should_cancel_balance() from the btrfs-balance kthread).
 
-In a kworker, current->mm is NULL, and the copy does not reliably fail:
-the user half of the address space belongs to whatever mm happens to be
-lazily loaded, if any, so the data may be written into an unrelated
-process.
+In such contexts, bpf_copy_from_user(), bpf_copy_from_user_str() and
+bpf_copy_from_user{,_str}_dynptr() (when reading from the current task)
+call copy_from_user() or strncpy_from_user() without an mm. That access
+does not reliably fail: the user half of the address space belongs to
+whatever mm happens to be lazily loaded, if any, so the program may read
+another task's memory.
 
-Don't copy the data when the task work is canceled, and complete the
-command with -ECANCELED.
+As there is no user memory to read from in this case, fail with -EFAULT
+without attempting the access.
 
-Fixes: 34310c442e17 ("btrfs: add io_uring command for encoded reads (ENCODED_READ ioctl)")
+Fixes: 07be4c4a3e7a ("bpf: Add bpf_copy_from_user() helper.")
+Fixes: 65ab5ac4df01 ("bpf: Add bpf_copy_from_user_str kfunc")
+Fixes: a498ee7576de ("bpf: Implement dynptr copy kfuncs")
 Cc: stable@vger.kernel.org
-Reviewed-by: Jens Axboe <axboe@kernel.dk>
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- fs/btrfs/ioctl.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Tested with a small bpf_wq reproducer: a SEC("syscall") program arms a
+bpf_wq whose callback (which runs in a kworker) calls
+bpf_copy_from_user() on an address in the loader. With the uaccess check
+from later in this series but without this patch, that triggers the new
+WARN from bpf_copy_from_user(); with this patch, the helper returns
+-EFAULT without warning. I can turn this into a selftest under
+tools/testing/selftests/bpf if that's useful.
+---
+ kernel/bpf/helpers.c     | 11 +++++++++--
+ kernel/trace/bpf_trace.c |  4 ++++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index ba239d0d1a6d..51ac911c8afd 100644
---- a/fs/btrfs/ioctl.c
-+++ b/fs/btrfs/ioctl.c
-@@ -4633,6 +4633,16 @@ static void btrfs_uring_read_finished(struct io_tw_req tw_req, io_tw_token_t tw)
- 		goto out;
- 	}
- 
-+	/*
-+	 * If the request is being canceled, e.g. because the submitting task
-+	 * has exited, this may run from a kworker or in a different task, so
-+	 * don't copy the data to the submitter's buffers.
-+	 */
-+	if (unlikely(tw.cancel)) {
-+		ret = -ECANCELED;
-+		goto out;
-+	}
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index cebf9d8dfe36..35f59fe203d8 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -660,7 +660,11 @@ const struct bpf_func_proto bpf_event_output_data_proto =  {
+ BPF_CALL_3(bpf_copy_from_user, void *, dst, u32, size,
+ 	   const void __user *, user_ptr)
+ {
+-	int ret = copy_from_user(dst, user_ptr, size);
++	int ret = -EFAULT;
 +
- 	if (priv->compressed) {
- 		index = 0;
- 		page_offset = 0;
++	/* Sleepable programs may run without an mm, e.g. on kernel threads. */
++	if (likely(current->mm))
++		ret = copy_from_user(dst, user_ptr, size);
+ 
+ 	if (unlikely(ret)) {
+ 		memset(dst, 0, size);
+@@ -3726,7 +3730,10 @@ __bpf_kfunc int bpf_copy_from_user_str(void *dst, u32 dst__sz, const void __user
+ 	if (unlikely(!dst__sz))
+ 		return 0;
+ 
+-	ret = strncpy_from_user(dst, unsafe_ptr__ign, dst__sz - 1);
++	if (unlikely(!current->mm))
++		ret = -EFAULT;
++	else
++		ret = strncpy_from_user(dst, unsafe_ptr__ign, dst__sz - 1);
+ 	if (ret < 0) {
+ 		if (flags & BPF_F_PAD_ZEROS)
+ 			memset((char *)dst, 0, dst__sz);
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 19e6b51bb2f0..0279169a37af 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -3594,6 +3594,8 @@ static __always_inline int copy_user_data_sleepable(void *dst, const void *unsaf
+ 	int ret;
+ 
+ 	if (!tsk) { /* Read from the current task */
++		if (unlikely(!current->mm))
++			return -EFAULT;
+ 		ret = copy_from_user(dst, (const void __user *)unsafe_src, size);
+ 		if (ret)
+ 			return -EFAULT;
+@@ -3628,6 +3630,8 @@ static __always_inline int copy_user_str_sleepable(void *dst, const void *unsafe
+ 
+ 	if (tsk) {
+ 		ret = copy_remote_vm_str(tsk, (unsigned long)unsafe_src, dst, size, 0);
++	} else if (unlikely(!current->mm)) {
++		ret = -EFAULT;
+ 	} else {
+ 		ret = strncpy_from_user(dst, (const void __user *)unsafe_src, size - 1);
+ 		/* strncpy_from_user does not guarantee NUL termination */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
