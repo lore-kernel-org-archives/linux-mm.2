@@ -1,115 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97529606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 11:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35971606A334
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 11:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rUU6CrEi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P6XQ9+Ke
 Received: by kanga.kvack.org (Postfix)
-	id 887846B05B0; Wed,  9 Dec 2026 06:11:38 -0500 (EST)
+	id 5A4D86B05B3; Wed,  9 Dec 2026 06:12:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 837B86B05B1; Wed,  9 Dec 2026 06:11:38 -0500 (EST)
+	id 553F76B05B4; Wed,  9 Dec 2026 06:12:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 74E266B05B3; Wed,  9 Dec 2026 06:11:38 -0500 (EST)
+	id 491D16B05B5; Wed,  9 Dec 2026 06:12:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5980F6B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:11:38 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 569E0160356
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:11:37 +0000 (UTC)
-X-FDA: 85524179034.21.19A6E42
-Received: from mta1.migadu.com (out-152.mta1.migadu.com [95.215.58.152])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 21D362000A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:11:34 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=rUU6CrEi;
-	spf=pass (imf13.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.152 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 26DE86B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:12:48 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C17C9A7A0C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:12:47 +0000 (UTC)
+X-FDA: 85524181974.24.ED1845B
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	by imf22.hostedemail.com (Postfix) with ESMTP id D8A7BC000C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:12:45 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=P6XQ9+Ke;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf22.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.138 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796814695;
-	b=uZgbMM/lZh8oIk1SmXddU2kbdQ/UI2f7aIFhzOEyfWUCwaHU0BA12POfsxn9nDvl90c3wj
-	yCyHPb61iLiwWCFZ4nywpAUE32o2tQYgSWueBuCTDk2lXEIdfzuW77hkZJVMDnwpNNepkT
-	qrXR7b86QFj7gbH9mWv4qYHmL/M3dqw=
+	t=1796814766;
+	b=suIjQyxhNpX4VmLDBF2JZd+NhqxuipfbABxfbA2BXRtsm9f4oyAxhWL23Be695VPZU/yQQ
+	Q1x4Iuc9vxPIZFtNFV82q02HuziRj9bTVMcyWTMDI94xlyT/4nMolLjDu7H13v4ro6Cny9
+	ogMR0e7zGfdOgLkvdXGREqnoa59CR3Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796814695;
+	s=arc-20220608; t=1796814766;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OWQlgspHQmHZH9znI0VBdW8Np6LFJImYQEM6z4QOoyo=;
-	b=x0bI4WnNByf1TMh2U+40/9+h2Fqc/7/RaIQKZi9GYs+ubNOyL4Ou0wFt/WQeE4FJzskbK/
-	YhywvTUFs+gPPDZBTeTFKnQRLPU88vhzhO0ktNCMxHWBinLop0AhgTGDKfps4fa2dedIoM
-	t3bbNk6ckSWsN6g4zD/Iyxx4PXXKa5I=
+	bh=LXP9LYmq4hKB5B/brQu6tUzSuAdSxEywWZvUv/Dvpa4=;
+	b=tmbDLeITiLHqN2Lo2FBRN8GiqQzR+NsGqGHRodhAGMg2UHPF8yEIj9ZQZeL9/EbxfTx/hs
+	no2nK+O9w/ZxxlSVsRosja6b1uaul4rWeM4Put7F0K8WFW9ygcrluNMRZ6kTjERMMvYavA
+	vwAHgcS72gJUp7WTgovXfnpyS3oQzLE=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=rUU6CrEi;
-	spf=pass (imf13.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.152 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=NoxknSrSrVslFQrjuieiXLflzk2m+TtDxGYnfV6JjPo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796814692; v=1; x=1797419492;
- b=rUU6CrEi1m3Mo37r+wTdn7cl9hZqlqwdKilUHDKqv6UiTrKySSvdDaYkPRxbYjPc4A8BZyo4
- yPjB5sUvDQ6+w0S2QGQyzPECuU6d8JmmxFlNH796NjVUMfExdwtBznxo76R2NrqJdLhvBgFQWRt
- 1AaR0iUHUkbabgrbEwfcPbZA=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 847ff68eff2e35a6;
-	Wed, 09 Dec 2026 11:11:31 +0000
-X-Mizu-Trace-ID: 847ff68eff2e35a6
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: david@kernel.org
-Cc: daejun7.park@samsung.com,
-	akpm@linux-foundation.org,
-	willy@infradead.org,
-	ziy@nvidia.com,
-	kas@kernel.org,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeel.butt@linux.dev,
-	muchun.song@linux.dev,
-	harry@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	surenb@google.com,
-	brendan.jackman@linux.dev,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mm: fix /proc/kpagecgroup oops during large folio allocation
-Date: Wed,  9 Dec 2026 19:11:23 +0800
-Message-ID: <20261209111123.4932-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <1d6f8913-7f64-4f42-9d44-53089164d259@kernel.org>
-References: <1d6f8913-7f64-4f42-9d44-53089164d259@kernel.org>
+	imf22.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=P6XQ9+Ke;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf22.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.138 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b14c80b210so231240a91.0
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 03:12:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796814765; x=1797419565; darn=kvack.org;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LXP9LYmq4hKB5B/brQu6tUzSuAdSxEywWZvUv/Dvpa4=;
+        b=P6XQ9+KelNxInhCXG2mC0SP7/FUaoz2363nTQd5HUe0jCEhkuGGAbGKgrdBp+UPn/O
+         LIm8eMsNaBjAVYRQ0pOF9rvobPrMRd1bD7jaGI7huAYzmU6J2yEnshT+3/Jy/Kv1M96W
+         cMpNdRcilRsVtwz3/5T+AIh+uT07BFSbKZcx7zFc3/B+a/WIkD+T7tCH/u1jpXZCWxDW
+         Mu0xJ7r7fFCOX/1g8gnDXRqcN0MTeTaVjyDSEZUVa87hWGwbKQLHu8Wr400A28uHS+6x
+         wsubVEJqKbxH7vtZgUittk4JHHvRllKs5wcSsAtL34/Z7J0JLU92z/zHT04dgttIjLZh
+         jsBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796814765; x=1797419565;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LXP9LYmq4hKB5B/brQu6tUzSuAdSxEywWZvUv/Dvpa4=;
+        b=vbRh2depT2s/My3w9OpxBrUgvsIjjn8Hs0h0OQ+0KPWX9Me0+vg+IjNax239nwYr36
+         +yuRfY4xM6IRrxLG1IxIwvzf1Dk/N6Wz6Z7UHouiAQ2r8TDR4o/7HdiSkZnd8eHrFJ6Y
+         BpbmfuezC6Exxwux1HIz1xoYAkGn3dok0ZrWlOYUuSuqYCxK84KPC4iF5kSyGyJt2Nm/
+         3ZZreZCdirBeD8pdJrg/1R80t3KzgxGBhtlOAmuCIwmrJ3YNh5ymIg1+we5bzeqNxI8d
+         JYs8PxA7CSiau+CkDGpn6NeXLg5xKMjaVREY/dBjaQh44MKz04YqFucXu9f8YgjJvZOS
+         KkSw==
+X-Forwarded-Encrypted: i=1; AL+hErEOZcj9gq70V9yxpRJs2KH+PgIWYANRhqO1SK6y+ujXL/gJilYzASv37uePLcZhkN8h13vqRg7omg==@kvack.org
+X-Gm-Message-State: AB4q+uFFjMrqASM5nwOi827Odujv8P/5XB+4P2bKQd+aTOUdCQd3h26c
+	YqeCjn7/5RHFEm3jm0dnNaONdeuZpR88n4RiAjOZ6YeaZ4Dy9buRtdkZ
+X-Gm-Gg: AZFdTZfv3jNcVV8soF4xhtUr7914i0DcPZhZb7SzZV2Td3oYyARLddK1xkvDHqCuErs
+	FVN4sW0l7vt3Dlq2CqiFWIYcU5OYV0VogbmuRblDzwzliFP27GyLQjPhQawaEu4qZ2Lka6BXCkJ
+	kB3UK7xz/tFt4ODvytdYdL50v17e07kLHjU02+GPAW4X7/C6clgNfqfcuU4mCXa9Ke/7BOYIXH4
+	PJ/cTWp+kIUaxUDg8JO/9x3yJXmNlD2gTIhNIg2Xmc+1cljO9//89+CVAt1DVziVN36dNMRSpRi
+	8rldc2L8SIyZC4duxjW4SDFq5ZG9Db9/YU7rTXtQpgb/1pAqHw+/jeCy0+iBL1wGNUArpbPNkyi
+	GpM1M+t30RIgyXjWoM75sQDjTYmnOm0zT7VV9EMFzQ5OtqOqt5h23uvgXukbhGTePRQYMU/7jTW
+	zi+0pezK7L2XStm0UL89rUprGPKuecIGxE4EPNCCY9vJ/td+QuHAxLPJ+ErBitOJhB2W6bocywC
+	zW1vi0Ue9LJbCPi5IbZcfZXxPjS76AgR9YiGN3zTBZNOnaBj9MU5pyXV1/7ff22kJCu/1/SoobB
+	4liOsD6RXCHiF8C1vZiMHHs+mMNqu7w5AfbOAXu38jBE6dbFDJ+ltlpwXUGkMOyhMxIGldAc1Gi
+	JH77Q2lE0rUzI/YwVqXx5oMPpuuXo/wLtHm5tJrD8hvlBhBduwBwvVWb/Gf2PNg==
+X-Received: by 2002:a17:90b:2d48:b0:3b8:4e7c:ad79 with SMTP id 98e67ed59e1d1-3b86f6db2e3mr2446232a91.37.1796814764565;
+        Wed, 09 Dec 2026 03:12:44 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8846927fasm1723306a91.17.2026.12.09.03.12.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:12:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 21D362000A
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: MGLRU: memory PSI misses swap-ins of repeatedly paged-out
+ memory
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Wed, 09 Dec 2026 22:08:28 +1100
+Message-Id: <179681450814.135692.1840946302951004101.b4-reply@b4>
+To: Arijit Desai <arijit.desai@crusoe.ai>
+Cc: damon@lists.linux.dev, hannes@cmpxchg.org, 
+ Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, ryncsn@gmail.com, 
+ sj@kernel.org, yuzhao@google.com
+In-Reply-To: <CAFb32_CnxpWywxFYmhH5BZqxx1CoYZ9XmJtDWqyyCm5TsN6dUg@mail.gmail.com>
+References: <CAFb32_CnxpWywxFYmhH5BZqxx1CoYZ9XmJtDWqyyCm5TsN6dUg@mail.gmail.com>
+X-Mailer: b4 0.16.0
+X-Stat-Signature: meccmokrk3434q9xbp355pbx5qzek7eh
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: q8uyarg7sxybyg1fi4zad6yiueqbbo9j
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796814694-433854
-X-HE-Meta: U2FsdGVkX18PNA3isIKUYVC/g13pqCzF01Mwv4rgOKbKxQbFn3OT3+Sbhpdaj6hVYnM1J2rVi9oK9uE5+J/PyVeH3yCcykD1Zi4CbrgU9bl9up5VrjR68RtgE3IW8VHU39Or0LsrzTjUABf9GbluNFlgtcHMSAtDaGjtfLRkAyuaHDhYei//D1EFiLhF0yqWI0vCanilSfjmEGQcgWSky6W7R4/GsZqjiqyBmoDSH8oPrCo37Vz/G7o4DonL37EG03fiowPTdqVkv59bjGGe0OmUUsmTq1uY/6hOQo2jkYuxRN/y1g0eG3P3pnghq0QRYaD2U8mMx5d+6q/sw5hMyLieu+KpxhtsVOk7+h4fuLcIvca/lZgmQ4IPMLE55U4K1jG/kAK84hBWzv5GlcmIsXH9OEEh6tK6eFZyaUBPT8Sw3QFwzeg2lTYWfVIgrAzTXIewHuUlmC2oQGG/1chX6G/8m6brVL2d/hWDPYF8q5MVISKSOlcIO+B/2410VDkW0IrIzyUrwRoxskUDm5aIpwlqUj+grBY4ZPAJ3kU45CiNtfBO0YvGgkchGpM9PpLBVig2DxtLgrKFfzSrVPmjZRpoueimGqLoWQuQsfBcs5YkOCRvNLZkQ6JdFfv0x7Ob4wBr/OffDm6LDS97ZRUGsycedFPVeTFz5YlsIcxauND8Y312qXeFTxRddddz1ZX9maxd7Xy5qeKXBMYR9zFo+3quixHhqr35/6Pt0mmO6dsJUXEewsEC/bHCeytfzKBDjeDTE2jgtRfvlq9WH1GorYxBidurxwxuW6yUZ5zJMtAuYntuM8rqQ01xx6mHE6I9iqiLv9DJK1gz4arlvNJi16+ouRtXb/yNTmPLJqHVclSB4LcvpjYM8RAeKxNIkbLxBIJMMcno3UvLP3Yb3CffV+6yklYl6TF9CkyA6tgfFMBGNDEA/2+5eOrnJzkTmMtUs5iHV0SzBQFhUkaWPvB
- pYo0iRq0
- AHV72kqf/kWmNhCCsfs+bfEr/mImzkQ4zxo/wng6N9/stHMP4CpY6rQyzSd62LJTzDxTGyzfKl3Cj6eRKeG/ASJi78/PI0LPXbMjDDahTk7sBMouJGULrW6zHMyXaGQtLhj8I7b1oWIqVkIpJqFkLWaSeEhgFm5rOkPILixMdg9IUtGcqAjzmK21I2wzqHFK4VcK457bmPaMc4di0kdv/ezNMSx1gRzARKX5AO+hQD4NcpkirBOakbV3bhz0p85MoUIXxDxy/2oBR24g+dRQc4mI57HdAgy2JZ7jyQNjuWxKOkf9QKWBOezzCyILppJEvm+2fXAAK2wzJvQzFCPOOLYYciNxYG+hRa1HntQp/Zqrr+v01NXlXWik4wz0k4eGs2zcaSghvDCGBoQZlFy/ATei+wZs9Eog5m3BzdBluHcDUOabXSxcbxyqCydSMAN91VTq7DJ7meiT1IU7gLIL8Nx91xA==
+X-Rspamd-Queue-Id: D8A7BC000C
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796814765-89589
+X-HE-Meta: U2FsdGVkX19nVCR3NTlFS4yUbS7yv36x4ZC89+hJU8/EgNqcDfyAUwoC5H9YudK8p9MfQ1NWtB1QR0Uh148XefQPo9uVv5G7UprBvAriVukKDzl5vaux6Xd4l8tz04gSSkgjKFmfL10wvKBa8lhiqiS0cWcjwupTWfMfRTD8+HE9ZNA26iFcIqtEdwS5oJOzzhV4Q4hz+3i22yKYNll79iQR0c4BGSXMFZehC78IZUcBiCkYhuD9kPPC3uTZZN/YE+5hk6oWyOwOYA2xtPatOJ3c0zb5Qj3zWIXfhZHPGI43hhWE4BQc0pGewu81UsIqLvLmBpLxMSBqDf6TIHTSiwLiICQHsiKBEFkTteuXNOOGI4J+qaI6twR+cuzgMWelfPzspP7Ik0AhFwjEM6DCw6L67NIef5rLzfIMvWQ2tOKbEDav66ysmV3dKBj69KWqJXNuy3kLn3LiAAtYev92fyc7M3xoZC64U/ETvlXSB3Yk6L2DDp1rwAPMgvLbcbUnWqSaOkHm1Os/DL4eIePCuoC3fzonnIW9qCnj+/4A8S6G/OoBpZAEYzinBAngZY/ho44/llOnvpz38UYUoOrT5VR3vd7MawAw26O8ntT15b8RJKgWF3+bC8tvX5vKQe13ndUX03hNVvJKfYzFVTKlcP6Pr7PDqDyRUbBtQPek04NqyEhmFYRbvz+2USzQU43c/1KJWgrEeHiV2rknh1PHWWAK12/qtbjGHZwjyAjBlAn8olNc0luOwSjK/skJHhMKFC4akp+kE2ozvBfNtJ19PlO8xImR54x8dV/nQzVjrYAiE7tSuaxdp+Mjoko58RLxYcdeXignY8zw/304bPMAxFoSW/2g4zUNbVO74db9nkFMvZj7CD5Z4aBAUGIrPd1Q6bASJJxHBvt1uVyEDw/8unxPu+9obKBsEMJ924uI4FspgsacG0r6ORxF9SR4Z2+QuOi0/OJWq8IzHxI562l
+ PV+j8SVS
+ 7txfDOBcjE+vGoIr5FaVL5VhewkNu+ppaUXUo8hdPJkhNsrTWk2O6XRkobXNpbmWfzGTl7UGvQXvs4l6YDFxOo8WlISho9irHvqmKmLBw1Ai360ye75atcLhAG9Na1QQtOTidBzWpKfhqIGIP7AI9PaREJVzffc1TqwQnj9v4SCo8o9pB89ogPgh41eBrItT/LhEc8xxRk43DsxplNzKs28r8UP7kqQFaqgYKKtfJV3NDs718DBGRF3K/tqT8Rb+OchY2apo0i07SHiKSrB9pq9HsVvoFWUUnk7ofvcALMK7hx7i21WL1jyQBecTevb3OkIcld/EXgr/KESwKngit6OnsOJh3quS/r4c+0VWekGEmmpZH/zIsIBiPMMEjXDxBr4wSbsztjAVcT4k4ekYv8jOZsw5Wk3wle2GHTI7/6Y3O+R82/fQ+PcVeLNJYZodLW+pVtudNrjckIMsigZiScfOS4JbKYDq5HOunyE0AdiORtnN26wjzJdkghAW7sHITAZ5hbanLBfgjQ0NxNGbVqXLJwFjL/zzTLeYXj6//8dBh9jc6+DCnmPxpzU22lkQsk6pO6ft4tNcQVccsMUVQEFeZ6OJ+VZOZMiHTK6g6yyr2frLqDMXqtqsc4eBIRco1jQBWmoq3FXlzPxSUZJxghFpbiNFdPLKxCIL4rIcxo5m9QLq/eWVXyN/3sg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,32 +128,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Arijit,
 
-On Wed, Dec 09, 2026 at 10:29:16AM +0100, David Hildenbrand (Arm) wrote:
->On 12/9/26 03:08, Daejun Park via B4 Relay wrote:
->> From: Daejun Park <daejun7.park@samsung.com>
->> 
->> Reading /proc/kpagecgroup can oops when a large folio is allocated at
->> the same time. Reading the page_owner debugfs file can oops in the
->> same way. Both need root.
->> 
->> page_cgroup_ino() can see a free page as a folio and then load its
->> memcg_data after prep_compound_page() made it a first tail page. There
->> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
->> objcg pointer.
->> 
->> A PageTail() recheck after the load misses a page that becomes a tail
->> and stops being one in between. Instead, decode the loaded value in both
->> readers with memcg_data_lockless_objcg(). It returns NULL for every
->> value _nr_pages can take. On 64-bit big endian it also returns NULL for
->> an objcg at a power of two up to MAX_FOLIO_NR_PAGES << 32. Non-kmem
->> folios charged to that objcg then read as uncharged.
->
->Why not simply trylock the folio and avoid all that?
+The same root cause showed up a few days ago as a broken DAMOS active
+filter:
+https://lore.kernel.org/all/179649087812.104716.470941636811035781.b4-reply@b4/
+https://lore.kernel.org/all/20261206182339.86318-1-sj@kernel.org/
 
-Wouldn't we need to get a reference on the folio first, though?
-page_cgroup_ino() can be called without one.
+On Tue, 08 Dec 2026 15:16:35 -0800 Arijit Desai wrote:
 
-And folio_try_get() would miss charged large kmalloc pages since their
-refcount is zero ...
+> From what I can tell, PSI counts a swap-in only if the folio has
+> PG_workingset. MADV_PAGEOUT keeps that flag only if
+> folio_test_active(), which seems never true on MGLRU. The classic
+> LRU activates a folio read back from swap, so the next pageout
+> keeps the flag. MGLRU doesn't, so repeated pageout of the same
+> memory is never counted.
+
+That matches current mm-new (fb7215802075), which has the MGLRU-FG v8
+refs rework; PSI still stays at 0 there.
+
+> Is this known or intended? If not, is there a preferred fix?
+
+I've tried a few approaches, but this seems trickier than it looks...
+I'll keep working on it, and any thoughts would be appreciated :)
+
+Thanks,
+Aveline Noir
 
