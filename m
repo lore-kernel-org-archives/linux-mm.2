@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3EEB606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2ABCB606A331
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:01:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9aNV5A+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E24m3Yj4
 Received: by kanga.kvack.org (Postfix)
-	id DB5D76B05BE; Wed,  9 Dec 2026 14:00:30 -0500 (EST)
+	id C578B6B05BF; Wed,  9 Dec 2026 14:01:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D667D6B05BF; Wed,  9 Dec 2026 14:00:30 -0500 (EST)
+	id C07186B05C0; Wed,  9 Dec 2026 14:01:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C7D0F6B05C0; Wed,  9 Dec 2026 14:00:30 -0500 (EST)
+	id AF6256B05C1; Wed,  9 Dec 2026 14:01:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 9691D6B05BE
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:00:30 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2CD211204D0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:00:30 +0000 (UTC)
-X-FDA: 85525360620.27.CC62F33
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 5F93D80002
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:00:28 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B9aNV5A+;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7E6DC6B05BF
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:01:01 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 03C93140322
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:01:00 +0000 (UTC)
+X-FDA: 85525361922.25.754BCBA
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id ECCEE40019
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:00:58 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E24m3Yj4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796842828;
-	b=SKW2hqF4mul++is4DNZQOVZQLGATBZWXy+5+ztt9vdI+prMU5rzAX+Q+3DpiUyoPTVPD7O
-	eJ7IDzgGFjbjv4xW2/vSnmox8gpH0m5LlU3CozcXIUJftO2klbd7Fa6yvs9XXjOdrvrFWm
-	vpS8E2MIDBAQKKpK0nJHOKEDiaSf4A0=
+	t=1796842859;
+	b=VU8hCvs2Lvhhh2QBAGaVOoEaIN5nq2YggQvLkZGkC4uwjsuL0V8LJtz1rA29HvrYkcYUZB
+	jk/T4SQGrxWZB0Mdk3wSViyOspjSfWx0nyMBwk1sYyxljzQJypUUhaSOZyrvMuCjJHBGFv
+	3LTU12B1O54VEy8IVJqS+RoGXDWIxyM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796842828;
+	s=arc-20220608; t=1796842859;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eax+PTfCurjY/Vx4+o3SLc4Jma5c1sb9hXCueJCyHhk=;
-	b=YHUoqiPJ/rw+mdn9GCB77ITxkQTJM/jyVCA64oYoEYp3x8f8CuMH3svvCkJOMV+XLjVSo4
-	kzu40eWTYPFnQAUlKaMnguF2+ORLctWQZftOggN/ZlHfo24B0CiyD6K9n60lHuLeYYqQzC
-	l7DCnfBiThfqEHlPvVKrxSXx/IK2/1U=
+	bh=EZVWNdoy66U/OUux+O4Zxnzl9UyvfWx+xBToxMRdLjY=;
+	b=B5Nr3wUDALGZiY73oHrf9MI1/NvEFXpKHUNia2v8NN4gXsJIyx8jWWFbUPoOuweM2ICsdB
+	KiHTY3AR5JjR/NAjqnb/gt5aAqzAKn64/iuVi+MRYZVO0w5sOf5QmMwOicwDe+QJWPsxgR
+	eFZbuUAraxt8wooW6Ca8O+sI7+6sGmM=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B9aNV5A+;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E24m3Yj4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8924643803;
-	Wed,  9 Dec 2026 19:00:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37ACB1F00A18;
-	Wed,  9 Dec 2026 19:00:26 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 658A360E5C;
+	Wed,  9 Dec 2026 19:00:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07711F00A12;
+	Wed,  9 Dec 2026 19:00:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842827;
-	bh=eax+PTfCurjY/Vx4+o3SLc4Jma5c1sb9hXCueJCyHhk=;
+	s=k20260515; t=1796842858;
+	bh=EZVWNdoy66U/OUux+O4Zxnzl9UyvfWx+xBToxMRdLjY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B9aNV5A+4kCkLwGpKBgBIMD1vaw9AkZPr7ZyNjcqXiqfAxmHrtUG6tMqB+kPlJrnW
-	 V8yR6GDqqY+KXx2ZAG+0A1/XEUbK7QACgZ7HJN6U2K55SanicJf1xMBy1uu4GzKFkm
-	 UP26btmN07Jh5q8NaUk3bQcXmSyZ4G5w6mJIlPBGQZOC6HV9KyomRtSIsoyY22gk80
-	 xf2T/MH32cBxr+QNNdWHbMdDpRm/rRvZmu6+YzebShBYw5K4XWWKwUioyUXgruKmYZ
-	 bZUbUAVO9yT1BXhz23AvykzLvNWapsm7NpfmmxC0UEhCLH8yREm20GJM73aVSN7+nD
-	 JI2QAiMaZ32tg==
-Message-ID: <sashiko-outbox-259411@kernel.org>
+	b=E24m3Yj4qjXELEe/APFoU8DJo5nrCAaE0Cpz27Hrr+/ODF6p8OUqLt0u2mqlF862l
+	 RG9P6QSozkFs3iMQCttJ13D4BU873fEYsSaKgJoeow56vHSu/BDREc0sMgg1lgs7AR
+	 BZxV3jgOu7uqGoSpVN8j+4pippBjRR3JcYo2yJjYNg3Djz6bbZUYq6WqOHePHNORxr
+	 JCsPGM0wsVGUUY6QZQmF1jHt2uq+7nxlQy/miQBoPW86V97xj6bPhRvLvPLNuYs1sM
+	 Fgm6GIELO3CNbVErru/auRhY3ZNjuln1Tku3QEOiMOJZNoViZHjF/k1tWL/tUJE6m7
+	 kwaNH8lUwvlGA==
+Message-ID: <sashiko-outbox-259413@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v5 11/13] bpf, preload: add bpf_preload_oomd
- loader and bpffs pinning
+Subject: Re: [PATCH bpf-next v5 09/13] bpf, preload: add systemd-oomd style
+ BPF OOM policy source
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -79,26 +79,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
  Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
  Shao" <laoar.shao@gmail.com>, "Lian Wang" <lianux.mm@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <20261209183232.2129429-12-bgardon@google.com>
+In-Reply-To: <20261209183232.2129429-10-bgardon@google.com>
 References: <20261209183232.2129429-1-bgardon@google.com>
- <20261209183232.2129429-12-bgardon@google.com>
+ <20261209183232.2129429-10-bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:00:25 +0000
+Date: Wed, 09 Dec 2026 19:00:56 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 5F93D80002
-X-Stat-Signature: 7tp5pjr3bnh4maxocej8omui9tt7arwz
+X-Rspamd-Queue-Id: ECCEE40019
+X-Stat-Signature: 396yyb9699zykqic9se99kp88m9bn54y
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796842828-576902
-X-HE-Meta: U2FsdGVkX19909abYev2t6DuMmqlTKm4dIy9Cb2uNTqsFUMFD9MgloXqHzRIl33k6wxZNYx2HH7ntBrVE4DFuvYQuYbJKV1JHRUBE0qYn3N1sX8ozJwd5RxkJr11Whs0ATbJHoZHlErq64vUQIIMm7/m7ZsTnfJh57g2Gce8+FgeyR26iN+e2YT2EjugUOss5/7KFevlOoXODPPpgwySuuFzA6ujCQY241lfo3dr56smBJ4R3u8+CxXJ2XRq9axEuZ9Qwul86UVOKWT/hVcLX+PhVpBUBcYWB73otl+czt5/YJxsu/YKZXuecf7VxTdLRjQRpKaasIbsoxn52e+Rq9zQZWcX5knlBsaA2p0B/NohI+LCl5U6XlCY+oqqoZpsw6/9W+58UG6P+oG0lzjSs7YxJekQZ+BTKKpzSkdXWf/bR5Ug+guIuy00lEAHjxPLQLRB932zr9YRuzuCoZJ9Uf8cPkPBwMil2xALqgiE9ZbrrxvrjjQxVFTq/VlA06nwQbbp8Yx+d8DtYLVhhvnZsHqOSqlc52gNM39eXGDJBq1BXvq8HMoMgt0JcMycRpwpD7i7Pskfz1exZReRIMo8mYcYu17jakoXZcd66fO6/OAFKiG1pYQgihmVxPcqmlPa3dRITz2qB+hoRaNC08E55I7i4XlYbNMv1uQAhiQ3lGOSvBqVwAz87y6ic+BNiF6p9KjgHp+SWQXC4yTJKschDpCkSAE7fyuqItGqdigJP1vuMqfg6tywX+FamQALefsyrmEOisBN6ua/q2RR9kPWeP7WQUtFatVfhs8VSzSiNUqAb7D5myhvvpkySgpU3ay4lazZ7olJz7IlxO7OSROhxFNcPiRH0jB9k/SmpT2nHVQZitSsZ034DJSEKeUgfAN8I/qMerTe4q3BzrtKlmMO6FB/WplukDwio9yIvjJcYGyLGy+/jk+Dm5v26BcqdsdRbfVdD78dqbOnxiM7ePZ
- 1+ooDr9e
- RsJjx1RPoOuZPx6R0wUu60QGQ5qNxBMe30cL+onvaW1I6ggwYJ3AJFcRVM907v4YN2rc455AkCA1t26Xc0evC8vtTQu/Jub3A7OPS3J92eljQVczlsK+na/XDiOQEFan/q0qJwdXwaYsADTKN3JKWJAhmYDClMsnv0Q33dAQ3tYlx4jhz21D3yZyPkuo3ZxrJc9NSfXsSliTXNCpPtJKiRlwdkT4VlSgupY0bHqKlG8iL0E8mrNqoOFKzwYqihE+G99RtpVXqn3NhFS28a/wx1fITKtz20VomNNP2VNyslgk9yFddAtZamIFW7XYrZD3B0nPmrNHQEvmtVnuXa4Lf1nKS8iACutLv3Z7+RWZy2PoOzexAehYlamEBXZhM5Z2XVcqL7XKiHpPz7j51tzCCqPHuCnLrC20R6AbaXY56hcdLIu45Xh6hDDG35EuXEAm2ZwiNIPKgERohFQlZmsescoKNoXWUSOE0UPiHNY0h2/yWUlyx8HfiPrsMXr6owbnB8eBFLX6szmc6L0BCoAbeOszSGCsreRRFnFbn+8yr8RbloKSNGpOLbffSUbTFEA4FSvalnhrsPyrBPnynVhyAQMi3HnuHyijTlSAN6i00A1n72uv695oJePUv7NxHwonwDCeBPFl4rC0PLjhZq3GU+wNkprqcu6rTsI2Lqe4uy6UEcqsJ1y2/KukBZui2HtuFzCTziV8ATugUJkInKTeRFPxxiD5f+GP2a5uZYmWfweBMESSlAB8M/5sVowlVkW11zH2Q31SSRvxGe+5bkrFHKavD8+XGWVfRWHxImHLgOYOfKnT4rEHS/hgjP22MuRrulFGbSuXblkJL/5aJFubVnWjVax8ZEbVlHGeJcsXXMJyTQMbr0czZ2VygsphrW6nFDzrX3gIRZ5bKXQY=
+X-HE-Tag: 1796842858-270689
+X-HE-Meta: U2FsdGVkX1/VG3DcU8oPgygD8iet8MV7ka1QxWWKSomF2tnBDTHYzze24KX1E/XgYZwtkNdd0tCVpgth7oC/Jiaq9bn8NMZ0VkYxlKEMsWfj1Muxcbm4T/d94Im46Bgw/kaslS/eB+kuGwI9I9/ABVp3AWv6DfeEnwUORkHiFYBSrSHOQLD3dV83SIe6Nj3xPhVU89BaNvCtGo2y5GCwYEyRUH8HThNcZkBkJvG1WadGzi0nWwfsI653n4QSFYq0eP5nY8ZBnu+tKO/7v5AtQ1mkgs/A2QzoO/fg0cys89nh8Fmf0goo1PbwPMfF4qksyOoLpBeCH0izX/a3HCGB7mKX6oUDn3Uaw8Qw2YZgy2CUshd4mOxHxFa5iyc/amV3LXZsKq+os/BYSOXawVxpSEOwuLKC6MHq233g0jeWPTLE+DoHMfVmnqf1UmjDkCMoRrdxW9WyTRx8W17GlsWH/TH4EH4rhixNgYKThiv9RIoDqWMVt4XOccOHZzpMuz9XImiZcw7VtGYh11mIeIhDAK9V8SDyTwZzBUxhiCSuayOpo0bR635cKvrH3vZPJ0ZZawyUk9oBVD/4uHTkl5W+OMcaIuB4lqWW7KadAGwUzOoFKcm9me4hwYvcC0sATS3G/mLDvbljgwErnVyPXA1K28sqje0bfRouNli45fof7uU1TeByJqYiH3UcHbqPUe5xv0WWhAATSJBypylZ2jOewE6dq/kBFUDDaseIjPozYxYab0cehFO+XjlvMXsW98So55gq9lRHVlESIZ78f9rd3wnAZfQt68QP1vVxXQzwQSHj5hyZ3aNgEDFQgxJ2jd/osY/F0SRxzyCRjfH1yihipN2p8UzAQx/gNXuvoFgdZ0ScV/gsak51Pce77SmXvfkZ77JCdKGAKtZTZA3J3D6PTOZNN2PHKpkK7Nx0gFKQu2tUerekyS6hsf8F/omdi2LpgHEAdUSXpUnGSIhmCUQ
+ I1kGlgyE
+ 1NwsYR7sRL/LpBZxqCL1J9nMQWT7YqxGdBKDLldqJhh1SieBDUiqIYa8rUdifyntcBjfegFNhFr+PIP3XBa9uaaPomU1Md2D19uxQBmm24sRXy/OQFlXEUX5a/n4azxX2m0B2Z+/SYBjzj8p79yogG2xWEXoFE6SrXa95QHKemN7D8DQuetIwDG22/nmX7Q5BO8AtcaVOHL+HwOlpmUNrXcDXINQJwsZohk0JkFqpKk78ftCCWhy2lJeLPdZGWQadzxA8hROdLOGS3w0sL857sA7nTxvqzbLd/1Iny2SFbaWXynAbhINiSQjumBztVCwa0qOKclNO5NUzZe4+GYw1+2QEx1YWouqgFjVyf8GN1Ow4LRtPqXdSkNrwQpa87Zj5xig/ZMMc5ZfclHCBNL5G0dFnoZH80n6OVY3wviPbgHANle4n//Zydz9YdyF/opi56MBja8Y5/sl7wdAy7Dt5eorHI+zXVhz5PmTiOlDwJR2V3tbFWLUDHfo4CT49m8+0/eVrD+0DRBAjn8rFMv6GlFF6Dmd2NGLebRfZLewIyLx+pl6f9bd64miP8pqIAgSim4hJAUF9SJJbfc0E/xrsh753GnTKq8T7BX1eR+52pJVd7/aqpCrCtdOgCFBE6f2OmGEzPX0xq3Q7yIfGwQ/6KkS7v2FUUMAI3FdWFgM8tZeh+1Ww2om73qEUVjQvJw2/u+yFyM4zKgg5CU2SeUrZpx5xUVSZLwgBc/XBnj8o+EbfhBlyA/kAJbULs/XZ/rBZBzYo5V+HGW7EdYzhc7IgYH3zRcI8fATn9E1GJH6sy2hEsqy5sqklot4HRQSi1fYRtovs77YpEn9pn2WQ4GwcLxpoCg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,217 +107,318 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [Medium] bpf: bpf_preload_oomd_init() leaves init_done false on
-  built-in boot failure
-- [Medium] bpf: oomd_detach_locked() uses async bpf_link_put() leaving
-  policy attached
-- [Medium] bpf: load_oomd_skel() runs kern_sys_bpf() in caller task and
-  fdtable context
-- [Medium] bpf: runtime oomd_enabled_set() charges and pins caller memcg
-  on global maps
-- [Low] bpf: load_oomd_skel() discards skeleton open/load errno and
-  returns -EINVAL
-- [Low] bpf: unsynchronized enabled write in bpf_preload_oomd_init()
+- [High] bpf: oomd_out_of_memory() checks cgrp->nr_descendants instead
+  of css_pos
+- [High] bpf: oomd_out_of_memory() ignores NUMA and cpuset OOM
+  constraints
+- [High] bpf: task_eligible() skips multithreaded processes with exited
+  leaders
+- [High] bpf: mem_cgroup_has_oom_target() misses exiting OOM victims
+  during exit_mm()
+- [Medium] bpf: oom_mm_is_active() ignores BPF_CORE_READ_INTO() errors
+  and fails open
+- [Medium] bpf: memory.oom.group candidates ignore descendant
+  OOMD_PREFERENCE_OMIT
+- [Medium] bpf: in-place oomd_decisions writes race readers and leave
+  stale terminate_ret
+- [Medium] bpf: oomd_pgscan_delta() inflates scores after 4096-entry LRU
+  eviction
+- [Medium] bpf: quadratic subtree rescans in oomd_out_of_memory() under
+  oom_lock
+- [Medium] bpf: unfiltered dying and empty memcg walks cause
+  css_set_lock storms
+- [Low] bpf: oomd_effective_preference() drops policies deeper than 16
+  levels
 --
 
-commit 972b87af14c12dd28cf8810b5e5d49dab94dd57d
+commit 6ea7f5e089c63f08d3d5885957bf4d8f95422b68
 Author: Ben Gardon <bgardon@google.com>
 
-bpf, preload: add bpf_preload_oomd loader and bpffs pinning
+bpf, preload: add systemd-oomd style BPF OOM policy source
 
-This commit adds CONFIG_BPF_PRELOAD_OOMD and a loader module that
-lazy-loads and attaches a precompiled systemd-oomd style BPF OOM policy
-to the root cgroup via a module parameter, registering its maps for
-pinning in bpffs.
+This commit adds a standalone systemd-oomd style BPF OOM policy under
+kernel/bpf/preload/oom/reactive-systemd-oomd/ that ranks leaf and
+memory.oom.group cgroups by pgscan delta with memory.current as a
+tie-breaker, honoring optional per-cgroup OMIT and AVOID preferences.
 
-> diff --git a/kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c b/ker=
-nel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
+> diff --git a/kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c b/ke=
+rnel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c
 > new file mode 100644
-> index 0000000000000..ba31e8ce4cab8
+> index 0000000000000..c89d7560886d2
 > --- /dev/null
-> +++ b/kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
-> @@ -0,0 +1,244 @@
+> +++ b/kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c
+> @@ -0,0 +1,555 @@
 
 [ ... ]
 
-> +static void oomd_detach_locked(void)
+> +static bool oom_mm_is_active(struct mm_struct *mm)
 > +{
-> +	if (!oomd_link)
-> +		return;
+> +	unsigned long flags =3D 0;
 > +
-> +	bpf_link_put(oomd_link);
-> +	oomd_link =3D NULL;
+> +	if (!mm)
+> +		return false;
+> +
+> +	BPF_CORE_READ_INTO(&flags, mm, flags.__mm_flags[0]);
+> +	return !(flags & (1UL << MMF_OOM_SKIP));
 > +}
 
 [Severity: Medium]
-Can the OOM policy stay attached after oomd_detach_locked() returns?
+Can oom_mm_is_active() fail open when BPF_CORE_READ_INTO() returns an error?
 
-bpf_link_put() does not detach synchronously; it queues
-bpf_link_put_deferred() on system_wq to run cgroup_struct_ops_link_dealloc(=
-).
-Writing 0 to enabled or finishing rmmod bpf_preload_oomd can therefore
-return while the link is still active on cgrp_dfl_root.cgrp.
+task_eligible() reads task->mm without holding task_lock(), and mm_cachep
+does not use SLAB_TYPESAFE_BY_RCU, so an exiting task can concurrently free
+its mm_struct via exit_mm() -> __mmdrop() while oom_mm_is_active() probes
+it.  If bpf_probe_read_kernel() faults, flags stays 0 and the negated
+MMF_OOM_SKIP check returns true, treating a dying task as eligible or
+causing oomd_out_of_memory() to back off without killing a victim.
+Returning false when BPF_CORE_READ_INTO() fails avoids failing open.
 
-If enabled is toggled back to 1 before the work item runs,
-oomd_attach_locked() attaches a second link while the previous one is
-still present, and rapid toggles can hit BPF_CGROUP_MAX_PROGS (-E2BIG).
-Calling oomd_link->ops->detach(oomd_link) before bpf_link_put(oomd_link)
-detaches synchronously since cgroup_struct_ops_link_detach() is idempotent.
-
-[ ... ]
-
-> +static int load_oomd_skel(void)
-> +{
-> +	struct oomd_bpf *skel;
-> +	struct bpf_map *map;
-> +	int err;
 > +
-> +	skel =3D oomd_bpf__open_and_load();
-> +	if (!skel)
-> +		return -EINVAL;
+> +static __u8 oomd_effective_preference(struct cgroup_subsys_state *css,
+> +				      struct cgroup_subsys_state *root_css)
+> +{
+> +	__u8 pref =3D OOMD_PREFERENCE_NONE;
+> +	struct cgroup_subsys_state *cur =3D css;
+> +	int i;
+> +
+> +	for (i =3D 0; i < OOMD_MAX_ANCESTOR_DEPTH && cur; i++) {
 
 [Severity: Low]
-Does oomd_bpf__open_and_load() discard the actual open/load error code?
+Does capping the ancestor walk at OOMD_MAX_ANCESTOR_DEPTH silently drop
+inherited OMIT and AVOID policies in deeper cgroup hierarchies?
 
-Returning -EINVAL unconditionally collapses failures such as -ENOMEM or
--EPERM into the same errno returned for invalid boolean syntax on the
-sysfs parameter.  Calling oomd_bpf__open() and oomd_bpf__load()
-separately, as load_skel() in kernel/bpf/preload/bpf_preload_kern.c does,
-would preserve -ENOMEM and the exact load error.
-
-> +
-> +	map =3D bpf_map_get(skel->maps.bpf_oomd_ops.map_fd);
-> +	if (IS_ERR(map)) {
-> +		err =3D PTR_ERR(map);
-> +		goto out_close;
-> +	}
-> +	oomd_ops_map =3D map;
+Default cgroup v2 nesting depth is unbounded (INT_MAX), so cgroups nested 16
+or more levels below an ancestor with an oomd_policies entry are treated as
+OOMD_PREFERENCE_NONE and can be OOM-killed.  Using bpf_for_each(css, ...)
+with BPF_CGROUP_ITER_ANCESTORS_UP handles arbitrary cgroup depths.
 
 [ ... ]
 
-> +out_close:
-> +	/*
-> +	 * Close all temporary fds including fd 0 so the caller (init or
-> +	 * userspace) does not keep BPF fds open.
-> +	 */
-> +	close_and_clear_fd(&skel->progs.oomd_out_of_memory.prog_fd);
-> +	close_and_clear_fd(&skel->maps.oomd_policies.map_fd);
-> +	close_and_clear_fd(&skel->maps.oomd_decisions.map_fd);
-> +	close_and_clear_fd(&skel->maps.oomd_pgscan_state.map_fd);
-> +	close_and_clear_fd(&skel->maps.rodata_str1_1.map_fd);
-> +	close_and_clear_fd(&skel->maps.bpf_oomd_ops.map_fd);
-> +	oomd_bpf__destroy(skel);
+> +	/* Skip tasks without a live address space or already reaped (MMF_OOM_S=
+KIP). */
+> +	mm =3D BPF_CORE_READ(task, mm);
+> +	if (!oom_mm_is_active(mm))
+> +		return false;
+
+[Severity: High]
+Does checking only task->mm on tasks yielded by CSS_TASK_ITER_PROCS skip
+multithreaded processes whose thread-group leader has exited?
+
+Both mem_cgroup_has_eligible_task() and oomd_terminate_memcg() iterate with
+CSS_TASK_ITER_PROCS, which skips non-leader threads and keeps yielding a
+zombie leader while worker threads remain alive.  Once the leader calls
+exit_mm(), its task->mm is NULL even though sibling threads still hold an
+active mm, so task_eligible() rejects it and the cgroup is skipped as
+ineligible.
+
+An unprivileged process can trigger this with pthread_create() followed by
+pthread_exit() from main, forcing unrelated cgroups to be OOM-killed
+instead.  Iterating live threads with flags 0 (relying on the existing tgid
+deduplication in oomd_terminate_memcg()) avoids missing these processes.
+
+[ ... ]
+
+> +/* Return true if any task in memcg (or its descendants) is already exit=
+ing via OOM. */
+> +static bool mem_cgroup_has_oom_target(struct mem_cgroup *memcg)
+> +{
+> +	struct cgroup_subsys_state *pos;
+> +	struct task_struct *task;
+> +	bool has_target =3D false;
+> +
+> +	bpf_for_each(css, pos, &memcg->css, BPF_CGROUP_ITER_DESCENDANTS_PRE) {
+> +		struct mem_cgroup *m =3D bpf_get_mem_cgroup(pos);
+> +
+> +		if (!m)
+> +			continue;
+> +		bpf_for_each(css_task, task, &m->css, CSS_TASK_ITER_PROCS) {
+> +			if (oom_mm_is_active(BPF_CORE_READ(task, signal, oom_mm))) {
+> +				has_target =3D true;
+> +				break;
+> +			}
+> +		}
+
+[Severity: High]
+Will mem_cgroup_has_oom_target() miss an exiting OOM victim while it is
+tearing down its address space in exit_mm()?
+
+In do_exit(), exit_signals() sets PF_EXITING and drops signal->live to zero
+well before exit_mm() frees pages and sets MMF_OOM_SKIP.  Without
+CSS_TASK_ITER_WITH_DEAD, css_task_iter_advance() skips tasks with
+PF_EXITING and signal->live =3D=3D 0, so concurrent OOM invocations fail to=
+ back
+off, overwrite oomd_decisions, and prematurely kill additional cgroups.
+
+mem_cgroup_scan_tasks() passes CSS_TASK_ITER_PROCS |
+CSS_TASK_ITER_WITH_DEAD for this reason; bpf_iter_css_task_new() currently
+rejects CSS_TASK_ITER_WITH_DEAD with -EINVAL and would also need to allow
+it.
+
+[ ... ]
+
+> +static __u64 oomd_pgscan_delta(__u64 cgid, __u64 pgscan)
+> +{
+> +	__u64 *last =3D bpf_map_lookup_elem(&oomd_pgscan_state, &cgid);
+> +	__u64 delta =3D pgscan;
+> +
+> +	if (last) {
+> +		if (pgscan >=3D *last)
+> +			delta =3D pgscan - *last;
+> +		*last =3D pgscan;
+> +	} else {
+> +		bpf_map_update_elem(&oomd_pgscan_state, &cgid, &pgscan, BPF_ANY);
+> +	}
+> +
+> +	return delta;
+> +}
 
 [Severity: Medium]
-Is it safe to run kern_sys_bpf() and manipulate temporary fds in the
-calling userspace task's fdtable during a runtime sysfs write?
+Can eviction from the 4096-entry oomd_pgscan_state LRU map inflate pgscan
+deltas for long-lived cgroups?
 
-When oomd_enabled_set() calls load_oomd_skel() at runtime,
-oomd_bpf__open_and_load() installs temporary BPF fds directly into
-current->files.  In a multi-threaded caller sharing current->files, a
-sibling thread can race on those fd slots:
-
-CPU0 (sysfs writer)               CPU1 (sibling thread)
-oomd_bpf__open_and_load()
-  installs temp fds in files
-                                  dup2(other_bpf_fd, temp_fd)
-bpf_map_get(temp_fd)              <-- captures wrong map
-close_and_clear_fd(&temp_fd)      <-- closes sibling's fd
-
-In addition, __sys_bpf() enforces current's RLIMIT_NOFILE, LSM policy,
-and CAP_BPF/CAP_PERFMON capabilities, so a caller permitted to write the
-sysfs parameter without those capabilities or fd headroom will fail to
-enable the built-in policy.
+When more than 4096 candidate cgroups exist (or an unprivileged delegated
+subtree creates them), evicting an older cgroup causes its next lookup to
+miss and fall back to its entire cumulative lifetime pgscan as delta.  That
+biases OOM selection toward innocent long-lived cgroups ahead of newly
+created memory hogs whose incremental delta is smaller.
 
 [ ... ]
 
-> +	if (new_val)
-> +		err =3D oomd_enable_locked();
+> +	if (root_memcg)
+> +		root_memcg =3D bpf_get_mem_cgroup(&root_memcg->css);
 > +	else
-> +		oomd_detach_locked();
+> +		root_memcg =3D bpf_get_root_mem_cgroup();
 
-[Severity: Medium]
-Does calling oomd_enable_locked() directly from oomd_enabled_set() charge
-and pin the sysfs writer's memory cgroup on the global OOM policy maps?
+[Severity: High]
+Shouldn't oomd_out_of_memory() check oc->constraint before selecting victims
+on global OOMs?
 
-map_create() calls bpf_map_save_memcg(), which binds each map's objcg to
-current.  Enabling the policy at runtime from a transient non-root cgroup
-(such as a root shell or systemd oneshot service) pins that dying
-mem_cgroup until module unload, or permanently when built into vmlinux
-since free_maps() is never called, and can also fail with -ENOMEM under a
-tight caller memory.max.
+out_of_memory() invokes bpf_handle_oom() for global OOMs constrained by
+CONSTRAINT_CPUSET or CONSTRAINT_MEMORY_POLICY, where the in-kernel selector
+filters tasks with oom_cpuset_eligible().  Neither oomd_out_of_memory() nor
+bpf_oom_kill_process() checks node eligibility, so a constrained OOM on one
+NUMA node (for instance via MPOL_BIND) can repeatedly kill unrelated cgroups
+on healthy nodes while freeing no memory on the constrained node.
+
+Returning 0 when oc->constraint is CONSTRAINT_CPUSET or
+CONSTRAINT_MEMORY_POLICY falls back safely to the kernel OOM selector.
 
 [ ... ]
 
-> +static const struct kernel_param_ops oomd_enabled_param_ops =3D {
-> +	.set =3D oomd_enabled_set,
-> +	.get =3D param_get_bool,
-> +};
+> +	decision =3D bpf_map_lookup_elem(&oomd_decisions, &zero);
+> +	if (decision)
+> +		__builtin_memset(decision, 0, sizeof(*decision));
 > +
-> +module_param_cb(enabled, &oomd_enabled_param_ops, &enabled, 0644);
-> +MODULE_PARM_DESC(enabled, "Load and attach built-in systemd-oomd style B=
-PF OOM policy to root cgroup (default: 0)");
-> +
-> +static int __init bpf_preload_oomd_init(void)
-> +{
-> +	int err =3D 0;
-> +
-> +	mutex_lock(&oomd_lock);
-> +	if (enabled) {
-> +		err =3D oomd_enable_locked();
-> +		if (err)
-> +			enabled =3D false;
-> +	}
-
-[Severity: Low]
-Can the write to enabled here race with a concurrent sysfs read via
-param_get_bool()?
-
-When built as a module, load_module() publishes the sysfs parameter via
-mod_sysfs_setup() before running bpf_preload_oomd_init() without holding
-mod->param_lock:
-
-CPU0                              CPU1
-load_module()
-  mod_sysfs_setup()
-  do_init_module()
-    bpf_preload_oomd_init()
-      mutex_lock(&oomd_lock)
-      oomd_enable_locked() fails
-      enabled =3D false             param_attr_show()
-                                    kernel_param_lock(mod)
-                                    param_get_bool()  <-- data race
-
-This produces a KCSAN data race if module init fails while userspace
-reads the parameter.  A custom .get callback that takes oomd_lock before
-calling param_get_bool() (matching the mod->param_lock -> oomd_lock order
-used by oomd_enabled_set()) would avoid it.
-
-> +	if (!err)
-> +		init_done =3D true;
-> +	mutex_unlock(&oomd_lock);
-> +	return err;
-> +}
+> +	bpf_mem_cgroup_flush_stats(root_memcg);
 
 [Severity: Medium]
-Does guarding init_done =3D true with if (!err) permanently break runtime
-enabling when built into vmlinux?
+Can updating oomd_decisions in place expose transient or inconsistent state
+to userspace readers?
 
-When CONFIG_BPF_PRELOAD_OOMD=3Dy and bpf_preload_oomd.enabled=3D1 fails
-during late_initcall_sync(), do_initcall_level() discards the return value
-while param_sysfs_builtin_init() still exposes the sysfs parameter.
-Because init_done remains false, later writes of 1 to
-/sys/module/bpf_preload_oomd/parameters/enabled take the early-boot
-branch in oomd_enabled_set(), set enabled =3D true, and return 0 without
-loading or attaching the policy.
+Zeroing the live array element before sleeping in
+bpf_mem_cgroup_flush_stats() and overwriting target_cgid on every
+intermediate candidate lets concurrent BPF_MAP_LOOKUP_ELEM readers observe
+all-zero, partial, or non-winning records.  Separately, in
+oomd_terminate_memcg(), if an earlier retry writes a negative errno to
+decision->terminate_ret and a later retry backs off on an active
+signal->oom_mm, terminated_pid is set without resetting terminate_ret to 0.
 
-Setting init_done =3D true unconditionally in bpf_preload_oomd_init() avoids
-this for built-in kernels without affecting modular builds, where
-returning an error aborts module loading.
+Building the decision in a local struct on the stack (resetting
+terminate_ret to 0 on retry backoff) and writing it to the map once at
+completion avoids both issues.
+
+> +
+> +	bpf_rcu_read_lock();
+> +	bpf_for_each(css, css_pos, &root_memcg->css,
+> +		     BPF_CGROUP_ITER_DESCENDANTS_POST) {
+> +		struct cgroup *cgrp =3D BPF_CORE_READ(css_pos, cgroup);
+> +		bool is_leaf, is_oom_group;
+> +
+> +		/* A cgroup is a live leaf when it has no live descendants. */
+> +		is_leaf =3D BPF_CORE_READ(cgrp, nr_descendants) =3D=3D 0;
+
+[Severity: High]
+Should leaf detection check css_pos->nr_descendants instead of
+cgrp->nr_descendants?
+
+struct cgroup::nr_descendants counts every child cgroup regardless of
+enabled controllers, whereas this loop only visits memory-controller CSSes.
+A memory leaf cgroup with memory.oom.group disabled and any threaded or
+non-memory child (such as a cpu/pids-only child or an unprivileged mkdir()
+in a delegated subtree) has cgrp->nr_descendants > 0, so it is skipped while
+its children have no memory CSS to visit.  All tasks in that memcg become
+invisible to the policy, forcing unrelated cgroups to be OOM-killed instead.
+
+> +
+> +		memcg =3D bpf_get_mem_cgroup(css_pos);
+> +		if (!memcg)
+> +			continue;
+
+[Severity: Medium]
+Can unfiltered walks over dying and empty memcgs cause css_set_lock
+contention storms on OOM?
+
+Dying memcgs pinned by lingering page cache or slab stay on parent->children
+until their final reference drops, and bpf_get_mem_cgroup() uses
+css_tryget() rather than css_tryget_online(), so it returns non-NULL for
+them.  Both mem_cgroup_has_oom_target() and oomd_out_of_memory() then open
+css_task iterators (allocating from bpf_global_ma and taking the global
+IRQ-disabling css_set_lock) on every dying, empty, and non-leaf memcg inside
+unbroken bpf_rcu_read_lock() sections under oom_lock, while also inflating
+skipped_ineligible and skipped_omit.
+
+Filtering on CSS_ONLINE and css->nr_populated_csets / nr_populated_children
+avoids touching css_set_lock for these cgroups.
+
+> +
+> +		is_oom_group =3D BPF_CORE_READ(memcg, oom_group);
+> +		if (!is_leaf && !is_oom_group) {
+> +			bpf_put_mem_cgroup(memcg);
+> +			continue;
+> +		}
+> +
+> +		cgid =3D cgroup_id(cgrp);
+> +		preference =3D oomd_effective_preference(css_pos, &root_memcg->css);
+
+[Severity: Medium]
+Can a non-leaf memory.oom.group candidate bypass OOMD_PREFERENCE_OMIT on one
+of its descendants?
+
+oomd_effective_preference() only walks upward toward root_css, and neither
+mem_cgroup_has_eligible_task() nor oomd_terminate_memcg() checks
+oomd_policies when descending into children.  If a parent has
+memory.oom.group enabled and a child is marked OOMD_PREFERENCE_OMIT, the
+parent can still be scored using the child's hierarchical usage and
+selected, causing oom_kill_process() to recursively kill every task in the
+subtree including the protected child.
+
+[ ... ]
+
+> +		if (!mem_cgroup_has_eligible_task(memcg)) {
+> +			if (decision)
+> +				decision->skipped_ineligible++;
+> +			bpf_put_mem_cgroup(memcg);
+> +			continue;
+> +		}
+
+[Severity: Medium]
+Does calling mem_cgroup_has_eligible_task() inside the post-order walk cause
+quadratic subtree rescans under oom_lock?
+
+For every leaf and memory.oom.group candidate,
+mem_cgroup_has_eligible_task() launches a fresh pre-order walk over the
+entire subtree and opens a css_task iterator on each descendant, repeatedly
+allocating from bpf_global_ma and taking global css_set_lock inside a single
+bpf_rcu_read_lock() section.  In hierarchies with nested memory.oom.group
+cgroups, this scales quadratically, stalling oom_lock and extending RCU
+critical sections.
+
+Because the outer walk is already post-order, descendant eligibility could
+be propagated bottom-up in a single pass instead of re-walking subtrees.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183232.2129=
-429-1-bgardon@google.com?part=3D11
+429-1-bgardon@google.com?part=3D9
 
