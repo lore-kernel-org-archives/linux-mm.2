@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8AAC9606A696
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:27:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B037960A383E
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj3JGILL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoZO0lJj
 Received: by kanga.kvack.org (Postfix)
-	id 42D546B05B5; Wed,  9 Dec 2026 14:26:58 -0500 (EST)
+	id D0A646B05B7; Wed,  9 Dec 2026 14:26:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 404F66B05B7; Wed,  9 Dec 2026 14:26:58 -0500 (EST)
+	id C42406B05B8; Wed,  9 Dec 2026 14:26:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 341B36B05B8; Wed,  9 Dec 2026 14:26:58 -0500 (EST)
+	id B57B86B05B9; Wed,  9 Dec 2026 14:26:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A49486B05B5
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:26:57 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 378401C3D0D
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:26:57 +0000 (UTC)
-X-FDA: 85525427274.07.BDB20C4
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 896AE6B05B7
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:26:59 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D5D8BC052E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:26:58 +0000 (UTC)
+X-FDA: 85525427316.16.562437F
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 839B7180006
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:26:55 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Uj3JGILL;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf28.hostedemail.com (Postfix) with ESMTP id 19932C0013
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:26:56 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QoZO0lJj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796844415;
-	b=7EuS9FISYiP17xm6yD6jVIlGEcebGwvVIeSY61xUiyNYel4P4YoazhdOM9bqidM/sQLxV2
-	W1bTDCElh6vkOqvMWzI9uCRs60khi/hRlQrfaFZCIDfWemCMicCm8IwGuGJQxT2POWGHCd
-	TAMHYVgSoVTD7a0aDoHmPQkOtjl+9So=
+	t=1796844417;
+	b=HKFsv/IJ73ZZSUnoA5CvvAVJluhZsGnFkWiakUIzx7rnSxyip+DQkHCJdRIBD+h+GUgd3Y
+	ISrYGRPQxfptvoqsQMVI+d6vggGBYCGIwwiCnyopeiOtKRyPhoRpQinKCcgZfnWT3agyBW
+	wrq+u30PKi96rhDPgywF4k2gHwTgo5s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796844415;
+	s=arc-20220608; t=1796844417;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fgiRo2boMNHLAv5Odwu2q5DX9YPZkajC1UIigYjhSRE=;
-	b=nh4QE4tUpWnY6YVe3WC9YRzX19gGxtF1cXjIiBQQnH5NqgUV/e41Huilpd5gKv7URuj/ec
-	6GWj+8a6Bqo1HrWCkEi61ADTCuFZ277EQ7PH+tuJ9hwkc5b7aRxD67sbxz0gHpyP/0jqX5
-	S5EToNxTI037qZXi6vUNYsYctNE64p4=
+	bh=WCQz0aMpsQ9ZljvE4eUBZEQe9AoTrggLcSLwcs0BkY8=;
+	b=VDPGanBfCqGz7nS+G1XYiXNpKqtrUDFVzL2g2wecAwnClWeR1H9DxrvEO2Sh5v6JqHvjBS
+	4eChfDNpY4/q01vuwzdXFOcdcIhpaUfZpW40A4X9NQJWZyINIRuNT8793MFF5wMh2G7GLL
+	3RT+03z2f23I0ld5goZmHACnrYybBeA=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Uj3JGILL;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QoZO0lJj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C5AAB4237C;
-	Wed,  9 Dec 2026 19:26:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79CDE1F0092B;
-	Wed,  9 Dec 2026 19:26:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 688C1456F3;
+	Wed,  9 Dec 2026 19:26:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2527F1F0092B;
+	Wed,  9 Dec 2026 19:26:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844414;
-	bh=fgiRo2boMNHLAv5Odwu2q5DX9YPZkajC1UIigYjhSRE=;
+	s=k20260515; t=1796844416;
+	bh=WCQz0aMpsQ9ZljvE4eUBZEQe9AoTrggLcSLwcs0BkY8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Uj3JGILL2pXubUfRFPuM3GP1RXFJMzWAEkhHbsm8g5mlOpN5tLIxPIGXX32jYugrW
-	 MZp/5JzKQT+ik072qGd1yEJyvf5zk3D7T4LPmbKZRNls5lFLSTsbfGolgCQlGsLGyP
-	 Px0m76OyMba0e4aF+Et2bv0nYQ0Qw4nNhHR/0BN7TaWI2T8nQjVbaSZKbrI8fyZJ1c
-	 324uzVtRNwTBVwXlpYxIiTdtk/cfhSvIH5zBdovoEX7rLnyauDBeB66cgQyHSD78vP
-	 /uS0A4WzhLuKj3EH0UBZSPF1+JTLZeZui1kzJ+Kwxfq769rmX6w61OFJMAn3COc5JN
-	 uLSu1GZS6GvtQ==
-Message-ID: <sashiko-outbox-259463@kernel.org>
+	b=QoZO0lJjuSKOpf3piCdR8H2XuEteBZGhhbMDv5bGDWdXgVqyligVdd6sl+6lBgmMC
+	 XcT69fFL57wBA3NzmGKtdy+lFj3JxAfG+49h5IaH7MEPfMpmdbt3ybCtMSVPt4ex4f
+	 KX6iotn6PPsXIFp5XSPHVuL0dXFQZDk4sLQxd268FFAtzHQp/9dozx3pfzRcuDkEns
+	 qnm5i8itYNYJ7c8nbK5wwzRO6iKqcwZEqen+z6fAWEUdcu9K2EGVckF1zVjXuXN2lY
+	 TGxIFTPR5+kkNZwzh4DpMgJJAzQzI4yakCKy7y05XZ4fggQ11FBIZb/8RIdCmi127f
+	 OcCfYqq1BItoQ==
+Message-ID: <sashiko-outbox-259464@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 5/9] mm/workingset: hand the eviction objcg to the
- shadow container
+Subject: Re: [PATCH RFC 6/9] mm/swap: keep an exception objcg_map for shadow
+ eviction cgroups
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kairui Song" <kasong@tencent.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
  Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
@@ -78,26 +78,26 @@ To: "Kairui Song" <kasong@tencent.com>, "Johannes Weiner" <hannes@cmpxchg.org>, 
  Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
  Xu" <weixugc@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>
 Cc: linux-mm@kvack.org, "Michal Hocko" <mhocko@suse.com>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261209-b4-objcg-map-v1-5-a896dc7ca970@tencent.com>
+In-Reply-To: <20261209-b4-objcg-map-v1-6-a896dc7ca970@tencent.com>
 References: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
- <20261209-b4-objcg-map-v1-5-a896dc7ca970@tencent.com>
+ <20261209-b4-objcg-map-v1-6-a896dc7ca970@tencent.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:26:53 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 839B7180006
+Date: Wed, 09 Dec 2026 19:26:54 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: ezg3uacz5ibqi7jtfiu9kxr4cszut5y9
+X-Rspamd-Queue-Id: 19932C0013
+X-Stat-Signature: 6haaxok6qr7zkuurue7z9im9ddi4ebrz
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796844415-631371
-X-HE-Meta: U2FsdGVkX1/E6hICRJ+6IWqCwdaHop710r9EMEblQyy9lHLZfZmVv3amC/mF8imQ+FJAWiaYw8bEUSBTM7DtCLXolMBGSSd/F1oTQxAx1bXSkMZLIllEicRm4iXak6RooGK8Zdw7SDTqgWezWf3K8PdqKrxJd8BxWCCgFvpexImdnx+tKqw9D62DMYlg4Wt6lLpWYKNtNl77EPt/BmcisaNNG+n3yFPAtgI90BJhq9KqDplV5d4ep/OklCMnPDJ2TuTHMOhO1yQfWodryEOtRNtUnnaa23peGtoWQfwV7/v/sHPwdJXej89zyZmslgamS1+exVU6tiE2omSDxUX9rlbOIkgZS3gKlZRz/V3Mbb4HiNqCQhkEqHaOSPi0f+uWXgqJXbs2nl0hSDYM2iYLtD+g8FW/RZz/QeLnUD5KoTaumM+j5rcLkDL90kYQVyKGp+PdTOL9to1AgrTqVA6++8TymOz7Lrvg9fcvsh/Rnd8e9LdtJlGcx2Bd3Z0NW92qLS7iaTOa6AVGxUDZLus4or+GJIi3lCo2OKaOx/AD6QgesiObyu53eDpspZLzqEbtc4PZ4Hc+IuMQk21QCAqdQvQHg2+RsgWxCjdiY0Jhb+c5t3cJF0RPNIqDhBQv1l3hN0L5IQZ9kwWMTImNiBUPaZrDJFz+UXy0oD+Lj0h3mY3xMPfQ4b1TtUGdjuem+Bf5Ag2lymUd2vo4OteFq/jxTLTNXlcp7sI0xCaMcH69dC3XgzjBIxSmJkUZnJV29w3YhULWQTn1Jss5xnRHIy9gqtF/Ghn+5ehyp8MOWCkj5q7Z5fgczSSYM1AMSxLXKka9dUqJndPWMqZk93Rch8CS0qldK4TbHhUDt0tF3WUsskZR6BaARS57+G/m9SJsTRyIQNuneKeq2hEjhQ0wjUl2PCjjfzDGbOAoe31YU51kV6NrnCQPzWiaprMB+XTHiaZFuTJ4bKtGddLuqC3x2em
- JRKqmbQQ
- nz2BqjtsAFNYuMtpIuHOHp26+N79PDDKN0lzC3ngtVowp+SmZZ2ZkwacDqokHQQyOuY1Gzjb5fpDl96JMyEtI1neZRnWzB3218FGQ8Zd5YCtsa6uRQfx5jmpNTSwdiqDccg/kyWH2f+AVLCqrR8hhMgYtC6mgroDarpW2TcPLs4hNIAUDWlOkgewZ6+I7H/tPmHYBAz933ZAu+6fvM0weCV+U5cRnSmScLW2TUKqvcyMiCBdsATKOXTmD9nA493xYVR2NiNHOeNrnAiO83K/GLTJngfZxAzAMi4P9tb9h3UaeMQ5kp2DZWBldURcbe3u912L2ZaWryQlRUzyDTST3VMa3P7KUFG3fQ8MATlAqNDeD5gEj2RYjOHT0I2aCTsqmGvafUbEqUzhoQro0c4apPR++fdBUx8xqb+VSQemgUjhc4bNakwnoRQ8iXB7R1pBTgw8ik56ONp9RFomx5kZwB2vpXRg5fgVq9e3m1fZfx/EdvSytgecEAkZT8q8F89jRSw/1aROPlEtRhFXHOjNE2wcVjuWMhtbgFT66go0If96F8wBpOSUwEMgOAd6FuOIa0i4CKBf0DPkdLlMkz1YdKbRy9qK8bKM80iDnuM87QpT9EAyqeNtEJOmew7bAWh+3dznqubu+DRy/aBTzNXq0phugN1p5n9M1okfFIgDu1WpFkCWfhoaT0i3gdVD1+79s2EOaPBWPB8JNsY7MUZFciBoVRh2ANQOj63u+ItVwO52xc8huISCQIGksVGhcqvYep2qu1n/bUEaIMU5va/CLtKwNpw==
+X-HE-Tag: 1796844416-520210
+X-HE-Meta: U2FsdGVkX1/S4RXgw6X56GH3t6wokcQ/V0y9sMd5wi6ebZULmCkKOV3m1wwedaIs53FgUQ94pxJaO76p8/lXsnZx4Yxi48WKxuiI3oLgMrwAFc0oOBW5js75c7ge+xHJ52I6uzJ7mif/l/DE1ZGQidtqn2HnChgmlLThMRw22uPLopQ+YYjtxxCoQ+Wa7XfgrNrzQfWfRn6oyiGY17csEFKT1VP7V+OfcQVA7BDu++qjxGJI3FbcME/oklLUue5fMvn6orU8eiP6elPVnDp+rBH9C9HeP9zy3sFSaKTJeQ3tbU8mAlVZ48Lcs8Ruqp+FWnCeLFcYiGNZPAsTbIaya4flUpxLIgpig1AZmCU5z/5iXxaAihwetqCniAeJfHClLd4EeStnILvK5a+YCZiJ5/na+qGbgtljG3cbnHT9r14VHz9HWQmSSCDLUmAmk1fuCxHaIK2VqMR49oIIdrlBmA/4wdE/MuQLu+CPuHdOGNurTdteOEH6TJpp6V8S54vY4YQiqZfw1IDg42lW29lwD0RzT+RLY7COrq/9Xcr6F1NzRjmDDTybi3gIaEH5KhWoXrz3GDX3yDYJednBdKKxrYqr/YmtvGVV9HP/xuNxH2kT7svkoz4MujIwzECSyJIh+zt3ZorMF6yFqBFmLk4kpxSNbkg+4ryYPbR4Do6mcpUHSIyG0Jw6UXjznYLkfrHDX5Oy7MJrwyrjwZBqerpAHjAZmQuGUPgKwZkPpv50HxpHSNCRaTEeJW3Yr1B6jU7TBZ7DFMnSVKgK4EK8pXMYkrdR9diHx/QsE5wXSqnQtZOoTF216Zncgwdo8mxOmmCSwy4phISvIuZZW3yL00+T7FZ1lwVg5Owp3ZkajcT9Lmyp0hOU/vQTXXc1ED/JqpEuVR3shlX/HHmH4DOn8w4x0gU9bmrccE+G6HluZQ2dfHr0pi+NmJ/BhCNmFI7O0WlZ0+N8Nsv8oJvY1Z4XxGW
+ VeOKvx1z
+ 68/7Eq4RDlrVlIHX/JqLxo77wHh3v/6w7zSfaaIxE/PJTG3lSYXlpybw8F4AB2apeM5RSQiI9pazeWDFSGCAiaF4gNYeE/T5ttz21i8F9YUHnHmK3sOvUjzYv2JtBOlN8UlKSF6eLYO9LmaGfMXwHc7Qg7AVlY4nTP/dL/iuzz4lMpz4BO0hhNx8toy7o17d9X9HUc9oZKcP9qxCVkXC/npefSBag09nhYP4gIlQhf7czmwkmMyZ6i1aMB4mK40ae1MbpWyvh2nyg1jHrdN5DT+61StbGx1AauL1xQayAcUQQwOyYubqzRQPBnvPL9VQHDU5kprCd22WdB2rB6j4UXG/lUfvdmthByb0dDZj6Z5v217uIpblry/qpOe7zaZTpnl7MLlJ5nYDg1yFPAsBaMJWTI/g8CVeBkTtre9bwk3b4Ivx/muP4IwwsejkY/SA1eVbTj+oUyBSHxhx4CS8al4BSPPaJ0BJi5HJO37Symt873lJOVXN3ZbmGRYJmdDYYqK0KRwu6i/4VqECxeeReMmZrI8PxQymqjzuG6g5AXoFqGjswgE3yno+NeLQmsGnIdvQ/YPkQA65+5Iade4AklIMyh8wrqTI2qy8el7hBARCiREVlExniAmL2cPwOOe2jtMjE566xzqLDgyBiY3htgEo6BSu5vsnfKronJuCyV1rwZfW9V81byZ23Maf1QL4m3F4TN03cULHVwUJ6AjswFxuu/GUdNRMQ7CDP4r99fefQT+V8fUyLdyrJXRnC+umPx8F8QT0y4Z52a0M1giU5d1NF/Vtqz2cynH/4LtwIl9pAV+SGaZrJgCppb3ZYlRbca75a
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,166 +106,219 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] mm: workingset_update_node() reads cold objcg_map cacheline
-  on clean updates
-- [Medium] mm: page_cache_delete() omits __GFP_NOMEMALLOC in
-  xas_set_objcg()
-- [Low] mm: workingset_eviction() skips nonresident aging for dying
-  target_memcg
+- [Medium] mm/swap: TOCTOU torn read in swap_cache_get_shadow()
+- [Medium] mm/swap: missing memory barriers publishing shadow_map
+- [Medium] mm/swap: __swap_cache_do_del_folio() uses GFP_ATOMIC for
+  optional shadow_map
+- [Medium] mm: unbatched per-slot shadow_map clearing under ci->lock in
+  swap paths
+- [Low] mm/objcg_map: data race between objcg_map_get() and
+  bitmap_set/clear
 --
 
-commit 94b415d2cdff654b79a8fc77a072a21a7a7c3703
+commit 13ae1086c596119db7b324e75fb5622163145bc5
 Author: Kairui Song <kasong@tencent.com>
 
-mm/workingset: hand the eviction objcg to the shadow container
+mm/swap: keep an exception objcg_map for shadow eviction cgroups
 
-This commit wraps workingset shadow values and their eviction obj_cgroup in
-struct workingset_shadow, pins the eviction objcg in workingset_eviction(),
-records it via xas_set_objcg() in page_cache_delete(), and clears the node's
-objcg map in workingset_update_node() when no shadow values remain.
+This commit adds a per-cluster ci->shadow_map to swap_cluster_info to
+record shadow eviction objcg overrides that differ from ci->owner_map,
+and updates the swap cache add, delete, and lookup paths to maintain it.
 
-> diff --git a/mm/filemap.c b/mm/filemap.c
-> index b529d7511cbd1..1112b505fe973 100644
-> --- a/mm/filemap.c
-> +++ b/mm/filemap.c
-> @@ -128,22 +128,25 @@
->   */
-> =20
->  static void page_cache_delete(struct address_space *mapping,
-> -				   struct folio *folio, void *shadow)
-> +				   struct folio *folio,
-> +				   const struct workingset_shadow *shadow)
+[ ... ]
+
+> diff --git a/mm/swap_state.c b/mm/swap_state.c
+> index 2175edf6873f9..50a4412fe2fd4 100644
+> --- a/mm/swap_state.c
+> +++ b/mm/swap_state.c
+> @@ -137,20 +137,31 @@ bool swap_cache_has_folio(swp_entry_t entry)
+
+[ ... ]
+
+> -void *swap_cache_get_shadow(swp_entry_t entry)
+> +bool swap_cache_get_shadow(swp_entry_t entry, struct workingset_shadow *=
+shadow)
 >  {
->  	XA_STATE(xas, &mapping->i_pages, folio->index);
-> -	long nr =3D 1;
-> +	void *shadow_val =3D workingset_shadow_val(shadow);
-> +	struct obj_cgroup *objcg =3D workingset_shadow_objcg(shadow);
-> +	long nr =3D folio_nr_pages(folio);
-> =20
->  	mapping_set_update(&xas, mapping);
+> +	struct swap_cluster_info *ci =3D __swap_entry_to_cluster(entry);
+> +	unsigned int ci_off =3D swp_cluster_offset(entry);
+>  	unsigned long swp_tb;
 > -
->  	xas_set_order(&xas, folio->index, folio_order(folio));
-> -	nr =3D folio_nr_pages(folio);
-> -
->  	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
-> =20
-> -	xas_store(&xas, shadow);
-> -	/* If xas_store() didn't clear marks, do it now */
-> -	if (shadow)
-> +	xas_store(&xas, shadow_val);
-> +	if (shadow_val) {
-> +		/* If xas_store() didn't clear marks, do it now */
->  		xas_init_marks(&xas);
-> +		if (objcg && xas_set_objcg(&xas, objcg, GFP_NOWAIT))
-> +			xas_store(&xas, NULL);
-> +	}
-
-[Severity: Medium]
-Can this xas_set_objcg() call dip into PF_MEMALLOC emergency reserves during
-reclaim?
-
-The only caller passing a non-NULL shadow is __remove_mapping() during
-reclaim, where PF_MEMALLOC is set and xa_lock_irq() leaves !in_interrupt()
-true.  When the xa_node already holds shadows for another objcg,
-xas_set_objcg() -> objcg_map_prepend_node() calls kzalloc() with GFP_NOWAIT.
-
-Without __GFP_NOMEMALLOC, __gfp_pfmemalloc_flags() grants ALLOC_NO_WATERMAR=
-KS
-and clears ac->nodemask, letting this disposable metadata consume emergency
-reserves even though page_cache_delete() already drops the shadow on -ENOME=
-M.
-
-Passing GFP_NOWAIT | __GFP_NOMEMALLOC here, matching objcg_map_to_array(),
-would avoid tapping emergency reserves.
-
-[ ... ]
-
-> diff --git a/mm/workingset.c b/mm/workingset.c
-> index 79cfaefad772f..c6f62c1b13415 100644
-> --- a/mm/workingset.c
-> +++ b/mm/workingset.c
-
-[ ... ]
-
-> @@ -411,17 +416,23 @@ void *workingset_eviction(struct folio *folio, stru=
-ct mem_cgroup *target_memcg)
->  	VM_BUG_ON_FOLIO(folio_ref_count(folio), folio);
->  	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
-> =20
-> -	if (lru_gen_enabled())
-> -		return lru_gen_eviction(folio);
-> +	if (lru_gen_enabled()) {
-> +		lru_gen_eviction(folio, shadow);
-> +		return;
-> +	}
-> =20
->  	lruvec =3D mem_cgroup_lruvec(target_memcg, pgdat);
-> +	objcg =3D lruvec_tryget_objcg(lruvec);
-> +	if (!mem_cgroup_disabled() && !objcg)
-> +		return;
->  	/* XXX: target_memcg can be NULL, go through lruvec */
->  	memcgid =3D mem_cgroup_private_id(lruvec_memcg(lruvec));
->  	eviction =3D atomic_long_read(&lruvec->nonresident_age);
->  	eviction >>=3D bucket_order[file];
->  	workingset_age_nonresident(lruvec, folio_nr_pages(folio));
-> -	return pack_shadow(memcgid, pgdat, eviction,
-> -			   folio_test_workingset(folio), file);
-> +	shadow->val =3D pack_shadow(memcgid, pgdat, eviction,
-> +				  folio_test_workingset(folio), file);
-> +	shadow->objcg =3D objcg;
+> -	swp_tb =3D swap_table_get(__swap_entry_to_cluster(entry),
+> -				swp_cluster_offset(entry));
+> -	if (swp_tb_is_shadow(swp_tb))
+> -		return swp_tb_to_shadow(swp_tb);
+> -	return NULL;
+> +	void *shadow_val;
+> +
+> +	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "swap shadow owner read outside=
+ RCU");
+> +	swp_tb =3D swap_table_get(ci, ci_off);
+> +	if (!swp_tb_is_shadow(swp_tb))
+> +		return false;
+> +	shadow_val =3D swp_tb_to_shadow(swp_tb);
+> +	if (!shadow_val)
+> +		return false;
+> +	shadow->val =3D shadow_val;
+> +	shadow->objcg =3D objcg_map_get(&ci->shadow_map, ci_off) ?:
+> +			objcg_map_get(&ci->owner_map, ci_off);
+> +	return true;
 >  }
 
+[Severity: Medium]
+Can swap_cache_get_shadow() return a torn (shadow->val, shadow->objcg) pair
+when racing with swap-in or slot freeing?
+
+swap_cache_get_shadow() reads ci->table[ci_off], ci->shadow_map, and
+ci->owner_map locklessly under rcu_read_lock() without re-checking that
+ci->table[ci_off] still holds swp_tb:
+
+CPU0 (cachestat)                    CPU1 (swap-in)
+swap_cache_get_shadow()
+  swp_tb =3D swap_table_get(...)
+                                    __swap_cache_do_add_folio()
+                                      __swap_table_set(..., pfn)
+                                      objcg_map_clear(&ci->shadow_map, ...)
+  objcg_map_get(&ci->shadow_map, ...)
+    -> NULL
+  objcg_map_get(&ci->owner_map, ...)  <-- wrong cgroup
+
+When filemap_cachestat() passes the returned shadow to
+workingset_test_recent(), the eviction timestamp is compared against the
+wrong lruvec clock, skewing nr_recently_evicted.  Racing with
+__swap_cluster_free_entries() (or memcg1_swapin() on cgroup v1) can also
+return true with shadow->objcg =3D=3D NULL when memcg is enabled, or pair t=
+he
+old shadow with a newly reallocated cgroup.
+
+Re-validating swap_table_get(ci, ci_off) =3D=3D swp_tb (with memory orderin=
+g)
+and rejecting a NULL shadow->objcg when !mem_cgroup_disabled() would close
+these torn-read windows.
+
 [Severity: Low]
-Does returning early when lruvec_tryget_objcg() fails skip nonresident aging
-on live ancestor lruvecs?
+Is there a data race on objcg_map_node->bitmap between lockless
+objcg_map_get() here and concurrent writers?
 
-If target_memcg is offlined while classic-LRU reclaim evicts already-isolat=
-ed
-folios, __memcg_reparent_objcgs() clears pn->objcg so lruvec_tryget_objcg()
-returns NULL.  Returning before workingset_age_nonresident() skips its
-parent_lruvec() walk, omitting nonresident_age updates on live ancestors.
+swap_cache_get_shadow() is the first lockless RCU caller of objcg_map_get().
+In bitmap-chain mode, __objcg_map_get() calls test_bit(bit, node->bitmap)
+while __objcg_map_set() and __objcg_map_clear() update the same unsigned
+long word via bitmap_set() and bitmap_clear(), which perform plain
+non-WRITE_ONCE read-modify-write stores in __bitmap_set()/__bitmap_clear().
 
-Calling workingset_age_nonresident() before the early return would preserve
-ancestor aging while still leaving the shadow empty.
+Under KCSAN this reports a data race whenever a writer modifies any slot in
+the same 64-slot bitmap word, and compiler store tearing on that word can
+misread an unrelated slot's bit in cachestat().
 
 [ ... ]
 
-> @@ -644,6 +655,13 @@ void workingset_update_node(struct xa_node *node)
->  	 */
->  	lockdep_assert_held(&node->array->xa_lock);
-> =20
-> +	/*
-> +	 * A node-wide default owner covers unset slots and is not dropped by
-> +	 * per-slot clears, so tear down the map once no shadows remain.
-> +	 */
-> +	if (!node->nr_values)
-> +		xa_node_clear_objcg(node);
+> @@ -242,6 +268,7 @@ static void __swap_cache_do_add_folio(struct swap_clu=
+ster_info *ci,
+>  		old_tb =3D __swap_table_get(ci, ci_off);
+>  		VM_WARN_ON_ONCE(swp_tb_is_folio(old_tb));
+>  		__swap_table_set(ci, ci_off, pfn_to_swp_tb(pfn, __swp_tb_get_flags(old=
+_tb)));
+> +		objcg_map_clear(&ci->shadow_map, ci_off, 1, SWAPFILE_CLUSTER);
+>  	} while (++ci_off < ci_end);
+
+[Severity: Medium]
+Does calling objcg_map_clear() one slot at a time here cause unnecessary
+work under ci->lock?
+
+On swapout (__swap_cluster_alloc_entries() -> __swap_cache_add_folio()),
+old_tb is SWP_TB_NULL, so shadow_map has no entry for these slots.  Whenever
+another slot in the cluster has a shadow_map entry, every swapout page walks
+the entire shadow_map chain under ci->lock just to miss, even though old_tb
+is already loaded and could gate the clear on swp_tb_is_shadow(old_tb).
+
+On large-folio swap-in (up to SWAPFILE_CLUSTER pages), clearing with nr =3D=
+ 1
+per iteration performs up to nr_pages * K chain traversals (or up to 512
+individual obj_cgroup_put_many(objcg, 1) calls in array mode) under
+ci->lock.  __swap_cluster_free_entries() in mm/swapfile.c has the same
+per-slot clearing loop.  Gating the clear on swp_tb_is_shadow(old_tb) and
+adding a range-clear helper for shadow_map would avoid the swapout misses
+and collapse the teardown to a single pass.
+
+[ ... ]
+
+> @@ -291,6 +319,14 @@ static void __swap_cache_do_del_folio(struct swap_cl=
+uster_info *ci,
+>  	si =3D __swap_entry_to_info(entry);
+>  	ci_start =3D swp_cluster_offset(entry);
+>  	ci_end =3D ci_start + nr_pages;
+> +
+> +	/* Record eviction override only when it differs from owner_map. */
+> +	VM_WARN_ON_ONCE(shadow_val && !objcg && !mem_cgroup_disabled());
+> +	if (shadow_val && objcg && objcg !=3D objcg_map_get(&ci->owner_map, ci_=
+start) &&
+> +	    objcg_map_set(&ci->shadow_map, ci_start, nr_pages, objcg,
+> +			  SWAPFILE_CLUSTER, GFP_ATOMIC))
+> +		shadow_val =3D NULL;
 > +
 
 [Severity: Medium]
-Does calling xa_node_clear_objcg() unconditionally when !node->nr_values pu=
-ll
-in a cold cacheline on every clean page-cache update?
+Should objcg_map_set() use GFP_NOWAIT instead of GFP_ATOMIC for
+ci->shadow_map?
 
-__filemap_add_folio() and page_cache_delete() invoke workingset_update_node=
-()
-on every folio added to or removed from a shadow-free xa_node.  Even when
-nr_values was already zero, xa_node_clear_objcg() -> objcg_map_empty() loads
-node->objcg_map.head at the tail of struct xa_node.
+__swap_cache_do_del_folio() runs under IRQ-off ci->lock during page reclaim
+(__remove_mapping()) and -ENOMEM rollback (__swap_cache_alloc()).  On
+classic LRU systems during global reclaim (target_memcg =3D=3D NULL),
+workingset_eviction() resolves root_mem_cgroup's objcg, which differs from
+every non-root cgroup's ci->owner_map entry, so this allocation runs
+routinely under memory pressure.
 
-Because radix_tree_node_cachep is created without SLAB_HWCACHE_ALIGN and wi=
-th
-a constructor, its 592-byte stride on 64-bit puts objcg_map in the same
-64-byte cacheline as the adjacent xa_node's hot header for 3 of every 4 nod=
-es,
-causing false sharing on concurrent multi-core page-cache workloads.
+GFP_ATOMIC sets __GFP_HIGH and taps emergency atomic reserves for optional
+shadow metadata that already falls back cleanly to shadow_val =3D NULL on
+failure; the sibling file-cache path in page_cache_delete() uses GFP_NOWAIT.
 
-Only tearing down objcg_map when nr_values transitions from non-zero to zero
-would avoid touching that cacheline on clean updates.
+>  	ci_off =3D ci_start;
+>  	do {
+>  		old_tb =3D __swap_table_get(ci, ci_off);
+> @@ -300,8 +336,8 @@ static void __swap_cache_do_del_folio(struct swap_clu=
+ster_info *ci,
+>  			folio_swapped =3D true;
+>  		else
+>  			need_free =3D true;
+> -		/* If shadow is NULL, we set an empty shadow. */
+> -		__swap_table_set(ci, ci_off, shadow_to_swp_tb(shadow,
+> +		/* If shadow_val is NULL, we set an empty shadow. */
+> +		__swap_table_set(ci, ci_off, shadow_to_swp_tb(shadow_val,
+>  				 __swp_tb_get_flags(old_tb)));
+>  	} while (++ci_off < ci_end);
+
+[Severity: Medium]
+Are memory barriers missing between updating ci->shadow_map and publishing
+shadow_val in ci->table?
+
+objcg_map_set() updates an existing bitmap node via bitmap_set() or a flat
+array via WRITE_ONCE(), and __swap_table_set() stores the shadow with
+relaxed atomic_long_set().  On the reader side, swap_cache_get_shadow()
+loads ci->table[ci_off] via relaxed atomic_long_read() and reads
+ci->shadow_map and ci->owner_map with no intervening barrier and no
+address or data dependency:
+
+CPU0 (__swap_cache_do_del_folio)    CPU1 (swap_cache_get_shadow)
+objcg_map_set(&ci->shadow_map, ...)
+/* no smp_wmb() */
+__swap_table_set(ci, ci_off, ...)
+                                    swp_tb =3D swap_table_get(...)
+                                    /* no smp_rmb() */
+                                    objcg_map_get(&ci->shadow_map, ...)
+                                      -> NULL (stale)
+                                    objcg_map_get(&ci->owner_map, ...)
+                                      <-- wrong cgroup
+
+On weakly-ordered architectures (ARM64, PowerPC, RISC-V),
+swap_cache_get_shadow() can observe the new shadow_val before the
+shadow_map override (or cgroup v1 owner_map update from __memcg1_swapout())
+is visible, pairing shadow->val with the wrong cgroup or NULL and skewing
+cachestat() counts.  Pairing smp_wmb() (or release semantics) before
+__swap_table_set() with smp_rmb() (or acquire semantics) in
+swap_cache_get_shadow() would enforce the ordering.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-b4-objcg-m=
-ap-v1-0-a896dc7ca970@tencent.com?part=3D5
+ap-v1-0-a896dc7ca970@tencent.com?part=3D6
 
