@@ -1,127 +1,174 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C714606A323
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:35:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5497C606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:37:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRTsHdmY
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=iII3xgQk
 Received: by kanga.kvack.org (Postfix)
-	id 391E86B05B0; Wed,  9 Dec 2026 13:35:45 -0500 (EST)
+	id 6C8F76B05B2; Wed,  9 Dec 2026 13:37:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 368886B05B1; Wed,  9 Dec 2026 13:35:45 -0500 (EST)
+	id 678E66B05B4; Wed,  9 Dec 2026 13:37:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 27E5A6B05D3; Wed,  9 Dec 2026 13:35:45 -0500 (EST)
+	id 567DC6B05D3; Wed,  9 Dec 2026 13:37:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8FA166B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:35:41 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0044B1C3B44
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:35:40 +0000 (UTC)
-X-FDA: 85525298040.09.9E65D60
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 32DCF140003
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:35:39 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BRTsHdmY;
-	spf=pass (imf09.hostedemail.com: domain of studyjinhuang@gmail.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796841339;
-	b=M4S9s1lecrO2obx+W/EJfPe5JFTeFj5uMAttZbPhHqmLZB/OTrHbW1b1a0tW3ah7W0RDVq
-	MSYHB58cU4JJHxF8yUcKc9PhOIOoj5vDPsUCNtPwhKG3HfP1/hD/L+jiLgncFBa70fBiZL
-	KjelNV5z6oZ0llKWkoeXZ8RN+wXshIM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796841339;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 32D886B05B2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:37:19 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id C7831A04DD
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:37:18 +0000 (UTC)
+X-FDA: 85525302156.23.CE1A6AE
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011062.outbound.protection.outlook.com [52.101.65.62])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 9E5FCC0018
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:37:15 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=nokia.com header.s=selector1 header.b=iII3xgQk;
+	spf=pass (imf10.hostedemail.com: domain of stefan.wiehler@nokia.com designates 52.101.65.62 as permitted sender) smtp.mailfrom=stefan.wiehler@nokia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nokia.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796841436;
+	b=3E5RyJf8/m8PrQyck3ibcVA43p6U8KDn3Elc974xIqOd1gYmkuIWyDmUYXHA3JiKJ8P3Pr
+	pLUW8coG/05q8L/UjqcatY4y71eP17Ybr/8dhGRDcJ032EWsB4EiByQFbnUbbGs7ygBLoh
+	tYLiscdW80Op9DSd9mqDKZk9+PfEdWg=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796841436;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=h4mwVIBI15pnG/smOJaEdPkqmrrJM3Jpb4kDiGwjtqA=;
-	b=PwgxVC/3gg+7q7BeeiWiXNblQRd01Ztyr26iaV4ftm7Gj2LSZ+jcxcCQGbz+j4dX7nYBTm
-	jXs7WFjEHFQNvx3RU7n0CicYWjhAVEKx57/wCCyA+gwTaou3Mec0VB5tHbXhH0EAXCUWDB
-	qDCBRB3kjPz/kP9GhaD0+dpRxivhud0=
-ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BRTsHdmY;
-	spf=pass (imf09.hostedemail.com: domain of studyjinhuang@gmail.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38190551625so1947018eec.1
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 10:35:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796841338; x=1797446138; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h4mwVIBI15pnG/smOJaEdPkqmrrJM3Jpb4kDiGwjtqA=;
-        b=BRTsHdmY50mpjtWqRv1NZHQKjfdqj+1hPUEsVUxECtAievxsvozGEvwoYfwnxGgERv
-         g3aWtVwfQnwvNPxMRv7sEFCCAGviAWfHeuhf0p6b77VyzcR7lpQdnUp0xwGQub/GuVqD
-         dBTUPsNpJB9ZnpEf8nhrKAsLo/1VA+ZjqqlHw3KHXMGVvWVpCO+ZUBW5EwS2PAnBhqgJ
-         ncrUoEsZwTioo2G8Jui8nYuyngVsKJ/+98dpe+IIChkrvqbu0+fOi0PqW0Li26quZv+v
-         EYZLL3FdxAx1O0+gVCgS4inBYRBLHPMhqa632mQPTB/TWy2Vk5YeP89HE7OpJyfcHDM0
-         Yrgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841338; x=1797446138;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h4mwVIBI15pnG/smOJaEdPkqmrrJM3Jpb4kDiGwjtqA=;
-        b=mMA8aLQ+JHO77h5w+cKF3LhRwHxr7dalRxu9DiYjMwjjtxFN4hJl+FM2+TCgcdtrKy
-         8dtI6oTkrfK7+COK+OUHNkVK+TdWblfEc2KczvG1Gaoud/Hjwn86mNsivJVnRW1vqHmb
-         oAG3T/jXUlHBcpvZJ2BvOT0qTx8PX3IkS9vcCkunRwfIJQX89XnwBai8ryUvnY42z+iH
-         w1sYyoHueozfLq1Wf4wr8TFAxfrDxiDft/DyeKKKgrYuXqzr7jhF+ym5FrTPmyNFgotD
-         cAZBHBt1EcvlndTLrpBoSzH0eZjHhVU2G6GBcI2FCZL4E4frnmynBDW0VtQ8dDa3EiaY
-         lxTQ==
-X-Forwarded-Encrypted: i=1; AL+hErEOre9I+n3jIWb8YcnL79pODnoOQONoIew2hoj+OIXftKSN2BFGhR4aH1orJi02d/ygQA6KZSFJNw==@kvack.org
-X-Gm-Message-State: AB4q+uFYiUANAh2GDnMDe5jhSGnzTQ1SwAEkh24edm0ey72/7LZp8eC6
-	wmJtv2M8ssLhuwSBEIxNyXhoRD6GPvCWKXjj+dHxNJEp8O3n7uyYwwy3
-X-Gm-Gg: AZFdTZdNRWPNMSEBDQnk31kTe3A/KOZaHDoZSmqmm7GfNdDxxPWjPaWuWK3tOq6Qi8J
-	2raCBTUYI4WHICGEv+1U7+QKtWBkex9EKo3weW+PNgClmMzOJ1gxZ8Dv65pRKpUj3l/d46bZ03e
-	MCrxUVjr2WKSpOUshz9J+6e91pCgrL0nyUnwpm0SE8xQgkMVeaoT0HX7NDjNhyGrwZaWzbF5p8A
-	CdKPFPATkhqKvn0oucU6NJoAz3Ucpik2UrFQm0GRKlrpKPkreWRO6Viq29zEMlVZRcwJtvZ2uWi
-	fJ+4NHEwX276bCxcb/YJNeGDK5DIot3Q4mfcGvgbSRMvR9Nt8n8iDB8Qp5a9P/5GGxCwyolOYSq
-	8+Yxws/6Wkv8WeHBpNaTRjAvSawfO8ngTUbUKXvZSvYOF9mxSdOf81B+uLLq56z/87q6kfF8eAy
-	GIbIa9d+QMdEGOKK25LGd0ZglE7MX1JlYPXsvPlECs9SP1egjo1iRMTcN3wAc27t0NlldW6+Ocu
-	KB+kQKCRuNkHoffXpaPcYiGWdDldeYO1cAYoeW5lcmgXD+eINRO7lMDtCXxP8VKwYQQf+7u57ke
-	ufN+6ZRRRTZ+QHmH50x09ORU0gETid9zU0xgAeL8JCw8
-X-Received: by 2002:a05:7301:fa18:b0:389:cbf4:eb31 with SMTP id 5a478bee46e88-389cbf4f57dmr694077eec.8.1796841337794;
-        Wed, 09 Dec 2026 10:35:37 -0800 (PST)
-Received: from jin-INTEL.cs.utah.edu ([155.98.68.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b06bsm11302471eec.12.2026.12.09.10.35.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:35:37 -0800 (PST)
-From: Jin Huang <studyjinhuang@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Harry Yoo <harry@kernel.org>,
-	Dmitry Rokosov <ddrokosov@salutedevices.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	Jin Huang <studyjinhuang@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] samples/cgroup: fix iterating over inotify events
-Date: Wed,  9 Dec 2026 11:35:08 -0700
-Message-ID: <20261209183508.704693-1-studyjinhuang@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=XQAHjssa6pdmuATnVp93KHQIe73jKLY/0r7SooBUxaE=;
+	b=kEihCZ52iMyb+RivJLDAWuzlOvabQngOozl4idR/fuDlkKu41FHY9SFZTT+dK254+rcenx
+	Iu2WdWw0SbA5s2UmPmtK1CHIhA2AM1eYijTGLQbPx2mh+9AemUC6jN2GsvcLDpivIahkiT
+	pEVyikKIxVHGQQZzk71e90zolCZ/5WU=
+ARC-Authentication-Results: i=2;
+	imf10.hostedemail.com;
+	dkim=pass header.d=nokia.com header.s=selector1 header.b=iII3xgQk;
+	spf=pass (imf10.hostedemail.com: domain of stefan.wiehler@nokia.com designates 52.101.65.62 as permitted sender) smtp.mailfrom=stefan.wiehler@nokia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nokia.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kvKrM+QSHyaJiF10uromrIgSdjdnM6ImZlf8Rv6A/D6tv8aGYSODYty06uCu5pn/MYsINQjhAiJBHf8qznvCwkzk/K5hOA8E9u0PSz3sD8upmmYfKU5I4xdiwXtPVxXe/gHLbJ/dtWPiokz9d0Il16EGRP0e4tMWBNG2+jo6Q/oGv3bZnjYC7ornLMFTL9eTCsVXLrsqHjGil1huFZ2NtNrnBrcZtyUmGMUbE3hr+Fvngk6zA4FvfJo28PxJQzlutthpeQ8D7nADdsLVvZrSSSYSSRalfUE5mlZ/CtvACJGDrdw+LCfLFf+bnhk+B9uJMbW+CvYLcIpIVgS2t5J5xg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XQAHjssa6pdmuATnVp93KHQIe73jKLY/0r7SooBUxaE=;
+ b=LybqW0FepnjHKR8DrNmdAAHcWfOkQ7cNCyfos6aYMV4X6bs2JuTkmcOOzU4cINzKnSavj5ACxL+9ZDgxMwcYKiQ1Hpp1zxsoacsi6cFiXVd8WazUKfb+nrpOKjIO8KJJsWkLe6MIm73PIvRLc95spE7gvPFrarZYIXYdfGT9YdL+JPbNbEp08jZzCJO9fOqyZz1TqSXwrgrZeq55c2ezWA6mC1N63yfWdAH2f/MZE1HV3x55ivjIjAh7+JO7tMViQcbVAzW/+uNJzZGE8DNtmv15FNAEsQ/CHd0Kc2DGMWeKttbnFIRZuWmlwg3hEQ1yP3KknyRCi7E9sTv9T3PlQA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XQAHjssa6pdmuATnVp93KHQIe73jKLY/0r7SooBUxaE=;
+ b=iII3xgQkxGmYYOIY6h0OZqNA1tkoMo6ZE1JQvfhnjy4JRnNjwJkdESKqzqAlWrQ24Chv0jh2GOEmkqS0LniTzPyw10Z2F3JNLq/1VRXlOvZ5KQLiqxf9QO8AJaMKSogzC4+QFQr6rUrSY9Ge3mWfLm3+MR4wOWZYEHTCs0QnoWn2NJZ3AUTkERjfuc/0lxGgVj5dhzb2zYwnaT+jlG+LQV9crkb4v8rXG29QnA+WLv6g9xu+uRoYxZY0tCh5wL02CL0lrl0SnAOd6bNs3FopzP4VpJnrzxpVluDuYvYtOBW/HW/Wp2Rus90K2uIoHwdo3IUWKb09tweol3nmbAMMhw==
+Received: from AS1PR07MB8901.eurprd07.prod.outlook.com (2603:10a6:20b:480::5)
+ by WA4PR07MB691530.eurprd07.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 18:37:11 +0000
+Received: from AS1PR07MB8901.eurprd07.prod.outlook.com
+ ([fe80::66c4:2505:f3d:9e2f]) by AS1PR07MB8901.eurprd07.prod.outlook.com
+ ([fe80::66c4:2505:f3d:9e2f%4]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 18:37:11 +0000
+Message-ID: <b9cdd806-f7be-4774-a5f6-8f582849a1b3@nokia.com>
+Date: Wed, 9 Dec 2026 19:37:03 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: kmemleak: Keep full physical address for OBJECT_PHYS
+ objects
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: sashiko-reviews@lists.linux.dev, Andrew Morton
+ <akpm@linux-foundation.org>, Patrick Wang <patrick.wang.shcn@gmail.com>,
+ linux-mm@kvack.org
+References: <20261203115429.2383861-1-stefan.wiehler@nokia.com>
+ <sashiko-outbox-249738@kernel.org>
+ <3b70b677-cc33-4b18-9e4c-725d4d87ddeb@nokia.com> <axhJlezd0M06BvR-@arm.com>
+Content-Language: en-US
+From: Stefan Wiehler <stefan.wiehler@nokia.com>
+In-Reply-To: <axhJlezd0M06BvR-@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0023.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c9::9) To AS1PR07MB8901.eurprd07.prod.outlook.com
+ (2603:10a6:20b:480::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ak6d5o8xcnoits93aat9tupuiwaaa3s4
+X-MS-TrafficTypeDiagnostic: AS1PR07MB8901:EE_|WA4PR07MB691530:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: fc8a0fb9-3df0-408f-887d-c04def70ad18
+request-id: 07c41311-4346-4887-962b-08df5623701a
+X-MS-Office365-Filtering-Correlation-Id: 07c41311-4346-4887-962b-08df5623701a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|56012099006|11063799006|4143699003|22082099003|18002099003|10067099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	LCFs57VQRrMLSg8Y4qsNDl4w4myyHKq0h2Ginjzig+bRxFpSLFP0VOZ/voNswayhwex5VYEDjMq1FfxxznuQM+E0+m6zs5W1YpTOo1/Zui3mNl4l/7BMzlNz3fhXPpU3iCZGhp2pTGXynYsXlgL/Ya1SuNRQDJyLykK9xZyXpMsL4TVzmlbkcwXrT8beXtlAKtPq04iyo0RpK0VVr3Le67Op+VCWi60dKPHa+cHBl/LIa4i6X+yL+r9zbHlqA4ONQLXLTsrBIcX44/4qnDERDK6YLPLHdnSZp8ZQU5g6cSGQvH2usFd4/Va0ROeT2k+j4z7eI86BUBdlsBmvRR3ZwnQ05YVLXQltJffHHiwa5zZuxxt7RHyAAIwdWznCQyC49GjLbrMV0XFKwcpJEPI4NEixmhCiY/tYk7RvXELQyl+ChYF7Mx6I1FCz0FZC/VcdyE25p//ENHNmJH1KuPX8yxVdkyKcZa5tNA013IuWUMJK73GjZEOBqs/6PQdOZ18/qb/GA3QWk2LreerXL1AcewTe61nNpb+tiNu9bTK7mHpbDVcdOdDVBIi4vi94MLdqB83oNJyO8/y2IAJOMJq8o0vw7Ioih+CsGHAv+9yg10l8DsFqd7NRxcq3Sg6497jd/vhqgxzfCH8o6SQxgv506kClNqppZruOo6qrUe6bReU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OUtxdGdUeGJsZWNDSzRVY2NjcThnWlVDZlVpSGlYQ1c5ckRsbkJSRFU5ZDRB?=
+ =?utf-8?B?STRPU2F3N2pyYlFEWTdWMDZpL2pZczBuNXlVb1pOZmVUOWEyM0QxbnVEbGRn?=
+ =?utf-8?B?cnpFdGRacjN4dk56SWFRenF2Rm9zUmQzdlNHK2ZxNnhrZDdLWVZHTFZnSFlC?=
+ =?utf-8?B?YkhhYmcxdUE4bVYzZU9HQTRyU0QxejF6UldkMHk4YXRMWWlIMmphM0c1OU9D?=
+ =?utf-8?B?VnZra0pyOGwrSk05OGh3QjN3YU9zcFpuckFpZG1BQ3pRTlR1RGYyam9WSGh3?=
+ =?utf-8?B?QmdsOTBocHlYOFphZWkwVGNxd0VrbUczWjlOMHNwbHdzNWV6alhlNGdqeVg3?=
+ =?utf-8?B?VWVsWkdmVWtVQ0R2TlpRRVUxQjZtbi9PdDNhWDhRU0kxLzBXWENwbkxWZDgx?=
+ =?utf-8?B?VEJYWXFOYUI1TVBzQ0R1VXBvQ1ZtbDRSRHlpM1d6WUllN0JLVVNGZU9Ya1JH?=
+ =?utf-8?B?OFpCN09SSjBablVTMSszTXlxNHgxTC9VeE16Z3B3REtrRUQyM25oaEtiMUYy?=
+ =?utf-8?B?SjR3TzZDSVdUNXN5V1I3amxNNGJlVllEcUJVZ1JPeTgwbFZLUFZJeWVTeDFv?=
+ =?utf-8?B?TDBjNnJPeC9HVmdlaVA3c0xRK2s0a0lSREhSRS9VZ2tTNUx1NTIxdFkyK1Jo?=
+ =?utf-8?B?RWFrdmFyc01ZNlRVZVc3cFdiWTZ2aUw4bTJIMjlNeHduUGJ1bThSZVJaNjR0?=
+ =?utf-8?B?OEF3dEZkSElSU1ZCU1lvNXk0ZWZUUzFpRStIdnRwZk5neUJIZU9FRnBpYVVH?=
+ =?utf-8?B?UUVzZHJWOFV3b3gzTm9qZFEvOXZzNjJzeUdtdVlnaWlUVEQxcGRZN3ZXTEVY?=
+ =?utf-8?B?WXc0NytJUVBld0dyb0dvRjZMWWxqbFVLMXR3WGk5ZVd5aEl0dU00VTAwaEVC?=
+ =?utf-8?B?QU5pQUpOK3JsMVZiS01uQjM5SzZnY1JndmdVNlBSYkQwZlVEYnZwZlIrQkE3?=
+ =?utf-8?B?alZsTi9ENGpwRllWYi9zS292b28xcURqSG9hN2NiSGNmcXlsS2toMUtUTmNN?=
+ =?utf-8?B?Sm9KejRtdjZldTdUVVNWUk9OVnFOcWhlT2Y0YjNVYnRPbHBxbTRiSzE5MURK?=
+ =?utf-8?B?ZEI3Zk83NEYyWVhnb25OcFBtYkZCbEpmZURUSUN4dFNZTkF6bVp3cGU5K1JE?=
+ =?utf-8?B?ZXR4LytXVkVucU1vWllCK1pLdnQxU0paZXVKdjdFUE1oVXgrKzQ4SnNrYUhW?=
+ =?utf-8?B?NlJxSm83QzcxeXo3MVM4Ri9ockx0Y1dyQTlMbmNTWVp5d05JNzhkVTZvR1dG?=
+ =?utf-8?B?dDBPTEROMlcwVlVBWEdYK1ExUG9KTUh2S01TRjQvVkUzL0dROVRucDZQdWhE?=
+ =?utf-8?B?Ym9sNlVQK0IwM2NxR0IyTVhYL0xpaXJqeGcvanh4bGF6RFVNWm9oWnk0MVdG?=
+ =?utf-8?B?dVFjZ2NpelpqN1I4RGluTHIzVnlFd2taT1NHeUpFbWJsdGNqM1dBWFhxUENY?=
+ =?utf-8?B?UW9ubTZabkhycXM4eGhHbS83TjllRjFJYW16cE1ySk51eUNZWVZkak9pWks1?=
+ =?utf-8?B?aG42aDArYUp0SnllOWhnemZHZDQvZGRsZCszVVlMdldySXBQbER1K2RyZnZi?=
+ =?utf-8?B?VXJ3MGlkVXUxSlM2bjV4aDlvc1FuVU0rY3dObnhNbFp3amNMRG0waGNvUkht?=
+ =?utf-8?B?MXpNRTJyVmtiRWd5ZTFPalUvUjJxbVNaOEZKb1VHVFczS0hlNTBWMEl2SGhL?=
+ =?utf-8?B?L1hGdHdCMmpCalZlQlFVUEtUVnVVd0IySGtIZzVCQUJjUXd3MitWR2VTSFlY?=
+ =?utf-8?B?QjdSVUc5cDB3S1htTzlBSElGSHFKTTNqVU1zd3lTR2ErZ3N0QkNVbjRZck9C?=
+ =?utf-8?B?cHRLV1RIL00wREw3TUVIOU9Dd1lTMFdWQ1lQRW5QK1UvT1d0a0FvQ04rbGJ6?=
+ =?utf-8?B?N3krY3AvbjRMSG80YjVJNXErbmxDZVltaEsveVk3M1o4TWo0azNJa1FiUHUw?=
+ =?utf-8?B?bDVkWHRKYkZlL3BtVU5yYndFbEMzWkQxMHQ1K1V4WHYyblF0VG5UT1RBeFhC?=
+ =?utf-8?B?RWJhKzQ3L0UreWFZTXZrRDdsakRTVzV5KzFoZCtpQW1SNjFXS01DZ0phOEVS?=
+ =?utf-8?B?UllzRG1vaW1CL0hIK0c3SFN6R2pXWHlUeTdwa09oNmxYMlBpcGp1WkpEMUFt?=
+ =?utf-8?B?Mjc5UHdPejFFZFBMbGtIUTRFV1ZyaGwxakZwSnpSbjdxajNxS0lyQXkzQ1A2?=
+ =?utf-8?B?bjNrTGRsbjVVMlE2UmtMMHByem94TTFjbnBEdGNBRTQ5QUxTS3BITllMMm5q?=
+ =?utf-8?B?dlllVmtZT09STHlSV1V4S0Z6YnFZak9QYUIwZGsrdElpL1VQWXFmZjZLUXpw?=
+ =?utf-8?B?bExMZkpNNmliLzVMSWU4MnNqZ05OdW9ISE9IaStPSFVpOXdtRlV0QT09?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07c41311-4346-4887-962b-08df5623701a
+X-MS-Exchange-CrossTenant-AuthSource: AS1PR07MB8901.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:37:11.5958
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZECf22z0r0Ot5gPW2xqpefc541HJJDpTzJAEH9e9W6EJMRlUqne08JEJblopNHbKshgPxtfICk9OmpND5gLMndG5TQX+Y7Gqkoo0SDOcgco=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR07MB691530
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 32DCF140003
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796841339-947696
-X-HE-Meta: U2FsdGVkX19v8YoTPqV6PwlZYU44fa5+u12QgtzQiirE/+kNxxGEOUgosnv7Xpq7FW4b+mkgNUc4evFZVPhANFzedmTRP5/4bCCoSI1RVqW1hSIqyn/fv5l4LYEyMU0Rn7DYM0h3sZvtofHD4F5yi11Bd5nQjZ3hRSwOcRAyYXCVQn3JL94OdPWuA3eCSMuXnvC/Ph71V1UrHDzZ+c0sxXCWWPt8T1iGVWz3RNKuArH1/604d8pQdrUbFQDGwML8p5sRb82jqIU1sLNUznaVTUXh0kRQ6nkbEMX1CqPWFYmGHogVDBzBTem7OiFlv2z0bhP9YIlh2shMYvbeWCRpsSq51nE+USeLBC1ntnoYbs2PzYgTKeVd5f4MgBKUj6M3H10eVAhAoydQrB5Vav6irDcfNhaNq/C79oaU+36xPxKe4Z3+tizfPta8JmcxEFF7Y8qM1fvPf75Ny7BjwbBqqvsa163yOt5X/JO9wYwkxS1Tnf0DSXEzz5zvWHHm2DSZEQAXZ4+1cC0X8bN7Az3AFK7MuBc/gOhytWWOzmYUS4jKTpiwKrPZjndoBwRiyjycxbWFGAbeyLejLXGpisVSTo5ziUD+jpzwcT4/swlYR6xY4gl/50lFHVv2ZEq9yZiOROHvzyekE/PeYuwzcTOwPMBUYxdhqtyXRmkyRgN2O6SUhqTVCytE8Wcl+FDd9+j7nF9NLMdfei2MPkIIJUr8YfkzO9BqX5OM8h/8hkGRsseYZHoncA0H+YdAw3fyRIxgH0qVMzF6Y9SkaoQSjBzwDqqJNyAIhG0skW/HjFyc3I0ugo7tgQAr4E+Ov5KZ3e8unjCPVzwm8Kr6D9tjz8QKV675dy6U3Zfi6jc6XTee/EgQVvRBJv2McIqSPpzhb+NlzevueKnNTxROEpUSOiAGOULdziT4ec92cFhoZxgKN3YPUaQ847o1JSSDwnTP1nk8QZffXkjxSLQyZu4eFp4
- UJ4zZ2bx
- yQsASkb+oP6qNb9up1joJSWfi1QiWgnHfMz6jsb5yalg50ows23UTK/915WX0JVe/V31n6yGAsMUKn0RWXvfrB19oHY75oTfs5KMmBjU7h+mH74AWeObsYa6+efwWWExc6SkMM0ApUmh1kmleEPzuyykDV4bFNJhDpnzw4TZvgiFyVjE6vdojEZWMcL/jAaaLpnpq9zcnM8qWsd+MGDzSmWF4YwQbGiC8E0+gW7i9H7UYRryZRFxASh6WHlVR946UisrvDqWQkKOAok3uATB5wRmM4IYExchPZQvhQGgJwtXKQLle0dCkWJPg5M1UrrJHRXxxpBHTs2H4fcLtJJjMnU+51NRgmt3qb1QbFlnV62LQiqlLf0mnjY9cXndtvKwlfBTxaFs5eCejIPRthbRJHmCQube3Ma1k/4T8RRWQEQqKn4E0FW5ZsBcxkYubaESJK2W3SAtNcVGR6G+BH6yF8VN6Ofb/3zZ1OtANdDWDBUQaN12RViure15BzajRiOslZyv25gqG2p00GjEZa54RXYo4S9JnrNog33OS33nMZo6j38J6Ee4xs5xQK219aPHYj+iFLAiy4EiLA+8oSBSGMom4dItghpbL9gswvzFUTuwgYIa5z+P1Kq+ZW69bmzXZKy4G0yrsz/EE31qfw1FcftEM4sU7VZGKhTW7MM7l1baf0PpOzfccMn5sA3sPYHbaOTQH3D+W9KAohdtkpZDxhAgRaQ==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 9E5FCC0018
+X-Stat-Signature: 8x8ytjwby631h5w4nb9t4woiyc7qy6as
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796841435-837182
+X-HE-Meta: U2FsdGVkX1+jA0ub7hsBfWL8TH5SaoCT/1RySSS0Fug/l7B9vpxrBwAH4LBp7/RmSzsyY1YlZK71NogEhixeyUDTHjuTW3t2Ban/W0VK+g3iTniizDcn6Crd3f28Kr2Dg+O6J7cZs00TkJQtiGJT9rG8pck9siH4Ink/16Vkob4fWw4i+lYtX1O+oGchSHcyL7FXdxOqiiXnYwqkqN7hGriAr26RGvHrYxmIUQoxI/35dWAOxvQ+UWuJ1ol18u3ReDFVR7MOkb4SG/+LWY70RB/e+QQh/+7TJ0GwT6C5YJCkunY8hB2R3oILC4pynk8dlvCBI7VKSnxcky98CaHmZ2klT1dhk9csvnOPH/d2//pLwbjAxtL/eBmyEGEAnBsiRrMzgeRcqmTD+IGFDzpQRbaze83mVP2NP7qJ4iolmHyDvwfpwRd7+RJwDfNzaD6ICOJnPPN4iHjFUfUAn9RrKBb0PGDAp7uAJyZu4ALt+hN6+YuN9r4xJCKpEY3hMe2Md4NH1jw1bhIkBt8iTAHjEVGZ4q7fg60Ct3tFMahqeJqLBsfFaGV7pQQVtJcKGWJ+B2zu+yvjVv2XPg8fXfQJqP+O/pfdY2e91Vh30zHvecyOSe61P9YjHrLmPgx5Ro+Vk/haFR+EIECW0jFJmmbkQHl8qi+aH7lC/lBCLebz50VCSSHj7GhgCwTmTOHL9U87KxFqlw0IapgVkX5eJeX8D31YB55Liin1amVnOLKPEco+futZAbGCk4KLhz+mEY38Lxy2EbVz1+uILseHhhH5JjRUPKg2KVTW6K4k3mDVULvgJwBp26ZKX/9j92cqiVvBecjTkB4vBSvSIxy+wRDHY2k97jE/3yABacEbIJYPnqmhrpUFNXyEdIeyXgOuYCywLNzxnlY8Fcsa1ouf4L5Dx+V8dH34d54mzcvk2Dva+Bzv7lJG3xU4/7B8rfFaG+6pNkuni9HSVGwefXXVdEX
+ V0IovnIj
+ oOw2Xm+DjcBN3+Cp+b6PmGpqEsxUFVUXh+rJe089ZCMd3NIDtZDlYoyRLlWaDVpE+VqRIC23vuGa8X8FIbnuj/rGWFUeDYDQwcbxw7NlB4a2A8cLRpULC6tyubnbFwBWCqFmR/FX65toIrDF09pTWIXZ7p+37kr7/IzVxdwEjw7s6garyFEp9XXu6hEWWiq50166oREXEEEFrA2gBkzuvD4sJ7yuW7p18t+NvxMSJJDzQ2vuHhhBQRH0AKZQ/OQsTBdtJxiais+1tSpYyk5Plib1xHTJql4JWS+FfIUJwbjQNRsuyqB9jqE0akrMD/1Ibmw5W/Y+jVv6vooun5tl4lOtkaU/h1gjd8SAaB/OuN6lbUv2iz8UOZ++eOfbCiJk5hXfSrVLSLjnqRoyJD5BsJuz3QVoUr08wW2nUnmOMM98qY7A0BP8ODctl4h+7YznCtVuW30huAuZut/isU0LaZ1+Du3kSR3p4LCpAZLQl8+9q61bgmJeCOZMlR+TmxwJWOdKaN97XipDVN6jOuasEIiSC+/ffv3rdB0ECw00rHYi4DA80XqUpk/taILRn72ApfgCj6W4tHMmQzPS2sXTm/wlhMBatwWmJov0hI3zmfZZbkmtqSUupDNx1hod5n3k8e2bo1O9L8GJy/gb5DWmMyzcLcT9oyY/xhVjmwh2hZnrY56WNpgELFk1VqnhPFsbqGv4q1W1dlDj47apQ59ueT1CLTQyiI0N7iED+9Z0TItrzzw/PDxzFUDI703VWoPk5oR1wsldaGU/IupsHv6xF9poDVo8NIkB/UJww6Lxp5lP0LcpJkXJvZKjNc1f2vLrActJgYfM7IPX5dh1zj+J+7SG6Mg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,72 +177,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-monitor_events() walks the events returned by read() on the inotify file
-descriptor with:
+> I'm not too bothered about 4 byte saving for a debug tool. But I don't
+> like Sashiko's phys_addr_t point either for 'pointer' as it is also used
+> as a virtual address. Can we have some union:
+> 
+> union {
+>         unsigned long pointer;
+>         phys_addr_t phys;
+> };
+> 
+> I haven't looked how it fits with the rest but on most 32-bit systems we
+> keep the current layout. arm32 with LPAE will have a gap of 4 bytes. The
+> arithmetics on 'pointer' remains 32-bit.
 
-	event = INOTIFY_EVENT_NEXT(event, length);
+Thanks, that is probably the cleanest solution; v2 is out.
 
-INOTIFY_EVENT_NEXT() decrements length by the size of the current event,
-but evaluates to (event)++, i.e., to the address of the current event,
-which is then assigned back to event. So event never advances: the first
-event is processed once for every event in the buffer, and the other
-events are never processed. Moreover, incrementing the pointer skips the
-struct inotify_event, but not the name that follows it, if any.
+Kind regards,
 
-The listener watches a single file for IN_MODIFY, and inotify merges an
-event with the last queued event if they are identical, so read() only
-returns several events if an IN_MODIFY is followed by IN_IGNORED,
-IN_UNMOUNT or IN_Q_OVERFLOW. For example, if memory.events gets modified
-and then the cgroup gets removed before the listener reads the events,
-it reads IN_MODIFY and IN_IGNORED, but it processes IN_MODIFY twice
-(failing to open memory.events of the removed cgroup each time) and
-never reports the IN_IGNORED event.
-
-Make INOTIFY_EVENT_NEXT() evaluate to the address of the next event,
-which follows the name of the current event.
-
-Fixes: becf65296035 ("samples/cgroup: introduce memcg memory.events listener")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-931fcb88-b5ed-442e-a32b-f2bdfd007822
-Cc: stable@vger.kernel.org
-Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
----
-Tested on x86_64 (virtme-ng guest running mm-hotfixes-unstable): the
-listener is stopped while an OOM kill in the watched cgroup modifies
-memory.events, and the cgroup gets removed, so that after SIGCONT it
-reads IN_MODIFY and IN_IGNORED at once. Without this patch, it processes
-IN_MODIFY twice; with it, it processes IN_MODIFY once and then reports
-the IN_IGNORED event ("No IN_MODIFY event, skip it"). Likewise, with
-fs.inotify.max_queued_events=1 and two OOM kills, it reads IN_MODIFY and
-IN_Q_OVERFLOW: without this patch, it processes IN_MODIFY twice; with
-it, it reports the changed counters once and then the overflow event
-("Unknown inotify event -1, should be 1"). A user space test that walks
-a buffer of events with and without names using the macros from this
-file visits each event once with this patch, and the first one eight
-times without it. The patch applies to mainline as well.
-
-This patch was prepared with the help of an AI coding assistant (Claude
-Code), which also wrote the reproducer and the test.
-
- samples/cgroup/memcg_event_listener.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/samples/cgroup/memcg_event_listener.c b/samples/cgroup/memcg_event_listener.c
-index 41425edbd88a..a74ad2d1f549 100644
---- a/samples/cgroup/memcg_event_listener.c
-+++ b/samples/cgroup/memcg_event_listener.c
-@@ -23,7 +23,7 @@
- 
- #define INOTIFY_EVENT_NEXT(event, length) ({         \
- 	(length) -= sizeof(*(event)) + (event)->len; \
--	(event)++;                                   \
-+	(void *)((event) + 1) + (event)->len;        \
- })
- 
- #define INOTIFY_EVENT_OK(event, length) ((length) >= (ssize_t)sizeof(*(event)))
-
-base-commit: e5c9999bfe5331f468ac88b01dc7519575b46d05
--- 
-2.43.0
-
+Stefan
 
