@@ -1,92 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C5C5606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5D84606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0UJCm9R
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=s8WT6V80
 Received: by kanga.kvack.org (Postfix)
-	id 4B2806B05B3; Wed,  9 Dec 2026 09:03:24 -0500 (EST)
+	id BE60B6B05B2; Wed,  9 Dec 2026 09:06:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 48A606B05B4; Wed,  9 Dec 2026 09:03:24 -0500 (EST)
+	id B962C6B05B5; Wed,  9 Dec 2026 09:06:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3A0696B05B5; Wed,  9 Dec 2026 09:03:24 -0500 (EST)
+	id A85406B05B6; Wed,  9 Dec 2026 09:06:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0F3606B05B3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:03:24 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9388080412
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:03:23 +0000 (UTC)
-X-FDA: 85524611886.08.4F5B932
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id C2D6514000C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:03:21 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h0UJCm9R;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 81D8D6B05B2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:06:43 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 12DB01C3B7D
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:06:43 +0000 (UTC)
+X-FDA: 85524620286.20.CD3E31C
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	by imf18.hostedemail.com (Postfix) with ESMTP id A57051C000E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:06:40 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=amazon.de header.s=amazoncorp2 header.b=s8WT6V80;
+	spf=pass (imf18.hostedemail.com: domain of "prvs=7966f4ee2=epetron@amazon.de" designates 35.83.148.184 as permitted sender) smtp.mailfrom="prvs=7966f4ee2=epetron@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796825002;
-	b=hWU6R5WIYnQBsQ63hSy8YBKNKVsXPS1lxTlWSGmWGOtBijB87uhZ4pDVnux7d2wtV3PZ6i
-	lHzCkoQBkDlC0Oa5Hx9mYVr6cnnTq9G1pwxIyyUzYF/ntx/U/m/O2DTB824aSne0mu3kTZ
-	PGQ8qUnKO3CEt1v81H58BpwHw8LF/xk=
+	t=1796825201;
+	b=qmjqKph29tqj+S1eEXTP09GNpHdntaXoH2gu75ib7+Jq/zEob+r9unv0bOWYIm9efXBaMy
+	fCRNaDP6Xu1oB2kAorKNRq9XuycgrszHb1Yjdc+qKarpcWC1KLuKaMq4l2NASu0+DfgiXJ
+	VCw+uz6IcF1q9IKsAW8bYcjkUJ5cks8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796825001;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796825201;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bS900zSyIXYyR7BJQ2VIoFEgWbyWjBGrbVYiDUZtyxg=;
-	b=svWpMdQirAi8gkuxUwdzpjOoQAnkDm2XiJ0wg3+cwBoRADnzHWu6UzeorxfXpPRDYyxOo4
-	eph27VubHGb52uOtDCfa6xLAISXt5grfA7HpYXCf4karIZiI744CZ+11+GGy1l5HAOQiIH
-	cTaTBJeM+WdYE3dFRGyH1ph69661ImE=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=YQ1CdtgE6gL6XNaaI0l9JwYNfISySguYAbNnSowLl/E=;
+	b=RNdt5AqIAbsMbCJ2rtWXR1oHMT7Hc8pQ3M4AiMACU2ut5K3ql4XLLte8c7s6h3iT9PDLct
+	odMcaF80WNB079GWiI1mmJOYk0A3I1qrE5qc6zV1KuR2e0PgFlfre3yCIn/s8hAKfIRI8F
+	Yc94JTqHsS/ytolJO2nZql8HjyVJlQw=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h0UJCm9R;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E315941289;
-	Wed,  9 Dec 2026 14:03:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895601F00A04;
-	Wed,  9 Dec 2026 14:03:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796825000;
-	bh=bS900zSyIXYyR7BJQ2VIoFEgWbyWjBGrbVYiDUZtyxg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h0UJCm9RTiBtUk2jSb7KqrQjuW0LdQziB4yKCyvquhCe4iFtFoIB3B1OlLetvrdO8
-	 3JhpSkR4SdVLo4d0zC2ksTdm+BwdJkIZEUsaHOf1QwfbSz1k+u8ncGIiUMAI1tEoMk
-	 qp69IaZ8hN/Pj9EybjHmWsNRZmHW94c0xRdW1Dqzi5LsvqlElTUfteTn+aSEr3H0Z4
-	 ZDa/ZrWgJ756unPTZm0W166NFeGCLpK8Cq/tbFAQo9fUBetCHGJFQYzoECeSAypj9T
-	 SGEEWMvFrZaquv0fPLzLMr/2E6RcZaarMm/OmJgLTS36Ml3Vv+adLjmTa8qZozOLxR
-	 bb0DNHh29pkgA==
-Message-ID: <sashiko-outbox-258873@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/slub: cap the number of sheaves in each barn
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junseo Lim" <zirajs7@gmail.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry
- Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-In-Reply-To: <20261208140254.6380-1-zirajs7@gmail.com>
-References: <20261208140254.6380-1-zirajs7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf18.hostedemail.com;
+	dkim=pass header.d=amazon.de header.s=amazoncorp2 header.b=s8WT6V80;
+	spf=pass (imf18.hostedemail.com: domain of "prvs=7966f4ee2=epetron@amazon.de" designates 35.83.148.184 as permitted sender) smtp.mailfrom="prvs=7966f4ee2=epetron@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.de
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1796825200; x=1828361200;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=YQ1CdtgE6gL6XNaaI0l9JwYNfISySguYAbNnSowLl/E=;
+  b=s8WT6V80M6xq6G3O+wy9p9BQJ+Szo6sVVxSKcYg0m8tsCUYnhGDCYUfV
+   YFs1yAe4cNS602KY1fk+ckC5xZtAwe+P5bDeZw3zUk8oU3pzAwmw1PLtb
+   X6REPopiqNqy+nAQmw+x/QdkaDTtDCtv1K88YMlOcdeY6U8jHWZjpPkkT
+   IDS1pnZ8W5+oCDjB7ay8SAATi5H0dnUYlxwSFyya+eQrzL9Sc+JdTaoYL
+   R204yiEeHbEnAEACqlmP98CNK614De21RyOvBEfWJGfF9oIlXTcEAdqzb
+   oZQgJ2G5RqDTEa1+5kygv2fLQ7jLu6HDJPf/cpE/4rnCnAbzECbT7/KHz
+   A==;
+X-CSE-ConnectionGUID: zockwQDFQDmqVJR6z4Qm3A==
+X-CSE-MsgGUID: IuUKZrXpS2Org/E8abEPMA==
+X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
+   d="scan'208";a="36218609"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 14:06:31 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:19149]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
+ id 17d41ae4-73c7-4638-803f-17598e71ddac; Wed, 9 Dec 2026 14:06:31 +0000 (UTC)
+X-Farcaster-Flow-ID: 17d41ae4-73c7-4638-803f-17598e71ddac
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 9 Dec 2026 14:06:31 +0000
+Received: from dev-dsk-epetron-1c-1d4d9719.eu-west-1.amazon.com
+ (10.253.109.105) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Wed, 9 Dec 2026
+ 14:06:29 +0000
+From: Evangelos Petrongonas <epetron@amazon.de>
+To: Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+CC: Evangelos Petrongonas <epetron@amazon.de>, Huang Ying
+	<ying.huang@linux.alibaba.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, "Harry
+ Yoo" <harry@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>,
+	<nh-open-source@amazon.com>, Brendan Jackman <brendan.jackman@linux.dev>,
+	Michal Hocko <mhocko@suse.com>, Suren Baghdasaryan <surenb@google.com>, "Zi
+ Yan" <ziy@nvidia.com>, <linux-mm@kvack.org>
+Subject: [PATCH] mm/page_alloc: only take the pcp lock when PCPF_FREE_HIGH_BATCH changes
+Date: Wed, 9 Dec 2026 14:06:00 +0000
+Message-ID: <20261209140603.75745-1-epetron@amazon.de>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:03:20 +0000
-X-Stat-Signature: su5skdtifhepmzmoaq668qbkzprgadgh
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-Rspam-User:
-X-Rspamd-Queue-Id: C2D6514000C
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: A57051C000E
+X-Stat-Signature: z13i31ppmmuji8csyzpbbq89d9j6r1op
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796825001-616048
-X-HE-Meta: U2FsdGVkX1+/u5a0E7Dm1TgEUdxIPf/qEi1MT5tAJr+6RLBOpATgoFM3KupPt1bGWdx6S33ZTbjDF7VTtW8UXJfnDizJ8CXAcZkzkU2EQeiXcPPJq9xUwWw3fcnMduoo+Yus05IjUNksJ3P+O/2yuFndp6ROGPuyGDDjm63GrXTeoBud0LN31fyeuUPSiiqpFtut+X+W9hhNWHfx+rhpK6P+4N6oYsAwmulZkGOm90oz11mLsmx9IUQJ2Cby24WGyxI0TOQukLI1MIlRr8Rze+v3uITTtu0NB7XDfW62jWkLWYaCWcW4FE2E/1cDkoqGUUhN/eDvUZKAphJ0A+Hupxyf3NEBy/BxVE+FHt/+jk22uh2suPXSoVsRWDfm0EpwsmFCRsfdHlLvb2ImJhXPydL2KHnzs6QyH73cjyjt1mB+PpWgj/RXcPoixcyNSJrRIymNQeJ4TBRK5T8Yz+vHbQDc4VoPxD2zcpmLgKlcIeD5AUuBhNsIHH6gs6OzDrFFQhSKJxMIdKgDQ3bR+zx0T0yynRmbxXpJMqM+6FjPRnEIr+ejfXGkKIREcasM0IDuczpNdsr/4PzvLzc0JEi/QwNVExTfwvGMsCz5neMzIUHlj4ywQWhLIB1g0e5ySKifwmATR0nh68qAxxuZ6JQwVTz861kGUE1MI8dwSXgB6yIA2LIkq8HyE5xo573npDvZCAx9e33GOB7MmzkzBZj1I3H9CVM684b+PxPRHgUKuKyA7pvgm7Sk7bbSvVG/P6e+/D2NAnqYHRY27kZR8b+xTYl1CPTEDYA39chrMGvFMMVABbQgLLu0iZnLPUEuJqWj0rYco59jwO53unHq7kg2Ma/PRe6keAdmdmFVhN8UU7fRsOWnsyNgCNSVgo3q9tM0yeYW1OsL7Ys0mLzCPd4cJCjf8cV+SD5YM+XbnE2i5gzYvLbj2I/Jdi1vjzhBHw394iO3O0NZ9VAF2VNndU8
- SME9CXXr
- eHX+SUfGyFYlMR8eACh1MzP7twrqxh0TcbaaIuOekQ+zntftSzm1hABhH+TPuWaXhb/AlbLs+pP/ox4nJoQYJw1ryF/FZnpNb+un3N+SD2sIqcpgwS5D5Kr35nR8npDcCKhVFSUWiCQFoD0PwQXsAx6ZiPrpAugyqa05dyw/5D9Ezh7MCuuppFmcEYnKEU8YHUspYeockP9T9DdKd1UHura4qNrqbCgsbWTPNJiagkW7eCTHeunHXAwtBt0Rg8ZhfsFrOZR+QL77L9FNqG1qfZHhw+uvFvLFUNX08pbbx8WO0/ktE6dRnYIlF3sBbv1fssz8xDnQvqwI+/+rcvLtxWUDH0RdmDmscA41nACqQL+yn+qh4sIMqGiV3xJOUmSWZ7Cg2YnovZNDGmWBP60SDneXbwjVHgM6n0wIwBFlC/7xczAOOlOg/cZxULsCPGvHO2JCj+J+OX1tEQie7Viq0ILC21db1O2p3OPZSqrHKfBAJj/vkMDvYwpkXNbng9GMj5ak3VRMxD2Kp+qWPpm51V9SMHxNxGPCXFsvMV0LJd5BqqaudIzYMMgtUUaDHNjtI9n+33Nk/vUPMKtIRaYmkraHbPP8lONb+dMI/M/SGmCpvOFFs9Uk922o8OdkUlDFKmAgsNv8Ekpe40EMGsbWIwuxm/nDX76XcuIN9U4kzbnMcUdC0cN490uWTLNprCjGHmjvnkVzfgRyUEd8vDsZfw6Tao1YT2LGTNyzDhy/rpu2X50WvmdpL1B9ASRi+6eH3fsbieSdEnLflCDo=
+X-HE-Tag: 1796825200-399325
+X-HE-Meta: U2FsdGVkX1+jA5TxYPSC9Impka+hm5c9jVJdhLbJU/xvYU/7IKs3CMQ7lYBOGsSJF/+89L2o4sRgpkqDC+zzM4890tkAAdJCZeZRtGLh1OIvfwWgSdYZ58UBcEn/hCDqOg6dEj1oVNd6I/GiyURsSe1zXav14VhPZHm8x1lA65IUYD4wu8n6z/Ogc9blHxUGE1QvuDAVUpdiCn6jUZBWNQI4lwWR2mS1RuN42GOtAArJmahbRWposZemOzySnRWR2itu9vOHOGtjW7/uPtygOtReQ3c62sHurzLUo9nOvjOnzXxEQm7WCsUF2w4te3ouZ5t2qSlSPQjxLxyYQZxzIC7NUC/pa3gOuvPCehXQpOe0WdtNNzJKz9hA1MfgSC82wH/8Uca0vBktuGghLZrhoMPHx9V0I8TM05ind4GbmCCCqgN/xF+6271zZoHNnfFBB6bJEFEgTPXxndrzsgwmPyYA6iVoTdj86Neb2i2C2fip9WsGTo1SIY7zewJ3Tp1PSTQpxHfBaSpvmXbasMjPp2OxXVHda1WGgDGBNt/OwYLbruuqJNcxRaSVSiA71I4YOA+JwOFq0EFo5X2aYIy2TeB7bU9E8/mPmAwkPzukeeK5J83H+4yyojYAceF1uyKF6VveKu49WOlSj2fLkuGtoBEGrZywMjL4lqVFHGfbxfX9goOhSlN/35Lu1F9HSX7ZbzuTSqET4naAXhIkj8suyFbfG4uj2NnACcadx7K5q2HHakHsJd0k1pavjIb5roSgHYA5WcXzhJAT8hpp8J5c/UlgVIFQPTEPHd83MPGZjYdfHKm/9wWdavI9kPcC5XYGllaOK1M5a1V+uIRWlXow60FemXGmh7RtorzShkzQzVz1t5kg97jBi7W5INdNafmcStPEgT6AbOXOVgG1GABp1zxWtcZRwBd8PBa2XDlXspCpK/OFd+yWdfTaZL2a8jOBSxgpRozndpOE1hrcwFS
+ rdXv6K1G
+ NlFq8KW0hAUtPuyChbg60k3ZrjjFFDdniYhaOkKeKjWhLQNlPjeGhQ/GdvvDEnwxWJpHaacTMeihSziTBbw+a1DfYIL4IfQJfCmBdzuVcNplSHHKmVEdveyNDMvXdPN7MO6mx0rjEsZqWsxs9u2Ieoku5YF+JlSFqLU32X37tO/V3827SWgBjOLK/hG02hvoqVmaaJlk//3x3ZJgOYBtAS551ZcwAr7eY2jR1sESs8XIFimU8W1hS/Mu2j5cLecY5NetwXRWtkiXuEFHIEY9SWXX57fxDPQ98CB0WpqmuyoGs41FMRoBqUphHMN9n8/d3t7FrV+XVysX7gBt5tyGeQYCKRzt+ubNdF1IWn3jXEndaW0SkG6/n/hdwOgEtg7LaaMsHJjXeKu70Maz2GidZj4FuTGYThOaMMbGrft2nJfwFZTwsRpww/OMPjBfCMG79m/CJ+vLmIZGEqg1UNK4rQGXgPghg/YIL7+WfDvVs8KINy6cBD5LhbHLFbPqIWKbFvZ42iFxRmw8kFD+lw6ixrRf2G8QNbcl1P0HTwJCT+5f+fKe1Uq7o3rsgzGjoajATeFMS1T3sQKWCb81vUlQy+Sxy6gSANBuntNesLG69UTVGZmKj+EOV/gZiHlZW488a56BowSX48MSVWx4OZD6cggpvNDQsBUGRGchWAuidhGWVMf4Rqyxdbu+NxLhvjhOxVMrYm58z8msE0y82zt43tH1LBZJsDAlJwb01YLN2zjZBLsSB4TnTD8WPD9bGb2GpjVmWqURlNOEsInopyy6NBRYuUuClUd/lt9GLJoELnDl8mrzXiSUnYH0M8SqLimhJnCO9l4CYCNgg5M9zFSaxS3wBRtahN+vJyEjYI+dR/mZWk4KattWEpWc0P5byO5rSy53Hkr4gSCXTOnv7N296dXVnoM7E7ym6B283o1EQmyu1DEU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,181 +117,106 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm/slub: incomplete nr_empty check in rcu_free_sheaf()
-  bounces barn->lock
-- [Medium] mm/slub: flush and free excess sheaves while holding
-  cpu_sheaves->lock
-- [Medium] mm/slub: barn_put_full_sheaf() lacks MAX_FULL_SHEAVES limit
---
+When a CPU comes online, cacheinfo recomputes the data cache slice of
+every CPU sharing its last level cache and calls setup_pcp_cacheinfo()
+for each of them. That takes the pcp lock of every populated zone of
+every sibling, mostly to set PCPF_FREE_HIGH_BATCH to the value it
+already has. With Z populated zones, onlining the W CPUs of one last
+level cache one by one takes these locks Z * W * (W + 1) / 2 times.
 
-commit 59ae1aa418a20b92f7ca637d18544794465545a9
-Author: Junseo Lim <zirajs7@gmail.com>
+Commit 5cec4eb7fad6 ("mm and cache_info: remove unnecessary CPU cache
+info update") limited the walk to the siblings. To avoid the locks as
+well, compute the flag first and take the lock only when the flag has
+to change.
 
-mm/slub: cap the number of sheaves in each barn
+zone_pcp_update_cacheinfo() is the only writer of the flag after
+pageset setup. Its callers never run concurrently: CPU up and down hold
+the CPU hotplug lock for write, and the state setup holds it for read
+plus cpuhp_state_mutex. The free path changes only
+PCPF_PREV_FREE_HIGH_ORDER, under the pcp lock, so the flag can be
+tested without it. pcp->batch is not written under that lock, so
+reading it first changes nothing.
 
-This commit limits the total number of sheaves in each node_barn to
-MAX_BARN_SHEAVES (20) across full, empty, and partial sheaves.  When a
-barn is at the limit, barn_put_empty_sheaf() frees the excess empty
-sheaf, and barn_put_full_sheaf() evicts an empty sheaf if available or
-flushes and frees the full sheaf.
+Also add a lockdep assertion for the CPU hotplug lock.
 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 185f9ce61a5e0..d39054f6c79f1 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
+Signed-off-by: Evangelos Petrongonas <epetron@amazon.de>
+---
+On two 193-CPU arm64 hosts, each onlining 192 CPUs one by one after
+boot, cacheinfo_cpu_online() goes from 36 us to 31 us per CPU (median).
+That is 6.9 ms to 5.9 ms per pass of 192 CPUs, based on the cpuhp
+tracepoint times.
 
-[ ... ]
+On page_alloc/for-next I ran it in QEMU only, with lockdep: arm64 virt
+with 16 and 64 vCPUs, and x86_64 with 64 vCPUs sharing one L3. Both did
+offline/online rounds, x86_64 also a suspend test (pm_test=processors).
+The x86_64 kernel had counters added. In its first bring-up of 63 CPUs,
+zone_pcp_update_cacheinfo() took the lock in 145 of 6237 calls (103 to
+set the flag, 42 to clear it). After the rounds and the suspend test,
+with all 64 CPUs online, each flag matched a fresh computation.
 
-> @@ -3210,22 +3211,53 @@ static void barn_put_empty_sheaf(struct node_barn=
- *barn, struct slab_sheaf *shea
-> =20
->  	spin_lock_irqsave(&barn->lock, flags);
-> =20
-> -	list_add(&sheaf->barn_list, &barn->sheaves_empty);
-> -	barn->nr_empty++;
-> +	if (barn->nr_empty + barn->nr_full +
-> +	    !!barn->sheaf_partial < MAX_BARN_SHEAVES) {
-> +		list_add(&sheaf->barn_list, &barn->sheaves_empty);
-> +		barn->nr_empty++;
-> +		spin_unlock_irqrestore(&barn->lock, flags);
-> +		return;
-> +	}
-> =20
->  	spin_unlock_irqrestore(&barn->lock, flags);
-> +	free_empty_sheaf(sheaf->cache, sheaf);
->  }
-> =20
-> -static void barn_put_full_sheaf(struct node_barn *barn, struct slab_shea=
-f *sheaf)
-> +static bool barn_put_full_sheaf(struct node_barn *barn, struct slab_shea=
-f *sheaf)
->  {
-> +	struct slab_sheaf *evicted =3D NULL;
->  	unsigned long flags;
-> +	bool stored =3D false;
-> =20
->  	spin_lock_irqsave(&barn->lock, flags);
-> =20
-> +	if (barn->nr_empty + barn->nr_full +
-> +	    !!barn->sheaf_partial >=3D MAX_BARN_SHEAVES) {
-> +		if (!barn->nr_empty)
-> +			goto out_unlock;
-> +
-> +		evicted =3D list_first_entry(&barn->sheaves_empty,
-> +					   struct slab_sheaf, barn_list);
-> +		list_del(&evicted->barn_list);
-> +		barn->nr_empty--;
-> +	}
+An LLM coding assistant helped with the analysis, the code and the
+prose, and ran the tests described above under my direction. I reviewed
+the result.
 
-[Severity: Medium]
-Can barn_put_full_sheaf() starve the barn of empty sheaves by letting
-barn->nr_full grow past MAX_FULL_SHEAVES up to MAX_BARN_SHEAVES?
+Joshua Hahn's "mm/page_alloc: keep IRQs disabled across pcp refills
+and flushes" (20261209121436.2496758-1-joshua.hahnjy@gmail.com) does
+not touch zone_pcp_update_cacheinfo(); the two patches apply in
+either order.
+Shrikanth Hegde's cacheinfo series
+(20261127152242.306333-4-sshegde@linux.ibm.com) adds callers of
+setup_pcp_cacheinfo(); they are documented to hold the CPU hotplug
+write lock.
 
-Callers such as __pcs_replace_empty_main() invoke barn_put_full_sheaf()
-without checking MAX_FULL_SHEAVES, so concurrent refill recovery can push
-barn->nr_full to 20 and evict barn->sheaves_empty down to zero.
+Left alone: PCPF_FREE_HIGH_BATCH is still not refreshed when pcp->batch
+changes outside CPU hotplug, and the walks over the siblings in
+cacheinfo_cpu_online() stay quadratic.
+---
+ mm/page_alloc.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Once nr_full reaches MAX_BARN_SHEAVES, barn_put_empty_sheaf() discards
-every returned empty sheaf, while __kfree_rcu_sheaf() and
-__pcs_replace_full_main() miss barn_get_empty_sheaf() and fall back to
-alloc_empty_sheaf().  That reproduces the same sheaf_alloc/sheaf_free
-churn seen with cap=3D10 until allocations drain the full sheaves.
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 9fcba78650c7..98c1ded4db40 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -6483,6 +6483,7 @@ static void zone_pcp_update_cacheinfo(struct zone *zone, unsigned int cpu)
+ {
+ 	struct per_cpu_pages *pcp;
+ 	struct cpu_cacheinfo *cci;
++	bool free_high_batch;
+ 
+ 	pcp = per_cpu_ptr(zone->per_cpu_pageset, cpu);
+ 	cci = get_cpu_cacheinfo(cpu);
+@@ -6493,8 +6494,19 @@ static void zone_pcp_update_cacheinfo(struct zone *zone, unsigned int cpu)
+ 	 * This can reduce zone lock contention without hurting
+ 	 * cache-hot pages sharing.
+ 	 */
++	free_high_batch = (cci->per_cpu_data_slice_size >> PAGE_SHIFT) >
++			  3 * READ_ONCE(pcp->batch);
++
++	/*
++	 * After pageset setup only this function changes PCPF_FREE_HIGH_BATCH,
++	 * and CPU hotplug serialises its callers. The free path keeps this bit
++	 * when it rewrites pcp->flags, so test it without pcp->lock.
++	 */
++	if (!!(READ_ONCE(pcp->flags) & PCPF_FREE_HIGH_BATCH) == free_high_batch)
++		return;
++
+ 	pcp_spin_lock_nopin(pcp);
+-	if ((cci->per_cpu_data_slice_size >> PAGE_SHIFT) > 3 * pcp->batch)
++	if (free_high_batch)
+ 		pcp->flags |= PCPF_FREE_HIGH_BATCH;
+ 	else
+ 		pcp->flags &= ~PCPF_FREE_HIGH_BATCH;
+@@ -6505,6 +6517,8 @@ void setup_pcp_cacheinfo(unsigned int cpu)
+ {
+ 	struct zone *zone;
+ 
++	lockdep_assert_cpus_held();
++
+ 	for_each_populated_zone(zone)
+ 		zone_pcp_update_cacheinfo(zone, cpu);
+ }
+-- 
+2.53.0
 
-Checking barn->nr_full >=3D MAX_FULL_SHEAVES under barn->lock before
-evicting from barn->sheaves_empty would preserve empty-sheaf headroom
-while keeping the total capped at MAX_BARN_SHEAVES.
-
->  	list_add(&sheaf->barn_list, &barn->sheaves_full);
->  	barn->nr_full++;
-> +	stored =3D true;
-> =20
-> +out_unlock:
->  	spin_unlock_irqrestore(&barn->lock, flags);
-> +
-> +	if (evicted)
-> +		free_empty_sheaf(evicted->cache, evicted);
-> +
-> +	if (!stored) {
-> +		sheaf_flush_unused(sheaf->cache, sheaf);
-> +		free_empty_sheaf(sheaf->cache, sheaf);
-> +	}
-> +
-> +	return stored;
->  }
-
-[Severity: Medium]
-Is it safe to call sheaf_flush_unused() and free_empty_sheaf() here while
-callers still hold s->cpu_sheaves->lock?
-
-__pcs_replace_empty_main() and __pcs_install_empty_sheaf() call both
-barn_put_empty_sheaf() and barn_put_full_sheaf() under
-s->cpu_sheaves->lock.  Existing flush paths such as
-__sheaf_flush_main_batch() and __pcs_replace_full_main() explicitly drop
-s->cpu_sheaves->lock before running __kmem_cache_free_bulk().
-
-Running sheaf_flush_unused() and free_empty_sheaf() under that lock
-extends preemption-off latency across bulk slab freeing and nested
-kfree(), causes same-CPU IRQ or softirq callers to fail local_trylock(),
-and allows nested kfree() recursion across kmalloc sheaf caches while
-stacking cpu_sheaves->lock acquisitions.
-
-Since each helper discards at most one sheaf, returning the discarded
-sheaf to the caller so it can be flushed and freed after
-local_unlock(&s->cpu_sheaves->lock) would preserve that invariant.
-
-[ ... ]
-
-> @@ -6193,14 +6231,16 @@ static void rcu_free_sheaf(struct rcu_head *head)
->  		goto empty;
-> =20
->  	/*
-> -	 * Checking nr_full/nr_empty outside lock avoids contention in case the
-> -	 * barn is at the respective limit. Due to the race we might go over the
-> -	 * limit but that should be rare and harmless.
-> +	 * Checking nr_full outside the lock avoids contention when the full
-> +	 * list is at its limit. The put helper enforces the total limit
-> +	 * under the lock.
->  	 */
-> =20
->  	if (data_race(barn->nr_full) < MAX_FULL_SHEAVES) {
-> -		stat(s, BARN_PUT);
-> -		barn_put_full_sheaf(barn, sheaf);
-> +		if (barn_put_full_sheaf(barn, sheaf))
-> +			stat(s, BARN_PUT);
-> +		else
-> +			stat(s, BARN_PUT_FAIL);
->  		return;
->  	}
-
-[Severity: Medium]
-Does the empty-sheaf path just below this hunk now bounce barn->lock on
-every rcu_free_sheaf() callback when the barn is full?
-
-mm/slub.c:rcu_free_sheaf() {
-	...
-empty:
-	if (barn && data_race(barn->nr_empty) < MAX_EMPTY_SHEAVES) {
-		barn_put_empty_sheaf(barn, sheaf);
-		return;
-	}
-	...
-}
-
-When barn->sheaf_partial is populated by refill_sheaf_from_barn(), the
-barn can sit at nr_full =3D=3D 10, nr_empty =3D=3D 9, and sheaf_partial !=
-=3D NULL
-(total MAX_BARN_SHEAVES with nr_empty < MAX_EMPTY_SHEAVES).  Every
-rcu_free_sheaf() callback then passes the nr_empty check, takes
-barn->lock inside barn_put_empty_sheaf(), fails the MAX_BARN_SHEAVES
-check, unlocks, and frees the sheaf.
-
-Because nr_empty never increases, every subsequent callback repeats this
-failed lock acquisition.  Checking the total barn count locklessly before
-taking barn->lock would restore the fast-path bypass.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208140254.6380=
--1-zirajs7@gmail.com?part=3D1
 
