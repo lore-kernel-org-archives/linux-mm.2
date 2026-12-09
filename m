@@ -1,134 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F19CD606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 15:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90625606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 15:39:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fA9KI2oO
+	dkim=pass (2048-bit key) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=boER4Yan
 Received: by kanga.kvack.org (Postfix)
-	id 209F56B05B3; Wed,  9 Dec 2026 10:38:45 -0500 (EST)
+	id ABD9A6B05B0; Wed,  9 Dec 2026 10:39:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1E14B6B05B4; Wed,  9 Dec 2026 10:38:45 -0500 (EST)
+	id A94D26B05B1; Wed,  9 Dec 2026 10:39:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0F7216B05BA; Wed,  9 Dec 2026 10:38:45 -0500 (EST)
+	id 9ABE16B05BA; Wed,  9 Dec 2026 10:39:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id E11F26B05B3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:38:44 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id DF34C12041B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:38:43 +0000 (UTC)
-X-FDA: 85524852126.16.7073DC6
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 29ED01A000C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:38:42 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fA9KI2oO;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf19.hostedemail.com: domain of yphbchou0911@gmail.com designates 209.85.215.182 as permitted sender) smtp.mailfrom=yphbchou0911@gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6CDD26B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:39:22 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5EF0216042D
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:39:21 +0000 (UTC)
+X-FDA: 85524853722.07.5B7CCEF
+Received: from seashell.cherry.relay.mailchannels.net (seashell.cherry.relay.mailchannels.net [23.83.223.162])
+	by imf10.hostedemail.com (Postfix) with ESMTP id DF753C001D
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:39:18 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=stgolabs.net header.s=dreamhost header.b=boER4Yan;
+	dmarc=none;
+	spf=softfail (imf10.hostedemail.com: 23.83.223.162 is neither permitted nor denied by domain of dave@stgolabs.net) smtp.mailfrom=dave@stgolabs.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796830722;
-	b=7a4XUmWyyV5jAEFQ8TIFFW9EfsVf9E9h5gi7xJvlYEZoWARZj7hLjA224hZFaKMrLtFiar
-	3uqyePhl/Z4J5NLRO3eQ05RZaJErcuHgQFD/4QfStIWPPUYL/GU6MV1uJ7eE8J6CD1nRKY
-	o5VBSQ4L+bkJLheQvKcUaNjxllIa4xw=
+	t=1796830759;
+	b=mfpmHFt1e7kBtPzT1svwdJHT1BP2nalqMpa4DUFgDf5qJdsZXWEJlVh94Vgilu0NzPgO5L
+	ZPgtASipikEwY9kEzySkAm2YGfUIP+3aht2TelqTaCBdHWS8eCI88BtiXBfHB962SfTw+A
+	wTNqzXP9dt20V8OrsZmwry5e0GDovXk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796830722;
+	s=arc-20220608; t=1796830759;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=sSRwRUfKq/6N6xTGuzBd5r/p4YtwmHzwaVbm+zp7n1c=;
-	b=yY4RM2PZkwpckFAxq5/rSQRdjo1LsppzMNce0PPXAEBnEj/PmuE2zJjg56YRcd89PH0fOu
-	UJqWOMs2u/kDL8vj4EUpujqXzu2rKQyWh71xyGfcwXuSpA2ivRjMlwKpeXxW9UgCzQ85Cc
-	PyXV/4euxnkR2MgApwh0ZzGW0gcRQqY=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=7dsCm563CJsvW1D3SZ0yjQGLEUcmHVeTe1EiZUwPEnc=;
+	b=dlj3Ya30kjoEKWhe0iTYnvxVrl8l6sPt+vRZRpoxtyq3lxRYXlA1PwQY7s6wqyiEDfH8D1
+	UUEuvQxujVEbtYwyB23B27OTtemuDD2kPKv59ZD/qHnYYD3a+FSbpNhoNATh0fCd0n55D5
+	LRbjo7MP/T5U36ZhsALK3ZkJeg88wcg=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fA9KI2oO;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf19.hostedemail.com: domain of yphbchou0911@gmail.com designates 209.85.215.182 as permitted sender) smtp.mailfrom=yphbchou0911@gmail.com
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1525052a1so483355a12.2
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 07:38:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796830721; x=1797435521; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sSRwRUfKq/6N6xTGuzBd5r/p4YtwmHzwaVbm+zp7n1c=;
-        b=fA9KI2oOBtfffFA2HGHLmBS5lzieVxgCnf4egOKesweMBzjYzrRduKEIWJeJQYkdB1
-         mrlDR7qVwo71O8VQxot8V/C7DhD6rNCIctr0Aygp7J8VC1jwwF1WE1yPz7OWXSw81S8b
-         5hc2pFULpz/2AelUI6qME2w1AsWULJ5wjIdcLxLCLYzTFAcjok9TMoWMvFqLDh0Zu9Gu
-         ep1KJXJIZc1nrcYdHMpTlB+2C7R1aHCYAq44/C0mRaHoZ+2YaRvpaXy7f/zSjOn3/8uj
-         vO1IpvN5l0KSkfW02acxrWRTpltuuo1IWlzJzAhF5jiVMiHsmx26X+pQv4KnWGwpxJ2E
-         mHdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796830721; x=1797435521;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sSRwRUfKq/6N6xTGuzBd5r/p4YtwmHzwaVbm+zp7n1c=;
-        b=uJs+E3UyupaBWp6YlSR2dUUfUREjCZoabx/GygUO4qof3VkLX28RD6StoOS32OfEi0
-         ia/LvPPC/Ooe6Qvk80hrq5GukbtXq+r5YwcGapr1kjtvRhRSDcY+RPyVhIE4w48CgcPn
-         UHoOIFNUlL8gjcD/7Whfpk1ccj9E552O5y66Hf5REAdYGBdAhzQSQC1vQmteCkhQiL6P
-         bfQRuQQU7XfyKg+/iS0WCxsj9rNX/XfSwP/Z6QjrzQKtUH6Yu2xSuHhv8jTZhHZfs9fm
-         2omapVf87r+RQUZWMFbdl9N2Ay4PPyutqoH7Yv3BnHE48LZIu32O7SE7/0XDT88aKDrB
-         IKPw==
-X-Forwarded-Encrypted: i=1; AL+hErELfKp8kt3x0Fvg+EfQ0h2uLoeyfwIcuPOumhT+uBTJF3hG7NQNzgvlbePY2mHCmAjBkROBVgLeBQ==@kvack.org
-X-Gm-Message-State: AB4q+uGGpkr4Ly0JO5pOKl04LcrRxAxJ7F5KOlxIV1W1np6EBpB0z3RS
-	DxTPc3CjDgA1FrNjiJc6s5eg0fzK84RY4IYMqcM4e+sp3mgIS6iq1FMLqXlQtz0d
-X-Gm-Gg: AZFdTZelwu+8Dfgw+Et8vgOiOqnRwutOGkx563yXU4oLCF8uijbj1X+aVVHRMXV/WZb
-	A/jfcTDAENJs6UtOSuTiq7Wdza2X6g3jnw3Js4z6f9i6R3jKMxio8JT3zyKG0OJlmFI7zBEdOC4
-	cf2OJBN/2D1kWTt2/XadWVIijo6MjD8RzQj2vak+2vQD5Gt2BY0rda+SkK01YDVh85BEjODhQm+
-	Vx/3tuZXrFgAwPcIeW/lFX/Vz7l49zuCIXKIm9ltZS0cVa4pmi/G4bUZFJ4v1x8TS9aDtFZPWsq
-	SZAmuXZOp8Zk1DjApOmMIsRqOu7GZ3FyRG/eySZWB5mmZfyoRaPGHKQIarkEl0DHEiGpoGZ3tXD
-	tDRp5VjslTzEg7AQ+8rg/zBnJFbeCAhd326vPfhx/YNAMdyQNxk4qdAQ4KRmKmnDU/+F9bS1WsK
-	dmnyDnwsPjcsQ5dyaC0dU43G2cQp1TsF/6JSuihFGD3/Fta1XhJ0qpEjK2HYERGZdrfm9SAI62a
-	lQv36qNpFqIRY/jvWL3V39UZyz/vYJc18cL6VNIlFI+d5qHmot/7rtp17mC9zFiMesBa6QjgA1a
-	rGvoDEvyheWPAvixsrYhymAxQXLaJmU5b9ycN+PsHJk8OrOOfUm1ugFU5OhXslJgwklsG0xq1mf
-	GcHDMr6HpXf0g+l83N3urQVUul6mJRSvw/ano2ueJrQ==
-X-Received: by 2002:a17:902:d546:b0:2f0:22b2:bfe2 with SMTP id d9443c01a7336-2f42c536593mr32502435ad.31.1796830720715;
-        Wed, 09 Dec 2026 07:38:40 -0800 (PST)
-Received: from cchengyang.duckdns.org (36-226-209-114.dynamic-ip.hinet.net. [36.226.209.114])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f7610sm18978125ad.63.2026.12.09.07.38.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:38:39 -0800 (PST)
-From: Cheng-Yang Chou <yphbchou0911@gmail.com>
-To: Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	x86@kernel.org,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>,
-	chengyang.chou@mediatek.com,
-	Cheng-Yang Chou <yphbchou0911@gmail.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH v3 mm] mm/fake-numa: map each CPU only to its own node
-Date: Wed,  9 Dec 2026 23:37:22 +0800
-Message-ID: <20261209153749.15475-1-yphbchou0911@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	imf10.hostedemail.com;
+	dkim=pass header.d=stgolabs.net header.s=dreamhost header.b=boER4Yan;
+	dmarc=none;
+	spf=softfail (imf10.hostedemail.com: 23.83.223.162 is neither permitted nor denied by domain of dave@stgolabs.net) smtp.mailfrom=dave@stgolabs.net
+X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
+Received: from relay.mailchannels.net (localhost [127.0.0.1])
+	by relay.mailchannels.net (Postfix) with ESMTP id 558D462C51;
+	Wed, 09 Dec 2026 15:39:16 +0000 (UTC)
+Received: from pdx1-sub0-mail-a250.dreamhost.com (100-96-10-35.trex-nlb.outbound.svc.cluster.local [100.96.10.35])
+	(Authenticated sender: dreamhost)
+	by relay.mailchannels.net (Postfix) with ESMTPA id C00CC62AC6;
+	Wed, 09 Dec 2026 15:39:15 +0000 (UTC)
+X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
+X-MC-Relay: Neutral
+X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
+X-MailChannels-Auth-Id: dreamhost
+X-Duck-Squirrel: 67b7738350117a78_1796830756053_798875340
+X-MC-Loop-Signature: 1796830756053:867202123
+X-MC-Ingress-Time: 1796830756053
+Received: from pdx1-sub0-mail-a250.dreamhost.com (pop.dreamhost.com
+ [64.90.62.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.96.10.35 (trex/8.0.2);
+	Wed, 09 Dec 2026 15:39:16 +0000
+Received: from offworld (unknown [76.167.199.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dave@stgolabs.net)
+	by pdx1-sub0-mail-a250.dreamhost.com (Postfix) with ESMTPSA id 4jl0PZ3WYYz105H;
+	Wed,  9 Dec 2026 07:39:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
+	s=dreamhost; t=1796830755;
+	bh=7dsCm563CJsvW1D3SZ0yjQGLEUcmHVeTe1EiZUwPEnc=;
+	h=Date:From:To:Cc:Subject:Content-Type;
+	b=boER4YancOoiIxx4gYQOjU0TcaRz+5kswNCGlPZp+zJH8+VLYs+2j2cQ92yYAfSId
+	 u+lXOw+6C6Bsa1MCSAmptLw6VqwojVA65GSh7vwnuc0hLuWzN8mnTrWq2R2+QHuRWu
+	 iUUfbEKX0W1/o6fNtBU3ALmUQ2p0lJiN8LeIjnzQIVX7ZSH5jXhmsd35L7Uwdxip+0
+	 30eD4q5L2Uf7HsoQgpEwsIgje62Q/jpi0eZH1qkuZfWsdbUyuQz/dHLfrwCfaHXzQX
+	 SGBDcsasGg4reI3rJRgOMK3+OicVRFphzO9Mivk5QbxYocI98F4HzqwtNM5Txbb5QZ
+	 ZHCrxXjIdLC+g==
+Date: Wed, 9 Dec 2026 07:39:11 -0800
+From: Davidlohr Bueso <dave@stgolabs.net>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: David Rientjes <rientjes@google.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Kunwu Chan <kunwu.chan@gmail.com>, SJ Park <sj@kernel.org>,
+	Fan Ni <nifan.cxl@gmail.com>,
+	Frank van der Linden <fvdl@google.com>,
+	Gregory Price <gourry@gourry.net>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Raghavendra K T <rkodsara@amd.com>, Bharata B Rao <bharata@amd.com>,
+	Wei Xu <weixugc@google.com>, Xuezheng Chu <xuezhengchu@huawei.com>,
+	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
+	Zi Yan <ziy@nvidia.com>, Lian Wang <lianux.mm@gmail.com>,
+	linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+	linux-perf-users@vger.kernel.org, damon@lists.linux.dev
+Subject: Re: [Linux Memory Hotness and Promotion] Notes from December 3, 2026
+Message-ID: <20261209153911.ri6bt5hhdmnetwu3@offworld>
+References: <d229982e-2d9e-6a05-daea-935c39ecb350@google.com>
+ <20261209054944.88433-1-ravis.opensrc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 29ED01A000C
-X-Stat-Signature: tjo6dsh9gy7f39b3hdfpc3n6ko5kkhx5
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261209054944.88433-1-ravis.opensrc@gmail.com>
+User-Agent: NeoMutt/20220429
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796830722-468492
-X-HE-Meta: U2FsdGVkX1+67ai7tKVeKPtbPpO+PeOqHp2+mjOm33Kql+3g58G5h2gx2JIib0UhQ+PTwcastO/20Kzn7Pxc/4+59nA5v2oKeBaghJuGBYqpuG4Al+WfhLgsfOEB5lFceZAk5Ee4vdiykE2Nilm3Mjfbxct+Ev38ajuyAWbEMRlaYEVUm8nutZ+5j2exA6Iud3snM7nA47qRMKH7tQpq4Tdl3DnwYWy+5Jt+qeIYmyu/2Dg51gLkGv8nTii83NtMtPHTLcRIK6aotWM6iMrbaN7Qz+xIP6MPp5a4a44hgInMaAE3M3T6rANlbBnZvaSy/mF9KoNE2N+YaVqo18OXssTMmyq79hTuY/2anI16VMnaKDL88az0TCiS+eCvmMC5+KxfON5ochyVukZ75c71P7QFqaw9vKmZ0rfl+dQhYisxJL18Rn8YWnsyU7EAl4aoPRvxT1aliYeTWYRmPnzcmcgR1uLDarIWG8SVSKInr6nzdewmPSfoxJTxPt2uUQh5u8uGW6Zpi9cc5MyznpTfKt91c81kOMQeaMfdxPyQDUPfdl314+CSYNrk/aE4nARxsgWmBEHoamLIIufgksjCPB06ZDZwwnrtLDHJYWXSUvR6lmtwHzUzIFY78rUVcA/LPmKeTLwmBjcvugusAzQGNQ7hs1T8xEYsGj5Sr+nhRT3V6MjqhcIrNv2RLa9PREyebUKvTqMXVqconVkeuBSRdSTONAHvU5GyjHrd+CNp7ly7GyfwwWPTUSJItGY0msrmxTtxHfQuRtVQ/YMoD/98B4nejYoSwmv7fHA1RBRGuKWENyBaXcqcGmqL3spXdAstDXdFOxmdQuX8Q6xfmz5zx3tFeEM8j4Lz+G0lVPc0o3A5KzZknXNGpIObYJyXFJGdtLleerAjjuQKuZJxHSJqszInMzYdn5vFxT9ovKSfoxPmdPtOIR4oYOIeibQzCggCY9Ldzufq1Gw7vN/menx
- Cv2EKByv
- KQxNUlcvXbjOTx5WBpHcQtR03/zfzxv56M/dl4ICmI8rOqPCjpFGCXyNwLPTkWMr1zt4IobaL53eQFb2Iq//sBwKn6k3rhFKV2bjwz1uN4XjAnvmrH+YmoY3ofwCvojGj4qvXP53XW8otHnhNMqR0v8RpGb6pEU96Jj+ICwGdKhasSCpVM4WrmVAqbfQ07Uf8/em/8tlO/OAL5gFS+TmZg87u59DMWkOAIZIw+j6r6jU6On80zoQbk6AWwWXj5HbuvKEta2G45i7NOFyI1XYBsr46BUsvz864Spej6Dbt7ShEWaj5mRWORtJl4gJRzv+HOekYgNnYynonXuwmJv0+iiAE2rnKXPhH9WnrRfmTw8x7HRvyTd/hhZsb28Bxr/m9Jga0kF3lXh/W71X+E/8lHQnoQ1fG1BJuj4K9nJBOq2Z721+oO/Aqb6WUCM6rQUcqdCHYA/5x2cSN6nmxDDhkP6vmdxt26AHLz13ayemnaeePExjLkxz+8SMZuqNTFfzTbVGxtM3q7Zj0tj/+B/qPp4FBlurBcp9NcT5g0fxWO/WMw4E286tKNT3iNm/BcJVRwrF/CwE9Ztp4KZ8r52koE299C1MUIhweIHb4qq1f9kCehaGBAln60icg/EMmhvUGby2rMj8iBVHa68dkmkVKAsZyjbPaB/pIjtlbeA3BZO2Sui8mNbdQ48uiVw==
+X-Stat-Signature: ch9okqe14qjkiccayiz86d8zmcnbmdbe
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: DF753C001D
+X-HE-Tag: 1796830758-410260
+X-HE-Meta: U2FsdGVkX182mRS/tEJYoZNfXAx5k7gQDiZEIVq4lKHR3T2Ia2RTqlv85mqH4hAI59I3XqdxPAj+30iJ9r3bLsiwK1lfuALXW7cebAZl3xWiqRxYz2stga3I1XjDmJtCMO2MIS6rsROXHlfRHK7mq+1lVpjEE8GqPIuOGctjNgtcQdJce9f6oSU5+V9MvTzg//xlHs5Z/Gr90e6roV43C+wqh0Q6NCspABaM7QVLf3hKSy8hewtJyImaA7ulEVIBmOLidIVzYOxaj2qjLLbAT25KRv7WU40BTtylk/vOSPkcPkfuaOCWlOCC6zfPpvk1ft+20Y1Fz31sJtOAXYeViJypfpkx4q/KnAXiAp3gen5JTUHN7xYSa5VuZlGXIO15Ii28VTSu0yFSnEbkeuEPVTdapXwG347keP6dw+iWgDcMZmoj2G/Ct09fHW9bgKR/2lmOHvLzvjgF97mkwCOCU7ME1wevK+/Tpohq/TwjWmPtVz/wEwVUbHV7ILSEZEKrJHZck2Gwc4LvJopXZ+AlaO2hIKcYYturegDfs+Uj5PIk1SonsJSNM1XeOZncL3t88ndBb6kV+zpl1rX9K9IkJ/Alg11HIbrwp4e+YwKD1qE1bpLb3Uih8aIsSGT7sI962x80w+RgKtE3b60p4ZKTaSx34SxCtC8ftvacNdxaosV1wXF1D6IBHsY4M33Tjmt0LvfL+M99VXek1EBOJFeh2mJlsdaqiWQC/lPKLJZYIRd+2hOrbJfSPpDuOa8Dzs6Y02hlA0o71SrWlCqmp3dA2ykvuYnphkQwUqBgn9na22iH+5UjQ3AIeyhjsIsvqeB4fbRhNLxFexOdcOT8Y6lrw4PeMXmt+E8oUHSKLR2X9evvYWWfWjshhfYLTw1YRUoz5sfGjGE2fu+o6V7b9lcdtwj2tDnbjhWVs/hcO8cCvIXbp0o0v2aH43a9+IvDSEN9R0ZcMRi4o8Xvj5DMPqB
+ piyruwLx
+ YMAGy2aEU/e8NIGyQjNoCwQKo3ESrwjQ8/uVS1ApXpBhMhkWgZfECU9vyyRGP0AvfIiUJprH7+z5nbn+o8bKfjRYKnbFguBCt29KtaEv1wN5SQG13WCRh04NJJ5Inrh5f4UAzdvlWYyFu0EfeYSEDm2fwk6R3QvN04IW0Z7pFAlr4pW7Bk9Q21DBx7WPROp9Pfx1lUsgz8COHuDD/o2emTvdg7dLxEfpwala2eAPkEcOf54/JfmC4wM8ggqK6CSozWeCT6pkBxsgMF9liaY/tGoQZhsdou7pmEEaZcWVIIhZ0AYamGo/rcq0czwbn/jiHQeURNX5+2iMuwICHTzi3eCzFO07Oh4YGRwukak/rv+aCha3GbaeC0J/Du5Y2bSzL41spuvo1UbfmJbVP8HEQS8kEAEQX4UF4RgYTLF/xuQb6R0PunXYqtB/hIfH3k9SiYO8GCQkbDIlZvrlx/s24nVn6HaeIF5hos466n49GDnJwsrV7fyhPPrhwCc+8ySFyR07H53UrczoWLNVQ1OkXy20gtA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,232 +128,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With numa=fake, numa_add_cpu() sets a CPU in cpumask_of_node() of every
-emulated node on its physical node, while cpu_to_node() returns only
-one of them. On a Raspberry Pi 5, whose firmware adds numa=fake=8 so
-that memory can be interleaved across the emulated nodes, all eight
-nodes list CPUs 0-3 and have N_CPU set, but cpu_to_node() is 0 for
-every CPU.
+On Tue, 08 Dec 2026, Ravi Jonnalagadda wrote:
 
-No real topology puts a CPU in more than one node, and code that walks
-N_CPU or cpumask_of_node() expects them to agree with cpu_to_node().
-For example, sched_ext tracks idle CPUs by cpu_to_node(), so the seven
-other nodes can never have an idle CPU even though N_CPU says they
-have CPUs.
+>On Fri, 4 Dec 2026 16:11:12 -0800, David Rientjes wrote:
+>> Davidlohr provided an update on integrating the CHMU driver with
+>> DAMON, noting that the CXL portion is complete.
+>
+>Hi all,
+>
+>Two questions before the next meeting, so hardware-sampler work
+>converges on one shape rather than branches.
+>
+>- Davidlohr, Jonathan: in the CHMU driver you plan to post, does it
+>  still deliver its records through a perf AUX buffer, as Jonathan's
+>  driver does [1], or does it move to a different interface? With a
+>  port of [1], Kunwu and Lian's perf AUX API [3] and Kunwu's DAMON
+>  AUX backend [6] on top of my DAMON series [2], the reference in
+>  [4] already delivers CHMU records to DAMON through perf AUX.
+>  [4] combines those pieces in one kernel tree with QEMU CHMU
+>  emulation, as a reference the two shapes can be compared against.
 
-Set a CPU only in the cpumask of its own node, the same as without
-emulation, and drop the code this leaves unused.
+Thank you for sharing the links, I have been working on top of [7],
+but extending it accordingly for chmu (ie weight/count factor). I did
+not know of the existance of [3] (and I see the appeal of one path for IBS,
+PEBS, SPE and CHMU).
 
-On that rpi5, node 0 now lists CPUs 0-3, nodes 1-7 list none and has_cpu
-is 0, while the interleave policy the rpi5 kernel sets still spreads
-memory over all eight nodes.
+So for the CHMU integration I'm working on, both. Userspace keeps getting
+the records through the perf AUX buffer, same as Jonathan's approach.
+What changes in my approach is is underneath the hardware control (config,
+enable, hotlist read, interrupt) is split out of the PMU into a small
+per-instance core, and the PMU becomes one user of it. Then other kind of
+user is an in-kernel client, which gets the hot units as HPA ranges with
+the count the device reported for each.
+      
+The DAMON side is such a client. Instead of using perf, it reads the
+hotlist from a kworker, at the interrupt or by polling for devices
+without one, and pushes each range into SJ's report queue with
+damon_submit_report(), with a count added to the report. A DAMOS filter
+then lets a migrate_hot scheme act on what was reported, and under a quota
+that cannot take everything it takes the higher counts first. There are
+no perf core changes.
 
-This changes what numa=fake looks like. Each CPU is only listed in the
-node cpu_to_node() returns, and the other emulated nodes become
-memory-only nodes. Their cpulist in sysfs is empty, they are no longer
-in N_CPU or /sys/devices/system/node/has_cpu, and binding tasks to them
-by CPU, with "numactl --cpunodebind=N", no longer works.
+The reasons I went that way for CHMU:
+   
+    - The device already did the aggregation. I want the count and the
+      unit's range to reach the policy, because that is what a CHMU has
+      that a sampler does not.
 
-Suggested-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
----
-Changes in v3:
-- Spell out what changes for numa=fake users. (Mike)
-- Rebase on memblock/for-next. Drop Patch 2 of v2, which is merged.
-- Link to v2:
-  https://lore.kernel.org/all/20261201091829.16311-1-yphbchou0911@gmail.com/
+    - Interleaved regions. A unit of one device is not one HPA range
+      once the region is interleaved, a 2M unit on a 2-way region is
+      hundreds of ranges, and each has to be found per record. Your last
+      commit says interleaved regions are not handled and the records 
+      keep the DPA, which the backend then drops. My series has a DPA
+      range to HPA ranges helper in cxl/region that does this in process
+      context; it would fit on the drain side of your path as well afaict.
+      
+    - When the consumer cannot keep up I want the reader to slow down and
+      the backlog to stay in the device, tied to the scheme's quota, not
+      to a buffer size.
 
- arch/x86/mm/numa.c         |  4 ---
- include/asm-generic/numa.h |  4 ---
- mm/arch_numa.c             | 26 ---------------
- mm/numa_emulation.c        | 67 ++------------------------------------
- 4 files changed, 3 insertions(+), 98 deletions(-)
+I hope to post my series in the next few days - but getting real testing
+on a device with CHMU like I did for the pghot experiments might take longer.
 
-diff --git a/arch/x86/mm/numa.c b/arch/x86/mm/numa.c
-index ced66e68a68e..55d0fe9cd0b2 100644
---- a/arch/x86/mm/numa.c
-+++ b/arch/x86/mm/numa.c
-@@ -323,7 +323,6 @@ void __init init_cpu_to_node(void)
- 
- #ifndef CONFIG_DEBUG_PER_CPU_MAPS
- 
--# ifndef CONFIG_NUMA_EMU
- void numa_add_cpu(unsigned int cpu)
- {
- 	cpumask_set_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
-@@ -333,7 +332,6 @@ void numa_remove_cpu(unsigned int cpu)
- {
- 	cpumask_clear_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
- }
--# endif	/* !CONFIG_NUMA_EMU */
- 
- #else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
- 
-@@ -393,7 +391,6 @@ void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
- 	return;
- }
- 
--# ifndef CONFIG_NUMA_EMU
- static void numa_set_cpumask(int cpu, bool enable)
- {
- 	debug_cpumask_set_cpu(cpu, early_cpu_to_node(cpu), enable);
-@@ -408,7 +405,6 @@ void numa_remove_cpu(unsigned int cpu)
- {
- 	numa_set_cpumask(cpu, false);
- }
--# endif	/* !CONFIG_NUMA_EMU */
- 
- /*
-  * Returns a pointer to the bitmask of CPUs on Node 'node'.
-diff --git a/include/asm-generic/numa.h b/include/asm-generic/numa.h
-index e063d6487f66..f7397c158860 100644
---- a/include/asm-generic/numa.h
-+++ b/include/asm-generic/numa.h
-@@ -49,8 +49,4 @@ static inline int early_cpu_to_node(int cpu) { return 0; }
- 
- #endif	/* CONFIG_NUMA */
- 
--#ifdef CONFIG_NUMA_EMU
--void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable);
--#endif
--
- #endif	/* __ASM_GENERIC_NUMA_H */
-diff --git a/mm/arch_numa.c b/mm/arch_numa.c
-index 940e6d5f0023..0388b50bad63 100644
---- a/mm/arch_numa.c
-+++ b/mm/arch_numa.c
-@@ -59,7 +59,6 @@ EXPORT_SYMBOL(cpumask_of_node);
- 
- #endif
- 
--#ifndef CONFIG_NUMA_EMU
- static void numa_update_cpu(unsigned int cpu, bool remove)
- {
- 	int nid = cpu_to_node(cpu);
-@@ -82,7 +81,6 @@ void numa_remove_cpu(unsigned int cpu)
- {
- 	numa_update_cpu(cpu, true);
- }
--#endif
- 
- void numa_clear_node(unsigned int cpu)
- {
-@@ -332,28 +330,4 @@ u64 __init numa_emu_dma_end(void)
- {
- 	return memblock_start_of_DRAM() + SZ_4G;
- }
--
--void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
--{
--	struct cpumask *mask;
--
--	if (node == NUMA_NO_NODE)
--		return;
--
--	mask = node_to_cpumask_map[node];
--	if (!cpumask_available(mask)) {
--		pr_err("node_to_cpumask_map[%i] NULL\n", node);
--		dump_stack();
--		return;
--	}
--
--	if (enable)
--		cpumask_set_cpu(cpu, mask);
--	else
--		cpumask_clear_cpu(cpu, mask);
--
--	pr_debug("%s cpu %d node %d: mask now %*pbl\n",
--		 enable ? "numa_add_cpu" : "numa_remove_cpu",
--		 cpu, node, cpumask_pr_args(mask));
--}
- #endif /* CONFIG_NUMA_EMU */
-diff --git a/mm/numa_emulation.c b/mm/numa_emulation.c
-index d79b5e42b541..c0094808285f 100644
---- a/mm/numa_emulation.c
-+++ b/mm/numa_emulation.c
-@@ -366,10 +366,10 @@ static int __init setup_emu2phys_nid(int *dfl_phys_nid)
-  *   are mapped to physical nodes and match the actual distances.
-  *
-  * - emu_nid_to_phys[] reflects how emulated nodes are mapped to physical
-- *   nodes.  This is used by numa_add_cpu() and numa_remove_cpu().
-+ *   nodes.
-  *
-- * If emulation is not enabled or fails, emu_nid_to_phys[] is filled with
-- * identity mapping and no other modification is made.
-+ * If emulation is not enabled or fails, the NUMA configuration is left
-+ * unchanged.
-  */
- void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
- {
-@@ -548,65 +548,4 @@ void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
- no_emu:
- 	memblock_free(phys_dist, phys_size);
- 	numa_nodes_parsed = physnode_mask;
--	/* No emulation.  Build identity emu_nid_to_phys[] for numa_add_cpu() */
--	for (i = 0; i < ARRAY_SIZE(emu_nid_to_phys); i++)
--		emu_nid_to_phys[i] = i;
- }
--
--#ifndef CONFIG_DEBUG_PER_CPU_MAPS
--void numa_add_cpu(unsigned int cpu)
--{
--	int physnid, nid;
--
--	nid = early_cpu_to_node(cpu);
--	BUG_ON(nid == NUMA_NO_NODE || !node_online(nid));
--
--	physnid = emu_nid_to_phys[nid];
--
--	/*
--	 * Map the cpu to each emulated node that is allocated on the physical
--	 * node of the cpu's apic id.
--	 */
--	for_each_online_node(nid)
--		if (emu_nid_to_phys[nid] == physnid)
--			cpumask_set_cpu(cpu, node_to_cpumask_map[nid]);
--}
--
--void numa_remove_cpu(unsigned int cpu)
--{
--	int i;
--
--	for_each_online_node(i)
--		cpumask_clear_cpu(cpu, node_to_cpumask_map[i]);
--}
--#else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
--static void numa_set_cpumask(unsigned int cpu, bool enable)
--{
--	int nid, physnid;
--
--	nid = early_cpu_to_node(cpu);
--	if (nid == NUMA_NO_NODE) {
--		/* early_cpu_to_node() already emits a warning and trace */
--		return;
--	}
--
--	physnid = emu_nid_to_phys[nid];
--
--	for_each_online_node(nid) {
--		if (emu_nid_to_phys[nid] != physnid)
--			continue;
--
--		debug_cpumask_set_cpu(cpu, nid, enable);
--	}
--}
--
--void numa_add_cpu(unsigned int cpu)
--{
--	numa_set_cpumask(cpu, true);
--}
--
--void numa_remove_cpu(unsigned int cpu)
--{
--	numa_set_cpumask(cpu, false);
--}
--#endif	/* !CONFIG_DEBUG_PER_CPU_MAPS */
-
-base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
--- 
-2.56.0
-
+Thanks,
+Davidlohr
 
