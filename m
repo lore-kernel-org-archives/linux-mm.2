@@ -1,81 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19D36606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:13:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5BFB0606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:13:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hq2VWC8r
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDJepBPr
 Received: by kanga.kvack.org (Postfix)
-	id 470216B05B5; Wed,  9 Dec 2026 04:13:20 -0500 (EST)
+	id 7320D6B05B8; Wed,  9 Dec 2026 04:13:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 420636B05B6; Wed,  9 Dec 2026 04:13:20 -0500 (EST)
+	id 693716B05B9; Wed,  9 Dec 2026 04:13:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 30FC36B05B7; Wed,  9 Dec 2026 04:13:20 -0500 (EST)
+	id 5A8FD6B05BA; Wed,  9 Dec 2026 04:13:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0B3836B05B5
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:13:19 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 62CC91A02C3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:13:19 +0000 (UTC)
-X-FDA: 85523880918.02.59EF3D7
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D1C736B05B8
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:13:55 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B1BC9A7D39
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:13:54 +0000 (UTC)
+X-FDA: 85523882388.12.1A72DEC
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 9587FA0017
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:13:17 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hq2VWC8r;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf06.hostedemail.com (Postfix) with ESMTP id E696918000E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:13:52 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hDJepBPr;
+	spf=pass (imf06.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796807597;
-	b=096/atjoZ1f9GJZdXd9J9XoiJx1ES61CGdcz2/WI9kjEeYl7KJWm4oL1jWnCK6ZhRTitLS
-	9SCC7E+WW4h8GjK1/cuB+pByQXCegCJl1+qLvYG856b8oqFbBY4oL9TfGWeOfArkFq6tvG
-	c6hnOHVhdWeKWWM77Q9UsaUE/x4HVH4=
+	t=1796807633;
+	b=1MH160wYllMY6LZ/bkXxuKUSCkc2aM1n/udy7CU7H6XhbmTKqQbacCx+TVUqoMNzdXf877
+	h4O3SG4F7iXUTeFFukMJ3ToDRDMMbRNBdlo9Dp60YUaYadqMchfRsAZnfIXcz5PupDIiFY
+	LdjBzKtJL6gQMehTN9ILg5Xkf5AlvxA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796807597;
+	s=arc-20220608; t=1796807633;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1kc3aWYXLStoHKZ/NQutVny8lrhEcAfsIaJ0DCjZPhQ=;
-	b=uBUnKM5WqxNn9ouBEMBKdYYQBZ60YbXJUDf4LA8jLS9Lgz+nZ7TNo0YMep89Qcdn8ZqIe7
-	DeuWcMz1MABBvgWSmCYdYS7G2DFGNqjzSLDGsgxEIFYaB+yU+kJwLoDR2I27d1BAwlsHNM
-	bf0AOw5wSgyswXQhPUoxhd/1jywVVrs=
+	bh=iGH8JIRWEm6apkHBV9iYGtvpY9L7ibxfSGFFapsO2r8=;
+	b=LspYjSKzklv+Azq8bSxT2HFGMYaSez4foePPXFphc1lcKqK3WWOkFKH8WhYdu3gKhSx+od
+	Ni49fUE32axdK8DjHw0oPZBbAq+HonF09FaodMJjumoI/0nQe9yV//41vlf8PI0SkpzBBy
+	GXMFZxLN+7RAFgF8QKWvZCnezYv8Ne0=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hq2VWC8r;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hDJepBPr;
+	spf=pass (imf06.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C61AD45209;
-	Wed,  9 Dec 2026 09:13:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1446C1F0092B;
-	Wed,  9 Dec 2026 09:13:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4A93044F51;
+	Wed,  9 Dec 2026 09:13:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB4BD1F0092B;
+	Wed,  9 Dec 2026 09:13:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796807596;
-	bh=1kc3aWYXLStoHKZ/NQutVny8lrhEcAfsIaJ0DCjZPhQ=;
+	s=k20260515; t=1796807632;
+	bh=iGH8JIRWEm6apkHBV9iYGtvpY9L7ibxfSGFFapsO2r8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Hq2VWC8rOU26n0a44JYZ954ZxJ9MPX6fa3n56meLspWxvWdd9W21hA8+cLKTVAyQy
-	 Hp6Le9fWEcm9jizbuOElenZHzUZFTavVffMu8VpfYB7AIZgbCOHbGTxFgkF15+zfJM
-	 dZX3/1ZL9H6g9BjVTgZ3A5waD4vhsjvAsqRCxcKbGZQNkpfJYFSqEELL1ToDHTZRIq
-	 nmDZu4pZkyLDn1PBVOrvOOrjEciH8mISz77E7GGmys9JwRBD6/Wx8AL1qJw/YiBV93
-	 g/4xIbD6t0YsyCtDmbP794aLwwSQ+iP9QEYf2TuOPTU1nZ/ssVkU8TdC0vi84YzDaa
-	 O0zbXC3BDYang==
-Message-ID: <3b270953-bbc9-4252-8d12-be24c89b75d7@kernel.org>
-Date: Wed, 9 Dec 2026 10:13:07 +0100
+	b=hDJepBPrOg363xee5SL5k0o8l5M/DAsILjMRDAzekXtjjIgYUgN2VYNsnty6IK6/k
+	 o+tOsvFRf7K7uPjpcYdo3/VTqm41EY7fwQ6vd65AIF+AqBpFz58FHOH6jrVWpS7FMs
+	 3O8ddeOjC4I997ciMIOZFP7sMlgo6O4pKNVdGpxp8eGU6rREYp8OWV8XTEnl5iiOi1
+	 V0Zo4fuGY9nIB4rQPhBvda8lGrdzZqgYvkoq6SLMrRweFXJJJObEapCl4joi9kZTAb
+	 1HOtN32K+2wWT+S1eFHuO8PKKeXz6CgBBpoej7D+pMe90LIrGXrMIAiChxuvnNVyfw
+	 YxRPOCFBiyCGg==
+Message-ID: <fbdc7b8e-f132-431a-b69e-e47114883c2a@kernel.org>
+Date: Wed, 9 Dec 2026 10:13:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] shmem: avoid materializing holes in private shmem
- mappings
-To: Baolin Wang <baolin.wang@linux.alibaba.com>,
- Chunsheng Luo <luochunsheng@ustc.edu>, Hugh Dickins <hughd@google.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Chunsheng Luo <luffyluo@tencent.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>
-References: <20261209081555.763924-1-luochunsheng@ustc.edu>
- <55082164-4fab-465d-bf48-ad57395b54be@linux.alibaba.com>
+Subject: Re: [PATCH] Docs/admin-guide/mm: fix shmem THP policy count
+To: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Zi Yan <ziy@nvidia.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
+ linux-doc@vger.kernel.org
+References: <06AECC7186CC8C70+20261209075345.1319618-1-zhaozhengzhuo@uniontech.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -122,21 +118,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <55082164-4fab-465d-bf48-ad57395b54be@linux.alibaba.com>
+In-Reply-To: <06AECC7186CC8C70+20261209075345.1319618-1-zhaozhengzhuo@uniontech.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: E696918000E
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9587FA0017
-X-Stat-Signature: qkps8ps7rmmwdarqorgq64tu53m8pkse
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: snqzgaxak8z8fgdryo6cn681ykemozpp
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796807597-162912
-X-HE-Meta: U2FsdGVkX1+gIf56OYr/MM6z26w9OIN1hjnToK8kAim08AqIpvnGuwy7qTOFWCwdLjBxrCnD7nbn35FKanWi/gWWPM5P7n1e5BW7EdFdMvdeydMCw1DcngpMZ7xGNU0m7quI9M2xV3LhLpH9vSVSZazzJBVtckdTD1g8iB6ix13eoMwQb2R+WWF00QCELfVPdrrEf3WuwsRCfulUHIvb5jkMyzx6mjr6SdVSfTWeR6WDJRfYqq8dpKp676rh7Y/lizjhBO8vFKnNZaw0E30VDANllFavWDdMHU3zUHMmNb9eovvZxW177e8xtzSqR+EBFmkpRJRiEU7Wp+OHi0jsei+5vb+ojIAgfc1IM8ElpsNNKvd7GJAfC62TCHUzgJsz4k8/izQhssBBpSBK2ZZ8uV82SzGuCRnTuaBw9wEk9k5b978cVsj2MXkZlOUqSYYFhy7fLBQrAwfjQBt1HtjulxGmTHOTJwf/k79kkAT5mTYKCNv19bJspAsbGVnf/exi9HWrcrpHL5XDhKuK4h1f8pj8LMpC/xT8GQoEw9iSRyIJHA/FPaeAO7SrycQaIeuyFCoegfWjcYFVS5cC0y9xsDVMiyVAxxo61O0wCvA0YrbLDoghYKugQKTgU7sGw9MJSCIdby4p2DBqv+xOpiC5X6TyNot9lWtFyIyZ+s8Wlp1l1CYxBH9mz83wgXPBIqnrh+cEwT2oXlsQuZEfUjInCNRHJ3hGpXNNnM5fyNe6Dhgu+9/NkU7CUHOi425mGj6xnfRRyJbnAN8WZwE4VJzmWd24cCr9Ij0HCKpkkPovg8lq66CJ51BkoklpxFqwILQISgdiTC5QW/z5umbEKsBjpceQSK35AG68v0S9QSRQ7lN7tW0xF+Va9gMX8rhvkZJiqqcGwv0n4nwUseSVyEH12XWLoTxHiNYlOB98uXMBv3rjj7loUKZjgTrfYZp/CqwWiQfN79TldGeeDOVwgWp
- 9QuRCAj8
- 6yfGUGSIazX4b+9mTa6BcApM0Wfk1ryw8u2stuNcFfKDNuOEeXTZzXwS1Llrg3ifapNFw/oqiwlhC7i23HtOOcl8O8WzCiUs30fbiF0R6RB+dZi/c2z1NIJXizbF5qnVQZASPfYb9mlW+zNz4d9mmVstizaNcTYIxm+bXutEOOMOioyMAqEO7s8fSdDm/IcYQdy1KKfD+azAYunvlhN/M+SmvB2pJbDpSC8+7nocnbCB1oi99o4uAWdGcthTmHhD30m0NG+rISmufpwduiB4PboqqOtIWJ4Lszv1qNOPwlU/1YlbG1W6t6K6zMw/R3pdEVpIQmK4NvfBNAoRDUnHq1gq0LzOqK3DdilgNWVdjvyqCLpsbrqbYYyag7u1raccbHeW2kk+gcK3fnmaTri7aJpIk4Y9P4PNjcHZxB4vM3hP3J7guV9WEWmD3HhXPm3X/bO61mirATThUWQPEmGffy8zXgW0DWqoB/1vfGiUbP7xVTFyWU6L6EkvU8BLEnfTdN8BB
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796807632-593471
+X-HE-Meta: U2FsdGVkX1/B/T+qymMGCIZQKmDuz6s5s7r5pTtSzgqZqVs/QmkzldK4aiAEHyPkI3LmF6oczI3opJlHrtMDiJskBi97+NBkZlgCHMnQkO8vtY381u2Bq3NpcKMuMp1G2IERptTTUhoP4HIKwuh+zQVbOYeguopwTMUbxVLD48UIz3QbiEpnrJJi0PmDIhVxi5/BeV5ueO2m8p+VP9oeMYcK/vuJTft8WHB1iNb8D1ZJbk9veAcUsZerJqOIuqFHIUAojqXP3x9LGIfCIeHdIG+HjHFNUKE4iFJaZOD+Qm4f05hsf2qUkAl64IhqA7PC8C8WZ3IS0VZm1XmacUl2NfrA4dDY7EPv9eSs+SYAinXogjR5FOiV/9pENh+3ULajESfUyGWwQrt3deXKDJQGZh1wu7pmkznDV2y1NauNpg5FT9sIudoJUsIyUbmiK+WzxgMClQO9juuggeq+oMcBVxrjm/thACMDDqFdseEBez9ObdX02eWam+zyyvm0SCHgrNvtXQAZZ0uhpUpFXed2aWNIk9sS/NhnIbcX/Ls4bdWOE0QakfPpgQYFFCywQtLujh/6gRhzTgL334WwFO2I4GfzXranZUyXq2zaHiqL5Oq3UgGVH9E4jHZmeM7CnLLixYzTnElZ7liolm6FQTz2sWJeHGHoCTCH+UsPeOtXhq3PRxNvwzMqSuAYTTUcfWZCUzjosL/KikL/1f6pdYeosh1m59FkdtBURi2Y5n4FHruuJJ9ysZBwSl9BR6pkzf1IS5RVZAgcoGdSFzLK1Ld//MBRza7Wwdlgzsg/XFXLBqwSxgipi6bPkWB3joMKCdhdHQ3b/W1ZZS0oFAmSQS6lIheJ0mtDvY8/YjZVkFYivylfQ+tinLUW+tsAyBvbybS0L9URmo00/f/foJdATXVRWkBMDpb3ieIUx+fI5rBdk1ekG5o8/Z09mCpeEYOGyuybywMwwBKQ0JDu/BMGEdU
+ 2Nkdvw3B
+ 32nGAukcN4zeEaeThqNh/oWBQrhjSR2UvtETePZqmtN0XfWy1PYGiJ0kBp3K359bLRARm7kQ0IaK3j2SvI4RT+0ySnl51Sh+xBxBPH7qFAxjMHrf7290VIlkztgw+VpMuZ1JzJmXSGYuQ5+FhFKryiEYdgIdvXdIVquZyES35fwWHTx7BhdKDGEDJM2Wr25xl7zDse2vnhaxKHVVUhxBzgtZx6v6l6Pii5oiMZ9GqWqHaxfs2ucMGUhJBKH+MPkDPgWSw8nVLc4pRFJXxfKVyxkathaLliPMUnomYhMP7qH0k+RO1sl+0j0Os+T4/lAXPet02z3+8MzHNWBhfVwu148gsCcO1eQYDCXbyMYd5/E8l5gKykqNbMr+WcRc5nOORq8njNhmTELu6155oR+jp/znssxZqnqP2mWjF3D1NB12cEqZAStKF7qAhjoU+cCmzOGp3jDCcUE/aIikrwbxld/flLbMcxtutoH+5kJogl7jpnv13Yso/iZJM1nz+YVDl0kv0tx/dZUAefNnyrT3jT2XWjEHRXMV5ZveSK8BDSVV5nF0b6nNoHg3eVBky9khE7Wzg
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,48 +142,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 09:43, Baolin Wang wrote:
-> CC David and Matthaw.
+On 12/9/26 08:53, Zhao Zhengzhuo wrote:
+> The paragraph says there are seven valid policies for
+> transparent_hugepage_shmem, but lists six, and shmem_parse_huge()
+> accepts exactly those six (always, within_size, advise, never, deny,
+> force).  Fix the count.
 > 
-> On 12/9/26 4:15 PM, Chunsheng Luo wrote:
->> From: Chunsheng Luo <luffyluo@tencent.com>
->>
->> A hole in a private mapping of a tmpfs file is logically all-zeroes. The
->> fault path nevertheless allocated a page-cache folio to back it, which
->> accounted i_blocks and, on a write fault, was then COW'd into a private
->> anonymous page - charging memory twice for zero data.
->>
->> This matters for sandbox workloads that keep a sparse VM memory template
->> in tmpfs and restore many sandboxes from it with mmap(MAP_PRIVATE): as the
->> guest reads and writes its memory, the template's holes are replaced by
->> real page-cache folios even though the mapping is private, so the template
->> stops being sparse and tmpfs memory usage keeps growing.
->>
->> Handle the hole directly in shmem_fault():
->>
->>   - read fault: map the shared zero page read-only, mirroring the
->>     zero-page path in do_anonymous_page();
->>
->>   - write fault: zero-fill the already preallocated COW page and finish
->>     the fault with VM_FAULT_DONE_COW.
->>
->> Shared mappings and non-hole pages keep using the existing
->> shmem_get_folio_gfp() path. The hole handling is skipped when
->> mm_forbids_zeropage() is set, the mapping's pgoff is out of the file's
->> i_size, or a swap entry is present.
->>
->> Signed-off-by: Chunsheng Luo <luffyluo@tencent.com>
->> ---
+> Signed-off-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+> ---
+>  Documentation/admin-guide/mm/transhuge.rst | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> This should be an RFC patch.
-> 
-> This is not just a tmpfs problem, as other filesystems have the same 
-> issue. IIRC, Matthew mentioned before that we can avoid allocating 
-> physical memory for zero ranges *in the generic pagecache layer*. So I 
-> would not suggest adding this kind of special hack in tmpfs.
+> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
+> index b187d618452f..fd427d44f822 100644
+> --- a/Documentation/admin-guide/mm/transhuge.rst
+> +++ b/Documentation/admin-guide/mm/transhuge.rst
+> @@ -389,7 +389,7 @@ is not defined within a valid ``thp_anon``, its policy will default to
+>  Similarly to ``transparent_hugepage``, you can control the hugepage
+>  allocation policy for the internal shmem mount by using the kernel parameter
+>  ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
+> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
+> +six valid policies for shmem (``always``, ``within_size``, ``advise``,
+>  ``never``, ``deny``, and ``force``).
+>  
+>  Similarly to ``transparent_hugepage_shmem``, you can control the default
 
-Yeah, this is all known for a long time and I don't think we want to change that
-right now. We have more important things to do :)
+
+Yeah, why not
+
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+
+I'll pick this
 
 -- 
 Cheers,
