@@ -1,91 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1B8E606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:15:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4ADCA606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bNCLrzMe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ct8MUROV
 Received: by kanga.kvack.org (Postfix)
-	id 4D8906B05B4; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
+	id 44AA26B05B1; Wed,  9 Dec 2026 01:22:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4B0EE6B05B6; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
+	id 3FC6A6B05B2; Wed,  9 Dec 2026 01:22:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3ECB56B05B7; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
+	id 311576B05B7; Wed,  9 Dec 2026 01:22:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 13D6F6B05B4
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:15:32 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8E9888031D
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:15:31 +0000 (UTC)
-X-FDA: 85523432862.09.9D6C9EF
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	by imf30.hostedemail.com (Postfix) with ESMTP id D886680002
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:15:27 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=bNCLrzMe;
-	spf=pass (imf30.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
-	dmarc=pass (policy=none) header.from=163.com
+	by kanga.kvack.org (Postfix) with ESMTP id EC39C6B05B1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:22:01 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id AE52E8017B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:21:59 +0000 (UTC)
+X-FDA: 85523449158.24.1124C96
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id EE3D8140003
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:21:57 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ct8MUROV;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796796930;
-	b=mGKf0cc3is7ub5jgwTJ+mR9BPKKk6jk2Lo9XUaFcST+o9guOI0LrEz5gUm414YTlB6AQ9V
-	UXMHkKC6u5kECo4mXe0PUr3QPqcRAegL3k+SxSfQjqmEX1E8QItxAV32yBAY52SurUy3lr
-	3e+nQioO+ohXJP21JHAw+musrAw9KJg=
+	t=1796797318;
+	b=dyWsDPgxnSGkjLbBJsFo+CGJuIcVZCg89zkbXZssYCeZ1kJASvwdPoYRZlWVmY5SOqElib
+	nxKhQ7W8SxEE7anB5jf4qzNGbeyejlAldwJjl382hf95mAjgppUvmZ+ZUpl+zLRBppMgf0
+	5S7LQq06x8Wno6NjbqxsNSJGNvSjxBk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796796930;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796797318;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=aTA7HpBAnfT2U8agQ3rgXZlL7nqNP8MehXKAw5gCRPQ=;
-	b=Hwm95FjU6wOzqDLqv8ai7DUFECmVvUpb8HA8AxtHaTtIaUjHMovVcKmD2eEpl6Sit2HPWR
-	ZT88BaiVfrEka3ZCfR/eM87sD3GU02JAdUSID3mwnOtQDrSmzV0eDojORo/7dE70VjJcWR
-	Ry2lnEHfzdFM9akhUKycBY2i+BQQM0g=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=hfTmxuQCksdCidrlnjHtrNpUT5g5aI/4ZgCQIuEG9z0=;
+	b=tfLH8uU5f9OFYZty0MN4nNEqTGq8dIyOb/z9KGcX//z6l018CAn+AVXlb3TFKyGlyVEl0q
+	6nkfYe2w0DB8Ul96C3EfDgEMdyrNA4RTQwHu9Czr7toMZVZNNztZqIRX5r+JQ0efPX39qn
+	zW6IwDb5geCNUO4OB0q6XfuhkcmeZLI=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=bNCLrzMe;
-	spf=pass (imf30.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
-	dmarc=pass (policy=none) header.from=163.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=aT
-	A7HpBAnfT2U8agQ3rgXZlL7nqNP8MehXKAw5gCRPQ=; b=bNCLrzMeDdHJXExMdB
-	MluVE6SFjRIV1GI/mDoweiq2K6og212azM3Ioxr0a5G6w4U9NvTfrZjl3RVY+Mu8
-	VnAA9HSqHNqoSApNg5oS1WXBy14fq5lF9M4bxtYv7MrGXcA0y4XcQS9wgxEQbDRO
-	Qy/st7DzxJU+Ms3jNjaAobF50=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wC3vxjk8RhrsvB7Mg--.15698S2;
-	Wed, 09 Dec 2026 14:15:02 +0800 (CST)
-From: liujinlong176@163.com
-To: aliceryhl@google.com
-Cc: liam@infradead.org,
-	linux-mm@kvack.org,
-	rust-for-linux@vger.kernel.org,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH v3 1/2] rust: mm: add VmaRef range query helpers
-Date: Wed,  9 Dec 2026 14:14:58 +0800
-Message-Id: <20261209061459.361239-1-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ct8MUROV;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D7D1D44714;
+	Wed,  9 Dec 2026 06:21:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A091F0092B;
+	Wed,  9 Dec 2026 06:21:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796797316;
+	bh=hfTmxuQCksdCidrlnjHtrNpUT5g5aI/4ZgCQIuEG9z0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ct8MUROVQsm4x1f+oqY2a3/Ta+EqvhMh/XjEye1xFOXr5tAUTqzIu3+8RiwyC+e4J
+	 a3ZFP27tY3jQMusp9quUT2qyeE5gQyOo2c+aI7awtLzXLEeqUee/fe08TZPdIJwEU7
+	 JR4jLG/cgMuMHUR19AfZTNdjgWi0U/z//9/nU3IpFDP9WDMx6Y7hLKftGBsXWiFU6A
+	 PGAO0mPuTrP6aCc2s8s3IcNNRAuCXdpy2xILChwFMmWPpWSoRD7DOfypyXeV/IJy3G
+	 JxJgA4oFcg/9HdbYOovJ9yguJ5t7UjKAD1jgBgcNPnUrY4YaGBDSaVprmXpblKwPLg
+	 Kt6y+VYpfErQw==
+Message-ID: <sashiko-outbox-258110@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/3] selftests/mm: include linux/mman.h in
+ map_fixed_noreplace and mremap_test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrei Vagin" <avagin@google.com>, "Shuah Khan" <shuah@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, linux-mm@kvack.org
+In-Reply-To: <20261208234322.886919-3-avagin@google.com>
+References: <20261208234322.886919-1-avagin@google.com>
+ <20261208234322.886919-3-avagin@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3vxjk8RhrsvB7Mg--.15698S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF1fJFy8GF1ftw18trW5KFg_yoW5JFW3pr
-	WUGw1YqrsxZ34fAa1S9r9xA345u3s3XF48XFW7JwsY9F13JF1jkFy8Kry5uayvyr4DX3y3
-	tF42vF4rC34UZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jozuXUUUUU=
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5waWqWsY8eY5jgAA3N
-X-Stat-Signature: opfrgfhojogouwwb9zgy4zywcnojugrz
+Date: Wed, 09 Dec 2026 06:21:56 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D886680002
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796796927-461365
-X-HE-Meta: U2FsdGVkX1+tChd5oYnvUTQKchBtfmeIZhqFIdqbGyrS/xKxE25mKQaxo1/Bx8YYBCaLAjUO2nrChHrlOv7ksdtm3DtxdSV53uGZbfZme/nJHrqtZx31ro6loLNK5PwSAfTe5YUkXoSDrcfnN0GkQT/R5PKKcE2/yIBnjf/iWyhfmuQgTZDspXbnORN4BW9CYooliUHMqW2xfI83MkQJz+QnN3bJCKVlY1M81C6KH6lMyFgG5G+aoQVIAxSDHi7NvKDSeM6W4jnViA61YwARVWR/qNi5NWgorwkt+OkdzhW9VlJRT+CJy3tuRfF+xZWL1RhXiI8WpYmLaYzmZED8H7vtIKffkNrLEwfovMVkNTC6zIHXpMYtjRMi6FFVob/KUCeIzfu+1DL8XIF4I2F/VnVJ7DMgkEB+3spP6x4Tefyfdn/E+7ltzwVPrJe9/wrGewjxKMUeA9uBmzCuI4YRkMvmAvTl3IVG+Zfya++SDW65aCI5yAYUWMujrmaKzOZcAjgUu4qaZTPhQd+gDlD6JEYVQKEwGxrDhbiil01CCUWrdmFZbYn+K+qX30LHLaiMLgjIZnnK9NnRAJFnWWArg46SCz/IbH9YuoRvoKvztPY5YuF5cXxys5i2LNwXXMqSbGvhYfw3BKVQo9Uo9DueZQgQCB4vBVRhLLNpGYPXzIZiw1j1i54xRG/z7DAuRGDWzesvuy/pCBrduhJLa0O0Pa2xi6NXDhfnWALmlcXU6SWIisfvbk8/FrrJ0kLcURai0otwm7N7KA7lCZglVEY5Lm0/0B44DMVsTjpdxtlJEc6Z1iDB2Dkti3Tq6x4Hq1xkaKrqP2uvzMfFVbAaGfAJQLhrnAb/AYrXBIdmzD3vJQoZGYnLSKIN23wm3rw4DLM6gkrlUgNL6/ngFAuFQvg0Ei5whNpKAUNW3n4BuXOpsyas4cE1u/TqfM6072c2jFx2NMgSEn4BP9Ky60YlZ15
- OpA3dpFU
- tNELoc7szvySYIGLFgzQzRrGEb1bLqsu191SKX/gVPfmaD3DIHDiHLAsfCCZ2FCmWOT9exgVJ9q27Ehqh+GfptaMD5NWnJoB3QcPXx94oTYgzZ2CG4HqxST/Yu30eP9jPEbD76FfiDuWvUC3/vSpyvYh/SKTgmttc9Ew6KadXND7nfQn/+zk6iDK8OeUb5hvlKYkrm2dyLXXNVeWJJLStAy+tlJO/9eenOWXp5L773d1SElbxxw2G9JoZDreVQly7N1R7GNooSfFmu0FWnQfRZ8TtnvycmAYU83DQIdgi48VYQt7tKIzqeznX9bGS8sIIgVa0xjqE+ToGQWPeucnoVq482tff9+IjWMDh2r6o+lkxciMTFH9U971tX8L9rqfIdxfEKkqOFGcYfUs6dvcKHKLYelR9hb3puXtBRu1h9H6T/Q9q3/JqwtIu/TFNU4DItOI8CrfFWhRTEXA=
+X-Stat-Signature: 8fnq8w1z58r8ij1zehpcyrimkzx5hcj7
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: EE3D8140003
+X-HE-Tag: 1796797317-710513
+X-HE-Meta: U2FsdGVkX18nIZ8k0pR0HMSBYxIz14MF3IYxBlTqtJlkG2ONLQDDWHS3K30QugRxMp2CTmo2GfySgE4cIcx8lc0SfDVwe4bFEeyfR67i3VsmCgIehByMcKUYuwjTIACXdsn6J2oQPPOSWLUQ5Vx7EcmGeMUZeXd7kbnmA0JUm82PsoKot7XxttC+hwji4A9tXJ5ddskDU+icKqhFsFoSuUUXDlJJDbJuHojXDgXmvQteVW/PLyjvwHEOrV2sy7JPSaOVP9eU4RFOXC6WhPIvG147i1yAeglV8ilJpFBnlNt6wlbbFeKsWw3HLKhYxawWg23gI7ihxIVO+IYXC7NxHUwqx+OG6sKZxZpNo/CfJoPEPgCKt3fM+0vO6FMRtgKu4FyBQbjArv5lIMjNY3D5MWHVrRWtdy/X+PgxaIlcVp3w88tBWB3pAP4Sq07gSQgdJf0dCzD2mi022SJWV79NN7CNBZbpRRwS1Syqcx1tko+43eAGJYPz6H+t5qvh2cJzAG9xkqZjSlsliAGVmtIIJ2BLSvRZELiwHZdlA7hlilXGp8l65dYPkguasNf0FyitQthETRhb8Yohy08C1A04NTSqEIvie8zXJFzlu+ML/XjuqpjU7Q1xnAoYH8NLgKu8tcIL8k1FdH0TH2v3uxen0MM+N+XHgwt4fWTFqrKE91HeCNSR4SqFcccuvn8plBwPUgamHTIFWiLlArG/Tdvz9Lu7enrjjyCEDkjTuEblQpxRS/qxynN84eXY4QY5G+GuwjPQGFJTtDnoV8k20C7nEcs1FCh79nHOQM3pKKFE/MEv1Yx5UYVsZ+FCjMd5GEGouC3/I73GUbHWNz266PZ8Lqjmc5JVkHWLTXeYWQNCVDu6ilZWVqnuLo6FNI9X4WO6W89FhwcXoAwGRS4fuv+U9JIJyv5SvNizzVsNg3OWPgzvk1bMcmZNp38vXi069C0BdJ80c0BdCDjoK3Nt/Cj
+ h7Cy7pMv
+ 4c5irXcnVb4GLNQ7ZV5ETdvBUq8JWHrivN1NUeHOVS1xcLDtI322gOU+BU393DuAYqBZfmP5kjdlVpyv26y8sw081gNiU1HJGPH6dqaiJOjpw23oroz528kChIHhURrD46UASDY9LyQUmAk3+1JedKl6KGdr2hiu167f/okZEmfWWaVmw21vWwJ3uUTk4HqLIUTWZ6PBprr93/185AH7Nyte7n69zRZvHUOvVRPcxQ7GXEePefklL2dcQjCP9TvW0B5UUhm0kheMN4jNvyWls1xZZoTtMML2A0l7FvFS/UJY+bDrp9pqjgYaiLytR+49q1RHeic/17hmCp9y/u/mWfHiJtDwi9f9La9kvd6Pol77ROSE4+TsjOMPkppkdG8YV2noEmWiB+ZmyqGMkZ5o2//5uZtB6sXAKxGhcE219pSUOYwOWxdF3iUAI33EkgvTflH9WdKQeY2rgIj309KZoYjId0+aXaaumfnbXSnohSxujBPZ7FZqsA7Ju9RAmqHqWsR11KNa7ZqbSqAQNvwf/GLbvSkFFK8VzIoNrHzUGJSn8joI2efAothWtdeFgRvf2/3dWkJXBpUGJM187GjIFVhTeW1kqz5fg0H8C5YZiVW3JzP0ch2iehlDaT1bNgxNvckfvRYFXedaHmvatIusXaPvV6bNGNxPTRtTDpxKstxRRfmpWg3sZJhi//qi4IgT+itXIJHM8CK5/HLLU//8ufMG5frVnGkq0qCES9aApt7HOdLiActsXLnyv65bLEDNOfUIxnegR8nvgn2IXElMj6gdwmXRdnuE2c7EURVIkZoq4twzcaIsruRzPtBIASQsyuMIo
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,82 +99,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: liujinlong <liujinlong@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/mm: missing Fixes trailers for glibc build-fix commit
+--
 
-Add helpers on VmaRef to query the virtual address span and test
-address membership:
+commit 7a506c5b667375056dbd14abcad6fc1191593f9d
+Author: Andrei Vagin <avagin@google.com>
 
-  range()               - returns core::ops::Range<usize> covering
-                          [vm_start, vm_end), giving callers access
-                          to all standard Range methods (len(),
-                          contains(), iteration, etc.)
-  contains_range()      - sub-range membership, returns false
-                          on overflow
-  is_page_aligned()     - PAGE_SIZE alignment for one address
-  is_page_aligned_range() - PAGE_SIZE alignment for addr and size
+> selftests/mm: include linux/mman.h in map_fixed_noreplace and mremap_test
+>
+> map_fixed_noreplace.c and mremap_test.c use MAP_FIXED_NOREPLACE and
+> MREMAP_DONTUNMAP, which aren't defined by glibc's <sys/mman.h> before
+> versions 2.28 and 2.32, respectively. The tests fail to build with older
+> glibc.
+>
+> Include <linux/mman.h>, as other mm selftests already do.
+>
+> Signed-off-by: Andrei Vagin <avagin@google.com>
 
-is_page_aligned() and is_page_aligned_range() are associated
-functions rather than methods, since they do not reference any VMA
-state.  They live here instead of a separate utility module to
-keep the page-alignment helpers close to the range-checking code
-that often uses them.
+[Severity: Low]
+This fixes build failures on older glibc.  Should this include Fixes
+trailers for the commits that removed the fallback define in
+map_fixed_noreplace.c and introduced the uses in mremap_test.c?
 
-Signed-off-by: liujinlong <liujinlong@kylinos.cn>
----
- rust/kernel/mm/virt.rs | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
+  Fixes: 0183d777c29a ("selftests: mm: remove duplicate unneeded defines")
+  Fixes: a9cc9c345655 ("selftest/mremap_test: avoid crash with static build=
+")
+  Fixes: 7062387ed690 ("tools/testing/selftests: test MREMAP_DONTUNMAP on m=
+ultiple VMA move")
 
-diff --git a/rust/kernel/mm/virt.rs b/rust/kernel/mm/virt.rs
-index 63eb730b0b05..c11fb4c089bd 100644
---- a/rust/kernel/mm/virt.rs
-+++ b/rust/kernel/mm/virt.rs
-@@ -18,7 +18,7 @@
-     bindings,
-     error::{code::EINVAL, to_result, Result},
-     mm::MmWithUser,
--    page::Page,
-+    page::{Page, PAGE_SIZE},
-     types::Opaque,
- };
- 
-@@ -92,6 +92,36 @@ pub fn end(&self) -> usize {
-         unsafe { (*self.as_ptr()).__bindgen_anon_1.__bindgen_anon_1.vm_end }
-     }
- 
-+    /// Return the virtual address range `[vm_start, vm_end)` of this
-+    /// VMA as a [`Range<usize>`], giving callers access to all the
-+    /// standard range methods (`len()`, `contains()`, iteration, etc.).
-+    #[inline]
-+    pub fn range(&self) -> core::ops::Range<usize> {
-+        self.start()..self.end()
-+    }
-+
-+    /// True if `[addr, addr + size)` lies in `[vm_start, vm_end)`;
-+    /// returns false on overflow.
-+    #[inline]
-+    pub fn contains_range(&self, addr: usize, size: usize) -> bool {
-+        let Some(end) = addr.checked_add(size) else {
-+            return false;
-+        };
-+        self.start() <= addr && end <= self.end()
-+    }
-+
-+    /// True if `addr` is `PAGE_SIZE`-aligned.
-+    #[inline]
-+    pub fn is_page_aligned(addr: usize) -> bool {
-+        addr % PAGE_SIZE == 0
-+    }
-+
-+    /// True if `addr` and `size` are both page-aligned.
-+    #[inline]
-+    pub fn is_page_aligned_range(addr: usize, size: usize) -> bool {
-+        Self::is_page_aligned(addr) && Self::is_page_aligned(size)
-+    }
-+
-     /// Zap pages in the given page range.
-     ///
-     /// This clears page table mappings for the range at the leaf level, leaving all other page
--- 
-2.25.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208234322.8869=
+19-1-avagin@google.com?part=3D2
 
