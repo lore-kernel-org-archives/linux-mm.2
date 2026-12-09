@@ -1,93 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16579606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFE1C606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:32:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fdpEIs6X
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=TbuAnmOP
 Received: by kanga.kvack.org (Postfix)
-	id 339746B05B6; Wed,  9 Dec 2026 09:26:53 -0500 (EST)
+	id 4A5966B05B2; Wed,  9 Dec 2026 09:32:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 227646B05B7; Wed,  9 Dec 2026 09:26:53 -0500 (EST)
+	id 47D1A6B05B3; Wed,  9 Dec 2026 09:32:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 13CFE6B05B8; Wed,  9 Dec 2026 09:26:53 -0500 (EST)
+	id 3BB816B05B4; Wed,  9 Dec 2026 09:32:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D96EA6B05B6
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:26:52 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id E41F11C3BB9
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:26:50 +0000 (UTC)
-X-FDA: 85524670980.08.F39277A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 52293180014
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:26:49 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fdpEIs6X;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D1C2F6B05B2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:32:03 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 645DA4041C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:32:03 +0000 (UTC)
+X-FDA: 85524684126.18.40940DF
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 344BCA000F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:32:01 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=TbuAnmOP;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf25.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796826409;
-	b=6Y60TvhDyVNxq0bhQaTElIOsv/yI/z1yHIeAZijXhCXjsA591KGhWvXtZlbVedaK8Z8xYG
-	fBbaIQVciAsYUQdtgkF5r1yLf0EgS67r565sa9bsw/CWep19lNjfLAIaB4JAfCGIzLUvtZ
-	VgEQ/61fg93F9uctigYcytok1pipw3Q=
+	t=1796826721;
+	b=mOiLrr7Tl6WvcwrSjoASk78ze2vaG9skfckncbAZd0NtVcyiIfX9WapVmHU4j4w0mTVNtj
+	W4gex6yAIN3NEkRoxyq3efkpzhw5EjPgpVFiE5cLgiz+5AYF1uTRp1o4xnD+gT1QywsgPH
+	IKcoIjaD8lwLp49nhpeQrhWguF9wJUE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796826409;
+	s=arc-20220608; t=1796826721;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CRRF0sBN+VLfMUAj3Om/SYrq1EkEb32gbdtRJDAiSDU=;
-	b=wr35vlDT59Nlsoy7CispTQgQiUCEb6kmq+UAKQIIm/VQGkZNnVfa6sJibwvQPDKGFwOzRS
-	/ofcrB8fEj6XWmgsn91F1x90nRKOhMCOtzheBQpRPOP5MS0HudCaCx7b6CsK8z96x++Npe
-	DdSZ2GL5ZoqHdc3dx80zUVY3yUFD5ek=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=s9EbPz7rUwxOnZV9MtEEDOvxNPyclYg5z+aNRGoiB6I=;
+	b=1bRr0mlBPA0m9ldwuG8O8zrZa10fId919dY9mqJCQi8nocgqDQhaa9mcGW2p+vjmfD1+f2
+	VA3DlWDMj+s5BhE+7OPGKb4Pt/V+Qs/0JGkCk03GH1sSzKIKAmUCl7RVq+VCJfeWWEywTW
+	Gzogs+Yz+pUCz9oxyp993yqvqF6gFYM=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fdpEIs6X;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 97890615AA;
-	Wed,  9 Dec 2026 14:26:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222A01F00A07;
-	Wed,  9 Dec 2026 14:26:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826408;
-	bh=CRRF0sBN+VLfMUAj3Om/SYrq1EkEb32gbdtRJDAiSDU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fdpEIs6XsYItoKaIDp9VCqyEkiLsXWlsVLiYS9a6W6VnC3+GKS/QQDDF0tdObbdQT
-	 NvT5JM6osyZX7j0iIWNBpZ1DMrncVBg1pEeiCxIGmZJ2MUudwWhqIYz5JqJuA2kASN
-	 o1EgBFmoloC5K/EOeZacaDAbOksLDT2JynHmDIOCM5QKB7pUC7ByItwiSWDsg52mxe
-	 xCqLftiVtXivC9+PXqWHM9b7pB6qs8VaOr3xKe8djk0MDdsY8n1SGMvESFWtPyNuxG
-	 LPxiifGNC530kyRG8uvGmxBsWtatsmBB4FflvVxZCxmCQikFB8CVt0L2NWyrdJDQG4
-	 eK2yxLoKMXRug==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [PATCH mm-hotfixes-unstable 1/2] mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
-Date: Wed,  9 Dec 2026 06:26:37 -0800
-Message-ID: <20261209142639.87202-2-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209142639.87202-1-sj@kernel.org>
-References: <20261209142639.87202-1-sj@kernel.org>
+	imf25.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=TbuAnmOP;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf25.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796826716; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=s9EbPz7rUwxOnZV9MtEEDOvxNPyclYg5z+aNRGoiB6I=;
+ b=TbuAnmOP5e8UyKZ1ZF8hl3RS2e65MOMA8+iPuQ+ljV3UJl2PrHLDj7Pj/lMlVP4yzlbMib
+ YI78/jzFyX7Bl7km5twkBARBRJFHKZxevQ/aWlJkWynlYIBBxrrSmGAu0t3DY6ELmc8+FZ
+ oK+P45PzXTq8i6armhUN7fjkegeK2/mu9wzDijijReH7f+u+RccZzGTBhccuiwBzJoh34N
+ CbGxYImjT4pzEMgtdKhrTfSFN3hKCl88KyCt/GUznHXX3t+HcWDJjBwLmfGeAJRv9JquRE
+ eCTuKFOrGp86R+HHM2eYwF4ZQV+bZIAcoRHjxGo7Ufq7gNgYAnv8F8XrNo+X1Q==
+X-Lms-Return-Path: <lba+26b19665a+f85ead+kvack.org+liuxiang.277@bytedance.com>
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, <linux-mm@kvack.org>, 
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH 0/3] mm/mglru: fix premature OOM under min_ttl_ms
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: akrif4b9oh5j94z99a88jmkxwgb5m76c
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.20.1
+Content-Type: text/plain; charset=UTF-8
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+Message-Id: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
+Date: Wed,  9 Dec 2026 22:31:30 +0800
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+Content-Transfer-Encoding: 7bit
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 52293180014
-X-HE-Tag: 1796826409-556223
-X-HE-Meta: U2FsdGVkX1/SxbuSy/nD/6YONSRtujRYSf46QoY8lofNIfoWciNC1jHs/1YsV9I42Qgj+qWvwTVdG0UU8PqPvPkEJ8uZRPoi5+vXMlL9TDtQjx+kmGI5so4OuG79II/HsIbUru1ORTFlzJ2n6Kc3GEmRVcwQR3M3QWDf+vANaHKxZ3x784XDO68hcncSxCaOodV/TTUNHW/N3zpn+TGXj1sgyez9lphn1Jy57B6jswyeVfNFSDFPBd0JebPvYRGbe4SwJk7GwzW/Qc7lfkFOy4UKZhydGy+T1CCJURnJd0WFtzefNybDbWSJW2oWLwK4cnwebR3HJKozkqBZ6Lvdewbt7RG7eh/aCDe5J7GeY3Xxa24s36AQBwhYHAJiI3+fG34kxyE16WJA61V1NWiG6jG14MhqU1cZmUIyF/cKGysOKvK29+T/52A99x/lPhyynMnLr7fTtNtt8w58OQ9ZqlzOL3LhXU2t7UV0tCV43DRPhpw9xLOM/IooueQKbwLWk+J3pkyMZ1B311OlYzxiJktyXzMkFwKtAug1KOufiG0uF/f3a6PQPCyPvW6vNZscre9ZdY0vA4XEZlqrAjTWQ3QG+UEcKu9QvQn5fNQ6p8mDqbFu0CmDEvPQR6Y9TBGHeDTSuWW9Unl5dR7pwj5n890mzuguAl+V6j8gzE4e2r7Aln3oM5MaHoYFq9uMuceRvzaLr4PyZL3EfDTTxYXxlyaTFqcOR2N3YwNq6Rh+FtcUlmkkAFJ1ZKeGILCBBODbMjXQ/DoVnxP701k1oNRBRJjwsGrTt3HfNfZAi8Qe7QXrl9ue3AXN++MhswnFB6ysRhS42VDJJOoPhflm53pMseXNmU8x2pmdoTK3TkPns2MkmZetNB/rUh6JRy4/af8tkmyP04KFrKZmatopP1nL4RFvd07p7HRlalRLrwdN+kqpV+myu/rOQySmLdDZ++N1ZlZQ+Zlm8jVgrRHXjI3
- 2zCE23em
- nmizSbFmpDtgA3q2YKH+3jabuJHj5CR8hLJHkGjEXGTbDpQjcAH2JFNZcMwI6CFVtvZiz7uxzYZ6x/ukUS/UREVicWKKIZJEbt5dy9ueQqCRyeB96aYgV26KD8rx/Uj77uHzCWAxsxnoBn3C0Gn3Sjvw8txomQpX4xuxvnMFrux1P+LuFcrvwvHhY02e+AlbDFvyQ8RWiIOsxstV0QfBIx/Ykrwm/a8D3uc4hIIzn5x+R0ILkKmbw0Pl/0BOYSr72+AXrYQJVHMMWvHeMbPI7W5tAfQCdZUVuZ2krd5WPl6INRMeZ8FdBHzYmfGw9xVSFgXs9DvmcQXh33fkWHFVxhvrPT6jkWlIXGsrdUAG6jiFioWLdfqgn2nPsjp9u2X5LaRdEWxBHd+EL42PNMxKbuzKdjl22smbEiFzt68D0yfC8qdWZrK/yC0bK+cLXql7d2DKb1fP+jCmVRMBYUHE8r+aIm7NMC6UVEv3Htjt1Kr9omrDBl+zbJkoYdfp1YplTFWPqK0HTDmLSTsO1M7deEfajD52OfAZAxLqJBX9wVzycbsvjT06wWndqhcRKqn60o/sGaoZ2nVapnRvzj14az3yobti+6JWsKyxNxBIkhfha/LUrT019JSNiStH9Giv7yGm9
+X-Stat-Signature: fpq6saacbfwofp5ayufgft644gcuwha9
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 344BCA000F
+X-HE-Tag: 1796826721-132111
+X-HE-Meta: U2FsdGVkX1/jOahvkPpveUYl7W34dJ0R1w+i3FKNDWCkBsbGX9LutA2K2bWSDBIYpgacCrFO8JEnKjZ8sNmYkI0jqg5Zww9xLAtQXbvju5BG1i75cBBV70JvPCO+Rrs0FT7JWg44c0MWPIo8guBLBgSTcyyvqYVrzG+DnnK3Ttj4+4fGFb+GdVOM3XVt41OXChnw+OLM4Psx/B63uwq93HeIYWRNKazzgPhKJ5NqTlu2UV9FsHpFL4X2mggPa3HJoinKQqcCx1vPt4lBmS3Hl1zEBJwGPV6KnwG9cPnRJy4fTRcrWqk7B2SpxYELC9mcO3MPKewMmGbdnJtXfuMUgk3ZzaoTzl0/mBID635jIks6LF8+jP2B7+1WbZXGsTEn9zUAlhBGfAgE+PoaowS7Fz1Ld8MR02YvNlkL5ZA8O+bErWnwy9Tji/SzEkgj95007TWc19pTKNnxzkg1xUeOtgShBI3oQs3Ir6mOiU4x78I9rHYIPgAGs3Us2TD8jqIfisNqqnCEdsiPzFzUF4vCtbNP6M+EbajbUQu7sE8oiDRtVop+jePPKoGGNzvq0CTsBvUsegmSXFYlzkINvnjDQ1jVnkvJ7deoV7JzjwwEjtXdRSEBrPL2N23DLT9/aj77hDkEvTBZAZdD38QI3tWfsFTeP7XrOcaqPogjVfrEmYs+qGjxsGHnYS7dYMiibGW6syKxV5dKPkutVgFFkVTi9u/eGz4AyfwBXbHQ580tbsoMJBgYo0hyvRGfqjAx9tY9uUTPUzvMdc+bxL/khhXsRdosaT2YiUzR9I23QQtN2g1aE0xxZhTiyAuy/cSmYNsEKTDvNR6O7ixUya9pv+ZDNwNscDy5WRv/foe6Z59LaUUb/uPAH6Dv1SEZ9C/YjimB0ukp6hngiWL/i+lkwW/xj41uSeKask3wA58jLyzog6iP/GRcMSnk3yZT3Dnrxdjq2ainSMXZaCFTOcDqrdT
+ fz0ULPmt
+ ztrQSx3qx1A6iLVdER27jLrmor6C8+pfvS/B8v/pG6R4hxhEkWdm6MHwRXF351Wk8MFvw24d6r2SM1FmBn8lYq2FiomKH/Y1oF7RWGPe9g16TmAO0Tf7dX35G5PLpYxGyQglkge67dSIHqnqQtGKJ65HyGDOPZBK6vqK/sz+AGaExRwCG0E8EpZ/5wEuAv9N3KW7cbOdjT01OhuoUpuTKlcv6XdLlIS64axM72SESNI/m1FfLmXf3Ou2nFGhDexxnChhOebBgtdEN6WbhG41eUU5G6r0Cz1UljoGJgc5WQb3bbfsjybXYeXtjNxOSs5WGWrxUYWPBPWFlBPY7UHUGLvg9Fge/4WwPAlv8TAC0wZcTs/k7LRmYzqg01H+9bM8er3K4QkXbrFPDXy3PVbxmuZ1v9gI61MFm42WsbpsoUEEcT+5lkuIlnscuuuyXGOf85kE99JyHoQHJSPfdWrmHN9IoqoLswuLSOp9o
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,72 +98,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP, damos_calc_eligible_bytes() walks
-folios of each region.  The walk start and end addresses are calculated
-entirely in the phys_addr_t.  To retrieve the folio in the loop, it
-converts the current walking address to pfn.  To advance to the next
-folio, the pfn is again converted to the physical address.
+This series fixes premature OOM kills in lru_gen_age_node() when
+min_ttl_ms is enabled, following the discussion with Barry Song and
+Bo Zhang [1].
 
-In some systems, phys_addr_t and pfn may have different types.  For
-example, in 32bit systems having Physical Address Extension, phys_addr_t
-is 64 bits while pfns use 32bits (unsigned long).  In such systems,
-converting a high physical address to pfn may lose some information. The
-physical address that is converted back from the information-loss pfn
-could be lower than the original address.
+Overview:
 
-As a result, the walk loop can continue infinitely.  The user impact is
-bad.  From the user's perspective, DAMON stops doing the expected work.
-The kdamond fully consumes the assigned CPU.  The kdamond does not
-respond to any user request.  Users cannot stop the infinite loop, until
-the system is rebooted.  The issue is not likely to happen on real
-usages. The real users would not set such extremely high address
-regions, and test their setup before deploying to the production.
+- Patch 1 skips lru_gen_age_node() during boosted reclaim
+  (!sc->may_writepage || !sc->may_unmap), mirroring
+  lru_gen_shrink_node().  Otherwise, because sc->may_swap is cleared
+  during boosted reclaim, anon-heavy workloads with few file folios can
+  hit a false OOM even while the node is balanced above WMARK_HIGH.
+- Patch 2 decouples the min_ttl OOM check from per-memcg
+  lruvec_is_sizable() (total >> sc->priority).  Instead, it sums
+  evictable folios across unprotected, expired memcgs and triggers OOM
+  only when the node-wide total is below the priority-independent
+  MIN_LRU_BATCH threshold.  This avoids premature OOM across many small
+  memcgs while still preventing empty or tiny expired memcgs from
+  suppressing OOM during thrashing.
+- Patch 3 removes the now-redundant set_initial_priority() call in
+  lru_gen_age_node() (which was already a no-op on the first pass since
+  sc->nr_to_reclaim is still 0) and drops the redundant max_zone
+  parameter from lruvec_is_sizable().
 
-Fix the issue by setting an upper limit of the physical addresses.  The
-limit is set to the highest address that pfn-based conversion can be
-done without the information loss.
+Out of scope: per-memcg min_ttl enforcement during reclaim (the first
+issue noted in commit "mm/mglru: restrict eviction accounting to
+eligible zones") will be discussed separately, and high-order
+(sc->order != 0) OOM handling is being addressed separately.
 
-Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
-Fixes: 9138e27a3bc3 ("mm/damon: add node_eligible_mem_bp goal metric")
-Cc: <stable@vger.kernel.org> # 7.2.x
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/core.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Testing (512 MiB QEMU VM, MGLRU enabled, plus W=1 builds with
+CONFIG_MEMCG=y/n and CONFIG_LRU_GEN=y/n):
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index a1ac9cd65c33..c512e2affb95 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -3085,6 +3085,17 @@ static unsigned long damos_get_node_memcg_used_bp(
- }
- 
- #ifdef CONFIG_DAMON_PADDR
-+
-+static phys_addr_t damon_phys_addr(unsigned long addr, unsigned long addr_unit)
-+{
-+	phys_addr_t pa;
-+
-+	pa = (phys_addr_t)addr * addr_unit;
-+	if (sizeof(phys_addr_t) != sizeof(unsigned long))
-+		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
-+	return pa;
-+}
-+
- /*
-  * damos_calc_eligible_bytes() - Calculate raw eligible bytes per node.
-  * @c:		The DAMON context.
-@@ -3116,8 +3127,8 @@ static phys_addr_t damos_calc_eligible_bytes(struct damon_ctx *c,
- 				continue;
- 
- 			/* Convert from core address units to physical bytes */
--			addr = (phys_addr_t)r->ar.start * c->addr_unit;
--			end_addr = (phys_addr_t)r->ar.end * c->addr_unit;
-+			addr = damon_phys_addr(r->ar.start, c->addr_unit);
-+			end_addr = damon_phys_addr(r->ar.end, c->addr_unit);
- 			while (addr < end_addr) {
- 				struct folio *folio;
- 				phys_addr_t folio_start, folio_end;
+- Many small memcgs (72->176 memcgs, <= 4 MiB clean ext4 file cache
+  each, min_ttl_ms=1000, boost=0):
+    baseline: OOM-killed reader at group 110 (oom_kill=1)
+    patched:  completed all 176 groups, reclaimed 63,671 pages
+              (oom_kill=0)
+- Protected memcg (one memcg holding 160 MiB of expired file cache below
+  memory.min=220M, alongside an unprotected young pressure memcg,
+  min_ttl_ms=20000):
+    baseline & patched: kswapd OOM-killed the unprotected memcg while
+    the 160 MiB protected cache remained intact byte-for-byte
+- Boosted reclaim (512 MiB swap, ~270 MiB of expired anon pages,
+  < 64 file pages, ~174 MiB free well above the ~10 MiB high watermark,
+  ~6 MiB watermark boost, min_ttl_ms=10000):
+    with only patch 2: kswapd OOM-killed the anon workload during boost
+    with this series:  14 boosted rounds returned early without memcg
+                       walk or OOM
+- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
+  alongside a young pressure memcg allocating anon memory,
+  min_ttl_ms=10000):
+    patched: kswapd still triggered OOM on the young pressure memcg
+
+[1] https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
+
+Xiang Liu (3):
+  mm/mglru: skip lru_gen_age_node() during boosted reclaim
+  mm/mglru: decouple min_ttl OOM check from per-memcg size threshold
+  mm/mglru: clean up redundant set_initial_priority() and max_zone
+
+ mm/vmscan.c | 42 ++++++++++++++++++++++++------------------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
+
+
+base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
 -- 
-2.47.3
+2.20.1
 
