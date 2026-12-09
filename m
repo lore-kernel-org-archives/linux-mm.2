@@ -1,133 +1,175 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E24BE606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 13:24:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C399606A686
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 13:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mz4rItB9
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=gUo1VID3
 Received: by kanga.kvack.org (Postfix)
-	id C73FC6B05B3; Wed,  9 Dec 2026 08:24:42 -0500 (EST)
+	id 049D46B05B0; Wed,  9 Dec 2026 08:30:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C4BD96B05B4; Wed,  9 Dec 2026 08:24:42 -0500 (EST)
+	id F3CFF6B05B5; Wed,  9 Dec 2026 08:30:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B608E6B05B5; Wed,  9 Dec 2026 08:24:42 -0500 (EST)
+	id E2BF06B05B6; Wed,  9 Dec 2026 08:30:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 87FCB6B05B3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:24:42 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0F7C5403D6
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:24:42 +0000 (UTC)
-X-FDA: 85524514404.06.2A69B08
-Received: from mail-pi2-f0.google.com (mail-pi2-f0.google.com [74.125.227.192])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 3F4C212000A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:24:40 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Mz4rItB9;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf29.hostedemail.com: domain of nzzhao.sigma@gmail.com designates 74.125.227.192 as permitted sender) smtp.mailfrom=nzzhao.sigma@gmail.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 72B746B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:30:06 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 10983A03CA
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:30:06 +0000 (UTC)
+X-FDA: 85524528012.18.580DFB3
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 60F3D1C0009
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:30:03 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=posteo.de header.s=1984.8680eb header.b=gUo1VID3;
+	dmarc=pass (policy=none) header.from=posteo.de;
+	spf=pass (imf18.hostedemail.com: domain of markus.probst@posteo.de designates 185.67.36.66 as permitted sender) smtp.mailfrom=markus.probst@posteo.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796822680;
-	b=l28ONxYz71N8fb6F9QU6wxtQI4bWs7SUU7NSBlDMWcsmJpTwlxffFthYuT9iKjZVu145tI
-	QT8UdMvgfxCGTXYl9Hz7d6O9q1X/eFqsckOxcAtQfFlo0vzk5g0sO3eyZePKcHmiQWy65u
-	ho32a4VC/UymHrvNmBRZjPVZSo4Xqro=
+	t=1796823004;
+	b=QVgoq2ZttRHWjhLUY/kNJSY9kSBYBmT26JiUCMqLkoW4T8TRNuYAZWO4bN5McWplfv9hzd
+	lzp5BBCR8K1eTzQNjQ1Ux3vry2Wms3LwK42rItyyVuotUTEIxqV9JL7t7s+CLhhjsI0aEQ
+	MJTNgNXgZ69aI2ZIHslfyOKwr//QAyk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796822680;
+	s=arc-20220608; t=1796823004;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=POjPtsg51dCI4aD2GzSW5cChZNhQSi2zh6/jWGmrbPI=;
-	b=x3U75kopLGdp3D9ukHdo9lYl2wpgGZQvL7OLHSV31CIVX8iNgdedBfY4A7M2QXlIAGAWAM
-	v9wC/USrJNv4rJm/2qEngWmePd6jK70p0m+tcQ7Vfx4TASIur4Nm9VEhvYZTEyVX0sUzB/
-	49BbgqpdRTkNZnkIqjG7ejNqnwBOLjQ=
+	bh=MSzixra/LDS56c7Dj8ljrLBUkMOy2Jrmn4H+UmJGZYs=;
+	b=3AZorhtI10savR4CExHzlfdNsI9ncsJir2RSjz+1WpcoBEA+5ImiePr0f2go9SI3UujlN5
+	qPMjROzKI899A3GP/00uCYnuLO396XXKc3DiDYAev4WTj+XaF+mKIh1cePtDjJtnANSgf0
+	64GpwOzS0hwlEg69WGVc2CjYlEKbMtY=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Mz4rItB9;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf29.hostedemail.com: domain of nzzhao.sigma@gmail.com designates 74.125.227.192 as permitted sender) smtp.mailfrom=nzzhao.sigma@gmail.com
-Received: by mail-pi2-f0.google.com with SMTP id 41be03b00d2f7-ce135061a3cso39049a12.1
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 05:24:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796822679; x=1797427479; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=POjPtsg51dCI4aD2GzSW5cChZNhQSi2zh6/jWGmrbPI=;
-        b=Mz4rItB95TQT2sQkSrbq2e+Uooz9IGNjITBIcaoT4F4FdXSsqKWs77ggdzH1QFmucD
-         3Hle57R734UgvRizKzH5eMHOZsu9ZjjvkwyBzOp3gpSpnVRFfbX+IdkkWCKasm5XTyxE
-         asFAnnd2etPNF+bE6sWt/Ykfh4+KbTqBCFz4TsNoE9LIGugl6YlTNCGhNF7Kz8UW5xxo
-         xQ0WOEJ5qx7wleUnnPMuiC+mRe4ViuZwg5qNHyhuAQE5HU/oBjKxcIhR43UIkKQKMTF4
-         pdpgy7TWSq8MgIvsq8kU6Mf7U0jqUrjY6w+9pW1s9R9b42/vuX5z79y/M9ug9X+ZJNyv
-         FHDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822679; x=1797427479;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=POjPtsg51dCI4aD2GzSW5cChZNhQSi2zh6/jWGmrbPI=;
-        b=QTQ4yZfRYAeujL7rnR6jIA/qMF2mSqyUiuadctANGZeQQR6lA+PV9Q6RWhMnwdzChE
-         gvwe/6ImvQkWlkHl1BqQDW8mBve9jYNn7XzhuI5I9PETLKzHisT2CdZu4lTwY/QNQkLf
-         fzIU1Q+1nICRceNwIUT/fH2qSrNroPzwUB08ZeAw2IYdol6AJ/IKV47WviDXhOQZQ4Bn
-         u6GpKBSZNWMSRMT0++RFryQx6aQkvnySaNAFGcoERQs3byikBccs1lBSSAXRzhRFzE3I
-         d5fPvVSEPUqolMiEbEhFAjYbld34FlMI1nGWfw8jC4PRlF3W14Gd2U6KJd+Dvo1TAW2p
-         SFew==
-X-Forwarded-Encrypted: i=1; AL+hErFGaBcYqAr2hbBCI8eXHH4L12KobOP05pS5Qwz8TH1I4JoXKvd0Xzj/nRrRiBAoWPfeioIsOSc5ZA==@kvack.org
-X-Gm-Message-State: AB4q+uF16eXPuF9xTrKSVfIA8RVWSZWvnmp/vjnPXO+4l++aA9uXX7Zu
-	jbPDC+MBHVpi161w6N3dL1qS03qUxwObOo6wrgYrR1VB446MnVlXqn1U
-X-Gm-Gg: AZFdTZfT606hYd1u+RwSisRc3WRqCnUloGtIeL2C9QC7kexlfqrQvSyF5YLaMpFkuE7
-	T3hNyG2cdGIVNfK1j2lHGK9PyfAy2sCb+CDBwns0Hff26D15eF6YNXt5g/qG+4r8NBUaE6AyTv2
-	p1OXnf8AD7drJDXVvMDdv20qdms4vIBim4Usg0k1vgXa2DSVJZZxGb6Z+v/cw08UIIQNRl/ZfJ4
-	LSMD7gRoZV6M0ldHc9Jd6O25LG7QBo0v2Nwq4ndvb5k1ASLBxRztGWdSmcYY4HF3JmqaDK4VcGc
-	87LKoXhJjJvbXv3xXpcwp/EUg/hzYreajgGtbP8NR43+XKVBsQjJQz1fjj3pCMOP8jq8nhAqAHw
-	BrUafljDAGZJGztWjjZrb+4wseST/2mSGk7Vl5U6EYto3I0EuAX7azbqHrrLSTitM1IxsfF1o4q
-	Dk/kxP1zvSXDkjYkYSFidKjPUjs/mcZ03Ib6uNAmwm284img9pY6vgXBsl9nwb345otdLcx0F9s
-	1KY9VJg27+rmmKePiC80bBRDX5gywBdwixGD/dL/nmjryDrHjLUS2VOMGgWJMKOamyjEYdym5va
-	Bd2KueaGMEL5BKyfsppAcT9jGRLxuiJooIoQ+RNWEwoQhEcfFHIv9cEQobk+lpO9FLTR
-X-Received: by 2002:a05:6a00:1d0f:b0:883:7868:94d7 with SMTP id d2e1a72fcca58-8e4fdf406bfmr2225517b3a.10.1796822678943;
-        Wed, 09 Dec 2026 05:24:38 -0800 (PST)
-Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e624514612sm119038b3a.31.2026.12.09.05.24.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:24:38 -0800 (PST)
-From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Barry Song <baohua@kernel.org>,
-	Brian Geffon <bgeffon@google.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Xueyuan Chen <xueyuan.chen21@gmail.com>,
-	Xueyuan Chen <xueyuan.chen@vivo.com>,
-	Chris Wiseman <chriswiseman@google.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	Nanzhe Zhao <nzzhao@126.com>
-Subject: Re: [RFC PATCH v4 5/5] zsmalloc: back off deferred compaction on no-op runs
-Date: Wed,  9 Dec 2026 21:24:32 +0800
-Message-ID: <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209064551.1637354-6-senozhatsky@chromium.org>
-References: <20261209064551.1637354-6-senozhatsky@chromium.org>
+	imf18.hostedemail.com;
+	dkim=pass header.d=posteo.de header.s=1984.8680eb header.b=gUo1VID3;
+	dmarc=pass (policy=none) header.from=posteo.de;
+	spf=pass (imf18.hostedemail.com: domain of markus.probst@posteo.de designates 185.67.36.66 as permitted sender) smtp.mailfrom=markus.probst@posteo.de
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 9EEF3240101
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:30:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796823000;
+	bh=MSzixra/LDS56c7Dj8ljrLBUkMOy2Jrmn4H+UmJGZYs=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=gUo1VID3casBF2c46jYTA/zG0WFDZJwYfMdNTFOhp0NbsadXN1GTpJPSzl/lW+hvB
+	 g9DMInyewBj5nU+G3OPVcoG3pQFTzgj33lU228q9RnZrce40iroAFIFWAnrnAV0upC
+	 xHDpib0Cnn09rbkBCaW+lNqOTNWEONwshnDwHDu3aFV+Y9LJXJ7WCS8FRrHpk0RKwl
+	 p/ZhhFEHMHORihkDP36fjtMHWqFJ9b8FSWqd1uPpO8gkavoGJ7FgNxFRawxYEj6pJc
+	 it0wQnjmSJhHsT7JDDgNrrOXCjFWxLMNiNl+WTVlcaln68UFwAAPwI5YJ5gwq4BcPM
+	 qY9R2zN624Kow==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jkxXC1qGrz9rxP;
+	Wed,  9 Dec 2026 14:29:47 +0100 (CET)
+Message-ID: <f5adae1d6a9bf6339264f95754fe6430b281dbfc.camel@posteo.de>
+Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+From: Markus Probst <markus.probst@posteo.de>
+To: Andreas Hindborg <a.hindborg@kernel.org>, Danilo Krummrich
+ <dakr@kernel.org>,  Lorenzo Stoakes	 <ljs@kernel.org>, Vlastimil Babka
+ <vbabka@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>, Uladzislau
+ Rezki <urezki@gmail.com>, Miguel Ojeda	 <ojeda@kernel.org>, Boqun Feng
+ <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,  =?ISO-8859-1?Q?Bj=F6rn?=
+ Roy Baron	 <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Alice Ryhl	 <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, Lyude Paul	
+ <lyude@redhat.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Christian Brauner	 <brauner@kernel.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Dave Ertman	 <david.m.ertman@intel.com>, Leon
+ Romanovsky <leon@kernel.org>, Paul Moore	 <paul@paul-moore.com>, Serge
+ Hallyn <sergeh@kernel.org>, David Airlie	 <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Alexander Viro	 <viro@zeniv.linux.org.uk>, Jan
+ Kara <jack@suse.cz>, Igor Korotin	 <igor.korotin@linux.dev>, Viresh Kumar
+ <vireshk@kernel.org>, Nishanth Menon	 <nm@ti.com>, Stephen Boyd
+ <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,  Krzysztof
+ =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Pavel Tikhomirov
+ <ptikhomirov@virtuozzo.com>,  Michal Wilczynski <m.wilczynski@samsung.com>,
+ Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>, 
+ Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	 <thomas.hellstrom@linux.intel.com>,
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,  Dave Jiang
+ <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed
+ <saeedm@nvidia.com>,  Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron
+ <jic23@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ driver-core@lists.linux.dev, 	linux-block@vger.kernel.org,
+ linux-security-module@vger.kernel.org, 	dri-devel@lists.freedesktop.org,
+ linux-fsdevel@vger.kernel.org, 	linux-pm@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-media@vger.kernel.org, 
+	linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
+ Mangold	 <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>,
+ Uwe =?ISO-8859-1?Q?Kleine-K=F6nig?=	 <ukleinek@kernel.org>
+Date: Wed, 09 Dec 2026 13:29:57 +0000
+In-Reply-To: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
+References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
+	 <20261116-unique-ref-v22-4-12029383206d@kernel.org>
+	 <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+	 <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-i6Ykhd2acSCzNkhN2qnd"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 3F4C212000A
-X-Stat-Signature: 1srr4b6w1gzrybgzhmz7uiyetjd4m19z
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+X-Stat-Signature: esc453byiyj47ecwzydkqkpg8b7horta
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796822680-475713
-X-HE-Meta: U2FsdGVkX1+oqMlYN/xntawdGqBYdIv0w3D5Qn+MOIdWj7Abkp8G4kjlnwLT/Zro5hs57g5ZXw2zYfDGiiiSFbDy+6tc2TO4OzbJ/HARhyOVF6uGW0Fav/VZWLaLuCoM1oAFd0Qn13lFDH4TLol9JlELqqVODLBuc3PAAe2gEKmsm2JIa8V6XiVo5ERAmUp55OWu1VIzYPtmJbEA/60weGmLlkQTHdKQXbKFRIebhtkMXY0yEVAYo1jeGKKG1NluBbu4D4cA0NRfGxiaQXzmfGz9naGsEeCdoTS6QRvp9hFHDHCJCQcw/qgYvBZcALeL+2dRkZLV8pa3PsWk3uHNJh0SX7jzYtaGJjJ7Dxy4DWkFm1R6ebmUC500hFf/gcglyZdlHhycrttlg4o2A/e7Cp7n+RN6k0NuwLco7enMiQko+u8n8vMMxy2c/7ghwZNOBHeg+XaFLU2yt3riYv5i+N+ZbHSohYeLXDWV8NQKeOjq0zIdXehRqzAyZYNIuHwawt/8PSWbXYrrCxPmn6stAko2dnz1kQWIbghPFK6Lx+eGV6y+UrbywzxVdTSkv73ZacEJChhuW7FrJTm5znENdbJnYeQrM/0GCKFLzZ0Hf0Ve7pNd/3osH/x5isPv4f5fKJpLTwplmz1WiL4wq1PgHz+pyEOZ/LXXYpnFGbszLD3mMSKcPtuoQOvNOJecdihzhkPaMmvU0XbwHuUrcXWyRlDmYVsxAef1qG4X2R/eqdYDB6hgJH+4Wff893ZT+YsVJMCyExigeUiCUCclNO1dLH4I+72487qJlS2iKVD5JWhAY9FMFHsRmz2ZQHr3iNUIMi95oHI3CrP4HomJ+yI3F0YOIc13Mb2XhDUqxtKwPghLkHoDuGh/vfz5SuZ73R1qoRAlzzwHc2rLaK1nh7md7adVyyQR7jL7LXRy4nBYjtr8BzUokLTmz6TtyR9BrIHwd6xZbBp58ONKvgGJX0W
- VioFxsp6
- jW9Kbu0B/PzMgK2qeMxyqYiqXgqp+sG+rW0qaTIwTAh//0+mW1oVuT4nVPeMhcjJ25LntLT2cLDG3bow1V4ehkdDEOWyA/YdBtcuuDS7C8IsnhqsY3r4fKDNDD+7M4i3mtC9LpJTqFZjJPsu/eg0zX16Qb5LIjZTwh7/ophW9UDHfMkcDld6hom1kFp/l6YI5LKk786Ceniln1gKqRmTMoQItqQxclFFNazmZswGCtQYNcG/2mRRdChCZPbif+0kc8DtG6tMBDMSQ5rD55nHNdv3xmC4JP5T65WmR47wJ6ALoRAXULCscuhZek6Bxd7CmjhUlqvQZBQVyETEWJIN02HqDeT3yS+G+HS/dWSm5dYzjqGEjwCUjaLJiZS/oWFKw7FtvjjqGsxvrHO9tSUcscQoIVUNJF6EokbLzi+kyuRoEpiyoEcH3ivcljxpY6Pf+9wRwP15Si8W/hPslU0TKOhcHem3bD8udyDTF0l3cc9TosM76QJm6kBFHKYKjDRvs/guzM7rtRV89zL7iR6l1aYrjI4Glo4gFpMqQJ7jJkW9l0RW20D9RKewIA6+qp2enwXLh9f1IzWxHbhTwdGGJk2BFWtTu6Fzp8o56S+FzMT5497oL1ZtzW+V+r9wnajfNFV7qb8rSVlS6kY6HIPsfUpfOWMYnWNcwYPwdau4VIffjED6eI67gYg9YPhvGemTZyxEhZ23I/1K/mfFrHkhHi+X7NQ==
+X-Rspamd-Queue-Id: 60F3D1C0009
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796823003-68290
+X-HE-Meta: U2FsdGVkX19td5A8EVYvpFr3IufacoYE8DpqjNi7LlpJeW2eU8td5Lwo/Vl08ewUY5a3/6bgVW83i5tZsfd4r4BgshRLKUZY5UKC0tA8kTQ+lngkv3dv3WSb5mQMljuArl9ihdIQGcxsWuuxSD6pr2AqtugrTH9rbl506kINDtxEDHJTyhdOxS3z5nSRMHji9AP0Q70vWd1ZPzvHlrzSR1U1HPfUjI06ypx5mKbxCy9Kw74YH5kgN9op/0Sb7GBdQbzAoOhnidpw+4nog9mo3xGBRuCUApoiRiCJsOqk0y9NEpnCy9jhVS2I/yd5KxDuK9IgJxskv3x9SYtnXmzz4Kt7QcaQNdANSR3U/rgDOjsQKNfLqLs22dn0mwRIfHGsB5nl+cYCcXgkYuJ7YTJ7i/QGRxxfRbbWnkP4smEAdR7ZHDhgVAwXqXx9uvLoRrJM/g9CvaIRkrhWevnsNtbsJyYTwS9oZSbVYEmuNf9EtNdfKJ/YQG9b6QQtHXe4FX1Tq3yDFeGx/pZr2vqgHJiQw7ZcIb6zEAig8/tJrq69GGFIdqTlsGJji/fMuK1fqJhK9/epmPyTcITKfxWb1eidgxN46+CgMC0SJdGIRNpN8KTJ7sCbZkAVIZZspPVA1ou/meuVYiWQLf+xKL7Pwm5A+TMEs+iudkPkE0IhA6mKeCyCNC9wawnMGM22uPuFdxhstLRx5C1EMYQupd9XIbRzIF2Jc/aAJBml649jeDbTuNeEvmYeN3CDXKAz16NKD5etY3uIpP4CUtirOx7abmSEjud2z/HSalzcFjqMDE0yIu7u2yLjfHZBlcUph68Ct23Qux3Y6RoOEZEoTXJYZAGf1mw7OiTvZFZ4RiDaEoiJ8tqqcjKR8XjdU0BDUlErviVEOKvmZTpvG9sgPfBejpjNc/zJC+QTb1aq7P7HoFswHvxKXUeWKIzwhPZ7me/qulmC0SjuiKZ2VHcl02gIr73
+ RTG1QDAG
+ 6GjqPOvO/hJTIJUkklNdMr6AMfJEr5YO+TYSKgH58mYqljR7ZguddJt6I7wZJOCQOQ6Gg0TulKJRBhRjkVa8FIis1AmB+A9HhkcPnFYmQTQtyn9iZRK9Xz8JGiD4w3pITv84Qrj5vB7yK4e9bAc8RFT99nSOxn0FwGNVO4xzzYcYbbC/nsW8kDs8veeAP6rQchUVAuIMsadYaxUEQLJq2OiEh4sW5pr6Ld5TwsdPblxJSBcF2dK9X82vQyeIyTPcxyy1Z1zXj4UjEZn6bJgUxk7IsCWfiUxXb807Ujju0M+2UwRB95LDr09VxfRmYKvjEhoXtUkoUIJR9cCDjmHU8SWBFU1d+LpxGsV9LQc54DmFbHzVegYRl6n+uzzyLiVh6fUYOw2JBRY/uyl9aJHvPufuewEY1Vzt7/n4wOCurZmXV/1JDGaVaUYamiOAhB++xbuKSs4khEUweLbyQY3Z8iI/qHa6k7KSqnlDJMGtCZzkxmKAXtsJH+v77cVc6i247/JMqC0Bi8GXytG+FXbG+xQsqnDjR0h0CW/qPgK26ZE6AUDiLXgYzDPTlClxKJB7rfNjqA0jWEL0lwXr9cK9AG5ZcFIoJ2ZxqqbuVBOIQ5yn0DJB2eI1vdmgJKMWUAW94jF7ocfR6PMovyYZAqcpn1WhXheiDqe+bTl/7Lsp1ugKShiL+UV4v2ns1nMKiex5KfGuHmohXUUc/M3sH498utcxHAEIjNRpag+c0CT5a/3d3CoSpUUtSa8jnYIEtey6/bKBBtDjG/Cvri0Z9cMxPdP5Fy55mxosGiAJ9dwmu/XcZZi0exeIqN2/nG55MjdxfjTMw4/sBJyVNeHMJtDNmYBbkQl6MjgntMY51
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,52 +178,109 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sergey,
 
-> 	pages_to_free = zs_pool_can_compact(pool);
-> 	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
-> 		goto out;
+--=-i6Ykhd2acSCzNkhN2qnd
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-I retested this on Pixel 6 with a shorter workload than our initial test
-on Chris's standalone shrinker removal patch [2] (using the same workload
-as in my previous v1 email [1]).
+On Wed, 2026-12-09 at 14:21 +0100, Andreas Hindborg wrote:
+> Markus Probst <markus.probst@posteo.de> writes:
+>=20
+> > On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
+> > > From: Oliver Mangold <oliver.mangold@pm.me>
+> > >=20
+> > > There are types where it may both be reference counted in some cases =
+and
+> > > owned in others. For such types, obtaining an `ARef<T>` from a `&T` m=
+ay be
+> > > unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+> > >=20
+> > > Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef=
+<T>`
+> > > would require) and a marker trait to indicate that the `&T` -> `ARef<=
+T>`
+> > > conversion is sound for the type. A type that implements `Ownable` ma=
+y
+> > > only implement the marker trait if it allows an `ARef<T>` to exist
+> > > together with an `Owned<T>`.
+> > >=20
+> > > - Rename `AlwaysRefCounted` to `RefCounted`.
+> > > - Add a new unsafe trait `AlwaysRefCounted`.
+> > > - Implement the new trait `AlwaysRefCounted` for the newly renamed
+> > >   `RefCounted` implementations. This leaves functionality of existing
+> > >   implementers of `AlwaysRefCounted` intact.
+> > >=20
+> > > Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> > > Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+> > > [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
+> > >   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, upd=
+ated
+> > >   safety comments. ]
+> > > Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
+> > > Acked-by: Danilo Krummrich <dakr@kernel.org>
+> > > Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+> > > Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+> > > Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> > > Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
+> >=20
+> > I haven't unterstood yet what use case this has, so I am trusting the
+> > other ACKs here. Maybe a precise example would help?
+>=20
+> There are types that may be both reference counted in some cases and
+> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+>=20
+> For instance, in block we want to have both `Owned<Request<_>>` and
+> `ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
+> in this case, so it should not co-exist with the `ARef<_>` kind.
+>=20
+> Before applying this patch, it is always possible to obtain an `ARef<T>`
+> when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
+> would be possible to obtain an `ARef<Request<_>>` while holding an
+> `Owned<Request<_>>` via the deref on the latter.
+>=20
+> So we split up the trait to allow types that opt in on the `&Foo` ->
+> `ARef<Foo>` conversion, and types that do not. To do this, we rename
+> `AlwaysRefCounted` to `RefCounted` and add a new trait
+> `AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
+> ARef<T>` for the new trait so that only types that implement both the
+> traits get the conversion.
+>=20
+> Does that make sense?
+It does. Thanks!
 
-The delay here still quickly climbs to the 80s ceiling. I compared three
-setups across 5 runs each (zram 8G, threshold 5%):
-1. Baseline without this series applied (shrinker intact)
-2. v4 without backoff when below threshold (forcing next_shift = 0, fixed 5s)
-3. v4 default (dynamic delay, 5s-80s)
+If I understood it correctly now, `Owned<T>` is an `ARef<T>` with the
+invariant that the reference count is 1, which allows it to be safely
+mutated.
 
-Wasted memory (mem_used_total - compr_data_size) across 5 runs
-(values are mean with min - max in parentheses):
+- Markus Probst
 
-Metric                                Baseline (shrinker)     v4 (fixed 5s)           v4 default (5s-80s)
----------------------------------------------------------------------------------------------------------
-Wasted mean (MiB)                     33.1 (28.6 - 39.5)      40.4 (35.9 - 45.7)      72.7 (61.0 - 80.7)
-Wasted P90 (MiB)                      53.0 (44.7 - 59.3)      73.6 (65.1 - 84.1)      195.1 (138.0 - 268.5)
-Wasted P99 (MiB)                      182.7 (104.4 - 259.6)   179.7 (169.6 - 200.6)   339.0 (272.5 - 382.8)
-Time waste > 100 MiB (% of run time)  1.9% (0.1% - 3.7%)      2.9% (2.3% - 4.5%)      19.5% (15.9% - 21.3%)
-Time waste > 100 MiB (seconds)        13.5s (1.1s - 25.7s)    20.7s (16.6s - 31.4s)   139.0s (114.4s - 155.2s)
+>=20
+> Best regards,
+> Andreas Hindborg
+>=20
 
-Once we stop increasing the shift when below the threshold, the tail memory
-waste immediately drops back to the baseline range.
+--=-i6Ykhd2acSCzNkhN2qnd
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 
-Here I ask the same [1]:
+-----BEGIN PGP SIGNATURE-----
 
-1. Is increasing the delay every time the threshold is not met a bit too
-aggressive?
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsZV8obFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSxCsP/iLECvUfXH2KJVI+e6AJ
+ClmvYhaTyjO6az3cN9gfOQBn6gFFobrrvWLZmXkd89/f69ORRvp1IWE3McKGWrzc
+bILclsjLd1uhCM0cG6KbclEY4YKpKrxam0LVbaslQA+N1xBh8zWX9kR7TCLAWzGD
+IM0T9lmQu1Ej8/7Dj5pEtPRAi8Nqa3aeBwLYcqc8Fuc8U1YT3UxAW8Y6uRfZvwks
+ds05hVoULtzuuIOdRe+QyC5tQqy+kM1goXZr2GEO6PMXFiPuXOetw6pzWKNgdOIr
+wuv9DbUusRtOoX6xcEucdatipL3qx9+OIeNTh9NZH8Hi45aQLJSiJZS9P6eqwbSd
+GFNXqtc3mGjmw37DmdxO+2Pq8QQhrcqukrLsSgYVaZQvj3yzUqIlzCB93IZNBBNv
+0engMFZ2RxjOPntgCkNuU9hhYr/8xzpzjQ/ATrrbSPcC5klNMD0xN+lWxaIN67dR
+iLKsxfTcT5Ouq9g7ZjrNzuvdyhKGLt+IDihLjFKKgrjkD39jETCU8ZEY4ijMZ8Ph
+X7WEm6ULji1PsNptAPmFnYNFy9UiQe5nIQX4anbNURPX53Ilv/LnCWD3qu+9Pe6b
+L+8LgAVO+pu146mANL13g3ZaH++lJ/ZShT5bhV2Mg+jaISoj9+ZvCJtHXVg2LgyG
+ONYQGHbdv8Z/RmlzsP9HSrKK
+=fDhm
+-----END PGP SIGNATURE-----
 
-2. Is it possible to keep a pool-wide atomic_long_t pages_wasted, which tracks
-how many pages compaction could free across all size classes? It would be
-updated in zs_malloc(), zs_free() and zspage free, and zs_free() could then
-check the pool-wide threshold directly, instead of looking only at the class
-being freed. One possible downside is the extra shared atomic access on the
-zs_free() path, which might cause cache-line contention. Any thoughts on this
-direction?
-
-[1] https://lore.kernel.org/linux-mm/20261205085745.12736-1-zhaonanzhe@xiaomi.com/
-[2] https://lore.kernel.org/linux-mm/CAO9r8zMnR=RYVFPgkjN26rd0=EmkrXPZr4WMNueCOBBaK4UUVg@mail.gmail.com/
-
-Thanks,
-Nanzhe
+--=-i6Ykhd2acSCzNkhN2qnd--
 
