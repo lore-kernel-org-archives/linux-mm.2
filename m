@@ -1,92 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8625F606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 05:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70E5A606A335
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:00:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CxfXo2iJ
+	dkim=pass (2048-bit key, unprotected) header.d=buserror.net header.i=@buserror.net header.a=rsa-sha256 header.s=rsa_sel header.b=d0vOhNp+
 Received: by kanga.kvack.org (Postfix)
-	id 605966B05B9; Wed,  9 Dec 2026 00:52:45 -0500 (EST)
+	id 7C3E86B05B0; Wed,  9 Dec 2026 01:00:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5B5E46B05BA; Wed,  9 Dec 2026 00:52:45 -0500 (EST)
+	id 774ED6B05B3; Wed,  9 Dec 2026 01:00:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4F4036B05BB; Wed,  9 Dec 2026 00:52:45 -0500 (EST)
+	id 68B266B05B4; Wed,  9 Dec 2026 01:00:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 2E3DA6B05B9
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 00:52:45 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id B1F53C0309
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 05:52:44 +0000 (UTC)
-X-FDA: 85523375448.02.49A3B55
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
-	by imf19.hostedemail.com (Postfix) with ESMTP id A60F81A000B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 05:52:37 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=CxfXo2iJ;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf19.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 522046B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:00:34 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B2411402F3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:00:33 +0000 (UTC)
+X-FDA: 85523395146.26.885180A
+Received: from baldur.buserror.net (baldur.buserror.net [165.227.176.147])
+	by imf31.hostedemail.com (Postfix) with ESMTP id CE20220006
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:00:31 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=buserror.net header.s=rsa_sel header.b=d0vOhNp+;
+	spf=pass (imf31.hostedemail.com: domain of oss@buserror.net designates 165.227.176.147 as permitted sender) smtp.mailfrom=oss@buserror.net;
+	dmarc=pass (policy=reject) header.from=buserror.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796795559;
-	b=75epN0xP9QCnpjaWrYruzyst1qj+VQJzP+arCOVU20Clr+3+2pW+FbLVuKCnc4gx/aZrKi
-	GqcVc5wqWRKgxj78gSSmGCv2hjKGIBJKRG/ktACl4Al+p7SmserTIpJAfmLjQ94l+A2ps8
-	bdwTIkoFtpXWcx1wqoJC1QbXDCUx1nk=
+	t=1796796032;
+	b=12rK5V3UAK3ovatpM2RWtmwlfqvISDspD5nNXKMpH+/PmdbMpYi6VtSHkmYionoDJw8Ech
+	A1JV1rJVUEbRI/0Ux+siig/DtgTWVfaAMgKFsGEMe48HV7ny7RZoYWn6Wr0tXADcOGg+X/
+	QOKFdrIqaxfo1q6sWk0/X/bZbvsS/i4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796795559;
+	s=arc-20220608; t=1796796032;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ENngOzRtd8nKnJI06xCRdYyBEmoorAzGuFAGJBCuD9o=;
-	b=hA0WkHi3kp9ZezQ+KTfwzBHb6CzQCJRcTHk1Liwn4YreaMTawGD8fMzdZhyN2NjCkG5mvN
-	Z3kWGDwjDu8HDEiacTaO8KHm+2r7Jetkj/i1zKwFjA9yUSo0A01vQ86x9oYFoUcq+8X6dg
-	QkMh9geQ4OIxUpFiWH23wKFvCZwTDPQ=
+	bh=tiRQdB/hbVReKRaycMFP11inKltK9dGKf+AmJf8PVBw=;
+	b=YStVyjvGngx1yLjtRMMy9xEaZ7ZD1MDoj5fptbrgQUSZ+DkMy4YbKTI5avsSWMQ52rM3Ce
+	UvCfcySQV86BbMcahuQ8i6Fn3he8jhiU5ZYLJ1XLAfvAh37xjkRlHlLMejgul0ee2Lp4lj
+	/wt9M80tgW1HXST3KN3al8DFPxvfYWE=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=CxfXo2iJ;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf19.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796795553; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=ENngOzRtd8nKnJI06xCRdYyBEmoorAzGuFAGJBCuD9o=;
-	b=CxfXo2iJBlVcGxcLl09zyUt+L38uIl8Un2vWwNxLWG4+LIxjQDpEChju3wF1t7UFAoQq0KujmlrPplxPNEY8mqlMfomUDhm+6wIekKvzSUDEiXXh+5Q8pGK6Y98C6R2rLaZ6Ghx0MXTJ9P8fjE072vedUVpwoJKBXCshCrCjAG0=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XGrNnmJ_1796795551;
-Received: from 30.246.177.79(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGrNnmJ_1796795551 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 13:52:31 +0800
-Message-ID: <b80be8f6-fa02-47e2-bc8d-842b2be14ada@linux.alibaba.com>
-Date: Wed, 9 Dec 2026 13:52:30 +0800
+	imf31.hostedemail.com;
+	dkim=pass header.d=buserror.net header.s=rsa_sel header.b=d0vOhNp+;
+	spf=pass (imf31.hostedemail.com: domain of oss@buserror.net designates 165.227.176.147 as permitted sender) smtp.mailfrom=oss@buserror.net;
+	dmarc=pass (policy=reject) header.from=buserror.net
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=buserror.net; s=rsa_sel; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Reply-To:Content-ID:Content-Description;
+	bh=tiRQdB/hbVReKRaycMFP11inKltK9dGKf+AmJf8PVBw=; b=d0vOhNp+cvSdJLOFd85o6WJAyY
+	0tb8ZUaYLXOIR0AbsPbkOMCQNpmg/DAo6DhLgWRvnxdqk46gXEI8DaP/l+QhAAltkNWApUKqKbt8p
+	nCIXIFdJ1gtonB/Yrgx5RovCoghzJ6H7kARNDj31OrWVBE7Tb1JaipduXneTgbYOboa8OcRtRS97x
+	bkbo0Vako+Pvpq+CNMZsup/713/wxGuwlBojQYCb0fm5M1oMuEypr6vjecuVAhJHa2bM/ozPl7Qzv
+	9YDwIaG70h0x86l8+TrIUV7Wk3uvVLXfTmpBd3shEG2sSLQ2woe2RKY8v/6JFRK65xUCnSuooICF6
+	SdtT0a6g==;
+Received: from 71-34-16-191.mpls.qwest.net ([71.34.16.191] helo=[192.168.0.8])
+	by baldur.buserror.net with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.98.2)
+	(envelope-from <oss@buserror.net>)
+	id 1xbAit-00000002azs-0ySY;
+	Wed, 09 Dec 2026 00:00:15 -0600
+Message-ID: <20ee81ba-d265-4ef3-8ad7-0d6b5c861276@buserror.net>
+Date: Wed, 9 Dec 2026 00:00:11 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] mm: shmem: poison the full folio range on swapin
- error
-To: sashiko-reviews@lists.linux.dev, akpm@linux-foundation.org,
- david@kernel.org, hughd@google.com
-Cc: chrisl@kernel.org, kasong@tencent.com, nphamcs@gmail.com,
- baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v3 04/10] powerpc: kvm: allow flexible PAGE_OFFSET
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>,
  linux-mm@kvack.org
-References: <cover.1796703590.git.baolin.wang@linux.alibaba.com>
- <5f47be772b4dda51863ead86bf4f331fd4075b17.1796703590.git.baolin.wang@linux.alibaba.com>
- <sashiko-outbox-256800@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-256800@kernel.org>
+Cc: Andreas Larsson <andreas@gaisler.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, Linus Walleij <linusw@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Lucas Stach <l.stach@pengutronix.de>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Malin Jonsson <malin.jonsson@est.tech>, Matthew Wilcox
+ <willy@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>,
+ Michal Simek <monstr@monstr.eu>, Mike Rapoport <rppt@kernel.org>,
+ Nicholas Piggin <npiggin@gmail.com>, Nishanth Menon <nm@ti.com>,
+ Richard Weinberger <richard@nod.at>, Russell King <linux@armlinux.org.uk>,
+ Thomas Gleixner <tglx@linutronix.de>, linux-arm-kernel@lists.infradead.org,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
+References: <20261116124832.662455-1-arnd@kernel.org>
+ <20261116124832.662455-5-arnd@kernel.org>
+ <afebfaf5-f3ee-4234-875d-e5ebf1ee64fd@kernel.org>
+ <83495d02-4e09-40f0-94fe-e57a1e73d1a3@app.fastmail.com>
+ <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
+Content-Language: en-US
+From: Crystal Wood <oss@buserror.net>
+In-Reply-To: <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ahq7dz714qkxah1m6peetwyr6ygtigr7
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 71.34.16.191
+X-SA-Exim-Rcpt-To: chleroy@kernel.org, arnd@arndb.de, arnd@kernel.org, linux-mm@kvack.org, andreas@gaisler.com, akpm@linux-foundation.org, dave.hansen@linux.intel.com, david@kernel.org, hpa@zytor.com, mingo@redhat.com, jgg@nvidia.com, linusw@kernel.org, ljs@kernel.org, l.stach@pengutronix.de, maddy@linux.ibm.com, malin.jonsson@est.tech, willy@infradead.org, mpe@ellerman.id.au, monstr@monstr.eu, rppt@kernel.org, npiggin@gmail.com, nm@ti.com, richard@nod.at, linux@armlinux.org.uk, tglx@linutronix.de, linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
+X-SA-Exim-Mail-From: oss@buserror.net
+X-SA-Exim-Scanned: No (on baldur.buserror.net); SAEximRunCond expanded to false
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: CE20220006
 X-Rspam-User:
-X-Rspamd-Queue-Id: A60F81A000B
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796795557-428597
-X-HE-Meta: U2FsdGVkX1+dr2pugjfo4TMLqxaDLswNCHovDrwb4khcq/xzCxEHz9FbzVvfS53GHcZhkAESQlc9C7KH/4J3w0S3o7l46HoKeusMjz0JlI66bGXeNVS32Pb3FjGCC3IC5NRf3pruaGbivTnHQI0vUeCzW4QWdmlzaIGkEvjLvHAjkYgJ+HV91mDVsvdp/muwHiFaJ4B0UpEoQX0yXpFwMpP1JSl830fykmHbtYjkBdRq6PUfv1e9DSaK/wQ27uJQKj3d7ldGiyHJAriKfRMQpFgwef5Xcg3HryyKbHfZD2L9moF7ZAouY4fh7OAeo5rV1wACjHid8SIA9ljySgDx6AgSbbU1dwBnLGRmkg2AQ4FmxoCXkGNpKO/8tkW4vzTy7gJo0k5sMaGLe0QnzqLJxHFMjg82j16SNzKTMRIuEJ9dy4GPMhATQQCi47uDrnyJhsyjjFxn3XzEtB8w6f7X6/Hvd3kC02oErTmtXuLhcl0ieJThRUZIHKYBMfV6Lba0XMMQIjqglXxi1mlbV7rVCo6Usc41vTrO8iQEDU4DvGzSNx3TuXVNP1oBTwdCm6jZrS+2Bg8aG68kV2vZ/RYuHsFgBUgdHyzoH3fwRfzzOJkcIu4ZuuquLZWIlvhoiLW2WcUjwwkAduz1PoDLmTg9WcwjqkP1ZftnLjtldYCcu36P11GpF+UMif0IEs9YmphbPnuW4+AYf7EpZbnbHX5PAImbh8eWYTTy4ozHIspFS4cL6iMTO2Sk7mXQz4w9m/slqDoGHLIFzIsu1olx93RCQJ2g8pMfVQOxL781mlvQzbM+UTJ2xY4Eu/rL4hHAk+fkPikJI4iIaSfuXZvN4nYwe2v2ClA3s87EAoSizFLeQxE37ubUU2FvMY7G0U9JiexSGNCUo6pQ+A5+/QtMWb0fH7DvsAt5hIf2+hTmeAtWpIlYZ0Mu1ZTgkTWzS+z86aiisrDa6wT/sxP2FZBX8ZU
- DncfIkA3
- nGztzaM+W0domUkQSAu3JOoWarzTKmKqw2F2CYdw1rlaWS4jBsvATdZYmnNO8FGuw2XuGD20KEwiBA/oIG9nNguFKpPQOoCntO4LkBeMwZARJUwNjMOIAUJEt/gMCsXyD6Gqe2fh5Ec1Jh7/GO1gnB0i6SvgGgXzb4eNZMqGncGGt0jSRiO3I0NbEZ0tS7Zehqwt09EGUjL+ZEua/44xurWZpSB9Qxpdw2/HbdOF7zY3gtP15MPE8AbzX1S+ny8CYH/an1zLc6zdtAzlm1glGCT7DheeJrwA04maj0YttRJK3GkZpu2JLt+UyPrwynPgwLzzElSJGknLFkTx0qjq0zoKPaK7ugSRMfJ/GzGJ8onY/6ljrwLPlparZtoMbGt12TmkIaUgEDBwaMly+RaQ2yxcdOVvUKZ8V7RjEasBLr5cYnLtCCFYA4/DDLnc+6YUsFTrZt+WKMSw2IHsufwSDNX/mIOeKfvGU4SQE
+X-Stat-Signature: khyz4ubmaabojg4zsuuiupniu5rjeq4f
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796796031-821968
+X-HE-Meta: U2FsdGVkX1+BjQdfkLRnrbIk0wHUc9m7ig5wk1JmCv1/L+WgjVD3vkwNM48ZABMGm7AYkZwXd6JbHNBKgg9OOvwDQ+uMuxrNBwTkH5fGIL/7YH96ynTeO/a2ll9lM345uhRQVKqwTVIjps/GPnekCjVZ/oZShHok1vUYrxDf8f79rAYkWfdDcJNIxqVsSdavGp8hlAgc02ncfnRLyCImQgLCioQffgC33LSmqd+GKEs/72bBq20bPtBNk1Fdnw/ij+mjiaNN+YUpeLzXpI3hfW0LPqaF3qByeNGdHISc8qcZzdlb9SdTtwKlhuJS74Kyk/IoWCKncmWziB4Xjr8B8qJZ97RESwNtkIoMUN8cChS06Q14htwpgxfl/JVAPKDGrsyrKVSKevIXADcwDismsqcnYwmrm4QE25pdzNoBrwP9Msl9eal3TNclhhclJ81rXCdQgOZZRyH5Hz9e6XqjTtqUNY3PRtRmwV6ZZYD5Oj1C54jTtxuV03rS9rDjwm2IpBcQuE5GH/bzbLRrzhAPjfguE7O6W9RCF7aatF/kz1RjYstEFXlfZxbc6rXK+Kx6iLA342OygB9e4pWZRNaIp7YEE6kKmOzrErYME41Kntd/TNZ1cnWKNC/x1uejJX+hvQgpB1YqCJGQVtNBn6QGOvVnRxhpNvcPsJ2zWERhWgjozzYeKyGVQpPrgngnrAPsrNXurGXYt1wKCiNKNWFtWJBb8UU0FeqvXmROUjlUvSJ9cjeJ0rdrK5b0KVSkP5//EOuGyDterrWtMCB3goZbB7qZSJS7WvHXJ+VEvSZAChDoxH4BT6sGwyJM2CCf2Qpuis8s3zqqnTRtUP3DzEm+ce0sEMmVp7adwwlYWnvStf39X9rsuHJY2DR3MlMy5CdgZ445KHDz/EhvYEbZNkFIg8PYFJj/DyIqIwZPaOSQvLSmQb6M2ku5fjkgbptDd+3D6LZ9fqeiKCk34Cdjsv9
+ HDcgiD47
+ xPIzFoJAo7OB99klzdlkOMuFOWTT90B/idXQVT3lgv9mtOhq+TEl/YXXS4DBInF6KheRd9mHsg3GcU7Fc/0pglQNuyzE4iqsxfcIOQpPrpN32dXpCn+5KVUW1oJSaRlGa9rw1kjhYt4X61fXjnAs7E4dXhvFyl0HG0+3aj0PbI14GAAkJa8ID8xHesfR0Rv4ldpYrfMUZ3Evv1l2vXQU/RKB0pj1h+tUR/fe3xACO3oM7evveJAu2t6hrTWXNH4/aK6S7rHVbRq6MIal5XGaKnvk7nTtI0rgS+Hq1dD4EpQZG7izhGXFC90kG0GOeYkLTlKLIcgKohSf3WE+el9IcXH2A6z9LaSkREkNFRnUiJ9o6DMY1WXNSeY8W8zDU1yTlKl5uZryMNBlIGQLjOPPNRJex9uSfKrRRwLrwJwC9vuIOhv87ogGPMO0BhgV3xUg4TIiebMqfownQRTBwCMKaz1+sW4pbASWN3UkRiVboLEyjmASYaze3KBJSky6RWZ2Fa2Kq
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,122 +120,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 11/17/26 9:11 AM, Christophe Leroy (CS GROUP) wrote:
+> 
+> 
+> Le 16/11/2026 à 23:54, Arnd Bergmann a écrit :
+>> On Mon, Nov 16, 2026, at 14:38, Christophe Leroy (CS GROUP) wrote:
+>>> Le 16/11/2026 à 13:48, Arnd Bergmann a écrit :
+>>>> @@ -115,7 +115,8 @@ static u32 get_host_mas0(unsigned long eaddr)
+>>>>        mtspr(SPRN_MAS6, 0);
+>>>>        mas4 = mfspr(SPRN_MAS4);
+>>>>        mtspr(SPRN_MAS4, mas4 & ~MAS4_TLBSEL_MASK);
+>>>> -    asm volatile("tlbsx 0, %0" : : "b" (eaddr & ~CONFIG_PAGE_OFFSET));
+>>>> +    asm volatile("tlbsx 0, %0" :
+>>>> +        : "b" (eaddr & (rounddown_pow_of_two(PAGE_OFFSET)-1)));
+>>>
+>>> I think this is not valid.
+>>>
+>>> With PAGE_OFFSET equal to 0xc0000000,
+>>>
+>>> Before:
+>>>
+>>> eaddr & 0x3fffffff
+>>>
+>>> Now:
+>>>
+>>> eaddr & (0x80000000 - 1) = eaddr & 0x7fffffff
+>>
+>> I'm probably still misunderstanding the intention of this code then,
+>> my reading of the comment was that both 0x3fffffff and 0x7fffffff
+>> would be valid choices here as both are below PAGE_OFFSET and
+>> large enough to alias the correct set.
+>>
+>> What are the actual requirements for the mask?
 
+I think the patch is fine (though I haven't tested it).  We just want a
+user address with the right set.
 
-On 12/8/26 10:50 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm: shmem: shmem_set_folio_swapin_error() drops -EEXIST,
->    wedging swap cache
-> - [Medium] mm: shmem: missing xas_nomem() retry in
->    shmem_set_folio_swapin_error()
-> --
+> I'm also struggling to understand this so I might be wrong. My 
+> understanding at the moment is that here we are looking for the physical 
+> address matching that effective addr in order to find the 1:1 MMU 
+> mapping. The particularity of booke is that you cannot turn off the MMU, 
+> so to simulate MMU off you have to have a MMU translation to translate 
+> logical address 0 to physical address 0.
 > 
-> commit f42f8697e3a2fa5c012f37aeba5bbaeb4d2007fd
-> Author: Baolin Wang <baolin.wang@linux.alibaba.com>
-> 
-> mm: shmem: poison the full folio range on swapin error
-> 
-> This commit updates shmem_set_folio_swapin_error() to validate and poison
-> the entire folio range under the xarray lock before releasing swap
-> references and updating accounting.
-> 
->> diff --git a/mm/shmem.c b/mm/shmem.c
->> index c9392312d6ad5..ba0a990656216 100644
->> --- a/mm/shmem.c
->> +++ b/mm/shmem.c
->> @@ -2474,18 +2474,34 @@ static void shmem_set_folio_swapin_error(struct inode *inode, pgoff_t index,
->>   					 struct folio *folio, swp_entry_t swap)
->>   {
->>   	struct address_space *mapping = inode->i_mapping;
->> -	swp_entry_t swapin_error;
->> -	void *old;
->> -	int nr_pages;
->> -
->> -	swapin_error = make_poisoned_swp_entry();
->> -	old = xa_cmpxchg_irq(&mapping->i_pages, index,
->> -			     swp_to_radix_entry(swap),
->> -			     swp_to_radix_entry(swapin_error), 0);
->> -	if (old != swp_to_radix_entry(swap))
->> +	XA_STATE_ORDER(xas, &mapping->i_pages, index, folio_order(folio));
->> +	swp_entry_t swapin_error = make_poisoned_swp_entry();
->> +	const unsigned long nr_pages = folio_nr_pages(folio);
->> +	swp_entry_t iter = swap;
->> +	void *entry;
->> +
->> +	xas_lock_irq(&xas);
->> +	xas_for_each_conflict(&xas, entry) {
->> +		if (entry != swp_to_radix_entry(iter)) {
->> +			xas_set_err(&xas, -EEXIST);
->> +			goto unlock;
->> +		}
->> +
->> +		iter.val += 1UL << xas_get_order(&xas);
->> +	}
->> +
->> +	/* Require complete coverage by the expected swap entries. */
->> +	if (iter.val - nr_pages != swap.val) {
->> +		xas_set_err(&xas, -EEXIST);
->> +		goto unlock;
->> +	}
->> +
->> +	xas_store(&xas, swp_to_radix_entry(swapin_error));
-> 
-> [Severity: Medium]
-> Can xas_store() fail with -ENOMEM here when replacing split swap entries
-> with a multi-index poisoned entry?
-> 
-> If an order-XA_CHUNK_SHIFT swap entry at index 0 is split into order-0
-> entries and higher entries are deleted, xas_shrink() collapses the root to
-> the shift-0 node.  xas_for_each_conflict() then leaves xas.xa_node == NULL,
-> so xas_store() -> xas_expand() allocates a new node with GFP_NOWAIT.
-> 
-> Under memory or memcg pressure that allocation fails and the function
-> returns early without poisoning the range, releasing swap references, or
-> evicting the !uptodate folio.  Wrapping the scan and store in a xas_nomem()
-> loop (resetting iter = swap) like shmem_add_to_page_cache() avoids this.
+> Therefore IIUC the correct calculation should be (eaddr - PAGE_OFFSET)
 
-Sounds reasonable to me. Will do.
+Besides the issue that Arnd pointed out, eaddr isn't a kernel address.
+It could be any guest address.
 
-> 
->> +unlock:
->> +	xas_unlock_irq(&xas);
->> +	if (xas_error(&xas))
->>   		return;
-> 
-> [Severity: Medium]
-> Should shmem_set_folio_swapin_error() return the xas error instead of
-> discarding -EEXIST?
-> 
-> If a split large swap entry still has its head slot at index while a tail
-> slot is concurrently punched or reused, shmem_confirm_swap() in
-> shmem_swapin_folio() only checks index and leaves error as -EIO:
-> 
-> mm/shmem.c:shmem_swapin_folio() {
-> 	...
-> failed:
-> 	if (shmem_confirm_swap(mapping, index, swap) < 0)
-> 		error = -EEXIST;
-> 	if (error == -EIO)
-> 		shmem_set_folio_swapin_error(inode, index, folio, swap);
-> 	...
-> 	if (error == -EEXIST && folio && folio_test_large(folio) &&
-> 	    !folio_test_anon(folio) && !folio_test_writeback(folio) &&
-> 	    !folio_test_dirty(folio))
-> 		swap_cache_del_folio(folio);
-> 	...
-> }
-> 
-> Because the -EEXIST from the tail mismatch is dropped, error stays -EIO
-> and swap_cache_del_folio() is skipped.  The !uptodate large folio remains
-> stuck in the swap cache, causing later accesses to surviving sub-pages to
-> keep failing with -EIO and swapoff to spin forever in shmem_unuse_inode().
+> I guess we need some feedback from Scott Cristal Wood, but I have not 
+> seen this person recently on the lists.
 
-Good catch.
+I'm just "Crystal Wood" now.
 
-> Propagating the non-zero return value from shmem_set_folio_swapin_error()
-> into error in shmem_swapin_folio() allows the error == -EEXIST path to
-> evict the mismatched folio and retry.
-
-Sounds reasonable to me, and will do in V2.
+-Crystal
 
