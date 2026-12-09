@@ -1,155 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE2EE606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:55:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30CCC606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jo+liFRk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHTll8XW
 Received: by kanga.kvack.org (Postfix)
-	id A15956B05B4; Wed,  9 Dec 2026 12:55:03 -0500 (EST)
+	id 321BA6B05B0; Wed,  9 Dec 2026 13:02:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9ED7B6B05B5; Wed,  9 Dec 2026 12:55:03 -0500 (EST)
+	id 2D24E6B05B1; Wed,  9 Dec 2026 13:02:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 90B576B05B6; Wed,  9 Dec 2026 12:55:03 -0500 (EST)
+	id 1C08F6B05B2; Wed,  9 Dec 2026 13:02:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5DBDA6B05B4
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:55:03 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D1C05A7E10
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:55:02 +0000 (UTC)
-X-FDA: 85525195644.17.E582605
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	by imf02.hostedemail.com (Postfix) with ESMTP id D388380016
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:55:00 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=jo+liFRk;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf02.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.42 as permitted sender) smtp.mailfrom=jthoughton@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796838901;
-	b=1K2qa4WFqFRv1qQMyjqhVaat7lJ89+i6TAWAjDB+MIwLR65Tn4dz573bm9Pk6Q2YWlPmGN
-	R1Osr26IZW1/oM4HDeecTaS+meKYLx96gSPwTlkpvmGD8AdbXJD3MfqyLPInTlE3PUvvoX
-	7USnS/abPV9gSzsmURl5WJ94lVrzNM0=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796838901;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 8F5E66B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:02:23 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1064F1A04BC
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:02:23 +0000 (UTC)
+X-FDA: 85525214166.11.81CD762
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 0E4761C001C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:02:20 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=EHTll8XW;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.54 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796839341;
+	b=fpWOBXaNU/lHcnFFW4KCIIxirFuTkdHyFeE70Y8l0pMd2Xwcny6jsvlpKnuUReo1MP/LX+
+	IhR8PkWIshZtKi6FB0hqMFVrkIwoT43AbkJHcGifUy0ZPQONyjWMURyk15g0CaMgI3gH7N
+	drdFYZBYLkx3w8TU50hXKqPwXva2/HM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796839341;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=56IR44rqrEQ8JuD2TeTaR5YOHIwMTIT6W6/faLNHgqo=;
-	b=UH3TeD+jaLA0ssfkVdVwwfOkkxXkJ4cU6HP+DvG8rJCph9Dv/2spPO6KQmbU2lNdRzz7Ni
-	ACOW3oyQzJWbz/tNQ0PjPyd9mGJ4TYmj0hMcv1+CLHMOI1L77c1ZpQv93A1bfjhmeJJNTJ
-	jZYlryrk8MKVUl98M/amees7wO+9sjA=
-ARC-Authentication-Results: i=2;
-	imf02.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=jo+liFRk;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf02.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.42 as permitted sender) smtp.mailfrom=jthoughton@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c559e9bf774so101118766b.2
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 09:55:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796838899; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YWsMSfWxVDKriC6AOljT1ZwDCsLPqSHFQiGKFHsAbxohHSks5Hr7yhyzIbT56Vg2pR
-         hCcGtK0ZX+PyTcCh8sfR8NGTdNtMlwawqM3eCP7L46rtkY0YUZZ41waRTFLchTec6zk8
-         L/PgDSZ+21+rI2KZotbRSL7IPC8JlWGaJuGSitwobyTpA3DaFK4/1YwnWk9lgySuBKc5
-         XHNpg/f2tyhfdU19L32jnkuVKyiRq4aRozmaif9BW7uR8AU0QbsHd2u4rhBvKSU7+TmN
-         dgRp1W7oojEx6B7MqaeuzCKx2cWzyzKdKf1XL1Joh866oqJ93c1wNirLHkUIXKNE7zDZ
-         kn0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=56IR44rqrEQ8JuD2TeTaR5YOHIwMTIT6W6/faLNHgqo=;
-        fh=MRcQHlnxDwi2iYa5wn3M8nWuSpPPnE55CHsP19alMwM=;
-        b=U8MV57VtbkybZ7z2j4MQoI17MCs3aPvCAB+l7N01l2yHdnnueHm3CXaDhX3NBiiuHX
-         HyPl68TbP03PLC7j19JvwYMPLVRbtMUJofA01Ft+DqTxhhCn+MOtF3PX0NpnghcAReiW
-         4lp/lhRDTSa3Ny/ctBb2nVRpC7PiOZPp5/P4MgbEL2G1ea8SfHEybQYyECUwM/x5kIUm
-         GTk2S8qO4dzX8P8rpeGvAZ4YzYC0HOol6vASvMhOUbrFfkSLYV4bqcxVyvgFwFxK603M
-         qkkCqFEO/L2R7qFzXiekHvrin4g4QhprNktZ4xJBuFWjty5VJePVLcMkVg88NvKtbmWL
-         2OCg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	bh=j3wBIeghO47KGk4xf/Sjhk8hOyfHnLh3WDH8mnxy+fM=;
+	b=eHnBV0ZeTbeY/ucOCYj8/DcB4qDDhs0Qh+JNY15TGV27nT/hg+tuUR1/yUitATgzIZs9LC
+	ZAh15WBPEoiXiV3VI9iCOqOIXYm6+8mYBhRMuLczorU10xR0KYzUFs16gIjyVIsu3Jxi4r
+	WBIeFYPLbhv5ixPfv+Hs/GqSO/F3/GY=
+ARC-Authentication-Results: i=1;
+	imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=EHTll8XW;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.54 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-8629ef8613aso472658a34.3
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 10:02:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796838899; x=1797443699; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796839340; x=1797444140; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=56IR44rqrEQ8JuD2TeTaR5YOHIwMTIT6W6/faLNHgqo=;
-        b=jo+liFRkFhtiVTbpXJfurtd+OdMkT0rc1ZmfF1iZcmeDvVmoC6c6qs7YgvbzMUikK/
-         FnEQea1x7/kVpa2LxVSu6Owu5Nh1Q1Bl6UxPQGw/lgVjD9FSfXut3r7mXUmwPjqv7KED
-         wPK2CwwvfvjpcafkVd0J/DvrvhYHisEklp8ARz9dQrlzXue3pdSzHQMezfxzPibaciC3
-         K1HrqA3/hSzCig/fHPrBdxgPi+SlE1jcUtXjs2nhCFcRmAPe/gJDYgI3p9cvfCB8vSzo
-         IsZUacWgfNG3CO0fEhm9CPzGPrH8u49jm542NjFQoJUmsICVxyWKdJG7n40tbJiXhpXV
-         YkaA==
+        bh=j3wBIeghO47KGk4xf/Sjhk8hOyfHnLh3WDH8mnxy+fM=;
+        b=EHTll8XWuRGIIjSinIrrrN3qPnDxXI5kbLNRsaqIl3opGDaq1FCyDquh/wjD0vBy6v
+         E24RrSufSreeWewutgkmxeFSRluOYmKVH4hSzqCSy7CX6Czu/yqkQDzNeCvfnR5S+xgx
+         MmLrI+RYNBirsuVtdY7s3+oAkWMm7KwGiD7oqvHZ7GjdzegGUo6rGgR0JTngQWLwdjXA
+         WWNgp/jY3cKlyxbFeLPffJwHmYZdOnK49TofwGeT9yd/pM4EwuxgV1QQECUQvuc68kch
+         1zPoL0h9k+boh5aPM4xUb/nazpYJfu8xdDf/WTqnaP1q/UE15aHRlUBANCqY+DBx+BeS
+         1lJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796838899; x=1797443699;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796839340; x=1797444140;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=56IR44rqrEQ8JuD2TeTaR5YOHIwMTIT6W6/faLNHgqo=;
-        b=hiB0guYIhKtEjzT5cpWMHQqdTpyjZMqy7w1pRKwhrBPK8dD8KnPCtLaGpv2u7wak6P
-         ftbN7wpkdqUga+yKOOv4UHE/T8eHncsPiktDKejK3hGXZOJ4MgbQdxWYO+pJoRiljFN6
-         rLitzS4ltIQRPA79cn7u9M/qrXRTsR/1X3QMrIJT/q4v6ItifOVqmqRpqQULy2Oy+5i5
-         mZLaww5Q3erMyYBszKe76mSZ/i87hemVBxDDe5r8wMUW3nOTIshMjLMBHqN5QJu/FFSK
-         NxdE1WhMXnmJiXGFQlD7ZTW2aQrKubIuDYZyZbqgwU/fFHj4PgipGMFooR2s2Dvr/bJw
-         /DaA==
-X-Forwarded-Encrypted: i=1; AL+hErGtuPYt5IlBWiXlw8vpqiZnYyoZB3TPGDTOoot1V5fKOypeFl2dDBanX0We1VyNzJNoA/vPQOYxJw==@kvack.org
-X-Gm-Message-State: AB4q+uEHfJntsgEJkoXndVH+vDxGbF4TpNTJf7GW3F9Xi4CRckdp4z7y
-	CJnHizDB5dceWqwGqMItAgijtS8PZtSjG/3XLxT6FPOniU3S8stDriklzwx4SrM5cAGb9PCC0TZ
-	yNwfVez8GxQbgdqe2B82EUXxxrXFWoOSOG5PcL5Jy
-X-Gm-Gg: AZFdTZcTyGFsI7X/ngUlYDNfkf/VPVvw6QMUHB8AxzjfuzB+vp1q5eXExB9fUfZtjNq
-	ZFYZCfz7cg/ZV3IuNKbpyY3UvLHUC3g4Ww1/x2VPs1B/1s0reM+zYnR7D/6r9ra7grl/a2uI2TC
-	RF2f07y8j/TH00raLxTrBqVMbf/gc0EAuH4ct3enyPW4vYo1z3JpNtBpqn8T00Hbw1mWIdExl8h
-	5uZf7oLAMAST3xmqNg+cA6NE1qBkFzGokcIN8pxW4LWy6dAqEp7oewAmPzd9PHmJgIKW4xImMEb
-	imE8sk+0GkyEXhjkmkVIEbnUXs+tSn3OzSFpn37GmWBU0+raKTAaVuM966qBWo5JUcYK5DVhssE
-	I3BzmJ1KAm3Z3h0A8WODvvnhrPc+NL1Cn/0AM/NGKQywpVK/VceCBv1C27VhsSk4n05RKzY0/82
-	BLQIuXLWalgVqxMMGzSZjr9qEWcxUfhSm5TJa82LL6uAJWyOVC7mSe0PD4o3eqzv60KzNE6eMQD
-	VdmW5b1aGxlJVBCvqV2JFUZD5lGxuOkrw==
-X-Received: by 2002:a17:907:934e:b0:c50:79a1:2a9f with SMTP id
- a640c23a62f3a-c5596244316mr271070566b.38.1796838898980; Wed, 09 Dec 2026
- 09:54:58 -0800 (PST)
+        bh=j3wBIeghO47KGk4xf/Sjhk8hOyfHnLh3WDH8mnxy+fM=;
+        b=111ok1WjRU84MX70wmRGvsgybQybN+60K3KrPLIu737C0Y1tzThSU8kdjcxbZ69MWx
+         6uxG4GOCrlRD1Eu7UsmKgH8uhQtLyuL6+cv853dTBiaOMfXuTa229sLyMDqpgFA4SN73
+         tpj5PUoBG7osltZOjoEmfZglMGbhrU8Xpmc5anD5ehtZ6rkPb8OWhsEWgbx9lHvMe7CY
+         f3iFN40ybADt1Q/1Ltd0qU7URPn6H1eTY/e9OMP9u1m0UrSaa/oSXZodyxZLEDfHhtKJ
+         4Oam9Ultr9g65zM+8ievj3oVL8dqszv4Y0CBIqtWm1ACgpvOqKzxmlMsIwLVingqy9ix
+         yRLg==
+X-Forwarded-Encrypted: i=1; AL+hErEyYJJ9rMFtyqKTr5Cw++tUIW71ZqjQp28mWu9IeO2uLua8RhK2yrt5PueA70o935lnE+gAJ+kFlQ==@kvack.org
+X-Gm-Message-State: APuU4Z9VxxL8oYW9Ms9gzJFLxJ3E09MSM4o+/jFmh8glDbcRwkuTeS7l
+	f2pm98kPmxJ/Wcd+VlOw+bXI2wvcpooeXTkMz1PKWphAmbhKpsYFdOOo
+X-Gm-Gg: AZFdTZdA41j9xg9LWkYdwkrHg3fcGNMIQtsAtU2iGLOrx62EEkjV71QwfSq4RbmDSvQ
+	EWL1mICQjNKWtSfBz9k99IpUh3mG5LmIPKGy6FOOTTQ4ai+q0iU7eyGo+BtCGLlRovO3wiN97gk
+	IKj4ymkG3oV/05Ks1XWDW8MyfeVFxa1lMnTMOnjdRCTgoWHym94thu6d3nMLHd61tn18suo1URZ
+	I5FB/0yaP9b3VhP+7VV8au3J99p9YtEQZP8bgcVixgm3BCwZsMK3xcKtxm834OFYSRrruCrkNCD
+	4E1PjkAwfaArgR3xYDbSoNCxnipHMLtejcxP+qh96U4nFPcgaqWTqqMFJgFjRaeajBcmIHDPtJU
+	JXxUFnHcvSdsABcenMs4KShAP2wL2Rw0muUKqKupnmiCdXF+Fitr/+ldztQW7VvSJpYXX3m6cpx
+	HFGPmbOjWes65lUTv9+LJ4WKddTycEybALRmxr+XogyDPpyY8S5XfoKRSOwq1HcNEE8uh9p+py7
+	bcaqIDD0nW9kd1j9O7p++l3T0pEimduUJA/hXWqD4Z8O7J6dnOechHAWRIGFwuVUobnqpN/BqOH
+	wY7WdH0ZAMAJx/Sid7RSF+jkCBpM8PGdphFmPsQ3E2wBtIETtfvC1Xd240FcrCGZoci6i+Xa6P5
+	sz1ce5w==
+X-Received: by 2002:a05:6830:4c03:b0:861:69b7:9a2e with SMTP id 46e09a7af769-8643c32de9dmr2797132a34.10.1796839339575;
+        Wed, 09 Dec 2026 10:02:19 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:49::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d937992sm2915855a34.7.2026.12.09.10.02.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:02:19 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:02:18 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Evangelos Petrongonas <epetron@amazon.de>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Huang Ying <ying.huang@linux.alibaba.com>, Harry Yoo <harry@kernel.org>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, nh-open-source@amazon.com, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Michal Hocko <mhocko@suse.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org
+Subject: Re: [PATCH] mm/page_alloc: only take the pcp lock when
+ PCPF_FREE_HIGH_BATCH changes
+Message-ID: <20261209175947.3155944-10-joshua.hahnjy@gmail.com>
+References: <20261209140603.75745-1-epetron@amazon.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-10-jthoughton@google.com> <sashiko-outbox-259234@kernel.org>
-In-Reply-To: <sashiko-outbox-259234@kernel.org>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 9 Dec 2026 12:54:21 -0500
-X-Gm-Features: Aa3M54pCYXiDLJBQrV4Ml3gTPukSUT2SJWN0QzkNzyhqTSwa-NxLLKwaMAuj3Dc
-Message-ID: <CADrL8HUMn5RMdTCUM_yE=HpqLp=uzgncmdajX-OikTw70vLBbA@mail.gmail.com>
-Subject: Re: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
-	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209140603.75745-1-epetron@amazon.de>
+X-Stat-Signature: 8tpxgyok3gkya69o6hnsna5r1w5j4bqg
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: D388380016
-X-Rspamd-Server: rspam03
-X-Stat-Signature: btpo8porru4ce15xooztr5nkwhf871d9
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796838900-334122
-X-HE-Meta: U2FsdGVkX19Xqz8MaQz3XnWHjNARk7ZQWypzm+VpxBOMxVy8ePuaQgESx/5tJ/+mYebZvRHdJDF7SklXhct9mfeszogYEY7g/lCE5FIRLwUnhP35VfxQlndXS38ByzXNk20m5Retjlse259LQh2CLigEtn4igPbftw6qe0P6rCgvHJPucJwQxml1qIice59OhFCyBloRF/hJ4hx+D987+OYvBnnhLSlGaM/sEfeSfo7utHtrSp9hqtS7PNnLEhUKqXH/KM5kVFoL26LvXxUJeNVrBQOXr289tt7DniKIhp2jwRCPOpJ01MAXdcIsNicimZIJdkeuYdP7xiJ5c5os/yuxNHNV+UiBI/lIWIitaaBWAscFhJ3MBwkeoj12WrNNrBCTSvVowyeary+5qdoJRe3O8qecgLx9HKKo11bTg1dVMvfW6lJcp4IJPdEvmmKhmy9vRFwU5hDJOQoHAfxsL+GfSQFNoOY5ys7F9hlV+9gSLBFl1hQft1xJyZKgwOmtpOzf17dk6fwFrac9gXiEW74PCUw+4yaDkggO9sQaqIeDn4R7jYYXwMNyM3Puz+CO1quqDvaILZquUMNqQR7va5vL4jeZcUjtfIOyXeaknzkn5uCMWRXL/q3bks0vTDL3EdDQGjKILvPsj+A+srYLDKDKtRua8fvzvPxFtflJjQ/8QnfIQDiKRNJsvt+vXGXPqWot70iiDIEWL0Y6Mlyu69GjxfTP2CfkuMAWoGYUlCu/T0OW3mN6cuz5+nECyxbbuvYpEOTVPYyJgywH8wI9Xk1JR1hPZeQRJyYA3+J+UKIyfWBC6Zc9LmiUckcna29LI3dsnyl64AmHXFD8g0ka/dfpU05PbjBV6ey9mv0k2mKNDdAwWLIUxYGFoXtyNc2dJcLYk0egpGT5+8iPp77+CQaHyNQqpuXzulb3TBsPO9KPW2TtrkCx3ZOi1UCd3RDxpknx/6DfULUEXEP5/a8
- jqMk6jDk
- l8/+5anSyZvwSMVV5sFdmIwRfvAuSlYL6bC339BJtTWEVqxT7be7TMbl3F8CzLxMkiqQC12mk9BM6MVofpt1JM21R2Pg7qIa1e4y305vNGF+x0psepBZSIViWiZDAlLSFKOdjalUraK8yIiyEZgqDGG9NlZVC3CaNzjvExw4hhXlJTXcqP9ld6ypK9mbgLkbkBv9VDGbgYZRHiCho+KfjTwEq6PNggcA3bYBu8fbB1P8R/d0fzlYZZaElfQ3aJwB4/nFH+h2nUxYEhuOnKVQGPzarwQX9/UQCv+9VuZSoAQCYfZHXjlIsTrPqyIOFiIlmJojvcNHOG6ED3rYmwyJsXPkMJuvlpu768GMxQJmykdjq1Pf/7sEYumjPRvIq+keKQu6WZK3NiiZzInWC5IjmMu3y8ZPAIYenhpu9e8V2uwrEraIXFpdPdBKlLv3DJ+3o8nG9SrZOouVk17AImUTZM3QJ32sYbBZ4gGsvwxaj+RIdOxYK6f15IAS7AUnZPdO9oHU9RvWpXYg0ELmG519dodeI2lL0f2txaastqNCuyupu659eV3k4EDVYKh3X3HNF01P7eUx7zw7Qhdo=
+X-Rspamd-Queue-Id: 0E4761C001C
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796839340-18814
+X-HE-Meta: U2FsdGVkX19MkBzJTm6QJaFiybqK5PCt/mlf2HhQzbBqMfc/dOqW+wPUd/skijcbX0r6+I3YRTmdQFmE02O8HDehmIgUaAk8sFLilOSdCC0yC0HyO8up2P+IUW12CfRV5JwE/tNZm6lF3Yf6aJ7HlpjbnCpb7G5IlGV4p8Vs2MCEyGySz1mxzWOQwEtrM3hFcxCYLaDIrNgkzvbCm0WtZqogsnneZeNzvK4oPxkTzrzk0GpQwxPiT+NKiMc7cq4/NivD7pbLk3E7IZnyiT4+uu38CTVFxkb0P43y337yT04c4tbQoTaSi8aeOZmJnukY3iYkI/r6aPqOd5ZQcfi+k3JfCcVJcGqrr98pWsA4kF6bTE1KwNV9IDaBmVr1Da2syw0pIBwtEwn7N+6e1xpqqPkE1d5yoNlO+3U+Iy99ZU1T6rmt3TBm7rPZSQ03QmDAs2PcQCU04DwudFEcXoLVt6VTWkxDW2shQAYjyYPX+WXCyXnaVCTRdtbCKOCBrqMgAD5Q1OqKKcgBhAikzPREZ3sv4s5rZZGBFZn1Zg48hFlB2qGG8EH0NaTZRRaLh6pgayeZ2MHnsM2heMW+3Ii8euf/Lco7DhYAI5uFTnpRzqOZIlj8o/kHAOgoVRsXB6X+zOSHvHSDjEvlUsy5Pq/AhG0h5cxjg/h5ChhlPlTMFEPlSI9EP97vm4A8PKt6zHU+NhjDK2Q+tuKriImVxA6VyMbqqyf/7vFVXQq5vNGgQvBQ1VeKRGCuZd2QXgDrtpR9XCJEwuulMX4tUI/Vjo0dL1ujaITEnpcWcACm5ElOosZv5+tRo9k4l++qoTNVddrsUMkIB0HZSxynK7B445+1gyBMUKaCv1KKIpY5MjugRN6x0NC/ka8NkCgSev/fa3wzOHAfLXrx2iVdheeEfXrgVMinG7gZf9ymUn2hVhvX05cyWqLAaWvgdf+AHSeagXm3Br2haKEesHOMmQRn9Vc
+ zGoMmOHf
+ 09x9AFXPaxXFMjMvjiGcx6N5GgHfKEKAV7aZP+kiei4gXR0oj123U0joqjmVbbQSKKjp7YGBic4pq8+lWFHuvV7wyr0bL4VYNGMBgs5f4f9RQioTOOCyWEsbztFswW7L1+B0N3N95hmVN6T9V7wLdAWoVRsimQbV2MFMSbB/iJ9evqbZj5qyU8sPVAocP4Gi7Yhp01CMJRQwoZ1slvlijj7BTMOB5eQKJdNS2DHwldo/19M+kHo26///bPT910jzlv3neCIxRmE4bydfSXtV2msvpaHA/Gk1n9aK8qHbpQAl4a51wlraGOayM1tWm+x5e2YlOECZuqrSIYb7/AcVCf/fCN0OhDsnIB8B9ufvSuXTJJKeToer/NSB6QhggXKDke5bEdn2z701UQYUzEXlbxFV9zd++LEOLTDFWgx4Llz6UEPfGN9X5E06Yryd6QyUhrCVIyYlMWt8TWrkInpY3lCyiTauNuSOe2kZrGFP1UiFg0P8yDuiS+v9Gecrrm97XjFXcItHIJKmQDPYVyeUG6SMyJLFlt1UuQyPtXR74PbomNWEivRSkyzEUOb35+V2tcPd3yIldMIPyGOfeLh94W9IFZYshoZLzos9fI51yj7vmi5ZI3yz7d3jKSo5N2QVKAM0iFHeV28aCDapzDQAb1Wz2vL3uofDurnAvxzbPvqYxun927dB/U1a5EWImHlg0sYLPOSRBcvAa2hjger7qAWEwJxY4OSLU2sRex78S0gGY1mu9BPE+W4+Q4xGckIWiZt9ndYlYnaeqkl4CFuhTv39+VhJ9SK769lmaMP8oAUuaHmhP3k3p8oxUZwWz22X7tRYrUCk5v18tRQ8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -158,97 +130,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 9, 2026 at 12:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] uaccess: uaccess_without_mm() calls empty exported helper under
->   CONFIG_BUG=3Dn
-> - [Low] uaccess: uaccess_warn_without_mm() lacks noinline and can be
->   re-inlined
-> --
->
-> commit b9e25d48705306c9b8e1e4c4d2f6844e35888624
-> Author: James Houghton <jthoughton@google.com>
->
-> uaccess: Move the NULL mm warning out of line
->
-> This commit moves the WARN_ON_ONCE() check in uaccess_without_mm() into
-> a new out-of-line __cold helper, uaccess_warn_without_mm(), exported from
-> lib/usercopy.c.
->
-> > diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-> > index 067f919e47321..bb8f5a111b3f4 100644
-> > --- a/include/linux/uaccess.h
-> > +++ b/include/linux/uaccess.h
-> > @@ -25,9 +25,15 @@
-> >   * that keeps user addresses belonging to a specific mm must check
-> >   * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
-> >   */
-> > +void __cold uaccess_warn_without_mm(void);
-> > +
-> >  static __always_inline bool uaccess_without_mm(void)
-> >  {
-> > -     return WARN_ON_ONCE(!current->mm);
-> > +     if (likely(current->mm))
-> > +             return false;
-> > +     /* Warn out of line to keep inlined user copies small. */
-> > +     uaccess_warn_without_mm();
-> > +     return true;
-> >  }
->
-> [Severity: Low]
-> Does this regress code size on CONFIG_BUG=3Dn kernels by emitting calls t=
-o
-> an empty uaccess_warn_without_mm()?
->
-> Previously WARN_ON_ONCE(!current->mm) expanded to a plain condition check
-> with no call when CONFIG_BUG=3Dn.  Now every inlined user copy emits a ca=
-ll
-> to uaccess_warn_without_mm(), and lib/usercopy.c still compiles and
-> exports a no-op function and ksymtab entry.
->
-> Gating the call with IS_ENABLED(CONFIG_BUG), like copy_overflow() in
-> include/linux/ucopysize.h, and wrapping the definition and export under
-> CONFIG_BUG would avoid this.
+On Wed, Dec 09, 2026 at 02:06:00PM +0000, Evangelos Petrongonas wrote:
+> When a CPU comes online, cacheinfo recomputes the data cache slice of
+> every CPU sharing its last level cache and calls setup_pcp_cacheinfo()
+> for each of them. That takes the pcp lock of every populated zone of
+> every sibling, mostly to set PCPF_FREE_HIGH_BATCH to the value it
+> already has. With Z populated zones, onlining the W CPUs of one last
+> level cache one by one takes these locks Z * W * (W + 1) / 2 times.
+> 
+> Commit 5cec4eb7fad6 ("mm and cache_info: remove unnecessary CPU cache
+> info update") limited the walk to the siblings. To avoid the locks as
+> well, compute the flag first and take the lock only when the flag has
+> to change.
+> 
+> zone_pcp_update_cacheinfo() is the only writer of the flag after
+> pageset setup. Its callers never run concurrently: CPU up and down hold
+> the CPU hotplug lock for write, and the state setup holds it for read
+> plus cpuhp_state_mutex. The free path changes only
+> PCPF_PREV_FREE_HIGH_ORDER, under the pcp lock, so the flag can be
+> tested without it. pcp->batch is not written under that lock, so
+> reading it first changes nothing.
+> 
+> Also add a lockdep assertion for the CPU hotplug lock.
+> 
+> Signed-off-by: Evangelos Petrongonas <epetron@amazon.de>
+> ---
+> On two 193-CPU arm64 hosts, each onlining 192 CPUs one by one after
+> boot, cacheinfo_cpu_online() goes from 36 us to 31 us per CPU (median).
+> That is 6.9 ms to 5.9 ms per pass of 192 CPUs, based on the cpuhp
+> tracepoint times.
 
-Reluctantly... okay. It's a small extra diff that I don't like, but
-sure, I'll add it in v4 (unless someone tells me not to).
+Hi Evangelos,
 
->
-> > diff --git a/lib/usercopy.c b/lib/usercopy.c
-> > index 9146c729c47ac..3d547ecb74df0 100644
-> > --- a/lib/usercopy.c
-> > +++ b/lib/usercopy.c
-> > @@ -26,6 +26,12 @@ unsigned long _copy_to_user(void __user *to, const v=
-oid *from, unsigned long n)
-> >  EXPORT_SYMBOL(_copy_to_user);
-> >  #endif
-> >
-> > +void __cold uaccess_warn_without_mm(void)
-> > +{
-> > +     WARN_ON_ONCE(1);
-> > +}
-> > +EXPORT_SYMBOL(uaccess_warn_without_mm);
->
-> [Severity: Low]
-> Can the compiler still re-inline uaccess_warn_without_mm() since it is
-> only marked __cold and lacks noinline?
->
-> __cold does not forbid inlining (and expands to nothing on GCC when
-> CONFIG_FUNCTION_ALIGNMENT > 0 without -fmin-function-alignment), and
-> EXPORT_SYMBOL() does not prevent direct-call inlining.
->
-> Under CONFIG_LTO_CLANG on arm64 or loongarch, where WARN_ON_ONCE(1) folds
-> to a single inline asm plus ret, or for same-TU callers in lib/usercopy.c=
-,
-> re-inlining would duplicate __bug_table entries and defeat the size
-> savings.
->
-> Adding noinline to uaccess_warn_without_mm() would guarantee it stays out
-> of line.
+Thanks for the patch! Just out of curiosity, I was wondering how you
+discovered this optimization opportunity / if there was a concrete
+usecase where this would be super impactful.
 
-Thanks, but I think __cold is right. If the compiler wants to inline
-it anyway, that's fine. There's no real need to override that decision
-IMO.
+It seems like we shave 5us per CPU onlining, and in your analysis for
+192 CPUs that's 1ms saved per boot, which could be saving...
+
+[... snip ...]
+
+> +	free_high_batch = (cci->per_cpu_data_slice_size >> PAGE_SHIFT) >
+> +			  3 * READ_ONCE(pcp->batch);
+> +
+> +	/*
+> +	 * After pageset setup only this function changes PCPF_FREE_HIGH_BATCH,
+> +	 * and CPU hotplug serialises its callers. The free path keeps this bit
+> +	 * when it rewrites pcp->flags, so test it without pcp->lock.
+> +	 */
+> +	if (!!(READ_ONCE(pcp->flags) & PCPF_FREE_HIGH_BATCH) == free_high_batch)
+
+But we do have to weight it against the complexity that we add. For
+instance, it looks like we introduce a lockless read for pcp->flags
+which then breaks the convention that is outlined in mmzone.h:
+
+struct per_cpu_pages {
+...
+	u8 flags;		/* protected by pcp->lock */
+...
+}
+
+So we have to ask ourselves the question of whether the 1ms save per
+boot is worth adding the complexity to allow pcp->flags to be read
+locklessly among other things. FWIW, the change itself looks correct.
+
+What do you think?
+
+Thanks again for the patch. I hope you have a great day!
+Joshua
+
+> +		return;
+> +
+>  	pcp_spin_lock_nopin(pcp);
+> -	if ((cci->per_cpu_data_slice_size >> PAGE_SHIFT) > 3 * pcp->batch)
+> +	if (free_high_batch)
+>  		pcp->flags |= PCPF_FREE_HIGH_BATCH;
+>  	else
+>  		pcp->flags &= ~PCPF_FREE_HIGH_BATCH;
+> @@ -6505,6 +6517,8 @@ void setup_pcp_cacheinfo(unsigned int cpu)
+>  {
+>  	struct zone *zone;
+>  
+> +	lockdep_assert_cpus_held();
+> +
+>  	for_each_populated_zone(zone)
+>  		zone_pcp_update_cacheinfo(zone, cpu);
+>  }
+> -- 
+> 2.53.0
+> 
+> 
 
