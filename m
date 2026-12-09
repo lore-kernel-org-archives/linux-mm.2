@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19E7E606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E43CC606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:51:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RG0BEGqb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlH7ZueX
 Received: by kanga.kvack.org (Postfix)
-	id 3B2DC6B05B8; Wed,  9 Dec 2026 13:50:25 -0500 (EST)
+	id E168C6B05B2; Wed,  9 Dec 2026 13:51:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 362AD6B05B9; Wed,  9 Dec 2026 13:50:25 -0500 (EST)
+	id DC62F6B05B5; Wed,  9 Dec 2026 13:51:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 22DD56B05BB; Wed,  9 Dec 2026 13:50:25 -0500 (EST)
+	id CB66D6B05B7; Wed,  9 Dec 2026 13:51:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0037D6B05B8
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:50:24 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A1FAE1C3540
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:50:24 +0000 (UTC)
-X-FDA: 85525335168.04.03B4115
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id EF05420008
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:50:22 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RG0BEGqb;
+	by kanga.kvack.org (Postfix) with ESMTP id 911876B05B2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:51:44 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 338811C3C9C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:51:44 +0000 (UTC)
+X-FDA: 85525338528.10.DDC6DDD
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 70C4E14000A
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:51:42 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LlH7ZueX;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796842223;
-	b=zNXlBDkmPll0loNII6fJ/X/ReKs43Fb2XnOIgiarVZ4c+dow4IwGf/JOB03pQEkrldQnOt
-	a+VhntwhMnSswdGwliFg4ht6oTSHbIeYCDXMAkMmXvPyHg5gGIV2hF5Fa7SNvnQHMOSoHL
-	V4CrD4PUG8M7rXtnDApmbi5lHv8kqos=
+	t=1796842302;
+	b=23i8F2X00kcWFO/ZYdLUMAVgBop61vAyrKvTUuVyLaDHhlrXep4eb13jCisuvYWhkW+NHs
+	xJmzTIe8bMt32Pc6wOrMerIkizsJbyfDRxlBsCypo+y9DTHnlBZqecKBFFt/k8QZjQM02J
+	uHMb2E6Irq3boswGFliUUAQuGsoDhJk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796842223;
+	s=arc-20220608; t=1796842302;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eeUXb7XWSRkboCX3bFPxToPM/Xp1xwtcrTZw4wjWmkU=;
-	b=HXzcnpRSw9WiFf3mdKvb4+ryDa3687R6qXiCzt/rNp8UI22gGKhDZMuw+NOZV6SeNd7zge
-	7YSPeV6ESt8oD0M8jaoLz5MgsJIh0OyOAy4fd6k7smLx9hYfwkKL28HmdMfo8H0oPK6tsG
-	69x14Wgemqca3/TVtqM7yEm8sgQkQyw=
+	bh=0JCZfQs/vUvS36Toxxn5CHvg/SLHp1/TZ7Wrc+/CiCc=;
+	b=jQvc85I1jUgRH1i/dQxy0ThuSzaGI3oTtzrPQs/U+ZGsdTtyBJeGoBlDezkH6krRn90eYZ
+	5Tf/2oTyC2bvN1lzqgvaG6jwHj/qcSHeNoBYXv6vfiS1d8rU2L83k3v6R7Sp/FczYc9wul
+	pa7u/D6RVvQD+V/OatYXBvrkXIvLN0A=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RG0BEGqb;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LlH7ZueX;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ECE1F40366;
-	Wed,  9 Dec 2026 18:50:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964F91F0092B;
-	Wed,  9 Dec 2026 18:50:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0E37F60CE5;
+	Wed,  9 Dec 2026 18:51:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4F71F00936;
+	Wed,  9 Dec 2026 18:51:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842221;
-	bh=eeUXb7XWSRkboCX3bFPxToPM/Xp1xwtcrTZw4wjWmkU=;
+	s=k20260515; t=1796842301;
+	bh=0JCZfQs/vUvS36Toxxn5CHvg/SLHp1/TZ7Wrc+/CiCc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RG0BEGqbfUpYVGnXMRbECdtHdWVl0FmkltP8Yr1CSa81f5VGbdyfTPFZi4fz8ZdUU
-	 86Kc4sE394ms2VQ2uht6cSWHvIIxlzMxc225S1erYan9dCytMBCBCydUeMnLtB6qLH
-	 pQKFkZlmKehh/i4egjLjUNfkySiYCNk1nsUoZEr/o2OKQPyjjfVGhJmG1II97Ig51L
-	 o+c1pO+H71J4KxsSl6pI1cCx2weLkSgtCFejegbb4gq0TanoQrFJwDBbdFqvnTVkbR
-	 ob4XuD0LYAntWQXt0e/q3Pzo/oxMyD5kvV4mFIQ6oyD5bS4XotGeJboQbMaC+MTsV3
-	 SeaIwp2/+vzQg==
-Message-ID: <sashiko-outbox-259391@kernel.org>
+	b=LlH7ZueXoPhpOG5K55lvwE9AMQGyIrXH62UiNWTuRa5EQzWamuJHAQHbD2RaVQnOs
+	 fa98Mx1bxCGtHG2dxrM0lv/3HqmkkrcWsiF0TlZX3KtAMxgVZhvHI9ieqYyLxY4Fup
+	 3/jhmkaEj8gTdvq+/Vhu3/gwgBk6Y9RjIvbcek6IGPIbDoYJlhwyBhx/pyewQ9E7oA
+	 wJMHQgmKdO5/YEUDSqtFWCht5sEuflpmueMsgFvu3LncybVJoxqE81pIAIrDhnz+KU
+	 Z1xITFN6k311XR90chVeU1QfzZ88f/r/IrojMg2rGtWRIw59d8W0++ftECuhap/PYz
+	 Pttjy1N0OH22Q==
+Message-ID: <sashiko-outbox-259393@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v5 07/13] selftests/bpf: Add verifier negative
- tests for BPF OOM ops
+Subject: Re: [PATCH bpf-next v5 08/13] bpf, cgroup: add kernel-internal
+ cgroup struct_ops attach helper
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -79,26 +79,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
  Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
  Shao" <laoar.shao@gmail.com>, "Lian Wang" <lianux.mm@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <20261209183232.2129429-8-bgardon@google.com>
+In-Reply-To: <20261209183232.2129429-9-bgardon@google.com>
 References: <20261209183232.2129429-1-bgardon@google.com>
- <20261209183232.2129429-8-bgardon@google.com>
+ <20261209183232.2129429-9-bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:50:20 +0000
-X-Rspamd-Server: rspam04
+Date: Wed, 09 Dec 2026 18:51:35 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: EF05420008
-X-Stat-Signature: rqra5w77qdwjsqiq7f116mhcfbwi6jkn
+X-Stat-Signature: 1gcnjq4zsskcies9r5xoksj9ycu6skc6
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796842222-920232
-X-HE-Meta: U2FsdGVkX1+gnDrhKOwOfZ8LlGwoTEfs79WccLbCeN3LpSA5xY2MLp2b7Fy6PlIEqAXMmwBp4Qpk6U5Ameku++yWKgF/gvpVLiHkZNihheUaqdWVgR93qicaltB/U+P0C843BA/8Wpn04qOiDh46ss61HW8FtbOxo0IPnXwjHZHWE+NUmNRSXbxCYawXCvJ9wfUWxtUzdI2RNlRgUUSuAytc/jQrcZlU1auQ6LZDcTCnRv3QWV8GDXk24x+CEFImCypDClPm6pZabn0qKpjFwPNJ/T5tbbJznlp8ETDfhkEUjcJUT7meE7eKtREkf8/makvl7Q+T3JV8hFf+pWUevvdHGIqh1tEbg4dAb5X9Y3Bgc9HYyID8zwzWlzLm62rjegVCsQBApN8jPMYKd305fGW9A2azPQS43aKvg4busg99DDgmqUKyBvUvN3YkabkFuvVby+b9Xbi4kb76mL9FPFHdwt2cxgMTG+U0ggMx59e/h5/SEkUBj4X4oVi+2b9Nf6+qfD8G6PcQAQqLmAIB3gilu3IyIkmXi6O5tc7zFM6Z2DcFtZEOOaFMcrK41BMpHxS5hluyDNzuJwoDdTmxNbjQrea+aM1p3HDbHulYGp7krgLzMLyW9va+YDuWzWVZ/TlnzGe52PObqrsHx20ReZ4e4spgC102d1XyDmuv0V4nVfJAqOUOnLUOxiNy/XfB/3Y/+tALZNyeL4H9dhwGQGmvUfX31ZV2mstk3JAxi+NMu4BMOCugR+B9NYPLvm/FHcwDYuIlRBL3c2UqL34DBjVa1bCLH800rryoeqk4p5V9snpV6J0dTWpESdzQquS7uifHeYvYQasGvrDOL24AdySyUy66z6Ut81L6rQmlLun0K/SgtVQHyaIslbmx0PAe1v39/ECMAiE/5I5U2dqh4xnX8xRS5+LbQZ/kYEngOU+KN9IL88rmHZo08COfVerLW0MmG51gO2zbZHTgeDu
- wX3Dja9A
- FN3e9r6WrbCZe3fb+NdBCLjWzLnQlJPAyU2ljyjbF/qyzyFP1yv8dXIklEoJVfJ1dk67CJ39tFTuaj7fscRA8eh1+KQFWfwWEuyII4mWqgsZ365ulyQIUkyM8uQxCqoCU4vW2Pfh7NTV9O+q0Jrw+yODZYUEZ9wXYuQawbxzyUkxo4wCz8WoL4GCvCDQnbKUsvceZGkTYDoaBKjwMJg6pHFStNunCDNSJ5eKpWnjrxXOdtBsFxC1f8U/ot0uL9IXXgJoYihTKrmRLC2Wu4bKLjlgrN8E4It6jThLvQlKizw55D0fYuW0MEfpv3oeWLnE6YwGt3R+0m3+KjKCKHP9Vv1nKIIhx7TTtVu5rrD2iBIZlYXgkNtQfXFbdhoeSYTwCum2Dn34T+k1EiopzgKR9/mehmEphLgdYyX7nv0TLkfMqfXLxQ6aDUuWEC53FJ2vR7j6QP3KImw6kGMpbB1IzTZ7m23ufMUBXR3iI6Im+SAtGy0CFBbxZZoAW68LDWh/j04Zkonh3NXWuFrZcqr+8DxQgaXe5W+vor5XuxVVMbyM1MqptNuBithX5gRxiknKjfePWHcoV+AbDSYXCHPVxXy1OuzJUOpEKE6dS0eAu58YnPSvjWy3Xy2cjEphwFYuiZ4fvXPJ7JcKIPrCJ05jSQC2WVclAdkenrwPfQOpxpGJXWMwrsniFvrL5qckL7+jB8cKLYGhkrbVY9nbhYJ50fggpuT1Rx7/9HbegRSunetRX1XyGoC1uPEWLwGy0fd2u8Y65e56x/JWJ9KZtLQ4UioCXBdcU/zjW9Uj3X6VkPPoJaaCLqZOvaivSNm08p8ot2oAOC0YiG+taHWymn2Cq79nVB02RPEBdyiBc
+X-Rspamd-Queue-Id: 70C4E14000A
+X-HE-Tag: 1796842302-303391
+X-HE-Meta: U2FsdGVkX18i7jR5kjSCYs4mlcv6DCg9YGPmhBc2PyZoNqJ03GPfQwZK94wQxKW6uIq+eXfoFBhhnNDd9p0fefAWy8HOEyEGYgN/beQBVJyRTbBfvnFOVmEGZll8WJA6o0d86Pk1ynS2nUTz9Xxa1FLA90kWmsdrz3VZEBnw/eblRYGv49YEcMvNrOnHQeeKF/5p5hWPWEWPCNdWJ+vk15t/566AzBrv5EBk9sYD6tgmcNp+w8lDaZWlfsnuz2/OqdldYurjZ6wseZlK5S3lEWHyhqrOiYyxbTzhz1XoA4D9aZAYiyOliLOUCeg0POoICsTYoyqcbIwBoAAbqwZt1cPciADFPuqa1H8eGtFcI2Hs1wFOK8+PanvKM+PDcujyYsEiJu1zg3vTy+FFZM49cjlttwZvn+KuZz8+AHJq+OFoJlGyQSEDAF3wP1D4yU6AQXx7Z1K/SpQTIhqMxmmqJD3phA3aHi7i8qccdUJ4lmIGBBSf9bQboqokv/m35od8x5Xq+ufAkFsctyiVbD82MP1qcZ8myJnfrhiSWK+aWp1orSWWQF2iuJbb9xPsbOpB+NWvhThVdhSA8JBMoEaaX6R2oOBPYrKOUh2EFhYSfvT6o3H1lpjZNopS1aLI+Pl8wZD1zRQxbiXS6UqHi4OjHn7f09+teE0dxTUlSgSBO+3kKFQPVZ4SSHzHUXsg0fr5zAp7iVTXjVejHk4ZjQZWqjTyxNJvEptDfUoQWWmy2VPd3EAEWSo1IbtSuRg8HOP2MWzveWh8ap3TdNcJPoPoEWj3OaRSc73bc7JJ7WxivGch6YgvLjcMcGCkCwj92iBmR0CS6QEGFYY02q3JGUtX/z6zproeZmC4MHrdA8xPi16mie+586Y7crCZyy7LgOd215LOKr+i25o3q2bwuKWhUnD7RxEnA/wlHwqUL5jRcag5g7/OTmtOGyhKbXVfroqPYqFyWSOJFSFrKYbyQnX
+ 8TzcgiNU
+ ur+ZkK9pNtXTvBWxRztJE7+HNXCyxl1PYpspxId+2UOWPSMz2BuhUGRVRb3UUNZ+Xq3S52u4u/f8sBswQZfkNBSgMGlS0OcU2fsDPHXYE/mfl2XPDkdsJbkdXx3ACW5XhQqMQqeKMhEUCSSThyCZDzNaaynT7D33ajlLnZWK+LFeblFUCE0b35WBCIL604zexmYBi1PmAWu5FKcMOYyqERD/SNIycgpa/nzvYGzXYwoZ7LZp9OeRL7F3ebQ07I7yBUmt/rDNPm9GkRYHzRA3LnvC5E2mgsM6QHPWRfzFWJDHMk2CCXFgr03A4DcmPTN5oTRuSx+Ubcm19D0tltpkDHxKEpaGr5oQFs/1w9dgITOp+4kma+JidpkzsDk60+x8wRBUXNWFDDVaSG4eMgmdkLllxNACiBhdURtFLKwkd7FnmNwHkjYM6ETE1lEKwf+kElwbN+8ADIu19pJfcXAAR3/zbp2efg2//FWxTWAW7TJS/OLUzx18Lzy0EAFcY9eK6yTH/XU1j7NxxIN1BlBTp0CWlR8zipYG4zb4p8ACwyifewnpY/aeY39n0Mz2/RFxoaThaLmxAPQ/Y4+6qShvNc9LbZm3vMuF1R0kOT6esGWwjNicJbIxaA4hUCAZIlMmvj94HrqMbuvAD2hfs7duqps0RPHV6ozWesjVmDLmxgMhxM/Gql+Rzcpu7FmrOhF2Gk5OHWCSHopdxkuptruOjgPyNcsx4/34DJDTVkMIAI6hpKTVG5yxb7caG6krQVTjqpkPQws0vsI6IRd6CSNNBxPdnxOHROvuTtejmcdGEarMmEpwmX5paH4ZzfLiI8lBFdF2/dHGKMdp62y3CN8EmKAm2h3N4W+zg0+aJgRTE3f9v/1MCgy0qTjaTFRf3imuDJ1Sd0cjHoqzTcqY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,54 +107,102 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: fold test_oom_neg() into existing
-  prog_tests/test_oom.c
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] bpf: cgroup_bpf_struct_ops_attach_cgroup() omits link_idr ID
+  allocation
+- [Low] bpf: missing API documentation for
+  cgroup_bpf_struct_ops_attach_cgroup()
+- [Low] bpf: open-coded map check in
+  cgroup_bpf_struct_ops_attach_cgroup()
 --
 
-commit b7d5de416666d91541faedae11fbd5a08dd81073
+commit e7d969d64f3a986ad0996c048177f6c5d3a7b5ca
 Author: Ben Gardon <bgardon@google.com>
 
-selftests/bpf: Add verifier negative tests for BPF OOM ops
+bpf, cgroup: add kernel-internal cgroup struct_ops attach helper
 
-This commit adds verifier negative tests checking that
-bpf_oom_kill_process() is rejected from SEC("syscall") and that
-non-allowlisted sleepable and dual-mode kfuncs are rejected from
-bpf_oom_ops handle_out_of_memory callbacks.
+This commit extracts __cgroup_bpf_struct_ops_attach() from
+cgroup_bpf_struct_ops_attach() and exports a kernel-internal helper
+cgroup_bpf_struct_ops_attach_cgroup() to attach a cgroup struct_ops map
+directly to a struct cgroup without a userspace cgroupfs file descriptor.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c b/tool=
-s/testing/selftests/bpf/prog_tests/test_oom_neg.c
-> new file mode 100644
-> index 0000000000000..779c4dd0aa4d8
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
-> @@ -0,0 +1,12 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +#include <test_progs.h>
-> +#include "test_oom_fail_syscall.skel.h"
-> +#include "test_oom_fail_ops_sleepable.skel.h"
-> +#include "test_oom_fail_ops_dual_mode.skel.h"
-> +
-> +void test_oom_neg(void)
-> +{
-> +	RUN_TESTS(test_oom_fail_syscall);
-> +	RUN_TESTS(test_oom_fail_ops_sleepable);
-> +	RUN_TESTS(test_oom_fail_ops_dual_mode);
-> +}
+> diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+> index dba22e99197d3..48e21e2cabe05 100644
+> --- a/kernel/bpf/cgroup.c
+> +++ b/kernel/bpf/cgroup.c
+
+[ ... ]
+
+> @@ -3325,20 +3294,104 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map =
+*map, const union bpf_attr *attr
+
+[ ... ]
+
+> +struct bpf_link *cgroup_bpf_struct_ops_attach_cgroup(struct bpf_map *map,
+> +						     struct cgroup *cgrp,
+> +						     u32 flags)
 
 [Severity: Low]
-Could test_oom_neg() live in the existing prog_tests/test_oom.c instead of
-adding a new standalone file?
+Should this newly exported BPF_INTERNAL helper have a kernel-doc comment
+documenting its caller contract?
 
-BPF selftests can define both parallel test_*() and serialized
-serial_test_*() entry points in the same file (for example,
-prog_tests/res_spin_lock.c and prog_tests/bpf_qdisc.c).  Folding
-test_oom_neg() and its skeleton includes into prog_tests/test_oom.c
-alongside serial_test_oom() keeps all BPF OOM test runners together while
-still letting test_oom_neg() run in parallel under test_progs -j.
+Callers need to know that it sleeps (GFP_KERNEL), takes cgroup_mutex and
+cgroup_bpf_mutex via cgroup_bpf_lock_hierarchy(), requires a cgroup v2
+default-hierarchy cgroup, takes references on map and cgrp, and returns a
+bpf_link that must be released with bpf_link_put().
+
+[ ... ]
+
+> +	/*
+> +	 * Unlike cgroup_bpf_struct_ops_attach() (which is only reached after
+> +	 * bpf_struct_ops_link_create() validates the map), kernel callers
+> +	 * invoke this helper directly.
+> +	 */
+> +	if (map->map_type !=3D BPF_MAP_TYPE_STRUCT_OPS ||
+> +	    !bpf_struct_ops_map_cgroup_atype(map))
+> +		return ERR_PTR(-EINVAL);
+
+[Severity: Low]
+Should this reuse bpf_struct_ops_valid_to_reg(map) instead of open-coding
+the map_type check?
+
+Both bpf_struct_ops_link_create() and cgroup_struct_ops_link_update() call
+bpf_struct_ops_valid_to_reg() to also check BPF_F_LINK and
+BPF_STRUCT_OPS_STATE_READY with the smp_load_acquire() barrier that pairs
+with __bpf_struct_ops_map_update_elem().
+
+[ ... ]
+
+> +	bpf_link_init(&link->link, BPF_LINK_TYPE_STRUCT_OPS,
+> +		      &cgroup_struct_ops_link_ops, NULL, BPF_STRUCT_OPS);
+> +
+> +	cgroup_get(cgrp);
+> +	err =3D __cgroup_bpf_struct_ops_attach(map, cgrp, flags, 0, 0, link);
+> +	if (err) {
+> +		kfree(link);
+> +		return ERR_PTR(err);
+> +	}
+> +
+> +	return &link->link;
+
+[Severity: Medium]
+Does attaching this link without allocating a link_idr ID leave link->id at
+0 and hide the active attachment from userspace link APIs?
+
+Because the link is never inserted into link_idr, BPF_LINK_GET_NEXT_ID,
+BPF_LINK_GET_FD_BY_ID, and bpf_link iterators omit it even though
+BPF_PROG_QUERY reports the attached map on the cgroup.
+
+Userspace also cannot reference it as a BPF_F_BEFORE or BPF_F_AFTER anchor
+with BPF_F_LINK | BPF_F_ID, since bpf_get_anchor_link() -> bpf_link_by_id()
+rejects id 0 with -ENOENT.
+
+Allocating and publishing a link_idr ID here (without requiring a userspace
+fd) would keep the link visible and referenceable like other attached BPF
+links.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183232.2129=
-429-1-bgardon@google.com?part=3D7
+429-1-bgardon@google.com?part=3D8
 
