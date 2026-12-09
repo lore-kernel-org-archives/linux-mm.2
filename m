@@ -1,96 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC9E1606A33B
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5DB7606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgtgZBrl
 Received: by kanga.kvack.org (Postfix)
-	id 199886B05C4; Wed,  9 Dec 2026 14:46:48 -0500 (EST)
+	id C6FF96B05B0; Wed,  9 Dec 2026 14:47:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 14B2E6B05C6; Wed,  9 Dec 2026 14:46:48 -0500 (EST)
+	id C222A6B05B1; Wed,  9 Dec 2026 14:47:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 038DF6B05C7; Wed,  9 Dec 2026 14:46:47 -0500 (EST)
+	id B37F66B05C6; Wed,  9 Dec 2026 14:47:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 9539B6B05C4
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:46:47 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 35772A053B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:46:47 +0000 (UTC)
-X-FDA: 85525477254.01.8AED6C4
-Received: from mta1.migadu.com (out-92.mta1.migadu.com [95.215.58.92])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 2C4F280015
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:46:44 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FZkmZgAe;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf02.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.92 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 879A26B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:47:36 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 18D3580536
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:47:36 +0000 (UTC)
+X-FDA: 85525479312.07.36FCF36
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 7E91D40005
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:47:34 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hgtgZBrl;
+	spf=pass (imf01.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796845605;
-	b=wEVp+0YH6FQshrcFA9k/HVcZDx3Dl8wWhI/tFp2yW9LjqbuVkr8TD0FUhnOYnxq68blMst
-	ctfOWalSqrNMysC5qDWVZkHBuBjvgdeQy6yVSh+kzPJ7nbcF0u4ezI8QDVVjXG5pnN1jaE
-	z3aiVT47UZt5c8dZbXhdr2Igplo2v2E=
+	t=1796845654;
+	b=KiDdJeM0ocyxnvexXxhZsM5q0IGZ9ZsSkn7LPMo5D8tU/5e4rrYvQ7pqDlD8974W0PMWO+
+	Tk4ucddEs6t6/RuIC1bgnX9WIYJ9um5FaZRqda4fg2WDvmy5F/g454sobJrbOBLfjFLYqY
+	V4MhT56SaVNdeF0UvTauh6kdgesJ2oc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796845605;
+	s=arc-20220608; t=1796845654;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cKR5imV69Cg1klhj91lWQgaUByV3nmYNS6/Qu7mMlNY=;
-	b=jBRWb/oky/G910twAb/1omy97tK43QVjvN1TSckuvteS0EmyAhb2eouZBIA+cOhlmzaeaQ
-	KTMaamLxwwQ0noochfOZ5JkVW1dls6DlkGdUhzXUFTjd8HiF7JGGX3MEIGVdKCknUWD60k
-	5QOUJaO1Z7uSa1wieUuz2mmDqhHZNR8=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=8AcUq9kjmbezyOTYL5QovTiixUqS7gMK4Ihr2iEmle0=;
+	b=i+ysd1GQDjCLFKohlib3y1IW9cR+cQZAfkj6UIEvb2PHVaPqfWCH7dgFsOhzhhAiWDfELz
+	anrlyKDuKX9LPGWft5o6sJ+tQ8zRB/wX+M+TNxW8/QsMrzhTRMGz2IA1xk2SRzKreT+RMe
+	LVtTN59Wd1H1CEN5xKfGtQSCh341LO0=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FZkmZgAe;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf02.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.92 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=5VtXS6I5Pnd/eAxPXa3snsEX+EUcTzK7HZP9twJP36g=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796845603; v=1; x=1797450403;
- b=FZkmZgAeW9AOvBFy0KZoxXzauyzduBiknsGNE0Zfv6ZvzGWzTgEU+kbxKrbPCcaRoSNH7yUb
- 3GWdEjw1nV2AqBIZ6OcaMdf3mU6FarsgUNjgIWoYlVFWAJxJGzhODDtJUReyfXQMbog0o11swLS
- QyTi+GTUD2Rzua99BZ66SIPo=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 1de6d014ffe7a236;
-	Wed, 09 Dec 2026 19:46:43 +0000
-X-Mizu-Trace-ID: 1de6d014ffe7a236
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 11:46:42 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Chris Down <chris@chrisdown.name>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, 
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] selftests/cgroup: wait for removed cgroups in
- test_kmem_memcg_deletion
-Message-ID: <axmwDW83KU1bYhbz@linux.dev>
-References: <cover.1796765403.git.chris@chrisdown.name>
- <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hgtgZBrl;
+	spf=pass (imf01.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AC6814415B;
+	Wed,  9 Dec 2026 19:47:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345C11F0092B;
+	Wed,  9 Dec 2026 19:47:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796845653;
+	bh=8AcUq9kjmbezyOTYL5QovTiixUqS7gMK4Ihr2iEmle0=;
+	h=From:To:Cc:Subject:Date;
+	b=hgtgZBrlAOlbE60JgoyLC2Gg7OF3+hHdGjTEqrUw43ZOFR9oMVY5PuTFqKHpN8OAi
+	 e3kvUO/XjnPYrW2pyXGDvy0V0hK/+N46+7BjYzKRuwW0F+9hPXpeSVBdKeYIrHH8lo
+	 /IKQO70kop886B/yyXlixpc6c5Pg4RhZ3xqPOePLXAeKi4Ui430nWB06L4ATWmoPjM
+	 DE9ploamJAWs5ns2FOxfGQ+BqIBws4s7Z1PwsFMVVBvryeVBIjU9BIokV1yMgUksam
+	 hsf1KhF+au/y+1kM2PrpCy6I5LaLZGnq2vaHX6b3BMITVt4574kEFFVivE3jGrfnSu
+	 NN7zApSoVs++Q==
+From: Yosry Ahmed <yosry@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Yosry Ahmed <yosry@kernel.org>,
+	stable@vger.kernel.org,
+	Chris Mason <mason@kernel.org>
+Subject: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
+Date: Wed,  9 Dec 2026 19:47:16 +0000
+Message-ID: <20261209194716.661271-1-yosry@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
-X-Rspamd-Queue-Id: 2C4F280015
-X-Stat-Signature: 6gm4aeq1ee6zf5wmray3bwb13hhk8g5w
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796845604-615974
-X-HE-Meta: U2FsdGVkX1+zyF9ad3TwZBW90w7o8Kfjq4yQrHjiZs736OxkmSru5a9HzaWVQfIP0bx+xfn8lDJSUruVp34i0Qn593ak+haDfb6jNGRU84ITAX6UFOdUFexg9CS6bhqpYA4mwXY72oT7Wsm7UmMWKMGbH1kVvTA/9XNYuQmqqxH8CUUsCazW5y1ABoVop+W9kRY6qO6mObdOgFNtKNCmE4Qjr0jus57+HBpsx3kCDFWGE+vXl+F4xkPQvU0DIZiNi3grlEb/cR2jscCH+qG6QXJpzntzkCF1dXzCXcCfHcYs0fffAd56nLzHuWLAO4/Fywws9EjRS58rGioYs6stvn3KI6LU3wdVwNFBVEYVvMPR8J8k9QH12cCyA0Xf1ZHXcNziW+wzSwC99hr9EWnjT9OGBPJrN/Pduy95yOKBerIeKQDDG4ExA6q6Q2waX16lzR7E0yruPMoE7QaC76nVpa/rtIwIt25S25gPPO4n4rP2DgoUwPTZiJrNjxV4Trcd16rHaRLbPhqKLpuPtutcS3xKy343qmd5rwgaHyyTnARQfZ5wycFDzrE4Gt0knbLQU52CRwN118rjRuulnwgSHx2JRibBN7qxKKrwyaqHoRHcLpds+GazVnA89nFpanWXplhrVtVlohxnTPrCdUIAckPfjG3FlqjkbI4VkN/HpIGPbxsDQ5j7N55A0W9lF4AllR0kbdwsuth6SclJkolwp2GOjuFKZiSgYrty0VihSqTXfsgrdR0a7ThbBENoEdZuX1fDSzs8LAdlsJ4DicqvU2UrgrUYx4kkUcKLj9yhDsA7LRez9U2icu7/cA3B5L+qrxDexuPKjW5sisZmvNWcWrgLmY8KyEYrsE7jJMCqjog38pOUAQcB2x7K1/AHnBTUbT7GULEKqad0MpXZwH3uflhNNMX6d4B0WB5zpOgTysTimKcClsCdeE9ho1MB3PADCK52ZvOx6lW+7IyuY0W
- JH3DrU/v
- idaUfUTvnoluwphp48nWNsHVKByy9KKksC1sbFPgqp6jXgQ8d/4KHebD4HY2orOOejS+JKNVpejmSLZuNizZazf4ReovNGF5t9vstlICfW1bE1zrOPodsind7DZqXVzk/WeruNMqzzNIItAjViGM6KGsVmS5MJfQcIUjfSjIVoZwI0SHMgagB9TcyItuPnNAfU/kyplM4YwQ8SA9Hb+7vS6OJlzRz8/ki2EvYGZwhx8kJ69u9/l/UxD4oZSR0VGxZ3GqkJbfuWwU4CGWYtnVhTUjXtTdITsHW/YrVuHKtumWJLMQc8LPVbRGwgf93XqJnjwI/ZMUoZ0mhrtNL6DAH+u2hRS8qEYlDqWlS3B56gDd/qtQs3H7LYlFcUysqXo56TMaTqjfUEW5LeLsIwP2NliM0A345VgH2eAuC7NrHceaq+IlBndchyE6KIoj6p3TEDd25G+yMh9iGRk0vWIx0xZPWuhq/mk8j3vU9ahXG6cOIRHEy8aEUgkHffvn8yCvbpXeLXPLdJJb6H8W03jEf3fIMivmwGU2GeR1yee2v1d6kZGzQVtW5swedm5NT7gHnXTA41gzxU2rFGtdRyEvKBVW1bYJ/HDtSdJOj
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 7E91D40005
+X-Stat-Signature: kxpi4ujkemerg4zrd85cfmsy8mojeoyf
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796845654-712172
+X-HE-Meta: U2FsdGVkX1/bNfblkPsKk+RdW1AaAiHBmKrHZV1jYdb/Muf0ENseQI2NkvboweMhxsugzOpUiLdvX5Vc8XGZCd7v09VN+7/KpMdGSE4Uof1mRQ+gZwOG5N3OLcQ2hj0Fu+iTqtHazBp12wkKW7slXYKp83OIIcWQzn6W8q3o+fAUgl1rccTqGhKC2z8d5NkTX6Jb89oLsVr7F8IOr0TuNoZ7EtiHAb4lXpUDIxwsAk019tlfeC15DmFyxj5TOGrR9dTgDqDR2q0S3cRN/MmHvLF/5Dbbo9HrbsGKhRgknCN3e2+NWXQrdeI8maHCwQrt8hxjElXCDM85Pivvhx4uo1UPuQBdBfx2hkxTD1Zr0Na/Xh4kBubatQ8Y0VjxXdXRv7Xz9rYsfg4cIcLvDPk8TY9YTcEmFumt8ecgN8x5GaFuFciiA5rxFFjINDCA/bg/mOIjV2KRqpOgza9fqcl/ztHxNxwA9tZ4hzJiB88/qx0IRl1ksbUensxVxk1jW2fRUg2O1DLEGUYVpe9LdADesjIT0+MDCqVSXRzAZo9j5VArUQIVPKEC/TXUNzeiV9+z4F+oyLtU2poOiussHuU/+gXUdmW7QVY3Bk/QLHU0vKKYAQEFCSxHA/MIvB6ktchmeb6ErGzM4IlN4f1GbW5do6ZYnnvRt+ANWV5twplm36O+GroUN7rZB46B3Vs1LO7iMkv27Fs+RebYoTNiJRLa816EtDypgqlRgC9cy9xoimcMkYYRJochnUEXTS4yDvb/WlssctlvJrLQO5v8kLUTy554pHmPbKEyPzXqDGiyX0uswimNw94+VgI3SZrrqmUVv01kgIKuFPTu71uznJhmPdwaPrEJhk0wuXrjY+51TT2mBTvXJf6z2dkN2wsDnE9QhdTfPB4Zpk5XFWJwXTeSj02a+EASdjl7ZiIqOFYX1ny82SKOoAZMhUAlrof/rEkfDZO0UeC3g9kzQ5Jkj0k
+ ApdPHYEY
+ utD/Gk0qAEYW6enBsDoYya41sKyiSkYMw3AATE2Qs7vU8mztBGz4hku7s/qjxsBvd0wd6xT8hXVOgbH3mx0PEZEj/t6Mh7O+v+9caSRBoLOX7KR/yFMu0FA7v5Z5Tz5Zn/g4kYCBWiq+bm4nOIeAe0H+4YZlo7kZl0gCFTvYQZ8KpNuL3TUtuC84hYr/QfSwzEns0sPTz7pCRzAj0ok3HygX6Dw0y9mQZBIkJhbTzjazzVrvwtDdQtbQk6cb2gT6+J1k1wVcLv2cruB+s8xxBQDIBnuBqcqukT17ioUvjlo5w5vAiU8FxHAnubIgb8pkDPidG8O72HApFG/gez1HuY//zN4VzUriJ1FQGcpGrKooK8EfSxSqXCS7ZdUxP5RK8ngXtUoic808ACu3sEp0pa/b8vITr7SG/fzbGCr9LPYY0bhfib4SxfJtef3944CEqP5SXlQUNbosW8LeSjBq+8xhNbbaNh4+QBX7/mPoNiuwoRLU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,24 +97,98 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 08:10:04PM -0500, Chris Down wrote:
-> test_kmem_memcg_deletion removes 100 child cgroups and then expects
-> memory.current of their parent to be within 64 pages per CPU of what
-> memory.stat adds up to. That allows for the charge that each CPU caches
-> for one cgroup. But rmdir() doesn't wait for a cgroup to go offline,
-> which is when the charge cached for it is given back, and the last
-> children go offline after the test has looked. In a guest with 2 CPUs I
-> saw this leave more than 128 pages in multiple runs:
-> 
->     not ok 2 test_kmem_memcg_deletion
-> 
-> With the rest of this series kmem pages no longer use up the charge that
-> the charge stock holds for a cgroup, so even more of it is still there
-> when the cgroup is removed. Then it failed quite regularly.
-> 
-> To fix this let's look again for up to 3 seconds before failing.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+Zswap writeback allocates a folio in the swap cache, decompresses the
+previously stored page into it, and then writes it out to the backing
+swap device. The allocated folio is charged to the memory cgroup that
+the page was originally swapped out from.
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+As the folio allocation uses GFP_KERNEL, the allocation can trigger the
+OOM killer if reclaim fails. This could lead to an idle cgroup getting
+an OOM kill somewhat randomly due to a task in a different cgroup
+invoking zswap writeback. This is possible in the limit-based writeback
+worker as well as non-reclaim shrinker paths like drop_caches, which
+unlike normal reclaim do not run with PF_MEMALLOC and therefore do not
+force the cgroup charge.
+
+Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the
+writeback path, similar to readahead_gfp_mask(), to avoid invoking the
+OOM killer. To avoid the LRU walk hammering on memory cgroups that hit
+their limits, return LRU_STOP from shrink_memcg_cb() to stop the walk on
+-ENOMEM.
+
+zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zswap
+entry was already invalidated, which would unnecessarily halt the LRU
+walk. Return -ENOENT instead.
+
+Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Suggested-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+---
+ mm/zswap.c | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 811e240d71c8e..75635319314a9 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1094,8 +1094,14 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 		return -ENOENT;
+ 
+ 	mpol = get_task_policy(current);
+-	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
+-					 NO_INTERLEAVE_INDEX);
++
++	/*
++	 * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
++	 * swap if possible. Otherwise, an idle cgroup at its limit can be
++	 * randomly OOM killed from writeback.
++	 */
++	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
++					 BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
+ 	put_swap_device(si);
+ 
+ 	/*
+@@ -1121,7 +1127,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 	 */
+ 	tree = swap_zswap_tree(swpentry);
+ 	if (entry != xa_load(tree, offset)) {
+-		ret = -ENOMEM;
++		ret = -ENOENT;
+ 		goto err;
+ 	}
+ 
+@@ -1233,9 +1239,9 @@ static enum lru_status shrink_memcg_cb(struct list_head *item, struct list_lru_o
+ 	 *
+ 	 *    Temporary failures, where the same entry should be tried
+ 	 *    again immediately, almost never happen for this shrinker.
+-	 *    We don't do any trylocking; -ENOMEM comes closest,
+-	 *    but that's extremely rare and doesn't happen spuriously
+-	 *    either. Don't bother distinguishing this case.
++	 *    We don't do any trylocking; -ENOMEM comes closest (e.g. when a
++	 *    memcg is at its limit), in which case retrying immediately is
++	 *    unlikely to help and the walk is stopped.
+ 	 */
+ 	list_move_tail(item, &l->list);
+ 
+@@ -1262,10 +1268,15 @@ static enum lru_status shrink_memcg_cb(struct list_head *item, struct list_lru_o
+ 		 * Encountering a page already in swap cache is a sign that we are shrinking
+ 		 * into the warmer region. We should terminate shrinking (if we're in the dynamic
+ 		 * shrinker context).
++		 *
++		 * Also stop hammering if the allocation is failing (e.g. hit
++		 * memcg limit).
+ 		 */
+ 		if (writeback_result == -EEXIST && ctl->encountered_page_in_swapcache) {
+ 			ret = LRU_STOP;
+ 			*ctl->encountered_page_in_swapcache = true;
++		} else if (writeback_result == -ENOMEM) {
++			ret = LRU_STOP;
+ 		}
+ 	} else {
+ 		zswap_written_back_pages++;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
 
