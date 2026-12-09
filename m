@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67F85606A696
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B3DB606A697
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b8ZVf5k2
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eqEdsh/a
 Received: by kanga.kvack.org (Postfix)
-	id 359FC6B05B7; Wed,  9 Dec 2026 11:24:32 -0500 (EST)
+	id AADD16B05B6; Wed,  9 Dec 2026 11:24:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2BC5D6B05B8; Wed,  9 Dec 2026 11:24:32 -0500 (EST)
+	id A84C06B05B7; Wed,  9 Dec 2026 11:24:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1F9436B05B9; Wed,  9 Dec 2026 11:24:32 -0500 (EST)
+	id 99B606B05B8; Wed,  9 Dec 2026 11:24:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E8ECD6B05B7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:24:31 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 603EE1C3AA9
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:24:31 +0000 (UTC)
-X-FDA: 85524967542.07.A081AAF
-Received: from mta0.migadu.com (out-250.mta0.migadu.com [91.218.175.250])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 5B44940015
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 1F8926B05B6
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:24:30 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A698780470
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:24:29 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=b8ZVf5k2;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf27.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.250 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev
+X-FDA: 85524967458.20.973F329
+Received: from mta0.migadu.com (out-246.mta0.migadu.com [91.218.175.246])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 93D6614000F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:24:27 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="eqEdsh/a";
+	spf=pass (imf23.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.246 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796833469;
-	b=D/2aoNNOiu5aahH3vMr8TU+jP6CJEy6FT8n6NBP2nyffZfM04im1VYRM8lMBaAT4EKwuGi
-	rJBFugtCWHHWuu2f7rvs5+R/g43m+apXdfZMgxLotkwCzQpsC9Cb02FN4vP/E7+ml/9b7Y
-	vGKXAucZq3kiylOUuSkBxzxrjXWXXc4=
+	t=1796833468;
+	b=ViG1ZnUbIL3uYEdERonBR6ivwYMXIuCAYX1SpC0FEui38oQdKbhw1SJrrNz0mm9wtxqj3r
+	VnqFnSZzPN7aZ5pbWGra7n0aIrAA7fAQ9N1avR97+n7eqOO7B17F2mUFfjNecdvCBr1C9m
+	E8T0FjqUacYxcL1TfWgTmwn5ZQbruIY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796833469;
+	s=arc-20220608; t=1796833468;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=E+C3w3mmRRkNZPFezQ7IQ7wKgi1ka7i9ueo7tOGeIr0=;
-	b=X5DUyjaSs+hFeVvB52oIIy/UHOZrqmTpwIrCYdeki+yZB7j4vrXV0gfngEM8EdxSFWHTlo
-	eHmbTQEAS7s+w09Iuiiez7cg7+p6aI5Ef1z5sf6vOHd2AKUhA1jEn9CoTgK/DtXxv2oI2V
-	qyTzQvbZ8e9HY8IVogLj+sGv19bj8OA=
+	 in-reply-to:references:dkim-signature;
+	bh=6d3HaRnIh9mSOXegvmDl0hUdMe5NkZFXMpFF3oSH0Jc=;
+	b=7ROUxUlfd9zagQGuC0EjYwzz936fjFlyay1UBszEDbFrqGdMe4z0CLCBE2p7qqh7vHxHJ0
+	5XPPEt+hsE7AyrEYRFypsS+MHV2T+QBrosbfg2bsDNZjSJiRGPbtxwmvu2ifs9AUn315KS
+	g8ldjZUit1VMv1mKLDs8junU3KSj95U=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=b8ZVf5k2;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf27.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.250 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev
+	imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="eqEdsh/a";
+	spf=pass (imf23.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.246 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=Pe82beoAvmxDX584fPxQ4YGUpMxh6TMzInQ4KJ/fP0M=;
+DKIM-Signature: a=rsa-sha256; bh=Hm37L+sCKUIM9q3sLI8rfzCMQBxDhqiaI0SBUtBEvSg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796833468; v=1; x=1797438268;
- b=b8ZVf5k2HRNMeyLyfxYagFd7WGfhk4H1Da2RHKHuxjfPaz38k6yZUnfgFR5+TgfkSXJp9W8X
- FMfeX7EmQycJKY2xPcD6ZxkBQZvt4Cv/ii+aCrAz2yecXNTZGC8OHu0loPGGZcrBD8TE5pUsXpa
- W/nynkxS+y7wRDxM1qMI9eM8=
+ t=1796833465; v=1; x=1797438265;
+ b=eqEdsh/awkoClkWVaYCmcCOoKnrgZreBO1+qRpRbYGIuyKggulGSLJUfolqWhdhRACNblB/l
+ 1BbgqRaqo3ZYPtpxsZ0s2622Cr5S+Mcj56zIrQisiYvhyw15IIVEkuBd3GyRSE2ou2zCBlOHVb5
+ ws/RXKTZPJ1bb1JUPzFrJl+A=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id acda08111a6d874b;
-	Wed, 09 Dec 2026 16:24:28 +0000
-X-Mizu-Trace-ID: acda08111a6d874b
+Received: by mta12.migadu.com with ESMTPS id e44b3c2f1472ac1b;
+	Wed, 09 Dec 2026 16:24:25 +0000
+X-Mizu-Trace-ID: e44b3c2f1472ac1b
 X-Migadu-Flow: FLOW_OUT
 From: Bradley Morgan <bradley.morgan@linux.dev>
 To: akpm@linux-foundation.org
@@ -70,27 +70,25 @@ Cc: linux-kernel@vger.kernel.org,
 	thomas.orgis@uni-hamburg.de,
 	shuah@kernel.org,
 	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH 1/3] taskstats: add TGID lifetime task counter, version 18
-Date: Wed,  9 Dec 2026 16:24:21 +0000
-Message-ID: <20261209162423.843454-2-bradley.morgan@linux.dev>
+Subject: [RFC PATCH 0/3] taskstats: complete TGID accounting and a lifetime task counter, v18
+Date: Wed,  9 Dec 2026 16:24:20 +0000
+Message-ID: <20261209162423.843454-1-bradley.morgan@linux.dev>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209162423.843454-1-bradley.morgan@linux.dev>
-References: <20261209162423.843454-1-bradley.morgan@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+X-Stat-Signature: 8y7fuzckzkhbbmxewsjin17bh7x5q4sf
 X-Rspam-User:
-X-Stat-Signature: qbbdncidkxmgjuasp6emjmxr8fi5xmdx
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 5B44940015
-X-HE-Tag: 1796833469-282795
-X-HE-Meta: U2FsdGVkX1/4zMkmHEGub8w3Y6F1VgndVl8p3baTrAoLpsAjB7OhVanA+0dC5bPethRsCwNC+O9dLkQjyS0Z7KgzzDYPlEBl0jb+czVfZxWc/rePJpG6P55CtR/Fz6gYRT1jEnlb7V70K0L7Pbo8Hne5+M9dR2ii1ZlA0eiaH4tl4bha7Sv40lyj9/Mm9uXzhb/vqm4Fg//hfp9e6S2zkhkq/ivJ/cVHpO9X6Bp2K2d9IifF0fU8ckMSHUhrtlvVODIjdfj8/E0s8DmeM+PSlbh6s97Wagf8Df7lAJQT+wDfCUKQ/FvXWlBZCxDq2QG6M0Wt3JwIWOvlqB+QpsBDeb8ofD9L/WvEw+F93ikurlQupClNfy65qs2JWqtGqKLl4PSTbT1P7QyMAtIJ3zJpikCogoKXz1MUSUHRgTiwuHDn3HlwyA8PGTc1D9lriEF5ddhH0fPHsV2mH5cWO3x2jBgIokU/r4qXEoZnRd4eGR8hOZ7A34b1xk6MbdMg7ira6GxCK2zjW/j0ZQVa+bf6Je9t0PFuWapYetC5HbgST7vKTtwdLLQI+mMCIXrSwscFUJuAFxWpnouLzjRrnjpsMTNy6UbW1tEv2Ao8zVLLuDp2tr5w7nIqogiwOYEXZ6WT1IAHf1xSOVnT1ftbeH5JIF5JdGjonxQgar1m+AgoRbp+xyPUPUIfuOFyNxbaCqICXU6t8nqgrKUCLWkGYolg2Bovk+d9PNgVUUIScAsFWfUloyxUKwWfRCrUGk0abQdMuzi3tdI0yd9aYCJf5CVjIa5YfgrlMWIPh4exRkqKJAKfD0IR3SGDcjtXznK3xYZrgglSf+wGf2yatlEEgrTucq+9qDBzH5HlsCugyczi2HgRgmkaTLf8n8YLAgV5IwQAltdTwrOAx5jeeLAm3l8nUn2fcV4OzqhBxHTD8tPoEtALQvoWwIYgEDnIysDtu2+3jyADoe+o8bMAcUlQmlj
- oaMOTVIC
- minjkD8sEEuCMihsHTx4Zrc/sNVkHY2ZZlVPu0o0ZAKwlUzuT2WyIjiB9tQdHS0CfsGU9PNtp4CzoCu2dXJmh/SeqgxQp1o1YzyyBiiUKeTtEd7HNFbHZ65eG7s6R8lMeY0BxjCP841CLRazSTLPXiJErcr5qtefElsu/i4CZt6r22BJo9Rq83CBMAeW07hLTg++ZkKAXukl/7A0+cEfjLdi1BCtfs/dfz/nHHMTjGUGszMytiICEIH/WLhKBkvrC0OGgoNiPUgEGoGBaOhQ7Cd3w47Et8GSIvN32dZmTjAmg8dKpWlzSWmOE+h24JSXFnc6SVyKrIE3mrj1XFlTNPdunmeHZwQB9V3h8KQZGnC2SNb1hxbzp81x7DKsiQVc7gqe+AguJTmGWmMd+nUgt33O7kKzZqMV9kmBINYXnN56DTytgYs31ALp+jCHhKTA8x9vq61zIfQ6j+xcY7FAZB2MKFXNOoKaCERLvcb7+dQZGzZE=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 93D6614000F
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796833467-154334
+X-HE-Meta: U2FsdGVkX1/3R5DhUAf+l3V8e68K2HwzUVMPMty0LZhtPr0vvO3kPcmiJfcfZMa+dQfLjKZTkWR/nwQPwfjIAqOyQ+omsBfvKDw5PYi0vxe+xvLb+xoZEDT9YirPM4aNv9uSlVC85L1n9q5h7F1sh9NxiSALuSlkXPNzyeIxYDg5z8J6faRreviFcg+YdfU9MY1EbA37ZMU65TOpHBiaj9yb+3GgcZpj+8jVCs3fd0apvTygSyqMX+GJA8vdfNRt6RFQV/cik1m4nADNeYF3hf4qS1Io16d6xM1K0OB6vMlDJyE51SiYYAm3N+BZHtelALuSDXP6Rp7lV49SutI7rsiiUZdJUHmy/yjeSZBd2zvtV7aElJnj5ajt6rWnJP0s5o7J7BshECc41Q8n44ZPFP6Rka8SzTsHCOR6SzRwEPhT199yLN2bxjA1iFuVLK8EYsMmD8FQ6YaSHGbYYH9iHAYQblJv1LBQlCiN6cmvrwcGAigO5mh7E87RjV+PZ8cDFKKZ3lgfL7qxmWaMz485J8FmwG9PlVR7LgG0zaJAJzOBg6240KPs7M3/Pvj1bYrQsdIxeJksGc1ztTwI/iUGSUYZpjVdz8sybI3lCBcoLH4xDP4xsGVb/y9p4Fy6AJLwkBBirxiDjxH9QrRdk2Be6tQ4I89+P7KwqkL1b5oqZu7AhLywDD8wlsRnsTkuSpgmCGeUWwIy2VBkXC53sdxwdGJpaoj96oKaPgA7hQZHsDHXxnPjmWZjCqj0UpXK+jSTrUFs7Zn7esKTVN9pAYFZPlBSsE3/msXsO9iOXH2H8Y98hVSjp1WJL5KNVMNHPJ3Gd+8z0z9BsfUBZLqYZu+zKGhG16psDXc+fWLyetmDXpgpsUl7vaak3Sfw47r+Jp+MiwUUJSGhEawm3IDE/ZjDhz+b8BV78Si17XBQL/b4nXnoxZ/TY16iuR/mcF7rNhtAYeWyZ+zVwiz6vz4iytB
+ PLrAUPoZ
+ sPc1E8YZ7h1UPqMdWOGl5s0dETIRoRZePsPqJrfIzCy8D2QCY3G3Bpnscn/OAKSyk7ObApDJZArtcLiTNy4sIMfolnFBW95VAU1su5WrKEGy9osigsVd1tUqXmSxYH1vLfIYQzv0vN8vzsZEBfMxFED6PJvPmgvP7sfUj0OuNHeea0eJN7z6t07P1Cp1etKewT3uj4VjOtIiZHL3fuLYH2c1M8nDf19f3ulimUBPo2iqyyq/TAZXxo3DcvumLl03TqndSy1RSvv5l0q0eH65iC0rUeYUql/fTBGl5JnOnuhIclcHZ/lwYE+b6a3W7UcQC4IA4rkGXNG8g6273V2dRXlwpFx3kptzhen0ijXBK0rrcaDB4Wo89Kz1T0BOKjQPY5kIEdYngiQtRG0SoXOIGL6NHXeuFDXEDkNqPWzSsNy7h8uVAw21nN+cxBL7htG5SIO5d5BYPktKbgW/JXvPlTsGFK2I31+NDaY84qb2DU0hnfJcmkofFCyRQdxym3NirfXgaTigG+p3qDtc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,75 +97,92 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thomas asked for a counter for total tasks over the group
-lifetime, so he can get tasks per process from a TGID exit dataset
-alone instead of counting every thread himself. There is no such
-field right now. TASKSTATS_VERSION is 17 and the TGID record has
-nothing that says how many threads a group ever had, e.g, some
-counter you could read on exit and be done with it.
+Hi all,
 
-Add __u64 ac_tgid_tasks at the end of struct taskstats and bump
-TASKSTATS_VERSION to 18. It goes at the end, per the rules in the
-header comment, so old user space keeps working. The tools copy
-of the header is identical to the kernel one, so it gets the same
-change.
+So this is a RFC, not a PATCH series yet. Dont apply it as is.
+The semantics are the bit I need shooting down first, before
+this becomes a real series.
 
-This patch adds the field only. Nothing fills it in yet, that is
-the next patch.
+It picks up the March thread from Thomas Orgis and Yiyang Chen.
+Thomas wants a counter for total tasks over the group lifetime,
+plus the missing fields filled, so he can get per process CPU,
+memory and IO from TGID exit datasets alone instead of counting
+every thread himself. Yiyang said in March that his retention
+patch only covered ac_etime, ac_utime, ac_stime, nvcsw, nivcsw
+and delay accounting, and adding the other fields makes sense as
+a follow up, with a minor refactor to reuse the PID accounting
+code.
 
 Link: https://lkml.indiana.edu/2603.3/10973.html
-Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
----
- include/uapi/linux/taskstats.h       | 5 ++++-
- tools/include/uapi/linux/taskstats.h | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+Link: https://lkml.indiana.edu/2603.3/13249.html
 
-diff --git a/include/uapi/linux/taskstats.h b/include/uapi/linux/taskstats.h
-index 000000000000..000000000000 100644
---- a/include/uapi/linux/taskstats.h
-+++ b/include/uapi/linux/taskstats.h
-@@ -35,7 +35,7 @@
-  */
- 
- 
--#define TASKSTATS_VERSION	17
-+#define TASKSTATS_VERSION	18
- #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
- 					 * in linux/sched.h */
- 
-@@ -244,6 +244,9 @@ struct taskstats {
- 	struct __kernel_timespec compact_delay_max_ts;
- 	struct __kernel_timespec wpcopy_delay_max_ts;
- 	struct __kernel_timespec irq_delay_max_ts;
-+
-+	/* v18: total tasks over the group lifetime */
-+	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
- };
- 
- 
-diff --git a/tools/include/uapi/linux/taskstats.h b/tools/include/uapi/linux/taskstats.h
-index 000000000000..000000000000 100644
---- a/tools/include/uapi/linux/taskstats.h
-+++ b/tools/include/uapi/linux/taskstats.h
-@@ -35,7 +35,7 @@
-  */
- 
- 
--#define TASKSTATS_VERSION	17
-+#define TASKSTATS_VERSION	18
- #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
- 					 * in linux/sched.h */
- 
-@@ -244,6 +244,9 @@ struct taskstats {
- 	struct __kernel_timespec compact_delay_max_ts;
- 	struct __kernel_timespec wpcopy_delay_max_ts;
- 	struct __kernel_timespec irq_delay_max_ts;
-+
-+	/* v18: total tasks over the group lifetime */
-+	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
- };
- 
- 
--- 
-2.43.0
+You would be wondering why the TGID record is still thin. Right
+now, in torvalds HEAD at b83b037f934ea2bca81cc159e11e6814bb435ac7,
+tgid_stats_add_task() only accumulates delay accounting plus
+ac_etime, ac_utime, ac_stime, nvcsw and nivcsw. The PID path fills
+a lot more through bacct_add_tsk() and xacct_add_tsk() and
+exe_add_tsk(), and none of that reaches the TGID record. So a TGID
+query or exit notification still has zero in ac_minflt, ac_majflt,
+coremem, virtmem, the highwater marks, the read and write stats,
+and ac_exe_dev and ac_exe_inode. TASKSTATS_VERSION is 17, and
+there is no lifetime counter field anywhere in struct taskstats.
+Thats the gap, or something.
+
+Patch 1 adds __u64 ac_tgid_tasks at the end of struct taskstats
+and bumps TASKSTATS_VERSION to 18, in include/uapi/linux/taskstats.h
+and in the tools copy, which is identical to it. Patch 2 fills
+the missing fields in tgid_stats_add_task(). Patch 3 extends the
+selftest in tools/testing/selftests/acct/ to pin the new fields
+down, version, counter, and group walltime, on top of the existing
+CPU non regression check.
+
+The semantics, so you can shoot them down now. Counter counts
+threads ever created in the group, not threads exited. That is
+what Thomas asked for, and it is the number that lets him get
+tasks per process from a TGID exit dataset alone. Highwater is a
+max across the group, a sum would be nonsense here, and it
+matches how the 2007 code treated it. Coremem, virtmem and the
+IO stats are sums, same as the PID path does per task. Exe dev
+and inode come from the group leader, that is the process binary,
+and it is the only exe a thread group has. Group walltime in
+ac_tgetime is set from the group leader, not summed, every thread
+in the group shares the same leader so the value is the same
+whichever thread sets it.
+
+One thing I cant work out, and id rather ask than guess. The exe
+and highwater reads use get_task_mm() and get_task_exe_file()
+under the siglock in fill_tgid_exit() and under the sighand lock
+in fill_stats_for_tgid(). The mm is still alive at both points,
+taskstats runs before exit_mm() in do_exit(), and the exe file
+ref is held by the mm, so neither put should be the last one.
+But is that safe enough under those locks, or does the capture
+need a different point? If it needs to move, say so and I will
+move it.
+
+I left the identity fields out on purpose, so the series stays
+small. ac_uid, ac_gid, ac_pid, ac_ppid, ac_comm, ac_btime and the
+scaled delay max and min handling are not touched here. The delay
+max and min assignment in delayacct_add_tsk() is already being
+looked at separately. If you want any of the identity fields in
+the TGID record too, tell me and I will add them.
+
+If this shape is ok I will send it as a PATCH series with the
+selftest first. If the counter should count something else, or
+the highwater should work differently, say so now and I will
+rework it before any code goes out as a PATCH.
+
+Thanks,
+Bradley Morgan <bradley.morgan@linux.dev>
+
+Bradley Morgan (3):
+  taskstats: add TGID lifetime task counter, version 18
+  taskstats: fill missing fields in TGID accounting
+  selftests/acct: cover TGID v18 fields in the retention test
+
+ include/uapi/linux/taskstats.h
+ tools/include/uapi/linux/taskstats.h
+ include/linux/tsacct_kern.h
+ kernel/taskstats.c
+ kernel/tsacct.c
+ tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
 
