@@ -1,96 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5680D606A32A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C602606A327
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6/CLgGS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI2yMfz8
 Received: by kanga.kvack.org (Postfix)
-	id 6ECFE6B05B7; Wed,  9 Dec 2026 14:45:04 -0500 (EST)
+	id 89A9F6B05B8; Wed,  9 Dec 2026 14:45:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 676546B05B8; Wed,  9 Dec 2026 14:45:04 -0500 (EST)
+	id 824906B05BB; Wed,  9 Dec 2026 14:45:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 53E4A6B05BB; Wed,  9 Dec 2026 14:45:04 -0500 (EST)
+	id 6EC096B05BC; Wed,  9 Dec 2026 14:45:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 25ECA6B05B7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:45:04 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9608A120506
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 4776F6B05B8
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:45:06 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id B31CFA052A
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:45:05 +0000 (UTC)
+X-FDA: 85525472970.27.EC30D85
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id E352B2000E
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:45:03 +0000 (UTC)
-X-FDA: 85525472886.16.8877B12
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id CFE74C000B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:45:01 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Y6/CLgGS";
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HI2yMfz8;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796845502;
-	b=zKhRz8R+StmXE0yQWzIRCkysSRV5oLoYwHNmcL07mj9Rw6cFih1aU28LtZjzKUeg3e4NI7
-	LbD4zXMCzdbls4qNNlrsiSCx6CE9FiF2BRkbCAzEe3vbxu7eiLa1s3Z1kF1HyEgAub2Bzf
-	tGy8WIoqnKkaOZVAhJ7swIkpDZAm7jI=
+	t=1796845504;
+	b=6KOQVSE19H4VWCpK69sEHyBSbiVBBCeH8bOwDTUZbBll7UynnMfq+nvL5QZfZxCTPLvEyA
+	hSX/KfhDo6tRpskomW6vOpR4Exh7xylEFrfuLr7c4Tz63mpV82Wuk24bZd0BKNqZTBVTjB
+	+jBJev4oFcIafkGxUtLRfJnA3mujIxM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796845502;
+	s=arc-20220608; t=1796845504;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=po/WqgmNfIKyclqNy753dXZh2XB7JAklgD/gCPgxs90=;
-	b=v3y/YqRYORY+sTYgorLCzKOL0TRXi4C2+mGjdTtrGrDy1GjxluSIDXYNPek3SmCoDLxpFr
-	Cz7bfmu1JGpCxOlWhrxl4BaM4wgnCConA1e5QZN/9epcJC/Lp+bSdBF+8mE5vX8bIhNLdc
-	Tum3PYI+tLpmrKnj5jw+NIplStfD9FI=
+	bh=SWQHgmtZg6MEF8fKyRXhuIYyTq6vii+mfz7UfV0OxOc=;
+	b=6Au0ZUXv+otMcjatpFba4+JPXy5QKqmi4F4kmAkyykoPMMiDiCg+J6pLYhNE80HKeouR74
+	sty14zzFMPC4XEejavSo2U9beedeb/Oa8brEBxMXe3AVNJCuHQ4dElVC2BvPNBEmdWAyIu
+	2A9W/gFvkr/sVruJVAoneJbrjmD/QkI=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Y6/CLgGS";
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HI2yMfz8;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7090260CBA;
+	by sea.source.kernel.org (Postfix) with ESMTP id 1E03941970;
+	Wed,  9 Dec 2026 19:45:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0747D1F00A07;
 	Wed,  9 Dec 2026 19:45:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026A51F0092B;
-	Wed,  9 Dec 2026 19:44:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845501;
-	bh=po/WqgmNfIKyclqNy753dXZh2XB7JAklgD/gCPgxs90=;
+	s=k20260515; t=1796845503;
+	bh=SWQHgmtZg6MEF8fKyRXhuIYyTq6vii+mfz7UfV0OxOc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y6/CLgGScFXPIEcPbiOCxddp66UoBPOcOSKu7QOv3Lo81iRORVOVBlMBa1JE3MGFv
-	 lTlqabE7Wf0pjRaCwL7a1THUNmY/0bEwtMsf8iVBzPRsehHZFDc+U/rHanS7ZO+2bG
-	 ekU0lygvnFZ6Qrjp2kn1kgkLIOrL7utUSoHZ8YXQc+HgH7hHdQ4/hNXSzy5sZTOOti
-	 QH6BOiYmJdLRUodl852hnkDn5/Mh4WrhK9nz/ZRYjJgUA5l1YyRrPMnNVBNMrM/mOj
-	 /ncZrBgJXUq4alrAdO1MyBBFguon2m7jSGrSDbBbefiV7BnfP3TQVMoUS5M5iEIOd8
-	 2rBE52dfcrQiQ==
-Message-ID: <sashiko-outbox-259534@kernel.org>
+	b=HI2yMfz8S6go8Vr3WvoDOLQZ9b+qIy9Vo0p5q+eOFoi1i88x9oi1TEUaSu4Ly20I3
+	 aF+jLBx2Yc4mCmlUjhZYllUQndrN9gKg8qdQ8aWuJ/fXLjfVNoiW5Ohwi82lkfSqWI
+	 RMk7PyD4X6ASRaYCkpbUt8qKYgAi8q6zXW9y6qr6wwCvgHcs3cwZ1vNviz1TXA+zov
+	 WUCXjXwzrSw3WWvrTsb6oGtoLGXBC1a6DH8ebMarZzMIeQdDr3JSWxd8zi5UrDoQbH
+	 8E5qzXngc71bCtJD3CMZwq056dGhfho38EGN+7+gh0HwIzPrjOtNn9sLXd5VmzLo5R
+	 MPPRBnFeftOOg==
+Message-ID: <sashiko-outbox-259535@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is
- left after MADV_FREE
+Subject: Re: [RFC PATCH 2/5] selftests/mm: add a test for MADV_UNFREE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Hirotaka
  Yamagata" <hiro@pisnp.net>
 Cc: ljs@kernel.org, david@kernel.org, akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261209183228.1312235-2-liam@infradead.org>
+In-Reply-To: <20261209183228.1312235-3-liam@infradead.org>
 References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
  <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
+ <20261209183228.1312235-3-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:44:59 +0000
+Date: Wed, 09 Dec 2026 19:45:01 +0000
+X-Stat-Signature: ewe9msrurmp19x5fmarfq7yz536cecdr
 X-Rspam-User:
-X-Rspamd-Queue-Id: CFE74C000B
-X-Rspamd-Server: rspam03
-X-Stat-Signature: oyyhyndqjnmdip5pq7pd5muqtmeyuxb5
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796845501-259771
-X-HE-Meta: U2FsdGVkX190nKZB0w+Ldz1KfJ5M6jFbwP/NI84LsW6W2JsJoYj0D5sbMVIoUib9LYo4yhT/ZqTlbSz9cm72r7vEHSKPM1PtcFrEPESPHbhoKwn+y3kkepGyhLEVfzNdzRi3/1fQR1Jp7BsYV9JDuTLyifohsifD1NdkKRroKszTBdfYtinjn+S6QZM1lB4pGuUhuWzCC0F0f9SY4Wzh3Mwvv/3rNvWVKBzzmdiwqfJrN8EY8sif+GVNeHwU4AsCs1D8ns6rcilfoubvDAv1oxSgQk1XpVzTaINsZfCHm2OBieRZBQqoF0E31qHvJhOoIZfhc3S4JFg1LWgiHrmpmppo2K9rNnb7paLvz9ZGVK+ThHAT03kiLAbj7SsMKT7H8MIANfl5dkGPtUtRrYBfcpvyksraofP3gKXbnazEJlYScQ/xqxO3XQ3uFqszzjtfETR77EJIhkvUbUF2qOFf2imFiZSVaDue3YoupOpfK4KlmndnJojNvGJGY6rXaRsFevU545qYeZHED1CWuDPnnvCMhYIy58M/Ha3JIDXU+DjkaSoi6mYRw5joJ6C4xjnG6pQg2ss2vKJlKkZ3LioIIJxsxqjd6c2LB6L7mM2o96M9w4gd9S57iU2qIv6C8kxEG/G9nTuvdeT5qVManwIpuVzWJotxdJq+HuOAPoNaBRbsahZHRubnQ2LU5CXXA0DB1ubsD93V0bKSlpTq6Z+jp/Ff0sWdLLmkvK6nJNz4iIZwXr928+C7fL/SeCaP3K8f0NpmA4ump1YTz5uDzO/mD7yMY56mEDN8wVaAR3uKhEYzVx7T/Dy/OYoxL1jFXULPulTCPLIUngGTEZwejw2szse2upqlfsrDfLYDotmVCiqMmwqy0lgwd74zAY/YJ+ZkJfDmTknnhQMK6u0ENYHRYsXsolMACBjI+gEzU7O2LDMH0ie+ei9lV48u2NSl+p0bOkKRi3lmkICoUfdaly9
- rETqdD9G
- eEEsb6kf0Thi3TgChueUqt3hzvX3+TvO8spfV7Cld13etbSbeFkBr6LRr6v03z4Hs+q+tNBWz/qqN/ZGPGY31D9D4rhTpfFHmdQWYaGMUCVxoxrM4lEoOg9Xhc3tyzoHiHheNfzcKf7NrqhGEXfPYbPeBd+BxyqIs2jPVQ1q7mHK8q8viighW0L7UnehGQ0dYvtZur2LviCznM1kCEExKZFnOxAjo+1Xo5QhnNIR+XmlJXb1z6Y4A++lHpe7SlNAKober5CvsbjvApCyKCwo7q4CKyVq3Yei1sUo461IQkTXT6x8MQ+o8JD0lBLe0rgjdIHlbe/YfiVrhkGbDy3/SqLKDbqgaImMg3ZV0QGx5Y0TLtf4s2PMLnYjwjeBLefWCr600SnXfvVPGBaB2kH4InRVRJh24DHj6dpQm8GaUy3En7nZxF4W0X8crBQE1PpvbSSzrLyuEpSmG+RI9T5moCHUOXCNV7bRdFehah2zDyciOf9YW14Rb1hBucY9hanC4wIzziDd/1TyD2inZF8+QARTAivK31Qj1PZGlPjrMSPohii3O2OxpxcSpqrgMOrdBt4n5jchVd2jEOPwWfa3uWy9LeFiPv/y1YWOZhREmW6jDMlNNeUyylUrCbq/bNg9qpEIB3KcrbdTepRqtOZ9OrdH33XymgE9UOcLGeB8hTjwOy0Ay9Zn3zoAf+wptD4mAqRww+hZ8DPelHk3CtzL8DRBfMjO9fqmclQPDtxzseTNV+nuo/UH13syh2xqU4OmMZMAnfJy3MmA+q+GupKZtucBjqdujbhLcuWQpgpUtFkZOpwQmTDxI5CNxWzGEvi04g7UI+FtENJ59elO7FsuTideLbGmvm2FAR/NSNydq55EVjZtpa3l70dKRiwwuntlZXgS3Zi3CIWJdjJvwkQRhd6AOzpTC1/IpRfQzDqvRz/UdMmcPQQQclCPDgVyVCLcPa25je3jefsRIlpbEoWvhZpQlKOEP
- ojJtJjoq
+X-Rspamd-Queue-Id: E352B2000E
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796845503-931358
+X-HE-Meta: U2FsdGVkX19OQom/2LR4GWbi9lr/FqsA7+Xfp+/B6IrYSNkdQU5SSatWoBAidValrVacG8SLtnXUpRjyHhghO8njikfrEEHwhhCorwvahe1u/qw1JWzHXr0SEvLHBBY34AdsIQRKNRpEZUUt8BRGyqBWqbh9iuR1XBWGpfYug49O1Cfp0HY14y40If5x1sWY10tC8SDVktVBoimckJo9OR82ZalQrB33cHk/vs1SBBfjFJzQdagvgbN1higtZOdtB6Xpla02uQl7PxsB1+DviGr5rPOx+7aBeeCAZmzkxrNb47Iz/istla2MSnA3tOtMQ06NAvje4HJv4T2GDx5WuBfUBHlLJqewm143CsTCaNW8hD/tCWqbava73i9kKfyhIYp0A/IQF2QK8LGTdHKH58DimTFSR7GyTOfB/ZFfpsuVk/iIRarr7wyiHXMhnODBUQbRLHsbGbpUaslFNWQneHfn09EEttikPtgCuh07NstnI59DhmHtvChZT5Ts9MUFTVXgJfY6OHaZY3qKU7j8pJxckx8OPpiCBpZZ1mVkgFtWRdGKCIKVOmlg6oayeMnLGURzi1CVZWyr/PO4xJY6fdDnOH52SmQxXoVv7c+7mbqS+dAVfgaAPgtn8wGXGIP6RZEGhyioAv9jAL/hGAsPXN0zIuzxHmhVdrYeK/T+uFTl/+QpqeIjvyf5G7266a1Pp/v0R3reGkjJGFzwKsGBY0fy41iehcOALETFbCf4hVDGJzGGDBEoFIql8XPxwTrR49yzGOJ2O6eh3T39g9J/wrjfLk9BKl7SkPWWTe6LV1ez7uHAmlzNHvhXnKHhPHRznbNDV1JJNUGOwyntZRdYlb6BuRW1Uyu85S7iVm9X1Pkp9W2n+5s6lixvwfzQ1kpUgH/5P37Uj0qy3duhwAcmBa8uUg5Q0ZSxRtcYTQElYjSvxncH001oCIc6ExiRvno0yWjME5bRMb2lyaEqthy
+ NQW4+Qz7
+ FGTiFN2PQA9L/m/FXxq8ID2wSE101ygEOOi3dM+ZgEwyjfvPF3HULdaLyPnBJ1C44KytqL5p6WbMVvMqqUyij57+Er0D9bF4hJ+AKz8piOXULVArhLpCPHIklHfvN++uw3+eL/ouz6qe/c589WiuuFPLsVxZwT7oadIap46rUkCY+mIFCtmi/xE1c897BoArPuq71dPIERP0PbxraditYkandPWMrKvHa7DMDLNCxX0xN+HwwH0JJsLiMuhm2ZKh/jg/RvA3mfcLwEqMaCzs7iNcsyzgRe3nPRdq0HZyesMiXhokVMPkKufxe6s8ovaDJ7wTS7TmLQiep6bqLdOX4DJ+f+I8VPmCozMDdOS5kaPXxnBO5gP83wuI0G+PWQ6mMbwliC6P3Fll3H16CPXyJD7UIIp/wwexp8rFSDKQ7y9jdWRx3s8EUX3n9+J21X/7r2LmNsxqcDUASNKwx9v1EohV3/7IBSjrqR2UlQ41TpSzXSQfa5hkwMERxBo2e8NSFXE61vpK6VGXDBMUVmAbByOb4aok6zTbd0bwazlN/cKnjhPJIAYYWl5+TMxcMdwnS9T9/eGe0Fq4OagaM2/OmWyQJ/aEA4rjD0SSaDXrXIbgfuvv6JV3F9stxTygtEH1t7pvoMwWZVMmYHqhnn+Bbjcro3KS3g+CsSgJ8rSlbyERfsF8sMZuEhsEnVAJZuwgBPy5Zjhf/H76icgzCY/dzVCQ3aE+DYrqfWme2tYWUST8wlfVaIXGClhTBFyosQhAAkcctN6PqW1NOmeCJjw06dRZMIcrA2IjBYKKe4CnytluNiM/tlSBRxxRG77ev2Boip0BXfULZJGxeFvXTg7MPJbMHoGoSUSXlfMmZKXn5QVOFHKFotEC+enSiHeKEXloikilg2eEq38gNW9o=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,210 +97,175 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] mm: madvise_unfree_pmd_entry() skips migration and
-  device-private entries
-- [High] mm: missing cond_resched() on huge-PMD paths in
-  madvise_unfree_pmd_entry()
-- [Medium] mm: khugepaged lazyfree checks miss folio_test_dirty() for
-  MADV_UNFREE
-- [Medium] mm: MADV_UNFREE dirty file-LRU folios skipped by AutoNUMA
-  balancing
-- [Medium] mm: file reclaim splits PMD THPs and flushes TLBs for
-  MADV_UNFREE folios
-- [Medium] mm: missing flush_tlb_batched_pending() in
-  madvise_unfree_pmd_entry()
-- [Medium] mm: madvise_unfree_pmd_entry() omits folio_pte_batch() for
-  large folios
+- [Medium] selftests/mm: TEST_F(unfree, half) never runs MADV_PAGEOUT on
+  the unfreed half
+- [Low] selftests/mm: huge_pmd fails instead of skipping when
+  pmd_psize() returns 0
+- [Low] selftests/mm: FIXTURE_SETUP(unfree) fixed cpu_set_t breaks
+  >1024-CPU pinning
+- [Low] selftests/mm: TEST(refused) silently skips MAP_DROPPABLE on any
+  mmap() error
+- [Low] selftests/mm: small_pages fixture allocates PMD-sized region on
+  large-PMD archs
 --
 
-commit cf602c168aed5c186cba29223526cf5b502036a0
+commit abe94e323e2b7e7c4daabe9329f62d5fc2335140
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
+selftests/mm: add a test for MADV_UNFREE
 
-This commit adds the MADV_UNFREE madvise() behavior, which marks mapped
-anonymous folios in the given range dirty so that reclaim keeps them
-instead of discarding them as lazyfree.
+This commit adds the madv_unfree selftest to verify that MADV_UNFREE
+preserves pages across MADV_PAGEOUT for small and PMD-mapped huge pages,
+leaves already freed pages freed, and rejects shmem and droppable VMAs.
 
-Link: https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.=
-net/
-
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 66600e82605c2..35f2c7f2693c6 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_be=
-havior *madv_behavior)
+> diff --git a/tools/testing/selftests/mm/madv_unfree.c b/tools/testing/sel=
+ftests/mm/madv_unfree.c
+> new file mode 100644
+> index 0000000000000..a9aa2cbd0235e
+> --- /dev/null
+> +++ b/tools/testing/selftests/mm/madv_unfree.c
+> @@ -0,0 +1,303 @@
 
 [ ... ]
 
-> +static void madvise_unfree_folio(struct folio *folio)
+> +FIXTURE_SETUP(unfree)
 > +{
-> +	if (!folio_test_anon(folio))
-> +		return;
+> +	cpu_set_t one;
+> +	int cpu;
 > +
-> +	if (!folio_test_dirty(folio))
-> +		folio_mark_dirty(folio);
+> +	page_size =3D getpagesize();
+> +
+> +	/*
+> +	 * MADV_FREE moves pages to the lazyfree state through a per-CPU batch
+> +	 * that later calls drain on the CPU they run on. Stay on one CPU so
+> +	 * that the tests know which state they are looking at.
+> +	 */
+> +	cpu =3D sched_getcpu();
+> +	if (cpu >=3D 0) {
+> +		CPU_ZERO(&one);
+> +		CPU_SET(cpu, &one);
+> +		sched_setaffinity(0, sizeof(one), &one);
+> +	}
+
+[Severity: Low]
+Can this silently leave the test unpinned on systems with more than 1024
+CPUs?
+
+When sched_getcpu() returns a CPU at or above CPU_SETSIZE, CPU_SET() leaves
+an empty mask and sched_setaffinity() fails with EINVAL, which is ignored.
+If the task migrates, folios stay queued on another CPU's lazyfree batch,
+causing spurious skips or pageout_until_zero() timeouts.
+
+Allocating the mask dynamically with CPU_ALLOC(cpu + 1) and checking the
+return value of sched_setaffinity(), as pin_to_current_cpu() in
+madv_cold_pageout.c does, would avoid this.
+
+> +
+> +	self->len =3D read_pmd_pagesize();
+> +	if (!self->len)
+> +		self->len =3D 2UL << 20;
+> +	self->area_len =3D 2 * self->len;
+> +	self->area =3D mmap(NULL, self->area_len, PROT_READ | PROT_WRITE,
+> +			  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
+[Severity: Low]
+Does the small_pages variant need a PMD-sized region here?
+
+On architectures with 64 KiB base pages such as arm64, PMD size is 512 MiB,
+so each small_pages test maps 1 GiB and faults 512 MiB multiple times even
+though it disables THP with MADV_NOHUGEPAGE.  That risks OOM in small test
+VMs or hitting the 30-second harness timeout when swap is enabled.
+
+Using a modest multiple of page_size when !variant->thp would avoid tying
+small-page tests to the architecture's PMD size.
+
+[ ... ]
+
+> +	if (variant->thp) {
+> +		if (madvise(self->p, self->len, MADV_HUGEPAGE))
+> +			SKIP(return, "MADV_HUGEPAGE is not supported");
+> +		fill(self->p, self->len);
+> +		if (!check_huge_anon(self->p, self->len, 1, self->len))
+> +			SKIP(return, "no huge page was given");
+
+[Severity: Low]
+Will the huge_pmd variant fail instead of skipping when sysfs does not expo=
+se
+hpage_pmd_size?
+
+When THP is enabled in the kernel but hpage_pmd_size cannot be read,
+read_pmd_pagesize() returns 0, self->len falls back to 2 MiB, and
+madvise(MADV_HUGEPAGE) still succeeds.  check_huge_anon() then calls
+__check_huge(), which exits with KSFT_FAIL instead of returning false:
+
+tools/testing/selftests/mm/vm_util.c:__check_huge() {
+    ...
+	pmd_pagesize =3D pmd_psize();
+	if (!pmd_pagesize)
+		ksft_exit_fail_msg("reading PMD pagesize failed\n");
+    ...
+}
+
+The 2 MiB fallback also does not match the real PMD size on architectures
+with non-4 KiB base pages, and read_pmd_pagesize() is only a temporary
+compatibility alias for pmd_psize().  Calling pmd_psize() directly and
+skipping when variant->thp is set and it returns 0 would avoid the failure.
+
+[ ... ]
+
+> +/* Only the half that was taken back is kept. */
+> +TEST_F(unfree, half)
+> +{
+> +	size_t half =3D self->len / 2;
+> +
+> +	if (variant->thp)
+> +		SKIP(return, "one huge page is kept or freed as a whole");
+> +
+> +	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
+> +	ASSERT_EQ(madvise(self->p, half, MADV_UNFREE), 0);
+> +
+> +	ASSERT_TRUE(pageout_until_zero(self->p + half, half));
+> +	ASSERT_EQ(count_intact(self->p, half), half / page_size);
 > +}
 
 [Severity: Medium]
-Will khugepaged still skip these ranges as lazyfree?
+Does this test ever subject the unfreed first half to MADV_PAGEOUT?
 
-Marking only the folio dirty leaves PG_swapbacked and pte_dirty clear, so
-folio_test_lazyfree(folio) remains true.  Both __collapse_huge_page_isolate=
-()
-and collapse_scan_anon() in mm/khugepaged.c check
-folio_test_lazyfree(folio) && !pte_dirty(pteval) without testing
-!folio_test_dirty(folio), so khugepaged will abort with SCAN_PAGE_LAZYFREE
-and fail to collapse read-mostly MADV_UNFREE ranges into THPs or mTHPs.
+pageout_until_zero() only passes self->p + half for length half, so
+MADV_PAGEOUT never runs on [self->p, self->p + half).  Even if MADV_UNFREE
+were a no-op or broken on partial ranges, count_intact(self->p, half) would
+still pass.
 
-[Severity: Medium]
-Can setting PG_dirty without restoring PG_swapbacked disable AutoNUMA
-balancing and trap MADV_UNFREE folios on slow memory tiers?
-
-Because folio_is_file_lru() tests !folio_test_swapbacked(), MADV_UNFREE
-leaves anonymous folios with both folio_is_file_lru() and folio_test_dirty()
-set; lru_lazyfree() in mm/folio.c also does not check folio_test_dirty(), so
-an undrained MADV_FREE batch still clears PG_swapbacked on them.
-
-Both folio_can_map_prot_numa() in mm/mempolicy.c and
-migrate_misplaced_folio_prepare() in mm/migrate.c reject folios with
-folio_is_file_lru() && folio_test_dirty().  On tiered-memory systems,
-shrink_folio_list() demotes these folios in do_demote_pass before
-try_to_unmap() can restore PG_swapbacked, leaving them trapped on slow memo=
-ry
-unable to be promoted.
-
-[Severity: Medium]
-Does leaving MADV_UNFREE folios on LRU_INACTIVE_FILE cause file reclaim to
-split PMD THPs and trigger TLB shootdowns before rescuing them?
-
-When shrink_folio_list() scans an unaccessed MADV_UNFREE folio, it enters
-try_to_unmap() with TTU_SPLIT_HUGE_PMD.  In try_to_unmap_one(),
-split_huge_pmd_locked() splits the PMD into 512 4KB PTEs, clears the PTEs,
-and queues or issues TLB flushes before ttu_anon_lazyfree_folio() checks
-folio_test_dirty(), restores PG_swapbacked, and reinstalls the 512 PTEs.
+Running MADV_PAGEOUT on the first half as well (or across the full self->len
+range) before checking count_intact() would actually exercise preservation.
 
 [ ... ]
 
-> +static int madvise_unfree_pmd_entry(pmd_t *pmd, unsigned long addr,
-> +		unsigned long end, struct mm_walk *walk)
-> +{
-> +	struct vm_area_struct *vma =3D walk->vma;
-> +	pte_t *start_pte, *pte;
-> +	struct folio *folio;
-> +	spinlock_t *ptl;
-> +
-> +	ptl =3D pmd_trans_huge_lock(pmd, vma);
-> +	if (ptl) {
-> +		pmd_t pmdval =3D pmdp_get(pmd);
-> +
-> +		/* A huge page is kept or freed as a whole */
-> +		if (pmd_present(pmdval)) {
-> +			folio =3D vm_normal_folio_pmd(vma, addr, pmdval);
-> +			if (folio)
-> +				madvise_unfree_folio(folio);
-> +		}
-> +		spin_unlock(ptl);
-> +		return 0;
-> +	}
-> +
-> +	start_pte =3D pte =3D pte_offset_map_lock(walk->mm, pmd, addr, &ptl);
-> +	if (!start_pte) {
-> +		/* Raced with a collapse or zap, retry */
-> +		walk->action =3D ACTION_AGAIN;
-> +		return 0;
+> +	/* Droppable memory is freed whatever was written to it. */
+> +	p =3D mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_DROPP=
+ABLE,
+> +		 -1, 0);
+> +	if (p !=3D MAP_FAILED) {
+> +		ASSERT_EQ(madvise(p, len, MADV_UNFREE), -1);
+> +		ASSERT_EQ(errno, EINVAL);
+> +		ASSERT_EQ(munmap(p, len), 0);
 > +	}
 
-[Severity: High]
-Should the huge-PMD return path and the ACTION_AGAIN retry path also call
-cond_resched()?
+[Severity: Low]
+Should this report a skip reason when MAP_DROPPABLE is unsupported, and fail
+on unexpected mmap() errors?
 
-walk_pmd_range() does not reschedule between PMDs or retries, and
-cond_resched() is currently only reached at the end of the regular PTE loop.
-On non-preemptible kernels, walking a large VMA populated with huge zero PM=
-Ds
-(or repeatedly retrying ACTION_AGAIN) can cause soft lockups or RCU stalls.
+Checking only p !=3D MAP_FAILED silently bypasses the check when do_mmap()
+returns -EOPNOTSUPP on kernels without VMA_DROPPABLE, and masks unrelated
+failures such as ENOMEM as a pass.
 
-[Severity: Medium]
-Is a flush_tlb_batched_pending(walk->mm) call needed after acquiring ptl?
-
-When reclaim unmaps a clean lazyfree folio with TTU_BATCH_FLUSH, it clears
-the PTE and defers the TLB flush:
-
-CPU0 (reclaim)                    CPU1
-shrink_folio_list()
-  try_to_unmap_one()
-    lock(ptl)
-    get_and_clear_ptes()
-    set_tlb_ubc_flush_pending()
-    unlock(ptl)
-                                  madvise(MADV_UNFREE)
-                                    madvise_unfree_pmd_entry()
-                                      lock(ptl)
-                                      !pte_present(ptent) -> skip
-                                      unlock(ptl)
-                                    returns 0  <-- stale TLB still live
-  try_to_unmap_flush()
-
-Without flush_tlb_batched_pending(walk->mm) under ptl (as in
-madvise_free_pte_range()), CPU1 can read the unmapped page through the stale
-TLB entry without faulting after MADV_UNFREE returns, and then suddenly
-observe zeros or a userfaultfd missing fault once CPU0 flushes the TLB.
-
-> +
-> +	for (; addr !=3D end; pte++, addr +=3D PAGE_SIZE) {
-> +		pte_t ptent =3D ptep_get(pte);
-> +
-> +		/* Nothing to keep */
-> +		if (!pte_present(ptent))
-> +			continue;
-> +
-> +		folio =3D vm_normal_folio(vma, addr, ptent);
-> +		if (folio)
-> +			madvise_unfree_folio(folio);
-> +	}
-
-[Severity: High]
-Can skipping non-present PMD and PTE entries silently lose live data when a
-clean lazyfree folio is undergoing migration or is device-private?
-
-Compaction, NUMA balancing, or demotion replaces a clean lazyfree PTE or PMD
-with a non-present migration entry while keeping PG_dirty and PG_swapbacked
-clear:
-
-CPU0 (migration)                  CPU1
-try_to_migrate_one()
-  installs migration entry
-                                  madvise(MADV_UNFREE)
-                                    madvise_unfree_pmd_entry()
-                                      !pte_present(ptent) -> skip
-                                    returns 0
-__folio_migrate_mapping()
-folio_migrate_flags()             <-- copies clean, !swapbacked to newfolio
-remove_migration_pte()            <-- restores clean present PTE
-
-Because MADV_UNFREE returns 0 without waiting via migration_entry_wait() /
-pmd_migration_entry_wait() and retrying, the page stays mapped and produces
-no userfaultfd missing fault, yet later reclaim sees !PG_swapbacked and
-!PG_dirty and silently zeroes it.  Non-present device-private and
-device-exclusive entries have the same problem because their backing folios
-also stay clean and lazyfree unless explicitly marked dirty.
-
-[Severity: Medium]
-Could this loop use folio_pte_batch() for PTE-mapped large folios, as
-madvise_free_pte_range() does?
-
-On arm64 with CONFIG_ARM64_CONTPTE, MADV_FREE leaves PTE_CONT folded with
-young and dirty cleared, so each per-PTE ptep_get() calls contpte_ptep_get()
-and scans all CONT_PTES entries, causing O(CONT_PTES^2) PTE reads under ptl.
-On all architectures, stepping one PTE at a time also repeats
-vm_normal_folio() and tail-page lookups for every subpage of a large folio
-while holding ptl.
+Splitting the droppable check into its own TEST() that skips on EOPNOTSUPP =
+or
+EINVAL and asserts otherwise, as droppable.c does, would make both visible.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183228.1312=
-235-1-liam@infradead.org?part=3D1
+235-1-liam@infradead.org?part=3D2
 
