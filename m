@@ -1,91 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 408EC606A33B
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 08:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C607B606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 08:48:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KQZp39oz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAFWTWKx
 Received: by kanga.kvack.org (Postfix)
-	id 16C306B05B3; Wed,  9 Dec 2026 03:43:43 -0500 (EST)
+	id E96806B05B5; Wed,  9 Dec 2026 03:48:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0A8026B05B4; Wed,  9 Dec 2026 03:43:43 -0500 (EST)
+	id E46E16B05B6; Wed,  9 Dec 2026 03:48:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F00986B05B5; Wed,  9 Dec 2026 03:43:42 -0500 (EST)
+	id D5D636B05B7; Wed,  9 Dec 2026 03:48:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 805146B05B3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 03:43:42 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 012A8160319
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:43:41 +0000 (UTC)
-X-FDA: 85523806284.04.AB6F349
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
-	by imf21.hostedemail.com (Postfix) with ESMTP id ECA6F1C000C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:43:36 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 6AC696B05B5
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 03:48:18 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 10491A0356
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:48:18 +0000 (UTC)
+X-FDA: 85523817876.13.B8CAF9B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 6CD331C0010
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:48:16 +0000 (UTC)
 Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=KQZp39oz;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf21.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.101 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HAFWTWKx;
+	spf=pass (imf21.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796805819;
-	b=31mN2s3JihADVA+y/06+TwxJFV6jCUIzT97mVTWm2QrcDAcHLNV7CNqh7SB0BuCjf0c++h
-	u0WhSHE14uKinai2y1cOfhTgyLjwV81pbHOoFrldsYJKoDKJsH4ihQapmxOkN3LGgsQNJy
-	YoKwuqCDb+yIRoBOEsGKbKlAAbYT7q8=
+	t=1796806096;
+	b=5oNa3rvoM7sODsp6JLnNcsbL/kkub+h2Gvs92NHqfLyRlNmCQi7CZLU5fQQoKU5caeLgfn
+	ykTIqh2mGMxLAu4e8r9cJLmM09tbH22LChzh7gmPQsxPeTv+MRJUGyzv6/OJP1ff8+7oM4
+	TTM+8CE3qno6qvQFnBKhiiW+rOMSC5U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796805819;
+	s=arc-20220608; t=1796806096;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UdlHaRPvjU0D0xNIS/leN2KuCbQ9XUmqdBD8XklUePo=;
-	b=VbD8XZ4OhXqA2JRsEVRCuRZKpQ9GAhULANJ3RQp1JehEpjzodkiLxBTphhKeYHVbsDv+D5
-	1OxDoZxIIntmCUamFsTT7ql5/q4P84uFqBDP/tQCbmIuvHjyytdXClVKww3TOA5+GKeg9w
-	Uf6VglBQdwJrzKN7GdUXTXwhpZ1YEqM=
+	bh=Nm/axZ43SBs7+Be2SnR8xP66WNMSuRrkqFGlwoahWNQ=;
+	b=lkMHzEWNEiT0xG9iC5n87BKUM7J2tpoNzOIgAUpm+n/Alnt1LuUr80z021hta0jqKJOoOf
+	oJD/NjNose+yBfHTsCiKPqH3DSHr5n7YVKErYaznNk6/QF5lOOg0D7cQFOTfGw9ehK27R8
+	bwv/aVPKt910ZkOoy8L9you/VGEe3BU=
 ARC-Authentication-Results: i=1;
 	imf21.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=KQZp39oz;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf21.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.101 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796805813; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=UdlHaRPvjU0D0xNIS/leN2KuCbQ9XUmqdBD8XklUePo=;
-	b=KQZp39ozhqoB/5yh39nGVfXDyLR7yeDii8ch7mz9bCIKQvPq+A9q2qtVhTwu0nh058XaKty2mMVu5wKJXWWNV7pv9xqNMQFN5MRIq8cp/bDmXz9s7kHfByf7T44cIwUf5Xvn45pg+hX6QpD58YQWFoXLlnWLaoF3rP8d0w2dROU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R471e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGt.loi_1796805811;
-Received: from 30.246.177.79(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGt.loi_1796805811 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 16:43:32 +0800
-Message-ID: <55082164-4fab-465d-bf48-ad57395b54be@linux.alibaba.com>
-Date: Wed, 9 Dec 2026 16:43:31 +0800
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HAFWTWKx;
+	spf=pass (imf21.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EB4A561267;
+	Wed,  9 Dec 2026 08:48:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E881F00A04;
+	Wed,  9 Dec 2026 08:48:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796806095;
+	bh=Nm/axZ43SBs7+Be2SnR8xP66WNMSuRrkqFGlwoahWNQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HAFWTWKx+BxFS0kXVdg+4BIzF/UrAwDpnLeSkukimW09pDQLw54IXzLIXSD8qY7Pp
+	 azjEyEK7TK16mui/wM5ELjlZeB8JDTfpqi1MZp4X9nu3uMY4X4TNhd8oBQGUsUoVTm
+	 Lng9cWbjOIIC1auTb9GfaHeKnuNCNVtWn5g2lOmO4rROQOxWVXmPypBZmz5b9jft7N
+	 pjCCEjDMudWKt2ccv89nu4lN7hACklWubw2ekPvrHdXhA9IknsRBSkX6IeUEb+846h
+	 7SjbtRVu0oyE+XFawCSmr2Qw1+Xkf7I66qW81AGqbyuJLTbv+fpdiLKoliVrGwqBQI
+	 Xqkyxs7yKW9Zw==
+Subject: Re: [PATCH net-next v2 1/3] net: multicast: keep source filter state
+ when adding a source fails
+From: netdev-bot+sashiko@kernel.org
+To: x-professor@outlook.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, 18983559317@163.com, hannes@cmpxchg.org,
+ mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev,
+ muchun.song@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 08:48:14 +0000
+Message-ID: <179680609401.3148.10932054759232148245@kernel.org>
+In-Reply-To: <20261205081907.2229988-1-x-professor@outlook.com>
+References: <20261205081907.2229988-1-x-professor@outlook.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] shmem: avoid materializing holes in private shmem
- mappings
-To: Chunsheng Luo <luochunsheng@ustc.edu>, Hugh Dickins <hughd@google.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Chunsheng Luo <luffyluo@tencent.com>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>
-References: <20261209081555.763924-1-luochunsheng@ustc.edu>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261209081555.763924-1-luochunsheng@ustc.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+X-Stat-Signature: 9b454qes13tto439y9t6prex7d9ptfwf
 X-Rspam-User:
-X-Rspamd-Queue-Id: ECA6F1C000C
-X-Stat-Signature: cydc9k8id8fbqeojpd3ofqjme69a4j4b
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796805816-53587
-X-HE-Meta: U2FsdGVkX1/nSlYXt5vviivx3PctK8t+e9UOO/XShxHuLP93mmyziUYHd+AWgpeVcbIySno4nAo82nDQuTl5WQZdPy//3LbcRRdU27DvST+UplLEfYAIGrLFteOzUSbqL96xDXqP3gxRrXTxQsTu7auhJjYcD6yGQ95c3j09THo4XVF9pbklNukDEto+MeuNwWamZ0/4umqZwGE2kn9uVZ0CxCfG2EO3JtTZOTgB13fhX95y6ITtGV4mCwS+bguwM+IIEhq8p5ajVleeAS6L3eTfTm4QaZuXV9jbqNq/hUBuvz8HyPji/yh0o+AiYBp9w0KHiZ+UlEUquZuaOYm1i7aDF1R94yuG+S8NyOYr7WTKtENrPodDwHRCH09THdQzIid3NGh4WWN9/K3wFJVrSRfUbdr7a2Ej/V1YPPoGx0Vb05gReCkslOEMW6nRHCs5OsmLWN4BVR9eCpBGeOcPSSpB6d6/1UDnRkXhr1S6r2vKX3x+Q6hw4Ag1whemxgcKogDjajCA71qX4ebZZeWoyL9zfb0ywde3cCxWAZfGEtaATd57wlOcJZcYNzzPpI+UFJFJgX9objXz83NRBjF2mRnzyfVuvj1u8KOXHHKGObW04DtAUrEW2jU95OfIOsXe3rCSuGsz1GRIYZyd4DtQFSYg6ABQ+smx5Z3/xL14xdKM/rxKaLCv15N6hIt1ht+Rg2i0YsFZRO6QFGt4WYq0N++AF5UVedx93FQxk9dBR81OMWL78eaQ3G8qDEGtywQEoW46xFn164tB1Ssf/Z33mFqlX7Pp/hfoy0C5Tt/Yab23n/6v2ptDsn8MKgEpuTN4IkAfbV39Hb+Gol47x8BMyv7fG3HwYizPczPGdOB8mIXbgr3LKJYIzoyduxxmim2KaFUKQ3e2jiMj5j5xkKHkeWToGD/Q2GVBhy3pfYGsi1AlHPovj5jIV6I+w3DzUvN1WLy8rsfr/KYnyl47qjS
- cBjUOEzN
- w9oQa3GJ4bBJsmFOuDaNM82fZYVaXZkVyPg3zZR4vvP8+bJob0ulBWsgYjGIjndkZNaKa4xPLXe/JyyqNSuJl3nXRHa6UFYHFG3LJXU2X4sH6CeyQxZjN05HQ+t/EYNUCno7CMOpNiwWUDlhcsECmm7FcPnANDPl038sRrZNMxHF8NEqqWFvJcw9yGPY02LnQ4vbpCFipKjZD8SNPnzGIevJNhr0w2S1Cf5ZorXOJR7AEFxwUJUJWPquDUyK465o85lJ2lMlDrsF+6+FmRtP33FlMwqz811whttC6b/VYzbyGW2HAkujZtaNm8x4U6wIXV//xdT/D8ATlDYqf26eWy5Y6ldL0mGBFqMTPNy8qgw7O7FGdN/AlO7zTErXX2Xv4QTL2pS2ODhBxqCiHzTaG9KHryoWnh+XneHJFmuE03p+osggOAvySFD4lLve9hdzu5rfeWkJQLvm8X8rMCdR/aJnA4WW2qcBF3w0WO5i7h48OWmw=
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 6CD331C0010
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796806096-380489
+X-HE-Meta: U2FsdGVkX1+1Hm0OycPoBXVVuUgMaQYukHHmKytrUwLJRGQDd/oNZmvNQuPp/ABMZNlcYsYYQ/1V0qLl+vyBrpM6J749eY/R68D3+/NRTmWXXSLPftxwgfkGVCPLtXGCf8aSCOsQnbFXDz/wV22Fp+Vi0jRXVkZxWzRWOqKXEMbcQcsYtqxIUunHGzvsBmrOBFl5x3Tkuwl8pmxjm7gwmhdnjzCFNpZbEn1zBipIKCTAr3IWAFQLYjUJ//zEiJmJ9KFNFZJJrqwmvkJjH6hAoMXWCe3VetbVjAudP4daJkefsdRLcMwB2ZgpAF2c4QfvF8SG5Q/sGxXNxDZzN5hAlFewCPyUXkNKfEB70+KHHsBmHR5VkgLkT5AAUhKqC5Nayx3eQQHQxj91rhKqaJWgfzmcQ2DBb640YD4cLB8cnV4CcUVPPJSHP+H6uDzBNrm2d6QAyQN/LSm/WVzk964BH2i2xcwQTbrOvFrCPEhcDOtHD7/uelsDTy8oCu4bkhi0439zp4NbnL+ULq3OT0aOf8DYvZuDW/L7S5sC6BMCmeK/BnbnxHyUZYrc4QMjG4aQhEWgmj3jvky7BQ84dNqUcs/GG/U2mUWKUj9z/5GBCjMMugFbWqWNg9r7kaZP7THWeNmqS5nUG14xZh4sO+W5zuEUjbburbe0+EGH7/Sx2GL+ZCUfC5aEuqC3cu5VbQs1eat/t1Bziehoq6X6FC5azHb2vM11Voi3DY8dmcxE5rm/vJLqoFI7SGq3eKJneVWxIDUH5ySfZsXvPdwcPws5DxvVLrh/Az/DcIm9aEY4l+vtUs4oVjoQrYitSH1VJebkCnsOtzDGMB2NK187rbRflYWcW9BUEaw2QJAOje8UV4r4wk57uwNU16cOFaTvvNrordKMWY1fUR2DFS8ZHp/jPUdK1uuRpChEqZ4TxBmOAhnbqCOR2uFRUJo1HnLNQYnF/su1ONaGlmb4DAyh3ul
+ 67TMACS0
+ y03Qckrs4GtPdiPp+yzKuY8dWyJNvik/DkgFmJSyBPoSfkn7/jBk/o3Aumwie8UHXjbw4TEGEZkWC2FoI18P2UYhxANx22EtIYaCxtzdaikDZp0gpTRc1w0W0yFbbxGWfPOwgLkqqry565v22J+ZOVoV8EBve6erDclqvo+iLOrXLS3rQZRjhAddSZ8fMbh0EjhcpZKax3mpvmiB77Q17ZpR5c4SNxCcp7yrCN29Vf4ij/NjPOtSAaMaSCQmHCcFmkeBmpuemg/lcHKtdOTKfZ5PNcjy6sGCoNgQiUnV7isutPavdjdHs+B/bvBNBtSZCbiIKrCeu/QpXBt1TUcK/pRvw9RE4I/AaG2AAWiS+k5S5k+Xje7mqgB/AohAS74/M2s1CNFb9VHMoggRFiJTyok++z38A93C/or2YUQIdyY/IJc2DH4sisvCDS1ZF03MzTwrhAaJPE5l82Razt432MIhQylv2UhhI2z2AkRcKvrCGaFqIVCRQKDuyV0rAZHf6dQnXnhRSsrGxZs2tOSmD47cbzhpV0BvQxJeC4iWmaVQTBsJApmlBg70T/7ZRx3guKs4Bg9nootlkkXDUFQ4vV8OFBqlMpFZrncs4x2OXWW0K1cOnVx3dHCmvgqguFUifrfqzwhhedHr6r30gDNZsoG3KTjJUHKaXdrB1
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,42 +100,163 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CC David and Matthaw.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On 12/9/26 4:15 PM, Chunsheng Luo wrote:
-> From: Chunsheng Luo <luffyluo@tencent.com>
-> 
-> A hole in a private mapping of a tmpfs file is logically all-zeroes. The
-> fault path nevertheless allocated a page-cache folio to back it, which
-> accounted i_blocks and, on a write fault, was then COW'd into a private
-> anonymous page - charging memory twice for zero data.
-> 
-> This matters for sandbox workloads that keep a sparse VM memory template
-> in tmpfs and restore many sandboxes from it with mmap(MAP_PRIVATE): as the
-> guest reads and writes its memory, the template's holes are replaced by
-> real page-cache folios even though the mapping is private, so the template
-> stops being sparse and tmpfs memory usage keeps growing.
-> 
-> Handle the hole directly in shmem_fault():
-> 
->   - read fault: map the shared zero page read-only, mirroring the
->     zero-page path in do_anonymous_page();
-> 
->   - write fault: zero-fill the already preallocated COW page and finish
->     the fault with VM_FAULT_DONE_COW.
-> 
-> Shared mappings and non-hole pages keep using the existing
-> shmem_get_folio_gfp() path. The hole handling is skipped when
-> mm_forbids_zeropage() is set, the mapping's pgoff is out of the file's
-> i_size, or a swap entry is present.
-> 
-> Signed-off-by: Chunsheng Luo <luffyluo@tencent.com>
-> ---
+Low priority / nit picks for your consideration:
 
-This should be an RFC patch.
+- [Low] The commit fixes a bug that users can see but has no Fixes: tag
+  (and no stable Cc).
 
-This is not just a tmpfs problem, as other filesystems have the same 
-issue. IIRC, Matthew mentioned before that we can avoid allocating 
-physical memory for zero ranges *in the generic pagecache layer*. So I 
-would not suggest adding this kind of special hack in tmpfs.
+Pre-existing issues:
+- [High] When gsr_interface is 0, ip6_mc_source() (net/ipv6/mcast.c) can
+  work on two different devices.
+
+--
+
+net: multicast: keep source filter state when adding a source fails
+
+This commit reorders ip_mc_source() and ip6_mc_source() so that the
+socket source list is allocated before any state changes. The new filter
+mode reference is taken in the same ip_mc_add_src()/ip6_mc_add_src() call
+that adds the first source, and device update errors other than -ESRCH
+are now returned. The setsockopt() callers also drop a membership they
+just created if adding the source fails.
+
+> The device side of this was found with slab fault injection while
+> testing the next patches.
+>
+> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+
+[Severity: Low]
+Should this have a Fixes: tag? The user-visible bug is that an
+any-source membership can be left in INCLUDE {} and stop receiving the
+group.
+
+It comes from the empty-filter mode switch in ip_mc_source(), which runs
+before sock_kmalloc():
+
+	} else if (pmc->sfmode != omode) {
+		/* allow mode switches for empty-set filters */
+		ip_mc_add_src(in_dev, &mreqs->imr_multiaddr, omode, 0, NULL, 0);
+		ip_mc_del_src(in_dev, &mreqs->imr_multiaddr, pmc->sfmode, 0,
+			NULL, 0);
+		pmc->sfmode = omode;
+
+That code goes back to the initial git import. The IPv6 copy in
+ip6_mc_source() is just as old. A tag like this would let stable and the
+backport tooling pick the fix up:
+
+  Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+
+The following patches in the series make these allocations memcg
+charged, so these failures will become more likely.
+
+> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
+> index 03138d1d850d2..da456f006f859 100644
+> --- a/net/ipv6/mcast.c
+> +++ b/net/ipv6/mcast.c
+
+[ ... ]
+
+> @@ -485,8 +478,21 @@ int ip6_mc_source(int add, int omode, struct sock *sk,
+>  	}
+>  	newpsl->sl_addr[i - 1] = *source;
+>  
+> -	/* update the interface list */
+> -	ip6_mc_add_src(idev, group, omode, 1, source, 1);
+> +	/* update the interface list; an empty filter takes the new mode
+> +	 * together with its first source
+> +	 */
+> +	err = ip6_mc_add_src(idev, group, omode, 1, source,
+> +			     pmc->sfmode == omode);
+> +	/* -ESRCH: no device entry for the group, update the socket only */
+> +	if (err && err != -ESRCH) {
+> +		sock_kfree_s(sk, newpsl,
+> +			     struct_size(newpsl, sl_addr, newpsl->sl_max));
+> +		goto done;
+> +	}
+> +	if (pmc->sfmode != omode) {
+> +		ip6_mc_del_src(idev, group, pmc->sfmode, 0, NULL, 0);
+> +		pmc->sfmode = omode;
+> +	}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but when gsr_interface is 0,
+is idev guaranteed to be the device that holds pmc?
+
+In ip6_mc_source(), idev comes from a route lookup on the group:
+
+	idev = ip6_mc_find_idev(net, group, pgsr->gsr_interface);
+
+That goes through ip6_mc_find_idev()->ip6_mc_find_dev()->rt6_lookup()
+when ifindex is 0. The membership loop, however, skips the ifindex check
+in that case:
+
+	for_each_pmc_socklock(inet6, sk, pmc) {
+		if (pgsr->gsr_interface && pmc->ifindex != pgsr->gsr_interface)
+			continue;
+		if (ipv6_addr_equal(&pmc->addr, group))
+			break;
+	}
+
+So pmc can be the socket's membership on device A while idev is device B.
+
+If B has no entry for the group, ip6_mc_add_src() returns -ESRCH. The new
+code accepts that, but it still switches pmc->sfmode and installs newpsl.
+Device A keeps this socket's old EXCLUDE reference and never gets the
+source.
+
+On leave, __ipv6_sock_mc_drop()->ip6_mc_leave_src() runs against A with
+the new mode:
+
+	err = ip6_mc_del_src(idev, &iml->addr, iml->sfmode,
+			     psl->sl_count, psl->sl_addr, 0);
+
+Wouldn't that either return -EINVAL from the !pmc->mca_sfcount[sfmode]
+check and leak A's EXCLUDE count, or decrement another socket's INCLUDE
+count on A?
+
+If another socket already created an entry for the group on B, then both
+ip6_mc_add_src() and ip6_mc_del_src() succeed on B.
+
+For example, take an any-source membership on A and call
+MCAST_JOIN_SOURCE_GROUP with gsr_interface 0. The join returns
+-EADDRINUSE, so drop_group stays false, and then this runs:
+
+	ip6_mc_add_src(B, group, MCAST_INCLUDE, 1, source, 0);
+	ip6_mc_del_src(B, group, MCAST_EXCLUDE, 0, NULL, 0);
+
+That removes the other socket's EXCLUDE reference and moves B to
+INCLUDE {S}. MCAST_BLOCK_SOURCE with gsr_interface 0 likewise adds an
+EXCLUDE count for S on B.
+
+ipv6_chk_mcast_addr() uses these device-level counts to decide local
+delivery:
+
+	rv = READ_ONCE(psf->sf_count[MCAST_INCLUDE]) ||
+		READ_ONCE(psf->sf_count[MCAST_EXCLUDE]) !=
+		READ_ONCE(mc->mca_sfcount[MCAST_EXCLUDE]);
+
+Could an unprivileged socket use this to make another user's socket on B
+stop receiving the group, or the source S? The later leave goes to A, so
+nothing seems to undo the changes on B.
+
+IPv4 doesn't appear to be affected. ip_mc_find_dev() writes the resolved
+ifindex back into imr, and ip_mc_source() matches pmc against it.
+
+The commit message describes the -ESRCH case like this:
+
+  "Return an error from the device update except -ESRCH, which means that
+  the device has no entry for the group.  That happens for example when an
+  IPv6 request with gsr_interface 0 resolves to a different device than
+  the membership's, and such calls have always succeeded."
+
+In that case the membership's own device does have an entry. Is it
+intended that pmc->sfmode is switched on this path without moving the
+reference on the membership's device?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205081856.2229881-1-x-professor%40outlook.com
 
