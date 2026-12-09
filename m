@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF7F7606A338
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 08:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C61F606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 08:09:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ea4mX/NG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i4KLnOsh
 Received: by kanga.kvack.org (Postfix)
-	id 0F0576B05B2; Wed,  9 Dec 2026 03:05:36 -0500 (EST)
+	id 00F9A6B05B4; Wed,  9 Dec 2026 03:09:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0C7EA6B05B3; Wed,  9 Dec 2026 03:05:36 -0500 (EST)
+	id F28E36B05B5; Wed,  9 Dec 2026 03:09:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 003D26B05B5; Wed,  9 Dec 2026 03:05:35 -0500 (EST)
+	id E661F6B05B6; Wed,  9 Dec 2026 03:09:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D49396B05B2
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 03:05:35 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id DB3D8140341
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:05:33 +0000 (UTC)
-X-FDA: 85523710146.16.B8CAAE7
-Received: from mta0.migadu.com (out-189.mta0.migadu.com [91.218.175.189])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 383A240011
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:05:29 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="ea4mX/NG";
-	spf=pass (imf12.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.189 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	by kanga.kvack.org (Postfix) with ESMTP id 6E70A6B05B4
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 03:09:56 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E79818033C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:09:55 +0000 (UTC)
+X-FDA: 85523721150.15.A033647
+Received: from mta1.migadu.com (out-112.mta1.migadu.com [95.215.58.112])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 9343C12000E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:09:53 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=i4KLnOsh;
+	spf=pass (imf29.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.112 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796803532;
-	b=V3eeXG1zWLDJl8KQNbI9wX/1PUZFVItS7koSta/RU083EYXGKso6y7MtAerpFyevwN4BDr
-	+UoYfkyuGghd3kSqWrxCv1jYAvWUsNWs6GqT+EDDts623fzRRkyZgrzP2993/mq62nLbho
-	2bXfiwsHdswOhN7F6uDXe9DOT6tPd0Q=
+	t=1796803794;
+	b=1oeaD5fC1fcpG8T0I73kess5eoRdm61usgDj+3kVnGsW0bLmJbY8bdcHqZ1ksIKxdITsDy
+	BaoNfztlKAdEkMKd5CA3geKeTKd2WgGFBUKsxjeSegBUjHN+9hynLclMh13Ah/DY4/T7c/
+	yDhk3R9lQVyCL7PQUUZ3WNJ/ayzTCdk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796803532;
+	s=arc-20220608; t=1796803794;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sgqkIiAeMkiON1D1k3JkjuiLpilX0q8xlTrA2EwBPAo=;
-	b=6tONVu7ryYnRECW4XLjRu46puY+uiH8YZrwXMJSUKysUF0RFnrxIlgPIleTMXstoN/CsLB
-	xDDjYWzEIbBwPfL7czkMPpvprSuCLfVQIAdRnp+9E2WyV8mfguoeGVN1e4sfCfH9+48etq
-	a53xBEYOMbAhpYOSOwQIQPRLd1W5bR4=
+	bh=4Ybb27pkh8gLjMG5oMfQosYq9v/q/q3iXSNXWNvKWtY=;
+	b=7V1CQuLPX42+5gTXkTZ45kNzyKAyU04/gfmyuWmfUcXoNeOdKU1FpOigQiYs/4hH96cB2i
+	G2JLgG7iTgL4okT8yswMlNdVITsDYJLrUWKOoPwlLivZz38CCsOmjJ6lfUxG5Q3YfnZZQY
+	GxFTTJdfvwJ3UTn5IYoqM6cuiey0Dt0=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="ea4mX/NG";
-	spf=pass (imf12.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.189 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	imf29.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=i4KLnOsh;
+	spf=pass (imf29.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.112 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=sgqkIiAeMkiON1D1k3JkjuiLpilX0q8xlTrA2EwBPAo=;
+DKIM-Signature: a=rsa-sha256; bh=g7VMCdFg1/eJi3ID7NIqDmO0juCFFd11iDLasFTy/b4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796803526; v=1; x=1797408326;
- b=ea4mX/NG/uqC0PUv/5h8QXB8JKcUugWzq11XEzsbypJ24hmjZt4xGzCqXyN1ICgwV/1A3Bxc
- YomvkuOGLo0dgvyiaJmvEDXx5HguzEZ57y23jEg9iOqNp+/FrDKjWwKVAw0YbRtYuvQ6OkWRH0g
- sRFzFago7pTRKi1o9vs8lRBg=
+ t=1796803791; v=1; x=1797408591;
+ b=i4KLnOsh4/MzfJGf8EHXvNf5N5elkvBvfssfRQicF9zw2YFK/ZzpAuo5tnHfXl1+fc6ip8uC
+ h9u8emAq1M06XhWulzLVqnVdk7dGn6EVCVwbmF7S42uZW7LIWoPgdM9u/yx6JCvKC+ZuexAoRo8
+ JSbTSqSIJ6RdErJRqlYv22ls=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 9468745e2ef5d767;
-	Wed, 09 Dec 2026 08:05:23 +0000
-X-Mizu-Trace-ID: 9468745e2ef5d767
+Received: by smtp.migadu.com with ESMTPS id aa7dd10dddbfd7b2;
+	Wed, 09 Dec 2026 08:09:51 +0000
+X-Mizu-Trace-ID: aa7dd10dddbfd7b2
 X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+From: Muchun Song <muchun.song@linux.dev>
+Message-Id: <F88F0991-8423-4051-A9BB-13AA082587BA@linux.dev>
+Content-Type: multipart/alternative;
+	boundary="Apple-Mail=_55BBD45C-A378-4F19-B3AC-C641F3473B1B"
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 3/4] mm, page_alloc: honour PF_MEMALLOC_PIN in
- alloc_contig_frozen_pages()
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-3-ee7f3bb197d4@kernel.org>
-Date: Wed, 9 Dec 2026 16:05:06 +0800
+Subject: Re: [PATCH RFC 4/4] mm, hugetlb: prevent allocating hugetlb_cma folio
+ when pinning
+Date: Wed, 9 Dec 2026 16:09:33 +0800
+In-Reply-To: <axkJoOux5Xbh1cA_@thinkstation>
 Cc: Muchun Song <muchun.song@linux.dev>,
+ "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
  Alexander Lobakin <alobakin@pm.me>,
  Mel Gorman <mgorman@techsingularity.net>,
  "David Hildenbrand (Red Hat)" <david@kernel.org>,
@@ -78,34 +79,31 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  Shakeel Butt <shakeel.butt@linux.dev>,
  Kefeng Wang <wangkefeng.wang@huawei.com>,
  Usama Arif <usamaarif642@gmail.com>,
- "Harry Yoo (Meta)" <harry@kernel.org>,
  Suren Baghdasaryan <surenb@google.com>,
  Michal Hocko <mhocko@suse.com>,
  Brendan Jackman <brendan.jackman@linux.dev>,
  Johannes Weiner <hannes@cmpxchg.org>,
  Zi Yan <ziy@nvidia.com>,
  linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <DA334701-548B-4D61-9822-4C526198FBA6@linux.dev>
+ linux-kernel@vger.kernel.org
+To: Harry Yoo <harry@kernel.org>
 References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
- <20261208-page_alloc-sashiko-fixes-v1-3-ee7f3bb197d4@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+ <20261208-page_alloc-sashiko-fixes-v1-4-ee7f3bb197d4@kernel.org>
+ <6B320ABE-A8E2-47EE-B8FF-5066ECB52BEC@linux.dev>
+ <axkJoOux5Xbh1cA_@thinkstation>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: ezti6eb9rfpi7n8cx37ercmbatmkddph
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 9343C12000E
 X-Rspam-User:
-X-Rspamd-Queue-Id: 383A240011
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796803529-493288
-X-HE-Meta: U2FsdGVkX18WlLvpzotDo0BniHbrq48zKZQ0BUDQe5FGyS4G3dhuJM/yOHIKFJKg2/JB6AfVRcewjd81MxNN/P5UHawxkzvcd82PDgMSRwTZ1mDd/rhPLOdfVW91TM+mC3Z/a7drfFQvny3YWdhpd7qLyDrUSSgjtxw/GrxAk07jJG65/D0AlB7NOU2e1eRg375sjxhzwZtrNUNWrzls80R7xIyz6kMyzumgizXwfb/A8bLnAkYfgh8ysfvk4gOftrdDgHfmAlR1fXcQ+O7dnA2s1dWQAUlLBYG/wBEjKLMPtztoEpy1IHXMxBpJwMKnz3Dn2FxnGdVzQE+hCdcdqQVh+NN3c6NtcAut1rCERBEIcrmviEGMJjRQk7VwD6D4/peEVG/qZI0cTW0Uqr7xNjqitOf36U7zS8R/Eohr/fzFp6p91LC5b70WPL5NrlW0kkRGIBqJzIl+G9UVGb7z2/332/WHaThB2nS78hoRumTjooqRNbRPaVSrhOyY0Qbuwhmj5IXZkkIjKs88eX/PgxsdoHj6gfPAQfa1Cpt/wMBQeOb0PX6xKn/sZHRrhhwO7e3WALG5EBHD7vNqhgfhQfFE/WcAFG3jybe/cVQzRObltzNrJFGv+y1p2Qlf4S2ntxj9ymDgjXmI0PquLBiGJ6NpGuVhDmjhTj8MaDVifLaGoDIPdJkq+wIKEVYSK0AeGJ6bEJNdsBQyQJMqIJ5PKtoXaVVV0V8hyK02CTYsexy/544iS2RsiKc1FYrnaqXABPLOErOkn5S1f0mr98tmkeLrK0TBsGDLnUKRlClck7UgUKMad7NZqgGfUu6ILUdMS+Z1boJQYoGUIPubnr6AJiY8YriDfSCIMJJTnKTH9zafK9XrzODj2lN1DJAPCxCFOkDXa10zhjRgjxroV5c+/5JmLoCzJ7yA6BHMJbS75niRqXiXB8iOwHPco3qbFKNMLk4gcFfF2Ty3C/YOABH
- DLkoTnwN
- qV2IJOGTaVpnDwOExxTd05/GECMoYWc3Moc0pOeqxBZetgx3dDPK3zf4Hgbuli2nOrLRxpJ0TmrDRuSVBar5Ql82EO5aLtZf89ptdelQcIg2/LUN+Lx2/6Ht8AhQ57w4JyNE3QVGI54vfHkjfIXA/wi0WBxj6/C1n6tg+p2AoShkRhIH9wNOkXBtU12DWh3lKCSgA6i04LxkP1pamj4f8zrO5rGz8+ABJDWJh6Zy6g/qgBT0xAr+XtuAfcG2Z56vk28P9afIq7v2ui1stGAyjsVVU2fSbgsM0LKdYIt9QG+W9maTMhGxI9z0MvwA507BcT1xasL0Ph+Jyv9HsCnnkHfEQYf3biWTxXutAAIeY/P15Zzx1SHXnJ83Y5MZGPxGGmy+biwudtGDWpAhb7JiZa+Cc+5BbXXgnyMJ1B9Y4UHekc4d4Hw5ycrfyVY4By+D3luMHuJ0kqdSKcJRRcTrR0DcoCJ0goRIurjO5Y4pjLAfBTuXmNxlzJvCL1Ha9dNI37mrBfNTIJYqrLZqnUI3KPfVn9P+rfMrHI5jYiJ15FeGWReCTHbRMilhTOH/tJw+BHph+5oUSf6yohFlyi6BY1Ra2QJmPJRG09gjO
+X-Stat-Signature: f98dj1qs9djs5fh5bcdfsckactq7hski
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796803793-672329
+X-HE-Meta: U2FsdGVkX1+Daa3MWmi/AASDMDyG6I9sTiqqFzB5IzsG0Q8n2Yzjo/xi33ywTutJkD0Ea1JhRhj5lVujZTmld2ngVvV/muCFebXFuEOUGnQW8g/ACyxxnY522wwZMURa9/VsT7slll7vLX1cLXS57LFXzcYpk9VhCZjMSyIAtkHz38DEPzJ6TBq3tGVRcX5zMfMwglCGRjWgQ8M2Hy6zHj60XerwPtev3UaIh7veXFoK009KKW1XLCqVPQcJYsf9DVtuUkO+Lt/hiAVEr/aUsHWKQRISmbG0RamVKKU8Q36kNk5TE3WHkgb9gq8ntd+UU9rfn0tyxeGFlMQvwntgtnyOWzMTZ+XBrf3nbJ5bwmo6B8vdnDn3VMyx9vgMrwUkO5vuME9jNdNywY2YIPtdmtjXcflr1FZaBQgxS/Wr+FmNuoNjnR1qWPnAofvvY5/t7xikQOYOMVINe0hgugtqwSoot2Kbj3UyuQ5tCkhFNkp63liyCBzmdF3ajHsa5acW30DNGC/gDOKvexeOKmPhF3+2PPC5m5BJf/HoknV3/jzf6qfyIBz5QMDTxFiZNf+ZDSYmS9MCFbOA3TKsss4oZzq31d7o99H7RTEi9SdnKPj43LieKo30AydoGk91jry9yZGI8i5+BDdvrrZzzmRuXXNPiUwBkro9G61mzZNtvvRwubKpxBWHewbUtKr+waL5QyPHd1ZgYOnOKQyDIH8A6DVHSYCN1/N1uir6jxSKN3R+lDRdwhxDhB9VyQm8tTi7PgsTMB3GCT33tuCU9kchrZ4hFLUpyZmDpF2UEAr7TXUnTyMHfJw+Co2psQlo1bwgcL212H8e6ZwaWoONT2t9JROdoPAycRgJZw3+TRq2gAzsY0DvssrknIy2P/yuGHbJxLi904Tj0+0uuJn4kSLoLuYfW1QWS62Iv4pw1hjHsJvAEI9AE81y7obnN+dKyCEu4w9y90xR0nomBOJYxd9
+ hRNokYxF
+ 4o7MuCvRcuO72/AGqqoNHWVM+eDPaieQXQHGHEZeNWUByEu9CZTfloG/a2phlbYQ8+DGg7MF6ZcXvCvEOdcmR8DmpWvBuIrXtB5WalZOGxiZ9crGY58d4Q/aTAZv1KTWG5PFJeZkYV2lCjHqW2QgUE6RfgG/XNRJ8fzPjK6AhccfFfJLAzf1WBiaX9Zesm9dfBPhuI9uuyscIgi5ARcQkBIZPcvtGVlhIv60XXGuFQa016sbfLIoSX1RB/bA/e1XDXDQzJWcffKppBNLVQSlnvci5FF/2CII/qZCJ0hzq4eKF4HAWbkvijo7D85iMBjcQhHww1eMpNvTwoepmyLLgdskklI2Nx2kuNRagPlyFytyK6b/YnN04Vil/quJ3eYvnfR1PJ3a8tnvWb9sK9i74AOSusQa0pG/OIRixmAPgtG8KA/VnMpK6hgdlMhYnnMLCm8b+eQ882qrqz71LHzDieHTRyUUtZ77Nkyl9NizgxAGA9VPGEg6RDBWEBIiQu871ix1AzaWU9U91k5KtRPBRyhu8cDEacPH7NhjdM199bpJUhLl5cg9XD5cs7GwdUBV/5U56uKoU/AODqP//2ViTSbDflGf2m8t8VK8z/I/iVrD3bedWJXmfKYUWVnRglEJv5sXGUrt0kRmeVkoCRBSowGHkVFAFm6MaG5EHZNMrUmuFoSremqGlbfbi20MAkAvAvSPYh7YqT6wk5EM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,36 +113,333 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+--Apple-Mail=_55BBD45C-A378-4F19-B3AC-C641F3473B1B
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=us-ascii
 
-> On Dec 9, 2026, at 02:12, Vlastimil Babka (SUSE) <vbabka@kernel.org> =
+
+
+> On Dec 9, 2026, at 16:00, Harry Yoo <harry@kernel.org> wrote:
+>=20
+> On Wed, Dec 09, 2026 at 02:40:00PM +0800, Muchun Song wrote:
+>>=20
+>>=20
+>>> On Dec 9, 2026, at 02:12, Vlastimil Babka (SUSE) <vbabka@kernel.org> =
 wrote:
+>>>=20
+>>> A local LLM review of the fix for [1] flagged that with hugetlb_cma =
+we
+>>> can also allocate a folio using hugetlb_cma_alloc_frozen_folio() =
+when
+>>> pinning, but these folios are not pinnable.
+>>=20
+>> Hi Vlastimil,
+>>=20
+>> Actually, folios allocated from hugetlb_cma are pinnable, while those
+>> allocated from other cma regions (or MOVABLE zones) are not pinnable.
 >=20
-> With ZONE_MOVABLE, gigantic HugeTLB overcommit, and the
-> vm.movable_gigantic_pages sysctl enabled,
-> alloc_contig_frozen_pages_noprof() in mm/page_alloc.c ignores
-> PF_MEMALLOC_PIN during zone selection when faulting in a gigantic =
-HugeTLB
-> mapping under FOLL_LONGTERM.
+> TIL :)
 >=20
-> This can lead to allocation from ZONE_MOVABLE and later fail
-> folio_is_longterm_pinnable(). GUP would then try to migrate the folio,
-> but alloc_migrate_hugetlb_folio() does not support gigantic hstates, =
-so
-> the pin can fail with -ENOMEM, even if contiguous pinnable memory is
-> available in ZONE_NORMAL.
->=20
-> Fix this by applying current_gfp_context() before gfp_zone().
->=20
-> Fixes: 9e80e66ddaf7 ("mm, hugetlb: implement movable_gigantic_pages =
-sysctl")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: =
+>>> Fix this by checking PF_MEMALLOC_PIN. If the fallback to non-CMA =
+range
+>>> succeeds, the pin also succeeds instead of a previous -ENOMEM.
+>>>=20
+>>> This however doesn't address the case when the folio was already =
+mapped,
+>>> so the pin will still fail in these cases.
+>>>=20
+>>> There is also a user visible effect where pins can now fail with
+>>> -EFAULT instead of -ENOMEM, when a non-CMA range can't be allocated =
+or
+>>> hugetlb_cma_only is set.
+>>>=20
+>>> Furthermore, in hugetlb_wp(), when the owner of a MAP_PRIVATE =
+mapping
+>>> fails to allocate for COW, it calls unmap_ref_private() to unmap the
+>>> folio from child processes and then retries. The comment there notes
+>>> that a child may be killed if it later faults.
+>>>=20
+>>> Before the patch, a pin-triggered COW in the owner allocated a CMA
+>>> folio, so that path was not taken. With the patch, when the =
+allocation
+>>> fails, the children lose their mapping and the owner reuses the
+>>> original folio. The pin then succeeds only if that folio is itself
+>>> pinnable.
+>>>=20
+>>> [1] =
 https://sashiko.dev/#/bug/linux-f06466c2-0ceb-47c6-8d67-87e94eb01b8b
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+>>>=20
+>>> Fixes: eb02f14c4a2b ("mm/hugetlb: allow overcommitting gigantic =
+hugepages")
+>>> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+>>> ---
+>>> mm/hugetlb.c | 9 ++++++---
+>>> 1 file changed, 6 insertions(+), 3 deletions(-)
+>>>=20
+>>> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+>>> index da5d04edf7c1..664bacc41d59 100644
+>>> --- a/mm/hugetlb.c
+>>> +++ b/mm/hugetlb.c
+>>> @@ -1364,9 +1364,12 @@ static struct folio =
+*alloc_gigantic_frozen_folio(int order, gfp_t gfp_mask,
+>>> {
+>>> 	struct folio *folio;
+>>>=20
+>>> -	folio =3D hugetlb_cma_alloc_frozen_folio(order, gfp_mask, nid, =
+nodemask);
+>>=20
+>> So the problem is in alloc_contig_frozen_pages_noprof not =
+hugetlb_cma_alloc_frozen_folio.
+>> We should fix alloc_contig_frozen_pages_noprof. Something like:
+>>=20
+>> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+>> index aa1ed599c7c6..589ec20791a7 100644
+>> --- a/mm/page_alloc.c
+>> +++ b/mm/page_alloc.c
+>> @@ -7614,6 +7614,8 @@ struct page =
+*alloc_contig_frozen_pages_noprof(unsigned long nr_pages,
+>>        bool skip_hugetlb =3D true;
+>>        bool skipped_hugetlb =3D false;
+>>=20
+>> +       gfp_mask =3D current_gfp_context(gfp_mask);
+>> +
+>> retry:
+>>        zonelist =3D node_zonelist(nid, gfp_mask);
+>>        zonelist_cookie =3D zonelist_iter_begin();
+>=20
+> That's what patch 3 does!
 
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Oops, I skipped straight to the fourth one and missed the third. Thanks =
+for your reminder.
 
-Thanks.
+>=20
+>> Muchun,
+>> Thanks.
+>>=20
+>>> -	if (folio)
+>>> -		return folio;
+>>> +	/* CMA folios are not longterm pinnable */
+>>> +	if (!(current->flags & PF_MEMALLOC_PIN)) {
+>>> +		folio =3D hugetlb_cma_alloc_frozen_folio(order, =
+gfp_mask, nid, nodemask);
+>>> +		if (folio)
+>>> +			return folio;
+>>> +	}
+>>>=20
+>>> 	if (hugetlb_cma_exclusive_alloc())
+>>> 		return NULL;
+>=20
+> --=20
+> Cheers,
+> Harry / Hyeonggon
 
+
+--Apple-Mail=_55BBD45C-A378-4F19-B3AC-C641F3473B1B
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=us-ascii
+
+<html aria-label=3D"message body"><head><meta http-equiv=3D"content-type" =
+content=3D"text/html; charset=3Dus-ascii"></head><body =
+style=3D"overflow-wrap: break-word; -webkit-nbsp-mode: space; =
+line-break: after-white-space;"><br =
+id=3D"lineBreakAtBeginningOfMessage"><div><br><blockquote =
+type=3D"cite"><div>On Dec 9, 2026, at 16:00, Harry Yoo =
+&lt;harry@kernel.org&gt; wrote:</div><br =
+class=3D"Apple-interchange-newline"><div><meta charset=3D"UTF-8"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">On Wed, Dec 09, 2026 at 02:40:00PM +0800, =
+Muchun Song wrote:</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: JetBrainsMonoNL-Regular; font-size: 13px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><blockquote =
+type=3D"cite" style=3D"font-family: JetBrainsMonoNL-Regular; font-size: =
+13px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: =
+none;"><br><br><blockquote type=3D"cite">On Dec 9, 2026, at 02:12, =
+Vlastimil Babka (SUSE) &lt;vbabka@kernel.org&gt; wrote:<br><br>A local =
+LLM review of the fix for [1] flagged that with hugetlb_cma we<br>can =
+also allocate a folio using hugetlb_cma_alloc_frozen_folio() =
+when<br>pinning, but these folios are not =
+pinnable.<br></blockquote><br>Hi Vlastimil,<br><br>Actually, folios =
+allocated from hugetlb_cma are pinnable, while those<br>allocated from =
+other cma regions (or MOVABLE zones) are not =
+pinnable.<br></blockquote><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: JetBrainsMonoNL-Regular; font-size: 13px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">TIL :)</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: JetBrainsMonoNL-Regular; font-size: 13px; =
+font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><blockquote =
+type=3D"cite" style=3D"font-family: JetBrainsMonoNL-Regular; font-size: =
+13px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><blockquote =
+type=3D"cite">Fix this by checking PF_MEMALLOC_PIN. If the fallback to =
+non-CMA range<br>succeeds, the pin also succeeds instead of a previous =
+-ENOMEM.<br><br>This however doesn't address the case when the folio was =
+already mapped,<br>so the pin will still fail in these =
+cases.<br><br>There is also a user visible effect where pins can now =
+fail with<br>-EFAULT instead of -ENOMEM, when a non-CMA range can't be =
+allocated or<br>hugetlb_cma_only is set.<br><br>Furthermore, in =
+hugetlb_wp(), when the owner of a MAP_PRIVATE mapping<br>fails to =
+allocate for COW, it calls unmap_ref_private() to unmap the<br>folio =
+from child processes and then retries. The comment there notes<br>that a =
+child may be killed if it later faults.<br><br>Before the patch, a =
+pin-triggered COW in the owner allocated a CMA<br>folio, so that path =
+was not taken. With the patch, when the allocation<br>fails, the =
+children lose their mapping and the owner reuses the<br>original folio. =
+The pin then succeeds only if that folio is =
+itself<br>pinnable.<br><br>[1] =
+https://sashiko.dev/#/bug/linux-f06466c2-0ceb-47c6-8d67-87e94eb01b8b<br><b=
+r>Fixes: eb02f14c4a2b ("mm/hugetlb: allow overcommitting gigantic =
+hugepages")<br>Signed-off-by: Vlastimil Babka (SUSE) =
+&lt;vbabka@kernel.org&gt;<br>---<br>mm/hugetlb.c | 9 ++++++---<br>1 file =
+changed, 6 insertions(+), 3 deletions(-)<br><br>diff --git =
+a/mm/hugetlb.c b/mm/hugetlb.c<br>index da5d04edf7c1..664bacc41d59 =
+100644<br>--- a/mm/hugetlb.c<br>+++ b/mm/hugetlb.c<br>@@ -1364,9 =
++1364,12 @@ static struct folio *alloc_gigantic_frozen_folio(int order, =
+gfp_t gfp_mask,<br>{<br><span class=3D"Apple-tab-span" =
+style=3D"white-space: pre;">	</span>struct folio =
+*folio;<br><br>-<span class=3D"Apple-tab-span" style=3D"white-space: =
+pre;">	</span>folio =3D hugetlb_cma_alloc_frozen_folio(order, gfp_mask, =
+nid, nodemask);<br></blockquote><br>So the problem is in =
+alloc_contig_frozen_pages_noprof not =
+hugetlb_cma_alloc_frozen_folio.<br>We should fix =
+alloc_contig_frozen_pages_noprof. Something like:<br><br>diff --git =
+a/mm/page_alloc.c b/mm/page_alloc.c<br>index aa1ed599c7c6..589ec20791a7 =
+100644<br>--- a/mm/page_alloc.c<br>+++ b/mm/page_alloc.c<br>@@ -7614,6 =
++7614,8 @@ struct page *alloc_contig_frozen_pages_noprof(unsigned long =
+nr_pages,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool skip_hugetlb =
+=3D true;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool =
+skipped_hugetlb =3D false;<br><br>+ =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gfp_mask =3D =
+current_gfp_context(gfp_mask);<br>+<br>retry:<br>&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;zonelist =3D node_zonelist(nid, =
+gfp_mask);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;zonelist_cookie =
+=3D zonelist_iter_begin();<br></blockquote><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: JetBrainsMonoNL-Regular; font-size: 13px; =
+font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">That's what patch 3 does!</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: =
+none;"></div></blockquote><div><br></div><div>Oops, I skipped straight =
+to the fourth one and missed the third. Thanks for your =
+reminder.</div><br><blockquote type=3D"cite"><div><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><blockquote =
+type=3D"cite" style=3D"font-family: JetBrainsMonoNL-Regular; font-size: =
+13px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: =
+none;">Muchun,<br>Thanks.<br><br><blockquote type=3D"cite">-<span =
+class=3D"Apple-tab-span" style=3D"white-space: pre;">	</span>if =
+(folio)<br>-<span class=3D"Apple-tab-span" style=3D"white-space: pre;">	=
+</span><span class=3D"Apple-tab-span" style=3D"white-space: pre;">	=
+</span>return folio;<br>+<span class=3D"Apple-tab-span" =
+style=3D"white-space: pre;">	</span>/* CMA folios are not longterm =
+pinnable */<br>+<span class=3D"Apple-tab-span" style=3D"white-space: =
+pre;">	</span>if (!(current-&gt;flags &amp; PF_MEMALLOC_PIN)) =
+{<br>+<span class=3D"Apple-tab-span" style=3D"white-space: pre;">	=
+</span><span class=3D"Apple-tab-span" style=3D"white-space: pre;">	=
+</span>folio =3D hugetlb_cma_alloc_frozen_folio(order, gfp_mask, nid, =
+nodemask);<br>+<span class=3D"Apple-tab-span" style=3D"white-space: =
+pre;">	</span><span class=3D"Apple-tab-span" style=3D"white-space: =
+pre;">	</span>if (folio)<br>+<span class=3D"Apple-tab-span" =
+style=3D"white-space: pre;">	</span><span class=3D"Apple-tab-span" =
+style=3D"white-space: pre;">	</span><span class=3D"Apple-tab-span" =
+style=3D"white-space: pre;">	</span>return folio;<br>+<span =
+class=3D"Apple-tab-span" style=3D"white-space: pre;">	=
+</span>}<br><br><span class=3D"Apple-tab-span" style=3D"white-space: =
+pre;">	</span>if (hugetlb_cma_exclusive_alloc())<br><span =
+class=3D"Apple-tab-span" style=3D"white-space: pre;">	</span><span =
+class=3D"Apple-tab-span" style=3D"white-space: pre;">	</span>return =
+NULL;<br></blockquote></blockquote><br style=3D"caret-color: rgb(0, 0, =
+0); font-family: JetBrainsMonoNL-Regular; font-size: 13px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">--<span =
+class=3D"Apple-converted-space">&nbsp;</span></span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">Cheers,</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: JetBrainsMonoNL-Regular; font-size: 13px; =
+font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: =
+JetBrainsMonoNL-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">Harry / =
+Hyeonggon</span></div></blockquote></div><br></body></html>=
+
+--Apple-Mail=_55BBD45C-A378-4F19-B3AC-C641F3473B1B--
 
