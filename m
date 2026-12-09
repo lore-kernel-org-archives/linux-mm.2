@@ -1,150 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5DFED606A690
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 01:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8004B606A320
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 01:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0VpdZPP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsALUgF9
 Received: by kanga.kvack.org (Postfix)
-	id 2A6D96B05B0; Tue,  8 Dec 2026 20:13:35 -0500 (EST)
+	id 84D406B05B1; Tue,  8 Dec 2026 20:13:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 256BC6B05C5; Tue,  8 Dec 2026 20:13:35 -0500 (EST)
+	id 8043D6B05C6; Tue,  8 Dec 2026 20:13:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0F7566B05C6; Tue,  8 Dec 2026 20:13:35 -0500 (EST)
+	id 7130F6B05C7; Tue,  8 Dec 2026 20:13:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 9F4886B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:13:34 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 9CE1840243
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:13:33 +0000 (UTC)
-X-FDA: 85522671906.03.38CEDDB
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id EA6B140009
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:13:31 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h0VpdZPP;
-	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 02C0D6B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 20:13:53 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 73BABA79D3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:13:53 +0000 (UTC)
+X-FDA: 85522672746.18.3B1D9D9
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id C0C95180010
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:13:51 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nsALUgF9;
+	spf=pass (imf24.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796778812;
-	b=LZUiCeTupO7OsPAJeDX/hy2vxlJ1Bn2vjLi3TtK9gEt1txEEW25WFiTaFBG33Bc3msk2Wb
-	b+ndHV68Imp5g41mdCXBvQs9bEk1arYtOKOyI5dX/foXZb6P9AF1jQa6MUAg3s4a/cJYAv
-	ZIhn2Fz6WYNU5hQJCAP4f1I+h6aH3+s=
+	t=1796778831;
+	b=1AR6DI2KhhozPTCq3XhWwpdKeRoXCxL3zPd8gdGYTAI58U3Xuez6e8QwTkoSf9BXE7iBWx
+	dC7vxNulqpvuV9sTkcgHMvjbBEKlVkRSBUjQchwUuLUOgckFygn2OqjizeJ385ZNz3NOWR
+	/+DoIJTq6mnLAr9ZeOiGppmcqiIFjKM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796778812;
+	s=arc-20220608; t=1796778831;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0Oe0ywWt1GhcFiiqbYWWlMLHSTGGkjTJ8dRZn3FpmLs=;
-	b=UQVQPQ1hBgL7zQjW2JDUtt0sZBjWLdt4mFcN92o0HB8rvsHRcNrrQ4MvKoDia0j6z4UO9h
-	KspuJgvViEIC85WdI0ue5ZOq8BW7qROwOy6vrJX2SvQfYwB1jmOrfVbPX5FksITvOwTrWO
-	4iPqGT4dO+vm67/Tc/u9Iy3rMDKLfGM=
+	bh=Sqk29tf7ttwcLdyfJfC+eQf9iXswP7tLRO0EBoeWWwM=;
+	b=f19dLDAkoEJcBXBG+mO69haYCGmoWgPFHV5Qle88Q2cdnmETZGKzY5hyQxk0Tv2gNkRfwT
+	ILpxl4HZ9zxEmgLFr6IrieRUN0ToTit2PDmtiomKc9+1BYY7oJ5b3hwJ4S01rYgiJyU0r8
+	fFywsNA9WSmm6DommTV3astl8BqkARk=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h0VpdZPP;
-	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nsALUgF9;
+	spf=pass (imf24.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 3C6A441885;
-	Wed,  9 Dec 2026 01:13:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5DD3A1F00936;
-	Wed,  9 Dec 2026 01:13:30 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4D2EB61D0A;
+	Wed,  9 Dec 2026 01:13:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D11F01F00936;
+	Wed,  9 Dec 2026 01:13:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778811;
-	bh=0Oe0ywWt1GhcFiiqbYWWlMLHSTGGkjTJ8dRZn3FpmLs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=h0VpdZPPS6IcDa8pHSoYgPOZogZV9d0dbIZsGD1esrRXuOCvTBmnEUT3gPHe37JBI
-	 jG5MaLw1yxWk6sSf7n848Hei7ZCV5dQR7WYdTqbnGCmWQZT53BVbfrxG/yE6D2/8+u
-	 XDbGEvMiqwM2p3OlYoEw8UAssf8G+iBZ58MfqE9ygbdZjrbj0SrsT8ZEFCx46754vG
-	 vcY1ZPNC45cC/pZ0P9ZbEOwDd0Dj2EUp4oIGs9Byoj5PmVGjVDHoNzxHFfpeDaNAEE
-	 1Bai7kljnQ4h3iy9VT5xRB3pcoXAflKulGBonmq13Tir7c/FY8Uo7zJlABoSjc0ay+
-	 6aZ0cnETHdxbg==
-Date: Wed, 9 Dec 2026 03:13:27 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axirN3FwHMSZ1AYN@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
+	s=k20260515; t=1796778831;
+	bh=Sqk29tf7ttwcLdyfJfC+eQf9iXswP7tLRO0EBoeWWwM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nsALUgF9fh3hIySbHb9gU1duEs2N0MNkcSy5xpKshRfw8aSQkdBRqPW15kqYDIXH6
+	 0FB8h93gr353gZHn4I7tfU7r5Ykp+w8emPPYt1wJfLwJ3oikzDLYxAP1ZMdShk5DpK
+	 qc4qhnorjruI//MEAq37l1OkOFqsTlevt0Uq4BKslqfVvxIoow4aqhLT26jkb3sJG7
+	 h6HHZIjtihKMQPvlsRM8LhcdL3sKzGcVpnPeHbuac7yBQ56b4PIzmh2VZvwo8H7MFv
+	 rKkqYykXX+thedrPsWjYPMF0z9dwR2wjx0WeaV3r7S8IpmSHucGYe1iPq7FIFcc4wb
+	 v5jAFHGHueghw==
+Date: Tue, 08 Dec 2026 15:13:50 -1000
+Message-ID: <22a2913dc33a3b77a2e917d248fc4ace@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for cgroup.kill
+In-Reply-To: <axikwmKE7NPXTaYl@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-12-shakeel.butt@linux.dev> <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org> <axikwmKE7NPXTaYl@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
-X-Stat-Signature: ra14qfha3i45wck9incsspr5dgrkmdaa
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: kxu4tocurtz64rsguuf69yr4oczkq8p3
 X-Rspam-User:
-X-Rspamd-Queue-Id: EA6B140009
+X-Rspamd-Queue-Id: C0C95180010
 X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796778811-396326
-X-HE-Meta: U2FsdGVkX1818PKEGFK/L9P9NcbRIXAETFqAqGl2jj1byXMoC1excw7L66Y2V+MTTTo2MNIbF1CP5o89gXkFEyLeG+NoMVH3lOfdrAm9c4rxN6++1XUw/JtU/jxYTGGZDNlEitgDKjj0gh2qjaoUrpCG3FA0rNcz32oh3Ht71fzDg2M8ksttyP8GT8tfX/y/+IUwAEyYMcWnpZ9Jjtk0KuQNpaKJ9B9eIelnKa0S3fhFLPdvvA+1LF/UFnQHSCNU3punkLQrSjGkTV4JnZxtrdZYOmO+/baJSVAs8taE3939cwpjg31n2XMLCtQuOYIVahlBh40M4nLJYtV0uLY+O3uAnuFXonFu/UySf7EZm2jTlwPt0esaG/OG6/w72BS79wkdeYpoywJA+5hXU6HoLs+esqGcn6FE1ULFsJiL/4W7MrXOAHwsJE44s0Z4dtvSmcXBL7qpjDLWFNKE/xespYotmCjgHw7bsZojHlqO7txJZkABPEfG55otjQ1C+Bl8ZkBSGYjtKmXT0mBE1QJ6VvDvGOP70SvU3KVwN3o0hfmIn16EmSg6iqDMx1E6L4pjS1Qxz7zgBbYcwmh0hUT/Nkd3LLRzGwabNnhHJwg21gUvPZgb9zwgE3Nuec6/bNNlv0GcsQf68RcSTfP5YkLppLeXhsI+yB1ucTUWcxnKypt75qo1zvNqiuTWPMSpKDL5rF/3PnXne3VILWEwjD055wrRKhOCyas6GezIpplHdEdTzm7RbwsvMbOMgkzg18CcGmlhLPs5yVYmwvZbDR2iwZbBmADm5ZCZr4vGxMXwgVkHIXexUD333pn67YsfHvmBPaJGPD+uOr9qgLpGtPL/t9/Tr0mdHBxDKhXKPH1VduFl3hxzPeOLKVP5o0X/SH1cN3LbMYKxXj49rgTyGn2xVxUtgrQ2abXm5akTnORwpRqyg3sVjEB5H8w2uMeRXenoptpBeHRB8CgFc/iO4XU
- 1eXUyd+f
- lJFRy5ARtU7VEqpfFYOnwXKSFYxvP0mgwXcYxP+ovRbyD5j/rWrqCUCRVHrkTHmDZ9tMt5Bd+PRr5Ua41RFHmUN8sEJpQbkjklatceXb3izxVsiuuAZUYMNnNTxVFHeP3ZX8GtPqWkkj8IoKM+BCVuS4XK2m0cNeAduBkY882txdMc3K5NoJzQHHPZFX/NyZ946yczTIpQ42CevCgJLUIlCAtzdsolrHy0ZbG6BEK7BoWIVos77nVyjytzWawKvj8Ie0DcioGL3PDc9+trpZoWbX8yKeuFU0R4aaLozwOlFVVzeVmYL7vawcJmQdw476z70UwEpczyKL0JdTu1p9N0bskCfljSk7JIUbI/G0oxSgvgVEY54DdadJShPzk84hfwYuknLnA+fZ1u/1BDAQ4WunykgCN5N0pJbDd2zBvKR5CHQbuMQxsxB1hOBsDGVfj/UqfjudcnTlwNdRR2BB6EvlmwB7mvm/4VKB07/UfJDaWDL9hwtUizkbtVz9aiBf/Htq8fokzWX1jR2Q=
+X-HE-Tag: 1796778831-404948
+X-HE-Meta: U2FsdGVkX1+nOtiTxMPs+98kPLWctTBM7PdP9pkPjwhQVjmvWSFYLpaz29iEfdQ6ccXMHajKy9rq24wdtI06CZrOeFzD2SEAKVi9nJ6X8IOXn03YWAadt5u/rHOTUhVhjw2GA2qd4yKhCDbAXD1ymTfREyVb0JCnvwmN2qNe1FTaEwLSQpc1hdBPMBvw+c3m/oY/OfAVF0PIsCa02na47qKdDvBvPQtwnR8g6yFjSQFcRTKAYPyQD2DYCjpbhHHk+eZIjkolGn05pnWI/tNfVyCqlQuZfi2g/RFUvBkyKHzlU5+ZTamcr5VhvgFLGF9dPQWugNVIcCCRo82yY6aL8Pfm68Nrr1YPIitojWPISPvWvk2HMSNY0L+vFk5v2AaON/veu71xnsX/gyDFXovcAmhivuz1189Tt1KJ2oymYfZfBuQ9RXrqoqVSV+JcMb0k+MRgfRULRxW62V5+BXxCG5vlsnSNQIg1nUGBauiUJUepRdTcbF1uNNbbNiKxHBGoO97jDjM2ZHjUDbw67IYtVUjvvbKHzILarTGMG3XvayThcwsOeKBYmvpVSrTLOQu7LcnH/8KdmGcWBQJR00qds8AeDfPHb+oJylg46Dh7UFqOukwtRXas5swfl5IndgshYT6dbid8E0xjuuYMOd8uxDjqjjM/eyzFFwUNxtpLSaf0PplcgRnalhW6Js2nmSMRrjil9c3/uIbGh79m6Fj0XRkEXa2hqw308QtzQ+49XipBspczdGZW3UmjzC2AKj1ElkV1rBsTWNdeuMgI6YGPwWQxAlQj8M8bZp5Zhy6//To0CuQjkSv9vTH1QUnAxQVNU5yDrdspV71VUFmPUA+Q0L/hFbVEoH1iWo0S2ngGV8LuAJJXYekIDEqItNsA5BmfwnJEp+dtClaG/yk8XVTU4kzDuvqa1QFspSaFl2DWFnUVc9l9M6ACovhovOoZz9E/lc9ZLreZjneZecVBMUK
+ zn8pmCiD
+ dVX0FxqakwdcMetSxygWiufcr6FdKflYmvZAkzWfOOE31AY4c5ny0NHAykvW9nEonH5uobad24WoiiFnycOwrAjB3THxbQicwxfI5Pwgy6R2IUyMaJW37EETdq0xN8P3kVw6FKWIRozPcHLmU5fJK27daJ6pXKppVF5Vh65sFm78Nbyh+jM0FNFEF+QzanA0MICulqg9Jp9EBnh8qX+K/IG2pcHno46cU/Temm3N/1WuDjrvK3V8fFNuenI2SOkP9z4BaiPa3dNd/By0znr0tupKb3kCERuslFCtNcXWK4vUL75g2pl0rcIyJe/sfdgv9Hahp1QlUzuH7gHsIHVtVBEs5oPNQmAsQfNfOs7f2L/ixdVPm8yJOcJxVQFdnQHvnZpwqSIViJKDjifK8Kf+/EaEdHENa/VSmLvHWeNbrkE9wcftYVjqRHdDhiWa+Jj+G2tsLbmpui+RGkRJwTZPeevi4+S58ChlpaV4nME/VkMaqVUX6IkpFO8aG8gHrA529vqQBCwX1/ASZ6By0EF9LfwDMyg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,46 +93,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 04:44:30PM +0200, Jarkko Sakkinen wrote:
-> This is an outcome of my own analysis, which I'm quite happy about after
-> all this, as I could understand the role of Cells finaly, and harmonize
-> the architecture accordingly. My personal take is that the sum is better
-> than its parts.
-> 
-> This is a pretty good ending for this season. I think, despite the mayhem,
-> it was good that I took this to the end up to this point. I would never
-> have been able to understand Cells as well as I do now, and get is
-> value, if I had not gone through the rabbit hole. I'll just leave it
-> there.
-> 
-> Hope this provides some insight, regardless of standing point on this
-> matter. The definition of Cells can be freely corrected as I just wrote
-> down my informal understanding of it.
-> 
-> Thank you.
+Hello, Shakeel.
 
-I can promise to provide 8 month window for as critical issues as this.
-This was the max wait-window.
+On Tue, Dec 08, 2026 at 04:59:38PM -0800, Shakeel Butt wrote:
+> After thinking some more, the above loop has no limit. Is that ok? Any move
+> inside the subtree during a walk causes another walk. A killed task stuck in D
+> state can still be moved, so someone can keep moving such a task and cause the
+> cgroup.kill caller to never return.
 
-To have longer windows I would have to stop thinking or reading about
-anything. For me this was more like a frustrating itch than anything
-else.
+I don't think that's a real problem. AFAICS, the re-walks are bounded
+anyway. A killed task can't be moved once it starts exiting as
+cgroup_migrate_add_task() skips PF_EXITING tasks. That leaves tasks which
+are stuck in D state, and that shouldn't happen much.
 
-I would assume that it is very common sense to think kernel having two
-tracks for process containment:
+> Which one do you prefer? Keep re-walking or the kill at the move?
 
-1. A faster track to provide tools that are considered but do not
-   require anything massive for kernel that it already dos not have.
-2. A slower track focused on making the management of containers better
-   and more secure. The faster track should aim not to cause any
-   bottelenecks over here.
+Let's keep re-walking.
 
-Just with vim, patching Chromium sandbox took me 15 minutes, and last
-time I've looked Chromium's source code was 2011. Trace derived
-sequence diagrams for anything I put this on hard to not get in
-balance. They look boringly same.
+Thanks.
 
-This tells me that give it to bot and they can mass patch like hell.
-
-Br, Jarkko
+--
+tejun
 
