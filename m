@@ -1,132 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1904606A327
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 21:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54C4F606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 22:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dza+D/RJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhxqcNub
 Received: by kanga.kvack.org (Postfix)
-	id CBB596B05BC; Wed,  9 Dec 2026 16:45:18 -0500 (EST)
+	id 3689E6B05B0; Wed,  9 Dec 2026 17:00:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C933E6B05BD; Wed,  9 Dec 2026 16:45:18 -0500 (EST)
+	id 318516B05B1; Wed,  9 Dec 2026 17:00:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B822D6B05BE; Wed,  9 Dec 2026 16:45:18 -0500 (EST)
+	id 207D06B05B2; Wed,  9 Dec 2026 17:00:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 525816B05BC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:45:18 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id D448D1C3BB8
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:45:17 +0000 (UTC)
-X-FDA: 85525775874.02.CDD9531
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	by imf26.hostedemail.com (Postfix) with ESMTP id E68F1140006
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:45:15 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="dza+D/RJ";
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.176 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id DD82B6B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:00:39 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 663A8140540
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:00:39 +0000 (UTC)
+X-FDA: 85525814598.09.6A319D7
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 67CAAC0019
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:00:37 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fhxqcNub;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796852716;
-	b=s5WwoehXhsgw+xKR6o8ToQJvkQb9I+q2lYryPYeZ9h0Dw5O8sGSr6We40WyBVNGBb4SybV
-	49h+SY/J0gXUeUBurgBuzgJfhrFM6j1GTjhKa7uaX50EFzPlY8M5MYAUsfSV9fN6Vnccp9
-	/w1XxhHWIuLMzyu8YHQ/lwyBsuvejM8=
+	t=1796853637;
+	b=JEqEddtJ1JRC7251HKitaT5uDKhXFN+Q5m6/efmBzm84UztHataSMYrB2Poleo3F8GP98r
+	c978w/sFnjDsSriDpVzK8LeJf9q+hLgscXouLVZ4TRAPXZcjCnRz7sp3DP77g6265U2WSs
+	Twyv3ALPwmgtNT6DXK5erNhqS7n+1Gg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796852716;
+	s=arc-20220608; t=1796853637;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2spvMWuUKu2hQlOs8cP/95NdOuEvMB4H3QygIr8bXko=;
-	b=k2Q+RpQrIzQne+/NwFwrfGHKNJDFHwfaQF0c0x7eLGmXXMydXe0ICQPA5h7EbjiRyezo/t
-	eljDFWfNulBSlWmqXkFfth/B16znMR4GIlnGHiTHm4MWcHF4E+nG1OATqXVdiWNYO7aMFC
-	3sgCDVOV/vjKE0hAIpXkflmcsW+LAWc=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=60LTTC9bDxfTMVK0Wb2YUPdZ/XtN9mk6vVcWrm4fvE0=;
+	b=OcbgVpP7kTfW6UnZjKw4MPHu+YBWJOrEqXpQCjnglj/HHn2nysGWp1hRo+TxHiHUej6lKJ
+	FPxevjiwoPMu0/88rmpBPTpjimQqJ0f68NE44vRDQBj7e1hjCcpB5lKuIpE+W0X66AIqJX
+	rhKsIbG1dgAE3XZRcbd9v51Pha7B34c=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="dza+D/RJ";
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.176 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b10d24345dso11975937b3.3
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 13:45:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796852715; x=1797457515; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2spvMWuUKu2hQlOs8cP/95NdOuEvMB4H3QygIr8bXko=;
-        b=dza+D/RJxHX36ERWPAptAjdzANtuYXMq0E+UDjB9rqbL2atka3H5hBTjgMxoIc9K7J
-         IPj1Dzb2ZW523wnJ5UiZ0mnuiB8boFUZvxH2IWRsdQZpzP0DhWd9Zr9sj/0S2AAswBop
-         PNOrfPyOxKqueIBt9SpcWdzIhaieDP+suzUmM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796852715; x=1797457515;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2spvMWuUKu2hQlOs8cP/95NdOuEvMB4H3QygIr8bXko=;
-        b=aixOQ33dR/bkVdQXhhcHUNiDr5dlsqbL5anWTKdXpwVaKaglvNtk3v8VDBSdWXKDzv
-         9ybwk1t8Ww9jicIaDoIP62Y47lSbnYqpLElPhlBtwH4RGsIReiLRazc1XoIhDeXFEglf
-         8tVZXvYBF8tWFtATQJl/Qyh/nzEchzeX6fLNereQS2FKLQB2OT5oXsgwdtkF8oF7+7Xh
-         hKAzKdsh5rM+S0qqKBEh+pSyB9W78OrgftfBHOtyYFymdWyikR4Q6Os3Q4kepDAeghS6
-         3cTqUO5IOJqW6uK9F4SMrdE9odX9toFd40nTKVA2G/pEehuWoXOrclYuiOgJwQ/0BSsJ
-         zX+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGF4xJMpubybMBBGfqe0L2X/WO3XeTWQ5RmftTGgYsd6yNg2cbPhibnSjmxImIEiqv61F1PYzD1dw==@kvack.org
-X-Gm-Message-State: APuU4Z8Iwc50Js9V6aoFoukWUpXnobQYyOh6jTJo5W1rJretujhCLZzH
-	Z1QLDkT7BEEfsUyOpjmnOwIguPaemfKWTCiOu08jU15zqwndHNOC4h8voc+W7dnRKDg=
-X-Gm-Gg: AZFdTZcE0rBbIN0wMPyet+RKRi9tYO5ApVIkWjaHqlgtDvT5YQ5MdieRJv0RJy980ug
-	xifdMuxInEak8gcOpBKT5IGce5hplV636ygX+JGze0IN4EwpGm3G0y14JpigXcdgUwlgSrf5DGX
-	0oBWOkWyllWP+d61FFp94wEeaIAPNxBiJKtK85XHirQBjrmNoH4Zt0dgW0tZIAAWvqrvbsihaDW
-	vWfYMMxFyQyCQUUb6/IiJleiizhu4yWIQbTeuWmtw9czKYg9njj1BDp/tDSmNldQvaodGCNNjU5
-	OvdaZFROmtb0bCudWDdXn6dE2cmtfY6tkhatGaccT37ZpV6XLD0BQB0qsoONwrFdtuDEewBVJuz
-	j+9VTsGlaaPPlu+QLJ9r1gsxFMd1rU2h8fW/+1iSZNLk4LKUfBQNm/DQsTDE05kqcPmTccROji1
-	QKtgpQ/uWo99WUOt16MDBfW8Ti4Hf88/Zlr1pbngSnSpPg68wRPbul9uWanynbR4lJispqqc8mM
-	M/NM6txD1SZfR/qCNETtuscTuHZIUyPbLsYCk7kWeVHmH7D3dcmRFqKc/VYDWT3dsYJLtODa8rf
-	QSZ50+J6sWzvQBJ/ag07ICi2+Zlp4B6IpWnYbCEIAt3S3BNYrxOgNNSsjcrgCt91HAQmMhsgx3m
-	Fhynzp2xjpH3fIiTBu2n41Zub9AFfv82if+/xCPq/HqIEenjwN1sOfagHFk3UldNWmKJ8ur8TxZ
-	wxfOrFFPuAQZ8Fy1rzx3K1kB2eI2zNHqEQOnyG7H5rtWqP8Z/wdBx/IGpgl3B3bllD1OPooPS4u
-	CQBQHNr2rsTE7vVEFU=
-X-Received: by 2002:a05:690c:e3e7:b0:8b4:fa71:acaa with SMTP id 00721157ae682-8b735a461e9mr22545727b3.17.1796852714795;
-        Wed, 09 Dec 2026 13:45:14 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364eb5fbsm15674747b3.6.2026.12.09.13.45.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:45:14 -0800 (PST)
-Date: Wed, 09 Dec 2026 16:45:12 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>,
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
- Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
- cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Vlastimil Babka <vbabka@kernel.org>,
- kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] selftests/cgroup: wait for removed cgroups in
- test_kmem_memcg_deletion
-In-Reply-To: <20261209105519.3155944-6-joshua.hahnjy@gmail.com>
-References: <cover.1796765403.git.chris@chrisdown.name>
- <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
- <20261209105519.3155944-6-joshua.hahnjy@gmail.com>
-Message-ID: <axnL6JvXz9-1dVEX@chrisdown.name>
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fhxqcNub;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id F0B2644DA0;
+	Wed,  9 Dec 2026 22:00:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3475E1F00A14;
+	Wed,  9 Dec 2026 22:00:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796853635;
+	bh=60LTTC9bDxfTMVK0Wb2YUPdZ/XtN9mk6vVcWrm4fvE0=;
+	h=Date:From:To:Cc:Subject;
+	b=fhxqcNubyPGLdSVfLloUmQFDDDgg8I8XvrrbrpKHmkoC89Gq6RnzkWdgOecpct00C
+	 4NTBW7zI4bssTHLSumhC2ROAQCUwSJEXtJx07j19lmUMoBMutYKqadYDE5g/ZGOFBA
+	 t/n/9ptQkCit2juweinYIgcVco8LlFq1plW1pkYjUNG/1BAPGhKd039hvdv6Xn6VuQ
+	 5a2RZ8eKadt/GvTVqzSwVWc7aywIYFY1rdyQzsISwfgM21RsStR78E3b2MIQrh4oOq
+	 UjmHmJvrmQI0AyWRHWFK6Hl996mtLaNcczJ6PO0QyhMxMUWMxq0UqcDEtatpn+udru
+	 iYExsP2e8R3sw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id BA285780043;
+	Wed,  9 Dec 2026 17:00:34 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 17:00:34 -0500
+X-ME-Sender: <xms:gs8Za1-LEIPiV_KlNlQgPfy-SUTv3ViJ_0qj9g_i9IdpkS6KsiVIgQ>
+    <xme:gs8Za0iFZWQmltvl8RUIYmccgrIk54veBe808svL7NQAkZIaHliRFgJRqfPz5-Sey
+    CKESUigVps2zB5kpqaMak_wzWhuDCCpr_7T8YfQI1YeefCYwISSATKa>
+X-ME-Proxy-Cause: dmFkZTExS02TUr/3uDCkJKNIalRADLLJR8com41Mr1tTuk04ZTi/YkIcpK7MLGT3l801ad
+    Jm0wPeFIWvYFMU2pFrhwIJiQvPT5qyFQvm8wvqP4yol0nbd22HEB07iYKF/jTnCZraYx7Q
+    mk80qTlqzJwMwQwUDetV/oty6cvqfVWSlpD8b21nPEZmcxZ+Akla+0W6sCzBKIZA3TaduD
+    MwJTpmcBa73Hvdf64yEqqEuWLnIcDtkuMDbA5QRmBT8lb0jXPM93hTdYIRGVhrcjwTXr2M
+    fZzBREoLOsxkk0Y9xW/R4Ifzq2xu0SOmGz65RcbYSJ2O5/bTDc+tySla4NP1GeAPSq95i1
+    7kCKUqgpl/dXu45hmJQ3t5LuIaimYp4yG91fiYzaNzLDfIYMK/XSreYnf4+CMWjbJHRZHh
+    cpDEsRhdXeZ2Uwu7oHPM1Vj75nZG5zRjiyP0uKgLQmelFMmrUkgaVv0Jfa2z7C50t0Kodi
+    izJP4q5z+Q+hDGYo9evRS6xudLnWv9AaCs667vCpqPPB95FSgWRDPU1pYtLI7kbztct71A
+    KGS3EtnhYkZm0l6KmBM5f0/1I+5dHr5zKzTfJYojHBPAIhJ488SdYsR5s7PwIc7GCW/+Gr
+    WN3cD/b+1MFnU92Dkifa4/abFHR2T4CO3tQuzVbTppqBJRyNGIWkUKZZ2OAQ
+X-ME-Proxy: <xmx:gs8Za3hFYet3xqAI7fuYyEUBwiKoW8LXATjAMjWvuh2nPz7N1xivFQ>
+    <xmx:gs8Za82gNMJrdgz0v7PKCr0SEbRsvHMEEKPs0c8WUYG9zbW-xrplYw>
+    <xmx:gs8Za9btRY8u4iurSURLr5_4srq9Vony6QhuFgskKVrIQVsOGY7G6g>
+    <xmx:gs8Za679SJvEwZoZereg3sNP8hdcJ9mrjdW6B_HVe8AQsUDCDYwg2w>
+    <xmx:gs8ZazL4YtEj7wl1SLonju77TNUqy9yT2DIVqaCE2rXVj-89n-KD8uK0>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 72748F60088; Wed,  9 Dec 2026 17:00:34 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Rspamd-Server: rspam11
+X-ThreadId: AKe_6UP43yc7
+Date: Wed, 09 Dec 2026 17:00:14 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
+ linux-mm@kvack.org
+Cc: liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com,
+ mhocko@suse.com, jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev,
+ oleg@redhat.com, kees@kernel.org, peterz@infradead.org, mingo@redhat.com,
+ juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de,
+ dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+ ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org,
+ tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261209214808.21440-1-mason@kernel.org>
+Subject: [PATCH] mm: make mm_count an atomic_long_t
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 5d8ugiy1k1nanuz4zoj7y9egcyo9dsoc
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: jfqqk1anm9eb66qxuwy84jhs1rb4zm7d
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E68F1140006
-X-HE-Tag: 1796852715-752300
-X-HE-Meta: U2FsdGVkX1+yxO79NQmO904fHxb6j5nwBVesuVHkFcew474SZhlBppv8fpXCMNbMB2EL9L+6d/gx165SBxZO74ke9psEQyPR9rFPKXVeeVVmYPBGskpI61liZ7nxI/HLOMDfEdi7fmw4EOaNs8Ujy/RiHhm05m6bSmHq7gi8bd8bCQ/DkQUs9LmfSizEkkpsnFbOocAuYFyZkaoEIIubQK+Qu15TfxsYPtdQofhBLtbLsBchnPBh73uBT3cGRdlhCZT5ujvI1dZEtT/VfYq4qHzTlxzhCDOaATMoatECOuQvOqVCMMiLHHxVaQChiVZ4aQm991S/7oecTXpnkBn3o2E7PBRPJrr3vKAI7K0M2lDD6AD22URLcNEl4AzrtrrhZDH+b/M26Ns6ohK61EaVbbuifUTG4RWUyZL1Vq5fVAdsax4bYGg1g+ZCm5xXdQLfgFN08u/6qLI5Hc6Kx/cernjtVUv6Y/1YPQMvSadQzpIiTRqSCl8vImwuGSESG8wT+Gl0/SuWlL4YMwikSm3t8cP18LT77PJVpZ4GALMJQDVg0uXo64O8E7kV6vRMadosEfbKUF/sFgzy98fhy5mPL8XhrPoq+dUdp1UsoYMU6sMD5G8q1Q8x+NlQWQLKP0peIX7RBfW191e0423GY/3IyLtU6/7CIET1K57oxdHtIvTQI8N0TxgCUnzO/dcYo1Db8h7Zx0UmAcAN6AzTGsdqB76G3RFZkNbcabMbpkDCocOgeLj4Lrz2HGsOU7zxGVUc1hK/B7e8LL8kz/TOS7fzTdrN2MEGA319/RerC+ZKirkNBNM00EWS9t+jgh/Cy4Nkn9KMMfz6UPZ2jq+qe7uWYQXwhnVp3bFbX9sPTPawQfoikiaVejmo4ttgeKLWSC/eqaZe0iJV/UHYMEDCNgHh1LHU8gFP0YnWtxIivnrRal52jMvfvK8Wg0FTAbdkzsLnNz7cw9DPEi+vYfZCHSD
- FGEQ1YXL
- XJtwfWnYSopRzc0PKkkc4T77cHLAf4ZOZk1MewZ7DXogCdidu9eXjAVEPCmvrce/0OkT/1/TedZhMgkPUX4hqF7ygr0pfuat3ccZfEqU0V51VJCaqn7LJXy2vh8HygC7y2WtqZ6cDOmC/AIc3txoQAiRCHBi8ztPuiPTvW74ZV3CIfjxYxqGQR8TFbAyzxRj4lLTCNQTTAGCqrA82Rn2/VAchboQRRP4rSGTP0pxYtDk48pLwo0xxRAdRVuqABhM2A7SfNfz6peNwvvS/9ROe9ngfmAHWjyvAFBO/d+EwhomgbDr7FceAs+VE3o1uSpJI1kptETDBEduG84lbVhu1LLYCT5P7qQLt8iM4HtlViQpAKd8b3/6iE7IedUD4h5bOTP9Op6ecoxkGe92dN8tFmYC5skQ0FKJxBR/PruuOaYOynydBC0yVq/4KCS71dZ9PuXgCbHi+H2GedFPFDRxrVSt0bm58OuaRej//mao/distkzjaHn3MS0BUs2YFfvM1nKYkp03J3E4dIK82KDe5hrWYFozKtmEJ4+xnPkfJGvuGbwxtTbLzZYmaCzRC3DNIC52Ax3Iof6ykg2KmVyafY8uX/70w7RJgrJNs7oYOuVn8i70+wxqSoiNtmvyFhygOnZnKtBq8nTmv4xs95slUtzm0wmna1+fA4T+ZcHeKJI79Xo2rPYSnUbbyPv2ZwJvrtY76Pk39/c2S6Q89atUSx7Ctw1GfjqQpneijNMTAmMPYfoK2LDMG+fmKmrn60qRiUeyMTuP/xFkEMQ06Ayxpq7bITO61/BOZX8K2k8xaKm0FskUsXwDW7mH/tm0cidIOv/UU
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 67CAAC0019
+X-HE-Tag: 1796853637-665950
+X-HE-Meta: U2FsdGVkX19uC+tIbw8vrWpvUEr0dCrrzBvCPkEVmSAbucSCIfRwHoKDxik4Jz+dy+MbIlA7g/4tXYGURBE+q7caduThfR6+/q3wXAjPRABxLu0cK0z4nH088nCUs9F8j0Wfdthkcu+ioov2a+naHwgq17gPQbDV6Lg7Oe91fwGCQb92RKZJmJgQ8HNfTfBLaHAY95wB1gZxn1PdnOKHDE/HHWqJZsZSjHqTFqH7TV5MA/j7B8/+esyQ1evXiDyD7Xs53TsRhiDFDuNPH7Ju8dsN5swXPFFMbEZkXYFGxSQ9g/TYoBPmK6pvI9xoxULbPdsZj87PNk8fYhtceE2gYzuhEEnti7fEhXOrFU6r6a9Ogc+5IQTait3C08TQmyLhcje9xNfXYge0dQNZeLnWbJzAKHwwt0BHE0Gsx43HOQUGnW3Hy4b01e/TPcg7Yzyqw4In3ZU95rkHOcY03Eayh/3DV9gl13ugrQk//gu6yVGNr8x9QQpGaTJlDjPfzJIAa/XctoEY737T0G8P0qqAqX0NcSW1c0y6E4KDvZc4rBwLluseqyxlYYSegJGClqIvykJ8ToXODFCkALFtMDr34y+XJPa2Pec+ial2hziq/gD7QnXwrNoY6C3DVKIohyDM3Sq68J+rUFkOcxhEhxfpzrF3wO1ntYA/0w+SdzwgunfjwgSNL0zn1Yw3OXpAIc+Bjr6F8aSlY4KTzzUNlUL4nHFhlaP7LFZ5lD3CfDSD4wOW5xWKQuxejeWnlsI6JwzQvWAl8xTvdgwH8MwJ8AyusYSrhZvF4WdJSvMKOrLolKBF+AWJjdQ040G3uJGE8mB71iRS7WaHlRrdsFeHljg1gG8eJjC0P+1TPsQGLn92y3BnnjV7LUlkQc+6WYXususIJrwP1Jfm+rMQzGb/xH4zFJ7dJqHm3xVMhovb8MsQtH6ZIHeNHXPkAPEh6PXwMjrlbtlAfj7Bso2tEJEMRRY
+ VRkylzUa
+ ED/TV0IAQ6dNF5/2o4MhtBe2+rTcKaPT+VJJ/txLqUSSn2UkV/SUqlc9+aQYNSWy96Mz6evkcmiTNDEek5/KTVKcx0Ll0r2a9ADdjLtBW2KW3J2c4+7BYGLFlELMzmLA14eQ1monb5pOspRB2hUdJwtWdJgGSp1jOJXUBmoydEY+wRpf8cRe1E07+TJvr0YvJGj1YU/TQEoqDgR2hSuz5SGRUL3Nit9c6FFcJoODZhGhaAU6gfyZTfgCeALAiQkYCezPTIzUu3B9rgpOjCgZOA3hbhp/6ufexy40rJbHB1XCljTHosT4g0ev6RItlHxq4RQB76BblkDyN6RxVtHKU28lIXv1M8P+vxG7ICy7hr8zx3Av/DhDY4vqVmI1yUkavC6ThTuwStnbWrcYXo/Czht42GVZKqJyGBEEgVvXoZKUsuqxqLXVzyUT5f5vgDKEgAwWtUk+IiQhMdqg9tC31SaWXzSa5Mi5MYn+qr4gF1f0laOxTM8UQa6KvwmThD30yG2n/hH7Zilh7VLIpd+cdyiD71A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,21 +128,223 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Joshua Hahn writes:
->You probably already did test for this, but I was wondering if you still
->saw any failures at all with this fix, but also with the remainder of
->the series (I guess they are kind of competing forces?)
+Once an mm_struct has more than 2^32 references, mmdrop() frees it
+while it's still in use.
 
-I did indeed, and it doesn't fail at all with this fix. From another quick
-run in a 2 CPU guest since I seem to have misplaced my old results:
+mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
+Files like /proc/<pid>/mem hold a reference to the mm while open:
 
-                                         mm-new  with the series
-    old test failed                        5/32             2/40
-    new test failed                        0/32             0/40
-    new test passed on its second look     5/32             2/40
-    pages over at first look, median        104               90
+    open 2^32 such files
+      proc_mem_open()
+        mmgrab()               /* mm_count wraps back to 1 */
+    close one of them
+      mem_release()
+        mmdrop()               /* mm_count drops to 0 */
+          __mmdrop()           /* frees the mm while it's in use */
 
-Thanks again for the review!
+The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
 
-Chris
+Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+This is an AI generated fix, on top of v7.4-rc6.
+
+ arch/x86/kernel/tboot.c    | 2 +-
+ drivers/firmware/efi/efi.c | 2 +-
+ fs/proc/task_nommu.c       | 4 ++--
+ include/linux/mm_types.h   | 5 ++++-
+ include/linux/sched/mm.h   | 8 ++++----
+ kernel/fork.c              | 2 +-
+ mm/debug.c                 | 4 ++--
+ mm/init-mm.c               | 2 +-
+ mm/mmap_lock.c             | 2 +-
+ mm/mmu_notifier.c          | 4 ++--
+ 10 files changed, 19 insertions(+), 16 deletions(-)
+
+diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
+index 46b8f1f16676e..f60bf3a606c70 100644
+--- a/arch/x86/kernel/tboot.c
++++ b/arch/x86/kernel/tboot.c
+@@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
+ 	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
+ 	.pgd            = swapper_pg_dir,
+ 	.mm_users       = ATOMIC_INIT(2),
+-	.mm_count       = ATOMIC_INIT(1),
++	.mm_count       = ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(init_mm)
+ 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
+index 355d4cb0404e6..40c4df39a28be 100644
+--- a/drivers/firmware/efi/efi.c
++++ b/drivers/firmware/efi/efi.c
+@@ -62,7 +62,7 @@ extern unsigned long primary_display_table;
+ struct mm_struct efi_mm = {
+ 	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
+ 	.mm_users		= ATOMIC_INIT(2),
+-	.mm_count		= ATOMIC_INIT(1),
++	.mm_count		= ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(efi_mm)
+ 	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
+diff --git a/fs/proc/task_nommu.c b/fs/proc/task_nommu.c
+index d362919f4f688..6873040da5bac 100644
+--- a/fs/proc/task_nommu.c
++++ b/fs/proc/task_nommu.c
+@@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+ 			size = vma->vm_end - vma->vm_start;
+ 		}
+ 
+-		if (atomic_read(&mm->mm_count) > 1 ||
++		if (atomic_long_read(&mm->mm_count) > 1 ||
+ 		    is_nommu_shared_mapping(vma->vm_flags)) {
+ 			sbytes += size;
+ 		} else {
+@@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+ 		}
+ 	}
+ 
+-	if (atomic_read(&mm->mm_count) > 1)
++	if (atomic_long_read(&mm->mm_count) > 1)
+ 		sbytes += kobjsize(mm);
+ 	else
+ 		bytes += kobjsize(mm);
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index 1ed35d258d2e3..8bed6e47bd1dc 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -1224,8 +1224,11 @@ struct mm_struct {
+ 			 *
+ 			 * Use mmgrab()/mmdrop() to modify. When this drops to
+ 			 * 0, the &struct mm_struct is freed.
++			 *
++			 * User space can take more references than fit in an
++			 * int, for example by opening files in /proc/<pid>/.
+ 			 */
+-			atomic_t mm_count;
++			atomic_long_t mm_count;
+ 		} ____cacheline_aligned_in_smp;
+ 
+ 		struct maple_tree mm_mt;
+diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
+index d7c6a942aa7e0..2e5ca2b4d61b4 100644
+--- a/include/linux/sched/mm.h
++++ b/include/linux/sched/mm.h
+@@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
+  */
+ static inline void mmgrab(struct mm_struct *mm)
+ {
+-	atomic_inc(&mm->mm_count);
++	atomic_long_inc(&mm->mm_count);
+ }
+ 
+ static inline void smp_mb__after_mmgrab(void)
+@@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *mm);
+ static inline void mmdrop(struct mm_struct *mm)
+ {
+ 	/*
+-	 * The implicit full barrier implied by atomic_dec_and_test() is
++	 * The implicit full barrier implied by atomic_long_dec_and_test() is
+ 	 * required by the membarrier system call before returning to
+ 	 * user-space, after storing to rq->curr.
+ 	 */
+-	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
++	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
+ 		__mmdrop(mm);
+ }
+ 
+@@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(struct rcu_head *rhp)
+ static inline void mmdrop_sched(struct mm_struct *mm)
+ {
+ 	/* Provides a full memory barrier. See mmdrop() */
+-	if (atomic_dec_and_test(&mm->mm_count))
++	if (atomic_long_dec_and_test(&mm->mm_count))
+ 		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
+ }
+ #else
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 6d7ca36f26117..e49df08f2d133 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
+ 	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
+ 	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
+ 	atomic_set(&mm->mm_users, 1);
+-	atomic_set(&mm->mm_count, 1);
++	atomic_long_set(&mm->mm_count, 1);
+ 	seqcount_init(&mm->write_protect_seq);
+ 	mmap_init_lock(mm);
+ 	INIT_LIST_HEAD(&mm->mmlist);
+diff --git a/mm/debug.c b/mm/debug.c
+index 655e6bcc0e8d9..d000878154fec 100644
+--- a/mm/debug.c
++++ b/mm/debug.c
+@@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
+ {
+ 	pr_emerg("mm %px task_size %lu\n"
+ 		"mmap_base %lu mmap_legacy_base %lu\n"
+-		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
++		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
+ 		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
+ 		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
+ 		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
+@@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
+ 		mm, mm->task_size,
+ 		mm->mmap_base, mm->mmap_legacy_base,
+ 		mm->pgd, atomic_read(&mm->mm_users),
+-		atomic_read(&mm->mm_count),
++		atomic_long_read(&mm->mm_count),
+ 		mm_pgtables_bytes(mm),
+ 		mm->map_count,
+ 		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
+diff --git a/mm/init-mm.c b/mm/init-mm.c
+index a1bb2c2d0284a..c48d3b1b0af65 100644
+--- a/mm/init-mm.c
++++ b/mm/init-mm.c
+@@ -33,7 +33,7 @@ struct mm_struct init_mm = {
+ 	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
+ 	.pgd		= swapper_pg_dir,
+ 	.mm_users	= ATOMIC_INIT(2),
+-	.mm_count	= ATOMIC_INIT(1),
++	.mm_count	= ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(init_mm)
+ 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+index 9f2c66df0a896..e569dfa2f8f21 100644
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_struct *work)
+ 
+ void mmdrop_async(struct mm_struct *mm)
+ {
+-	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
++	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
+ 		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
+ 		schedule_work(&mm->async_put_work);
+ 	}
+diff --git a/mm/mmu_notifier.c b/mm/mmu_notifier.c
+index a7bae5de5fedc..dbd179630bc86 100644
+--- a/mm/mmu_notifier.c
++++ b/mm/mmu_notifier.c
+@@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destroy(struct mm_struct *mm)
+ void mmu_notifier_unregister(struct mmu_notifier *subscription,
+ 			     struct mm_struct *mm)
+ {
+-	BUG_ON(atomic_read(&mm->mm_count) <= 0);
++	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+ 
+ 	if (!hlist_unhashed(&subscription->hlist)) {
+ 		/*
+@@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_notifier *subscription,
+ 	 */
+ 	synchronize_srcu(&srcu);
+ 
+-	BUG_ON(atomic_read(&mm->mm_count) <= 0);
++	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+ 
+ 	mmdrop(mm);
+ }
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
