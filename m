@@ -1,93 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11174606A330
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 10:30:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D17CD606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 10:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVHU2XRY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QByaYxKs
 Received: by kanga.kvack.org (Postfix)
-	id E1D2E6B05B1; Wed,  9 Dec 2026 05:30:45 -0500 (EST)
+	id DC6E76B05B0; Wed,  9 Dec 2026 05:43:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DCDE16B05B2; Wed,  9 Dec 2026 05:30:45 -0500 (EST)
+	id D77C06B05B1; Wed,  9 Dec 2026 05:43:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CE47E6B05B3; Wed,  9 Dec 2026 05:30:45 -0500 (EST)
+	id C8D726B05B2; Wed,  9 Dec 2026 05:43:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 9A4676B05B1
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 05:30:45 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id EB17DC034D
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:30:44 +0000 (UTC)
-X-FDA: 85524076008.10.DFD0719
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 4674040012
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:30:43 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HVHU2XRY;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A29226B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 05:43:54 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 221A740367
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:43:54 +0000 (UTC)
+X-FDA: 85524109188.21.7C61688
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	by imf25.hostedemail.com (Postfix) with ESMTP id A0548A000A
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:43:51 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=QByaYxKs;
+	spf=pass (imf25.hostedemail.com: domain of lkp@intel.com designates 192.198.163.9 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796812243;
-	b=NZXJvQB93RcLahYdyU54QIYftLhvVi3Eh6vk+3yZdI1wWEr6gbS4xH04rl4iZwJYebH58L
-	wTORdQJuFXlgGH1xy7YT4fDPdBsawPMp/HZFiANfSZN88GWQxnP/70ZTlXAV8uDIBJYpS9
-	3SAata1jzvU9scP02ASdj6T+Y53fWGc=
+	t=1796813032;
+	b=kMXHOJ/EWRbRO+YsTylr0PRfOzPhowpY0kMY+2MP36HSKRJ8YqpCckEjT36dmC643f2MH+
+	+t2aZwpSiXNen4Y11QoiaaJNzI5+m2lZmbOgrfo+42aPiKMUT0fid1h+gREf9WOsHro7aq
+	4rnwEeYRjjt9JaxXZ+K9/1COQlLrEyA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796812243;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1X17B/9PFSb74Df5JoE8GSuYkuB63C9EDBQmrEt9gig=;
-	b=MHdZN16Uvw88evw0YonPTas3DVrK0zRkYd4tDhqGHQl+iDyr9hlQcrelZZ7tLJ1aE4Wr/O
-	7I4tUUbHbyWkhtdbGE/LVIPcc3uhj51OKM4mrAao66YBe4QSe6h7xUArmv56a5CZIkmrWq
-	v0eP1ZSBMdn2WPbo9B7M+UnNdSuAxr0=
+	s=arc-20220608; t=1796813032;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references:dkim-signature;
+	bh=OrKx5JmOimU19hAEXTVx9xeDWIEr+PAKWvxR7ujQVmI=;
+	b=x5dCXYYri4zIj36LUP01N508nvGdhhgvyIYUyz+6iAlRlwEplr23CNZ3tXyRLJ0+2jMTEY
+	hfFJ5lr8s38I8xVEZ+/YDoHOqM1Rb+xqSVN2yT0SvGl0rUb+e+0YOwp1cVKaXCc+DN87uN
+	ke5bZq+pw3bKdzDhRuwBndISxKn/AD4=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HVHU2XRY;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 961E8609E9;
-	Wed,  9 Dec 2026 10:30:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08C401F0092B;
-	Wed,  9 Dec 2026 10:30:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796812242;
-	bh=1X17B/9PFSb74Df5JoE8GSuYkuB63C9EDBQmrEt9gig=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HVHU2XRYyhjT2pbksdJQJHHebXuNdAaFmWpsOCg++tVaZBNKpq9cdxv3NhaWr9BuS
-	 BUkAEpAyas1zQSdeKx94k5uqpWye1kDKbnTzTd609gbgoZozLY/Jb6/Jk4U6PnfT9s
-	 BekxkJd+ORnwoISQDy2U0gdKadC9vq92wEGbL34np0Hu8dLPmnNfu2EJrugP4PRPU3
-	 +IKj4Ijzpe9IxXaSoXmEYFXStwDDkIRDc08vIR8czr9rSLLr/edovSR1itzz2raaRe
-	 QZz2cVlFLWS+12VubbHM6AieBeJqjQajDiXyUHIoFCOssn4CHTjGDLHKS11qAGzctZ
-	 ROLeXWr8GPZcA==
-Message-ID: <sashiko-outbox-258514@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] lib/test_hmm: don't allocate device memory chunks
- under mmap_lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Mokrushin" <a.mokrushin@ideco.ru>, "Andrew Morton" <akpm@linux-foundation.org>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>
-Cc: "Alistair Popple" <apopple@nvidia.com>, linux-mm@kvack.org, lvc-project@linuxtesting.org
-In-Reply-To: <20261208103012.368377-1-a.mokrushin@ideco.ru>
-References: <20261208103012.368377-1-a.mokrushin@ideco.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:30:41 +0000
-X-Rspamd-Server: rspam04
+	imf25.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=QByaYxKs;
+	spf=pass (imf25.hostedemail.com: domain of lkp@intel.com designates 192.198.163.9 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796813032; x=1828349032;
+  h=date:from:to:cc:subject:message-id;
+  bh=OrKx5JmOimU19hAEXTVx9xeDWIEr+PAKWvxR7ujQVmI=;
+  b=QByaYxKsEos8JElY95+TfJ+CJrCbIxiZEgSmTTMxgJqJvFQZUogx5/5y
+   /uU28kZp9jMfC4b26NiIsKhDEGyTN/SUVcuAHYtUp4+mRuGtPTZ1clwZD
+   ryJlWXMtQ4etW3+OEpns2CYPDPdR1Y5T01vGwoDSoFuUPtnbAye/+La2x
+   3G6tWGn4DMQyO15xfVzVx8siFFLBE35hlJJVGKwj3YHf7ljzvBdVIFL+d
+   bNRoRvjhmnwfqT6xzrZMA65xnruv9SJ5eHb+cWMdGK92NtuZHcVptH3E1
+   yw0RtCS7mZ2baiLnX9gRxDeQGvVTu9NUUPAbtzsZ8Gt+4pCIdBBzjUZb9
+   g==;
+X-CSE-ConnectionGUID: VkS8ExVDTNyFpF28U8kvKg==
+X-CSE-MsgGUID: FYwPkItlSBaur2drkjpZDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5645835"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5645835"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 02:43:50 -0800
+X-CSE-ConnectionGUID: Cj2QxnV6RFyzu2rnpj0Yaw==
+X-CSE-MsgGUID: JgoGdeL9R2afnxxKu5rVhQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="16977009"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa011.fm.intel.com with ESMTP; 09 Dec 2026 02:43:48 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbF9G-000000001FD-1BsI;
+	Wed, 09 Dec 2026 10:43:46 +0000
+Date: Wed, 09 Dec 2026 11:43:19 +0100
+From: kernel test robot <lkp@intel.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>,
+ mm-commits@vger.kernel.org
+Subject: [akpm-mm:mm-nonmm-unstable 225/236]
+ security/integrity/digsig_v1.c:240:47: sparse: sparse: incorrect type in
+ argument 1 (different base types)
+Message-ID: <20261209113812.La1lBrcx-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4674040012
-X-Stat-Signature: afyxi6owbauuyrzwmz1hxezpcugirrab
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: A0548A000A
+X-Stat-Signature: rz8cg1hpya3zupqpkirxxpoyor3jbiwg
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796812243-852849
-X-HE-Meta: U2FsdGVkX19NVvdMzEB7TsbcKnlrniPMJ+3cTbZ7RvWjw+47xfZanBD8J/mNU14BjeNcjRCWfjVoaDWpbyhXbGhsFnB2pijOzFPyfWlHbdse+ISQuGyuTuZ8rSqf8aE/7XfGkTpSKxyg3fZIP6qhJNAn4MfKF5mROj76R4mHUrTFILEacb7fei/qwdQ9f7AmFZrDzrU1UyelQ9IUMQIpEmprbSkI+DJ8Nfoo8VNkRHskqAPuGVcZyI+yePS14b8pLIf9srOA4K4Kp7E8lgipPX374SLfCGpZpEsEZ9yZnyOkVurC18+CIYsnbBqLk3eVIwDWi5qKTjtVGvyr2gwgKWK2TZUY6BzOZr/pDzeKPRK3XAiWSKIMMNvt3Az56CoklSPxhyOQBWkf1kHCGX7R7x0I83AU9FuWBSkMinxfGEhosqoIxMhyTsWUpXXEQ5TMLM+1QSOI8ElGuDjnvcQ0Ifvfx7tKBFMcfwwUeQ/Iv8kqQYlTVsFEZtElex31sgdjK03PIJqrTic8UFzA1ZbXb51bgo22NKPMvfm6Do1Ho4y91wuttrVOL19oYG3xUyhsyzcTa2WWk/c/br9cHmOaFIKwM6KhYKn7Cu2s9LJDtkFgxArSFgNQd3pXniTj6vjNzOTxPHxi4jxOAs/YkTtMu6+ewgTdXT0TFLQdFQtNSjRMQCoI0gYTHiS6r36VFb12JIFCv7yl7Uz7X6sfJasSwvbd9ZfBoZBJZT/ds9lwVPGcNjjGs9pLJ4m354I2jsFk4P5JZzGQ8VJVWO7Uy/0HrwU8PVolb0xz8yvNAsk60+QGwcV02vCHEJsf7jjJQHAVJan/kRxKxUhBnee4GxA4mGvAcvvNvpmspescisTeRE7s6Yf83fNmRiwg7+qbB3ZTx5sWCo6QkYCOA+ab2mIZCpKbN96H+m9L+ZDlPhtQJCqyt+eQsWclj5hl6UlOWNAJIsPnOxSuojDcyb42T3Q
- 8jIrKkTd
- erP1C3KXG/YWJyGuJD9/85MGcmmrNOf8iQnMLo8tVJOxWQEKo4saUEjbW+0frHXLtbFPuHK6ZvneArTd5l1y/KbM/D8zNFK3aQ092AY9LgFy4SOSx4/BoIZ+4fBsr+bwduw0tq4+KhtvGAyCiJFCLFiMgd1PVGJfdVyeoFA/kb4ZVnFM53f3yHKybZAsZJUbHEH1VUENSNoDijQUwWjJlR8v16BknZmsYeLpijCez5JIPeD++tSgqYEJzsNbp2dgsR8c3/Tiu0+pdJAb6zKPNA1dDLY7fAzA5lYUT6U3UjWpqwynv1PgoM+WZGNSk3446K3Z9dy2sseOJMBciCI/RCB7oPWjstqdkN6h9dm+vf4fdSzSHbu23VR3CooPntg5TEKYq7MgJ6o9ctFAPaKNOQ/caXZ3LPbqxxc5CJZJdgR+cXuCDFk1WECsncP0/BLnkhX85tJXdL6BEb4xpATP/wx7XQxvpGQatdwr2zm5n0Qp7PvnBdYvxhJ/+/34dvs8BN/ImkD8cWTVzbpqc3sYYksIC1OCWEcoohZl65MyAmsV31sIRA4GG52CvERqmNXYWvAZdeNyEb67Ehn1Gs1jjbnWzTKjM/7QauTuapDidrCfaSmagqeLnhZUo+a57aNba7qlUzeOuyMietJQfjjjbS1lwCdU6tD3iKppxOfflmTzL/Fdb4TOR34AIleVcKNwxGK+OTi0FxhwXbtXjVbzuqZt8sFEpHOlDrFScu1eEfG1WRRMBlGqWlRExg5bbAkrq5pbLjJMMlrkCCDJviikTkXarYXOio6cLyeWGk47WT0dqDcnCOsZ3dKH9DUTZfGrh65BYPbNXUMMtR/3cXPCOYSCT0KNZU/7o2Ev3
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796813031-969542
+X-HE-Meta: U2FsdGVkX18bSEq5BHpVUMQXM+oE1FAOVueYNXnfDled/86VFngfZe4JeCLm3bCLicDxcCCoHpopBtTYxStgxcDaqvfAFGjvwMHLzRrbz4bQb45fCVmMQO87gKMfmDFl6uduAKS+JviPTa+2Wz5vzYVnXHup0Cgr5GWguCkA7tzPPCIccl0xkIm048ZamXy4CjjNGm9RUSZ69IlHf2+UPZ+DbaQX1LtSKK3VoICVtaNA4XEvDWp9PzCo4vGh8/dxPX5wVTdQVzTRHbkbAKJEwiT9SRqd5LYUGSRnn9ejDeIpZfOHKXap/tpGMFnzTP/0MLpxjRpcN4npioQqhZ7jpIDVtc4iTuWWNS/mYw6G/yBprM98z1BbXtAzge+uHXIDc9GMVQOoma2pqZLRV3sRdwYKQcGnW/FFREtkiupsQO5Ff9dwv+KJgpSq89ynmjesXNk9vwuP3/YM0g2+oZSw5jxspZP2HObNBa5hN8rzTm4KfsvqOjszLnDYY0UlkCESuK2DIcsa5yLJ5IRrcu9PNvsEAnYY+nSGDqUFSgC+DoD4gyZysL0bJf4UsAY/fh4cL/sF/MFTRbxDRd7PkwXzCfKsMMC3B7BTNDNF1Yj0x288FeTh4drwxVp7trKz2B/PJWG3WE6apI6/kFoWXBa75EJcPlUtFtoxJP0mwuFgV4v6jGFnfgGE+BgIQSUoEeYurVaIcUcNHoVqysHnwJIqytTaanYhEif5MewLFMLcAdBMoSLoORNe+b1TYnMzYB0QQeAN03M7ewV/j8bDik2paquB2oOIL0fL6iIg5UgNZHiP8VDI3GfIg51Se63wnOk+HxImhoFTHH12tZLtP1BhuYq2iF++YFEMrwIR+brKZIr+HYelFEN4cN3vspZ0OO9l+uAMcVurY3+nKtpJoaR3o1w+1UJy2kqdV4oPvQitau/1aA7zW/gxrOUfa7KoKLaZQXqRj08MY9rPCYQoio0
+ KN7msav9
+ RhhQ2lcWZK36LFhCJdP24bD8vRFbnQQ9x9sX3sidyCzg5WiXNvkhQSR2ycAHY1GfpEsqIREmi3gmYm/0gSCHRjM0Wk0wogUQS0VGPRvDk1RZ3m97MxHxCreHR3DWL5q0dMlJm66RxThiHcTA+T2BZqa8lZvgDNiFGh9HfHNVYfSFMm3n6CX1I5iSSEwpmoWfjf1S2ATA3RvcLohWe30zPhcdhbV4k4w4kO56OSTbxEEjYTZUGS5Hd0Sj/B/xPckxFyMnZmA4w7zn40wSVvQZCHwCULP6T4cmwCOAy1qs+EzjoM3YmHdm3+0rsroc0ZHFJvpPst+XQsk2BgAIraqL2xAy65N+Ww585/YoaeeWt3W2XLf91n91dv9uzPK1icih02T9YFKfVXHxSLTbK0VKHAGPn9IHo7CMtc/iORsoi3fIsUCqri/IsRJIRY6ZQhWXVRFw6HIFDL0qcfQC9aO7RtAN6i6EF3vvUVZCmcyu8JSNPQbdBHUT7mUmFpE8W/OP7htmZ/Y3fA7CL4NSOL/BgmNjwdaZKHyR35SddYP9eUTwWZZ8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,133 +105,69 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] lib/test_hmm: HMM_DMIRROR_FLAG_FAIL_ALLOC leaked when split
-  fails
-- [Low] lib/test_hmm: dmirror_devmem_alloc_pages() allocs before
-  checking free list
---
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-nonmm-unstable
+head:   1396601ad86117ac364bb191a24bc6c5d3ac7631
+commit: 81ad9c1a8311040318ddf1f2609c23ffbb28cebf [225/236] lib, integrity: move digsig.c into security/integrity/
+config: openrisc-randconfig-r2306-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209113812.La1lBrcx-lkp@intel.com/config)
+compiler: or1k-linux-gcc (GCC) 15.3.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209113812.La1lBrcx-lkp@intel.com/reproduce)
 
-commit 018329ab5390611d81738ec18a28dfeca87633fa
-Author: Andrey Mokrushin <a.mokrushin@ideco.ru>
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261209113812.La1lBrcx-lkp@intel.com/
 
-lib/test_hmm: don't allocate device memory chunks under mmap_lock
+sparse warnings: (new ones prefixed by >>)
+>> security/integrity/digsig_v1.c:240:47: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected restricted __be64 const [usertype] *p @@     got unsigned long long [usertype] * @@
+   security/integrity/digsig_v1.c:240:47: sparse:     expected restricted __be64 const [usertype] *p
+   security/integrity/digsig_v1.c:240:47: sparse:     got unsigned long long [usertype] *
 
-This commit stops allocating device memory chunks while holding mmap_lock
-in dmirror_devmem_alloc_page(), instead returning to
-dmirror_migrate_to_device() to allocate chunks after dropping mmap_lock
-and retrying the range.  It also adds dmirror_devmem_alloc_pages() to take
-base pages for a huge-page split all at once under mdevice->lock.
+vim +240 security/integrity/digsig_v1.c
 
-> diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-> index 8ab6b3ea0e5f4..15c4659825a07 100644
-> --- a/lib/test_hmm.c
-> +++ b/lib/test_hmm.c
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  208  
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  209  /**
+81ad9c1a83110403 security/integrity/digsig_v1.c Eric Biggers     2026-12-08  210   * integrity_digsig_v1_verify() - digital signature verification with public key
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  211   * @keyring:	keyring to search key in
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  212   * @sig:	digital signature
+54b14f40c5b13aeb lib/digsig.c                   Fabian Frederick 2014-06-04  213   * @siglen:	length of the signature
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  214   * @data:	data
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  215   * @datalen:	length of the data
+54b14f40c5b13aeb lib/digsig.c                   Fabian Frederick 2014-06-04  216   *
+54b14f40c5b13aeb lib/digsig.c                   Fabian Frederick 2014-06-04  217   * Returns 0 on success, -EINVAL otherwise
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  218   *
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  219   * Verifies data integrity against digital signature.
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  220   * Currently only RSA is supported.
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  221   * Normally hash of the content is used as a data for this function.
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  222   *
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  223   */
+81ad9c1a83110403 security/integrity/digsig_v1.c Eric Biggers     2026-12-08  224  int integrity_digsig_v1_verify(struct key *keyring, const char *sig, int siglen,
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  225  			       const char *data, int datalen)
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  226  {
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  227  	struct signature_hdr *sh = (struct signature_hdr *)sig;
+191cac349c8eeeb6 lib/digsig.c                   Eric Biggers     2025-08-14  228  	struct sha1_ctx ctx;
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  229  	unsigned char hash[SHA1_DIGEST_SIZE];
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  230  	struct key *key;
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  231  	char name[20];
+191cac349c8eeeb6 lib/digsig.c                   Eric Biggers     2025-08-14  232  	int err;
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  233  
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  234  	if (siglen < sizeof(*sh) + 2)
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  235  		return -EINVAL;
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  236  
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  237  	if (sh->algo != PUBKEY_ALGO_RSA)
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  238  		return -ENOTSUPP;
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  239  
+051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14 @240  	sprintf(name, "%llX", __be64_to_cpup((uint64_t *)sh->keyid));
 
-[ ... ]
+:::::: The code at line 240 was first introduced by commit
+:::::: 051dbb918c7fb7da8e64a2cd0d804ba73399709f crypto: digital signature verification support
 
-> @@ -847,8 +869,75 @@ static struct page *dmirror_devmem_alloc_page(struct=
- dmirror *dmirror,
->  	return NULL;
->  }
-> =20
-> +/*
-> + * Take @nr free device pages to split a huge page into, all or none: a =
-partial
-> + * split would leave some subpages of a compound entry without a destina=
-tion.
-> + * The pages are linked through BACKING_PAGE(page)->zone_device_data, wh=
-ich the
-> + * caller overwrites as it walks the list. Returns NULL if there are not=
- enough
-> + * free device pages and ERR_PTR(-ENOMEM) if the backing pages can't be
-> + * allocated. Like dmirror_devmem_alloc_page(), never allocates a chunk.
-> + */
-> +static struct page *dmirror_devmem_alloc_pages(struct dmirror *dmirror,
-> +					       unsigned long nr)
-> +{
-> +	struct dmirror_device *mdevice =3D dmirror->mdevice;
-> +	struct page *first, *last =3D NULL, *dpage, *rpage, *next;
-> +	LIST_HEAD(rpages);
-> +	unsigned long i;
-> +
-> +	if (dmirror_is_private_zone(mdevice)) {
-> +		for (i =3D 0; i < nr; i++) {
-> +			rpage =3D alloc_page(GFP_HIGHUSER);
-> +			if (!rpage) {
-> +				first =3D ERR_PTR(-ENOMEM);
-> +				goto free_rpages;
-> +			}
-> +			list_add(&rpage->lru, &rpages);
-> +		}
-> +	}
-> +
-> +	spin_lock(&mdevice->lock);
-> +	first =3D mdevice->free_pages;
-> +	for (i =3D 0, dpage =3D first; i < nr && dpage; i++) {
-> +		last =3D dpage;
-> +		dpage =3D dpage->zone_device_data;
-> +	}
-> +	if (i < nr) {
-> +		spin_unlock(&mdevice->lock);
-> +		first =3D NULL;
-> +		goto free_rpages;
-> +	}
+:::::: TO: Dmitry Kasatkin <dmitry.kasatkin@intel.com>
+:::::: CC: Dmitry Kasatkin <dmitry.kasatkin@intel.com>
 
-[Severity: Low]
-Can dmirror_devmem_alloc_pages() check mdevice->free_pages before
-allocating nr backing pages?
-
-On MEMORY_DEVICE_PRIVATE, each chunk-exhaustion retry allocates up to
-HPAGE_PMD_NR backing pages only to free them one by one.  On 64 KB kernels
-where HPAGE_PMD_SIZE exceeds DEVMEM_CHUNK_SIZE, a single huge-page split
-can waste two 512 MB rounds of allocations before succeeding.
-
-Because dmirror_fops_unlocked_ioctl() holds mdevice->migration_lock across
-dmirror_migrate_to_device(), excluding dmirror_device_remove_chunks(), it
-is safe to detach nr pages from mdevice->free_pages first and return them
-if alloc_page() fails.
-
-[ ... ]
-
-> @@ -897,9 +1000,22 @@ static void dmirror_migrate_alloc_and_copy(struct m=
-igrate_vma *args,
->  				nr =3D folio_nr_pages(folio);
->  			}
-> =20
-> -			for (i =3D 0; i < nr && addr < args->end; i++) {
-> -				dpage =3D dmirror_devmem_alloc_page(dmirror, false);
-> +			nr =3D min(nr, (args->end - addr) >> PAGE_SHIFT);
-> +			dpage =3D dmirror_devmem_alloc_pages(dmirror, nr);
-> +			if (IS_ERR_OR_NULL(dpage)) {
-> +				/* Retried after a new chunk is allocated */
-> +				if (!dpage)
-> +					*need_chunk |=3D DMIRROR_NEED_PAGES;
-> +				if (fail_alloc)
-> +					dmirror->flags |=3D HMM_DMIRROR_FLAG_FAIL_ALLOC;
-> +				goto next;
-> +			}
-
-[Severity: Low]
-Can this leave HMM_DMIRROR_FLAG_FAIL_ALLOC armed when no retry happens?
-
-When dmirror_devmem_alloc_pages() returns ERR_PTR(-ENOMEM), *need_chunk is
-not set so dmirror_migrate_to_device() does not retry, yet fail_alloc
-still restores HMM_DMIRROR_FLAG_FAIL_ALLOC on dmirror->flags.  The flag
-then leaks into later migrations or CPU fault-backs on the same dmirror.
-
-The same leak happens when dpage is NULL but dmirror_add_chunks() fails to
-allocate a chunk and returns false.  Restoring the flag inside the loop
-also allows a later entry in the same batch to consume it before the retry
-runs.
-
-Returning whether fail_alloc needs to be re-armed to
-dmirror_migrate_to_device() and restoring it only when retry is true would
-avoid all three cases.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208103012.3683=
-77-1-a.mokrushin@ideco.ru?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
