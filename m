@@ -1,117 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70E5A606A335
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:00:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C553606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buserror.net header.i=@buserror.net header.a=rsa-sha256 header.s=rsa_sel header.b=d0vOhNp+
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WeqkdYeF
 Received: by kanga.kvack.org (Postfix)
-	id 7C3E86B05B0; Wed,  9 Dec 2026 01:00:35 -0500 (EST)
+	id 68F7D6B05B4; Wed,  9 Dec 2026 01:02:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 774ED6B05B3; Wed,  9 Dec 2026 01:00:35 -0500 (EST)
+	id 6193C6B05BB; Wed,  9 Dec 2026 01:02:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 68B266B05B4; Wed,  9 Dec 2026 01:00:35 -0500 (EST)
+	id 507696B05BC; Wed,  9 Dec 2026 01:02:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 522046B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:00:34 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B2411402F3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:00:33 +0000 (UTC)
-X-FDA: 85523395146.26.885180A
-Received: from baldur.buserror.net (baldur.buserror.net [165.227.176.147])
-	by imf31.hostedemail.com (Postfix) with ESMTP id CE20220006
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:00:31 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=buserror.net header.s=rsa_sel header.b=d0vOhNp+;
-	spf=pass (imf31.hostedemail.com: domain of oss@buserror.net designates 165.227.176.147 as permitted sender) smtp.mailfrom=oss@buserror.net;
-	dmarc=pass (policy=reject) header.from=buserror.net
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 23B1A6B05B4
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:02:17 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 878F71202D8
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:02:16 +0000 (UTC)
+X-FDA: 85523399472.12.879F695
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 0D3F34000E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:02:11 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=WeqkdYeF;
+	spf=pass (imf07.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.2 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
+	dmarc=pass (policy=none) header.from=163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796796032;
-	b=12rK5V3UAK3ovatpM2RWtmwlfqvISDspD5nNXKMpH+/PmdbMpYi6VtSHkmYionoDJw8Ech
-	A1JV1rJVUEbRI/0Ux+siig/DtgTWVfaAMgKFsGEMe48HV7ny7RZoYWn6Wr0tXADcOGg+X/
-	QOKFdrIqaxfo1q6sWk0/X/bZbvsS/i4=
+	t=1796796135;
+	b=nJ85gZeYWrkQSY1JoILl9uAtsh5YW4KmtBuWQbEYhHRR3ueK+cE34S9zNX8O7pqQ8itBoC
+	yx9B7sw/kzNN+1G4lLSHPDvSToETlyJNIfOR4Yd8DMnrOumBeKSdbEYMhxmxoiCKL4UeeN
+	9suPrmi7lVUwdR6wjGwc7GeICiX7/A0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796796032;
+	s=arc-20220608; t=1796796135;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tiRQdB/hbVReKRaycMFP11inKltK9dGKf+AmJf8PVBw=;
-	b=YStVyjvGngx1yLjtRMMy9xEaZ7ZD1MDoj5fptbrgQUSZ+DkMy4YbKTI5avsSWMQ52rM3Ce
-	UvCfcySQV86BbMcahuQ8i6Fn3he8jhiU5ZYLJ1XLAfvAh37xjkRlHlLMejgul0ee2Lp4lj
-	/wt9M80tgW1HXST3KN3al8DFPxvfYWE=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=ATvLItTRHijvISlsk5eHS70vbo27Uewc4Gok8DhhdAc=;
+	b=OtdHXVGit/PwEtOC0JF8biES4B7UT0Z6Tg9QQy89WYt3cq6sArX7iCaSe0v0DSMZ4OjjAC
+	HXSH+VBQWHrKPLxzTjEmSYaYRmHS2V44RxEhlwGffyOIeEG4fUixiWzVYE45xUXo6w+aKI
+	PIC0BZRFBr3dzmdIGCpD84zJCRTcj1s=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=buserror.net header.s=rsa_sel header.b=d0vOhNp+;
-	spf=pass (imf31.hostedemail.com: domain of oss@buserror.net designates 165.227.176.147 as permitted sender) smtp.mailfrom=oss@buserror.net;
-	dmarc=pass (policy=reject) header.from=buserror.net
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=buserror.net; s=rsa_sel; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
-	Reply-To:Content-ID:Content-Description;
-	bh=tiRQdB/hbVReKRaycMFP11inKltK9dGKf+AmJf8PVBw=; b=d0vOhNp+cvSdJLOFd85o6WJAyY
-	0tb8ZUaYLXOIR0AbsPbkOMCQNpmg/DAo6DhLgWRvnxdqk46gXEI8DaP/l+QhAAltkNWApUKqKbt8p
-	nCIXIFdJ1gtonB/Yrgx5RovCoghzJ6H7kARNDj31OrWVBE7Tb1JaipduXneTgbYOboa8OcRtRS97x
-	bkbo0Vako+Pvpq+CNMZsup/713/wxGuwlBojQYCb0fm5M1oMuEypr6vjecuVAhJHa2bM/ozPl7Qzv
-	9YDwIaG70h0x86l8+TrIUV7Wk3uvVLXfTmpBd3shEG2sSLQ2woe2RKY8v/6JFRK65xUCnSuooICF6
-	SdtT0a6g==;
-Received: from 71-34-16-191.mpls.qwest.net ([71.34.16.191] helo=[192.168.0.8])
-	by baldur.buserror.net with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.98.2)
-	(envelope-from <oss@buserror.net>)
-	id 1xbAit-00000002azs-0ySY;
-	Wed, 09 Dec 2026 00:00:15 -0600
-Message-ID: <20ee81ba-d265-4ef3-8ad7-0d6b5c861276@buserror.net>
-Date: Wed, 9 Dec 2026 00:00:11 -0600
+	imf07.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=WeqkdYeF;
+	spf=pass (imf07.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.2 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
+	dmarc=pass (policy=none) header.from=163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=AT
+	vLItTRHijvISlsk5eHS70vbo27Uewc4Gok8DhhdAc=; b=WeqkdYeFvryeBqk4rQ
+	Qg/DOdm+2xkwUJAcRyoDOkmwbxQPsUxP/KGZEeUV/MLmi+9fE+/iVGARLi728NHI
+	eKJNCXlKKo137JN4ObydhvW9jJVQIWrvYDF+97GXn58t3ayd8ksPPps1+RMlrc0U
+	ffpSjEmIavVsDrRLuAFBoGDzc=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDn77zT7hhrK8y+NQ--.18723S2;
+	Wed, 09 Dec 2026 14:01:55 +0800 (CST)
+From: liujinlong176@163.com
+To: sj@kernel.org
+Cc: damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	liujinlong <liujinlong@kylinos.cn>
+Subject: [PATCH] damon: fix typo and whitespace
+Date: Wed,  9 Dec 2026 14:01:55 +0800
+Message-Id: <20261209060155.291104-1-liujinlong176@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH v3 04/10] powerpc: kvm: allow flexible PAGE_OFFSET
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>,
- linux-mm@kvack.org
-Cc: Andreas Larsson <andreas@gaisler.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
- Jason Gunthorpe <jgg@nvidia.com>, Linus Walleij <linusw@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Lucas Stach <l.stach@pengutronix.de>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Malin Jonsson <malin.jonsson@est.tech>, Matthew Wilcox
- <willy@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>,
- Michal Simek <monstr@monstr.eu>, Mike Rapoport <rppt@kernel.org>,
- Nicholas Piggin <npiggin@gmail.com>, Nishanth Menon <nm@ti.com>,
- Richard Weinberger <richard@nod.at>, Russell King <linux@armlinux.org.uk>,
- Thomas Gleixner <tglx@linutronix.de>, linux-arm-kernel@lists.infradead.org,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
-References: <20261116124832.662455-1-arnd@kernel.org>
- <20261116124832.662455-5-arnd@kernel.org>
- <afebfaf5-f3ee-4234-875d-e5ebf1ee64fd@kernel.org>
- <83495d02-4e09-40f0-94fe-e57a1e73d1a3@app.fastmail.com>
- <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
-Content-Language: en-US
-From: Crystal Wood <oss@buserror.net>
-In-Reply-To: <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 71.34.16.191
-X-SA-Exim-Rcpt-To: chleroy@kernel.org, arnd@arndb.de, arnd@kernel.org, linux-mm@kvack.org, andreas@gaisler.com, akpm@linux-foundation.org, dave.hansen@linux.intel.com, david@kernel.org, hpa@zytor.com, mingo@redhat.com, jgg@nvidia.com, linusw@kernel.org, ljs@kernel.org, l.stach@pengutronix.de, maddy@linux.ibm.com, malin.jonsson@est.tech, willy@infradead.org, mpe@ellerman.id.au, monstr@monstr.eu, rppt@kernel.org, npiggin@gmail.com, nm@ti.com, richard@nod.at, linux@armlinux.org.uk, tglx@linutronix.de, linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
-X-SA-Exim-Mail-From: oss@buserror.net
-X-SA-Exim-Scanned: No (on baldur.buserror.net); SAEximRunCond expanded to false
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: CE20220006
+X-CM-TRANSID:_____wDn77zT7hhrK8y+NQ--.18723S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tr4fXr1UJr1rWryfKw1kuFg_yoW8Wr43pF
+	4kt343tFyYqr929a1kAF9rAw1UK342gFW5WF93K3sxAFn0qw1SqFy8Jr4YyF1Dury2qr43
+	tr92yFy5Zay3AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbWrAUUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6BPQ42sY7tOniwAA3q
+X-Stat-Signature: cqybqm8fsh5c3d7rsokt7f1sa7mfohtj
 X-Rspam-User:
-X-Stat-Signature: khyz4ubmaabojg4zsuuiupniu5rjeq4f
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796796031-821968
-X-HE-Meta: U2FsdGVkX1+BjQdfkLRnrbIk0wHUc9m7ig5wk1JmCv1/L+WgjVD3vkwNM48ZABMGm7AYkZwXd6JbHNBKgg9OOvwDQ+uMuxrNBwTkH5fGIL/7YH96ynTeO/a2ll9lM345uhRQVKqwTVIjps/GPnekCjVZ/oZShHok1vUYrxDf8f79rAYkWfdDcJNIxqVsSdavGp8hlAgc02ncfnRLyCImQgLCioQffgC33LSmqd+GKEs/72bBq20bPtBNk1Fdnw/ij+mjiaNN+YUpeLzXpI3hfW0LPqaF3qByeNGdHISc8qcZzdlb9SdTtwKlhuJS74Kyk/IoWCKncmWziB4Xjr8B8qJZ97RESwNtkIoMUN8cChS06Q14htwpgxfl/JVAPKDGrsyrKVSKevIXADcwDismsqcnYwmrm4QE25pdzNoBrwP9Msl9eal3TNclhhclJ81rXCdQgOZZRyH5Hz9e6XqjTtqUNY3PRtRmwV6ZZYD5Oj1C54jTtxuV03rS9rDjwm2IpBcQuE5GH/bzbLRrzhAPjfguE7O6W9RCF7aatF/kz1RjYstEFXlfZxbc6rXK+Kx6iLA342OygB9e4pWZRNaIp7YEE6kKmOzrErYME41Kntd/TNZ1cnWKNC/x1uejJX+hvQgpB1YqCJGQVtNBn6QGOvVnRxhpNvcPsJ2zWERhWgjozzYeKyGVQpPrgngnrAPsrNXurGXYt1wKCiNKNWFtWJBb8UU0FeqvXmROUjlUvSJ9cjeJ0rdrK5b0KVSkP5//EOuGyDterrWtMCB3goZbB7qZSJS7WvHXJ+VEvSZAChDoxH4BT6sGwyJM2CCf2Qpuis8s3zqqnTRtUP3DzEm+ce0sEMmVp7adwwlYWnvStf39X9rsuHJY2DR3MlMy5CdgZ445KHDz/EhvYEbZNkFIg8PYFJj/DyIqIwZPaOSQvLSmQb6M2ku5fjkgbptDd+3D6LZ9fqeiKCk34Cdjsv9
- HDcgiD47
- xPIzFoJAo7OB99klzdlkOMuFOWTT90B/idXQVT3lgv9mtOhq+TEl/YXXS4DBInF6KheRd9mHsg3GcU7Fc/0pglQNuyzE4iqsxfcIOQpPrpN32dXpCn+5KVUW1oJSaRlGa9rw1kjhYt4X61fXjnAs7E4dXhvFyl0HG0+3aj0PbI14GAAkJa8ID8xHesfR0Rv4ldpYrfMUZ3Evv1l2vXQU/RKB0pj1h+tUR/fe3xACO3oM7evveJAu2t6hrTWXNH4/aK6S7rHVbRq6MIal5XGaKnvk7nTtI0rgS+Hq1dD4EpQZG7izhGXFC90kG0GOeYkLTlKLIcgKohSf3WE+el9IcXH2A6z9LaSkREkNFRnUiJ9o6DMY1WXNSeY8W8zDU1yTlKl5uZryMNBlIGQLjOPPNRJex9uSfKrRRwLrwJwC9vuIOhv87ogGPMO0BhgV3xUg4TIiebMqfownQRTBwCMKaz1+sW4pbASWN3UkRiVboLEyjmASYaze3KBJSky6RWZ2Fa2Kq
+X-Rspamd-Queue-Id: 0D3F34000E
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796796131-207909
+X-HE-Meta: U2FsdGVkX18oYioEMAeU1qGfpXbxrMjCMxMH+WMRK+mP+kGZMmCGcDpU9pLtGt0kxim0jo0Rqm+6AgUndOTXnBiAsuPcqDt30wDkQPJSIqEVvRcD/P/F0EwlZAo6crc8iQDTAmryV4dk0zSJjvsa9Nmw/gBKcC4DbdWQ81z5geA5e6AldEpaD9KoZI41az2sQLx5q6plFFIG1CWa4taNLCk/S4G0acQRXKlPQM8hyRARHkidX/wSZuxjSthODKlr/bElfU515BOpb9y1syPYdIGIYvHz4dueu+AWez7UWfPHHhX4k9XEvMIEaXlRehSFIfPJ/r1GFuSB1GKNRtur6ZJHStoZkje9IxFka3TlafJi6V9kNuC5gbD/FxtLUxteIGq20CaAjZMyax3lBESkTS9NOMbhaiLewFjCufQP9tzl44TrJEwpzY1iUT2g7SsqEZx/HQnkF/CbN+DhifPRYq5M5sQVMf320NS2vST8/Vd99+DBCEKUiHaMRbgFwgGotjfFssZ9O8Vlg4fse9neY0/o9TZQmNX36gHn57Qh9z9OL9Znj+0kykMU87SNR6OzNbkR+R5QAoBRUO0aGT9nVj6h7W8Hf3oQuUW5ULyP+z+2J5nYW6oz6UreX67u3Db5ncEhC72awq91Ato0ZHAFWKUMbgx8QZcb3JXqfS11ixqjeCcMw7NB/yBB8GyuBajpnIahVhpOBoE2RN9aLZZM3iwKVhjrhGoH3IlBwYLGuFWvBoKxMBoUJtPIwPIppaVqiQWLAKmJ1n0ypUcaSD0Tu6yd2uvj4fIMjnccXdwiKgKv6udb9Harra2ri4ZFJPjSN9RqORn1fxIFcbXCoGH6ZC/2nWyw6S9nizqgnqCMvX1tO2amW8gT7WGLssikgSk7GuF0V2PcftxqN/U7MnebXD8YyfLRaqNPHrU2lM3dJme7pu7fhCwwt2CV/7g4bB+ZREimf+18UbRv2giezKT
+ /PyxxHQJ
+ kipkuyQhQWUmBvUbIjxKwtzyeLryWPh+JZtIdm4V/HYmm5RaUrD5DRTjZZbrByPf0+6oIdvL8n0uN1MIW9hxzF3YgodXRuhu3jWG/qeUKMsWfoBem9D+bx3Liq781un8vy/pBdcljB5RzgioNXiVP466SaWc06eCLSo6Bfz9AeraPLwf/GiU+WAqPcjlsRsS6jg67A8U5rW2j7Kj43v/lmX6T4lz53CyxjgbiKj986gnO9RJbx2GPVbg6rroL3V1wjqZr1DQDYZOY3XR+QWmfcwNWf0w1nzYczQ1F8oqSqOjYbJ6ZkQhs5U2YVrr+76MSNZ0JVc2SJkpYYgrHm9EDUZ/zktV3S5R3+xVo2GC3VQcinmQDcOC0W7mZSsu+VKOlVZsK0GRhKfKZUx9wV7DyUVypRSQA29n/qNzsju09TvKBnvRUbIDSK/sXw3pzjdPBvWAsKgVPgkx/Wfk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,58 +93,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/17/26 9:11 AM, Christophe Leroy (CS GROUP) wrote:
-> 
-> 
-> Le 16/11/2026 à 23:54, Arnd Bergmann a écrit :
->> On Mon, Nov 16, 2026, at 14:38, Christophe Leroy (CS GROUP) wrote:
->>> Le 16/11/2026 à 13:48, Arnd Bergmann a écrit :
->>>> @@ -115,7 +115,8 @@ static u32 get_host_mas0(unsigned long eaddr)
->>>>        mtspr(SPRN_MAS6, 0);
->>>>        mas4 = mfspr(SPRN_MAS4);
->>>>        mtspr(SPRN_MAS4, mas4 & ~MAS4_TLBSEL_MASK);
->>>> -    asm volatile("tlbsx 0, %0" : : "b" (eaddr & ~CONFIG_PAGE_OFFSET));
->>>> +    asm volatile("tlbsx 0, %0" :
->>>> +        : "b" (eaddr & (rounddown_pow_of_two(PAGE_OFFSET)-1)));
->>>
->>> I think this is not valid.
->>>
->>> With PAGE_OFFSET equal to 0xc0000000,
->>>
->>> Before:
->>>
->>> eaddr & 0x3fffffff
->>>
->>> Now:
->>>
->>> eaddr & (0x80000000 - 1) = eaddr & 0x7fffffff
->>
->> I'm probably still misunderstanding the intention of this code then,
->> my reading of the comment was that both 0x3fffffff and 0x7fffffff
->> would be valid choices here as both are below PAGE_OFFSET and
->> large enough to alias the correct set.
->>
->> What are the actual requirements for the mask?
+From: liujinlong <liujinlong@kylinos.cn>
 
-I think the patch is fine (though I haven't tested it).  We just want a
-user address with the right set.
+Fix "Enable of disable" typo in DAMON_STAT module parameter description
+and remove a double space in damon_probe_hits_mvsum().
 
-> I'm also struggling to understand this so I might be wrong. My 
-> understanding at the moment is that here we are looking for the physical 
-> address matching that effective addr in order to find the 1:1 MMU 
-> mapping. The particularity of booke is that you cannot turn off the MMU, 
-> so to simulate MMU off you have to have a MMU translation to translate 
-> logical address 0 to physical address 0.
-> 
-> Therefore IIUC the correct calculation should be (eaddr - PAGE_OFFSET)
+Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+---
+ mm/damon/core.c | 2 +-
+ mm/damon/stat.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Besides the issue that Arnd pointed out, eaddr isn't a kernel address.
-It could be any guest address.
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index a1ac9cd65c33..a6a356716914 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -354,7 +354,7 @@ unsigned char damon_probe_hits_mvsum(int probe_idx, struct damon_region *r,
+ 	unsigned long window_len, left_window, left_window_bp;
+ 
+ 	sample_interval = ctx->attrs.sample_interval ? : 1;
+-	aggr_interval =  ctx->attrs.aggr_interval ? : 1;
++	aggr_interval = ctx->attrs.aggr_interval ? : 1;
+ 	window_len = aggr_interval / sample_interval;
+ 	if (time_after_eq(ctx->passed_sample_intervals,
+ 				ctx->next_aggregation_sis))
+diff --git a/mm/damon/stat.c b/mm/damon/stat.c
+index d90a43becadd..f6e6c4857ff8 100644
+--- a/mm/damon/stat.c
++++ b/mm/damon/stat.c
+@@ -30,7 +30,7 @@ static const struct kernel_param_ops enabled_param_ops = {
+ static bool enabled __read_mostly = IS_ENABLED(
+ 	CONFIG_DAMON_STAT_ENABLED_DEFAULT);
+ module_param_cb(enabled, &enabled_param_ops, NULL, 0600);
+-MODULE_PARM_DESC(enabled, "Enable of disable DAMON_STAT");
++MODULE_PARM_DESC(enabled, "Enable or disable DAMON_STAT");
+ 
+ static u64 estimated_memory_bandwidth __read_mostly;
+ module_param(estimated_memory_bandwidth, ullong, 0400);
+-- 
+2.25.1
 
-> I guess we need some feedback from Scott Cristal Wood, but I have not 
-> seen this person recently on the lists.
-
-I'm just "Crystal Wood" now.
-
--Crystal
 
