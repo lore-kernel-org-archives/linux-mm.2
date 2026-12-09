@@ -1,136 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7BC6606A681
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:25:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD7D4606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:25:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZjuO+O1j
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Y2RonddN
 Received: by kanga.kvack.org (Postfix)
-	id BA97B6B05B0; Wed,  9 Dec 2026 12:25:43 -0500 (EST)
+	id 0D3EF6B05B1; Wed,  9 Dec 2026 12:25:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B81E36B05B1; Wed,  9 Dec 2026 12:25:43 -0500 (EST)
+	id 036806B05B3; Wed,  9 Dec 2026 12:25:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A96846B05B3; Wed,  9 Dec 2026 12:25:43 -0500 (EST)
+	id EB4B16B05B6; Wed,  9 Dec 2026 12:25:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 82FA16B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:25:43 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 185C91A04A3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:25:43 +0000 (UTC)
-X-FDA: 85525121766.11.EA49EC2
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 36195140006
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:25:41 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=ZjuO+O1j;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.172 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+	by kanga.kvack.org (Postfix) with ESMTP id CFD186B05B1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:25:44 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 654991A0499
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:25:44 +0000 (UTC)
+X-FDA: 85525121808.12.0913490
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 6998A80005
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:25:42 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=Y2RonddN;
+	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.174 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796837141;
-	b=tpwt8/Xw60gz2LDbEEi6KvcNwAdUX9p9Vy1wRYDLV10+jT5kqeQrAnydtMFXPK1jDrabMg
-	Ot6IqKiXBdm/lTO74dVQNZUhbyPTDxL8lLCVpxSuYCLOWebG76Z8kgJgjMWhXyeHh01kyh
-	tlxsPFl0tXh1InCMme5Q8sWZdp1UPAM=
+	t=1796837142;
+	b=Z9QTrd2gj360G/JT4JFZNFVfbIaUxPV3T04FZiKQpylQK4bkmJg1I6hmZcta0Wzqo9qcC5
+	LL8qO5cFnQ7kwCslel/If5l7V/lS+9VF3HVpIPCxMu71tJsRQFSlZgmDbyoAX72e0rLKze
+	v0YYRA5PJIsLohCQmx68zyC/UyBRfrs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796837141;
+	s=arc-20220608; t=1796837142;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=kjYaUJ3b7yyUSdzItqFOB5w+VfFNOZn6bwPbeUmnKeI=;
-	b=3WXiwJxAubn/dkrG/V48O7yFFerOi6nIBhsEzEx47e0lFio3/Ri/9/MSCXAIdEbD9MNyyS
-	yZcjxp4MtX5ZXoJpWoWANqnRaFfwZ4nCObZ4qKFm2xHRGEkb44yqG4GHLstq1DMNcosma1
-	1HezxkNPxXA+dTe4rqkAODWH41q5bKk=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Az7vEVG0qbe+oL1/yfot/EcFXRWkGa7QcPE1kX/z3oY=;
+	b=lQPTKLB6nItDhKhIEF45eUE0op0nKsZdhP9NhC1Qg1wT+wdNXu/s8uZDHH6/engIrqb6E7
+	r1cAko+iMhaQVGNHTzYn9NJPvJC6rwB9xxmfmkar8zh3Zx8DesgU0Jbr6x4kVruatmKIAf
+	66ni06h06juLrN2hx+fc3oc5BYswW7w=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=ZjuO+O1j;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.172 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b6fc6923f7so16217977b3.3
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 09:25:40 -0800 (PST)
+	imf30.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=Y2RonddN;
+	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.174 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b30cbfa628so8726857b3.0
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 09:25:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796837140; x=1797441940; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kjYaUJ3b7yyUSdzItqFOB5w+VfFNOZn6bwPbeUmnKeI=;
-        b=ZjuO+O1jAhznZAqkHpa/7j5IPoklzMdqNhvANmyRLTBLFPPgw7OTZp5hngL5wAuJDC
-         1ka4/Pe0DeEnTMzNqhE66n4ecYk67ibX9xmJqwDkJ2OD01mjgDjlSFUvz0tJNEWjpgqN
-         F0vMMAB8JYja8NjEFcCmm7eH3MQLgo9gaAugs=
+        d=chrisdown.name; s=google; t=1796837141; x=1797441941; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Az7vEVG0qbe+oL1/yfot/EcFXRWkGa7QcPE1kX/z3oY=;
+        b=Y2RonddNFg1do9JH5ZfidYI+8lnXLVHuqEfUihR+F1JqIL6Gm74k1IkItSugQ0ORkW
+         PuCin1DrCye4H5Tx3p5b6waae7htVv3mtBFAKxfcn2vhClAEZg2gEb8B7T/Ey3T83z9q
+         TYmSPX1pDphCK+ZF+mJwud/37oDMVrubX61+0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837140; x=1797441940;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kjYaUJ3b7yyUSdzItqFOB5w+VfFNOZn6bwPbeUmnKeI=;
-        b=YY0bG8kJHX/cdvfc+U8cMLGuAOiS7zEduWhhfIgm31d67z7HfMsM1E1e/RWFqI/kOL
-         AP3GOnAdbWteiFZILzIMQfh7cHnFDFdoFumPi9WUnUlxIZpTUyJAy+gJwXucvgPxs3SJ
-         1uE6sV1enqu6J1RWHTDUUOS9j1FzMJn8rbxqPJg0Nc6nm2ic79iDFYcc3dX7vDwDJ19/
-         lJLLTbwujBF+je3V6tevI30Hy2EhisTg66cGIOr5rjHbnznllSgvf3XlXLn5tDosqjDH
-         3lnCrCqq7nv1hwz4eTfc4msoQUHeDQzy21tGC2P2m/xSpy4BzcoC7TIAZoOw5zmwN+DH
-         6dYQ==
-X-Forwarded-Encrypted: i=1; AL+hErGg63R59t8V56UQV37KATV45uhuYK3EvO0jySQFYOviNL4kjMwTm4mKjX1wE6I0RMMZBlHfY1bD0A==@kvack.org
-X-Gm-Message-State: APuU4Z+LGtqieFmh9ZR2MZbvA3/qM9eM/V1nNgTS4/8dL6EiU3Smo9r2
-	TmOT2jE/93qaNaVNfjy4xHNvPDE1z1efPeN3AnCSSMIijoyE54Vqnkb9G8TT6Ffpbio=
-X-Gm-Gg: AZFdTZcMCYTdT11iR58eU0y0aUJf4HiusdtNCKQ1lmd+q+cZxC/0yGgZXt1V1IuKTuG
-	aRtUZRWjwOulQhEcUykqsFl4Ex2vOgawaf+mnbqBcSvL7vqiyLJpi6AJqhK7ERcFOfwt9VovwCs
-	4IV/TVx1A40ND+ThaHc+e/d9+cLZJymGprPS5k0keioKiIU+u4ipzP/z3+FB79+/NSpteZDNTKk
-	DlFcpbQbBqyhWh6cjIPjARju7nQSXELlwv2z+46+smq+XhD5lwI+2+Ir1fpP3CsyPIg0JNdGnn8
-	NMTYeZvzSfEUI34PU27Orlidi9ZTIwq+cij29f5FRrNKGSiUir4ZiYzpUzJGVpg4L2uiJU1yZDO
-	zSGBpnep/gN4TkXerOzmPZdHxKdmlkvRBGEcEKmo7lmecR+pmEPe/AoEj1nX5V9+53IyiAYoYjg
-	zbQT6wACPm7pphUzMmm170oHM3iuiAusjzQhisi6iLLaY2HadPUs5XgilmIah6satnL6pm/fLyg
-	+/ken7/UOVpkY02P+metuiB1Pl9VgBZ2KZVaMI4FHl9vNPeVWki7My4cZYLeSuHtvTN2MP0GmQa
-	MJXpjL+HzDohNr+BgFckuJi2CZ4cVNGMuCHFjm6gK3VxaEK5WRnLfP48v3+7P4J0sibLEmnlSG9
-	Av0YUXN8LuUzyTvFFdeXgXTm6pjFtMJzOKSEJJ/wdceE6KY3HituEVakq+sDXRgLeyUVvMk6xNt
-	nRuIAXLqasVwHxxfBvZQLYZEsZwkcPl8M1aHxpR0p2wejtsr0nIK1ZRJuTphFi2iSyDWPA5x011
-	2Eg29BoZ8DMrxnww+K3ZZEbxg5yadaZhGJejixh
-X-Received: by 2002:a05:690c:4392:b0:8b4:bc98:aa51 with SMTP id 00721157ae682-8b735b46cd6mr12703667b3.45.1796837140105;
-        Wed, 09 Dec 2026 09:25:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796837141; x=1797441941;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Az7vEVG0qbe+oL1/yfot/EcFXRWkGa7QcPE1kX/z3oY=;
+        b=b2px2KU0AmTLnHoVZqEbm+vi23VWbHaF7E+BTWgLyradJlFxD5bqVhEFC8J10PGiTU
+         5vlIkdBx4mmtoY86uYOBc6+s3bda43lim8ixZlzKp/2dSXPYeyStPS8JyXgVmEcCAY6a
+         iZBaHZVbSDQFhRrOerbZ6nXk+1v8yZH2yNZZkkJ9NKlfq5Glz/M+wxlXrfPX+viiqdla
+         LBt0WSFHEBFNGd5KUbcoMJPwesD2KJzmPwKbRRi87M4jPGu16sWL3oAE3d0P7peSPdF3
+         pwMpw30KkfgxsWmhhDlYU5VBG+6pIESh7X49WUtNnhNB+pPlhzBmZKbdizRLJVOvd7p/
+         m8yg==
+X-Forwarded-Encrypted: i=1; AL+hErHlqT253QaNIPGEvdEKyTMBhebnc02qTqP7Lzg3ZTDQpgZQRWKlY3elHhN5w3LV27GiIRQs2N6org==@kvack.org
+X-Gm-Message-State: APuU4Z9iCsz4aJ1b+fbD9KEbOekbjRwpdNyhipJmmemnYeY3UOvKLyVK
+	rLrcayouL/oW4ET69ewNxjEDk5NV1YBEuwr0Erd0ud9t101dQul+QN6I3mYjW/pj1gQ=
+X-Gm-Gg: AZFdTZesSSLybT8jpFZCWHguo8/1+KHwvrTFAA3gRhlmxmIy55USA+CXq9NqDER1KV3
+	DWeMhTB8jNEWzrdiqbrhVME9htT8idLjwOh9bvuiZgMyUa7sKqEIQNGs8/fjdMCsoGflEoyUzqx
+	XKFaT+LVgPEIbhEkijPCQkxYpMmI0Ax0+6KXw5U2dzYy/1MV+3VVPCSo1raWpAk3//zai4DnF6g
+	MXE7e8pEVh61N04ebxmPL/KbeKV31VHfr7nt7bc1spr5HwGWCxATE04GqwuCmbUIbVb3XSZvTY0
+	XY9Lxw8l+ImM8jkNFfPcAuW50TKkx+8RfQnLZZGSYugDMkriDZac2ePsVfgBhb46cPVBrvonyIt
+	eUPYyG0hhbaky4N8OGtJm9DGqKY7l6fRa3Q11tmaYViXFCZUzLJETmql+U9hmTvZ2GOhgtMy6D7
+	V6mmd0i1jQdjFR1MPlglj/eb1FQOFr/2J/85E6I01TedbqV+z2E1sDnittYOQRPkLDc7Gry6FSz
+	P3vFCdqH79jtc9NBBeEambWXmcJmu41BdjTMxjrm7aHlFLyLodVr7jxLfZsjlw7zFRcuUMNygf/
+	PQmmhZv2nv+/arrDcTJnUDnBOV/3nPCD9nrgJTgZyt5mBndnTWgfLiFvT+fpd1wRXY4dVJdJsfI
+	qY2Ih/MiO02Vycojq58X3Yc7qB/rgOKfzHb5KOjoDgsqmBjnpgXvX02XvbnyoEBB4QME7nJzWQQ
+	IAISsvoeJtqKZfTr5VgSYLIWub+5Sb/HajnIXTrHW1no098vDS0lUxJhH5roGPfumN1I0dOcM89
+	IqMCgyPCpVZ3oQlS+jI
+X-Received: by 2002:a05:690c:c623:b0:8b4:c615:62fa with SMTP id 00721157ae682-8b735b8dbcdmr11569117b3.61.1796837141482;
+        Wed, 09 Dec 2026 09:25:41 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ed8b1sm12582297b3.38.2026.12.09.09.25.39
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73690b611sm12398757b3.0.2026.12.09.09.25.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:25:39 -0800 (PST)
-Date: Wed, 09 Dec 2026 12:25:37 -0500
-Message-ID: <90c77ebc66d42ed2f9a1a4991409db84bf27f838.1796837105.git.chris@chrisdown.name>
+        Wed, 09 Dec 2026 09:25:40 -0800 (PST)
+Date: Wed, 09 Dec 2026 12:25:39 -0500
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2] mm: page_alloc: support __GFP_ACCOUNT in the bulk
+To: sashiko-reviews@lists.linux.dev
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+ Harry Yoo <harry@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, axboe@kernel.dk,
+ urezki@gmail.com, willy@infradead.org, kernel-team@meta.com, tj@kernel.org,
+ mkoutny@suse.com
+Subject: Re: [PATCH] mm: page_alloc: support __GFP_ACCOUNT in the bulk
  allocator
-To: Johannes Weiner <hannes@cmpxchg.org>,
-    Michal Hocko <mhocko@kernel.org>,
-    Roman Gushchin <roman.gushchin@linux.dev>,
-    Shakeel Butt <shakeel.butt@linux.dev>,
-    Andrew Morton <akpm@linux-foundation.org>,
-    Vlastimil Babka <vbabka@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-    Harry Yoo <harry@kernel.org>,
-    Suren Baghdasaryan <surenb@google.com>,
-    Michal Hocko <mhocko@suse.com>,
-    Brendan Jackman <brendan.jackman@linux.dev>,
-    Zi Yan <ziy@nvidia.com>,
-    cgroups@vger.kernel.org,
-    linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    axboe@kernel.dk,
-    urezki@gmail.com,
-    willy@infradead.org,
-    kernel-team@meta.com,
-    sashiko-bot@kernel.org
+In-Reply-To: <sashiko-outbox-258040@kernel.org>
+References: <6343f6e1254d75be39b27e612af5845b4a951ad5.1796704193.git.chris@chrisdown.name>
+ <sashiko-outbox-258040@kernel.org>
+Message-ID: <axmPE0p4ztR4jvFP@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 6998A80005
 X-Rspam-User:
-X-Rspamd-Queue-Id: 36195140006
-X-Stat-Signature: djbsoecnd6uh97rhfntw6muim7n4uw7m
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: uqe41m46yig73jr5r847jdfrqwnbgmta
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796837141-140398
-X-HE-Meta: U2FsdGVkX1+DjphOCkgYEoUTuWRAToeQPBfFbYG+BZ9DjRGVzZVuYG7XgUIjJB6IKaAfZV7nLOt4JhcfXFctrS2YpjGyoaGY3mwsoacZFYfSM1lInIZf1K+dAN382sxgqiZCrDnhUE1HTYVoOOeKgC7zBFSPXLeeztrmX6N9JDdPSSEAoe0eeqjDO8a66bn/ROJllDEtAGS8l9QxowI6ZtBzdt3XLGbzIx0NJeVyY+nGj5QIeXb5QU8mr4liBA9WLTorU5SX3p0JbBn3GjeIfberY70aA+1rZq2Wj7XyGxnU6MgUOJCQ3meXoGEin0COg4ZCuFC2dMMD8fxIscFCs0JfSWsSFYqJzzUKw+6eooTmbtlweKtq1DWrz1p+FuGB/GgaLpLGZwrXR+X+MfSf/LsjMTQB4zp2SBLc9NHR5Je4ODRy3hAb8jVUuV2GF2a/Ofkjzfg5wLa3vojnWJLOlxaPHi1wxEcCJderUQVfczoXbwiJr3kyX1gFB0+bVrZk+FRh76moEZ3/cfOb6IbtlKi6IPcrAHCNXad9kmvqSUkMsBVbIH/5glB6LSsGZr/UwxHdz1AVeGYktkGmMSbxf+LN30SoWV8/7QO5Vx09Sd/gDeLiIqGsd/EyJ2gpJR/KYAzcin7856zep85VEoiJaeL4HWJ4zI5o5WvNxIq+l7x9GVs5ia/YA7VJvRE1P3s+M2y9KvYO7MdT+gZDYje2HC7VWNJGAhpB44r+U8b3x2u1KBh+Nh+to6qPiQyQMlXTjTR4gUEqKOJlM0053w92r/ggGLmmzsM32RrHiQkqELscUWi8kw9MSUrW8JHEsc6LbK3h6666/CIvzvQbQ+z4fDjug8RCg9BuKR06gOrtZIQK8VWFg9TzH0DaGyz218EqBEtFkc07Tw4DdYLA1DFvZmUwCB5TulbQCv6SJBvUtmMKEq6v4zq/d43BeC+lh5Z4Vwf6PnDKxzVEC1JT4ND
- B5D4cgq+
- iQr+Z8R7z+38O9eDgoNMi5LjO1/F/3IX3sa+c/eZumbMJtJXCggpjPJIemztU3NOgTeRvJHnraU8uDdyz4JAv9qRT0O8URjJkt5fkoHytHrmb5k2nZYpgFMLuPTK99B9DLIajG3PD1ubnGZH0mFhP75Xstce7pS6l0eu3bsLQlOKSYEqnHqIq6F2W/OMZOrcalYjm8WsQ1+cxi3avea+CWv0SMR03G+q/0KHHicwZ2dA1gMeNJxhVKNeC3RAUaYWsrFxFWDoh3HRRFsGhx99464261DlCfdDP+iDoe19qX4wKUwcq7EM4Dz8dT+zfwAGLyOIZtW7fNbe1biC9sYpTlEJ1H46F7V5BC2Nj4gU+/C+QyZyh2BtjGBdFBkVL6uF8rCOD5YuHWMa1iHLOsQQQmgEWD/p8LJpwlHxfYVNj+5VP09oTz4AqM5Gf/KZU8YYhArd13dDaUfloGDv/y2S3raGcqvujpYgPOL3pRhwL/hLmYtIfByH9lZIh9RzZf3vox/QizSPra3Ny0sr46rP4Vv4jUpo7XUhbdT22d/JU3iASBDwde5DRgWb5dlGHbl+mngRmnl2OkR5bMliOBnUpHBjNK9CMg2FntfkGNR66B0Rp/IFpOc3EkO/kbApLqWuOJVFUu/V291R30htqHbpQASTg9yD3pnlXY44u/A9WT6GCUp3RpCwxerFu0c59kNIvUK40OPDSZXyz5gNdtTwIEN37+/o2rIBCROGNDeCCi85CMqHI5d4wO+dKdOMQEf7tnAj9
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796837142-718059
+X-HE-Meta: U2FsdGVkX195RpB2BXKRSAbZk74yHeyNfEs9wlej3E45sPsDkFv61tOH1A8UjwgWyhqD5rSxvk9uVZDb89eaZiIIE2rEMtOV96yaucpMdxNqak10fQCGkjezp8KqpEmeqBgu253/p3xp9MmD58SnPiW3rgg5ngiXjoCduH2o6uIYVM2yboPZZa7f+nbDlWm0YVi7b0dYYfStNSBZzfhXbxqrYGZ2roXwYOec9vrsanr3d1wKrtvIp+Eo5vZfAe1/2wPXkSyq1DCxTWV7xofO0rrf1MiAO2gsVZwtP5DUVyWqkF3rrwVcGRxRHag78Lkapxt0CU9rzUd0ZRpt2wzXOyiXJNaiD3XSfEtBARiVycPMAAtXZwy4Z4VETDn9tF+P3tPeUGXJ1OK03Sysc5hTC4qIge1vwSHdMg+mV4c6/6/9wS1ybLzL/fzw3b712OUHbqbmn/OLO+9yTK8aea7wBTX7K8QmyxjUqbW8PNnaXUgFbNKx0CdqKZtq/SxoTh26M9Pn+EEzvdl7g/PCBPist3FquCi/YF8sPV8kZ0kNDtumPM9k7B19mMChLr98DPUUqd+bkWOBeJvhuM6PuRpem5GYlCP+IL2DhyoRYmrSLGpHranklVTNI1BiJV6K4uDW5DYEradHFJM/E1YEMrCCSTYSV7rewUHoSJ94eIrsAZGEGpJgvwAc+6PX0oWEAaaT/xyp/hx93LasiyMaA0zdGgso619PTbmNkHs7CpfdQpFQvh/G/qN1mdFPQ7FELd3rnTcSHtykvtlvy+tP1yRqXNfdAxEud7CLMU2EItLShIW3BKAKGdTwY7T6VGrqoVvTMELNRGIDZ9MhzrWhMrV2m/y8fe6T/nb/erurFmrTfqlSm2YvmdRgKSSP6k5Xe2JR+10jmseoBCIgvSzaaA1xgb32obIBxZJVxRb4M3mnd3MJh1BGXDvy0D4zXY3lkSxkUmVvVYyoqxyMKZwGGjw
+ 1iujR/Tl
+ RBYE+YtCeuSgn3GNQWtmjqG9yHjDosEZoEllCj/edCYmsbSxL+bDbVLmTn1KE+O9gzQnDYCT87by2WFSFOTN8FDB5aqx4zkigaeKJUpJQGbWAIjpueKbx0pjooM5G8VqeN3o22myKYY6Az+vTD5p+5WZKVZouQ0ohYUkYmr9nITR9/F+MvvkUDXIQCGMHsaoZBJnPoQng9ZGonjoxLAVM+84Oj0KDVtbK4UuYzECyyf2NIBPKSygGUnght0XViK2DgZLZ1UPGZAZJXqfye45xkDBRX4Tf6wOdl2IthRC5+nm8tcQWMQjS6kBe9VysYL0ZzlcUR1ga/SrV0vttNWkQEhbUMNxP44IL7orI8KfVsJ6v8+K/9kQrDmchX10L/kg3exUs1thibiA6P53O1D9FzkOKE37aApoYImLxp0KhjQA+J7QE1NUu2RUYYsGOAmzAmznPplm/9uT/dVlScrzPltnkEdZUDudwA0slV/E5EDkORBJGBInpZWNk4X429WWvsxu/Kf28IH/ethzDK5Lqp4cAoHAi9SZPZnanUwRuPHZmZXOt4/obcfa2lv+VCrE2sH5KjCexe6k9s+66ef3HgT0m++mh5VGLRJaOvMjZnC4TM0UG5yZi87riIi7WPGRFhra5Tt0xQaCrji2vlsGGaNRC/Rz9xFRdvK6Issu1XAGn5/vGKkVPAn0m7QiRxeo//4Zm3PRDLX1CqB81l68AMQIUCEsYt9wIgnCVkewPB11BzcmMc3H79k86tomiVrhlj5Oy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,223 +134,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I ran into this while looking at adding charging for copy_splice_read().
-io_uring regions and the vfio migration drivers (mlx5 and virtio)
-already pass __GFP_ACCOUNT to alloc_pages_bulk(), so there's some demand
-for this beyond splice, it seems.
+sashiko-bot@kernel.org writes:
+>Does adding __GFP_NORETRY to batch_gfp actually prevent the batch charge
+>from retrying?
 
-Let's allocate the batch as usual and charge it afterwards with one
-obj_cgroup_charge().
+The comment needs updating, but the code is correct. I'll do that in v2.
 
-The batch charge reclaims if it has to (and may try once more after
-draining the stocks), but it doesn't call the OOM killer or force the
-charge. When it fails, the pages are charged one at a time with the
-caller's gfp instead, as they are now. Those that still can't be charged
-are freed.
+>Does charging the entire batch in one obj_cgroup_charge() call bypass both
+>per-CPU charge stocks for batches of 50 or more pages?
 
-So that is to say a cgroup that is at its limit with nothing to reclaim
-sees the same OOM and throttling semantics as before.
+It does, but these requests get one page per call right now, and one trip
+to the page counters for a whole batch is still a lot cheaper than that.
+Here are accounted pages being allocated and freed in a four level deep
+cgroup, by one task and by two tasks on different CPUs (the guest only has
+two), in ns/page:
 
-A couple of things worth noting:
+               one task       two tasks
+    pages  before  after  before  after
+       32     140     42     141     42
+       50     161     45     160     50
+       64     164     45     162     48
+      100     175     43     176     47
+      512     270     42     270     46
 
-1. Since the pages are allocated before they are charged, an accounted
-   request gets at most 2M of pages per call. That bounds what a caller
-   can hold before its cgroup is charged for it. It also keeps callers
-   that were held to one page per call from now dilly dallying under the
-   pcp lock.
-2. The pages to charge have to be next to each other in the array.
+>Can objcg be freed while obj_cgroup_charge() blocks, leading to a
+>use-after-free or NULL pointer dereference in obj_cgroup_get_many()?
 
-Here are numbers with gcc 16.2.1 on an i9-14900HX in a four level deep
-cgroup. The splice rows have a test patch that makes copy_splice_read()
-pass __GFP_ACCOUNT and top up a short batch one page at a time:
+This isn't new in this patch. __memcg_kmem_charge_page() and
+__memcg_slab_post_alloc_hook() also take their reference on the objcg from
+current_obj_cgroup() only after a charge that can sleep, so if this can
+happen, let's fix it for all of them in another series.
 
-                                           before  after  not charged
-    16 pages allocated and freed, ns/page     139     46           37
-    splice through a 64K pipe, MiB/s        22408  27895        29520
-    same in the root cgroup, MiB/s          24921  29589        29613
+(I also couldn't get it to happen under KASAN, but I digress.)
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
-v2:
+>Should BULK_ACCOUNT_MAX_PAGES scale with PAGE_SIZE rather than being fixed
+>at 512 pages?
 
-- Cap accounted requests at 2M instead of 512 pages (Sashiko)
-- Fix what the changelog says about the batch charge retrying (Sashiko)
-- Rebase onto v2 of the memcg series and measure again
+Oh yes, I'll do that.
 
-v1 at https://lore.kernel.org/r/6343f6e1254d75be39b27e612af5845b4a951ad5.1796704193.git.chris@chrisdown.name
+>Does routing __GFP_ACCOUNT callers into the pcp_spin_trylock() loop cause
+>long preemption-off stalls when pages are zeroed inside prep_new_page()?
 
-This is based on mm-new with v2 of "memcg: speed up
-memcg_kmem_charge_page() and friends" [0] applied, and the numbers above
-were measured on it. That series charges kmem pages through the objcg
-stock and lets the stock hold whole pages.
-
-[0]: https://lore.kernel.org/r/cover.1796765403.git.chris@chrisdown.name
-
- include/linux/memcontrol.h |  9 +++++++++
- mm/memcontrol.c            | 41 ++++++++++++++++++++++++++++++++++++++
- mm/page_alloc.c            | 28 ++++++++++++++++++++++----
- 3 files changed, 74 insertions(+), 4 deletions(-)
-
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index c0833d853da1..d818fbdb7776 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -1800,6 +1800,8 @@ static inline int shrinker_id(struct shrinker *shrinker)
- bool mem_cgroup_kmem_disabled(void);
- int __memcg_kmem_charge_page(struct page *page, gfp_t gfp, int order);
- void __memcg_kmem_uncharge_page(struct page *page, int order);
-+unsigned int __memcg_kmem_charge_bulk(struct page **pages,
-+				      unsigned int nr_pages, gfp_t gfp);
- 
- /*
-  * The returned objcg pointer is safe to use without additional
-@@ -1899,6 +1901,13 @@ static inline void __memcg_kmem_uncharge_page(struct page *page, int order)
- {
- }
- 
-+static inline unsigned int __memcg_kmem_charge_bulk(struct page **pages,
-+						    unsigned int nr_pages,
-+						    gfp_t gfp)
-+{
-+	return nr_pages;
-+}
-+
- static inline struct obj_cgroup *get_obj_cgroup_from_folio(const struct folio *folio)
- {
- 	return NULL;
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 5b6e9138c2e6..e37e317c5995 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -3385,6 +3385,47 @@ void __memcg_kmem_uncharge_page(struct page *page, int order)
- 	obj_cgroup_put(objcg);
- }
- 
-+/**
-+ * __memcg_kmem_charge_bulk: charge an array of order-0 kmem pages
-+ * @pages: pages to charge
-+ * @nr_pages: number of pages in @pages
-+ * @gfp: reclaim mode
-+ *
-+ * Returns the number of pages that were charged, counted from the start of
-+ * @pages. The caller has to free the rest.
-+ */
-+unsigned int __memcg_kmem_charge_bulk(struct page **pages,
-+				      unsigned int nr_pages, gfp_t gfp)
-+{
-+	gfp_t batch_gfp = (gfp & ~(__GFP_NOFAIL | __GFP_HIGH)) | __GFP_NORETRY;
-+	struct obj_cgroup *objcg;
-+	unsigned int i;
-+
-+	objcg = current_obj_cgroup();
-+	if (!objcg || obj_cgroup_is_root(objcg))
-+		return nr_pages;
-+
-+	/* The objcg stock takes the number of bytes as an unsigned int */
-+	if (nr_pages <= UINT_MAX >> PAGE_SHIFT &&
-+	    !obj_cgroup_charge(objcg, batch_gfp, nr_pages << PAGE_SHIFT)) {
-+		obj_cgroup_get_many(objcg, nr_pages);
-+		for (i = 0; i < nr_pages; i++)
-+			page_set_objcg(pages[i], objcg);
-+		return nr_pages;
-+	}
-+
-+	/*
-+	 * Mimic the way retries, OOM kills, forced charges, etc work for single
-+	 * pages
-+	 */
-+	for (i = 0; i < nr_pages; i++) {
-+		if (__memcg_kmem_charge_page(pages[i], gfp, 0))
-+			break;
-+	}
-+
-+	return i;
-+}
-+
- static struct obj_stock_pcp *trylock_stock(void)
- {
- 	if (local_trylock(&obj_stock.lock))
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index aa1ed599c7c6..1009dc4c502b 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5187,6 +5187,12 @@ static inline bool prepare_alloc_pages(gfp_t gfp_mask, unsigned int order,
- 	return true;
- }
- 
-+/*
-+ * A __GFP_ACCOUNT batch is allocated under the pcp lock and only charged once
-+ * it is complete, so it can't be arbitrarily large.
-+ */
-+#define BULK_ACCOUNT_MAX_PAGES	(SZ_2M >> PAGE_SHIFT)
-+
- /*
-  * __alloc_pages_bulk - Allocate a number of order-0 pages to an array
-  * @gfp: GFP flags for the allocation
-@@ -5222,6 +5228,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
- 	unsigned int zonelist_iter_cookie;
- 	int nr_populated = 0, nr_account = 0;
-+	bool charge;
- 
- 	/*
- 	 * Skip populated array elements to determine if any pages need
-@@ -5238,10 +5245,6 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 	if (unlikely(nr_pages - nr_populated == 0))
- 		goto out;
- 
--	/* Bulk allocator does not support memcg accounting. */
--	if (memcg_kmem_online() && (gfp & __GFP_ACCOUNT))
--		goto failed;
--
- 	/* Use the single page allocator for one page. */
- 	if (nr_pages - nr_populated == 1)
- 		goto failed;
-@@ -5261,6 +5264,10 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
- 	gfp &= gfp_allowed_mask;
- 	gfp = current_gfp_context(gfp);
-+	charge = memcg_kmem_online() && (gfp & __GFP_ACCOUNT);
-+	if (charge)
-+		nr_pages = nr_populated + min(nr_pages - nr_populated,
-+					      BULK_ACCOUNT_MAX_PAGES);
- 	zonelist_iter_cookie = zonelist_iter_sample();
- 	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
- 		goto out;
-@@ -5326,6 +5333,9 @@ retry_this_zone:
- 
- 		/* Skip existing pages */
- 		if (page_array[nr_populated]) {
-+			/* The pages to charge have to be next to each other */
-+			if (charge && nr_account)
-+				break;
- 			nr_populated++;
- 			continue;
- 		}
-@@ -5354,6 +5364,16 @@ retry_this_zone:
- 	__count_zid_vm_events(PGALLOC, zone_idx(zone), nr_account);
- 	zone_statistics(preferred_zone, zone, nr_account);
- 
-+	if (charge) {
-+		struct page **batch = page_array + nr_populated - nr_account;
-+		int nr_charged = __memcg_kmem_charge_bulk(batch, nr_account, gfp);
-+
-+		while (nr_account-- > nr_charged) {
-+			__free_page(page_array[--nr_populated]);
-+			page_array[nr_populated] = NULL;
-+		}
-+	}
-+
- out:
- 	return nr_populated;
- 
-
-base-commit: 5de611897f30f5c33d3bc62b67a5c51c225917b4
-prerequisite-patch-id: 213e8c8c84b6de5e90657657d822dff57955777c
-prerequisite-patch-id: 1a0f825ce22d567d33d0ec09ede4d81455038425
-prerequisite-patch-id: b79457852cd4d83ad0370eed3afdf388ec528387
-prerequisite-patch-id: 8c6cc69c3aa5b9829abe2580a53c899af6690acb
--- 
-2.56.1
-
+That's what the cap is there for. Requests without __GFP_ACCOUNT are zeroed
+under the lock as well, with no cap at all. A call for 512 pages with
+__GFP_ZERO takes about 60 us here whether it's accounted or not. Preparing
+the pages after the unlock would be a change for every bulk request, so if
+we want to do that it's not urgent, and should go in another series anyway.
 
