@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFBDE606A336
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:26:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A641B606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:26:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itaNbEWl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMb1GFWL
 Received: by kanga.kvack.org (Postfix)
-	id B81566B05B0; Tue,  8 Dec 2026 21:26:20 -0500 (EST)
+	id A6F796B05B3; Tue,  8 Dec 2026 21:26:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B587E6B05B3; Tue,  8 Dec 2026 21:26:20 -0500 (EST)
+	id A47646B05BC; Tue,  8 Dec 2026 21:26:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A95846B05BC; Tue,  8 Dec 2026 21:26:20 -0500 (EST)
+	id 984696B05BD; Tue,  8 Dec 2026 21:26:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 7975D6B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:26:20 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 13EBD120299
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:26:20 +0000 (UTC)
-X-FDA: 85522855320.13.3F446F4
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 66D3B6B05B3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:26:23 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 68342402A2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:26:22 +0000 (UTC)
+X-FDA: 85522855404.10.2568FCD
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 681CC140002
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:26:18 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=itaNbEWl;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf29.hostedemail.com (Postfix) with ESMTP id AE359120005
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:26:20 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QMb1GFWL;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796783178;
-	b=fIRR/BPMsA0WOq3T1d+/ehKWUCaNERjvIzRH8ZyRA0T3j6vICZzmUR9Q05rVvpvryCK/nr
-	4Ul+6ta/C5BPnVgCS884BLnIxJVbElbKqoGB9lrGXzhRvExF/lt6NOWRRuTo2jUY2rb/oV
-	x6uMf7+fh+VRuJyq+4wTGn5j1rbk/mg=
+	t=1796783180;
+	b=phMssAJszm/x/K0e+TReq8pHaudoWLRivoRuzYg9T4KiTJWW9/vE/qKJnMYDOcV0MDA0c/
+	raTCbCPABZGaWY3PvVfOdlArv4MBT5l+O8gO04KeV9u+RQPcHeNneRUUbo2+9Z+Nc7HwoU
+	XMIkXGPwyxUEhcSFPGMsMV9/kY0zgL8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796783178;
+	s=arc-20220608; t=1796783180;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=344RKzbxQ8vqUul6R2b613ycq0iQQT5fI29Sgugg9eg=;
-	b=pk933ll9U8zrLMZMlXchyTkN23QNCP0uhezd0JEY/qemh1UPDnxI0Pq2bpbDtWCV0ELC96
-	z7gf8pZA04LJaYWv7h5WTBtnPoWP/0O/UXwP2u0qjUjGK/lj7RKTThkk+ekWiKOYfudMxc
-	IrE3gCvygeB72zypQrufv6YRBiTteOw=
+	bh=qW8i9AkyWq4idwdyXAEq5vp0j8uPM9CjsEhmRwF5gfo=;
+	b=6tn0Hmv+7y2ttpoVAROtSmP2mipVQrQ+6Wt/iqCoUBi3fovaA69vkHe/BjUeTwrDrvMpsU
+	37X/5EjL10J8NhVwbCUlQ8fK013G8+mvRtxbrmKUxUnLjxuCSGF+F58vBTlahDkZj/c7Yp
+	5Hl7uPnrvmKyJFsfCwkXdR91suYo6p4=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=itaNbEWl;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QMb1GFWL;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DE64345026;
-	Wed,  9 Dec 2026 02:26:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51D071F00A04;
-	Wed,  9 Dec 2026 02:26:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id ED07E44771;
+	Wed,  9 Dec 2026 02:26:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419531F0092B;
+	Wed,  9 Dec 2026 02:26:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796783176;
-	bh=344RKzbxQ8vqUul6R2b613ycq0iQQT5fI29Sgugg9eg=;
+	s=k20260515; t=1796783179;
+	bh=qW8i9AkyWq4idwdyXAEq5vp0j8uPM9CjsEhmRwF5gfo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=itaNbEWl2+IumoeeBg9yuSRUQYKnZ4iRYQFkBttVs4fK/G7DqSE0drH7BrNLfVdq5
-	 /VUJ9mnsI5EuZHZGiTr4998ZbrY/6LjuSezvD7EzUOHY/AcowFFW1hTCUMbg2koHvM
-	 +lBsrspuRRcEYvE+cHgXHuFjV7ZPoZwbImmciaARJwS29pOnMFHdTpCu4ZcnisM23F
-	 k43u7GdpS9rUauUcHcZophVH9tJQy63Zt/2EK+1zd5jgCXtzklKvhv/UhFrwSfQTch
-	 xWgWijUZRl3FgeYnnfaoLQCx8q6PnVBtf683OtRVKgh3nrygUD4dwjuLa2V6uJ1PNR
-	 yLuFZEQI03HgQ==
-Message-ID: <sashiko-outbox-257858@kernel.org>
+	b=QMb1GFWLBaMK8QghlhUP8fnGZ3E7vcoa6oALARoRo0/08vNAtu3qoR1GWRRbE+uSH
+	 uB/BXaFW6nbV1PxLNpegRtqlQyjCwOP4gUzLrvjGDJlVZvWHgL4Vm48nH4uB0+/Mnb
+	 mLbuF4/ZmTmG/bMVnPD1GIwFTZ3bXZNwRC4bk0RWqOP4jhs8Vgaqt4F6MU3MvODoO0
+	 cfUSZoIXi/NRF0DfF4h+JccICGjKUjPNsTeFJxoDQEmqlxYV4x7xjy7DBQnMlnb9zC
+	 8h7MXdHKX9lOSH/hBHSgIGVDGbh5ZtVRNbJrFymZduvB9SOsTs6hp1UNI+22Z5VRXl
+	 kD8FDcENG/Lbg==
+Message-ID: <sashiko-outbox-257863@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 09/33] mm/hugetlb: free surplus folios of other nodes
- on free
+Subject: Re: [PATCH v3 14/33] hugetlbfs: don't zero poisoned pages in a hole
+ punch
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Muchun
  Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@kernel.org>, "Andrew
@@ -97,26 +97,26 @@ To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Muchun
 Cc: linux-mm@kvack.org, "Gerd Hoffmann" <kraxel@redhat.com>, "Johannes
  Weiner" <hannes@cmpxchg.org>, "Chris Mason" <mason@kernel.org>, "Jiaqi Yan" <jiaqiyan@google.com>, "Jose
  A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-9-c58829b0625c@kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-9-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 02:26:13 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 681CC140002
+Date: Wed, 09 Dec 2026 02:26:16 +0000
 X-Rspam-User:
-X-Stat-Signature: f1xenn9ss8373m14a3p5ddzijngfsrbn
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: AE359120005
+X-Stat-Signature: boymq8596bjgqxyjf8tzj5bcby1wo9iq
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796783178-66573
-X-HE-Meta: U2FsdGVkX18NlG/YFsg9iVc8uVxW6N4VjeexBQrz/UHtSONTCPDgmovq58PehNFFpwynVXbetvqzCFLry6HESiHBLJvGjLVNvOsGG5wPtQloJAw3Z41Uvyy/a2qFheYqEm87Vkd9D2vIPaFX8o5H/5blmkpG7FAdfO8wgcuEexicPJrdSVYTNML2dftpnHxmJ4McInEeOQKTteqIPRMpzfDt6ESZWxIcFleV7R6DYIWRbkNq3Eo+tvkfNq7ws81SCiVzBG+IcoUFsKG4D91b+JSB9PsCmezAlwv41ILcVilXh+4bZuomuwIJachVQRB1nOAiZ6gr61TB0R7eGRNr9hDZBuTgh0uM7CGzAuNvBPRyFIQNuPiJljABIU9EEMJQRUAwiXApqIzC+KK7as7IoHviPNJL8P703WPoa/dV1bJo4T6gIrvdt3teZbXH6ZvMPYRGZ87ujkeCPadCK9kB32XP/2PTbTy1fhC3C6eYQJXxOM+T9SMHpSIasfRNAPwEUo16OCybI/bjzMsKrcQtI9+53IpX4VvICfpwo61BfFlWlrvludzfMTVpMd/k3LGfjmP2/gjSWTBGPaUr713sSbfWWjd0pou08iITaUetiRScMYwYfbJVMTrXqQyN52tpXaPv/XpaCiqfyT7T8zzj9zxdjJvM9h6VBQeroGBvlCUOAo/Qf2RG1pK2T0i6KcU2/4Bz51WMTZdKnmZtihz7xr5ceYZDTBWTv2PrOLX1GN1pOCM9ogfE6pmPSq/YoB10j3blW3pVKlX4Hzza/5izZZecRbPbdepNG7bXqF4DhUgZrECD0TDxPRDVN2smJgZ7rI1FqNPnp+7LGing9QUNDwrqYpvmsnXuqIjl1ouq7SJGinFS6r0OZE/72YUyDXeizD90FqTyuptb2sKPygK2SpUaVDgJ9REIVkH9bGaI9Q5Dxqg+WJ3WmX7hnckqyyJRAKfwNAZIa8qGoIOg9ti
- jNSDCJB2
- FSJBv2e3pt4LM9BLHhHVqOWJgGMUPIC6fJIa54H4xLBPojEk7RAijE8CqqZHlJmQhczdakWiaPo3AavfxvSHtZHOvGrxAnW0LXNfl1h5zSw86fOjFx/PhUa/Ps231F5V3JbR6+s4CnxpwYg0QABHRezTk7/R+Wbgn0k4S6Wk57abai6wqyK6efdKDj7eo5MHZ8mb4pzQuqvlS6Un5lBpwJlaR+0mF6DU8Hfg/PGsavvU4THoQ4W+A7a1MDKfXA87Rx5jZ9lIaeer40BVh/wfaj7B/02S/z3X6bNXB8DngLIL6ApmxOOfPiFyJCqvBulFa5ebxm2ecMmHdBkvrGZBK5F8rulukcWMZ8pPcqJlHZMYdBMAPU6i/n3cpnRe0rh2a28mqQlr8M+sV5fCvR3+NwBZi/LZ/MkS34XcxDAVChQy8PX6HpOuy90AUK+jtWmEpaMA9TTvR9RFmzY8L6IpLyHssuIufd/EGL3H5d9RErWVzu7SQFzDMqeYfj4FWzJaKRoTphNdfESOHIJ3HBZezJ4998prnl7OnuSmtUT64ews87gxdM7CsBgiWyVjhsUAB5s5DubtObCJuryY3uYj1ltFFncNeImg6pNAf3QrmMWxzZfTNamkZ9KpISYj9aA9OMEa0GAGCXW9VhvZTzHcql4a9ZXn/0d6HvplxWAy6v4b1K+ZRy1uZqmgcBVdyx0Aq2/QPhnPeWYSFIiUGlTSIaPZ31srcBUmg/ArqrYVvyXdEPyHhE92mnT4Qb1GJqYZydycONLj0f/R3NAQtjoPAZjLZGJ8cQ0DuNDbNWVqv/4llXFEzkKP9TXs14vLShX598B0rN52PiXH27yxue1NzZJIawufWfejE74IbgMlhIBdVrHpCia3iR6YwudZgwx00Huap
+X-HE-Tag: 1796783180-792037
+X-HE-Meta: U2FsdGVkX19wdLKA2IyZ/abK5A8J27xWRlXCgD0X6hfsxYbBZNclwebQqcgChheg1hRNRML5TDhLbO/61SWvR0WKGwKyw+zcHNl51l1uLnFiRE6Jgi3dzQtz8ESUI5rj7uDifEKUA95voWea76VhHqP9GQqp7kiK5O9ZrEx2/2bOumRLcmWARwbPUzl+7UTAAeY4ZH7jBrsAhlzWVROKe2YfKlO/ZiW7G35RD5lxmO5jVeOzK4LWSCH7GYWtnvVSrH3Z+RYgNLCAaqyfg+H7+fAwlI9UG8Wp8QwXtUziHvyCPzmJxU8t0YVzBoZTlhfQrhMhpVHDJY2Go+HA7E2Mkf0ocmCseUhgwn9n5s6NFtMuc5qTXG1YjHyz+PI0STRg6yjj94pAvb//l3KmaZlbx8WucRxiauxEVIdOCjYtyTVHpsZC2wJ3UorH4ZaNyH1Tunyxeeon6ir696pyjFk2zaBAhnt8sAmiBG/qlMwaKRErJGEzlkuqsJJOEQHtQq9Qa6YxqFQQLjilnQLlmO8daADGK3bel6HXzmFZlT+VVxpi5sqP8c4CWqo6eJvp33HzrFpRYqCvT54EJJD85W3POMiJj21agYhB5XkKi5iVhZD3Qqiw9JBnqDjJ/lT5tVaJqHw7SrGvWlPL/xBIzkL+10Wofqt1RWQPTGZyijAgIDJjQqDXbfaxK0KY4iKhWvtX9c8ySDhy7q2RxFWVSQJxPoAcS6o1ymzjuqvs3sH1FseRzexUIVGOV+Do4j/vWBLt9HjHztDH144H0l1twUyt1F8tfvzON8ONMcfXRoPd5GabFY1yQeKCbpTFxu8qb+PE7eFBsqVt0XlVXqJ1Oh++EXDCQSN/2nDcyaguxtCLoyj2N/USs0zgTuVI6LJWfkVb6ghqf1eiWWu7cdxhBs3jI6MvZVdSFmavutin6zi8reGaB1qCWYLUNEw7Ym2+W1qNjiuS6Fg3/DCepies3cX
+ P4NxPoXs
+ Bp4mMSTqKPx/5z2TJWoqu4EV4AtZcD79PNEVQ+VgDj1m0j6YzppiDWHKiRbi73FOK16oW+peol5bTgDYLJrsukYlq5RDIVP+aJs4wM5zLTKYiUgscfkvglf3XNRv8xYIvaBOJYTGebxvDqohCVYnyj0kH0O6+WfCDVXgITfmYcFATjnoY/o+Dz+J8iv94AXEDB9OBafMegwtF6mQyPwEa4WanQhwhJSLs1uHWO7kuBSdXMQAjpd8ddkfva+16Y1giW4Ifl2BZ7pBZxvRukaPgis2x2c8+VGGdHF0vOpEQTB93ulw5Z67bqAikist6L0QvQTxc6TtyKF+S8upqd8WY648cWGWfvsLBJnN7Hpw/4t1bUuYb7+P/wdU2ntRYjoQ1k0xzQP2m2Oif18ln8RZOdT+lU5ZfRwpA1JC91c7nsvjbEbnW02D40lkTKrfAsZ2Obbcc7QPvb21IHoY+9FRhRYEtoYJmoZVBcpQmASGsguBgiRTmrWPsKpWwmL/JX41uuKgG+CSNA0ImIZD3qea6iDVuxbc7JWWbBhVVY9FlcqiGCfJkL1m81YmYeWiScWY8d1qgmYAPCxOP/hk8KIOirYNt94gLLatbt4ccNr9M2obYELVD2oophAVGRbKzZrlxvyf3LctYgNNeyebYM7BRiqK1y1hckkOxNIg6Cdjtyr5bsTRwOt+y6J07+FciKDx3Dtf9rk8R6lmdiMkC+odfZp7IZTfGrckGZBnX0R3pumNGrA4pieEDn0i+lgPd9URXA0HAMWE9bYGzpg9sXC5CBYF1UzTnMK3eRfEB9gcAZ0IwDpaY0oYQEjCqFks8gQcQKbAgkvX7Y0h5rATSiuNj2wsttxlPZhNL2mK1pLYAY2dz7Z++5X3pmqI6kxyT/dHv50zT
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,94 +125,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: repeated O(N_nodes) scan in free_huge_folio() under
-  hugetlb_lock
-- [Medium] mm/hugetlb: free_huge_folio() only checks head pageblock for
-  isolation
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hugetlbfs: hugetlbfs_punch_hole() returns 0 after skipping
+  poisoned zeroing
 --
 
-commit 77d1b4bbad5642ce36bbe3044f0929a8959ccb66
+commit 10e594970336fba5e54c0460340f4363d308515f
 Author: David Hildenbrand (Arm) <david@kernel.org>
 
-mm/hugetlb: free surplus folios of other nodes on free
+hugetlbfs: don't zero poisoned pages in a hole punch
 
-This commit updates free_huge_folio() to free a surplus hugetlb folio from
-another NUMA node when keeping a folio on a node without surplus folios, as
-long as global free folios exceed reservations and the kept folio is usable.
+This commit skips calling folio_zero_segment() in
+hugetlbfs_zero_partial_page() when the target hugetlb folio has
+PG_hwpoison set.
 
-> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-> index 662cb87fe740a..3a6b1af3f5c75 100644
-> --- a/mm/hugetlb.c
-> +++ b/mm/hugetlb.c
-
-[ ... ]
-
-> @@ -1815,19 +1818,40 @@ void free_huge_folio(struct folio *folio)
-
-[ ... ]
-
-> +	/*
-> +	 * This is not a surplus folio on this node, but we might have surplus
-> +	 * folios on other nodes that are no longer required, as reservations
-> +	 * are global and surplus folios are per node. So free another folio
-> +	 * instead.
-> +	 *
-> +	 * Don't do that if this folio cannot be allocated, because it is
-> +	 * hwpoisoned or in an isolated pageblock: we would replace a usable
-> +	 * free folio by an unusable one.
-> +	 */
-> +	if (h->surplus_huge_pages && !folio_test_hwpoison(folio) &&
-> +	    !is_migrate_isolate_page(&folio->page) &&
-> +	    h->free_huge_pages > h->resv_huge_pages)
-> +		surplus_folio =3D remove_pool_hugetlb_folio(h, &node_states[N_MEMORY],
-> +							  /* acct_surplus=3D */ true);
+> diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+> index 8ac8925d7ad8b..dd0cc0384a181 100644
+> --- a/fs/hugetlbfs/inode.c
+> +++ b/fs/hugetlbfs/inode.c
+> @@ -656,7 +656,8 @@ static void hugetlbfs_zero_partial_page(struct hstate=
+ *h,
+>  	if (!end)
+>  		end =3D huge_page_size(h);
+> =20
+> -	folio_zero_segment(folio, (size_t)start, (size_t)end);
+> +	if (!folio_test_hwpoison(folio))
+> +		folio_zero_segment(folio, (size_t)start, (size_t)end);
+> =20
+>  	folio_unlock(folio);
+>  	folio_put(folio);
 
 [Severity: Medium]
-Can this trigger a repeated scan of all memory nodes under hugetlb_lock when
-other nodes only hold in-use surplus folios?
+Should hugetlbfs_zero_partial_page() return -EIO here so
+hugetlbfs_punch_hole() does not silently report success when zeroing is
+skipped?
 
-When another node has an in-use surplus folio with an empty freelist, and
-h->free_huge_pages > h->resv_huge_pages, every persistent folio freed on a
-non-surplus node calls remove_pool_hugetlb_folio().  That scans every node =
-in
-node_states[N_MEMORY] under the IRQ-disabled hugetlb_lock and returns NULL.
+PG_hwpoison is set on the folio head whenever any single subpage is
+poisoned, so skipping folio_zero_segment() leaves healthy subpages in the
+punched range with stale data.
 
-During bulk teardown via folios_put_refs() (such as munmap()), this repeats
-the futile scan for every freed folio, inflating hugetlb_lock hold time and
-contention.
+A later pread() through hugetlbfs_read_iter() -> adjust_range_hwpoison()
+scans from offset / PAGE_SIZE and copies healthy subpages before or after
+the poisoned subpage to userspace, exposing unzeroed bytes after a
+successful FALLOC_FL_PUNCH_HOLE.
 
-Also, is_migrate_isolate_page() runs before
-h->free_huge_pages > h->resv_huge_pages, so the out-of-line
-get_pfnblock_migratetype() lookup under CONFIG_MEMORY_ISOLATION happens even
-when there are no excess free folios.
-
-Checking h->free_huge_pages > h->resv_huge_pages first and tracking whether
-any node has free surplus folios under hugetlb_lock would keep this O(1).
-
-[Severity: Medium]
-Does checking only is_migrate_isolate_page(&folio->page) miss isolated tail
-pageblocks of a gigantic hugetlb folio?
-
-When offline_pages() offlines a non-head memory block overlapping tail pages
-of a gigantic folio on a node with no surplus folios,
-start_isolate_page_range() marks only those tail pageblocks as
-MIGRATE_ISOLATE while leaving the head pageblock non-isolated.
-
-If that folio is then freed while another node holds a free surplus gigantic
-folio backing a global reservation, free_huge_folio() frees the other node's
-surplus folio and drops available_huge_pages(h) to zero.
-
-offline_pages() then calls dissolve_free_hugetlb_folios() ->
-dissolve_free_hugetlb_folio(), which fails with -EBUSY because
-available_huge_pages(h) is zero, aborting memory offlining.
-
-Checking all pageblocks spanned by folio when
-folio_order(folio) > pageblock_order would prevent freeing the other node's
-surplus folio in this case.
+Returning -EIO from hugetlbfs_zero_partial_page() and propagating it out
+of hugetlbfs_punch_hole() would avoid breaking the hole-punch zeroing
+contract and match hugetlbfs_read_iter().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-hugetlb_fi=
-xes_2-v3-0-c58829b0625c@kernel.org?part=3D9
+xes_2-v3-0-c58829b0625c@kernel.org?part=3D14
 
