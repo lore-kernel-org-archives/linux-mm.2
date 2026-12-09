@@ -1,108 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 40D9B606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 21:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EFF91606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 21:25:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6QPwDd7
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=euE86cq8
 Received: by kanga.kvack.org (Postfix)
-	id 5AAAC6B05B2; Wed,  9 Dec 2026 16:23:35 -0500 (EST)
+	id 057046B05BB; Wed,  9 Dec 2026 16:25:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5821A6B05B3; Wed,  9 Dec 2026 16:23:35 -0500 (EST)
+	id 02E426B05BC; Wed,  9 Dec 2026 16:25:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4979C6B05BB; Wed,  9 Dec 2026 16:23:35 -0500 (EST)
+	id EAE696B05BD; Wed,  9 Dec 2026 16:25:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2D2DD6B05B2
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:23:35 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id A3E7740569
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:23:34 +0000 (UTC)
-X-FDA: 85525721148.26.A4882F9
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id AACDF40003
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:23:32 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m6QPwDd7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id BCD506B05BB
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:25:14 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 423EE160160
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:25:14 +0000 (UTC)
+X-FDA: 85525725348.10.6A253B3
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 48A0880007
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:25:12 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=euE86cq8;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf02.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.170 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796851412;
-	b=F9dh3HGnozsa/ruyDwwLhlgtMXQSRzIHtn5HtHfQagcx0QYDO3/uWnO5amD0oJcVcXlCUR
-	61nRKiwSh079rrpcVzSMwoQ9Z3NveEATZPckGXlzfd4SS2uYYQaEU1RFy82FxUKxyZOv/g
-	AX4LGmOJ0I9OtY5Exrgkxmef1ybeBRQ=
+	t=1796851512;
+	b=TMopCF0psJB4jDJXnkEtxl4jQSmRpcIc9snIBu+7+KOX+BxIGhpXftOkSneg9TkpiQr4Dq
+	Xd1BbTSWSdZrFx67dp9Ox1srOCKyBcyagk0ZzTDXOWm3pxBWtbiDEqH4GsQEzM3qKJ9JWl
+	3L6R02zt4XZEHIesTGJNOqwslE26Xms=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796851412;
+	s=arc-20220608; t=1796851512;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9eCpG+uhZVlh/MNwV2RgT7MRs05o9jQBaDUU8EYN9Vs=;
-	b=cgIXJqunl1su/USDijOVTHIB3GchnWMuNth5IWxrmNOVEFCSa5xsxY0FGslyo8X/IjVIUu
-	auBPWwlCAhtv6ygyPJ+nA12BnZJCSaXyIf4mzV/eyg5td5aa5YuJldjyaGdxUXLw8khvUC
-	WszZ9bHT50BSnWd6FRZk4en/MKb9Zl0=
+	bh=1iOkD42AHGZUG4vlBt1YaexkW7wGkecHdfYuxCZ7wmo=;
+	b=HN+dL4bkJL7N9tDlN1oJaQ4lsUwSivAfwMEALI5nIwGvP60WvswD3hmm61WiJw+6F+Uaa6
+	xg79kc2+/MDdoKblLsVVXinNCqy7nuvrO0m2OyQs96nHhdZwhdUY6O/wMZ0OhdXguqDP6y
+	TGGtTi2AgSd/7oDM1bAu6coQT8TyRjw=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m6QPwDd7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CE597412BD
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:23:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11021F00A11
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:23:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796851411;
-	bh=9eCpG+uhZVlh/MNwV2RgT7MRs05o9jQBaDUU8EYN9Vs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=m6QPwDd7T3jgaWjuOAIc1yWkzT3A+zft/eKbADrVgBijr+uJ/BZOyYRYJkknedqte
-	 spb3gjO4tSYbEVXbjzwIvqxwnU7RTHbPx/vRppZybd8xr/N7nHV73SkttfJPcgzF5g
-	 LX1QMyu98YpZFIzWNhFAWiwdPzjeavIZrxbpOg01JBdainAAYETiPHjgZGM+GtWCga
-	 OLka5VKScS1pwbM7GMoqD8CsC4b5OffGBkFuNlQ1wKjGEEEhLBoNPYl+tyyo/VfWqq
-	 ox8uJuAq+RE2MF1WOv767d56dczjrY8nQE0j0yeSL6KXJqdzT02dzIh3Jdm8DnVoZ4
-	 Asmsb0wk9ynBA==
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94999a08973so137292885a.0
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 13:23:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHeVhFKhkRaul8ASQ3uA+PZBcb8KcIFG5JXnWToyLpJJDrftfPSfPKDH5CK+aLLDB41nLXGL5C34w==@kvack.org
-X-Gm-Message-State: APuU4Z/Vjhu+21A2C4csr+fWudFXy3KishOG3xYLW1kqFwgDdBtl3jeW
-	ATqIcpcq0mScyVFJ1hraBStHdNrHCapR3/x3HocqgmJhOK7kxD7vXO0WueYQBbk1lwpZmiPQw7r
-	50zvYClJp+rH/lnvCBifA+N6KFQvGzpA=
-X-Received: by 2002:a05:620a:4153:b0:93f:1936:b229 with SMTP id
- af79cd13be357-94ac2eb6aa3mr749074685a.77.1796851411106; Wed, 09 Dec 2026
- 13:23:31 -0800 (PST)
+	imf02.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=euE86cq8;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf02.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.170 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b0d126f631so13493357b3.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 13:25:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796851511; x=1797456311; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1iOkD42AHGZUG4vlBt1YaexkW7wGkecHdfYuxCZ7wmo=;
+        b=euE86cq8+knAdDKWWq8NEZ6EonOPLQZDlftDl5gUmOND8FNGuorLzHEg7HbxS15WCo
+         oRSRQQI4q3tmuO6nEdSuatBwE7bafGt+XzYl/+qW8DsrEPlfUw33DjaqyemLGo4xDF4U
+         p9M3XaOrXgqb5DFGezK1jKLcKND9ww48v7rW8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796851511; x=1797456311;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1iOkD42AHGZUG4vlBt1YaexkW7wGkecHdfYuxCZ7wmo=;
+        b=j0OluFSMaZWxuowWe5tn25/ZOivwq58ZrBKclk8knu+XmZpMubORYnOmLasONEgx+P
+         xbK9VOUGdHGP4aJfRxszVnY2AWUlZBwKhAEhfepuZVZWngw/kTlJkziywHfFYd0YXjJ1
+         4t4xSDtYcY7MAB79PYUmVXfGJ7Kufdoe3GjYRo0X8CakzzR+Rx4c8FhuGPpdt3PNU2CL
+         Rwz9rvzsuNlJqo3suPG2D5pPnFlyL7B1PqBhTnJogh5YomY7sVO4JVuNlGCvy4FI9umZ
+         Q8Y6OhKJLzkKY+l5z3eGmxuGQQefi0tP+I5bYMsVRazKG7KtazZcSi5ybaFU6aax/XaB
+         l8lw==
+X-Forwarded-Encrypted: i=1; AL+hErG6a3M5GbFyIEvAwir/qkVoStReC1BMkzJU59DzpE8dmtKi73Pds/MNKRojUgFcqR5wvEgSLrXNgA==@kvack.org
+X-Gm-Message-State: APuU4Z/vWeqJpWzf1i+4V6Yo90oCsBdT3Z0V1uIxygE8GyP14ApxljeG
+	NmQBU9OJlgM80Emls1vNFjviieGTBVgK1OuS/FL1XINdWNo5K9W8tI5ALPfuYo1lHAA=
+X-Gm-Gg: AZFdTZfFRq0ufOO6cW7at+FApYBn1kxSLQLu2klGfDIpAkIm8lBeCruGKWvPdhKV0TE
+	2QsFInI5dscMDLqe+HEVE4jhJZU5g19UrqqZhs5bKou25Ygs7XWBQob4P+pFnQOgAo2H0x+xKuu
+	t3VSw3wPMLFG4lhW2fMEYxwzN8TGHiPywSf9Hp7UpQqICE6NS/gSKp98mj6RobNXja2rBf2E0fg
+	xdbSmNfRAaANABPvCk8e0UEdq1x5DdO1euuAAduim8NUEnlHoZ1wp7ETe1AQcYl7r8rogghR+qb
+	Pc7gCNC5v8RwuVCytDFQYAjRgng2s6xYkh7YAK2E5MQPsGkjkXHNKhz3fr0HWZrhJ6IFfo3bjfQ
+	PxMsLa1bGrV9uh35buJfcHoKQS6afgv2TRWsCusGpkpeKWV4HpUnf0lR7x80GEAU8mDJE7Il95V
+	SdqwMFYEw5YETrAn9osYC5Sp/ZfxOP/DJ/77cI+R24n+aXLiMWnAhMquYIw8sGzx7BbDm9yv+K+
+	Xqs2d6n+jcwJU0ZDsUOjIM3bcBTE3AF1/Gnqzlq+7AU9bR+GultHZY01XjMZGvl14M75JQ4OOV5
+	UgKhJOnsdhVTdS6h+72wzJt8BhJL+PswjsvB3b3rwto3ZcKN+QOIOoW8HKUJSfjDag1s9+E8bm6
+	+MJgcEzK4x5xuInTNFmge3D/l3kuMTTwQDGqOV8pAgTBAznXJsBhXVbcx3BJ1tkopHAFT9WXlQ5
+	CjMlLuOwiZJ0fQstGF3kXecxGx4YDFf26TwbiMAyGwu/lRb8Vhvj7yMoMDq2VGI0VTcikwOiHsK
+	7Q8M/3135FaCujS6Ts=
+X-Received: by 2002:a05:690c:81:b0:8b3:5eaf:29fa with SMTP id 00721157ae682-8b735b6d011mr24970397b3.55.1796851511308;
+        Wed, 09 Dec 2026 13:25:11 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364ebe11sm15159057b3.3.2026.12.09.13.25.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 13:25:10 -0800 (PST)
+Date: Wed, 09 Dec 2026 16:25:09 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+ Harry Yoo <harry@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, axboe@kernel.dk,
+ urezki@gmail.com, willy@infradead.org, kernel-team@meta.com, tj@kernel.org,
+ mkoutny@suse.com
+Subject: Re: [PATCH v2] mm: page_alloc: support __GFP_ACCOUNT in the bulk
+ allocator
+In-Reply-To: <sashiko-outbox-259330@kernel.org>
+References: <90c77ebc66d42ed2f9a1a4991409db84bf27f838.1796837105.git.chris@chrisdown.name>
+ <sashiko-outbox-259330@kernel.org>
+Message-ID: <axnHNdDwZG6W_dFv@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com>
- <20261209-mthp_orders_below_swapfile_cluster-v1-2-09af9127b2fd@igalia.com>
-In-Reply-To: <20261209-mthp_orders_below_swapfile_cluster-v1-2-09af9127b2fd@igalia.com>
-From: Barry Song <baohua@kernel.org>
-Date: Thu, 10 Dec 2026 05:23:20 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4zZhqgy8wWsGaXRmVKiMEO+SZJDvSo5uNVdvgsN8ZUfSw@mail.gmail.com>
-X-Gm-Features: Aa3M54py-uWpxpuXUVFLMz4gTEfjl5bpHCAeEYXohq985-4p-6EnmBZBOLJ466c
-Message-ID: <CAGsJ_4zZhqgy8wWsGaXRmVKiMEO+SZJDvSo5uNVdvgsN8ZUfSw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] mm: swap: try lower orders at __swap_cache_alloc_folio
-To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Chuanhua Han <hanchuanhua@oppo.com>, linux-mm@kvack.org, 
-	kernel-dev@igalia.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: a79ocruzz8snztc8pojfrn1pzqxqtqib
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Rspamd-Queue-Id: 48A0880007
+X-Stat-Signature: 1fpurs7dsu6n5ig387d8xsfwehsj37gr
 X-Rspam-User:
-X-Rspamd-Queue-Id: AACDF40003
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796851412-829109
-X-HE-Meta: U2FsdGVkX18uijJgvOYn1B1/j+ACQiHcBGuvuUKDhwZai0Yz9Ek0sQYkchC5V+pu+SOBpomfJnBU9OgefnZ4kKU24UThjWitCR9b1kmeCMmb6N6e1TvmN/wfExcs/hpGiJmuqHkno1yjyT+QhO8k3zD6O1wiDRqy6VlxwYV4EQ0lHjw3kasEMLjjSC+J+Uck/Z+HSJjbMHMPyliIyaS7WiE15ekfXCqQm8PvUt5Cop18gj8Bi+llB8l+u4zQhEMxO2lXWB/MSqxuv1dHRsVPZglhMdeWHSBdsN6eumsRuu2NE15OYzp5FQpZiCq4ofNg9OBE+6KWvrsCfwxe31V4I6buqJbgSkYsHlPRG1EVC3t2azRi6XM+dOPN6u8UXX1D/drvzXFNaS4IimfQj5oJjnCYHtYEoCt+8sCokBzXiGKBhG1kyYQYE2IDj46zpF2JRlo+iSdONkHy1u+4iBdTgt+SJ+Fw+AwAMLywynOrRzvubxovmULHGkROm5XOh/FFNrGV5ITPh81oxQdRcfIkNWK3HLmg8FENAvijPVgFDCFEUCneNRM8+zx9jd1yaGctVbe4yxauo/UKfD5z9mvDa+V3V5VpcDkLg2KgTk/vb+khokNSmFjDeYcG0prdMp1qIaTZ4eY3zPUzTixFxJpnpiOM+M/iLRk+NwCzgL5pwfz3xj7GgdVfhjGMA+pxke7Gs8jPG6y8tPdr/Qu3uBUa0RIEZIg8xQbsTID5XJRpZbCP5ZhMJHVwUzQxW2AYvP46KbpSFk8d6lf1ZBsV4REIdm+eQoy3hB4O8kD+dc6DqJDNKWhyqf2ivVE1NUaEtduHFr5fAB/eD7NvvYfGoztc3yycHtZqHVCGY63gDCZzdjFoLLfOih7jI9JUIvvNx9ZkRJYNbrWs0lT4glNFM6NdrJs6THsnUmDFycgQ3iuLHKsNyfeh7d9lH7G27pyCb1kBgoz8jSpFProEJvU6VKA
- LuVJBuTI
- U7KtzlJBx/dOoOmIdK/zHmgLuXLrDgDpfGP1QuB5s402VUqmhT7L3/WusuJKY1gTrQ9Le110JB3NKWxjz6j8lYCUWflwAjGzuKz5HtWUnfCwmf6m5WrRlBUeRCkKKAAJ4hm73DQqJoE6D9DbocgZqTloH+Tbyzt+m/EERCVCnrZzFjlimYtYb9R8KpagkaMj1Ts8/OBBNGoDAc7AKCX57YXLUhxGTqR6ruYiuMIDOtFiyRysGUq2KdD78F+QTcOZxw84075o/kjuNhxHghA7QihPb+QCb9eORfhuHiE0BWDbb5BVXJ2+3dTe9uy80ZWt4o51NiB4IOo670b0HFSOFEbAHKLxc9FFIpMeyI0lOWHn+TH8BMWb6HNKPgUJxODRXy8eFjDRcyxXuRwGvEVmVgNrLrQrw+1iIn/cv1JRfQdgeftZFNDxB3nyTe7fGWErNwpKFqaODR/rIQ2YXz23g93bS7A7qePf2TDihsTeriHgCQ6FKMDpZQtE56DRvbinXaKrhPxkiRumzk9g3WWfiZXXRm/tu2Sp0OmkzSw8Hbj8l9UBWPDlLghr75XcFYC6Ig9BAhzRd47/F1sKp4Fnj2t4aPb2rCXvjhALUN5eldjoKlpE=
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796851512-131935
+X-HE-Meta: U2FsdGVkX1/ehVlZIIUDcs/7opmsAJ9xlH0CQJvDMnzh+E0gn/jc3oSm8cmY6h/ROFrwsxi++NFsRqd68r2JZ1HSRO55Dad/JrEd1yd5/xUJkDU7cKspVhfOTet2L3oVtDYOPq3jvn30QMhMQgZHvffZVOvIru6W+8PrpLV4WuEMKrffKUa0aeXuL7rpK+NsXwmw6qYc5rFDGXHYIr3/Ej9RtbPZ/4G0nHpB4AZ3wduo4rlPiJQh6/GXS2fj4bbU8zJAxMgNSAEJQ93WJC7pMJzaeTGia8S4YTxmpO3grydmxwUEOjDpIsqFN7qpnUNHIqErHZ3eLhZK2k5LnF3hbilOrxqFZIukl1Rbz37CRoBgV852mp8g9+ajH8FpsWSq6hGV3OKU8MMB1SeSZQ4mQ2CvWVwnmahNvjhWaNoKD0brgvfmsaL8IPce5SUbGKSPF4o25BMstb6HMX9YZSyemCWWiXg1j+W4dKKnNkiGyF2jlrnKm3goBqiL3sHGv8zJqeynSr0zlgWGlIUTOSSXh4874RABpos/ExktN8/q5ysS7uPB/shfB698IYiVMsyjbtUwO6eScq/5fDpIfgVDFsuAZUF89UVeUXRB5GeuKRi0//CZo937k6wHIoCqeOm9H4dSDJKzy4SbOS0Vp7D2K27Mxbts0qj5HyTiGfuZ4ZWklhaJ0Dpr9FscWrfOa55KIED71ebqH47hwpatMkMnYAQT2WPTn3tyiFxBbPyZcivp1mXoM9HFk/cfyLSNuDb4S7ZVUwDj5qHl+WYqPam+toN01QGCMElcHdfrfLUE23G4JCjqeMBsc56vZXPFBEzmEtdN9W1Xm+ASqfbbC9qNaz+nz/gSC9fPJshmOUzTC4GNBwAuX/ioeUVpRfNd+xzqmHit35D4RFr78iPIT2AhvDHmpHEzOhoIgXDujiNZTJ5jjhVnnn796weAZ0Ld5f/IgNugQFEO3iFnEY+5w9/
+ 4LYyhy9C
+ k/0Vu1W/N9SCQYdL1jFIYvym+nLEmACEF0KxJupnWQmqqI6B1p8X+exDxmuUKKFLFKocy9dGWl+f3GqflLeRtdVyvCMthBQIjfDuDNbE9Cbaa1Qq/rsAtRdaDBRrOkHXAK2ZIotktj7XJWFRs4sGOOVlaEto4ysd9jII7qaXg7VpuT28DXgZsHvjhr4FsgUx8Nr4CD8xCnFfuZdL9vTrzo7iZ1bFq6qNkR506j3/9cz2SPVj/zaLqlbh7y86bX6O/1IQns4pxdd+RIqH0SMxOvW1+8N+yOUXcnPmx9V0qlRd4bNTr4bHBtgHfjb/Dj0VKTglks1pk5SpXrRz3Evcuvd+1WperOdG/Adav1zTq/S6ZBpKaX3SqaVhgQBmHqUFmebpGP4ZW2+yi8kim2xP7z9xTXwimy9zucCT42vb2kg9pjshh3ImNnUD0siPOkFUE/OqOYIjAXP2ofUzMd+NENc8sPZDdIrI+69nA4mHB7ZsFRnReRckip0rC/uhyXg0DopFzk3w6K7hin3o+B8aIM4RsPsV/16lHbvRdSKkmVWrnPJvzal8CpGxyDdGO4KhSQqcypzQMAibKyy9W4u958kJ3pLd1e0P9nca6bBAg/+aHEIQajPBRVJjCrjZ2brEMpnKQ00LWe1hK24z02ZfjXsVBnCyMmgYhMEdkjarRGHjuoyJjuMZHWNJn4QH1EywehxuZP+yR6NiAMRIrlZK8dUpvZ3QIoFi5HB1vGeWlBanuhzRmSSgTOyWtLhIE45IPPrce
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,93 +134,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 3:37=E2=80=AFAM Thadeu Lima de Souza Cascardo
-<cascardo@igalia.com> wrote:
->
-> If a folio allocation on swap_cache with order higher than
-> SWAPFILE_CLUSTER is attempted, it will WARN and return EINVAL, which
-> might lead to potential other issues.
->
-> Keep the warning to catch any such requests, but attempt lower orders
-> before returning EINVAL. With that, we still see the WARNING, but the
-> folio allocation might succeed.
->
-> [   51.828467] ------------[ cut here ]------------
-> [   51.828467] !orders || (1UL << order) > SWAPFILE_CLUSTER
-> [   51.828467] WARNING: mm/swap_state.c:551 at __swap_cache_alloc_folio+0=
-x88/0x5c0, CPU#0: swap/49
-> [   51.828467] CPU: 0 UID: 0 PID: 49 Comm: swap Not tainted 7.4.0-rc6 #23=
-9 PREEMPTLAZY
-> [   51.828467] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIO=
-S 1.16.3-debian-1.16.3-2 04/01/2014
-> [   51.828467] EIP: __swap_cache_alloc_folio+0x88/0x5c0
-> [   51.828467] Code: e8 b8 ff ff ff ff 0f bd cf 0f 44 c8 85 ff 74 1a 83 f=
-9 1f 8b 76 2c 0f 87 60 53 de ff b8 01 00 00 00 d3 e0 3d 00 01 00 00 76 50 <=
-0f> 0b be 01 00 00 00 bf ff ff ff ff eb 18 2e 8d b4 26 00 00 000
-> [   51.832762] EAX: 00000200 EBX: 00001200 ECX: 00000009 EDX: dfad4850
-> [   51.832762] ESI: c2744000 EDI: 00000301 EBP: c254de30 ESP: c254ddf8
-> [   51.832762] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010=
-206
-> [   51.832762] CR0: 80050033 CR2: b7200000 CR3: 02572000 CR4: 00000690
-> [   51.832762] Call Trace:
-> [   51.832762]  ? swap_cache_get_folio+0x35/0x1f0
-> [   51.832762]  swapin_sync+0x5b/0xc0
-> [   51.832762]  do_swap_page+0x223/0x12f0
-> [   51.832762]  ? madvise_do_behavior+0x190/0x4f0
-> [   51.832762]  ? folio_add_lru_vma+0x2d/0x70
-> [   51.832762]  handle_mm_fault+0x790/0x16c0
-> [   51.832762]  exc_page_fault+0x35d/0x7b0
-> [   51.832762]  ? __do_fast_syscall_32+0xa8/0x3c0
-> [   51.832762]  ? __common_interrupt+0x44/0xd0
-> [   51.832762]  ? doublefault_shim+0x160/0x160
-> [   51.832762]  handle_exception+0x12f/0x12f
-> [   51.832762] EIP: 0x4f2278
-> [   51.832762] Code: 72 a2 90 90 c9 c3 55 89 e5 56 53 83 ec 10 e8 7f fe f=
-f ff 81 c3 93 2d 00 00 c7 45 f4 00 00 00 00 eb 5d 8b 55 f4 8b 45 08 01 d0 <=
-0f> b6 00 0f be f0 83 7d 10 00 75 33 b9 00 10 00 00 8b 45 f4 997
-> [   51.836781] EAX: b7200000 EBX: 004f4ff4 ECX: 000004c2 EDX: 004c3000
-> [   51.836781] ESI: 0000004c EDI: b7fa5b80 EBP: bff8d558 ESP: bff8d540
-> [   51.836781] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00010=
-286
-> [   51.836781]  ? doublefault_shim+0x160/0x160
-> [   51.836781] ---[ end trace 0000000000000000 ]---
->
-> Fixes: e1e6750df3b4 ("mm, swap: add support for stable large allocation i=
-n swap cache directly")
-> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-> ---
->  mm/swap_state.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/swap_state.c b/mm/swap_state.c
-> index 886b58bea86b..af87707d3cc4 100644
-> --- a/mm/swap_state.c
-> +++ b/mm/swap_state.c
-> @@ -548,8 +548,12 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t t=
-arg_entry, gfp_t gfp,
->         order =3D highest_order(orders);
->
->         /* orders must be non-zero, and must not exceed cluster size. */
-> -       if (WARN_ON_ONCE(!orders || (1UL << order) > SWAPFILE_CLUSTER))
-> -               return ERR_PTR(-EINVAL);
-> +       if (WARN_ON_ONCE(!orders || (1UL << order) > SWAPFILE_CLUSTER)) {
-> +               orders =3D orders & SWAPFILE_CLUSTER_ORDERS_MASK;
+Hi Roman,
 
-No, we should prevent the warning from being triggered in the first
-place. I mean, we should never call __swap_cache_alloc_folio() with
-an order greater than SWAPFILE_CLUSTER_ORDERS.
+sashiko-bot@kernel.org writes:
+>- [High] mm: memcg: use-after-free on borrowed objcg in
+>  __memcg_kmem_charge_bulk()
+>- [Medium] mm: __memcg_kmem_charge_bulk() bypasses per-CPU stocks for
+>  50+ page batches
 
-Is THP_SWAP enabled or disabled in this case?
+I wonder if you have some thoughts here on whether it's intended or not to
+repeat these from last round? These two are nearly word for word the same
+as two findings from the v1 review [0], and I replied to both there in
+detail [1].
 
-> +               if (!orders)
-> +                       return ERR_PTR(-EINVAL);
-> +               order =3D highest_order(orders);
-> +       }
->
->         do {
->                 ret =3D __swap_cache_alloc(ci, targ_entry, gfp, order,
->
+I don't know whether Sashiko looks at the previous version's thread at all,
+but should it? Would it make sense for it to not raise a finding again once
+the author has replied saying why they don't think it's valid? Or if it
+still thinks it is, it could say briefly that it was pushed back on and why
+it still stands? As it is, it's hard for anyone reading the v2 review to
+tell what's actually new (including even me as the author!).
 
-Thanks,
-Barry
+(The third one about BULK_ACCOUNT_MAX_PAGES is new, and I'll answer that
+separately.)
+
+Thanks!
+
+Chris
+
+[0]: https://lore.kernel.org/r/sashiko-outbox-258040@kernel.org
+[1]: https://lore.kernel.org/r/axmPE0p4ztR4jvFP@chrisdown.name
 
