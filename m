@@ -1,90 +1,133 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01359606A323
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 23:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DAD8C606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 23:57:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlIiLQx2
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=Al65uigo
 Received: by kanga.kvack.org (Postfix)
-	id E76BC6B05BF; Wed,  9 Dec 2026 18:56:41 -0500 (EST)
+	id 06F7E6B05C1; Wed,  9 Dec 2026 18:57:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E4E6E6B05C1; Wed,  9 Dec 2026 18:56:41 -0500 (EST)
+	id 0466F6B05C3; Wed,  9 Dec 2026 18:57:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D647D6B05C2; Wed,  9 Dec 2026 18:56:41 -0500 (EST)
+	id E77836B05C4; Wed,  9 Dec 2026 18:57:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id AE1CE6B05BF
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:56:41 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1E5A41205D3
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:56:41 +0000 (UTC)
-X-FDA: 85526107002.25.FC3DE83
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 6CA6440004
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:56:39 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HlIiLQx2;
-	spf=pass (imf04.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id BF17E6B05C1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:57:41 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 1B5B414059C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:57:41 +0000 (UTC)
+X-FDA: 85526109522.15.828F817
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 2B82BC0009
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:57:39 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=Al65uigo;
+	spf=pass (imf22.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.176 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796860599;
-	b=NlZuXoy95pf2b5R3adRxJCGNYQ+BwuLy4QNFOhnDqfFUSaEn96Smr9j+JwfDTZO61s6uVL
-	AAJ0iC0uC6W/EF15AgbjKJD1AEJH8bqU9YCg+Ab2nZ0TAVwFI8/241x0X9ln/3Gaj0LOyx
-	CF+k80xYfga+JKxcm6RRuaFtXbOrIc4=
+	t=1796860659;
+	b=ou8oitOJeQp8NwcUM6B2yDcOuX7h0HeyS6H/2zWjUrgzKFX8uFGaCuNcynXLeXJvv3jK29
+	w6Fw3PF+C8232BK7xVXhoJxlyBn8JVPjbAzDeTbA9xXmzaPKKqnZhiqjomKX+hK+phG/Vr
+	qcOEduzApg83Ndbu5FDetNUV8aqgEw8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796860599;
+	s=arc-20220608; t=1796860659;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tmaVHfz6t8Ydl5CNkSedCHnBqExwdGVujZi2Et3GmZM=;
-	b=E09QE70V6YNGgfcUdK99Ow+FKm+SIcPWDLdsZFN9TuLxnlHefHqDB1hOEMDPlMLEdmvu0d
-	3NqTQt+M1iSEutlhS6AAVMh27XVY0IxwikO6QtTB67YSn6MC1PxgfA95ox51sVJ8j8SJ2V
-	hmHxSO8HDfKQAoXfqxl1YcMJQIXVN5s=
+	bh=6lMV6sut+FYxG1KpczVKkTLqqdkSjHmE+w6SjI0A20U=;
+	b=McvilivcqSs6NK4MoAr18xv4YQ3PlCUbCKBWzIoHZfj1GETod8ilQrdJ9v403mbB7ajVDG
+	mtHZQ+dfDggzE1zKDtohA955sWUbVfRiF8vvkABroEZKA9e3pnV0rvUrWBnASGgEMlp4Tp
+	SJDTU80xGjoz6xtZEwaBczi37HOjMQw=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HlIiLQx2;
-	spf=pass (imf04.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4A68643088;
-	Wed,  9 Dec 2026 23:56:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07A271F00A04;
-	Wed,  9 Dec 2026 23:56:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796860598;
-	bh=tmaVHfz6t8Ydl5CNkSedCHnBqExwdGVujZi2Et3GmZM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=HlIiLQx2P3oF8SzA8FlkfnUyzebHKmGzDkwzYeMqv66R821S38maJYbjNFRg5EeUj
-	 vtFVB9N1X9lHoNgkPGxQecfNc8EJBiNbDdX2pElWhHh4zr3HsvcZJ+yqvrMa/t52qh
-	 TpIq4kUi7+WhxOaBQ+dllc9fHAF6ZTj4TPp+IKU+Y2uKDjlykbf0iMECxxt2/l+khQ
-	 FXGsXxoHKyh7PP5HX/OL73GODsDe4ct0rIa78Z5olyiHZ7Oxq7TrH15ntLrMYm1hTk
-	 Z+wpdU2Z4qxkLnTA2MSW7ugIzwcihOiRnEzkft95UA2usOtYGr1e9TyB26M0VZ2gbG
-	 zaUI9NrzYiSvA==
-Date: Wed, 09 Dec 2026 13:56:37 -1000
-Message-ID: <4ab6be5d4416b652b8b9c78bb8af994e@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: Chris Mason <mason@kernel.org>, brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev, cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH] introduce signal_struct->group_leader
-In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org> <axWGOnzsTXMjcyRj@redhat.com>
+	imf22.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=Al65uigo;
+	spf=pass (imf22.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.176 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94965745d92so165784385a.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 15:57:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796860658; x=1797465458; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6lMV6sut+FYxG1KpczVKkTLqqdkSjHmE+w6SjI0A20U=;
+        b=Al65uigod8AVDXnZgfmf0Gv+6NAnXmszUKxQ7i4d/HkBficg35jd7Mii2wy/1zbSik
+         zFuS8bVLOzKeBOfgoX6Q5LreqiTwh3nwbXZC2LX7Ci+9119bmU6IUP9qY7nJeT0w9zVC
+         S7coJ/ltZuosb4/80CJS5ITa7GVnbvpX8adzyZ8Hd+MNOSrA08957vcR85Ec/eYp/mU0
+         71GNhkEER4vc7LQgtg5TEYcRQUuIfSpZ+bIcok+TmS4ExwM5eJGNtikzdVDCpPdIPgKW
+         P8kyBmvcTj/VoP1tqE2cVJroAqvXQdJaEgYUf8JCgBrU6e92z8s8LMvbxvOCZwHojJQb
+         W26Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796860658; x=1797465458;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6lMV6sut+FYxG1KpczVKkTLqqdkSjHmE+w6SjI0A20U=;
+        b=rozC8S9xhpLfzBp88Ry+UYWxy1oxxosBcs0HrSw9q1GNaA50nYudCZJ+8FDHC6yHTy
+         cfsetmIvT58qkTxGO7MSjaKmxR0+rR0D0hEfhh1+z0c8cH8phT7ZDlCk+3K7+nix0cLP
+         hngO0+hvURkC6B240DtlO27Yx+tJCRtqj74Xxn/QRTNqfJQAOuV9+5sNKtBlUvHTIqDu
+         5L6mIMX1hx0znyW7SeU4qjV81NOvNhq7VnItqiURxemx121pz1WiG43xiwHeHM8oijmm
+         seOUhHwyVc8sGujwnPcSGXd4SkwTskedo+w2zuYbD8uK0oQhLwMu+Bsy5lcj/seNt38d
+         XT7w==
+X-Forwarded-Encrypted: i=1; AL+hErFmx87Ji2I7mtLH1Uc+GxSOCOP/F4q0e7heCBmFskRY12BPr0Eqjv6oyzUoAxH6W2pMzAgn3VbaOw==@kvack.org
+X-Gm-Message-State: APuU4Z9gcg8WiNftK4onz+rdTDNBi1Wj21337l6cNoXseyEjG5rGmKYP
+	NV0i7Of770WQNdhR/WloBOpR7ge7ADtm6w6jpw6igJDDtbnLyecbve3PVu6bXNI4FMM=
+X-Gm-Gg: AZFdTZfu/Ph8kCpngzr+LheB3vQhr7qZtRubK7PNxPlo7L8MCKh42Asi0zatB7T9M+n
+	FIZNY451HUrbNBkD6lgc0xCWukYmqbos+zSaUgDUptMpRbtwbtr9Jmmfk9pL1WHzPHwfIvDlfI+
+	i7K0jye8odY2S68RFGD6gyRAMv7W5+Faej5eIj+OCQpciORnfRwGUM4zIUDfa7zqcYNwFNnH2J+
+	Sfy6WOYW4ShbwupeKRg6xHOaAHI1OZJFwWksImJ92F2v+9J8dqJqzsxk0n+D5wz/VJ/ymz5+KpZ
+	lTblKcShsbqijatD2sNXhzIt1YeCdJA3jS6zTnTm75S77LcFa7oAjCaInbAQ7QhrKBYCZz6c9hl
+	8rJQP+BoM5q/zjB08Zz6mDJ5wEATSrfYYpGjVcYGc6uCbGamf0Lv40VL/DHI2EZ0K8YygwMoE2c
+	BOjvhP0aGLBpa1RxiVfIXgm/ls9kmA9wh/VWdY8czLMP3XWT3oRO4WeAM8y1+c6BKM8P6H6gVdP
+	nhQSK7H7lMN6ok4VRDvPBETVK8q2sVR4TUVPL0udSf7IlPitedUR8UT/oaysrtqbFaR07oKH+FW
+	0GwH5Wko3h0KzI96Orq2mqZystoUf7Dav++v+SCVtoC6/m2GQoB3au74RajN3hzaop7oYIAsju1
+	9fG9kPkIznmJPZ6VzHqeKO22y8BAf
+X-Received: by 2002:a05:620a:4145:b0:94a:8bf:19af with SMTP id af79cd13be357-94ac2f68b8dmr732465885a.30.1796860658227;
+        Wed, 09 Dec 2026 15:57:38 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44773a5sm299538585a.40.2026.12.09.15.57.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 15:57:37 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 6CA6440004
+Subject: Re: [PATCH v2] mm/slub: Respect MPOL_BIND when taking remote
+ partial slabs
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Harry Yoo <harry@kernel.org>
+Cc: Andrea Righi <arighi@nvidia.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Jan Kara <jack@suse.cz>, Quan Liu <qualiu@nvidia.com>, 
+ Lee Trager <ltrager@nvidia.com>, Seth Forshee <sforshee@nvidia.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+In-Reply-To: <awbyHcZjHYvOizeI@thinkstation>
+References: <20261119160430.1113397-1-arighi@nvidia.com>
+ <awbyHcZjHYvOizeI@thinkstation>
+Date: Wed, 09 Dec 2026 18:57:36 -0500
+Message-Id: <179686065695.3270528.1574394278178072385.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-Rspam-User:
-X-Stat-Signature: tqiz3osqcyr3pkuwr8manptoi8thtzsb
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Rspamd-Queue-Id: 2B82BC0009
+X-Rspamd-Server: rspam03
+X-Stat-Signature: tt5jxjf7c3trf5zx6f4y8sbrskh4fqam
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796860599-519717
-X-HE-Meta: U2FsdGVkX1/CyKEJ8zNCW5xETT13XN8ZcfvvdKtVqA/FYlnIksAUY4xum6Cc3I5b228uikTILSUJ9nxRdoa7Bg43BlAC+ybtYX+83KN15E9xTHWr+MapNM26UG6/hnqE9Aq/fb7yqvDCujwxUVjTvzE8meSKUqN+OoYOQXE6OBp438iIjF8mz0QBbxg76GHfKvqLcjLz/oSousRORUS3el06nD7HhGR8x7fR6w9n/a10HFSAoSJqilBZBDYPGjc0eXWCoumsanhVEuX2/DLRG2oTvrEOnZa67ZGRbc42clbA8nefoXKV/yEw9Oppv3xPX9BXOcx95i7IQNb0L2UYF4Tb6dXfH9wK/5fe4EvmWRxG4yzZJ4qRh5YYZzlNCjJd0wRc8yXL41WWHM1LH+lbl225tYGrXf6KwkFch8xi8Ut/ZbEohJSkWIdpkAs5j3qoT5JyVptxXq5XzWx8m8r2nuctNUgzBMEH3rviYNETTQZhFnfOD97NcJXi7PnnkZCVgoKpPjFsIzJb8N0aHQHvnK7DuZ3J40TapOpcfmq3oOUJjyQiYsfkqSRTtxROXPlwBy/L/cPAPfaSF05RhaaFY9mg4vVo3lsZnztAexgeeCR3HaFOmnQEY65Ata/Mh1UFiOwr6a+wy7sqqwQhtIP+FTqiya5rrgneab8Mvl36pfVxi/Sy/sfCDR+wBdXai+DP5zoJZrJrIW3X+Qs8jKOEzGcV4QyjdahmepUJE7ND3+oHlB1NZN9P67OMo4QVHBEjqAavfMzyaSvZU0JNCyJCginpIhy3hcDMdQRVlhNAwrZH7tLqqaOLHAkEViLiz9AsDMHokvQDkK3yuIJz2gG8bk4vvvOGmybIryJ1yekFNFfrB/m294HzaBn+cCZ29ZH4I4Kl9qnl4L+V40C2dFgU1OqkYLLCxmQBvbpcY8NC+cuiVsnRvQH2u86mn5V6BMFmQcmSIgZGIE97Nk7r4l9
- hTbh9BSD
- oRBUs+/xXLkVRB+TsoM8AhXHfonckSqsw6v3RMAdvrYA6c2mBRB21GlMjI/H0hQIJnkTTfKsBu4u0Bo/CtgbZOybyfTOLtUgJIIL4VgAt9/k5HinFy3N+cTGl2i/VpmZyYf1aSttf5n/3XZk1eZb6DTSXaTDvCXTmeEBGm3wbdOYrLQJwZ2SbllQEe46d77ucAi/+mCbbnaXFY89AikkV58ilV1CMhxMSW/vvCq1gGmXry41Sxb2Snfw2mOO5r/CKRx6Xc3KcSo9WJcFIXYEbO927ws/HCR5DmLtu8+03RGroWTU6fGm+IRT92V5/6PHzJlAWhTKB4DUtkXecmDMI1R82V7IJ4B/3jZmk58zn+IrHSGXOH3IEM+vWcp3HZrrLIs8euoSahUGIsaoRXK8pdTzWmYMLMQX709beyZRNBwTJQwAuqJ+qQK6RWvStoJtYGLkzyI7W+hKys1pfhe0nMY4JIhtUidVKXXPk9bSX7uMqh78nHFRsar1LjX/q0Mzb1Lnnk/Uke/C9+CT0u2YfJ0MAYA==
+X-HE-Tag: 1796860659-621898
+X-HE-Meta: U2FsdGVkX19PlDte7zHJlnMmOfCJ10wwAIkdX7E79BxMTAHAwMNAP0wgmhq8K8Z1C/UOewKSzB4GBwyjTgtAQ+g1eM74i/9M34zSYTJnxc843sNg4teZYp+1vdNJc8UKgrpGeeGztnNHuXUMjOrWW4YJUGe6m1aUHHWsGMDxBboH2ADTi99XRzr0dvFLMwWE5YWwoxp9cqhmEgPhquzrNWIBGevZx1eM920AQbAi4LoEaozCQBtb/T4tyO2HUc0PJeOhjauKzxnge0tiUiG/HbCUG/FxXndFMe+jhEtEzcKzlEivRfKAS+bl1lRU2g3RGHyTYiX2cc3InA5IX9k7dvyH3nc2DnWCVsI/G+IfqG4hd6JCBkdZLj5BVz/vcADPEs5WHd0d9QR+vC2/HgOz9+TPN9Bfc9A+Se24BatO0y9xgjHxQ40VQQeR2Z/b7VouSMJII6kQcnOcoESD3qNgUK7JfTcFDGh3wdt9xTPgX8KDwNwGt+8a+m7BLS25cOp6LeMo/X6XC2BAn9tx3Va5NL1UKCQn08Jppuj3n5QUR9tNv6G1Tor5kFn/D+GuW1jiCipMYKiamVHKjbGI4+xBLxzXWT7N3zpss18o/opvkMY2w+pky5KTavCVT/tm+35y0YFC6iVfuBCS/cGZ6BCVRonkTVj+dbRa1WtqAGTNEpZkzwdTCvz80tR2lNhe/w8KhoghCIDIMfQ2eUnBm//xz5a33F8IVzs5n0iBr+wqhihrwaNKEW7l3TqJx7QOs+V7ffqE22mlIMqzTTReD+w4yUgq/S6DfROORkzh9lSUz9Tx0LNTKBraYKUeGjeBOLHUWtlzMe4gi/NKFgaOtiy0uQbm0VFv/XIdUVQCZ1VgebsK/rc0nA0J1XOCpBVDWmipFUX7C4WaygoYZ5w1OCynDQbfoPYgoHl04Sj0IZJQiDLTmpsJhvgLzKeq6vwq/OKbZZsijKls/d3c0R1zhTB
+ Bo93PJja
+ 8djeg82t3G+SbLozhntKrtcTt2dLZ3PmWwo06JoHr1WH25Wlex57rMW/4VeQOmbHxAymth9arNZ3x3SYytKH5c7/yFb3twgmqxTX6Z4bCHq0OExEZUwhOPUHDh1soLSKElLVQu1Af7r1qvc6niPpZ7cCYzLJi2U0BL5FwFsmeWyAIHKpzAAAAb/iGlv0rEC0wU7oVhzxMWxaMkGgTipLx+NugIsHJMXu243NxEKsrqNmILWzKJCJGUlXNDGu7hUhHwi+QtZw/2H7hbA1QflxIvnhpcebG9BJeGB6scEuxZjzXWDPTWfRzaCdw/3kDcez+n9bqYPQi1dpeUz5/HBRJkxgsQ+82aeBTsQCJbyU8IdDavFQic66sSr4Lw6ZH6G3NViiemXkixI8hOZRvIAng+dCG70TQTIM8yybBO/wmk+0sLuab/SispKm9gmG8xKp9rGi1+tE3dPRDpA8Y3wZIZgzPljzuhSyeFUE25cW+NjFkpjZAkkhKA0hENfmcqVKjAOee8X6xb00Crou8mnO3uzfJKm4A2/WYFffplkB6jtI4YpGDUJ0S8zE1jg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,46 +136,35 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, Oleg, Chris.
+On 2026-11-25 15:08 +0000, Harry Yoo wrote:
+> On Thu, Nov 19, 2026 at 05:04:30PM +0100, Andrea Righi wrote:
+> > When the local node has no partial slabs, get_from_any_partial() and
+> > __refill_objects_any() take partial slabs from other nodes.
+> 
+> There's a tradeoff between memory usage and NUMA locality and the
+> kernel by default favours reducing memory usage.
+> 
+> This could be tuned by /sys/kernel/slab/<name>/remote_node_defrag_ratio.
+> 
+> > The scan
+> > only checks cpuset_zone_allowed(), not the task's mempolicy, so a task
+> > bound to a node with MPOL_BIND can get objects from nodes outside its
+> > policy, even though new slabs for it are allocated on the allowed nodes.
+> >
+> > slab_strict_numa doesn't help here: when the local node is in the bind
+> > mask, apply_strict_numa_policy() leaves the node as NUMA_NO_NODE and the
+> > allocation takes the same path.
+> 
+> This sounds like an issue to be fixed in slab_strict_numa?
+> NUMA_NO_NODE allocations should still honour the mempolicy, no?
+> 
 
-On Sun, Dec 06, 2026 at 04:58:50PM +0100, Oleg Nesterov wrote:
-> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
-> free_task() to ensure that signal->group_leader still has ->cgroups
-> even if it has alredy exited/reaped but there is another reference
-> to its sub-thread which keeps ->signal.
+had a similar thought, also curious why userland should control slab
+placement with task_mempolicy() this way.
 
-A heads-up as it overlaps. I'm working on making signal_struct carry the
-process's cgroup membership. The leader stops being what tells which cgroup
-a process is in, because that goes wrong once the leader exits while its
-threads live on and get migrated.
+wondering whether it just makes sense for this to always be local?
 
-- signal_struct gets its own css_set pointer and is linked on the css_set.
-  It follows the leader while the leader is alive and stands on its own
-  afterwards. It's unlinked when the signal_struct is freed.
+-- 
+~Gregory
 
-- Process walks (cgroup.procs, memcg OOM) iterate the signal_structs
-  instead of the leaders, which needs get/put for signal_struct outside
-  fork.c.
-
-Where it meets the above:
-
-- Whoever wants the cgroup of a process can read it from signal_struct, so
-  a dead leader doesn't have to keep ->cgroups and cgroup_task_free()
-  wouldn't have to move for that.
-
-- cset->dying_tasks, where the use-after-free sashiko reported is, exists
-  for process walks through leaders. I'm hoping to remove it. That depends
-  on how CSS_TASK_ITER_PROCS is kept working for BPF, which isn't sorted out
-  yet.
-
-- Both rework put_signal_struct(). If the last put also frees the leader,
-  that's fine for the iterator as long as it can drop its reference in
-  process context.
-
-I'll post the patches soon.
-
-Thanks.
-
---
-tejun
 
