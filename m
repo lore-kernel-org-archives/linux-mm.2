@@ -1,91 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4E29606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 12:31:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4D7F606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 12:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YawYwAhS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJ9AbfMr
 Received: by kanga.kvack.org (Postfix)
-	id E48576B05B0; Wed,  9 Dec 2026 07:31:43 -0500 (EST)
+	id E9D676B05B3; Wed,  9 Dec 2026 07:35:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E1FC26B05B3; Wed,  9 Dec 2026 07:31:43 -0500 (EST)
+	id E4DE96B05B4; Wed,  9 Dec 2026 07:35:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D0EA66B05B4; Wed,  9 Dec 2026 07:31:43 -0500 (EST)
+	id D8B186B05B5; Wed,  9 Dec 2026 07:35:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B38E96B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:31:43 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 50ED3A7E2B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:31:43 +0000 (UTC)
-X-FDA: 85524380886.01.D665ED8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 9E128100004
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:31:41 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YawYwAhS;
-	spf=pass (imf05.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id B9E126B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:35:04 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id C24A5A03A7
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:35:02 +0000 (UTC)
+X-FDA: 85524389244.23.39A9AFF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 39A1020009
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:35:01 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GJ9AbfMr;
+	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796819501;
-	b=jiS3jte4+S7re6vBG2myEHknb1WKNtse9chV7w90wQa1ZfHAIbBiT4xTyjmw0UIl+7eHMa
-	zgq5xiIHV+dXYXObDrUWnZq4QPCeyC19rGfwmlDFYDd1BJfTkFXmtydFRy2+nZ+8YlAhaT
-	1R/810IjpeR9jNoZAGwFNnrAphhWJGM=
+	t=1796819701;
+	b=XPp/T6BeqSj9samQBoXOx32CGeZFYJ4VdphXHNiraSBP5GzHyDXqrE19/s0FIV9uRwzEyD
+	WQ4JgSXVEZFIwOqIjO7Lu1e0EV68uVlghM0aG0S08AEaQ8aLfK7LTtb4yVbf0kfU2UCkKZ
+	Q7c57rOD9k2oz7s7nkX/EuXT5DpQRIg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796819501;
+	s=arc-20220608; t=1796819701;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yoZI5jty2SvknBSJnA7w/MfK+Iur0l7OFemtyDeblTc=;
-	b=JjPPTRXSget1fc61fmI8QFi/RloNvfRdfFc628ARgxzf1rQgXPVlvtS9xAIoO3W2PotYME
-	bNAC8HM36lKXtsXVoERzocMmqfqe3/+OnCjs4Xj9WTdH37gmzew3osulXLq132RT9xzGVP
-	Xk54a6BS5rW1Nyzvr5XiFrBO2tLJHMg=
+	bh=WiL7I2v3FvNp9YFkIYxeF5Fs03UCQkduW51QGLhc8uI=;
+	b=RJV8ds2byIiN5zqxgb4wssS7QfMCIrB0CVlsrKPqHVdR8aDlkSt8hLges1C39c9biFjKMH
+	Gtc1Cxv8BwqxtI7KDMHubaPMT0p+bIKoCTLB248P9837nU+2vgAZAm6dDV/kLSbMBTFcDZ
+	BWwLHJPOiEC3ghHdXkOBVLzVpdJof/k=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YawYwAhS;
-	spf=pass (imf05.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GJ9AbfMr;
+	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BD86342A0E;
-	Wed,  9 Dec 2026 12:31:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4004A1F0092B;
-	Wed,  9 Dec 2026 12:31:38 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5B9CC621CD;
+	Wed,  9 Dec 2026 12:35:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B234B1F0092B;
+	Wed,  9 Dec 2026 12:34:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819500;
-	bh=yoZI5jty2SvknBSJnA7w/MfK+Iur0l7OFemtyDeblTc=;
+	s=k20260515; t=1796819700;
+	bh=WiL7I2v3FvNp9YFkIYxeF5Fs03UCQkduW51QGLhc8uI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YawYwAhSVR8rJmeK9Zm6NMprCTEmz69kvmMJQSFXZvYKLz7mUmRhHQv6RxC4gOaPS
-	 GEI5mRDG8QuPKLg/6/C15zugfVWelDDWBvUIOL2UhjWYsKCIsiAXB5blehBfbzQa7o
-	 fsqaZ93/pfN8UHyhhPKC3SOKnbS4lglvathWgGFwYxQicNvMpv+IspVTuPaSB9md6p
-	 zQlaG4mq7Ut77NsYAtLJ9kerEUaFVXZE8A5/GSKiITgI8SrRBX24KiOOSKl/yTtsVS
-	 1sLtIUWgmFwXbk1OsN3o5A3F7TfectEh84SWtqFj0rmOCCFsTMdK4OLNjAJlLGBtrb
-	 2UX2Yl5s34ytA==
-Date: Wed, 9 Dec 2026 12:31:35 +0000
+	b=GJ9AbfMrgA+Po758neVoN1N1fixfblRcetiw+Lkc1Ntmj+xGu8uxeresejvO/bM+I
+	 fxAoHuRFG9Vv9e5J8LcTHqy418klDoTZKwLqsRTWuiLakwfWYSJp1Ks3stmuhIIBrT
+	 wfN+8Yi0npdrdn4S61SKomILaMN+NOKCfJEskg3c18GSZ11AVAeCnQYgFrfRyBHhuc
+	 e/Ecky7FwKTK6HKMVmmGn44F5kMbfAV27qrMy0znl6IbXc+ggf59evc14koK/539nu
+	 e1xd10UN5b8DAQCeWh5208MHOnbR7YnqUFJJLzbSFugmidr+gHzmrI+GpNoZpkTi3a
+	 UnO/9e1Q+2Ahw==
+Date: Wed, 9 Dec 2026 12:34:51 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Xuewen Wang <wangxuewen_ky@163.com>
-Cc: akpm@linux-foundation.org, liam@infradead.org, vbabka@kernel.org, 
-	jannh@google.com, pfalcato@suse.de, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, Xuewen Wang <wangxuewen@kylinos.cn>
-Subject: Re: [PATCH] mm/mincore: batch page-cache lookups for page-table holes
-Message-ID: <axlIyZQO2zdJH_A2@gremlin>
-References: <20261209121128.2132438-1-wangxuewen_ky@163.com>
+To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
+	oleg@redhat.com, peterz@infradead.org, mhiramat@kernel.org, jolsa@kernel.org, 
+	akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, david@kernel.org, 
+	vbabka@kernel.org, jannh@google.com, hughd@google.com, kees@kernel.org, 
+	mingo@redhat.com, tglx@kernel.org, x86@kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Martin Kelly <martin.kelly@crowdstrike.com>, 
+	Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
+Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
+ is busy
+Message-ID: <axlK5HVMeZCXZ7i8@gremlin>
+References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
+ <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
+ <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
+ <71356bbd-62fa-4bb5-a8ae-9f311f92317b@linux.dev>
+ <axfUOhvGOyDMDWlW@gremlin>
+ <21a583c3-2c82-456f-88a1-96b890ec8ef7@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209121128.2132438-1-wangxuewen_ky@163.com>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 9E128100004
+In-Reply-To: <21a583c3-2c82-456f-88a1-96b890ec8ef7@linux.dev>
+X-Stat-Signature: tzuodkrfedfyi13rojt7ra76w3qsyedz
 X-Rspam-User:
-X-Stat-Signature: c5yh13yemzie61ama1iy9mkmxutczbjm
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796819501-501137
-X-HE-Meta: U2FsdGVkX1+AUSy+fIL3sPtb4DeJ8p84DMelgItbE+bqNndha00XCGRpKrt6LmJDtn/oPgFkv7QNlR/X4yj5gHI4abkZ1bF1PvBwIUsJ3gqhRpZJvJW1mfJnyTtcq+P0cSLd06PleXG1RqK62rmfDIyz4flVKKNsQglc2tV81Bju47fYhEXNQPZXmJs8eM3UTdQ+DmC+OF0TUUorsC6zN+2TkG8nV7b+/jWd71cOmqT8EOV2GNJxd/NaAZB0sUfcLkz2ySaHubMjiWTdc6utEX0/lejC8hA2/pwr7EJwS0q76ebozDNmxvdSERaX4Tdz4+SzcU0V60Me3u2mA3SxQzeuiKnAZYgYqVDufue5sRUaV9VJ+dBVKNw9MOz1PZQ03ZumasWuMIc/uMbDn5dmqjSdjhsAGhrcHXIyKK+BRVOs5HY+4/0UePwnELxaU29zGdj7Z0o8WMcUxl5xUsxTNqRK8Ury48HuKxEuU+U3t+BOuGnGNOEYLB3U7E3E8fSWbv/CjluXi6h5YWaCpZT3f6G1NydG7NDM5QeZthwKpleURdFkPIZ90utt+lHhIsMQ/YUJYwAMf9IXjy02zhfpVUUjP6lNeTd1YNhBqMJniot4p+1tVEtFtEDXLVwMyiTEIdIMyoTLy1ImV9uG7aP1nc8F/30ijBUXzf5mWll1E27izC3U0pVM8EEU1+37SGgSeNs6xmKId754IYrySqXGOWOcu35x76V0bAfbp/Yfs+A20ojt7bmzkOzF8wL5u5iszRfLEUNHE087jF7wUD7P3P5DOyavgGwdi4wWhQKS9CPykgH07IqCZwBBTNinyoBRAkVeqPamnAbWCyG+buMCjoJm1hJ6oL+BpJLT+hvoTQzQWd22FZMenPnqjjBVenW++5YajvzgBOA78PuLcxlpCM9EHgUi5bwQotEw9tSpniXHsZ+qiPbAN5FE7Lthe0PMe3edhHmWPf4r2wpskkk
- YjbGDXIG
- 2NRSKCjBofEIzH+69LtEyQdMW2ktzG/nHruOeMGLqqaKy4uBKZid/OzlaOoTaozBLwTuxzYnli2SUSjU4fTrEL48asN+FUJGNX7X8eM8dcfjZlOxwt2DtvH1dR+RZE7kb57hkJ5hH8wB/OzSmV+Cwu1Zsr3WMs4iE8B7aaNHsgQvh8S+JIcknSBr5MZmh+fdMoOBqZA0HFKE+xJXyCuicIA6+SYYKmPR4kvykGrcXpSJEsXELMHlzVSqLItLYmT6ZzqNb8TStTa9RVeAZ8k2cDSWoWD7xUjcLsl3EYSIcNSqsGCM7nKYPlgbaghM27agurHmckskjtiyxMwAMnNuZBg5V8SytNDIVIt/9V5yImEgNQfyMwfLvJltSM3yTOZ8HyFh3hmkcAQnqnCJraMq8GHZ8I1x5WGZMjcULYzu5PvluI68tlnB/DIF0A4NxauaOTqME5NPi8qTWmWkCbu3FV5v3/CZZ0+f+OxmLBpO7q/9lM++Kt5i3bgrY9A==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 39A1020009
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796819700-931902
+X-HE-Meta: U2FsdGVkX18DpifbWY1qTHVt9qbSaX9n3JAQUp24PnlMYIr/IrYMyHX4JKEEbb+9Xepg5uUsmFbVzo41y+CdadYVs9wdq0RvyXVMjckulIGzOrf2yAhSwRIfGMy4fX3Ta/HnaXNNhXquyTuDSItdY5dmnISeDGA1HBqqYKwlyxbmm9JMARdc/3r1dOGKKjA2XhOg8aJInSFZc8uYta7UCOafh2Gwf5359iZz+S1jNNgRx+Z+ieQt5zgOAjr4rLKLv1jaFx3IFQ4VvGX/Ay2MO3jy7RLzSKgvVmXFa7pdOMOAgUvuzUXXjsEM57c0CQ0Hjw+KHDDi1eJ7nsFVTg0UPTr6StLF4b3C0OMLoN3ERB2Cp6mkNXRbxiWJ/EdlPq4spZwh8j5bsQEN8cVP4ohd/hHDW/5ApwVSoroL3MWrDMo4MZJv1Ys/TK/eo22Yb7OxWEiYexMKCWCjZkcKo+fiSU5GOhYlpY4xf3NugYHai9mclZBWDUbADOm1Ip01V2RvrJnbFbGDkcCvVnc8coAQGjWK76KtwLOoqyinppPXW8xjPp9TGHc/mK81hDfpJ+11futL7+D1yCbj8YJYTzmZIGl3KyeL7U6hMlN30h1jG4DNQ92whTBEhcRKKgsBNMli5+YiETlASQcLF2VXU/TNrIqHR3qbw8Pg9Z3ei+Gr/e1YeVIfrrYIlYVEnRNC2wb1bDREmKfET238vUxWIdHM4+Mf7C1B7BBuSE9yn0py+C/2uwCHMXEseiBSHv3Q7Xddk2D944wIw2BZyulOehA54ZkqVBBYneYTghykn5ZtxvQKcVhEP1rP402pY0X3lcETxkYhDvGvl/vL2gjsVdARE9db16oKoCxZ/QjnbNCv7su6kf3Nh9HiAsPX3/a1+O467KdrTV3Nytz5ZJX93scLX5osn85QyNpCqfF1rWbNnY0si8YV94VIu9v+Rqj66ewIdodJBxZ1WtzaAyUfvUq
+ 1B8rA3V+
+ s60ZIXMCMCv2rM7CjhYLx7swAzW+GNFnm6yRywpK/YpmH4Jkv6Mdh3Ll5Ivv4skxrn1Z4RdDGI55fTARn0Vf8PaOh/eseRY8Yu84McwSADShw9LsVSaWjVNg265Z5W/FlE0NxoBJiTeGo1NHT1sGFHCKOAO5RXRe/or2VnXHf9w/vLWzKqGRHGEtIOZQCF1LTIQiBgEq6ON3VrX6ewxcVCzGLcy9cUDuPebmsN4dhU28vI4R/pOBhHmWjBNBdfQUZ+KFcGtscsxhQT7fVJcc/s8LM8b1mBieosGwpjOs0sSVryf7VRwAsrqJbH8e12dADTrMPfgXH7whwOVaH9P5C8FhTRmQ/KS0hI5jdauOOsUiXxAqha+Pjy4hg7NT8bd40s4KReVlZT4ZI9Xuk6YJvhYHXjUvUo8hE+YcFLXHQoo1Qvk0e1GfYyGXpB26TwByOqzdFdD2YJcdchCVVFEm0VpZZS2c9ylWyos1WAt5jzYu1chsQVwfmQCFhhZRaWYcsVRNVs5ZZLzG4fG67mV80jsUzAbcnhQ9QK/gvhCi16PqPGIF/QrG4OCpMYLEN7O1ns4jWFSQ5RJCyEeFTWXrIKuGtwcpM5gVoCt7qBED6zO0pfMuuD5f0Zscafg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,182 +106,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 08:11:28PM +0800, Xuewen Wang wrote:
-> From: Xuewen Wang <wangxuewen@kylinos.cn>
->
-> Page-table holes currently query the page cache one index at a time,
-> repeating lookups and reference operations within large folios.
->
-> Use find_get_entries() to batch these lookups and fill each folio span
-> once. For shmem swap entries, continue batching adjacent indices. If a
-> gap may cover a multi-index swap entry, release the batch and use scalar
-> lookups for the remaining range. Release referenced folios through
-> folios_put() without draining per-CPU LRU queues.
->
+On Tue, Dec 08, 2026 at 08:20:56PM -0800, JP Kobryn (CrowdStrike) wrote:
+> On 12/8/26 1:56 AM, Lorenzo Stoakes (ARM) wrote:
+> > On Mon, Dec 07, 2026 at 10:34:31PM -0800, JP Kobryn (CrowdStrike) wrote:
+> >> Sounds good. I'll pick this up.
+> >
+> > Please make sure to address the unaddressed feedback from mm people when you do
+> > though, thanks.
+> >
+> > In general the mm bits don't look to be the right approach for this problem.
+> >
+> Ack. I've been taking the mm feedback into account as I iterate on this.
 
-A commit message should say why you're doing something, this doesn't.
-
-> Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
-
-You've not said why this matters what workload actually motivated, user-visible
-effects, really anything.
-
-In any case, we're not really accepting this kind of change [0], esp not in
--rc6.
-
-And the code is really horrible, not upstreamable at all.
-
-[0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
-
-> ---
-> 64 MiB KVM queries on Xeon 6766E and Kunpeng 920:
-> CPU time change versus the unpatched baseline (negative is faster).
->
->                                       Xeon     Kunpeng
->   Resident large folios, tmpfs        -98.55%    -98.91%
->   Resident large folios, ext4         -90.48%    -93.01%
->   Order-0, cold swap                  -15.53%    -30.25%
->   Large-folio prep, cold swap          +0.38%    -58.63%
->   Order-0, swap cache retained         -9.65%     +0.55%
->   Large-folio prep, cache retained     +0.42%     +0.01%
-
-What are you actually measuring here?
-
->
-> Resident-file results query page-table holes. Large-folio preparation
-> means >90% compound pages before swap-out; reclaim may split them.
-> Warm swap retains swap-cache pages; cold swap evicts them with guest
-> memory pressure and verifies zero residency bits during measurement.
-
-I can't parse this sentence at all.
-
->
-> Medians of boot medians, 11 samples of 128 calls after three warmups.
-> Regular and warm-swap cases: eight and four boots per variant,
-> respectively; cold swap: sixteen on Xeon and eight on Kunpeng.
->
-> Functional, folio-split and concurrent swap/truncate/punch/regrow checks
-> passed on both platforms. Separate x86 Generic KASAN and helper
-> ASan/UBSan checks passed. x86/arm64 builds were warning-free and
-> i386 mincore.o compiled.
-
-What actual workload motivated this?
-
-This whole thing feels like you asked an LLM to be succinct :)
-
->
->  mm/mincore.c | 75 ++++++++++++++++++++++++++++++++++++++++++++++++++--
->  1 file changed, 73 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/mincore.c b/mm/mincore.c
-> index 3ed3ce06adf2..41b0fa69fd63 100644
-> --- a/mm/mincore.c
-> +++ b/mm/mincore.c
-> @@ -9,6 +9,7 @@
->   * The mincore() system call.
->   */
->  #include <linux/pagemap.h>
-> +#include <linux/folio_batch.h>
->  #include <linux/gfp.h>
->  #include <linux/pagewalk.h>
->  #include <linux/mman.h>
-> @@ -136,12 +137,82 @@ static int __mincore_unmapped_range(unsigned long addr, unsigned long end,
->  	return nr;
->  }
->
-> +/* Only used for page-table holes; single-page PTE lookups stay scalar. */
-
-A single AI-sounding comment...
-
-> +static noinline_for_stack unsigned long
-
-noinline_for_stack?...
-
-> +mincore_file_range(struct address_space *mapping, pgoff_t first,
-> +		   unsigned long nr, unsigned char *vec)
-> +{
-> +	struct folio_batch fbatch;
-> +	pgoff_t indices[FOLIO_BATCH_SIZE];
-> +	pgoff_t index = first, last = first + nr - 1;
-> +
-> +	memset(vec, 0, nr);
-> +	folio_batch_init(&fbatch);
-> +	while (index <= last) {
-> +		pgoff_t batch_start = index;
-> +		unsigned int i;
-> +		unsigned long done = nr;
-> +
-> +		if (!find_get_entries(mapping, &index, last, &fbatch, indices))
-> +			break;
-> +		for (i = 0; i < folio_batch_count(&fbatch); i++) {
-> +			struct folio *folio = fbatch.folios[i];
-> +			unsigned long offset = indices[i] - first;
-> +			unsigned long pages, count;
-> +			unsigned char present;
-> +
-> +			if (xa_is_value(folio)) {
-> +				if (!shmem_mapping(mapping))
-> +					continue;
-> +				vec[offset] = mincore_swap(radix_to_swp_entry(folio), true);
-> +				/* A gap may belong to a multi-index swap entry. */
-> +				if (i + 1 < folio_batch_count(&fbatch)) {
-> +					if (indices[i + 1] == indices[i] + 1)
-> +						continue;
-> +				} else if (index == indices[i] + 1) {
-> +					continue;
-> +				}
-> +				done = offset + 1;
-> +				break;
-> +			}
-> +			pages = folio_nr_pages(folio);
-> +			count = min(nr - offset, pages - (indices[i] & (pages - 1)));
-> +			present = folio_test_uptodate(folio);
-> +			if (count == 1)
-> +				vec[offset] = present;
-> +			else
-> +				memset(vec + offset, present, count);
-> +		}
-> +		folio_batch_remove_exceptionals(&fbatch);
-> +		folios_put(&fbatch);
-> +		/* Swap entries can cover multiple indices: retain scalar lookup. */
-> +		if (done != nr)
-> +			return done;
-> +		/* A folio ending at ULONG_MAX wraps the next index to zero. */
-> +		if (index <= batch_start)
-> +			break;
-> +	}
-> +	return nr;
-> +}
-
-This code is utterly horrible. No thanks.
-
-> +
->  static int mincore_unmapped_range(unsigned long addr, unsigned long end,
->  				   __always_unused int depth,
->  				   struct mm_walk *walk)
->  {
-> -	walk->private += __mincore_unmapped_range(addr, end,
-> -						  walk->vma, walk->private);
-> +	struct vm_area_struct *vma = walk->vma;
-> +	unsigned long nr = (end - addr) >> PAGE_SHIFT;
-> +
-> +	if (vma->vm_file && nr > 1) {
-> +		unsigned long done;
-> +
-> +		done = mincore_file_range(vma->vm_file->f_mapping,
-> +					  linear_page_index(vma, addr), nr, walk->private);
-> +		walk->private += done;
-> +		addr += done << PAGE_SHIFT;
-> +	}
-> +	if (addr < end)
-> +		walk->private += __mincore_unmapped_range(addr, end,
-> +							  vma, walk->private);
->  	return 0;
->  }
->
-> --
-> 2.25.1
->
+Thanks, appreciate it! :)
 
 --
 Cheers, Lorenzo
