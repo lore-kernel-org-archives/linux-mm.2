@@ -1,142 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32B22606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:26:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9BF0606A335
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9mqAZHN
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hl+mcukF
 Received: by kanga.kvack.org (Postfix)
-	id 579B16B05C7; Wed,  9 Dec 2026 04:26:39 -0500 (EST)
+	id D90176B05C9; Wed,  9 Dec 2026 04:26:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 52A866B05C8; Wed,  9 Dec 2026 04:26:39 -0500 (EST)
+	id D68256B05CA; Wed,  9 Dec 2026 04:26:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 418966B05C9; Wed,  9 Dec 2026 04:26:39 -0500 (EST)
+	id CA50E6B05CB; Wed,  9 Dec 2026 04:26:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 153966B05C7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:26:39 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 156C580351
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:26:37 +0000 (UTC)
-X-FDA: 85523914434.04.620BAC4
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 55A2D40004
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:26:35 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z9mqAZHN;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 6ACE86B05C9
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:26:51 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 06575120345
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:26:51 +0000 (UTC)
+X-FDA: 85523915022.28.E14F294
+Received: from mta0.migadu.com (out-243.mta0.migadu.com [91.218.175.243])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 0307680007
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:26:48 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hl+mcukF;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf02.hostedemail.com: domain of ye.liu@linux.dev designates 91.218.175.243 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796808395;
-	b=ANbSuVAe0y73y8HqURMu4w+9Sqs2vC2rf3USYA8okhNzLWbwfC9ljuLCAmhwjzbCxbWq15
-	zyfyrOuTuJ9lLI8V2ZSIMZKU7kfgoXG3pSUu6PRpZDu84RfqTDksfuf9qGeczlkfjm6l+x
-	vXrS0JzIsRTPWq1oGe3dTBPbGfGSwNw=
+	t=1796808409;
+	b=ys63UP+9ZKuRxDx+gR66hotL98rm16hupB7iHL0gNvtz0ChEdBB84xjR9uf8OsOKxH19NL
+	02tsK5262aawBTaBj3m5QSLksAcjPjIX6APCJ+NPbMBnNjFYVcMqmVzpe2p0yvOCfrpPWx
+	SJDfoUKnWPqVV115h15NxUATkx/iDi4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796808395;
+	s=arc-20220608; t=1796808409;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4+DEsyaWuaK0toL6bqd5NemLbiPdyFMX5q5ACxCZCH4=;
-	b=1UUJILV0qBaX0tcC46GIrphBT+Umxu86pLa6y1tLF+HTXa+SSf6cViALBbP/ZSC0dk+B00
-	wPDgzw2DUVw9xeYwFxt3GzoT1kLEBE8QFXQAbfPSxbLdLqETNBpX5r+/msW4YRRkCm2Z5L
-	Mm+qL0kyKvWZkCjxH/GBcKiN0vjlPvc=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=ybVwZy/8Afy5j2gvKIGPnscXd1INJKzZfKbnz/q33Fw=;
+	b=0C7WErRQQx+zZX+QzT55nSqrSaUHyg8957GdDZWDUMmgVcnAucRcUe8MWBy+wS/Tp5vRgf
+	Z7PTonFtdoRdL6EueFbjZxTxFP8oqPqL9RnSPjpHx7aH2FpIxA5g8/9pXcolDf8LdQqD17
+	O7TWEpCFbjs2RdqjiqFSDpYtiUFEB5U=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z9mqAZHN;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C7299601B7;
-	Wed,  9 Dec 2026 09:26:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD5E51F0092B;
-	Wed,  9 Dec 2026 09:26:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808394;
-	bh=4+DEsyaWuaK0toL6bqd5NemLbiPdyFMX5q5ACxCZCH4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Z9mqAZHN6waPI9s3759JB9m/BOTeY0DOzoBEZV4QdrzQUKBKTH+4rtpzP/V7dT24e
-	 E4GjR1lPKTy32HWJb/kA8qs/BsTyJ6ShWtLw0tx21utgwmDGsWUyxrOmBxkk1hTtI+
-	 dB7veqOCI5k4UITATAfXp/Wq7VdxwaNfDUOgmq0wpBrN4AZr13aPL8qfly/fX0ELIF
-	 W7TDxxCj81G78MpXQyGAU1c5QYmTf9JH1U8AwHWw4NiabQdNIqwGE8LsP81W8IeliI
-	 HNRtHrYSs3YMEA4OOnW+av1A36Dl6ihFgcs3K+nqZeLfEwsA4EtX8VROaQcEpVjnW1
-	 2KdEwSvPiVvfA==
-Message-ID: <31faf348-7b3e-4539-b01a-b7acbe51b3d6@kernel.org>
-Date: Wed, 9 Dec 2026 10:26:29 +0100
+	imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hl+mcukF;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf02.hostedemail.com: domain of ye.liu@linux.dev designates 91.218.175.243 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=fevOsf7lHNA280jZmIadnwnpfALeXgozQEO2QP8y1do=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796808407; v=1; x=1797413207;
+ b=hl+mcukFh5OYHJ2/4s7fsVZXO0VPuBaRiraf9F2yB4KwA5KyCj31TCx5ATtpHIB6bywXkCRw
+ f2J0nrEauoAFa5URbXVwzyln82aDLtzVOfsUxKWljRrdkTDztqulJ5/RUW7WaFt/JQnt9L9l50d
+ 2MEtGQuv63yxl7zziVYpStqA=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 7d6de46cd574b4f2;
+	Wed, 09 Dec 2026 09:26:47 +0000
+X-Mizu-Trace-ID: 7d6de46cd574b4f2
+X-Migadu-Flow: FLOW_OUT
+From: Ye Liu <ye.liu@linux.dev>
+Subject: [PATCH v2 0/8] mm/vmalloc: assorted cleanups and minor fixes
+Date: Wed, 09 Dec 2026 17:26:40 +0800
+Message-Id: <20261209-vmalloc_cleanup_1-v2-0-268ff3a99df7@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Docs/admin-guide/mm: fix shmem THP policy count
-To: Baolin Wang <baolin.wang@linux.alibaba.com>,
- Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
- linux-doc@vger.kernel.org
-References: <06AECC7186CC8C70+20261209075345.1319618-1-zhaozhengzhuo@uniontech.com>
- <fbdc7b8e-f132-431a-b69e-e47114883c2a@kernel.org>
- <68d2faee-30fa-4060-8da6-4ba2a9757a3a@linux.alibaba.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <68d2faee-30fa-4060-8da6-4ba2a9757a3a@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+X-B4-Tracking: v=1; b=H4sIANAeGWsC/22NUQuDIBRG/0r4PIdaWe1p/2OMML0toSy0pBH99
+ 2kw2KCXCwe+e86GHFgNDt2SDVnw2unRBGCXBMlOmBdgrQIjRhin4WA/iL4fZS17EGaZaoqbqpW
+ qrYqS5yUKf5OFVq+H8/EM3AgHuLHCyC6aBuFmsHHYaTeP9n20PY3zbyY9yXiKCebQKKAVyUib3
+ XttlvWqwKOY8ezXUJwZWDDkOam4FClR2Z9h3/cP2x93NQ0BAAA=
+X-Change-ID: 20261202-vmalloc_cleanup_1-b9fcdf978658
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Uladzislau Rezki <urezki@gmail.com>
+Cc: linux-mm@kvack.org, Ye Liu <ye.liu@linux.dev>, 
+ Ye Liu <liuye@kylinos.cn>, Dev Jain <dev.jain@arm.com>
+X-Mailer: b4 0.14.3
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: nst66puy6cbkstw3dst9hu78zj5otzqe
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: nu3kcm1pmmo7un89r1pzfhis5ng88c47
-X-Rspamd-Queue-Id: 55A2D40004
-X-HE-Tag: 1796808395-981845
-X-HE-Meta: U2FsdGVkX1+26V+aQYSO6W3pgJgYiw+cS9YVg6hbcKKon+NsEvbOnGNrM5VDDteV4daslaOvc9RlOYdkDn/kHWhSgwLZgn5zUxLn89gzk9TPTTBxDJLh2CnifdGtETqXMDyOp4MiwEJHiHxyboLWfzyXA5wGUJTJmmyP/0NIU81lVW4CsKNpp46CQgOV4oRt4Fk6IJNfyei3QPC8xdrx8cBHRzzN6nE/valcsUnzgERj+LdtdMJMii9Hkl6xjH6Zue92RneFb39tCZVVHz5xbzneFFN+mvHU8/c8x92mSJ0enNPe5J0QX/ZohmKuN8D8IukDM611LHVeNq2VOUhwkerid1+Lkn1/age5xZhF2ST2fHoGO0bL3A5NMhNSAz1fQaqGLWG0noXG3FbY1xSTntprwDA6/1vjRKjjG1Qe4fW0MK0poRnkKvAL+X9hkN4g3cEFfgMqPK7Owj9uhUC6R/4xmlNXMVHprBe3H3q7U9hNVxHEbqaaFbRWiW1FZgxe9wdfbZUMKXQb9rh3KGIFAiL1UcfpCSTooDO4Izk1vfK054MJPDMY5wm1JfO5SBcxIXOD4H+1byONbfsgEttIO9FJTuX8a5CYpE7qmfnHU3tRxT+kwKxz4dw9EeY7s/3g2KrWSyt6pmK88Lv9W4ZS5ODrcsm2izw82bvu9H9dvUVaM52bxoJydp708uHUG7csT+gFJmi9wgLPQK+iNz8YTv7UJlU+pOiWE+aY/ryjwcmx1pud+UkSk0AMWO+bLxgRX0w8YzSZCdU7uEaUAgcHmeIUluxcdJiyGF8+5/bf0eWYDjuKMSaJbN3Nv6yIUvNdEv+eNO4RumHVasr9N7UgxOvyJh/m5Rf6GNDZRfQPtJSvr7izKSYRTA9m/44LQSsX4bgUj6S0WYcuiGD4xXqtl2GITfPKFnYjb86oIiuRCrQSW59N3A4Y7IRQKHVSCp6cJnoIdXd0AqsSwdpVL28
- 2xAKCzh8
- ZES/sqFHeVacMnJua1ETgzHdleUMkXUsb34z7r4yZC2V4k1ZoXVhyXzSG6/7+chtMO6MqRGhzxjvvpuNgtkCCchpEGDj3VFDaj82TaXzEiFgrIbIgFEYp5LBdEJ+pJrxX5UEKQ337N5q+ac13ekPHQl+BgEIlVRc0FOopJThfRtF34uEdmdLKxohGwebx/1lIEhv7KhnJVvdBwyfTy7+j59qoFq1oo51swWY+45IshpSMIyS9xvjhF6mjrsuy04GaedhuKkY04oF17fGdu62aOXGb8iIReKJKkRJ6/87CL8bMpiAdaFMONKFNB5MenC2JHFmDyiomvPqgufvFHe2dN/LGvX+2zofPDnGJ4NGok/UYH/6O5fbif42UFuOtjN3d0BixVPBroqudqlQ1l5rhfHze+XomqPXT9SZv0L4vxJ5kkNsgM8w+2uddVWFHnfLrsPv+i16ULYpd0UJfMHKaGRM+kiudpH254j5Oy5sHYNJaqxcCa+fbqWoeH6Rp51CdS4L59sibLUaMV55CENmxxELC8Aa+C3xg8TU+ahi1jpp9nurGM2G6vPbvmA==
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 0307680007
+X-HE-Tag: 1796808408-6889
+X-HE-Meta: U2FsdGVkX19h8bDJlgl6bzB2hZV4rHTeXFFtmojsO0v3lSJBHN5t8FiqJDNNKriFfVESbVYE1qJNdD+ZToqPkf1kdD1Pr8QFzEGSEsNXdJLMM/ggQ70B/938TaZBCRw6n9A4g8FLWtCWUUiVG9SYE2Mv+KsCXZQEDpxtUALMgDyusaGBMKunxtXBl9zjfFinQ8zrDXvJXV2vNQ+bmaA35z0FmTqhm95pZ5zzKZ5nf1VTAuJALWaf13VX1nZgIzqjaMSktH3CSjGn5OWt1tr+LC5q8rbvPKHiPL3hKp5bufS/v5QkjN1kAu7uV7d5FgT9gTIg7X/Q1KNu2zZQFrNt8ySaziFdQgGcic4czE6eHwrCnXD0h+7wPgrJl8bW2cYwh06Hs9PgsFKJaHA4F4fPc1P5fxOzsuI9axgWCMi/r6YNbXjPCS2Dx+P8DUheAfmHjvIharHHrBzONVCjd/M+x7K+xYn1e27j9hFXOA0lYumOrcKCJvrSDL52a0GpGbKlJ9+hFlVdPbO6ljfFPkMPeGi2Zg6sDW/8bgpSPmUa3mA8NeMlIFUJ7MXFCp8LxlLTYYTh+b/Mqy6Q3ddqouOrSW1/4mikHI2IRGb74wmxFSpX6ncE2iEGOIYXAmwArc/k7fsP/TaES8aB1VC9tIVPx+jO/RC6ZU1j8Etep9qTkWElpOD11tIu13HIe2Pt1u7wP0NqfciktcgBsFaKZ543XUyluiJZZ2GwDcYw2UUMkoK+HLGlfU20ynZfYpF5yCCkdE0kCMXRNNjRgtKTfiDUtNkHFy56KDDiW1mBq3XPYFDMucBLEybHbKD0KCAm8Ce8j4fp1tuc2HwBMWTB7NRg0BZE9MLgqXOuZKWGAOIOVI05FRvNhNSnfBwn3k2aqLDdsoYbSUGZNm9zNN0F8pSauMK3ZQOfqa4+6hzqqeONPjXrTADar6VuykqL+DfxGusjRHSEQVlJcQjpqPcUU8D
+ iK2lnySi
+ zyfZUFwhPbPHNog7/6teFhVthWoHrSOg7PGUPJKxDHWlLUTIMSZgukCUZOvTCam3qgw2wrfpchJQ00Cjg9SxrqSrK6EYZbjsuveU3A0HJTLAGdA6nF6+y0dMy226ung79qLlU/jSSy60Zu7X0L2XVxC5fcQOi+xK4sQH6AF4aCgXdpMuuRfk7rIXEDUbBDDJjFyUXtuFq+WnRmNND4qOrPBBVnPa7PvZpW9XadsTmqo01qvNbJPsEbeRACukE2WZvOZrXIzWbonBsyL9EYQtbQga4vIrxDeaFoB9yKg11NMSD/60Q9W3+ERYeHZpP+0rtnxUWO+MBEgJW4BqsJgO64CLUCrucOm/1cK/Wlgb8DawbBwsFSgRyi2ETDEzMvVZ2jjjOBWOSaVrPnn1cwyhaMWsnPfjnWBDipAl9Ali3HFj/BYRg0LJAqs1CtIBM5ZeNci/kpG9Kzsvj4BhsMexg5r0cMw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,56 +96,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 10:24, Baolin Wang wrote:
-> 
-> 
-> On 12/9/26 5:13 PM, David Hildenbrand (Arm) wrote:
->> On 12/9/26 08:53, Zhao Zhengzhuo wrote:
->>> The paragraph says there are seven valid policies for
->>> transparent_hugepage_shmem, but lists six, and shmem_parse_huge()
->>> accepts exactly those six (always, within_size, advise, never, deny,
->>> force).  Fix the count.
->>>
->>> Signed-off-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
->>> ---
->>>   Documentation/admin-guide/mm/transhuge.rst | 2 +-
->>>   1 file changed, 1 insertion(+), 1 deletion(-)
->>>
->>> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
->>> index b187d618452f..fd427d44f822 100644
->>> --- a/Documentation/admin-guide/mm/transhuge.rst
->>> +++ b/Documentation/admin-guide/mm/transhuge.rst
->>> @@ -389,7 +389,7 @@ is not defined within a valid ``thp_anon``, its policy will default to
->>>   Similarly to ``transparent_hugepage``, you can control the hugepage
->>>   allocation policy for the internal shmem mount by using the kernel parameter
->>>   ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
->>> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
->>> +six valid policies for shmem (``always``, ``within_size``, ``advise``,
->>>   ``never``, ``deny``, and ``force``).
->>>   
->>>   Similarly to ``transparent_hugepage_shmem``, you can control the default
->>
->>
->> Yeah, why not
->>
->> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
->>
->> I'll pick this
-> 
-> Sorry, please drop this patch. 
+This series collects a set of small cleanups and minor fixes to
+mm/vmalloc.c, mostly around the vmap area pool management and the
+free-space initialization paths:
 
-The six vs. seven is a correct independent fix, no?
+  1. use ALIGN_DOWN() instead of masking with ~(align - 1)
+  2. extract a pcpu_cleanup_vas() helper to avoid duplicated KASAN
+     release code
+  3. fix a misleading pr_warn() in alloc_vmap_area()
+  4. simplify the is_vn_id_valid() predicate
+  5. move the pool length update under pool_lock in decay_va_pool_node()
+  6. report the node count when vmap_init_nodes() falls back to a
+     single node
+  7. drop the double negation in vmap_insert_free_area()
+  8. compare addresses directly in vmap_init_free_space()
 
-As I discussed with Lorenzo before, we
-> agree that the 'deny' and 'force' testing options shouldn't be exposed 
-> via the shmem kernel command line.
-> 
-> I sent a patch previously [1]. If you want this patch, I can resend it 
-> with addressing Barry's comments.
-Then do that, please. I'll not queue this here for now.
+No functional changes intended.
 
+Signed-off-by: Ye Liu <ye.liu@linux.dev>
+---
+Changes in v2:
+- patch 1: apply ALIGN_DOWN() to addr_to_vb_idx() as well, per Dev Jain;
+  add Reviewed-by tags from Dev Jain and Uladzislau Rezki.
+- patch 2: move the loop into the helper and rename it to
+  pcpu_cleanup_vas(), per Uladzislau Rezki.
+- patch 3: use the "range: [%#lx, %#lx)" format, per Uladzislau Rezki.
+- Link to v1: https://lore.kernel.org/all/20261203-vmalloc_cleanup_1-v1-0-6ebde19040f4@linux.dev/
+
+---
+Ye Liu (8):
+      mm/vmalloc: use ALIGN_DOWN for vmalloc end alignment
+      mm/vmalloc: extract pcpu_cleanup_vas helper
+      mm/vmalloc: fix misleading pr_warn in alloc_vmap_area
+      mm/vmalloc: simplify is_vn_id_valid predicate
+      mm/vmalloc: move pool length update under pool_lock in decay_va_pool_node()
+      mm/vmalloc: report node count when falling back to a single node
+      mm/vmalloc: drop the double negation in vmap_insert_free_area()
+      mm/vmalloc: compare addresses directly in vmap_init_free_space()
+
+ mm/vmalloc.c | 100 +++++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 52 insertions(+), 48 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261202-vmalloc_cleanup_1-b9fcdf978658
+
+Best regards,
 -- 
-Cheers,
+Ye Liu <ye.liu@linux.dev>
 
-David
 
