@@ -1,90 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C553606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB95D606A320
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:04:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WeqkdYeF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rac7UhCJ
 Received: by kanga.kvack.org (Postfix)
-	id 68F7D6B05B4; Wed,  9 Dec 2026 01:02:17 -0500 (EST)
+	id 780806B05B1; Wed,  9 Dec 2026 01:04:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6193C6B05BB; Wed,  9 Dec 2026 01:02:17 -0500 (EST)
+	id 7302F6B05B8; Wed,  9 Dec 2026 01:04:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 507696B05BC; Wed,  9 Dec 2026 01:02:17 -0500 (EST)
+	id 61FA96B05B9; Wed,  9 Dec 2026 01:04:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 23B1A6B05B4
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:02:17 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 878F71202D8
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:02:16 +0000 (UTC)
-X-FDA: 85523399472.12.879F695
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 0D3F34000E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:02:11 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=WeqkdYeF;
-	spf=pass (imf07.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.2 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
-	dmarc=pass (policy=none) header.from=163.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CE0236B05B1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:04:39 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id CAFA4A7BC1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:04:37 +0000 (UTC)
+X-FDA: 85523405394.25.26AA710
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 2E0B6A000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:04:35 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rac7UhCJ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796796135;
-	b=nJ85gZeYWrkQSY1JoILl9uAtsh5YW4KmtBuWQbEYhHRR3ueK+cE34S9zNX8O7pqQ8itBoC
-	yx9B7sw/kzNN+1G4lLSHPDvSToETlyJNIfOR4Yd8DMnrOumBeKSdbEYMhxmxoiCKL4UeeN
-	9suPrmi7lVUwdR6wjGwc7GeICiX7/A0=
+	t=1796796276;
+	b=y4zklgG3qspi6UlEdECKiIjKbmMGaNRTX+UdAnGZwFDLEKZd5IZiKdf1EkxC1nAFEKRW0X
+	y0tYFXoTOSZddKyXSR1jDHAFeFuyCTQyBLAf7yHSIXxWauYdIf2guRbd2+bhv9JNdOpuTz
+	mf0mznrJ4pRuSohTy2jVlSdZ5KHzcCA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796796135;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796796276;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=ATvLItTRHijvISlsk5eHS70vbo27Uewc4Gok8DhhdAc=;
-	b=OtdHXVGit/PwEtOC0JF8biES4B7UT0Z6Tg9QQy89WYt3cq6sArX7iCaSe0v0DSMZ4OjjAC
-	HXSH+VBQWHrKPLxzTjEmSYaYRmHS2V44RxEhlwGffyOIeEG4fUixiWzVYE45xUXo6w+aKI
-	PIC0BZRFBr3dzmdIGCpD84zJCRTcj1s=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=c6HPrAGZGvwu8ykMY1G3q0JI63irvIZz5rAKYdh5Bqg=;
+	b=c+GGGQnW5J0jpIYawLwacN9pGWBfEzjR98hmHVikcLmZ4MCTRdYYo8Dgqq3zeiKYJ8dUGv
+	suAarUnAX22UthYrZ4FjLeYrjSOo6YFYvkxgQi3HCIpAxxFc99OpNDK8rfCktXjJP3CHb7
+	n0WW8YgGzE1Huroe2jnW2dObWLdmLk0=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=WeqkdYeF;
-	spf=pass (imf07.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.2 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
-	dmarc=pass (policy=none) header.from=163.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=AT
-	vLItTRHijvISlsk5eHS70vbo27Uewc4Gok8DhhdAc=; b=WeqkdYeFvryeBqk4rQ
-	Qg/DOdm+2xkwUJAcRyoDOkmwbxQPsUxP/KGZEeUV/MLmi+9fE+/iVGARLi728NHI
-	eKJNCXlKKo137JN4ObydhvW9jJVQIWrvYDF+97GXn58t3ayd8ksPPps1+RMlrc0U
-	ffpSjEmIavVsDrRLuAFBoGDzc=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDn77zT7hhrK8y+NQ--.18723S2;
-	Wed, 09 Dec 2026 14:01:55 +0800 (CST)
-From: liujinlong176@163.com
-To: sj@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH] damon: fix typo and whitespace
-Date: Wed,  9 Dec 2026 14:01:55 +0800
-Message-Id: <20261209060155.291104-1-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rac7UhCJ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 68300600BC;
+	Wed,  9 Dec 2026 06:04:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D7F81F0092B;
+	Wed,  9 Dec 2026 06:04:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796796275;
+	bh=c6HPrAGZGvwu8ykMY1G3q0JI63irvIZz5rAKYdh5Bqg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Rac7UhCJziT++eSMKwxQrVsCqawEruXSs08Ijy1zJPmyFeJS9/BGmNfzVgiIpTT7j
+	 EChsDbXbIZdMiaTchRF05B+UHgG7gHStCN1DqEbQ12gzeUXTJCbx/aXyilQTGqn03c
+	 XScp/maLjvb4a7cNciV0u7KPBqARj9nuwDM/S/YNKMCIK8dJ8eCXGFeXzMloWQ/LKE
+	 W8vo7DHTiYtYtb02XC2ikISHm+CW+ydbeFcfSaHLoaJTr6TIwxcGfscoxB4kw2UYHi
+	 nDZtKx/3hdE+fXEPyhnPcBAJMcrm3r1TjbkCzhWLFTeoEkxatnLTy1PJfNFsfq55LN
+	 kIeJArXXrGssw==
+Message-ID: <sashiko-outbox-258087@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] selftests/exec: add an address randomization
+ test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Brian Witte" <brianwitte@mailfence.com>, "Kees Cook" <kees@kernel.org>
+Cc: "Rik van Riel" <riel@surriel.com>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian
+ Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, "Lorenzo Stoakes" <ljs@kernel.org>, "Jann
+ Horn" <jannh@google.com>, "Helge Deller" <deller@gmx.de>, "Justin Stitt" <justinstitt@google.com>, "Daniel
+ Micay" <danielmicay@gmail.com>, "Shuah Khan" <shuah@kernel.org>, linux-mm@kvack.org
+In-Reply-To: <20261208060257.644536-2-brianwitte@mailfence.com>
+References: <20261208060257.644536-1-brianwitte@mailfence.com>
+ <20261208060257.644536-2-brianwitte@mailfence.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDn77zT7hhrK8y+NQ--.18723S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr4fXr1UJr1rWryfKw1kuFg_yoW8Wr43pF
-	4kt343tFyYqr929a1kAF9rAw1UK342gFW5WF93K3sxAFn0qw1SqFy8Jr4YyF1Dury2qr43
-	tr92yFy5Zay3AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbWrAUUUUU=
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6BPQ42sY7tOniwAA3q
-X-Stat-Signature: cqybqm8fsh5c3d7rsokt7f1sa7mfohtj
+Date: Wed, 09 Dec 2026 06:04:34 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0D3F34000E
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796796131-207909
-X-HE-Meta: U2FsdGVkX18oYioEMAeU1qGfpXbxrMjCMxMH+WMRK+mP+kGZMmCGcDpU9pLtGt0kxim0jo0Rqm+6AgUndOTXnBiAsuPcqDt30wDkQPJSIqEVvRcD/P/F0EwlZAo6crc8iQDTAmryV4dk0zSJjvsa9Nmw/gBKcC4DbdWQ81z5geA5e6AldEpaD9KoZI41az2sQLx5q6plFFIG1CWa4taNLCk/S4G0acQRXKlPQM8hyRARHkidX/wSZuxjSthODKlr/bElfU515BOpb9y1syPYdIGIYvHz4dueu+AWez7UWfPHHhX4k9XEvMIEaXlRehSFIfPJ/r1GFuSB1GKNRtur6ZJHStoZkje9IxFka3TlafJi6V9kNuC5gbD/FxtLUxteIGq20CaAjZMyax3lBESkTS9NOMbhaiLewFjCufQP9tzl44TrJEwpzY1iUT2g7SsqEZx/HQnkF/CbN+DhifPRYq5M5sQVMf320NS2vST8/Vd99+DBCEKUiHaMRbgFwgGotjfFssZ9O8Vlg4fse9neY0/o9TZQmNX36gHn57Qh9z9OL9Znj+0kykMU87SNR6OzNbkR+R5QAoBRUO0aGT9nVj6h7W8Hf3oQuUW5ULyP+z+2J5nYW6oz6UreX67u3Db5ncEhC72awq91Ato0ZHAFWKUMbgx8QZcb3JXqfS11ixqjeCcMw7NB/yBB8GyuBajpnIahVhpOBoE2RN9aLZZM3iwKVhjrhGoH3IlBwYLGuFWvBoKxMBoUJtPIwPIppaVqiQWLAKmJ1n0ypUcaSD0Tu6yd2uvj4fIMjnccXdwiKgKv6udb9Harra2ri4ZFJPjSN9RqORn1fxIFcbXCoGH6ZC/2nWyw6S9nizqgnqCMvX1tO2amW8gT7WGLssikgSk7GuF0V2PcftxqN/U7MnebXD8YyfLRaqNPHrU2lM3dJme7pu7fhCwwt2CV/7g4bB+ZREimf+18UbRv2giezKT
- /PyxxHQJ
- kipkuyQhQWUmBvUbIjxKwtzyeLryWPh+JZtIdm4V/HYmm5RaUrD5DRTjZZbrByPf0+6oIdvL8n0uN1MIW9hxzF3YgodXRuhu3jWG/qeUKMsWfoBem9D+bx3Liq781un8vy/pBdcljB5RzgioNXiVP466SaWc06eCLSo6Bfz9AeraPLwf/GiU+WAqPcjlsRsS6jg67A8U5rW2j7Kj43v/lmX6T4lz53CyxjgbiKj986gnO9RJbx2GPVbg6rroL3V1wjqZr1DQDYZOY3XR+QWmfcwNWf0w1nzYczQ1F8oqSqOjYbJ6ZkQhs5U2YVrr+76MSNZ0JVc2SJkpYYgrHm9EDUZ/zktV3S5R3+xVo2GC3VQcinmQDcOC0W7mZSsu+VKOlVZsK0GRhKfKZUx9wV7DyUVypRSQA29n/qNzsju09TvKBnvRUbIDSK/sXw3pzjdPBvWAsKgVPgkx/Wfk=
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DIET_1,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: j4peppdzhkpprgms1e3edqywd64qbpnt
+X-Rspamd-Queue-Id: 2E0B6A000B
+X-HE-Tag: 1796796275-429971
+X-HE-Meta: U2FsdGVkX1+PZc/ZonCv9d9xJYLuWRjBypmREEoS/Q8dEkA/JEaANvz7KpRoe/tDqjvN1/Z1eyuaHs7PTJkitFmRiN5RU5VChTG3FKcLm2c+8vY84VLwsQrWLliLsrjhSm9InpCJmWjMrzu5UWvCqLzB89wTtOWJuh0RyODZ6doPFBJJKZiP8QcYENB19wi+oI2jKQkTWpSbC/G0YhSazU22nxukpbEkUu2+N5PHI1/oEsWCiJSI9OEStF3cRCT/xc1Pz4J4mx4R8E364CMQ/FmOw7+O+u/m9RmTnxrkxHcFDpMejDmjPe0ESoJySw4as5OcWOnL0TDXaNm/23YJjScMNBMtq2cEsEQ9Tjv3XZMDqKgHXsDy8py+nyR6a5++qsjfKLd95VjG8sBi6Q79d1pa96lix0b6fbxgXSmVidIum7MyZQen1HETng0pupGAB01C4IfWw2+hMeZEZPsQ96ZfT+rq9eh901nsNq9XFKbgXlpLtxqsZm3TBrNhlARESTVnomr7oB6BGKxWxh4EucrSS/kNLIXXov4FmigOQfcbM9QAXZEtdxGmTMvSH02DPY7PdPg/303FQhjN/DVOSO3rs8OmwqyqmWZp5v7bMXl4NrHb+9NT7lCMkRhNtktGAaQWKMSen/uzlKtVLGTEXCXglQyz3EfxZK9SvumqVc25KqJM/QVDmCAuTvRvJKY08+R7EGJbxZVsicviqHrGriJKTB3mScZsySJm0v/+mIo+21eLoA/nDejqCnW7UhMu27yqetLvtPHTqu89Y51kgzJn5ecP/9WoYC047SVoqLxLxonHbH70CM/vlNTYDBSUrUIJwGAuxC9vDca4hLwG2UULsrjCXcKlIKRiFSx4lK/rlcAA2Khswb5pPEUavBRWgd6Xb1ERADmBL1sjydMMRfCfkyBK058uCpQgAm12Rht/J7+Zcp2VzZJwMF+LTYQ6WBnDIjGvvSzrPu02GM9
+ tgxN+Wg6
+ evfqQ5YrwCBniGggo/i2aJJHzVguyofnwoHYmLZ2AgTirziv/h/xAZd2Axg8ujTjQsTH6mG1To67XwThQg7h3Qni6Hh7cci7ry5u2OmKceeEAAzn+MV9TQONd4WB8yqu8+XuiWLi2Z7Zgod1UVB2PQ73StVtbKYYHCOVy2K1waaea1mKXtDeYBc5njfHfgLtdKo2823PqaliX7Q79ahK6rbmmEWugwcLrQ6n8llrmIZPxetqsvXWm9+3q3vyEb81/K7gHXJug7gq9dYjPXdkikakf/U4ZUgLCraZKVxg1qMh0yeHo6vnel9wyE70jGl/NncxhIuxC0YP0qlRQ6reCQ6NJpEY7xXd1Iy0DafqxsxjlF8laOxThbJkWst12U+FOgkga1/RGraSiWO5k0Y/AtmA0IAShAYEocRNxfESWKjurRhzzDsMXXAlEGWKHVbB4qmnnR7SnBmjpWFP9jMyyyZhDPP3BfrWyZkTE0ObH4wXgIsIaHVd9b4XPlay+jAwWlpnqgFtks0m5Pe5tlV3e+nAHueqkWrS+DdKsRW5t56pMunZdSaDJKm2wOwUFRJHcgsQDttME9DKv9v9KjNvw+m7lU3LFJIx8SI1DQ3OXBVI3ltq0ZjUPTKgVq3CufJSmwu8tVN2OFv+HzYtzqkv/q0E8JGw1Aa3mJQCmJ7dG7UgYNTNOJfoHluv4t1pcYczOmPDa8trWS94A25064lPRa56w1SirgfbUfGSpNdsmyHRi+D4eOjyXqHhGENdq+XFkUdoVU9zvjzcFeLS1Bwy3OnhT+n/wtOL4+hSBh++ynwc6zugaQQahsl1Meg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,44 +99,215 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: liujinlong <liujinlong@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] selftests/exec: RANDOM_MIN ignores ELF p_align masking in
+  aslr
+- [Medium] selftests/exec: negative ASLR tests silently pass on nosuid
+  or disabled ASLR
+- [Medium] selftests/exec: compile-time ELF_RANDOMIZE check
+  misclassifies ARCH=3Dum
+- [Low] selftests/exec: setid_ignores_addr_no_randomize() misses
+  no_new_privs skip
+- [Low] selftests/exec: unchecked waitpid() reads uninitialized status
+  in sample()
+- [Low] selftests/exec: misleading skip reason when arch lacks
+  ARCH_HAS_ELF_RANDOMIZE
+- [Low] selftests/exec: redundant fork+execve fan-out in aslr.c risks
+  45s timeout
+--
 
-Fix "Enable of disable" typo in DAMON_STAT module parameter description
-and remove a double space in damon_probe_hits_mvsum().
+commit 10f71a3145517eba8fda583ea3d4c3747e592ad9
+Author: Brian Witte <brianwitte@mailfence.com>
 
-Signed-off-by: liujinlong <liujinlong@kylinos.cn>
----
- mm/damon/core.c | 2 +-
- mm/damon/stat.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+selftests/exec: add an address randomization test
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index a1ac9cd65c33..a6a356716914 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -354,7 +354,7 @@ unsigned char damon_probe_hits_mvsum(int probe_idx, struct damon_region *r,
- 	unsigned long window_len, left_window, left_window_bp;
- 
- 	sample_interval = ctx->attrs.sample_interval ? : 1;
--	aggr_interval =  ctx->attrs.aggr_interval ? : 1;
-+	aggr_interval = ctx->attrs.aggr_interval ? : 1;
- 	window_len = aggr_interval / sample_interval;
- 	if (time_after_eq(ctx->passed_sample_intervals,
- 				ctx->next_aggregation_sis))
-diff --git a/mm/damon/stat.c b/mm/damon/stat.c
-index d90a43becadd..f6e6c4857ff8 100644
---- a/mm/damon/stat.c
-+++ b/mm/damon/stat.c
-@@ -30,7 +30,7 @@ static const struct kernel_param_ops enabled_param_ops = {
- static bool enabled __read_mostly = IS_ENABLED(
- 	CONFIG_DAMON_STAT_ENABLED_DEFAULT);
- module_param_cb(enabled, &enabled_param_ops, NULL, 0600);
--MODULE_PARM_DESC(enabled, "Enable of disable DAMON_STAT");
-+MODULE_PARM_DESC(enabled, "Enable or disable DAMON_STAT");
- 
- static u64 estimated_memory_bandwidth __read_mostly;
- module_param(estimated_memory_bandwidth, ullong, 0400);
--- 
-2.25.1
+This commit adds an exec selftest and PIE helper that repeatedly exec the
+helper to verify ASLR placement of the executable, ld.so, heap, and argv
+page by default, under ADDR_NO_RANDOMIZE, and with set-user-ID copies.
 
+> diff --git a/tools/testing/selftests/exec/aslr.c b/tools/testing/selftest=
+s/exec/aslr.c
+> new file mode 100644
+> index 0000000000000..8fa5929dc6123
+> --- /dev/null
+> +++ b/tools/testing/selftests/exec/aslr.c
+
+[ ... ]
+
+> +#define SAMPLES		64
+> +#define RANDOM_MIN	16
+
+[Severity: Medium]
+Does RANDOM_MIN account for PT_LOAD alignment masking on 32-bit ARM and
+MIPS?
+
+In load_elf_binary(), load_bias has arch_mmap_rnd() added and is then
+masked with ~(alignment - 1).  On default 32-bit ARM and MIPS kernels,
+arch_mmap_rnd() provides 8 bits with 4KB pages, while GNU ld links
+aslr-report with a 64KB default max page size.  That masks off 4 bits
+and leaves only 16 possible AT_ENTRY placements.
+
+Requiring all 16 distinct placements in 64 samples fails about 23% of
+the time per test case.  Lowering RANDOM_MIN or linking aslr-report
+with a 4KB max page size would avoid these spurious failures.
+
+[ ... ]
+
+> +#if defined(__x86_64__) || defined(__i386__) || defined(__aarch64__) || \
+> +	defined(__arm__) || defined(__s390__) || defined(__hppa__) || \
+> +	defined(__powerpc__) || defined(__riscv) || defined(__mips__) || \
+> +	defined(__loongarch__) || defined(__csky__)
+> +#define ELF_RANDOMIZE	true
+> +#else
+> +#define ELF_RANDOMIZE	false
+> +#endif
+
+[Severity: Medium]
+Can this compile-time check distinguish native x86 from User Mode Linux
+(ARCH=3Dum)?
+
+UML runs standard x86_64 or i386 userspace binaries so ELF_RANDOMIZE
+evaluates to true, yet ARCH=3Dum does not implement ARCH_HAS_ELF_RANDOMIZE
+or randomized mmap layouts: arch_mmap_rnd() returns 0, mmap_base stays
+at TASK_UNMAPPED_BASE, and arch_randomize_brk() is a no-op.  As a
+result, the executable, ldso, and heap randomization tests fail under
+ARCH=3Dum instead of skipping.  Checking for UML at runtime (for example
+via /proc/cpuinfo) would allow those cases to skip.
+
+[ ... ]
+
+> +static int sample(const char *path, int how, struct sample *s)
+> +{
+> +	int pfd[2], status;
+
+[ ... ]
+
+> +	waitpid(pid, &status, 0);
+> +	if (n <=3D 0 || !WIFEXITED(status) || WEXITSTATUS(status))
+> +		return -1;
+
+[Severity: Low]
+Can waitpid() fail here and leave status uninitialized?
+
+If waitpid() returns -1 (for example on EINTR), WIFEXITED(status) and
+WEXITSTATUS(status) read an uninitialized stack variable, sample() can
+falsely succeed if read() already returned data, and the child is left
+unreaped.  Checking waitpid(pid, &status, 0) =3D=3D pid as have_userns()
+does (or retrying on EINTR) avoids this.
+
+[ ... ]
+
+> +	for (i =3D 0; i < SAMPLES; i++) {
+> +		ASSERT_EQ(sample(path, how, &s), 0)
+> +			TH_LOG("exec of %s failed", path);
+> +		seen[i] =3D placement(&s, variant->region);
+> +		for (j =3D 0; j < i && seen[j] !=3D seen[i]; j++)
+> +			;
+> +		distinct +=3D j =3D=3D i;
+> +	}
+
+[Severity: Low]
+Could this fork+execve fan-out hit runner.sh's 45-second timeout on
+slower targets?
+
+aslr-report already prints all four placements and sample() parses them,
+but running SAMPLES execs per variant discards the other fields, causing
+1,536 dynamic PIE execs across the suite (1,920 after commit
+"selftests/exec: test the argument block's in-page offset"), alongside
+unconditional copy_file() and chmod() calls in FIXTURE_SETUP even for
+tests that never use self->setid.
+
+Because tools/testing/selftests/exec/ has no settings file to override
+kselftest_default_timeout=3D45, slower targets such as QEMU TCG or
+KASAN/lockdep kernels can time out before FIXTURE_TEARDOWN runs,
+leaving aslr-tmp.XXXXXX and its set-user-ID helper behind.  Collecting
+each of the 6 sample batches once and checking all regions from the
+shared samples would cut the exec count by 4x-5x.
+
+[ ... ]
+
+> +TEST_F(aslr, random_by_default)
+> +{
+> +	if (!is_randomized(variant, self->randomize_va_space))
+> +		SKIP(return, "not randomized with randomize_va_space=3D%d",
+> +		     self->randomize_va_space);
+> +	check(_metadata, variant, self->report, 0, true);
+> +}
+
+[Severity: Low]
+Will this skip message blame randomize_va_space when the architecture
+lacks ARCH_HAS_ELF_RANDOMIZE?
+
+is_randomized() also returns false when !ELF_RANDOMIZE &&
+variant->elf_randomize, so on architectures without
+ARCH_HAS_ELF_RANDOMIZE running with default randomize_va_space=3D2, both
+random_by_default and setid_ignores_addr_no_randomize report "not
+randomized with randomize_va_space=3D2" instead of naming the missing
+architecture support.
+
+[ ... ]
+
+> +TEST_F(aslr, setid_ignores_addr_no_randomize)
+> +{
+> +	if (!is_randomized(variant, self->randomize_va_space))
+> +		SKIP(return, "not randomized with randomize_va_space=3D%d",
+> +		     self->randomize_va_space);
+> +	if (!self->have_setid)
+> +		SKIP(return, "cannot create a set-user-ID copy");
+> +	if (self->dir_nosuid)
+> +		SKIP(return, "set-user-ID copy is on a nosuid mount");
+> +	check(_metadata, variant, self->setid, NO_RAND, true);
+> +}
+
+[Severity: Low]
+Should setid_ignores_addr_no_randomize also skip when no_new_privs is
+already set in the test environment?
+
+Because no_new_privs is irreversible, running the selftest inside a
+container or systemd service with NoNewPrivileges=3Dyes causes
+bprm_fill_uid() to return early before clearing ADDR_NO_RANDOMIZE,
+making all variants of this test fail instead of skipping.  Checking
+prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0) =3D=3D 1 would catch this
+prerequisite.
+
+[ ... ]
+
+> +TEST_F(aslr, setid_under_no_new_privs_stays_fixed)
+> +{
+> +	if (!self->have_setid)
+> +		SKIP(return, "cannot create a set-user-ID copy");
+> +	check(_metadata, variant, self->setid, NO_RAND | NNP, false);
+> +}
+> +
+> +/* The copy's owner has no mapping there, so the set-id bit is ignored. =
+*/
+> +TEST_F(aslr, setid_in_user_namespace_stays_fixed)
+> +{
+> +	if (!self->have_setid)
+> +		SKIP(return, "cannot create a set-user-ID copy");
+> +	if (!have_userns())
+> +		SKIP(return, "cannot create a user namespace");
+> +	check(_metadata, variant, self->setid, NO_RAND | USERNS, false);
+> +}
+
+[Severity: Medium]
+Can these two tests silently pass on a nosuid mount without exercising
+no_new_privs or user-namespace mapping checks?
+
+In bprm_fill_uid(), !mnt_may_suid() returns early before
+task_no_new_privs() or vfsuid_has_mapping() is checked.  When
+self->dir_nosuid is true, setid_ignores_addr_no_randomize skips, but
+both tests above still execute self->setid on the nosuid mount and
+report pass even if those kernel checks regressed.
+
+Similarly, when is_randomized(variant, self->randomize_va_space) is
+false (such as randomize_va_space=3D1 for the heap variant), the region
+is already fixed by default, so all four fixed-placement tests pass
+without verifying that ADDR_NO_RANDOMIZE or the set-id restrictions had
+any effect.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208060257.6445=
+36-1-brianwitte@mailfence.com?part=3D1
 
