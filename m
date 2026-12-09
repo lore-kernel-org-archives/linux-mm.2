@@ -1,144 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 40F91606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:57:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4DF90606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAYswej8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ex5tJMhB
 Received: by kanga.kvack.org (Postfix)
-	id 438576B05BC; Wed,  9 Dec 2026 13:57:23 -0500 (EST)
+	id 661826B05B1; Wed,  9 Dec 2026 13:59:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 40F8E6B05BD; Wed,  9 Dec 2026 13:57:23 -0500 (EST)
+	id 638EC6B05B6; Wed,  9 Dec 2026 13:59:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2FF016B05BE; Wed,  9 Dec 2026 13:57:23 -0500 (EST)
+	id 54E416B05BE; Wed,  9 Dec 2026 13:59:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id ABCCC6B05BC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:57:22 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3D48D16038B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:57:22 +0000 (UTC)
-X-FDA: 85525352724.20.C64E993
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E2C566B05B1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:59:40 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 82FB880317
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:59:40 +0000 (UTC)
+X-FDA: 85525358520.21.6E98173
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 81D5EC0002
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:57:20 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TAYswej8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	by imf06.hostedemail.com (Postfix) with ESMTP id B780F18000F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:59:38 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ex5tJMhB;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796842640;
-	b=vF0090/kmIyjLH54VHmurub42F80H8zmVoxRtufl6YwVyjo0w15zJdR/k6rnXH+hbwIgyE
-	891d4JW4BkZ9Ua8kpsEchCsOWSvq36nxJqjc1flnQ3gxHO1cRdXFJEfCtlBhsXj29C84B8
-	qubg4VpgKL6Skz0YkBuuJ0dS3iiye48=
+	t=1796842778;
+	b=iyZsWtpS2wobpJHr4x+8HmPkcm6h0spheB/Ayoc8E/UG2W8TJpesLojPTi7JrshGg/v6y8
+	tIpd+jts2SX2QKgMb1r2Lz1h5k5rexFJBMVCUlWcZcScnsDySPDkK7UGGGQnudyfRX/gSV
+	pCjkcxvaI746amLgX+VanJaPIVtFTeM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796842640;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796842778;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=f4HOlXX3PUbZ/yXHNabBapaoTnAzKtwtqrtHgdgW0sQ=;
-	b=XwcX1I4bJbTsikAdb+lx6+3v3zfcV4oPkJ3OUd1KQHcgTlEekSCoXxQJdc51HqwKArahPt
-	/0S4n4/ILPVLKpWw4RuZ9ZXfwFCiKY8SRuV1dFRYA818gAw1llqjex/XhH4E0CGMHSHcqI
-	Pa5uxiahDEQPPhKdHAsQVemxXsqVF5A=
+	bh=11SaqtkYqwwPEAOed7BgkqlI/e/kjHJ15YCmTQVylVM=;
+	b=EIagZZpzsLVD+SS0WGC784UKkcRPcID8H76Kx1gQgbHA8s/Nad2BuOJ2T8+c3KlDdbedoO
+	qw0XTJGWocf9adI66lRbgEY4fRVf3GBunyddh7kpFIQ0e5qTtYxE8pWqJ+5f6N0C2r4Xos
+	15EZXr+yX0/vjxIfPtyEez14bgu+cR8=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TAYswej8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ex5tJMhB;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 226CE60E5C;
-	Wed,  9 Dec 2026 18:57:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E6A1F0092B;
-	Wed,  9 Dec 2026 18:57:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4E3D360E5C;
+	Wed,  9 Dec 2026 18:59:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 578F21F00936;
+	Wed,  9 Dec 2026 18:59:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842639;
-	bh=f4HOlXX3PUbZ/yXHNabBapaoTnAzKtwtqrtHgdgW0sQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TAYswej8pSU7ZsUGVZln4ZPcpIKMnda0ji58FvrqDYdW6zc0MfN6YRgBPJ/0xrNIu
-	 XxYmY3eCZtzO5Nqlm5/6fRb3DSqbYCvTV69vXaKefM1y4ad3Jh7ZJHsYXiuYY5bC0L
-	 SgiHbpkN8CT991n9zYSp4/froOWU04MUpXDocm8JTUHLrPs+rzLxitSwB2jXYhKJPe
-	 h5kC8pz7oey3a+CNjlVdQgGY6c6/dlfdBUKGiSO4AKSIz7pWSvR4yCtGm/RPknII6P
-	 nOwnBTu5vioSljOKMecQ3WnvowGBOJbH8O8h+LpgjLl/ZcRunKAdQeyyxCUZYkYydl
-	 VQkO1K7Wk+8Ew==
-Message-ID: <df97adb3-f6a8-4420-b78c-20e13aee8aaf@kernel.org>
-Date: Wed, 9 Dec 2026 19:57:14 +0100
+	s=k20260515; t=1796842778;
+	bh=11SaqtkYqwwPEAOed7BgkqlI/e/kjHJ15YCmTQVylVM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ex5tJMhBL1ODc7iI/DqFjb8dSL+H6MSHCemrgoB6HrTFN2jXzTIVI0j01phCDCROO
+	 R+UZT+es58u+Og/bwLDSXakOeL82npaw2lrHqXUWoC1xYQjsRUpDyBbIAQhCPhKYfk
+	 1cTSroob9VWGd/bDasQWXDEAdZ0UcupegzVaglOBGqmnjsbX7AB2n/8+MmmtmAtyYq
+	 kDm4yb3cJlahpB2DM7/Vyx9E0+46mvBYBVHAqTd7eSREibo2n+yDEpHyo5S+QT5/LM
+	 +Zcl6/FjjsmYTiOorUe5j0yHh6/zb/hSlR7ygyr33WXGlFpdJibvq6abTQfTRQnmk1
+	 xxEuFORRXxhqA==
+Message-ID: <sashiko-outbox-259408@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v5 12/13] selftests/bpf: Add systemd-oomd style
+ OOM policy test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>
+Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
+ Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
+ Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
+ Shao" <laoar.shao@gmail.com>, "Lian Wang" <lianux.mm@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
+In-Reply-To: <20261209183232.2129429-13-bgardon@google.com>
+References: <20261209183232.2129429-1-bgardon@google.com>
+ <20261209183232.2129429-13-bgardon@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] mm, page_alloc: honour defrag_mode in the bulk
- allocation
-Content-Language: en-US
-To: sashiko-reviews@lists.linux.dev, Alexander Lobakin <alobakin@pm.me>,
- Mel Gorman <mgorman@techsingularity.net>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- David Rientjes <rientjes@google.com>, Gregory Price <gourry@gourry.net>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Usama Arif <usamaarif642@gmail.com>
-Cc: "Harry Yoo (Meta)" <harry@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org
-References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
- <20261208-page_alloc-sashiko-fixes-v1-2-ee7f3bb197d4@kernel.org>
- <sashiko-outbox-259336@kernel.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <sashiko-outbox-259336@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+Date: Wed, 09 Dec 2026 18:59:34 +0000
 X-Rspam-User:
-X-Stat-Signature: xoh4mogu9hyi48n7cdsorawmzk8qdfh5
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: B780F18000F
+X-Rspamd-Server: rspam03
+X-Stat-Signature: kenftrg44jxfiw5gch5mz14zs3ooq7af
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 81D5EC0002
-X-HE-Tag: 1796842640-404452
-X-HE-Meta: U2FsdGVkX18ejR9+/tua9sj1eJAPbNcvvKz7h5RtVJTOo8RtSjmPSRBsmkv1PVqn8jUFx+Qyu6/sqAC4kmttlQTREBP4Lxi6rDKpz0cBAOCvmq8yLjUzPFFuvpl05P9oU0g6KcDsyGd6Y6JSIp38I9QcZa2KSz9D5FeuIgiQoDQAd0N1Svi1rs+OyB5Gt4gtZSrsoYa+FBG1Q+4igmzYw1lkLcP1Wj2XBveOjNrYoIiTbCq7Oxfb1WDQbneFlji3EVbJ4bEG0HzIpvN9XgpCcydGkaHvKj88LLHrvVbok2geMq8r25sd2K+PR7DnpmBTykhZvzrdvGc20BUM4Wz1fk8Ul4xsHlZoMEDNs/IkadiJ3lR3VhRl6RnaRbuU40lgZSWoW6ttAOKBMsoi48CliR0KVQaw0Afvgtl27gqJBnzf8Rmjhrvnk/QQJlSKJa0rjSivC+d3GVmQwq8azGNw+jPl8m9Wn6unY04hj+TCb42rAfWyfjOhyuJfBm6svkwqmdZFlOBhRG868ds9AZc1KyXwxzCfKGvDea+uyDXC1ozDoxoZKwc38qKMW8mDCgch1LWfRJi/eGg3V/b/ERCFESZV7NfaQp4wu4rk3z++iLmAbf0Kr+1124yIuwHtd8+1o9QQgjaTI8mzjoTsYTz0n9nKsNdM005xKno9AKffJbLOUSQ+ltDWRA3tsFGBlr1MAPsVL+kybdlpPnU7XYCRqg3iV4uxcE9A1f+uepJByTVD+a6y1mGOYWtbbFUCFs6Ail7H7KkDEdWNXjOV70T4WbIJ7XhQRw7To0oj0eAvfaAIo93pAkXcDhoED4Er8oy1mw8YQF1yGrCDwi9guqeG0y9sWb7de6M+0mRppxxm3PvTk8jSLoGKXFENoOPsUxlZLiEIHc2vGu9kr+bnyIdmQtUSqQEoYFzF77N7MWRjULTRv13iKQz5Px8sD4uMBckUSIuEPWw1iV1Ii3Mulyf
- HMf4lrNP
- RdjmKLtYu6/nTknOkJ66v9T5FNh46m/UlujP8UdDBoIvYxWo+qQc2lAWohJu98GqYGJNuPSNTA6eo/LeqemMw740kO4UHROF09Qcv0KZai+8uiCh8qrtu1dKZ2oRKLg4WrHpnymtz69YRhmThgEbK7zZXcRvLqZpSjlfDdHlRlOxEPwIK7D9H3504nXL5CWCzk0yvTXBAWQVn12FBdCs+Mid62fE1fTrShAUUrUgLnuSxzFjFwqzTgE4vf3mAmchk3K+kjKvlasV1n61hKePcfnyeXwLgRO6TpDqDhYcTxp8BiDKK5rBsi1xH5pVrT9o2hXHti/1NzbPAq/qJz5/TD0a0ib9eiBGf85Bxpfz5KtqrRrbj5EZkSsaTux8fuqqZFxSkHgnl6IxNMO8i2YBkqm+sFqeaXVfuo2cfpAUMsWturi3zmGG9W7rKDKzIqeOnT+HWSMg/7h5hd2icqcxiF2w9QoPGw61EqTBPLgu5xcxL7rznrpIK8u3nnBoIJPL8YPAPJKT7GVvZGD9KbpSqaiZzFBFNuwPAdeeHKO5vm034j+g=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796842778-628607
+X-HE-Meta: U2FsdGVkX18ECBYA7vEkZdCqoeuqnwWLSYO75XWi8rGkN5Uc4tphX+Kzq4x9WGGtcvD6y1cfIBi4iX4V2HIA0pcBpE+6NC8yNkBYUwbYsVF38inHswPa+M90ktttPRYeW6LeneYze1AIgghdze6ABRxSIpHi6sxcpyMYEsoDo8FQvF74k/i4AaA53leFOveyYh9v5i665EvxhbjieULM+44uDrpBe0IOhmXb9VgszO9gtclepJSWhgyqmzWAIQ3heRz3ZCJfZKBpajunT6EAVy4Erhy6x7ikhtGyCvTitPMdokyByLy53g9j0KKY9KFtLy+EE+tmSIJOE/Uv4C+3OJOVUhFouA3Q36ToF1ubrw0voK/Irt2vVHSNtBBeA36zSJ/oIPM117VK3+8IDxKCSQUom04909mkfzFfAkoW12FWoj6dqtj71qcAxDOohaplmoGv/lHCcmmdwpzUcHlIybzl9GZbQE/TnHyTiymFmVFojrX6etafOcfV2lgAM9eUNZGjFwBk1ct4UCsBl4GLZFOua1JRuvaFrYugcOJ2H9Y92ncGYsJCIEv23jwBK4LMUrwYqb5XRuLZrvOj89Z77Bx5M3hRAAQv9qKJymGvcwJL60XzooX6jj7fuaIVaxU6K532anyLFv6UnNdoR/reYJ1KAJYlQ/0+4xBXDei8/B6e8sAVftMzI4V00xrwvhUrZSty9NOK6qKDrmH+/cgjoAdCcErsK/Fn1kXiS7IpGZWz2wvx7fs2oyYCZIifXFjlMYg72yImctmI8IpOCazycU3dqBrdshdyv+FefRmnToQKm5f7qD92DSX3C1kuv9cIVG+aWT0WA7UTLoEQ6Zv8MAbRGSJ36CvJ+E+GIJx4ZqtvJ1KHFoQkSe+WKTJH6zffdYS2cB3VijERh+ZsSJWtvl2464u6+k8HntVrbbNI/bzVNaQeyvYlplukaw+DYbavj+AcEplS9Ey4/ogj33h
+ 8XFPV2g5
+ E+ozUocsVAv7vJCDeRkpBk4TZ1vDD85U3aHDltDNQVfoL3bFEEC/tDhqyAbGiu0IbYdEfmMI9BM6o7V71Za0MpEsuHTsPoD7ELwaCg7ABRM6gAH8CbDunKAc6oeRkMSte3icvjAcf/bLHo2hYdjFiYFaP94adQAyM2y0fLsyRwrhXufIchbhyMikdi2tlT+4ZPOjThdO5RO6nDJQGv3oaCGagWoszuSyKP5HnvwZK8PwYBmdyEIbhy+ikdqN66uKargo+FJ/C4hchmreiRQKH2mEnXVjC07qcIdxD4Ig7hddYp0q0QGRPy/4xrGbbhlbGQVjbL6I78nVsRP9mYzT9E1CGgTpcPTPq0AaToDp0XA5qh90muYhDv/tL2bNz/Dhs1wbPR4WNFzl/kV3HkSHmKUrCqmsPQ1nCQXOxv2V+sNVBu6r/E8ekb5K7fk8es5i+tfAbuadq0/h2blW1K8HPo7iG4//mndrYqlJQQN4K0hB5I2o6Ls5dvTUFnOKSrQdsu03uHQePowucV135UbUfHeCfivPFJ/QGnwEsFB0DyADYLr6zourhMAPzbrLXX1x4nG+MM+lcRNSA1c8lWInJPi/HAmLRP680lhn1KenObUyHYrympJZ0Bm2v84ZAZjDiPeYE7lrsraMx963b5h35cAY9a5kM2yYlMEDY/dn4HxXgdB4emFHnjqD4fSLmHYoJpR3AVb93pk6FiXa+dvmpRPLmCburKOu6twxo7p8QmyVPTdywqKsOC5wdeCOSNWKZMtLZP2iEauyu47arHzKCk1/20xbfiY/466iw9YhcMCuRAorgvmTmy7ud+RIKTu8on4HVJKlV0/7s7DwJsf6F4abSKQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,70 +107,211 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 19:12, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: alloc_pages_bulk_noprof() skips ZONE_DMA32 under
->   ALLOC_NOFRAGMENT
-> --
-> 
-> commit bcb9e5780c28040c22e28d1a031b5556d5af6d0a
-> Author: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> 
-> mm, page_alloc: honour defrag_mode in the bulk allocation
-> 
-> This commit adds a call to alloc_flags_nofragment() in
-> alloc_pages_bulk_noprof() so that bulk allocations set ALLOC_NOFRAGMENT
-> and ALLOC_KSWAPD the same way single-page allocations do.
-> 
->> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
->> index aa905f8e48894..79c236636ca74 100644
->> --- a/mm/page_alloc.c
->> +++ b/mm/page_alloc.c
->> @@ -5227,12 +5227,14 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
->>  		goto failed;
->>  #endif
->>  
->> -	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
->>  	gfp &= gfp_allowed_mask;
->>  	gfp = current_gfp_context(gfp);
->>  	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
->>  		goto out;
->>  
->> +	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
->> +	alloc_flags |= alloc_flags_nofragment(zonelist_zone(ac.preferred_zoneref), gfp);
->> +
->>  	/* Find an allowed local zone that meets the low watermark. */
->>  	z = ac.preferred_zoneref;
->>  	for_next_zone_zonelist_nodemask(zone, z, ac.highest_zoneidx, ac.nodemask) {
-> 
-> [Severity: Medium]
-> Can setting ALLOC_NOFRAGMENT here cause alloc_pages_bulk_noprof() to
-> repeatedly fall back to single-page allocations even when ZONE_DMA32 has
-> plenty of free pages?
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] bpf: oomd_detach_locked() detaches root cgroup BPF link
+  asynchronously
+- [Medium] bpf: load_oomd_skel() races on calling process fd table
+  during sysfs enable
+- [Medium] selftests/bpf: unbounded waitpid() in run_builtin_oomd_test()
+  can hang runner
+- [Low] selftests/bpf: commit message omits builtin_oomd test and config
+  changes
+- [Low] selftests/bpf: reaped worker PID not cleared in
+  run_and_wait_for_oom()
+- [Low] selftests/bpf: duplicate CONFIG_BPF_PRELOAD=3Dy across arch config
+  fragments
+- [Low] selftests/bpf: silent test__skip() on open() error in
+  run_builtin_oomd_test()
+--
 
-FWIW I don't think we care. Bulk alloc is designed to be fast if there's
-enough memory, and otherwise there's probably reclaim going on anyway so
-peak performance is off the table.
+commit 4c194ecede70113a63832dd2ad309441f401f792
+Author: Roman Gushchin <roman.gushchin@linux.dev>
 
-> On CONFIG_ZONE_DMA32 systems with defrag_mode=0, alloc_flags_nofragment()
-> sets ALLOC_NOFRAGMENT when ZONE_NORMAL is preferred and ZONE_DMA32 is
-> populated.  The zone loop breaks on ZONE_NORMAL because
-> zone_watermark_fast() checks aggregate order-0 free pages.
-> 
-> If ZONE_NORMAL has no free pages for ac.migratetype and no free pageblock
-> to claim, __rmqueue_pcplist() fails with !nr_account and jumps to failed:
-> instead of trying ZONE_DMA32.  The fallback __alloc_pages_noprof() fails
-> rmqueue_pcplist() and rmqueue_buddy() on ZONE_NORMAL before using ZONE_DMA32.
-> 
-> Because ZONE_NORMAL stays untouched, each subsequent bulk call repeats this
-> 1-page return and three failed ZONE_NORMAL->lock acquisitions until
-> ZONE_DMA32 is drained.  Hot callers like __page_pool_alloc_netmems_slow()
-> then degrade to one 4KB page per call with lock contention on every packet.
-> 
-> Continuing the local zone loop to ZONE_DMA32 when __rmqueue_pcplist() fails
-> with !nr_account would preserve ZONE_NORMAL fragmentation protection while
-> still allowing bulk allocation from ZONE_DMA32.
-> 
+> selftests/bpf: Add systemd-oomd style OOM policy test
+>
+> Add a BPF OOM policy example that mirrors the core candidate selection
+> rules used by systemd-oomd.
+>
+> The policy treats leaf cgroups and memory.oom.group cgroups as candidates.
+> User-space ManagedOOMPreference-style inputs, are supplied through a cgro=
+up-id
+> keyed map. The policy excludes "omit" candidates, demotes "avoid" candida=
+tes,
+> and ranks the rest by memory.stat pgscan delta with memory.current as the=
+ tie
+> breaker.
+>
+> The selftest:
+> 1. builds a small systemd-like hierarchy with various types of memory hol=
+ders:
+>   a. omitted
+>   b. avoided
+>   c. normal
+>   d. oom_score_adj=3D-1000
+> 2. attaches the policy through cgroup struct_ops
+> 3. forces a memcg OOM
+> 4. verifies that the selected cgroup, selected task, skipped-candidate
+>    accounting, and BPF OOM status match expectations.
+>
+> Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+> Signed-off-by: Ben Gardon <bgardon@google.com>
 
+[Severity: Low]
+Should the commit message also describe the builtin_oomd subtest, the reuse
+of kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c, and enabling
+CONFIG_BPF_PRELOAD and CONFIG_BPF_PRELOAD_OOMD in tools/testing/selftests/b=
+pf/config?
+Those changes are currently mentioned only in the v4 -> v5 changelog below
+the --- separator, which is stripped when the patch is applied.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/bpf/config b/tools/testing/selftests=
+/bpf/config
+> index ce0db4be4d260..b388dfd77fb5d 100644
+> --- a/tools/testing/selftests/bpf/config
+> +++ b/tools/testing/selftests/bpf/config
+> @@ -143,3 +143,5 @@ CONFIG_SMC_HS_CTRL_BPF=3Dy
+>  CONFIG_DIBS=3Dy
+>  CONFIG_DIBS_LO=3Dy
+>  CONFIG_PM_WAKELOCKS=3Dy
+> +CONFIG_BPF_PRELOAD=3Dy
+> +CONFIG_BPF_PRELOAD_OOMD=3Dy
+
+[Severity: Low]
+CONFIG_BPF_PRELOAD=3Dy is already set in all five architecture-specific
+fragments (config.x86_64, config.aarch64, config.ppc64el, config.riscv64,
+and config.s390x).  Adding it here causes Kconfig override warnings when
+vmtest.sh concatenates the fragments; should the duplicate entries be
+removed from the config.<arch> files?
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oomd.c b/tools/t=
+esting/selftests/bpf/prog_tests/test_oomd.c
+> new file mode 100644
+> index 0000000000000..ccff4fcb3d630
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/test_oomd.c
+
+[ ... ]
+
+> +	for (i =3D 0; i < ARRAY_SIZE(cgroups); i++) {
+> +		if (cgroups[i].worker.pid > 0) {
+> +			if (!ASSERT_EQ(waitpid(cgroups[i].worker.pid, &status,
+> +					       WNOHANG),
+> +				       0, "non-target task survived"))
+> +				return -1;
+> +		}
+> +	}
+
+[Severity: Low]
+If a non-target worker exited early, does waitpid(..., WNOHANG) reap it
+without clearing cgroups[i].worker.pid?
+
+On return, cleanup_workers() -> memory_holder_cleanup() calls
+kill(w->pid, SIGKILL) whenever w->pid > 0, which can signal an unrelated
+process if the PID is reused while test_progs runs as root.  Saving the
+waitpid() return value and resetting worker.pid =3D -1 when reaped (as
+test_oom.c does) avoids this.
+
+[ ... ]
+
+> +	fd =3D open(param, O_RDONLY);
+> +	if (fd < 0) {
+> +		test__skip();
+> +		return;
+> +	}
+
+[Severity: Low]
+Should this log a reason before calling test__skip() and restrict skipping
+to errno =3D=3D ENOENT?  test__skip() emits no diagnostic text on its own, =
+and
+skipping on any open() failure masks unexpected errors such as EACCES when
+the sysfs parameter exists.
+
+[ ... ]
+
+> +	if (!ASSERT_OK(write_sysfs_param(param, "1"), "enable_builtin"))
+> +		return;
+
+[Severity: Medium]
+Can enabling the built-in policy via sysfs race on current->files when the
+writer shares its file descriptor table with another thread?
+
+Writing "1" invokes oomd_enabled_set() -> oomd_enable_locked() ->
+load_oomd_skel() in kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
+directly in the calling userspace process's context:
+
+CPU0 (sysfs writer)               CPU1 (sibling thread, CLONE_FILES)
+oomd_enabled_set()
+  load_oomd_skel()
+    oomd_bpf__open_and_load()
+      /* installs fds in current->files */
+                                  dup2(other_map_fd, skel_fd)
+    bpf_map_get(skel_fd)          <-- captures substituted map
+    close_fd(skel_fd)             <-- closes sibling's fd
+
+Because load_oomd_skel() looks up the temporary skeleton fds by numeric fd
+and later closes them via close_and_clear_fd() -> close_fd(), a concurrent
+thread sharing current->files can substitute a different BPF map into
+oomd_ops_map, oomd_policies_map, or oomd_decisions_map, or have an
+unrelated fd closed out from under it.
+
+[ ... ]
+
+> +	target_pid =3D target->worker.pid;
+> +	if (!ASSERT_OK(memory_holder_start(&trigger->worker), "trigger_oom"))
+> +		goto cleanup;
+> +
+> +	if (!ASSERT_EQ(waitpid(target_pid, &status, 0), target_pid, "wait_built=
+in_target"))
+> +		goto cleanup;
+
+[Severity: Medium]
+Can this waitpid() block forever if OOM kills a worker other than batch-a?
+
+In run_builtin_oomd_test(), target points to cgroups[4] (batch-a.service),
+which is spawned with expect_terminated =3D false and sits in
+for (;;) sleep(1000) in memory_holder_spawn() once baseline allocation
+completes.  If a regression causes the built-in policy or kernel OOM
+fallback to kill batch-b (or any other worker), trigger dies or exits after
+allocating, memory pressure ends, and waitpid(target_pid, &status, 0) never
+returns.  That hangs test_progs until an external timeout kills it and
+skips cleanup, leaving the built-in policy enabled and bpffs mounted.
+
+[ ... ]
+
+> +	ASSERT_OK(write_sysfs_param(param, "0"), "disable_builtin");
+
+[Severity: Medium]
+Does disabling the built-in policy return while the root cgroup BPF link is
+still attached?
+
+Writing "0" calls oomd_enabled_set() -> oomd_detach_locked() in
+kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c, which only calls
+bpf_link_put(oomd_link) and clears oomd_link =3D NULL.  bpf_link_put() defe=
+rs
+actual detachment (bpf_link_free() -> cgroup_struct_ops_link_dealloc()) to
+system_wq:
+
+CPU0 (sysfs writer)               kworker (system_wq)
+oomd_enabled_set("0")
+  oomd_detach_locked()
+    bpf_link_put(oomd_link)
+      schedule_work(&link->work)
+    oomd_link =3D NULL
+/* returns success */
+next OOM or re-enable             <-- old link still attached
+                                  bpf_link_put_deferred()
+                                    cgroup_struct_ops_link_dealloc()
+
+OOM events right after disabling (including later OOM tests in test_progs)
+can still invoke the disabled built-in policy, and quickly re-enabling can
+attach a duplicate link while the previous one is still active.  Calling
+oomd_link->ops->detach(oomd_link) under oomd_lock before
+bpf_link_put(oomd_link) detaches the link synchronously.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183232.2129=
+429-1-bgardon@google.com?part=3D12
 
