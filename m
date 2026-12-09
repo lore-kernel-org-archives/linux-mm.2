@@ -1,99 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D183606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 15:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A269606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 15:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=c0PExumf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pZE0pIUO
 Received: by kanga.kvack.org (Postfix)
-	id BACE16B05C0; Wed,  9 Dec 2026 10:41:06 -0500 (EST)
+	id 1C34C6B05B2; Wed,  9 Dec 2026 10:41:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B83BA6B05C1; Wed,  9 Dec 2026 10:41:06 -0500 (EST)
+	id 19B1A6B05B5; Wed,  9 Dec 2026 10:41:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A9A2F6B05C2; Wed,  9 Dec 2026 10:41:06 -0500 (EST)
+	id 0D94A6B05B6; Wed,  9 Dec 2026 10:41:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 91CE16B05C0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:41:06 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id ACADD4045E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:41:05 +0000 (UTC)
-X-FDA: 85524858090.14.96BCA2F
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 513771C000F
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:41:03 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=c0PExumf;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf18.hostedemail.com: domain of peterz@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=peterz@infradead.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D71A96B05B2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:41:52 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 71687160437
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:41:52 +0000 (UTC)
+X-FDA: 85524860064.16.229834B
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 9B78740014
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:41:50 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=pZE0pIUO;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf07.hostedemail.com: domain of lylin1023@gmail.com designates 209.85.210.176 as permitted sender) smtp.mailfrom=lylin1023@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796830864;
-	b=ym0La68g5rXqj/spzmHcw31U4dSFH8aD+HbmlaJ4q5Ey53mkU5fCCDDlLusdAqOwBZexRO
-	0ghgzSUWwjRRT03Drae8lVm+yUG764xgZBRTltDD5d+CIf+FgsuPnj6/GgRfSjIOVeeNyb
-	8iIUiiHTELnPTPpkbf77jF8XJkoFaSY=
+	t=1796830910;
+	b=U58mCEka69NYo2fdbsiK5VpQMn4IwCvIzkgDui7XVnuv9pmoOWkVQKvMTCvVWsEd9Gezo6
+	KwSF35aKvM/ttTMSObuej01tjhOZ4msmWnpVPUHoXXQjX69pO7Ep+Z1rIHBnK7E4+RaqJ1
+	hGTmBdQDVlxEmQOx5h7P1C8nRoM0I/o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796830864;
+	s=arc-20220608; t=1796830910;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pUFXnFgKgnvSgJDqKSTIqJVpLQ1F6UNCddhRoo4qVWk=;
-	b=qx3gl4cbHZEwIc2AVcn/cEKqNi4ZlJJM0+6o44n9TPUajt2/RcMiZIs24XUzJE+XcrerJv
-	yjI4thJ3QbfHJCjlXR57a+7h5O05BP5kHG4Ia8DBp8BRa09yr7C1mxRvLJETFaSeXnWyoT
-	w9SnYaZKOEs+pzN2TqtmYWPUCng+kIo=
+	bh=DqqdShMg74yFaGKVSI7dYtlkpXhoNUJwtwGmbtzsnmU=;
+	b=ZLHv65RbsJc70GxTFdgNM2VaG1jPU3Kg4O3Tgl50Z5PMtzXmiM1n2qIOBBMYaRSyNSlTho
+	2zXMUyQDfss9QIkZdjanqHDXr2sbDIaw8nI6zkUTZNZYq3LcGEtW8tCe+Fx27RoTfJgPC3
+	kYbbTwoEzW0wsM9bgcJQv8cHSBhNVaY=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=c0PExumf;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf18.hostedemail.com: domain of peterz@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=peterz@infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=pUFXnFgKgnvSgJDqKSTIqJVpLQ1F6UNCddhRoo4qVWk=; b=c0PExumfsQmKKXbx+bmUHXtN8u
-	QR0pk1Juce7ZjCwSBxBVr65M1VXY0zZRRM7q67JwhnMt2/vEhsBzdA4609L9cfxT70aZdpMXDRjLV
-	XFBGYIPg3JEBBZT6D7DVto/51ZtgiaMgpdozmIeBpO73Qlt8XLZGNlwRRTPQmbMdqw4/O1rGL0/4x
-	kZjeC391KozRUqc80J9g6/oJiXToUoluAoy0Bs1DnezvHx3r1uydb3zhdTAZK4fDgPoS+dIBVdUt8
-	WTWvLLeQ5rm5WzIdBwPX2rhLVu0SvGs0xLghvn31ltRSKA9YcqxLOyn8u9hJG/1I6hL0u2bPJzJyR
-	zYf3vDIA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJml-00000009wpa-3AcV;
-	Wed, 09 Dec 2026 15:40:54 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 62DAB3003F4; Wed, 09 Dec 2026 16:40:39 +0100 (CET)
-Date: Wed, 9 Dec 2026 16:40:39 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Cheng-Yang Chou <yphbchou0911@gmail.com>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, "H . Peter Anvin" <hpa@zytor.com>,
-	x86@kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>, chengyang.chou@mediatek.com,
-	Tejun Heo <tj@kernel.org>
-Subject: Re: [PATCH v3 mm] mm/fake-numa: map each CPU only to its own node
-Message-ID: <20261209154039.GV2883950@noisy.programming.kicks-ass.net>
-References: <20261209153749.15475-1-yphbchou0911@gmail.com>
+	imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=pZE0pIUO;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf07.hostedemail.com: domain of lylin1023@gmail.com designates 209.85.210.176 as permitted sender) smtp.mailfrom=lylin1023@gmail.com
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e07f81c279so742503b3a.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 07:41:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796830909; x=1797435709; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DqqdShMg74yFaGKVSI7dYtlkpXhoNUJwtwGmbtzsnmU=;
+        b=pZE0pIUOAu2k5NFfOaGiH6LLv+Thf21NroR2knoh7FYwC5z7AdvwGUIoosuR+fcQjt
+         YEFAEc8FN98p/d1yU5sX1KcrHgJVyZTz2kG8xYV4cxiLhsfOuPlWe7yAVEYdqt9AJW6W
+         pOmQxv/nSsOjj0DQWcI6QlNDCCnL0F3LGvVDALvVnCRg3p8GyjelxuwbcELkZWmRxw+r
+         KCbZj4aoizvCR5B/xDlhqo8uPQigAIegwzctZfxfWcC41wjctKJs9SEl5/s3tknqlmth
+         Ob9zAMqreSLatNrTD/cRWawM1JIe9kMVA8iyIRNGvVbZR4g3yLcbG9mvm8jn9kyNBDy4
+         w4Ng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796830909; x=1797435709;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DqqdShMg74yFaGKVSI7dYtlkpXhoNUJwtwGmbtzsnmU=;
+        b=j1jOGZ0J1Tq5JI0RmUmF+d1Mo/MFVpIivD6esHDnV6wtIU+vdMrYyp85/8i5kUxliA
+         qDHKG4OHcu6JO8g2X4vwLBj4VtLp2hU5lh2+5dRvaOrb56l+76nBgTY5M93TR5X/tI5e
+         K3DudvSKjx8iPDgchWWl8R0PHpnhRlL//w5yg83w05gd8TXBJqgGsq/TUAKYpUcoM5MU
+         TkMM0taBXUFrc2q9y53483LlkQgbxUgCvlcfKUz5FnB9U4H+Cl8pxD7sxQM8XtXyTWzh
+         tVFFFvtqdrZt3VBWBGwBMIRZHn6AYU6KwZKVizRq1qj6k+1xN7n/Jl2PzioRf8Obw9OB
+         FYQQ==
+X-Forwarded-Encrypted: i=1; AL+hErF8bdHu+8bkuyA3bOJCm+xTGlkk5OuhAChkhcr73iVuV2ONv8rKcGdKpYz0BKIMmcgVh20LIESpaA==@kvack.org
+X-Gm-Message-State: AB4q+uFqrnXZk98YGJpnNJ/eXSV/iThNTuUu4L1F4lCpfGdmp6fb1R1q
+	clXhoBfmwPlgG+b4GQhg/KR38OLh2CKp7gvD+rgDvosLR9dyst7Z2BPf
+X-Gm-Gg: AZFdTZfEHYV1iVbKAaDZFBBu9GzqVndPPUchJoCHiRdLqc0gzHEBgBhy/UNjBzTodPB
+	pL3BrNGa6H/cMrTFPu4FpPj/zkW1qCiXprwAyp19e30Jb27xBAKYxjKFPbWTx6HKRNUJWcrqAvM
+	Ba82veQV+qE6XZRlZ4N2luvlB2h2f5/84XtxqpNDRt38JuP+SGECG4UHKTEMbfB6OkuWgAn6zrS
+	FgNzlCZvxk9PZ5LCp2KSeYYX8E+KzgV76GZPkEEAxJGMf/cYCIKqE4bCVRAtjJTWJo21SD8/18m
+	78EqHo0EIbajHxUuK4ngoJP6VUSsLLWLfiLyVduJusG8ZY0/w0cYPMCfI+S2K51RuJO3qdD24ET
+	G/lBX0XhDhBDJxwli08f8cE+Wxm7Cu/EdZxBdrYkxI+/LixCDeZJTrlkkK90ZGX45uOsLlQIRcT
+	wd8WxlEEJDNc1StU8wmaWdtuCa2NvNezGMIrPEkpKJU2bDoOLKI5db6TdV6aQhJDRZFV0eab7hx
+	5OyuZ7u92zwHjjdSvfaXRsJYwEOtqb2aVnlqeit0rawGQJ3xpomyBQqaN/gpD7W0PYPYPY7pK+J
+	DfpffYUQ9DPlc8Ouz+XB/4ACEsHb2w==
+X-Received: by 2002:a05:6a00:b91:b0:8e3:c5fc:8de6 with SMTP id d2e1a72fcca58-8e4ff6de794mr3685457b3a.25.1796830909352;
+        Wed, 09 Dec 2026 07:41:49 -0800 (PST)
+Received: from localhost ([118.150.29.205])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc579632sm1990442b3a.42.2026.12.09.07.41.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:41:48 -0800 (PST)
+From: Kurt Lin <lylin1023@gmail.com>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Mina Almasry <almasrymina@google.com>,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] selftests/mm: allocate the charge_reserved_hugetlb pool on node 0
+Date: Wed,  9 Dec 2026 23:41:43 +0800
+Message-ID: <20261209154143.3403122-1-lylin1023@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206-fix-selftests-mm-hugetlb-rsvd-node0-v1-1-f52abae8e812@linux.dev>
+References: <20261206-fix-selftests-mm-hugetlb-rsvd-node0-v1-1-f52abae8e812@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209153749.15475-1-yphbchou0911@gmail.com>
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 5zt89fdyt7cx55ofyogrkfd8i1wbm8po
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: 7ewjbcraqjg65tfoomrs4ferhyb9prqc
-X-Rspamd-Queue-Id: 513771C000F
-X-HE-Tag: 1796830863-821057
-X-HE-Meta: U2FsdGVkX1/fY5tAJzy26BQ+PGviXsHkyawruE9XiGujiURvGld1qZb5+Nmpi11ATnygUFx6jXnOBc2JmeWvVGpNhRulcvupJGZbXP2j0ZqHmr7c3a3XkFcB1zW0dbmmUtw+GQq18z1Qu5FwWPxa7AzLaYPL8TcBLxWSlkLChUxA91jH5oRRurxQ5ZzgF8+naDgocC/EBwG2owJg1/penGGba1rGy0FTVN1Sm3lL2oLSbQnze/7t3NGM1rLCYdvkYf7BbrH4ObEBTb3ErchKNzGunUi5TBDaPB1Blt9CiOZXYjuWR35o/ED53mTLLUguAEBz2anEgdqr2ROAWQ4CnUNySJPRnYaTL8+hzKIQ8pC8PFzFmayrSqn7IuHcOA/crp90bA4CT1D7In7fHAHm/vRwTFRXVMtGDJa53znwpvAijT7lmn+kb7mBOYLHCpOLWQ/nKoZVfhMTKY+o54mmLMCD3Px+ud+dM2qe1wKRmC9hoXJmo4F/lJ766HfaijRRN2STNy5RF9ahYpyvET48q8zRXFJQkaFTi+G0kS7y5wOU06zCyExSPSRwkckiOr8Qf38wpFLDPW/1nxBZj85U5+t6bWkZotwLrPth75ckB9/NqCOHfrTA75c/1J4IAETd8ZE35C6OEgob6yuiElEgwCYfM2bpkI7dPUzniL6cdrsKMPYcj4mg5V9cDkd0mQ0YNB22Xa8lkY4VeYsTtz/J3EQuST4k3yfVaR6dE8Uq5uhXDeCmWnbzoNoL3VrZDpwWcdmakeW0HQU7O5KCElu4Y7J5hULhF7O7QOH0poaPiY+Jwq5DbHiq3AxlA5PEi0TGNwZo7DiPxa8pKshAOqYx4oiMjg0ozOcYkvs1/KYpDQWa3JWVYrx7x8d9zTYDkVoisWla9Lfknbj3bwqtj+Dpgo4DgZ3Togqr5wJlrt3buADnI9Kyqw9868epfF3wAPGqLadYrnqmwZDEk77SQP+
- KrkX8geG
- 90ELngQ23DAClE9WUIiKp0g5VvXFBKTsbemSGrzt3mYKcMbiWE8JIxBce4rvEGgc45TNFltZg+xYHgVSi46ZxW9JWEAyWpFlXqnEntS+M7H7ovT/Oa435m+cOZwRX88H8GnA8lsub3jFju3LMAWNLZyDyJ2smfUR0ViplGrPTryvoGvTbg0CK86HY2z05jvXHPu5jLm1R3Co6ALeONaQk9CZq+iADHQU5G5wngd3BxPO0bOcU/j6G1UJYxBC35C7z2/goCawsHaJjdcaao9CkjdLL1076O44U7rVaQae13WeMhSWJFjEwbN1kInN2K+CSsEzHYnRiKtkxxeG42lY/FP4V3bAUvRwAUG7GtAxL/6d5wPI=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 9B78740014
+X-HE-Tag: 1796830910-495785
+X-HE-Meta: U2FsdGVkX1970rQcormaDfKx3s8dLwi5VVD0r7E0dBQdS8LKxatypDavdqYi9WEzjK2DMwfH3QOjo68xV0AhUwQ+7lM31Vars5SOd3lC6HyaxWZes7Zp8icLuN5wT3hbJnvo6wxJRobhSsN5GpVn8eElbrhyKRqEFMB3bc7kqX3y/qCbCmjxFuxi1YVZUs2U2nO0AJhj8TSoc/Y9sEeWrg0iDL0LTIz5843JoxrEZ8Tkv1Fj061rw3scDd+T7irRayMhyAU7HKUaoVaM9+ibivddDCp6M2nAeZfiG2P4hTFAKcdTFm1jeuSb4Geoex32jFQMPggaC/y4Msmb4zfTUwzRoLUqLFwsS44jI9a9R4RnUsiOsNpuXlo9M5ZKluVxtOxCa7aECz73fVycQ5HjJcm2feTeGmu+ARgnbTH2BlKrflJwNZZvLNnqrbjDaE1iIg+npxC7Me50Tj2ELerypNdylaDYTXfS+j5Qn2IxQf0Z1fTasnyEYgO1VxUOUKDnUww1R7jSX2aKVPtUSoGqbjW99iQ0uCV/R9QRBkk/sYHGnO78CmYwdMzY1P007rqDLv69sFGfGSAxUvr1yX7mACp0yZ7Zr9e2aRQ7wic9bGEOEWm3y1IWTevOXCeMqOozuilQbHuDgqskGd1SeUYrJBiBO0q2JRUH3XaoSCSAqUGfLwzkRn8SSxCCv7TzRaBIPp58gX+jxLAbusaZi8yuxV/9mIZui2ppWd2REeBcftBfGaENua12jHbrsVMo5I7eRdTM4qti/JvSDIAH9jKXqT1bFOktG5tnDumynWv8iHshUthAzeLoSggqDBr2mjnlib3wS4pKIfmsbFeP7kc5tmKw+U+brAJHCLSU8FMtFGynQkX4AiPEZ4+08wposVkTQdoT+ZK5aW/QMGJHTF1l84imhBxnWiyFEMJjYQ8vJVROjV+0e7vYkjKp48fXqlCjQqX7HxxE9SV65lYb76X
+ 5j0GsA5Z
+ VUqccHJFiSL5nx7HBtibwaXW+qP4TLZisQyQ7PVUPm0GyV8Kg0KwEiXfImt6T3Co+P1Cq1aQUybPGvTTqwAq1kgL1+WncGGZnPV190m+vUERMdEA78Ua6Wlu3xe5nhOKWkeJOjweNC92ljkWleypvkIAb+TCZkL5WlTufY5Nh/v99LeHYMUJQo/+HSBODGb5D6XUN9RCIWgp8LvEsbpd3vlZkz7+OciYcjs6vkyXQhO1LTHm3MOM0bmJ25Hu72ua7qLoARtm21ucHU4SaKZO4ZYnObCnTUHZI/JFCkaLiyg7h+Zo6aoMfDE3rMdbliOXsOYOkAaVFhSf7XwoJJKn1hHRC9bew+79DuLkbbqXXJC3TO4XofEZ1WzAXEtgRKsQ0rbVmm9J33UKJLtyDm88M1vI70Uum+KIVqGo2Ni5xh/+FxZRApSCMgLAEHJNkTw8//FYzlVRvAbCa1NHWyc2TBAb0ACUcrOwCrQYK1XhARwDlszjHbcJ8BnJBXX/VBs7C9T5K7kFYUxnab7fLMuwU7lFQacPvcmLska7s2QMSaW+s+e4qB2pv3OX2O9Fi2e6btY5MKx9m8sCjExwaLpkaLzDdN1Ubuj5DFHHXmwh5yjgbg4XkPrUCZ9gixY5NZTED55hD6sCyDhtKSvc4NcH2jbI4Y69X5LVLMkjetOEjpa3+KVeQ4GYXYO5RAH/VTsGXjck1ZYSC4593QTPqlbjETv8gTaOlz8LTQsvp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,34 +130,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 11:37:22PM +0800, Cheng-Yang Chou wrote:
-> With numa=fake, numa_add_cpu() sets a CPU in cpumask_of_node() of every
-> emulated node on its physical node, while cpu_to_node() returns only
-> one of them. On a Raspberry Pi 5, whose firmware adds numa=fake=8 so
-> that memory can be interleaved across the emulated nodes, all eight
-> nodes list CPUs 0-3 and have N_CPU set, but cpu_to_node() is 0 for
-> every CPU.
-> 
-> No real topology puts a CPU in more than one node, and code that walks
-> N_CPU or cpumask_of_node() expects them to agree with cpu_to_node().
-> For example, sched_ext tracks idle CPUs by cpu_to_node(), so the seven
-> other nodes can never have an idle CPU even though N_CPU says they
-> have CPUs.
-> 
-> Set a CPU only in the cpumask of its own node, the same as without
-> emulation, and drop the code this leaves unused.
-> 
-> On that rpi5, node 0 now lists CPUs 0-3, nodes 1-7 list none and has_cpu
-> is 0, while the interleave policy the rpi5 kernel sets still spreads
-> memory over all eight nodes.
-> 
-> This changes what numa=fake looks like. Each CPU is only listed in the
-> node cpu_to_node() returns, and the other emulated nodes become
-> memory-only nodes. Their cpulist in sysfs is empty, they are no longer
-> in N_CPU or /sys/devices/system/node/has_cpu, and binding tasks to them
-> by CPU, with "numactl --cpunodebind=N", no longer works.
+On Sun, Dec 06, 2026 at 07:17:53AM -0500, Qiliang Yuan wrote:
+> setup_cgroup() restricts each test cgroup to CPU 0 and memory node 0
+> when the cpuset controller is enabled in the parent cgroup, while
+> run_test() and run_multiple_cgroup_test() size the pool through
+> /proc/sys/vm/nr_hugepages.
 
-ISTR suggesting deprecating/removing fake numa support for x86 due to
-qemu and friends allowing spoofing all sorts of numa topologies in a
-more consistent manner.
+Reproduced in a virtme-ng guest with 4 NUMA nodes of 512M each, on an
+mm-new kernel (d0d65ff2e433), running charge_reserved_hugetlb.sh
+-cgroup-v2 with my four patches to this script from mm-new applied.
+
+The script itself only enables hugetlb in the root subtree_control, so
+the node 0 restriction needs cpuset enabled there already, as systemd
+does. I ran it both ways:
+
+  cpuset in root subtree_control   without this patch   with it
+  no                               pass                 pass
+  yes                              fail                 pass
+
+Without the patch it fails in the first case with the same rsvd.current
+timeout as in your log. With it all cases pass, the multiple cgroups
+tests included. On a single node guest all four runs pass.
+
+Not tested: cgroup v1, and a kernel without CONFIG_NUMA, where the
+fallback to /proc/sys/vm/nr_hugepages is taken.
+
+I tested this with the help of an AI coding assistant.
+
+Tested-by: Kurt Lin <lylin1023@gmail.com>
 
