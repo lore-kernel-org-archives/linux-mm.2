@@ -1,115 +1,133 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED19D606ABA0
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C0FD606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:58:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9u+WFvr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RDdF6Yc
 Received: by kanga.kvack.org (Postfix)
-	id 0921A6B05DC; Wed,  9 Dec 2026 09:54:27 -0500 (EST)
+	id 10FB76B05B1; Wed,  9 Dec 2026 09:58:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 043366B05DD; Wed,  9 Dec 2026 09:54:26 -0500 (EST)
+	id 0C15C6B05B3; Wed,  9 Dec 2026 09:58:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E24D46B05DE; Wed,  9 Dec 2026 09:54:26 -0500 (EST)
+	id EF1636B05E4; Wed,  9 Dec 2026 09:58:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id A4FDA6B05DC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:54:26 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5C9F6C043C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:54:24 +0000 (UTC)
-X-FDA: 85524740448.12.9FA556B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 9D530140006
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:54:22 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N9u+WFvr;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C28A16B05B1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:58:13 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id B75001603FF
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:58:12 +0000 (UTC)
+X-FDA: 85524750024.03.C9BBD48
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	by imf31.hostedemail.com (Postfix) with ESMTP id DAD662000F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:58:10 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=0RDdF6Yc;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf31.hostedemail.com: domain of yphbchou0911@gmail.com designates 209.85.214.180 as permitted sender) smtp.mailfrom=yphbchou0911@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796828062;
-	b=6vgPOkiE7+zaFJKUmwdcdjIzxX2RNzSUgvFVg0zADQfNUur5Pr/qMwsnWvtv42hPFVfoA4
-	UdK+0VNG9+vGazAirWCrKtXH0vXeVncHjlI41o+/KGmlNXkl+aNnC0oPertqFuwapIPrXz
-	DF+SLAR5TDG312XP54ioZesa5lOKvbM=
+	t=1796828291;
+	b=Aw6TZVWjQkpJ4qqrtLKyKCfsjO3kt/jJ5lHj0Wf+XuWWVUQrqIj17MuyHAUQjYPkEUagN4
+	axiqZOfODpM7DX/nYmblWKZ/ZAqxqpLAUEw0v763zJYdolVZ0YDLzDWqUQ2vXoNhl3Jb28
+	KkVIm7rIkm25ybgQVolLZoR4ZDyURyU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796828062;
+	s=arc-20220608; t=1796828291;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1Z79aYV02QOI+SnoAA/nOoIlvkMnoiLh/34q9RFbQ4M=;
-	b=cB9Wz8hTLaVdJLvoz59DbyAB3aY9x8TgTI/HTMVWIybIxANWFwUbjs2vE00wPcxQpHCpK4
-	6PbOTSAhgJT50Hcbf1M76w3V2KahqrHx6lFi6wS3QzRZVGcoWp7DZrxQtrm7FWvPc2lDtC
-	HNIoyGy2LkTOmQ++pVors6S4aspYhNA=
+	bh=Wyvvla6HVVi9jfhe7cqOQYqZgjt2Tz3SpM2FWSdJ17A=;
+	b=SsooUzPhBx/dNffNXjfjMcaQtXcsxFYRmfHOVg4347Vtaq0LOR2pdnpjQiMLZm/Ho1x1N3
+	akqsKizEy15FlON25xANCUbNith0uUXYgll5oloXP1qh8L3n/YRdpFwtXtUSmK0ChszahD
+	Ectpqs5ydU90Z1dPTfsmZDcMcCzwGNE=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N9u+WFvr;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2D5B76255E;
-	Wed,  9 Dec 2026 14:54:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145B31F00936;
-	Wed,  9 Dec 2026 14:54:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828061;
-	bh=1Z79aYV02QOI+SnoAA/nOoIlvkMnoiLh/34q9RFbQ4M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=N9u+WFvr3VY9vdF78tuZhGXGr0Ww47khfQvTzT12Frjjf9CErN9UTLxWCPPKTqjz3
-	 WsFuNr0rz8L4/OAto6eAuu8GImv4q4qfxhtOsYLeib74PO8v6EBSzBOXGuOv9YyEQ+
-	 cpD8dJ8bA0d72ksvOAB4KF5OG36JOYFHVpaFKQwMZjyZQTMgx3leVY4hivnOThpZdF
-	 77sxhqYUKx38gX1mE8PmUVx8L3pIW2bxvH4qEtFU2pF15VLP/cSpONm20hD+XTIPUi
-	 mk/DUC3Zp0d7+4lSDq3r01pJNPAwPwRsGq70NQtYzcJCXFfJ+G2SvVBzF6iTIRzyPg
-	 sXkO3L7sSz2kw==
-From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:52:09 +0100
-Subject: [PATCH RFC v3 26/26] selftests/exec: test when a vfork() parent is
- woken up
+	imf31.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=0RDdF6Yc;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf31.hostedemail.com: domain of yphbchou0911@gmail.com designates 209.85.214.180 as permitted sender) smtp.mailfrom=yphbchou0911@gmail.com
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f07a960666so8214905ad.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 06:58:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796828290; x=1797433090; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Wyvvla6HVVi9jfhe7cqOQYqZgjt2Tz3SpM2FWSdJ17A=;
+        b=0RDdF6YcSJ9M8o2fD8H/DJqhV4xWRwMb8eHj71njUKqWmBFQQcnxytEzSiE1SUeMKj
+         3CWF4lzpCAB45IjrBnRSJ3g7mFVn4hjGLK8osNMhzIdzNULziwU4bN9dkzNM9jvd1n5c
+         Od1GeRCH6qdGB0a7ssBZWRC4Hgr2GHoJYk4e1Og3FzbcVM4oGcHt7k3HGHqyg+zJ4yiE
+         VTA1uHCgmbIDYWSVMIBcGuf8zZXNK4W8RJk+G20MnhQf0v1VoXhlP7v8W+e2QF1jIHMh
+         tINp9j5u+V1OTJcpUnCuahEtTJDJ1bMYS5tZWTm1pvdnQ13Y6AbCfAntZODUDfVc57H4
+         6U0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796828290; x=1797433090;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wyvvla6HVVi9jfhe7cqOQYqZgjt2Tz3SpM2FWSdJ17A=;
+        b=hco/wyTHHhzR3UJ2u4qOTbI+XbsbdP2/6zhAsHxDh19ntbIF1BX4ExGvKQpeEfKD26
+         UtwswiV2+lP7xxBIeDn5gqP2BryC3d+JTSplUlRorCY1EmWCMYjquy6Nl08BrynsdhA1
+         fVFDwm6KsBQGDCmVvbuVsUsssMfgsISXmZ1kiRsZpQ4YP4U1iEzfanZ6SmjrCo4GvWlN
+         RQq00GBQI+7xtMt6SY2JDvPzVtbO4QNa1BiKejZcUUAXGfeIA158CrtKCzztFhXFPXDn
+         emjyK8H3jerYp7hg73WkItv35LCU9hQdLXrDGPooPismYBm1dkBxLwvyLZD9L7emaoxl
+         9ijQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/L8dN5kSVW48d07DtpnLZZl3Enf2IAgP+0aIGcTEn5wAp/OjhZfB6Et+kkENoJBv4mavc3PGFRg==@kvack.org
+X-Gm-Message-State: AB4q+uGi6LTZHdRKtzYuyBMdlbUMz8O4PcT16x5hw9BPADPVBc8l018p
+	NSDci3HYDFKoaHDVXcIxHrBRmMhlSHKnc8cSnhDP1FWGqIx9g88LH2Ow
+X-Gm-Gg: AZFdTZf4v2C6U0Wx25gK5BRh7cqd1+GKDt6m0+qejVCq1geMVuyPDIBFry9aHIwN0Dm
+	/n2LkfOhBXom+eOkpapTg3fM81vPeH4fjhbBDIaA21fUk7FRMebHecy8W0PLd9KT9bx48E1azC0
+	T6z7lzQa1y6KpFW3r1MfmwN0/zQSOws/+zN9/8RSjzeXu4qSzW4JpXu6WLp+1KJSWx/mckHD2gl
+	KCel/xJSPHEhZgmsu84sM1PncKjnpYwrK1IWIzFGhPOxkrjJenSo0zaSArC/fJlukz4F8hpiJki
+	ykwVRL3Dq02gAPSd8Elx8ooghm8upPgLkm8ic6hDdYtCbDZtm3nZsbSvg7J5O5Nc4YMKUHaPuRz
+	RuC4o080JHU9wcPEeBYljlKb9czFxKVr+NYu4nCK5cTrnGJzPqFLQjVzOAUqMEimRqAFGc1IgaY
+	W94mBH/6b5NhF7vDuGu4SBJcgI4R3fDgqdoEw6WjOpECwmUUcciayRT/qEM3rYOxqTpDvHPaEdv
+	RBiDMVmY8GmB2oRFes8iVr/BPZD7jVYvDpHVnn/Vy6qVyDNL6nNa+JocGcAA4LO7XSyV4N6xLp3
+	tWkekBaCmJio9U5n2NMDJHTtvoaWm9Wggm/qadBD4VflE1uRHThiWU3TlHVI+0jdXgt/NlOPaSW
+	weIOstv99xO2DKMnATzG5lub1xf3OUj/sAD4=
+X-Received: by 2002:a17:902:d54a:b0:2ed:352d:c619 with SMTP id d9443c01a7336-2f42c42cb8fmr27715775ad.46.1796828289514;
+        Wed, 09 Dec 2026 06:58:09 -0800 (PST)
+Received: from cchengyang.duckdns.org (1-164-85-162.dynamic-ip.hinet.net. [1.164.85.162])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3de304sm18167455ad.49.2026.12.09.06.58.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:58:08 -0800 (PST)
+Date: Wed, 9 Dec 2026 22:58:02 +0800
+From: Cheng-Yang Chou <yphbchou0911@gmail.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: sched-ext@lists.linux.dev, Tejun Heo <tj@kernel.org>, 
+	David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>, linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	"H . Peter Anvin" <hpa@zytor.com>, x86@kernel.org, Arnd Bergmann <arnd@arndb.de>, 
+	linux-arch@vger.kernel.org, chengyang.chou@mediatek.com
+Subject: Re: [PATCH v2 mm and sched_ext/for-7.5 1/2] mm/fake-numa: map each
+ CPU only to its own node
+Message-ID: <20261209223202.G67ae@cchengyang.duckdns.org>
+References: <20261201091829.16311-1-yphbchou0911@gmail.com>
+ <20261201091829.16311-2-yphbchou0911@gmail.com>
+ <s4z5aq7jm7j5r4k3tkinfcp2le3yhqtefzdibwmfz6e6fkpyjm@vijelydgggio>
+ <axkk5aaTW5ciFR15@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-26-c581732d7247@kernel.org>
-References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
-In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Jann Horn <jannh@google.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
- selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
- linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
- David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12462; i=brauner@kernel.org;
- h=from:subject:message-id; bh=bcF4TOYYZGqixKSKNg476pFvAwJPrX3uvSzBNe9Cp6A=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWs9Fsg2TXWyjVEQYI+03EQTahMwEZWBxMTcu
- hg7AlfYgP2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrPQAKCRCOsFbVPuyx
- LRbfD/9xDIFm6iPKgunr/m96CnfpOEZwA9/SIcq8nP7q6Rg21O5NtdgH97Uzv8Z/bm9sue+Izfs
- ibnLDa4wC+xrwBPOt/R/Io3y3Agfhrblg80/9DDp2+1U2l1HV9e/wJcAYgalJqL4VGwqglZb1Iy
- jHDzEN4A3sw/4e/caOb3K3lBadh+oFFkRpEq/QsF3ZAdLOGWKy9qEfCqEQ3NrHwZDlGx0hdPjz6
- 4g5gyNrZfzRH6+M81EKFnLpX+3NwXcuWnzJNr4MXoUzv9wfyM1rYSHvbLVoBEe8BRMsHYL6tT97
- moJziTbTo8nz0Y/PZ1zHLwP8EWUEPGeR2PMSjwvN4brs+mcuv9Myx/XV/xd8+8LXabgNR1Nz9+i
- 1r3KoLiaV2HesWxNj28rvgxEldrEuxrW4LSJm2xiWNa8JLBwTCK1h7f8EV/myDtgXwf6JAKRlF0
- g1LP8JtCOoIR7uv1IINDpmC7/lsFSNgl/qUxci9mRxUHxdK5Iq4djqkdaMpV6RJ43MCyIC+gGFA
- PQC8L9lEvK7t/TFQqthqp8XgtZWhzHl/Xe7bLxRvpNxpNPo3K36SuIvJueArunCjMzsDaNIMmbm
- b60UR9ME4NfMF1XL4dM9c7XyLrAC2fo4iaBCS6oZn1J5Ow4W/syqBg4KNcGdEQHECPwvg5y2gwX
- 501vj6RSBWXcZNA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Queue-Id: 9D530140006
-X-Stat-Signature: gd39ngen58gs85c1hwe8baob3ng7z5rd
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axkk5aaTW5ciFR15@kernel.org>
+X-Rspamd-Queue-Id: DAD662000F
+X-Stat-Signature: pims13fz3rh7u9rqzun8kojkunnkjh8m
 X-Rspam-User:
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1796828062-156906
-X-HE-Meta: U2FsdGVkX18eTdfgDWq1x8N0O0vcG6aFQWqDaLlwVxrfQTggRhTC47b6jeA6Vg2ifGqvFo+6bQRkcKgMrW9KRXAkAlfXDk4hQXDKErvU97NWO+MZieeGeao5ca1Pk2TbTlPPNRnbKDDHCngfkk4mEpME203/PwPVKxlP7/a5rGWbInKP6N2a2lT4pHYGKVyoNyCwFlTsGN9z/0tH6OLPBWLosP7e2vSoHLLegx5K+/MfM9LqgR30ytuIc9uoZGrBa0w+Zp9vZN6Z0mtndWVzA+Q9VZtFi/Ug5ztQ2uJ0zh9oua5pC4fpk0liVF2qpwvR2kh6p97NsA67SkZGnElbdmQAolGIimZ2JJ6Dp+2hO8A/CBrlCnwR7bz5xi4rOS2kb0K/eRVwSgxno4QkY56QwV6HHJJEop3Zca3OdiTdj4d+KgwgDMuJCZlPcAIiDiF3zT8gCCdSGBL2cInzKVjU2zNFvsUrLMRz+6/6W1ckOBKZFmY5G4d2dl6g6jzKXMzCpbnL6yX6knjWrvyLnWIESGWlPKxHjn2DSywGZa6MROtWepir0l+Wwxp7++DxlOHLOj6liuZysAxDZifxvZxPk8yRhS4jEZeHa9BxOMIqyo2BWko/ZSDdCRlCwgkZjl1fKT/FvQP5pQSj4O0RKYsr0fRW+yuqZ1K8swvOhdR6tYStstdGz4FTTMg4hy7o2YdJPZ0ih5QhipmueR/FJu/mm09HCyhm74R0wAP5EkrFSFdm2RRvkdBjcGhGp37R1HnEuFuaKrL0K20Lqy8RnkZ6V1ENhPfKpZL+eRa+INGIb6mwdugGEm2FmWdA39TbTO/SRDvIL3FLcRlXtDoWF3qrQ7sLHWeLyci0g3eAW5Xz2tiDu4n7EP2a2SQulhgbC7lo9L85Frz/oSpV+AXTcEwiaYFKGA0T+f1q1odbFnUiyHSvcf3u1+6sveBahUKF/nfeHGPJfsCrSi0SAYDniQw
- L9T9gOmI
- VHlHA4z/xhpU6geEi5P11LvCq269Ir5PsdQKpFqw2pahKQi+m73B5Kq7RXROF/v7CiuEKoYVZgH5XhtEdiiE1pm8VhFr5vVtzVqF0/Wmt7FFjvxBlBgg97iBeFU7EK7w2GyCHLFqwqk2h3uOxTgwpLhvNGXj5z3zm5oupoI0/l8k9FBR7UXe0TxKQhWFbgCzTqBhMrobT9kwBc6umI6Strjr375SWxeRP1i7accHySGfGqh2H/uwzCvRW/jsPmTRksB1mtf2zfXamH7sN6KbxpzzvLVOc/YyuB6lsiaGwLHALfmyc7ovOYCni8E4MbZQlU6r1egEx486Y3ogz/lt54ymJW3Mi/11C98c0O8d+2YxaMLmqeuN9gM/GS9mvXqcdrhbk3yqOjF+r74KeKc5r1cfnEdxG+/c7nBE+aFvXqVly7pAL9ohFW9C7TY2JK8+2GjHoNkXHhjGdO/LO8xoCKvEoB7VmPhTtUZLM2qXinLXmJrNWOhSomusjMw==
+X-HE-Tag: 1796828290-152817
+X-HE-Meta: U2FsdGVkX19ATHuPL27mtoZVZoAyXEFBokGxeU01AG70SuHA5T5ZTV/M/ClRtXY9tyoedv/dpKCj9OiJjZv3v6diB0KcHTgiRq9YIn4gWarzSKX1Ve7aGH5Ng0eW4lpMYYPn64/Jp2XzNcAUqRdeIof2eaQhubeeTpuoPMMEfBi4NdynFO4KgppimnaEOS333YuvIcRsyJ9TNZBjdcsrFLrtr0ECu9jZaaboxYBVZh+XLK4Qniv5ChmpPqMAX7NM2lzUzSE/HOKSxq2fp+6pb1zZ/wK6ebczF0n9a7OY6htuNs9ccbmlsEWKdZlYhhDiRzaRXSbY1QWJ/Dc6uoYnptsx9BfJoKjX5b/udbeSvZaO2MeitfDwEVW+xAQdwmCUyBb8JCPM87/8bfpWDFDwZf7xrMOsbfQdEG3jFRJ58epHCiD1PSObqGqiPVm0U+t4ap5rbsQ2LCtEuKZx3fcrz3W44Bt2Pw7MLnHWOp9nUv41SYwFsKRsdBQ1q6zPW7ZFEO0dU58iKWVzm/blMwaqEPyUaAS5MJ9Z9yK4kMYwH+gp4NoaJboJX95gqh/9DfAnRg3FAYLsl2rOG2WMa0LFJMxcvGqaPEqYlaHq7obGT54wsx8KXhNXdurqV90+xiHwjZTZAltRKgL08zYFy/a0oaXbUSPCFiJAQtIYDVlB/vNnndEldgQm1HGb0sgTtuU9ksdchyoYWx3uhFLwSjhZrN/0C9RHVqQZW3SLd52mg9yfQT0rXhaVK9WV5TtK7kt0Mi439NAZ5Ilsv+zexZaCMU1ObuVoU/5RJmaULvZ9YGqpJknGyIadOx0yi6rSHcPpkuDwYFkLagtruJ4+BVIbX6gc0I171rivEGo3Nt6uJHTwvFy4rtSRB6x8+EZY1E8L1qpryK/ubuBlryfdcU8odZEvlOEG+pPPXqgzaLKxc7advuM20Oa963cj0J6kkc2MqnmATJUAV3CBHBmOsza
+ 9bC3I//k
+ Cv+q18mYxZoudinP0/CyO9q8C6/GrzOi0cqfA5z4fI9qEVLF7Y2EyaYDT6GF9xRQ00CLG0K8Cr3JY2G6+THkEPNLTCwBuNbpI9/tb6W6cXWECqkVfGpx+qao7d465atfmJRydfrNP/KzT1Pgy8bfDV4o7HuDDDe5lmv0LtYqxLFdsp/y9E5TnWfz9EqnCatDYLsB4pSthUGgL8hf9KBYj1byJ/DsQwRxpyTNJmOoopxyZ1nSkGAaFifVUXdM5kEwHn0rscq3k2MfBRE+6KOySakgeMNU2PXb6TMpQ2NNwZswZItsdY9wsOW2C2flsGIho5BXkI3gbQFxafvPisJDGWT+oAD15l8k0WFnWD9wPbnZPHFpPXZtglLZVrBEbkJROGugnZOCuW8/V9q5jPsa6tPwt0edT4CqQRd6/7+cDxxdvVqyyNZkqXWsMVBA33aYdk0uHc5JON9xVqs5vWETwGR6/wTsnouVIPYxX4ULCABS5zVoxQ30OvV5A5COI4qmuB0uaR7jWEKJgxeMAkkoNjcq38NGSDRL4wV1cfBJI1zjpa+lh7XObUEJoRjHat0f43wcenz71arWIRaYmlBTfmnHXOFWPUIKZyUzAPp7qBBtCOg+GWR43Yx0PlQ3+Imwd/VO5mjQFxbbYMVN+yB3yDQ+1Q86FNWruQlM/j0BrpSSjSOEqgVyiM/eM+1x3h6A2MD3jOQeikkqlqh/zDe6fri/q5fJd33wDEMaOG04g8xYUk4ilP+Pq2kS1AGRV4hLlhx/FY7shWNSpKzaW2y1AfJB2J9AXiFndpwZZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,433 +136,264 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test that a task which called vfork() only runs again once the child has
-left the mm:
+Hi Mike,
 
-- when the child execs
+On Wed, Dec 09, 2026 at 11:52:37AM +0200, Mike Rapoport wrote:
+> Hi Cheng-Yang,
+> 
+> On Sun, Dec 06, 2026 at 01:36:15PM +0800, Cheng-Yang Chou wrote:
+> > On Tue, Dec 01, 2026 at 05:18:02PM +0800, Cheng-Yang Chou wrote:
+> > > With numa=fake, numa_add_cpu() sets a CPU in cpumask_of_node() of every
+> > > emulated node on its physical node, while cpu_to_node() returns only
+> > > one of them. On a Raspberry Pi 5, whose firmware adds numa=fake=8, all
+> > > eight nodes list CPUs 0-3 and have N_CPU set, but cpu_to_node() is 0
+> > > for every CPU.
+> > > 
+> > > No real topology puts a CPU in more than one node, and code that walks
+> > > N_CPU or cpumask_of_node() expects them to agree with cpu_to_node().
+> > > For example, sched_ext tracks idle CPUs by cpu_to_node(), so the seven
+> > > other nodes can never have an idle CPU even though N_CPU says they
+> > > have CPUs.
+> > > 
+> > > Set a CPU only in the cpumask of its own node, the same as without
+> > > emulation. The other emulated nodes on the same physical node become
+> > > memory-only nodes. Also drop the code this leaves unused.
+> 
+> This is a significant change to the behaviour of numa emulation.
+> I don't see an actual problem with it and I like the diffstat, but it
+> should be called out more explicitly in the changelog.
 
-- when the child is killed in the middle of the exec
+Will do in v3.
 
-- when the child exits
+>  
+> > > On that rpi5, node 0 now lists CPUs 0-3, nodes 1-7 list none and has_cpu
+> > > is 0, while the interleave policy the rpi5 kernel sets still spreads
+> > > memory over all eight nodes.
+> > > 
+> > > Suggested-by: Tejun Heo <tj@kernel.org>
+> > > Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
+> > 
+> > Hi Andrea and Mike, any thoughs on this patch?
+> > I do think it's a real problem and can easily reproduce it on an RPi 5.
+> 
+> fake-numa is a debug feature. Could be that the real problem is actually
+> Raspberry Pi 5 firmware adding numa=fake=8 to the kernel command line? ;-)
+>
 
-A parent that is woken up too early only has a few instructions to catch
-the child on the mm. So the parent runs in a realtime scheduling class
-on the cpu of the child and preempts it as soon as it's woken up. That
-takes a kernel with preemption. The tests are skipped without it and
-without the right to use a realtime class.
+I found this patch [0], which explains it right at the beginning:
 
-To kill the child between the release of the old mm and the switch to
-the new one it has to wait for exec_update_lock there. So there are more
-readers of its /proc/<pid>/stat than the cpu they share can run and some
-of them are preempted with the lock held.
+  "Obvious question is why? Short answer - it can bring a significant
+  performance uplift on Raspberry Pi 5."
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- tools/testing/selftests/exec/.gitignore |   1 +
- tools/testing/selftests/exec/Makefile   |   1 +
- tools/testing/selftests/exec/vfork-mm.c | 368 ++++++++++++++++++++++++++++++++
- 3 files changed, 370 insertions(+)
+So numa=fake=8 alone isn't enough, it also needs numa_policy=interleave,
+which the firmware passes as well.
 
-diff --git a/tools/testing/selftests/exec/.gitignore b/tools/testing/selftests/exec/.gitignore
-index b27f4db42f87..24f8f80543df 100644
---- a/tools/testing/selftests/exec/.gitignore
-+++ b/tools/testing/selftests/exec/.gitignore
-@@ -18,6 +18,7 @@ null-argv
- /set-exec
- /unshare-sighand
- /update-lock-fault
-+/vfork-mm
- xxxxxxxx*
- pipe
- S_I*.test
-diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
-index 70f090a5f764..7d61203d6547 100644
---- a/tools/testing/selftests/exec/Makefile
-+++ b/tools/testing/selftests/exec/Makefile
-@@ -22,6 +22,7 @@ TEST_GEN_PROGS += null-argv
- TEST_GEN_PROGS += check-exec
- TEST_GEN_PROGS += update-lock-fault
- TEST_GEN_PROGS += unshare-sighand
-+TEST_GEN_PROGS += vfork-mm
- 
- # binfmt_misc must not be reachable as an exec source or as a stacking layer,
- # or an 'F' entry can pin the instance that owns it. Unprivileged, no bpf.
-diff --git a/tools/testing/selftests/exec/vfork-mm.c b/tools/testing/selftests/exec/vfork-mm.c
-new file mode 100644
-index 000000000000..2dc1c25fb540
---- /dev/null
-+++ b/tools/testing/selftests/exec/vfork-mm.c
-@@ -0,0 +1,368 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test that a task which called vfork() only runs again once the child has
-+ * left the mm, i.e. once it has switched to its new mm in exec or has dropped
-+ * the mm in exit, also when it is killed in the middle of an exec.
-+ *
-+ * The first field of /proc/<pid>/statm is the size of the mm a task is on.
-+ * The parent has a mapping that is larger than anything the child ends up
-+ * with: an exec'd image of this program is a lot smaller and a task that has
-+ * dropped its mm shows 0.
-+ *
-+ * A parent that is woken up too early only has a few instructions to look
-+ * before the child is gone. So it runs in a realtime scheduling class and the
-+ * child, which is on the same cpu, doesn't. On a kernel with preemption the
-+ * parent runs as soon as it's woken up and the child doesn't get any further
-+ * meanwhile. Without preemption the child gets too far for the parent to see
-+ * anything so the tests are skipped there.
-+ */
-+#define _GNU_SOURCE
-+#include <fcntl.h>
-+#include <linux/futex.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/prctl.h>
-+#include <sys/syscall.h>
-+#include <sys/utsname.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+#include "kselftest_harness.h"
-+
-+/* 32 bit architectures that only have the time64 system calls. */
-+#if !defined(SYS_futex) && defined(SYS_futex_time64)
-+#define SYS_futex SYS_futex_time64
-+#endif
-+
-+/* Makes the exec'd image wait to be killed. */
-+#define EXECED_ARG	"execed"
-+
-+/* Exit status of a child that never made it into the exec'd image. */
-+#define EXIT_NO_EXEC	127
-+
-+/* How often the parent looks at a child. */
-+#define ROUNDS		16
-+
-+/* What only the mm of the parent has. */
-+#define MAPPING_SIZE	(1UL << 30)
-+
-+/* How many readers of /proc/<pid>/stat share one cpu. */
-+#define READERS		8
-+
-+/* Size in pages of the mm @pid is on, 0 if it has none. */
-+static long mm_size(pid_t pid)
-+{
-+	char path[64], buf[128];
-+	ssize_t len;
-+	int fd;
-+
-+	snprintf(path, sizeof(path), "/proc/%d/statm", pid);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		return -1;
-+	len = read(fd, buf, sizeof(buf) - 1);
-+	close(fd);
-+	if (len <= 0)
-+		return -1;
-+	buf[len] = '\0';
-+	return strtol(buf, NULL, 10);
-+}
-+
-+/* A kernel that preempts kernel code says so in its version string. */
-+static bool kernel_preempts(void)
-+{
-+	struct utsname u;
-+
-+	return !uname(&u) && strstr(u.version, "PREEMPT");
-+}
-+
-+/* The child only gets to call exec and _exit(). */
-+static pid_t vfork_exec(void)
-+{
-+	pid_t pid = vfork();
-+
-+	if (pid == 0) {
-+		execl("/proc/self/exe", "vfork-mm", EXECED_ARG, (char *)NULL);
-+		_exit(EXIT_NO_EXEC);
-+	}
-+	return pid;
-+}
-+
-+/*
-+ * Same, but the child tells whoever reads from @tell who it is and waits to
-+ * be told on @go. The kernel clears *@tid when the child releases the mm.
-+ */
-+static pid_t vfork_exec_tid(int tell, int go, int *tid)
-+{
-+	pid_t pid = vfork();
-+
-+	if (pid == 0) {
-+		pid_t self = getpid();
-+		char c;
-+
-+		*tid = self;
-+		syscall(SYS_set_tid_address, tid);
-+		if (write(tell, &self, sizeof(self)) == sizeof(self) &&
-+		    read(go, &c, 1) == 1)
-+			execl("/proc/self/exe", "vfork-mm", EXECED_ARG,
-+			      (char *)NULL);
-+		_exit(EXIT_NO_EXEC);
-+	}
-+	return pid;
-+}
-+
-+static pid_t vfork_exit(void)
-+{
-+	pid_t pid = vfork();
-+
-+	if (pid == 0)
-+		_exit(EXIT_SUCCESS);
-+	return pid;
-+}
-+
-+FIXTURE(vfork_mm)
-+{
-+	char *map;
-+	long pages;
-+	/* The clear_child_tid word of a child, shared with the helper. */
-+	int *tid;
-+	/* The cpu the parent and its children are on. */
-+	int cpu;
-+	/* The cpus the test was started on. */
-+	cpu_set_t allowed;
-+};
-+
-+FIXTURE_SETUP(vfork_mm)
-+{
-+	struct sched_param param = { .sched_priority = 1 };
-+	cpu_set_t cpus;
-+	long size;
-+
-+	if (!kernel_preempts())
-+		SKIP(return, "Needs a kernel with preemption");
-+
-+	self->pages = MAPPING_SIZE / sysconf(_SC_PAGESIZE);
-+	self->map = mmap(NULL, MAPPING_SIZE, PROT_NONE,
-+			 MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-+	if (self->map == MAP_FAILED)
-+		SKIP(return, "Can't map %lu bytes", MAPPING_SIZE);
-+	size = mm_size(getpid());
-+	if (size < 0)
-+		SKIP(return, "Can't read /proc/self/statm");
-+	ASSERT_GE(size, self->pages);
-+
-+	self->tid = mmap(NULL, sizeof(*self->tid), PROT_READ | PROT_WRITE,
-+			 MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(self->tid, MAP_FAILED);
-+
-+	/* Too many cpus for the mask: the helper takes any cpu it can get. */
-+	if (sched_getaffinity(0, sizeof(self->allowed), &self->allowed))
-+		memset(&self->allowed, 0xff, sizeof(self->allowed));
-+
-+	/* The policy isn't inherited, the cpu is. */
-+	self->cpu = sched_getcpu();
-+	CPU_ZERO(&cpus);
-+	CPU_SET(self->cpu, &cpus);
-+	if (sched_setaffinity(0, sizeof(cpus), &cpus) ||
-+	    sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param))
-+		SKIP(return, "Can't make the parent preempt the child");
-+}
-+
-+FIXTURE_TEARDOWN(vfork_mm)
-+{
-+	munmap(self->map, MAPPING_SIZE);
-+	munmap(self->tid, sizeof(*self->tid));
-+}
-+
-+TEST_F(vfork_mm, exec)
-+{
-+	int status;
-+	pid_t pid;
-+	long size;
-+	int i;
-+
-+	for (i = 0; i < ROUNDS; i++) {
-+		pid = vfork_exec();
-+		/* Look before anything else. */
-+		size = mm_size(pid);
-+		ASSERT_GT(pid, 0);
-+		kill(pid, SIGKILL);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		/* It didn't exit on its own so the exec didn't fail. */
-+		ASSERT_TRUE(WIFSIGNALED(status));
-+		ASSERT_GE(size, 0);
-+		ASSERT_LT(size, self->pages) {
-+			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
-+		}
-+	}
-+}
-+
-+/* Take exec_update_lock of @pid for reading until it's gone. */
-+static void stat_reader(pid_t pid, int ready)
-+{
-+	char path[64], buf[1024];
-+	int fd;
-+
-+	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0 || pread(fd, buf, sizeof(buf), 0) <= 0 ||
-+	    write(ready, "", 1) != 1)
-+		_exit(EXIT_FAILURE);
-+	/* Only readers that aren't ready yet keep the write end open. */
-+	close(ready);
-+	while (pread(fd, buf, sizeof(buf), 0) > 0)
-+		;
-+	_exit(EXIT_SUCCESS);
-+}
-+
-+/*
-+ * Kill whoever shows up on @tell right when it has released its mm in exec.
-+ * It only stops there if it has to wait for exec_update_lock. So there are
-+ * more readers of its /proc/<pid>/stat than the one cpu they share can run:
-+ * most of them are preempted at any time, some of them with the lock held.
-+ */
-+static void killer(FIXTURE_DATA(vfork_mm) *self, pid_t parent, int tell,
-+		   int go)
-+{
-+	struct sched_param param = { .sched_priority = 1 };
-+	pid_t helper = getpid();
-+	cpu_set_t cpus;
-+	int ready[2];
-+	int cpu, tid;
-+	pid_t pid;
-+	char c;
-+	int i;
-+
-+	prctl(PR_SET_PDEATHSIG, SIGKILL);
-+	if (getppid() != parent)
-+		_exit(EXIT_FAILURE);
-+
-+	/* Any cpu the test may use but the one of the child. */
-+	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
-+		if (cpu == self->cpu || !CPU_ISSET(cpu, &self->allowed))
-+			continue;
-+		CPU_ZERO(&cpus);
-+		CPU_SET(cpu, &cpus);
-+		if (!sched_setaffinity(0, sizeof(cpus), &cpus))
-+			break;
-+	}
-+
-+	if (read(tell, &pid, sizeof(pid)) != sizeof(pid) ||
-+	    pipe2(ready, O_CLOEXEC))
-+		_exit(EXIT_FAILURE);
-+
-+	for (i = 0; i < READERS; i++) {
-+		pid_t reader = fork();
-+
-+		if (reader < 0)
-+			_exit(EXIT_FAILURE);
-+		if (reader == 0) {
-+			prctl(PR_SET_PDEATHSIG, SIGKILL);
-+			if (getppid() != helper)
-+				_exit(EXIT_FAILURE);
-+			stat_reader(pid, ready[1]);
-+		}
-+	}
-+	/* A reader that dies before it's ready shows up as EOF. */
-+	close(ready[1]);
-+	for (i = 0; i < READERS; i++) {
-+		if (read(ready[0], &c, 1) != 1)
-+			_exit(EXIT_FAILURE);
-+	}
-+
-+	/* The kernel wakes us up when it has cleared the word. */
-+	if (sched_setscheduler(0, SCHED_FIFO, &param) || write(go, "", 1) != 1)
-+		_exit(EXIT_FAILURE);
-+	while ((tid = __atomic_load_n(self->tid, __ATOMIC_RELAXED)))
-+		syscall(SYS_futex, self->tid, FUTEX_WAIT, tid, NULL, NULL, 0);
-+	kill(pid, SIGKILL);
-+
-+	/* The readers go when we do. */
-+	for (;;)
-+		pause();
-+}
-+
-+/*
-+ * A child that is killed in exec after it has released the mm doesn't get to
-+ * switch to a new one. It leaves the mm when it exits.
-+ */
-+TEST_F(vfork_mm, exec_killed)
-+{
-+	pid_t parent = getpid();
-+	int tell[2], go[2];
-+	pid_t pid, helper;
-+	int nomm = 0;
-+	int status;
-+	long size;
-+	int i;
-+
-+	for (i = 0; i < ROUNDS; i++) {
-+		ASSERT_EQ(pipe2(tell, O_CLOEXEC), 0);
-+		ASSERT_EQ(pipe2(go, O_CLOEXEC), 0);
-+		*self->tid = 1;
-+
-+		helper = fork();
-+		ASSERT_GE(helper, 0);
-+		if (helper == 0) {
-+			close(tell[1]);
-+			close(go[0]);
-+			killer(self, parent, tell[0], go[1]);
-+		}
-+		close(tell[0]);
-+		close(go[1]);
-+
-+		pid = vfork_exec_tid(tell[1], go[0], self->tid);
-+		/* Look before anything else. */
-+		size = mm_size(pid);
-+		ASSERT_GT(pid, 0);
-+		/* The helper may still kill the child so it goes first. */
-+		kill(helper, SIGKILL);
-+		ASSERT_EQ(waitpid(helper, NULL, 0), helper);
-+		kill(pid, SIGKILL);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		close(tell[1]);
-+		close(go[0]);
-+		ASSERT_TRUE(WIFSIGNALED(status));
-+		ASSERT_GE(size, 0);
-+		ASSERT_LT(size, self->pages) {
-+			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
-+		}
-+		if (!size)
-+			nomm++;
-+	}
-+	if (!nomm)
-+		SKIP(return, "The child was never killed before it got to the new mm");
-+}
-+
-+TEST_F(vfork_mm, exit)
-+{
-+	int status;
-+	pid_t pid;
-+	long size;
-+	int i;
-+
-+	for (i = 0; i < ROUNDS; i++) {
-+		pid = vfork_exit();
-+		/* Look before anything else. */
-+		size = mm_size(pid);
-+		ASSERT_GT(pid, 0);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		ASSERT_TRUE(WIFEXITED(status));
-+		ASSERT_EQ(size, 0) {
-+			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
-+		}
-+	}
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	if (argc == 2 && !strcmp(argv[1], EXECED_ARG)) {
-+		for (;;)
-+			pause();
-+	}
-+	return test_harness_run(argc, argv);
-+}
+[0] https://lore.kernel.org/all/20240625125803.38038-1-tursulin@igalia.com/
+
+> > > ---
+> > >  arch/x86/mm/numa.c         |  4 ---
+> > >  include/asm-generic/numa.h |  4 ---
+> > >  mm/arch_numa.c             | 26 ---------------
+> > >  mm/numa_emulation.c        | 67 ++------------------------------------
+> > >  4 files changed, 3 insertions(+), 98 deletions(-)
+> > > 
+> > > diff --git a/arch/x86/mm/numa.c b/arch/x86/mm/numa.c
+> > > index ced66e68a68e..55d0fe9cd0b2 100644
+> > > --- a/arch/x86/mm/numa.c
+> > > +++ b/arch/x86/mm/numa.c
+> > > @@ -323,7 +323,6 @@ void __init init_cpu_to_node(void)
+> > >  
+> > >  #ifndef CONFIG_DEBUG_PER_CPU_MAPS
+> > >  
+> > > -# ifndef CONFIG_NUMA_EMU
+> > >  void numa_add_cpu(unsigned int cpu)
+> > >  {
+> > >  	cpumask_set_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
+> > > @@ -333,7 +332,6 @@ void numa_remove_cpu(unsigned int cpu)
+> > >  {
+> > >  	cpumask_clear_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
+> > >  }
+> > > -# endif	/* !CONFIG_NUMA_EMU */
+> > >  
+> > >  #else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
+> > >  
+> > > @@ -393,7 +391,6 @@ void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
+> > >  	return;
+> > >  }
+> > >  
+> > > -# ifndef CONFIG_NUMA_EMU
+> > >  static void numa_set_cpumask(int cpu, bool enable)
+> > >  {
+> > >  	debug_cpumask_set_cpu(cpu, early_cpu_to_node(cpu), enable);
+> > > @@ -408,7 +405,6 @@ void numa_remove_cpu(unsigned int cpu)
+> > >  {
+> > >  	numa_set_cpumask(cpu, false);
+> > >  }
+> > > -# endif	/* !CONFIG_NUMA_EMU */
+> > >  
+> > >  /*
+> > >   * Returns a pointer to the bitmask of CPUs on Node 'node'.
+> > > diff --git a/include/asm-generic/numa.h b/include/asm-generic/numa.h
+> > > index e063d6487f66..f7397c158860 100644
+> > > --- a/include/asm-generic/numa.h
+> > > +++ b/include/asm-generic/numa.h
+> > > @@ -49,8 +49,4 @@ static inline int early_cpu_to_node(int cpu) { return 0; }
+> > >  
+> > >  #endif	/* CONFIG_NUMA */
+> > >  
+> > > -#ifdef CONFIG_NUMA_EMU
+> > > -void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable);
+> > > -#endif
+> > > -
+> > >  #endif	/* __ASM_GENERIC_NUMA_H */
+> > > diff --git a/mm/arch_numa.c b/mm/arch_numa.c
+> > > index a4b1732274fa..c69d301129d7 100644
+> > > --- a/mm/arch_numa.c
+> > > +++ b/mm/arch_numa.c
+> > > @@ -59,7 +59,6 @@ EXPORT_SYMBOL(cpumask_of_node);
+> > >  
+> > >  #endif
+> > >  
+> > > -#ifndef CONFIG_NUMA_EMU
+> > >  static void numa_update_cpu(unsigned int cpu, bool remove)
+> > >  {
+> > >  	int nid = cpu_to_node(cpu);
+> > > @@ -82,7 +81,6 @@ void numa_remove_cpu(unsigned int cpu)
+> > >  {
+> > >  	numa_update_cpu(cpu, true);
+> > >  }
+> > > -#endif
+> > >  
+> > >  void numa_clear_node(unsigned int cpu)
+> > >  {
+> > > @@ -356,28 +354,4 @@ u64 __init numa_emu_dma_end(void)
+> > >  {
+> > >  	return memblock_start_of_DRAM() + SZ_4G;
+> > >  }
+> > > -
+> > > -void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
+> > > -{
+> > > -	struct cpumask *mask;
+> > > -
+> > > -	if (node == NUMA_NO_NODE)
+> > > -		return;
+> > > -
+> > > -	mask = node_to_cpumask_map[node];
+> > > -	if (!cpumask_available(mask)) {
+> > > -		pr_err("node_to_cpumask_map[%i] NULL\n", node);
+> > > -		dump_stack();
+> > > -		return;
+> > > -	}
+> > > -
+> > > -	if (enable)
+> > > -		cpumask_set_cpu(cpu, mask);
+> > > -	else
+> > > -		cpumask_clear_cpu(cpu, mask);
+> > > -
+> > > -	pr_debug("%s cpu %d node %d: mask now %*pbl\n",
+> > > -		 enable ? "numa_add_cpu" : "numa_remove_cpu",
+> > > -		 cpu, node, cpumask_pr_args(mask));
+> > > -}
+> > >  #endif /* CONFIG_NUMA_EMU */
+> > > diff --git a/mm/numa_emulation.c b/mm/numa_emulation.c
+> > > index 55f26b22bb0b..63f3ce5ef839 100644
+> > > --- a/mm/numa_emulation.c
+> > > +++ b/mm/numa_emulation.c
+> > > @@ -366,10 +366,10 @@ static int __init setup_emu2phys_nid(int *dfl_phys_nid)
+> > >   *   are mapped to physical nodes and match the actual distances.
+> > >   *
+> > >   * - emu_nid_to_phys[] reflects how emulated nodes are mapped to physical
+> > > - *   nodes.  This is used by numa_add_cpu() and numa_remove_cpu().
+> > > + *   nodes.
+> > >   *
+> > > - * If emulation is not enabled or fails, emu_nid_to_phys[] is filled with
+> > > - * identity mapping and no other modification is made.
+> > > + * If emulation is not enabled or fails, the NUMA configuration is left
+> > > + * unchanged.
+> > >   */
+> > >  void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
+> > >  {
+> > > @@ -547,65 +547,4 @@ void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
+> > >  
+> > >  no_emu:
+> > >  	numa_nodes_parsed = physnode_mask;
+> > > -	/* No emulation.  Build identity emu_nid_to_phys[] for numa_add_cpu() */
+> > > -	for (i = 0; i < ARRAY_SIZE(emu_nid_to_phys); i++)
+> > > -		emu_nid_to_phys[i] = i;
+> > >  }
+> > > -
+> > > -#ifndef CONFIG_DEBUG_PER_CPU_MAPS
+> > > -void numa_add_cpu(unsigned int cpu)
+> > > -{
+> > > -	int physnid, nid;
+> > > -
+> > > -	nid = early_cpu_to_node(cpu);
+> > > -	BUG_ON(nid == NUMA_NO_NODE || !node_online(nid));
+> > > -
+> > > -	physnid = emu_nid_to_phys[nid];
+> > > -
+> > > -	/*
+> > > -	 * Map the cpu to each emulated node that is allocated on the physical
+> > > -	 * node of the cpu's apic id.
+> > > -	 */
+> > > -	for_each_online_node(nid)
+> > > -		if (emu_nid_to_phys[nid] == physnid)
+> > > -			cpumask_set_cpu(cpu, node_to_cpumask_map[nid]);
+> > > -}
+> > > -
+> > > -void numa_remove_cpu(unsigned int cpu)
+> > > -{
+> > > -	int i;
+> > > -
+> > > -	for_each_online_node(i)
+> > > -		cpumask_clear_cpu(cpu, node_to_cpumask_map[i]);
+> > > -}
+> > > -#else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
+> > > -static void numa_set_cpumask(unsigned int cpu, bool enable)
+> > > -{
+> > > -	int nid, physnid;
+> > > -
+> > > -	nid = early_cpu_to_node(cpu);
+> > > -	if (nid == NUMA_NO_NODE) {
+> > > -		/* early_cpu_to_node() already emits a warning and trace */
+> > > -		return;
+> > > -	}
+> > > -
+> > > -	physnid = emu_nid_to_phys[nid];
+> > > -
+> > > -	for_each_online_node(nid) {
+> > > -		if (emu_nid_to_phys[nid] != physnid)
+> > > -			continue;
+> > > -
+> > > -		debug_cpumask_set_cpu(cpu, nid, enable);
+> > > -	}
+> > > -}
+> > > -
+> > > -void numa_add_cpu(unsigned int cpu)
+> > > -{
+> > > -	numa_set_cpumask(cpu, true);
+> > > -}
+> > > -
+> > > -void numa_remove_cpu(unsigned int cpu)
+> > > -{
+> > > -	numa_set_cpumask(cpu, false);
+> > > -}
+> > > -#endif	/* !CONFIG_DEBUG_PER_CPU_MAPS */
+> > > 
+> > > base-commit: 95a4df9944cd5d57a92662269114ba99cb972394
+> > > -- 
+> > > 2.56.0
+> > > 
+> > 
+> > -- 
+> > Thanks,
+> > Cheng-Yang
+> 
+> -- 
+> Sincerely yours,
+> Mike.
 
 -- 
-2.53.0
-
+Cheers,
+Cheng-Yang
 
