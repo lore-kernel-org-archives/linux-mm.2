@@ -1,137 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 447B1606A687
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDD8C606A687
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJzPZb0+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b98SEFzI
 Received: by kanga.kvack.org (Postfix)
-	id 513206B05B2; Wed,  9 Dec 2026 12:39:53 -0500 (EST)
+	id 253866B05B4; Wed,  9 Dec 2026 12:40:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4C90D6B05B3; Wed,  9 Dec 2026 12:39:53 -0500 (EST)
+	id 22B846B05B5; Wed,  9 Dec 2026 12:40:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3B26F6B05B4; Wed,  9 Dec 2026 12:39:53 -0500 (EST)
+	id 1686C6B05B7; Wed,  9 Dec 2026 12:40:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0F75A6B05B2
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:39:53 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id B7417803BC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:39:51 +0000 (UTC)
-X-FDA: 85525157382.04.D021E66
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	by imf11.hostedemail.com (Postfix) with ESMTP id C5CE840013
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:39:49 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=GJzPZb0+;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf11.hostedemail.com: domain of urezki@gmail.com designates 209.85.208.54 as permitted sender) smtp.mailfrom=urezki@gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E2C756B05B4
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:40:14 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 649FA120460
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:40:14 +0000 (UTC)
+X-FDA: 85525158348.30.2ABBE9E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf02.hostedemail.com (Postfix) with ESMTP id ABDE780007
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:40:12 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b98SEFzI;
+	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796837989;
-	b=1C5FsjWq0jx+WIk4bEaFhL5zUJhkizugrb6xJ6NdGKOMmYT6m1LoQnIB9hEbkpan5KTsx0
-	7YttF1IL1+NOTAq5Z/jnDGs27GDLDsD5JAswohtq+usH7nGdZb0uyQ0AeHgO8XIB7yBEMQ
-	JgN7WSkety8+/JUQiVaBOd3zHFldRfg=
+	t=1796838012;
+	b=JY8fsVtD6kJJysr+vGB6LupNmXMm1ztZ5c84PfTw4OUZEVPcYNCR6+7VEMyP/tR6jUp4Ip
+	mhqDwIpV+SU5gBuzEu7CYXAwAo1QIBo9fGxef7wn0J9XtvrrhVeZRTsvHkzAsA4tsBohCK
+	arkAB7omnLjjwjxnbJjI+DLi2XiDvGQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796837989;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796838012;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ae0uwivZ15WaiCeF9CiWACjDbP9j75qX3+rG2/rsoLc=;
-	b=cqWrzfhFY9cWZTEIOguqxGLTcmKsVkqYNlN2mdkk75jIKT8g+b1GFCr7vY4DTSUfhcbch4
-	nMYGVeAvaws+FjKvKprlvG/d04ROES19VEaZA8YjrNYsUIq/uKKyoIxgS7QxNDXEFw7Ie4
-	waEgSIxOcpJs2d8xIZWgr/dC1uc+ry4=
+	bh=utO9Hh3TF/AXbvYi5jxdpUYuxvSAd8dlBjKPmyT4vd0=;
+	b=48Tfzvc3IANSSLLk5n7SAI72ozQdxLFS05RIsRF3zKVWRRgDJwMhHuIEMzEarpfHstEgke
+	pVQcdIIp4qtmrJBMDVankVQSzSoweG3NE85bOzodKVpZkxnpu+2hDHV4JowcKEornkzvyP
+	Z97G5LnDOlswCB5rsl1Cvuh3M1rrxMs=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=GJzPZb0+;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf11.hostedemail.com: domain of urezki@gmail.com designates 209.85.208.54 as permitted sender) smtp.mailfrom=urezki@gmail.com
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so1230208a12.1
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 09:39:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796837988; x=1797442788; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ae0uwivZ15WaiCeF9CiWACjDbP9j75qX3+rG2/rsoLc=;
-        b=GJzPZb0+fFT3JTFqEKBY6NFYCl85n+o67xWWLpv+cWpuvkIeRNnVEmY9YbTi/Bupuf
-         KsZtkTzHQsUIp2Ivog7ZCckYks/M27Mjv6mVBargpxZ6+s/5Sy+6HMdj25IGP9PqybOo
-         WTfUqrsaJbaNl8KMhRFl3UzXKbOxal59EazcREs9KehleppXx8/yStEC2Ta4YpFpa7RT
-         jk+BI7W9ttfoMgtRyt37TtqpYHVGdXQw56bFLYzmyxlCbHren5y8fos1IQq6+FAGPKeH
-         IDgfwo7tKrke+JwzHUEUfOS8hEUSxT9rRhbKwqSu5fDvJQbambS4wK2V/zpJKQTAoZvZ
-         SBlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837988; x=1797442788;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ae0uwivZ15WaiCeF9CiWACjDbP9j75qX3+rG2/rsoLc=;
-        b=S7lkngX1mE1N7H10QAA3IAXJc46qkiLh94lJzB1t8aVzubhGspFhZD/CzjZ7Kb6qMF
-         Z0l9DDDPWGakHQIcY20Uit4GDcdAvtSDTczCIGNMOyw0VhkRHCcxHVHMnuEZc7yNrvjQ
-         kWmZkvdGuxIfTCkJX/OUpfTTsWi1UM3Y8mX0QfL0iU/RzKLkg7eM9wy1BwmaAqTfiXyL
-         VsmUg28AOzJ84fyK771qp+jTD9beOBEFKskwN2vKBhiwCI8UySj6B4U5MLmwxHXIe6FS
-         jc9uoSdu1sBkQ+vtg94+XBaPzGb0Nseq6uL9uXZ7WUojPaYDcGHpQ7cKmNhpvNk6X7t/
-         JImg==
-X-Forwarded-Encrypted: i=1; AL+hErESUUz/RruUpOM7dgjju4+c0Q+lg0fi9Nns7LLi2zEFtu9UDGZxJKSxQZMLXi22PSO+OweMqycdYw==@kvack.org
-X-Gm-Message-State: AB4q+uHwV4RvZlI5vXhWUice0fpVAlJn/CaDX0dYgDYyz+0cdc5K3IwT
-	prqZt80j1XopJQyCXxheoSDf373fXXPXaCJbuw4zotvtWNm5whrfMVKF
-X-Gm-Gg: AZFdTZfmLuB3oSG6kVFyTveBWQ3o/ArIIRJGL3M0+rHyMCjPDZRhNc0nzPMQkmpg0So
-	Z9I4rR+N32O4IVDLIInDMsWaTdN+ngZFaeVRGzkB+gcO/xhVm9xSkRoEVlkshGZw8V7gvvdeNWU
-	FULa09KQ1PrNrgGvDMbmKJBl6RS+AtjOwVsQzotzvE+hsh8XoQL0V9mVMAdrQ6qBzPSRNJ52QGc
-	rzN+XS9tUufZCycOa7ENH24efAA0CF3whcLAH0efKJ3tF8j3FFrXi3vh0QxabzYIPQbs7eYu804
-	JOihxQ1bwNTS9DF3OTfrt54j+pb1UdnuErFTgvnoa9iscWNqQwYgy+uRL/j1czDwCckmbbbudHQ
-	bUexnx9elp7pIR9i1h/mM+XhbycIfwZQCGcNFkfoQ585by8F5vNQbq8kwMN3RplpBAjllLW7llr
-	yCoCfyu57dZp6jB4t6VtZ5HpYg3upa0pDk86pOT5BIduy4eQEaA/0BE9DOe4JNlnHRxDJTw/u4l
-	OjyOL/9NApAZ+eBLcrhnE0Mtd+JnH6Ft2JjL+WSi+GJb5ZLAR7u2Fm55QSrQHJPGfPo
-X-Received: by 2002:a05:6402:1ec5:b0:6ba:9b13:1726 with SMTP id 4fb4d7f45d1cf-6be65f9e612mr1978284a12.16.1796837988083;
-        Wed, 09 Dec 2026 09:39:48 -0800 (PST)
-Received: from milan ([2001:9b1:d5a0:a500::24b])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66660a10sm894701a12.26.2026.12.09.09.39.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:39:47 -0800 (PST)
-From: Uladzislau Rezki <urezki@gmail.com>
-X-Google-Original-From: Uladzislau Rezki <urezki@milan>
-Date: Wed, 9 Dec 2026 18:39:45 +0100
-To: Hao Ge <hao.ge@linux.dev>
-Cc: Suren Baghdasaryan <surenb@google.com>,
-	Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Potapenko <glider@google.com>,
-	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>,
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
-	Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org,
-	kasan-dev@googlegroups.com, linux-mm@kvack.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v6 07/10] mm/vmalloc: undo what a failed
- vmap_page_range() installed
-Message-ID: <axmSYSASzxsGQLou@milan>
-References: <20261203092728.157806-1-hao.ge@linux.dev>
- <20261203092728.157806-8-hao.ge@linux.dev>
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b98SEFzI;
+	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 20ED261195;
+	Wed,  9 Dec 2026 17:40:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61CDD1F0092B;
+	Wed,  9 Dec 2026 17:40:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796838011;
+	bh=utO9Hh3TF/AXbvYi5jxdpUYuxvSAd8dlBjKPmyT4vd0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=b98SEFzIRTF+BTUXUab9FU3SsuMbNWzz1OZF54WAcKHYpAgYq6RMG7FQYgsBb5EmS
+	 k9bmFZU4OiwsF6STzzFU7L9yndOg9Sctj92NRK1swYTWGy563XkzfyCTHMcLKgKOVU
+	 A761dswSAdXys3ATpgUP3iewtMpO4a5nkrC0XOvlEFkwEzEHn4gG2D3Vy5WLcTjmDK
+	 /mzZZ/YfKinF4mzzXnEb4MuBTBUvY79GBrlgEZYjQaKMl6AniH2iFzj1f8GV38JO+s
+	 JGWm9JC66HbJHli07LTAcfNeHr2Sgfv55ITStwaKCnZpHaYZZphW6+A1X54WVYB2WY
+	 sK3wnIcqz2ZAQ==
+Message-ID: <sashiko-outbox-259304@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] selftests/mm: don't hardcode /mnt/huge in hugetlb
+ cgroup tests
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guilherme Pinto Barros" <bxrrosbusiness@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "Muchun Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "David
+ Hildenbrand" <david@kernel.org>, liam@infradead.org, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Shuah Khan" <shuah@kernel.org>, linux-mm@kvack.org
+In-Reply-To: <20261208173952.565813-1-bxrrosbusiness@gmail.com>
+References: <20261208173952.565813-1-bxrrosbusiness@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203092728.157806-8-hao.ge@linux.dev>
-X-Stat-Signature: 3eypps65wkyc37thew713xzpy3whi3kz
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Date: Wed, 09 Dec 2026 17:40:10 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: ABDE780007
 X-Rspam-User:
-X-Rspamd-Queue-Id: C5CE840013
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796837989-235483
-X-HE-Meta: U2FsdGVkX184xzQdCk6FzxKx1Cr+sfMo2jlib1z3vRzOXV97pdFW2sdXlLNk4VeqN7vm4/00E+3Etb0C5s/x6NZYIOZb4RYqE5E4wIGSkS6Rw/GKu3nszXqMCOnj44SkFhogcVLQo/X6xtSezyJBLr2OsyEHKr9Lo9/Wyh+cYUW/eZtFHD7yAMrhLf+oweMOEHo7lv83GiArbLbUfUtF3KA9NIM3YKW2VaQG2kUFJ4rWfPOYSsCc0Ci7FWmzTePsUk4f8Pc65udZFI5fWSd+b9q6VCReuPK4NVBRXxpS6hcqooYfYKhRaJnoZpaqQn6vp9dnb8fATEWysEPRBgGTn/du/WYQRyqjYFCPFECa+Bhkbr7Bv/8iZgg6UzOTkOVQySEroWHbxCXoJ1SNHAp+kb2uTsiPWgq2V1FH1kyFIDcUwdSvPHJH/xBJf2M23x48jrAnuFD7e4rQW1j3t/trzLQ5GDAWVJVj8Hr/x3iN0h/kp0rOeBtHe4VIM2SkiHRkyKV4mpND+uOixbnzYRHrU0LmBOaB4fyZcxADUHVU+VQkFKlOLAowgHPf5Yj84HKbQaeR39pl20cyEb37eAY5GcZFvyosAMUrO5j37Kr5MRm6fYfwmD8r/2O7q0tmkpctgB4Xi/eZfH05TYRKeaIW5Wok8QBcY1EOZfX7yAd1d3e8g/9naY2eFF2Q+uT6u1fV4rq16PQSrinRiQIJzM/YXE9riywPhcduyAbLCV0q4mjM5PjtQ/PbgYgDsnIwOLiLTVo+yKOdTYOVGiQcl46b4evMYEbQbx2GORz3UTxAB6O+VJba5AuU6mfqWACZd6JpFTsAJBPFANUCNHO+krNop+16wT6IGpSKA73KYqORNeLkQaO5xjGiU2NurxBMYpkJi5Jnf1Aga6cVNMZLl4jkBgvMAuFWyKT4w1Fu8pE/0AhRmMCpsn2N+3AUZxpxAQd9h0TSEO4u3apjeMm3BxI
- 8hIefie6
- d3TdaYmof83YfHgeBSsPB0TqyQm3s8z8v7Ud+BDxwNwsrK/LCO+VipCs3tC+Y/O4bOyQbfL2sH1GOyf9GXknKY1OZ8RyXxPiwBAjzQ5mee8OA4Or4VtRhnsk2mmsCTqV3JDBM+W7UI67ciYhtubVSFnzGXQCuNvnnT7URXUpbTO/g9rbfLPLK2piQ7bhKlPdW60EqSKsvB9BDa1KS1S43Q8HfQRVaz7drAHTCDDCKgc4pVRL2uZXvs6wz3fmikfMiIxzkQg2M23s7qwnu/fbu6gJRLZp2sF5iUmic3j/xEGCnBP4DUfroyapHUAVLJO6Xr2yzYlxm5qp0AU8XG7E1vRIH5GCUODhj0WLmj3PFAZxWk8NTwbnzk65HPHqwPLrV2c30M826goOlVPzKc17RV9kRYoJOBnRF74ersuKWjBfw1mkDNhXDetsvycTsJP9ynJDIC2htXVlhihqDFZ8iOa3HkPr17SssOGGUmD7XT5GsC6JafW1upT+L+QqVj5OxCPgdANOgQzc6UPDlpeNHQ2cJdVFjGHXw+9BjdsqUTVRoaaQhxWzlk9EZsVa0O23lW1uTubVs+LclIBfWhPf+RbB6LHp6SNW7WxYLPPxsUPFgsI3ZFf4GBDN8ejaOuoK6MGt2hmxtVmqBt7q8ScpNjHJCW9TqYZvXCaV+VWxndJOWxHsKuWeK+NNSMDJqobZO4U2IYqyk3YkmnwaUUjhNyUwzRDnnzO8CzqnQaDhNpn76cge1J67YbqeCJFe4dRgjutum3QE4IAQcVLgyHXCMDtvtvcJwlYimXGDlTSMAsTyxAOfLtt9OmqBY3Snih8dD6rtTerAUMgG9+pAkH4LxQ/xk0w==
+X-Stat-Signature: 7ya5cx38uydr84c1ujwmox1ewf34nwce
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796838012-387369
+X-HE-Meta: U2FsdGVkX1/vhYUSrXAbt51XHgGeHIyzmSneSS/fXdeBbGFjiopKGu8X37CDRnJ9JMxPEcKZhuCuFIU4wBHkRcdSey+GHDQGS8FlzbaKgw8eUp62HMS1Js99rX+QSQAe9G1wYDxr3osb55En/7elETbSjRrQY3TquyMYkO2XWMsvB22O9OudnqZs1ezaLoUfKzuyY/zPSylaPpCzThxoLwrsIKVnbM6f0sba7xRl7JMWm9XfhTgdGT0AH9AAwGgKvWXZLjaexzlWtg9rso8RM+zcOQJxkJlaZCrs8RovGm69MFN3zhejX4yI9owpUUl/FL98h8RMuyEutTnd8IZ1N2OZRxXsbd4r8AW5RJ/6KBUyYunYk2aDje1OzF4CLuaknozK6DddbJ1u9HJJoAyv0SdWbvl5iusBhnOSEmxklr91RNobdHHvX/1+DRdyNmHuxWrVq43EWbT0xKIOvw8XOSK6wr7usq2nOPHuMOxREIJsq0s+I17yQ/k9C/tlzTAIpTc8I1bt3oEmfKD+LVyjJiEuLwB7QTqGqumx9SBfdN5FQNC5zB5icCRNBMnrrj50HysV7vfvJSrgl1sBNLNPs0+W/5wqW+4tZonAxfXHq314nrDLP46VmER4lf93V+ETMBz07q3ckj/hUMHZEnAEe40nDGtjN7KcNP+cYZB4XsCI2iMAXaRp4WnFG3SabE5tWLcTTUP+2mBcaxAIi9exnGDGN834rTV/0Nw1ZTGXjh18UiffuaE9QuERuJI76O5ofeLKMY4e2CrUURd4v4B4zLOUEoDp9I7Qo3AXXwG9yJ7fu3TF03Tjnwk3UMznLgyCssXf5owys5uos9j3nMr+4kBfv66W5gvMYd6AY/n5UEK50fHYsNU6Zg0UJ5g5oGFxgACAz2KFIzIsFBq2fkrGOgEfiaooFLnmZKDH5RdAEw0fjEr6jALHA3w+0emhd8QID5rBwewkODFpz5O4TOa
+ JTdonJTH
+ kfMJzvfywlozVl1fvb9TepqJrH75yzb3esH1AdEFx12kNXkxi7u/uwuOHJ16+/gfuTeCy9B1D/lsFAZhZNgmPgTVqE9PfRifhC4K3dpUUQiOJbG/qsextWPMKn2uBOX1VURGMBTCDFZfK6i3sHONk33Sde7zetfc68u7Eyvq2iL9/T6NKiuNpd5+jhD/+HSbhB0XsT0QWecmU8sk5znBSyjsOuvIPuTxKeE1ejvtW/jjpTeo7zPnf1dMKk6NaENcDfFtQ4bnzCbqBS11lZ/filJEva7Bqh1GHmRJdKOklYzwU3RqGAgmNRUmEyJFJum2NUgKABlh+5QmEdCDJIVwm8ukgTcVD3krhZdhcLDA7dAenvr3VAfNBXfrvC9ExqCIgmBDmvFqwTFMx7xyEu1zumZ8m2Eqq3chkNTYXtX5FqWf0WTm01ipzQbyJUxHKIlgks7zecAjeyxYUa7GGXcZ/3hDo2+TkJiJ79i5PmuJO3ddv/jUv4UyFO7UTZMvZeXGYCCOP6BHwFPmFQJobqvOAuFwxN16u1zEekA2K+tBJCs6xkWYp22SiE6YZ2ba3YwvsqM085PiUlkBKhPcJg6VJTWxfahroCobleyKXn+S9ACbe5vSJo0DaHA2dT4MOBIHw+bAqFNDkZm9AhVBTtEAIP2hp/QnnRIbP1uwdQtbTG+ihcPvWNId4oS7TZavTnQIIJAYKH4DKOpRWUOmQGAZWJcX4c1L4QNJwWIewXnQ0qH0HSQ7+1KNXA0At2lat+EHTFaxSFDx02+VSR/0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,173 +97,139 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 05:27:25PM +0800, Hao Ge wrote:
-> vmap_page_range() maps a physical range for ioremap and arch setup
-> code. The walk may fail halfway, or the KMSAN metadata may fail
-> after the walk, and the PTEs installed so far stay behind. The
-> callers do not agree on who cleans it up. The ioremap
-> implementations free the vm_area, which unmaps the whole range,
-> and powerpc calls vunmap_range() itself. The arch setup code that
-> maps a fixed PCI_IOBASE range either ignores the return value or
-> has no vm_area to free, and leaves the PTEs in place.
-> 
-> vmap_range_noflush() now takes a mapped_end argument that tracks
-> how far the walk got, and the error path undoes [addr, mapped_end),
-> never past the failure point. The PTEs above it were not installed
-> by this call and may be in use by somebody else, clearing them is
-> not up to the undo. If the walk completed and only the KMSAN
-> metadata failed, the whole range was installed by this call, and
-> all of it is undone.
-> 
-> The flush_cache_vmap() also moves after the error check. Flushing
-> a half-installed mapping is pointless, and on UML it is worse,
-> flush_cache_vmap() there is flush_tlb_kernel_range(), which syncs
-> the PTEs into the host OS and would leave host mappings behind
-> for a range that was just freed again.
-> 
-> The undo paths use the new vunmap_range_nokmsan() helper, which
-> flushes the cache, clears the PTEs and flushes the TLB, and leaves
-> the KMSAN metadata to the caller.
-> 
-> All callers are sleepable, the teardown passes can_resched = true.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-178439@kernel.org/
-> Signed-off-by: Hao Ge <hao.ge@linux.dev>
-> ---
->  mm/vmalloc.c | 72 ++++++++++++++++++++++++++++++++++++++++++++--------
->  mm/vmalloc.h |  3 +++
->  2 files changed, 64 insertions(+), 11 deletions(-)
-> 
-> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> index dcf3ddc0c6c0..0f2b50ad1a7d 100644
-> --- a/mm/vmalloc.c
-> +++ b/mm/vmalloc.c
-> @@ -188,7 +188,8 @@ static int vmap_try_huge_pmd(pmd_t *pmd, unsigned long addr, unsigned long end,
->  
->  static int vmap_pmd_range(pud_t *pud, unsigned long addr, unsigned long end,
->  			phys_addr_t phys_addr, pgprot_t prot,
-> -			unsigned int max_page_shift, pgtbl_mod_mask *mask)
-> +			unsigned int max_page_shift, pgtbl_mod_mask *mask,
-> +			unsigned long *mapped_end)
->  {
->  	pmd_t *pmd;
->  	unsigned long next;
-> @@ -203,12 +204,15 @@ static int vmap_pmd_range(pud_t *pud, unsigned long addr, unsigned long end,
->  		if (vmap_try_huge_pmd(pmd, addr, next, phys_addr, prot,
->  					max_page_shift)) {
->  			*mask |= PGTBL_PMD_MODIFIED;
-> +			*mapped_end = next;
->  			continue;
->  		}
->  
-> -		err = vmap_pte_range(pmd, addr, next, phys_addr, prot, max_page_shift, mask);
-> +		err = vmap_pte_range(pmd, addr, next, phys_addr, prot,
-> +				     max_page_shift, mask);
->  		if (err)
->  			break;
-> +		*mapped_end = next;
->  	} while (pmd++, phys_addr += (next - addr), addr = next, addr != end);
->  	return err;
->  }
-> @@ -245,7 +249,8 @@ static int vmap_try_huge_pud(pud_t *pud, unsigned long addr, unsigned long end,
->  
->  static int vmap_pud_range(p4d_t *p4d, unsigned long addr, unsigned long end,
->  			phys_addr_t phys_addr, pgprot_t prot,
-> -			unsigned int max_page_shift, pgtbl_mod_mask *mask)
-> +			unsigned int max_page_shift, pgtbl_mod_mask *mask,
-> +			unsigned long *mapped_end)
->  {
->  	pud_t *pud;
->  	unsigned long next;
-> @@ -260,10 +265,12 @@ static int vmap_pud_range(p4d_t *p4d, unsigned long addr, unsigned long end,
->  		if (vmap_try_huge_pud(pud, addr, next, phys_addr, prot,
->  					max_page_shift)) {
->  			*mask |= PGTBL_PUD_MODIFIED;
-> +			*mapped_end = next;
->  			continue;
->  		}
->  
-> -		err = vmap_pmd_range(pud, addr, next, phys_addr, prot, max_page_shift, mask);
-> +		err = vmap_pmd_range(pud, addr, next, phys_addr, prot,
-> +				     max_page_shift, mask, mapped_end);
->  		if (err)
->  			break;
->  	} while (pud++, phys_addr += (next - addr), addr = next, addr != end);
-> @@ -302,7 +309,8 @@ static int vmap_try_huge_p4d(p4d_t *p4d, unsigned long addr, unsigned long end,
->  
->  static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
->  			phys_addr_t phys_addr, pgprot_t prot,
-> -			unsigned int max_page_shift, pgtbl_mod_mask *mask)
-> +			unsigned int max_page_shift, pgtbl_mod_mask *mask,
-> +			unsigned long *mapped_end)
->  {
->  	p4d_t *p4d;
->  	unsigned long next;
-> @@ -317,10 +325,12 @@ static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
->  		if (vmap_try_huge_p4d(p4d, addr, next, phys_addr, prot,
->  					max_page_shift)) {
->  			*mask |= PGTBL_P4D_MODIFIED;
-> +			*mapped_end = next;
->  			continue;
->  		}
->  
-> -		err = vmap_pud_range(p4d, addr, next, phys_addr, prot, max_page_shift, mask);
-> +		err = vmap_pud_range(p4d, addr, next, phys_addr, prot,
-> +				     max_page_shift, mask, mapped_end);
->  		if (err)
->  			break;
->  	} while (p4d++, phys_addr += (next - addr), addr = next, addr != end);
-> @@ -329,7 +339,7 @@ static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
->  
->  static int vmap_range_noflush(unsigned long addr, unsigned long end,
->  			phys_addr_t phys_addr, pgprot_t prot,
-> -			unsigned int max_page_shift)
-> +			unsigned int max_page_shift, unsigned long *mapped_end)
->  {
->  	pgd_t *pgd;
->  	unsigned long start;
-> @@ -346,11 +356,12 @@ static int vmap_range_noflush(unsigned long addr, unsigned long end,
->  	BUG_ON(addr >= end);
->  
->  	start = addr;
-> +	*mapped_end = addr;
->  	pgd = pgd_offset_k(addr);
->  	do {
->  		next = pgd_addr_end(addr, end);
->  		err = vmap_p4d_range(pgd, addr, next, phys_addr, prot,
-> -					max_page_shift, &mask);
-> +					max_page_shift, &mask, mapped_end);
->  		if (err)
->  			break;
->  	} while (pgd++, phys_addr += (next - addr), addr = next, addr != end);
-> @@ -364,6 +375,7 @@ static int vmap_range_noflush(unsigned long addr, unsigned long end,
->  int vmap_page_range(unsigned long addr, unsigned long end,
->  		    phys_addr_t phys_addr, pgprot_t prot)
->  {
-> +	unsigned long mapped_end = addr;
->  	int err;
->  
->  	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
-> @@ -372,11 +384,26 @@ int vmap_page_range(unsigned long addr, unsigned long end,
->  		return -EINVAL;
->  
->  	err = vmap_range_noflush(addr, end, phys_addr, pgprot_nx(prot),
-> -				 ioremap_max_page_shift);
-> -	flush_cache_vmap(addr, end);
-> -	if (!err)
-> +				 ioremap_max_page_shift, &mapped_end);
-> +	if (err) {
-> +		/* Undo the part the walk installed before it failed. */
-> +		if (mapped_end > addr)
-> +			vunmap_range_nokmsan(addr, mapped_end, true);
->
-Why do we use vunmap_range_nokmsan() here? Shall we just remove PTEs
-without flushing? Since the mapping failed and should not have been
-used.
-
-Just __vunmap_range_noflush()? Why do we need to flush the caches and TLB?
-
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] selftests/mm: mid-run rmdir and mkdir -p reuse of mktemp -d
+  directory
+- [Low] selftests/mm: unquoted huge_mnt expansions in
+  charge_reserved_hugetlb.sh
+- [Low] selftests/mm: missing Fixes trailer for hardcoded /mnt/huge bug
+  fix
+- [Low] selftests/mm: exit_cleanup() trap uses MNT before initialization
 --
-Uladzislau Rezki
+
+commit 90cf8b6c98426c1cfdfe37ab3c49c0f7bef13f35
+Author: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+
+> selftests/mm: don't hardcode /mnt/huge in hugetlb cgroup tests
+>
+> charge_reserved_hugetlb.sh and hugetlb_reparenting_test.sh mount
+> hugetlbfs on /mnt/huge, which they create first. When / is read-only,
+> as in a virtme-ng guest, mkdir fails and the tests fail:
+>
+>   mkdir: cannot create directory '/mnt/huge': Read-only file system
+>
+> Use a directory created with mktemp -d instead, as both scripts already
+> do for the cgroup mount point, and remove it on exit from the existing
+> trap, now moved into a function. Its commands can fail when nothing is
+> mounted, so ignore their errors, as charge_reserved_hugetlb.sh has
+> set -e enabled by then. Also use the variable in the one place of
+> hugetlb_reparenting_test.sh that still had /mnt/huge written out.
+>
+> In charge_reserved_hugetlb.sh, only unmount when the directory is a
+> mount point, since it now exists before the first mount.
+>
+> Signed-off-by: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+
+[Severity: Low]
+This fixes test failures on read-only root filesystems and the remaining
+hardcoded /mnt/huge path in hugetlb_reparenting_test.sh.  Should this
+include:
+
+  Fixes: 29750f71a9b4 ("hugetlb_cgroup: add hugetlb_cgroup reservation test=
+s")
+
+> diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tool=
+s/testing/selftests/mm/charge_reserved_hugetlb.sh
+> index ca84c353e28fe..600125605871d 100755
+> --- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+> +++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+
+[ ... ]
+
+> @@ -65,10 +71,10 @@ function cleanup() {
+>      echo $$ >$cgroup_path/tasks
+>    fi
+>=20
+> -  if [[ -e /mnt/huge ]]; then
+> -    rm -rf /mnt/huge/*
+> -    umount /mnt/huge || echo error
+> -    rmdir /mnt/huge
+> +  if mountpoint -q "$huge_mnt"; then
+> +    rm -rf "${huge_mnt:?}"/*
+> +    umount $huge_mnt || echo error
+> +    rmdir $huge_mnt
+>    fi
+
+[Severity: Medium]
+Does removing the mktemp -d directory mid-run introduce a /tmp symlink race
+in both scripts?
+
+Previously /mnt/huge lived under root-owned /mnt, whereas mktemp -d creates
+a private directory in world-writable /tmp.  Removing it in cleanup() and
+cleanup_hugetlb_memory() (and in hugetlb_reparenting_test.sh's cleanup(),
+before setup() sleeps for 1 second) releases ownership of that path while
+later setup calls recreate and mount on the same path with mkdir -p.
+
+With the default fs.protected_symlinks=3D0, an unprivileged local user can
+plant a symlink at the freed path so subsequent root mount, umount, or
+rm -rf calls operate on an arbitrary target directory.  Keeping the mktemp
+directory intact until exit_cleanup() removes it, and dropping the mid-run
+rmdir and mkdir -p calls, would avoid the race.
+
+[ ... ]
+
+> @@ -326,11 +332,11 @@ function run_test() {
+>=20
+>    setup_cgroup "hugetlb_cgroup_test" "$cgroup_limit" "$reservation_limit"
+>=20
+> -  mkdir -p /mnt/huge
+> -  mount -t hugetlbfs -o pagesize=3D${MB}M none /mnt/huge
+> +  mkdir -p $huge_mnt
+> +  mount -t hugetlbfs -o pagesize=3D${MB}M none $huge_mnt
+
+[Severity: Low]
+Should $huge_mnt be quoted here and in cleanup(), cleanup_hugetlb_memory(),
+and run_multiple_cgroup_test()?  mktemp -d honors TMPDIR, so unquoted
+expansions undergo word splitting and globbing if TMPDIR contains spaces or
+metacharacters.
+
+> diff --git a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh b/too=
+ls/testing/selftests/mm/hugetlb_reparenting_test.sh
+> index 811912ae7d975..39891e17b9d4e 100755
+> --- a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
+> +++ b/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
+> @@ -12,7 +12,12 @@ if [[ $(id -u) -ne 0 ]]; then
+>  fi
+>=20
+>  nr_hugepgs=3D$(cat /proc/sys/vm/nr_hugepages)
+> -trap 'echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages' EXIT INT TERM
+> +function exit_cleanup() {
+> +  umount "$MNT" 2>/dev/null || true
+> +  rmdir "$MNT" 2>/dev/null || true
+> +  echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
+> +}
+> +trap exit_cleanup EXIT INT TERM
+
+[ ... ]
+
+> @@ -48,7 +53,7 @@ else
+>      do_umount=3D1
+>    fi
+>  fi
+> -MNT=3D'/mnt/huge'
+> +MNT=3D$(mktemp -d) || exit 1
+
+[Severity: Low]
+Can exit_cleanup() unmount and remove an unrelated directory if MNT is
+already set in the environment?
+
+The trap is registered before MNT is assigned, and the cgroup checks in
+between can exit early (for example via exit $ksft_skip when a required
+controller is unavailable).  Creating MNT before installing the trap, as
+charge_reserved_hugetlb.sh does, avoids acting on an inherited MNT value.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208173952.5658=
+13-1-bxrrosbusiness@gmail.com?part=3D1
 
