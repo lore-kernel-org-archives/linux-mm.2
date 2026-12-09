@@ -1,122 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B9AF606A33F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:34:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 516E0606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 18:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcy53aAn
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=t7V7TQUY
 Received: by kanga.kvack.org (Postfix)
-	id E39156B05C6; Wed,  9 Dec 2026 13:33:18 -0500 (EST)
+	id 787106B05D1; Wed,  9 Dec 2026 13:35:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E11576B05C9; Wed,  9 Dec 2026 13:33:18 -0500 (EST)
+	id 737726B05D2; Wed,  9 Dec 2026 13:35:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D27576B05CA; Wed,  9 Dec 2026 13:33:18 -0500 (EST)
+	id 626F46B05D3; Wed,  9 Dec 2026 13:35:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 942626B05C6
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:33:18 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 280CE1C3D04
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:18 +0000 (UTC)
-X-FDA: 85525292076.19.CF0B2D6
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 5834AC0005
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:33:16 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=pcy53aAn;
-	spf=pass (imf28.hostedemail.com: domain of 3654ZawcKCO4RWQhTedWeeWbU.SecbYdkn-ccalQSa.ehW@flex--bgardon.bounces.google.com designates 209.85.167.200 as permitted sender) smtp.mailfrom=3654ZawcKCO4RWQhTedWeeWbU.SecbYdkn-ccalQSa.ehW@flex--bgardon.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3B1986B05D1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:35:13 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C6EDBA7F72
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:35:12 +0000 (UTC)
+X-FDA: 85525296864.13.582CD66
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 96C5440017
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 18:35:10 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.dk header.s=google header.b=t7V7TQUY;
+	spf=pass (imf17.hostedemail.com: domain of axboe@kernel.dk designates 209.85.160.48 as permitted sender) smtp.mailfrom=axboe@kernel.dk;
+	dmarc=pass (policy=none) header.from=kernel.dk
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796841196;
-	b=flpGQfTJdPnAfmXJyuapKOtuaDXOZG4Oiz9ZtxEG7dHt/l5IvAaGrcL+blIJZ2M0DLwpKl
-	PlWjuGtggiYXZF0uorcMxC6ypvqw+uo9upR672f3TDhbm2WrITwTgdIBQp8TANcllqXXMa
-	Gv2ip1b0H0HuaazVauYpxtB8BMHS3Hs=
+	t=1796841311;
+	b=nsRM7SwTj+VR0HqXqmYQ5z7U4QC5MSao52doQuz5qqzcv+c9Kv4y666kCe/rRVLP+ed5hR
+	BOG4pXgLxxngJAEM4F5p6GuXwPP/St5J2AhYRutA7HbGuwe4NbHIMkEDl0ccmQinoke6Fv
+	0fY8HbTPHoCpXkNdZ2lyprGfXlKZA6A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796841196;
+	s=arc-20220608; t=1796841311;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=d9hjp5p1OuEf3eqD/n2pkQC4MccH8t5JG70noMhGdyU=;
-	b=OrXKtgPB0VX3sdRDhRpHxC7drvgtXCmWD/vZoHqnE/g1R1Ijvv5We1wR10HFxzyBkjG4TP
-	42cNfws3PL99ao9G1XJVt+qifJpBxk2k1EzcL0pSJUZT2jMDI3d2qWUOszTl2p5TUOwANE
-	QTKkeGFCKpdeVDxs45W1lOyLrFnmqGs=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=RAHblY9EAroBjZkIlVUi1wONLdnpkcnN4Gi2igtpXLw=;
+	b=QI7WWotQN6L2CuBn6SafDrbRDCrpiB+rn3qtbq7s9qcQaDn4HQg5bFgPZk9Ol/Vg3QLqld
+	yM+fjLWOYIFdx5tVnd8fuYn+GU0SFGAM5l6rt1ofPaXc4LZV1zWLTUIy4n4dj7KgoX3BV7
+	NHkjINJeD3c+TUJXgsZp5y4uA7AuJtE=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=pcy53aAn;
-	spf=pass (imf28.hostedemail.com: domain of 3654ZawcKCO4RWQhTedWeeWbU.SecbYdkn-ccalQSa.ehW@flex--bgardon.bounces.google.com designates 209.85.167.200 as permitted sender) smtp.mailfrom=3654ZawcKCO4RWQhTedWeeWbU.SecbYdkn-ccalQSa.ehW@flex--bgardon.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-5384e381fbbso1137200b6e.2
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 10:33:16 -0800 (PST)
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.dk header.s=google header.b=t7V7TQUY;
+	spf=pass (imf17.hostedemail.com: domain of axboe@kernel.dk designates 209.85.160.48 as permitted sender) smtp.mailfrom=axboe@kernel.dk;
+	dmarc=pass (policy=none) header.from=kernel.dk
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4a77761ff8aso820729fac.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 10:35:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796841195; x=1797445995; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d9hjp5p1OuEf3eqD/n2pkQC4MccH8t5JG70noMhGdyU=;
-        b=pcy53aAnV5J9SOHXfwgFUxkbIdD2OAqRf52zF3m6yGwp48UJ/SAApjbxr6gGIOh1OU
-         nz3vLtBUnc3buf1MRXR/Qu7YPUpxaDfV1tL8o2Z8rYKcKXNMY2ovYFar/bQ+Zcrb6y2j
-         /c2+ZHamgWjJoeQ7ThJoLbssSm7JxtcGoDiOt4QXtZfXzAF/ubF4Ai9wpfh6Z9Lw/OFI
-         8AOIIse0FTdOHzZYPRQZuHiBNrzHfJJPOKUlUkmBIi0kOv9bMHNt6jXI+Tb3R6kjg/6D
-         pRBtp2SGfZybrRJoyozL+v4NDwQk5OAUY/27JHMuXXC06acreI0LSTI3UACAdOjExXfx
-         UWlA==
+        d=kernel.dk; s=google; t=1796841309; x=1797446109; darn=kvack.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=RAHblY9EAroBjZkIlVUi1wONLdnpkcnN4Gi2igtpXLw=;
+        b=t7V7TQUYJwjwQH2fuFla/OOqke5zASsdNSbSXxcy6q6QQFZYJJBntyEr1sRRCwg3bs
+         Za68Tyi/HEvDvV9SATROBCYQYgf9yGAY157DOQSTARI05KFWbEwV/Vq0IBzVcYQYX8qF
+         lKKENPaltTd+ybBpgLqji6VWHSLRafrwhUwHfryoJ7ZP7vrHSVa//0+BkwCMB8eawhio
+         L1nhAD/hQ8OGWX49LmHRPk9Z3/3ioVsTaeCGlbuUhhyrMkeJHJrV8qdbMKBwzSzvUNTr
+         lbEd2etUT1xb+frQuGWzP/NS2mbldmrSqnWk63mOOYwHyeA0xOH5O9NzrXSRifn9n/H3
+         kjWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841195; x=1797445995;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d9hjp5p1OuEf3eqD/n2pkQC4MccH8t5JG70noMhGdyU=;
-        b=zRNKo/i5lJP3Hz4I6LDEh01D9WP4RE6AeadiGCBAgNSZaxFx1HnRj9aWUYPGNbHdy7
-         RamuU9as/p0ricxfyFfSV8rSyJ2J/pOyyzj7hk1UUAA51qVBTuPRDkfD2cIdbkfLdoNU
-         kZboCwR9FCLRXugIR9A/0hdmhjKcxOVcxWudKKJnLeSpJ5Urc967IFUg682AflEnUtFT
-         xJ6dEtwY/+wwMMzpLs9rjUy6j+eMLLIBZr0BzjKrGtYbMFeZyL35nzGfgssgSBea5hEq
-         OSudYyTKu3UWkurTtJk9GEaw0Z6PpJTFBaYW3vb5C73IRmBTCUOWRgkyKRNnax6bZwbV
-         g2XA==
-X-Forwarded-Encrypted: i=1; AL+hErF5WZn0I9xalMMbqKbihcZokuGEkZu5cAe/hWt3gXChSDNuwLTdhkHgTM9eBZlxQWF+v3DJMF/TDQ==@kvack.org
-X-Gm-Message-State: AB4q+uEEqfNDMTrfI1OBREB+COR0Bn4eD3tvrs2zg1CpBj2bsDAjikFK
-	uO6JYke2QAWXcBTVz3r5lQ9nUIHsObiSIMEtySq4X+bRespP01A9I3x4py7luiy7T5Iw5SPXZP+
-	kOH9r+kCi0A==
-X-Received: from jagd19-n1.prod.google.com ([2002:a05:6639:13:10b0:624:431a:23ce])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4fde:b0:568:2816:33bc
- with SMTP id 5614622812f47-57f93eacf38mr3165356b6e.66.1796841195115; Wed, 09
- Dec 2026 10:33:15 -0800 (PST)
-Date: Wed,  9 Dec 2026 10:32:32 -0800
-In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
+        d=1e100.net; s=20260707; t=1796841309; x=1797446109;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=RAHblY9EAroBjZkIlVUi1wONLdnpkcnN4Gi2igtpXLw=;
+        b=GEmFHBAZXF0qBY6WT75jbWjyjA3YOqeJmDHMf4XV1gkvak66FqvMlHkaFLutksiyyD
+         blOvQEZMjH9S2qp0Blbk0AcY6JXC+VmrlPl7ZBqAJG0CaKURBVloAwcvg/u+/JjXhJAz
+         9+NCxV7RVYIAWSCoCiBLE/pE1uTpm3SVYgiVeLlJzrPBsz64LizP646gSO2COZnDSjZ5
+         xulot3LMeyABst0v51pDKnOwaZYL+tZocX04bdW5T0zux1/oVjYZd0xasL2j75yOENGd
+         PPJs3HdzTJSdHAuDYyxCQQqMcAz7NrF4ThR1KNdQ2pJlNad4VEqo/Uih9l28gz0watL4
+         DoeA==
+X-Gm-Message-State: AB4q+uED8OhiSGBSlVTNhDg3fkF84oMvfEvAjiKnxF6QpRTP8GkdEKgV
+	Vf7mI2pfXjrpFPw2Zf/DOgAG+zwDgmGakwLlSxiwWqnKNMZXbfJcadg8SDZhLwDLpPw=
+X-Gm-Gg: AZFdTZdTm2DTwVnMylgOt6ZBw2xm/GfHREK6L6JeICr1bleRkRB6CaSfs9SnOm9XoqQ
+	E4I6QGohl3nADkRVGb2h5P16al+Hfhtu655D9PtkcYeGVQzXhhrP8Ja2Bx7xxSpM5btmT1D1rg4
+	y5SCc83NdffN8zKcHaTSwUzSk90hMyr7PY5L4pl7fSzCUm6bvMfsUSyjhAkcucN/qi8adrAzp7V
+	dRBQriX+4N38C6Gph0O/o5IoSf2Rn3oinq+Myf597k5dFm7JQbKLeHQmuLfhe+BCn+hWb2h9hoA
+	NselWLgHNfRvx1Lg7krKxqLY4s1ff5rhJmT5z212+iBYnuliLa8y+N7pOlbwnlLWa0InzvPQhOA
+	k45wyBZAV2ERGlT34vl8Gwxls9deQDCsGJkgg7G7kPZ+l4a24MbG3CFztomkEmEcBJPq3mxbeE0
+	gfS9X7A0A5epYDAZ2wglGaICpaZ3dY+BIg/Hkfxz2p5e6Ybc63heGQCiBoMxAdi8FI8AP8AahNj
+	vsz9SkJ3/AiuJOCE/X08bKSpAzdHExJtmnk+u+njAzBnpGU6O8JGG9HSZUwQivDPLwGdDPx3Btl
+	a7io1oEzvOOc5w69KaGuioKokaOgHKqn8F+XH5V0ADGVkfMaGAICfKRS2tKvUBoWOK4j+jHbYKB
+	bsjxhuJmqn50bL5/BhLQH8AAT0PePViIakuqcJlWv6F91fKM=
+X-Received: by 2002:a05:6808:1496:b0:551:a229:c8a2 with SMTP id 5614622812f47-57f93f43dcbmr3252841b6e.64.1796841309649;
+        Wed, 09 Dec 2026 10:35:09 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960542desm2302792b6e.9.2026.12.09.10.35.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:35:09 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+Date: Wed, 09 Dec 2026 11:35:08 -0700
+Subject: [PATCH v2] printk: Convert /dev/kmsg read to read_iter
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261209183232.2129429-1-bgardon@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209183232.2129429-14-bgardon@google.com>
-Subject: [PATCH bpf-next v5 13/13] Documentation/bpf: Document BPF OOM
- handling and kfuncs
-From: Ben Gardon <bgardon@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Tejun Heo <tj@kernel.org>
-Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-nowait-printk-v2-1-8b1c2ed4c4c5@kernel.dk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0JmbU07CwquvIdhUegoY01L2ooaw
+ t2luHb5kvffXyBRZEpwqhaINHPi4DfAQwXDaPyNBNuNASXWCqUWPrwMZzFF9tkJ7FHW2ui2Vhq
+ 2zRTpyu+9d+l+nJ79nYZcIsUYOeUQP/vhrIr3rz0rocSgjGzQ6N62zdlR9PQ4Wgfduq5fPZwUB
+ 7wAAAA=
+X-Change-ID: 20261207-nowait-printk-2b2067a79617
+To: Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Sergey Senozhatsky <senozhatsky@chromium.org>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, Jens Axboe <axboe@kernel.dk>
+X-Mailer: b4 0.15.2
 X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 5834AC0005
+X-Rspamd-Queue-Id: 96C5440017
 X-Rspam-User:
-X-Stat-Signature: fhdnsm8rdu98i6rpfkwqhwg5mcf7ufp7
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: f63p6hhtbm61jbh5hzjuo79ornc4cci4
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796841196-238606
-X-HE-Meta: U2FsdGVkX18uMap7/gyGSdfJVOzR7kHdtFzWeIx7fkK/PJ84GRxXLnqoi3ZL+Jruw3vGEcvUehIYBvrR9Lv6cdLVNfBDIiRx6hu319aVvbdBqfzta/ByiWr2uWwFl1rPaToFQT435JB2DfUNVKxNCGcttn+sQgNI3xJJr37GWiaA5Wf16Lw0JxPg/Gk0Z1wBqhwlxYDZ6UWGVP/6QrggkxNiGSjszRxqpEv0QP4acTLBeDpNo0GWT/bRBkgeyj57wDBlzzFhmTipQtgfNKuqSTRJzTstcyn30AzDJdg0Ji4mBy+fOU4HyKTzlkyl2RpPKA+TSwF6iLducoG+2S4FP/DIRw0iA/oYLmAgEPdMM9d5gtr0G63gLeFXHF2oW03dz+ywh9/sbrm/7GYqLrVtS6Vi85c6/GqLCPPFJsI3QV9a8Qwn5YsCeOauNnYuAzYQQXpAbW5zDdH8eSqw2a6rtrONakHvILl08B1JHixc5WFIy4UsX/z8AY6aYX2BhQnLhmUbqz+GotTk2fLFEodOhBLYcUU1X5hzSxZZ8JSNh0NO3DPa6DSJdnF26bKxp6AYLqgunt+5siecbL8Oj98BUNVya30iVeiw/zH7cnShRlFvcdTfSAiXiTR0KC4KLNeUO76FYZfyQgoWL+s8CyslZX3sDKjpD3aQK7SW6RoFekQC7TrCQ0c6H9dX6uFJFLs9q2lFS/aEVbtKD/9sYE/Hu5rOeTE2vYwIrllLaOZUreU76SMswESR75Krr4JYtpQ0mEKyJADMUjZa9cyq9ij5AqJCGn21AL6zxqHwcPvD45QsaosB02Cz2cbwbpchsH4bDgGK2SMJyQLooyHgAX75rg2clWtcvLyS8f7GXSvudRmAZPNRyV6r7503hIJSZ9IDTxLR4gKmEZygFOycKCpDnfnplU8evp8O9EH1lQVNHW19FIlqcVjmCsT69jROONcttNrlhPe3rrTgrxlZZLI
- +CAeXJND
- YewM48HsPguNxW9A/wZpufurKyAyDHkS+17MtxRuWjPgfHga6wGqN5chtuniqokZsAO4oCSoEpgYY3gKJbgGOsdG2RXl8GOzJnz2K/U0nJNz4n+LPxPa3OR29canLBWVXSTqSBzZLOX+zeIf0nxfUPkXdQ/bM0XSz+G97aCjHUu91klPALoP5PGCzIjZkhiX8zNuQqcRCPHK45DuI1WbkZLTZ1Fs9JqRX6yNWvaXmtmrnLEjO5Yo6/KcgBVGMFwc4/pfSgq190ntCSBQyYR5+KOTe2nw8qPowSGrpOthkmBMRs2U4P+mTi635B9iMXj3/B7b+AYlRcqi2HQ8efcQyzKqtFnh+9V/SUxNjroiXbexYnZCiuIJKZpYOVVNo5EvRX6iwTIsW3HsL1ZKclQpgbWCGxojteKCcw0HopPnM02SzglYRvIaItMc0FhBjw7/+rAMf0EJIaIMhzY9kuEEK0kjnMKvPa3V3V3JCOL+QbVoS0c9NhpTv/pIzk1sZo6vAjmv2AlX4czGZEy/IklHJrVEWKExXpNW3X/M5QULJJg3sBpG7goar5LYgFt+Kjoa50gsq4YlZcssEhMgUJLTQ/N0112oWpQXJw0ebtOTlKqOixMO8xPJp36OvIy17G/Evb23cN8tqyJQ0Pf1ITx/g0KyjsjLq9UTRXQb45g1ETHN2qLb/9uCtFGPjmalS5r7qN1j+hd/lncNF5AktR4oZzLokN8qqrmY1o8dCHqXSk9BcLiRs59VZqBjohsN9JZnOaJwVX1oGg8WkZKMG1ZQuQDO5PS7q//8IlTxxb3inY7OT6HHZPhDoruPgj7tq+sjp/7UAdNHYUhNHPSRDuu1JnmhkJxj2xk1NbCTpZDhT2GQ7t8kBuYQfpW6T5T3LizbY8EBlG3vVAMnhnkT2HiGK8wOkXbVIH/MmJOse5t9m+CTeB3g=
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796841310-955951
+X-HE-Meta: U2FsdGVkX1/v/NkVgS9oqqseLzfSiIkWbgBvBKX4V+Yhv4I+FInyX9CH58UuhyD7Ex1CM4mqZmfzwZWhlHfkUg1fjVUD3UKS+yChBhuItxIMAK0v3JJa3zq9QrE2PCzmZYasTj7XrA3YWYMrQCJhGeeqY63/8RLGiw4lsx6o99sqbymKvYAPOYJvs6Vq4u1grvNqfn/ylTc2YxEG206wGiQ4eMaVlOFVdTNSzJy7FJUh4JVpGPSqRNpjp02DBLjxM59g4AppROht1A94iXWglJyB5ZXOxZGhBbOEJJ2knPkPTlh9sKPHxZIFHdBeC8orzKcyRWEhryKCJ0lq6ZGaHD8TCv3WCcqymOL/BAmsf/aBYebx5jUZZo2hu4DLQSM0QgspuDmZlRfVRHDqwby8iNIw+NtKw3PYBFq7hrOoZcBwrLc3JTiVd17nFK+rAA12Rcz78Wwt89F7MLRwiR9r679u6QW9P4YlUV5ivwoX3j3tuUSGlYw2q+dFtqravltff/rq0Kz7yqSlUjaSHOMmr65KylMaNK1JpJhEpNsOr4u1POHZSCcfOm6Hf9edQd19mZGnpXLrdi508GpTT7UkwQf6ZJZrsuQ1gA0n9d9qQ5nIXXwer+YodvzA1HqE9vFUuYVflnn9xqsD8nb8/bUwvnGQanAfZuZiZFcPXJwsGRfKf43wtti/q4tFzIlbpG3p2z2tbVirJuF2yDqscr+7S52XsH0cmYmaCyg/TuGIZK2a70HzYoqALEKXVYpn0djuBE2iM4RJKtxrz3rB014pYSapg/UeZcO8KwYF8y/LolqQuCjLPibBv7QydIWwM0Z819k8iYwK/8jJdgYBFC/ugY1/ZXEOiSpiP5kE4mZkd5eiO7WKOlS2lHsfE8caWM8PcNEf2ejvomJw4qDJE6sUyVlfQYP7faYGld0ijcqKMW4wBuCu+QDJRDvFUa/MF2yGe/R3gidgYLoPxpKeoyL
+ prIZAh9H
+ o5E15BIVhEthKAan3ulR/NEyiB+7BU/vvUmYRDv7wl3FyfamM0OvcT54cVUnPiES2FQ0FeeWw5xxPuyvg5H1zqg1LgBa2jabfgMUhEWCMb89AjSu+gpwlsC+DXYakr/bjJFAty3vQohFmy5h3R1W+1CYWKPh4ob0KRFALbhTjGR235Uq49txwliFYNT8ChWLZWhCaB1lD91Fgzwu+8EVdTfllhgO1gquUtLBYqmkZcfpChByefkqa82pCVLndQLskFnS0E4S9wU/GswsXbVLv0lvG0hqC5xl2it2vsuZ33BxsOdyhw4fLngplM5UbV0pyemRN7CXcmTyDLVST6pci8o1fV/vPSHDFEyxH3PdoWK+KX82VJFd3+91f+3PMKZ7x/lhDCpL9/ma91yk/8LRZem/nXgaaB1VLBhBhpRrMRR5xnPV6ydtiUrNP6DcaOXRDIYs1ldJHZpYlftDO1nYGpZZ8UYvW9ppw4f8x1DS/Eybivkvv/plMg4HvKn2+k7cgG9sbZq65/TS90751+63nzqpQ5C/bxY8qvSxWYQgYMPun5wIXqhbg+oDDDAXmgQGBcp+QIv46TxlF1bGkilhvgb5M0VptXZkwD6z5g+LANi7pkhVNjpMak8T2TJHQKZpI62f5HiJtewW9yN6brkUJphkfZUp1ZRWl23SlOSJBsWb5JMsErg5S+j+2lNFc64y+xW2rno0XifaRyOozZj5RFazUhDBkBi87ginhmEh1WgXS6fqABLj5r91oc8mwrLFz2/GEqqqv4g9gmd8/6MhR2pJr/iQwdoRBqI4ZqfkQC4AgoMY+237E0mCJgz8+uAd6GI63hV7v67Qm4ase80CHYD32jVEMTz53yni47YyjsJPpoLsq9BwNypbtP7JMufoSeMbE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,167 +128,184 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document reactive BPF OOM policy attachment, execution semantics,
-kfuncs, and the built-in CONFIG_BPF_PRELOAD_OOMD policy in
-Documentation/bpf/bpf_oom.rst, link it into Documentation/bpf/index.rst,
-and add it to the BPF OOM entry in MAINTAINERS.
+/dev/kmsg reads go through ->read, which can't be told about
+IOCB_NOWAIT, so io_uring has to hand every read of a blocking /dev/kmsg
+fd to io-wq. Convert it to read_iter and treat IOCB_NOWAIT like
+O_NONBLOCK. The write side is already iter based.
 
-Signed-off-by: Ben Gardon <bgardon@google.com>
+A blocking reader holds user->lock while it waits for the next record,
+so a nonblocking read of the same file waits behind it. Drop the lock
+before waiting and retake it once there's a record, like syslog_print()
+does. The lock is then only held while a record is formatted and copied.
+
+An IOCB_NOWAIT read can't sleep on the lock at all, so use a trylock
+for that. devkmsg_poll() doesn't know about the lock, hence a failed
+trylock marks the lock as contended and the holder wakes log_wait when
+it unlocks. That way -EAGAIN is always followed by a wakeup if there
+are records left to read.
+
+Set FMODE_NOWAIT for /dev/kmsg in the mem device table, like /dev/random.
+
+Cc: Petr Mladek <pmladek@suse.com>
+Cc: John Ogness <john.ogness@linutronix.de>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- Documentation/bpf/bpf_oom.rst | 117 ++++++++++++++++++++++++++++++++++
- Documentation/bpf/index.rst   |   1 +
- MAINTAINERS                   |   1 +
- 3 files changed, 119 insertions(+)
- create mode 100644 Documentation/bpf/bpf_oom.rst
+Changes in v2:
+- Don't hold user->lock while a blocking reader waits for a record
+- Only trylock for IOCB_NOWAIT, and have the lock holder wake log_wait if
+  a trylock failed, so -EAGAIN isn't left without a wakeup (Sashiko)
+- Link to v1: https://patch.msgid.link/20261207-nowait-printk-v1-1-c1a082a7bd98@kernel.dk
+---
+ kernel/printk/printk.c | 56 +++++++++++++++++++++++++++++++++++---------------
+ mm/char-mem.c          |  2 +-
+ 2 files changed, 41 insertions(+), 17 deletions(-)
 
-diff --git a/Documentation/bpf/bpf_oom.rst b/Documentation/bpf/bpf_oom.rst
-new file mode 100644
-index 000000000000..a4a5ac0f05ef
---- /dev/null
-+++ b/Documentation/bpf/bpf_oom.rst
-@@ -0,0 +1,117 @@
-+.. SPDX-License-Identifier: GPL-2.0
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 5dbcf8a9909b..8b0e373e8bf6 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -720,6 +720,7 @@ struct devkmsg_user {
+ 	atomic64_t seq;
+ 	struct ratelimit_state rs;
+ 	struct mutex lock;
++	atomic_t contended;
+ 	struct printk_buffers pbufs;
+ };
+ 
+@@ -798,9 +799,17 @@ static ssize_t devkmsg_write(struct kiocb *iocb, struct iov_iter *from)
+ 	return ret;
+ }
+ 
+-static ssize_t devkmsg_read(struct file *file, char __user *buf,
+-			    size_t count, loff_t *ppos)
++static void devkmsg_unlock(struct devkmsg_user *user)
+ {
++	mutex_unlock(&user->lock);
++	/* an IOCB_NOWAIT read failed on the lock, have it retry */
++	if (atomic_xchg(&user->contended, 0))
++		wake_up_interruptible(&log_wait);
++}
 +
-+================
-+BPF OOM Handling
-+================
-+
-+Overview
-+========
-+
-+Linux supports customizing out-of-memory (OOM) handling with BPF via
-+``struct bpf_oom_ops`` (cgroup-attached ``struct_ops``) invoked by
-+``out_of_memory()`` before the kernel's OOM selector. Policies can choose
-+one or more tasks to terminate or back off while an existing OOM target
-+exits.
-+
-+BPF OOM handling requires ``CONFIG_CGROUP_BPF=y`` and ``CONFIG_MEMCG=y``.
-+
-+Attachment and Execution Order
-+==============================
-+
-+A reactive policy defines a ``struct bpf_oom_ops`` map with
-+``SEC(".struct_ops.link")`` and attaches it to a cgroup v2 directory via
-+``bpf_map__attach_cgroup_opts()``.
-+
-+- Attaching to the root cgroup covers system-wide OOMs as well as
-+  fallback from descendant memory cgroups.
-+- Effective handlers run from the OOMing memory cgroup upward toward the
-+  root by default, unless an ancestor attaches with ``BPF_F_PREORDER``.
-+- Multiple links on the same cgroup are allowed; relative ordering
-+  uses ``BPF_F_BEFORE`` / ``BPF_F_AFTER`` with ``BPF_F_LINK`` (and
-+  ``BPF_F_ID`` when specifying ``relative_id``). Do not pass
-+  ``BPF_F_ALLOW_MULTI`` (rejected with ``-EINVAL``).
-+- Handlers are invoked with ``oom_lock`` held and page faults disabled.
-+  Sleepable kfuncs (including dual-mode sleepable kfuncs) are restricted
-+  via ``is_kfunc_allowed`` to an explicit OOM-safe allowlist
-+  (``bpf_mem_cgroup_flush_stats()`` and ``bpf_oom_kill_process()``) to
-+  prevent deadlocks on ``mmap_lock`` or ``oom_lock``.
-+- Returning a positive value signals that the OOM event has been
-+  handled and stops traversal. Returning ``<= 0`` delegates to the
-+  next effective handler and ultimately to the in-kernel OOM handler.
-+- ``SysRq-f`` (``is_sysrq_oom(oc)``) always bypasses BPF handlers.
-+
-+Struct Ops Interface
-+====================
-+
-+``struct bpf_oom_ops`` (``include/linux/bpf_oom.h``):
-+
-+.. code-block:: c
-+
-+    struct bpf_oom_ops {
-+        int (*handle_out_of_memory)(struct oom_control *oc,
-+                                    struct cgroup *cgrp);
-+        char name[BPF_OOM_NAME_MAX_LEN];
-+    };
-+
-+- ``handle_out_of_memory(oc, cgrp)``: Sleepable callback
-+  (``SEC("struct_ops.s/handle_out_of_memory")``). ``oc`` is a read-only
-+  ``struct oom_control *`` whose ``oc->memcg`` field is verified as
-+  ``TRUSTED_OR_NULL`` (``NULL`` for global OOMs, trusted pointer for
-+  memcg OOMs). ``cgrp`` is the cgroup where this policy instance is
-+  attached. ``handle_out_of_memory`` is required and validated when the
-+  ``struct_ops`` map is updated/attached.
-+- ``name``: Policy name logged in OOM reports (validated via
-+  ``bpf_obj_name_cpy()``; defaults to ``"bpf_defined_policy"`` if empty).
-+
-+BPF Kfuncs
-+==========
-+
-+Kfuncs for ``struct bpf_oom_ops``
-+---------------------------------
-+
-+``int bpf_oom_kill_process(struct oom_control *oc, struct task_struct *task, const char *message__str)``
-+  Sleepable kfunc (restricted via default-deny filter to ``bpf_oom_ops``)
-+  that terminates ``task`` through ``oom_kill_process()``, preserving OOM
-+  logging, memcg ``memory.events`` accounting, asynchronous OOM memory
-+  reclamation, and ``memory.oom.group`` recursive behavior.
-+
-+  Kernel-enforced constraints:
-+
-+  - Returns ``-EPERM`` for tasks exempt via ``oom_unkillable_task()`` (such
-+    as ``init`` and kernel threads).
-+  - Returns ``-EINVAL`` if ``task->signal->oom_score_adj == OOM_SCORE_ADJ_MIN``
-+    (``-1000``), or if ``oc->memcg`` is non-NULL and ``task`` is outside
-+    ``oc->memcg``'s hierarchy.
-+  - Returns ``-ESRCH`` if ``task`` has no live ``mm`` or already has
-+    ``MMF_OOM_SKIP`` set.
-+  - Returns ``-EBUSY`` if ``task`` is in ``vfork()`` (``in_vfork()``).
-+
-+Memory Cgroup Kfuncs
-+--------------------
-+
-+Handlers commonly pair the above with the kfuncs in ``mm/bpf_memcontrol.c``:
-+``bpf_get_root_mem_cgroup()``, ``bpf_get_mem_cgroup()``,
-+``bpf_put_mem_cgroup()``, ``bpf_mem_cgroup_usage()``,
-+``bpf_mem_cgroup_page_state()``, ``bpf_mem_cgroup_vm_events()``,
-+``bpf_mem_cgroup_memory_events()``, and ``bpf_mem_cgroup_flush_stats()``.
-+
-+To check whether a task is already exiting due to OOM, read
-+``BPF_CORE_READ(task, signal, oom_mm) != NULL`` directly via CO-RE.
-+
-+Built-in Policy (``CONFIG_BPF_PRELOAD_OOMD``)
-+=============================================
-+
-+A precompiled (light skeleton) ``systemd-oomd``-style BPF OOM policy is
-+available under ``kernel/bpf/preload/oom/reactive-systemd-oomd/`` via
-+``CONFIG_BPF_PRELOAD_OOMD`` (``tristate`` under ``BPF_PRELOAD``):
-+
-+- Enable at boot with ``bpf_preload_oomd.enabled=1`` or at runtime via
-+  ``/sys/module/bpf_preload_oomd/parameters/enabled``.
-+- Pins ``oomd_policies`` (optional per-cgroup ``OMIT``/``AVOID``
-+  preferences) and ``oomd_decisions`` (last OOM decision) in ``bpffs``
-+  when mounted. With an empty ``oomd_policies`` map, it ranks leaf and
-+  ``memory.oom.group`` cgroups by ``pgscan`` delta with ``memory.current``
-+  as a tie-breaker.
-+- Any user-loaded ``bpf_oom_ops`` policy attached to a descendant cgroup
-+  or to the root cgroup with ``BPF_F_PREORDER`` runs ahead of the built-in
-+  policy.
-diff --git a/Documentation/bpf/index.rst b/Documentation/bpf/index.rst
-index 638a00d42bc2..f226cfc41dc7 100644
---- a/Documentation/bpf/index.rst
-+++ b/Documentation/bpf/index.rst
-@@ -22,6 +22,7 @@ that goes into great technical depth about the BPF Architecture.
-    kfuncs
-    cpumasks
-    fs_kfuncs
-+   bpf_oom
-    programs
-    maps
-    bpf_prog_run
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d4ef52c5594b..d363c490604b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5177,6 +5177,7 @@ M:	Shakeel Butt <shakeel.butt@linux.dev>
- L:	bpf@vger.kernel.org
- L:	linux-mm@kvack.org
- S:	Maintained
-+F:	Documentation/bpf/bpf_oom.rst
- F:	include/linux/bpf_oom.h
- F:	mm/bpf_memcontrol.c
- F:	mm/bpf_oom.c
--- 
-2.56.1.987.g2ec0ab4260-goog
++static ssize_t devkmsg_read(struct kiocb *iocb, struct iov_iter *to)
++{
++	struct file *file = iocb->ki_filp;
+ 	struct devkmsg_user *user = file->private_data;
+ 	char *outbuf = &user->pbufs.outbuf[0];
+ 	struct printk_message pmsg = {
+@@ -808,15 +817,28 @@ static ssize_t devkmsg_read(struct file *file, char __user *buf,
+ 	};
+ 	ssize_t ret;
+ 
+-	ret = mutex_lock_interruptible(&user->lock);
+-	if (ret)
+-		return ret;
++again:
++	if (iocb->ki_flags & IOCB_NOWAIT) {
++		if (!mutex_trylock(&user->lock)) {
++			/*
++			 * Tell the lock holder to wake log_wait when it's
++			 * done, as poll doesn't know about the lock. Recheck,
++			 * the holder may have unlocked before seeing this.
++			 */
++			atomic_xchg(&user->contended, 1);
++			if (!mutex_trylock(&user->lock))
++				return -EAGAIN;
++		}
++	} else {
++		ret = mutex_lock_interruptible(&user->lock);
++		if (ret)
++			return ret;
++	}
+ 
+ 	if (!printk_get_next_message(&pmsg, atomic64_read(&user->seq), true, false)) {
+-		if (file->f_flags & O_NONBLOCK) {
+-			ret = -EAGAIN;
+-			goto out;
+-		}
++		devkmsg_unlock(user);
++		if (file->f_flags & O_NONBLOCK || iocb->ki_flags & IOCB_NOWAIT)
++			return -EAGAIN;
+ 
+ 		/*
+ 		 * Guarantee this task is visible on the waitqueue before
+@@ -829,10 +851,11 @@ static ssize_t devkmsg_read(struct file *file, char __user *buf,
+ 		 * This pairs with __wake_up_klogd:A.
+ 		 */
+ 		ret = wait_event_interruptible(log_wait,
+-				printk_get_next_message(&pmsg, atomic64_read(&user->seq), true,
+-							false)); /* LMM(devkmsg_read:A) */
++				prb_read_valid(prb, atomic64_read(&user->seq),
++					       NULL)); /* LMM(devkmsg_read:A) */
+ 		if (ret)
+-			goto out;
++			return ret;
++		goto again;
+ 	}
+ 
+ 	if (pmsg.dropped) {
+@@ -844,18 +867,18 @@ static ssize_t devkmsg_read(struct file *file, char __user *buf,
+ 
+ 	atomic64_set(&user->seq, pmsg.seq + 1);
+ 
+-	if (pmsg.outbuf_len > count) {
++	if (pmsg.outbuf_len > iov_iter_count(to)) {
+ 		ret = -EINVAL;
+ 		goto out;
+ 	}
+ 
+-	if (copy_to_user(buf, outbuf, pmsg.outbuf_len)) {
++	if (copy_to_iter(outbuf, pmsg.outbuf_len, to) != pmsg.outbuf_len) {
+ 		ret = -EFAULT;
+ 		goto out;
+ 	}
+ 	ret = pmsg.outbuf_len;
+ out:
+-	mutex_unlock(&user->lock);
++	devkmsg_unlock(user);
+ 	return ret;
+ }
+ 
+@@ -941,6 +964,7 @@ static int devkmsg_open(struct inode *inode, struct file *file)
+ 	ratelimit_set_flags(&user->rs, RATELIMIT_MSG_ON_RELEASE);
+ 
+ 	mutex_init(&user->lock);
++	atomic_set(&user->contended, 0);
+ 
+ 	atomic64_set(&user->seq, prb_first_valid_seq(prb));
+ 
+@@ -961,7 +985,7 @@ static int devkmsg_release(struct inode *inode, struct file *file)
+ 
+ const struct file_operations kmsg_fops = {
+ 	.open = devkmsg_open,
+-	.read = devkmsg_read,
++	.read_iter = devkmsg_read,
+ 	.write_iter = devkmsg_write,
+ 	.llseek = devkmsg_llseek,
+ 	.poll = devkmsg_poll,
+diff --git a/mm/char-mem.c b/mm/char-mem.c
+index 53ce0034a4c1..f761470939e5 100644
+--- a/mm/char-mem.c
++++ b/mm/char-mem.c
+@@ -701,7 +701,7 @@ static const struct memdev {
+ 	[8] = { "random", &random_fops, FMODE_NOWAIT, 0666 },
+ 	[9] = { "urandom", &urandom_fops, FMODE_NOWAIT, 0666 },
+ #ifdef CONFIG_PRINTK
+-	[11] = { "kmsg", &kmsg_fops, 0, 0644 },
++	[11] = { "kmsg", &kmsg_fops, FMODE_NOWAIT, 0644 },
+ #endif
+ };
+ 
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-nowait-printk-2b2067a79617
+
+Best regards,
+--  
+Jens Axboe
 
 
