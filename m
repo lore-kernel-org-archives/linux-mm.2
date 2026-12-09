@@ -1,128 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7A53606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:45:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC9E1606A33B
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:46:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOmX/vG5
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe
 Received: by kanga.kvack.org (Postfix)
-	id D09EA6B05C2; Wed,  9 Dec 2026 14:45:48 -0500 (EST)
+	id 199886B05C4; Wed,  9 Dec 2026 14:46:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CBA456B05C6; Wed,  9 Dec 2026 14:45:48 -0500 (EST)
+	id 14B2E6B05C6; Wed,  9 Dec 2026 14:46:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BA9C36B05C9; Wed,  9 Dec 2026 14:45:48 -0500 (EST)
+	id 038DF6B05C7; Wed,  9 Dec 2026 14:46:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 570676B05C2
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:45:48 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id DF4F4C02EA
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:45:47 +0000 (UTC)
-X-FDA: 85525474734.16.2AC3BF7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id C98BF40009
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:45:45 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="jOmX/vG5";
-	spf=pass (imf27.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 9539B6B05C4
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:46:47 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 35772A053B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:46:47 +0000 (UTC)
+X-FDA: 85525477254.01.8AED6C4
+Received: from mta1.migadu.com (out-92.mta1.migadu.com [95.215.58.92])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 2C4F280015
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:46:44 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=FZkmZgAe;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf02.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.92 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796845545;
-	b=79RNxLN30n9SsAWNCE5073/xKt9/fLeLcB87wsTrsP7hLrnc1J8J+bS01wUxVD/cWmbRdP
-	9FTJfy5YMqsYtWp5kdVtkUQQwRDQNUvUOWORx9yxgKeDqEHlTRPUnUXy8y7U9waBcUstsJ
-	Y9T7b69L6EpIWAoDocpgdq1QjZ1grqI=
+	t=1796845605;
+	b=wEVp+0YH6FQshrcFA9k/HVcZDx3Dl8wWhI/tFp2yW9LjqbuVkr8TD0FUhnOYnxq68blMst
+	ctfOWalSqrNMysC5qDWVZkHBuBjvgdeQy6yVSh+kzPJ7nbcF0u4ezI8QDVVjXG5pnN1jaE
+	z3aiVT47UZt5c8dZbXhdr2Igplo2v2E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796845545;
+	s=arc-20220608; t=1796845605;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=53g31cL+D6TZmMtbGk2pItek9OwvpFchcSVspcUkmb0=;
-	b=kOgHot4UhbTNk3hLBIWBT5GmX7Gw4tihRhqxFLwG7IqYqa4XMG/VF2ARnEsDwQTSlwOmUo
-	jA5M0HMVrH7ClUfqAFGb+PX/Y++TZfk/gejOAZ6fXvqRUBD+vUhEH7QNdUqlG/1eHC3Yp0
-	EYc3D2BBv2eYBmFgzZbc9qGek66zngI=
+	bh=cKR5imV69Cg1klhj91lWQgaUByV3nmYNS6/Qu7mMlNY=;
+	b=jBRWb/oky/G910twAb/1omy97tK43QVjvN1TSckuvteS0EmyAhb2eouZBIA+cOhlmzaeaQ
+	KTMaamLxwwQ0noochfOZ5JkVW1dls6DlkGdUhzXUFTjd8HiF7JGGX3MEIGVdKCknUWD60k
+	5QOUJaO1Z7uSa1wieUuz2mmDqhHZNR8=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="jOmX/vG5";
-	spf=pass (imf27.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 69D0B61202;
-	Wed,  9 Dec 2026 19:45:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57FC1F00936;
-	Wed,  9 Dec 2026 19:45:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845545;
-	bh=53g31cL+D6TZmMtbGk2pItek9OwvpFchcSVspcUkmb0=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jOmX/vG5YRQu73t7982549Aszi2+SF6eQn2TruVlXnIDpGuquWNmYwZnfzvVsAgEl
-	 STv3JwmYkZSn/VSFml5OR3paWCW6RjdQpqgJ9euTmyWcx3c+3ritarJOdEKmVMcwCV
-	 sMSj3K/Z4S9UPMV71Dpq45ZNWFrucgYjqIFSV0904obYtP19lo94us7syc79ot+nMe
-	 JyNmYvgUFRh5EwwQLhFsmSTgYalv5NMUJtERsc5HUbbsLYuL/WBLCYhhebBVvMiLyC
-	 AZ9ibLkdsUZqoa0ZW4i+QXN0rPlKQK5HMmXEn+yIF4C/R9hk2Rsi1eHxLUumZheokw
-	 Plw+4ILm88/Cw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 2FCC8780043;
-	Wed,  9 Dec 2026 14:45:44 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 14:45:44 -0500
-X-ME-Sender: <xms:568Za-x0DgKplMVg-GkSTDITx6EEhGLF8l3hnIZ7ziEd8bzG27mITA>
-    <xme:568Za1GkUipaBkwHlwRMWVG1t4hae_xDzd3z-3fzpntc5m1KUkucTwo6Deerlsrj9
-    vkLbL6CEbDCTv-QGT7RRqNbnIkZzx2yEJ-LdCIsvERBTOalPWJP9RQ>
-X-ME-Proxy-Cause: dmFkZTGwZkt21zrGtsCezvu22m1C6NjRdRfcGrg8yovv4vGr2Jedkirta+zGVQcRdURD+i
-    6zcwkT2iZ/iREg2rR7wWKfj9j7I+BbdosNVGcUuXn2epoMhca4ozmm1xgqaLwsMJhxd7Sm
-    //NaQla9HGiEDa9Lq3/DZqqtJ8FxGF5g34QHCvkWzJdx841yDOluzg3Rj+U4BDUXu8aAyw
-    G9emYH+JOvfJ+ILyqQc4TJUi3h9Ii8GaZYaGPCJ61NyPD4X+//bsEypXQzT1egtPR1hdYv
-    ENjLMDsELVpDH7cfwXxQvqyi05V4hElTjZFWk0KKN79GM7qiGg0VAzgHMCp/x64mk6/kqX
-    BK7qqmLlNjDXKDKEfLVZQ9sTKdLBJLECv90PJ7lmPdozPZVPOhXIAhQjpW1+Fd5EZSM2Cx
-    YF8b4pzeec7vEkIHdl5UdngEr3L5a7YV5fFHlaRrksyXr5WwAQNpDXMnWWddbgblBdu+Ul
-    W3evyDplHGISW1X+1tgrAElGvVi9oaRsPUuOt53oc2+90ITVhsabgpDS3T8QLyeIV8UC/2
-    3AhIN840niIHqOL+1E8O+u4wvlJ7P/R1cWKOpCGO/EdsX2X3am6Ef2kpxsqC625BZCsT8t
-    Cg42nZSAy6yx1615ygZvsCpepTMXQeyGwJ4z6kOSi0UM5iU/CLiqdeJXg3+Q
-X-ME-Proxy: <xmx:6K8Za1ao-IwdtgbaE6AQky7cQhnlIdVAdDp6pz4Rvowcht_Z4EZs1A>
-    <xmx:6K8Za8jQbJ66qBEfLM7p6R5Cm1Y3Q04_BB-Qgnj-6jePUiPRMgnFYA>
-    <xmx:6K8Za1zzHhvlI3VwYBnxab_dLBle9as-U4Jrsj3nSzKxRcAEjuyd8g>
-    <xmx:6K8Za36Flw_81ZuFctbRhzeg9eM1Eixl4NtJHTGX2RlmbE2zZxhXFw>
-    <xmx:6K8Za-24tHOeL7DB5jOtK0G31zpfv9KuY9u1o477xfzX6djTsA56bKWH>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id A51A5F60088; Wed,  9 Dec 2026 14:45:43 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=FZkmZgAe;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf02.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.92 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=5VtXS6I5Pnd/eAxPXa3snsEX+EUcTzK7HZP9twJP36g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796845603; v=1; x=1797450403;
+ b=FZkmZgAeW9AOvBFy0KZoxXzauyzduBiknsGNE0Zfv6ZvzGWzTgEU+kbxKrbPCcaRoSNH7yUb
+ 3GWdEjw1nV2AqBIZ6OcaMdf3mU6FarsgUNjgIWoYlVFWAJxJGzhODDtJUReyfXQMbog0o11swLS
+ QyTi+GTUD2Rzua99BZ66SIPo=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 1de6d014ffe7a236;
+	Wed, 09 Dec 2026 19:46:43 +0000
+X-Mizu-Trace-ID: 1de6d014ffe7a236
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 11:46:42 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, 
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/4] selftests/cgroup: wait for removed cgroups in
+ test_kmem_memcg_deletion
+Message-ID: <axmwDW83KU1bYhbz@linux.dev>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: Av5bRtIAseL7
-Date: Wed, 09 Dec 2026 14:45:22 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org,
- "Felix Kuehling" <felix.kuehling@amd.com>, "Rik van Riel" <riel@surriel.com>,
- amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
- peterz@infradead.org, mingo@redhat.com, kees@kernel.org, tj@kernel.org,
- bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
- yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- jason.wessel@windriver.com, danielt@kernel.org, dianders@chromium.org,
- sched-ext@lists.linux.dev, linux-mm@kvack.org
-Message-Id: <1796769566.1.11460.0@kernel.org>
-In-Reply-To: <sashiko-outbox-257540@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
- <20261208195337.14861-4-mason@kernel.org> <sashiko-outbox-257540@kernel.org>
-Subject: Re: [PATCH bpf-next v4 3/7] tsacct: don't read the leader of a reaped thread
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
+X-Rspamd-Queue-Id: 2C4F280015
+X-Stat-Signature: 6gm4aeq1ee6zf5wmray3bwb13hhk8g5w
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: C98BF40009
-X-Stat-Signature: b1wsj6han7ipi891wc45h19by96yr4rt
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796845545-508986
-X-HE-Meta: U2FsdGVkX1/xa7DpKfRVSEgKodWA8i0qYqb6MLzkUX9CHOfpB4yyjM99bfCJnwYLpJU+n1V6oA7Qgg3/5lHQ+Mrm/kWAxMEHryqskCyGLynMH+6DHWA9wrnPgZL4/FfLiMI9JzCN9l07UDvDhwr3AkOCKU6a+5gLlQ+nqwp62Tk8OjT3TNn3wBKs7KY/uRebE4UEEdbawpBJfV0PSSsVzabSDWZE9BP+4rk2HAyDm7aKtANEOmf7XMx1iSUKZXxdQAOYMkvKMre56c8BKcMXUOQxeDmvLs1KnNI8rxEUvKPaxEIlPyMpLpomk/2b8nx3PH7m9Dc97ovMYyIjKKH0e35i0rJ7p+6dpSceTiTUCscXbJqidQfNT29thaKwzD79Pkm+SgBOjFVdjS6tALDb6wJQEGR5khmJojevSWnKeorDXU8GlLDYz7Lb0kE53jMcEkeas3LZ0q9e8CiL/tyCzM5mn6KWbCd07y1pNRZ/rmrceoRpiKbjYLvWdJwrqOfaMtaCDaBXHdx9Hd/PVwdSUNqsmxaCf4AdV1KcYHKEc68W+EMzrcCg57QwkqYH01khUyB0vEWyU7icHQU5FS/xfJ8Ij+LR+4kLuCKc3TyT3UgIs0UeXB5T86RzBHwYFUqrSaXAq9m66KA2vFqdGW96t1E2QZhTNXCUlsQitH3LeeTshXldD7/5jp2tZ94Mf6BpvCXxWEj2Kc2GYisfSeK+XCVSMhoBGrQywOorxRvWv/avD+lDFRgBGxBCXKrj7joREc5ma1XPw/TmtjYjTHrOQVKVSCD+zsWpHiQUcRNDzSMTyy2eh3nxnckdFj7AEeBLu3VODSrCDT4l/nsYJVgJWZoIh/6mw5CyUTv7tHLYcPrBcUheYdn0bNW6cuXFt+j3KXTRpBT553/r0dW4oPpcAb3gmV4RwU3/XPrkvd+RWDMgU7tN/HOZHs/vmkjdcYEg+LRQtm/JP/uoE5/aG1H
- IzyU06xx
- TilZ6XAmjQiUGAqsg1BlZps2ehQs9rCQpthb4CEKAj+z9wLEU6+75uCBNOTEQ+g3AyMP2LL35NdWV/2CK/ukLebVgDhQcgr+wwaD462wdklliYYcuqCa6aL60VVba7CIKOdgpVF/4JJdyxMhROzNKvld7/SgZSHrBSxKu8iQ2Y3RX1HyG3+eeTERq2JwrC43+HUjN59r+cWASNhebYZMW2Zm8/kGkdQFmjaPNHCOGjQYUdsorFP4RxdjHNCBqogsCPFjNda0ZeDVwpl/FueEfrK/UG8h8l5YTRNPdhlLzKNqNzozpSRggBVhVLUMHeE38C5wB2g1fWEu3pVHRT0DOCXX0WzuB/mGu0b5ndQT3RHm0kCLOJgCaokj3OREPAQyRaVom5Jubh0imIxOzkkWHoqmxawSYa//2Lw1YnPryXq3Bw4Y8QKNC4SxjpuYqYoJxYr1w5g7C2pxf0OIjLRJL98cOiY79i4cs3FnkfJNjpfcvN8w=
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796845604-615974
+X-HE-Meta: U2FsdGVkX1+zyF9ad3TwZBW90w7o8Kfjq4yQrHjiZs736OxkmSru5a9HzaWVQfIP0bx+xfn8lDJSUruVp34i0Qn593ak+haDfb6jNGRU84ITAX6UFOdUFexg9CS6bhqpYA4mwXY72oT7Wsm7UmMWKMGbH1kVvTA/9XNYuQmqqxH8CUUsCazW5y1ABoVop+W9kRY6qO6mObdOgFNtKNCmE4Qjr0jus57+HBpsx3kCDFWGE+vXl+F4xkPQvU0DIZiNi3grlEb/cR2jscCH+qG6QXJpzntzkCF1dXzCXcCfHcYs0fffAd56nLzHuWLAO4/Fywws9EjRS58rGioYs6stvn3KI6LU3wdVwNFBVEYVvMPR8J8k9QH12cCyA0Xf1ZHXcNziW+wzSwC99hr9EWnjT9OGBPJrN/Pduy95yOKBerIeKQDDG4ExA6q6Q2waX16lzR7E0yruPMoE7QaC76nVpa/rtIwIt25S25gPPO4n4rP2DgoUwPTZiJrNjxV4Trcd16rHaRLbPhqKLpuPtutcS3xKy343qmd5rwgaHyyTnARQfZ5wycFDzrE4Gt0knbLQU52CRwN118rjRuulnwgSHx2JRibBN7qxKKrwyaqHoRHcLpds+GazVnA89nFpanWXplhrVtVlohxnTPrCdUIAckPfjG3FlqjkbI4VkN/HpIGPbxsDQ5j7N55A0W9lF4AllR0kbdwsuth6SclJkolwp2GOjuFKZiSgYrty0VihSqTXfsgrdR0a7ThbBENoEdZuX1fDSzs8LAdlsJ4DicqvU2UrgrUYx4kkUcKLj9yhDsA7LRez9U2icu7/cA3B5L+qrxDexuPKjW5sisZmvNWcWrgLmY8KyEYrsE7jJMCqjog38pOUAQcB2x7K1/AHnBTUbT7GULEKqad0MpXZwH3uflhNNMX6d4B0WB5zpOgTysTimKcClsCdeE9ho1MB3PADCK52ZvOx6lW+7IyuY0W
+ JH3DrU/v
+ idaUfUTvnoluwphp48nWNsHVKByy9KKksC1sbFPgqp6jXgQ8d/4KHebD4HY2orOOejS+JKNVpejmSLZuNizZazf4ReovNGF5t9vstlICfW1bE1zrOPodsind7DZqXVzk/WeruNMqzzNIItAjViGM6KGsVmS5MJfQcIUjfSjIVoZwI0SHMgagB9TcyItuPnNAfU/kyplM4YwQ8SA9Hb+7vS6OJlzRz8/ki2EvYGZwhx8kJ69u9/l/UxD4oZSR0VGxZ3GqkJbfuWwU4CGWYtnVhTUjXtTdITsHW/YrVuHKtumWJLMQc8LPVbRGwgf93XqJnjwI/ZMUoZ0mhrtNL6DAH+u2hRS8qEYlDqWlS3B56gDd/qtQs3H7LYlFcUysqXo56TMaTqjfUEW5LeLsIwP2NliM0A345VgH2eAuC7NrHceaq+IlBndchyE6KIoj6p3TEDd25G+yMh9iGRk0vWIx0xZPWuhq/mk8j3vU9ahXG6cOIRHEy8aEUgkHffvn8yCvbpXeLXPLdJJb6H8W03jEf3fIMivmwGU2GeR1yee2v1d6kZGzQVtW5swedm5NT7gHnXTA41gzxU2rFGtdRyEvKBVW1bYJ/HDtSdJOj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,20 +99,24 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 8, 2026, at 4:41 PM, sashiko-bot@kernel.org wrote:
-> Can this unmarked load of tsk->group_leader race with de_thread()?
-[ ... ]
-> write_lock_irq(&tasklist_lock) does not exclude rcu_read_lock() readers, so
-> this is a data race on a dereferenced pointer.  Without marked accesses, the
-> compiler can tear or refetch the pointer before reading ->start_time, and
-> weakly ordered architectures lack address-dependency ordering.
+On Tue, Dec 08, 2026 at 08:10:04PM -0500, Chris Down wrote:
+> test_kmem_memcg_deletion removes 100 child cgroups and then expects
+> memory.current of their parent to be within 64 pages per CPU of what
+> memory.stat adds up to. That allows for the charge that each CPU caches
+> for one cgroup. But rmdir() doesn't wait for a cgroup to go offline,
+> which is when the charge cached for it is given back, and the last
+> children go offline after the test has looked. In a guest with 2 CPUs I
+> saw this leave more than 128 pages in multiple runs:
+> 
+>     not ok 2 test_kmem_memcg_deletion
+> 
+> With the rest of this series kmem pages no longer use up the charge that
+> the charge stock holds for a cgroup, so even more of it is still there
+> when the cgroup is removed. Then it failed quite regularly.
+> 
+> To fix this let's look again for up to 3 seconds before failing.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-It does race, but it can't read freed memory: rcu_read_lock() keeps both the
-old and the new leader from being freed.
-
-On weakly ordered architectures, taskstats can report the wrong age of a process
-during exec.  It can do that without this patch too, and READ_ONCE() and
-WRITE_ONCE() wouldn't change it.
-
--chris
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
 
