@@ -1,93 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8BE0606A327
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5680D606A32A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 19:45:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gr3hp3Dm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6/CLgGS
 Received: by kanga.kvack.org (Postfix)
-	id BF5BE6B05B4; Wed,  9 Dec 2026 14:44:56 -0500 (EST)
+	id 6ECFE6B05B7; Wed,  9 Dec 2026 14:45:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B803F6B05B5; Wed,  9 Dec 2026 14:44:56 -0500 (EST)
+	id 676546B05B8; Wed,  9 Dec 2026 14:45:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A6EDB6B05B6; Wed,  9 Dec 2026 14:44:56 -0500 (EST)
+	id 53E4A6B05BB; Wed,  9 Dec 2026 14:45:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7C43C6B05B4
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:44:56 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0F4F11C3D5F
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:44:56 +0000 (UTC)
-X-FDA: 85525472592.08.32D5B5B
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 25ECA6B05B7
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:45:04 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9608A120506
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:45:03 +0000 (UTC)
+X-FDA: 85525472886.16.8877B12
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 62EDE4000A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:44:54 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gr3hp3Dm;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf22.hostedemail.com (Postfix) with ESMTP id CFE74C000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:45:01 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Y6/CLgGS";
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796845494;
-	b=EZx3zrwnOu+tcAPf/YqEV1Olv+SNUiZfchCyb4YIV31AWWcINRKlUdqnMkNRF+byYeQaQU
-	31MW/jU+6A/klC/7MdF7tZ/Q2Ihxz6q4Nt51nwtHEgGSkuutmbH7Bz42Rwhk7XoyNFeaiN
-	FUV/Cs7nWkRPQSLOGGyi8FwpND0RUnQ=
+	t=1796845502;
+	b=zKhRz8R+StmXE0yQWzIRCkysSRV5oLoYwHNmcL07mj9Rw6cFih1aU28LtZjzKUeg3e4NI7
+	LbD4zXMCzdbls4qNNlrsiSCx6CE9FiF2BRkbCAzEe3vbxu7eiLa1s3Z1kF1HyEgAub2Bzf
+	tGy8WIoqnKkaOZVAhJ7swIkpDZAm7jI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796845494;
+	s=arc-20220608; t=1796845502;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VCQW9jQadInh6hGuZqVZcGDk8b8FOP0sQ1QN42CzfA8=;
-	b=NpKXjJW7qcF0vRVElfwQqpyYTpsbDHvc9zB+6Jj1/lXBkP7JEyApGZhVZm4QUBE6b0nTD1
-	4u5pbJr6y6rFhB7jlAodnfDRR215Dt5ZzOOHSQHW91qjzu260o2SjBBwtooZ4lFQEIwXKA
-	CCF32Rdy7IiI7yaYRjAdsTjMVig9V0E=
+	bh=po/WqgmNfIKyclqNy753dXZh2XB7JAklgD/gCPgxs90=;
+	b=v3y/YqRYORY+sTYgorLCzKOL0TRXi4C2+mGjdTtrGrDy1GjxluSIDXYNPek3SmCoDLxpFr
+	Cz7bfmu1JGpCxOlWhrxl4BaM4wgnCConA1e5QZN/9epcJC/Lp+bSdBF+8mE5vX8bIhNLdc
+	Tum3PYI+tLpmrKnj5jw+NIplStfD9FI=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gr3hp3Dm;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Y6/CLgGS";
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7185560CBA;
-	Wed,  9 Dec 2026 19:44:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68A8E1F0092B;
-	Wed,  9 Dec 2026 19:44:49 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7090260CBA;
+	Wed,  9 Dec 2026 19:45:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026A51F0092B;
+	Wed,  9 Dec 2026 19:44:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845493;
-	bh=VCQW9jQadInh6hGuZqVZcGDk8b8FOP0sQ1QN42CzfA8=;
+	s=k20260515; t=1796845501;
+	bh=po/WqgmNfIKyclqNy753dXZh2XB7JAklgD/gCPgxs90=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gr3hp3DmdWMukYB0ZKe/YSmbMrelgRPLLbbp+TvEzoEjuUraWxG+AYZj9B3ttQy/R
-	 LIjtcc/XSjbhNOFq8r5DmWuEgsh8zf9S6mQU2jSnlKwQk3qvAbAdTa/UIxg5JVN6hZ
-	 eJ+h/s+mz/AmUPDkFqj371oZkwUYAJa/j3CI/dzMu+WTrhA33tYLPx4Q5wRJ/21PsQ
-	 hoTyqKQIt1G4tp/RMQZh0a2wNXQ/LtaecfcYqrMB0r0oaG8QCsSRl3c24p0jMFd6P6
-	 xRuQQYz9qRdMgGcKnOYLkCVsdxzPhQuKjckMc2tuR326USFF3uwMTmKaqXTi9peb7N
-	 T8nfYJO1CWvQA==
-Message-ID: <sashiko-outbox-259533@kernel.org>
+	b=Y6/CLgGScFXPIEcPbiOCxddp66UoBPOcOSKu7QOv3Lo81iRORVOVBlMBa1JE3MGFv
+	 lTlqabE7Wf0pjRaCwL7a1THUNmY/0bEwtMsf8iVBzPRsehHZFDc+U/rHanS7ZO+2bG
+	 ekU0lygvnFZ6Qrjp2kn1kgkLIOrL7utUSoHZ8YXQc+HgH7hHdQ4/hNXSzy5sZTOOti
+	 QH6BOiYmJdLRUodl852hnkDn5/Mh4WrhK9nz/ZRYjJgUA5l1YyRrPMnNVBNMrM/mOj
+	 /ncZrBgJXUq4alrAdO1MyBBFguon2m7jSGrSDbBbefiV7BnfP3TQVMoUS5M5iEIOd8
+	 2rBE52dfcrQiQ==
+Message-ID: <sashiko-outbox-259534@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] printk: Convert /dev/kmsg read to read_iter
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is
+ left after MADV_FREE
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Axboe" <axboe@kernel.dk>, "Petr Mladek" <pmladek@suse.com>, "John
- Ogness" <john.ogness@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Sergey
- Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261209-nowait-printk-v2-1-8b1c2ed4c4c5@kernel.dk>
-References: <20261209-nowait-printk-v2-1-8b1c2ed4c4c5@kernel.dk>
+To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Hirotaka
+ Yamagata" <hiro@pisnp.net>
+Cc: ljs@kernel.org, david@kernel.org, akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261209183228.1312235-2-liam@infradead.org>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:44:47 +0000
-X-Stat-Signature: zid3ee8z4x1p9mqo8no8dz13f54pfqji
+Date: Wed, 09 Dec 2026 19:44:59 +0000
+X-Rspam-User:
+X-Rspamd-Queue-Id: CFE74C000B
+X-Rspamd-Server: rspam03
+X-Stat-Signature: oyyhyndqjnmdip5pq7pd5muqtmeyuxb5
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 62EDE4000A
-X-HE-Tag: 1796845494-926849
-X-HE-Meta: U2FsdGVkX1+sG/dUDdplUXESN3gb59QBwMbSEd1CqAeGpZI31lJYfu5jjcf/Njw0YBGMTks0Or8oVZpjFgk09qq9uJEGTVdYPybjGO4Z2FhKSTzTB19piOF2lj3buxbCCj2YBFmnW1vf5o1/v21wEiDo9x3CK7jL4VVIAj7OF9gGzkCcAIhh30xCBfKSderWJcosmdCCE8ig8D5fTezP1WE03Zi/v0pjfdIgpzthwhp/PeB21foL8b8SvAaZiR1tMcGAtzPZ7tvj0bEdzKM8IZDZqGPMGmwywjR4J/8lYZsREXphjbStT0olZnRvMCbkznhMA9ebI8TqOnzfrCX4H+3NY2CbNZMKcAbiWkaF2xBo+Npn8uY/PIcfaqtu+/FPo0jzNOGeMbmu1FMRrnjEGpSdKu67Mwsk9Mxs908de/J6+8ytR+T1CqKqGeTOMOyewBZim3IhKBNNfb2cmp9uBtW9YHIpANflkY7DouOFkrd0y430oYJec21T+ZYc2rca1EgJCAQoZmzYF0upNB8FO+IgPX8wwnKwnaQ/dalGOjyADMIMUTvKHwgu9WyUfcaLens4uASPzZcgtSZeSx0ONoxnYfYYmT6h2eycEWEhRHmNbdqZKilhuSDKltOdKSYzceUHmDFINjxx/jcZUnZg7wLS0noK941202W+FEKBm1oaInomGIcoaNYY+AfdGb0gK7U7fUao6jhDDO6RkqH/VuDNZdzv+1A+ZxBQgk53+jT5DtLpfycq7N+/QIzierkoSjz7XbfiEMylq8uGM0cmNlon7AtshTYlbKiLLy2CKqwFYUbQXv0uv7gj5YzNaTqj2Q+VYYdFjm3PHlAcibF5dh3xGNPt+mzFvJDAr3mIRRSbqloU7G+jjs26x1TLZ3/Gju3nAg738kr/ssQywg6aCUf7vzEHaGR1mqqVp/lR48Byn2K6WWDR+pTEHGAs9kta/Dnfa769+/qKPMneCc7
- lE7nvHfp
- FNehWun1QySh/pr3b7cGSbXFPlCQw//ACWYGcvHTo+wN++83ooroasUE7mc4iIT5HVYwXG6wk7iLXZZNTazhTNoz1c7drj6KEdDSoNSB+hd+LbJvlZjb5+BIlViwXPNGtNZnutcxv9Oq+mJoc2h7IOzFc92RWLEwYy4wqfQcsemiiUJ6TI7E9IxS/vSTIYaXKBVzf8wTJ46vZzky8bb4NwOLF8OvTH0+94qVZAq9C5KFbGhJ4xVss08s8J7tuSv6CsDwxZlE6LI0t1LJ1eI4g0h1hOxeJwbwWh1atObIcnzxF3pzDsJrFbo0JPxb0cZzHJtoW0dcYK3UuLIyAhUPOuKrvMHREpMa/j5fSuCEWRj4nBx8EB/ReqpVGQUo14m1Hj5SpzyNgtTVt7BaYXrqz+A+ct2Oz1OtKj2Y8uznpt7kbiuYDdPT9MdFnwPlvEciDhNuuwiY98kFKjXSKsfQMcR6bFNCY3jyGtC+wWdnjjEz4r1SP5/PzlpPr1hgAWYkKs1rTC/zkm/G9C/mMlHrQTQ76XMReZn+vV8bs6MLDKLyxBVlZCpfL7sDqfA+1BlbfScsXgRH5dgTXhJlr4N17XZZaxFhylQCD2a9FawkRDQp18OzcDMfiySPibS+rTDAT8RZP8Hjn9CgMEADMJOQkhricmK0QrcLuiL8rUGJIgAohyWJ0aapRD9Z7aEtMFdEdfIFcXaM8hN3ZGO8dTcWiiAo6KYFif+wVY7y3NEeN00B0EOP9AY2q2fxenlyOyrDPUceAvJ04KhdenLBdkGJNNaMXoDy8SVaRAY+o
+X-HE-Tag: 1796845501-259771
+X-HE-Meta: U2FsdGVkX190nKZB0w+Ldz1KfJ5M6jFbwP/NI84LsW6W2JsJoYj0D5sbMVIoUib9LYo4yhT/ZqTlbSz9cm72r7vEHSKPM1PtcFrEPESPHbhoKwn+y3kkepGyhLEVfzNdzRi3/1fQR1Jp7BsYV9JDuTLyifohsifD1NdkKRroKszTBdfYtinjn+S6QZM1lB4pGuUhuWzCC0F0f9SY4Wzh3Mwvv/3rNvWVKBzzmdiwqfJrN8EY8sif+GVNeHwU4AsCs1D8ns6rcilfoubvDAv1oxSgQk1XpVzTaINsZfCHm2OBieRZBQqoF0E31qHvJhOoIZfhc3S4JFg1LWgiHrmpmppo2K9rNnb7paLvz9ZGVK+ThHAT03kiLAbj7SsMKT7H8MIANfl5dkGPtUtRrYBfcpvyksraofP3gKXbnazEJlYScQ/xqxO3XQ3uFqszzjtfETR77EJIhkvUbUF2qOFf2imFiZSVaDue3YoupOpfK4KlmndnJojNvGJGY6rXaRsFevU545qYeZHED1CWuDPnnvCMhYIy58M/Ha3JIDXU+DjkaSoi6mYRw5joJ6C4xjnG6pQg2ss2vKJlKkZ3LioIIJxsxqjd6c2LB6L7mM2o96M9w4gd9S57iU2qIv6C8kxEG/G9nTuvdeT5qVManwIpuVzWJotxdJq+HuOAPoNaBRbsahZHRubnQ2LU5CXXA0DB1ubsD93V0bKSlpTq6Z+jp/Ff0sWdLLmkvK6nJNz4iIZwXr928+C7fL/SeCaP3K8f0NpmA4ump1YTz5uDzO/mD7yMY56mEDN8wVaAR3uKhEYzVx7T/Dy/OYoxL1jFXULPulTCPLIUngGTEZwejw2szse2upqlfsrDfLYDotmVCiqMmwqy0lgwd74zAY/YJ+ZkJfDmTknnhQMK6u0ENYHRYsXsolMACBjI+gEzU7O2LDMH0ie+ei9lV48u2NSl+p0bOkKRi3lmkICoUfdaly9
+ rETqdD9G
+ eEEsb6kf0Thi3TgChueUqt3hzvX3+TvO8spfV7Cld13etbSbeFkBr6LRr6v03z4Hs+q+tNBWz/qqN/ZGPGY31D9D4rhTpfFHmdQWYaGMUCVxoxrM4lEoOg9Xhc3tyzoHiHheNfzcKf7NrqhGEXfPYbPeBd+BxyqIs2jPVQ1q7mHK8q8viighW0L7UnehGQ0dYvtZur2LviCznM1kCEExKZFnOxAjo+1Xo5QhnNIR+XmlJXb1z6Y4A++lHpe7SlNAKober5CvsbjvApCyKCwo7q4CKyVq3Yei1sUo461IQkTXT6x8MQ+o8JD0lBLe0rgjdIHlbe/YfiVrhkGbDy3/SqLKDbqgaImMg3ZV0QGx5Y0TLtf4s2PMLnYjwjeBLefWCr600SnXfvVPGBaB2kH4InRVRJh24DHj6dpQm8GaUy3En7nZxF4W0X8crBQE1PpvbSSzrLyuEpSmG+RI9T5moCHUOXCNV7bRdFehah2zDyciOf9YW14Rb1hBucY9hanC4wIzziDd/1TyD2inZF8+QARTAivK31Qj1PZGlPjrMSPohii3O2OxpxcSpqrgMOrdBt4n5jchVd2jEOPwWfa3uWy9LeFiPv/y1YWOZhREmW6jDMlNNeUyylUrCbq/bNg9qpEIB3KcrbdTepRqtOZ9OrdH33XymgE9UOcLGeB8hTjwOy0Ay9Zn3zoAf+wptD4mAqRww+hZ8DPelHk3CtzL8DRBfMjO9fqmclQPDtxzseTNV+nuo/UH13syh2xqU4OmMZMAnfJy3MmA+q+GupKZtucBjqdujbhLcuWQpgpUtFkZOpwQmTDxI5CNxWzGEvi04g7UI+FtENJ59elO7FsuTideLbGmvm2FAR/NSNydq55EVjZtpa3l70dKRiwwuntlZXgS3Zi3CIWJdjJvwkQRhd6AOzpTC1/IpRfQzDqvRz/UdMmcPQQQclCPDgVyVCLcPa25je3jefsRIlpbEoWvhZpQlKOEP
+ ojJtJjoq
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,182 +99,210 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] printk: global log_wait wakeup storm in devkmsg_unlock()
-- [Medium] printk: devkmsg_unlock() uses exclusive wakeup on shared
-  log_wait
-- [Medium] printk: devkmsg_poll() ignores user->lock causing EAGAIN spin
-  loops
-- [Medium] printk: FMODE_NOWAIT lets devkmsg_write() flush legacy
-  consoles inline
-- [Medium] printk: devkmsg_unlock() uses wake_up_interruptible() on
-  shared log_wait
+- [High] mm: madvise_unfree_pmd_entry() skips migration and
+  device-private entries
+- [High] mm: missing cond_resched() on huge-PMD paths in
+  madvise_unfree_pmd_entry()
+- [Medium] mm: khugepaged lazyfree checks miss folio_test_dirty() for
+  MADV_UNFREE
+- [Medium] mm: MADV_UNFREE dirty file-LRU folios skipped by AutoNUMA
+  balancing
+- [Medium] mm: file reclaim splits PMD THPs and flushes TLBs for
+  MADV_UNFREE folios
+- [Medium] mm: missing flush_tlb_batched_pending() in
+  madvise_unfree_pmd_entry()
+- [Medium] mm: madvise_unfree_pmd_entry() omits folio_pte_batch() for
+  large folios
 --
 
-commit c1be39c5368b7d8815b39bf65a8a8da379a095a3
-Author: Jens Axboe <axboe@kernel.dk>
+commit cf602c168aed5c186cba29223526cf5b502036a0
+Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-printk: Convert /dev/kmsg read to read_iter
+mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
 
-This commit converts /dev/kmsg reads to ->read_iter, drops user->lock
-while waiting for new records, uses mutex_trylock() with a contended
-flag for IOCB_NOWAIT reads, and sets FMODE_NOWAIT on /dev/kmsg.
+This commit adds the MADV_UNFREE madvise() behavior, which marks mapped
+anonymous folios in the given range dirty so that reclaim keeps them
+instead of discarding them as lazyfree.
 
-> diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-> index 5dbcf8a9909bb..8b0e373e8bf64 100644
-> --- a/kernel/printk/printk.c
-> +++ b/kernel/printk/printk.c
+Link: https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.=
+net/
+
+> diff --git a/mm/madvise.c b/mm/madvise.c
+> index 66600e82605c2..35f2c7f2693c6 100644
+> --- a/mm/madvise.c
+> +++ b/mm/madvise.c
+> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_be=
+havior *madv_behavior)
 
 [ ... ]
 
-> @@ -798,9 +799,17 @@ static ssize_t devkmsg_write(struct kiocb *iocb, str=
-uct iov_iter *from)
->  	return ret;
->  }
-> =20
-> -static ssize_t devkmsg_read(struct file *file, char __user *buf,
-> -			    size_t count, loff_t *ppos)
-> +static void devkmsg_unlock(struct devkmsg_user *user)
->  {
-> +	mutex_unlock(&user->lock);
-> +	/* an IOCB_NOWAIT read failed on the lock, have it retry */
-> +	if (atomic_xchg(&user->contended, 0))
-> +		wake_up_interruptible(&log_wait);
+> +static void madvise_unfree_folio(struct folio *folio)
+> +{
+> +	if (!folio_test_anon(folio))
+> +		return;
+> +
+> +	if (!folio_test_dirty(folio))
+> +		folio_mark_dirty(folio);
 > +}
 
-[Severity: High]
-Can calling wake_up_interruptible(&log_wait) synchronously from
-devkmsg_unlock() allow a local user to trigger a global wakeup storm on
-log_wait?
+[Severity: Medium]
+Will khugepaged still skip these ranges as lazyfree?
 
-log_wait is shared by every /dev/kmsg, /proc/kmsg, and syslog consumer
-system-wide, as well as IRQ-context pending_wake_fn().  When
-dmesg_restrict is 0, /dev/kmsg is world-readable (0644), so two
-unprivileged threads sharing one fd can loop on read() and
-preadv2(..., RWF_NOWAIT) while holding many epoll watches on /dev/kmsg.
-
-Each contended unlock acquires log_wait.lock with IRQs disabled and
-walks every waiter, causing thundering-herd wakeups of logging daemons
-and IRQ-off spinlock starvation that can block pending_wake_fn() and
-risk softlockups or hardlockups.  Also, if the retry mutex_trylock() in
-devkmsg_read() succeeds, user->contended stays set to 1 and triggers a
-spurious global wakeup on unlock.
+Marking only the folio dirty leaves PG_swapbacked and pte_dirty clear, so
+folio_test_lazyfree(folio) remains true.  Both __collapse_huge_page_isolate=
+()
+and collapse_scan_anon() in mm/khugepaged.c check
+folio_test_lazyfree(folio) && !pte_dirty(pteval) without testing
+!folio_test_dirty(folio), so khugepaged will abort with SCAN_PAGE_LAZYFREE
+and fail to collapse read-mostly MADV_UNFREE ranges into THPs or mTHPs.
 
 [Severity: Medium]
-Could wake_up_interruptible(&log_wait) lose a wakeup for an
-edge-triggered EPOLLEXCLUSIVE waiter on /dev/kmsg?
+Can setting PG_dirty without restoring PG_swapbacked disable AutoNUMA
+balancing and trap MADV_UNFREE folios on slow memory tiers?
 
-wake_up_interruptible() passes nr_exclusive =3D 1 and key =3D NULL to
-__wake_up_common().  If an unrelated /dev/kmsg or /proc/kmsg fd has an
-EPOLLEXCLUSIVE epoll waiter ahead of the contended fd on log_wait,
-ep_poll_callback() returns 1 for pollflags =3D=3D 0, which sets poll_woken
-and skips all remaining WQ_FLAG_POLL_EXCLUSIVE waiters.
+Because folio_is_file_lru() tests !folio_test_swapbacked(), MADV_UNFREE
+leaves anonymous folios with both folio_is_file_lru() and folio_test_dirty()
+set; lru_lazyfree() in mm/folio.c also does not check folio_test_dirty(), so
+an undrained MADV_FREE batch still clears PG_swapbacked on them.
 
-Because devkmsg_unlock() already cleared user->contended to 0, the
-contended fd's edge-triggered waiter is never woken even while unread
-records remain.  Using wake_up_interruptible_all(&log_wait) passes
-nr_exclusive =3D 0 and prevents an unrelated exclusive waiter from
-consuming the wakeup.
+Both folio_can_map_prot_numa() in mm/mempolicy.c and
+migrate_misplaced_folio_prepare() in mm/migrate.c reject folios with
+folio_is_file_lru() && folio_test_dirty().  On tiered-memory systems,
+shrink_folio_list() demotes these folios in do_demote_pass before
+try_to_unmap() can restore PG_swapbacked, leaving them trapped on slow memo=
+ry
+unable to be promoted.
 
 [Severity: Medium]
-Can an unrelated IORING_OP_POLL_ADD watcher with EPOLLEXCLUSIVE steal
-this wakeup in the same way?
+Does leaving MADV_UNFREE folios on LRU_INACTIVE_FILE cause file reclaim to
+split PMD THPs and trigger TLB shootdowns before rescuing them?
 
-Both epoll and IORING_OP_POLL_ADD insert WQ_FLAG_POLL_EXCLUSIVE entries
-at the head of log_wait in LIFO order via add_wait_queue().  When
-devkmsg_unlock() wakes log_wait with key =3D NULL, io_poll_wake() skips
-event filtering for mask =3D=3D 0 and returns 1:
-
-CPU0 (fd2 lock holder)            CPU1 (fd2 NOWAIT reader)
-devkmsg_read(fd2)
-  mutex_lock(&user2->lock)
-                                  devkmsg_read(fd2, IOCB_NOWAIT)
-                                    atomic_xchg(&user2->contended, 1)
-                                    return -EAGAIN
-                                  /* waits via EPOLLEXCLUSIVE on log_wait,
-                                     behind unrelated fd1 exclusive poll */
-devkmsg_unlock(user2)
-  atomic_xchg(&user2->contended, 0)
-  wake_up_interruptible(&log_wait)
-    io_poll_wake(fd1) -> returns 1
-    poll_woken =3D true
-    /* skips fd2's waiter */      <-- lost wakeup
-
-fd1 wakes spuriously with no new records and stays ahead of fd2 on
-log_wait, while fd2's watcher hangs indefinitely with unread records
-still in the ring buffer.
+When shrink_folio_list() scans an unaccessed MADV_UNFREE folio, it enters
+try_to_unmap() with TTU_SPLIT_HUGE_PMD.  In try_to_unmap_one(),
+split_huge_pmd_locked() splits the PMD into 512 4KB PTEs, clears the PTEs,
+and queues or issues TLB flushes before ttu_anon_lazyfree_folio() checks
+folio_test_dirty(), restores PG_swapbacked, and reinstalls the 512 PTEs.
 
 [ ... ]
 
-> +again:
-> +	if (iocb->ki_flags & IOCB_NOWAIT) {
-> +		if (!mutex_trylock(&user->lock)) {
-> +			/*
-> +			 * Tell the lock holder to wake log_wait when it's
-> +			 * done, as poll doesn't know about the lock. Recheck,
-> +			 * the holder may have unlocked before seeing this.
-> +			 */
-> +			atomic_xchg(&user->contended, 1);
-> +			if (!mutex_trylock(&user->lock))
-> +				return -EAGAIN;
+> +static int madvise_unfree_pmd_entry(pmd_t *pmd, unsigned long addr,
+> +		unsigned long end, struct mm_walk *walk)
+> +{
+> +	struct vm_area_struct *vma =3D walk->vma;
+> +	pte_t *start_pte, *pte;
+> +	struct folio *folio;
+> +	spinlock_t *ptl;
+> +
+> +	ptl =3D pmd_trans_huge_lock(pmd, vma);
+> +	if (ptl) {
+> +		pmd_t pmdval =3D pmdp_get(pmd);
+> +
+> +		/* A huge page is kept or freed as a whole */
+> +		if (pmd_present(pmdval)) {
+> +			folio =3D vm_normal_folio_pmd(vma, addr, pmdval);
+> +			if (folio)
+> +				madvise_unfree_folio(folio);
 > +		}
-> +	} else {
+> +		spin_unlock(ptl);
+> +		return 0;
+> +	}
+> +
+> +	start_pte =3D pte =3D pte_offset_map_lock(walk->mm, pmd, addr, &ptl);
+> +	if (!start_pte) {
+> +		/* Raced with a collapse or zap, retry */
+> +		walk->action =3D ACTION_AGAIN;
+> +		return 0;
+> +	}
+
+[Severity: High]
+Should the huge-PMD return path and the ACTION_AGAIN retry path also call
+cond_resched()?
+
+walk_pmd_range() does not reschedule between PMDs or retries, and
+cond_resched() is currently only reached at the end of the regular PTE loop.
+On non-preemptible kernels, walking a large VMA populated with huge zero PM=
+Ds
+(or repeatedly retrying ACTION_AGAIN) can cause soft lockups or RCU stalls.
 
 [Severity: Medium]
-Will devkmsg_poll() ignoring user->lock cause retry storms and busy
-loops while user->lock is held?
+Is a flush_tlb_batched_pending(walk->mm) call needed after acquiring ptl?
 
-When another reader holds user->lock (for example, stalled on a page
-fault in copy_to_iter()) and unread records remain in prb,
-devkmsg_read() with IOCB_NOWAIT returns -EAGAIN while devkmsg_poll()
-still immediately returns EPOLLIN | EPOLLRDNORM.
+When reclaim unmaps a clean lazyfree folio with TTU_BATCH_FLUSH, it clears
+the PTE and defers the TLB flush:
 
-For single-shot io_uring reads, __io_arm_poll_handler() sees EPOLLIN,
-immediately unlinks from log_wait, and returns IO_APOLL_READY, spinning
-through 127 task_work retries (254 log_wait.lock acquisitions per SQE)
-before exhausting APOLL_MAX_RETRY and punting to io-wq.  Level-triggered
-poll()/epoll_wait() callers using preadv2(..., RWF_NOWAIT) spin at 100%
-CPU until user->lock is released.  Checking mutex_is_locked(&user->lock)
-in devkmsg_poll() (while setting user->contended) would let waiters
-sleep until devkmsg_unlock().
+CPU0 (reclaim)                    CPU1
+shrink_folio_list()
+  try_to_unmap_one()
+    lock(ptl)
+    get_and_clear_ptes()
+    set_tlb_ubc_flush_pending()
+    unlock(ptl)
+                                  madvise(MADV_UNFREE)
+                                    madvise_unfree_pmd_entry()
+                                      lock(ptl)
+                                      !pte_present(ptent) -> skip
+                                      unlock(ptl)
+                                    returns 0  <-- stale TLB still live
+  try_to_unmap_flush()
 
-[ ... ]
+Without flush_tlb_batched_pending(walk->mm) under ptl (as in
+madvise_free_pte_range()), CPU1 can read the unmapped page through the stale
+TLB entry without faulting after MADV_UNFREE returns, and then suddenly
+observe zeros or a userfaultfd missing fault once CPU0 flushes the TLB.
 
-> diff --git a/mm/char-mem.c b/mm/char-mem.c
-> index 53ce0034a4c13..f761470939e5e 100644
-> --- a/mm/char-mem.c
-> +++ b/mm/char-mem.c
-> @@ -701,7 +701,7 @@ static const struct memdev {
->  	[8] =3D { "random", &random_fops, FMODE_NOWAIT, 0666 },
->  	[9] =3D { "urandom", &urandom_fops, FMODE_NOWAIT, 0666 },
->  #ifdef CONFIG_PRINTK
-> -	[11] =3D { "kmsg", &kmsg_fops, 0, 0644 },
-> +	[11] =3D { "kmsg", &kmsg_fops, FMODE_NOWAIT, 0644 },
->  #endif
->  };
+> +
+> +	for (; addr !=3D end; pte++, addr +=3D PAGE_SIZE) {
+> +		pte_t ptent =3D ptep_get(pte);
+> +
+> +		/* Nothing to keep */
+> +		if (!pte_present(ptent))
+> +			continue;
+> +
+> +		folio =3D vm_normal_folio(vma, addr, ptent);
+> +		if (folio)
+> +			madvise_unfree_folio(folio);
+> +	}
+
+[Severity: High]
+Can skipping non-present PMD and PTE entries silently lose live data when a
+clean lazyfree folio is undergoing migration or is device-private?
+
+Compaction, NUMA balancing, or demotion replaces a clean lazyfree PTE or PMD
+with a non-present migration entry while keeping PG_dirty and PG_swapbacked
+clear:
+
+CPU0 (migration)                  CPU1
+try_to_migrate_one()
+  installs migration entry
+                                  madvise(MADV_UNFREE)
+                                    madvise_unfree_pmd_entry()
+                                      !pte_present(ptent) -> skip
+                                    returns 0
+__folio_migrate_mapping()
+folio_migrate_flags()             <-- copies clean, !swapbacked to newfolio
+remove_migration_pte()            <-- restores clean present PTE
+
+Because MADV_UNFREE returns 0 without waiting via migration_entry_wait() /
+pmd_migration_entry_wait() and retrying, the page stays mapped and produces
+no userfaultfd missing fault, yet later reclaim sees !PG_swapbacked and
+!PG_dirty and silently zeroes it.  Non-present device-private and
+device-exclusive entries have the same problem because their backing folios
+also stay clean and lazyfree unless explicitly marked dirty.
 
 [Severity: Medium]
-Does setting FMODE_NOWAIT unconditionally here allow IOCB_NOWAIT writes
-to flush legacy consoles inline?
+Could this loop use folio_pte_batch() for PTE-mapped large folios, as
+madvise_free_pte_range() does?
 
-Setting FMODE_NOWAIT in devlist[] applies to O_WRONLY and O_RDWR opens
-too, so pwritev2(..., RWF_NOWAIT) and io_uring io_write() will invoke
-devkmsg_write() inline with IOCB_NOWAIT.  devkmsg_write() ignores
-IOCB_NOWAIT and calls devkmsg_emit() -> vprintk_emit().
-
-On non-PREEMPT_RT kernels with a legacy (!CON_NBCON) console such as
-vt/tty0, vprintk_emit() busy-waits in console_trylock_spinning() and
-synchronously flushes all pending printk records to console hardware in
-console_unlock() under preempt_disable() (and mdelay()s if
-kernel.printk_delay is set).  This can stall an io_uring submitter or
-SQPOLL thread for tens to hundreds of milliseconds.  Deferring legacy
-console output for IOCB_NOWAIT writes (rather than returning
--EOPNOTSUPP, which io_write() would turn into an EPOLLOUT poll that
-devkmsg_poll() never signals) or only setting FMODE_NOWAIT on read-only
-opens would avoid this.
+On arm64 with CONFIG_ARM64_CONTPTE, MADV_FREE leaves PTE_CONT folded with
+young and dirty cleared, so each per-PTE ptep_get() calls contpte_ptep_get()
+and scans all CONT_PTES entries, causing O(CONT_PTES^2) PTE reads under ptl.
+On all architectures, stepping one PTE at a time also repeats
+vm_normal_folio() and tail-page lookups for every subpage of a large folio
+while holding ptl.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-nowait-pri=
-ntk-v2-1-8b1c2ed4c4c5@kernel.dk?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183228.1312=
+235-1-liam@infradead.org?part=3D1
 
