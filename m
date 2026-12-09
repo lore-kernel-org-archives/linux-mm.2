@@ -1,59 +1,59 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23060606A339
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 07:11:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 686CC606A336
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 07:11:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xOcpp1t0
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=h80A62/Y
 Received: by kanga.kvack.org (Postfix)
-	id 0E94B6B05B2; Wed,  9 Dec 2026 02:11:17 -0500 (EST)
+	id 72AAB6B05B3; Wed,  9 Dec 2026 02:11:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0C13B6B05B3; Wed,  9 Dec 2026 02:11:17 -0500 (EST)
+	id 6DB0D6B05B4; Wed,  9 Dec 2026 02:11:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F40BB6B05B4; Wed,  9 Dec 2026 02:11:16 -0500 (EST)
+	id 617A46B05B5; Wed,  9 Dec 2026 02:11:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id CBF086B05B2
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:11:16 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4D06A140308
+	by kanga.kvack.org (Postfix) with ESMTP id 368026B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:11:17 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6B72E14030F
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:11:16 +0000 (UTC)
-X-FDA: 85523573352.19.0484132
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
-	by imf05.hostedemail.com (Postfix) with ESMTP id D4840100008
+X-FDA: 85523573352.28.62D77AB
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	by imf27.hostedemail.com (Postfix) with ESMTP id D62BB40006
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 07:11:11 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=xOcpp1t0;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf05.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="h80A62/Y";
+	spf=pass (imf27.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796800274;
-	b=D24C2eZ7aRBItIgwyGAo9NCXgOCyfjC+yyVO4dkAyN+A0RiB0D43I/kBo3s8G/Aq5oJRqr
-	F5Uls7QVc+u+qw6EqAnVi6IomqC4vxQibKPMKsB5zu9iFNyF/C/NOIVcZwNfQc+1OuhKmv
-	wOT/qqh3pvaBlmRZFa2Sa+P2zd8R/B4=
+	t=1796800275;
+	b=QrA39kYYW3Vfmd+gBvXa479RrhMwdgxKnjfwSH8igun8rFAbcqSqwzq5gIO8KSkIoWcmUZ
+	7853y1aUm+cE+rUOQexXdTmVapyZU5ZzyYvv5LYT7nWHHj4pgwK3fyAz6+D+wlb1ADhWpm
+	F575mcVe8sTmhYFFQr5PyeJCTEUi+WQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796800274;
+	s=arc-20220608; t=1796800275;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HFFt3sjWMCe9Ln/NcDYiIqV7noVoktuGFx3WqIO9vrA=;
-	b=cS0WDm19vrJZkfjtzrE8w3BzSI/8NUiu1ez3LmBYCZgQloZS5g7UO9VE9AD6lk6l7q0cBG
-	9/MR9wIUNKQi0wtPIRihmqJB2LY/xVujyp2auBHl0gKI/2wRLTOF30t47Ta18QsV2NxuDE
-	S9x5UBAqDioFD2ozsRMjW96F9h/E+dE=
+	 in-reply-to:references:dkim-signature;
+	bh=2P5TxlRufHFaDb92XH9puCHLdYml6WRHZwIR1j6rowM=;
+	b=E/TdXJAeu1853ykTZBehMZfoPF/9NYAT63gAr0sdOxDO2xxEIt/uoatDqzaDaqG5j/kZXZ
+	oDEYvB5Cbx+ycB2tAWeYRzOLVvpco6+bAOoLjJlO5UTloZbdacr/4fnPCSaAr1Oph1CmpP
+	x3UVSpeaHS6efZwLMk0++bdyu32cg54=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=xOcpp1t0;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf05.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+	imf27.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="h80A62/Y";
+	spf=pass (imf27.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796800268; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=HFFt3sjWMCe9Ln/NcDYiIqV7noVoktuGFx3WqIO9vrA=;
-	b=xOcpp1t0XBJgYA1cCIH4oavREzf6y59JivudCyPLFch5BBY30eryoNXnVD//trntLoTewaMUqiaFyiCgvnwRm5vdpt5QobFTmBlWHmsCZals1fzgDPip08tWZ/e+fhqUUOVlDQPMx52vItNvtgyY3HwAq1Kt6ZYssltRRCBsZ2c=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGsNgLM_1796800265;
-Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGsNgLM_1796800265 cluster:ay36)
+	t=1796800266; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=2P5TxlRufHFaDb92XH9puCHLdYml6WRHZwIR1j6rowM=;
+	b=h80A62/YueOZJZwvkONngB405PJRZxRkLoqQo1cpR3NTTSo9eq21XG7XjFfqJYACZw4Dmqq4nDTlGEbcY8T0SMNdJhgnlRg0RWFgSSTSrsAGiJEBvMopIOirFWjOEvnaSWeOuxaVcm4x6QHyd4T3ih4MzGzOoW6HppjnyoAmMvk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGsNgJw_1796800262;
+Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGsNgJw_1796800262 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 15:11:06 +0800
+          Wed, 09 Dec 2026 15:11:04 +0800
 From: Baolin Wang <baolin.wang@linux.alibaba.com>
 To: akpm@linux-foundation.org,
 	david@kernel.org,
@@ -68,28 +68,26 @@ Cc: chrisl@kernel.org,
 	baolin.wang@linux.alibaba.com,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/4] mm: shmem: exclude swapin-error markers from swap usage
-Date: Wed,  9 Dec 2026 15:10:47 +0800
-Message-ID: <dc3a6675dbb91a98c29dcc8a851f8de9a81edb6c.1796799525.git.baolin.wang@linux.alibaba.com>
+Subject: [PATCH v2 0/4] various fixes for shmem
+Date: Wed,  9 Dec 2026 15:10:46 +0800
+Message-ID: <cover.1796799525.git.baolin.wang@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796799525.git.baolin.wang@linux.alibaba.com>
-References: <cover.1796799525.git.baolin.wang@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: D62BB40006
 X-Rspam-User:
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 84n7iw41bh5s73b6c4oshs8aneob14ad
-X-Rspamd-Queue-Id: D4840100008
-X-HE-Tag: 1796800271-824077
-X-HE-Meta: U2FsdGVkX19jpCxWSDb2286yXmYDg0y24+p4R/ge2ZrhuWVa3Ma+NMM8VofB3VFj4TxgKUhqetac5GXM1nLq2L49AxMvubfAd3ThD+EgWAz2++zKWXb3q/yd9SCe5asIQLEh4ydqThfgioBoRjK263kNC2x2zNWCcuXpZTduyE1ShDX81FoUAsf1H4vFODVX2Rv9XuquhSP7WbVwFDiq6vdvOxq2BqTxRZtet1O3TAsYg4/+Y5tpGB8eivrv1WInZmMZhGnYoYkmpvNWVNtR4JYE9SW6UKaLX4oyYsDzx8AG+Uxnsiub/mhD/5KbpYTx4MMe708Wd6PMbfcxAXH08iXJrltPdtc0qAiZEQwim96uE/QSpxMpr4CwMmXG7wVPvXP8v69m8I4KKyugerNJB0XdBPxmbeSqtaTA2m/Np6qdPRpRK4gT/Pfz7z4AuvgioHrgsXsWUZwnLVTTcp8x8XtySjdVcDf1rQUAvOrMH8X0KDjVXhIDj11dfUZ9QHCe+sfq5qF9eG3iSI1MnprYS1IoreBcZLBGTs+JO3523EVQE47asHZV9Ch01spPBPuwaNIHzf/DAzumpNBwF35OgKrDxjQvqME9Ia6vipHFkrhMoiJark/KXQ2rl1UgdLp61V+WULdxyVIftHMNnspKPXqWnAg/9gZh2maX1BvEhV8VlMj6ZvLXSn6/4tRevfJcfmmh4VCMequGnCOevGrZFOwqBtQ+WJ96y/W15r2bfgnVTTMTuummkLHjlCzeF6BFpO2gl3bp5tz54Z+CZX642FqXhZcCOZRSwvqqXFcZTARIyhKovAw8YMqBV4ZUJiaIlEOtH872crxSCgT4XMtlJUdMJQatHPYHKuzM+Ch133aV92rGCkkXR+4WDCwLUj+smxz7ysKdKnToH5dvFYO92T5ZOkgD2UURLuTBQe2A4ITjtJvR8mlQnXixeDSI9mtTso1ZIxaVqZBsr78QBNk
- gh3GKgwZ
- QWugq8btPwzZIHt/GR1/4FNwCo7sWi23j5h2pspgRCKK6R2Gg8NvTYuNGJNdDhjJV8mvqinMbpcdxmOKacssysXPNFpkRQz+bFUFVTFfDR2W5mWsFrvpOl1SPIayvbDgNs4qCFY9YjteOarC+ZBShcjwt3ARN0L7KPm1Eu1YH3wIPeCd12sExifKHLrAQIILf9kLH/bHM0QmRI5TShhIZ1Mm6ogyHMHbFOU95exKv2zdJMu7yEWwft0SndJ6WjdEtPNLtaqDIwR5IsqfoNlJ3OL9rihEYtlrhmxrDMDsCUdmvMVruhH7CS4QsbZAXiN3uUjSKqrJaINqjWahBcLO2+8kb6AWmMOgrnKbb2D/jkRL8WKTjbnJmtEfdzmofDJj4MnQhtLOeNuy7iIMWOK2nxDt8OKCvL24MEyYv9gs0hC7dIU6D/IXj4GSYDf37lEpEaPxZW/BslN5IXgM1aCIdu7aeIRvqgRGAu43N48TT/HoP1mnxhs1oIoF1dz8DECbimsn1
+X-Stat-Signature: 3ztttuag4ns5dud3ch1faqcayu34yscx
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796800271-633868
+X-HE-Meta: U2FsdGVkX18zCLD7KCm1kqcNl0b5dmez+yWgo+GGgc3WvgJQIsktrjw6BhP6oW9+gLHbLlR000dqdVhiyuHyaBvloBTPeHlNC0ayxslom9sri4fzJjak4u5Z3XW1e4kQdwftuYD+JFQUXWnjytPvzq/VB9TSkf55kv+j9hUWgJip9ckPBvkbp6UbHpE1CPYZu4BokX4W/CKUGGPZpTWymf+i/zoMO/QUP0WRYhgfpUrXvXfYqLbESApWYQ0lq1/mpT7mue3Dd8LVamsIa3yq2iNNE7f3EJU0Sm2nZLBpITmv9DHpPih+iLeAkLAly2EeW+q6riK+nFx57lTD5GWGmnJ52tS5cw26I81cI5oUDEr14hEODLuiHgFUsWo0m5mZ98svCzrZRUV+v+9lrMD24XhGmimHOHwvBZ2UrT9l7jK4ixodHttqf16mDCqCGEmLa6ALrErs2jguImo+1pQEqiBoTmGJNtQqGM0q22vyWtSM1BkZVp0raku3PyAyR4WXEi9QpJP3w9ILXC6MV3TF1Sz6SawfIwg+DNVH+e2D6YTBxnrBeJRyh970Z2HUesyPCjB1xPcgFP5zq9jBegj9YWqpPsLPdpIaql8S7sNDdZiK2DqadNgtaTFYiMzNMSI/Ku54kgpsnr/QRHed+z3dCJrOCVykJ6HBVUHfhn+maulkSwwLfa9B+HgpHCMd3DVI4wk8LqzSx/GBytYjsLPTkSTqfErInBVEGZJcnD12LsAQgJYTPMNgq7KhrC6ImHP4w8uys307y3MtEVwBWy/QpkBsyNY1Wns91/uDmDWsnV5kwPyfx5MyueUQFvpnXI5a7p82sy41MOVizY1REVugPmXIyd/z4seD9LUo7WZ+vUihYr5oo9/1QYiR/khNS89F5qI2XlwgDC3A3Wa7qWhSBLg/HX10V8VUJGatpal/JnE8tKdV8yJ0Nt6B7Ii4ZTXXj2/75w6Ehcq1Pp7CtqF
+ X8ct6W4V
+ 1s5rKn+WCnzE7aJ9BNAYoahamj/4bIit24Y7rC1KEPxsySf2I4WiGz3BtUJvok1ojF2wSk+D4nGE1fzh1HZou4xDlOsNszJwARhIw5lHg/DeFRF9/z5pT0Klsxg7jHB8xeZkwfGguE0Yv1pGMN/RhBTlOk3khl/j2wJOdJCwtt6mHR1D0xcFZCYMgCQga7uZVXEwpSMuvrHXLZTI8+VL3Xw1SS0Q4YhYt2uqvO2zWx174ceNjz+W2GCbwqjRdQUmRtiTUfy+zG8KNk9lOmLqY9poGj+P6FqWXm49noj3V4QyWDqhGpTtI5R3wwMt+Yp67frMdIC5VvKcsJcWykvrQsQICExWr3Ik33g5RDyiKMlBj9Kl0savZb5Zhu4isyfUs2o6DmHZXpRXNSFE7QXn/aaJaII4bWmShF+vvH75Nc6VllomLB6d+ZCPyAg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,35 +96,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-shmem_partial_swap_usage() counts all XArray value entries as swapped
-pages. This includes swapin-error markers, whose swap slots have already
-been freed, inflating the swap usage reported by smaps and smaps_rollup.
+These are various fixes for shmem reported by sashiko, and most are hard
+to hit in practice, so there is no urgency. Please see the details in
+each patch. Thanks.
 
-Count only values representing real swap entries with softleaf_is_swap().
+Did various shmem testing: swapin, swapout, swapin-error injection, and
+the mm selftests. No issues found.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-4cc5f131-bf0e-4e62-ba50-77624c312f3b
-Fixes: 6cec2b95dadf ("mm/shmem: fix infinite loop when swap in shmem error at swapoff time")
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
----
- mm/shmem.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Hi Jose, I didn't take your Reviewed-by tag for patch 2 due to some changes.
+Please re-review this patch. Thanks.
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index ecd58568aa78..b2907c5cbe7b 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -1286,7 +1286,8 @@ unsigned long shmem_partial_swap_usage(struct address_space *mapping,
- 			continue;
- 
- 		/* Account only clamped range as swapped. */
--		if (xa_is_value(folio))
-+		if (xa_is_value(folio) &&
-+		    softleaf_is_swap(radix_to_swp_entry(folio)))
- 			swapped += last - first + 1;
- 		if (last == max)
- 			break;
+Changes from v1:
+ - Collect reviewed tags from Nhat and Jose. Thanks.
+ - Propagate errors from shmem_set_folio_swapin_error(), reported by
+   sashiko.
+ - Use xas_nomem() to avoid xas_store() failure, reported by sashiko.
+
+Baolin Wang (4):
+  mm: shmem: exclude swapin-error markers from swap usage
+  mm: shmem: poison the full folio range on swapin error
+  mm: shmem: retry swapin when the swap slot disappears
+  mm: shmem: avoid NULL pointer arithmetic for casefold flag
+
+ mm/shmem.c | 75 +++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 57 insertions(+), 18 deletions(-)
+
 -- 
 2.47.3
 
