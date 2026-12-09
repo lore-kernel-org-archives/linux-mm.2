@@ -1,141 +1,128 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE2E1606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 10:07:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E799606A335
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 10:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyCP2F83
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ekhRS+aA
 Received: by kanga.kvack.org (Postfix)
-	id A1AEC6B05B0; Wed,  9 Dec 2026 05:07:36 -0500 (EST)
+	id B2FCF6B05B6; Wed,  9 Dec 2026 05:09:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9F29D6B05B5; Wed,  9 Dec 2026 05:07:36 -0500 (EST)
+	id AE0136B05B7; Wed,  9 Dec 2026 05:09:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 907AB6B05B6; Wed,  9 Dec 2026 05:07:36 -0500 (EST)
+	id 9D4A36B05B8; Wed,  9 Dec 2026 05:09:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 69F8D6B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 05:07:36 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id F2865A0364
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:07:35 +0000 (UTC)
-X-FDA: 85524017670.09.581F3E9
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 2E1A4120005
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:07:34 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fyCP2F83;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 32D4C6B05B6
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 05:09:29 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id BF7AF40361
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:09:28 +0000 (UTC)
+X-FDA: 85524022416.03.AA51BE4
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 955FF180012
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:09:26 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=ekhRS+aA;
+	spf=pass (imf24.hostedemail.com: domain of pmladek@suse.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=pmladek@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796810854;
-	b=K6hhc63ymPlwXEiVC9FTjslb47vyITkpXwtzdPcTCIsp4FkmPLZGbV61si+Tt6lSCB9YCW
-	Kg3qs9i9CBQ9UQpGEUqjTxMyeWMAZeyGl0bkhj+ZUw78u3uo7wV0xUe2jaZwIayJjLFD0o
-	cN3Pzi8uysCzvnoKP9SbPEXPos4ce0o=
+	t=1796810967;
+	b=cI/5nEAkidZtfZwFl9ba2QTUqY9c7KKWN87PYDwRQSS0u/Reey9osrufSQJZHGfbMaIyvW
+	j6Xiq9XHxXjj0vvxgaNIP7DDomCbYAdrFGNi0TIFpRrvABuJx6SQgB78mNyofs0AtRoGwn
+	bZ/AQzWe8KSm0OkT2ZWTHd4loso6fRk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796810854;
+	s=arc-20220608; t=1796810967;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Fz30btPqivhRNPvS7hmTlMhxN2ftoq2/neBOA+rqDls=;
-	b=oJrvSeEbBgN8B9UtAzP+qfXc2Aj43Vpru6Dd/Pc4jtfe09MCat93pVfg69R6aZrCifxohM
-	NHYOre5HqUnIIFe6DF8YQBfS2PdTlI+szAXyke+kF37meqTEUqsaMGaBKa/7rza3AGXU13
-	yy1L0X9c7wkalRQNnjnxmCJC+VuoASE=
+	bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
+	b=uFfAMitnhW9m0RWJFFtn0sVoF0dUmHdqoguyucXDz09J0Fw9I6CJ2g+EWe++ygrWyJ4LBC
+	CKPgQ8vlR1DYw2+V7d1zAu2v5tAHZvDdzzvv8ylQVHpIonzatYoHzrUeJQzw52p19kr58M
+	gPkBGlFLTIHT7ikvFq+zZy2458HU3X4=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fyCP2F83;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 61C12418F2;
-	Wed,  9 Dec 2026 10:07:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A199F1F0092B;
-	Wed,  9 Dec 2026 10:07:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810853;
-	bh=Fz30btPqivhRNPvS7hmTlMhxN2ftoq2/neBOA+rqDls=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fyCP2F830SDv91cBOJ409SQ7JdmyZblHoDZTGxIOCFQEefET4l3xN8gXk5JsQAOxf
-	 0iHh86ttURGWtejEKye5TpWCvOX0Xcwt96hSYZ0OfDupqWP/7Rq2owTCe+Dj7Tq7qm
-	 nqGJknmRCh/+iYwJZMvgQ6nwi4CX1UsSBqMRI4CHT2PLhoR4Zz5a9KASBrmDpN+xHt
-	 rurB8Z6Q7n5u7YlIeTOS9TbADrv7XlatS05x5pmtCaSeOW0BFaXExxlP9FSDsE0Xbh
-	 E4oxNcWZO5xEQUSMC0KvFpel0ZbMC+t4pbXuZqHL4XVNXHIOKrxVIUsPXgBxJvGx8V
-	 CwK7aEQ9VtEfw==
-Message-ID: <a185ccec-bfaf-4f91-9360-a8654925fdd0@kernel.org>
-Date: Wed, 9 Dec 2026 11:07:27 +0100
+	imf24.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=ekhRS+aA;
+	spf=pass (imf24.hostedemail.com: domain of pmladek@suse.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=pmladek@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso4726405e9.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 02:09:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796810965; x=1797415765; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
+        b=ekhRS+aAgc3fFSAdaZ79zqTBZJ++4TciYV33TbBP1Dbilz52jf6yBs0KR1XuQ5zcjT
+         dluiL029vXAjsd1vOPQDKeCVfuDxICkRRzG+jFqv7Ako4m15ruPHBW+LnK1XxX8nTCHv
+         Fidwz1bjom4EGVeW7pMN90sPFG4Z/weeZzVtRcKeH/a1IdZkFJJmTwocnj/dw2tFHEEb
+         Kpxsf/zzdrW8zLWxNXedkNQwBz3mDIwdSnj3jPZ1zunqzS8y5wmGNpFYWKd8kE5MGWp/
+         aVEO3sGGWq4DaYbiforRSkqWzkN59A987DjRVwsFQTe3DdzwrkTEtwN6QiJPYCUCqIv3
+         Vv/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796810965; x=1797415765;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
+        b=hmllVePxOe5GWtNDL1WLFwcQn1PT3X7d7IgsI/Cm1HWnBMf0mV9+ObWjLEf+HKDOOh
+         OFLk8lcwFMwxS1NMSv5rlz66yIhvZSGPUP13nUWfY6kGwdhsfUPpwDEJfwN00z7fooeT
+         fyBFmhgjrl9Sb6rS5txnJTAlYqxh1uS+HkFe8G6hukEDsNicjAfZAVMzx+TZO8DYQGDU
+         iYD4Cm1i0dEAIP3Jb5ZZbinQBEmuRp9aQwWiherp/Xfy7z09P/TIinXTo0Wzl9quY+tl
+         hhh3RYDYV6WW/pttDUB98xEXBYlSJEtJzLcdyscri6UphDf0TJq1h120G7Sn1bZe8ukl
+         vhsA==
+X-Forwarded-Encrypted: i=1; AL+hErHpfXX2RvkpC+vTXiexG1HVekWgtZDpMtADCoBhknj7Ix0U1+fFqxYhKqRWpJwqJx/GXrKWxg30Tg==@kvack.org
+X-Gm-Message-State: APuU4Z/yXz8JCdVX/oumEpRKSfxtwlOdOUR+0TjeYkrVaQ/nWCpmwFlu
+	qIyOZ7LthFt4RfrimvaGNvD3W3vWcTuySEBW4yw4dX2iujacNx1OAm+I4zjEYGWisA4=
+X-Gm-Gg: AZFdTZf6fJnrBBix4Gd1qB+45zKi8fEvkXRTichNBBgKXouP4DxsC4kxDCN2/bbMkXg
+	bLkfsdy+Df/9BUmeccAo7k+Y5B5y3RH9rwBe7nEiw5Q0IbkQsPhPfqYUYrRBYpEa7nwFd304gvA
+	+QfzLO5uXa3F1JIi9EP3eUvjGWI64gTVUvnYS2eC5j4GFojw3vl+CxXI9HcfIdjD8QOtEfesjsp
+	4qCWxS92FSWSDHowHCxD4r0OE1fulr73WxrlaqcomGBBa5m0dfjBkN//UY3Nw8gs3vW0YEsBari
+	8dBYIgwMdZazkcEhJz9nmv+5imB+ACJvohqCijGDd4U2LNSFAJSmg3cewgyBf8jf2HRFUQ7M7ja
+	7eWg+zOe6AUMI66fsTSiHNSui066A7m3TduzKBTNKH0SAyOUggO7Gp2cQfJyQcXo3+PrZeFqT0q
+	fgpKjYaF5xVoRKbLmwJbQJtorLNORjC4XUm359gHmRSmI720mJzLUm+6wFl5RbcopRsxmMkL/B0
+	6oOdLK/Ner0ISUVEHT6IxIwQwtqWTskgBf7fEymn6uktLKoTsuSEDYbTwP6IlHOKc83VLCzNZNc
+	XmuJYypfuQEO80aEut5L
+X-Received: by 2002:a05:600c:3b04:b0:4bc:7c4:2348 with SMTP id 5b1f17b1804b1-4bc0ed410f9mr42454135e9.15.1796810964906;
+        Wed, 09 Dec 2026 02:09:24 -0800 (PST)
+Received: from pathway ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6bedsm5684853f8f.1.2026.12.09.02.09.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:09:24 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:09:22 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Joel Granados <joel.granados@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Jianlin Shi <shijianlin11@foxmail.com>, akpm@linux-foundation.org,
+	vbabka@kernel.org, hannes@cmpxchg.org, surenb@google.com,
+	mhocko@suse.com, jackmanb@google.com, ziy@nvidia.com,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	Xuanqiang Luo <xuanqiang.luo@linux.dev>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v2 3/4] sysctl: Disallow partial updates for erroneous
+ sysctl vectors
+Message-ID: <axko0hhhbIgjnLfa@pathway>
+References: <20260814-lklm-partial_ctlvec-v2-0-9df50d26e477@kernel.org>
+ <20260814-lklm-partial_ctlvec-v2-3-9df50d26e477@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] various fixes for shmem
-To: Baolin Wang <baolin.wang@linux.alibaba.com>, akpm@linux-foundation.org,
- hughd@google.com
-Cc: chrisl@kernel.org, kasong@tencent.com, nphamcs@gmail.com,
- baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
- azpijr@gmail.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <cover.1796799525.git.baolin.wang@linux.alibaba.com>
- <130d732d-35fa-4d11-b9af-b4bb5a0964c8@kernel.org>
- <5e167d9f-58d0-49fe-9122-a23c3b68e852@linux.alibaba.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <5e167d9f-58d0-49fe-9122-a23c3b68e852@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260814-lklm-partial_ctlvec-v2-3-9df50d26e477@kernel.org>
+X-Stat-Signature: si8u147hpa3k4ifauk5nfq1zai984w5n
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2E1A4120005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: jofkq6obks5maop3q66ptmj933fc96k3
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796810854-622247
-X-HE-Meta: U2FsdGVkX18PNrNk48q9/uckq99ryCG1ROpyH/QkqY5jS+H6yg0EWtXXjg/7fyJ6u3TiWy65wJmSLRhds8KsU/Y5GRXMd3PhA9AwjDjKt6dB5afz6U3k3mcc5UCcDJXpOloYg8KuQJ07pj2hCan6ooyMjSAf1UWDCP7QlkVhH6FDwAqQcY0G53CgMcmVWpWvB5j/RDX/DmLpFR6cMeU6fu+36DEm9R/o3bRbX0hMsgOnb5U3D0rtyvgLftedJmoQmGTuONYPUbvFXo4/1YdQO1PuPEC3VvIn5MNYlOavFi4jj/ZZNBjBdX/+neeLfpoFHQjFAirhPcbmJi34zOlQmG7Pd6HBA1M/lKLqN877Sz/pE9UYaSz315ORAyFZFXJyYNS1xKHh/DDtIA4VhcVlxMtjjIBorLFgrKTFZ55lF8GKtwPdzg0EPs+eGvBpY3kaM5YDGniUbueP0uH4d/iUZDYrDbU72rCbGLqF0veO5uZS4TvBPmXEXBmajd/M0Hl0hNPwxrFwgzHg0mtEnJbyiLFPGqCqfYXjnw0bQx53Irrd+6F0c0proTYhg/IBiZ0D3PIHXzlCwL6sGoIwSJaRR3VwvC+Bw7ZET0JwVGJbHLJKNaQyZXuybogImXMUr0BaeX1bW9nt+6OMsvb+WDmvaM7/Io4kXxLolD6aBWQkipvD4/LRk4wE+7VLMmlpNCSc+KFxjUKxnTIEWL1letsRKiW9nRJQAvZnnVdo+u3Nf5AntbR2xFBI2yLm1U5/axvQTITFIsRcFjvyOeFGxQ70wj5dysGRFJAsPYq93vzrOt6DJ129SaYSfnq15jVC/KFVsLUz2oLRyTofokdjXI2Is2kpRosIDLd8gfYzwvY+4lOAdIRbDJRnm8lUAxQT7JQHBYrjs7yzRjMMdGGFuB02u11hXheMsrG4HsokraWsjsjtC5E8v+1qh9kRdRM4M4nCE/YXVjfl7qkSpKEWwS2
- WWqYvs/5
- /33waW/ZYiLDgDI+jXkN7f6H78D++EhGUBRgUvPbfergHX+oFGtbKiFoVSyhDtRbVrYDkjY2vCqVEkI3DkSQBu+wySqvw8XvC1resJOCGjs2jl14Wu2SWVY2ul6YWH6awZNnkInrMXrgAFKR0kWEIF7ufWaSSnB4mJDZ8T7cORXTV0XoQm2NJefMwYO6MG5JVwtniel8sWz+43Ki16jwnS2I2/AgwvNKQX1dznxETwcyHgcaUH0CHn4zukqsUmML46yO5c2P/T+z6QhJsuZAO7z0tDSJe0hsOQgGp+PE+Uznc8RSQb73bIoeLkZQwy6DI0kqointtRWPNC8gAqp5BmUqNMtGc8FWbqOOqPLCkDw26XR8GX+gWwkCgnb9ZXF61/pltk6OMD77zf8xPdPO+qwYCppGRdGn3JJCh1K93n8dRzzt0VDDWPAQ23y1dmthLWkMhhaMfUAsqZLXBN4p7wbjHbtC9GlxadXNCZ147wk3TyR0=
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 955FF180012
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796810966-64507
+X-HE-Meta: U2FsdGVkX1+XxtbNkvuE99vIN6P8y8Qvi9dtxiStx+XfTIzm1AFhDzuOOonkxxOp2gLbLvAvuS2A+ZP6j44YY3SAQkF0xVEatM10e2p2eONcsnDoFelY1de84Zv9W90vtpEVYAzYet08jstUdj8O/RooKv6QT2D/frlmN7ZXWjYNMS6SjmbtHbYoOkCQ5IpyKNrH0MPpq12nbvHSTIQE5PMG9qGBaCXHJllltJsoF9U8KRPQy5hKSrsahe2WpzVYKi5YZ1/B1JaLfYQ9MO5TFNBpndXm/OR31W4ELzOYCoQwqOdYgi158SycXN8l2+rNLjgJmbO4/5VXebrpR7l3js+xhVAmKH1aD2O2tIIbSs8BUaKt2BjIz29oCc6nN6CtxE/MKrgAICNd4FQvTajNzzi/JCXlL1sVLckpKYw1OZ6lWE5KUUbWDFgOJSPtxKWvZwTY6jT5iKTE3FyTCsrJrtNsun6iq3vpDE2jqzd5QM+/X+qQwkBJco6Ro7CX0Lb28GoP6Q58By38UwJRyNuiGgZlbkVYfJZSBY15mgQfbnMbQFm+WYIaGv/PJrfgNyy4EPIODbKu8qWbxaOrkU6FAjPjG+DOyHTcbRt4LOiyrp89BSiU1yMMeuMD8CDtGyqUpIGG4YMsr/SLO/MmDnmyZWudqBMBOxkjkIt1brb6IstWskPCDD1wqwreNnyVsJbsGhKhkd5aULzIJim0fl3qLsAMOrR2FDufKwI4gCAa1fptLq2fnhRuQrUyAuOCzlwUhsjU6Rxq/88xis3tDVxvs5PIsDL/At8HgmyWfwvvUjo9VNTuEtwhVDMOc5rEi36blQoRhhMwztLKAps4qJ4U9izpRYaSVXWXoxrn2OHXcUUxucF1d7uSoBOlj0Frw6YD+xCFeDZif7fkqnVybE2AXzYMJAYtaT+ZCUZfoIpKIgZ4f25nhmMac2kiz2uvgakfaLg7SLGS1DkI62ilvE2
+ rNn3JCSj
+ lEwfgtmFYbdyz8QKcYS+UsIbpeGPPNxfwGMBoc0HYNmB4f+eHMVLJPdEi5/YJ1MpEIc60gMgwelHdaRBu/qWdQ8SiB+xIUQ8P5ofip12J8yNxTH1Ap99Fu7NETVSOLQDLsPlQj7izXB8XEAgDSENjhsnBhWpZiqZkF+SfCdW7Vd65ssnq1/I1R/3gzEYNPBzmimN5Qu8E49XoiP4zzPkU9xrVDJUnABcQN/3DV0Isib87pzdvS+QidhpDzsJOnWSITsLXfAK70eW/kQExnWrZRxDWOt/PawiyYJDMtHCBBQsBPS/I5ZgXGCsF4hp7yVSwoqdYydQrS3I5ozHF/SRQCd8u9HfiAqjsVtrleh/aOFfXkCMFnRHm3LsNd/r0RM8pSnUtoHUYep7KbTVSv0242Mn68mAumc2qwQS576ZBU45aqzvts3T2l5XUPZ2uvnx3Lxg3Sfq1q3J5MG1FPLMcqSg/0P2iJTOWdahmYmpd8fmF581vW4KibF9SwImtLORTrEVFdxoMFu7BE9btRCNeYCRn8DrEW3p426YscwXg0vjpk/A20PG7zYe2yA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,48 +131,108 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 10:46, Baolin Wang wrote:
+On Fri 2026-08-14 12:41:14, Joel Granados wrote:
+> When updating the kernel sysctl vectors there is a chance that not all
+> vector elements are updated due to erroneous input. Use a staging
+> variable that holds a copy of the vector and commits to the actual
+> table->data only when all input is successfully updated.
 > 
+> The staging is only for vectors; cases where table->data points to a
+> variable should not be staged as they will not be updated on input
+> error. PROC_VEC_UINT is not included because UINT arrays are not
+> allowed.
 > 
-> On 12/9/26 5:39 PM, David Hildenbrand (Arm) wrote:
->> On 12/9/26 08:10, Baolin Wang wrote:
->>> These are various fixes for shmem reported by sashiko, and most are hard
->>> to hit in practice, so there is no urgency. Please see the details in
->>> each patch. Thanks.
->>>
->>> Did various shmem testing: swapin, swapout, swapin-error injection, and
->>> the mm selftests. No issues found.
->>>
->>> Hi Jose, I didn't take your Reviewed-by tag for patch 2 due to some changes.
->>> Please re-review this patch. Thanks.
->>>
->>> Changes from v1:
->>>   - Collect reviewed tags from Nhat and Jose. Thanks.
->>>   - Propagate errors from shmem_set_folio_swapin_error(), reported by
->>>     sashiko.
->>>   - Use xas_nomem() to avoid xas_store() failure, reported by sashiko.
->>>
->>> Baolin Wang (4):
->>>    mm: shmem: exclude swapin-error markers from swap usage
->>>    mm: shmem: poison the full folio range on swapin error
->>>    mm: shmem: retry swapin when the swap slot disappears
->>>    mm: shmem: avoid NULL pointer arithmetic for casefold flag
->>>
->>>   mm/shmem.c | 75 +++++++++++++++++++++++++++++++++++++++++-------------
->>>   1 file changed, 57 insertions(+), 18 deletions(-)
->>>
->>
->> Trying to apply this on top of core.git/shmem-7.5.misc fails.
->>
->> Against which tree was this sent?
+> Replace first with nr_conv, incremented where first was cleared. first
+> is exactly nr_conv == 0, and the counter doubles as the number of
+> elements to publish.
 > 
-> Sorry. It is based on the core.git/for-next branch. Let me rebase it 
-> onto core.git/shmem-7.5.misc branch and resend.
+> Example of behavior that is being prevented:
+> 
+>   # echo "4 4 1 7" > /proc/sys/kernel/printk
+>   # echo "1 x" > /proc/sys/kernel/printk
+>   -bash: echo: write error: Invalid argument
+>   # cat /proc/sys/kernel/printk
+>   1 4 1 7 <- incorrect
+> 
+> It should be unchanged ("4 4 1 7") on error.
+> 
+> --- a/kernel/sysctl.c
+> +++ b/kernel/sysctl.c
+> @@ -663,22 +683,31 @@ static int apply_conv_on_vec(const union proc_vec_conv conv,
+>  			     const size_t buf_nbyte, void *buf,
+>  			     size_t *buf_left_final)
+>  {
+> -	int vec_left, first = 1, err = 0;
+> -	size_t buf_left;
+> -	char *data, *p;
+> +	int vec_left, err = 0;
+> +	size_t buf_left, nr_conv = 0;
+> +	char *data, *data_stage = NULL, *p;
+>  	bool is_unsigned = data_type == PROC_VEC_UINT || data_type == PROC_VEC_ULONG;
+>  
+> -	data = table->data;
+> -	vec_left = table->maxlen / data_size;
+>  	buf_left = buf_nbyte;
+>  
+> +	data = table->data;
+>  	if (SYSCTL_USER_TO_KERN(conv_dir)) {
+>  		if (buf_left > PAGE_SIZE - 1)
+>  			buf_left = PAGE_SIZE - 1;
+>  		p = buf;
+> +
+> +		if (table->maxlen > data_size) {
+> +			data_stage = kmemdup(table->data, table->maxlen, GFP_KERNEL);
 
-Either that or just for-next branch works. :)
+This prevents serializing the update by a spin_lock.
+Have you checked all callers, please?
 
--- 
-Cheers,
+Honestly, I think that it is a ticking bomb even when all current
+callers are safe.
 
-David
+
+Background:
+
+I am reviewing a patch which wanted to call this code under a mutex,
+see https://lore.kernel.org/r/20261127071548.333115-1-xuanqiang.luo@linux.dev
+
+I was curious why a sleeping lock (mutex) was used to serialize update
+of two integers, e.g.
+
+		mutex_lock(&console_loglevel_lock);
+		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
+			saved_console_loglevel = console_loglevel;
+		console_loglevel = minimum_console_loglevel;
+		mutex_unlock(&console_loglevel_lock);
+
+Xuanqiang Luo explained that it used the lock also when updating
+console_loglevel via sysctl and that it might use "kmemdup()".
+
+It suprised me because I was not aware of allocations in the sysctl
+interface. IMHO, they are not a good idea.
+
+The sysctl interface is asynchronous by default. I believe that it
+creates several problems here and there. And adding a synchronization
+is an obvious solution. And limiting the synchronization to a sleeping
+lock does not look like a good idea.
+
+Alternative:
+
+An alternative solution might be to process the input in two stages.
+1st just try to process the input without updating the give buffer.
+2nd process the input once again and update the kernel buffer.
+
+
+That said:
+
+1. /proc/sys/kernel/printk is used as a motivation for this patch.
+   It is a horrible interface. We are going to get rid of it, see
+   https://lore.kernel.org/r/7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name
+
+2. We will likely remove "saved_console_loglevel" and won't need
+   a synchronization for the /proc/sys/kernel/printk interface
+   in the end, see
+   https://lore.kernel.org/r/axhNCyVB6UzOxJe9@pathway.suse.cz
+
+Best Regards,
+Petr
 
