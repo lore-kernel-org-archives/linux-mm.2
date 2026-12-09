@@ -1,90 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEE7B606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 04:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64DD7606A685
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 04:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MiofebLS
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fm378XrI
 Received: by kanga.kvack.org (Postfix)
-	id 6C01C6B05B0; Tue,  8 Dec 2026 23:23:16 -0500 (EST)
+	id 69DF86B05B1; Tue,  8 Dec 2026 23:25:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6707F6B05B2; Tue,  8 Dec 2026 23:23:16 -0500 (EST)
+	id 675BA6B05B5; Tue,  8 Dec 2026 23:25:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5865D6B05B5; Tue,  8 Dec 2026 23:23:16 -0500 (EST)
+	id 58C386B05B7; Tue,  8 Dec 2026 23:25:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1F5FB6B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:23:16 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E9EE7802F1
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:23:14 +0000 (UTC)
-X-FDA: 85523149908.29.63C7835
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 1E18DA000E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:23:12 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=MiofebLS;
-	spf=pass (imf25.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	by kanga.kvack.org (Postfix) with ESMTP id 23D306B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:25:27 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 942A5A7B1E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:25:26 +0000 (UTC)
+X-FDA: 85523155452.07.32F8AC4
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 8FCB0C000C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:25:24 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=Fm378XrI;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf10.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796790193;
-	b=DExSdza7bAiFYEOICDO/RmV8LBtl4TrTpFJHXdupKHsTl9VeFs7k2dCKHTuUnTxO68N1LS
-	YFQYt69Bw1GHXOvJ0teI/KdbBTpU9+hOzrdk/NZUwhRw+jxY5v64+YzvhilS1aEekjZ3/Y
-	cebtfXA++VEKZwvkA5tkQqABVLjz/FM=
+	t=1796790325;
+	b=grOoh10g6opz6ikuqj76kteBKrJR/YDWnLTHM/i51jPUewxB6LeYI2C7tM4H5h5LfBNz9z
+	1VG6kvg2x5KE6+FQpWRCd+BAqT11fa9y90Ej//0mdsmMfZQzxScABowkoRKreLMNyDF34B
+	naZyS1Ov8/Hnw6g0QZZoQ2DqKddoTmA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796790193;
+	s=arc-20220608; t=1796790325;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=QZydL7IvoZqaMjwBAdRWGaEJCWGvC3tlr+coM5aXOpg=;
-	b=kTjPTekpnx6J9xnDH1LSAUB2kQleAF05XuYDfEqZSFEySk+MWquJaL7/vQNrDUf1EAsZKt
-	DHHR/QyMb5LSGA3YiSvoQieiaO2PwKmCiDeSkpGQP7f/yZe0OACGNLb1m9s8CVhHtj/N/8
-	BY4qurK1x+TpGD2hJPivsdpGx2Xm898=
+	bh=WaJ21rpgl40yO5c3YTAf4j+Xc7CH4Y637NvbNMDMl0g=;
+	b=RfhnlOqy+TxS2jTb2zi3em0Uzx/6eznZzrW6TIGF0k6q2DYBa4YCJmGbUBOTBaVxd1KIqk
+	5TimhXw4zoi9FDkRfCtddWnxIkmA93Ar+7l9oQl2T8FPUgNobRHwF8tkuoncQlHMH87AVQ
+	vl6UJXjAwQ5NDmKYtJtLoB3jRH6aGxk=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=MiofebLS;
-	spf=pass (imf25.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4446F40161;
-	Wed,  9 Dec 2026 04:23:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F40D01F00936;
-	Wed,  9 Dec 2026 04:23:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796790192;
-	bh=QZydL7IvoZqaMjwBAdRWGaEJCWGvC3tlr+coM5aXOpg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MiofebLS0pfPz5AY/9SynjioUn4ZzUO0KC0He4WRc158R0YTUkmNrAAblS5CyOy8e
-	 4ZyanwAnv5LbNfj6KRPWzCL9y3ZVvnDfdLt0DTnLDNDRQQSSRDfnc/dnsIRg6OFUdL
-	 wpwTFnn6ibfckBzJxHaJXKZQ4FEyAyxS4TbkEhdg=
-Date: Tue, 8 Dec 2026 20:23:11 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Jianyue Wu <wujianyue000@gmail.com>
-Cc: muchun.song@linux.dev, linux-mm@kvack.org, osalvador@suse.de,
- david@kernel.org
-Subject: Re: [PATCH] mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA
- splits and mremap
-Message-Id: <20261208202311.110c9bcaa7a8de7159e7a2c7@linux-foundation.org>
-In-Reply-To: <20261209004300.110088-1-wujianyue000@gmail.com>
-References: <20261209004300.110088-1-wujianyue000@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	imf10.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=Fm378XrI;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf10.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AF4AF1476;
+	Tue,  8 Dec 2026 20:25:20 -0800 (PST)
+Received: from [10.164.148.68] (MacBook-Pro-3.blr.arm.com [10.164.148.68])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 37F363F7B4;
+	Tue,  8 Dec 2026 20:25:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796790323; bh=iiDEYAI3RHtmrDvWbQbnWK8l8DLjs519n2auGEMtIIU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Fm378XrI6o8H50TAwSPI1a+7tZ4plvPnsfh4Li6Z8okAronwibCu/JXiArm3CS61d
+	 DKZ8PgtLA9iLHQiQGtJOhMuiKuiLkjYI7uwk2Ee6IrgT6e+Os7WzQESJX6ar1rvhgH
+	 XVm8MQvjchugBsx+ACE/aPugCV2l/84ihjoc7EBQ=
+Message-ID: <d03c2f8f-a74e-4cec-843d-83b83725d6c2@arm.com>
+Date: Wed, 9 Dec 2026 09:55:11 +0530
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: page_alloc: add no_partial_pageblock_steal()
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Zi Yan <ziy@nvidia.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com
+References: <20261208222127.3297234-1-kas@kernel.org>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261208222127.3297234-1-kas@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 1E18DA000E
+X-Rspamd-Queue-Id: 8FCB0C000C
+X-Stat-Signature: de976e7rqdthkhw3wq14m9w4c1aizgba
 X-Rspam-User:
-X-Stat-Signature: 7um7eyht9ma19g8bzkof11roswu9aokf
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796790192-767004
-X-HE-Meta: U2FsdGVkX18EEYtu8UHmjk37XK8THbadnCyGVifBVONMe2laxJDXGvGDFWIqS6UKfhb8gYF29Rb3JbzMIRAgDkc/7BuJUC4zN4OFHmzxcdRt5GH39QE+GXm03oDKbLFh+Xh+LIaI8XbKURNuNKj0yb95u7lngV3vkr69mTBPhvnRb1lqLJYHW3AY0MW5y91z5jJCzHYG3UU+6x6mTXS6PtaIrDH21KoE9sO+xW3pPjUKd668FYTAgpFNWOkn3shwDuuUiRkuqp5k15ySPHAahz26aMUzQe6OyPsNaDOiAgoY9wWnOfVEeWIeoDxpvAlOmvkO8GOjEefFxdzSCChDHjCtP+1dd6G2r7u2wULiBBs6YGK1BbLKIAGRc3hYFsphMYSLoeZbKOdiqfy8rU2Q61fPLmyLQkfRhvtZvVU3jMogGX59JMD5TGt+08aXtflTmTzZTl3E+dhG5E3iia5uEo0sm1za787JTxp8h6eKdzGSHCX8LTAUa+IbUjORxDjkIDJ8KGBYxsaRx7Ylzg28Eak4bIfE47Jxi3q/aCk2x1Q2NoiKZsbpSP9O7L1I2gkLdKLCbsIa03XvQ3kcQtiyAwvNVOjjwGCn4bgLtT9tZTE4HQjJoc52y544uvaZNY6IStQi/FtEmBNeFlOoKXJv6DINZW4oX6JF0I7w5ey2tFlH2zdgxmVCkjEN2HL4NAe5ScOlevUl0bTBui+4B8H5ALPvU259+IlAl5O0Kud+4K2eQ3wTUfIl+4JHPIwfEJJb0qXMQFHsauNhGSyVCIIfzccdPnCQV9a+CwEah02vP7ST/ZDVymjDNSIBA2qE8ECgdLY6ZgIOZoTGiaveoJDqAysJa+156dUJps3i/owb5J4R31cWx53QzdfxqcGXb9SEGh2jZIr58WgSn823ac02vFI3Lo1A50RkLUM1G/Hab4vphFaC4JYRgsCu+xH1sxVTeE2rmwp+LgrHI72NaXK
- uGUhZQsG
- ev2dCEkmDxw2k6/g8LPzgduIS6Vovjo1oEO1xbAPimb0MBEiDblx8PZyFsgXurnow2aeMKIDhb/BjIxA4ymUYmZLLIx8PJLR74Cf0zQoxzsYGNdPigwzMXybAZr/RL/svWK1eDT+BGUZnOuCeS7kg3NDN+YqdYqp8X0wFBiZnggitUN3Zsb+VYQu9u1dxflqelmdf3ZGh9YaFVsLgT9mFTpJXs5D7YMp4cFr+AdLORqzz6LC3/YVXCehRdv6JypqGEpCi7b14+enUr61f+QQvMZoetXNWT+lw792jPIwV2/s/+HmkT4xq1hK5WBnqw4gCKp6P8DEls/ai2kYJBiP/BDZLjrbOfBp3cxI/RJooYDTexVRIjR4ISg4whooZs6D9+Ccb86oqjo6c44BmeIvLVbt3IyRFVXu5vNcvx4uhpymiV3B8/yJQiVtmqMJrHst2ptwrr+1cUt9ywniPDmxbW7NiL6TLblT6CosTVvJy5S/wPhSsPenVFg2lC18ilLxs/SyaeYknBScYNP/YeqeOSuCyp5IWWhY3cM2ZjzqKVb7kfaut8z1HuzoKtQ==
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796790324-999804
+X-HE-Meta: U2FsdGVkX1/F9Idccq5ZWimxHPaOr7g2A/28FBfkqoj+HZQzncykEQ0nnog8rFZpluZ/KJPvin8x+P7Hi/LxBlRfF+FfYGaROUViXmNcQPIC9k64pJYGZCXKqbabF7ms7YyxHYiXpM652CrSiPgyjE63RZ253zKn27EPbFZOqDp8yTVIq7qLsW49zYkPPHMoIyQhMbKGfG15mfp0NIT+8D0YA73Nu7N2TkDoaCwWhtX7es8PNB2dI/qEwwHIUP7TvU0VcjQnQxKaiv7c+s8DdYBjps79iX+R+x4O3udqEczBJdwxf6K0+JUGEOCbu6bcp9/06zNkeSfsp6qRjUx6Im2r7QbZXVh7Hogk4t8KN5nFHm2RRfeSXiJfho/ppxxnxTVQD3tNlILAiipxISDSHTS5QOboUO9Jdt+/urDoUDL6UdOKl+9gQahOgXV/9r0JbFjgmJsH7GHIqf19PJyaxvsgZIbRmGPL5JStSojpPexFBesDoXV3Y7yhStqV2aGCr6Hlm+Wf0C7qgqlQhaxvnjtGuBFnlQqxWddPuXrKnke7PG6e6wLU2BkPsvljf8z5JNGUZoPrq+82kPto8XODk0gKEA/FjaTRb5EzTCCzWQQFHUcixxbMdG/KhaoYL7P+QbzAQxAUUEFU37+Py2o/PfEyG/1tsxZ1IsGfaiJZUJUgbJ1u2s6QIUDQYt+pBGj7kVjSmkXp63br7Vo2lVSyAnO6rUnLpev2WFILFEDuv9klJiejjFVzO8ajdgW9UetoqgobzKDoStORCkj+KuL6R21m1cFeVjT9E78fCJtoaCfm+vT3xr4aS9xAfbBIsBE77dFbG+epVdcRV15r/2MrJJj/ogf6FgVTN+iIhg7EGYm4Tp+ioKeo5TMxVMZb8AZYqvCzrLTx3qnJ9zNiOV2361WG+fFWAuUT1qBTY8E1/UsJFET1ITNiIW1g3u0PHS+L2i5rFsmyZg+308ND4mQ
+ Fhtfl9Wz
+ QjOOFWE8mTXVxfoPObojPrcQ0nMeEJ3CGEcvSqCeZ/p+uoNIzPo0yOxaLDkaVvDMeNkXZaOTlnsiXZMykyFoYqhXEiGgIoH93Br05ag3HITkbXc+OFwP9UVq/9rhgahVynyPhNpWVioIMpBV3QrBWnQ9kYB4dRKiPHDo84NBeP9f597hiNoK12ED5MHocfDYyPNv7VA/TV+N5a1A+YPJdhKFxMFeQkRWaHEqZU72XXl7pYsv6nTRKKoid9tefI8E9N1mQoSKeOPs4KvSlRlSjLvg9zznNIXX4IuelJ9PG7beiLFGNICpGQYplqfi76E0tYTvFlJX/zoRHv0Vhcp8j6soyqEKgmaNhPY1NuQXMzHCcZV1hTHcWV070NrCoTjcmCiUTIMQAfCI6t6QBi8WGEOMHv8tMt2NMzbm4fMbDQ7foWklVDZCfUkompVCtNMrUWthaD9x5DAPfzpjSZRaKRJKEenH1r1M8DMsUTe3383gC+STWI2r0VyhreKQkledRWRRYmUj6k9PRaXBPggecPhHlp7u8q+xfK7GBO9QdgQa7hVYtB0634hoUjTIuKIt6cotWnxgRQdKmO1gt95Nb12eU2k/KqPjx0oBPWQh3ywUbBBs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,105 +98,122 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed,  9 Dec 2026 08:43:00 +0800 Jianyue Wu <wujianyue000@gmail.com> wrote:
 
-> Based on akpm/mm-unstable 6e0881316159.
+
+On 09/12/26 3:51 am, Kiryl Shutsemau (Meta) wrote:
+> __rmqueue_claim(), compaction_capture(), __compact_finished() and the
+> two watermark checks all open-code the same test:
 > 
-> When the reservation owner cannot allocate a CoW folio, it unmaps that
-> folio from other private VMAs. It sets HPAGE_RESV_UNMAPPED on those VMAs
-> so later faults return SIGBUS instead of silently replacing their data.
+>     (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order
 > 
-> A VMA split copies vm_private_data before it takes the file rmap lock.
-> If the owner unmaps a folio in that interval, it marks only the source
-> VMA. The new VMA can cover the unmapped address without the flag.
+> It is one rule: under ALLOC_NOFRAGMENT, a request may not take part of
+> another migratetype's pageblock.  Give it a name and document it in one
+> place.
 > 
-> The same problem occurs when mremap() copies a VMA. The owner can unmap
-> the source after the VMA copy but before the page-table move. The move
-> then skips the empty source PTE and leaves the destination without the
-> flag. A later fault can silently return a zeroed folio.
+> No functional change.
 > 
-> Copy HPAGE_RESV_UNMAPPED from the source VMA in hugetlb_split() and
-> move_hugetlb_page_tables(). Both helpers hold the file rmap write lock,
-> which also protects unmap_ref_private(). Copy the flag before completing
-> the split or moving the PTEs. If the owner unmaps the folio later, it can
-> find the destination mapping.
+> Suggested-by: Zi Yan <ziy@nvidia.com>
+> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+> ---
 
-When fixing a bug please always include a description of the worst-case
-userspace-visible impact of that bug.  Here I'll add
+Reviewed-by: Dev Jain <dev.jain@arm.com>
 
-: Both races can cause silent data loss.  If a reservation owner fails to
-: allocate a HugeTLB CoW folio, it unmaps that folio from other private
-: VMAs.  A concurrent VMA split or mremap() can leave the affected
-: address in a VMA without HPAGE_RESV_UNMAPPED.  A later fault can then
-: supply a zeroed folio instead of failing with SIGBUS.
 
-I A/B reproduced both races at runtime:
-
-: With a widened race, both VMA split and mremap reproduced the bug on A:
-: after the owner's failed CoW allocation, the copied VMA lost
-: HPAGE_RESV_UNMAPPED and a later fault returned zeroes.  With the
-: patch on B, the same interleavings retained the flag and the fault
-: delivered SIGBUS.  Successful-CoW controls preserved the original data
-: on both kernels.
-
-> Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
-> Closes: https://sashiko.dev/bug/linux-b89ccaf3-004c-438f-993c-41b1dce2da11
->
-> ...
->
-> --- a/mm/hugetlb.c
-> +++ b/mm/hugetlb.c
-> @@ -4982,6 +4982,14 @@ void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
->  	vma_assert_write_locked(new);
->  	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+> Zi suggested the helper and its name in the review of [1]; Vlastimil
+> asked for it as a separate patch.
+> 
+> [1] https://lore.kernel.org/all/20261207182441.2810512-3-kas@kernel.org/
+> 
+>  mm/compaction.c |  3 +--
+>  mm/page_alloc.c | 14 +++++++-------
+>  mm/page_alloc.h | 12 ++++++++++++
+>  3 files changed, 20 insertions(+), 9 deletions(-)
+> 
+> diff --git a/mm/compaction.c b/mm/compaction.c
+> index 7312f7515c53..aba9f274d847 100644
+> --- a/mm/compaction.c
+> +++ b/mm/compaction.c
+> @@ -2366,8 +2366,7 @@ static enum compact_result __compact_finished(struct compact_control *cc)
+>  			return COMPACT_SUCCESS;
+>  #endif
+>  		/* An ALLOC_NOFRAGMENT request may only claim a whole block */
+> -		if ((cc->alloc_flags & ALLOC_NOFRAGMENT) &&
+> -		    order < pageblock_order)
+> +		if (no_partial_pageblock_steal(cc->alloc_flags, order))
+>  			continue;
 >  
-> +	/*
-> +	 * The reservation owner can unmap folios after vm_area_dup().
-> +	 * Copy the source VMA's flag while holding the file rmap lock.
-> +	 */
-> +	if (!(vma->vm_flags & VM_MAYSHARE) &&
-> +	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-> +		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
-
-This will make Lorenzo sad and we don't want that.  vma_test(vma,
-VMA_MAYSHARE_BIT), please.
-
-> @@ -5364,6 +5372,10 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
->  	/* Prevent race with file truncation */
->  	hugetlb_vma_lock_write(vma);
->  	i_mmap_lock_write(mapping);
-> +	/* Copy the source VMA's flag even if its PTEs are empty. */
-> +	if (!(vma->vm_flags & VM_MAYSHARE) &&
-> +	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-> +		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
-
-Ditto.
-
-
-I queued this patch and the below -fix for testing and maintainer
-review.
-
-
---- a/mm/hugetlb.c~mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix
-+++ a/mm/hugetlb.c
-@@ -4982,7 +4982,7 @@ void hugetlb_split(struct vm_area_struct
- 	 * The reservation owner can unmap folios after vm_area_dup().
- 	 * Copy the source VMA's flag while holding the file rmap lock.
- 	 */
--	if (!(vma->vm_flags & VM_MAYSHARE) &&
-+	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
- 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
- 		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
- 
-@@ -5369,7 +5369,7 @@ unsigned long move_hugetlb_page_tables(s
- 	hugetlb_vma_lock_write(vma);
- 	i_mmap_lock_write(mapping);
- 	/* Copy the source VMA's flag even if its PTEs are empty. */
--	if (!(vma->vm_flags & VM_MAYSHARE) &&
-+	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
- 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
- 		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
- 	if (anon_vma)
-_
+>  		/*
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index cd2c80343778..0598f66cfc22 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -755,8 +755,8 @@ compaction_capture(struct capture_control *capc, struct page *page,
+>  	 * pageblock_order only its own migratetype, or a whole block to
+>  	 * claim. Do not hand out what they would refuse.
+>  	 */
+> -	if ((capc->alloc_flags & ALLOC_NOFRAGMENT) &&
+> -	    order < pageblock_order && migratetype != capc->migratetype)
+> +	if (migratetype != capc->migratetype &&
+> +	    no_partial_pageblock_steal(capc->alloc_flags, order))
+>  		return false;
+>  
+>  	/*
+> @@ -2415,7 +2415,7 @@ __rmqueue_claim(struct zone *zone, int order, int start_migratetype,
+>  	 * i.e. orders < pageblock_order. If there are no local zones free,
+>  	 * the zonelists will be reiterated without ALLOC_NOFRAGMENT.
+>  	 */
+> -	if (order < pageblock_order && alloc_flags & ALLOC_NOFRAGMENT)
+> +	if (no_partial_pageblock_steal(alloc_flags, order))
+>  		min_order = pageblock_order;
+>  
+>  	/*
+> @@ -3694,8 +3694,8 @@ bool __zone_watermark_ok_mt(struct zone *z, unsigned int order,
+>  			continue;
+>  
+>  		for (mt = 0; mt < MIGRATE_PCPTYPES; mt++) {
+> -			if ((alloc_flags & ALLOC_NOFRAGMENT) &&
+> -			    mt != migratetype && o < pageblock_order)
+> +			if (mt != migratetype &&
+> +			    no_partial_pageblock_steal(alloc_flags, o))
+>  				continue;
+>  			if (!free_area_empty(area, mt))
+>  				return true;
+> @@ -3726,8 +3726,8 @@ bool __zone_watermark_ok(struct zone *z, unsigned int order, unsigned long mark,
+>  			 long free_pages)
+>  {
+>  	/* Serving an ALLOC_NOFRAGMENT request needs __zone_watermark_ok_mt() */
+> -	VM_WARN_ON_ONCE(order && order < pageblock_order &&
+> -			(alloc_flags & ALLOC_NOFRAGMENT));
+> +	VM_WARN_ON_ONCE(order &&
+> +			no_partial_pageblock_steal(alloc_flags, order));
+>  	return __zone_watermark_ok_mt(z, order, mark, highest_zoneidx,
+>  				      alloc_flags & ~ALLOC_NOFRAGMENT,
+>  				      free_pages, MIGRATE_MOVABLE);
+> diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+> index 58386512ea03..3ea75a1225c6 100644
+> --- a/mm/page_alloc.h
+> +++ b/mm/page_alloc.h
+> @@ -63,6 +63,18 @@
+>  /* Flags that mean GFP_ATOMIC */
+>  #define ALLOC_MASK_ATOMIC (ALLOC_NON_BLOCK|ALLOC_MIN_RESERVE)
+>  
+> +/*
+> + * Under ALLOC_NOFRAGMENT, a request may not take part of another
+> + * migratetype's pageblock: that would mix types in the block.  It may
+> + * take another migratetype's free page only by claiming a whole free
+> + * block, i.e. at pageblock_order or above.
+> + */
+> +static inline bool no_partial_pageblock_steal(unsigned int alloc_flags,
+> +					      unsigned int order)
+> +{
+> +	return (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order;
+> +}
+> +
+>  /*
+>   * Structure for holding the mostly immutable allocation parameters passed
+>   * between functions involved in allocations, including the alloc_pages*
+> 
+> base-commit: ec6c8a0ab68ef39ba62c8965c25571f34380797a
 
 
