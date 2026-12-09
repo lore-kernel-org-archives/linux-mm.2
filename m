@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2254A606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E79E606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 06:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+NYeTPM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7smudx0
 Received: by kanga.kvack.org (Postfix)
-	id 9EDEE6B05B6; Wed,  9 Dec 2026 01:38:40 -0500 (EST)
+	id 708B96B05B7; Wed,  9 Dec 2026 01:38:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 99F546B05B7; Wed,  9 Dec 2026 01:38:40 -0500 (EST)
+	id 6E2A36B05B8; Wed,  9 Dec 2026 01:38:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8DC4A6B05B8; Wed,  9 Dec 2026 01:38:40 -0500 (EST)
+	id 5324D6B05B9; Wed,  9 Dec 2026 01:38:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 5E8DD6B05B6
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:38:40 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2FA62A030E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:38:39 +0000 (UTC)
-X-FDA: 85523491158.19.B4781D8
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 918041A000B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:38:37 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L+NYeTPM;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 4C1BE6B05B7
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 01:38:41 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 496B81602F5
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:38:40 +0000 (UTC)
+X-FDA: 85523491200.02.9DA5DF6
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 995AAC000C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 06:38:38 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O7smudx0;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796798317;
-	b=XqpzHAKYkx+QGDknu0I/4pcKmumitokzTxCxZoXSiEtmMoAdmoQ3hyYiQn0GwAbWnOkaza
-	O35HOPW/eBbRiFri7Nx4sdXwZKrRTwT6UYS7rwmr/PNIP37NuARGMZsRjok9fFLMj3+r+j
-	BMIxlhljpzwK0PMce9SjO6ZpK7x50yU=
+	t=1796798318;
+	b=cNougEEmdWz/U8hk2lBOYWW0KZdejwFY5EIzblo6mssTQHc4SjbFpTW7NJ2OZrlb/8WmqZ
+	ga5o6crIqoUS53c/AAOyMhRYh0T220xJYjLDtG9vHs3jl/In9XlMpfhkENHBAf8YwtcF5k
+	71GbnYoOaa8+NEIHQaHsLLruIbMPEKY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796798317;
+	s=arc-20220608; t=1796798318;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2D2WZcPEoSMWW+gb82nIVw/F4jPjWEn138vyrTJoM5M=;
-	b=P98dhXPsel6PBEVJ7eSSqNTvZYFAs299cw9lkNQ6LqGKoX5v9MMYBqET7n6bzFNZckIH7q
-	a0Oj85Q4kU/v7F2lmdAJuEx4mkfQV+fl68sE5oRTWJ53rYHLWb8dazwnckBVkIRV/3LFax
-	R3wOXSYZq0heiPj76y+Cw/zKC4P4EEI=
+	bh=Fgx6/H83uJMES0Tt7FhnYcqvTfprP8DxSdzAeEArfMA=;
+	b=IsofdU5oebGNiHSNd5vBwMxHgNKGilqAoNdQVS0HLlWZsMUSVZdTofg9Q+QDtHIfWtNcFu
+	d8IgmmrmVtasswCKPnR7iUQMqRGHSnz0+rjSOHnj1Cb2zPvyiMUHemVO5rGkFzx//gtuel
+	ZVeleZq/bDaKxiJIIo9PMYJoh9YfmLQ=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L+NYeTPM;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O7smudx0;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2C5D961B59;
+	by sea.source.kernel.org (Postfix) with ESMTP id EB33E4524A;
 	Wed,  9 Dec 2026 06:38:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F81A1F00936;
-	Wed,  9 Dec 2026 06:38:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5554D1F0092B;
+	Wed,  9 Dec 2026 06:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798316;
-	bh=2D2WZcPEoSMWW+gb82nIVw/F4jPjWEn138vyrTJoM5M=;
+	s=k20260515; t=1796798317;
+	bh=Fgx6/H83uJMES0Tt7FhnYcqvTfprP8DxSdzAeEArfMA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L+NYeTPMCfPlO9cHh7p66+lFZsHjJmKyp8FpSE0uWSMzXjabYx0ZkZy0/AegvLLpy
-	 bYjjO6ROTM2/nonfSZtVPCOasJ0MOVCBsfBGKvqS1a6rgslaWyAE0q6mTRSOFQdNdM
-	 ZItA518ffeGaGDVodS6F92NIkIl5Pmj5mmk+XHrm70gwrBLcSmETJYu9gPccgnJc4e
-	 RG6FbD+hmJUnPxsnixl+BQsXpfAy7KgoD1hVsN0LTGNPUIMOicXZakOet7NJdy0axC
-	 9rg/3d0DkWYcZgnoakxoMia+ALhYVY2vOaxABp//Zsu7GMxYw3p0LVUhUdcWWgVyKT
-	 AsSmzReHZiQpg==
-Message-ID: <sashiko-outbox-258144@kernel.org>
+	b=O7smudx07mGpAkXT1JIPNonlp+Vq60cLvdSpS9uwi1aiauwqZfV22pC5Svsz9dpkF
+	 HzjjojdFHOJsN+DsyAMmzHJlUv4+8rwO+gRJ61j1C5QvHzzhF+qctBZRV/cTuBL2QI
+	 kcO2P0HAAUL/lNZNHyAkr970i56ZWJGv0zoKSXq91iFG6bWBgKtwhUYWYZuNbMzYWq
+	 FgLZ7HNoZ/CcorV0xGTsZA3BRCa658XdyWLabpDGOEmpUllSNqOYC7mTkbhyZSzJ3H
+	 dS8K1V7yiH6gFjPKi9d1cPbmC83zq5BsAdEnYCHZdQHD482NyNA08cyDna5LYE9Iid
+	 H/T93EsyrGrEA==
+Message-ID: <sashiko-outbox-258145@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 7/8] mm: zswap: Refactor and optimize
- zswap_store_pages() batch operations
+Subject: Re: [PATCH v6 8/8] mm: zswap: Batched zswap_compress() for storing
+ large folios in batches
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
 Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-In-Reply-To: <20261208063714.20814-8-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261208063714.20814-9-kanchanapsridhar2026@gmail.com>
 References: <20261208063714.20814-1-kanchanapsridhar2026@gmail.com>
- <20261208063714.20814-8-kanchanapsridhar2026@gmail.com>
+ <20261208063714.20814-9-kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:38:35 +0000
+Date: Wed, 09 Dec 2026 06:38:37 +0000
+X-Stat-Signature: r5c96ef6pmz56buxra7xgodez3dp8pjw
 X-Rspam-User:
-X-Rspamd-Queue-Id: 918041A000B
-X-Rspamd-Server: rspam03
-X-Stat-Signature: s7fq99jrydhhp7qb78tn1sruy1smnrmd
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796798317-761744
-X-HE-Meta: U2FsdGVkX1/NJP0082U0cF1DGGxXjR5oQ7v1H3RKOT+X0+enq16EnmuxCjEYIRJcdhoV54UlJL6SXtz0Zvsbs4/dRqesDh4JKpYIeh/xDO8/JqObBdgENeADXV3YcBkjAxT9JySX4P5E+4DiOe9CNBZXXjQaIu/ArRZEzO780GCVP0HpJB+A94M3f1OAZxSqO/PQYHXNDyEq6jo/6BnKGs8JxymvMiBhCNNqhw7GUW6KvSQoJ7uHjttL3OfLBoKJdhnbK+LzKQmp6AatV7ZLUkx+j1gXThKow/vnhLiEp6PxHti3QXhwpcXkD5pD9GJEnoe/WMQcJPCBamo1J6J2WWqdYScafE/Y4jHKTxfpl0wjb/bcjVhqn4zuRFfvt3pWHp2wK7YtFrnwOs/hR1xGEoB4VK+SAk8jOq2DZtMwId5zSr+wzfx3zDd56JcSxyLBJlBXY9VIpK4DmFdA/5fSaeFL13p0Vt4UmokG3zWBLuw7CRqHrfYOXoUoE7Y/JZsc3nkw+1QFR/bxsMtSfLzDCZDSQ+X9vefdWWF67fRAbGK5vpVB4MvjtMwQiP31SYbvMoSAbhPWip9WdY3AqhglE4wDLabywOnjrDVcWxPnlPoGIjrlsqq531vPmcnTE/+tsZKGnqkhDCFn44Bm5jKzmwPy9B5GPB2pNiW7qFjd6MJJPAhgymevholLUQ5HI8ggrkhvgJfJJLGhhgcFBIlH9qXzAMdBVz7MKdb1eX5uAbyhon4gjSf+nGfb1Pi75u6P2wy7FytvvKmi1rx9RYoVsYgF9d1V6ZXbjYQqL7iFhC2ypKe11tmzpp0lMoZyPC9e4I8nm2ad8IfyQFLfYFZ8PUmy93+/w3fmXBM7Pj97Fh+NIX9AQlWAUn6V16d2vGUwUHmJOQf0LnlzXomKpxjJJMxdRdP2H+MKCrMcBryaWauKb51G1tnNQe+RnD0ZNhGy1hclMuNSIshDp79tz9y
- uBxVNLPo
- 1lzVncKaYzRTtykDv7sGeBeC2wKLB2QdrmBVrbcy8gyqqjFPtnmjdmc6B4scJCMvS8LoGMbphwCISDQY6GU3F+eAeRrILzKLwVwgdyvagTz8D7QTZrVq2uLZoOWzFWg9wBC8RKWe+PU1QWYpnjk8EGTTnJrB668lgpeVeXEyCzOD8H5yLULqnedhbkhcgnnxV0iQyhhlzZV0ZmI9hdVXrAPn1rT6Jlp71Mn5Asq+Xsh6ssbacJs2GAfAMmINJVFmDqrHKAwX/iF1FfNLz8tTXNcNwOpWr5Dn1B8NrvOfFAqTU3OUXxT2PO2uCoz/bmYM8xePNtzLzvxIFTmV2uKkZadbjDsI4j68yM1UcF+tejaMw3c4Y9SlsHakx7UAl3HtDN6qI+vO0KggYDy0wdwI123vyCr5BIOT6XwLEA0lJ26CNgsaucNDMaEt8n1399U3l26bnVcfXM6oOht8xSqHi4dFciR8QZhmOHx1PMSbMhelsDo/9DFb3WGv/aO7jHcu9b0ac4YDReTKg0b7qkBLGL4UpTfzdtm2/WUV7UAADmQQ3F8M0hrbfx9IrvoCcCWlVtU0/doQaBXmm4OPIzUr7dM63hIWG3arB7fembIqitI40QyMB02QCyFIo3lkjY5aHVa5DYGQOwuWVVRhWMqOg9FeIS9gGEFNi029H+UXx5u0aU32YCjeuNr9EiZjYkb1i2aFzya854uAiEXR4lre1ZYLUh2KkvQaN4dsc8DCl4PHcd1dYRdOUgZ7vGc+Pj6OgYTg3DsW+2RLZQYYn4WXfhZpzESAySTw+sKfwK8+9QltqUvodVCy1MaMQLA2zNrDaeahqg0c22mwIpihT7viO8nglDA6y3qEcDqeghrpCjHyz8+A=
+X-Rspamd-Queue-Id: 995AAC000C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796798318-425221
+X-HE-Meta: U2FsdGVkX18QA8Jwg/ThR5FaWvYldxEXEJRRUNfTFWU9D58nhjGrOMtDxT3E9Fr+o44tWgw4N2io2eo8ULQ01SAJthJpBqKi4LEaDDM8sm4VqAWWYMKovJvdIovc4Rn0Oa8Ja970HTsPMq28yCDvTT85kMMdBviPRpHfvEFRNJDjb8iY/Bc/lYlNyaG0Zk5alZOIgdfhUurwiypMKkDaxr7IX+Y9bXWe89bO8uhlsMTuIiORqbvCfHwLPZ745oNebiE7V3qZJf1C8k4ZxuzsFsyNb6/s+wnLaDnL16iBaAjgIWxfaHZMIg3WcN3p0g5Xg//bet14MlAa0WzfhGAAhw9VXyr2z6tjOqLHz2YpSFTMQ6PFrnLiB/aMgBXILRT6W3T78J/8R20i9ml+a5UHd10R+cFa5Pqur6lbh90rLW+23urHT3l7IxbPFMT1BdX8LvGP02d1Eqiscx39rl8TQMUO31wmNR9L7P+zdzxeC50pbeoEFOXAejVaE/IOkFVAjTrnIEP3kGrGh+x6QST+CHXQgUNyGzpqlaEHESh2ZiQAo2hS1VMywQOiMrzOEk/goj0Q+fOhCeQZhZca+ZDt9IzzGqDkMzZYYs5sIgRsU86eEjoQZpXvZQZejGR8yg7XbkAK2NPGkhJ0DcP/nBWrhp5oNm9q+eaZo5BCIfhUXNgzDPua4pvVthCf4BeiZPVZSgxJqAImMcajOPuFvo3tqgZxh2kFXYtwChcA7V0CiYiCNWlcOIZ7G6d5fTmVh6yCfxOyLpbEg3iuR3HzYl8F76i7FmsRfr8g0opD1Bp0XEB9ODVCJVyy5tiAocJBOr/M5jq4BrqKsJUNsVTktj2KK6BA+xuvMZJSkQBlJxBplOBDnw0YzkQKk8BiB0d8RrcjveDd5w5CFLq8egnqvnJZxAyrsgbaF72Y0FoZgjG5d0hmrbXJzeo0M+G1viK2xiLTb5fEr1MXDcDMyHM48uk
+ DbnzFPf/
+ w21cwWBFeOXOwMP2urxbnPl8P/mh/Us9pstgvbSAvRRE92+8Me5KRQC4Co10tB7BZcxitjjTjuxxfUArjCKt/A8SEPeshhi2U+FaPGIktgcCicxCD5A7iGyKZ+YrA53chTE3nHBay8Hi0Bjcwaq4EbXyiSw0TP2ph/hTo94cAWcWNQOWchUc6HzRDmROPNi7pdcSe4XeAYxh5y+dQFCqsKETZltG9whdEGvmr1iDbiYoRzWPVmcl8tOjcONE2oJtF/0H/mRbueDNJZjIZsCICcz3DGSeuuVTISA8ki4Kg6TCllNxGH5Cadth9gqTVyo1YtSRpyyeRs17OHt6qdpjC/jhiAzsagGlCK4eMuw7CyrsMS4jH6b4bYLYrVtOy/YM2v3HsGmx+yoYrTo8Mz8RdRbLe5seSX1i4HkDJBOWpT7oagOZN1qG8dO+J9Vhg+wS/CSFn17IAJWDpam5iVIjTs/rXMmSvNpFYOqHUDTFUxa2U5P8ptPFYSYaQh5Zwt/rMlv2sKsYvCO//cl/Z5F4Q7Xw9dxatR9iyguWD/LU6aYi+s8548YPnZzJJUyF5RqeSO43OIWvOrXgYtlXNOYeG/wqY14Dw0fGGBHomnKRU+HSvpkvDIDFEceCK1UVGL3puP2EJsr324W7Mznh5eocihJO3r+g8KRMkvp9opGyRq8uoPycstrRNQHeYECcG9b/eE+M33OGthKGD6eJV1+1rXRov7d6kjwGBvFOGubMM3D/Q7Fvb3Vh3NFZLIDpDiqd9CGUehEz6caVTSBQslqyM/pxL98qQ/58zqEpKKNHEbPxB84k6gtK2AhCSeJkgt3oTeub4Xjs3bHY7iuIsz3jCupz1290dK4qpuJEuz1T3iEuQWh8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,97 +96,103 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: zswap: split ref/charge batching and drop
-  zswap_store_pages() refactor
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] mm: zswap: missing linux/prefetch.h include for prefetchw()
+- [Medium] mm: zswap: remote-NUMA sg_table allocation in
+  zswap_cpu_comp_prepare()
+- [Low] mm: zswap: zswap_compress() omits requested folio
+  writeback-enabled helper
 --
 
-commit 21438796d31b31c51835dbd1f93c323fc490a31f
+commit 8af78480129b53be4ef74bc60da1544e43166b94
 Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 
-mm: zswap: Refactor and optimize zswap_store_pages() batch operations
+mm: zswap: Batched zswap_compress() for storing large folios in batches
 
-This commit splits zswap_store_pages() into zswap_init_entries() and
-zswap_tree_stores(), and batches pool and objcg reference acquisition,
-objcg zswap charging via obj_cgroup_charge_zswap_many(), and zswap atomic
-counter updates across a page batch.
+This commit converts zswap_compress() to compress pages in batches using
+per-CPU scatterlists statically mapped to the destination buffers, and
+adds zswap_update_entries() to store the compressed batch into zsmalloc.
 
 > diff --git a/mm/zswap.c b/mm/zswap.c
-> index 175fa5b016b16..e6af4c483f3ec 100644
+> index e6af4c483f3ec..d5824e10b0b58 100644
 > --- a/mm/zswap.c
 > +++ b/mm/zswap.c
 
 [ ... ]
 
-> @@ -1603,55 +1603,58 @@ static void shrink_worker(struct work_struct *w)
->  * main API
->  **********************************/
+> @@ -946,6 +975,26 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, =
+struct hlist_node *node)
+>  		}
+>  	}
 > =20
-> +/* Functions called by zswap_store(), that operate on batches of pages. =
-*/
-> +
->  /*
-> - * Store multiple pages in @zc->folio, starting from the page at index @=
-start up
-> - * to the page at index @end-1.
-> + * zswap_init_entries() co-locates most of the zswap entry fields' setup=
- under
-> + * the assumption that all phases of store processing will succeed.
->   */
-> -static bool zswap_store_pages(struct zswap_store_context *zc,
-> -			      unsigned long start,
-> -			      unsigned long end,
-> -			      struct zswap_pool *pool,
-> -			      struct obj_cgroup *objcg)
-> +static inline void zswap_init_entries(struct zswap_store_context *zc,
-> +				      struct zswap_pool *pool,
-> +				      struct obj_cgroup *objcg)
-
-[ ... ]
-
-> +static bool zswap_tree_stores(struct zswap_store_context *zc,
-> +			      struct zswap_pool *pool,
-> +			      struct obj_cgroup *objcg)
-> +{
-> +	u8 i, store_fail_idx =3D 0, nr_incomp =3D 0;
-> +	size_t total_batch_comp_length =3D 0;
-> +	struct zswap_entry *old, *entry;
-> =20
->  	for (i =3D 0; i < zc->nr_pages; ++i) {
-> -		struct zswap_entry *old, *entry =3D zc->entries[i];
-> +		entry =3D zc->entries[i];
-> =20
->  		old =3D xa_store(swap_zswap_tree(entry->swpentry),
->  			       swp_offset(entry->swpentry),
-
-[ ... ]
-
-> +	zswap_pool_get_many(pool, zc->nr_pages);
-> +	if (objcg) {
-> +		obj_cgroup_get_many(objcg, zc->nr_pages);
-> +		obj_cgroup_charge_zswap_many(objcg, total_batch_comp_length,
-> +					     zc->nr_pages, nr_incomp);
+> +	acomp_ctx->comp.sg_table =3D kmalloc(sizeof(*acomp_ctx->comp.sg_table),
+> +					   GFP_KERNEL);
+> +	if (!acomp_ctx->comp.sg_table) {
+> +		ret =3D -ENOMEM;
+> +		goto req_fail;
 > +	}
-> +	atomic_long_add(zc->nr_pages, &zswap_stored_pages);
-> +	if (unlikely(nr_incomp))
-> +		atomic_long_add(nr_incomp, &zswap_stored_incompressible_pages);
+> +
+> +	if (sg_alloc_table(acomp_ctx->comp.sg_table, ZSWAP_MAX_BATCH_SIZE,
+> +			   GFP_KERNEL)) {
+> +		ret =3D -ENOMEM;
+> +		goto req_fail;
+> +	}
+
+[Severity: Medium]
+Should sg_table and its scatterlist array be allocated on nid rather than
+on the pool-creator's NUMA node?
+
+CPUHP_MM_ZSWP_POOL_PREPARE runs on the pool-creator CPU for every present
+CPU, and unlike kmalloc_node() right above, kmalloc() and sg_alloc_table()
+do not take nid.  CPUs on other NUMA nodes will therefore read and dirty
+remote memory in zswap_compress() and zswap_update_entries() on each batch.
+
+Back-to-back sg_alloc_table() calls can also place adjacent CPUs' 4-entry
+sgl arrays in the same cacheline (in kmalloc-96 on 64-bit architectures
+without CONFIG_NEED_SG_DMA_LENGTH, or kmalloc-128 on s390x), causing false
+sharing under concurrent compression.
+
+Embedding struct scatterlist sgl[ZSWAP_MAX_BATCH_SIZE] directly in per-CPU
+struct zswap_comp_ctx and initializing it with sg_init_table() would avoid
+the remote-NUMA allocations, false sharing, and extra pointer indirection.
+
+[ ... ]
+
+> +	/* Caller should ensure that each dst sg->length is > 0. */
+> +	for_each_sg(zc->comp_ctx->sg_table->sgl, sg, zc->nr_pages, batch_iter) {
+> +		entry =3D zc->entries[batch_iter];
+> +		dlen =3D sg->length;
+> +
+> +		prefetchw(entry);
+
+[Severity: High]
+Does mm/zswap.c need to include linux/prefetch.h for prefetchw() in
+zswap_update_entries()?
+
+Architectures that do not define prefetchw() in asm/processor.h, such as
+s390 (where defconfig enables CONFIG_ZSWAP=3Dy) and m68k, rely on the
+fallback in linux/prefetch.h, which is not pulled in by mm/zswap.c.
+Without it, the build fails with an implicit declaration of prefetchw().
+
+[ ... ]
+
+> +			if (dlen < 0) {
+> +				if (!zc->wb_enabled) {
+> +					rcu_read_lock();
+> +					zc->wb_enabled =3D mem_cgroup_zswap_writeback_enabled(folio_memcg(z=
+c->folio));
+> +					rcu_read_unlock();
 
 [Severity: Low]
-As reported by Yosry Ahmed on v5 [1], should the objcg charging/referencing
-and pool reference batching be split into separate patches with incremental
-benchmark numbers, and the rest of the zswap_store_pages() refactoring
-dropped?
+As reported by Yosry Ahmed on v5 [1], should this open-coded RCU read lock
+around mem_cgroup_zswap_writeback_enabled(folio_memcg(zc->folio)) use a
+folio-taking helper covering both zswap_compress() and swap_writeout() in
+mm/page_io.c?
 
-zswap_tree_stores() still calls xa_store() per entry rather than holding the
-xarray lock once for the batch.  Bundling zswap_init_entries() and
-zswap_tree_stores() with pool/objcg reference and charge batching also leav=
-es
-those optimizations without incremental benchmark numbers.
-
-[1] https://lore.kernel.org/r/axcHGVsHU-iawF6f@google.com
+[1] https://lore.kernel.org/r/axb9yK62wSqItol1@google.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208063714.2081=
-4-1-kanchanapsridhar2026@gmail.com?part=3D7
+4-1-kanchanapsridhar2026@gmail.com?part=3D8
 
