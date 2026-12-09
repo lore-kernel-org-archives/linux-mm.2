@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7BCCA606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:27:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23D03606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 09:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TCYeRCFO
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Q8zWqX3a
 Received: by kanga.kvack.org (Postfix)
-	id 6B2186B05D0; Wed,  9 Dec 2026 04:27:02 -0500 (EST)
+	id D69276B05D2; Wed,  9 Dec 2026 04:27:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 63C536B05D1; Wed,  9 Dec 2026 04:27:02 -0500 (EST)
+	id D40726B05D3; Wed,  9 Dec 2026 04:27:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 52BF66B05D2; Wed,  9 Dec 2026 04:27:02 -0500 (EST)
+	id C56846B05D4; Wed,  9 Dec 2026 04:27:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id EECC16B05D0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:27:01 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8634A80355
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A11876B05D2
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:27:03 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 355201A034D
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:27:03 +0000 (UTC)
+X-FDA: 85523915526.19.718C5A1
+Received: from mta1.migadu.com (out-26.mta1.migadu.com [95.215.58.26])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 45DE92000B
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:27:01 +0000 (UTC)
-X-FDA: 85523915442.20.1E35332
-Received: from mta1.migadu.com (out-24.mta1.migadu.com [95.215.58.24])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 962962000E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:26:59 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=TCYeRCFO;
-	spf=pass (imf03.hostedemail.com: domain of ye.liu@linux.dev designates 95.215.58.24 as permitted sender) smtp.mailfrom=ye.liu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Q8zWqX3a;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf31.hostedemail.com: domain of ye.liu@linux.dev designates 95.215.58.26 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796808419;
-	b=0HjGXj1Fh2kGNgFx1KLqOwQaaz8H/FfaJMU669nfJwv+1NC8Ser2gKscRqRntx4kZvaN/F
-	OITHgIHIV4tKZt+UJXBgiRs/Cz8Jrw+z9NiSDoAINZ7Pjp0Sn229Rl0680PdMuE7u3tPuy
-	Yasv1wgUpDsVyXW6G99aMb+tPnlIcBQ=
+	t=1796808421;
+	b=dC6WhCpw/vQitngDfNjSV2+1ztp9x4NtfM37ttKnSs1dXd6Jk+LrstKbbVtczyAMp7OCri
+	GFC9CJMdrx3AnHse9xLlSeYYetmMWkG9gEj3ekfJmOdyjO67cqG85Hsq6SPqJ6XqsZTE+U
+	uycCzzYADsLunnU4l1wsEDi3ciLzNSs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796808419;
+	s=arc-20220608; t=1796808421;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Zrpo2EGaSv36BfqehAarRD5/aHW2rjNq1ie4Ri1vLEc=;
-	b=HROi9OQS/8qZb/EX6fReQm3mTIDmaFXQyOZGvX4gDtnw86w+bHVSim9BZvCZapTfFHDfrt
-	DObhPDp1uklHJG6tNHUns7oUgph57+EPbUPIEvypFbRdYaML89SpSU/VI3IXPPWsuH04S7
-	WvCB0z21NXO16VlblDzRX99PvVwcI3k=
+	bh=iGDtjkxxrhSKIrP2/eMnUYtImufJN9I4hcw8PRBwpNw=;
+	b=y1aweRsboqr1dAXxWs9rYlB6ilHqb+CmgQyl0by4NX5yVmWHT9670aT63g5ayXfFoLu2JF
+	/oc0AqcFPjbnI20nfrJ+fwkHqOG1hjka1R0FE9CdlcjxBEcL8gSLC349HNr5mxRZCPqxKj
+	Ppm40cd8aQKzGhZi4g+zW5jWe+3o3EM=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=TCYeRCFO;
-	spf=pass (imf03.hostedemail.com: domain of ye.liu@linux.dev designates 95.215.58.24 as permitted sender) smtp.mailfrom=ye.liu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Q8zWqX3a;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf31.hostedemail.com: domain of ye.liu@linux.dev designates 95.215.58.26 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=0y579xgGz7+ALEaSStEWCaJhbZUyl313k8VXms61E9A=;
+DKIM-Signature: a=rsa-sha256; bh=EaQwDQupCJ/ngsaChaZRPlqRWrPwnNZPfli+xGJW9kM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796808418; v=1; x=1797413218;
- b=TCYeRCFOnxtL8gAt4kDNh1VYeZ8pB5aMOFV/47bgWFDJv77iqxGQjwu84OWn7M2Cdj41Pz+y
- f2NOOqds+GD16NkrYgkBQKmcl6MJHr0CYrBv2DWcoYsgqkskCSFKsNwAnbiljd9c+Qc1MNinDs0
- 2marYQ7/QaLbsD0Q0P3kljcM=
+ t=1796808420; v=1; x=1797413220;
+ b=Q8zWqX3aix2rSUTIU8yzEbX6/Cyk9dBc4w3+t5tkk+i/E4uUg2u16TWKPcOG2YX2KCQYQoOw
+ BckypQLbwG/Ar5uf6fgXPC3YQ1ZqEOWALcvMCvatymZrws3ImbwJrWWrWRmQlCAD5fKFRmK6XzH
+ OcNAsQ29W14AT6dAF9Cds+/A=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 1824e61bc345a3cb;
-	Wed, 09 Dec 2026 09:26:58 +0000
-X-Mizu-Trace-ID: 1824e61bc345a3cb
+Received: by smtp.migadu.com with ESMTPS id c201a7b882f89a2f;
+	Wed, 09 Dec 2026 09:26:59 +0000
+X-Mizu-Trace-ID: c201a7b882f89a2f
 X-Migadu-Flow: FLOW_OUT
 From: Ye Liu <ye.liu@linux.dev>
-Date: Wed, 09 Dec 2026 17:26:46 +0800
-Subject: [PATCH v2 6/8] mm/vmalloc: report node count when falling back to
- a single node
+Date: Wed, 09 Dec 2026 17:26:47 +0800
+Subject: [PATCH v2 7/8] mm/vmalloc: drop the double negation in
+ vmap_insert_free_area()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-vmalloc_cleanup_1-v2-6-268ff3a99df7@linux.dev>
+Message-Id: <20261209-vmalloc_cleanup_1-v2-7-268ff3a99df7@linux.dev>
 References: <20261209-vmalloc_cleanup_1-v2-0-268ff3a99df7@linux.dev>
 In-Reply-To: <20261209-vmalloc_cleanup_1-v2-0-268ff3a99df7@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -75,18 +75,18 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, Ye Liu <ye.liu@linux.dev>, 
  Ye Liu <liuye@kylinos.cn>
 X-Mailer: b4 0.14.3
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 962962000E
-X-Stat-Signature: 5fak4f1pthakyxgzaz1hrsje3kcbwq4z
+X-Stat-Signature: im1apqzahgicatusi7p1jgrxrf469bsm
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796808419-832467
-X-HE-Meta: U2FsdGVkX186PDIogzfyJwiHnEkI/FLTa2ZgP4lFanGJHgdml7bVQR5GZbvLGlot0wuXv5GAyRR5gd9z8cXgEqf4JL6gVmBVJiv0Lj3Fx80Q3iM+yO0AKsDuIwSxQAhkSn+EsEPR+1I1x+w1B9Srg89z0GUUsBukrE36OjA2xSZMTUu9BUXGROq6TeoRg68WubgQO9q2TAK43xUB/E8KXe/BHNbq+5p1AguqVPbuQX91EJSzUrPwpN5YFG/3autGSc08w2DksAtLhI7sBUhVOnqwpR2khZmhKzMTfmIWQs3eETArYs61CeqIm2QpZ/ccqSCqPJdsNQeAHanY9trx91oi1r2U3HeBqxKvX8tsXwDIh1zB8LKQRLOzuJ92VyzRWjOyQ7ij2hO02z6j5ugHFZ55eukGFo8oYwwaIcqkvP+RfAMd5I8bVtNmepW3+9gdd8td14Sfq/KJmF6WRWuu8BRtIg1yti0nuDtOBlzAV/210jZ2ShYb4wCHsNttqdRVtDZcIgM1Qf3MbKKQTlQY/JZF05rRekcYHKxBYmfz0v6Ns8S/6ZJ1stx8lqlnO+RBVrmw1k82i/8Sl2sRhxkUirAJ9ueUBILWZ/i2ySnBAwrVwWaPW31itnHsI89Mga6KJJvAgPPqDK4vnDEbcrs0h5NxM4rYtDtyCty2AM8taTCJuIJXKUg+pOJ7oWMPXOWWVfJNdUb+sHYuvaeYrAHu64Z9O9zL/LsT2EAkcJZ1AjZNPaNCRn8BHA19DVumjzETbyoqADcIHbpo6zAY0DDUh90q8jixBQD/HPOwi98GVKGqdpa+b4F6vscu5QM/yR+fy9D3klU2hzVla6F4QXFLP66K3lpiK6UZcO7wg6iPUtd6Or+iyXd3vLWCsfy2gL0GhbbwRBTUD6DRM33aJFCbESnGsTSMn0UFsl+lgTFRa+pOZieWyhj9Wgxg/p0gxMPbFSLQTB1tAyvTSAZqTT+
- LPeS++82
- MZeJRiPoBIrYK55zEVxWWfmRe8jynEm9NtVG3O6TF5a8WPguU+pyYV+IskJ4JJBStVta5Sa3cZaRn21HInpZwou2og2AavG5hoZorx7zH14RMyLkxxXRgkB9UXPu0ti4iICVYH+NanwBFKW7/NQTIg/RjZEOPCG0d2ITYY9Ea3pMmQ7yp9WnTMXlFE8EuJf/z7L/7/LdXLZ2HqSs3GdlBZ164NeECf2OapGGPuuLz62j9s5krvV4p25/deujwrjIe2wrYZb4NvL6xf3Qae3jslneyPEiZt1PaNF+SiNCDQkmEXpTDHHLCFZ2lexqMamQ4eqNDaSxb4kkSUgEZjSzaF+RhIRP5VbVnVvr3ozh6SfSk1BnpKYcrMCg64gWNlFoP4ye43IZM06m4OSdogAmssap9W/7MnCXJy8xhROnuPAthzqPi5Xxmgb8Y3KEnxA0eYvpP4xwMZkCpWczKoWmtvSdjvyp/7Mx8wTKuUJuVpoIKJ9z5VeEnBX7gCQ==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 45DE92000B
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796808421-281086
+X-HE-Meta: U2FsdGVkX1/wv01MzBAQecPSdTn6NK8id5xw4U3FLbQk3NxrRbTbJXtHymyHKkJry3uhuvalK+t/YhSXNA0tVuEyP2vPGlyysevOxXMnd01JWjW/zk4SfBT+tsareUMxrX+XscjmVptxrwny2RRxtOjU5UktOXdF07bm75Kv60dBjQOnU5G9xi0eIy9xpajqFC7bz/bGM1sf9hNLP4omT+FKUu25VXhtHad0jeVTpupLsDWb5LYijAi2nBBT4gyl9H5sCPkuWv7whS6l4vcsOqFDtikCsZao3zf5/XMMr3oEMXH+XzQZJn05TufeQb/SC8TXeWkWRmpqm+Q2ngbcBiuhs7e77jnhRaoQh1Fy1U/NGmGTC5mBBvUl/7vnSjWlb/5bsJjVjfbsM+BcWzzwFCTiqvq8gIsI4xBlBMLBazcEYHHX/ONsiLuIZAr+1VmfekVWTX5tef8aNfaMxTRxOCIfYZDFGevutiBGrKwzdPJCWmod8ZorqgSEzx9fyskyla5DPZ/T8u3iiWAsfOtNKcLz4EYxqcTlJBZHwVGNc5/wrNZxiMIh6DT8IHCFdnhyvkXK7l1PGnPYxYhslrVFucTzYCCQXAxaBpi6cDQHVOjiOm2/fdaNPMy5tqWpmdzDyVoZmHHst12N0shsSJ+UiQ83HU+AKj5rqNmHmxF+LJC8kiZjGhnjPZ5BqEuy8rxaNvq0HpcEKaEgvt2tmwpIs1dMVHQZ476l0oXzu+6C6NSiWQ1kOEqPoiHC7K/mFE4KH42JgPQkyPS4Uqw/1LUz1EXO7E+1luIKAUZ8MxqIC870mUtBGWmi1SReWCDpfMNm2PEOghcqcTBcYhuBZjIH4iQa8m12XxT4IQzWbjZo1JleXH3J2eMjcWBv8FJQoz4WAhLzNMvq37PdHtiLZ4feps6cIYNVBn+6h6pX0eEqMbUKGaZXkApDBSBNvUfxqqztds/PW4SSpCs1X9sPllc
+ UL4w4CrF
+ 1xg2xq7IiR4aNYQkd3deApiFn50xWA+hzaS0+XK6uvlv34swLqkjNaPxbiLIKGkskbFpT+OxanXzpZRoBOhGiayQ7jZqtfs4k2BmE+nQGAZhDygSlt21EsADOFjtEQqbeXPxpLAXbHHFt9cHebWMS0iYxVIbE5XxkBYP7I2l2kUPV/rSVxVnFyZEbQjXFQL32tj/C8evyoR73tgqY2I2PfUQmcINQWCMFOj5pwtbc6u1Ntj4XY0nIiR0n3HdTmYn6cQi6hsFzFYJQZBdPSlqrZyV3nufMwvEyww7RJVSlFtiI7XYypaWBWXUcltoMXqDFi2Z4L5iErTKiX9sth89qqF96Tcu4lcnxf9JP4/VzKuA9EoVnNpT5Iw2DjZDGQA0Wh3kqKLytMVWFxd2nDOoNfUrUd80OU4PDw1UxYiJjEyqUKg42UvzH+fdUPY9ECnG4fAZsD2FNcN8b2IR7ZFayun/sjclyalSG6fqdf+nhZsKz5CqaIkWP1EpIvg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,30 +97,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ye Liu <liuye@kylinos.cn>
 
-When the multi-node array allocation fails, vmap_init_nodes() falls back
-to a single vmap node.  Report the requested node count and the fallback,
-and downgrade the message from error to warning since the kernel
-continues to function normally.
+Invert the WARN_ON_ONCE() check and return early to avoid the double
+negation.  No functional change.
 
-Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 Signed-off-by: Ye Liu <liuye@kylinos.cn>
 ---
- mm/vmalloc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/vmalloc.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index 5c2efe4b7a15..3d20f7907650 100644
+index 3d20f7907650..48b0395ba890 100644
 --- a/mm/vmalloc.c
 +++ b/mm/vmalloc.c
-@@ -5703,7 +5703,7 @@ static void vmap_init_nodes(void)
- 			nr_vmap_nodes = n;
- 			vmap_nodes = vn;
- 		} else {
--			pr_err("Failed to allocate an array. Disable a node layer\n");
-+			pr_warn("Failed to allocate %d vmap nodes, falling back to one node\n", n);
- 		}
- 	}
- #endif
+@@ -5640,13 +5640,14 @@ static void __init vmap_insert_free_area(unsigned long start, unsigned long end)
+ {
+ 	struct vmap_area *free = kmem_cache_zalloc(vmap_area_cachep, GFP_NOWAIT);
+ 
+-	if (!WARN_ON_ONCE(!free)) {
+-		free->va_start = start;
+-		free->va_end = end;
+-		insert_vmap_area_augment(free, NULL,
+-					 &free_vmap_area_root,
+-					 &free_vmap_area_list);
+-	}
++	if (WARN_ON_ONCE(!free))
++		return;
++
++	free->va_start = start;
++	free->va_end = end;
++	insert_vmap_area_augment(free, NULL,
++				 &free_vmap_area_root,
++				 &free_vmap_area_list);
+ }
+ 
+ static void __init vmap_init_free_space(void)
 
 -- 
 2.25.1
