@@ -1,90 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7534F606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 00:37:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62D31606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 00:43:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iZdVn4su
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A+EayVdc
 Received: by kanga.kvack.org (Postfix)
-	id 05CDA6B00EF; Tue,  8 Dec 2026 19:37:18 -0500 (EST)
+	id 524EE6B05B1; Tue,  8 Dec 2026 19:43:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 00E7C6B05B0; Tue,  8 Dec 2026 19:37:17 -0500 (EST)
+	id 4D5906B05B2; Tue,  8 Dec 2026 19:43:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E8CD66B05B1; Tue,  8 Dec 2026 19:37:17 -0500 (EST)
+	id 3C53C6B05B3; Tue,  8 Dec 2026 19:43:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 736326B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:37:17 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E6D37A7843
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 00:37:16 +0000 (UTC)
-X-FDA: 85522580472.05.1CFA1D5
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 24008180006
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 00:37:14 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=iZdVn4su;
-	spf=pass (imf06.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 07EAF6B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:43:09 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 12404A0270
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 00:43:09 +0000 (UTC)
+X-FDA: 85522595298.01.2A4897C
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 56C86120006
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 00:43:07 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=A+EayVdc;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf29.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.214.182 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796776635;
-	b=tn0uHpJp0fZDOJRSX3qeWBaQPNK2hpgTMmeCrJiRhWbaQdQ2xyuGQVyOCW9djWu/sKd8lh
-	CHO4qIKkBzzEQ+w5p63wd5LBklaonokZ8JO/oSFy//Y1teUSoJgvvQD2P3HO+T+63iRUke
-	6RKlAfMKAUmCYgOugWcMjU81QNq2fgM=
+	t=1796776987;
+	b=fLRIFw8VV50EzOpY2XbluW2wgATOxLapD+fOA9/id+ADdxedrotTrGoAWXnsly/Y/FvR9w
+	EafTDqqW7qCpaqxUROOUHZjIcvZa0RvD5LeKkItWbNcWu3ooTEboRHDxvKCAR79EJbCbN1
+	jCpPXW4suUzVn6u+dmDQGaxU/L9swBk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796776635;
+	s=arc-20220608; t=1796776987;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KxRa0pCK6xEE9y71VzZUmsV2smTYOM/MK2csQ/5y6MM=;
-	b=71269ei5SFjjl/lFq1RWYS2YZ+e7nQJHYWfTFlJpLpq/oJD2ugYJKYIAWWg3B6CgASKliT
-	E+wSjVFqPvCnmvLWDHiRsXFgG4bpE1Blo8T91NPd4+lzt47KfseaCJO1gO8wClFREp9o1f
-	AbSwjHFavhirwxxP2On6pNmsnWiEQA4=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=TiwTfhRmPjqDzJyz0sqWBub1252mHkBqIx1ApEdlpyI=;
+	b=D/+08IMyTCcSjI289Pu/FVXlMAwiJZFILY5ZiAHY7H5tkYDs95pQvGzjzVUFK44azNUBye
+	Z61KVxoplNelzmTLFo3qCmGvEGmqyKWN4DCrUUqGw3+GyT9mfrIamcYQd57u2DognJN6TO
+	UBUD/3PE1xG6+vs7XMsVUmvjrKJqeqw=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=iZdVn4su;
-	spf=pass (imf06.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7572A60E1B;
-	Wed,  9 Dec 2026 00:37:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF821F0092B;
-	Wed,  9 Dec 2026 00:37:13 +0000 (UTC)
+	imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=A+EayVdc;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf29.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.214.182 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0481b35c9so2796375ad.0
+        for <linux-mm@kvack.org>; Tue, 08 Dec 2026 16:43:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796776634;
-	bh=KxRa0pCK6xEE9y71VzZUmsV2smTYOM/MK2csQ/5y6MM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=iZdVn4suEHjhjN+VNbIoheeV2o+KXW+hk+fF5kmjqNbZTRx3eHFoxzC3KMLldwlIP
-	 Ne5GmzJtBXkPUUg2XwT6Y5fMHdlQpthLTkrqzoLDLeiZBfBO2q7Ggjm8mHbWTQBpr+
-	 9QD1FC34sahjvqOcnpFiWKY2h0/Z1TWZa6ntBYhs=
-Date: Tue, 8 Dec 2026 16:37:13 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Enze Li <enze.li@linux.dev>
-Cc: muchun.song@linux.dev, osalvador@suse.de, david@kernel.org,
- linux-mm@kvack.org, Enze Li <lienze@kylinos.cn>
-Subject: Re: [PATCH v2] mm/hugetlb: use account_new_hugetlb_folio() in
- add_hugetlb_folio()
-Message-Id: <20261208163713.224fbc6c28005e3de8d6bb93@linux-foundation.org>
-In-Reply-To: <20261128133954.87349-1-enze.li@linux.dev>
-References: <20261128133954.87349-1-enze.li@linux.dev>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796776986; x=1797381786; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TiwTfhRmPjqDzJyz0sqWBub1252mHkBqIx1ApEdlpyI=;
+        b=A+EayVdcp4fytnVNgc2clx2z0df9/au4HcfKZDNBi1z2bxGwHG7wWFsze3DmYcG878
+         oNuO2X4XohgJMeg0GIkU4/1qeKAOrFNcgXjftnHsY40UVH9CGXOHqmbbwIzdG1t9COsQ
+         d+IKOtBiGTMNKZz67VgjS6V53zu7zNCzlfLoQgkp4MvQjQ7OHQ168u5vr7BwZ9w/v2ZA
+         bKORyyCGhNptBgIDfykKIua814fMCaQbak6GbJwJtIAizYUAfQYuSgA29sdumzHDCbA9
+         i1kjkJQnKK/sRWB/X2sg8Y4FfTykAbqlqRw/1BmZBSXRT6+EGGNZAvJJpy+2I1YG740u
+         lmRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796776986; x=1797381786;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TiwTfhRmPjqDzJyz0sqWBub1252mHkBqIx1ApEdlpyI=;
+        b=lhf6PCLHk6VwAzjaYr3xk/q3UA6aT6H609uNFfnuwWVhabzs3QkVQmatXpg5H35xZk
+         WUbwf4ekzr1IZBUt+sbd6sn6gKXtb+Ux0rVq+mZaM2mRt5pxrsW5LqkXwQZl7dNI0YJ9
+         OGjETLyb2QrGyq90KffDOj/pG/2Pta768HjchDSfc4O4sOJpNyCKBYlDaNn1m1bPhP0p
+         xgRzjg3v0vp7BEu9oKoYh2VgNvkDNZ5BN6yuec6NRnWcgW2vtTCuH0TsBpmClMuy4F66
+         uC6tK+BAQnaI+D9I8zcJcd6cnXLXBJx+zxVj4g7zzIaQvajwnb6h1q2Fu559HUHLxxDd
+         HS9w==
+X-Forwarded-Encrypted: i=1; AL+hErGY/s7NTARoaixPC4czS7a45Y/WQhZOa7wRCGYVKbIEazwVDjX+CV1xGboTy5yK06oF4SSs3u9TaQ==@kvack.org
+X-Gm-Message-State: AB4q+uEmHbXpQUCBUDB4Nbq+EM6r0tM5G5VaRlYAcECJZTVGpcNLlX+A
+	f+CPtPspBuDKyTRMwdyLAWUoKrQbZMPWTYuv3V9fz+Cv4MWyVI3OA0RS
+X-Gm-Gg: AZFdTZfxUuLmk+LxmUgesQ1ggHZPYB4YwgmyF+GQeoX+DHeUlLV2q+5StxYQsUGX7Xa
+	OLPY6Si8Y4xRo3kADtYDz2qZ0x+8ZSV4tFY1ehT+fPRfSPw20nJ3ZV7WCUaQELgbHYd3ahN3Wp2
+	yPed1xCD+/RSHAKIrlyIjGh6lvKt7rBs56ABX2nFldcbr9uP21B2JR2WIrYD8z1RWwbdpVKK8fd
+	QjdRxzvQc4jtnztd4uM6gnD5Erq1CoA5+EnvKLEXy0OUMmaY2d8Io2WkcgBxP2EBhYj9xuPSSKF
+	/qNPBuA2+F14LT6C3jr5pPH3AcS6O4SCpZM9WFgEUz2wMXl0a6ZQGIzT0SLI1dws/rr69LLwmGT
+	LKruoJ13TNiumPqJpHFaVdADAZZcbCqDnSMzQu6U4Kha0LCWRhPmhrisg1QkD65JuQMQRsot+Au
+	mXQOm4+94EYzrTHJsb0UFhYLMzHnvVDpgPW2uq/aMzrUmD4qJu1QL0KC862fPuGMybtxmGKgYKN
+	t7Lf4l4l/RJ0sBMA+m52GwcW2okg9hyE3yvlXOxdAwoph1gy/VL70OI41VPty5vH1wMzXH+nGvY
+	HE/Y/L5Wpa3+oeW55HDsC7xT5Po9RTxye1i/81mfNuZc3XCTcUm0EimyL7VVVKLawlzb3OmRQ+U
+	=
+X-Received: by 2002:a17:903:184c:b0:2f1:5992:73ee with SMTP id d9443c01a7336-2f42c55ced3mr9438575ad.52.1796776985985;
+        Tue, 08 Dec 2026 16:43:05 -0800 (PST)
+Received: from NV-J4GCB44.nvidia.com ([203.18.50.8])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5708sm4114715ad.17.2026.12.08.16.43.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 16:43:05 -0800 (PST)
+From: Jianyue Wu <wujianyue000@gmail.com>
+To: muchun.song@linux.dev,
+	linux-mm@kvack.org
+Cc: osalvador@suse.de,
+	akpm@linux-foundation.org,
+	david@kernel.org,
+	Jianyue Wu <wujianyue000@gmail.com>
+Subject: [PATCH] mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
+Date: Wed,  9 Dec 2026 08:43:00 +0800
+Message-ID: <20261209004300.110088-1-wujianyue000@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 24008180006
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: j4gques4soy7jpjpqakuxh9sgqur4cbw
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796776634-261581
-X-HE-Meta: U2FsdGVkX19wsuxxomC6d92lERpDL7wW0cOfyzw8/YfbDuonqHW5M+wmoQSkfXMVnmon3qP8E9xL90CzTI4wBngYkwyts7xTn7SIb5PctRuRz8ABiHr9YT1kTF9H8SSl9ZDMdOowuFwe5RJqRUzqCrHcHjVTEtBJFqOuGI5THodWZ90i/BnvKCaOkn61r6TOPGAA8gcfh4b8WtO7SKDjMEVGtWPjD9JLmH2ZSATWxaMqcrJmVvQuhYWq3FvbG3Lf2nvF1YyX4FdjqOrhcvSxBitEoXk9qaoOMTYZPvFuujcAkf367q58Uef1ug9i0aobb5nK7Z6Qd/QPNIh3a5wrnSfvFsu1pFmxAo3ZqjW1f1lnk4GPcb+Xp7lKooNmQElS9KxY1OP3D8shJTBgoauXVoe7y43nT6bzSYx6JoJXYqRVUmcn4Pg/tEH21M4g0fNJi3TBqEXhaBHHW694aaTDRZDxyjer5FsD+YLKDPJbhKX1339iPTyG6Q/uxkD5/4U6c0otCsBuURdYlw82QwWnSPW7FPF6E8V2E6phaoFJe74gNk1113P6i5xZPr7Hh6+5TZmNJ4PsZf0WKwPJJ8upBzEbxYsRKBaEfLpFr8BfkjqZ9lSPYGfkELf8KUSN6nzNa3I2bfUfjAmhEHLAMUofwPy9Rk1aozXxBBF01/kX5D8tqmnNTjZ7kZk6vbyhjnO4dbZ+gX2ObtHCGbhS394dkhZPo3WGChJDJeFua/cBcYMfYX4IwvVIH1l4YNBUZZiUeusAIHBpyZa+kX0ne2AvheGR3ckdevzk5jD6DX+iNGKwlRgb28btUb+f6BzojDKDMAPLLplo+1GtK6RorwLan9p10p7z3xY0BqQTJfW2SLT7OKIT29UA/FAHy3V/AUWOlfv/z/tirQJrMu3vWQ65y95XE+gj5RoWVSTqhJIGKvOwiz+tpq6C8v+DLv1LdUcfutXwUH8btZzgC159mF9
- 4l/RHQDk
- KoO/NJAujkgSQDB+1XdpTwWzKm9mKNxMatWCADrA49UGFhpJ2bCOpkjIirOZ6OQ5NGCnTonL5Kgd40DJqjYMsyrXiE8yS2Ohu8tWBDqRzCS/rB+4iXE+6gko8wU+n+StnqmhCaFWpAn0ftK3e+CD9db9sl0FdJjnpxc0rf2mOWt6yn0sbj3eDkttjmqJyzx6POwUwV20BtUvsae72MPd8F67rzhkSD2JW6Ep2sxkGsOnQUoqYmQexy/4qAAjJpbkjGWhJ8qE1fOfOM9093s9yuCJAsVNBvUpDy+CJHwSakuRJ+SsM+ni/BOHw55VCu24inK6spMrMehnqEjUg/dTZ8ml1eEfbpbrstky/g5AI0bYU579AMbJeJq3dDgzzAcKXooPjh4aU2THz70v6Xx4zBxidCYwm21j7/iKpCNktc3TAP1AM5lcNbDChH7SY1PZej18BVt2+zFOequb8ntJE1sMkdIu2BFP2vmoxpRiI3W5dnfrg+aV0wURDnM7/l99XPgRjQesX8uMWa0D/oi7OMaeL2q2MdaV4FvLoHPvAv9Qw1p9/g75spebayxS3ZU7PdpOTGh3HV+VzNJ+8n9Ip/maIf0ZzUEfbL9LUeQyWQUFk0zQ4PXszTqCcZvcab6hkuZ3Dps++luVgHJQ=
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: kn8imx7xws85e8se3fg8k7n91kub6htk
+X-Rspamd-Queue-Id: 56C86120006
+X-HE-Tag: 1796776987-936014
+X-HE-Meta: U2FsdGVkX1+QNURud9AHthaUainrDKFZVnOHfwsNzpIAyfyJHsTfR6n+hegLB+JHn8fpXcbDGVLezjLP10l/nxXADwXWyqolYsWHaSsAOGBGg8t+DuNQ8gEqj1omJPy8n3idZPr5diL62MEhlExi4+RC3EM6yBgMNwGaPhO1Be7mWNkBmmRZhItQrwb3xz7Duczj8rM9j6VZWDZjqfrbMuPokpGh7A7lJwc4wyRY0ESTxO4bnGrPy+0Qc0yx8jZoIg9xTuW7fl/Mh6f7/ZvAAYbtwM1h1sxWogF3nMPh/0udPxkmYu4exP7z7cG9hXPy7LuvZCHm7U8VMRSZN0J8g3EEXokZ53aRJQHlwbc7ddIyLkHyePZupSDMCIGJJj5SD27ArQvneBC/Hy1IvRM75TkN7eivzxkdFQzK8ilCKQClA1vmx8nHZUXf8nBu4mWLz6YTa6N3DBtUUS7SLWoEUfxV0FOc77Nge+dOomdf+HfHe2BZ6Fx9TouEZPpGEve7HDpjpMgotcvs0mzlt+8zNW+PArsUZ24XL6hW8IfZxZi3cA8iL5TgJl+UrCwKP0d+pGCd/uYvb9VlXQV9nAR0Ha7TMulOz/8TPTWjDUESR0myD3lQyl2aW5sW6VXvPaXqv+RSi+DsbuLOuHhAiXcE9OUF6rpbFKhj4arqqXqiR+mv5ikDFWfATpMymdHa4TStWljv5tItuyVy9B+I9VYQn1vZ4MViWmEO6OE6W0tD702A2lLnJyzO9UKwc4PcPudesyqpcbmuO/qzdXn7nQsx8JushBWR8AMnuotutMVWTouE+ACP9al8S30lMef6sBHnbt2QpSobs7GyvLSKQWzTASUnNv3s15Gmm4E8kVJ6Nv2n3lv2CZ+VWvWRm62NA0zkLfDQlYIztAlTM/4TTHGxv41/bh5jeHnQEdON0NqlHnJ8Fmf0cBJxT9JH3z+TNiOzqa0U+NXW/LUVNZGqgJv
+ KfyX/wmI
+ l6rA8ZPaR4iqTocmkY5Dic3iRJVk4m9aps2Gb4aKtr6yvLvTGKcxCMQY48fckd5SkW2/FUjTp56+3yAgiXBd1iBl2BD3MLNVQzaIRFSKMNDh4se+7YM/C6uUFk3iTnrgc/atLdeJgpOXZlc9fy82drA1VnchY5K+d1j7+cKtCru6VP2jH6zGdh0OCTHscNIi0nHhlQKo25Tbj5wT+NedGVoijT01WFpWl9yezNKti5z8DX+RhZG8IfmdbxDQ8S4xXZfgfGOFChh4a5p+J+IJhZy1PrfdD8R3LS67Lsxoo/lq3IqehyXNO0Z7HC1JpcoPClSjpFvjseOU+5PdO2hWx8PxmFKIdncnOup/trqV2rP+DrIT9ArfD7tMxymqmYTT5RYQGrezgOrFhzRu2UvFaNPiOo9jQ2MLyrgGfnF6Fs3xaRFn3HKYhWJvTB02U70+zJsxwBcPWKjr+BVBr+bGyobMunTXiNWRMaWVDawKoFeunKDZeMnSo7ff4ogz1VFZaBXwY7+9cR//S5IESSV0lXaItJJ4BRxw0/Eu82Sz31hZFUMvM8VT/hFhRrlw632SX66i56KRfyXMHfGNuvqRDJp5aWTxQ2ag8IYPsJmLoloHGm6gwVs3WaCYvZ9+6vACix1uwbZmJJJoZ3v1EZSfDamRfrcSMphqHn3RLXz/dya0EtM63VaHWRlBOOqgPQiTXztQ8bdvW160qzOYw2nmUqrZQWVX/Ah3lZhWg+PsjAA5R3zIHjNdrK6Yvv7VoB1DIhgNUVk4dlIQEi+4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,116 +124,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 21:39:54 +0800 Enze Li <enze.li@linux.dev> wrote:
+Based on akpm/mm-unstable 6e0881316159.
 
-> From: Enze Li <lienze@kylinos.cn>
-> 
-> Every other place that accounts a new huge page already calls
-> account_new_hugetlb_folio(), and add_hugetlb_folio() was the odd one
-> out, still open-coding the same two increments.  Swap it over.
-> 
-> The helper is defined further down the file, so add a forward
-> declaration for it.
-> 
-> No functional change intended.
-> 
-> Reviewed-by: Muchun Song <muchun.song@linux.dev>
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
+When the reservation owner cannot allocate a CoW folio, it unmaps that
+folio from other private VMAs. It sets HPAGE_RESV_UNMAPPED on those VMAs
+so later faults return SIGBUS instead of silently replacing their data.
 
-Thanks.
+A VMA split copies vm_private_data before it takes the file rmap lock.
+If the owner unmaps a folio in that interval, it marks only the source
+VMA. The new VMA can cover the unmapped address without the flag.
 
-> --- a/mm/hugetlb.c
-> +++ b/mm/hugetlb.c
-> @@ -142,6 +142,7 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
->  				unsigned long end, struct folio *folio,
->  				zap_flags_t zap_flags);
->  static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
-> +static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio);
->  
->  static inline bool subpool_is_free(struct hugepage_subpool *spool)
->  {
+The same problem occurs when mremap() copies a VMA. The owner can unmap
+the source after the VMA copy but before the page-table move. The move
+then skips the empty source PTE and leaves the destination without the
+flag. A later fault can silently return a zeroed folio.
 
-I think it's better to just move the function when it makes sense to do
-so, So I queued the below.  It also zaps that redundant comment while
-in there.
+Copy HPAGE_RESV_UNMAPPED from the source VMA in hugetlb_split() and
+move_hugetlb_page_tables(). Both helpers hold the file rmap write lock,
+which also protects unmap_ref_private(). Copy the flag before completing
+the split or moving the PTEs. If the owner unmaps the folio later, it can
+find the destination mapping.
 
+Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
+Closes: https://sashiko.dev/bug/linux-b89ccaf3-004c-438f-993c-41b1dce2da11
+Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+---
+ mm/hugetlb.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-
-From: Enze Li <lienze@kylinos.cn>
-Subject: mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
-Date: Sat, 28 Nov 2026 21:39:54 +0800
-
-Every other place that accounts a new huge page already calls
-account_new_hugetlb_folio(), and add_hugetlb_folio() was the odd one out,
-still open-coding the same two increments.  Swap it over.
-
-No functional change intended.
-
-Link: https://patch.msgid.link/20261128133954.87349-1-enze.li@linux.dev
-Signed-off-by: Enze Li <lienze@kylinos.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-
- mm/hugetlb.c |   32 ++++++++++++++------------------
- 1 file changed, 14 insertions(+), 18 deletions(-)
-
---- a/mm/hugetlb.c~mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio
-+++ a/mm/hugetlb.c
-@@ -1251,6 +1251,19 @@ bool __vma_private_lock(struct vm_area_s
- 		is_vma_resv_set(vma, HPAGE_RESV_OWNER);
- }
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index a0f25fbb1a74..32277cafdad8 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -4982,6 +4982,14 @@ void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
+ 	vma_assert_write_locked(new);
+ 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
  
-+static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio)
-+{
-+	const int nid = folio_nid(folio);
++	/*
++	 * The reservation owner can unmap folios after vm_area_dup().
++	 * Copy the source VMA's flag while holding the file rmap lock.
++	 */
++	if (!(vma->vm_flags & VM_MAYSHARE) &&
++	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
++		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
 +
-+	lockdep_assert_held(&hugetlb_lock);
-+	h->nr_huge_pages++;
-+	h->nr_huge_pages_node[nid]++;
-+	if (folio_test_hugetlb_temporary(folio)) {
-+		h->temporary_huge_pages++;
-+		h->temporary_huge_pages_node[nid]++;
-+	}
-+}
-+
- void hugetlb_dup_vma_private(struct vm_area_struct *vma)
- {
- 	VM_WARN_ON_ONCE_VMA(!vma_is_hugetlb(vma), vma);
-@@ -1532,8 +1545,7 @@ void add_hugetlb_folio(struct hstate *h,
- 				BIT(HPG_cma)), folio);
- 
- 	INIT_LIST_HEAD(&folio->lru);
--	h->nr_huge_pages++;
--	h->nr_huge_pages_node[nid]++;
-+	account_new_hugetlb_folio(h, folio);
- 
- 	if (adjust_surplus) {
- 		h->surplus_huge_pages++;
-@@ -1902,22 +1914,6 @@ void free_huge_folio(struct folio *folio
- 		kfree(spool);
- }
- 
--/*
-- * Must be called with the hugetlb lock held
-- */
--static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio)
--{
--	const int nid = folio_nid(folio);
--
--	lockdep_assert_held(&hugetlb_lock);
--	h->nr_huge_pages++;
--	h->nr_huge_pages_node[nid]++;
--	if (folio_test_hugetlb_temporary(folio)) {
--		h->temporary_huge_pages++;
--		h->temporary_huge_pages_node[nid]++;
--	}
--}
--
- void init_new_hugetlb_folio(struct folio *folio)
- {
- 	__folio_set_hugetlb(folio);
-_
+ 	/* Shared PMDs require a hugetlb VMA lock. */
+ 	if (!__vma_shareable_lock(vma))
+ 		return;
+@@ -5364,6 +5372,10 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
+ 	/* Prevent race with file truncation */
+ 	hugetlb_vma_lock_write(vma);
+ 	i_mmap_lock_write(mapping);
++	/* Copy the source VMA's flag even if its PTEs are empty. */
++	if (!(vma->vm_flags & VM_MAYSHARE) &&
++	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
++		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
+ 	if (anon_vma)
+ 		anon_vma_lock_write(anon_vma);
+ 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
+
+base-commit: 6e088131615932d9434d443b97ec29084b5e96c5
+-- 
+2.43.0
 
 
