@@ -1,96 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4ADA606A684
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 15:25:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B2F0606A681
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 15:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyBgWTrX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7RGw8hy
 Received: by kanga.kvack.org (Postfix)
-	id 804E96B05B8; Wed,  9 Dec 2026 10:24:59 -0500 (EST)
+	id 685476B05B3; Wed,  9 Dec 2026 10:27:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7DD0C6B05B9; Wed,  9 Dec 2026 10:24:59 -0500 (EST)
+	id 65BE76B05B4; Wed,  9 Dec 2026 10:27:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 719AF6B05BA; Wed,  9 Dec 2026 10:24:59 -0500 (EST)
+	id 599166B05BA; Wed,  9 Dec 2026 10:27:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4D3AE6B05B8
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:24:59 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id CAD7C140317
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:24:53 +0000 (UTC)
-X-FDA: 85524817266.19.CDE7CFF
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 36E8B6B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 10:27:34 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id BAEE21C3BFF
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:27:33 +0000 (UTC)
+X-FDA: 85524823986.27.9EDCCF6
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 22649A000E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:24:51 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DyBgWTrX;
+	by imf13.hostedemail.com (Postfix) with ESMTP id 1741020007
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 15:27:31 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=H7RGw8hy;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796829892;
-	b=TckqxoSQPa3ABghPJ7nSLGpUKybMmAfwwk9d/av6Zz+NQj2BIufqKay0r39GnVYpwG00zj
-	i0WNPCBKHzUZANAjoHV533p4DfumK9UkY7roA0aQDphaebqjAXi2CkhzN++66PXoyb+r1K
-	7VWv67+M45F5GMkXkhoRuvEZ/HfzksQ=
+	t=1796830052;
+	b=y0r7+sjeuKQUJ+85itqDXWMSz5bohwezu1d7FmngX2CPwPTVDFp6HsRnla28V/9maipbWT
+	WR6Do6MvyR/5EP2VItuWg7ISDpIw8l3li4FLf4GHijWkhMUdQOkw1wxPgM3m4gm7BQ9vVi
+	3s6pgn6vGp+QINgSsErz6HUEA4pV2zA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796829892;
+	s=arc-20220608; t=1796830052;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7GVLvuR1MdpEGJdYCCRHEZKIA2QOL5cwh4EvGM6CIug=;
-	b=ZeWqIY93piEP4idVe528pe5co1hC3BZ9ZjH2zuM6yRdzEgYTpMEe56ShFgoisjrkBmC9uk
-	s2VaJCdRdgeVzPTQzbTfmt9O8DF2rIUlobOgkeGkEi5Fd+IZI8mKsmzXlp9ji0qAk/ljw2
-	qUG3fCH1bqRwELHeX8wgrwQMz72L1/Q=
+	bh=ZpjM5X/Hf/Q+kJvkZezNhST3L8E2jI8qlM+dMnVsF8Y=;
+	b=1D/hEYU+vOLROJnfZD0i3UV/5moArWYnJt/G98elNzuWdJau7mKnx5Q/f94NBu7PgyExqn
+	fluq3NUzw41IO/QB8kxC9dctxDB7Q95+Wy6SK7KQTgav4hDcruKBNcp5rVfmuqRC0HIFOE
+	sQvWH+5Ihm2HjoRpqer0NRU6vFXQD8M=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DyBgWTrX;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=H7RGw8hy;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A4A43605E2;
-	Wed,  9 Dec 2026 15:24:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D34921F0092B;
-	Wed,  9 Dec 2026 15:24:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 604BF60F8F;
+	Wed,  9 Dec 2026 15:27:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 082E31F00A10;
+	Wed,  9 Dec 2026 15:27:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829891;
-	bh=7GVLvuR1MdpEGJdYCCRHEZKIA2QOL5cwh4EvGM6CIug=;
+	s=k20260515; t=1796830051;
+	bh=ZpjM5X/Hf/Q+kJvkZezNhST3L8E2jI8qlM+dMnVsF8Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DyBgWTrXugZ4zrMtrXxu2cDKsVppL8e0g3xWnJJ0T9NBpFiXjoq9FlddyVbhdrmr8
-	 wbjS2VNQvdBXgsnwHFh5CVcI3ei41v5/3leye8/TF++VH5ClzhtuREj45EUrfjdAFc
-	 JPCgC7dqFwb1A5P6AL3HnZ0lOAapjRpjRfu89lCIdupTaweHByG63W1zcSHEROx94/
-	 1L1HBLwlvQe8A7H0ts29NEEirCjyNv5xU4xikEHmPogcbUbuKKmxwFNiGQeYnj/XGE
-	 DG1UM+4SvJ4zIoaDUQ0G5u5ZRW84qYSysxLfW7v/H2J2T/jwHm49O0piIPH2y/PW6s
-	 nmO3TwhelNFXA==
-Message-ID: <sashiko-outbox-259038@kernel.org>
+	b=H7RGw8hyr4tXfCsqq4HovQoXVazxt7frRqB+05FkK2stxvjExJnLjckNUhvPZWB5z
+	 x47XR67VgJFNBnYiK9kLCKNPg+PocJIk2l678eVFIYgt7NED8hLJlDbUNEyuALlexB
+	 efPRZJgotkJDxxK9Ahu7DG+VUTkZ2SgFDAonHjwoALQKgrt2iWW/NG3UEmlsuGE607
+	 b0uJarJuLZKyVUY0z//8iWGdHXhv/vhhW0W+5wIlDJs2FDJkUw1C89julM5YUZrYRU
+	 XmUCIqvitG2SI/HsJtQLvUCV9oWh4ll1Bo61gGQft2vuRm4zRLdzonvQ6nzXmJg6h5
+	 zx/Y6LBDcSddg==
+Message-ID: <sashiko-outbox-259046@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v3 12/26] selinux: revalidate inherited files before
- taking exec_update_lock
+Subject: Re: [PATCH RFC v3 13/26] apparmor: revalidate inherited files
+ before taking exec_update_lock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
  Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
  Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
  Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261209-work-exec-update_lock-v3-12-c581732d7247@kernel.org>
+In-Reply-To: <20261209-work-exec-update_lock-v3-13-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-12-c581732d7247@kernel.org>
+ <20261209-work-exec-update_lock-v3-13-c581732d7247@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:24:50 +0000
+Date: Wed, 09 Dec 2026 15:27:28 +0000
 X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 22649A000E
-X-Stat-Signature: kyo8fqzbicp7puquswtuigp1zxq9rsa9
+X-Rspamd-Queue-Id: 1741020007
+X-Stat-Signature: k9mg6f1dw3ifbgytghc9uqmik1t3zbrj
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796829891-366561
-X-HE-Meta: U2FsdGVkX18vkGQLac19pS4n4J4jL7wus0XJtJg53W0+C5gp/oNZGP9xiiDIw8/W9l8Z2thzK6E47yPPKPHAxGgSx3QL78lpbZXzu/2Ql6/c1kAVQwnBkI27EqG1N8mUiuvFTI2X9hRmQo3dNn1e2p46dtLqasSJMHR4XicuxtDklW9D49aUaz/X5WFydieKsUdMCAbLEUFLGMbPgbv4HbTi1nEEDUqIDOMnxMIDipEBiF70K9Li5txKpITT8PdHQKB35lWwZb5UIWygygaYxmIyel4Ii82NJH2JhEotbIZXROvU1amm6it4RBWLDOyxSiCfX1s/ImZUOvPFNzUfFbJh5tVbkpTbAokxsPAI5wsFeXxswAq1ER6XSh0CFbbCS4dJkmvWIjiZP9FSq372E16cCoR6pCgY0t1ExeLKrNRxHoxajntPC0J6eY1MdDiZhMCJtu1Au6OZcVeekTFgLctEx6ToYJn1FzobCqp8QMLBNFv0CFNOSQLfWKkmI6SO5dgIiqj2/NrYVOZdu9OBXDkzlg/C7IyUSnzlWxWl+MVoJR2I527ij2+WQzlpSHpn/53NW812vFaZgZhES9r795sUxacnVkc7zvLBo5hkNhcgrryiSJPk6Kd9rHg+ieJqyZfYpgWWHwwKOR0eZaOJbagw079hqbBr7WGEoFsSianL3NAbV197XMB9E32FWxF5FetgrZGhNLetAl+nLyLnbfBOKqynr49l7c7xFzqRtuxGz/L9W8aM6WzhHPs0l8gigmGc7x/Me8UwKouEvWwX6tQO09LmmyhKiXj5zparVWv7L3oUShKxT16nnf7tfx0ePHOb6QXAatuxXRhqtu5kb8VmyOqM0wR9k7diErDXWyWX2u7lOoT7Fo1SxOy3I/BOPfT/WRlPoXESBb1eojokLKHxrRMnhmb+sitM1Gj9AxB4uzvdUJSinHgvtdpdDZ3a7vMS2MedjDixpcPd57E
- L5dEhJWX
- NVId8jbVHKvm76I8U2E7e6NzY8/ln69npPPwyrrNHgmkuPJYjZwFcTir4S5pJ9QmP56b7sxXbdZDo8WIme9W6dXuAqKaPrVGtxKrf72R3zWitY4fdqLRIqh7y0Mc1vqfvhFj6b3wq5unolLGdYg5GHyq18YjM5v76o1oxYz9VRt7r7YYWs2po1C5ytR2VLnrXYw2LA8dlprs5ySt0uBRC17WG/s6ZzPrh1frpGQuPLnn+XIgvKlJYvwoM1X4u7NRaZBlfROTH+KGsZNd9U0xFkjXzYJfLJTEBRfwlbiSFBWsfpcR1b3XsIs/2KF4S8KfqxxncKBYBExP4kI2e0dReIFJ/c//FC1snIq116iGpqYflbDpJoxmI1ahjnsiGGSVKlrNwdqtet10Pl5IvvYaq3Ds+/JWijmxjCx5GMQ4PCdSKxuQ0ivM7BhxVYvB917BtLlOygmA2OouWuGV/cGf39AKpNL1al2n44SwowpxAEDXPWJZpidxqmVGihJmWktKY2DWlJBncbsz811rifrGMbtxhCKwD1BwtnYSnOoi4lIbLJkli0mYKYFVhJaNpV18WlHdduiRNP4CNaYyflehh+dbawgOWn+8mG91dPjLi9N6C3Tv8RcFHrjTBQXFhOqU5I5JAbQFys0jg1BF8ywBOpZknvKGTEH4xWDdsUfJs4YZMyq6cpt3UCGtISKOrvb7t1cSpe85D9qP38IKaSsHhf0Uh1CbLON1+dm7uta/ifp4BiGdg7XUKh/WCWdylFAg/zcZ+IirDWWKVwwWty+/g5MMTaeGz+YqZfs6nZpg7uV+EoZSI2aPOptZybD7XFq5a+o4SJz+7mtikEqbEO9yWe3gBbA==
+X-HE-Tag: 1796830051-589729
+X-HE-Meta: U2FsdGVkX1+K7VAVqXyHfFh6u4+swpxdg+IqYwqn9OOcY22OgcoEBEcPO0Pj5l9xHcaMTO2+nQ2t//RTgNXNkwV18Jbd6TFTcOUyMWeVrH+4aX1Xll9UTu58YX7aFEyW904KKMlK2QBopFga9Xf1kQYbhVuvHYLg6Md5+zZz2AZQYSzoRIcYZkPZVGeLeJLoDnsx2CSJfJ4aLDLd8BKZRrU8pJtLohPooKnf1p0XlptmR/pi9Opae2g8qev/HzvK1bon/3WEsp4TrrkTyJzOE+V77yjul5UKLA3PXUQLHtWMlpgvlhXm1oTLJzfBOQBFRMxJpI9eGKhTzhX/EG8l4bcrKvFqhzcUz4EX6Mmm2/1Uft3vDJgEa378/dSKnycbuVGa/jAjej1pGpZv3iWm4RGmvFZxGxgcOw1Yl4IJSe5i457CuUyTXn2bY3ke27SSau1Xb5+1MBbDRZ+WzwqMddFiD25WoxcPSpIlE0LD0BoEJyKDX6axS4pquwBii1LTImv+yIYMPx/WSz3Dnqvwmzvu9vT1AHr9IngyTAmkyRjERTD8s4wAU/EpbNHoJNP7jVHUq4h1csPno6ztxs9zWLliNBBdNPcr60n2Vn8YfmWILHuXxbobVAYR3Zb4muqwDSCjCGS2oVS2o0LEvHWA90JL0OxP6Y0XUgJ7DlFdYvqHAmRYKx03VK7Pjsj2I4yDztpZ6RrnrE8GmCcE9ul2D3YFr8z5oTgwh7ZUEE1jQsaCFnxvHD42yymfKuMHD3XaFUao9hMEsQ6TReND7WustPam1E9DlSkLlF2GCEbtiF0iEhqK8+AZlIrcnhvLAVbWcVquoz+f3tpEQtrlTXsT5WQUVOfuoZnma64ZDmw/4xvHUxdr6GevSm9U6gxAWwpY+eMDLHNs/k+EPosrnYMj9JO+16onsPueD6aNqAC2NWsiu2IGXVChmS6Px5SJyACEwB+ei3vKxDO7kcpUANU
+ sJYSQj03
+ qvCjKZ+69JpRVokh00lBvWn8AyoUr55I17Eeg6Ib1rVHFTn6gmeFRME0rD52TGasNjW9uR2N1WTEMIMPpskDPkw5zwROGLRu0FbAc2ve621hXX+y2HQGm/m9oar5o1jxRq7Sd9jNcHueM584S4+itrmfot0raDkqrancRO9VdmjvJ8xhxJRxU4v3Xwm+FNv7VNceKITSU0wyOH4MP1eBZ4eMoruOlF/jkR3LEyemHq4UejYaF7IpA1TAIlyR6EnBIU28KSggjI/PDi0k+w8wFa3cluWJwfC+hE1qyUNPyIgkQiwM1ik9NGC65wPXkbpbyRDsQMAlyxVQDXdKH/V+yKDQtr28wUi+ivC1f3ZVapmHmVFa+v9lLZ5FlVZmbSPOCOA45oa9KsSigL0bqC9N7s0nKmfBvXs0xPB/AZZoKrZKQZ/GgEDWr62gb1Urm2f6Wy6wiPe3odlcitNUPxKU/hxZCJJcHUphGJPTZdM9SCjoCCZhNV2YhwfGtGnIyxaLflByglzyr8e+CToP3kRPm1cqdvX5N7xJhAGNRcnB7zu7WzNfXC50/sRMKx24WX+TJqx8Sd6MbJnryS1NMJZiiTFEZSR9QY/PE4ih9yingCXk5H/W6amJ8Xjgz27XL0N/HaxQmpdp7JydyBgumIQRgEolS98O7oKCCMLpyikvtaTfo33k8Y4mXkQiOJ5qjjIxPQnZArk6qkdSJaOCOBQDqli/DXW0gCIDrMTDl01F/Bw8AAyUcINFCECtf7VjC9t37j3hAfSD0kQriKv/X7FUETfUv8VcX9TZ54WttUY3MUf8qC+Dpb9N83TodabnKf38hbTeu7vd4P5bZ1/WIYvZU/HD12g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,118 +101,102 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] selinux: closing PTY fds before flush_unauthorized_tty()
-  bypasses tty check
+- [Medium] apparmor: closing inherited fds before aa_revalidate_tty()
+  can skip no_tty()
 --
 
-commit 3b99026933a32d249318b3593ebafa4107c2325d
+commit 3eab11eda9ff93c0c620484f45afd86611f42b28
 Author: Christian Brauner <brauner@kernel.org>
 
-selinux: revalidate inherited files before taking exec_update_lock
+apparmor: revalidate inherited files before taking exec_update_lock
 
-This commit splits controlling-tty revalidation out of
-flush_unauthorized_files() and moves inherited file revalidation into the
-new bprm_revalidate_files hook so files are closed before exec_update_lock
-is acquired.
+This commit moves inherited file revalidation out of
+apparmor_bprm_committing_creds() into the new bprm_revalidate_files hook so
+denied files are closed before exec_update_lock is held, while leaving
+controlling terminal revalidation in apparmor_bprm_committing_creds().
 
-> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index ebad9760038b8..5c964602b110f 100644
-> --- a/security/selinux/hooks.c
-> +++ b/security/selinux/hooks.c
-
-[ ... ]
-
-> @@ -2531,6 +2537,20 @@ static inline void flush_unauthorized_files(const =
-struct cred *cred,
->  		fput(devnull);
+> diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+> index eaebc3c60c5af..e3d047f18be26 100644
+> --- a/security/apparmor/lsm.c
+> +++ b/security/apparmor/lsm.c
+> @@ -950,6 +950,26 @@ static int apparmor_setprocattr(const char *name, vo=
+id *value,
+>  	return -EINVAL;
 >  }
 > =20
-> +/*
-> + * Close files for which the new task SID is not authorized. Called befo=
-re
-> + * exec_update_lock is taken as closing files may block in the filesyste=
-m.
+> +/**
+> + * apparmor_bprm_revalidate_files - revalidate inherited files on exec
+> + * @bprm: binprm for the exec  (NOT NULL)
+> + *
+> + * Called before exec_update_lock is taken as closing files may block in
+> + * the filesystem.
 > + */
-> +static void selinux_bprm_revalidate_files(const struct linux_binprm *bpr=
-m)
+> +static void apparmor_bprm_revalidate_files(const struct linux_binprm *bp=
+rm)
 > +{
-> +	const struct cred_security_struct *new_crsec =3D selinux_cred(bprm->cre=
-d);
+> +	struct aa_label *label =3D aa_current_raw_label();
+> +	struct aa_label *new_label =3D cred_label(bprm->cred);
 > +
-> +	if (new_crsec->sid =3D=3D new_crsec->osid)
+> +	/* bail out if unconfined or not changing profile */
+> +	if ((new_label->proxy =3D=3D label->proxy) ||
+> +	    (unconfined(new_label)))
 > +		return;
 > +
-> +	flush_unauthorized_files(bprm->cred, current->files);
+> +	aa_inherit_files(bprm->cred, current->files);
 > +}
 > +
->  /*
->   * Prepare a process for imminent new credential changes due to exec
->   */
-> @@ -2544,8 +2564,13 @@ static void selinux_bprm_committing_creds(const st=
-ruct linux_binprm *bprm)
->  	if (new_crsec->sid =3D=3D new_crsec->osid)
+>  /**
+>   * apparmor_bprm_committing_creds - do task cleanup on committing new cr=
+eds
+>   * @bprm: binprm for the exec  (NOT NULL)
+> @@ -964,7 +984,13 @@ static void apparmor_bprm_committing_creds(const str=
+uct linux_binprm *bprm)
+>  	    (unconfined(new_label)))
 >  		return;
 > =20
-> -	/* Close files for which the new task SID is not authorized. */
-> -	flush_unauthorized_files(bprm->cred, current->files);
+> -	aa_inherit_files(bprm->cred, current->files);
 > +	/*
 > +	 * A session leader that loses its controlling tty hangs up its
 > +	 * foreground process group and so itself. That has to happen after
 > +	 * the signal handlers have been reset so the tty isn't revalidated
 > +	 * together with the inherited files.
 > +	 */
-> +	flush_unauthorized_tty(bprm->cred);
-> =20
->  	/* Always clear parent death signal on SID transitions. */
->  	current->pdeath_signal =3D 0;
+> +	aa_revalidate_tty(bprm->cred);
 
-[Severity: High]
-Can closing inherited files before flush_unauthorized_tty() let a concurrent
-close bypass SELinux controlling-tty revocation?
+[Severity: Medium]
+Can closing inherited fds in apparmor_bprm_revalidate_files() before
+calling aa_revalidate_tty() cause no_tty() to be skipped for an
+unauthorized controlling pty slave?
 
-Previously, flush_unauthorized_files() checked tty->tty_files before
-replacing current's fds, so an inherited fd to /dev/pts/N pinned that file
-on tty->tty_files during the check.
+Previously, aa_inherit_files() ran revalidate_tty() before closing denied
+fds, keeping the pty slave on tty->tty_files.  With the split, a shared pty
+slave struct file (for example after fork()) can be removed from
+tty->tty_files between the two hooks while the pty master stays open:
 
-Now, when a parent still shares the slave struct file (as after forkpty()
-and fork()), replace_fd() -> filp_close() -> fput_close() drops the child's
-reference without deferring __fput() onto current->task_works, so the parent
-can close the last slave reference before selinux_bprm_committing_creds():
+CPU0 (exec)                          CPU1 (sharing task)
+apparmor_bprm_revalidate_files()
+  aa_inherit_files()
+    replace_fd() /* f_ref 2->1 */
+                                     close()
+                                       tty_release()
+                                         tty_del_file() /* list empty */
+                                         /* tty->count 2->1 */
+apparmor_bprm_committing_creds()
+  aa_revalidate_tty()
+    if (!list_empty(&tty->tty_files))
+      <-- false, skips no_tty()
 
-CPU0 (child)                       CPU1 (parent)
-begin_new_exec()
-  selinux_bprm_revalidate_files()
-    flush_unauthorized_files()
-      replace_fd() -> fput_close()
-                                   close(slave_fd)
-                                     __fput() -> tty_release()
-                                       tty_del_file(filp)
-                                       (tty->tty_files now empty;
-                                        tty->count stays 1 for master)
-  ...
-  selinux_bprm_committing_creds()
-    flush_unauthorized_tty()
-      list_empty(&tty->tty_files)  <-- drop_tty stays 0, no_tty() skipped
+Because pty_common_install() holds an extra count on the pty slave for the
+open master, tty_release() leaves tty->count at 1 and skips
+session_clear_tty().  When aa_revalidate_tty() runs, tty->tty_files is
+empty, so aa_file_perm() is skipped and current->signal->tty stays set.
 
-Because the open pty master keeps the slave's tty->count at 1 (from
-pty_common_install()), tty_release() skips session_clear_tty().  That leaves
-current->signal->tty pointing to the unauthorized pty slave and skips
-foreground process group hangup for session leaders.
-
-The confined domain can then call open(/dev/tty, O_RDWR) to regain a
-read/write descriptor to the unauthorized pty, since selinux_file_open()
-only checks the /dev/tty inode label.
-
-Similarly, if another task holds /dev/tty open on that tty and removing the
-child's /dev/pts/N entry leaves /dev/tty at the head of tty->tty_files,
-flush_unauthorized_tty() checks the /dev/tty inode label instead of
-/dev/pts/N.
-
-Checking tty->tty_files authorization before closing inherited files in
-selinux_bprm_revalidate_files() and recording whether to call no_tty() later
-in selinux_bprm_committing_creds() would preserve the pre-patch invariant.
+If the new profile permits /dev/tty, the confined process can open /dev/tty
+to regain read and write access to the denied pty slave, and a session
+leader also avoids disassociate_ctty(0).  Deciding whether to drop the
+controlling tty before aa_inherit_files() closes fds would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-work-exec-=
-update_lock-v3-0-c581732d7247@kernel.org?part=3D12
+update_lock-v3-0-c581732d7247@kernel.org?part=3D13
 
