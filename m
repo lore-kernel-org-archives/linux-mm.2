@@ -1,91 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58E74606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 04:14:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=nmE75+kh
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E7E1606A320
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 04:14:45 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 525BC6B05B0; Tue,  8 Dec 2026 23:14:31 -0500 (EST)
+	id EC35E6B05B3; Tue,  8 Dec 2026 23:14:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4D6556B05B2; Tue,  8 Dec 2026 23:14:31 -0500 (EST)
+	id E73F36B05B4; Tue,  8 Dec 2026 23:14:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 412E36B05B3; Tue,  8 Dec 2026 23:14:31 -0500 (EST)
+	id DB11B6B05B5; Tue,  8 Dec 2026 23:14:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1EF516B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:14:31 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 9949AA7B0F
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:14:30 +0000 (UTC)
-X-FDA: 85523127900.23.E1707B6
-Received: from mta0.migadu.com (out-208.mta0.migadu.com [91.218.175.208])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 8C95C2000A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:14:28 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=wyuan.org header.s=key1 header.b=nmE75+kh;
-	dmarc=pass (policy=quarantine) header.from=wyuan.org;
-	spf=pass (imf13.hostedemail.com: domain of wy@wyuan.org designates 91.218.175.208 as permitted sender) smtp.mailfrom=wy@wyuan.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id AAF456B05B3
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:14:43 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 243B5C02ED
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:14:43 +0000 (UTC)
+X-FDA: 85523128446.21.D392271
+Received: from lgeamrelo13.lge.com (lgeamrelo13.lge.com [156.147.23.53])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 9A854A000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:14:40 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=none;
+	spf=pass (imf15.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.23.53 as permitted sender) smtp.mailfrom=youngjun.park@lge.com;
+	dmarc=pass (policy=none) header.from=lge.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796789669;
-	b=C9Ie4kArbcGWrbF1+tlsBpDIVY5OO9I+TIVg5PnKRto98qGu+irjv6Lb10sgS8RW9YFB6s
-	J85ivxlDKFaTZiv1qS/E5Znj5Aalx1jYhkexaY0aIcVnSAk6USEeQ73+5XL/geA80BiGo+
-	IIn80V6F6OFIKnosrV08aVZKyR0/7hA=
+	t=1796789681;
+	b=VTkT2QuqDsllVShYRx/dF+2RIadu1C9mxchy4Hw0F0flVYF5cDVRVd3oLRRqDY49Baw+qq
+	yPSeBuo7gju4blNbOYPVsVNOZGmQzRGV1DmdbtbwmWRYydyhP4ZPJvc8gOnD3GoQlB6xFr
+	2M4dSk3C14nJ7ee/JiRXyq17uLCBVXY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796789669;
+	s=arc-20220608; t=1796789681;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XWvckSiy9IWFz57OzCEg58rGL4ddBFxNOc6ucegzMDo=;
-	b=u48fRizlhs+fc9uECkVX5GJbYtWOjcyG3wxSZh/zFm8u5tgl51Ck+tidS1MQDEMBEQ5T3r
-	edwj8pdbyWlak1QU9AHClFEdT0wB4Pf3ZrNzwmNQ4UdmW9smOFNzfmf2PdwfmWXILRLdlv
-	dhcBaZTw1tVGvLwqJDbp0/RVA4+v6as=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sQaE2PfP9GbT2rxHE7wYs+iSItqIqAPZhUgFEez858Y=;
+	b=lWalKLEMZMLSm5oLrIMos5JcANSpjVR7o6htgSOO3XaqrGU78PDPUUHyYX9BQ5Nnk5EFoh
+	TEr5JwzICu9qLfMHikV/KfAwtcCu3fNsR+IggXfO/hSdtl1aRtvx9DZS/9vBeLMNpmnR/j
+	pMYx0YhniIk9e54VRQi9evUGBcDXoBI=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=wyuan.org header.s=key1 header.b=nmE75+kh;
-	dmarc=pass (policy=quarantine) header.from=wyuan.org;
-	spf=pass (imf13.hostedemail.com: domain of wy@wyuan.org designates 91.218.175.208 as permitted sender) smtp.mailfrom=wy@wyuan.org
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=u6CpcljYWtOg2gDlMlQMwAg+j58tDmjtxz3CAImAqXo=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796789667; v=1; x=1797394467;
- b=nmE75+khz7PPKg016U42KDtlIJ9CkiSaoCabH0h9f9wptqOAkYWp9iRSfzwwalQzCTa6olwk
- UR326kGHI0nt1BQjjSuFJ3NnPTHVyp7i7diPf6l+qlp+rjkKJhVL8paNG2yR7042HY09OTgHO+E
- MMBWXoYVJz1V4JNocI8sUqUVQeTMZ+atIxltw9zPds+GTBtLNRErlVgVvGwQqF19j2tYg3HwIrp
- OHunChp0TIBlvAOiMN2oqzy64HwfBqPb4U4RRPEG28VVfPPeJz9/uvX42pEOXj9p5nP2ig9zObw
- 1O2sBJi1YyAWQ0Yclbf5a1tkh9xaUJd9Rj7IF+OX4l1ag==
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 735f90b55a75f695;
-	Wed, 09 Dec 2026 04:14:27 +0000
-X-Mizu-Trace-ID: 735f90b55a75f695
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 12:14:21 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>, Dongliang Mu <dzm91@hust.edu.cn>,
-	linux-doc@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2] zh_CN/mm: fix a typo in memory-model.rst
-Message-ID: <axjVnXocrIif3i5W@wyuan.org>
-References: <78B5A9319679B446+20261209014913.1253574-1-zhaozhengzhuo@uniontech.com>
+	imf15.hostedemail.com;
+	dkim=none;
+	spf=pass (imf15.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.23.53 as permitted sender) smtp.mailfrom=youngjun.park@lge.com;
+	dmarc=pass (policy=none) header.from=lge.com
+Received: from unknown (HELO lgeamrelo04.lge.com) (156.147.1.127)
+	by 156.147.23.53 with ESMTP; 9 Dec 2026 13:14:37 +0900
+X-Original-SENDERIP: 156.147.1.127
+X-Original-MAILFROM: youngjun.park@lge.com
+Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
+	by 156.147.1.127 with ESMTP; 9 Dec 2026 13:14:37 +0900
+X-Original-SENDERIP: 10.177.112.156
+X-Original-MAILFROM: youngjun.park@lge.com
+Date: Wed, 9 Dec 2026 13:14:36 +0900
+From: Youngjun Park <youngjun.park@lge.com>
+To: Barry Song <baohua@kernel.org>
+Cc: Youngjun Park <her0gyugyu@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v12 1/3] mm: swap: introduce the swap tier as a swap
+ priority
+Message-ID: <axjVrPF6qkUJU+Yk@yjaykim-PowerEdge-T330>
+References: <20261202084826.2131931-1-youngjun.park@lge.com>
+ <20261202084826.2131931-2-youngjun.park@lge.com>
+ <CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com>
+ <axgOwnOPFp1GHCCB@gmail.com>
+ <CAGsJ_4x5R-og8ietbytY2zSi5QMy6sfqqeX-T-Krqpwo8+QZPw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <78B5A9319679B446+20261209014913.1253574-1-zhaozhengzhuo@uniontech.com>
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGsJ_4x5R-og8ietbytY2zSi5QMy6sfqqeX-T-Krqpwo8+QZPw@mail.gmail.com>
+X-Stat-Signature: 4xrgtg3k5dbhbioxbwgn7y6ddywk6wz5
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 6mu5wmg9x1br4yf7r8khd391miotpz58
-X-Rspamd-Queue-Id: 8C95C2000A
-X-HE-Tag: 1796789668-240666
-X-HE-Meta: U2FsdGVkX19hACxT/tZVDGFKxQV9ym60+f6o/NskmfkhJ3piccBXtchcL41rKddhqaiHzfq9Pp0LaQ9lO9YJy4atUsFlUOr8KTl/12sHEkOHH/hh8w4jIX53z724J2TfrtWhjp21wE8qkW74PFAd8eE7DiEbn04WhYqVchD7cFS/NfMyug10ivftUojN5HUr++3o1hEh9kkX182WFby4d//IutcCJE3MJqPYsbVNVfczJIP3N48c0pE9mRjJ7rS57ozz7GlTTc5Ck8y1bFeFQAeUDkJ0rAeNEDlM7lH+fXJVaYec+hG0vsVWng85MyRYckkK6AczGMfQg1uQhAXOMWSM//AWqMn8xN/MKmYF1utQBqh3F9tVQzo9tEr5/AyBckcV03LmQnSL3R0BXWGHpy4FMbKihtIMjSKCusEDt32unmPFcEKH1QOcpA8W6nyt+SRJtXB6O+Ws2q/lbbRGFZBuGDrucZJfOvnBucjvLnF66cAKpUpyhQm3asRRaL3xnhJ+pvfXZeoh42yLoY6bkhxAqV7+fASmlC/S19aOaB9BBFCsJF34HWu0/+9Y27WuNLjMoy8j7zcwx6jH2vI8WIky8gzCOY6h8/9zByabCKOXbY9kUbeDNYrTH7ORXzXEDt568m2o3jl/RDWUILtidJJoPPO6BvFbh8iWQb4wthlwwW/QL/fG+d/H6gBCb3gaK9CTCwASRFR1VXPD40VT3jyWlCan7X8fwMk/CorG9iO4sBbnvP+KrSZYI5VdxZI10StESqytmlIpHHfzCwpQ4a9SGi0aDY6LCOMNq/WyL/Q+RSglFkp7vzbvz8BNFNjoFQ7j9HMJXoNlAc2RCN29qn45FT4hYcdPYfUamgrFU00EETxGdLf8AQbBOKso6KrbSqKeUAylEQ3JxVumHg6zFuxi2FlfHDiWHKKEnM0NjR3a7UIkPVrUhPVAuNQDYYQx4zntAeDjO5xIVCKOb9v
- nCMYKC0u
- fXwAmkJiTvF80qXJjw6+X0+1e1S9jUkDXln3EmGr3DlM7razwkJxjUL8yP5ZppGHV0OiusXMVk9C/j/ab2frdLe3HXTtmvv+X5YzWnq1s0h4jX5ND80zgdu+t/kUif5AkYdTGVA2zLIQLY+eNL7yy6ZyibDhd4i07X35E71n4xfw7UrsESgObr/43JWis3L5rookwMIFUWSEDGRzg+OXYuKXkaaJ6FLfr7r4Ce0KPHBTOcbIgEEzdSR9QV6HF9U2IOezycm7dJ+at5R+vHEMYbwKLioYw+V5QMAv9WdKOeIeSpS3V5fYTNQUeQh2C8wfNed5yfhRncgcDH+ZgzeU9T8FtGG6GLZ3U3NDN5otFlAzuKvWJG8U4ClolD5VSPdH4ez4wVxmAyXKJI8TD3yTKzzVHOL3O9oicz/zy9J6s3Cac/CwTId9MvpLLIuZLWC5Syr65ngKOjBzPCoxp8kBcNLXzgWLTLeVxf4iDfOymGOsw9DM8ZsY+Qpl3iSnxzA3EysDlHTTFBsqZilaDPVXlSxC2khR4mfSAhkSQZMxRQznPOSTdilTOnRr6coErcKIX+/1IgQFawmkUq2YVLho9A8HG0IoDfFtu6E3yN26hd5db77rWhh/zGgBNgzZO6YHNrqO+aCEvY+268ngm6FcvgTLyGw==
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 9A854A000B
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796789680-262130
+X-HE-Meta: U2FsdGVkX19A+ndYdx6+4mwE/iGAyu99d8mMy+qkStrpCotyi18T2+OKU8NIM5jt0zTBZG2scJS6mp5cN7420h9IgAjZoPuxM+MPybFbwtz+mp9GdXvY5arhRCRcAFolWMiPKaC+qxI05LFQ7si6EzC2CD//bBUpmoVtPtERXvhYWhDLm5eGOep7G08YUPUwog9kZvHaikfcCSMaZXfaCjOhJ/isUTAhore1s9GEMvA7Z0pCrg2ZJM86HYcPT0SEr6VQd1uncOwYQXzPqft8YTwuX1jf3IEYK115TKi+lv615eCQHnNnBTvv1z3rzAbnS+ju0lqYViTKYf1mdgjMNcYGAHZtx8l87XVAY8leDdvu/dbKq0BIe/G2DIyRJ1UgCfCYnG/zhgZJYC3ZaGg0hD2n0FKGOM55fCoMMPeHOrtv2gerf/SzuvhSfFV6qxLYSZsiy5cVGTto71FsrOZeHsoA9SVNl2vXvl40tzzuQNlVex/hhPC5s7M9wl1kQBnxcix5/QT9x0iT7+41mVLkqZK6khC8+PeX2xkfT9UMetzptS5Yi01ujYyymLuCQP6Z+VPaI2WE0C9kjdpNb9IkmXjrI0zSzyOQOUHHvB9wRuGBlGX+zqggJDM9FH2njGqE6T7HpMX7A/08hbvftYRwXZsyh7pX/SIpS+w1QIaTFniHT0DrPezWah7nYJC0rb+yM9u9g8lchs02mX7D43GXgzLVTmE+zpn3ZGXyYduYpJj8dDbirmZMB+6q/4IH8CD18GRo3NMu7o3zjPaNHbsq3uXHFUBTLuSUem7Wywq6tYTGjbsY5cgqNmcw8CAd8DrQG9PWivovksuUszb0vvYADePFVa4sL3XshISINAbI1kBqOy3svHJDSYveoJ3btEr2gSqf2VuDozHdlC86eqbMliB8ubH/saZ/qzZiz7JjvNqauNiKRxCxuxT+JpiJnm5LgWSMZSTHfv5hN7728qn
+ dmYqmVV8
+ i4z8oOLIijzSWAcqdq/kprUZXAg9zFvs9ihuT/L+a3a2aTqJPbJBCP9f4XV+eZsnUkhTGnVt8JkA1SD03d2nknbzUYjzOkAD0L1SPR5v5497xwtJF949KAtsby72y8T1SiBF8yLBX6LBtNbb6kPtQmhnThUNKKnazLwgdIPcyN7BGeYiapA0/imzaX0jW3fASMkK38zkDSMHYRpQa9mxRS+aZJbRV0iA75nURN91U565KsFO+Zj0miBXJNdX4XnyCGZxXh5uGu7I4G0T1DQtB5E3uPQMpAfZSyVicUu5dv1ZtakKNzU0pg5qVLzc2JLauKbvlFjPLKWD8Bchaabp/MDNWqLJ4tUUG8yHQQKiDkswYiz00e1bxDD2wGqAgTU4I52lcf/TRWwavd2XpbMhNKBoQkEJ0xC/+z65Sbyw167J2N57mqcVfvsOgBQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,22 +97,122 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 09:49:12AM +0800, Zhao Zhengzhuo wrote:
-> The config symbol is CONFIG_SPARSEMEM_EXTREME.  The translation is
-> missing "EM" from "SPARSEMEM", so it refers to a nonexistent symbol,
-> while the same paragraph already uses the correct spelling below.
+On Wed, Dec 09, 2026 at 04:04:50AM +0800, Barry Song wrote:
+> On Tue, Dec 8, 2026 at 10:06 PM Youngjun Park <her0gyugyu@gmail.com> wrote:
+> >
+> > On Tue, Dec 08, 2026 at 04:25:48PM +0800, Barry Song wrote:
+> > > On Wed, Dec 2, 2026 at 4:48 PM Youngjun Park <youngjun.park@lge.com> wrote:
+> > [...]
+> > > > +static inline short swap_tier(struct swap_info_struct *si)
+> > > > +{
+> > > > +       return si->prio;
+> > > > +}
+> > >
+> > > I'm having a hard time understanding why a priority is a tier and
+> > > a tier is a priority. Treating the two as interchangeable seems
+> > > rather counterintuitive to me.
+> > >
+> >
+> > Hi Barry! Thanks for the review.
+> >
+> > Up to v10, a tier was defined through a sysfs interface. Here the
+> > helper simply says that a tier is the set of swap devices with the
+> > same priority.
+> >
+> > As I have defined it, a tier is one group of swap devices with the
+> > same service speed. Devices in a tier are used round-robin(possibly changed when we introduce interface)
+> > , and ordering exists only between tiers. A swap priority already works
+> > this way, so each priority is a tier.
+> >
+> > If it still feels counterintuitive, could you point me to which part?
 > 
-> Signed-off-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
-
-Thanks.
-
-> ---
-> Changes in v2:
-> - Use the full name in From:/Signed-off-by: (Zhao Zhengzhuo).
-> - Shorten the subject as suggested.
+> My understanding of tiers is something like tier 1, tier 2, tier 3,
+> etc. Typically, tier 1 is faster, smaller, and more expensive, while
+> tier 2 is slower, larger, and cheaper.
 > 
->  Documentation/translations/zh_CN/mm/memory-model.rst | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Also, with tiers, we usually have some notion of promotion and
+> demotion. For example, if I wanted to enjoy life a bit more, I
+> might choose to demote myself from a tier 1 city to a tier 2 or
+> tier 3 city. :-)
+> 
+> I find it rather counterintuitive that tier 100 (priority 100) is
+> supposed to be faster than tier 50 (priority 50). And why would we
+> even have such large tier numbers in the first place?
+
+Hi Barry,
+
+Thanks for the detailed explanation :)
+
+Numerically, I think the semantics are the same. For visibility, we
+could expose proper names such as "tier 1" and "tier 2", e.g. in
+/proc/swaps, and in a future memcg interface as "tier 1 (priority N)".
+
+> >
+> > > Would it be possible to drop the tier abstraction entirely from
+> > > the code for now? We could simply have something like:
+> > [...]
+> > > This would make the code more intuitive. We can always introduce
+> > > a proper tier abstraction later when there is a concrete need for
+> > > one.
+> >
+> > After working on the swap tier concept through v10, I settled on
+> > defining a tier by the priority itself. I think this also lines up
+> > with the per-priority allocation queue from Kairui and Lian.
+> >
+> > My use case would still work without the tier abstraction. But I have
+> > been proposing it as a use case of swap tiers all along, and I think
+> > the current proposal fits it well.
+> >
+> > What do you think?
+> 
+> Your use case makes perfect sense to me, and I'm perfectly fine
+> with using the tier concept in the cover letter and changelogs.
+> 
+> However, if the current implementation doesn't fit the conventional
+> notion of tiers, I think we'd be better off keeping the code as
+> simple as possible for now. We can introduce a proper tier
+> abstraction later when there is a concrete need for one and when
+> the concept makes sense in both the design and the code.
+> 
+> For now, I find that it just makes the code harder to read and
+> rather confusing.
+
+I think defining the tier concept the community has in mind through
+priority would help alignment later. Using priority as the term does
+not conflict with what tiers are meant to do. For example:
+
+ - fast tier -> slow tier migration is high priority -> low priority
+   migration;
+ - a fast tier is a group with a faster service speed, so the higher
+   priority is preferred when swap entries are allocated.
+
+It also means no new infrastructure is needed for the tier basic infrastructure.
+
+That is my preference, but let me explain how I got here. The
+direction has shifted a bit from RFC to v13. It started from my own
+use case, and following Chris's feedback it was framed as a tier
+concept. Since the community seemed interested in tiers, I tried to
+push my company's use case while also refining the tier concept and
+aligning it with the community. As a result, two things are mixed in
+this series. landing the tier concept, and per-cgroup swap control as
+a use case of it.
+
+If you think they should be separated now, I can do that. Removing
+the tier abstraction from this series is not a big problem for me,
+and I agree with it :)
+
+I respect your opinion. Since I have thought about tiers over that 1 year,
+I would still like the community to review the idea of matching tier
+with priority. So my plan would be one of:
+
+ - Drop the tier abstraction in v13 (Chris, your thoughts?)
+ - Introduce it together with Lian's patch
+ - Introduce it after Lian's patch, when migration and the memcg
+   interface come in
+
+Or, if the idea itself doesn't hold, I'd like to hear that too, and I
+am fine giving up on matching tier with priority.
+
+Thanks,
+Youngjun
 
