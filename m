@@ -1,93 +1,156 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E647606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:43:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8599606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:45:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2G2+7p5
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NaR4I/e2
 Received: by kanga.kvack.org (Postfix)
-	id 122C56B05B1; Wed,  9 Dec 2026 12:43:37 -0500 (EST)
+	id 19C2E6B05B0; Wed,  9 Dec 2026 12:45:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0D4346B05B5; Wed,  9 Dec 2026 12:43:37 -0500 (EST)
+	id 14CD06B05B6; Wed,  9 Dec 2026 12:45:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F2B3B6B05B6; Wed,  9 Dec 2026 12:43:36 -0500 (EST)
+	id 03BD56B05B7; Wed,  9 Dec 2026 12:45:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C209A6B05B1
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:43:36 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5A0CBA0486
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:43:36 +0000 (UTC)
-X-FDA: 85525166832.02.CC8E638
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 99290140010
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:43:34 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g2G2+7p5;
-	spf=pass (imf09.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796838214;
-	b=fBUASJoBcsthTtxVsXVX9ARENoEftlN0MH1IkFx3O4MZR04wvrRKgPhhn2O3qe8e8UM4Ma
-	AAOKzPgZXnOzw5gF4esFwoOCzbw/3ua9tHNf159Qfd81qZsoCmpgqyfhjQ4aqH1gqNmztH
-	h2+zeQCKoBZdjuHjRGq1sBAlapqkuJo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796838214;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C14506B05B0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:45:30 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 600F3A801C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:45:30 +0000 (UTC)
+X-FDA: 85525171620.12.5E8A896
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 618774000E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:45:28 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="NaR4I/e2";
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf01.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.46 as permitted sender) smtp.mailfrom=jthoughton@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796838328;
+	b=JFJf9Grx7dAlI8tkahkPZ6MUK5j116Np8jpEz3x80DCyd84wMwse6eFxFr7f2asLj/z1Gi
+	WQrY8mZZWnsLUEdp8+rk9iOhoyc2jzvjkf9wP+xbPEMzJTyh/HNGGeiefUWZui5Xi7LSKF
+	EgT8BsLTlDkUiZD8cTc4py3eyGEtBm8=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796838328;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6qAsWim50/6HtiTw0M3bycgmUAQ/WqkDKKFlKLCcNxE=;
-	b=l+3V+r5o4HBekGGgL0UIXRHJyJaQCJ0AXJpaPmdtMaWVJRg6kLTPKYgSz/jprMepUTdDC5
-	vCKYYEj/4PPWJ900t9zed8a8ocCv1hV/oHzzquH0yaqIYB7apyNt+7I8ytDQssiVMDAGQe
-	iW8bFjuUUgH+krzKCrbuEZnnGskAkhk=
-ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g2G2+7p5;
-	spf=pass (imf09.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7500540562;
-	Wed,  9 Dec 2026 17:43:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAD0E1F0092B;
-	Wed,  9 Dec 2026 17:43:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796838213;
-	bh=6qAsWim50/6HtiTw0M3bycgmUAQ/WqkDKKFlKLCcNxE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g2G2+7p5J/IHiKGWeZLWM1E6TQq+4fbVtcIOzmw89LS6tCPdPpSte8Kb9Byl9Y3S8
-	 kEcbr/21gR+28w4uv6fbsWx5Lwe7oS9LxQXS9HzjHi0TsfnS1o+6yJDOOsWX/N3WnG
-	 NoqFmNJ1nBcUasIFOWOXpHz0YO+Gos4wY75oOzUfvNkeLtu7ragHxBFpsOHS++Rk8x
-	 apV1LpXgkb2JM57i6WeqvNcNqD30IDsMswQ3861docQNsmnlWVHlYXyUx1SgNYm79P
-	 bfKyqz7bPtx6hgguQDKabusqmyX9QUXxAnc3OE9Pocqv5RWQilUUWGYLA8cDvd7ZZs
-	 Aw6/LwYfAXHxA==
-Date: Wed, 9 Dec 2026 17:43:26 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: david@kernel.org, hughd@google.com, ziy@nvidia.com, liam@infradead.org, 
-	nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, 
-	lance.yang@linux.dev, usama.arif@linux.dev, kas@kernel.org, linux-mm@kvack.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the
- kernel command line
-Message-ID: <axmNiIUpdt0W8bao@gremlin>
-References: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
+	bh=Zu3sXaptHtvaoLsjuAd79iyS6OgjCr9QMnK8GQdmEfc=;
+	b=qGYVDHbgAqAElqJVeAb1c4/f7Exj3PaKhYTu0TSuEXw8mYSNTEPF6sZ+YmaA0HRZo6Z2SF
+	dYjQiTX7RZVK3e5bHAepQkBw1A0wN8yc/JjlVDuKXRRUXF3BQaEQEOwhBbU3s0Y61K9vid
+	2tzq2X2zbncWRoqblClqVVsSE1ElN6E=
+ARC-Authentication-Results: i=2;
+	imf01.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="NaR4I/e2";
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf01.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.46 as permitted sender) smtp.mailfrom=jthoughton@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c525b413cceso190814766b.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 09:45:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796838327; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AFsXbV/yj0dx6gIC7ZmguW8WsocTcbSW+94cY0BsxuU3GL43F6YGwV5Icrr6Kw1Cjk
+         yUCUJjgi4+HwyetOhSTjMcfvf4HN5Rk9E6/jCTg5CDxjbPAkZohQ6iO6qmcVp5DBCUBh
+         LiYxxPnsfr+umbOoP+HFK7ctWgsfJWZCL8R4k+4mASSq+7otORhDa8opEVFalyfWTEZ4
+         KhPcjchsgm8Zh8P4+oTbRKJR16FhU307ZkWicgQKSFitjAf7giSjd9dFnlDZKCTOu6Rn
+         hx0EMePQ61XMACJ14/CSkE3iHTIJjh8NP1FPuXLjLwLb59Wd4QGtsD8J56589cG++vA9
+         0W6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Zu3sXaptHtvaoLsjuAd79iyS6OgjCr9QMnK8GQdmEfc=;
+        fh=b/U4OJ3L31YpiwlY1O6MTfjcmjupro+KmEK5xYj6hgc=;
+        b=ZzOr5Qosr2Sg4CguZ8Z76a7BsnNlYf0+4X4uTUVbwH9c3nC3PBl5Ci1MmQ8OJ/muEr
+         SmNDSR41WjmpjE6K47YXp3EblMHzOQDEoOkh++Yf3WUSxDEB5TKTKLwqlvGvDKfV8Jkv
+         XFgORSys0UX8PPN8VUqT5YcnSp59MurrV9BdnfE93t8ZGsbDY/4SiVE35ffE1obuuroV
+         qvUsm1J2tSUYvla19yJXLePHksDmgOX3JcwtiQgmEc19C9h6KkYmvCCLd4l0klYQUWGH
+         8mrP21CIx8ImbpgEo84jHf8OYvY3GILZnV72M2I02O/9HjfJL0VM8deEiH9/liLXjGHa
+         1fqA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796838327; x=1797443127; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Zu3sXaptHtvaoLsjuAd79iyS6OgjCr9QMnK8GQdmEfc=;
+        b=NaR4I/e2FXIiyHW98tEfHn7uuaOXIUTdMyxyWg7BKZ2YlIV1S96sGRgOffLjL2ojfd
+         5njA8Ni09b/HjD3HX6gbRkT2Cwvbml/gyFascj4QMmLsBOONumELTdeQTcSSgTzBrsNs
+         8WoaKBmQ20DZl7mht7+AksCqVLqDiD6hYRNSCTeaIfkJyd3vu16ISNi6YBiPqdkMlDUV
+         RGVGWzb3oosY1ZapbS8fp5T9sDh1g6DwCJ3LVsZQJc3jON2wlthWmvmb/Hf47S78snug
+         N8OhncLQq05SFqgeQO3dkEer5SRuSXEU98H23IuyBXQQaIMY+PQlPoupzNUiMy+CV7Sc
+         ae3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796838327; x=1797443127;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zu3sXaptHtvaoLsjuAd79iyS6OgjCr9QMnK8GQdmEfc=;
+        b=LljWk4XJR4SgZB2BK/mMVel85UpsPg5k4uqXrzy7lKVYAvJifdxCWi6Bx19RrvLO/8
+         6yPEl9f6X3ip9CidtgIQkIZg1yyl6dN+AHvCC5tR0f/HwY5uWNv/MTprdG444I+5OrQH
+         qrM/e+2nfE7Awfm2bIf67/kff1FA9cRdmVe4VPou0jISwIZfvHgwk42FIqbfN0Q0h60d
+         PHF39FD7ycmnDXxOIDgP43alCZa4myvQTy85VtcYXEG8y3T3/EbM3eEvbETxNDXMtdcG
+         Kd9UoJXoZqAMi+WX1BX/B4hYVRwCKu9OV/cxHZvN/RM1YbwOsVOUsRxpRXp/t0GRnABV
+         zANQ==
+X-Forwarded-Encrypted: i=1; AL+hErE8w86KUX4WRpDXCudMbeCDrpW1LR6r0P4hHhZQsNB/ZSGys/SUJmvS4Tm7qzqJ0UwzOesgoDtcmA==@kvack.org
+X-Gm-Message-State: AB4q+uETK+YJkC5pav93f5Y7o4AX+e6thTz+k3MwiW2p0JJJWhFjYwaj
+	vyrKyjzJEa/OjsboissQurhlQ8NLq27AeWtPkmFasswWhJEMyEwyQiNerIutkYu9xdlqD2iBc6J
+	JYQ07nnarsILT/LtuCyih3A7b/DRdUnptzljGQ2Pj
+X-Gm-Gg: AZFdTZe2FzpRjnaYor73M/33OgOrt/B7192Gpf/Vw8Km3SQlLE+SXQM2qnfIBQv3XuW
+	5AmhFqbFdymCcvJuJBIasRDQNJTylUqkXv+NkTCF1LE/xTAczkYXE4OtjtzC93mPCo/4R43+pJg
+	YxT+CjH/aoyAbtZkrw/3NiXAi9re41tDkJ7eU2lhT3grnD7kJivndl+chOKwMmh7MsgfwMRi5co
+	3u7vlkImM+KTO6AG9B7GXAlQajYBk6lO3ix6EBIFpxE/kgRrf0bJIbSZHFqL0eFGlJcNsUq+4s7
+	lU4HJhsBZaUl2YLbwslrBl1fdSRXMnO3RNwvv9VpmsigA/hkOdPWoBhMxiB9L5L8xNRd2Y1xgTP
+	IGIjrDq9fnQhB67pdw/MkfDh2VSJyMcd9QB/uvlZ3tkMkx93KFOr+GdzALPaq72pNmBTMzy8ilH
+	LEmYLHOoYSstVlFk1y8pOmxHXanfCYDpRMzdLF4hAVs4T5klGNgTG3o6U1ZLMFQdNxibwvmMikD
+	0XsbUPfUaGUj/LI1xFO4ET/2FcWvpbvUg==
+X-Received: by 2002:a17:907:eb06:b0:c55:8f9e:ad18 with SMTP id
+ a640c23a62f3a-c55965bbc23mr187453266b.30.1796838326415; Wed, 09 Dec 2026
+ 09:45:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
-X-Stat-Signature: dt9zpemyy4r364kimp4g7y4nsu83m6q6
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-9-jthoughton@google.com> <sashiko-outbox-259200@kernel.org>
+In-Reply-To: <sashiko-outbox-259200@kernel.org>
+From: James Houghton <jthoughton@google.com>
+Date: Wed, 9 Dec 2026 12:44:49 -0500
+X-Gm-Features: Aa3M54osf88nE0Xx-jlRmz2nZRSHosyDyhZ2PmU4mD82WaMsspTVdgxFVNFbaSY
+Message-ID: <CADrL8HU2XkchWg3dVFi+H4AyZhQ7FVGA9nUKc4nbJ4xf4eV=VQ@mail.gmail.com>
+Subject: Re: [PATCH v3 8/9] uaccess: Refuse and warn on more user accesses
+ without an mm
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
+	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: bzsn5dc8uodzfn4kc4dupz4fxzcxttr7
 X-Rspam-User:
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 99290140010
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 618774000E
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1796838214-555140
-X-HE-Meta: U2FsdGVkX1+QpqGdxh/j42UA+wa1TCVqnCK1sG2fTfxHJ0lRreKF6VNRtk52DZuXQ2olQDqQ6xr4YPfQv4445YS9LNcyj7+FcyWP1B1YlNPPMOPj2uMNqiHdszyD87bvVYKV81BbRDjN61+mX7TbRIsOjNSoW6YLLNgyZb1Yx7IGVaPt/jBDCQRvWFl62m/flgo23FGF9gPj1EbQ7F4BLEbAEVwByP02GxJnO3AzM63xyYvD1p6fyiE7ZK/NqDGAPS6fpzaewtTW9sMFO2KMrbtpteoBnuw8FkBR6AlhCgawB+LNHLI8EfK7vHVuaP8ix8oBLhfEZRmCgJ16L7N62k3Fae1lUyDRbVIKtXDC2zeXFHck2mG3mfnAWWXeu/LBDs4uSSa6H1ZlB3o9SRB3J6a1XFjGK3PmdS0rOtAMYaemThPDUBKRvK7uPRd/rJvj6QLz52VIT7FJhazxP0fU8hTur6sbMyhgS9sSjCe+0tFH/UtVErMBDl0dNS/C/g20dLfqqeU6JG/btLFaftzC3tIxqyKn7XRcOyDMsqWJOHMo2O8waHUQXhUK/+eDA2gtUqe7j1JIJaFECJ12Dn3oOZyK+vpLRPTIEFX7nihNsTh/jLZyn9ojlfufwPRxa1m4k27BktHZ4f8AcrrT6++bbFhCC8E9+3rX3eAMpg8RPrYJn/rYfjNcEaXmtPiKPVCfecjExpze6u3rQWb05gdlEMTW5l+YVe8eK7fWhY2hAzEe4ca+v1Ah7t3Rh9KacvAPbTndW9DaUzGVUDaTQ0+x9s2DsCRHIP6CIkm+tPbYA8nZkSNQe1F9OlUIBELQr0u3skCF6+yjDmxVmYoPxWmAQx5kv2rCph4d7Ie/twswOgbY/NAASh7ZVLrtN+/mv+T+WkOpppkcV2yRsgUxtgbZoD1chSo7fc8qRtiF1cSnPnR50kKE++K8ndXlJz+Hov6AD6yP0sUjKMUqYubYTD6
- 1yfwWFlN
- T66Anx6SCyNDXSjnZboD4XzLyTocfPiasM/N/QL/2tXhOcfhxN5veM/xyuuSN6vIMpg5jSEwky+uLhM6TkUcUe4XITh9DxiQvssHzsjL8o1tf80KUybhpnxmc8+WM0MavHhbSXlLlcXfDmfWG9OjvkPg0mcsmAFeC76mp0HGDQEMnYd1YkDH6JOvI/sMRxGuMmjtPAQ32H4t2ExLT8G5upXBJQq0zTBBFKEjWXdd7nPqSGXFYJEQYiKQ56xVMLw/rcqXFk5qyVlmf9h8vE/6E+KtcaFQjHWoAEERa1iFLCo8f4kVs6KsYJwHIfKGmK6+RnI5jR2uSyCD5mvNrufcHY1Zdvwfon3XAVJYXME84EErac8xJwO1nUNUa4bkSRqHGoz3Lj9bBJ14nwZlnwQLQ6whezGmUWyQiPQ2oCCB/IjNi5sfNGC5LrMd8edelD31tOqZA8/vEiyUdvZdu6lUju7HYkiWxozoz4h6XE+nyTZgVY8x7c0O1RBlZ9nQS6PHYWyiaqXaVnVHz3CXbilpysElQQQ==
+X-HE-Tag: 1796838328-224851
+X-HE-Meta: U2FsdGVkX18ue8rmBJv75pyPOls3Bp7HIMsfX2Snjlx5aWFfK2qdXJLfc0lLmvlAWqvsSFSjGbF6/rIeCnxUzlhJVvqF1P8uMyYfiNVmiIjCF5iXZYianZEQ8+8CTi182LaHQ/ge+rsA6PcPEplbwNVPrNXtrpE8MM8qCUWlQqch+3j4oDPBEIx+YFPvGVXpzAd4yFYXGHKjMv/ybfuR8yrARBMD3NmMqA4QMq7M9RU0U9kJ3gTsBbSw353U33lWjdPhMTGzc3VMLDdAVxC12bZBi48wBaaqpeCa078GPkhad2pSqthiU0DbpR20ZBcdUmCuI9d6VxcAls8Fw8FyFP/ThvFg56kWzYT4jcnQFExD2JtT97LU/6xp5gvjL+QuNGqcSJi+WCB+HLdp1mAdfaCqEHCbAsjccJzB6nugraNcZshVF/ReK6bzt1rbggGGJLUDGJG7+LTIosPRy0mCTBpqNXsDFRfKqVs8T6tmYA4NLOpLVL9gxmC2UPaCUDsWw9XyXEBg7r6A5BX4DHhw++m7CiypxFmi0LeGKbwpu/obOFWBYoXeUSc07VHmlrWvHcbgFIqnOUjlrasZJWcHl1XN0LutRg2tNiBXErYPmuv1U5eCyaK8CHntIFm5LLBoMAd/WkJK0dq6Ko+/R9TiAMZd8lG5NHQlaG33HNbNodqzN9bmmITZLjK8PoZoaGD4LSPf9rQarayYcG6KlOBrMJ4VWnoBRigPdy++ta8tMfmpSWHvw5c7QNzbT/q8mDw/b0gDJMwC5RT91gNtRIYDaqx2jQY7UPVblEjA9nE5I3HnnCJIV6imiWXeGJzHncD8fsrNIJtnbwkZJKdZzmf/BdZmwmvnor+u/wmrlRPMbvqJfH9wIAhPtuKvfBcfIdSnHqRbRm2tKPrjfP5/sJ/4wycyU/DPhgJlwl/3cKmT/Trw+yblOwoiHETwz77aIIJhEz/kOVWtSgjARTZq5kW
+ 3yhofhhO
+ F6EbuwSj47ay+C69tkTzBalY+V+apcM9Tlvzy8cY/I4yLOcBri6arH4Ws+gyei8rZ0sALdqjraYRoEfwoYzTFyec+FeEkGNEwFaKZ5zk2wa6YyE78nI1cdXC90+AaEB5Rl/ES+d7WYsegpGKPupEMclBDSyrVsmmCmf+7RvkwLqL/7tyY+NaSatTE2TM8H1EqtNpu7cZmesb0ksynBHH8ZD29KansKPl1Kuq2vy9JqFMbpxA5mdLYeZ8ZiM+ri4D4dx2hjqXerrjU0G4++FA98KJlzYZDzJ8sNaASEmULsQhjr9kNCEgXm5+9/A6ZOaDnTdSAuj3hXz1lL+r87xluzE2q8+RobyqLHGqQP4xeLQnLlQOEB86L/VsXECt3RE+oe1n0SmJhTO58v6ljb7FDdRktO827QJJmRwFy4HkEoVgerHMlOT8rYp0T22zjHDTv5lO1dVR6JIDGisE+re1nVuBUcDcViT2sjQQ4sWf1qqKMaUMEvSegi1CyhhplFcHmmXxSyhwAreTmqzO8Xy1jGcOV12SDTrsXThiNG8k9occ1OWGp5GlEAMSgVZrMk72kLaiLPWApPvjJYNg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,142 +159,73 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 05:42:41PM +0800, Baolin Wang wrote:
-> Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
-> options are testing-only configurations and shouldn't be exposed via the
-> shmem kernel command line. Instead, they can only be configured through
-> the top-level 'shmem_enabled' interface now.
+On Wed, Dec 9, 2026 at 11:54=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
 >
-> So drop these debug options from the shmem kernel command line and update
-> the documentation to make this clear.
->
-> [1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
-> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-
-Thanks :)
-
-The clanker points out that this was already all totally broken anyway. So if
-somebody sets transparent_hugepage_shmem=deny that's parsed in:
-
-start_kernel()
-  -> parse_args()
-    -> __setup()
-
-Which happens before:
-
-vfs_caches_init()
-  -> mnt_init()
-    -> shmem_init()
-
-Which does:
-
-	if (has_transparent_hugepage() && shmem_huge > SHMEM_HUGE_DENY)
-		SHMEM_SB(shm_mnt->mnt_sb)->huge = shmem_huge;
-	else
-		shmem_huge = SHMEM_HUGE_NEVER; /* just in case it was patched */
-
-So transparent_hugepage_shmem=deny would just end up as never before. Which is fun :)
-
-For force shmem_parse_huge() does:
-
-	if (huge == SHMEM_HUGE_FORCE &&
-		huge_shmem_orders_inherit != BIT(HPAGE_PMD_ORDER))
-		return -EINVAL;
-
-And huge_shmem_orders_inherit is still zero there unless thp_shmem= set it
-somewhere previously.
-
-I think probably worth mentioning that this was already totally broken here?
-
-But now we have an issue in that transparent_hugepage_shmem=deny previously
-would set shmem to never, but now it sets it to SHMEM_HUGE_DEFAULT, which could
-be set to e.g. always if CONFIG_TRANSPARENT_HUGEPAGE_SHMEM_HUGE_ALWAYS is set.
-
-I wonder in general whether it's worth having a shmem_parse_huge() failure
-fallback to 'never' rather than to the default?
-
-> ---
-> Note that this patch was split from a previous patchset [1], and renames
-> the parameter per Barry's suggestion.
->
-> [1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.alibaba.com/
-> ---
->  Documentation/admin-guide/mm/transhuge.rst |  4 ++--
->  mm/shmem.c                                 | 12 ++++++------
->  2 files changed, 8 insertions(+), 8 deletions(-)
->
-> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
-> index b187d618452f..0a8265d1cb55 100644
-> --- a/Documentation/admin-guide/mm/transhuge.rst
-> +++ b/Documentation/admin-guide/mm/transhuge.rst
-> @@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its policy will default to
->  Similarly to ``transparent_hugepage``, you can control the hugepage
->  allocation policy for the internal shmem mount by using the kernel parameter
->  ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
-> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
-> -``never``, ``deny``, and ``force``).
-> +four valid policies for shmem (``always``, ``within_size``, ``advise``,
-> +``never``).
->
->  Similarly to ``transparent_hugepage_shmem``, you can control the default
->  hugepage allocation policy for the tmpfs mount by using the kernel parameter
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index b40ab9dd3671..a233b18ab38d 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-> @@ -675,7 +675,7 @@ static unsigned int shmem_huge_global_enabled(struct inode *inode, pgoff_t index
->  	}
->  }
->
-> -static int shmem_parse_huge(const char *str)
-> +static int shmem_parse_huge(const char *str, bool allow_deny_force)
->  {
->  	int huge;
->
-> @@ -690,9 +690,9 @@ static int shmem_parse_huge(const char *str)
->  		huge = SHMEM_HUGE_WITHIN_SIZE;
->  	else if (!strcmp(str, "advise"))
->  		huge = SHMEM_HUGE_ADVISE;
-> -	else if (!strcmp(str, "deny"))
-> +	else if (!strcmp(str, "deny") && allow_deny_force)
->  		huge = SHMEM_HUGE_DENY;
-> -	else if (!strcmp(str, "force"))
-> +	else if (!strcmp(str, "force") && allow_deny_force)
->  		huge = SHMEM_HUGE_FORCE;
->  	else
->  		return -EINVAL;
-> @@ -5920,7 +5920,7 @@ static ssize_t shmem_enabled_store(struct kobject *kobj,
->  	if (count && tmp[count - 1] == '\n')
->  		tmp[count - 1] = '\0';
->
-> -	huge = shmem_parse_huge(tmp);
-> +	huge = shmem_parse_huge(tmp, /*allow_deny_force=*/true);
->  	if (huge == -EINVAL)
->  		return huge;
->
-> @@ -6047,7 +6047,7 @@ static int __init setup_transparent_hugepage_shmem(char *str)
->  {
->  	int huge;
->
-> -	huge = shmem_parse_huge(str);
-> +	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
->  	if (huge == -EINVAL) {
->  		pr_warn("transparent_hugepage_shmem= cannot parse, ignored\n");
->  		return huge;
-> @@ -6062,7 +6062,7 @@ static int __init setup_transparent_hugepage_tmpfs(char *str)
->  {
->  	int huge;
->
-> -	huge = shmem_parse_huge(str);
-> +	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
->  	if (huge < 0) {
->  		pr_warn("transparent_hugepage_tmpfs= cannot parse, ignored\n");
->  		return huge;
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] uaccess: missing uaccess_without_mm() in iov_iter csum user copy
+>   helpers
 > --
-> 2.47.3
 >
+> commit 8fcfcc51ba3a57d7c9ce7ad32ca5fdb886abcd66
+> Author: James Houghton <jthoughton@google.com>
+>
+> uaccess: Refuse and warn on more user accesses without an mm
+>
+> This commit adds uaccess_without_mm() checks to strnlen_user(),
+> check_zeroed_user(), and four iov_iter user copy helpers in lib/iov_iter.=
+c
+> so they warn and fail when current->mm is NULL.
+>
+> > diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+> > index 61055cce3f421..1738abf9a6131 100644
+> > --- a/lib/iov_iter.c
+> > +++ b/lib/iov_iter.c
+> > @@ -204,6 +204,8 @@ static __always_inline
+> >  size_t copy_to_user_iter_mc(void __user *iter_to, size_t progress,
+> >                           size_t len, void *from, void *priv2)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return len;
+> >       if (access_ok(iter_to, len)) {
+> >               from +=3D progress;
+> >               instrument_copy_to_user(iter_to, from, len);
+> > @@ -277,6 +279,8 @@ static __always_inline
+> >  size_t copy_from_user_iter_nocache(void __user *iter_from, size_t prog=
+ress,
+> >                                  size_t len, void *to, void *priv2)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return len;
+> >       return copy_from_user_inatomic_nontemporal(to + progress, iter_fr=
+om, len);
+> >  }
+> >
+> > @@ -296,6 +300,8 @@ static __always_inline
+> >  size_t copy_from_user_iter_flushcache(void __user *iter_from, size_t p=
+rogress,
+> >                                     size_t len, void *to, void *priv2)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return len;
+> >       return copy_from_user_flushcache(to + progress, iter_from, len);
+> >  }
+> >
+> > @@ -451,6 +457,8 @@ static __always_inline
+> >  size_t zero_to_user_iter(void __user *iter_to, size_t progress,
+> >                        size_t len, void *priv, void *priv2)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return len;
+> >       return clear_user(iter_to, len);
+> >  }
+> >
+>
+> [Severity: Low]
+> Should copy_to_user_iter_csum() in net/core/datagram.c and
+> copy_from_user_iter_csum() in net/core/skbuff.c also check
+> uaccess_without_mm()?
 
---
-Cheers, Lorenzo
+Yeah probably, but I'd prefer not to change net code unless I really
+have to. I'll leave these untouched unless I get feedback otherwise.
 
