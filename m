@@ -1,130 +1,134 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0D77606A687
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 13:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 843F9606A334
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 13:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4X8lJ/t
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=h9ZmvSFd
 Received: by kanga.kvack.org (Postfix)
-	id 037766B05B0; Wed,  9 Dec 2026 08:21:48 -0500 (EST)
+	id 7DD1D6B05B1; Wed,  9 Dec 2026 08:22:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F2AA46B05B1; Wed,  9 Dec 2026 08:21:47 -0500 (EST)
+	id 7B26F6B05B2; Wed,  9 Dec 2026 08:22:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E19126B05B2; Wed,  9 Dec 2026 08:21:47 -0500 (EST)
+	id 6CBC06B05B3; Wed,  9 Dec 2026 08:22:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BAADD6B05B0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:21:47 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 39D731403B4
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:21:47 +0000 (UTC)
-X-FDA: 85524507054.10.FD526C9
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 9A879180014
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:21:45 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="B4X8lJ/t";
-	spf=pass (imf16.hostedemail.com: domain of a.hindborg@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 46D1D6B05B1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 08:22:42 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id BD9F71C3B15
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:22:41 +0000 (UTC)
+X-FDA: 85524509322.17.C323D59
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 8F876120013
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:22:39 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=canonical.com header.s=20251003 header.b=h9ZmvSFd;
+	dmarc=pass (policy=reject) header.from=canonical.com;
+	spf=pass (imf29.hostedemail.com: domain of chris.bainbridge@canonical.com designates 185.125.188.122 as permitted sender) smtp.mailfrom=chris.bainbridge@canonical.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796822505;
-	b=yDAgrR5LFXEkMOvBmVH9bV2iNy30DjT1d9QZxgEZ40km6HKKKCFLIxuYDpsdSx0oOj2w4A
-	z+iXjjXIxYuTs3aNTgZ1fNsd81PxjOdJSMll52Q0O+Txn5dugInKSDJZmYAoxHMjs5O2Bn
-	38XCEwTiLOIkMKA2Po6Ivrls0pLMJHA=
+	t=1796822560;
+	b=4pBWPezH7ZI8lA12SV/6n8rf//Ow9j0iDNznPhObYYDwLABkNcBNWS+gbqe8XqBrTvzUQb
+	PgJjRgm7gD0EFjO8UMkM51lDidgbK7rVXh5maf5I/os/tPalPMcmYCOs/gYV06qtwwfDfB
+	Ib0kI06+s0mH2rFFrv2GtOpoIguXex0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796822505;
+	s=arc-20220608; t=1796822560;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
-	b=I56d+EOOP7+UzLBSLM4INRXxrh75V9v3ahAJ3MyqWz/Kip44JspIk+hHKVXzoRCQTotbCK
-	grpMnYJJA4z9dn7kt++obyd6N5ugOzJXFO/i6TN0eyWRzVxwAmPJMzYJw6DSmkfg2qZnnv
-	CnwvSmCDZttVj0liI0igRCRyCMAPdF0=
+	bh=4IcntPpBb6oZYcZN6gD5cJmfr5ALaZ0ilRncc6EEqlQ=;
+	b=TxIjoeDSj3SEn0KepnuITEuo/zwWnmAoUsiWahUxWy0dvIrZNTFwa6nr+7nK3L25VqTLZK
+	swONhKrNeEorG8Ez07h9zJ2EgNR2SC6lhwjpqcJQQ8L3YdNCzVsfWCwb2vjRpvBZNBWJ/3
+	lDe6xBTY8kSBcTiI6qZ4r67mpEbcOh4=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="B4X8lJ/t";
-	spf=pass (imf16.hostedemail.com: domain of a.hindborg@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7A7B7601C4;
-	Wed,  9 Dec 2026 13:21:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29F11F0092B;
-	Wed,  9 Dec 2026 13:21:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796822504;
-	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=B4X8lJ/tjpagycjvn8W7w3QBFxLP5iTbuHD9RdBiHq84JnbbbQ7/VU6nktEro8zuE
-	 e/tY0upcgZuyonKimV64fdYgV/+FhKts5bLnVfNZNyXmCGgY+p0khmmbGlgeTA1ZbR
-	 1LMXjL2BcBH9WdXyBDcKaOzD3FoDqbHegmATvPhVoWb68enMMU/lcfMJ0MAV4VYebR
-	 21KG0IHoAcnsiMXQ5riPcHp2oyha2PiYlIxmnjZa4q9pj3tE0CedkBdoGEDS4vOiFX
-	 p+nnsm6vFK5T3JYjEIKi98AYyXMxsh8x9tnNmSSeFHDpBBg1j+OulW5jbtKDvK0873
-	 DAjIbLI12+nbg==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Markus Probst <markus.probst@posteo.de>, Danilo Krummrich
- <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka
- <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Uladzislau
- Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
- <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?=
- Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein
- <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur
- =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
- Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Christian Brauner
- <brauner@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Dave Ertman
- <david.m.ertman@intel.com>, Leon
- Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>, Serge
- Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan
- Kara <jack@suse.cz>, Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar
- <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen Boyd
- <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
- =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Pavel Tikhomirov
- <ptikhomirov@virtuozzo.com>, Michal Wilczynski <m.wilczynski@samsung.com>,
- Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>,
- Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Johan
- Hovold
- <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Christian
- =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Dave Jiang
- <dave.jiang@intel.com>, Jason
- Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang
- <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- driver-core@lists.linux.dev, linux-block@vger.kernel.org,
- linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
- Mangold <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>, Uwe
- =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-In-Reply-To: <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
-References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
- <20261116-unique-ref-v22-4-12029383206d@kernel.org>
- <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
-Date: Wed, 09 Dec 2026 14:21:23 +0100
-Message-ID: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
+	imf29.hostedemail.com;
+	dkim=pass header.d=canonical.com header.s=20251003 header.b=h9ZmvSFd;
+	dmarc=pass (policy=reject) header.from=canonical.com;
+	spf=pass (imf29.hostedemail.com: domain of chris.bainbridge@canonical.com designates 185.125.188.122 as permitted sender) smtp.mailfrom=chris.bainbridge@canonical.com
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id CCB573FB69
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 13:22:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796822557;
+	bh=4IcntPpBb6oZYcZN6gD5cJmfr5ALaZ0ilRncc6EEqlQ=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:In-Reply-To;
+	b=h9ZmvSFdsdzaJsNAgZG4eTsWANCkrIGtQTxW3I1Y5t2FZYJBqVI3lKA96UKTAqprO
+	 FGiAGswFHFF2/ORbZ+1A257M9dF81f74wX9ozN6orUzNOC2iWoF2Yjod9QiUvrkva5
+	 jW1zwQpTVziOAHWxtgjEv0+gmkvhM/huOBZS/lKJZE14y7fVbfkBdhpHWwz9IEzCBV
+	 nCDP4Slr6qR3XHvCg+khyt/WHezfU0e52jmjrf6XigJYCNn41y0jnu8jL3HQ2Zon6f
+	 Y3SaZt+bxjJdhEGEvHpbMyBU3i/Fe3sr+Dhs87PelHaEQbNNKzu19kZkBmcgTB2Mcl
+	 t+ccQnz3Ibxq8ZeiNu7MzKSfnoT3V7w3sB7nheCVuld2YkUlXhMBbK4FhASo+3izYH
+	 hKFNSTHPY0siIs7+2QavW+nw314LD8mvP/LhQD05DH0v8Ec7lDaB1q0CsqFLiHYy0i
+	 cbglN+g6Eou9qqqX0HM7jpgv7UQ3CaAH5HrjQz1GCw9ZNnp/IPeipNZpXSz0/rNdu+
+	 EOypgQRrKbi5/u+ZedY+plJ9KwztzUaVPQ01cuAzIRowlqOrtUefs+oso9poiLHWwi
+	 EU4oRqGx/8De0bdltxnDGxn2cRwH2zPP3NwARSkVur0FXmMWMWD1nP3yKPGTe+MRmj
+	 O1WPDV5OI7ORQdA3CFSOVi+4=
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-49953abe51fso7636875e9.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 05:22:37 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796822557; x=1797427357;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4IcntPpBb6oZYcZN6gD5cJmfr5ALaZ0ilRncc6EEqlQ=;
+        b=Ui675skmy8YZCjH0RpaAwOlseuJF8SXpzQ78U/FZtpS8JUMCPdZyNS2tpwsJB6J1ee
+         UUo1vFVHjAADL0XMhy377CuU/RCqbWBvl1gVzp4KQ/+ZA8JRm56e0bp9Rxk+ayfyoslb
+         zLE6GapskhFsbdLfWS32QPxqKbg070R+BuqqCP8886wvZ6gt5cZzXSVkpqQuBJVtdBxM
+         EkvaOoVqe2Ug2xK+eLegzaiE7ZYXttHTJDdKacUAFXvWtxPVpLqs1OcsV0qYETuurF0W
+         iXeA4LykQ5M6uGI9iPGlKiXJpYb8A8c6szuUljdEcldImKMkUqW/JLzDnQmz8oH0Vl0o
+         gP9w==
+X-Forwarded-Encrypted: i=1; AL+hErEn9NU+GqivDpJaYY9BDq1JcfagjfYyE/z4wodN4/iWu7LoN22H/EjjKrA92r6RxYFPixgQlzk7Iw==@kvack.org
+X-Gm-Message-State: APuU4Z8kJAIkY7LbcDgWXezR1DQbMezwS0mYN+x4G7v+tR15e6tf1Aph
+	9sTYom3/KyuiFwrM/tKnvO85098m76T41QwMleDqfZOvUJPc4VDQBuQlFGoCwpTc2LcJ/JOPnBE
+	4V5fAIEanD8zImXwQHP7Pn2g5hOEfnbDSv3qVz1jgz59msH9EKC6bASZU6eT81ILrjyQ6
+X-Gm-Gg: AZFdTZc2zl5cGNcl7GO0IF2NeQpo3+WaUSWs+U5vkF0f+zdwvVjJhfzepsPGZCD2gh2
+	PA7F4pc+8xA34OTmCFfhhqe9LQSy29QrRyB7TqYKEYJntMhUpwIhetj8ReHH4Laa3JxvANvFMS4
+	NkLtCeoyP4HDIpKrQSSZQiLHlg6i5iBlibAjCnnDoL58sK1G2eGRrCp3Doa/Wtpw8bStBLT4los
+	Tl7f68QDCEJv51+lBFKzVkplrWhhaSiHQXerXmAp5v7u0cTNcoUElVy9na1HMT1qJAEPatplg0k
+	EEtgMUUdUHNtLhkBrQb2mgFPsQjAO/VrkN1vf7bpwyzmGX4KuJ9IxtISNXcWjS4ybPfE4ztBj/+
+	8ysadx0/r0gsfDxnIKKJu2TlYohEhMKBaEK1OltNdmlI2HZudSLNPWhY=
+X-Received: by 2002:a05:600c:6708:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bc0ed1e19cmr53461485e9.16.1796822557450;
+        Wed, 09 Dec 2026 05:22:37 -0800 (PST)
+X-Received: by 2002:a05:600c:6708:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bc0ed1e19cmr53461185e9.16.1796822557086;
+        Wed, 09 Dec 2026 05:22:37 -0800 (PST)
+Received: from px13 ([2a06:5902:822:4600:2d7c:fdf2:7e43:57c7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11dad07bsm31097725e9.13.2026.12.09.05.22.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:22:35 -0800 (PST)
+Date: Wed, 9 Dec 2026 13:22:33 +0000
+From: Chris Bainbridge <chris.bainbridge@canonical.com>
+To: Efe ata =?utf-8?Q?G=C3=BCl?= <efeataguljob@gmail.com>
+Cc: rppt@kernel.org, pasha.tatashin@soleen.com, jasonmiu@google.com, 
+	pratyush@kernel.org, graf@amazon.com, ran.xiaokai@zte.com.cn, 
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org, kexec@lists.infradead.org, 
+	linux-mm@kvack.org
+Subject: Re: [BUG] KHO handover hangs when memmap reserves PMEM
+Message-ID: <axlVlmQklrx8Tw2V@px13>
+References: <CAN6aPnzv5aWtwwczjnOYEGuoCXLkZ1y89Pz9Saqh5bbowz=iGg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAN6aPnzv5aWtwwczjnOYEGuoCXLkZ1y89Pz9Saqh5bbowz=iGg@mail.gmail.com>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 9A879180014
-X-Stat-Signature: n8qyahp5yzggem44pctjj7sc7cc3mcti
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: io1r3upe16pj15x8okwryixxxona86sn
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796822505-866025
-X-HE-Meta: U2FsdGVkX1+OYpWEmQgPAKLBkm12NVNPnVjziIHzNk84rZ/QZKha5mk6xPWooOaNc370sJMkWnCHruglR8578br+h0PW1MsJnW6aPEKSn8H6kD1CyWXlSIupS9rS5lpazqoHGVQx1kFOZi5lrGP3LZnKGwp0f4V1Ycq2KhYsCc9+aVhgGaZkijKUsSAhp6aS7p7F9d423fV/1mMwDfxwLHLpTCa/dS4deTrl/umgGZx6xL6KbHx5h+HdsiNtd+fvt0mZ0ZSkpInz2fJo1idsCSVAkruH3tnJ32d34Z31ry4QXCbbMmB4EtilgWI81XDtfbFnSiSPb+Hlfsv58Y4vs0Ne+C3VKdZDJrXfaONAdht403/VM6bQXawaE8BdEMLsQ0uk77zfeSdNFgCK/K6HF4xpyxK4/P5qdCx5/7JzqD7aXzNeJUbJbquAvcFYc7Wwf5vkFLCjvc8WYgt0VvdUaMNOpswq5oRnWwgX9lXseJVCuAsc4RlDp7740Pj4rA7e+bp/ux11KfyO0pL8VtCEcIOrgdfh+UGlJmqlOw6CnVeCTl7DgepVy/LmdloVyYNutBVfJFYw9b7042LLebBMe+rr+laaKkmn43E68g7uu6SPUXhr9ImsH/6iRaAN+cCo5ISDcGtjSOJQNsolvyK55Pp0anoEG6yTfBWP6O+2LOC669HIv7Oq/UjLKsJFoH4HSBtnrwPvB15SKbUp5Q3pk50Uzd+xOF+JSTAqiTn/kzbirnaDbwxY9IJFR2OJa3O/LwOecIUlepFPU57mgunMpMU6EW8PIuqY4OaBAYGq8wbrMHsRU07VFwIsHXPX0XBBr6Y3i14Iei4v0dPs9IO1Xn74XME9c0YRshAZvNGIU/VPNSmhedAVEqXaE6a0q6QNYT4Ni97b2nrGuFaLZbR3tCAoZVi0j++LfH7/CEoO46Z8nIRbEvbGoi9wdXRZanoK7HTsIWm5w7znUu6Yix9
- v6oGX/ce
- 48XKD3cRu9RUfIQoNfUIZazrfli8oHocMbx7i9v0QMumQ6RyYQpCeO9hkay2VCHh6f43+ZJVwdnlJezhdaz7eB/apj1IJSnyCJzmNhFHHe7q55vZFxgCvdKjj8YGyCNdhsd6SyoG3OfxWEKskesUSO7bPPv8NEDWH1QWNrQEpMk+OE8zEYF+d/X4pHuTkoyXx9YFrtw7rHDvOquSVwkMUr9qblG/Xp2jn2f8CTIbfNRnbRmA9kHM25VF+eIRMocH1FYu2TwqCGs5LZzo+/si3yu0YipLUblok9c8ImtXJzJAi0bOYdJOvK4B/iJA771n9bg4rt5ACm4ajOJ0S9ri7LDdmuscg2ayZwClxb61y0ukuX9mRl5qExRF3JZ0ygNdcht+eU9YxK12r8gdzNSqXlARE5jEPizqy6sNKuj4XuW+3agiZJH8nRxMy2T7Gn3ZJf33DaNaJ1vopO4Q8o6Z/wO13IZ8f9ZxH3I/NTVZJ4Goz5PLTiqTkfZ89ekxhEqTFMeNGdMVnp37HMKWryCEs17IrjZoEBlEL1pI9Ikkbw4wG0/L2qrHnIVwkdXKFGOuuaVhRzTP9GyggJgRhL4kRIf8FhhQWJmSCJ9BP
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 8F876120013
+X-HE-Tag: 1796822559-813175
+X-HE-Meta: U2FsdGVkX19HgAxS1UqXffXR6UKlXYxDnlosYy9jjr7vOuXM8rNjOceilrt/zKvX2wGVgR3LBTZiSpf2rX5xB6xzHcMOk+WMH0DHjcd8zO373D2RCMcx0v3OHet99bsCsVHc9uu2kPvgCxCZvzkwh8dBqgCdInaRQRjKosBA9Fg8a4uh2rTLeuWpKCvM+GlEOUiEWQk6B9mcAKijpR4J489FYmi5hMbPHYgwh0hlaLfWWbMnfs4DnubIfOKXTsK+C6n4wZIrFEZzuqs/6qNJZ+fwovEzVytDftAXLipjl8Id4jRaxIYHnJiZVmdUUnO/KE0MKPl0cvhfjLsW+sVcexIC8z1q5g85iDKtkb9Iam8XUl4IoRsTYoodCcVJZ5Rd+XB+GIVg+GNKLIPSBwz6VrsZTjks4mvgGNOgbcKUm/BjuXKeSFaQmcIJxBXMQtpBHZYCRhcmitQQzUY1jeyisxY4xmnoa5Vnskzm59VXTH4pyU4r1ybnrDdXi3Vpl4sWyAni8YD578mdPo8hSKwwDEdR1tHuodR3+PEBJ0NkAYhzIj7+SrskjRcyNWhF/dd1Fhq6ckrDeXWVESMTqlU2CPdt9C2CzCvIBwRygPM96fIoFUKyfFJ2uBHA4HQOE48cLuZYdUZuG23Fp+zv9+IJcbC0pAwueb5VVGHti/jkKBDU/Ilye47HPgDS2Iu3v7FeTU2COvsrWmC1PcpGQ0bEmSPJEr7OFfZLkp+RB44eZ5JSd12yIgj9jtwX1ZSFcUz90hbMBjJisncMjjxqMjd+YUfooync/QkcdLAbpB/Ea9cf8b6s5tV85JNJ1tPzFdl0QARPRl5Vesg5yge1GyiJ6VX+RDgNzTH8adlFqOTicuYRJixJBWPz4DzOGxkG+9U4hTTeF5qz9zXiCCAjSQeWx1S5NFixUwruMgn5KeXWHBUAOwk0hMzG0oa02X4MDRURWoygPXTroSSSgPbikVW
+ 6w9B3tDH
+ eNIds+GZJmLDFermVyQorCCnyGOPGgTRHiob6RECHNSH9Eb99WQvaJtZv2A976++ZGegezi3EEz58eGqOZSCVDxIDSpsmR8mn8plhAsdJ5W9n3n7ImKUAOwAvCJPhS9T8UZiw5zRphWdsXTKn2j8w3W/I62MG7vFQrCKJFK05KJbBJcLL+FrK5DlJrbvbeWiLM0GmkT7w3CQveIABT1rPGeRrVjZOWNeO4sPpEgUj4EEyCfDCA+inLTheJKy0eini2EBZ69tM4oZo7VduZN9AgqaAYqsqTPjdTsLVPj7RgGx8/A4m/htv4bx+c0wurQccCgrgWPYcldd5HUiKRXRhvPuioNozUcfBXwPGZ2Cyz1lKJhH5eE967VBTyBdsu2ubH3QrYWotOUqfhMNvSHBldvaNYHZIeM1JRt4FGWzYb5GIwEmAqfHQ9fdkC/WKHoETbgGFmcze9cHRisBoviqI9qDdmIIInWXk0T5aGgDEGCeZpTT/4tnTloyrFbQMLBHpobx9T9x91U9ahVEczbMC5CJxJ+/fJEyX5SEoeEehhCDuuoFsespGILKrK7dZAJYOLhRejqLsl0ehVIyiXhWC2SlHwg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,67 +137,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Markus Probst <markus.probst@posteo.de> writes:
+On Tue, Dec 08, 2026 at 11:10:30PM +0300, Efe ata Gül wrote:
+> Hi Chris,
+> 
+> I saw that Ubuntu 26.10 disabled KHO by default as a workaround.
+> Has the upstream handover hang with memmap= been fixed, or is anyone
+> working on it? I'd like to check whether it still occurs on current
+> mainline.
 
-> On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
->> From: Oliver Mangold <oliver.mangold@pm.me>
->>=20
->> There are types where it may both be reference counted in some cases and
->> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may =
-be
->> unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
->>=20
->> Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
->> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
->> conversion is sound for the type. A type that implements `Ownable` may
->> only implement the marker trait if it allows an `ARef<T>` to exist
->> together with an `Owned<T>`.
->>=20
->> - Rename `AlwaysRefCounted` to `RefCounted`.
->> - Add a new unsafe trait `AlwaysRefCounted`.
->> - Implement the new trait `AlwaysRefCounted` for the newly renamed
->>   `RefCounted` implementations. This leaves functionality of existing
->>   implementers of `AlwaysRefCounted` intact.
->>=20
->> Suggested-by: Alice Ryhl <aliceryhl@google.com>
->> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
->> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
->>   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
->>   safety comments. ]
->> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
->> Acked-by: Danilo Krummrich <dakr@kernel.org>
->> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
->> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
->> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
->> Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
->
-> I haven't unterstood yet what use case this has, so I am trusting the
-> other ACKs here. Maybe a precise example would help?
-
-There are types that may be both reference counted in some cases and
-owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
-be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
-
-For instance, in block we want to have both `Owned<Request<_>>` and
-`ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
-in this case, so it should not co-exist with the `ARef<_>` kind.
-
-Before applying this patch, it is always possible to obtain an `ARef<T>`
-when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
-would be possible to obtain an `ARef<Request<_>>` while holding an
-`Owned<Request<_>>` via the deref on the latter.
-
-So we split up the trait to allow types that opt in on the `&Foo` ->
-`ARef<Foo>` conversion, and types that do not. To do this, we rename
-`AlwaysRefCounted` to `RefCounted` and add a new trait
-`AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
-ARef<T>` for the new trait so that only types that implement both the
-traits get the conversion.
-
-Does that make sense?
-
-Best regards,
-Andreas Hindborg
-
-
+I haven't heard anything about it since this thread back in October. If
+you've read the thread then you know as much as I do. For the purposes
+of Ubuntu mini ISO, the workaround was sufficient.
 
