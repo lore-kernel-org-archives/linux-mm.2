@@ -1,98 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8DC0606A33E
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:34:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88D61606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=fwhf1jTr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=varPhsNK
 Received: by kanga.kvack.org (Postfix)
-	id A026D6B05B8; Wed,  9 Dec 2026 09:34:41 -0500 (EST)
+	id 576B46B05B3; Wed,  9 Dec 2026 09:38:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D9686B05B9; Wed,  9 Dec 2026 09:34:41 -0500 (EST)
+	id 5279F6B05B6; Wed,  9 Dec 2026 09:38:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 916FF6B05BA; Wed,  9 Dec 2026 09:34:41 -0500 (EST)
+	id 4156E6B05BA; Wed,  9 Dec 2026 09:38:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2DF256B05B8
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:34:41 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C6123160147
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:34:40 +0000 (UTC)
-X-FDA: 85524690720.27.4284FC3
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
-	by imf29.hostedemail.com (Postfix) with ESMTP id DF282120015
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:34:38 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=fwhf1jTr;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf29.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.115 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 18DE36B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:38:11 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 6C001A0415
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:38:10 +0000 (UTC)
+X-FDA: 85524699540.11.5825B6B
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 5FC66160006
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:38:08 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=varPhsNK;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of bxrrosbusiness@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=bxrrosbusiness@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796826879;
-	b=FwIBTRbKT59A7junOHe4ZOMynrmHf8asTdN1FQr2B7kO7pOpsS0CQyu7zGZbbXUwmIDUbA
-	SLL1nmyXd1O8JAbdu8QVTAOTkLdlGN5HJObRQsrWTB+BLVULSKM1ZOhOQn4dmngd7tO6P7
-	sCpJRcx9SGeUOwRagTMNUbowuL09dQw=
+	t=1796827088;
+	b=X4t6k+Xd9QD8xAZRewk1oDJrNFhP2ziXkOZafFTedNZjB8tVNqpAbjRHsaEd0cTRzh+27W
+	KICPjXTrU565C0s3xb5pT3ijvcCS6hNC005h4ZA6YVaJTZ7Ru2vLWrIsm6Y+NePdt0B72U
+	8QJQF6fxu3cibokeEu0uk+24VPj5FfU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796826879;
+	s=arc-20220608; t=1796827088;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nls59bcTUOl6VjdXvqQ9wUdBdUPNeqcWN3IZiu5tIjs=;
-	b=urx8RAHcweJJ2UfwCwwlch1yWKXzatDH37628CalBwTEi+COwThKiD1bM2TY5jX9nQmvaY
-	bBxmOC1zeg8GqnDb1T/MYjYtq8wwzKefsPGhdgAQD8Lj380C1DLnYnlIYQ1rEidSaO0oUB
-	FurWUw1AR1STRKspt1lFTtok5e8ydy0=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=+V7csZKQeQwtIt8GZzDKeqIVLrTtVvy6W+T6O6yXzdY=;
+	b=PcN1NpcyWkev0Brh6Vi0mYrQlGH9GG9BIAfS5A4ZwSPQ8NRz/p9HfSGn3OjfbDq467LQJs
+	y7eIzDHlRbwBkQVkC+4Tdo1C1sSCdLurlKnB1uRysS6BHyxrCyhrdZDlxJJx/2iee93tkf
+	VD/s+HiBp+6bF8uTVwvIr7mlUIKYDag=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=fwhf1jTr;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf29.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.115 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796826874; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=nls59bcTUOl6VjdXvqQ9wUdBdUPNeqcWN3IZiu5tIjs=;
- b=fwhf1jTruEDfSEoVS7HID9G8x3RUkcK2Y+xCnLxhBX7p0wBwaUkk+ch1s4ZJuW4nurZlVq
- KmECDsmGdHmO/qFqrIo4d2jO76KIyKdnV83sYWda57zZE8fiQWvJG2DjOcXZzmHS8qimhO
- 9P0AUm2YH4jt++U6SrTalvD/WMVAQJfGpaWMtMwOYh0gJp+5gOXfyRzfofvkN6KHONIfpv
- 4FKMq+WbMIfPvXqvKe7/7FWF1FQTSYIaxu0okRuOFzP9TxPUgyYgvqnTPcnrYNSRFuS5z5
- nb8Mg/bU/725lBXXn7CVcxqpQOrLl9I6wo84MVM81HiBO8+diprVwIAyeTQPRg==
-Message-Id: <20261209143356.4174114-1-liuxiang.277@bytedance.com>
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-Content-Transfer-Encoding: 7bit
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-Date: Wed,  9 Dec 2026 22:33:56 +0800
+	imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=varPhsNK;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of bxrrosbusiness@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=bxrrosbusiness@gmail.com
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so7577295e9.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 06:38:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796827087; x=1797431887; darn=kvack.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+V7csZKQeQwtIt8GZzDKeqIVLrTtVvy6W+T6O6yXzdY=;
+        b=varPhsNKuuNKZONUlqzeqn9/ppiKeX50ddWZafj5O17wLOQ+DAqJoI7wQr8NUV1e15
+         VunAUtzZgV8m04l8pXwDHZKhNVbbX5E9c2oSguSb2GHl4TgATvL4ScJgxj+lgPPB6rUH
+         OTCKwBdngoXnYyu0lAdRXbw7SgJt7KnZKVokgb1Ef/oKYHXzWd5jqp6vW67MPKZu7nJL
+         HgbMkHX2IN/cxsyUpu2Rk+l0vEgExJEn2S6WRfoo1PfWan711kOcS0w3/ITMVtHlhbpb
+         x8ftnxBkGFpxLidZeVZ6jngliNftpC3p8nIqtSFCSdKlq2dTArL00MR+VD4zKg/+/qbT
+         8mYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796827087; x=1797431887;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=+V7csZKQeQwtIt8GZzDKeqIVLrTtVvy6W+T6O6yXzdY=;
+        b=GHsC6CAdIVX/OI3OhQbSI34pF/CXXtP5lM11bFrVmpnxAWECbDAshc4gF01L8COm/y
+         vKy8hzWMLw6hX7kRKSLF5zoOicmnAB7JxLErR8PtPp2FSm/7jli/mv06xSx9K5Z51gXl
+         d4I5I1/kUO5evx7csMporn62yYJSn6j4sjJvTBo4lhFJ8PbsOfN3oivb1FLfqlx7/5pw
+         EFw+Hg/+8kgc5tkejUsHegzAAx1c7CLCbIy7nhF+B6YN3nv9SpBEnQu7oqT08baDxQyg
+         wSG3C68ozcnzf7Offm+xbfRd9Z8SBN02KHGSE5+LQt09r7c96j7hA6aCi5LuN3aGgftD
+         nYrA==
+X-Forwarded-Encrypted: i=1; AL+hErHguOX/U7Gqyg2XjR50QG1ref5TokuvsTCajWxKT4SYTKu+63TMaB92xBpmaxJEySo5uCMQ74O1AA==@kvack.org
+X-Gm-Message-State: APuU4Z9j0BUpaqlZzrdl/hTg+I4WC0TwJtP2wUsqFC8T0G4eSul0fp/6
+	vB45kVhCIHCJdPanbX+Ic8Y+HuxlGwPjdFfKzi73ac50oLXdqOgx3s2l
+X-Gm-Gg: AZFdTZdkjuE67kRrwBJCRTcdXOiau4PlyXQ8qpX9UxxRhwJZIR6Vp5WVnyN2x0VJ1F0
+	/rXH+/3TAMmyvru6CKiw7Z0DgERyL4OBE6VmUTWX59xksOKk8WJbv2Rr1wnbb9T6FBGrgd6zt69
+	rjo2ADNGlYv291OZ8+7qaF2MkH/TB4TuDn/eQ9Oln6+ZIyg+V0ejID52cTtK+n7ImEM0giqRwSD
+	/SpWLP1+8avr99VdsUzBK15aAdcue/tQRlMIFQ3RygSiyTMpN7yRUhAuqLkHhvIclT/NLxz6oHc
+	b1n8NwlgTpOA1u1uRtXrOomBQiUCJ4UL/olvc9lp3ZfSUiRvRlru8WsDU219ynPtjrXyTmpcLmK
+	RrcEXtcqP6fu1EL/fPEn0SrEEJcjPznICGBDAJPiVZGYn7UmXRm+wnPv9Gc2c5xdFO9w0b5+Wx/
+	jWlYmMBLnD+qDw7nIM6ZUQmPNmUmHaAMUsSWum/2lVItAQyIo+kkTwUU1ZUvWFHBAxLGtNqvmQv
+	DBRFn08Ny89Ptr108I4sFlQ4YmcWYsoOTDIy+K85pSZCuD4e2MSD9yUGzIyIH5UEC4J4gJu/fQ4
+	JiQ54Cn6AhgjSvsigawvot4GIjEVhJOxaqaIXmelKpo=
+X-Received: by 2002:a05:600c:474e:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bc0ed0c5f6mr54983285e9.11.1796827086681;
+        Wed, 09 Dec 2026 06:38:06 -0800 (PST)
+Received: from [192.168.1.85] ([2001:818:ea89:7900:b672:72b5:959d:7309])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11cf9aa0sm42319675e9.9.2026.12.09.06.38.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:38:05 -0800 (PST)
+From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+Date: Wed, 09 Dec 2026 14:37:44 +0000
+Subject: [PATCH] mm/damon/core: fix typo and grammar in
+ damos_apply_target() comment
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
-	"Bo Zhang" <zhangbo56@xiaomi.com>
-X-Lms-Return-Path: <lba+26b1966f8+d2dfd0+kvack.org+liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
-	"Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Yu Zhao" <yuzhao@google.com>, <linux-mm@kvack.org>, 
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH 3/3] mm/mglru: clean up redundant set_initial_priority() and max_zone
-References: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-damon-typos-v1-1-af6579947c78@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNL3ZTE3Pw83ZLKgvxiXTNjU4vE1OSUFEsjcyWgjoKi1LTMCrBp0bE
+ QfnFpUlZqcgnICKXaWgCvm+VfbwAAAA==
+X-Change-ID: 20261209-damon-typos-6358aecdd927
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
+ linux-mm@kvack.org, Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796827085; l=1895;
+ i=bxrrosbusiness@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=qlRsAG9FK/D8wT4ro5+uwJGnI5M6pVVVhHJFN5tNqXE=;
+ b=l/1eW5gZQoix0vK6KVX/eMeOZtdfQ2BF5+RtZGV5bhmoeQDwYD9vvzzv5ByUDtVeGDnLzIWgb
+ 666vs1M38HeAZ67ad8Z8hq9WFBJtJB8Oo+zTChpWxXp6R/T837yN/Nn
+X-Developer-Key: i=bxrrosbusiness@gmail.com; a=ed25519;
+ pk=KM1QkBkYvA3nQnry8mB1NdkNa6LYq1rcCFck9zuD41M=
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: t6mx6ykea6dsmt8ef3o3srqufbsz8gu6
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: DF282120015
-X-HE-Tag: 1796826878-54082
-X-HE-Meta: U2FsdGVkX1/q65dIB1f3HhoSYHmon0vdWh7LYnHABEqh4M9xS/KjOJNXl4P5DB57Uy3xgW2im/jkEEqniTJZZPvw1PX14rw1bYtJ4869j/eXOlrzmNPnp8h7Bvv8oD5V7tnuA/tyV5kEdljaJ/O1ETj4U+Rkgxz1zchxfEm6IIoNmhNkKHBqQvGl9C9DeLvc5A6sOb0norO8S5bwdq44jFFQYkK8K2ojZBGsdvikFrnrhlVtEJYdgLW6euqv/uHCod8kay5VIDiz9R63hOeLpJLrV8zYJJL5Vrf2AoaJZdyIGn0FiGSZDXYNE0cXxt2owcgy9MvoE1W4WN1gOF6mJq0z0MhyOu2vGC4By2i6HSm3IVCEAvDfjIL3oEi2ZIVERQ+7+09nSI+cvIj/Qeot9XU28qYaqzF6Ty2EMKsEEQlfrXXUoDfVY5FZ19w1a38pIWeCx3CRa97/iGNzof35GDPy6jpBDDMMiLBL93QVjQrtf2WKgrQdzOEIN68IsNB5CN4weXCkzieyU0U5mNgMU86vGIWrh3yGyDMVjxIQuT6NL3t3a5VCD63liuwNzBFisYU3bhPyiI8vF3ek2lDUoEcCW/JMPNVQv2ZWa1hskwOS7KfFOY1AqdjIl+GTjmk+gDeJGxyLJjjL2JPtPtdOOCZHFSpW45RPBZZVTF9BQ5Q/HXrT9GqDVCxxaC56/exCDxDiLGEfeIk5vGvBWrVvkWx58/x5cXL1/DR224GinPWvfhq8k7s6incJwceOtjG3YWKSbyzAzjrgXzkiHQstHkn5dBH+jfVVncgtsmYGRWtsUcScXmdrg0DHp3OxHvfmOdg/wKGgjUjAeov+FoMnKXg/JJPcea2J2kjzoBwymDlQSdTcMSrX0Y0a5CHnfvfEK7p6Fi3IFWHAKJWni0oppiGpfZgzbbQMvz9aLB0sbwSvBErgowNGz2cD3dLRkyfcGuGwkSaPO+OV13JKUeF
- XJOZPnrB
- 2r5fHUUfrJw1xrlHIhoy46cYC5+Ntv0Np2GK3pE40Rixzzrpju+VoKc0GVgDzi4Nvh3bXBXddOrTBZvR+yxVvGiYo3V3f88GUxBw+H1cVKkEQ8oSTP4K+IcX2/PWsxfbk5hfktT2UftJ5E+u158JVr6I5kNRBn0B38AVflheI2avrIU1jIPe79djndo8muEQQNI4Ya008X+ieYPDI/3IWfh9TtkjpQsPZQ3Ios9hW16zvZZTqqqiFBd2YmSUL6CWwApLQ+d/tFAyfmZ2Z4a00a+CgNgZa71j9pDHhbBoJMAtuFS1f7TQmruxKjB4MBL4BehDWE/o/Y1ag83asVpsTekwD3pxsGEj8BVVVayWo2iXDXETZr/8oALjoSmgaRMlnz3hoYvyCge7TGP1PmWPJW144MzO/2Q4gZnD7yzdeJm+fB9ktQwF6KGOYR7cSmRU7rRhd8dfMqgQh7EkoSrgPSBpjI1SGkmWSWkxV+Mh6S7Skf01kV44V3KfXWg==
+X-Stat-Signature: eq9zg183rwps4mdiimqsioimauqdy39c
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 5FC66160006
+X-HE-Tag: 1796827088-776780
+X-HE-Meta: U2FsdGVkX1+Ph/ZRVC1qr5KFF79L5vGIZaga7KUKAKhFujf0Pl6kwztOqkDsMHQbMkHbLqfqnKC1qE41PatlADKwIaELP5daNfNX2oBQam9fN0pfpoREWnkhM+lmIMz/9A/AgiSSYHPfkBFk4SMkVNIDFvZBkh/s1sQAcbNFVbdzJb2agfnqxIbtOxpKjgX6s6jDoDbiJB71g2yRo2sZfJ1JvCHigRl+y+AbfYl7GvvtMcGljS3aQR3JWaMobzkjfCZQqFVc8YW7bsG1GOqiX5ga7cqR9DSmtgMFoAxiuVdJXhvyLlXDGthhvw64H2kW+mHSEfzgQ3qHgSrJ57dtlmfO5aBjCzgvSynlxT98J2sNyr6jySC2yY9slEGBAGBRY4Mxwb068zqIKwOERfZPNKGSs0G912WJLxrwp+wg4hlpGfYAfSQcQcKdUenR3IvBndh6J3l3On5H/Ui411em3HH1qNzwVJEPVE4GDvAm2jvMgPg+uMun37slZwd6OkjsiOdGSgQ3NsGLgGYenbkVadXEGt1EFNlIDo96cJq2ND7931BWUzEpQ+N4KCGFVbWa8VjtqxyEX7JzSHtW1aBEGYGkM3c+FUeQxHOt5Q7yoSHJFD7QfaSneuV3tJxAjCtE59GI67JRziQgR5bRVh+UHbziUog87OfsuhTpFtRo0mlA0f0kJyQ9w9iMcmc9SnjQV7gO08AjwEe30f4XDoZFnibbhnAwOGX+kEF2wMYttXVyvy4JsBHljlVH6j2Xirs9/IDiQHSMSHZcMslzEmVCbj3KUg0EfvDiv3DJmeURkyvC0bfGPK0nsh2PeETvMifgJ/VucXAqAeiDPw2yHOCeqkouBTFbgiGa9sSALTz2dd3WfW6rMZM31yLl3yVncd3UpnJrGoxXvC5li8qVldcO2p6JNcXyk8yU6PXE4cHb6zA1Pp5iUYjssZN0RRN8VyB8pHQxZqLsLb1K1jaRI28
+ p2/n9oSq
+ lIGgI7wlmSXqP7YjchcFkFHb+v+CZmezaNhP7Lt7njlb2GflA0t+kHCtqigLRgPLPZq8wFfB0fEUvH6dR68X6SBs74fxfLXsg9Kjm+EkxbmaO1Zokq2OsyNfyj1yjZ4by67h6zJndhuiiMexsYL/ikjr1r/FHYrZl9rPzUltwXqQI3KqJGNnQTbxNHqs3dJMnWU+zJx4K+ULw9XJYg8Rb6Bz4e9DuewKdrRgYi5shrmswUgzSiI3fsv68tJghFgCxBB4bFUA2XtevgGgYmDGeNkEZT/UNAl0uFttFgfEePqXzzxFCEo7yWnCsm1pK8Wmhez7jpxD4tuNdZA11v5CALsewyMGF5LlrAcKcDqulW1Y2xb6BdzKJ0pUkHALZkBr9H3jzY6Tq42nrPmVMbT0EXIF4OTJ/Y6W3x4+7Hk2UyhogAJz5y5noJSoAQh3C+obyUFft/TERAh1WeE/Y6HiTLin4JFQ9RZ9aleG246IoiYBH60xPN4QxgnCVAXJrAdPomxIj5yFQLzR7Ar18Z0xkpPY+E9MQgUpHqzjUtG3Tsr4B+Qp7RAB6i5XYcFEsMOgv02o4VIf0C7celsu2JwWTzmWPGm3uqkhhgtUfQyJgSXG2jQoh2YmICnnwTNJE7v2Db/YeHT0o5VTufItDViHCmoV3EvraaCuxAvCR/XRHSG9ya6yn41+9hhym3mrI6idNUmq0UuLWaqx1eq0WGNnE6Ltoyw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,71 +134,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that lru_gen_age_node() checks the summed expired evictable size
-against the priority-independent MIN_LRU_BATCH threshold instead of
-calling lruvec_is_sizable(), two pieces of code are no longer needed:
+The comment in damos_apply_target() that follows the
+damon_do_apply_schemes() call misspells the function name as
+"damon_do_apply_scheems()". Fix the spelling.
 
-1. set_initial_priority(pgdat, sc) in lru_gen_age_node(): commit
-   30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
-   added this call so that lruvec_is_sizable() would see an adjusted
-   sc->priority on the first pass.  In practice it was already a no-op
-   on the first pass because balance_pgdat() calls kswapd_age_node()
-   before kswapd_shrink_node() initializes sc->nr_to_reclaim (leaving
-   sc->nr_to_reclaim < MIN_LRU_BATCH).  With lru_gen_age_node() no
-   longer reading sc->priority, drop the redundant call;
-   lru_gen_shrink_node() still calls set_initial_priority() before
-   shrinking.
+The same comment also reads "and not violating", which does not match
+the preceding "doesn't lose". Reword it to "and doesn't violate".
 
-2. The max_zone parameter of lruvec_is_sizable(): shrink_one() is now
-   its sole caller and always passes sc->reclaim_idx + 1.  Drop the
-   parameter and pass sc->reclaim_idx + 1 directly inside
-   lruvec_is_sizable().
+No functional change.
 
-No functional change intended.
-
-Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+Signed-off-by: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
 ---
- mm/vmscan.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+This is a comment-only change, based on damon/for-next
+(1ae6517ac9f7).
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 35fc2d5e0593..c4c7c55aba61 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4511,13 +4511,12 @@ static void lruvec_evictable_size(struct lruvec *lruvec, struct scan_control *sc
- 	}
- }
+The "scheems" typo in this comment was already pointed out by sashiko in
+its review of the RFC v5.1 of the original series, and SJ replied that
+it would be fixed in the next spin:
+https://lore.kernel.org/damon/20260411180333.79709-1-sj@kernel.org/
+
+The merged commit 2423bb5fbe81 still has the typo, so I am sending the
+fix.  While reading the comment I also noticed the "and not violating"
+wording and fixed it in the same patch.
+---
+ mm/damon/core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 948029ec65cd..090f18cf9961 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -2984,10 +2984,10 @@ static void damos_apply_target(struct damon_ctx *c, struct damon_target *t,
  
--static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
--		int max_zone)
-+static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc)
- {
- 	unsigned long total, sizes[ANON_AND_FILE];
- 	int swappiness = get_swappiness(lruvec, sc);
- 
--	lruvec_evictable_size(lruvec, sc, swappiness, sizes, max_zone);
-+	lruvec_evictable_size(lruvec, sc, swappiness, sizes, sc->reclaim_idx + 1);
- 	total = sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
- 
- 	/* whether the size is big enough to be helpful */
-@@ -4566,8 +4565,6 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
- 	if (!sc->may_writepage || !sc->may_unmap)
- 		return;
- 
--	set_initial_priority(pgdat, sc);
--
- 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
- 	do {
- 		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, pgdat);
-@@ -5678,7 +5675,7 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
- 	if (need_rotate)
- 		return MEMCG_LRU_YOUNG;
- 
--	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1))
-+	if (lruvec_is_sizable(lruvec, sc))
- 		return 0;
- 
- 	/* one retry if too small */
--- 
-2.20.1
+ 		damon_do_apply_schemes(c, t, r);
+ 		/*
+-		 * damon_do_apply_scheems() could split the region for the
++		 * damon_do_apply_schemes() could split the region for the
+ 		 * quota.  Keeping the new slices is an overhead.  Merge back
+ 		 * the slices into the previous region if it doesn't lose any
+-		 * information and not violating the max_region_sz.
++		 * information and doesn't violate the max_region_sz.
+ 		 */
+ 		if (damon_first_region(t) == r)
+ 			continue;
+
+---
+base-commit: 1ae6517ac9f77b72f0ba72ac4850a2f707c9e1c6
+change-id: 20261209-damon-typos-6358aecdd927
+
+Best regards,
+--  
+Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+
 
