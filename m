@@ -1,95 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE7A2606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 04:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84CD8606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 04:10:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6q5ycWb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aa4ZIaOp
 Received: by kanga.kvack.org (Postfix)
-	id 7363C6B05B0; Tue,  8 Dec 2026 23:06:08 -0500 (EST)
+	id 6CBA26B05B1; Tue,  8 Dec 2026 23:10:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6E7236B05B1; Tue,  8 Dec 2026 23:06:08 -0500 (EST)
+	id 67C796B05B2; Tue,  8 Dec 2026 23:10:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5D5256B05B2; Tue,  8 Dec 2026 23:06:08 -0500 (EST)
+	id 56A736B05B3; Tue,  8 Dec 2026 23:10:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 325166B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:06:08 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id B0959C02F1
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:06:07 +0000 (UTC)
-X-FDA: 85523106774.26.E2B63CB
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 05709140008
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:06:05 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P6q5ycWb;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 26D446B05B1
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 23:10:15 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 518AAA7B02
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:10:14 +0000 (UTC)
+X-FDA: 85523117148.25.A1B130B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id B455E4000E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 04:10:12 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Aa4ZIaOp;
+	spf=pass (imf12.hostedemail.com: domain of patchwork-bot+netdevbpf@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=patchwork-bot+netdevbpf@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796789166;
-	b=2ooSy3tj1j2Rfpj01+Ou7VE/15NedWYF0G9+sXHEZrC9+qDn0uXZ6lcjoXsBZ5q5h1u3+U
-	NV4msFiOX057XtRPtl5HEaerDlMEk+qaPXvWCgJ1S/HhmHWiM9UN89L2/4v1go9bhOD7kO
-	YC159sZ84JN1GiQzUHieb2Ylvw0KLSI=
+	t=1796789412;
+	b=yZokHRjrSfdEg+YcwODIY6y1GNO10/Y/v/h9Hpd6qUYvJIQ0sr9kJDblwSXWfAwgjXlsPS
+	Dcd68qFJPBVuLJQtl29zhSq82oA0/lQdM5AClHWvwv/kNp978gS6Is2YRqjvzhlLyoxY3E
+	6W68xxT2Lbz3FNNRIHvrFmAla10XXF8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796789166;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796789412;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xFZAQa/eA58n3PRVUu8O20vOYu80Fcx4yie/uXS3QBQ=;
-	b=oIJikNr7haDQys0sWtOa2APxL5Hv5qO6cVVvMDT+OPK2+Nk4cbSE7C4mv8k09JdqpM5ps5
-	25aD38eT6FTtw6/fuMeSm1CcF6FUgO6IttXgcdHcCn+zLSed2M4lJu9jhadIQWPbAItpKp
-	UkAtTuF0sCPRKMkJstRlFEQUcvFrXpU=
+	bh=XVzEKFocIEtVQsRII68Sji4PCHtfadR/5LZnGl2rFVs=;
+	b=5WMyD/Vsyo8AQoX/AthYtC3YjqCTMXP6HQSlKMOXo5jDmaFxlQ0nkW4pJqiC2TEi7W351s
+	oGoniVRuuvm/nch6pPOqT9OeQvSq9KHMQVCj1+d09hjCWKcW1focvoD/EDD6QE8BJllZfB
+	Af7gwziSCsnvGz72YWyysFZImYqTtcw=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P6q5ycWb;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Aa4ZIaOp;
+	spf=pass (imf12.hostedemail.com: domain of patchwork-bot+netdevbpf@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=patchwork-bot+netdevbpf@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 18B2E45096;
-	Wed,  9 Dec 2026 04:06:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E2151F0092B;
-	Wed,  9 Dec 2026 04:06:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3685B61287;
+	Wed,  9 Dec 2026 04:10:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEA971F00A13;
+	Wed,  9 Dec 2026 04:10:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796789165;
-	bh=xFZAQa/eA58n3PRVUu8O20vOYu80Fcx4yie/uXS3QBQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P6q5ycWby6Q+yuGkTc/Y4dfAL9E9cZXIHx5J3xCfN7nr2CypwZBwxeSMnWtgZh3Qx
-	 GeXUh6yf5Ud6c7sMudK50SerHbAJojo1tB2KQ5hrX3FF1SGYMOV7pCn+9Ac2VoDhyd
-	 e8PQatfyMmLEv/1qZg0AFItzkCWVX9GBgCWEOKcjqFVKPx4KwAkQK7XHyEDgeBHbv+
-	 rsBIG7rG9T4UGsITYYl/TySRo6+IFV0zF3LIxW1ocIjbg0+ExrmqqEm8n/9YJJtUtA
-	 IMxB7EXkuS+674P2/4yJiAsZvai4OWQ4c0r8hfRGcrUHc58FSKhKSqVH8icofgfVf7
-	 +xQxr6IGg2nOw==
-Message-ID: <sashiko-outbox-258011@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/5] mm: take a folio off WB_DONTCACHE_DIRTY only if it
- was counted there
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mike Snitzer" <snitzer@kernel.org>, "Matthew Wilcox" <willy@infradead.org>, "Jan
- Kara" <jack@suse.cz>, linux-mm@kvack.org, "Christian Brauner" <brauner@kernel.org>
-Cc: "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Christoph
- Hellwig" <hch@lst.de>, "Anna Schumaker" <anna@kernel.org>
-In-Reply-To: <20261208040551.94273-3-snitzer@kernel.org>
-References: <20261208040551.94273-1-snitzer@kernel.org>
- <20261208040551.94273-3-snitzer@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796789411;
+	bh=XVzEKFocIEtVQsRII68Sji4PCHtfadR/5LZnGl2rFVs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Aa4ZIaOpvxbUBVYCvtWUrfzIoBRD7BpzvWmO4QzrVcY+eV2LnNWALiYx3g2zRx3kg
+	 uqcrVzdtLdQ695C7D8XnrsYqi9AoNbliCpuYQ8EuFKtNYdQ4PfTYqwvPDpyVcp/z2n
+	 VNW/qgVCp4zgKp7W0zL/YazcipKJakxdXNMJIzdMCqNO+4I2Z+mSSwFdv/k0Os01SI
+	 5QZ2QEzFh7DiHPL+E9O9LKvIYcBtZG1ku7Q/y2u4YBpAG4ius1scUL9yjE+0rqy3GB
+	 lOZ5Zu3XHeUg7FdwDCbqKNDvhooYKYUjxR26ELDE/v6i98Ir7jcA6AwGjdZ2BuU6Ac
+	 Qt6hX19+ie24Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C613808236;
+	Wed,  9 Dec 2026 04:10:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 04:06:04 +0000
-X-Stat-Signature: qry5wbnjdkyeo8ursja17kron7d5htkz
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] tcp: avoid table_perturb overflow on single node
+ hosts
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179678941040.1613294.8313059214206827174.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 04:10:10 +0000
+References: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
+In-Reply-To: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
+To: Amir Hosseini <me@amir.fyi>
+Cc: edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com,
+ davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, muchun.song@linux.dev, rppt@kernel.org,
+ netdev@vger.kernel.org, linux-mm@kvack.org
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: B455E4000E
+X-Rspam-User:
+X-Stat-Signature: j9xn1wuowga6mk4etdcqj34e43uwiyos
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 05709140008
-X-HE-Tag: 1796789165-107990
-X-HE-Meta: U2FsdGVkX1+CexjHk/gP4eYqj99bm1ntYc/f3dyOMu10mjprXcuT0mDUBDhbXDY0uRKgBBe0+i03yLtiWXVFiqUbsjIeyznqR8ugroGnwfRTpOYR89tquUg1u/BO1Z156a+CDX4/A59SLEcMac5a1TRmo1a23DuDtVuxlzLSwXjolDTagXwclu0Pcems074+aisuihwldzmefgYaG73Uc3LgtjCneRhhvII7vqrwKodWYgur8pY1IFr/7S7SFxPUuQjhr0ZnVM22FwPVFDEDJouRWfuxuZL0q7RG8d1dODAGIwYi+fLhdLpDApbPVTplbJqY6czvzyRZoxRdYXWQW7DJ9/T2NYo+OnRwCEq449u5WIhQtXv/jTcYiMCxGurmtTx62EQyBeRbXjAIXPVTmjFw9zZiJeC/LeDqSfZ1kwWF8OBl290QQOss48j54SY4vzzOxtCg4XQbjDqE9pVtqPKpUH78e5WanGzSWU0HXTNTMgVhOo7hougjVzvY/yTokkiBCGfWZk6YdWNHuXGtK2hiqDwfoTjxw+GmHfB+TU8TmCWgHTd+75wwYuFeUN1ZVueVT76wjWAXkRhBrzCi/4rspMCY3Re44AwuG9p4nqZWiKNWxpgW94NivADxY1t+xcD4C9vx0D1GVq1doO0Ige8k4/h73WS1XYARuvhVLvN8UWawouU3SDAsJjSQ7iAb7Xp93Usf+zLmkaawahcCX6tY+ezAa1sL5eFfcaV8ovbJ82orntAuYCTRLq9+ILt8zRWNypNjW9xNY9IYiqbqO5jqYGLKs6BBGruwWIqT42civFSHnfqW+/4TS3zoazsJkf9mdYe9Cclsr3Li4PdTkLPcaWjBB+B3xYV5McWYekN3FFhv2n5utPnQNgrhGxs/T8zGbJdcbLB96PBKXYCYbFz+McVro7sZ2WPD1TVaJXz0xWHLSudGJWMuLuAhsJ+Cjdm8Rq9qQgE5Pbr4mz7
- h/CY3dIt
- e9emkh9OQ3yOeXt6UcnyZ19Cx3PqR5JmRAM55Wc9WNkb2O5aj2K3ZKhXvVV4mO5IiWQj4yeI/8qHnmn8AjX64Fvl3Blp8phbnw8ELxfJTTyj9D7gVTjsLaiX7Ymmv8jzz+jHuCVgC79ReI7bttJvTvM9ASC8Ogv89Kdd71Ow7qqHlSUq+dfag5DRzCMqcs/t5dQRBLPDBRXheevGa6YE4KsjDE7FZ4hAbYEilVAoqA/f1EC+iGjK76arDRyFScKJ2hc0gt5sOih+PuKXrChv7p1sR5oXhxguqOhGqYrEOoMY+xnB7JltGzU6B2ALZjebHLGqzywzNQ8Tww/jtTwOh0AMyujHHYRrq+sc02gOrIsRhakQi+FfuaHZLFplmRC0i/b3UDrSs4yHdnalPxybEdkvCWqc09L8O/Lii+PwRvvRXqaLYEQ+DSpx3Vfo8XC8HWvbF2QG8o9B9m9ejPQbO/tGPgdwdlO7802kkD7sPcZnpbkkEOxdad9tpf7lduvACJT27FbFkWW2BgJhdSEmr9Le4l4z3A4AMh1Q1re2NIasLTXksa/tpYUnznRRlNeQ4dLbJIGNcKp4oEyJxhEIf370Wxb3aT8Kg7QjZCKu+yj/9Tz3JIzdOrTrsqPZEP2jLL8pTaNxVIeAZ9zAPmJe1v5nKErus24sDaWdmWuiueYJPU8qf6vkx1ZdZ1j6Q9J0UHvTc7U+1Oqx3fSU++ODD3fXHI4iotH0kdVhBifYDCd2hBO9GJutGxZBtwFlnXLAnsmQD3vO1Xlc38RcyRrPTs4i20KJliO1fApxGMA0foOAH6wCHZqY3IVXkojEw+TkGwPz3TimLjPWXX3Utbew72dbfnpj+fQmEWdxT
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796789412-77419
+X-HE-Meta: U2FsdGVkX19JQOzp7r+bn5PJvRYia7cHok2EuT8TQ+U8IHvWQMB2WwaRo0/IvHWQmLHjQjKXFSdePJyM9hS2y2inTTC6TupWUT+ea1XjkM6Tgct/hJT49QGzRpFach4Wcwm5hhSmnUbtuX/uLUcRTfi+enX4mv8GtCsKNdG8bzwf+LN85u5vdGGIA1k+gMvogrRqj2qtiLKM537QF94eEhWrjxCm+0FrzBjL4OP4h41tdCdB9eLp1g7Vq9UxzIJyoO4fJQMaoO3Fh/Ir8ANz53VJQGv7TnYE2QtnONBATxdGppTPti3+dSLp+nTtqx0CKVoYLfhbMDI4F1ODWnkkAHhNqo/STn7xbcXIrP9Gb4Rh6fmYP7D0yGXEKewLNN/Kb/Yq3efPGDg9H+KtwXfdnhfO9LjZ2XjvLOoPVo2SPKE3VV50ocR4FTWx/RiVfLZXApHp4JmTBRsisOIkZ6Ga5r9f7d83k+E1r78zJYDceYuifJiNxsTuBGpmew/l0g1BXosNX9uKIMB56PpODkTO7Lg1xlHaCFsVtQCGbwhQprAvIKxqnZAeshz686R7L0ZMJ84nKtQ4PnbMx2QuIZul6E0ggYWRdNPlwhj79UsV0bddP0oQbNtswnLSQ63Qo+u+3QXdbr74fPf5cz06qhF9x//mKtaTzeq686z997R2+l6rcvXUYyJY7aa3/23du9oNIGZvYCyLBdMnGSgniOZ12cpxyANbtlHVsGgSn7S27I2jeRccosZB/rtxcF/5qEvzzksMdkUw7NME0GureGcyBYTxb4uS8hbje53ig5yXVUR8op8i/dsMg4aNwiD7q0UiuH76VbWIqSqxprarw/B3hbf1p25HOMLIKa5TCtTaPsSQp4ZTtDvarVj/tl0hkbyjXPEXesT6yP2ZwVKQk3yEYHqyPXcDQZDuUyC6dS7e/vAsYSfXF3gtxrZsyYqfMy353vdWZGOMwDphDnusyAv
+ uiytUhlk
+ M9Ir7SllPSupCgLaDI+LTIJk2ftoe9AbJZpWAgWL7SByij//waRzXFKF27L47zvMBOtKe9JrRUCJbQoWRlVSjwhwCozgHzT7monmi+MqC+g1yPcKDxNExIy8K2nDBAPO3KSjYYH7QfnYd7bZDkbPWXeS23VJajK3S/b4u2YZUx4GlI5vHNKG0wjAXRmGIVMi2TbQS4GnsnhuVfFftHW2FvT7EgetC7Nz/dGO0TLXtVFSBmJbwdv3LUpzEbvDno6rZU3hJPQsHNDRn/zGXXjVExJVEcuIonw9ncY9mRubSidP4qMdJkwHZPa8s29mYpZvbAWr7qH/jSwl62pW4zNqCvZKcGI2aG0jFQwkGWpgMtdNk5sBE06B6kxbePIgKTcv3g7wRSxb60MQjkCKVRem+MWhqgtbKV/6YrByFiLdKKjf9msfI07hpG2E/8KbgwPRKdLgUb1IRSp8152bntwRCQHR3miBbY1hUiLzrvqGF1BrB/8LWCOGAq3zWz8JECqSlh+6ry8R2Xb8g+gU20NWpjsCrMclMo9wX86UeJYiF3qFdFBkm9HReKIPFT9WF8Z2r8rfyU4jl9vZ1/ybH8O24juVe1gEbp3ydpI5x0uwb+Ecq5AaHzJyyvKnwUbLTMrVRbUHFmaejoxodi/87kG59tLyil/VzblGTD0wLKRkDaycjh9xN/T3J4Je5sskLWP9fZ2Ymdqyms96bycxwI4vW0A9EkmBNzzxLSnN6
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,121 +101,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: filemap_clear_dropbehind() can still underflow
-  WB_DONTCACHE_DIRTY
---
+Hello:
 
-commit dc77744424e5ef7a095dd87c50a0873ea718c701
-Author: Mike Snitzer <snitzer@kernel.org>
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-mm: take a folio off WB_DONTCACHE_DIRTY only if it was counted there
+On Wed, 02 Dec 2026 19:35:03 +0000 you wrote:
+> From: Amir Hosseini <me@amir.fyi>
+> 
+> Since commit e67b72b90b7e ("tcp: use alloc_large_system_hash() to
+> allocate table_perturb"), table_perturb comes from
+> alloc_large_system_hash(). On 64-bit hosts with more than one node with
+> memory, hashdist is set and the table comes from vmalloc_huge().
+> Everywhere else it needs one contiguous 256KB block.
+> 
+> [...]
 
-This commit updates filemap_clear_dropbehind() to lock the folio and
-mapping->i_pages and only subtract from WB_DONTCACHE_DIRTY when both
-PG_dirty and PAGECACHE_TAG_DIRTY are set.
+Here is the summary with links:
+  - [net,v2] tcp: avoid table_perturb overflow on single node hosts
+    https://git.kernel.org/netdev/net/c/e9d9699e2350
 
-> diff --git a/mm/filemap.c b/mm/filemap.c
-> index 26f776e679ab5..fd79ca97cc750 100644
-> --- a/mm/filemap.c
-> +++ b/mm/filemap.c
-> @@ -1956,22 +1956,36 @@ void *filemap_get_entry(struct address_space *map=
-ping, pgoff_t index)
->  	return folio;
->  }
-> =20
-> -/* Clear the dropbehind flag of a folio that a cached lookup found. */
-> +/*
-> + * Clear the dropbehind flag of a folio that a cached lookup found, and =
-take
-> + * the folio off WB_DONTCACHE_DIRTY if it is counted there.  With the fo=
-lio
-> + * locked and the i_pages lock held, the folio is counted if both PG_dir=
-ty and
-> + * the dirty tag are set.  A folio that another task has locked keeps th=
-e flag.
-> + */
->  static void filemap_clear_dropbehind(struct address_space *mapping,
-> -				     struct folio *folio)
-> +				     struct folio *folio, bool locked)
->  {
-> -	if (!folio_test_clear_dropbehind(folio))
-> -		return;
-> -	if (folio_test_dirty(folio) && mapping_can_writeback(mapping)) {
-> -		struct inode *inode =3D mapping->host;
-> -		struct bdi_writeback *wb;
-> -		struct wb_lock_cookie cookie =3D {};
-> -		long nr =3D folio_nr_pages(folio);
-> +	unsigned long flags;
-> =20
-> -		wb =3D unlocked_inode_to_wb_begin(inode, &cookie);
-> -		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
-> -		unlocked_inode_to_wb_end(inode, &cookie);
-> +	if (!locked) {
-> +		if (!folio_trylock(folio))
-> +			return;
-> +		if (unlikely(folio->mapping !=3D mapping))
-> +			goto out;
-> +	}
-> +	if (!mapping_can_writeback(mapping)) {
-> +		folio_clear_dropbehind(folio);
-> +		goto out;
->  	}
-> +	xa_lock_irqsave(&mapping->i_pages, flags);
-> +	if (folio_test_clear_dropbehind(folio) && folio_test_dirty(folio) &&
-> +	    xa_get_mark(&mapping->i_pages, folio->index, PAGECACHE_TAG_DIRTY))
-> +		wb_stat_mod(inode_to_wb(mapping->host), WB_DONTCACHE_DIRTY,
-> +			    -(long)folio_nr_pages(folio));
-> +	xa_unlock_irqrestore(&mapping->i_pages, flags);
-> +out:
-> +	if (!locked)
-> +		folio_unlock(folio);
->  }
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Medium]
-Can filemap_clear_dropbehind() still underflow WB_DONTCACHE_DIRTY when an
-unlocked dirtying path races with writeback?
 
-Checking PG_dirty and PAGECACHE_TAG_DIRTY under the folio and i_pages locks
-does not guarantee the folio is counted in WB_DONTCACHE_DIRTY.  Paths such
-as mark_buffer_dirty() set PG_dirty without holding the folio lock, before
-__folio_mark_dirty() acquires i_pages to account the folio.
-
-Meanwhile, folio_clear_dirty_for_io() decrements WB_DONTCACHE_DIRTY while
-leaving PAGECACHE_TAG_DIRTY set until __folio_start_writeback():
-
-CPU0                    CPU1                    CPU2
-folio_clear_dirty_for_io()
-  PG_dirty =3D 0
-  WB_DONTCACHE_DIRTY -=3D nr
-  (TAG_DIRTY stays set)
-                        mark_buffer_dirty()
-                          folio_test_set_dirty()
-__folio_start_writeback()
-  PG_dirty set, keep
-  PAGECACHE_TAG_DIRTY
-folio_unlock()
-                                                filemap_clear_dropbehind()
-                                                  folio_trylock()
-                                                  xa_lock_irqsave()
-                                                  clear PG_dropbehind
-                                                  WB_DONTCACHE_DIRTY -=3D nr
-                                                  <-- double decrement
-                        __folio_mark_dirty()
-                          folio_account_dirtied()
-                            PG_dropbehind clear,
-                            skip +nr
-
-A similar race happens on a clean dropbehind folio: if mark_buffer_dirty()
-sets PG_dirty and folio_clear_dirty_for_io() (or __folio_cancel_dirty())
-decrements WB_DONTCACHE_DIRTY before filemap_clear_dropbehind() clears
-PG_dropbehind, folio_account_dirtied() later skips the balancing increment.
-
-Once WB_DONTCACHE_DIRTY drifts negative, wb_check_start_dontcache() sees 0
-from wb_stat_sum() and DONTCACHE writeback kicks write nothing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208040551.9427=
-3-1-snitzer@kernel.org?part=3D2
 
