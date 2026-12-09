@@ -1,95 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2732606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:36:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFA13606A31D
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 02:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uoq/W11m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMOOWPYq
 Received: by kanga.kvack.org (Postfix)
-	id 7C8BA6B05B0; Tue,  8 Dec 2026 21:36:39 -0500 (EST)
+	id 1BECE6B05B2; Tue,  8 Dec 2026 21:43:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7794E6B05B1; Tue,  8 Dec 2026 21:36:39 -0500 (EST)
+	id 195F16B05B3; Tue,  8 Dec 2026 21:43:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 669526B05B2; Tue,  8 Dec 2026 21:36:39 -0500 (EST)
+	id 0AF496B05B4; Tue,  8 Dec 2026 21:43:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id CDE1A6B05B0
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:36:38 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 474884026D
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:36:38 +0000 (UTC)
-X-FDA: 85522881276.14.DC09656
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C4BC26B05B2
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 21:43:15 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2D336140197
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:43:15 +0000 (UTC)
+X-FDA: 85522897950.26.627FF94
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 9B4A24000A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:36:36 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Uoq/W11m";
-	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf25.hostedemail.com (Postfix) with ESMTP id 8220BA000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 02:43:13 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FMOOWPYq;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796783796;
-	b=y8gVhz+FnpAbSR/mq3laPir3FbOdlQWAlayFIEMNVaxdU+V9s8OmwnMneJ4TH7dr5kgFeh
-	vFMXhbMI/EjTkulbKXbN39o0qbo1RNNScEmfjTJJqYLpM2+n85SQn1pg6fpYEiMRoEjxhS
-	/ITq/zsekBKH0WATS8qirhznVGrrhBs=
+	t=1796784193;
+	b=APe3un9k90ycZb9fmpEOm5r8tt3poEaTKkogSlWYDaoSNhBpYX0zWtFHp1jxDh/Nv8CG8y
+	s5Bm9Oryd5KADzISZSIGltLMMoIYUlImsqMz1mFp+6mBP1Hfe+kzQuhzYhPnr1oKhOqgi/
+	Yb7xQ9OJFwni053229/TLM0EDHi7tfI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796783796;
+	s=arc-20220608; t=1796784193;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=t1P+Y/+hcqufpoeBrlRZRMQ2KYQlqaimqz4OUJufe0w=;
-	b=slDW8Uby/Xfj3jS7w9ch5Sb39CFzlqZRgULvRp8vouRPfOTJC4xr/Oj/5VuBwE1kUuVCxj
-	/7YJ83qY0Svu9AQdBQfGrpaImUrsOW42osEhR5nXpOGZgZoLZGtbeBXzBhn462VcVn3feH
-	AKP8oyFLDZFdRNHYU5438pasRmhqZ90=
+	bh=I96j+YMcHu2JM7hKAnEg/++nu/rYbbbhYGJx12tXYRc=;
+	b=UMitR2Zp8SspLAqEjRd11br9xic3wFDbnABHphxJPgmgisvNHEExwRZjpBBGxGfZczVhW6
+	MczSr7XTvGB/9hdroFnG32J0wzQ/AKVoMqX8uuU0UDVdAh1kmKKLWm+LR13qeuceXCKrVq
+	9FKlxjlsP1uBtEVW4d7D0VmYu4eFOuI=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Uoq/W11m";
-	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FMOOWPYq;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0BBB961197;
-	Wed,  9 Dec 2026 02:36:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6277D1F00936;
-	Wed,  9 Dec 2026 02:36:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9279D605D6;
+	Wed,  9 Dec 2026 02:43:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A931F0092B;
+	Wed,  9 Dec 2026 02:43:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796783795;
-	bh=t1P+Y/+hcqufpoeBrlRZRMQ2KYQlqaimqz4OUJufe0w=;
+	s=k20260515; t=1796784192;
+	bh=I96j+YMcHu2JM7hKAnEg/++nu/rYbbbhYGJx12tXYRc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Uoq/W11mLtWfLhgUl5Lj4a1QAR+FwqYlBhEtt9KZcYoAWZdJxULkiJ4P799MJVp2Z
-	 z7o6YLYn95sFUw61LzpcdFRq+8wIIiZrniMn+7JBtx4SDUAapimtOPTYrYWrtIozqC
-	 HaNY7JPyqBfzfc+nqy4BXAvmW18Fehuds+J/XCGVbkbX0ytgJRAJTAJax+LtaIA+33
-	 SdSuUjUdr5LR4I3kr9T01Lq5jziJ5HKUbp9BRqpOmKFvflbZIjh6jZ/WrMU6hnqH21
-	 goez+r2gbKe8ubA4iD3eiApEfTZzwsGOyE5YDAEGLkFg1JbOV9Ughobf+iNpzzd8qc
-	 2tgfpSeOI6hiA==
-Message-ID: <sashiko-outbox-257895@kernel.org>
+	b=FMOOWPYq09PYUc7CyEuIadxzgGR+TCB/N8kbMgfx3YlqMsEQth+/OdLt+GLH2qtit
+	 8ImvEoQ/xt/0cdof6mUEGzfziiix/Qui+uj1dxnm95W70gDu/WhxebhYdkHgEV0YD1
+	 hLWBo36Vccdw7lOheiwpvaGWs4rRRIuwfXVViFV9dBw2RId+NbyuRlHQIQAvdPwStf
+	 qeJ6owPif5djV75sydj44haxWYTrLWQUOMKWJQ2QJ4Kh0v/Zkn6YIxZMmyAFEe2O8d
+	 iJHESsF4cWjIUSemKGD5rXXkFZdseG/Ooy08oFVgNyoNUtSad+RUEZ9ZDCAEl6XY2z
+	 sRbAmCk6ee81w==
+Message-ID: <sashiko-outbox-257902@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] selftests/mm: allocate the charge_reserved_hugetlb
- pool on node 0
+Subject: Re: [PATCH v2 3/3] mm/show_mem: avoid unsafe locking when reporting
+ allocation profiling
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Shuah
- Khan" <shuah@kernel.org>
-Cc: "David Hildenbrand" <david@kernel.org>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
- Salvador" <osalvador@suse.de>, "Kurt Lin" <lylin1023@gmail.com>, "Mina
- Almasry" <almasrymina@google.com>, linux-mm@kvack.org
-In-Reply-To: <20261207-fix-selftests-mm-hugetlb-rsvd-node0-v2-1-5f7f9fd2c12a@linux.dev>
-References: <20261207-fix-selftests-mm-hugetlb-rsvd-node0-v2-1-5f7f9fd2c12a@linux.dev>
+To: "Suren Baghdasaryan" <surenb@google.com>, akpm@linux-foundation.org
+Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com, bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261209020219.509452-4-surenb@google.com>
+References: <20261209020219.509452-1-surenb@google.com>
+ <20261209020219.509452-4-surenb@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 02:36:35 +0000
+Date: Wed, 09 Dec 2026 02:43:10 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 9B4A24000A
-X-Stat-Signature: iheu69tfkygus57mohebkfmeokx4ndg4
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796783796-349475
-X-HE-Meta: U2FsdGVkX19kOigacpixCi9ow+OomjnmH8BNdgcD+8FI266NuV3wgFbN2yYwwYt4hu1j5X4YPh6LboaX4a+9UbsMDW6e1ZZmEleEd/oAqrPMLaqfBO/co3W/8Y33c2ZMW21LCsi6Q79Xy4XDhqEuzrmNGJ4eJuVfh2Ri0ETxd9YzAWCIvqf6yM2jjHsWH/mLnfoMYB5URE/si6MvHkRSo0gtzhviVqhfW+04JKjV7UU3WfYGoZ7ep0tCBdHEeL37MELOaWrkdXWB+lEHQGcyGKYT2hRrwW/zfbW//hbkF0/O6Vi1Wf04sQEWxS7Ef/YL8gYDSTmorlRIhFTxEl50b+5JDrJxsuowb5y6YehihUJC2TfJMPSZkyKgNq0atslmqwrjVvfzC40xxzNisl3icJjL+nEqGAyH2bJ3XKt7pcb3OEkWFc9mWlBHd4zHzQmGQa+7QwA001bd/PkVQATh0ly3RLYcOU7z1PqfLY6W80/X2/Trn4SjibKl7oQEHBzO6vXAOubEQSTCrIC2mD4w/yIyNKxLasB/p7oL7a/MarvyUMxqSDLpzbK9eOoIGYVRO6+DkcBLMRIo9N7a165QAhw6dyB0HrBhplmu7hYDYEnVL/a/a3FGcA73PqfkYSAxF9vK30kXxQUD+K9YZSQXsFNT1FOLGehtNVloAFmuMmvsZj0nBZwbTuoMx8O3JM+HJUgoF8VmCpCbAL2f/aLmTpaqlZgygsv6p2HcbykJr12u37RzCz//kaWYJqm4zk2VCRN+T8FxKbm62S4cmFQoeaiFld8bZoc2xY3m8e7IphTd8TiaW2NMpOgm5duwqzxd3N30Sn1iEK6/0qS5z1cXBsS3mqRu3pjOgnQacEh909WZWvLmuom0PKHPo1RG98AuQiH/QfQjVJOCKP83718kYzmlWE6BMxgHff4UJ3+Ul/EOiclnjxeuoiLFcdZZJd9dnfcJfntpunL6YrI1j+5
- jvm0Aeu8
- 8xfQfMC7J5wHEtOJTN0ymdOyMuGXgdtCS1ICdMaxAU1OWwTGH7JEIYw8hWMLc8oZQW2aaRM5v6tjI0t4cn+tegpPzQzxEZVgK55obKk6BlEWU4I9XjC7o1A0kB9sUVudEOaLG0OCr5er9DPCazSzxinKJ7KZFTq3PEB670xlzB4a4q9Tn44kCYi8cRs3o7aFFbzIAoRwjnN2YFhEPSkFbt4hXZNptHf9G1uwrIYsLP0VMgsJsApcGJ6+h2/U7RvpUmTgD3zgcFa9BAgtB4BI+im/FMC/fKc3R8d3XpjaZaFhjNb2NYobnIGdmqF2axV2/toRBDY07/L02r/I2ipXV0RRuMQcpthgVoV2KhM86HAALvxsWnFsvZomfVOFxPndhSNSPRlF5mJP5KUKtN2s0vxuJ1zcDdyyVYnWRyl27H+usveSM53583nU7U7KJys284rJEwlXfAt3TNJE8zIhWzkjpphofdEkQbUpj9JZwoSkqP/IfmRpY60+S78VdyO0ew/YACzqguPa9tX2Wio64un3lzdn1FLxJ9JxQVjwU0oX8uqCEN3SyxP+X1M+lg4gAL6oVBZmWfqLfxD+6fPybhhWsU9cSmYK42cqiqw+JO1NEFgPIxlS0JVIBeZNO4GJxE+J4lZbQr3x+FOfDuhqkzok0IOlK2p3gBaPtrKIbIgoRj+3L1bju6r5fOb7aVtNUMBSP8SUvr45JCS/4rRkKJ42qlMTalwcp4A8rC4U+3gBL9c35detUp6TFZOxF7HXDLFkUjbE5FL8b7BhaH5cnNAcmco32By1XiqMl
+X-Stat-Signature: 3iqqs4yi64qyh1dkg4acfwu3qznqn4h5
+X-Rspamd-Queue-Id: 8220BA000B
+X-HE-Tag: 1796784193-664897
+X-HE-Meta: U2FsdGVkX18TmJfrRRbTY82sD1Dt1MtY9WUVDVkQxJNLkeI+nLni9qcMILhpgvviLSzd98/ZiCdCikvGRAg3SX+0NI6n2o7VEDg63GlnKkXachkUhRcqizXSKMQCEEJySySjfF+4uK1hhqjXRbVSFI53eb3nzdQrC3mZgW0EsXsTEUoPqWo3OAEO4QMpEZ+mcqcYViOMjweHXSPlZ6xMlShjXF9wBep6xC8nM6Seta2WKZLl6jXb5ezY8coqaEVi1NJOUtZvtzo3wi/ehFdYDesSNHgxtt0yuLDmd7QrtfZF6bayeNkkxcx3rwTAM1lYw0OgykDNHN2QnB55CevpYusj9XxY1Fat0h7ucO6mYmBmM0HKYUCwd0JwsfK2pepp8uvjpfvTMNSjIHhAOxbprMdW0KoorDeAmIuO+4ziqbMoGY4aRpY9ZTHZGfAOBiBqs2O/ITJCGWGtwh+Jqz1ySfrNBohImby9C+9AgwO3a/eIM7YRAJrHlml3qNGRi2n2R/ByeMlDuDBOEMuYhRvlmgRo17zjevdiYHqWzunH9S4UCU3t9kUP+WRV0na/WX/cyxDQKhgZ05JXiND2lrxdtVLO4t/NwGnlwM/Hgc5EwRKUJa5g/fHn45gLsEp50UbAIEBdoqdhqJl3PL3BeIb+Pn+lZUmoohFtp9G29hmbpg92nJZjrqGRgR3kvwfMN6VBVSNTmqM9JTA0V95SmumCpBvvLIanUJHINTscijFB9iXIVT/i8PJJoX78EirGzHO7TaYoMYjF0uTcZD9lZLnDxyxhBV/qMUFm13AWX0bIA5BL3jFa6SbUFjiZJy2CXhcNqL2rmZsWlNtb/ufNBJwEec/KBaZXTofJF2OhMH3acIWJ6bhEslPzkVC9jfvQYxlIz8giSq6AphL8z3tRwssONsllMAkQW1Wsb2B+rvpONcjSY05tdoGkwgJXd3RwiASK1tF2lme9vkwr0pKc/Sr
+ g7fJdg1b
+ l86sq532jk7Mbhu+2IsJ3fpmA+C9l0A+7HlyjHEPM7jnn1Zz+Wd/Ntscb7tf4kXSJdPfuDopKiy/iAxGCgVOojphnR3WAUhvAm0gZLLU77f9JM3E2Gx1enWSlcu2o8sLs5s378RLVCfFEn4zq2cZdDqKgPEdb1R9wOxgNH/+qn/vUzC9JRmrDv0cB1kCEWfuE/GOK6rhhwiGAiAa6JzAWTKU8hDL0vLbQOGEcGTPwBKU1EMJ9i4n5zwiT7odRnJe7Zb74saQJXtSs92cjRIMhx7NHXkSxozgYUvx8pmzKFwxRPP9GrIvrsKr67fnX3VfW/tBisEIEFMnzYkpe9pUw5Ori06mRFP2UUjVeqT1QpOmEgV1EUbmcaGPkOFI3RGFUyZG5V08b0jn/T4kru+zJY49Mniw9nv3r272oos2nYTrvqUBneYfBG1d25S9Ta1wArELepX95/Ktm7Tsen0oEkn1DBsH9QnzItlTLOsSd3L6zymd7N5z0xdYai/6hd70iIQh+BOg38Z7lOtX1PP+3LUeBfjMzCBjD+myo1f54CKhsc5nlhkJ3pzKQFY9sXPVxoc9kxhwwwwxLTAo+bIiu2qmfg5z5ZUeI5tqLm3tYNFiuv2yGztUbwXFKSC8AziDNPyFaydkbRHr83Q/Ycysm3rSaVnRBMNwjZcJI5Uop/LsE48lHXt4ZUg6nnZRgDfvu8s9CXIS/ilU0BxSTvlzDKoC69leuiXq75H0iHtBmGC/15u5WemS12zZPb7+Kv48LHmpDt2UCRs+24TjSvI/l3uY4NcdpB7owgMobKl1R8aid5vjE7apBB5URe4smml8nE8dg
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,87 +96,89 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selftests/mm: cpuset.mems check misdetects cpuset delegation
-  in cgroup v2
-- [Medium] selftests/mm: node 0 hugepage pool sizing breaks
-  memoryless/gigantic setups
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/show_mem: atomic_cmpxchg() drops RCU guard protecting
+  module strings
 --
 
-commit 9c60765945ae0de15d14efd34447d2292da5966c
-Author: Qiliang Yuan <qiliang.yuan@linux.dev>
+commit 9f7a82c5b0cf4ca92c1acd3974b75c755f0e60e3
+Author: Suren Baghdasaryan <surenb@google.com>
 
-selftests/mm: allocate the charge_reserved_hugetlb pool on node 0
+mm/show_mem: avoid unsafe locking when reporting allocation profiling
 
-This commit changes charge_reserved_hugetlb.sh to size, save, and restore
-the hugepage pool through node 0's sysfs nr_hugepages file instead of
-/proc/sys/vm/nr_hugepages when the test cgroups have a cpuset.
+This commit replaces mem_alloc_profiling_spinlock in __show_mem() with an
+atomic flag and skips trylocking alloc_tag_cttype->mod_lock in contexts
+where unlocking the rwsem is unsafe.
 
-> diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tool=
-s/testing/selftests/mm/charge_reserved_hugetlb.sh
-> index 65065b1377b24..546f97193e53f 100755
-> --- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-> +++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-[ ... ]
-> @@ -112,6 +109,20 @@ else
->          MB_DISPLAY=3D$MB
->  fi
+> diff --git a/mm/show_mem.c b/mm/show_mem.c
+> index b938cbcd774a1..503c94faa0c00 100644
+> --- a/mm/show_mem.c
+> +++ b/mm/show_mem.c
+> @@ -433,9 +433,14 @@ void __show_mem(unsigned int filter, const nodemask_=
+t *nodemask,
+>  	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
+>  #endif
+>  #ifdef CONFIG_MEM_ALLOC_PROFILING
+> -	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
+> +	/*
+> +	 * Prevents concurrent reports from interleaving. Use an atomic instead
+> +	 * of a lock to keep it valid in any context, including hardirq, NMI,
+> +	 * and on PREEMPT_RT.
+> +	 */
+> +	static atomic_t mem_alloc_profiling_busy;
 > =20
-> +# setup_cgroup() confines the test cgroups to node 0 when they have cpus=
-et,
-> +# so size the pool there: the global count spreads it over all nodes.
-> +nr_hugepages_file=3D/proc/sys/vm/nr_hugepages
-> +node0_file=3D/sys/devices/system/node/node0/hugepages
-> +node0_file+=3D/hugepages-$((MB * 1024))kB/nr_hugepages
-> +if [[ -w $node0_file ]] &&
-> +   { grep -qsw cpuset $cgroup_path/cgroup.subtree_control ||
-> +     [[ -e $cgroup_path/cpuset.mems ]]; }; then
+> -	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
+> +	if (!atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1)) {
+>  		struct codetag_bytes tags[10];
+>  		size_t i, nr;
+> =20
+> @@ -462,7 +467,7 @@ void __show_mem(unsigned int filter, const nodemask_t=
+ *nodemask,
+>  						  ct->lineno, ct->function);
+>  			}
+>  		}
+> -		spin_unlock(&mem_alloc_profiling_spinlock);
+> +		atomic_set_release(&mem_alloc_profiling_busy, 0);
+>  	}
+>  #endif
+>  }
 
 [Severity: Medium]
-Can [[ -e $cgroup_path/cpuset.mems ]] misdetect cpuset delegation when
-running under cgroup v2?
+Can replacing spin_trylock() with atomic_cmpxchg() here cause a
+use-after-free of module codetag strings (ct->modname, ct->filename,
+ct->function)?
 
-In a non-init cgroup v2 namespace (such as a container or unshare -C),
-the namespace root still has a host parent, so CFTYPE_NOT_ON_ROOT in
-cgroup_addrm_files() does not hide cpuset.mems when the host parent
-enables cpuset.
+Previously, spin_trylock() held an RCU read-side critical section across
+alloc_tag_top_users() and the pr_notice() loop (disabling preemption on
+non-RT and calling rcu_read_lock() on PREEMPT_RT), blocking free_module()'s
+synchronize_rcu() until printing finished.
 
-When cpuset is off in $cgroup_path/cgroup.subtree_control, setup_cgroup()
-creates child cgroups without cpuset.mems, yet this still switches to
-node0_file.  If the namespace excludes node 0, allowed_mems_nr() sees
-zero free hugepages and the test fails with ENOMEM.
+With atomic_cmpxchg(), a preemptible __show_mem() caller such as OOM
+dump_header() has no RCU read-side protection once alloc_tag_top_users()
+drops alloc_tag_cttype->mod_lock:
 
-Gating the cgroup.subtree_control check on [[ $cgroup2 ]] and the
-cpuset.mems check on [[ ! $cgroup2 ]] would match when setup_cgroup()
-actually receives cpuset.mems.
+CPU0 (OOM dump_header)            CPU1 (delete_module)
+__show_mem()
+  atomic_cmpxchg(..., 0, 1)
+  alloc_tag_top_users()
+    codetag_trylock_module_list()
+    ... collect module ct ...
+    codetag_unlock_module_list()
+                                  free_module(mod)
+                                    codetag_unload_module(mod)
+                                    synchronize_rcu()
+                                    free_mod_mem(mod)
+  pr_notice(..., ct->filename,
+            ct->modname,
+            ct->function)         <-- use-after-free
 
-> +  nr_hugepages_file=3D$node0_file
-> +fi
-
-[Severity: Medium]
-Does redirecting pool sizing to node0_file introduce regressions on
-systems with a memoryless node 0 or boot-allocated gigantic hugepages?
-
-hugetlb_register_all_nodes() creates per-node hugepages sysfs files for
-every online node regardless of N_MEMORY, so node0_file is writable even
-when node 0 has no memory.
-
-Previously, /proc/sys/vm/nr_hugepages allocated on nodes with memory and
-compute_effective_nodemask() fell back to parent->effective_mems under
-cgroup v2.  Writing to node0_file now tries to allocate on memoryless
-node 0, leaving zero pages and failing with ENOMEM.
-
-On multi-node systems with boot-allocated gigantic hugepages and
-CONFIG_CONTIG_ALLOC disabled (say, 5 pages on node 0 and 5 on node 1),
-writing 10 to node0_file makes set_max_huge_pages() raise the target
-count to 15 and return -EINVAL, aborting the script under set -e.
-
-Avoiding the hardcoded node-0 pinning in setup_cgroup() under cgroup v2
-(or inheriting the parent's cpuset masks in cgroup v1) would fix
-multi-node runs without relying on node0_file.
+Because those pointers reference string literals in the module's
+MOD_RODATA section, free_mod_mem() unmaps them even if the module had
+leaked allocations, causing a kernel paging fault when pr_notice() reads
+them.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-fix-selfte=
-sts-mm-hugetlb-rsvd-node0-v2-1-5f7f9fd2c12a@linux.dev?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209020219.5094=
+52-1-surenb@google.com?part=3D3
 
