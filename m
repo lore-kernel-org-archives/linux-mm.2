@@ -1,96 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C0B7606A33E
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB7BB606A687
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 16:26:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W5Nk+RWC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZ2OmdVA
 Received: by kanga.kvack.org (Postfix)
-	id F40A36B05BA; Wed,  9 Dec 2026 11:24:37 -0500 (EST)
+	id 7A2B66B05BE; Wed,  9 Dec 2026 11:26:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EF1BC6B05BC; Wed,  9 Dec 2026 11:24:37 -0500 (EST)
+	id 77AE66B05BF; Wed,  9 Dec 2026 11:26:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DE0916B05BD; Wed,  9 Dec 2026 11:24:37 -0500 (EST)
+	id 6B7EE6B05C0; Wed,  9 Dec 2026 11:26:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B24F86B05BA
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:24:37 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3B974140451
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:24:37 +0000 (UTC)
-X-FDA: 85524967794.17.CF9E497
-Received: from mta0.migadu.com (out-4.mta0.migadu.com [91.218.175.4])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 28B8A160006
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:24:34 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=W5Nk+RWC;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf08.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.4 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 47F706B05BE
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 11:26:21 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 44AE6C03E9
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:26:20 +0000 (UTC)
+X-FDA: 85524972120.22.C63CB00
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 9BE528000C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 16:26:18 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VZ2OmdVA;
+	spf=pass (imf02.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796833475;
-	b=rxEuKB4YKtqA0IjWIe90WQiE/dMCg1N47cXz0MAs+b531ff+SbUmWgAzs/ZqlHNW9HNVBk
-	1TUCOwSCnG+dIOlvze6YLmg3Bpre6PAQLrq2XJhlQGZgZpiIAf7KVYkW2E1ihkjCR6s7Gx
-	JuohotASkX1JnVcZCTf3IkQQulW0xPs=
+	t=1796833578;
+	b=mE4reUXLBnKr7QRFAWQrP+PDJGOw8bYDO4RUewTnicou6A/TWsGD0DX/rsDbKFHTCqAF8i
+	47z1eZwjtpNCBi7pGJh8aWvdolu/lxiZClTRwmzmdeohkzePK7hLJCPtSKQynmVIKgTA22
+	SODtdENri4c+qooEO/bI6ONaJaex6uE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796833475;
+	s=arc-20220608; t=1796833578;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8ch9vboG0aPGsj9+7UQlPoEY2//FBCiF8ZAqDi2HxOY=;
-	b=7PjW8lWQRBXDwliXCVLdDb6MLs2HJOVstKswCRr2TEYH3e5sWiGtgczS4OlPXQvcxXGl62
-	shzPWIMXcVrhWP2vUNMOTz11dXQ+D3NAHuIg1freq+V8fe8Wag72+txnMm+9pICk6tugVJ
-	wehMCMsV3DxOSZ4Sz6epbkVQMERyeVM=
+	bh=Ugyu77fD7HMXk3OLanRYAGUtn0Fk4csW8E5WH/3QXhY=;
+	b=JKVPVRi9s8PpdAjtC4KF6VoZBUjEUPzABxssIII7AH+5hQW3MB9JutuZ8di/wDB+peBSYU
+	YKol741tTiNuJd/z6En4WT8PAwEdrCr+//QSZ+lXOvMKNbFjdj8ZMpbj/ZxgOpf/zMf7/N
+	3miHcBI3vX6Q1u+bbc2NtxFLV56nQ/4=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=W5Nk+RWC;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf08.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.4 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=MQXRenMIiFP1hbA7S6WB05NK8C0y8bqPQH/LxWjcLrw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796833473; v=1; x=1797438273;
- b=W5Nk+RWCfn2h1lwsxnN7Iuqdh5Hj07VG2tTsTcskt54chkaG2VkOhxdByjxw5+2HFvG1WFLP
- DN6pGTgA1oQkzh43CrCasEYQRpawZJAUJEjOPAlAeEixYfTqNHis56cz0jpXO9jjtmp9vIbq3wk
- qA0jPKpAVJz3YYFacSCY9c9k=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id 723b30addb4e318f;
-	Wed, 09 Dec 2026 16:24:33 +0000
-X-Mizu-Trace-ID: 723b30addb4e318f
-X-Migadu-Flow: FLOW_OUT
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: akpm@linux-foundation.org
-Cc: linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	balbirs@nvidia.com,
-	bsingharora@gmail.com,
-	oleg@redhat.com,
-	cyyzero16@gmail.com,
-	thomas.orgis@uni-hamburg.de,
-	shuah@kernel.org,
-	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH 3/3] selftests/acct: cover TGID v18 fields in the retention test
-Date: Wed,  9 Dec 2026 16:24:23 +0000
-Message-ID: <20261209162423.843454-4-bradley.morgan@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209162423.843454-1-bradley.morgan@linux.dev>
-References: <20261209162423.843454-1-bradley.morgan@linux.dev>
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VZ2OmdVA;
+	spf=pass (imf02.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C6069625EA;
+	Wed,  9 Dec 2026 16:26:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 196331F0092B;
+	Wed,  9 Dec 2026 16:26:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796833577;
+	bh=Ugyu77fD7HMXk3OLanRYAGUtn0Fk4csW8E5WH/3QXhY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VZ2OmdVAjlU3J6QQeO+qqLR3uxVgYZ7yftDdADET6TFvvXSZtDIwqikqbuy7V4TK0
+	 RGAFL1ToiQ8zZoSlR51RMx5LeoPZfON6xOYicoaW/ZrTI0OXJVuj3+HrFVLHBUurpY
+	 A8t9h7a2wem6y6KwWsz87ZGUQmkp6ecXMsMgzcMsG2I3zLteupzF9+/JRmN8mhzHGo
+	 970tMZJ02PZpJh6FrQpq2RrNqt8io2kk0Q19eAo7RmfGGOEzbOBAQUD5w+clCMGbyz
+	 TB8+7TNgITxD672PV8/dP09Vl5DOLsCL6LC7Xl/LHRYgXm9I2zstnwVOzx3gxh43tf
+	 xqKmGyE9Lccug==
+Date: Wed, 9 Dec 2026 16:26:15 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, Dev Jain <dev.jain@arm.com>, 
+	Rik van Riel <riel@surriel.com>, Qi Wu <shijing.wuqi@linux.alibaba.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Mel Gorman <mgorman@techsingularity.net>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com
+Subject: Re: [PATCH 2/4] mm: page_alloc: make compaction_capture() honour
+ ALLOC_NOFRAGMENT
+Message-ID: <axmArzXLaEZevTQ4@thinkstation>
+References: <20261207182441.2810512-1-kas@kernel.org>
+ <20261207182441.2810512-3-kas@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 28B8A160006
-X-Stat-Signature: nm3zjojuqfawy67yj1qur7wfy1yffw3i
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207182441.2810512-3-kas@kernel.org>
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 9BE528000C
+X-Stat-Signature: 5mzmfpgdj4wzz8hmzdifagy4j59xcnsc
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796833474-507232
-X-HE-Meta: U2FsdGVkX1+dMky9TvIOmlgyV8p4MWjkcuHKb4jEGezRUZ0zQvfdIQHt6jOTBuEoCnPUUTu8dXappKkH79t7bEn1lly2WLzhKpri2yEgdNTWPGzpvqRNxapgSoSVxr/jogxLAsUun52dp48a7RifhJOxSxuGNA3V1ikdpAaa3KKC5wRvzqJwRB7jZn3H6AKdPliJipVsz9iY8G1ypQEvnuxWNO+DYMDuZKY2azr2xT9QfLv3p9oH7H7sugvd/2eZF73ffzNf9fWYCfVLOHtG6lscza5wfp1VNCkMTdZnKRCgw85cT6aVA0ArzE6kdASIEkoyQnB/VwlvAsT799VXu+4+LZhl10XQKSSZJLB6td597clMTQJI+ugm8RrtOpAOTB5Xxmg1nnggdmYhYDrCe1SJTSNbX8rNTwNyvEV+bZ6SWllCU6mDQB8G2egICDaeI/BDXhCK/DH2PGDR2Zscx0JYaKU+t6KX2CoGwC7QaPCnNdKnPCQegrQazG3hGDPvsVTqpTKhTKN2EMRRwslQ69qqH4e7R9Fa1nvJxYOCFgdd7Pg8kzA7kxX53/szoAhZjjXEe+qC/ZEnS6MqtWGXeSQW5TUp1pD5AtYKRFC5R0aLZ36JCuCII9UVrxomwDDfldQ45psZTZXSE/uZJDSM92xjCB62v50iQ8hvhO72LYfkcS4u3dvgHO4VPvj8Rhsx7oaF2Ktud9RSS/wNQ0V4aqbdER3VeIg/YdDS/yT03sDheUKqX3Rwjom7u1kaa2P0MNwEBDktEKwXAJM2GfIlfVeI/bK+QhZNek22ckVNu1CXKbfaeU+P5K/YTn+HDFLM+vd4tc2/ji8TG8ubWNHD07CBdxNq3nAk/UxZu90jMMje3o8xrAzPb55Iw5YXA5urQ9sK8SPx4owStIPa4jHQKmag90lfJW54eN5NKvlrUjg8grc5oWqbNREUhh5xG3tMeQL72WUW8X1hZVCBT2I
- d8oYFAOX
- BgbbKq99y06ij1ta7LL863mEgluf63uGgw++VWLNOAMt8eDCTXkNjcENNirk+b0H1bVF3no5tYfteFBoz9Vxa/iWDdHmREbN8GahdSCHeqyTnnRCLkq58PaE0nvIPDO+S531PgAcLRm8vypOcmd7mXXqqcFfdmffzWFeB6vLUWXixifYOD+bXXguG8anCJfpvzaJx1sa9zL/JfYV3AkueS4WAS1jg4EcUfmwXAfydu1JFZGU0+Ph+RQtUVJMj8gELLdaDpE2MH4QX5Y6V7C8YzYhMmdvthf6qjKT8OUCr/H/mkjCw3R85VL3xvVqNyYzAlVcoM9CQNNTYSAZGuknyLtLbHxtj3XMt/I5WQb+iu2VqUIGR5GQ44xGlTy53xlfPIoLQuvIzKPxzhXCpZYo7i+OWDsL6lh45LqYHnDfl6bI0P6SYiZkb8jOEJoHiNyLSdJp8
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796833578-774411
+X-HE-Meta: U2FsdGVkX1/TgoWgwYGHIarkIl+uY5B0KDZ/O+3xZ6Zk4TiSDvS+ikSUKpljTE6zzj6tC3uaSOkxLVTzpj5MyCppyxgFwIlcrvolHcnyL+K1KlgehjwAA9Em/NuyelYoHo3EW/0vILMFpWA7dMkPX0h+AMj9CLXLjbXcMPmtDtjuSZ/f30PsVfOMrzTfz1/gu+DckYF11itD/Eo2GxZZYwjq9fBqDHFq0TG5IB0TMB4NSCnKXlFQCmdO/IkScZ/84flIjoJjo4NUMSs8ORxE29mqUPqlpGfev0Ki8tbyOo7VFs9Vc6ZyRmV9RGikIf7zzeTdJg441apLxmDm1U+oHlOZJv0AA+lSIogtX5O8NgkooVo0Rw5VUi4AEXhn/xx6mq29O2lyAiGITRdJIIEnKzGeMZfKIwu73/yHnKH+sxCVOTUGmW+tGH0zbU5Vzmj5t7PeUx9/9zOFIocM+pcqrSdcyLTNigTItkBvoMspbxYJ71gLBWmLejdZzrWiHrCws/PwICC66tGKlsp0xcHoaLHJ6xF9HpcALzYsfcR5qI/OdMsh4OgCiMFBAbknQiTaAG+MsFyBHXTh1MTznMWy6l8LRy4rDFmIxIN9240GI3I4UirReN5dxCRECXgZ6GC3P55gH6/4oUDHJU7nBL/wv8mdY75ssh+JQGm7kbbDsXaceCSS5adL7/B2SUPu8mjEvY1727aRuys4X2G7NFN12YkGerFCZgQYRExcJnOvfjBvZnCv2Dd+oejCGitX5SBZjfUPBkxVTQXQ5WM55LZXpkh/dyIF5p7jljjuNSKS9silt5b/uTk+ev8S+9gVrpckvfiKMUv97bWVKuEan75qkhghojL+Wpn0AKzgGHidU38J69rvEVbBe7eeNKIZUjjiQuH7SCOfj+4Id5IZFYYHrboiiTlyJrfuEMtP/JoOQBDZpoaD+LxOGAVY9cz1PaP4pQWL5n+wY5xUNNjLFVA
+ ae3wergp
+ wgX102KBIjeSGDd+uwrLghxJVZ+uqrvT5LA6f0F7dl2r7cpg2MSBwaEjDzeYZ7pfB5SY5HHTA4qGlOUJoMllNBfrzriolNRBob0K+BjteRwS3Z9qf6Di+waX2/HOHISgIYfHtP/8IMyvsU2Y9HbKBQ4XTJiBa3pp7gvSqtWjwdQwop9TDWTg+y2xgtL0O5R90MEpqm0dPwGlPna7DdX4Fbdhzzm5xYKdXUratmFOqKDTWePdsWsbH8XDgBzbCH1Bxhnmc5/6hshjG54SbRkJIG0ooNz9m/wg3wC/BtIsGJejIEjAKXEQ183yXcfaDAKr9yfzVCIYIRafl55fwfnDgpoR6MmalYKVCNYmy3GfztyomzHe8515O5mNaw0cqhKbH/8dRyqNO4MlHhf3jrgitJUh4PCC4TbQK40bgKhPydNjRvoG7yLEXyKRufignwn5AoCqJl2YrUauXeDfJKcX2TnwHSjaNeUYIvfE58NIVqcQcAl7q4ExBTcK09N8Y+r2r4/TIS/SDSfVsCbeJ8Yxv68Yv92/HDakJz5JFCaYswv6/lq5Ka9Un+FpNdDYSmVC46HpojoaIf7vyvckbG9lSR72Cg3vwBGcMRSfO98YYA/k3JeI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,72 +102,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The retention test only checks that the TGID CPU total does not
-regress after a thread exits. That is fine for what it covers,
-but it says nothing about the new v18 fields, so a kernel that
-never fills them would still pass it, which wouldnt be good.
+On Mon, Dec 07, 2026 at 10:24:37AM -0800, Kiryl Shutsemau (Meta) wrote:
+> With defrag_mode, slowpath allocations carry ALLOC_NOFRAGMENT until
+> reclaim and compaction have failed.  A request below pageblock_order may
+> take a page of its own migratetype or claim a whole free block, but not
+> steal from another migratetype's block.
+> 
+> compaction_capture() ignores the flag.  Below pageblock_order it refuses
+> only movable blocks to non-movable requests, so an unmovable request can
+> capture a page from a reclaimable block and the other way around.
+> 
+> Under defrag_mode, order-0 unmovable and reclaimable requests compact at
+> pageblock_order but capture at order 0.  They take the first page of the
+> other type that compaction frees, mostly pages it flushes from the
+> per-cpu lists.
+> 
+> This is the mixing defrag_mode is meant to prevent.  An unmovable page
+> in a reclaimable block keeps the block from ever being freed whole.
+> With slab churn on a full 16G VM, 9 to 58 pages a minute are captured
+> from a block of the other non-movable type.
+> 
+> Pass alloc_flags in capture_control and apply the rule of the freelists:
+> under ALLOC_NOFRAGMENT, refuse a page below pageblock_order from a block
+> of another migratetype.  A whole block is still captured, since the
+> freelists would claim it too.
+> 
+> With the check, no such page is captured in the same test.
+> compact_stall, compaction failures and throughput stay within run-to-run
+> noise.
+> 
+> Fixes: e3aa7df331bc ("mm: page_alloc: defrag_mode")
+> Reported-by: Dev Jain <dev.jain@arm.com>
+> Closes: https://lore.kernel.org/all/2ec15e68-5993-4186-bf0a-198a5630cfe9@arm.com/
+> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+> ---
 
-Extend it to pin those fields down, say, version, counter, and
-group walltime. The group in the test has two threads ever, main
-and worker, so after the worker exits the lifetime counter must
-read 2, dead plus live, neither one counted twice. The version
-must read 18 or newer, and the group walltime must be set. The
-existing CPU check stays as the first test, easy? right?
+Looks good to me,
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
-Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
----
- tools/testing/selftests/acct/taskstats_fill_stats_tgid.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+>  mm/internal.h   |  1 +
+>  mm/page_alloc.c | 10 ++++++++++
+>  2 files changed, 11 insertions(+)
+> 
 
-diff --git a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c b/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
-index 000000000000..000000000000 100644
---- a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
-+++ b/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
-@@ -133,10 +133,13 @@ static uint64_t cpu_total(const struct taskstats *stats)
- 
- static void print_stats(const char *label, const struct taskstats *stats)
- {
--	ksft_print_msg("%s: cpu_total=%llu nvcsw=%llu nivcsw=%llu\n",
--		       label, (unsigned long long)cpu_total(stats),
-+	ksft_print_msg("%s: version=%u cpu_total=%llu nvcsw=%llu nivcsw=%llu tasks=%llu tgetime=%llu\n",
-+		       label, stats->version,
-+		       (unsigned long long)cpu_total(stats),
- 		       (unsigned long long)stats->nvcsw,
--		       (unsigned long long)stats->nivcsw);
-+		       (unsigned long long)stats->nivcsw,
-+		       (unsigned long long)stats->ac_tgid_tasks,
-+		       (unsigned long long)stats->ac_tgetime);
- }
- 
- static void *worker_thread(void *arg)
-@@ -176,7 +179,7 @@ int main(void)
- 	int ret;
- 
- 	ksft_print_header();
--	ksft_set_plan(1);
-+	ksft_set_plan(4);
- 
- 	if (geteuid())
- 		ksft_exit_skip("taskstats_fill_stats_tgid needs root\n");
-@@ -244,10 +247,18 @@ int main(void)
- 	 * If the kernel correctly retained its contribution via
- 	 * fill_tgid_exit(), then the TGID CPU total after exit must be at
- 	 * least as large as the TGID CPU total before exit.
- 	 */
- 	ksft_test_result(cpu_total(&after) >= cpu_total(&before),
- 			 "TGID CPU stats should not regress after thread exit\n");
-+
-+	/* Two threads ever, so the counter must read 2, dead plus live. */
-+	ksft_test_result(after.version >= 18,
-+			 "TGID stats should carry version 18\n");
-+	ksft_test_result(after.ac_tgid_tasks == 2,
-+			 "TGID lifetime task counter should read 2\n");
-+	ksft_test_result(after.ac_tgetime > 0,
-+			 "TGID group walltime should be set\n");
- 
- 	close(fd);
- 	ksft_finished();
- 	return ksft_get_fail_cnt() ? KSFT_FAIL : KSFT_PASS;
 -- 
-2.43.0
+Cheers,
+Harry / Hyeonggon
 
