@@ -1,61 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFE1C606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:32:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FDDA606A32F
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 14:32:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=TbuAnmOP
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=b4NCpSfM
 Received: by kanga.kvack.org (Postfix)
-	id 4A5966B05B2; Wed,  9 Dec 2026 09:32:04 -0500 (EST)
+	id 4CCFB6B05B3; Wed,  9 Dec 2026 09:32:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 47D1A6B05B3; Wed,  9 Dec 2026 09:32:04 -0500 (EST)
+	id 4A4F86B05B4; Wed,  9 Dec 2026 09:32:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3BB816B05B4; Wed,  9 Dec 2026 09:32:04 -0500 (EST)
+	id 3E1DA6B05B5; Wed,  9 Dec 2026 09:32:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D1C2F6B05B2
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:32:03 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 645DA4041C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:32:03 +0000 (UTC)
-X-FDA: 85524684126.18.40940DF
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 1088C6B05B3
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 09:32:25 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 98B4FA7EBE
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:32:24 +0000 (UTC)
+X-FDA: 85524685008.08.9599C66
 Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 344BCA000F
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:32:01 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=TbuAnmOP;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf25.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+	by imf22.hostedemail.com (Postfix) with ESMTP id 9AF87C000B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 14:32:22 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=b4NCpSfM;
+	spf=pass (imf22.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796826721;
-	b=mOiLrr7Tl6WvcwrSjoASk78ze2vaG9skfckncbAZd0NtVcyiIfX9WapVmHU4j4w0mTVNtj
-	W4gex6yAIN3NEkRoxyq3efkpzhw5EjPgpVFiE5cLgiz+5AYF1uTRp1o4xnD+gT1QywsgPH
-	IKcoIjaD8lwLp49nhpeQrhWguF9wJUE=
+	t=1796826743;
+	b=h5UNUi5RAl4o5T2zD37DWxpo5CuKWL7KOrvGR1Qn+xql3Ihf7bXZkxBndhQmr48ML1Omiv
+	hQsyWKknkRDBuH5ZsfHKSyEVzPnqQTOT3h/o2GrcYtpQQB5PhdVRbvZlei6kkY3OHh0MiM
+	gXRxYQe6G4qk0oIlFKF3epRnuGmPuPE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796826721;
+	s=arc-20220608; t=1796826743;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=s9EbPz7rUwxOnZV9MtEEDOvxNPyclYg5z+aNRGoiB6I=;
-	b=1bRr0mlBPA0m9ldwuG8O8zrZa10fId919dY9mqJCQi8nocgqDQhaa9mcGW2p+vjmfD1+f2
-	VA3DlWDMj+s5BhE+7OPGKb4Pt/V+Qs/0JGkCk03GH1sSzKIKAmUCl7RVq+VCJfeWWEywTW
-	Gzogs+Yz+pUCz9oxyp993yqvqF6gFYM=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=8GYpfiPSXAfzW0gOig7PY3RreonWC2ZfdJvk8MP+6Vw=;
+	b=3Ain2dNeciee3/Pj/zhnXfQVyMy2MRRd/fBmTkwHO1o82CPq7TOWCd/ei9B38Qc6Cl2/tk
+	7sDtdkZkmqDicxJaPlNp3QnSNrne9H//xgICbzluiKmSqNJC11lJWKwJmF/x/LlUiZ+fJg
+	0ZUGf9qoa2SvPPtkHBObnZ9bAwyDJP4=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=TbuAnmOP;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf25.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+	imf22.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=b4NCpSfM;
+	spf=pass (imf22.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796826716; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796826729; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=s9EbPz7rUwxOnZV9MtEEDOvxNPyclYg5z+aNRGoiB6I=;
- b=TbuAnmOP5e8UyKZ1ZF8hl3RS2e65MOMA8+iPuQ+ljV3UJl2PrHLDj7Pj/lMlVP4yzlbMib
- YI78/jzFyX7Bl7km5twkBARBRJFHKZxevQ/aWlJkWynlYIBBxrrSmGAu0t3DY6ELmc8+FZ
- oK+P45PzXTq8i6armhUN7fjkegeK2/mu9wzDijijReH7f+u+RccZzGTBhccuiwBzJoh34N
- CbGxYImjT4pzEMgtdKhrTfSFN3hKCl88KyCt/GUznHXX3t+HcWDJjBwLmfGeAJRv9JquRE
- eCTuKFOrGp86R+HHM2eYwF4ZQV+bZIAcoRHjxGo7Ufq7gNgYAnv8F8XrNo+X1Q==
-X-Lms-Return-Path: <lba+26b19665a+f85ead+kvack.org+liuxiang.277@bytedance.com>
+ bh=8GYpfiPSXAfzW0gOig7PY3RreonWC2ZfdJvk8MP+6Vw=;
+ b=b4NCpSfMb8JAF5WjNAIGGhbABgKvCxyXCj98CalV0EJ1gt1dNoUEN7JV1rGMeXHkVI8o2u
+ SfJ0SBkQHgvDxD1rkHYcROmbM35mlN+BSUfsgdHYivhA53Uq8/056FFzt0ir+D1pwwqgZv
+ 7gGJhyEFgOIbNv7bY4TbS53985ygxBH81INQQAvsQTHCb4Tgy/cbv8rqkOhdPx/6pWBxtB
+ Lz5nojh3+kFhprKEfjE1yVMiCBam9rjMtd61cAwtuiybiatSmuTyNFz/IK+vXsIubf/7lJ
+ flC0CAb6bhVhdXEoPt0GZihxK2XxB4Aw0CHjeCessEb+eRkv608SrwP4duUzxw==
+Date: Wed,  9 Dec 2026 22:31:31 +0800
+X-Mailer: git-send-email 2.20.1
+Content-Type: text/plain; charset=UTF-8
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+References: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
+X-Lms-Return-Path: <lba+26b196667+c2913f+kvack.org+liuxiang.277@bytedance.com>
+Subject: [PATCH 1/3] mm/mglru: skip lru_gen_age_node() during boosted reclaim
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0
+In-Reply-To: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209143133.4163015-2-liuxiang.277@bytedance.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
 Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
 	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
 	"Shakeel Butt" <shakeel.butt@linux.dev>, 
@@ -65,31 +81,18 @@ Cc: "Johannes Weiner" <hannes@cmpxchg.org>,
 	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
 	"Yu Zhao" <yuzhao@google.com>, <linux-mm@kvack.org>, 
 	<linux-kernel@vger.kernel.org>
-Subject: [PATCH 0/3] mm/mglru: fix premature OOM under min_ttl_ms
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.20.1
-Content-Type: text/plain; charset=UTF-8
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
-	"Bo Zhang" <zhangbo56@xiaomi.com>
-Message-Id: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
-Date: Wed,  9 Dec 2026 22:31:30 +0800
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-Content-Transfer-Encoding: 7bit
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 9AF87C000B
 X-Rspam-User:
-X-Stat-Signature: fpq6saacbfwofp5ayufgft644gcuwha9
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 344BCA000F
-X-HE-Tag: 1796826721-132111
-X-HE-Meta: U2FsdGVkX1/jOahvkPpveUYl7W34dJ0R1w+i3FKNDWCkBsbGX9LutA2K2bWSDBIYpgacCrFO8JEnKjZ8sNmYkI0jqg5Zww9xLAtQXbvju5BG1i75cBBV70JvPCO+Rrs0FT7JWg44c0MWPIo8guBLBgSTcyyvqYVrzG+DnnK3Ttj4+4fGFb+GdVOM3XVt41OXChnw+OLM4Psx/B63uwq93HeIYWRNKazzgPhKJ5NqTlu2UV9FsHpFL4X2mggPa3HJoinKQqcCx1vPt4lBmS3Hl1zEBJwGPV6KnwG9cPnRJy4fTRcrWqk7B2SpxYELC9mcO3MPKewMmGbdnJtXfuMUgk3ZzaoTzl0/mBID635jIks6LF8+jP2B7+1WbZXGsTEn9zUAlhBGfAgE+PoaowS7Fz1Ld8MR02YvNlkL5ZA8O+bErWnwy9Tji/SzEkgj95007TWc19pTKNnxzkg1xUeOtgShBI3oQs3Ir6mOiU4x78I9rHYIPgAGs3Us2TD8jqIfisNqqnCEdsiPzFzUF4vCtbNP6M+EbajbUQu7sE8oiDRtVop+jePPKoGGNzvq0CTsBvUsegmSXFYlzkINvnjDQ1jVnkvJ7deoV7JzjwwEjtXdRSEBrPL2N23DLT9/aj77hDkEvTBZAZdD38QI3tWfsFTeP7XrOcaqPogjVfrEmYs+qGjxsGHnYS7dYMiibGW6syKxV5dKPkutVgFFkVTi9u/eGz4AyfwBXbHQ580tbsoMJBgYo0hyvRGfqjAx9tY9uUTPUzvMdc+bxL/khhXsRdosaT2YiUzR9I23QQtN2g1aE0xxZhTiyAuy/cSmYNsEKTDvNR6O7ixUya9pv+ZDNwNscDy5WRv/foe6Z59LaUUb/uPAH6Dv1SEZ9C/YjimB0ukp6hngiWL/i+lkwW/xj41uSeKask3wA58jLyzog6iP/GRcMSnk3yZT3Dnrxdjq2ainSMXZaCFTOcDqrdT
- fz0ULPmt
- ztrQSx3qx1A6iLVdER27jLrmor6C8+pfvS/B8v/pG6R4hxhEkWdm6MHwRXF351Wk8MFvw24d6r2SM1FmBn8lYq2FiomKH/Y1oF7RWGPe9g16TmAO0Tf7dX35G5PLpYxGyQglkge67dSIHqnqQtGKJ65HyGDOPZBK6vqK/sz+AGaExRwCG0E8EpZ/5wEuAv9N3KW7cbOdjT01OhuoUpuTKlcv6XdLlIS64axM72SESNI/m1FfLmXf3Ou2nFGhDexxnChhOebBgtdEN6WbhG41eUU5G6r0Cz1UljoGJgc5WQb3bbfsjybXYeXtjNxOSs5WGWrxUYWPBPWFlBPY7UHUGLvg9Fge/4WwPAlv8TAC0wZcTs/k7LRmYzqg01H+9bM8er3K4QkXbrFPDXy3PVbxmuZ1v9gI61MFm42WsbpsoUEEcT+5lkuIlnscuuuyXGOf85kE99JyHoQHJSPfdWrmHN9IoqoLswuLSOp9o
+X-Stat-Signature: ugknre8m4s63tnnk3w1rfe3roq885x5o
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796826742-701549
+X-HE-Meta: U2FsdGVkX19xk+qo/SvHKABGTQ4PyY2hTJNb9YJmfHU1ECOpfjIvNljLIBD7HR5uWq/5TqVjB31WkHy4kAjSS3x8/gQeNIBMndEhqZgCfhhlRFOWesNv7hyYGozNwuA0A0lTsi8V676GanPNpwwGcTTnkuODlKbJx04Ab9h19b1+28UYh3Q26gD1FiYdsB2Oq2Z0Z6dymmWGPblkVVWYzfXcj4E2eh3iZedsfuMM4PS22PYDQAOFqoR/gegXvCfTSMc+qyWGw4ghxEhal1F+vjSIF4tHNuYKPos7p80gEu1mPTAZzwtkCZnzY7UlMCrKBcPPBbNaIo0onfnHLgr7k8W4IisX5VZ6pjLKsIiqaM5gpRnDAYokXogVo1VGNMRvfeHOBHF0zwRr7e1wgDFQTyPZRJ9PhE+h+N0nCztkXth2hxGBs2F+LTx6WR9437zS27xszwkdIYSSsxGCYBbWVm7XDFZr2dPkXoy70i5tlL4aGJ9ftL6dPm+hPKAsTh5zNqTSd+kX2N4flWiBks1iT11mXPlN4oO31hYqZtfBOQhXUaQ7qUlR4KsG7OS+kULSosCG866kPOLFq4luq7bikA9BwMSx1mBPCalfjZ6eF90J3fOFQCqq5gBecpGEziAKHqIuZbpzTF0FNhFIp88cQ9A9lJ3VMZt6w4//LtWjT2+cfzWq7ouao/CqsYKTax13O5NGJmC+P92L2PIfl5gm6RZqbxDPy3OeTuR3Vd4vhPQEJuxm/EZsDHSx+Or9hRTOU5uu3NtQC4nvcNO0ifOUq5N0pixLrAvPf5tesLwuCQeQYNWmadSBKGbn7yRSbjhHk62PgmPMauycKaMgOZs3qUGk9Lco5g8j8Va4vbxXtH8C6sCPnXjUMrPrPzdh3PSdefENVkiQoxxNu4uGVnRocCRK3z6SieMAJS0Y78bCmz13O5j16bN4gJ5zY//0M+o9mlWsnN11WPuKXGYLXel
+ a98bEhe2
+ QGm0HfiNdlb+vyUZbZyyVorOxc+0e6h3n1Z5RpeYmmOg08G0PTHtvdtNui1J3vBsyoqsCyI4nGN/2jeJCBEhAhipgz8Riu66NMpPNEKIJTz8hS2uMBnhtgPGmiQy/P5Vz4sFjY3keUBRNAEJm+pTq7AnkB8PSKaph7xFGe5YI/M+dh7TtkmgvfZewQD2/0qYOXqtqsXcl53mrHXNu5fGVK9srdZ9dDxtSzYEI0WztJ38sOWkCFIE3sfMGkXLrmcqZKUnTZ38J3a4gfEkAW1IaJkJcvXNta2cooHkex35zVtG12aMvsnGu6BGoNaBbOz/pzr7Pve8EGoOk2PczkZjvZ4xZ4ZSp9cTydOVIM+flIQ8dMMdEp/am8KD0uXlPYVchL/oVDccLZaYOjsRwhagUhDMfULMpCiiqHugpgfegz2jXt1IaXFfK9bthVxjsCofIgpMTp/LUMmc1VLFZq0U1WRZjU6D2EXaFeykT
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,70 +101,77 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes premature OOM kills in lru_gen_age_node() when
-min_ttl_ms is enabled, following the discussion with Barry Song and
-Bo Zhang [1].
+Before commit 30d77b7eef01 ("mm/mglru: fix ineffective protection
+calculation"), lru_gen_age_node() returned early when
+sc->priority == DEF_PRIORITY.  Because boosted reclaim exits after the
+first pass (at DEF_PRIORITY) when no pages are reclaimed,
+lru_gen_age_node() never ran its min_ttl OOM check during boosted
+reclaim.  That commit removed the early return so that protection is
+always calculated on the first pass, inadvertently exposing boosted
+reclaim to the min_ttl OOM check.
 
-Overview:
+In balance_pgdat(), boosted reclaim (nr_boost_reclaim > 0) stays active
+only when pgdat_balanced() is already true (if the node is actually
+imbalanced, balance_pgdat() clears nr_boost_reclaim and restarts normal
+reclaim).  For boosted reclaim, balance_pgdat() clears both
+sc->may_writepage and sc->may_swap before calling kswapd_age_node().
+Immediately afterward, lru_gen_shrink_node() bails out via:
 
-- Patch 1 skips lru_gen_age_node() during boosted reclaim
-  (!sc->may_writepage || !sc->may_unmap), mirroring
-  lru_gen_shrink_node().  Otherwise, because sc->may_swap is cleared
-  during boosted reclaim, anon-heavy workloads with few file folios can
-  hit a false OOM even while the node is balanced above WMARK_HIGH.
-- Patch 2 decouples the min_ttl OOM check from per-memcg
-  lruvec_is_sizable() (total >> sc->priority).  Instead, it sums
-  evictable folios across unprotected, expired memcgs and triggers OOM
-  only when the node-wide total is below the priority-independent
-  MIN_LRU_BATCH threshold.  This avoids premature OOM across many small
-  memcgs while still preventing empty or tiny expired memcgs from
-  suppressing OOM during thrashing.
-- Patch 3 removes the now-redundant set_initial_priority() call in
-  lru_gen_age_node() (which was already a no-op on the first pass since
-  sc->nr_to_reclaim is still 0) and drops the redundant max_zone
-  parameter from lruvec_is_sizable().
+	if (!sc->may_writepage || !sc->may_unmap)
+		goto done;
 
-Out of scope: per-memcg min_ttl enforcement during reclaim (the first
-issue noted in commit "mm/mglru: restrict eviction accounting to
-eligible zones") will be discussed separately, and high-order
-(sc->order != 0) OOM handling is being addressed separately.
+without scanning any memcg, and balance_pgdat() breaks out of the loop
+because no pages were reclaimed for the boost.
 
-Testing (512 MiB QEMU VM, MGLRU enabled, plus W=1 builds with
-CONFIG_MEMCG=y/n and CONFIG_LRU_GEN=y/n):
+However, because lru_gen_age_node() still runs with sc->may_swap == 0,
+get_swappiness() returns 0 and all anonymous folios are ignored.  When
+min_ttl_ms is enabled on an anon-heavy workload with very few evictable
+file folios, kswapd can trigger a false OOM even though the node is
+already above WMARK_HIGH, swap space is available, and no shrinking will
+take place.  Note that decoupling the min_ttl size check to
+MIN_LRU_BATCH alone does not prevent this when evictable file folios are
+below MIN_LRU_BATCH.
 
-- Many small memcgs (72->176 memcgs, <= 4 MiB clean ext4 file cache
-  each, min_ttl_ms=1000, boost=0):
-    baseline: OOM-killed reader at group 110 (oom_kill=1)
-    patched:  completed all 176 groups, reclaimed 63,671 pages
-              (oom_kill=0)
-- Protected memcg (one memcg holding 160 MiB of expired file cache below
-  memory.min=220M, alongside an unprotected young pressure memcg,
-  min_ttl_ms=20000):
-    baseline & patched: kswapd OOM-killed the unprotected memcg while
-    the 160 MiB protected cache remained intact byte-for-byte
-- Boosted reclaim (512 MiB swap, ~270 MiB of expired anon pages,
-  < 64 file pages, ~174 MiB free well above the ~10 MiB high watermark,
-  ~6 MiB watermark boost, min_ttl_ms=10000):
-    with only patch 2: kswapd OOM-killed the anon workload during boost
-    with this series:  14 boosted rounds returned early without memcg
-                       walk or OOM
-- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
-  alongside a young pressure memcg allocating anon memory,
-  min_ttl_ms=10000):
-    patched: kswapd still triggered OOM on the young pressure memcg
+In a 512 MiB QEMU VM with 512 MiB swap, ~270 MiB of expired anon pages,
+< 64 file pages, ~174 MiB free (well above the ~10 MiB high watermark),
+and a ~6 MiB watermark boost, kswapd invoked the OOM killer during
+boosted reclaim even with the MIN_LRU_BATCH change applied.  With this
+patch, 14 boosted rounds returned early without walking memcgs or
+invoking OOM.
 
-[1] https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
+Mirror lru_gen_shrink_node() by returning early from lru_gen_age_node()
+when !sc->may_writepage || !sc->may_unmap.  This prevents the false OOM
+and avoids a wasted cgroup traversal.  Skipping
+mem_cgroup_calculate_protection() here is safe because
+lru_gen_age_node() is kswapd-only, lru_gen_shrink_node() will not call
+shrink_one() under these flags, and non-kswapd reclaimers calculate
+protection themselves in shrink_one().
 
-Xiang Liu (3):
-  mm/mglru: skip lru_gen_age_node() during boosted reclaim
-  mm/mglru: decouple min_ttl OOM check from per-memcg size threshold
-  mm/mglru: clean up redundant set_initial_priority() and max_zone
+Fixes: 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+---
+ mm/vmscan.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- mm/vmscan.c | 42 ++++++++++++++++++++++++------------------
- 1 file changed, 24 insertions(+), 18 deletions(-)
-
-
-base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 3db55735b862..fc8153cadeec 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4557,6 +4557,13 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+ 
+ 	VM_WARN_ON_ONCE(!current_is_kswapd());
+ 
++	/*
++	 * lru_gen_shrink_node() bails out immediately in this case, so skip
++	 * both the cgroup walk and the min_ttl OOM check.
++	 */
++	if (!sc->may_writepage || !sc->may_unmap)
++		return;
++
+ 	set_initial_priority(pgdat, sc);
+ 
+ 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
 -- 
 2.20.1
 
