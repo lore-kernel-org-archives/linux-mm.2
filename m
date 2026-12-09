@@ -1,97 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1827E606A31D
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:02:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E5492606A336
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 17:05:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCjKAKud
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2gZNUXS
 Received: by kanga.kvack.org (Postfix)
-	id 77D9C6B05B7; Wed,  9 Dec 2026 12:02:34 -0500 (EST)
+	id 143BB6B05B8; Wed,  9 Dec 2026 12:05:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7531D6B05C2; Wed,  9 Dec 2026 12:02:34 -0500 (EST)
+	id 0CD706B05BE; Wed,  9 Dec 2026 12:05:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 644926B05C4; Wed,  9 Dec 2026 12:02:34 -0500 (EST)
+	id ED6C26B05BF; Wed,  9 Dec 2026 12:05:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id E9BF16B05B7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:02:33 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7C4174048C
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:02:33 +0000 (UTC)
-X-FDA: 85525063386.01.4956F05
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 9B22FC001E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:02:31 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jCjKAKud;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C940D6B05B8
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 12:05:41 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7A04C1C345E
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:05:41 +0000 (UTC)
+X-FDA: 85525071282.19.683B505
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id C28614000F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 17:05:39 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y2gZNUXS;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796835751;
-	b=F1aPbmU77P3pNblk+ImdU/kbW+bgxTnKhyK1UG3Wmw9RVC3WBmQjze+1e9+k+KmBu/4t4I
-	T7SWEZehg+7ldRl53Lhtp04FER0APAhynZsmSOHK6d7PBkpJr6vN28lBHLPuO/xKer/RGa
-	zcffbtrUl216pAhW/xBowOQO/JHNgJs=
+	t=1796835939;
+	b=z1vpHdbyb+FXFrN7FVXsTK87RoPawMAxiQ83e+oTQXIO+cjSyVJQmWO038/48BUXrE6wK5
+	G4Khg8lcO6/Win05mcE6och7ZPCrt7Ph9gDwZfhODhCCJfOu4KtGvWI5X25+hDcXUy/4oa
+	D5b8adbA9LufG+q81d5GnOjeLJuxFS4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796835751;
+	s=arc-20220608; t=1796835939;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gnFEzXCBz/dCrT5ObjJeqv29iIUKwPw7OIQhD6iu9ro=;
-	b=aSeo4drkqZY17ZdUX2q8JnyZy1XW08cQwQTmbUZm0u086xcCshkb4v6rkvviFH5Si7r0Df
-	5R9RYwdhsoTG98qisgxtKJDTLlmoGG5qwSg/VdXaowZ4YdFnuvWcjKthgbB8FV4M+uYZuF
-	3sKl9UkkxrXPWStGxtVE3rWH8oYwvu0=
+	bh=Vmh1DrN3qAiREkJjCVrtqlFQzkoUC8G4M20azSKJC0o=;
+	b=wTXGtIbMDSswXqlOMto+nvCbqHPczhHYgdjk8T7YE64WKzjDSiW5Ds9IRE14ufhHhrqMKl
+	2tCEdw3mghdjuZYEV5fwXw3HJiQ9bNYo359OmBCmxjvOJKEJ4+8Ht6dVY90tedB32yX5Kf
+	Iqm/ZX62fv4CqHKFBAv11k7Os9GSqzA=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jCjKAKud;
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y2gZNUXS;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DB58B40FE1;
-	Wed,  9 Dec 2026 17:02:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43DAF1F0092B;
-	Wed,  9 Dec 2026 17:02:30 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 508106247F;
+	Wed,  9 Dec 2026 17:05:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94CC01F00936;
+	Wed,  9 Dec 2026 17:05:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835750;
-	bh=gnFEzXCBz/dCrT5ObjJeqv29iIUKwPw7OIQhD6iu9ro=;
+	s=k20260515; t=1796835939;
+	bh=Vmh1DrN3qAiREkJjCVrtqlFQzkoUC8G4M20azSKJC0o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jCjKAKudD2Z7XSfvchPBdyZiZ4SWjIzohNHcypdKW6zmRHt1pwFxuEMPTp6KBcGa2
-	 bVy7v2Yd4Vpa6O6nN6Q3/ncwZNW+wmkteRXeYa21VsBLj+fIie/v0f4nsLLZpW51o7
-	 g5HrXFnd0Z9XM7TZs257A3H45jvTNJrPBzZF5n4iV+PsAt8R6DHKb0vocRXqDHmWGV
-	 lD52U16BtE9SrX4Ny4EVEhzsmC0L7m6U/QtvgTpfDog4ZDB5cFr5K13ka2rXulHfxM
-	 UvRDegAtFS5EWfqqtb/upG9mwSQPymdtUqtzc6wtNxXTvxDwAO84My/BeZKF2gjF5s
-	 2JpkxWy786KaQ==
-Message-ID: <sashiko-outbox-259225@kernel.org>
+	b=Y2gZNUXSzKAMHoLOQGkyhT7+PdqgPOcyRBXnKPk0q6krK4MESdIJLeE+trFI1+ooI
+	 KDNqlxSOVEjLJKgf2ZB8qUkP16PJrEj//1LmQNrYCKCWNszdrkjQi5pIkHjCv+giDd
+	 ZgoaoFfL/mGqdzJuqIMKWqzgK6LEAO0nhnXgUTLZ0i6EARugIUPLMWjt3cQEN2NGJD
+	 RtJce04YKEsQQ6REXkAcHwFBh8T4nmMleop4DIU/dQqC/FI74b8Dk5BsRUtdo6hF6l
+	 aMAwNVJbYiRfiedeIZxL5O+7kGxqYFuUIQS02lRJCTB3GuCMtVnd2RjC0J2dMpVNJs
+	 zHXfOwIynfLeQ==
+Message-ID: <sashiko-outbox-259234@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v2 4/4] lib/tests/slub_kunit: add a test case for
- kvrealloc()
+Subject: Re: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sang-Heon Jeon" <ekffu200098@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Harry
- Yoo" <harry@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>
-Cc: "Christoph Lameter" <cl@gentwo.org>, "Danilo Krummrich" <dakr@kernel.org>, "David
- Rientjes" <rientjes@google.com>, "Hao Li" <hao.li@linux.dev>, "Jose A.
- Perez de Azpillaga" <azpijr@gmail.com>, linux-mm@kvack.org, "Michal Hocko" <mhocko@suse.com>, "Roman
- Gushchin" <roman.gushchin@linux.dev>
-In-Reply-To: <20261209-slub-calculate-sizes-dead-return-v2-4-cb6b2be5e5db@gmail.com>
-References: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
- <20261209-slub-calculate-sizes-dead-return-v2-4-cb6b2be5e5db@gmail.com>
+To: "James Houghton" <jthoughton@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Arnd Bergmann" <arnd@arndb.de>
+Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Jim
+ Mattson" <jmattson@google.com>, "Jens Axboe" <axboe@kernel.dk>,
+ =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>, "David
+ Laight" <david.laight.linux@gmail.com>, "David Hildenbrand" <david@kernel.org>, "Chris
+ Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh
+ Nguyen" <dinguyen@kernel.org>, "Simon Schuster" <schuster.simon@siemens-energy.com>, "David
+ Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+In-Reply-To: <20261209163830.476066-10-jthoughton@google.com>
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-10-jthoughton@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:02:29 +0000
-X-Rspamd-Queue-Id: 9B22FC001E
-X-Stat-Signature: g64armkyw3bonpbfnn6qx3t3dt46wp17
+Date: Wed, 09 Dec 2026 17:05:37 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796835751-263045
-X-HE-Meta: U2FsdGVkX1/3JolPxI8WhjqNcxa1cneumvxsHZLQ76db5JUmruqtqIR6/JT51MdXqtS/2tOJwSlYaiRQbSkbJRga2CPerjWnXDQUIrnj5CelwJWmciOmo6vIb3P8D9I6r5bKsVktTBYsUr+9HVOlCCZQoHnBIbS9g7E8AyI6gW4PCBlIPFV/aKzUrR4zPK7mtal/w43GXi+CtpTE8FmRoP9UigIRv5dgPw5B/4rXM4xPZApwbkYBiyexQRt5GiyhcMcreBqzEYaiHdO3u4G7yTTjBfBKnl2nijwf4LU2XykMI2tOWtoO3IqXtGe0PlGTJFarjlOiWCqZPF8sJuFgO4vnPqYiItGkXQn0hPN+r6idUNBvz0wQj2dW+4T/1moQTcf77EMQ8AmUcZ1VSyljVFS14SOCFuIGHH1Jrh9zoKI2JPp1zkJxflBNlPJAnzGHts/4IKeZPUrDIGf9D8W10PdD6WWOjxHd94T0IUvUJnSHAtZIef0tkxopvUrBZR1c2Z94SHUGDQvJJNvn6FTe+Uy+zJLWi3fzIloTmtr7DmBP58Vm0j2p14k6UvwkY81obb33bTVVyfyXpt2r00CmjrQEwDq2AwwSE/+VbiFtugXEMSPHKHjzDwKarN3VWXEH17A6LLDoceLE17wXBV6vZcgRkiZDLFsuHAqidQZ/wpNPGqaFy7dAz/vSqHPs4o76X4SQmXeIYVvuY0zsX/1l+pQlRl72ZjGR4DuoXqddEl+03Bs6iORkyYKvPg9rRpuFfWVe+GRHQVjMffQwrGvguUnOG3Lg3mRBMT+A73tBdGoBZUyvUPXGU6ZQYv3y4aItFjQ4zaFjEIbdXdihGgQa15dYzepABT+1klxWKr6QWTCr1inYv9hiyd2Wbo3YmrWi9vBXMDnF8f8jGpgc+LNrr3ZIVXTKvCxec564+uAGr2h1pc7x9hnMXALsEsgeax6aD7Gx3YCR6ALpzEKvdzU
- +H2FSYLZ
- OuLoNbkM+oeQAB/9ZhladFsKEqtV90Kl+yidAfGqXy4NBaK4IM5bGWnHchMfI/Wm9yv1u2yIFPpDSK/HU7hWwgDR/l5hYZdvsNmsuaRSee9bnBAy5AIFlUFFF3Z2my6NEcZxdmZEy7mvlxfwx7QOdoBtkddiOkeBAen56aIRWTbUXPXiarjGpF56PqRzf5uf1zYHAHhaJNlcn/7WF7vGZWQQbWGCAzoIGx2Iv941cL8CkTuzo03mL4rh4AE93ZqDh7/CzBvfqtlFKb/qmRyAcg3kejMmrCD6Ww00LVgCb52u66GAEPIVUODnVlNuxhSgek5inF5UJTbdih6Z1TzWI3O4ms6gQFNAgzDfREWBSiMtQeopd9bxofbfRwFFjL5q/tjlcoTQXk2FM2OzJ057lsMlF0T9PezC0p2Tp2ry2FBHX1Lcg5TrW53NOk1wrzjKb7Zs0idx+MldxzWX8CeLsU3NT+lE9DBIBeulKR9wxOoR/KiogRzyThQkBeDlpiIi5ZemFTijF+ufdM5XScaZiMQaMK0NldrAA0IJ/o99T9d7QwM8NJ28mxbEM4GmdYAX0WiZNAcjMfUWzn52XV2+0BVgSmFFpOitdGw6E1jROF5vEmSVqr3B61QjETAw7FknfgkrxL+nmMfgb9VJpVJjfX8OpqmPjq0kAyyyLUDhXbWbiLUftjJB1hi82I4PRxNqnCi2Lvuz3/IrwCpmVoPeqWyGauCr3ocU8bpp7mjX8fHX7QcqwLQvQ2wu4TKlfp2ufOMZrtgdPs4b32qqH2ax/ujoiwh1i/EzzZI28pFEtwm7Gta0LV4iNTZrPRY918avHUvsy
+X-Stat-Signature: s7a4sb1jyqzbmrgf868t6xz5fn9qtzco
+X-Rspamd-Queue-Id: C28614000F
+X-HE-Tag: 1796835939-688146
+X-HE-Meta: U2FsdGVkX19wMZ+Ww4TLMLFGYSd1AudmSujAUAYxhB4k1dxrIW31Ym+wg4dQ4PYqNuqjlenqlbyQod7qKMBcEaw9vSNCcHXAvFXJ0sRZvzJo+MOADJ+MXr/Ew587xEBKN4sHRuUVCiieu4ZretJqdvOiy6+FkfkHcf4qZ9QSFKCaWCYFrcNKzjZywGYsI6LcQE8IW9ygH2CEwUmZdqZ8z5plYU4iqn/GDnTYf9yGBdXrhNrSTqxpfN+esc+Wy8U3+vU/UTTTkrDy3rTe6e5GacOjJhCp9pbn7UMkDkIlBDB5foNe7tNl+AkChq3+sxjsjwkXOp1OMcmspw5IkI9s/LWi7Q7wZW6AHb8cRiTf84dKPojpSjCZha/AmZo1/FBBaGLVRIhZzHMlZ2tViMsBwbDrqRttcfmTusTeznEdS21pSsjwTFopfn4LQ1qXV7/Pl1SogMU8k/tA5dyFf1kP/aCfeJrpff3lAF/9pHUDkfS7dL76fdNjtx6Ej9lYdLO3taGNcwe0DXBKvOUMLbNkvDodIiq0SqglcT4FGX1A14enK4XlQ0yHR9NWB/t1ci+TIhFgBHiPbMThaJsfaKtsnPeSPxeVeR+txFFTE7IplPfLSAFU8JD93Lhba+/0g1tPo17SirDA0NHLUlkhkfCXn/Pw3yidiC2BJPJsb08ZP90On4OKD4zwKqc69dZsHdz6g0Y0OqTPSaBrpMCvS+/DntM97CVftd+xgzdjFaP1X1sC5QPX1UAHNI9NW9AXyS90PnZmukNpXMapc7MXAkUg9PPB2pbycOQzqSd0LepFlhp+cm0+DllKpgJJdvOsOnOBN3PKRXkEbFOEmRdHToCJSkXn//EE6bhYC602Vobjb4gbcSnPTVhjEX/R7fjF6b1OlkMuZrMdOAnMlc3fEP/AoMDdW2/Ulv/K/ns6LFpUypAAOPudsATDuVZhKqYk+Dxr5SFtKJUI3zQZ5shPqCS
+ HLJV3MPP
+ rNRRF7xLBbT2mtadU1RKbnkjTHrj7mcsE5JPu8iNjRIiaXce2ujsX7fk2lq5TEUTGUyraGobUvGtsX4xC45gGP/SG2YfkoQyCHGmzOi/Kx4uymOoOWrVfrh+ryt5qXydmjhJXAyhdAGO7d03lNTToUefka+FSxPHffSLJAkJDdxOxSxddqNq5MEqiSZGoj1/RE74UUA404TnambZZ+7N3r46bGn2Qp4bCOXaKTdhz0jSsbRnDMzWzybO03VlBpgbCtqfLg4QqDVc+NpzA1r/4Lp1BJBGbqtuCb5YR3glTVofQAdlHq8kYqlIiliyXhGuZDZuWyb3UQatvY0BAhvoYd+69x1VFCs0fVvcfqvoxyQeml6a1gg0EFDfmuX644SHVIuKMr00mmdZeEi/NS6Z2POGdiD4Lx0mKmuFKwu0493R+sQb+rbo3y3/C0B1xgPpexK6bT6vLw9KtyhfKI2DLV/LeQtgBVO4a0+3P9HqUjdJig0HJmbeR7Sg30kzk41R9ZoIbGjmiCu/0d3kMYpUFMXvRWn4+fuQHkQZq791KZmckb9vKhr1nHlot5cVjICvvQzlNR39IUyQ1JV/1qyJSeB2MeWdNohGmTiKuDtFONB/7KydelxgRlnepUqg1eP/u8+k8ggw4ZK9rEVam6AQSC64eJodd3fSIB28b0LwJFTiaD171PnKIONnCqewzz8+GFBtjQtVYWtcfG6Ow5y+U5MDylEYcnvVhG9DVdkKB2FRiylP5tSQCh9gE653nwLr6qW9QVpVkstt+KCsU4EpGdC+r5L7WHNQqhggdt7JL3R7JQPoVmGsUM9DurDet+tFNN2oIBqns7Z90QvX/LqszrfhoCd4OupIKUa1kVa3TSjo3WbW2HD/nLhX0j4x3WGmbcryJ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,102 +108,88 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mm/slub: unchecked kvrealloc() NULL return in
-  test_kvrealloc_zeroing()
-- [Medium] mm/slub: ineffective tail setup in test_kvrealloc_zeroing()
-- [Low] mm/slub: large blocking vmalloc spike in non-slow
-  test_kvrealloc_zeroing()
+- [Low] uaccess: uaccess_without_mm() calls empty exported helper under
+  CONFIG_BUG=3Dn
+- [Low] uaccess: uaccess_warn_without_mm() lacks noinline and can be
+  re-inlined
 --
 
-commit aa403bcae795a87c00faf678f4b29aa8316e1363
-Author: Sang-Heon Jeon <ekffu200098@gmail.com>
+commit b9e25d48705306c9b8e1e4c4d2f6844e35888624
+Author: James Houghton <jthoughton@google.com>
 
-lib/tests/slub_kunit: add a test case for kvrealloc()
+uaccess: Move the NULL mm warning out of line
 
-This commit adds a SLUB KUnit test case verifying that kvrealloc()
-zeroes bytes beyond the original requested size when falling back to
-kvmalloc() with __GFP_ZERO.
+This commit moves the WARN_ON_ONCE() check in uaccess_without_mm() into
+a new out-of-line __cold helper, uaccess_warn_without_mm(), exported from
+lib/usercopy.c.
 
-> diff --git a/lib/tests/slub_kunit.c b/lib/tests/slub_kunit.c
-> index 40427f7edf4cc..acbb53e1255bc 100644
-> --- a/lib/tests/slub_kunit.c
-> +++ b/lib/tests/slub_kunit.c
-> @@ -324,6 +324,32 @@ static void test_krealloc_redzone_zeroing(struct kun=
-it *test)
->  	kmem_cache_destroy(s);
+> diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+> index 067f919e47321..bb8f5a111b3f4 100644
+> --- a/include/linux/uaccess.h
+> +++ b/include/linux/uaccess.h
+> @@ -25,9 +25,15 @@
+>   * that keeps user addresses belonging to a specific mm must check
+>   * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
+>   */
+> +void __cold uaccess_warn_without_mm(void);
+> +
+>  static __always_inline bool uaccess_without_mm(void)
+>  {
+> -	return WARN_ON_ONCE(!current->mm);
+> +	if (likely(current->mm))
+> +		return false;
+> +	/* Warn out of line to keep inlined user copies small. */
+> +	uaccess_warn_without_mm();
+> +	return true;
 >  }
-> =20
-> +static void test_kvrealloc_zeroing(struct kunit *test)
-> +{
-> +	struct kmem_cache *s =3D test_kmem_cache_create("TestSlub_kvrealloc", 6=
-4,
-> +				SLAB_KMALLOC|SLAB_STORE_USER);
-> +	void *pin;
-> +	u8 *p;
-> +	int i;
-> +
-> +	migrate_disable();
-> +	pin =3D kmem_cache_alloc(s, GFP_KERNEL);
-> +	p =3D alloc_hooks(__kmalloc_cache_noprof(s, GFP_KERNEL, 64));
-> +	memset(p, 0xff, 64);
-> +	kfree(p);
-> +
-> +	p =3D alloc_hooks(__kmalloc_cache_noprof(s, GFP_KERNEL | __GFP_ZERO, 48=
-));
-> +	migrate_enable();
-
-[Severity: Medium]
-Can bytes 48..63 end up zero before kvrealloc() is called, letting this
-test pass trivially?
-
-With init_on_free enabled, slab_free_hook() zeroes all 64 bytes during
-kfree(p), wiping the 0xff pattern.  Under CONFIG_KASAN_GENERIC,
-__kasan_slab_free() quarantines p so the next 48-byte allocation gets a
-different object.
-
-Creating the cache with SLAB_RED_ZONE (as in
-test_krealloc_redzone_zeroing()) fills bytes 48..63 with SLUB_RED_ACTIVE
-on allocation regardless of init_on_free or KASAN quarantine.
-
-> +
-> +	p =3D kvrealloc(p, KMALLOC_MAX_SIZE + 1, GFP_KERNEL | __GFP_ZERO);
-> +	for (i =3D 48; i < 64; i++)
-> +		KUNIT_EXPECT_EQ(test, p[i], 0);
-
-[Severity: Medium]
-Does this dereference a NULL pointer and leak the original object in s
-when kvrealloc() fails?
-
-CONFIG_SLUB_KUNIT_TEST does not depend on MMU; on !CONFIG_MMU kernels,
-__vmalloc_node_range_noprof() delegates to kmalloc_noprof(), which warns
-and returns NULL for KMALLOC_MAX_SIZE + 1.  On CONFIG_MMU, vmalloc also
-returns NULL when KMALLOC_MAX_SIZE + 1 exceeds totalram_pages().
-
-Because kvrealloc() leaves the old object allocated on failure,
-overwriting p leaks it and crashes at p[48].  Consider skipping when
-!IS_ENABLED(CONFIG_MMU), storing the result in a separate pointer, and
-cleaning up p, pin, and s if the allocation returns NULL.
-
-[ ... ]
-
-> @@ -517,6 +543,7 @@ static struct kunit_case test_cases[] =3D {
->  	KUNIT_CASE(test_kfree_rcu_wq_destroy),
->  	KUNIT_CASE(test_leak_destroy),
->  	KUNIT_CASE(test_krealloc_redzone_zeroing),
-> +	KUNIT_CASE(test_kvrealloc_zeroing),
 
 [Severity: Low]
-Should test_kvrealloc_zeroing() be marked KUNIT_CASE_SLOW or use
-__GFP_NORETRY?
+Does this regress code size on CONFIG_BUG=3Dn kernels by emitting calls to
+an empty uaccess_warn_without_mm()?
 
-On 64 KiB page kernels such as CONFIG_ARM64_64K_PAGES (with default
-ARCH_FORCE_MAX_ORDER=3D13), KMALLOC_MAX_SIZE is 512 MiB.  A blocking
-GFP_KERNEL | __GFP_ZERO allocation of that size consumes over half of a
-default 1 GiB KUnit VM, risking reclaim stalls or OOM kills.
+Previously WARN_ON_ONCE(!current->mm) expanded to a plain condition check
+with no call when CONFIG_BUG=3Dn.  Now every inlined user copy emits a call
+to uaccess_warn_without_mm(), and lib/usercopy.c still compiles and
+exports a no-op function and ksymtab entry.
+
+Gating the call with IS_ENABLED(CONFIG_BUG), like copy_overflow() in
+include/linux/ucopysize.h, and wrapping the definition and export under
+CONFIG_BUG would avoid this.
+
+> diff --git a/lib/usercopy.c b/lib/usercopy.c
+> index 9146c729c47ac..3d547ecb74df0 100644
+> --- a/lib/usercopy.c
+> +++ b/lib/usercopy.c
+> @@ -26,6 +26,12 @@ unsigned long _copy_to_user(void __user *to, const voi=
+d *from, unsigned long n)
+>  EXPORT_SYMBOL(_copy_to_user);
+>  #endif
+> =20
+> +void __cold uaccess_warn_without_mm(void)
+> +{
+> +	WARN_ON_ONCE(1);
+> +}
+> +EXPORT_SYMBOL(uaccess_warn_without_mm);
+
+[Severity: Low]
+Can the compiler still re-inline uaccess_warn_without_mm() since it is
+only marked __cold and lacks noinline?
+
+__cold does not forbid inlining (and expands to nothing on GCC when
+CONFIG_FUNCTION_ALIGNMENT > 0 without -fmin-function-alignment), and
+EXPORT_SYMBOL() does not prevent direct-call inlining.
+
+Under CONFIG_LTO_CLANG on arm64 or loongarch, where WARN_ON_ONCE(1) folds
+to a single inline asm plus ret, or for same-TU callers in lib/usercopy.c,
+re-inlining would duplicate __bug_table entries and defeat the size
+savings.
+
+Adding noinline to uaccess_warn_without_mm() would guarantee it stays out
+of line.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-slub-calcu=
-late-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209163830.4760=
+66-1-jthoughton@google.com?part=3D9
 
