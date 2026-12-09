@@ -1,96 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0AF1B606A333
-	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 00:59:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EFD3606A336
+	for <linux-mm@archiver.kernel.org>; Wed,  9 Dec 2026 00:59:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RhO08N0J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvUdWsot
 Received: by kanga.kvack.org (Postfix)
-	id 71D626B00EF; Tue,  8 Dec 2026 19:59:44 -0500 (EST)
+	id 215C36B05B0; Tue,  8 Dec 2026 19:59:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6F4CC6B05B0; Tue,  8 Dec 2026 19:59:44 -0500 (EST)
+	id 1EC306B05B1; Tue,  8 Dec 2026 19:59:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 60A5E6B05B1; Tue,  8 Dec 2026 19:59:44 -0500 (EST)
+	id 103376B05B2; Tue,  8 Dec 2026 19:59:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3993F6B00EF
-	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:59:44 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id AA3398020D
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 00:59:43 +0000 (UTC)
-X-FDA: 85522637046.18.7969FDB
-Received: from mta0.migadu.com (out-64.mta0.migadu.com [91.218.175.64])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 87E2D180003
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 00:59:41 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RhO08N0J;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf16.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.64 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A62136B05B0
+	for <linux-mm@kvack.org>; Tue,  8 Dec 2026 19:59:55 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 25CFEA027C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 00:59:55 +0000 (UTC)
+X-FDA: 85522637550.07.4AD01A9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 78188C000C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 00:59:53 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AvUdWsot;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796777982;
-	b=jJIkZPeEOnN0hBKpjXy9p0LIoYx06Zl4JGYflZMEJLT3bkT4abMBuAhSIyIQig3pRU+ZDb
-	eUFSsjHRy320SYsBl/bs6N4KabFAQUaY6k4wWk5Uf7hso+Gj5eaLM/+5yfyMjCDM89qlED
-	CPr2z+rt26XD8hbXB2J5cllkljfwebc=
+	t=1796777993;
+	b=cc9XIA6mtv6zqB7r6aCiXjjmy6GVm1ikO3eleUKd4Dsh/vyr4bGknWIJNLpvhhkuw2lXOS
+	pYAwz0fCvV6qesabQE7HZCPO83PWTNuGdupWze7J85lCVqUysHL4oBWO6iCEBPBld5cR9q
+	ZJsZATLw9WSCQ/MzEJILEBIAfEJOS+A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796777982;
+	s=arc-20220608; t=1796777993;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mLJ4xLM36emdLt4OsWKSqMD67CuExOX9rSSlK8YtKvA=;
-	b=7ItGKOuj+/CZLRA5fg71QuVwjRCBBDkfObXwGCcgqzbO93SIDp/nrga1NF4Lv8zoB/eQyx
-	rGrpmTKow1/KQwLcc5RVwT5UQSH4BIYinhCFc+jGvdlkFKsdrR3IDtWP3bLmOo1MXBBEls
-	tRb7/U++HQb7dvnxkH9DVgJ9Q+WH5A4=
+	bh=+vQ9inNFCIn8CZma8ZZyPfEsQ2lQZl5x55jpb5q02Ko=;
+	b=QEvYJL8rfhSkN6MbcHeM2+DKWR+Xi0KlubtxkMlT93RovG/FtcVhpIh1iMyhqfoOEno033
+	IG8EA1ukUkDiltS2thwptyCbUq/qZLaDcwFKGZN//lRcBsUG5aCRCRhMSeA9bFii9vIgAK
+	+yoXl8JeYSTHdO4PEqesa63DWWd+Rko=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RhO08N0J;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf16.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.64 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=PZt7opmv+GM8/CnSnm0Kd5V0VFEjZz/kK7+brE0APTI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796777979; v=1; x=1797382779;
- b=RhO08N0JlKnTFcq8g6vMbBoyEHDXEorsNNIIrNJ69TX75KedhZN8TlmPZda6Tl10e1cc1x+0
- +FqxDIy7urqbKaRpPF90ELJIKmy1SUPp553+y1V/seyOFzOdPgK44PMq5o2NKn2KD9kVw5TU9nN
- IWciNPFgrQFrVclSGtZ6Y5Jk=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id dcc8da2d9bf9c558;
-	Wed, 09 Dec 2026 00:59:39 +0000
-X-Mizu-Trace-ID: dcc8da2d9bf9c558
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 16:59:38 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
-	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for cgroup.kill
-Message-ID: <axikwmKE7NPXTaYl@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
- <20261204184041.1489976-12-shakeel.butt@linux.dev>
- <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AvUdWsot;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8E2BB40B07;
+	Wed,  9 Dec 2026 00:59:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206561F00936;
+	Wed,  9 Dec 2026 00:59:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796777992;
+	bh=+vQ9inNFCIn8CZma8ZZyPfEsQ2lQZl5x55jpb5q02Ko=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AvUdWsotUvhA7z64p3vlSt4awtjDZe0A90eqJrXBc6cceLtmmmr0e4u7PZaH3A74C
+	 X+aRkelAuvD4Lq+LRndZCQP1o6wHjD3YKNE0pJlSF8IiOUbXVm3Cgfejq2ZF34Ojhy
+	 Mzl+freryNb9LEvO0UcWf4uBz75+z5iMMEuho6WEQY+UTsAf5Ys5eM9ip+XSwEWQcF
+	 GY7zxcoXU6/SHCLsGzDgX/pbGyEv8RgFfmwOdsXd4hakflk7EIrLi52vPELJThKpCW
+	 Ve2a4tfF2cJnnoXnWlmypGeFI1bEmqjOpj8ejq0v358XDrltomlhNW1XJCNTBGMwxy
+	 6thsUxDj5k9yA==
+From: SJ Park <sj@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	Enze Li <enze.li@linux.dev>,
+	muchun.song@linux.dev,
+	osalvador@suse.de,
+	david@kernel.org,
+	linux-mm@kvack.org,
+	Enze Li <lienze@kylinos.cn>
+Subject: Re: [PATCH v2] mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
+Date: Tue,  8 Dec 2026 16:59:44 -0800
+Message-ID: <20261209005945.100825-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208163713.224fbc6c28005e3de8d6bb93@linux-foundation.org>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
-X-Stat-Signature: msyzg4999br9owkem7qzjet3try37e5p
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 87E2D180003
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796777981-697669
-X-HE-Meta: U2FsdGVkX18AqyBj9DOJlMYcTsknd1rtMf7bwt/Vnjooz+UMI3KSqu+BMo6r6MEU6vB+Otr8tUNHFR1n6sFfFkHBUKivdhSi15pSx/dmOch45pACvWcpGH98rYAq7EBJQfQpjKWiNnmV02x43dFR2kFKtvW7J/tnHt/fwxLoKqa0m441DkWXWW55IW44Lx7ozcF8wLyT3X4CGPheil+bGWRZSC1povdSOKBiHRvRsIIrx5viosGuxzxlEnnq1fgUdAPlV4ugGCZ8mav0sPg/pF6Z6KWf5QmR9VtLuO/b1RvFmQyt60xn3I7U3TZS8hNSPxJOz2ElO78QJHxs+WYROhrY6E2I3UoSs99895sTqA18GjacdLprzzVgHCe7k0BuIzsomZhkM/4hcAjSHrZH14PRH6jNVlBjiT0G9pBFLGRmYVM/eDevBol3d7CoN1SLIKtCEX2Q/ggtkvIGaTwuHdBl5Q2AtGsG4fnRl5dvxgdmGFk0g2cbvEjEd2PfuTch0NtQL65KGrkDcTm5wEqVxXV79CIk/W4iupbkhMHj9oyDMVI2hj1sM7NU2YIOYovQag3DfTHrGCd77QEd5VGs75oRHlMIVU9q8hdaXlGM0/f8yaXBPJXAA89pQ1LEhEdXCCFUVbITuMXrkrnItmEDb1U8In2bm8pebn9QXNKfAFAcb4T5NoRWcQWAnKutww8Plw8zIcM4gMClM9NVx6OdMkXZkf6GFh235BXtGdTcnkLKBOBpcmsJjMDQRLAmtwVtviG7zel53D9uXntnRiRIMNQcbBXrNg5dtWc4Bmaieicc0FSXS1gKi6MzNlwMQyEZtBl+CwuFNDGacQukBdvHiXMxO39szE0V26v8lCOscCkgngW83tuafipu+kAjPa0A2gZuPQfWxfe2x+SMJV4WGVDtgVSVpeddJQeCfJW/J9HTivuBaL6a0AGGLHlWWpEjlIdIN7/9gu8qfVNKj40
- aNIje20L
- /UF3f8P/FJGrs08tI9W8gllntIWQR4d7DEGY0AxdsQ1L7BwBCjOluutAOayH9L35WSlBDImtiiLKX4FJKvUH9zm1K7EFwYHa/JRrxcD+O54ur79D5EoeeWYyxigSVVLORi0IVpkvhLHEFI04HUSRqdQEX8w2YFmjII6SkE07sQTQuUQDyF2NCnKsQ0vJwnm815/cTTcEbsQW4UcRXwY8oY7qpPKrWFk0DlruaJMZgMLZNHaf0+7TZwYidnZTeghMqhxASWlTQQm40/XFbcMkaWIA2EW9VI+xAifEUr5MsGmDBDnMhZVa00hThEjx9DLIo+7aP7oO05/AeIToRL7w9oK3DPsFk6vV21LkATi89dMBmHLyk/16gia5mR7sSKlTD2JGbu7zyfxbEUXKQpDnDUJOIyIlWlMLkO09hwirKfcRbkzATSYdjdA8mv6Qw503Ikd+BqTPtEryITVsDg8+ZCbKthGVjMmoxefVz0EsjrdOaGz6bBnr9tP9JFQMuCMuVtbHEOFnDNRaj2PUjVJHJk8fxRldDnMPJXi+iZS+f2Duh+ioRZMwtK6IDHA==
+X-Rspamd-Queue-Id: 78188C000C
+X-Stat-Signature: rrgaq3zx3raqpkeqbnz37xc598tuts8s
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796777993-454325
+X-HE-Meta: U2FsdGVkX19otLyWo/cO+npzPTn7zLO9s+2QQg0C52veKGsp2kg/dIz/TTUUbluCzEl8rTp/TclS4QhQ4nyIW4danvP3KCnqKUhukuqK0/ANdJ+FWKu67acx4hKEKlpjrEaAAuWRA2lx5EpHHKzCf95JAPxfMe/ql6ES9WZLxQ0DBI+spkCH9smtyAzNXmFSLJvY+jL+OBlQVaivHDU55EnVgbFQxgazTqNaPJY/Tu4bhRMkz+GB2xlM55KO/57r6iyHlCxDswFB8hRr9zucKp+FsCf8fw8z65DmbGrsTMsibCCo6ioz2cXodov/5u4iiya3pTzOsxWpmrWig9Oe9atvPUdfSqWhxee5uPdVoFsFbZ03uPGOMHVZWsDnvOd+sl6OTDRRX56vX/XM74NCNwk00syLzJ+4A54HS8G/63l0aF9MGPB/xFjS8ECLvOYCxIO8WnPM27HKnjcYjIyOrRbwQ25Mf3mSFizd/6hSOax2Uy7hTISh+KUcWrBIhcap5FPqXntAjdd/E0q6vtygr0AckDml1h44ZKmDiA6Q4AFLFYLmYTMHFfPdP8QQoUBhj4igMCOqvWwGKGgrzXpmHtomanlWd9umnmLJcW0CuaOvsAAXa1NIYwl+CzCyoYk9n4sMHn3ddKhKMVflJ1tTpowLEnm8arBVv/oU094PswCYM0I2iVHUFn/G1PLiXJFNqAkn2o07Nbijemt2fxSW/uglhv46O3b3GMs9CZbeddJkZI4MaP7GyZdsqMravfbMpAcYfz9k6toYzVK57Ty/qVRJWmmnplWY4xwdWaetxWf1AgjyN1h790SxRcCCbo5gZVt3oBzWL+ty2UJrLAj/39weGVoEP+KLyn4X0EI03Gf78qK/M8kM0+xC06Fys3t+WTWGfc3RD/erau8ulhE8H0+lFy97kmLx9gqfWN3oQqCgRUwRf73acfPwvvbYWM+t8QICa8jJxiAEE/+dlBU
+ XFEtC+tR
+ p32wzYrpkdKa4V5E0eIfsHLkC+C63uqd7OmT4dz6boIsfRLMMpEXkiUcBQLrJo4HZ+JIocp40CPoLL31sbRENg5gS7K7J4Da0VE/dSm6G97j1wmooFu2ayHBGOt0SLCWA3QVJ5DBqWIaKX7XOFbD7616zhGLyhRAVwUHKEHxfbta8V0JVIM2fI9Q83NIepFqtgbf2PzpccXtVBZHbjJeEVLH23tyShj4lqS23F3bOL2slDLrQDFWydZ3U2X3n7efAn2vnQHL602e8zzYNl2xrgRBo8aU2EH+0h6qS3AcxoHJDfCqK7s9VlEQY1EIDr2sqMbQRQRB6hJUDCKodmbye8EfzGorDswAgFZM9Rau1iFOSujilDr+DYOEo5xJao2Ky+Ltae9FsJvUncT4DFvruv8mpmGguiphD8CNClDsu4pDn1Qk+vPxTn4bVotK3oS2Fk6BbW1cESY5hCn6H35QfheeD43a/S1jsMwPA9LKE8XIOqjgEjATvz83095vFDCfZgnVjwBj7cxMIQthHrcp44tD5xKimLAc7KyD2RohyBCUS0RNmTY1PlK7mzBaaUy1Jo/Gxov/jisXB4og+wONdJ6eI6a+UUcIETQ2vtCztWS8HbqJGsg8sfiJYMdWUyUROn5HW56g6KJrKH2w=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,26 +98,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 08:14:03AM -1000, Tejun Heo wrote:
-> Hello,
+On Tue, 8 Dec 2026 16:37:13 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+
+> On Sat, 28 Nov 2026 21:39:54 +0800 Enze Li <enze.li@linux.dev> wrote:
 > 
+> > From: Enze Li <lienze@kylinos.cn>
+> > 
+> > Every other place that accounts a new huge page already calls
+> > account_new_hugetlb_folio(), and add_hugetlb_folio() was the odd one
+> > out, still open-coding the same two increments.  Swap it over.
+> > 
+> > The helper is defined further down the file, so add a forward
+> > declaration for it.
+> > 
+> > No functional change intended.
+> > 
+> > Reviewed-by: Muchun Song <muchun.song@linux.dev>
+> > Signed-off-by: Enze Li <lienze@kylinos.cn>
+> 
+> Thanks.
+> 
+> > --- a/mm/hugetlb.c
+> > +++ b/mm/hugetlb.c
+> > @@ -142,6 +142,7 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
+> >  				unsigned long end, struct folio *folio,
+> >  				zap_flags_t zap_flags);
+> >  static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
+> > +static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio);
+> >  
+> >  static inline bool subpool_is_free(struct hugepage_subpool *spool)
+> >  {
+> 
+> I think it's better to just move the function when it makes sense to do
+> so, So I queued the below.  It also zaps that redundant comment while
+> in there.
+> 
+> 
+> 
+> From: Enze Li <lienze@kylinos.cn>
+> Subject: mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
+> Date: Sat, 28 Nov 2026 21:39:54 +0800
+> 
+> Every other place that accounts a new huge page already calls
+> account_new_hugetlb_folio(), and add_hugetlb_folio() was the odd one out,
+> still open-coding the same two increments.  Swap it over.
+> 
+> No functional change intended.
+
+Looks good to me.
+
+> 
+> Link: https://patch.msgid.link/20261128133954.87349-1-enze.li@linux.dev
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Reviewed-by: Muchun Song <muchun.song@linux.dev>
+> Cc: Oscar Salvador <osalvador@suse.de>
+> Cc: David Hildenbrand <david@kernel.org>
+
+Reviewed-by: SJ Park <sj@kernel.org>
+
+
+Thanks,
+SJ
+
 [...]
-> 
-> 	/* cgroup_kill() */
-> 	do {
-> 		seq = read_seqcount_begin(&cgrp->subtree_migrate_seq);
-> 		/* walk the subtree */
-> 	} while (read_seqcount_retry(&cgrp->subtree_migrate_seq, seq));
-
-After thinking some more, the above loop has no limit. Is that ok? Any move
-inside the subtree during a walk causes another walk. A killed task stuck in D
-state can still be moved, so someone can keep moving such a task and cause the
-cgroup.kill caller to never return.
-
-I don't want to fallback to cgroup_mutex here. One option to avoid retries is
-when a task moves from one cgroup to another inside a subtree that is being
-killed, kill it at the move. However we will need to force the kill otherwise a
-pid namespace init can avoid a kill (this was identified by your review on v1).
-
-Which one do you prefer? Keep re-walking or the kill at the move?
 
