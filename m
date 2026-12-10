@@ -1,119 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21A7C606A69E
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 15:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A71C606A33C
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 15:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyEUvBcy
 Received: by kanga.kvack.org (Postfix)
-	id E79E06B0889; Thu, 10 Dec 2026 10:30:26 -0500 (EST)
+	id F1B8F6B088B; Thu, 10 Dec 2026 10:32:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E50946B088B; Thu, 10 Dec 2026 10:30:26 -0500 (EST)
+	id ECAA46B088D; Thu, 10 Dec 2026 10:32:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D8DAB6B088C; Thu, 10 Dec 2026 10:30:26 -0500 (EST)
+	id DB9BA6B088E; Thu, 10 Dec 2026 10:32:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B442A6B0889
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:30:26 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E23E812073A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:30:25 +0000 (UTC)
-X-FDA: 85528460010.20.1007C68
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 3B30C8000C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:30:24 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jC7ckYc0;
-	spf=pass (imf30.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 621526B088B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:32:23 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id D527F14075C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:32:22 +0000 (UTC)
+X-FDA: 85528464924.13.407AC10
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id EB50FC000F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:32:20 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XyEUvBcy;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796916624;
-	b=RyLssl0y8kyCss/mQKkATH4KB5IOOzxTF+AahsDiN0Tc7n26PXGm/dcZLxcAuMCquuf2iw
-	HeqZMai81bDGNBgueTIDxaNTadSLy2RRUaROAaaAjuAGEQUreNGEGFoiZD3NeVl9wdwSba
-	l6TLxKJlA7FpfsZShib7Sn3gDRDPD2I=
+	t=1796916741;
+	b=cHvqH4xoEiRSEUtYwN18rmHQmI7nxYRMGGBoAuiMKVrKzFrxRxglt7QZHeySVoLJIhYWwS
+	TtIous/Lnw0m6ofZlYMuVlfSHOjiytDvpTaN24DLhFAr+xGNud5HRYdaeqnuURZKbHiqU0
+	bYzG+R5Y4AvzoAhoUZmk30KU2cPIctY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796916624;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796916741;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
-	b=Q6dt/d8HRYlCG8s+yfj5KPe1zVhdb4pNt0U568swSgdReXPT0KFcRI+G0C12XJvsfwLQSv
-	McYUgSvB293jCUIeAfq4cNYXZbsm201lha+Yfq5AW0lNheQ+fJqp/pQLwhLtEzLRF5ohak
-	vD43XikvK7csW7IAJP5blMGh/5mjods=
+	bh=yqcAD+r5aolo1WUrCMk9fWTBSC7c93EDjBkPgxLSVFY=;
+	b=kTRwXS+xCRWEuuRolQVaacClMbbGE4LU+nTtXY+R2fnPBirgrmGdBxGGAbTdW2U1eodVgI
+	7s9f2/ppgpuuujEXU0HXokD8vqQzhGb4Roo9sZ2Iv/aV0LP4ZoDga5yD4wf7q/h3RrBRZ3
+	f6/iQaRnN1uHm09HFzwuK1N21HYZTD8=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jC7ckYc0;
-	spf=pass (imf30.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XyEUvBcy;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9FA6F62E7D;
-	Thu, 10 Dec 2026 15:30:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9381F0092B;
-	Thu, 10 Dec 2026 15:30:04 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D796740F15;
+	Thu, 10 Dec 2026 15:32:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358521F0092B;
+	Thu, 10 Dec 2026 15:32:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916623;
-	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jC7ckYc0+7qm5TqtnDP72V+S+V6J7r1cHLELziKXSTFKT6/Afj3MgbeKq2ncH2bwq
-	 4wiG1JFrj+bDxjE1NIfl3WAwZYBv94xd/4atmcpo5Ene+FIzMfI1XDeEvN6rYXVgV8
-	 zU8Lm6fh/Pj/9Vdovlgd7qw53yVdNyyff5Hn/JnDgibxpnCrBPQzb3SWbkFCQuX+ZG
-	 pJwsoa1Ymahpf4zePQnuJL+O+5sZJ3UzfRZZcQ2iwArNaKdEmCyE00nBBaPCQn5521
-	 7n4iZ2KZ+EfdT4xPy0jPB15I6fxnShgHOhPwDQZAJRczQQLEET8CGNwSJSD/co1lOI
-	 iW0MK8YJpvIhA==
-Date: Thu, 10 Dec 2026 15:30:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axq_lF4hftlq50IK@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
+	s=k20260515; t=1796916739;
+	bh=yqcAD+r5aolo1WUrCMk9fWTBSC7c93EDjBkPgxLSVFY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XyEUvBcyYohcA21KZZaCd6lbPVPOLayS/s797jgVOltxSm11nESbq/u6lnYiWt7mJ
+	 beStcpum9yY5h7YLN5koKxi/vi/CwG4Dzo126AnBTXHzmw/OR/0slmWFFvwDJ3GkXm
+	 8UmqybayXX/+wABC2/3S5fouHlexXhWqMB37JifdlyBrq4xdwHjEKCxvqy6wWn51np
+	 /Vy/0a3pgWwC5eQWO8I56e7Ze8LzjoWnqAnts0QmRMmRD8CAglP7shVTthw9RfahZo
+	 awKqK+arbpfUzdQ9y68vPUk3eHRplkw+VQYduw3DEkLX6dGNt/xXxtH9BZfWu/ppQX
+	 PrqiMcsxUqhZg==
+Message-ID: <sashiko-outbox-261461@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v23 2/5] rust: types: Add Ownable/Owned types
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Lyude Paul" <lyude@redhat.com>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Christian Brauner" <brauner@kernel.org>, "Rafael
+ J. Wysocki" <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
+ Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
+ Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
+ Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
+ Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Pavel
+ Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Ira
+ Weiny" <iweiny@kernel.org>, "Matthew Brost" <matthew.brost@intel.com>,
+ =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>, "Johan
+ Hovold" <johan@kernel.org>, "Sumit Semwal" <sumit.semwal@linaro.org>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Dave
+ Jiang" <dave.jiang@intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Saeed
+ Mahameed" <saeedm@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Jonathan
+ Cameron" <jic23@kernel.org>, "Markus Probst" <markus.probst@posteo.de>
+Cc: "Philipp Stanner" <phasta@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, linux-serial@vger.kernel.org, "Asahi
+ Lina" <lina+kernel@asahilina.net>, "Oliver Mangold" <oliver.mangold@pm.me>, media-ci@linuxtv.org
+In-Reply-To: <20261209-unique-ref-v23-2-e0aaf7edc1b5@kernel.org>
+References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+ <20261209-unique-ref-v23-2-e0aaf7edc1b5@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 3B30C8000C
+Date: Thu, 10 Dec 2026 15:32:16 +0000
+X-Rspamd-Queue-Id: EB50FC000F
+X-Stat-Signature: rtz3to79fz6htqsomnorej8si77578ub
 X-Rspam-User:
-X-Stat-Signature: ttwrgc7uxc6zsk54mob5ycxyb768wrmk
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796916624-77178
-X-HE-Meta: U2FsdGVkX1/Sn9w2x6Saj5oEKHWBUalmpEAYAIMLUwNTzRKCY4mC4z1hCvHNF2TvabJswU606ATwkAphRl4XGb8HGgDvLrLczswQtjxZyAyTZ4Z2CWSnIoYMLLVneG3Dzh5lvpJoLRBJuOYt5Lq4mPbgjHQB3dQxA39GNzHi+HM3KwVTlFVlsqlpvMAeA7gk4lAC9o7mkeYJjn0SUSZKabCglIc5B87J4qrPx5aYYbsY2tm3p8thkKTWVGOVmSfIYDDOFq0YzBA/kfpKlbIQMG2VWirJ/opBy1JrDjx24iH/a0dSZSEDc68OnQIcRogEhiZlr6ArYIUFGkU5kBlWF82ZHXE37JpXlpRYPdi9uWkrNmnRkkF/oJ5kXSr4Hzgl3sbhNMixIeZrVC//RaFiZoe6bbfHjVdb+2cxiVvZ+h1mzpUGeOAlNdwVDEkhz7sJPosvp6G7iPdZnOzjdDx5qHm+wKPaUnlkj+hbSrUJFc+FQkKcI3MlQD95xT2wzAaxrSU4oSOJAd2kgYXD0aHP3biuS/opQvK7nHGOp13My11JWGbsqBrs80IE/XgGIAwiihnjWw4faEHhbXbsGzW27Z6nq18IOWi4RkPk30WbwY8BwmgSl/R6+yqAt0OabbESLS1WHNqNkPyIwzNwIqu7XsD0QGdG93D2rpEWwzPYnJsGE7d1KE3eKfXzl/4PlEimCOl7/wr2GqUmoA9KSYeZdodk8uKwnP9efb7v3iwc5ZEruW0V6Ug5qxbvVh8U7iXnKq1fa7ayvIq4qTplHU+jXFyvnzswGG9/b2lXA6DM/IpG4BjO21OOaFvqim6MCxHIXcZwhtsMcFUKS6AdL+lUEeJ+XV0UKUR1IwiQhdiyur6haV5ablwogV2rJSlCq0dijQfdxh0lPR++XInPajd1qG6w6Cl961oCB+4E6WRcdd2NEbZfNrVeOzivULr8PggHpol8+AGQRMZOnF6j+AH
- Iy5k96eF
- IXpIvs3drQmERtHug7hhbIvFNtvs0I+8Ow4RuOLqquLK/OV6PTeH5wLffWxpAE6V4VPLx4y+NGGXuxiAQAxnr3kNuf2H5RTLj0sEI1pSUPLawryDzl2odjKCjL2eEe3qU1TbxVq3Mxigx8Gtznh6/uqQWsolpKL6d5Ckg8fSclNUwDaD/lTBPsHMJ84jDssjTFIPR+CA/x3Gx8TCgJsdVvXntGY/GcNA7ewjjC05xCkCgi6VKrtR8SnD3fRiulaHRV+gwkXnWmWLtwPSSnlrmHB8wsRMq5Ffoq/e3egLbsh7TAyGWdUgU4FXdjHhNrpBrpEvORlkkTd/GywYX8coa/ZWt94XIB/mxajmMIb8GXZoeLgUhuPw1h8HNaYFt2Y2XPqzISevh58IjzppGCXQRn61FhX253BN2Vals5Uwwwj37X6XzlgOHQZFsR9s1A2s8tPw+WzGS6TItPS8qOp4M9vqlKdOxwqvljox5
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796916740-93256
+X-HE-Meta: U2FsdGVkX19zpZE8Vu6C1mYx9TvyPZi9jt5ehe8DEtsUx8y9n1wbua9er/gJjz3w2Mu9FjlDbT+CpXmyI68K1MYbxkSf+doUmPfJzWbeED/Puz5XAkwXBl/FPJ2+TLY0o2/vjQPOEKWDcqJcp53vDgMBHJ8ska8yr/eAdK0lUP0mySzjOew+Mfhv5sgJ2pX/oH8/7C6oKGwgRNywsilQlTWTlI1iMLUIKaGLvNL7Y8YXw6PWRsIKwCewAF+v/3AD1lZv1xDjB1U2gJ2kwIszev9TmAwJahRoJWD6wpI4AGQHLjA4LPcQRA4xcrTUfACTgVQSmQbzdE4k6S10pM7L1NTp7dg7soJ3DnQ99mhjsEf42AxyxXH4vOTcMj4hBLQV1VqpjtOu4ms31AKIUnjt3AgnGqrBtRdl55rw7Qo35V+m5eRe297SrjM/aHBrEEsXy/3tn7J4UaL6Kn9pjnT40HuC7JuqPZyrOVW9sdfM2Sg7f2erm1D40kJ5/rksUm1I1aE7rguLr/WjXkLCJuk8VZWUUhrZubFZeZGcVW9YQAiKit6wJTImqThiRZPV6JRlY4gN54rO8CqoNzsP9sxlGKxj7ix5z2q8B7R3XZ6oNzGsf4NtO5ZRYetsFnYvthRQ0e14mYu/2QRYkoiZjz0s5fey4+xxolpdjW8WiV9NibP2GajYjQowA0V2wetYXw1/OcBIreBqBvcdKtj+td9s1Y9PqCiepiXOKpJhcAQN5NvdWx4fY/sU4dSmGUjOZCIP3QRruOVvp8r+W/pIEpXGxurL+mQpHnuLPI1SFQtbjZz+q1A/P+YX6R3df1OKIO/u3V6Yl4lCTbVNLLqrFY2CMC9AvPTVa4R5Wz9gDr7g/RNLvAX85CGj3o9tAAI4FxZq1EpAiw70A1bCGjHwS/g8ayycr/aPQhXjWYO0xdFzJhYGz5FnAGEJVqo3rLkHyOkkxf33Ojjd8HVO9+jbp5V
+ qn0b7d0t
+ ig4Nt2lVMVJULlE7g1QD7SMbxsdl+TYA4z2PTCc/+ZNDWq3DSIqtiVAg0MeJqR5OdN3CnplwwJGJ/qqt7NqnO358ORUeqAZl0qdAvJP3jmwHCHeQ771ivlfMm9tMHRitv0fBT75qnDhQDNASJpu/jZ4oA8BuV80XE3SPIw1aKZGCTiPAWpuwrkg4PW6sadYfhM+onW3svZEDIRBsydVTCeBX32a8/IDiMJZtvO3jNnR/8HvJ3POKF+MDxYjnSDNtUajKbVnbgRkATTz5Pr5GRTnZHLC23f23djlAwG3m5U3evgIwfHoo/XaesX7DTR9aN1zXc2+F38gbBCOEwv6gCPR816ydQhRgjAB/2y3WTFXvofQ9Rd+I/WN18t+/Cb+3xXqpP5HjAE2xSoLY+F7YnZIaV0MVc9NC19bV8sAr+D2U0EEc8VKiD9lza6prsLkhjFT9x8tLPr5AVdSnOi3jyr4BWn8hCCNCFxY7+1fAJXvw0I1vQH7Ts/Cba425uDCM56aB7lUGUIujjgLRe9i6enl07gWnBi1znboOjm6cfVtfoU+80ISm4YbSjqyElSwyLDln1YEw1QkLbYufWhzBkjBkEQ2Uu1SJA7XXdzrT3ZFrSHtUHpQJkQ689lpvXFcjR8L0yPFgaZhSlC3EIhRzWmYD+/EE/ZIWsoZ7TUGRqqCsiB836saVWLdqcdXkzMHmZFXti1KyFTFyRr0ozlYXynVdvrKmwOSKk9DOw9s+Dbw2v0K7mar7qdLgY4mvX/HkWA8lnMB3TBCpZx+EaT+vP8WhtAqv9ReOvKRcM61YOkl4ZYHBO+hAaY5ggpw6nuM9gII/yGWtOSUCyK0LyfVseYtwYNNGJVwXTlwCCmOReK5PmsXruTuK6sgCVgbYjppwo9G5E1z8OWH0u+Hmgi/5MkFAtHSQsofk1n3Bdy0sb+vKwnAbXdU1eQRM2/Ivcut7NSQU9
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,136 +120,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-TL;DR - (IMO...) Boris is right. Steven is confused.
-
-On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> On Wed, 9 Dec 2026 17:59:21 -0800
-> Borislav Petkov <bp@alien8.de> wrote:
->
-> > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
-> > yeah, it does find a lot of sh*t but sometimes it is just way off.
->
-> Yep. But it does help in the review workload for me. When I see sashiko
-> responses to new patches, I'll read them before reading the patch to make
-> sure that sashiko's reviews are not bogus, and let the author know if they
-> are. But if sashiko's reviews are fine, I just wait for another version
-> before even looking at the patches. I'll read the change log to see if the
-> work is useful or not, so the author doesn't do too much work fixing
-> sashiko issues when I'll nak it anyway ;-)
-
-Since we're chatting on a series I'm maintainer for, let me be clear - no
-to this concept :)
-
-Based on my experience (and I'm getting exasperated trying to talk on AI threads
-based on actual experience to what feels like a brick wall) this isn't the case.
-
-People send total crap we don't want. They get a sashiko report. They respin
-it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
-gets stuff right, they respin it using a crap solution.
-
-And that can go on FOREVER by the way. And don't get me started on the 'not this
-patch but' stuff.
-
-Now you have 10x the amount of mail to get through/mark read/figure out,
-the code has expanded significantly and the whole thing is total nonsense
-anyway.
-
-Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
-
->
-> >
-> > No matter what, the only thing that holds true is that a human needs to look
-> > over. So yeah, it sure does help with review but at the end, one needs to
-> > review the review. I am sorry but this is the experience I'm making in recent
-> > months.
->
-> Agreed, but I've been of the mind set that the human looks at the code
-> *after* AI has finished the review. A human should look at the AI comments
-> to make sure they are not bogus, but when the AI has comments, that patch
-> falls to the bottom of my priority list until those comments are addressed.
-
-I mean I'm glad that works for you, as above absolutely the complete opposite in
-my experience.
-
-You end up with MORE to review, MORE volume, and I find the people are more
-difficult to deal with because they just respan 7 times (or more likely
-their LLM did) for sashiko.
-
-My inbox is already a disaster and I dropped all my reviewerships over this
-AI flood (I simply don't have the bandwidth or sanity for that), and yet
-there is more and more.
-
->
-> >
-> > Because even if it says "all good", it still doesn't have the creative
-> > thinking to actually even question a patch and say: why are you even doing
-> > this?!? This is a totally stupid thing to do, you should do it this way
-> > instead, or, no, don't bother doing this at all, this is not going to happen.
->
-> Agreed. But I have stopped having to tell people to fix the stupid things,
-> which AI has been good at telling them about. But at the end, it is a human
-> that makes the final decision.
-
-Honestly, your recent posts sound like you just woke up yesterday and
-noticed the AI slop problem.
-
-I would suggest listening to those of us who've been dealing with this for
-months and months and are somewhat at the end of our tether with it.
-
-And again, I'm glad that somehow works for you, but all my experience of
-this is the complete, diametric opposite.
-
-Sashiko is good at finding the bugs people don't notice. It serves a
-purpose. But that comes AFTER we decide whether or not we want the thing.
-
-We explicitly have an embargo in mm because of this.
-
->
-> >
-> > Unless we decide to relinquish control and we all can go shopping and let AI
-> > do everything. I pity the humans who would do that...
->
-> One thing I've started noticing is the AI code tends to be harder to
-> maintain. One specific thing it loves to do is to duplicate code all over
-> the place. I guess it could be taught not to do that, but for AI, duplicate
-> code is not an issue. But for us humans, if we make a change, we need to
-> know where those duplicates are. Having helper functions is much better.
-
-It's so much more than it is duplicative, in general it _can't write kernel
-code to save its life_.
-
-Not unless it's _entirely_ mechanical.
-
-BTW I don't know why you write this in a tone like you're trying to save
-the LLM's feelings though? 'But for us humans'? What?
-
-Either kernel code is upstreamable or it's not, end of discussion.
-
->
-> That is just one example. I'm sure there's more where AI's code generation
-> is great for the current environment, but it may not be best for adapting
-> for later changes (unless a human tells it to).
-
-Absolutely ludicrous. Whose feelings are you trying to save here Steven,
-it's an algorithm??
-
-'It may not be best for adapting for later changes' IT ISN'T
-UPSTREAMABLE. It's crap.
-
-The human pass is critical, a human brain is critical.
-
-	AI + SKEPTICAL expert = force multiplier.
-	AI + anything else = complete f-ing disaster.
-
-I deal day-to-day with this crap, banging my head against the wall
-wondering why I'm having to put up with it.
-
-Then I try to give input to AI threads where I have to SHOUT to even be
-heard while people pontificate about AI this and AI that.
-
-And then I come to a thread on something I maintain here
-and... yeah. Really looking forward to some time off quite honestly.
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rust: owned: doctest re-initializes static GlobalLock on KUnit
+  re-runs
 --
-Cheers, Lorenzo
+
+commit 69e9fdd2ba9d238c14b887cbbbd45db077c15a70
+Author: Asahi Lina <lina+kernel@asahilina.net>
+
+rust: types: Add Ownable/Owned types
+
+This commit adds the Ownable trait and Owned<T> smart pointer type for uniq=
+ue
+ownership of objects with custom drop logic, and re-exports them from
+kernel::types.
+
+Link: https://lore.kernel.org/all/20250202-rust-page-v1-1-e3170d7fe55e@asah=
+ilina.net/
+
+> diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
+> new file mode 100644
+> index 0000000000000..51da9bc7e1f4a
+> --- /dev/null
+> +++ b/rust/kernel/owned.rs
+> @@ -0,0 +1,274 @@
+
+[ ... ]
+
+> +/// // Let's count the allocations to see if freeing works.
+> +/// kernel::sync::global_lock! {
+> +///     // SAFETY: we call `init()` right below, before doing anything e=
+lse.
+> +///     unsafe(uninit) static FOO_ALLOC_COUNT: Mutex<usize> =3D 0;
+> +/// }
+> +/// // SAFETY: We call `init()` only once, here.
+> +/// unsafe { FOO_ALLOC_COUNT.init() };
+
+[Severity: Low]
+Can this doctest call FOO_ALLOC_COUNT.init() more than once?
+
+Kernel doctests run as part of the rust_doctests_kernel KUnit suite,
+which can be re-run via /sys/kernel/debug/kunit/rust_doctests_kernel/run.
+Because FOO_ALLOC_COUNT is static, a re-run calls GlobalLock::init() on
+an already-initialized mutex, violating its safety contract.
+
+Using a const-initialized static kernel::sync::atomic::Atomic<usize>
+instead of global_lock! avoids unsafe runtime initialization and stays
+sound across repeated KUnit runs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-unique-ref=
+-v23-0-e0aaf7edc1b5@kernel.org?part=3D2
 
