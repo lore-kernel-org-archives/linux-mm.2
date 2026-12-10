@@ -1,92 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2206B606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C725606A330
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1w4IRLg
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z12B/pnh
 Received: by kanga.kvack.org (Postfix)
-	id 32BC16B0869; Thu, 10 Dec 2026 09:38:18 -0500 (EST)
+	id 305596B086B; Thu, 10 Dec 2026 09:38:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2DCD46B086B; Thu, 10 Dec 2026 09:38:18 -0500 (EST)
+	id 2DC8D6B086D; Thu, 10 Dec 2026 09:38:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1CB596B086C; Thu, 10 Dec 2026 09:38:18 -0500 (EST)
+	id 219C16B086E; Thu, 10 Dec 2026 09:38:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A82336B0869
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:38:17 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 4664916074C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:38:17 +0000 (UTC)
-X-FDA: 85528328634.29.E71D475
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 9B7C114000F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:38:15 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R1w4IRLg;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 007096B086B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:38:29 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id CD120120730
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:38:28 +0000 (UTC)
+X-FDA: 85528329096.07.C9E890E
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 94637A000F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:38:26 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b="z12B/pnh";
+	spf=pass (imf25.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796913495;
-	b=tS5oOL8pPrip0YO0mravUXXpXLk3Qy8BgC+xbmQbWKf3kv6wYeObpZE1qBbq9L0aGBaC8G
-	uiudzB3RY8xrKYyRAWPpE/mRkOxX9qf4x58tyNvU1LrRVi0T0TUzgjFTuDbFe0vzQsqGGX
-	VKfKKJFNqReN7hyXSm8EHFnlo6kQzmQ=
+	t=1796913507;
+	b=tVm1eHena+QOCu7e5X0cWn2Kd7hAkSUlac7xhenVNzQFlQTfjYrGHokA9kADHwrjblPe8Q
+	rw/0d+AU7FE/fHG1JHnlRteLDvDBf7CLcBl0IQEMG+I5c2+Vb1KsvumZ96bn791/LRFH9k
+	rn9RUz1s2Jcpb7AIdd7s4tUDko0VBks=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796913495;
+	s=arc-20220608; t=1796913507;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Omeie0LD0aaImzRsRd6EAw20aUN8KycsdomsCqQa+88=;
-	b=gCYP6CkgCrBLyZXWtboh15F56KwYgmYDnymBBQcHr950DM/725WDaZI/N6cQeKxXaAUVOE
-	TDxq3yGoHK/izBhwgEDHRQ5YxOkfhA7XnPYilqXObey294JgmuwXfr9Cpi0ewRWb4IPVfX
-	lxF4M+6aAiivlWqnwgbIopuPYm7Pmy4=
+	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=;
+	b=cUthdn17hUqcnvoEfgCra7IKIh8LnVqOaQ5RLm7kEQDC7//f/qmzgQU4A3uEoLQw/f/t9j
+	PmJnpWtbIevQEu1Mj+kLpJKTV4Hog5Pv6dN8BnnCLvxxV8Qzp+H9lu748Qg12BhVGcbbtS
+	tz0HI2JSaxMXPyrrPtt6cXpqhOrraQs=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R1w4IRLg;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B91B745C3C;
-	Thu, 10 Dec 2026 14:38:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551061F0092B;
-	Thu, 10 Dec 2026 14:38:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913494;
-	bh=Omeie0LD0aaImzRsRd6EAw20aUN8KycsdomsCqQa+88=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R1w4IRLgcMLVAu8drr+ZVzwbcgwtu4+N5fk8Yrbiyvemn/OZH5pBRJRkBEOXo2Hhp
-	 4a4A2Sib7pbZMIlZDeIAS017AzTYHJaql0dLDTt2uDTjZAbVw/weH9IkAhQOWPcv9F
-	 xB5tejKn8QTp65xsbWUF5xqM3k3D2gK0t95sZ+gDOlF8Dde7rCdZW8AX0DV2Bk7Cp+
-	 fbgliSDHSYplAYCSIHaJNvplFwUZA4dHDmuOaTSz/0nrsGhCBDUcGz9ywgfkKWqXtC
-	 1RsbTZHjv79v1mA6I9DWjBMrgyFDbNPihsHxoQvaWfOB9eYXhAo0OOoa3ufqzxVZkP
-	 ouTFC5civIM1g==
-Date: Thu, 10 Dec 2026 14:38:12 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, hao.li@linux.dev, cl@gentwo.org, 
-	rientjes@google.com, roman.gushchin@linux.dev, david@kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH slab/for-next] mm/slab: fix a hang in sheaf refills for
- __GFP_NOFAIL
-Message-ID: <axq4QHNOsF2dkE36@minisforum>
-References: <20261209050705.18210-1-mason@kernel.org>
+	imf25.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b="z12B/pnh";
+	spf=pass (imf25.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=; b=z12B/pnhuQ1w8KjE56psJyma32
+	TeTU4lsMCWoqRWkYJyEpOxWIGS8fXhcOvEADp5GtLJ2zn5fI8qsfkcIzJ+DNbBPzhgbLg9ldDAs60
+	mODC+SSZqO9vFC6ECsEh4r74JFyC+GYdMkzA5yKLyj08VeurrwyXg6XuzyOZHaDn6rON14iaRzjm3
+	H23KRm9XJ/CLM+udS+USI515hb8wCo3tm0t0C/bT0wcZ5gdmtD7gt6pbqv/h/c2Dw9WY4bPAeZBMq
+	tRv4p7jNs10DYDFbjIsP0T3z4qitocLATheWZEFo9kMj4f+YB1nVRHLhZ8esMQQxBC0hYaL7YnbrX
+	4HBHhdUg==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbfHk-0000000FYEk-2f9I;
+	Thu, 10 Dec 2026 14:38:16 +0000
+Date: Thu, 10 Dec 2026 09:38:10 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209050705.18210-1-mason@kernel.org>
-X-Stat-Signature: xidc33psnw8yf8fj515d3dat1fphfaxu
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+In-Reply-To: <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+X-Stat-Signature: 3fwdxdh183ptr3r4tiaxksw7iomb5rkm
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9B7C114000F
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796913495-158195
-X-HE-Meta: U2FsdGVkX19et0g4l3Kjz9Y8Qh8Wy0a/aczYmo5OViJAgkQm3wj6Q0f5SfxSd1xbOF4BEng0500kpsoaovjfK52td/zM42pm1u/1YKPJ3E07w/82cWGNkHJtpdeJO0UiExwVybxtdRw8Moh8j8ex44czj/g2p9VhvewijeeARjkA0w6ZBfUswNI6Hq4NQlO3SPs+9QREfO9hd1AEIl9yDS3B/6tKAjYRAx7o1S66/sA2ZWJcSoadk7NJXI8rTTf0LEulc+WJ3p0fCgHqx2+o1eAhyJ85M7NQnjeU0RdSW6PiESM2+7pmBl0YcGi8QsWLKMpRbpelwgab+RcWzA84MyIH0lVV8yK21ENJYXPlhPV9RvhBlZt/kXU4dgYpSTAGSFc5osO5hkaXsxAs3vdE0ayJRVXRZY52TxEpPgUVQQNvWnKC9VQxNDDY5cztSp2ofAzvQc5w+HJYfcfkJvveXi07OuCfnv15xXwRkArX9an3jGsz0okVxsLf/RxMCwnHg7FUywbA6hjVUI5bOKExIOIL2k4NeBMAGFKvLKHD9SFKPUHBBj+M7UWufyRSMDLA4V58O1PO7EI+tm4dCRUTZ1zOzlPEyP9eh4iDw8NdlqyYK+gNvmLORbehxP+ygJV0CzIB/e7Y7W7/IfQ2SBZR5IpA2VgQrNJGrsbySuVDp64OxOR4YthDJWjcXoX97B4grJqx9q0ohfoSHjm/q5/VLcz0PPpNZJi7uu8fAH13xRFlG3vBTVfUwXJdXanZcDc9wYxjcGpbn4VGWsyxBfWvta99mxjsfDQt4MHo83yPyswCW8/ut7y1xOlx4hDWHwQ384Axoxlt7QjutWmagxowlPM6CDz978trC7W19026yZwdllcQvHZ+j1hV8x/nAcgKbYtifKDGeR/C1QsLl1wgu6A4Up3qGCK6/E6iOOpJxomR6eTVe7CnyqvtyWAE6mU8eEusn+IqvLfGh8YAscs
- EZsQbl9w
- N3x9JuVI4j701VgexB+Tl9i9MnvKKLY+4WZUoy/l/LFeo8XrDyOg2FGor1J8IPqIKU0cbqhA6mLFDdClSUUCxY0sxie8pPe+mV1gJCiKeLIuuIdsGdgGGcbhoSCJxF222iw2aJ07cQG4IE5e7J5fIiehGAaJzIqrCvcad1WeHH6S9d3uV0Z8Bs7jMNCwvOCmuoqk0VcY9xypg2VpI+Es+ABziV8Tkq4F1CtYfOEgFmVKvM4mhPpCUMtedHgcvpksiOPeQ5I+GoTQTEM/dNZzP9qR5nm/maZoKb9DYmy9UN1anHnFqCvlPGzDh0D+nVFcJq3bcKpRyXyIMmYNvrNDKvBCFgISY3ctnjDJyQbMeurfmZYwXaDlXui46FTnavrh0ZRip/AIT0yL3ZgHBt17PbFxX94ONyk/VMxOTR8LGiri20FxzUkvnw1tVotw+lWJ9toIICjR1l5OtSBfeNXSDks58vlntMWrmS5u24MnDmCf83Z8HqK6QjO/F2lSOj9w43TRZjtbx9PaTv6xyL0ei2QERiM77taX5m9Lbm8bXdCDE2AI=
+X-Rspamd-Queue-Id: 94637A000F
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796913506-871676
+X-HE-Meta: U2FsdGVkX1+0Fg3hIIOhAYCw0PoYBTm/glF7OTxKhZ/Z9iSZpQxb/5Rg/KCspkdx6R5UgiXhkDxzvRQ+otlRsR5qyipTEcNSvGLugKq2RfljqzBmHoLYeejrp+zFsSSHi7pum6B/o+q9NzVU0rucdaQFVfaDQxiUShdgBe/wJvcLWbuV4iQTbOnLxXZsejjsfaEClKY4Y5Xu5rM0rHSPBS6Ygsmw4VWJwnLnfLoyXqMaUpEVvrWgb8RHCqwAB57EoCXuLK62XxPJGhyIraxNee2V2kppG/vvlRV/rs98X+AkgUtqJMxn94ktxplFY/r7Pki6MsPWI565Ca7mVaKpgr/zbV7/T/hDyms5cAvFRtfF0K657MeHMgvgorHNuYGANaiNozD8Fpgsv+UMNNBdt3zSQs7vvkFlrKQpxOTXkJZo279ICrUuo7XfiURS2Hc+l2IPvNdQjdctUqoaKwrKVr/ilDCF51mxV8xPAt7FoOoySkZ6vDa+vcl7s4viDe0M8lFFF1QlNa8pHSA8a88fd8O+yp+EjNX2wqI4pkadNFc89mvM25phF19IlaxIjZtHQU5ANo8KdU7NsjfwTi/VOdvpcxUVOKPSQ4VvEzCTG7ImC378Vm1PLrCOqO4oJ+xf8eSmAO0h/uLHaLp/XduQtV+IECcr+MmOZZfYRSNqTFdzqFjGt/RxKDz45krX3nq9Ab/1A/5ku0sW2nk3Da1eRlff4YhtqtzeudSKY6L62pzPmd3chAN1d5BGusS95yHo6PWguMN+RtcSI5IY+0DSUhxQUQkXF3CYO6NXYDdeH7Ab9Ty8aj3EqIZTftZVNT1w+sEUSStVN5w01UvLwRXjQ8NIFgh7WtVDiEdM2b1V/NezT/k9KY2+NS9ZkEABbWwVza58EVYoyQ8RyaPDknHT29p934lf8r/kbdXkuV2UbbMqJmwm3/TwAocniVv2DLdws3boy67ytr7XzQCuwIM
+ zrInfwR0
+ wnLwyFOcq7zLWeg4obI6GvncQ8awle/7azVhE0ZYQ+o8DV2ooKE3QDxrOtAT5zPZB8qBuP8VVklYbDcRCm4zGu4OLivgM0xoYjjllbUDUW5M7uVmjkGbwQJPWa54F373lbrMi/9BT1ZAhGm64EQKGg4hpfPOlR1NdLw703VQvlpsj6WY7XHPI4w3h89NXfi8O+/Nj7kjEutrFgCnjJb23Q7D/biLdJy9EbgMzKaUGuwdCmVqlKZWmLOGa/iKfbsdElztwuKBCSaM6sfjo77zuLA4uFYj+3PvtFgLKzUueVYAXIXZSXDtBDBIwKetGvSOgUZFlTMkKtT1Cc3MZHWArOio1af2G97HRu3kb144I06eN42VA2ECOmC2hFSgrQqk6qh2Jgu7LBOl49WtDois5Mfz6XpQxLQvPKpbGtXdCrzRxSsxZe+ICHZvy69AUq2Awwk6gHdOtQ8CY7ZHfnX9qhTs2PNOdBSjfbmFyzEXb9Gx/lEM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,55 +101,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 02:44:52PM -0500, Chris Mason wrote:
-> If memory runs out, a slab allocation with __GFP_NOFAIL hangs until
-> another task frees memory, instead of using the reserves.
+On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
+> > index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+> > +++ b/mm/madvise.c
+> > @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+> >  		return -EINVAL;
+> >  }
+> >  
+> > +/*
+> > + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+> > + * @folio: The folio
+> > + *
+> > + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+> > + * marked even if it is not lazyfree yet.
+> > + */
+> > +static void madvise_unfree_folio(struct folio *folio)
+> > +{
+> > +	if (!folio_test_anon(folio))
+> > +		return;
+> > +
+> > +	if (!folio_test_dirty(folio))
+> > +		folio_mark_dirty(folio);
 > 
-> A sheaf refill drops __GFP_NOFAIL, so that it can fail if memory is
-> short. Then the fallback can use the reserves. But the page allocator
-> keeps retrying small allocations even without __GFP_NOFAIL. So the
-> refill doesn't fail, and the fallback isn't reached.
+> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
 > 
-> alloc_empty_sheaf() also drops __GFP_NOFAIL, so it can hang as well.
-> For an OOM victim, it can even fail, because the page allocator stops
-> retrying. But kmem_cache_prefill_sheaf() has no fallback, and returns
-> NULL despite __GFP_NOFAIL. The error path of mmap() doesn't expect
-> that, and frees VMAs that are still in the maple tree.
-> 
-> The fix used here is to let the refill fail early with __GFP_NORETRY,
-> and to keep __GFP_NOFAIL where there is no fallback.
-> 
-> Fixes: 7226265425e7 ("mm/slab: drop __GFP_NOFAIL when refilling sheaves")
-> Fixes: 73eccf8075ca ("mm/slab: handle __GFP_NOFAIL better with prefilled sheaves")
-> Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> This is an AI generated fix, on top of slab/for-next.
-> 
->  mm/slub.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index c0068a7e47398..e68057b6a9d8a 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -4849,7 +4850,12 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
->  	/*
->  	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
->  	 * succeed, nor to warn on failure. Leave that to the fallback.
-> +	 *
-> +	 * Dropping __GFP_NOFAIL isn't enough to get there: without
-> +	 * __GFP_NORETRY, the page allocator keeps retrying small allocations.
->  	 */
-> +	if (gfp & __GFP_NOFAIL)
-> +		gfp |= __GFP_NORETRY;
 
-Why not set __GFP_NORETRY always if the page allocator keeps retrying
-small allocations?
+It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+will now use one.
 
-Whether @gfp has __GFP_NOFAIL or not doesn't matter here?
+                               pte dirty   folio dirty   folio dirty
+                                                          + patch 5
+    64K                              922           683           490
+    1M                              2902          6493          4089
+    16M                            38996        102127         62346
+    64K, 3 other threads           10303          1377          1003
+    1M,  3 other threads           12191         11341          7440
+    16M, 3 other threads           65322        139170         87777
 
--- 
-Cheers,
-Harry / Hyeonggon
+
+
+The pte is cheaper for a large buffer in a single threaded task, but it
+costs a TLB flush on the next MADV_FREE.  With other threads running
+that is ~9us per call regardless of size, so 64K goes from 1.0us to
+10.3us.  The use case in the volatile ranges cover letter is many small
+buffers in a threaded process, so folios seemed to fit better.
+
+I don't have a user for this myself.  Hirotaka, John, does this work for
+what you need?
+
+Faster chromium wbn.. less vma code to do it would also be nice.
+
+Thanks,
+Liam
 
