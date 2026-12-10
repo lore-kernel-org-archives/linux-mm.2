@@ -1,104 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1091D606A334
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 09:23:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A54EC606A693
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 09:30:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=MChXE6cL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbN/gZ+k
 Received: by kanga.kvack.org (Postfix)
-	id 34FD16B0761; Thu, 10 Dec 2026 04:23:52 -0500 (EST)
+	id B4CD36B0763; Thu, 10 Dec 2026 04:30:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2FFF36B0763; Thu, 10 Dec 2026 04:23:52 -0500 (EST)
+	id AFE226B0765; Thu, 10 Dec 2026 04:30:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1EE746B0764; Thu, 10 Dec 2026 04:23:52 -0500 (EST)
+	id A3B976B0766; Thu, 10 Dec 2026 04:30:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id EA6A76B0761
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:23:51 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 80285C069E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:23:51 +0000 (UTC)
-X-FDA: 85527536262.13.C531AAC
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
-	by imf22.hostedemail.com (Postfix) with ESMTP id D6F9DC000D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:23:48 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=MChXE6cL;
-	spf=pass (imf22.hostedemail.com: domain of linmiaohe@huawei.com designates 113.46.200.219 as permitted sender) smtp.mailfrom=linmiaohe@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7EB5B6B0763
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:30:48 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1156E4043E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:30:48 +0000 (UTC)
+X-FDA: 85527553776.15.6FDFA10
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 41806160013
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:30:46 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="JbN/gZ+k";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796894629;
-	b=xc2oScSx3JUEY5tpzwai9k/VItkitjBuLwHATqn0qz8PayR4fTmSn/o4XOeHH467kxYfWX
-	5tLAP5OLMzVLDOFopRMmAFC7ZOyYQDtVkvlbs11hWzY7g3SIkOPadYy9UMlfH6RgVzNpHA
-	eh/q+VYKCnh6MDU0sAWGEQnTLMdJxO8=
+	t=1796895046;
+	b=QPisrfY6MW5wVqK/caBjl5I8Q2VJ5vIkyFpjv9HpFxgZL0J0foZcnUwjEA+OvJ2iOKa9RQ
+	mzNtHWhlgNrN1KSrDDmPqzl3ozBRjQEb4I/EM19gvjvt2V/wGyf0Q/ET5hTDQ+ILYXte5M
+	7ksmKmMVOhg42H2kGHn8xmMONi2yNIw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796894629;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796895046;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=piAVvcqAs8cQa1f7kMApsKk+mrUT7UDFpiINbReZIJ0=;
-	b=vXLKk1mDhms/OtFG8qlz06o4d+3hsTEvYNqESMSMmTaxVO+29EYeQ4TwoiYpWJylp9zQHG
-	RZ6vnRq3aPgkjDnVJNtkffupVjNbHYK15xE2CeltxeY69zj2NcSW7zjIYtGlOnZA6BOHAu
-	+IJcp0f+Mg6JHtX4iRWPZOedbwmKBjM=
+	bh=HFvliFlxqATAusdWNCa61NFQRPZBszlT+POykksSPqU=;
+	b=46KRhxmMRhx6Jn8S0z7kFBILmshNWolQE2wLWh6Io5tCiuVafpEIu3is43S90w50AD74Ja
+	uI71X2e8RwxLJUDjb8PaaUV7t3Hr0bf+FCeDuZjjWcbf0SHNn9PV7RXV07Kqot9y5XH9/F
+	TpZvWCUlhR5bSy78gE/E9K+VI8QbY50=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=MChXE6cL;
-	spf=pass (imf22.hostedemail.com: domain of linmiaohe@huawei.com designates 113.46.200.219 as permitted sender) smtp.mailfrom=linmiaohe@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=piAVvcqAs8cQa1f7kMApsKk+mrUT7UDFpiINbReZIJ0=;
-	b=MChXE6cLlo0MT4DFazOt3YXqSBYg2j0EJiPbRNwMd4kZNUt0C6FOQS64qE71A8vP7ov9z1JAk
-	S++SVLW4SqJenFa7n5iVfkvDE1ej7rdgu1dByTgoL4UqSP1uBOIrwDXwK04jLOvwOA7u4f+9Il4
-	Np0vD+2yO0mJREEow+pFYaI=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jlS071Fzvz1prLr;
-	Thu, 10 Dec 2026 17:22:15 +0800 (CST)
-Received: from whupemk100004.china.huawei.com (unknown [7.152.185.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id EB58F20333;
-	Thu, 10 Dec 2026 17:23:43 +0800 (CST)
-Received: from [10.173.98.82] (10.173.98.82) by whupemk100004.china.huawei.com
- (7.152.185.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 17:23:42 +0800
-Message-ID: <050187b4-7115-4014-91c9-9a2587b2f146@huawei.com>
-Date: Thu, 10 Dec 2026 17:23:41 +0800
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="JbN/gZ+k";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 58ABE451C6;
+	Thu, 10 Dec 2026 09:30:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F74E1F00A14;
+	Thu, 10 Dec 2026 09:30:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796895045;
+	bh=HFvliFlxqATAusdWNCa61NFQRPZBszlT+POykksSPqU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JbN/gZ+kDkm/YY6ifzufbQFE5C7BGfLQpGR622a9mIAFAsOKR5uydHvMPGllVX+Md
+	 4iwEXYL6wOMFSavrE6Ir4dgra9jPoVcB9EyRyyuK41W1YNS9B68OpsRYupg7QluYwz
+	 aVRS/Ot6dnmyIvItBjPSU0VALfI9rCnITVuK3e+V8Ae71jNTQuqK/E91xRjsxVkrr8
+	 Fth73BXCF0t3T0bn9LGaZJnAgY/qQ57OVwm+oolPbUquMDfQu++/nUGavLYf/mvHo3
+	 /eeEPBs3EOiNKEVspvHmyQB10+3XLBKMx/ScMnzubS5Ikpg8hu/UE8HtZuH+cx5tTc
+	 FZBKRYDnUWQEw==
+Message-ID: <sashiko-outbox-260662@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/8] mm/vmalloc: extract pcpu_cleanup_vas helper
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ye Liu" <ye.liu@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Uladzislau
+ Rezki" <urezki@gmail.com>
+Cc: linux-mm@kvack.org, "Ye Liu" <liuye@kylinos.cn>
+In-Reply-To: <20261209-vmalloc_cleanup_1-v2-2-268ff3a99df7@linux.dev>
+References: <20261209-vmalloc_cleanup_1-v2-0-268ff3a99df7@linux.dev>
+ <20261209-vmalloc_cleanup_1-v2-2-268ff3a99df7@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
- HugeTLB folios
-To: Andrew Morton <akpm@linux-foundation.org>, Muchun Song
-	<muchun.song@linux.dev>
-CC: Muchun Song <songmuchun@bytedance.com>, Oscar Salvador
-	<osalvador@suse.de>, Mike Rapoport <rppt@kernel.org>, David Hildenbrand
-	<david@kernel.org>, Naoya Horiguchi <nao.horiguchi@gmail.com>, Joao Martins
-	<joao.m.martins@oracle.com>, <linux-mm@kvack.org>, <stable@vger.kernel.org>
-References: <20261205121205.83068-1-songmuchun@bytedance.com>
- <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
- <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
- <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
-Content-Language: en-US
-From: Miaohe Lin <linmiaohe@huawei.com>
-In-Reply-To: <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemk100004.china.huawei.com (7.152.185.74)
-X-Stat-Signature: yui8n8azjfp86oyw3rjmwqhm7a9rrthp
+Date: Thu, 10 Dec 2026 09:30:44 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: D6F9DC000D
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796894628-587332
-X-HE-Meta: U2FsdGVkX1/n+1d8UFDWHZpF+Fi9TLRu9Tma9EAPceD7kTyuPyzLMthrZmELXEV85zs9eUxkJqQIvZNMXHui/15244oXOtsN+WIeCYYZ3O/iz4+IYyrIjVwJFXzUVnXZmZtlgCA5cStPqhK5Vuj9BsEeF35f6SQKrvB+4OjYq843zwjSa/LFcwqZRo8NgbJRgX38bayNrKKMjEoQEXKUGqm0KGMpFVTWpEml9bsTvIDxxs4jelkmOFvOdwuZGm4MqUD+NjUKHRU4ptdUwRm3jUjS0geYEvibyfHOa0OAQ2PHmna7l0Ox+iu6oGv6ImZvb6qWXh+GAwxSeFgkOQkaiJRMxdnCkubUU4hvqRgo0OyDkvl9wffHylGj/PePWrtXph+kPa1TBLLGbNoUpDxgQPKqXkpkKtK80AyAe19i9YZvFTSpQgDcPKQ20T103NhzqpCCB+MrUnxYt/AnWS4ZdEtrwVrGJ8PNyu3/R6qVTRhs+C1TKaWoq7JmAltVTCl53cN5rgWZLZotSdpGBaS5XNCrLeBok1AtAaQH+S9ZEQl7P1e03NI3Qq0WOFGkgklcA2X8K6eunhJdeDta5KwrEz4MM21o9rnlF3FqqDyWXT8xrAkkOXummLo+7KP7UePioe7O6rweqH77DKWtvtQHR6L7B9mwjP8Ht4hO0Mqu0hol1QXDNNc2liGJvHR61QE2McrqZBNJBhgtyjBOADaxDv5XAzwjQdYm/a8hJaLEFntJEi1Ua8pvaZBrQTpEPCwPaFRwRm5+tUDKOQzoHgm5V760wucSTTNktmXrqwp+01zJ3ZVqLDQt5AdLSpQCAxUlF16LXX66iSHSIxZC12l/TJ3/qk8E354Jw73QST5yuSg+GsiR/K3SbihYrZcOj/ZrStlV+mC8bcs98YBv0ff8q9lNsbbyCnJtn3hXOfz0a6E3BDrkuLnwzfdpvQWrMEUHVxL7I5RGCd97PyTEtr0
- aY/sTY3B
- l9+BhbfOB0iud4jnjinhtPj8HS1iC+BcBQT9b1PFyPSaOiPnqZ2Mphir/kzFTDuXv/2YaalgaZAwdGeKNAFzUj/9cqJgmtoGPMVcMbdfFJIrONrqvYeBNx7kQroGpkCfqYq3DAqrHIgK+vmQWLTUB/I9WHCMXmevlUMC/FmTuApfh9PWt8w5l19ZO9SFyJWGPpDBLnvdAlAbT2H4+1hSIGhQGGdP4Er7YoozdxUCnMYfjTWHL8a9RhFX6NjN8CTofG7UmFL/ZhrAvwJZlIjghBCDGYuciZ96wikxWemLJKrfSSGBN0GYNP/ER4uFvuFi3vakbPlxuJWQBD+Vwa8CXiyOR0b0AQAykoq1lt9/vWuxYktDJwmLhhnxJdPccIdWvWWuSk0B70wYT0Kl1Kz8t+c1csrvsg3JlwHJ0buA029qi7qmfG9sKVvzEqGsXsUGKF7Ccdj5MHunS/B8Y0nN8i2EtMFCqP7CgcpCG3vNGiJqtIT+92XblgzI4zjZ/kFdyNr9hEGrte11aoA5R6DPmfOwpqX807DBZY5UUn9Xu/Tr+s+kL114N4bm44LOhA6bznd9YuMmlQxIeTI+y7DdaXSDWM1QmQdGlt8gAfpQ1iULblXLA38hYjkcSO+JF1OaC2A8Edmxva9GDPgtvxfvDCGwSLt2xIfsgTn6x
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: xnxkoms8dff9fszwfg18jz9mjdqd13jb
+X-Rspamd-Queue-Id: 41806160013
+X-HE-Tag: 1796895046-89996
+X-HE-Meta: U2FsdGVkX18cqK92FNty9woalVhQF02ciNhUgFsH0zuo564vNxCYtlTAcuj/lWv8axerhSIFkJrtW5w8XBJT9yMvKb2qmwKtK6scHeMkUa67K6H9vyEe/8jLoNX63ihND8ATORvbCQqzLF3tX/gxkeb/EBFjg/EKYVln8evt4l2aw4wImq6S4YyRnJgP+pA7n9zEF54OBq5UFEuFhvIp0RAksM3B+DUZBUgN/hyaTlpEXog0M68VD/YuVkBk6ZA5sumlGF5GNnhLJFXftcj9ouyJ7mwCez1HxaU/4O1DQ4NA1gwXhTPh6BlQkXNOzvFFfjyK5Pa3zWYXU3WG9Xi1tcB2FeCKr1hEMsEGtNDxw98CGrVpszCMgB9mwc6U8KPHCxJEyF2/JqT6UZJUY/TefnE7Lr/Q3azGmwSeVmRIcNuC9/AUYCUOaDadCyh1C0xN18DFK/coWkkkfVmXdF5V+ZQ5vkNqRBJ4cEb6+OqW33ICJRWcWnbouUkjaG6pGBV/7ES1WDD5YslnDRT3/BPxWBXeIB//s5xrTR3BrvwcANWnDwYU57MYmP62a8+oal8IUmJCyCP6lnBUY9SCPBpNdYbISGCDEw8+Nzidtoa6Ijx+zTJ8buA9QnLmdNebpi9EQ5Kmf5ihrNa6uEjyhwnQ5CEHNE7LstJ0yppltTSM7NOFIeAkSf0Q1Uq5gFUWpbZ4lSmJQ1zXGjrkQg7dMPYGuGHnPmB8P19RT1oyKHB+O0WLF6iOW2CTHuINSkBsa9xXey0zMOO7sEXg+o+pLSZfZFREaqamEV2MCa0t3ffHMZ4NPaAKK7SC05wGTVcn/FXJ3YoE+Dwima4h1/GxC8BpFSk3QrwE76IpFLUuDS//OEKvZBG1y0cTM3fM/TiFgTrwPnLv9Ff8GIrPNoLFqfVZQT3I+549IW4mM8cux4Q+XnwtiE0PV8MA59spd+Vdx5MMTIMM83twD81q9BjOORN
+ Ya19cgWk
+ X9Hwy/x0hgcDqxx76ageB3bVASBIXSsMPbeQkFpECLRxZ6KWj+jnaqf3ViKIrnGh8SCrCPdh7AGwVG1xMgFOBTDzpqSMGVTL2LLLwCyl3VrQ5M5pxD5j0r8JxeL3DLrZSav9QB4gN85WSFWi9wnO7xsNRntmtcPNW8hkz37XSX9oITALdOGpbjcTY68+GLCDraEtZkmonXl7h/Sr4eRYwHa2FSlfckt1EAt0xSnbcPTRfq5MpRFjFTW0BCrjJ8nMMU3nO1G3H5jd7+CPksEG5MaY88ajePd5GUH3rHr3HcXZ8x30bcEyFl2IIgsg370ciJCbc1BeWkN0+RZeD76JvHccHkqfuqfAng7LP8TrSpRQxHlfiKCrhe3nx2sGRN/2h6lmE+6OPim5UzFH+kDp9T/eWfSL0EFCMb3WvPevEOSDyDjQeOEyDAERCFvjz61wyMQpxzxOIddSNqnZWIL8Y6Eti4u0O/pAd6tK6zPaLBEunhKaaehecE/tRq0MFBaxFVGdVkLNInOpgVlvx1GRk0rJda2tDfz2nMmEro78r4PNXHWkhy6nagEDAhzYsZ/jz5MghSli1E5Cfy9x9nQMFdfBzTPrdQNTC0v9lDnccoq/DrydcVbcbmG1a2+8UXqLgTua06rPqBXvt5RhxI+bcsyELBmyp+KKAdCw7sz1ZT78+eFhYZttK41lefh4834E5iGzjTN5KkYmAN/OQtSjHuLu/bSLBQBo0km/bdqv0RgdJtNYXD03d9VTWQSjCxl+P2Ze8RCs9ny8n+uyvkXQQmaRZ2wpYAZU6llpC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,82 +96,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/6/2026 11:12 AM, Andrew Morton wrote:
-> On Sun, 6 Dec 2026 10:26:05 +0800 Muchun Song <muchun.song@linux.dev> wrote:
-> 
->>
->>
->> LGTM. But some nits bellow.
->>
->> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> 
-> Thanks.
-> 
->>
->> I think these comments were generated by AI, so they're not very concise. I feel
->> we should rewrite them.
->>
->> This information is suitable for commit message, but it seems a bit too clunky
->> to put directly in the code.
-> 
-> ok.
-> 
->>> + * Context: The caller holds mf_mutex, and either a reference on @folio or
->>> + * hugetlb_lock.
->>
->> We usually use lock-assert. We only use comments when the code can't express it.
-> 
-> yup.
-> 
-> From: Andrew Morton <akpm@linux-foundation.org>
-> Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
-> Date: Sat, 05 Dec 2026 14:50:00 -0800
-> 
-> When hwpoison_filter() rejects an error in a HugeTLB page,
-> memory_failure() returns -EOPNOTSUPP but leaves the page marked as
-> poisoned.
-> 
-> The filter rejects a page when a tester has used the hwpoison-inject
-> module's corrupt-filter-* debugfs files to limit a memory failure test to
-> one filesystem, one memcg or pages with certain flags, and the page is not
-> one of those.  Nothing else registers a filter, so only such tests are
-> affected.  Found by reading the code.
-> 
-> Depending on where the error was, the folio stays poisoned, or a tail page
-> still has PG_hwpoison set when the folio is later freed to the page
-> allocator.  free_pages_prepare() only refuses a PG_hwpoison page at order
-> 0, so that page goes onto the free lists.  When it is later allocated, a
-> kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
-> init_on_free) quietly discards the allocated block and retries, so the
-> memory is lost.  Other kernels hand the page out with PG_hwpoison set.
-> 
-> The filter paths undo hugetlb_update_hwpoison() with
-> folio_clear_hugetlb_hwpoison().  That function is for a folio which is
-> being freed to the page allocator: it moves PG_hwpoison to the raw error
-> pages, and it does nothing if the folio's vmemmap is optimized or
-> HPG_raw_hwp_unreliable is set.  Add hugetlb_undo_hwpoison(), which removes
-> what hugetlb_update_hwpoison() added, and use it at both places.
-> 
-> A/B testing result: the same hwpoison filter rejected injections into four
-> distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
-> into the head of both a free and a mapped folio left KPF_HWPOISON set.  On
-> B, the head flag was clear after those injections.  Tail injections did
-> not leave the head flag set on A, so the observed A failure concerns the
-> head cases.
-> 
-> Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Cc: Miaohe Lin <linmiaohe@huawei.com>
-> Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-> Cc: Oscar Salvador <osalvador@suse.de>
-> Cc: David Hildenbrand <david@kernel.org>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: duplicate kfree loop under free_vmap_area_lock in
+  pcpu_get_vm_areas()
+--
 
-LGTM. Thanks both.
+commit 77793235dab2e678c49bd4310085e91779cfeb19
+Author: Ye Liu <liuye@kylinos.cn>
 
-Acked-by: Miaohe Lin <linmiaohe@huawei.com>
+mm/vmalloc: extract pcpu_cleanup_vas helper
 
-Thanks.
-.
+This commit extracts the loop that returns vmap areas to the free tree and
+releases their KASAN shadow into a new pcpu_cleanup_vas() helper, used by
+both the recovery and err_free_shadow paths in pcpu_get_vm_areas().
 
+> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> index 8a566e916e0e2..2af533734ac39 100644
+> --- a/mm/vmalloc.c
+> +++ b/mm/vmalloc.c
+
+[ ... ]
+
+> @@ -5432,18 +5447,9 @@ struct vm_struct **pcpu_get_vm_areas(const unsigne=
+d long *offsets,
+>  	 * hadn't been successfully added. This relies on kasan_release_vmalloc
+>  	 * being able to tolerate this case.
+>  	 */
+> -	for (area =3D 0; area < nr_vms; area++) {
+> -		orig_start =3D vas[area]->va_start;
+> -		orig_end =3D vas[area]->va_end;
+> -		va =3D merge_or_add_vmap_area_augment(vas[area], &free_vmap_area_root,
+> -				&free_vmap_area_list);
+> -		if (va)
+> -			kasan_release_vmalloc(orig_start, orig_end,
+> -				va->va_start, va->va_end,
+> -				KASAN_VMALLOC_PAGE_RANGE | KASAN_VMALLOC_TLB_FLUSH);
+> -		vas[area] =3D NULL;
+> +	pcpu_cleanup_vas(vas, nr_vms);
+> +	for (area =3D 0; area < nr_vms; area++)
+>  		kfree(vms[area]);
+> -	}
+>  	spin_unlock(&free_vmap_area_lock);
+>  	goto err_free2;
+>  }
+
+[Severity: Low]
+Could this unlock free_vmap_area_lock right after pcpu_cleanup_vas() and
+jump to err_free instead of adding a second kfree(vms[area]) loop under
+the lock?
+
+pcpu_cleanup_vas() already sets every vas[area] to NULL, and vms[area]
+has not been published yet, so err_free will skip the NULL vas entries,
+free vms[area] outside free_vmap_area_lock, and fall through to
+err_free2.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-vmalloc_cl=
+eanup_1-v2-0-268ff3a99df7@linux.dev?part=3D2
 
