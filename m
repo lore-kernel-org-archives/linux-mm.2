@@ -1,106 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E5752606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15224606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EYaMzpf4
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QZdkBCiF
 Received: by kanga.kvack.org (Postfix)
-	id 174B86B05D3; Thu, 10 Dec 2026 00:37:18 -0500 (EST)
+	id 299706B06F6; Thu, 10 Dec 2026 00:45:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 126036B0660; Thu, 10 Dec 2026 00:37:18 -0500 (EST)
+	id 24A056B06F7; Thu, 10 Dec 2026 00:45:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 062056B066D; Thu, 10 Dec 2026 00:37:17 -0500 (EST)
+	id 15FC26B06F8; Thu, 10 Dec 2026 00:45:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D3FC46B05D3
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:37:17 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5D1EBC0671
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:37:17 +0000 (UTC)
-X-FDA: 85526965314.04.D1E34F2
-Received: from mta1.migadu.com (out-185.mta1.migadu.com [95.215.58.185])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 289E710000C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:37:11 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=EYaMzpf4;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.185 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 8FA6F6B06F6
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:45:38 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7D8F4A065A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:45:36 +0000 (UTC)
+X-FDA: 85526986272.06.F30086A
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 2165420005
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:45:31 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=QZdkBCiF;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf03.hostedemail.com: domain of wangxuewen_ky@163.com designates 117.135.210.2 as permitted sender) smtp.mailfrom=wangxuewen_ky@163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796881035;
-	b=UKvtKTB4tcmTIQ6jI3nsOhXUFN1OzWzCnezcYoxEvodXhL6Nd14ymkrHMCxrUXpWZGGTkX
-	WR7Km5YriqwszkmiQW6H8moJbZp+W2BACI5S9DQJBH3H8A0l1pNqiDCnqLC5983ldmQsFS
-	/oSBvD9Gt3yHgbdT8kHlVZvV2CD1R2s=
+	t=1796881535;
+	b=o3UHPhz1IvGRGdcmwugb/sQDnvAEMAdgs9UlvH7JUEsaSPkX3vEpMbrDsPZo+Jc6Bq/jVk
+	5etm9vgMmaNoWE8gkWx+c55Wl8EW14/6OFU4k4s4j7H7tRFpiruHcEWKD6dMi4PGOMBabE
+	L2+uLGSRd0k8dgEbRJHPVkygIhH/dbk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796881035;
+	s=arc-20220608; t=1796881535;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ubMt5skqBTEsiTlQS/2esgEsVGeIyWnpJpsWtuGYfoY=;
-	b=GiMADwVT/SDs4QO2V/Y3XaGt57ES3ZF3auXlbXfuZ5I+J/51ilWHW+/yY3LFRpMHcVY3FW
-	yAH0IBEwLk8GmY2FfeBzvgmXsEDuOW9MRLrU8RjUxDKJoK9gm2hynrhEQyVyfyp1yZC5zP
-	XEr2IAa5K+oLHBEFXBMZBYdP6FYnXwY=
+	bh=uHDagD+TJmSvvjYgGZcl8atyl3EzoTb4s4mJmvRxT7k=;
+	b=KDMtA8COm1quugY1gmebfIUQiagxjA8LRHLpLlofF7uWb+L1t6zJLmSwu4hmaSJzICGO+o
+	itbedL6waJO0EKxyaVzi9esveRRwU5ovd9oFsRunqxI8ggc4YiKYOe4gWq+ym6mh5mOcls
+	M20rfW2AvCIf+710OGoNDOQHAFMMpUk=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=EYaMzpf4;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.185 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=kKeLvKbwG4S4xbpa/VZiE3T3OYVYNb9hZaXH4NXX8Pk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796881030; v=1; x=1797485830;
- b=EYaMzpf45RLFaSfqJQdl9vKmutHTyADlN7E+gSrk4eofev0tXjfk/v++h88zwR/7IIONnGOl
- IagP9crKMYlUv85BShS/uf6gKVxayg6rHk+9NEE4vnlFnK5tmeQRORKa7t7+FusVQlLO/E5QHTx
- 3qjCJXeQ8wEDWcv3xbkJqFCY=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 674fcf154d1f6109;
-	Thu, 10 Dec 2026 05:37:10 +0000
-X-Mizu-Trace-ID: 674fcf154d1f6109
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f88f31fe-e405-4b58-9acf-b6b3e701c837@linux.dev>
-Date: Thu, 10 Dec 2026 13:36:56 +0800
+	imf03.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=QZdkBCiF;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf03.hostedemail.com: domain of wangxuewen_ky@163.com designates 117.135.210.2 as permitted sender) smtp.mailfrom=wangxuewen_ky@163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=uHDagD+TJmSvvjYgGZcl8atyl3EzoTb4s4mJmvRxT7k=;
+	b=QZdkBCiFuVfwjhixKDtay7m8sFhJdKFBxpxIRw/LxN1WNnO6v/kVt+IqxdmPCG
+	fThs/iaAxiO9zH7fIzzlStu6OLvxBkutCPwHLYDmEAM28ozimhRNJUxwkg1AlTXC
+	a+n2Mfc1zRwivsG5/bSUYAOqPr12tppUhJpaXq6A0Ah3Q=
+Message-ID: <667a7174-8df3-4177-a5ff-0c6dd6bfc889@163.com>
+Date: Thu, 10 Dec 2026 13:44:56 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 01/10] mm/vmalloc: allow the vmap unmap paths to run in
- atomic context
-To: Alexander Potapenko <glider@google.com>
-Cc: Suren Baghdasaryan <surenb@google.com>,
- Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
- linuxppc-dev@lists.ozlabs.org, kasan-dev@googlegroups.com,
- linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261203092728.157806-1-hao.ge@linux.dev>
- <20261203092728.157806-2-hao.ge@linux.dev>
- <CAG_fn=VE4OEzL=qVa4xBzrDmOVxWcGSV8SUep0cobND1eBtmTA@mail.gmail.com>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <CAG_fn=VE4OEzL=qVa4xBzrDmOVxWcGSV8SUep0cobND1eBtmTA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH] mm/mincore: batch page-cache lookups for page-table holes
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: akpm@linux-foundation.org, liam@infradead.org, vbabka@kernel.org,
+ jannh@google.com, pfalcato@suse.de, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Xuewen Wang <wangxuewen@kylinos.cn>
+References: <20261209121128.2132438-1-wangxuewen_ky@163.com>
+ <axlIyZQO2zdJH_A2@gremlin>
+From: Xuewen Wang <wangxuewen_ky@163.com>
+In-Reply-To: <axlIyZQO2zdJH_A2@gremlin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: mhmcmmdiox3dpjfc9556p3fuskyuxax1
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-CM-TRANSID:PigvCgBnNC1YPBprHf1hLA--.29502S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JF48Gr1rAFWkGF17ZrykuFg_yoWxGw17pF
+	Z5G3Z8tF48GFy7Kr13ZrnFqF1S9395Gr45JFW7Wa4xAas0vFna9r4Skw15ur4xAF1kCF1I
+	vay5t34Dua4jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UYXd8UUUUU=
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC7xuGb2saPFvGSAAA3F
+X-Stat-Signature: ihb6sagq5s4fsxnephmqc3qpj4xbmw71
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 289E710000C
-X-HE-Tag: 1796881031-177269
-X-HE-Meta: U2FsdGVkX1+EM37XjfMH2Imz8QFNIHyJ2mhJG9wjqcbOO7dRmr7mGALaKQcvZTRxOo/u7HkUWOmlu0XFtXzBoHaS2XbUJaN331ZRW6vcwVS8wOOTIG4lz9+5U7m01ASz5Qo0PxfLPljzfNFzJgql4d1PO7jJw5ytpsJF8rxO+F4GMYKdoulsJ5b81OciGrbjHEaNH98UPB7WtkTmruoKv/7i7xBHDHjW9YBpq1h5/cGvOCHXnWFfcjsxQvBW+O3gz/TVGLgLx061yln6TvNi8mER9Bs4KaIsp3rsWI8syDd2jR1FUGp/4ETN0RIzL+lbiPAStXqq2nUIMdUOyBKUVojUHielIhK5H98vjcCfR+MireJwtrKdwjWXv3peFSSd2GN6QyjRYlXw6TP9ujCUyVXYyM1ZuP/bzXoQHSt4zCCDS30UzBhrnqEhMjUYfoMFWT4JRwB2t5atN4oY6aamyD/veTiE9uKEcgsWm3JD7xhJKrH9yy0lzLkC0us+fjzkBvlVX6DDr2WlrViHP+RA028ODVmM2sXa6vbwuHpDB36z/wx4AOcHbPxiIN1af4LfxLtRPgMsE1c+1kN/dXZPT8SC346NcgqFR1PwM8f+jGmzJHtIMAtugzmAog6oTbyF2ICwfTGEaTZCX56jYi0cv/EC0hii6eRwAPad+LpVSmXncw+a6SZOrK3qkjX8l8z5IJKC0kRLb8Q/tB9rjVfeNuiA/fbi8fhHzZC+8v+TaaRF0AXItfVHj6DJnxulOB/YvV2uYWdTATHb374OT1w3kgD/6J262wkH/2hck6pa/scfcqz+ZdPrcGlUF5FToXCgzJWmunSeAeJin7cO7dS4ugh/+35IeZnOEKIUEAO50miEEhcWcw2LxTQFZL41QT4FnkQm+96JIknQLQG0TnlLLr/IpkVwqJtbrzfQ3+fHZedCRkRSyUEtYk1cFaFyMPfchBw8bbS4VtiCyO4drqY
- NUAKTAsC
- NIGqKGu75n6aiVDPg8TJsh4Z5pXkIOImykOUOqaLL0jwMuXEBTnm61GBtFw0h8ae8JojVNmW6uUH0S97E8d9gL95RR+Qdo7eEy1S1l/bPuJAkNX5qU4ZMhF1yOMLw2LAKdgJXys8T/ihNm5PxTzUgbdlP4wNwcQAnMQQBaWhdJT/RHA/K9xUmK79C68d0JesseqTWndRvLMLVzJe5P2eqm7oPB7MSGL+QJIqXLreltFJE3MxPoEypFNU5XkUW8XX7rpEAudb0PGuetWLjPyZNisazwJUbWULEnx2v75OLS145srVJaC/I1QIinAaxQhhIgB2rGHZA5wiQ9+AvLCD5SDl5HPHeLjwHBobL8piT6jN1eM4HWw/N74a1e6P84/xEr4HH9NrAn9KAhejs0/df6j1MVisS4e1I540TL/FED2zqqBOAnrOfoZnmpQq5UtsJgChdMrVhVCJoM4/GHYRCGOJSG8+yJBFWHFmUQhnkL5y0LniUKCj4wwfHWATjIakL24uBzveKeJk/DyYRyweDuYtTofE/VkMqTrKT+ipConS1uLWDCbBshwgTwDiaor/prfe7rhlaOljbIOekG6mpjMIm647sR5g9NKxt3jl2hTyttgNGiT5VhF/xrLua/RHMNzBJ
+X-Rspamd-Queue-Id: 2165420005
+X-HE-Tag: 1796881531-635555
+X-HE-Meta: U2FsdGVkX1+zBE2mkqqMGBNUKsiJPo/dGJrEWqlpfgbVx9LEmlwC9614q1RZ+M2SIZPPEE/0mMO4SkWAWHxrpA7z3ClybZAnLEJMlifH6I88+MDX/ROToYJNp5mBa+wnHS2x6FDkOGyoSuSa1g2ezkYVLMJ2IDFQCnJs6LPMqTA8/Km5qYTE+Cjc0i17PPFikm77QGg9aIQFTYyZ9afjH7Orhl9hFLXFlBv8CHKjsMIwa6VoEoGQLUTvYB2GPwGzZfEobBzdUT31Wr7MuBczUr4y74LmNYpPY4DYtThtj0I8HuPbeX82SsMFxee3fZJaK4i34BaxATRtOz3czTATNaRuLHH8EqrGmv3WwLEzz43LPiLYQtDQL9EW1J5OTTY8SkJbCoScDeK1RK+hkz4RPPZUmQRd1N+HncOylcYaQ2tx90WVKWQTQUxtBs0U6LJM5gI/v22YkJHiM1YyHExu7iMXaBE2uufyzT1JFsm76lcV0c7+UzPqELZoXAEvxD6RkKOOppXcKspUtEf6Su2aDGwY5nmCqc4wEYGAXfIkpeqmoP1SMW1AVEV7TrNEKIrcJczIGQ98Ry6zmX4l90Ovr2pNwa+eV14rYZsnT2igiv6xEzpyt5iIJ2j2/PzTR4gxvQwf3O1d9J6J5PgcBw/qc+zZZlw225YnkvcIL2zn9AbFf3QzYz7SINd2HhckyEwk2iQTSI6JytBy3hcy5H9MkBncpvYBnLMMWvH84HCpiZdPV/xggTe6Z7V3/JKEUakjWhTivqLS+Fvt9TXf5XQTM7pMSUR7t3vSzPEXUzV6Ee6ZeHf24dJcu1kKqWBK9yNZrddWW8E/bW+ab6IIrFYEFTvssYcrt97N/xfVVxJ8JpL4oM6N7mFbNpBBJl83D5IBjxqPG4vRutw1Pm/ZDPhlFUz7mE2ej/HxcwcFGlpp25ynHF38p6l/rGt3JV3X/oozm53EKgk8tzOt7y8e5R7
+ 97hhsOUd
+ l0sUaGduQhsYwYkm3og1yt4xq+SpUPtcp5dBjmXIIV/Ko21x6vsFCgPxbbVPU74CV5k6AJJMOR7zTRdSODCLS0lKdk+HU3lQyTVmHHO81PqJUFeF4T3ZAYfrLT745lz2Zv/OWfGIKfQyPQZNiilYbwI7nIZ6V/s3jfDsNXdhViBVDxruVt89hnd5YuCkIJCUt7LHwdamL/pMskc6/MLusOWzBnNSv7eXJWVDBJoxv8TadtBCi5ney2D0akmOg386VbkP9yqnzHIukJEZ9BCCfJSX89lACgr+wyNovcGTbCNBW4P5P5GqHD/1tarpgPbvaZi5oXFKD+ktEdYBAsQixkxNCJ2jzHNgk43xVpuAoqiqawrSxOn7fGMYq9KYQNBVLR94ROVfc8c04168dM6KY0/a3oTqMfAlTya3R/B7umcyr9RSoOy08bIdzOgBESmcbNKVQoNyqot0pGdh376fYklc9nX247S2tDus6fMLZltOJL44vH0GdVkTJBg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,61 +95,201 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alexander
 
-Thanks for your review.
 
-On 2026/12/9 21:58, Alexander Potapenko wrote:
-> On Thu, Dec 3, 2026 at 10:27 AM Hao Ge <hao.ge@linux.dev> wrote:
+在 2026/12/9 20:31, Lorenzo Stoakes (ARM) 写道:
+> On Wed, Dec 09, 2026 at 08:11:28PM +0800, Xuewen Wang wrote:
+>> From: Xuewen Wang <wangxuewen@kylinos.cn>
 >>
->> The vmap failure paths can be reached with GFP_ATOMIC or GFP_NOWAIT
->> since commit b186a94227b7 ("kmsan: remove hard-coded GFP_KERNEL
->> flags") and commit 8da89ba18ed4 ("mm/vmalloc: handle non-blocking
->> GFP in __vmalloc_area_node()"). An undo of a partially installed
->> mapping has to run in atomic context there, and the cond_resched()
->> in vunmap_pmd_range() cannot schedule.
+>> Page-table holes currently query the page cache one index at a time,
+>> repeating lookups and reference operations within large folios.
 >>
->> Give __vunmap_range_noflush() and kmsan_vunmap_range_noflush() a
->> can_resched argument and skip the cond_resched() when it is false.
->> The existing callers are on sleepable paths and pass true, so nothing
->> changes for them.
+>> Use find_get_entries() to batch these lookups and fill each folio span
+>> once. For shmem swap entries, continue batching adjacent indices. If a
+>> gap may cover a multi-index swap entry, release the batch and use scalar
+>> lookups for the remaining range. Release referenced folios through
+>> folios_put() without draining per-CPU LRU queues.
 >>
->> Reported-by: Sashiko <sashiko-bot@kernel.org>
->> Closes: https://lore.kernel.org/all/sashiko-outbox-178439@kernel.org/
->> Signed-off-by: Hao Ge <hao.ge@linux.dev>
 > 
-> I agree with Sashiko, we need to CC/not CC stable consistently here
-> and in patch 02.
->
-
-Sounds fair. I will remove the Cc: stable@vger.kernel.org tag from patch 02.
-
-
-> For the KMSAN parts (but see two nits below)
+> A commit message should say why you're doing something, this doesn't.
 > 
-> Acked-by: Alexander Potapenko <glider@google.com>
+>> Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
 > 
->> @@ -152,11 +152,14 @@ int __must_check kmsan_vmap_pages_range_noflush(unsigned long start,
->>   * kmsan_vunmap_kernel_range_noflush() - Notify KMSAN about a vunmap.
+> You've not said why this matters what workload actually motivated, user-visible
+> effects, really anything.
 > 
-> While you're at it, can you please correct the stale function names in
-> the kernel-doc?
-> (kmsan_vunmap_kernel_range_noflush -> kmsan_vunmap_range_noflush,
-> kmsan_map_kernel_range_noflush -> kmsan_vmap_pages_range_noflush)
->
-
-Ack.
-
->>   * @start: start of vunmapped range.
->>   * @end:   end of vunmapped range.
->> + * @can_resched: whether the unmap walk may call cond_resched(); pass
->> + * false from atomic context.
+> In any case, we're not really accepting this kind of change [0], esp not in
+> -rc6.
 > 
-> Optional: please indent "false" below "whether".
+> And the code is really horrible, not upstreamable at all.
+> 
+> [0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
+> 
+>> ---
+>> 64 MiB KVM queries on Xeon 6766E and Kunpeng 920:
+>> CPU time change versus the unpatched baseline (negative is faster).
+>>
+>>                                        Xeon     Kunpeng
+>>    Resident large folios, tmpfs        -98.55%    -98.91%
+>>    Resident large folios, ext4         -90.48%    -93.01%
+>>    Order-0, cold swap                  -15.53%    -30.25%
+>>    Large-folio prep, cold swap          +0.38%    -58.63%
+>>    Order-0, swap cache retained         -9.65%     +0.55%
+>>    Large-folio prep, cache retained     +0.42%     +0.01%
+> 
+> What are you actually measuring here?
+> 
+>>
+>> Resident-file results query page-table holes. Large-folio preparation
+>> means >90% compound pages before swap-out; reclaim may split them.
+>> Warm swap retains swap-cache pages; cold swap evicts them with guest
+>> memory pressure and verifies zero residency bits during measurement.
+> 
+> I can't parse this sentence at all.
+> 
+>>
+>> Medians of boot medians, 11 samples of 128 calls after three warmups.
+>> Regular and warm-swap cases: eight and four boots per variant,
+>> respectively; cold swap: sixteen on Xeon and eight on Kunpeng.
+>>
+>> Functional, folio-split and concurrent swap/truncate/punch/regrow checks
+>> passed on both platforms. Separate x86 Generic KASAN and helper
+>> ASan/UBSan checks passed. x86/arm64 builds were warning-free and
+>> i386 mincore.o compiled.
+> 
+> What actual workload motivated this?
+> 
+> This whole thing feels like you asked an LLM to be succinct :)
+> 
+>>
+>>   mm/mincore.c | 75 ++++++++++++++++++++++++++++++++++++++++++++++++++--
+>>   1 file changed, 73 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/mm/mincore.c b/mm/mincore.c
+>> index 3ed3ce06adf2..41b0fa69fd63 100644
+>> --- a/mm/mincore.c
+>> +++ b/mm/mincore.c
+>> @@ -9,6 +9,7 @@
+>>    * The mincore() system call.
+>>    */
+>>   #include <linux/pagemap.h>
+>> +#include <linux/folio_batch.h>
+>>   #include <linux/gfp.h>
+>>   #include <linux/pagewalk.h>
+>>   #include <linux/mman.h>
+>> @@ -136,12 +137,82 @@ static int __mincore_unmapped_range(unsigned long addr, unsigned long end,
+>>   	return nr;
+>>   }
+>>
+>> +/* Only used for page-table holes; single-page PTE lookups stay scalar. */
+> 
+> A single AI-sounding comment...
+> 
+>> +static noinline_for_stack unsigned long
+> 
+> noinline_for_stack?...
+> 
+>> +mincore_file_range(struct address_space *mapping, pgoff_t first,
+>> +		   unsigned long nr, unsigned char *vec)
+>> +{
+>> +	struct folio_batch fbatch;
+>> +	pgoff_t indices[FOLIO_BATCH_SIZE];
+>> +	pgoff_t index = first, last = first + nr - 1;
+>> +
+>> +	memset(vec, 0, nr);
+>> +	folio_batch_init(&fbatch);
+>> +	while (index <= last) {
+>> +		pgoff_t batch_start = index;
+>> +		unsigned int i;
+>> +		unsigned long done = nr;
+>> +
+>> +		if (!find_get_entries(mapping, &index, last, &fbatch, indices))
+>> +			break;
+>> +		for (i = 0; i < folio_batch_count(&fbatch); i++) {
+>> +			struct folio *folio = fbatch.folios[i];
+>> +			unsigned long offset = indices[i] - first;
+>> +			unsigned long pages, count;
+>> +			unsigned char present;
+>> +
+>> +			if (xa_is_value(folio)) {
+>> +				if (!shmem_mapping(mapping))
+>> +					continue;
+>> +				vec[offset] = mincore_swap(radix_to_swp_entry(folio), true);
+>> +				/* A gap may belong to a multi-index swap entry. */
+>> +				if (i + 1 < folio_batch_count(&fbatch)) {
+>> +					if (indices[i + 1] == indices[i] + 1)
+>> +						continue;
+>> +				} else if (index == indices[i] + 1) {
+>> +					continue;
+>> +				}
+>> +				done = offset + 1;
+>> +				break;
+>> +			}
+>> +			pages = folio_nr_pages(folio);
+>> +			count = min(nr - offset, pages - (indices[i] & (pages - 1)));
+>> +			present = folio_test_uptodate(folio);
+>> +			if (count == 1)
+>> +				vec[offset] = present;
+>> +			else
+>> +				memset(vec + offset, present, count);
+>> +		}
+>> +		folio_batch_remove_exceptionals(&fbatch);
+>> +		folios_put(&fbatch);
+>> +		/* Swap entries can cover multiple indices: retain scalar lookup. */
+>> +		if (done != nr)
+>> +			return done;
+>> +		/* A folio ending at ULONG_MAX wraps the next index to zero. */
+>> +		if (index <= batch_start)
+>> +			break;
+>> +	}
+>> +	return nr;
+>> +}
+> 
+> This code is utterly horrible. No thanks.
+> 
+>> +
+>>   static int mincore_unmapped_range(unsigned long addr, unsigned long end,
+>>   				   __always_unused int depth,
+>>   				   struct mm_walk *walk)
+>>   {
+>> -	walk->private += __mincore_unmapped_range(addr, end,
+>> -						  walk->vma, walk->private);
+>> +	struct vm_area_struct *vma = walk->vma;
+>> +	unsigned long nr = (end - addr) >> PAGE_SHIFT;
+>> +
+>> +	if (vma->vm_file && nr > 1) {
+>> +		unsigned long done;
+>> +
+>> +		done = mincore_file_range(vma->vm_file->f_mapping,
+>> +					  linear_page_index(vma, addr), nr, walk->private);
+>> +		walk->private += done;
+>> +		addr += done << PAGE_SHIFT;
+>> +	}
+>> +	if (addr < end)
+>> +		walk->private += __mincore_unmapped_range(addr, end,
+>> +							  vma, walk->private);
+>>   	return 0;
+>>   }
+>>
+>> --
+>> 2.25.1
+>>
+> 
+> --
+> Cheers, Lorenzo
+Hi Lorenzo,
 
-Ack.
+Thanks for your review and feedback. I ran mincore() microbenchmarks,
+but did not clearly explain the motivation in terms of an actual
+application workload or describe the measurements well enough.
 
-Thanks
-Best Regards
-Hao
+I also understand that this kind of optimization is not appropriate
+at rc6. I'm very sorry for submitting it at this stage. I'll hold off
+on resubmitting it.
+
+Sorry for taking up your review time.
+
+Regards,
+Xuewen
+
 
