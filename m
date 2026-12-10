@@ -1,92 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1195606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E5752606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uGceZTQZ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EYaMzpf4
 Received: by kanga.kvack.org (Postfix)
-	id EE17C6B05CC; Thu, 10 Dec 2026 00:36:51 -0500 (EST)
+	id 174B86B05D3; Thu, 10 Dec 2026 00:37:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EB87E6B05CE; Thu, 10 Dec 2026 00:36:51 -0500 (EST)
+	id 126036B0660; Thu, 10 Dec 2026 00:37:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DCEDF6B05D3; Thu, 10 Dec 2026 00:36:51 -0500 (EST)
+	id 062056B066D; Thu, 10 Dec 2026 00:37:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B28306B05CC
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:36:51 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 069818056A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:36:50 +0000 (UTC)
-X-FDA: 85526964180.08.A25C6A2
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 1BFBE120011
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:36:46 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=uGceZTQZ;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf29.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id D3FC46B05D3
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:37:17 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5D1EBC0671
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:37:17 +0000 (UTC)
+X-FDA: 85526965314.04.D1E34F2
+Received: from mta1.migadu.com (out-185.mta1.migadu.com [95.215.58.185])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 289E710000C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:37:11 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=EYaMzpf4;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf14.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.185 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796881008;
-	b=rF9muq6SO3jHhM6aeT2RMZeQOwUeGtLnOWt4ncCAQJSxhmkSiYszO3NQ+ly5WOGBTArmlD
-	21nkXi23iQmogfPTdEIJ7Zj7GUV9WpuMHGEibI+BzZQ6El2uatqMm2NUPGr1JR7L+j18Hv
-	PZJSJrc1AGWFVCjZfmf0LuHLOBywQkQ=
+	t=1796881035;
+	b=UKvtKTB4tcmTIQ6jI3nsOhXUFN1OzWzCnezcYoxEvodXhL6Nd14ymkrHMCxrUXpWZGGTkX
+	WR7Km5YriqwszkmiQW6H8moJbZp+W2BACI5S9DQJBH3H8A0l1pNqiDCnqLC5983ldmQsFS
+	/oSBvD9Gt3yHgbdT8kHlVZvV2CD1R2s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796881008;
+	s=arc-20220608; t=1796881035;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9l6gGkAanyuERfxyPep1/RpZN7kB9yiNgXlPfxi1/NU=;
-	b=bs8usllAbNizrjktRL1IFk9G+bEC5fgSwybk6tFLrOQi3YU8L2B7HoojmdPdcnB2+qrjjc
-	1KlDWQpkw+HUa+pU09nfqF+xKd1LPo4kAtWrGZYQvBdQm3BO+gpuO5rf4ynvPLdaBwAfo5
-	11/7U9xQH15ruqKUnA2hjQVbBG3p8iA=
+	bh=ubMt5skqBTEsiTlQS/2esgEsVGeIyWnpJpsWtuGYfoY=;
+	b=GiMADwVT/SDs4QO2V/Y3XaGt57ES3ZF3auXlbXfuZ5I+J/51ilWHW+/yY3LFRpMHcVY3FW
+	yAH0IBEwLk8GmY2FfeBzvgmXsEDuOW9MRLrU8RjUxDKJoK9gm2hynrhEQyVyfyp1yZC5zP
+	XEr2IAa5K+oLHBEFXBMZBYdP6FYnXwY=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=uGceZTQZ;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf29.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796881002; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=9l6gGkAanyuERfxyPep1/RpZN7kB9yiNgXlPfxi1/NU=;
-	b=uGceZTQZp/fgjyDuyTKyzBcyI/EvbwD5H3+7bpnsVhc2dWq2KWJFRmvwef6hfzAULOUxwGtHczf/0nTTdWR46kWh1IGYBmyKXSj3lOYkg1hhOZ6gKyc3XEpoOMGsAu9P+vjmbEWHdfygeXclvavrU9VZOctAyA35yTdAi2gPorM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=15;SR=0;TI=SMTPD_---0XGveRSo_1796880999;
-Received: from 30.246.177.88(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGveRSo_1796880999 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 13:36:41 +0800
-Message-ID: <2ce41558-c8a1-490f-b1ea-fe8aa4901279@linux.alibaba.com>
-Date: Thu, 10 Dec 2026 13:36:39 +0800
+	imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=EYaMzpf4;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf14.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.185 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=kKeLvKbwG4S4xbpa/VZiE3T3OYVYNb9hZaXH4NXX8Pk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796881030; v=1; x=1797485830;
+ b=EYaMzpf45RLFaSfqJQdl9vKmutHTyADlN7E+gSrk4eofev0tXjfk/v++h88zwR/7IIONnGOl
+ IagP9crKMYlUv85BShS/uf6gKVxayg6rHk+9NEE4vnlFnK5tmeQRORKa7t7+FusVQlLO/E5QHTx
+ 3qjCJXeQ8wEDWcv3xbkJqFCY=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 674fcf154d1f6109;
+	Thu, 10 Dec 2026 05:37:10 +0000
+X-Mizu-Trace-ID: 674fcf154d1f6109
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f88f31fe-e405-4b58-9acf-b6b3e701c837@linux.dev>
+Date: Thu, 10 Dec 2026 13:36:56 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the kernel
- command line
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: david@kernel.org, hughd@google.com, ziy@nvidia.com, liam@infradead.org,
- nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com,
- baohua@kernel.org, lance.yang@linux.dev, usama.arif@linux.dev,
- kas@kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
- <axmNiIUpdt0W8bao@gremlin>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <axmNiIUpdt0W8bao@gremlin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
-X-Rspam-User:
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Subject: Re: [PATCH v6 01/10] mm/vmalloc: allow the vmap unmap paths to run in
+ atomic context
+To: Alexander Potapenko <glider@google.com>
+Cc: Suren Baghdasaryan <surenb@google.com>,
+ Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Marco Elver <elver@google.com>,
+ Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
+ linuxppc-dev@lists.ozlabs.org, kasan-dev@googlegroups.com,
+ linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261203092728.157806-1-hao.ge@linux.dev>
+ <20261203092728.157806-2-hao.ge@linux.dev>
+ <CAG_fn=VE4OEzL=qVa4xBzrDmOVxWcGSV8SUep0cobND1eBtmTA@mail.gmail.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <CAG_fn=VE4OEzL=qVa4xBzrDmOVxWcGSV8SUep0cobND1eBtmTA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: mhmcmmdiox3dpjfc9556p3fuskyuxax1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: ge5n7jqjej61pfo63un8nngnorz8ejix
-X-Rspamd-Queue-Id: 1BFBE120011
-X-HE-Tag: 1796881006-560268
-X-HE-Meta: U2FsdGVkX18CLnKlmyzZ2ORwRoWS6pADa+5EkQNuafEXmrgSzyoHUakvoeOFCLAMZ/lx6vesMHkp+lqhSlyL728Dpk39LiN8x+Qp0tMaCvjax0z4yf+audsqB41Q+L3PulSO28VKppSojqm7OXRN3354Zn3mju9B9+g8KezFWJyoKqjMn6DSJ1AQBkw5LAxs6+wjSfbn35nyimBRzYvwrxwV51Faz5CV9Il10W1BnxmbBxISmV4H+pGXUkDEHssZ7oVOMPyx4Sx8cLOxmRymWgnbQ+PRjxxoXkbD1VJ3RUhmRTik6XeWSfXJ/KUzv39sWA0OE8Qpa8bbUWU0kZ73BcsRkPBITNAMdP5mrW8nv7eziZjmwiNoy2T07EpRIr8eM5Lt22IfFADkz5lqKOs/P+EVeANGjl7BfqV7EBhQzll6ubyoC7/yuBliacj+bfvBb5Bi2nYIvAKK9Hvwi52zJSTxfIWayuAFe5qkLAUZc+ZTkCONW9f5xOLaGLeUSelyfavzsnfaVK1Namv5dI9LCdnDUtlpS+qjYYHIf/gfYMl0d5OjCLts7pbEokle5JpCGgDVkqPht8+2Xi1uyXYbZr8cWOuYrxmAZgapFiDEpdBB9Pmx+LFdQXbmWeo4UNsqGXeUlMTgsM2Ah8y3LTcsBE8t4OdxoSt4dMqyzY+31EyKcnW/G8vW0Gp/+Gnpd2O/9dmMecvkUoxKlDTgPrGhxu2xe4vw/IDTtxc0MFoGhfDwrDvKgNLlKfba9o2TIjTXxmUxpKvwnIXglMw7BGf+fOjLt0YtguPFKk9gbdq33UUcg/ZBBZa4DzakYx85W7DKHTOGPYpx3Jfo8KLrJAB1IlmgofyPSF0Xlfq46LQ9s3HUG//5egzM5WkeBg6BXe0m4pxATzRtSJEQqdDJ1BR5Btv56JsEjNdiJNlMPLRak1Bu/Ryvip78E3q+2Aup45P/hdVr2fh57D1zUSjgIx1
- 4khS+db5
- o8lMbHNc5Y3fBmRXwJ++TQSr6RnDQLpdNSS1wb8vX9OfTSPhHcX5+iN3kEwaEYf4+cYvjLR8Lm28/Gl/icESnx4SmIAs+kuf+zAYu1cXVRW2CHxSOcMOnW23chhIsYCX/abNmy908k1mmk+KmVhLfRq8w+AQcoYuc33IQdZF5PI2V58XrrxSWxjfgMlIwRW8+l30F7gY9A5+eVwv2RM5USZl3d++XG8ozJcXrD2bAVRl0JwhyAGDjtFKFpdCOUqXa8ZQsm6Ap9U88cyVdtiTebOwBSWjhPy0kq5UNgwve4PnapqyzQF/XdB92YhJFeyHQK9Ct9z1+i9fip24qWGR783HRdoUf3Hea9Owe2BkUHYzUBORaQe4QYce1Aj6yEBi/adGfkFXYaMI0Hre0wVj1s8vNedkDH9hpCZtlbbf/mdrCvPlBIoTuiuInFxBp52NA84FO22FrKkj1tiaFdJrbXPcZ5HdTZYYGFstB
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 289E710000C
+X-HE-Tag: 1796881031-177269
+X-HE-Meta: U2FsdGVkX1+EM37XjfMH2Imz8QFNIHyJ2mhJG9wjqcbOO7dRmr7mGALaKQcvZTRxOo/u7HkUWOmlu0XFtXzBoHaS2XbUJaN331ZRW6vcwVS8wOOTIG4lz9+5U7m01ASz5Qo0PxfLPljzfNFzJgql4d1PO7jJw5ytpsJF8rxO+F4GMYKdoulsJ5b81OciGrbjHEaNH98UPB7WtkTmruoKv/7i7xBHDHjW9YBpq1h5/cGvOCHXnWFfcjsxQvBW+O3gz/TVGLgLx061yln6TvNi8mER9Bs4KaIsp3rsWI8syDd2jR1FUGp/4ETN0RIzL+lbiPAStXqq2nUIMdUOyBKUVojUHielIhK5H98vjcCfR+MireJwtrKdwjWXv3peFSSd2GN6QyjRYlXw6TP9ujCUyVXYyM1ZuP/bzXoQHSt4zCCDS30UzBhrnqEhMjUYfoMFWT4JRwB2t5atN4oY6aamyD/veTiE9uKEcgsWm3JD7xhJKrH9yy0lzLkC0us+fjzkBvlVX6DDr2WlrViHP+RA028ODVmM2sXa6vbwuHpDB36z/wx4AOcHbPxiIN1af4LfxLtRPgMsE1c+1kN/dXZPT8SC346NcgqFR1PwM8f+jGmzJHtIMAtugzmAog6oTbyF2ICwfTGEaTZCX56jYi0cv/EC0hii6eRwAPad+LpVSmXncw+a6SZOrK3qkjX8l8z5IJKC0kRLb8Q/tB9rjVfeNuiA/fbi8fhHzZC+8v+TaaRF0AXItfVHj6DJnxulOB/YvV2uYWdTATHb374OT1w3kgD/6J262wkH/2hck6pa/scfcqz+ZdPrcGlUF5FToXCgzJWmunSeAeJin7cO7dS4ugh/+35IeZnOEKIUEAO50miEEhcWcw2LxTQFZL41QT4FnkQm+96JIknQLQG0TnlLLr/IpkVwqJtbrzfQ3+fHZedCRkRSyUEtYk1cFaFyMPfchBw8bbS4VtiCyO4drqY
+ NUAKTAsC
+ NIGqKGu75n6aiVDPg8TJsh4Z5pXkIOImykOUOqaLL0jwMuXEBTnm61GBtFw0h8ae8JojVNmW6uUH0S97E8d9gL95RR+Qdo7eEy1S1l/bPuJAkNX5qU4ZMhF1yOMLw2LAKdgJXys8T/ihNm5PxTzUgbdlP4wNwcQAnMQQBaWhdJT/RHA/K9xUmK79C68d0JesseqTWndRvLMLVzJe5P2eqm7oPB7MSGL+QJIqXLreltFJE3MxPoEypFNU5XkUW8XX7rpEAudb0PGuetWLjPyZNisazwJUbWULEnx2v75OLS145srVJaC/I1QIinAaxQhhIgB2rGHZA5wiQ9+AvLCD5SDl5HPHeLjwHBobL8piT6jN1eM4HWw/N74a1e6P84/xEr4HH9NrAn9KAhejs0/df6j1MVisS4e1I540TL/FED2zqqBOAnrOfoZnmpQq5UtsJgChdMrVhVCJoM4/GHYRCGOJSG8+yJBFWHFmUQhnkL5y0LniUKCj4wwfHWATjIakL24uBzveKeJk/DyYRyweDuYtTofE/VkMqTrKT+ipConS1uLWDCbBshwgTwDiaor/prfe7rhlaOljbIOekG6mpjMIm647sR5g9NKxt3jl2hTyttgNGiT5VhF/xrLua/RHMNzBJ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,73 +109,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Alexander
 
+Thanks for your review.
 
-On 12/10/26 1:43 AM, Lorenzo Stoakes (ARM) wrote:
-> On Wed, Dec 09, 2026 at 05:42:41PM +0800, Baolin Wang wrote:
->> Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
->> options are testing-only configurations and shouldn't be exposed via the
->> shmem kernel command line. Instead, they can only be configured through
->> the top-level 'shmem_enabled' interface now.
+On 2026/12/9 21:58, Alexander Potapenko wrote:
+> On Thu, Dec 3, 2026 at 10:27 AM Hao Ge <hao.ge@linux.dev> wrote:
 >>
->> So drop these debug options from the shmem kernel command line and update
->> the documentation to make this clear.
+>> The vmap failure paths can be reached with GFP_ATOMIC or GFP_NOWAIT
+>> since commit b186a94227b7 ("kmsan: remove hard-coded GFP_KERNEL
+>> flags") and commit 8da89ba18ed4 ("mm/vmalloc: handle non-blocking
+>> GFP in __vmalloc_area_node()"). An undo of a partially installed
+>> mapping has to run in atomic context there, and the cond_resched()
+>> in vunmap_pmd_range() cannot schedule.
 >>
->> [1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
->> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
->> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+>> Give __vunmap_range_noflush() and kmsan_vunmap_range_noflush() a
+>> can_resched argument and skip the cond_resched() when it is false.
+>> The existing callers are on sleepable paths and pass true, so nothing
+>> changes for them.
+>>
+>> Reported-by: Sashiko <sashiko-bot@kernel.org>
+>> Closes: https://lore.kernel.org/all/sashiko-outbox-178439@kernel.org/
+>> Signed-off-by: Hao Ge <hao.ge@linux.dev>
 > 
-> Thanks :)
-> 
-> The clanker points out that this was already all totally broken anyway. So if
-> somebody sets transparent_hugepage_shmem=deny that's parsed in:
-> 
-> start_kernel()
->    -> parse_args()
->      -> __setup()
-> 
-> Which happens before:
-> 
-> vfs_caches_init()
->    -> mnt_init()
->      -> shmem_init()
-> 
-> Which does:
-> 
-> 	if (has_transparent_hugepage() && shmem_huge > SHMEM_HUGE_DENY)
-> 		SHMEM_SB(shm_mnt->mnt_sb)->huge = shmem_huge;
-> 	else
-> 		shmem_huge = SHMEM_HUGE_NEVER; /* just in case it was patched */
-> 
-> So transparent_hugepage_shmem=deny would just end up as never before. Which is fun :)
-> 
-> For force shmem_parse_huge() does:
-> 
-> 	if (huge == SHMEM_HUGE_FORCE &&
-> 		huge_shmem_orders_inherit != BIT(HPAGE_PMD_ORDER))
-> 		return -EINVAL;
-> 
-> And huge_shmem_orders_inherit is still zero there unless thp_shmem= set it
-> somewhere previously.
+> I agree with Sashiko, we need to CC/not CC stable consistently here
+> and in patch 02.
+>
 
-Yes, before my patch, 'transparent_hugepage_shmem=force' could not be 
-parsed either.
-> I think probably worth mentioning that this was already totally broken here?
+Sounds fair. I will remove the Cc: stable@vger.kernel.org tag from patch 02.
 
-Good point. Will metion this.
 
-> But now we have an issue in that transparent_hugepage_shmem=deny previously
-> would set shmem to never, but now it sets it to SHMEM_HUGE_DEFAULT, which could
-> be set to e.g. always if CONFIG_TRANSPARENT_HUGEPAGE_SHMEM_HUGE_ALWAYS is set.
+> For the KMSAN parts (but see two nits below)
 > 
-> I wonder in general whether it's worth having a shmem_parse_huge() failure
-> fallback to 'never' rather than to the default?
+> Acked-by: Alexander Potapenko <glider@google.com>
+> 
+>> @@ -152,11 +152,14 @@ int __must_check kmsan_vmap_pages_range_noflush(unsigned long start,
+>>   * kmsan_vunmap_kernel_range_noflush() - Notify KMSAN about a vunmap.
+> 
+> While you're at it, can you please correct the stale function names in
+> the kernel-doc?
+> (kmsan_vunmap_kernel_range_noflush -> kmsan_vunmap_range_noflush,
+> kmsan_map_kernel_range_noflush -> kmsan_vmap_pages_range_noflush)
+>
 
-Sigh, there is always some contradiction here. Before my patch, parsing 
-'transparent_hugepage_shmem=force' failed and it will fallback to the 
-default.
+Ack.
 
-Moreover, as you said, both 'force' and 'deny' were broken before, so I 
-think the semantics of falling back to the default on a parse failure 
-sound reasonable.
+>>   * @start: start of vunmapped range.
+>>   * @end:   end of vunmapped range.
+>> + * @can_resched: whether the unmap walk may call cond_resched(); pass
+>> + * false from atomic context.
+> 
+> Optional: please indent "false" below "whether".
+
+Ack.
+
+Thanks
+Best Regards
+Hao
 
