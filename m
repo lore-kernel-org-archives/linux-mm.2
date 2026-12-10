@@ -1,107 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB4B7606A32F
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 23:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B376606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 23:52:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBMVRfYp
 Received: by kanga.kvack.org (Postfix)
-	id D53E86B09BB; Thu, 10 Dec 2026 18:45:06 -0500 (EST)
+	id B67676B09BE; Thu, 10 Dec 2026 18:52:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D2C696B09BD; Thu, 10 Dec 2026 18:45:06 -0500 (EST)
+	id B18836B09BF; Thu, 10 Dec 2026 18:52:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C68716B09BE; Thu, 10 Dec 2026 18:45:06 -0500 (EST)
+	id A2E0B6B09C0; Thu, 10 Dec 2026 18:52:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 589706B09BB
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:45:06 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id D17681C4299
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:45:05 +0000 (UTC)
-X-FDA: 85529706570.28.9FBB186
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 29903140008
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:45:03 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N95gm+5c;
-	spf=pass (imf09.hostedemail.com: domain of dakr@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=dakr@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 875F26B09BE
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:52:28 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 16E031207D2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:52:28 +0000 (UTC)
+X-FDA: 85529725176.09.8F0145A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 1DA4240012
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:52:25 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fBMVRfYp;
+	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796946304;
-	b=FRBhbb1METhUwPcts0UV3IrcdOVLjf1FRP8D4Euxo+puROb2pVvvHojL+3e7+WyPlYi6vb
-	hpjxF23ZgUlRTJKtvTQ9rAtay8j3tppNetIRtvuYQMVzM79iBD1JI9X68zGsbWZwgXF/YA
-	q395UNux0mX7xEnxRCT8b6v+hlhHVbQ=
+	t=1796946746;
+	b=c5wE2gbLr4JN2G3AN9Qcrhjua9XSDRv5SaFNmW2y9td8Riin0lSMb6rTQ6t7uZmphqYZLp
+	GKq1Urtio+CBqAZjVCnuUtjH1A71CWaGB+vRrO/MZBfueYytcSTAQKkeLm7w9AKeEEhFQI
+	TXrjYKI4DaVfUWs8A3y2EeYnP/gRsr0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796946304;
+	s=arc-20220608; t=1796946746;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
-	b=mPDhGEpxgqLgk3vjxKqMRbkJAeV36tnFBL85g1t3RfEnmEqVVTEcJa6dQr4N6GvWT7PS4X
-	+LvuEAwk9uMTkGXpfSzV595n79ZrEwMQFEN9b8P6+aK1b7MmXdlzIpIEXOVcSYv1o+ivWE
-	nhHvBq/S3KN3dxrGbqqLL9Ea80hdQTI=
+	bh=JgJQSbBPzwEH4NFcrChXDTrGrRQzoggZ29dUwpNL7TQ=;
+	b=cwE6hIqFS38j1engNActnLt2fq1EUpHFevZRlG4l369ksNR68M98VyHCE+Oyqo9z70thoA
+	AHk/oLizYOrbIUt35sKyq857fQnIm193+SOKemq/WbGsCnhip7wL7bG2PcF7hfcWWEIhva
+	F9YgNu0QMmqYkofNGkkjGwDu1Xc5AkQ=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N95gm+5c;
-	spf=pass (imf09.hostedemail.com: domain of dakr@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=dakr@kernel.org;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fBMVRfYp;
+	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 293A4626DE;
-	Thu, 10 Dec 2026 23:45:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD8531F0092B;
-	Thu, 10 Dec 2026 23:44:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4216443451
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:52:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F631F00A06
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:52:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946302;
-	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=N95gm+5c7er1HmCjbYVcJLFmVrxDV2FOroUPWkU23bnuoqxSMwPsTtJpTM+B32juY
-	 M2fb+MN11Gq5r19I0jlY8QMe0dpy94ZZXh0WhgHBb+3bKB+55UB2TFSE0NctP60j0S
-	 W0jLJ+VVaWB6tLg9yp2cy7uZn52YmNEKerCLTj21Mb7PMpczkWvtcD1Hxoo8/ik1ft
-	 EZZco2kNTlEPWrz1+TCf4k/nQU6EDs1SrMa8UhHEt214uk/uDMINFGbrE95wbvcsHe
-	 bEqgLrHW241RunoYHjGo3G1eF6flgsf2hjJy90guUsi9I9KbpKPn9Fg3kdIWAN0Hw9
-	 eizMtvnQbFrzA==
+	s=k20260515; t=1796946745;
+	bh=JgJQSbBPzwEH4NFcrChXDTrGrRQzoggZ29dUwpNL7TQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fBMVRfYpuCWz1CqR4D2+u9httHNCHIBQn8oX4FBjnkeuTMdbUHa4x5rQjYb249l5b
+	 iyWUb54M0Mhv0iCQwvJ7H62GjRL35FFaI1mJS6omzkGrvk1FEeP26hLUoOWGjOcPfo
+	 8bdx1ZNnLp4UMlwjOSqpM6YP/bsotst8aVpZh/kxjPTxYQO3jEKw1IRjrrCQIrDz4E
+	 5+r9peisMjYkfjlM9lzsTV+mis/zdZTbG9pqQryi8AOsLrMbMHQk/RE8ciMaK/xdEw
+	 pVG7y4ncCmoMmXo9OyRCoarH5U4JaOUp9231hup0A/k4/O4vKywRvTXRd+bahqS9Sx
+	 8Ox5ADk3qaI9w==
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5361e313e63so635941cf.3
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:52:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGtweSXHwOEyl5cj9EBjwxLBy40OgI8oZEBbMt1J3+RPh7sDwF53VsQSfk+49TBsNz/zgdOoEr7DQ==@kvack.org
+X-Gm-Message-State: APuU4Z/KtYxXoEq4O+DFXL7tjLTkz1qEYSCNXq0ml1TzESfZtKEhIvQN
+	y+bvcmlk0HFMgaF6vix10VRJS31X9BTyj+AVyuU4+RGvEyVvQvy2ITK12pbKbyTAoNQaCNmsD4y
+	r+nXxhwRhkrSDI5gROEgI19B+Bd1Mk3s=
+X-Received: by 2002:ac8:5a08:0:b0:55b:f867:6f4e with SMTP id
+ d75a77b69052e-55e98fa7ecamr22916141cf.5.1796946744533; Thu, 10 Dec 2026
+ 15:52:24 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com>
+ <20261209-mthp_orders_below_swapfile_cluster-v1-1-09af9127b2fd@igalia.com>
+ <CAGsJ_4xv1aWG9ziafkzq3GonvjCPrydnVJei-L00C7wAL6tuag@mail.gmail.com>
+ <axsV3Gb2Hg2V26Gn@quatroqueijos.cascardo.eti.br> <CAGsJ_4wFjvV08oWfDr_7gdjRMafHWCcRHr0R5=4QPOjWmvL22Q@mail.gmail.com>
+ <CAKEwX=Orbb=gfgBS0PTNK+3UFg3ZVYMgDFAOd7Cw8SAobPHSBg@mail.gmail.com>
+In-Reply-To: <CAKEwX=Orbb=gfgBS0PTNK+3UFg3ZVYMgDFAOd7Cw8SAobPHSBg@mail.gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Fri, 11 Dec 2026 07:52:13 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4w7-W0AHscY-ysJM=yFaCJYdMaCBKCL0xyS+THMKMAobw@mail.gmail.com>
+X-Gm-Features: Aa3M54qeLO-jM0joqt-0J-CC5Zvjhq36OfGd64W-lGEsyBUVBXPfP89h_B8HgZo
+Message-ID: <CAGsJ_4w7-W0AHscY-ysJM=yFaCJYdMaCBKCL0xyS+THMKMAobw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm: swap: do not try to swapin folios larger than SWAPFILE_CLUSTER
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Chuanhua Han <hanchuanhua@oppo.com>, linux-mm@kvack.org, 
+	kernel-dev@igalia.com, Usama Arif <usama.arif@linux.dev>, 
+	Alexandre Ghiti <alex@ghiti.fr>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 00:44:53 +0100
-Message-Id: <DNHGAQY4DNC5.3160IK87MIZDJ@kernel.org>
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 7/7] rust: vfio: pci: add Operations::bar_len()
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
- <20261210154611.2648364-8-xinmengs@nvidia.com>
-In-Reply-To: <20261210154611.2648364-8-xinmengs@nvidia.com>
+X-Stat-Signature: ztp6u1ppp3wuoou4syrq9sdf5si9jhzw
 X-Rspam-User:
-X-Rspamd-Queue-Id: 29903140008
-X-Rspamd-Server: rspam03
-X-Stat-Signature: isueaermnqwyuyt6uc7ycj348bjr97co
+X-Rspamd-Queue-Id: 1DA4240012
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796946303-296255
-X-HE-Meta: U2FsdGVkX188cvin4e+I+fAH0C49EVsqDuvUsp+erlLNtHHCQxjV5HKtV9owKNkCmfvm1TooZEC/HzlxpFLEHpX9bsjD96/XPXSKIQFrxEuW0Wrr3ZWGJ/hDAoPVf3gnMh/9LgHD2ng2tS2pALhJhYFKoYh0Ns+liXMpPbbUEDIYTkStXISOJvChh7JY5wAd9Ovphh4ogyKnWPL1huXmVxQvHE0+xCOmQCtpSzIHRfXro+UQu8zxagrR3C3MUll+vlX60u4CKj8PPtInoKrppwEHwZ39HvBxTB/921bHQoWpkiwk99MdNI3CydtYlxVf9gqcWHEuNEOgyMuuVvULWrTNxS2h/mXRBOpKwknyhZncnWCiM+QUkvBY3oZe05c87CsRUcL10xi4/j/6EVJGDFkc5GPw16BC3+Lybqz9aFKJuvYQ//NLEP3P7CW048J/rfRkjPECUFaiAzhO3VmBn182qh4dc9pzaqX1tPN9R8njYAE+jjLDEm6/a6qY60i7q/V0BpgTq/PDwbMu3Hw38VuaStmG4QF0NXUcEUgwAVERu4sb0pFBKT6SEAsyQtz7sblWMUq+upYanrGbAY417Eo8s5UXIomdMxIJgd5eLES6/zgLGH+rt6LRPl4QcC1eP2Uv1Ho8LpZmDbE7fzwyL70Q1miQMm10jMYbx4Nxh0LF/8K5mZL88cgD9U21+aV7pLS1eN1NdvG/oN3Nqeud6d61XAEM2A0RsDqOLjkyPfmnGKBaJLdQZry7O3o007ZnZJ/AqH9XGI2gGJdFFIIcZUMgUQ/42zg/Kwo3CZtSiekxjsib649oWJEnsRyy/4x06r/udt3q8asEoqgNjB36fsgXtf+Px+q6UzPp1gYg8JT4n95TCVvUMvAu4rRSLaDH26W9NYDAK9UK8Gu/40QppSVplgB7EKfTl8lUfg5qJd9R/fMJAh5V7dncn8S+WtfYsP61dkm1OwavB6JXXFp
- Ecydftl7
- PA8zYznZo+B7GEPY86kTq9EtiPXn3aCXrKore8dAfSUkMb1iP7+qTkQxcRApRXVhY67maUZI31P7xKISfhzc8hPvEo8J05zjI1IZNLiZuOCP6ODm/P3ccaqiNEIhGW2AByvCeCrgLSrGuRli5ZkiaulyiHkzNERoD4OWGU0LFd94B1ftWcg3ODRmqPcnVDzTwdnnRoYYlLcC+SDI5ETNuB+wH/+t+NMwoSlUJfdjIjBO+a2RKj5joPr6MPzkbhKD3sauzq8krPWOQFoX9tj8k1eYR2/ZrCVadajcugshgnUnMalfJXDxAdqzDcp4qMip/WTu/SYO1wSghkt1L/pP0HYh8Wd7xVvyANfekLqOG0y/QNDehVrMFMrDtzh1zQnQq99aVGLTMvaQFqXpjOU+dPMF8xAW3YpDxp/rz3D+5tV9MvOTNt1y+Srvx5IGk4WJVByZ2pJxLNPiaDwkT3VkQQVS5bIyXyGC4iAAQJIkk47Gg4O2IJk9ibKfNB9qG6QjlIYBTYmXlLLkvLTdBEpzEuTyrgb9EZsGCKZPVWkpH2wzZpZkxRVHasXWKm2FaH6U/vwTDxqk9HaxISRwPa261fi6wVqSu8oZQedd0O6FLUEYxCy8XCOuSCLh6Qpi3K+YlVLXP
+X-HE-Tag: 1796946745-935857
+X-HE-Meta: U2FsdGVkX18TfTyysGec4GxVeKoMT4aY5stNY/WHCZnXrkkGIWk8lzJun4AabUKRshtDdcRMsb0G37RHCT9nmjw4T+4Ssv9ighk6gR75g/I78FOuRlGNrt6BkS7/W0iPgXjx3In+G6DGob2Y+mcbiYZPhDNgk2+ul4Y3w5E5zXy/M++iGSMKFciCl/iamkSgs6hXq1JKNBbdgtcDGgs4irr8dsNzM6LaR8ivhl2KoRqL9eec+UjgU37lBa5E+8HrMoB4VwuhBpT/Xn65Fo5GKheiGTuOjZUg/tsz2XUp+bzlCgJ58Q7agipjs9o922nvtAEGWK/biew5sWmsaw3ko0ngJFBHZfMvcaLKbeupmQjKiHbCK6Dof73ED+OvRSTEWQc3VI8xCNHfSSs+HRhPlGvXRiWx+jV9pQPnOdbahRr6djZG+K90JY/wiz+LDoCJ/+G7StHw/ZJCthf9hXuxcc8TJrTFtPZZZsZ54wq+p60pJgthLemYYqAiQPSCv0QPDigQRBYh7DCwvKqL/y/ZTLQ/0OFHWbJ5LnvbVSw+7L+3DHNpGeb7Hc4nDBo5sjos1nYKr3NXlQ4uF3oLIWw/zTG3HSMxITUmugH3HOqkpnfETjnM2mHBt/1HDbMWm7L0Cp4Y85hwcvFnUtDWQCQu2TFvBatm1j5eo/WDBBS8Xzrjfy/z2FXCFlqUIYXnclL3W/T324DlzjHL4UtQo/SM1bfycw+1aU59wVU2quatxNc9Dky5ZRo2gcNF9wLr2hVPY9GGIbkbXvFUji7ZwGbdlZX+V3YaWuoQT41/icZFPmmi5CbolCvEI/uMYD0LNgItAS4UoVw8hsVZU/SnXpyPRJfLKgXB3N0nskX7qVTq1JpL6saYDRNazCbeKZbVx3K8AD4wilYTaVToZ6jrJn+yeltJCcn10Ko/uRYwtcRahOrFRSVbuh8KezLaj4Kl3/+toDgyMgNj0UtcSlhp+WS
+ rkYKQQne
+ EBYDevRes5HKPNSB268YF0k00yVOa/jRg8pi7N435xzSh6UoliW2q9Kj4dqWCKLOwzO1VCKV5SBHLkv3HAvZyeo4BKMoqGWfwi9Bh0zs5LEoD7z1Dg156dW7g05yxEvNH4Z6D+03DAS909LHDUZ8ioWfxs9TD3pOQye9K1byNaOMbjS93Bmg859ZE+KcNchhPVvCSQiAhEzzVWNHtAYvZUPZRwrvOtJgzPiswKXv5J4oFS/RHRSN3L92fbqNB6TDC/qKWe+0XdJ6v/ood4IDgbtc1DLgV0zhEnapSubSHyg02zOzzGn1gMd3sqrB3RNz+hzpM0JOeVdKx/Pif4qiPnH097riSQc/RYveACUit/kAnfxmOJDueUAlV+Fc5QG3lFSjqVCeOMJcQEkZ0fmpZjS1vNqDgQrWdrOdlc0J4aETCZVE1Vi4UmUrcmrlP+kj0M3f3ewo4eNXjyu48lfVtbMiFZmm5ZaK1bTE9zlnDkLFyLAZTXGxpg1BouDZT9KcHoHVtTfnhKtdDZ0kD1V3CeT1SKqZ2iSfS64uOvLgIH56TQwYNtsGv88eMcZAopMC5NVNaZbkP4Zdik8nTJ5xetiMs3w2weQFe13xc2qCIJt8y5Bm24X8o3XjIpdYirLEQ3xuW2Er+nMp2ecPhyBAvarUl3w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,58 +115,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
-> +    #[optional]
-> +    fn bar_len<'res>(
-> +        _reg_data: &Self::RegistrationData<'res>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'res>>,
-> +        _bar: u32,
+On Fri, Dec 11, 2026 at 6:43=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wrote=
+:
+>
+> On Fri, Dec 11, 2026 at 5:18=E2=80=AFAM Barry Song <baohua@kernel.org> wr=
+ote:
+>
+> +Usama and Alex, who are playing with THP x swap.
+>
 
-IIUC, this is already guaranteed to be < PCI_STD_NUM_BARS, so it would be n=
-ice
-to capture this invariant with a new type, maybe pci::StandardBarIndex in
-pci/io.rs with a re-export from pci.rs.  It can have both an unsafe constru=
-ctor
-and a fallible safe constructor that checks the range.
+Nice! Speaking of THP x swap, Usama and Alex, I wonder if
+you'd be interested in large folio compression and decompression [1].
+I think this could benefit both zram and zswap by improving the
+compression ratio and reducing CPU usage.
 
-> +/// Returns the size of BAR `bar` as userspace sees it: the size from [`=
-Operations::bar_len`],
-> +/// capped at the size of the PCI resource, or else the size of the reso=
-urce.
-> +///
-> +/// # Safety
-> +///
-> +/// `vdev` must belong to a registered `Device<T>` whose open data exist=
-s and is not destroyed
-> +/// before return, and `bar` must be the index of a standard BAR.
-> +unsafe fn presented_bar_len<T: Operations>(
-> +    vdev: *mut bindings::vfio_pci_core_device,
-> +    bar: c_int,
-> +) -> bindings::resource_size_t {
+However, there are some rather nasty issues to resolve. For
+example, we don't want an order-2 swap-in to fall back to order-0
+and end up having to decompress an entire 16KB block just to
+read a single 4KB page.
 
-I think the function can be safe, consider this signature.
+Please let me know what you think. It would be great to
+collaborate with you on this effort :-)
 
-	impl<T: Operations> Device<T, DataQuery> {
-	    fn presented_bar_len(&self, bar: pci::StandardBarIndex) -> ResourceSiz=
-e {}
-	}
-
-> +    // SAFETY: `vdev` is a live `vfio_pci_core_device`, whose `pdev` is =
-the device bound to
-> +    // this driver, and `bar` is one of its standard BARs.
-> +    let physical =3D unsafe { bindings::pci_resource_len((*vdev).pdev, b=
-ar) };
-
-If we add
-
-	impl<T: Operations, Ctx: DeviceContext> Device<T, Ctx> {
-	    fn pci_device(&self) -> &pci::Device {}
-	}
-
-this just becomes
-
-	vdev.pci_device().resource_len()
+[1] https://lore.kernel.org/all/20261205023024.3718932-1-zhaonanzhe@xiaomi.=
+com/
 
 Thanks,
-Danilo
+Barry
 
