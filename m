@@ -1,134 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12023606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4EEE2606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:32:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=nBbczspt
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=roUysT2i
 Received: by kanga.kvack.org (Postfix)
-	id 25D516B06ED; Thu, 10 Dec 2026 00:19:30 -0500 (EST)
+	id 27A4B6B06F0; Thu, 10 Dec 2026 00:32:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2347F6B06EF; Thu, 10 Dec 2026 00:19:30 -0500 (EST)
+	id 22B7B6B06F1; Thu, 10 Dec 2026 00:32:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 171F26B06F0; Thu, 10 Dec 2026 00:19:30 -0500 (EST)
+	id 141AB6B06F2; Thu, 10 Dec 2026 00:32:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id E334B6B06ED
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:19:29 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 79B63A067B
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:19:29 +0000 (UTC)
-X-FDA: 85526920458.26.2DE4629
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 8F1C4140003
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:19:27 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=nBbczspt;
-	dmarc=none;
-	spf=pass (imf09.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.169 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D3F506B06F0
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:32:27 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 53F9B160644
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:32:27 +0000 (UTC)
+X-FDA: 85526953134.06.469DA78
+Received: from mta0.migadu.com (out-31.mta0.migadu.com [91.218.175.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id B0987100007
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:32:23 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=roUysT2i;
+	spf=pass (imf05.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796879967;
-	b=kibOic+k/zZ/acvgE00XyG9MFA/ONoITlHnZyPjGEKAPcLXkh0fJ600laSQpdB0frJYMqo
-	FVtcR6qUUWsHNmPBEiAu0bn78Jz6olwVYATXXZ1VmE2Y04toZ+kYklfA4vNdaNGrIzImYh
-	OKihOgArpxgSYhiDspgImIcg7yWnIJg=
+	t=1796880745;
+	b=tMYaqKlEj1QU77s/y3tQAKsN5GjbZorpr2OTbasB7+TcudCV48DjlZ/O+YutXMjiKi+JNv
+	TsDRw/bYpnqQYf4DXdHqu6eRy3Hey7hcK6AlM8YGWMhQS/8G9cHgxAVo+0+ND/1nHdtieu
+	/ELMHQelm5dtoemp+NTucg8cxj7Qx3o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796879967;
+	s=arc-20220608; t=1796880745;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8xTy9sKWFESs4AfalozFa4rB/cMqZM4h39h2p9NDd/g=;
-	b=PyQVx0S5Qhr3NwKFfWBEziaTUHHmIhgSDJa1j4ENdS9+rqr0tISHyVuLSp6OHC/85qIY7U
-	94C5DsWc6HjzNFdwilyj0cKgl/lKMR1rmOxVYqXjIFzOjsz15wU6uyLUU4XDUMZNL8/nbx
-	a73KajnbZtbq/UAxVDHxbA390itmTrM=
+	bh=r20vkmb1EZeNkRwTl52Qbj5we893FWdXnKVP6Tr3SdI=;
+	b=WQfoR2Q3cCUZglNCefZalvGkrTn2c4bjHg1wBJc2fNNllphzmQGYAL1m9g/ZT8P8MxbPqu
+	M2vGTIABa8evVp/wiJuKrLm3C7nPk21g5Czs18cmEj8URjmheOeV6qjpbgl/kREMhjZamG
+	QUcAMPM2DK1SSIdzd4KMTH+7C/Im1Zw=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=nBbczspt;
-	dmarc=none;
-	spf=pass (imf09.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.169 as permitted sender) smtp.mailfrom=gourry@gourry.net
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-93f22a8515eso144373585a.2
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 21:19:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796879967; x=1797484767; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8xTy9sKWFESs4AfalozFa4rB/cMqZM4h39h2p9NDd/g=;
-        b=nBbczsptv0zit0ijxeYJ5vbRfDjTRzvset6084gSVBLSlsrI6nZW5OC+cVL6tnPPw2
-         VAESYLmaP+4GAwxmEnpgYd0gmmqeqa0FyCFVF6RHy1RwvMoF7OcPEg9yDnp3LZtapcph
-         Ya4XzX3VcCDMsImSJ+Cu+Iiht7SRvryP4heoqTHuxANPYB8eGvuVL7Ms6Q/afS50Chp/
-         hq2x1CUEHv3MIlr0I+kNgrm3iQXHBSQ0ukr1wYkWAOn7MRcRq++XyRGHj7WMkVxYyG+a
-         tRJI0whutTLQRLXZtQ+5b9CCkpqFu9vmhjDuyGkTAHJyq9p3bYsii9VL9GDTW2IDr9PN
-         HDpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796879967; x=1797484767;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8xTy9sKWFESs4AfalozFa4rB/cMqZM4h39h2p9NDd/g=;
-        b=KOdVdqunlf08/SJ/4pI3lDrBJ2it8iQvHboVgPdMPnHbFOEZV3k0VVI6Ob8g6A4DSd
-         6w8bhDyWfC86F8nY4eHeSXySOyIbm4txVYDHUBj7lJep80TLlisJ8b05v8QTkWMmZo1G
-         I0GcaEjX9ECuQl63tETwV0W490zFIpjQNIDvo2YJSo0XfUMTQS7b9v4+vJq2Rvx/2cwv
-         0AnpVtGbMdIEOqGWKF0NtIPsC04A/r83up9Z/r8sYpyQlq5CcQ1ksmR1U6bpdW6HYHzU
-         QT858Hqxjr0tKGniyuS3JpkF6ZtXq5UYuPGriKX3KNWvReWVeJxWv5YKKE9w0DvKAj3K
-         +CNQ==
-X-Forwarded-Encrypted: i=1; AL+hErGMJ1+KD6bkVSVEzvDf22Ly7oGn4bl35TVmeVZPrRZdWU/7lZgNh8b/tTTdb6cAE2L9TPqDSnsh1g==@kvack.org
-X-Gm-Message-State: APuU4Z9FGjbd5F5YiCvHS+AAKpfGzBfPbxGZp2Hs1fjcKW8Vs4IWtr+w
-	IaS9wwvq1lNUfYXKlDYy3M/sjHgMhmnO1vp25W5+J2Bwab7wMORSPWdVYiHuvbDqYsk=
-X-Gm-Gg: AZFdTZcsLLXC/8RgD8nxA14DvuIIRLYV4E4DsI0/o+0+Qof4DwxYkjBWk7gFjX/ExmB
-	9Eht06kKMZZtTjdrbOphbkr2nVy6/KQlGsjKgVqKRPj22NeItDrHQg+YZ+KoZYPC8s0mSPshZGp
-	/OkGP5cvqFU4402xqsAfl7DkSKxhWJSIitlIa4V4lL5ugkxGh+RdY4VaRV+r7A2K3hi6amY6sEB
-	WK2ZDHzb8w4DcRGIaQvEczTzncXyhkdbU/XmPLelb+LlFD352396ErhsysDIwgKDcBZT2hhBoVo
-	4cQNs/uqjuHiIP4+pfM1A9ohmdNw+LoJPc5a4tAA3WsH0lIwlzfnzGksIIT09GquBIIesuSHeBO
-	3xKwixTpzygSbt1PRTQi0FOZ16O8JCdHmPOP+lMTdq7G9ClUaqm+8jHTEpiGe0rCuwtnlHcNzt2
-	k8JSAwjDp5FXWsDYI7gozvZNjhjDXb78QKpJhXHmqluiWngbhEQ2vMsvjWyviWzR2M9tWVQFtE3
-	H52lP7/zd/X0QraxAZibIoCZ9ktn2s/j4kuP1PwWXCZFfB18rHOPQSNeqbOcoS8RPLwFv2lKT3i
-	7AclJ2cIdey5O9GB5hxedAKNV6kZgvJqyfG76SYJ6+286a5ate1VLZqbYrCge4OIf74sa0zjSMB
-	gj1E0OAty
-X-Received: by 2002:a05:620a:45a5:b0:949:696f:c997 with SMTP id af79cd13be357-94ac2f7eb54mr937881285a.80.1796879966627;
-        Wed, 09 Dec 2026 21:19:26 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f90b8sm351456685a.8.2026.12.09.21.19.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 21:19:26 -0800 (PST)
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=roUysT2i;
+	spf=pass (imf05.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=IfF/z6QP6S0g4vWutb7MaRnfJ2wshTDS7nuh9322Xww=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796880742; v=1; x=1797485542;
+ b=roUysT2iAjFPPY1J2RLdYh+IPPTbS8x43gobD5TcW3X45p+5+nklkhV6vID3MI9d2rbjZMUg
+ dMrTHX1arLSUzjCB2RZYoJuOYGdloCg4jF6IOH4U4FQmwbdkMjSRF8jhs3FBaOf8N7wY5LuLZ7n
+ KfCRiojamkagv+LpZRYUKRDA=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta11.migadu.com with ESMTPS id d9df0a911cd19a09;
+	Thu, 10 Dec 2026 05:32:22 +0000
+X-Mizu-Trace-ID: d9df0a911cd19a09
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 13:32:13 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Barry Song <baohua@kernel.org>
+Cc: linux-mm@kvack.org, akpm@linux-foundation.org, david@kernel.org,
+	kasong@tencent.com, ljs@kernel.org, qi.zheng@linux.dev,
+	shakeel.butt@linux.dev, axelrasmussen@google.com,
+	yuanchu@google.com, weixugc@google.com,
+	baolin.wang@linux.alibaba.com, liam@infradead.org,
+	vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
+	riel@surriel.com, harry@kernel.org, jannh@google.com,
+	lance.yang@linux.dev, hannes@cmpxchg.org,
+	Baoquan He <hebaoquan@kylinos.cn>
+Subject: Re: [PATCH v6 2/4] mm/mglru: add PUD-level Bloom filter state and
+ generic helpers
+Message-ID: <axo47ArjbHA9Yt-c@fedora>
+References: <20261127061630.11290-1-baoquan.he@linux.dev>
+ <20261127061630.11290-3-baoquan.he@linux.dev>
+ <CAGsJ_4y1QkHph7MqgDLbfrrdkZkNiC79_U0hc8W8qMZABuCLTw@mail.gmail.com>
+ <axoIR6qmK_2id9J1@fedora>
+ <CAGsJ_4zXADN8h36DUeXt0VLh_X1DhYUAXMcN-oPquiaEfYQcQw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/3] mm/vmscan: reset kswapd hopeless in root reclaim
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: David Stevens <stevensd@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Michal Hocko <mhocko@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Gregory Price <gourry@gourry.net>, Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261208-fix-kswapd-v1-2-21028518d649@google.com>
-References: <20261208-fix-kswapd-v1-0-21028518d649@google.com>
- <20261208-fix-kswapd-v1-2-21028518d649@google.com>
-Date: Thu, 10 Dec 2026 00:19:25 -0500
-Message-Id: <179687996541.3270528.1077325900897376131.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGsJ_4zXADN8h36DUeXt0VLh_X1DhYUAXMcN-oPquiaEfYQcQw@mail.gmail.com>
 X-Rspam-User:
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: rikykikjjc674jmyeizewsderckgzqdx
-X-Rspamd-Queue-Id: 8F1C4140003
-X-HE-Tag: 1796879967-967550
-X-HE-Meta: U2FsdGVkX19pAhlkeORW7oupTXbrwExeO9uGbvIE4Mn+LNzyfSMDullyaiCQ4tg4s5GC9m5xxDJ9wv1gPlVG8IU+FDjz9DsTMQMo2HpLFJn91DpuFpKB4BjCQK7O7puLv+5hz4SGkzQD16u1sz73g8+Vc4xLBbF9rwf76cAco+AK7Zeoni0q+0TAaHD697eXCBZ2BGCwxjujbYf/tyVmsZxZ9mBgY9QCh4ihurHS6ISSs2x7/QSh3EVl1dkkeN7ZXQLiQloTnSWzwqebRVo2H9QyLhgtx2fEjTZ3Kk4XwUcoBLR1BECHTXGldAOnQ8esS1Gvf9Q2pKeynqty920qUgF+HTZ2s4EGHm9QlvJEwQJRvzZwHOXl/wlZ3eFZVulza3TBM/rCd9Yk7Ld/c3jA5UUz9Nps8zIZzvZBg0tVpAHXHozCkvvUxwOSyAISc+TCp6gdafeAhpoDcXmdX7sjKHezKUMz0/X4XqxmOGps1PFaFRD31yNTmCwA+bAu6cn6xSzI5/WUEVcM5VXNiUQgRbgnye93ieqojeXLtgk48GJBIiQfeNhEeKYUHIhpituQ2Z+60O5GIXQtx9dK3nbHobUNbu8vbEq8vMUMDG8885QPVHGJOHJo9qRVzzT7VSpWVUldGRxZhcp7laQ1pKF/bRJ4cuU85uVVKUJfkpovnNRoBaD+zMMPXiiEJJ66pUfzShaX9uiK63SV9EoF0hi6wGCmx3OqQGajVR3OhKRDcrlIxmc6afrLTW3DycfjSGtTgiKK+3NOJpRWBaFVafyLyH+W51nagDPqhcBCnSAFPWPtgUhoGnIXwu8o4n1w1XNSJAPhfVMsZ47o60lwEROdno8F16MVHaimc3BDtWaR7JrOKUsCs/9sfBRd5vI0X0M2AmnvSp+92G9+XihhNVKrvpuauzJg3PUvCn1IqEDPeRIm+QjYiWZ2gdWC4F5wrnRVRSsXqFIaLubyE5eZWKM
- BNVPCO4J
- GMftZUBJcSkFbD7fPNWfDqHf1ks/DeHo3bnbb2J714oT5XEUhSQQyNz1Td2Q/olZTt+9GKTBY0zOB+tTX0nEdqE2TPL8fQ13EjMW5D/l+9FgCzVT3V+DajVJjtp/HP94c0f9wUDPKxt7nu2cgUlYEBewMrRes8V6jCPdNZntENZZyRuq5kQdVXzbvx4KqKQ/cA4IJ8wMT3yB+dzVPh0J68uQbcRqg8yLkpNEj6lgzpNVfmRSZKGh3RH9R2DP0ULTlGoVJwg0NOEm4RchL0F9J5bTHHsCUcMt6MKatQWgkuGEuMBb7R7u6/yeya2Yi/tsI5DYZXwPtZs7kb7IP+hj6QR4SqbFAHIBLODl90Z9t+fZOKXMEp5Oarp0jGIaBYtQ5HMfFJXsKjnPV5ETjAQMpKO8/5WHCbBIOVqqST208ohIhWX4eQKvFZyvBfII0PaEERxN67c5huypTptHmzusRctv9m38mILbO6hIIj4ovcLFQjJs=
+X-Rspamd-Queue-Id: B0987100007
+X-Rspamd-Server: rspam03
+X-Stat-Signature: qc9hsobot9iobn6uk8s5u3fw1n1wpacy
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796880743-288467
+X-HE-Meta: U2FsdGVkX1+is2gAlWR81h4KOO9uFGJyA5tR0+Xx7reYS0q2bNSAjR/WkEgM7p3nmBh5Q/1dBTDpmTLlPLjnMMGUfgeDYYacojzFOtCK+CQCJ+Xpbp53GomV6lwq5IsUDR13EcFJZhQgzE4ZXwHEsz9OWxp911RJfgWaiIR6G7M/brsUrJBVyZxMcnYxybQRRYgZJRC7E5KopE1Dch1Aigc6Xnjo2JVasHPQ+pf3GFlw9gl4YwBT4h/RqxuNE7AqXwjmhXE49hou7nUNnYj0JvW7kNen/iENxTTIer+G1UYmAPhwq9Hv07dhtCE3fyGVg1S0396Cmi+YzSsMrKMbBBystGPwxLzB4OjfHHYOZRFTDhmEK9An3IxB9dFbpLVHpw0riJgR7l9s8TmLeN733BYMHt1Xp2vGg/uadGj5KsGErF/leU44yFXliY7P7/5+rdjW5Ohydp4YhM6sBnDYbnBxQ0VZc7GRLp0lqtFQHOxoTz6bnUlhfCAElhgipwLvBu6YyroDf1U6CsiqzmxLWdpZl+XgOxQnzXkkKele1TwwCJfEGjr62TIFLlwlCrCYDpopw2Px3NaX7k5vck+U2dc3wIsKr6UJEyxBFbaWvfVSMnGnd9BhYYHrhfIyfakZlc2Ar/Pq1JTJthmg0AlTRXX9NZhEVFQQCz6ofQpKXYnyv5svFDzeGy3eW3LsAEgagwMJyWt1HBkNKg/D8oQsZTFO6ebhx6zDoaH8OIcm8J4/Po/ay7rrXL1+2HNqYLKhCpKKWb5B4Lv4yDXw284iPyUu+pPiL6fQ51ukoxWGM+vtGjnTY9AmULMJGQ9WIvlMEnnr2Rl21j2twyhMvNbdR6xmKX9nZW0mweOtPx6NClkDWh0fky8chp5FRJyyqqYSSMQDi+mWlO9jilX56bZ+tUscbEajzBFTvL7L8ueCfAvtXhj4f2r+YcqkFpdpVWrE7SH174sbF6G61KmN9Ln
+ jY00eesd
+ rD8elB1/YQXWi0Ldchu3YA31f2Sh62DoITe8TAhwCSgd0nz9sAln5ngkUl7x785EXtG7xo7hMxa3qcHrlQb4HRPUAgcYkDufnrfCR4wqgE6uzgT/kztSX50PAxkfbj/F5mzWrTmOQUBemfQwndpMFblfpC8ediIk/VoLnXY11S5doyOCvjmSWYe+SD11ySlCcOUI2IHoJsaZftrz4jWxli5g7sS/cTd5CZzUnWn0j9reaJCgIdrJSL4epN08xYfyQ0Z35piTmcKjQp9i2pmqo6QxEB8HGNAITv2pdn/rmsg+cDi6dAP1+XcD8AisNxoET5sej1xPC2q2xXf0OS4ZNQrMC0Al2E0oJFOWN5FXn9JF2xqS1TFQLa7kS4PLZdDOEtX46MWc2N8RWBZlwL2gszDpYuhyx0N3ViUgRq4TpDTE+KwyK5VNG0Yp0/M8JodnmH12BFlV5PoTEceSxpp2+ujsNXuABPaCbVjSbOkSns6GIlpiirSECOPwT2mg34TcS026Z
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,35 +105,96 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-08 20:45 -0800, David Stevens wrote:
-> Commit dc9fe9b7056a ("mm/vmscan: mitigate spurious kswapd_failures reset
-> from direct reclaim") made it so that reclaim does not reset kswapd
-> failures unless the node is balanced. For a workload where the working
-> set exceeds available memory, this may not happen while the workload is
-> active. Sporadic reclaim failures can accumulate over time until kswapd
-> stops, after which system performance will suffer due to needing to fall
-> back to higher overhead direct reclaim.
+On 12/10/26 at 12:03pm, Barry Song wrote:
+> On Thu, Dec 10, 2026 at 10:02 AM Baoquan He <baoquan.he@linux.dev> wrote:
+> >
+> > On 12/10/26 at 07:22am, Barry Song wrote:
+> > > On Fri, Nov 27, 2026 at 2:17 PM Baoquan He <baoquan.he@linux.dev> wrote:
+> > > >
+> > > > From: Baoquan He <hebaoquan@kylinos.cn>
+> > >
+> > > [...]
+> > >
+> > > >
+> > > > -static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long seq)
+> > > > +static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, int level,
+> > > > +                              unsigned long seq)
+> > > >  {
+> > > >         unsigned long *filter;
+> > > >         int gen = filter_gen_from_seq(seq);
+> > > >
+> > > > -       filter = mm_state->filters[gen];
+> > > > +       filter = mm_state->filters[level][gen];
+> > > >         if (filter) {
+> > > >                 bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
+> > > >                 return;
+> > > > @@ -3116,7 +3117,7 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
+> > > >
+> > > >         filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
+> > > >                                __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
+> > >
+> > > Hi Baoquan,
+> > >
+> > > Would it be possible to use different Bloom filter shifts for PUD
+> > > and PMD?
+> > >
+> > > Memory is quite expensive these days, and Android is moving towards
+> > > per-PID memcgs. This means we could easily have 1,000 memcgs on a
+> > > phone with only 4, 6, or 8GB of RAM. With double buffering, the PUD
+> > > Bloom filters alone could add roughly 8MB of memory overhead.
+> > >
+> > > Given that the number of distinct PUD keys is likely to be much
+> > > smaller than that of PMD keys, I wonder if we could use a much
+> > > smaller bitmap for PUD, say 256 bytes instead of 4KB.
+> > >
+> > > For example:
+> > >
+> > > #define PMD_BLOOM_FILTER_SHIFT 15
+> > > #define PUD_BLOOM_FILTER_SHIFT 11
+> > >
+> > > This would reduce the additional memory overhead to roughly 500KB
+> > > for 1,000 memcgs.
+> >
+> > Thanks for careful checking and reviewing.
+> >
+> > Yes. This is what the follow-up series I sent separately does,
+> >
+> > [RFC PATCH 0/2] mm: multi-gen LRU: fix the Bloom filter size and keys
+> >
+> > That patchset lets each level pick its own m from its own insertion count,
+> > so no separate constant is needed for PUD. Please see below stat from my
+> > earlier testing:
+> >
+> >    hot anon   PMD shift  PMD bitmap   PUD shift  PUD bitmap
+> >    --------   ---------  ----------   ---------  ----------
+> >      2 GiB       12         512 B         12        512 B
+> >    9.5 GiB       15          4 KB         12        512 B
+> >     19 GiB       16          8 KB         12        512 B
+> >     38 GiB       17         16 KB         12        512 B
+> >
+> > The PUD level never goes above shift 12, because it only ever holds 2 to 42
+> > keys. n counts dense hot regions, and 1 GiB regions are far fewer than
+> > 2 MiB ones, so the PUD level always lands on the smallest rung.
+> >
+> > For your 1000 memcg case that is 1000 x 2 x 512 B = 1 MB for the PUD level,
+> > instead of 8 MB.
+> >
+> > 512 B is still twice the 256 B you suggested. If that matters, a shift 11
+> > rung (256 B) is a one line change to the tier table. But I would suggest
+> > keeping it as is because PUD false positive is more expensive then PMD,
+> > it will cost 512 PMD walks.
 > 
-> Reset the kswapd failure count on successful reclaim in the root
-> context. This preserves the fix of preventing memcg driven direct
-> reclaim from waking up kswapd.
-> 
-> Fixes: dc9fe9b7056a ("mm/vmscan: mitigate spurious kswapd_failures reset from direct reclaim")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: David Stevens <stevensd@google.com>
-> ---
-... snip ...
-> -void kswapd_try_clear_hopeless(struct pglist_data *pgdat,
-> -			       unsigned int order, int highest_zoneidx)
-> +static void kswapd_try_clear_hopeless(struct pglist_data *pgdat,
-> +				      struct scan_control *sc)
+> Sounds good to me. Perhaps we could start by hardcoding the PUD
+> Bloom filter shift to 12 in this patchset and revisit your
+> follow-up proposal once this series has landed?
 
-please split out the refactor work (dropping highest_zoneidx in factor
-of collecting it from sc->reclaim_idx) as a separate patch so that it's
-a little clearer the only relevant change here is the addition of
-root_reclaim(sc) below)
+Unless you are only interested in this patchset, but exclude that 
+scaling Bloom filter size patch, I suppose both of them can be posted
+and picked after 7.5 merge window. If it's that case, I can hard code it
+to 12. I have no strong preference in both way though, just need write
+down the reason in commit log and change log.
 
--- 
-~Gregory
+Thanks
+Baoquan
 
 
