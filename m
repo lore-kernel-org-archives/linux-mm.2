@@ -1,83 +1,79 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C80C4606A330
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 13:11:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E839606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 13:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdQmtB/A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAreqVt7
 Received: by kanga.kvack.org (Postfix)
-	id EC2D76B0830; Thu, 10 Dec 2026 08:11:41 -0500 (EST)
+	id 74C946B0831; Thu, 10 Dec 2026 08:13:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E73C86B0831; Thu, 10 Dec 2026 08:11:41 -0500 (EST)
+	id 6FC9B6B0833; Thu, 10 Dec 2026 08:13:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D62376B0832; Thu, 10 Dec 2026 08:11:41 -0500 (EST)
+	id 612B06B0834; Thu, 10 Dec 2026 08:13:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 698C66B0830
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:11:41 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0787F8070E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:11:41 +0000 (UTC)
-X-FDA: 85528110402.19.6B6DA41
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 102F72000E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:11:38 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hdQmtB/A";
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 382B56B0831
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:13:01 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id C9CDF806FA
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:13:00 +0000 (UTC)
+X-FDA: 85528113720.03.353054A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id EECE02000A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:12:58 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UAreqVt7;
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796908299;
-	b=OfpMZ/bSGJtlyMTwzS59y5VRXYRTmHMLU98nxehAoFcTm/zOXKOLJLnIDGy9qHJ+2l090q
-	UiBBfvvtdvuKgXdYENgJ/bMY9KWTUjMOaPi2DcC2mAzs1jLdlywk2az4SVN5f7BF0RAx5x
-	Bx4fAYxmDc4IXXkn40Ce9Wvf46H+vaQ=
+	t=1796908379;
+	b=JD5vZeNwSly3jpBuJMSRzkBnOXmAQmDR45eu5x72K8/2kjLD3qFfbjhoatVOdQbiNFQ/YX
+	1IOcl0FUbql32HPGpkXUIcccVnpAXBnjrLYOoOo1BqLvPJGd6Lage2ss6diUD9OSkfpxy/
+	ByU1ttwXQhVp63/8vGknF2UqZ/8X+RE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796908299;
+	s=arc-20220608; t=1796908379;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WYFWIaqJqMx6hrcnJo6WxJHdJytEhfb383woT/2m9l0=;
-	b=PA/VAF9i/70hnwITD0ikWLTJKggFNPQu96oJkaatdVOiMOGo4XwOT3yPIwZR7brwo7+8WB
-	W7YbRCpTWgw2q6ZqlB5ub2ZLdx3K74GCVE6li+q3WI8iSptQLXd5v8mojUyUUEMNZ5QTNG
-	tXzdoBle5wbtCme8eAqPo2AvvG1TenA=
+	bh=vAyoG3Ol6ed2qbgXmK966IionIk3POrOKqCIeubp8zA=;
+	b=oTzGSr0q2U0jKVJ8mBu8vodaUzI7nT4xpavRnMX2eCGCOm+d3gW3nPk4MHZbbK98WUzctH
+	9jEJLHQxD8c1ZcSR2NGRthaEmGiQh9bfMvtKsnlYFb/3UgkRryu9l8FchAp5NKkWSCrXUS
+	OeZm3PLsLY/6ccYbyT65U6FEH7mOvkU=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hdQmtB/A";
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UAreqVt7;
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4534A61169;
-	Thu, 10 Dec 2026 13:11:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6982F1F0092B;
-	Thu, 10 Dec 2026 13:11:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2CB3A45844;
+	Thu, 10 Dec 2026 13:12:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D281F0092B;
+	Thu, 10 Dec 2026 13:12:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908298;
-	bh=WYFWIaqJqMx6hrcnJo6WxJHdJytEhfb383woT/2m9l0=;
+	s=k20260515; t=1796908378;
+	bh=vAyoG3Ol6ed2qbgXmK966IionIk3POrOKqCIeubp8zA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hdQmtB/AMpEAGTeIrdDa54FPyRCtdTzDE3VQJFJmkF2UykE8pmEtrf4DBZuSED3Ct
-	 1VNWYhitmhONlnw8LZo83NN3Oqc8/Wi6bwCS1+bvA/tpqwbGGYFR54KmSG3S0Me6z9
-	 dnlxuRlYV82vEpBt1GfVn/GjssjPaxfRyIbkLknNIU0WklPIFuO9G4uzNVUx+O7TqU
-	 uaENT/QYDzA0PRmLoc99wr+MIi1aZiHksVcxnSkr/E06Nkp4QGsLXFY0yzrV6ze/ag
-	 lfe4UNXDIOakW8Sii1QGyFcTKs1F5R5unr/J07dY9mXeq/QvydpgF4HQtynykNwk3p
-	 Q5pKuPAgpRmzg==
-Message-ID: <d9d380d2-459c-42e9-b0fe-7183f9674a3c@kernel.org>
-Date: Thu, 10 Dec 2026 14:11:30 +0100
+	b=UAreqVt7WkYVZ/1okMzm0lyHiV+5lDfteUy/LUlzE4kUovaDxDvFI9QmgYZZOZ4HW
+	 6FLwo8VuWBxaEqYW17NUTmyO0o+/o/3mcQu+yBdRuYO5BIoUWg4D5KJNs6FLyWsKoz
+	 slKrY87qMP7QYBFdHf8qGMVglmyU1HDsny8+YK9UFHduEcVwOLNM0H2dDzQ8fqUKAx
+	 +KiESDQYKUvSdUzr1vApJkbw5MTUADmamaYws0WZXLD1iOXFK2eWlc8PG+w3tx+k0f
+	 30/9Tb2VtIQs5lmCEMW6ixgj4InS2MPENn7IxRnn3VXj2H/JnlyrC+FIDmzQY359Vt
+	 KbNaoi6dR+Jpg==
+Message-ID: <76c8e83b-6d1e-4f6c-950e-e19fb727ae57@kernel.org>
+Date: Thu, 10 Dec 2026 14:12:51 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/selftests: add a test for mempolicy
-To: Joshua Hahn <joshua.hahnjy@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Krush Chavan <krushchavan@outlook.com>
+Subject: Re: [PATCH v4] mm: avoid write faults on dirty shmem after unprotect
+To: =?UTF-8?Q?Carlos_L=C3=B3pez?= <clopez@suse.de>, ljs@kernel.org,
+ akpm@linux-foundation.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Cc: "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, kernel-team@meta.com
-References: <20261210130042.3674640-1-joshua.hahnjy@gmail.com>
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Peter Feiner <pfeiner@google.com>
+References: <20261210115008.623294-3-clopez@suse.de>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -124,21 +120,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261210130042.3674640-1-joshua.hahnjy@gmail.com>
+In-Reply-To: <20261210115008.623294-3-clopez@suse.de>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 102F72000E
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 8jmhr84nezkry9cer5bsimdyu9b87uo5
 X-Rspam-User:
-X-Stat-Signature: 6376mfq53tckn4s9few96xsue6jpdre7
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796908298-230273
-X-HE-Meta: U2FsdGVkX1+wCkQkJUrRs2gVwIVf4NaiTf5RF0KYgC99LLvzCyplVNTAgWRDf+MXzxXc2w6m7WNn2gixQiclJVs1YvtSge/ra/fukbEKB5Trzl9RxeAf4k/sUHWD9awFWkto/+3vHDjOtIhB5OAtCBI4NSP11I5qVM2i0kfxQ+DBB6tVmftWa6qOyWjJBmh1yGedl6sFCCTEYljs1zT4pD+2Wf4G+KDxQzvB4sWNtkh2k5/sXWn7ojqkz8Es9ZmxkQr0VPdlEH7itFg/+Z+r9byVhhYLXrK5sr1lNKm38PtuRmCIHwQTYRBgOlDYdH/0a8Ftx4IWlhRu/HT8e5GLCz5fg2DiS9BjIUgI5TD1fn2NRhRddD6gWD/SY33VHUC/MX9VmprckVTh5NGAI+lcteDGl4lZafZSmnRVU6M1hjCOpbH8oapVXyda9+5QEq2wLwxqRsYMgt44U8LjYtYm29qm/umHTluuTiqzxgHCMrO58tCYlUTKc2ksoiQEXduTAa1avsN1wTMxcustrSwjSxNdOxq9+yaKLKRcl+0r9o2I9Bs3YTtQGu7nmd1SJw0gAPSki7CkYghIhJ0EXWRKppEH9kPY9aNPmymk8/RsFyjqvBGVW3C4Qj8vMM4Y3gYfDuWcOEymP8h6ifsNFoKa5Uvsj4Pvp7xM096vvD9RNpIbbChGzHq+KAtujLZ6sUXvfUHnkC64HnqyVWgipKaAcUb3hIJnCoOkKho55okUUDTnmUdqLfH0qMboQxVViWqfRIrhFlBn2PCcxO7p5kYwdBLFfr90NY/YFgHt9rVzWIiM5fJ4es20M+16deFMYbCu2m9zdJkVrTTQgI7WZbNWG2Bnd8DL/TE2sWaiQLbd3wfiqqlcOgjDoUJdoKBuejzpiF3f7abUpDyVYoBLd9u7LiH7JKxl/B0SqskHhyqn8oYeB2lMggnkrtTCqr9vG6zF4GjlAaBKfGXQqi3k9lX
- +wPptdDL
- kGOnrlPuEuaOcPdA5ShJR94M8hq2jb+bMXHKiEXgZOOh/VFpYGylz40YwXso/aHa2ly/oUUELVi/PBS4hiOKwPArlSPzSjtPinX1dydKClljv2UQtjnmwm/1g8O+Zh7I3SRMzjrAvPyxHGQxtvQgQFgGEIS47WmUWyOG5nXZSseg+XUuZnq3N8V/A74AGC4dn+nHDo9xnHgZfcwRdg8rLNVNOiIb2i7cElE5ha88dJRz63k4Mt3j19rZHKeUKj0aBK81rNbSBHCjQZS+I+wK1HEEqRT/Wy++uPJ6YxTr7NIy0pPAMtf7IxfXTAQpoeC1YmOi/dtF8woQX7FStf+fd5+joqLuMNqyB330iM9V/OG6LULZCuZXFbcBxxHYFeGo2TWYQqzLT+qwg5sZU3w4srvf6LbJyTIOJBb/dp0LFdPOznHVGq9ZqfQLnQrNnHm9YnqxSXddHIhOsrMPN/pupmuX7nmcEf7fGC66U2PkS0nl+44MqrCyZe4aPBfr90xozK+PPZ7YS7fSyuP3sRtKvFKuLBq3qW651L1zkpBRBfBbnBSJV4LYJOzcPuw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: EECE02000A
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796908378-130000
+X-HE-Meta: U2FsdGVkX1+BGQ5r57ifkNWlSOlZnhn38qCSfWtuluGL5e03Hyayn5oI0MIFeri+G3eOcbMhnXs9FkVvNwowYe8yDBrgklPWmSpFnF9533umeIpGM/n62OXGz9u+PhnxKLqhKhA6tLNyYQR8mKNc07xMY37PsOqQEMfKSdv9DUIYBkz86VqPw89OuDmpb36isRIe4vCBqm8+Bnaa0ud9PUD95c2dI/eQeje8gFSIhtFx36lLXzbgG3MwKf413W597aoq32hz5f+OOSr3b32Pt5ir+mobEzKO/ej81hdxKvLu6e1Z3AdpF0283UJjaj4VuoQNBv146nWBz07Paogyxw/UzoR8b63uFOa0S/3bX9/ep5laCB8Va8b0o4msDj+KAxoQmJYmO9+ElAHxYGYwJNuh2TNfqMVnUUygcnAU2tlwbyfqndwGvKxr97TaBUM+a7onJB+xlNsAyywaIOZF7pGCk3zUvnNDhOH2PZisz8eVSEKen6uiFldbXNjw6uap4bTB6gugFghGSrxaRSYiNj6K33dMOETV7kmEZmXMHNr/XJwT0Vc6AC/ueH8ZRlVvvdgdcbNdoYLugu3WJDIJNX8FCJZ9M7JXbOGZU9ZtIFIpvoZrvEEAoNxWXDQPGN4WKzuCblZ9/QM+YnzHwMq36FcBSxbo5SUf3QpZg6jhntjQB5vTs6LCbCZ8OyC8jIqMJAIU5K/u9WCVpUfJ+E8t7m33IXzSzkQ6RGnyVOdIozkwOOuAIkNxENmRH99OUlcwIrCDYRiiyGqShden9eGDiiPhbe86VPUAN/fldFUpEevJBdwrUh84HHtnqW2hiZxeGMcqcKfw3PSL27JfMrRvvKmCjIaKujNfaCQp/2/bsbdiJUEJz55vJMAcqeI4Rdy7EuxpKVSM7V1B50aP6KXWqcb6B50K2LAD0O1yZrl4lu4iNKV/lzl4OnoL1MaqqtO22O4aD9HN/r32BVoJahf
+ SjW8rJKx
+ WpyjopGNyuVhK4pKZGaE9FzjFgs3ufheMSd1drZIC/1dyOn8NLS77FiWhYJQkTNwIo2gP6x30oPHOxUNSTR6bVO2XqfFxx2GTO87S3+BLdQwWcBDMJkZPCLwWQ8GWrzob6tiRyRljoueJWPgm/U+mUI4pKm7WVuO7F6WLfcj09QXEsXDOa9XUl+PoaPHi3WJbTEkfXXRRKF3MbX+pfWRctywqEK0Z1AjLkKTCX5VFLU1oOq97YHcKdJS4tbXVa6HKxMlizss2m9hLFzVIFuFptQNC4pPPr1E3+LHmWJSzjL+37VDARiBx5SmtmtC/fAwuCayaVvki9aP5fIJlNzUJ9bF2vyhOO6tq7mfH9lfcmlzqfjbWvLN6u2vgYc/Nu1jLqH78bYZygnm91IQL5B5A0RUkCyjSc3ZfhkpnBFBfvHbyiRAh8316Lp2tqSggSSYWPBxtM9sOJGtrUwHAQC8cVQQ9LMlNvQS6TmQw8c/vPRfAti4tvUrr3gDp52AJ0WxawXBtz2/YfiosOWl3p+J/M6/yFo0Jm+yU7xiVqldg97DR0QD6+4cJ+sMVasfHQPVg9Gd1ki9r2WEkY/I=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,13 +144,98 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 14:00, Joshua Hahn wrote:
-> Krush Chavan recently reported that the mm selftests barely cover
-> mm/mempolicy.c. 
+On 12/10/26 12:50, Carlos López wrote:
+> When UFFDIO_WRITEPROTECT unprotects a dirty shmem range, its pages
+> should become writable right away, as intended by commit 931298e103c2
+> ("mm/userfaultfd: rely on vma->vm_page_prot in uffd_wp_range()").
+> Instead they stay read-only, and the next write to each of them faults.
+> The same happens when mprotect() restores PROT_WRITE after a soft-dirty
+> reset via clear_refs, and on NUMA hinting faults.
+> 
+> This is because vma_wants_manual_pte_write_upgrade() returns false for
+> these mappings, so MM_CP_TRY_CHANGE_WRITABLE is never set. It calls
+> vma_wants_writenotify(), which compares vma->vm_page_prot with the
+> protection derived from the VMA flags, and the two never match once
+> writenotify has cleared the write bit.
+> 
+> The comparison was meant to catch protection bits from a driver's
+> ->mmap() that pgprot_modify() would drop. Since the fixes commit below,
+> vma_set_page_prot() applies pgprot_modify() before the check, so the
+> comparison only fails in the case above. Remove it.
+> 
+> Unprotecting 1 GiB of dirty shmem with UFFDIO_WRITEPROTECT and then
+> writing it, in a VM (median of 5 boots, 10 runs each):
+> 
+>                  unprotect   write    faults
+>   before           3.7 ms   157.4 ms  262144
+>   after            6.1 ms     5.5 ms       0
+> 
+> Fixes: 64e455079e1b ("mm: softdirty: enable write notifications on VMAs after VM_SOFTDIRTY cleared")
+> Link: https://lore.kernel.org/r/20261112142039.907090-3-clopez@suse.de
+> Signed-off-by: Carlos López <clopez@suse.de>
+> ---
+> v4:
+> - Split out of the KVM series (David) [1].
+> - Remove comparison instead of passing the recomputed protection
+>   (Lorenzo).
+> - Describe the userspace cases and add before/after numbers (David).
+> 
+> Benchmark: dirty a 1 GiB memfd, write-protect with UFFDIO_WRITEPROTECT,
+> time the unprotect, then time rewriting it and count faults. Patched
+> and unpatched kernels are booted alternately with pinned vCPUs. The
+> same test with soft-dirty and mprotect() gives similar numbers. Private
+> anonymous memory, as a control, is unchanged. Unprotect is slower
+> because change_protection() now makes all dirty PTEs writable.
+> 
+> [1] https://lore.kernel.org/r/91f70794-470e-4d37-bd84-023e832f36ea@kernel.org
+> 
+>  mm/mmap.c                       | 2 +-
+>  mm/vma.c                        | 8 +-------
+>  mm/vma.h                        | 4 ++--
+>  tools/testing/vma/include/dup.h | 4 ++--
+>  4 files changed, 6 insertions(+), 12 deletions(-)
+> 
+> diff --git a/mm/mmap.c b/mm/mmap.c
+> index 7618e72766a5..7d2b8086f82a 100644
+> --- a/mm/mmap.c
+> +++ b/mm/mmap.c
+> @@ -84,7 +84,7 @@ void vma_set_page_prot(struct vm_area_struct *vma)
+>  	pgprot_t vm_page_prot;
+>  
+>  	vm_page_prot = vma_pgprot_modify(vma->vm_page_prot, vma_flags);
+> -	if (vma_wants_writenotify(vma, vm_page_prot)) {
+> +	if (vma_wants_writenotify(vma)) {
+>  		vma_flags_clear(&vma_flags, VMA_SHARED_BIT);
+>  		vm_page_prot = vma_pgprot_modify(vm_page_prot, vma_flags);
+>  	}
+> diff --git a/mm/vma.c b/mm/vma.c
+> index c82e9306b11a..f2f4254b1a98 100644
+> --- a/mm/vma.c
+> +++ b/mm/vma.c
+> @@ -2280,7 +2280,7 @@ bool vma_needs_dirty_tracking(struct vm_area_struct *vma)
+>   * to the private version (using protection_map[] without the
+>   * VM_SHARED bit).
+>   */
+> -bool vma_wants_writenotify(struct vm_area_struct *vma, pgprot_t vm_page_prot)
+> +bool vma_wants_writenotify(struct vm_area_struct *vma)
+>  {
+>  	/* If it was private or non-writable, the write bit is already clear */
+>  	if (!vma_is_shared_writable(vma))
+> @@ -2290,12 +2290,6 @@ bool vma_wants_writenotify(struct vm_area_struct *vma, pgprot_t vm_page_prot)
+>  	if (vm_ops_needs_writenotify(vma->vm_ops))
+>  		return true;
+>  
+> -	/* The open routine did something to the protections that pgprot_modify
+> -	 * won't preserve? */
+> -	if (pgprot_val(vm_page_prot) !=
+> -	    pgprot_val(vma_pgprot_modify(vm_page_prot, vma->flags)))
+> -		return false;
+> -
 
-Yes, I like that.
+Always sounds too good to be true :)
 
-I'll wait for detailed review (and will review myself), but this is stuff for 7.6.
+Do we have any history on why this was required in the past and why it is no
+longer required?
 
 -- 
 Cheers,
