@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64C44606A32D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:26:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E973606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jwuSwSpi
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IXZJNPVk
 Received: by kanga.kvack.org (Postfix)
-	id 7F0516B05EC; Wed,  9 Dec 2026 20:26:13 -0500 (EST)
+	id 8DAB06B05EE; Wed,  9 Dec 2026 20:26:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7A07D6B05ED; Wed,  9 Dec 2026 20:26:13 -0500 (EST)
+	id 88B4A6B05EF; Wed,  9 Dec 2026 20:26:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 68F6A6B05EE; Wed,  9 Dec 2026 20:26:13 -0500 (EST)
+	id 779B36B05F0; Wed,  9 Dec 2026 20:26:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 014706B05EC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:26:12 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 96E431405BB
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:26:12 +0000 (UTC)
-X-FDA: 85526332584.15.EFBF249
-Received: from mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 061E920003
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:26:08 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=jwuSwSpi;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5063C6B05EE
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:26:22 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id DEDD4405E7
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:26:21 +0000 (UTC)
+X-FDA: 85526332962.23.6A93426
+Received: from mta1.migadu.com (out-27.mta1.migadu.com [95.215.58.27])
+	by imf24.hostedemail.com (Postfix) with ESMTP id D3B5E18000D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:26:19 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=IXZJNPVk;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf03.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.21 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
+	spf=pass (imf24.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.27 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796865969;
-	b=b+ankQXbMAxSHN6KCkKV7ha2glr9MS52dwDMFyaGBtaK1HbHn4TQStgv1kEqTnSRsxbNm7
-	1oY81N5DQEKGPogEmm74v11CZraPqcKffDnNegGTlgQSHkQyx2a+kwGv2IGc4F2yENuxtE
-	j6zxEjFnwk4aIKTCJ2rbVmvi+zzEnMs=
+	t=1796865980;
+	b=SN394DmxQhMoMMS8le9aZcwMVHVNzOAi+XCLQRTxAHkkSuplIjFJKqu6wc/eDBCF9ZYdlV
+	IY/SoBKsnsKcAs/hpVRi+2wu/dUbO0JHhmBWQt3HOKWY30x/OiU9DhHEcJ3dnoBx+vPZ7Y
+	hlLaZ8YWZH/WPmGWjLt2F5OtHulTNIY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796865969;
+	s=arc-20220608; t=1796865980;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dyXL49KQ6y8Cww374mEIiYhN6Ev4iMH5Oj6NVdgrWdg=;
-	b=UZ34A3u3LvHOWisC80YN1jy8/qRSg/FnQjQCdXaiS7MhdXflilkdbPBb5cLUp2b55E+ykw
-	wFEm9R23bFzR2g+F6yS1OYrUwFXGI45rhrbGmdIhh153Xjf4dRkHPxG/i0fXovLF0crf8a
-	eOEWRrJDBmO8QgBfFDV04410bgoY7cA=
+	bh=KA8f3P/yWV4NAIE9k7FX8+llbuqaklyGPT2XIpIG5pI=;
+	b=1ATYWH17qGD49InQ2/xzoHr9Pym1rsq7XZrM2EB9+XBdoUie4TG+PT4QAAZ0jmMNFDJou6
+	06W1aIE2jeNKECUrXcvJlg1vJH9hq8GN97F4EfiEDmc64FME2JfBpEKJKNjLrSFi2WRajG
+	GfAizODJtk3Qh3CcFYiKtESFIhuBN2k=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=jwuSwSpi;
+	imf24.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=IXZJNPVk;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf03.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.21 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
+	spf=pass (imf24.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.27 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=CzKDPoJcCzjDtIazVrMPm8RQU5voE1MyADhrnvBOB7s=;
+DKIM-Signature: a=rsa-sha256; bh=f2jCVo7UfLi4f/Jf2PnOtHQk07FYQLsLRaBxdvRs/hY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796865967; v=1; x=1797470767;
- b=jwuSwSpiZ1hSCNvkzRtxN2JAMdZnBKGVTDRInL5niGunsaUjE0g+z503tC5ZoLzHNSOoQyZF
- 0pDRai/e878OKoJMOTZZI0xMpHTw9aao3Dr7/DX/iU6UewEFDYS4UvHaj/H/g4HZ/AWYwrVOHXA
- lSWWFghCn8Ts4BlshXre7Abg=
+ t=1796865976; v=1; x=1797470776;
+ b=IXZJNPVkBthxom8658E9m5Rka+IxV02cUv1FplWSYZcTsmuJW6oRX8Ezm+e0mPOJfb8Qx74L
+ rAFp+t6QFA1ktZ5W2FnVUgjcR8j5FPg4cowf/uW4+lbuD7BayCTZKwrJyWfHszjltt4wJCiem2N
+ t4Oct8LxwIDrg4BXHrGb7NFU=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id c3b5b5dbf7c1ace4;
-	Thu, 10 Dec 2026 01:26:07 +0000
-X-Mizu-Trace-ID: c3b5b5dbf7c1ace4
+Received: by smtp.migadu.com with ESMTPS id 1edf98223a7361ab;
+	Thu, 10 Dec 2026 01:26:16 +0000
+X-Mizu-Trace-ID: 1edf98223a7361ab
 X-Migadu-Flow: FLOW_OUT
 From: Hongfu Li <hongfu.li@linux.dev>
-Date: Thu, 10 Dec 2026 09:25:34 +0800
-Subject: [PATCH 3/4] selftests: cgroup: check the initial memory.current
- read in tcp_client()
+Date: Thu, 10 Dec 2026 09:25:35 +0800
+Subject: [PATCH 4/4] selftests: cgroup: don't report success when socket()
+ fails in tcp_client()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-for-selftests-cgroup-v1-3-b433dc24dcbe@kylinos.cn>
+Message-Id: <20261210-for-selftests-cgroup-v1-4-b433dc24dcbe@kylinos.cn>
 References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
 In-Reply-To: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
 To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
@@ -82,25 +82,25 @@ Cc: hongfu.li@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Hongfu Li <lihongfu@kylinos.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796865939; l=1235;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796865939; l=1280;
  i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=2NMzHB5/eRrKyyAZRSxEAIY3trbnGKfBJrEBEsDgpss=;
- b=1pUyAIq+CoJWCE5uvSgVZvU+zp9Cn8HEJfPbGeRMyo0a9a8bVXtE68KptyvU1Ubdm2WfQE/wF
- CSMb00vKbGjCb44uaBr7S4FP172eW+dQ0rh5qwQ3+1GOiJ1shiAIb8r
+ bh=WnmQGM5oxIwNFI8jiIk80ZSrNXTlEi23nnjThj6j9qI=;
+ b=Z0dfXPIpPsDe4iYWLbcHkA+RG2pVOnSR/iONXITO0SPpBfAQ3Kf7RjDEp1cEJOHLQ2qzccLa3
+ +fHu4H3zu7BA0E1yiTtDirC014Ga69olz76iHmhJQg9IWkFgyRecKEi
 X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
  pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
-X-Rspamd-Queue-Id: 061E920003
-X-Stat-Signature: frznyh99m5czceswh4q1eytg9gfsxhgw
+X-Rspamd-Server: rspam02
 X-Rspam-User:
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796865968-135973
-X-HE-Meta: U2FsdGVkX18u0/AZYykV0KckzRt5vYitUxRmdC0I5vxSRjRatQIRssh4teqHDkjMHuSzNcrwvq+ZNJKJgDhNGsaefSWqCevu2x8WDur0xKICoB5TFMjjD8Ip0alvISv0O4P1U3kNtl+bgpTuRzxvWurIKdoazqmXmjZmxQjcrXKWADcJ8mPUDrZiDye5ddO7Zv1WnV2s8vr6yaTUeuUv1MuiV2lK6s1xjANAXOrgYGofJbtbwVw5AAWYfILV/xI+uBl4tpCcXX5P/gP/JbAAF5kHCV350f3AMHHW4o8sE+6WZdoAFkXG6Fwy1EQUzU0vDQj4RiLIbnhWGr00oArNmh9UJBQzHOdwprs3rdGlVtLvOz9X+TP6N/3J4Q6aIo5Rjv94bMAi9DX1wCU7f1le2ZdPgmxseA2xam9ZgkP1IPkDB1wWZxKD/x20EmlRO1g1FE9AN6sNfTFtHJKw5YnC/dXDT/xxVHRroZxK0mYfXRLzrs06f06m7b5z1HIuy1mbmyucVsMPh+dWLej4S0yo0JbcmiKemhgYRU5Mrtr9vykUosB26jBO64nzXf7DRhRcvwMJWFXsGWBSWWcRDpJmEYCyTJnS1n8kQu7bE4JWRYXjMw74f/P0gt0h4Wutuy2xGCC8pRo56djOBdiz31O2FECySfiVzaDpzp/gVEUTIy/oMy01teb600TXo1gbEDEKp5fhzyZvIYHPzFftLsZMsU53a7F3MrdWsKezQAy5JNJNw6dsam+IrQnTNk0Ot/54UmaNDch2vVneIiEW3gonBjFBVLfrbCJZxqVS+GU9iiFIDz6xeAIXx22c6UegzGjiquw0qzSeUTS+UM6l5lLazAtW6RvPDxaVlDeqTDVBJ85KHSctIG617majLDkgBcFGZz918/Ul/WPStJnFIb4L9uM/+K6Ycs5F2z5G3mMvshvY6OlNRHT/cYql96WmcWjUrhCH5tVhHxvZdaNgtl9
- uQqoLcqc
- Zc1iIU3xBkTMTZqdd/kHmTuTOd86x6zLTCI7D5DK2RpeOMkZX9Sx0uZuTc84ZAY1hqtui/faK3jS4y/JGY4xaaW0NWwrFT9nPCgiTdC8ebwrpPvp3D039XbgfgsPs0jk3ps6OAV3ZuqgAxu7RnUQDfcM3aOY8lfabqhhwVClLZ6b0rkOSLWcaw6m5O9+bMb6hztHKHd/h/K9RWzeeiNB2I5K0uJRgGxoZoVau7XtDrOc5wDMBo9omXBPVyQAItECjYYKuX4IevjbLrrToD5Qd06QTopQRbDOWh8P4DRc4PghxkLuyWiyofkoh624rHJG9bRXdb2ZlajWye1h+fjhwkJvH3Aaie+ZXlNvPDfalYB9l2fHLL+Qc/GU7ydFqHtbMlhYp8/R2AtF9O+Nk++JaPjeMvjs3EIc7/H1mSmbclzyerVxVyu7YBLRfqkYsYtodO53Gdd8jjk9p2WM=
+X-Stat-Signature: z5s38skcsaws4j6nhhf7udcggzbbf6dq
+X-Rspamd-Queue-Id: D3B5E18000D
+X-HE-Tag: 1796865979-751114
+X-HE-Meta: U2FsdGVkX1/mQjrjtyHOThO+rkoYAlc+WzDLwY0AWR2TrDgzrvUDFhjdpurb4HwjyFxwCSg+3MLAzeUaBa1muCZSO1WEIlfbn0x8WJCgK/KHhMCZ2UdXYqnK4IQzDteBkx6c9CnlI0saNY7j0LzN87Xc6MlR09lBWB5H8/3aBHnBuSvtH3dliRtUUrLTt5b+4uQ3QXCR3rnWtpWG25PwVo53sCCH3vzXCOR83rIRFuTgBZs841citE4+psexb4HweH0mnBvSGS/SIKcTgiLdjtlWE+ShI6p/4wfSuliKijM0Z3TDLIY04b02E37ArIciHrvVJza/wlfCGCmnmunXS+AX2wDD8Uj2VbVWCd1Kil0841k5oKrQMKRbH7onP12nxKgw1jcvpfw1etsoaapZMq340C0c13f4vkXwxHnZv8H/rp54lKVQQ/szhJ4e6+sOEtthqix5LSmVIOk2lS9o//bOSaLFSPG/rb/nKdN07+osogw7RhMyJEseD1uUHrTIXWyFEq4v2tUJSI3l/Y9+yucHNmIoZdjl8wBZulwT8OzAXSi04H13OJyaBirm2GprVVx7awT96nze3srTEF+U1JjRLogwMct4f+VRwmIPpPw2nUjtfJbdyUnBDgYmOFACDDkUMyHrGyPuX20ADZAE+z6bdBvViFKyBHJXmADNof6w7vcHuORsxCGequONXfgHpU5q1bZHyCMiHtWyx/hp/Ddmuzj0meY2SuJ6br2zOoxYRj8fxuS19PQ2daIww4PpwBE5pNpAGXp4f6o8OMePWGBlgnRk7sQCpOHNgC7jlKsDCDL4eYFiDAwmoal2UQkrPfXnnWb4+JSjVGhxVrxZ2YjmguQMKhVNIp3PjbCySe7P0DVa/A8jfgsPln8F/FF6iRmYdaO7/RBWRklOspxpmLR/2rtvUxG4sH8bjVQOUEe0pKpA4n2O5awMZ5R7cKgE/ukdMaxR9Jb58HXwJOG
+ G8WC+tYK
+ IIkJ1vcVXCSorvKKbOhCZiNNiTRboGDhlKtXKDg8aKjpFNEjNEqne7so7bD7tJ7s1AKoFlb6UE7byUcyU/TIYUpM7nl0YrHJuu4HF4RrLI0Db+8UumtVUwoMFodandBo/xC/EgHjNSV8NQfgSQ2gdppjrPB4hJlH1EAnzc3XDY3DW5zjaF4N+fyi2yTsXe8xul0LNQKaexVS0BF3qTpNTa8S0tIMH4mkyOokbYTr7+gmb0m0gBQOJ1XjkWaJaupVhrtOSda4dSc3sLKUuY+YRDxUqenficXB8aedwcv8q+WIiQpDYGKjik6652eq+FG5qpcFAb5M5E3WBUX9yxtD78IGhx5nGH6slE/eXZrbk/ayQtfc+anAbzeOZEOPnK9PsiiBXZhet/RL/CrNMcA3xKnc4OFTBG8Q9+XYCQbLt5ellm2GNKDhbuYVLeb1MpTCGgZeMEtG1b1uxVuQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,34 +111,35 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Hongfu Li <lihongfu@kylinos.cn>
 
-tcp_client() stores the result of cg_read_long(cgroup,
-"memory.current") in the local variable allocated without checking
-it. cg_read_long() returns -1 on a failed read, and that value is
-then used as the baseline in "current - allocated", which becomes
-current + 1 and shifts the socket accounting comparison by one byte.
+getaddrinfo() returns 0 on success, so ret is still 0 (KSFT_PASS) when
+tcp_client() continues with socket(). If socket() then fails, the
+function jumps to free_ainfo and returns that value, so a failed
+connection attempt is reported as KSFT_PASS. test_memcg_sock() then
+trusts the result and calls waitpid() on a server that is still blocked
+in accept(), which hangs the test indefinitely.
 
-Bail out with KSFT_FAIL if the baseline could not be read.
+Reset ret to KSFT_FAIL right after getaddrinfo() returns 0, so a
+socket() failure is no longer reported as success.
 
-Fixes: 3360cd30a4c5 ("selftests: cgroup: fix unexpected failure on test_memcg_sock")
+Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
 Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 ---
- tools/testing/selftests/cgroup/test_memcontrol.c | 3 +++
- 1 file changed, 3 insertions(+)
+ tools/testing/selftests/cgroup/test_memcontrol.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index d1619b25c116..a0339d4d8d99 100644
+index a0339d4d8d99..80ab4dbf375b 100644
 --- a/tools/testing/selftests/cgroup/test_memcontrol.c
 +++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -1342,6 +1342,9 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 	long allocated;
- 
- 	allocated = cg_read_long(cgroup, "memory.current");
-+	if (allocated < 0)
-+		return KSFT_FAIL;
-+
- 	snprintf(servport, sizeof(servport), "%hd", port);
- 	ret = getaddrinfo(server, servport, NULL, &ai);
+@@ -1350,6 +1350,8 @@ static int tcp_client(const char *cgroup, unsigned short port)
  	if (ret)
+ 		return ret;
+ 
++	ret = KSFT_FAIL;
++
+ 	sk = socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol);
+ 	if (sk < 0)
+ 		goto free_ainfo;
 
 -- 
 2.54.0
